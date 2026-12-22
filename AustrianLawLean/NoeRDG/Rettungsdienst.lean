@@ -36,24 +36,35 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: Justiz, Vfgh, Vwgh und Lvwg, in den Rechtssätzen und (bei Vwgh und Lvwg) in den Entscheidungstexten, jeweils 0 Treffer. Nicht gesucht: die Kurztitel (NÖ RDG, K-RDG, StRDG). Die Modelle sind daher Gesetzeswortlaut; eine Rechtsprechung zu den modellierten Regeln ist nicht bekannt.
+Abgefragt am 22. Dezember 2026 im RIS mit der Norm ‚RettungsdienstG NÖ‘ (Vwgh, Lvwg). Es gibt Entscheidungen; keine der
+angesehenen Rechtssätze betrifft die hier modellierten Rechenregeln (§ 3 Abs 3 und 5, § 11 Abs 4, § 12):
+
+* VwGH 17. 12. 2024, Ra 2023/11/0098 (ECLI:AT:VWGH:2024:RA2023110098.L11): zum Verhältnis von § 20 Abs 5 KFG 1967 zu §§ 2 und 7
+  (nicht modelliert).
+* VwGH 30. 9. 2002, 2001/11/0136, und 15. 10. 1986, 86/03/0080: zum früheren NÖ Rettungsdienstgesetz 1974.
+* LVwG Niederösterreich, LVwG-AV-573/001-2026, LVwG-AV-460/001-2026 und LVwG-AV-1139/001-2025, führt das RIS unter diesem
+  Gesetz; die Entscheidungstexte sind nicht gelesen.
 
 ## Befunde
+
+Die Sätze folgen großteils unmittelbar aus den Definitionen (ausgewiesen): Sie halten die Modellregel an ihren Grenzen fest und sind
+keine Entdeckung.
 
 * **Ein fehlender Pflichtinhalt macht die Versagung zwingend (`genehmigungZuVersagen_gdw`):** Der Vertrag
   muss alle sieben Punkte des § 3 Abs 3 enthalten; fehlt einer, ist nach § 3 Abs 5 zu versagen. Die Vollständigkeit ist hier nur als
   Vorhandensein eines Punktes gemodelt, nicht als inhaltliche Güte (Lesart).
-* **Die Mindestlaufzeit ist eine scharfe Grenze (`laufzeit_grenze`):** Vier Jahre Laufzeit führen zur Versagung, fünf nicht
+* **Die Mindestlaufzeit ist eine scharfe Grenze (`noe_laufzeit_grenze`):** Vier Jahre Laufzeit führen zur Versagung, fünf nicht
   (bei sonst vollständigem Vertrag).
-* **Kostenersatz nur für den ungedeckten Rest (`ersatz_rest`, `ersatz_le_kosten`):** Wird ein Betrag von Dritten bezahlt, mindert er
+* **Kostenersatz nur für den ungedeckten Rest (`noe_ersatz_grenze`, `noe_ersatz_le_kosten`):** Wird ein Betrag von Dritten bezahlt, mindert er
   den Ersatz; ist er gleich den Kosten oder höher, entfällt der Ersatz (`ersatz_drittzahlung_voll`). Die Kosten sind Eingabe in Cent.
-* **Die Strafe ist nach oben und unten begrenzt (`geldstrafe_grenzen`):** 500 bis 20 000 Euro, nicht unter 500 Euro und nicht über
-  20 000 Euro; die Ersatzfreiheitsstrafe liegt zwischen zwei Tagen und vier Wochen (als 28 Tage gezählt, Lesart).
+* **Strafrahmen des § 12 Abs 2 (`noe_geldstrafe_grenzen`, `ersatzfreiheit_grenzen`):** 500 bis 20 000 Euro; die Ersatzfreiheitsstrafe liegt
+  zwischen zwei Tagen und vier Wochen (als 28 Tage gezählt, Lesart).
 * **Gerichtszuständigkeit geht vor (`keine_uebertretung_bei_gericht`):** Liegt eine Zuständigkeit der Gerichte vor, ist die Tat keine
   Verwaltungsübertretung nach § 12 Abs 1, auch wenn ein Tatbestand erfüllt ist; ob sie dann strafbar ist, sagt das Modell nicht.
 
 ## Nicht modelliert
 
+* Die außerordentliche Milderung nach § 20 VStG (Unterschreiten der Mindeststrafe) und die übrigen allgemeinen Regeln des VStG.
 * **§ 3 Abs 1, 2, 4 NÖ RDG:** Sicherstellung durch den Krankenanstaltensprengel und Vertragsabschluss als Aufgabe; die Genehmigung nach
   Abs 4 (Gültigkeit des Vertrags) ist nur insoweit modelliert, als Abs 5 die Versagung vorschreibt.
 * **§ 3 Abs 3 Z 1 bis 6 (Inhalt):** Nur das Vorhandensein der Regelung ist Eingabe; ob die Regelung sachgerecht ist, bleibt offen.
@@ -70,7 +81,7 @@ Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: J
   Eintrittsregel des Sprengels in bestehende Verträge zum 1. Jänner 2021 (Abs 10) und die Übergangsfrist für die Anerkennung (Abs 4, bis
   31. Dezember 2017, abgelaufen).
 -/
--- Modultabelle: §§ 3, 7, 11, 12 NÖ RDG | `genehmigungZuVersagen`, `laufzeit_grenze`, `ersatzBetrag`, `keine_uebertretung_bei_gericht`
+-- Modultabelle: §§ 3, 7, 11, 12 NÖ RDG | `genehmigungZuVersagen`, `noe_laufzeit_grenze`, `ersatzBetrag`, `keine_uebertretung_bei_gericht`
 
 namespace AustrianLawLean.NoeRDG.Rettungsdienst
 
@@ -90,8 +101,8 @@ structure Vertrag where
 
 /-- § 3 Abs 3 Z 1 bis 7 NÖ RDG: alle sieben Pflichtinhalte sind vorhanden. Z 7 verlangt eine Mindestlaufzeit von fünf Jahren, danach
 eine jährliche Kündigung zum Jahresende mit einem Jahr Frist. Lesart: „Mindestvertragslaufzeit von fünf Jahren“ wird als mindestens
-fünf Jahre gelesen, „Kündigungsfrist … von einem Jahr“ als genau ein Jahr (`kuendigungJahre = 1`); andere Werte regelt der Wortlaut
-nicht ausdrücklich. -/
+fünf Jahre gelesen, „Kündigungsfrist … von einem Jahr“ als genau ein Jahr (`kuendigungJahre = 1`), so dass das Modell auch eine andere
+Frist als Fehlen des Pflichtinhalts behandelt (Lesart, `andere_frist_als_lesart`). -/
 def pflichtinhaltVollstaendig (v : Vertrag) : Bool :=
   v.leistung && v.anzahlRettungsmittel && v.entgelt && v.nachweisMittelverwendung && v.planungFahrzeuge && v.beitritt
     && 5 ≤ v.laufzeitJahre && v.kuendigungJahre = 1 && v.kuendigungZumJahresende
@@ -114,8 +125,14 @@ theorem fehlender_beitritt_versagt :
 /-- Nicht-Leerheit: der Mustervertrag ist vollständig und wird nicht versagt. -/
 theorem muster_nicht_versagt : genehmigungZuVersagen mustervertrag = false := by decide
 
+/-- Lesart zu Z 7: auch eine Kündigungsfrist von zwei Jahren erfüllt im Modell den Pflichtinhalt nicht, ebenso wenig eine Kündigung nicht
+zum Jahresende. -/
+theorem andere_frist_als_lesart :
+    genehmigungZuVersagen { mustervertrag with kuendigungJahre := 2 } = true ∧
+      genehmigungZuVersagen { mustervertrag with kuendigungZumJahresende := false } = true := by decide
+
 /-- Grenze der Mindestlaufzeit: vier Jahre werden versagt, fünf Jahre (der erste zulässige Wert) nicht. -/
-theorem laufzeit_grenze :
+theorem noe_laufzeit_grenze :
     genehmigungZuVersagen { mustervertrag with laufzeitJahre := 4 } = true ∧
       genehmigungZuVersagen { mustervertrag with laufzeitJahre := 5 } = false := by decide
 
@@ -123,6 +140,9 @@ theorem laufzeit_grenze :
 theorem genehmigungZuVersagen_gdw (v : Vertrag) :
     genehmigungZuVersagen v = true ↔ pflichtinhaltVollstaendig v = false := by
   simp [genehmigungZuVersagen]
+
+example : genehmigungZuVersagen { mustervertrag with leistung := false } = true :=
+  (genehmigungZuVersagen_gdw _).mpr (by decide)
 
 /-- § 7 Abs 2 NÖ RDG: die vier Voraussetzungen der Anerkennung (Tatsachen). `leistungsfaehig` ist Z 1: „statutengemäß“ Leistungen
 bereitstellen und dazu personell und technisch in der Lage sein. -/
@@ -151,7 +171,10 @@ structure Entzugsgrund where
 def entzugZuVerfuegen (g : Entzugsgrund) : Bool :=
   g.vonAnfangNichtBestanden || g.nachtraeglichWeggefallen || g.maengelFristUngenutzt || g.anordnungenWiederholtNichtBefolgt
 
-/-- Nicht-Leerheit: ein Grund allein genügt (Z 4), und ohne jeden Grund wird nicht entzogen. -/
+example : entzugZuVerfuegen ⟨true, false, false, false⟩ = true ∧ entzugZuVerfuegen ⟨false, true, false, false⟩ = true ∧
+    entzugZuVerfuegen ⟨false, false, true, false⟩ = true := by decide
+
+/-- Nicht-Leerheit: ein Grund allein genügt (hier Z 4), und ohne jeden Grund wird nicht entzogen. -/
 theorem entzug_z4_allein : entzugZuVerfuegen ⟨false, false, false, true⟩ = true := by decide
 
 theorem entzug_ohne_grund : entzugZuVerfuegen ⟨false, false, false, false⟩ = false := by decide
@@ -163,7 +186,7 @@ def ersatzBetrag (kostenCent drittzahlungCent : Nat) (aufDemWegVerstorben : Bool
   if aufDemWegVerstorben then 0 else kostenCent - drittzahlungCent
 
 /-- Der Ersatz übersteigt nie die Kosten (Satz über alle Beträge und Fälle). -/
-theorem ersatz_le_kosten (k d : Nat) (v : Bool) : ersatzBetrag k d v ≤ k := by
+theorem noe_ersatz_le_kosten (k d : Nat) (v : Bool) : ersatzBetrag k d v ≤ k := by
   unfold ersatzBetrag
   split <;> omega
 
@@ -173,11 +196,14 @@ theorem ersatz_drittzahlung_voll (k d : Nat) (h : k ≤ d) : ersatzBetrag k d fa
   simp
   omega
 
+example : ersatzBetrag 500 900 false = 0 := ersatz_drittzahlung_voll _ _ (by decide)
+example : ersatzBetrag 500 100 false ≤ 500 := noe_ersatz_le_kosten _ _ _
+
 /-- Beispiel: 100,00 Euro Kosten, 40,00 Euro von der Sozialversicherung, Rest 60,00 Euro. -/
 example : ersatzBetrag 10000 4000 false = 6000 := by decide
 
 /-- Grenze: 100,00 Euro Kosten mit 99,99 Euro Drittzahlung ergeben 1 Cent; bei voller Drittzahlung 0. -/
-theorem ersatz_grenze : ersatzBetrag 10000 9999 false = 1 ∧ ersatzBetrag 10000 10000 false = 0 := by decide
+theorem noe_ersatz_grenze : ersatzBetrag 10000 9999 false = 1 ∧ ersatzBetrag 10000 10000 false = 0 := by decide
 
 /-- Der Tod auf dem Weg zum Krankenhaus schließt den Ersatz aus, auch ohne Drittzahlung. -/
 theorem verstorben_kein_ersatz : ersatzBetrag 10000 0 true = 0 := by decide
@@ -191,7 +217,7 @@ def ersatzfreiheitImRahmen (tage : Nat) : Bool :=
   2 ≤ tage && tage ≤ 28
 
 /-- Grenzen der Geldstrafe: 49 999 Cent sind zu wenig, 50 000 Cent gerade noch zulässig; 2 000 000 Cent zulässig, 2 000 001 nicht. -/
-theorem geldstrafe_grenzen :
+theorem noe_geldstrafe_grenzen :
     geldstrafeImRahmen 49999 = false ∧ geldstrafeImRahmen 50000 = true ∧
       geldstrafeImRahmen 2000000 = true ∧ geldstrafeImRahmen 2000001 = false := by decide
 
@@ -221,7 +247,9 @@ nach dem Gerichtsrecht; das Modell sagt dazu nichts). -/
 theorem keine_uebertretung_bei_gericht (v : Verstoss) : verwaltungsuebertretung v true = false := by
   simp [verwaltungsuebertretung]
 
-/-- Nicht-Leerheit: jeder der fünf Tatbestände allein reicht (hier Z 5 allein), ohne Gerichtszuständigkeit. -/
+example : verwaltungsuebertretung ⟨true, false, false, false, false, false⟩ true = false := keine_uebertretung_bei_gericht _
+
+/-- Nicht-Leerheit: der Tatbestand der Z 5 (Vereiteln) allein reicht, ohne Gerichtszuständigkeit. -/
 theorem z5_allein_strafbar :
     verwaltungsuebertretung ⟨false, false, false, false, true, false⟩ false = true := by decide
 

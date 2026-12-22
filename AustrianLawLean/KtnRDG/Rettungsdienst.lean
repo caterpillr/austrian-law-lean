@@ -7,7 +7,8 @@ Dokumentnummern (Landesnummern, NOR): § 5 `LKT40010106`, § 9 `LKT40019796`, §
 
 Zitate:
 * **§ 5 Abs 2 lit c K-RDG (Auszug):** „[…] gegen die Verläßlichkeit ihrer Vertreter keine Bedenken bestehen; Verläßlichkeit ist
-  jedenfalls dann ausgeschlossen, wenn eine satzungsgemäß zur Vertretung der Rettungsorganisation berufene Person […] durch ein inländisches
+  jedenfalls dann ausgeschlossen, wenn eine satzungsgemäß zur Vertretung der Rettungsorganisation berufene Person - besteht in Kärnten
+  nur eine Einsatzzentrale, nicht aber der Sitz der juristischen Person, auch die gemäß Abs. 2a namhaft zu machende Person - durch ein inländisches
   Gericht wegen einer oder mehrerer mit Vorsatz begangener strafbarer Handlungen zu einer mehr als einjährigen Freiheitsstrafe verurteilt
   wurde […]“
 * **§ 9 Abs 1 K-RDG:** „Die Gemeinde hat für die Besorgung von Aufgaben des Hilfs- und Rettungsdienstes als Rettungsbeitrag je Einwohner
@@ -34,13 +35,17 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: Justiz, Vfgh, Vwgh und Lvwg, in den Rechtssätzen und (bei Vwgh und Lvwg) in den Entscheidungstexten, jeweils 0 Treffer. Nicht gesucht: die Kurztitel (NÖ RDG, K-RDG, StRDG). Die Modelle sind daher Gesetzeswortlaut; eine Rechtsprechung zu den modellierten Regeln ist nicht bekannt.
+Abgefragt am 22. Dezember 2026 im RIS mit den Normen ‚RettungsdienstG Krnt‘ und ‚K-RDG‘ sowie dem Wort ‚Rettungsdienstgesetz‘
+(Justiz, Vfgh, Vwgh, Lvwg): keine Treffer zum Kärntner Gesetz. Kein Rechtssatz in diesem Modul.
 
 ## Befunde
 
-* **Die Regel nennt einen hinreichenden Ausschlussgrund (`verlaesslichkeit_grenze`):** Eine Verurteilung durch ein inländisches Gericht zu
-  mehr als zwölf Monaten Freiheitsstrafe, mit Vorsatz, gegen eine vertretungsberechtigte Person schließt die Verlässlichkeit jedenfalls aus;
-  zwölf Monate erfüllen die Regel nicht, dreizehn schon (`verlaesslichkeit_grenze`). Ob die Verlässlichkeit ohne diesen Grund gegeben ist,
+Die Sätze folgen großteils unmittelbar aus den Definitionen (ausgewiesen): Sie halten die Modellregel an ihren Grenzen fest und sind
+keine Entdeckung.
+
+* **Die Regel nennt einen hinreichenden Ausschlussgrund (`ktnrdg_verlaesslichkeit_grenze`):** Eine Verurteilung durch ein inländisches Gericht zu
+  mehr als zwölf Monaten Freiheitsstrafe, mit Vorsatz, gegen eine vertretungsberechtigte Person (oder den Bereichsbeauftragten nach Abs 2a) schließt die Verlässlichkeit jedenfalls aus;
+  zwölf Monate erfüllen die Regel nicht, dreizehn schon (`ktnrdg_verlaesslichkeit_grenze`). Ob die Verlässlichkeit ohne diesen Grund gegeben ist,
   sagt der Wortlaut nicht; das Modell lässt das offen. „Mehr als einjährig“ ist als mehr als zwölf Monate gezählt (Lesart; Tage werden nicht
   umgerechnet).
 * **Mehrere kurze Verurteilungen addieren sich nicht (`zwei_kurze_nicht_ausgeschlossen`):** Die Regel fragt nach einer Verurteilung
@@ -50,7 +55,7 @@ Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: J
   7,86 Euro, zusammen 11,46 Euro je Einwohner. Diese Stammbeträge sind der Wortlaut; die jährlich gültigen Beträge folgen der Valorisierung
   nach § 9 Abs 4 und stehen nicht im Gesetz. Das Modell führt die Stammbeträge als Konstanten des Wortlauts; die valorisierten Beträge sind
   nicht gemodelt.
-* **Die Verteilung des Verteilungsbeitrags ist vollständig aufgeteilt (`verteilung_summe`, `besondere_summe`):** 87 und 13 v.H. ergeben
+* **Die Verteilung des Verteilungsbeitrags ist vollständig aufgeteilt (`ktnrdg_verteilung_summe`, `besondere_summe`):** 87 und 13 v.H. ergeben
   100; die besonderen Dienste erhalten 59,5, 38,5, 1 und 1 v.H., also ebenfalls 100 v.H. des eigenen Anteils. Das gilt im Modell in
   Promille, damit alles ganzzahlig bleibt.
 * **Die Gemeinden tragen zusammen die Hälfte der Kosten, das Land den Rest (`gemeindeanteil_nicht_mehr_als_land`):** Für geraden
@@ -58,9 +63,10 @@ Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: J
   Volkszahl, nicht modelliert. Bei ungeradem Betrag ist die Rundung nicht geregelt (Lesart).
 * **Die Geldstrafe ist nur nach oben begrenzt (`geldstrafe_hoechstens`):** „bis zu 2180 Euro“ ist eine Grenze, keine feste
   Strafe. Eine Untergrenze nennt die Vorschrift nicht; das allgemeine Mindestmaß des Verwaltungsstrafrechts ist nicht modelliert.
-  Ersatzfreiheitsstrafen sind ausdrücklich nicht vorgesehen; das Modell führt das als `none`, nicht als Null.
+  Ersatzfreiheitsstrafen sind nach § 12 Abs 2 nicht vorgesehen.
 ## Nicht modelliert
 
+* Die Tilgung: lit c nennt sie nicht; die Folgen einer Tilgung nach dem Tilgungsgesetz sind nicht geprüft.
 * **§ 5 Abs 1 bis 2a, 3 bis 12 (Anerkennung, Rettungskonkurrenz, Flugrettungs- und Bereichsbeauftragter, Anerkennungen per Gesetz):** Nur der
   Ausschluss durch die Verurteilung nach Abs 2 lit c ist modelliert. Die Bedenken nach lit c im Übrigen sind eine Wertung und bleiben offen.
 * **§ 4, § 4a, § 4b, § 4c (Aufgaben, Flugrettung, Notarzt, Leitstelle):** Aufgabenbeschreibung ohne eigene Zahl oder Frist.
@@ -79,7 +85,7 @@ Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: J
   außer als Hinweis, dass der Rettungsbeitrag seit 1. Jänner 2020 für nach diesem Zeitpunkt entstehende Kostenanteile gilt (Art XIII Abs 1 LGBl.
   Nr. 74/2019).
 -/
--- Modultabelle: §§ 5, 9, 9a, 9b, 12 K-RDG | `verlaesslichkeitJedenfallsAusgeschlossen`, `verteilung_summe`, `gemeindeanteilCent`, `geldstrafeHoechstens`
+-- Modultabelle: §§ 5, 9, 9a, 9b, 12 K-RDG | `verlaesslichkeitJedenfallsAusgeschlossen`, `ktnrdg_verteilung_summe`, `gemeindeanteilCent`, `geldstrafeHoechstens`
 
 namespace AustrianLawLean.KtnRDG.Rettungsdienst
 
@@ -91,10 +97,13 @@ structure Verurteilung where
   freiheitsstrafeMonate : Nat
   inlaendischesGericht : Bool
   vertretungsberechtigt : Bool
+  /-- Bereichsbeauftragter nach Abs 2a, wenn in Kärnten nur eine Einsatzzentrale, nicht aber der Sitz besteht (Tatsache). -/
+  bereichsbeauftragter : Bool
 
 /-- Beispiel: eine Verurteilung durch ein inländisches Gericht einer vertretungsberechtigten Person. -/
 def beispielVerurteilung (vorsatz : Bool) (monate : Nat) : Verurteilung :=
-  { vorsatz := vorsatz, freiheitsstrafeMonate := monate, inlaendischesGericht := true, vertretungsberechtigt := true }
+  { vorsatz := vorsatz, freiheitsstrafeMonate := monate, inlaendischesGericht := true, vertretungsberechtigt := true,
+    bereichsbeauftragter := false }
 
 /-- § 5 Abs 2 lit c K-RDG: „Verläßlichkeit ist jedenfalls dann ausgeschlossen, wenn […] durch ein inländisches Gericht wegen einer oder
 mehrerer mit Vorsatz begangener strafbarer Handlungen zu einer mehr als einjährigen Freiheitsstrafe verurteilt wurde […]“.
@@ -102,10 +111,10 @@ Die Regel nennt einen hinreichenden Grund: Sie sagt, wann die Verlässlichkeit j
 ist; ist sie nicht erfüllt, bleibt die Verlässlichkeit nach dem Wortlaut offen (Wertung, nicht modelliert). Jede einzelne Verurteilung wird
 für sich betrachtet; mehrere werden nicht zusammengerechnet (Lesart). -/
 def verlaesslichkeitJedenfallsAusgeschlossen (vs : List Verurteilung) : Bool :=
-  vs.any (fun v => v.vertretungsberechtigt && v.inlaendischesGericht && v.vorsatz && 12 < v.freiheitsstrafeMonate)
+  vs.any (fun v => (v.vertretungsberechtigt || v.bereichsbeauftragter) && v.inlaendischesGericht && v.vorsatz && 12 < v.freiheitsstrafeMonate)
 
 /-- Grenze: zwölf Monate mit Vorsatz erfüllen die Regel nicht, dreizehn schon. -/
-theorem verlaesslichkeit_grenze :
+theorem ktnrdg_verlaesslichkeit_grenze :
     verlaesslichkeitJedenfallsAusgeschlossen [beispielVerurteilung true 12] = false ∧
       verlaesslichkeitJedenfallsAusgeschlossen [beispielVerurteilung true 13] = true := by decide
 
@@ -119,10 +128,21 @@ theorem zwei_kurze_nicht_ausgeschlossen :
 
 /-- Satz: Der Ausschluss gilt, sobald eine einzelne Verurteilung die Bedingung erfüllt, egal wo sie in der Liste steht. -/
 theorem ausschluss_durch_eine_verurteilung (vs : List Verurteilung) (v : Verurteilung)
-    (hv : v.vertretungsberechtigt = true) (hi : v.inlaendischesGericht = true) (h : v.vorsatz = true)
+    (hmem : v ∈ vs) (hv : v.vertretungsberechtigt = true) (hi : v.inlaendischesGericht = true) (h : v.vorsatz = true)
     (hm : 12 < v.freiheitsstrafeMonate) :
-    verlaesslichkeitJedenfallsAusgeschlossen (v :: vs) = true := by
-  simp [verlaesslichkeitJedenfallsAusgeschlossen, hv, hi, h, hm]
+    verlaesslichkeitJedenfallsAusgeschlossen vs = true := by
+  unfold verlaesslichkeitJedenfallsAusgeschlossen
+  exact List.any_eq_true.mpr ⟨v, hmem, by simp [hv, hi, h, hm]⟩
+
+example : verlaesslichkeitJedenfallsAusgeschlossen [beispielVerurteilung false 3, beispielVerurteilung true 13] = true :=
+  ausschluss_durch_eine_verurteilung _ (beispielVerurteilung true 13) (List.mem_cons_of_mem _ (List.mem_cons_self ..)) rfl rfl rfl
+    (by decide)
+
+/-- Der Bereichsbeauftragte zählt auch ohne Vertretungsberechtigung; wer weder das eine noch das andere ist, zählt nicht. -/
+example : verlaesslichkeitJedenfallsAusgeschlossen
+      [{ beispielVerurteilung true 13 with vertretungsberechtigt := false, bereichsbeauftragter := true }] = true ∧
+    verlaesslichkeitJedenfallsAusgeschlossen [{ beispielVerurteilung true 13 with vertretungsberechtigt := false }] = false := by
+  decide
 
 /-- Nicht-Leerheit: eine Verurteilung durch ein ausländisches Gericht schließt nach der Regel nicht aus (der Text verlangt ein
 inländisches Gericht). -/
@@ -148,7 +168,7 @@ def anteilAllgemein : Nat := 870
 def anteilBesondere : Nat := 130
 
 /-- Satz: Der Verteilungsbeitrag wird vollständig aufgeteilt, 870 und 130 ‰ ergeben 1 000 ‰. -/
-theorem verteilung_summe : anteilAllgemein + anteilBesondere = 1000 := by decide
+theorem ktnrdg_verteilung_summe : anteilAllgemein + anteilBesondere = 1000 := by decide
 
 /-- § 9 Abs 5 Z 2 lit b K-RDG: die besonderen Dienste teilen ihre 13 v.H. auf: Berg 59,5 v.H. (595 ‰ des Anteils), Wasser 38,5 v.H.
 (385 ‰), Höhle 1 v.H. (10 ‰) und Rettungshundebrigade 1 v.H. (10 ‰). -/
@@ -174,6 +194,9 @@ theorem gemeindeanteil_gerade (k : Nat) (h : k % 2 = 0) : 2 * gemeindeanteilCent
   unfold gemeindeanteilCent
   omega
 
+example : gemeindeanteilCent 100001 ≤ 100001 - gemeindeanteilCent 100001 := gemeindeanteil_nicht_mehr_als_land _
+example : 2 * gemeindeanteilCent 100000 = 100000 := gemeindeanteil_gerade _ rfl
+
 /-- Beispiel: 1 000,00 Euro Kosten ergeben 500,00 Euro für die Gemeinde. -/
 example : gemeindeanteilCent 100000 = 50000 := by decide
 
@@ -187,9 +210,5 @@ def geldstrafeHoechstens (cent : Nat) : Bool :=
 /-- Grenze der Obergrenze: 218 000 Cent zulässig, 218 001 nicht. -/
 theorem geldstrafe_hoechstens :
     geldstrafeHoechstens 218000 = true ∧ geldstrafeHoechstens 218001 = false := by decide
-
-/-- § 12 Abs 2 K-RDG: „Ersatzfreiheitsstrafen sind nicht vorgesehen.“ Das Modell führt das als `none` (keine Ersatzfreiheitsstrafe),
-nicht als Null Tage. -/
-def ersatzfreiheitsstrafeTage : Option Nat := none
 
 end AustrianLawLean.KtnRDG.Rettungsdienst

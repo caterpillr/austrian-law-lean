@@ -37,12 +37,16 @@ Kein Rechtssatz in diesem Modul.
 
 ## Befunde
 
-* **Ein feststehender Ausschluss schlägt eine offene Verlässlichkeit (`ausschluss_schlaegt_offen`):** Ist die Verurteilung nach
+Die Sätze folgen großteils unmittelbar aus den Definitionen (ausgewiesen): Sie halten die Modellregel an ihren Grenzen fest und sind
+keine Entdeckung.
+
+* **Ein feststehender Ausschluss schlägt eine offene Verlässlichkeit (`vbg_ausschluss_schlaegt_offen`):** Ist die Verurteilung nach
   Abs 3 nicht getilgt und nicht beschränkt auskunftsfähig, ist die Konzession `nein`, auch wenn die Wertung `verlaesslichSonst` offen ist.
 * **Erteilung nur, wenn alles feststeht (`konzession_ja_nur_wenn`):** `ja` setzt Staatsbürgerschaft, 18 Jahre, Eignung und Befähigung
   und keinen Ausschluss nach Abs 3 oder Abs 4 voraus.
-* **Zehn Jahre nach dem Widerruf (`widerruf_grenze_beidseitig`):** Lesart: die Frist läuft am Jahrestag des Widerrufs ab. Am Tag vor dem
-  zehnten Jahrestag bleibt der Ausschluss, am Jahrestag selbst ist er vorbei.
+* **Zehn Jahre nach dem Widerruf (`widerruf_grenze_beidseitig`):** Am Tag vor dem zehnten Jahrestag des Widerrufs besteht der Ausschluss,
+  am Tag nach dem Jahrestag nicht mehr. Am Jahrestag selbst bleibt das Ergebnis offen (ist die Wertung `nein`, ist es `nein`): Ob die zehn
+  Jahre mit seinem Beginn oder erst mit seinem Ablauf verstrichen sind, sagt das Gesetz nicht.
 * **Achtzehn Jahre am Prüfungstag (`achtzehn_grenze_beidseitig`):** Die Vollendung des 18. Lebensjahres ist an dem Tag gegeben, an dem
   die achtzehn Jahre voll sind (Lesart, gerechnet über den Geburtstag).
 
@@ -55,14 +59,17 @@ Kein Rechtssatz in diesem Modul.
 * Die Verurteilungen selbst (Art, Gericht, Tilgung) sind Eingaben. Das Modell nimmt die Tilgung nach dem Tilgungsgesetz 1972 als Tatsache.
 * § 18 Abs 2 (Widerruf): das Modell nimmt das Datum des Widerrufs nach lit b oder c als Eingabe und prüft nicht, welche Gründe dazu führten.
 * Die Ausnahmen für den Ausflugsverkehr (§ 21) und die Verordnungen (Ausbildungskurse, Ausweise, Haftpflicht, Ausflugsverkehr).
-* Die Übergangs- und Inkrafttretensbestimmungen (§ 48: Novelle LGBl.Nr. 5/2020, Abs 4 mit fünfjähriger Sonderregel für Sportkletterlehrer,
-  inzwischen abgelaufen) gelten für Verfahren, die vor dem Inkrafttreten begonnen wurden; sie sind hier nicht modelliert.
+* Die Übergangsbestimmungen: § 47 lässt Berechtigungen aus früherem Recht weitergelten (nach der Bergführerordnung zugelassene Sommer- und
+  Winterbergführer als konzessionierte Bergführer, Winterbergführer nach Abs 2 nur November bis Mai; Canyoning-Führer mit Prüfung vor dem
+  26. Juni 2002; Regeln für Wanderführer und Sportlehrer). Das Modell prüft nur neue Anträge. § 48 regelt das Inkrafttreten der Novelle
+  LGBl.Nr. 5/2020, alte Bergsteigerschulen und eine auf fünf Jahre befristete Erleichterung für Sportkletterschulen.
+* § 35 (partieller Berufszugang).
 * Materialien (Erläuternde Bemerkungen zur Novelle 2016 und 2020) nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4 Abs 1, 3, 4 Vorarlberger Bergführergesetz | `ausschluss_schlaegt_offen`, `konzession_ja_nur_wenn`, `widerruf_grenze_beidseitig`, `achtzehn_grenze_beidseitig`
+-- Modultabelle: § 4 Abs 1, 3, 4 Vorarlberger Bergführergesetz | `vbg_ausschluss_schlaegt_offen`, `konzession_ja_nur_wenn`, `widerruf_grenze_beidseitig`, `achtzehn_grenze_beidseitig`
 
 namespace AustrianLawLean.VbgBergfG.Bergfuehrer
 
@@ -98,22 +105,31 @@ def achtzehnVollendet (a : Antrag) : Bool :=
 def abs3Ausschluss (a : Antrag) : Bool :=
   a.verurteiltNachAbs3 && !a.getilgtOderBeschraenkt
 
-/-- § 4 Abs 4: Widerruf nach § 18 Abs 2 lit b oder c, und seit dem Widerruf sind zehn Jahre noch nicht verstrichen (Lesart: Jahrestag). -/
+/-- § 4 Abs 4: Widerruf nach § 18 Abs 2 lit b oder c, und der Prüfungstag liegt vor dem zehnten Jahrestag: die zehn Jahre sind
+    jedenfalls noch nicht verstrichen. -/
 def abs4Ausschluss (a : Antrag) : Bool :=
   match a.widerrufLitBC with
   | some d => Datum.lt a.pruefung (d.plusJahre 10)
   | none => false
 
-/-- Verlässlichkeit nach § 4 Abs 1 lit c: ein feststehender Ausschluss nach Abs 3 oder 4 ergibt `nein`, sonst gilt die Wertung. -/
+/-- § 4 Abs 4: der Prüfungstag ist genau der zehnte Jahrestag des Widerrufs; ob die zehn Jahre dann verstrichen sind, sagt das Gesetz nicht. -/
+def abs4Jahrestag (a : Antrag) : Bool :=
+  match a.widerrufLitBC with
+  | some d => Datum.le a.pruefung (d.plusJahre 10) && Datum.le (d.plusJahre 10) a.pruefung
+  | none => false
+
+/-- Verlässlichkeit nach § 4 Abs 1 lit c: ein feststehender Ausschluss nach Abs 3 oder 4 ergibt `nein`; am zehnten Jahrestag des Widerrufs
+    ist sie offen (außer die Wertung verneint sie); sonst gilt die Wertung. -/
 def verlaesslichkeit (a : Antrag) : Wertung :=
-  if abs3Ausschluss a || abs4Ausschluss a then Wertung.nein else a.verlaesslichSonst
+  if abs3Ausschluss a || abs4Ausschluss a then Wertung.nein
+  else if abs4Jahrestag a then (if a.verlaesslichSonst = .nein then .nein else .offen)
+  else a.verlaesslichSonst
 
 /-- Konzession nach § 4 Abs 1: `ja` nur, wenn alle Voraussetzungen feststehen und die Verlässlichkeit bejaht ist. Fehlt eine
     feststehende Voraussetzung oder greift ein Ausschluss, ist es `nein`; sonst die Verlässlichkeits-Wertung. -/
 def konzession (a : Antrag) : Wertung :=
-  if !a.staatsbuergerschaft || !achtzehnVollendet a || !a.geeignet || !a.fachlichBefaehigt
-      || abs3Ausschluss a || abs4Ausschluss a then Wertung.nein
-  else a.verlaesslichSonst
+  if !a.staatsbuergerschaft || !achtzehnVollendet a || !a.geeignet || !a.fachlichBefaehigt then Wertung.nein
+  else verlaesslichkeit a
 
 /-- Ein Beispiel-Antrag, bei dem alle Voraussetzungen feststehen und die Verlässlichkeit bejaht ist. -/
 def beispielAntrag : Antrag :=
@@ -131,7 +147,7 @@ def beispielAntrag : Antrag :=
 theorem beispiel_konzession_ja : konzession beispielAntrag = .ja := by decide
 
 /-- Feststehender Ausschluss schlägt offene Wertung: Verurteilung nach Abs 3 ohne Tilgung, Verlässlichkeit offen, ergibt `nein`. -/
-theorem ausschluss_schlaegt_offen :
+theorem vbg_ausschluss_schlaegt_offen :
     konzession { beispielAntrag with verurteiltNachAbs3 := true, verlaesslichSonst := .offen } = Wertung.nein := by rfl
 
 /-- Die Wertung bleibt offen, wenn keine feststehende Voraussetzung fehlt und kein Ausschluss greift. -/
@@ -143,33 +159,50 @@ theorem ohne_staatsbuergerschaft_nein :
     konzession { beispielAntrag with staatsbuergerschaft := false, verlaesslichSonst := .offen } = Wertung.nein := by rfl
 
 /-- Allsatz zu § 4 Abs 3: jede Person mit einem Ausschluss nach Abs 3 bekommt `nein`, unabhängig von allen anderen Angaben. -/
-theorem abs3_ausschluss_allgemein (a : Antrag) (h : abs3Ausschluss a = true) : konzession a = Wertung.nein := by
-  unfold konzession
+theorem vbg_abs3_ausschluss_allgemein (a : Antrag) (h : abs3Ausschluss a = true) : konzession a = Wertung.nein := by
+  unfold konzession verlaesslichkeit
   simp [h]
+
+example : konzession { beispielAntrag with verurteiltNachAbs3 := true } = Wertung.nein :=
+  vbg_abs3_ausschluss_allgemein _ (by decide)
 
 /-- Allsatz zu § 4 Abs 1 lit a: ohne Staatsbürgerschaft (oder Gleichstellung) ist die Konzession `nein`, für jeden Antrag. -/
 theorem staatsbuergerschaft_allgemein (a : Antrag) (h : a.staatsbuergerschaft = false) : konzession a = Wertung.nein := by
   unfold konzession
   simp [h]
 
+example : konzession { beispielAntrag with staatsbuergerschaft := false } = Wertung.nein :=
+  staatsbuergerschaft_allgemein _ rfl
+
+/-- Die übrigen fehlenden Merkmale führen ebenso zu `nein`. -/
+example : konzession { beispielAntrag with geeignet := false } = Wertung.nein ∧
+    konzession { beispielAntrag with fachlichBefaehigt := false } = Wertung.nein := by decide
+
 /-- Allsatz: `ja` setzt Staatsbürgerschaft, 18 Lebensjahre, Eignung, Befähigung und keinen Ausschluss nach Abs 3 und 4 voraus. -/
 theorem konzession_ja_nur_wenn (a : Antrag) (h : konzession a = .ja) :
     a.staatsbuergerschaft = true ∧ achtzehnVollendet a = true ∧ a.geeignet = true ∧
       a.fachlichBefaehigt = true ∧ abs3Ausschluss a = false ∧ abs4Ausschluss a = false := by
-  unfold konzession at h
+  unfold konzession verlaesslichkeit at h
   split at h
   · cases h
-  · simp_all
+  · split at h
+    · cases h
+    · simp_all
+
+example : achtzehnVollendet beispielAntrag = true :=
+  (konzession_ja_nur_wenn _ beispiel_konzession_ja).2.1
 
 /-- § 4 Abs 1 lit b, Grenze: am Tag vor dem 18. Geburtstag fehlt das Alter, am Geburtstag selbst ist es vollendet. -/
 theorem achtzehn_grenze_beidseitig :
     achtzehnVollendet { beispielAntrag with pruefung := ⟨2018, 6, 14⟩ } = false ∧
     achtzehnVollendet { beispielAntrag with pruefung := ⟨2018, 6, 15⟩ } = true := by decide
 
-/-- § 4 Abs 4, Grenze: der Ausschluss gilt am Tag vor dem zehnten Jahrestag des Widerrufs, am Jahrestag selbst ist er vorbei. -/
+/-- § 4 Abs 4, Grenze: am Tag vor dem zehnten Jahrestag des Widerrufs `nein`, am Jahrestag offen, am Tag danach gilt wieder die
+    Wertung. -/
 theorem widerruf_grenze_beidseitig :
     konzession { beispielAntrag with widerrufLitBC := some ⟨2020, 3, 1⟩, pruefung := ⟨2030, 2, 28⟩, verlaesslichSonst := .offen } = Wertung.nein ∧
-    konzession { beispielAntrag with widerrufLitBC := some ⟨2020, 3, 1⟩, pruefung := ⟨2030, 3, 1⟩, verlaesslichSonst := .offen } = .offen := by
+    konzession { beispielAntrag with widerrufLitBC := some ⟨2020, 3, 1⟩, pruefung := ⟨2030, 3, 1⟩, verlaesslichSonst := .ja } = .offen ∧
+    konzession { beispielAntrag with widerrufLitBC := some ⟨2020, 3, 1⟩, pruefung := ⟨2030, 3, 2⟩, verlaesslichSonst := .ja } = .ja := by
   decide
 
 end AustrianLawLean.VbgBergfG.Bergfuehrer

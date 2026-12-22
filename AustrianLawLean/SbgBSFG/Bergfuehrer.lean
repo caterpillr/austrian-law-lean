@@ -4,7 +4,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Salzburger Bergsportführergesetz: Voraussetzungen der Bewilligung (§ 13 Abs 1, 3)
 
 Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20000715, Fassung vom 22. Dezember 2026 (Abruf). Dokumentnummer des § 13:
-`LSB40019490`. Die Bewilligung gilt für die Bergsportführerbewilligungen nach § 3 Z 1; andere Befugnisse sind nicht geprüft.
+`LSB40019490`. Geprüft ist nur die Bewilligung nach § 3 Z 1 (Berg- und Schiführer); die Canyoningführerbewilligung (Z 2) und andere Befugnisse sind
+nicht geprüft.
 
 * **§ 13 Abs 1 (Satz und Z 1 bis 5):** „Bergsportführerbewilligungen gemäß § 3 Z 1 dürfen nur natürlichen Personen erteilt werden, die
   1. eigenberechtigt sind; 2. die österreichische Staatsbürgerschaft besitzen oder andere begünstigte Staatsangehörige im Sinn des § 1
@@ -27,17 +28,19 @@ Salzburger Bergführergesetz und wird nicht auf das geltende Gesetz übertragen.
 
 ## Befunde
 
+Die Sätze folgen großteils unmittelbar aus den Definitionen (ausgewiesen): Sie halten die Modellregel an ihren Grenzen fest und sind
+keine Entdeckung.
+
 * **Ein fehlendes Merkmal genügt für `nein` (`fehlt_merkmal_allgemein`):** Die Voraussetzungen der Z 1 bis 5 und die natürliche Person
-  sind notwendig (`dürfen nur … erteilt werden`). Fehlt eine feststehend, ist die Bewilligung `nein`, auch wenn die Verlässlichkeit offen
+  sind notwendig (‚dürfen nur … erteilt werden‘). Fehlt eine feststehend, ist das Ergebnis `nein`, auch wenn die Verlässlichkeit offen
   ist; das gilt für jeden Antrag (Allsatz, nicht nur am Beispiel).
-* **Verlässlichkeit nach Abs 3 ist ein Regelfall (`abs3_ausschluss_allgemein`, `verurteilt_ohne_tilgung_nicht_verlaesslich`):** Eine
+* **Verlässlichkeit nach Abs 3 ist ein Regelfall (`sbg_abs3_ausschluss_allgemein`, `verurteilt_ohne_tilgung_nicht_verlaesslich`):** Eine
   nicht getilgte Verurteilung wegen einer der dort genannten Handlungen macht den Antragsteller nicht verlässlich. Ist die Verurteilung
   getilgt oder unterliegt sie der beschränkten Auskunft, greift der Ausschluss nicht (`tilgung_hebt_ausschluss`).
-* **Notwendig, nicht hinreichend (Lesart, `bewilligung_ja_nur_wenn`):** Der Wortlaut nennt die Voraussetzungen, aber keine Pflicht zur
-  Erteilung. Das Modell gibt bei Erfüllung aller Merkmale die Verlässlichkeits-Wertung zurück; ob die Bewilligung dann zu erteilen ist,
-  sagt der Wortlaut nicht. Das ist eine Lesart, kein Befund.
+* **Erteilungsfähig, nicht zugesagt (`erteilungsfaehig`, `bewilligung_ja_nur_wenn`):** `ja` heißt nur, dass die genannten Voraussetzungen
+  erfüllt sind und die Bewilligung erteilt werden darf. Eine Pflicht zur Erteilung nennt der Wortlaut in § 13 Abs 1 nicht.
 * **Der Katalog des Abs 3 weicht von Vorarlberg ab:** Er nennt die Vermögensdelikte („gegen fremdes Vermögen“), die § 4 Abs 3 des
-  Vorarlberger Gesetzes nicht nennt. Nach Abs 3 allein macht eine nicht getilgte Verurteilung wegen eines Vermögensdelikts in Salzburg
+  Vorarlberger Gesetzes nicht nennt. Nach Abs 3 allein macht eine nicht getilgte und nicht beschränkt auskunftsfähige Verurteilung wegen eines Vermögensdelikts in Salzburg
   nicht verlässlich. In Vorarlberg tritt dieser Ausschluss nur ein, wenn die Tat vorsätzlich und mit mehr als einjähriger Strafdrohung
   bedroht ist; ein anderes Vermögensdelikt kann dort nur über die allgemeine Verlässlichkeit (Wertung) relevant werden. Gewinnsucht als
   solche ist in Salzburg kein Tatbestand des Abs 3.
@@ -50,15 +53,19 @@ Salzburger Bergführergesetz und wird nicht auf das geltende Gesetz übertragen.
   (`Antrag.staatsbuergerschaftOderBegunstigt`) und prüft das Salzburger Berufsqualifikationen-Anerkennungsgesetz nicht.
 * Die Nachweise nach § 13 Abs 2, 4 und 5 (ärztliches Zeugnis, Haftpflichtbestätigung, Zeugnis über die Prüfung), die
   Anerkennung fremder Ausbildungen (§ 13 Abs 5 Satz 2) und die Dienstleistungsfreiheit (§ 6).
-* Die Bewilligungen nach § 3 Z 2 und Z 3 und die Befugnisse nach § 4 und § 5 (andere Gruppen von Bergsportführern).
+* Die Canyoningführerbewilligung (§ 3 Z 2) und die Befugnisse nach § 4 und § 5.
+* § 14 Abs 1: Die Nachweise nach § 13 Abs 2 bis 4 dürfen nicht älter als drei Monate sein. § 14 Abs 3: Die Bewilligung gilt als erteilt,
+  wenn die Landesregierung nicht binnen drei Monaten den Bescheid erlässt; ein `nein` des Modells sagt daher nicht, dass keine
+  (fingierte) Bewilligung besteht.
 * Der Entzug der Befugnis (Abschnitt 4 nach § 13), das Verzeichnis und die Abzeichen.
-* Die Übergangsbestimmungen (Abschnitt 6 und Schlussbestimmungen) und Materialien: nicht gelesen.
+* § 32: Abs 2 lässt aufrechte Bergführerbewilligungen aus früherem Recht als Berg- und Schiführerbewilligungen weitergelten, Abs 3 enthält
+  Übergangsregeln für Canyoningführer. Das Modell prüft nur neue Anträge. Materialien nicht gelesen.
 * Die Verlässlichkeit ist im Modell eine Wertung des Aufrufers (`Antrag.verlaesslichSonst`), soweit Abs 3 nichts Gegenteiliges sagt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 13 Abs 1, 3 Salzburger Bergsportführergesetz | `fehlt_merkmal_allgemein`, `abs3_ausschluss_allgemein`, `bewilligung_ja_nur_wenn`, `verurteilt_ohne_tilgung_nicht_verlaesslich`
+-- Modultabelle: § 13 Abs 1, 3 Salzburger Bergsportführergesetz | `fehlt_merkmal_allgemein`, `sbg_abs3_ausschluss_allgemein`, `bewilligung_ja_nur_wenn`, `verurteilt_ohne_tilgung_nicht_verlaesslich`
 
 namespace AustrianLawLean.SbgBSFG.Bergfuehrer
 
@@ -93,12 +100,12 @@ def abs3Ausschluss (a : Antrag) : Bool :=
 def verlaesslichkeit (a : Antrag) : Wertung :=
   if abs3Ausschluss a then Wertung.nein else a.verlaesslichSonst
 
-/-- Bewilligung nach § 13 Abs 1: `ja` nur, wenn die natürliche Person und Z 1, 2, 3 (gesundheitlich), 4, 5 feststehen und die
+/-- Erteilungsfähigkeit nach § 13 Abs 1 (kein Anspruch): `ja` nur, wenn die natürliche Person und Z 1, 2, 3 (gesundheitlich), 4, 5 feststehen und die
     Verlässlichkeit bejaht ist (Lesart: die Voraussetzungen sind notwendig, siehe Befunde). -/
-def bewilligung (a : Antrag) : Wertung :=
+def erteilungsfaehig (a : Antrag) : Wertung :=
   if !a.natuerlichePerson || !a.eigenberechtigt || !a.staatsbuergerschaftOderBegunstigt || !a.gesundheitlichGeeignet
-      || !a.haftpflichtVersichert || !a.fachlichBefaehigt || abs3Ausschluss a then Wertung.nein
-  else a.verlaesslichSonst
+      || !a.haftpflichtVersichert || !a.fachlichBefaehigt then Wertung.nein
+  else verlaesslichkeit a
 
 /-- Ein Beispiel-Antrag, bei dem alle Merkmale feststehen und die Verlässlichkeit bejaht ist. -/
 def beispielAntrag : Antrag :=
@@ -113,35 +120,55 @@ def beispielAntrag : Antrag :=
     verlaesslichSonst := .ja }
 
 /-- Das Beispiel erreicht den Ausgang `ja`. -/
-theorem beispiel_bewilligung_ja : bewilligung beispielAntrag = .ja := by rfl
+theorem beispiel_bewilligung_ja : erteilungsfaehig beispielAntrag = .ja := by rfl
 
-/-- Allsatz: fehlt ein Merkmal der Z 1 bis 5 oder die natürliche Person, ist die Bewilligung `nein`, auch wenn die Verlässlichkeit offen
-    ist. Gilt für jeden Antrag, hier für die fehlende Haftpflichtversicherung als Beispiel gezeigt. -/
-theorem fehlt_merkmal_allgemein (a : Antrag) (h : a.haftpflichtVersichert = false) : bewilligung a = Wertung.nein := by
-  unfold bewilligung
-  simp [h]
+/-- Allsatz: fehlt die natürliche Person oder ein Merkmal der Z 1 bis 5, ist das Ergebnis `nein`, auch wenn die Verlässlichkeit offen
+    ist. Gilt für jeden Antrag. -/
+theorem fehlt_merkmal_allgemein (a : Antrag)
+    (h : a.natuerlichePerson = false ∨ a.eigenberechtigt = false ∨ a.staatsbuergerschaftOderBegunstigt = false ∨
+      a.gesundheitlichGeeignet = false ∨ a.haftpflichtVersichert = false ∨ a.fachlichBefaehigt = false) :
+    erteilungsfaehig a = Wertung.nein := by
+  unfold erteilungsfaehig
+  rcases h with h | h | h | h | h | h <;> simp [h]
+
+example : erteilungsfaehig { beispielAntrag with eigenberechtigt := false } = Wertung.nein :=
+  fehlt_merkmal_allgemein _ (Or.inr (Or.inl rfl))
+
+/-- Jede Seite einmal: jedes der übrigen Pflichtfelder allein führt zu `nein`. -/
+example : erteilungsfaehig { beispielAntrag with natuerlichePerson := false } = Wertung.nein ∧
+    erteilungsfaehig { beispielAntrag with staatsbuergerschaftOderBegunstigt := false } = Wertung.nein ∧
+    erteilungsfaehig { beispielAntrag with gesundheitlichGeeignet := false } = Wertung.nein ∧
+    erteilungsfaehig { beispielAntrag with fachlichBefaehigt := false } = Wertung.nein := by decide
 
 /-- Allsatz: eine Person mit einem Ausschluss nach Abs 3 bekommt `nein`, für jeden Antrag. -/
-theorem abs3_ausschluss_allgemein (a : Antrag) (h : abs3Ausschluss a = true) : bewilligung a = Wertung.nein := by
-  unfold bewilligung
+theorem sbg_abs3_ausschluss_allgemein (a : Antrag) (h : abs3Ausschluss a = true) : erteilungsfaehig a = Wertung.nein := by
+  unfold erteilungsfaehig verlaesslichkeit
   simp [h]
+
+example : erteilungsfaehig { beispielAntrag with verurteiltNachAbs3 := true } = Wertung.nein :=
+  sbg_abs3_ausschluss_allgemein _ (by decide)
 
 /-- Verurteilung nach Abs 3 ohne Tilgung macht den Antragsteller nicht verlässlich: die Bewilligung ist `nein`. -/
 theorem verurteilt_ohne_tilgung_nicht_verlaesslich :
-    bewilligung { beispielAntrag with verurteiltNachAbs3 := true, verlaesslichSonst := .offen } = Wertung.nein := by rfl
+    erteilungsfaehig { beispielAntrag with verurteiltNachAbs3 := true, verlaesslichSonst := .offen } = Wertung.nein := by rfl
 
 /-- Die Tilgung oder die beschränkte Auskunft hebt den Ausschluss auf: dann bleibt die Verlässlichkeit offen. -/
 theorem tilgung_hebt_ausschluss :
-    bewilligung { beispielAntrag with verurteiltNachAbs3 := true, getilgtOderBeschraenkt := true, verlaesslichSonst := .offen } = .offen := by rfl
+    erteilungsfaehig { beispielAntrag with verurteiltNachAbs3 := true, getilgtOderBeschraenkt := true, verlaesslichSonst := .offen } = .offen := by rfl
 
 /-- Erteilung nur, wenn alle Merkmale feststehen (Abs 1 „dürfen nur … erteilt werden“). -/
-theorem bewilligung_ja_nur_wenn (a : Antrag) (h : bewilligung a = .ja) :
+theorem bewilligung_ja_nur_wenn (a : Antrag) (h : erteilungsfaehig a = .ja) :
     a.natuerlichePerson = true ∧ a.eigenberechtigt = true ∧ a.staatsbuergerschaftOderBegunstigt = true ∧
       a.gesundheitlichGeeignet = true ∧ a.haftpflichtVersichert = true ∧ a.fachlichBefaehigt = true ∧
       abs3Ausschluss a = false := by
-  unfold bewilligung at h
+  unfold erteilungsfaehig verlaesslichkeit at h
   split at h
   · cases h
-  · simp_all
+  · split at h
+    · cases h
+    · simp_all
+
+example : abs3Ausschluss beispielAntrag = false :=
+  (bewilligung_ja_nur_wenn _ beispiel_bewilligung_ja).2.2.2.2.2.2
 
 end AustrianLawLean.SbgBSFG.Bergfuehrer

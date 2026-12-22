@@ -48,7 +48,7 @@ theorem frage_ktn_zwei_kurze :
     verlaesslichkeitJedenfallsAusgeschlossen [beispielVerurteilung true 7, beispielVerurteilung true 7] = false := by decide
 
 open AustrianLawLean.KtnRDG.Rettungsdienst in
-/-- **Frage:** Kosten eines Notarzteinsatzes mit bodengebundenem Notarztdienst in Kärnten betragen 1 000 Euro. Trägt die Gemeinden insgesamt
+/-- **Frage:** Kosten eines Notarzteinsatzes mit bodengebundenem Notarztdienst in Kärnten betragen 1 000 Euro. Tragen die Gemeinden insgesamt
 die Hälfte davon, also 500 Euro?
 **Antwort:** Ja. Nach § 9a Abs 1 K-RDG erstatten die Gemeinden zusammen 50 v.H. der Kosten; wie viel davon auf eine einzelne Gemeinde entfällt,
 richtet sich nach ihrer gewichteten Volkszahl (§ 9a Abs 2, nicht modelliert). -/
@@ -57,11 +57,11 @@ theorem frage_ktn_notarzt_gemeinde :
 
 open AustrianLawLean.StmkRDG.Rettungsdienst in
 /-- **Frage:** Die Landesregierung hat einen Vertrag mit einer Rettungsorganisation in der Steiermark sechs Monate nach Vorlage nicht schriftlich
-versagt. Gilt die Genehmigung als erteilt?
+versagt; der Vertrag entspricht den Vorgaben des § 4 Abs 2. Gilt die Genehmigung als erteilt?
 **Antwort:** Ja. Nach § 4 Abs 3 Steiermärkisches Rettungsdienstgesetz gilt die Genehmigung als erteilt, wenn nicht binnen sechs Monaten
-schriftlich versagt wird. Ob die Behörde trotz eines Mangels im Vertrag versagen müsste, ist offen (siehe Befunde des Moduls). -/
+schriftlich versagt wird. Bei einem mangelhaften Vertrag müsste die Behörde versagen (Satz 3); ob die Fiktion dann trotzdem eintritt, ist offen. -/
 theorem frage_stmk_fiktion :
-    genehmigungFiktiv 6 false = true := by decide
+    genehmigungFiktiv 6 false .ja = .ja := by decide
 
 open AustrianLawLean.StmkRDG.Rettungsdienst in
 /-- **Frage:** Eine Person begeht in der Steiermark eine Verwaltungsübertretung nach § 16 Steiermärkisches Rettungsdienstgesetz. Darf die

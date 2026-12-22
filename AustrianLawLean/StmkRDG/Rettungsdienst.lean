@@ -1,5 +1,7 @@
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
-# Steiermärkisches Rettungsdienstgesetz: Vertragsgenehmigung mit Fiktion, Rettungsbeitrag, Fälligkeit, Strafrahmen (§ 3, § 4, § 11, § 16 StRDG)
+# Steiermärkisches Rettungsdienstgesetz: Vertragsgenehmigung mit Fiktion, Rettungsbeitrag und Aufteilung, Strafrahmen (§ 3, § 4, § 11, § 16 StRDG)
 
 Fassung: RIS, Landesrecht Steiermark, Fassung vom 22. Dezember 2026 (abgefragt am 22. Dezember 2026), CC BY 4.0.
 Steiermärkisches Rettungsdienstgesetz, LGBl. Nr. 20/1990, zuletzt geändert durch LGBl. Nr. 19/2026 (Gesetzesnummer `20000433`).
@@ -36,26 +38,33 @@ Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: Justiz, Vfgh, Vwgh und Lvwg, in den Rechtssätzen und (bei Vwgh und Lvwg) in den Entscheidungstexten, jeweils 0 Treffer. Nicht gesucht: die Kurztitel (NÖ RDG, K-RDG, StRDG). Die Modelle sind daher Gesetzeswortlaut; eine Rechtsprechung zu den modellierten Regeln ist nicht bekannt.
+Abgefragt am 22. Dezember 2026 im RIS mit der Norm ‚RettungsdienstG Stmk‘ (Vwgh, Lvwg). Zu § 3 Abs 2:
+
+* VwGH 26. 3. 1998, 96/11/0125 (ECLI:AT:VWGH:1998:1996110125.X02), und 22. 4. 2008, 2006/11/0111: Die Anerkennung kommt nur in
+  Betracht, wenn alle Voraussetzungen des § 3 Abs 2 vorliegen. `sitzUndGewinnverbot` prüft nur zwei notwendige davon; `true` heißt
+  nicht, dass anzuerkennen ist.
+* VwGH 24. 7. 2013, 2011/11/0164 (ECLI:AT:VWGH:2013:2011110164.X02): keine Bedenken gegen das Sitzerfordernis der Z 1.
+
+Unter den angesehenen Vwgh-Rechtssätzen ist keiner zur Genehmigungsfiktion des § 4 Abs 3. Das LVwG Steiermark führt zum Gesetz eine
+Entscheidung (LVwG 41.9-1643/2017, Zivildienst), nicht zu den modellierten Regeln.
 
 ## Befunde
 
+Die Sätze folgen großteils unmittelbar aus den Definitionen (ausgewiesen): Sie halten die Modellregel an ihren Grenzen fest und sind
+keine Entdeckung.
+
 * **Die Genehmigung gilt nach sechs Monaten als erteilt, wenn nicht schriftlich versagt wurde (`fiktion_nach_sechs_monaten`):** Die
-  Fiktion knüpft nur an die fehlende schriftliche Versagung. Abs 3 Satz 3 ordnet die Versagung an, wenn der Vertrag den Vorgaben des Abs 2
-  nicht entspricht. Ob die Fiktion auch dann greift, wenn die Versagung hätte erfolgen müssen, sagt der Wortlaut nicht; das Modell führt
-  die Fiktion ohne Prüfung des Inhalts und lässt die Frage offen.
-* **Der Rettungsbeitrag wird je Einwohner und Jahr berechnet; der Betrag von 12,00 Euro gilt ab 1. Jänner 2025 (`beitrag_wortlaut`):**
-  Der Betrag wird jährlich nach dem Verbraucherpreisindex angepasst; die angepassten Beträge sind nicht im Gesetz und daher nicht gemodelt.
-* **Die Halbjahresraten ergeben immer den ganzen Betrag (`raten_summe`, `raten_reihenfolge`):** Die zweite Rate ist nie kleiner als die
-  erste; beide zusammen ergeben den Jahresbetrag. Dass die erste Rate abgerundet wird, sagt der Wortlaut („je zur Hälfte“) nicht; das ist
-  eine Rundungsregel des Modells (Lesart).
-* **Der Gemeindeanteil teilt sich 85 zu 15 (`anteile_exakt`):** Bei einem Betrag, der durch hundert teilbar ist, ergeben 85 und 15 v.H.
-  genau den ganzen Betrag. Bei anderen Beträgen rundet das Modell ab (Lesart; der Wortlaut regelt die Rundung nicht).
-* **Die Geldstrafe ist nur nach oben begrenzt (`strafrahmen_grenzen`):** „bis zu 3634 Euro“ ist eine Grenze, nicht ein fester Wert; eine
-  Untergrenze nennt die Vorschrift nicht. Die Tatbestände nach § 16 Abs 1 sind fünf Alternativen; jede einzelne reicht allein
-  (`jede_alternative_allein`).
+  Fiktion knüpft an die fehlende schriftliche Versagung. Abs 3 Satz 3 ordnet die Versagung an, wenn der Vertrag den Vorgaben des Abs 2
+  nicht entspricht. Ob die Fiktion auch dann eintritt, sagt der Wortlaut nicht; das Modell antwortet dort offen
+  (`fiktion_bei_mangel_offen`).
+* **Rettungsbeitrag (`beitrag_wortlaut`):** 12,00 Euro je Einwohner ab 1. Jänner 2025; der Betrag wird jährlich nach dem
+  Verbraucherpreisindex angepasst. Der heute geltende Betrag steht nicht im Gesetz und ist hier nicht angegeben.
+* **Die Geldstrafe ist nur nach oben begrenzt (`stmk_strafrahmen_grenzen`):** „bis zu 3634 Euro“; die Tatbestände nach § 16 Abs 1 sind fünf
+  Alternativen (`jede_alternative_allein`).
+
 ## Nicht modelliert
 
+* Die Verschiebung der Zahlungstermine 1. April und 1. September (§ 11 Abs 3), wenn sie auf einen Samstag, Sonntag oder Feiertag fallen.
 * **§ 1, § 2 (Aufgaben der Gemeinde, Kooperationsverträge, Dienstvorschriften, Ausbildung):** Organisationspflichten ohne Zahl oder Frist.
 * **§ 3 Abs 2 Z 2, 3, 5 bis 9 und Abs 3 (weitere Voraussetzungen, Bedingungen mit Frist, Widerruf):** Die Aufzählung ist „insbesondere“, also nicht
   erschöpfend; nur Z 1 und Z 4 sind modelliert. Die übrigen Voraussetzungen sind Wertungen oder Tatsachen, die dem Modell fehlen.
@@ -73,27 +82,34 @@ Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: J
   Pflicht ohne eigene Rechtsfolge.
 * **§ 16 Abs 1 (Tatbestände: Verständigung, Duldung, Alarmierung, Missbrauch, Bezeichnung):** Die Tatbestände sind hier als fünf Eingaben
   geführt; ob ein Verhalten „mutwillig“ oder „geeignet“ ist, ist eine Wertung.
-* **§ 16a (Übergangsbestimmungen 2009/2010), § 18 (Inkrafttreten der Novellen):** Abgelaufen beziehungsweise nur geschichtlich; nicht modelliert.
+* **§ 16a (Übergangsbestimmungen zur Novelle 2009):** Vor der Novelle anerkannte Organisationen gelten als anerkannt (mit Nachweispflicht
+  bis Ende 2010); nicht modelliert. **§ 18 (Inkrafttreten der Novellen):** nur geschichtlich; nicht modelliert.
   § 18 Abs 11 nennt den Außerkrafttretenszeitpunkt des § 12 Abs 4 (27. Februar 2026); der Abs 4 ist im Modell nicht gelesen.
 -/
--- Modultabelle: §§ 3, 4, 11, 16 StRDG | `genehmigungFiktiv`, `halbjahresraten`, `anteile_exakt`, `jede_alternative_allein`
+-- Modultabelle: §§ 3, 4, 11, 16 StRDG | `genehmigungFiktiv`, `fiktion_bei_mangel_offen`, `stmk_strafrahmen_grenzen`, `jede_alternative_allein`
 
 namespace AustrianLawLean.StmkRDG.Rettungsdienst
 
-/-- § 4 Abs 3 Steiermärkisches Rettungsdienstgesetz, Satz 2: die Genehmigung gilt als erteilt, wenn die Landesregierung nicht binnen sechs
-Monaten ab Vorlage schriftlich versagt. Nur die Fiktion ist hier gemodelt; eine ausdrückliche Genehmigung und die Versagungspflicht nach
-Satz 3 sind nicht Gegenstand dieser Funktion. Eingaben: die Zahl der vergangenen Monate seit der Vorlage und ob innerhalb der sechs Monate
-schriftlich versagt wurde. Die Zählweise in ganzen Monaten ist eine Lesart (siehe „Nicht modelliert“). -/
-def genehmigungFiktiv (monateSeitVorlage : Nat) (innerhalbSechsMonatenVersagt : Bool) : Bool :=
-  6 ≤ monateSeitVorlage && !innerhalbSechsMonatenVersagt
+open AustrianLawLean.Grundlagen.Wertung
 
-/-- Fiktion nach sechs Monaten: ohne schriftliche Versagung gilt die Genehmigung mit dem sechsten Monat als erteilt. -/
+/-- § 4 Abs 3 Steiermärkisches Rettungsdienstgesetz, Satz 2: die Genehmigung gilt als erteilt, wenn die Landesregierung nicht binnen sechs
+Monaten ab Vorlage schriftlich versagt. `abgelaufeneMonate` zählt die vollen, abgelaufenen Monate seit der Vorlage (Lesart; die
+Verschiebung des Fristendes ist nicht gerechnet). `entsprichtAbs2` ist die Wertung, ob der Vertrag den Vorgaben entspricht: Für einen
+mangelhaften oder unklaren Vertrag sagt der Wortlaut nicht, ob die Fiktion trotzdem eintritt, das Ergebnis ist `offen`. `nein` heißt:
+(noch) keine fingierte Genehmigung. Eine ausdrückliche Genehmigung ist nicht Gegenstand. -/
+def genehmigungFiktiv (abgelaufeneMonate : Nat) (innerhalbSechsMonatenVersagt : Bool) (entsprichtAbs2 : Wertung) : Wertung :=
+  if innerhalbSechsMonatenVersagt || abgelaufeneMonate < 6 then .nein
+  else if entsprichtAbs2 = .ja then .ja else .offen
+
+/-- Fiktion nach sechs Monaten: ohne schriftliche Versagung gilt die Genehmigung eines entsprechenden Vertrags als erteilt. -/
 theorem fiktion_nach_sechs_monaten :
-    genehmigungFiktiv 6 false = true ∧ genehmigungFiktiv 5 false = false := by decide
+    genehmigungFiktiv 6 false .ja = .ja ∧ genehmigungFiktiv 5 false .ja = .nein := by decide
+
+/-- Bei einem mangelhaften Vertrag lässt das Modell die Frage offen. -/
+theorem fiktion_bei_mangel_offen : genehmigungFiktiv 6 false .nein = .offen := by decide
 
 /-- Eine rechtzeitige schriftliche Versagung verhindert die Fiktion, auch nach Ablauf der sechs Monate. -/
-theorem versagung_verhindert_fiktion : genehmigungFiktiv 7 true = false := by decide
-
+theorem versagung_verhindert_fiktion : genehmigungFiktiv 7 true .ja = .nein := by decide
 
 /-- § 11 Abs 1 Steiermärkisches Rettungsdienstgesetz: Rettungsbeitrag je Einwohner ab 1. Jänner 2025, in Cent (12,00 Euro = 1 200 Cent),
 vor der jährlichen VPI-Anpassung. Die angepassten Beträge sind Eingabe. -/
@@ -114,12 +130,12 @@ ist abgerundet, die zweite trägt den Rest, so dass bei ungeradem Cent-Betrag ke
 def halbjahresraten (betragCent : Nat) : Nat × Nat :=
   (betragCent / 2, betragCent - betragCent / 2)
 
-/-- Die beiden Raten ergeben immer den ganzen Betrag. -/
-theorem raten_summe (b : Nat) : (halbjahresraten b).1 + (halbjahresraten b).2 = b := by
+/-- Ausgewiesen (eigene Rundungsregel): die beiden Raten ergeben den ganzen Betrag. -/
+theorem stmk_raten_summe (b : Nat) : (halbjahresraten b).1 + (halbjahresraten b).2 = b := by
   unfold halbjahresraten
   omega
 
-/-- Die zweite Rate ist nie kleiner als die erste. -/
+/-- Ausgewiesen (eigene Rundungsregel): die zweite Rate ist nie kleiner als die erste. -/
 theorem raten_reihenfolge (b : Nat) : (halbjahresraten b).1 ≤ (halbjahresraten b).2 := by
   unfold halbjahresraten
   omega
@@ -132,11 +148,16 @@ def anteilOrganisationCent (betragCent : Nat) : Nat :=
 def anteilNotarztCent (betragCent : Nat) : Nat :=
   betragCent * 15 / 100
 
+example : (halbjahresraten 1201).1 + (halbjahresraten 1201).2 = 1201 := stmk_raten_summe _
+example : (halbjahresraten 1201).1 ≤ (halbjahresraten 1201).2 := raten_reihenfolge _
+
 /-- Satz: Bei einem durch hundert teilbaren Betrag ergeben 85 und 15 v.H. genau den ganzen Betrag (ohne Rundung). -/
 theorem anteile_exakt (b : Nat) (h : b % 100 = 0) :
     anteilOrganisationCent b + anteilNotarztCent b = b := by
   unfold anteilOrganisationCent anteilNotarztCent
   omega
+
+example : anteilOrganisationCent 2000 + anteilNotarztCent 2000 = 2000 := anteile_exakt _ rfl
 
 /-- Beispiel: 1 200 Cent ergeben 1 020 Cent für die Organisation und 180 Cent für den Notarzt-Rechtsträger. -/
 example : anteilOrganisationCent 1200 = 1020 ∧ anteilNotarztCent 1200 = 180 := by decide
@@ -149,7 +170,7 @@ def geldstrafeHoechstens (cent : Nat) : Bool :=
   cent ≤ geldstrafeMaxCent
 
 /-- Grenze: 363 400 Cent zulässig, 363 401 nicht. -/
-theorem strafrahmen_grenzen :
+theorem stmk_strafrahmen_grenzen :
     geldstrafeHoechstens 363400 = true ∧ geldstrafeHoechstens 363401 = false := by decide
 
 /-- § 16 Abs 1 Steiermärkisches Rettungsdienstgesetz: die fünf Tatbestände der Verwaltungsübertretung (Verständigungspflicht § 13,

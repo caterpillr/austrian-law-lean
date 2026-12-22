@@ -29,22 +29,22 @@ Bei Justiz wurde nach diesem Gesetz nicht gesucht. Kein Rechtssatz in diesem Mod
 
 ## Befunde
 
+Die Sätze folgen großteils unmittelbar aus den Definitionen (ausgewiesen): Sie halten die Modellregel an ihren Grenzen fest und sind
+keine Entdeckung.
+
 * **Wortlautfrage ohne eigenen Rechtssatz (nicht als Spannung geführt):** § 5 Abs 2 sagt für lit a und lit b „jedenfalls dann nicht
-  gegeben“, wenn die Verurteilung „noch nicht getilgt ist“, ohne Ausnahme für die beschränkte Auskunft. § 5 Abs 3 nimmt für lit a und
-  Sittlichkeit die beschränkte Auskunft aus dem Ausschluss aus. Für eine nicht getilgte, aber beschränkt auskunftsfähige Verurteilung nach
-  lit a oder wegen Sittlichkeit ergäbe Abs 2 `nein`, Abs 3 nimmt diesen Fall gerade heraus. Das Modell lässt ihn offen
-  (`verlaesslichkeit_beschraenkt_offen`) und entscheidet die Frage nicht. Der Wortlaut lässt beide Lesarten zu; die offene ist die
-  einzige, die keine der beiden Vorschriften übergeht.
+  gegeben“, wenn die Verurteilung „noch nicht getilgt ist“, ohne Ausnahme für die beschränkte Auskunft. § 5 Abs 3 sagt, wann jemand wegen
+  einer Verurteilung nach lit a oder wegen Sittlichkeit nicht als verlässlich gilt, und nimmt dabei die beschränkt auskunftsfähige
+  Verurteilung aus; dass eine solche Person verlässlich wäre, sagt er nicht. Liest man Abs 3 als jüngere Regel, die diese Ausnahme auch
+  auf Abs 2 erstreckt (Fassungsgeschichte nicht geprüft), ist Abs 2 hier nicht anzuwenden, sonst gilt `nein`. Das Modell lässt den Fall
+  offen (`verlaesslichkeit_beschraenkt_offen`), außer die Wertung verneint die Verlässlichkeit ohnehin
+  (`lesartfall_wertung_nein`).
 * **Gewinnsucht schließt bei nicht getilgter Verurteilung aus, auch bei beschränkter Auskunft (`gewinnsucht_nein`,
-  `gewinnsucht_allgemein`):** Abs 3 nennt die Gewinnsucht nicht; Abs 2 lit b schon. Die Ausnahme für die beschränkte Auskunft gilt daher
-  für Gewinnsucht nicht, auch nicht zusammen mit lit a oder Sittlichkeit.
-* **Erteilung nur bei feststehenden Merkmalen (`genehmigung_ja_nur_wenn`):** Der Wortlaut nennt die Merkmale „darf nur erteilt werden,
-  wenn“, nicht die Pflicht zur Erteilung. Ob die Verlässlichkeit `ja` ist, entscheidet die Wertung `verlaesslichSonst`. Dass bei Erfüllung
-  zu erteilen ist, ist eine Lesart, kein Befund.
-* **Feststehende Voraussetzungen vor der Verlässlichkeit (`fehlt_ein_merkmal_nein`):** Die Genehmigung ist `nein`, wenn Sprache, Volljährigkeit,
-  Eignung oder Befähigung fehlen, auch bei offener Verlässlichkeit.
-* **Erteilung nur bei feststehenden Merkmalen (`genehmigung_ja_nur_wenn`):** `ja` setzt Sprache, Volljährigkeit, Eignung und Befähigung
-  voraus und, dass kein Ausschluss nach Abs 2 greift. Ob die Verlässlichkeit `ja` ist, entscheidet die Wertung `verlaesslichSonst`.
+  `gewinnsucht_allgemein`):** Abs 3 nennt die Gewinnsucht nicht; Abs 2 lit b schon.
+* **Erteilungsfähig, nicht zugesagt (`erteilungsfaehig`, `genehmigung_ja_nur_wenn`):** § 4 Abs 2 sagt „darf nur erteilt werden, wenn“.
+  `ja` heißt, dass die genannten Voraussetzungen erfüllt sind; eine Pflicht zur Erteilung folgt daraus nicht.
+* **Feststehende Voraussetzungen vor der Verlässlichkeit (`fehlt_merkmal_allgemein`):** Fehlen Sprache, Volljährigkeit, Eignung oder
+  Befähigung, ist das Ergebnis `nein`, auch bei offener Verlässlichkeit.
 
 ## Nicht modelliert
 
@@ -54,7 +54,9 @@ Bei Justiz wurde nach diesem Gesetz nicht gesucht. Kein Rechtssatz in diesem Mod
   Tatsache voraus.
 * § 4 Abs 1 (Genehmigungspflicht), § 4 Abs 3 bis 5 (Verfahren, Gesellschaften nach § 1a), § 6 (körperliche und gesundheitliche Eignung).
 * Die Schluchtenführer (§ 21 Abs 2 bis 3 verweist auf die §§ 5 und 6 entsprechend) sind nicht modelliert.
-* Die Übergangs- und Schlussbestimmungen und Materialien: nicht gelesen.
+* Die Übergangs- und Schlussbestimmungen (Anlage): Berechtigungen aus früherem Recht gelten weiter, etwa nach der Bergführerordnung
+  Autorisierte als Berg- und Schiführer und Schluchtenführer mit Berufspraxis (LGBl Nr 60/2001). Das Modell prüft nur neue Anträge.
+  Materialien nicht gelesen.
 * Die Verlässlichkeit nach § 5 Abs 1 (Persönlichkeit lässt Verantwortungsbewusstsein erwarten) ist eine Wertung des Aufrufers
   (`Antrag.verlaesslichSonst`).
 
@@ -103,10 +105,12 @@ def lesartBeschraenkt (a : Antrag) : Bool :=
 
 /-- Verlässlichkeit: ein feststehender Ausschluss nach Abs 2 ergibt `nein`, im Lesartenfall `offen`; sonst gilt die Wertung. -/
 def verlaesslichkeit (a : Antrag) : Wertung :=
-  if abs2Ausschluss a then (if lesartBeschraenkt a then Wertung.offen else Wertung.nein) else a.verlaesslichSonst
+  if abs2Ausschluss a then
+    (if lesartBeschraenkt a then (if a.verlaesslichSonst = .nein then .nein else .offen) else Wertung.nein)
+  else a.verlaesslichSonst
 
-/-- Genehmigung nach § 4 Abs 2: `ja` nur, wenn Sprache, Volljährigkeit, Eignung und Befähigung feststehen und die Verlässlichkeit bejaht ist. -/
-def genehmigung (a : Antrag) : Wertung :=
+/-- Erteilungsfähigkeit der Genehmigung nach § 4 Abs 2 (kein Anspruch): `ja` nur, wenn Sprache, Volljährigkeit, Eignung und Befähigung feststehen und die Verlässlichkeit bejaht ist. -/
+def erteilungsfaehig (a : Antrag) : Wertung :=
   if !a.sprache || !a.volljaehrigEntscheidungsfaehig || !a.koerperlichGeeignet || !a.fachlichBefaehigt then Wertung.nein
   else verlaesslichkeit a
 
@@ -124,11 +128,11 @@ def beispielAntrag : Antrag :=
     verlaesslichSonst := .ja }
 
 /-- Das Beispiel erreicht den Ausgang `ja`. -/
-theorem beispiel_genehmigung_ja : genehmigung beispielAntrag = .ja := by rfl
+theorem beispiel_genehmigung_ja : erteilungsfaehig beispielAntrag = .ja := by rfl
 
 /-- Gewinnsucht ohne Tilgung schließt aus, auch bei beschränkter Auskunft: `nein`, nicht offen. -/
 theorem gewinnsucht_nein :
-    genehmigung { beispielAntrag with gewinnsucht := true, beschraenkt := true, verlaesslichSonst := .offen } = Wertung.nein := by rfl
+    erteilungsfaehig { beispielAntrag with gewinnsucht := true, beschraenkt := true, verlaesslichSonst := .offen } = Wertung.nein := by rfl
 
 /-- Wortlautfrage: vorsätzliche Verurteilung, nicht getilgt, beschränkt auskunftsfähig, ergibt `offen` (kein `nein` und kein `ja`). -/
 theorem verlaesslichkeit_beschraenkt_offen :
@@ -151,23 +155,53 @@ theorem gewinnsucht_allgemein (a : Antrag) (hg : a.gewinnsucht = true) (hn : a.g
   simp [abs2Ausschluss, hg, hn]
 
 /-- Allsatz zu § 4 Abs 2 lit a: ohne die Sprachkenntnisse ist die Genehmigung `nein`, für jeden Antrag. -/
-theorem sprache_allgemein (a : Antrag) (h : a.sprache = false) : genehmigung a = Wertung.nein := by
-  unfold genehmigung
+theorem sprache_allgemein (a : Antrag) (h : a.sprache = false) : erteilungsfaehig a = Wertung.nein := by
+  unfold erteilungsfaehig
   simp [h]
+
+example : verlaesslichkeit { beispielAntrag with gewinnsucht := true } = Wertung.nein :=
+  gewinnsucht_allgemein _ rfl rfl
+
+example : erteilungsfaehig { beispielAntrag with sprache := false } = Wertung.nein :=
+  sprache_allgemein _ rfl
+
+/-- Verneint die Wertung die Verlässlichkeit, ist auch im Lesartfall das Ergebnis `nein` (beide Lesarten stimmen überein). -/
+theorem lesartfall_wertung_nein :
+    verlaesslichkeit { beispielAntrag with vorsaetzlichSchwer := true, beschraenkt := true, verlaesslichSonst := .nein } = Wertung.nein := by
+  decide
+
+/-- Getilgt: kein Ausschluss; Sittlichkeit ohne Tilgung und ohne beschränkte Auskunft: `nein`. -/
+example : verlaesslichkeit { beispielAntrag with vorsaetzlichSchwer := true, getilgt := true } = .ja ∧
+    verlaesslichkeit { beispielAntrag with sittlichkeit := true } = .nein := by decide
+
+/-- Allsatz zu § 4 Abs 2 lit a, b, d und e: fehlt eines dieser Merkmale, ist das Ergebnis `nein`. -/
+theorem fehlt_merkmal_allgemein (a : Antrag)
+    (h : a.sprache = false ∨ a.volljaehrigEntscheidungsfaehig = false ∨ a.koerperlichGeeignet = false ∨ a.fachlichBefaehigt = false) :
+    erteilungsfaehig a = Wertung.nein := by
+  unfold erteilungsfaehig
+  rcases h with h | h | h | h <;> simp [h]
+
+example : erteilungsfaehig { beispielAntrag with koerperlichGeeignet := false } = Wertung.nein :=
+  fehlt_merkmal_allgemein _ (Or.inr (Or.inr (Or.inl rfl)))
 
 /-- Ein fehlendes Merkmal ergibt `nein`, auch wenn die Verlässlichkeit offen ist: ohne Sprachkenntnisse. -/
 theorem fehlt_ein_merkmal_nein :
-    genehmigung { beispielAntrag with sprache := false, verlaesslichSonst := .offen } = Wertung.nein := by rfl
+    erteilungsfaehig { beispielAntrag with sprache := false, verlaesslichSonst := .offen } = Wertung.nein := by rfl
 
 /-- Erteilung nur, wenn Sprache, Volljährigkeit, Eignung und Befähigung feststehen und kein Ausschluss nach Abs 2 greift. -/
-theorem genehmigung_ja_nur_wenn (a : Antrag) (h : genehmigung a = .ja) :
+theorem genehmigung_ja_nur_wenn (a : Antrag) (h : erteilungsfaehig a = .ja) :
     a.sprache = true ∧ a.volljaehrigEntscheidungsfaehig = true ∧ a.koerperlichGeeignet = true ∧
       a.fachlichBefaehigt = true ∧ abs2Ausschluss a = false := by
-  unfold genehmigung verlaesslichkeit at h
+  unfold erteilungsfaehig verlaesslichkeit at h
   split at h
   · cases h
   · split at h
-    · split at h <;> cases h
+    · split at h
+      · split at h <;> cases h
+      · cases h
     · simp_all
+
+example : abs2Ausschluss beispielAntrag = false :=
+  (genehmigung_ja_nur_wenn _ beispiel_genehmigung_ja).2.2.2.2
 
 end AustrianLawLean.KtnBSFG.Bergfuehrer
