@@ -61,8 +61,8 @@ Sätze dieser Datei sind Gesetzessätze und Lesarten.
 
 ## Nicht modelliert
 
-* Der Begriff der unterhaltspflichtigen Person (Grundlage im Familienrecht) und der „jungen Erwachsenen“ (§ 4 B-KJHG 2013,
-  Grundsatzbestimmung, im RIS nicht abrufbar); Gegenstand der Auskunft nur im Wortlaut.
+* Der Begriff der unterhaltspflichtigen Person (Grundlage im Familienrecht) und der „jungen Erwachsenen“ (der 2. Teil bestimmt ihn nicht;
+  § 4 stand im 1. Teil, der seit 1. 1. 2020 außer Kraft ist, siehe `BKJHG/Mitteilung`); Gegenstand der Auskunft nur im Wortlaut.
 * Wie die Auskunft erteilt wird, Frist, Datenschutz (§ 40), Amtshilfe (§ 38), die Vereinbarungen nach § 42 und das gerichtliche
   Verfahren nach § 43 (Pflegschaftsgericht, kein Ersatz der Verfahrenskosten), die Beglaubigung selbst und das Personenstandsrecht
   (§ 44 Abs 2 und Abs 3 Satz 3: Übermittlungspflichten, nicht modelliert).

@@ -52,8 +52,10 @@ Landesverwaltungsgerichten zwölf Treffer, laut Kurzinformation keiner zu § 48 
   Grad auch Ehepartner, Lebensgefährten und eingetragene Partner von Elternteilen; § 33 Abs 1 WKJHG 2013 nennt nur Verwandte oder
   Verschwägerte. Der Kreis ist nicht modelliert.
 * **§ 48 nennt keine schriftliche Vereinbarung**: Das Modell kennt in Kärnten kein Vereinbarungsfeld. Abs 3 erklärt aber „die Bestimmungen
-  dieses Gesetzes“ für anwendbar (anstelle der Worte „Kinder oder Jugendliche“ tritt „junger Erwachsener“); ob eine andere Bestimmung eine
-  Vereinbarung oder einen Hilfeplan verlangt, ist nicht gelesen und nicht modelliert.
+  dieses Gesetzes“ für anwendbar (anstelle der Worte „Kinder oder Jugendliche“ tritt „junger Erwachsener“); § 46 Abs 1 verlangt
+  eine schriftliche Vereinbarung für Erziehungshilfen, mit denen die Eltern oder sonst mit der Pflege und Erziehung betraute Personen
+  einverstanden sind, § 40 Abs 1 einen Hilfeplan als Grundlage von Erziehungshilfen. Ob das über Abs 3 auch für Hilfen an junge
+  Erwachsene gilt, sagt § 48 nicht ausdrücklich; das Modell entscheidet es nicht.
 * **Fehlt eine Bedingung des Abs 1** (Erziehungshilfe bei 18, dringende Notwendigkeit), hängt die Antwort in den Beispielfällen, in denen
   alles Übrige bejaht ist, an der Lesart „wenn“ oder „nur wenn“ (`kkjhg_ohne_erziehungshilfe`, `kkjhg_dringend_nicht_notwendig`).
 * **Fortdauernde Notwendigkeit und Zustimmung** sind nach Abs 2 notwendig (`kkjhg_weiter_nein`, `kkjhg_ohne_zustimmung_nein`).
@@ -62,7 +64,7 @@ Landesverwaltungsgerichten zwölf Treffer, laut Kurzinformation keiner zu § 48 
 
 * Die Wahl der Hilfeart und die Frage, ob jemand zu den „nahen Angehörigen“ (§ 4 Z 6) gehört: nicht geführt.
 * Abs 3 (gelesen, Wortlaut oben): Die übrigen Bestimmungen des Gesetzes gelten für junge Erwachsene mit dem Austausch der Worte. Diese
-  Bestimmungen (etwa Kostenersatz, Hilfeplan, Vereinbarung) sind hier nicht gelesen und nicht modelliert.
+  Bestimmungen (etwa Hilfeplan § 40, Vereinbarung § 46, Kostentragung und Kostenersatz § 49) sind nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/

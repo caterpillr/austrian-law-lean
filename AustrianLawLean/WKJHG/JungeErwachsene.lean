@@ -22,8 +22,8 @@ Geltendmachung von Kostenersatz kann für drei Jahre rückwirkend erfolgen. […
 
 ## Lesarten
 
-* **Junger Erwachsener.** Das Gesetz definiert den Begriff in den gelesenen Paragraphen (§§ 25, 31, 33 bis 36) nicht; das Inhaltsverzeichnis
-  nennt keinen allgemeinen Begriffsparagraphen (§ 38 betrifft nur Pflegekinder; die übrigen Paragraphen sind nicht gelesen).
+* **Junger Erwachsener.** Das Gesetz bestimmt den Begriff nicht (Wortsuche im ganzen Gesetzestext, Fassung vom 14. 12. 2026); das
+  Inhaltsverzeichnis nennt keinen allgemeinen Begriffsparagraphen (§ 38 betrifft nur Pflegekinder).
   Das Modell liest ihn als Spanne vom 18. Geburtstag bis vor dem 21. Geburtstag: die Untergrenze folgt aus dem
   Stichtag des § 33 Abs 1, die Obergrenze aus § 33 Abs 2 Satz 2. **Lesart.**
 * **Zeitpunkt der Erziehungshilfe.** `erziehungshilfeBei18` ist die Bedingung in den Worten des § 33 Abs 1 („zum Zeitpunkt der

@@ -5,9 +5,10 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 Fassung: RIS, geltende Fassung vom 13. Dezember 2026, CC BY 4.0. Bundes-Kinder- und Jugendhilfegesetz 2013 (B-KJHG 2013),
 BGBl. I Nr. 69/2013, Gesetzesnummer `20008375`. § 37 steht im „2. Teil (Unmittelbar anzuwendendes Bundesrecht)“ und gilt
-unmittelbar (Dokumentnummer `NOR40218041`, Fassung ab 1. 1. 2020). Der 1. Teil (Grundsatzbestimmungen, §§ 1 bis 36) ist in der
-konsolidierten Fassung des RIS nicht abrufbar (Bestimmungsliste: nur § 0 und §§ 37 bis 47); die Ausführungsgesetze der Länder sind
-nicht Gegenstand dieses Moduls.
+unmittelbar (Dokumentnummer `NOR40218041`, Fassung ab 1. 1. 2020). Der 1. Teil (Grundsatzbestimmungen, §§ 1 bis 36) gilt
+seit 1. 1. 2020 nicht mehr: Art 151 Abs 63 Z 4 B-VG (`NOR40277967`) sagt „In den Angelegenheiten des bisherigen Art. 12 erlassene
+Grundsatzgesetze treten außer Kraft“; die konsolidierte Fassung des RIS enthält nur noch § 0 und §§ 37 bis 47. Die Landesgesetze
+sind nicht Gegenstand dieses Moduls.
 
 Zitate:
 * **§ 37 Abs 1 B-KJHG 2013:** „Ergibt sich in Ausübung einer beruflichen Tätigkeit der begründete Verdacht, dass Kinder oder
@@ -79,7 +80,7 @@ Rechtsprechung (Vfgh und Landesverwaltungsgerichte wurden nicht abgefragt); dahe
 * Welche Stelle oder Person unter welche Rolle fällt (etwa ob ein Kindergarten eine Einrichtung zur Betreuung ist): Die Rolle ist
   Eingabe, die Zuordnung trifft, wer sie setzt.
 * Wer **innerhalb** einer Einrichtung die Pflicht erfüllt (Abs 1 spricht von den „Einrichtungen“, nicht von einzelnen Beschäftigten).
-* Die Begriffe „Kind“ und „Jugendlicher“ (§ 4 B-KJHG 2013, Grundsatzbestimmung, im RIS nicht abrufbar): Das Modell führt sie als
+* Die Begriffe „Kind“ und „Jugendlicher“ (der 2. Teil bestimmt sie nicht; § 4 stand im außer Kraft getretenen 1. Teil): Das Modell führt sie als
   Tatsache `kindOderJugendlicher`.
 * Die Wertungen selbst (wann ein Verdacht „begründet“ ist, wann eine Gefährdung „erheblich“ ist und „anders nicht verhindert“
   werden kann) und die Zumutbarkeit der Mitteilung; „unverzüglich“ ist ein Parameter ohne Fristzahl.

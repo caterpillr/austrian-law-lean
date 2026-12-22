@@ -37,8 +37,8 @@ theorem frage_wien_21_nein :
 
 /-- **Frage:** Ich bin in Klagenfurt 19 Jahre alt, hatte an meinem 18. Geburtstag noch Erziehungshilfe und stimme zu. Der
 Kinder- und Jugendhilfeträger hält die Hilfe für dringend notwendig und solange nötig. Darf sie nach § 48 K-KJHG gewährt werden?
-**Antwort:** Ja. Nach § 48 allein sind die Voraussetzungen erfüllt. Ob Abs 3 über andere Bestimmungen noch etwas verlangt (etwa eine
-Vereinbarung), ist nicht gelesen und nicht modelliert. -/
+**Antwort:** Ja. Nach § 48 allein sind die Voraussetzungen erfüllt. Ob über Abs 3 auch andere Bestimmungen gelten (etwa die
+schriftliche Vereinbarung nach § 46), entscheidet das Modell nicht. -/
 theorem frage_klagenfurt_paragraph_48_ja :
     KKJHG.JungeErwachsene.hilfeMoeglich
       { alter := 19, erziehungshilfeBei18 := true, zustimmung := true,
