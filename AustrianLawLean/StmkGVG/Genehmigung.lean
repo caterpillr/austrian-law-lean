@@ -381,7 +381,7 @@ theorem beispiel_verpachtung_familie : genehmigungspflicht beispielVerpachtungVe
 
 theorem beispiel_kind_frei : genehmigungspflicht beispielKind = some nein := by decide
 
-/-- Fruchtnießung für ein Kind: ob das ein „Übertragen“ ist, bleibt offen. -/
+/-- Fruchtnießung für ein Kind: ob das ein ‚Übertragen‘ ist, bleibt offen. -/
 theorem beispiel_kind_fruchtniessung : genehmigungspflicht { beispielKind with art := .fruchtniessung } = some offen := by decide
 
 /-- 3 000 m² Gesamtausmaß sind frei, 3 001 m² nicht. -/

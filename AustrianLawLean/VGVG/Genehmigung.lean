@@ -94,7 +94,7 @@ Kein Befund, nur Entfaltung der Definitionen: `ausschluss_gdw`, `ausschluss_mach
 * § 6 Abs 1 lit c zweiter Teil (Land, Gemeinde, Bodenpolitik ohne Interessenabwägung): nicht modelliert. Ein Grundstück,
   das zugleich land- und forstwirtschaftlich ist, ist nicht modelliert.
 * § 7 Abs 2 (Notare, Firmenbuch): nicht modelliert.
-* § 8 Abs 1 lit b mit § 15a: nur als Tatsache „Erklärung beigelegt“. § 8 Abs 2 „soweit“: ein teilweises Entgegenstehen
+* § 8 Abs 1 lit b mit § 15a: nur als Tatsache ‚Erklärung beigelegt‘. § 8 Abs 2 „soweit“: ein teilweises Entgegenstehen
   eines Staatsvertrags ist nicht modelliert.
 * § 6a (Erklärungspflicht bei unbebauten Baugrundstücken) und §§ 10 bis 32 (Auflagen, Behörden, Verfahren, Versteigerung,
   Erbschaft, Grundbuch, Strafen): nicht modelliert, auch nicht § 27 (ohne Genehmigung darf das Rechtsgeschäft nicht
