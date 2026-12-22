@@ -15,6 +15,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/Eigentum.lean",
+        "AustrianLawLean/EO/Geldsicherung379.lean",
         "AustrianLawLean/EO/Verwertung269.lean",
         "AustrianLawLean/Faelle/EBike.lean"
       ]
@@ -7224,7 +7225,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-14",
       "dateien": [
-        "AustrianLawLean/ABGB/BestandZins.lean"
+        "AustrianLawLean/ABGB/BestandZins.lean",
+        "AustrianLawLean/EO/Geldsicherung379.lean"
       ]
     },
     {
@@ -14520,7 +14522,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/PfandErwerbArten.lean"
+        "AustrianLawLean/ABGB/PfandErwerbArten.lean",
+        "AustrianLawLean/EO/Geldsicherung379.lean"
       ]
     },
     {
