@@ -64,7 +64,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382k (0 Treffer). Die Recht
 
 **Annahmen:**
 
-* **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `auftrag382kNach` und `auftrag382k` prüfen das, die übrigen Funktionen setzen es voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
+* **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `auftrag382kNach`, `auftrag382k`, `faellig382kNach` und `faellig382k` prüfen das, die übrigen Funktionen setzen es voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚hat … aufzutragen‘ = Pflicht; ‚auf Antrag‘ = notwendig; die übrigen Voraussetzungen ohne ‚nur‘: fehlt eine, ‚nicht geregelt‘ (beim Untermietverhältnis nach RS0132650 ‚ausgeschlossen‘). ‚Bescheinigt‘ die Pflichtverletzung: Wertung.
 * Die Fläche steht in Hundertstel Quadratmetern, Beträge in Cent je Monat bzw. je Quadratmeter. Die valorisierten Beträge des § 45 sind eine Eingabe (`Satz45`); die Beispiele verwenden `betraegeAb2023`, ob später eine Anpassung kundgemacht ist, wurde nicht geprüft.
 * Der Vergleich des Satzes 2 (‚unter‘) ist streng; bei Geschäftsräumlichkeiten unter der Schwelle des § 45 Abs 2 sind es zwei Drittel des nach § 16 Abs 1 und 9 MRG zulässigen Betrags (Eingabe).
@@ -74,7 +74,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382k (0 Treffer). Die Recht
 
 `tools/mutiere.py` (22. Dezember 2026): 80 Mutanten, 76 gültig, 72 getötet, 4 überlebt, 4 ungültig. Die Überlebenden sind gleichwertig: `mrgUnterliegt382k` und `auftrag382k` negieren die Zinsbildung nur in der Wortlautsicht, die sie nicht liest; die beiden übrigen vertauschen die Sichten in der symmetrischen Zusammenführung `beide5b` (`mrgUnterliegt382k`, `faellig382k`). Ein Handmutant (`faellig382k` allein nach der Rechtsprechung) bricht `faellig382k_beispiele`.
 
-Übergangsrecht ergänzt (22. Dezember 2026), nur `auftrag382kNach`, `auftrag382k`: 10 Mutanten, 7 gültig, 6 getötet, 1 überlebt, 3 ungültig. Überlebende gleichwertig (Zinsbildung in der Wortlautsicht, die sie nicht liest). Ein Handmutant am Stichtag: getötet.
+Übergangsrecht ergänzt (22. Dezember 2026), nur `auftrag382kNach`, `auftrag382k`: 10 Mutanten, 7 gültig, 6 getötet, 1 überlebt, 3 ungültig. Überlebende gleichwertig (Zinsbildung in der Wortlautsicht, die sie nicht liest). Ein Handmutant am Stichtag: getötet. Nach dem Review `faellig382kNach`, `faellig382k`: 8 Mutanten, 7 gültig, 6 getötet, 1 überlebt (`beide5b` vertauscht, gleichwertig), 1 ungültig. Ein Handmutant (Stichtag entfernt) bricht `faellig382k_stichtag`.
 
 ## Nicht modelliert
 
@@ -209,10 +209,10 @@ def kategorieBescheinigt382k (wohnung inUrkunde : Bool) : Wertung :=
 
 /-! ## Beginn -/
 
-/-- **Beginn (je Sicht):** Kann ein Zins, der an diesem Tag fällig wird, als einstweiliger Zins aufgetragen werden? Der **Wortlaut** nennt keinen Beginn. Nach der **Rechtsprechung** nicht für vor dem Antrag fällige Zinse (OGH RS0120412), für später fällige ja; am Antragstag widersprechen RS0120412 (‚frühester Zeitpunkt‘) und RWZ0000106 (‚nach Antragstellung fällige‘) einander: ‚offen‘. ‚für die Dauer des anhängigen … Verfahrens‘ (OGH RS0120412): nach seinem Ende nicht mehr; am Tag des Endes ‚offen‘. Ein Ende vor dem Antrag schließt damit jeden Zins aus.
+/-- **Beginn (je Sicht):** Kann ein Zins, der an diesem Tag fällig wird, als einstweiliger Zins aufgetragen werden? Der **Wortlaut** nennt keinen Beginn. Nach der **Rechtsprechung** nicht für vor dem Antrag fällige Zinse (OGH RS0120412), für später fällige ja; am Antragstag widersprechen RS0120412 (‚frühester Zeitpunkt‘) und RWZ0000106 (‚nach Antragstellung fällige‘) einander: ‚offen‘. ‚für die Dauer des anhängigen … Verfahrens‘ (OGH RS0120412): nach seinem Ende nicht mehr; am Tag des Endes ‚offen‘. Ein Ende vor dem Antrag schließt damit jeden Zins aus. Antrag bis 30. Juni 2021 eingelangt: altes Recht, ‚nicht geregelt‘ (§ 502 Abs 7).
     * @key 10001700/p382k/abs2/satz1 -/
 def faellig382kNach (s : Sicht5b) (antrag : KalenderTag) (verfahrensende : Option KalenderTag) (faellig : KalenderTag) : Ausgang :=
-  match s with
+  verfuegung502 (some antrag) <| match s with
   | .wortlaut => .nichtGeregelt
   | .rechtsprechung =>
     if faellig.val.toTag < antrag.val.toTag || verfahrensende.any (·.val.toTag < faellig.val.toTag) then .ausgeschlossen
@@ -311,6 +311,14 @@ theorem umsatzsteuer382k_beispiele :
     mitUmsatzsteuer382k .abwaerts false 10 15615 = 15615 ∧
     vorsteuerEntlastung382k true = .besteht ∧ vorsteuerEntlastung382k false = .nichtGeregelt ∧
     kategorieBescheinigt382k true true = .ja ∧ kategorieBescheinigt382k false true = .offen ∧ kategorieBescheinigt382k true false = .offen := by decide
+
+/-- **Grenze des § 502 Abs 7 beim Beginn:** Zins fällig am 5. August 2021. Antrag vom 30. Juni 2021 in beiden Sichten ‚nicht geregelt‘; vom 1. Juli 2021 nach der Rechtsprechung zuzusprechen, zusammen `offen`. Auch ein vor dem alten Antrag fälliger Zins ist nicht ausgeschlossen, sondern ‚nicht geregelt‘. -/
+theorem faellig382k_stichtag :
+    faellig382kNach .rechtsprechung (kt 2021 6 30) none (kt 2021 8 5) = .nichtGeregelt ∧
+    faellig382k (kt 2021 6 30) none (kt 2021 8 5) = .nichtGeregelt ∧
+    faellig382k (kt 2021 6 30) none (kt 2021 6 5) = .nichtGeregelt ∧
+    faellig382kNach .rechtsprechung (kt 2021 7 1) none (kt 2021 8 5) = .besteht ∧
+    faellig382k (kt 2021 7 1) none (kt 2021 8 5) = .offen := by decide
 
 /-- **Beginn (Beispiele):** Vor dem Antrag offen zwischen Wortlaut und Rechtsprechung; nach der Rechtsprechung ausgeschlossen, am Antragstag offen, danach ja, bis zum Ende des Verfahrens (an diesem Tag offen). -/
 theorem faellig382k_beispiele :

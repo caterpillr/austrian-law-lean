@@ -18,7 +18,8 @@ wegen ihres laufenden Unterhalts (400 Euro) und eines Rückstands von 1 000 Euro
 1 308,39 Euro. Jonas betreibt kein Unternehmen, er ist Verbraucher.
 
 Wie viel darf die Bank pfänden, wie viel Lena, und wie ist es bei den Sonderzahlungen? Dann wird Jonas
-zahlungsunfähig und beantragt am 4. Dezember 2026 (Rechtsstand dieses Falls) die Schuldenregulierung: Er
+zahlungsunfähig und beantragt am 4. Dezember 2026 (Rechtsstand dieses Falls; die Exekutionsanträge sind
+nach dem 30. Juni 2021 bei Gericht eingelangt, § 502 Abs 1 Satz 2 EO) die Schuldenregulierung: Er
 bietet einen Zahlungsplan über sieben Jahre an. Die Gesamtschulden betragen 80 000 Euro (Bank 60 000
 Euro, übrige Gläubiger 20 000 Euro); alle Gläubiger sind bei der Tagsatzung anwesend. Die Bank stimmt
 nicht zu. Was folgt, und welche Dauer steht ihm als Verbraucher offen? Wäre alles anders, wenn er vor
