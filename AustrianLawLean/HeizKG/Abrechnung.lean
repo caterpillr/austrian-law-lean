@@ -90,12 +90,14 @@ Abfrage `ris.py judikatur "HeizKG" --gericht Justiz` (32 Treffer, die ersten zeh
   rücken nach der Zivilrechtsregel (`Grundlagen.Fristende`, `Regel.zivilrecht`); der Kalender ist Eingabe.
 * **Sechs Monate, Auflagebeginn zählt (`rechtzeitig_beispiele`):** Für die Periode 1. Jänner bis 31.
   Dezember 2026 muss die Auflage der Abrechnung spätestens am 30. Juni 2027 beginnen; am 1. Juli 2027
-  ist sie verspätet (§ 17 Abs 1 Satz 2: Beginn der Auflagefrist ist maßgeblich).
+  ist sie verspätet (§ 17 Abs 1 Satz 2: Beginn der Auflagefrist ist maßgeblich). Eine Auflage vor dem Ablauf der
+  Periode ist `offen`, nicht verspätet.
 * **Späte Abrechnung verschiebt die Rückzahlung nicht (`massgebliche_abrechnung_hoechstens_frist`):**
   Für die Frist von zwei Monaten zur Rückerstattung zählt spätestens der Tag, an dem die Abrechnung hätte
   gelegt werden müssen (§ 21 Abs 3 Satz 2). Eine Abrechnung am 15. September 2027 lässt die zwei Monate
   schon am 30. August 2027 enden (`rueckzahlung_beispiele`).
-* **Einwendungen binnen sechs Monaten (`genehmigung_beispiele`):** Wer nach sechs Monaten oder ohne
+* **Einwendungen binnen sechs Monaten (`genehmigung_beispiele`):** Solange die Frist am Stichtag läuft, ist noch
+  offen (`nochOffen`); wer nach sechs Monaten oder ohne
   schriftliche Begründung einwendet, hat die Abrechnung nicht verhindert; sie gilt als genehmigt. Ist die
   Abrechnung nicht gehörig gelegt, gibt es keine Genehmigung.
 * **Wechsel mitten in der Periode (`wechselanteile_summe_le`):** Gleich hohe Monatsanteile für den
@@ -218,12 +220,13 @@ def abrechnungsfrist (k : Fristkalender) (periodenEnde : Tag) : Ende :=
   Regel.zivilrecht.ende k (Datum.toTag (Tag.fristende periodenEnde 6))
 
 /-- § 17 Abs 1: Die Abrechnung ist rechtzeitig gelegt, wenn der Beginn der Auflagefrist (§ 19 Abs 3)
-    innerhalb von sechs Monaten nach Ablauf der Periode liegt.
+    innerhalb von sechs Monaten nach Ablauf der Periode liegt. „Spätestens“ sagt nichts über eine Abrechnung, die
+    vor dem Ablauf der Periode aufgelegt wird: `offen`.
 
     @key p17/abs1/satz2 -/
 def rechtzeitig (k : Fristkalender) (periodenEnde auflageBeginn : Tag) : Wertung :=
   if Datum.lt periodenEnde auflageBeginn then (abrechnungsfrist k periodenEnde).rechtzeitig (Datum.toTag auflageBeginn)
-  else .nein
+  else .offen
 
 /-- § 17 Abs 2: Die Abrechnung umfasst, was in der Periode fällig wird (beide Grenztage).
 
@@ -241,19 +244,23 @@ inductive Abgrenzung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 17 Abs 3 Satz 1 und 2: die Bevorratungsregel gilt erst seit 5. Juni 2021. Ob die Kosten überwiegend einer anderen
+/-- § 17 Abs 3 Satz 1 und 2: die Bevorratungsregel gilt erst seit 5. Juni 2021 (die Vorfassung `NOR12078889` kannte
+    nur Satz 1). Ob die Kosten überwiegend einer anderen
     Periode zuzuordnen sind, ist Wertung; ein Nein schließt die Abgrenzung nicht aus (der Satz sagt nicht „nur“).
 
     @key p17/abs3/satz1-2 -/
 def rechnungsabgrenzung (periodenBeginn periodenEnde : Datum) (bevorratung : Bool) (ueberwiegendAndere : Wertung) : Abgrenzung :=
-  if bevorratung then
-    match abrechnungsrecht periodenBeginn periodenEnde with
-    | .geltend => .muss
-    | _ => .offen
-  else match ueberwiegendAndere with
+  let nachSatz1 : Abgrenzung :=
+    match ueberwiegendAndere with
     | .ja => .darf
     | .nein => .nichtGeregelt
     | .offen => .offen
+  if bevorratung then
+    match abrechnungsrecht periodenBeginn periodenEnde with
+    | .geltend => .muss
+    | .vorfassung => nachSatz1
+    | .offen => .offen
+  else nachSatz1
 
 /-- § 17 Abs 3 Satz 3: Abgegrenzte Kosten sind in der Abrechnung ersichtlich zu machen. `none`: nichts abgegrenzt.
 
@@ -267,7 +274,8 @@ theorem abrechnung_umfang_beispiele :
     gehoertInAbrechnung ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ ⟨2024, 12, 31⟩ = false ∧
     gehoertInAbrechnung ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ ⟨2026, 1, 1⟩ = false ∧
     rechnungsabgrenzung ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ true .nein = .muss ∧
-    rechnungsabgrenzung ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ true .nein = .offen ∧
+    rechnungsabgrenzung ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ true .nein = .nichtGeregelt ∧
+    rechnungsabgrenzung ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ true .ja = .darf ∧
     rechnungsabgrenzung ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ false .ja = .darf ∧
     rechnungsabgrenzung ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ false .nein = .nichtGeregelt ∧
     rechnungsabgrenzung ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ false .offen = .offen ∧
@@ -308,23 +316,23 @@ def istAdressat (r : Rolle) (gemeinschaftIstAbgeber : Bool) : Bool :=
 theorem verwalter_nie_adressat (b : Bool) : istAdressat .verwalter b = false := rfl
 
 /-- Periode 1. Jänner bis 31. Dezember 2026: Die Frist endet am 30. Juni 2027; Auflagebeginn am 30. Juni ist
-    rechtzeitig, am 1. Juli nicht, vor dem Ende der Periode (am 1. Dezember) nicht möglich. Periode bis 31. Dezember 2028:
+    rechtzeitig, am 1. Juli nicht, vor dem Ende der Periode (am 1. Dezember) offen. Periode bis 31. Dezember 2028:
     der 30. Juni 2029 ist ein Samstag, die Frist endet am Montag, 2. Juli. Vier Wochen genügen, 27 Tage nicht. -/
 theorem rechtzeitig_beispiele :
     abrechnungsfrist (argKalender .offen) ⟨2026, 12, 31⟩ = .am (Datum.toTag ⟨2027, 6, 30⟩) ∧
     rechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 6, 30⟩ = .ja ∧
     rechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2027, 7, 1⟩ = .nein ∧
-    rechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2026, 12, 1⟩ = .nein ∧
+    rechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2026, 12, 1⟩ = .offen ∧
     rechtzeitig (argKalender .offen) ⟨2028, 12, 31⟩ ⟨2029, 7, 2⟩ = .ja ∧
     rechtzeitig (argKalender .offen) ⟨2028, 12, 31⟩ ⟨2029, 7, 3⟩ = .nein ∧
     auflageAusreichend 28 = true ∧ auflageAusreichend 27 = false ∧
     zwangsstrafeZulaessig 1000000 = true ∧ zwangsstrafeZulaessig 1000001 = false := by
   decide
 
-/-- Eine Auflage am letzten Tag der Periode ist noch keine nach ihrem Ablauf; eine Periode von 2021 mit Bevorratung
-    bleibt beim Abgrenzen offen. -/
+/-- Eine Auflage am letzten Tag der Periode ist noch keine nach ihrem Ablauf (offen, nicht verspätet); eine Periode von
+    2021 mit Bevorratung bleibt beim Abgrenzen offen. -/
 theorem rechtzeitig_und_abgrenzung_grenzen :
-    rechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = .nein ∧
+    rechtzeitig (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2026, 12, 31⟩ = .offen ∧
     rechnungsabgrenzung ⟨2021, 1, 1⟩ ⟨2021, 12, 31⟩ true .nein = .offen := by decide
 
 /-- Adressaten: Abgeber ja, Verwalter nein, Eigentümergemeinschaft nur als Abgeber. -/
@@ -372,27 +380,33 @@ def nachzahlungBis (k : Fristkalender) (abrechnung : Tag) : Ende :=
 
 /-- § 21 Abs 6 und § 25 Abs 4: Die Nachforderung ist binnen einer Ausschlussfrist von einem Jahr nach Ablauf der
     Periode geltend zu machen; ein Verfahren, das sie hemmt (`hemmung`: Anhängigkeit und Abschluss, aus
-    `HeizKG.Verfahren.hemmung`), verlängert sie um seine Dauer, soweit es vor dem Fristende anhängig wird. Ob der erste
-    oder letzte Verfahrenstag mitzählt, sagt das Gesetz nicht: Zwischen den beiden Zählungen ist die Antwort `offen`. Vor
-    dem Ablauf der Periode sagt Abs 6 nichts.
+    `HeizKG.Verfahren.hemmung`), verlängert sie um seine Dauer, soweit es vor dem Ende der Frist anhängig wird; endet die
+    Frist auf einem freien Tag, zählt das verschobene Ende (§ 903 ABGB). Ob der erste oder letzte Verfahrenstag mitzählt,
+    sagt das Gesetz nicht: Zwischen den beiden Zählungen ist die Antwort `offen`. Vor dem Ablauf der Periode sagt Abs 6
+    nichts.
 
     @key p21/abs6/satz1 -/
 def nachforderungInFrist (k : Fristkalender) (periodenEnde geltendGemacht : Tag) (hemmung : Option (Tag × Tag)) : Wertung :=
   let basis := Datum.toTag (Tag.fristende periodenEnde 12)
-  let dauer : Nat := match hemmung with
-    | some (anhaengig, abschluss) =>
-      if Datum.toTag anhaengig ≤ basis then Datum.toTag abschluss - max (Datum.toTag anhaengig) (Datum.toTag periodenEnde + 1)
-      else 0
-    | none => 0
-  let zusatz : Nat := match hemmung with
-    | some (anhaengig, abschluss) => if Datum.toTag anhaengig ≤ basis ∧ Datum.toTag periodenEnde < Datum.toTag abschluss then 1 else 0
-    | none => 0
-  if Datum.le geltendGemacht periodenEnde then .offen
-  else match (Regel.zivilrecht.ende k (basis + dauer)).rechtzeitig (Datum.toTag geltendGemacht) with
+  let bis (ende dauer : Nat) : Wertung := (Regel.zivilrecht.ende k (ende + dauer)).rechtzeitig (Datum.toTag geltendGemacht)
+  let ohne : Wertung := bis basis 0
+  let mit (anhaengig abschluss : Tag) : Wertung :=
+    let ab := max basis (Datum.toTag anhaengig)
+    let dauer := Datum.toTag abschluss - max (Datum.toTag anhaengig) (Datum.toTag periodenEnde + 1)
+    let zusatz : Nat := if Datum.toTag periodenEnde < Datum.toTag abschluss then 1 else 0
+    match bis ab dauer with
     | .ja => .ja
-    | _ => match (Regel.zivilrecht.ende k (basis + dauer + zusatz)).rechtzeitig (Datum.toTag geltendGemacht) with
+    | _ => match bis ab (dauer + zusatz) with
       | .nein => .nein
       | _ => .offen
+  if Datum.le geltendGemacht periodenEnde then .offen
+  else match hemmung with
+    | none => ohne
+    | some (anhaengig, abschluss) =>
+      match (Regel.zivilrecht.ende k basis).rechtzeitig (Datum.toTag anhaengig) with
+      | .ja => mit anhaengig abschluss
+      | .nein => ohne
+      | .offen => if mit anhaengig abschluss = ohne then ohne else .offen
 
 /-- § 21 Abs 4: „ab dem Ablauf der Abrechnungsperiode“: der erste Zinstag ist der Tag nach dem letzten Tag der Periode.
 
@@ -440,6 +454,13 @@ theorem hemmung_grenztage :
     nachforderungInFrist (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2028, 2, 1⟩ (some (⟨2027, 12, 31⟩, ⟨2028, 2, 1⟩)) = .ja ∧
     nachforderungInFrist (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2028, 2, 2⟩ (some (⟨2027, 12, 31⟩, ⟨2028, 2, 1⟩)) = .offen ∧
     nachforderungInFrist (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2028, 1, 1⟩ (some (⟨2026, 11, 1⟩, ⟨2026, 12, 31⟩)) = .nein := by
+  decide
+
+/-- Periode 2027: Die Frist endet rechnerisch am Sonntag, 31. Dezember 2028, tatsächlich am Dienstag, 2. Jänner 2029.
+    Ein Verfahren, das an diesem Tag anhängig wird, hemmt noch; eines vom 3. Jänner nicht. -/
+theorem hemmung_verschobenes_ende :
+    nachforderungInFrist (argKalender .offen) ⟨2027, 12, 31⟩ ⟨2029, 2, 1⟩ (some (⟨2029, 1, 2⟩, ⟨2029, 2, 1⟩)) = .ja ∧
+    nachforderungInFrist (argKalender .offen) ⟨2027, 12, 31⟩ ⟨2029, 2, 1⟩ (some (⟨2029, 1, 3⟩, ⟨2029, 2, 1⟩)) = .nein := by
   decide
 
 /-- Beispiel aus Issue #61 mit beiden Bezugsgrößen nebeneinander. Vorauszahlungen 1700, Abrechnungssumme 1469,
@@ -530,6 +551,8 @@ inductive Genehmigung where
   | nichtGenehmigt
   /-- Die Abrechnung wurde nicht gehörig gelegt: § 24 setzt eine „gehörig gelegte“ Abrechnung voraus. -/
   | nichtGehoerigGelegt
+  /-- Die sechs Monate laufen am Stichtag noch: Einwendungen sind noch möglich. -/
+  | nochOffen
   /-- Das Fristende hängt vom Karfreitag ab. -/
   | offen
   deriving DecidableEq, Repr
@@ -539,40 +562,49 @@ def einwendungsfrist (k : Fristkalender) (rechnungslegung : Tag) : Ende :=
   Regel.zivilrecht.ende k (Datum.toTag (Tag.fristende rechnungslegung 6))
 
 /-- § 24: `einwendung` ist der Tag der Einwendung (falls erhoben), `schriftlichBegruendet` die Form;
-    `rechnungslegung` der Tag der Rechnungslegung (Beginn der Auflagefrist). Das Fristende auf einem freien Tag rückt.
+    `rechnungslegung` der Tag der Rechnungslegung (Beginn der Auflagefrist), `stichtag` der Tag, nach dem gefragt wird.
+    Ohne wirksame Einwendung gilt die Abrechnung erst nach dem Ende der sechs Monate als genehmigt, vorher ist noch
+    offen. Das Fristende auf einem freien Tag rückt.
 
     @key p24/t1 -/
 def genehmigung (k : Fristkalender) (gehoerigGelegt : Bool) (rechnungslegung : Tag) (einwendung : Option Tag)
-    (schriftlichBegruendet : Bool) : Genehmigung :=
+    (schriftlichBegruendet : Bool) (stichtag : Tag) : Genehmigung :=
+  let ohneEinwendung : Genehmigung :=
+    match (einwendungsfrist k rechnungslegung).rechtzeitig (Datum.toTag stichtag) with
+    | .ja => .nochOffen
+    | .nein => .genehmigt
+    | .offen => .offen
   if !gehoerigGelegt then .nichtGehoerigGelegt
   else match einwendung with
-    | none => .genehmigt
+    | none => ohneEinwendung
     | some t =>
-      if !schriftlichBegruendet || !Datum.le rechnungslegung t then .genehmigt
+      if !schriftlichBegruendet || !Datum.le rechnungslegung t then ohneEinwendung
       else match (einwendungsfrist k rechnungslegung).rechtzeitig (Datum.toTag t) with
         | .ja => .nichtGenehmigt
-        | .nein => .genehmigt
+        | .nein => ohneEinwendung
         | .offen => .offen
 
 /-- Rechnungslegung am 30. Juni 2027: Einwendung am 30. Dezember 2027 wahrt, am 31. Dezember nicht (sechs Monate sind
-    der 30. Dezember); ohne Begründung nicht; ohne Einwendung gilt die Abrechnung als genehmigt; nicht gehörig gelegte
-    Abrechnung wird nicht genehmigt. Bei Rechnungslegung am 15. Juli 2027 ist der 15. Jänner 2028 ein Samstag: Die
-    Frist endet am Montag, 17. Jänner. -/
+    der 30. Dezember); ohne Begründung nicht; ohne Einwendung gilt die Abrechnung nach dem Ende der Frist als genehmigt,
+    am letzten Tag ist noch offen; nicht gehörig gelegte Abrechnung wird nicht genehmigt. Bei Rechnungslegung am
+    15. Juli 2027 ist der 15. Jänner 2028 ein Samstag: Die Frist endet am Montag, 17. Jänner. -/
 theorem genehmigung_beispiele :
-    genehmigung (argKalender .offen) true ⟨2027, 6, 30⟩ (some ⟨2027, 12, 30⟩) true = .nichtGenehmigt ∧
-    genehmigung (argKalender .offen) true ⟨2027, 6, 30⟩ (some ⟨2027, 12, 31⟩) true = .genehmigt ∧
-    genehmigung (argKalender .offen) true ⟨2027, 6, 30⟩ (some ⟨2027, 12, 30⟩) false = .genehmigt ∧
-    genehmigung (argKalender .offen) true ⟨2027, 6, 30⟩ (some ⟨2027, 6, 29⟩) true = .genehmigt ∧
-    genehmigung (argKalender .offen) true ⟨2027, 6, 30⟩ none true = .genehmigt ∧
-    genehmigung (argKalender .offen) false ⟨2027, 6, 30⟩ none true = .nichtGehoerigGelegt ∧
-    genehmigung (argKalender .offen) true ⟨2027, 7, 15⟩ (some ⟨2028, 1, 17⟩) true = .nichtGenehmigt ∧
-    genehmigung (argKalender .offen) true ⟨2027, 7, 15⟩ (some ⟨2028, 1, 18⟩) true = .genehmigt := by
+    genehmigung (argKalender .offen) true ⟨2027, 6, 30⟩ (some ⟨2027, 12, 30⟩) true ⟨2028, 2, 1⟩ = .nichtGenehmigt ∧
+    genehmigung (argKalender .offen) true ⟨2027, 6, 30⟩ (some ⟨2027, 12, 31⟩) true ⟨2028, 2, 1⟩ = .genehmigt ∧
+    genehmigung (argKalender .offen) true ⟨2027, 6, 30⟩ (some ⟨2027, 12, 30⟩) false ⟨2028, 2, 1⟩ = .genehmigt ∧
+    genehmigung (argKalender .offen) true ⟨2027, 6, 30⟩ (some ⟨2027, 6, 29⟩) true ⟨2028, 2, 1⟩ = .genehmigt ∧
+    genehmigung (argKalender .offen) true ⟨2027, 6, 30⟩ none true ⟨2027, 12, 30⟩ = .nochOffen ∧
+    genehmigung (argKalender .offen) true ⟨2027, 6, 30⟩ none true ⟨2027, 12, 31⟩ = .genehmigt ∧
+    genehmigung (argKalender .offen) true ⟨2027, 6, 30⟩ (some ⟨2027, 7, 1⟩) false ⟨2027, 7, 2⟩ = .nochOffen ∧
+    genehmigung (argKalender .offen) false ⟨2027, 6, 30⟩ none true ⟨2028, 2, 1⟩ = .nichtGehoerigGelegt ∧
+    genehmigung (argKalender .offen) true ⟨2027, 7, 15⟩ (some ⟨2028, 1, 17⟩) true ⟨2028, 2, 1⟩ = .nichtGenehmigt ∧
+    genehmigung (argKalender .offen) true ⟨2027, 7, 15⟩ (some ⟨2028, 1, 18⟩) true ⟨2028, 2, 1⟩ = .genehmigt := by
   decide
 
 /-- Wer rechtzeitig und schriftlich begründet einwendet, verhindert die Genehmigung. -/
-theorem rechtzeitige_einwendung_verhindert (k : Fristkalender) (r t : Tag) (hr : Datum.le r t = true)
+theorem rechtzeitige_einwendung_verhindert (k : Fristkalender) (r t s : Tag) (hr : Datum.le r t = true)
     (h : (einwendungsfrist k r).rechtzeitig (Datum.toTag t) = .ja) :
-    genehmigung k true r (some t) true = .nichtGenehmigt := by
+    genehmigung k true r (some t) true s = .nichtGenehmigt := by
   simp [genehmigung, hr, h]
 
 end AustrianLawLean.HeizKG.Abrechnung

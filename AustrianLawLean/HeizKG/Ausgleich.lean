@@ -227,16 +227,23 @@ theorem methode_beispiele :
     zwischenermittlungGenuegt ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ .andere .ja = none ∧
     zwischenermittlungGenuegt ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ .zwischenablesung .ja = none := by decide
 
+/-- Gleich hohe monatliche Anteile: (scheidender, neuer). -/
+def monatsteile (kosten monateScheidend periodenMonate : Nat) : Nat × Nat :=
+  (monatsanteil kosten monateScheidend periodenMonate, monatsanteil kosten (periodenMonate - monateScheidend) periodenMonate)
+
 /-- § 23 Abs 2 Satz 2, Abs 3 Satz 2, Abs 4 Satz 2: Die verbrauchsunabhängigen Kosten werden nach gleich hohen
-    monatlichen Anteilen berechnet: (scheidender, neuer).
+    monatlichen Anteilen berechnet: (scheidender, neuer). `none`: keine sicher geltende Fassung (die Vorfassung
+    `NOR12078895` kennt diese Regel nicht).
 
     @key p23/abs2/satz2, p23/abs3/satz2, p23/abs4/satz2 -/
-def unabhaengigeTeile (kosten monateScheidend periodenMonate : Nat) : Nat × Nat :=
-  (monatsanteil kosten monateScheidend periodenMonate, monatsanteil kosten (periodenMonate - monateScheidend) periodenMonate)
+def unabhaengigeTeile (periodenBeginn periodenEnde : Datum) (kosten monateScheidend periodenMonate : Nat) :
+    Option (Nat × Nat) :=
+  if abrechnungsrecht periodenBeginn periodenEnde ≠ .geltend then none
+  else some (monatsteile kosten monateScheidend periodenMonate)
 
 /-- Nie mehr als die Kosten. -/
 theorem monatsteile_summe_le (kosten m p : Nat) (h : m ≤ p) :
-    (unabhaengigeTeile kosten m p).1 + (unabhaengigeTeile kosten m p).2 ≤ kosten :=
+    (monatsteile kosten m p).1 + (monatsteile kosten m p).2 ≤ kosten :=
   Abrechnung.wechselanteile_summe_le kosten m p h
 
 /-- § 23 Abs 5 Satz 1 und 2: Ein Fehlbetrag (Überschuss) trifft (gehört) den, in dessen Nutzungszeitraum er angefallen
@@ -248,16 +255,17 @@ def zuordnung (angefallen wechselTag : Datum) : Partei := if Datum.lt angefallen
 /-- Am Tag vor dem Wechsel der scheidende, am Wechseltag der neue. -/
 theorem schuldner_beispiele :
     zuordnung ⟨2025, 5, 31⟩ ⟨2025, 6, 1⟩ = .scheidend ∧ zuordnung ⟨2025, 6, 1⟩ ⟨2025, 6, 1⟩ = .neu ∧
-    unabhaengigeTeile 120000 5 12 = (50000, 70000) := by decide
+    unabhaengigeTeile ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ 120000 5 12 = some (50000, 70000) ∧
+    unabhaengigeTeile ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ 120000 5 12 = none := by decide
 
 /-- § 23 Abs 5 Satz 3: Ohne Zwischenermittlung ist der Verbrauch nach gleich hohen monatlichen Anteilen zu
     berücksichtigen, und nur, soweit der Wechsel in der der Rechnungslegung unmittelbar vorangegangenen Periode lag.
-    `none`: der Wechsel lag nicht darin.
+    `none`: der Wechsel lag nicht darin. Die Vorfassung (`NOR12078895`, Abs 2) hat verglichen dieselbe Regel.
 
     @key p23/abs5/satz3 -/
 def verbrauchOhneZwischenermittlung (betrag monateScheidend periodenMonate : Nat) (wechselInVorperiode : Bool) :
     Option (Nat × Nat) :=
-  if wechselInVorperiode then some (unabhaengigeTeile betrag monateScheidend periodenMonate) else none
+  if wechselInVorperiode then some (monatsteile betrag monateScheidend periodenMonate) else none
 
 /-- Wechsel in der Vorperiode: 5 und 7 Monate; sonst nichts. -/
 theorem ohne_zwischenermittlung_beispiele :

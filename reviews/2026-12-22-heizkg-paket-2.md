@@ -29,15 +29,21 @@ Kein `sorry`, `axiom`, `native_decide`, `#exit`, `debug.` oder `implemented_by`.
 | Modul / Norm | Vorher | Nachher | Bestimmung |
 |---|---|---|---|
 | `Faelle/Heizkostenabrechnung`, `einwendung_frist` | Fristende 15. 1. 2028 (Samstag); am 16. 1. 2028 genehmigt | Fristende 17. 1. 2028; am 17. 1. nicht, am 18. 1. genehmigt | § 24 HeizKG, § 903 ABGB, Art 5 EuFrÜb |
-| `Fragen`, `frage_standard_aufteilung` | ‚Ja, 70 vH‘ ohne Vorbehalt | nur für Perioden ab 31. 12. 2021 ohne Ausspruch | § 29 Abs 10, § 5 Abs 2 |
+| `Fragen`, `frage_standard_aufteilung` (Beispiel Altperiode 2020 statt 2021) | ‚Ja, 70 vH‘ ohne Vorbehalt | nur für Perioden ab 31. 12. 2021 ohne Ausspruch | § 29 Abs 10, § 5 Abs 2 |
 | `Fragen`, `frage_neunzig_prozent` | ‚Wohnungseigentümer und Hausverwaltung‘ | ‚Abnehmer und Abgeber‘; ab 2025, mit Vorbehalt Arbeitspreis | § 13 Abs 1, § 10 Abs 2 |
 | `Aufteilung.verbrauchsprozent`, mit Ausspruch | 70 bzw. 90 (kein Ausspruchsparameter) | 0 | § 5 Abs 2 |
-| `verbrauchsprozent`, `trennungsprozent`, Periode vor 31. 12. 2021 | heutiger Standard | letzte Grundsätze, sonst `none` | § 29 Abs 10 |
-| `verbrauchsprozent`, Versorgung nach § 4 Abs 2 mit Arbeitspreis | Obergrenze 85 | Obergrenze 100 | § 10 Abs 2 |
+| `verbrauchsprozent`, `trennungsprozent`, Periode vor 31. 12. 2021 | heutiger Standard, ohne Periodenende | Periodenende nötig; vor 5. 6. 2021 beendet: letzte Grundsätze (vor 1994: § 29 Abs 3), sonst `none`; offen (Ende ab 5. 6. 2021): nur gleiches Ergebnis, sonst `none` | § 29 Abs 3, 10 |
+| `verbrauchsprozent`, Versorgung nach § 4 Abs 2 mit Arbeitspreis | Obergrenze 85 | Obergrenze 100; der Satz gilt nur dem Arbeitspreis (`aufteilungArbeitspreis`) | § 10 Abs 2, § 12 |
 | `jedenfallsUnwirtschaftlich`, Entscheidung vor 5. 6. 2021 | ja/nein | `none` | § 5 Abs 4, § 29 Abs 1e |
 | `periodeZulaessig` | Monatszahl und Bool | Daten und Wertung; ältere Perioden ohne Grenze von 16 Monaten, übergreifende offen | § 16 Abs 1, § 29 |
 | `abrechnungsfrist`, `rechtzeitig`, `rueckzahlungBis`, `nachzahlungBis`, `nachforderungInFrist`, `genehmigung` | Fristende auch an freien Tagen | rückt auf den nächsten Werktag (etwa 30. 6. 2029, Samstag, auf 2. 7.) | § 903 ABGB, Art 5 EuFrÜb |
 | `nachforderungInFrist` vor Periodenende | `false` | offen | § 21 Abs 6 |
+| `rechtzeitig` am letzten Periodentag oder davor | `true` | `offen` | § 17 Abs 1 |
+| `nachforderungInFrist` am letzten Periodentag | `true` | `offen` | § 21 Abs 6 |
+| `Erfassung.trennverfahren`, `anteilPruefen`, Periode mit Beginn vor 1. 10. 1992 | ‚altes Recht‘ | ‚Übergang offen‘ | § 29 Abs 2 |
+| `Ausstattung.unwirtschaftlich`, Entscheidung vor 5. 6. 2021 und Messkosten über Energiekosten | `.ja` | sonstige Wertung | § 5 Abs 4 |
+| Fristen und `genehmigung`, deren Ende am Karfreitag hängt | Ja oder Nein | `offen` | § 903 ABGB, Art 5 EuFrÜb |
+| `genehmigung` ohne wirksame Einwendung vor Fristablauf | `.genehmigt` | `.nochOffen` (Stichtag ist Eingabe) | § 24 |
 | `Verhaeltnis.kostenregime` im Altfall ohne Vereinbarung | HeizKG | Regime des Rechtsverhältnisses, offen bleibt offen | § 29 Abs 7 |
 
 ## Die Liste ‚Vorhandene Module, die etwas nicht beachten‘ aus Paket 1

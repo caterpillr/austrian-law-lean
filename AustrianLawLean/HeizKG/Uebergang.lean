@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.MRG.Uebergang1997
 
 /-!
 # Heizkosten: Zeitliches Regime, Übergangs- und Schlussbestimmungen (§§ 26 bis 30, Art. 9, 10, 32 HeizKG)
@@ -69,13 +70,16 @@ Abgefragt am 22. Dezember 2026, Justiz, je § erste zehn Treffer: §§ 26, 27, 2
 
 **Wortlautfragen:**
 * § 29 Abs 10 gegen Abs 1e: Abs 1e setzt die neue Fassung der §§ 1 bis 25 mit 5. Juni 2021 in Kraft, Abs 10 knüpft an den Beginn der Abrechnungsperiode vor dem 31. Dezember 2021 und lässt das Gesetz nur ‚insoweit‘ anwenden, als die letzten Aufteilungsgrundsätze als vereinbart gelten. Welches Recht für die Aufteilung einer Periode gilt, die vor dem 31. Dezember 2021 beginnt und nicht vor dem 5. Juni 2021 endet, lässt der Text offen (`aufteilungsrecht`).
+* § 29 Abs 2 ordnet für Perioden, die vor dem 1. Oktober 1992 begonnen haben, die Anwendung nur an, soweit Abs 3 ff
+  das sagen; die Regime `abrechnungsrecht` und `aufteilungsrecht` sind dort `offen`.
 * § 29 Abs 2 spricht von Perioden, die vor dem 1. Oktober 1992 begonnen haben, Abs 3 und 4 von Perioden, die vor oder nach dem 31. Dezember 1993 enden, ohne den Beginn zu nennen. Das Modell wendet Abs 3 und 4 nach dem Periodenende an und behauptet darüber hinaus nichts.
 * § 29 Abs 7: ‚frühestens mit Wirkung ab 1. Jänner 1994‘ sagt nicht, ob eine Periode, die 1993 beginnt und 1994 endet, erfasst ist.
 
 ## Befunde
 
 * **Eine Quelle für das Zeitregime (`periodenlage_beispiele`):** Beginn und Ende der Abrechnungsperiode entscheiden, welches Recht gilt; die anderen Module des HeizKG fragen diese Funktion.
-* **§ 29 Abs 8 (`abs8_ohne_vereinbarung`):** Bei Versorgung nach § 4 Abs 2 braucht es die schriftliche Vereinbarung aller nicht.
+* **§ 29 Abs 8 (`abs8_ohne_vereinbarung`):** Bei Versorgung nach § 4 Abs 2 braucht es ab 1994 die schriftliche Vereinbarung aller nicht.
+* **Ein Satz je Periode (`periodensatz_beispiele`):** Ist offen, welche Fassung gilt, gibt es nur ein Ergebnis, wenn alte und neue Regel dasselbe liefern.
 * **Alte Verträge (`altvertrag_unerheblich`):** Ob der Vertrag vor dem Inkrafttreten geschlossen wurde, ist unerheblich.
 
 **Annahmen:** (1) Als Kundmachungstag gilt der Tag vor dem Inkrafttretensdatum des RIS (BGBl. I Nr. 101/2021: 4. Juni 2021, BGBl. I Nr. 22/2023: 22. März 2023). (2) Für das Verfahrensrecht der Abrechnung (§§ 16 bis 23) gilt die geltende Fassung für Perioden, die am oder nach dem 5. Juni 2021 beginnen; für Perioden, die vorher beginnen und nachher enden, sagt das Gesetz nichts, für Perioden, die vorher enden, gilt die Vorfassung. (3) ‚Mangels einstimmiger anderer Vereinbarung‘ in § 29 Abs 4 gilt auch für die sonstigen Kosten (Satz 2: ‚Ebenso‘).
@@ -101,12 +105,13 @@ Abgefragt am 22. Dezember 2026, Justiz, je § erste zehn Treffer: §§ 26, 27, 2
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 26 bis 30, Art. 9, 10, 32 HeizKG (zeitliches Regime) | `periodenlage_beispiele`, `inkraft_beispiele`, `abs7_beispiele`, `abs8_ohne_vereinbarung`
+-- Modultabelle: §§ 26 bis 30, Art. 9, 10, 32 HeizKG (zeitliches Regime) | `periodenlage_beispiele`, `inkraft_beispiele`, `periodensatz_beispiele`, `abs7_beispiele`, `abs8_ohne_vereinbarung`
 
 namespace AustrianLawLean.HeizKG.Uebergang
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.ABGB.UebergangAnknuepfung (Anwendung)
 
 /-! ## Stichtage -/
 
@@ -238,9 +243,10 @@ def abrechnungsrecht (beginn ende : Datum) : Recht :=
   | .zwischen => .geltend
   | .uebergreifend => .offen
   | .vorher => .vorfassung
-  | .altfall => .vorfassung
+  | .altfall => .offen
 
-/-- Aufteilungsregeln (§§ 9, 10) nach Abs 10: geltend erst ab Periodenbeginn 31. Dezember 2021.
+/-- Aufteilungsregeln (§§ 9, 10) nach Abs 10: geltend erst ab Periodenbeginn 31. Dezember 2021. Für Perioden, die
+    vor dem 1. Oktober 1992 begonnen haben, gilt das Gesetz nach Abs 2 nur, soweit Abs 3 ff das anordnen: `offen`.
 
     @key p29/abs10 -/
 def aufteilungsrecht (beginn ende : Datum) : Recht :=
@@ -249,15 +255,16 @@ def aufteilungsrecht (beginn ende : Datum) : Recht :=
   | .zwischen => .offen
   | .uebergreifend => .offen
   | .vorher => .vorfassung
-  | .altfall => .vorfassung
+  | .altfall => .offen
 
-/-- Die beiden Regime gehen nur zwischen 5. Juni und 30. Dezember 2021 auseinander. -/
+/-- Die beiden Regime gehen nur zwischen 5. Juni und 30. Dezember 2021 auseinander; vor dem 1. Oktober 1992 begonnene
+    Perioden sind in beiden offen (§ 29 Abs 2). -/
 theorem regime_beispiele :
     abrechnungsrecht ⟨2022, 1, 1⟩ ⟨2022, 12, 31⟩ = .geltend ∧ aufteilungsrecht ⟨2022, 1, 1⟩ ⟨2022, 12, 31⟩ = .geltend ∧
     abrechnungsrecht ⟨2021, 7, 1⟩ ⟨2022, 6, 30⟩ = .geltend ∧ aufteilungsrecht ⟨2021, 7, 1⟩ ⟨2022, 6, 30⟩ = .offen ∧
     abrechnungsrecht ⟨2021, 1, 1⟩ ⟨2021, 12, 31⟩ = .offen ∧ aufteilungsrecht ⟨2021, 1, 1⟩ ⟨2021, 12, 31⟩ = .offen ∧
     abrechnungsrecht ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ = .vorfassung ∧ aufteilungsrecht ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ = .vorfassung ∧
-    abrechnungsrecht ⟨1992, 1, 1⟩ ⟨1992, 12, 31⟩ = .vorfassung ∧ aufteilungsrecht ⟨1992, 1, 1⟩ ⟨1992, 12, 31⟩ = .vorfassung := by
+    abrechnungsrecht ⟨1992, 1, 1⟩ ⟨1992, 12, 31⟩ = .offen ∧ aufteilungsrecht ⟨1992, 1, 1⟩ ⟨1992, 12, 31⟩ = .offen := by
   decide
 
 /-! ## Altfälle (§ 29 Abs 3 bis 9) -/
@@ -274,6 +281,46 @@ def altGrundsatz (periodenEnde : Datum) (gerichtlich letzteVor1993 : Option Nat)
 theorem altgrundsatz_beispiele :
     altGrundsatz ⟨1993, 12, 31⟩ none (some 60) = some 60 ∧ altGrundsatz ⟨1994, 1, 1⟩ none (some 60) = none ∧
     altGrundsatz ⟨1993, 6, 30⟩ (some 70) (some 60) = some 70 ∧ altGrundsatz ⟨1993, 6, 30⟩ none none = none := by decide
+
+/-- Die Aufteilungsgrundsätze (ein Prozentsatz), die für ältere Perioden in Betracht kommen. `none`: unbekannt. -/
+structure Grundsaetze where
+  /-- § 29 Abs 10: die zuletzt angewendeten Grundsätze. -/
+  letzte : Option Nat
+  /-- § 29 Abs 3: die in der letzten vor dem 1. Jänner 1993 gelegten Abrechnung angewendeten. -/
+  letzteVor1993 : Option Nat
+  /-- § 29 Abs 3: eine gerichtliche Entscheidung über die Grundsätze. -/
+  gerichtlich : Option Nat
+  deriving DecidableEq, Repr
+
+/-- § 29 Abs 3 und 10: der alte Satz für eine Periode: vor 1994 endend `altGrundsatz`, sonst die letzten Grundsätze. -/
+def alterSatz (periodenEnde : Datum) (g : Grundsaetze) : Option Nat :=
+  if Datum.lt periodenEnde ⟨1994, 1, 1⟩ then altGrundsatz periodenEnde g.gerichtlich g.letzteVor1993 else g.letzte
+
+/-- Die eine Quelle für den Satz einer Periode (§ 29 Abs 2, 3, 10): `neu` ist der Satz nach der geltenden Fassung.
+    Ist offen, welche Fassung gilt (Beginn vor dem 31. Dezember 2021, Ende ab dem 5. Juni 2021), gibt es nur dann ein
+    Ergebnis, wenn alte und neue Regel denselben Satz ergeben. Vor dem 1. Oktober 1992 begonnene Perioden (Abs 2)
+    folgen den Absätzen 3 und 10, die das anordnen.
+
+    @key p29/abs10 -/
+def periodenSatz (periodenBeginn periodenEnde : Datum) (g : Grundsaetze) (neu : Nat) : Option Nat :=
+  match aufteilungsrecht periodenBeginn periodenEnde with
+  | .geltend => some neu
+  | .vorfassung => alterSatz periodenEnde g
+  | .offen =>
+    if periodenlage periodenBeginn periodenEnde = .altfall then alterSatz periodenEnde g
+    else if alterSatz periodenEnde g = some neu then some neu else none
+
+/-- Neu, alt (Abs 10 und Abs 3), Altfall und offene Periode (gleiches und verschiedenes Ergebnis). -/
+theorem periodensatz_beispiele :
+    periodenSatz ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ ⟨some 60, none, none⟩ 70 = some 70 ∧
+    periodenSatz ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ ⟨some 60, some 50, none⟩ 70 = some 60 ∧
+    periodenSatz ⟨1993, 1, 1⟩ ⟨1993, 12, 31⟩ ⟨some 60, some 50, none⟩ 70 = some 50 ∧
+    periodenSatz ⟨1993, 1, 1⟩ ⟨1993, 12, 31⟩ ⟨some 60, some 50, some 65⟩ 70 = some 65 ∧
+    periodenSatz ⟨1992, 1, 1⟩ ⟨1992, 12, 31⟩ ⟨none, some 50, none⟩ 70 = some 50 ∧
+    periodenSatz ⟨1994, 1, 1⟩ ⟨1994, 12, 31⟩ ⟨some 60, some 50, none⟩ 70 = some 60 ∧
+    periodenSatz ⟨2021, 7, 1⟩ ⟨2022, 6, 30⟩ ⟨some 70, none, none⟩ 70 = some 70 ∧
+    periodenSatz ⟨2021, 7, 1⟩ ⟨2022, 6, 30⟩ ⟨some 60, none, none⟩ 70 = none ∧
+    periodenSatz ⟨2021, 1, 1⟩ ⟨2021, 12, 31⟩ ⟨none, none, none⟩ 70 = none := by decide
 
 /-- § 29 Abs 4: Bei Perioden, die nach dem 31. Dezember 1993 enden, ist mangels einstimmiger anderer Vereinbarung
     der nicht verbrauchsabhängige Teil der Energiekosten (und ebenso der sonstigen Kosten) nach der versorgbaren
@@ -310,12 +357,14 @@ theorem abs5_beispiele :
 /-- § 29 Abs 7 und 8: Hatte die letzte Abrechnung der Energiekosten nicht unter Anwendung von § 14 Abs 1 Satz 2 WGG
     (vor 1. Oktober 1992), § 19 Abs 1 Z 1 WEG 1975 (vor 31. Dezember 1992) oder § 24 Abs 1 MRG (vor 1. Oktober 1992)
     zu erfolgen, gilt das Gesetz nur bei schriftlicher Vereinbarung aller Abnehmer mit dem Abgeber und frühestens ab
-    1. Jänner 1994. Bei Versorgung nach § 4 Abs 2 braucht es das nicht (Abs 8). `none`: Abs 7 sagt nichts.
+    1. Jänner 1994. Bei Versorgung nach § 4 Abs 2 braucht es das nicht (Abs 8, in Kraft seit 1. Jänner 1994, Abs 1a);
+    für früher begonnene Perioden ist die Antwort dort `offen`. `none`: Abs 7 sagt nichts.
 
     @key p29/abs7/satz1, p29/abs7/z1-3, p29/abs7/s1, p29/abs8 -/
 def geltungNachAbs7 (periodenBeginn periodenEnde : Datum) (ohneWGG ohneWEG ohneMRG alleSchriftlich versorgung4Abs2 : Bool) :
     Option Wertung :=
-  if versorgung4Abs2 then some .ja
+  if versorgung4Abs2 then
+    some (if (inKraftAb .fassung1993).any (fun d => Datum.le d periodenBeginn) then .ja else .offen)
   else if (ohneWGG || ohneWEG || ohneMRG) = false then none
   else if alleSchriftlich = false then some .nein
   else if Datum.le ⟨1994, 1, 1⟩ periodenBeginn then some .ja
@@ -335,8 +384,15 @@ theorem abs7_beispiele :
 theorem abs7_vortag_offen :
     geltungNachAbs7 ⟨1993, 12, 31⟩ ⟨1994, 12, 30⟩ false false true true false = some .offen := by decide
 
-/-- Versorgung nach § 4 Abs 2: keine Vereinbarung nötig. -/
-theorem abs8_ohne_vereinbarung (b e : Datum) (w x y v : Bool) : geltungNachAbs7 b e w x y v true = some .ja := rfl
+/-- Versorgung nach § 4 Abs 2 ab dem 1. Jänner 1994: keine Vereinbarung nötig. -/
+theorem abs8_ohne_vereinbarung (b e : Datum) (w x y v : Bool) (h : Datum.le ⟨1994, 1, 1⟩ b = true) :
+    geltungNachAbs7 b e w x y v true = some .ja := by
+  simp [geltungNachAbs7, inKraftAb, h]
+
+/-- Abs 8 beidseitig am 1. Jänner 1994. -/
+theorem abs8_stichtag :
+    geltungNachAbs7 ⟨1994, 1, 1⟩ ⟨1994, 12, 31⟩ false false false false true = some .ja ∧
+    geltungNachAbs7 ⟨1993, 12, 31⟩ ⟨1994, 12, 30⟩ false false false false true = some .offen := by decide
 
 /-- Ausgang der Prüfung nach § 29 Abs 9. -/
 inductive Altrecht9 where
@@ -398,12 +454,14 @@ theorem art9_vertrag_beispiele :
     anwendbarAufVertrag ⟨1999, 9, 1⟩ ⟨1999, 9, 1⟩ ⟨1990, 1, 1⟩ = true := by decide
 
 /-- Art 32 Z 14: § 25 (in der Fassung des BGBl. I Nr. 140/1997) gilt, wenn die Entscheidung zweiter Instanz nach dem
-    31. Dezember 1997 datiert.
+    31. Dezember 1997 datiert; dieselbe Regel rechnet `MRG.Uebergang1997.bestimmungenAnzuwenden`. Sonst ordnet der Satz
+    nichts an (`ungeregelt`).
 
     @key art32/z14 -/
-def art32Anwendbar (entscheidungZweiteInstanz : Datum) : Bool := Datum.lt ⟨1997, 12, 31⟩ entscheidungZweiteInstanz
+def art32Anwendung (entscheidungZweiteInstanz : Datum) : Anwendung :=
+  MRG.Uebergang1997.bestimmungenAnzuwenden entscheidungZweiteInstanz
 
 /-- Beidseitig. -/
-theorem art32_beispiele : art32Anwendbar ⟨1997, 12, 31⟩ = false ∧ art32Anwendbar ⟨1998, 1, 1⟩ = true := by decide
+theorem art32_beispiele : art32Anwendung ⟨1997, 12, 31⟩ = .ungeregelt ∧ art32Anwendung ⟨1998, 1, 1⟩ = .neu := by decide
 
 end AustrianLawLean.HeizKG.Uebergang

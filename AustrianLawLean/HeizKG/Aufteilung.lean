@@ -84,7 +84,7 @@ Abfrage `ris.py judikatur "HeizKG" --gericht Justiz` (32 Treffer, die ersten zeh
 
 ## Befunde
 
-* **Der Rahmen hält bei neuen Perioden ohne Ausspruch (`verbrauchsprozent_im_rahmen`, `trennungsprozent_im_rahmen`):**
+* **Der Rahmen hält unter der geltenden Fassung ohne Ausspruch (`verbrauchsprozent_im_rahmen`, `trennungsprozent_im_rahmen`):**
   Was immer Abnehmer und Abgeber vereinbaren oder nicht vereinbaren: Für Perioden ab dem 31. Dezember 2021 liegt der
   angewendete Verbrauchsanteil für Heizung und Warmwasser zwischen 55 und 85 vH (bei Arbeitspreisen nach § 10 Abs 2 bis
   100 vH), für Kälte zwischen 80 und 100 vH, die Zuordnung zur Heizung zwischen 50 und 70 vH. Das gilt **nach der
@@ -92,8 +92,12 @@ Abfrage `ris.py judikatur "HeizKG" --gericht Justiz` (32 Treffer, die ersten zeh
   Vereinbarung heißt im Modell „keine Vereinbarung“ und es gelten die Sätze des § 13 Abs 3 (`mehrheit_genuegt_nicht`).
 * **Nach dem Ausspruch nach § 5 Abs 2 zählt der Verbrauch nicht mehr (`verbrauchsprozent_ausspruch`):** Der Verbrauchsanteil
   ist 0 vH, auch wenn der Schlüssel schon vor dem 1. Oktober 1992 vereinbart oder angewendet wurde (§ 29 Abs 6).
-* **Ältere Perioden (§ 29 Abs 10):** Für Perioden, die vor dem 31. Dezember 2021 begonnen haben, gelten die letzten
-  angewendeten Aufteilungsgrundsätze; sie sind Eingabe. Kennt man sie nicht, sagt das Modell nichts.
+* **Ältere Perioden (§ 29 Abs 3 und 10):** Der Satz kommt aus einer Quelle (`Uebergang.periodenSatz`): vor dem
+  5. Juni 2021 beendete Perioden nach den letzten angewendeten Grundsätzen (vor 1994 endende nach Abs 3), Perioden, bei
+  denen offen ist, welche Fassung gilt, nur dann mit Ergebnis, wenn alt und neu übereinstimmen. Unbekannte Grundsätze
+  geben kein Ergebnis.
+* **Arbeitspreis (§ 10 Abs 2):** Der Satz gilt dort nur für den Arbeitspreis; Grund- und Messpreis gehen nach der
+  Fläche (`Erfassung.aufteilungArbeitspreis`).
 * **Nie mehr verteilt als angefallen (`aufteilung_summe_le`):** Die ganzzahlig abgerundete Aufteilung
   verteilt nie mehr als Energie- plus sonstige Kosten. Wegen des Abrundens kann ein Rest von wenigen
   Cent offen bleiben (im Beispiel `beispiel_haus`).
@@ -118,7 +122,8 @@ zurückgeführt wird; eine Entscheidung dazu wurde nicht gefunden.
   § 25) ist nicht modelliert, nur die Bedingung der Unwirtschaftlichkeit nach § 5 Abs 4.
 * Ob eine neue Vereinbarung eine Periode vor dem 31. Dezember 2021 noch ändern kann (§ 29 Abs 10 nennt nur die letzten
   Grundsätze). § 29 Abs 7 und 8 (Altfälle) entscheidet `HeizKG.Verhaeltnis`.
-* § 13 Abs 1 Z 3 (abweichende Verteilung des nicht verbrauchsabhängigen Anteils). § 9 Abs 1 und 2 und § 10 Abs 2 sind in
+* Der Inhalt eines abweichenden Schlüssels nach § 13 Abs 1 Z 3 (`flaechenSchluessel` nimmt ihn als Eingabe). § 9 Abs 1
+  und 2 und § 10 Abs 2 sind in
   `HeizKG.Erfassung`, die Begriffe des § 2 in `HeizKG.Begriffe`, § 5 Abs 3 und § 6 Abs 2 und 3 in `HeizKG.Ausstattung`,
   § 15 in `HeizKG.WechselGrundbuch`.
 
@@ -130,7 +135,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.HeizKG.Aufteilung
 
 open AustrianLawLean.Grundlagen
-open AustrianLawLean.HeizKG.Uebergang (neuePeriode inkrafttreten2021)
+open AustrianLawLean.HeizKG.Uebergang (inkrafttreten2021 aufteilungsrecht periodenlage periodenSatz Grundsaetze)
 
 /-! ## Geltungsbereich (§ 3 Abs 1) -/
 
@@ -279,72 +284,78 @@ def standardVerbrauch : Energieart → Nat
   | .heizungWarmwasser => 70
   | .kaelte => 90
 
-/-- Der für die Abrechnung geltende Verbrauchsanteil in vH (§ 5 Abs 2, § 10, § 13, § 29 Abs 10). Ein für diese
+/-- Der für die Abrechnung geltende Verbrauchsanteil in vH (§ 5 Abs 2, § 10, § 13, § 29 Abs 3 und 10). Ein für diese
     Abrechnung wirkender Ausspruch des Gerichts nach § 5 Abs 2 („zur Gänze nach der versorgbaren Nutzfläche“)
-    ergibt 0, auch bei Schlüsseln aus der Zeit vor dem 1. Oktober 1992 (§ 29 Abs 6). Für Perioden vor dem
-    31. Dezember 2021 gelten die letzten angewendeten Aufteilungsgrundsätze (`letzteGrundsaetze`; unbekannt: `none`).
+    ergibt 0, auch bei Schlüsseln aus der Zeit vor dem 1. Oktober 1992 (§ 29 Abs 6). Sonst entscheidet
+    `Uebergang.periodenSatz` je Periode, welcher Satz gilt (alte Grundsätze, neue Fassung oder `none`). Im Fall des
+    § 10 Abs 2 (`arbeitspreisFall`) ist der Satz auf den Arbeitspreis anzuwenden (`Erfassung.aufteilungArbeitspreis`),
+    nicht auf die gesamten Energiekosten (`aufteilung`).
 
     @key p29/abs6, p13/abs1/z2 -/
-def verbrauchsprozent (art : Energieart) (periodenBeginn : Datum) (ausspruchNachFlaeche arbeitspreisFall : Bool)
-    (letzteGrundsaetze : Option Nat) (v : Option Vereinbarung) : Option Nat :=
+def verbrauchsprozent (art : Energieart) (periodenBeginn periodenEnde : Datum) (ausspruchNachFlaeche arbeitspreisFall : Bool)
+    (grundsaetze : Grundsaetze) (v : Option Vereinbarung) : Option Nat :=
   if ausspruchNachFlaeche then some 0
-  else if neuePeriode periodenBeginn = false then letzteGrundsaetze
-  else some (wirksamerProzent (rahmenVerbrauch art arbeitspreisFall).1 (rahmenVerbrauch art arbeitspreisFall).2
-    (standardVerbrauch art) v)
+  else periodenSatz periodenBeginn periodenEnde grundsaetze
+    (wirksamerProzent (rahmenVerbrauch art arbeitspreisFall).1 (rahmenVerbrauch art arbeitspreisFall).2
+      (standardVerbrauch art) v)
 
 /-- Nach dem Ausspruch des Gerichts ist der Verbrauchsanteil null, gleich welche Periode, welche früheren
     Grundsätze und welche Vereinbarung.
 
     @key p29/abs6 -/
-theorem verbrauchsprozent_ausspruch (art : Energieart) (b : Datum) (a : Bool) (l : Option Nat) (v : Option Vereinbarung) :
-    verbrauchsprozent art b true a l v = some 0 := rfl
+theorem verbrauchsprozent_ausspruch (art : Energieart) (b e : Datum) (a : Bool) (g : Grundsaetze) (v : Option Vereinbarung) :
+    verbrauchsprozent art b e true a g v = some 0 := rfl
 
-/-- Der angewendete Verbrauchsanteil liegt bei neuen Perioden ohne Ausspruch im Rahmen, egal was vereinbart wurde. -/
-theorem verbrauchsprozent_im_rahmen (art : Energieart) (b : Datum) (a : Bool) (l : Option Nat) (v : Option Vereinbarung)
-    (hb : neuePeriode b = true) (p : Nat) (h : verbrauchsprozent art b false a l v = some p) :
+/-- Der angewendete Verbrauchsanteil liegt bei Perioden unter der geltenden Fassung ohne Ausspruch im Rahmen, egal was
+    vereinbart wurde. -/
+theorem verbrauchsprozent_im_rahmen (art : Energieart) (b e : Datum) (a : Bool) (g : Grundsaetze) (v : Option Vereinbarung)
+    (hb : aufteilungsrecht b e = .geltend) (p : Nat) (h : verbrauchsprozent art b e false a g v = some p) :
     (rahmenVerbrauch art a).1 ≤ p ∧ p ≤ (rahmenVerbrauch art a).2 := by
-  simp only [verbrauchsprozent, hb, Bool.false_eq_true, ↓reduceIte, Option.some.injEq,
-    Bool.true_eq_false] at h
+  simp only [verbrauchsprozent, periodenSatz, hb, Bool.false_eq_true, ↓reduceIte, Option.some.injEq] at h
   subst h
   cases art <;> cases a <;> exact wirksamerProzent_im_rahmen _ _ _ v (by decide) (by decide)
 
 /-- § 9 Abs 3 und § 13 Abs 3 Z 1: der der Heizung zuzuordnende Anteil der gesamten Versorgungskosten
-    in vH, wenn weder Messung noch Ermittlung möglich ist: 50 bis 70, mangels Vereinbarung 60; für Perioden vor
-    dem 31. Dezember 2021 die letzten angewendeten Grundsätze.
+    in vH, wenn weder Messung noch Ermittlung möglich ist: 50 bis 70, mangels Vereinbarung 60; für ältere Perioden
+    entscheidet wie beim Verbrauchsanteil `Uebergang.periodenSatz`.
 
     @key p13/abs1/z1, p13/abs3/z1 -/
-def trennungsprozent (periodenBeginn : Datum) (letzteGrundsaetze : Option Nat) (v : Option Vereinbarung) : Option Nat :=
-  if neuePeriode periodenBeginn = false then letzteGrundsaetze else some (wirksamerProzent 50 70 60 v)
+def trennungsprozent (periodenBeginn periodenEnde : Datum) (grundsaetze : Grundsaetze) (v : Option Vereinbarung) : Option Nat :=
+  periodenSatz periodenBeginn periodenEnde grundsaetze (wirksamerProzent 50 70 60 v)
 
-/-- Die Zuordnung zur Heizung liegt bei neuen Perioden immer zwischen 50 und 70 vH. -/
-theorem trennungsprozent_im_rahmen (b : Datum) (l : Option Nat) (v : Option Vereinbarung) (hb : neuePeriode b = true)
-    (p : Nat) (h : trennungsprozent b l v = some p) : 50 ≤ p ∧ p ≤ 70 := by
-  simp only [trennungsprozent, hb, Bool.true_eq_false, ↓reduceIte, Option.some.injEq] at h
+/-- Die Zuordnung zur Heizung liegt unter der geltenden Fassung immer zwischen 50 und 70 vH. -/
+theorem trennungsprozent_im_rahmen (b e : Datum) (g : Grundsaetze) (v : Option Vereinbarung)
+    (hb : aufteilungsrecht b e = .geltend) (p : Nat) (h : trennungsprozent b e g v = some p) : 50 ≤ p ∧ p ≤ 70 := by
+  simp only [trennungsprozent, periodenSatz, hb, Option.some.injEq] at h
   subst h
   exact wirksamerProzent_im_rahmen 50 70 60 v (by decide) (by decide)
 
-/-- Beispiele für alle Ausgänge (Periodenbeginn 1. Jänner 2025): 80 vH vereinbart (einstimmig, schriftlich, nächste
+/-- Beispiele für alle Ausgänge (Periode 2025): 80 vH vereinbart (einstimmig, schriftlich, nächste
     Periode) für Heizung gilt; 90 vH (über 85) nicht, dann 70; nicht einstimmig, nicht schriftlich oder für die
     laufende Periode nicht; bei Arbeitspreisen (§ 10 Abs 2) sind 90 zulässig; Kälte 90 ohne Vereinbarung; 60 vH
-    bei Kälte (unter 80) nicht. Ein Ausspruch ergibt 0; eine Periode vor dem 31. Dezember 2021 die letzten
-    Grundsätze. Trennung: 55 vH vereinbart gilt, 75 nicht. -/
+    bei Kälte (unter 80) nicht. Ein Ausspruch ergibt 0; eine Periode vor dem 5. Juni 2021 die letzten
+    Grundsätze; eine offene Periode nur ein gleiches Ergebnis. Trennung: 55 vH vereinbart gilt, 75 nicht. -/
 theorem vereinbarung_beispiele :
-    verbrauchsprozent .heizungWarmwasser ⟨2025, 1, 1⟩ false false none (some ⟨80, true, true, true⟩) = some 80 ∧
-    verbrauchsprozent .heizungWarmwasser ⟨2025, 1, 1⟩ false false none (some ⟨90, true, true, true⟩) = some 70 ∧
-    verbrauchsprozent .heizungWarmwasser ⟨2025, 1, 1⟩ false true none (some ⟨90, true, true, true⟩) = some 90 ∧
-    verbrauchsprozent .heizungWarmwasser ⟨2025, 1, 1⟩ false false none (some ⟨80, false, true, true⟩) = some 70 ∧
-    verbrauchsprozent .heizungWarmwasser ⟨2025, 1, 1⟩ false false none (some ⟨80, true, false, true⟩) = some 70 ∧
-    verbrauchsprozent .heizungWarmwasser ⟨2025, 1, 1⟩ false false none (some ⟨80, true, true, false⟩) = some 70 ∧
-    verbrauchsprozent .kaelte ⟨2025, 1, 1⟩ false false none none = some 90 ∧
-    verbrauchsprozent .kaelte ⟨2025, 1, 1⟩ false false none (some ⟨60, true, true, true⟩) = some 90 ∧
-    verbrauchsprozent .heizungWarmwasser ⟨2025, 1, 1⟩ true false none (some ⟨80, true, true, true⟩) = some 0 ∧
-    verbrauchsprozent .heizungWarmwasser ⟨2021, 12, 30⟩ false false (some 65) none = some 65 ∧
-    verbrauchsprozent .heizungWarmwasser ⟨2021, 12, 31⟩ false false (some 65) none = some 70 ∧
-    verbrauchsprozent .heizungWarmwasser ⟨2020, 1, 1⟩ false false none none = none ∧
-    trennungsprozent ⟨2025, 1, 1⟩ none (some ⟨55, true, true, true⟩) = some 55 ∧
-    trennungsprozent ⟨2025, 1, 1⟩ none (some ⟨75, true, true, true⟩) = some 60 ∧
-    trennungsprozent ⟨2025, 1, 1⟩ (some 55) none = some 60 ∧
-    trennungsprozent ⟨2021, 12, 30⟩ (some 55) none = some 55 := by
+    let u : Grundsaetze := ⟨none, none, none⟩
+    let p (art : Energieart) (ausspruch arbeit : Bool) (v : Option Vereinbarung) : Option Nat :=
+      verbrauchsprozent art ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ ausspruch arbeit u v
+    p .heizungWarmwasser false false (some ⟨80, true, true, true⟩) = some 80 ∧
+    p .heizungWarmwasser false false (some ⟨90, true, true, true⟩) = some 70 ∧
+    p .heizungWarmwasser false true (some ⟨90, true, true, true⟩) = some 90 ∧
+    p .heizungWarmwasser false false (some ⟨80, false, true, true⟩) = some 70 ∧
+    p .heizungWarmwasser false false (some ⟨80, true, false, true⟩) = some 70 ∧
+    p .heizungWarmwasser false false (some ⟨80, true, true, false⟩) = some 70 ∧
+    p .kaelte false false none = some 90 ∧
+    p .kaelte false false (some ⟨60, true, true, true⟩) = some 90 ∧
+    p .heizungWarmwasser true false (some ⟨80, true, true, true⟩) = some 0 ∧
+    verbrauchsprozent .heizungWarmwasser ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ false false ⟨some 65, none, none⟩ none = some 65 ∧
+    verbrauchsprozent .heizungWarmwasser ⟨2021, 12, 31⟩ ⟨2022, 12, 30⟩ false false ⟨some 65, none, none⟩ none = some 70 ∧
+    verbrauchsprozent .heizungWarmwasser ⟨2021, 12, 30⟩ ⟨2022, 12, 29⟩ false false ⟨some 65, none, none⟩ none = none ∧
+    verbrauchsprozent .heizungWarmwasser ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ false false u none = none ∧
+    trennungsprozent ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ u (some ⟨55, true, true, true⟩) = some 55 ∧
+    trennungsprozent ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ u (some ⟨75, true, true, true⟩) = some 60 ∧
+    trennungsprozent ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ ⟨some 55, none, none⟩ none = some 60 ∧
+    trennungsprozent ⟨2020, 1, 1⟩ ⟨2020, 12, 31⟩ ⟨some 55, none, none⟩ none = some 55 := by
   decide
 
 /-- Die Grenzen des § 10 Abs 1 und 2. -/
@@ -353,12 +364,13 @@ theorem rahmen_beispiele :
     rahmenVerbrauch .kaelte false = (80, 100) ∧ rahmenVerbrauch .kaelte true = (80, 100) := by decide
 
 /-- Eine Mehrheit, auch eine überwältigende, genügt für eine Änderung des Verbrauchsanteils nicht:
-    ohne Einstimmigkeit gilt bei neuen Perioden der Standard, welcher Prozentsatz auch beschlossen wurde (§ 13 Abs 1
+    ohne Einstimmigkeit gilt unter der geltenden Fassung der Standard, welcher Prozentsatz auch beschlossen wurde (§ 13 Abs 1
     verlangt „einstimmig“). -/
 theorem mehrheit_genuegt_nicht (art : Energieart) (p : Nat) (s n a : Bool) :
-    verbrauchsprozent art ⟨2025, 1, 1⟩ false a none (some ⟨p, false, s, n⟩) = some (standardVerbrauch art) := by
-  have : neuePeriode ⟨2025, 1, 1⟩ = true := by decide
-  cases art <;> cases a <;> simp [verbrauchsprozent, this, wirksamerProzent, standardVerbrauch, rahmenVerbrauch]
+    verbrauchsprozent art ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ false a ⟨none, none, none⟩ (some ⟨p, false, s, n⟩)
+      = some (standardVerbrauch art) := by
+  have : aufteilungsrecht ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ = .geltend := by decide
+  cases art <;> cases a <;> simp [verbrauchsprozent, periodenSatz, this, wirksamerProzent, standardVerbrauch]
 
 /-! ## Kosten, Trennung und Aufteilung (§§ 9, 10, 12) -/
 

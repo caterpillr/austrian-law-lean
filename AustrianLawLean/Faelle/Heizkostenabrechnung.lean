@@ -36,7 +36,8 @@ Der Fall führt durch die drei Module von AP 49 (`HeizKG.Aufteilung`, `HeizKG.Ab
   EuFrÜb).
 * **Verspätet (`abrechnung_verspaetet`):** Die Abrechnung hätte spätestens am 30. Juni 2027 aufgelegt
   sein müssen (§ 17 Abs 1). Das ändert nichts am Anspruch auf Nachzahlung, der Abgeber kann aber auf Antrag
-  des Abnehmers gerichtlich zur Abrechnung verhalten werden (§ 20, nicht modelliert).
+  des Abnehmers gerichtlich zur Abrechnung verhalten werden (§ 20, nicht modelliert); in Gemeinden mit
+  Schlichtungsstelle ist zuerst diese anzurufen (§ 25 Abs 2 mit § 39 MRG).
 * **Nachzahlung (`fehlbetrag_berger`):** Herr Berger hat 1 200 Euro vorausgezahlt und 1 469,23 Euro zu
   tragen: Fehlbetrag 269,23 Euro, binnen zwei Monaten ab der Abrechnung, also bis 15. September 2027 (§ 21
   Abs 5). Nachfordern kann der Vermieter nur bis zum 31. Dezember 2027 (Ausschlussfrist des § 21 Abs 6).
@@ -68,7 +69,8 @@ RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den 
 * Die Messung selbst (Heizkostenverteiler, Stand der Technik), Verdunstungs- und Klimakorrekturen, die Trennung
   von Heizung und Warmwasser im Einzelnen (§ 9; der Fall rechnet vereinfachend mit den gesamten Kosten, ohne sie zu
   trennen, obwohl § 9 Abs 1 die Trennung verlangt und § 10 Abs 1 von den danach ermittelten Anteilen ausgeht), die
-  Abrechnungsübersicht (§ 18) und die gerichtlichen Verfahren (§ 20, § 25).
+  Abrechnungsübersicht (§ 18) und die Verfahren vor Schlichtungsstelle und Gericht (§ 20, § 25); sie rechnet der Fall
+  nicht.
 * Betriebskosten der Wohnung nach MRG außerhalb der Heizung (§ 21 MRG) und die Frage, ob der Vermieter die
   Kosten überhaupt auf die Mieter überwälzen darf (Vertrag, `MRG.Mietvertrag`).
 * Die Höhe des Basiszinssatzes im Jahr 2026: Das Modell rechnet mit 3,5 vH als Beispielwert, nicht mit einem
@@ -87,6 +89,9 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Fristende
 /-- Der Beginn der Abrechnungsperiode: 1. Jänner 2026 (neues Recht). -/
 def periodenBeginn : WEG.Frist.Tag := ⟨2026, 1, 1⟩
 
+/-- Das Ende der Abrechnungsperiode: 31. Dezember 2026. -/
+def periodenEnde : WEG.Frist.Tag := ⟨2026, 12, 31⟩
+
 /-- Die Kosten 2026: Energie 10 000 Euro, sonstige Kosten 1 000 Euro (in Cent). -/
 def kosten : Kosten := ⟨1000000, 100000⟩
 
@@ -96,9 +101,6 @@ def verbrauch : List Nat := [100, 200, 300, 400]
 /-- Die versorgbaren Nutzflächen in Hundertstel Quadratmetern (50, 60, 70, 80 m²). -/
 def flaechen : List Nat := [5000, 6000, 7000, 8000]
 
-/-- Das Ende der Abrechnungsperiode: 31. Dezember 2026. -/
-def periodenEnde : WEG.Frist.Tag := ⟨2026, 12, 31⟩
-
 /-- Der Tag, an dem die Abrechnung erstmals aufliegt: 15. Juli 2027. -/
 def rechnungslegung : WEG.Frist.Tag := ⟨2027, 7, 15⟩
 
@@ -106,13 +108,13 @@ def rechnungslegung : WEG.Frist.Tag := ⟨2027, 7, 15⟩
     gelten 70 vH nach Verbrauch. -/
 theorem gilt_und_standard :
     geltung 4 true true false = .gilt ∧
-    verbrauchsprozent .heizungWarmwasser periodenBeginn false false none none = some 70 := by
+    verbrauchsprozent .heizungWarmwasser periodenBeginn periodenEnde false false ⟨none, none, none⟩ none = some 70 := by
   decide
 
 /-- Die Aufteilung beim Standard: Herr Berger (erste Wohnung) zahlt 146 923 Cent. Die vier Anteile
     ergeben 1 099 998 Cent von 1 100 000 (zwei Cent Rest durch das Abrunden). -/
 theorem anteile_standard :
-    (verbrauchsprozent .heizungWarmwasser periodenBeginn false false none none).map
+    (verbrauchsprozent .heizungWarmwasser periodenBeginn periodenEnde false false ⟨none, none, none⟩ none).map
         (fun p => aufteilung kosten p verbrauch flaechen) = some [146923, 232307, 317692, 403076] ∧
     [146923, 232307, 317692, 403076].sum + 2 = kosten.gesamt := by
   decide
@@ -145,18 +147,18 @@ theorem ueberschuss_variante :
 /-- Einwendungen: Sechs Monate ab dem 15. Juli 2027 enden rechnerisch am Samstag, 15. Jänner 2028; die Frist rückt auf
     Montag, 17. Jänner. Am 18. Jänner gilt die Abrechnung als genehmigt. -/
 theorem einwendung_frist :
-    genehmigung (argKalender .offen) true rechnungslegung (some ⟨2028, 1, 17⟩) true = .nichtGenehmigt ∧
-    genehmigung (argKalender .offen) true rechnungslegung (some ⟨2028, 1, 18⟩) true = .genehmigt := by
+    genehmigung (argKalender .offen) true rechnungslegung (some ⟨2028, 1, 17⟩) true ⟨2028, 1, 31⟩ = .nichtGenehmigt ∧
+    genehmigung (argKalender .offen) true rechnungslegung (some ⟨2028, 1, 18⟩) true ⟨2028, 1, 31⟩ = .genehmigt := by
   decide
 
 /-- Variante: einstimmig und schriftlich vereinbarte 55 vH nach Verbrauch (für die nächste Periode). Dann zahlt
     die kleinste Wohnung 160 769 Cent. 90 vH sind unzulässig (es bleibt bei 70), und ein Beschluss mit
     Mehrheit allein ändert nichts. -/
 theorem vereinbarung_55 :
-    (verbrauchsprozent .heizungWarmwasser periodenBeginn false false none (some ⟨55, true, true, true⟩)).map
+    (verbrauchsprozent .heizungWarmwasser periodenBeginn periodenEnde false false ⟨none, none, none⟩ (some ⟨55, true, true, true⟩)).map
         (fun p => aufteilung kosten p verbrauch flaechen) = some [160769, 236923, 313076, 389230] ∧
-    verbrauchsprozent .heizungWarmwasser periodenBeginn false false none (some ⟨90, true, true, true⟩) = some 70 ∧
-    verbrauchsprozent .heizungWarmwasser periodenBeginn false false none (some ⟨55, false, true, true⟩) = some 70 := by
+    verbrauchsprozent .heizungWarmwasser periodenBeginn periodenEnde false false ⟨none, none, none⟩ (some ⟨90, true, true, true⟩) = some 70 ∧
+    verbrauchsprozent .heizungWarmwasser periodenBeginn periodenEnde false false ⟨none, none, none⟩ (some ⟨55, false, true, true⟩) = some 70 := by
   decide
 
 /-- Abnehmerwechsel ohne Zwischenermittlung: Die zweite Wohnung hatte Kosten von 232 307 Cent; auf Frau Cerny

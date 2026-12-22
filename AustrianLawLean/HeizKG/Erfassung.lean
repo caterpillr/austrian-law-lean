@@ -51,6 +51,8 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, je erste zehn Treffer: § 9 (1
 
 * **Trennung (`trennverfahren_beispiele`):** Messen vor Ermitteln, Ermitteln vor der Quote des Abs 3.
 * **Preisanteile (`arbeitspreis_teilung_summe`):** Nach § 10 Abs 2 gibt es nur eine Untergrenze (55 bzw. 80 vH), keine Obergrenze außer 100; die Teile verlieren keinen Cent.
+* **Grund- und Messpreis nach Fläche (`arbeitspreis_toepfe_summe`, `arbeitspreis_aufteilung_beispiele`):** Der Satz
+  gilt nur dem Arbeitspreis.
 * **Selbstablesung (`selbstablesung_nur_einmal`, `folge_selbstablesung_beispiele`).**
 * **Flächengrenze der Vorfassung (`flaechengrenze_beispiele`):** 25 vH genau sind zulässig, mehr nicht; der pandemiebedingt nicht erfasste Teil zählt nicht („soweit“).
 
@@ -74,7 +76,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, je erste zehn Treffer: § 9 (1
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 9 bis 11 HeizKG, OGH RS0131738 | `trennverfahren_beispiele`, `arbeitspreis_teilung_summe`, `selbstablesung_nur_einmal`, `flaechengrenze_beispiele`
+-- Modultabelle: §§ 9 bis 11 HeizKG, OGH RS0131738 | `trennverfahren_beispiele`, `arbeitspreis_teilung_summe`, `arbeitspreis_toepfe_summe`, `selbstablesung_nur_einmal`, `flaechengrenze_beispiele`
 
 namespace AustrianLawLean.HeizKG.Erfassung
 
@@ -208,6 +210,43 @@ theorem arbeitspreis_teilung_summe (a p : Nat) (h : p ≤ 100) :
     krummen Beträgen. -/
 theorem arbeitspreis_beispiele :
     arbeitspreisTeilung 100000 55 = (55000, 45000) ∧ arbeitspreisTeilung 99 55 = (54, 45) := by decide
+
+/-! ## Aufteilung bei Arbeits-, Grund- und Messpreis (§ 10 Abs 2, § 12) -/
+
+/-- Die beiden Töpfe bei getrennten Preisen: (nach Verbrauch, nach Fläche). Der Satz gilt nur dem Arbeitspreis;
+    Grundpreis, Messpreis und sonstige Kosten des Betriebes gehen mit dem Rest nach der Fläche (§ 12). -/
+def arbeitspreisToepfe (arbeitspreis grundUndMesspreis sonstige prozent : Nat) : Nat × Nat :=
+  ((arbeitspreisTeilung arbeitspreis prozent).1,
+    (arbeitspreisTeilung arbeitspreis prozent).2 + grundUndMesspreis + sonstige)
+
+/-- Kein Cent geht zwischen den Töpfen verloren. -/
+theorem arbeitspreis_toepfe_summe (a g s p : Nat) (h : p ≤ 100) :
+    (arbeitspreisToepfe a g s p).1 + (arbeitspreisToepfe a g s p).2 = a + g + s := by
+  have := arbeitspreis_teilung_summe a p h
+  simp only [arbeitspreisToepfe]
+  omega
+
+/-- § 10 Abs 2 und § 12: Aufteilung auf die Nutzungsobjekte bei getrennten Preisen. `none`: Arbeitspreis oder Grund-
+    und Messpreis sind nicht getrennt bekannt.
+
+    @key p12 -/
+def aufteilungArbeitspreis (arbeitspreis grundUndMesspreis : Option Nat) (sonstige prozent : Nat)
+    (verbrauch flaechen : List Nat) : Option (List Nat) :=
+  match arbeitspreis, grundUndMesspreis with
+  | some a, some g =>
+    let t := arbeitspreisToepfe a g sonstige prozent
+    some (List.zipWith (· + ·) (ABGB.Miteigentum.verteile t.1 verbrauch) (ABGB.Miteigentum.verteile t.2 flaechen))
+  | _, _ => none
+
+/-- 6 000 Euro Arbeitspreis, 4 000 Euro Grund- und Messpreis, 1 000 Euro sonstige Kosten, 90 vH: nach Verbrauch nur
+    5 400 Euro. Der Satz auf die gesamten Energiekosten (`aufteilung`) ergäbe ein anderes Ergebnis. Ohne getrennte
+    Beträge gibt es keines. -/
+theorem arbeitspreis_aufteilung_beispiele :
+    arbeitspreisToepfe 600000 400000 100000 90 = (540000, 560000) ∧
+    aufteilungArbeitspreis (some 600000) (some 400000) 100000 90 [1, 3] [1, 1] = some [415000, 685000] ∧
+    aufteilung ⟨1000000, 100000⟩ 90 [1, 3] [1, 1] = [325000, 775000] ∧
+    aufteilungArbeitspreis none (some 400000) 100000 90 [1, 3] [1, 1] = none ∧
+    aufteilungArbeitspreis (some 600000) none 100000 90 [1, 3] [1, 1] = none := by decide
 
 /-! ## Ermittlung der Verbrauchsanteile (§ 11 Abs 1, 2) -/
 

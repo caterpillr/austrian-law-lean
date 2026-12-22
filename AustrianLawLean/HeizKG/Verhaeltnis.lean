@@ -131,8 +131,8 @@ theorem ohne_heizkg_nie_heizkg (g : Geltung) (r : Rechtsverhaeltnis) (w : Option
     wirksam. -/
 theorem wegbeschluss_aendert_heizkg_nicht :
     WEG.Verwaltung.verbrauchsbeschlussGueltig 100 67 = true ∧
-    verbrauchsprozent .heizungWarmwasser ⟨2025, 1, 1⟩ false false none (some ⟨60, false, true, true⟩) = some 70 ∧
-    verbrauchsprozent .heizungWarmwasser ⟨2025, 1, 1⟩ false false none (some ⟨60, true, true, true⟩) = some 60 := by
+    verbrauchsprozent .heizungWarmwasser ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ false false ⟨none, none, none⟩ (some ⟨60, false, true, true⟩) = some 70 ∧
+    verbrauchsprozent .heizungWarmwasser ⟨2025, 1, 1⟩ ⟨2025, 12, 31⟩ false false ⟨none, none, none⟩ (some ⟨60, true, true, true⟩) = some 60 := by
   decide
 
 /-- Bei nur drei Nutzungsobjekten gilt das HeizKG nicht (§ 3 Abs 1); im Wohnungseigentum bleibt der

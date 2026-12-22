@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.HeizKG.Uebergang
+import AustrianLawLean.MRG.Verfahren
 
 /-!
 # Heizkosten: Zusatzheizung und Außerstreitverfahren (§§ 24a, 25 HeizKG)
@@ -60,12 +61,16 @@ Abgefragt am 22. Dezember 2026, Justiz: § 24a 0 Treffer; § 25 14 Treffer, die 
 ## Spannungen
 
 **Wortlautfragen:**
-* RS0116552 erklärt die Überprüfung der inhaltlichen Richtigkeit im Verfahren nach § 25 Abs 1 für unzulässig, die geltende Fassung nennt sie in Z 8a. Ob der Rechtssatz aus der Zeit vor Z 8a stammt, ist hier nicht nachgeprüft; das Modell folgt dem Wortlaut.
+* RS0116552 erklärt die Überprüfung der inhaltlichen Richtigkeit im Verfahren nach § 25 Abs 1 für unzulässig, die geltende Fassung nennt sie in Z 8a. Er ist zu einer Fassung ohne Z 8a ergangen (5Ob66/02w, 9. April 2002; Z 8a
+  steht in der Fassung `NOR40105115`, seit 1. April 2009, BGBl. I Nr. 25/2009) und für die geltende Fassung überholt;
+  kein Widerspruch zum geltenden Text.
 * § 25 Abs 7: Was gilt, wenn die Ladung den Antrag oder die Rechtsfolge nicht enthält, sagt der Text nicht.
 
 ## Befunde
 
 * **Taxativ (`kompetenz_nur_aufgezaehlt`):** Außerhalb der Liste gibt es kein Verfahren nach § 25.
+* **Schlichtungsstelle zuerst (`kompetenz_beispiele`):** In Gemeinden mit Schlichtungsstelle (etwa Wien) ist zuerst diese
+  anzurufen (§ 39 MRG sinngemäß), außer beim Antrag gegen den Verwalter nach Z 8 und 8a (RS0132061).
 * **Hemmung nur in fünf Angelegenheiten (`hemmung_nur_fuenf`):** Z 2, 3, 6, 8 und 10, nicht Z 8a.
 * **Gleichgestellte nur in Z 8 und 8a (`antrag_beispiele`).**
 
@@ -73,7 +78,7 @@ Abgefragt am 22. Dezember 2026, Justiz: § 24a 0 Treffer; § 25 14 Treffer, die 
 
 ## Nicht modelliert
 
-* @nicht-modelliert p25/abs2/satz2: Verweis auf § 37 Abs 3 und 4 und §§ 39 bis 41 MRG, sinngemäß; die Verfahrensregeln der §§ 37, 39 und 40 MRG rechnet `MRG/Verfahren` für Verfahren nach dem MRG; eine Brücke zur sinngemäßen Anwendung besteht nicht, § 41 MRG ist dort nicht erfasst.
+* Von § 25 Abs 2 Satz 2 rechnet `kompetenz` nur § 39 MRG; die Verfahrensregeln der §§ 37 und 40 MRG (dort für Verfahren nach dem MRG) und § 41 MRG sind hier nicht sinngemäß übertragen.
 * @nicht-modelliert p25/abs5/satz1: Verordnungsermächtigung zur Bezeichnung von ÖNORMEN.
 * @nicht-modelliert p25/abs5/z1: Teil derselben Verordnungsermächtigung.
 * @nicht-modelliert p25/abs5/z2: Teil derselben Verordnungsermächtigung.
@@ -85,7 +90,7 @@ Abgefragt am 22. Dezember 2026, Justiz: § 24a 0 Treffer; § 25 14 Treffer, die 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 24a, 25 HeizKG, OGH RS0118538, RS0113451 | `antrag_beispiele`, `beiziehung_beispiele`, `hemmung_nur_fuenf`, `kompetenz_nur_aufgezaehlt`, `zustimmung_beispiele`
+-- Modultabelle: §§ 24a, 25 HeizKG, OGH RS0118538, RS0113451 | `antrag_beispiele`, `beiziehung_beispiele`, `kompetenz_beispiele`, `hemmung_nur_fuenf`, `kompetenz_nur_aufgezaehlt`, `zustimmung_beispiele`
 
 namespace AustrianLawLean.HeizKG.Verfahren
 
@@ -160,29 +165,55 @@ inductive Sache where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 1 und 2 Satz 1: Für die aufgezählten Angelegenheiten entscheidet das Bezirksgericht, in dessen Sprengel
-    das Gebäude liegt, im Verfahren außer Streitsachen: Ergebnis ist dieses Gericht. `none`: nicht aufgezählt
+/-- Wo ein Antrag zuerst einzubringen ist. -/
+inductive Stelle where
+  /-- Das Bezirksgericht, in dessen Sprengel das Gebäude liegt, im Verfahren außer Streitsachen. -/
+  | bezirksgericht (sprengel : String)
+  /-- Zuerst die Schlichtungsstelle der Gemeinde (§ 39 MRG). -/
+  | schlichtungsstelle
+  deriving DecidableEq, Repr
+
+/-- § 25 Abs 1 und 2: Für die aufgezählten Angelegenheiten entscheidet das Bezirksgericht, in dessen Sprengel das Gebäude
+    liegt, im Verfahren außer Streitsachen. Weil § 39 MRG sinngemäß gilt, ist in Gemeinden mit Schlichtungsstelle
+    (`schlichtungsstelle`) zuerst diese anzurufen, solange die Sache dort noch nicht anhängig war
+    (`MRG.Verfahren.gerichtsverfahrenEinleitbar`). Ausnahme nach RS0132061: Legung oder Überprüfung der Abrechnung
+    (Z 8, 8a) unmittelbar gegen den Verwalter nach § 20 Abs 3 WEG 2002 (`gegenVerwalter`). `none`: nicht aufgezählt
     (RS0118538: die Liste ist taxativ).
 
-    @key p25/abs1/satz1, p25/abs1/z1, p25/abs1/z2, p25/abs1/z3, p25/abs1/z4, p25/abs1/z5, p25/abs1/z6, p25/abs1/z7, p25/abs1/z8, p25/abs1/z8a, p25/abs1/z9, p25/abs1/z10, p25/abs2/satz1 -/
-def kompetenz (s : Sache) (gebaeudeSprengel : String) : Option String :=
+    @key p25/abs1/satz1, p25/abs1/z1, p25/abs1/z2, p25/abs1/z3, p25/abs1/z4, p25/abs1/z5, p25/abs1/z6, p25/abs1/z7, p25/abs1/z8, p25/abs1/z8a, p25/abs1/z9, p25/abs1/z10, p25/abs2/satz1, p25/abs2/satz2 -/
+def kompetenz (s : Sache) (gebaeudeSprengel : String) (schlichtungsstelle vorherAnhaengig gegenVerwalter : Bool) :
+    Option Stelle :=
   match s with
-  | .ausAbs1 _ => some ("Bezirksgericht " ++ gebaeudeSprengel ++ " (außer Streitsachen)")
+  | .ausAbs1 a =>
+    if MRG.Verfahren.gerichtsverfahrenEinleitbar schlichtungsstelle vorherAnhaengig = .nein
+        && !(gegenVerwalter && (a = .legung || a = .richtigkeit)) then some .schlichtungsstelle
+    else some (.bezirksgericht gebaeudeSprengel)
   | .sonstige => none
 
 /-- Aufgezählt ja, sonst nein. -/
-theorem kompetenz_nur_aufgezaehlt (g : String) :
-    (∀ a, (kompetenz (.ausAbs1 a) g).isSome = true) ∧ kompetenz .sonstige g = none :=
-  ⟨fun _ => rfl, rfl⟩
+theorem kompetenz_nur_aufgezaehlt (g : String) (s v w : Bool) :
+    (∀ a, (kompetenz (.ausAbs1 a) g s v w).isSome = true) ∧ kompetenz .sonstige g s v w = none :=
+  ⟨fun a => by unfold kompetenz; dsimp only; split <;> rfl, rfl⟩
 
 /-- Die Ziffern aller Angelegenheiten. -/
 theorem ziffern_beispiele :
     [Angelegenheit.beeinflussbarkeit, .aufteilung, .untauglichkeit, .ausstattung, .erhaltung, .trennung, .duldung,
       .legung, .richtigkeit, .zwischenermittlung, .altSchluessel].map Angelegenheit.ziffer
-      = [1, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10] ∧
-    kompetenz (.ausAbs1 .legung) "Leopoldstadt" = some "Bezirksgericht Leopoldstadt (außer Streitsachen)" := by decide
+      = [1, 2, 3, 4, 5, 6, 7, 8, 8, 9, 10] := by decide
 
-/-- § 29 Abs 1e: Die neue Fassung des § 25 gilt nicht für Verfahren, die bei ihrem Inkrafttreten anhängig waren. -/
+/-- Wien: zuerst die Schlichtungsstelle, danach das Gericht; gegen den Verwalter bei Z 8 und 8a das Gericht, bei anderen
+    Angelegenheiten nicht; ohne Schlichtungsstelle gleich das Gericht. -/
+theorem kompetenz_beispiele :
+    kompetenz (.ausAbs1 .legung) "Leopoldstadt" true false false = some .schlichtungsstelle ∧
+    kompetenz (.ausAbs1 .legung) "Leopoldstadt" true true false = some (.bezirksgericht "Leopoldstadt") ∧
+    kompetenz (.ausAbs1 .legung) "Leopoldstadt" true false true = some (.bezirksgericht "Leopoldstadt") ∧
+    kompetenz (.ausAbs1 .richtigkeit) "Leopoldstadt" true false true = some (.bezirksgericht "Leopoldstadt") ∧
+    kompetenz (.ausAbs1 .aufteilung) "Leopoldstadt" true false true = some .schlichtungsstelle ∧
+    kompetenz (.ausAbs1 .legung) "Zwettl" false false false = some (.bezirksgericht "Zwettl") := by decide
+
+/-- § 29 Abs 1e: Die neue Fassung des § 25 gilt nicht für Verfahren, die bei ihrem Inkrafttreten anhängig waren.
+    Gegen die Vorfassung (`NOR40105115`) verglichen: Zuständigkeit (Abs 2), Beiziehung, Parteistellung und Hemmung
+    sind gleich; neu ist nur Abs 3 Satz 4 (Gleichgestellte, `antragsberechtigt`). -/
 def neuesVerfahrensrecht (anhaengigSeit : Datum) : Bool := Datum.le inkrafttreten2021 anhaengigSeit
 
 /-- Beidseitig. -/
@@ -204,22 +235,26 @@ inductive Person where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 25 Abs 3 Satz 1 und 4: Antragsberechtigt sind Abnehmer und Abgeber; Gleichgestellte in Z 8 und 8a. `none`: Der
-    Absatz nennt keine Berechtigung.
+/-- § 25 Abs 3 Satz 1 und 4: Antragsberechtigt sind Abnehmer und Abgeber; Gleichgestellte in Z 8 und 8a, wenn das
+    Verfahren ab dem 5. Juni 2021 anhängig wird (`neuesVerfahrensrecht`). `none`: Der Absatz nennt keine Berechtigung.
 
     @key p25/abs3/satz1, p25/abs3/satz4 -/
-def antragsberechtigt (a : Angelegenheit) (p : Person) : Option Bool :=
+def antragsberechtigt (anhaengigSeit : Datum) (a : Angelegenheit) (p : Person) : Option Bool :=
   match p with
   | .abnehmer => some true
   | .abgeber => some true
-  | .gleichgestellt => if a = .legung || a = .richtigkeit then some true else none
+  | .gleichgestellt =>
+    if neuesVerfahrensrecht anhaengigSeit && (a = .legung || a = .richtigkeit) then some true else none
   | _ => none
 
-/-- Alle Personen, Gleichgestellte nur in Z 8 und 8a. -/
+/-- Alle Personen, Gleichgestellte nur in Z 8 und 8a und nur in neuen Verfahren. -/
 theorem antrag_beispiele :
-    antragsberechtigt .erhaltung .abnehmer = some true ∧ antragsberechtigt .erhaltung .abgeber = some true ∧
-    antragsberechtigt .legung .gleichgestellt = some true ∧ antragsberechtigt .richtigkeit .gleichgestellt = some true ∧
-    antragsberechtigt .aufteilung .gleichgestellt = none ∧ antragsberechtigt .legung .verwalter = none := by decide
+    let n : Datum := ⟨2025, 1, 1⟩
+    antragsberechtigt n .erhaltung .abnehmer = some true ∧ antragsberechtigt n .erhaltung .abgeber = some true ∧
+    antragsberechtigt n .legung .gleichgestellt = some true ∧ antragsberechtigt n .richtigkeit .gleichgestellt = some true ∧
+    antragsberechtigt n .aufteilung .gleichgestellt = none ∧ antragsberechtigt n .legung .verwalter = none ∧
+    antragsberechtigt ⟨2021, 6, 4⟩ .legung .gleichgestellt = none ∧
+    antragsberechtigt ⟨2021, 6, 5⟩ .legung .gleichgestellt = some true := by decide
 
 /-- § 25 Abs 3 Satz 2: Von Amts wegen beizuziehen sind Verwalter und Abrechnungsunternehmen in allen Angelegenheiten,
     der gewerbsmäßige Versorger in Z 1, 4 und 5.
@@ -240,20 +275,20 @@ theorem beiziehung_beispiele :
     beizuziehen .legung .abnehmer = none := by decide
 
 /-- § 25 Abs 3 Satz 3 und RS0113451: Der Verwalter hat in Z 8 Parteistellung, wenn an einem Nutzungsobjekt
-    Wohnungseigentum begründet ist; sonst haben die Beigezogenen nur beratende Funktion (Rechtsprechung).
-    `none`: Person, die nicht beigezogen wird.
+    Wohnungseigentum begründet ist; sonst haben Verwalter und Abrechnungsunternehmen nur beratende Funktion
+    (Rechtsprechung). `none`: nicht beigezogen oder, beim Versorger, weder Satz 3 noch der Rechtssatz sagen etwas.
 
     @key p25/abs3/satz3 -/
 def parteistellung (a : Angelegenheit) (p : Person) (wohnungseigentumBegruendet : Bool) : Option Bool :=
   if p = .verwalter && a = .legung && wohnungseigentumBegruendet then some true
-  else if beizuziehen a p = some true then some false
+  else if beizuziehen a p = some true && p ≠ .versorger then some false
   else none
 
 /-- Nur mit Wohnungseigentum und in Z 8. -/
 theorem parteistellung_beispiele :
     parteistellung .legung .verwalter true = some true ∧ parteistellung .legung .verwalter false = some false ∧
     parteistellung .richtigkeit .verwalter true = some false ∧ parteistellung .legung .abrechnungsunternehmen true = some false ∧
-    parteistellung .legung .abnehmer true = none := by decide
+    parteistellung .legung .abnehmer true = none ∧ parteistellung .erhaltung .versorger true = none := by decide
 
 /-! ## Hemmung und Säumnis (§ 25 Abs 4, 7) -/
 
@@ -268,7 +303,8 @@ def hemmt : Angelegenheit → Bool
   | .altSchluessel => true
   | _ => false
 
-/-- Die Hemmung für `HeizKG.Abrechnung.nachforderungInFrist`: Anhängigkeit und Abschluss, wenn das Verfahren hemmt. -/
+/-- Die Hemmung für `HeizKG.Abrechnung.nachforderungInFrist`: Anhängigkeit und Abschluss, wenn das Verfahren hemmt.
+    Abs 4 ist gegenüber der Vorfassung unverändert, deshalb ohne Zeitpunkt. -/
 def hemmung (a : Angelegenheit) (anhaengig abschluss : Datum) : Option (Datum × Datum) :=
   if hemmt a then some (anhaengig, abschluss) else none
 
