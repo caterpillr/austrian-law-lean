@@ -69,7 +69,8 @@ open AustrianLawLean.TGVG.Fristen in
 /-- **Frage:** Wir haben den Kaufvertrag für ein Baugrundstück in Tirol am 1. März 2026 abgeschlossen; der Kauf braucht eine Erklärung
     oder Genehmigung. Reicht es, ihn am Montag, dem 27. April 2026, bei der Grundverkehrsbehörde anzuzeigen?
     **Antwort:** Ja. Die acht Wochen des § 23 Abs 1 TGVG enden rechnerisch am 26. April 2026, einem Sonntag; nach § 33 Abs 2 AVG ebenso wie
-    nach dem Europäischen Fristenübereinkommen (Art 5) zählt dann noch der Montag. Am 28. April wäre es zu spät. -/
+    nach dem Europäischen Fristenübereinkommen (Art 5) zählt dann noch der Montag. Am 28. April wäre es zu spät. Gemeint ist der
+    Tag, an dem die Anzeige bei der Behörde einlangt; ob eine Aufgabe zur Post genügt, prüft das Modell nicht. -/
 theorem frage_anzeige_acht_wochen :
     anzeigeRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 4, 27⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 4, 28⟩ = .nein := by
   decide +kernel
