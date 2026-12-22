@@ -143,3 +143,8 @@ nennen die Bedingung.
 | 13 | mit Fund 2 erledigt. |
 | 15 | nicht geändert: die freie Wahl des Beginns ist im Docstring als Lesart genannt. |
 | 16 | Wortlaut der Antwort berichtigt. |
+
+
+Nachtrag: Nach dieser Durchsicht fiel auf, dass Art 148a bis 148j B-VG schon in `BVG.Volksanwaltschaft` und
+`BVG.VolksanwaltschaftOrganisation` modelliert sind. Das Doppel wurde entfernt (`VolksAG/Beschwerde.lean` ganz, in
+`VolksAG/Kollegium.lean` alle Teile zu Art 148g); die Funde 2, 4, 9, 13 und 15 betreffen damit entfernte Stellen.
