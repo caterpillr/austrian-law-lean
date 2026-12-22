@@ -360,7 +360,7 @@ theorem haftung_entfaellt_gdw (hfu : Bool) (ue w : Nat) (l : Leistung) (g d : Bo
 
 example : haftungEntfaellt false 4999 100000 .bauleistung true true = .offen ∧ haftungEntfaellt false 5000 100000 .bauleistung true true = .ja := by decide
 
-/-- Zum Teil ausgewiesen als Entfaltung von `haftungGeltendMachbar` (`ja`-Teil); der Teil „nie ein feststehendes Nein“ ist die Aussage: Auch die Geltendmachung liefert nie ein feststehendes Nein: `ja` genau dann, wenn die Exekution erfolglos war oder ein Insolvenztatbestand vorliegt, sonst `offen`.
+/-- Zum Teil ausgewiesen als Entfaltung von `haftungGeltendMachbar` (`ja`-Teil); der Teil ‚nie ein feststehendes Nein‘ ist die Aussage: Auch die Geltendmachung liefert nie ein feststehendes Nein: `ja` genau dann, wenn die Exekution erfolglos war oder ein Insolvenztatbestand vorliegt, sonst `offen`.
     Beispiel: weder Exekution noch Insolvenztatbestand: `offen`. -/
 theorem haftung_geltend_machbar_gdw (e i : Bool) :
     (haftungGeltendMachbar e i = .ja ↔ (e = true ∨ i = true)) ∧ haftungGeltendMachbar e i ≠ .nein := by
