@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.MRG.Mietvertrag
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Anwendung mietrechtlicher Bestimmungen auf Genossenschaftswohnungen (§ 20 WGG)
@@ -167,6 +168,8 @@ Auflösung nach dem 30. September 2006 (§ 39 Abs 29).
 
 `tools/mutiere.py -j 1`, 22. Dezember 2026, nur die nach dem Review geänderten Definitionen (`ersatzVoraussetzungen`, `mrgGeltung`, `mrgNachLitAB`): 13 gültig, 12 getötet, 1 überlebt (gleichwertig: vertauschte Argumente von `Wertung.und`).
 
+Nach der Behebung der Review-Befunde (22. Dezember 2026, `tools/mutiere.py -j 1`, nur die geänderten Definitionen): 9 gültig, 9 getötet.
+
 ## Nicht modelliert
 
 * Abs 2, 4 und 6: `WGG.Kuendigungsgruende`; Abs 3 und 3a dort. § 20a WGG, die Wirkung von lit c auf die Eintrittsrechte
@@ -182,6 +185,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: § 20 Abs 1, 5 WGG (Anwendung des MRG, Ersatz), OGH RS0118768, RS0132757, RS0105000 | `entgeltregeln_ausser_2a`, `mrg_unternehmer_laenger`, `ersatz_mono`, `ausnahme_nie_mehr`, `mrg_geltung_beispiele`, `abs5_beispiele`
 
 namespace AustrianLawLean.WGG.Mietrecht
+
+open AustrianLawLean.Grundlagen (Datum)
 
 /-- Die Lage des Miet- oder Nutzungsgegenstands nach § 20 Abs 1. -/
 inductive Lage where
@@ -442,6 +447,15 @@ def verlustWegenMangel (aufforderungsFristTage : Option Nat) (fristgerechtVerbes
   match aufforderungsFristTage with
   | none => .nein
   | some t => Wertung.ofBool (decide (14 ≤ t) && !fristgerechtVerbessert)
+
+/-- § 39 Abs 29: Gelten die Anzeigefristen und die Verbesserung (`anzeigefrist`, `verlustWegenMangel`) für ein am Tag aufgelöstes
+    Verhältnis? Bei Auflösung nach dem 30. September 2006 ja; für frühere sagt der Absatz nichts (offen).
+
+    @key p39/abs29 -/
+def neueFristenAnwendbar29 (aufloesung : Datum) : Wertung := if Datum.lt ⟨2006, 9, 30⟩ aufloesung then .ja else .offen
+
+theorem abs29_grenztage :
+    neueFristenAnwendbar29 ⟨2006, 9, 30⟩ = .offen ∧ neueFristenAnwendbar29 ⟨2006, 10, 1⟩ = .ja := by decide
 
 /-- § 20 Abs 5 Z 6: Ein Verzicht im Voraus ist unwirksam; über spätere Verzichte sagt der Satz nichts.
 

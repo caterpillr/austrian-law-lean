@@ -5,17 +5,15 @@ import AustrianLawLean.WGG.Mietrecht
 import AustrianLawLean.StGB.UebergangUrteilsregel
 
 /-!
-# Übergangsbestimmungen der Änderungsgesetze zum WGG (1985 bis 2009)
+# Übergangsbestimmungen der Änderungsgesetze zum WGG (1985 bis 2009, dazu zwei ältere Abschnitte)
 
-Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, WGG (Gesetzesnummer `10011509`): Art. 4 (`NOR12162005`), Art. 2 (`NOR12162009`), Art. 5 (`NOR12162007`), Art. 6 (`NOR12162010`), Art. 9 (`NOR12162013`), Art. 10 § 2 (`NOR40048043`), Art. 32 (`NOR12162012`), Art. 79 (`NOR40218117`).
+Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, WGG (Gesetzesnummer `10011509`): Art. 4 (`NOR12162005`), Art. 2 (`NOR12162009`), Art. 5 (`NOR12162007`), Art. 6 (`NOR12162010`), Art. 9 (`NOR12162013`), Art. 10 § 2 (`NOR40048043`), Art. 32 (`NOR12162012`), Art. 79 (`NOR40218117`), § 16 (`NOR12162006`), § 29 (`NOR12162008`).
 
-Die Bezeichnung ‚Art. 4‘ kommt im Gesetz mehrfach vor; hier ist stets das Änderungsgesetz gemeint:
+Die Bezeichnungen ‚Art. 4‘, ‚§ 16‘ und ‚§ 29‘ kommen im Gesetz mehrfach vor; hier ist stets das Änderungsgesetz gemeint:
 Art. 4 aus BGBl. Nr. 559/1985, Art. 2 und 6 aus BGBl. Nr. 253/1993, Art. 5 aus BGBl. Nr. 68/1991, Art. 9 aus BGBl. I Nr. 147/1999, Art. 10 § 2 aus
-BGBl. I Nr. 113/2003, Art. 32 aus BGBl. I Nr. 140/1997, Art. 79 aus BGBl. I Nr. 135/2009.
-
-Nicht hier: die Abschnitte § 16 (aus BGBl. Nr. 340/1987, zu §§ 15 und 20) und § 29 Abs 7 (aus BGBl. Nr. 827/1992, zu § 14). Das RIS führt sie unter der
-schlichten Bezeichnung neben den Paragraphen des Art. 1 gleicher Nummer; ein zweiter Eintrag im Rechtsstand ließe die vorhandenen Stellenschlüssel `p16` und
-`p29` mehrdeutig werden. Sie sind noch nicht erfasst.
+BGBl. I Nr. 113/2003, Art. 32 aus BGBl. I Nr. 140/1997, Art. 79 aus BGBl. I Nr. 135/2009, § 16 (zu §§ 15 und 20) aus BGBl. Nr. 340/1987 und § 29 Abs 7
+(zu § 14) aus BGBl. Nr. 827/1992. Die beiden letzten stehen im RIS unter der schlichten Bezeichnung neben den Paragraphen des Art. 1 gleicher Nummer;
+ihre Stellenschlüssel nennen die Dokumentnummer.
 
 Zitate:
 * **Art. 4 (BGBl. Nr. 559/1985):**
@@ -58,6 +56,16 @@ Zitate:
   * Art 79 Abs 2 Satz 2: „Nach Aufhebung eines Urteils infolge Nichtigkeitsbeschwerde, Berufung, Wiederaufnahme oder Erneuerung des Strafverfahrens oder infolge eines Einspruches ist jedoch im Sinne der §§ 1 und 61 StGB vorzugehen.“
   * Art 79 Abs 3: „§ 36 Abs. 1 in der Fassung des Bundesgesetzes BGBl. I Nr. 104/2019 tritt mit 1. Juli 2020 in Kraft.“
 
+* **§ 16 (BGBl. Nr. 340/1987):**
+  * § 16 Abs 2: „§ 14 Z 2, 3 und 6 gelten ab 1. Jänner 1986. § 14 Z 5 gilt auch für alle Übertragungen in das Mit- oder Wohnungseigentum nach dem 31. März 1979, sofern § 15 des Wohnungsgemeinnützigkeitsgesetzes nach Maßgabe seines § 39 anzuwenden ist.“
+  * § 16 Abs 3: „Kommt in anderen Bundesgesetzen eine Verweisung auf § 20 Abs. 3 und 4 des Wohnungsgemeinnützigkeitsgesetzes vor, so tritt an deren Stelle die Verweisung auf § 20 Abs. 3 des Wohnungsgemeinnützigkeitsgesetzes.“
+* **§ 29 (BGBl. Nr. 827/1992):**
+  * § 29 Abs 7 Satz 1: „Hatte die letzte Abrechnung der Heiz- und Warmwasserkosten für die Aufteilung der Energiekosten zu erfolgen:“
+  * § 29 Abs 7 Z 1: „vor dem 1. Oktober 1992 nicht unter Anwendung des § 14 Abs. 1 zweiter Satz WGG oder“
+  * § 29 Abs 7 Z 2: „vor dem 31. Dezember 1992 nicht unter Anwendung des § 19 Abs. 1 Z 1 zweiter Halbsatz WEG 1975 oder“
+  * § 29 Abs 7 Z 3: „vor dem 1. Oktober 1992 nicht unter Anwendung des § 24 Abs. 1 MRG,“
+  * § 29 Abs 7 Schlussteil: „so gelten – frühestens mit Wirkung ab 1. Jänner 1994 – die Bestimmungen dieses Bundesgesetzes nur dann, wenn alle Wärmeabnehmer mit dem Wärmeabgeber dies schriftlich vereinbaren.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Die ‚bisherigen Vorschriften‘ sind meist nicht Teil des Projekts (Ergebnis: die maßgebliche Fassung, `WGG.AnwendungSchlussbestimmung.Massgabe`).
@@ -82,6 +90,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz), Volltextsuchen, je 0 Treffer: ‚Ab
 
 * **Höchstbetrag 1999 (`uebergang1999_insoweit`):** Die alte Vereinbarung bleibt bis zum neuen Höchstbetrag wirksam.
 * **Urteil (`uebergang2009_urteil`):** Die Aufhebungsgründe des Art 79 sind genau die fünf, die `StGB.UebergangUrteilsregel` führt.
+* **§ 16 und § 29 Abs 7 (`uebergang1987_faelle`, `uebergang1992_heizkosten`):** Z 5 des § 14 gilt rückwirkend bei anwendbarem § 15; die Heizkostenregeln von 1992 brauchen bei alter Abrechnung die schriftliche Vereinbarung aller Wärmeabnehmer.
 
 **Annahmen:** Geldbeträge in Cent. ‚Nach‘ ist streng, ‚vor‘ ist streng.
 
@@ -105,6 +114,8 @@ Funktion aus `StGB.UebergangUrteilsregel`).
 * @nicht-modelliert art10p2/abs1/satz2: RIS-Anmerkung, die Absätze betreffen andere Rechtsvorschriften.
 * @nicht-modelliert art32/t1/satz1: RIS-Anmerkung (Außerkrafttretensbestimmung und Übergangsrecht anderer Artikel).
 * @nicht-modelliert art32/z14/satz2: RIS-Anmerkung, die Ziffern betreffen andere Artikel.
+* @nicht-modelliert p16@NOR12162006/t1/satz1: RIS-Anmerkung vor den Absätzen, ohne eigene Rechtsregel.
+* @nicht-modelliert p29@NOR12162008/t1/satz1: RIS-Anmerkung vor dem Absatz, ohne eigene Rechtsregel.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -354,6 +365,58 @@ def artikelInKraft2009 (artikel : Nat) : Option Datum :=
     @key art79/abs3 -/
 def paragraf36Abs1InKraft (tag : Datum) : Bool := Datum.le ⟨2020, 7, 1⟩ tag
 
+/-! ## § 16 (aus BGBl. Nr. 340/1987) -/
+
+/-- Die in § 16 Abs 2 genannten Ziffern des § 14. -/
+inductive Ziffer1987 where
+  | z2 | z3 | z6 | z5
+  deriving DecidableEq, Repr
+
+/-- § 16 Abs 2: Z 2, 3 und 6 ab dem 1. Jänner 1986; Z 5 gilt auch für alle Übertragungen nach dem 31. März 1979, sofern § 15 WGG nach Maßgabe seines
+    § 39 anzuwenden ist. Was die Sätze nicht nennen, bleibt offen.
+
+    @key p16@NOR12162006/abs2 -/
+def gilt1987 (z : Ziffer1987) (zeitpunkt uebertragung : Datum) (paragraf15Anwendbar : Wertung) : Wertung :=
+  match z with
+  | .z5 => if Datum.lt ⟨1979, 3, 31⟩ uebertragung && decide (paragraf15Anwendbar = .ja) then .ja else .offen
+  | .z2 | .z3 | .z6 => if Datum.le ⟨1986, 1, 1⟩ zeitpunkt then .ja else .offen
+
+/-- § 16 Abs 3: Die Verweisung auf § 20 Abs 3 und 4 wird zur Verweisung auf § 20 Abs 3; über andere Verweisungen sagt der Absatz nichts.
+
+    @key p16@NOR12162006/abs3 -/
+def verweisung1987 (absaetzeVon20 : List Nat) : Option (List Nat) :=
+  if absaetzeVon20 = [3, 4] then some [3] else none
+
+/-! ## § 29 Abs 7 (aus BGBl. Nr. 827/1992) -/
+
+/-- Wonach die letzte Abrechnung die Energiekosten aufzuteilen hatte. -/
+inductive Regime1992 where
+  | wgg14Abs1
+  | weg1975
+  | mrg24
+  deriving DecidableEq, Repr
+
+/-- § 29 Abs 7 Z 1 bis 3: Die letzte Abrechnung wurde vor dem Stichtag nicht unter Anwendung der genannten Bestimmung gelegt (beim WEG 1975 vor dem
+    31. Dezember 1992, sonst vor dem 1. Oktober 1992).
+
+    @key p29@NOR12162008/abs7/satz1 p29@NOR12162008/abs7/z1 p29@NOR12162008/abs7/z2 p29@NOR12162008/abs7/z3 -/
+def voraussetzung1992 (r : Regime1992) (abrechnung : Datum) (unterAnwendung : Bool) : Bool :=
+  !unterAnwendung && Datum.lt abrechnung (match r with | .weg1975 => ⟨1992, 12, 31⟩ | _ => ⟨1992, 10, 1⟩)
+
+/-- Die Geltung der Bestimmungen des Gesetzes BGBl. Nr. 827/1992 nach § 29 Abs 7. -/
+inductive Geltung1992 where
+  | ausgeschlossen
+  /-- Die Sätze nennen nur notwendige Voraussetzungen. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 29 Abs 7: Bei erfüllter Voraussetzung gelten die Bestimmungen frühestens ab dem 1. Jänner 1994 und nur dann, wenn alle Wärmeabnehmer dies schriftlich
+    vereinbaren. Ohne die Voraussetzung sagt der Absatz nichts.
+
+    @key p29@NOR12162008/abs7/s1 -/
+def heizkosten1992 (voraussetzung : Bool) (zeitpunkt : Datum) (alleSchriftlichVereinbart : Bool) : Geltung1992 :=
+  if voraussetzung && (Datum.lt zeitpunkt ⟨1994, 1, 1⟩ || !alleSchriftlichVereinbart) then .ausgeschlossen else .nichtGeregelt
+
 /-! ## Sätze -/
 
 /-- Die Tage 1985 und 1991 stimmen mit den Zeilen Z 5 und Z 7 der Tabelle in `WGG.Inkrafttreten` überein. -/
@@ -459,5 +522,22 @@ theorem uebergang2009_urteil (inkraft d : Datum) (h : Datum.lt d inkraft = true)
       (some (.aufgehoben g)) = some .nachParagraphen1Und61 :=
   ⟨AustrianLawLean.StGB.UebergangUrteilsregel.bestehend_nichtAnzuwenden _ _ _ h,
     AustrianLawLean.StGB.UebergangUrteilsregel.aufgehoben_genannt _ _ _ _ h (by cases g <;> decide)⟩
+
+/-- § 16: die Ziffern ab 1986, Z 5 für Übertragungen nach dem 31. März 1979 nur bei anwendbarem § 15, und die Verweisung. -/
+theorem uebergang1987_faelle :
+    gilt1987 .z2 ⟨1986, 1, 1⟩ ⟨1970, 1, 1⟩ .nein = .ja ∧ gilt1987 .z3 ⟨1985, 12, 31⟩ ⟨1985, 1, 1⟩ .ja = .offen ∧
+    gilt1987 .z6 ⟨1986, 1, 1⟩ ⟨1970, 1, 1⟩ .nein = .ja ∧ gilt1987 .z5 ⟨1979, 1, 1⟩ ⟨1979, 4, 1⟩ .ja = .ja ∧
+    gilt1987 .z5 ⟨1990, 1, 1⟩ ⟨1979, 3, 31⟩ .ja = .offen ∧ gilt1987 .z5 ⟨1990, 1, 1⟩ ⟨1980, 1, 1⟩ .nein = .offen ∧
+    gilt1987 .z5 ⟨1990, 1, 1⟩ ⟨1980, 1, 1⟩ .offen = .offen ∧
+    verweisung1987 [3, 4] = some [3] ∧ verweisung1987 [3] = none ∧ verweisung1987 [4] = none := by decide
+
+/-- § 29 Abs 7: Die Stichtage der Voraussetzung, der frühestmögliche Beginn und die notwendige Vereinbarung. -/
+theorem uebergang1992_heizkosten :
+    voraussetzung1992 .wgg14Abs1 ⟨1992, 9, 30⟩ false = true ∧ voraussetzung1992 .wgg14Abs1 ⟨1992, 10, 1⟩ false = false ∧
+    voraussetzung1992 .mrg24 ⟨1992, 9, 30⟩ false = true ∧ voraussetzung1992 .mrg24 ⟨1992, 10, 1⟩ false = false ∧
+    voraussetzung1992 .weg1975 ⟨1992, 12, 30⟩ false = true ∧ voraussetzung1992 .weg1975 ⟨1992, 12, 31⟩ false = false ∧
+    voraussetzung1992 .wgg14Abs1 ⟨1992, 9, 30⟩ true = false ∧
+    heizkosten1992 true ⟨1993, 12, 31⟩ true = .ausgeschlossen ∧ heizkosten1992 true ⟨1994, 1, 1⟩ true = .nichtGeregelt ∧
+    heizkosten1992 true ⟨1994, 1, 1⟩ false = .ausgeschlossen ∧ heizkosten1992 false ⟨1993, 1, 1⟩ false = .nichtGeregelt := by decide
 
 end AustrianLawLean.WGG.UebergangNovellen

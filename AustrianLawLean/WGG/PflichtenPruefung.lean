@@ -192,7 +192,7 @@ def pruefzeitenGemeldet28 (beginnUnverzueglich schlussUnverzueglich : Wertung) :
 /-- § 28 Abs 3 Satz 1 und 3 mit § 39 Abs 22: ja: rechtsunwirksam, weil keine Prüfung vor der Feststellung stattgefunden hat; nein: dieser
     Grund liegt nicht vor; offen: am selben Tag (Reihenfolge) oder bei einer Genossenschaft für Geschäftsjahre bis 31. Dezember 1998.
 
-    @key p28/abs3/satz1 p28/abs3/satz3 -/
+    @key p28/abs3/satz1 p28/abs3/satz3 p39/abs22 -/
 def feststellungUnwirksam28 (form : Rechtsform) (geschaeftsjahrEnde : Datum) (pruefung : Option Datum) (feststellung : Datum) : Wertung :=
   if form == .genossenschaft && !Datum.lt ⟨1998, 12, 31⟩ geschaeftsjahrEnde then .offen
   else match pruefung with
@@ -269,7 +269,7 @@ structure Auszug28 where
 
 /-- § 28 Abs 8 Z 1 bis 5 und 7 mit § 39 Abs 18 Z 8: Vollständigkeit des Auszugs; Z 6 ist aufgehoben.
 
-    @key p28/abs8/satz1 p28/abs8/z1 p28/abs8/z2 p28/abs8/z3 p28/abs8/z4 p28/abs8/z5 p28/abs8/z7 -/
+    @key p28/abs8/satz1 p28/abs8/z1 p28/abs8/z2 p28/abs8/z3 p28/abs8/z4 p28/abs8/z5 p28/abs8/z7 p39/abs18/z8 -/
 def auszugVollstaendig28 (a : Auszug28) : Bool :=
   a.jahresabschlussMitVermerken && (!a.vermerkEingeschraenktOderVersagt || a.gruendeAngegeben)
     && a.namenVorstandOderGeschaeftsfuehrung && a.namenAufsichtsrat && a.zahlVerwalteterWohnungen.isSome

@@ -75,7 +75,7 @@ inductive Objektart where
     Baulichkeiten nach § 39 Abs 8 (`stellplatzAltbau`) ist § 13 Abs 5 nicht anzuwenden (§ 39 Abs 9 Satz 1); Abs 4 bleibt. Der
     RIS-Text hat dort einen Punkt nach ‚§ 13 Abs. 5‘ vor ‚Anwendung‘, gelesen wird ‚mit Ausnahme des § 13 Abs. 5 Anwendung‘.
 
-    @key p13/abs4 p13/abs5 -/
+    @key p13/abs4 p13/abs5 p39/abs9/satz1 p39/abs9/satz2 -/
 def vergleichsentgeltZulaessig (begruenstigteRueckzahlung stellplatzAltbau : Bool) (art : Objektart) : Wertung :=
   if begruenstigteRueckzahlung then .ja
   else if stellplatzAltbau then .nein

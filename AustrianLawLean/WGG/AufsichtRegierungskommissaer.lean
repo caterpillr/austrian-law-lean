@@ -61,7 +61,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §29“, „WGG §30“ (je 
 
 ## Nicht modelliert
 
-* @nicht-modelliert p29/abs4: Unberührtheit des Prüfungsrechts der Abgabenbehörde, ohne eigene Voraussetzung.
+* @nicht-modelliert p29@NOR12154549/abs4: Unberührtheit des Prüfungsrechts der Abgabenbehörde, ohne eigene Voraussetzung.
 * Die Folgen des Vorgehens nach § 35 (`EntziehungAnerkennung.folge35`, `EntziehungFolgen`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -92,7 +92,7 @@ inductive Befugnis29 where
 /-- § 29 Abs 1 und Abs 2 Satz 1: Die gesamte Geschäftsführung unterliegt der Überwachung; die genannten Befugnisse hat die Landesregierung; für
     anderes sagt der Text nichts.
 
-    @key p29/abs1/satz1 p29/abs1/satz2 p29/abs2/satz1 -/
+    @key p29@NOR12154549/abs1/satz1 p29@NOR12154549/abs1/satz2 p29@NOR12154549/abs2/satz1 -/
 def befugtNach29 : Option Befugnis29 → Wertung
   | some _ => .ja
   | none => .offen
@@ -107,7 +107,7 @@ inductive Pruefer29 where
 
 /-- § 29 Abs 2 Satz 2: Die Landesregierung kann sich des Revisionsverbandes bedienen oder private Sachverständige beauftragen.
 
-    @key p29/abs2/satz2 -/
+    @key p29@NOR12154549/abs2/satz2 -/
 def pruefungDurch29 : Pruefer29 → Wertung
   | .landesregierung | .revisionsverband | .privateSachverstaendige => .ja
   | .andere => .offen
@@ -115,7 +115,7 @@ def pruefungDurch29 : Pruefer29 → Wertung
 /-- § 29 Abs 3 Satz 1: Hat die Bauvereinigung die Anordnung zur Mängelabstellung nicht befolgt, hat die Landesregierung die Behebung innerhalb
     angemessener Frist mit Bescheid aufzutragen. Ohne erlassene Anordnung sagt der Satz nichts.
 
-    @key p29/abs3/satz1 -/
+    @key p29@NOR12154549/abs3/satz1 -/
 def behebungsbescheidGeboten29 (anordnungErlassen anordnungBefolgt : Bool) : Wertung :=
   if anordnungErlassen && !anordnungBefolgt then .ja else .offen
 
@@ -127,14 +127,14 @@ def abstellungsauftrag39Abs18Z9 (verpflichtungBesteht verstoss : Bool) : Wertung
 /-- § 29 Abs 3 Satz 2: Wurde der Auftrag nicht erfüllt und haben andere Zwangsmittel im Verwaltungsvollstreckungsverfahren nicht zum Ziel
     geführt, ist nach § 35 vorzugehen; sonst, auch ohne erteilten Bescheidauftrag, sagt der Satz nichts.
 
-    @key p29/abs3/satz2 -/
+    @key p29@NOR12154549/abs3/satz2 -/
 def vorgehenNach35 (auftragErteilt auftragErfuellt : Bool) (andereZwangsmittelErfolglos : Wertung) : Wertung :=
   if auftragErteilt && !auftragErfuellt then (match andereZwangsmittelErfolglos with | .ja => .ja | _ => .offen) else .offen
 
 /-- § 29 Abs 5: Die Länder haben für jedes Jahr längstens bis 31. März des folgenden Jahres zu berichten; Verfahrens- oder Zivilrechtsregel
     bleibt offen.
 
-    @key p29/abs5 -/
+    @key p29@NOR12154549/abs5 -/
 def laenderberichtRechtzeitig29 (k : Fristkalender) (jahr : Nat) (erstattet : Datum) : Wertung :=
   (endeZpoOderZivil k ⟨jahr + 1, 3, 31⟩).rechtzeitig (Datum.toTag erstattet)
 
@@ -148,7 +148,7 @@ inductive Einsichtsgegenstand29 where
 /-- § 29 Abs 6: Jedermann auf Verlangen während der Dienststunden: Einsicht in die Auszüge (und die Stellungnahme zu Einschränkung oder
     Versagung des Vermerks) und auf seine Kosten Abschriften.
 
-    @key p29/abs6 -/
+    @key p29@NOR12154549/abs6 -/
 def einsichtZuGestatten29 (g : Einsichtsgegenstand29) (verlangt waehrendDienststunden : Bool) : Wertung :=
   if g != .sonstiges && verlangt && waehrendDienststunden then .ja else .offen
 

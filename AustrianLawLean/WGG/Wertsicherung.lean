@@ -87,7 +87,7 @@ inductive Regel where
     an diesem 1. April ändert sich nichts (oder das Modell rechnet die Zeit vor dem 1. April 2018 nicht).
 
     @key p13/abs6/satz2 p13/abs6/satz3 p13/abs6/satz4 p13/abs6/satz5 p14/abs7a/satz2 p14/abs7a/satz3 p14/abs7a/satz4 p14/abs7a/satz5
-    @key p14d/abs2/satz4 p14d/abs2/satz5 p14d/abs2/satz6 p14d/abs2/satz7 -/
+    @key p14d/abs2/satz4 p14d/abs2/satz5 p14d/abs2/satz6 p14d/abs2/satz7 p39/abs18/z2/satz2 p39/abs18/z2/satz3 p39/abs18/z2/satz4 p39/abs18/z2/satz5 -/
 def regel (jahr : Nat) : Option Regel :=
   if jahr == 2018 || jahr == 2020 || jahr == 2022 then some (.gegen2015 false)
   else if jahr == 2024 then some (.gegen2015 true)
@@ -98,13 +98,13 @@ def regel (jahr : Nat) : Option Regel :=
 /-- § 13 Abs 6 Satz 6 (§ 14 Abs 7a Satz 6, § 14d Abs 2 Satz 8): Übersteigt die Veränderung 5 vH, zählt der fünf Prozentpunkte
     übersteigende Teil nur zur Hälfte (abgerundet in Hundertstel Prozent).
 
-    @key p13/abs6/satz6 p14/abs7a/satz6 p14d/abs2/satz8 -/
+    @key p13/abs6/satz6 p14/abs7a/satz6 p14d/abs2/satz8 p39/abs18/z2/satz6 -/
 def haelftigUeberFuenf (bp : Int) : Int := if 500 < bp then 500 + (bp - 500) / 2 else bp
 
 /-- § 13 Abs 6 Satz 7 (§ 14 Abs 7a Satz 7, § 14d Abs 2 Satz 9): Runde `zaehler / nenner` Cent: ein Rest bis zu einem halben Cent
     wird ab-, ein größerer aufgerundet.
 
-    @key p13/abs6/satz7 p14/abs7a/satz7 p14d/abs2/satz9 -/
+    @key p13/abs6/satz7 p14/abs7a/satz7 p14d/abs2/satz9 p39/abs18/z2/satz7 -/
 def rundeCent (zaehler nenner : Nat) : Nat := zaehler / nenner + if nenner < 2 * (zaehler % nenner) then 1 else 0
 
 /-- Der neue Betrag aus einem Betrag und einer Veränderung in Hundertstel Prozent (kaufmännische Rundung nach Satz 7). -/
@@ -143,7 +143,7 @@ def neuerBetrag (jahr : Nat) (x : Index) : Option Nat :=
 
 /-- § 13 Abs 6 Satz 8 (§ 14 Abs 7a Satz 8, § 14d Abs 2 Satz 10): Der neue Betrag gilt ab dem 1. April des Jahres.
 
-    @key p13/abs6/satz8 p14/abs7a/satz8 p14d/abs2/satz10 -/
+    @key p13/abs6/satz8 p14/abs7a/satz8 p14d/abs2/satz10 p39/abs18/z2/satz8 -/
 def giltAb (jahr : Nat) : Datum := ⟨jahr, 4, 1⟩
 
 /-- Ist der am 1. April `jahr` geänderte Betrag am Tag `tag` schon wirksam? -/
