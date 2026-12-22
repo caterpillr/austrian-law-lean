@@ -37,10 +37,11 @@ Sätze dieser Datei sind Gesetzessätze und Lesarten.
 
 * **§ 39 (Auskunft):** `auskunft` unterscheidet, wer fragt und wer antworten muss, welcher Gegenstand und ob die unterhaltspflichtige
   Person „nicht ausreichend“ mitwirkt (Wertung). Der Wortlaut nennt drei Gegenstände (Versicherungsverhältnis,
-  Beschäftigungsverhältnis, Geldleistungen aufgrund von Arbeitslosigkeit). Die Höhe des Einkommens oder Vermögens nennt er nicht;
+  Beschäftigungsverhältnis, Geldleistungen aufgrund von Arbeitslosigkeit). Die Höhe des Einkommens nennt er nicht (Vermögen ist im Modell ein „sonstiger“ Gegenstand);
   ob das „Beschäftigungsverhältnis“ das Entgelt umfasst, sagt § 39 nicht, und der Zweck (Ermittlung der Einkommens- und
   Vermögensverhältnisse) spricht nicht eindeutig dagegen. Das Modell führt sie deshalb als `offen` (`auskunft_einkommenshoehe_offen`),
-  nicht als `nein`. Jeder Geber kann nach dem Wortlaut zu jedem Gegenstand ersucht werden (keine Zuordnung modelliert).
+  nicht als `nein`. **Lesart:** Jeder Geber kann zu jedem Gegenstand ersucht werden; der Wortlaut ordnet sie nicht zu
+  (`auskunft_arbeitgeber_arbeitslosigkeit` zeigt, wo eine Zuordnung anders ausginge).
 * **§ 41 (Befreiung):** `befreiung` fragt nach Schriftstück und Abgabe. „des Bundes“ steht nach den „sonstigen Verwaltungsabgaben“;
   Stempel- und Rechtsgebühren führt das Modell als Bundesabgaben. Verwaltungsabgaben der Länder und Gemeinden sind nicht genannt.
 * **§ 44 (Beurkundung):** `beurkundung` unterscheidet die Erklärungen; beim Widerruf der Zustimmung besteht die Pflicht für den Träger, der
@@ -48,10 +49,10 @@ Sätze dieser Datei sind Gesetzessätze und Lesarten.
 
 ## Befunde
 
-* **Die Auskunftspflicht nach § 39 hat sechs Voraussetzungen zugleich** (`auskunft_ja_gdw`): genannter Auskunftgeber und Gegenstand, Ersuchen des Trägers,
-  Einzelfall, unterhaltspflichtige Person, Mitwirkung nicht ausreichend. Fehlt eine feststehende, ist das Ergebnis `nein`, auch wenn die Mitwirkung
-  offen ist (`auskunft_nein_wenn_kein_ersuchen`). Die Einkommenshöhe bleibt offen.
-* **Befreit sind im Modell genau die genannten Fälle** (`befreit_gdw`): eines der drei genannten Schriftstücke und Stempelgebühr,
+* **Die Auskunftspflicht nach § 39 hat sechs Voraussetzungen zugleich** (ausgewiesen, `auskunft_ja_gdw`): genannter Auskunftgeber und Gegenstand, Ersuchen des Trägers,
+  Einzelfall, unterhaltspflichtige Person, Mitwirkung nicht ausreichend. Fehlt etwa das Ersuchen, ist das Ergebnis `nein`, auch wenn die Mitwirkung
+  offen ist (`auskunft_nein_wenn_kein_ersuchen`). Die Einkommenshöhe bleibt bei sonst erfüllten Voraussetzungen offen.
+* **Befreit sind im Modell genau die genannten Fälle** (ausgewiesen, `befreit_gdw`): eines der drei genannten Schriftstücke und Stempelgebühr,
   Rechtsgebühr oder Verwaltungsabgabe des Bundes. Wer eine Abgabe als `sonstige` eingibt (etwa eine Gerichtsgebühr), ordnet sie selbst
   ein; was „Rechtsgebühren“ umfasst, sagt das Modell nicht. `nichtBefreitNachDieserNorm` sagt nur das; ob eine andere Vorschrift befreit,
   bleibt offen.
@@ -72,7 +73,7 @@ Sätze dieser Datei sind Gesetzessätze und Lesarten.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 39, 41, 44 B-KJHG 2013 | `auskunft_ja_gdw`, `auskunft_einkommenshoehe_offen`, `befreit_gdw`
+-- Modultabelle: §§ 39, 41, 44 B-KJHG 2013 | `auskunft_monoton`, `auskunft_arbeitgeber_arbeitslosigkeit`
 
 namespace AustrianLawLean.BKJHG.Verfahren
 
@@ -101,7 +102,8 @@ inductive Gegenstand where
   | beschaeftigungsverhaeltnis
   /-- „Geldleistungen aufgrund von Arbeitslosigkeit“. -/
   | geldleistungArbeitslosigkeit
-  /-- Höhe von Einkommen oder Vermögen: im Wortlaut nicht genannt (Reichweite von „Beschäftigungsverhältnis“ ungeklärt). -/
+  /-- Höhe des Einkommens aus dem Beschäftigungsverhältnis (Entgelt): im Wortlaut nicht genannt (Reichweite von
+      „Beschäftigungsverhältnis“ ungeklärt). Vermögen ist kein Fall dieses Konstruktors, sondern `sonstiges`. -/
   | einkommenshoehe
   /-- Alles andere. -/
   | sonstiges
@@ -132,7 +134,7 @@ def Gegenstand.genannt : Gegenstand → Bool
   | .versicherungsverhaeltnis | .beschaeftigungsverhaeltnis | .geldleistungArbeitslosigkeit => true
   | _ => false
 
-/-- Ob der Gegenstand von § 39 erfasst ist: `ja` für die drei genannten, `offen` für die Höhe von Einkommen oder Vermögen (der
+/-- Ob der Gegenstand von § 39 erfasst ist: `ja` für die drei genannten, `offen` für die Höhe des Einkommens aus dem Beschäftigungsverhältnis (der
     Wortlaut nennt sie nicht; ob „Beschäftigungsverhältnis“ das Entgelt umfasst, sagt § 39 nicht), `nein` für alles andere. -/
 def Gegenstand.erfasst : Gegenstand → Wertung
   | .versicherungsverhaeltnis | .beschaeftigungsverhaeltnis | .geldleistungArbeitslosigkeit => .ja
@@ -147,7 +149,7 @@ def auskunft (e : Ersuchen) : Wertung :=
     Wertung.und e.gegenstand.erfasst e.mitwirkungFehlt
   else .nein
 
-/-- **Satz (Einkommenshöhe offen):** Die Höhe von Einkommen oder Vermögen ist im Wortlaut nicht genannt; das Modell führt sie als
+/-- Ausgewiesen (**Einkommenshöhe offen**): Die Höhe des Einkommens ist im Wortlaut nicht genannt; das Modell führt sie als
     offen, nie als `ja`, auch wenn alles andere feststeht und die Mitwirkung fehlt. -/
 theorem auskunft_einkommenshoehe_offen (e : Ersuchen) (h : e.gegenstand = .einkommenshoehe) (hg : e.geber.genannt = true)
     (h1 : e.vomTraegerErsucht = true) (h2 : e.imEinzelfall = true) (h3 : e.unterhaltspflichtigePerson = true)
@@ -160,7 +162,7 @@ theorem auskunft_nein_wenn_kein_ersuchen (e : Ersuchen) (h : e.vomTraegerErsucht
   unfold auskunft
   simp [h]
 
-/-- **Satz (Pflicht genau bei den Voraussetzungen und fehlender Mitwirkung):** `ja` genau dann, wenn Geber und Gegenstand genannt
+/-- Ausgewiesen (**Pflicht genau bei den Voraussetzungen und fehlender Mitwirkung**): `ja` genau dann, wenn Geber und Gegenstand genannt
     sind, Ersuchen, Einzelfall und unterhaltspflichtige Person feststehen und die Mitwirkung als fehlend gewertet ist. -/
 theorem auskunft_ja_gdw (e : Ersuchen) :
     auskunft e = .ja ↔
@@ -303,7 +305,7 @@ theorem befreiung_land_gemeinde_nicht (s : Schriftstueck) :
 theorem befreiung_sonstiges_nicht (a : Abgabe) : befreiung .sonstiges a = .nichtBefreitNachDieserNorm := by
   cases a <;> rfl
 
-/-- **Satz (befreit genau dann):** Befreit nach § 41 ist genau ein genanntes Schriftstück (nicht `sonstiges`) bei Stempelgebühr,
+/-- Ausgewiesen (**befreit genau dann**): Befreit nach § 41 ist genau ein genanntes Schriftstück (nicht `sonstiges`) bei Stempelgebühr,
     Rechtsgebühr oder Verwaltungsabgabe des Bundes. -/
 theorem befreit_gdw (s : Schriftstueck) (a : Abgabe) :
     befreiung s a = .befreit ↔ s ≠ .sonstiges ∧ (a = .stempelgebuehr ∨ a = .rechtsgebuehr ∨ a = .verwaltungsabgabeBund) := by
@@ -337,7 +339,8 @@ inductive Erklaerung where
 
 /-- Ergebnis zu § 44. -/
 inductive Beurkundung where
-  /-- Der Träger hat zu beurkunden (und zu beglaubigen). -/
+  /-- Der Träger hat zu beurkunden; nach Abs 1 und Abs 3 Satz 1 auch zu beglaubigen. Abs 3 Satz 2 (Widerruf) nennt nur das
+      Beurkunden. -/
   | pflicht
   /-- § 44 begründet keine Pflicht; das sagt nichts über Befugnisse nach anderen Vorschriften. -/
   | keinePflichtNachDieserNorm

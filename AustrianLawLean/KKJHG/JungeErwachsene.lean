@@ -47,15 +47,15 @@ Landesverwaltungsgerichten zwölf Treffer, laut Kurzinformation keiner zu § 48 
 ## Befunde
 
 * **Gleiche Altersgrenze wie in Wien**: Ab Vollendung des 21. Lebensjahres ist die Hilfe „nein“, egal wie die Wertungen ausfallen
-  (`kkjhg_keine_hilfe_ab_21`).
+  (ausgewiesen, `kkjhg_keine_hilfe_ab_21`).
 * **Der Kreis der Angehörigen ist in Kärnten weiter gefasst als in Wien**: § 4 Z 6 nennt neben Verwandten und Verschwägerten bis zum dritten
   Grad auch Ehepartner, Lebensgefährten und eingetragene Partner von Elternteilen; § 33 Abs 1 WKJHG 2013 nennt nur Verwandte oder
   Verschwägerte. Der Kreis ist nicht modelliert.
 * **§ 48 nennt keine schriftliche Vereinbarung**: Das Modell kennt in Kärnten kein Vereinbarungsfeld. Abs 3 erklärt aber „die Bestimmungen
   dieses Gesetzes“ für anwendbar (anstelle der Worte „Kinder oder Jugendliche“ tritt „junger Erwachsener“); ob eine andere Bestimmung eine
   Vereinbarung oder einen Hilfeplan verlangt, ist nicht gelesen und nicht modelliert.
-* **Fehlt eine Bedingung des Abs 1** (Erziehungshilfe bei 18, dringende Notwendigkeit), hängt die Antwort an der Lesart „wenn“ oder „nur
-  wenn“ (`kkjhg_ohne_erziehungshilfe`, `kkjhg_dringend_nicht_notwendig`).
+* **Fehlt eine Bedingung des Abs 1** (Erziehungshilfe bei 18, dringende Notwendigkeit), hängt die Antwort in den Beispielfällen, in denen
+  alles Übrige bejaht ist, an der Lesart „wenn“ oder „nur wenn“ (`kkjhg_ohne_erziehungshilfe`, `kkjhg_dringend_nicht_notwendig`).
 * **Fortdauernde Notwendigkeit und Zustimmung** sind nach Abs 2 notwendig (`kkjhg_weiter_nein`, `kkjhg_ohne_zustimmung_nein`).
 
 ## Nicht modelliert
@@ -67,7 +67,7 @@ Landesverwaltungsgerichten zwölf Treffer, laut Kurzinformation keiner zu § 48 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 48 K-KJHG | `kkjhg_keine_hilfe_ab_21`, `kkjhg_ohne_erziehungshilfe`, `kkjhg_hilfe_monoton`
+-- Modultabelle: §§ 4, 48 K-KJHG | `kkjhg_ohne_erziehungshilfe`, `kkjhg_hilfe_monoton`
 
 namespace AustrianLawLean.KKJHG.JungeErwachsene
 
@@ -104,7 +104,7 @@ def hilfeMoeglich (l : Lage) : Wertung.Wertung :=
         (Wertung.Wertung.und .offen (Wertung.Wertung.nicht l.nurWenn)))
       l.weiterNotwendig
 
-/-- Feststehend schlägt offen: Ab Vollendung des 21. Lebensjahres ist die Hilfe „nein“, egal wie die Wertungen ausfallen
+/-- Ausgewiesen (feststehend schlägt offen): Ab Vollendung des 21. Lebensjahres ist die Hilfe „nein“, egal wie die Wertungen ausfallen
 (§ 48 Abs 2 Satz 2: „enden jedenfalls mit der Vollendung des 21. Lebensjahres“). -/
 theorem kkjhg_keine_hilfe_ab_21 (l : Lage) (h : 21 ≤ l.alter) :
     hilfeMoeglich l = Wertung.Wertung.nein := by

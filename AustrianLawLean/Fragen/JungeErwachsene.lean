@@ -57,7 +57,7 @@ theorem frage_wien_ohne_erziehungshilfe_offen :
   decide
 
 /-- **Frage:** Ich bin in Wien 19 Jahre alt, hatte an meinem 18. Geburtstag noch Erziehungshilfe und stimme zu. Der Kinder- und Jugendhilfeträger hält die Hilfe für
-solange nötig, wie es meine Lebenssituation verlangt, ist aber nicht sicher, ob sie noch „dringend notwendig“ ist. Ist die Hilfe „ja“?
+solange nötig, wie es meine Lebenssituation verlangt, ist aber nicht sicher, ob sie noch „dringend notwendig“ ist. Darf die Hilfe gewährt werden?
 **Antwort:** Offen. Solange die Wertung offen ist, entscheidet das Modell nichts; die Antwort bleibt offen. -/
 theorem frage_wien_19_offen :
     WKJHG.JungeErwachsene.hilfeMoeglich

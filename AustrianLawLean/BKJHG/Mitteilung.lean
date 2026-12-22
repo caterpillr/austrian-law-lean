@@ -50,7 +50,7 @@ Rechtsprechung (Vfgh und Landesverwaltungsgerichte wurden nicht abgefragt); dahe
   der Voreinstellung `offen`.
 * **`pflicht`** rechnet nach Kleene: Fehlt eine feststehende Voraussetzung (Rolle, berufliche Tätigkeit, Kind, bestimmtes Kind),
   ist das Ergebnis `nein`, auch wenn eine Wertung offen ist (`pflicht_nein_wenn_rolle_sonstige`, `pflicht_nein_wenn_subsidiaer_nein`).
-  `nein` heißt hier nur: **keine Mitteilungspflicht nach § 37**. Es sagt nicht, dass eine Mitteilung verboten oder unnötig ist
+  `nein` heißt hier nur: **keine Mitteilungspflicht nach § 37 Abs 1 und 3**. Es sagt nicht, dass eine Mitteilung verboten oder unnötig ist
   (andere Vorschriften, etwa eine Anzeigepflicht oder die Befugnis zur Offenbarung, bleiben unberührt).
 * **Abs 1a** (Genitalverstümmelung der Mutter) steht in `pflichtAbs1a` für sich.
 * **Abs 2** (Zusammenwirken von zwei Fachkräften „erforderlichenfalls“): `abs2Eingehalten`. Abs 2 nennt „Abs. 1 und 1a“; ob er auch für die Personen
@@ -64,7 +64,7 @@ Rechtsprechung (Vfgh und Landesverwaltungsgerichte wurden nicht abgefragt); dahe
 ## Befunde
 
 * **Feststehend schlägt offen** (`pflicht_nein_wenn_rolle_sonstige`, `pflicht_nein_wenn_subsidiaer_nein`, `pflicht_nein_wenn_kein_kind`):
-  Wer nicht zu den genannten Einrichtungen und Personen gehört, ist nach § 37 nicht verpflichtet, auch wenn der Verdacht noch
+  Wer nicht zu den genannten Einrichtungen und Personen gehört, ist nach § 37 Abs 1 und 3 nicht verpflichtet, auch wenn der Verdacht noch
   offen ist. Genauso entfällt die Pflicht, wenn feststeht, dass die Gefährdung anders verhindert werden kann.
 * **Monotonie** (`pflicht_monoton`): Wird eine offene Wertung entschieden, ändert das nur offene Ergebnisse, nie bereits
   entschiedene (`pflicht_bestimmt_bleibt`).
@@ -72,7 +72,7 @@ Rechtsprechung (Vfgh und Landesverwaltungsgerichte wurden nicht abgefragt); dahe
   mitteilungspflichtig ist, ist insoweit von Abs 5 erfasst; für den Fall, dass allein Abs 1a greift, regelt § 37 die Verschwiegenheit nicht
   (für Ärztinnen und Ärzte nennt § 54 Abs 2 Z 6 ÄrzteG die Mitteilungspflicht nach § 37 insgesamt; siehe `AerzteG/Verschwiegenheit`).
   Das ist eine Feststellung am Wortlaut, keine Auslegung.
-* **Zwei Fachkräfte** (`abs2_grenze`): Ist die Mitwirkung erforderlich, genügen zwei, eine genügt nicht.
+* **Zwei Fachkräfte** (ausgewiesen, `abs2_grenze`): Ist die Mitwirkung erforderlich, genügen zwei, eine genügt nicht.
 
 ## Nicht modelliert
 
@@ -90,7 +90,7 @@ Rechtsprechung (Vfgh und Landesverwaltungsgerichte wurden nicht abgefragt); dahe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 37 B-KJHG 2013 (keine Rechtsprechung im RIS) | `pflicht_nein_wenn_rolle_sonstige`, `pflicht_monoton`, `pflicht_ja_gdw`, `entspricht_nein_bei_mangel`
+-- Modultabelle: § 37 B-KJHG 2013 (Justiz und VwGH ohne Treffer) | `pflicht_monoton`, `pflicht_bestimmt_bleibt`, `entspricht_nein_bei_mangel`
 
 namespace AustrianLawLean.BKJHG.Mitteilung
 
@@ -173,7 +173,7 @@ def pflicht (l : Lage) : Wertung :=
     Wertung.und l.begruendeterVerdacht l.andersNichtVerhinderbar
   else .nein
 
-/-- **Satz (Rolle `sonstige`):** Wer in § 37 nicht genannt ist, hat nach § 37 keine Pflicht, was auch immer sonst offen ist. -/
+/-- Ausgewiesen (**Rolle `sonstige`**): Wer in § 37 Abs 1 und 3 nicht genannt ist, hat nach diesen Absätzen keine Pflicht, was auch immer sonst offen ist. -/
 theorem pflicht_nein_wenn_rolle_sonstige (l : Lage) (h : l.rolle = .sonstige) : pflicht l = .nein := by
   unfold pflicht
   simp [h, Rolle.erfasst, Rolle.abs1, Rolle.abs3]
@@ -207,7 +207,7 @@ theorem pflicht_nein_wenn_kein_verdacht (l : Lage) (h : l.begruendeterVerdacht =
   cases hb : (l.rolle.erfasst && l.beruflicheTaetigkeit && l.kindOderJugendlicher && l.bestimmtesKind) <;>
     simp [h, Wertung.und]
 
-/-- **Satz (Pflicht genau bei Verdacht und Subsidiarität):** Die Pflicht besteht (`ja`) genau dann, wenn alle vier Tatsachen feststehen
+/-- Ausgewiesen (**Pflicht genau bei Verdacht und Subsidiarität**): Die Pflicht besteht (`ja`) genau dann, wenn alle vier Tatsachen feststehen
     und beide Wertungen bejaht sind. -/
 theorem pflicht_ja_gdw (l : Lage) :
     pflicht l = .ja ↔
@@ -290,7 +290,7 @@ def abs2Eingehalten (erforderlich : Wertung) (fachkraefte : Nat) : Wertung :=
   | .ja => if 2 ≤ fachkraefte then .ja else .nein
   | .offen => if 2 ≤ fachkraefte then .ja else .offen
 
-/-- **Satz (Grenze beidseitig):** Ist das Zusammenwirken erforderlich, genügen zwei Fachkräfte, eine genügt nicht. -/
+/-- Ausgewiesen (**Grenze beidseitig**): Ist das Zusammenwirken erforderlich, genügen zwei Fachkräfte, eine genügt nicht. -/
 theorem abs2_grenze :
     abs2Eingehalten .ja 2 = .ja ∧ abs2Eingehalten .ja 1 = .nein ∧ abs2Eingehalten .ja 0 = .nein := by decide
 

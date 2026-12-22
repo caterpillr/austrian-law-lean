@@ -19,7 +19,7 @@ seines Gehalts und darüber, ob er beschäftigt ist.
 * **Schule und Hausärztin werden bei gleichem Sachverhalt gleich beurteilt** (`schule_und_aerztin_gleich`, hier beide offen, solange
   die Subsidiarität offen ist; mit `ja` trifft die Pflicht beide, `aerztin_pflicht`): Die Schule als Einrichtung zur
   Betreuung oder zum Unterricht (Abs 1 Z 2), die Ärztin als Gesundheitsberuf außerhalb einer Einrichtung (Abs 3 Z 3).
-* **Die Nachbarin hat nach § 37 keine Pflicht, auch wenn alles offen ist** (`nachbarin_keine_pflicht`): Sie ist nicht genannt und
+* **Die Nachbarin hat nach § 37 Abs 1 und 3 keine Pflicht, auch wenn alles offen ist** (`nachbarin_keine_pflicht`): Sie ist nicht genannt und
   nicht beruflich tätig. Das ist kein Verbot einer Meldung, sondern nur die Aussage, dass § 37 sie nicht verpflichtet.
 * **Offen bleibt die Pflicht der Schule, solange die Wertung „anders nicht verhindert werden“ offen ist** (`schule_offen`);
   entscheidet man sie mit `ja`, besteht sie (`schule_pflicht`), mit `nein` entfällt sie (`schule_anders_verhinderbar`).
@@ -82,7 +82,7 @@ theorem schule_und_aerztin_gleich : pflicht aerztin = pflicht schule := by decid
 /-- Mit `ja` entschieden trifft die Pflicht auch die Hausärztin. -/
 theorem aerztin_pflicht : pflicht { aerztin with andersNichtVerhinderbar := .ja } = .ja := by decide
 
-/-- Die Nachbarin hat nach § 37 keine Pflicht, auch nicht bei offenen Wertungen. -/
+/-- Die Nachbarin hat nach § 37 Abs 1 und 3 keine Pflicht, auch nicht bei offenen Wertungen. -/
 theorem nachbarin_keine_pflicht : pflicht nachbarin = .nein := by decide
 
 /-- Die Mitteilung der Schule: schriftlich, mit Wahrnehmungen und Namen und Adressen des Kindes, aber ohne die Adresse der

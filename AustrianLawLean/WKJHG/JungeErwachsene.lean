@@ -60,14 +60,14 @@ zwölf Treffer, laut Kurzinformation keiner zu § 33 oder zu Hilfen für junge E
 
 ## Befunde
 
-* **Feststehend schlägt offen** (`wkjhg_keine_hilfe_ab_21`): Wer 21 ist, kann nach § 33 keine Hilfe mehr erhalten,
+* **Feststehend schlägt offen** (ausgewiesen, `wkjhg_keine_hilfe_ab_21`): Wer 21 ist, kann nach § 33 keine Hilfe mehr erhalten,
   egal wie die Wertungen ausfallen. Das ist keine Auslegungsfrage, sondern der Satz „Die Hilfen
   enden jedenfalls mit der Vollendung des 21. Lebensjahres“.
 * **Grenzen beidseitig**: Die letzte Hilfe ist bei 20 vollendeten Lebensjahren möglich, bei 21 nicht mehr (`wkjhg_grenze_21`). Die Untergrenze 18
   (`wkjhg_grenze_18`) beruht auf der Lesart „junger Erwachsener“ oben.
 * **Fortdauernde Notwendigkeit und Zustimmung** sind nach Abs 2 notwendig (`wkjhg_weiter_nein`, `wkjhg_ohne_zustimmung_nein`).
-* **Fehlt eine Bedingung des Abs 1** (Erziehungshilfe bei 18, dringende Notwendigkeit), hängt die Antwort an der Lesart „wenn“ oder „nur
-  wenn“ (`wkjhg_ohne_erziehungshilfe`, `wkjhg_dringend_nicht_notwendig`).
+* **Fehlt eine Bedingung des Abs 1** (Erziehungshilfe bei 18, dringende Notwendigkeit), hängt die Antwort in den Beispielfällen, in denen
+  alles Übrige bejaht ist, an der Lesart „wenn“ oder „nur wenn“ (`wkjhg_ohne_erziehungshilfe`, `wkjhg_dringend_nicht_notwendig`).
 * **Drei Jahre rückwirkend** lässt sich am Schalttag und an freien Tagen verschieden zählen (`rueckwirkend_schalttag`, `rueckwirkend_grenze`).
 
 ## Nicht modelliert
@@ -86,7 +86,7 @@ zwölf Treffer, laut Kurzinformation keiner zu § 33 oder zu Hilfen für junge E
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 33, 36 WKJHG 2013 | `wkjhg_keine_hilfe_ab_21`, `wkjhg_ohne_erziehungshilfe`, `wkjhg_hilfe_monoton`, `rueckwirkend_schalttag`
+-- Modultabelle: §§ 33, 36 WKJHG 2013 | `wkjhg_ohne_erziehungshilfe`, `wkjhg_hilfe_monoton`, `rueckwirkend_schalttag`
 
 namespace AustrianLawLean.WKJHG.JungeErwachsene
 
@@ -130,14 +130,15 @@ def dreiJahreZurueck (g : Datum) : Datum :=
 /-- § 36 Abs 1 Satz 2, nur das Zeitfenster: Reicht die Rückwirkung am Tag `geltendmachung` noch bis zur Leistung vom Tag `leistung`?
 Vorausgesetzt ist, dass nicht vor der Leistung geltend gemacht wird; die übrigen Voraussetzungen des Kostenersatzes sind nicht geprüft.
 Gerechnet werden drei Lesarten (vorwärts vom Leistungstag, rückwärts vom Tag der Geltendmachung, vorwärts mit Verschiebung nach der Regel
-`r` im Kalender `k`). `ja`: nach beiden unverschobenen Rechnungen; `nein`: nach keiner der drei; sonst `offen`. -/
+`r` im Kalender `k`). `ja`: nach beiden unverschobenen Rechnungen; `nein`: nach keiner der drei; sonst `offen`. Das `nein` beruht auf der **Lesart**, dass „für drei
+Jahre rückwirkend“ höchstens drei Jahre heißt (`rueckwirkend_grenze`). -/
 def rueckwirkendMoeglich (k : Fristende.Fristkalender) (r : Fristende.Regel) (leistung geltendmachung : Datum) : Wertung.Wertung :=
   let vor := Datum.le geltendmachung (Datum.plusJahre leistung 3)
   let zurueck := Datum.le (dreiJahreZurueck geltendmachung) leistung
   let verschoben := decide (Datum.toTag geltendmachung ≤ (r.ende k (Datum.toTag (Datum.plusJahre leistung 3))).spaet)
   if vor && zurueck then .ja else if vor || zurueck || verschoben then .offen else .nein
 
-/-- Feststehend schlägt offen: Ab Vollendung des 21. Lebensjahres ist die Hilfe „nein“, egal wie die Wertungen ausfallen
+/-- Ausgewiesen (feststehend schlägt offen): Ab Vollendung des 21. Lebensjahres ist die Hilfe „nein“, egal wie die Wertungen ausfallen
 (§ 33 Abs 2 Satz 2: „enden jedenfalls mit der Vollendung des 21. Lebensjahres“). -/
 theorem wkjhg_keine_hilfe_ab_21 (l : Lage) (h : 21 ≤ l.alter) :
     hilfeMoeglich l = Wertung.Wertung.nein := by
