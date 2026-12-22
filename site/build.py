@@ -1688,6 +1688,7 @@ FRAGEN_GRUPPE = {
     "Kinderschutz": 1,  # AustrianLawLean/Fragen/Kinderschutz.lean
     "JungeErwachsene": 1,  # AustrianLawLean/Fragen/JungeErwachsene.lean (Kinder- und Jugendhilfe)
     "Familienzeitbonus": 1,  # AustrianLawLean/Fragen/Familienzeitbonus.lean
+    "Rettungsdienst3": 2,  # AustrianLawLean/Fragen/Rettungsdienst3.lean (Landesrecht, wie die übrigen Landes-Fragen)
     "Kinderwunsch": 1,  # AustrianLawLean/Fragen/Kinderwunsch.lean
     "KaerntnerJugendschutz": 2,  # AustrianLawLean/Fragen/KaerntnerJugendschutz.lean
     "LandesVeranstaltungen": 6,  # AustrianLawLean/Fragen/LandesVeranstaltungen.lean
