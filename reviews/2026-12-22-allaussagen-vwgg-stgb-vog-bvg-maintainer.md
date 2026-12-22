@@ -35,5 +35,8 @@ Annahmen. Gelesen: § 10, § 16, §§ 1, 2, 4, 4a VOG, Art 148g B-VG, § 49 Abs 
 
 ## Offen
 
-* `Grundlagen/DatumJahreUntergrenze` nennt die Kopfzeile von `DatumJahre` noch als Offenlassen (dort jetzt Verweis).
 * Die Fassungen des § 10 Abs 1 VOG vor 2020 sind nicht geholt.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf a1dafa5a (main bis 22480835): alle 18 Prüfungen grün, darunter 31 Negativkontrollen; 1454 s. Der Kopf von `Grundlagen/DatumJahreUntergrenze` ist im geprüften Stand berichtigt.
