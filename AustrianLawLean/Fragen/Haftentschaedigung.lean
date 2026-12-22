@@ -24,7 +24,7 @@ theorem frage_rahmen_100_tage : Hoehe.rahmen 100 0 = (200000, 500000) := by deci
 theorem frage_anrechnung : Hoehe.rahmen 100 40 = (120000, 300000) := by decide
 
 /-- **Frage:** Ich wurde nach Untersuchungshaft freigesprochen, weil ich die Tat nicht begangen habe (§ 259 Z 3 StPO). Darf das Gericht den Betrag mindern, weil ich zunächst dringend tatverdächtig war?
-    **Antwort:** Nein, bei Haftbeginn nach 2010 nach einem Freispruch gemäß § 259 Z 3 StPO nicht berücksichtigt werden (§ 3 Abs 2 Satz 2 StEG); ein Mitverschulden (etwa falsche Angaben, § 4 Abs 1) bleibt als Grund für eine Minderung prüfbar. Das Modell sagt nur, was das Gericht berücksichtigen darf, nicht wie viel es mindert. -/
+    **Antwort:** Nein: Bei Haftbeginn nach 2010 darf die Verdachtslage nach einem Freispruch gemäß § 259 Z 3 StPO nicht berücksichtigt werden (§ 3 Abs 2 Satz 2 StEG); ein Mitverschulden (etwa falsche Angaben, § 4 Abs 1) bleibt als Grund für eine Minderung prüfbar. Das Modell sagt nur, was das Gericht berücksichtigen darf, nicht wie viel es mindert. -/
 theorem frage_verdachtslage :
     let l : Anspruch.Lage := { Anspruch.muster with ausgang := .freispruch, freispruchOhneVerdachtslage := true }
     (Anspruch.minderung l .ungerechtfertigt).verdachtslageBeachtlich = false ∧

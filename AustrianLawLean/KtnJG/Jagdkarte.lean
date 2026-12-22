@@ -54,8 +54,11 @@ Abgefragt am 22. Dezember 2026 beim VwGH (Normen `JagdG Krnt 2000 §37` und `§3
 * VwGH 5. 7. 2000, 2000/03/0154, und VwGH 10. 3. 1982, 81/03/0201 (ECLI:AT:VWGH:1982:1981030201.X05), beide zum Kärntner Jagdgesetz 1978: zur Prüfung eines körperlichen
   oder geistigen Mangels und der Verläßlichkeit; Gesetz der früheren Fassung, das Modell stützt sich nicht darauf.
 
-Zur Frage, ob die Prognose des § 37 Abs 4 lit b auch beim Verstoß gegen die Weidgerechtigkeit nötig ist, ist keine Entscheidung
-gelesen. Eine Abfrage beim Landesverwaltungsgericht Kärnten ist nicht erfolgt.
+Landesverwaltungsgericht Kärnten (Normen `JagdG Krnt 2000 §37` und `§38`, vier Entscheidungen, zu §§ 37 und 38 im Volltext durchgesehen):
+* LVwG Kärnten 29. 4. 2021, KLVwG-1467/7/2020 (ECLI:AT:LVWGKA:2021:KLVwG.1467.7.2020), zu § 37 Abs 4 lit a nach einer strafgerichtlichen Verurteilung: Der Beurteilung der
+  Verläßlichkeit liegt eine Prognose zugrunde, die sich schon auf einen einzigen Vorfall stützen kann. Im Modell ist die Prognose die Wertung `Bewerber.befuerchtet`.
+
+Zur Frage, ob die Prognose des § 37 Abs 4 lit b auch beim Verstoß gegen die Weidgerechtigkeit nötig ist, wurde in diesen Abfragen keine Entscheidung gefunden.
 
 ## Befunde
 

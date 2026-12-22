@@ -30,6 +30,9 @@ Abfrage `ris.py judikatur "StEG 2005 §2"`, `§3`, `§4` (Justiz): zu § 4 kein 
 * **OGH RS0123973** (ECLI:AT:OGH0002:2008:RS0123973): »Die Bestimmung des § 3 Abs 2 2. Satz StEG 2005, wonach die Verdachtslage im Fall eines Freispruchs nach § 259 Z 3 StPO 1975 nicht berücksichtigt werden kann, ist auf den Fall eines Freispruchs nach § 336 StPO 1975 analog anzuwenden.« (Analogie des OGH, gleiches Feld.)
 * **OGH RS0123972** (ECLI:AT:OGH0002:2008:RS0123972): Haftgründe »reichen für sich alleine nie für eine Anhaltung aus« und »können für sich genommen nicht zu einer Mäßigung der Entschädigung nach einem [...] ‚qualifizierten‘ Freispruch gemäß § 259 Z 3 StPO führen«. Die Haftgründe sind kein Feld des Modells; es rechnet die Minderung nicht und sagt nur, ob Ermessen, Verdachtslage und Mitverschulden in Betracht kommen (`Minderung`). Die Rechtssätze RS0123972 und RS0123973 ergingen 2008 zur Fassung vor dem Budgetbegleitgesetz 2011.
 * **OGH RS0087692** (ECLI:AT:OGH0002:1986:RS0087692, zur Fassung vor 2005, Z 1 inhaltsgleich): Der Ersatzanspruch setzt einen Rechtswidrigkeitszusammenhang voraus, »Wäre auch bei gesetzmäßigem Vorgehen die strafgerichtliche Anhaltung [...] erfolgt, so besteht kein Ersatzanspruch.« Nicht modelliert (Kausalitätsfrage, Tatsache).
+* **OGH RS0087682** (ECLI:AT:OGH0002:1987:RS0087682, zuletzt 1 Ob 197/19f, 19. 11. 2019): Zur Frage, ob eine Haft gesetzwidrig war (dringender Tatverdacht und Haftgrund): »Dabei ist auf den Erhebungsstand im Zeitpunkt der Beschlußfassung (über die Anordnung bzw Aufrechterhaltung der Haft) abzustellen«; später hervorgekommene Umstände zählen nicht. So ist die Wertung `Lage.gesetzwidrig` zu füllen; ein späterer Freispruch allein macht die Haft nicht gesetzwidrig.
+* **OGH RS0131059** (ECLI:AT:OGH0002:2016:RS0131059): »Der Schutz der Allgemeinheit durch die verhängte Untersuchungshaft ist kein von der Verdachtslage unabhängiger Grund für die Minderung der Haftung nach § 3 Abs 2 StEG 2005.« **OGH RS0122966** (ECLI:AT:OGH0002:2007:RS0122966): Die Ermessensklausel soll nur »gänzlich unangemessenen und unbilligen Ergebnissen« begegnen. Beide betreffen die Ausübung des Ermessens, die das Modell nicht rechnet.
+* Nicht verwendet: RS0126142 (fehlende Begründung eines Haftbeschlusses als Verstoß gegen Art 5 EMRK), RS0125483 (Vertretungskosten vor dem EGMR); RS0134100 (nachträgliche Strafmilderung) steht in `StEG.Hoehe`.
 
 ## Lesarten und Anwendungen (nicht im Wortlaut)
 
@@ -66,6 +69,7 @@ Abfrage `ris.py judikatur "StEG 2005 §2"`, `§3`, `§4` (Justiz): zu § 4 kein 
 
 * Die Rechtswidrigkeitsprüfung selbst (Haftgründe, dringender Tatverdacht, Verhältnismäßigkeit, Art 5 EMRK, `PersFrBVG.Katalog`), der Rechtswidrigkeitszusammenhang (RS0087692).
 * Die Höhe der Minderung nach § 3 Abs 2 und § 4 Abs 1 (Ermessen des Gerichts), der Einzelfall des Mitverschuldens (Z 1 bis 3).
+* Die Einstellung durch die Staatsanwaltschaft (etwa nach § 190 StPO): § 2 Abs 1 Z 2 verlangt, dass „durch ein inländisches Strafgericht“ freigesprochen oder außer Verfolgung gesetzt wurde. OGH 1 Ob 169/07w (zur Fassung vor 2011) zieht die Materialien zum StEG 1969 heran, nach denen auch Entscheidungen des Staatsanwalts eine Außerverfolgungsetzung sind, und § 3 Abs 1 Z 5 setzt voraus, dass auch der Rücktritt der Staatsanwaltschaft eine ist. Das Modell entscheidet das nicht: Der Aufrufer füllt `Lage.inlaendischesGericht`. Die Beispiele zur Diversion (`beispiel_diversion`, `Fragen.Haftentschaedigung.frage_diversion`) setzen es auf `true`.
 * Mehrere Taten mit Teilfreispruch (1 Ob 116/17s: Der Anspruch kann entfallen, wenn die Haft allein wegen der Taten verhängt worden wäre, wegen derer verurteilt wurde); `Ausgang` kennt nur eine Handlung.
 * Der Anspruch nach Art 7 PersFrBVG (`PersFrBVG.Genugtuung`) und das Amtshaftungsgesetz (§ 1 Abs 2 StEG: „bleiben unberührt“); die Ersatzpflicht für Kosten des Strafverfahrens, die Ersatzfähigkeit des Vermögensschadens im Einzelnen (§ 5 Abs 1).
 * Die Rechtslage für einen Freiheitsentzug, der vor dem 1. Jänner 2011 begonnen hat (§ 14 Abs 1 bis 3; `pruefeAb` gibt `none`; für die gesetzwidrige Haft mit Beginn ab 2005 nicht).
@@ -143,7 +147,8 @@ structure Lage where
   bindend : Bool
   /-- § 2 Abs 1 Z 2: Festnahme oder Haft „wegen des Verdachts einer strafbaren Handlung“. -/
   verdacht : Bool
-  /-- § 2 Abs 1 Z 2 und Z 3: Die Entscheidung stammt von einem inländischen Strafgericht. -/
+  /-- § 2 Abs 1 Z 2 und Z 3: Die Entscheidung stammt von einem inländischen Strafgericht. Ob eine Einstellung durch die Staatsanwaltschaft genügt, entscheidet der Aufrufer
+      (siehe `## Nicht modelliert`). -/
   inlaendischesGericht : Bool
   /-- § 2 Abs 1 Z 2: Ausgang des Strafverfahrens. -/
   ausgang : Ausgang
@@ -275,7 +280,7 @@ theorem pruefeArt_offen_gdw (l : Lage) (a : Haftart) :
   · split <;> (try split) <;> simp
   · split <;> (try split) <;> simp
 
-/-- **Satz (feststehend schlägt offen):** Fehlt der inländischen Stelle oder dem Freiheitsentzug die Tatsache, ist die gesetzwidrige Haft `nichtErfuellt`, nie `offen`,
+/-- **Satz (feststehend schlägt offen):** Fehlt die inländische Stelle oder der Freiheitsentzug, ist die gesetzwidrige Haft `nichtErfuellt`, nie `offen`,
     gleich welche Wertung eingegeben ist. -/
 theorem fehlende_voraussetzung_nie_offen (l : Lage) (h : (l.inlaendischeStelle && l.freiheitsentzug) = false) :
     pruefeArt l .gesetzwidrig = .nichtErfuellt := by
