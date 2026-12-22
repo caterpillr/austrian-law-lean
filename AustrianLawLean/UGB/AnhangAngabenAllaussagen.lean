@@ -23,7 +23,7 @@ das Gesetz sagt, steht in seinem Docstring.
 * **Hundertprozentige Töchter (`nahestehende_tochter_ausgeschlossen`, `nahestehende_klein_nicht_geregelt`):** Nach § 238 Abs 1 Z 12 Satz 3 sind Geschäfte zwischen verbundenen Unternehmen ausgenommen, wenn die beteiligten Tochterunternehmen in hundertprozentigem Anteilsbesitz stehen; im Modell (Eingabe `hundertProzentTochter`, die den Fall der Ausnahme meint) die Angabe über nahe stehende Geschäfte für mittelgroße und große Gesellschaften
   **ausgeschlossen**, wie auch immer Wesentlichkeit und Marktunüblichkeit entschieden werden; für kleine nicht geregelt.
 * **Feststehend schlägt offen (`umsatz_nein_entscheidet`, `nahestehende_nein_entscheidet`):** Steht fest, dass die Umsätze sich nicht erheblich unterscheiden oder dass ein erheblicher Nachteil droht
-  (§ 240) bzw. dass die Geschäfte nicht wesentlich oder nicht marktunüblich sind (§ 238 Abs 1 Z 12), ist das Ergebnis für § 240 `nichtGeregelt`, auch wenn die andere Wertung offen ist; für § 238 Abs 1 Z 12 `nichtGeregelt` oder `ausgeschlossen` (je nach Eingabe `hundertProzentTochter`), nie `offen` (`nahestehende_nein_entscheidet`). Der Name `umsatz_nein_entscheidet` meint die Bedingung „Unterschied nein oder Nachteil ja“.
+  (§ 240) bzw. dass die Geschäfte nicht wesentlich oder nicht marktunüblich sind (§ 238 Abs 1 Z 12), ist das Ergebnis für § 240 `nichtGeregelt`, auch wenn die andere Wertung offen ist; für § 238 Abs 1 Z 12 `nichtGeregelt` oder `ausgeschlossen` (je nach Eingabe `hundertProzentTochter`), nie `offen` (`nahestehende_nein_entscheidet`). Der Name `umsatz_nein_entscheidet` meint die Bedingung ‚Unterschied nein oder Nachteil ja‘.
 * **Zwei Lesarten der „folgenden fünf Jahre“ (`fuenfJahresSummen_unterschied`):** Bei sechs oder mehr Jahresbeträgen unterscheiden sich die beiden Lesarten genau um den Unterschied
   zwischen dem sechsten und dem ersten Jahr (`erste + sechstes = zweite + erstes`); Bewiesen ist nur diese Gleichung (eine gemeinsame Restsumme kürzt sich); dass Beträge ab dem siebten Jahr in keine Lesart eingehen, folgt aus der Definition (`take`) und ist nicht eigens bewiesen. Bei genau fünf Jahresbeträgen ist die erste Lesart der Gesamtbetrag
   (`fuenfJahresSummen_kurz`).
@@ -65,12 +65,12 @@ theorem pflicht_nur_besteht_oder_nicht_geregelt (k : Klasse) (r : Rechtsform) (a
   cases hg : gruppe a <;> cases k <;> cases r <;> by_cases ha : a = .ereignisseNachStichtag <;>
     simp_all [nichtKlein, Klasse.rang]
 
-/-- **Satz (§ 237 Abs 1):** Jede Angabe der Gruppe `alle` besteht für jede Klasse und jede Rechtsform. -/
+/-- **Satz (§ 237 Abs 1):** Jede Angabe der Gruppe `alle` besteht für jede Klasse und jede Rechtsform. (ausgewiesen: entfaltet die Definition). -/
 theorem pflicht_alle_gruppe (k : Klasse) (r : Rechtsform) (a : Angabe) (h : gruppe a = .alle) :
     pflicht k r a = .besteht := by
   unfold pflicht; rw [h]
 
-/-- **Satz (§ 240):** Die Umsatzaufgliederung besteht dem Grunde nach genau für große Gesellschaften (ohne die weiteren Voraussetzungen und Entlastungen des § 240). -/
+/-- **Satz (§ 240):** Die Umsatzaufgliederung besteht dem Grunde nach genau für große Gesellschaften (ohne die weiteren Voraussetzungen und Entlastungen des § 240). (ausgewiesen: entfaltet die Definition). -/
 theorem pflicht_umsatz_gdw_gross (k : Klasse) (r : Rechtsform) :
     pflicht k r .umsatzAufgliederung = .besteht ↔ k = .gross := by
   unfold pflicht gruppe
@@ -146,7 +146,7 @@ theorem fuenfJahresSummen_unterschied (a b c d e f : Nat) (rest : List Nat) :
   simp [fuenfJahresSummen, List.foldl]
   omega
 
-/-- **Satz (Aufschlüsselung):** Das Modell liefert `besteht` genau dann, wenn weniger als drei Personen betroffen sind und kein Corporate-Governance-Bericht aufzustellen ist. -/
+/-- **Satz (Aufschlüsselung):** Das Modell liefert `besteht` genau dann, wenn weniger als drei Personen betroffen sind und kein Corporate-Governance-Bericht aufzustellen ist. (ausgewiesen: entfaltet die Definition). -/
 theorem aufschluesselung_gdw (n : Nat) (cg : Bool) :
     aufschluesselungUnterbleibt n cg = .besteht ↔ (n < 3 ∧ cg = false) := by
   cases cg <;> simp [aufschluesselungUnterbleibt]
@@ -157,12 +157,12 @@ theorem aufschluesselung_mono (n m : Nat) (cg : Bool) (h : m ≤ n) (hb : aufsch
   rw [aufschluesselung_gdw] at hb ⊢
   exact ⟨by omega, hb.2⟩
 
-/-- **Satz (Fiktion des Abs 2):** Der Vertrag über Waren gilt kraft Abs 2 genau dann als Derivat, wenn beide zur Barabgeltung berechtigt sind und nicht zugleich der Eigenbedarf besteht und der Vertrag mit Lieferung erfüllt gilt. -/
+/-- **Satz (Fiktion des Abs 2):** Der Vertrag über Waren gilt kraft Abs 2 genau dann als Derivat, wenn beide zur Barabgeltung berechtigt sind und nicht zugleich der Eigenbedarf besteht und der Vertrag mit Lieferung erfüllt gilt. (ausgewiesen: entfaltet die Definition). -/
 theorem giltAlsDerivat_gdw (a b c : Bool) :
     giltAlsDerivatKraftAbs2 a b c = true ↔ (a = true ∧ ¬ (b = true ∧ c = true)) := by
   cases a <;> cases b <;> cases c <;> simp [giltAlsDerivatKraftAbs2]
 
-/-- **Satz (nie erreichter Konstruktor):** `gruppe` liefert nie `Gruppe.kleineAktiengesellschaften`; die Angabe der kleinen Aktiengesellschaften steckt in `pflicht` (Sonderfall der Gruppe `mittelUndGross`). -/
+/-- **Satz (nie erreichter Konstruktor):** `gruppe` liefert nie `Gruppe.kleineAktiengesellschaften`; die Angabe der kleinen Aktiengesellschaften steckt in `pflicht` (Sonderfall der Gruppe `mittelUndGross`). (ausgewiesen: entfaltet die Definition). -/
 theorem gruppe_nie_kleine_ag (a : Angabe) : gruppe a ≠ .kleineAktiengesellschaften := by
   cases a <;> simp [gruppe]
 

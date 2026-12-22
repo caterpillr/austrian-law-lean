@@ -23,7 +23,7 @@ theorem frage_wachsen_verliert_nichts :
   ⟨fun k k' r a h hb => pflicht_mono_klasse k k' r a h hb, by decide, by decide⟩
 
 /-- **Frage:** Wir sind eine kleine Aktiengesellschaft. Müssen wir im Anhang über Ereignisse nach dem Abschlussstichtag berichten, wie es mittelgroße Gesellschaften müssen?
-**Antwort:** Ja, nach § 237 Abs 2 UGB (Entlastungen des § 242, etwa für eine Kleinstkapitalgesellschaft nach Abs 1, sind hier nicht geprüft). Im Modell gilt das für kleine und Kleinstgesellschaften genau dann, wenn die Rechtsform Aktiengesellschaft ist (`pflicht_klein_ag_gdw`);
+**Antwort:** Ja, über wesentliche Ereignisse, die weder in der Bilanz noch in der Gewinn- und Verlustrechnung berücksichtigt sind (§ 237 Abs 2 mit § 238 Abs 1 Z 11 UGB; Entlastungen des § 242, etwa für eine Kleinstkapitalgesellschaft nach Abs 1, sind hier nicht geprüft). Im Modell gilt das für kleine und Kleinstgesellschaften genau dann, wenn die Rechtsform Aktiengesellschaft ist (`pflicht_klein_ag_gdw`);
 eine kleine GmbH hat dazu im Modell keine Pflicht (`nichtGeregelt`, nicht ‚verboten‘). -/
 theorem frage_kleine_ag_ereignisse :
     pflicht .klein .ag .ereignisseNachStichtag = .besteht ∧ pflicht .klein .gmbh .ereignisseNachStichtag = .nichtGeregelt :=

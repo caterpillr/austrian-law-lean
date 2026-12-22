@@ -14,7 +14,7 @@ sind als ‚ausgewiesen‘ gekennzeichnet und keine Schlüsselsätze.
 
 ## Befunde
 
-* **Anmeldung § 106 Satz 2 (`anmeldung_vollstaendig_gdw`, `vollstaendig_mono_anmeldung`, `vollstaendig_mono_vorliegend`, `pflichtziffern_immer_erforderlich`):**
+* **Anmeldung § 106 Satz 2 (`anmeldung_vollstaendig_gdw`, `vollstaendig_mono_anmeldung`, `vollstaendig_mono_vorliegend`):**
   Im Modell ist eine Anmeldung genau dann vollständig, wenn jede erforderliche Ziffer des § 3 und des § 4 FBG darin vorkommt. Mehr Tatsachen in der Anmeldung machen sie
   nie unvollständig; je weniger ‚gegebenenfalls‘ geforderte Tatsachen vorliegen, desto weniger ist zu enthalten. Die sieben Pflichtziffern des § 3 FBG sind für jeden Fall
   erforderlich.
@@ -27,13 +27,14 @@ sind als ‚ausgewiesen‘ gekennzeichnet und keine Schlüsselsätze.
 * **Beteiligung § 109 Abs 1 (`beteiligung_offen_gdw`, `beteiligung_nie_offen_nur_einlagen`, `beteiligung_kapital_summe`, `beteiligung_gleiche_teile_summe_null`):** Die Beteiligung ist genau
   dann `offen`, wenn ein Beitrag keinen bestimmten Wert hat. Bei lauter Einlagen ist sie nie offen. Nach Kapitalanteilen geteilt wird nur bei positiver Summe, mit dem Nenner als Summe der Zähler
   und je Beitrag einem Zähler; gleiche Teile gibt es nur, wenn die Summe der bestimmten Werte null ist (alle Werte null) (Lesart des Ausgangsmoduls zu ‚im Zweifel‘).
-* **Nachschüsse § 109 Abs 3, 4 (`nachschuss_vertrag_besteht`, `nachschuss_keine_gdw`, `nachschuss_besteht_gdw`, `nachschuss_verteilung_summe_le`, `nachschuss_verteilung_laenge`,
+* **Nachschüsse § 109 Abs 3, 4 (`nachschuss_keine_gdw`, `nachschuss_besteht_gdw`, `nachschuss_verteilung_summe_le`,
   `austritt_gdw_ohne_zustimmung`):** Ist die Pflicht im Vertrag vereinbart, besteht sie. Sonst steht ‚keine Pflicht‘ schon fest, sobald eine der beiden Voraussetzungen feststehend fehlt
   (Feststehend schlägt offen), und die Pflicht besteht nur, wenn beide feststehen. Die Verteilung nach Kapitalanteilen verteilt nie mehr als den beschlossenen Betrag (Abrunden je Anteil: Lesart des
   Ausgangsmoduls). Ein Austrittsrecht nach Satz 2 gibt es nur für einen, der weder zugestimmt noch geleistet hat.
 
 ## Ausgewiesene Entfaltungen (keine Befunde)
 
+* `pflichtziffern_immer_erforderlich`, `nachschuss_vertrag_besteht`, `nachschuss_verteilung_laenge`: Sie entfalten die Definitionen.
 * `mitwirkung_ohne_abrede` (ohne Vereinbarung ein gleiches Gewicht je Gesellschafter), `einbringung_ohne_abrede_verschieden` (die beiden Einbringungsarten ergeben ohne Abrede verschiedene Zuordnungen),
   `verzicht_nie_wirksam_festgestellt` (`verzichtAufAustrittWirksam` ist nie `ja`): Sie entfalten die Definitionen.
 
@@ -172,7 +173,7 @@ theorem quelle_ohne_abrede_gesetz (p : Nat) (z : Bool) (h1 : 109 ≤ p) (h2 : p 
     quelleP108 p false z = some .gesetz := by
   simp [quelleP108, h1, h2]
 
-/-- Ausgewiesen als Entfaltung der Definition: Der Baustein `massgeblich`: Das Hilfsmittel `massgeblich` nimmt die vertragliche Regel, wenn es sie gibt (ob der Vertrag zulässig abweicht, regelt `quelleP108`); fehlt sie, die gesetzliche. -/
+/-- Ausgewiesen als Entfaltung der Definition: Das Hilfsmittel `massgeblich` nimmt die vertragliche Regel, wenn es sie gibt (ob der Vertrag zulässig abweicht, regelt `quelleP108`); fehlt sie, die gesetzliche. -/
 theorem massgeblich_vertrag_vor_gesetz {α : Type} (v g : α) :
     massgeblich (some v) g = v ∧ massgeblich (none : Option α) g = g := ⟨rfl, rfl⟩
 

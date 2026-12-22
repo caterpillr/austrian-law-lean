@@ -18,8 +18,8 @@ Fassung: wie `OGGesellschafterpflichten` (RIS, geltende Fassung vom 16. Dezember
   der Teile ist nie größer als die Zinsen für den ganzen Zeitraum und um höchstens einen Cent kleiner (`zinsen_teilung`; Lesart: das Gesetz sagt zur Rundung nichts, siehe
   `OGGesellschafterpflichten`). Die Tage sind über Zwischentermine additiv (`zinstage_additiv`). Ein späterer Beginn gibt nie mehr Zinsen (`verzugszinsen_beginn_spaeter`).
 * **Pflichten (§ 112 Abs 1):** Die Pflicht nach Satz 1 ist genau dann erfüllt, wenn alle drei Teile erfüllt sind; sie ist verletzt, sobald ein Teil feststeht verletzt ist, auch wenn die anderen
-  offen sind (`pflichten_nein_gdw`, ‚feststehend schlägt offen‘). Die Gleichbehandlung (Satz 2) ist genau dann gewahrt, wenn gleich behandelt wurde (`gleichbehandlung_ja_gdw`).
-* **Wettbewerbsverbot (§ 112 Abs 2 und 3):** Für Geschäfte im Geschäftszweig entscheidet allein die ausdrückliche Einwilligung aller (`einwilligung_geschaeftszweig`); die Fiktion des Abs 3
+  offen sind (`pflichten_nein_gdw`, ‚feststehend schlägt offen‘). Zur Gleichbehandlung (Satz 2) gibt das Modell genau dann `ja`, wenn gleich behandelt wurde (`gleichbehandlung_ja_gdw`).
+* **Wettbewerbsverbot (§ 112 Abs 2 und 3):** Für Geschäfte im Geschäftszweig entscheidet allein die Einwilligung aller (`einwilligung_geschaeftszweig`); die Fiktion des Abs 3
   gilt nur für die Teilnahme als unbeschränkt haftender Gesellschafter (`einwilligung_teilnahme`, `einwilligung_fiktion_nur_teilnahme`; Lesart des Wortlauts, ohne Rechtssatz). Verboten ist eine Handlung genau dann, wenn Abs 2 sie erfasst und
   keine Einwilligung vorliegt (`wettbewerb_verboten_gdw`); die Einwilligung aller macht jede Handlung unverboten (`wettbewerb_einwilligung_aller`).
 * **Folgen (§ 113):** Die Wahl besteht genau bei einer Verletzung und umfasst genau zwei Möglichkeiten (`wahlmoeglichkeiten_bei_verletzung`); die Folge des Eintrittsrechts unterscheidet eigene und fremde
@@ -27,7 +27,7 @@ Fassung: wie `OGGesellschafterpflichten` (RIS, geltende Fassung vom 16. Dezember
   ist es offen (`geltendmachung_nur_verletzer_offen`).
 * **Verjährung (§ 113 Abs 3):** Die Frist läuft nie vor dem rechnerischen Ende ab (`fristAbgelaufen_nein_bis_rechnerisch`); ist sie einmal abgelaufen, bleibt sie es (`fristAbgelaufen_mono`,
   `verjaehrung_mono`). Die Fünfjahresfrist gilt „ohne Rücksicht auf diese Kenntnis“: Ist sie abgelaufen, ist der Anspruch verjährt, gleich welche Kenntnis vorliegt oder nicht (`verjaehrung_langfrist_ohne_kenntnis`);
-  eine bekannte Kenntnis kann die Verjährung nur früher herbeiführen (`verjaehrung_kenntnis_nie_spaeter`). Die Dreimonatsfrist ist 89 bis 92 Tage, die Fünfjahresfrist 1 825 bis 1 827 Tage lang
+  eine bekannte Kenntnis kann die Verjährung nur früher herbeiführen (`verjaehrung_kenntnis_nie_spaeter`). Rechnerisch (vor der Verschiebung auf einen Werktag) ist die Dreimonatsfrist 89 bis 92 Tage, die Fünfjahresfrist 1 825 bis 1 827 Tage lang
   (`kurzfrist_laenge`, `langfrist_laenge`).
 
 Die Sätze, die nur eine Definition entfalten, sind im Docstring als ‚ausgewiesen‘ gekennzeichnet und zählen nicht als Befund.
@@ -210,7 +210,7 @@ theorem gleichbehandlung_ja_gdw (v : Wertung) (g : Bool) : gleichbehandlungGewah
 theorem gleichbehandlung_nein_gdw (v : Wertung) (g : Bool) : gleichbehandlungGewahrt v g = .nein ↔ g = false ∧ v = .ja := by
   cases v <;> cases g <;> decide
 
-/-- **Für Geschäfte im Geschäftszweig entscheidet allein die ausdrückliche Einwilligung aller**; die Fiktion des Abs 3 gilt dort nicht (gleich was bekannt oder bedungen war). -/
+/-- **Für Geschäfte im Geschäftszweig entscheidet allein die Einwilligung aller**; die Fiktion des Abs 3 gilt dort nicht (gleich was bekannt oder bedungen war). -/
 theorem einwilligung_geschaeftszweig (e : Einwilligung) : einwilligungErteilt .geschaeftImGeschaeftszweig e = e.erteiltVonAllen := by
   simp [einwilligungErteilt]
 
@@ -230,7 +230,7 @@ theorem einwilligung_fiktion_nur_teilnahme (h : Handlung) (e : Einwilligung) (hh
   | sonstige => simp [einwilligungErteilt]
   | teilnahmeAnGleichartigerGesellschaft b => cases b <;> simp_all [einwilligungErteilt]
 
-/-- **Beispiel zur Fiktion (ein Fall, kein Allsatz):** Ohne ausdrückliche Einwilligung ist das Geschäft im Geschäftszweig verboten, die Teilnahme dagegen erlaubt, wenn sie bekannt war und
+/-- **Beispiel zur Fiktion (ein Fall, kein Allsatz):** Ohne Einwilligung ist das Geschäft im Geschäftszweig verboten, die Teilnahme dagegen erlaubt, wenn sie bekannt war und
     die Aufgabe nicht bedungen wurde. -/
 theorem fiktion_nur_teilnahme (e : Einwilligung) (h1 : e.erteiltVonAllen = false) (h2 : e.bekanntBeiEingehung = true) (h3 : e.aufgabeAusdruecklichBedungen = false) :
     wettbewerbsverbot .geschaeftImGeschaeftszweig e = .verboten ∧

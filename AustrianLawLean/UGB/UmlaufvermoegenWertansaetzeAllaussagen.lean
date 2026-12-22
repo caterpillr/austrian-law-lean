@@ -19,10 +19,10 @@ Keine eigene Abfrage: Alle Sätze dieses Moduls sind Eigenschaften des Modells, 
 
 * **Niederstwertprinzip (`ansatz_le_kosten`, `abschreibungswert_le_kosten`, `abschreibungswert_le_markt`, `abschreibungswert_eq_kosten_oder_vergleichswert`, `ansatz_nach_abschreibung`):**
   Im Modell liegt der Wert nach § 207 nie über den Kosten und nie über dem maßgebenden Vergleichswert (Börsenkurs oder Marktpreis, ersatzweise beizulegender Wert) und ist gleich den Kosten oder gleich dem Vergleichswert (einschließendes Oder);
-  wird er als Abschreibung von den Kosten abgezogen, ergibt § 206 Abs 1 genau diesen Wert. Die Obergrenze durch die Kosten ist eine Lesart: § 207 Satz 1 sagt für sich nur „niedrigerer Börsenkurs oder Marktpreis“,
+  wird er als Abschreibung von den Kosten abgezogen, ergibt § 206 Abs 1 genau diesen Wert. Die Obergrenze durch die Kosten ist eine Lesart: § 207 Satz 1 sagt für sich nur ‚niedrigerer Börsenkurs oder Marktpreis‘,
   die Grenze durch die Kosten folgt aus § 206 Abs 1 („Anschaffungs- oder Herstellungskosten, vermindert um Abschreibungen“). Der Wert ist in den Kosten, im Marktpreis und im beizulegenden Wert nicht fallend (`abschreibungswert_mono_kosten`, `abschreibungswert_mono_markt`, `abschreibungswert_mono_beizulegend`). Das Ausgangsmodul führt Börsenkurs und Marktpreis als einen Wert; § 207 Satz 1 spricht vom niedrigeren von beiden (Lesart: der Aufrufer übergibt den niedrigeren).
 * **Wertaufholung (`zuschreibung_geschaeftswert_keine`, `zuschreibung_nein_keine`, `zuschreibung_offen_offen`, `zuschreibung_obergrenze`, `zuschreibung_ohne_werterhoehung`):**
-  Beim Geschäfts(Firmen)wert gibt das Modell `keine` (keine Zuschreibungspflicht; § 208 Abs 2 sagt nur, dass Abs 1 dort nicht gilt, ein Verbot der Zuschreibung ist das nicht), was immer die Wertung zu den Gründen ist (feststehend schlägt offen); sonst `keine` bei `nein` und `offen` bei `offen` (Lesart: der Umkehrschluss „bestehen die Gründe fort, keine Pflicht“ ist eine Lesart von Abs 1).
+  Beim Geschäfts(Firmen)wert gibt das Modell `keine` (keine Zuschreibungspflicht; § 208 Abs 2 sagt nur, dass Abs 1 dort nicht gilt, ein Verbot der Zuschreibung ist das nicht), was immer die Wertung zu den Gründen ist (feststehend schlägt offen); sonst `keine` bei `nein` und `offen` bei `offen` (Lesart: der Umkehrschluss ‚bestehen die Gründe fort, keine Pflicht‘ ist eine Lesart von Abs 1).
   Der Buchwert nach der Zuschreibung übersteigt die fortgeführten Kosten nie, wenn er sie vorher nicht überstieg. Beobachtung zum Modell: Liegt der beizulegende Wert nicht über dem Buchwert, antwortet das Modell `pflicht 0`
   (nicht `keine`); das ist dasselbe wirtschaftlich (Betrag null), aber ein anderer Konstruktor.
 * **Ansatz von Vertriebskosten (§ 206 Abs 3; `vertriebskosten_ja_gdw`, `vertriebskosten_ohne_kostenrechnung_nein`, `vertriebskosten_kurzer_auftrag_nein`, `vertriebskosten_dauer_mono`):**
@@ -57,11 +57,11 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 theorem ansatz_le_kosten (kosten abschreibung : Nat) : ansatzUmlauf kosten abschreibung ≤ kosten := by
   unfold ansatzUmlauf; omega
 
-/-- **Satz (Obergrenze Kosten):** Der Wert nach § 207 liegt nie über den Kosten (Lesart, siehe Kopf), für jeden Vergleichswert. -/
+/-- **Satz (Obergrenze Kosten):** Der Wert nach § 207 liegt nie über den Kosten (Lesart, siehe Kopf), für jeden Vergleichswert. (ausgewiesen: entfaltet die Definition). -/
 theorem abschreibungswert_le_kosten (kosten : Nat) (m : Option Nat) (b : Nat) : umlaufAbschreibungswert kosten m b ≤ kosten := by
   unfold umlaufAbschreibungswert; cases m <;> simp <;> omega
 
-/-- **Satz (Obergrenze Vergleichswert):** Der Wert nach § 207 liegt nie über dem maßgebenden Vergleichswert: dem Börsenkurs oder Marktpreis, wenn einer festzustellen ist, sonst dem beizulegenden Wert. -/
+/-- **Satz (Obergrenze Vergleichswert):** Der Wert nach § 207 liegt nie über dem maßgebenden Vergleichswert: dem Börsenkurs oder Marktpreis, wenn einer festzustellen ist, sonst dem beizulegenden Wert. (ausgewiesen: entfaltet die Definition). -/
 theorem abschreibungswert_le_markt (kosten m b : Nat) :
     umlaufAbschreibungswert kosten (some m) b ≤ m ∧ umlaufAbschreibungswert kosten none b ≤ b := by
   unfold umlaufAbschreibungswert; simp; omega
@@ -168,12 +168,12 @@ example : ueberZwoelfMonate { beispielAuftrag with ende := ⟨2028, 3, 15⟩ } =
 
 /-! ## § 209: Festwert und Gruppenbewertung -/
 
-/-- **Satz (alle vier Bedingungen):** Der Festwert ist genau dann zulässig (`ja`), wenn die beiden Tatsachen gelten und beide Wertungen `ja` sind. -/
+/-- **Satz (alle vier Bedingungen):** Der Festwert ist genau dann zulässig (`ja`), wenn die beiden Tatsachen gelten und beide Wertungen `ja` sind. (ausgewiesen: entfaltet die Definition). -/
 theorem festwert_ja_gdw (s r : Bool) (g b : Wertung) :
     festwertZulaessig s r g b = .ja ↔ (s = true ∧ r = true ∧ g = .ja ∧ b = .ja) := by
   cases s <;> cases r <;> cases g <;> cases b <;> simp [festwertZulaessig, Wertung.und, Wertung.ofBool]
 
-/-- **Satz (unbestimmt nur bei offenem Unterschied):** Der Festwert nach der Bestandsaufnahme ist genau dann unbestimmt (`none`), wenn die wesentliche Änderung offen ist und alter und neuer Wert verschieden sind. -/
+/-- **Satz (unbestimmt nur bei offenem Unterschied):** Der Festwert nach der Bestandsaufnahme ist genau dann unbestimmt (`none`), wenn die wesentliche Änderung offen ist und alter und neuer Wert verschieden sind. (ausgewiesen: entfaltet die Definition). -/
 theorem festwertAnpassung_none_gdw (bisher neu : Nat) (w : Wertung) :
     festwertNachBestandsaufnahme bisher neu w = none ↔ (w = .offen ∧ bisher ≠ neu) := by
   cases w <;> simp [festwertNachBestandsaufnahme]

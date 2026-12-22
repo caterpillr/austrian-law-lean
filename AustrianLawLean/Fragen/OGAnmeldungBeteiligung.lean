@@ -18,8 +18,11 @@ Fremde mitwirken; umgekehrt schaden weitere Anmelder nie, wenn alle Gesellschaft
 theorem frage_anmeldung_alle_gesellschafter :
     (∀ (gesellschafter anmelder : List Nat) (g : Nat), g ∈ gesellschafter → g ∉ anmelder →
       alleHabenAngemeldet gesellschafter anmelder = false) ∧
+    (∀ gesellschafter anmelder extra : List Nat, alleHabenAngemeldet gesellschafter anmelder = true →
+      alleHabenAngemeldet gesellschafter (anmelder ++ extra) = true) ∧
     alleHabenAngemeldet [1, 2, 3] [1, 2, 7] = false ∧ alleHabenAngemeldet [1, 2, 3] [1, 2, 3, 7] = true :=
-  ⟨fun gs an g h1 h2 => alle_angemeldet_fremde_unerheblich gs an g h1 h2, by decide, by decide⟩
+  ⟨fun gs an g h1 h2 => alle_angemeldet_fremde_unerheblich gs an g h1 h2,
+    fun gs an ex h => alle_angemeldet_mono gs an ex h, by decide, by decide⟩
 
 /-- **Frage:** Wir sind zwei Gesellschafter einer offenen Gesellschaft; einer bringt 300 Euro ein, der andere arbeitet nur mit und hat im Vertrag keinen Kapitalanteil
 bekommen. Wie sind wir beteiligt?
@@ -34,14 +37,14 @@ theorem frage_beteiligung_arbeitsgesellschafter :
 
 /-- **Frage:** Der Gesellschaftsvertrag schweigt zu Nachschüssen. Die Mehrheit hat sie beschlossen, ob die Fortführung sonst unmöglich wäre, ist aber streitig. Besteht die Pflicht, einen
 Nachschuss zu leisten?
-**Antwort:** Offen, solange beides unentschieden ist. Steht dagegen fest, dass die Fortführung auch ohne Nachschuss möglich ist, gibt es sicher keine Pflicht (§ 109 Abs 3 und Abs 4 Satz 1),
+**Antwort:** Offen, solange nicht entschieden ist, ob die Fortführung ohne Nachschuss unmöglich wäre. Steht dagegen fest, dass die Fortführung auch ohne Nachschuss möglich ist, gibt es sicher keine Pflicht (§ 109 Abs 3 und Abs 4 Satz 1),
 selbst wenn die Mehrheit offen bleibt; ebenso, wenn feststeht, dass die Mehrheit fehlt. -/
 theorem frage_nachschuss_offen_oder_keine :
     nachschusspflicht false .ja .offen = .offen ∧ nachschusspflicht false .ja .nein = .keine ∧
     nachschusspflicht false .offen .nein = .keine ∧ nachschusspflicht false .nein .offen = .keine :=
   ⟨by decide, by decide, by decide, by decide⟩
 
-/-- **Frage:** Die Gesellschafter haben 1001 Euro Nachschuss im Verhältnis 60 : 40 beschlossen. Wird mehr als der Betrag verlangt?
+/-- **Frage:** Die Gesellschafter haben 1001 Cent (10,01 Euro) Nachschuss im Verhältnis 60 : 40 beschlossen. Wird mehr als der Betrag verlangt?
 **Antwort:** Nein. Im Modell (Abrunden je Anteil, Lesart; das Gesetz nennt keine Rundung) verteilt die Verteilung nie mehr als den beschlossenen Betrag; bei 1001 Cent sind es 600 und 400 Cent, ein Cent bleibt unverteilt. -/
 theorem frage_nachschuss_verteilung :
     (∀ (betrag : Nat) (kap : List Nat), (nachschussVerteilung betrag kap).sum ≤ betrag) ∧

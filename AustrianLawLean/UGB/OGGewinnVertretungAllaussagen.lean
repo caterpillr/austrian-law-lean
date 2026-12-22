@@ -364,7 +364,7 @@ example : verfuegungUeberAnteilZulaessig (some true) false true false = .ja ∧ 
 example : verfuegungUeberAnteilZulaessig none true true false = .nein ∧ verfuegungUeberAnteilZulaessig none true true true = .offen := by decide
 
 /-- **Satz (§ 124 Abs 3 Satz 1 und 2, ausgewiesen: entfaltet die Definition):** Das Verbot der Übertragung und Pfändung gilt genau dann nicht, wenn der Anspruch ein Gewinnanteil, ein Auseinandersetzungsguthaben oder
-    ein vor der Auseinandersetzung verlangbarer Geschäftsführungsanspruch ist; die Ausnahmen des Satzes 2 sind also im Modell abschließend (das Gesetz lässt etwa vertragliche Ausnahmen offen; nicht modelliert). -/
+    ein vor der Auseinandersetzung verlangbarer Geschäftsführungsanspruch ist; die Ausnahmen des Satzes 2 sind also im Modell abschließend (ob vertragliche Ausnahmen möglich sind, wurde nicht geprüft). -/
 theorem verbotUebertragungPfaendung_gdw (a : Anspruchsart) (v : Bool) :
     verbotUebertragungPfaendung a v = false ↔
       (a = .gewinnanteil ∨ a = .auseinandersetzungsguthaben ∨ (a = .geschaeftsfuehrung ∧ v = true)) := by

@@ -105,7 +105,7 @@ theorem pflicht_auf_verlangen (p : Pflicht) (hp : p ≠ .nachricht) (verlangt : 
     pflichtBesteht p verlangt erforderlich = (if verlangt then .ja else .nein) := by
   cases p <;> cases verlangt <;> simp_all [pflichtBesteht, Wertung.ofBool]
 
-/-- Die Pflicht zu Nachrichten hängt nur an der Erforderlichkeit, nie am Verlangen (Abs 3). -/
+/-- Die Pflicht zu Nachrichten hängt nur an der Erforderlichkeit, nie am Verlangen (Abs 3). (ausgewiesen: entfaltet die Definition). -/
 theorem pflicht_nachricht_unabhaengig_vom_verlangen (v v' : Bool) (e : Wertung) :
     pflichtBesteht .nachricht v e = pflichtBesteht .nachricht v' e := rfl
 
@@ -150,11 +150,11 @@ theorem handlung_einzel_widerspruch (z g : Bool) : handlungZulaessig .einzel tru
 theorem handlung_einzel_gdw (w z g : Bool) : handlungZulaessig .einzel w z g = true ↔ w = false := by
   cases w <;> simp [handlungZulaessig]
 
-/-- Bei Gesamtgeschäftsführung ist die Handlung genau dann zulässig, wenn alle zustimmen oder Gefahr im Verzug ist; ein Widerspruch ist dort unerheblich (§ 115 Abs 2). -/
+/-- Bei Gesamtgeschäftsführung ist die Handlung genau dann zulässig, wenn alle zustimmen oder Gefahr im Verzug ist; ein Widerspruch ist dort unerheblich (Lesart zu § 115 Abs 2). -/
 theorem handlung_gesamt_gdw (w z g : Bool) : handlungZulaessig .gesamt w z g = true ↔ (z = true ∨ g = true) := by
   cases z <;> cases g <;> simp [handlungZulaessig]
 
-/-- Gefahr im Verzug ändert nur bei Gesamtgeschäftsführung etwas: Bei Einzelgeschäftsführung ist das Ergebnis dafür gleich. -/
+/-- Gefahr im Verzug ändert nur bei Gesamtgeschäftsführung etwas: Bei Einzelgeschäftsführung ist das Ergebnis dafür gleich. (ausgewiesen: entfaltet die Definition). -/
 theorem handlung_einzel_gefahr_unerheblich (w z g g' : Bool) :
     handlungZulaessig .einzel w z g = handlungZulaessig .einzel w z g' := rfl
 
@@ -273,7 +273,7 @@ theorem artKuendigung_nein_gdw (v : Bool) (w : Wertung) :
     artDerKuendigungZulaessig v w = .nein ↔ (v = false ∧ w = .nein) := by
   cases v <;> cases w <;> simp [artDerKuendigungZulaessig, Wertung.oder, Wertung.ofBool]
 
-/-- Steht ein wichtiger Grund fest (`ja`), besteht keine Ersatzpflicht nach Satz 2; ist der Grund offen, ist das Ergebnis `offen` (siehe `schadensersatz_ja_gdw`). Andere Rechtsgrundlagen sind nicht modelliert. -/
+/-- Steht ein wichtiger Grund fest (`ja`), besteht keine Ersatzpflicht nach Satz 2; ist der Grund offen, ist das Ergebnis bei Kündigung zur Unzeit `offen` und sonst `nein`. Andere Rechtsgrundlagen sind nicht modelliert. -/
 theorem schadensersatz_mit_wichtigem_grund_nein (u : Bool) : schadensersatzBeiUnzeit u .ja = .nein := by
   cases u <;> simp [schadensersatzBeiUnzeit, Wertung.und, Wertung.nicht, Wertung.ofBool]
 
@@ -296,7 +296,7 @@ theorem verzicht_nie_wirksam : verzichtAufKuendigungsrechtWirksam = false := rfl
 
 /-! ## § 118: Kontrollrecht -/
 
-/-- Die Kontrollrechte hängen nicht davon ab, ob der Gesellschafter von der Geschäftsführung ausgeschlossen ist (§ 118 Abs 1: „auch wenn“). -/
+/-- Die Kontrollrechte hängen nicht davon ab, ob der Gesellschafter von der Geschäftsführung ausgeschlossen ist (§ 118 Abs 1: „auch wenn“). (ausgewiesen: entfaltet die Definition). -/
 theorem kontrollrechte_unabhaengig (a b : Bool) : kontrollrechte a = kontrollrechte b := rfl
 
 /-- Jedes der drei Rechte des Abs 1 steht jedem Gesellschafter zu, und es gibt genau diese drei (ohne Doppelte). -/

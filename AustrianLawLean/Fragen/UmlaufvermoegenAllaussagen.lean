@@ -17,7 +17,7 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
     `UGB.UmlaufvermoegenWertansaetzeAllaussagen`, eine Lesart). Der Ansatz bleibt bei 1 000 Euro (Rechenbeispiel; der Satz gilt für alle Beträge). -/
 theorem frage_hoeherer_marktpreis : umlaufAbschreibungswert 100000 (some 120000) 0 = 100000 := by decide
 
-/-- **Frage:** Ist die Zuschreibung nach einer Abschreibung auch dann Pflicht, wenn der beizulegende Wert weit über den ursprünglichen Kosten liegt? **Antwort:** Ja, wenn die Gründe der Abschreibung entfallen sind (Annahme), aber nur bis zu den fortgeführten Kosten
+/-- **Frage:** Ist die Zuschreibung nach einer Abschreibung auch dann Pflicht, wenn der beizulegende Wert weit über den ursprünglichen Kosten liegt? **Antwort:** Ja, wenn die Gründe der Abschreibung entfallen sind (Annahme), aber nur bis zu den fortgeführten Kosten (weitere Annahme: kein Geschäfts(Firmen)wert)
     (Lesart des Modells nach § 208 Abs 1 UGB): Der Buchwert nach der Zuschreibung übersteigt sie nie (`zuschreibung_obergrenze`). Buchwert 600, fortgeführte Kosten 1 000, beizulegender Wert 5 000:
     Zuschreibung 400. -/
 theorem frage_zuschreibung_deckel : zuschreibung 600 1000 5000 .ja false = .pflicht 400 := by decide

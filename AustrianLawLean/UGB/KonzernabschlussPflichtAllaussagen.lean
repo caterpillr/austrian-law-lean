@@ -1,7 +1,7 @@
 import AustrianLawLean.UGB.KonzernabschlussPflicht
 
 /-!
-# Pflicht zum Konzernabschluss: Allaussagen statt Einzelwerte (§§ 244 bis 249 UGB)
+# Pflicht zum Konzernabschluss: Allaussagen statt Einzelwerte (§§ 244 bis 246 UGB)
 
 Fassung: wie `UGB.KonzernabschlussPflicht` (RIS, geltende Fassung vom 16. Dezember 2026; UGB, Gesetzesnummer `10001702`: § 244 `NOR40275564`,
 § 245 `NOR40275565`, § 246 `NOR40167681`). Der Wortlaut der Bestimmungen und die Rechtsprechung stehen im Kopf von `UGB.KonzernabschlussPflicht`;
@@ -26,7 +26,7 @@ Hier stehen Aussagen für **alle** Eingaben:
 * **Stufe nach § 246 Abs 2 (RS0125598):** `wirksam_aendert_nur_bei_zwei_gleichen`, `wirksam_gleich_unabhaengig_von_bisher`,
   `wirksam_einzelnes_abweichendes_jahr`, `wirksam_nach_wechsel_haelt_ein_jahr` (jeder Wechsel braucht zwei übereinstimmende Stichtage und hält danach mindestens ein Jahr; ein einzelnes
   Ausreißerjahr ändert nichts).
-* **Befreiung (§ 245 Abs 1 bis 3, § 246 Abs 3):** `voraussetzungenAbs2_nein_gdw`, `voraussetzungenAbs2_ja_gdw` (alle fünf Voraussetzungen nötig; ein `nein` entscheidet
+* **Befreiung (§ 245 Abs 1 bis 3, § 246 Abs 3):** `voraussetzungenAbs2_nein_gdw`, `voraussetzungenAbs2_ja_gdw` (alle fünf Voraussetzungen nötig; Z 3, die Prüfung, verlangt der Text nur für das Mutterunternehmen nach Abs 1 Z 2, im Fall der EU und des EWR ist sie als `.ja` zu übergeben; ein `nein` entscheidet
   auch bei offenen übrigen), `befreiung_ausgeschlossen_bei_abs2_nein` (feststehend schlägt offen), `befreiung_besteht_gdw`, `befreiung_kapitalmarkt_ausgeschlossen`,
   `voraussetzungAbs1_drittland_unabhaengig`, `voraussetzungAbs1_drittland_ja_impl_eu_ja`, `voraussetzungAbs1_ohne_einbeziehung`,
   `groessenbefreiung_oeffentliches_interesse` (*ausgewiesen*, folgt unmittelbar aus der Definition).
@@ -148,7 +148,7 @@ theorem pflicht_privatstiftung_gdw (e b : Wertung) :
     pflichtMitRechtsprechung .andere true true e b ≠ pflichtWortlaut .andere true e b ↔ Wertung.oder e b ≠ .nein := by
   cases e <;> cases b <;> simp [pflichtMitRechtsprechung, pflichtWortlaut, istKapitalgesellschaft, wennDann, Wertung.oder]
 
-/-- § 244 Abs 2 Satz 1 („stets“): Steht die einheitliche Leitung oder die Beherrschung fest, besteht für eine inländische Kapitalgesellschaft die Pflicht, auch wenn die andere Wertung offen ist. -/
+/-- § 244 Abs 1 und Abs 2 Satz 1 („stets“): Steht die einheitliche Leitung oder die Beherrschung fest, besteht für eine inländische Kapitalgesellschaft die Pflicht, auch wenn die andere Wertung offen ist. -/
 theorem pflicht_feststehend_trotz_offen (r : Rechtsform) (hr : r ≠ .andere) (e b : Wertung) (h : e = .ja ∨ b = .ja) :
     pflichtWortlaut r true e b = .besteht := by
   cases r <;> cases e <;> cases b <;> simp_all [pflichtWortlaut, istKapitalgesellschaft, wennDann, Wertung.oder]
@@ -204,7 +204,7 @@ theorem schwelle_drittland_ab_14_mio (a n : Nat) (hn : 1400000000 ≤ n) :
   omega
 
 /-- § 244 Abs 7 Satz 2: Ab einem Nennkapital von 14 Millionen Euro ist eine Minderheit mit 700 000 Euro antragsberechtigt, davor entscheidet der zwanzigste Teil
-    (dieselbe Wende wie bei § 245; zusammen mit `antrag_minderheit_gdw_drittland`). -/
+    (dieselbe Wende wie bei § 245, für den Bereich davor siehe `schwelle_drittland_bis_14_mio`; zusammen mit `antrag_minderheit_gdw_drittland`). -/
 theorem schwelle_antrag_ab_14_mio (a n : Nat) (hn : 1400000000 ≤ n) :
     antragsberechtigtWortlaut (.minderheit a n) = .besteht ↔ 70000000 ≤ a := by
   rw [antrag_minderheit_gdw_drittland]

@@ -17,15 +17,17 @@ open AustrianLawLean.UGB.AnteilmaessigeKonsolidierungAssoziierte
 
 /-- **Frage:** Beim Erwerb einer Beteiligung an einem assoziierten Unternehmen beträgt der Unterschiedsbetrag 1 000 Euro; die Wertansätze haben Mehrwerte von 300, −200 und 500 Euro. Ändert sich der
     verbleibende Unterschiedsbetrag, wenn ich die Posten in anderer Reihenfolge zuordne?
-    **Antwort:** Offen im Gesetz, nein im Modell. § 264 Abs 2 Satz 1 sagt zur Reihenfolge nichts; das Modell ordnet der Reihe nach, höchstens bis zum Mehrwert und nur bei gleichem Vorzeichen. Dann verbleibt bei positivem
+    **Antwort:** Offen im Gesetz, nein im Modell. § 264 Abs 2 Satz 1 sagt zur Reihenfolge nichts; das Modell ordnet der Reihe nach, höchstens bis zum Mehrwert und nur bei gleichem Vorzeichen
+    (Lesart: Der Text spricht von ‚höher oder niedriger‘. Gegenlesart: Auch der niedrigere Zeitwert wird zugeordnet, dann verblieben 1 000 − 600 = 400 Euro; letztes Glied unten). Dann verbleibt bei positivem
     Unterschiedsbetrag der Betrag abzüglich der Summe der positiven Mehrwerte (hier 1 000 − 800 = 200 Euro), für jede Umordnung gleich; der negative Mehrwert ordnet nichts zu. Verschieden kann nur die Verteilung auf
     die einzelnen Posten sein. -/
 theorem frage_reihenfolge_zuordnung :
     restNachZuordnung 100000 [30000, -20000, 50000] = 20000 ∧
     restNachZuordnung 100000 [50000, 30000, -20000] = 20000 ∧
     restNachZuordnung 100000 [-20000, 50000, 30000] = 20000 ∧
-    (∀ ns : List Int, [30000, -20000, 50000].Perm ns → restNachZuordnung 100000 ns = 20000) := by
-  refine ⟨by decide, by decide, by decide, fun ns h => ?_⟩
+    (∀ ns : List Int, [30000, -20000, 50000].Perm ns → restNachZuordnung 100000 ns = 20000) ∧
+    100000 - ([30000, -20000, 50000] : List Int).sum = 40000 := by
+  refine ⟨by decide, by decide, by decide, fun ns h => ?_, by decide⟩
   rw [← rest_perm_pos 100000 _ ns (by decide) h]; decide
 
 /-- **Frage:** Der Unterschiedsbetrag beträgt 1 000 Euro, die Wertansätze haben Mehrwerte von 600 und 400 Euro. Bleibt ein Geschäfts(Firmen)wert übrig, der nach § 261 zu behandeln wäre?

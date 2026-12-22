@@ -22,16 +22,16 @@ theorem frage_ausgeschlossen_darf_einsehen :
   decide
 
 /-- **Frage:** Wir haben Einzelgeschäftsführung. Ein Geschäftsführer will ein Geschäft abschließen, ein anderer geschäftsführender Gesellschafter widerspricht, es ist aber Gefahr im Verzug. Darf er trotzdem handeln?
-    **Antwort:** Nein, im Modell (Lesart). § 115 Abs 1 UGB sagt, die Handlung müsse unterbleiben, wenn ein anderer geschäftsführender Gesellschafter widerspricht, und nennt keine Ausnahme; die Gefahr im Verzug erwähnt nur
-    Abs 2 (Gesamtgeschäftsführung). Das Modell schließt daraus, dass sie bei Einzelgeschäftsführung nichts ändert (`handlung_einzel_widerspruch`); ob das der Text trägt, ist ein Umkehrschluss. Bei Gesamtgeschäftsführung
-    genügt im Modell Gefahr im Verzug (`handlung_gesamt_gdw`; weitere Voraussetzungen nicht geprüft). -/
+    **Antwort:** Nein, im Modell (Lesart). § 115 Abs 1 UGB sagt, die Handlung müsse unterbleiben, wenn ein anderer geschäftsführender Gesellschafter widerspricht, und nennt keine Ausnahme; für die Zustimmung zu einem Geschäft erwähnt die Gefahr im Verzug
+    nur Abs 2 (Gesamtgeschäftsführung; § 115 Abs 3 Satz 2 nennt sie für die Abweichung von Weisungen). Das Modell schließt daraus, dass sie bei Einzelgeschäftsführung nichts ändert (`handlung_einzel_widerspruch`); ob das der Text trägt, ist ein Umkehrschluss. Bei Gesamtgeschäftsführung
+    genügt im Modell Gefahr im Verzug, auch gegen einen Widerspruch (Lesart; `handlung_gesamt_gdw`; weitere Voraussetzungen nicht geprüft). -/
 theorem frage_widerspruch_einzel :
     handlungZulaessig .einzel true false true = false ∧ handlungZulaessig .gesamt true false true = true := by
   decide
 
 /-- **Frage:** Ich kündige die Geschäftsführung zur Unzeit. Habe ich der Gesellschaft nach § 117 Abs 3 Satz 2 UGB den Schaden zu ersetzen, wenn ich keinen wichtigen Grund hatte, und wenn ich einen hatte?
     **Antwort:** Ohne wichtigen Grund ja, mit wichtigem Grund besteht nach Satz 2 keine Pflicht (Lesart: Satz 2 nennt die Ersatzpflicht „ohne solchen Grund“; andere Rechtsgrundlagen sind nicht modelliert). Im Modell gilt das
-    für jede Eingabe (`schadensersatz_mit_wichtigem_grund_nein`); steht der Grund nicht fest, bleibt das Ergebnis offen (das dritte Glied unten; allgemein `schadensersatz_mono`). -/
+    für jede Eingabe (`schadensersatz_mit_wichtigem_grund_nein`); steht bei Kündigung zur Unzeit der Grund nicht fest, bleibt das Ergebnis offen (das dritte Glied unten). -/
 theorem frage_kuendigung_zur_unzeit :
     schadensersatzBeiUnzeit true .nein = .ja ∧ schadensersatzBeiUnzeit true .ja = .nein ∧ schadensersatzBeiUnzeit true .offen = .offen := by
   decide
