@@ -57,7 +57,7 @@ Nicht übernommen:
 * **Nur Rücklage und Zahlungen (`Eigentuemergemeinschaft.vollstreckbar_beispiele`).**
 * **Ausfall nach Anteilen (`ausfall_beispiele`):** Die Wohnungseigentümer haften für das Uneinbringliche im Verhältnis ihrer Anteile (abgerundet); solange es nicht feststeht, ist offen.
 
-**Annahmen:** Anteile als ganze Zahlen; der Ausfall wird abgerundet verteilt (`ABGB.Miteigentum.verteile`), der Rest bleibt unverteilt. Der Vorrang des § 27 (Vorzugspfandrecht) gehört zu einem späteren Paket.
+**Annahmen:** Anteile als ganze Zahlen; der Ausfall wird abgerundet verteilt (`ABGB.Miteigentum.verteile`), der Rest bleibt unverteilt. Der Vorrang des § 27 (Vorzugspfandrecht) steht in `Vorzugspfandrecht`.
 
 ## Mutationstest
 

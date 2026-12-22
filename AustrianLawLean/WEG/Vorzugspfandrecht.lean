@@ -139,14 +139,18 @@ theorem deckung27_objekt (l : Lage27) (h : l.dieserAnteil = false) : deckung27 l
   simp [deckung27, h]
 
 /-- § 27 Abs 1 Z 2 lit a mit § 18 Abs 4 Satz 2: Kann der Wohnungseigentümer an der Stelle `i` wegen der Haftung für den Ausfall in Anspruch genommen werden?
-    Nur wenn auf ihn ein Teil des Ausfalls entfällt (`Eigentuemergemeinschaft.ausfallAnteile`). -/
-def ausfallAnteilPositiv (forderung hereingebracht : Nat) (anteile : List Nat) (i : Nat) : Bool :=
-  decide (0 < ((Eigentuemergemeinschaft.ausfallAnteile forderung hereingebracht anteile)[i]?.getD 0))
+    Nur wenn auf ihn ein Teil des Ausfalls entfällt (`Eigentuemergemeinschaft.ausfallAnteile`); steht der Ausfall nicht fest, ist offen. -/
+def ausfallAnteilPositiv (forderung : Nat) (uneinbringlich : Option Nat) (anteile : List Nat) (i : Nat) : Wertung :=
+  match Eigentuemergemeinschaft.ausfallAnteile forderung uneinbringlich anteile with
+  | none => .offen
+  | some l => Wertung.ofBool (decide (0 < l[i]?.getD 0))
 
-/-- Ist alles hereingebracht, gibt es keine Inanspruchnahme und darum keinen Rückgriff nach lit a; sonst entfällt auf jeden ein Teil. -/
+/-- Ist nichts uneinbringlich, gibt es keine Inanspruchnahme und darum keinen Rückgriff nach lit a; sonst entfällt auf jeden ein Teil; ohne Feststellung
+    offen. -/
 theorem ohne_ausfall_kein_rueckgriff :
-    ausfallAnteilPositiv 1000 1000 [1, 2] 0 = false ∧ ausfallAnteilPositiv 1000 1000 [1, 2] 1 = false ∧
-    ausfallAnteilPositiv 1000 400 [1, 2] 0 = true ∧ ausfallAnteilPositiv 1000 400 [1, 2] 5 = false ∧ ausfallAnteilPositiv 1001 1000 [1] 0 = true := by decide
+    ausfallAnteilPositiv 1000 (some 0) [1, 2] 0 = .nein ∧ ausfallAnteilPositiv 1000 (some 0) [1, 2] 1 = .nein ∧
+    ausfallAnteilPositiv 1000 (some 600) [1, 2] 0 = .ja ∧ ausfallAnteilPositiv 1000 (some 600) [1, 2] 5 = .nein ∧
+    ausfallAnteilPositiv 1001 (some 1) [1] 0 = .ja ∧ ausfallAnteilPositiv 1001 none [1] 0 = .offen := by decide
 
 /-! ## Das Ausmaß: § 216 Abs 1 Z 3 EO -/
 
