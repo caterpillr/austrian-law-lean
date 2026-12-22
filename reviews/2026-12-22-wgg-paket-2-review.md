@@ -86,3 +86,27 @@ Nicht gemacht.
 * Kein Gate, kein Vollbau, keine Negativkontrollen.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Behebung
+
+Commit 1 (Paket 2), Pfade wie oben. Alle 15 Befunde am Normtext nachgeprüft und behoben.
+
+1. § 18 Abs 3b ist der Maßstab (`offenkundigUnangemessen` ohne Lesart, `massstab18_beispiele`); Spannung, `LesartOffenkundig`, `nachEklatanz` entfernt; RS0124635 als Bestätigung, RS0110802 als Hinweis.
+2. Vertragsdatum als Eingabe, § 39 Abs 37 Satz 2 zitiert (in Commit 2 auf `Eigentum` umgestellt).
+3. `versagung` prüft zuerst `erfordernis` (mit Nennwert), sonst `nichtAnwendbar`; `ohne_erfordernis_nie_untersagt`, `untersagung_nur_bei_erfordernis`.
+4. `eintragungZulaessig` ruft `erfordernis`.
+5. `pflichtumfang` verlangt `durchfuehrungspflicht = durchzufuehren`.
+6. `verbinden` verlangt nicht vorweg aufzutragende Erhaltungsarbeit und erhöhtes Entgelt, sonst offen.
+7. Gesperrtes Angebot bei aufrechter Förderung: Folge offen (`Eigentum.anspruch`, lit b).
+8. `grundD` bei Bauten und Anlagen: Eingabe `mitBautenWohnungenUebertragen`.
+9. `Energieart`: technische Eignung nur bei Gemeinschaftseinrichtungen.
+10. `vorwegAufzutragen` weist offene Nummern getrennt aus.
+11. `verwalterBefugt`: fremde Währung und unangemessene Verzinsung beide offen.
+12. Fassung genannt: Am 30. September 2006 lautete § 14a Abs 1 Satz 2 „Im übrigen bleibt § 1096 ABGB unberührt.“ (`NOR40008344`); das Abdingungsverbot gab es nicht.
+13. Lesart `ohneSchwelle`, gemischte Vereinbarungen und Zählung von Stellplätzen beschrieben.
+14. `Gewinnverteilung` verweist auf `ZustimmungSitzverlegung`.
+15. § 8 Abs 5 und 6 mitzitiert.
+
+Übergangsrecht: § 39 Abs 36 Satz 2 (§ 10a), Abs 25 (§ 14a), Abs 31 lit a (§§ 14e, 14f), Abs 30 und 21 in den Modulköpfen genannt; § 40 enthält keine Übergangsregel für diese Paragraphen.
+
+Commit 2 (Teil B, Antwort 6): `WGG/Eigentum` beachtet § 39 Abs 37 Satz 1 bis 3 (Inkrafttreten 1. August 2019; Vorfassungen `NOR40026144`, `NOR40080557`, `NOR40080558` gelesen), Personenkreis nach `Eigentum` gezogen, Fall, Fragen, `site/befunde.md`, `CORRECTIONS.md`, Stand nachgeführt.

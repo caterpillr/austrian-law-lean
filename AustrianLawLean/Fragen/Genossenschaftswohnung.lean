@@ -66,27 +66,40 @@ theorem frage_zu_niedrig :
 /-! ## Kauf der Genossenschaftswohnung -/
 
 open WGG.Eigentum in
-/-- **Frage:** Ich wohne seit acht Jahren in meiner Genossenschaftswohnung und möchte sie kaufen. Kann ich
-    jetzt einen Antrag auf Übertragung ins Wohnungseigentum stellen, und könnte ich ihn im selben Fenster
-    noch einmal stellen, wenn der erste abgelehnt wird? **Antwort:** Ja, im achten Vertragsjahr liegt ein
-    Antrag im Fenster vom sechsten bis zehnten Jahr; je Fenster ist aber nur ein Antrag möglich, ein
-    zweiter erst ab dem elften Jahr (§ 15e Abs 1 WGG). Voraussetzung ist ein Anspruch nach § 15c lit a. -/
+/-- **Frage:** Mein Nutzungsvertrag stammt aus September 2019, ich bin jetzt im achten Vertragsjahr und möchte die Wohnung kaufen. Kann
+    ich einen Antrag auf Übertragung ins Wohnungseigentum stellen, und im selben Fenster noch einen, wenn der erste abgelehnt wird?
+    **Antwort:** Ja: Bei Verträgen ab dem 1. August 2019 liegt das achte Jahr im Fenster vom sechsten bis zehnten Jahr; je Fenster ist nur
+    ein Antrag möglich, der nächste erst ab dem elften Jahr (§ 15e Abs 1 WGG). Voraussetzung ist ein Anspruch nach § 15c lit a. -/
 theorem frage_antrag_im_achten_jahr :
-    antragZulaessig 8 0 = true ∧ antragZulaessig 9 1 = false ∧ antragZulaessig 11 0 = true := by
-  decide
+    antragZulaessig ⟨2019, 9, 1⟩ .spaetereUeberlassungGrundkosten true 8 90 0 = .ja ∧
+    antragZulaessig ⟨2019, 9, 1⟩ .spaetereUeberlassungGrundkosten true 9 100 1 = .nein ∧
+    antragZulaessig ⟨2019, 9, 1⟩ .spaetereUeberlassungGrundkosten true 11 130 0 = .ja := by
+  decide +kernel
 
 open WGG.Eigentum in
-/-- **Frage:** Meine geförderte Wohnung hat 70 m², ich habe bei Einzug 200 Euro je m² Einmalbetrag gezahlt
-    (Zusicherung der Förderung nach 2000), die Förderung war aufrecht. Das Haus wurde vor 35 Jahren
-    erstmals bezogen. Habe ich noch den Anspruch nach § 15c lit a WGG? **Antwort:** Nein, der Anspruch nach
-    lit a besteht längstens bis zum Ablauf des 30. Jahres nach Erstbezug. Es bleibt der Anspruch auf ein
-    verbindliches Angebot der Genossenschaft nach lit b nur, wenn sie ein solches legt; ohne Angebot gibt es
-    keinen Anspruch nach § 15c. -/
+/-- **Frage:** Mein Vertrag stammt aus Jänner 2019 (spätere Überlassung mit Beitrag zu den Grundkosten), ich bin im achten Jahr. Kann ich
+    jetzt schon einen Antrag stellen? **Antwort:** Nein. Für Verträge vor dem 1. August 2019 gilt das alte Fenster: im 11. bis 15.
+    Vertragsjahr (§ 15e Abs 1 idF vor 2019, § 39 Abs 37 Satz 1 WGG), und wenn die Förderung dann noch läuft, auch im 16. bis 20. Jahr. -/
+theorem frage_antrag_altvertrag :
+    antragZulaessig ⟨2019, 1, 1⟩ .spaetereUeberlassungGrundkosten true 8 96 0 = .nein ∧
+    antragZulaessig ⟨2019, 1, 1⟩ .spaetereUeberlassungGrundkosten true 11 130 0 = .ja ∧
+    antragZulaessig ⟨2019, 1, 1⟩ .spaetereUeberlassungGrundkosten true 16 190 0 = .ja ∧
+    antragZulaessig ⟨2019, 1, 1⟩ .spaetereUeberlassungGrundkosten false 16 190 0 = .nein := by
+  decide +kernel
+
+open WGG.Eigentum in
+/-- **Frage:** Mein Nutzungsvertrag stammt aus 2021, meine geförderte Wohnung hat 70 m². Bei dieser späteren Überlassung habe ich 200 Euro
+    je m² Grundkostenbeitrag gezahlt, die Förderung läuft, und ich bin österreichische Staatsbürgerin oder österreichischer
+    Staatsbürger. Das Haus wurde vor 35 Jahren erstmals bezogen. Habe ich noch den Anspruch nach § 15c lit a WGG? **Antwort:** Nein, bei
+    Verträgen ab dem 1. August 2019 besteht er nur bis zum Ablauf des 30. Jahres nach Erstbezug. Es bleibt ein Anspruch aus einem
+    verbindlichen Angebot der Genossenschaft (lit b), wenn sie eines legt. (Bei einem Vertrag vor dem 1. August 2019 gäbe es die Grenze
+    von 30 Jahren nicht.) -/
 theorem frage_nach_30_jahren :
-    anspruch { beispielUebertragung with monateSeitErstbezug := 420 } beispielObjekt false
-      = .keinAnspruchNach15c ∧
-    anspruch { beispielUebertragung with monateSeitErstbezug := 420 } beispielObjekt true = .litB := by
-  decide
+    let o := { beispielObjekt with anlass := .spaetereUeberlassungGrundkosten }
+    let u := { beispielUebertragung with monateSeitErstbezug := 420 }
+    anspruch ⟨2021, 1, 1⟩ u o false .ja = ⟨.nein, .nein⟩ ∧ anspruch ⟨2021, 1, 1⟩ u o true .ja = ⟨.nein, .ja⟩ ∧
+    anspruch ⟨2018, 1, 1⟩ u o false .ja = ⟨.ja, .nein⟩ := by
+  decide +kernel
 
 /-! ## Befristung -/
 

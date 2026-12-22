@@ -56,7 +56,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §10a“ und „WGG §10b“
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 93 Mutanten, 83 gültig, 77 getötet, 6 überlebt, 10 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente von „und“/„oder“ und im Beispielwert ein Preis, der die Einlagen weiterhin nicht übersteigt.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 103 Mutanten, 88 gültig, 82 getötet, 6 überlebt, 15 ungültig. Die Überlebenden sind gleichwertig: vertauschte Argumente von „und“/„oder“ und im Beispielwert ein Preis, der die Einlagen weiterhin nicht übersteigt.
 
 ## Nicht modelliert
 
@@ -432,6 +432,14 @@ theorem untersagung_nur_bei_erfordernis (v : Vorgang) (l : Option LesartPlaetze)
   · cases h
   · assumption
   · split at h <;> cases h
+
+/-- Steht das Erfordernis nicht fest, ist ein Grund offen (nicht untersagt), kein Grund bleibt „nicht nach Abs 2“; Abstellplätze fallen nicht
+    unter lit d. -/
+theorem versagung_erfordernis_offen :
+    versagung (.beteiligungsunternehmen .offen) none false { ohneGrund with preisOderBewertungCent := 101 } = .offen ∧
+    versagung (.beteiligungsunternehmen .offen) none false ohneGrund = .nichtNachAbs2 ∧
+    versagung (.veraeusserung { beispielVeraeusserung with gegenstand := .einOderAbstellplaetze }) (some .ohneSchwelle) false
+      { ohneGrund with angebotGelegt := false } = .nichtNachAbs2 := by decide
 
 /-- Genossenschaftsanteile, eine unvermietete Einzelwohnung unter der Schwelle und der befreite Erwerb: nicht anwendbar. -/
 theorem versagung_ohne_erfordernis_beispiele :

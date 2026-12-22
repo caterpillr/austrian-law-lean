@@ -61,7 +61,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 135 Mutanten, 128 gültig, 126 getötet, 2 überlebt, 7 ungültig. Die Überlebenden vertauschen Argumente symmetrischer Verknüpfungen. `mrgAntragsteller` ohne gültigen Mutanten; ein Mutant von Hand (Mehrheit als Einzelner) wird getötet. Die Gemeinde und der einzelne Nutzer sind im MRG gleich behandelt, ihre Vertauschung wäre gleichwertig.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 147 Mutanten, 140 gültig, 137 getötet, 3 überlebt, 7 ungültig. Die Überlebenden vertauschen Argumente symmetrischer Verknüpfungen. `mrgAntragsteller` ohne gültigen Mutanten; ein Mutant von Hand (Mehrheit als Einzelner) wird getötet. Die Gemeinde und der einzelne Nutzer sind im MRG gleich behandelt, ihre Vertauschung wäre gleichwertig.
 
 ## Nicht modelliert
 

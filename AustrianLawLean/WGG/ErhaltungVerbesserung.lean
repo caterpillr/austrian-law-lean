@@ -87,7 +87,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 153 Mutanten, 145 gültig, 133 getötet, 12 überlebt, 8 ungültig. Alle Überlebenden vertauschen Argumente symmetrischer Verknüpfungen (und, oder, Summe) und sind gleichwertig.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 156 Mutanten, 147 gültig, 135 getötet, 12 überlebt, 9 ungültig. Alle Überlebenden vertauschen Argumente symmetrischer Verknüpfungen (und, oder, Summe) und sind gleichwertig.
 
 ## Nicht modelliert
 

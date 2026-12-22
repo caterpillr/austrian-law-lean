@@ -46,7 +46,7 @@ Weitere Übergangsregeln des § 39 zu diesem Modul (nur genannt, nicht gerechnet
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Zum Gegenstand nach § 20 Abs 1: `Mietrecht.Lage`. Zum Anspruch nach § 15c: `Eigentum.anspruch`. Unzulässige Teilbeträge: `Entgelt.unwirksamerTeil`.
+Zum Gegenstand nach § 20 Abs 1: `Mietrecht.Lage`. Zum Anspruch nach § 15c, zum Personenkreis und zum Vertragszeitpunkt: `Eigentum.anspruch`. Unzulässige Teilbeträge: `Entgelt.unwirksamerTeil`.
 
 ## Rechtsprechung
 
@@ -72,19 +72,19 @@ Nicht übernommen:
 * § 14e: „vorrangig“ lässt offen, woran bei fehlendem wohnungseigentumsrechtlichem Betrag anzuknüpfen ist; das Modell nimmt einen Ersatzbetrag als Eingabe.
 * § 14f: Beginnt oder endet das Verhältnis am Tag der Begründung, ist die Reihenfolge offen.
 * § 15 Abs 1 Satz 2 erklärt den Anteilsbetrag als angemessen; über abweichende Beträge sagt der Wortlaut nichts.
-* § 15f Abs 1 nennt Personen nach § 8 Abs 4 und gleichgestellte nach Abs 5; das Modell liest Abs 6 (Befreiung vom Zeugnis) als Teil des Abs 4. `Eigentum.anspruch` berücksichtigt § 15f nicht; `anspruchMitPersonenkreis` ergänzt ihn.
+* § 15f Abs 1 nennt Personen nach § 8 Abs 4 und gleichgestellte nach Abs 5; das Modell liest Abs 6 (Befreiung vom Zeugnis) als Teil des Abs 4. `Eigentum.anspruch` rechnet § 15f mit.
 
 ## Befunde
 
 * **Deckel im Wohnungseigentum (`ueberwaelzbar_nie_ueber`):** nie mehr, als ohne Wohnungseigentum anrechenbar ist.
-* **Personenkreis (`ausser_kreis_kein_litA`, `im_kreis_unveraendert`):** Bei Verträgen ab dem 1. August 2019 gibt es außerhalb des Kreises keinen Anspruch nach lit a. Lit b bleibt, außer die Förderung einer geförderten Wohnung ist aufrecht (Abs 2): dann ist offen, was ein dennoch gelegtes Angebot bewirkt (`kreis_beispiele`).
+* **Personenkreis (`kreis_beispiele`, `Eigentum.ausser_kreis_kein_litA`):** Bei Verträgen ab dem 1. August 2019 gibt es außerhalb des Kreises keinen Anspruch nach lit a. Lit b bleibt, außer die Förderung einer geförderten Wohnung ist aufrecht (Abs 2): dann ist offen, was ein dennoch gelegtes Angebot bewirkt.
 * **Offenkundige Unangemessenheit (`massstab18_beispiele`):** Schon ein Cent über dem ortsüblichen Preis genügt (§ 18 Abs 3b).
 
 **Annahmen:** Beträge in Cent. Der Stichtag der Personenmerkmale ist Eingabe; „mehr als fünf Jahren“ ist erst nach dem fünften Jahrestag erfüllt. Ob ein Verfahren die offenkundige Unangemessenheit festgestellt hat, ist Eingabe.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 100 Mutanten, 87 gültig, 87 getötet, 0 überlebt, 13 ungültig.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 79 Mutanten, 69 gültig, 69 getötet, 0 überlebt, 10 ungültig.
 
 ## Nicht modelliert
 
@@ -94,14 +94,14 @@ Nicht übernommen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14e, 14f, 15, 15a, 15f WGG, OGH RS0129131, RS0118949, RS0124635, RS0110802 | `ueberwaelzbar_nie_ueber`, `anteilspreis15_beispiele`, `massstab18_beispiele`, `ausser_kreis_kein_litA`, `personenkreis15f_beispiele`
+-- Modultabelle: §§ 14e, 14f, 15, 15a, 15f WGG, OGH RS0129131, RS0118949, RS0124635, RS0110802 | `ueberwaelzbar_nie_ueber`, `anteilspreis15_beispiele`, `massstab18_beispiele`, `kreis_beispiele`
 
 namespace AustrianLawLean.WGG.WohnungseigentumPreis
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.WGG.Entgelt (unwirksamerTeil)
-open AustrianLawLean.WGG.Eigentum (Grund Uebertragung Objekt anspruch)
+open AustrianLawLean.WGG.Eigentum (Anspruch Uebertragung Objekt Person anspruch imPersonenkreis nachInkrafttreten2019 beispielPerson)
 open AustrianLawLean.WGG.Mietrecht (Lage)
 
 /-! ## §§ 14e und 14f: Entgelt im Wohnungseigentum der Bauvereinigung -/
@@ -237,54 +237,13 @@ def offenkundigUnangemessen (fixpreisCent : Nat) (ortsueblichCent : Option Nat) 
 
 /-! ## § 15f: Personenkreis -/
 
-/-- § 8 Abs 5: die Gleichgestellten. -/
-inductive Gleichstellung where
-  /-- Z 1 (Rückkehrer mit Niederlassungsabsicht). -/
-  | rueckkehrer
-  /-- Z 2 (Staatsverträge). -/
-  | staatsvertrag
-  /-- Z 3 (EWR-Abkommen). -/
-  | ewr
-  deriving DecidableEq, Repr
-
-/-- § 8 Abs 4 und 6: Merkmale der Person. -/
-structure Person where
-  oesterreichischeStaatsbuergerschaft : Bool
-  gleichgestellt : Option Gleichstellung
-  /-- Beginn des ununterbrochenen und legalen Aufenthalts (`none`: keiner). -/
-  aufenthaltSeit : Option Datum
-  pruefungszeugnis : Bool
-  /-- § 8 Abs 6: vom Zeugnis befreit (Gesundheit mit amtsärztlichem Gutachten oder erster Hauptwohnsitz nach dem 60. Lebensjahr). -/
-  zeugnisbefreit : Bool
-
-/-- § 8 Abs 4: Gehört die Person zum Kreis des § 8 Abs 4 und 5 („seit mehr als fünf Jahren“)? Verweisnorm für § 15f.
+/-- § 15f Abs 1 Satz 1 mit § 39 Abs 37 Satz 2 und 3: der Anspruch nach § 15c mit dem Personenkreis des § 8 Abs 4 und 5 am Stichtag.
+    Rechnet in `Eigentum.anspruch` (`Eigentum.imPersonenkreis`).
 
     @key p15f/abs1/satz1 -/
-def imPersonenkreis (p : Person) (stichtag : Datum) : Bool :=
-  p.oesterreichischeStaatsbuergerschaft || p.gleichgestellt.isSome ||
-    (p.aufenthaltSeit.any (fun s => Datum.lt (Datum.plusJahre s 5) stichtag) && (p.pruefungszeugnis || p.zeugnisbefreit))
-
-/-- § 39 Abs 37 Satz 2: Das Verhältnis wurde nach dem Inkrafttreten der Novelle BGBl. I Nr. 85/2019 (1. August 2019, gilt ab
-    Tagesbeginn) abgeschlossen; nur dann gilt § 15f in seiner heutigen Fassung. -/
-def nachInkrafttreten2019 (vertragsabschluss : Datum) : Bool := Datum.le ⟨2019, 8, 1⟩ vertragsabschluss
-
-/-- § 15f Abs 1 Satz 1 mit § 39 Abs 37 Satz 2: Ein Anspruch nach § 15c lit a besteht nur für Personen dieses Kreises; der Anspruch aus
-    dem Angebot (lit b) bleibt. Bei aufrechter Förderung einer geförderten Wohnung darf aber nach Abs 2 nur Personen des Kreises ein
-    Angebot gelegt werden; welche Folge ein dennoch gelegtes hat, ist offen (`none`). Für vor dem 1. August 2019 abgeschlossene
-    Verträge ist die Vorfassung nicht geprüft (`none`). Rechnet auf `Eigentum.anspruch`.
-
-    @key p15f/abs1/satz1 -/
-def anspruchMitPersonenkreis (vertragsabschluss : Datum) (u : Uebertragung) (o : Objekt) (angebot foerderungAufrecht imKreis : Bool) :
-    Option Grund :=
-  if !nachInkrafttreten2019 vertragsabschluss then none
-  else if imKreis then some (anspruch u o angebot)
-  else
-    let angebotGesperrt := angebot && o.oeffentlichGefoerdert && foerderungAufrecht
-    match anspruch u o angebot with
-    | .beide => if angebotGesperrt then none else some .litB
-    | .litB => if angebotGesperrt then none else some .litB
-    | .litA => some .keinAnspruchNach15c
-    | .keinAnspruchNach15c => some .keinAnspruchNach15c
+def anspruchMitPersonenkreis (vertragsabschluss : Datum) (u : Uebertragung) (o : Objekt) (angebot : Bool) (p : Person)
+    (stichtag : Datum) : Anspruch :=
+  anspruch vertragsabschluss u o angebot (Wertung.ofBool (imPersonenkreis p stichtag))
 
 /-- § 15f Abs 1 Satz 2: fehlende Hinweise im Vertrag. -/
 inductive Hinweis where
@@ -367,38 +326,14 @@ theorem massstab18_beispiele :
     offenkundigUnangemessen 501 (some 500) = .ja ∧ offenkundigUnangemessen 500 (some 500) = .nein ∧
     offenkundigUnangemessen 499 (some 500) = .nein ∧ offenkundigUnangemessen 501 none = .offen := by decide
 
-/-- Beispielperson mit Aufenthalt und Zeugnis. -/
-def beispielPerson : Person := ⟨false, none, some ⟨2020, 5, 1⟩, true, false⟩
-
-/-- § 8 Abs 4: „mehr als fünf Jahre“ (der Jahrestag genügt nicht); Zeugnis oder Befreiung; Staatsbürgerschaft und Gleichstellung genügen. -/
-theorem personenkreis15f_beispiele :
-    imPersonenkreis beispielPerson ⟨2025, 5, 2⟩ = true ∧ imPersonenkreis beispielPerson ⟨2025, 5, 1⟩ = false ∧
-    imPersonenkreis { beispielPerson with pruefungszeugnis := false } ⟨2026, 1, 1⟩ = false ∧
-    imPersonenkreis { beispielPerson with pruefungszeugnis := false, zeugnisbefreit := true } ⟨2026, 1, 1⟩ = true ∧
-    imPersonenkreis { beispielPerson with aufenthaltSeit := none } ⟨2026, 1, 1⟩ = false ∧
-    imPersonenkreis { beispielPerson with aufenthaltSeit := none, oesterreichischeStaatsbuergerschaft := true } ⟨2026, 1, 1⟩ = true ∧
-    imPersonenkreis { beispielPerson with aufenthaltSeit := none, gleichgestellt := some .ewr } ⟨2026, 1, 1⟩ = true := by decide +kernel
-
-/-- Innerhalb des Kreises ändert § 15f bei neuen Verträgen nichts an `Eigentum.anspruch`. -/
-theorem im_kreis_unveraendert (u : Uebertragung) (o : Objekt) (a f : Bool) :
-    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ u o a f true = some (anspruch u o a) := rfl
-
-/-- Außerhalb des Kreises gibt es nie einen Anspruch nach lit a. -/
-theorem ausser_kreis_kein_litA (d : Datum) (u : Uebertragung) (o : Objekt) (a f : Bool) :
-    anspruchMitPersonenkreis d u o a f false ≠ some .litA ∧ anspruchMitPersonenkreis d u o a f false ≠ some .beide := by
-  unfold anspruchMitPersonenkreis
-  split
-  · exact ⟨by simp, by simp⟩
-  · cases anspruch u o a <;> simp <;> split <;> simp
-
-/-- Außerhalb des Kreises: lit a fällt weg, lit b bleibt nur ohne die Sperre des Abs 2; am 31. Juli 2019 offen (Vorfassung). -/
+/-- Der Anspruch mit den Merkmalen der Person: im Kreis lit a, ohne Zeugnis oder Aufenthalt nicht. -/
 theorem kreis_beispiele :
-    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt false true true = some .litA ∧
-    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt false true false
-      = some .keinAnspruchNach15c ∧
-    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt true false false = some .litB ∧
-    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt true true false = none ∧
-    anspruchMitPersonenkreis ⟨2019, 7, 31⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt false true false = none := by
+    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt false beispielPerson ⟨2026, 1, 1⟩
+      = ⟨.ja, .nein⟩ ∧
+    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt false
+      { beispielPerson with pruefungszeugnis := false } ⟨2026, 1, 1⟩ = ⟨.nein, .nein⟩ ∧
+    anspruchMitPersonenkreis ⟨2019, 7, 31⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt false
+      { beispielPerson with pruefungszeugnis := false } ⟨2026, 1, 1⟩ = ⟨.ja, .nein⟩ := by
   decide +kernel
 
 /-- Hinweise und Angebot. -/
