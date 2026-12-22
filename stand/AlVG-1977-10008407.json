@@ -381,7 +381,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Leistungshoehe.lean"
+        "AustrianLawLean/AlVG/Leistungshoehe.lean",
+        "AustrianLawLean/AlVG/LeistungshoeheAllaussagen.lean"
       ]
     },
     {
@@ -394,7 +395,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Leistungshoehe.lean"
+        "AustrianLawLean/AlVG/Leistungshoehe.lean",
+        "AustrianLawLean/AlVG/LeistungshoeheAllaussagen.lean"
       ]
     },
     {
@@ -407,7 +409,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Pensionsleistungen.lean"
+        "AustrianLawLean/AlVG/Pensionsleistungen.lean",
+        "AustrianLawLean/AlVG/PensionsleistungenAllaussagen.lean"
       ]
     },
     {
@@ -420,7 +423,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Pensionsleistungen.lean"
+        "AustrianLawLean/AlVG/Pensionsleistungen.lean",
+        "AustrianLawLean/AlVG/PensionsleistungenAllaussagen.lean"
       ]
     },
     {
@@ -433,7 +437,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Rueckforderung.lean"
+        "AustrianLawLean/AlVG/Rueckforderung.lean",
+        "AustrianLawLean/AlVG/RueckforderungAllaussagen.lean"
       ]
     },
     {
@@ -446,7 +451,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Rueckforderung.lean"
+        "AustrianLawLean/AlVG/Rueckforderung.lean",
+        "AustrianLawLean/AlVG/RueckforderungAllaussagen.lean"
       ]
     },
     {
@@ -487,7 +493,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean"
+        "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean",
+        "AustrianLawLean/AlVG/PflegekarenzversicherungAllaussagen.lean"
       ]
     },
     {
@@ -500,7 +507,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean"
+        "AustrianLawLean/AlVG/Pflegekarenzversicherung.lean",
+        "AustrianLawLean/AlVG/PflegekarenzversicherungAllaussagen.lean"
       ]
     },
     {
@@ -539,7 +547,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean",
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommenAllaussagen.lean"
       ]
     },
     {
@@ -552,7 +561,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean",
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommenAllaussagen.lean"
       ]
     },
     {
@@ -565,7 +575,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean",
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommenAllaussagen.lean"
       ]
     },
     {
@@ -591,7 +602,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean"
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommen.lean",
+        "AustrianLawLean/AlVG/NotstandshilfeEinkommenAllaussagen.lean"
       ]
     },
     {
@@ -799,7 +811,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean",
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlungAllaussagen.lean"
       ]
     },
     {
@@ -812,7 +825,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean",
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlungAllaussagen.lean"
       ]
     },
     {
@@ -825,7 +839,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean",
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlungAllaussagen.lean"
       ]
     },
     {
@@ -851,7 +866,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean",
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlungAllaussagen.lean"
       ]
     },
     {
@@ -877,7 +893,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean"
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlung.lean",
+        "AustrianLawLean/AlVG/KontrollmeldungAuszahlungAllaussagen.lean"
       ]
     },
     {
@@ -1151,7 +1168,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/AlVG/Altersteilzeit82.lean"
+        "AustrianLawLean/AlVG/Altersteilzeit82.lean",
+        "AustrianLawLean/AlVG/Altersteilzeit82Allaussagen.lean"
       ]
     },
     {
