@@ -121,19 +121,19 @@ Branch `eo-fristen-b`. Fristen für eine Handlung gegenüber dem Gegner oder ein
 | 354 | `Handlung353` | Vornahme der geschuldeten Handlung |
 | 382f Abs 4 | `Gewaltschutz`, `Gewaltschutzverfahren382f` | Kontakt und erste Beratung bei der Beratungsstelle |
 | 434 Abs 2 Z 3 | `Lagerzins434` | Abholung |
-| 444 (damit §§ 439, 440) | `Anfechtungsfrist444` | Anfechtungsklage |
+| 444 (damit §§ 439, 440, 446) | `Anfechtungsfrist444` | Anfechtungsklage |
 
 ## Rechtsprechung
 
 | Entscheidung | Aussage | Trägt |
 |---|---|---|
-| OGH 7 Ob 718/87 (26. 11. 1987), im Volltext gelesen | Zweijährige Anfechtungsfrist der AnfO, Ende am Sonntag, 17. 11. 1985: Ablauf erst am 18. 11. in analoger Anwendung des § 903 Satz 3 ABGB | § 444; Samstag und Feiertag sind eine Folgerung |
+| OGH 7 Ob 718/87 (26. 11. 1987), im Volltext gelesen | Zweijährige Anfechtungsfrist der AnfO, Ende am Sonntag, 17. 11. 1985: Ablauf erst am 18. 11. in analoger Anwendung des § 903 Satz 3 ABGB. Hilfsbegründung: In erster Linie stellt der OGH auf die spätere Eintragung im Grundbuch ab | § 444 als einzige direkte Stelle; sie betrifft die AnfO und nur den Sonntag, Samstag und Feiertag sind eine Folgerung |
 | OGH 7 Ob 157/07z (26. 9. 2007) | materielle Fristen des Privatrechts rücken | die übrigen Fristen, als Folgerung |
 
 ## Im Review ansehen
 
 * **§ 382f Abs 4, zwei Fristen:** Beauftragt war die Kontaktfrist (Satz 1). Die 14 Tage bis zur ersten Beratung (Satz 2) sind aus demselben Grund mitgeändert. Am Karfreitag wird hier ein festes Ergebnis zu `offen`.
-* **§ 444:** Die Auswahl zwischen zwei Lesarten (`Lesart444`) ist entfallen, `innerhalb444` und die Definitionen in `Anfechtungsgruende439` und `Anfechtungsfolgen447` haben einen Parameter weniger. Die Gegenlesart nach dem Wortlaut (Rückrechnung) steht als Spannung im Kopf.
+* **§ 444:** Die Auswahl zwischen zwei Lesarten (`Lesart444`) ist entfallen, `innerhalb444` und die Definitionen in `Anfechtungsgruende439` und `Anfechtungsfolgen447` haben einen Parameter weniger. Die Gegenlesart nach dem Wortlaut (Rückrechnung) steht als Spannung im Kopf; `rueckgerechnet444` rechnet sie zum Vergleich.
 * **§ 434 Abs 2 Z 3:** Der fünfzehnte Tag steht im Gesetz und rückt nicht. Ist an einem Tag nach dem vierzehnten die verschobene Frist noch nicht abgelaufen und nicht abgeholt, ist der Lagerzins für diesen Tag `offen`, weil er vom späteren Abholtag abhängt.
 * **Drittschuldner (§§ 301, 328, 385):** materiell nach der Entscheidung zum Vorschlag; die Gegenlesart (Erklärung an das Gericht) steht als Annahme im Baustein.
 * **Offen geblieben:** § 286a Abs 5, § 280 Abs 1, § 281 Abs 3 und die Zeitabläufe (Teil c). § 409 ZPO in `Bewilligung7` folgt mit Teil (d).
@@ -148,3 +148,23 @@ Beim Schreiben kein Gate, kein Vollbau; `LEAN_NUM_THREADS=2`, Mutation `-j 1`.
 * `mutiere.py --def` für die umgestellten Definitionen und die geänderten in `Anfechtungsfrist444` (19 Module): 230 Mutanten, 173 gültig, 173 getötet, 57 ungültig. Für `fristEnde228` und `kontaktfristVerschoben` erzeugt das Werkzeug keinen gültigen Mutanten; dort zählen nur die Handmutanten. Dazu `frist439` in `Anfechtungsgruende439`: 3 Mutanten, 2 gültig, beide getötet.
 * Nicht eigens mutiert: die Längen in §§ 7 Abs 2, 228 und 354 (Eingaben) und in § 382f Abs 4 Satz 1 in `Gewaltschutz` (`kontaktfristEnde`, unverändert).
 * Link-Prüfung: nicht gelaufen, sie braucht den Vollbau.
+
+## Nach dem Review
+
+Neun Befunde (K2 2, K3 1, K4 6), kein falsches Rechtsergebnis. Kein bisheriges Ergebnis hat sich dadurch geändert.
+
+| Befund | Behebung |
+|---|---|
+| K2-1 | OGH 7 Ob 718/87 ist an den vier genannten Stellen als Hilfsbegründung zur AnfO gekennzeichnet, die nur den Sonntag betrifft. |
+| K2-2 | § 282b bleibt `materiell`; Begründung und Gegenlesart stehen im Baustein, die Beschreibung von `Art78.materiell` nennt die streitigen Zahlungen an das Gericht (§§ 201, 235, 282b). |
+| K3-1 | `rueckgerechnet444` rechnet die Gegenlesart zu § 439, `rueckgerechnet_anders_444` zeigt den Unterschied (Handlung 8. 12. 2025, Anfechtung 9. 12. 2026: `ja` gegen `nein`). |
+| K4-1 | Der Widerspruch zwischen § 7 Abs 2 EO und § 409 ZPO steht als bekannter Stand mit Verweis auf #1176; 7 Ob 157/07z ist als offen gelassene Frage wiedergegeben. |
+| K4-2 | § 27a Abs 4 ist als streitig gekennzeichnet, mit Gegenlesart § 126 Abs 2 ZPO. |
+| K4-3 | Der Baustein erklärt, warum die acht Wochen des § 304 Satz 3 eine Leistungsfrist sind und kein bloßer Zeitablauf. |
+| K4-4 | § 446 (`klageWahrt446`) steht in `CORRECTIONS.md`. |
+| K4-5 | § 78 steht in der Fassungsangabe von `Gewaltschutz`; `zitate.py` meldet dort nichts mehr. |
+| K4-6 | Das Materialienzitat steht in ‚…‘ und mit [sic]. Den Schreibfehler des Originals gab das Modul schon vorher richtig wieder, still berichtigt war nichts (am Original geprüft). |
+
+Dazu berichtigt: `Gewaltschutz` sagte noch, § 903 ABGB sei nicht geprüft; das war seit der Umstellung überholt.
+
+Prüfungen: Die sechs geänderten Module und ihre direkten Aufrufer (44 Module) bauen mit `--wfail`. `mutiere.py -j 1` für `rueckgerechnet444`: 11 Mutanten, alle gültig und getötet. `stellen.py --streng`, `hinweise.py`, `zitate.py --offline` (für die geänderten Module), `check_sources.sh --ohne-tests` und `module_erzeugen.py --pruefen`: OK. Kein Gate, kein Vollbau, keine Link-Prüfung.

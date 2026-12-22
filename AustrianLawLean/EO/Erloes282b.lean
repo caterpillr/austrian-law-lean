@@ -234,7 +234,7 @@ def pflicht282b (l : Lesart282b) (v : Vollzieher249b) (o : Ort274) (p : Person27
 def betrag282b (erloes kosten : Nat) : Nat :=
   if erloes ≤ kosten then 0 else erloes - kosten
 
-/-- **§ 282b Abs 1 Satz 2 (Frist):** Bis wann ist zu überweisen? ‚binnen vier Wochen nach Versteigerung oder Verkauf‘: 28 Tage, der Tag der Versteigerung zählt nicht; materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen (über `Saeumnis55a.fristEnde56`).
+/-- **§ 282b Abs 1 Satz 2 (Frist):** Bis wann ist zu überweisen? ‚binnen vier Wochen nach Versteigerung oder Verkauf‘: 28 Tage, der Tag der Versteigerung zählt nicht; materielle Frist (`Fristart78.Art78.materiell`; streitig, weil an das Gericht zu überweisen ist, Begründung und Gegenlesart in `Fristart78`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen (über `Saeumnis55a.fristEnde56`).
     * @key p282b/abs1/satz2 -/
 def fristEnde282b (k : Fristkalender) (versteigerung : KalenderTag) : Ende :=
   Saeumnis55a.fristEnde56 .materiell k versteigerung 28

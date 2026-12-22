@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026 (Wortlaut §§ 382b, 382c erneut geprüft am 11. Dezember
 2026), CC BY 4.0. EO § 382b (`NOR40233896`), § 382c (`NOR40233899`), § 382d (`NOR40233901`), § 382e
-(`NOR40233916`), § 382f (`NOR40238965`). Gesetzesnummer der Exekutionsordnung: 10001700.
+(`NOR40233916`), § 382f (`NOR40238965`), § 78 (`NOR40233593`, geprüft am 22. Dezember 2026). Gesetzesnummer der Exekutionsordnung: 10001700.
 
 Zitate:
 * **§ 382b EO:** „Das Gericht hat einer Person, die einer anderen Person durch einen körperlichen
@@ -109,12 +109,12 @@ Abfrage: `ris.py judikatur "EO §382b"` und `"EO §382c"` (Justiz; je 10 Treffer
 
   **Issue #16, teilweise (Stand 9. 12. 2026):** Die Materialien zu Abs 4 (Erläuterungen, 1102 der
   Beilagen XXVII. GP, www.parlament.gv.at/dokument/XXVII/I/1102/fnameorig_1002362.html, Zu Z 1 und 2
-  §§ 382f und 503 EO) nennen die Frist so: „Der Auftrag des Gerichts geht dahin, dass der Antragsgegner
+  §§ 382f und 503 EO) nennen die Frist so: ‚Der Auftrag des Gerichts geht dahin, dass der Antragsgegner
   binnen fünf Tagen ab Erlassung der einstweiligen Verfügung eine Beratungsstelle zur Gewaltprävention
   zwecks Vereinbarung einer Beratung kontaktieren und dann aktiv an einer Beratung teilnehmen muss. Die
-  Beratung selbst hat – so wie die Beratung nach § 38a des Sicherheitspolzeigesetzes – binnen 14 Tagen
+  Beratung selbst hat – so wie die Beratung nach § 38a des Sicherheitspolzeigesetzes [sic] – binnen 14 Tagen
   zu beginnen. Mit diesen vergleichsweise knappen Fristen soll sichergestellt werden, dass die Beratung
-  als präventive Maßnahme zeitnah zum Anlass […] in die Wege geleitet und durchgeführt wird.“ Die
+  als präventive Maßnahme zeitnah zum Anlass […] in die Wege geleitet und durchgeführt wird.‘ Die
   Materialien sagen nichts zu Wochenenden und Feiertagen; sie zeigen nur, dass die Frist dem Muster des
   § 38a Abs 8 SPG folgt (Zweck: Zeitnähe) und eine vom Gericht aufgetragene Frist ist. Das spricht
   weder für noch gegen die Anwendung des § 126 Abs 2 ZPO. Die Auszählung ist
@@ -123,8 +123,8 @@ Abfrage: `ris.py judikatur "EO §382b"` und `"EO §382c"` (Justiz; je 10 Treffer
   „Gewaltpräventionsberatung“ (0 Treffer), `ris.py judikatur "ZPO §126" --gericht Justiz` (keine
   Entscheidung zu gerichtlich aufgetragenen Handlungsfristen nach § 382f EO), VwGH, Suchwort
   „Gewaltpräventionsberatung“ (3 Rechtssätze, keine zur Kontaktfrist); Landesverwaltungsgerichte nur zur
-  Parallelnorm § 38a Abs 8 SPG (Analogie, nicht bindend, nicht gelesen). Ob statt § 126 ZPO
-  § 903 ABGB heranzuziehen wäre, wurde nicht geprüft.
+  Parallelnorm § 38a Abs 8 SPG (Analogie, nicht bindend, nicht gelesen). Warum das Modell § 903 ABGB
+  und nicht § 126 ZPO heranzieht, steht oben und in `EO.Fristart78` (Stand 22. 12. 2026).
 
 ## Wertungen (AP 177)
 

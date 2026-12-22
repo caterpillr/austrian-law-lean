@@ -34,8 +34,8 @@ zehn gelesen; dazu RS0050744 (aus ‚AnfO §3‘, 47 Treffer, nur die ersten zeh
 dem Wortlaut des § 9 AnfO (`NOR12023215`, Fassung vom 30. Juni 2021) deckungsgleich (nur ‚befaßte‘ und ‚im Abs. 1‘ weichen ab); Abs 3
 entspricht dem § 11 Abs 3 AnfO (`NOR12023217`).
 
-* OGH **RS0050744** (`ECLI:AT:OGH0002:1990:RS0050744`, 6Ob567/90; 5Ob286/98i; 3Ob206/10f; 17Ob5/22t; 17Ob5/23v; 2023-07-11): »Der wesentliche Unterschied zwischen den sonst vollkommen übereinstimmenden Anfechtungstatbeständen der §§ 28 und 29 KO einerseits und der §§ 2 und 3 AnfO andererseits liegt ausschließlich im Zeitpunkt, von dem die Anfechtungsfristen zurückzurechnen sind. In den ersteren Fällen ist es die vom Anfechtungswerber (Masseverwalter) nicht beeinflussbare Konkurseröffnung (weshalb es notwendig ist, ihm eine - zusätzliche - Klagefrist einzuräumen), in den letzteren hingegen die Einbringung der Anfechtungsklage selbst, sodass es sich beim zeitlichen Element der Anfechtungstatbestände der AnfO in Wahrheit um Klagefristen vergleichbar jener des § 43 Abs 2 KO handelt, die ebenso wie diese und überhaupt alle Fallfristen in Analogie zu den §§ 1494 ff ABGB der Hemmung bzw der Unterbrechung wie bei der Verjährung unterliegen.« Einordnung: früherer § 2 und § 3 AnfO, gelesen auf §§ 439 und 440. Der Rechtssatz sagt: Klagefrist, Fallfrist, Hemmung und Unterbrechung analog §§ 1494 ff ABGB. Zu einem Ende auf einem freien Tag sagt er nichts; das entscheidet OGH 7 Ob 718/87.
-* **OGH 7 Ob 718/87** (26. 11. 1987, `JJT_19871126_OGH0002_0070OB00718_8700000_000`, im Volltext gelesen), zweijährige Frist der AnfO mit rechnerischem Ende am 17. November 1985: »Da dieser Tag jedoch ein Sonntag war, lief die zweijährige Anfechtungsfrist in analoger Anwendung des § 903 dritter Satz ABGB (SZ 38/54; EvBl 1987/263, ZVR 1974/14, 7 Ob 596/87) erst am nächstfolgenden Werktag, demnach am 18. November 1985, ab.« Einordnung: Das Ende rückt (`bisEnde444`). Entschieden ist der Sonntag; Feiertag und Samstag sind eine Folgerung aus derselben Analogie und Art 5 EuFrÜb.
+* OGH **RS0050744** (`ECLI:AT:OGH0002:1990:RS0050744`, 6Ob567/90; 5Ob286/98i; 3Ob206/10f; 17Ob5/22t; 17Ob5/23v; 2023-07-11): »Der wesentliche Unterschied zwischen den sonst vollkommen übereinstimmenden Anfechtungstatbeständen der §§ 28 und 29 KO einerseits und der §§ 2 und 3 AnfO andererseits liegt ausschließlich im Zeitpunkt, von dem die Anfechtungsfristen zurückzurechnen sind. In den ersteren Fällen ist es die vom Anfechtungswerber (Masseverwalter) nicht beeinflussbare Konkurseröffnung (weshalb es notwendig ist, ihm eine - zusätzliche - Klagefrist einzuräumen), in den letzteren hingegen die Einbringung der Anfechtungsklage selbst, sodass es sich beim zeitlichen Element der Anfechtungstatbestände der AnfO in Wahrheit um Klagefristen vergleichbar jener des § 43 Abs 2 KO handelt, die ebenso wie diese und überhaupt alle Fallfristen in Analogie zu den §§ 1494 ff ABGB der Hemmung bzw der Unterbrechung wie bei der Verjährung unterliegen.« Einordnung: früherer § 2 und § 3 AnfO, gelesen auf §§ 439 und 440. Der Rechtssatz sagt: Klagefrist, Fallfrist, Hemmung und Unterbrechung analog §§ 1494 ff ABGB. Zu einem Ende auf einem freien Tag sagt er nichts; dazu äußert sich OGH 7 Ob 718/87 in einer Hilfsbegründung.
+* **OGH 7 Ob 718/87** (26. 11. 1987, `JJT_19871126_OGH0002_0070OB00718_8700000_000`, im Volltext gelesen), zweijährige Frist der AnfO mit rechnerischem Ende am 17. November 1985: »Da dieser Tag jedoch ein Sonntag war, lief die zweijährige Anfechtungsfrist in analoger Anwendung des § 903 dritter Satz ABGB (SZ 38/54; EvBl 1987/263, ZVR 1974/14, 7 Ob 596/87) erst am nächstfolgenden Werktag, demnach am 18. November 1985, ab.« Einordnung: Das Ende rückt (`bisEnde444`). Die Stelle ist eine Hilfsbegründung (»Im übrigen wäre im vorliegenden Fall die zweijährige Frist […] selbst dann noch nicht abgelaufen gewesen«): In erster Linie stellt der OGH beim Veräußerungs- und Belastungsverbot auf die spätere Eintragung im Grundbuch ab. Sie betrifft die AnfO, nicht die EO, und nur den Sonntag; Feiertag und Samstag sind eine Folgerung aus derselben Analogie und Art 5 EuFrÜb. Eine andere Entscheidung zum freien Endtag der Anfechtungsfrist ist nicht gefunden (RIS Justiz, 22. Dezember 2026).
 * OGH **RS0034507** (`ECLI:AT:OGH0002:1972:RS0034507`, 5Ob135/72 und weitere; 2022-04-11): »§ 1497 ABGB ist analog auch auf einzelne Ausschlussfristen - so insbesonders auch auf die Anfechtungsfrist nach § 43 Abs 2 KO - anzuwenden.« Einordnung: zur Frist nach der KO; die Unterbrechung durch die gehörig fortgesetzte Klage rechnet `Anfechtungsbefugnis443.klageWahrt446`.
 * OGH **RS0114352** (`ECLI:AT:OGH0002:2000:RS0114352`, 2Ob282/00k; 2Ob43/02s; 2002-02-28): »Die Mitteilung der Anfechtungsabsicht muss dem Anfechtungsgegner noch vor Ablauf der Anfechtungsfrist zugestellt worden sein, um die hemmende Wirkung entfalten zu können; eine Mitteilung vor Ablauf der Anfechtungsfrist erfolgt durch das bloße Einlangen des Schriftsatzes bei Gericht nicht.« Einordnung: früherer § 9 AnfO; maßgeblich ist allein der Tag der Zustellung (Feld von `Mitteilung444`), nicht der des Einlangens.
 * OGH **RS0105092** (`ECLI:AT:OGH0002:1996:RS0105092`, 7Ob516/96; 2Ob282/00k; 2Ob43/02s; 2002-02-28): »Erfährt der Gläubiger einer fälligen aber noch nicht vollstreckbaren Forderung von einer anfechtbaren Rechtshandlung des Schuldners, dann muß er, wenn ein Verfahren zur Erlangung eines vollstreckbaren Titels gegen den Schuldner noch nicht anhängig ist, den Schuldner unverzüglich klagen und das Verfahren über die Klage gehörig fortsetzen. Für die Beurteilung der Frage, ob die Klage auf Erlangung eines vollstreckbaren Titels gegen den Schuldner unverzüglich eingebracht wurde, ist nicht der zeitliche Zusammenhang mit der tatsächlich erfolgten Mitteilung von der Anfechtungsabsicht maßgebend sondern der Zeitpunkt der Kenntnisnahme von der anfechtbaren Rechtshandlung. Das Verstreichenlassen eines Zeitraums von knapp 10 Monaten nach Kenntnis von der anfechtbaren Rechtshandlung entspricht nicht dem Gebot zum ehesten Handeln.« Einordnung: ‚unverzüglich‘ ist Wertung in `Klage444`, ab Kenntnis; die knapp zehn Monate sind ein Einzelfall und keine Rechenregel.
@@ -54,7 +54,7 @@ entspricht dem § 11 Abs 3 AnfO (`NOR12023217`).
 
 **Rechtsprechung:** OGH RS0050744 (zur AnfO): in Wahrheit Klagefristen, die der Hemmung und Unterbrechung wie bei der Verjährung unterliegen.
 
-**Modell:** Das Modell folgt der Rechtsprechung: `innerhalb444` rechnet vorwärts ab der Handlung, und ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag (OGH 7 Ob 718/87; `freier_tag_444`). Die Regel ist die der materiellen Fristen (`Regel.zivilrecht`, § 903 Satz 3 ABGB mit Art 5 EuFrÜb, wie `Fristart78.Art78.materiell`); am Karfreitag bleibt das Ende offen. Gegenlesart nach dem Wortlaut: Die Jahre sind von der Anfechtung zurückzurechnen, dann rückte nichts, denn Art 5 EuFrÜb gilt nicht für zurückgerechnete Fristen (Art 1 Abs 1). § 126 Abs 2 ZPO gilt nicht: Die Anfechtungsfrist ist keine Verfahrensfrist.
+**Modell:** Das Modell folgt der Rechtsprechung: `innerhalb444` rechnet vorwärts ab der Handlung, und ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag (OGH 7 Ob 718/87, Hilfsbegründung zur AnfO; `freier_tag_444`). Die Regel ist die der materiellen Fristen (`Regel.zivilrecht`, § 903 Satz 3 ABGB mit Art 5 EuFrÜb, wie `Fristart78.Art78.materiell`); am Karfreitag bleibt das Ende offen. Gegenlesart nach dem Wortlaut: Die Jahre sind von der Anfechtung zurückzurechnen, dann rückte nichts, denn Art 5 EuFrÜb gilt nicht für zurückgerechnete Fristen (Art 1 Abs 1). Diese Lesart rechnet `rueckgerechnet444` zum Vergleich: Handlung am 8. Dezember 2025, Anfechtung am 9. Dezember 2026 ergibt im Modell `ja`, zurückgerechnet `nein` (`rueckgerechnet_anders_444`). § 126 Abs 2 ZPO gilt nicht: Die Anfechtungsfrist ist keine Verfahrensfrist.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -79,7 +79,7 @@ entspricht dem § 11 Abs 3 AnfO (`NOR12023217`).
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026), nach der Umstellung auf OGH 7 Ob 718/87 für die sechs geänderten Definitionen (`bisEnde444`, `vollstreckbarkeit444`, `mitteilungWirksam444`, `hemmungGilt444`, `inHemmung444`, `innerhalb444`): 49 Mutanten, 43 gültig, alle getötet, 6 ungültig. Zwei Handmutanten zur Regel in `bisEnde444` (§ 126 Abs 2 ZPO, keine Verschiebung) getötet, beide durch `freier_tag_444`. Die übrigen Definitionen sind unverändert und im ersten Lauf geprüft; dort überlebte nur ein gleichwertiger Mutant in `klageErfuellt444` (vertauschte Argumente der kommutativen Verknüpfung). Von Hand getötet: `ende444`, `zustellungWieKlage444`, `mitteilungWirkt444`.
+`tools/mutiere.py` (22. Dezember 2026), nach der Umstellung auf OGH 7 Ob 718/87 für die sechs geänderten Definitionen (`bisEnde444`, `vollstreckbarkeit444`, `mitteilungWirksam444`, `hemmungGilt444`, `inHemmung444`, `innerhalb444`): 49 Mutanten, 43 gültig, alle getötet, 6 ungültig. Zwei Handmutanten zur Regel in `bisEnde444` (§ 126 Abs 2 ZPO, keine Verschiebung) getötet, beide durch `freier_tag_444`. Die übrigen Definitionen sind unverändert und im ersten Lauf geprüft; dort überlebte nur ein gleichwertiger Mutant in `klageErfuellt444` (vertauschte Argumente der kommutativen Verknüpfung). Von Hand getötet: `ende444`, `zustellungWieKlage444`, `mitteilungWirkt444`. Nach dem Review: `rueckgerechnet444` 11 Mutanten, alle gültig und getötet.
 
 ## Nicht modelliert
 
@@ -123,12 +123,25 @@ def Zeitraum439.jahre : Zeitraum439 → Nat
 def ende444 (z : Zeitraum439) (handlung : KalenderTag) : Datum := handlung.val.plusJahre z.jahre
 
 /-- Liegt der Tag nicht nach dem Fristende? Die Anfechtungsfrist ist eine materielle Frist: Ein Ende an einem Samstag, Sonntag oder
-    Feiertag rückt auf den nächsten Werktag (OGH 7 Ob 718/87, § 903 Satz 3 ABGB; `Regel.zivilrecht`), am Karfreitag bleibt das offen. Vor
+    Feiertag rückt auf den nächsten Werktag (OGH 7 Ob 718/87 in einer Hilfsbegründung zum Sonntag, § 903 Satz 3 ABGB; `Regel.zivilrecht`), am Karfreitag bleibt das offen. Vor
     dem Jahr 2000 ist die Verschiebung nicht gerechnet: im selben Jahr offen. -/
 def bisEnde444 (k : Fristkalender) (ende d : Datum) : Wertung :=
   if Datum.le d ende then .ja
   else if ende.jahr < 2000 then (if d.jahr = ende.jahr then .offen else .nein)
   else (Regel.zivilrecht.ende k ende.toTag).rechtzeitig d.toTag
+
+/-- **Gegenlesart nach dem Wortlaut von § 439 (Rückrechnung), nur zum Vergleich:** Liegt die Handlung ‚in den letzten … vor der
+    Anfechtung‘, wenn man vom Tag der Anfechtung zurückrechnet? Der Zeitraum beginnt am Tag gleicher Zahl so viele Jahre davor (fehlt er, am
+    Monatsletzten) und rückt nicht. Ohne Hemmung; Handlung nach der Anfechtung `nein`, am selben Tag offen, wie in `innerhalb444`. Das Modell
+    folgt dieser Lesart nicht (Spannung im Kopf). -/
+def rueckgerechnet444 (z : Zeitraum439) (handlung anfechtung : KalenderTag) : Wertung :=
+  let jahr := anfechtung.val.jahr - z.jahre
+  let monat := anfechtung.val.monat
+  let beginn : Datum := ⟨jahr, monat, min anfechtung.val.tag (Datum.tageImMonat jahr monat)⟩
+  if Datum.lt anfechtung.val handlung.val then .nein
+  else if anfechtung.val = handlung.val then .offen
+  else if Datum.le beginn handlung.val then .ja
+  else .nein
 
 /-! ## Die Hemmung (§ 444) -/
 
@@ -350,6 +363,24 @@ theorem freier_tag_444 :
     innerhalb444 kalender2026 .zweiJahre (kt 2024 2 29) (kt 2026 3 3) none = some .nein ∧
     innerhalb444 kalender2026 .einJahr (kt 2025 4 3) (kt 2026 4 7) none = some .offen ∧
     innerhalb444 kalender2026 .einJahr (kt 2025 4 3) (kt 2026 4 8) none = some .nein := by decide
+
+/-- **Vorwärts mit Verschiebung gegen Rückrechnung (§ 439 Z 4):** Handlung am 8. Dezember 2025. Anfechtung am Feiertag, 8. Dezember 2026: in
+    beiden Lesarten `ja`. Anfechtung am 9. Dezember 2026: im Modell `ja` (das Ende rückt vom Feiertag), zurückgerechnet `nein` (das Jahr beginnt
+    am 9. Dezember 2025). Ohne freien Tag am Ende ergeben beide dasselbe, auch bei zwei und zehn Jahren und bei einer Anfechtung am 29. Februar;
+    Handlung am Tag der Anfechtung offen, danach `nein`. -/
+theorem rueckgerechnet_anders_444 :
+    innerhalb444 kalender2026 .einJahr (kt 2025 12 8) (kt 2026 12 8) none = some .ja ∧
+    rueckgerechnet444 .einJahr (kt 2025 12 8) (kt 2026 12 8) = .ja ∧
+    innerhalb444 kalender2026 .einJahr (kt 2025 12 8) (kt 2026 12 9) none = some .ja ∧
+    rueckgerechnet444 .einJahr (kt 2025 12 8) (kt 2026 12 9) = .nein ∧
+    rueckgerechnet444 .zweiJahre (kt 2024 3 10) (kt 2026 3 10) = .ja ∧
+    rueckgerechnet444 .zweiJahre (kt 2024 3 10) (kt 2026 3 11) = .nein ∧
+    rueckgerechnet444 .zehnJahre (kt 2021 7 1) (kt 2031 7 1) = .ja ∧
+    rueckgerechnet444 .zehnJahre (kt 2021 7 1) (kt 2031 7 2) = .nein ∧
+    rueckgerechnet444 .einJahr (kt 2027 2 28) (kt 2028 2 29) = .ja ∧
+    rueckgerechnet444 .einJahr (kt 2027 2 27) (kt 2028 2 29) = .nein ∧
+    rueckgerechnet444 .einJahr (kt 2026 3 10) (kt 2026 3 10) = .offen ∧
+    rueckgerechnet444 .einJahr (kt 2026 3 10) (kt 2026 3 9) = .nein := by decide
 
 /-- Vor, am und nach dem Tag der Rechtshandlung: nach der Anfechtung vorgenommen `nein`, am selben Tag offen. -/
 theorem selber_tag_444 :
