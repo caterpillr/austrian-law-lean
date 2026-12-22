@@ -9,7 +9,7 @@ import AustrianLawLean.KFG.Begutachtung
 ## Sachverhalt
 
 Mara hat seit zwei Jahren den Führerschein der Klasse B; es ist ihre erste Lenkberechtigung, die
-dreijährige Probezeit (§ 4 Abs 1 FSG) läuft also noch. Im Oktober 2025 wurde sie mit einem zu
+dreijährige Probezeit (§ 4 Abs 1 FSG) läuft also noch. Am 10. Oktober 2025 wurde sie mit einem zu
 geringen Sicherheitsabstand gemessen (0,3 Sekunden; vorgemerkt nach § 30a Abs 2 Z 5 FSG, rechtskräftig
 bestraft). Am 4. Dezember 2026 fährt sie nach der Weihnachtsfeier mit ihrem Pkw durchs Ortsgebiet.
 Das Radar misst (nach Abzug der Messtoleranz) 73 km/h statt der erlaubten 50 km/h. Bei der
@@ -33,8 +33,8 @@ und 15), Entziehung (FSG § 26 samt VwGH Ra 2025/11/0054) und Begutachtung (KFG 
   (bis 726 Euro). Entzogen wird die Lenkberechtigung nicht (`mara_alkohol_und_geschwindigkeit`).
 * **Die Nachschulung verdrängt die besondere Maßnahme:** Die Alkoholübertretung ist Maras zweites
   Vormerkdelikt binnen zwei Jahren; die besondere Maßnahme nach § 30b Abs 1 Z 2 entfällt aber, weil
-  eine Nachschulung angeordnet wird (§ 30b Abs 2 Z 2). Ein weiteres Vormerkdelikt bis drei Jahre nach
-  dem ersten ist eine bestimmte Tatsache nach § 7 Abs 3 Z 14 FSG (dort ist zugleich Z 15 erfüllt, das
+  eine Nachschulung angeordnet wird (§ 30b Abs 2 Z 2). Ein weiteres Vormerkdelikt vor dem 10. Oktober 2028 (drei Jahre
+  nach dem ersten) ist eine bestimmte Tatsache nach § 7 Abs 3 Z 14 FSG (dort ist zugleich Z 15 erfüllt, das
   Modell nennt Z 14); danach, solange das Delikt vom Dezember 2026 noch zu berücksichtigen ist, nach
   Z 15, weil schon von einer Maßnahme Abstand genommen wurde (`mara_vormerksystem`).
 * **Pickerl:** Heute (drei Monate nach dem gelochten Monat) ist Mara noch in der Nachfrist; nach der
@@ -95,25 +95,29 @@ theorem mara_alkohol_und_geschwindigkeit :
     Geschwindigkeit.entziehung .ortsgebiet ueberschreitung Geschwindigkeit.gemessenErstmals = .keineBestimmteTatsache := by
   decide
 
-/-- Maras Führerscheinregister: Vormerkung im Oktober 2025 (Monat 0); der 4. Dezember 2026 ist
-    Monat 14. -/
-def register : Vormerksystem.Register := { fruehere := [0] }
+/-- Maras Führerscheinregister: Vormerkung im Oktober 2025 (angenommen: am 10. Oktober 2025); die Kontrolle ist am 4. Dezember 2026. -/
+def register : Vormerksystem.Register := { fruehere := [⟨2025, 10, 10⟩] }
 
 /-- Teil 2: Die Alkoholübertretung ist ein Vormerkdelikt (§ 30a Abs 2 Z 1 FSG), das zweite binnen
     zwei Jahren. Wegen der Nachschulung wird von der besonderen Maßnahme Abstand genommen
-    (§ 30b Abs 2 Z 2). Ein weiteres Vormerkdelikt im Fenster von drei Jahren (Monat 20) wäre eine
+    (§ 30b Abs 2 Z 2). Ein weiteres Vormerkdelikt im Zeitraum von drei Jahren (etwa am 4. Juni 2027) wäre eine
     bestimmte Tatsache nach § 7 Abs 3 Z 14 FSG (drei Delikte) und zugleich nach Z 15 (Abstand von der
-    Maßnahme); das Modell nennt Z 14, die zuerst geprüft wird. Nach dem Fenster (Monat 37, nur noch
-    das Delikt aus Monat 14 zu berücksichtigen) bleibt Z 15. Ohne Nachschulung (etwa nach Ende der
-    Probezeit) gäbe es die besondere Maßnahme. -/
+    Maßnahme); das Modell nennt Z 14, die zuerst geprüft wird. Nach dem Zeitraum (4. November 2028, nur noch
+    das Delikt vom Dezember 2026 zu berücksichtigen) bleibt Z 15. Am dritten Jahrestag des ersten Delikts, dem
+    10. Oktober 2028, ist offen, ob es Z 14 oder Z 15 ist; eine bestimmte Tatsache steht trotzdem fest.
+    Ohne Nachschulung (etwa nach Ende der Probezeit) gäbe es die besondere Maßnahme. -/
 theorem mara_vormerksystem :
-    Vormerksystem.folge register { monat := 14, nachschulungAngeordnet := true }
+    Vormerksystem.folge register { datum := ⟨2026, 12, 4⟩, nachschulungAngeordnet := true }
       = .abstandVonMassnahme ∧
-    Vormerksystem.folge register { monat := 14 } = .besondereMassnahme ∧
-    Vormerksystem.folge { fruehere := [0, 14], massnahmeBereits := true } { monat := 20 }
+    Vormerksystem.folge register { datum := ⟨2026, 12, 4⟩ } = .besondereMassnahme ∧
+    Vormerksystem.folge { fruehere := [⟨2025, 10, 10⟩, ⟨2026, 12, 4⟩], massnahmeBereits := true } { datum := ⟨2027, 6, 4⟩ }
       = .bestimmteTatsacheZ14 ∧
-    Vormerksystem.folge { fruehere := [14], massnahmeBereits := true } { monat := 37 }
-      = .bestimmteTatsacheZ15 := by
+    Vormerksystem.folge { fruehere := [⟨2026, 12, 4⟩], massnahmeBereits := true } { datum := ⟨2028, 11, 4⟩ }
+      = .bestimmteTatsacheZ15 ∧
+    Vormerksystem.folge { fruehere := [⟨2025, 10, 10⟩, ⟨2026, 12, 4⟩], massnahmeBereits := true } { datum := ⟨2028, 10, 10⟩ }
+      = .offen ∧
+    Vormerksystem.bestimmteTatsacheW { fruehere := [⟨2025, 10, 10⟩, ⟨2026, 12, 4⟩], massnahmeBereits := true }
+      { datum := ⟨2028, 10, 10⟩ } = .ja := by
   decide
 
 /-- Teil 3: Der Pkw ist ein Fahrzeug nach § 57a Abs 3 Z 3 KFG. Fällig waren die Begutachtungen in den

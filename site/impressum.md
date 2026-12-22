@@ -15,6 +15,7 @@ Angaben nach § 25 Mediengesetz:
 
 | | |
 | --- | --- |
+| **Website** | lean-hat-recht.at |
 | **Medieninhaber** | Harald Schilly |
 | **Wohnort** | Wien, Österreich |
 | **Kontakt** | [harald@schil.ly](mailto:harald@schil.ly) |
@@ -67,7 +68,7 @@ lädt beim Öffnen einer Seite keine Inhalte von fremden Servern; die einzige Au
 nicht übertragen. Wer oben rechts „Hell“ oder „Dunkel“ wählt, dessen Wahl merkt sich nur der eigene Browser (lokaler
 Speicher); dort steht auch das Farbschema der API-Dokumentation. Ich selbst erhalte und werte keine Zugriffsdaten aus.
 
-**Hosting.** Die Seiten liegen bei GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA;
+**Hosting.** Die Seiten von lean-hat-recht.at liegen bei GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, USA;
 in Europa GitHub B.V., Amsterdam). Beim Aufruf verarbeitet GitHub technisch notwendige Verbindungsdaten und speichert
 nach [eigenen Angaben](https://docs.github.com/de/pages/getting-started-with-github-pages/what-is-github-pages) die
 IP-Adresse aus Sicherheitsgründen. Rechtsgrundlage ist mein berechtigtes Interesse an einem sicheren und funktionierenden
@@ -80,7 +81,7 @@ Näheres in der
 dort zwischen, damit sie schneller laden. Diese Angaben bleiben in Ihrem Browser.
 
 **E-Mail und GitHub.** Wer mir eine E-Mail schreibt, dessen Adresse und Nachricht verwende ich nur, um zu antworten
-(Art. 6 Abs. 1 lit. f DSGVO). E-Mails an diese Domain werden über Google Workspace zugestellt und gespeichert. Issues
+(Art. 6 Abs. 1 lit. f DSGVO). E-Mails an die oben genannte Adresse werden über Google Workspace zugestellt und gespeichert. Issues
 und Beiträge auf GitHub sind öffentlich; dafür gelten die Bedingungen von GitHub.
 
 **Freiwillige Mitarbeit.** Der Schnellstart erstellt den Auftrag im Browser. Erst beim Kopieren und

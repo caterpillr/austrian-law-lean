@@ -2,9 +2,9 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  site: 'https://dev.harald.schil.ly',
-  // Die Seite liegt unter /austrian-law-lean/ (GitHub Pages); Links aus Astro sind wurzelrelativ (Entscheidung 8.3).
-  base: '/austrian-law-lean/',
+  site: 'https://lean-hat-recht.at',
+  // Eigene Domain auf GitHub Pages, die Seite liegt in der Wurzel; Links aus Astro sind wurzelrelativ (Entscheidung 8.3).
+  base: '/',
   output: 'static',
   // seite.html statt seite/index.html: Die Adressen bleiben wie beim Bau mit Python.
   build: { format: 'file' },

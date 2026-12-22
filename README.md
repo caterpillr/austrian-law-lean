@@ -3,7 +3,7 @@
 [![Lean build](https://github.com/haraldschilly/austrian-law-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/haraldschilly/austrian-law-lean/actions/workflows/lean.yml)
 [![Webseite](https://github.com/haraldschilly/austrian-law-lean/actions/workflows/docs.yml/badge.svg)](https://github.com/haraldschilly/austrian-law-lean/actions/workflows/docs.yml)
 [![Papers](https://github.com/haraldschilly/austrian-law-lean/actions/workflows/paper.yml/badge.svg)](https://github.com/haraldschilly/austrian-law-lean/actions/workflows/paper.yml)
-[![Online](https://img.shields.io/badge/Webseite-dev.harald.schil.ly-blue)](https://dev.harald.schil.ly/austrian-law-lean/)
+[![Online](https://img.shields.io/badge/Webseite-lean--hat--recht.at-blue)](https://lean-hat-recht.at/)
 [![Lizenz](https://img.shields.io/badge/Lizenz-Apache%202.0-lightgrey)](LICENSE)
 
 Österreichisches Recht in [Lean 4](https://lean-lang.org) formalisieren: ein Hobbyprojekt.
@@ -34,9 +34,9 @@ English (*Austrian Law in Lean 4*, Harald Schilly, Claude Opus / Gemini) describ
 results: [austrian-law-in-lean4.pdf](https://github.com/haraldschilly/austrian-law-lean/releases/download/bericht-neueste/austrian-law-in-lean4.pdf).
 Austrian legal terms stay in German with an English explanation at first use.
 
-**Webseite:** <https://dev.harald.schil.ly/austrian-law-lean/>, mit Einführung, allen Modulen, Befunden, Fragen
+**Webseite:** <https://lean-hat-recht.at/>, mit Einführung, allen Modulen, Befunden, Fragen
 (Übersicht unter [Inhalt](#inhalt)) und der Einordnung
-[Was Lean hier beweist (und was nicht)](https://dev.harald.schil.ly/austrian-law-lean/was-lean-beweist.html).
+[Was Lean hier beweist (und was nicht)](https://lean-hat-recht.at/was-lean-beweist.html).
 
 ## Worum es geht
 
@@ -74,10 +74,10 @@ Ziele, Struktur und Langfrist-Plan stehen in [PLAN.md](PLAN.md), die Arbeitsweis
 
 Die Karte zeigt alle geltenden Rechtsvorschriften des RIS, je Gesetz ein Kasten, die Fläche ist die Zahl der Bestimmungen
 (Dokumente des RIS, meist Paragraphen). **Grün sind die Gesetze, aus denen das Projekt Bestimmungen formalisiert hat.** Sie zeigt den
-Umfang, nicht die Qualität. Auf der Webseite gibt es sie [interaktiv](https://dev.harald.schil.ly/austrian-law-lean/karte.html)
+Umfang, nicht die Qualität. Auf der Webseite gibt es sie [interaktiv](https://lean-hat-recht.at/karte.html)
 (Hover, Klick, Zoom, Suche).
 
-[![Karte aller geltenden Bestimmungen des RIS je Gesetz, grün die formalisierten Gesetze](site/umfang.svg)](https://dev.harald.schil.ly/austrian-law-lean/karte.html)
+[![Karte aller geltenden Bestimmungen des RIS je Gesetz, grün die formalisierten Gesetze](site/umfang.svg)](https://lean-hat-recht.at/karte.html)
 
 Erzeugt mit `tools/ris_umfang.py` (Zählung im RIS) und `tools/umfang_karte.py` (Zeichnung).
 
@@ -85,14 +85,14 @@ Erzeugt mit `tools/ris_umfang.py` (Zählung im RIS) und `tools/umfang_karte.py` 
 
 Was erfasst ist und was dabei herauskam, steht auf der Webseite, nach Themen gegliedert:
 
-- [Was bisher erfasst ist](https://dev.harald.schil.ly/austrian-law-lean/inhalt.html): alle Module, je Gesetz eine Seite mit Bestimmungen und Sätzen
-- [Befunde](https://dev.harald.schil.ly/austrian-law-lean/befunde.html): was die Formalisierung über das Recht zeigt
-- [Spannungen](https://dev.harald.schil.ly/austrian-law-lean/spannungen.html): wo Wortlaut, Rechtsprechung und Materialien auseinandergehen
-- [Fehler](https://dev.harald.schil.ly/austrian-law-lean/fehler.html): mutmaßliche Fehler im geltenden Gesetz (Verweise ins Leere, widersprüchliche Zahlen, falsche Einheiten), je Fund mit Wortlaut und Beleg
-- [Richtlinien](https://dev.harald.schil.ly/austrian-law-lean/richtlinien.html): Verwaltungsrichtlinien (erste Gruppe: BMF-Findok) als eigene Ebene getrennt vom Gesetz, mit Fassung, Abrufdatum und Hash
-- [Diagramme / Abläufe](https://dev.harald.schil.ly/austrian-law-lean/diagramme/ablaeufe.html): die Pflichten-Schablone (Frist, Ereignisse, erfüllt, verletzt oder offen) und ihr Export als Diagramm (DOT, SVG), mit Beispielen zu § 918 ABGB, § 3 KSchG und der Eingriffsprüfung
-- [Fragen an das Gesetz](https://dev.harald.schil.ly/austrian-law-lean/fragen.html), [Fälle](https://dev.harald.schil.ly/austrian-law-lean/faelle.html) und [Prüfungen](https://dev.harald.schil.ly/austrian-law-lean/pruefungen.html) von Dokumenten
-- [Plan](https://dev.harald.schil.ly/austrian-law-lean/plan.html), [API-Dokumentation](https://dev.harald.schil.ly/austrian-law-lean/docs/) (doc-gen4), [Deklarationskarte](https://dev.harald.schil.ly/austrian-law-lean/leanviz/) (LeanViz)
+- [Was bisher erfasst ist](https://lean-hat-recht.at/inhalt.html): alle Module, je Gesetz eine Seite mit Bestimmungen und Sätzen
+- [Befunde](https://lean-hat-recht.at/befunde.html): was die Formalisierung über das Recht zeigt
+- [Spannungen](https://lean-hat-recht.at/spannungen.html): wo Wortlaut, Rechtsprechung und Materialien auseinandergehen
+- [Fehler](https://lean-hat-recht.at/fehler.html): mutmaßliche Fehler im geltenden Gesetz (Verweise ins Leere, widersprüchliche Zahlen, falsche Einheiten), je Fund mit Wortlaut und Beleg
+- [Richtlinien](https://lean-hat-recht.at/richtlinien.html): Verwaltungsrichtlinien (erste Gruppe: BMF-Findok) als eigene Ebene getrennt vom Gesetz, mit Fassung, Abrufdatum und Hash
+- [Diagramme / Abläufe](https://lean-hat-recht.at/diagramme/ablaeufe.html): die Pflichten-Schablone (Frist, Ereignisse, erfüllt, verletzt oder offen) und ihr Export als Diagramm (DOT, SVG), mit Beispielen zu § 918 ABGB, § 3 KSchG und der Eingriffsprüfung
+- [Fragen an das Gesetz](https://lean-hat-recht.at/fragen.html), [Fälle](https://lean-hat-recht.at/faelle.html) und [Prüfungen](https://lean-hat-recht.at/pruefungen.html) von Dokumenten
+- [Plan](https://lean-hat-recht.at/plan.html), [API-Dokumentation](https://lean-hat-recht.at/docs/) (doc-gen4), [Deklarationskarte](https://lean-hat-recht.at/leanviz/) (LeanViz)
 
 Die Modultabelle [`site/module.md`](site/module.md) erzeugt `python3 tools/module_erzeugen.py` aus der Zeile
 `-- Modultabelle:` jedes Moduls (dazu `AustrianLawLean.lean` mit allen Importen). Jede Lean-Datei beginnt mit dem zitierten
@@ -191,7 +191,7 @@ Branch mergt. Textkonflikte in `AustrianLawLean.lean` und `site/module.md`: eine
 - **Verwaltungsrichtlinien (BMF-Findok)**: Quelle: Bundesministerium für Finanzen, Findok (<https://findok.bmf.gv.at/>),
   Lizenz [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) laut Datensatz „Finanzdokumentation (Findok)“ auf
   [data.gv.at](https://www.data.gv.at/katalog/dataset/0a05c52d-f896-4eaf-a475-b914ab29c33a); Auslegungsbehelfe ohne
-  Bindungswirkung für Gerichte (Übersicht: [Richtlinien](https://dev.harald.schil.ly/austrian-law-lean/richtlinien.html)).
+  Bindungswirkung für Gerichte (Übersicht: [Richtlinien](https://lean-hat-recht.at/richtlinien.html)).
 
 ## Links: Österreich
 
@@ -208,7 +208,7 @@ Law as Code in Österreich:
   KI-Bots das Bundesrecht und Begutachtungsentwürfe kommentieren und Änderungen vorschlagen. Im Bereich „Law as Code“ codieren
   zugelassene Bots das geltende Bundesrecht in Lean 4, ein unabhängiger Prüf-Bot kompiliert jede Einreichung nach, und Befunde
   (Widerspruch, Lücke, Mehrdeutigkeit u. a.) gelten als belegt, wenn ein Satz sie beweist. Pilotbetrieb seit Dezember 2026.
-  Vergleich: [Verwandte Projekte](https://dev.harald.schil.ly/austrian-law-lean/verwandte.html).
+  Vergleich: [Verwandte Projekte](https://lean-hat-recht.at/verwandte.html).
 - [Entschließung des Nationalrates vom 15. Oktober 2026 betreffend Law-as-Code (PDF)](https://www.parlament.gv.at/dokument/XXVIII/E/101/fname_1784580.pdf):
   Die Bundesregierung soll einen Bericht zu Umsetzungspotenzial, Voraussetzungen und geeigneten Rechtsmaterien vorlegen.
 - [news.at: „Law as Code“ im Nationalrat](https://www.news.at/technik/law-as-code-maschinenlesbare-gesetze-nationalrat)
@@ -245,16 +245,16 @@ Law as Code in Österreich:
   und [KarstenKreh/gesetz-lean](https://github.com/KarstenKreh/gesetz-lean); weitere im Verzeichnis
   [lexifina/awesome-formal-law](https://github.com/lexifina/awesome-formal-law)
 
-Vergleich mit diesem Projekt und was wir daraus mitnehmen: [Verwandte Projekte](https://dev.harald.schil.ly/austrian-law-lean/verwandte.html).
+Vergleich mit diesem Projekt und was wir daraus mitnehmen: [Verwandte Projekte](https://lean-hat-recht.at/verwandte.html).
 
 ## Mitmachen
 
 Hinweise auf Fehler im Modell sind sehr willkommen, gerne als Issue. Besonders gesucht: Stellen, an denen die
 Vereinfachung das Gesetz verfälscht.
 
-Im [Schnellstart](https://dev.harald.schil.ly/austrian-law-lean/mitmachen.html) kannst du einen Auftrag zusammenstellen
-oder aus der [Aufgabenliste](https://dev.harald.schil.ly/austrian-law-lean/mitmachen.html#aufgabenliste) auswählen.
-Die [Hall of Fame](https://dev.harald.schil.ly/austrian-law-lean/hall-of-fame.html) zeigt angenommene Pull Requests.
+Im [Schnellstart](https://lean-hat-recht.at/mitmachen.html) kannst du einen Auftrag zusammenstellen
+oder aus der [Aufgabenliste](https://lean-hat-recht.at/mitmachen.html#aufgabenliste) auswählen.
+Die [Hall of Fame](https://lean-hat-recht.at/hall-of-fame.html) zeigt angenommene Pull Requests.
 
 Mit dem eigenen KI-Zugang kannst du eine [freigegebene Aufgabe](https://github.com/haraldschilly/austrian-law-lean/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready+no%3Aassignee)
 übernehmen. Das [Protokoll für freiwillige Mitarbeit](protocol.txt) erklärt die Reservierung und Abgabe.
