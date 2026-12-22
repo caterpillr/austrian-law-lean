@@ -55,6 +55,10 @@ Zitate:
   * § 22 Abs 4 Z 5: „Zustellungen an die Bauvereinigung können auch zu Handen der von der Bauvereinigung zur Verwaltung der Liegenschaft bestellten gemeinnützigen Bau- oder Verwaltungsvereinigung vorgenommen werden.“
   * § 22 Abs 4 Z 6: „In den in Z 1 angeführten Verfahren erstreckt sich die Rechtskraft von antragsstattgebenden Sachbeschlüssen über Feststellungsbegehren auf alle Mieter und sonstigen Nutzungsberechtigten, denen der verfahrenseinleitende Antrag nach Z 1 zugestellt wurde.“
 
+**§ 39 WGG** (`NOR40268886`), Übergang zu § 22 (Altbauten):
+* § 39 Abs 8 Z 3: „§ 22 gilt nicht für Anträge, die auf eine Überprüfung der Endabrechnung der gesamten Baukosten oder des Saldos, der zum 31. Dezember 1978 auszuweisen ist, gerichtet sind; diesbezügliche Einwendungen können nicht nach den Bestimmungen dieses Bundesgesetzes, sondern nur auf Grund der bisherigen gesetzlichen Bestimmungen oder vertraglicher Vereinbarungen erhoben werden;“
+* § 39 Abs 11 Satz 1: „Die Bestimmungen des Abs. 8 finden auch auf Baulichkeiten Anwendung, mit deren Bau vor dem Inkrafttreten der Bestimmungen dieses Bundesgesetzes begonnen wurde und für die nach dem 31. Dezember 1979 eine baubehördliche Benützungsbewilligung erteilt wird, sofern sie mit anderen Baulichkeiten eine wirtschaftliche Einheit bilden, für die im Zeitpunkt des Inkrafttretens der Bestimmungen dieses Bundesgesetzes bereits eine baubehördliche Benützungsbewilligung vorliegt.“
+
 ## Rechtsprechung
 
 Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §22“ (87 Treffer, erste 10 gelesen). VwGH und VfGH nicht abgefragt.
@@ -78,6 +82,7 @@ Nicht übernommen:
 * Abs 2 Z 2 und Z 2a nennen die Frist von sechs Monaten, aber nicht ihren Beginn; das Modell rechnet ab Zustellung der Aufforderung.
 * Abs 4 Z 3 Satz 3 nennt ‚mit Ablauf dieser Frist‘; der Tag des Vollzugs wird wie in `MRG.Verfahren` gerechnet.
 * Ob ‚verfahrenseinleitend‘ nur den ersten Antrag meint, sagt der Text nicht.
+* § 39 Abs 8 Z 3 sagt nur, dass § 22 nicht gilt und Einwendungen nach den früheren Vorschriften oder Verträgen zu erheben sind; wer dann entscheidet, ist nicht gerechnet.
 
 ## Befunde
 
@@ -85,7 +90,7 @@ Nicht übernommen:
 * **Rechtskraft (`zustellung22_und_rechtskraft`):** erstreckt nur auf Zugestellte.
 * **Verweise (`verfristet22_wie_18`):** § 18 Abs 3 gilt nur für Z 6 und 6a.
 
-**Annahmen:** Beträge in Cent; Fristenden nach Verfahrens- oder Zivilrechtsregel (offen bei Divergenz); der Anschlag wird wie in `WEG.VerfahrenGebuehren` und `MRG.Verfahren` gerechnet (gleicher Wortlaut). Ob Interessen berührt werden könnten, ist Wertung.
+**Annahmen:** Beträge in Cent; Fristenden nach Verfahrens- oder Zivilrechtsregel (offen bei Divergenz); der Anschlag wird wie in `WEG.VerfahrenGebuehren` und `MRG.Verfahren` gerechnet (gleicher Wortlaut). Ob Interessen berührt werden könnten, ist Wertung. Altbau (§ 39 Abs 8 Satz 1 oder Abs 11), Antragsgegenstand, ein laufendes Verfahren nach Abs 2 und der Bedarf eines Sachverständigenbeweises sind Eingaben.
 
 ## Mutationstest
 
@@ -98,7 +103,7 @@ Nicht übernommen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 22 WGG, OGH RS0070366, RS0118030, RS0131218, RS0083541 | `zustaendigkeit22_und_katalog`, `kostenpruefung22_voraussetzungen`, `angabe22_grenzen`, `schritte22`, `vorschuss22_haelften`, `anschlag22_faelle`, `mrgListe22_grenzen`, `beteiligung22_faelle`
+-- Modultabelle: § 22 WGG, OGH RS0070366, RS0118030, RS0131218, RS0083541 | `zustaendigkeit22_und_katalog`, `altbau22_abs8z3`, `kostenpruefung22_voraussetzungen`, `angabe22_grenzen`, `schritte22`, `vorschuss22_haelften`, `anschlag22_faelle`, `mrgListe22_grenzen`, `beteiligung22_faelle`
 
 namespace AustrianLawLean.WGG.BezirksgerichtsVerfahren22
 
@@ -142,13 +147,28 @@ def bestimmungen22 : Angelegenheit22 → List String
   | .z13a => ["18 Abs 3"]
   | .z14 => ["16b MRG"]
 
+/-- Worauf ein Antrag gerichtet ist, soweit § 39 Abs 8 Z 3 danach unterscheidet. -/
+inductive Antragsgegenstand22 where
+  | endabrechnungBaukosten
+  | saldoZum31121978
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- § 39 Abs 8 Z 3: Bei einem Altbau (Baulichkeit im Sinn des § 39 Abs 8 Satz 1 oder Abs 11, Eingabe) gilt § 22 nicht für Anträge auf
+    Überprüfung der Endabrechnung der gesamten Baukosten oder des Saldos zum 31. Dezember 1978; Einwendungen dagegen nur nach den früheren
+    Vorschriften oder Vereinbarungen (nicht gerechnet). -/
+def ausgeschlossen39Abs8Z3 (altbau : Bool) (g : Antragsgegenstand22) : Bool := altbau && g != .anderer
+
 /-- § 22 Abs 1 Einleitungssatz: Über Anträge in den genannten Angelegenheiten entscheidet das für Zivilrechtssachen zuständige Bezirksgericht
-    des Sprengels der Baulichkeit. ‚Ausschließlich‘ steht nicht im Text; für nicht genannte Sachen sagt er nichts (none).
+    des Sprengels der Baulichkeit. ‚Ausschließlich‘ steht nicht im Text; für nicht genannte Sachen sagt er nichts (none). Nein: nach § 22
+    nicht, weil er nach § 39 Abs 8 Z 3 nicht gilt; wer dann entscheidet, sagt das Modell nicht.
 
     @key p22/abs1/satz1 -/
-def bezirksgerichtEntscheidet22 : Option Angelegenheit22 → Wertung
-  | some _ => .ja
-  | none => .offen
+def bezirksgerichtEntscheidet22 (a : Option Angelegenheit22) (altbau : Bool) (g : Antragsgegenstand22) : Wertung :=
+  if ausgeschlossen39Abs8Z3 altbau g then .nein
+  else match a with
+    | some _ => .ja
+    | none => .offen
 
 /-- Leistungen, nach denen § 22 Abs 1 Z 13 unterscheidet. -/
 inductive Leistung22 where
@@ -168,25 +188,35 @@ def unterZiffer13 (l : Leistung22) (aufVerbotenerVereinbarung : Bool) : Wertung 
 /-- § 22 Abs 1 Z 9 mit RS0083541: Vorlage der Abrechnung und Einsicht in die Belege bilden eine Einheit. -/
 def abrechnungGelegt22 (vorgelegt belegeinsicht : Bool) : Bool := vorgelegt && belegeinsicht
 
-/-- § 22 Abs 1 Z 6 mit RS0118030: Angemessenheit heißt Zulässigkeit, also Übereinstimmung mit den gesetzlichen Vorschriften über die Höhe;
-    ohne den zulässigen Betrag unbekannt. -/
+/-- § 22 Abs 1 Z 6 mit RS0118030: Angemessenheit heißt Zulässigkeit. Gerechnet ist nur die Höhe: ohne den zulässigen Betrag unbekannt.
+    Grenze: Der Rechtssatz nennt Höhe und Zusammensetzung; ob die Zusammensetzung den Vorschriften entspricht, prüft die Funktion nicht.
+    `some true` heißt nur, dass der Betrag den zulässigen nicht übersteigt. -/
 def angemessenZiffer6 (begehrtCent : Nat) (zulaessigCent : Option Nat) : Option Bool :=
   zulaessigCent.map (fun z => decide (begehrtCent ≤ z))
 
-/-- RS0131218 (zu Z 1): Ein auf eine Vereinbarung gestützter Einwand kann im Verfahren nach Z 1 nicht angebracht werden; sonst sagt der
-    Rechtssatz nur ‚grundsätzlich‘ streitiger Rechtsweg (offen). -/
-def einwandAusVereinbarung22 (a : Angelegenheit22) (gestuetztAufVereinbarung : Bool) : Wertung :=
-  if gestuetztAufVereinbarung && a == .z1 then .nein else .offen
+/-- Ein auf eine Vereinbarung gestützter Einwand, soweit RS0131218 ihn unterscheidet. -/
+inductive Einwand22 where
+  /-- Der Mieter habe selbst die Erhaltungspflicht übernommen. -/
+  | erhaltungspflichtUebernommen
+  | andereVereinbarung
+  deriving DecidableEq, Repr
+
+/-- RS0131218 (zu Z 1): Der Einwand, der Mieter habe selbst die Erhaltungspflicht übernommen, kann im Verfahren nach Z 1 nicht angebracht
+    werden. Für andere Vereinbarungen sagt der Rechtssatz nur ‚grundsätzlich‘ streitiger Rechtsweg (offen). -/
+def einwandAusVereinbarung22 (a : Angelegenheit22) (e : Einwand22) : Wertung :=
+  if a == .z1 && e == .erhaltungspflichtUebernommen then .nein else .offen
 
 /-! ## § 22 Abs 2 und 2a: Kostenprüfung -/
 
 /-- § 22 Abs 2 Satz 1: Bei Anträgen nach Z 6 und 6a mit Einwendungen gegen die gesamten Herstellungskosten oder den Fixpreis gilt § 18 Abs 3:
-    gerichtliche Einwendungsfrist (`WGG.EndabrechnungEinwendungen.verfristet`). Sonst sagt der Satz nichts.
+    gerichtliche Einwendungsfrist (`WGG.EndabrechnungEinwendungen.verfristet`). Sonst sagt der Satz nichts. Gilt § 22 nach § 39 Abs 8 Z 3
+    nicht, gibt die Funktion wie `WGG.EndabrechnungEinwendungen.verfristet` dafür nichts an (offen).
 
     @key p22/abs2/satz1 -/
-def verfristet22 (a : Angelegenheit22) (gegenKostenOderFixpreis : Bool) (k : Fristkalender) (legung tag : Datum) (pruefFaehig : Wertung)
-    (l : Option Jahreslesart) : Wertung :=
-  if (a == .z6 || a == .z6a) && gegenKostenOderFixpreis then verfristet k legung tag pruefFaehig l else .offen
+def verfristet22 (a : Angelegenheit22) (gegenKostenOderFixpreis altbau : Bool) (g : Antragsgegenstand22) (k : Fristkalender)
+    (legung tag : Datum) (pruefFaehig : Wertung) (l : Option Jahreslesart) : Wertung :=
+  if ausgeschlossen39Abs8Z3 altbau g then .offen
+  else if (a == .z6 || a == .z6a) && gegenKostenOderFixpreis then verfristet k legung tag pruefFaehig l else .offen
 
 /-- Welche Behauptung die Überprüfung nach § 13 trägt. -/
 inductive Behauptung22 where
@@ -197,11 +227,13 @@ inductive Behauptung22 where
   deriving DecidableEq, Repr
 
 /-- § 22 Abs 2 Satz 2: Das besondere Verfahren gilt für einen Antrag nach Z 6, der die Zulässigkeit von Entgelt oder Preis mit der Behauptung
-    überprüft, die Berechnung verstoße gegen § 13.
+    überprüft, die Berechnung verstoße gegen § 13, ‚weil‘ die Baukostenverrechnung nicht vollständig oder richtig sei oder nicht erbrachte
+    Leistungen enthalte (ohne diese Begründung: `none`, offen). Nein: § 22 gilt nach § 39 Abs 8 Z 3 nicht.
 
     @key p22/abs2/satz2 -/
-def verfahrenNach22Abs2 (a : Angelegenheit22) (behauptet13Verstoss : Bool) : Wertung :=
-  if a == .z6 && behauptet13Verstoss then .ja else .offen
+def verfahrenNach22Abs2 (a : Angelegenheit22) (behauptung : Option Behauptung22) (altbau : Bool) (g : Antragsgegenstand22) : Wertung :=
+  if ausgeschlossen39Abs8Z3 altbau g then .nein
+  else if a == .z6 && behauptung.isSome then .ja else .offen
 
 /-- § 22 Abs 2a Satz 1: Bei Verrechnung über einen Generalunternehmer kann die Überprüfung mit der Behauptung nicht erbrachter Leistungen
     begehrt werden; über die andere Behauptung sagt der Satz nichts.
@@ -226,6 +258,10 @@ def unterlagen22 (generalunternehmer : Bool) : List Unterlage22 :=
 
 /-- Stand des Verfahrens nach Abs 2. -/
 structure Stand22 where
+  /-- Es läuft ein Verfahren nach Abs 2 Satz 2 oder Abs 2a. -/
+  kostenpruefung : Bool
+  /-- Ein Sachverständigenbeweis ist durchzuführen. -/
+  sachverstaendigenbeweisErforderlich : Bool
   vorgelegt : List Unterlage22
   aufforderungZugestellt : Option Datum
   beschlussErlassen : Bool
@@ -251,19 +287,22 @@ def angabeRechtzeitig22 (k : Fristkalender) (aufforderung angabe : Datum) : Wert
   (angabeEnde22 k aufforderung).rechtzeitig (Datum.toTag angabe)
 
 /-- § 22 Abs 2 Z 1 bis 4: die Schritte in ihrer Reihenfolge: Vorlage, Aufforderung zur Fehlerangabe, nach Ablauf der sechs Monate
-    Verhandlung und Beschluss, nach dessen Rechtskraft der Kostenvorschuss.
+    Verhandlung und Beschluss, nach dessen Rechtskraft der Kostenvorschuss für den Sachverständigenbeweis. None: kein Verfahren nach Abs 2
+    Satz 2 oder Abs 2a, oder nach Rechtskraft ist kein Sachverständigenbeweis durchzuführen (dazu sagt der Text nichts).
 
     @key p22/abs2/z3 -/
-def naechsterSchritt22 (k : Fristkalender) (generalunternehmer : Bool) (s : Stand22) (heute : Datum) : Schritt22 :=
-  if !((unterlagen22 generalunternehmer).all (fun u => s.vorgelegt.contains u)) then .vorlageAuftragen
+def naechsterSchritt22 (k : Fristkalender) (generalunternehmer : Bool) (s : Stand22) (heute : Datum) : Option Schritt22 :=
+  if !s.kostenpruefung then none
+  else if !((unterlagen22 generalunternehmer).all (fun u => s.vorgelegt.contains u)) then some .vorlageAuftragen
   else match s.aufforderungZugestellt with
-    | none => .fehlerAngabeAuftragen
+    | none => some .fehlerAngabeAuftragen
     | some a =>
       if (angabeEnde22 k a).spaet < Datum.toTag heute then
-        if !s.beschlussErlassen then .verhandlungUndBeschluss
-        else if !s.beschlussRechtskraeftig then .rechtskraftAbwarten
-        else .kostenvorschuss
-      else .fristLaeuft
+        if !s.beschlussErlassen then some .verhandlungUndBeschluss
+        else if !s.beschlussRechtskraeftig then some .rechtskraftAbwarten
+        else if s.sachverstaendigenbeweisErforderlich then some .kostenvorschuss
+        else none
+      else some .fristLaeuft
 
 /-- § 22 Abs 2 Z 4: der Kostenvorschuss für den Sachverständigenbeweis: je die Hälfte Bauvereinigung und Einwender; wie ein ungerader Betrag in
     Cent geteilt wird, sagt der Text nicht (none).
@@ -317,10 +356,17 @@ def unmittelbarBeruehrbar22 (moeglich : Wertung) (nurAbstraktWirtschaftlich anal
 def zustellungAnAndere22 (vonMieternGegenBv : Bool) (beruehrbar : Wertung) : Wertung :=
   if vonMieternGegenBv then (match beruehrbar with | .ja => .ja | _ => .offen) else .offen
 
-/-- § 22 Abs 4 Z 1 Halbsatz 2: Gelegenheit zur Teilnahme: es genügt, dass Sachvorbringen noch zulässig erstattet werden kann
-    (wie `WEG.VerfahrenGebuehren.beiziehung52`). -/
-def teilnahmeGewaehrt22 (vonMieternGegenBv sachvorbringenMoeglich nochZulaessig : Bool) : Wertung :=
-  if vonMieternGegenBv then AustrianLawLean.WEG.VerfahrenGebuehren.beiziehung52 sachvorbringenMoeglich nochZulaessig else .offen
+/-- § 22 Abs 4 Z 1 Halbsatz 2: Gelegenheit zur Teilnahme (‚diesen‘ Mietern, deren Interessen unmittelbar berührt werden könnten): es
+    genügt, dass Sachvorbringen noch zulässig erstattet werden kann (wie `WEG.VerfahrenGebuehren.beiziehung52`). Steht die Berührbarkeit
+    nicht fest, offen.
+
+    @key p22/abs4/z1 -/
+def teilnahmeGewaehrt22 (vonMieternGegenBv : Bool) (beruehrbar : Wertung) (sachvorbringenMoeglich nochZulaessig : Bool) : Wertung :=
+  if vonMieternGegenBv then
+    (match beruehrbar with
+    | .ja => AustrianLawLean.WEG.VerfahrenGebuehren.beiziehung52 sachvorbringenMoeglich nochZulaessig
+    | _ => .offen)
+  else .offen
 
 /-- § 22 Abs 4 Z 2: Parteistellung anderer Mieter im Verfahren der Bauvereinigung gegen Mieter.
 
@@ -394,24 +440,37 @@ theorem bestimmungen22_alle :
 /-- Gericht nur für die genannten Sachen; Z 13 mit seinen Ausnahmen; Abrechnung mit Belegen; Angemessenheit an der Grenze; Einwand aus
     Vereinbarung nur in Z 1 ausgeschlossen. -/
 theorem zustaendigkeit22_und_katalog :
-    bezirksgerichtEntscheidet22 (some .z6) = .ja ∧ bezirksgerichtEntscheidet22 none = .offen ∧
+    bezirksgerichtEntscheidet22 (some .z6) false .endabrechnungBaukosten = .ja ∧ bezirksgerichtEntscheidet22 none false .anderer = .offen ∧
     unterZiffer13 .sonstige true = .ja ∧ unterZiffer13 .sonstige false = .offen ∧ unterZiffer13 .nach14Abs1 true = .nein ∧
     unterZiffer13 .nach14Abs9Z2 true = .nein ∧ unterZiffer13 .nach17 true = .nein ∧
     abrechnungGelegt22 true true = true ∧ abrechnungGelegt22 true false = false ∧ abrechnungGelegt22 false true = false ∧
     angemessenZiffer6 500 (some 500) = some true ∧ angemessenZiffer6 501 (some 500) = some false ∧ angemessenZiffer6 1 none = none ∧
-    einwandAusVereinbarung22 .z1 true = .nein ∧ einwandAusVereinbarung22 .z1 false = .offen ∧
-    einwandAusVereinbarung22 .z7 true = .offen := by decide
+    einwandAusVereinbarung22 .z1 .erhaltungspflichtUebernommen = .nein ∧ einwandAusVereinbarung22 .z1 .andereVereinbarung = .offen ∧
+    einwandAusVereinbarung22 .z7 .erhaltungspflichtUebernommen = .offen := by decide
+
+/-- § 39 Abs 8 Z 3: nur beim Altbau und nur für die beiden Antragsgegenstände. -/
+theorem altbau22_abs8z3 :
+    ausgeschlossen39Abs8Z3 true .endabrechnungBaukosten = true ∧ ausgeschlossen39Abs8Z3 true .saldoZum31121978 = true ∧
+    ausgeschlossen39Abs8Z3 true .anderer = false ∧ ausgeschlossen39Abs8Z3 false .endabrechnungBaukosten = false ∧
+    bezirksgerichtEntscheidet22 (some .z6) true .endabrechnungBaukosten = .nein ∧
+    bezirksgerichtEntscheidet22 none true .saldoZum31121978 = .nein ∧ bezirksgerichtEntscheidet22 (some .z6) true .anderer = .ja ∧
+    verfahrenNach22Abs2 .z6 (some .unvollstaendigOderUnrichtig) true .endabrechnungBaukosten = .nein := by decide
 
 /-- § 18 Abs 3 nur für Z 6 und 6a mit Einwendungen gegen die Kosten; dann wie `WGG.EndabrechnungEinwendungen.verfristet`. -/
 theorem verfristet22_wie_18 (k : Fristkalender) (legung tag : Datum) (w : Wertung) (l : Option Jahreslesart) :
-    verfristet22 .z6 true k legung tag w l = verfristet k legung tag w l ∧
-    verfristet22 .z6a true k legung tag w l = verfristet k legung tag w l ∧
-    verfristet22 .z6 false k legung tag w l = .offen ∧ verfristet22 .z7 true k legung tag w l = .offen := by
-  refine ⟨rfl, rfl, rfl, rfl⟩
+    verfristet22 .z6 true false .endabrechnungBaukosten k legung tag w l = verfristet k legung tag w l ∧
+    verfristet22 .z6a true true .anderer k legung tag w l = verfristet k legung tag w l ∧
+    verfristet22 .z6 false false .anderer k legung tag w l = .offen ∧
+    verfristet22 .z7 true false .anderer k legung tag w l = .offen ∧
+    verfristet22 .z6 true true .endabrechnungBaukosten k legung tag w l = .offen := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 /-- Voraussetzung der Kostenprüfung und die Behauptungen beim Generalunternehmer. -/
 theorem kostenpruefung22_voraussetzungen :
-    verfahrenNach22Abs2 .z6 true = .ja ∧ verfahrenNach22Abs2 .z6 false = .offen ∧ verfahrenNach22Abs2 .z6a true = .offen ∧
+    verfahrenNach22Abs2 .z6 (some .unvollstaendigOderUnrichtig) false .endabrechnungBaukosten = .ja ∧
+    verfahrenNach22Abs2 .z6 (some .nichtErbrachteLeistungen) false .anderer = .ja ∧
+    verfahrenNach22Abs2 .z6 none false .anderer = .offen ∧
+    verfahrenNach22Abs2 .z6a (some .nichtErbrachteLeistungen) false .anderer = .offen ∧
     behauptungGeneralunternehmer22a .nichtErbrachteLeistungen = .ja ∧
     behauptungGeneralunternehmer22a .unvollstaendigOderUnrichtig = .offen ∧
     unterlagen22 false = [.endabrechnung, .vertragspartnerVerzeichnis] ∧
@@ -428,19 +487,30 @@ theorem angabe22_grenzen :
     angabeRechtzeitig22 (argKalender .offen) ⟨2025, 10, 1⟩ ⟨2026, 4, 2⟩ = .nein := by decide +kernel
 
 /-- Beispiel: alle Unterlagen vorgelegt. -/
-def musterStand22 : Stand22 := ⟨[.endabrechnung, .vertragspartnerVerzeichnis], some ⟨2025, 10, 1⟩, false, false⟩
+def musterStand22 : Stand22 := ⟨true, true, [.endabrechnung, .vertragspartnerVerzeichnis], some ⟨2025, 10, 1⟩, false, false⟩
 
 /-- Die Schritte nacheinander: fehlende Unterlage, fehlende Aufforderung, laufende Frist (letzter Tag noch), Beschluss, Rechtskraft,
     Vorschuss; beim Generalunternehmer fehlt ohne Leistungsverzeichnis die Vorlage. -/
 theorem schritte22 :
-    naechsterSchritt22 (argKalender .offen) false { musterStand22 with vorgelegt := [.endabrechnung] } ⟨2026, 5, 1⟩ = .vorlageAuftragen ∧
-    naechsterSchritt22 (argKalender .offen) true musterStand22 ⟨2026, 5, 1⟩ = .vorlageAuftragen ∧
-    naechsterSchritt22 (argKalender .offen) false { musterStand22 with aufforderungZugestellt := none } ⟨2026, 5, 1⟩ = .fehlerAngabeAuftragen ∧
-    naechsterSchritt22 (argKalender .offen) false musterStand22 ⟨2026, 4, 1⟩ = .fristLaeuft ∧
-    naechsterSchritt22 (argKalender .offen) false musterStand22 ⟨2026, 4, 2⟩ = .verhandlungUndBeschluss ∧
-    naechsterSchritt22 (argKalender .offen) false { musterStand22 with beschlussErlassen := true } ⟨2026, 4, 2⟩ = .rechtskraftAbwarten ∧
+    naechsterSchritt22 (argKalender .offen) false { musterStand22 with vorgelegt := [.endabrechnung] } ⟨2026, 5, 1⟩
+      = some .vorlageAuftragen ∧
+    naechsterSchritt22 (argKalender .offen) true musterStand22 ⟨2026, 5, 1⟩ = some .vorlageAuftragen ∧
+    naechsterSchritt22 (argKalender .offen) false { musterStand22 with aufforderungZugestellt := none } ⟨2026, 5, 1⟩
+      = some .fehlerAngabeAuftragen ∧
+    naechsterSchritt22 (argKalender .offen) false musterStand22 ⟨2026, 4, 1⟩ = some .fristLaeuft ∧
+    naechsterSchritt22 (argKalender .offen) false musterStand22 ⟨2026, 4, 2⟩ = some .verhandlungUndBeschluss ∧
+    naechsterSchritt22 (argKalender .offen) false { musterStand22 with beschlussErlassen := true } ⟨2026, 4, 2⟩
+      = some .rechtskraftAbwarten ∧
     naechsterSchritt22 (argKalender .offen) false { musterStand22 with beschlussErlassen := true, beschlussRechtskraeftig := true }
-      ⟨2026, 4, 2⟩ = .kostenvorschuss := by decide +kernel
+      ⟨2026, 4, 2⟩ = some .kostenvorschuss ∧
+    naechsterSchritt22 (argKalender .offen) false
+      { musterStand22 with beschlussErlassen := true, beschlussRechtskraeftig := true, sachverstaendigenbeweisErforderlich := false }
+      ⟨2026, 4, 2⟩ = none := by decide +kernel
+
+/-- Ohne Verfahren nach Abs 2 Satz 2 oder Abs 2a gibt es keinen Schritt. -/
+theorem schritt22_ohne_verfahren (k : Fristkalender) (gu : Bool) (s : Stand22) (heute : Datum) (h : s.kostenpruefung = false) :
+    naechsterSchritt22 k gu s heute = none := by
+  simp [naechsterSchritt22, h]
 
 /-- Hälftig; ein ungerader Cent bleibt offen. -/
 theorem vorschuss22_haelften :
@@ -467,8 +537,13 @@ theorem beteiligung22_faelle :
     unmittelbarBeruehrbar22 .ja true false = .offen ∧ unmittelbarBeruehrbar22 .offen false false = .offen ∧
     zustellungAnAndere22 true .ja = .ja ∧ zustellungAnAndere22 false .ja = .offen ∧ zustellungAnAndere22 true .nein = .offen ∧
     parteistellungAndere22 true .ja = .ja ∧ parteistellungAndere22 false .ja = .offen ∧ parteistellungAndere22 true .offen = .offen ∧
-    teilnahmeGewaehrt22 true true true = .ja ∧ teilnahmeGewaehrt22 true true false = .offen ∧
-    teilnahmeGewaehrt22 false true true = .offen := by decide
+    teilnahmeGewaehrt22 true .ja true true = .ja ∧ teilnahmeGewaehrt22 true .ja true false = .offen ∧
+    teilnahmeGewaehrt22 true .ja false true = .offen ∧ teilnahmeGewaehrt22 false .ja true true = .offen ∧
+    teilnahmeGewaehrt22 true .offen true true = .offen := by decide
+
+/-- Ohne feststehende Berührbarkeit nie ja und nie nein. -/
+theorem teilnahme22_ohne_beruehrbarkeit (v m z : Bool) (b : Wertung) (h : b ≠ .ja) : teilnahmeGewaehrt22 v b m z = .offen := by
+  cases b <;> simp_all [teilnahmeGewaehrt22]
 
 /-- Anschlag: Sichtbarkeit und je Stiegenhaus eine Stelle; nur nach Z 1; mindestens 30 Tage; Vollzug. -/
 theorem anschlag22_faelle :

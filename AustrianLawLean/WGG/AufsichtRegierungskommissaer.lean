@@ -46,17 +46,21 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §29“, „WGG §30“ (je 
 * § 30 Abs 1: ‚Gefahr für die Einhaltung … sowie zur Sicherung der Vermögensbindung‘ kann zwei Voraussetzungen oder zwei Anlässe meinen.
 * § 29 Abs 3 Satz 2 verlangt, dass ‚andere Zwangsmittel‘ nicht zum Ziel geführt haben; welche das sind, regelt das Verwaltungsvollstreckungsrecht.
 * § 30 Abs 1 Z 2 und 3 nennen ‚längstens‘ das Ende eines Verfahrens nach §§ 35, 36 bzw. 35a; am Tag des Ereignisses ist die Antwort offen.
+* § 39 Abs 18 Z 9 wendet § 29 Abs 3 nur ‚sinngemäß‘ an; das Modell liest die Auftragspflicht wörtlich an den Verstoß geknüpft, ohne vorangehende Anordnung (`abstellungsauftrag39Abs18Z9`).
 
 ## Befunde
 
 * **Zustimmung nur vorher (`zustimmung30_grenzen`):** eine nachträgliche Zustimmung heilt nicht.
 * **Kein Aufschub (`kommissaer30_person`):** Rechtsmittel gegen Bestellung und Abberufung haben keine aufschiebende Wirkung.
 
-**Annahmen:** Gefahr, Fachkunde, Zuverlässigkeit und Angemessenheit sind Wertungen; Bezirk, Bescheide und Ereignistage sind Eingaben. Die §§ 35, 35a und 36 sind noch nicht modelliert.
+**Annahmen:** Gefahr, Fachkunde, Zuverlässigkeit und Angemessenheit sind Wertungen; Bestellung, Anordnung, Bescheidauftrag, Verfahren nach § 35 oder § 35a, Bescheide und Ereignistage sind Eingaben. Die §§ 35, 35a und 36 sind noch nicht modelliert.
 
 ## Mutationstest
 
 `tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 87 Mutanten, 85 gültig, 83 getötet, 2 überlebt, 2 ungültig. Überlebt sind gleichwertige Vertauschungen in Und-Verknüpfungen.
+
+**§ 39 WGG** (`NOR40268886`), Zusatz für Baulichkeiten im Sinn des Abs 18:
+* § 39 Abs 18 Z 9: „Die Landesregierung hat im Falle eines Verstoßes gegen Z 5 erster Satz dieses Absatzes unter sinngemäßer Anwendung des § 29 Abs. 3 die Abstellung mit Bescheid aufzutragen.“
 
 ## Nicht modelliert
 
@@ -112,17 +116,23 @@ def pruefungDurch29 : Pruefer29 → Wertung
   | .andere => .offen
 
 /-- § 29 Abs 3 Satz 1: Hat die Bauvereinigung die Anordnung zur Mängelabstellung nicht befolgt, hat die Landesregierung die Behebung innerhalb
-    angemessener Frist mit Bescheid aufzutragen.
+    angemessener Frist mit Bescheid aufzutragen. Ohne erlassene Anordnung sagt der Satz nichts.
 
     @key p29/abs3/satz1 -/
-def behebungsbescheidGeboten29 (anordnungBefolgt : Bool) : Wertung := if anordnungBefolgt then .offen else .ja
+def behebungsbescheidGeboten29 (anordnungErlassen anordnungBefolgt : Bool) : Wertung :=
+  if anordnungErlassen && !anordnungBefolgt then .ja else .offen
+
+/-- § 39 Abs 18 Z 9: Bei einem Verstoß gegen die Verpflichtung nach Z 5 erster Satz (begünstigter Personenkreis) hat die Landesregierung die
+    Abstellung mit Bescheid aufzutragen, unter sinngemäßer Anwendung des § 29 Abs 3 (dessen Folgestufen nicht gerechnet). -/
+def abstellungsauftrag39Abs18Z9 (verpflichtungBesteht verstoss : Bool) : Wertung :=
+  if verpflichtungBesteht && verstoss then .ja else .offen
 
 /-- § 29 Abs 3 Satz 2: Wurde der Auftrag nicht erfüllt und haben andere Zwangsmittel im Verwaltungsvollstreckungsverfahren nicht zum Ziel
-    geführt, ist nach § 35 vorzugehen; sonst sagt der Satz nichts.
+    geführt, ist nach § 35 vorzugehen; sonst, auch ohne erteilten Bescheidauftrag, sagt der Satz nichts.
 
     @key p29/abs3/satz2 -/
-def vorgehenNach35 (auftragErfuellt : Bool) (andereZwangsmittelErfolglos : Wertung) : Wertung :=
-  if auftragErfuellt then .offen else (match andereZwangsmittelErfolglos with | .ja => .ja | _ => .offen)
+def vorgehenNach35 (auftragErteilt auftragErfuellt : Bool) (andereZwangsmittelErfolglos : Wertung) : Wertung :=
+  if auftragErteilt && !auftragErfuellt then (match andereZwangsmittelErfolglos with | .ja => .ja | _ => .offen) else .offen
 
 /-- § 29 Abs 5: Die Länder haben für jedes Jahr längstens bis 31. März des folgenden Jahres zu berichten; Verfahrens- oder Zivilrechtsregel
     bleibt offen.
@@ -162,13 +172,15 @@ def bestellungVoraussetzung30 (gefahrEinhaltung sicherungVermoegensbindung : Wer
 def befristungZulaessig30 (bisherMonate neueMonate : Nat) : Bool := decide (neueMonate ≤ 12) && decide (bisherMonate + neueMonate ≤ 36)
 
 /-- § 30 Abs 1 Z 2 und Z 3: im Verfahren nach § 35 längstens bis zum Abschluss des Verfahrens nach § 36, nach § 35a längstens bis zur
-    Übernahme der Eigentumsrechte. Ist das Ereignis noch nicht eingetreten, läuft die Bestellung; am Tag des Ereignisses offen.
+    Übernahme der Eigentumsrechte. Ist das Ereignis noch nicht eingetreten, läuft die Bestellung; am Tag des Ereignisses offen. Ohne ein
+    Verfahren nach § 35 oder § 35a sagen Z 2 und 3 nichts.
 
     @key p30/abs1/z2 p30/abs1/z3 -/
-def nochZulaessig30 (tag : Datum) (ereignis : Option Datum) : Wertung :=
-  match ereignis with
-  | none => .ja
-  | some e => if Datum.lt tag e then .ja else if Datum.lt e tag then .nein else .offen
+def nochZulaessig30 (verfahrenNach35Oder35a : Bool) (tag : Datum) (ereignis : Option Datum) : Wertung :=
+  if !verfahrenNach35Oder35a then .offen
+  else match ereignis with
+    | none => .ja
+    | some e => if Datum.lt tag e then .ja else if Datum.lt e tag then .nein else .offen
 
 /-- Der Berufsstand des Regierungskommissärs. -/
 inductive Berufsstand30 where
@@ -226,18 +238,19 @@ inductive Geschaeft30 where
 def zustimmungsbeduerftig30 (g : Geschaeft30) : Bool := g != .sonstiges
 
 /-- § 30 Abs 2 Satz 1: Ohne Zustimmung vor Vertragsabschluss ist das Geschäft rechtsunwirksam (ja); die Zustimmung danach heilt nicht; am selben
-    Tag ist die Reihenfolge offen; für andere Geschäfte sagt der Absatz nichts.
+    Tag ist die Reihenfolge offen; für andere Geschäfte, und ohne bestellten Regierungskommissär, sagt der Absatz nichts.
 
     @key p30/abs2/z3/satz1 -/
-def unwirksamNach30 (g : Geschaeft30) (zustimmung : Option Datum) (vertragsabschluss : Datum) : Wertung :=
-  if !zustimmungsbeduerftig30 g then .offen
+def unwirksamNach30 (bestellt : Bool) (g : Geschaeft30) (zustimmung : Option Datum) (vertragsabschluss : Datum) : Wertung :=
+  if !bestellt || !zustimmungsbeduerftig30 g then .offen
   else match zustimmung with
     | none => .ja
     | some z => if Datum.lt z vertragsabschluss then .nein else if Datum.lt vertragsabschluss z then .ja else .offen
 
-/-- § 30 Abs 2 Z 3: Pflicht zur Zustimmung, sofern das Geschäft nicht geeignet ist, die Gefahr zu vergrößern (Wertung). -/
-def zustimmungGeboten30 (g : Geschaeft30) (geeignetGefahrZuVergroessern : Wertung) : Wertung :=
-  if zustimmungsbeduerftig30 g then Wertung.nicht geeignetGefahrZuVergroessern else .offen
+/-- § 30 Abs 2 Z 3: Pflicht des bestellten Kommissärs zur Zustimmung, sofern das Geschäft nicht geeignet ist, die Gefahr zu vergrößern
+    (Wertung). -/
+def zustimmungGeboten30 (bestellt : Bool) (g : Geschaeft30) (geeignetGefahrZuVergroessern : Wertung) : Wertung :=
+  if bestellt && zustimmungsbeduerftig30 g then Wertung.nicht geeignetGefahrZuVergroessern else .offen
 
 /-- Die Sitzungen nach § 30 Abs 2 letzter Satz. -/
 inductive Sitzung30 where
@@ -252,9 +265,7 @@ inductive Sitzung30 where
 /-- § 30 Abs 2 Z 3 Satz 2: Der Kommissär nimmt an diesen Sitzungen mit Rederecht teil.
 
     @key p30/abs2/z3/satz2 -/
-def rederecht30 : Sitzung30 → Wertung
-  | .sonstige => .offen
-  | _ => .ja
+def rederecht30 (bestellt : Bool) (s : Sitzung30) : Wertung := if bestellt && s != .sonstige then .ja else .offen
 
 /-- § 30 Abs 3: Die Vergütung steht in angemessenem Verhältnis zur Arbeit und zu den Aufwendungen (Wertung). -/
 def verguetungAngemessen30 (verhaeltnisZurArbeit verhaeltnisZuAufwendungen : Wertung) : Wertung :=
@@ -292,8 +303,15 @@ theorem befugnisse29 :
 
 /-- Stufenplan: Bescheid bei Nichtbefolgung, § 35 erst bei Nichterfüllung und erfolglosen Zwangsmitteln. -/
 theorem stufen29 :
-    behebungsbescheidGeboten29 false = .ja ∧ behebungsbescheidGeboten29 true = .offen ∧ vorgehenNach35 false .ja = .ja ∧
-    vorgehenNach35 false .nein = .offen ∧ vorgehenNach35 false .offen = .offen ∧ vorgehenNach35 true .ja = .offen := by decide
+    behebungsbescheidGeboten29 true false = .ja ∧ behebungsbescheidGeboten29 true true = .offen ∧
+    behebungsbescheidGeboten29 false false = .offen ∧ vorgehenNach35 true false .ja = .ja ∧ vorgehenNach35 true false .nein = .offen ∧
+    vorgehenNach35 true false .offen = .offen ∧ vorgehenNach35 true true .ja = .offen ∧ vorgehenNach35 false false .ja = .offen ∧
+    abstellungsauftrag39Abs18Z9 true true = .ja ∧ abstellungsauftrag39Abs18Z9 true false = .offen ∧
+    abstellungsauftrag39Abs18Z9 false true = .offen := by decide
+
+/-- Ohne Anordnung kein Bescheid, ohne Bescheidauftrag kein § 35: nie ja und nie nein. -/
+theorem stufen29_ohne_voraussetzung (b e : Bool) (w : Wertung) :
+    behebungsbescheidGeboten29 false b = .offen ∧ vorgehenNach35 false e w = .offen := ⟨rfl, rfl⟩
 
 /-- Länderbericht: 31. März 2024 war Ostersonntag, das Ende rückt auf den 2. April. -/
 theorem laenderbericht29_grenzen :
@@ -312,9 +330,14 @@ theorem einsicht29_faelle :
 theorem dauer30_grenzen :
     bestellungVoraussetzung30 .ja .ja = .ja ∧ bestellungVoraussetzung30 .ja .nein = .offen ∧ bestellungVoraussetzung30 .nein .nein = .offen ∧
     bestellungVoraussetzung30 .ja .offen = .offen ∧ befristungZulaessig30 0 12 = true ∧ befristungZulaessig30 0 13 = false ∧
-    befristungZulaessig30 24 12 = true ∧ befristungZulaessig30 25 12 = false ∧ nochZulaessig30 ⟨2026, 1, 1⟩ none = .ja ∧
-    nochZulaessig30 ⟨2026, 1, 1⟩ (some ⟨2026, 1, 2⟩) = .ja ∧ nochZulaessig30 ⟨2026, 1, 2⟩ (some ⟨2026, 1, 2⟩) = .offen ∧
-    nochZulaessig30 ⟨2026, 1, 3⟩ (some ⟨2026, 1, 2⟩) = .nein := by decide
+    befristungZulaessig30 24 12 = true ∧ befristungZulaessig30 25 12 = false ∧ nochZulaessig30 true ⟨2026, 1, 1⟩ none = .ja ∧
+    nochZulaessig30 true ⟨2026, 1, 1⟩ (some ⟨2026, 1, 2⟩) = .ja ∧ nochZulaessig30 true ⟨2026, 1, 2⟩ (some ⟨2026, 1, 2⟩) = .offen ∧
+    nochZulaessig30 true ⟨2026, 1, 3⟩ (some ⟨2026, 1, 2⟩) = .nein ∧ nochZulaessig30 false ⟨2026, 1, 1⟩ none = .offen := by decide
+
+/-- Ohne Verfahren nach § 35 oder § 35a und ohne bestellten Kommissär nie ja und nie nein. -/
+theorem kommissaer30_ohne_voraussetzung (t v : Datum) (e z : Option Datum) (g : Geschaeft30) (w : Wertung) (s : Sitzung30) :
+    nochZulaessig30 false t e = .offen ∧ unwirksamNach30 false g z v = .offen ∧ zustimmungGeboten30 false g w = .offen ∧
+    rederecht30 false s = .offen := ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Person, Form und Wirkung der Bescheide. -/
 theorem kommissaer30_person :
@@ -331,16 +354,16 @@ theorem zustimmung30_grenzen :
     zustimmungsbeduerftig30 .nach9aAbs2a = true ∧ zustimmungsbeduerftig30 .zustimmungspflichtigNachGesetz = true ∧
     zustimmungsbeduerftig30 .zustimmungspflichtigNachSatzung = true ∧
     zustimmungsbeduerftig30 .zustimmungspflichtigDurchAufsichtsrat = true ∧ zustimmungsbeduerftig30 .sonstiges = false ∧
-    unwirksamNach30 .nach7Abs1a none ⟨2026, 1, 2⟩ = .ja ∧ unwirksamNach30 .nach7Abs1a (some ⟨2026, 1, 1⟩) ⟨2026, 1, 2⟩ = .nein ∧
-    unwirksamNach30 .nach7Abs1a (some ⟨2026, 1, 3⟩) ⟨2026, 1, 2⟩ = .ja ∧
-    unwirksamNach30 .nach7Abs1a (some ⟨2026, 1, 2⟩) ⟨2026, 1, 2⟩ = .offen ∧ unwirksamNach30 .sonstiges none ⟨2026, 1, 2⟩ = .offen ∧
-    zustimmungGeboten30 .nach9aAbs2 .nein = .ja ∧ zustimmungGeboten30 .nach9aAbs2 .ja = .nein ∧
-    zustimmungGeboten30 .nach9aAbs2 .offen = .offen ∧ zustimmungGeboten30 .sonstiges .nein = .offen := by decide
+    unwirksamNach30 true .nach7Abs1a none ⟨2026, 1, 2⟩ = .ja ∧ unwirksamNach30 true .nach7Abs1a (some ⟨2026, 1, 1⟩) ⟨2026, 1, 2⟩ = .nein ∧
+    unwirksamNach30 true .nach7Abs1a (some ⟨2026, 1, 3⟩) ⟨2026, 1, 2⟩ = .ja ∧
+    unwirksamNach30 true .nach7Abs1a (some ⟨2026, 1, 2⟩) ⟨2026, 1, 2⟩ = .offen ∧ unwirksamNach30 true .sonstiges none ⟨2026, 1, 2⟩ = .offen ∧
+    zustimmungGeboten30 true .nach9aAbs2 .nein = .ja ∧ zustimmungGeboten30 true .nach9aAbs2 .ja = .nein ∧
+    zustimmungGeboten30 true .nach9aAbs2 .offen = .offen ∧ zustimmungGeboten30 true .sonstiges .nein = .offen := by decide
 
 /-- Kommissär: Befugnisse, Rederecht, Vergütung mit Kosten wie § 28 Abs 9, Firmenbuch. -/
 theorem kommissaer30_folgen :
     kommissaerBefugt30 true (some .maengelAbstellungAnordnen) = .ja ∧ kommissaerBefugt30 false (some .maengelAbstellungAnordnen) = .offen ∧
-    rederecht30 .generalversammlung = .ja ∧ rederecht30 .aufsichtsratssitzung = .ja ∧ rederecht30 .sonstige = .offen ∧
+    rederecht30 true .generalversammlung = .ja ∧ rederecht30 true .aufsichtsratssitzung = .ja ∧ rederecht30 true .sonstige = .offen ∧ rederecht30 false .generalversammlung = .offen ∧
     verguetungAngemessen30 .ja .ja = .ja ∧ verguetungAngemessen30 .nein .ja = .nein ∧ verguetungAngemessen30 .ja .nein = .nein ∧
     verguetungTraegtBauvereinigung30 true = .ja ∧ verguetungTraegtBauvereinigung30 false = .offen ∧
     firmenbuchVeranlassen30 .einleitungVerfahren = .ja ∧ firmenbuchVeranlassen30 .eintragungBestellung = .ja ∧
