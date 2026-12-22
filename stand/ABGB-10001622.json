@@ -216,7 +216,9 @@
         "AustrianLawLean/StmkLBG/Fristen.lean",
         "AustrianLawLean/VerG/Mitgliedschaft.lean",
         "AustrianLawLean/ZivMediatG/Eintragung.lean",
-        "AustrianLawLean/ZivMediatG/Pflichten.lean"
+        "AustrianLawLean/ZivMediatG/Pflichten.lean",
+        "AustrianLawLean/OoeLBG/Fristen.lean",
+        "AustrianLawLean/BgldLBG/Fristen.lean"
       ],
       "notiz": "Abs 1 zitiert"
     },
@@ -245,7 +247,10 @@
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
         "AustrianLawLean/VerG/Mitgliedschaft.lean",
-        "AustrianLawLean/ZustG/Uebersendung.lean"
+        "AustrianLawLean/ZustG/Uebersendung.lean",
+        "AustrianLawLean/StmkLBG/Fristen.lean",
+        "AustrianLawLean/OoeLBG/Fristen.lean",
+        "AustrianLawLean/BgldLBG/Fristen.lean"
       ]
     },
     {
