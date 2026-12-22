@@ -42,7 +42,23 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0 Treffer) und `ris.py judikatur --suchworte "Feuerwehr Kostenersatz Einsatz" --gericht Justiz` (0 Treffer); zu §§ 14 bis 16 W-FWG wurde nichts gefunden (die Abkürzung, unter der das RIS die Norm führt, kann abweichen). Dieses Modul trifft keine Rechtsprechungsaussage. Am 22. Dezember 2026 zusätzlich beim OGH (Rechtssätze) mit den Suchworten ‚Feuerwehr Kostenersatz‘ und ‚Feuerwehreinsatz Kosten‘ gesucht: keine Treffer.
+Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0 Treffer) und `ris.py judikatur --suchworte "Feuerwehr Kostenersatz Einsatz" --gericht Justiz` (0 Treffer); zu §§ 14 bis 16 W-FWG wurde nichts gefunden (die Abkürzung, unter der das RIS die Norm führt, kann abweichen). Am 22. Dezember 2026 zusätzlich beim OGH (Rechtssätze) mit den Suchworten ‚Feuerwehr Kostenersatz‘ und ‚Feuerwehreinsatz Kosten‘ gesucht: keine Treffer, und beim VwGH zur Norm `FeuerwehrG Wr §15`: sieben Treffer (1966 bis 1984). Gelesene Rechtssätze (wo keine ECLI steht, nennt die RIS-Seite keine):
+
+* VwGH 27. 3. 1984, 83/05/0009 (RIS `JWR_1983050009_19840327X01`), zum ‚Wiener FeuerwehrG‘ in der damaligen Fassung: »Nur in diesen Fällen, in denen nach § 15 Abs 2 grundsätzlich Kostenlosigkeit vorgesehen ist, kann nach § 15 Abs 4 bei vorsätzlicher oder grob fahrlässiger Herbeiführung ein Kostenersatz vorgeschrieben werden.« Ebenda zum Notstand: »Als öffentlicher Notstand kann dabei nur angesehen werden, was eine Gemeingefahr herbeigeführt hat, wie Erdbeben, Überschwemmungen udgl.« Das Modell folgt dem (`ersatzMoeglich`).
+* VwGH 18. 11. 1966, 0925/66: Vorsatz oder grobe Fahrlässigkeit ist erst zu prüfen, wenn die Verursachung feststeht (die Eingabe `vorsatzOderGrobeFahrlaessigkeit` meint beides zusammen). VwGH 7. 9. 1979, 0539/79 (ECLI:AT:VWGH:1979:1979000539.X01): Die Haftung richtet sich gegen den Verursacher; ein Dritter haftet nur nach anderen Bestimmungen.
+* VwGH 21. 10. 1977, 0612/77: Eine Feuerwehrgebühr für eine Hilfeleistung setzt ein Ersuchen voraus (nicht modelliert: `Kosten.gebuehrMoeglich` sagt nur, dass der Gemeinderat eine Gebühr festsetzen kann, nicht, wer sie schuldet).
+* VwGH 3. 10. 1978, 1549/78: Das Entfernen eines verkehrsbehindernd abgestellten Fahrzeugs ist eine Maßnahme nach § 89a StVO; deren Kosten richten sich nach der StVO, nicht nach dem Feuerwehrgesetz (nicht modelliert).
+
+## Spannungen
+
+### Kostenersatz bei Verschulden nur in den Fällen der Kostenlosigkeit
+**Art:** Höchstgericht
+
+**Wortlaut:** § 15 Abs 4 W-FWG „Wurde eine Feuerwehraktion durch vorsätzliches oder grob fahrlässiges Verhalten einer Person verursacht“ (`LWI40012579`); eine Beschränkung auf die Fälle des Abs 2 steht dort nicht.
+
+**Rechtsprechung:** VwGH 27. 3. 1984, 83/05/0009 (damalige Fassung): »Nur in diesen Fällen, in denen nach § 15 Abs 2 grundsätzlich Kostenlosigkeit vorgesehen ist, kann nach § 15 Abs 4 bei vorsätzlicher oder grob fahrlässiger Herbeiführung ein Kostenersatz vorgeschrieben werden.«
+
+**Modell:** folgt der Entscheidung: Bei `Hilfeleistung.sonstige` trägt Verschulden keinen Ersatz (`ersatz_verschulden_sonstige_nein`). Zum missbräuchlichen Herbeirufen (§ 15 Abs 4 Satz 2) sagt der Rechtssatz nichts.
 
 ## Befunde
 
@@ -53,7 +69,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0
   beträgt bei den drei modellierten Übertretungen höchstens sechs, zwei und zwei Wochen (`ersatzfreiheit_beispiele`). Bei den Mitgliederpflichten
   kann bei besonders erschwerenden Umständen statt der Geldstrafe eine Freiheitsstrafe bis zum selben Ausmaß verhängt werden (§ 16 Abs 2 Satz 2; nicht modelliert).
 * **Kostenlos bleibt die Hilfe bei Brand, Notstand, Zwangslage und Leichenbergung:** Für jede andere Hilfeleistung kann
-  der Gemeinderat eine Gebühr festsetzen; wie hoch, sagt das Gesetz nicht und das Modell auch nicht (`Kosten.gebuehrMoeglich`). Kostenlos heißt das vorbehaltlich des § 15 Abs 4: Wer die Aktion vorsätzlich oder grob fahrlässig verursacht oder die Feuerwehr missbräuchlich ruft, kann trotzdem zum Ersatz herangezogen werden (`ersatzMoeglich`).
+  der Gemeinderat eine Gebühr festsetzen; wie hoch, sagt das Gesetz nicht und das Modell auch nicht (`Kosten.gebuehrMoeglich`). Kostenlos heißt das vorbehaltlich des § 15 Abs 4: Wer die Aktion vorsätzlich oder grob fahrlässig verursacht oder die Feuerwehr missbräuchlich ruft, kann trotzdem zum Ersatz herangezogen werden (`ersatzMoeglich`); wegen Verschuldens nach VwGH 83/05/0009 aber nur in den Fällen des Abs 2 (`ersatz_verschulden_sonstige_nein`).
 * **Der Umfang des Ersatzes hängt vom Grund ab (`ersatz_beispiele`):** Bei vorsätzlicher oder grob fahrlässiger Verursachung können „alle Kosten“ auferlegt werden, bei missbräuchlichem Herbeirufen nur „die Kosten der Ausrückung“ (§ 15 Abs 4); „kann“ ist Ermessen der Behörde.
 
 ## Nicht modelliert
@@ -134,7 +150,7 @@ inductive Hilfeleistung where
   | befreiungZwangslage
   /-- Brand. -/
   | brand
-  /-- Anderer öffentlicher Notstand. -/
+  /-- Anderer öffentlicher Notstand: nur, »was eine Gemeingefahr herbeigeführt hat, wie Erdbeben, Überschwemmungen udgl.« (VwGH 83/05/0009); die Einordnung ist Sache des Aufrufers. -/
   | andererNotstand
   /-- Bergung von Leichen. -/
   | leichenbergung
@@ -169,23 +185,34 @@ inductive Ersatzumfang where
   | ausrueckung
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 4: Kann die Verursacherin oder der Verursacher zum Ersatz in diesem Umfang herangezogen werden? Ein `ja` heißt: Die Behörde kann Ersatz vorschreiben (Ermessen nicht modelliert). Der Umfang folgt dem Grund: alle Kosten bei Verschulden, nur die Ausrückung bei Missbrauch.
+/-- § 15 Abs 4: Kann die Verursacherin oder der Verursacher zum Ersatz in diesem Umfang herangezogen werden? Der Ersatz wegen Verschuldens nur bei den in Abs 2 kostenlosen Hilfeleistungen (VwGH 83/05/0009, siehe Dateikopf). Ein `ja` heißt: Die Behörde kann Ersatz vorschreiben (Ermessen nicht modelliert). Der Umfang folgt dem Grund: alle Kosten bei Verschulden, nur die Ausrückung bei Missbrauch.
     Ein `nein` beim Umfang „alle Kosten“ sagt nichts über die Kosten der Ausrückung. -/
-def ersatzMoeglich (umfang : Ersatzumfang) (vorsatzOderGrobeFahrlaessigkeit missbraeuchlichesHerbeirufen : Wertung) : Wertung :=
+def ersatzMoeglich (h : Hilfeleistung) (umfang : Ersatzumfang) (vorsatzOderGrobeFahrlaessigkeit missbraeuchlichesHerbeirufen : Wertung) : Wertung :=
+  let verschulden := match h with
+    | .sonstige => .nein
+    | _ => vorsatzOderGrobeFahrlaessigkeit
   match umfang with
-  | .alleKosten => vorsatzOderGrobeFahrlaessigkeit
-  | .ausrueckung => Wertung.oder vorsatzOderGrobeFahrlaessigkeit missbraeuchlichesHerbeirufen
+  | .alleKosten => verschulden
+  | .ausrueckung => Wertung.oder verschulden missbraeuchlichesHerbeirufen
 
 /-- Befund: Wo alle Kosten auferlegt werden können, können es erst recht die der Ausrückung. -/
-theorem ersatz_alle_dann_ausrueckung (v m : Wertung) : ersatzMoeglich .alleKosten v m = .ja → ersatzMoeglich .ausrueckung v m = .ja := by
+theorem ersatz_alle_dann_ausrueckung (h : Hilfeleistung) (v m : Wertung) :
+    ersatzMoeglich h .alleKosten v m = .ja → ersatzMoeglich h .ausrueckung v m = .ja := by
+  cases h <;> cases v <;> cases m <;> decide
+
+example := ersatz_alle_dann_ausrueckung .brand .ja .nein
+
+/-- Befund (VwGH 83/05/0009): Bei einer Hilfeleistung, die nicht unter § 15 Abs 2 fällt, trägt auch feststehendes Verschulden keinen Ersatz aller Kosten. -/
+theorem ersatz_verschulden_sonstige_nein (v m : Wertung) : ersatzMoeglich .sonstige .alleKosten v m = .nein := by
   cases v <;> cases m <;> decide
 
-example := ersatz_alle_dann_ausrueckung .ja .nein
+example := ersatz_verschulden_sonstige_nein .ja .nein
 
-/-- Beispiel (alle Ausgänge): Bloßer Missbrauch reicht für die Ausrückung (`ja`), nicht für alle Kosten (`nein`); offenes Verschulden bleibt `offen`. -/
+/-- Beispiel (alle Ausgänge): Bloßer Missbrauch reicht für die Ausrückung (`ja`), nicht für alle Kosten (`nein`); Verschulden beim Brand trägt alle Kosten (`ja`), offenes Verschulden bleibt `offen`. -/
 theorem ersatz_beispiele :
-    ersatzMoeglich .ausrueckung .nein .ja = .ja ∧ ersatzMoeglich .alleKosten .nein .ja = .nein ∧ ersatzMoeglich .alleKosten .offen .nein = .offen ∧
-    ersatzMoeglich .ausrueckung .nein .nein = .nein := by
+    ersatzMoeglich .brand .ausrueckung .nein .ja = .ja ∧ ersatzMoeglich .brand .alleKosten .nein .ja = .nein ∧
+    ersatzMoeglich .brand .alleKosten .ja .nein = .ja ∧ ersatzMoeglich .brand .alleKosten .offen .nein = .offen ∧
+    ersatzMoeglich .brand .ausrueckung .nein .nein = .nein ∧ ersatzMoeglich .sonstige .ausrueckung .ja .nein = .nein := by
   decide
 
 /-! ## § 16: Strafrahmen -/

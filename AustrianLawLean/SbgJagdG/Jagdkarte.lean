@@ -49,6 +49,10 @@ zur Norm. Die Trefferlisten sind nicht vollständig ausgewertet. Gelesen:
   (ECLI:AT:VWGH:2024:RA2023030081.L01), beide zu § 44 Abs 1 Z 4: Für die Prognose ist das bisherige Verhalten heranzuziehen; nach
   Ra 2023/03/0081 kann auch ein einmaliger schwerer Verstoß sie rechtfertigen. Das Modell gibt Z 4 als `Wertung` vor und entscheidet
   sie nicht.
+* Ebenfalls gelesen: VwGH 3. 2. 2021, Ra 2020/03/0128 (ECLI:AT:VWGH:2021:RA2020030128.L03), zu § 44 Abs 1 Z 3: Die Entziehung setzt eine Bestrafung voraus
+  (im Modell ist Z 3 die Tatsache der Bestrafung). VwGH 21. 1. 1987, 86/03/0171: Die Jahresjagdkarte setzt den vorher erfolgten
+  Erlag des Jahresbeitrages voraus (§ 42 Abs 2 Z 4, Tatsache im Modell). VwGH 6. 11. 1997, 96/20/0405, zum Waffenverbot (nicht modelliert).
+  Zu 99/03/0407 und 96/03/0371 führt das RIS keinen Rechtssatz (»Kein RS.«); die Volltexte sind nicht gelesen.
 
 Zur Verbindung ‚oder‘ in § 44 Abs 1 Z 1 ist keine Entscheidung gelesen; die Lesarten bleiben offen.
 

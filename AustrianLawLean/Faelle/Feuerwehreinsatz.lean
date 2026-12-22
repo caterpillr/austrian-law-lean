@@ -29,7 +29,7 @@ Dürfen A und B beitreten, und wo? Wer zahlt das Auspumpen? Muss die Feuerwehr i
   aktiv geeignet; in Tirol endet der aktive Dienst mit dem Jahr, in dem das 65. Lebensjahr vollendet wird, also Ende 2027.
 * **Kosten des Auspumpens (`keller_kosten`):** Im Burgenland sind bei Elementarereignissen nur die Erstmaßnahmen kostenfrei; das spätere Auspumpen ist Tätigkeit im Interesse der Hausbesitzerin, alle Kosten sind zu ersetzen (§ 64 Abs 1 Bgld. FwG 2019).
   In Tirol sind Einsätze bei Elementarereignissen kostenfrei (§ 26 Abs 3 LFG 2001); dass das spätere Auspumpen noch darunter fällt, ist als **Anwendung** angenommen. In Wien ist die Hilfeleistung bei „anderen öffentlichen Notständen“ kostenlos (§ 15 Abs 2 W-FWG); ob ein Unwetter, das einen Keller flutet, ein öffentlicher Notstand ist, ist
-  hier als **Anwendung** angenommen.
+  hier als **Anwendung** angenommen (nach VwGH 83/05/0009 nur bei Gemeingefahr, etwa bei einer Überschwemmung, nicht bei einem einzelnen Keller ohne sie).
 * **Hilfe über die Gemeindegrenze (`hilfe_25_km`):** In Tirol besteht die unentgeltliche Pflicht nur bis 20 Kilometer, es sei denn, die Landesregierung hat für die Feuerwehr bis zu 30 Kilometer angeordnet; in Salzburg gilt die Pflicht bis 30 Kilometer. Bei 25 Kilometern also
   Salzburg ja, Tirol nur bei Anordnung.
 

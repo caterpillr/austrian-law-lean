@@ -46,6 +46,12 @@ Abgefragt am 22. Dezember 2026 beim VwGH (Normen `JagdG Krnt 2000 §37` und `§3
   Prüfung der Verläßlichkeit. Im Modell ist lit j Teil der Tatsache `ausgeschlossenNach38`.
 * VwGH 20. 9. 2022, Ra 2021/03/0157 (ECLI:AT:VWGH:2022:RA2021030157.L01 und L02), zu § 37 Abs 7: Für die Gleichwertigkeit einer
   Ausbildung oder ausländischen Prüfung zählt der heutige Stand. Das Modell nimmt das Ergebnis als Tatsache `eignungUndKenntnisse`.
+* VwGH 12. 9. 2006, 2003/03/0035, zu § 37 Abs 7 lit c: Ein Kursbesuch ohne Nachweis der Jagdprüfung und eine Tiroler Jagdkarte genügen
+  angesichts der anderen Voraussetzungen in Kärnten nicht; auch das ist die Tatsache `eignungUndKenntnisse`.
+* VwGH 26. 4. 2011, 2011/03/0067 (Rechtssätze X02, X03): § 39 sieht für die Entziehung keine Befristung vor, und den Fällen des § 38 Abs 1
+  lit i und j fehlt eine zeitliche Befristung (Teil der Tatsache `ausgeschlossenNach38`; die Entziehung ist nicht modelliert).
+* VwGH 5. 7. 2000, 2000/03/0154, und VwGH 10. 3. 1982, 81/03/0201 (ECLI:AT:VWGH:1982:1981030201.X05), beide zum Kärntner Jagdgesetz 1978: zur Prüfung eines körperlichen
+  oder geistigen Mangels und der Verläßlichkeit; Gesetz der früheren Fassung, das Modell stützt sich nicht darauf.
 
 Zur Frage, ob die Prognose des § 37 Abs 4 lit b auch beim Verstoß gegen die Weidgerechtigkeit nötig ist, ist keine Entscheidung
 gelesen. Eine Abfrage beim Landesverwaltungsgericht Kärnten ist nicht erfolgt.
