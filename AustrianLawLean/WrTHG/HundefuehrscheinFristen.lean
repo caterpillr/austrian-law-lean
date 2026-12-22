@@ -1,5 +1,6 @@
 import AustrianLawLean.WrTHG.Hundefuehrschein
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Wiener Hundeführschein im Kalender: Frist nach der Aufnahme, Wiederholungsfenster, Wiederholung nach Nichtbestehen, Maulkorbverstoß (§ 5a Abs 4, 8, 8a, 12)
@@ -65,7 +66,8 @@ mindestens sechsmonatigen Hundes in Wien erfüllt sind“.
 **Modell:** folgt als Lesart dieser Bemerkung (`halterFristEnde`, Beginn am späteren der beiden Tage); die Gegenlesart, die nur auf den
 Tag der Aufnahme schaut, ist `halterFristEndeAbAufnahme`. Für einen Welpen, der am 1. März 2026 geboren und am 15. Mai 2026 aufgenommen
 wird, endet die Frist nach der Lesart des Modells am 1. Dezember 2026, nach der Gegenlesart schon am 15. August 2026, also bevor der Hund sechs Monate alt
-ist (`welpe_lesarten`).
+ist (`welpe_lesarten`). Eine frühere Fassung des Abs 4 (`LWI40010416`) sagte ‚frühestens jedoch ab dem sechsten Lebensmonat des
+Hundes‘; sie gilt nicht mehr.
 
 ## Befunde
 
@@ -104,7 +106,10 @@ Modell leer).
   Prüferin anordnet (Abs 8 Satz 3); die zehn Trainingsstunden vor der Anmeldung (Abs 8 Satz 2, Abs 8a Satz 1).
 * Was gilt, wenn die Wiederholung im Fenster nach Abs 8 nicht bestanden wird und die sechs Monate des Abs 8a über das Ende des Fensters
   hinausreichen.
-* Sonn- und Feiertage am Fristende.
+* Eine Verschiebung des Fristendes an freien Tagen ist eine Lesart: `rechtzeitig`, `erforderlichAm`, `imFenster`, `wiederholungBis` und
+  `maulkorbFolgeAm` rechnen das rechnerische Ende; `rechtzeitigW` und `maulkorbFolgeW` führen beide Enden.
+* Der zeitliche Geltungsbereich der Fassungen und Übergangsrecht (§ 15): Das Modell rechnet die geltende Fassung auch für frühere
+  Prüfungstage.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -135,6 +140,23 @@ def halterFristEndeAbAufnahme (aufnahme : Datum) : Datum := aufnahme.plusMonate 
 
 /-- § 5a Abs 4 Satz 1: Prüfung am Tag `bestanden` rechtzeitig, also spätestens am letzten Tag der Frist. -/
 def rechtzeitig (geb aufnahme bestanden : Datum) : Bool := Datum.le bestanden (halterFristEnde geb aufnahme)
+
+/-- Rechtzeitigkeit mit offener Verschiebung: `ja` bis zum rechnerischen Ende `ende`, `nein` nach dem spätesten Ende (nächster Werktag,
+    Tage wie § 33 Abs 2 AVG), dazwischen `offen`. **Lesart:** Ob §§ 902, 903 ABGB oder § 33 AVG diese Fristen verlängern, sagt das
+    Gesetz nicht. -/
+def rechtzeitigW (ende tag : Datum) : Grundlagen.Wertung.Wertung :=
+  (Grundlagen.Fristende.Ende.aus ende.toTag
+    ((Grundlagen.Fristende.Fristfunktion.handlung .avg33).ende (Grundlagen.Fristende.argKalender .offen) ende.toTag).spaet).rechtzeitig tag.toTag
+
+/-- Die Halterfrist eines am 15. Dezember 2025 geborenen, am 15. August 2026 aufgenommenen Hundes endet am Sonntag, 15. November
+    2026: Am Montag, 16. November, ist offen, ob die Prüfung noch rechtzeitig ist; die Rechnung ohne Verschiebung sagt nein. -/
+theorem halterfrist_sonntag :
+    halterFristEnde ⟨2025, 12, 15⟩ ⟨2026, 8, 15⟩ = ⟨2026, 11, 15⟩ ∧
+    rechtzeitig ⟨2025, 12, 15⟩ ⟨2026, 8, 15⟩ ⟨2026, 11, 16⟩ = false ∧
+    rechtzeitigW ⟨2026, 11, 15⟩ ⟨2026, 11, 15⟩ = .ja ∧
+    rechtzeitigW ⟨2026, 11, 15⟩ ⟨2026, 11, 16⟩ = .offen ∧
+    rechtzeitigW ⟨2026, 11, 15⟩ ⟨2026, 11, 17⟩ = .nein := by
+  decide +kernel
 
 /-- § 5a Abs 4 Satz 1, nach VGW-001/042/9497/2025: Am `stichtag` ist der Hundeführschein „erforderlich“, wenn die Dreimonatsfrist
     abgelaufen ist, also der Stichtag nach ihrem letzten Tag liegt. -/
@@ -382,6 +404,16 @@ def maulkorbFolgeAm (erster : Datum) (zweiter nachweis : Option Datum) (stichtag
       else Datum.le stichtag (nachweisBis erster)
     | none => Datum.le stichtag (nachweisBis erster)
   Hundefuehrschein.maulkorbFolge weitere rechtzeitigBisher
+
+/-- § 5a Abs 12 Satz 5 mit offener Verschiebung: `none`, wenn der Nachweis (oder ohne Nachweis der Stichtag) nach dem rechnerischen
+    Ende liegt, aber nicht nach dem verschobenen; sonst das Ergebnis von `maulkorbFolgeAm`. -/
+def maulkorbFolgeW (erster : Datum) (zweiter nachweis : Option Datum) (stichtag : Datum) :
+    Option Hundefuehrschein.MaulkorbFolge :=
+  if rechtzeitigW (nachweisBis erster) (nachweis.getD stichtag) = .offen then none
+  else some (maulkorbFolgeAm erster zweiter nachweis stichtag)
+
+/-- Erster Verstoß am 14. März 2026: Das Ende, 14. Juni, ist ein Sonntag; ein Nachweis am Montag ist nicht sicher verspätet. -/
+example : maulkorbFolgeW ⟨2026, 3, 14⟩ none (some ⟨2026, 6, 15⟩) ⟨2026, 7, 1⟩ = none := by decide +kernel
 
 /-- **Befund (§ 5a Abs 12 Satz 6): „binnen 2 Jahren“ in Tagen.** Für jeden gültigen ersten und zweiten Verstoß ab 2000: Liegt der zweite
     nach dem ersten und höchstens 730 Tage danach, ist er „binnen 2 Jahren“; liegt er 732 Tage oder mehr danach, nicht (aus

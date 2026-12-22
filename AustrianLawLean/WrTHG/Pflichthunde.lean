@@ -33,11 +33,16 @@ Quelle aller Normzitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur --suchworte "hundeführscheinpflichtig"` beim VwGH (0 Treffer) und bei den Landesverwaltungsgerichten
-(28 Treffer, alle Verwaltungsgericht Wien), `--suchworte "Tierhaltegesetz hundeführscheinpflichtigen"` beim VfGH (0 Treffer),
-`ris.py judikatur "TierhalteG Wr §5a"` beim VwGH (0 Treffer), `"TierhalteG Wr §5a Abs10"` und `--suchworte "Festlegung von
-hundeführscheinpflichtigen Hunden"` beim Verwaltungsgericht Wien (Abfragen vom 11. 12. 2026). Eine Entscheidung eines
-Höchstgerichts zu § 5a Abs 2 oder 10 und zur Verordnung ist nicht gefunden. Die folgenden Erkenntnisse des Verwaltungsgerichts Wien
+**VfGH 9. 3. 2011, G60/10, V80/10** (`ECLI:AT:VFGH:2011:G60.2010`; zur Fassung LGBl. Nr. 29/2010): Die Anträge auf Aufhebung des
+§ 5a Abs 1 und 2 und des Wortes ‚American Staffordshire Terrier‘ in § 1 der Verordnung wurden abgewiesen, die übrigen Anträge
+zurückgewiesen. Abs 2 bestimmt den Verordnungsinhalt hinreichend (Punkte 2.1.3 bis 2.1.5). Zur Auslegung der Kreuzungen oder zu
+Abs 10 ist daraus nichts übernommen.
+
+Abgefragt: `ris.py judikatur --suchworte "hundeführscheinpflichtig"` in den Rechtssätzen beim VwGH (0 Treffer) und bei den
+Landesverwaltungsgerichten (28 Treffer, alle Verwaltungsgericht Wien), `"TierhalteG Wr §5a"` beim VwGH (0 Treffer),
+`"TierhalteG Wr §5a Abs10"` und `--suchworte "Festlegung von hundeführscheinpflichtigen Hunden"` beim Verwaltungsgericht Wien
+(11. 12. 2026); `--suchworte "Hundeführschein" --entscheidungstexte` beim VfGH (3 Treffer, 22. 12. 2026; die beiden anderen betreffen
+Niederösterreich). Die Entscheidungstexte des VwGH sind nicht durchsucht. Die folgenden Erkenntnisse des Verwaltungsgerichts Wien
 (eines Landesverwaltungsgerichts, kein Höchstgericht) sind im Volltext gelesen:
 
 * **VGW-001/016/11933/2021, 22. 9. 2021** (`ECLI:AT:LVWGWI:2021:VGW.001.016.11933.2021`): Ein Hund, den drei Amtstierärzte als
@@ -80,12 +85,10 @@ Höchstgerichts zu § 5a Abs 2 oder 10 und zur Verordnung ist nicht gefunden. Di
   nur ein fachtierärztliches Gutachten, das der Halter beibringt, widerlegt das. In der Gegenrichtung gilt das nicht: Ohne
   Anhaltspunkte entscheidet im Modell die Abstammung (`ohne_anhaltspunkte_abstammung`, Annahme 4). Die Einstufung ist monoton in beiden Wertungen
   (`einstufung_monoton`): Wer eine offene Wertung später entscheidet, ändert kein schon feststehendes Ergebnis.
-* **Verordnungsgeber (Befund aus dem Wortlaut):** Die Verordnung stammt von der Landesregierung (2010), wie es § 5a Abs 2 damals vorsah
-  (Fassung vom 1. Jänner 2018: „Die Landesregierung“); die geltende Fassung von Abs 2 nennt den Magistrat. Die Verordnung steht im RIS
-  unverändert als geltend. Abs 2 nennt den Magistrat spätestens in der Fassung vom 1. März 2019 (`LWI40013313`). Das Verwaltungsgericht
-  Wien wendet die Verordnung unter der neuen Fassung an: VGW-001/016/11933/2021 zitiert Abs 2 mit „hat der Magistrat der Stadt Wien
-  durch Verordnung festzulegen“ und nennt dann „Die – auf Grund des § 5a Abs. 2 Wiener Tierhaltegesetz erlassene – Verordnung der Wiener
-  Landesregierung“. Ob eine Neuerlassung durch den Magistrat nötig wäre, untersucht das Modell nicht.
+* **Verordnungsgeber:** Die Verordnung wurde 2010 von der Landesregierung erlassen; § 5a Abs 2 nennt heute den Magistrat. Nach § 15
+  Abs 8 Wiener Tierhaltegesetz bleiben die Verordnungen „über die Festlegung von hundeführscheinpflichtigen Hunden, LGBl. für Wien
+  Nr. 33/2010“ und die Hundeführscheinverordnung „jeweils als Verordnungen des Magistrates“ (`LWI40015515`, Zitate gekürzt); eine
+  Neuerlassung ist dafür nicht nötig.
 
 **Annahmen:** (1) Die Abstammung ist eine Eingabe (Stammbaum oder Feststellung); ob sie stimmt, prüft das Modell nicht. (2) Ein Hund
 „dieser Hunde“ ist im Modell ein Hund, dessen angegebene Vorfahren alle gelisteten Rassen angehören (reinrassig oder untereinander
@@ -97,6 +100,8 @@ Erscheinungsbild des Hundes vorzunehmen“, und regelt in Satz 2 nur den Fall mi
 
 ## Nicht modelliert
 
+* Die Übergangsbestimmungen des § 15 außer Abs 8.
+
 * Das Zuchtverbot (§ 5a Abs 13) und die Frage, ob es auch Kreuzungen erfasst.
 * Wie die Behörde das Erscheinungsbild prüft (Amtstierarzt, Organ der Hundestaffel) und welche Anforderungen ein fachtierärztliches
   Gutachten erfüllen muss.
@@ -106,7 +111,7 @@ Erscheinungsbild des Hundes vorzunehmen“, und regelt in Satz 2 nur den Fall mi
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 5a Abs 2 und 10 Wiener Tierhaltegesetz, Verordnung LGBl. Nr. 33/2010 (zwölf Rassen und Kreuzungen), Verwaltungsgericht Wien | `kreuzung_mit_gelistetem_ja`, `nein_gdw`, `offen_nur_spaetere_generation`, `erscheinungsbild_vor_abstammung`, `einstufung_monoton`
+-- Modultabelle: § 5a Abs 2 und 10 Wiener Tierhaltegesetz, Verordnung LGBl. Nr. 33/2010 (zwölf Rassen und Kreuzungen), Verwaltungsgericht Wien | `kreuzung_mit_gelistetem_ja`, `nein_gdw`, `offen_nur_spaetere_generation`, `einstufung_monoton`, `einstufung_lesarten`
 
 namespace AustrianLawLean.WrTHG.Pflichthunde
 
@@ -308,15 +313,15 @@ def einstufung (abstammung anhaltspunkte : Wertung) (gutachtenGegenteil : Bool) 
   if gutachtenGegenteil then .nein else Wertung.oder anhaltspunkte abstammung
 
 /-- **Befund (§ 5a Abs 10 Satz 2, VGW-001/004/4420/2018):** Ergibt das Erscheinungsbild Anhaltspunkte und legt der Halter kein
-    Gutachten vor, gilt der Hund als hundeführscheinpflichtig, für jede Abstammung. -/
+    Gutachten vor, gilt der Hund als hundeführscheinpflichtig, für jede Abstammung. (ausgewiesen: entfaltet die Definition) -/
 theorem anhaltspunkte_ohne_gutachten (abstammung : Wertung) : einstufung abstammung .ja false = .ja := by
   cases abstammung <;> rfl
 
 /-- **Befund (§ 5a Abs 10 Satz 2, letzter Halbsatz):** Ein fachtierärztliches Gutachten, das den Abs-2-Hund ausschließt, entscheidet,
-    für jede Abstammung und jedes Erscheinungsbild. -/
+    für jede Abstammung und jedes Erscheinungsbild. (ausgewiesen: entfaltet die Definition) -/
 theorem gutachten_entscheidet (abstammung anhaltspunkte : Wertung) : einstufung abstammung anhaltspunkte true = .nein := rfl
 
-/-- **Befund (Anwendung von § 5a Abs 10 auf den Sachverhalt von VGW-001/004/4420/2018):** Das Erscheinungsbild geht der Abstammung
+/-- (ausgewiesen: rechnet die Definition an einem Fall aus) **Anwendung von § 5a Abs 10 auf den Sachverhalt von VGW-001/004/4420/2018:** Das Erscheinungsbild geht der Abstammung
     vor, wenn die Behörde Anhaltspunkte bejaht. Ein Hund ohne gelistete Rasse in der Abstammung (etwa ein reinrassiger Hund einer anderen
     Rasse, wie der Beschwerdeführer dort behauptete) gilt bei Anhaltspunkten ohne Gutachten als hundeführscheinpflichtig; mit Gutachten nicht. -/
 theorem erscheinungsbild_vor_abstammung :
@@ -328,6 +333,19 @@ theorem erscheinungsbild_vor_abstammung :
 /-- Ohne Anhaltspunkte und ohne Gutachten entscheidet die Abstammung (Annahme 4, Lesart), für jede Abstammung. -/
 theorem ohne_anhaltspunkte_abstammung (abstammung : Wertung) : einstufung abstammung .nein false = abstammung := by
   cases abstammung <;> rfl
+
+/-- Gegenlesart zu Annahme 4: Nach Abs 10 Satz 1 ist die Frage „nach dem äußeren Erscheinungsbild“ zu prüfen; danach würde eine
+    Abstammung ohne Anhaltspunkte nicht für sich allein binden. -/
+def einstufungGegenlesart (abstammung anhaltspunkte : Wertung) (gutachtenGegenteil : Bool) : Wertung :=
+  if gutachtenGegenteil then .nein
+  else match anhaltspunkte with
+    | .nein => if abstammung = .nein then .nein else .offen
+    | _ => einstufung abstammung anhaltspunkte false
+
+/-- Der Unterschied der Lesarten: gelistete Abstammung, Anhaltspunkte verneint, kein Gutachten. -/
+theorem einstufung_lesarten :
+    einstufung .ja .nein false = .ja ∧ einstufungGegenlesart .ja .nein false = .offen := by
+  decide
 
 /-- **Satz (Monotonie):** Bei festem Gutachten ist die Einstufung monoton in den beiden Wertungen (Abstammung, Anhaltspunkte):
     Wer eine offene Wertung entscheidet, ändert kein schon feststehendes Ergebnis. -/

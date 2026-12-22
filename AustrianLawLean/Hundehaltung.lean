@@ -29,7 +29,7 @@ der Dateiköpfe der Module.
   Ortsbereich) verletzt ein Listenhund mit nur Leine oder nur Maulkorb in beiden Ländern die Pflicht;
   entscheidend ist aber, wer „Listenhund“ ist: Wien bestimmt die hundeführscheinpflichtigen Hunde durch
   Verordnung (§ 5a Abs 2 nennt heute den Magistrat; die geltende Verordnung LGBl. Nr. 33/2010 stammt von der
-  Landesregierung und nennt zwölf Rassen, `WrTHG.Pflichthunde`), Niederösterreich nennt acht Rassen im Gesetz.
+  Landesregierung, gilt nach § 15 Abs 8 als Verordnung des Magistrats weiter und nennt zwölf Rassen, `WrTHG.Pflichthunde`), Niederösterreich nennt acht Rassen im Gesetz.
 * **Verschiedene Listen (`listen_wien_noe`):** Sieben Rassen stehen in beiden Listen (Bullterrier, Staffordshire
   Bullterrier, American Staffordshire Terrier, Pit Bull, Rottweiler, Dogo Argentino, Tosa Inu). Nur in Wien stehen
   Mastino Napoletano, Mastin Espanol, Fila Brasileiro, Mastiff und Bullmastiff; nur in Niederösterreich der Bandog.

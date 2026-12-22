@@ -20,14 +20,15 @@ Modelliert sind die Zahlen- und Grenzregeln, die sich aus dem Wortlaut ohne Ausl
 Anlage Stellplätze, wird die Anzahl als Eingabe in ganzen Stück übergeben. Ob eine Anlage eine Garage,
 ein Nicht-Wohngebäude oder ein Bürogebäude ist, ist eine Eingabe (Tatsache); das Modell entscheidet es nicht.
 
+**Zeit:** § 6 gilt in dieser Fassung seit 15. Juli 2026; Übergangsrecht und frühere Fassungen sind nicht modelliert.
+
 Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-Abgefragt beim Landesverwaltungsgericht Wien mit `ris.py judikatur "WGarG" --gericht Lvwg --text`: zwei Treffer,
-beide zu § 50 (Stellplatzverpflichtung, siehe `AustrianLawLean.WrGarG.Stellplatzverpflichtung`). Zu den
-Vorschriften dieses Moduls (§§ 3, 4, 6, 7, 8) gibt es in dieser Abfrage keinen Rechtssatz. Eine Abfrage in den
-Entscheidungstexten ist nicht erfolgt. Der Stand ist: „nicht abgefragt“ für den Entscheidungstext, nicht „keine“.
+Abgefragt in den Rechtssätzen beim LVwG Wien mit `"WGarG"` (2 Treffer, beide zu § 50) und beim VwGH mit `"GaragenG Wr 2008"`
+(40 Treffer, zehn gesehen). Zu §§ 3, 4, 6, 7 und 8 wurde in den gesehenen Texten nichts verwendet; die übrigen Treffer und die
+Entscheidungstexte sind nicht durchsucht.
 
 ## Befunde
 
@@ -36,17 +37,15 @@ Entscheidungstexten ist nicht erfolgt. Der Stand ist: „nicht abgefragt“ für
 * **Die Aufstiegshilfe gilt nur für Garagen (`aufstiegshilfe_nur_garage`):** Eine Freianlage mit 31 Stellplätzen
   verlangt keinen Aufzug, eine Garage mit 31 Stellplätzen schon. Ob ein Bauwerk eine Garage ist, sagt § 2 Abs 6
   (Eingabe in diesem Modul).
-* **Die Büroregel ist strenger als die allgemeine (`buero_mindestens_wie_allgemein`):** Beim Neubau ersetzt § 6 Abs 3d den
+* **Die Büroregel verlangt nie weniger als die allgemeine (`buero_mindestens_wie_allgemein`):** Beim Neubau ersetzt § 6 Abs 3d den
   ersten Satz des Abs 3a „abweichend“ und verlangt je zwei statt je fünf Stellplätze einen Ladepunkt. Für jede Zahl
   von Stellplätzen ist die Büro-Mindestzahl also nie kleiner als die allgemeine; bei sechs Stellplätzen sind es drei
   gegenüber einem (`buero_sechs_stellplaetze`).
-* **Ladepunkte beginnen bei sechs Stellplätzen (`ladepunkte_grenze`):** Ein Nicht-Wohngebäude mit fünf Stellplätzen
+* **Ladepunkte nach Abs 3a beginnen bei sechs Stellplätzen (`ladepunkte_grenze`):** Ein Nicht-Wohngebäude mit fünf Stellplätzen
   hat keine Ladepunkt-Pflicht nach Abs 3a, eines mit sechs eine, eines mit zehn zwei.
 * **Die Pflicht zu Bäumen bei Freianlagen (`baeume_jeder_fuenfte`):** Lesart: Der Wortlaut „für jeden fünften
   Stellplatz“ zählt die vollen Fünfergruppen (der fünfte, der zehnte …), nicht aufgerundete Gruppen. Vier Stellplätze
   verlangen keinen Baum, fünf genau einen.
-* **Die Abstandsregel ist eine Grenze mit ganzen Zentimetern (`abstand_fenster_grenze`):** 2,0 m gelten als erfüllt
-  ab 200 cm; 199 cm nicht.
 
 ## Nicht modelliert
 
@@ -55,18 +54,20 @@ Entscheidungstexten ist nicht erfolgt. Der Stand ist: „nicht abgefragt“ für
   Stellplätzen: Ladepunkt je zehn oder Leitung für 50 vH bis zum 1. Jänner 2027, also in der laufenden Frist): nicht
   modelliert, auch wegen der Wahl zwischen zwei Pflichten. **§ 6 Abs 3e** (öffentliche Einrichtungen bis 1. Jänner 2033),
   **§ 6 Abs 3f** (intelligentes Laden, bidirektional) und **§ 61a** (Umsetzung der Richtlinie (EU) 2024/1275): nicht modelliert.
-* **§ 6 Abs 1** (Gefährdung, Zumutbarkeit der Belästigungen) und **§ 6 Abs 3** (Leerverrohrung): unbestimmte Begriffe
-  (Wertungen), nicht modelliert.
-* **§ 8 Abs 1a** (Ladepunkt auf einem Behindertenstellplatz) und **§ 8 Abs 2 bis zu den Anforderungen an den Aufzug**
-  (barrierefrei erreichbar, Verbindungsgang): Eingaben, nicht als Zahl gerechnet.
+* **§ 6 Abs 3a, übrige Pflichten** (Vorverkabelung für mindestens 50 vH der Stellplätze, Leitungsinfrastruktur für die übrigen).
+* **§ 6 Abs 3b letzter Satz** (Wohngebäude mit mehr als drei Stellplätzen: mindestens ein Ladepunkt), **§ 5**, **§ 4 Abs 1, 2
+  und 10** und **§ 62 Abs 8**.
+* **§ 6 Abs 1** (Gefährdung, Zumutbarkeit der Belästigungen): unbestimmte Begriffe (Wertungen). **§ 6 Abs 3** (Leerverrohrung).
+* **§ 8 Abs 1a** (Ladepunkt auf einem Behindertenstellplatz) und die Anforderungen an den Aufzug in **§ 8 Abs 2**
+  (barrierefrei erreichbar, Verbindungsgang): in der Eingabe `vorhanden` enthalten, nicht geprüft.
 * **§ 4 Abs 3 bis 6, 8 und 9** (Lage auf Liegenschaften, Versickerung, Flugdächer mit Fotovoltaik): nicht modelliert.
 * **§ 3 Abs 1 bis 4 und Abs 5** (Bewilligungspflicht, Planverfasser-Darlegung): nur die Schwelle von 1600 m² in
   `darlegungPflicht`; die Darlegung selbst ist ein Inhalt, den das Modell nicht prüft.
 * **§ 7 Abs 2 und die Prüffristen** (24 Monate, Überschreitung um höchstens drei Monate): nicht modelliert.
-* **§§ 9 bis 62** (kraftbetriebene Parkeinrichtungen, Unterlagen, Abnahmeprüfung, Strafen, Übergangsbestimmungen
-  § 62 Abs 1 bis 5 (Übergang für anhängige Verfahren und bestehende Bewilligungen) gelesen, nicht modelliert).
+* **§§ 9 bis 62** (kraftbetriebene Parkeinrichtungen, Unterlagen, Abnahmeprüfung, Strafen). Die Übergangsbestimmungen
+  § 62 Abs 1 bis 5 (anhängige Verfahren, bestehende Bewilligungen) sind gelesen, nicht modelliert.
 -/
--- Modultabelle: §§ 3 Abs 5, 4 Abs 7, 6 Abs 2, 6 Abs 3a und 3d, 7 Abs 1, 8 Abs 1 und 2 Wiener Garagengesetz 2008 | `behindertenStellplaetze_grenze`, `aufstiegshilfe_nur_garage`, `buero_mindestens_wie_allgemein`
+-- Modultabelle: §§ 3 Abs 5, 4 Abs 7, 6 Abs 2, 6 Abs 3a und 3d, 7 Abs 1, 8 Abs 1 und 2 Wiener Garagengesetz 2008 | `behindertenStellplaetze_monoton`, `behindertenStellplaetze_grenze`, `buero_mindestens_wie_allgemein`
 
 namespace AustrianLawLean.WrGarG.Ausstattung
 
@@ -84,28 +85,37 @@ def aufstiegshilfeErfuellt (garage : Bool) (n : Nat) (vorhanden : Bool) : Bool :
   !(aufstiegshilfePflicht garage n) || vorhanden
 
 /-- § 6 Abs 3a: beim Neubau eines Nicht-Wohngebäudes mit mehr als fünf Stellplätzen je fünfter Stellplatz ein Ladepunkt.
-Die Mindestzahl ist die volle Zahl der fünften Stellplätze. -/
+**Lesart:** Die Mindestzahl ist die volle Zahl der fünften Stellplätze (`rundung_lesart`). -/
 def ladepunkteNichtWohn (n : Nat) : Nat :=
   if 5 < n then n / 5 else 0
 
 /-- § 6 Abs 3d: beim Neubau eines Bürogebäudes mit mehr als fünf Stellplätzen, „abweichend von Abs. 3a erster Satz“:
-je zwei Stellplätze ein Ladepunkt (volle Zweiergruppen, wie bei Abs 3a). -/
+je zwei Stellplätze ein Ladepunkt. **Lesart:** nur volle Zweiergruppen, wie bei Abs 3a (`rundung_lesart`). -/
 def ladepunkteBuero (n : Nat) : Nat :=
   if 5 < n then n / 2 else 0
 
-/-- § 4 Abs 7: Freianlagen, je fünfter Stellplatz ein großkroniger Baum. -/
+/-- § 4 Abs 7: Freianlagen, je fünfter Stellplatz ein großkroniger Baum. **Lesart:** nur volle Fünfergruppen
+(`rundung_lesart`). -/
 def baeumePflanzen (n : Nat) : Nat := n / 5
 
 /-- § 6 Abs 2: Abstand zu Fenstern mindestens 2,0 m, in ganzen Zentimetern gerechnet. -/
 def abstandFensterErfuellt (cm : Nat) : Bool := decide (200 ≤ cm)
 
-/-- § 3 Abs 5: Darlegung der Benützbarkeit bei mehr als 1600 m² Nutzfläche. -/
+/-- § 3 Abs 5: Darlegung der Benützbarkeit bei mehr als 1600 m² Nutzfläche. **Annahme:** Die Fläche wird in ganzen m²
+eingegeben, Bruchteile aufgerundet (1600,4 m² sind mehr als 1600 m²). -/
 def darlegungPflicht (nutzflaecheM2 : Nat) : Bool := decide (1600 < nutzflaecheM2)
 
-/-- § 7 Abs 1: Abnahmeprüfung kraftbetriebener Türen und Tore bei mehr als 250 m² Nutzfläche. -/
+/-- § 7 Abs 1: Abnahmeprüfung kraftbetriebener Türen und Tore bei mehr als 250 m² Nutzfläche (ganze m², Bruchteile
+aufgerundet, wie bei `darlegungPflicht`). -/
 def tuerPruefpflicht (nutzflaecheM2 : Nat) : Bool := decide (250 < nutzflaecheM2)
 
 /-! ## Sätze -/
+
+/-- Die Lesart „volle Gruppen“ gegen die Gegenlesart „angefangene Gruppen“: Bei sieben Stellplätzen sind es drei statt
+vier Ladepunkte im Büro, einer statt zwei im anderen Nicht-Wohngebäude und ein Baum statt zwei. -/
+theorem rundung_lesart :
+    ladepunkteBuero 7 = 3 ∧ (7 + 1) / 2 = 4 ∧ ladepunkteNichtWohn 7 = 1 ∧ baeumePflanzen 7 = 1 ∧ (7 + 4) / 5 = 2 := by
+  decide
 
 /-- Der Behindertenstellplatz sinkt mit der Zahl der Stellplätze nie. -/
 theorem behindertenStellplaetze_monoton (n m : Nat) (h : n ≤ m) :
@@ -119,7 +129,7 @@ theorem behindertenStellplaetze_grenze :
       behindertenStellplaetze 50 = 1 ∧ behindertenStellplaetze 51 = 2 := by
   decide
 
-/-- Die Aufstiegshilfe gilt nur für Garagen: eine Freianlage mit 31 Stellplätzen ist ohne Aufzug erfüllt,
+/-- (ausgewiesen: entfaltet die Definition) Die Aufstiegshilfe gilt nur für Garagen: eine Freianlage mit 31 Stellplätzen ist ohne Aufzug erfüllt,
 eine Garage mit 31 Stellplätzen ist es nur mit Aufzug oder Stiege. -/
 theorem aufstiegshilfe_nur_garage :
     aufstiegshilfeErfuellt false 31 false = true ∧
@@ -134,7 +144,7 @@ theorem aufstiegshilfe_grenze :
 
 /-- Der Ladepunkt nach § 6 Abs 3a: sechs Stellplätze verlangen einen, fünf keinen. -/
 theorem ladepunkte_grenze :
-    ladepunkteNichtWohn 5 = 0 ∧ ladepunkteNichtWohn 6 = 1 ∧
+    ladepunkteBuero 5 = 0 ∧ ladepunkteNichtWohn 5 = 0 ∧ ladepunkteNichtWohn 6 = 1 ∧
       ladepunkteNichtWohn 9 = 1 ∧ ladepunkteNichtWohn 10 = 2 := by
   decide
 
@@ -156,7 +166,7 @@ theorem buero_sechs_stellplaetze :
 theorem baeume_jeder_fuenfte : baeumePflanzen 4 = 0 ∧ baeumePflanzen 5 = 1 := by
   decide
 
-/-- Grenze des Fensterabstands: 200 cm erfüllen, 199 cm nicht. -/
+/-- Grenze des Fensterabstands: 200 cm erfüllen, 199 cm nicht. (ausgewiesen: entfaltet die Definition) -/
 theorem abstand_fenster_grenze :
     abstandFensterErfuellt 200 = true ∧ abstandFensterErfuellt 199 = false := by
   decide

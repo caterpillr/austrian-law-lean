@@ -48,7 +48,7 @@ dort mit anderen Absatzzahlen: „§ 6 Abs 6“ heißt damals § 6 Abs 4 bis 6) 
   Für die Verlängerung spricht der Wortlaut von Art 1 Abs 1 und Art 5 EuFrÜb (gesetzliche Frist im Verwaltungsrecht, vor deren Ablauf eine Handlung vorzunehmen ist; siehe
   `Grundlagen.Fristende`, dort mit VwGH 95/18/0786 für Verwaltungsfristen und mit der ständigen Rechtsprechung des OGH für Fristen des Privatrechts). Ob das auch für die Frist einer
   Partei nach dem PartG gilt, ist dort nicht entschieden; das Modell folgt Issue #1158 und lässt es offen. **Stand der Suche (22. 12. 2026):** VwGH-Volltextsuchen ‚Parteiengesetz Rückerstattung Spende‘ (0 Treffer) und ‚Parteiengesetz‘ (22 Treffer, die zehn
-  neuesten ohne die oben genannte gelesen): nichts zur Frist des § 6 Abs 7; das BVwG wurde nicht abgefragt.
+  neuesten Treffer gelesen): nichts zur Frist des § 6 Abs 7; das BVwG wurde nicht abgefragt.
 * Abs 8 (Weiterleitung an mildtätige Zwecke im Folgejahr), Abs 9 (Parteien ohne Rechenschaftspflicht); Abs 7 Satz 3 (für Parteien ohne Rechenschaftspflicht gilt die sanktionsbefreiende Wirkung der unaufgeforderten Weiterleitung bis 30. September des Folgejahres).
 * § 2 Z 5b lit j: Der Verfassungsgerichtshof hat sie mit Erkenntnis vom 6. Oktober 2026 (G 136/2025-26) aufgehoben (Kundmachung BGBl. I Nr. 103/2026 vom 10. 11. 2026; Spruch Z 3: die aufgehobenen Bestimmungen sind nicht mehr anzuwenden); der RIS-Text vom 7. 12. 2026
   enthält lit j noch. Das Modell nimmt Mitgliedsbeiträge, Sponsoring usw. als Eingabe (`Spende` ist eine echte Spende), lit j berührt es nicht.
@@ -172,7 +172,7 @@ def rueckerstattungEnde (f : Fristende.Fristfunktion) (erhalten : Datum) : Frist
   f.ende (Fristende.argKalender .offen) (rueckerstattungBis erhalten).toTag
 
 /-- § 6 Abs 7 Satz 1: Ist die Rückerstattung am Tag `tag` noch rechtzeitig? **Offene Lesart:** Ob Art 5 EuFrÜb oder § 903 Satz 3 ABGB die Frist des PartG verlängert, ist mit keiner dazu gefundenen
-    Entscheidung belegt. `ja` bis zum rechnerischen Ende, `nein` nach dem spätesten Ende nach Art 5 EuFrÜb, dazwischen `offen`. **Annahme:** § 33 Abs 2 AVG, der zusätzlich den 24. Dezember nennt, scheidet aus, weil die
+    Entscheidung belegt; für Zahlungsfristen anderer Gesetze ist die Verschiebung eines Sonntagsendes durch Rechtsprechung belegt (`Grundlagen.Fristende`), das spricht für sie. `ja` bis zum rechnerischen Ende, `nein` nach dem spätesten Ende nach Art 5 EuFrÜb, dazwischen `offen`. **Annahme:** § 33 Abs 2 AVG, der zusätzlich den 24. Dezember nennt, scheidet aus, weil die
     Rückerstattung an den Spender keine Handlung in einem Verwaltungsverfahren ist. -/
 def spendenRueckgabeRechtzeitig (erhalten tag : Datum) : Wertung.Wertung :=
   (Fristende.Ende.aus (rueckerstattungBis erhalten).toTag (rueckerstattungEnde (.handlung .art5) erhalten).spaet).rechtzeitig tag.toTag

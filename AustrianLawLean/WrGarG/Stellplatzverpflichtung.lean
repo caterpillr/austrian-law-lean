@@ -1,3 +1,4 @@
+import AustrianLawLean.GemeindeAbg.Ausgleichsabgaben
 /-!
 # Wiener Garagengesetz 2008: Umfang der Stellplatzverpflichtung (§§ 50, 50a, 50b Wiener Garagengesetz 2008)
 
@@ -15,30 +16,34 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Modelliert wird der Regelfall eines Wohngebäudes § 50 Abs 1 Z 1) und die Umrechnung nach der Zone
+Modelliert wird der Regelfall eines Wohngebäudes (§ 50 Abs 1 Z 1) und die Umrechnung nach der Zone
 (§ 50a) und der Kompensation (§ 50b) für eine Anlage mit ganzen Quadratmetern. Die Gebäudearten der
-Z 2 bis 7 sowie der Zu- und Umbau nach § 50 Abs 1 Z 1 und Abs 5 sind nicht modelliert (siehe unten).
+Z 2 bis 4, 6 und 7 sowie der Zu- und Umbau nach § 50 Abs 1 Z 1 und Abs 5 sind nicht modelliert (siehe unten).
 Der Umfang je Zone ist eine **Spanne** (`Spanne`): Der Text sagt nicht, wie ein Bruchteil eines
 Stellplatzes nach dem Prozentsatz des § 50a Abs 2 zu runden ist. Das Modell führt beide Enden
 (abgerundet und aufgerundet) und entscheidet nicht zwischen ihnen. Der Deckel des § 50b ist dagegen
 ganzzahlig exakt (siehe `kompensationsDeckel`).
 
+Dieselbe Zahl rechnet `GemeindeAbg.Ausgleichsabgaben.wienStellplaetze` für die Ausgleichsabgabe und rundet dort ab (eigene
+Lesart); das ist das untere Ende der Spanne (`unten_eq_wienStellplaetze`).
+
 Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
 
-Abgefragt beim Landesverwaltungsgericht Wien mit `ris.py judikatur "WGarG" --gericht Lvwg --text` (2 Treffer):
-Ein Rechtssatz zur Gegenrechnung, zur Fassung 2014 (er zitiert § 50 Abs 8). ECLI:AT:LVWGWI:2014:VGW.111.026.21900.2014
-(VGW-111/026/21900/2014): »der Wortlaut dieser Gesetzesstelle ausdrücklich auf die „Auslösung“ der Verpflichtung
-zur Schaffung von Stellplätzen Bezug nimmt, nicht jedoch auf die Art und Weise der Erfüllung dieser einmal
-ausgelösten Verpflichtung«. Das ist ein Rechtssatz über die Aufrechnung, die § 50 Abs 6 in der Fassung 2026
-regelt; die Absatznummer ist seither eine andere, die Zuordnung ist nicht geprüft (Fassung 2014 nicht gelesen).
-Er wird hier nicht angewandt. Zum Umfang nach § 50, § 50a und § 50b gibt es keinen Rechtssatz im Abruf;
-abgefragt wurde nach der Norm `WGarG`, nicht in den Entscheidungstexten.
+Abgefragt in den Rechtssätzen (22. Dezember 2026): `ris.py judikatur "GaragenG Wr 2008" --gericht Vwgh` (40 Treffer, zehn
+gesehen) und `"GaragenG Wr 2008 §50" --gericht Lvwg` (12 Treffer, zehn gesehen), dazu `"WGarG"` beim LVwG (2 Treffer). In den
+gesehenen Texten wurde nichts zur Rundung nach § 50a Abs 2 oder zu den Zonen gefunden; die übrigen Treffer und die
+Entscheidungstexte sind nicht durchsucht. Darunter:
+ECLI:AT:LVWGWI:2014:VGW.111.026.21900.2014 (VGW-111/026/21900/2014), ein Rechtssatz zur Fassung 2014 (er zitiert
+§ 50 Abs 8): »der Wortlaut dieser Gesetzesstelle ausdrücklich auf die „Auslösung“ der Verpflichtung zur Schaffung von
+Stellplätzen Bezug nimmt, nicht jedoch auf die Art und Weise der Erfüllung dieser einmal ausgelösten Verpflichtung«.
+Er betrifft vermutlich die Aufrechnung von Guthaben (heute § 50 Abs 6; Fassung 2014 nicht gelesen) und wird hier
+nicht angewandt.
 
 ## Befunde
 
-* **Ein Bruchteil bei den Zonen bleibt offen (`zone_eins_ein_stellplatz_offen`):** Bei einem Stellplatz nach § 50
+* **Ein Bruchteil bei den Zonen bleibt offen (Lesart des Modells, `spanne_exakt_gdw`):** Bei einem Stellplatz nach § 50
   Abs 1 ergibt Zone 1 mit 70 vH weder null noch eins sicher: Der Text sagt nicht, auf welche Zahl der Bruchteil
   0,7 fällt. Das Modell führt `0` bis `1`.
 * **Ganze Zahlen ohne Bruchteil sind genau (`zone_drei_genau`):** Zone 3 mit 100 vH ändert nichts. In Zone 2 fällt
@@ -47,8 +52,8 @@ abgefragt wurde nach der Norm `WGarG`, nicht in den Entscheidungstexten.
 * **Deckel der Kompensation ist ganzzahlig (`kompensation_hoechstens_zehn_prozent`):** Die Verringerung nach § 50b
   Abs 1 erreicht nie mehr als 10 vH der Zahl, also `10 · Verringerung ≤ Zahl`. Bei fünf Stellplätzen ist der Deckel
   null (`fuenf_stellplaetze_keine_kompensation`): zehn Prozent von fünf sind 0,5, und ganze Stellplätze gibt es dafür nicht.
-* **Kleinhaus mit einer Wohneinheit ist befreit (`kleinhaus_befreit`):** Die Befreiung des § 50 Abs 4 Z 1 setzt eine
-  Tatsache voraus (`kleinhausEinWohneinheit`); das Modell rechnet sie nicht aus, sondern verlangt sie als Eingabe.
+* **Befreiung nach § 50 Abs 4 Z 1:** Ob ein Kleinhaus mit nur einer Wohneinheit, ein Kleingartenwohnhaus oder ein
+  Kleingartenhaus vorliegt, ist eine Eingabe (`befreitAbs4Z1`); das Modell rechnet sie nicht aus.
 * **Der Umfang wächst mit der Fläche (`bedarf_monoton`):** Mehr Wohnnutzfläche verlangt nie weniger Stellplätze,
   in beiden Enden der Spanne. Das gilt für die Zonen, nicht für eine konkrete Festsetzung im Stellplatzregulativ
   (§ 50a Abs 3), die das Modell nicht enthält.
@@ -61,18 +66,20 @@ abgefragt wurde nach der Norm `WGarG`, nicht in den Entscheidungstexten.
 * **§ 50 Abs 1 Z 1 Satz 2 und Abs 5** (Zu- und Umbau, Änderung der Raumwidmung: Gegenüberstellung mit den bestehenden
   Wohnungen zu je 100 m²) und **§ 50 Abs 6** (Aufrechnung von Guthaben): nicht modelliert, siehe Rechtsprechung.
 * **§ 50 Abs 2** (Kleingärten, Trennstücke, Stundung).
-* **§ 50 Abs 4 Z 1 Kleingartenwohnhäuser und Kleingartenhäuser sowie Z 2** (unmittelbar kultische oder der Bestattung dienende Anlagen): nicht modelliert; das Modell kennt nur die Kleinhaus-Ausnahme, und die Befreiung gilt dort nur, wenn die Eingabe sie setzt.
+* **§ 50 Abs 4 Z 2** (unmittelbar kultische oder der Bestattung dienende Anlagen).
 * **§ 50a Abs 1 und Anlage 1** (Zuordnung der Liegenschaften zu den Zonen): die Zone ist eine Eingabe, die Liste der
   Liegenschaften mit Rechtsfolge ist nicht formalisiert. **§ 50a Abs 3** (Stellplatzregulativ im Bebauungsplan geht
   den Prozentsätzen vor, § 48 Abs 2) und **§ 50a Abs 4** (Liegenschaft in mehreren Zonen: Mittelwert): nicht modelliert.
 * **§ 50b Abs 2** (Nachweis des Car-Sharing-Stellplatzes durch Vereinbarung und Grundbuch): Eingabe, nicht geprüft.
 * **§ 48** (Stellplatzregulativ, Reduktion auf unter 50 vH, Ausgleichsabgabe) und **§ 51** (Stellplätze außerhalb des
   Bauplatzes, Umkreis zirka 500 m) sowie **§ 52** (Nichterfüllung, Ausgleichsabgabe): nicht modelliert.
-* **Fassung:** Die Ausnahme des § 50 Abs 4 und die Verweise sind in der Fassung 2026 geprüft, nicht die früheren
-  Fassungen. Die Übergangsbestimmungen § 62 Abs 1 bis 5 sind gelesen, aber nicht modelliert: sie betreffen anhängige
-  Verfahren und bereits erteilte Bewilligungen, nicht den Umfang nach § 50 selbst.
+* **Fassung und Übergang:** Gerechnet wird nur das geltende Recht. Art. V Abs 1 der Bauordnungsnovelle 2023 (LGBl. Nr.
+  37/2023): „Für alle zur Zeit des Inkrafttretens dieses Gesetzes anhängigen Verfahren gelten die bisherigen Bestimmungen.“
+  (wiedergegeben in LVwG Wien VGW-111/107/11567/2024); für solche Verfahren gilt das Modell nicht. § 62 Abs 1 bis 5
+  Wiener Garagengesetz (ältere Übergänge, bestehende Bewilligungen) sind gelesen, nicht modelliert.
+* **§ 49 und §§ 53 bis 55**: nicht modelliert.
 -/
--- Modultabelle: §§ 50, 50a, 50b Wiener Garagengesetz 2008 | `zone_eins_ein_stellplatz_offen`, `kompensation_hoechstens_zehn_prozent`, `bedarf_monoton`
+-- Modultabelle: §§ 50, 50a, 50b Wiener Garagengesetz 2008 | `spanne_exakt_gdw`, `kompensation_hoechstens_zehn_prozent`, `bedarf_monoton`
 
 namespace AustrianLawLean.WrGarG.Stellplatzverpflichtung
 
@@ -129,15 +136,17 @@ def verringerung (zahl zusaetzlich carSharing : Nat) : Nat :=
 structure Wohnbau where
   wohnflaecheM2 : Nat
   zone : Zone
-  kleinhausEinWohneinheit : Bool
+  /-- § 50 Abs 4 Z 1: Kleinhaus mit nur einer Wohneinheit, Kleingartenwohnhaus oder Kleingartenhaus. -/
+  befreitAbs4Z1 : Bool
   zusaetzlicheLadepunkte : Nat
+  /-- Stellplätze mit Car-Sharing-Angebot, nachgewiesen nach § 50b Abs 2. -/
   carSharingStellplaetze : Nat
 
-/-- Der Umfang der Stellplatzverpflichtung eines Wohnbaus. Der Kleinhaus-Ausnahme des § 50 Abs 4 Z 1
+/-- Der Umfang der Stellplatzverpflichtung eines Wohnbaus. Der Befreiung des § 50 Abs 4 Z 1
 folgt ein Umfang von null; sonst § 50 Abs 1 Z 1, § 50a Abs 2, dann § 50b Abs 1 auf jedes Ende
 (der Deckel bezieht sich auf die Zahl nach § 50a, also auf das jeweilige Ende). -/
 def Wohnbau.bedarf (w : Wohnbau) : Spanne :=
-  if w.kleinhausEinWohneinheit then
+  if w.befreitAbs4Z1 then
     { unten := 0, oben := 0 }
   else
     let u := zonenUmfang w.zone (regelbedarf w.wohnflaecheM2)
@@ -161,7 +170,7 @@ theorem zone_drei_genau (n : Nat) : zonenUmfang .drei n = { unten := n, oben := 
   simp only [zonenUmfang, Zone.prozent]
   congr 1 <;> omega
 
-/-- Zone 1 bei einem Stellplatz: `0` bis `1`, der Text entscheidet nicht. -/
+/-- Zone 1 bei einem Stellplatz: `0` bis `1`, der Text entscheidet nicht. (ausgewiesen: entfaltet die Definition) -/
 theorem zone_eins_ein_stellplatz_offen : zonenUmfang .eins 1 = { unten := 0, oben := 1 } := by
   decide
 
@@ -170,11 +179,18 @@ theorem zonenUmfang_monoton (z : Zone) (n m : Nat) (h : n ≤ m) :
     (zonenUmfang z n).unten ≤ (zonenUmfang z m).unten ∧ (zonenUmfang z n).oben ≤ (zonenUmfang z m).oben := by
   cases z <;> simp only [zonenUmfang, Zone.prozent] <;> constructor <;> omega
 
+/-- Zone 1 verlangt an beiden Enden höchstens so viel wie Zone 2, diese höchstens so viel wie Zone 3. -/
 theorem zonen_reihenfolge (n : Nat) :
+    (zonenUmfang .eins n).unten ≤ (zonenUmfang .zwei n).unten ∧
+    (zonenUmfang .zwei n).unten ≤ (zonenUmfang .drei n).unten ∧
     (zonenUmfang .eins n).oben ≤ (zonenUmfang .zwei n).oben ∧
       (zonenUmfang .zwei n).oben ≤ (zonenUmfang .drei n).oben := by
   simp only [zonenUmfang, Zone.prozent]
-  constructor <;> omega
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
+
+/-- Das untere Ende ist die Zahl, die `wienStellplaetze` (mit Abrundung) für die Ausgleichsabgabe rechnet. -/
+theorem unten_eq_wienStellplaetze (z : Zone) (m2 : Nat) :
+    (zonenUmfang z (regelbedarf m2)).unten = GemeindeAbg.Ausgleichsabgaben.wienStellplaetze m2 z.prozent := rfl
 
 /-! ## Sätze zur Kompensation (§ 50b) -/
 
@@ -196,8 +212,9 @@ theorem vier_ladepunkte_ein_stellplatz : ladepunktGutschrift 4 = 1 ∧ ladepunkt
 
 /-! ## Sätze zum Wohnbau -/
 
-/-- Ein Kleinhaus mit nur einer Wohneinheit hat keinen Umfang (§ 50 Abs 4 Z 1). -/
-theorem kleinhaus_befreit (w : Wohnbau) (h : w.kleinhausEinWohneinheit = true) :
+/-- Kleinhaus mit nur einer Wohneinheit, Kleingartenwohnhaus und Kleingartenhaus haben keinen Umfang (§ 50 Abs 4 Z 1).
+(ausgewiesen: entfaltet die Definition) -/
+theorem kleinhaus_befreit (w : Wohnbau) (h : w.befreitAbs4Z1 = true) :
     w.bedarf = { unten := 0, oben := 0 } := by
   unfold Wohnbau.bedarf
   simp [h]
@@ -211,39 +228,57 @@ theorem bedarf_monoton (w : Wohnbau) (m2 : Nat) (h : w.wohnflaecheM2 ≤ m2) :
     omega
   have hu := zonenUmfang_monoton w.zone _ _ hn
   unfold Wohnbau.bedarf verringerung kompensationsDeckel gutschrift ladepunktGutschrift carSharingGutschrift
-  cases hk : w.kleinhausEinWohneinheit
+  cases hk : w.befreitAbs4Z1
   · simp only [Bool.false_eq_true, ite_false]
     constructor <;> omega
   · simp only [ite_true]
     constructor <;> omega
 
+/-- Auch nach der Kompensation ist das untere Ende nie größer als das obere. -/
+theorem bedarf_unten_le_oben (w : Wohnbau) : (Wohnbau.bedarf w).unten ≤ (Wohnbau.bedarf w).oben := by
+  have h := zonenUmfang_unten_le_oben w.zone (regelbedarf w.wohnflaecheM2)
+  unfold Wohnbau.bedarf verringerung kompensationsDeckel
+  split
+  · exact Nat.le_refl _
+  · dsimp only
+    omega
+
 /-! ## Beispiele (Nicht-Leerheit und Grenzen) -/
+
+/-- Grenze des Deckels: bei neun Stellplätzen keine Verringerung, bei zehn eine. -/
+example : verringerung 9 4 0 = 0 ∧ verringerung 10 4 0 = 1 := by decide
+
+/-- Hier entscheidet die Gutschrift und nicht der Deckel: 5000 m², Zone 3: drei zusätzliche Ladepunkte ändern nichts
+(50), vier ergeben 49; 10000 m² mit einem Car-Sharing-Stellplatz: 95. -/
+example :
+    (Wohnbau.bedarf ⟨5000, .drei, false, 3, 0⟩).unten = 50 ∧ (Wohnbau.bedarf ⟨5000, .drei, false, 4, 0⟩).unten = 49 ∧
+      (Wohnbau.bedarf ⟨10000, .drei, false, 0, 1⟩).unten = 95 := by decide
 
 /-- 300 m² in Zone 2: drei Stellplätze nach § 50, zu 80 vH sind 2,4: Spanne `2` bis `3`. -/
 example : (Wohnbau.bedarf
-    { wohnflaecheM2 := 300, zone := .zwei, kleinhausEinWohneinheit := false,
+    { wohnflaecheM2 := 300, zone := .zwei, befreitAbs4Z1 := false,
       zusaetzlicheLadepunkte := 0, carSharingStellplaetze := 0 }) = { unten := 2, oben := 3 } := by
   decide
 
 /-- 500 m² Wohnfläche in Zone 3 mit acht zusätzlichen Ladepunkten: fünf Stellplätze, Deckel 0, also fünf. -/
 example : (Wohnbau.bedarf
-    { wohnflaecheM2 := 500, zone := .drei, kleinhausEinWohneinheit := false,
+    { wohnflaecheM2 := 500, zone := .drei, befreitAbs4Z1 := false,
       zusaetzlicheLadepunkte := 8, carSharingStellplaetze := 0 }) = { unten := 5, oben := 5 } := by
   decide
 
 /-- 1000 m² Wohnfläche in Zone 3 mit acht Ladepunkten und einem Car-Sharing-Stellplatz: zehn Stellplätze,
 Deckel eins, Gutschrift 2 + 5 = 7, also neun. -/
 example : (Wohnbau.bedarf
-    { wohnflaecheM2 := 1000, zone := .drei, kleinhausEinWohneinheit := false,
+    { wohnflaecheM2 := 1000, zone := .drei, befreitAbs4Z1 := false,
       zusaetzlicheLadepunkte := 8, carSharingStellplaetze := 1 }) = { unten := 9, oben := 9 } := by
   decide
 
 /-- Grenze der Fläche: 99 m² verlangt keinen Stellplatz, 100 m² genau einen (Zone 3). -/
 example : (Wohnbau.bedarf
-    { wohnflaecheM2 := 99, zone := .drei, kleinhausEinWohneinheit := false,
+    { wohnflaecheM2 := 99, zone := .drei, befreitAbs4Z1 := false,
       zusaetzlicheLadepunkte := 0, carSharingStellplaetze := 0 }) = { unten := 0, oben := 0 } ∧
     (Wohnbau.bedarf
-    { wohnflaecheM2 := 100, zone := .drei, kleinhausEinWohneinheit := false,
+    { wohnflaecheM2 := 100, zone := .drei, befreitAbs4Z1 := false,
       zusaetzlicheLadepunkte := 0, carSharingStellplaetze := 0 }) = { unten := 1, oben := 1 } := by
   decide
 

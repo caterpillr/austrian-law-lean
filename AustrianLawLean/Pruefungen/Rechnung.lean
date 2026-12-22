@@ -589,6 +589,7 @@ def ustgTeil (b : Bezug) : List String :=
   let folge := match abzug b with
     | .abziehbar x => s!"Der Empfänger kann {euro x} Vorsteuer abziehen."
     | .nichtAbziehbar g => s!"Der Empfänger kann keine Vorsteuer abziehen: {grundText g}."
+    | .nichtModelliert => "Aus dieser Rechnung ohne gesondert ausgewiesene Steuer prüft das Modell keinen Vorsteuerabzug."
   ["A. UStG 1994 § 11 (Folge: Vorsteuerabzug des Empfängers, § 12)",
    s!"   Prüfstufe: {stufe}.",
    s!"   Mängel: {if ms.isEmpty then "keine" else toString ms.length}."] ++

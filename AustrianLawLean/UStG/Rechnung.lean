@@ -73,7 +73,7 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Verwaltungspraxis (Richtlinie, kein Gesetz):** **UStR 2000 Rz 1625** (BMF-Findok, Fassung 23 ab 25. 11. 2026, GZ 2026-0.986.140; Abschnitt 11.6, Kapitelfassung ab 9. 12. 2024; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/ustr-2000/rz-1625`; Quelle: Bundesministerium für Finanzen, Findok): „Die Regelung über die Ausstellung einer Kleinbetragsrechnung (§ 11 Abs. 6 UStG 1994) kommt nicht zur Anwendung bei innergemeinschaftlichen Lieferungen, Lieferungen, die gemäß Art. 3 Abs. 3 UStG 1994 im Inland ausgeführt werden (Versandhandel), Dreiecksgeschäften“. Und: „Es bleibt dem Unternehmer unbenommen, auch bei Rechnungen, deren Gesamtbetrag 400 (bis 28.2.2014: 150) Euro nicht übersteigt, Entgelt und Steuerbetrag gesondert auszuweisen.“ Verhältnis zum modellierten Gesetz (§ 11 Abs 6 UStG 1994, `NOR40273699`; Wortlaut mit `--datum 2024-12-09` abgefragt, gleich dem heutigen): **deckt** die Grenze von 400 Euro (`grenze_400`) und den Ausschluss bei Übergang der Steuerschuld nach § 19 Abs 1 zweiter Satz und Abs 1c, den der letzte Satz des Abs 6 anordnet („Das gilt auch in den Fällen des § 19 Abs. 1 zweiter Satz und des § 19 Abs. 1c, wenn sich die Rechnungsausstellung nach den Vorschriften dieses Bundesgesetzes richtet.“; er steht im Zitat oben nicht). Sie **ergänzt** die Ausschlüsse für innergemeinschaftliche Lieferungen, Versandhandel und Dreiecksgeschäfte, die im Wortlaut des Abs 6 nicht genannt sind. Das Modell schließt die Kleinbetragsrechnung nur bei Reverse Charge im übrigen Gemeinschaftsgebiet aus (`kein_klein_bei_reverse_charge_eu`) und lässt sie bei Reverse Charge im Inland zu (`reverse_charge_auch_klein`); den Ausschluss nach § 19 Abs 1 zweiter Satz und Abs 1c bildet es über `Umstaende.sonderfall` ab. Die in der Richtlinie zusätzlich genannten Fälle ordnet für innergemeinschaftliche Lieferungen und Dreiecksgeschäfte Art 11 Abs 5 Anhang an, für den Versandhandel gilt dort die Grenze auf Rechnungen nach Art 11 Abs 1 Z 4.
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **UStR 2000 Rz 1625** (BMF-Findok, Fassung 23 ab 25. 11. 2026, GZ 2026-0.986.140; Abschnitt 11.6, Kapitelfassung ab 9. 12. 2024; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/ustr-2000/rz-1625`; Quelle: Bundesministerium für Finanzen, Findok): „Die Regelung über die Ausstellung einer Kleinbetragsrechnung (§ 11 Abs. 6 UStG 1994) kommt nicht zur Anwendung bei innergemeinschaftlichen Lieferungen, Lieferungen, die gemäß Art. 3 Abs. 3 UStG 1994 im Inland ausgeführt werden (Versandhandel), Dreiecksgeschäften“. Und: „Es bleibt dem Unternehmer unbenommen, auch bei Rechnungen, deren Gesamtbetrag 400 (bis 28.2.2014: 150) Euro nicht übersteigt, Entgelt und Steuerbetrag gesondert auszuweisen.“ Verhältnis zum modellierten Gesetz (§ 11 Abs 6 UStG 1994, `NOR40273699`; Wortlaut mit `--datum 2024-12-09` abgefragt, gleich dem heutigen): **deckt** die Grenze von 400 Euro (`grenze_400`) und den Ausschluss bei Übergang der Steuerschuld nach § 19 Abs 1 zweiter Satz und Abs 1c, den der letzte Satz des Abs 6 anordnet („Das gilt auch in den Fällen des § 19 Abs. 1 zweiter Satz und des § 19 Abs. 1c, wenn sich die Rechnungsausstellung nach den Vorschriften dieses Bundesgesetzes richtet.“). Sie **ergänzt** die Ausschlüsse für innergemeinschaftliche Lieferungen, Versandhandel und Dreiecksgeschäfte, die im Wortlaut des Abs 6 nicht genannt sind. Das Modell schließt die Kleinbetragsrechnung bei Reverse Charge im übrigen Gemeinschaftsgebiet (`kein_klein_bei_reverse_charge_eu`) und in den Fällen von `Umstaende.sonderfall` aus und lässt sie bei Reverse Charge im Inland zu (`reverse_charge_auch_klein`); den Ausschluss nach § 19 Abs 1 zweiter Satz und Abs 1c bildet es über `Umstaende.sonderfall` ab. Die in der Richtlinie zusätzlich genannten Fälle ordnet für innergemeinschaftliche Lieferungen und Dreiecksgeschäfte Art 11 Abs 5 Anhang an, für den Versandhandel gilt dort die Grenze auf Rechnungen nach Art 11 Abs 1 Z 4.
 
 ## Rechtsprechung
 
@@ -143,7 +143,7 @@ ist nicht geprüft. Gesamtbetrag in Cent einschließlich Umsatzsteuer.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 11 UStG 1994, VwGH Ra 2026/13/0071 | `voll_genuegt_klein`, `klein_ohne_uid_genuegt`, `grenze_400`, `uid_empfaenger_ab_10000`, `reverse_charge_ohne_steuerausweis`, `leistungsdatum_pflicht`, `sonderfall_schliesst_klein_aus`, `sonderfall_volle_rechnung`, `ohne_steuerbetrag`
+-- Modultabelle: § 11 UStG 1994, VwGH Ra 2026/13/0071 | `voll_genuegt_klein`, `klein_ohne_uid_genuegt`, `grenze_400`, `uid_empfaenger_ab_10000`, `reverse_charge_ohne_steuerausweis`, `leistungsdatum_pflicht`
 
 namespace AustrianLawLean.UStG.Rechnung
 
@@ -194,9 +194,11 @@ inductive Sonderfall where
   | paragraf19Abs1Satz2
   /-- Lieferung von Gas, Elektrizität, Wärme oder Kälte nach § 19 Abs 1c (Abs 6 letzter Satz). -/
   | paragraf19Abs1c
-  /-- Steuerfreie innergemeinschaftliche Lieferung (Art 11 Abs 2 und 5 Anhang), ohne neue Fahrzeuge. -/
+  /-- Steuerfreie innergemeinschaftliche Lieferung (Art 11 Abs 2 und 5 Anhang), auch eines neuen Fahrzeugs
+      an einen in Art 1 Abs 2 Z 2 genannten Erwerber. Der Befreiungshinweis steht im Feld `steuersatz`. -/
   | innergemeinschaftlicheLieferung
-  /-- Innergemeinschaftliche Lieferung eines neuen Fahrzeugs (Art 11 Abs 3 und 5 Anhang). -/
+  /-- Innergemeinschaftliche Lieferung eines neuen Fahrzeugs an einen Erwerber, der nicht in Art 1 Abs 2 Z 2
+      genannt ist (Art 11 Abs 2 Satz 2, Abs 3 und 5 Anhang); an andere gilt `innergemeinschaftlicheLieferung`. -/
   | neuesFahrzeug
   /-- Innergemeinschaftlicher Versandhandel nach Art 11 Abs 1 Z 4 Anhang (Art 11 Abs 5). -/
   | versandhandel
@@ -421,18 +423,18 @@ theorem leistungsdatum_pflicht (u : Umstaende) (r : Rechnung) (h : r.leistungsda
 /-! ## Ausschlüsse der vereinfachten Rechnung -/
 
 /-- § 11 Abs 6 letzter Satz, § 11 Abs 1 Z 2a, Art 11 Abs 5 Anhang: In jedem ausschließenden Sonderfall gibt es
-    keine vereinfachte Rechnung, bei jedem Betrag und auch für Kleinunternehmer. -/
+    keine vereinfachte Rechnung, bei jedem Betrag und auch für Kleinunternehmer. (ausgewiesen: entfaltet die Definition) -/
 theorem sonderfall_schliesst_klein_aus (u : Umstaende) (r : Rechnung) (h : u.sonderfall.schliesstAus = true) :
     kleinbetrag u r = false := by
   simp [kleinbetrag, h]
 
-/-- In jedem ausschließenden Sonderfall gelten die vollen Pflichtangaben. -/
+/-- In jedem ausschließenden Sonderfall gelten die vollen Pflichtangaben. (ausgewiesen: entfaltet die Definition) -/
 theorem sonderfall_volle_rechnung (u : Umstaende) (r : Rechnung) (h : u.sonderfall.schliesstAus = true) :
     mangel u r = mangelVoll u r := by
   simp [mangel, sonderfall_schliesst_klein_aus u r h]
 
 /-- Art 25 Abs 4 und 5, Art 11 Anhang: Bei innergemeinschaftlicher Lieferung und Dreiecksgeschäft fehlt
-    nie der Steuerbetrag. -/
+    nie der Steuerbetrag, ebenso beim neuen Fahrzeug. (ausgewiesen: entfaltet die Definition) -/
 theorem ohne_steuerbetrag (u : Umstaende) (r : Rechnung) (h : binnenmarktOhneSteuer u = true) :
     Mangel.steuerbetragFehlt ∉ mangel u r := by
   have hs : u.sonderfall.schliesstAus = true := by

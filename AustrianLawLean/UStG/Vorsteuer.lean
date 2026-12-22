@@ -225,6 +225,10 @@ inductive Ergebnis where
   /-- Abziehbare Vorsteuer in Cent. -/
   | abziehbar (betrag : Nat)
   | nichtAbziehbar (grund : Grund)
+  /-- Rechnung ohne die von § 12 Abs 1 Z 1 lit a verlangte gesondert ausgewiesene Steuer (übriges
+      Gemeinschaftsgebiet, innergemeinschaftliche Lieferung, neues Fahrzeug, Dreiecksgeschäft): Ein Abzug nach
+      anderen Vorschriften (Erwerbsteuer, Art 25 Anhang) wird hier nicht geprüft. -/
+  | nichtModelliert
   deriving DecidableEq, Repr
 
 /-- Abs 1 Z 1 lit a Satz 2 bis 4: Die Zahlung ist Voraussetzung, wenn keine Überrechnung stattfindet,
@@ -243,6 +247,7 @@ def abzug (b : Bezug) : Ergebnis :=
   else if b.ausgabenNichtAbzugsfaehig then .nichtAbziehbar .keineAbzugsfaehigenAusgaben
   else if b.fahrzeug = .pkw then .nichtAbziehbar .personenkraftwagen
   else if Rechnung.schuldetInland b.umstaende then .abziehbar (b.steuer * min b.unternehmerAnteil 100 / 100)
+  else if b.umstaende.reverseChargeEu || Rechnung.binnenmarktOhneSteuer b.umstaende then .nichtModelliert
   else if !ordnungsgemaess b.umstaende b.rechnung then .nichtAbziehbar .rechnungMangelhaft
   else if zahlungNoetig b && !b.gezahlt then .nichtAbziehbar .zahlungFehlt
   else .abziehbar (b.steuer * min b.unternehmerAnteil 100 / 100)
@@ -255,6 +260,15 @@ theorem abzug_braucht_rechnung (b : Bezug) (x : Nat) (h : abzug b = .abziehbar x
   unfold abzug at h
   repeat' (split at h)
   all_goals simp_all
+
+/-- Aus einer Rechnung, auf der nach dem Modell kein Steuerbetrag stehen muss, ergibt sich nie ein Abzug. -/
+example :
+    let r : Rechnung.Rechnung :=
+      { gesamtbetrag := 100000, uidEmpfaenger := true, uidLeistender := true, steuerbetrag := false,
+        hinweisSteuerschuldnerschaft := true }
+    abzug { rechnung := r, umstaende := { sonderfall := .innergemeinschaftlicheLieferung }, steuer := 20000 } =
+      .nichtModelliert ∧
+    abzug { rechnung := r, umstaende := { reverseChargeEu := true }, steuer := 20000 } = .nichtModelliert := by decide
 
 /-- Der abziehbare Betrag ist nie höher als die ausgewiesene Steuer. -/
 theorem abzug_hoechstens_steuer (b : Bezug) (x : Nat) (h : abzug b = .abziehbar x) : x ≤ b.steuer := by
@@ -410,6 +424,7 @@ theorem ratenabzug_hoechstens_voll (rundung : Steuersatz.Rundung) (b : Bezug) (p
         rw [← hr]
         exact ratenAnteil_hoechstens rundung v (p' + 1) _ (by omega) hg
       | nichtAbziehbar g => simp [hv] at hr
+      | nichtModelliert => simp [hv] at hr
 
 /-! ## Beispiele: jeder Ausgang -/
 

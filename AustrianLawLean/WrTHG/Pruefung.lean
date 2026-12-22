@@ -45,7 +45,7 @@ Strafe für mehrere Hunde. Keine Rechtsprechung zitiert.
 * **Ohne Theorie kein Praxisteil, ohne alle drei Module kein Hundeführschein (`bestanden_gdw`, `praxis_nur_nach_theorie`).**
 * **Modul III beim verpflichtenden Hundeführschein (`modul3_beispiele`, `wiederholung_zaehlt_nicht`):** Mindestens vier verschiedene
   Situationen des § 5 Abs 4, darunter die Begegnung mit anderen Hunden und mit sich schnell bewegenden Menschen; dieselbe Situation
-  viermal genügt nie. Die Begegnung mit Joggern erfüllt das (als Beispiel genannt); ob die Begegnung mit Radfahrern oder Inlineskatern
+  viermal genügt nie (Lesart: verschiedene Situationen). Die Begegnung mit Joggern erfüllt das (als Beispiel genannt); ob die Begegnung mit Radfahrern oder Inlineskatern
   genügt, sagt § 6a Z 1 nicht ausdrücklich: Das ist eine Wertung (Parameter `radfahrer`); bleibt sie offen, ist das Ergebnis `offen`
   (`modul3_radfahrer_offen`), und das Ergebnis ist monoton in ihr (`modul3_monoton`).
 
@@ -78,7 +78,7 @@ def fragenzahlZulaessig (gestellt : Nat) : Bool := decide (30 ≤ gestellt)
 def katalogZulaessig (katalog : Nat) : Bool := decide (150 ≤ katalog)
 
 /-- § 2 Abs 3: Bestanden, wenn mindestens 80 % der gestellten Fragen richtig beantwortet wurden (Annahme 1: `5 × richtig ≥ 4 ×
-    gestellt`). -/
+    gestellt`). Die Mindestzahl von 30 Fragen prüft gesondert `fragenzahlZulaessig`. -/
 def theorieBestanden (gestellt richtig : Nat) : Bool := decide (4 * gestellt ≤ 5 * richtig)
 
 /-- Mindestzahl richtiger Antworten: vier Fünftel der gestellten Fragen, aufgerundet. -/
@@ -122,7 +122,7 @@ theorem katalog_grenze : katalogZulaessig 150 = true ∧ katalogZulaessig 149 = 
 
 /-! ## Aufbau der Prüfung (§ 1) -/
 
-/-- § 1 Abs 1 Satz 3: Der Praxisteil kann nur abgelegt werden, wenn der Theorieteil positiv absolviert ist. -/
+/-- § 1 Abs 1 Satz 3: Der Praxisteil kann nur abgelegt werden, wenn der Theorieteil positiv absolviert ist. (Reicht die Tatsache durch.) -/
 def praxisZulaessig (theorie : Bool) : Bool := theorie
 
 /-- § 1 Abs 2: bestanden, wenn der Theorieteil und alle drei Module des Praxisteils positiv absolviert wurden. -/
@@ -134,7 +134,7 @@ theorem bestanden_gdw (t m1 m2 m3 : Bool) :
     bestanden t m1 m2 m3 = true ↔ t = true ∧ m1 = true ∧ m2 = true ∧ m3 = true := by
   cases t <;> cases m1 <;> cases m2 <;> cases m3 <;> decide
 
-/-- § 1 Abs 1: Wer die Prüfung bestanden hat, war zum Praxisteil zugelassen (für alle Eingaben). -/
+/-- (ausgewiesen: entfaltet die Definition) § 1 Abs 2: Wer die Prüfung bestanden hat, war zum Praxisteil zugelassen (für alle Eingaben). -/
 theorem praxis_nur_nach_theorie (t m1 m2 m3 : Bool) (h : bestanden t m1 m2 m3 = true) : praxisZulaessig t = true :=
   ((bestanden_gdw t m1 m2 m3).1 h).1
 
@@ -198,23 +198,24 @@ def enthaeltSchnell (radfahrer : Wertung) : List Aufgabe → Wertung
 def anzahlAbs4 (aufgaben : List Aufgabe) : Nat := ((aufgaben.filter (· != .sonstige)).eraseDups).length
 
 /-- § 5 Abs 3 und § 6a Z 1: Sind die Aufgaben des Moduls III zulässig ausgewählt? Mindestens vier verschiedene Situationen des Abs 4
-    (feststehend, sonst `nein`); beim verpflichtenden Hundeführschein (`verpflichtend`) außerdem die Begegnung mit anderen Hunden
+    (wird die Zahl nur mit weiteren Situationen `sonstige` erreicht, ist es `offen`, denn die Liste gilt „insbesondere“; reicht es auch
+    so nicht, `nein`); beim verpflichtenden Hundeführschein (`verpflichtend`) außerdem die Begegnung mit anderen Hunden
     (feststehend) und eine Begegnung mit sich schnell bewegenden Menschen (Wertung, `enthaeltSchnell`; ob Radfahrer zählen, ist die
     Wertung `radfahrer`). -/
 def modul3Zulaessig (radfahrer : Wertung) (verpflichtend : Bool) (aufgaben : List Aufgabe) : Wertung :=
-  if anzahlAbs4 aufgaben < 4 then .nein
-  else if !verpflichtend then .ja
-  else if !(aufgaben.contains .andereHunde) then .nein
-  else enthaeltSchnell radfahrer aufgaben
+  if anzahlAbs4 aufgaben + aufgaben.count .sonstige < 4 then .nein
+  else if verpflichtend && !(aufgaben.contains .andereHunde) then .nein
+  else Wertung.und (if anzahlAbs4 aufgaben < 4 then .offen else .ja)
+    (if verpflichtend then enthaeltSchnell radfahrer aufgaben else .ja)
 
 /-- Beispiele (Wertung `radfahrer` offen): Hunde, Jogger, Kinderwagen, Aufzug beim verpflichtenden Hundeführschein `ja`; nur drei
-    Aufgaben `nein`; drei Situationen des Abs 4 und eine weitere `nein`; dreimal Hunde und Jogger `nein` (nur zwei verschiedene
+    Aufgaben `nein`; drei Situationen des Abs 4 und eine weitere `offen`; dreimal Hunde und Jogger `nein` (nur zwei verschiedene
     Situationen); ohne Begegnung mit anderen Hunden `nein`; beim freiwilligen Hundeführschein genügen vier verschiedene Situationen des
     Abs 4. Den Ausgang `offen` zeigt `modul3_radfahrer_offen`. -/
 theorem modul3_beispiele :
     modul3Zulaessig .offen true [.andereHunde, .jogger, .kinderwagen, .aufzug] = .ja ∧
     modul3Zulaessig .offen true [.andereHunde, .jogger, .kinderwagen] = .nein ∧
-    modul3Zulaessig .offen true [.andereHunde, .jogger, .kinderwagen, .sonstige] = .nein ∧
+    modul3Zulaessig .offen true [.andereHunde, .jogger, .kinderwagen, .sonstige] = .offen ∧
     modul3Zulaessig .offen true [.andereHunde, .andereHunde, .andereHunde, .jogger] = .nein ∧
     modul3Zulaessig .offen true [.jogger, .kinderwagen, .aufzug, .park] = .nein ∧
     modul3Zulaessig .offen true [.andereHunde, .kinder, .kinderwagen, .aufzug] = .nein ∧
@@ -232,8 +233,9 @@ theorem modul3_radfahrer_offen :
 
 /-- **Satz (§ 5 Abs 3, Annahme 3): Dieselbe Situation viermal genügt nie**, für jede Situation, jede Wertung und jede Art des
     Hundeführscheins. -/
-theorem wiederholung_zaehlt_nicht (w : Wertung) (v : Bool) (a : Aufgabe) : modul3Zulaessig w v [a, a, a, a] = .nein := by
-  cases a <;> cases v <;> cases w <;> decide
+theorem wiederholung_zaehlt_nicht (w : Wertung) (v : Bool) (a : Aufgabe) (h : a ≠ .sonstige) :
+    modul3Zulaessig w v [a, a, a, a] = .nein := by
+  cases a <;> cases v <;> cases w <;> first | exact absurd rfl h | decide
 
 /-- **Satz (Monotonie):** Für jede Liste und jede Art des Hundeführscheins ist die Zulässigkeit monoton in der Wertung `radfahrer`: Wer
     sie entscheidet, ändert kein schon feststehendes Ergebnis. -/
@@ -252,8 +254,9 @@ theorem modul3_monoton (v : Bool) (aufgaben : List Aufgabe) :
   · exact Wertung.verfeinert_refl _
   · split
     · exact Wertung.verfeinert_refl _
-    · split
-      · exact Wertung.verfeinert_refl _
+    · apply Wertung.und_mono (Wertung.verfeinert_refl _)
+      split
       · exact hs aufgaben
+      · exact Wertung.verfeinert_refl _
 
 end AustrianLawLean.WrTHG.Pruefung

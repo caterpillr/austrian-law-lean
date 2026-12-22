@@ -113,7 +113,8 @@ def antragRechtzeitigAm (f : Grundlagen.Fristende.Fristfunktion) (verwendungsjah
 
 /-- Ob der Antrag am Tag `tag` rechtzeitig ist, wenn offen ist, ob § 108 Abs 3 BAO die Frist verlängert: `ja` bis zum 31. Dezember des Folgejahres, `nein` nach dem
     nach § 108 Abs 3 BAO verschobenen Ende, dazwischen `offen`. Ein nach Art 5 EuFrÜb berechnetes Ende liegt nie außerhalb dieser Spanne
-    (`Grundlagen.Fristende.ende_art5_le_avg33`; `avg33` hat dieselben freien Tage wie § 108 Abs 3 BAO). -/
+    (`Grundlagen.Fristende.ende_art5_le_avg33`; `avg33` hat dieselben freien Tage wie § 108 Abs 3 BAO). Dem Wortlaut nach verschieben sowohl § 108 Abs 3 BAO als auch Art 5 EuFrÜb; `offen` bleibt
+    nur, weil zur Antragsfrist keine Entscheidung gefunden wurde (Issue #1167). `ElAbgG.Jahresabrechnung.bahnAntragsendeEffektiv` nimmt die Verschiebung an. -/
 def antragRechtzeitigLesarten (verwendungsjahr : Nat) (tag : Grundlagen.Datum) : Grundlagen.Wertung.Wertung :=
   (Grundlagen.Fristende.Ende.aus (Grundlagen.Datum.toTag ⟨verwendungsjahr + 1, 12, 31⟩)
     (antragEnde (.handlung .avg33) verwendungsjahr).spaet).rechtzeitig tag.toTag

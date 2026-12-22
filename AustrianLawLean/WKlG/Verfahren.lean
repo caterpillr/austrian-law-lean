@@ -246,7 +246,7 @@ def einreichungWirksam (vorlage stichtag : Datum) (baubeginn vollendung : Option
 
 /-- Grenzen des § 8 Abs 13 beidseitig: Vorlage 15. 3. 2027; Beginn am 15. 3. 2029 noch rechtzeitig, am 16. 3. 2029 nicht;
     ohne Beginn ist die Einreichung am 15. 3. 2029 noch wirksam, am 16. 3. 2029 nicht mehr; Beginn 1. 4. 2027, Vollendung am
-    1. 4. 2029 rechtzeitig, am 2. 4. 2029 nicht. -/
+    1. 4. 2029 rechtzeitig, am 2. 4. 2029 nicht. Das gilt für die Lesart ohne Verschiebung (1. und 2. 4. 2029 sind Ostern). -/
 theorem einreichung_grenzen :
     einreichungWirksam ⟨2027, 3, 15⟩ ⟨2029, 6, 1⟩ (some ⟨2029, 3, 15⟩) none = true ∧
     einreichungWirksam ⟨2027, 3, 15⟩ ⟨2029, 6, 1⟩ (some ⟨2029, 3, 16⟩) none = false ∧
