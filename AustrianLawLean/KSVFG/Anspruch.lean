@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.ASVG.Pflichtversicherung
 
 /-!
@@ -82,8 +83,9 @@ Keine aus Rechtsprechung oder Materialien belegt. Zu einem mutmaßlichen Fehler 
 * **Beide Grenzen hängen an einem Betrag (`untergrenze_obergrenze`):** Das Zwölffache der Geringfügigkeitsgrenze ist die
   Untergrenze (2026: 6 613,20 Euro), das 65-fache die Obergrenze der gesamten Einkünfte (2026: 35 821,50 Euro, je Kind
   plus das Sechsfache, 3 306,60 Euro).
-* **Eine Nebentätigkeit allein genügt nie für die Mindesteinkünfte (`nebentaetigkeit_allein_reicht_nie`):** Sie zählt nur
-  bis zur Hälfte der Untergrenze (Abs 5 Z 3), das Modell zeigt das für ein volles Kalenderjahr.
+* **Eine Nebentätigkeit allein erreicht die Untergrenze eines vollen Kalenderjahres nie (`nebentaetigkeit_allein_volljahr`):** Sie zählt nur bis zur Hälfte
+  der Untergrenze (Abs 5 Z 3). Bei sechs oder weniger Monaten Tätigkeit genügt sie (`nebentaetigkeit_allein_halbjahr`), wenn man „des Betrages gemäß Abs. 1 Z 2“
+  als den unverkürzten Jahresbetrag liest (**Lesart**, Annahme 4). Unabhängig davon können Durchrechnung und Entfall (Abs 7, 8) die Voraussetzung erfüllen.
 * **Grenzen beidseitig:** Die Untergrenze ist mit 6 613,20 Euro erreicht, mit 6 613,19 Euro nicht (`mindest_genau`); die
   Obergrenze ist mit 35 821,50 Euro eingehalten, mit 35 821,51 Euro überschritten (`ober_genau`); mit einem Kind liegt sie
   3 306,60 Euro höher (`ober_kinder_genau`).
@@ -94,11 +96,14 @@ Keine aus Rechtsprechung oder Materialien belegt. Zu einem mutmaßlichen Fehler 
 2026 (551,10 Euro, `ASVG.Pflichtversicherung.grenze2026`). (3) Ob die Tätigkeit „künstlerisch“ ist (§ 2 Abs 1) und der
 Anspruch dem Grunde nach besteht, entscheidet der Fonds mit Bescheid (§ 20 Abs 1): Das Modell nimmt den Bescheid als
 Tatsache (`festgestellt`) und entscheidet die Künstlereigenschaft nicht. (4) Lesart zu Abs 9: „entsprechend“ (Abs 9)
-heißt ein Zwölftel der Untergrenze je Kalendermonat der Tätigkeit (ganze Monate; das Gesetz nennt die Berechnung nicht).
+heißt ein Zwölftel der Untergrenze je Kalendermonat der Tätigkeit (ganze Monate; das Gesetz nennt die Berechnung nicht). Der Deckel für Nebentätigkeiten (Abs 5 Z 3)
+bleibt die Hälfte des unverkürzten Jahresbetrags.
 (5) Lesart zu Abs 7: Durchschnitt heißt Summe der anrechenbaren Beträge dreier Jahre gegen das Dreifache der Untergrenze (mit
 demselben Betrag `g` für alle drei Jahre, obwohl er jährlich aufgewertet wird);
-unterjährige Jahre im Durchrechnungszeitraum sind nicht modelliert. (6) Lesart zu § 19 Abs 1: Das Kalenderjahr der
-Antragstellung ist miterfasst (Zuschuss für das laufende Jahr), dazu die vier vorangegangenen.
+unterjährige Jahre im Durchrechnungszeitraum sind nicht modelliert. (6) § 19 Abs 1 spricht nur von den vier vorangegangenen Kalenderjahren;
+zum Kalenderjahr der Antragstellung und zu späteren Jahren sagt er nichts (`rueckwirkungNachAbs1` = `none`; der Anspruch folgt dort aus § 17).
+(7) Die Sechsmonatsfrist des § 19 Abs 2 ist materiell-rechtlich; ob ein Ende an einem freien Tag verschoben wird, sagt der Text nicht: bis zum rechnerischen
+Ende rechtzeitig, bis zum verschobenen (Art 5 EuFrÜb, § 33 Abs 2 AVG) offen, danach verspätet (Lesart).
 
 ## Nicht modelliert
 
@@ -116,9 +121,14 @@ Antragstellung ist miterfasst (Zuschuss für das laufende Jahr), dazu die vier v
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 17 und 19 K-SVFG | `mindest_genau`, `ober_genau`, `nebentaetigkeit_allein_volljahr`, `rueckwirkung_abs2_grenzen`
+
 namespace AustrianLawLean.KSVFG.Anspruch
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
 
 /-- Die Geringfügigkeitsgrenze 2026 in Cent (551,10 Euro): der Betrag, auf den § 17 Abs 1 Z 2 und Z 4 K-SVFG mit
     „§ 5 Abs. 2 Z 2 ASVG“ verweist (Lesart des Verweises, siehe `## Befunde`). -/
@@ -130,7 +140,7 @@ def untergrenze (g : Nat) : Nat := 12 * g
 
 /-- § 17 Abs 1 Z 2 mit Abs 9: Untergrenze bei Beginn oder Ende der Tätigkeit im Lauf des Kalenderjahres
     (Lesart: ein Zwölftel der Untergrenze je Kalendermonat der Tätigkeit, `monate` ganze Monate). -/
-def untergrenzeMonate (g monate : Nat) : Nat := g * monate
+def untergrenzeMonate (g monate : Nat) : Nat := g * min monate 12
 
 /-- § 17 Abs 1 Z 4 mit Abs 6: Obergrenze der gesamten Einkünfte, das 65-fache des Betrags `g`, für jedes Kind mit
     Anspruch auf Familienbeihilfe im Kalenderjahr um das Sechsfache erhöht. -/
@@ -159,10 +169,12 @@ structure Jahr where
   kinder : Nat
   /-- Abs 9: Zahl der Kalendermonate des Jahres, in denen die Tätigkeit ausgeübt wird (12 für ein volles Jahr). -/
   monate : Nat
-  /-- Abs 7: Der Durchschnitt des dreijährigen Durchrechnungszeitraums erreicht die Mindesteinkünfte (`durchschnittErreicht`). -/
-  durchrechnungErfuellt : Bool
-  /-- Abs 8: Die Mindesteinkünfte entfallen als Voraussetzung (`entfaelltAbs8`). -/
-  mindestEntfaellt : Bool
+  /-- Abs 7: das Kalenderjahr, für das geprüft wird. -/
+  kalenderjahr : Nat
+  /-- Abs 7: die anrechenbaren Beträge der drei Jahre eines Durchrechnungszeitraums, `none`: es gibt keinen (Annahme 5). -/
+  durchrechnung : Option (Nat × Nat × Nat)
+  /-- Abs 8 Satz 1: Zahl der früheren Kalenderjahre, in denen die Mindesteinkünfte nicht erreicht wurden. -/
+  frueherNichtErreicht : Nat
 
 /-- § 17 Abs 5: die auf die Mindesteinkünfte anrechenbaren Beträge: künstlerische Einkünfte, unselbständige Einkünfte
     ohne Pensionsversicherung (Z 1), Stipendien und Preise (Z 2) und Nebentätigkeiten höchstens bis zur Hälfte der
@@ -185,10 +197,16 @@ def durchschnittErreicht (g a b c : Nat) : Bool :=
 def entfaelltAbs8 (kalenderjahr frueherNichtErreicht : Nat) : Bool :=
   decide (frueherNichtErreicht < 5) || (decide (2020 ≤ kalenderjahr) && decide (kalenderjahr ≤ 2022))
 
+/-- § 17 Abs 7 auf die Eingabe: Der Durchschnitt des Durchrechnungszeitraums erreicht die Mindesteinkünfte. -/
+def durchrechnungErfuellt (g : Nat) (j : Jahr) : Bool :=
+  match j.durchrechnung with
+  | some (a, b, c) => durchschnittErreicht g a b c
+  | none => false
+
 /-- § 17 Abs 1 Z 2 mit Abs 7 und 8: Die Voraussetzung der Mindesteinkünfte ist erfüllt, wenn die (anteilige) Untergrenze
     erreicht ist, der Durchschnitt über drei Jahre sie erreicht oder die Voraussetzung nach Abs 8 entfällt. -/
 def mindestErfuellt (g : Nat) (j : Jahr) : Bool :=
-  untergrenzeErreicht g j || j.durchrechnungErfuellt || j.mindestEntfaellt
+  untergrenzeErreicht g j || durchrechnungErfuellt g j || entfaelltAbs8 j.kalenderjahr j.frueherNichtErreicht
 
 /-- § 17 Abs 1 Z 4 mit Abs 6: Die gesamten Einkünfte überschreiten die Obergrenze nicht (Z 4: „überschreiten nicht“;
     genau das 65-fache ist also noch zulässig). -/
@@ -201,6 +219,8 @@ inductive Mangel where
   | keinAntrag
   /-- Z 2 Halbsatz 1: kein Bescheid nach § 20 Abs 1 über den Anspruch dem Grunde nach. -/
   | nichtFestgestellt
+  /-- Z 2 Halbsatz 2: in diesem Kalenderjahr wird die Tätigkeit nicht ausgeübt (`monate` = 0). -/
+  | keineTaetigkeit
   /-- Z 3: keine Pflichtversicherung in der Pensionsversicherung nach § 2 Abs 1 Z 4 GSVG. -/
   | keinePflichtversicherung
   /-- Z 2 Halbsatz 2 mit Abs 5, 7, 8, 9: die Mindesteinkünfte sind nicht erreicht. -/
@@ -213,6 +233,7 @@ inductive Mangel where
 def maengel (g : Nat) (j : Jahr) : List Mangel :=
   (if j.antrag then [] else [Mangel.keinAntrag]) ++
   (if j.festgestellt then [] else [Mangel.nichtFestgestellt]) ++
+  (if j.monate = 0 then [Mangel.keineTaetigkeit] else []) ++
   (if j.pflichtversichertPv then [] else [Mangel.keinePflichtversicherung]) ++
   (if mindestErfuellt g j then [] else [Mangel.mindesteinkuenfteFehlen]) ++
   (if obergrenzeEingehalten g j then [] else [Mangel.obergrenzeUeberschritten])
@@ -222,15 +243,16 @@ def maengel (g : Nat) (j : Jahr) : List Mangel :=
 def anspruch (g : Nat) (j : Jahr) : Bool :=
   (maengel g j).isEmpty
 
-/-- Der Anspruch besteht genau dann, wenn alle vier Voraussetzungen erfüllt sind (Z 1, Z 2 mit Abs 5, 7, 8, 9, Z 3, Z 4 mit
+/-- Der Anspruch besteht genau dann, wenn alle Voraussetzungen erfüllt sind (Z 1, Z 2 mit Abs 5, 7, 8, 9, Z 3, Z 4 mit
     Abs 6); ausgewiesen, folgt aus den Definitionen. -/
 theorem anspruch_gdw (g : Nat) (j : Jahr) :
     anspruch g j = true ↔
-      (j.antrag = true ∧ j.festgestellt = true ∧ j.pflichtversichertPv = true ∧
+      (j.antrag = true ∧ j.festgestellt = true ∧ j.monate ≠ 0 ∧ j.pflichtversichertPv = true ∧
         mindestErfuellt g j = true ∧ obergrenzeEingehalten g j = true) := by
   unfold anspruch maengel
+  by_cases hm : j.monate = 0 <;>
   cases j.antrag <;> cases j.festgestellt <;> cases j.pflichtversichertPv <;>
-    cases mindestErfuellt g j <;> cases obergrenzeEingehalten g j <;> simp
+    cases mindestErfuellt g j <;> cases obergrenzeEingehalten g j <;> simp [hm]
 
 /-- Untergrenze und Obergrenze als Vielfache desselben Betrags: Zwölffaches und 65-faches der Geringfügigkeitsgrenze
     (2026: 6 613,20 und 35 821,50 Euro), mit zwei Kindern 42 434,70 Euro. -/
@@ -245,7 +267,7 @@ theorem obergrenze_kind (g k : Nat) : obergrenze g (k + 1) = obergrenze g k + 6 
   have h : 65 + 6 * (k + 1) = (65 + 6 * k) + 6 := by omega
   rw [h, Nat.add_mul]
 
-/-- Mehr Kinder senken die Obergrenze nie: Wer die Obergrenze mit `k` Kindern einhält, hält sie auch mit mehr Kindern ein. -/
+/-- Mehr Kinder senken die Obergrenze nie. -/
 theorem obergrenze_mono (g : Nat) {k k' : Nat} (h : k ≤ k') : obergrenze g k ≤ obergrenze g k' := by
   unfold obergrenze
   exact Nat.mul_le_mul_right g (by omega)
@@ -276,17 +298,31 @@ theorem nebentaetigkeit_gedeckelt (g : Nat) (j j' : Jahr) (h1 : untergrenze g / 
   unfold anrechenbar
   rw [hk, hu, hs, Nat.min_eq_right h1, Nat.min_eq_right h2]
 
-/-- Eine Nebentätigkeit allein genügt in einem vollen Kalenderjahr nie für die Mindesteinkünfte: Ohne sonstige anrechenbare
-    Beträge ist die Untergrenze bei jeder Höhe der Nebeneinnahmen unerreicht (Abs 5 Z 3, solange `g > 0`). -/
-theorem nebentaetigkeit_allein_reicht_nie (g : Nat) (hg : 0 < g) (j : Jahr) (hk : j.kuenstlerisch = 0)
+/-- Eine Nebentätigkeit allein erreicht in einem vollen Kalenderjahr die Untergrenze nie: Ohne sonstige anrechenbare
+    Beträge ist sie bei jeder Höhe der Nebeneinnahmen unerreicht (Abs 5 Z 3, solange `g > 0`). Durchrechnung und Entfall
+    (Abs 7, 8) bleiben davon unberührt. -/
+theorem nebentaetigkeit_allein_volljahr (g : Nat) (hg : 0 < g) (j : Jahr) (hk : j.kuenstlerisch = 0)
     (hu : j.unselbstaendigOhnePv = 0) (hs : j.stipendien = 0) (hm : j.monate = 12) :
     untergrenzeErreicht g j = false := by
   unfold untergrenzeErreicht anrechenbar untergrenzeMonate untergrenze
   rw [hk, hu, hs, hm]
   simp only [Nat.zero_add]
   have h1 : min j.nebentaetigkeit (12 * g / 2) ≤ 12 * g / 2 := Nat.min_le_right _ _
-  have h2 : g * 12 = 12 * g := Nat.mul_comm _ _
   simp only [decide_eq_false_iff_not, Nat.not_le]
+  have h3 : min 12 12 = 12 := by decide
+  rw [h3]
+  omega
+
+/-- Gegenstück: Bei höchstens sechs Monaten Tätigkeit genügt die Nebentätigkeit allein, wenn sie die Hälfte des
+    Jahresbetrags erreicht (Lesart, Annahme 4). -/
+theorem nebentaetigkeit_allein_halbjahr (g : Nat) (j : Jahr) (hm : j.monate ≤ 6)
+    (hn : untergrenze g / 2 ≤ j.nebentaetigkeit) :
+    untergrenzeErreicht g j = true := by
+  unfold untergrenzeErreicht anrechenbar untergrenzeMonate
+  rw [Nat.min_eq_right hn]
+  have h1 : g * min j.monate 12 ≤ g * 6 := Nat.mul_le_mul_left g (by omega)
+  have h2 : untergrenze g / 2 = g * 6 := by unfold untergrenze; omega
+  simp only [decide_eq_true_eq]
   omega
 
 /-- Mehr künstlerische Einkünfte machen die Untergrenze nie unerreicht (Monotonie). -/
@@ -300,11 +336,12 @@ theorem untergrenze_mono (g : Nat) (j j' : Jahr) (hm : j.monate = j'.monate)
   omega
 
 /-- Ein Jahr mit Beispieldaten für 2026: ganzes Jahr, Antrag, Bescheid und Pflichtversicherung vorhanden, künstlerische
-    Einnahmen 7 000 Euro, gesamte Einkünfte 20 000 Euro, kein Kind, weder Durchrechnung noch Entfall. -/
+    Einnahmen 7 000 Euro, gesamte Einkünfte 20 000 Euro, kein Kind, kein Durchrechnungszeitraum, schon fünf frühere Jahre ohne
+    Mindesteinkünfte (also kein Entfall nach Abs 8). -/
 def beispiel : Jahr :=
   { antrag := true, festgestellt := true, pflichtversichertPv := true, kuenstlerisch := 700000,
     unselbstaendigOhnePv := 0, stipendien := 0, nebentaetigkeit := 0, gesamteinkuenfte := 2000000,
-    kinder := 0, monate := 12, durchrechnungErfuellt := false, mindestEntfaellt := false }
+    kinder := 0, monate := 12, kalenderjahr := 2026, durchrechnung := none, frueherNichtErreicht := 5 }
 
 /-- Das Beispieljahr erfüllt alle Voraussetzungen (Nicht-Leerheit von `anspruch_gdw`). -/
 theorem beispiel_anspruch : anspruch geringfuegigkeit2026 beispiel = true := by decide
@@ -316,13 +353,14 @@ theorem mindest_genau :
     maengel geringfuegigkeit2026 { beispiel with kuenstlerisch := 661319 } = [Mangel.mindesteinkuenfteFehlen] := by
   decide
 
-/-- Jeder Ausgang der Prüfung wird erreicht: fehlender Antrag, fehlender Bescheid, fehlende Pflichtversicherung,
+/-- Jeder Ausgang der Prüfung wird erreicht: fehlender Antrag, fehlender Bescheid, keine Tätigkeit, fehlende Pflichtversicherung,
     fehlende Mindesteinkünfte (hier zugleich ohne Nebentätigkeit), überschrittene Obergrenze. -/
 theorem jeder_mangel :
     maengel geringfuegigkeit2026 { beispiel with antrag := false } = [Mangel.keinAntrag] ∧
     maengel geringfuegigkeit2026 { beispiel with festgestellt := false } = [Mangel.nichtFestgestellt] ∧
     maengel geringfuegigkeit2026 { beispiel with pflichtversichertPv := false } = [Mangel.keinePflichtversicherung] ∧
     maengel geringfuegigkeit2026 { beispiel with kuenstlerisch := 0 } = [Mangel.mindesteinkuenfteFehlen] ∧
+    maengel geringfuegigkeit2026 { beispiel with monate := 0 } = [Mangel.keineTaetigkeit] ∧
     maengel geringfuegigkeit2026 { beispiel with gesamteinkuenfte := 3582151 } = [Mangel.obergrenzeUeberschritten] := by
   decide
 
@@ -352,6 +390,14 @@ theorem durchschnitt_dreijahr_beispiel :
     durchschnittErreicht geringfuegigkeit2026 661320 661320 661319 = false := by
   decide
 
+/-- Durchrechnung und Entfall erfüllen die Voraussetzung auch ohne Einkünfte im Jahr (Abs 7, 8). -/
+theorem mindest_ueber_abs7_abs8 :
+    mindestErfuellt geringfuegigkeit2026 { beispiel with kuenstlerisch := 0, durchrechnung := some (661320, 661320, 661320) } = true ∧
+    mindestErfuellt geringfuegigkeit2026 { beispiel with kuenstlerisch := 0, durchrechnung := some (661320, 661320, 661319) } = false ∧
+    mindestErfuellt geringfuegigkeit2026 { beispiel with kuenstlerisch := 0, frueherNichtErreicht := 4 } = true ∧
+    mindestErfuellt geringfuegigkeit2026 { beispiel with kuenstlerisch := 0, kalenderjahr := 2021 } = true := by
+  decide
+
 /-- Abs 8, beide Seiten: In den ersten fünf Jahren ohne Erreichen (vier frühere) entfällt die Voraussetzung, im sechsten (fünf
     frühere) nicht, außer für 2020 bis 2022 (2019 und 2023 mit fünf früheren Jahren: nicht). -/
 theorem abs8_grenze :
@@ -369,41 +415,69 @@ theorem abs9_beispiel :
 
 /-! ## Rückwirkender Anspruch (§ 19 Abs 1 und 2) -/
 
-/-- § 19 Abs 1: Der Anspruch kann für das Kalenderjahr der Antragstellung (Lesart, Annahme 6) und die vier vorangegangenen
-    Kalenderjahre bestehen, nicht für Zeiträume vor dem 1. Jänner 2001. -/
-def rueckwirkungMoeglich (antragsjahr jahr : Nat) : Bool :=
-  decide (2001 ≤ jahr) && decide (jahr ≤ antragsjahr) && decide (antragsjahr ≤ jahr + 4)
+/-- § 19 Abs 1: Wirkt der Anspruch für das vergangene Jahr `jahr` zurück? `some true` für die vier Kalenderjahre vor dem der
+    Antragstellung, `some false` für ältere und für Zeiträume vor dem 1. Jänner 2001 (Satz 2), `none` für das Jahr der
+    Antragstellung und spätere: Dazu sagt Abs 1 nichts (Annahme 6). -/
+def rueckwirkungNachAbs1 (antragsjahr jahr : Nat) : Option Bool :=
+  if antragsjahr ≤ jahr then none
+  else some (decide (2001 ≤ jahr) && decide (antragsjahr ≤ jahr + 4))
 
 /-- § 19 Abs 1, beide Seiten: Ein Antrag im Jahr 2026 wirkt für 2022 (das vierte vorangegangene Jahr) noch, für 2021 nicht;
-    für das Antragsjahr 2026 selbst gilt er noch, Jahre danach sind keine Vergangenheit. Wegen Satz 2 wirkt ein Antrag im Jahr 2004 für 2001, nicht für 2000. -/
+    zum Jahr 2026 selbst und zu 2027 sagt Abs 1 nichts. Wegen Satz 2 wirkt ein Antrag im Jahr 2004 für 2001, nicht für 2000. -/
 theorem rueckwirkung_grenzen :
-    rueckwirkungMoeglich 2026 2022 = true ∧ rueckwirkungMoeglich 2026 2021 = false ∧
-    rueckwirkungMoeglich 2026 2026 = true ∧ rueckwirkungMoeglich 2026 2027 = false ∧ rueckwirkungMoeglich 2004 2001 = true ∧
-    rueckwirkungMoeglich 2004 2000 = false := by
+    rueckwirkungNachAbs1 2026 2022 = some true ∧ rueckwirkungNachAbs1 2026 2021 = some false ∧
+    rueckwirkungNachAbs1 2026 2026 = none ∧ rueckwirkungNachAbs1 2026 2027 = none ∧
+    rueckwirkungNachAbs1 2004 2001 = some true ∧ rueckwirkungNachAbs1 2004 2000 = some false := by
   decide
 
-/-- § 19 Abs 2 Satz 2: Der Antrag auf Beitragszuschuss ist rechtzeitig, wenn er spätestens an dem Tag eingebracht wird, der
-    sechs Monate nach der rechtskräftigen Feststellung der Pflichtversicherung gleich benannt ist (Monatsfrist mit
-    Klemmregel, `Datum.plusMonate`; eine Verschiebung des Fristendes auf einen Werktag ist nicht modelliert). -/
-def antragFristgerecht (feststellung antrag : Datum) : Bool :=
-  Datum.le antrag (Datum.plusMonate feststellung 6)
+/-- Der Tag sechs Monate nach der Feststellung (Monatsfrist mit Klemmregel, `Datum.plusMonate`), als Tagnummer. -/
+def rechnerischesEndeAbs2 (feststellung : Datum) : Tag :=
+  let e := Datum.plusMonate feststellung 6
+  tagNr e.jahr e.monat e.tag
 
-/-- § 19 Abs 2 Satz 2 bis 4: Für das Kalenderjahr `jahr`, in dem die Pflichtversicherung nachträglich festgestellt wurde, besteht
-    der Anspruch nur bei fristgerechtem Antrag, wenn die Annahme des Nichtbestehens nicht auf einer Meldepflichtverletzung
-    oder unwahren oder unvollständigen Angaben beruht (`verletzt`: Tatsache aus dem Verfahren) und, nach Satz 4 mit Abs 1
-    letzter Satz, nicht für Zeiträume vor dem 1. Jänner 2001. -/
-def rueckwirkungAbs2 (jahr : Nat) (feststellung antrag : Datum) (verletzt : Bool) : Bool :=
-  decide (2001 ≤ jahr) && antragFristgerecht feststellung antrag && !verletzt
+/-- § 19 Abs 2 Satz 2: Ist der Antrag rechtzeitig (innerhalb von sechs Monaten nach rechtskräftiger Feststellung)? Bis zum
+    rechnerischen Ende `ja`; ob ein freier Tag die Frist verlängert, ist offen (Annahme 7): bis zum spätesten verschobenen Ende
+    `offen`, danach `nein`. -/
+def antragFristgerecht (k : Fristkalender) (feststellung : Datum) (eingelangt : Tag) : Wertung :=
+  let t := rechnerischesEndeAbs2 feststellung
+  (Ende.aus t (max (Regel.art5.ende k t).spaet (Regel.avg33.ende k t).spaet)).rechtzeitig eingelangt
 
-/-- § 19 Abs 2, beide Seiten: Rechtskräftige Feststellung am 15. März 2026: Antrag am 15. September 2026 noch fristgerecht,
-    am 16. September 2026 nicht; eine Meldepflichtverletzung nimmt auch dem fristgerechten Antrag den Anspruch; für das
-    Jahr 2000 besteht er unabhängig davon nicht (Satz 4), für 2001 schon. -/
-theorem rueckwirkung_abs2_beispiel :
-    rueckwirkungAbs2 2024 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ false = true ∧
-    rueckwirkungAbs2 2024 ⟨2026, 3, 15⟩ ⟨2026, 9, 16⟩ false = false ∧
-    rueckwirkungAbs2 2024 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ true = false ∧
-    rueckwirkungAbs2 2001 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ false = true ∧
-    rueckwirkungAbs2 2000 ⟨2026, 3, 15⟩ ⟨2026, 9, 15⟩ false = false := by
+/-- § 19 Abs 2 Satz 2 bis 4: Anspruch für einen Zeitraum des Jahres `jahr`, für das die Pflichtversicherung nachträglich
+    festgestellt wurde (bei Vorliegen der übrigen Voraussetzungen): nur bei fristgerechtem Antrag, wenn die Annahme des
+    Nichtbestehens weder auf einer Meldepflichtverletzung noch auf unwahren noch auf unvollständigen Angaben beruht (je eine
+    **Wertung** der Ursächlichkeit), und nicht für Zeiträume vor dem 1. Jänner 2001 (Satz 4 mit Abs 1 letzter Satz). -/
+def rueckwirkungAbs2 (k : Fristkalender) (jahr : Nat) (feststellung : Datum) (eingelangt : Tag)
+    (meldepflichtUrsaechlich unwahrUrsaechlich unvollstaendigUrsaechlich : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (decide (2001 ≤ jahr)))
+    (Wertung.und (antragFristgerecht k feststellung eingelangt)
+      (Wertung.nicht (Wertung.oder meldepflichtUrsaechlich (Wertung.oder unwahrUrsaechlich unvollstaendigUrsaechlich))))
+
+/-- Feststehend schlägt offen: Für Zeiträume vor 2001 ist der Anspruch ausgeschlossen, was auch die Wertungen sagen. -/
+theorem abs2_vor_2001 (k : Fristkalender) (jahr : Nat) (f : Datum) (e : Tag) (a b c : Wertung) (h : jahr < 2001) :
+    rueckwirkungAbs2 k jahr f e a b c = .nein := by
+  have : decide (2001 ≤ jahr) = false := by simp; omega
+  unfold rueckwirkungAbs2
+  rw [this]
+  cases Wertung.und (antragFristgerecht k f e) (Wertung.nicht (Wertung.oder a (Wertung.oder b c))) <;> rfl
+
+/-- § 19 Abs 2, beide Seiten: Feststellung am Montag, 15. März 2027; der Tag sechs Monate später ist Mittwoch, 15. September
+    2027, Antrag an diesem Tag rechtzeitig, am 16. verspätet; eine ursächliche Meldepflichtverletzung nimmt den Anspruch, eine
+    offene Frage lässt ihn offen; für das Jahr 2000 besteht er nie (Satz 4), für 2001 schon. -/
+theorem rueckwirkung_abs2_grenzen :
+    rueckwirkungAbs2 kalender2026 2024 ⟨2027, 3, 15⟩ (tagNr 2027 9 15) .nein .nein .nein = .ja ∧
+    rueckwirkungAbs2 kalender2026 2024 ⟨2027, 3, 15⟩ (tagNr 2027 9 16) .nein .nein .nein = .nein ∧
+    rueckwirkungAbs2 kalender2026 2024 ⟨2027, 3, 15⟩ (tagNr 2027 9 15) .ja .nein .nein = .nein ∧
+    rueckwirkungAbs2 kalender2026 2024 ⟨2027, 3, 15⟩ (tagNr 2027 9 15) .nein .offen .nein = .offen ∧
+    rueckwirkungAbs2 kalender2026 2001 ⟨2027, 3, 15⟩ (tagNr 2027 9 15) .nein .nein .nein = .ja ∧
+    rueckwirkungAbs2 kalender2026 2000 ⟨2027, 3, 15⟩ (tagNr 2027 9 15) .nein .nein .nein = .nein := by
+  decide
+
+/-- Ende an einem Sonntag: Feststellung am 4. April 2027, sechs Monate später ist Montag, 4. Oktober; Feststellung am
+    3. April 2027 führt zu Sonntag, 3. Oktober: bis dahin rechtzeitig, am Montag, 4. Oktober, offen, am 5. verspätet. -/
+theorem antrag_freier_tag :
+    antragFristgerecht kalender2026 ⟨2027, 4, 3⟩ (tagNr 2027 10 3) = .ja ∧
+    antragFristgerecht kalender2026 ⟨2027, 4, 3⟩ (tagNr 2027 10 4) = .offen ∧
+    antragFristgerecht kalender2026 ⟨2027, 4, 3⟩ (tagNr 2027 10 5) = .nein := by
   decide
 
 end AustrianLawLean.KSVFG.Anspruch

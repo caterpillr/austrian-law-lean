@@ -24,45 +24,38 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 13. 12. 2026 (`ris.py judikatur "GebAG 1975 §19" --gericht Vwgh`: 41 Treffer, gezeigt und gelesen die ersten zehn; beim OGH
 (`"GebAG §19"`) 0 Treffer). Alle Aussagen stehen im Wortlaut der Rechtssätze zu **VwGH Ro 2024/16/0023 (22. 5. 2025)**:
 
-* **`ECLI:AT:VWGH:2025:RO2024160023.J06`:** „Der materiell-rechtliche Anspruch auf die Beteiligtengebühr nach § 26 Abs. 1 iVm § 26 Abs. 5 VwGVG hängt
+* **`ECLI:AT:VWGH:2025:RO2024160023.J06`:** »Der materiell-rechtliche Anspruch auf die Beteiligtengebühr nach § 26 Abs. 1 iVm § 26 Abs. 5 VwGVG hängt
   von der rechtzeitigen Geltendmachung innerhalb der Frist des § 19 Abs. 1 GebAG ab. Es ist zudem gesetzlich ausdrücklich angeordnet, dass der
   Antragsteller den Anspruch auf Gebührenersatz bei Versäumung der Frist verliert. Es handelt sich daher bei der Frist des § 19 Abs. 1 GebAG um eine
-  materiell-rechtliche Frist.“
-* **`ECLI:AT:VWGH:2025:RO2024160023.J05`:** „Die Bestimmungen über die Wiedereinsetzung in den vorigen Stand des § 71 Abs. 1 AVG sind auf § 19 Abs. 1 GebAG
-  nicht anwendbar.“
-* **`ECLI:AT:VWGH:2025:RO2024160023.J03`:** „Es handelt sich bei dem Gebührenanspruch der Zeugen nach dem GebAG um einen materiell-rechtlichen Anspruch.“
+  materiell-rechtliche Frist.«
+* **`ECLI:AT:VWGH:2025:RO2024160023.J05`:** »Die Bestimmungen über die Wiedereinsetzung in den vorigen Stand des § 71 Abs. 1 AVG sind auf § 19 Abs. 1 GebAG
+  nicht anwendbar.«
+* **`ECLI:AT:VWGH:2025:RO2024160023.J03`:** »Es handelt sich bei dem Gebührenanspruch der Zeugen nach dem GebAG um einen materiell-rechtlichen Anspruch.«
   (Die Entscheidung betrifft die Gebühr des Beteiligten im Verfahren vor dem Verwaltungsgericht nach § 26 VwGVG, die auf die §§ 3 bis 18 GebAG verweist; das
-  Modell wendet den Satz auf den Zeugen des § 19 Abs 1 an, so wie der Rechtssatz selbst von „dem Gebührenanspruch der Zeugen“ spricht.)
+  Modell wendet den Satz auf den Zeugen des § 19 Abs 1 an, so wie der Rechtssatz selbst von »dem Gebührenanspruch der Zeugen« spricht.)
 
 ## Spannungen
 
-### Die 14 Tage des § 19 Abs 1 GebAG: Verschiebung auf einen Werktag nach Art 5 EuFrÜb oder nicht?
-**Art:** Gerichte
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-**Wortlaut:** § 19 Abs 1 GebAG: „binnen 14 Tagen […] nach Abschluß seiner Vernehmung […] bei sonstigem Verlust“ (`NOR12035039`); § 20 Abs 4: „Soweit in diesem
-Bundesgesetz nichts anderes angeordnet ist, sind auf das Verfahren das AVG und die §§ 89a bis 89i GOG anzuwenden.“ (`NOR40214134`).
-
-**Rechtsprechung:** VwGH Ro 2024/16/0023 (22. 5. 2025): „Es handelt sich daher bei der Frist des § 19 Abs. 1 GebAG um eine materiell-rechtliche Frist.“
-und: „Die Bestimmungen über die Wiedereinsetzung in den vorigen Stand des § 71 Abs. 1 AVG sind auf § 19 Abs. 1 GebAG nicht anwendbar.“ Zur Frage, ob ein Fristende
-an einem Samstag, Sonntag oder Feiertag verschoben wird, steht in den gelesenen Rechtssätzen nichts.
-
-**Modell:** Das Modell rechnet das Ende nach `Grundlagen.Fristende.Regel.art5` (Fristen des Zivil- und Verwaltungsrechts, Art 5 des Europäischen Übereinkommens
-über die Berechnung von Fristen); die Regel des § 33 Abs 2 AVG gilt für verfahrensrechtliche Fristen und wird hier nicht gewählt (Lesart: die Frist ist
-materiell-rechtlich). Der Unterschied zeigt sich am 24. Dezember (`ende_regeln_unterscheiden`).
+* **Verschiebung des Fristendes:** § 19 Abs 1 nennt nur „binnen 14 Tagen […] bei sonstigem Verlust“ (`NOR12035039`); § 20 Abs 4 ordnet für das Verfahren
+  AVG und GOG an. Ob ein Ende an einem Samstag, Sonntag, Feiertag oder dem 24. Dezember nach Art 5 EuFrÜb oder nach § 33 Abs 2 AVG verschoben wird, sagen
+  weder der Wortlaut noch die gelesenen Rechtssätze (die Frist ist nach VwGH Ro 2024/16/0023 materiell-rechtlich, was beide Regeln nicht entscheidet). Das
+  Modell rechnet beide Enden und gibt dazwischen `offen` (`ende_regeln_unterscheiden`, `rechtzeitig`).
 
 ## Befunde
 
 * **Wer am Freitag, 11. 12. 2026 (zwei Wochen vor Weihnachten), vernommen wird, hat bis Montag, 28. 12. 2026 (`beispiel_weihnachten`):** Der 14. Tag (Freitag, 25. 12.) ist Feiertag;
-  nach `Regel.art5` rückt das Ende auf den Montag. Wer am Tag danach (Dienstag, 29. 12.) kommt, hat den Anspruch verloren (`rechtzeitig` = `nein`).
+  nach beiden Verschiebungsregeln rückt das Ende auf den Montag. Wer am Tag danach (Dienstag, 29. 12.) kommt, hat den Anspruch verloren (`rechtzeitig` = `nein`).
 * **Die Grenze ist scharf (`frist_grenze_werktag`):** Am letzten Tag ist der Antrag rechtzeitig, am Tag danach nicht mehr (Vernehmung Montag, 7. 12. 2026:
   Montag, 21. 12. ja, Dienstag, 22. 12. nein). Für den Fall des § 16 (aus dem Ausland geladen) verdoppelt sich die Frist auf 28 Tage (`frist_vier_wochen`).
-* **Nie früher als rechnerisch, nie später als nötig (`rechtzeitig_bis_rechnerisch`, `rechtzeitig_nach_spaetestem`):** Bis zum rechnerischen Ende (Vernehmung + 14 bzw. 28 Tage) ist der
+* **Bis zum rechnerischen Ende rechtzeitig, nach dem spätesten Ende nicht (`rechtzeitig_bis_rechnerisch`, `rechtzeitig_nach_spaetestem`):** Bis zum rechnerischen Ende (Vernehmung + 14 bzw. 28 Tage) ist der
   Antrag rechtzeitig, was auch der Kalender sagt; nach dem spätesten möglichen Ende nie.
-* **Eine Wertung bleibt offen (`beispiel_karfreitag`):** Ob der Karfreitag nach Art 5 EuFrÜb noch als wie ein Feiertag behandelter Tag gilt (Issue #832 im Projekt),
-  ist nicht entschieden; fällt das Ende auf einen Karfreitag, ist die Rechtzeitigkeit am Samstag bis zum Dienstag nach Ostern offen.
+* **Am 24. Dezember und am Karfreitag kann die Antwort offen sein (`ende_regeln_unterscheiden`, `beispiel_karfreitag`):** Die beiden Lesarten der Verschiebung
+  gehen dort auseinander (Karfreitag nach Art 5 EuFrÜb: Issue #832 im Projekt).
 * **Keine Wiedereinsetzung (`rechtzeitig` hat keinen Parameter dafür):** Nach VwGH Ro 2024/16/0023 ist § 71 Abs 1 AVG nicht anwendbar; ein versäumter Tag ist verloren.
 
-**Annahmen:** (1) Tage sind ganze Kalendertage; die Frist beginnt mit dem Tag nach der Vernehmung und endet 14 bzw. 28 Tage später (Art 2 bis 4 EuFrÜb; ein Tag
+**Annahmen:** (0) Das Fristende wird unter Art 5 EuFrÜb und unter § 33 Abs 2 AVG gerechnet; wo die beiden auseinandergehen, ist das Ende `offen` (Lesart). (1) Tage sind ganze Kalendertage; die Frist beginnt mit dem Tag nach der Vernehmung und endet 14 bzw. 28 Tage später (Art 2 bis 4 EuFrÜb; ein Tag
 nach „nach Abschluß“ ist Lesart, die Frage ist nicht entschieden). (2) „Im Fall des § 16“ heißt: der Zeuge ist aus dem Ausland geladen und macht die Beträge des § 16
 geltend (Pflichtfeld `fall16`). (3) Der Antrag zählt, wenn er am Tag bei Gericht einlangt (schriftlich oder mündlich); Postlauf (§ 33 Abs 3 AVG) ist nicht modelliert,
 weil die Frist materiell-rechtlich ist. (4) Der Kalender (`Fristkalender`) kommt vom Aufrufer.
@@ -76,6 +69,8 @@ weil die Frist materiell-rechtlich ist. (4) Der Kalender (`Fristkalender`) kommt
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 19 Abs 1 GebAG (Frist von 14 Tagen bzw. vier Wochen) | `rechtzeitig_bis_rechnerisch`, `rechtzeitig_nach_spaetestem`, `ende_regeln_unterscheiden`
+
 namespace AustrianLawLean.GebAG.Frist
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
@@ -88,10 +83,29 @@ def fristTage (fall16 : Bool) : Nat := if fall16 then 28 else 14
 /-- Das rechnerische Ende: der Tag der Vernehmung (oder des Kommens ohne Vernehmung) plus die Fristlänge (Annahme 1). -/
 def rechnerischesEnde (vernehmung : Tag) (fall16 : Bool) : Tag := vernehmung + fristTage fall16
 
-/-- **Letzter Tag der Frist** nach `Regel.art5` im Kalender `k` (Lesart, siehe „Spannungen“): rechnerisches Ende, bei einem freien Tag auf den nächsten Werktag verschoben;
-    offen, solange die Wertung zum Karfreitag offen ist. -/
+/-- **Letzter Tag der Frist** (§ 19 Abs 1 GebAG) im Kalender `k`: das rechnerische Ende unter beiden Verschiebungsregeln (Art 5 EuFrÜb und § 33 Abs 2 AVG,
+    Annahme 0); gehen sie auseinander, liegt das Ende offen zwischen dem früheren und dem späteren Tag. -/
 def ende (k : Fristkalender) (vernehmung : Tag) (fall16 : Bool) : Ende :=
-  Regel.art5.ende k (rechnerischesEnde vernehmung fall16)
+  let t := rechnerischesEnde vernehmung fall16
+  Ende.aus (min (Regel.art5.ende k t).frueh (Regel.avg33.ende k t).frueh)
+    (max (Regel.art5.ende k t).spaet (Regel.avg33.ende k t).spaet)
+
+/-- Die Grenzen des Endes: nie vor dem rechnerischen Ende, früh nie nach spät. -/
+theorem ende_grenzen (k : Fristkalender) (v : Tag) (f : Bool) :
+    rechnerischesEnde v f ≤ (ende k v f).frueh ∧ (ende k v f).frueh ≤ (ende k v f).spaet := by
+  have a1 := ende_frueh_nie_frueher Regel.art5 k (rechnerischesEnde v f)
+  have a2 := ende_frueh_nie_frueher Regel.avg33 k (rechnerischesEnde v f)
+  have b1 := ende_frueh_le_spaet Regel.art5 k (rechnerischesEnde v f)
+  have b2 := ende_frueh_le_spaet Regel.avg33 k (rechnerischesEnde v f)
+  dsimp only [ende]
+  generalize Regel.art5.ende k (rechnerischesEnde v f) = x at a1 b1 ⊢
+  generalize Regel.avg33.ende k (rechnerischesEnde v f) = y at a2 b2 ⊢
+  unfold Ende.aus
+  split
+  · next h => exact ⟨Nat.le_min.mpr ⟨a1, a2⟩, Nat.le_refl _⟩
+  · next h =>
+      exact ⟨Nat.le_min.mpr ⟨a1, a2⟩,
+        Nat.le_trans (Nat.min_le_left _ _) (Nat.le_trans b1 (Nat.le_max_left _ _))⟩
 
 /-- **Rechtzeitig?** `ja` bis zum frühesten möglichen letzten Tag, `nein` nach dem spätesten, dazwischen `offen`. Es gibt keinen Parameter für eine Wiedereinsetzung
     (VwGH Ro 2024/16/0023: § 71 Abs 1 AVG nicht anwendbar). -/
@@ -101,44 +115,38 @@ def rechtzeitig (k : Fristkalender) (vernehmung : Tag) (fall16 : Bool) (eingelan
 /-- Die Frist des Falls des § 16 ist die längere: vier Wochen statt 14 Tage. -/
 theorem frist_vier_wochen : fristTage false = 14 ∧ fristTage true = 28 := by decide
 
-/-- **Bis zum rechnerischen Ende immer rechtzeitig:** Ein Antrag, der spätestens am rechnerischen Ende einlangt, ist rechtzeitig, was auch der Kalender und die Wertung
-    zum Karfreitag sagen (die Verschiebung macht die Frist nur länger). -/
+/-- **Bis zum rechnerischen Ende immer rechtzeitig:** Ein Antrag, der spätestens am rechnerischen Ende einlangt, ist rechtzeitig, was auch der Kalender und die
+    Lesarten der Verschiebung sagen (eine Verschiebung macht die Frist nur länger). -/
 theorem rechtzeitig_bis_rechnerisch (k : Fristkalender) (v : Tag) (f : Bool) (e : Tag) (h : e ≤ rechnerischesEnde v f) :
     rechtzeitig k v f e = .ja := by
-  have h1 := ende_frueh_nie_frueher Regel.art5 k (rechnerischesEnde v f)
-  unfold rechtzeitig ende
-  generalize Regel.art5.ende k (rechnerischesEnde v f) = x at h1 ⊢
+  have g := ende_grenzen k v f
+  unfold rechtzeitig
+  generalize ende k v f = x at g ⊢
   cases x with
   | am t =>
-    simp only [Ende.frueh] at h1
-    have h2 : e ≤ t := Nat.le_trans h h1
+    simp only [Ende.frueh] at g
+    have h2 : e ≤ t := Nat.le_trans h g.1
     simp [Ende.rechtzeitig, Wertung.ofBool, h2]
   | offen a b =>
-    simp only [Ende.frueh] at h1
-    have h2 : e ≤ a := Nat.le_trans h h1
+    simp only [Ende.frueh] at g
+    have h2 : e ≤ a := Nat.le_trans h g.1
     simp [Ende.rechtzeitig, h2]
 
-/-- **Nach dem spätesten Ende nie rechtzeitig:** Langt der Antrag nach dem spätesten möglichen letzten Tag ein, ist die Frist versäumt (`nein`); es gibt keine Rückkehr. -/
+/-- **Nach dem spätesten Ende nie rechtzeitig:** Langt der Antrag nach dem spätesten möglichen letzten Tag ein, ist die Frist versäumt (`nein`). -/
 theorem rechtzeitig_nach_spaetestem (k : Fristkalender) (v : Tag) (f : Bool) (e : Tag) (h : (ende k v f).spaet < e) :
     rechtzeitig k v f e = .nein := by
-  have h0 := ende_frueh_le_spaet Regel.art5 k (rechnerischesEnde v f)
-  unfold rechtzeitig ende at *
-  generalize Regel.art5.ende k (rechnerischesEnde v f) = x at h h0 ⊢
+  have g := ende_grenzen k v f
+  unfold rechtzeitig
+  generalize ende k v f = x at h g ⊢
   cases x with
   | am t =>
     simp only [Ende.spaet] at h
     have h2 : ¬ e ≤ t := Nat.not_le.mpr h
     simp [Ende.rechtzeitig, Wertung.ofBool, h2]
   | offen a b =>
-    simp only [Ende.spaet, Ende.frueh] at h h0
-    have h1 : ¬ e ≤ a := Nat.not_le.mpr (Nat.lt_of_le_of_lt h0 h)
+    simp only [Ende.spaet, Ende.frueh] at h g
+    have h1 : ¬ e ≤ a := Nat.not_le.mpr (Nat.lt_of_le_of_lt g.2 h)
     simp [Ende.rechtzeitig, h1, h]
-
-/-- **Länger ist nie kürzer:** Wer im Fall des § 16 geladen ist, hat nie ein früheres Fristende als ein Zeuge nach der 14-Tage-Regel. -/
-theorem ende_fall16_nie_frueher (k : Fristkalender) (v : Tag) :
-    (ende k v false).frueh ≤ (ende k v true).frueh ∧ (ende k v false).spaet ≤ (ende k v true).spaet := by
-  unfold ende rechnerischesEnde fristTage
-  exact ende_mono Regel.art5 k _ _ (by simp)
 
 /-- Der Beispielkalender: 2026 und 2027 mit offener Notifikation des Karfreitags. -/
 abbrev kal : Fristkalender := kalender2026
@@ -174,11 +182,13 @@ theorem beispiel_karfreitag :
     rechtzeitig kal (tagNr 2026 3 20) false (tagNr 2026 4 8) = .nein := by
   decide
 
-/-- **Der Unterschied der Regeln:** Vernehmung am Donnerstag, 10. 12. 2026: Der 14. Tag ist der 24. Dezember. Nach `Regel.art5` bleibt das Ende dort, nach der Regel des
-    § 33 Abs 2 AVG (hier nicht gewählt) rückt es auf Montag, 28. 12. 2026. -/
+/-- **Der Unterschied der Regeln:** Vernehmung am Donnerstag, 10. 12. 2026: Der 14. Tag ist der 24. Dezember. Nach Art 5 EuFrÜb bleibt das Ende dort, nach
+    § 33 Abs 2 AVG rückt es auf Montag, 28. 12. 2026; das Modell lässt die Tage dazwischen offen. -/
 theorem ende_regeln_unterscheiden :
     Regel.art5.ende kal (rechnerischesEnde (tagNr 2026 12 10) false) = .am (tagNr 2026 12 24) ∧
-    Regel.avg33.ende kal (rechnerischesEnde (tagNr 2026 12 10) false) = .am (tagNr 2026 12 28) := by
+    Regel.avg33.ende kal (rechnerischesEnde (tagNr 2026 12 10) false) = .am (tagNr 2026 12 28) ∧
+    ende kal (tagNr 2026 12 10) false = .offen (tagNr 2026 12 24) (tagNr 2026 12 28) ∧
+    rechtzeitig kal (tagNr 2026 12 10) false (tagNr 2026 12 28) = .offen := by
   decide
 
 end AustrianLawLean.GebAG.Frist

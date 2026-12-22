@@ -22,9 +22,9 @@ erst am Dienstag, 29. Dezember 2026.
 
 * **Haupt (`haupt`):** Der Anspruch dem Grunde nach besteht (§ 4 Abs 1 Satz 1: geladen und vernommen). Die Zeitversäumnis sind 14 begonnene Stunden zu 20,60 Euro, also 288,40 Euro (§ 18 Abs 1 Z 1);
   die Beträge der Stufe ab 1. 1. 2024 gelten, weil die Tätigkeit nach dem Inkrafttreten der Verordnung begonnen hat (`stufeAm`). Für Verpflegung gebühren Frühstück, Mittag- und Abendessen (Aufbruch vor 7 Uhr,
-  Rückkehr nach 19 Uhr), 30,40 Euro (§ 14). Die Frist für den Antrag endet nicht am Freitag, 25. 12. (Feiertag), sondern am Montag, 28. 12. 2026 (Lesart `Regel.art5`, siehe `GebAG.Frist`).
-* **Konkreter Schaden (`variante_konkret`):** Wählt A den bescheinigten Einkommensentgang von 300 Euro, gebühren 300 Euro statt der Pauschale; der Rechtssatz VwGH Ra 2019/16/0081 setzt dafür den Beleg eines „(höheren)“ konkreten
-  Schadens voraus. Bescheinigt sie nur 150 Euro (`variante_niedriger`), wäre das Wahlrecht für sie nutzlos; das Modell würde auch 150 Euro zuerkennen (Lesart, weil das Modell die Wahl nicht beschränkt), die Pauschale ist höher.
+  Rückkehr nach 19 Uhr), 30,40 Euro (§ 14). Die Frist für den Antrag endet nicht am Freitag, 25. 12. (Feiertag), sondern am Montag, 28. 12. 2026 (`GebAG.Frist`).
+* **Konkreter Schaden (`variante_konkret`):** Wählt A den bescheinigten Einkommensentgang von 300 Euro, gebühren 300 Euro statt der Pauschale; der Rechtssatz VwGH Ra 2019/16/0081 setzt dafür den Beleg eines »(höheren)« konkreten
+  Schadens voraus. Bescheinigt sie nur 150 Euro (`variante_niedriger`), lässt das Modell offen, ob sie den niedrigeren Betrag verlangen kann; verlangt sie die Pauschale, gebühren 288,40 Euro.
 * **Offene Verweigerung (`variante_verweigerung`):** Ob die Verweigerung „ungerechtfertigt“ ist (§ 2 Abs 3 Z 1), ist eine Wertung; solange sie offen ist, bleibt der Anspruch offen. Ist A Privatanklägerin im Strafverfahren, hat sie ohnehin keinen Anspruch (§ 2 Abs 3 Z 2),
   auch wenn die Wertung offen bleibt (`variante_privatklaegerin`).
 * **Zu spät (`variante_zu_spaet`):** Am 29. Dezember 2026 ist der Antrag nach dem Modell versäumt: Der Anspruch geht „bei sonstigem Verlust“ unter, eine Wiedereinsetzung ist nach VwGH Ro 2024/16/0023 ausgeschlossen.
@@ -50,13 +50,19 @@ open AustrianLawLean.GebAG.Frist (rechtzeitig kal)
 /-- Tag der Vernehmung. -/
 def tagVernehmung : Nat := tagNr 2026 12 11
 
-/-- Dauer außer Haus in Minuten (6:30 Uhr bis 20:00 Uhr: 13 Stunden 30 Minuten; Abwesenheit nach § 17, Annahme des Falls). -/
-def minuten : Nat := 810
+/-- Dauer außer Haus in Minuten (6:30 Uhr bis 20:00 Uhr; Abwesenheit nach § 17, Annahme des Falls). -/
+def minuten : Nat := 20 * 60 - (6 * 60 + 30)
+
+/-- Die Lage von Person A: als Zeugin geladen, gekommen und vernommen, keine Anklägerin, hat ausgesagt. -/
+def lageA : Lage :=
+  { rolle := .zeuge, geladen := true, gekommen := true, vernommen := true, unterbliebenOhneVerschulden := false,
+    anklaeger := false, aussageVerweigert := false }
 
 /-- Haupt: Anspruch dem Grunde nach, Pauschale für 14 begonnene Stunden, Verpflegung, Frist bis 28. 12. 2026. -/
 theorem haupt :
+    minuten = 810 ∧
     stufeAm tagVernehmung = some .ab2024 ∧
-    anspruch musterZeuge = .ja ∧
+    anspruch lageA = .ja ∧
     zeit .ab2024 ⟨minuten, true, false, none, .pauschale⟩ = .pauschale 28840 ∧
     verpflegung .ab2024 (6 * 60 + 30) (20 * 60) = 3040 ∧
     rechtzeitig kal tagVernehmung false (tagNr 2026 12 28) = .ja := by
@@ -66,22 +72,22 @@ theorem haupt :
 theorem variante_konkret :
     zeit .ab2024 ⟨minuten, true, false, some 30000, .konkret⟩ = .konkret 30000 := by decide
 
-/-- Variante C: nur 150 Euro bescheinigt; die Pauschale (288,40 Euro) ist höher. -/
+/-- Variante C: nur 150 Euro bescheinigt, weniger als die Pauschale von 288,40 Euro: ob sie verlangt werden können, ist offen; die Pauschale steht fest. -/
 theorem variante_niedriger :
-    zeit .ab2024 ⟨minuten, true, false, some 15000, .konkret⟩ = .konkret 15000 ∧
+    zeit .ab2024 ⟨minuten, true, false, some 15000, .konkret⟩ = .offen 15000 28840 ∧
     zeit .ab2024 ⟨minuten, true, false, some 15000, .pauschale⟩ = .pauschale 28840 := by
   decide
 
-/-- Variante D: Verweigerung offen: der Anspruch bleibt offen; ist sie ungerechtfertigt, entfällt er, sonst besteht er. -/
+/-- Variante D: Verweigerung: offen, solange die Wertung offen ist; ist sie ungerechtfertigt, entfällt der Anspruch, sonst besteht er. -/
 theorem variante_verweigerung :
-    anspruch { musterZeuge with verweigerungUngerechtfertigt := .offen } = .offen ∧
-    anspruch { musterZeuge with verweigerungUngerechtfertigt := .ja } = .nein ∧
-    anspruch { musterZeuge with verweigerungUngerechtfertigt := .nein } = .ja := by
+    anspruch { lageA with aussageVerweigert := true } = .offen ∧
+    anspruch { lageA with aussageVerweigert := true, verweigerungUngerechtfertigt := .ja } = .nein ∧
+    anspruch { lageA with aussageVerweigert := true, verweigerungUngerechtfertigt := .nein } = .ja := by
   decide
 
 /-- Variante E: Privatanklägerin: kein Anspruch, auch bei offener Wertung. -/
 theorem variante_privatklaegerin :
-    anspruch { musterZeuge with anklaeger := true, verweigerungUngerechtfertigt := .offen } = .nein := by
+    anspruch { lageA with anklaeger := true, aussageVerweigert := true } = .nein := by
   decide
 
 /-- Variante F: Antrag am 29. 12. 2026: versäumt. -/

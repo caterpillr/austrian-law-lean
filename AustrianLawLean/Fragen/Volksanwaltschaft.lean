@@ -15,23 +15,22 @@ namespace AustrianLawLean.Fragen.Volksanwaltschaft
 /-! ## Beschwerde an die Volksanwaltschaft -/
 
 open VolksAG.Beschwerde in
-/-- **Frage:** Ein Bescheid einer Bundesbehörde hat mich benachteiligt, aber die Frist für ein Rechtsmittel ist abgelaufen. Muss mich die
-    Volksanwaltschaft anhören, wenn ich mich beschwere?
+/-- **Frage:** Ein Bescheid einer Bundesbehörde hat mich benachteiligt, aber die Frist für ein Rechtsmittel ist abgelaufen. Muss die
+    Volksanwaltschaft meine Beschwerde prüfen?
     **Antwort:** Ja: Wer von dem behaupteten Missstand betroffen ist und kein Rechtsmittel „mehr“ hat, dessen Beschwerde ist zu prüfen
     (Art 148a Abs 1 B-VG). Angenommen: Sie sind betroffen, die Behörde gehört zur Verwaltung des Bundes, und es gibt kein weiteres
-    ordentliches Rechtsmittel. Das Ergebnis der Prüfung ist Ihnen mitzuteilen; ein Anspruch auf ein bestimmtes Ergebnis folgt daraus nicht. -/
+    Rechtsmittel. Das Ergebnis der Prüfung ist Ihnen mitzuteilen; ein Anspruch auf ein bestimmtes Ergebnis folgt daraus nicht. -/
 theorem frage_frist_abgelaufen :
-    pruefen ⟨.bundesHoheitlich, true, false⟩ = .mussGeprueftWerden := by
+    pruefen ⟨.bundesHoheitlich, .ja, .nein⟩ = .mussGeprueftWerden := by
   decide
 
 open VolksAG.Beschwerde in
 /-- **Frage:** Gegen den Bescheid kann ich noch Beschwerde erheben. Kann ich trotzdem schon zur Volksanwaltschaft gehen?
-    **Antwort:** Beschweren können Sie sich, einen Anspruch auf Prüfung haben Sie nach dem Modell aber nicht, solange Ihnen ein Rechtsmittel
-    zur Verfügung steht („soweit ihm ein Rechtsmittel nicht oder nicht mehr zur Verfügung steht“). Die Volksanwaltschaft darf einen
-    vermuteten Missstand in der Bundesverwaltung allerdings von Amts wegen prüfen (Art 148a Abs 2 B-VG). Lesart: Rechtsmittel meint das
-    ordentliche Rechtsmittel gegen die Maßnahme. -/
+    **Antwort:** Nein, nach dem Wortlaut besteht das Beschwerderecht nur, „soweit ihm ein Rechtsmittel nicht oder nicht mehr zur Verfügung
+    steht“. Die Volksanwaltschaft darf einen vermuteten Missstand in der Bundesverwaltung aber von Amts wegen prüfen (Art 148a Abs 2 B-VG).
+    Angenommen: Das Rechtsmittel deckt den ganzen Vorwurf. -/
 theorem frage_rechtsmittel_offen :
-    pruefen ⟨.bundesHoheitlich, true, true⟩ = .keinePflichtRechtsmittel ∧
+    pruefen ⟨.bundesHoheitlich, .ja, .ja⟩ = .keinBeschwerderechtRechtsmittel ∧
     vonAmtsWegenPruefbar .bundesHoheitlich = some true := by
   decide
 
@@ -39,9 +38,10 @@ open VolksAG.Beschwerde in
 /-- **Frage:** Das Gericht entscheidet in meinem Verfahren seit Monaten nicht. Kann ich mich bei der Volksanwaltschaft beschweren, obwohl
     ich einen Fristsetzungsantrag stellen könnte?
     **Antwort:** Ja: Bei behaupteter Säumnis eines Gerichts genügt, dass Sie betroffen sind; ein offenes Rechtsmittel steht nicht
-    entgegen (Art 148a Abs 4 B-VG: „Unbeschadet des Abs. 1“). Angenommen: Das Verfahren betrifft Sie. -/
+    entgegen (Art 148a Abs 4 B-VG: „Unbeschadet des Abs. 1“). Ob die Volksanwaltschaft die Beschwerde prüfen muss, sagt Abs 4 nicht.
+    Angenommen: Das Verfahren betrifft Sie. -/
 theorem frage_gericht_saeumig :
-    pruefen ⟨.gerichtssaeumnis, true, true⟩ = .mussGeprueftWerden := by
+    pruefen ⟨.gerichtssaeumnis, .ja, .ja⟩ = .beschwerdeMoeglichPflichtNichtGeregelt := by
   decide
 
 open VolksAG.Beschwerde in
@@ -51,7 +51,7 @@ open VolksAG.Beschwerde in
     Bundes“ (VfGH KV1/91, zu den Monopolkonzessionären). Das Aufsichtsrecht des Bundes über die Konzessionäre bleibt Bundesverwaltung;
     die Einordnung Ihres Falls trifft der Aufrufer, das Modell nicht. -/
 theorem frage_konzessionaer :
-    pruefen ⟨.andererRechtstraeger, true, false⟩ = .nichtZustaendigAndererRechtstraeger := by
+    pruefen ⟨.andererRechtstraeger, .ja, .nein⟩ = .nichtZustaendigAndererRechtstraeger := by
   decide
 
 /-! ## Das Kollegium -/
