@@ -23,7 +23,7 @@ Dokumentnummern (NOR): § 19a GWO Bgld `LBG40027743`, § 36 SGWO `LSB40027475`, 
 
 * **Ein Tag über sechs Monaten genügt (`sechs_monate_und_ein_tag`):** Die Wendung ‚sechs Monate übersteigend‘ erfasst sechs Monate und
   einen Tag; genau sechs Monate erfasst es nicht.
-* **Die teilbedingte Strafe lässt der Text offen (`teilbedingt_offen`):** Z 1 und 2 unterscheiden „nicht bedingt
+* **Die teilbedingte Strafe lässt der Text offen (`gemeindewahl_teilbedingt_offen`):** Z 1 und 2 unterscheiden „nicht bedingt
   nachgesehen“ und „bedingt nachgesehen“; für eine zum Teil nachgesehene Strafe über sechs Monaten sagt das Modell `offen`,
   außer Z 3 greift (dort kommt es auf die Nachsicht nicht an) oder die ganze Strafe höchstens sechs Monate beträgt.
 
@@ -72,6 +72,11 @@ def vollendetAmWahltag (geburtstag wahltag : Datum) (jahre : Nat) : Wertung :=
   if Datum.vollendetAmAnfang geburtstag wahltag jahre then .ja
   else if Datum.vollendetBisAblauf geburtstag wahltag jahre then .offen
   else .nein
+
+/-- Vor dem Inkrafttreten der verwendeten Fassungen (`giltAb`) rechnet kein Ergebnis nach heutigem Recht: Ein Wahltag davor ist
+    nicht erfasst, das Ergebnis ist `offen`. -/
+def abInkrafttreten (giltAb wahltag : Datum) (w : Wertung) : Wertung :=
+  if Datum.lt wahltag giltAb then .offen else w
 
 /-- Dauer einer Freiheitsstrafe: volle Monate und Resttage (Annahme 1). -/
 structure Dauer where
@@ -154,7 +159,7 @@ theorem bedingt_grenzen :
     (musterVerurteilung 6 0 .ganz true).schliesstAus = .nein ∧ (musterVerurteilung 6 1 .ganz true).schliesstAus = .ja := by decide
 
 /-- **Satz (teilbedingt):** Über sechs Monaten offen, bis sechs Monate kein Ausschluss. -/
-theorem teilbedingt_offen :
+theorem gemeindewahl_teilbedingt_offen :
     (musterVerurteilung 9 0 .teilweise false).schliesstAus = .offen ∧
     (musterVerurteilung 6 0 .teilweise false).schliesstAus = .nein := by decide
 

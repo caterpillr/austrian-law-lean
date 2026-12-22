@@ -89,6 +89,49 @@
       "dateien": [
         "AustrianLawLean/StmkGWO/Wahlvorschlag.lean"
       ]
+    },
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "LST40011011",
+      "hash": "sha256:9ab70442697a0cbb2a6a9ec3860d14a195ed4750e96a47c77b5f4f7e06a7c423",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "LST40011012",
+      "hash": "sha256:82a355297ad622965cec18357033f17cb10039a122888bdb480f3f017cf0790a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Stmk. GWO 2009",
+      "gesetzesnummer": "20000769",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "99a",
+      "dokumentnummer": "LST40034805",
+      "hash": "sha256:084e4d50f262bd1fd9ef783fa072740f346077659fc82221ee8568f60881b5a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/StmkGWO/Wahlrecht.lean",
+        "AustrianLawLean/StmkGWO/Wahlvorschlag.lean"
+      ]
     }
   ]
 }

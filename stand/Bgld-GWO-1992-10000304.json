@@ -109,12 +109,41 @@
       "gesetzesnummer": "10000304",
       "land": "Burgenland",
       "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LBG40024279",
+      "hash": "sha256:00c154b9b526f2678124c0a5a810b9efffe3e01ec9653c1760453c7057377705",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
       "nummer": "106",
       "dokumentnummer": "LBG12004473",
       "hash": "sha256:64615d178ea7121d4bae510f67364f109031198d699095afae7f54db1d8c27c8",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-18",
       "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlvorschlag.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. GWO 1992",
+      "gesetzesnummer": "10000304",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "LBG40028847",
+      "hash": "sha256:91241164561f35df363b0f2d466b2d76b3fd7aac99deed7103f2106ad1119671",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/BgldGWO/Wahlrecht.lean",
         "AustrianLawLean/BgldGWO/Wahlvorschlag.lean"
       ]
     }

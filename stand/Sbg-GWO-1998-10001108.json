@@ -89,6 +89,35 @@
       "dateien": [
         "AustrianLawLean/SbgGWO/Wahlvorschlag.lean"
       ]
+    },
+    {
+      "kurz": "Sbg. GWO 1998",
+      "gesetzesnummer": "10001108",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "LSB40014311",
+      "hash": "sha256:8451f1d3e48cfe8d823281eafaa40eec5d0164631c3a4046a4bc4b47eab1f617",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/SbgGWO/Wahlrecht.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. GWO 1998",
+      "gesetzesnummer": "10001108",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "LSB40027562",
+      "hash": "sha256:c86014cfdc6042babe325bd7586e1ea40d1f54bfeb367f3e6506094a2c27ff17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/SbgGWO/Wahlrecht.lean",
+        "AustrianLawLean/SbgGWO/Wahlvorschlag.lean"
+      ]
     }
   ]
 }

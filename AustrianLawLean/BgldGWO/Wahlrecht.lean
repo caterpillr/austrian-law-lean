@@ -5,7 +5,13 @@ import AustrianLawLean.GemeindeWahl.Gemeinsam
 
 Fassung: RIS, Fassung vom 18. Dezember 2026, CC BY 4.0. Gemeindewahlordnung 1992 –
 GWO Bgld, LGBl.Nr. 54/1992, zuletzt geändert durch LGBl.Nr. 97/2025 (Gesetzesnummer `10000304`). Dokumentnummern (NOR): § 16
-`LBG40024267`, § 17 `LBG40002783`, § 18 `LBG40027742`, § 19 `LBG40024269`, § 19a `LBG40027743`.
+`LBG40024267`, § 17 `LBG40002783`, § 18 `LBG40027742`, § 19 `LBG40024269`, § 19a `LBG40027743`, § 110 `LBG40028847`.
+
+**Gilt ab 19. Februar 2025** (`giltAb`). Das ist laut RIS der Beginn der jüngsten hier verwendeten Fassungen (§§ 18 und 19a,
+LGBl. Nr. 10/2025; § 110 Abs 13: „treten mit dem der Kundmachung folgenden Tag in Kraft“). Die übrigen sind älter: §§ 16 und 19 seit
+24. Dezember 2021, § 17 seit 24. Juni 2002. Für Wahltage davor, etwa die Gemeinderatswahl 2022, ist das Ergebnis `offen`, weil damals
+andere Fassungen galten. Ob der Ausschluss und der Wohnsitz (`ausschlussMoeglich`, `wohnsitzBegruendet`) an ein Datum gebunden
+sind, prüft das Modell nicht: Sie haben keinen Wahltag und gelten für die genannten Fassungen.
 
 Zitate:
 * **§ 16 Abs 1 GWO Bgld:** „Zur Wahl des Gemeinderats und des Bürgermeisters wahlberechtigt sind alle Personen, die die
@@ -55,26 +61,34 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Am 22. Dezember 2026 im RIS mit der Normbezeichnung „GdWO Bgld 1992“ abgefragt: beim VwGH vier Treffer (zwei Entscheidungen),
-beim VfGH 30 Trefferzeilen (Entscheidungstexte und Rechtssätze). Vom VfGH sind einzelne Rechtssätze und die Volltexte
-B 2515/97 und B 123/08 gelesen; die übrigen Treffer sind **nicht** gelesen. Zum Wohnsitz:
+Am 22. Dezember 2026 im RIS mit der Normbezeichnung ‚GdWO Bgld‘ abgefragt (sie erfasst auch ‚GdWO Bgld 1992‘ und die Vorgänger):
+beim VfGH 21 Rechtssätze und 25 Entscheidungstexte, beim VwGH zwei Rechtssätze und zwei Entscheidungstexte. Die Suche nach
+‚GWO Bgld‘ gab nichts. Gelesen sind die Erwägungen von B 2515/97, B 123/08, B 1904/07, B 2003/07 und WII-2/97, B 124/08 und
+VwGH 2002/01/0490 (Zurückweisung wegen Unzuständigkeit, in der Sache ohne Aussage); von B 2516/97 und G 287/97 nur Leitsatz und
+Spruch. Die übrigen Treffer sind **nicht** gelesen. Zum Wohnsitz:
 
-* VfGH 1. 3. 1999, B 2515/97 (ECLI:AT:VFGH:1999:B2515.1997): keine Bedenken gegen die Wohnsitzregelung des § 17 Abs 2; es genügt
-  einer von mehreren möglichen Mittelpunkten, auf ein überwiegendes oder ausschließliches Vorliegen der Kriterien kommt es nicht
-  an.
-* VfGH 26. 9. 2008, B 123/08 (ECLI:AT:VFGH:2008:B123.2008): es genügt eine Unterkunftnahme mit der Absicht, dort
-  einen Anknüpfungspunkt von Lebensbeziehungen zu haben (ECLI:AT:VFGH:2008:B123.2008: »bis auf weiteres«); das kann auf mehrere
-  Wohnsitze zutreffen.
+* VfGH 1. 3. 1999, B 2515/97 (ECLI:AT:VFGH:1999:B2515.1997), zu einer früheren Fassung des § 17: Der Beschwerdeführer hielt die
+  Bedingung von zwei Kriterien für verfassungswidrig. Der VfGH sah keine Veranlassung, § 17 Abs 2 zu prüfen; der
+  Regelungsspielraum des Art 117 Abs 2 B-VG werde nicht überschritten, die Kriterien seien sachlich. Es genüge einer von mehreren
+  möglichen Mittelpunkten; auf ein überwiegendes oder ausschließliches Vorliegen der Kriterien komme es nicht an.
+* VfGH 26. 9. 2008, B 123/08 (ECLI:AT:VFGH:2008:B123.2008), zur geltenden Fassung (seit 24. Juni 2002): Die Behörde hatte
+  abgelehnt, weil keine zwei Kriterien feststellbar seien. Der VfGH hob auf, weil sie nach dem einzigen Mittelpunkt gesucht hatte
+  (»Nach dem klaren und unmissverständlichen Wortlaut des Gesetzes kann es also nicht darauf ankommen«, ob die Gemeinde der
+  einzige Mittelpunkt sein soll), und formulierte, es genüge die Absicht, »dort bis auf weiteres einen Anknüpfungspunkt von
+  Lebensbeziehungen zu haben«. Gleichlautend B 124/08.
 
-Beide Entscheidungen ergingen zu früheren Fassungen des § 17. Ihre Rechtssätze nennen die Bedingung von mindestens zwei
-Lebensbereichen nicht; die Volltexte geben sie beim Wortlaut wieder, entscheiden aber nicht über sie. Das Modell folgt
-dafür dem Wortlaut. VfGH 25. 6. 1997, G 287/97 (ECLI:AT:VFGH:1997:G287.1997), hat § 17 in der Fassung LGBl. Nr. 9/1996 als
-verfassungswidrig beurteilt (Unterschied nach dem Land des Hauptwohnsitzes); das betrifft nicht den heutigen Wortlaut. Zum
-Wahlalter am Tag nach der Wahl und zum Zusammentreffen von § 17 Abs 1 und Abs 3 enthalten die gelesenen Stellen nichts.
+**Spannung:** Die Formel vom ‚Anknüpfungspunkt von Lebensbeziehungen‘ nennt keine Zahl und könnte so gelesen werden, dass schon ein
+Lebensbereich genügt. Das Modell folgt dem Wortlaut und sagt bei einem Lebensbereich `.nein` (Lesart 8): B 123/08 gibt
+die Bedingung von zwei Kriterien selbst wieder und beanstandet nur die Suche nach dem einzigen Mittelpunkt, nicht die Zahl; § 17
+ist eine Verfassungsbestimmung; B 2515/97 hielt die Bedingung (zur früheren Fassung) für unbedenklich. B 1904/07 und B 2003/07 heben
+Bescheide wegen mangelnder Begründung auf und entscheiden die Zahl nicht. VfGH 25. 6. 1997, G 287/97
+(ECLI:AT:VFGH:1997:G287.1997), hat § 17 in der Fassung LGBl. Nr. 9/1996 als verfassungswidrig beurteilt (Unterschied nach dem Land
+des Hauptwohnsitzes); das betrifft nicht den heutigen Wortlaut. Zum Wahlalter am Tag nach der Wahl und zum Zusammentreffen von
+§ 17 Abs 1 und Abs 3 enthalten die gelesenen Stellen nichts.
 
 ## Befunde
 
-* **Am Tag nach der Wahl 16: offen (`wahlalter_grenze`):** Wer am Wahltag oder früher Geburtstag hat, ist alt genug; wer am Tag
+* **Am Tag nach der Wahl 16: offen (`bgld_wahlalter_grenze`):** Wer am Wahltag oder früher Geburtstag hat, ist alt genug; wer am Tag
   danach Geburtstag hat, hat das Lebensjahr nach der einen Judikaturlinie mit Ablauf des Wahltags, nach der anderen erst am
   Geburtstag vollendet. Der Wortlaut „am Wahltag“ entscheidet das nicht.
 * **Hauptwohnsitz gegen Ausschlussgrund (`hauptwohnsitz_und_ausschlussgrund`):** § 17 Abs 1 („jedenfalls“ begründet) und Abs 3
@@ -92,14 +106,16 @@ Ausschluss durch das Gericht und Eintragung sind Tatsachen. (4) Bei einer teilbe
 bedingt nachgesehen“ ist (§ 18 Abs 1). (5) § 16 Abs 2 Satz 2 wird auf Unionsbürger ohne Hauptwohnsitz angewandt, die den Antrag
 bis zum Stichtag eingebracht haben. (6) § 19 Abs 1 Satz 2 spricht von der ‚Wahlberechtigung‘; das Modell liest ihn als Bedingung auch der Wählbarkeit und lässt den
 Antrag nach § 19 Abs 2 Satz 2 genügen. (7) Endet der Ausschluss nach dem Stichtag, aber bis zum Ende des Einsichtszeitraums, ist das Ergebnis offen (§ 18 Abs 2
-letzter Satz).
+letzter Satz). (8) Zum Wohnsitz sind zwei der vier Lebensbereiche verlangt, auch nach B 123/08 (siehe ‚Spannung‘).
+(9) Der Wahltag entscheidet über die anwendbare Fassung; wann die Wahl ausgeschrieben wurde, prüft das Modell nicht.
 
 ## Nicht modelliert
 
 Die Erklärung der Unionsbürger über ihre Wählbarkeit (§ 19 Abs 3), Beginn und Ende des Ausschlusses vom Wahlrecht (§ 18 Abs 2),
 die Wählerevidenz und das Wählerverzeichnis (§§ 20 bis 30a), die Wahlbehörden, das Wahlverfahren, die Mandatsverteilung und die
 Bürgermeisterwahl nach §§ 72 ff. Übergangsrecht: Nach § 110 Abs 3 gelten für die Wiederholung von Wahlverfahren von vor dem
-1. Juli 1992 die früheren Bestimmungen; das Modell bildet nur die Fassung vom 18. Dezember 2026 ab, nicht die früherer Wahlen.
+1. Juli 1992 die früheren Bestimmungen; das Modell bildet nur die Fassung vom 18. Dezember 2026 ab, nicht die früherer Wahlen; für Wahltage vor `giltAb` ist das Ergebnis
+`offen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -111,6 +127,9 @@ namespace AustrianLawLean.BgldGWO.Wahlrecht
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.GemeindeWahl
+
+/-- Beginn der jüngsten verwendeten Fassungen (§§ 18, 19a; LGBl. Nr. 10/2025). -/
+def giltAb : Datum := ⟨2025, 2, 19⟩
 
 /-- § 17: die Angaben zum Wohnsitz in der Gemeinde. -/
 structure Wohnsitzangaben where
@@ -189,21 +208,22 @@ def grundvoraussetzungen (p : Person) : Wertung :=
 
 /-- § 16 Abs 1: wahlberechtigt am Wahltag. -/
 def wahlberechtigt (p : Person) (wahltag : Datum) : Wertung :=
-  und (grundvoraussetzungen p) (vollendetAmWahltag p.geburtstag wahltag 16)
+  abInkrafttreten giltAb wahltag (und (grundvoraussetzungen p) (vollendetAmWahltag p.geburtstag wahltag 16))
 
 /-- § 19 Abs 1 und § 19a: zum Gemeinderat wählbar. -/
 def waehlbar (p : Person) (wahltag : Datum) : Wertung :=
-  und (und (grundvoraussetzungen p) (vollendetAmWahltag p.geburtstag wahltag 18))
-    (nicht (verurteilungSchliesstAus p.verurteilung))
+  abInkrafttreten giltAb wahltag
+    (und (und (grundvoraussetzungen p) (vollendetAmWahltag p.geburtstag wahltag 18))
+      (nicht (verurteilungSchliesstAus p.verurteilung)))
 
 /-- § 19 Abs 4: zum Bürgermeister wählbar, zusätzlich österreichische Staatsbürgerschaft. -/
 def waehlbarAlsBuergermeister (p : Person) (wahltag : Datum) : Wertung :=
-  und (waehlbar p wahltag) (ofBool (p.staatsangehoerigkeit == .oesterreich))
+  abInkrafttreten giltAb wahltag (und (waehlbar p wahltag) (ofBool (p.staatsangehoerigkeit == .oesterreich)))
 
 /-! ## Sätze -/
 
 /-- **Satz (Wahlalter, § 16 Abs 1):** Geburtstag am Wahltag: alt genug; am Tag danach: offen; zwei Tage danach: nein. -/
-theorem wahlalter_grenze :
+theorem bgld_wahlalter_grenze :
     vollendetAmWahltag ⟨2011, 3, 14⟩ ⟨2027, 3, 14⟩ 16 = .ja ∧
     vollendetAmWahltag ⟨2011, 3, 15⟩ ⟨2027, 3, 14⟩ 16 = .offen ∧
     vollendetAmWahltag ⟨2011, 3, 16⟩ ⟨2027, 3, 14⟩ 16 = .nein := wahltag_alter_grenze
@@ -260,5 +280,28 @@ example : wahlberechtigt { beispielWaehlbar with gerichtlichAusgeschlossen := tr
 example : waehlbar { beispielWaehlbar with verurteilung := some (musterVerurteilung 7 0 .keine false) } ⟨2027, 3, 14⟩ = .nein := by
   decide
 example : wohnsitzBegruendet ⟨false, true, .ja, 3, false, .nein, false⟩ = .nein := ohne_meldung_kein_wohnsitz _ rfl rfl
+
+/-- Unionsbürgerin mit Eintragung: in den Gemeinderat wählbar, nicht zum Bürgermeister (§ 19 Abs 4). -/
+example : waehlbar { beispielWaehlbar with staatsangehoerigkeit := .euMitgliedstaat, inWaehlerevidenz := true } ⟨2027, 3, 14⟩
+    = .ja ∧ waehlbarAlsBuergermeister { beispielWaehlbar with staatsangehoerigkeit := .euMitgliedstaat, inWaehlerevidenz := true }
+    ⟨2027, 3, 14⟩ = .nein := by decide
+/-- Drittstaatsangehörige: weder wahlberechtigt noch wählbar. -/
+example : wahlberechtigt { beispielWaehlbar with staatsangehoerigkeit := .andere, inWaehlerevidenz := true } ⟨2027, 3, 14⟩ = .nein ∧
+    waehlbar { beispielWaehlbar with staatsangehoerigkeit := .andere, inWaehlerevidenz := true } ⟨2027, 3, 14⟩ = .nein := by decide
+/-- Grenze zum 18. Lebensjahr: am Wahltag Geburtstag ja, am Tag danach offen, zwei Tage danach nein. -/
+example : waehlbar { beispielWaehlbar with geburtstag := ⟨2009, 3, 14⟩ } ⟨2027, 3, 14⟩ = .ja ∧
+    waehlbar { beispielWaehlbar with geburtstag := ⟨2009, 3, 15⟩ } ⟨2027, 3, 14⟩ = .offen ∧
+    waehlbar { beispielWaehlbar with geburtstag := ⟨2009, 3, 16⟩ } ⟨2027, 3, 14⟩ = .nein := by decide
+/-- Am Tag vor dem Inkrafttreten nicht erfasst, am Tag des Inkrafttretens nach den Fassungen (§ 110 Abs 13). -/
+example : wahlberechtigt beispielWaehlbar ⟨2025, 2, 18⟩ = .offen ∧ wahlberechtigt beispielWaehlbar ⟨2025, 2, 19⟩ = .ja ∧
+    waehlbar beispielWaehlbar ⟨2025, 2, 18⟩ = .offen ∧ waehlbar beispielWaehlbar ⟨2025, 2, 19⟩ = .ja ∧
+    waehlbarAlsBuergermeister { beispielWaehlbar with staatsangehoerigkeit := .euMitgliedstaat, inWaehlerevidenz := true }
+      ⟨2025, 2, 18⟩ = .offen ∧
+    waehlbarAlsBuergermeister beispielWaehlbar ⟨2025, 2, 19⟩ = .ja := by decide
+
+/-- Grenze zum 16. Lebensjahr in der Wahlberechtigung: am Wahltag Geburtstag ja, am Tag danach offen, zwei Tage danach nein. -/
+example : wahlberechtigt { beispielWaehlbar with geburtstag := ⟨2011, 3, 14⟩ } ⟨2027, 3, 14⟩ = .ja ∧
+    wahlberechtigt { beispielWaehlbar with geburtstag := ⟨2011, 3, 15⟩ } ⟨2027, 3, 14⟩ = .offen ∧
+    wahlberechtigt { beispielWaehlbar with geburtstag := ⟨2011, 3, 16⟩ } ⟨2027, 3, 14⟩ = .nein := by decide
 
 end AustrianLawLean.BgldGWO.Wahlrecht

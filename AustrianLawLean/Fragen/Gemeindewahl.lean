@@ -9,7 +9,8 @@ import AustrianLawLean.StmkGWO.Wahlvorschlag
 # Fragen: Gemeinderatswahl in Salzburg, Burgenland und Steiermark
 
 Beispielfragen an die Module `SbgGWO`, `BgldGWO` und `StmkGWO` (Wahlrecht, Wählbarkeit, Wahlvorschläge). Die Antworten
-gelten im Modell (siehe Dateikopf der Module), mit den dort genannten Lesarten, für die Fassung vom 18. Dezember 2026. Tirol ist nicht enthalten. Keine
+gelten im Modell (siehe Dateikopf der Module), mit den dort genannten Lesarten, für die Fassung vom 18. Dezember 2026 und für
+Wahltage ab deren Inkrafttreten. Tirol ist nicht enthalten. Keine
 Rechtsauskunft. Siehe README.
 -/
 
@@ -92,11 +93,11 @@ theorem burgenland_fuenfzehn_reichen_nicht :
 open AustrianLawLean.BgldGWO.Wahlvorschlag in
 /-- **Frage:** Im Burgenland ist die Gemeinderatswahl am 23. Mai 2027. Ist ein Wahlvorschlag, der am Montag, 29. März 2027,
     eingebracht wird, rechtzeitig?
-    **Antwort:** Ja. Der 58. Tag vor der Wahl ist der Karfreitag; nach § 106 Abs 1 endet die Frist erst am Dienstag, 30. März (dort
-    bis 13 Uhr, Uhrzeit nicht erfasst). Das beruht darauf, dass § 106 Abs 1 auch für die vom Wahltag zurückgerechnete Frist gilt
-    (Annahme 3 in `BgldGWO.Wahlvorschlag`); ohne das Verschieben wäre es zu spät. -/
+    **Antwort:** Offen. Der 58. Tag vor der Wahl ist der Karfreitag, 26. März. Sicher rechtzeitig ist nur, wer bis dahin um 13 Uhr
+    vorlegt. Gilt die Verschiebung des § 106 Abs 1 auch für diese vom Wahltag zurückgerechnete Frist, endet sie erst am Dienstag,
+    30. März (13 Uhr), sonst schon am Karfreitag; das entscheidet der Text nicht (Annahme 3 in `BgldGWO.Wahlvorschlag`). -/
 theorem burgenland_einbringung_nach_karfreitag :
-    einbringung ⟨2027, 5, 23⟩ ⟨2027, 3, 29⟩ = .rechtzeitig := by
+    einbringung ⟨2027, 5, 23⟩ ⟨2027, 3, 29⟩ = .verschiebungOffen := by
   decide +kernel
 
 /-! ## Größe der Gemeindevertretung und Unterstützung: Steiermark -/

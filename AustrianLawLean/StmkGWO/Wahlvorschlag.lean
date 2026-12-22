@@ -4,7 +4,12 @@ import AustrianLawLean.Grundlagen.Datum
 # Steiermärkische Gemeindewahlordnung 2009: Gemeindewahlvorschlag, Frist und Unterstützung (§ 42 GWO Stmk)
 
 Fassung: RIS, Fassung vom 18. Dezember 2026, CC BY 4.0. Gemeindewahlordnung 2009 –
-GWO Stmk (Gesetzesnummer `20000769`). Dokumentnummer (NOR) von § 42: `LST40031843`; § 95 `LST40017395`.
+GWO Stmk (Gesetzesnummer `20000769`). Dokumentnummer (NOR) von § 42: `LST40031843`; § 95 `LST40017395`; § 99a `LST40034805`.
+
+**Gilt ab 30. Jänner 2024** (`giltAb`). Das ist der Beginn der Fassung des § 42 (LGBl. Nr. 16/2024; § 99a Abs 6 Z 1: „mit dem der
+Kundmachung folgenden Tag, das ist der 30. Jänner 2024“); § 95 gilt seit 5. September 2014. Wahlen mit einem Wahltag davor sind
+nicht erfasst (`Einbringung.vorGiltAb`). Die Unterstützungszahl (`unterstuetzungMinimum`) hat keinen Wahltag und gilt für die
+Fassung.
 
 Zitate:
 * **§ 42 Abs 1 GWO Stmk (Satz 1):** „Eine wahlwerbende Partei hat ihren Wahlvorschlag spätestens am 37. Tag vor dem Wahltag bis 13
@@ -22,16 +27,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Am 22. Dezember 2026 im RIS beim VwGH und beim VfGH mit der Normbezeichnung „GdWO Stmk 2009“ abgefragt (VwGH auch mit „GWO Stmk
-2009“): keine Treffer. Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den genannten Lesarten.
+Am 22. Dezember 2026 im RIS beim VfGH und beim VwGH abgefragt (Normbezeichnungen und Ergebnis siehe `StmkGWO.Wahlrecht`): Die
+Entscheidungen zur Ordnung 2009 (WI10/2020, WI12/2020) nennen § 42 und § 95 nicht. Die Modelle dieser Datei beruhen daher auf dem
+Gesetzeswortlaut und den genannten Lesarten.
 
 ## Befunde
 
-* **Die Frist rückt nicht (`frist_karfreitag`):** § 95 Abs 1 verlegt das Ende nicht; für die Wahl am 2. Mai 2027 bleibt der
+* **Die Frist rückt nicht (`stmk_frist_karfreitag`):** § 95 Abs 1 verlegt das Ende nicht; für die Wahl am 2. Mai 2027 bleibt der
   Karfreitag, 26. März, der letzte Tag.
-* **Die Frist endet 37 Tage vor dem Wahltag (`frist_grenze`, `einbringung_grenzen`):** Für die Wahl am 14. März 2027 ist der letzte
+* **Die Frist endet 37 Tage vor dem Wahltag (`stmk_frist_grenze`, `stmk_einbringung_grenzen`):** Für die Wahl am 14. März 2027 ist der letzte
   Tag der 5. Februar 2027; der Fristtag selbst hat wie im Burgenland eine offene Uhrzeit (13 Uhr).
-* **Die Unterstützung ist eine Stufenregel nach Einwohnern (`unterstuetzung_grenzen`):** 5, 10, 15 oder 20 Personen; die Stufen
+* **Die Unterstützung ist eine Stufenregel nach Einwohnern (`stmk_unterstuetzung_grenzen`):** 5, 10, 15 oder 20 Personen; die Stufen
   wechseln bei 1 000, 3 000 und 5 000 Einwohnern, jeweils mit dem kleineren Wert bis zur Grenze.
 * **Die Stufen sinken nie (`unterstuetzung_monoton`):** Mehr Einwohner verlangen nie weniger Unterstützende.
 
@@ -56,11 +62,14 @@ außerordentlichen Verhältnissen abweichende Termine durch Verordnung; Übergan
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 42, 95 GWO Stmk (Frist 37 Tage, Unterstützungserklärungen) | `unterstuetzung_monoton`, `unterstuetzung_grenzen`, `frist_karfreitag`
+-- Modultabelle: §§ 42, 95 GWO Stmk (Frist 37 Tage, Unterstützungserklärungen) | `unterstuetzung_monoton`, `stmk_unterstuetzung_grenzen`, `stmk_frist_karfreitag`
 
 namespace AustrianLawLean.StmkGWO.Wahlvorschlag
 
 open AustrianLawLean.Grundlagen
+
+/-- Beginn der Fassung des § 42 (LGBl. Nr. 16/2024). -/
+def giltAb : Datum := ⟨2024, 1, 30⟩
 
 /-- Mindestzahl der Unterstützenden nach § 42 Abs 2 (Stufen nach der Einwohnerzahl). -/
 def unterstuetzungMinimum (einwohner : Nat) : Nat :=
@@ -75,6 +84,8 @@ def fristEnde (wahltag : Datum) : Datum :=
 
 /-- Ergebnis der Einbringung nach § 42 Abs 1. Die Uhrzeit des letzten Tages ist nicht erfasst. -/
 inductive Einbringung where
+  /-- Wahltag vor `giltAb`: nicht erfasst. -/
+  | vorGiltAb
   | rechtzeitig
   | amFristtagUhrzeitOffen
   | verspaetet
@@ -82,7 +93,8 @@ inductive Einbringung where
 
 /-- § 42 Abs 1: Einbringung bis zum 37. Tag vor dem Wahltag. -/
 def einbringung (wahltag eingang : Datum) : Einbringung :=
-  if Datum.lt (fristEnde wahltag) eingang then .verspaetet
+  if Datum.lt wahltag giltAb then .vorGiltAb
+  else if Datum.lt (fristEnde wahltag) eingang then .verspaetet
   else if decide (eingang = fristEnde wahltag) then .amFristtagUhrzeitOffen
   else .rechtzeitig
 
@@ -99,26 +111,28 @@ theorem unterstuetzung_monoton {a b : Nat} (hab : a ≤ b) : unterstuetzungMinim
   all_goals omega
 
 /-- **Satz (Stufen, § 42 Abs 2):** Die Stufen wechseln an den Grenzen 1 000, 3 000 und 5 000 Einwohnern. -/
-theorem unterstuetzung_grenzen :
+theorem stmk_unterstuetzung_grenzen :
     unterstuetzungMinimum 1000 = 5 ∧ unterstuetzungMinimum 1001 = 10 ∧ unterstuetzungMinimum 3000 = 10 ∧
     unterstuetzungMinimum 3001 = 15 ∧ unterstuetzungMinimum 5000 = 15 ∧ unterstuetzungMinimum 5001 = 20 := by
   decide
 
 /-- **Satz (Frist, § 42 Abs 1):** Für die Wahl am 14. März 2027 endet die Frist am 5. Februar 2027. -/
-theorem frist_grenze : fristEnde ⟨2027, 3, 14⟩ = ⟨2027, 2, 5⟩ := by
+theorem stmk_frist_grenze : fristEnde ⟨2027, 3, 14⟩ = ⟨2027, 2, 5⟩ := by
   decide +kernel
 
 /-- **Satz (Einbringung an den Grenzen, § 42 Abs 1):** Am Tag vor dem Fristtag ist rechtzeitig; am Fristtag ist die Uhrzeit offen;
-    danach ist verspätet. -/
-theorem einbringung_grenzen :
+    danach ist verspätet; ein Wahltag vor `giltAb` ist nicht erfasst. -/
+theorem stmk_einbringung_grenzen :
     einbringung ⟨2027, 3, 14⟩ ⟨2027, 2, 4⟩ = .rechtzeitig ∧
     einbringung ⟨2027, 3, 14⟩ ⟨2027, 2, 5⟩ = .amFristtagUhrzeitOffen ∧
-    einbringung ⟨2027, 3, 14⟩ ⟨2027, 2, 6⟩ = .verspaetet := by
+    einbringung ⟨2027, 3, 14⟩ ⟨2027, 2, 6⟩ = .verspaetet ∧
+    einbringung ⟨2024, 1, 29⟩ ⟨2023, 11, 1⟩ = .vorGiltAb ∧
+    einbringung ⟨2024, 1, 30⟩ ⟨2023, 11, 1⟩ = .rechtzeitig := by
   decide +kernel
 
 /-- **Satz (Kein Verschieben, § 95 Abs 1):** Für die Wahl am 2. Mai 2027 ist der Karfreitag (26. März) der letzte Tag, und am
     Dienstag nach Ostern ist es zu spät. -/
-theorem frist_karfreitag :
+theorem stmk_frist_karfreitag :
     fristEnde ⟨2027, 5, 2⟩ = ⟨2027, 3, 26⟩ ∧ einbringung ⟨2027, 5, 2⟩ ⟨2027, 3, 30⟩ = .verspaetet := by
   decide +kernel
 

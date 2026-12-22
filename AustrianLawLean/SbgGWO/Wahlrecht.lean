@@ -5,7 +5,15 @@ import AustrianLawLean.GemeindeWahl.Gemeinsam
 
 Fassung: RIS, Fassung vom 18. Dezember 2026, CC BY 4.0. Salzburger
 Gemeindewahlordnung 1998 – GWO 1998, LGBl. Nr. 117/1998, zuletzt geändert durch LGBl. Nr. 70/2024 (Gesetzesnummer `10001108`).
-Dokumentnummern (NOR): § 5 `LSB40005415`, § 19 `LSB40006350`, § 21 `LSB40014278`, § 36 `LSB40027475`.
+Dokumentnummern (NOR): § 5 `LSB40005415`, § 19 `LSB40006350`, § 21 `LSB40014278`, § 36 `LSB40027475`, § 121 `LSB40014311`,
+§ 122 `LSB40027562`.
+
+**Gilt ab 1. Dezember 2023** (`giltAb`). Das ist der Beginn der jüngsten hier verwendeten Fassung (§ 36, LGBl. Nr. 78/2023; § 122 Abs 4:
+„treten mit dem auf dessen Kundmachung folgenden Monatsersten in Kraft“). Die übrigen sind älter: § 5 seit 1. November 2003, § 19
+seit 1. Jänner 2005, § 21 seit 14. Juli 2012. Für Wahltage davor ist das Ergebnis `offen`. Wahlen, die beim Inkrafttreten der Novelle
+LGBl. Nr. 52/2012 schon ausgeschrieben waren, liefen nach altem Recht weiter (§ 121 Abs 14: „Auf die in diesem Zeitpunkt bereits
+ausgeschriebenen Wahlen finden die bis dahin geltenden Bestimmungen weiter Anwendung.“); das liegt vor `giltAb`. Die Größe der
+Gemeindevertretung (`mitgliederzahl`) hat keinen Wahltag und gilt für die Fassung.
 
 Zitate:
 * **§ 5 Abs 1 SGWO:** „Die Gemeindevertretung besteht in Gemeinden bis zu 800 Einwohnern aus .................. 9 von 801 bis zu
@@ -30,18 +38,27 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Am 22. Dezember 2026 im RIS beim VwGH mit den Normbezeichnungen „GdWO Slbg 1998“ und „GdWO Sbg 1998“ abgefragt, beim VfGH mit
-der ersten: keine Treffer. Die Modelle dieser Datei beruhen daher nur auf dem Gesetzeswortlaut und den genannten Lesarten.
+Am 22. Dezember 2026 im RIS beim VwGH und beim VfGH mit den Normbezeichnungen ‚GdWO Sbg 1998‘, ‚Sbg GdWO 1998‘, ‚GdWO Slbg 1998‘,
+‚GWO Sbg 1998‘ und ‚Sbg GWO 1998‘ abgefragt: beim VwGH keine Treffer, beim VfGH unter den ersten beiden je fünf (dieselben
+Entscheidungen), sonst keine.
+
+* **VfGH 16. 12. 2025, WII1/2025** (ECLI:AT:VFGH:2025:WII1.2025), zu §§ 36 und 84: § 36 knüpft die Wählbarkeit seit LGBl. Nr. 52/2012
+  ausdrücklich an den Hauptwohnsitz am Stichtag. Wer ihn nach der Wahl in eine andere Gemeinde verlegt, verliert die Wählbarkeit und
+  damit das Mandat (§ 84 Abs 3 lit b). Dem Modell widerspricht das nicht; der Mandatsverlust nach der Wahl ist nicht modelliert.
+* WI1/2014 (§§ 74, 75), WI-2/99 (§§ 70 ff, 83), WI-1/99 und WI-4/99 (§§ 66, 70) sind Wahlanfechtungen zu Stimmzetteln, Auszählung
+  und Verwahrung der Wahlakten; die modellierten Bestimmungen betreffen sie nicht.
+
+Die Volltexte gelesen ist nur WII1/2025; von den übrigen vier sind Leitsatz und Normen gesehen.
 
 ## Befunde
 
-* **Wahlalter bis zum Ende des Wahltags (`wahlalter_grenze`):** Wer am Tag nach dem Wahltag 16 wird, erfüllt nach Lesart 1 noch das
+* **Wahlalter bis zum Ende des Wahltags (`sbg_wahlalter_grenze`):** Wer am Tag nach dem Wahltag 16 wird, erfüllt nach Lesart 1 noch das
   Wahlalter (nach der Gegenlesart nicht); wer zwei Tage nach dem Wahltag 16 wird, nicht.
-* **Wählbarkeit mit 18 (`wahlbar_alter_grenze`):** § 36 Abs 1 sagt nur „am Tag der Wahl“, ohne „bis zum Ende“. Wer am Tag danach
+* **Wählbarkeit mit 18 (`sbg_wahlbar_alter_grenze`):** § 36 Abs 1 sagt nur „am Tag der Wahl“, ohne „bis zum Ende“. Wer am Tag danach
   18 wird, ist im Modell offen.
 * **Verurteilung:** § 36 Abs 1, 3 und 4 wie in `GemeindeWahl.Verurteilung.schliesstAus`: sechs Monate und ein Tag unbedingt
   schließen aus, eine teilbedingte Strafe über sechs Monaten bleibt offen.
-* **Größe der Gemeindevertretung (`mitgliederzahl_grenzen`, `mitgliederzahl_monoton`):** 9, 13, 17, 19, 21, 25 Mitglieder; die Zahl
+* **Größe der Gemeindevertretung (`sbg_mitgliederzahl_grenzen`, `mitgliederzahl_monoton`):** 9, 13, 17, 19, 21, 25 Mitglieder; die Zahl
   sinkt nie, wenn die Einwohnerzahl steigt.
 
 ## Annahmen (Lesarten)
@@ -51,25 +68,29 @@ vollendet (VwGH 95/08/0240, `Datum.vollendetBisAblauf`). **Gegenlesart:** Vollen
 die Person, die am Tag nach der Wahl 16 wird, nicht wahlberechtigt (`wahlalter_gegenlesart`). Beide Entscheidungen ergingen nicht
 zum Wahlrecht. (2) „am Tag der Wahl das 18. Lebensjahr vollendet“ (§ 36 Abs 1): am Tag danach Geburtstag ist offen
 (`GemeindeWahl.vollendetAmWahltag`). (3) Hauptwohnsitz, Staatsbürgerschaft, Ausschluss nach § 21 und Verurteilung sind am Stichtag
-festgestellte Tatsachen.
+festgestellte Tatsachen. (4) Der Wahltag entscheidet über die anwendbare Fassung; wann die Wahl ausgeschrieben wurde, prüft das
+Modell nicht.
 
 ## Nicht modelliert
 
 Beginn und Ende des Ausschlusses vom Wahlrecht (§ 21 Abs 2; ob das Ende zwischen Stichtag und Ende der Einsichtsfrist liegt, ist eine Eingabe), Wählerverzeichnis und Einsichtsfrist (§§ 22 bis 25), die Wahlbehörden,
 der Stichtag (§ 3), Wahl- und Stichwahlregeln des Bürgermeisters. § 1: Das Hauptstück gilt nicht für die Landeshauptstadt
-Salzburg. Übergang und Inkrafttreten: Das Modell bildet die Fassung vom 18. Dezember 2026 ab; für frühere Wahlen gelten die
-damaligen Fassungen.
+Salzburg. Der Verlust des Mandats nach der Wahl (§ 84). Übergang und Inkrafttreten: Das Modell bildet die Fassung vom 18. Dezember
+2026 ab; für Wahltage vor `giltAb` ist das Ergebnis `offen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 19, 21, 36 SGWO (Wahlrecht, Wählbarkeit, Größe der Gemeindevertretung) | `mitgliederzahl_monoton`, `wahlalter_grenze`, `wahlbar_alter_grenze`
+-- Modultabelle: §§ 5, 19, 21, 36 SGWO (Wahlrecht, Wählbarkeit, Größe der Gemeindevertretung) | `mitgliederzahl_monoton`, `sbg_wahlalter_grenze`, `sbg_wahlbar_alter_grenze`
 
 namespace AustrianLawLean.SbgGWO.Wahlrecht
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.GemeindeWahl
+
+/-- Beginn der jüngsten verwendeten Fassung (§ 36, LGBl. Nr. 78/2023). -/
+def giltAb : Datum := ⟨2023, 12, 1⟩
 
 /-- § 5 Abs 1: Zahl der Mitglieder der Gemeindevertretung nach der Einwohnerzahl (§ 5 Abs 2: am Ende des Stichtags). -/
 def mitgliederzahl (einwohner : Nat) : Nat :=
@@ -103,17 +124,18 @@ structure Person where
 
 /-- § 19 Abs 1 und § 21 Abs 2: wahlberechtigt am Wahltag. -/
 def wahlberechtigt (p : Person) (wahltag : Datum) : Wertung :=
-  und (ofBool (staatsbuergerOderEu p.staatsangehoerigkeit && wahlalter p.geburtstag wahltag && p.hauptwohnsitzAmStichtag))
-    (nichtAusgeschlossen p.gerichtlichAusgeschlossen p.ausschlussEndetInEinsichtsfrist)
+  abInkrafttreten giltAb wahltag
+    (und (ofBool (staatsbuergerOderEu p.staatsangehoerigkeit && wahlalter p.geburtstag wahltag && p.hauptwohnsitzAmStichtag))
+      (nichtAusgeschlossen p.gerichtlichAusgeschlossen p.ausschlussEndetInEinsichtsfrist))
 
 /-- § 36 Abs 1, 3 und 4: wählbar in die Gemeindevertretung. -/
 def waehlbar (p : Person) (wahltag : Datum) : Wertung :=
-  und (und (wahlberechtigt p wahltag) (wahlbarAlter p.geburtstag wahltag))
-    (nicht (verurteilungSchliesstAus p.verurteilung))
+  abInkrafttreten giltAb wahltag
+    (und (und (wahlberechtigt p wahltag) (wahlbarAlter p.geburtstag wahltag)) (nicht (verurteilungSchliesstAus p.verurteilung)))
 
 /-- § 36 Abs 2: wählbar als Bürgermeister, zusätzlich österreichische Staatsbürgerschaft. -/
 def waehlbarAlsBuergermeister (p : Person) (wahltag : Datum) : Wertung :=
-  und (waehlbar p wahltag) (ofBool (p.staatsangehoerigkeit == .oesterreich))
+  abInkrafttreten giltAb wahltag (und (waehlbar p wahltag) (ofBool (p.staatsangehoerigkeit == .oesterreich)))
 
 /-! ## Sätze -/
 
@@ -124,14 +146,14 @@ theorem mitgliederzahl_monoton {a b : Nat} (hab : a ≤ b) : mitgliederzahl a �
   all_goals omega
 
 /-- **Satz (Grenzen der Größe, § 5 Abs 1):** Jede Stufengrenze auf beiden Seiten. -/
-theorem mitgliederzahl_grenzen :
+theorem sbg_mitgliederzahl_grenzen :
     mitgliederzahl 800 = 9 ∧ mitgliederzahl 801 = 13 ∧ mitgliederzahl 1500 = 13 ∧ mitgliederzahl 1501 = 17 ∧
     mitgliederzahl 2500 = 17 ∧ mitgliederzahl 2501 = 19 ∧ mitgliederzahl 3500 = 19 ∧ mitgliederzahl 3501 = 21 ∧
     mitgliederzahl 5000 = 21 ∧ mitgliederzahl 5001 = 25 := by
   decide
 
 /-- **Satz (Wahlalter, § 19 Abs 1 Z 1):** Geburtstag am Wahltag oder am Tag danach: ja; zwei Tage danach: nein. -/
-theorem wahlalter_grenze :
+theorem sbg_wahlalter_grenze :
     wahlalter ⟨2011, 3, 15⟩ ⟨2027, 3, 14⟩ = true ∧ wahlalter ⟨2011, 3, 14⟩ ⟨2027, 3, 14⟩ = true ∧
     wahlalter ⟨2011, 3, 16⟩ ⟨2027, 3, 14⟩ = false := by
   decide
@@ -143,7 +165,7 @@ theorem wahlalter_gegenlesart :
   decide
 
 /-- **Satz (Wählbarkeit mit 18, § 36 Abs 1):** Geburtstag am Wahltag: ja; am Tag danach: offen. -/
-theorem wahlbar_alter_grenze :
+theorem sbg_wahlbar_alter_grenze :
     wahlbarAlter ⟨2009, 3, 14⟩ ⟨2027, 3, 14⟩ = .ja ∧ wahlbarAlter ⟨2009, 3, 15⟩ ⟨2027, 3, 14⟩ = .offen ∧
     wahlbarAlter ⟨2009, 3, 16⟩ ⟨2027, 3, 14⟩ = .nein := by
   decide
@@ -166,5 +188,14 @@ example : waehlbar { beispielWaehlbar with verurteilung := some (musterVerurteil
   decide
 example : waehlbar { beispielWaehlbar with verurteilung := some (musterVerurteilung 9 0 .teilweise false) } ⟨2027, 3, 14⟩
     = .offen := by decide
+
+/-- Drittstaatsangehörige: weder wahlberechtigt noch wählbar. -/
+example : wahlberechtigt { beispielWaehlbar with staatsangehoerigkeit := .andere } ⟨2027, 3, 14⟩ = .nein ∧
+    waehlbar { beispielWaehlbar with staatsangehoerigkeit := .andere } ⟨2027, 3, 14⟩ = .nein := by decide
+/-- Am Tag vor dem Inkrafttreten nicht erfasst, am Tag des Inkrafttretens nach den Fassungen (§ 122 Abs 4). -/
+example : wahlberechtigt beispielWaehlbar ⟨2023, 11, 30⟩ = .offen ∧ wahlberechtigt beispielWaehlbar ⟨2023, 12, 1⟩ = .ja ∧
+    waehlbar beispielWaehlbar ⟨2023, 11, 30⟩ = .offen ∧ waehlbar beispielWaehlbar ⟨2023, 12, 1⟩ = .ja ∧
+    waehlbarAlsBuergermeister { beispielWaehlbar with staatsangehoerigkeit := .euMitgliedstaat } ⟨2023, 11, 30⟩ = .offen ∧
+    waehlbarAlsBuergermeister beispielWaehlbar ⟨2023, 12, 1⟩ = .ja := by decide
 
 end AustrianLawLean.SbgGWO.Wahlrecht
