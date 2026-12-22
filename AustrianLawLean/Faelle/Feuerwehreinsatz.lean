@@ -68,12 +68,15 @@ theorem person_b_alter :
     TirLFG.Mitglieder.imAktivdienst ⟨1962, 6, 1⟩ ⟨2028, 1, 1⟩ = false := by
   decide
 
-/-- **Frage:** Wer zahlt das Auspumpen eines Kellers nach dem Unwetter, nachdem die unmittelbare Gefahr beseitigt ist? **Antwort:** Im Burgenland die Hausbesitzerin (alle Kosten), in Tirol und in Wien niemand
-    (kostenfrei; beides nach einer Anwendung: in Tirol noch „bei Elementarereignissen“, in Wien „anderer öffentlicher Notstand“). -/
+/-- **Frage:** Wer zahlt das Auspumpen eines Kellers nach dem Unwetter, nachdem die unmittelbare Gefahr beseitigt ist? **Antwort:** Offen für Tirol und Wien, im Burgenland die Hausbesitzerin (alle Kosten). Rechnet man das Auspumpen in Tirol noch den
+    Elementarereignissen und in Wien einem anderen öffentlichen Notstand zu, ist es dort kostenfrei (beides **Anwendung**); sonst ist es in Tirol zu ersetzen und
+    kann in Wien eine Gebühr auslösen. Im Burgenland ist angenommen, dass das Auspumpen keine Erstmaßnahme mehr ist. -/
 theorem keller_kosten :
     BgldFwG.Kosten.Anlass.elementarWeitere.kostenfolge = .alle ∧
     TirLFG.Kosten.Anlass.elementarereignis.kostenersatz = false ∧
-    WrFwG.Betrieb.Hilfeleistung.kosten .andererNotstand = .kostenlos := by
+    WrFwG.Betrieb.Hilfeleistung.kosten .andererNotstand = .kostenlos ∧
+    TirLFG.Kosten.Anlass.sonstigesInteresse.kostenersatz = true ∧
+    WrFwG.Betrieb.Hilfeleistung.kosten .sonstige = .gebuehrMoeglich := by
   decide
 
 /-- **Frage:** Muss die Feuerwehr in 25 Straßenkilometern Entfernung unentgeltlich helfen? **Antwort:** In Salzburg ja (bis 30 km); in Tirol nur, wenn die Landesregierung für diese Feuerwehr eine Entfernung bis 30 km angeordnet hat (sonst bis 20 km);

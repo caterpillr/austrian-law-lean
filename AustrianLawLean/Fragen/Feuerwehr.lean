@@ -29,7 +29,7 @@ theorem frage_wien_zustimmung :
 
 open WrFwG.Mitglieder in
 /-- **Frage:** Ich bin am 10. März 1976 geboren. Kann ich mich am 10. März 2026, meinem 50. Geburtstag, noch bei einer Wiener Freiwilligen Feuerwehr melden?
-    **Antwort:** Ja, nach der im Modell gewählten Lesart („Höchstalter von 50 Jahren“ heißt: das 51. Lebensjahr ist noch nicht vollendet) schon; erst am 10. März 2027, dem 51. Geburtstag, nicht mehr. Der Wortlaut des § 5 Abs 4 W-FWG nennt den Tag nicht,
+    **Antwort:** Offen nach dem Wortlaut; nach der im Modell gewählten Lesart ja („Höchstalter von 50 Jahren“ heißt: das 51. Lebensjahr ist noch nicht vollendet); zu alt wären Sie dann erst am 10. März 2027, dem 51. Geburtstag, nicht mehr. Der Wortlaut des § 5 Abs 4 W-FWG nennt den Tag nicht,
     nach der engeren Lesart wären Sie am 50. Geburtstag schon zu alt. -/
 theorem frage_wien_hoechstalter :
     aufnahmealterErfuellt ⟨1976, 3, 10⟩ ⟨2026, 3, 10⟩ = true ∧ aufnahmealterErfuellt ⟨1976, 3, 10⟩ ⟨2027, 3, 10⟩ = false := by
@@ -52,7 +52,7 @@ theorem frage_tirol_mindeststaerke :
 
 open SbgFwG.Mitglieder in
 /-- **Frage:** Ich bin am 20. Juni 2011 geboren (Salzburg). Kann ich am 20. Juni 2026 in den aktiven Dienst der Freiwilligen Feuerwehr, und wann endet das?
-    **Antwort:** Ja, was das Alter betrifft: Ab Ihrem 15. Geburtstag erfüllen Sie die Altersvoraussetzung des § 7 Abs 1 lit a Salzburger Feuerwehrgesetz 2018 (am 19. Juni noch nicht); sie endet mit Beginn Ihres 70. Geburtstags, hier am 20. Juni 2081. Ob Sie körperlich und geistig
+    **Antwort:** Ja, was das Alter betrifft: Ab Ihrem 15. Geburtstag erfüllen Sie die Altersvoraussetzung des § 7 Abs 1 lit a Salzburger Feuerwehrgesetz 2018 (am 19. Juni noch nicht); sie endet mit Beginn Ihres 70. Geburtstags, hier am 20. Juni 2081 (dann sind Sie nach § 5 Abs 6 in die nicht aktive Mitgliedschaft zu überstellen). Ob Sie körperlich und geistig
     geeignet und verlässlich sind, ist davon unabhängig. -/
 theorem frage_salzburg_aktivalter :
     aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 19⟩ = false ∧ aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 20⟩ = true ∧
@@ -86,7 +86,7 @@ theorem frage_bgld_wahltermin :
 
 open WrFwG.Betrieb in
 /-- **Frage:** Ich will in Wien eine Betriebsfeuerwehr aufstellen. Ist die Anzeige am 2. März 2026 noch rechtzeitig, wenn die Absicht am 2. Februar 2026 gefasst wurde, und am 3. März 2026?
-    **Antwort:** Ja am 2. März 2026, nein am 3. März 2026: Die Anzeige ist binnen vier Wochen zu erstatten (§ 14 Abs 2 W-FWG; im Modell 28 Tage, gezählt ab dem Tag der Absicht, den das Gesetz als Beginn nicht nennt); die Verletzung ist strafbar (Strafrahmen bis 3 600 Euro nach § 16 Abs 1a). -/
+    **Antwort:** Offen nach dem Wortlaut, weil er den Beginn der Frist nicht nennt; zählt man ab der Absicht (Lesart des Modells), ja am 2. März 2026, nein am 3. März 2026: Die Anzeige ist binnen vier Wochen zu erstatten (§ 14 Abs 2 W-FWG; im Modell 28 Tage); die Verletzung ist strafbar (Strafrahmen bis 3 600 Euro nach § 16 Abs 1a). -/
 theorem frage_wien_anzeige :
     anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 3⟩ = .nein ∧
     Uebertretung.betriebsfeuerwehr.hoechststrafeCent = 360000 := by
@@ -94,12 +94,12 @@ theorem frage_wien_anzeige :
 
 open BgldFwG.Kosten in
 /-- **Frage:** Die Feuerwehr im Burgenland hat bei einem Brand mein Haus gelöscht und dabei Schaummittel verbraucht. Muss ich etwas zahlen?
-    **Antwort:** Ja, aber nur für die verbrauchten Sondereinsatzmittel (Schaummittel; „jedenfalls zu ersetzen“, § 64 Abs 1 Satz 2 Bgld. FwG 2019); den Einsatz selbst bei einem Brand nicht (§ 64 Abs 1 Satz 1 Z 1). -/
+    **Antwort:** Ja, aber nur für die verbrauchten Sondereinsatzmittel (Schaummittel; „jedenfalls zu ersetzen“, § 64 Abs 1 Satz 2 Bgld. FwG 2019); den Einsatz selbst bei einem Brand nach § 64 Abs 1 Satz 1 Z 1 nicht. Anders, wenn Sie den Einsatz vorsätzlich oder grob fahrlässig verursacht oder ohne hinreichenden Grund veranlasst haben: Dann sind die Kosten des Einsatzes und die Schäden zu ersetzen (§ 64 Abs 3). -/
 theorem frage_bgld_brand : Anlass.brand.kostenfolge = .nurSondereinsatzmittel := by decide
 
 open SbgFwG.Kosten in
-/-- **Frage:** Der Salzburger Feuerwehr entstand durch meinen verschuldeten Einsatz ein Aufwand, den ich nach dem Tarif mit 100 Euro ersetzen soll. Darf die Gemeinde mehr verlangen?
-    **Antwort:** Ja, aber nur, wenn die Gemeindevertretung für den höheren Tarif einen Beschluss gefasst hat (§ 37 Abs 5 Salzburger Feuerwehrgesetz 2018); ohne Beschluss genau der Tarif. Ein höherer Betrag ist dabei als höherer Tarif gelesen (**Lesart**). -/
+/-- **Frage:** Der Salzburger Feuerwehr entstanden durch einen von mir verschuldeten Einsatz Kosten (§ 37 Abs 3), die ich nach dem Tarif mit 100 Euro ersetzen soll. Darf die Gemeinde mehr verlangen?
+    **Antwort:** Ja, aber nur, wenn die Gemeindevertretung für den höheren Tarif einen Beschluss gefasst hat (§ 37 Abs 5 Salzburger Feuerwehrgesetz 2018); ohne Beschluss nicht mehr als der Tarif. Ein höherer Betrag ist dabei als höherer Tarif gelesen (**Lesart**). -/
 theorem frage_salzburg_tarif :
     tarifErsatz 10001 10000 false = .nein ∧ tarifErsatz 10001 10000 true = .ja ∧ tarifErsatz 10000 10000 false = .ja := by
   decide

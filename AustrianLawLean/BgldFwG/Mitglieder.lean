@@ -53,7 +53,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "Bgld. FwG 2019 §64" --gerich
 
 ## Nicht modelliert
 
-* § 24 Abs 2 bis 7 (Auflösung, Zusammenschluss, Feuerwehrregister), §§ 22 bis 23, 25 bis 40, § 41 Abs 1, 2 (außer der Zustimmung bei Minderjährigen), 6, 7 und 9, §§ 42 bis 67, §§ 69 Abs 2 bis 72, §§ 73 bis 75 (Ehrenmedaille), §§ 76 bis 84 (Datenschutz, Strafbestimmungen: siehe `BgldFwG.Kosten`).
+* § 24 Abs 2 bis 7 (Auflösung, Zusammenschluss, Feuerwehrregister), §§ 22 bis 23, 25 bis 40, § 41 Abs 1, 2 (außer der Zustimmung bei Minderjährigen), 6, 7 und 9, §§ 42 bis 67 (auch die Tilgung einer Verurteilung und die Verschiebung der Nachholfrist des § 69 Abs 1 Z 5 bei einem freien Tag), §§ 69 Abs 2 bis 72, §§ 73 bis 75 (Ehrenmedaille), §§ 76 bis 84 (Datenschutz, Strafbestimmungen: siehe `BgldFwG.Kosten`).
 * § 89 außer Abs 4 (Weitergelten alter Verordnungen und Funktionen, Vereinbarungen, Versicherungen).
 * Der Beginn der Mitgliedschaft „rückwirkend mit dem Monatsersten“ (§ 41 Abs 2), Form der Zustimmung; was „tauglich“ ist (Wertung, hier Parameter); die Wahlausschließungsgründe der LTWO 1995.
 

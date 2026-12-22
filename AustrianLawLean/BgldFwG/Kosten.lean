@@ -35,9 +35,9 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "Bgld. FwG 2019 §64" --gerich
 
 ## Befunde
 
-* **Nach § 64 Abs 1 sind nur Erstmaßnahmen und Rettung ganz kostenfrei (`kostenfolge_keine_gdw`; der Verursacher nach Abs 3 haftet daneben):** Beim Brand ist zwar der Einsatz kostenfrei, die verbrauchten Sondereinsatzmittel und Verbrauchsgüter sind aber „jedenfalls zu ersetzen“
-  (Kostenfolge `nurSondereinsatzmittel`, `brand_nur_sondereinsatzmittel`). Wer die Feuerwehr bei einem Elementarereignis über die Erstmaßnahmen hinaus in Anspruch nimmt (etwa das spätere Auspumpen eines Kellers),
-  zahlt alle Kosten (`kostenfolge_alle_nur_sonstiges`); im Tiroler Landes-Feuerwehrgesetz 2001 ist jeder Einsatz bei „Elementarereignissen“ kostenfrei (`TirLFG.Kosten.Anlass.kostenersatz`).
+* **Nach § 64 Abs 1 sind nur Erstmaßnahmen und Rettung ganz kostenfrei (der Verursacher nach Abs 3 haftet daneben):** Beim Brand ist zwar der Einsatz kostenfrei, die verbrauchten Sondereinsatzmittel und Verbrauchsgüter sind aber „jedenfalls zu ersetzen“
+  (Kostenfolge `nurSondereinsatzmittel`). Wer die Feuerwehr bei einem Elementarereignis über die Erstmaßnahmen hinaus in Anspruch nimmt (etwa das spätere Auspumpen eines Kellers),
+  zahlt alle Kosten; im Tiroler Landes-Feuerwehrgesetz 2001 ist jeder Einsatz bei „Elementarereignissen“ kostenfrei (`TirLFG.Kosten.Anlass.kostenersatz`).
 * **Fristen der Entschädigung (`antrag_fristen_grenzen`, `antrag_feiertag_offen`):** Der Antrag auf Verdienstentgang (Einsätze im Rahmen der örtlichen Feuer- und Gefahrenpolizei) ist innerhalb eines Jahres, der auf Ersatz persönlicher Sachwerte unverzüglich, längstens binnen 14 Tagen nach dem Einsatz zu stellen.
   Den Beginn der Jahresfrist nennt Abs 1 nicht (**Lesart:** Ende des Einsatzes). Ob ein Fristende an einem freien Tag auf den nächsten Werktag rückt, sagt das Gesetz nicht: Dazwischen ist das Ergebnis `offen`.
 * **Versicherungssumme (`versicherung_grenze`):** Drei Millionen Euro sind noch ausreichend, ein Cent weniger nicht.

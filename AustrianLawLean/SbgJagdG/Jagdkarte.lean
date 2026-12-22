@@ -42,7 +42,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine. Abgefragt wurde nichts; Landesrecht zu Jagdkarten ist im VfGH-Bestand über `ris.py judikatur "Jagdgesetz"
+Keine. Landesrecht zu Jagdkarten ist im VfGH-Bestand über `ris.py judikatur "Jagdgesetz"
 --gericht Vfgh` ohne Treffer (Stand 14. 12. 2026).
 
 ## Befunde
@@ -56,11 +56,11 @@ Keine. Abgefragt wurde nichts; Landesrecht zu Jagdkarten ist im VfGH-Bestand üb
 * **Ehrengericht schließt aus (`ehrengericht_nein`):** Ein Ausschluss aus der Jägerschaft nach Z 5 verweigert die Karte
   für die Dauer des Ausschlusses, unabhängig von allen Wertungen.
 * **Offene Gefahrenprognose bleibt offen (`offen_bei_offener_gefahr`):** Entscheidet niemand die Gefahr nach Z 2,
-  bleibt auch die Karte offen; das Modell nimmt keine Gefahr an.
+  und fehlt sonst nichts, bleibt auch die Karte offen (am Beispiel); das Modell nimmt keine Gefahr an.
 * **Gastkarte erst mit 18 außer für Lehrlinge und Försterschüler (`gast_17_nein`, `gast_18_ja`,
   `gast_lehrling_17_ja`):** Die Altersgrenze des § 48 Abs 1 ist höher als die der Jahresjagdkarte (16). Die
   Ausnahme betrifft nur das Alter, nicht die Voraussetzung der österreichischen Jahresjagdkarte.
-* **Zwei Geltungsarten (`geltung_tage`):** Eine Jagdgastkarte gilt einen Kalendertag oder zwei Wochen, also höchstens
+* **Zwei Geltungsarten :** Eine Jagdgastkarte gilt einen Kalendertag oder zwei Wochen, also höchstens
   14 Tage; das Modell kennt keine dritte Dauer.
 
 * **Offen: Tilgung und beschränkte Auskunft (`verurteilung_oder_und`):** Der Wortlaut des § 44 Abs 1 Z 1 verweigert, „wenn die Strafe nicht getilgt ist oder die Verurteilung nicht der beschränkten Auskunft aus dem Strafregister unterliegt“. Wörtlich („oder“) genügte schon eines der beiden; in der anderen Lesart („und“)
@@ -76,7 +76,8 @@ prüft; das Modell rechnet den Zeitraum nicht selbst nach.
 * § 42 Abs 3 (Übersetzung der Nachweise), § 43 Abs 2 bis 5 (Ersatzprüfungen, Eignungsprüfungen anderer Länder), § 45
   (Verlängerung), § 46 bis § 46b (Entziehung, Verfahren).
 * § 48 Abs 1 ab Satz 2 (Geltung im Jagdjahr, Weiterverwendung von Gastkarten), § 48 Abs 2 (Unkostenbeitrag, Haftpflicht),
-  Abs 4 bis 6. Die Vorlaufzeit „längstens zwei Wochen vor dem Beginn ihrer Geltung“ nach § 48 Abs 3 Satz 1 ist nicht
+  Abs 4 bis 6.
+* § 44 Abs 2 (Gründe einer Verweigerung oder Entziehung in einem anderen Bundesland sind bei Z 3 und 4 mitzuprüfen): stellt der Aufrufer bei den Tatsachen fest. Die Vorlaufzeit „längstens zwei Wochen vor dem Beginn ihrer Geltung“ nach § 48 Abs 3 Satz 1 ist nicht
   modelliert; das Modell kennt keinen Ausstellungszeitpunkt.
 * **Ungeklärt:** § 48 Abs 3 Satz 2 spricht vom Nachweis der jagdlichen Eignung „bei ausländischen Jagdgästen“ durch sonstige Jagdkarten oder Zeugnisse. Ob er die österreichische Jahresjagdkarte nach Satz 1 ersetzt, lässt das Modell offen (`gast_auslaender_offen`).
 * Übergangsrecht: Beim Inkrafttreten des Jagdgesetzes 1993 bereits ausgestellte Jagdkarten und abgelegte Jagdprüfungen gelten weiter (§ 161 Abs 7). § 44 Abs 1 gilt in der Fassung LGBl Nr 129/2025; eine Übergangsregel für ältere Verurteilungen enthält § 161 dazu nicht.
@@ -126,7 +127,7 @@ def verurteilungsGrund (verurteilt nichtGetilgt beschraenkt : Bool) : Wertung :=
   let und_ := verurteilt && (nichtGetilgt && !beschraenkt)
   if wortlaut == und_ then ofBool wortlaut else offen
 
-/-- Die zwei Lesarten trennen sich genau dann, wenn eines gilt und das andere nicht: nicht getilgt, aber beschränkt beauskunftet, oder getilgt und nicht beschränkt. -/
+/-- Beispiele: Die zwei Lesarten trennen sich, wenn eines gilt und das andere nicht (nicht getilgt, aber beschränkt beauskunftet, oder getilgt und nicht beschränkt). -/
 theorem verurteilung_oder_und :
     verurteilungsGrund true true true = offen ∧ verurteilungsGrund true false false = offen ∧
     verurteilungsGrund true true false = ja ∧ verurteilungsGrund true false true = nein ∧ verurteilungsGrund false true false = nein := by

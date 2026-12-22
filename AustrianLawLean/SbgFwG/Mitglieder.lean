@@ -48,7 +48,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "FwG 2018 §37" --gericht Vwgh
 
 * **Die höchste zulässige Einstufung ist der Median der drei Klassen (`hoechste_einstufung_median`):** Passen Einwohner, Bauten und Gästebetten nicht in dieselbe Ortsklasse, darf der Landesfeuerwehrrat nach Abs 2 höher einstufen,
   wenn zumindest zwei der drei Parameter die höhere Klasse erreichen; die höchste solche Klasse ist die mittlere der drei Klassen. Das ist eine **Lesart** von „erfüllt“ (der Parameter erreicht die Klasse oder liegt darüber).
-* **Ein Zug hat 22 Personen (`zug_22_personen`):** zwei Gruppen zu je neun und ein Zugtrupp zu vier.
+* **Ein Zug hat 22 Personen :** zwei Gruppen zu je neun und ein Zugtrupp zu vier.
 * **Wahl nur bei Anwesenheit oder nach Wartezeit (`wahl_quorum_grenzen`):** Zwei Drittel der Wahlberechtigten genügen; eine Person weniger nicht, es sei denn, die halbe Stunde ist abgewartet. Gewählt ist, wer mehr als die Hälfte der gültigen
   Stimmen hat (`mehrheit_grenzen`).
 * **Das aktive Alter ist ein halboffenes Fenster (`aktivalter_grenzen`):** Aktiv geeignet ist, wer das 15. Lebensjahr vollendet und das 70. noch nicht vollendet hat; am 70. Geburtstag ist die Altersvoraussetzung nach § 903 Satz 1
@@ -59,7 +59,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "FwG 2018 §37" --gericht Vwgh
 ## Nicht modelliert
 
 * § 44 Abs 3 und 4: Die Einordnung in eine Ortsklasse vor dem 1. März 2018 bleibt bis zur ersten Überprüfung aufrecht, und die Funktionsperiode damals bestehender Organe wird nicht berührt; beides ist nicht modelliert (`einordnung` gilt für eine neue Einstufung).
-* § 3 Abs 3 Satz 1 bis 4, Abs 4 bis 6 (Bezeichnung, gemeinsamer Löschzug), die Überprüfung der Einstufung alle fünf Jahre; § 4 (Feuerwehrjugend: Zweck), § 5 Abs 1, 2, 4, 5, 7 und 8 (Aufnahme, Austritt, Ausschluss), § 6, § 7 Abs 1 lit b bis d, Abs 2 und 3 (Eignung, ärztliches Gutachten, Verlässlichkeit),
+* § 3 Abs 3 Satz 1 bis 4, Abs 4 bis 6 (Bezeichnung, gemeinsamer Löschzug), die Überprüfung der Einstufung alle fünf Jahre; ob eine Dienstleistung „einwandfrei“ war (in `dienstjahre` vorausgesetzt); § 4 (Feuerwehrjugend: Zweck), § 5 Abs 1, 2, 4, 5, 7 und 8 (Aufnahme, Austritt, Ausschluss), § 6, § 7 Abs 1 lit b bis d, Abs 2 und 3 (Eignung, ärztliches Gutachten, Verlässlichkeit),
   § 8, § 9 Abs 2 und 5, § 9a, § 10 Abs 2, § 11, § 12 und alle Teile II bis VIII außer den Kosten.
 * Was körperlich und geistig gewachsen, „Verlässlichkeit“ und wichtige und berücksichtigungswürdige Gründe bedeuten (Wertungen); das Stichwahlverfahren und das Los.
 

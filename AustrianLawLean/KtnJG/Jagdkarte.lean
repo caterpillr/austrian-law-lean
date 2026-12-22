@@ -47,7 +47,7 @@ Keine abgefragt. Landesrecht zur Jagdkarte hat im VfGH-Bestand keinen Treffer (`
   Jahren aus. Mit Zustimmung ändert das nichts.
 * **Zustimmung entscheidet bei 16 und 17 (`sechzehn_zustimmung_grenze`, `siebzehn_achtzehn_grenze`):** Wer 16 oder 17 ist, braucht die Zustimmung des
   gesetzlichen Vertreters (§ 38 Abs 1 lit c). Mit 18 Jahren entfällt die Bedingung.
-* **Verurteilung allein entscheidet nichts (`verurteilung_allein_offen`):** § 37 Abs 4 lit a verlangt eine Verurteilung
+* **Verurteilung allein entscheidet nichts (`verurteilung_allein_offen`, am Beispiel):** § 37 Abs 4 lit a verlangt eine Verurteilung
   und zusätzlich die Befürchtung weiterer Straftaten. Fehlt die Prognose, bleibt die Karte offen; das Modell
   schließt die Person nicht aus.
 * **Befürchtete Wiederholung macht „keinesfalls verläßlich“ (`verurteilung_mit_befuerchtung_nein`):** Mit Verurteilung
@@ -58,7 +58,7 @@ Keine abgefragt. Landesrecht zur Jagdkarte hat im VfGH-Bestand keinen Treffer (`
 * **Gastkarte: zwei Berechtigungswege (`gast_ohne_berechtigung`):** § 40 Abs 1 erlaubt das Ausfolgen an Inhaber einer mindestens ein Jahr gültigen Jagdkarte eines anderen Bundeslandes oder an Personen mit ausländischem Hauptwohnsitz samt Karte und Haftpflicht. Für andere Personen sagt
   der Wortlaut nichts ausdrücklich, das Modell antwortet dort nicht. An Personen nach § 38 (Ausschlussgründe) darf nie ausgefolgt werden (§ 40 Abs 5, `ausschluss_schlaegt_gastkarte`).
 * **Zwei offene Lesarten (`weidgerechtigkeit_lesarten`, `haftpflicht_lesarten`):** Ob die Prognose des § 37 Abs 4 lit b auch beim Verstoß gegen die Weidgerechtigkeit nötig ist, und ob die Haftpflicht des § 40 Abs 1 nur bei lit b oder auch bei lit a verlangt ist.
-* **Gastkarte: drei Tage oder zwei Wochen (`geltung_tage_ktn`):** Kürzeste Geltung ist drei Tage, nicht ein Kalendertag
+* **Gastkarte: drei Tage oder zwei Wochen:** Kürzeste Geltung ist drei Tage, nicht ein Kalendertag
   wie in Salzburg.
 
 **Annahmen:** Die Tatsachen (Alter, Zustimmung, Jagdprüfung, Erste Hilfe, Ausschlussgründe, Verurteilungen) sind
@@ -80,6 +80,11 @@ Die andere Lesart steht in `keinesfallsNichtVerlaesslichEng`; sie ändert das Er
   Wilderer-Delikte ist im Feld `litA` als Tatsache eingegeben, nicht geprüft. Der Verweis auf § 37 Abs 4 lit b gilt für
   Verwaltungsübertretungen, nicht nur für gerichtliche Verurteilungen (das Feld `litBSchwer` ist eine Bestrafung).
 * Übergangsrecht (Anlage 1): Vor dem Inkrafttreten ausgestellte Jagdkarten gelten bis zu ihrem Ablauf weiter; das Modell beurteilt nur neue Anträge.
+  Das Absehen von der Jagdprüfung (Art. I zu § 101 Abs 3) ist nur als Tatsache `pruefungAbzusehen` eingegeben; seine Voraussetzungen und der
+  Zehnjahreszeitraum werden nicht geprüft.
+* § 36 Abs 3: Die Karte Minderjähriger berechtigt nur zum Jagen in Begleitung und nicht zur Teilnahme an Treib- und Riegeljagden. Beim Gast setzt
+  das Modell die Tatsache `ausgeschlossenNach38` voraus und prüft die Gründe des § 38 (auch lit a) nicht.
+* Die Tilgung der Verwaltungsstrafen nach § 37 Abs 4 lit b stellt der Aufrufer fest.
 * § 40 Abs 4 und 6 bis 8 (Verzeichnis, Verbot durch den Bezirksjägermeister), § 40a (Beitrag). Die Ausschlussregel des
   § 40 Abs 5 ist modelliert.
 
@@ -100,6 +105,10 @@ structure Bewerber where
   zustimmungGesetzlicherVertreter : Bool
   /-- Jagdliche Eignung und Kenntnisse des Kärntner Jagd- und Naturschutzrechts durch die Jagdprüfung (§ 37 Abs 1 und 6). -/
   eignungUndKenntnisse : Bool
+  /-- Von der Jagdprüfung ist abzusehen (Übergangsrecht Art. I zu § 101 Abs 3: in den zehn Jahren, gerechnet vom Inkrafttreten
+      des K-JG, eine in Kärnten gültige Jahresjagdkarte nach § 35 Abs 1 lit c zweiter Satz Jagdgesetz 1961 besessen). Das
+      Merkmal stellt der Aufrufer fest. -/
+  pruefungAbzusehen : Bool
   /-- Grundkenntnisse der Ersten Hilfe (§ 37 Abs 1). -/
   ersteHilfe : Bool
   /-- Ein Ausschließungsgrund nach § 38 Abs 1 lit d, e, g bis j liegt vor (Tatsache, vom Aufrufer festgestellt); lit f
@@ -138,13 +147,14 @@ def verlaesslichW (b : Bewerber) : Wertung :=
 
 /-- § 37 Abs 1 und § 38 Abs 1: Die Jagdkarte ist auf Antrag auszustellen (`ja`), nicht auszustellen (`nein`) oder offen. -/
 def jagdkarte (b : Bewerber) : Wertung :=
-  und (ofBool (altersOk b && b.eignungUndKenntnisse && b.ersteHilfe && !b.ausschliessungFakten)) (verlaesslichW b)
+  und (ofBool (altersOk b && (b.eignungUndKenntnisse || b.pruefungAbzusehen) && b.ersteHilfe && !b.ausschliessungFakten)) (verlaesslichW b)
 
 /-- Musterbewerber: alle Tatsachen erfüllt, keine Verurteilung, Prognosen wie angegeben. -/
 def beispielBewerber (lebensjahre : Nat) (zustimmung : Bool) (verlaesslich : Wertung) : Bewerber where
   lebensjahre := lebensjahre
   zustimmungGesetzlicherVertreter := zustimmung
   eignungUndKenntnisse := true
+  pruefungAbzusehen := false
   ersteHilfe := true
   ausschliessungFakten := false
   litA := false
@@ -192,6 +202,13 @@ theorem weidgerechtigkeit_allein_nein :
 /-- Ohne jede Verurteilung und mit offener Verläßlichkeit bleibt die Karte offen. -/
 theorem offene_verlaesslichkeit_offen :
     jagdkarte (beispielBewerber 30 false offen) = offen := by
+  decide
+
+/-- Übergangsrecht Art. I zu § 101 Abs 3: Ist von der Jagdprüfung abzusehen, scheitert die Karte nicht an ihr; ohne diesen
+    Fall und ohne Prüfung ist sie zu verweigern. -/
+theorem pruefung_abzusehen :
+    jagdkarte { beispielBewerber 50 false ja with eignungUndKenntnisse := false, pruefungAbzusehen := true } = ja ∧
+    jagdkarte { beispielBewerber 50 false ja with eignungUndKenntnisse := false } = nein := by
   decide
 
 /-! ## Jagdgastkarte (§ 40) -/

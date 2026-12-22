@@ -61,8 +61,8 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh
 
 ## Nicht modelliert
 
-* § 1 (Aufgaben), § 2 Abs 1, 3 bis 5, § 3 (Leitung), § 4 Abs 2 und 3, Abs 4 (Wahlvorschläge, Stichwahl), Abs 5 bis 7 (Bestätigung, Enthebung, Dienststellungen), § 4a (Feuerwehrausschuss),
-  § 5 Abs 1, 2, 3 lit b bis e und 4, §§ 7 bis 16, 18 bis 22, § 24a, §§ 25, 27, 29 bis 31.
+* § 1 (Aufgaben), § 2 Abs 1, 3 bis 5, § 3 (Leitung), § 4 Abs 2 und 3, Abs 4 (Wahlvorschläge, Stichwahl), Abs 5 bis 7 (Bestätigung, Enthebung, Dienststellungen), jeweils soweit nicht die Fristen der Einberufung und der Neuwahl modelliert sind, § 4a (Feuerwehrausschuss),
+  § 5 Abs 1, 2, 3 lit b bis e und 4 (beim Pflichtalter ist die Lesart von „überschritten“ gewählt, die engere nicht gerechnet), §§ 7 bis 16, 18 bis 22, § 24a, §§ 25, 27, 29 bis 31.
 * Die Gesamtfassung des LFG 2001 (Stand 13. Dezember 2026) enthält keine Übergangsbestimmungen.
 * Die Wählbarkeit zum Gemeinderat (Tiroler Gemeindewahlordnung 1994); was „hinlänglich vertraut“ heißt (hier Parameter).
 * Der Wortlaut der Reserve nach „Nähere Bestimmungen […] in der Satzung“ (§ 17 Abs 1 Satz 4).

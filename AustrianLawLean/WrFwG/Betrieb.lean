@@ -35,7 +35,8 @@ Zitate (wörtlich, teils mit […] gekürzt):
   einer rechtskräftigen Streichung im Feuerwehrregister gemäß § 14 Abs. 8 eine Betriebsfeuerwehr betreibt. (2) Verletzungen der
   Pflichten, die den Mitgliedern einer Freiwilligen Feuerwehr durch dieses Gesetz auferlegt sind, werden als Verwaltungsübertretung
   mit Geldstrafen bis zu 420 Euro bestraft; im Falle der Uneinbringlichkeit der Geldstrafe ist eine Ersatzfreiheitsstrafe bis zu zwei
-  Wochen festzusetzen.“
+  Wochen festzusetzen. Bei besonders erschwerenden Umständen kann an Stelle der Geldstrafe eine Freiheitsstrafe bis zum obigen Ausmaß
+  verhängt werden.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -49,9 +50,10 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0
   Den Beginn der Anzeigefrist nennt § 14 Abs 2 nicht; das Modell nimmt den Tag der Absicht als **Lesart**.
 * **Die Strafrahmen sind gestaffelt (`strafrahmen_beispiele`):** Das Verhalten nach §§ 3a, 3b, 3c wird bis 21 000 Euro, die Verletzung der
   Betriebsfeuerwehr-Pflichten bis 3 600 Euro und die Verletzung der Mitgliederpflichten bis 420 Euro bestraft; die Ersatzfreiheitsstrafe
-  beträgt bei den drei modellierten Übertretungen höchstens sechs, zwei und zwei Wochen (`ersatzfreiheit_beispiele`).
+  beträgt bei den drei modellierten Übertretungen höchstens sechs, zwei und zwei Wochen (`ersatzfreiheit_beispiele`). Bei den Mitgliederpflichten
+  kann bei besonders erschwerenden Umständen statt der Geldstrafe eine Freiheitsstrafe bis zum selben Ausmaß verhängt werden (§ 16 Abs 2 Satz 2; nicht modelliert).
 * **Kostenlos bleibt die Hilfe bei Brand, Notstand, Zwangslage und Leichenbergung:** Für jede andere Hilfeleistung kann
-  der Gemeinderat eine Gebühr festsetzen; wie hoch, sagt das Gesetz nicht und das Modell auch nicht (`Kosten.gebuehrMoeglich`).
+  der Gemeinderat eine Gebühr festsetzen; wie hoch, sagt das Gesetz nicht und das Modell auch nicht (`Kosten.gebuehrMoeglich`). Kostenlos heißt das vorbehaltlich des § 15 Abs 4: Wer die Aktion vorsätzlich oder grob fahrlässig verursacht oder die Feuerwehr missbräuchlich ruft, kann trotzdem zum Ersatz herangezogen werden (`ersatzMoeglich`).
 * **Der Umfang des Ersatzes hängt vom Grund ab (`ersatz_beispiele`):** Bei vorsätzlicher oder grob fahrlässiger Verursachung können „alle Kosten“ auferlegt werden, bei missbräuchlichem Herbeirufen nur „die Kosten der Ausrückung“ (§ 15 Abs 4); „kann“ ist Ermessen der Behörde.
 
 ## Nicht modelliert
@@ -59,7 +61,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0
 * § 14 Abs 1, 4 bis 8, 10, 11 und 13 (Eintragung ins Feuerwehrregister, Datenverarbeitung, Streichung, Überprüfung vor Ort, Anhörung, Dienstgrade),
   § 14a (Inhalt des Einsatz- und Gefahrenabwehrkonzepts), § 15 Abs 1 und 5, § 16 Abs 3, §§ 17 bis 19.
 * Die Gesamtfassung des W-FWG (Stand 13. Dezember 2026) enthält keine Übergangsbestimmungen; die Höhe der Gebühr nach § 15 Abs 3; die Ersatzfreiheitsstrafe
-  im Einzelfall; was „wesentlich“, „vorsätzlich“ und „grob fahrlässig“ bedeutet (hier Parameter).
+  im Einzelfall; die Freiheitsstrafe statt der Geldstrafe (§ 16 Abs 2 Satz 2); ob das Fristende nach § 14 Abs 9 und 12 bei einem freien Tag rückt; was „wesentlich“, „vorsätzlich“ und „grob fahrlässig“ bedeutet (hier Parameter).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -148,7 +150,7 @@ inductive Kosten where
   | gebuehrMoeglich
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 2 und 3. -/
+/-- § 15 Abs 2 und 3, vorbehaltlich des Ersatzes nach Abs 4 (`ersatzMoeglich`). -/
 def Hilfeleistung.kosten : Hilfeleistung → Kosten
   | .sonstige => .gebuehrMoeglich
   | _ => .kostenlos

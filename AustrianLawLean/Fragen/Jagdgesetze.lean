@@ -38,7 +38,7 @@ open AustrianLawLean.KtnJG.Jagdkarte in
     Kurs. Bekomme ich in Kärnten eine Jagdkarte?
     **Antwort:** Ja. Annahmen: Die Verläßlichkeit ist festgestellt, keine Verurteilung und keine Befürchtung nach § 37 Abs 4
     liegt vor, und kein sonstiger Ausschließungsgrund nach § 38 Abs 1 lit d bis j (etwa Waffenverbot oder Ausschluss aus der
-    Jägerschaft). Mit Zustimmung ist 17 genug (§ 38 Abs 1 lit c). -/
+    Jägerschaft). Mit Zustimmung ist 17 genug (§ 38 Abs 1 lit c). Die Karte berechtigt Sie dann nur zum Jagen in Begleitung und nicht zur Treib- oder Riegeljagd (§ 36 Abs 3 K-JG, nicht modelliert). -/
 theorem frage_ktn_17_zustimmung :
     jagdkarte (beispielBewerber 17 true AustrianLawLean.Grundlagen.Wertung.Wertung.ja) =
       AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by decide
