@@ -993,6 +993,7 @@ import AustrianLawLean.Faelle.Behandlung
 import AustrianLawLean.Faelle.Behindertenpass
 import AustrianLawLean.Faelle.Behindertenquote
 import AustrianLawLean.Faelle.Bemessungsgrundlagen
+import AustrianLawLean.Faelle.Bestattung
 import AustrianLawLean.Faelle.Betriebsuntersagung
 import AustrianLawLean.Faelle.BewerbungBetriebBeendigung
 import AustrianLawLean.Faelle.Bildungsteilzeit
@@ -1255,6 +1256,7 @@ import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
 import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
+import AustrianLawLean.Fragen.Bestattung
 import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungRest
 import AustrianLawLean.Fragen.Betriebsrat
@@ -3040,6 +3042,10 @@ import AustrianLawLean.WrJSchG.Verbote
 import AustrianLawLean.WrKGG.Betrieb
 import AustrianLawLean.WrKGG.Gruppen
 import AustrianLawLean.WrKGG.Personal
+import AustrianLawLean.WrLBG.Bestattung
+import AustrianLawLean.WrLBG.Obduktion
+import AustrianLawLean.WrLBG.Totenbeschau
+import AustrianLawLean.WrLBG.Urne
 import AustrianLawLean.WrParkG.Parkometer
 import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrTanzG.Bewilligung
