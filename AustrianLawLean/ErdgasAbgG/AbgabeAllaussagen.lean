@@ -66,7 +66,7 @@ Kalenderjahrs bei dem nach Abs. 5 zuständigen Finanzamt zu stellen.“
 * **Antragsfrist (§ 6 Abs 6):** Rechtlich eine Frist, vor deren Ablauf eine Handlung (der Antrag) vorzunehmen ist; ihr rechnerisches Ende ist der 31. Dezember des
   Jahres nach der Verwendung. `antragRechtzeitig` (Bestand in `Energieabgaben.Gemeinsam`) vergleicht nur Jahreszahlen und rechnet damit ohne Fristverschiebung.
   `antragEnde` rechnet mit `Grundlagen.Fristende`, die Fristfunktion ist Eingabe, weil offen ist, ob § 108 Abs 3 BAO oder Art 5 EuFrÜb die Frist erfasst
-  (die Rechtsprechung dazu wurde nicht gesucht); es gibt hier keine Voreinstellung.
+  (Stand der Suche im Kopf von `Energieabgaben.Gemeinsam`); `antragEnde` hat keine Voreinstellung, `antragRechtzeitigLesarten` rechnet beide Lesarten.
 * **Mengen** sind ganze m³ (`Nat`); Bruchteile sind nicht darstellbar.
 
 ## Nicht modelliert
@@ -330,17 +330,6 @@ theorem antrag_scharf (j : Nat) : antragRechtzeitig j (j + 1) = true ∧ antragR
 
 /-- Beispiel zu `antrag_scharf` (Jahresebene): Verwendung 2026, Antrag 2027 ja, 2028 nein. -/
 example : antragRechtzeitig 2026 2027 = true ∧ antragRechtzeitig 2026 2028 = false := by decide
-
-/-- Das Fristende der Antragsfrist des § 6 Abs 6 mit Kalender: Das rechnerische Ende ist der 31. Dezember des auf die Verwendung folgenden Kalenderjahrs
-    („bis zum Ablauf des auf die Verwendung folgenden Kalenderjahrs“); die Fristfunktion `f` (Eingabe) sagt, ob und wie es auf einen freien Tag rückt.
-    Ob § 108 Abs 3 BAO (`Fristfunktion.handlung Regel.avg33`) oder Art 5 EuFrÜb (`.handlung Regel.art5`) die Frist erfasst, ist offene Lesart; `.handlung Regel.keine`
-    rechnet ohne Verschiebung. Kalender: Feiertage nach § 7 ARG, Karfreitag offen (`argKalender`). -/
-def antragEnde (f : Grundlagen.Fristende.Fristfunktion) (verwendungsjahr : Nat) : Grundlagen.Fristende.Ende :=
-  f.ende (Grundlagen.Fristende.argKalender .offen) (Datum.toTag ⟨verwendungsjahr + 1, 12, 31⟩)
-
-/-- Der Antrag am Tag `tag` ist rechtzeitig nach dem Fristende `antragEnde` (`ja`, `nein`, bei offenem Karfreitag auch `offen`). -/
-def antragRechtzeitigAm (f : Grundlagen.Fristende.Fristfunktion) (verwendungsjahr : Nat) (tag : Datum) : Grundlagen.Wertung.Wertung :=
-  (antragEnde f verwendungsjahr).rechtzeitig tag.toTag
 
 /-- Das Fristende der Antragsfrist liegt nie vor dem 31. Dezember des Jahres nach der Verwendung, für jede Fristfunktion mit Handlungsregel (Verschiebung nie rückwärts). -/
 theorem antrag_ende_nie_vor_31_12 (r : Grundlagen.Fristende.Regel) (j : Nat) :

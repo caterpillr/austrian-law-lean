@@ -278,7 +278,7 @@ theorem bahnTerminBrauchtVerguetung (j m : Nat) (d : Datum)
 
 /-- Das Ende der Antragsfrist nach § 108 Abs 3 BAO: fällt der 31. Dezember auf einen Samstag, Sonntag, Feiertag, Karfreitag oder den
     24. Dezember, ist der nächste andere Tag der letzte (`BAO.Fristen.fristEnde`, Frist von null Tagen ab dem rechnerischen Ende).
-    Der Kalender ist Eingabe. Annahme, dass § 108 BAO diese Antragsfrist verschiebt: siehe „Annahmen“.
+    Der Kalender ist Eingabe. Annahme, dass § 108 BAO diese Antragsfrist verschiebt: siehe „Annahmen“; `Energieabgaben.Gemeinsam.antragRechtzeitigLesarten` lässt diese Frage offen.
     @key 10005027/p5/abs8, 10003940/p108/abs3 -/
 def bahnAntragsendeEffektiv (k : Kalender) (jahr monat : Nat) (voll : Bool) : Antrag :=
   match bahnAntragsende jahr monat voll with

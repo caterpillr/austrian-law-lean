@@ -55,4 +55,14 @@ theorem frage_bewilligt_ab :
     ausgang mustereinreichung ⟨2027, 7, 1⟩ = .schwebend ∧
     ausgang mustereinreichung ⟨2027, 7, 2⟩ = .giltAlsBewilligt := by decide
 
+open WKlG.Verfahren in
+/-- **Frage:** Ich habe die vollständigen Unterlagen am 19. März 2027 vorgelegt. Kann mir die Behörde den Untersagungsbescheid noch am Montag, dem 21. Juni 2027, zustellen?
+    **Antwort:** Offen. Die drei Monate des § 8 Abs 6 enden kalendarisch am Samstag, dem 19. Juni 2027. Ob § 33 Abs 2 AVG diese Frist auf Montag, den 21. Juni, verlängert, ist nicht entschieden (Issue #1059); am
+    19. Juni ist die Zustellung nach beiden Lesarten rechtzeitig, am 22. Juni nach keiner. -/
+theorem frage_untersagung_samstag :
+    untersagungRechtzeitigW ⟨2027, 3, 19⟩ ⟨2027, 6, 19⟩ = .ja ∧
+    untersagungRechtzeitigW ⟨2027, 3, 19⟩ ⟨2027, 6, 21⟩ = .offen ∧
+    untersagungRechtzeitigW ⟨2027, 3, 19⟩ ⟨2027, 6, 22⟩ = .nein := by
+  decide +kernel
+
 end AustrianLawLean.Fragen.Kleingarten

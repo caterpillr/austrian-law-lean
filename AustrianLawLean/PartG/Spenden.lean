@@ -1,4 +1,5 @@
 import AustrianLawLean.PartG.Valorisierung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Parteispenden: Annahmeverbote, Höchstgrenzen und Rückabwicklung (§ 2 Z 5 und 5b, § 6 Abs 1a, 5, 6 und 7 PartG)
@@ -42,7 +43,12 @@ dort mit anderen Absatzzahlen: „§ 6 Abs 6“ heißt damals § 6 Abs 4 bis 6) 
 * Die Zurechnung zu der Summe der Spenden an die Partei, ihre nahestehenden Organisationen, Personenkomitees, Abgeordnete und Wahlwerber (Abs 1): `parteiSumme` ist eine Eingabe. Ebenso die Tochtergesellschaften des Spenders (Abs 5 Satz 2: die Summe) und die Bewertung von Sachleistungen (§ 2 Z 5a).
 * Ob eine Zuwendung Mitgliedsbeitrag, Sponsoring oder Inserat und damit keine Spende ist (§ 2 Z 5b lit a bis g, i bis l, Z 6, 7); Eingabe ist eine echte Spende.
 * Die Ausnahme der zulässigen Öffentlichkeitsarbeit von Klubs (Abs 6 Z 1 letzter Halbsatz) und die Landesgesetzgebung (Abs 10).
-* Fristberechnung der vier Monate in Abs 7: das PartG regelt die Berechnung nicht; `rueckerstattungBis` rechnet als Monatsfrist ohne Verschiebung (Lesart, wie § 902 Abs 2 ABGB).
+* Fristberechnung der vier Monate in Abs 7: das PartG regelt die Berechnung nicht. `rueckerstattungBis` ist das **rechnerische** Ende einer Monatsfrist (Lesart, wie § 902 Abs 2 ABGB);
+  ob es auf einem freien Tag auf den nächsten Werktag rückt, ist offen (`rueckerstattungEnde` mit der Fristfunktion als Eingabe, `spendenRueckgabeRechtzeitig` mit beiden Enden, Issue #1158).
+  Für die Verlängerung spricht der Wortlaut von Art 1 Abs 1 und Art 5 EuFrÜb (gesetzliche Frist im Verwaltungsrecht, vor deren Ablauf eine Handlung vorzunehmen ist; siehe
+  `Grundlagen.Fristende`, dort mit VwGH 95/18/0786 für Verwaltungsfristen und mit der ständigen Rechtsprechung des OGH für Fristen des Privatrechts). Ob das auch für die Frist einer
+  Partei nach dem PartG gilt, ist dort nicht entschieden; das Modell folgt Issue #1158 und lässt es offen. **Stand der Suche (22. 12. 2026):** VwGH-Volltextsuchen ‚Parteiengesetz Rückerstattung Spende‘ (0 Treffer) und ‚Parteiengesetz‘ (22 Treffer, die zehn
+  neuesten ohne die oben genannte gelesen): nichts zur Frist des § 6 Abs 7; das BVwG wurde nicht abgefragt.
 * Abs 8 (Weiterleitung an mildtätige Zwecke im Folgejahr), Abs 9 (Parteien ohne Rechenschaftspflicht); Abs 7 Satz 3 (für Parteien ohne Rechenschaftspflicht gilt die sanktionsbefreiende Wirkung der unaufgeforderten Weiterleitung bis 30. September des Folgejahres).
 * § 2 Z 5b lit j: Der Verfassungsgerichtshof hat sie mit Erkenntnis vom 6. Oktober 2026 (G 136/2025-26) aufgehoben (Kundmachung BGBl. I Nr. 103/2026 vom 10. 11. 2026; Spruch Z 3: die aufgehobenen Bestimmungen sind nicht mehr anzuwenden); der RIS-Text vom 7. 12. 2026
   enthält lit j noch. Das Modell nimmt Mitgliedsbeiträge, Sponsoring usw. als Eingabe (`Spende` ist eine echte Spende), lit j berührt es nicht.
@@ -50,7 +56,7 @@ dort mit anderen Absatzzahlen: „§ 6 Abs 6“ heißt damals § 6 Abs 4 bis 6) 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2 Z 5 und 5b, 6 PartG (Annahmeverbote, Gesamt- und Spendergrenze, Rückerstattung) | `pruefe`, `abwicklung_verbot_vor_grenze`, `verbot_einzelfall_nicht_summe`, `spendergrenze_mono`, `erstes_antreten`
+-- Modultabelle: §§ 2 Z 5 und 5b, 6 PartG (Annahmeverbote, Gesamt- und Spendergrenze, Rückerstattung) | `pruefe`, `abwicklung_verbot_vor_grenze`, `verbot_einzelfall_nicht_summe`, `spendergrenze_mono`, `rueckerstattung_ende_sonntag`, `erstes_antreten`
 
 namespace AustrianLawLean.PartG.Spenden
 
@@ -156,9 +162,20 @@ def abwicklung (p : Pruefung) : Abwicklung :=
   else if p.ueberSpendergrenze || p.ueberGesamtgrenze then .rueckerstattenSonstRechnungshof
   else .keine
 
-/-- § 6 Abs 7 Satz 1 PartG: spätestens vier Monate nach Erhalt ist rückzuerstatten. Monatsfrist mit Klemmregel (`Datum.plusMonate`); das PartG ordnet keine Fristberechnung an, das Modell rechnet
-    ohne Verschiebung auf einen Werktag (Lesart). -/
+/-- § 6 Abs 7 Satz 1 PartG: spätestens vier Monate nach Erhalt ist rückzuerstatten. Das **rechnerische** Ende: Monatsfrist mit Klemmregel (`Datum.plusMonate`, **Lesart**, das PartG ordnet keine
+    Fristberechnung an). Es ist noch nicht auf einen Werktag verschoben; dafür `rueckerstattungEnde` und `spendenRueckgabeRechtzeitig`. -/
 def rueckerstattungBis (erhalten : Datum) : Datum := erhalten.plusMonate 4
+
+/-- Das Fristende der Rückerstattung mit Kalender: das rechnerische Ende `rueckerstattungBis`, verschoben nach der Fristfunktion `f` (Eingabe). `.handlung .keine` verschiebt nicht,
+    `.handlung .abgb903` wie § 903 Satz 3 ABGB (Sonntag, Feiertag), `.handlung .art5` wie Art 5 EuFrÜb (auch Samstag; Karfreitag offen). Feiertage nach § 7 ARG. -/
+def rueckerstattungEnde (f : Fristende.Fristfunktion) (erhalten : Datum) : Fristende.Ende :=
+  f.ende (Fristende.argKalender .offen) (rueckerstattungBis erhalten).toTag
+
+/-- § 6 Abs 7 Satz 1: Ist die Rückerstattung am Tag `tag` noch rechtzeitig? **Offene Lesart:** Ob Art 5 EuFrÜb oder § 903 Satz 3 ABGB die Frist des PartG verlängert, ist mit keiner dazu gefundenen
+    Entscheidung belegt. `ja` bis zum rechnerischen Ende, `nein` nach dem spätesten Ende nach Art 5 EuFrÜb, dazwischen `offen`. **Annahme:** § 33 Abs 2 AVG, der zusätzlich den 24. Dezember nennt, scheidet aus, weil die
+    Rückerstattung an den Spender keine Handlung in einem Verwaltungsverfahren ist. -/
+def spendenRueckgabeRechtzeitig (erhalten tag : Datum) : Wertung.Wertung :=
+  (Fristende.Ende.aus (rueckerstattungBis erhalten).toTag (rueckerstattungEnde (.handlung .art5) erhalten).spaet).rechtzeitig tag.toTag
 
 /-- § 2 Z 5b lit h PartG: Einzelzuwendungen und Sachleistungen im Einzelfall im Wert von bis zu 150 Euro sind keine Spende (Wortlaut; ob der Betrag nach § 14 Abs 2 mitwächst, ist offen). -/
 def keineSpendeBagatell (betrag : Nat) : Bool := decide (betrag ≤ 15000)
@@ -244,5 +261,49 @@ theorem bagatell_luecke_zur_meldeschwelle :
 theorem rueckerstattung_beispiel :
     rueckerstattungBis ⟨2026, 10, 31⟩ = ⟨2027, 2, 28⟩ := by
   decide
+
+/-- **Beide Enden (Issue #1158):** Die am 31. Oktober 2026 erhaltene Spende hat das rechnerische Ende Sonntag, 28. Februar 2027. Ohne Verschiebung endet die Frist dort, nach § 903 Satz 3 ABGB
+    und nach Art 5 EuFrÜb am Montag, 1. März. Eine Rückerstattung am 28. Februar ist rechtzeitig, am 1. März `offen`, am 2. März verspätet. -/
+theorem rueckerstattung_ende_sonntag :
+    rueckerstattungEnde (.handlung .keine) ⟨2026, 10, 31⟩ = .am (Datum.toTag ⟨2027, 2, 28⟩) ∧
+    rueckerstattungEnde (.handlung .abgb903) ⟨2026, 10, 31⟩ = .am (Datum.toTag ⟨2027, 3, 1⟩) ∧
+    rueckerstattungEnde (.handlung .art5) ⟨2026, 10, 31⟩ = .am (Datum.toTag ⟨2027, 3, 1⟩) ∧
+    spendenRueckgabeRechtzeitig ⟨2026, 10, 31⟩ ⟨2027, 2, 28⟩ = .ja ∧
+    spendenRueckgabeRechtzeitig ⟨2026, 10, 31⟩ ⟨2027, 3, 1⟩ = .offen ∧
+    spendenRueckgabeRechtzeitig ⟨2026, 10, 31⟩ ⟨2027, 3, 2⟩ = .nein := by
+  decide +kernel
+
+private theorem rueckerstattung_rechnerisch_le_spaet (erhalten : Datum) :
+    (rueckerstattungBis erhalten).toTag ≤ (rueckerstattungEnde (.handlung .art5) erhalten).spaet := by
+  show _ ≤ (Fristende.Regel.art5.ende (Fristende.argKalender .offen) (rueckerstattungBis erhalten).toTag).spaet
+  exact Nat.le_trans (Fristende.ende_frueh_nie_frueher _ _ _) (Fristende.ende_frueh_le_spaet _ _ _)
+
+/-- **Sicher rechtzeitig genau bis zum rechnerischen Ende**, für jeden Tag des Erhalts und jeden Tag der Rückerstattung: Die offene Verschiebung verlängert das feststehende `ja` nie. -/
+theorem rueckerstattung_ja_gdw (erhalten tag : Datum) :
+    spendenRueckgabeRechtzeitig erhalten tag = .ja ↔ tag.toTag ≤ (rueckerstattungBis erhalten).toTag := by
+  unfold spendenRueckgabeRechtzeitig
+  constructor
+  · intro h
+    have := Fristende.le_frueh_of_rechtzeitig_ja _ _ h
+    rwa [Fristende.aus_frueh] at this
+  · intro h
+    exact Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (by rw [Fristende.aus_frueh]; exact h)
+
+/-- **Sicher verspätet genau nach dem spätesten Ende nach Art 5 EuFrÜb**, für jeden Tag des Erhalts und jeden Tag der Rückerstattung. -/
+theorem rueckerstattung_nein_gdw (erhalten tag : Datum) :
+    spendenRueckgabeRechtzeitig erhalten tag = .nein ↔ (rueckerstattungEnde (.handlung .art5) erhalten).spaet < tag.toTag := by
+  unfold spendenRueckgabeRechtzeitig
+  constructor
+  · intro h
+    have := Fristende.spaet_lt_of_rechtzeitig_nein _ _ h
+    rwa [Fristende.aus_spaet] at this
+  · intro h
+    refine Fristende.rechtzeitig_nein_wenn_spaet_lt _ _ ?_ (by rw [Fristende.aus_spaet]; exact h)
+    rw [Fristende.aus_frueh, Fristende.aus_spaet]
+    exact rueckerstattung_rechnerisch_le_spaet erhalten
+
+/-- Beispiel zu den zwei Sätzen: Erhalt am 1. Mai 2026, rechnerisches Ende Dienstag, 1. September 2026 (ein Werktag): am 1. September `ja`, am 2. September `nein`, ohne `offen` dazwischen. -/
+example : spendenRueckgabeRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 9, 1⟩ = .ja ∧ spendenRueckgabeRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 9, 2⟩ = .nein := by
+  decide +kernel
 
 end AustrianLawLean.PartG.Spenden

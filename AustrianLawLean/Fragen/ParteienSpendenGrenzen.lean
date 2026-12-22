@@ -30,16 +30,15 @@ theorem frage_barspende_schwelle :
 
 /-- **Frage:** Bis wann muss eine Partei eine Spende zurückerstatten, die nach Abs 1a oder 5 unzulässig ist (Grenze überschritten) und die sie am 31. Oktober 2026 erhalten hat?
     **Antwort:** Offen, zwischen Sonntag, dem 28. Februar 2027, und Montag, dem 1. März 2027: § 6 Abs 7 PartG sagt „spätestens vier Monate nach Erhalt“ und regelt die Berechnung nicht. Rechnet man die Monatsfrist mit Klemmregel
-    (Lesart von `rueckerstattungBis`), ist das rechnerische Ende der 28. Februar 2027, und das ist ein Sonntag. Ob das Fristende auf den nächsten Werktag rückt (der 1. März 2027), sagt das PartG nicht; eine allgemeine Regel
-    für solche Fristen, etwa § 903 Satz 3 ABGB oder Art 5 EuFrÜb, würde es verschieben, ob sie hier gilt, ist offen. Das Modell entscheidet das nicht und gibt beide Enden an (`Grundlagen.Fristende.Ende.offen`).
-    Für die Länge gilt in der Lesart ohne Verschiebung nach `rueckerstattung_laenge` für gültige Daten ab 2000 immer 120 bis 123 Tage; hier sind es genau 120 Tage. -/
+    (Lesart von `rueckerstattungBis`), ist das rechnerische Ende der 28. Februar 2027, ein Sonntag. Ob Art 5 EuFrÜb oder § 903 Satz 3 ABGB die Frist auf den 1. März verlängert, ist mit keiner dazu gefundenen Entscheidung belegt;
+    am 28. Februar ist die Rückerstattung rechtzeitig, am 1. März `offen`, am 2. März verspätet (`spendenRueckgabeRechtzeitig`).
+    Für das rechnerische Ende gilt nach `rueckerstattung_laenge` für gültige Daten ab 2000: 120 bis 123 Tage; hier sind es genau 120 Tage. -/
 theorem frage_rueckerstattung_frist :
     rueckerstattungBis ⟨2026, 10, 31⟩ = ⟨2027, 2, 28⟩ ∧
     Grundlagen.Datum.toTag (rueckerstattungBis ⟨2026, 10, 31⟩) = Grundlagen.Datum.toTag ⟨2026, 10, 31⟩ + 120 ∧
-    AVG.Fristen.wtNr (Grundlagen.Datum.toTag ⟨2027, 2, 28⟩) = 6 ∧
-    Grundlagen.Fristende.Ende.aus (Grundlagen.Datum.toTag ⟨2027, 2, 28⟩)
-      ((Grundlagen.Fristende.Regel.zivilrecht.ende (Grundlagen.Fristende.argKalender .offen) (Grundlagen.Datum.toTag ⟨2027, 2, 28⟩)).spaet) =
-      .offen (Grundlagen.Datum.toTag ⟨2027, 2, 28⟩) (Grundlagen.Datum.toTag ⟨2027, 3, 1⟩) := by
+    spendenRueckgabeRechtzeitig ⟨2026, 10, 31⟩ ⟨2027, 2, 28⟩ = .ja ∧
+    spendenRueckgabeRechtzeitig ⟨2026, 10, 31⟩ ⟨2027, 3, 1⟩ = .offen ∧
+    spendenRueckgabeRechtzeitig ⟨2026, 10, 31⟩ ⟨2027, 3, 2⟩ = .nein := by
   decide +kernel
 
 end AustrianLawLean.Fragen.ParteienSpendenGrenzen
