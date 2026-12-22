@@ -40,7 +40,7 @@ Abgefragt am 22. 12. 2026 (`OrtsbildG Stmk` bei `Vwgh`, 5 Treffer; `OrtsbildG St
 * **Außerhalb der Abs-2-Maßnahmen gibt es keine Bewilligung (`andere_veraenderung_nie_zulaessig`):** Eine Veränderung des
   geschützten Äußeren, die keine Instandsetzung, Verbesserung oder Behebung ist, lässt sich nach dem Rechtssatz auch dann
   nicht bewilligen, wenn sie nicht nachteilig wäre.
-* **Was nicht bewilligt werden kann, wird rückgängig gemacht (`unzulaessiger_eingriff_wird_rueckgaengig`, Lesart):** Ein
+* **Was nicht bewilligt werden kann, wird rückgängig gemacht (`unzulaessiger_eingriff_wird_rueckgaengig`, Lesart, ausgewiesen):** Ein
   abgebrochenes Gebäude ist dann wieder zu errichten.
 
 ## Nicht modelliert
@@ -91,7 +91,7 @@ inductive Verfahren where
   deriving DecidableEq, Repr
 
 /-- §§ 1, 3, 5, 7: `schutzgebiet`: in einem verordneten Schutzgebiet außerhalb von Graz; `geschuetzt`: ein nach § 3 zu
-erhaltendes Gebäude (bei einem Abbruch: der betroffene Teil). -/
+erhaltendes Gebäude (bei Abbruch oder Veränderung: der betroffene Teil). -/
 def verfahren (schutzgebiet geschuetzt : Bool) (v : Vorhaben) : Verfahren :=
   if !schutzgebiet then .nichtAnwendbar
   else match v with
@@ -114,7 +114,7 @@ def eingriffZulaessig (abs2 : Bool) (nachteilig widersprichtKonzept : Wertung) :
 /-- Ausgewiesen (entfaltet die Definition, die den Rechtssatz abbildet). **Ra 2021/06/0232:** Keine Maßnahme nach Abs 2, keine Ausnahme von der Erhaltungspflicht, gleich wie sie sich auswirkt. -/
 theorem andere_veraenderung_nie_zulaessig (n w : Wertung) : eingriffZulaessig false n w = .nein := rfl
 
-/-- **Abs 2:** Zulässig ist die Maßnahme genau dann, wenn beides ausgeschlossen ist. -/
+/-- Ausgewiesen (entfaltet die Definition). **Abs 2:** Zulässig ist die Maßnahme genau dann, wenn beides ausgeschlossen ist. -/
 theorem erteilung_ja_gdw (n w : Wertung) : eingriffZulaessig true n w = .ja ↔ n = .nein ∧ w = .nein := by
   cases n <;> cases w <;> decide
 
@@ -128,11 +128,12 @@ inductive Folge where
   deriving DecidableEq, Repr
 
 /-- § 8 Abs 2 Satz 1 und 2. `aufAuftrag`: auf behördlichen Auftrag abgebrochen; Satz 2 erfasst nur „ohne Bewilligung oder
-Auftrag“ Abgebrochenes, und was für den Auftragsfall gilt, ist offen. -/
+Auftrag“ Abgebrochenes, und was für den Auftragsfall gilt, ist offen. Den Vorbehalt der nachträglichen Bewilligung trägt nur
+Satz 1; ob er das Wiedererrichtungsgebot des Satzes 2 verdrängt, ist offen. -/
 def folge (abgebrochen aufAuftrag : Bool) (nachtraeglich : Wertung) : Folge :=
   if abgebrochen && aufAuftrag then .offen
   else match nachtraeglich with
-  | .ja => .bleibt
+  | .ja => if abgebrochen then .offen else .bleibt
   | .nein => if abgebrochen then .wiederErrichten else .beseitigen
   | .offen => .offen
 
@@ -140,7 +141,7 @@ def folge (abgebrochen aufAuftrag : Bool) (nachtraeglich : Wertung) : Folge :=
 theorem abbruch_wiedererrichten :
     folge true false .nein = .wiederErrichten ∧ folge false false .nein = .beseitigen := ⟨rfl, rfl⟩
 
-/-- **Was nicht bewilligt werden kann, wird rückgängig gemacht** (Lesart: eine nachträgliche Bewilligung wird genau dann
+/-- Ausgewiesen (folgt aus der Definition). **Was nicht bewilligt werden kann, wird rückgängig gemacht** (Lesart: eine nachträgliche Bewilligung wird genau dann
 erteilt, wenn der Eingriff zulässig ist): Steht die Unzulässigkeit fest, ist zu beseitigen oder wieder zu errichten. -/
 theorem unzulaessiger_eingriff_wird_rueckgaengig (abgebrochen abs2 : Bool) (n w : Wertung)
     (h : n = .ja ∨ w = .ja ∨ abs2 = false) :
@@ -163,7 +164,7 @@ example : verfahren true true .instandsetzungVerbesserung = .bewilligung ∧
     verfahren true false .neubau = .gestaltungsregel ∧
     verfahren false true .abbruch = .nichtAnwendbar ∧
     erteilung .nein .nein = .ja ∧ erteilung .nein .offen = .offen ∧ erteilung .ja .offen = .nein ∧
-    folge true false .ja = .bleibt ∧ folge false false .offen = .offen ∧ folge true true .nein = .offen ∧
+    folge true false .ja = .offen ∧ folge false false .ja = .bleibt ∧ folge false false .offen = .offen ∧ folge true true .nein = .offen ∧
     verfahren true false .instandsetzungVerbesserung = .offen ∧ verfahren true false .andereVeraenderung = .keine := by decide
 
 /-- Beispiel zu `erteilung_ja_gdw` und `andere_veraenderung_nie_zulaessig`. -/

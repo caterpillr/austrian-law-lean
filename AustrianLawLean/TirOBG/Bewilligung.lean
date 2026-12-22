@@ -52,14 +52,17 @@ Abgefragt am 22. 12. 2026 bei `Vwgh` mit den RIS-Normbezeichnungen: `SOG Tir 202
 ## Befunde
 
 * **Wo ein Bauverfahren nötig ist, gibt es keine eigene Bewilligung (`nie_neben_baubewilligung`):** Die Prüfung nach diesem
-  Gesetz läuft dann im Bauverfahren; eine eigene Bewilligung nach dem SOG wird nicht zusätzlich verlangt.
+  Gesetz läuft dann im Bauverfahren; eine eigene Bewilligung nach dem SOG wird nicht zusätzlich verlangt. Für § 17 und § 18
+  ist das Wortlaut (§ 23 Abs 1), für § 5 eine Lesart über § 7 Abs 2.
 * **Die Schutzzone nimmt nie eine Pflicht weg (`zone_nimmt_nichts_weg`):** Braucht ein Vorhaben außerhalb jeder Zone eine
   Bewilligung oder ist es verboten, so ist es innerhalb nicht frei; ein Verbot bleibt ein Verbot.
-* **Ausweichregel nur für Anlagen** (ausgewiesen, `ausweichregel`): Eine Antennen- oder Solaranlage ist auch dann zu bewilligen, wenn sie das
+* **Ausweichregel nur für Anlagen** (ausgewiesen, `ausweichregel`): Eine Antennen- oder Solaranlage in der Schutzzone (§ 19 Abs 3) ist auch dann zu bewilligen, wenn sie das
   Gepräge beeinträchtigt, solange es im Wesentlichen gewahrt bleibt und es keinen milderen Standort gibt.
 
 ## Nicht modelliert
 
+* § 7 Abs 1 (Bewilligungsvoraussetzungen), § 24 (Herstellung des gesetzmäßigen Zustandes), § 17 Abs 1 lit c (Änderung
+  sonstiger baulicher Anlagen).
 * § 3 und §§ 8, 9 (Erklärung zum charakteristischen Gebäude), § 6 (vorläufige Wirkungen der Mitteilung), § 10 bis § 16
   (Verordnung von Zonen), § 17 Abs 1 lit h bis j (Stadtmöblierung, Straßenoberflächen, öffentliche Flächen), § 19 Abs 1 und 2
   (Bewilligungsvoraussetzungen der Gebäude, Abbruch), § 20 bis § 22, § 25 (Instandsetzung), § 26 bis § 42, § 46 bis § 48.
@@ -172,7 +175,8 @@ def verfahren (s : Sachverhalt) : Verfahren :=
   else if bezeichnungOffen s then (if s.baubewilligungErforderlich then .imBauverfahren else .offen)
   else .keine
 
-/-- **§ 23 Abs 1:** Wo eine Baubewilligung erforderlich ist, gibt es keine eigene Bewilligung nach dem SOG. -/
+/-- **§ 23 Abs 1:** Wo eine Baubewilligung erforderlich ist, gibt es keine eigene Bewilligung nach dem SOG. Für § 5 beruht das
+auf der Lesart zu § 7 Abs 2 (siehe Modulkopf). -/
 theorem nie_neben_baubewilligung (s : Sachverhalt) (h : s.baubewilligungErforderlich = true) :
     verfahren s ≠ .bewilligung := by
   simp only [verfahren, h, ↓reduceIte]

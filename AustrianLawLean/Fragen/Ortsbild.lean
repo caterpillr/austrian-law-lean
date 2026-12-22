@@ -45,7 +45,7 @@ baubewilligungspflichtig, keine Ausnahme) am Montag, 4. Jänner 2027, vollständ
 4. März 2027, ist nichts untersagt worden. Darf ich sie am Freitag, 5. März, anbringen?
 **Antwort:** Ja. Die Zwei-Monats-Frist des § 5 Abs 1 ist am 4. März abgelaufen. -/
 theorem salzburg_nach_zwei_monaten :
-    SbgOBG.Bewilligung.darfAnbringen false ⟨2027, 1, 4⟩ none none false ⟨2027, 3, 5⟩ = .ja := by decide +kernel
+    SbgOBG.Bewilligung.darfAnbringen none ⟨2027, 1, 4⟩ none none false ⟨2027, 3, 5⟩ = .ja := by decide +kernel
 
 /-- **Frage:** In Salzburg steht eine Werbetafel ohne Berechtigung seit Jahren unverändert. Ist die Übertretung nach § 37
 Abs 1 Z 1 inzwischen verjährt?
@@ -69,7 +69,8 @@ theorem steiermark_graz :
 
 /-- **Frage:** In Kärnten will ich im Ortsbereich einen nicht ortsfesten Plakatständer aufstellen. Brauche ich eine
 Bewilligung?
-**Antwort:** Nein. § 6 Abs 1 nimmt ihn von der Bewilligung aus; er ist aber nach § 7a anzuzeigen. -/
+**Antwort:** Nein. § 6 Abs 1 nimmt ihn von der Bewilligung aus; er ist aber nach § 7a anzuzeigen, und aufgestellt werden darf er nur, wo eine
+Verordnung nach § 5 Abs 3 das zulässt. -/
 theorem kaernten_staender :
     KtnOBG.Bewilligung.verfahren true .nichtOrtsfesterPlakatstaender = .anzeige := by decide
 
@@ -86,9 +87,7 @@ theorem kaernten_nachtraegliche_bewilligung :
 Zustand rechtmäßig macht, sagt er nicht. Am Ergebnis hängt es: Liest man die Bewilligung als Ende, ist die Verfolgung am
 1. Juni 2028 verjährt, liest man nur die Beseitigung, läuft noch keine Frist. -/
 theorem salzburg_nachtraegliche_bewilligung_offen :
-    Ortsbild.Verjaehrung.pruefeDauer (some kalender2026) (some ⟨2027, 3, 1⟩) 0 [] (tagNr 2028 6 1)
-      = .geprueft .verfolgungsverjaehrt ∧
-    SbgOBG.Strafen.pruefeVerjaehrung .ankuendigung (some kalender2026) none ⟨2027, 3, 1⟩ 0 [] (tagNr 2028 6 1)
-      = .dauert := by decide +kernel
+    SbgOBG.Strafen.pruefeVerjaehrungMitBewilligung .ankuendigung (some kalender2026) none (some ⟨2027, 3, 1⟩)
+      ⟨2027, 3, 1⟩ 0 [] (tagNr 2028 6 1) = none := by decide +kernel
 
 end AustrianLawLean.Fragen.Ortsbild

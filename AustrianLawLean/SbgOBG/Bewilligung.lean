@@ -49,7 +49,7 @@ Vorgängergesetz `OrtsbildschutzG Slbg 1975` bei `Vwgh` 49 Treffer.
 
 * VwGH 20. 12. 2021, Ra 2018/06/0055, ECLI:AT:VWGH:2021:RA2018060055.L01: Eine baurechtliche Bewilligung, die von einer nicht
   zuständigen Behörde erteilt wurde, obwohl keine Baubewilligungspflicht bestand, umgeht oder ersetzt die Anzeigepflicht nach
-  § 4 nicht (**Rechtsprechung** zu § 9 Abs 1 Z 5, `erteilte_bewilligung_ohne_pflicht_ersetzt_nicht`).
+  § 4 nicht (zu § 9 Abs 1 Z 5; der Satz `erteilte_bewilligung_ohne_pflicht_ersetzt_nicht` folgt schon aus dem Wortlaut).
 * VwGH 23. 12. 2020, Ra 2018/06/0254, ECLI:AT:VWGH:2020:RA2018060254.L01: § 4 Abs 1 erfasst jede Art von privaten
   Ankündigungen, die im Ortsbild in Erscheinung treten; zur Störung ist auf die konkrete Werbetafel im Gesamteindruck
   abzustellen (dieselbe Entscheidung).
@@ -61,7 +61,7 @@ Vorgängergesetz `OrtsbildschutzG Slbg 1975` bei `Vwgh` 49 Treffer.
 * **Die Baubewilligung ersetzt die Anzeige nur, wenn sie nötig war** (ausgewiesen, `erteilte_bewilligung_ohne_pflicht_ersetzt_nicht`):
   § 9 Abs 1 Z 5 verlangt die Bewilligungspflicht; dass eine nicht zuständige Behörde dennoch bewilligt hat, hilft nach Ra
   2018/06/0055 nicht.
-* **Höchstens fünf Jahre (`berechtigung_hoechstens_fuenf_jahre`):** Gleich, was begehrt wird und wann das Ereignis stattfindet.
+* **Höchstens fünf Jahre** (ausgewiesen, `berechtigung_hoechstens_fuenf_jahre`): Gleich, was begehrt wird und wann das Ereignis stattfindet.
 * **Mehr Abstand schadet bei Antennenmasten nie (`mehr_abstand_schadet_nie`).**
 
 ## Nicht modelliert
@@ -145,31 +145,37 @@ Bewilligungs*pflicht*. -/
 theorem erteilte_bewilligung_ohne_pflicht_ersetzt_nicht (s : Sachverhalt) (b : Bool) :
     verfahren { s with baurechtlichBewilligt := b } = verfahren s := rfl
 
-/-- § 15 Abs 4: Bewilligung im Ortsbildschutzgebiet (auch für Ankündigungsanlagen): nur, wenn das geschützte Ortsbild weder
-beeinträchtigt noch seine Wahrnehmbarkeit erheblich vermindert wird. -/
+/-- § 15 Abs 4: Bewilligung im Ortsbildschutzgebiet (auch für Ankündigungsanlagen): Nach der Maßgabe des Gesetzes „nur erteilt werden darf, wenn“ das
+geschützte Ortsbild weder beeinträchtigt noch seine Wahrnehmbarkeit erheblich vermindert wird. Das ist eine notwendige
+Bedingung: `nein`, wenn eine Beeinträchtigung feststeht, sonst `offen`. -/
 def bewilligenImSchutzgebiet (beeintraechtigt wahrnehmbarkeitVermindert : Wertung) : Wertung :=
-  Wertung.nicht (Wertung.oder beeintraechtigt wahrnehmbarkeitVermindert)
+  if Wertung.oder beeintraechtigt wahrnehmbarkeitVermindert = .ja then .nein else .offen
 
-/-- § 5 Abs 1 erster Satz: Untersagt wird, was das Ortsbild stören oder verunstalten würde. -/
+/-- § 5 Abs 1 erster Satz: Untersagt wird, was das Ortsbild stören oder verunstalten würde; außer im Ensembleschutzgebiet der
+Stadt Salzburg, wo § 34 Abs 2 einen strengeren Maßstab setzt (nicht modelliert). -/
 def zuUntersagen (stoert verunstaltet : Wertung) : Wertung := Wertung.oder stoert verunstaltet
 
-/-- § 6 Abs 3, außerhalb des Ortsbildschutzgebiets (dort `bewilligenImSchutzgebiet`): Die Bewilligung einer Anlage ist zu erteilen, wenn sie das Ortsbild weder stört noch verunstaltet. -/
+/-- § 6 Abs 3, außerhalb des Ortsbildschutzgebiets (dort `bewilligenImSchutzgebiet`) und außerhalb des Ensembleschutzgebiets (§ 34 Abs 2): Die Bewilligung einer Anlage ist zu
+erteilen, wenn sie das Ortsbild weder stört noch verunstaltet. -/
 def anlageBewilligen (stoert verunstaltet : Wertung) : Wertung := Wertung.nicht (zuUntersagen stoert verunstaltet)
 
 /-- § 5 Abs 1: Darf eine anzeigepflichtige Ankündigung am Tag `heute` angebracht werden? `eingang`: Einlangen der vollständigen
 Anzeige; zwei Monate (§ 32 Abs 2 AVG, Lesart zum Fristende in `Ortsbild.Anzeige`); `zugestimmtAm`: ausdrückliche Zustimmung der
-Gemeinde vor Fristablauf. Im Ortsbildschutzgebiet berechtigt das Schweigen nicht, dort braucht es eine Bewilligung (§ 15 Abs 4):
-`nein` (ohne Bewilligung; ob eine Ausnahme des § 9 greift, sagt `verfahren`). Ortsübliche Veranstaltungsankündigungen dürfen
+Gemeinde vor Fristablauf. `imSchutzgebiet`: `none` außerhalb eines Ortsbildschutzgebiets; im Gebiet berechtigt das Schweigen
+nicht (§ 15 Abs 4), und `some w` sagt, ob eine Bewilligung erteilt ist oder eine Ausnahme des § 9 greift (`offen`, wo
+`verfahren` offen bleibt). Die Untersagungsgründe im Ensembleschutzgebiet (§ 34 Abs 2) sind nicht modelliert. Ortsübliche Veranstaltungsankündigungen dürfen
 schon ab der Anzeige angebracht werden; wird eine solche untersagt, ist offen. -/
-def darfAnbringen (imOrtsbildschutzgebiet : Bool) (eingang : Datum) (untersagtAm zugestimmtAm : Option Datum)
+def darfAnbringen (imSchutzgebiet : Option Wertung) (eingang : Datum) (untersagtAm zugestimmtAm : Option Datum)
     (ortsueblicheVeranstaltung : Bool) (heute : Datum) : Wertung :=
-  if imOrtsbildschutzgebiet then .nein
-  else if ortsueblicheVeranstaltung then
-    (if heute.toTag < eingang.toTag then .nein else
-      match untersagtAm with
-      | none => .ja
-      | some _ => .offen)
-  else darfBeginnen (Datum.plusMonate eingang 2) untersagtAm zugestimmtAm heute
+  match imSchutzgebiet with
+  | some w => w
+  | none =>
+    if ortsueblicheVeranstaltung then
+      (if heute.toTag < eingang.toTag then .nein else
+        match untersagtAm with
+        | none => .ja
+        | some _ => .offen)
+    else darfBeginnen (Datum.plusMonate eingang 2) true untersagtAm zugestimmtAm heute
 
 /-- § 7 Abs 1: Letzter Tag der Berechtigung: die begehrte Dauer, bei einem Ereignis bis zu diesem, höchstens fünf Jahre ab dem
 Ablauf der Untersagungsfrist (oder der Bewilligung, `beginn`). -/
@@ -179,7 +185,7 @@ def berechtigungBis (begehrtBis : Datum) (ereignis : Option Datum) (beginn : Dat
   | none => hoechstens
   | some e => min hoechstens e.toTag
 
-/-- **Höchstens fünf Jahre.** -/
+/-- Ausgewiesen (folgt aus der Definition). **Höchstens fünf Jahre.** -/
 theorem berechtigung_hoechstens_fuenf_jahre (b beginn : Datum) (e : Option Datum) :
     berechtigungBis b e beginn ≤ (Datum.plusJahre beginn 5).toTag := by
   cases e <;> simp only [berechtigungBis] <;> omega
@@ -220,9 +226,9 @@ theorem mehr_abstand_schadet_nie (ort : Standort) (a b : Nat) (x : Bool) (hab : 
   · simp [einzelbewilligungNoetig]
 
 /-- § 12 Abs 2: Bewilligung im Ortsbildschutzgebiet nur, wenn die Maßnahme dem Gepräge nicht abträglich ist und die vollständige
-Ausführung sichergestellt ist. -/
+Ausführung sichergestellt ist („darf … nur erteilt werden, wenn“: notwendige Bedingungen, daher nie `ja`). -/
 def bautenBewilligen (abtraeglich ausfuehrungSichergestellt : Wertung) : Wertung :=
-  Wertung.und (Wertung.nicht abtraeglich) ausfuehrungSichergestellt
+  if Wertung.und (Wertung.nicht abtraeglich) ausfuehrungSichergestellt = .nein then .nein else .offen
 
 /-- Muster: eine neue private Ankündigung außerhalb eines Schutzgebiets. -/
 def musterPlakat : Sachverhalt :=
@@ -246,14 +252,25 @@ example : verfahren musterPlakat = .anzeige ∧
 
 /-- Beispiele zu § 5: Anzeige am 4. Jänner 2027, Frist bis 4. März 2027 (Donnerstag): am 4. März noch nicht, am 5. März ja;
 mit Zustimmung sofort; die Kirtagsankündigung ab der Anzeige. -/
-example : darfAnbringen false ⟨2027, 1, 4⟩ none none false ⟨2027, 3, 4⟩ = .nein ∧
-    darfAnbringen false ⟨2027, 1, 4⟩ none none false ⟨2027, 3, 5⟩ = .ja ∧
-    darfAnbringen false ⟨2027, 1, 4⟩ none (some ⟨2027, 1, 5⟩) false ⟨2027, 1, 5⟩ = .ja ∧
-    darfAnbringen false ⟨2027, 1, 4⟩ none (some ⟨2027, 1, 5⟩) false ⟨2027, 1, 4⟩ = .nein ∧
-    darfAnbringen false ⟨2027, 1, 4⟩ none none true ⟨2027, 1, 4⟩ = .ja ∧
-    darfAnbringen true ⟨2027, 1, 4⟩ none none false ⟨2027, 3, 5⟩ = .nein ∧
-    bewilligenImSchutzgebiet .nein .nein = .ja ∧ bewilligenImSchutzgebiet .nein .ja = .nein ∧
-    darfAnbringen false ⟨2027, 1, 4⟩ (some ⟨2027, 2, 1⟩) none false ⟨2027, 3, 5⟩ = .nein := by decide +kernel
+example : darfAnbringen none ⟨2027, 1, 4⟩ none none false ⟨2027, 3, 4⟩ = .nein ∧
+    darfAnbringen none ⟨2027, 1, 4⟩ none none false ⟨2027, 3, 5⟩ = .ja ∧
+    darfAnbringen none ⟨2027, 1, 4⟩ none (some ⟨2027, 1, 5⟩) false ⟨2027, 1, 5⟩ = .ja ∧
+    darfAnbringen none ⟨2027, 1, 4⟩ none (some ⟨2027, 1, 5⟩) false ⟨2027, 1, 4⟩ = .nein ∧
+    darfAnbringen none ⟨2027, 1, 4⟩ none none true ⟨2027, 1, 4⟩ = .ja ∧
+    darfAnbringen (some .nein) ⟨2027, 1, 4⟩ none none false ⟨2027, 3, 5⟩ = .nein ∧
+    bewilligenImSchutzgebiet .nein .nein = .offen ∧ bewilligenImSchutzgebiet .nein .ja = .nein ∧
+    bautenBewilligen .nein .ja = .offen ∧ bautenBewilligen .ja .ja = .nein ∧ bautenBewilligen .nein .nein = .nein ∧
+    darfAnbringen none ⟨2027, 1, 4⟩ (some ⟨2027, 2, 1⟩) none false ⟨2027, 3, 5⟩ = .nein := by decide +kernel
+
+/-- Ortsübliche Ankündigung mit Untersagung: offen; vor dem Einlangen der Anzeige: nein; bewilligt im Schutzgebiet: ja. -/
+example : darfAnbringen none ⟨2027, 1, 4⟩ (some ⟨2027, 1, 6⟩) none true ⟨2027, 1, 7⟩ = .offen ∧
+    darfAnbringen none ⟨2027, 1, 4⟩ none none true ⟨2027, 1, 3⟩ = .nein ∧
+    darfAnbringen (some .ja) ⟨2027, 1, 4⟩ none none false ⟨2027, 1, 4⟩ = .ja := by decide +kernel
+
+example : berechtigungBis ⟨2029, 1, 1⟩ none ⟨2027, 3, 4⟩ = (⟨2029, 1, 1⟩ : Datum).toTag ∧
+    einzelbewilligungNoetig .gewerbeAehnlich 4999 false = .ja ∧
+    einzelbewilligungNoetig .gruenlandOderVerkehr 30000 false = .offen ∧
+    einzelbewilligungNoetig .gruenlandOderVerkehr 30001 false = .nein := by decide +kernel
 
 /-- Beispiele zu § 7 und § 10. -/
 example : berechtigungBis ⟨2040, 1, 1⟩ none ⟨2027, 3, 4⟩ = (⟨2032, 3, 4⟩ : Datum).toTag ∧

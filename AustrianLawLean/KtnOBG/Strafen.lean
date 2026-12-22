@@ -41,14 +41,15 @@ Abgefragt am 22. 12. 2026 (`OrtsbildpflegeG Krnt 1990 §15`: `Vwgh` 1, `Lvwg` 3 
 
 ## Befunde
 
-* **Das erste Ende zählt (`spaeteres_ende_ohne_wirkung`):** In Kärnten beendet die Beseitigung *oder* die Rechtskraft der
+* **Das erste Ende zählt** (ausgewiesen, `spaeteres_ende_ohne_wirkung`): In Kärnten beendet die Beseitigung *oder* die Rechtskraft der
   nachträglichen Bewilligung das Verhalten; was danach noch geschieht, verschiebt den Beginn der Verjährung nicht. Salzburg
   (§ 37 Abs 3) nennt nur die Beseitigung.
-* **Unzulässige Herstellung oder Durchführung verjährt ohne Beseitigung und ohne Bewilligung nicht (`ohne_ende_nie_verjaehrt`)**
+* **Unzulässige Herstellung oder Durchführung verjährt ohne Beseitigung und ohne Bewilligung nicht** (ausgewiesen, `ohne_ende_nie_verjaehrt`)
   (nur diese Übertretungen, § 15 Abs 4).
 
 ## Nicht modelliert
 
+* Der Ortsbereich (§ 3 Abs 1) ist bei allen Verstößen vorausgesetzt und wird hier nicht geprüft.
 * § 15 Abs 1 lit d bis h als Tatsachen; § 14 (Zutritt, Auskunft).
 * Verschulden, Bemessung, Ersatzfreiheitsstrafe (VStG). § 15 Abs 4 betrifft nur die unzulässige Herstellung oder Durchführung;
   für die übrigen Übertretungen (etwa Zuwiderhandlung gegen Auskunftspflichten) gilt das Ende des Verhaltens nach VStG, das der
@@ -88,8 +89,10 @@ ortsfesten Plakatständers ohne Anzeige bzw. (vor der Novelle) ohne Bewilligung?
 def plakatstaenderTatbestand (vorNovelle2014 : Bool) : Verstoss :=
   if vorNovelle2014 then .ohneBewilligung else .plakatstaender
 
-/-- § 15 Abs 3: Die Entschlagung der Auskunft ist keine Übertretung des § 14 Abs 3. -/
-def auskunftVerweigertStrafbar (umSelbstbelastungOderAngehoerige : Bool) : Bool := !umSelbstbelastungOderAngehoerige
+/-- § 15 Abs 3: Die Entschlagung der Auskunft, um sich nicht selbst zu beschuldigen oder Angehörige nicht zu gefährden, ist
+keine Übertretung des § 14 Abs 3. Für andere Gründe sagt diese Bestimmung nichts: `offen`. -/
+def auskunftVerweigertStrafbar (umSelbstbelastungOderAngehoerige : Bool) : Wertung :=
+  if umSelbstbelastungOderAngehoerige then .nein else .offen
 
 /-- § 15 Abs 4: Der Tag, an dem das strafbare Verhalten endet: der frühere von Beseitigung (Behebung) und Rechtskraft der
 nachträglichen Bewilligung; `none`: weder noch. -/
@@ -105,12 +108,12 @@ def pruefeVerjaehrung (kalender : Option Kalender) (beseitigtAm bewilligtAm : Op
     (handlungen : List Tag) (erlassen : Tag) : Ergebnis :=
   pruefeDauer kalender (verhaltenEnde beseitigtAm bewilligtAm) nichtEingerechnet handlungen erlassen
 
-/-- **Weder beseitigt noch bewilligt:** Es gibt keine Verjährung, gleich wie viel Zeit vergeht. -/
+/-- Ausgewiesen (folgt aus der Definition). **Weder beseitigt noch bewilligt:** Es gibt keine Verjährung, gleich wie viel Zeit vergeht. -/
 theorem ohne_ende_nie_verjaehrt (kal : Option Kalender) (n : Nat) (hs : List Tag) (erlassen : Tag) (a : Ausgang) :
     pruefeVerjaehrung kal none none n hs erlassen ≠ .geprueft a :=
   solange_dauert_nie_verjaehrt kal n hs erlassen a
 
-/-- **Was später kommt, ändert nichts:** Ist die Anlage beseitigt und wird sie erst am selben Tag oder später nachträglich
+/-- Ausgewiesen (folgt aus der Definition). **Was später kommt, ändert nichts:** Ist die Anlage beseitigt und wird sie erst am selben Tag oder später nachträglich
 bewilligt (oder umgekehrt erst bewilligt, dann beseitigt), läuft die Verjährung vom früheren Ereignis an wie ohne das
 spätere. -/
 theorem spaeteres_ende_ohne_wirkung (a b : Datum) (hab : a.toTag ≤ b.toTag) (kal : Option Kalender) (n : Nat)
@@ -137,7 +140,7 @@ theorem fahrzeugAbfall_nie_nein (f : Bool) (w : Wertung) : fahrzeugAbfall f w �
 
 /-- Beispiele. -/
 example : plakatstaenderTatbestand true = .ohneBewilligung ∧ plakatstaenderTatbestand false = .plakatstaender ∧
-    auskunftVerweigertStrafbar true = false ∧ auskunftVerweigertStrafbar false = true ∧
+    auskunftVerweigertStrafbar true = .nein ∧ auskunftVerweigertStrafbar false = .offen ∧
     fahrzeugAbfall false .nein = .offen ∧ fahrzeugAbfall true .ja = .offen ∧ fahrzeugAbfall false .ja = .ja := by
   decide
 

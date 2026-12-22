@@ -28,13 +28,15 @@ Abgefragt am 22. 12. 2026 (`Vwgh` und `Lvwg`, `SOG Tir 2021`): 0 Treffer. Keine 
 * **Bewilligungspflicht und Strafe passen zusammen (`bewilligung_heisst_strafbar`):** Jede Tatsachenlage, in der das Modell eine
   eigene Bewilligung nach dem SOG verlangt, erfüllt ohne sie lit. b oder lit. c. Es gibt keine Bewilligungspflicht ohne
   Strafdrohung.
-* **Im Bauverfahren keine Strafe nach diesem Gesetz (`bauverfahren_nicht_strafbar`):** Wo die Bewilligung in der
+* **Im Bauverfahren kein Verstoß nach lit. a bis c** (ausgewiesen, `bauverfahren_nicht_strafbar`): Wo die Bewilligung in der
   Baubewilligung aufgeht, greifen lit. b und c im Modell nicht.
 
 ## Nicht modelliert
 
 * lit. d bis g (Auflagen, Herstellungs-, Instandsetzungs- und Einstellungsaufträge) als Tatsachen: nur die Drohung.
-* lit. b und c für Gebäude und Bereiche, die erst erklärt werden sollen (§ 6): nur die Lage `entwurfAufgelegt`.
+* Gebäude unter Mitteilung nach § 6 (lit. a und b) sind nicht modelliert; Bereiche, die erst zur Zone erklärt werden sollen
+  (§ 18, lit. c), nur über die Lage `entwurfAufgelegt`.
+* Taten vor dem 1. Jänner 2021 (SOG 2003, § 48) sind nicht geprüft.
 * Bemessung, Verschulden, Verjährung und Ersatzfreiheitsstrafe (VStG); § 43 sagt nichts darüber, wann das strafbare
   Verhalten endet. § 44 (Mitwirkung der Bundespolizei).
 
@@ -80,18 +82,19 @@ def verstoesseOhneBewilligung (s : Sachverhalt) : Option (List Verstoss) :=
 /-- **Jede Bewilligungspflicht hat eine Strafdrohung:** Verlangt das Modell eine Bewilligung nach dem SOG, so erfüllt das Handeln
 ohne sie lit. b oder lit. c. -/
 theorem bewilligung_heisst_strafbar (s : Sachverhalt) (h : verfahren s = .bewilligung) :
-    verstoesseOhneBewilligung s ≠ some [] := by
+    ∃ l, verstoesseOhneBewilligung s = some l ∧
+      (Verstoss.vorhabenOhneBewilligung ∈ l ∨ Verstoss.zoneOhneBewilligung ∈ l) := by
   have h' : nach5 s = true ∨ nach17 s = true := by
     obtain ⟨l, v, c, t, b, bb, se, sz⟩ := s
     revert h
     cases l <;> cases v <;> cases c <;> cases t <;> cases b <;> cases bb <;> cases se <;> cases sz <;>
       simp [verfahren, nach5, nach17, bezeichnungOffen]
-  simp only [verstoesseOhneBewilligung, h]
+  refine ⟨_, by simp only [verstoesseOhneBewilligung, h]; rfl, ?_⟩
   rcases h' with h5 | h17
   · simp [h5]
   · simp [h17]
 
-/-- **Im Bauverfahren:** Geht die Bewilligung in der Baubewilligung auf, greift keiner der lit. a bis c. -/
+/-- Ausgewiesen (folgt aus der Definition). **Im Bauverfahren:** Geht die Bewilligung in der Baubewilligung auf, greift keiner der lit. a bis c. -/
 theorem bauverfahren_nicht_strafbar (s : Sachverhalt) (h : verfahren s = .imBauverfahren) :
     verstoesseOhneBewilligung s = some [] := by
   simp [verstoesseOhneBewilligung, h]
@@ -104,7 +107,9 @@ example : verstoesseOhneBewilligung { musterFenster with lage := .schutzzone }
     verstoesseOhneBewilligung { musterFenster with vorhaben := .gesetzlicheBezeichnung } = none := by decide
 
 /-- Beispiele zu den beiden Sätzen. -/
-example : verstoesseOhneBewilligung musterFenster ≠ some [] := bewilligung_heisst_strafbar _ (by decide)
+example : ∃ l, verstoesseOhneBewilligung musterFenster = some l ∧
+    (Verstoss.vorhabenOhneBewilligung ∈ l ∨ Verstoss.zoneOhneBewilligung ∈ l) :=
+  bewilligung_heisst_strafbar _ (by decide)
 
 example : verstoesseOhneBewilligung { musterFenster with baubewilligungErforderlich := true } = some [] :=
   bauverfahren_nicht_strafbar _ (by decide)

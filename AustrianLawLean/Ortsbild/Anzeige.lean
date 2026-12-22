@@ -48,11 +48,15 @@ def freigegeben (freigegebenAm : Option Datum) (heute : Datum) : Bool :=
 
 /-- Darf am Tag `heute` mit dem angezeigten Vorhaben begonnen werden? `freigegebenAm`: Tag, an dem die Behörde festgestellt hat,
 dass keine Untersagungsgründe entgegenstehen (Kärnten), oder die Gemeinde vor Ablauf der Frist ausdrücklich zugestimmt hat
-(Salzburg), `none`: nicht. `untersagtAm`: Tag der Untersagung, `none`: keine. Wurde fristgerecht untersagt und zugleich
+(Salzburg), `none`: nicht. `freigabeNurVorAblauf`: Die Bestimmung lässt die Freigabe nur „vor Ablauf“ der Frist zählen (§ 5
+Abs 1 Salzburg, § 9 Abs 5 K-OBG; § 7a Abs 4 K-OBG nennt keine solche Grenze); eine Freigabe nach dem späteren Fristende wird
+dann nicht berücksichtigt. `untersagtAm`: Tag der Untersagung, `none`: keine. Wurde fristgerecht untersagt und zugleich
 freigegeben, widersprechen sich die Eingaben: `offen`. -/
-def darfBeginnen (rechnerisch : Datum) (untersagtAm freigegebenAm : Option Datum) (heute : Datum) : Wertung :=
+def darfBeginnen (rechnerisch : Datum) (freigabeNurVorAblauf : Bool) (untersagtAm freigegebenAm : Option Datum)
+    (heute : Datum) : Wertung :=
   let e := fristende rechnerisch
-  let v := freigegeben freigegebenAm heute
+  let v := freigegeben
+    (if freigabeNurVorAblauf then freigegebenAm.filter (fun d => decide (d.toTag ≤ e.spaet)) else freigegebenAm) heute
   match untersagtAm with
   | none => if v then .ja else nachFristablauf e heute.toTag
   | some u =>
@@ -62,17 +66,18 @@ def darfBeginnen (rechnerisch : Datum) (untersagtAm freigegebenAm : Option Datum
 
 /-- **Verspätet ist wie nie:** Eine Untersagung nach dem späteren Fristende ändert die Antwort an keinem Tag (Lesart, siehe
 Modulkopf). -/
-theorem verspaetet_wie_nie (r u h : Datum) (f : Option Datum) (hu : (fristende r).spaet < u.toTag)
+theorem verspaetet_wie_nie (r u h : Datum) (b : Bool) (f : Option Datum) (hu : (fristende r).spaet < u.toTag)
     (hle : (fristende r).frueh ≤ (fristende r).spaet) :
-    darfBeginnen r (some u) f h = darfBeginnen r none f h := by
+    darfBeginnen r b (some u) f h = darfBeginnen r b none f h := by
   have h1 : ¬ u.toTag ≤ (fristende r).frueh := Nat.not_le.mpr (Nat.lt_of_le_of_lt hle hu)
   have h2 : ¬ u.toTag ≤ (fristende r).spaet := Nat.not_le.mpr hu
   simp [darfBeginnen, h1, h2]
 
 /-- **Einmal ja, immer ja:** Ohne Untersagung bleibt die Antwort `ja` an jedem späteren Tag. -/
-theorem ja_bleibt (r h h' : Datum) (f : Option Datum) (hh : h.toTag ≤ h'.toTag)
-    (hja : darfBeginnen r none f h = .ja) : darfBeginnen r none f h' = .ja := by
+theorem ja_bleibt (r h h' : Datum) (b : Bool) (f : Option Datum) (hh : h.toTag ≤ h'.toTag)
+    (hja : darfBeginnen r b none f h = .ja) : darfBeginnen r b none f h' = .ja := by
   simp only [darfBeginnen] at hja ⊢
+  generalize (if b then f.filter (fun d => decide (d.toTag ≤ (fristende r).spaet)) else f) = f at hja ⊢
   by_cases hv : freigegeben f h' = true
   · simp [hv]
   · have hv0 : freigegeben f h = false := by
@@ -91,27 +96,32 @@ theorem ja_bleibt (r h h' : Datum) (f : Option Datum) (hh : h.toTag ≤ h'.toTag
 
 /-- Beispiel: Zwei Wochen ab Montag, 4. Jänner 2027, enden am Montag, 18. Jänner 2027; ohne Untersagung darf am 19. begonnen
 werden, am 18. noch nicht, und die Untersagung am 25. Jänner kommt zu spät. -/
-example : darfBeginnen ⟨2027, 1, 18⟩ none none ⟨2027, 1, 19⟩ = .ja ∧
-    darfBeginnen ⟨2027, 1, 18⟩ none none ⟨2027, 1, 18⟩ = .nein ∧
-    darfBeginnen ⟨2027, 1, 18⟩ (some ⟨2027, 1, 25⟩) none ⟨2027, 1, 26⟩ = .ja ∧
-    darfBeginnen ⟨2027, 1, 18⟩ (some ⟨2027, 1, 18⟩) none ⟨2027, 1, 26⟩ = .nein ∧
-    darfBeginnen ⟨2027, 1, 18⟩ none (some ⟨2027, 1, 10⟩) ⟨2027, 1, 9⟩ = .nein ∧
-    darfBeginnen ⟨2027, 1, 18⟩ none (some ⟨2027, 1, 10⟩) ⟨2027, 1, 10⟩ = .ja ∧
-    darfBeginnen ⟨2027, 1, 16⟩ (some ⟨2027, 1, 18⟩) none ⟨2027, 1, 10⟩ = .nein := by decide +kernel
+example : darfBeginnen ⟨2027, 1, 18⟩ true none none ⟨2027, 1, 19⟩ = .ja ∧
+    darfBeginnen ⟨2027, 1, 18⟩ true none none ⟨2027, 1, 18⟩ = .nein ∧
+    darfBeginnen ⟨2027, 1, 18⟩ true (some ⟨2027, 1, 25⟩) none ⟨2027, 1, 26⟩ = .ja ∧
+    darfBeginnen ⟨2027, 1, 18⟩ true (some ⟨2027, 1, 18⟩) none ⟨2027, 1, 26⟩ = .nein ∧
+    darfBeginnen ⟨2027, 1, 18⟩ true none (some ⟨2027, 1, 10⟩) ⟨2027, 1, 9⟩ = .nein ∧
+    darfBeginnen ⟨2027, 1, 18⟩ true none (some ⟨2027, 1, 10⟩) ⟨2027, 1, 10⟩ = .ja ∧
+    darfBeginnen ⟨2027, 1, 16⟩ true (some ⟨2027, 1, 18⟩) none ⟨2027, 1, 10⟩ = .nein := by decide +kernel
 
 /-- Beispiel: Das rechnerische Ende Samstag, 16. Jänner 2027, rückt nach § 33 Abs 2 AVG auf Montag, 18. Jänner; am 18. ist offen,
 ob schon begonnen werden darf, und eine Untersagung an diesem Tag ist offen wirksam. -/
-example : darfBeginnen ⟨2027, 1, 16⟩ none none ⟨2027, 1, 18⟩ = .offen ∧
-    darfBeginnen ⟨2027, 1, 16⟩ none none ⟨2027, 1, 19⟩ = .ja ∧
-    darfBeginnen ⟨2027, 1, 16⟩ (some ⟨2027, 1, 18⟩) none ⟨2027, 2, 1⟩ = .offen := by decide +kernel
+example : darfBeginnen ⟨2027, 1, 16⟩ true none none ⟨2027, 1, 18⟩ = .offen ∧
+    darfBeginnen ⟨2027, 1, 16⟩ true none none ⟨2027, 1, 19⟩ = .ja ∧
+    darfBeginnen ⟨2027, 1, 16⟩ true (some ⟨2027, 1, 18⟩) none ⟨2027, 2, 1⟩ = .offen := by decide +kernel
 
 /-- Beispiel zu `ja_bleibt`: Darf am 19. Jänner begonnen werden, dann auch am 1. März. -/
-example : darfBeginnen ⟨2027, 1, 18⟩ none none ⟨2027, 3, 1⟩ = .ja :=
-  ja_bleibt ⟨2027, 1, 18⟩ ⟨2027, 1, 19⟩ ⟨2027, 3, 1⟩ none (by decide +kernel) (by decide +kernel)
+example : darfBeginnen ⟨2027, 1, 18⟩ true none none ⟨2027, 3, 1⟩ = .ja :=
+  ja_bleibt ⟨2027, 1, 18⟩ ⟨2027, 1, 19⟩ ⟨2027, 3, 1⟩ true none (by decide +kernel) (by decide +kernel)
 
 /-- Beispiel zu `verspaetet_wie_nie`. -/
-example : darfBeginnen ⟨2027, 1, 18⟩ (some ⟨2027, 1, 25⟩) none ⟨2027, 1, 26⟩
-    = darfBeginnen ⟨2027, 1, 18⟩ none none ⟨2027, 1, 26⟩ :=
-  verspaetet_wie_nie _ _ _ _ (by decide +kernel) (by decide +kernel)
+example : darfBeginnen ⟨2027, 1, 18⟩ true (some ⟨2027, 1, 25⟩) none ⟨2027, 1, 26⟩
+    = darfBeginnen ⟨2027, 1, 18⟩ true none none ⟨2027, 1, 26⟩ :=
+  verspaetet_wie_nie _ _ _ _ _ (by decide +kernel) (by decide +kernel)
+
+/-- Beispiel: Eine Zustimmung nach Ablauf heilt eine rechtzeitige Untersagung nicht, wo die Bestimmung „vor Ablauf“ verlangt;
+ohne diese Grenze (§ 7a Abs 4 K-OBG) bleibt die Lage offen. -/
+example : darfBeginnen ⟨2027, 3, 4⟩ true (some ⟨2027, 2, 1⟩) (some ⟨2027, 4, 1⟩) ⟨2027, 5, 1⟩ = .nein ∧
+    darfBeginnen ⟨2027, 3, 4⟩ false (some ⟨2027, 2, 1⟩) (some ⟨2027, 4, 1⟩) ⟨2027, 5, 1⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.Ortsbild.Anzeige

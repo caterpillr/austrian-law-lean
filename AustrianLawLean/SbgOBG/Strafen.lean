@@ -23,12 +23,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Lesart:** § 37 Abs 3 knüpft an die Beseitigung des rechtswidrigen Zustandes. Ob eine nachträgliche Bewilligung den Zustand
 ebenfalls beendet, sagt der Text nicht (anders Kärnten, § 15 Abs 4 K-OBG); das Modell nimmt als Ende nur den vom Aufrufer
-festgestellten Tag `beseitigtAm` und entscheidet die Frage nicht.
+festgestellten Tag `beseitigtAm` (`pruefeVerjaehrung`, Wortlautlesart). `pruefeVerjaehrungMitBewilligung` rechnet auch die
+Gegenlesart und antwortet `none`, wo beide auseinandergehen.
 
 ## Rechtsprechung
 
 Abgefragt am 22. 12. 2026 (`OrtsbildschutzG Slbg 1975`, `Vwgh`, 49 Treffer). Zur Strafnorm des Vorgängergesetzes (§ 28 Abs 1
-lit b OrtsbildschutzG 1975), für § 37 Abs 1 Z 1 und 2 nur eine **Analogie**:
+lit b OrtsbildschutzG 1975), für § 37 Abs 1 nur eine **Analogie** (der Rechtssatz zum Plakatwechsel betrifft nur die
+Strafbarkeit der Anlage, also Z 2; ein Plakat auf einer nicht bewilligten Anlage kann Z 1 erfüllen):
 
 * VwGH 13. 12. 1990, 89/06/0114: Die Höchststrafe kommt nicht schon dann in Betracht, wenn die Erschwerungsgründe die
   Milderungsgründe überwiegen, sondern nur dann, wenn überdies eine erhebliche Verletzung der geschützten Interessen erfolgt ist
@@ -40,7 +42,7 @@ lit b OrtsbildschutzG 1975), für § 37 Abs 1 Z 1 und 2 nur eine **Analogie**:
 
 ## Befunde
 
-* **Solange der Zustand andauert, verjährt nichts (`solange_nicht_beseitigt_nie_verjaehrt`):** Für Z 1 bis 5 beginnt die Frist
+* **Solange der Zustand andauert, verjährt nichts** (ausgewiesen, `solange_nicht_beseitigt_nie_verjaehrt`): Für Z 1 bis 5 beginnt die Frist
   erst mit der Beseitigung. Für Z 6 und 7 nennt § 37 Abs 3 keine solche Regel; das Modell rechnet mit dem angegebenen Ende des
   Verhaltens (`bescheid_ab_tatende`). Ob ein nicht befolgter Auftrag ein andauerndes Verhalten ist, ist nicht geprüft.
 * **Drei Strafrahmen nach Ziffer** (ausgewiesen): Die Ersatzfreiheitsstrafe ist in keinem Fall länger
@@ -104,7 +106,18 @@ def pruefeVerjaehrung (v : Verstoss) (kalender : Option Kalender) (beseitigtAm :
     (nichtEingerechnet : Nat) (handlungen : List Tag) (erlassen : Tag) : Ergebnis :=
   pruefeDauer kalender (if dauertBisBeseitigung v then beseitigtAm else some tatEnde) nichtEingerechnet handlungen erlassen
 
-/-- **Nie verjährt, solange nicht beseitigt** (Z 1 bis 5): Kein Zeitablauf führt zur Verjährung. -/
+/-- Verjährung unter beiden Lesarten zur nachträglichen Bewilligung (`bewilligtAm`, Tag der Rechtskraft): Nur die Beseitigung
+beendet den Tatbestand (Wortlaut), oder auch die Bewilligung. `none`: die Lesarten gehen auseinander. -/
+def pruefeVerjaehrungMitBewilligung (v : Verstoss) (kalender : Option Kalender) (beseitigtAm bewilligtAm : Option Datum)
+    (tatEnde : Datum) (nichtEingerechnet : Nat) (handlungen : List Tag) (erlassen : Tag) : Option Ergebnis :=
+  let frueher : Option Datum := match beseitigtAm, bewilligtAm with
+    | some a, some b => some (if a.toTag ≤ b.toTag then a else b)
+    | some a, none => some a
+    | none, b => b
+  let w := pruefeVerjaehrung v kalender beseitigtAm tatEnde nichtEingerechnet handlungen erlassen
+  if w = pruefeVerjaehrung v kalender frueher tatEnde nichtEingerechnet handlungen erlassen then some w else none
+
+/-- Ausgewiesen (folgt aus der Definition). **Nie verjährt, solange nicht beseitigt** (Z 1 bis 5): Kein Zeitablauf führt zur Verjährung. -/
 theorem solange_nicht_beseitigt_nie_verjaehrt (v : Verstoss) (hv : dauertBisBeseitigung v = true) (kal : Option Kalender)
     (tatEnde : Datum) (n : Nat) (hs : List Tag) (erlassen : Tag) (a : Ausgang) :
     pruefeVerjaehrung v kal none tatEnde n hs erlassen ≠ .geprueft a := by
@@ -119,7 +132,7 @@ theorem bescheid_ab_tatende :
     pruefeVerjaehrung .ankuendigung (some kalender2026) none ⟨2027, 3, 1⟩ 0 [] (tagNr 2028 6 1) = .dauert := by
   decide +kernel
 
-/-- Ausgewiesen: Die Ersatzfreiheitsstrafe ist in keinem Fall länger als fünf Wochen und nie kürzer als eine. -/
+/-- Ausgewiesen: Das Höchstmaß der Ersatzfreiheitsstrafe beträgt mindestens eine und höchstens fünf Wochen. -/
 theorem ersatz_hoechstens_fuenf (v : Verstoss) : 1 ≤ ersatzWochen v ∧ ersatzWochen v ≤ 5 := by
   cases v <;> decide
 

@@ -34,20 +34,22 @@ inductive Ergebnis where
   deriving DecidableEq, Repr
 
 /-- Verjährung, wenn das strafbare Verhalten am Tag `ende` aufgehört hat (`none`: es dauert an). `handlungen`: Tage der
-Verfolgungshandlungen gegen den Beschuldigten, `erlassen`: Tag des Straferkenntnisses. -/
+Verfolgungshandlungen gegen den Beschuldigten, `erlassen`: Tag des Straferkenntnisses. Das Erkenntnis ist selbst eine
+Amtshandlung gegen den Beschuldigten (§ 32 Abs 2 VStG) und zählt daher zu den Handlungen. -/
 def pruefeDauer (kalender : Option Kalender) (ende : Option Datum) (nichtEingerechnet : Nat) (handlungen : List Tag)
     (erlassen : Tag) : Ergebnis :=
   match ende with
   | none => .dauert
   | some e =>
     let t : Tat := { abgeschlossen := e }
+    let alle := erlassen :: handlungen
     if erlassen ≤ e.toTag then .dauert
-    else if verfolgungszeitig kalender t handlungen then .geprueft (pruefe kalender t nichtEingerechnet handlungen erlassen)
+    else if verfolgungszeitig kalender t alle then .geprueft (pruefe kalender t nichtEingerechnet alle erlassen)
     else if strafbarkeitsfristEndeKal kalender t nichtEingerechnet < erlassen then .geprueft .strafbarkeitsverjaehrt
     else if handlungen.any fun h => decide (h < e.toTag) then .handlungWaehrendDauer
     else .geprueft .verfolgungsverjaehrt
 
-/-- **Nie verjährt, solange es dauert:** Ist der Zustand nicht beendet, gibt es zu keinem Tag eine Verjährung, gleich wie lange
+/-- Ausgewiesen (folgt unmittelbar aus der Definition). **Nie verjährt, solange es dauert:** Ist der Zustand nicht beendet, gibt es zu keinem Tag eine Verjährung, gleich wie lange
 er schon besteht. -/
 theorem solange_dauert_nie_verjaehrt (kal : Option Kalender) (n : Nat) (hs : List Tag) (erlassen : Tag) (a : Ausgang) :
     pruefeDauer kal none n hs erlassen ≠ .geprueft a := by
@@ -58,9 +60,9 @@ theorem solange_dauert_nie_verjaehrt (kal : Option Kalender) (n : Nat) (hs : Lis
 theorem handlung_im_jahr_hindert_verfolgungsverjaehrung (kal : Option Kalender) (e : Datum) (n : Nat) (hs : List Tag)
     (erlassen h : Tag) (hm : h ∈ hs) (hvon : e.toTag ≤ h) (hbis : h ≤ verfolgungsfristEnde kal { abgeschlossen := e }) :
     pruefeDauer kal (some e) n hs erlassen ≠ .geprueft .verfolgungsverjaehrt := by
-  have hz : verfolgungszeitig kal { abgeschlossen := e } hs = true := by
+  have hz : verfolgungszeitig kal { abgeschlossen := e } (erlassen :: hs) = true := by
     simp only [verfolgungszeitig, List.any_eq_true]
-    exact ⟨h, hm, by simp [Tat.beginn, hvon, hbis]⟩
+    exact ⟨h, List.mem_cons_of_mem _ hm, by simp [Tat.beginn, hvon, hbis]⟩
   simp only [pruefeDauer]
   split
   · simp
@@ -76,9 +78,13 @@ example : pruefeDauer (some kalender2026) (some ⟨2027, 3, 1⟩) 0 [] (tagNr 20
     pruefeDauer (some kalender2026) (some ⟨2027, 3, 1⟩) 0 [tagNr 2027 6 1] (tagNr 2028 6 1)
       = .geprueft .nichtVerjaehrt := by decide +kernel
 
+/-- Beispiel: Ein Erkenntnis noch innerhalb des Jahres wahrt die Frist selbst. -/
+example : pruefeDauer (some kalender2026) (some ⟨2027, 3, 1⟩) 0 [] (tagNr 2027 6 1) = .geprueft .nichtVerjaehrt := by
+  decide +kernel
+
 /-- Beispiel: Die Verfolgungshandlung liegt vor dem Ende: nicht modelliert; fünf Jahre später ist die Strafbarkeit jedenfalls
 verjährt; ein Erkenntnis während des Zustandes trifft auf keine Verjährung. -/
-example : pruefeDauer (some kalender2026) (some ⟨2027, 3, 1⟩) 0 [tagNr 2027 1 10] (tagNr 2027 9 1)
+example : pruefeDauer (some kalender2026) (some ⟨2027, 3, 1⟩) 0 [tagNr 2027 1 10] (tagNr 2028 6 1)
       = .handlungWaehrendDauer ∧
     pruefeDauer (some kalender2026) (some ⟨2027, 3, 1⟩) 0 [tagNr 2027 1 10] (tagNr 2032 3 1)
       = .geprueft .strafbarkeitsverjaehrt ∧

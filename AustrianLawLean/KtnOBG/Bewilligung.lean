@@ -51,7 +51,7 @@ Abgefragt am 22. 12. 2026 (`OrtsbildpflegeG Krnt` bei `Vwgh`, 71 Treffer; `Ortsb
 
 * **Beim Plakatständer ist die Ausnahme von der Bewilligung keine Freiheit** (ausgewiesen, `plakatstaender_braucht_anzeige`): Ein Plakatständer braucht keine
   Bewilligung, aber eine Anzeige.
-* **Höchstens fünf Jahre (`bewilligung_hoechstens_fuenf_jahre`).**
+* **Höchstens fünf Jahre** (ausgewiesen, `bewilligung_hoechstens_fuenf_jahre`).
 * **Gemeinwohl kann die Untersagung verhindern** (ausgewiesen, `gemeinwohl_schliesst_untersagung_aus`): Überwiegt es, darf nicht untersagt
   werden, gleich wie stark das Ortsbild gestört ist.
 
@@ -62,6 +62,10 @@ Abgefragt am 22. 12. 2026 (`OrtsbildpflegeG Krnt` bei `Vwgh`, 71 Treffer; `Ortsb
 * § 4 Abs 1 lit a und b (Abfälle, Verwahrlosung) sind nur als Verstoß in `KtnOBG.Strafen` genannt; § 4 Abs 2 (Bauordnung).
 * Übergangsbestimmungen (Anlage, Art IV der Kundmachung LGBl. Nr. 32/1990 und Art II LGBl. Nr. 15/1990): abgelaufene
   Fiktionen für damals bestehende Anlagen.
+* Art II Abs 2 und 3 LGBl. Nr. 11/2014: Beim Inkrafttreten bestehende rechtskräftige Bewilligungen für nicht ortsfeste
+  Plakatständer bleiben unberührt (das Ergebnis `anzeige` gilt für sie nicht), anhängige Bewilligungsverfahren laufen als
+  Anzeigeverfahren weiter.
+* § 7 Abs 2 und 3 (Erstreckung der Bewilligung).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -130,7 +134,7 @@ theorem gemeinwohl_schliesst_untersagung_aus (s v a : Wertung) : zuUntersagen s 
 /-- § 7 Abs 1 und 2: Dauer der Bewilligung in Monaten: die beantragte, höchstens fünf Jahre. -/
 def bewilligungsdauerMonate (beantragt : Nat) : Nat := min beantragt 60
 
-/-- **Höchstens fünf Jahre,** und was bis fünf Jahre beantragt ist, wird voll gegeben. -/
+/-- Ausgewiesen (folgt aus der Definition). **Höchstens fünf Jahre,** und was bis fünf Jahre beantragt ist, wird voll gegeben. -/
 theorem bewilligung_hoechstens_fuenf_jahre (b : Nat) :
     bewilligungsdauerMonate b ≤ 60 ∧ (b ≤ 60 → bewilligungsdauerMonate b = b) := by
   simp only [bewilligungsdauerMonate]
@@ -141,11 +145,11 @@ vollständigen Anzeige; `nachVerordnungZulaessig`: ob die Verordnung des Gemeind
 Ort zulässt; `festgestelltAm`: Feststellung der Behörde, dass keine Untersagungsgründe entgegenstehen. -/
 def darfAufstellen (nachVerordnungZulaessig : Wertung) (eingang : Datum) (untersagtAm festgestelltAm : Option Datum)
     (heute : Datum) : Wertung :=
-  Wertung.und nachVerordnungZulaessig (darfBeginnen (Datum.plusTage eingang 14) untersagtAm festgestelltAm heute)
+  Wertung.und nachVerordnungZulaessig (darfBeginnen (Datum.plusTage eingang 14) false untersagtAm festgestelltAm heute)
 
 /-- § 9 Abs 5: Darf am Tag `heute` die Einfriedung (keine bauliche Anlage, § 9 Abs 1) errichtet werden? Vier Wochen. -/
 def darfEinfriedung (eingang : Datum) (untersagtAm festgestelltAm : Option Datum) (heute : Datum) : Wertung :=
-  darfBeginnen (Datum.plusTage eingang 28) untersagtAm festgestelltAm heute
+  darfBeginnen (Datum.plusTage eingang 28) true untersagtAm festgestelltAm heute
 
 /-- § 4 Abs 3: Ausnahmen vom Verbot, Plakate außerhalb von Anlagen anzubringen. -/
 inductive Ankuendigung where
