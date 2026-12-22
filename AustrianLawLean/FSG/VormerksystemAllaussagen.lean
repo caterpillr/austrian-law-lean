@@ -3,11 +3,10 @@ import AustrianLawLean.FSG.Vormerksystem
 /-!
 # Allaussagen zum Vormerksystem (Ergänzung zu `FSG/Vormerksystem.lean`)
 
-Fassung: wie `FSG/Vormerksystem.lean` (RIS, geltende Fassung am 4. Dezember 2026; FSG § 30a `NOR40277414`, § 30b `NOR40277351`, § 7 `NOR40236370`, § 4 `NOR40277333`;
-die Wortlaute stehen im Kopf von `FSG/Vormerksystem.lean`). Dieses Modul fügt **nur Sätze und Beispiele** hinzu und ändert keine Definition. `FSG/Vormerksystem.lean` prüft
-einzelne Registerstände (`decide`) und beweist die Monotonie in der Liste der früheren Vormerkungen; hier stehen die Fensterregeln und die Vorrangordnung **für alle Monate
-und alle Registerstände mit höchstens zwei früheren Delikten** (für längere Listen sind nur die allgemeinen Sätze zu Vorrang, Monotonie und Zeitverschiebung bewiesen; Beispiele mit drei früheren Delikten stehen bei `dritte_drei_fruehere`).
-Die Sätze `ein_fruehere_folge`, `dritte_grenzen` und `nach_fenster_nur_vormerkung` gelten nur ohne frühere Maßnahme (`massnahmeBereits`), ohne Tateinheit und ohne Nachschulung oder begleitende Maßnahme; was die Sätze sonst voraussetzen, steht an ihnen.
+Fassung: wie `FSG/Vormerksystem.lean` (RIS, geltende Fassung am 22. Dezember 2026; FSG § 30a `NOR40277414`, § 30b `NOR40277351`, § 7 `NOR40236370`, § 4 `NOR40277333`;
+die Wortlaute stehen im Kopf von `FSG/Vormerksystem.lean`). Dieses Modul fügt **nur Sätze und Beispiele** hinzu und ändert keine Definition. Hier stehen die Fensterregeln und
+die Vorrangordnung **für alle Tage und, bei den Fensterregeln, für höchstens zwei frühere Delikte** (für längere Listen sind die allgemeinen Sätze zu Vorrang und Monotonie
+bewiesen; Beispiele mit drei früheren Delikten stehen bei `dritte_drei_fruehere`).
 
 Wortlaut, auf den sich die Sätze beziehen: § 30a Abs 4 Satz 1 und 2 FSG („nur dann ein, wenn die die jeweiligen Rechtsfolgen auslösenden Delikte innerhalb von zwei Jahren begangen wurden.
 Wurde innerhalb dieses zweijährigen Zeitraumes ein zweites Vormerkdelikt begangen, so verlängert sich der Zeitraum auf drei Jahre.“), § 30b Abs 1 Z 2 („anlässlich einer zweiten zu berücksichtigenden
@@ -15,44 +14,37 @@ Vormerkung (§ 30a Abs. 4)“), § 30b Abs 2 Z 2 und 3 („eine Nachschulung gem
 („bereits zwei oder mehrere zu berücksichtigende Eintragungen […] vorgemerkt sind“; „obwohl gegenüber ihm zuvor bereits einmal […] eine besondere Maßnahme gemäß § 30b Abs. 1 angeordnet worden ist oder gemäß § 30b Abs. 2
 von der Anordnung einer besonderen Maßnahme Abstand genommen wurde“).
 
-Alle Sätze gelten unter den **Annahmen von `FSG/Vormerksystem.lean`**: Zeitpunkte sind ganze Monate, innerhalb von zwei (drei) Jahren heißt höchstens 24 (36) Monate später (**Lesart**, das Gesetz
-rechnet in Jahren und Tagen), die Liste `fruehere` enthält nur zu berücksichtigende Vormerkungen, die zeitlich vor dem neuen Delikt liegen sollen (**eigene Annahme dieses Moduls**, das Modell prüft das nicht: ein ‚früheres‘ Delikt
-nach dem neuen wird von der Zwei-Jahres-Prüfung übergangen, siehe `fruehere_nach_neuem_ohne_wirkung`; die Drei-Jahres-Prüfung ist dafür nicht untersucht). Das Monatsraster ist eine Lesart: Der gleiche Monat zählt (`p ≤ t`), die Grenze `p + 24` ist inklusive. Tagesgenau ist ‚zwei Jahre‘ bei genau 24 Monaten und abweichendem Tag im Monat nicht entschieden (sicher sind nur höchstens 23 Monate ‚ja‘ und mindestens 25 ‚nein‘); die scharfen Grenzen unten sind Grenzen des Rasters, nicht des Gesetzes. § 30b Abs 1 Z 2 hat den Zusatz „sofern wegen des ersten Deliktes nicht bereits eine Maßnahme gemäß Z 1 angeordnet wurde“; er steckt im Modell im Parameter `massnahmeBereits` (dann Z 15), nicht in einer eigenen Prüfung.
+Alle Sätze gelten unter den **Annahmen und Lesarten von `FSG/Vormerksystem.lean`** (Jahrestag offen, Zeitraum ab dem früheren Delikt, Übergang 2011 im Zweifel offen, nur zu berücksichtigende Vormerkungen
+in `fruehere`). § 30b Abs 1 Z 2 hat den Zusatz „sofern wegen des ersten Deliktes nicht bereits eine Maßnahme gemäß Z 1 angeordnet wurde“; er steckt im Modell in der Eingabe `massnahmeBereits` (dann Z 15), nicht in einer eigenen Prüfung.
 
-## Was bewiesen ist (Aussagen mit `∀`; Beispiele stehen bei den Sätzen und in den Fragen)
+## Was bewiesen ist
 
-* **Zwei-Jahres-Fenster:** Ein früheres Delikt im Monat `p` löst für ein neues im Monat `t` die ‚zweite Vormerkung‘ genau aus, wenn `p ≤ t ≤ p + 24` (`zweite_gdw`, Entfaltung der Definition; scharf im Monatsraster: `zweite_grenzen`). In § 30b Abs 1 Z 2 heißt es „einer zweiten zu berücksichtigenden Vormerkung (§ 30a Abs. 4)“.
-  Mit einem früheren Delikt allein ergibt das genau dann eine besondere Maßnahme, sonst bleibt es bei der Vormerkung (`ein_fruehere_folge`).
-* **Drei-Jahres-Fenster:** Bei zwei früheren Delikten `a`, `b` gilt Z 14 genau dann, wenn das spätere der beiden höchstens 24 Monate nach dem früheren liegt und das neue Delikt nicht vor dem späteren und
-  höchstens 36 Monate nach dem früheren (`dritte_zwei_gdw`, Entfaltung der Definition, Lesart des Grundmoduls, siehe Befunde; scharf im Monatsraster: `dritte_grenzen`; nie bei mehr als 24 Monaten Abstand der beiden: `dritte_nie_bei_langem_abstand`). Bei weniger als zwei früheren Delikten gibt es nie Z 14 (`dritte_braucht_zwei`).
-  **Grenze der Ordnung (Beispiel, kein ∀):** Z 14 kann gelten, ohne dass das Delikt eine ‚zweite Vormerkung‘ im Zwei-Jahres-Fenster wäre (`z14_ohne_zweite`): Zwei Delikte im Monat 0, das dritte im Monat 36.
-* **Z 15 hat im Modell kein Zeitfenster:** Es hängt nur an `massnahmeBereits` (Eingabe), auch bei leerer Liste und beliebigem Monat (`z15_ohne_fenster`); § 30a Abs 4 Satz 1 verlangt das Fenster auch für Z 15, das Modell schiebt es in die Eingabe.
-* **Vorrang:** Z 14 setzt sich gegen alles durch, auch gegen eine angeordnete Nachschulung oder Tateinheit (`folge_z14_gdw`); Z 15 gilt genau, wenn kein Z 14 vorliegt und schon eine Maßnahme angeordnet oder davon
-  Abstand genommen wurde (`folge_z15_gdw`); die reine Vormerkung genau dann, wenn nichts davon zutrifft (`folge_nur_vormerkung_gdw`); die besondere Maßnahme und der Abstand davon sind die beiden Ausgänge der Mitte (`folge_massnahme_gdw`).
-* **Nachschulung und begleitende Maßnahme** ändern das Ergebnis nur dort, wo sonst eine besondere Maßnahme angeordnet würde, und dann in den Abstand (`nachschulung_aendert_nur_massnahme`, `begleitend_aendert_nur_massnahme`); nie bei Z 14 oder Z 15.
-* **Tateinheit und frühere Maßnahme** machen die Folge nie milder (`tateinheit_nie_milder`, `massnahme_bereits_nie_milder`).
-* **Zeitverschiebung (Eigenschaft des Monatsrasters, kein Befund über das Recht):** Alle Monate um dasselbe `k` zu verschieben ändert die Folge nie (`folge_zeitverschiebung`): Das Modell rechnet nur mit Abständen, nicht mit dem Bezugspunkt; der Kalender ist wegen der Monatslängen nicht verschiebungsinvariant.
-* **Nach den Fenstern:** Liegt das neue Delikt jenseits aller Fenster (mehr als 24 Monate nach dem früheren bzw. mehr als 36 nach dem ersten von zwei), bleibt es bei der Vormerkung, solange keine Maßnahme angeordnet wurde und keine Tateinheit vorliegt
-  (`nach_fenster_nur_vormerkung`).
+* **Zwei-Jahres-Zeitraum:** Ein früheres Delikt am Tag `p` macht ein neues am selben Tag zur zweiten Vormerkung, am zweiten Jahrestag ist das offen, danach und davor nie (`zweite_grenzen`).
+  Mit nur einem früheren Delikt ist die Folge dann die besondere Maßnahme, die Vormerkung oder offen (`ein_fruehere_folge`).
+* **Drei-Jahres-Zeitraum:** Bei zwei früheren Delikten ab dem 1. März 2011, das zweite vor dem zweiten Jahrestag des ersten, gilt Z 14 bis vor dem dritten Jahrestag, an ihm ist es offen, danach nicht
+  (`dritte_grenzen`); liegt das zweite nach dem zweiten Jahrestag, gibt es nie Z 14 (`dritte_nie_bei_langem_abstand`). Bei weniger als zwei früheren Delikten nie (`dritte_braucht_zwei`).
+  **Grenze der Ordnung:** Z 14 kann gelten, ohne dass das Delikt eine zweite Vormerkung im Zwei-Jahres-Zeitraum wäre (`z14_ohne_zweite`).
+* **Z 15 hat im Modell kein Zeitfenster:** Es hängt nur an `massnahmeBereits` (Eingabe), auch bei leerer Liste (`z15_ohne_fenster`); § 30a Abs 4 Satz 1 verlangt das Fenster auch für Z 15, das Modell schiebt es in die Eingabe.
+* **Vorrang** (für jedes erfasste neue Delikt): Z 14 steht genau dann fest, wenn es nach jeder Lesart zutrifft, und setzt sich gegen alles durch (`folge_z14_gdw`); Z 15, die reine Vormerkung, die
+  besondere Maßnahme und der Abstand davon haben ihre Bedingungen in `folge_z15_gdw`, `folge_nur_vormerkung_gdw`, `folge_massnahme_gdw`.
+* **Nachschulung und begleitende Maßnahme** verwandeln nur die besondere Maßnahme in den Abstand, sonst ändern sie nichts (`nachschulung_aendert_nur_massnahme`, `begleitend_aendert_nur_massnahme`).
+* **Tateinheit und frühere Maßnahme** machen weder die untere noch die obere Grenze milder (`tateinheit_nie_milder`, `massnahme_bereits_nie_milder`).
+* **Nach den Fenstern** bleibt es bei der Vormerkung, solange keine Maßnahme angeordnet wurde und keine Tateinheit vorliegt (`nach_fenster_nur_vormerkung`).
 
 ## Rechtsprechung
 
-Keine eigene. Die Abfrage und die Begründung stehen im Kopf von `FSG/Vormerksystem.lean` (keine eigene Rechtsprechung, das Modell setzt nur den Wortlaut um); die Sätze dieses Moduls sind Aussagen über das Modell, keine Rechtsprechungssätze.
+Keine eigene. Die Abfrage und die Begründung stehen im Kopf von `FSG/Vormerksystem.lean`; die Sätze dieses Moduls sind Aussagen über das Modell, keine Rechtsprechungssätze.
 
 ## Befunde
 
-Alle Befunde gelten für ganze Monate als Zeitpunkte und unter den Lesarten von `FSG/Vormerksystem.lean`.
-
-* **Das dritte Fenster hängt nach der Lesart des Grundmoduls am früheren der beiden Delikte** (`dritte_grenzen`, für alle `a ≤ b ≤ a + 24`; so schon die Definition `dritteImFenster` des Grundmoduls; scharf im Monatsraster, nicht im Gesetz): Delikte in den Monaten 0 und 24 und ein neues im Monat 36 sind Z 14, im Monat 37 nicht mehr Z 14 (dort folgt die besondere Maßnahme, wenn das zweite Delikt höchstens 24 Monate zurückliegt, hier Monat 24: `dritte_drei_fruehere`); Delikte in den Monaten 12 und 24 und
-  ein neues im Monat 48 ebenso (12 + 36), im Monat 49 nicht. Ob der Zeitraum des Satzes 2 stattdessen mit dem zweiten Delikt neu beginnt (dann bis 24 + 36 = 60 Monate), entscheidet der Wortlaut nicht (siehe den nächsten Punkt); die Sätze zeigen nur, was die Lesart des Grundmoduls ergibt.
-* **Z 14 hat ein längeres Fenster als die zweite Vormerkung** (`z14_ohne_zweite`): Zwei frühere Delikte im Monat 0 und ein neues im Monat 36 sind Z 14, obwohl das neue Delikt vom einzelnen früheren (Monat 0) mehr als 24 Monate entfernt ist und
-  allein nur eine Vormerkung wäre. Das ist eine **Lesart** von § 30a Abs 4 Satz 2 („Wurde innerhalb dieses zweijährigen Zeitraumes ein zweites Vormerkdelikt begangen, so verlängert sich der Zeitraum auf drei Jahre“): Der Zeitraum beginnt mit dem früheren der beiden Delikte; das sagt der Wortlaut nicht ausdrücklich.
-* **Eine Nachschulung wirkt nur in der Mitte** (`nachschulung_aendert_nur_massnahme`): Bei Z 14 oder Z 15 und bei der reinen Vormerkung ändert sie nichts; § 30b Abs 2 Z 1 stellt Z 14 und 15 ausdrücklich voran.
+* **Das dritte Fenster hängt am früheren der beiden Delikte** (`dritte_grenzen`); ob der Zeitraum des Satzes 2 stattdessen mit dem zweiten Delikt neu beginnt, entscheidet der Wortlaut nicht.
+* **Z 14 hat ein längeres Fenster als die zweite Vormerkung** (`z14_ohne_zweite`): Zwei Delikte am selben Tag und ein drittes zweieinhalb Jahre später sind Z 14, obwohl das dritte von jedem
+  einzelnen mehr als zwei Jahre entfernt ist. Das ist eine **Lesart** von § 30a Abs 4 Satz 2.
+* **Eine Nachschulung wirkt nur in der Mitte** (`nachschulung_aendert_nur_massnahme`): § 30b Abs 2 Z 1 stellt Z 14 und 15 ausdrücklich voran.
 
 ## Nicht modelliert
 
-Wie in `FSG/Vormerksystem.lean` (Liste der vorzumerkenden Delikte, Rechtskraft, Löschung, Wahl der besonderen Maßnahme, Entziehungsdauer). Zusätzlich: tagesgenaue Fristen (das Modell rechnet in ganzen Monaten, bei genau 24 oder 36 Monaten ist das tagesgenau offen);
-die Reihenfolge der Einträge in `fruehere` spielt für die Sätze über ein oder zwei frühere Delikte keine Rolle (`dritte_zwei_gdw` ist symmetrisch in `a` und `b`), für längere Listen ist sie nicht untersucht.
+Wie in `FSG/Vormerksystem.lean`. Die Reihenfolge der Einträge in `fruehere` ist für die Sätze über ein oder zwei frühere Delikte ohne Belang (`paare` ordnet jedes Paar), für längere Listen nicht untersucht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -61,112 +53,254 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.FSG.VormerksystemAllaussagen
 
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.FSG.Vormerksystem
 
-/-! ### Zwei-Jahres-Fenster (§ 30a Abs 4 Satz 1, § 30b Abs 1 Z 2) -/
+/-! ### Hilfssätze zu Kalendertagen -/
 
-/-- § 30a Abs 4 Satz 1, § 30b Abs 1 Z 2: Die zweite Vormerkung im Zwei-Jahres-Fenster liegt genau dann vor, wenn ein früheres Delikt im Monat `p` mit `p ≤ t ≤ p + 24` existiert
-    (Lesart: „innerhalb von zwei Jahren“ als höchstens 24 Monate). Gilt für jedes Register und jeden Monat (reine Entfaltung der Definition `zweiteImFenster`, ausgewiesen). -/
-theorem zweite_gdw (r : Register) (t : Nat) :
-    zweiteImFenster r t = true ↔ ∃ p ∈ r.fruehere, p ≤ t ∧ t ≤ p + 24 := by
-  simp [zweiteImFenster, List.any_eq_true]
+/-- Hilfssatz: `le` ist transitiv. -/
+theorem le_trans (a b c : Datum) (h1 : Datum.le a b = true) (h2 : Datum.le b c = true) : Datum.le a c = true := by
+  simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h1 h2 ⊢
+  omega
 
-/-- Scharfe Grenzen des Zwei-Jahres-Fensters im Monatsraster für jedes frühere Delikt `p`: Der Monat `p + 24` ist noch im Fenster, `p + 25` nicht; derselbe Monat `p` ist im Fenster, ein Monat davor nicht (das Delikt
-    liegt dann vor dem ‚früheren‘, siehe `fruehere_nach_neuem_ohne_wirkung`). -/
-theorem zweite_grenzen (p : Nat) :
-    zweiteImFenster { fruehere := [p] } (p + 24) = true ∧ zweiteImFenster { fruehere := [p] } (p + 25) = false ∧
-    zweiteImFenster { fruehere := [p] } p = true ∧ (0 < p → zweiteImFenster { fruehere := [p] } (p - 1) = false) := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [zweiteImFenster] <;> omega
+/-- Hilfssatz: `lt` ist transitiv. -/
+theorem lt_trans (a b c : Datum) (h1 : Datum.lt a b = true) (h2 : Datum.lt b c = true) : Datum.lt a c = true := by
+  simp only [Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h1 h2 ⊢
+  omega
 
-example : zweiteImFenster { fruehere := [10] } 34 = true ∧ zweiteImFenster { fruehere := [10] } 35 = false := by decide
+/-- Hilfssatz: Der Jahrestag nach `n` Jahren liegt im Jahr `a.jahr + n`. -/
+theorem plusJahre_jahr (a : Datum) (n : Nat) (ha : a.gueltig = true) : (Datum.plusJahre a n).jahr = a.jahr + n := by
+  simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at ha
+  simp only [Datum.plusJahre, Datum.plusMonate]
+  omega
 
-/-- Ein früheres Delikt `p` (nichts angeordnet, keine Tateinheit, keine Nachschulung): besondere Maßnahme genau dann, wenn `p ≤ t ≤ p + 24`, sonst bleibt es bei der Vormerkung
-    (§ 30a Abs 1; § 30b Abs 1 Z 2 mit Abs 4). Entfaltung der Definitionen für eine Liste mit einem Eintrag, ausgewiesen. -/
-theorem ein_fruehere_folge (p t : Nat) :
-    folge { fruehere := [p] } { monat := t } =
-      if p ≤ t ∧ t ≤ p + 24 then .besondereMassnahme else .nurVormerkung := by
-  unfold folge folgeAus
-  have hz : zweiteImFenster { fruehere := [p] } t = decide (p ≤ t ∧ t ≤ p + 24) := by
-    simp [zweiteImFenster]
-  have h14 : dritteImFenster { fruehere := [p] } t = false := by
-    simp [dritteImFenster, paare]
-  simp only [h14, hz]
-  by_cases h : p ≤ t ∧ t ≤ p + 24 <;> simp [h]
+/-- Hilfssatz: Ein früherer Jahrestag liegt vor einem späteren. -/
+theorem lt_jahrestage (a : Datum) (ha : a.gueltig = true) (m n : Nat) (h : m < n) :
+    Datum.lt (Datum.plusJahre a m) (Datum.plusJahre a n) = true := by
+  simp only [Datum.lt, plusJahre_jahr a _ ha, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+  omega
 
-example : folge { fruehere := [0] } { monat := 24 } = .besondereMassnahme ∧ folge { fruehere := [0] } { monat := 25 } = .nurVormerkung := by decide
+/-- Hilfssatz: Der Tag selbst liegt vor jedem späteren Jahrestag. -/
+theorem lt_selbst_jahrestag (a : Datum) (ha : a.gueltig = true) (n : Nat) (h : 0 < n) :
+    Datum.lt a (Datum.plusJahre a n) = true := by
+  simp only [Datum.lt, plusJahre_jahr a _ ha, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq]
+  omega
 
-/-- Ein ‚früheres‘ Delikt, das nach dem neuen liegt (`t < p`), löst das Zwei-Jahres-Fenster nie aus. **Grenze des Modells:** Die Liste `fruehere` setzt die zeitliche Reihenfolge voraus und prüft sie nicht;
-    das Modell setzt sie voraus (eigene Annahme dieses Moduls, siehe Modulkopf). -/
-theorem fruehere_nach_neuem_ohne_wirkung (p t : Nat) (h : t < p) :
-    zweiteImFenster { fruehere := [p] } t = false := by
-  simp [zweiteImFenster]; omega
+/-- Am Jahrestag selbst ist der Zeitraum offen. -/
+theorem binnenW_jahrestag (a : Datum) (ha : a.gueltig = true) (n : Nat) (h : 0 < n) :
+    binnenW n a (Datum.plusJahre a n) = offen :=
+  (binnenW_offen_gdw _ _ _).2 ⟨lt_le _ _ (lt_selbst_jahrestag a ha n h), rfl⟩
 
-example : zweiteImFenster { fruehere := [10] } 5 = false := by decide
+/-- Vor dem Jahrestag und nicht vor `a` ist der Zeitraum erfüllt. -/
+theorem binnenW_davor (n : Nat) (a b : Datum) (h1 : Datum.le a b = true) (h2 : Datum.lt b (Datum.plusJahre a n) = true) :
+    binnenW n a b = ja := by
+  simp [binnenW, binnen, h1, h2]
 
-/-! ### Drei-Jahres-Fenster (§ 30a Abs 4 Satz 2, § 7 Abs 3 Z 14) -/
+/-- Vor `a` liegt nichts im Zeitraum. -/
+theorem binnenW_vorher (n : Nat) (a b : Datum) (h : Datum.lt b a = true) : binnenW n a b = nein := by
+  have h' := Datum.le_eq_false_of_lt a b h
+  simp [binnenW, binnen, h']
 
-/-- Z 14 setzt zwei frühere Delikte voraus: Bei weniger als zwei Einträgen in `fruehere` gibt es nie Z 14 (§ 7 Abs 3 Z 14: „bereits zwei oder mehrere … Eintragungen“). Folgt aus der Definition von `paare`, ausgewiesen. -/
-theorem dritte_braucht_zwei (r : Register) (t : Nat) (h : r.fruehere.length < 2) :
-    dritteImFenster r t = false := by
-  obtain ⟨l⟩ := r
+/-! ### Zwei-Jahres-Zeitraum (§ 30a Abs 4 Satz 1, § 30b Abs 1 Z 2) -/
+
+/-- Hilfssatz: `irgendeine` ist genau dann `ja`, wenn ein Glied `ja` ist. -/
+theorem irgendeine_ja_iff (l : List Wertung) : irgendeine l = ja ↔ ja ∈ l := by
+  induction l with
+  | nil => simp [irgendeine]
+  | cons x xs ih =>
+    have h : irgendeine (x :: xs) = oder x (irgendeine xs) := rfl
+    rw [h, List.mem_cons, ← ih]
+    cases x <;> cases irgendeine xs <;> simp [oder]
+
+/-- § 30a Abs 4 Satz 1, § 30b Abs 1 Z 2: Die zweite Vormerkung steht genau dann fest, wenn ein früheres Delikt nach jeder Lesart binnen zwei Jahren liegt
+    (reine Entfaltung von `zweiteW`, ausgewiesen). -/
+theorem zweite_gdw (r : Register) (t : Datum) :
+    zweiteW r t = ja ↔ ∃ p ∈ r.fruehere, und (ofBool (erfasst p)) (binnenW 2 p t) = ja := by
+  simp [zweiteW, irgendeine_ja_iff, List.mem_map]
+
+/-- Hilfssatz: ein früheres Delikt allein. -/
+theorem zweite_eins (p t : Datum) (hp : erfasst p = true) : zweiteW { fruehere := [p] } t = binnenW 2 p t := by
+  show oder (und (ofBool (erfasst p)) (binnenW 2 p t)) nein = binnenW 2 p t
+  rw [hp]
+  cases binnenW 2 p t <;> rfl
+
+/-- **Grenzen des Zwei-Jahres-Zeitraums** für jedes erfasste, gültige frühere Delikt `p`: am selben Tag die zweite Vormerkung, am zweiten
+    Jahrestag offen, danach und davor nicht. -/
+theorem zweite_grenzen (p : Datum) (hp : p.gueltig = true) (he : erfasst p = true) :
+    zweiteW { fruehere := [p] } p = ja ∧ zweiteW { fruehere := [p] } (Datum.plusJahre p 2) = offen ∧
+    (∀ t, Datum.lt (Datum.plusJahre p 2) t = true → zweiteW { fruehere := [p] } t = nein) ∧
+    (∀ t, Datum.lt t p = true → zweiteW { fruehere := [p] } t = nein) := by
+  have hle : Datum.le p p = true := by simp [Datum.le]
+  refine ⟨?_, ?_, fun t h => ?_, fun t h => ?_⟩
+  · rw [zweite_eins p _ he, binnenW_davor 2 p p hle (lt_selbst_jahrestag p hp 2 (by omega))]
+  · rw [zweite_eins p _ he, binnenW_jahrestag p hp 2 (by omega)]
+  · rw [zweite_eins p _ he, binnenW_nein_nach 2 p t h]
+  · rw [zweite_eins p _ he, binnenW_vorher 2 p t h]
+
+example : zweiteW { fruehere := [⟨2027, 1, 15⟩] } ⟨2029, 1, 14⟩ = ja ∧ zweiteW { fruehere := [⟨2027, 1, 15⟩] } ⟨2029, 1, 16⟩ = nein := by decide
+
+/-- Ein früheres Delikt `p` (nichts angeordnet, keine Tateinheit, keine Nachschulung): besondere Maßnahme, wenn `p` nach jeder Lesart binnen zwei
+    Jahren liegt, die reine Vormerkung, wenn nach keiner, sonst offen (§ 30a Abs 1; § 30b Abs 1 Z 2 mit Abs 4). -/
+theorem ein_fruehere_folge (p t : Datum) (hp : erfasst p = true) (ht : erfasst t = true) :
+    folge { fruehere := [p] } { datum := t } =
+      match binnenW 2 p t with
+      | ja => .besondereMassnahme
+      | nein => .nurVormerkung
+      | offen => .offen := by
+  have h14 : dritteW { fruehere := [p] } t = nein := by
+    simp [dritteW, paare, irgendeine]
+  simp only [folge, ht, ite_true, h14, zweite_eins p t hp]
+  cases binnenW 2 p t <;> decide
+
+/-! ### Drei-Jahres-Zeitraum (§ 30a Abs 4 Satz 2, § 7 Abs 3 Z 14) -/
+
+/-- Z 14 setzt zwei frühere Delikte voraus (§ 7 Abs 3 Z 14: „bereits zwei oder mehrere […] Eintragungen“). Folgt aus der Definition von `paare`, ausgewiesen. -/
+theorem dritte_braucht_zwei (r : Register) (t : Datum) (h : r.fruehere.length < 2) : dritteW r t = nein := by
+  obtain ⟨l, _⟩ := r
   match l, h with
-  | [], _ => simp [dritteImFenster, paare]
-  | [_], _ => simp [dritteImFenster, paare]
+  | [], _ => simp [dritteW, paare, irgendeine]
+  | [_], _ => simp [dritteW, paare, irgendeine]
 
-example : dritteImFenster { fruehere := [0] } 12 = false ∧ dritteImFenster {} 12 = false := by decide
+/-- Z 14 bei genau zwei früheren Delikten: `z14W` mit dem früheren zuerst. Reine Entfaltung, ausgewiesen. -/
+theorem dritte_zwei (a b t : Datum) :
+    dritteW { fruehere := [a, b] } t = if Datum.le a b then z14W a b t else z14W b a t := by
+  have h : ∀ x : Wertung, oder x nein = x := by intro x; cases x <;> rfl
+  by_cases hab : Datum.le a b = true
+  · simp [dritteW, paare, irgendeine, hab, h]
+  · simp [dritteW, paare, irgendeine, hab, h]
 
-/-- Z 14 bei genau zwei früheren Delikten `a`, `b` (in beliebiger Reihenfolge): Das spätere liegt höchstens 24 Monate nach dem früheren (Zwei-Jahres-Fenster, in dem das zweite Delikt liegt),
-    das neue Delikt nicht vor dem späteren und höchstens 36 Monate nach dem früheren (Verlängerung auf drei Jahre, § 30a Abs 4 Satz 2). Reine Entfaltung der Definition
-    `dritteImFenster` für zwei Einträge, ausgewiesen; sie macht sichtbar, dass das Fenster am früheren Delikt hängt (Lesart des Grundmoduls). -/
-theorem dritte_zwei_gdw (a b t : Nat) :
-    dritteImFenster { fruehere := [a, b] } t = true ↔
-      max a b ≤ min a b + 24 ∧ max a b ≤ t ∧ t ≤ min a b + 36 := by
-  simp [dritteImFenster, paare, and_assoc]
+/-- **Grenzen des Drei-Jahres-Zeitraums** (erstes Delikt `a` ab dem 1. März 2011, zweites `b` vor dem zweiten Jahrestag): Ein drittes Delikt `c`
+    nicht vor `b` und vor dem dritten Jahrestag ist Z 14, am dritten Jahrestag ist es offen, danach nicht. -/
+theorem dritte_grenzen (a b : Datum) (ha : a.gueltig = true) (he : erfasst a = true) (h2011 : Datum.le dreiJahreAb a = true)
+    (hab : Datum.le a b = true) (hb : Datum.lt b (Datum.plusJahre a 2) = true) :
+    (∀ c, Datum.le b c = true → Datum.lt c (Datum.plusJahre a 3) = true → dritteW { fruehere := [a, b] } c = ja) ∧
+    dritteW { fruehere := [a, b] } (Datum.plusJahre a 3) = offen ∧
+    (∀ c, Datum.lt (Datum.plusJahre a 3) c = true → dritteW { fruehere := [a, b] } c = nein) := by
+  have h2 : binnenW 2 a b = ja := binnenW_davor 2 a b hab hb
+  have hv : ∀ c, verlaengerung a c = ja := fun c => by simp [verlaengerung, h2011]
+  have hd : ∀ c, dritteW { fruehere := [a, b] } c = z14W a b c := fun c => by simp [dritte_zwei, hab]
+  have h23 := lt_jahrestage a ha 2 3 (by omega)
+  refine ⟨fun c hbc hc => ?_, ?_, fun c hc => ?_⟩
+  · have h3 : binnenW 3 a c = ja := binnenW_davor 3 a c (le_trans a b c hab hbc) hc
+    rw [hd]; unfold z14W
+    rw [he, hbc, h2, hv, h3]
+    cases binnenW 2 a c <;> rfl
+  · have hbc : Datum.le b (Datum.plusJahre a 3) = true := lt_le _ _ (lt_trans _ _ _ hb h23)
+    rw [hd]; unfold z14W
+    rw [he, hbc, h2, hv, binnenW_nein_nach 2 a _ h23, binnenW_jahrestag a ha 3 (by omega)]
+    rfl
+  · have h3 : binnenW 3 a c = nein := binnenW_nein_nach 3 a c hc
+    have h2c : binnenW 2 a c = nein := binnenW_nein_nach 2 a c (lt_trans _ _ _ h23 hc)
+    rw [hd]; unfold z14W
+    rw [h3, h2c, hv]
+    cases ofBool (erfasst a && Datum.le b c) <;> cases binnenW 2 a b <;> rfl
 
-/-- Scharfe Grenzen des Drei-Jahres-Fensters im Monatsraster (für jedes `a ≤ b ≤ a + 24`): Der Monat `a + 36` ist noch Z 14 (wenn `b ≤ a + 36`, hier immer), `a + 37` nicht mehr. -/
-theorem dritte_grenzen (a b : Nat) (hab : a ≤ b) (hb : b ≤ a + 24) :
-    dritteImFenster { fruehere := [a, b] } (a + 36) = true ∧ dritteImFenster { fruehere := [a, b] } (a + 37) = false := by
-  refine ⟨?_, ?_⟩ <;> simp [dritteImFenster, paare] <;> omega
+/-- Liegt das zweite Delikt nach dem zweiten Jahrestag des ersten, gibt es nie Z 14, an keinem Tag (§ 30a Abs 4 Satz 2). -/
+theorem dritte_nie_bei_langem_abstand (a b t : Datum) (hab : Datum.le a b = true)
+    (h : Datum.lt (Datum.plusJahre a 2) b = true) : dritteW { fruehere := [a, b] } t = nein := by
+  simp only [dritte_zwei, hab, ite_true]
+  unfold z14W
+  rw [binnenW_nein_nach 2 a b h]
+  cases ofBool (erfasst a && Datum.le b t) <;> rfl
 
-/-- Liegen die beiden früheren Delikte mehr als 24 Monate auseinander, gibt es nie Z 14, zu keinem Monat (das Zwei-Jahres-Fenster des zweiten Delikts fehlt, § 30a Abs 4 Satz 2). -/
-theorem dritte_nie_bei_langem_abstand (a b t : Nat) (h : a + 24 < b) :
-    dritteImFenster { fruehere := [a, b] } t = false := by
-  simp [dritteImFenster, paare]; omega
+example : dritteW { fruehere := [⟨2027, 1, 15⟩, ⟨2029, 2, 1⟩] } ⟨2029, 3, 1⟩ = nein ∧
+    dritteW { fruehere := [⟨2027, 1, 15⟩, ⟨2029, 1, 15⟩] } ⟨2030, 1, 14⟩ = offen := by decide
 
-example : dritteImFenster { fruehere := [0, 26] } 30 = false ∧ dritteImFenster { fruehere := [0, 24] } 36 = true ∧ dritteImFenster { fruehere := [0, 24] } 37 = false ∧
-    dritteImFenster { fruehere := [12, 24] } 48 = true ∧ dritteImFenster { fruehere := [12, 24] } 49 = false ∧
-    dritteImFenster { fruehere := [0, 25] } 30 = false := by decide
-
-/-- Grenze der Ordnung: Z 14 kann gelten, ohne dass das Delikt eine ‚zweite Vormerkung‘ im Zwei-Jahres-Fenster wäre. Zwei frühere Delikte im Monat 0, ein neues im Monat 36:
-    Z 14 (Drei-Jahres-Fenster, weil das zweite Delikt innerhalb der ersten zwei Jahre liegt), aber `zweiteImFenster` ist falsch. Die Eigenschaft, dass Z 14 die zweite Vormerkung impliziert, gilt im Modell **nicht**. -/
+/-- Grenze der Ordnung: Z 14 kann gelten, ohne dass das Delikt eine zweite Vormerkung im Zwei-Jahres-Zeitraum wäre. Zwei Delikte am 15. 1. 2027,
+    ein drittes am 15. 6. 2029. Die Eigenschaft, dass Z 14 die zweite Vormerkung impliziert, gilt im Modell **nicht**. -/
 theorem z14_ohne_zweite :
-    dritteImFenster { fruehere := [0, 0] } 36 = true ∧ zweiteImFenster { fruehere := [0, 0] } 36 = false ∧
-    folge { fruehere := [0, 0] } { monat := 36 } = .bestimmteTatsacheZ14 := by
+    dritteW { fruehere := [⟨2027, 1, 15⟩, ⟨2027, 1, 15⟩] } ⟨2029, 6, 15⟩ = ja ∧
+    zweiteW { fruehere := [⟨2027, 1, 15⟩, ⟨2027, 1, 15⟩] } ⟨2029, 6, 15⟩ = nein ∧
+    folge { fruehere := [⟨2027, 1, 15⟩, ⟨2027, 1, 15⟩] } { datum := ⟨2029, 6, 15⟩ } = .bestimmteTatsacheZ14 := by
   decide
 
 /-! ### Vorrang der Folgen (§ 30b Abs 2 Z 1, § 7 Abs 3 Z 14 und 15) -/
 
 set_option synthInstance.maxSize 1024 in
-/-- Hilfssatz über `folgeAus` für alle 32 Belegungen: Z 14 genau bei `z14`; Z 15 genau bei `¬z14 ∧ z15`; die reine Vormerkung genau, wenn alle vier Bedingungen fehlen; besondere Maßnahme und Abstand
-    teilen sich die Mitte nach `abstand`. -/
-private theorem folgeAus_gdw : ∀ z14 z15 tateinheit zweite abstand : Bool,
-    (folgeAus z14 z15 tateinheit zweite abstand = .bestimmteTatsacheZ14 ↔ z14 = true) ∧
-    (folgeAus z14 z15 tateinheit zweite abstand = .bestimmteTatsacheZ15 ↔ z14 = false ∧ z15 = true) ∧
-    (folgeAus z14 z15 tateinheit zweite abstand = .nurVormerkung ↔
-      z14 = false ∧ z15 = false ∧ tateinheit = false ∧ zweite = false) ∧
-    (folgeAus z14 z15 tateinheit zweite abstand = .besondereMassnahme ↔
-      z14 = false ∧ z15 = false ∧ (tateinheit = true ∨ zweite = true) ∧ abstand = false) ∧
-    (folgeAus z14 z15 tateinheit zweite abstand = .abstandVonMassnahme ↔
-      z14 = false ∧ z15 = false ∧ (tateinheit = true ∨ zweite = true) ∧ abstand = true) := by
-  decide
+/-- Hilfssatz über `folgeW` für alle Belegungen. -/
+private theorem folgeW_gdw : ∀ (z14 : Wertung) (z15 tat : Bool) (zweite : Wertung) (abstand : Bool),
+    (folgeW z14 z15 tat zweite abstand = .bestimmteTatsacheZ14 ↔ z14 = ja) ∧
+    (folgeW z14 z15 tat zweite abstand = .bestimmteTatsacheZ15 ↔ z14 = nein ∧ z15 = true) ∧
+    (folgeW z14 z15 tat zweite abstand = .nurVormerkung ↔ z14 = nein ∧ z15 = false ∧ tat = false ∧ zweite = nein) ∧
+    (folgeW z14 z15 tat zweite abstand = .besondereMassnahme ↔
+      z14 = nein ∧ z15 = false ∧ (tat = true ∨ zweite = ja) ∧ abstand = false) ∧
+    (folgeW z14 z15 tat zweite abstand = .abstandVonMassnahme ↔
+      z14 = nein ∧ z15 = false ∧ (tat = true ∨ zweite = ja) ∧ abstand = true) := by
+  intro z14 z15 tat zweite abstand
+  cases z14 <;> cases z15 <;> cases tat <;> cases zweite <;> cases abstand <;> decide
 
 set_option synthInstance.maxSize 1024 in
-/-- Hilfssatz: Ein angeordneter Abstand (`abstand = true`) verwandelt nur die besondere Maßnahme in den Abstand, sonst ändert er nichts (für jeden Ausgangswert von `abstand`). -/
-private theorem folgeAus_abstand : ∀ z14 z15 tateinheit zweite abstand : Bool,
-    folgeAus z14 z15 tateinheit zweite true =
-      if folgeAus z14 z15 tateinheit zweite abstand = .besondereMassnahme then .abstandVonMassnahme
-      else folgeAus z14 z15 tateinheit zweite abstand := by
-  decide
+/-- Hilfssatz: Ein angeordneter Abstand verwandelt nur die besondere Maßnahme in den Abstand. -/
+private theorem folgeW_abstand : ∀ (z14 : Wertung) (z15 tat : Bool) (zweite : Wertung) (abstand : Bool),
+    folgeW z14 z15 tat zweite true =
+      if folgeW z14 z15 tat zweite abstand = .besondereMassnahme then .abstandVonMassnahme
+      else folgeW z14 z15 tat zweite abstand := by
+  intro z14 z15 tat zweite abstand
+  cases z14 <;> cases z15 <;> cases tat <;> cases zweite <;> cases abstand <;> decide
+
+/-- Z 14 steht genau dann fest, wenn es nach jeder Lesart zutrifft; es setzt sich gegen Z 15, Tateinheit und Nachschulung durch (§ 30b Abs 2 Z 1). -/
+theorem folge_z14_gdw (r : Register) (d : NeuesDelikt) (he : erfasst d.datum = true) :
+    folge r d = .bestimmteTatsacheZ14 ↔ dritteW r d.datum = ja := by
+  simp only [folge, he, ite_true]
+  exact (folgeW_gdw _ _ _ _ _).1
+
+/-- Z 15 genau dann, wenn Z 14 nach keiner Lesart vorliegt und schon eine besondere Maßnahme angeordnet oder davon Abstand genommen wurde. -/
+theorem folge_z15_gdw (r : Register) (d : NeuesDelikt) (he : erfasst d.datum = true) :
+    folge r d = .bestimmteTatsacheZ15 ↔ dritteW r d.datum = nein ∧ r.massnahmeBereits = true := by
+  simp only [folge, he, ite_true]
+  exact (folgeW_gdw _ _ _ _ _).2.1
+
+/-- Die reine Vormerkung genau dann, wenn nach keiner Lesart Z 14 oder die zweite Vormerkung vorliegt, keine Maßnahme angeordnet war und keine Tateinheit vorliegt. -/
+theorem folge_nur_vormerkung_gdw (r : Register) (d : NeuesDelikt) (he : erfasst d.datum = true) :
+    folge r d = .nurVormerkung ↔
+      dritteW r d.datum = nein ∧ r.massnahmeBereits = false ∧ d.mehrereInTateinheit = false ∧ zweiteW r d.datum = nein := by
+  simp only [folge, he, ite_true]
+  exact (folgeW_gdw _ _ _ _ _).2.2.1
+
+/-- Die Mitte: Z 14 nach keiner Lesart, keine frühere Maßnahme, Tateinheit oder eine feststehende zweite Vormerkung: besondere Maßnahme, außer es wird eine
+    Nachschulung oder begleitende Maßnahme angeordnet; dann Abstand (§ 30b Abs 2 Z 2 und 3). -/
+theorem folge_massnahme_gdw (r : Register) (d : NeuesDelikt) (he : erfasst d.datum = true) :
+    (folge r d = .besondereMassnahme ↔
+      dritteW r d.datum = nein ∧ r.massnahmeBereits = false ∧ (d.mehrereInTateinheit = true ∨ zweiteW r d.datum = ja) ∧
+      d.nachschulungAngeordnet = false ∧ d.begleitendeMassnahme = false) ∧
+    (folge r d = .abstandVonMassnahme ↔
+      dritteW r d.datum = nein ∧ r.massnahmeBereits = false ∧ (d.mehrereInTateinheit = true ∨ zweiteW r d.datum = ja) ∧
+      (d.nachschulungAngeordnet = true ∨ d.begleitendeMassnahme = true)) := by
+  have h := folgeW_gdw (dritteW r d.datum) r.massnahmeBereits d.mehrereInTateinheit (zweiteW r d.datum)
+    (d.nachschulungAngeordnet || d.begleitendeMassnahme)
+  simp only [Bool.or_eq_false_iff, Bool.or_eq_true] at h
+  simp only [folge, he, ite_true]
+  exact ⟨h.2.2.2.1, h.2.2.2.2⟩
+
+example : folge { fruehere := [⟨2027, 1, 15⟩], massnahmeBereits := true } { datum := ⟨2028, 1, 15⟩, nachschulungAngeordnet := true } = .bestimmteTatsacheZ15 ∧
+    folge { fruehere := [⟨2027, 1, 15⟩, ⟨2027, 6, 1⟩], massnahmeBereits := true } { datum := ⟨2028, 1, 15⟩, nachschulungAngeordnet := true } = .bestimmteTatsacheZ14 ∧
+    folge { fruehere := [⟨2027, 1, 15⟩] } { datum := ⟨2028, 1, 15⟩, nachschulungAngeordnet := true } = .abstandVonMassnahme ∧
+    folge { fruehere := [⟨2027, 1, 15⟩] } { datum := ⟨2028, 1, 15⟩, begleitendeMassnahme := true } = .abstandVonMassnahme ∧
+    folge { fruehere := [⟨2027, 1, 15⟩] } { datum := ⟨2028, 1, 15⟩ } = .besondereMassnahme ∧
+    folge { fruehere := [⟨2027, 1, 15⟩] } { datum := ⟨2029, 1, 15⟩, nachschulungAngeordnet := true } = .offen ∧
+    folge { fruehere := [⟨2027, 1, 15⟩] } { datum := ⟨2029, 1, 15⟩, mehrereInTateinheit := true } = .besondereMassnahme := by decide
+
+/-- Eine Nachschulung (§ 30b Abs 2 Z 2) ändert die Folge nur dort, wo sonst eine besondere Maßnahme angeordnet würde, und dann in den Abstand von ihr. -/
+theorem nachschulung_aendert_nur_massnahme (r : Register) (d : NeuesDelikt) :
+    folge r { d with nachschulungAngeordnet := true } =
+      if folge r d = .besondereMassnahme then .abstandVonMassnahme else folge r d := by
+  unfold folge
+  by_cases h : erfasst d.datum = true
+  · simp only [h, ite_true, Bool.true_or]
+    exact folgeW_abstand _ _ _ _ _
+  · simp [h]
+
+/-- Dasselbe für die begleitende Maßnahme nach § 24 Abs 3 (§ 30b Abs 2 Z 3). -/
+theorem begleitend_aendert_nur_massnahme (r : Register) (d : NeuesDelikt) :
+    folge r { d with begleitendeMassnahme := true } =
+      if folge r d = .besondereMassnahme then .abstandVonMassnahme else folge r d := by
+  unfold folge
+  by_cases h : erfasst d.datum = true
+  · simp only [h, ite_true, Bool.or_true]
+    exact folgeW_abstand _ _ _ _ _
+  · simp [h]
 
 set_option synthInstance.maxSize 1024 in
 /-- Hilfssatz: Der Rang wächst nie, wenn `tateinheit` zusätzlich erfüllt ist. -/
@@ -180,162 +314,61 @@ private theorem folgeAus_rang_mono_z15 : ∀ z14 tateinheit zweite abstand : Boo
     (folgeAus z14 false tateinheit zweite abstand).rang ≤ (folgeAus z14 true tateinheit zweite abstand).rang := by
   decide
 
-/-- Z 14 genau dann, wenn die Dritte-im-Fenster-Bedingung gilt; sie setzt sich gegen Z 15, Tateinheit und Nachschulung durch (§ 30b Abs 2 Z 1). Folgt aus der Definition `folgeAus` (Fallunterscheidung), ausgewiesen. -/
-theorem folge_z14_gdw (r : Register) (d : NeuesDelikt) :
-    folge r d = .bestimmteTatsacheZ14 ↔ dritteImFenster r d.monat = true :=
-  (folgeAus_gdw _ _ _ _ _).1
-
-/-- Z 15 genau dann, wenn kein Z 14 vorliegt und schon eine besondere Maßnahme angeordnet wurde oder davon Abstand genommen wurde (`massnahmeBereits`). Folgt aus der Definition `folgeAus`, ausgewiesen. -/
-theorem folge_z15_gdw (r : Register) (d : NeuesDelikt) :
-    folge r d = .bestimmteTatsacheZ15 ↔ dritteImFenster r d.monat = false ∧ r.massnahmeBereits = true :=
-  (folgeAus_gdw _ _ _ _ _).2.1
-
-/-- Die reine Vormerkung genau dann, wenn weder Z 14 noch Z 15 noch Tateinheit noch zweite Vormerkung vorliegt. Folgt aus der Definition `folgeAus`, ausgewiesen. -/
-theorem folge_nur_vormerkung_gdw (r : Register) (d : NeuesDelikt) :
-    folge r d = .nurVormerkung ↔
-      dritteImFenster r d.monat = false ∧ r.massnahmeBereits = false ∧
-      d.mehrereInTateinheit = false ∧ zweiteImFenster r d.monat = false :=
-  (folgeAus_gdw _ _ _ _ _).2.2.1
-
-/-- Die Mitte: Ohne Z 14 und Z 15 führt Tateinheit oder die zweite Vormerkung zu einer besonderen Maßnahme, außer es wird eine Nachschulung oder eine begleitende Maßnahme angeordnet; dann Abstand (§ 30b Abs 2 Z 2 und 3). Folgt aus der Definition `folgeAus`, ausgewiesen. -/
-theorem folge_massnahme_gdw (r : Register) (d : NeuesDelikt) :
-    (folge r d = .besondereMassnahme ↔
-      dritteImFenster r d.monat = false ∧ r.massnahmeBereits = false ∧
-      (d.mehrereInTateinheit = true ∨ zweiteImFenster r d.monat = true) ∧
-      d.nachschulungAngeordnet = false ∧ d.begleitendeMassnahme = false) ∧
-    (folge r d = .abstandVonMassnahme ↔
-      dritteImFenster r d.monat = false ∧ r.massnahmeBereits = false ∧
-      (d.mehrereInTateinheit = true ∨ zweiteImFenster r d.monat = true) ∧
-      (d.nachschulungAngeordnet = true ∨ d.begleitendeMassnahme = true)) := by
-  have h := folgeAus_gdw (dritteImFenster r d.monat) r.massnahmeBereits d.mehrereInTateinheit
-    (zweiteImFenster r d.monat) (d.nachschulungAngeordnet || d.begleitendeMassnahme)
-  simp only [Bool.or_eq_false_iff, Bool.or_eq_true] at h
-  exact ⟨by simpa [folge, and_assoc] using h.2.2.2.1, by simpa [folge] using h.2.2.2.2⟩
-
-example : folge { fruehere := [0], massnahmeBereits := true } { monat := 12, nachschulungAngeordnet := true } = .bestimmteTatsacheZ15 ∧
-    folge { fruehere := [0, 5], massnahmeBereits := true } { monat := 12, nachschulungAngeordnet := true } = .bestimmteTatsacheZ14 ∧
-    folge { fruehere := [0] } { monat := 12, nachschulungAngeordnet := true } = .abstandVonMassnahme ∧
-    folge { fruehere := [0] } { monat := 12, begleitendeMassnahme := true } = .abstandVonMassnahme ∧
-    folge { fruehere := [0] } { monat := 12 } = .besondereMassnahme ∧
-    folge {} { monat := 12 } = .nurVormerkung := by decide
-
-/-- Eine Nachschulung (§ 30b Abs 2 Z 2) ändert die Folge nur dort, wo sonst eine besondere Maßnahme angeordnet würde, und dann in den Abstand von ihr; in allen anderen Fällen (Z 14, Z 15, reine Vormerkung) bleibt die Folge gleich. -/
-theorem nachschulung_aendert_nur_massnahme (r : Register) (d : NeuesDelikt) :
-    folge r { d with nachschulungAngeordnet := true } =
-      if folge r d = .besondereMassnahme then .abstandVonMassnahme else folge r d := by
-  unfold folge
-  simp only [Bool.true_or]
-  exact folgeAus_abstand _ _ _ _ _
-
-/-- Dasselbe für die begleitende Maßnahme nach § 24 Abs 3 (§ 30b Abs 2 Z 3). -/
-theorem begleitend_aendert_nur_massnahme (r : Register) (d : NeuesDelikt) :
-    folge r { d with begleitendeMassnahme := true } =
-      if folge r d = .besondereMassnahme then .abstandVonMassnahme else folge r d := by
-  unfold folge
-  simp only [Bool.or_true]
-  exact folgeAus_abstand _ _ _ _ _
-
-/-- Tateinheit (§ 30a Abs 3, § 30b Abs 1 Z 1) macht die Folge nie milder, gemessen nach `Folge.rang` (der Abstand und die Maßnahme stehen dort gleich). -/
+/-- Tateinheit (§ 30a Abs 3, § 30b Abs 1 Z 1) macht weder die untere noch die obere Grenze milder. -/
 theorem tateinheit_nie_milder (r : Register) (d : NeuesDelikt) :
-    (folge r d).rang ≤ (folge r { d with mehrereInTateinheit := true }).rang := by
-  obtain ⟨m, ti, n, b⟩ := d
+    (unten r d).rang ≤ (unten r { d with mehrereInTateinheit := true }).rang ∧
+    (oben r d).rang ≤ (oben r { d with mehrereInTateinheit := true }).rang := by
+  obtain ⟨t, ti, n, b⟩ := d
   cases ti
-  · unfold folge
-    exact folgeAus_rang_mono_tateinheit _ _ _ _
-  · exact Nat.le_refl _
+  · exact ⟨folgeAus_rang_mono_tateinheit _ _ _ _, folgeAus_rang_mono_tateinheit _ _ _ _⟩
+  · exact ⟨Nat.le_refl _, Nat.le_refl _⟩
 
-/-- Eine schon angeordnete (oder unterlassene) besondere Maßnahme (`massnahmeBereits`, § 7 Abs 3 Z 15) macht die Folge nie milder, gemessen nach `Folge.rang`. -/
+/-- Eine schon angeordnete (oder unterlassene) besondere Maßnahme (`massnahmeBereits`) macht weder die untere noch die obere Grenze milder. -/
 theorem massnahme_bereits_nie_milder (r : Register) (d : NeuesDelikt) :
-    (folge r d).rang ≤ (folge { r with massnahmeBereits := true } d).rang := by
+    (unten r d).rang ≤ (unten { r with massnahmeBereits := true } d).rang ∧
+    (oben r d).rang ≤ (oben { r with massnahmeBereits := true } d).rang := by
   obtain ⟨f, mb⟩ := r
   cases mb
-  · unfold folge
-    exact folgeAus_rang_mono_z15 _ _ _ _
-  · exact Nat.le_refl _
+  · exact ⟨folgeAus_rang_mono_z15 _ _ _ _, folgeAus_rang_mono_z15 _ _ _ _⟩
+  · exact ⟨Nat.le_refl _, Nat.le_refl _⟩
 
-example : (folge { fruehere := [0] } { monat := 30 }).rang = 0 ∧
-    (folge { fruehere := [0] } { monat := 30, mehrereInTateinheit := true }).rang = 1 ∧
-    (folge { fruehere := [0], massnahmeBereits := true } { monat := 30 }).rang = 2 := by decide
-
-/-- Z 15 hat im Modell kein Zeitfenster: Mit `massnahmeBereits` und leerer Liste ist es zu jedem Monat Z 15 (**Grenze des Modells**, siehe Kopf). -/
-theorem z15_ohne_fenster (t : Nat) :
-    folge { massnahmeBereits := true } { monat := t } = .bestimmteTatsacheZ15 := by
-  rw [folge_z15_gdw]
+/-- Z 15 hat im Modell kein Zeitfenster: Mit `massnahmeBereits` und leerer Liste ist es an jedem erfassten Tag Z 15 (**Grenze des Modells**, siehe Kopf). -/
+theorem z15_ohne_fenster (t : Datum) (ht : erfasst t = true) :
+    folge { massnahmeBereits := true } { datum := t } = .bestimmteTatsacheZ15 := by
+  rw [folge_z15_gdw _ _ ht]
   exact ⟨dritte_braucht_zwei _ _ (by simp), rfl⟩
 
-example : folge { massnahmeBereits := true } { monat := 1000 } = .bestimmteTatsacheZ15 := z15_ohne_fenster 1000
+example : folge { massnahmeBereits := true } { datum := ⟨2099, 1, 1⟩ } = .bestimmteTatsacheZ15 := z15_ohne_fenster _ (by decide)
 
-/-- Beispiele mit drei und zwei früheren Delikten, auch die Untergrenze (`t = max a b`) und der Monat davor sowie das Folge-Ergebnis zu `[0, 25]`. -/
+/-- Beispiele mit drei und zwei früheren Delikten, auch mit dem Jahrestag. -/
 theorem dritte_drei_fruehere :
-    folge { fruehere := [0, 24, 30] } { monat := 36 } = .bestimmteTatsacheZ14 ∧
-    folge { fruehere := [0, 24, 30] } { monat := 60 } = .bestimmteTatsacheZ14 ∧
-    folge { fruehere := [0, 24, 30] } { monat := 61 } = .nurVormerkung ∧
-    folge { fruehere := [0, 24] } { monat := 37 } = .besondereMassnahme ∧
-    folge { fruehere := [0, 24] } { monat := 24 } = .bestimmteTatsacheZ14 ∧
-    folge { fruehere := [0, 24] } { monat := 23 } = .besondereMassnahme ∧
-    folge { fruehere := [0, 25] } { monat := 30 } = .besondereMassnahme ∧
-    folge { fruehere := [10, 20] } { monat := 5 } = .nurVormerkung := by
+    folge { fruehere := [⟨2027, 1, 15⟩, ⟨2029, 1, 14⟩, ⟨2029, 7, 1⟩] } { datum := ⟨2030, 1, 14⟩ } = .bestimmteTatsacheZ14 ∧
+    folge { fruehere := [⟨2027, 1, 15⟩, ⟨2029, 1, 14⟩] } { datum := ⟨2030, 1, 14⟩ } = .bestimmteTatsacheZ14 ∧
+    folge { fruehere := [⟨2027, 1, 15⟩, ⟨2029, 1, 14⟩] } { datum := ⟨2030, 1, 16⟩ } = .besondereMassnahme ∧
+    folge { fruehere := [⟨2027, 1, 15⟩, ⟨2029, 1, 16⟩] } { datum := ⟨2029, 7, 1⟩ } = .besondereMassnahme ∧
+    folge { fruehere := [⟨2027, 6, 1⟩, ⟨2027, 1, 15⟩] } { datum := ⟨2027, 1, 10⟩ } = .nurVormerkung := by
   decide
 
-/-! ### Zeitverschiebung und Ende der Fenster -/
+/-! ### Ende der Fenster -/
 
-/-- Alle Monate eines Registers um `k` verschoben. -/
-def verschiebe (r : Register) (k : Nat) : Register :=
-  { r with fruehere := r.fruehere.map (· + k) }
-
-private theorem paare_map (k : Nat) : ∀ l : List Nat,
-    paare (l.map (· + k)) = (paare l).map (fun p => (p.1 + k, p.2 + k))
-  | [] => rfl
-  | x :: xs => by
-    simp only [List.map_cons, paare, paare_map k xs, List.map_append, List.map_map]
-    congr 1
-    apply List.map_congr_left
-    intro y _
-    simp only [Function.comp, Prod.mk.injEq]
-    omega
-
-/-- Die Fensterprüfungen hängen nur an Abständen: Alle Monate um `k` verschoben ändert `dritteImFenster` nicht. -/
-theorem dritte_zeitverschiebung (r : Register) (t k : Nat) :
-    dritteImFenster (verschiebe r k) (t + k) = dritteImFenster r t := by
-  simp only [dritteImFenster, verschiebe, paare_map, List.any_map]
-  congr 1
-  funext p
-  simp only [Function.comp]
-  rw [Bool.eq_iff_iff]
-  simp only [Bool.and_eq_true, decide_eq_true_eq]
-  omega
-
-/-- Dasselbe für `zweiteImFenster`. -/
-theorem zweite_zeitverschiebung (r : Register) (t k : Nat) :
-    zweiteImFenster (verschiebe r k) (t + k) = zweiteImFenster r t := by
-  simp only [zweiteImFenster, verschiebe, List.any_map]
-  congr 1
-  funext p
-  simp only [Function.comp]
-  rw [Bool.eq_iff_iff]
-  simp only [Bool.and_eq_true, decide_eq_true_eq]
-  omega
-
-/-- Zeitverschiebung (Eigenschaft des Monatsrasters, nicht des Rechts; der Kalender ist wegen der Monatslängen nicht verschiebungsinvariant): Verschiebt man alle früheren Delikte und das neue Delikt um dieselbe Zahl `k` von Monaten, bleibt die Folge gleich. -/
-theorem folge_zeitverschiebung (r : Register) (d : NeuesDelikt) (k : Nat) :
-    folge (verschiebe r k) { d with monat := d.monat + k } = folge r d := by
-  unfold folge
-  rw [dritte_zeitverschiebung, zweite_zeitverschiebung]
-  rfl
-
-example : folge (verschiebe { fruehere := [0, 23] } 100) { monat := 135 } = folge { fruehere := [0, 23] } { monat := 35 } ∧
-    folge { fruehere := [100, 123] } { monat := 135 } = .bestimmteTatsacheZ14 := by decide
-
-/-- Nach den Fenstern bleibt es bei der Vormerkung: Zwei frühere Delikte `a ≤ b ≤ a + 24`; liegt das neue mehr als 36 Monate nach `a` und mehr als 24 nach `b`, ist es (ohne angeordnete Maßnahme,
-    ohne Tateinheit) nur eine Vormerkung (§ 30a Abs 1 und 4). -/
-theorem nach_fenster_nur_vormerkung (a b t : Nat) (hab : a ≤ b) (hb : b ≤ a + 24) (h36 : a + 36 < t) (h24 : b + 24 < t) :
-    folge { fruehere := [a, b] } { monat := t } = .nurVormerkung := by
-  rw [folge_nur_vormerkung_gdw]
+/-- Nach den Fenstern bleibt es bei der Vormerkung: Liegt das neue Delikt nach dem dritten Jahrestag des ersten und nach dem zweiten Jahrestag des
+    zweiten, ist es (ohne angeordnete Maßnahme, ohne Tateinheit) nur eine Vormerkung (§ 30a Abs 1 und 4). -/
+theorem nach_fenster_nur_vormerkung (a b t : Datum) (ha : a.gueltig = true) (hab : Datum.le a b = true)
+    (ht : erfasst t = true) (h3 : Datum.lt (Datum.plusJahre a 3) t = true) (h2 : Datum.lt (Datum.plusJahre b 2) t = true) :
+    folge { fruehere := [a, b] } { datum := t } = .nurVormerkung := by
+  have h2a : Datum.lt (Datum.plusJahre a 2) t = true := lt_trans _ _ _ (lt_jahrestage a ha 2 3 (by omega)) h3
+  have nein2 := binnenW_nein_nach 2 a t h2a
+  have nein3 := binnenW_nein_nach 3 a t h3
+  have nein2b := binnenW_nein_nach 2 b t h2
+  rw [folge_nur_vormerkung_gdw _ _ ht]
   refine ⟨?_, rfl, rfl, ?_⟩
-  · simp [dritteImFenster, paare]; omega
-  · simp [zweiteImFenster]; omega
+  · simp only [dritte_zwei, hab, ite_true]
+    unfold z14W
+    rw [nein2, nein3]
+    cases ofBool (erfasst a && Datum.le b t) <;> cases binnenW 2 a b <;> cases verlaengerung a t <;> rfl
+  · have h : ∀ x : Wertung, und x nein = nein := by intro x; cases x <;> rfl
+    simp [zweiteW, irgendeine, nein2, nein2b, h, oder]
 
-example : folge { fruehere := [0, 23] } { monat := 48 } = .nurVormerkung ∧ folge { fruehere := [0, 12] } { monat := 37 } = .nurVormerkung ∧
-    folge { fruehere := [0, 12] } { monat := 35 } = .bestimmteTatsacheZ14 := by decide
+example : folge { fruehere := [⟨2027, 1, 15⟩, ⟨2027, 6, 1⟩] } { datum := ⟨2030, 2, 1⟩ } = .nurVormerkung := by decide
 
 end AustrianLawLean.FSG.VormerksystemAllaussagen

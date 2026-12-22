@@ -1,10 +1,11 @@
 import AustrianLawLean.TNG.Zahlung
+import AustrianLawLean.TNG.Abgrenzung
 
 /-!
 # Fragen: Timesharing und langfristige Urlaubsprodukte
 
 Beispielfragen an die Module zum Teilzeitnutzungsgesetz 2011 (`TNG/Begriffe.lean`, `TNG/Ruecktritt.lean`,
-`TNG/Zahlung.lean`). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
+`TNG/Zahlung.lean`, `TNG/Abgrenzung.lean`). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Teilzeitnutzung
@@ -83,5 +84,32 @@ open TNG.Begriffe in
 theorem frage_ferienwohnung_ein_jahr :
     imAnwendungsbereich jahresvertrag = false ∧
     imAnwendungsbereich { jahresvertrag with letzterTag := ⟨2028, 12, 31⟩ } = true := by decide
+
+open TNG.Abgrenzung in
+/-- **Frage:** Ich habe im November 2026 bei einer Verkaufsveranstaltung im Urlaubshotel, zu der mich der Verkäufer eingeladen hat, nach
+    Verkaufsgesprächen einen Timesharing-Vertrag über zehn Jahre um 15.000 Euro unterschrieben (nicht in den Geschäftsräumen
+    des Verkäufers, kein Versicherungsvertrag). Gilt für meinen Rücktritt das Fern- und Auswärtsgeschäfte-Gesetz?
+    **Antwort:** Nein, nach § 1 Abs 2 Z 9 FAGG gilt das FAGG nicht für Verträge im Geltungsbereich der Richtlinie 2008/122/EG;
+    als solcher gilt im Modell ein Vertrag im Anwendungsbereich des TNG 2011 (*Anwendung*). Es gilt das Rücktrittsrecht nach
+    § 8 Abs 1 TNG. Nach dem österreichischen Wortlaut schließt § 3 Abs 3 Z 4 KSchG (nur FAGG und VersVG) das Rücktrittsrecht
+    nach § 3 KSchG nicht aus. Ob das TNG oder die Richtlinie es verdrängt, ist nicht entschieden (im Modell eine offene Wertung,
+    siehe die nächste Frage). -/
+theorem frage_verkaufsveranstaltung_urlaub :
+    unterFagg zehnJahre true .offen = .nein ∧ tngRuecktrittsrecht zehnJahre = true ∧
+    kschgRecht zehnJahre hotelVerkauf true false .offen = .ja := by decide
+
+open TNG.Abgrenzung in
+/-- **Frage:** Derselbe Kauf, geschlossen am 1. Juni 2028. Ich habe am selben Tag das Vertragsdokument und das
+    Rücktrittsformular bekommen, die vorgeschriebenen Informationen (samt Formblatt nach § 5 Abs 2 TNG) aber nie, und auch keine
+    Urkunde mit Belehrung nach dem KSchG. Wie lange kann ich zurücktreten?
+    **Antwort:** Sicher ist nur der 15. September 2028: Bis dahin absenden. Ob danach noch etwas geht, ist offen. Nach dem TNG (§ 9 Abs 1)
+    endet die Frist bei diesem Mangel nach drei Monaten und 14 Tagen, also am 15. September 2028; nach § 3 Abs 1 KSchG wären es zwölf
+    Monate und 14 Tage (15. Juni 2029), wenn dieses Recht neben dem TNG besteht, und ob das TNG oder die Richtlinie es verdrängt, ist nicht
+    entschieden. Beide Tage sind vor einer Verschiebung über freie Tage gerechnet (beide sind Freitage). -/
+theorem frage_frist_ohne_informationen :
+    endeFuerVertrag zehnJahre hotelVerkauf true false .offen .offen
+        (TNG.Ruecktritt.fristende ohneInformationen.lage) (kschgEnde ohneInformationen none) = some .offen ∧
+    TNG.Ruecktritt.endeKumulativ ohneInformationen.lage = (⟨2028, 9, 15⟩ : Grundlagen.Datum).toTag ∧
+    kschgEnde ohneInformationen none = (⟨2029, 6, 15⟩ : Grundlagen.Datum).toTag := by decide
 
 end AustrianLawLean.Fragen.Teilzeitnutzung

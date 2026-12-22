@@ -3,7 +3,7 @@ titel: EO § 391 Abs 2 nennt „§§ 382b, 382e oder 382g Abs. 1 Z 1 bis 8“, d
 bestimmung: § 391 Abs 2 Exekutionsordnung (EO), Frist zur Einbringung der Klage bei einstweiligen Verfügungen, mit §§ 382b bis 382g EO (Schutz vor Gewalt und vor Eingriffen in die Privatsphäre)
 art: Verweis auf das falsche Ziel (Ziel nach einer Neunummerierung nicht nachgezogen)
 issue: 1010
-modul: AustrianLawLean/EO/Gewaltschutz.lean
+modul: AustrianLawLean/EO/Verfuegungsbewilligung391.lean
 kurz: Keine Klagefrist bei einstweiligen Verfügungen nach „§§ 382b, 382e oder 382g Abs. 1 Z 1 bis 8“; seit 1. 7. 2021 ist § 382e die Regel über die Dauer, § 382g hat keine Absätze, und der Schutz vor Eingriffen in die Privatsphäre steht in § 382d.
 ---
 
@@ -32,7 +32,7 @@ Der heutige § 382c hat im Anspruchssatz denselben Wortlaut wie Abs 1 des alten 
 * **§ 391 Abs 2 bis 31. 12. 2019** (`NOR12021344`, ab 1. 8. 1989): keine Ausnahme von der Klagefrist; der Absatz verlangt die Frist ohne Einschränkung.
 * **§ 391 Abs 2 vom 1. 1. 2020 bis 30. 6. 2021** (`NOR40217862`, RIS-Kopf: zuletzt geändert durch BGBl. I Nr. 105/2019): „außer bei einstweiligen Verfügungen nach §§ 382b, 382e oder 382g Abs. 1 Z 1 bis 8“. In dieser Zeit passte der Verweis: § 382b war der Schutz vor Gewalt in Wohnungen, § 382e der Allgemeine Schutz vor Gewalt, § 382g Abs 1 hatte Z 1 bis 8 (Privatsphäre). Die Fassung des § 382g von 2018 und 2019 (`NOR40202620`) hatte nur Z 1 bis 6 und regelte die Klagefrist selbst in Abs 2 („Bei einstweiligen Verfügungen nach Abs. 1 Z 1 bis 6 ist keine Frist zur Einbringung der Klage (§ 391 Abs. 2) zu bestimmen“).
 * **Ab 1. 7. 2021** (`NOR40233909`, RIS-Kopf: zuletzt geändert durch BGBl. I Nr. 86/2021): Der Wortlaut des Verweises in § 391 Abs 2 blieb gleich, die Paragraphen §§ 382c bis 382g sind neu geordnet und teilweise neu gefasst (Gesamtreform des Exekutionsrechts, GREx). Die Inkrafttretensbestimmung (`NOR40237142`, § 502 Abs 7): „Die Bestimmungen des Zweiten Abschnitts des Zweiten Teils (einstweilige Verfügungen) sind in der Fassung der GREx auf Verfahren anzuwenden, in denen der Antrag nach dem 30. Juni 2021 bei Gericht eingelangt ist“. Für früher eingebrachte Anträge steht damit ein Text zur Verfügung, in dem der Verweis stimmte; der Fund betrifft den heute für neue Anträge geltenden Text.
-* **Ursprung des Fehlers:** belegt für den Zeitpunkt (1. 7. 2021, Neunummerierung der §§ 382b bis 382g durch BGBl. I Nr. 86/2021 nach dem RIS-Kopf und § 502). Warum § 391 Abs 2 nicht mitgeändert wurde, ist nicht belegt (Materialien nicht durchgesehen). § 391 selbst trägt im RIS-Kopf BGBl. I Nr. 86/2021, wurde also bei der Reform angefasst.
+* **Ursprung des Fehlers:** am Bundesgesetzblatt belegt (BGBl. I Nr. 86/2021, Artikel zur EO, [authentische Fassung im RIS](https://www.ris.bka.gv.at/Dokumente/BgblAuth/BGBLA_2021_I_86/BGBLA_2021_I_86.pdfsig), geprüft am 22. 12. 2026). Z 344: „§ 382e erhält die Bezeichnung § 382c“; Z 346: „§ 382g erhält die Bezeichnung § 382d“. Andere Verweise zog die Novelle nach, etwa Z 357 in § 387 Abs 4 („wird das Zitat „§ 382g“ durch das Zitat „§§ 382b, 382c oder 382d“ ersetzt“) und Z 370 in § 399c. Zu § 391 ordnet sie nur eine neue Überschrift an (Z 360: „§ 391 erhält folgende Überschrift“). Der Fehler liegt also nicht im RIS, sondern im Gesetz. Warum § 391 Abs 2 ausgelassen wurde, ist nicht belegt.
 
 ## Was ungereimt ist
 
@@ -40,8 +40,8 @@ Der heutige § 382c hat im Anspruchssatz denselben Wortlaut wie Abs 1 des alten 
 
 ## Aussage der Materialien
 
-Nicht durchgesehen. Rechtsprechung: nicht ausgewertet; die RIS-Abfrage nach der Norm „EO § 391“ liefert 95 Rechtssätze und Entscheidungen bei Justiz (0 bei VwGH und VfGH), nach „EO § 382g“ 15 bei Justiz; ob eine davon den Verweis in § 391 Abs 2 nach der Neunummerierung behandelt, wurde nicht geprüft.
+Nicht durchgesehen. Rechtsprechung: Eine Entscheidung, die den überholten Verweis anspricht, ist nicht gefunden; gelesen sind die ersten zehn von 95 Rechtssätzen zu § 391 und eine Suche in den Entscheidungstexten nach § 391 Abs 2 zusammen mit § 382c (ein Treffer, OLG Innsbruck 2 R 149/26t, dort geht es um die Zuständigkeit). OGH RS0116471, zur Fassung vor der Ausnahme: »Es ist auch keine Klagefrist oder Antragsfrist für die Einleitung eines solchen Verfahrens festzusetzen.« Der Rechtssatz betrifft den Schutz vor Gewalt, heute §§ 382b und 382c.
 
 ## Was das Modell tut
 
-`EO.Gewaltschutz` modelliert die einstweiligen Verfügungen zum Schutz vor Gewalt (§§ 382b bis 382e, 382f Abs 4 EO), nicht die Klagefrist nach § 391 Abs 2. Das Modul ist also das thematisch nächste, trägt die Stelle aber nicht. Das Modell ändert den Gesetzestext nicht. Issue #1010 (gefunden mit dem Verweis-Prüfwerkzeug, Stichprobe zu #911, `reviews/2026-12-13-verweise-stichprobe.md`, Abschnitt 3 Nr. 11).
+`EO.Verfuegungsbewilligung391` rechnet beide Lesarten (`klagefrist391`): wörtlich ist heute nur noch § 382b von der Klagefrist ausgenommen, nach der alten Zählung sind es §§ 382b, 382c und 382d. Wo sie abweichen, ist das Ergebnis offen (`klagefristBeide391_gewalt_offen`); nach der Rechtsprechung (RS0116471) ist auch bei § 382c keine Frist zu setzen (`klagefristNach391`). Das Modell ändert den Gesetzestext nicht. Issue #1010 (gefunden mit dem Verweis-Prüfwerkzeug, Stichprobe zu #911, `reviews/2026-12-13-verweise-stichprobe.md`, Abschnitt 3 Nr. 11).
