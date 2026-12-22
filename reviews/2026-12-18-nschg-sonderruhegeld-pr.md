@@ -184,3 +184,17 @@ sagt nur, dass detaillierte Feststellungen erforderlich sind; dass deshalb die B
 * **Fall:** Jänner 9, Februar 4, März 8, April 5: Jänner ja (≥ 6), Februar ja (4 + 9 = 13), März ja (8), April ja (5 + 8 = 13); mit März 5: April 5 + 5 = 10, mit Februar 14 < 18, nein. 2 vH von 3.200 Euro = 64 Euro. Alle Sätze stimmen.
 
 Funde: Klasse 1: 0, Klasse 2: 1, Klasse 3: 5, Klasse 4: 12
+
+## Erledigung
+
+| Fund | Was getan wurde |
+|---|---|
+| K2-1 | Docstring und Eingabeeinheit geändert (`laermAndauerndZ4`). |
+| K3-1 | Zehntel-dB und Zehntelgrad. |
+| K3-2 | `nachtschwerarbeitsmonatW` über beide Lesarten (`nsm_lesarten_abweichung`). |
+| K3-3 | `beitragMonat` gibt `none`, wenn Abs 3 nichts sagt. |
+| K3-4 | `meldefrist` entfernt, Befund eingeschränkt. |
+| K3-5 | Ausgang `feststellungLiegtVor`, als nicht ausdrücklich geregelt beschrieben. |
+| K4-1 bis K4-3, K4-6 bis K4-12 | Docstrings, Befunde, Fragen und Fall geändert; `abs5Gesperrt` ersetzt `abs5Anwendbar`; Allsatz zur Feuerwehr. |
+| K4-4 | VwGH 2012/11/0240 und Ro 2022/12/0031 genannt. |
+| K4-5 | Als Wortlautfrage geführt. |

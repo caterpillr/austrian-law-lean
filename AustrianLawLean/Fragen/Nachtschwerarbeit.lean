@@ -46,8 +46,9 @@ open NSchG.Monat in
 /-- **Frage:** Im Vormonat habe ich an 7 Tagen Nachtschwerarbeit geleistet, in diesem Monat nur an 5. Ist dieser Monat ein
     Nachtschwerarbeitsmonat? Und wenn ich im Vormonat nur an 6 Tagen war? **Antwort:** Ja, mit 7 und 5 Tagen: Zusammen sind
     es zwölf Tage in diesem und dem unmittelbar vorangegangenen Kalendermonat (Art. XI Abs. 6). Nein, mit 6 und 5: elf Tage
-    genügen nicht, und die Achtzehn-Tage-Regel braucht 18 Tage in drei Monaten. Annahme: pflichtversichert, in den zwei Monaten davor
-    keine Nachtschwerarbeitstage (mit 7 Tagen im zweiten Monat davor wären es 18 Tage in drei Monaten und der Monat zählte), kein
+    genügen nicht, und die Achtzehn-Tage-Regel braucht 18 Tage in drei Monaten. Annahme: pflichtversichert, im Monat vor dem Vormonat keine
+    Nachtschwerarbeitstage (mit 7 solchen Tagen wären es 18 Tage in drei Monaten und der Monat zählte), keine
+    Arbeitsunterbrechung, kein
     Durchrechnungszeitraum über drei Monate, kein Ausfall nur wegen des Monatsrandes. -/
 theorem frage_nachtschwerarbeitsmonat :
     nachtschwerarbeitsmonat true false false ⟨5, 7, 0, 0, 0, 0⟩ = true ∧
@@ -56,9 +57,9 @@ theorem frage_nachtschwerarbeitsmonat :
 
 open NSchG.Monat in
 /-- **Frage:** Beträgt der Nachtschwerarbeits-Beitrag für einen Nachtschwerarbeitsmonat mit einer allgemeinen Beitragsgrundlage
-    von 3.000 Euro und einer Sonderzahlung von 1.000 Euro 80 Euro? **Antwort:** Offen. Nach dem Satz des Gesetzes (2 vH, Art. XI
-    Abs. 3, auch von den Sonderzahlungen) sind es 80 Euro. Ob eine Verordnung nach Art. XI Abs. 5 den Satz geändert hat, ist
-    nicht ermittelt. -/
+    von 3.000 Euro und einer Sonderzahlung von 1.000 Euro 80 Euro? **Antwort:** Offen. Nach dem Satz im Wortlaut des Gesetzes (2 vH, Art. XI
+    Abs. 3, auch von den Sonderzahlungen) wären es 80 Euro. Ob eine Verordnung nach Art. XI Abs. 5 den Satz geändert hat, ist
+    nicht ermittelt; der Satz unten rechnet nur mit dem Wortlaut. -/
 theorem frage_nachtschwerarbeitsbeitrag :
     beitragMonat true satzGesetz 300000 100000 = some (8000 * 100) := by
   decide

@@ -16,7 +16,8 @@ beträgt im April 3.200 Euro. Mit 52 Jahren und 200 Beitragsmonaten mit Nachtsch
 Kalendermonaten fragt sie nach dem Sonderruhegeld. Sie hat ihre Beschäftigung beendet und übt am Stichtag weder eine
 selbständige noch eine unselbständige Erwerbstätigkeit aus.
 
-Ist ihre Schicht Nachtschwerarbeit, welche Monate sind Nachtschwerarbeitsmonate, wie hoch ist der Beitrag, und hat sie
+Ist ihre Schicht Nachtschwerarbeit, welche Monate sind Nachtschwerarbeitsmonate, wie hoch wäre der Beitrag nach dem Satz im
+Wortlaut des Gesetzes, und hat sie
 Anspruch auf das Sonderruhegeld?
 
 ## Was der Fall zeigt
@@ -29,9 +30,9 @@ Anspruch auf das Sonderruhegeld?
   sechs Tage. Februar hat nur 4 Tage, zählt aber, weil Jänner und Februar zusammen 13 Tage haben (zwölf genügen). Auch der
   April mit nur 5 Tagen zählt, weil März und April zusammen 13 Tage haben. Hätte sie im März nur 5 Tage gearbeitet, wäre der
   April kein Nachtschwerarbeitsmonat: 5 und 5 sind 10, mit dem Februar 14, und die Achtzehn-Tage-Regel ist nicht erreicht.
-* **Beitrag (`fall_beitrag`).** Im April, einem Nachtschwerarbeitsmonat, beträgt der Beitrag 2 vH von 3.200 Euro,
-  das sind 64 Euro (ohne Sonderzahlung); dass der April ein solcher Monat ist, rechnet der Satz aus den Tagen. Das gilt unter der Annahme, dass im Jahr keine Verordnung nach Art. XI Abs. 5 den Satz
-  von 2 vH geändert hat; eine solche Verordnung wurde nicht gesucht.
+* **Beitrag (`fall_beitrag`).** Dass der April ein Nachtschwerarbeitsmonat ist, rechnet der Satz aus den Tagen. Wie hoch der
+  Beitrag heute ist, bleibt **offen**: Nach dem Satz im Wortlaut (2 vH) wären es 64 Euro von 3.200 Euro (ohne Sonderzahlung); ob
+  eine Verordnung nach Art. XI Abs. 5 den Satz geändert hat, ist nicht geprüft.
 * **Sonderruhegeld (`fall_sonderruhegeld`).** Mit 52 Jahren, 200 Beitragsmonaten in den letzten 360 Kalendermonaten (mehr als
   die Hälfte, also 180 und mehr) und ohne Erwerbstätigkeit hat sie nach dem Wortlaut von Art. X Abs. 1 dem Grunde nach Anspruch;
   mit 51 Jahren nicht. Die Einkommensgrenze (551,10 Euro) ist ein nicht aus dem RIS gelesener Beispielwert und wird hier nicht
@@ -86,8 +87,8 @@ theorem fall_monate :
     nachtschwerarbeitsmonat true false false ⟨5, 5, 4, 9, 0, 0⟩ = false := by
   decide
 
-/-- **Satz (Beitrag im April):** Aus den Tagen folgt, dass der April ein Nachtschwerarbeitsmonat ist; 2 vH von 3.200 Euro sind 64
-    Euro (6.400 Cent, 640.000 Hundertstelcent), ohne Sonderzahlung. -/
+/-- **Satz (Beitrag im April nach dem Wortlaut-Satz):** Aus den Tagen folgt, dass der April ein Nachtschwerarbeitsmonat ist;
+    2 vH von 3.200 Euro sind 64 Euro (6.400 Cent, 640.000 Hundertstelcent), ohne Sonderzahlung. -/
 theorem fall_beitrag :
     beitragMonat (nachtschwerarbeitsmonat true false false ⟨5, 8, 4, 9, 0, 0⟩) satzGesetz 320000 0 = some 640000 ∧
     beitragHundertstelCent satzGesetz 320000 0 / 100 = 6400 := by

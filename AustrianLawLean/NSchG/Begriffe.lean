@@ -1,5 +1,4 @@
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Nachtschwerarbeitsgesetz: Nachtarbeit und Nachtschwerarbeit (Art. VII NSchG)
@@ -56,6 +55,9 @@ Abgefragt (RIS, 13. 12. 2026): `NSchG ArtVII`, `NSchG ArtX`, `NSchG ArtXI` bei J
   Arbeitgeber bestimmten Ort mit der Bereitschaft zur jederzeitigen Aufnahme der Arbeitsleistung im Bedarfsfall.« Quelle für
   den Begriff der Arbeitsbereitschaft in Abs 1; ob sie „regelmäßig und in erheblichem Umfang“ in die Arbeitszeit fällt, sagt
   der Rechtssatz nicht, das ist die Wertung `bereitschaftErheblich`.
+* **OGH RS0112284** (8ObA274/98x, 8. 7. 1999; `ECLI:AT:OGH0002:1999:RS0112284`): Art V § 2 Abs 1 der NSchG-Novelle 1992 setzt den
+  Begriff der Nachtarbeit des Art VII Abs 1 voraus und umschreibt zusätzliche Erschwernisse eigens. Art V der Novelle ist nicht
+  Gegenstand dieses Moduls; der Rechtssatz wird nicht verwendet.
 * **VwGH 2011/11/0196, 24. 7. 2013** (`ECLI:AT:VWGH:2013:2011110196.X02`): »Die Beurteilung, ob Nachtschwerarbeit vorliegt,
   setzt im Einzelfall detaillierte Feststellungen voraus, aus denen sich die zu beurteilende Tätigkeit sowohl quantitativ
   als auch qualitativ einschätzen lässt.« (Zu Z 7 Bildschirmarbeit.) Dass das Modell Z 7 und die übrigen Belastungen ohne Zahl
@@ -72,10 +74,10 @@ Abgefragt (RIS, 13. 12. 2026): `NSchG ArtVII`, `NSchG ArtX`, `NSchG ArtXI` bei J
   Dauer unter 360 Minuten liefert `nachtarbeit` `nein`, gleich wie die Wertung der Arbeitsbereitschaft ausfällt. Die
   Nachtminuten einer Schicht sind höchstens so viele wie ihre Dauer (`nachtMinuten_le`) und wiederholen sich mit dem Tag
   (`nachtMinuten_beginn_periodisch`).
-* **Auf die Minute genau (`nachtarbeit_grenzen`):** Eine Schicht von 0:00 bis 6:00 Uhr (360 Nachtminuten) ist Nachtarbeit, eine
+* **Auf die Minute genau (`nachtarbeit_grenzen`):** Ohne erhebliche Arbeitsbereitschaft ist eine Schicht von 0:00 bis 6:00 Uhr (360 Nachtminuten) Nachtarbeit, eine
   von 0:01 bis 6:01 Uhr (359 Nachtminuten) nicht; 20:00 bis 4:00 Uhr (360) ja, 20:00 bis 3:59 Uhr (359) nein.
 * **Feuerwehr: feststehende Mängel schlagen die offene Haupttätigkeit (`feuerwehr_feststehend_nein`):** Für jede Minutenzahl
-  unter 360 und ohne Schichtdienst ist das Ergebnis `nein`, auch wenn die Haupttätigkeit offen ist. Minuten der
+  unter 360 oder ohne Schichtdienst ist das Ergebnis `nein`, auch wenn die Haupttätigkeit offen ist. Minuten der
   Arbeitsbereitschaft zählen wie Einsatzminuten (ausgewiesen: `feuerwehr_bereitschaft_zaehlt_wie_einsatz`).
 * **Entscheiden verfeinert (`nachtschwerarbeit_monoton`, `irgendeine_monoton`):** Wird die Nachtarbeit oder eine der elf
   Belastungen entschieden, kippt ein schon feststehendes Ergebnis nicht.
@@ -91,7 +93,8 @@ Abgefragt (RIS, 13. 12. 2026): `NSchG ArtVII`, `NSchG ArtX`, `NSchG ArtXI` bei J
 
 * Art. VII Abs. 2 Z 3 (`NOR40144613`): Ob die Kühlräume des ‚ständigen Wechsels‘ unter –21 Grad liegen müssen, sagt der Wortlaut
   („zwischen solchen Kühlräumen“) nicht eindeutig. OGH RS0125486 sagt nur, was ‚ständiger Wechsel‘ bedeutet; die Abfrage hat
-  keine Entscheidung zur Temperatur ergeben. Das Modell gibt bei abweichenden Lesarten `offen` (`kuehlraumZ3`).
+  keine Entscheidung zur Temperatur ergeben. Dass er von ‚Tiefkühlräumen‘ spricht, ist ein Anhaltspunkt für die enge Lesart,
+  entscheidet die Frage aber nicht. Das Modell gibt bei abweichenden Lesarten `offen` (`kuehlraumZ3`).
 
 ## Nicht modelliert
 
@@ -102,9 +105,11 @@ Abgefragt (RIS, 13. 12. 2026): `NSchG ArtVII`, `NSchG ArtX`, `NSchG ArtXI` bei J
   ‚Nachtschwerarbeitsgesetz - Belastungen‘) sind nicht gelesen.
 * **Z 4 (Lärm):** Das Modell liest „überschritten wird“ als „mehr als 85 dB (A)“ (Lesart, siehe `laermAndauerndZ4`); eine
   Entscheidung zur Grenze wurde nicht gefunden. Der wirkungsäquivalente Pegel bei nicht andauerndem Lärm ist nicht modelliert.
-* **Zeitliche Geltung:** Die Feuerwehr (Abs 4) ist nach Art. XIV Abs. 7 (`NOR40151928`) seit 1. Jänner 2013 in dieser Fassung
-  erfasst; für frühere Arbeit gilt das Modell nicht. Die Fassung des Art. VII vom 1. Jänner 1993 (BGBl. Nr. 473/1992) und
-  ältere Fassungen sind nicht modelliert.
+* **Zeitliche Geltung:** Art. XIV Abs. 7 (`NOR40151928`) setzt Abs 4 in der Fassung BGBl. I Nr. 3/2013 mit 1. Jänner 2013 in
+  Kraft (das RIS führt das Dokument des Art. VII ab 11. Jänner 2013). Frühere Zeiten fallen nicht einfach heraus: VwGH Ra
+  2019/11/0191 betraf in einem Verfahren über Sonderruhegeld den Zeitraum 1997 bis 2000, und Art. XIII Abs. 13 zählt für das
+  Sonderruhegeld Feuerwehr-Monate vor dem 1. November 2012. Was für Meldung und Beitrag vor 2013 gilt und wie ältere Fassungen
+  des Art. VII lauteten, ist nicht modelliert.
 * **Abs 5 und Abs 6:** der Bescheid des Krankenversicherungsträgers im Einzelfall (Abs 5) und die Gleichstellung sonstiger
   Arbeiten durch Kollektivvertrag (Abs 6) sind nicht modelliert. Die Kollektivvertrags-Fälle gehen als Wertung in
   `Belastungen` ein, wenn der Aufrufer sie bejaht.
@@ -112,7 +117,9 @@ Abgefragt (RIS, 13. 12. 2026): `NSchG ArtVII`, `NSchG ArtX`, `NSchG ArtXI` bei J
   entscheidet nicht, ob eine Zeit Arbeit, Arbeitsbereitschaft oder Rufbereitschaft ist. Ob Arbeitsbereitschaft in Abs 1 als
   „arbeitet“ zählt, sagt der Wortlaut nicht; das Modell zählt nur die ihm gemeldeten Arbeitsminuten (Lesart).
 * **Schichten über mehrere Tage und die Frage, auf welche Nacht sich die sechs Stunden beziehen:** Das Modell prüft eine
-  einzelne Schicht von höchstens einem Tag.
+  einzelne Schicht von höchstens einem Tag (bei längerer Dauer `offen`). Liegen in einer solchen Schicht Nachtminuten aus zwei
+  Nächten, zählt das Modell sie zusammen (Lesart).
+* **„begehbar“** (Z 3): dass der Kühlraum begehbar ist, wird vorausgesetzt und nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -143,9 +150,11 @@ def sechsStunden : Nat := 360
     Stunden arbeitet, „sofern nicht in die Arbeitszeit regelmäßig und in erheblichem Umfang Arbeitsbereitschaft fällt“.
     Das Zeitmaß ist ausgerechnet (`nachtMinuten`); die Arbeitsbereitschaft ist die Wertung `bereitschaftErheblich`
     (`ja`: fällt regelmäßig und in erheblichem Umfang in die Arbeitszeit). Bei weniger als sechs Nachtstunden steht Nein fest,
-    bei sechs und mehr verneint `ja` bei der Bereitschaft die Nachtarbeit, `offen` lässt sie offen. -/
+    bei sechs und mehr verneint `ja` bei der Bereitschaft die Nachtarbeit, `offen` lässt sie offen. Eine `dauer` über einem Tag
+    ist nicht modelliert (`offen`). -/
 def nachtarbeit (beginn dauer : Nat) (bereitschaftErheblich : Wertung) : Wertung :=
-  if nachtMinuten beginn dauer < sechsStunden then .nein else Wertung.nicht bereitschaftErheblich
+  if 1440 < dauer then .offen
+  else if nachtMinuten beginn dauer < sechsStunden then .nein else Wertung.nicht bereitschaftErheblich
 
 /-- **Satz (Nachtminuten höchstens die Dauer, `nachtMinuten_le`):** Eine Schicht hat nie mehr Nachtminuten als Minuten. -/
 theorem nachtMinuten_le (beginn dauer : Nat) : nachtMinuten beginn dauer ≤ dauer := by
@@ -174,13 +183,16 @@ theorem unter_sechs_stunden_keine_nachtarbeit (beginn dauer : Nat) (h : dauer < 
   have := nachtMinuten_le beginn dauer
   unfold nachtarbeit sechsStunden
   have h2 : nachtMinuten beginn dauer < 360 := by omega
-  simp [h2]
+  have h3 : ¬ 1440 < dauer := by omega
+  simp [h2, h3]
 
 /-- **Satz (Monotonie, `nachtarbeit_monoton`):** Entscheidet man die Wertung der Arbeitsbereitschaft, verfeinert sich das
     Ergebnis. -/
 theorem nachtarbeit_monoton (beginn dauer : Nat) {w w' : Wertung} (h : Wertung.Verfeinert w w') :
     Wertung.Verfeinert (nachtarbeit beginn dauer w) (nachtarbeit beginn dauer w') := by
   unfold nachtarbeit
+  split
+  · exact Wertung.verfeinert_refl _
   split
   · exact Wertung.verfeinert_refl _
   · exact Wertung.nicht_mono h
@@ -200,6 +212,9 @@ theorem nachtarbeit_bereitschaft :
     nachtarbeit (22 * 60) 480 .ja = .nein ∧ nachtarbeit (22 * 60) 480 .offen = .offen ∧
     nachtarbeit (22 * 60) 480 .nein = .ja := by
   decide +kernel
+
+/-- **Beispiel (länger als ein Tag):** Für eine Dauer von zwei Tagen gibt das Modell keine Antwort. -/
+example : nachtarbeit (22 * 60) 2880 .nein = .offen := by decide +kernel
 
 /-! ## Art. VII Abs. 2: Belastungen -/
 
@@ -290,8 +305,9 @@ theorem schwere_arbeit_grenze : schwereArbeitZ10 2000 = true ∧ schwereArbeitZ1
     `atemschutzZ6` und `schwereArbeitZ10` aus; der Aufrufer übernimmt das Ergebnis mit `Wertung.ofBool` (bei Z 3 ist `kuehlraumZ3` schon eine `Wertung`; bei Z 4 begründet
     `false` kein Nein, weil die zweite Alternative nicht modelliert ist). Bei Z 10 gehört
     zur Schwere der Arbeit (`schwereArbeitZ10`) die gleichzeitige besonders belastende Hitzeexposition (Satz 1); sie bringt der
-    Aufrufer mit `Wertung.und` hinzu. Auch ein
-    Kollektivvertrag nach Abs 6 kann hier als `ja` eingetragen werden (nicht geprüft). -/
+    Aufrufer mit `Wertung.und` hinzu. Eigene
+    Felder für die Verordnung nach Abs 3 und den Kollektivvertrag nach Abs 6 gibt es nicht; der Aufrufer trägt eine dort
+    erfasste Arbeit bei der passenden Ziffer als `ja` ein (nicht geprüft). -/
 structure Belastungen where
   /-- Z 1: Bergbau (unter Tage, Erschütterung und Lärm, Stollen- und Tunnelbau, Bohrlochbergbau). -/
   z1Bergbau : Wertung := .offen
@@ -391,10 +407,12 @@ theorem nachtschwerarbeit_beispiele :
     dem Dienstplan in dieser Zeit (Rufbereitschaft zählt nicht, VwGH Ra 2019/11/0191), `schichtdienst` ist eine Tatsache,
     `haupttaetigkeit` die Wertung des Aufrufers (Verhältnis zu den übrigen Tätigkeiten, VwGH Ra 2019/11/0191). Abs 1 ist
     abgewandelt: Arbeitsbereitschaft schließt die Nachtschwerarbeit nicht aus (Satz 2). Feststehende Mängel (zu wenig Minuten,
-    kein Schichtdienst) schlagen die offene Haupttätigkeit. -/
+    kein Schichtdienst) schlagen die offene Haupttätigkeit. Mehr als 480 Minuten gibt es zwischen 22 und 6 Uhr in einer Nacht
+    nicht; eine solche Eingabe beantwortet das Modell nicht (`offen`). -/
 def feuerwehrNachtschwerarbeit (einsatzMinuten bereitschaftMinuten : Nat) (schichtdienst : Bool)
     (haupttaetigkeit : Wertung) : Wertung :=
-  if einsatzMinuten + bereitschaftMinuten < sechsStunden || !schichtdienst then .nein else haupttaetigkeit
+  if einsatzMinuten + bereitschaftMinuten < sechsStunden || !schichtdienst then .nein
+  else if 480 < einsatzMinuten + bereitschaftMinuten then .offen else haupttaetigkeit
 
 /-- **Beispiele (Grenzen und Ausgänge, `feuerwehr_grenzen`):** 360 Minuten (Einsatz und Bereitschaft zusammen) im Schichtdienst
     mit bejahter Haupttätigkeit sind Nachtschwerarbeit, 359 Minuten nicht, ohne Schichtdienst nicht; bei 360 Minuten und offener
@@ -403,7 +421,7 @@ theorem feuerwehr_grenzen :
     feuerwehrNachtschwerarbeit 100 260 true .ja = .ja ∧ feuerwehrNachtschwerarbeit 100 259 true .ja = .nein ∧
     feuerwehrNachtschwerarbeit 360 0 false .ja = .nein ∧ feuerwehrNachtschwerarbeit 360 0 true .offen = .offen ∧
     feuerwehrNachtschwerarbeit 360 0 true .nein = .nein ∧ feuerwehrNachtschwerarbeit 359 0 true .offen = .nein ∧
-    feuerwehrNachtschwerarbeit 360 0 false .offen = .nein := by decide
+    feuerwehrNachtschwerarbeit 360 0 false .offen = .nein ∧ feuerwehrNachtschwerarbeit 500 500 true .ja = .offen := by decide
 
 /-- **Satz (feststehende Mängel, `feuerwehr_feststehend_nein`):** Unter 360 Minuten oder ohne Schichtdienst ist das Ergebnis
     für jede Wertung der Haupttätigkeit `nein`. -/
@@ -434,6 +452,8 @@ theorem feuerwehr_ohne_abs1_bereitschaft :
 theorem feuerwehr_monoton (e b : Nat) (s : Bool) {w w' : Wertung} (h : Wertung.Verfeinert w w') :
     Wertung.Verfeinert (feuerwehrNachtschwerarbeit e b s w) (feuerwehrNachtschwerarbeit e b s w') := by
   unfold feuerwehrNachtschwerarbeit
+  split
+  · exact Wertung.verfeinert_refl _
   split
   · exact Wertung.verfeinert_refl _
   · exact h
