@@ -44,8 +44,11 @@ theorem frage_gutglaeubig : ersatz true false .nein = some .nein := ersatz_nur_e
 
 /-- **Frage:** Ein Antrag wurde wegen eines Rechtsirrtums zu Unrecht abgelehnt. Muss nach § 7 Abs 3 HOG rückwirkend der
 gesetzliche Zustand hergestellt werden?
-**Antwort:** Offen. § 7 Abs 3 nennt nur den wesentlichen Irrtum über den Sachverhalt und das offenkundige Versehen. -/
-theorem frage_rechtsirrtum : herstellen .nein .nein ⟨2020, 3, 1⟩ = .offen := rfl
+**Antwort:** Offen. Ja, wenn der Rechtsirrtum ein offenkundiges Versehen ist. Das ist er nach dem VwGH zum gleich
+formulierten § 101 ASVG (Analogie) nur, wenn eine klare und eindeutige Bestimmung unrichtig ausgelegt wurde und das
+redlicherweise nicht bestritten werden kann. -/
+theorem frage_rechtsirrtum : herstellen .nein .offen ⟨2020, 3, 1⟩ = .offen ∧
+    herstellen .nein .ja ⟨2020, 3, 1⟩ = .abTag ⟨2020, 3, 1⟩ := by decide
 
 /-- **Frage:** Wie hoch war die Heimopferrente im Jahr 2022?
 **Antwort:** Im Modell 347,40 € im Monat (vor einer Anrechnung nach § 2 Abs 1): 300 €, jährlich mit den Faktoren der

@@ -65,3 +65,12 @@ Klasse 1: 0, Klasse 2: 1, Klasse 3: 3, Klasse 4: 5.
 | 7 (`## Nicht modelliert`) | behoben: Paragraphenbereich und § 19b Abs 3 berichtigt. |
 | 8 (Übergenüsse) | behoben: in `## Nicht modelliert` und in `frage_gutglaeubig`. |
 | 9 (`feststellung`) | behoben: `mangelsPensionAbzulehnen`. |
+
+## Nachtrag: Schlussprüfung vor dem PR (22. 12. 2026)
+
+| Fund | Erledigung |
+|---|---|
+| Klasse 2: `frage_rechtsirrtum` und `herstellung_ohne_ursache` behandelten einen Rechtsirrtum so, als läge keine der beiden Ursachen des § 7 Abs 3 vor. Nach dem VwGH zum gleich formulierten § 101 ASVG (Ra 2023/08/0088, 30. 1. 2024, mit Stammrechtssatz 96/08/0306) kann ein Rechtsirrtum ein offenkundiges Versehen sein. | behoben: Rechtssatz als Analogie im Dateikopf, Frage mit beiden Ausgängen, Docstrings berichtigt. |
+| Klasse 4: Zwei Befunde (`beginn_nach_frist`, § 7 Abs 3) gaben nur eine Definition bzw. den Wortlaut wieder. | aus `## Befunde` entfernt; der Satz bleibt als ausgewiesen. |
+
+Damit insgesamt: Klasse 1: 0, Klasse 2: 2, Klasse 3: 3, Klasse 4: 6.

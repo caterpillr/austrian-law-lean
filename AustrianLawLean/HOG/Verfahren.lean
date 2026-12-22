@@ -68,18 +68,26 @@ wenn er keinen Anspruch auf eine pauschalierte Entschädigung habe. Das Modell f
 stellen können‘, `keinAnsuchenMehr`); ob beides dasselbe meint, ist nicht entschieden. Zu § 5 Abs 1 bis 5, § 7 Abs 3
 und §§ 8, 9, 19a, 19b wurde dort keine Aussage gefunden.
 
+**Analogie zu § 7 Abs 3:** § 101 ASVG nennt dieselben zwei Ursachen mit denselben Worten (für Geldleistungen der
+Sozialversicherung). Dazu, nicht zum HOG, abgefragt am 22. Dezember 2026 nach der Norm § 101 ASVG (VwGH 122 Treffer, die
+zehn jüngsten durchgesehen; Justiz 12 Treffer, zehn durchgesehen):
+* **VwGH 30. 1. 2024, Ra 2023/08/0088** (Hinweis auf den Stammrechtssatz 96/08/0306): Ein Versehen kann auch ein Rechtsirrtum sein, aber
+  ECLI:AT:VWGH:2024:RA2023080088.L01: »Ein offenkundiges Versehen liegt aber nur dann vor, wenn eine klare und eindeutige gesetzliche Bestimmung unrichtig ausgelegt wurde und dies redlicherweise nicht bestritten werden kann«.
+  Das Ergebnis einer komplizierten rechtlichen Beurteilung genügt danach nicht. Das Modell lässt das offenkundige Versehen
+  als Wertung offen (`herstellen`).
+* **VwGH 13. 10. 2026, Ra 2026/08/0029** (ECLI:AT:VWGH:2026:RA2026080029.L01): § 101 ASVG gilt nur für Bescheide, nicht für
+  Leistungsfeststellungen, die zuletzt von einem Gericht ergangen sind. Auch `herstellen` setzt eine Ablehnung durch
+  Bescheid voraus.
+
 ## Befunde
 
 * **Der letzte Tag der Jahresfrist ist nicht bestimmt (`erstes_jahr_2018`):** Läuft das Jahr ab dem 1. Juli 2017, liegt ein Antrag
   bis 30. Juni 2018 sicher im Jahr, einer ab 3. Juli 2018 sicher nicht mehr; am 1. und 2. Juli 2018 lässt das Modell
   den Beginn offen. Für Anträge nach der neuen Rechtslage (§ 19b Abs 1) läuft das Jahr erst ab dem 1. Juli 2018.
-* **Nach der Frist kein Beginn vor dem Antragsmonat (`beginn_nach_frist`):** Steht fest, dass der Antrag zu spät ist, so
-  beginnt die Rente frühestens mit dem Folgemonat des Antrags.
 * **Die Stelle, bei der eingebracht wird, zählt (`gemeindeamt_wahrt_frist`):** Ein beim Gemeindeamt eingebrachter Antrag
   gilt mit diesem Tag; für eine nicht genannte Stelle sagt § 5 Abs 2 nichts.
 * **Ohne nachweislichen Hinweis kein Ablehnungsbescheid (`ohne_hinweis_keine_ablehnung`)**, auch wenn offen ist, ob der
   Grund triftig ist.
-* **§ 7 Abs 3 nennt den wesentlichen Irrtum über den Sachverhalt und das offenkundige Versehen**; für andere Ursachen sagt das Modell nichts.
 * **2018 bis 2022 nennt das Gesetz eigene Faktoren (`betraege_2018_bis_2022`):** von 306,60 € bis 347,40 €.
 
 ## Lesarten
@@ -402,14 +410,14 @@ inductive Herstellung where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 3 HOG für eine bescheidmäßig zu Unrecht abgelehnte Leistung. `auswirkung`: Tag der Auswirkung des Irrtums
-oder Versehens; `wesentlicherIrrtum`: ein wesentlicher Irrtum über den Sachverhalt. Der Text nennt zwei Ursachen; steht keine fest, ist das Ergebnis `offen`, nie „nein“. -/
+oder Versehens; `wesentlicherIrrtum`: ein wesentlicher Irrtum über den Sachverhalt. Ein Rechtsirrtum
+kann ein offenkundiges Versehen sein (VwGH zu § 101 ASVG, siehe Dateikopf). Der Text nennt zwei Ursachen; steht keine fest, ist das Ergebnis `offen`, nie „nein“. -/
 def herstellen (wesentlicherIrrtum offenkundigesVersehen : Wertung) (auswirkung : Datum) : Herstellung :=
   match Wertung.oder wesentlicherIrrtum offenkundigesVersehen with
   | .ja => .abTag auswirkung
   | _ => .offen
 
-/-- Steht keine der beiden Ursachen fest, etwa bei einem bloßen Rechtsirrtum, sagt das Modell nichts (ausgewiesen:
-entfaltet die Definition). -/
+/-- Liegt keine der beiden Ursachen vor, sagt das Modell nichts (ausgewiesen: entfaltet die Definition). -/
 theorem herstellung_ohne_ursache (t : Datum) : herstellen .nein .nein t = .offen := rfl
 
 example : herstellen .nein .ja ⟨2020, 3, 1⟩ = .abTag ⟨2020, 3, 1⟩ ∧
