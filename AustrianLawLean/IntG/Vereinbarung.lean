@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.NAG.Titel
 import AustrianLawLean.SchPflG.Schulpflicht
 
@@ -87,18 +88,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 13. 12. 2026 beim VwGH (`ris.py judikatur "IntG §9"` und `"IntG §10"`, mit `--text`; die Rechtssätze im RIS gelesen):
 
-* **VwGH Ra 2026/01/0063** (6. 8. 2026, `ECLI:AT:VWGH:2026:RA2026010063.L01`, Stammrechtssatz Ra 2020/01/0375): „Nach dem Wortlaut des
-  § 9 Abs. 2 zweiter Satz IntG kann (unter Bedachtnahme auf die persönlichen Lebensumstände des Drittstaatsangehörigen) der
-  Zeitraum der Erfüllungspflicht „auf Antrag mit Bescheid“ verlängert werden. Für eine „konkludente Verlängerung“ (gemeint: ohne
-  Bescheid) besteht nach diesem eindeutigen Wortlaut kein Raum.“ Und `ECLI:AT:VWGH:2026:RA2026010063.L02` (Stammrechtssatz
-  Ro 2018/09/0005, Norm auch AVG § 33 Abs 4): „Eine einmal abgelaufene Frist kann rechtens nicht verlängert werden (vgl. VwGH
-  10.10.2014, 2013/02/0182).“ Im Modell: `Verlaengerung.wirksameMonate` (nur mit Bescheid, nur vor Ablauf), `ohne_bescheid_keine_wirkung`,
+* **VwGH Ra 2026/01/0063** (6. 8. 2026, Stammrechtssatz Ra 2020/01/0375), `ECLI:AT:VWGH:2026:RA2026010063.L01`: »Nach dem Wortlaut des § 9 Abs. 2 zweiter Satz IntG kann (unter Bedachtnahme auf die persönlichen Lebensumstände des Drittstaatsangehörigen) der Zeitraum der Erfüllungspflicht „auf Antrag mit Bescheid“ verlängert werden. Für eine „konkludente Verlängerung“ (gemeint: ohne Bescheid) besteht nach diesem eindeutigen Wortlaut kein Raum.«
+  Und (Stammrechtssatz Ro 2018/09/0005, Norm auch AVG § 33 Abs 4) `ECLI:AT:VWGH:2026:RA2026010063.L02`: »Eine einmal abgelaufene Frist kann rechtens nicht verlängert werden (vgl. VwGH 10.10.2014, 2013/02/0182).«
+  Im Modell: `Verlaengerung.wirksameMonate` (nur mit Bescheid, nur vor Ablauf), `ohne_bescheid_keine_wirkung`,
   `nach_ablauf_keine_wirkung`.
-* **VwGH Ra 2020/21/0185** (16. 8. 2022, `ECLI:AT:VWGH:2022:RA2020210185.L04`) und gleichlautend **Ra 2024/22/0102** (4. 11. 2024,
-  `ECLI:AT:VWGH:2024:RA2024220102.L01`): Seit 1. Oktober 2017 kann das Modul 1 und das Modul 2 „nicht mehr nur durch Vorlage eines
-  allgemein anerkannten Nachweises über ausreichende Deutschkenntnisse in einem bestimmten Umfang erfüllt werden“; stattdessen sieht
-  § 9 Abs 4 Z 1 bzw. § 10 Abs 2 Z 1 die Vorlage eines Nachweises des ÖIF über die erfolgreiche Integrationsprüfung vor, die „sowohl
-  Sprach- als auch Werteinhalte“ umfasst. Im Modell: `Pruefung.bestanden`, `sprachzertifikat_allein_besteht_nicht`.
+* **VwGH Ra 2020/21/0185** (16. 8. 2022) und gleichlautend **Ra 2024/22/0102** (4. 11. 2024, `ECLI:AT:VWGH:2024:RA2024220102.L01`): Seit 1. Oktober 2017
+  `ECLI:AT:VWGH:2022:RA2020210185.L04`: Die Module können »nicht mehr nur durch Vorlage eines allgemein anerkannten Nachweises über ausreichende Deutschkenntnisse in einem bestimmten Umfang erfüllt werden«; stattdessen sieht
+  § 9 Abs 4 Z 1 bzw. § 10 Abs 2 Z 1 die Vorlage eines Nachweises des ÖIF über die erfolgreiche Integrationsprüfung vor.
+  `ECLI:AT:VWGH:2022:RA2020210185.L04`: Die Prüfung umfasst »sowohl Sprach- als auch Werteinhalte«. Im Modell: `Pruefung.bestanden`, `sprachzertifikat_allein_besteht_nicht`.
 * **VwGH Ra 2021/21/0252** (30. 11. 2023, `ECLI:AT:VWGH:2023:RA2021210252.L01`): Das Modul 1 ist nach § 9 Abs 4 Z 3 auch dann erfüllt, wenn
   der Fremde einen Schulabschluss hat, welcher der allgemeinen Universitätsreife oder einem Abschluss einer berufsbildenden mittleren
   Schule entspricht; das Verwaltungsgericht muss dazu konkrete Feststellungen treffen. Im Modell: `Modul1Nachweis.schulabschluss`
@@ -107,13 +104,13 @@ Abgefragt am 13. 12. 2026 beim VwGH (`ris.py judikatur "IntG §9"` und `"IntG §
   `ECLI:AT:VWGH:2024:RA2023220145.L01`): Die Pflichtschulabschluss-Prüfung mit positiver Beurteilung im Prüfungsgebiet „Deutsch –
   Kommunikation und Gesellschaft“ trägt § 10 Abs 2 Z 5, und die Erfüllung des Moduls 2 beinhaltet nach § 9 Abs 4 letzter Satz das
   Modul 1. Im Modell: `pflichtschulabschluss_traegt_modul2_und_modul1`.
-* **VwGH Ra 2020/22/0027** (26. 2. 2021, `ECLI:AT:VWGH:2021:RA2020220027.L01`): § 9 Abs 5 Z 2 verlange „(ebenso wie die vergleichbare
-  Regelung […] in § 21a Abs. 4 Z 2 NAG 2005, aber anders als § 10 Abs. 3 Z 2 IntG 2017) keinen dauerhaft schlechten
-  Gesundheitszustand“; die Anforderungen an die Ausnahmetatbestände seien „deutlich voneinander abzugrenzen“. Im Modell:
+* **VwGH Ra 2020/22/0027** (26. 2. 2021), zu § 9 Abs 5 Z 2:
+  `ECLI:AT:VWGH:2021:RA2020220027.L01`: verlangt sei »(ebenso wie die vergleichbare Regelung […] in § 21a Abs. 4 Z 2 NAG 2005, aber anders als § 10 Abs. 3 Z 2 IntG 2017) keinen dauerhaft schlechten Gesundheitszustand«.
+  `ECLI:AT:VWGH:2021:RA2020220027.L01`: Die Anforderungen an die Ausnahmetatbestände seien »deutlich voneinander abzugrenzen«. Im Modell:
   `Gesundheit.modul1` ohne, `Gesundheit.modul2` mit Dauerhaftigkeit (`modul2_ausnahme_impliziert_modul1_ausnahme`, `modul1_ausnahme_nicht_umgekehrt`).
-* **VwGH Ra 2024/22/0124** (21. 10. 2025, `ECLI:AT:VWGH:2025:RA2024220124.L01` und `.L02`) und **Ra 2019/22/0046** (9. 11. 2022,
-  `ECLI:AT:VWGH:2022:RA2019220046.L02`): Die Unzumutbarkeit nach § 10 Abs 3 Z 2 ist „auf Basis eines entsprechenden amtsärztlichen
-  Gutachtens“ zu beurteilen, den Drittstaatsangehörigen trifft die Beweislast, und er hat das Gutachten selbst einzuholen und vorzulegen.
+* **VwGH Ra 2024/22/0124** (21. 10. 2025) und **Ra 2019/22/0046** (9. 11. 2022, `ECLI:AT:VWGH:2022:RA2019220046.L02`), zu § 10 Abs 3 Z 2:
+  `ECLI:AT:VWGH:2025:RA2024220124.L01`: Die Unzumutbarkeit ist »auf Basis eines entsprechenden amtsärztlichen Gutachtens« zu beurteilen; nach diesem Rechtssatz und
+  `.L02` trifft den Drittstaatsangehörigen die Beweislast, und er hat das Gutachten selbst einzuholen und vorzulegen.
   Im Modell: `ohne_gutachten_keine_ausnahme` (für § 10 Abs 3 Z 2 so entschieden; für § 9 Abs 5 Z 2 mit gleichem Wortlaut „Anwendung“,
   kein eigener Rechtssatz).
 * **VwGH Ro 2021/01/0001** (26. 1. 2023, `ECLI:AT:VWGH:2023:RO2021010001.J01`): Die Aufzählung in § 10 Abs 2 ist taxativ („ist erfüllt,
@@ -128,10 +125,10 @@ des § 23 (Dauerdelikt, Verjährung) steht in `IntG.Strafen`.
 * **Ein Sprachzertifikat reicht nicht:** Wer die Prüfung nur in Sprache besteht, hat die Integrationsprüfung nicht bestanden
   (`sprachzertifikat_allein_besteht_nicht`); ohne ÖIF-Nachweis und ohne einen der anderen Wege ist das Modul 1 nicht erfüllt
   (`modul1_ohne_nachweis_nicht_erfuellt`).
-* **Frist:** Zwei Jahre ab erstmaliger Erteilung (24 Monate); jede Verlängerung höchstens zwölf Monate
-  (`verlaengerung_hoechstens_zwoelf`), insgesamt nie mehr als 24 Monate plus zwölf je Verlängerung
-  (`fristMonate_schranke`); ohne Bescheid oder nach Ablauf wirkt eine „Verlängerung“ nicht (`ohne_bescheid_keine_wirkung`,
-  `nach_ablauf_keine_wirkung`). Am Fristende selbst ist noch rechtzeitig, am Tag danach nicht (`frist_grenze_beidseitig`).
+* **Frist:** Zwei Jahre ab erstmaliger Erteilung (24 Monate). Zwei Punkte sind offen und als solche gerechnet: ob das Fristende an einem
+  freien Tag auf den nächsten Werktag rückt, und ob ein Bescheid über mehr als zwölf Monate Verlängerung nur mit zwölf oder wie erlassen wirkt
+  (`abgelaufen`, `frist_offen_dazwischen`). Ohne Bescheid oder nach Ablauf wirkt eine „Verlängerung“ nicht (`ohne_bescheid_keine_wirkung`,
+  `nach_ablauf_keine_wirkung`).
 * **Modul 2 beinhaltet Modul 1:** Wer eine Möglichkeit des Moduls 2 erfüllt, erfüllt auch das Modul 1
   (`modul2_beinhaltet_modul1`); das gilt auch für die Pflichtschulabschluss-Prüfung mit positivem Deutsch
   (`pflichtschulabschluss_traegt_modul2_und_modul1`).
@@ -144,7 +141,7 @@ des § 23 (Dauerdelikt, Verjährung) steht in `IntG.Strafen`.
 * **Schwellen beidseitig:** 5 Jahre Pflichtschule, 4 Jahre ausländische Sekundarschule mit Deutschunterricht, 2 Jahre Inskription
   und 32 ECTS (`modul2_schwellen`), 75 % der Kurseinheiten und 18 Monate (`kostenbeteiligung_grenzen`).
 * **Kostenersatz:** 50 % der Kosten, ganzzahlig in Cent abgerundet (Lesart), nie mehr als die Hälfte und nie weniger als die Hälfte
-  minus einen Cent (`erstattung_halb`).
+  minus einen halben Cent (`erstattung_halb`).
 
 ## Spannungen
 
@@ -156,8 +153,13 @@ selbst (Ra 2020/22/0027).
 * Der Inhalt der Prüfungen und Kurse (Verordnung nach § 11 Abs 3 und § 12 Abs 3), die Beurteilung der Kenntnisse im Einzelnen und die
   Zertifizierung der Kursträger (§ 16b).
 * Ob jemand „erstmals“ einen Titel erhalten hat und welcher Titel der erstmals erteilte war (Tatsache als `erstTitel`/`erteilung`); die
-  Verlängerung der Fristen am Wochenende oder Feiertag (Art 5 EuFrÜb, § 33 Abs 2 AVG) ist nicht gerechnet: `fristEnde` ist das rechnerische
-  Ende, die Verschiebung auf den nächsten Werktag (`Grundlagen.Fristende`) kommt hinzu, wenn sie anwendbar ist (Lesart).
+  Verschiebung eines Fristendes an einem freien Tag ist nicht entschieden: `fristEnde` ist das rechnerische Ende, und zwischen diesem und dem
+  verschobenen Ende (§ 33 Abs 2 AVG) ist die Antwort `offen` (`Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`). Ob Art 5 EuFrÜb
+  statt § 33 Abs 2 AVG gilt, wird nicht unterschieden (beide verschieben über Wochenenden gleich; Unterschiede nur am 24. Dezember und Karfreitag).
+* § 9 Abs 1 zweiter Satz (die Pflicht „ist dem Drittstaatsangehörigen nachweislich zur Kenntnis zu bringen“): Der Text nennt an der Stelle keine
+  Folge des Unterbleibens; nicht geprüft.
+* § 28 Abs 3, 4 und 6 (Weitergeltung alter Zertifizierungen und der alten Regeln für die damals zertifizierten Einrichtungen). Die Nachweise des
+  § 28 Abs 5 sind die Eingabe `altNachweis`; die in § 9 Abs 4 und § 10 Abs 2 aufgehobene Z 2 kommt sonst nicht vor.
 * § 9 Abs 4 Z 4 verlangt die „Rot-Weiß-Rot – Karte“ „gemäß § 41 Abs. 1 oder 2 NAG“; das Modell setzt sie mit dem Titel der Z 1 des § 8 Abs 1 NAG gleich
   (`Titel.rwrKarte`) und unterscheidet nicht, nach welchem Absatz des § 41 NAG sie erteilt wurde (Lesart).
 * Der Höchstsatz der Kostenbeteiligung (§ 14 Abs 3, Verordnung): als Parameter (Betrag in Cent, Lesart „Höchstsatz“ als Betragsgrenze).
@@ -168,7 +170,7 @@ selbst (Ra 2020/22/0027).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 9 bis 12, 14 Integrationsgesetz, VwGH Ra 2026/01/0063, Ra 2020/21/0185, Ra 2020/22/0027, Ra 2020/19/0447 | `fristMonate_schranke`, `ohne_bescheid_keine_wirkung`, `sprachzertifikat_allein_besteht_nicht`, `modul2_beinhaltet_modul1`, `modul2_ausnahme_impliziert_modul1_ausnahme`, `kein_verzug_vor_fristende`, `kostenbeteiligung_grenzen`
+-- Modultabelle: §§ 7, 9 bis 12, 14 Integrationsgesetz, VwGH Ra 2026/01/0063, Ra 2020/21/0185, Ra 2020/22/0027, Ra 2020/19/0447 | `frist_offen_dazwischen`, `verzug_beispiele`, `ohne_bescheid_keine_wirkung`, `sprachzertifikat_allein_besteht_nicht`, `modul2_beinhaltet_modul1`, `modul2_ausnahme_impliziert_modul1_ausnahme`, `kein_verzug_vor_fristende`, `kostenbeteiligung_grenzen`
 
 namespace AustrianLawLean.IntG.Vereinbarung
 
@@ -176,6 +178,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 open AustrianLawLean.NAG.Titel (Titel)
+open AustrianLawLean.Grundlagen.Fristende (Ende fristendeAvg33 rechtzeitigMitOderOhneVerschiebung)
 
 /-! ## Pflicht und Frist (§ 9 Abs 1 bis 3) -/
 
@@ -207,11 +210,15 @@ structure Verlaengerung where
   /-- Der Bescheid ist vor Ablauf der Frist ergangen. -/
   vorAblauf : Bool
 
-/-- § 9 Abs 2: Wirksame Monate einer Verlängerung. Lesart: Ein Bescheid über mehr als zwölf Monate wird auf zwölf Monate
-    begrenzt (das Gesetz sagt nur, die Verlängerung „darf“ zwölf Monate nicht überschreiten); ohne Bescheid (VwGH Ra 2026/01/0063,
-    `…L01`) oder nach Ablauf der Frist (`…L02`) wirkt sie nicht. -/
+/-- § 9 Abs 2: Wirksame Monate einer Verlängerung nach der engen Lesart: Ein Bescheid über mehr als zwölf Monate wirkt nur mit zwölf Monaten
+    (das Gesetz sagt nur, die Verlängerung „darf“ zwölf Monate nicht überschreiten; die andere Lesart ist `erlasseneMonate`, und zwischen beiden ist
+    die Antwort `offen`, siehe `abgelaufen`). Ohne Bescheid (VwGH Ra 2026/01/0063, `…L01`) oder nach Ablauf der Frist (`…L02`) wirkt sie nicht. -/
 def Verlaengerung.wirksameMonate (v : Verlaengerung) : Nat :=
   if v.bescheid && v.vorAblauf then min v.monate hoechstVerlaengerungMonate else 0
+
+/-- Die andere Lesart: Der rechtzeitig erlassene Bescheid wirkt so, wie er lautet, auch über zwölf Monate. -/
+def Verlaengerung.erlasseneMonate (v : Verlaengerung) : Nat :=
+  if v.bescheid && v.vorAblauf then v.monate else 0
 
 /-- § 9 Abs 2 Satz 1 bis 3 und Abs 3: Monate des Zeitraums der Erfüllungspflicht: 24 Monate, vermindert um die nach Abs 3
     angerechneten (bereits konsumierten) Monate, vermehrt um die wirksamen Verlängerungen. Lesart: Die Verlängerungen werden
@@ -224,33 +231,37 @@ def fristMonate (angerechnet : Nat) (vs : List Verlaengerung) : Nat :=
 def corona2aEnde (ende : Datum) : Datum :=
   if Datum.le ⟨2020, 3, 22⟩ ende && Datum.le ende ⟨2020, 6, 30⟩ then ⟨2020, 10, 31⟩ else ende
 
-/-- § 9 Abs 2: Letzter Tag der Frist, gerechnet ab dem Tag der erstmaligen Erteilung (`erteilung`). Lesart: „binnen zwei Jahren
-    ab“ endet mit dem Tag, der durch seine Zahl dem Tag der Erteilung entspricht (Klemmregel für den 29. Februar, `Datum.plusMonate`);
-    die Verschiebung auf einen Werktag ist nicht gerechnet (siehe „Nicht modelliert“). -/
+/-- § 9 Abs 2: Rechnerisch letzter Tag der Frist, gerechnet ab dem Tag der erstmaligen Erteilung (`erteilung`), enge Lesart der Verlängerungen.
+    Lesart: „binnen zwei Jahren ab“ endet mit dem Tag, der durch seine Zahl dem Tag der Erteilung entspricht (Klemmregel für den 29. Februar,
+    `Datum.plusMonate`). Die Verschiebung eines Endes an einem freien Tag rechnet `abgelaufen`. -/
 def fristEnde (erteilung : Datum) (angerechnet : Nat) (vs : List Verlaengerung) : Datum :=
   corona2aEnde (Datum.plusMonate erteilung (fristMonate angerechnet vs))
 
-/-- Ist die Frist am `stichtag` abgelaufen? Lesart: Am letzten Tag selbst ist noch rechtzeitig. -/
-def fristAbgelaufen (ende stichtag : Datum) : Bool := Datum.lt ende stichtag
+/-- Das rechnerische Ende, wenn die Bescheide so wirken, wie sie lauten (`erlasseneMonate`). -/
+def fristEndeErlassen (erteilung : Datum) (angerechnet : Nat) (vs : List Verlaengerung) : Datum :=
+  corona2aEnde (Datum.plusMonate erteilung ((grundfristMonate - angerechnet) + (vs.map Verlaengerung.erlasseneMonate).sum))
+
+/-- Ist die Frist am `stichtag` abgelaufen? `frueh` ist das Ende nach der engen, `spaet` nach der weiten Lesart. `nein` bis einschließlich `frueh`,
+    `ja` nach dem auf den nächsten Werktag verschobenen `spaet` (§ 33 Abs 2 AVG), dazwischen `offen` (Verschiebung bzw. Länge der Verlängerung
+    nicht entschieden). -/
+def abgelaufen (frueh spaet stichtag : Datum) : Wertung :=
+  nicht ((Ende.aus frueh.toTag (fristendeAvg33 spaet).toTag).rechtzeitig stichtag.toTag)
 
 /-- § 9 Abs 3: Gilt die Anrechnung für einen neuen Titel? Nur „für die Dauer von fünf Jahren ab Ablauf der Gültigkeit des zuletzt
-    erteilten Aufenthaltstitels“; Lesart: einschließlich des Tages, der fünf Jahre nach dem Ablauf liegt. -/
-def anrechnungGilt (ablaufLetzterTitel neueErteilung : Datum) : Bool :=
-  Datum.le neueErteilung (Datum.plusJahre ablaufLetzterTitel 5)
+    erteilten Aufenthaltstitels“; Lesart: einschließlich des Tages, der fünf Jahre nach dem Ablauf liegt. Ob ein Ende an einem freien Tag
+    weiterrückt, ist offen. -/
+def anrechnungGilt (ablaufLetzterTitel neueErteilung : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre ablaufLetzterTitel 5) neueErteilung
 
 /-- § 9 Abs 7: Ist der Nachweis bei der Vorlage im Verlängerungsverfahren noch nicht „älter als zwei Jahre“? Lesart: Er darf
-    genau zwei Jahre alt sein (Tag mit gleicher Zahl). -/
-def nachweisFrisch (ausgestellt vorlage : Datum) : Bool :=
-  Datum.le vorlage (Datum.plusJahre ausgestellt 2)
+    genau zwei Jahre alt sein (Tag mit gleicher Zahl); ob ein Ende an einem freien Tag weiterrückt, ist offen. -/
+def nachweisFrisch (ausgestellt vorlage : Datum) : Wertung :=
+  rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre ausgestellt 2) vorlage
 
-theorem Verlaengerung.wirksameMonate_le (v : Verlaengerung) : v.wirksameMonate ≤ 12 := by
+/-- **Enge Lesart, ausgewiesen (entfaltet die Definition, `min`):** Nach der engen Lesart wirken höchstens zwölf Monate. -/
+theorem verlaengerung_hoechstens_zwoelf (v : Verlaengerung) : v.wirksameMonate ≤ 12 := by
   unfold Verlaengerung.wirksameMonate hoechstVerlaengerungMonate
   split <;> omega
-
-/-- **Satz (jede Verlängerung höchstens zwölf Monate, § 9 Abs 2 Satz 3):** Für jede Verlängerung, gleich wie lang der Bescheid
-    sie gewährt, wirken höchstens zwölf Monate. -/
-theorem verlaengerung_hoechstens_zwoelf (v : Verlaengerung) : v.wirksameMonate ≤ 12 :=
-  Verlaengerung.wirksameMonate_le v
 
 /-- **Satz (ohne Bescheid keine Verlängerung, VwGH Ra 2026/01/0063 `…L01`):** Eine „konkludente Verlängerung“ hat keine Wirkung. -/
 theorem ohne_bescheid_keine_wirkung (v : Verlaengerung) (h : v.bescheid = false) : v.wirksameMonate = 0 := by
@@ -260,7 +271,7 @@ theorem ohne_bescheid_keine_wirkung (v : Verlaengerung) (h : v.bescheid = false)
 theorem nach_ablauf_keine_wirkung (v : Verlaengerung) (h : v.vorAblauf = false) : v.wirksameMonate = 0 := by
   simp [Verlaengerung.wirksameMonate, h]
 
-/-- **Satz (Schranke der Frist, § 9 Abs 2 und 3):** Für jede Anrechnung und jede Liste von Verlängerungen ist die Frist nie länger als
+/-- **Satz (Schranke der Frist in der engen Lesart, § 9 Abs 2 und 3):** Für jede Anrechnung und jede Liste von Verlängerungen ist die Frist nie länger als
     24 Monate plus zwölf Monate je Verlängerung. -/
 theorem fristMonate_schranke (a : Nat) (vs : List Verlaengerung) :
     fristMonate a vs ≤ 24 + 12 * vs.length := by
@@ -268,7 +279,7 @@ theorem fristMonate_schranke (a : Nat) (vs : List Verlaengerung) :
   induction vs with
   | nil => simp
   | cons v vs ih =>
-    have := Verlaengerung.wirksameMonate_le v
+    have := verlaengerung_hoechstens_zwoelf v
     simp only [List.map_cons, List.sum_cons, List.length_cons]
     omega
 
@@ -278,16 +289,26 @@ theorem anrechnung_verkuerzt (a b : Nat) (h : a ≤ b) (vs : List Verlaengerung)
   unfold fristMonate grundfristMonate
   omega
 
-/-- Beispiel: Titel erteilt am 15. 3. 2025, keine Verlängerung: Fristende 15. 3. 2027. Am 15. 3. 2027 noch rechtzeitig, am
-    16. 3. 2027 nicht mehr. -/
+/-- Beispiel: Titel erteilt am 15. 3. 2025, keine Verlängerung: Fristende Montag, 15. 3. 2027. An diesem Tag noch nicht abgelaufen, am
+    16. 3. 2027 abgelaufen. -/
 theorem frist_grenze_beidseitig :
     fristEnde ⟨2025, 3, 15⟩ 0 [] = ⟨2027, 3, 15⟩ ∧
-    fristAbgelaufen (fristEnde ⟨2025, 3, 15⟩ 0 []) ⟨2027, 3, 15⟩ = false ∧
-    fristAbgelaufen (fristEnde ⟨2025, 3, 15⟩ 0 []) ⟨2027, 3, 16⟩ = true := by
-  decide
+    abgelaufen ⟨2027, 3, 15⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 15⟩ = .nein ∧
+    abgelaufen ⟨2027, 3, 15⟩ ⟨2027, 3, 15⟩ ⟨2027, 3, 16⟩ = .ja := by
+  decide +kernel
 
-/-- Beispiel: Eine Verlängerung um zwölf Monate mit Bescheid vor Ablauf: Fristende 15. 3. 2028; ein Bescheid über 18 Monate wirkt
-    nur mit zwölf; ein Bescheid nach Ablauf oder ohne Bescheid ändert nichts. Titel vom 29. 2. 2024: Ende am 28. 2. 2026
+/-- **Ende an einem freien Tag und lange Verlängerung:** Der 1. 3. 2026 ist ein Sonntag: am 1. 3. nicht abgelaufen, am Montag, 2. 3., offen, am
+    3. 3. abgelaufen. Bei einem Bescheid über 18 Monate (Titel vom 15. 3. 2025) enden die Lesarten am 15. 3. 2028 und am 15. 9. 2028; dazwischen offen. -/
+theorem frist_offen_dazwischen :
+    abgelaufen ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = .nein ∧
+    abgelaufen ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = .offen ∧
+    abgelaufen ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 3, 3⟩ = .ja ∧
+    fristEndeErlassen ⟨2025, 3, 15⟩ 0 [⟨18, true, true⟩] = ⟨2028, 9, 15⟩ ∧
+    abgelaufen (fristEnde ⟨2025, 3, 15⟩ 0 [⟨18, true, true⟩]) (fristEndeErlassen ⟨2025, 3, 15⟩ 0 [⟨18, true, true⟩]) ⟨2028, 3, 16⟩ = .offen := by
+  decide +kernel
+
+/-- Beispiel: Eine Verlängerung um zwölf Monate mit Bescheid vor Ablauf: Fristende 15. 3. 2028; ein Bescheid über 18 Monate zählt
+    in der engen Lesart nur mit zwölf; ein Bescheid nach Ablauf oder ohne Bescheid ändert nichts. Titel vom 29. 2. 2024: Ende am 28. 2. 2026
     (Klemmregel). -/
 theorem frist_verlaengerung_beispiele :
     fristEnde ⟨2025, 3, 15⟩ 0 [⟨12, true, true⟩] = ⟨2028, 3, 15⟩ ∧
@@ -298,11 +319,12 @@ theorem frist_verlaengerung_beispiele :
   decide
 
 /-- Beispiel zu § 9 Abs 3: Wurden schon 10 Monate konsumiert, bleiben 14 Monate. Ablauf des letzten Titels am 1. 3. 2021: Ein
-    neuer Titel am 1. 3. 2026 ist noch innerhalb der fünf Jahre, einer am 2. 3. 2026 nicht mehr. -/
+    neuer Titel am 1. 3. 2026 (Sonntag) liegt innerhalb der fünf Jahre, am 2. 3. 2026 ist es offen, am 3. 3. 2026 liegt er außerhalb. -/
 theorem anrechnung_beispiele :
     fristMonate 10 [] = 14 ∧ fristMonate 30 [] = 0 ∧
-    anrechnungGilt ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ = true ∧ anrechnungGilt ⟨2021, 3, 1⟩ ⟨2026, 3, 2⟩ = false := by
-  decide
+    anrechnungGilt ⟨2021, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧ anrechnungGilt ⟨2021, 3, 1⟩ ⟨2026, 3, 2⟩ = .offen ∧
+    anrechnungGilt ⟨2021, 3, 1⟩ ⟨2026, 3, 3⟩ = .nein := by
+  decide +kernel
 
 /-- Beispiel zu § 9 Abs 2a (Altfall): Ein Fristende am 21. 3. 2020 oder am 1. 7. 2020 bleibt; am 22. 3. 2020, am 30. 6. 2020 und
     dazwischen verlängert es sich auf den 31. 10. 2020. -/
@@ -312,10 +334,12 @@ theorem corona_grenzen :
     corona2aEnde ⟨2020, 7, 1⟩ = ⟨2020, 7, 1⟩ := by
   decide
 
-/-- Beispiel zu § 9 Abs 7: Ein am 1. 3. 2024 ausgestellter Nachweis darf am 1. 3. 2026 noch vorgelegt werden, am 2. 3. 2026 nicht mehr. -/
+/-- Beispiel zu § 9 Abs 7: Ein am 1. 3. 2024 ausgestellter Nachweis darf am 1. 3. 2026 (Sonntag) noch vorgelegt werden, am 2. 3. 2026 ist es
+    offen, am 3. 3. 2026 ist er zu alt. -/
 theorem nachweis_alter_grenze :
-    nachweisFrisch ⟨2024, 3, 1⟩ ⟨2026, 3, 1⟩ = true ∧ nachweisFrisch ⟨2024, 3, 1⟩ ⟨2026, 3, 2⟩ = false := by
-  decide
+    nachweisFrisch ⟨2024, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧ nachweisFrisch ⟨2024, 3, 1⟩ ⟨2026, 3, 2⟩ = .offen ∧
+    nachweisFrisch ⟨2024, 3, 1⟩ ⟨2026, 3, 3⟩ = .nein := by
+  decide +kernel
 
 /-! ## Integrationsprüfung (§ 11 Abs 2, § 12 Abs 2) -/
 
@@ -367,6 +391,8 @@ structure Modul1Nachweis where
   /-- Z 5: Die Person übt eine künstlerische Tätigkeit in einer Kunstsparte nach § 2 Abs 1 Z 1 bis 3 Kunstförderungsgesetz aus
       (bei Zweifeln Stellungnahme des Bundesministers: Wertung). -/
   kuenstlerSparte : Wertung
+  /-- § 28 Abs 5: Ein Nachweis nach der früheren Z 2, ausgestellt im Zertifizierungszeitraum des Kursträgers („behalten ihre Gültigkeit“). -/
+  altNachweis : Bool
   /-- Letzter Satz: Das Modul 2 ist erfüllt. -/
   modul2 : Wertung
 
@@ -374,19 +400,20 @@ structure Modul1Nachweis where
     („Rot-Weiß-Rot – Karte“, nicht die „Karte plus“), Z 5 (Künstler mit Tätigkeit) oder das erfüllte Modul 2. Ein feststehendes
     „ja“ schlägt ein offenes Merkmal, ein feststehendes „nein“ aller Wege macht das Ergebnis „nein“, sonst „offen“. -/
 def modul1Erfuellt (n : Modul1Nachweis) : Wertung :=
-  oder (oder (ofBool (n.oeifNachweis && !n.bescheidNichtErfuellt)) n.schulabschluss)
+  oder (oder (ofBool ((n.oeifNachweis && !n.bescheidNichtErfuellt) || n.altNachweis)) n.schulabschluss)
     (oder (ofBool (n.titel == .rwrKarte)) (oder (und (ofBool (n.titel == .nbKuenstler)) n.kuenstlerSparte) n.modul2))
 
 /-- Muster: Eine Person ohne irgendeinen Nachweis (Niederlassungsbewilligung, alles verneint). -/
 def nachweisKein : Modul1Nachweis :=
   { oeifNachweis := false, bescheidNichtErfuellt := false, schulabschluss := .nein, titel := .niederlassungsbewilligung,
-    kuenstlerSparte := .nein, modul2 := .nein }
+    kuenstlerSparte := .nein, altNachweis := false, modul2 := .nein }
 
 /-- **Satz (kein Nachweis, kein Modul 1):** Ohne ÖIF-Nachweis, Schulabschluss, Karte, Künstlertätigkeit oder Modul 2 ist das Modul 1
     nicht erfüllt; jeder dieser Wege erfüllt es für sich (Beispiele). -/
 theorem modul1_ohne_nachweis_nicht_erfuellt :
     modul1Erfuellt nachweisKein = .nein ∧
     modul1Erfuellt { nachweisKein with oeifNachweis := true } = .ja ∧
+    modul1Erfuellt { nachweisKein with altNachweis := true } = .ja ∧
     modul1Erfuellt { nachweisKein with oeifNachweis := true, bescheidNichtErfuellt := true } = .nein ∧
     modul1Erfuellt { nachweisKein with schulabschluss := .ja } = .ja ∧
     modul1Erfuellt { nachweisKein with titel := .rwrKarte } = .ja ∧
@@ -401,7 +428,7 @@ theorem modul1_ohne_nachweis_nicht_erfuellt :
 theorem modul2_beinhaltet_modul1 (n : Modul1Nachweis) (h : n.modul2 = .ja) : modul1Erfuellt n = .ja := by
   unfold modul1Erfuellt
   rw [h]
-  cases (ofBool (n.oeifNachweis && !n.bescheidNichtErfuellt)) <;> cases n.schulabschluss <;>
+  cases (ofBool ((n.oeifNachweis && !n.bescheidNichtErfuellt) || n.altNachweis)) <;> cases n.schulabschluss <;>
     cases (ofBool (n.titel == .rwrKarte)) <;> cases (und (ofBool (n.titel == .nbKuenstler)) n.kuenstlerSparte) <;>
     rfl
 
@@ -440,6 +467,8 @@ structure Modul2Nachweis where
   ects : Nat
   /-- Z 8: Ein „entsprechender“ postsekundärer Studienabschluss liegt vor (Rechtsfrage, Wertung). -/
   postsekundaererAbschluss : Wertung
+  /-- § 28 Abs 5: Ein Nachweis nach der früheren Z 2, ausgestellt im Zertifizierungszeitraum des Kursträgers. -/
+  altNachweis : Bool
 
 /-- § 10 Abs 2: Ist die Person am `stichtag` (Antrag) minderjährig (§ 21 Abs 2 ABGB: das 18. Lebensjahr nicht vollendet)? -/
 def minderjaehrig (geburt stichtag : Datum) : Bool := !Datum.vollendetAmAnfang geburt stichtag 18
@@ -454,7 +483,7 @@ def modul2Erfuellt (n : Modul2Nachweis) (geburt stichtag : Datum) : Wertung :=
   let z6 := 4 ≤ n.auslandJahreDeutschsprachig && n.auslandDeutschPositiv
   let z8 := 2 ≤ n.postsekundaerJahre && n.studienfachDeutsch && 32 ≤ n.ects
   oder (ofBool ((n.oeifNachweis && !n.bescheidNichtErfuellt) || (mj && n.primarschuleBesucht) || (mj && n.sekundarschuleDeutschPositiv) || z5 || z6 ||
-      n.lehrabschluss || z8)) n.postsekundaererAbschluss
+      n.lehrabschluss || z8 || n.altNachweis)) n.postsekundaererAbschluss
 
 /-- Muster: Eine Person ohne irgendeinen Weg zum Modul 2 (Erwachsene, alles verneint, Schwellen auf null). -/
 def modul2Kein : Modul2Nachweis :=
@@ -462,7 +491,7 @@ def modul2Kein : Modul2Nachweis :=
     pflichtschuljahreOesterreich := 0, deutschPositiv := false, deutschNeunteSchulstufe := false,
     pflichtschulabschlussDeutsch := false, auslandJahreDeutschsprachig := 0, auslandDeutschPositiv := false,
     lehrabschluss := false, postsekundaerJahre := 0, studienfachDeutsch := false, ects := 0,
-    postsekundaererAbschluss := .nein }
+    postsekundaererAbschluss := .nein, altNachweis := false }
 
 /-- **Satz (Schwellen des Moduls 2 beidseitig, § 10 Abs 2 Z 5, 6, 8):** Fünf Jahre Pflichtschule mit positivem Deutsch genügen, vier
     nicht; vier Jahre Deutschunterricht im Ausland mit positivem Abschluss genügen, drei nicht; zwei Jahre Inskription mit
@@ -485,6 +514,14 @@ theorem modul2_schwellen :
     modul2Erfuellt { modul2Kein with oeifNachweis := true, bescheidNichtErfuellt := true } g st = .nein ∧
     modul2Erfuellt { modul2Kein with postsekundaererAbschluss := .offen } g st = .offen ∧
     modul2Erfuellt { modul2Kein with postsekundaerJahre := 1, studienfachDeutsch := true, ects := 32, postsekundaererAbschluss := .offen } g st = .offen := by
+  decide
+
+/-- **Lesart zu Z 5 sichtbar:** Wer nur „Deutsch“ auf dem Niveau der 9. Schulstufe positiv abgeschlossen hat, erfüllt im Modell das Modul 2.
+    Bände das „und“ die fünf Pflichtschuljahre an alle drei Alternativen, wäre es bei null Jahren nicht erfüllt. Ein Nachweis nach § 28 Abs 5 genügt ebenfalls. -/
+theorem z5_lesart_unterschied :
+    modul2Erfuellt { modul2Kein with deutschNeunteSchulstufe := true } ⟨2000, 6, 1⟩ ⟨2026, 12, 13⟩ = .ja ∧
+    decide (5 ≤ modul2Kein.pflichtschuljahreOesterreich) = false ∧
+    modul2Erfuellt { modul2Kein with altNachweis := true } ⟨2000, 6, 1⟩ ⟨2026, 12, 13⟩ = .ja := by
   decide
 
 /-- **Satz (Pflichtschulabschluss trägt Modul 2 und Modul 1, VwGH Ra 2020/19/0447 `…L02`, Ra 2023/22/0145 `…L01`):** Hat jemand die
@@ -586,20 +623,32 @@ structure Modul1Fall where
   /-- Die schriftliche Erklärung nach § 9 Abs 5 Z 3 (Aufenthalt höchstens 24 Monate in drei Jahren) liegt vor. -/
   kurzerAufenthaltErklaert : Bool
 
-/-- Letzter Tag der Frist des Falls (§ 9 Abs 2, 2a, 3). -/
+/-- Rechnerisch letzter Tag der Frist des Falls, enge Lesart (§ 9 Abs 2, 2a, 3). -/
 def Modul1Fall.ende (f : Modul1Fall) : Datum := fristEnde f.erteilung f.angerechnet f.verlaengerungen
+
+/-- Spätestes Ende nach den offenen Lesarten: Bescheide, wie sie lauten, und Verschiebung auf den nächsten Werktag. -/
+def Modul1Fall.spaetestesEnde (f : Modul1Fall) : Datum :=
+  fristendeAvg33 (fristEndeErlassen f.erteilung f.angerechnet f.verlaengerungen)
+
+/-- Ist die Frist des Falls am `stichtag` abgelaufen (`abgelaufen`)? -/
+def Modul1Fall.fristWeg (f : Modul1Fall) (stichtag : Datum) : Wertung :=
+  abgelaufen f.ende (fristEndeErlassen f.erteilung f.angerechnet f.verlaengerungen) stichtag
+
+/-- § 9 Abs 5 Z 1 für den Fall: unmündig zum Fristende; `offen`, wenn der 14. Geburtstag zwischen die möglichen Enden fällt. -/
+def Modul1Fall.unmuendig (f : Modul1Fall) : Wertung :=
+  if unmuendigAmEnde f.geburt f.ende == unmuendigAmEnde f.geburt f.spaetestesEnde then ofBool (unmuendigAmEnde f.geburt f.ende) else .offen
 
 /-- § 9 Abs 5: Ist die Person von der Erfüllungspflicht ausgenommen? Z 1 (unmündig am Fristende) und Z 3 (Erklärung) sind Tatsachen,
     Z 2 (Gesundheit) ist eine Wertung. -/
 def Modul1Fall.ausgenommen (f : Modul1Fall) : Wertung :=
-  oder (ofBool (unmuendigAmEnde f.geburt f.ende)) (oder f.gesundheit.modul1 (ofBool f.kurzerAufenthaltErklaert))
+  oder f.unmuendig (oder f.gesundheit.modul1 (ofBool f.kurzerAufenthaltErklaert))
 
 /-- § 9 Abs 1, 2, 4, 5: Ist die Person am `stichtag` mit dem Modul 1 säumig? Der Titel muss erfasst, die Frist abgelaufen, die Person
     nicht ausgenommen und das Modul nicht erfüllt sein. Ein feststehendes „nein“ (Frist läuft, Titel nicht erfasst, Modul erfüllt)
     schlägt offene Wertungen. -/
 def Modul1Fall.verzug (f : Modul1Fall) (stichtag : Datum) : Wertung :=
   und (ofBool (modul1Titel f.erstTitel))
-    (und (ofBool (fristAbgelaufen f.ende stichtag)) (und (nicht f.ausgenommen) (nicht (modul1Erfuellt f.nachweis))))
+    (und (f.fristWeg stichtag) (und (nicht f.ausgenommen) (nicht (modul1Erfuellt f.nachweis))))
 
 /-- Muster: Eine Erwachsene (geboren am 1. 6. 1990), Niederlassungsbewilligung erteilt am 1. 3. 2024, ohne Nachweis, ohne Gutachten,
     ohne Erklärung, ohne Verlängerung. -/
@@ -610,10 +659,11 @@ def fallMuster : Modul1Fall :=
 
 /-- **Satz (kein Verzug vor Fristende, § 9 Abs 2):** Läuft die Frist am Stichtag noch, ist die Person nicht säumig (`nein`), wie die
     Wertungen auch ausgehen. -/
-theorem kein_verzug_vor_fristende (f : Modul1Fall) (st : Datum) (h : fristAbgelaufen f.ende st = false) :
+theorem kein_verzug_vor_fristende (f : Modul1Fall) (st : Datum) (h : f.fristWeg st = .nein) :
     f.verzug st = .nein := by
-  simp [Modul1Fall.verzug, h, ofBool, und]
-  cases modul1Titel f.erstTitel <;> simp
+  unfold Modul1Fall.verzug
+  rw [h]
+  cases modul1Titel f.erstTitel <;> rfl
 
 /-- **Satz (kein Verzug ohne erfassten Titel, § 9 Abs 1):** Wer keinen der Titel der Z 1, 2, 4, 5, 6, 8, 9, 10 erstmals erhielt, ist nie
     säumig. -/
@@ -627,21 +677,21 @@ theorem kein_verzug_mit_nachweis (f : Modul1Fall) (st : Datum) (h : modul1Erfuel
     f.verzug st = .nein := by
   unfold Modul1Fall.verzug
   rw [h]
-  cases modul1Titel f.erstTitel <;> cases fristAbgelaufen f.ende st <;> cases f.ausgenommen <;> rfl
+  cases modul1Titel f.erstTitel <;> cases f.fristWeg st <;> cases f.ausgenommen <;> rfl
 
-/-- **Satz (Verzug, Beispiele):** Das Muster ist am Tag nach dem Fristende (2. 3. 2026) säumig, am Fristende (1. 3. 2026) nicht. Mit
-    ÖIF-Nachweis, mit Erklärung nach § 9 Abs 5 Z 3 oder mit Gutachten (Gesundheit `ja`) ist es nie säumig; ist die Unzumutbarkeit
-    nicht entschieden, ist der Verzug `offen`, nicht `ja`; mit einer Verlängerung um zwölf Monate ist es am 2. 3. 2026 noch nicht säumig;
-    ein am 1. 6. 2012 geborenes Kind ist zum Fristende (1. 3. 2026) erst 13 und wird unmündig sein, daher nicht säumig. -/
+/-- **Satz (Verzug, Beispiele):** Die Frist des Musters endet rechnerisch am Sonntag, 1. 3. 2026: am 1. 3. nicht säumig, am 2. 3. offen (Verschiebung
+    nicht entschieden), am 3. 3. säumig. Mit ÖIF-Nachweis, mit Erklärung nach § 9 Abs 5 Z 3, mit Gutachten (Gesundheit `ja`), mit zwölf Monaten
+    Verlängerung oder als zum Fristende unmündiges Kind (geboren am 1. 6. 2012) ist es am 3. 3. 2026 nicht säumig; ist die Unzumutbarkeit
+    nicht entschieden, ist der Verzug `offen`. -/
 theorem verzug_beispiele :
-    fallMuster.verzug ⟨2026, 3, 2⟩ = .ja ∧ fallMuster.verzug ⟨2026, 3, 1⟩ = .nein ∧
-    { fallMuster with nachweis := { nachweisKein with oeifNachweis := true } }.verzug ⟨2026, 3, 2⟩ = .nein ∧
-    { fallMuster with kurzerAufenthaltErklaert := true }.verzug ⟨2026, 3, 2⟩ = .nein ∧
-    { fallMuster with gesundheit := { gutachten := true, unzumutbar := .ja, dauerhaft := .nein } }.verzug ⟨2026, 3, 2⟩ = .nein ∧
-    { fallMuster with gesundheit := { gutachten := true, unzumutbar := .offen, dauerhaft := .nein } }.verzug ⟨2026, 3, 2⟩ = .offen ∧
-    { fallMuster with verlaengerungen := [⟨12, true, true⟩] }.verzug ⟨2026, 3, 2⟩ = .nein ∧
-    { fallMuster with geburt := ⟨2012, 6, 1⟩ }.verzug ⟨2026, 3, 2⟩ = .nein := by
-  decide
+    fallMuster.verzug ⟨2026, 3, 1⟩ = .nein ∧ fallMuster.verzug ⟨2026, 3, 2⟩ = .offen ∧ fallMuster.verzug ⟨2026, 3, 3⟩ = .ja ∧
+    { fallMuster with nachweis := { nachweisKein with oeifNachweis := true } }.verzug ⟨2026, 3, 3⟩ = .nein ∧
+    { fallMuster with kurzerAufenthaltErklaert := true }.verzug ⟨2026, 3, 3⟩ = .nein ∧
+    { fallMuster with gesundheit := { gutachten := true, unzumutbar := .ja, dauerhaft := .nein } }.verzug ⟨2026, 3, 3⟩ = .nein ∧
+    { fallMuster with gesundheit := { gutachten := true, unzumutbar := .offen, dauerhaft := .nein } }.verzug ⟨2026, 3, 3⟩ = .offen ∧
+    { fallMuster with verlaengerungen := [⟨12, true, true⟩] }.verzug ⟨2026, 3, 3⟩ = .nein ∧
+    { fallMuster with geburt := ⟨2012, 6, 1⟩ }.verzug ⟨2026, 3, 3⟩ = .nein := by
+  decide +kernel
 
 /-! ## Kostenbeteiligung (§ 14) -/
 
@@ -655,13 +705,14 @@ def kostenFristEnde (erfuellungspflichtig : Datum) (hemmungMonate : Nat) : Datum
   Datum.plusMonate erfuellungspflichtig (18 + hemmungMonate)
 
 /-- § 14 Abs 1 und 2: Besteht der Anspruch auf Kostenbeteiligung? `kreis`: die Person gehört zu den Familienangehörigen nach § 47 Abs 2 NAG
-    oder § 46 Abs 1, 3 und 4 NAG; `pruefung`: Tag des Nachweises nach § 9 Abs 4 Z 1 (`none`, wenn keiner). -/
+    oder § 46 Abs 1, 3 und 4 NAG; `pruefung`: Tag des Nachweises nach § 9 Abs 4 Z 1 (`none`, wenn keiner). Fällt das Ende der 18 Monate auf einen
+    freien Tag, ist eine Prüfung bis zum nächsten Werktag `offen`. -/
 def kostenbeteiligung (kreis : Bool) (besucht gesamt : Nat) (pruefung : Option Datum) (erfuellungspflichtig : Datum)
-    (hemmungMonate : Nat) : Bool :=
-  kreis && teilnahmeAusreichend besucht gesamt &&
+    (hemmungMonate : Nat) : Wertung :=
+  und (ofBool (kreis && teilnahmeAusreichend besucht gesamt))
     (match pruefung with
-     | some d => Datum.le d (kostenFristEnde erfuellungspflichtig hemmungMonate)
-     | none => false)
+     | some d => rechtzeitigMitOderOhneVerschiebung (kostenFristEnde erfuellungspflichtig hemmungMonate) d
+     | none => .nein)
 
 /-- § 14 Abs 1 und 3: Betrag in Cent, den der Bund ersetzt: 50 v.H. der Kosten, ganzzahlig abgerundet (Lesart: das Gesetz sagt zur Rundung
     nichts), höchstens der durch Verordnung festgelegte Höchstsatz (Lesart: Betragsgrenze in Cent; `none` heißt „keiner angesetzt“). -/
@@ -671,7 +722,7 @@ def bundeserstattung (kosten : Nat) (hoechstsatz : Option Nat) : Nat :=
   | none => kosten / 2
 
 /-- **Satz (50 v.H., § 14 Abs 1):** Ohne Höchstsatz ersetzt der Bund nie mehr als die Hälfte der Kosten und nie weniger als die Hälfte
-    minus einen Cent. -/
+    minus einen halben Cent. -/
 theorem erstattung_halb (k : Nat) : 2 * bundeserstattung k none ≤ k ∧ k ≤ 2 * bundeserstattung k none + 1 := by
   simp [bundeserstattung]
   omega
@@ -688,15 +739,15 @@ theorem erstattung_hoechstsatz (k h : Nat) :
 theorem kostenbeteiligung_grenzen :
     teilnahmeAusreichend 75 100 = true ∧ teilnahmeAusreichend 74 100 = false ∧
     teilnahmeAusreichend 3 4 = true ∧ teilnahmeAusreichend 2 4 = false ∧ teilnahmeAusreichend 0 0 = false ∧
-    kostenbeteiligung true 75 100 (some ⟨2026, 9, 1⟩) ⟨2025, 3, 1⟩ 0 = true ∧
-    kostenbeteiligung true 75 100 (some ⟨2026, 9, 2⟩) ⟨2025, 3, 1⟩ 0 = false ∧
-    kostenbeteiligung true 75 100 (some ⟨2026, 9, 2⟩) ⟨2025, 3, 1⟩ 12 = true ∧
-    kostenbeteiligung true 75 100 (some ⟨2027, 9, 1⟩) ⟨2025, 3, 1⟩ 12 = true ∧
-    kostenbeteiligung true 75 100 (some ⟨2027, 9, 2⟩) ⟨2025, 3, 1⟩ 12 = false ∧
-    kostenbeteiligung false 100 100 (some ⟨2025, 6, 1⟩) ⟨2025, 3, 1⟩ 0 = false ∧
-    kostenbeteiligung true 100 100 none ⟨2025, 3, 1⟩ 0 = false ∧
-    kostenbeteiligung true 74 100 (some ⟨2025, 6, 1⟩) ⟨2025, 3, 1⟩ 0 = false := by
-  decide
+    kostenbeteiligung true 75 100 (some ⟨2026, 9, 1⟩) ⟨2025, 3, 1⟩ 0 = .ja ∧
+    kostenbeteiligung true 75 100 (some ⟨2026, 9, 2⟩) ⟨2025, 3, 1⟩ 0 = .nein ∧
+    kostenbeteiligung true 75 100 (some ⟨2026, 9, 2⟩) ⟨2025, 3, 1⟩ 12 = .ja ∧
+    kostenbeteiligung true 75 100 (some ⟨2027, 9, 1⟩) ⟨2025, 3, 1⟩ 12 = .ja ∧
+    kostenbeteiligung true 75 100 (some ⟨2027, 9, 2⟩) ⟨2025, 3, 1⟩ 12 = .nein ∧
+    kostenbeteiligung false 100 100 (some ⟨2025, 6, 1⟩) ⟨2025, 3, 1⟩ 0 = .nein ∧
+    kostenbeteiligung true 100 100 none ⟨2025, 3, 1⟩ 0 = .nein ∧
+    kostenbeteiligung true 74 100 (some ⟨2025, 6, 1⟩) ⟨2025, 3, 1⟩ 0 = .nein := by
+  decide +kernel
 
 /-- Rechenbeispiele zu § 14: Kosten 40 000 Cent: 20 000 Cent; 10 001 Cent: 5 000 Cent (abgerundet); mit Höchstsatz 15 000 Cent
     für die Kosten von 40 000 Cent: 15 000 Cent; ein Höchstsatz über der Hälfte ändert nichts. -/

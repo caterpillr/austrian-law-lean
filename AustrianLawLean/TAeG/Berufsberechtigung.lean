@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Tierärztinnen und Tierärzte: Befugnis, Eintragung und Fristen (§§ 5, 6, 9, 10 TÄG)
@@ -29,6 +30,9 @@ Zitate (wörtlich, Auszug):
   längstens binnen vier Monaten zu entscheiden.“
 * **§ 9 Abs 6 TÄG:** „Freiberuflich selbständige Tierärztinnen und Tierärzte haben ihre Niederlassung bei der nach dem Berufssitz
   zuständigen Bezirksverwaltungsbehörde binnen zwei Wochen nach Erhalt des Tierärzteausweises zu melden.“
+* **§ 9 Abs 5 TÄG** (Auszug): „Die tierärztliche Tätigkeit darf erst nach Erhalt des Tierärzteausweises […] aufgenommen werden.“
+* **§ 10 Abs 1 Z 1 TÄG** (Auszug): „Die Befugnis zur Berufsausübung erlischt, wenn 1. ein rechtskräftiger Bescheid über das
+  Erlöschen der Befugnis zur Berufsausübung (Abs. 2) vorliegt […].“
 * **§ 10 Abs 2 TÄG** (Satz 1): „Ist bei einer in die Tierärzteliste eingetragenen Person eines der allgemeinen oder besonderen
   Erfordernisse für die Berufsausübung (§ 6) nicht mehr gegeben, so ist die Befugnis zur Ausübung des tierärztlichen Berufes von der
   Kammer nach Anhören des Betroffenen durch Bescheid für erloschen zu erklären.“
@@ -45,205 +49,221 @@ Bestimmungen ist im RIS nicht gefunden; die Modelle folgen dem Wortlaut.
 ## Befunde
 
 * **Ohne Eintragung keine Befugnis (`ohne_eintragung_nicht_befugt`):** Wer alle Erfordernisse erfüllt, aber noch nicht in der
-  Tierärzteliste steht, darf nach § 5 Abs 1 Z 2 den Beruf nicht ausüben. Das Modell sagt dann `nichtBefugt`, nicht „befugt“ und nicht
-  „offen“, gleich welche Wertung die Sprachkenntnis hat (`ohne_eintragung_egal_wie_deutsch`).
-* **Die Sprachkenntnis ist eine Wertung (`offen_nur_bei_offener_wertung`):** „Ausreichende Kenntnis der deutschen Sprache“ (§ 6
-  Abs 1 Z 3) entscheidet das Modell nicht. Nur wenn alle Tatsachen feststehen, die Eintragung erfolgt ist und die Sprachkenntnis
-  offen bleibt, ist das Ergebnis offen.
-* **Offen ist monoton (`ergebnis_monoton`):** Wird eine Wertung verfeinert, verfeinert sich das Ergebnis; ein Ergebnis, das bei
-  `offen` schon feststeht, ändert sich bei keiner Entscheidung der Wertung. `ergebnis_verschieden_ja_nein`: Bei erfüllten Tatsachen und
-  Eintragung unterscheiden sich `ja` und `nein` (`befugt` gegen `nichtBefugt`). Das ist kein Satz `Exakt` im Sinne der Schnittstelle.
-* **Fristen (§ 9 Abs 4 und 6):** Die Kammer hat drei Wochen für die Eintragung; für den partiellen Zugang vier Monate. Freiberufliche
-  Tierärztinnen und Tierärzte melden ihre Niederlassung binnen zwei Wochen nach dem Tierärzteausweis. Die Wochen zählen als Tage
-  (`Datum.plusTage` mit 21 beziehungsweise 14), die Monate als Monatsfrist mit Klemmregel (`Datum.plusMonate`); beide Grenzen sind am
-  letzten Tag und am ersten Tag danach belegt (Lesart, Annahme 3).
+  Tierärzteliste steht, darf nach § 5 Abs 1 Z 2 den Beruf nicht ausüben, gleich welche Wertung die Sprachkenntnis hat.
+* **Ein weggefallenes Erfordernis beendet die Befugnis nicht von selbst (`wegfall_erst_mit_bescheid`):** Wer eingetragen ist,
+  verliert die Befugnis erst mit dem rechtskräftigen Bescheid (§ 10 Abs 1 Z 1 und Abs 2). Bis dahin sagt das Modell
+  ‚befugt, Erlöschen ist zu erklären‘.
+* **Die Sprachkenntnis ist eine Wertung (`eintragung_offen_nur_bei_offener_wertung`):** „Ausreichende Kenntnis der deutschen
+  Sprache“ (§ 6 Abs 1 Z 3) entscheidet das Modell nicht. Für die Eintragung (§ 5 Abs 2) bleibt das Ergebnis dann offen.
+* **Offen ist monoton (`ergebnis_monoton`):** Wird die Wertung verfeinert, verfeinert sich das Ergebnis.
+  `ergebnis_verschieden_ja_nein`: Bei erfüllten Tatsachen unterscheiden sich `ja` und `nein`.
+* **Fristen (§ 9 Abs 4 und 6):** Drei Wochen für die Eintragung, vier Monate für den partiellen Zugang, zwei Wochen für die
+  Meldung der Niederlassung. Fällt das Ende auf einen freien Tag, ist die Zeit bis zum nächsten Werktag `offen`
+  (`partiell_grenze`).
 
-**Annahmen:** (1) Die Tatsachen (Handlungsfähigkeit, Aufenthaltsrecht, Studium, Nachweis der Vertrauenswürdigkeit, Berufssitz im
-Inland, Eintragung) werden als feststehend eingegeben; das Modell prüft sie nicht. (2) Die „Lesart“ ist, dass die Sprachkenntnis
-eine Wertung ist, die das Modell nicht entscheidet. (3) Lesart: Der Tag des Eingangs wird nicht mitgezählt (Ende = Eingang plus 21 Tage), weil § 9 Abs 4 den Fristbeginn nicht
-nennt; die Wochen zählen als 21 beziehungsweise 14 Tage, die Monate kalendarisch wie `Datum.plusMonate` es tut.
-Ein Ergebnis `nichtBefugt` heißt im Augenblick nicht befugt, nicht Verbot; die Befugnis kann nach Eintragung entstehen.
+**Annahmen (Lesarten):** (1) Die Tatsachen werden als feststehend eingegeben; das Modell prüft sie nicht. (2) Die Sprachkenntnis
+ist eine Wertung. (3) Der Tag des Eingangs wird nicht mitgezählt, weil § 9 Abs 4 den Fristbeginn nicht nennt; die Wochen zählen als
+21 beziehungsweise 14 Tage, die Monate wie `Datum.plusMonate`. (4) Ob die Verschiebung eines Fristendes nach § 33 Abs 2 AVG hier
+gilt, sagen die Bestimmungen nicht; beide Enden werden gerechnet. (5) Aus § 10 Abs 1 Z 1 und Abs 2 schließt das Modell, dass die
+Befugnis bis zum rechtskräftigen Bescheid fortbesteht.
 
 ## Nicht modelliert
 
-* Das Verfahren der Kammer (§§ 8, 9 Abs 1 bis 3, 9 Abs 5 bis 8, Bescheid, Beschwerde), der Tierärzteausweis und die Bescheinigung
-  nach § 9 Abs 7.
+* Das Verfahren der Kammer (§§ 8, 9 Abs 1 bis 3, 9 Abs 7 und 8, Bescheid, Beschwerde) und die Bescheinigung nach § 9 Abs 7.
 * Die Berufsqualifikationen nach § 6 Abs 2 Z 1 und Abs 3 (EWR, Richtlinie 2005/36/EG) und der partielle Berufszugang nach
-  § 6 Abs 3a im Einzelnen; hier nur als Wahrheitswert „Eintragung erfolgt“.
-* Die grenzüberschreitende Dienstleistung nach § 7 und die Ausnahmen des § 5 Abs 3 (universitäres Personal, Austauschprogramme).
-  Für eine Person nach § 7 Abs 1 liefert das Modell `nichtBefugt`, obwohl die Tätigkeit zulässig sein kann.
-* Ruhen nach § 11 (Verzicht, Disziplinarerkenntnis) und das Erlöschen nach § 10 Abs 1 (Bescheid, Streichung, Tod). Auch der
-  Wegfall eines Erfordernisses nach § 10 Abs 2 ist kein Verfahren im Modell: Das Modell prüft nur die Eintragung; eine Person,
-  bei der ein Erfordernis weggefallen ist, bekommt `nichtBefugt`, auch bevor eine Bescheid-Entscheidung vorliegt.
-* Die Inhalte der Strafregisterbescheinigung (§ 6 Abs 2 Z 2), die Drei-Monats-Regel für die Bescheinigungen (§ 6 Abs 4: bei
-  Antragstellung nicht älter als drei Monate), die Verordnung über den Sprachnachweis (§ 6 Abs 5) und die Tätigkeit erst nach
-  Erhalt des Tierärzteausweises (§ 9 Abs 5).
+  § 6 Abs 3a im Einzelnen.
+* Die grenzüberschreitende Dienstleistung nach § 7 (samt Bestätigung nach § 9 Abs 5) und die Ausnahmen des § 5 Abs 3. Für eine
+  Dienstleistung sagt das Modell „nicht modelliert“.
+* Die Inhalte der Strafregisterbescheinigung (§ 6 Abs 2 Z 2), die Drei-Monats-Regel für die Bescheinigungen (§ 6 Abs 4) und die
+  Verordnung über den Sprachnachweis (§ 6 Abs 5).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 6, 9, 10, 11 TÄG (Befugnis, Eintragung, Fristen) | `ergebnis`, `ohne_eintragung_nicht_befugt`, `ergebnis_monoton`, `eintragung_grenze`
+-- Modultabelle: §§ 5, 6, 9, 10, 11 TÄG (Befugnis, Eintragung, Fristen) | `ergebnis`, `ohne_eintragung_nicht_befugt`, `wegfall_erst_mit_bescheid`, `ergebnis_monoton`, `partiell_grenze`
 
 namespace AustrianLawLean.TAeG.Berufsberechtigung
 
 open Grundlagen
 open Grundlagen.WertungSchnittstelle
 
-/-- Die Antragstellerin oder der Antragsteller mit den Merkmalen, auf die es ankommt. Es gibt keine
-    Voreinstellungen: Jede Tatsache wird ausdrücklich angegeben, die Sprachkenntnis ist das Argument `w` von `ergebnis`. -/
+/-- Die Person mit den Merkmalen, auf die es ankommt. Es gibt keine Voreinstellungen: Jede Tatsache wird ausdrücklich
+    angegeben, die Sprachkenntnis ist das Argument `w`. -/
 structure Bewerber where
-  /-- § 5 Abs 1 Z 1: Berufssitz oder Dienstort im Inland. Die Alternative der grenzüberschreitenden Dienstleistung
-      (§ 7) ist nicht modelliert; wer nur so tätig wird, ist hier als `false` einzugeben (Befund: `nichtBefugt`). -/
+  /-- § 5 Abs 1 Z 1: Berufssitz oder Dienstort im Inland. -/
   berufssitzInland : Bool
+  /-- § 5 Abs 1 Z 1 zweiter Fall: grenzüberschreitende Tätigkeit im Rahmen der Dienstleistungsfreiheit (§ 7). -/
+  dienstleistung : Bool
   /-- § 6 Abs 1 Z 1: Handlungsfähigkeit in allen Belangen im Hinblick auf die Berufsausübung. -/
   handlungsfaehig : Bool
   /-- § 6 Abs 1 Z 2: rechtmäßiger Aufenthalt im Bundesgebiet mit dem Recht auf Erwerbstätigkeit. -/
   aufenthaltMitErwerb : Bool
   /-- § 6 Abs 2 Z 1: Diplomstudium Veterinärmedizin (Universität Wien) oder gleichwertiger Nachweis. -/
   studium : Bool
-  /-- § 6 Abs 2 Z 2: Nachweis der Vertrauenswürdigkeit, Strafregisterbescheinigung und Bescheinigung, dass die Berufsausübung
-      nicht untersagt wurde. -/
+  /-- § 6 Abs 2 Z 2: Nachweis der Vertrauenswürdigkeit. -/
   nachweisVertrauenswuerdigkeit : Bool
   /-- § 5 Abs 1 Z 2: Eintragung in die Tierärzteliste ist erfolgt. -/
   eingetragen : Bool
+  /-- § 9 Abs 5: Der Tierärzteausweis ist erhalten. -/
+  ausweisErhalten : Bool
+  /-- § 10 Abs 1: Die Befugnis ist erloschen (rechtskräftiger Bescheid, Streichung als Disziplinarstrafe, Tod). -/
+  erloschen : Bool
+  /-- § 11 Abs 1: Die Befugnis ruht (Verzicht oder Disziplinarerkenntnis). -/
+  ruht : Bool
   deriving Repr
 
-/-- Das Ergebnis: Darf die Person den tierärztlichen Beruf ausüben? `offen` nur, wenn die Sprachkenntnis offen ist und
-    alles andere feststeht (§ 5 Abs 1, § 6). `nichtBefugt` heißt im Augenblick nicht befugt: ein Erfordernis fehlt,
-    die Eintragung fehlt oder die Sprachkenntnis ist verneint. -/
+/-- Das Ergebnis: Ist die Person zur Ausübung des tierärztlichen Berufs befugt? -/
 inductive Ergebnis where
-  /-- Befugt: alle Tatsachen stehen fest, die Eintragung ist erfolgt, die Sprachkenntnis ist bejaht. -/
+  /-- Befugt, alle Erfordernisse gegeben. -/
   | befugt
+  /-- Befugt, aber ein Erfordernis des § 6 ist nicht (mehr) gegeben: Die Kammer hat die Befugnis für erloschen zu erklären
+      (§ 10 Abs 2); bis zum rechtskräftigen Bescheid besteht sie (Lesart, § 10 Abs 1 Z 1). -/
+  | befugtErloeschenZuErklaeren
+  /-- Befugt; ob ein Erfordernis fehlt (Sprachkenntnis), ist offen. -/
+  | befugtErfordernisOffen
   /-- Nicht befugt (im Augenblick). -/
   | nichtBefugt
-  /-- Offen: nur die Sprachkenntnis ist als Wertung offen. -/
-  | offen
+  /-- Dienstleistung nach § 7: nicht modelliert. -/
+  | nichtModelliert
   deriving DecidableEq, Repr
 
-/-- Der Ausgang ist offen oder entschieden; nur `offen` ist offen. -/
-instance : Verfeinerbar Ergebnis := Verfeinerbar.flach .offen
+/-- Offen ist nur die Frage nach dem Erfordernis. -/
+instance : Verfeinerbar Ergebnis := Verfeinerbar.flach .befugtErfordernisOffen
 
-/-- Die Tatsachen des § 5 Abs 1 Z 1 und des § 6: Alle stehen fest. -/
+/-- Die Erfordernisse des § 6, die Tatsachen sind (alle außer der Sprachkenntnis). -/
 def tatsachenErfuellt (b : Bewerber) : Bool :=
-  b.berufssitzInland && b.handlungsfaehig && b.aufenthaltMitErwerb && b.studium && b.nachweisVertrauenswuerdigkeit
+  b.handlungsfaehig && b.aufenthaltMitErwerb && b.studium && b.nachweisVertrauenswuerdigkeit
 
-/-- § 5 Abs 1 und 2, § 6: Befugnis als Funktion der Sprachkenntnis `w`. Ist ein Tatbestand nicht erfüllt oder
-    fehlt die Eintragung, ist das Ergebnis `nichtBefugt` ohne Rücksicht auf `w`. Die Sprachkenntnis `w` (§ 6 Abs 1 Z 3,
-    Wertung) ist ein Argument, kein Feld des Bewerbers. -/
+/-- § 5 Abs 2, § 6: Liegen die Erfordernisse für die Eintragung vor? Fehlt eine Tatsache, `nein`; sonst entscheidet die
+    Sprachkenntnis `w` (§ 6 Abs 1 Z 3). -/
+def eintragungErfordernisse (b : Bewerber) (w : Grundlagen.Wertung.Wertung) : Grundlagen.Wertung.Wertung :=
+  if tatsachenErfuellt b then w else .nein
+
+/-- § 5 Abs 1, § 9 Abs 5, §§ 10 und 11: Befugnis zur Ausübung. Feststehende Hindernisse gehen vor. -/
 def ergebnis (b : Bewerber) (w : Grundlagen.Wertung.Wertung) : Ergebnis :=
-  if tatsachenErfuellt b && b.eingetragen then
-    match w with
+  if !b.eingetragen || !b.ausweisErhalten || b.erloschen || b.ruht then .nichtBefugt
+  else if !b.berufssitzInland then (if b.dienstleistung then .nichtModelliert else .nichtBefugt)
+  else match eintragungErfordernisse b w with
     | .ja => .befugt
-    | .nein => .nichtBefugt
-    | .offen => .offen
-  else .nichtBefugt
+    | .nein => .befugtErloeschenZuErklaeren
+    | .offen => .befugtErfordernisOffen
 
-/-- Die Antwort als Wertung (W-Sicht): `befugt` ist `ja`, `nichtBefugt` ist `nein`, `offen` bleibt offen. -/
+/-- Die Antwort auf „befugt?“ als Wertung. -/
 def befugtW : Ergebnis → Grundlagen.Wertung.Wertung
-  | .befugt => .ja
+  | .befugt | .befugtErloeschenZuErklaeren | .befugtErfordernisOffen => .ja
   | .nichtBefugt => .nein
-  | .offen => .offen
+  | .nichtModelliert => .offen
 
 /-- Befund (§ 5 Abs 1 Z 2): Ohne Eintragung ist die Befugnis nicht gegeben, egal wie die Sprachkenntnis zu werten ist. -/
 theorem ohne_eintragung_nicht_befugt (b : Bewerber) (h : b.eingetragen = false)
     (w : Grundlagen.Wertung.Wertung) : ergebnis b w = .nichtBefugt := by
   simp [ergebnis, h]
 
-/-- Befund (§ 5 Abs 1 Z 2, ausgeschrieben): Ohne Eintragung gilt dasselbe bei jeder Sprachkenntnis, also auch bei offen. -/
-theorem ohne_eintragung_egal_wie_deutsch (b : Bewerber) (h : b.eingetragen = false) :
-    ergebnis b .ja = ergebnis b .offen ∧ ergebnis b .offen = ergebnis b .nein := by
-  simp [ergebnis, h]
+/-- Befund (§ 10 Abs 1 Z 1 und Abs 2): Wer eingetragen ist, Ausweis und inländischen Berufssitz hat und wessen Befugnis weder
+    erloschen ist noch ruht, ist auch bei fehlendem Erfordernis befugt, bis der Bescheid ergeht. -/
+theorem wegfall_erst_mit_bescheid (b : Bewerber) (h1 : b.eingetragen = true) (h2 : b.ausweisErhalten = true)
+    (h3 : b.erloschen = false) (h4 : b.ruht = false) (h5 : b.berufssitzInland = true)
+    (w : Grundlagen.Wertung.Wertung) : befugtW (ergebnis b w) = .ja := by
+  cases hc : eintragungErfordernisse b w <;> simp [ergebnis, befugtW, hc, h1, h2, h3, h4, h5]
 
-/-- Befund (§ 6 Abs 1 Z 3): `offen` entsteht nur bei offener Wertung. -/
-theorem offen_nur_bei_offener_wertung (b : Bewerber) (w : Grundlagen.Wertung.Wertung)
-    (h : ergebnis b w = .offen) : tatsachenErfuellt b = true ∧ b.eingetragen = true ∧ w = .offen := by
-  by_cases hc : (tatsachenErfuellt b && b.eingetragen) = true
-  · simp only [Bool.and_eq_true] at hc
-    refine ⟨hc.1, hc.2, ?_⟩
-    cases w <;> simp [ergebnis, hc] at h ⊢
-  · simp [ergebnis, hc] at h
+/-- Befund (§ 6 Abs 1 Z 3): Die Eintragungsfrage ist nur bei offener Sprachkenntnis offen. -/
+theorem eintragung_offen_nur_bei_offener_wertung (b : Bewerber) (w : Grundlagen.Wertung.Wertung)
+    (h : eintragungErfordernisse b w = .offen) : tatsachenErfuellt b = true ∧ w = .offen := by
+  unfold eintragungErfordernisse at h
+  cases hc : tatsachenErfuellt b <;> simp_all
 
 /-- Befund (Monotonie): Verfeinert sich die Sprachkenntnis, verfeinert sich das Ergebnis. -/
 theorem ergebnis_monoton (b : Bewerber) : Monoton (fun w => ergebnis b w) := by
   intro v v' h
   obtain hv | hv : v = .offen ∨ v = v' := h
   · subst hv
-    by_cases hc : (tatsachenErfuellt b && b.eingetragen) = true
-    · left
-      simp [ergebnis, hc]
-    · right
-      cases v' <;> simp [ergebnis, hc]
+    by_cases h1 : (!b.eingetragen || !b.ausweisErhalten || b.erloschen || b.ruht) = true
+    · exact Or.inr (by simp [ergebnis, h1])
+    · cases h2 : b.berufssitzInland
+      · exact Or.inr (by simp [ergebnis, h1, h2])
+      · cases h3 : tatsachenErfuellt b
+        · exact Or.inr (by simp [ergebnis, eintragungErfordernisse, h1, h2, h3])
+        · exact Or.inl (show ergebnis b .offen = .befugtErfordernisOffen by
+            simp [ergebnis, eintragungErfordernisse, h1, h2, h3])
   · subst hv
     exact Or.inr rfl
 
-/-- Satz (Offen-Ausgang exakt): Ist das Ergebnis offen, führen die Entscheidungen `ja` und `nein` der Wertung zu
-    verschiedenen Ausgängen (`befugt` und `nichtBefugt`). -/
-theorem ergebnis_verschieden_ja_nein (b : Bewerber) (h : tatsachenErfuellt b = true) (e : b.eingetragen = true) :
+/-- Satz: Bei erfüllten Tatsachen und ohne Hindernis führen `ja` und `nein` zu verschiedenen Ausgängen. -/
+theorem ergebnis_verschieden_ja_nein (b : Bewerber) (h : tatsachenErfuellt b = true) (e : b.eingetragen = true)
+    (a : b.ausweisErhalten = true) (x : b.erloschen = false) (r : b.ruht = false) (s : b.berufssitzInland = true) :
     ergebnis b .ja ≠ ergebnis b .nein := by
-  simp [ergebnis, h, e]
+  simp [ergebnis, eintragungErfordernisse, h, e, a, x, r, s]
 
 /-! ## Fristen (§ 9 Abs 4 und Abs 6) -/
 
-/-- § 9 Abs 4 Satz 1: Die Kammer erledigt den Eintragungsantrag längstens binnen drei Wochen (21 Tage). -/
-def eintragungRechtzeitig (antrag erledigung : Datum) : Bool :=
-  Datum.le erledigung (Datum.plusTage antrag 21)
+/-- Liegt `tag` innerhalb der Frist mit dem rechnerischen Ende `ende`? `ja` bis zum Ende; `offen` bis zum nächsten Werktag,
+    wenn das Ende frei ist (Verschiebung nach § 33 Abs 2 AVG eine offene Lesart); `nein` danach. -/
+def bisEnde (ende tag : Datum) : Grundlagen.Wertung.Wertung :=
+  if Datum.le tag ende then .ja
+  else if Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung ende tag = .nein then .nein else .offen
 
-/-- § 9 Abs 4 Satz 2: Der partielle Zugang (§ 6 Abs 3a) wird längstens binnen vier Monaten entschieden (Monatsfrist mit
-    Klemmregel). -/
-def partiellRechtzeitig (antrag entscheid : Datum) : Bool :=
-  Datum.le entscheid (Datum.plusMonate antrag 4)
+/-- § 9 Abs 4 Satz 1: Die Kammer erledigt den Eintragungsantrag längstens binnen drei Wochen (21 Tage). -/
+def eintragungRechtzeitig (antrag erledigung : Datum) : Grundlagen.Wertung.Wertung :=
+  bisEnde (Datum.plusTage antrag 21) erledigung
+
+/-- § 9 Abs 4 Satz 2: Der partielle Zugang (§ 6 Abs 3a) wird längstens binnen vier Monaten entschieden. -/
+def partiellRechtzeitig (antrag entscheid : Datum) : Grundlagen.Wertung.Wertung :=
+  bisEnde (Datum.plusMonate antrag 4) entscheid
 
 /-- § 9 Abs 6: Die Niederlassung ist binnen zwei Wochen (14 Tage) nach Erhalt des Tierärzteausweises zu melden. -/
-def niederlassungRechtzeitig (ausweis meldung : Datum) : Bool :=
-  Datum.le meldung (Datum.plusTage ausweis 14)
+def niederlassungRechtzeitig (ausweis meldung : Datum) : Grundlagen.Wertung.Wertung :=
+  bisEnde (Datum.plusTage ausweis 14) meldung
 
-/-- Beispiele (§ 9 Abs 4): Antrag am 1. Dezember 2026. Die drei Wochen enden am 22. Dezember 2026 (letzter Tag noch
-    rechtzeitig), am 23. Dezember nicht mehr. -/
+/-- Beispiele (§ 9 Abs 4): Antrag am 1. Dezember 2026. Die drei Wochen enden am Dienstag, 22. Dezember 2026. -/
 theorem eintragung_grenze :
-    eintragungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 22⟩ = true ∧
-    eintragungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 23⟩ = false := by
-  decide
+    eintragungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 22⟩ = .ja ∧
+    eintragungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 23⟩ = .nein := by
+  decide +kernel
 
-/-- Beispiele (§ 9 Abs 4 Satz 2): Antrag am 15. Jänner 2027. Die vier Monate enden am 15. Mai 2027 (noch rechtzeitig),
-    am 16. Mai nicht mehr. -/
+/-- Beispiele (§ 9 Abs 4 Satz 2): Antrag am 15. Jänner 2027. Die vier Monate enden am Samstag, 15. Mai 2027; danach folgen
+    Pfingstsonntag und Pfingstmontag. Bis Dienstag, 18. Mai, ist es offen. -/
 theorem partiell_grenze :
-    partiellRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 5, 15⟩ = true ∧
-    partiellRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 5, 16⟩ = false := by
-  decide
+    partiellRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 5, 15⟩ = .ja ∧
+    partiellRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 5, 16⟩ = .offen ∧
+    partiellRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 5, 18⟩ = .offen ∧
+    partiellRechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 5, 19⟩ = .nein := by
+  decide +kernel
 
-/-- Beispiele (§ 9 Abs 6): Ausweis am 1. Dezember 2026, die Meldung ist bis 15. Dezember 2026 rechtzeitig, am 16. nicht mehr. -/
+/-- Beispiele (§ 9 Abs 6): Ausweis am 1. Dezember 2026, die Meldung ist bis Dienstag, 15. Dezember, rechtzeitig. -/
 theorem niederlassung_grenze :
-    niederlassungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 15⟩ = true ∧
-    niederlassungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 16⟩ = false := by
-  decide
+    niederlassungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 15⟩ = .ja ∧
+    niederlassungRechtzeitig ⟨2026, 12, 1⟩ ⟨2026, 12, 16⟩ = .nein := by
+  decide +kernel
 
 /-! ## Beispiele für alle Ausgänge -/
 
-/-- Eine Tierärztin mit allen Tatsachen, eingetragen, Deutschkenntnisse bejaht. -/
+/-- Eine Tierärztin mit allen Tatsachen, eingetragen, mit Ausweis. -/
 def tierarztin : Bewerber :=
-  { berufssitzInland := true, handlungsfaehig := true, aufenthaltMitErwerb := true,
-    studium := true, nachweisVertrauenswuerdigkeit := true, eingetragen := true }
+  { berufssitzInland := true, dienstleistung := false, handlungsfaehig := true, aufenthaltMitErwerb := true,
+    studium := true, nachweisVertrauenswuerdigkeit := true, eingetragen := true, ausweisErhalten := true,
+    erloschen := false, ruht := false }
 
-/-- Befund-Beispiel (alle Ausgänge): Die Tierärztin ist befugt; mit offener Sprachkenntnis ist das Ergebnis offen;
-    ohne Eintragung ist sie nicht befugt. -/
+/-- Alle Ausgänge von `ergebnis`. -/
 example :
     ergebnis tierarztin .ja = .befugt ∧
-    ergebnis tierarztin .offen = .offen ∧
-    ergebnis tierarztin .nein = .nichtBefugt ∧
-    ergebnis { tierarztin with eingetragen := false } .ja = .nichtBefugt := by
+    ergebnis tierarztin .offen = .befugtErfordernisOffen ∧
+    ergebnis tierarztin .nein = .befugtErloeschenZuErklaeren ∧
+    ergebnis { tierarztin with eingetragen := false } .ja = .nichtBefugt ∧
+    ergebnis { tierarztin with ausweisErhalten := false } .ja = .nichtBefugt ∧
+    ergebnis { tierarztin with erloschen := true } .ja = .nichtBefugt ∧
+    ergebnis { tierarztin with ruht := true } .ja = .nichtBefugt ∧
+    ergebnis { tierarztin with berufssitzInland := false } .ja = .nichtBefugt ∧
+    ergebnis { tierarztin with berufssitzInland := false, dienstleistung := true } .ja = .nichtModelliert ∧
+    ergebnis { tierarztin with studium := false } .ja = .befugtErloeschenZuErklaeren := by
   decide
 
-/-- Beispiel: Fehlt das Studium (§ 6 Abs 2 Z 1), ist sie nicht befugt, auch bei bejahter Sprachkenntnis. -/
-example : ergebnis { tierarztin with studium := false } .ja = .nichtBefugt := by
+/-- Eintragung: ohne Studium `nein`, sonst entscheidet die Sprachkenntnis. -/
+example : eintragungErfordernisse { tierarztin with studium := false } .ja = .nein ∧
+    eintragungErfordernisse tierarztin .offen = .offen ∧ eintragungErfordernisse tierarztin .ja = .ja := by
   decide
 
-/-- Beispiel: Fehlt der Berufssitz im Inland und liegt keine Dienstleistung nach § 7 vor (hier nicht modelliert), bleibt
-    die Befugnis aus (§ 5 Abs 1 Z 1). -/
-example : ergebnis { tierarztin with berufssitzInland := false } .ja = .nichtBefugt := by
-  decide
-
-/-- Beispiel (W-Sicht): Befugt heißt `ja`, nicht befugt heißt `nein`, offen bleibt offen. -/
-example : befugtW .befugt = .ja ∧ befugtW .nichtBefugt = .nein ∧ befugtW .offen = .offen := by
+/-- W-Sicht. -/
+example : befugtW .befugt = .ja ∧ befugtW .nichtBefugt = .nein ∧ befugtW .nichtModelliert = .offen := by
   decide
 
 end AustrianLawLean.TAeG.Berufsberechtigung

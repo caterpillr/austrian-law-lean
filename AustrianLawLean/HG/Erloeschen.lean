@@ -83,9 +83,9 @@ Verwaltungsgerichtshof, „HG §59“ beim Verfassungsgerichtshof: jeweils 0 Tre
 * **Die Meldung der Fortsetzung zählt erst mit dem Eingang der Beiträge
   (`rechtzeitig_gdw_beide`):** Sie ist rechtzeitig genau dann, wenn Meldung und Beiträge bis zum 31. Oktober bzw.
   31. März eingelangt sind (Lesart, siehe unten).
-* **Nicht jedes Erlöschen wird mitgeteilt (`mitteilungspflichtig`):** Z 1, 2, 2a, 5, 6 und 8 stehen nicht in
-  § 59 Abs 3; das Gesetz ordnet für sie keine schriftliche Mitteilung an (bei Z 8 ergeht ein Bescheid), die oder der Studierende kann aber einen
-  Feststellungsbescheid beantragen (Abs 3 Satz 2).
+* **Die Mitteilung ist nur für Z 3, 7 und 9 angeordnet (`mitteilungspflichtig`):** Zu Z 1, 2, 2a, 5, 6 und 8 schweigt
+  § 59 Abs 3 Satz 1; das Modell sagt dort „nicht geregelt“ (`none`), nicht „keine Mitteilung“. Die oder der Studierende kann
+  einen Feststellungsbescheid beantragen (Abs 3 Satz 2).
 
 ## Lesarten
 
@@ -95,22 +95,23 @@ Verwaltungsgerichtshof, „HG §59“ beim Verfassungsgerichtshof: jeweils 0 Tre
   Erlöschen am 1. November bzw. 1. April nach Abs 4 und der Lesart des Moduls `UG/Studium.lean`.
 * **Wirksamkeit der Meldung der Fortsetzung (§ 55):** § 55 Abs 2 sagt nur, dass die Meldung „unwirksam“ ist, solange
   die Beiträge nicht eingelangt sind. Dass sie mit dem späteren der beiden Tage wirksam wird und dass der 31.
-  Oktober bzw. 31. März dafür der letzte rechtzeitige Tag ist, ist eine Lesart (`wirksamAb`).
+  Oktober bzw. 31. März dafür der letzte rechtzeitige Tag ist, ist eine Lesart (`wirksamAb`). Die Gegenlesart, nach der die
+  Meldung nach Eingang der Beiträge auf den Tag ihrer Abgabe zurückwirkt, ergäbe in manchen Fällen „rechtzeitig“
+  (`lesart_rueckwirkung_unterschied`).
 * **Frist des § 44 Abs 1 Satz 3:** Das Gesetz verweist nicht ausdrücklich auf § 32 AVG, ordnet aber in § 25 Abs 1 HG (`NOR40237271`) an:
   „Für Verfahren der Organe der Pädagogischen Hochschule auf Grund dieses Bundesgesetzes ist das AVG anzuwenden.“ Das Modell wendet die AVG-Regeln für
   Fristen nach Wochen an, einschließlich der Verschiebung nach § 33 Abs 2 AVG (Anwendung). Ob die Postlaufregel
   des § 33 Abs 3 AVG gilt, ist nicht modelliert.
-* **Stichtage ohne Verschiebung:** Für die Stichtage der §§ 51, 55 und 63a (5. 9., 31. 10., 31. 3. usw.) rechnet das Modell
-  mit dem Kalendertag; ob ein Samstag, Sonntag oder Feiertag als Fristende nach § 33 Abs 2 AVG auf den nächsten Werktag
-  verschoben wird, ist nicht modelliert (und im Gesetz nicht ausdrücklich geregelt).
+* **Stichtage an freien Tagen:** Ob ein Stichtag der §§ 55 und 63a, der auf einen Samstag, Sonntag oder Feiertag fällt,
+  nach § 33 Abs 2 AVG auf den nächsten Werktag rückt, sagt das Gesetz nicht. Die Meldung der Fortsetzung
+  (`fortsetzungRechtzeitig`) und das Erlöschen nach Z 2a (`erloeschenStichtag`) bleiben in dieser Spanne `offen`.
 * **Behinderung nach § 3 BGStG (§ 63a Abs 5):** Ob eine Behinderung im Sinn des § 3 BGStG vorliegt, ist als
   `Wertung` Eingabe des Aufrufers.
 
 ## Nicht modelliert
 
-* Ein anhängiger Antrag nach § 43a Abs 4 (Z 7): `antragStattgegeben = false` heißt: kein Antrag oder ein zurück- oder abgewiesener Antrag; über
-  einen noch nicht entschiedenen Antrag sagt das Modell nichts (der Aufrufer setzt Z 7 erst nach der Entscheidung ein). Ebenso
-  geht der Ausgang `offen` von `erloeschenMindest` nicht in `gruende` ein (dort steht `mindeststudienleistungFehlt` als Bool).
+* Die Ausnahme des ersten Semesters von der Meldung der Fortsetzung (§ 55 Abs 1 Satz 2: ‚mit Ausnahme des ersten
+  Semesters‘): `fortsetzungRechtzeitig` gilt erst ab dem zweiten Semester.
 * Die Zahl der zulässigen Wiederholungen von Prüfungen und die Voraussetzungen der Aufhebung einer Prüfung
   (schwerer Mangel, glaubhaft gemacht), die Verfahren zum Antrag nach § 43a Abs 4 und der Ausschluss nach Z 8
   (Bescheid des Rektorats, Satzung).
@@ -129,7 +130,7 @@ namespace AustrianLawLean.HG.Erloeschen
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und nicht ofBool)
-open AustrianLawLean.HG.Fristen (Semesterart nachfristEnde)
+open AustrianLawLean.HG.Fristen (Semesterart nachfristEnde bisStichtag bisStichtag_ja_gdw)
 open AustrianLawLean.HG.Zulassung (Grund)
 
 /-! ## Mindeststudienleistung (§ 63a) -/
@@ -223,10 +224,44 @@ theorem anerkennung_ausserhalb_zaehlt_nicht (s : Semesterart) (j n : Nat) (d : D
       = false := by
   simp [Leistung.zaehlt]
 
+/-- Summe der ECTS, wenn die Frist des § 63a Abs 2 nach § 33 Abs 2 AVG auf den nächsten Werktag rückte. -/
+def anrechenbareEctsVerschoben (s : Semesterart) (j : Nat) (ls : List Leistung) : Nat :=
+  ((ls.filter fun l => Datum.le l.erbracht (Fristende.fristendeAvg33 (nachfristEnde s j)) &&
+      (!l.anerkannt || l.waehrendDerSemester)).map Leistung.ects).foldl (· + ·) 0
+
+/-- § 59 Abs 1 Z 2a, § 63a Abs 1, 2, 3 und 5 HG aus den einzelnen Leistungen: Ergibt die Rechnung mit und ohne
+    Verschiebung des Stichtags dasselbe, steht das Ergebnis fest, sonst ist es `offen`. -/
+def erloeschenStichtag (s : Semesterart) (j semester : Nat) (ls : List Leistung) (behinderung : Wertung) : Wertung :=
+  if erloeschenMindest semester (anrechenbareEcts s j ls) behinderung
+      = erloeschenMindest semester (anrechenbareEctsVerschoben s j ls) behinderung then
+    erloeschenMindest semester (anrechenbareEcts s j ls) behinderung
+  else .offen
+
+/-- **Satz (Monotonie):** Steht bei `e` ECTS fest, dass die Zulassung nicht erlischt, dann erst recht bei mehr ECTS. -/
+theorem erloeschenMindest_monoton_nein (n e e' : Nat) (b : Wertung) (h : e ≤ e')
+    (h' : erloeschenMindest n e b = .nein) : erloeschenMindest n e' b = .nein := by
+  by_cases hd : 4 ≤ n ∧ e' < mindestEcts
+  · have he : decide (4 ≤ n ∧ e < mindestEcts) = true := by
+      simp only [decide_eq_true_eq]; omega
+    have hd' : decide (4 ≤ n ∧ e' < mindestEcts) = true := by simp [hd]
+    simpa [erloeschenMindest, he, hd'] using h'
+  · have hd' : decide (4 ≤ n ∧ e' < mindestEcts) = false := by
+      simp only [decide_eq_false_iff_not]; exact hd
+    simp [erloeschenMindest, hd', ofBool, und]
+
+/-- Beispiele zum Stichtag am Samstag, 31. Oktober 2026: 6 ECTS vom Sonntag, 1. November, lassen das Erlöschen offen; 6 ECTS
+    vom 3. November nicht; eine während der Semester erbrachte, anerkannte Leistung zählt. -/
+theorem beispiel_stichtag :
+    erloeschenStichtag .winter 2026 4 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 11, 1⟩, false, true⟩] .nein = .offen ∧
+    erloeschenStichtag .winter 2026 4 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 11, 3⟩, false, true⟩] .nein = .ja ∧
+    erloeschenStichtag .winter 2026 4 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 6, 1⟩, true, true⟩] .nein = .nein ∧
+    anrechenbareEcts .winter 2026 [⟨10, ⟨2026, 6, 1⟩, false, true⟩, ⟨6, ⟨2026, 6, 1⟩, true, true⟩] = 16 := by
+  decide +kernel
+
 /-- Beispiele (Wintersemester als Nachfrist im Jahr 2026, Frist 31. Oktober): 10 ECTS Prüfungen und 8 ECTS
     einer vor dem Studium erbrachten, dann anerkannten Leistung ergeben 10 anrechenbare ECTS, die Zulassung
     erlischt nach vier Semestern (bei verneinter Behinderung); eine am 31. Oktober erbrachte Prüfung zählt, eine
-    vom 1. November nicht; mit 10 und 6 ECTS (Anerkennung während der Semester) ist die Grenze von 16 erreicht;
+    vom 1. November nicht; mit 10 und 6 ECTS vom 31. Oktober ist die Grenze von 16 erreicht;
     bei offener Behinderungsfrage ist das Ergebnis `offen`; bei einer Behinderung `nein`. -/
 theorem beispiel_mindeststudienleistung :
     anrechenbareEcts .winter 2026
@@ -240,6 +275,15 @@ theorem beispiel_mindeststudienleistung :
 
 /-! ## Die Gründe des Erlöschens (§ 59 Abs 1 und 3) -/
 
+/-- Stand eines Antrags nach § 43a Abs 4 (§ 59 Abs 1 Z 7: „ein allfälliger Antrag … zurück- oder abgewiesen“). -/
+inductive Antrag43a where
+  | keiner
+  | abgewiesen
+  /-- Gestellt, noch nicht entschieden. -/
+  | anhaengig
+  | stattgegeben
+  deriving DecidableEq, Repr
+
 /-- Die Tatsachen, aus denen sich das Erlöschen der Zulassung ergibt (§ 59 Abs 1 HG). Alle Felder sind
     Pflichtfelder. -/
 structure Sachverhalt where
@@ -247,8 +291,8 @@ structure Sachverhalt where
   abgemeldet : Bool
   /-- Z 2: Die Meldung der Fortsetzung des Studiums wurde unterlassen. -/
   meldungUnterlassen : Bool
-  /-- Z 2a: Die Mindeststudienleistung wurde nicht erbracht (siehe `erloeschenMindest`). -/
-  mindeststudienleistungFehlt : Bool
+  /-- Z 2a: Die Mindeststudienleistung wurde nicht erbracht (Ergebnis von `erloeschenStichtag`, kann `offen` sein). -/
+  mindeststudienleistungFehlt : Wertung
   /-- Z 3: Bei der letzten zulässigen Wiederholung einer vorgeschriebenen Prüfung negativ beurteilt. -/
   letzteWiederholungNegativ : Bool
   /-- Z 3: Diese Prüfung wurde nach § 44 Abs 1 aufgehoben. -/
@@ -260,9 +304,8 @@ structure Sachverhalt where
   /-- Z 7: Praktikum im Lehramtsstudium bei der letzten zulässigen Wiederholung negativ beurteilt (auch ein
       Verweis von der Praxisschule). -/
   praktikumNegativ : Bool
-  /-- Z 7: Ein Antrag nach § 43a Abs 4 wurde gestellt und ihm wurde stattgegeben (ein fehlender Antrag oder ein
-      zurück- oder abgewiesener lässt Z 7 eintreten). -/
-  antragStattgegeben : Bool
+  /-- Z 7: Stand des allfälligen Antrags nach § 43a Abs 4. -/
+  antrag43a : Antrag43a
   /-- Z 8: Durch Bescheid des Rektorats vom Studium ausgeschlossen. -/
   ausgeschlossen : Bool
   /-- Z 9: Aus dem Dienstverhältnis als Lehrerin oder Lehrer im Bachelorstudium für die Sekundarstufe
@@ -272,26 +315,30 @@ structure Sachverhalt where
   befristetDurchZeitablauf : Bool
   deriving DecidableEq, Repr
 
-/-- § 59 Abs 1 HG: Die Gründe, aus denen die Zulassung erlischt (Z 4 ist aufgehoben). -/
+/-- § 59 Abs 1 HG: Die feststehenden Gründe, aus denen die Zulassung erlischt (Z 4 ist aufgehoben). -/
 def gruende (s : Sachverhalt) : List Grund :=
   (if s.abgemeldet then [Grund.abmeldung] else []) ++
   (if s.meldungUnterlassen then [Grund.meldungUnterlassen] else []) ++
-  (if s.mindeststudienleistungFehlt then [Grund.mindeststudienleistung] else []) ++
+  (if s.mindeststudienleistungFehlt = .ja then [Grund.mindeststudienleistung] else []) ++
   (if s.letzteWiederholungNegativ && !s.pruefungAufgehoben then [Grund.letzteWiederholung] else []) ++
   (if s.befristungAbsolviert then [Grund.befristungAbsolviert] else []) ++
   (if s.abgeschlossen then [Grund.abschluss] else []) ++
-  (if s.praktikumNegativ && !s.antragStattgegeben then [Grund.praktikumNegativ] else []) ++
+  (if s.praktikumNegativ && (s.antrag43a == .keiner || s.antrag43a == .abgewiesen) then [Grund.praktikumNegativ] else []) ++
   (if s.ausgeschlossen then [Grund.ausschluss] else []) ++
   (if s.ausgeschieden && !s.befristetDurchZeitablauf then [Grund.ausscheidenDienstverhaeltnis] else [])
 
-/-- § 59 Abs 1 HG: Die Zulassung erlischt, wenn mindestens ein Grund vorliegt. -/
-def erlischt (s : Sachverhalt) : Bool := !(gruende s).isEmpty
+/-- § 59 Abs 1 HG: Die Zulassung erlischt, wenn mindestens ein Grund feststeht (`ja`); hängt es nur an der offenen
+    Mindeststudienleistung oder an einem anhängigen Antrag nach § 43a Abs 4, ist es `offen`. -/
+def erlischt (s : Sachverhalt) : Wertung :=
+  if !(gruende s).isEmpty then .ja
+  else if s.mindeststudienleistungFehlt = .offen ∨ (s.praktikumNegativ = true ∧ s.antrag43a = .anhaengig) then .offen
+  else .nein
 
 /-- § 59 Abs 3 Satz 1 HG: In den Fällen der Z 3, 7 und 9 (Z 4 ist aufgehoben; Abs 2 ist nicht modelliert) ist
-    das Erlöschen schriftlich mitzuteilen. -/
-def mitteilungspflichtig : Grund → Bool
-  | .letzteWiederholung | .praktikumNegativ | .ausscheidenDienstverhaeltnis => true
-  | _ => false
+    das Erlöschen schriftlich mitzuteilen (`some true`); zu den anderen Fällen schweigt der Satz (`none`). -/
+def mitteilungspflichtig : Grund → Option Bool
+  | .letzteWiederholung | .praktikumNegativ | .ausscheidenDienstverhaeltnis => some true
+  | _ => none
 
 /-- **Satz (ausgewiesen; § 59 Abs 1 Z 3 mit § 44 Abs 1 Satz 4):** Wurde die Prüfung aufgehoben, tritt Z 3 nicht ein. -/
 theorem z3_aufgehoben_kein_erloeschen (s : Sachverhalt) (h : s.pruefungAufgehoben = true) :
@@ -299,7 +346,7 @@ theorem z3_aufgehoben_kein_erloeschen (s : Sachverhalt) (h : s.pruefungAufgehobe
   simp [gruende, h]
 
 /-- **Satz (ausgewiesen):** Wurde dem Antrag nach § 43a Abs 4 stattgegeben, tritt Z 7 nicht ein. -/
-theorem z7_stattgegeben_kein_erloeschen (s : Sachverhalt) (h : s.antragStattgegeben = true) :
+theorem z7_stattgegeben_kein_erloeschen (s : Sachverhalt) (h : s.antrag43a = .stattgegeben) :
     Grund.praktikumNegativ ∉ gruende s := by
   simp [gruende, h]
 
@@ -308,24 +355,27 @@ theorem z9_zeitablauf_kein_erloeschen (s : Sachverhalt) (h : s.befristetDurchZei
     Grund.ausscheidenDienstverhaeltnis ∉ gruende s := by
   simp [gruende, h]
 
-/-- **Satz (ausgewiesen; Allaussage):** Z 1, 2, 2a, 5, 6 und 8 sind nicht mitteilungspflichtig (§ 59 Abs 3 Satz 1 nennt sie
-    nicht). -/
-theorem nicht_mitteilungspflichtig (g : Grund)
+/-- **Satz (ausgewiesen; Allaussage):** Zu Z 1, 2, 2a, 5, 6 und 8 ordnet § 59 Abs 3 Satz 1 keine Mitteilung an; das
+    Modell sagt dort „nicht geregelt“. -/
+theorem mitteilung_nicht_angeordnet (g : Grund)
     (h : g = .abmeldung ∨ g = .meldungUnterlassen ∨ g = .mindeststudienleistung ∨
-      g = .befristungAbsolviert ∨ g = .abschluss ∨ g = .ausschluss) : mitteilungspflichtig g = false := by
+      g = .befristungAbsolviert ∨ g = .abschluss ∨ g = .ausschluss) : mitteilungspflichtig g = none := by
   rcases h with h | h | h | h | h | h <;> subst h <;> rfl
 
-/-- Beispiele: Wer nur die Mindeststudienleistung nicht erbracht hat, verliert die Zulassung ohne Mitteilung;
-    wer bei der letzten Wiederholung negativ beurteilt wurde, verliert sie (mit Mitteilung), es sei denn, die
-    Prüfung wurde aufgehoben; ohne Grund erlischt nichts. -/
+/-- Beispiele: Wer nur die Mindeststudienleistung nicht erbracht hat, verliert die Zulassung; wer bei der letzten
+    Wiederholung negativ beurteilt wurde, verliert sie (mit Mitteilung), es sei denn, die Prüfung wurde aufgehoben;
+    ein anhängiger Antrag nach § 43a Abs 4 oder eine offene Mindeststudienleistung lassen es offen. -/
 theorem beispiel_gruende :
-    gruende ⟨false, false, true, false, false, false, false, false, false, false, false, false⟩ =
+    gruende ⟨false, false, .ja, false, false, false, false, false, .keiner, false, false, false⟩ =
       [Grund.mindeststudienleistung] ∧
-    gruende ⟨false, false, false, true, false, false, false, false, false, false, false, false⟩ =
+    gruende ⟨false, false, .nein, true, false, false, false, false, .keiner, false, false, false⟩ =
       [Grund.letzteWiederholung] ∧
-    erlischt ⟨false, false, false, true, true, false, false, false, false, false, false, false⟩ = false ∧
-    erlischt ⟨false, false, false, false, false, false, false, false, false, false, false, false⟩ = false ∧
-    mitteilungspflichtig .letzteWiederholung = true ∧ mitteilungspflichtig .mindeststudienleistung = false := by
+    erlischt ⟨false, false, .nein, true, true, false, false, false, .keiner, false, false, false⟩ = .nein ∧
+    erlischt ⟨false, false, .nein, false, false, false, false, true, .anhaengig, false, false, false⟩ = .offen ∧
+    erlischt ⟨false, false, .nein, false, false, false, false, true, .abgewiesen, false, false, false⟩ = .ja ∧
+    erlischt ⟨false, false, .offen, false, false, false, false, false, .keiner, false, false, false⟩ = .offen ∧
+    erlischt ⟨true, false, .offen, false, false, false, false, false, .keiner, false, false, false⟩ = .ja ∧
+    mitteilungspflichtig .letzteWiederholung = some true ∧ mitteilungspflichtig .mindeststudienleistung = none := by
   decide
 
 /-- § 59 Abs 1 Z 9 Halbsatz 2 HG: Zeitpunkt des Erlöschens bei Z 9: das Ende des Semesters des Ausscheidens, bei
@@ -358,17 +408,19 @@ theorem le_trans_datum {a b c : Datum} (h1 : Datum.le a b = true) (h2 : Datum.le
 def wirksamAb (meldung beitraege : Datum) : Datum :=
   if Datum.le meldung beitraege then beitraege else meldung
 
-/-- § 55 Abs 1 und 2 HG (Lesart): Die Meldung der Fortsetzung ist rechtzeitig, wenn sie bis zum Ende der Frist
-    wirksam geworden ist (31. Oktober im Wintersemester, 31. März im Sommersemester). -/
-def fortsetzungRechtzeitig (s : Semesterart) (j : Nat) (meldung beitraege : Datum) : Bool :=
-  Datum.le (wirksamAb meldung beitraege) (nachfristEnde s j)
+/-- § 55 Abs 1 und 2 HG (Lesart): Ist die Meldung der Fortsetzung bis zum Ende der Frist wirksam geworden
+    (31. Oktober im Wintersemester, 31. März im Sommersemester)? Zwischen einem Stichtag an einem freien Tag und dem
+    nächsten Werktag `offen` (`bisStichtag`). -/
+def fortsetzungRechtzeitig (s : Semesterart) (j : Nat) (meldung beitraege : Datum) : Wertung :=
+  bisStichtag (nachfristEnde s j) (wirksamAb meldung beitraege)
 
-/-- **Satz (Allaussage):** Die Meldung ist genau dann rechtzeitig, wenn sowohl die Meldung als auch die
-    Beiträge bis zum Fristende eingelangt sind. -/
+/-- **Satz (Allaussage):** Die Meldung steht genau dann als rechtzeitig fest, wenn sowohl die Meldung als auch die
+    Beiträge bis zum Stichtag eingelangt sind. -/
 theorem rechtzeitig_gdw_beide (s : Semesterart) (j : Nat) (m b : Datum) :
-    fortsetzungRechtzeitig s j m b = true ↔
+    fortsetzungRechtzeitig s j m b = .ja ↔
       (Datum.le m (nachfristEnde s j) = true ∧ Datum.le b (nachfristEnde s j) = true) := by
   unfold fortsetzungRechtzeitig wirksamAb
+  rw [bisStichtag_ja_gdw]
   by_cases h : Datum.le m b = true
   · simp only [h, ite_true]
     exact ⟨fun h2 => ⟨le_trans_datum h h2, h2⟩, fun h2 => h2.2⟩
@@ -376,13 +428,20 @@ theorem rechtzeitig_gdw_beide (s : Semesterart) (j : Nat) (m b : Datum) :
     simp only [h]
     exact ⟨fun h2 => ⟨h2, le_trans_datum hb h2⟩, fun h2 => h2.1⟩
 
-/-- Beispiele (Wintersemester 2026/27, Fristende 31. Oktober 2026): Meldung am 20. Oktober und Beiträge am
-    31. Oktober sind rechtzeitig; Beiträge erst am 1. November nicht, auch wenn die Meldung früher erfolgte. -/
+/-- Beispiele (Wintersemester 2026/27, Stichtag Samstag, 31. Oktober 2026): Meldung am 20. und Beiträge am 31. Oktober sind
+    rechtzeitig; Beiträge am Sonntag, 1. November, lassen es offen; am 4. November ist es zu spät. -/
 theorem beispiel_fortsetzung :
-    fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 20⟩ ⟨2026, 10, 31⟩ = true ∧
-    fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 20⟩ ⟨2026, 11, 1⟩ = false ∧
-    fortsetzungRechtzeitig .winter 2026 ⟨2026, 11, 1⟩ ⟨2026, 10, 20⟩ = false := by
-  decide
+    fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 20⟩ ⟨2026, 10, 31⟩ = .ja ∧
+    fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 20⟩ ⟨2026, 11, 1⟩ = .offen ∧
+    fortsetzungRechtzeitig .winter 2026 ⟨2026, 11, 4⟩ ⟨2026, 10, 20⟩ = .nein := by
+  decide +kernel
+
+/-- Unterschied zur Gegenlesart der Rückwirkung: Die Meldung selbst liegt vor dem Stichtag, die Beiträge gehen am
+    4. November ein. Nach der Lesart des Modells zu spät; wirkte die Meldung zurück, wäre ihr Tag (20. Oktober) rechtzeitig. -/
+theorem lesart_rueckwirkung_unterschied :
+    fortsetzungRechtzeitig .winter 2026 ⟨2026, 10, 20⟩ ⟨2026, 11, 4⟩ = .nein ∧
+    bisStichtag (nachfristEnde .winter 2026) ⟨2026, 10, 20⟩ = .ja := by
+  decide +kernel
 
 /-! ## Antrag auf Aufhebung einer negativ beurteilten Prüfung (§ 44 Abs 1) -/
 

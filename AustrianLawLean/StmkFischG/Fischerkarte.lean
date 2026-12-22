@@ -69,13 +69,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur --suchworte "Fischereigesetz Steiermark" --gericht Vwgh` (2 Treffer), dieselben Suchworte
 bei `Justiz`, `Vfgh` und `Lvwg` sowie „Stmk. FischG“ (0 Treffer). Gelesen: VwGH 15. 11. 2000, 2000/03/0319,
-ECLI:AT:VWGH:2000:2000030319.X02 (Rechtssatz; Fassung des § 9 vom Jahr 2000): „Auch ist § 9 Abs 3 leg cit aus Gründen
-sachlicher Konsequenz dahin zu verstehen, dass eine teilweise Befreiung von der Verpflichtung zur Ablegung der Prüfung dann
-Platz zu greifen hat, wenn der Antragsteller den Erwerb seiner fachlichen Eignung in einem anderen Bundesland nur in
-Teilbereichen nachzuweisen vermag. In diesem Fall hat sich die Prüfung lediglich auf jenen Fachbereich zu beziehen, für den
-der Nachweis nicht erbracht wurde.“ und „Durch den - wenn auch langjährigen - bloßen Besitz einer niederösterreichischen
-Fischerkarte wird jedoch eine fachliche Eignung, wie sie in § 9 Abs 3 leg cit umschrieben wird, nicht (auch nicht
-teilweise) nachgewiesen.“ Der Satz geht über den Gesetzeswortlaut hinaus (Teilbefreiung), ist also ein
+(Rechtssatz; Fassung des § 9 vom Jahr 2000):
+  `ECLI:AT:VWGH:2000:2000030319.X02`: »Auch ist § 9 Abs 3 leg cit aus Gründen sachlicher Konsequenz dahin zu verstehen, dass eine teilweise Befreiung von der Verpflichtung zur Ablegung der Prüfung dann Platz zu greifen hat, wenn der Antragsteller den Erwerb seiner fachlichen Eignung in einem anderen Bundesland nur in Teilbereichen nachzuweisen vermag. In diesem Fall hat sich die Prüfung lediglich auf jenen Fachbereich zu beziehen, für den der Nachweis nicht erbracht wurde.«
+  `ECLI:AT:VWGH:2000:2000030319.X02`: »Durch den - wenn auch langjährigen - bloßen Besitz einer niederösterreichischen Fischerkarte wird jedoch eine fachliche Eignung, wie sie in § 9 Abs 3 leg cit umschrieben wird, nicht (auch nicht teilweise) nachgewiesen.«
+  Der Satz geht über den Gesetzeswortlaut hinaus (Teilbefreiung), ist also ein
 Rechtsprechungssatz (`pruefungsumfang_teilbefreiung`; dessen Beweis entfaltet `zuPruefen`, ausgewiesen, das Zahlenbeispiel „drei von fünf“ ist ein Beispiel und steht nicht im Rechtssatz). Der zweite Satz bezieht sich auf die damalige Rechtslage
 (NÖ Fischerkarte ohne Eignungsprüfung); das Modell trägt ihn nicht als Satz über beliebige Karten (`besitzNoeKarte` wäre
 eine Anwendung auf andere Länder und ist nicht modelliert). Die Übertragung des Rechtssatzes auf die heutige Fassung des
@@ -85,7 +82,7 @@ Treffer (VwGH 10. 3. 1977, 1661/76) betrifft das Fischereigesetz 1964 und das Wa
 ## Befunde
 
 * **Mit 1. 9. 2026 steigen die Abgaben auf 40,50 Euro und 33,60 Euro, aber erst für 2027 (`abgabe_2026_2027`,
-  `gastkarte_block_2027`).** Wer im Kalenderjahr 2026 die Fischerkarte löst, zahlt noch 29,00 Euro, obwohl der neue Betrag
+  `gastkarte_block_2027`; ausgewiesene Tabelle).** Wer im Kalenderjahr 2026 die Fischerkarte löst, zahlt nach der Lesart oben noch 29,00 Euro, obwohl der neue Betrag
   schon im Gesetzestext steht. Die Ermäßigung (50 %) der Fischerkartenabgabe ist für beide Höhen (29,00 und 40,50 Euro) genau die Hälfte (`ermaessigt_halbe_abgabe`); für die Gastkarten-Blöcke sieht § 9 Abs 5 keine Ermäßigung vor.
 * **Nur 2026 und später sind modelliert (`abgabe_vor_2026_nicht_modelliert`):** Für frühere Jahre antwortet das Modell mit
   „nicht modelliert“, nie mit einem Betrag; ab 2027 ist der Betrag ein Gesetzesbetrag (`Abgabe.gesetzesbetrag`), weil die
@@ -93,12 +90,12 @@ Treffer (VwGH 10. 3. 1977, 1661/76) betrifft das Fischereigesetz 1964 und das Wa
 * **Übereinstimmung mit den Landesabgaben (`stimmt_mit_landesabgaben`):** Die Beträge der Fischerkartenabgabe stimmen mit
   `LandesAbg.JagdFischerei.fischkartenabgabe` überein; dort fehlen die Ermäßigung und die Gastkarten-Blöcke, die dieses
   Modul ergänzt.
-* **Unter 14 ohne Karte nur mit Aufsicht (`unter14_begleitet_ohne_karte`, `unter14_unbegleitet_ohne_berechtigung`).**
+* **Unter 14 ohne Karte nur mit Aufsicht (`unter14_begleitet_ohne_karte`, `ohne_karte_und_begleitung_fehlt`).**
 * **Feststehend schlägt offen (`verweigern_unter14`):** Ein Kind unter 14 bekommt die Karte nicht, gleich wie die offenen
   Wertungen der Z 2 und Z 4 ausfallen. Sonst ist die Verweigerung monoton in den offenen Wertungen
   (`verweigern_monoton`).
 * **Teilbefreiung (`pruefungsumfang_teilbefreiung`):** Wer in drei von fünf Fachbereichen die Eignung nachweist, wird in den
-  anderen zwei geprüft (Rechtsprechungssatz zu VwGH 2000/03/0319).
+  anderen zwei geprüft (ausgewiesen; Regel nach VwGH 2000/03/0319).
 * **Gastkarte, Lesarten (`gastkarte_lesarten_unterscheiden_sich_nur_am_letzten_tag`):** Die beiden Lesarten stimmen bis zum
   27. Tag nach der Ausgabe überein und gehen nur am 28. Tag auseinander.
 
@@ -108,13 +105,14 @@ Treffer (VwGH 10. 3. 1977, 1661/76) betrifft das Fischereigesetz 1964 und das Wa
   nach § 9 Abs 5a; § 9 Abs 5 Satz 3 (Meldepflicht bei Änderung der Ermäßigungsvoraussetzungen), Abs 6 (Verwendung des
   Abgabenertrags), § 9 Abs 3a (Registerabfragen), § 9b und § 9c (digitale Form, Duplikat), § 10a (Entziehung: dieselben
   Ausschließungsgründe nach Ausstellung), § 11 (Erlaubnisschein) und die Gastkarte im Verwaltungsbezirk (§ 9 Abs 2 Satz 3).
-* Die Dauer der Verweigerung nach § 10 Z 2 (bis zu drei Jahre; Ermessen der Behörde) und die Tilgungsfrist nach § 10 Z 4.
+* Wie die Behörde die Dauer nach § 10 Z 2 bemisst (Eingabe von `sperreZ2`) und die Berechnung der Tilgungsfrist nach § 10 Z 4 (sie ist Teil der
+  Eingabe `z4`, die nur bis zu ihrem Ablauf `ja` sein darf).
 * Die Abgabenhöhen vor dem Jahr 2026.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 9, 10, 26, 30 Stmk. FischG 2000, VwGH 2000/03/0319 | `unter14_begleitet_ohne_karte`, `abgabe_2026_2027`, `stimmt_mit_landesabgaben`, `pruefungsumfang_teilbefreiung`, `verweigern_monoton`, `gastkarte_lesarten_unterscheiden_sich_nur_am_letzten_tag`
+-- Modultabelle: §§ 9, 10, 26, 30 Stmk. FischG 2000, VwGH 2000/03/0319 | `unter14_begleitet_ohne_karte`, `stimmt_mit_landesabgaben`, `verweigern_unter14`, `sperreZ2_nach_drei_jahren`, `verweigern_monoton`, `gastkarte_lesarten_unterscheiden_sich_nur_am_letzten_tag`
 
 namespace AustrianLawLean.StmkFischG.Fischerkarte
 
@@ -155,7 +153,7 @@ inductive Berechtigung where
   | fehlt
   deriving DecidableEq, Repr
 
-/-- § 9 Abs 1 Satz 1 und 4: Berechtigung zum Fischfang (nur die öffentliche Berechtigung; die privatrechtliche
+/-- § 9 Abs 1 Satz 1 und 3: Berechtigung zum Fischfang (nur die öffentliche Berechtigung; die privatrechtliche
     Erlaubnis nach § 11 ist nicht Teil dieser Funktion). -/
 def berechtigung (f : Fischfang) : Berechtigung :=
   if f.fischerkarteGueltig || f.gastkarteGueltig then .durchKarte
@@ -182,14 +180,14 @@ theorem unter14_begleitet_ohne_karte (f : Fischfang) (h14 : unter14 f.geburt f.s
     berechtigung f = .ohneKarteUnterAufsicht ∧ uebertretungLitE f = false := by
   simp [berechtigung, uebertretungLitE, h14, hk, hg, hb]
 
-/-- **Satz:** Ein unter Vierzehnjähriger ohne Karte und ohne Begleitung hat keine öffentliche Berechtigung (Tatbestand der
+/-- **Satz:** Wer ohne Karte und ohne Begleitung fischt, gleich welchen Alters, hat keine öffentliche Berechtigung (Tatbestand der
     lit e; die Strafbarkeit hängt vom Verschulden ab, das nicht modelliert ist). -/
-theorem unter14_unbegleitet_ohne_berechtigung (f : Fischfang)
+theorem ohne_karte_und_begleitung_fehlt (f : Fischfang)
     (hk : f.fischerkarteGueltig = false) (hg : f.gastkarteGueltig = false) (hb : f.begleitetVonBerechtigtem = false) :
     berechtigung f = .fehlt ∧ uebertretungLitE f = true := by
   simp [berechtigung, uebertretungLitE, hk, hg, hb]
 
-/-- Beispiel zu `unter14_begleitet_ohne_karte` und `unter14_unbegleitet_ohne_berechtigung`: Das Kind des Beispiels
+/-- Beispiel zu `unter14_begleitet_ohne_karte` und `ohne_karte_und_begleitung_fehlt`: Das Kind des Beispiels
     (geboren am 1. 5. 2014, am 13. 12. 2026 zwölf Jahre alt) darf nur mit Begleitung ohne Karte fischen. -/
 example : unter14 beispielKind.geburt beispielKind.stichtag = true ∧
     berechtigung beispielKind = .ohneKarteUnterAufsicht ∧
@@ -301,14 +299,14 @@ def abgabeGastkartenBlock (jahr : Nat) : Abgabe :=
   else if jahr = 2026 then .betrag 2400
   else .gesetzesbetrag 3360
 
-/-- **Befund:** 2026 wird noch nach der alten Höhe abgerechnet, ab 2027 nach der neuen, obwohl die Fassung mit
+/-- **Ausgewiesen (Tabelle; Lesart zum Jahr 2026):** 2026 wird noch nach der alten Höhe abgerechnet, ab 2027 nach der neuen, obwohl die Fassung mit
     40,50 Euro seit 1. 9. 2026 im Gesetz steht. -/
 theorem abgabe_2026_2027 :
     abgabeFischerkarte 2026 = .betrag 2900 ∧ abgabeFischerkarte 2027 = .gesetzesbetrag 4050 ∧
     abgabeFischerkarte 2040 = .gesetzesbetrag 4050 := by
   decide
 
-/-- **Befund:** Der Block zu 20 Gastkarten kostet ab 2027 33,60 Euro, also 1,68 Euro je Karte; bis 2026 24,00 Euro
+/-- **Ausgewiesen (Tabelle):** Der Block zu 20 Gastkarten kostet ab 2027 33,60 Euro, also 1,68 Euro je Karte; bis 2026 24,00 Euro
     (1,20 Euro je Karte). -/
 theorem gastkarte_block_2027 :
     abgabeGastkartenBlock 2026 = .betrag 2400 ∧ abgabeGastkartenBlock 2027 = .gesetzesbetrag 3360 ∧
@@ -410,14 +408,15 @@ def alleFachbereiche : List Fachbereich :=
 def zuPruefen (erstmalig : Bool) (nachgewiesen : Fachbereich → Bool) (fb : Fachbereich) : Bool :=
   erstmalig && !nachgewiesen fb
 
-/-- **Rechtsprechungssatz** (VwGH 15. 11. 2000, 2000/03/0319, ECLI:AT:VWGH:2000:2000030319.X02, Anwendung auf die geltende
+/-- **Ausgewiesen (entfaltet `zuPruefen`, das den Rechtssatz umsetzt)** (VwGH 15. 11. 2000, 2000/03/0319, ECLI:AT:VWGH:2000:2000030319.X02, Anwendung auf die geltende
     Fassung): Die Prüfung bezieht sich genau auf die Fachbereiche, für die der Nachweis nicht erbracht ist; sind alle
-    nachgewiesen, entfällt sie ganz (Gesetz: Befreiung), ist keiner nachgewiesen, bezieht sie sich auf alle fünf. -/
+    nachgewiesen, entfällt sie ganz (Gesetz: Befreiung), ist keiner nachgewiesen, bezieht sie sich auf alle fünf. Bei einer Verlängerung wird nicht geprüft (Wortlaut). -/
 theorem pruefungsumfang_teilbefreiung (nachgewiesen : Fachbereich → Bool) :
     (∀ fb, zuPruefen true nachgewiesen fb = true ↔ nachgewiesen fb = false) ∧
     ((∀ fb, nachgewiesen fb = true) → ∀ fb, zuPruefen true nachgewiesen fb = false) ∧
-    ((∀ fb, nachgewiesen fb = false) → ∀ fb, zuPruefen true nachgewiesen fb = true) := by
-  refine ⟨?_, ?_, ?_⟩
+    ((∀ fb, nachgewiesen fb = false) → ∀ fb, zuPruefen true nachgewiesen fb = true) ∧
+    (∀ fb, zuPruefen false nachgewiesen fb = false) := by
+  refine ⟨?_, ?_, ?_, fun fb => rfl⟩
   · intro fb; simp [zuPruefen]
   · intro h fb; simp [zuPruefen, h fb]
   · intro h fb; simp [zuPruefen, h fb]
@@ -436,6 +435,24 @@ example :
     oder den Nachweis einer anderen fachlichen Eignung (Befreiung). Gegenstand von § 10 Z 3. -/
 def voraussetzungenAbs3 (erstmalig pruefungBestanden eignungNachgewiesen : Bool) : Bool :=
   !erstmalig || pruefungBestanden || eignungNachgewiesen
+
+/-- § 10 Z 2 („für die Dauer von bis zu 3 Jahren gerechnet ab Rechtskraft des Strafbescheides“): Steht der Grund der Z 2 am `stichtag` entgegen?
+    `bestraft`: wiederholt rechtskräftig bestraft (Wertung); `rechtskraft`: Rechtskraft des letzten Strafbescheides (Lesart); `dauerMonate`: die von der
+    Behörde bemessene Dauer, `none`, wenn nicht bekannt. Nach drei Jahren nie; innerhalb ohne bekannte Dauer höchstens `offen`. Der letzte Tag der
+    Dauer zählt noch mit (Lesart). Das Ergebnis ist die Eingabe `z2` von `verweigern`. -/
+def sperreZ2 (bestraft : Wertung) (rechtskraft stichtag : Datum) (dauerMonate : Option Nat) : Wertung :=
+  match dauerMonate with
+  | some d => Wertung.und bestraft (Wertung.ofBool (Datum.le stichtag (Datum.plusMonate rechtskraft (min d 36))))
+  | none =>
+    if Datum.lt (Datum.plusMonate rechtskraft 36) stichtag then .nein else Wertung.und bestraft .offen
+
+/-- **Satz (drei Jahre sind die Grenze):** Liegt der Stichtag mehr als drei Jahre nach der Rechtskraft, steht Z 2 ohne bekannte Dauer nicht entgegen;
+    Beispiele: am letzten Tag offen bzw. (bei voller Dauer) ja, am Tag danach nein, auch wenn ein höherer Wert als 36 Monate eingegeben wird. -/
+theorem sperreZ2_nach_drei_jahren :
+    (∀ (b : Wertung) (r s : Datum), Datum.lt (Datum.plusMonate r 36) s = true → sperreZ2 b r s none = .nein) ∧
+    sperreZ2 .ja ⟨2024, 5, 10⟩ ⟨2027, 5, 10⟩ none = .offen ∧ sperreZ2 .ja ⟨2024, 5, 10⟩ ⟨2027, 5, 10⟩ (some 36) = .ja ∧
+    sperreZ2 .ja ⟨2024, 5, 10⟩ ⟨2027, 5, 11⟩ (some 60) = .nein ∧ sperreZ2 .ja ⟨2024, 5, 10⟩ ⟨2025, 5, 11⟩ (some 12) = .nein := by
+  refine ⟨fun b r s h => by simp [sperreZ2, h], by decide, by decide, by decide, by decide⟩
 
 /-- § 10 Z 1 bis 4: Ist die Ausstellung zu verweigern? `ja`: mindestens ein Grund steht fest; `nein`: kein Grund liegt vor;
     `offen`: kein Grund steht fest, aber Z 2 oder Z 4 sind offen. `z2` und `z4` sind die Wertungen zu Z 2 (wiederholte rechtskräftige

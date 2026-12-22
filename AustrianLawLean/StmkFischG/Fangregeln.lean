@@ -59,13 +59,13 @@ zitiert.
 ## Befunde
 
 * **Gleiche Herbst-Schonzeit für drei Salmoniden (`salmoniden_schonzeit_gleich`):** Bachforelle, Seeforelle und Bachsaibling sind
-  genau vom 16. 9. bis 15. 3. geschont; nur ihre Mindestfanglängen unterscheiden sich (23, 50 und 23 cm).
+  vom 16. 9. bis 15. 3. geschont; ihre Mindestfanglängen sind 23, 50 und 23 cm.
 * **Die Regenbogenforelle hat die Schonzeit nur im Frühjahr (`regenbogenforelle_schonzeit_nur_fruehjahr`):** vom 1. 1. bis
   15. 3.; im Herbst, in dem die drei anderen geschont sind, gilt für sie nach der Verordnung kein Entnahmeverbot (nur das
-  Mindestmaß von 23 cm). Im Modell: `regenbogenforelle_herbst_nicht_geschont`.
+  Mindestmaß von 23 cm). Im Modell: `regenbogenforelle_schonzeit_nur_fruehjahr`.
 * **Genaue Tage (`schonzeit_grenzen`):** Hecht: am 15. 5. noch geschont, am 16. 5. nicht; Bachforelle: am 15. 3. geschont, am
   16. 3. nicht, am 15. 9. nicht, am 16. 9. wieder geschont.
-* **Entnahme (`entnahme_erlaubt_gdw`):** Nach der Verordnung ist die Entnahme genau dann nicht verboten, wenn das Tier nicht in
+* **Entnahme (`entnahme_kein_verbot_gdw`):** Nach der Verordnung ist die Entnahme genau dann nicht verboten, wenn das Tier nicht in
   der Schonzeit gefangen wurde und die Mindestfanglänge erreicht (für Arten mit Mindestfanglänge).
 * **Verfall muss ausgesprochen werden (`verfall_auszusprechen`):** § 26a
   Abs 1 schreibt vor, dass die Behörde den Verfall ausspricht, wenn einer der drei Fälle vorliegt (Wortlaut „ist … auszusprechen“).
@@ -85,7 +85,7 @@ zitiert.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 12, 26, 26a Stmk. FischG 2000, Schonzeiten-Verordnung LGBl. Nr. 81/2000 | `entnahme_erlaubt_gdw`, `schonzeit_grenzen`, `bachforelle_schonzeit_gdw`, `salmoniden_schonzeit_gleich`, `regenbogenforelle_schonzeit_nur_fruehjahr`, `verfall_auszusprechen`
+-- Modultabelle: §§ 12, 26, 26a Stmk. FischG 2000, Schonzeiten-Verordnung LGBl. Nr. 81/2000 | `entnahme_kein_verbot_gdw`, `schonzeit_grenzen`, `bachforelle_schonzeit_gdw`, `salmoniden_schonzeit_gleich`, `regenbogenforelle_schonzeit_nur_fruehjahr`, `verfall_auszusprechen`
 
 namespace AustrianLawLean.StmkFischG.Fangregeln
 
@@ -211,12 +211,12 @@ def entnahme (f : Fang) : Entnahme :=
 
 /-- **Satz:** Nach der Verordnung ist die Entnahme genau dann nicht verboten, wenn das Tier nicht in der Schonzeit gefangen
     wurde und nicht untermaßig ist (für alle Arten und alle Fänge der Tabelle). -/
-theorem entnahme_erlaubt_gdw (f : Fang) :
+theorem entnahme_kein_verbot_gdw (f : Fang) :
     entnahme f = .keinVerbotNachVerordnung ↔ geschont f.art f.tag = false ∧ untermassig f = false := by
   unfold entnahme
   cases geschont f.art f.tag <;> cases untermassig f <;> simp
 
-/-- Beispiel zu `entnahme_erlaubt_gdw`, alle vier Ausgänge: Hecht am 20. 6. mit 45 cm (kein Verbot), am 20. 6. mit 39,9 cm
+/-- Beispiel zu `entnahme_kein_verbot_gdw`, alle vier Ausgänge: Hecht am 20. 6. mit 45 cm (kein Verbot), am 20. 6. mit 39,9 cm
     (untermaßig), am 10. 3. mit 45 cm (Schonzeit), am 10. 3. mit 30 cm (beides). -/
 example :
     entnahme ⟨.hecht, ⟨6, 20⟩, 450⟩ = .keinVerbotNachVerordnung ∧
@@ -229,9 +229,9 @@ example :
     399 mm schon. -/
 example : untermassig ⟨.hecht, ⟨6, 20⟩, 400⟩ = false ∧ untermassig ⟨.hecht, ⟨6, 20⟩, 399⟩ = true := by decide
 
-/-- **Satz (Grenzen für alle Arten der Tabelle):** Der erste und der letzte Tag jeder Schonzeit sind geschont, und bei jeder Art mit
+/-- **Satz (Innenseite der Grenzen, alle Arten der Tabelle):** Der erste und der letzte Tag jeder Schonzeit sind geschont, und bei jeder Art mit
     Mindestfanglänge ist ein Tier mit genau dieser Länge nicht untermaßig, eines mit einem Millimeter weniger schon. -/
-theorem tabelle_grenzen (a : Art) (t : Tagesmarke) :
+theorem tabelle_grenzen_innenseite (a : Art) (t : Tagesmarke) :
     (∀ s, schutz a = .zeitraum s → s.enthaelt s.von = true ∧ s.enthaelt s.bis = true) ∧
     (∀ cm, mindestfanglaengeCm a = some cm → untermassig ⟨a, t, cm * 10⟩ = false ∧ untermassig ⟨a, t, cm * 10 - 1⟩ = true) := by
   refine ⟨?_, ?_⟩
@@ -268,11 +268,12 @@ theorem bachforelle_schonzeit_gdw (t : Tagesmarke) :
   simp only [geschont, schutz, Schonzeit.enthaelt, h1, h2]
   by_cases a : t.zahl ≤ 315 <;> by_cases b : 916 ≤ t.zahl <;> simp [a, b]
 
-/-- **Befund:** Bachforelle, Seeforelle und Bachsaibling haben für jeden Tag dieselbe Schonzeit. Nur die Mindestfanglängen
-    unterscheiden sich: 23, 50 und 23 cm. -/
+/-- **Befund:** Bachforelle, Seeforelle und Bachsaibling haben für jeden Tag dieselbe Schonzeit; die Mindestfanglängen sind
+    23 (Bachforelle), 50 (Seeforelle) und 23 cm (Bachsaibling). -/
 theorem salmoniden_schonzeit_gleich (t : Tagesmarke) :
     geschont .seeforelle t = geschont .bachforelle t ∧ geschont .bachsaibling t = geschont .bachforelle t ∧
-    mindestfanglaengeCm .seeforelle = some 50 ∧ mindestfanglaengeCm .bachforelle = some 23 := by
+    mindestfanglaengeCm .seeforelle = some 50 ∧ mindestfanglaengeCm .bachforelle = some 23 ∧
+    mindestfanglaengeCm .bachsaibling = some 23 := by
   simp [geschont, schutz, mindestfanglaengeCm]
 
 /-- **Befund:** Die Schonzeit der Regenbogenforelle endet am 15. 3. und beginnt nicht im Herbst: Sie ist an einem Tag im
@@ -291,25 +292,11 @@ example : geschont .bachforelle ⟨10, 1⟩ = true ∧ geschont .regenbogenforel
 
 /-! ## Strafen und Verfall (§ 26, § 26a) -/
 
-/-- Die Verstöße dieses Pakets (`Fischerkarte` und `Fangregeln`). -/
-inductive Verstoss where
-  /-- § 26 Abs 1 lit e: Fischfang ohne öffentliche Berechtigung. -/
-  | ohneBerechtigung
-  /-- § 26 Abs 1 lit h: Entnahme entgegen Schonzeit oder Mindestfanglänge. -/
-  | entnahmeVerbot
-  deriving DecidableEq, Repr
-
-/-- § 26 Abs 3: Höchststrafe in Cent. Für alle Übertretungen des Abs 1 und den Versuch gilt derselbe Rahmen: 2 200 Euro
-    (ausgewiesen: die Funktion ist konstant). -/
-def hoechststrafeCent (_ : Verstoss) : Nat := Fischerkarte.hoechststrafeCent
-
-/-- **Ausgewiesen (entfaltet die Definition):** Beide Verstöße haben dieselbe Höchststrafe von 2 200 Euro. -/
-theorem hoechststrafe_einheitlich (v w : Verstoss) :
-    hoechststrafeCent v = hoechststrafeCent w ∧ hoechststrafeCent v = 220000 := ⟨rfl, rfl⟩
-
 /-- § 26a Abs 1: Muss die Behörde den Verfall von Wassertieren, Angelgeräten oder anderen Gegenständen aussprechen? Z 1:
     Fischen ohne Fischerkarte, Fischergastkarte oder Erlaubnisschein; Z 2: verbotene Fangarten, -mittel oder -vorrichtungen;
-    Z 3: Verletzung der Schonvorschriften. -/
+    Z 3: Verletzung der Schonvorschriften. Lesart zu `ohneKarteOderErlaubnis`: Die Person hat gar keines der drei Papiere („ohne im Besitz einer
+    Fischerkarte, einer Fischergastkarte oder eines Erlaubnisscheines zu sein“); ob schon das Fehlen eines einzelnen genügt, entscheidet der Aufrufer
+    nicht durch dieses Modell. Die Höchststrafe des § 26 Abs 3 steht in `Fischerkarte.hoechststrafeCent`. -/
 def verfallAuszusprechen (ohneKarteOderErlaubnis verbotenesFangmittel schonvorschriftVerletzt : Bool) : Bool :=
   ohneKarteOderErlaubnis || verbotenesFangmittel || schonvorschriftVerletzt
 

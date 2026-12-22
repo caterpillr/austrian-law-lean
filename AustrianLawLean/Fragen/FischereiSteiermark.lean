@@ -31,11 +31,11 @@ theorem frage_kind_zwoelf :
     berechtigung { beispielKind with begleitetVonBerechtigtem := false } = .fehlt := by
   decide
 
-/-- **Frage:** Ich habe am 1. Oktober eine Bachforelle von 20 cm gefangen. Darf ich sie mitnehmen? Und eine
-    Regenbogenforelle von 30 cm?
-    **Antwort:** Nein bei der Bachforelle: Sie ist vom 16. 9. bis 15. 3. geschont und mit 20 cm unter der Mindestfanglänge
-    von 23 cm. Ja bei der Regenbogenforelle: Ihre Schonzeit endet am 15. 3.; mit 30 cm ist sie über dem Mindestmaß von 23 cm.
-    „Ja“ heißt nur: Die Verordnung über die Schonzeiten und Mindestfanglängen verbietet die Entnahme nicht (andere
+/-- **Frage:** Ich habe am 1. Oktober eine Bachforelle von 20 cm gefangen. Verbietet die Verordnung über die
+    Schonzeiten die Mitnahme? Und bei einer Regenbogenforelle von 30 cm?
+    **Antwort:** Ja bei der Bachforelle: Sie ist vom 16. 9. bis 15. 3. geschont und mit 20 cm unter der Mindestfanglänge
+    von 23 cm. Nein bei der Regenbogenforelle: Ihre Schonzeit endet am 15. 3.; mit 30 cm ist sie über dem Mindestmaß von 23 cm.
+    Das „Nein“ heißt nur: Diese Verordnung verbietet die Entnahme nicht; eine Erlaubnis folgt daraus nicht (andere
     Vorschriften und Abweichungen der Bezirksverwaltungsbehörde nach § 12 Abs 2 sind nicht modelliert). -/
 theorem frage_forellen_oktober :
     entnahme ⟨.bachforelle, ⟨10, 1⟩, 200⟩ = .verbotenBeides ∧
@@ -48,6 +48,8 @@ theorem frage_forellen_oktober :
     Zählt er mit, gilt sie bis zum 28. 8. 2027, und am 29. 8. nicht mehr; beginnt die Frist erst mit dem Tag nach der Ausgabe,
     gilt sie bis einschließlich 29. 8. 2027. Bis zum 28. 8. gelten beide Lesarten. -/
 theorem frage_gastkarte_vier_wochen :
+    gastkarteGueltig .ausgabetagZaehltMit ⟨2027, 8, 1⟩ ⟨2027, 8, 28⟩ = true ∧
+    gastkarteGueltig .beginntNachAusgabe ⟨2027, 8, 1⟩ ⟨2027, 8, 28⟩ = true ∧
     gastkarteGueltig .ausgabetagZaehltMit ⟨2027, 8, 1⟩ ⟨2027, 8, 29⟩ = false ∧
     gastkarteGueltig .beginntNachAusgabe ⟨2027, 8, 1⟩ ⟨2027, 8, 29⟩ = true := by
   decide
