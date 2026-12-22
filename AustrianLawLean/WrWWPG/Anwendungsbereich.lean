@@ -1,5 +1,4 @@
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.TirHPG.Anwendungsbereich
 
 /-!
 # Wiener Wohn- und Pflegeheimgesetz (WWPG): Begriff des Heims und Anwendungsbereich (§ 1, § 2 WWPG)
@@ -15,11 +14,11 @@ Zitate (wörtlich nach dem RIS-Text):
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Annahmen (Lesarten):
-(1) Die Zahl „mindestens drei“ ist eine Tatsache (`aufgenommen`), keine Schätzung. Die Abgrenzung zum THPG („mehr als drei“)
-    ist ein Vergleich zweier Landesrechte und keine Auslegung des einen durch das andere.
-(2) Die Arten des Abs 1 (Wohnheim für alte Menschen mit Betreuungsbedarf, Pflegeheim, Pflegestation) sind Wertungen und Eingaben.
-    Die Ausnahmen des Abs 3 sind Wertungen; die Ausnahmen der Z 4 lit a bis c, der Z 5 und der Z 6 sind nicht modelliert.
-(3) Das Modell sagt nichts darüber, ob die Pflege durch Angehörige im Einzelfall vorliegt; das ist eine Eingabe.
+(1) Die Zahl „mindestens drei“ ist eine Tatsache (`aufgenommen`): die Zahl der dauerhaft oder auf bestimmte Zeit aufgenommenen Personen.
+(2) Die Merkmale des § 1 und die Arten des § 2 Abs 1 (Wohnheim für alte Menschen mit Betreuungsbedarf, Pflegeheim, Pflegestation) sind
+    Wertungen und Eingaben; Pflegestationen sind nach § 2 Abs 2 den Pflegeheimen gleichgestellt. § 1 ist als abschließende
+    Begriffsbestimmung gelesen.
+(3) Jede Ausnahme des § 2 Abs 3 ist eine eigene Wertung; das Modell entscheidet nicht, welches andere Gesetz einen Betrieb regelt.
 
 ## Rechtsprechung
 
@@ -28,17 +27,18 @@ Im RIS zu § 1 und § 2 WWPG nicht abgefragt (die Abfrage des Lesers galt dem Ti
 ## Befunde
 
 * **Ab drei Personen (`heim_ab_drei`):** Zwei Personen genügen nie.
-* **Vergleich mit dem THPG (`wien_nicht_tirol_bei_drei`):** Bei drei Personen erfasst das Wiener Gesetz die Einrichtung, das Tiroler nicht (dort „mehr als drei“). Beide Landesrechte sind zitiert, nicht zueinander ausgelegt; der Satz zeigt nur, dass die Zahl den Unterschied macht.
-* **Pflege im Familienkreis schließt aus (`wwpg_ausnahme_nein`); Schweigen ist nicht erfasst (`wwpg_schweigen_beispiele`, an Beispielen gezeigt).**
+* **Die Ausnahmen entscheiden (`wwpg_ausnahme_nein`, `wwpg_ausnahmen_beispiele`); offene Merkmale geben offen (`wwpg_schweigen_beispiele`,
+  an Beispielen gezeigt).**
 
 ## Nicht modelliert
 
-Die Pflegestationen nach § 2 Abs 2 (Gleichstellung mit Pflegeheimen) sind in `artNachAbs1` als Wertung enthalten, nicht einzeln. Die Ausnahmen des § 2 Abs 3 Z 4 lit a bis c (Wiener Krankenanstaltengesetz, Wiener Jugendwohlfahrtsgesetz, weitere), die Ausnahme Z 5 und die Ausnahme Z 6 sind nicht modelliert. Die übrigen Merkmale des § 1 (betreut, bei Bedarf gepflegt, fallweise ärztlich betreut) stecken als Wertung in `artNachAbs1`; sie sind nicht einzeln modelliert. Die Begriffe „Betreuungsbedarf“ und „Pflegebedarf“ sind Wertungen als Eingabe.
+Die Begriffe „Betreuungsbedarf“ und „Pflegebedarf“ (Teil der Wertung `artNachAbs1`) und die in § 2 Abs 3 Z 4 und 5 genannten anderen
+Landesgesetze selbst.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1 und § 2 Abs 1 und 3 WWPG (Landesrecht Wien) | `heim_ab_drei`, `wien_nicht_tirol_bei_drei`, `wwpg_ausnahme_nein`, `wwpg_schweigen_beispiele`
+-- Modultabelle: § 1 und § 2 Abs 1 und 3 WWPG (Landesrecht Wien) | `heim_ab_drei`, `wwpg_ausnahme_nein`, `wwpg_ausnahmen_beispiele`, `wwpg_schweigen_beispiele`
 
 namespace AustrianLawLean.WrWWPG.Anwendungsbereich
 
@@ -47,22 +47,48 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 
 /-- Die Merkmale einer Einrichtung nach § 1 und § 2 WWPG (Eingaben, keine Voreinstellung). -/
 structure Einrichtung where
-  /-- Zahl der Personen, die dauerhaft oder auf bestimmte Zeit aufgenommen werden (§ 1, Annahme 1). -/
+  /-- Zahl der dauerhaft oder auf bestimmte Zeit aufgenommenen Personen (§ 1, Annahme 1). -/
   aufgenommen : Nat
-  /-- Art des § 2 Abs 1: Wohnheim für alte Menschen mit Betreuungsbedarf, Pflegeheim oder Pflegestation (Wertung, Annahme 2). -/
+  /-- Die Aufgenommenen werden betreut (§ 1). -/
+  betreut : Wertung
+  /-- Sie werden bei Bedarf gepflegt (§ 1). -/
+  gepflegtBeiBedarf : Wertung
+  /-- Sie werden auch fallweise ärztlich betreut (§ 1). -/
+  aerztlichBetreut : Wertung
+  /-- Art des § 2 Abs 1: Wohnheim für alte Menschen mit Betreuungsbedarf, Pflegeheim oder Pflegestation (Annahme 2). -/
   artNachAbs1 : Wertung
   /-- Pflege von Angehörigen im Familienkreis (§ 2 Abs 3 Z 1). -/
   angehoerigenpflege : Wertung
-  /-- Einrichtung ohne Wohnmöglichkeiten (§ 2 Abs 3 Z 2). -/
+  /-- Einrichtung ohne Wohnmöglichkeiten (Z 2). -/
   ohneWohnmoeglichkeit : Wertung
-  /-- Einrichtung, die nur Wohnmöglichkeiten anbietet (§ 2 Abs 3 Z 3). -/
+  /-- Einrichtung, die nur Wohnmöglichkeiten anbietet (Z 3). -/
   nurWohnmoeglichkeiten : Wertung
+  /-- Betrieb durch das Wiener Krankenanstaltengesetz geregelt (Z 4 lit a). -/
+  krankenanstaltengesetz : Wertung
+  /-- Betrieb durch das Wiener Jugendwohlfahrtsgesetz geregelt (Z 4 lit b). -/
+  jugendwohlfahrtsgesetz : Wertung
+  /-- Betrieb durch das Wiener Behindertengesetz geregelt (Z 4 lit c). -/
+  behindertengesetz : Wertung
+  /-- Einrichtung nach dem Wiener Sozialhilfegesetz (Z 5). -/
+  sozialhilfegesetz : Wertung
+  /-- Ersatzbetreuungseinrichtung auf Grund der COVID-19-Krisensituation (Z 6). -/
+  covidErsatz : Wertung
 
-/-- Das Gesetz gilt für eine Einrichtung, die ein Heim im Sinn des § 1 ist (mindestens drei Personen), von einer der Arten des
-    § 2 Abs 1 ist und in keine Ausnahme des Abs 3 fällt. Kleene-Logik: ein `nein` entscheidet. -/
+/-- § 2 Abs 3: Keine der Ausnahmen Z 1 bis 6 trifft zu. -/
+def keineAusnahme (e : Einrichtung) : Wertung :=
+  und (nicht e.angehoerigenpflege) (und (nicht e.ohneWohnmoeglichkeit) (und (nicht e.nurWohnmoeglichkeiten)
+    (und (nicht e.krankenanstaltengesetz) (und (nicht e.jugendwohlfahrtsgesetz) (und (nicht e.behindertengesetz)
+      (und (nicht e.sozialhilfegesetz) (nicht e.covidErsatz)))))))
+
+/-- Das Gesetz gilt für eine Einrichtung, die ein Heim im Sinn des § 1 ist, von einer der Arten des § 2 Abs 1 ist und in keine
+    Ausnahme des Abs 3 fällt. Kleene-Logik: ein `nein` entscheidet. -/
 def gilt (e : Einrichtung) : Wertung :=
   und (ofBool (decide (3 ≤ e.aufgenommen)))
-    (und e.artNachAbs1 (und (nicht e.angehoerigenpflege) (und (nicht e.ohneWohnmoeglichkeit) (nicht e.nurWohnmoeglichkeiten))))
+    (und (und e.betreut (und e.gepflegtBeiBedarf e.aerztlichBetreut)) (und e.artNachAbs1 (keineAusnahme e)))
+
+/-- Musterfall für Beispiele: ein Pflegeheim für drei Personen ohne Ausnahme. -/
+def musterPflegeheim : Einrichtung :=
+  ⟨3, .ja, .ja, .ja, .ja, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩
 
 /-- **Ab drei Personen:** Ein Heim im Sinn des § 1 hat mindestens drei Personen, zwei Personen genügen nie. -/
 theorem heim_ab_drei (e : Einrichtung) (h : e.aufgenommen ≤ 2) : gilt e = .nein := by
@@ -72,33 +98,35 @@ theorem heim_ab_drei (e : Einrichtung) (h : e.aufgenommen ≤ 2) : gilt e = .nei
     rw [decide_eq_false hn]
     rfl
   rw [h3]
-  cases e.artNachAbs1 <;> rfl
-
-/-- **Vergleich mit dem THPG:** Bei drei Personen erfasst das Wiener Gesetz die Einrichtung (sonst alles erfüllt), das Tiroler
-    nicht, weil dort „mehr als drei“ gilt. Beide Landesrechte sind zitiert, nicht zueinander ausgelegt. -/
-theorem wien_nicht_tirol_bei_drei :
-    gilt ⟨3, .ja, .nein, .nein, .nein⟩ = .ja ∧
-      AustrianLawLean.TirHPG.Anwendungsbereich.gilt ⟨3, .ja, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .nein := by
-  decide
-
-/-- Ein `nein` links entscheidet „und“. -/
-theorem wwpg_und_nein_l (x : Wertung) : und .nein x = .nein := rfl
-
-/-- Ein `nein` rechts entscheidet „und“, auch wenn die linke Seite offen ist. -/
-theorem wwpg_und_nein_r (x : Wertung) : und x .nein = .nein := by
-  cases x <;> rfl
+  exact wwpg_und_nein_l _
+where
+  wwpg_und_nein_l (x : Wertung) : und .nein x = .nein := rfl
 
 /-- **Ausnahme entscheidet:** Pflege im Familienkreis schließt das Gesetz aus, gleich was die übrigen Merkmale sagen. -/
 theorem wwpg_ausnahme_nein (e : Einrichtung) (h : e.angehoerigenpflege = .ja) : gilt e = .nein := by
+  have hk : keineAusnahme e = .nein := by
+    unfold keineAusnahme
+    rw [h]
+    rfl
+  have r : ∀ x : Wertung, und x .nein = .nein := fun x => by cases x <;> rfl
   unfold gilt
-  rw [h]
-  simp [nicht, wwpg_und_nein_l, wwpg_und_nein_r]
+  rw [hk, r, r, r]
 
-/-- **Schweigen ist nicht erfasst:** Offene Merkmale ergeben ein offenes Ergebnis, nie ein `ja`. -/
+/-- **Die übrigen Ausnahmen (Beispiele):** Jede der Z 4 bis 6 nimmt das Pflegeheim aus. -/
+theorem wwpg_ausnahmen_beispiele :
+    gilt musterPflegeheim = .ja ∧
+      gilt { musterPflegeheim with krankenanstaltengesetz := .ja } = .nein ∧
+      gilt { musterPflegeheim with jugendwohlfahrtsgesetz := .ja } = .nein ∧
+      gilt { musterPflegeheim with behindertengesetz := .ja } = .nein ∧
+      gilt { musterPflegeheim with sozialhilfegesetz := .ja } = .nein ∧
+      gilt { musterPflegeheim with covidErsatz := .ja } = .nein := by
+  decide
+
+/-- **Offene Merkmale (Beispiele):** Ein offenes Merkmal hält das Ergebnis offen. -/
 theorem wwpg_schweigen_beispiele :
-    gilt ⟨3, .offen, .nein, .nein, .nein⟩ = .offen ∧
-      gilt ⟨3, .ja, .nein, .nein, .nein⟩ = .ja ∧
-      gilt ⟨3, .ja, .offen, .nein, .nein⟩ = .offen := by
+    gilt { musterPflegeheim with artNachAbs1 := .offen } = .offen ∧
+      gilt { musterPflegeheim with aerztlichBetreut := .offen } = .offen ∧
+      gilt { musterPflegeheim with angehoerigenpflege := .offen } = .offen := by
   decide
 
 end AustrianLawLean.WrWWPG.Anwendungsbereich

@@ -1,0 +1,66 @@
+import AustrianLawLean.Grundlagen.Fristende
+
+/-!
+# Zurückberechnete Anzeigefristen im Heimrecht („spätestens … vor“, „mindestens … vorher“)
+
+Gemeinsamer Baustein für `KtnHG/Aenderungen`, `TirHPG/Anzeige` und `WrWWPG/Anzeige`. Das Modul setzt selbst keine
+Bestimmung um; die Fristen und ihre Wortlaute stehen dort.
+
+Annahmen (Lesarten):
+(1) Keines der drei Gesetze sagt, wie eine zurückberechnete Frist zählt oder ob ein freier Tag sie verschiebt. Gerechnet werden
+    deshalb zwei Wege: rückwärts vom Tag der Maßnahme (bei Monaten mit Klemmregel am Monatsende; freie Tage nach
+    `Fristfunktion.rueckwaerts`: rechnerischer Tag oder vorangehender Werktag) und vorwärts vom Tag der Anzeige (der Aufrufer
+    gibt das Ergebnis als `vorwaerts`). Die Antwort ist `ja`, wenn beide Wege und beide Enden die Anzeige tragen, `nein`, wenn
+    keiner sie trägt, sonst `offen`.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Heimrecht.Rueckfrist
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristfunktion argKalender)
+
+/-- Das Datum `n` Monate vor `d`; fehlt der Tag im Zielmonat, dessen letzter Tag (Annahme 1). -/
+def monateZurueck (d : Datum) (n : Nat) : Datum :=
+  let gm := d.jahr * 12 + (d.monat - 1) - n
+  let j := gm / 12
+  let m := gm % 12 + 1
+  ⟨j, m, min d.tag (Datum.tageImMonat j m)⟩
+
+/-- Ist die Anzeige am Tag `anzeige` rechtzeitig? `rechnerisch`: der rückwärts gerechnete letzte Tag (Tageszahl); `vorwaerts`:
+    das Ergebnis der Vorwärtsrechnung (Annahme 1). -/
+def rechtzeitig (rechnerisch anzeige : Nat) (vorwaerts : Bool) : Wertung :=
+  let e := Fristfunktion.rueckwaerts.ende (argKalender .offen) rechnerisch
+  if vorwaerts && decide (anzeige ≤ e.frueh) then .ja
+  else if !vorwaerts && decide (e.spaet < anzeige) then .nein
+  else .offen
+
+/-- **Ein Ja trägt in beiden Wegen:** Ist die Antwort `ja`, ist auch die Vorwärtsrechnung erfüllt. -/
+theorem rechtzeitig_ja_vorwaerts (r a : Nat) (v : Bool) (h : rechtzeitig r a v = .ja) : v = true := by
+  unfold rechtzeitig at h
+  cases v
+  · simp at h
+    split at h <;> cases h
+  · rfl
+
+/-- **Ein Nein trägt in keinem Weg:** Ist die Antwort `nein`, ist die Vorwärtsrechnung nicht erfüllt. -/
+theorem rechtzeitig_nein_vorwaerts (r a : Nat) (v : Bool) (h : rechtzeitig r a v = .nein) : v = false := by
+  unfold rechtzeitig at h
+  cases v
+  · rfl
+  · simp at h
+    split at h <;> cases h
+
+example : rechtzeitig (⟨2026, 3, 2⟩ : Datum).toTag (⟨2026, 3, 2⟩ : Datum).toTag true = .ja ∧
+    rechtzeitig (⟨2026, 3, 2⟩ : Datum).toTag (⟨2026, 3, 3⟩ : Datum).toTag false = .nein := by
+  decide +kernel
+
+/-- **Am Monatsende zurück:** Drei Monate vor dem 28. Februar 2027 ist der 28. November 2026, drei Monate vor dem 31. Mai 2027
+    der 28. Februar 2027. -/
+theorem monateZurueck_beispiele :
+    monateZurueck ⟨2027, 2, 28⟩ 3 = ⟨2026, 11, 28⟩ ∧ monateZurueck ⟨2027, 5, 31⟩ 3 = ⟨2027, 2, 28⟩ := by
+  decide
+
+end AustrianLawLean.Heimrecht.Rueckfrist

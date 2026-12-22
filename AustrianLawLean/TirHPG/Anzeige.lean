@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Heimrecht.Rueckfrist
 
 /-!
 # Tiroler Heim- und Pflegeleistungsgesetz (THPG): Anzeigen, Untersagung und Strafen (§ 4, § 14 Abs 4 und 6, § 49 THPG)
@@ -18,12 +19,11 @@ Zitate (wörtlich nach dem RIS-Text):
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Annahmen (Lesarten):
-(1) Die Fristen „sechs Monate“ und „vier Monate vor“ rechnet das Modell mit `Datum.plusMonate`: die Anzeige ist rechtzeitig,
-    wenn der Tag der Anzeige, um die Monate verlängert, nicht nach dem Zeitpunkt liegt. Am Monatsende gilt die Klemmregel.
+(1) Die Fristen „sechs Monate“ und „vier Monate vor“ sind zurückberechnet (`Heimrecht/Rueckfrist`): Wo die Zählweisen (am
+    Monatsende) oder ein freier Tag auseinandergehen, ist die Antwort offen.
 (2) Ob eine Meldung „nach § 4 … zu melden“ war, wenn sie zu spät kam, sagt der Text nicht ausdrücklich. Das Modell gibt diese
     Frage als Wertung (`gemeldet`) ein: Ist sie offen, bleibt die Strafbarkeit offen.
 (3) Die Gefährdung, die erhebliche Beeinträchtigung und das Nichtzielführen der Aufträge sind Wertungen (Eingaben); das Modell entscheidet sie nicht.
-(5) Rückwärtsfristen (§ 4, § 14 Abs 6) rechnet das Modell ohne Verschiebung auf einen freien Tag. Was am Samstag oder Sonntag des Fristendes gilt, ist nicht entschieden; die Beispiele legen dafür kein Ergebnis fest, soweit der Text offen lässt.
 (4) § 49 nennt nur Höchstbeträge („bis zu“). Eine Mindeststrafe steht nicht im Text, und das Modell setzt keine.
 
 ## Rechtsprechung
@@ -32,11 +32,11 @@ Abgefragt im RIS (Stichwort „Heimgesetz“, Stand 21. Dezember 2026). Einschl�
 
 ## Befunde
 
-* **Sechs Monate vor der Betriebsaufnahme (`thpg_anzeige_monatsende`):** Die Klemmregel am Monatsende ist eine Lesart (Annahme 1).
-* **Vier Monate vor einer Einstellung oder einem Trägerwechsel (`vier_monate_grenze`).**
-* **Untersagung nur bei Gefährdung oder erheblicher Beeinträchtigung (`untersagung_nie_ohne_grund`):** Ohne eine festgestellte Alternative (Gefährdung oder erhebliche Beeinträchtigung) ist die Untersagung nie geboten. Offen bleibt sie, wenn die Feststellung offen ist (`untersagung_offen`).
+* **Sechs Monate vor der Betriebsaufnahme (`thpg_anzeige_monatsende`):** Am Monatsende gehen die Zählweisen auseinander; die Antwort ist dort offen.
+* **Vier Monate vor einer Einstellung oder einem Trägerwechsel (`thpg_vier_monate_grenze`).**
+* **Keine Untersagungspflicht nach § 14 Abs 4 ohne Gefährdung oder erhebliche Beeinträchtigung (`untersagung_nie_ohne_grund`).** Offen bleibt sie, wenn die Feststellung offen ist (`untersagung_offen`).
 * **Strafbarkeit ohne Meldung hängt an einer offenen Meldung (`ohne_meldung_offen`):** Ob eine verspätete Meldung als Meldung nach § 4 gilt, sagt der Text nicht (Annahme 2).
-* **Höchstbeträge 10 000, 5 000 und 2 000 Euro, keine Mindeststrafe (`thpg_strafrahmen_grenzen`).**
+* **Höchstbeträge 10 000, 5 000 und 2 000 Euro, keine Mindeststrafe (`thpg_strafrahmen_hoechstens`).**
 
 ## Nicht modelliert
 
@@ -45,39 +45,43 @@ Das Betriebsleitbild (§ 5), die Benützungsbewilligung als Vorlagepflicht nach 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4, § 14 Abs 4 und 6, § 49 Abs 1 bis 3 THPG (Landesrecht Tirol) | `thpg_anzeige_monatsende`, `vier_monate_grenze`, `ohne_meldung_offen`, `untersagung_nie_ohne_grund`, `thpg_strafrahmen_grenzen`
+-- Modultabelle: § 4, § 14 Abs 4 und 6, § 49 Abs 1 bis 3 THPG (Landesrecht Tirol) | `thpg_anzeige_monatsende`, `thpg_vier_monate_grenze`, `ohne_meldung_offen`, `untersagung_nie_ohne_grund`, `thpg_strafrahmen_hoechstens`
 
 namespace AustrianLawLean.TirHPG.Anzeige
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
+open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht)
+open AustrianLawLean.Heimrecht.Rueckfrist (rechtzeitig monateZurueck)
 
 /-! ## Anzeige der Betriebsaufnahme (§ 4) -/
 
-/-- § 4: Die Anzeige der Betriebsaufnahme ist rechtzeitig, wenn der Tag der Anzeige um sechs Monate verlängert (Annahme 1)
-    nicht nach dem Tag der beabsichtigten Betriebsaufnahme liegt. Rückwärtsfrist ohne Verschiebung auf freie Tage (Annahme 5). -/
-def betriebsaufnahmeAnzeigeRechtzeitig (anzeige beginn : Datum) : Bool :=
-  (anzeige.plusMonate 6).toTag ≤ beginn.toTag
+/-- § 4: Die Anzeige ist „spätestens sechs Monate vor“ der beabsichtigten Betriebsaufnahme zu erstatten, zurückberechnet
+    (Annahme 1). -/
+def betriebsaufnahmeAnzeigeRechtzeitig (anzeige beginn : Datum) : Wertung :=
+  rechtzeitig (monateZurueck beginn 6).toTag anzeige.toTag (decide ((anzeige.plusMonate 6).toTag ≤ beginn.toTag))
 
-/-- **Monatsende:** Eine Anzeige am 31. August 2026 reicht sechs Monate weit bis zum 28. Februar 2027 (die Klemmregel, weil der
-    Februar keinen 31. hat). Am 28. Februar 2027 beginnen ist rechtzeitig angezeigt, am 27. Februar 2027 nicht. -/
+/-- **Monatsende:** Für den Beginn am 28. Februar 2027 ist eine Anzeige am 31. August 2026 offen (vorwärts reicht sie, rückwärts
+    wäre der 28. August der letzte Tag), eine am 28. August 2026 rechtzeitig, eine am 1. September 2026 verspätet. -/
 theorem thpg_anzeige_monatsende :
-    betriebsaufnahmeAnzeigeRechtzeitig ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ = true ∧
-      betriebsaufnahmeAnzeigeRechtzeitig ⟨2026, 8, 31⟩ ⟨2027, 2, 27⟩ = false := by
-  decide
+    betriebsaufnahmeAnzeigeRechtzeitig ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ = .offen ∧
+      betriebsaufnahmeAnzeigeRechtzeitig ⟨2026, 8, 28⟩ ⟨2027, 2, 28⟩ = .ja ∧
+      betriebsaufnahmeAnzeigeRechtzeitig ⟨2026, 9, 1⟩ ⟨2027, 2, 28⟩ = .nein := by
+  decide +kernel
 
 /-! ## Einstellung und Trägerwechsel (§ 14 Abs 6) -/
 
-/-- § 14 Abs 6: Die geplante Einstellung oder der Trägerwechsel ist mindestens vier Monate vor dem Zeitpunkt anzuzeigen (Annahme 1). -/
-def anzeigeAbs14Abs6Rechtzeitig (anzeige zeitpunkt : Datum) : Bool :=
-  (anzeige.plusMonate 4).toTag ≤ zeitpunkt.toTag
+/-- § 14 Abs 6: Die geplante Einstellung oder der Trägerwechsel ist „mindestens vier Monate vor“ dem Zeitpunkt anzuzeigen,
+    zurückberechnet (Annahme 1). -/
+def anzeigeAbs14Abs6Rechtzeitig (anzeige zeitpunkt : Datum) : Wertung :=
+  rechtzeitig (monateZurueck zeitpunkt 4).toTag anzeige.toTag (decide ((anzeige.plusMonate 4).toTag ≤ zeitpunkt.toTag))
 
-/-- **Grenze vier Monate:** Eine Anzeige am 1. April 2026 reicht für den Zeitpunkt 1. August 2026, nicht für den 31. Juli 2026. -/
-theorem vier_monate_grenze :
-    anzeigeAbs14Abs6Rechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 8, 1⟩ = true ∧
-      anzeigeAbs14Abs6Rechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 7, 31⟩ = false := by
-  decide
+/-- **Grenze vier Monate:** Eine Anzeige am 1. April 2026 reicht für den 1. August 2026 (ein Samstag; rückwärts gerechnet ist der
+    1. April ein Werktag), nicht für den 31. Juli 2026. -/
+theorem thpg_vier_monate_grenze :
+    anzeigeAbs14Abs6Rechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 8, 1⟩ = .ja ∧
+      anzeigeAbs14Abs6Rechtzeitig ⟨2026, 4, 1⟩ ⟨2026, 7, 31⟩ = .nein := by
+  decide +kernel
 
 /-! ## Untersagung des Betriebes (§ 14 Abs 4) -/
 
@@ -88,8 +92,8 @@ theorem vier_monate_grenze :
 def untersagungGeboten (gefaehrdung beeintraechtigung auftraegeNichtZielfuehrend auftraegeNichtErfuellt : Wertung) : Wertung :=
   und (oder gefaehrdung beeintraechtigung) (oder auftraegeNichtZielfuehrend auftraegeNichtErfuellt)
 
-/-- **Ohne beide Alternativen nie:** Sind weder die Gefährdung noch die erhebliche Beeinträchtigung festgestellt, ist die Untersagung
-    nicht geboten, gleich wie die Aufträge ausgehen. -/
+/-- **Keine Untersagungspflicht ohne beide Alternativen:** Sind weder die Gefährdung noch die erhebliche Beeinträchtigung festgestellt, besteht keine Pflicht
+    zur Untersagung nach Abs 4, gleich wie die Aufträge ausgehen. -/
 theorem untersagung_nie_ohne_grund (z e : Wertung) : untersagungGeboten .nein .nein z e = .nein := by
   cases z <;> cases e <;> rfl
 
@@ -146,11 +150,18 @@ def hoechstbetragEuro : Ueberschreitung → Nat
   | .verschwiegenheit => 2000
   | .geschenkannahme => 2000
 
-/-- **Strafrahmen:** Die Höchstbeträge nach § 49 Abs 1, 2 und 3. Die schwersten Übertretungen sind die des Abs 1. -/
-theorem thpg_strafrahmen_grenzen :
-    hoechstbetragEuro .ohneMeldung = 10000 ∧ hoechstbetragEuro .trotzUntersagung = 10000 ∧
-      hoechstbetragEuro .einstellungNichtAngezeigt = 5000 ∧
-      hoechstbetragEuro .verschwiegenheit = 2000 ∧ hoechstbetragEuro .geschenkannahme = 2000 := by
-  decide
+/-- **Strafrahmen:** Keine Übertretung des § 49 ist höher bedroht als der Betrieb ohne Meldung (Abs 1). -/
+theorem thpg_strafrahmen_hoechstens : ∀ u, hoechstbetragEuro u ≤ hoechstbetragEuro .ohneMeldung := by
+  intro u; cases u <;> decide
+
+example : hoechstbetragEuro .ohneMeldung = 10000 ∧ hoechstbetragEuro .einstellungNichtAngezeigt = 5000 ∧
+    hoechstbetragEuro .geschenkannahme = 2000 := by decide
+
+/-- § 49 Abs 2: Strafbar ist, wer die Anzeige nach § 14 Abs 6 nicht rechtzeitig erstattet. -/
+def strafbarEinstellung (anzeige zeitpunkt : Datum) : Wertung :=
+  nicht (anzeigeAbs14Abs6Rechtzeitig anzeige zeitpunkt)
+
+example : strafbarEinstellung ⟨2026, 4, 1⟩ ⟨2026, 7, 31⟩ = .ja ∧ strafbarEinstellung ⟨2026, 4, 1⟩ ⟨2026, 8, 1⟩ = .nein := by
+  decide +kernel
 
 end AustrianLawLean.TirHPG.Anzeige

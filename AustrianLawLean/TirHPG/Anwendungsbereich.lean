@@ -17,7 +17,7 @@ Annahmen (Lesarten):
 (1) Das Hauptstück (§§ 1 bis 16 THPG, das erste Hauptstück) ist der Teil, auf den § 2 verweist; die Hilfeleistungen (§§ 17 ff.) sind nicht Gegenstand dieses Moduls.
 (2) „Mehr als drei“ ist eine Zahl: Die Bestimmung für die Betreuung von mehr als drei Personen ist eine Tatsache, die die Eingabe nennt
     (`bestimmtFuer`), keine Schätzung. Das Modell prüft nur, ob die Zahl über drei liegt.
-(3) Die Merkmale „entgeltlich“, „stationär“, „nur Wohnmöglichkeit“ und die Zugehörigkeit zu einem der vier genannten Landesgesetze sind
+(3) Die Merkmale „entgeltlich“, „stationär“, die Zielgruppe, „nur Wohnmöglichkeit“ und die Zugehörigkeit zu einem der vier genannten Landesgesetze sind
     Wertungen und Eingaben. Ob eine Einrichtung einem anderen Landesgesetz unterliegt, ist eine Rechtsfrage, die das Modell nicht entscheidet.
 
 ## Rechtsprechung
@@ -48,6 +48,8 @@ open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder nicht ofBool)
 structure Einrichtung where
   /-- Zahl der Personen, für deren Betreuung die Einrichtung bestimmt ist (Annahme 2). -/
   bestimmtFuer : Nat
+  /-- Für „hilfs-, betreuungs- oder pflegebedürftige“ Menschen bestimmt (Abs 1). -/
+  zielgruppe : Wertung
   /-- Entgeltlich betrieben (Abs 1). -/
   entgeltlich : Wertung
   /-- Stationär (Abs 1). -/
@@ -66,19 +68,19 @@ structure Einrichtung where
 /-- Das Hauptstück gilt für die Einrichtung: entgeltlich, stationär, bestimmt für mehr als drei Personen, und keine der Ausnahmen
     des Abs 2 trifft zu. Kleene-Logik, ein `nein` entscheidet. -/
 def gilt (e : Einrichtung) : Wertung :=
-  und (und e.entgeltlich e.stationaer)
+  und (und e.entgeltlich (und e.stationaer e.zielgruppe))
     (und (ofBool (decide (3 < e.bestimmtFuer)))
       (und (nicht e.nurWohnmoeglichkeiten)
         (und (nicht e.krankenanstaltengesetz)
           (und (nicht e.teilhabegesetz) (und (nicht e.heilvorkommenGesetz) (nicht e.kinderUndJugendhilfe))))))
 
 /-- **Grenze drei:** Für drei Personen ist es kein Heim, für vier schon (sonst alles gleich, Merkmale ja). -/
-theorem thpg_heim_grenze_drei (e : Einrichtung) (h : e.entgeltlich = .ja) (h2 : e.stationaer = .ja)
+theorem thpg_heim_grenze_drei (e : Einrichtung) (h : e.entgeltlich = .ja) (h2 : e.stationaer = .ja) (hz : e.zielgruppe = .ja)
     (h3 : e.nurWohnmoeglichkeiten = .nein) (h4 : e.krankenanstaltengesetz = .nein)
     (h5 : e.teilhabegesetz = .nein) (h6 : e.heilvorkommenGesetz = .nein) (h7 : e.kinderUndJugendhilfe = .nein) :
     gilt { e with bestimmtFuer := 3 } = .nein ∧ gilt { e with bestimmtFuer := 4 } = .ja := by
   unfold gilt
-  simp [h, h2, h3, h4, h5, h6, h7, und, nicht, ofBool]
+  simp [h, h2, hz, h3, h4, h5, h6, h7, und, nicht, ofBool]
 
 /-- **Nie für drei:** Bei drei oder weniger Personen gilt das Hauptstück nie, gleich welche Wertungen die übrigen Merkmale haben. -/
 theorem heim_nie_bei_drei (e : Einrichtung) (h : e.bestimmtFuer ≤ 3) : gilt e = .nein := by
@@ -88,7 +90,7 @@ theorem heim_nie_bei_drei (e : Einrichtung) (h : e.bestimmtFuer ≤ 3) : gilt e 
     rw [decide_eq_false hn]
     rfl
   rw [h3]
-  cases e.entgeltlich <;> cases e.stationaer <;> rfl
+  cases e.entgeltlich <;> cases e.stationaer <;> cases e.zielgruppe <;> rfl
 
 /-- Ein `nein` rechts entscheidet „und“ (Kleene), auch wenn die linke Seite offen ist. -/
 theorem thpg_und_nein_r (x : Wertung) : und x .nein = .nein := by
@@ -105,8 +107,9 @@ theorem thpg_ausnahme_nein (e : Einrichtung) (h : e.krankenanstaltengesetz = .ja
 
 /-- **Schweigen ist nicht Heim:** Sind die Merkmale offen, bleibt das Ergebnis offen; es wird nicht `ja` aus offenen Wertungen. -/
 theorem thpg_schweigen_beispiele :
-    gilt ⟨4, .offen, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .offen ∧
-      gilt ⟨4, .ja, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .ja := by
+    gilt ⟨4, .ja, .offen, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .offen ∧
+      gilt ⟨4, .ja, .ja, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .ja ∧
+      gilt ⟨4, .nein, .ja, .ja, .nein, .nein, .nein, .nein, .nein⟩ = .nein := by
   decide
 
 end AustrianLawLean.TirHPG.Anwendungsbereich

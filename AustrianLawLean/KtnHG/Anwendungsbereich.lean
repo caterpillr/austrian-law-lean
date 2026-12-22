@@ -22,7 +22,9 @@ Annahmen (Lesarten):
     hinreichende Bedingung für die Ausnahme; ob die Pflege durch Angehörige im Einzelfall vorliegt, ist Eingabe.
 (3) § 16 Abs 2a stellt die Kleinheime nach ihrer Zahl und den beiden Merkmalen ‚nicht überwiegend der Betreuung und Hilfe bedürfend‘
     und ‚nicht Angehörige des Bewilligungswerbers‘. Ob die Merkmale vorliegen, ist Wertung und Eingabe.
-(4) Die Tatsachen „nicht mehr als neun Personen“ sind eine Zahl; das Modell rechnet sie als natürliche Zahl, nie als Schätzung.
+(4) „Nicht mehr als neun Personen“ ist als Zahl der Personen gelesen, für die die Einrichtung zur Unterbringung bestimmt ist. Ob
+    stattdessen nur die nicht überwiegend betreuungsbedürftigen Personen zu zählen sind, sagt der Satzbau nicht sicher.
+(5) Die Gruppen des § 1 Abs 1 lit a und b sind als abschließend gelesen: Fällt eine Einrichtung unter keine, gilt das Gesetz nicht.
 
 ## Rechtsprechung
 
@@ -31,16 +33,17 @@ Abgefragt im RIS (Stichwort „Heimgesetz“, Landesverwaltungsgerichte und VwGH
 ## Befunde
 
 * **Die Grenze der Kleinheime liegt bei neun Personen (`kleinheim_grenze`):** Zehn Personen fallen nie unter § 16 Abs 2a, gleich welche Merkmale vorliegen (`kleinheim_zehn_nie`). Offene Merkmale ergeben offen (`kleinheim_offen`).
-* **Die Ausnahmen entscheiden vor den Tatbestandsmerkmalen (`ktn_ausnahme_nein`):** Ist eine Krankenanstalt festgestellt, gilt das Gesetz nicht, auch wenn das Pflegeheim-Merkmal ja ist.
+* **Die Ausnahmen entscheiden vor den Tatbestandsmerkmalen (`ktn_ausnahme_nein`, `ktn_angehoerige_nein`):** Ist eine Krankenanstalt oder die
+  Pflege durch Angehörige festgestellt, gilt das Gesetz nicht, auch wenn das Pflegeheim-Merkmal ja ist.
 
 ## Nicht modelliert
 
-Die dritte Gruppe des § 1 Abs 1 lit b (Einrichtungen zur Eingliederung von Menschen mit Behinderung, unabhängig vom Alter), das Merkmal „zu Wohnzwecken“ in § 16 Abs 2a (der Text sagt „zu Wohnzwecken ist zu erteilen“, das Modell nennt es nicht), die Inhalte der Pflichten nach §§ 2 bis 15 K-HG, die Verpflichtungserklärung nach § 6 und die Stellung der Angehörigen nach § 36a AVG (als Eingabe geführt, nicht ausgelegt). Die Ausnahme nach § 1 Abs 2 lit a ist nur als Eingabe modelliert, nicht die Krankenanstaltenordnung selbst.
+§ 1 Abs 3 (Bundesgesetze bleiben unberührt), die Inhalte der Pflichten nach §§ 2 bis 15 K-HG, die Verpflichtungserklärung nach § 6 und die Stellung der Angehörigen nach § 36a AVG (als Eingabe geführt, nicht ausgelegt). Die Ausnahme nach § 1 Abs 2 lit a ist nur als Eingabe modelliert, nicht die Krankenanstaltenordnung selbst.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1 Abs 1 und 2, § 16 Abs 2a K-HG (Landesrecht Kärnten) | `ktn_ausnahme_nein`, `pflegeheim_erfasst`, `ktn_schweigen_beispiele`, `kleinheim_grenze`, `kleinheim_zehn_nie`, `kleinheim_offen`
+-- Modultabelle: § 1 Abs 1 und 2, § 16 Abs 2a K-HG (Landesrecht Kärnten) | `ktn_ausnahme_nein`, `ktn_angehoerige_nein`, `pflegeheim_erfasst`, `ktn_schweigen_beispiele`, `kleinheim_grenze`, `kleinheim_zehn_nie`, `kleinheim_offen`
 
 namespace AustrianLawLean.KtnHG.Anwendungsbereich
 
@@ -54,9 +57,11 @@ structure Einrichtung where
   /-- § 1 Abs 1 lit a: Wohnmöglichkeit mit den entsprechenden Hilfs- und Betreuungsleistungen für volljährige Personen während
       der gesamten Aufnahme (Wertung, Annahme 1). -/
   wohnenMitBetreuung : Wertung
-  /-- § 1 Abs 1 lit b: Wohnzwecke für Menschen mit Behinderung, Pflegeheim oder Pflegestation (Wertung, Annahme 1). Die dritte
-      Gruppe des lit b (Einrichtungen zur Eingliederung von Menschen mit Behinderung) ist nicht Teil dieses Merkmals (Nicht modelliert). -/
+  /-- § 1 Abs 1 lit b: Wohnzwecke für Menschen mit Behinderung, Pflegeheim oder Pflegestation (Wertung, Annahme 1). -/
   pflegeOderBehinderteWohnen : Wertung
+  /-- § 1 Abs 1 lit b letzter Teil: Einrichtung zur Eingliederung von Menschen mit Behinderung, die den Bedürfnissen der Bewohner
+      entsprechende Betreuungs- und Hilfeleistungen während der gesamten Aufnahme anbietet (Wertung, Annahme 1). -/
+  eingliederung : Wertung
   /-- § 1 Abs 2 lit a: Krankenanstalt nach der Krankenanstaltenordnung 1999 (Wertung). -/
   krankenanstalt : Wertung
   /-- § 1 Abs 2 lit b: Hilfsbedürftige werden durch Angehörige im Sinne des § 36a AVG gepflegt (Wertung, Annahme 2). -/
@@ -65,46 +70,54 @@ structure Einrichtung where
 /-- Das Gesetz gilt für eine Einrichtung, wenn sie unter lit a oder lit b fällt und keine der Ausnahmen des Abs 2 vorliegt.
     Kleene-Logik: ein `nein` entscheidet, sonst `offen`, wo der Text offen lässt. -/
 def gilt (e : Einrichtung) : Wertung :=
-  und (oder e.wohnenMitBetreuung e.pflegeOderBehinderteWohnen) (und (nicht e.krankenanstalt) (nicht e.angehoerigenpflege))
+  und (oder e.wohnenMitBetreuung (oder e.pflegeOderBehinderteWohnen e.eingliederung)) (und (nicht e.krankenanstalt) (nicht e.angehoerigenpflege))
 
 /-- **Ausnahme entscheidet:** Ist eine Krankenanstalt festgestellt, gilt das Gesetz nicht, gleich was die übrigen Merkmale sagen. -/
 theorem ktn_ausnahme_nein (e : Einrichtung) (h : e.krankenanstalt = .ja) : gilt e = .nein := by
   unfold gilt
   rw [h]
-  cases e.wohnenMitBetreuung <;> cases e.pflegeOderBehinderteWohnen <;>
+  cases e.wohnenMitBetreuung <;> cases e.pflegeOderBehinderteWohnen <;> cases e.eingliederung <;>
     cases e.angehoerigenpflege <;> rfl
 
-/-- **Beispiel (Pflegeheim):** Ein Pflegeheim ohne Krankenanstalt und ohne Pflege durch Angehörige fällt unter das Gesetz. -/
+/-- **Pflege durch Angehörige (lit b) entscheidet ebenso.** -/
+theorem ktn_angehoerige_nein (e : Einrichtung) (h : e.angehoerigenpflege = .ja) : gilt e = .nein := by
+  unfold gilt
+  rw [h]
+  cases e.wohnenMitBetreuung <;> cases e.pflegeOderBehinderteWohnen <;> cases e.eingliederung <;>
+    cases e.krankenanstalt <;> rfl
+
+/-- **Beispiele:** Ein Pflegeheim, ein Wohnheim mit Betreuung und eine Eingliederungseinrichtung fallen unter das Gesetz. -/
 theorem pflegeheim_erfasst :
-    gilt ⟨.nein, .ja, .nein, .nein⟩ = .ja ∧
-      gilt ⟨.ja, .nein, .nein, .nein⟩ = .ja := by
+    gilt ⟨.nein, .ja, .nein, .nein, .nein⟩ = .ja ∧
+      gilt ⟨.ja, .nein, .nein, .nein, .nein⟩ = .ja ∧
+      gilt ⟨.nein, .nein, .ja, .nein, .nein⟩ = .ja := by
   decide
 
-/-- **Schweigen ist nicht erfasst:** Lässt eine Merkmal offen, bleibt das Ergebnis offen, wenn es nicht schon durch eine Ausnahme
-    entschieden ist (`nein` der Ausnahme). Es wird nie `ja` aus offenen Merkmalen. -/
+/-- **Offene Merkmale (Beispiele):** Offene Gruppenmerkmale geben offen, eine festgestellte Ausnahme entscheidet trotzdem. -/
 theorem ktn_schweigen_beispiele :
-    gilt ⟨.offen, .offen, .nein, .nein⟩ = .offen ∧
-      gilt ⟨.offen, .offen, .ja, .nein⟩ = .nein := by
+    gilt ⟨.offen, .offen, .offen, .nein, .nein⟩ = .offen ∧
+      gilt ⟨.offen, .offen, .offen, .ja, .nein⟩ = .nein := by
   decide
 
 /-! ## Kleinheime (§ 16 Abs 2a) -/
 
-/-- § 16 Abs 2a: Kleinheim, wenn die Zahl der Personen neun nicht übersteigt, die Personen nicht überwiegend der Betreuung und Hilfe
-    bedürfen und der Bewilligungswerber nicht ihr Angehöriger ist. Die Zahl ist eine Tatsache (`personen`). Die beiden Merkmale sind Wertungen. -/
-def kleinheim (personen : Nat) (ueberwiegendBetreuungsbeduerftig angehoerigerBewilligungswerber : Wertung) : Wertung :=
-  und (ofBool (decide (personen ≤ 9))) (und (nicht ueberwiegendBetreuungsbeduerftig) (nicht angehoerigerBewilligungswerber))
+/-- § 16 Abs 2a: Kleinheim, wenn die Einrichtung „zu Wohnzwecken“ dient, die Zahl der Personen neun nicht übersteigt (Annahme 4), die
+    Personen nicht überwiegend der Betreuung und Hilfe bedürfen und sie nicht Angehörige des Bewilligungswerbers sind. -/
+def kleinheim (personen : Nat) (zuWohnzwecken ueberwiegendBetreuungsbeduerftig angehoerigeDesBewilligungswerbers : Wertung) : Wertung :=
+  und zuWohnzwecken (und (ofBool (decide (personen ≤ 9)))
+    (und (nicht ueberwiegendBetreuungsbeduerftig) (nicht angehoerigeDesBewilligungswerbers)))
 
-/-- **Grenze:** Neun Personen sind noch ein Kleinheim, zehn nie (gleich welche Wertung die Merkmale haben). -/
+/-- **Grenze:** Neun Personen können ein Kleinheim sein, zehn nicht. -/
 theorem kleinheim_grenze :
-    kleinheim 9 .nein .nein = .ja ∧ kleinheim 10 .nein .nein = .nein := by
+    kleinheim 9 .ja .nein .nein = .ja ∧ kleinheim 10 .ja .nein .nein = .nein := by
   decide
 
-/-- **Zehn Personen nie:** Ab zehn Personen ist die Regel nicht anwendbar, ob die Merkmale ja, nein oder offen sind. -/
-theorem kleinheim_zehn_nie (u a : Wertung) : kleinheim 10 u a = .nein := by
-  cases u <;> cases a <;> rfl
+/-- **Zehn Personen nie:** Bei zehn Personen ist die Regel nicht anwendbar, was auch immer die übrigen Merkmale sagen. -/
+theorem kleinheim_zehn_nie (w u a : Wertung) : kleinheim 10 w u a = .nein := by
+  cases w <;> cases u <;> cases a <;> rfl
 
 /-- **Offen bleibt offen:** Ist das Merkmal der Betreuungsbedürftigkeit offen, bleibt das Kleinheim bei neun Personen offen. -/
-theorem kleinheim_offen : kleinheim 9 .offen .nein = .offen := by
+theorem kleinheim_offen : kleinheim 9 .ja .offen .nein = .offen := by
   decide
 
 end AustrianLawLean.KtnHG.Anwendungsbereich

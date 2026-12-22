@@ -1,4 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Heimrecht.Rueckfrist
 
 /-!
 # Kärntner Heimgesetz (K-HG): Änderungsanzeigen, Untersagungsfristen und Betriebseinstellung (§ 18 Abs 2a, 3a und 4 K-HG)
@@ -26,10 +28,8 @@ Annahmen (Lesarten):
     schließt daraus nicht „erlaubt“ (Schweigen ist kein Nein und kein Ja): der Ausgang heißt `nichtGeregelt`.
 (5) § 18 Abs 2a Satz 2 nennt keinen Beginn der Zweimonatsfrist. Das Modell rechnet ab dem Tag der Anzeige (Lesart);
     das ist eine Wortlautfrage, im Gegensatz zu Abs 3a („ab der Anzeige“).
-(6) Die Rückwärtsfristen (Abs 3a Satz 1: acht Wochen vor der Durchführung; Abs 4: mindestens drei Monate vorher) rechnet
-    das Modell ohne Verschiebung auf freie Tage, als Vergleich der Tagesnummern bzw. der Monatsrechnung. Was bei einem
-    Samstag, Sonntag oder Feiertag am Ende der Rückwärtsfrist gilt, ist nicht entschieden (Lesart, `Fristfunktion.rueckwaerts`
-    ist nicht angewandt).
+(6) Die Rückwärtsfristen (Abs 3a Satz 1: acht Wochen vor der Durchführung; Abs 4: mindestens drei Monate vorher) sind
+    zurückberechnet (`Heimrecht/Rueckfrist`): Wo die Zählweisen oder ein freier Tag auseinandergehen, ist die Antwort offen.
 
 ## Rechtsprechung
 
@@ -37,25 +37,30 @@ Abgefragt im RIS (Stichwort „Heimgesetz“, Stand 21. Dezember 2026, Abfrage d
 
 ## Befunde
 
-* **Acht Wochen sind 56 Tage (`acht_wochen_grenze`):** Die Anzeige muss mindestens 56 Tage vor der Durchführung liegen.
+* **Acht Wochen vor der Durchführung (`acht_wochen_grenze`):** Acht Wochen sind im Modell 56 Tage; endet die Rückrechnung an einem Sonntag,
+  ist die Anzeige an diesem Sonntag im Beispiel offen (`acht_wochen_sonntag`).
 * **Nach Ablauf der Untersagungsfrist sagt der Text nichts ausdrücklich (`inbetriebnahme_nach_ablauf_nicht_geregelt`):** Der Ausgang ist `nichtGeregelt`, nie „erlaubt“ und nie „verboten“. Das ist ein Unterschied zum Wiener Gesetz, das die Erlaubnis ausdrücklich ausspricht (`WrWWPG/Anzeige`).
 * **Fällt das Ende der Frist auf einen Feiertag, hängt die Antwort am Rahmen (`untersagungsEnde_rahmen_offen`):** Der Text regelt den Rahmen nicht; das Ende bleibt offen.
+* **Vier Lesarten am Monatsende (`einstellung_monatsende`):** Für die Einstellung am 28. Februar 2027 ist eine Anzeige am 30. November
+  2026 im Beispiel weder sicher rechtzeitig noch sicher verspätet.
 * **Im Beispiel endet die Untersagungsfrist nach Abs 3a (sechs Wochen) vor der nach Abs 2a (zwei Monate) (`sechs_wochen_nach_acht`).**
 
 ## Nicht modelliert
 
-Der Inhalt der Änderungen (Baubewilligungspflicht, bauliche oder technische Anforderungen nach § 13, Qualitätsentwicklung nach § 14a und die Verordnungen dazu), die Auflagen nach § 18 Abs 1, die Bewilligung nach § 18 Abs 2 (nur als Voraussetzung des Abs 2a genannt) und § 18a.
+Die unverzügliche Anzeige eines neuen Leiters (§ 18 Abs 3), der Inhalt der Änderungen (Baubewilligungspflicht, bauliche oder technische Anforderungen nach § 13, Qualitätsentwicklung nach § 14a und die Verordnungen dazu), die Auflagen nach § 18 Abs 1, die Bewilligung nach § 18 Abs 2 (nur als Voraussetzung des Abs 2a genannt) und § 18a.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 18 Abs 2a, 3a und 4 K-HG (Landesrecht Kärnten) | `untersagungsEnde_beispiel`, `untersagungsEnde_rahmen_offen`, `inbetriebnahme_vor_ablauf`, `inbetriebnahme_nach_ablauf_nicht_geregelt`, `acht_wochen_grenze`, `sechs_wochen_nach_acht`, `einstellung_monatsende`
+-- Modultabelle: § 18 Abs 2a, 3a und 4 K-HG (Landesrecht Kärnten) | `untersagungsEnde_beispiel`, `untersagungsEnde_rahmen_offen`, `inbetriebnahme_vor_ablauf`, `inbetriebnahme_nach_ablauf_nicht_geregelt`, `acht_wochen_grenze`, `acht_wochen_sonntag`, `sechs_wochen_nach_acht`, `einstellung_monatsende`, `inbetriebnahme_verfeinert`
 
 namespace AustrianLawLean.KtnHG.Aenderungen
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende Regel argKalender)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar)
+open AustrianLawLean.Heimrecht.Rueckfrist (rechtzeitig monateZurueck)
 
 /-! ## Abs 2a: Untersagung binnen zwei Monaten nach der Anzeige -/
 
@@ -99,6 +104,8 @@ inductive Inbetriebnahme where
   | offen
   deriving DecidableEq, Repr
 
+instance : Verfeinerbar Inbetriebnahme := Verfeinerbar.flach .offen
+
 /-- § 18 Abs 2a letzter Satz für den Tag `tag` (Tageszahl, `Datum.toTag`), bei dem Fristende `e`. `untersagt`: Tatsache, dass die
     Landesregierung innerhalb der Frist untersagt hat (Annahme 3). -/
 def inbetriebnahmeAbs2a (e : Ende) (untersagt : Bool) (tag : Nat) : Inbetriebnahme :=
@@ -135,55 +142,71 @@ theorem inbetriebnahme_beispiel :
       inbetriebnahmeAbs2a (untersagungsEndeAbs2a .keine ⟨2026, 3, 15⟩) true (⟨2026, 5, 16⟩ : Datum).toTag = .unzulaessig := by
   decide
 
+/-- **Monotonie (Schnittstelle für Offen-Ausgänge):** Steht das Ende der Frist fest (`d` zwischen den beiden offenen Tagen), ändert sich
+    kein schon entschiedener Ausgang. -/
+theorem inbetriebnahme_verfeinert (f s d tag : Nat) (u : Bool) (h1 : f ≤ d) (h2 : d ≤ s) :
+    Verfeinerbar.Verfeinert (inbetriebnahmeAbs2a (.offen f s) u tag) (inbetriebnahmeAbs2a (.am d) u tag) := by
+  show inbetriebnahmeAbs2a (.offen f s) u tag = .offen ∨ inbetriebnahmeAbs2a (.offen f s) u tag = inbetriebnahmeAbs2a (.am d) u tag
+  cases u
+  · by_cases a : tag ≤ f
+    · have b : tag ≤ d := Nat.le_trans a h1
+      right; simp [inbetriebnahmeAbs2a, Ende.frueh, a, b]
+    · by_cases c : s < tag
+      · have e : d < tag := Nat.lt_of_le_of_lt h2 c
+        have e' : ¬ tag ≤ d := Nat.not_le_of_lt e
+        right; simp [inbetriebnahmeAbs2a, Ende.frueh, Ende.spaet, a, c, e, e']
+      · left; simp [inbetriebnahmeAbs2a, Ende.frueh, Ende.spaet, a, c]
+  · right; simp [inbetriebnahmeAbs2a]
+
+example : Verfeinerbar.Verfeinert (inbetriebnahmeAbs2a (.offen 10 12) false 13) (inbetriebnahmeAbs2a (.am 11) false 13) :=
+  inbetriebnahme_verfeinert 10 12 11 13 false (by decide) (by decide)
+
 /-! ## Abs 3a: acht Wochen Anzeige vor der Durchführung, sechs Wochen Untersagung -/
 
-/-- § 18 Abs 3a Satz 1: Die Anzeige liegt „acht Wochen vor der Durchführung“, das sind 56 Tage (rechtzeitig, wenn die Anzeige
-    mindestens 56 Tage vor dem Tag der Durchführung liegt). -/
-def anzeigeAbs3aRechtzeitig (anzeige durchfuehrung : Datum) : Bool :=
-  anzeige.toTag + 56 ≤ durchfuehrung.toTag
+/-- § 18 Abs 3a Satz 1: Die Anzeige liegt „acht Wochen vor der Durchführung“, im Modell 56 Tage, zurückberechnet (Annahme 6). -/
+def anzeigeAbs3aRechtzeitig (anzeige durchfuehrung : Datum) : Wertung :=
+  rechtzeitig (durchfuehrung.toTag - 56) anzeige.toTag (decide (anzeige.toTag + 56 ≤ durchfuehrung.toTag))
 
 /-- § 18 Abs 3a Satz 2: Die Untersagung ist binnen „sechs Wochen ab der Anzeige“ zu verfügen, das ist der Tag 42 nach der Anzeige
     (Annahme 1, Tage ohne Monatsrechnung). Die Regel für freie Tage ist Parameter. -/
 def untersagungsEndeAbs3a (r : Regel) (anzeige : Datum) : Ende :=
   r.ende (argKalender .offen) (anzeige.toTag + 42)
 
-/-- **Grenze (acht Wochen):** Eine Anzeige am 2. Januar 2026 reicht für die Durchführung am 27. Februar 2026 (56 Tage), nicht für
-    eine am 26. Februar 2026 (55 Tage). -/
+/-- **Grenze (acht Wochen):** Eine Anzeige am 2. Jänner 2026 reicht für die Durchführung am 27. Februar 2026 (56 Tage), nicht für
+    eine am 26. Februar 2026 (55 Tage; der rechnerische letzte Tag wäre der 1. Jänner). -/
 theorem acht_wochen_grenze :
-    anzeigeAbs3aRechtzeitig ⟨2026, 1, 2⟩ ⟨2026, 2, 27⟩ = true ∧
-      anzeigeAbs3aRechtzeitig ⟨2026, 1, 2⟩ ⟨2026, 2, 26⟩ = false := by
-  decide
+    anzeigeAbs3aRechtzeitig ⟨2026, 1, 2⟩ ⟨2026, 2, 27⟩ = .ja ∧
+      anzeigeAbs3aRechtzeitig ⟨2026, 1, 2⟩ ⟨2026, 2, 26⟩ = .nein := by
+  decide +kernel
 
-/-- **Sechs Wochen sind kürzer als zwei Monate (Beispiel):** Dieselbe Anzeige am 1. März 2026 führt nach Abs 3a zum Ende am
-    12. April 2026, nach Abs 2a zum Ende am 1. Mai 2026: Die Untersagungsfrist des Abs 3a endet früher. -/
+/-- **Sonntag am Ende der Rückrechnung:** 56 Tage vor dem 1. März 2026 ist Sonntag, der 4. Jänner. Eine Anzeige an diesem Tag ist
+    offen, eine am Samstag davor rechtzeitig. -/
+theorem acht_wochen_sonntag :
+    anzeigeAbs3aRechtzeitig ⟨2026, 1, 4⟩ ⟨2026, 3, 1⟩ = .offen ∧
+      anzeigeAbs3aRechtzeitig ⟨2026, 1, 3⟩ ⟨2026, 3, 1⟩ = .ja := by
+  decide +kernel
+
+/-- **Sechs Wochen sind kürzer als zwei Monate (Beispiel):** Dieselbe Anzeige am 4. März 2026 führt nach Abs 3a zum Ende am
+    15. April 2026, nach Abs 2a zum Ende am 4. Mai 2026 (beide Werktage). -/
 theorem sechs_wochen_nach_acht :
-    untersagungsEndeAbs3a .keine ⟨2026, 3, 1⟩ = .am (⟨2026, 4, 12⟩ : Datum).toTag ∧
-      untersagungsEndeAbs2a .keine ⟨2026, 3, 1⟩ = .am (⟨2026, 5, 1⟩ : Datum).toTag ∧
-      (⟨2026, 4, 12⟩ : Datum).toTag < (⟨2026, 5, 1⟩ : Datum).toTag := by
+    untersagungsEndeAbs3a .avg33 ⟨2026, 3, 4⟩ = .am (⟨2026, 4, 15⟩ : Datum).toTag ∧
+      untersagungsEndeAbs2a .avg33 ⟨2026, 3, 4⟩ = .am (⟨2026, 5, 4⟩ : Datum).toTag := by
   decide
 
 /-! ## Abs 4: Einstellung mindestens drei Monate vorher -/
 
-/-- § 18 Abs 4: Die Anzeige der beabsichtigten Einstellung ist „mindestens drei Monate vorher“ zu erstatten. Rechtzeitig, wenn der
-    Tag der Anzeige, um drei Monate verlängert (Annahme 1), nicht nach dem Tag der Einstellung liegt. -/
-def einstellungAbs4Rechtzeitig (anzeige einstellung : Datum) : Bool :=
-  (anzeige.plusMonate 3).toTag ≤ einstellung.toTag
+/-- § 18 Abs 4: Die beabsichtigte Einstellung oder wesentliche Einschränkung ist „mindestens drei Monate vorher“ anzuzeigen,
+    zurückberechnet (Annahmen 1 und 6). -/
+def einstellungAbs4Rechtzeitig (anzeige einstellung : Datum) : Wertung :=
+  rechtzeitig (monateZurueck einstellung 3).toTag anzeige.toTag (decide ((anzeige.plusMonate 3).toTag ≤ einstellung.toTag))
 
-/-- **Monatsende (Beispiel):** Eine Anzeige am 30. November 2026 wird mit drei Monaten auf den 28. Februar 2027 gerechnet
-    (die Klemmregel des `Datum.plusMonate`, Annahme 1). Die Einstellung am 28. Februar 2027 ist rechtzeitig angezeigt, die am
-    27. Februar 2027 nicht. -/
+/-- **Monatsende (Beispiel):** Für die Einstellung am 28. Februar 2027 ist eine Anzeige am 30. November 2026 offen (vorwärts gerechnet
+    reicht sie, rückwärts wäre der 28. November der letzte Tag), eine am 27. November 2026 rechtzeitig und eine am 1. Dezember 2026
+    verspätet. -/
 theorem einstellung_monatsende :
-    einstellungAbs4Rechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = true ∧
-      einstellungAbs4Rechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 2, 27⟩ = false := by
-  decide
-
-/-- Eine spätere Einstellung wird durch dieselbe Anzeige nie unrechtzeitig: die Rechtzeitigkeit ist nach dem Tag der Einstellung
-    nach oben offen (nie „zu früh angezeigt“). -/
-theorem einstellung_spaeter_nie_frueher (anzeige e e' : Datum) (h : e.toTag ≤ e'.toTag)
-    (hr : einstellungAbs4Rechtzeitig anzeige e = true) :
-    einstellungAbs4Rechtzeitig anzeige e' = true := by
-  unfold einstellungAbs4Rechtzeitig at *
-  simp only [decide_eq_true_eq] at *
-  omega
+    einstellungAbs4Rechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = .offen ∧
+      einstellungAbs4Rechtzeitig ⟨2026, 11, 27⟩ ⟨2027, 2, 28⟩ = .ja ∧
+      einstellungAbs4Rechtzeitig ⟨2026, 12, 1⟩ ⟨2027, 2, 28⟩ = .nein := by
+  decide +kernel
 
 end AustrianLawLean.KtnHG.Aenderungen
