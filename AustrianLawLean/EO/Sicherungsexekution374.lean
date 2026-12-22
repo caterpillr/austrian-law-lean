@@ -164,7 +164,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 374 (40 T
 * **Gesellschaftsverhältnis (§ 374 Abs 1):** Ob es unter die ausgenommenen Gesellschaftsanteile fällt: offen (`mittel374`).
 * **Amtsbestätigung (§ 375 Abs 1 Satz 2):** Der Klammerausdruck nennt § 371 Z 1, Z 3 und § 371a; für §§ 370, 372 und § 371 Z 2 ist keine verlangt (Annahme, weil es dort nichts zu bestätigen gibt).
 * **‚vor oder nach Beginn des Vollzuges‘ (§ 377 Abs 3):** Am Tag des Beginns gilt der Vollzug schon als begonnen (`Vollzug16.begonnen16`).
-* **‚erst nach Ablauf von 14 Tagen‘ (§ 377 Abs 4):** als Wartefrist mit der Verschiebung des Endes nach § 126 Abs 2 ZPO über § 78 EO gerechnet; `ausfolgung377` zählt den Tag der Rechtskraft nicht mit (§ 125 Abs 1 ZPO, Annahme).
+* **‚erst nach Ablauf von 14 Tagen‘ (§ 377 Abs 4):** Eine Sperre der Ausfolgung, keine Frist für eine Handlung. Ob § 126 Abs 2 ZPO (über § 78 EO) ihr Ende an einem freien Tag verschiebt, sagt der Text nicht: `ausfolgung377` gibt zwischen dem rechnerischen und dem verschobenen Ende offen. Sie zählt den Tag der Rechtskraft nicht mit (§ 125 Abs 1 ZPO, Annahme).
 
 ## Befunde
 
@@ -182,12 +182,12 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 374 (40 T
 
 ## Mutationstest
 
-`tools/mutiere.py`: 133 Mutanten, 103 gültig, 97 getötet, 6 überlebt, 30 ungültig (nach dem vollen Lauf überlebte zunächst auch ein Mutant in `zustaendig375`; das Beispiel zum Prozessgericht bei § 371a tötet ihn, nachgeprüft mit einem Lauf nur dieser Definition). Die Überlebenden sind gleichbedeutend:
+`tools/mutiere.py`: 138 Mutanten, 108 gültig, 102 getötet, 6 überlebt, 30 ungültig. Die Überlebenden sind gleichbedeutend:
 
 * Vertauschte Argumente symmetrischer Verknüpfungen: `mittel374` (zwei), `mittelBeide374`, `schaden376` (zwei).
 * `ablauf375`, ‚<‘ zu ‚≤‘: Fallen Ereignis und Kalendertag zusammen, ist der Tag derselbe.
 
-Die Werkzeug-Mutanten brechen `zwangsverwaltungUnternehmen374_gegen341`, `verwahrung374_beispiele`, `exekutionsgerichtOrt375_beispiele` und `anwendbar375_beispiele` nicht; `behauptung374`, `verwahrung374`, `exekutionsgerichtOrt375`, `anwendbar375`, `kosten376` und `einvernehmung377` haben keinen gültigen, `mittelBeide374` nur den gleichbedeutenden. Siebzehn Handmutanten an diesen Definitionen, an der Ausnahme für Unternehmen, am Außerstreit in `zustaendig375` und am unmöglichen Fall in `schaden376` brechen alle jeweils mindestens einen Satz, darunter jeden der vier.
+Die Werkzeug-Mutanten brechen `zwangsverwaltungUnternehmen374_gegen341`, `verwahrung374_beispiele`, `exekutionsgerichtOrt375_beispiele` und `anwendbar375_beispiele` nicht; `behauptung374`, `verwahrung374`, `exekutionsgerichtOrt375`, `anwendbar375`, `kosten376` und `einvernehmung377` haben keinen gültigen, `mittelBeide374` nur den gleichbedeutenden. Siebzehn Handmutanten an diesen Definitionen, an der Ausnahme für Unternehmen, am Außerstreit in `zustaendig375` und am unmöglichen Fall in `schaden376` brechen alle jeweils mindestens einen Satz, darunter jeden der vier. Zwei weitere an `ausfolgung377` (Sperre bis zum verschobenen Ende, kein offener Tag) brechen `ausfolgung377_beispiele`.
 
 ## Nicht modelliert
 
@@ -615,7 +615,7 @@ def einvernehmung377 : Antrag377 → Ausgang
   | .anderer => .nichtGeregelt
   | _ => .besteht
 
-/-- **§ 377 Abs 4:** Darf die Sicherheit nach § 371a am Tag `tag` dem Gläubiger ausgefolgt werden? Betrifft die Stattgebung eines Antrags auf Unterlassung des Vollzugs oder auf Aufhebung ‚aus den im § 376 Abs. 1 Z 1 oder 3 bezeichneten Gründen‘. ‚erst nach Ablauf von 14 Tagen seit Eintritt der Rechtskraft‘: vorher (auch ohne Rechtskraft) `ausgeschlossen`, danach steht Abs 4 nicht entgegen (nicht geregelt); das Ende der 14 Tage nach § 126 Abs 2 ZPO über § 78 EO (`Regel.zpo126`), am offenen Ende offen. Andere Gründe (auch Z 4) und andere Anträge: nicht geregelt.
+/-- **§ 377 Abs 4:** Darf die Sicherheit nach § 371a am Tag `tag` dem Gläubiger ausgefolgt werden? Betrifft die Stattgebung eines Antrags auf Unterlassung des Vollzugs oder auf Aufhebung ‚aus den im § 376 Abs. 1 Z 1 oder 3 bezeichneten Gründen‘. ‚erst nach Ablauf von 14 Tagen seit Eintritt der Rechtskraft‘: vorher (auch ohne Rechtskraft) `ausgeschlossen`, danach steht Abs 4 nicht entgegen (nicht geregelt). Fällt der 14. Tag auf einen freien Tag, ist bis zum nächsten Werktag nach § 126 Abs 2 ZPO (`Regel.zpo126`) offen, ob die Sperre noch gilt. Andere Gründe (auch Z 4) und andere Anträge: nicht geregelt.
     * @key p377/abs4 -/
 def ausfolgung377 (k : Fristkalender) (a : Antrag377) (g : Grund376) (rechtskraft : Option KalenderTag) (tag : KalenderTag) : Ausgang :=
   let grund := match g with
@@ -626,10 +626,9 @@ def ausfolgung377 (k : Fristkalender) (a : Antrag377) (g : Grund376) (rechtskraf
     match rechtskraft with
     | none => .ausgeschlossen
     | some r =>
-      match (Regel.zpo126.ende k (r.val.toTag + 14)).rechtzeitig tag.val.toTag with
-      | .ja => .ausgeschlossen
-      | .nein => .nichtGeregelt
-      | .offen => .offen
+      if tag.val.toTag ≤ r.val.toTag + 14 then .ausgeschlossen
+      else if (Regel.zpo126.ende k (r.val.toTag + 14)).rechtzeitig tag.val.toTag = .nein then .nichtGeregelt
+      else .offen
   else .nichtGeregelt
 
 /-! ## Sätze -/
@@ -861,9 +860,10 @@ theorem zustaendig377_beispiele :
     einvernehmung377 .einschraenkung = .besteht ∧ einvernehmung377 .anderer = .nichtGeregelt := by
   decide
 
-/-- **§ 377 Abs 4 (Sicherheit, mit Feiertag):** Rechtskraft am 24. November: der 14. Tag ist der 8. Dezember, die Frist endet am 9.; erst ab dem 10. steht Abs 4 nicht mehr entgegen. Nur Unterlassung und Aufhebung aus Z 1 oder 3. -/
+/-- **§ 377 Abs 4 (Sicherheit, mit Feiertag):** Rechtskraft am 24. November: der 14. Tag ist der 8. Dezember, ein Feiertag. An ihm ist die Ausfolgung ausgeschlossen, am 9. offen, ab dem 10. steht Abs 4 nicht mehr entgegen. Endet die Zeit an einem Werktag, gibt es keinen offenen Tag. Nur Unterlassung und Aufhebung aus Z 1 oder 3. -/
 theorem ausfolgung377_beispiele :
-    ausfolgung377 kalender2026 .aufhebung (.z1 .ja) (some (kt 2026 11 24)) (kt 2026 12 9) = .ausgeschlossen ∧
+    ausfolgung377 kalender2026 .aufhebung (.z1 .ja) (some (kt 2026 11 24)) (kt 2026 12 8) = .ausgeschlossen ∧
+    ausfolgung377 kalender2026 .aufhebung (.z1 .ja) (some (kt 2026 11 24)) (kt 2026 12 9) = .offen ∧
     ausfolgung377 kalender2026 .aufhebung (.z1 .ja) (some (kt 2026 5 4)) (kt 2026 5 18) = .ausgeschlossen ∧
     ausfolgung377 kalender2026 .aufhebung (.z1 .ja) (some (kt 2026 5 4)) (kt 2026 5 19) = .nichtGeregelt ∧
     ausfolgung377 kalender2026 .aufhebung (.z1 .ja) (some (kt 2026 11 24)) (kt 2026 12 10) = .nichtGeregelt ∧

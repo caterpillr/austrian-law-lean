@@ -97,6 +97,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 379 (132 Treffer), § 379a 
 ## Befunde
 
 * **§ 379 Abs 1 mit §§ 370 ff. (`statthaft379_ohne_titel`, `statthaft379_titel_beispiele`):** Ohne Titel steht der Vorrang nie entgegen; mit einem Titel, der die Exekution zur Sicherstellung ohne Bescheinigung trägt, ist die Verfügung unstatthaft.
+* **§ 379 Abs 1 bei vollstreckbarem Titel (`statthaft379_vollstreckbar`):** Ist der Titel schon vollstreckbar oder ist das offen, steht nie fest, dass die Verfügung statthaft ist, auch wenn §§ 370 ff. die Exekution zur Sicherstellung ausschließen.
 * **§ 379 Abs 1 (`geld379_exekution_moeglich`):** Ist die Exekution zur Sicherstellung erwirkbar, gibt es zur Sicherung der Geldforderung keine einstweilige Verfügung, gleich was zur Gefährdung vorliegt.
 * **§ 379 Abs 2 Z 2 (`gefahr379_ausland`):** Müsste in einem ungesicherten Staat vollstreckt werden und nimmt die Verfügung nichts vorweg, genügt das in beiden Sichten, gleich welche Handlung behauptet wird.
 * **§ 379 Abs 3 und 4 (`mittel379_pfaendung`):** Die Pfändung ist bei jedem Gegenstand ausgeschlossen.
@@ -106,15 +107,15 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 379 (132 Treffer), § 379a 
 **Annahmen:**
 
 * Kodierung: ‚kann‘ und ‚können‘ = Befugnis; ‚unstatthaft‘ und ‚darf nicht angeordnet werden‘ = ausgeschlossen; ‚wenn … können‘ = hinreichend, sonst nicht geregelt; ‚muss … nicht bescheinigen‘ und ‚auch dann anzuordnen, wenn … nicht vorliegen‘ = Erfordernis ausgeschlossen.
-* Die Erwirkbarkeit der Exekution zur Sicherstellung (§§ 370 ff.) rechnet `exekution379` über `Sicherstellung370.erwirkbar370` für den Titel der Partei; hat sie keinen, kann sie keine erwirken (OGH RS0106425: ohne Titel keine Exekution zur Sicherstellung), ebenso mit einem Titel, den §§ 370 ff. nicht erfassen und der nicht vollstreckbar ist. Ob die Exekution zur Befriedigung auf Grund eines schon vollstreckbaren Titels ‚zu gleichem Zweck‘ geschieht, sagt Abs 1 nicht: offen. Der Antrag gilt dabei als gestellt, weil Abs 1 fragt, was die Partei erwirken ‚kann‘. Für das Ergebnis gilt: ‚besteht‘ schließt die Verfügung aus, ‚ausgeschlossen‘ lässt sie zu, ‚nicht geregelt‘ und ‚offen‘ geben ‚offen‘. ‚soweit‘ rechnet `rest379` in Beträgen (nur, was die Exekution sichert, nimmt der Verfügung den Gegenstand).
+* Die Erwirkbarkeit der Exekution zur Sicherstellung (§§ 370 ff.) rechnet `exekution379` über `Sicherstellung370.erwirkbar370` für den Titel der Partei; hat sie keinen, kann sie keine erwirken (OGH RS0106425: ohne Titel keine Exekution zur Sicherstellung), ebenso mit einem Titel, den §§ 370 ff. nicht erfassen und der nicht vollstreckbar ist. Ob die Exekution zur Befriedigung auf Grund eines schon vollstreckbaren Titels ‚zu gleichem Zweck‘ geschieht, sagt Abs 1 nicht: offen, auch wenn §§ 370 ff. die Exekution zur Sicherstellung ausschließen. Nur wenn §§ 370 ff. sie tragen, schließt Abs 1 die Verfügung auch bei vollstreckbarem Titel aus. Der Antrag gilt dabei als gestellt, weil Abs 1 fragt, was die Partei erwirken ‚kann‘. Für das Ergebnis gilt: ‚besteht‘ schließt die Verfügung aus, ‚ausgeschlossen‘ lässt sie zu, ‚nicht geregelt‘ und ‚offen‘ geben ‚offen‘. ‚soweit‘ rechnet `rest379` in Beträgen (nur, was die Exekution sichert, nimmt der Verfügung den Gegenstand).
 * ‚zu Gunsten der Gläubiger des Erben‘ (Abs 5): Der Antragsteller ist Gläubiger des Erben (Voraussetzung der Frage).
 * § 379a Abs 2 wird nur für die Gleichstellung der Anmeldung gerechnet; ob ein Insolvenzverfahren ‚abgeschlossen‘ ist, ist wie beim Klageverfahren eine Tatsache.
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): 78 Mutanten, 65 gültig, 57 getötet, 8 überlebt, 13 ungültig. Die Überlebenden sind gleichwertig: fünf vertauschen Argumente symmetrischer Verknüpfungen (`Wertung.und` dreimal, `Wertung.oder`, `beide5b`), einer vertauscht die Argumente von `zusammen378`, einer ändert im Aufruf von `Verwahrung258.verwahrung259` die Wertung der Eignung, die bei Antrag nicht gelesen wird, einer ersetzt in `verwahrung379` das Mittel der Verwahrung durch das Verbot nach Z 2, das dieselben Gegenstände trifft.
+`tools/mutiere.py` (22. Dezember 2026): 79 Mutanten, 65 gültig, 57 getötet, 8 überlebt, 14 ungültig. Die Überlebenden sind gleichwertig: fünf vertauschen Argumente symmetrischer Verknüpfungen (`Wertung.und` dreimal, `Wertung.oder`, `beide5b`), einer vertauscht die Argumente von `zusammen378`, einer ändert im Aufruf von `Verwahrung258.verwahrung259` die Wertung der Eignung, die bei Antrag nicht gelesen wird, einer ersetzt in `verwahrung379` das Mittel der Verwahrung durch das Verbot nach Z 2, das dieselben Gegenstände trifft.
 
-Zweiundzwanzig Handmutanten auf einer Kopie, alle getötet: kein Titel und die beiden Fälle des nicht erfassten Titels in `exekution379` (`statthaft379_ohne_titel`, `statthaft379_titel_beispiele`), das Bargeld beim Verbot in `mittel379` (`mittel379_ziffern`), je Zweig von `statthaft379` (`statthaft379_beispiele`), die Pfändung und die Ziffern in `mittel379` (`mittel379_pfaendung`, `mittel379_ziffern`), die Befehle in `befehl379` (`befehl379_beispiele`), die Wertung in `erbmittel379` (`erbgut379_beispiele`), `gefahr379` nur mit der Wortlautsicht (`gefahr379_passiv_sichten`), passives Verhalten, Bestreitung und die übrigen Handlungen in `gefahr379Nach`, die Anmeldung in `anhaengig379a` (`bescheinigung379a_klage`).
+Fünfundzwanzig Handmutanten auf einer Kopie, alle getötet: der tragende, der ausgeschlossene und der in der Vollstreckbarkeit offene Fall in `exekution379` (`statthaft379_titel_beispiele`, `statthaft379_vollstreckbar`), kein Titel und die beiden Fälle des nicht erfassten Titels in `exekution379` (`statthaft379_ohne_titel`, `statthaft379_titel_beispiele`), das Bargeld beim Verbot in `mittel379` (`mittel379_ziffern`), je Zweig von `statthaft379` (`statthaft379_beispiele`), die Pfändung und die Ziffern in `mittel379` (`mittel379_pfaendung`, `mittel379_ziffern`), die Befehle in `befehl379` (`befehl379_beispiele`), die Wertung in `erbmittel379` (`erbgut379_beispiele`), `gefahr379` nur mit der Wortlautsicht (`gefahr379_passiv_sichten`), passives Verhalten, Bestreitung und die übrigen Handlungen in `gefahr379Nach`, die Anmeldung in `anhaengig379a` (`bescheinigung379a_klage`).
 
 ## Nicht modelliert
 
@@ -124,7 +125,7 @@ Zweiundzwanzig Handmutanten auf einer Kopie, alle getötet: kein Titel und die b
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 379, 379a EO, OGH RS0005400, RS0005390, RS0005369, RS0009418, RS0008670 | `geld379_exekution_moeglich`, `statthaft379_ohne_titel`, `gefahr379_ausland`, `gefahr379_passiv`, `mittel379_pfaendung`, `verfuegungUngueltig379_redlich`, `bescheinigung379a_klage`
+-- Modultabelle: §§ 379, 379a EO, OGH RS0005400, RS0005390, RS0005369, RS0009418, RS0008670 | `geld379_exekution_moeglich`, `statthaft379_ohne_titel`, `statthaft379_vollstreckbar`, `gefahr379_ausland`, `gefahr379_passiv`, `mittel379_pfaendung`, `verfuegungUngueltig379_redlich`, `bescheinigung379a_klage`
 
 namespace AustrianLawLean.EO.Geldsicherung379
 
@@ -147,14 +148,16 @@ def statthaft379 : Ausgang → Ausgang
   | .ausgeschlossen => .besteht
   | _ => .offen
 
-/-- **§ 379 Abs 1 mit §§ 370, 371, 371a und 373 (je Sicht):** Kann die Partei die Exekution zur Sicherstellung erwirken? Mit einem Titel nach `Sicherstellung370.erwirkbar370` (auf Antrag, den sie stellen kann); ohne Titel ‚ausgeschlossen‘. Erfassen §§ 370 ff. den Titel nicht (‚nicht geregelt‘) und ist er auch nicht vollstreckbar (`Sicherstellung370.vollstreckbar370`), kann sie nichts erwirken: ‚ausgeschlossen‘. Ist er schon vollstreckbar, steht die Exekution zur Befriedigung offen; ob das ‚zu gleichem Zweck‘ geschieht, sagt Abs 1 nicht, deshalb bleibt ‚nicht geregelt‘ und `statthaft379` gibt offen. Eingaben sind die Gefährdung nach § 370, wessen Forderung es ist und ob die Partei eine Sicherheit nach § 371a leistet.
+/-- **§ 379 Abs 1 mit §§ 370, 371, 371a und 373 (je Sicht):** Kann die Partei die Exekution zur Sicherstellung erwirken? Mit einem Titel nach `Sicherstellung370.erwirkbar370` (auf Antrag, den sie stellen kann); ohne Titel ‚ausgeschlossen‘. Tragen §§ 370 ff. sie, ist das Ergebnis ‚besteht‘, auch wenn der Titel schon vollstreckbar ist (OGH RS0004600). Tragen sie sie nicht (‚ausgeschlossen‘ oder ‚nicht geregelt‘) und ist der Titel auch nicht vollstreckbar (`Sicherstellung370.vollstreckbar370`), kann sie nichts erwirken: ‚ausgeschlossen‘. Ist er schon vollstreckbar oder ist das offen, kommt die Exekution zur Befriedigung in Betracht; ob das ‚zu gleichem Zweck‘ geschieht, sagt Abs 1 nicht: ‚nicht geregelt‘, `statthaft379` gibt offen. Eingaben sind die Gefährdung nach § 370, wessen Forderung es ist und ob die Partei eine Sicherheit nach § 371a leistet.
     * @key p379/abs1 -/
 def exekution379 (s : Sicht5b) (titel : Option Titel370) (gefaehrdung370 : Wertung) (g : Glaeubiger371a) (leistetSicherheit : Bool) : Ausgang :=
   match titel with
   | none => .ausgeschlossen
   | some t => match erwirkbar370 s t true gefaehrdung370 g leistetSicherheit, vollstreckbar370 t with
-    | .nichtGeregelt, .nein => .ausgeschlossen
-    | a, _ => a
+    | .besteht, _ => .besteht
+    | .offen, _ => .offen
+    | _, .nein => .ausgeschlossen
+    | _, _ => .nichtGeregelt
 
 /-- **§ 379 Abs 1 (‚soweit‘, in Cent):** Welcher Teil der Forderung bleibt für die einstweilige Verfügung, wenn Exekutionshandlungen zu gleichem Zweck nur einen Teil sichern können? Mehr gesichert als geschuldet oder eine Forderung von 0 ist keine Eingabe (`none`).
     * @key p379/abs1 -/
@@ -414,7 +417,7 @@ theorem statthaft379_beispiele :
 theorem statthaft379_ohne_titel (s : Sicht5b) (w : Wertung) (g : Glaeubiger371a) (b : Bool) :
     statthaft379 (exekution379 s none w g b) = .besteht := rfl
 
-/-- **§ 379 Abs 1 mit §§ 370 bis 371a (Beispiele, beide Sichten):** Ein zugestellter Wechselzahlungsauftrag oder ein Anerkenntnisurteil mit Berufung trägt die Exekution zur Sicherstellung ohne Bescheinigung: Verfügung unstatthaft. Bei einem streitigen Urteil erster Instanz mit Berufung kommt es auf die Bescheinigung nach § 370 oder die Sicherheit nach § 371a an; fehlt beides, ist die Verfügung statthaft. Ein von §§ 370 ff. nicht erfasster Titel (ein noch nicht vollstreckbarer Vergleich) steht nicht entgegen; beim schon vollstreckbaren Urteil bleibt es offen. -/
+/-- **§ 379 Abs 1 mit §§ 370 bis 371a (Beispiele, beide Sichten):** Ein zugestellter Wechselzahlungsauftrag oder ein Anerkenntnisurteil mit Berufung trägt die Exekution zur Sicherstellung ohne Bescheinigung: Verfügung unstatthaft. Bei einem streitigen Urteil erster Instanz mit Berufung kommt es auf die Bescheinigung nach § 370 oder die Sicherheit nach § 371a an; fehlt beides, ist die Verfügung statthaft. Ein von §§ 370 ff. nicht erfasster Titel (ein noch nicht vollstreckbarer Vergleich) steht nicht entgegen; beim schon vollstreckbaren Urteil bleibt es offen, ob es rechtskräftig ist oder nur eine außerordentliche Revision erhoben ist. Ein schon vollstreckbarer Wechselzahlungsauftrag trägt die Exekution zur Sicherstellung weiter: unstatthaft. -/
 theorem statthaft379_titel_beispiele (s : Sicht5b) :
     statthaft379 (exekution379 s (some (titelInland370 (.zahlungsauftrag (.zugestellt .nein)))) .nein .klaeger false) = .ausgeschlossen ∧
     statthaft379 (exekution379 s (some (titelInland370 (.endurteil (.erste .anerkenntnis .erhoben)))) .nein .klaeger false) = .ausgeschlossen ∧
@@ -423,8 +426,16 @@ theorem statthaft379_titel_beispiele (s : Sicht5b) :
     statthaft379 (exekution379 s (some (titelInland370 (.endurteil (.erste .sonstiges .erhoben)))) .nein .klaeger true) = .ausgeschlossen ∧
     statthaft379 (exekution379 s (some (titelInland370 (.endurteil (.erste .sonstiges .erhoben)))) .offen .klaeger false) = .offen ∧
     statthaft379 (exekution379 s (some (titelInland370 (.anderer .nein))) .ja .klaeger false) = .besteht ∧
-    statthaft379 (exekution379 s (some (titelInland370 (.endurteil (.erste .sonstiges .ausgeschlossen)))) .ja .klaeger false) = .offen := by
+    statthaft379 (exekution379 s (some (titelInland370 (.endurteil (.erste .sonstiges .ausgeschlossen)))) .ja .klaeger false) = .offen ∧
+    statthaft379 (exekution379 s (some (titelInland370 (.endurteil (.zweite false (.erhoben .ausserordentlich))))) .nein .klaeger false) = .offen ∧
+    statthaft379 (exekution379 s (some (titelInland370 (.zahlungsauftrag (.zugestellt .ja)))) .nein .klaeger false) = .ausgeschlossen := by
   cases s <;> decide
+
+/-- **§ 379 Abs 1 bei vollstreckbarem Titel (für alle Sichten, Titel und Umstände):** Ist der Titel schon vollstreckbar oder ist das offen, steht nicht fest, dass die Verfügung statthaft ist. -/
+theorem statthaft379_vollstreckbar (s : Sicht5b) (t : Titel370) (w : Wertung) (g : Glaeubiger371a) (b : Bool)
+    (h : vollstreckbar370 t ≠ .nein) : statthaft379 (exekution379 s (some t) w g b) ≠ .besteht := by
+  simp only [exekution379]
+  split <;> simp_all [statthaft379]
 
 /-- **§ 379 Abs 1 (‚soweit‘, für alle Beträge):** Was für die Verfügung bleibt, und was die Exekution sichert, ergeben die Forderung; keine Eingabe ist, mehr zu sichern als geschuldet oder eine Forderung von 0. -/
 theorem rest379_summe (f s r : Nat) (h : rest379 f s = some r) : r + s = f := by

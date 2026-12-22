@@ -8,7 +8,7 @@ Wann ein Minderjähriger vorläufigen Unterhalt von einem Elternteil verlangen k
 
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 382a (`NOR40233895`).
 
-Zitierte Normen außerhalb der Fassung: EO § 382 Z 8 lit a (`NOR40237136`, über `Sicherungsmittel382.unterhalt382a`), § 378 (nur im Text zum Antrag); FLAG 1967 § 8 Abs 2 und 8 (`NOR40269646`, über `FLAG.Kalender.grundbetragImMonat` und `FLAG.Familienbeihilfe.augustzuschlagCent`).
+Zitierte Normen außerhalb der Fassung: EO § 382 Z 8 lit a (`NOR40237136`, über `Sicherungsmittel382.unterhalt382a`), § 378 (nur im Text zum Antrag); FLAG 1967 § 8 Abs 2 und 8 (`NOR40269646`, über `FLAG.Kalender.grundbetragImMonat`, `FLAG.Kalender.nachJahrDerVollendung` und `FLAG.Familienbeihilfe.augustzuschlagCent`).
 
 Zitate:
 * **§ 382a EO:**
@@ -75,13 +75,15 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382a (31 Treffer). Gelesen 
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚altersabhängig bestimmten Betrag der Familienbeihilfe‘ (§ 382a Abs 2):** Die Beträge des § 8 Abs 2 FLAG sind altersabhängig; ob auch der altersabhängige Zuschlag für den August (§ 8 Abs 8 FLAG) anteilig zählt, sagt der Text nicht (zur früheren Fassung OGH RS0125480 mit einem Zwölftel, dagegen RS0125719): beide Lesarten in `Lesart382a` (die Geschwisterstaffel und der Behinderungszuschlag hängen nicht vom Alter ab und zählen in keiner).
+* **‚altersabhängig bestimmten Betrag der Familienbeihilfe‘ (§ 382a Abs 2):** Die Beträge des § 8 Abs 2 FLAG sind altersabhängig; ob auch der altersabhängige Zuschlag für den August (§ 8 Abs 8 FLAG) anteilig zählt, sagt der Text nicht (zur früheren Fassung OGH RS0125480 mit einem Zwölftel, dagegen RS0125719): beide Lesarten in `Lesart382a`. Der Zuschlag steht nur Kindern ab dem Kalenderjahr zu, in dem sie das 6. Lebensjahr vollenden, bis zur Vollendung des 16. (`augustzuschlag382a`) (die Geschwisterstaffel und der Behinderungszuschlag hängen nicht vom Alter ab und zählen in keiner).
+* **‚das 16. Lebensjahr noch nicht vollendet hat‘ (§ 8 Abs 8 FLAG):** Ob das für das ganze Kalenderjahr oder für den August gilt, sagt der Text nicht (so auch `FLAG.Kalender`): Vollendet das Kind es im August oder später, ist der Zuschlag in diesem Jahr offen.
 * **‚soweit … nicht … leistet‘ (OGH RS0103397):** Ob Geleistetes vom begehrten Betrag oder vom Höchstbetrag abzuziehen ist, sagt der Rechtssatz nicht: beide Lesarten in `Abzug382a`.
 
 ## Befunde
 
 * **§ 382a Abs 3 (`bewilligung382a_grosseltern`, `bewilligung382a_vaterschaft`):** Gegen Großeltern und gegen den Vater eines unehelichen Kindes ohne festgestellte Vaterschaft gibt es in keiner Sicht vorläufigen Unterhalt.
-* **§ 382a Abs 2 (`zulaessig382a_grenze`):** Für ein dreijähriges Kind liegt die Grenze bei 148 Euro im Monat, mit dem Augustzuschlag als Zwölftel bei 158,11 Euro.
+* **§ 382a Abs 2 (`zulaessig382a_grenze`):** Für ein Kind, das 2026 sechs Jahre alt wird, liegt die Grenze im März 2026 bei 148 Euro im Monat, mit dem Augustzuschlag als Zwölftel bei 158,11 Euro.
+* **§ 382a Abs 2 (`zulaessig382a_ohne_august`):** Steht der Augustzuschlag nicht zu, etwa bei einem dreijährigen Kind, geben beide Lesarten dasselbe Ergebnis.
 * **§ 382a Abs 5 (`unterhaltsverfuegung382a_z8a`):** Besteht die Verfügung nach § 382 Z 8 lit a, bleibt sie bei jedem Ergebnis des § 382a.
 
 **Annahmen:**
@@ -92,9 +94,9 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382a (31 Treffer). Gelesen 
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): 60 Mutanten, 48 gültig, 46 getötet, 2 überlebt, 12 ungültig. Beide Überlebenden sind gleichwertig: in `zulaessig382a` wird der Zusatz ohne Augustzuschlag 1 statt 0 (beide Seiten des Vergleichs sonst Vielfache von zwölf), in `bescheinigt382a` sind die Argumente von `Wertung.oder` vertauscht.
+`tools/mutiere.py` (22. Dezember 2026): 91 Mutanten, 76 gültig, 74 getötet, 2 überlebt, 15 ungültig. Beide Überlebenden sind gleichwertig: in `zulaessig382a` wird ‚<‘ zu ‚≤‘ an der Grenze mit Augustzuschlag (Gleichheit ist unmöglich, weil der Zuschlag in Cent kein Vielfaches von zwölf ist), in `bescheinigt382a` sind die Argumente von `Wertung.oder` vertauscht.
 
-Sechs Handmutanten auf einer Kopie, alle getötet: die Zweige von `ausschluss382a` (`bewilligung382a_grosseltern`, `bewilligung382a_vaterschaft`, `bewilligung382a_beispiele`) und von `schritt382a` (`schritt382a_beispiele`).
+Dreizehn Handmutanten auf einer Kopie, alle getötet: sieben an den Jahresgrenzen von `augustzuschlag382a` und an der Lesart, dem Kalenderjahr und dem offenen Fall in `zulaessig382a`; die Zweige von `ausschluss382a` (`bewilligung382a_grosseltern`, `bewilligung382a_vaterschaft`, `bewilligung382a_beispiele`) und von `schritt382a` (`schritt382a_beispiele`).
 
 ## Nicht modelliert
 
@@ -103,7 +105,7 @@ Sechs Handmutanten auf einer Kopie, alle getötet: die Zweige von `ausschluss382
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 382a EO, OGH RS0119185, RS0006131, RS0097430, RS0103397 | `bewilligung382a_grosseltern`, `bewilligung382a_vaterschaft`, `zulaessig382a_grenze`, `unterhaltsverfuegung382a_z8a`, `bescheinigt382a_sichten`
+-- Modultabelle: § 382a EO, OGH RS0119185, RS0006131, RS0097430, RS0103397 | `bewilligung382a_grosseltern`, `bewilligung382a_vaterschaft`, `zulaessig382a_grenze`, `zulaessig382a_ohne_august`, `unterhaltsverfuegung382a_z8a`, `bescheinigt382a_sichten`
 
 namespace AustrianLawLean.EO.VorlaeufigerUnterhalt382a
 
@@ -112,7 +114,7 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
-open AustrianLawLean.FLAG.Kalender (Vollendung grundbetragImMonat monatsnummer monatVon)
+open AustrianLawLean.FLAG.Kalender (Vollendung grundbetragImMonat monatsnummer monatVon nachJahrDerVollendung vollendungsmonat)
 open AustrianLawLean.FLAG.Familienbeihilfe (augustzuschlagCent)
 
 /-! ## Voraussetzungen (Abs 1 und 3) -/
@@ -179,16 +181,27 @@ def hoechstbetrag382a (r : Vollendung) (geb : KalenderTag) (monat : Nat) : Optio
   if monat < monatVon geb.val || monat < monatsnummer 2026 1 then none
   else some (grundbetragImMonat r geb.val monat)
 
-/-- **§ 382a Abs 2 (je Lesart):** Ist dieser Betrag (Cent im Monat) innerhalb der Grenze? Über der Grenze ‚höchstens bis‘: ausgeschlossen, sonst zulässig. Betrag 0 oder ein Monat ohne Grenze ist keine Eingabe (`none`). Steht der Augustzuschlag zu (Tatsache), zählt er in der weiten Lesart mit einem Zwölftel, ohne Rundung (Vergleich mal zwölf).
+/-- **§ 382a Abs 2 mit § 8 Abs 8 FLAG:** Steht für das Kind in diesem Kalenderjahr der Augustzuschlag zu? Es muss ‚in einem Kalenderjahr das 6. Lebensjahr bereits vollendet‘ haben oder vollenden und das 16. noch nicht vollendet haben. Vollendet es das 16. in diesem Jahr vor August, nein; im August oder später offen, weil der Text nicht sagt, ob das ganze Jahr oder der August zählt.
     * @key p382a/abs2 -/
-def zulaessig382a (l : Lesart382a) (r : Vollendung) (geb : KalenderTag) (monat betrag : Nat) (augustSteht : Bool) : Option Ausgang :=
+def augustzuschlag382a (r : Vollendung) (geb : KalenderTag) (jahr : Nat) : Wertung :=
+  if !nachJahrDerVollendung r geb.val 6 (jahr + 1) then .nein
+  else if monatsnummer jahr 12 < vollendungsmonat r geb.val 16 then .ja
+  else if vollendungsmonat r geb.val 16 < monatsnummer jahr 8 then .nein
+  else .offen
+
+/-- **§ 382a Abs 2 (je Lesart):** Ist dieser Betrag (Cent im Monat) innerhalb der Grenze? Über der Grenze ‚höchstens bis‘: ausgeschlossen, sonst zulässig. Betrag 0 oder ein Monat ohne Grenze ist keine Eingabe (`none`). Steht der Augustzuschlag im Kalenderjahr des Monats zu (`augustzuschlag382a`), zählt er in der weiten Lesart mit einem Zwölftel, ohne Rundung (Vergleich mal zwölf); ist das offen, ist es auch ein Betrag, der nur mit ihm in der Grenze liegt.
+    * @key p382a/abs2 -/
+def zulaessig382a (l : Lesart382a) (r : Vollendung) (geb : KalenderTag) (monat betrag : Nat) : Option Ausgang :=
   match hoechstbetrag382a r geb monat with
   | none => none
   | some h =>
     if betrag = 0 then none
-    else
-      let zusatz := if l = .mitAugustZwoelftel && augustSteht then augustzuschlagCent else 0
-      some (if betrag * 12 ≤ h * 12 + zusatz then .besteht else .ausgeschlossen)
+    else if betrag ≤ h then some .besteht
+    else if l = .nurAbs2 || h * 12 + augustzuschlagCent < betrag * 12 then some .ausgeschlossen
+    else some (match augustzuschlag382a r geb ((monat - 1) / 12) with
+      | .ja => .besteht
+      | .nein => .ausgeschlossen
+      | .offen => .offen)
 
 /-- Wovon Geleistetes abzuziehen ist (OGH RS0103397). -/
 inductive Abzug382a where
@@ -272,15 +285,43 @@ theorem bewilligung382a_vaterschaft (s : Sicht5b) (a : Antragsteller382a) (x y h
     bewilligung382aNach s a x y (.vaterUnehelich false) h t v = .ausgeschlossen := by
   cases x <;> rfl
 
-/-- **§ 382a Abs 2 (Grenze):** Kind, geboren am 15. März 2023: im März 2026 wird es drei Jahre alt und die Grenze steigt von 138,40 auf 148 Euro; ein Cent darüber ist ausgeschlossen. Mit dem Zwölftel des Augustzuschlags (10,11 Euro und zwei Drittel Cent) reicht es bis 158,11 Euro. -/
+/-- **§ 382a Abs 2 mit § 8 Abs 8 FLAG (Beispiele):** Im Jahr der Vollendung des 6. Lebensjahres steht der Augustzuschlag schon zu, davor nicht; im Jahr nach der Vollendung des 16. nicht mehr. Im Jahr der Vollendung des 16. nicht, wenn sie vor August liegt, sonst offen. Bei Geburt am 1. Jänner entscheidet die Lesart der Vollendung. -/
+theorem augustzuschlag382a_beispiele :
+    augustzuschlag382a .amGeburtstag (kt 2023 3 15) 2026 = .nein ∧ augustzuschlag382a .amGeburtstag (kt 2020 12 31) 2026 = .ja ∧
+    augustzuschlag382a .amGeburtstag (kt 2020 12 31) 2025 = .nein ∧ augustzuschlag382a .amGeburtstag (kt 2011 1 1) 2026 = .ja ∧
+    augustzuschlag382a .amGeburtstag (kt 2010 7 31) 2026 = .nein ∧ augustzuschlag382a .amGeburtstag (kt 2010 8 1) 2026 = .offen ∧
+    augustzuschlag382a .amGeburtstag (kt 2010 12 31) 2026 = .offen ∧ augustzuschlag382a .amGeburtstag (kt 2010 12 31) 2027 = .nein ∧
+    augustzuschlag382a .amGeburtstag (kt 2021 1 1) 2026 = .nein ∧ augustzuschlag382a .mitAblaufVortag (kt 2021 1 1) 2026 = .ja := by decide
+
+/-- **§ 382a Abs 2 (Grenze):** Kind, geboren am 15. März 2020: Es wird 2026 sechs Jahre alt, der Augustzuschlag steht für 2026 zu. Die Grenze im März 2026 ist 148 Euro, mit dem Zwölftel des Augustzuschlags (10,11 Euro und zwei Drittel Cent) reicht es bis 158,11 Euro; im Dezember 2025 rechnet das Modul nicht. -/
 theorem zulaessig382a_grenze :
+    hoechstbetrag382a .amGeburtstag (kt 2020 3 15) (monatsnummer 2026 3) = some 14800 ∧
+    zulaessig382a .nurAbs2 .amGeburtstag (kt 2020 3 15) (monatsnummer 2026 3) 14800 = some .besteht ∧
+    zulaessig382a .nurAbs2 .amGeburtstag (kt 2020 3 15) (monatsnummer 2026 3) 14801 = some .ausgeschlossen ∧
+    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2020 3 15) (monatsnummer 2026 3) 15811 = some .besteht ∧
+    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2020 3 15) (monatsnummer 2026 3) 15812 = some .ausgeschlossen ∧
+    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2020 3 15) (monatsnummer 2026 12) 15811 = some .besteht ∧
+    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2020 3 15) (monatsnummer 2025 12) 15811 = none := by decide
+
+/-- **§ 382a Abs 2 (Altersstufe und Alter ohne Augustzuschlag, Beispiele):** Ein im März 2023 geborenes Kind wird im März 2026 drei Jahre alt: Die Grenze steigt von 138,40 auf 148 Euro, auch mit der weiten Lesart. Wird ein Kind im September 2026 sechzehn, ist zwischen 171,80 und 181,91 Euro offen, darüber ausgeschlossen. Ein am 1. Jänner 2021 geborenes Kind hat 2026 nach der Lesart des Geburtstags noch keinen Zuschlag, auch im Dezember nicht. -/
+theorem zulaessig382a_alter :
     hoechstbetrag382a .amGeburtstag (kt 2023 3 15) (monatsnummer 2026 2) = some 13840 ∧
-    zulaessig382a .nurAbs2 .amGeburtstag (kt 2023 3 15) (monatsnummer 2026 3) 14800 false = some .besteht ∧
-    zulaessig382a .nurAbs2 .amGeburtstag (kt 2023 3 15) (monatsnummer 2026 3) 14801 false = some .ausgeschlossen ∧
-    zulaessig382a .nurAbs2 .amGeburtstag (kt 2023 3 15) (monatsnummer 2026 3) 14801 true = some .ausgeschlossen ∧
-    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2023 3 15) (monatsnummer 2026 3) 15811 true = some .besteht ∧
-    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2023 3 15) (monatsnummer 2026 3) 15812 true = some .ausgeschlossen ∧
-    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2023 3 15) (monatsnummer 2026 3) 14801 false = some .ausgeschlossen := by decide
+    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2023 3 15) (monatsnummer 2026 3) 14800 = some .besteht ∧
+    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2023 3 15) (monatsnummer 2026 3) 14801 = some .ausgeschlossen ∧
+    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2010 9 1) (monatsnummer 2026 3) 17180 = some .besteht ∧
+    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2010 9 1) (monatsnummer 2026 3) 18191 = some .offen ∧
+    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2010 9 1) (monatsnummer 2026 3) 18192 = some .ausgeschlossen ∧
+    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2021 1 1) (monatsnummer 2026 12) 14801 = some .ausgeschlossen ∧
+    zulaessig382a .mitAugustZwoelftel .amGeburtstag (kt 2021 1 1) (monatsnummer 2027 1) 14801 = some .besteht := by decide
+
+/-- **§ 382a Abs 2 (für alle Kinder, Monate und Beträge):** Steht der Augustzuschlag im Kalenderjahr nicht zu, geben beide Lesarten dasselbe Ergebnis. -/
+theorem zulaessig382a_ohne_august (r : Vollendung) (geb : KalenderTag) (monat betrag : Nat)
+    (h : augustzuschlag382a r geb ((monat - 1) / 12) = .nein) :
+    zulaessig382a .mitAugustZwoelftel r geb monat betrag = zulaessig382a .nurAbs2 r geb monat betrag := by
+  unfold zulaessig382a
+  split
+  · rfl
+  · simp [h]
 
 /-- **§ 382a Abs 2 (keine Eingabe):** Vor der Geburt, vor Jänner 2026 und beim Betrag 0 gibt es kein Ergebnis. -/
 theorem zulaessig382a_keine_eingabe :
@@ -288,8 +329,8 @@ theorem zulaessig382a_keine_eingabe :
     hoechstbetrag382a .amGeburtstag (kt 2027 3 15) (monatsnummer 2027 2) = none ∧
     hoechstbetrag382a .amGeburtstag (kt 2027 3 15) (monatsnummer 2027 3) = some 13840 ∧
     hoechstbetrag382a .amGeburtstag (kt 2023 3 15) (monatsnummer 2026 1) = some 13840 ∧
-    zulaessig382a .nurAbs2 .amGeburtstag (kt 2023 3 15) (monatsnummer 2026 3) 0 false = none ∧
-    zulaessig382a .nurAbs2 .amGeburtstag (kt 2027 3 15) (monatsnummer 2027 2) 100 false = none := by decide
+    zulaessig382a .nurAbs2 .amGeburtstag (kt 2023 3 15) (monatsnummer 2026 3) 0 = none ∧
+    zulaessig382a .nurAbs2 .amGeburtstag (kt 2027 3 15) (monatsnummer 2027 2) 100 = none := by decide
 
 /-- **§ 382a Abs 2 mit RS0103397 (Beispiele):** 300 Euro begehrt, 100 Euro geleistet, Grenze 150 Euro: vom Begehrten abgezogen bleiben 150, von der Grenze 50 Euro. Ohne Leistung zählt die Grenze; zahlt er mehr als die Lesart erlaubt, nichts. -/
 theorem bewilligbar382a_beispiele :

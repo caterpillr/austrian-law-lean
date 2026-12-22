@@ -73,7 +73,7 @@ Keine mit Rechtssatz: kein gelesener Rechtssatz betrifft die §§ 382f bis 382h 
 
 ## Befunde
 
-* **§ 382f Abs 4 gegen `EO.Gewaltschutz.kontaktfristNachZpo` (`kontaktfrist382f_ne_alt`):** Das ältere Modul rechnet die fünf Tage mit dem Kalender des AVG, der den 24. Dezember als freien Tag führt. § 126 Abs 2 ZPO (über § 78 EO) nennt den 24. Dezember nicht: Bei Erlassung am 19. Dezember 2026 endet die Frist nach § 126 ZPO am Donnerstag, 24. Dezember, nach dem älteren Modul erst am Montag, 28. Dezember. Vorschlag: `kontaktfristNachZpo` auf `Grundlagen.Fristende.Regel.zpo126` umstellen; hier nicht geändert.
+* **§ 382f Abs 4 Satz 1 (`kontaktfrist382f_wie_alt`, `kontaktfrist382f_beispiele`):** Die fünf Tage enden für jeden Kalender und Tag wie nach `EO.Gewaltschutz.kontaktfristNachZpo`. Der 24. Dezember ist kein Fall des § 126 Abs 2 ZPO: Bei Erlassung am 19. Dezember 2026 endet die Frist am Donnerstag, 24. Dezember.
 * **§ 382f Abs 4 Satz 2 gegen § 38a Abs 8 SPG (`erstberatung382f_ab_spg`):** Was nach dem SPG rechtzeitig ist (14 Tage ab Kontaktaufnahme), ist es auch nach der EO; die Verschiebung nach § 126 ZPO verlängert nur.
 * **§ 382f Abs 2 Satz 3 (`zustellungAntrag382f_beispiele`):** Die Pflicht zur unverzüglichen Zustellung des Antrags hängt am Betretungsverbot, das `SPG.Betretungsverbot.aufrecht` rechnet.
 * **§ 382g (`zustellung382g_ohne_versuch`):** Ist die Befugnis gegeben und die Hinterlegung angeordnet, gilt das Dokument mit dem ersten Tag als zugestellt (§ 23 Abs 4 ZustG).
@@ -81,12 +81,12 @@ Keine mit Rechtssatz: kein gelesener Rechtssatz betrifft die §§ 382f bis 382h 
 **Annahmen:**
 
 * Kodierung: ‚können‘ und ‚kann‘ = Befugnis; ‚ist … abzusehen‘ und ‚hat … zu‘ = Pflicht; ‚insbesondere‘ = nicht abschließend (ohne die genannte Bedingung ‚nicht geregelt‘); ‚unverzüglich‘ = Wertung; kein Umkehrschluss, außer ein Text nennt das Ende (‚so lange … bis‘).
-* Tage sind Kalendertage; die Fünf- und Vierzehntagefrist des § 382f Abs 4 sind Fristen im Sinn des § 126 ZPO (Samstag, Sonntag, Feiertag, Karfreitag).
+* Tage sind Kalendertage. Die Fünf- und die Vierzehntagefrist des § 382f Abs 4 rechnet das Modul mit § 126 Abs 2 ZPO über § 78 Abs 1 EO (Samstag, Sonntag, Feiertag, Karfreitag). Das ist eine Lesart, dieselbe wie in `EO.Gewaltschutz`: Anwendung des Wortlauts, keine Entscheidung dazu gefunden, ob § 126 ZPO auch für diese vom Gericht aufgetragene Handlung gilt, die keine Prozesshandlung im engen Sinn ist.
 * Geeignetheit der Einrichtung, drohende Gefährdung, Minderjährigkeit, Unverzüglichkeit sind Wertungen oder Tatsachen.
 
 ## Mutationstest
 
-`tools/mutiere.py`: 54 Mutanten, 45 gültig, 43 getötet, 2 überlebt, 9 ungültig (Fehler in einer Definition). Beide überlebenden sind gleichwertig: Vertauschungen der Argumente von `Wertung.und` (`unverzueglichErfuellt382f`) und `Wertung.oder` (`verstaendigung382h`), die symmetrisch sind. Handmutanten (4 von 4 getötet) für `vertretung382f` und `absehenVonAnhoerung382f`, die keinen gültigen Mutanten haben. Jeder Satz wird von mindestens einem Mutanten gebrochen.
+`tools/mutiere.py`: 54 Mutanten, 45 gültig, 43 getötet, 2 überlebt, 9 ungültig (Fehler in einer Definition). Beide überlebenden sind gleichwertig: Vertauschungen der Argumente von `Wertung.und` (`unverzueglichErfuellt382f`) und `Wertung.oder` (`verstaendigung382h`), die symmetrisch sind. Handmutanten (4 von 4 getötet) für `vertretung382f` und `absehenVonAnhoerung382f`, die keinen gültigen Mutanten haben, und zwei von zwei für die Regel in `kontaktfrist382f` (Kalender des § 33 AVG, keine Verschiebung). Jeder Satz wird von mindestens einem Mutanten gebrochen.
 
 ## Nicht modelliert
 
@@ -97,7 +97,7 @@ Keine mit Rechtssatz: kein gelesener Rechtssatz betrifft die §§ 382f bis 382h 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 382f bis 382h EO | `kontaktfrist382f_ne_alt`, `erstberatung382f_ab_spg`, `zustellung382g_ohne_versuch`
+-- Modultabelle: §§ 382f bis 382h EO | `kontaktfrist382f_wie_alt`, `erstberatung382f_ab_spg`, `zustellung382g_ohne_versuch`
 
 namespace AustrianLawLean.EO.Gewaltschutzverfahren382f
 
@@ -344,15 +344,15 @@ theorem beratung382f_beispiele :
     bestaetigungVorlegen382f true true = .besteht ∧ bestaetigungVorlegen382f true false = .nichtGeregelt ∧
     bestaetigungVorlegen382f false true = .nichtGeregelt := by decide
 
-/-- **§ 382f Abs 4 Satz 1 mit § 126 Abs 2 ZPO:** Erlassung am 19. 12. 2026: fünf Tage enden am Donnerstag, 24. 12. 2026 (der 24. ist kein Fall des § 126 Abs 2 ZPO); das ältere Modul rechnet den 28. 12. -/
-theorem kontaktfrist382f_ne_alt :
-    kontaktfrist382f argKalender (kt 2026 12 19) = .am (kt 2026 12 24).val.toTag ∧
-    kontaktfristNachZpo AustrianLawLean.AVG.Fristen.kalender2026 (kt 2026 12 19).val.toTag = (kt 2026 12 28).val.toTag := by decide +kernel
+/-- **§ 382f Abs 4 Satz 1 gegen `EO.Gewaltschutz.kontaktfristNachZpo` (für alle Kalender und Tage):** Beide Module geben dasselbe Ende der fünf Tage. -/
+theorem kontaktfrist382f_wie_alt (k : Fristkalender) (e : KalenderTag) :
+    kontaktfrist382f k e = kontaktfristNachZpo k e.val.toTag := rfl
 
-/-- **§ 382f Abs 4 Satz 1 (Wochenende):** Erlassung am Montag, 2. 3. 2026: fünf Tage sind Samstag, 7. 3., also Montag, 9. 3.; dasselbe wie das ältere Modul. -/
-theorem kontaktfrist382f_wie_alt_beispiel :
+/-- **§ 382f Abs 4 Satz 1 mit § 126 Abs 2 ZPO (Beispiele):** Erlassung am Montag, 2. 3. 2026: fünf Tage sind Samstag, 7. 3., also Montag, 9. 3. Erlassung am 19. 12. 2026: Donnerstag, 24. 12. 2026, denn der 24. Dezember ist kein Fall des § 126 Abs 2 ZPO; ebenso 2027 (Freitag). -/
+theorem kontaktfrist382f_beispiele :
     kontaktfrist382f argKalender (kt 2026 3 2) = .am (kt 2026 3 9).val.toTag ∧
-    kontaktfristNachZpo AustrianLawLean.AVG.Fristen.kalender2026 (kt 2026 3 2).val.toTag = (kt 2026 3 9).val.toTag := by decide +kernel
+    kontaktfrist382f argKalender (kt 2026 12 19) = .am (kt 2026 12 24).val.toTag ∧
+    kontaktfrist382f argKalender (kt 2027 12 19) = .am (kt 2027 12 24).val.toTag := by decide +kernel
 
 /-- **§ 382f Abs 4 Satz 2 (Beispiele):** Kontakt am 2. 3. 2026: 14 Tage enden am Montag, 16. 3.; der 17. ist verspätet; eine Beratung vor dem Kontakt ist unmöglich. -/
 theorem erstberatung382f_beispiele :

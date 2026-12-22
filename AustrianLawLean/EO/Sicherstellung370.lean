@@ -188,7 +188,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 370 (56 T
 
 **Rechtsprechung:** OGH RS0084564, 3Ob57/95, 1995-12-21: »Ob bei deutschem Titel für die Bewilligung der Exekution zur Sicherstellung die Gefährdung des zu sichernden Anspruches glaubhaft gemacht werden muß, ist vom österreichischen Gericht nach den §§ 370 bis 371a EO zu beurteilen. Auf ein im Urkundenverfahren nach den §§ 592 ff dZPO ergangenes Vorbehaltsurteil ist § 371 EO anzuwenden.«
 
-**Modell:** Der Wortlaut nennt inländische Zivilgerichte; die Ziffern des § 371 und § 373 knüpfen an die österreichische Verfahrensordnung an. `inlaendisch370` behandelt einen deutschen Titel nur in der Sicht der Rechtsprechung wie einen inländischen (§§ 370 bis 371a); § 373 nimmt nur inländische Titel. Unionsrecht ist nicht geprüft.
+**Modell:** Der Wortlaut nennt inländische Zivilgerichte; die Ziffern des § 371 und § 373 knüpfen an die österreichische Verfahrensordnung an. `inlaendisch370` behandelt einen deutschen Titel nur in der Sicht der Rechtsprechung wie einen inländischen (§§ 370 bis 371a); § 373 nimmt nur inländische Titel. Der Rechtssatz betrifft die Bescheinigung der Gefährdung und § 371; ob und wann ein deutscher Titel in Österreich vollstreckbar ist, sagt er nicht. `vollstreckbar370` gibt darum auch für ihn höchstens offen (`uebergang370_ausland`).
 
 ### Umwandlung in die Exekution zur Sicherstellung
 **Art:** Ergänzung
@@ -205,7 +205,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 370 (56 T
 * **‚Zahlungsaufträge‘ (§ 370):** Ob auch der bedingte Zahlungsbefehl gemeint ist, sagt der Text nicht: `titelNach370` rechnet ihn offen.
 * **Vierter Fall der Z 1 (§ 371):** Ob das Urteil zweiter Instanz ein bestätigtes sein muss: zwei Lesarten (`Lesart371`), `bewilligung371` gibt offen, wo sie abweichen.
 * **‚nicht aberkannt oder deren Erlöschung noch nicht festgestellt‘ (§ 373):** zwei Lesarten (`Lesart373`). Ob eine nicht rechtskräftige Feststellung genügt, sagt § 373, anders als § 376 Abs 1 Z 3, nicht: offen (`festgestellt373`).
-* **Herkunft des Titels bei § 372:** Die Bestimmung nennt anders als § 370 keine inländischen Gerichte; `zulaessigNach372` liest die Herkunft deshalb nicht.
+* **Herkunft des Titels bei § 372:** Die Bestimmung nennt anders als § 370 keine inländischen Gerichte; nach dem Wortlaut liest `zulaessigNach372` die Herkunft deshalb nicht. Nach der Rechtsprechung muss der Titel vollstreckbar sein (OGH RS0004862); das ist bei einem Titel nicht aus dem Inland höchstens offen (`vollstreckbar370`).
 * **‚innerhalb eines Jahres‘ (§ 372):** ab dem Antrag oder ab der Bewilligung (`LesartJahr372`); der gleich bezeichnete Tag des Folgejahres zählt mit.
 * **Tag des Nachweises (§ 371a Satz 2):** Die Reihenfolge innerhalb des Tages ist unbekannt: offen.
 * **Strafgerichtliche Entscheidung nach bewilligter Wiederaufnahme (§ 371 Z 4):** Sie ist nach § 358 StPO aufgehoben, § 371 Z 4 lässt sie dennoch als Grundlage zu (`vorhanden370`).
@@ -217,6 +217,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 370 (56 T
 * **Keine Geldforderung (`keineGeldforderung370`):** §§ 370 bis 371a und 373 regeln dann nichts.
 * **§ 371a Satz 2 (`vorNachweis371a_ausgeschlossen`):** Vor dem Tag des Nachweises ist der Vollzug bei jedem Betrag ausgeschlossen.
 * **Herkunft des Titels (`herkunft370_beispiele`):** Ein Titel aus einem anderen Staat trägt weder § 370 noch § 371 noch § 373; bei § 371a bleibt es offen.
+* **Vollstreckbarkeit eines Titels nicht aus dem Inland (`vollstreckbar370_ausland`, `uebergang370_ausland`, `zulaessig372_ausland`):** Sie steht im Modell nie fest, weil die Vollstreckbarerklärung nicht gerechnet wird. Der Übergang in die Exekution zur Befriedigung und die Exekution nach § 372 bestehen für einen solchen Titel, auch einen deutschen, in der Sicht der Rechtsprechung daher nie.
 * **Alle vier Grundlagen (`erwirkbar370_beispiele`):** Jede trägt in einem Fall allein.
 
 **Annahmen:**
@@ -228,18 +229,20 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 370 (56 T
 
 ## Mutationstest
 
-`tools/mutiere.py`: 258 Mutanten, 190 gültig, 179 getötet, 11 überlebt, 68 ungültig. Die Überlebenden sind gleichbedeutend:
+`tools/mutiere.py`: 263 Mutanten, 195 gültig, 185 getötet, 10 überlebt, 68 ungültig. Die Überlebenden sind gleichbedeutend:
 
 * `akt370`, Urteil zweiter Instanz ohne weiteres Rechtsmittel, ‚nein‘ zu ‚offen‘: Das Urteil ist dann rechtskräftig, ein hemmendes Rechtsmittel ändert an der Voraussetzung nichts.
-* Vertauschte Argumente symmetrischer Verknüpfungen: `vollstreckbar370`, `gefaehrdung370` (zwei), `gefahrNachUmstaenden370`, `bewilligung370`, `bewilligung371`, `bewilligungNach373` (zwei), `bewilligung373`.
+* Vertauschte Argumente symmetrischer Verknüpfungen: `gefaehrdung370` (zwei), `gefahrNachUmstaenden370`, `bewilligung370`, `bewilligung371`, `bewilligungNach373` (zwei), `bewilligung373`.
 * `zulaessig372`, verneinte Forderungsexekution auf der Wortlautseite: `zulaessigNach291c` liest sie nach dem Wortlaut nicht.
 
-`verweigerung370_beispiele` bricht kein Werkzeug-Mutant; `verweigerung370`, `uebergang370` und `nebeneinander370` haben keinen gültigen. Fünf Handmutanten (Ausgang der Rechtsprechung und des Wortlauts bei `verweigerung370`, Übergang ohne Vollstreckbarkeit, Rangfolge und fehlender Zweig bei `nebeneinander370`) brechen `verweigerung370_beispiele`, `uebergang370_beispiele` und `erwirkbar370_beispiele`.
+`verweigerung370_beispiele` und `uebergang370_ausland` bricht kein Werkzeug-Mutant; `verweigerung370`, `uebergang370` und `nebeneinander370` haben keinen gültigen. Fünf Handmutanten (Ausgang der Rechtsprechung und des Wortlauts bei `verweigerung370`, Übergang ohne Vollstreckbarkeit, Rangfolge und fehlender Zweig bei `nebeneinander370`) brechen `verweigerung370_beispiele`, `uebergang370_beispiele` und `erwirkbar370_beispiele`. Fünf weitere zur Herkunft (ein deutscher Titel wie ein inländischer, jeder wie ein inländischer, ein ausländischer nie vollstreckbar, die Herkunft beim Übergang und bei § 372 nicht gelesen) brechen `vollstreckbar370_ausland`, `uebergang370_ausland`, `uebergang370_herkunft_beispiele` und `zulaessig372_ausland`.
 
 ## Nicht modelliert
 
 * Die Zeit nach der Bewilligung (Bestand bei Änderung der Prozesslage, RS0004680 Satz 2, RS0004792), Pfandrang und Einstellung (RS0108055), die Aufschiebung nach § 372 (RS0110415) und die Rechtsmittel.
 * Die Höhe der Sicherheit nach § 371a (‚nach freiem Ermessen‘) und die Bewilligung der einzelnen Exekutionsmittel (§ 374, `Sicherungsexekution374`).
+* Die Vollstreckbarerklärung ausländischer Titel (§§ 403 ff) und die Fälle, in denen ein Titel ohne sie zu vollstrecken ist (§ 2 Abs 2, siehe `Exekutionstitel1.gleichstellung2`): `Herkunft370` unterscheidet sie nicht, die Vollstreckbarkeit eines Titels nicht aus dem Inland ist deshalb höchstens offen.
+* Unionsrecht, insbesondere ob die Verordnung (EU) Nr. 1215/2012 bei Titeln aus einem Mitgliedstaat Sicherungsmaßnahmen neben den §§ 370 ff zulässt: Der Text der Verordnung ist nicht gelesen.
 
 Alle Stellen der §§ 370 bis 373 sind in Definitionen zugeordnet; es gibt keine `@nicht-modelliert`-Stelle.
 
@@ -423,14 +426,15 @@ def akt370 : Stand370 → Option Akt1
   | .aufgehobenNachWiderspruch _ _ => none
   | .beseitigt => none
 
-/-- **§ 1 Z 1 bis 3, 6 und 8 mit §§ 370 und 371:** Ist der Titel schon vollstreckbar, sodass die Befriedigungsexekution möglich ist? Die Voraussetzung der Ziffer (`Exekutionstitel1.voraussetzung1`) und der Ablauf der Leistungsfrist. Ein beseitigter Titel ist nicht vollstreckbar.
+/-- **§ 1 Z 1 bis 3, 6 und 8 mit §§ 370 und 371:** Ist der Titel schon vollstreckbar, sodass die Befriedigungsexekution möglich ist? Die Voraussetzung der Ziffer (`Exekutionstitel1.voraussetzung1`) und der Ablauf der Leistungsfrist. Ein beseitigter Titel ist nicht vollstreckbar. Ein Titel nicht aus dem Inland (auch ein deutscher: OGH RS0084564 sagt dazu nichts) ist höchstens ‚offen‘: Ob er für vollstreckbar erklärt ist oder das nicht braucht (§ 2 Abs 2), ist nicht modelliert.
     * Baustein für §§ 370 bis 372. -/
 def vollstreckbar370 (t : Titel370) : Wertung :=
   let v := match t.stand, akt370 t.stand with
     | .anderer v, _ => v
     | _, some a => voraussetzung1 a
     | _, none => .nein
-  Wertung.und v (Wertung.ofBool t.leistungsfristAbgelaufen)
+  let imInland : Wertung := if t.herkunft = .inland then .ja else .offen
+  Wertung.und imInland (Wertung.und v (Wertung.ofBool t.leistungsfristAbgelaufen))
 
 /-- Liegt noch ein Titel vor, auf dessen Grund bewilligt werden könnte (OGH RS0106425: ohne Titel keine Exekution zur Sicherstellung, auch wenn die Beseitigung noch nicht rechtskräftig ist)? Beseitigt sind das infolge des Widerspruchs aufgehobene Versäumungsurteil (dafür gilt § 373), der durch rechtzeitigen Einspruch außer Kraft getretene Zahlungsbefehl und der sonst beseitigte Titel. Die strafgerichtliche Entscheidung nach bewilligter Wiederaufnahme zählt hier als vorhanden, weil § 371 Z 4 sie ausdrücklich genügen lässt.
     * Baustein für §§ 370, 371 und 371a. -/
@@ -672,7 +676,7 @@ def verweigerung370 (s : Sicht5b) (klarUndOffenkundig : Wertung) : Ausgang :=
   | .rechtsprechung, .nein => .ausgeschlossen
   | .rechtsprechung, .offen => .offen
 
-/-- **§§ 370 und 371 (Übergang, je Sicht):** Wirkt die bewilligte Exekution zur Sicherstellung ohne neuen Antrag als Exekution zur Befriedigung? Der **Wortlaut** sagt es nicht; nach der **Rechtsprechung** geht sie mit dem Eintritt der Vollstreckbarkeit des Titels von selbst über (OGH RS0004696, RS0004876; bei schon vollstreckbarem Titel sofort, RS0004600). Vorher sagt sie nichts.
+/-- **§§ 370 und 371 (Übergang, je Sicht):** Wirkt die bewilligte Exekution zur Sicherstellung ohne neuen Antrag als Exekution zur Befriedigung? Der **Wortlaut** sagt es nicht; nach der **Rechtsprechung** geht sie mit dem Eintritt der Vollstreckbarkeit des Titels von selbst über (OGH RS0004696, RS0004876; bei schon vollstreckbarem Titel sofort, RS0004600). Vorher sagt sie nichts. Bei einem Titel nicht aus dem Inland, der sonst vollstreckbar wäre, offen (`vollstreckbar370`).
     * @key p370/t1
     * @key p371/t1/satz1 -/
 def uebergang370 (s : Sicht5b) (t : Titel370) : Ausgang :=
@@ -714,7 +718,7 @@ def forderung372 : Anspruch372 → Forderung291c
   | .andererUnterhalt => .andere
   | .anderer => .andere
 
-/-- **§ 372 (je Sicht):** Kann Exekution zur Sicherung der noch nicht fälligen Beträge begehrt werden? Für Unterhalt und Renten in Geld, ‚zugleich mit der Exekution zur Hereinbringung fälliger Beträge‘ (ein fälliger Betrag ist zum Zeitpunkt der Lesart des § 291c noch ungetilgt) und ‚soweit § 291c Abs. 1 nicht anzuwenden ist‘: Lässt § 291c die Exekution wegen der künftigen Leistungen schon zu (`Freibetrag291a.zulaessigNach291c` in derselben Sicht), gibt § 372 nichts (nicht geregelt). Nach der **Rechtsprechung** ist nötig, dass der Titel vollstreckbar ist (`vollstreckbar370`; OGH RS0004862) und die Leistung in Geld besteht (OGH RS0001146): sonst ausgeschlossen.
+/-- **§ 372 (je Sicht):** Kann Exekution zur Sicherung der noch nicht fälligen Beträge begehrt werden? Für Unterhalt und Renten in Geld, ‚zugleich mit der Exekution zur Hereinbringung fälliger Beträge‘ (ein fälliger Betrag ist zum Zeitpunkt der Lesart des § 291c noch ungetilgt) und ‚soweit § 291c Abs. 1 nicht anzuwenden ist‘: Lässt § 291c die Exekution wegen der künftigen Leistungen schon zu (`Freibetrag291a.zulaessigNach291c` in derselben Sicht), gibt § 372 nichts (nicht geregelt). Nach der **Rechtsprechung** ist nötig, dass der Titel vollstreckbar ist (`vollstreckbar370`; OGH RS0004862) und die Leistung in Geld besteht (OGH RS0001146): sonst ausgeschlossen; bei einem Titel nicht aus dem Inland höchstens offen.
     * @key p372/t1 -/
 def zulaessigNach372 (s : Sicht5b) (lz : Zeitpunkt291c) (a : Anspruch372) (inGeld : Bool) (t : Titel370)
     (ungetilgtBeiAntrag ungetilgtBeiBeschluss forderungsexekution : Bool) : Ausgang :=
@@ -1040,6 +1044,29 @@ theorem uebergang370_beispiele :
     uebergang370 .wortlaut (titelInland370 (.zahlungsauftrag (.zugestellt .ja))) = .nichtGeregelt := by
   decide
 
+/-- **§ 1 mit §§ 370 bis 372 (für alle Titel nicht aus dem Inland):** Die Vollstreckbarkeit steht nie fest; ‚nein‘ bleibt sie, wo auch ein inländischer Titel nicht vollstreckbar wäre. -/
+theorem vollstreckbar370_ausland (t : Titel370) (h : t.herkunft ≠ .inland) :
+    vollstreckbar370 t ≠ .ja ∧ (vollstreckbar370 t = .nein ↔ vollstreckbar370 { t with herkunft := .inland } = .nein) := by
+  simp only [vollstreckbar370, h, ite_false, ite_true]
+  generalize Wertung.und _ (Wertung.ofBool t.leistungsfristAbgelaufen) = w
+  cases w <;> decide
+
+/-- **§§ 370 und 371 (Übergang, für alle Sichten und Titel nicht aus dem Inland):** Der Übergang in die Exekution zur Befriedigung steht nie fest, auch nicht bei einem deutschen Titel. -/
+theorem uebergang370_ausland (s : Sicht5b) (t : Titel370) (h : t.herkunft ≠ .inland) : uebergang370 s t ≠ .besteht := by
+  have v := (vollstreckbar370_ausland t h).1
+  cases s
+  · simp [uebergang370]
+  · simp only [uebergang370]
+    cases e : vollstreckbar370 t <;> simp_all [folgeWenn]
+
+/-- **§§ 370 und 371 (Übergang, Herkunft, Beispiele):** Derselbe Zahlungsauftrag nach Ablauf der Frist: im Inland geht die Exekution über, bei einem deutschen und einem anderen ausländischen Titel ist es offen. -/
+theorem uebergang370_herkunft_beispiele :
+    uebergang370 .rechtsprechung ⟨.zahlungsauftrag (.zugestellt .ja), true, .inland, .geld⟩ = .besteht ∧
+    uebergang370 .rechtsprechung ⟨.zahlungsauftrag (.zugestellt .ja), true, .deutschland, .geld⟩ = .offen ∧
+    uebergang370 .rechtsprechung ⟨.zahlungsauftrag (.zugestellt .ja), true, .andererStaat, .geld⟩ = .offen ∧
+    uebergang370 .rechtsprechung ⟨.zahlungsauftrag (.zugestellt .ja), false, .andererStaat, .geld⟩ = .nichtGeregelt := by
+  decide
+
 /-- **§ 371 (Umwandlung, RS0001148, RS0001158):** Trägt § 371 noch und ist der Titel nicht vollstreckbar, ist nach der Rechtsprechung umzuwandeln; bei vollstreckbarem Titel nicht. -/
 theorem umwandlung371_beispiele :
     umwandlung371 .rechtsprechung (titelInland370 anerkenntnisBerufung370) = .besteht ∧
@@ -1088,6 +1115,24 @@ theorem aufgehoben370_beispiele :
     bewilligung371 .wortlaut (titelInland370 (.aufgehobenNachWiderspruch .keine .keine)) true = .ausgeschlossen ∧
     zulaessigNach371a .wortlaut (titelInland370 (.aufgehobenNachWiderspruch .keine .keine)) .klaeger true true = .ausgeschlossen := by
   decide
+
+/-- **§ 372 (Herkunft, für alle übrigen Eingaben):** Bei einem Titel nicht aus dem Inland steht die Exekution nach § 372 weder nach der Rechtsprechung noch in der Zusammenschau beider Sichten fest. -/
+theorem zulaessig372_ausland (lz : Zeitpunkt291c) (a : Anspruch372) (g : Bool) (t : Titel370) (x y z : Bool) (h : t.herkunft ≠ .inland) :
+    zulaessigNach372 .rechtsprechung lz a g t x y z ≠ .besteht ∧ zulaessig372 lz a g t x y z ≠ .besteht := by
+  have r : zulaessigNach372 .rechtsprechung lz a g t x y z ≠ .besteht := by
+    have v := (vollstreckbar370_ausland t h).1
+    simp only [zulaessigNach372]
+    cases e : vollstreckbar370 t
+    · exact absurd e v
+    all_goals
+      split
+      · simp
+      · cases g <;> simp [Wertung.nicht, Wertung.oder, Wertung.ofBool, ausschlussUeber44] <;> (repeat' split) <;> simp_all
+  refine ⟨r, ?_⟩
+  unfold zulaessig372 beide5b
+  split
+  · next e => rw [e]; exact r
+  · simp
 
 /-- **§ 372 (Zeitraum, Beispiele):** nach dem Anfangstag bis einschließlich des gleichen Tages im Folgejahr; Antrag und Bewilligung als zwei Lesarten; Schalttag. -/
 theorem imJahr372_beispiele :

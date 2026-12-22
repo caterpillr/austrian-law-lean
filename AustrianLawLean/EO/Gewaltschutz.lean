@@ -1,4 +1,5 @@
 import AustrianLawLean.SPG.Betretungsverbot
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -116,8 +117,9 @@ Abfrage: `ris.py judikatur "EO §382b"` und `"EO §382c"` (Justiz; je 10 Treffer
   Materialien sagen nichts zu Wochenenden und Feiertagen; sie zeigen nur, dass die Frist dem Muster des
   § 38a Abs 8 SPG folgt (Zweck: Zeitnähe) und eine vom Gericht aufgetragene Frist ist. Das spricht
   weder für noch gegen die Anwendung des § 126 Abs 2 ZPO; die Frage bleibt offen. Die Auszählung ist
-  `kontaktfristNachZpo` (Lesart, Anwendung des § 126 Abs 2 ZPO, bei Wochenenden und Feiertagen), `kontaktfristEnde` bleibt das
-  rechnerische Ende. Abgefragt (Issue #16, Stand 9. 12. 2026): RIS-OGD Justiz, Suchwort
+  `kontaktfristNachZpo` (Lesart, Anwendung des § 126 Abs 2 ZPO bei Samstag, Sonntag, Feiertag und Karfreitag; der
+  24. Dezember gehört nicht dazu), dieselbe Annahme wie in `Gewaltschutzverfahren382f.kontaktfrist382f`;
+  `kontaktfristEnde` bleibt das rechnerische Ende. Abgefragt (Issue #16, Stand 9. 12. 2026): RIS-OGD Justiz, Suchwort
   „Gewaltpräventionsberatung“ (0 Treffer), `ris.py judikatur "ZPO §126" --gericht Justiz` (keine
   Entscheidung zu gerichtlich aufgetragenen Handlungsfristen nach § 382f EO), VwGH, Suchwort
   „Gewaltpräventionsberatung“ (3 Rechtssätze, keine zur Kontaktfrist); Landesverwaltungsgerichte nur zur
@@ -334,23 +336,24 @@ def kontaktfristEnde (erlassung : AVG.Fristen.Tag) : Nat := erlassung + 5
 
 /-- Lesart (Anwendung des § 126 Abs 2 ZPO über § 78 Abs 1 EO, keine Entscheidung dazu): Fällt das
     rechnerische Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, endet die Frist am nächsten
-    Tag, der keiner dieser Tage ist. Der Kalender ist ein Parameter (`AVG.Fristen.Kalender`). Achtung: Der Kalender des AVG
-    enthält auch den 24. Dezember (§ 33 Abs 2 AVG), den § 126 Abs 2 ZPO nicht nennt; für ein rechnerisches
-    Ende am 24. Dezember ist ein Kalender ohne diesen Tag zu übergeben. Im Beispiel unten spielt das keine Rolle. -/
-def kontaktfristNachZpo (k : AVG.Fristen.Kalender) (erlassung : AVG.Fristen.Tag) : Nat :=
-  AVG.Fristen.fristEndeTage k erlassung 5
+    Tag, der keiner dieser Tage ist (`Grundlagen.Fristende.Regel.zpo126`). Der 24. Dezember ist, anders als nach § 33 Abs 2 AVG,
+    keiner dieser Tage. Der Kalender ist ein Parameter. -/
+def kontaktfristNachZpo (k : Grundlagen.Fristende.Fristkalender) (erlassung : AVG.Fristen.Tag) : Grundlagen.Fristende.Ende :=
+  Grundlagen.Fristende.Regel.zpo126.ende k (kontaktfristEnde erlassung)
 
 /-- Das Beispiel aus Issue #16: Erlassung Montag 7. 12. 2026; rechnerisches Ende Samstag 12. 12. Ein
     Anruf bei der Beratungsstelle am Montag 14. 12. ist nach dem rechnerischen Ende verspätet, nach der
-    Lesart des § 126 Abs 2 ZPO rechtzeitig; am Dienstag 15. 12. ist er nach beiden verspätet. -/
+    Lesart des § 126 Abs 2 ZPO rechtzeitig; am Dienstag 15. 12. ist er nach beiden verspätet. Bei Erlassung am 19. 12. 2026 endet die
+    Frist am Donnerstag, 24. 12. -/
 example :
     let e := AVG.Fristen.tagNr 2026 12 7
     let anruf := AVG.Fristen.tagNr 2026 12 14
     AVG.Fristen.wtNr (kontaktfristEnde e) = 5 ∧
     decide (anruf ≤ kontaktfristEnde e) = false ∧
-    kontaktfristNachZpo AVG.Fristen.kalender2026 e = anruf ∧
-    decide (anruf ≤ kontaktfristNachZpo AVG.Fristen.kalender2026 e) = true ∧
-    decide (anruf + 1 ≤ kontaktfristNachZpo AVG.Fristen.kalender2026 e) = false := by
+    kontaktfristNachZpo Grundlagen.Fristende.kalender2026 e = .am anruf ∧
+    (kontaktfristNachZpo Grundlagen.Fristende.kalender2026 e).rechtzeitig anruf = .ja ∧
+    (kontaktfristNachZpo Grundlagen.Fristende.kalender2026 e).rechtzeitig (anruf + 1) = .nein ∧
+    kontaktfristNachZpo Grundlagen.Fristende.kalender2026 (AVG.Fristen.tagNr 2026 12 19) = .am (AVG.Fristen.tagNr 2026 12 24) := by
   decide
 
 /-- Beispiele: jeder Ausgang kommt vor (einschließlich `offen` bei unentschiedenen Wertungen). -/

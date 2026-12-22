@@ -75,7 +75,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382b (50 Treffer), § 382c 
 
 Weitere Treffer unter § 382e und § 382d sind oben schon geführt (§ 382b). RS0008993 (§ 16 ABGB, unter § 382g gefunden) betrifft nur das materielle Recht.
 
-**Entscheidung 7 Ob 157/07z** (26. September 2007, zur alten Befristung nach § 382b Abs 4 EO, `JJT_20070926_OGH0002_0070OB00157_07Z0000_000`): Fiel der letzte Tag der auf drei Monate festgesetzten Befristung auf einen Sonntag, so wurde die Frist auf den Montag verlängert; der am Montag eingelangte Verlängerungsantrag war rechtzeitig. Weiter: eine einstweilige Verfügung erlischt nicht von selbst, das Verbot endet aber mit dem bestimmten Zeitpunkt, und die Verlängerung muss innerhalb der Verfügungsfrist beantragt werden. 7 Ob 157/07z, `JJT_20070926_OGH0002_0070OB00157_07Z0000_000`: »Die Vorinstanzen haben nämlich übersehen, dass (ebenso wie nach § 126 Abs 2 ZPO im Bereich der verfahrensrechtlichen Fristen) auch für alle materiell-rechtlichen Fristen des Privatrechts nach § 903 Satz 3 ABGB und Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen«. Einordnung: Die Aussage zur Verlängerung ist tragend (entschieden zu § 382b Abs 4 aF); ob auch das Verbot selbst bis zum Montag wirkt, ist nicht entschieden und bleibt offen (`gilt382eNach`, Spannung).
+**Entscheidung 7 Ob 157/07z** (26. September 2007, zur alten Befristung nach § 382b Abs 4 EO, `JJT_20070926_OGH0002_0070OB00157_07Z0000_000`): Fiel der letzte Tag der auf drei Monate festgesetzten Befristung auf einen Sonntag, so wurde die Frist auf den Montag verlängert; der am Montag eingelangte Verlängerungsantrag war rechtzeitig. Weiter: eine einstweilige Verfügung erlischt nicht von selbst, das Verbot endet aber mit dem bestimmten Zeitpunkt, und die Verlängerung muss innerhalb der Verfügungsfrist beantragt werden. 7 Ob 157/07z, `JJT_20070926_OGH0002_0070OB00157_07Z0000_000`: »Die Vorinstanzen haben nämlich übersehen, dass (ebenso wie nach § 126 Abs 2 ZPO im Bereich der verfahrensrechtlichen Fristen) auch für alle materiell-rechtlichen Fristen des Privatrechts nach § 903 Satz 3 ABGB und Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen«. Einordnung: Die Aussage zur Verlängerung ist tragend (entschieden zu § 382b Abs 4 aF); sie gilt der Handlung (dem Antrag), nicht dem Verbot, das mit dem bestimmten Zeitpunkt endet (`gilt382eNach`, Spannung).
 
 ## Spannungen
 
@@ -86,7 +86,7 @@ Weitere Treffer unter § 382e und § 382d sind oben schon geführt (§ 382b). RS
 
 **Rechtsprechung:** OGH 7 Ob 157/07z, `JJT_20070926_OGH0002_0070OB00157_07Z0000_000`: »auf den 4. 12. 2007 und damit auf einen Sonntag, weshalb die Frist jedenfalls auf den Montag als nächstfolgenden Werktag verlängert wurde.« (So der Text; nach dem Zusammenhang ist der 4. März 2007 gemeint, ein Sonntag.)
 
-**Modell:** Eine Dauer verschiebt sich dem Wortlaut nach nicht; nach der Rechtsprechung kann eine Handlung, die innerhalb der Befristung vorzunehmen ist (Verlängerungsantrag), noch am nächsten Werktag gesetzt werden (`laeuft382eNach`, `laeuft382e_7ob157`). Für das Verbot selbst ist das nicht entschieden: Dieselbe Entscheidung sagt, es ende mit dem bestimmten Zeitpunkt, und zugleich, die Frist sei auf den Montag verlängert. `gilt382eNach` gibt für diese Tage auch in der Sicht der Rechtsprechung offen. Ob am Karfreitag § 903 ABGB und Art 5 oder § 126 Abs 2 ZPO gilt, ist im Modell nicht entschieden: `ende7ob157` rechnet beide, dazwischen offen.
+**Modell:** Eine Dauer verschiebt sich dem Wortlaut nach nicht; nach der Rechtsprechung kann eine Handlung, die innerhalb der Befristung vorzunehmen ist (Verlängerungsantrag), noch am nächsten Werktag gesetzt werden (`laeuft382eNach`, `laeuft382e_7ob157`). Das Verbot selbst endet in beiden Sichten mit dem rechnerischen Ende (`gilt382eNach`, `gilt382e_nach_ende`): § 382e nennt eine Dauer, und nach derselben Entscheidung endet das Verbot mit dem in der einstweiligen Verfügung bestimmten Zeitpunkt. In Spannung dazu steht der zitierte Satz, die Frist selbst sei auf den Montag ‚verlängert‘ worden; er steht dort bei der Rechtzeitigkeit des Verlängerungsantrags und ist hier nur darauf bezogen. Ob am Karfreitag § 903 ABGB und Art 5 oder § 126 Abs 2 ZPO gilt, ist im Modell nicht entschieden: `ende7ob157` rechnet beide, dazwischen offen.
 
 ### Drohender Eingriff und Rechtswidrigkeit bei § 382d
 **Art:** Ergänzung
@@ -136,6 +136,7 @@ Weitere Treffer unter § 382e und § 382d sind oben schon geführt (§ 382b). RS
 * **§ 382c (`anordnung382c_interessen`):** Schwerwiegende Interessen schließen nur das betroffene Mittel aus (`anordnung382c_je_mittel_beispiel`).
 * **§ 382e mit 7 Ob 157/07z (`laeuft382e_rs_verlaengert_nur`):** Die Rechtsprechung verlängert ein Fristende, verkürzt nie: Ist eine Handlung nach dem Wortlaut rechtzeitig, ist sie es auch nach der Rechtsprechung.
 * **§ 382e Abs 1 und 2 (`dauer382e_wie_alt`):** Ohne Verlängerung rechnet die Höchstdauer für alle Monate ungleich null wie `EO.Gewaltschutz.dauerZulaessig`.
+* **§ 382e, Ende des Verbots (`gilt382e_nach_ende`):** Ohne Verfahren in der Hauptsache endet das Verbot in beiden Sichten mit dem rechnerischen letzten Tag, auch an einem freien Tag. Nur eine Handlung, etwa der Verlängerungsantrag, ist nach der Rechtsprechung noch am nächsten Werktag möglich.
 * **§ 382e, Monatsende (`laeuft382e_monatsende`):** Sechs Monate ab 31. August 2026 enden am 28. Februar 2027, einem Sonntag; nach der Rechtsprechung ist ein Verlängerungsantrag am 1. März noch rechtzeitig.
 
 **Annahmen:**
@@ -147,7 +148,7 @@ Weitere Treffer unter § 382e und § 382d sind oben schon geführt (§ 382b). RS
 
 ## Mutationstest
 
-`tools/mutiere.py`: 72 Mutanten, 48 gültig, 47 getötet, 1 überlebt, 24 ungültig (Fehler in einer Definition). Überlebend und gleichwertig: in `gilt382eNach` die Vertauschung von `beide5b bis nurDauer`, denn `beide5b` ist in seinen Argumenten symmetrisch. Handmutanten (7 von 7 getötet) für die Definitionen ohne gültigen Mutanten (`genehmigung382cNach`, `mittel382d`, `ablauf382e`, `letzterTag382eNach`) und für Anspruch und Gefahr in `anordnung382dNach`. `le_verschiebeP382e` und `le_ende_frueh382e` brechen unter keinem Mutanten dieses Moduls: sie sind Hilfssätze über Funktionen aus `Grundlagen.Fristende`.
+`tools/mutiere.py`: 74 Mutanten, 50 gültig, 49 getötet, 1 überlebt, 24 ungültig (Fehler in einer Definition). Überlebend und gleichwertig: in `gilt382eNach` die Vertauschung von `beide5b bis nurDauer`, denn `beide5b` ist in seinen Argumenten symmetrisch. Handmutanten (7 von 7 getötet) für die Definitionen ohne gültigen Mutanten (`genehmigung382cNach`, `mittel382d`, `ablauf382e`, `letzterTag382eNach`) und für Anspruch und Gefahr in `anordnung382dNach`. Zwei weitere an `gilt382eNach` (Verbot bis zum verschobenen Ende, Einleitung nur bis zum rechnerischen) brechen `gilt382e_nach_ende` und `gilt382e_sichten`. `le_verschiebeP382e` und `le_ende_frueh382e` brechen unter keinem Mutanten dieses Moduls: sie sind Hilfssätze über Funktionen aus `Grundlagen.Fristende`.
 
 ## Nicht modelliert
 
@@ -159,7 +160,7 @@ Weitere Treffer unter § 382e und § 382d sind oben schon geführt (§ 382b). RS
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 382b bis 382e EO, OGH 7 Ob 157/07z, RS0112179, RS0121886, RS0121887, RS0121888, RS0005534, RS0005613, RS0131748 | `anordnung382b_wie_kann`, `anordnung382c_wie_kann`, `laeuft382e_7ob157`, `laeuft382e_rs_verlaengert_nur`, `dauer382e_wie_alt`, `anordnung382d_gefahr_unerheblich`
+-- Modultabelle: §§ 382b bis 382e EO, OGH 7 Ob 157/07z, RS0112179, RS0121886, RS0121887, RS0121888, RS0005534, RS0005613, RS0131748 | `anordnung382b_wie_kann`, `anordnung382c_wie_kann`, `laeuft382e_7ob157`, `laeuft382e_rs_verlaengert_nur`, `gilt382e_nach_ende`, `dauer382e_wie_alt`, `anordnung382d_gefahr_unerheblich`
 
 namespace AustrianLawLean.EO.Gewaltschutz382b
 
@@ -312,19 +313,16 @@ def hauptsache382e (a : Art) (gemeinsamMit382b : Bool) (h : Hauptsache) : Ausgan
   | .allgemein => if gemeinsamMit382b then (if istHauptsache382b h then .besteht else .ausgeschlossen) else .nichtGeregelt
   | .privatsphaere => .nichtGeregelt
 
-/-- **§ 382e Abs 1 bis 4 (je Sicht):** Gilt die Verfügung an diesem Tag? Bis zum letzten Tag der Dauer ja; danach nein (das Verbot endet mit dem bestimmten Zeitpunkt, 7 Ob 157/07z). Hat das Gericht **zusätzlich** den rechtskräftigen Abschluss des Hauptverfahrens festgesetzt (Abs 3) und ist dieses anhängig oder binnen der angeordneten Dauer eingeleitet, gilt sie bis dahin; endet das Verfahren vor der Dauer oder ist der Tag der des Abschlusses, ist es offen. Ein vor dem Beginn der Verfügung abgeschlossenes Verfahren ist nicht ‚anhängig‘ und zählt nicht. Verschiebt die Rechtsprechung das Fristende auf den nächsten Werktag, ist für die Tage dazwischen offen, ob das Verbot noch gilt. Ein Verfahren, für das Abs 4 nichts sagt, lässt nach Ablauf offen. Tag vor dem Beginn, Dauer null oder Abschluss vor der Einleitung: none.
+/-- **§ 382e Abs 1 bis 4 (je Sicht):** Gilt die Verfügung an diesem Tag? Bis zum letzten Tag der Dauer ja; danach nein, auch wenn das Ende auf einen freien Tag fällt (das Verbot endet mit dem bestimmten Zeitpunkt, 7 Ob 157/07z). Hat das Gericht **zusätzlich** den rechtskräftigen Abschluss des Hauptverfahrens festgesetzt (Abs 3) und ist dieses anhängig oder binnen der angeordneten Dauer eingeleitet, gilt sie bis dahin; endet das Verfahren vor der Dauer oder ist der Tag der des Abschlusses, ist es offen. Ein vor dem Beginn der Verfügung abgeschlossenes Verfahren ist nicht ‚anhängig‘ und zählt nicht. Die Verschiebung auf den nächsten Werktag nach der **Rechtsprechung** gilt nur für die Einleitung des Verfahrens (`letzterTag382eNach`), eine Handlung. Ein Verfahren, für das Abs 4 nichts sagt, lässt nach Ablauf offen. Tag vor dem Beginn, Dauer null oder Abschluss vor der Einleitung: none.
     * @key p382e/abs3
     * @key p382e/abs4 -/
 def gilt382eNach (s : Sicht5b) (k : Fristkalender) (a : Art) (gemeinsamMit382b : Bool) (beginn : KalenderTag) (monate : Nat)
     (abschlussFestgesetzt : Bool) (verfahren : Option Hauptverfahren382e) (tag : KalenderTag) : Option Ausgang :=
   if verfahren.any (fun v => v.abschluss.any (fun ab => ab.val.toTag < v.eingeleitet.val.toTag)) then none else
-  (laeuft382eNach s k beginn monate tag).bind fun nachSicht =>
-  (laeuft382eNach .wortlaut k beginn monate tag).map fun nachWortlaut =>
-    let inDauer : Wertung := if nachSicht = nachWortlaut then nachWortlaut else .offen
-    let nurDauer : Ausgang := match inDauer with
-      | .ja => .besteht
-      | .nein => .ausgeschlossen
-      | .offen => .offen
+  if tag.val.toTag < beginn.val.toTag || monate = 0 then none else
+    let inDauer : Bool := tag.val.toTag ≤ ablauf382e beginn monate
+    let nurDauer : Ausgang := if inDauer then .besteht else .ausgeschlossen
+    some <|
     match abschlussFestgesetzt, verfahren.filter (fun v => !v.abschluss.any (fun ab => ab.val.toTag < beginn.val.toTag)) with
     | true, some v =>
       let bis : Ausgang := match v.abschluss with
@@ -332,7 +330,7 @@ def gilt382eNach (s : Sicht5b) (k : Fristkalender) (a : Art) (gemeinsamMit382b :
         | some ab =>
           if tag.val.toTag < ab.val.toTag then .besteht
           else if tag.val.toTag = ab.val.toTag then .offen
-          else if inDauer = .nein then .ausgeschlossen else .offen
+          else if inDauer then .offen else .ausgeschlossen
       let hs : Wertung := match hauptsache382e a gemeinsamMit382b v.art with
         | .besteht => .ja
         | .ausgeschlossen => .nein
@@ -580,14 +578,19 @@ theorem gilt382eNach_beispiele :
     gilt382eNach .wortlaut argKalender .wohnung false (kt 2026 2 1) 6 true (some ⟨.scheidung, kt 2025 5 1, some (kt 2026 1 31)⟩) (kt 2026 6 1) = some .besteht ∧
     gilt382eNach .wortlaut argKalender .wohnung false (kt 2026 2 1) 6 true (some ⟨.scheidung, kt 2025 5 1, some (kt 2026 2 1)⟩) (kt 2026 6 1) = some .offen := by decide +kernel
 
-/-- **§ 382e mit 7 Ob 157/07z (Sichten):** Sechs Monate ab 1. 2. 2026 enden am Samstag, 1. 8.: am Sonntag, 2. 8., offen, auch nach der Rechtsprechung allein; am 3. 8. (Montag) ebenso; ab dem 4. 8. nicht mehr. Ein am Montag, 3. 8., eingeleitetes Verfahren zählt nach dem Wortlaut nicht, nach der Rechtsprechung schon. -/
+/-- **§ 382e (für alle Sichten, Kalender, Arten, Beginne und Dauern):** Ohne ein Verfahren in der Hauptsache gilt das Verbot nach dem rechnerischen letzten Tag nicht mehr, gleich ob dieser auf einen freien Tag fällt. -/
+theorem gilt382e_nach_ende (s : Sicht5b) (k : Fristkalender) (a : Art) (g f : Bool) (b t : KalenderTag) (m : Nat)
+    (hm : m ≠ 0) (hb : b.val.toTag ≤ t.val.toTag) (h : ablauf382e b m < t.val.toTag) :
+    gilt382eNach s k a g b m f none t = some .ausgeschlossen := by
+  cases f <;> simp [gilt382eNach, hm, Nat.not_lt.2 hb, Nat.not_le.2 h]
+
+/-- **§ 382e mit 7 Ob 157/07z (Sichten):** Sechs Monate ab 1. 2. 2026 enden am Samstag, 1. 8.; ab Sonntag, 2. 8., gilt das Verbot in beiden Sichten nicht mehr, obwohl ein Verlängerungsantrag am Montag, 3. 8., nach der Rechtsprechung noch rechtzeitig ist. Ein am Montag, 3. 8., eingeleitetes Verfahren zählt nach dem Wortlaut nicht, nach der Rechtsprechung schon. -/
 theorem gilt382e_sichten :
     gilt382e argKalender .wohnung false (kt 2026 2 1) 6 false none (kt 2026 8 1) = some .besteht ∧
-    gilt382eNach .rechtsprechung argKalender .wohnung false (kt 2026 2 1) 6 false none (kt 2026 8 3) = some .offen ∧
-    gilt382eNach .rechtsprechung argKalender .wohnung false (kt 2026 2 1) 6 false none (kt 2026 8 4) = some .ausgeschlossen ∧
-    gilt382e argKalender .wohnung false (kt 2026 2 1) 6 false none (kt 2026 8 2) = some .offen ∧
-    gilt382e argKalender .wohnung false (kt 2026 2 1) 6 false none (kt 2026 8 3) = some .offen ∧
-    gilt382e argKalender .wohnung false (kt 2026 2 1) 6 false none (kt 2026 8 4) = some .ausgeschlossen ∧
+    gilt382eNach .rechtsprechung argKalender .wohnung false (kt 2026 2 1) 6 false none (kt 2026 8 3) = some .ausgeschlossen ∧
+    laeuft382eNach .rechtsprechung argKalender (kt 2026 2 1) 6 (kt 2026 8 3) = some .ja ∧
+    gilt382e argKalender .wohnung false (kt 2026 2 1) 6 false none (kt 2026 8 2) = some .ausgeschlossen ∧
+    gilt382e argKalender .wohnung false (kt 2026 2 1) 6 false none (kt 2026 8 3) = some .ausgeschlossen ∧
     gilt382eNach .wortlaut argKalender .wohnung false (kt 2026 2 1) 6 true (some { musterScheidung382e with eingeleitet := kt 2026 8 3 }) (kt 2026 9 1) = some .ausgeschlossen ∧
     gilt382eNach .rechtsprechung argKalender .wohnung false (kt 2026 2 1) 6 true (some { musterScheidung382e with eingeleitet := kt 2026 8 3 }) (kt 2026 9 1) = some .besteht ∧
     gilt382e argKalender .wohnung false (kt 2026 2 1) 6 true (some { musterScheidung382e with eingeleitet := kt 2026 8 3 }) (kt 2026 9 1) = some .offen ∧
