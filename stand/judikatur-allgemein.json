@@ -1507,6 +1507,33 @@
         "AustrianLawLean/WrLBG/Bestattung.lean"
       ],
       "notiz": "keine Treffer zu §§ 18, 19, 27, 28, 30"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Grundverkehrsgesetz (Salzburg)",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abfrage ohne Treffer"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Grundverkehrsgesetz (Steiermark)",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StmkGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abfrage ohne Treffer; Lvwg-Treffer nicht gelesen"
+    },
+    {
+      "gesichtet": [],
+      "norm": "Grundverkehrsgesetz (Vorarlberg)",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VGVG/Genehmigung.lean"
+      ],
+      "notiz": "Abfrage ohne Treffer"
     }
   ]
 }
