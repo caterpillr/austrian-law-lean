@@ -80,7 +80,7 @@ Am freien Endtag und bis zum nächsten Werktag wird aus `offen` ein festes Ergeb
 
 ## Prüfungen
 
-Kein Gate, kein Vollbau.
+Beim Schreiben kein Gate, kein Vollbau; das Gate steht am Ende.
 
 * `lake build` aller Module unter `EO/` mit `--wfail`: OK (724 Jobs). Außerhalb der EO importieren 12 Module etwas aus `EO/`, sie bauen ebenfalls. Danach ist `main` mit WGG Paket 7 eingemischt; das ändert nichts unter `EO/`.
 * `stellen.py --streng` über alle geänderten Module, `hinweise.py`, `zitate.py`, `check_sources.sh --ohne-tests`, `module_erzeugen.py --pruefen`: OK
@@ -91,3 +91,7 @@ Kein Gate, kein Vollbau.
 * Link-Prüfung: nicht vollständig gelaufen, sie braucht den Vollbau. Umbenannte Sätze kommen außerhalb älterer Berichte nicht mehr vor.
 
 Der erste Lauf zeigte eine Lücke: Seit das Ende vom Feiertag 8. 12. auf den 9. 12. rückt, unterschieden manche Beispiele 14 nicht mehr von 15 Tagen. Dafür gibt es jetzt Sätze mit einem Ende an einem Werktag (`…_werktag`, `…_grenze`), seit dem Review auch für §§ 54b, 54d und 288. Einen eigenen Satz hat nicht jede Frist: Bei §§ 54c, 89 und 168 Z 10 bindet ein allgemeiner Abgleich mit einer anderen Frist die Länge; bei Fristen in Monaten und Jahren bindet das Feiertagsbeispiel nur die Zahl der Monate oder Jahre. Ein Ende am Karfreitag, das `verfahren` von `materiell` trennt, hat jedes umgestellte Modul.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 69511122 (main bis f04644fd eingemischt): 17 Prüfungen grün, Negativkontrollen übersprungen (kein Prüfcode geändert).
