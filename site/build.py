@@ -29,7 +29,7 @@ in den Quellen werden beim Bauen gefüllt, damit nichts doppelt gepflegt wird:
   Tabellen je Gruppe (Landes- und Gemeindeabgaben je Land), die Zählung je Gruppe, die Zählung je Land und der Satz mit
   der Kennzahl aus `site/steuern.json`,
 * `<!-- SPANNUNGEN -->`: die Abschnitte „## Spannungen“ aus den Dateiköpfen aller Lean-Module (Übersicht
-  nach Hauptthema, je Spannung eine Unterseite unter `spannungen/`),
+  der Hauptthemen; darunter in `spannungen/` je Thema eine Liste, bei `SPANNUNG_TEILE` je Teil des Gesetzes, und je Spannung eine Seite),
 * `<!-- FEHLER -->`: die mutmaßlichen Fehler im geltenden Gesetz (Übersicht nach Hauptthema, je Fund eine Unterseite
   unter `fehler/`; die Quelle ist je Fund eine Datei `site/fehler/<name>.md` mit Kopf aus Titel, Bestimmung, Art, Issue,
   Modul und Kurzfassung),
@@ -320,7 +320,7 @@ THEMA_GESETZ = {
        "VbVG VerG WiEReG UWG KartG WettbG PSG StiftEG OeZG BVergG GebG NoVAG MinStG NEHG ALSAG LFAbgabe LandesAbg Einfuhr PakStG FlugAbgG VersStG EKEG URG HAG BgldKFBG "
        "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
        "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG TAeG ZTG FSchStG TourismusAbg GemeindeAbg AbgEO",
-    6: "AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG "
+    6: "AGesVG AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG "
        "NOeVAG StmkVAG KtnVAG NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht",
     7: "BVG EMRK StGG DSG DSGVO NRWO KtnLWO LTWO SbgLTWO TirLTWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG IntG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
        "AHG PolBEG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG StVStGermain StVWien VoGrG",
@@ -340,6 +340,31 @@ THEMA_DATEI = {
     "GSpG/Landesabgaben": 5,
     "tools/gesetzesgruppen": 9,  # das Werkzeug der kleinen Vorschriften (`RIS_ABWEICHUNG_WERKZEUGE`)
 }
+# ABGB: Familien-, Erwachsenenschutz- und Erbrecht (§§ 40 bis 284, 531 bis 824, 1217 bis 1266) gehören zum Thema 1, Gemeinschaft und
+# Grenzen (§§ 825 bis 858) zum Thema 3; ein neues Modul aus diesen Paragraphen gehört in eine der Listen.
+THEMA_DATEI |= {f"ABGB/{name}": 1 for name in (
+    "Verwandtschaft Verloebnis EheLebensgemeinschaft EhegattenVertretung EhegattenMitwirkung AbstammungAllgemein "
+    "VaterschaftAnerkenntnis VaterschaftFeststellung AbstammungNichtabstammung AnerkenntnisUnwirksam ObsorgeInhalt "
+    "KindVermoegen KindVertretung KindEinwilligung ObsorgePflegeeltern KontakteInformation ObsorgeAnderePerson "
+    "KjhtObsorgeGesetz KjhtAufgaben ObsorgeAndere KindesvermoegenAufsicht MuendelgeldAnlage MuendelsichereLiegenschaften "
+    "ObsorgeHaftung ObsorgeEntschaedigung UnterhaltVerwandte ErwachsenenvertretungGrundsaetze ErwachsenenvertreterPflichten "
+    "ErwachsenenvertretungBestellung ErwachsenenvertreterEntschaedigung Kuratel KuratelBesorgung ErbrechtBegriffeTitel "
+    "ErbeserbenErbfaehigkeit VerlassenschaftRechtsnachfolge LetztwilligeVerfuegungAuslegung ErbeinsetzungAnteile "
+    "ErbeinsetzungAnwachsung LetzterWilleVoraussetzungen LetzterWilleIrrtum TestamentVerweisGemeinschaft "
+    "SchenkungTodesfallNotariatsakt ErsatzerbschaftRegeln NacherbschaftVorerbe NacherbschaftAuslegungErloeschen "
+    "VermaechtnisGattungWahl VermaechtnisFremdeSacheSchuld VermaechtnisSchuldUnterhaltAusbildung "
+    "VermaechtnisMoebelBehaeltnis PflegevermaechtnisGesetzlich VermaechtnisBegriffeAuslegung VermaechtnisAnfallFaelligkeit "
+    "VermaechtnisFreiwerdenKuerzung EinschraenkungBedingungArten EinschraenkungBedingungErfuellung EinschraenkungBefristung "
+    "EinschraenkungAuflage EinschraenkungMehrereVerfuegungen ErbfolgeAufhebungAusfall PflichtteilEnterbungVermutung "
+    "ErbfolgeVerwandtschaftVermaechtnis ErbrechtUnterhalt PflichtteilErfuellungDeckung PflichtteilFaelligkeitStundung "
+    "PflichtteilBerechnungAuskunft ErbantrittBindungInventar VerlassenschaftVorkehrungenGlaeubiger "
+    "TestamentsvollstreckerEinantwortung ErbenHaftungErbschaftsklage EhepakteBegriff Ausstattung Guetergemeinschaft "
+    "EhegattenVermoegen Erbvertrag EhepakteEnde"
+).split()}
+THEMA_DATEI |= {f"ABGB/{name}": 3 for name in (
+    "GemeinschaftQuellenFortsetzung GemeinschaftVerwalterNutzungen TeilungDienstbarkeitUrkunden GrenzverfahrenGrenzzeichen "
+    "ScheidewandGrenzeinrichtung"
+).split()}
 # Prüfungen nach dem geprüften Dokument (alle liegen in Pruefungen/, das Verzeichnis sagt also nichts).
 PRUEFUNG_THEMA = {"Vereinsstatuten": 5, "Mietvertrag": 3, "OnlineShopAGB": 4, "Arbeitsvertrag": 2,
                   "Wohnungskaufvertrag": 3, "Gesellschaftsvertrag": 5, "Rechnung": 5, "Umlaufbeschluss": 3,
@@ -372,9 +397,61 @@ def themen_karten_md(eintraege: list[dict], einheit: tuple[str, str]) -> str:
     return "\n".join(teile)
 
 
+# Gesetze mit so vielen Spannungen, dass sie im Hauptthema eigene Seiten bekommen: Teile nach der Gliederung des Gesetzes, je
+# (letzter Paragraph des Teils, Name); beim letzten Teil `None`, dort stehen auch Artikel (Übergangsrecht).
+SPANNUNG_TEILE = {
+    "EO": [(87, "Exekutionstitel, Bewilligung, Einwendungen und Verfahren"), (132, "Pfandrecht an Liegenschaften und Zwangsverwaltung"),
+           (240, "Zwangsversteigerung von Liegenschaften"), (288, "Bewegliche Sachen und besondere Gegenstände"),
+           (345, "Forderungen und Vermögensrechte"), (369, "Handlungen, Duldungen und Unterlassungen"),
+           (377, "Exekution zur Sicherstellung"), (402, "Einstweilige Verfügungen"),
+           (None, "Internationales, Anfechtung und Übergangsrecht")],
+    "ABGB": [(284, "Einleitung und Personenrecht"), (446, "Sachen, Besitz und Eigentum"), (530, "Pfandrecht und Dienstbarkeiten"),
+             (937, "Verträge im Allgemeinen und Gewährleistung"), (1292, "Einzelne Verträge"),
+             (1341, "Schadenersatz"), (1450, "Bürgschaft, Abtretung, Erfüllung und Aufhebung"), (None, "Verjährung und Übergangsrecht")],
+    "GmbHG": [(14, "Errichtung der Gesellschaft"), (48, "Geschäftsführer, Aufsichtsrat und Generalversammlung"),
+              (60, "Änderung des Gesellschaftsvertrags und des Kapitals"), (83, "Stammeinlagen und Geschäftsanteile"),
+              (None, "Auflösung, Schlussbestimmungen und Übergangsrecht")],
+    "StPO": [(209, "Grundsätze, Ermittlungsverfahren und Diversion"), (296, "Anklage und Schöffengericht"), (351, "Geschworenengericht"),
+             (None, "Wiederaufnahme, Privatbeteiligte, Kosten und Vollstreckung")],
+    "ZPO": [(73, "Parteien, Vertretung, Kosten und Verfahrenshilfe"), (225, "Schriftsätze, Zustellung, Fristen und Verhandlung"),
+            (430, "Klage, Beweis und Urteil"), (460, "Verfahren vor den Bezirksgerichten"), (528, "Berufung, Revision und Rekurs"),
+            (576, "Wiederaufnahme und besondere Verfahren"), (None, "Schiedsverfahren und Verbandsklage")],
+}
+
+
+def spannung_paragraphen() -> dict[str, tuple[int, str]]:
+    """Modul (`EO/Vollzugsort25b`) → erster Paragraph oder Artikel in seiner Zeile von `site/module.md`: (Zahl, Text „§ 25b“).
+    Artikel ordnen sich hinter die Paragraphen; ein Modul ohne Angabe fehlt."""
+    aus = {}
+    for z in module_tabelle().splitlines():
+        m = re.match(r"^\| \[`([^`]+)\.lean`\]\([^)]*\) \| ([^|]*)", z)
+        if not m:
+            continue
+        p = re.search(r"§§?\s*(\d+)([a-z]*)", m.group(2))
+        art = re.search(r"\bArt(?:ikel)?\.?\s*(\d+)([a-z]*)", m.group(2))
+        if p and not (art and art.start() < p.start()):
+            aus[m.group(1)] = (int(p.group(1)), f"§ {p.group(1)}{p.group(2)}")
+        elif art:
+            aus[m.group(1)] = (10**5 + int(art.group(1)), f"Art. {art.group(1)}{art.group(2)}")
+    return aus
+
+
+def spannung_liste_seite(e: dict) -> dict:
+    """Wo eine Spannung aufgelistet ist: Seite des Themas, bei Gesetzen aus `SPANNUNG_TEILE` die Seite des Teils."""
+    thema = themen().get(e["thema"], "Weitere")
+    ziel = {"thema_url": f"spannungen/{slugify(thema)}.html", "thema_name": thema, "teil": None}
+    teile = SPANNUNG_TEILE.get(e["gesetz"])
+    if teile and e["thema"] == _THEMA_NACH_GESETZ[e["gesetz"]]:
+        i = next(i for i, (bis, _) in enumerate(teile) if bis is None or e["paragraph"][0] <= bis)
+        ziel |= {"teil": i, "name": f"{e['gesetz']}: {teile[i][1]}", "url": f"spannungen/{slugify(e['gesetz'] + ' ' + teile[i][1])}.html"}
+    else:
+        ziel |= {"name": thema, "url": ziel["thema_url"]}
+    return ziel
+
+
 def spannung_seiten() -> list[dict]:
     """Eine Unterseite je Spannung (`spannungen/<slug>.html`), Einträge wie bei `sammlung_eintraege`."""
-    eintraege, vergeben = [], set()
+    eintraege, vergeben, paragraphen = [], set(), spannung_paragraphen()
     for e in spannungen():
         art_text = SPANNUNG_ARTEN.get(e["art"], e["art"] or "Weitere")
         modul = Path(e["datei"]).with_suffix("").as_posix().removeprefix("AustrianLawLean/")
@@ -383,20 +460,76 @@ def spannung_seiten() -> list[dict]:
             slug += "-2"
         vergeben.add(slug)
         text = re.sub(r"^\*\*Art:\*\*[^\n]*\n?", "", e["text"], flags=re.M).strip()
-        zurueck = '<p class="quelle"><a href="../spannungen.html">← Alle Spannungen</a></p>\n\n'
-        md = (zurueck + f"# {e['titel']}\n\n*Thema: {themen().get(modul_thema(e['datei']), 'Weitere')}*\n\n"
+        gruppe = modul_thema(e["datei"])
+        ort = {"thema": gruppe, "gesetz": modul.split("/")[0], "paragraph": paragraphen.get(modul, (10**6, ""))}
+        liste = spannung_liste_seite(ort)
+        zurueck = (f'<p class="quelle"><a href="../{liste["url"]}">← {html.escape(liste["name"])}</a> · '
+                   '<a href="../spannungen.html">Alle Spannungen</a></p>\n\n')
+        md = (zurueck + f"# {e['titel']}\n\n*Thema: {themen().get(gruppe, 'Weitere')}*\n\n"
               f"**Art:** {art_text}\n\n{text}\n\n"
               f"Modul: [{e['datei']}]({e['datei']})\n\n" + zurueck)
-        gruppe = modul_thema(e["datei"])
-        eintraege.append({"sort_key": (gruppe, 0, modul, e["titel"]), "titel": e["titel"],
-                          "kurz": f"{modul} · {art_text}", "rel_url": f"spannungen/{slug}.html", "md": md,
-                          "quelle_datei": e["datei"]})
+        kurz = " · ".join(x for x in (ort["paragraph"][1], modul, art_text) if x)
+        eintraege.append({"sort_key": (gruppe, ort["gesetz"], ort["paragraph"][0], modul, e["titel"]), "titel": e["titel"],
+                          "kurz": kurz, "rel_url": f"spannungen/{slug}.html", "md": md,
+                          "quelle_datei": e["datei"], "liste": liste, **ort})
     return sorted(eintraege, key=lambda x: x["sort_key"])
 
 
-def spannungen_md(seiten: list[dict]) -> str:
-    """Übersicht für `<!-- SPANNUNGEN -->`: je Hauptthema eine Überschrift und Karten zu den Unterseiten."""
-    return themen_karten_md(seiten, ("Spannung", "Spannungen")) if seiten else "*Noch keine Einträge.*"
+def spannung_listen(seiten: list[dict]) -> list[dict]:
+    """Die Listen der Spannungen: je Hauptthema eine Seite (Überschrift je Gesetz) und je Teil eines Gesetzes aus
+    `SPANNUNG_TEILE` eine eigene. Jede Spannung steht auf genau einer Liste."""
+    def anzahl(n: int) -> str:
+        return f"{n} Spannung" if n == 1 else f"{n} Spannungen"
+
+    def karten(eintraege: list[dict]) -> dict:
+        return {"karten": {"eintraege": [{"href": f"../{e['rel_url']}", "titel": e["titel"], "kurz": e["kurz"]} for e in eintraege]}}
+
+    alle = '<p class="quelle"><a href="../spannungen.html">← Alle Spannungen</a></p>\n\n'
+    marke = '<div data-einschub="{}"></div>\n\n'
+    aus = []
+    for nr, name in list(themen().items()) + [(10**6, "Weitere")]:
+        drin = [e for e in seiten if e["thema"] == nr]
+        if not drin:
+            continue
+        gesetze: dict[str, list[dict]] = {}
+        for e in drin:
+            gesetze.setdefault(e["gesetz"], []).append(e)
+        md, einschuebe, unterseiten = alle + f"# Spannungen: {name}\n\n{anzahl(len(drin))}, geordnet nach Gesetz.\n\n", [], []
+        for gesetz, eintraege in sorted(gesetze.items(), key=lambda x: x[0].lower()):
+            md += f"## {gesetz}\n\n{anzahl(len(eintraege))}.\n\n" + marke.format(len(einschuebe))
+            if eintraege[0]["liste"]["teil"] is None:
+                einschuebe.append(karten(eintraege))
+                continue
+            teile: dict[int, list[dict]] = {}
+            for e in eintraege:
+                teile.setdefault(e["liste"]["teil"], []).append(e)
+            neu = []
+            for _, gruppe in sorted(teile.items()):
+                liste, von, bis = gruppe[0]["liste"], gruppe[0]["paragraph"][1], gruppe[-1]["paragraph"][1]
+                spanne = von if von == bis else f"{von} bis {bis}"
+                zurueck = (f'<p class="quelle"><a href="../{liste["thema_url"]}">← {html.escape(name)}</a> · '
+                           '<a href="../spannungen.html">Alle Spannungen</a></p>\n\n')
+                neu.append({"titel": liste["name"], "kurz": f"{spanne} · {anzahl(len(gruppe))}", "rel_url": liste["url"],
+                            "md": zurueck + f"# Spannungen: {liste['name']}\n\n{anzahl(len(gruppe))}, geordnet nach Paragraphen "
+                                  f"({spanne}).\n\n" + marke.format(0) + zurueck,
+                            "einschuebe": [karten(gruppe)]})
+            einschuebe.append(karten(neu))
+            unterseiten += neu
+        namen = sorted(gesetze, key=lambda g: -len(gesetze[g]))
+        kurz = f"{anzahl(len(drin))}: {', '.join(namen[:6])}{' …' if len(namen) > 6 else ''}"
+        aus += [{"titel": f"Spannungen: {name}", "karte_titel": name if nr == 10**6 else f"{nr}. {name}", "kurz": kurz, "thema": nr,
+                 "rel_url": drin[0]["liste"]["thema_url"], "md": md + alle, "einschuebe": einschuebe}] + unterseiten
+    doppelt = {e["rel_url"] for e in seiten} & {e["rel_url"] for e in aus}
+    if doppelt or len({e["rel_url"] for e in aus}) != len(aus):
+        raise SystemExit(f"FEHLER: Spannungen: Listen und Einzelseiten mit demselben Pfad: {', '.join(sorted(doppelt)) or 'Listen doppelt'}")
+    return aus
+
+
+def spannungen_md(seiten: list[dict], listen: list[dict]) -> str:
+    """Übersicht für `<!-- SPANNUNGEN -->`: je Hauptthema eine Karte zu seiner Liste."""
+    if not seiten:
+        return "*Noch keine Einträge.*"
+    return f"{len(seiten)} Spannungen, geordnet nach Thema.\n\n" + uebersicht_karten([e for e in listen if "thema" in e])
 
 
 # --- Fehler im geltenden Gesetz: eine Datei je Fund unter site/fehler/ -------------------------------------
@@ -2677,6 +2810,7 @@ def main() -> None:
                 e["md"] = e["md"].replace(zurueck, zurueck + '\n\n<p class="quelle">Mit Eingabe, Befehl und echter Ausgabe: '
                                           f'<a href="../{b["rel_url"]}">{b["titel"]}</a></p>', 1)
     spannung_liste = spannung_seiten()
+    spannung_uebersichten = spannung_listen(spannung_liste)
     fehler_liste = fehler_seiten()
     ris_abweichung_liste = ris_abweichung_seiten()
     grundrechte_bloecke, grundrechte_liste = grundrechte_seiten(fragen, faelle, praxisfaelle)
@@ -2758,7 +2892,7 @@ def main() -> None:
         text = text.replace("<!-- KENNZAHLEN -->", kennzahlen())
         text = text.replace("<!-- STAND -->", rechtsstand())
         if "<!-- SPANNUNGEN -->" in text:
-            text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste))
+            text = text.replace("<!-- SPANNUNGEN -->", spannungen_md(spannung_liste, spannung_uebersichten))
         if "<!-- FEHLER -->" in text:
             text = text.replace("<!-- FEHLER -->", fehler_md(fehler_liste))
         if "<!-- RIS_ABWEICHUNGEN -->" in text:
@@ -2806,7 +2940,7 @@ def main() -> None:
     # Eigene Unterseiten (je Fall, Prüfung, Frage, Spannung …); Steuern und Grundrechte baut Astro aus eigenen Daten
     for sammlung, aktuell in ((faelle, "faelle.html"), (praxisfaelle, "praxisfaelle.html"),
                               (pruefungen, "pruefungen.html"),
-                              (fragen, "fragen.html"), (spannung_liste, "spannungen.html"),
+                              (fragen, "fragen.html"), (spannung_uebersichten + spannung_liste, "spannungen.html"),
                               (fehler_liste, "fehler.html"),
                               (ris_abweichung_liste, "ris-abweichungen.html"),
                               (grundrechte_liste, "grundrechte.html"),
