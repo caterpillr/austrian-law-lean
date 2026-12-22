@@ -73,7 +73,10 @@ open MSchG.Entlassungsschutz in
     **Antwort:** Teilen Sie die Schwangerschaft dem Dienstgeber binnen fünf Arbeitstagen nach der Entlassung
     mit, ist die Entlassung ohne vorherige Zustimmung des Gerichts rechtsunwirksam (§ 12 Abs 1 und 4 MSchG;
     der Schutz hängt nicht von der Kenntnis ab, OGH RS0070716, mit der Mitteilungsobliegenheit analog § 10
-    Abs 2, OGH RS0101984). Melden Sie sich nicht, ist sie wirksam; bei der Kündigung gilt dasselbe. -/
+    Abs 2, OGH RS0101984). Können Sie die Frist nicht einhalten, weil ein Grund entgegensteht, den Sie nicht zu vertreten haben (etwa weil Sie selbst noch nichts von der Schwangerschaft wissen; das Beispiel ist eine Anwendung),
+    genügt die nachgeholte Mitteilung: „so ist die Bekanntgabe rechtzeitig, wenn sie unmittelbar nach Wegfall des Hinderungsgrundes nachgeholt wird.“ (§ 10 Abs 2 MSchG; für die Entlassung nach der Lesart des Modells analog).
+    Schriftlich genügt die Aufgabe zur Post innerhalb der Frist (§ 10 Abs 2 Satz 2 MSchG). Zur Mitteilung gehört der Nachweis durch eine Bestätigung des Arztes oder die Geburtsurkunde (§ 10 Abs 2 Satz 3 MSchG); beides ist nach OGH RS0111397 (zur Kündigung; für die Entlassung eine Analogie)
+    Voraussetzung des Schutzes, muss aber nicht gleichzeitig geschehen. RS0070716 sagt noch, die Fristbestimmung des § 10 gelte bei Entlassung nicht; das Modell folgt der Mitteilungsobliegenheit nach RS0101984. Nachweis und Nachholung prüft das Modell nicht: Die Eingabe `nachgemeldet` meint die Mitteilung binnen fünf Arbeitstagen. Wird weder fristgerecht noch so nachgeholt mitgeteilt, ist die Entlassung insoweit wirksam; bei der Kündigung gilt § 10 Abs 2 unmittelbar. -/
 theorem frage_entlassung :
     entlassung .schwanger .pflichtverletzung { kenntnis := false } = .rechtsunwirksam ∧
     entlassung .schwanger .pflichtverletzung { kenntnis := false, nachgemeldet := false } = .wirksamOhneKenntnis ∧
