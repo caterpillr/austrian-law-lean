@@ -8,8 +8,8 @@ Fassung: RIS, geltende Fassung am 13. Dezember 2026, Tiroler Grundverkehrsgesetz
 
 Zitate:
 * **§ 2 Abs 7 TGVG:** „Ausländer sind: a) natürliche Personen, die nicht die österreichische Staatsbürgerschaft besitzen;
-  b) juristische Personen, die ihren Sitz im Ausland haben oder deren Gesellschaftskapital oder Anteile am Vermögen (wie Namens-
-  oder Stammaktien, Stammeinlagen und ähnliche Rechte) mindestens zur Hälfte Ausländern gehören; c) eingetragene
+  b) juristische Personen, die ihren Sitz im Ausland haben oder deren Gesellschaftskapital oder Anteile am Vermögen (wie
+  Namens- oder Stammaktien, Stammeinlagen und ähnliche Rechte) mindestens zur Hälfte Ausländern gehören; c) eingetragene
   Personengesellschaften, die ihren Sitz im Ausland haben oder deren Gesellschafter mindestens zur Hälfte nicht die
   österreichische Staatsbürgerschaft besitzen oder deren Gesellschaftsvermögen mindestens zur Hälfte Ausländern gehört; d)
   Stiftungen und Fonds, die zwar ihren Sitz im Inland haben, deren Vermögen oder Erträgnisse nach dem Stiftungs- bzw. Fondszweck
@@ -40,12 +40,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 13. 12. 2026 (`ris.py judikatur "GVG Tir 1996 §12" --gericht Vwgh --text`, 12 Treffer, davon die ersten zehn gelesen; `--gericht Vfgh --text`, 2 Treffer, beide gelesen).
 
 * **VwGH 29. 1. 2026, Ra 2024/11/0163** (ECLI:AT:VWGH:2026:RA2024110163.L02, Normen § 12 Abs 1 lit a Z 1, § 2 Abs 7 lit a und § 3
-  Abs 3 TGVG): „Nach der Rechtsprechung des EuGH gewährt die Richtlinie 2004/38/EG drittstaatsangehörigen Familienangehörigen eines
-  Unionsbürgers keine eigenständigen Rechte.“ Und: „Die Richtlinie 2004/38/EG findet im Revisionsfall jedenfalls deswegen keine
+  Abs 3 TGVG): »Nach der Rechtsprechung des EuGH gewährt die Richtlinie 2004/38/EG drittstaatsangehörigen Familienangehörigen eines
+  Unionsbürgers keine eigenständigen Rechte.« Und: »Die Richtlinie 2004/38/EG findet im Revisionsfall jedenfalls deswegen keine
   Anwendung, weil es sich bei der Ehegattin des Ausländers iSd § 2 Abs. 7 lit. a TGVG 1996 um eine österreichische Staatsbürgerin
   handelt. Es kann ihm folglich aufgrund der Richtlinie 2004/38/EG auch kein von seiner Ehegattin abgeleitetes Recht zukommen,
   aufgrund dessen er gemäß § 3 Abs. 3 TGVG 1996 beim Rechtserwerb an Grundstücken österreichischen Staatsbürgern gleichgestellt
-  wäre.“ Zur Gleichstellung des drittstaatsangehörigen Ehegatten einer Österreicherin (Rechtserwerb: Wohnung) trägt das den
+  wäre.« Zur Gleichstellung des drittstaatsangehörigen Ehegatten einer Österreicherin (Rechtserwerb: Wohnung) trägt das den
   keine Aussage über andere Grundlagen: Auf die Richtlinie lässt sich die Gleichstellung nach § 3 Abs 3 dort nicht stützen. Dass sie auch
   auf anderem Weg (Staatsvertrag, andere Unionsrechtsquelle) ausscheidet, sagt der Rechtssatz nicht. Das Modell führt deshalb die
   Wertung `gleichstellungSonst` als Eingabe und setzt sie auch für diesen Ehegatten nicht fest (kein eigener Satz).
@@ -53,13 +53,13 @@ Abgefragt am 13. 12. 2026 (`ris.py judikatur "GVG Tir 1996 §12" --gericht Vwgh 
   Rechte verwehren (Einzelfall, nicht modelliert).
 * **VfGH 18. 6. 2019, G 216/2018** (ECLI:AT:VFGH:2019:G216.2018, VfSlg. 20.335; Rechtssatz im RIS gelesen): Der Gerichtsantrag auf Aufhebung der
   Wortfolge „oder deren Gesellschaftskapital oder Anteile am Vermögen […] mindestens zur Hälfte Ausländern gehören“ in § 2 Abs 7 lit b wurde abgewiesen. Der
-  Rechtssatz beschreibt die Rechtslage so: „Demzufolge unterliegen juristische Personen aus dem EU/EWR-Ausland, an denen mehrheitlich Drittstaatsangehörige
+  Rechtssatz beschreibt die Rechtslage so: »Demzufolge unterliegen juristische Personen aus dem EU/EWR-Ausland, an denen mehrheitlich Drittstaatsangehörige
   beteiligt sind - im Gegensatz zu juristischen Personen mit Sitz im Inland, an denen Drittstaatsangehörige in vergleichbarer Weise beteiligt sind - keiner
-  grundverkehrsrechtlichen Genehmigungspflicht.“ Das ist der **Satz zur Rechtsprechung** `eu_und_inland_ungleich`: Bei mindestens hälftiger ausländischer Beteiligung unterliegt die
+  grundverkehrsrechtlichen Genehmigungspflicht.« Das ist der **Satz zur Rechtsprechung** `eu_und_inland_ungleich`: Bei mindestens hälftiger ausländischer Beteiligung unterliegt die
   inländische Gesellschaft dem Ausländerrecht, die EU- oder EWR-Gesellschaft, die in Ausübung einer Grundfreiheit erwirbt, nicht
   (`eu_verband_beteiligung_egal` entfaltet nur § 3 Abs 2; ausgewiesen).
-* **VfGH 18. 6. 2019, G 299/2018** (ECLI:AT:VFGH:2019:G299.2018, VfSlg. 20.336): Das gleiche für Vereine: „Diese „Begünstigung“ bedeutet, dass es bei Vereinen aus dem
-  „EU/EWR-Ausland“ auf die Staatsangehörigkeit ihrer Mitglieder nicht ankommt.“ `eu_verein_mitglieder_egal` entfaltet dazu nur § 3 Abs 2
+* **VfGH 18. 6. 2019, G 299/2018** (ECLI:AT:VFGH:2019:G299.2018, VfSlg. 20.336): Das gleiche für Vereine: »Diese „Begünstigung“ bedeutet, dass es bei Vereinen aus dem
+  „EU/EWR-Ausland“ auf die Staatsangehörigkeit ihrer Mitglieder nicht ankommt.« `eu_verein_mitglieder_egal` entfaltet dazu nur § 3 Abs 2
   (ausgewiesen); der Rechtserwerb muss in Ausübung einer der Grundfreiheiten erfolgen.
 
 ## Befunde

@@ -57,12 +57,12 @@ Abgefragt am 13. 12. 2026 (`ris.py judikatur "GVG Tir 1996 §11" --gericht Vwgh 
 `"GVG Tir 1996 §16"` und `"GVG Tir 1996 §14"` beim VwGH: je 0 Treffer; `"GVG Tir 1996 §23"` beim VwGH: 9 Treffer, darunter Ra 2024/11/0039 (ECLI …L11, § 23 Abs 2 lit f
 mit § 11; der Rechtssatz …L11 ist nicht gelesen), zur Frist des § 23 Abs 1 selbst nichts gelesen).
 
-* **VwGH 27. 5. 2025, Ra 2024/11/0039** (ECLI:AT:VWGH:2025:RA2024110039.L06, Normen §§ 9, 11 TGVG): „Ebenso wenig wie die ausnahmsweise Erklärungsfreiheit eines
+* **VwGH 27. 5. 2025, Ra 2024/11/0039** (ECLI:AT:VWGH:2025:RA2024110039.L06, Normen §§ 9, 11 TGVG): »Ebenso wenig wie die ausnahmsweise Erklärungsfreiheit eines
   nachfolgenden Rechtserwerbs eine bestehende Bebauungsverpflichtung und die bezüglich dieser Verpflichtung bereits laufende Frist gemäß § 11 TGVG unmittelbar
   berührt, kann eine gemäß § 9 Abs. 1 TGVG bestehende Erklärungspflicht eines nachfolgenden Rechtserwerbs, der nicht der Ausnahmebestimmung des § 10 TGVG
-  unterliegt, Einfluss auf eine bereits bestehende Bebauungsverpflichtung und den betreffenden Fristenlauf haben.“ Und (ECLI …L07): Dem Gesetz kann nicht entnommen
-  werden, „dass im Fall von mehreren „parallelen“ Verpflichtungserklärungen durch die jeweils zeitlich letzte Erklärung ein Neubeginn aller Fristen im Sinn von § 11
-  TGVG erfolgen würde.“ Das Modell rechnet deshalb die Frist je Verpflichtung aus ihren eigenen Daten und kennt keine Wechselwirkung
+  unterliegt, Einfluss auf eine bereits bestehende Bebauungsverpflichtung und den betreffenden Fristenlauf haben.« Und (ECLI …L07): Dem Gesetz kann nicht entnommen
+  werden, »dass im Fall von mehreren „parallelen“ Verpflichtungserklärungen durch die jeweils zeitlich letzte Erklärung ein Neubeginn aller Fristen im Sinn von § 11
+  TGVG erfolgen würde.« Das Modell rechnet deshalb die Frist je Verpflichtung aus ihren eigenen Daten und kennt keine Wechselwirkung
   zwischen zwei Verpflichtungen (Bauart, kein eigener Satz).
 
 ## Befunde
@@ -88,7 +88,7 @@ offen, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt; beide verschieben ein Ende am
 (`rechtzeitigAvgOderArt5`). Bei **Bebauungs-, Vorlage- und Evaluierungsfrist** ist offen, ob überhaupt verschoben wird
 (`rechtzeitigMitOderOhneVerschiebung`: bis zum rechnerischen Ende `ja`, nach dem verschobenen `nein`, dazwischen `offen`). (2) Die nicht
 eingerechneten Zeiträume des § 11 Abs 2 verlängern die Frist um ihre Gesamtzahl an Tagen (`plusTage`); der Wortlaut sagt nur „nicht
-einzurechnen“. (3) § 16 Abs 2: „sechs Monate nach Rechtskraft … noch anhängig“ heißt im Modell: Der Abschluss liegt nicht vor dem
+einzurechnen“. (3) § 16 Abs 2: ‚sechs Monate nach Rechtskraft … noch anhängig‘ heißt im Modell: Der Abschluss liegt nicht vor dem
 rechnerischen Ende der sechs Monate (ein Abschluss genau an diesem Tag verlängert, `vorlage_grenze`). (4) § 14 Abs 2 lit b: „8 v. H.
 übersteigt“ ist echt größer (`100 * (fws + neu) > 8 * wohnungen`); Zahlen sind Eingaben der Zählung und der Verordnung.
 
