@@ -183,7 +183,8 @@ theorem lesart_insgesamt_unterscheidet :
     istGrossschadensereignis ⟨480, 101⟩ = true ∧ istGrossschadensereignisGleichzeitig 480 60 = false := by decide
 
 /-- Gegenlesart zu Lesart 2: Die acht Stunden beschreiben nur den Anlass; die Pauschale gäbe es für jeden Einsatztag eines
-    anerkannten Dienstnehmers beim Ereignis, gleich wie lange er selbst im Einsatz war. -/
+    anerkannten Dienstnehmers beim Ereignis, gleich wie lange er selbst im Einsatz war. Vorausgesetzt ist dabei (Satz 1),
+    dass er an einem Tag des Ereignisses acht Stunden erreicht hat; das prüft die Funktion nicht. -/
 def zuschussfaehigOhneEigeneDauer (t : Einsatztag) : Bool :=
   zuschussfaehig { t with eigeneDauerMinuten := 480 }
 

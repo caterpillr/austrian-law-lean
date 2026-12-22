@@ -144,6 +144,12 @@ theorem sonstige_last_ohne_zustimmung_belastet (r m : Bool) :
     (Last.mk r m false .sonstige).giltAlsBelastung = true := by
   cases r <;> cases m <;> rfl
 
+/-- **Satz (Abs 5 Z 1 und 2 bei einer anderen Dienstbarkeit):** Z 1 nimmt sie aus der Belastung aus, die Mitübertragung nach Z 2
+    (nur Grunddienstbarkeiten) nicht. -/
+theorem andere_dienstbarkeit_nur_z1 :
+    (Last.mk true false false .andereDienstbarkeit).giltAlsBelastung = false ∧
+    (Last.mk false true false .andereDienstbarkeit).giltAlsBelastung = true := by decide
+
 /-- § 13 Abs 4 Satz 1 („belasteten Grundbuchskörper“) in Verbindung mit Abs 5: Der Grundbuchskörper ist belastet, wenn mindestens eine
     seiner Lasten als Belastung gilt. -/
 def belastet (lasten : List Last) : Bool := lasten.any Last.giltAlsBelastung

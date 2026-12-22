@@ -45,8 +45,8 @@ open JournG.Kuendigung in
     Monate Kündigungsfrist. Muss der Insolvenzverwalter diese sechs Monate einhalten, wenn er nach § 25 Abs 1 IO kündigt?
     **Antwort:** Nein, nach der Lesart des Modells: § 25 Abs 1 IO nennt die gesetzliche, die kollektivvertragliche und eine vereinbarte
     **kürzere** Frist; das sind hier die drei Monate des § 4 JournG (angenommen: kein Kollektivvertrag mit längerer Frist, das
-    Arbeitsverhältnis ist angetreten, der Zeitraum der Z 1 bis 3 gewahrt und die Zeitungsunternehmung wird nicht aufgelassen; sonst sechs
-    Monate nach § 10 JournG). Den Schaden kann die Redakteurin als Insolvenzforderung
+    Arbeitsverhältnis ist angetreten, der Zeitraum der Z 1 bis 3 gewahrt und die Zeitungsunternehmung wird nicht aufgelassen; bei einer
+    Auflassung sind es sechs Monate nach § 10 JournG). Den Schaden kann die Redakteurin als Insolvenzforderung
     verlangen (§ 25 Abs 2 IO, nicht modelliert). -/
 theorem frage_insolvenzverwalter_frist : fristInsolvenzverwalter false none (some 6) .offen 3 = some 3 := by decide
 

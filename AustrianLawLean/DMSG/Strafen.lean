@@ -91,7 +91,8 @@ ist Ermessen und nicht modelliert; das Modell gibt nur den Rahmen an.
   Bewilligung stellt es nie ein Delikt der Suche fest (die Berichtspflicht nach § 10 Abs 9, Abs 4 Z 6, und die
   Fundmeldung bleiben davon unberührt und sind nicht modelliert).
   `hoechstCent_schranken` gilt für alle Delikte.
-* **Verjährung nach Abs 9 (`verjaehrungAbs9`):** Abs 9 gilt nur für die Delikte der Abs 2 bis 5, für die Zerstörung
+* **Verjährung nach Abs 9 (`verjaehrungAbs9`):** Für vor dem 1. September 2024 beendete Taten sagt die Funktion
+  nur `altfallNichtModelliert` (`abs9_altfall_grenze`). Abs 9 gilt nur für die Delikte der Abs 2 bis 5, für die Zerstörung
   gibt die Funktion `none` (`abs9_nicht_fuer_zerstoerung`). Die Fristen des § 31 Abs 1 und 2 VStG laufen erst ab dem
   späteren der Tage, an denen das Bundesdenkmalamt Kenntnis erlangt hat und die schuldtragende Person ausgeforscht
   ist; fehlt eines von beiden, tritt nur die Höchstfrist ein (`ohne_kenntnis_nur_hoechstfrist`). Ein Verfahren kann
@@ -120,13 +121,13 @@ ist Ermessen und nicht modelliert; das Modell gibt nur den Rahmen an.
   schwere Sachbeschädigung, StGB).
 * Weitere Delikte des § 37 (Abs 2 Z 2 und 3, Abs 3 Z 1, Abs 4 Z 3, 4, 6 bis 8), Wertersatzstrafe (Abs 6),
   die Verjährung der Zerstörung (StGB), Übergangsrecht für Taten vor dem Inkrafttreten der Fassung
-  BGBl. I Nr. 41/2024 (die Beispiele nehmen Taten ab 2025), Vollstreckungsverjährung (§ 31 Abs 3 VStG), Verfall (Abs 3 Satz 2; ob er den Eigentumsanteil nach § 399 ABGB
+  BGBl. I Nr. 41/2024 (`altfallNichtModelliert`), Vollstreckungsverjährung (§ 31 Abs 3 VStG), Verfall (Abs 3 Satz 2; ob er den Eigentumsanteil nach § 399 ABGB
   verdrängt, ist offen), Verbleib der Gelder (Abs 10).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 37 DMSG, § 22 Abs 2 VStG | `nur_zerstoerung_gerichtlich`, `rangfolge_hoechstbetraege`, `fahrlaessig_nicht_nach_37`, `abs9_spaeter_als_vstg`, `hoechstfrist_endgueltig`, `geraetGesondert_offen_gdw`
+-- Modultabelle: § 37 DMSG, § 22 Abs 2 VStG | `nur_zerstoerung_gerichtlich`, `rangfolge_hoechstbetraege`, `fahrlaessig_nicht_nach_37`, `abs9_spaeter_als_vstg`
 
 namespace AustrianLawLean.DMSG.Strafen
 
@@ -293,6 +294,9 @@ inductive Verjaehrung where
   /-- Straferkenntnis nach dem rechnerischen Ende der fünf Jahre, aber nicht nach dem Ende mit nicht eingerechneten
       Zeiten und Verschiebung, und keine Frist des § 31 VStG abgelaufen (Lesart, siehe Kopf). -/
   | offen
+  /-- Tat vor dem 1. September 2024 beendet: Die frühere Fassung (§ 37 Abs 7, `NOR40152005`) schob nur die Frist
+      des § 31 Abs 2 VStG hinaus, und welche Fassung nach § 1 Abs 2 VStG gilt, ist nicht modelliert. -/
+  | altfallNichtModelliert
   deriving DecidableEq, Repr
 
 /-- § 37 Abs 9: Beginn der Fristen des § 31 Abs 1 und 2 VStG: erst wenn das Bundesdenkmalamt Kenntnis hat
@@ -325,6 +329,7 @@ def vstgAbgelaufen (k : Kalender) (beendet beginn : Datum) (nichtEingerechnet : 
 def verjaehrungAbs9 (k : Kalender) (d : Delikt) (beendet : Datum) (kenntnisBda ausgeforscht : Option Datum)
     (gehemmtVorBeginn gehemmtAbBeginn : Nat) (handlungen : List Tag) (erlassen : Tag) : Option Verjaehrung :=
   if d = .zerstoerung then none
+  else if beendet.toTag < (⟨2024, 9, 1⟩ : Datum).toTag then some .altfallNichtModelliert
   else
     let ende := hoechstfristEnde beendet
     if verschiebe k maxVerschiebung (ende + gehemmtVorBeginn + gehemmtAbBeginn) < erlassen then
@@ -347,16 +352,19 @@ theorem abs9_nicht_fuer_zerstoerung (k : Kalender) (d : Delikt) (b : Datum) (kb 
     · simp
     · split
       · simp
-      · split <;> simp
+      · split
+        · simp
+        · split <;> simp
 
 /-- Befund (§ 37 Abs 9 letzter Halbsatz): Nach dem spätesten in Betracht kommenden Ende (fünf Jahre,
     nicht eingerechnete Zeiten, dann Verschiebung) ist die Höchstfrist abgelaufen, gleichgültig wann das Bundesdenkmalamt Kenntnis
     erlangt hat und welche Verfolgungshandlungen es gab. -/
 theorem hoechstfrist_endgueltig (k : Kalender) (d : Delikt) (hd : d ≠ .zerstoerung) (b : Datum)
     (kb a : Option Datum) (m n : Nat) (hs : List Tag) (e : Tag)
+    (hneu : ¬ b.toTag < (⟨2024, 9, 1⟩ : Datum).toTag)
     (h1 : verschiebe k maxVerschiebung (hoechstfristEnde b + m + n) < e) :
     verjaehrungAbs9 k d b kb a m n hs e = some .hoechstfristAbgelaufen := by
-  simp [verjaehrungAbs9, hd, h1]
+  simp [verjaehrungAbs9, hd, hneu, h1]
 
 /-- Befund: Ist die Höchstfrist an einem Tag abgelaufen, dann auch an jedem späteren. -/
 theorem hoechstfrist_bleibt (k : Kalender) (d : Delikt) (b : Datum) (kb a : Option Datum) (m n : Nat)
@@ -364,11 +372,12 @@ theorem hoechstfrist_bleibt (k : Kalender) (d : Delikt) (b : Datum) (kb a : Opti
     (h : verjaehrungAbs9 k d b kb a m n hs e = some .hoechstfristAbgelaufen) :
     verjaehrungAbs9 k d b kb a m n hs e' = some .hoechstfristAbgelaufen := by
   have hd : d ≠ .zerstoerung := fun hz => by simp [verjaehrungAbs9, hz] at h
+  have hneu : ¬ b.toTag < (⟨2024, 9, 1⟩ : Datum).toTag := fun hz => by simp [verjaehrungAbs9, hd, hz] at h
   have hb : verschiebe k maxVerschiebung (hoechstfristEnde b + m + n) < e := by
     by_cases hc : verschiebe k maxVerschiebung (hoechstfristEnde b + m + n) < e
     · exact hc
     · exfalso
-      simp only [verjaehrungAbs9, hd, hc, ite_false] at h
+      simp only [verjaehrungAbs9, hd, hneu, hc, ite_false] at h
       split at h
       · rename_i v hv
         obtain ⟨bg, _, hbg⟩ := Option.bind_eq_some_iff.mp hv
@@ -378,7 +387,7 @@ theorem hoechstfrist_bleibt (k : Kalender) (d : Delikt) (b : Datum) (kb a : Opti
         · simp_all
         · split at hbg <;> simp_all
       · split at h <;> simp at h
-  exact hoechstfrist_endgueltig k d hd b kb a m n hs e' (Nat.lt_of_lt_of_le hb hle)
+  exact hoechstfrist_endgueltig k d hd b kb a m n hs e' hneu (Nat.lt_of_lt_of_le hb hle)
 
 /-- Befund (§ 37 Abs 9): Solange das Bundesdenkmalamt keine Kenntnis hat oder die schuldtragende Person nicht
     ausgeforscht ist, gibt es weder Verfolgungs- noch Strafbarkeitsverjährung; es bleibt die Höchstfrist. -/
@@ -397,7 +406,9 @@ theorem ohne_kenntnis_nur_hoechstfrist (k : Kalender) (d : Delikt) (b : Datum) (
   · simp
   · split
     · simp
-    · split <;> simp
+    · split
+      · simp
+      · split <;> simp
 
 /-- Befund (§ 37 Abs 9 gegen § 31 VStG allein), an einem Beispiel: Veränderung beendet am 1. Juni 2025, Kenntnis
     des Bundesdenkmalamtes am 1. März 2028, Person ausgeforscht am 1. März 2029, Verfolgungshandlung am 15. März
@@ -439,6 +450,12 @@ theorem abs9_dreijahresfrist :
       (some ⟨2026, 3, 2⟩) m n [tagNr 2026 4 1] e
     f 0 0 (tagNr 2029 3 2) = some .nichtVerjaehrt ∧ f 0 0 (tagNr 2029 3 3) = some .strafbarkeitsverjaehrt ∧
     f 30 0 (tagNr 2029 3 3) = some .strafbarkeitsverjaehrt ∧ f 0 30 (tagNr 2029 3 3) = some .nichtVerjaehrt := by
+  decide
+
+/-- Grenze des Übergangs: Beendigung am 31. August 2024 gibt keine Aussage, am 1. September 2024 gilt Abs 9. -/
+theorem abs9_altfall_grenze :
+    let f := fun b => verjaehrungAbs9 kalender2026 .veraenderung b none none 0 0 [] (tagNr 2026 6 1)
+    f ⟨2024, 8, 31⟩ = some .altfallNichtModelliert ∧ f ⟨2024, 9, 1⟩ = some .nichtVerjaehrt := by
   decide
 
 /-! ### Zusammentreffen der Verbote des § 10 -/

@@ -125,9 +125,10 @@ erkennbar sind). Alle unten genannten Rechtssätze sind im RIS im Wortlaut geles
   `fenster_grenzen`.
 
 **§ 13 Abs 3 Satz 2** (`Eingetragen.aufrechterhaltung`): „wenn“ nennt eine hinreichende Bedingung. Eine verneinte Gewährleistung allein
-ergibt `offen`; `nein` folgt nur aus einem feststehenden übrigen Grund nach § 14 (`aufrechterhaltung_nein_gdw`). „Der übrigen
+ergibt `offen`; `nein` folgt aus einem feststehenden übrigen Grund nach § 14, oder wenn Qualifikation und Gewährleistung
+beide verneint sind (`aufrechterhaltung_nein_gdw`). „Der übrigen
 Voraussetzungen“ liest das Modell als die Gründe des § 14 Abs 1 ohne die fachliche Qualifikation (**Lesart**). Für `ja` muss außerdem die
-Qualifikation nach § 9 (Feld `person`) bejaht sein: Ist sie offen oder verneint, bleibt das Ergebnis `offen`, weil § 14 Abs 1 bei einer
+Qualifikation nach § 9 (Feld `person`) bejaht sein: Ist sie offen, oder verneint bei nicht verneinter Gewährleistung, bleibt das Ergebnis `offen`, weil § 14 Abs 1 bei einer
 weggefallenen Voraussetzung streicht (**Lesart**).
 
 ## Nicht modelliert
@@ -434,24 +435,30 @@ def Eingetragen.uebrigeGruende (e : Eingetragen) (stichtag : Datum) : Wertung :=
 
 /-- § 13 Abs 3 Satz 2: Ist die Eintragung aufrechtzuerhalten? Der Satz nennt eine hinreichende Bedingung („ist aufrechtzuerhalten,
     wenn“): `ja`, wenn die Qualifikation durch Fortbildung weiter gewährleistet ist (Wertung `qualifikationGewaehrleistet`), feststeht,
-    dass kein übriger Grund vorliegt, und die Qualifikation nach § 9 (Feld `person`) bejaht ist (**Lesart**). `nein` nur, wenn ein übriger Grund nach § 14 feststeht; dann ist der Mediator nach § 14 Abs 1 zu
-    streichen. Sonst `offen`: Ist die Gewährleistung verneint, sagt Satz 2 nichts. Fehlt die Qualifikation nach § 9 (Feld `person`),
+    dass kein übriger Grund vorliegt, und die Qualifikation nach § 9 (Feld `person`) bejaht ist (**Lesart**). `nein`, wenn ein übriger Grund nach § 14 feststeht, oder wenn die Qualifikation nach § 9 und die
+    Gewährleistung beide verneint sind; dann ist der Mediator nach § 14 Abs 1 zu
+    streichen. Sonst `offen`: Ist nur die Gewährleistung verneint, sagt Satz 2 nichts. Fehlt die Qualifikation nach § 9 (Feld `person`),
     während die Fortbildung sie gewährleisten soll, gehen § 13 Abs 3 und § 14 Abs 1 auseinander, ebenfalls `offen`. -/
 def Eingetragen.aufrechterhaltung (e : Eingetragen) (stichtag : Datum) (qualifikationGewaehrleistet : Wertung) : Wertung :=
   if e.uebrigeGruende stichtag = .ja then .nein
+  else if e.person.qualifikation.fachlich = .nein ∧ qualifikationGewaehrleistet = .nein then .nein
   else if Wertung.und qualifikationGewaehrleistet
       (Wertung.und (Wertung.nicht (e.uebrigeGruende stichtag)) e.person.qualifikation.fachlich) = .ja then .ja
   else .offen
 
-/-- **Satz:** `nein` gibt Abs 3 im Modell genau dann, wenn ein übriger Grund nach § 14 feststeht; die verneinte Gewährleistung allein
+/-- **Satz:** `nein` gibt Abs 3 im Modell genau dann, wenn ein übriger Grund nach § 14 feststeht oder die
+    Qualifikation nach § 9 und ihre Gewährleistung beide verneint sind; die verneinte Gewährleistung allein
     macht kein `nein`. -/
 theorem aufrechterhaltung_nein_gdw (e : Eingetragen) (stichtag : Datum) (q : Wertung) :
-    e.aufrechterhaltung stichtag q = .nein ↔ e.uebrigeGruende stichtag = .ja := by
+    e.aufrechterhaltung stichtag q = .nein ↔
+      e.uebrigeGruende stichtag = .ja ∨ (e.person.qualifikation.fachlich = .nein ∧ q = .nein) := by
   unfold Eingetragen.aufrechterhaltung
   by_cases h : e.uebrigeGruende stichtag = .ja
   · simp [h]
-  · simp only [h, ite_false, iff_false]
-    split <;> simp
+  · by_cases hf : e.person.qualifikation.fachlich = .nein ∧ q = .nein
+    · simp [h, hf]
+    · simp only [h, hf, ite_false, or_self, iff_false]
+      split <;> simp
 
 /-- **Satz:** Wird nach dem Modell aufrechterhalten, ist nach § 14 Abs 1 nicht zu streichen. -/
 theorem aufrechterhaltung_ja_keine_streichung (e : Eingetragen) (stichtag : Datum) (q : Wertung)
@@ -484,7 +491,7 @@ theorem unter_fuenfzig_streichung_ja (e : Eingetragen) (stichtag : Datum) (h : e
     unfold Eingetragen.uebrigeGruende; rw [hf]
     cases (Wertung.nicht (Wertung.und (Wertung.ofBool (e.person.tatsachen stichtag)) e.person.vertrauenswuerdig)) <;>
       cases e.verstoss <;> rfl
-  exact (aufrechterhaltung_nein_gdw e stichtag w).2 hu
+  exact (aufrechterhaltung_nein_gdw e stichtag w).2 (Or.inl hu)
 
 /-- **Ausgänge der Streichung und Aufrechterhaltung:** Das Muster ist nicht zu streichen und aufrechtzuerhalten, wenn die
     Qualifikation gewährleistet ist; bei offener oder verneinter Gewährleistung bleibt die Aufrechterhaltung offen (Satz 2 ist nur hinreichend);
@@ -495,6 +502,7 @@ theorem streichung_ausgaenge :
     musterEingetragen.aufrechterhaltung ⟨2026, 12, 14⟩ .ja = .ja ∧
     musterEingetragen.aufrechterhaltung ⟨2026, 12, 14⟩ .offen = .offen ∧
     musterEingetragen.aufrechterhaltung ⟨2026, 12, 14⟩ .nein = .offen ∧
+    { musterEingetragen with person := { musterBewerber with qualifikation := { mediationsausbildung := .nein } } }.aufrechterhaltung ⟨2026, 12, 14⟩ .nein = .nein ∧
     { musterEingetragen with verstoss := .ja }.aufrechterhaltung ⟨2026, 12, 14⟩ .ja = .nein ∧
     { musterEingetragen with person := { musterBewerber with qualifikation := { mediationsausbildung := .nein } } }.aufrechterhaltung ⟨2026, 12, 14⟩ .ja = .offen ∧
     { musterEingetragen with person := { musterBewerber with qualifikation := {} } }.aufrechterhaltung ⟨2026, 12, 14⟩ .ja = .offen ∧

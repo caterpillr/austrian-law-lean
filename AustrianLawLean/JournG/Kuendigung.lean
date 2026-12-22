@@ -92,7 +92,7 @@ Zu § 25 IO abgefragt am 22. Dezember 2026 (`ris.py judikatur "IO §25" --gerich
   `insolvenzverwalter_beispiel`, nach der Lesart aus „vereinbarten kürzeren“ in § 25 Abs 1 IO): Bei drei Dienstjahren und sechs
   vereinbarten Monaten sind es für ihn drei, ohne Auflassung der Unternehmung; wird sie aufgelassen, sind es sechs (§ 10,
   `insolvenzverwalter_beispiel`).
-* **Von der Zählung des § 4 hängt die Frist genau zwischen dem fünften und dem vierzehnten vollendeten Jahr ab**
+* **Von der Zählung des § 4 hängt die gesetzliche Frist des § 4 genau zwischen dem fünften und dem vierzehnten vollendeten Jahr ab**
   (`feststehend_none_gdw`).
 
 * **Die gesetzliche Kündigungsfrist des § 4 wächst (nach der Lesart des Modells) um höchstens einen Monat pro Dienstjahr und ist nie kürzer als drei, nie länger als

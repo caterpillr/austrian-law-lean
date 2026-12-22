@@ -394,9 +394,10 @@ theorem nachVersicherbarkeit_grenzen (u : Ursache) (k : Bool) (s v : Nat) :
   split <;> omega
 
 /-- **Teilweise versicherbar:** Von 10 000 Euro Hagelschaden an Kulturen waren 6 000 Euro versicherbar: 4 000 Euro bleiben; beim
-    Hochwasser im Wohnhaus bleibt alles. -/
+    Hochwasser im Wohnhaus bleibt alles, ebenso bei Kulturen mit einer Ursache außerhalb des Versicherbarkeitssatzes. -/
 theorem nachVersicherbarkeit_beispiel :
-    nachVersicherbarkeitCent .hagel true 1000000 600000 = 400000 ∧ nachVersicherbarkeitCent .hochwasser false 1000000 600000 = 1000000 := by
+    nachVersicherbarkeitCent .hagel true 1000000 600000 = 400000 ∧ nachVersicherbarkeitCent .hochwasser false 1000000 600000 = 1000000 ∧
+    nachVersicherbarkeitCent .hochwasser true 1000000 600000 = 1000000 := by
   decide
 
 end AustrianLawLean.KatFG.Verteilung
