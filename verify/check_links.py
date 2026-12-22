@@ -2,11 +2,11 @@
 """Linkprüfung der gebauten Webseite (`web/dist`, Bau mit Astro): Jeder Link, jedes Bild, jedes Skript und jeder Stil einer
 HTML-Seite, der auf die eigene Seite zeigt, muss ein Ziel haben.
 
-    python3 verify/check_links.py VERZEICHNIS [--api-index TSV] [--basis /austrian-law-lean/]
+    python3 verify/check_links.py VERZEICHNIS [--api-index TSV] [--basis /]
 
 Geprüft wird je HTML-Seite (ohne `docs/`, `leanviz/` und `_astro/`, die Astro und doc-gen4 selbst erzeugen):
 
-* relative und wurzelrelative Ziele (`/austrian-law-lean/…`): die Datei gibt es (ein Verzeichnis mit `index.html`); ein
+* relative und wurzelrelative Ziele (`/…`): die Datei gibt es (ein Verzeichnis mit `index.html`); ein
   wurzelrelatives Ziel außerhalb von `--basis` ist ein Fehler (GitHub Pages liefert die Seite unter dieser Basis aus);
 * Anker (`seite.html#anker`, `#anker`): die Zielseite hat ein Element mit dieser `id` (oder `name`);
 * Ziele in der API-Dokumentation (`docs/<Modul>.html#<Name>`): liegt `docs/` im Verzeichnis (Bau in CI), müssen Datei und
@@ -175,7 +175,7 @@ def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("verzeichnis", type=Path)
     p.add_argument("--api-index", type=Path, default=None)
-    p.add_argument("--basis", default="/austrian-law-lean/")
+    p.add_argument("--basis", default="/")
     a = p.parse_args(argv)
     if not a.verzeichnis.is_dir() or not (a.verzeichnis / "index.html").is_file():
         print(f"FEHLER: {a.verzeichnis} ist keine gebaute Webseite (index.html fehlt)")

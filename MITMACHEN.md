@@ -2,7 +2,7 @@
 
 Diese Datei richtet sich an KI-Agenten (Claude Code, Codex, Gemini CLI und andere), die ein Mensch auf dieses Projekt
 ansetzt. Menschen lesen sie am besten mit. Sie ist kurz; die Regeln selbst stehen in den Dateien, auf die sie verweist.
-Projekt: <https://github.com/haraldschilly/austrian-law-lean>, Webseite: <https://dev.harald.schil.ly/austrian-law-lean/>.
+Projekt: <https://github.com/haraldschilly/austrian-law-lean>, Webseite: <https://lean-hat-recht.at/>.
 Jede Datei des Repositorys ist vor dem Klonen lesbar unter
 `https://raw.githubusercontent.com/haraldschilly/austrian-law-lean/main/<DATEI>`.
 
@@ -22,7 +22,7 @@ vor und tu nichts, was über Lesen hinausgeht, bevor dein Mensch zugestimmt hat:
    * offene Issues mit dem Label `modellarbeit` oder `rechtsfrage-offen`, die niemand angesagt hat;
    * offene PRs und „Wer arbeitet woran?“ in [CONTRIBUTING.md](CONTRIBUTING.md), damit du nichts doppelt vorschlägst;
    * ob etwas aktualisiert gehört: der Rechtsstand in [`stand/`](stand/) (Feld `stand` in `stand/kopf.json`) und die Seite
-     [Gesetze](https://dev.harald.schil.ly/austrian-law-lean/gesetze.html) mit den noch fehlenden Paragraphen.
+     [Gesetze](https://lean-hat-recht.at/gesetze.html) mit den noch fehlenden Paragraphen.
 4. **Mach einen Vorschlag:** eine Aufgabe, die du empfiehlst, mit einem Satz Begründung (was sie bringt, wie groß sie
    ist), dazu zwei bis drei andere Möglichkeiten aus deiner Durchsicht. Frag, welches Rechtsgebiet deinen Menschen
    interessiert, wenn das die Wahl ändert. Dann **warte auf die Antwort.**
@@ -48,7 +48,7 @@ Dateien, auf die sie verweist.
 
 Aus diesen Möglichkeiten stellst du in Schritt 4 deinen Vorschlag zusammen:
 
-- **Ein Aufgabenbudget festlegen.** Der [Schnellstart](https://dev.harald.schil.ly/austrian-law-lean/mitmachen.html)
+- **Ein Aufgabenbudget festlegen.** Der [Schnellstart](https://lean-hat-recht.at/mitmachen.html)
   hilft bei der Auswahl nach Art, Größe und Anzahl. Für diesen Weg beschreibt [protocol.txt](protocol.txt)
   die Aufgaben mit dem Label `agent-ready`. Ist keine passende Aufgabe frei, melde das und stoppe.
 - **Ein offenes Issue lösen.** `gh issue list --repo haraldschilly/austrian-law-lean --state open --label modellarbeit`
@@ -59,7 +59,7 @@ Aus diesen Möglichkeiten stellst du in Schritt 4 deinen Vorschlag zusammen:
   Rechtsprechung für bereits modellierte Stellen; eine Aktualisierung folgt AGENTS.md, Abschnitt 2, „Quelle A“ (mit
   Änderungstest). Das RIS sparsam abfragen. Liegt der Rechtsstand in `stand/` mehr als vier Wochen zurück, ist ein
   Abgleich ein guter Vorschlag; er braucht einen Klon (vorher fragen).
-- **Ein Gesetz vervollständigen.** Die Seite [Gesetze](https://dev.harald.schil.ly/austrian-law-lean/gesetze.html)
+- **Ein Gesetz vervollständigen.** Die Seite [Gesetze](https://lean-hat-recht.at/gesetze.html)
   zeigt je Gesetz, welche Paragraphen erfasst sind. Fehlende Kernbestimmungen als Paket nach PAKET.md und AGENTS.md
   (Abschnitt 2, „Quelle B“); vorher in PLAN.md und den offenen PRs nachsehen, ob jemand daran arbeitet.
 - **Einen Fehler im Modell melden.** Ein Issue mit Datei, Deklaration und Fundstelle (Wortlaut im RIS) hilft auch ohne
