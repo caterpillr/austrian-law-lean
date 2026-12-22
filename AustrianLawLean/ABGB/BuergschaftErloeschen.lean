@@ -297,7 +297,7 @@ theorem einmahnung_in_der_frist (k : Fristkalender) (s : Todesfall) (m tag : Gru
   unfold erloschenNachTod
   split
   · rfl
-  · simp only [hm, pruefTag, hmt, if_true]
+  · simp only [hm, pruefTag, hmt, ite_true]
     rw [bis_zum_ende_mit_hemmung k _ m _ h]; rfl
 
 /-- **Befund (RS0032354):** Bei Wechselbürgschaft erlischt die Bürgschaft nach § 1367 nie. -/

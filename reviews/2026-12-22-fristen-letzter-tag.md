@@ -55,6 +55,8 @@ Keine Frage und kein Fall benutzt eine der acht Definitionen; keine Antwort änd
 ## Prüfungen
 
 * `check_sources.sh --ohne-tests`: ohne Fehler.
-* `zitate.py` für die sieben Module: vier Zitate nicht gefunden, alle aus den Parlamentsmaterialien im Kopf von `EKEG/Eigenkapitalersatz` und schon vorher dort.
+* `zitate.py` für die sieben Module: vier Zitate nicht gefunden, alle aus den Parlamentsmaterialien im Kopf von `EKEG/Eigenkapitalersatz` und schon vorher dort. Sie sind an den PDFs des Parlaments nachgelesen und stimmen wörtlich.
 * `stellen.py --streng` und `hinweise.py`: keine Meldung zu den sieben Modulen. Insgesamt meldet `stellen.py` 131 Fehler (fehlende Texte im örtlichen Zwischenspeicher), `hinweise.py` 12 Fehler in anderen Modulen.
-* Bau und Mutation: noch nicht gelaufen.
+* Bau der sieben Module und ihrer direkten Aufrufer (elf Module, `--wfail`), nach dem Merge von main (2e4dc956): grün.
+* `mutiere.py` für die geänderten Definitionen: 51 Mutanten, 50 gültig, alle getötet.
+* Nicht gelaufen: Gate, voller Build, Link-Check der Webseite.
