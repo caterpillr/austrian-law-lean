@@ -1,5 +1,3 @@
-import AustrianLawLean.Grundlagen.Lebensalter
-
 /-!
 # Landtagswahl: Wahlzahl und Sperrklausel (gemeinsam für Salzburg, Tirol und Kärnten)
 
@@ -25,24 +23,25 @@ Entscheidung zu einer Wahlzahl-Lesart dieser Länder. Die Modelle dieser Datei s
 
 ## Befunde
 
-* **Zwei Wahlzahlen für denselben Wahlkreis (`tirol_mehr_mandate`):** Bei 1 000 gültigen Stimmen und 3 Mandaten ergibt die
-  Tiroler Formel `wahlzahlTirol` 286, die Salzburger und Kärntner Formel `wahlzahlInJedemFall` 334. Eine Partei mit 290
-  Stimmen erhält in Tirol ein Mandat, in Salzburg und Kärnten keines (Beispiel mit denselben Stimmen).
-* **Zwei Wortlaute, zwei Formeln (`wahlzahl_lesarten_verschieden`):** Salzburg und Kärnten erhöhen den Quotienten in jedem
-  Fall, auch wenn die Division aufgeht (300 : 3 ergibt 101, nicht 100). Tirol erhöht nur bei Bruchzahlen. Das Modell führt
-  beide Formeln getrennt; sie stimmen überein, wenn die Division nicht aufgeht.
+* **Zwei Wahlzahlen für denselben Wahlkreis (`tirol_beispiel_ein_mandat`):** Bei 1 000 gültigen Stimmen und 3 Mandaten ergibt
+  die Tiroler Formel `wahlzahlTirol` 286, die Salzburger und Kärntner Formel `wahlzahlInJedemFall` 334. Eine Partei mit 290
+  Stimmen erhält im ersten Ermittlungsverfahren in Tirol ein Mandat, mit der anderen Wahlzahl keines. Über das zweite
+  Ermittlungsverfahren (Restmandate) sagt das nichts.
+* **„In jedem Fall“ gegen „bei Bruchzahlen“ (`glatte_teilung`):** Salzburg und Kärnten erhöhen den Quotienten auch dann, wenn
+  die Division aufgeht (300 : 3 ergibt 101). Tirol erhöht nur Bruchzahlen: Bei 350 Stimmen und 3 Mandaten ist
+  350 : 3,5 = 100, und die Wahlzahl bleibt 100.
+* **Die Tiroler Wahlzahl ist die kleinste ganze Zahl ab dem Quotienten (`wahlzahlTirol_kleinste`).**
 * **Die 5-Prozent-Grenze ist eine Grenze (`huerde_grenze`):** Genau 5 Prozent genügen (2 000 Stimmen gesamt, 100 für die
   Partei), 99 nicht. Mehr Stimmen schaden nie (`huerde_mono`). Die Hürde ist notwendig, nicht hinreichend: die weiteren
-  Voraussetzungen (Wahlvorschläge, § 92 Salzburg Eingang, § 82a Kärnten Abs 1) sind nicht modelliert.
+  Voraussetzungen (Wahlvorschläge, Salzburg § 92, Kärnten § 82a Abs 1) sind nicht modelliert.
 
 ## Annahmen (Lesarten)
 
-(1) Wahlzahl: Salzburg und Kärnten „in jedem Fall erhöhen“ als `S / M + 1` (`wahlzahlInJedemFall`). Die Formel
-`wahlzahlBruchzahl` (nur bei Bruchzahlen erhöhen) ist kein Wortlaut von Salzburg oder Kärnten; sie steht zum Vergleich mit
-Tirol. (2) Tirol: „um 0,5 vermehrte Zahl der Mandate“ als
-`2 S / (2 M + 1)`, aufgerundet. (3) Sperrklausel als `5 G ≤ 100 p` (mindestens 5 Prozent). (4) Die Mandatszahl eines Wahlkreises
-(`M`) ist eine Eingabe, nicht aus der Volkszählung berechnet, und mindestens 1. Für `M = 0` liefern die Formeln Zahlen ohne
-Bedeutung; das wird nicht abgefangen (Satz `wahlzahlInJedemFall_gt` setzt `0 < M` voraus).
+(1) Salzburg und Kärnten: „in jedem Fall erhöhen“ als `S / M + 1`, also auch bei aufgehender Division.
+(2) Tirol: „um 0,5 vermehrte Zahl der Mandate“ als `2 S / (2 M + 1)`, aufgerundet. (3) Sperrklausel als `5 G ≤ 100 p`
+(mindestens 5 Prozent). (4) Die Mandatszahl eines Wahlkreises ist eine Eingabe, nicht aus der Volkszählung berechnet. Bei
+unmöglichen Eingaben (keine Mandate, Wahlzahl null, keine gültigen Stimmen, Partei mit mehr Stimmen als gesamt) ist das
+Ergebnis `none`.
 
 ## Nicht modelliert
 
@@ -53,52 +52,91 @@ Landeswahlvorschlag (Salzburg § 92 Abs 1 Eingang).
 
 -/
 
+-- Modultabelle: §§ 87, 92 LTWO Salzburg, §§ 65, 68 TLWO, §§ 81, 82a K-LTWO: Wahlzahl und Fünf-Prozent-Hürde | `wahlzahlTirol_kleinste`, `huerde_mono`
+
 namespace AustrianLawLean.LTWO
 
-/-- Wahlzahl, Lesart „in jedem Fall erhöhen“ (Salzburg § 87 Abs 2, Kärnten § 81 Abs 2): `S / M + 1`. -/
-def wahlzahlInJedemFall (stimmen mandate : Nat) : Nat := stimmen / mandate + 1
-
-/-- Gegenlesart „nur Bruchzahlen erhöhen“ (Tirol-Wortlaut „bei Bruchzahlen“, aufgerundet): `⌈S / M⌉`. -/
-def wahlzahlBruchzahl (stimmen mandate : Nat) : Nat := (stimmen + mandate - 1) / mandate
+/-- Wahlzahl, Salzburg § 87 Abs 2 und Kärnten § 81 Abs 2 („in jedem Fall“ erhöhen): `S / M + 1`; `none` ohne Mandate. -/
+def wahlzahlInJedemFall (stimmen mandate : Nat) : Option Nat :=
+  if mandate = 0 then none else some (stimmen / mandate + 1)
 
 /-- Tirol § 65 Abs 1: Gesamtsumme durch die um 0,5 vermehrte Zahl der Mandate, also `S / (M + 1/2) = 2 S / (2 M + 1)`,
-aufgerundet. -/
-def wahlzahlTirol (stimmen mandate : Nat) : Nat :=
-  (2 * stimmen + (2 * mandate + 1) - 1) / (2 * mandate + 1)
+Bruchzahlen aufgerundet; `none` ohne Mandate. -/
+def wahlzahlTirol (stimmen mandate : Nat) : Option Nat :=
+  if mandate = 0 then none else some ((2 * stimmen + 2 * mandate) / (2 * mandate + 1))
 
 /-- Sperrklausel: Grundmandat oder mindestens 5 Prozent der gültigen Stimmen insgesamt (`5 G ≤ 100 p`).
-Salzburg § 92 Z 1 und 2, Tirol § 68 Abs 3, Kärnten § 82a Abs 1. -/
-def huerdeErfuellt (grundmandat : Bool) (gueltigGesamt parteiStimmen : Nat) : Bool :=
-  grundmandat || decide (5 * gueltigGesamt ≤ 100 * parteiStimmen)
+Salzburg § 92 Z 1 und 2, Tirol § 68 Abs 3, Kärnten § 82a Abs 1. `none` bei unmöglichen Eingaben. -/
+def huerdeErfuellt (grundmandat : Bool) (gueltigGesamt parteiStimmen : Nat) : Option Bool :=
+  if gueltigGesamt = 0 ∨ gueltigGesamt < parteiStimmen then none
+  else some (grundmandat || decide (5 * gueltigGesamt ≤ 100 * parteiStimmen))
 
 /-- Mandate einer Partei im ersten Verfahren: so viele, wie die Wahlzahl in ihrer Summe enthalten ist. -/
-def sitze (stimmen wahlzahl : Nat) : Nat := stimmen / wahlzahl
+def sitze (stimmen : Nat) (wahlzahl : Option Nat) : Option Nat :=
+  wahlzahl.bind fun w => if w = 0 then none else some (stimmen / w)
 
-/-- Mit der Wahlzahl `S / M + 1` gilt `S < M · W`, also ist `W` größer als der Anteil `S / M`. Dass die Summe aller
+/-- Salzburg und Kärnten: Es gilt `S < M · W`, also ist `W` größer als der Anteil `S / M`. Dass die Summe aller
 Parteisitze daraus unter `M` bleibt, ist hier nicht bewiesen. -/
-theorem wahlzahlInJedemFall_gt (stimmen mandate : Nat) (h : 0 < mandate) :
-    stimmen < mandate * wahlzahlInJedemFall stimmen mandate :=
-  Nat.lt_mul_div_succ stimmen h
+theorem wahlzahlInJedemFall_gt (stimmen mandate w : Nat) (h : wahlzahlInJedemFall stimmen mandate = some w) :
+    stimmen < mandate * w := by
+  unfold wahlzahlInJedemFall at h
+  split at h
+  · exact absurd h (by simp)
+  · rename_i hm
+    injection h with h
+    subst h
+    exact Nat.lt_mul_div_succ stimmen (Nat.pos_of_ne_zero hm)
 
-/-- Die Formeln unterscheiden sich, wenn die Division aufgeht: 300 : 3 ergibt 101 bzw. 100. -/
-theorem wahlzahl_lesarten_verschieden :
-    wahlzahlInJedemFall 300 3 = 101 ∧ wahlzahlBruchzahl 300 3 = 100 := by decide
+/-- Beispiel zu `wahlzahlInJedemFall_gt`. -/
+example : 1000 < 3 * 334 := wahlzahlInJedemFall_gt 1000 3 334 (by decide)
 
-/-- Tirol gibt in diesem Fall ein Mandat, Salzburg und Kärnten keines: Gesamtsumme 1 000 mit 3 Mandaten, Partei mit 290. -/
-theorem tirol_mehr_mandate :
-    sitze 290 (wahlzahlTirol 1000 3) = 1 ∧ sitze 290 (wahlzahlInJedemFall 1000 3) = 0 := by decide
+/-- Tirol: Die Wahlzahl `W` ist die kleinste ganze Zahl mit `S ≤ (M + 0,5) · W`, hier verdoppelt geschrieben. -/
+theorem wahlzahlTirol_kleinste (stimmen mandate w : Nat) (h : wahlzahlTirol stimmen mandate = some w) :
+    2 * stimmen ≤ (2 * mandate + 1) * w ∧ (2 * mandate + 1) * w < 2 * stimmen + (2 * mandate + 1) := by
+  unfold wahlzahlTirol at h
+  split at h
+  · exact absurd h (by simp)
+  · injection h with h
+    subst h
+    have h1 := Nat.div_add_mod (2 * stimmen + 2 * mandate) (2 * mandate + 1)
+    have h2 := Nat.mod_lt (2 * stimmen + 2 * mandate) (show 0 < 2 * mandate + 1 by omega)
+    omega
+
+/-- Beispiel zu `wahlzahlTirol_kleinste`. -/
+example : 2 * 1000 ≤ 7 * 286 ∧ 7 * 286 < 2 * 1000 + 7 := wahlzahlTirol_kleinste 1000 3 286 (by decide)
+
+/-- Geht die Teilung auf, erhöhen Salzburg und Kärnten trotzdem, Tirol nicht. -/
+theorem glatte_teilung :
+    wahlzahlInJedemFall 300 3 = some 101 ∧ wahlzahlTirol 350 3 = some 100 := by decide
+
+/-- Beispiel: 1 000 Stimmen, 3 Mandate, Partei mit 290: mit der Tiroler Wahlzahl ein Mandat im ersten Verfahren, mit der
+Salzburger und Kärntner Wahlzahl keines. -/
+theorem tirol_beispiel_ein_mandat :
+    sitze 290 (wahlzahlTirol 1000 3) = some 1 ∧ sitze 290 (wahlzahlInJedemFall 1000 3) = some 0 := by decide
 
 /-- Genau 5 Prozent genügen (2 000 gültige Stimmen, 100 für die Partei), 99 nicht. -/
 theorem huerde_grenze :
-    huerdeErfuellt false 2000 100 = true ∧ huerdeErfuellt false 2000 99 = false := by decide
+    huerdeErfuellt false 2000 100 = some true ∧ huerdeErfuellt false 2000 99 = some false := by decide
 
-/-- Grundmandat genügt auch ohne Prozente. -/
-theorem grundmandat_genuegt : huerdeErfuellt true 2000 0 = true := by decide
+/-- Grundmandat genügt auch unter 5 Prozent. -/
+theorem grundmandat_genuegt : huerdeErfuellt true 2000 20 = some true := by decide
 
-/-- Mehr Stimmen schaden nie: wer die Hürde nimmt, nimmt sie mit mehr Stimmen auch. -/
-theorem huerde_mono (g p q : Nat) (h : p ≤ q) (hh : huerdeErfuellt false g p = true) :
-    huerdeErfuellt false g q = true := by
-  simp only [huerdeErfuellt, Bool.false_or, decide_eq_true_eq] at hh ⊢
-  omega
+/-- Unmögliche Eingaben liefern kein Ergebnis. -/
+theorem unmoegliche_eingaben :
+    wahlzahlInJedemFall 100 0 = none ∧ wahlzahlTirol 100 0 = none ∧ huerdeErfuellt false 0 0 = none ∧
+      huerdeErfuellt true 100 101 = none ∧ sitze 0 (wahlzahlTirol 0 3) = none := by decide
+
+/-- Mehr Stimmen schaden nie: wer die Hürde ohne Grundmandat nimmt, nimmt sie mit mehr Stimmen auch. -/
+theorem huerde_mono (g p q : Nat) (h : p ≤ q) (hq : q ≤ g) (hh : huerdeErfuellt false g p = some true) :
+    huerdeErfuellt false g q = some true := by
+  unfold huerdeErfuellt at hh ⊢
+  split at hh
+  · exact absurd hh (by simp)
+  · rw [ite_eq_right (by omega)]
+    simp only [Bool.false_or, Option.some.injEq, decide_eq_true_eq] at hh ⊢
+    omega
+
+/-- Beispiel zu `huerde_mono`. -/
+example : huerdeErfuellt false 2000 150 = some true := huerde_mono 2000 100 150 (by decide) (by decide) (by decide)
 
 end AustrianLawLean.LTWO

@@ -22,47 +22,66 @@ am 15. März 2026 bei der Landtagswahl wählen?
 theorem frage_sbg_wahlalter_am_wahltag :
     wahlberechtigt { mustPerson with geburt := ⟨2010, 3, 15⟩ } ⟨2026, 3, 15⟩ = true := by decide
 
-open AustrianLawLean.SbgLTWO in
-/-- **Frage:** Ein Salzburger wurde zu sieben Monaten unbedingter Freiheitsstrafe verurteilt. Die Sechs-Monats-Frist läuft noch.
-Ist er am Wahltag wählbar?
-    **Antwort:** Nein, eine nicht bedingte Strafe von mehr als sechs Monaten schließt von der Wählbarkeit aus (§ 37 Abs 1
-LTWO 1998), solange die Frist noch läuft. Nach sechs Monaten (Tatsache) ist er wieder wählbar. -/
-theorem frage_sbg_sieben_monate_nicht_waehlbar :
-    waehlbar (verurteiltPerson (.unbedingt 7)) ⟨2026, 3, 15⟩ = false := by decide
+open AustrianLawLean.SbgLTWO AustrianLawLean.LTWO in
+/-- **Frage:** Ein österreichischer Staatsbürger über 18 mit Hauptwohnsitz in Salzburg wurde von einem inländischen Gericht
+wegen einer vorsätzlichen, von Amts wegen zu verfolgenden Tat rechtskräftig zu sechs Monaten und einem Tag unbedingter
+Freiheitsstrafe verurteilt. Der Ausschluss läuft noch, die Rechtsfolgen sind weder erloschen noch nachgesehen. Ist er
+wählbar?
+    **Antwort:** Nein. Die Strafe übersteigt sechs Monate (§ 37 Abs 1 und Abs 2 Z 1 LTWO 1998). Wann der Ausschluss endet,
+ist Tatsache im Modell. -/
+theorem frage_sbg_sechs_monate_und_ein_tag :
+    waehlbar (verurteiltPerson (strafe .unbedingt 6 1)) ⟨2026, 3, 15⟩ = .nein := by decide
+
+open AustrianLawLean.SbgLTWO AustrianLawLean.LTWO in
+/-- **Frage:** Derselbe Salzburger, aber acht Monate, davon ein Teil bedingt nachgesehen, nicht wegen Korruption. Ist er
+wählbar?
+    **Antwort:** Offen. § 37 nennt nur nicht bedingt und bedingt nachgesehene Freiheitsstrafen. -/
+theorem frage_sbg_teilbedingt_offen :
+    waehlbar (verurteiltPerson (strafe .teilbedingt 8)) ⟨2026, 3, 15⟩ = .offen := by decide
 
 open AustrianLawLean.TirLTWO in
-/-- **Frage:** Eine Tirolerin lebt seit 24 Monaten in Deutschland; ihren Hauptwohnsitz in Tirol hatte sie vor dem Wegzug. Darf
-sie bei der Landtagswahl wählen, und darf sie sich aufstellen lassen?
-    **Antwort:** Ja, sie darf wählen (§ 2 Abs 1 lit b TLWO 2017, bis zehn Jahre); nein, sie ist nicht wählbar (§ 3 verlangt
-den Hauptwohnsitz in Tirol). -/
+/-- **Frage:** Eine österreichische Staatsbürgerin über 18, nicht ausgeschlossen, lebt seit 24 Monaten in Deutschland; ihren
+Hauptwohnsitz hatte sie vor dem Wegzug in Tirol, in Tirol hat sie keinen mehr. Darf sie bei der Landtagswahl wählen, und
+darf sie sich aufstellen lassen?
+    **Antwort:** Ja, sie darf wählen (§ 2 Abs 1 lit b TLWO 2017, höchstens zehn Jahre); nein, sie ist nicht wählbar (§ 3
+verlangt den Hauptwohnsitz in Tirol). -/
 theorem frage_tir_auslaender_wahlrecht_ohne_wahlbarkeit :
-    wahlberechtigt (auslandPerson 24) ⟨2026, 3, 15⟩ = true ∧ waehlbar (auslandPerson 24) ⟨2026, 3, 15⟩ = false := by
+    wahlberechtigt (auslandPerson 24) ⟨2026, 3, 15⟩ = true ∧ waehlbar (auslandPerson 24) ⟨2026, 3, 15⟩ = .nein := by
   decide
 
 open AustrianLawLean.KtnLWO in
-/-- **Frage:** Ein Kärntner hat am Stichtag seinen Hauptwohnsitz in Wien (er zog vor dem Stichtag weg). Darf er bei der
-Kärntner Landtagswahl wählen?
-    **Antwort:** Nein, der Wortlaut des § 17 Abs 1 K-LTWO verlangt einen Hauptwohnsitz in Kärnten; einen Auslandsfall nennt
-§ 17 nicht. Ob eine andere Vorschrift das ändert, ist nicht gelesen. -/
+/-- **Frage:** Ein österreichischer Staatsbürger über 16 ist nicht vom Wahlrecht ausgeschlossen; er zog vor dem Stichtag von
+Kärnten nach Wien. Darf er bei der Kärntner Landtagswahl wählen?
+    **Antwort:** Nein, § 17 Abs 1 K-LTWO verlangt den Hauptwohnsitz in Kärnten und nennt keinen Auslandsfall (Lesart: die
+Aufzählung ist abschließend). -/
 theorem frage_ktn_wegzug_kein_wahlrecht :
     wahlberechtigt { mustPerson with hauptwohnsitzKaernten := false } ⟨2026, 3, 15⟩ = false := by decide
+
+open AustrianLawLean.KtnLWO in
+/-- **Frage:** Ein österreichischer Staatsbürger über 18 ohne Verurteilung zieht erst nach dem Stichtag, aber vor der Wahl
+nach Kärnten. Ist er zum Kärntner Landtag wählbar?
+    **Antwort:** Offen. § 39 Abs 1 bindet die Staatsbürgerschaft ausdrücklich an den Stichtag, beim Hauptwohnsitz ist der
+Zeitpunkt nicht eindeutig. -/
+theorem frage_ktn_zuzug_nach_stichtag_offen :
+    waehlbar { mustPerson with hauptwohnsitzKaernten := false } ⟨2026, 3, 15⟩ = .offen := by decide
 
 /-! ## Landtagswahl: Wahlzahl und Hürde -/
 
 open AustrianLawLean.LTWO in
 /-- **Frage:** In einem Tiroler Wahlkreis mit 1 000 gültigen Stimmen und 3 Mandaten erreicht eine Partei 290 Stimmen. Erhält
-sie ein Mandat?
+sie im ersten Ermittlungsverfahren ein Mandat?
     **Antwort:** Ja. Die Tiroler Wahlzahl ist 286 (durch die um 0,5 vermehrte Zahl der Mandate geteilt, § 65 Abs 1 TLWO 2017).
-Mit der Salzburger und Kärntner Formel (334) erhielte die Partei kein Mandat. -/
+Mit der Formel von Salzburg und Kärnten (334) erhielte sie in diesem Verfahren keines. -/
 theorem frage_tirol_wahlzahl_ein_mandat :
-    sitze 290 (wahlzahlTirol 1000 3) = 1 ∧ sitze 290 (wahlzahlInJedemFall 1000 3) = 0 := by decide
+    sitze 290 (wahlzahlTirol 1000 3) = some 1 ∧ sitze 290 (wahlzahlInJedemFall 1000 3) = some 0 := by decide
 
 open AustrianLawLean.LTWO in
 /-- **Frage:** Eine Partei erreicht genau fünf Prozent der gültigen Stimmen (100 von 2 000), kein Grundmandat. Erfüllt sie die
-Hürde für die Restmandatsverteilung?
-    **Antwort:** Ja, die Hürde ist genommen (Kärnten § 82a Abs 1, Tirol § 68 Abs 3). Ob die weiteren Voraussetzungen, etwa
-gültige Wahlvorschläge, erfüllt sind, ist nicht geprüft. Bei 99 Stimmen wäre die Hürde nicht genommen. -/
+Prozenthürde für die Restmandatsverteilung?
+    **Antwort:** Ja, die Hürde ist genommen (Kärnten § 82a Abs 1, Tirol § 68 Abs 3, Salzburg § 92). Ob die weiteren
+Voraussetzungen, etwa gültige Wahlvorschläge, erfüllt sind, ist nicht geprüft. Bei 99 Stimmen wäre die Hürde nicht
+genommen. -/
 theorem frage_huerde_fuenf_prozent :
-    huerdeErfuellt false 2000 100 = true := by decide
+    huerdeErfuellt false 2000 100 = some true ∧ huerdeErfuellt false 2000 99 = some false := by decide
 
 end AustrianLawLean.Fragen.Landtagswahl
