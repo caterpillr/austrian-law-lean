@@ -63,21 +63,21 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **ErläutRV 124 BlgNR XXII. GP** (Gesellschafts- und Insolvenzrechtsänderungsgesetz 2003, mit dem das EKEG
   erlassen wurde; https://www.parlament.gv.at/dokument/XXII/I/124/imfname_004687.pdf, gescanntes PDF),
-  „Zu § 14“, S. 19 f (gedruckte Seitenzahlen; PDF-Seiten 12 f von 26): „Solange die Gesellschaft zahlungsunfähig oder überschuldet ist oder
+  „Zu § 14“, S. 19 f (gedruckte Seitenzahlen; PDF-Seiten 12 f von 26): ‚Solange die Gesellschaft zahlungsunfähig oder überschuldet ist oder
   Reorganisationsbedarf besteht oder ein solcher Zustand durch Rückzahlung des Eigenkapital ersetzenden
-  Kredits wieder eintreten würde, also bis zur Sanierung, sind Eigenkapital ersetzende Kredite "gesperrt".“
-  S. 20 (PDF-Seite 13): „Kommt es zu einem Insolvenzverfahren und wird dies nach einem bestätigten (Zwangs)Ausgleich
+  Kredits wieder eintreten würde, also bis zur Sanierung, sind Eigenkapital ersetzende Kredite "gesperrt".‘
+  S. 20 (PDF-Seite 13): ‚Kommt es zu einem Insolvenzverfahren und wird dies nach einem bestätigten (Zwangs)Ausgleich
   aufgehoben, so ist dadurch in der Regel auch die Krise behoben. Dies soll jedoch nicht dazu führen, dass
   die Gläubiger aus Eigenkapital ersetzenden Krediten gegenüber Konkursgläubigern bevorzugt werden, deren
   Forderungen gekürzt wurden. Deshalb beschränkt Satz 1 in diesen Fällen die Forderung aus einem Eigenkapital
-  ersetzenden Kredit auf die Zwangsausgleichs- beziehungsweise Ausgleichsquote.“
-* **Dieselben Erläuterungen, „Zu § 23a“ der Ausgleichsordnung**, S. 25 f (PDF-Seiten 18 f; der Satz steht auf S. 26): „Wird der Ausgleich aufgehoben und
+  ersetzenden Kredit auf die Zwangsausgleichs- beziehungsweise Ausgleichsquote.‘
+* **Dieselben Erläuterungen, „Zu § 23a“ der Ausgleichsordnung**, S. 25 f (PDF-Seiten 18 f; der Satz steht auf S. 26): ‚Wird der Ausgleich aufgehoben und
   ist die Gesellschaft saniert, so können nach den §§ 14 f EKEG Forderungen aus Eigenkapital ersetzenden
-  Leistungen wieder geltend gemacht werden; jedoch wirkt sich die Kürzung im Ausgleich auch auf sie aus.“
+  Leistungen wieder geltend gemacht werden; jedoch wirkt sich die Kürzung im Ausgleich auch auf sie aus.‘
 * **ErläutRV 771 BlgNR XXIV. GP** (Insolvenzrechtsänderungs-Begleitgesetz, Erläuterungen, 4. Abschnitt
-  „Justiz“, „Allgemeines“, S. 6, zugleich PDF-Seite 6 von 14; https://www.parlament.gv.at/dokument/XXIV/I/771/fname_188881.pdf): „Soweit
+  „Justiz“, „Allgemeines“, S. 6, zugleich PDF-Seite 6 von 14; https://www.parlament.gv.at/dokument/XXIV/I/771/fname_188881.pdf): ‚Soweit
   die einzelnen Änderungen im Folgenden nicht im Einzelnen erläutert sind, handelt es sich um bloße
-  terminologische Anpassungen ohne weiteren Erklärungsbedarf.“ Art. 30 (EKEG) wird dort nicht im Einzelnen
+  terminologische Anpassungen ohne weiteren Erklärungsbedarf.‘ Art. 30 (EKEG) wird dort nicht im Einzelnen
   erläutert.
 * **Umsetzung:** `rueckforderbar` folgt diesen Erläuterungen: Bis zur Sanierung ist ein Eigenkapital
   ersetzender Kredit ganz gesperrt, auch nach einem bestätigten Sanierungsplan; nach der Sanierung ist er
@@ -127,8 +127,8 @@ Entscheidungstexten `'§ 14 Abs 3 EKEG'` (1 Treffer).
   `quote_grenze_rueckerstattung`).
 * **Verjährung (`kurz_verjaehrt_grenze`, `beispiele_verjaehrung`):** Eine Klage am letzten Tag der fünf Jahre
   nach der Zahlung ist rechtzeitig, erst am Tag danach ist verjährt. Fällt der letzte Tag auf einen Samstag,
-  Sonntag oder Feiertag, genügt der nächste Werktag (§ 903 Satz 3 ABGB, `NOR12018627`; für Verjährungsfristen
-  OGH RS0017550); der Karfreitag bleibt `offen`.
+  Sonntag oder Feiertag, genügt der nächste Werktag (Sonntag und Feiertag: § 903 Satz 3 ABGB, `NOR12018627`, für
+  Verjährungsfristen OGH RS0017550; auch Samstag: Art 5 EuFrÜb, `NOR12010626`); der Karfreitag bleibt `offen`.
 * **Kleine Beteiligungen sind frei (`beteiligung_unter_25_prozent_frei`):** Wer weder kontrolliert noch
   beherrschenden Einfluss hat und unter 25 % hält, ist kein Gesellschafter im Sinn des § 5 Abs 1; mit
   genau 25 % schon (`beteiligung_25_prozent_erfasst`).
@@ -136,7 +136,9 @@ Entscheidungstexten `'§ 14 Abs 3 EKEG'` (1 Treffer).
 **Annahmen:** (1) „Es sei denn, die Gesellschaft bedarf nicht der Reorganisation“ im § 2 Abs 1 Z 3 wird
 auf Z 3 bezogen (Parameter `keinReorganisationsbedarf`). (2) Zeiträume der Kredite in Tagen und Monaten, die
 Verjährung in Kalendertagen, Anteile in Promille. Ist eine Hemmung oder Unterbrechung behauptet, ist das
-Ergebnis nach den fünf Jahren `offen`; ebenso bei einer Zahlung vor dem 1. Jänner 2004 (§ 18 Abs 1). (3) Die Doppelbedingung des § 14 Abs 1 (nicht saniert; nach Sanierungsplan: soweit über der
+Ergebnis nach den fünf Jahren `offen`; ebenso bei einer Zahlung vor dem 1. Jänner 2004 (§ 18 Abs 1).
+Eine Klage wahrt die Frist nur, wenn sie gehörig fortgesetzt wird und Erfolg hat (§ 1497 ABGB, `NOR12019245`); das
+Modell setzt das voraus. (3) Die Doppelbedingung des § 14 Abs 1 (nicht saniert; nach Sanierungsplan: soweit über der
 Quote) liest das Modell mit den Materialien (Abschnitt „Materialien“) als zwei Sperren nebeneinander: Die
 erste gilt ganz und endet mit der Sanierung, die zweite begrenzt nach einem bestätigten Sanierungsplan die
 Forderung auch nach der Sanierung auf die Quote (`quote_begrenzt_auch_nach_sanierung`). Bis zum
@@ -384,7 +386,7 @@ theorem kurz_verjaehrt_grenze (k : Fristkalender) (zahlung klage : Grundlagen.Da
   · simp [kurzVerjaehrt, hz]
 
 /-- Befund (§ 14 Abs 3): Ist eine Hemmung oder Unterbrechung behauptet, meldet das Modell nie sicher „verjährt“. -/
-theorem hemmung_nie_sicher_verjaehrt (k : Fristkalender) (zahlung klage : Grundlagen.Datum) (kb : Bool) :
+theorem kurz_mit_hemmung_nie_verjaehrt (k : Fristkalender) (zahlung klage : Grundlagen.Datum) (kb : Bool) :
     kurzVerjaehrt k zahlung klage kb true ≠ .ja := by
   have h := mit_hemmung_nie_abgelaufen k (zahlung.plusJahre 5) klage
   unfold kurzVerjaehrt
@@ -473,7 +475,8 @@ theorem beispiele_rueckzahlungssperre :
 /-- Beispiele zur Verjährung. Zahlung am 10. 6. 2022: Klage am Donnerstag, 10. 6. 2027, nicht verjährt, am 11. 6. verjährt,
     bei behaupteter Hemmung `offen`, bei bewiesener Kenntnis greift die kurze Frist nicht. Zahlung am 14. 7. 2024, Ende
     am Samstag, 14. 7. 2029: am Montag, 16. 7., nicht verjährt, am 17. 7. verjährt. Zahlung am 26. 3. 2022, Ende am
-    Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`. Zahlung am 31. 12. 2003 `offen`, am 1. 1. 2004 gerechnet. -/
+    Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`. Zahlung am 31. 12. 2003 `offen`, am 1. 1. 2004 gerechnet.
+    Zahlung am 29. 2. 2024, Ende am Mittwoch, 28. 2. 2029: an diesem Tag nicht verjährt, am 1. 3. verjährt. -/
 theorem beispiele_verjaehrung :
     kurzVerjaehrt (argKalender .offen) ⟨2022, 6, 10⟩ ⟨2027, 6, 10⟩ false false = .nein ∧
     kurzVerjaehrt (argKalender .offen) ⟨2022, 6, 10⟩ ⟨2027, 6, 11⟩ false false = .ja ∧
@@ -483,7 +486,9 @@ theorem beispiele_verjaehrung :
     kurzVerjaehrt (argKalender .offen) ⟨2024, 7, 14⟩ ⟨2029, 7, 17⟩ false false = .ja ∧
     kurzVerjaehrt (argKalender .offen) ⟨2022, 3, 26⟩ ⟨2027, 3, 30⟩ false false = .offen ∧
     kurzVerjaehrt (argKalender .offen) ⟨2003, 12, 31⟩ ⟨2027, 6, 11⟩ false false = .offen ∧
-    kurzVerjaehrt (argKalender .offen) ⟨2004, 1, 1⟩ ⟨2027, 6, 11⟩ false false = .ja := by
+    kurzVerjaehrt (argKalender .offen) ⟨2004, 1, 1⟩ ⟨2027, 6, 11⟩ false false = .ja ∧
+    kurzVerjaehrt (argKalender .offen) ⟨2024, 2, 29⟩ ⟨2029, 2, 28⟩ false false = .nein ∧
+    kurzVerjaehrt (argKalender .offen) ⟨2024, 2, 29⟩ ⟨2029, 3, 1⟩ false false = .ja := by
   decide +kernel
 
 end AustrianLawLean.EKEG.Eigenkapitalersatz

@@ -45,7 +45,7 @@ Zu §§ 1284 bis 1287 stehen Wortlaut und die gelesene Rechtsprechung in keinem 
 * **§ 1286: Weder Gläubiger noch Kinder dürfen den Vertrag umstoßen (`keiner_darf_umstossen`); Gläubiger dürfen Befriedigung aus der Rente suchen, Kinder die Hinterlegung eines entbehrlichen Teils fordern (`rechte_beispiele`); die Hinterlegung übersteigt weder den entbehrlichen Teil noch den Unterhalt (`hinterlegung_hoechstens`), und ist null, wenn nichts entbehrlich ist (`hinterlegung_null`).**
 * **§ 1287: Nur zitiert.**
 
-**Annahmen:** (1) Die Tatsachen (Merkmale, Beträge in ganzen Cent, Vierteljahre) sind Eingaben ohne Voreinstellung. (2) Die Rate je Vierteljahr ist Eingabe; dass vier Raten die Jahresrente ergeben, ist Voraussetzung der Rechnung, nicht Rechtsfolge (`vier_raten_im_jahr`). (3) Das Vierteljahr zählt ab null: Rate 0 wird beim Beginn des Vierteljahrs 0 fällig; stirbt die Bezugsperson im Vierteljahr `q`, sind die Raten 0 bis `q` fällig geworden. Stirbt sie genau am Fälligkeitstag, ist offen, ob die Rate noch fällig wurde; das Modell nimmt sie als fällig. (4) Der entbehrliche Teil der Rente ist Rente minus eigener Bedarf, nie negativ (natürliche Subtraktion); die Hinterlegung ist höchstens der gebührende Unterhalt. (5) „Verjähren in drei Jahren“ (RS0122297) rechnet das Modell in Kalendertagen ab der Fälligkeit jeder Rate. Eine Klage am letzten Tag ist rechtzeitig, erst am Tag danach ist verjährt. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, ist die Klage am nächsten Werktag rechtzeitig (§ 903 Satz 3 ABGB, `NOR12018627`; für Verjährungsfristen OGH RS0017550; Rechnung in `Grundlagen.MaterielleFrist`); der Karfreitag bleibt `offen`. Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende `offen`.
+**Annahmen:** (1) Die Tatsachen (Merkmale, Beträge in ganzen Cent, Vierteljahre) sind Eingaben ohne Voreinstellung. (2) Die Rate je Vierteljahr ist Eingabe; dass vier Raten die Jahresrente ergeben, ist Voraussetzung der Rechnung, nicht Rechtsfolge (`vier_raten_im_jahr`). (3) Das Vierteljahr zählt ab null: Rate 0 wird beim Beginn des Vierteljahrs 0 fällig; stirbt die Bezugsperson im Vierteljahr `q`, sind die Raten 0 bis `q` fällig geworden. Stirbt sie genau am Fälligkeitstag, ist offen, ob die Rate noch fällig wurde; das Modell nimmt sie als fällig. (4) Der entbehrliche Teil der Rente ist Rente minus eigener Bedarf, nie negativ (natürliche Subtraktion); die Hinterlegung ist höchstens der gebührende Unterhalt. (5) „Verjähren in drei Jahren“ (RS0122297) rechnet das Modell in Kalendertagen ab der Fälligkeit jeder Rate. Eine Klage am letzten Tag ist rechtzeitig, erst am Tag danach ist verjährt. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, ist die Klage am nächsten Werktag rechtzeitig (Sonntag und Feiertag: § 903 Satz 3 ABGB, `NOR12018627`, für Verjährungsfristen OGH RS0017550; auch Samstag: Art 5 EuFrÜb, `NOR12010626`; Rechnung in `Grundlagen.MaterielleFrist`); der Karfreitag bleibt `offen`. Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende `offen`. Eine Klage wahrt die Frist nur, wenn sie gehörig fortgesetzt wird und Erfolg hat (§ 1497 ABGB, `NOR12019245`); das Modell setzt das voraus.
 
 ## Nicht modelliert
 
@@ -161,7 +161,7 @@ theorem verjaehrung_grenze (k : Fristkalender) (faelligkeit klage : Grundlagen.D
   rw [angefalleneBetraegeVerjaehrt, bis_zum_ende_mit_hemmung k _ klage h hk]; rfl
 
 /-- **Befund (RS0122297):** Ist eine Hemmung oder Unterbrechung behauptet, meldet das Modell nie sicher „verjährt“. -/
-theorem hemmung_nie_sicher_verjaehrt (k : Fristkalender) (faelligkeit klage : Grundlagen.Datum) :
+theorem raten_mit_hemmung_nie_verjaehrt (k : Fristkalender) (faelligkeit klage : Grundlagen.Datum) :
     angefalleneBetraegeVerjaehrt k faelligkeit klage true ≠ .ja := by
   have h := mit_hemmung_nie_abgelaufen k (faelligkeit.plusJahre 3) klage
   unfold angefalleneBetraegeVerjaehrt
@@ -169,14 +169,17 @@ theorem hemmung_nie_sicher_verjaehrt (k : Fristkalender) (faelligkeit klage : Gr
 
 /-- **Beispiele (RS0122297, Grenze beidseitig):** Rate fällig am 10. 6. 2024: Klage am Donnerstag, 10. 6. 2027, nicht verjährt, am 11. 6.
     verjährt, bei behaupteter Hemmung `offen`. Rate fällig am 14. 7. 2026, Ende am Samstag, 14. 7. 2029: am Montag, 16. 7., nicht verjährt, am
-    17. 7. verjährt. Rate fällig am 26. 3. 2024, Ende am Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`. -/
-theorem verjaehrung_beispiele :
+    17. 7. verjährt. Rate fällig am 26. 3. 2024, Ende am Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`.
+    Rate fällig am 29. 2. 2024, Ende am Sonntag, 28. 2. 2027: am Montag, 1. 3., nicht verjährt, am 2. 3. verjährt. -/
+theorem raten_verjaehrung_beispiele :
     angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 10⟩ false = .nein ∧
     angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 11⟩ false = .ja ∧
     angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 11⟩ true = .offen ∧
     angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 16⟩ false = .nein ∧
     angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 17⟩ false = .ja ∧
-    angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 30⟩ false = .offen := by
+    angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 30⟩ false = .offen ∧
+    angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2024, 2, 29⟩ ⟨2027, 3, 1⟩ false = .nein ∧
+    angefalleneBetraegeVerjaehrt (argKalender .offen) ⟨2024, 2, 29⟩ ⟨2027, 3, 2⟩ false = .ja := by
   decide +kernel
 
 /-! ## Gläubiger und Kinder (§ 1286 ABGB) -/

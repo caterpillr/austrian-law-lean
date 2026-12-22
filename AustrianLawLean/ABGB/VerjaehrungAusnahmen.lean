@@ -43,6 +43,7 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 * § 1473 Satz 2 („Begünstigungen der längeren Verjährungsfrist haben auch gegen andere, darin ebenfalls begünstigte Personen ihre Wirkung“) lässt offen, wessen Frist gegen wen gilt; dazu wurde kein Rechtssatz gefunden, das Modell bildet nur Satz 1 ab.
 * § 1481 sagt, Verbindlichkeiten aus dem Personenrecht „können nicht verjährt werden“; wie weit das für rückständige Unterhaltsbeträge gilt, sagt der Wortlaut nicht, § 1480 nennt „Unterhaltsbeiträge“ ausdrücklich als Forderungen von rückständigen jährlichen Leistungen. RS0034370 beschränkt die Unverjährbarkeit des Unterhalts auf den Anspruch, »soweit er sich auf die Zukunft bezieht«. Das Modell trennt `personenrecht` (nein) und `rueckstaendigerUnterhalt` (ja, § 1480).
 * § 1484 nennt „drey Gelegenheiten“; welche Gelegenheit zählt, ist in RS0034172 beantwortet (Möglichkeit und Anlass).
+* § 1484 verlangt, dass die drei Gelegenheiten „während der Verjährungszeit“ versäumt wurden. Ob das Recht noch verjährt, wenn die dritte Gelegenheit erst nach den dreißig Jahren kommt, ist nicht entschieden. OGH 10 Ob 33/21g (28. 7. 2022, `JJT_20220728_OGH0002_0100OB00033_21G0000_000`, Rz 46) sagt beides: Es könne sich »eine längere Verjährungszeit« ergeben, und die Verjährung sei erst vollendet, wenn der Berechtigte noch zwei weitere Möglichkeiten »innerhalb der Verjährungsfrist ungenutzt ließ«. Das Modell gibt in diesem Fall `offen` (`selten_beispiele`). Abfrage am 22. 12. 2026 in den Entscheidungstexten der Justiz: „§ 1484“ mit „Gelegenheiten“, 6 Treffer, die Stellen zu § 1484 gelesen.
 
 ## Befunde
 
@@ -53,7 +54,7 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 * **Frist für Begünstigte (`gesetzliche_frist_geht_vor`, `frist_40_nur_ohne_kuerzere_gesetzliche`, `lesarten_beguenstigte_weichen_nur_bei_gmbh_ab`, `gemeinschaft_beguenstigt`, `beguenstigt_traeger`):** Vierzig Jahre nur für begünstigte Personen und nur dort, wo das Gesetz keine kürzere Frist vorsieht (RS0126144: auch nicht die dreißig Jahre des § 1489 Satz 2); wer mit einer begünstigten Person in Gemeinschaft steht, ist ebenso begünstigt.
 * **Nicht-Leerheit:** `verjaehrbarkeit_beispiele`, `beguenstigung_beispiele` und `selten_beispiele` erreichen ja, nein und offen.
 
-**Annahmen:** (1) Alle Angaben sind Tatsachen als Eingabe; ob ein Anspruch personenrechtlich ist oder ein Recht „über seine Handlungen und über sein Eigenthum“ besteht, ordnet der Aufrufer ein. (2) § 1485 rechnet mit Jahren, § 1484 mit Kalendertagen; der Beginn der Frist ist Eingabe (RS0034271 nur zitiert). Zu § 1484: Eine Klage am letzten Tag ist rechtzeitig, erst am Tag danach ist verjährt. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, ist die Klage am nächsten Werktag rechtzeitig (§ 903 Satz 3 ABGB, `NOR12018627`; für Verjährungsfristen OGH RS0017550; Rechnung in `Grundlagen.MaterielleFrist`); der Karfreitag bleibt `offen`. Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende `offen`. Ob es genügt, das Recht erst am nächsten Werktag auszuüben statt zu klagen, ist nicht untersucht. Bei § 1484 setzt der Aufrufer die Verjährungszeit ein: dreißig Jahre, für begünstigte Personen vierzig (`jahre`); dass § 1485 Abs 1 auch hier verlängert, ist eine Folgerung aus dem Wortlaut „auch zur Verjährung, vierzig Jahre“. (3) „Begünstigte Person“ heißt im Modell: Fiskus, Kirche oder Gemeinde (Wortlaut § 1472) und, je nach Lesart, jede oder nicht jede juristische Person.
+**Annahmen:** (1) Alle Angaben sind Tatsachen als Eingabe; ob ein Anspruch personenrechtlich ist oder ein Recht „über seine Handlungen und über sein Eigenthum“ besteht, ordnet der Aufrufer ein. (2) § 1485 rechnet mit Jahren, § 1484 mit Kalendertagen; der Beginn der Frist ist Eingabe (RS0034271 nur zitiert). Zu § 1484: Eine Klage am letzten Tag ist rechtzeitig, erst am Tag danach ist verjährt. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, ist die Klage am nächsten Werktag rechtzeitig (Sonntag und Feiertag: § 903 Satz 3 ABGB, `NOR12018627`, für Verjährungsfristen OGH RS0017550; auch Samstag: Art 5 EuFrÜb, `NOR12010626`; Rechnung in `Grundlagen.MaterielleFrist`); der Karfreitag bleibt `offen`. Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende `offen`. Ob es genügt, das Recht erst am nächsten Werktag auszuüben statt zu klagen, ist nicht untersucht. Die Verjährungszeit des § 1484 folgt aus dem Träger des Rechts (`jahre`): dreißig Jahre, für begünstigte Personen vierzig; dass § 1485 Abs 1 auch hier verlängert, ist eine Folgerung aus dem Wortlaut „auch zur Verjährung, vierzig Jahre“. Nach 10 Ob 33/21g beginnt sie mit der ersten konkreten Möglichkeit, das Recht auszuüben; der Tag ist Eingabe. Eine Klage wahrt die Frist nur, wenn sie gehörig fortgesetzt wird und Erfolg hat (§ 1497 ABGB, `NOR12019245`); das Modell setzt das voraus. (3) „Begünstigte Person“ heißt im Modell: Fiskus, Kirche oder Gemeinde (Wortlaut § 1472) und, je nach Lesart, jede oder nicht jede juristische Person.
 
 ## Nicht modelliert
 
@@ -138,47 +139,6 @@ theorem teilausuebung_allein_beschraenkt_nicht : beschraenkt true false = false 
 theorem beschraenkung_braucht_untersagungsrecht (t u : Bool) (h : beschraenkt t u = true) : u = true ∧ t = true := by
   cases t <;> cases u <;> simp_all [beschraenkt]
 
-/-! ## Seltene Rechte (§ 1484) -/
-
-/-- § 1484: Ist ein selten ausübbares Recht verjährt, wenn am Tag `klage` geklagt wird? Nötig sind der Ablauf der Verjährungszeit (`frist`: dreißig
-    Jahre, für Begünstigte vierzig, siehe `jahre`) ab `beginn` und drei bis dahin versäumte Gelegenheiten (mit Möglichkeit und Anlass, RS0034172).
-    Am letzten Tag der Frist `nein`. -/
-def selteneVerjaehrung (k : Fristkalender) (frist : Nat) (beginn klage : Datum) (versaeumteGelegenheiten : Nat) (hemmungBehauptet : Bool) : Wertung :=
-  und (nicht (inFristMitHemmung k (beginn.plusJahre frist) klage hemmungBehauptet)) (ofBool (decide (3 ≤ versaeumteGelegenheiten)))
-
-/-- **Befund (§ 1484, RS0034139):** Dreißig Jahre Nichtgebrauch allein genügen nicht, auch nach noch so langer Zeit nicht: Bei weniger als drei
-    versäumten Gelegenheiten ist nie verjährt. -/
-theorem selten_nicht_schon_nach_dreissig_jahren (k : Fristkalender) (n : Nat) (b t : Datum) (g : Nat) (h : Bool) (hg : g < 3) :
-    selteneVerjaehrung k n b t g h = nein := by
-  have : ¬ 3 ≤ g := by omega
-  cases hc : inFristMitHemmung k (b.plusJahre n) t h <;> simp [selteneVerjaehrung, hc, this, und, nicht, ofBool]
-
-/-- **Befund (§ 1484):** Verjährt ist genau dann sicher, wenn die Frist abgelaufen ist und mindestens drei Gelegenheiten versäumt wurden. -/
-theorem selten_verjaehrt_gdw (k : Fristkalender) (n : Nat) (b t : Datum) (g : Nat) (h : Bool) :
-    selteneVerjaehrung k n b t g h = ja ↔ (inFristMitHemmung k (b.plusJahre n) t h = nein ∧ 3 ≤ g) := by
-  by_cases hg : 3 ≤ g <;> cases hc : inFristMitHemmung k (b.plusJahre n) t h <;>
-    simp [selteneVerjaehrung, hc, hg, und, nicht, ofBool]
-
-/-- **Befund (§ 1484):** Bis zum letzten Tag der Frist, diesen eingeschlossen, ist nie verjährt. -/
-theorem selten_bis_zum_letzten_tag (k : Fristkalender) (n : Nat) (b t : Datum) (g : Nat) (h : Bool)
-    (hk : Datum.le t (b.plusJahre n) = true) : selteneVerjaehrung k n b t g h = nein := by
-  rw [selteneVerjaehrung, bis_zum_ende_mit_hemmung k _ t h hk]; rfl
-
-/-- Beispiele zu den Grenzen. Beginn 10. 6. 1997, dreißig Jahre: Klage am Donnerstag, 10. 6. 2027, nicht verjährt; am 11. 6. mit drei versäumten
-    Gelegenheiten verjährt, mit zwei nicht, bei behaupteter Hemmung `offen`; bei vierzig Jahren nicht verjährt. Beginn 14. 7. 1999, Ende am Samstag,
-    14. 7. 2029: am Montag, 16. 7., nicht verjährt, am 17. 7. verjährt. Beginn 26. 3. 1997, Ende am Karfreitag, 26. 3. 2027: am Dienstag nach Ostern
-    `offen`. -/
-theorem selten_beispiele :
-    selteneVerjaehrung (argKalender .offen) 30 ⟨1997, 6, 10⟩ ⟨2027, 6, 10⟩ 3 false = nein ∧
-    selteneVerjaehrung (argKalender .offen) 30 ⟨1997, 6, 10⟩ ⟨2027, 6, 11⟩ 3 false = ja ∧
-    selteneVerjaehrung (argKalender .offen) 30 ⟨1997, 6, 10⟩ ⟨2027, 6, 11⟩ 2 false = nein ∧
-    selteneVerjaehrung (argKalender .offen) 30 ⟨1997, 6, 10⟩ ⟨2027, 6, 11⟩ 3 true = offen ∧
-    selteneVerjaehrung (argKalender .offen) 40 ⟨1997, 6, 10⟩ ⟨2027, 6, 11⟩ 3 false = nein ∧
-    selteneVerjaehrung (argKalender .offen) 30 ⟨1999, 7, 14⟩ ⟨2029, 7, 16⟩ 3 false = nein ∧
-    selteneVerjaehrung (argKalender .offen) 30 ⟨1999, 7, 14⟩ ⟨2029, 7, 17⟩ 3 false = ja ∧
-    selteneVerjaehrung (argKalender .offen) 30 ⟨1997, 3, 26⟩ ⟨2027, 3, 30⟩ 3 false = offen := by
-  decide +kernel
-
 /-! ## Begünstigte Personen und Fristlänge (§§ 1473, 1485) -/
 
 /-- Wer eine begünstigte Person im Sinn des § 1472 sein kann (Eingabe des Aufrufers). -/
@@ -256,5 +216,87 @@ theorem beguenstigung_beispiele :
     jahre .allgemein .kircheOderGemeinde false none = 40 ∧ jahre .allgemein .unternehmerischeGmbH false none = 40 ∧
     jahre .erlaubteKoerperschaft .unternehmerischeGmbH false none = 30 ∧ jahre .allgemein .natuerlichePerson false none = 30 ∧
     jahre .allgemein .natuerlichePerson true none = 40 ∧ jahre .allgemein .fiskus false (some 30) = 30 := by decide
+
+/-! ## Seltene Rechte (§ 1484) -/
+
+/-- Tatsachen zu § 1484. Keine Voreinstellungen. -/
+structure SeltenesRecht where
+  /-- Wem das Recht zusteht; danach richtet sich die Verjährungszeit (`jahre`). -/
+  traeger : Traeger
+  /-- Er steht mit einer begünstigten Person in Gemeinschaft (§ 1473 Satz 1). -/
+  gemeinschaft : Bool
+  /-- Beginn der Verjährungszeit: die erste konkrete Möglichkeit, das Recht auszuüben (10 Ob 33/21g). -/
+  beginn : Datum
+  /-- Gelegenheiten, die während der Verjährungszeit versäumt wurden (mit Möglichkeit und Anlass, RS0034172). -/
+  versaeumtInDerZeit : Nat
+  /-- Gelegenheiten, die erst nach der Verjährungszeit und vor der Klage versäumt wurden. -/
+  versaeumtDanach : Nat
+  /-- Eine Hemmung oder Unterbrechung ist behauptet. -/
+  hemmungBehauptet : Bool
+  deriving DecidableEq, Repr
+
+/-- Der letzte Tag der Verjährungszeit des § 1484, noch ohne Verschiebung: dreißig Jahre ab dem Beginn, für Begünstigte vierzig (`jahre`). -/
+def seltenEnde (l : LesartBeguenstigte) (s : SeltenesRecht) : Datum := s.beginn.plusJahre (jahre l s.traeger s.gemeinschaft none)
+
+/-- § 1484: Wurden drei Gelegenheiten „während der Verjährungszeit“ versäumt? Kommt die dritte erst danach, ist das Ergebnis `offen` (siehe die
+    Wortlautfrage im Kopf). -/
+def dreiGelegenheiten (s : SeltenesRecht) : Wertung :=
+  if 3 ≤ s.versaeumtInDerZeit then ja else if 3 ≤ s.versaeumtInDerZeit + s.versaeumtDanach then offen else nein
+
+/-- § 1484: Ist ein selten ausübbares Recht verjährt, wenn am Tag `klage` geklagt wird? Nötig sind der Ablauf der Verjährungszeit (`seltenEnde`)
+    und drei in dieser Zeit versäumte Gelegenheiten (`dreiGelegenheiten`). Am letzten Tag `nein`. -/
+def selteneVerjaehrung (k : Fristkalender) (l : LesartBeguenstigte) (s : SeltenesRecht) (klage : Datum) : Wertung :=
+  und (nicht (inFristMitHemmung k (seltenEnde l s) klage s.hemmungBehauptet)) (dreiGelegenheiten s)
+
+/-- **Befund (§ 1484, RS0034139):** Dreißig Jahre Nichtgebrauch allein genügen nicht, auch nach noch so langer Zeit nicht: Bei insgesamt weniger als
+    drei versäumten Gelegenheiten ist nie verjährt. -/
+theorem selten_nicht_schon_nach_dreissig_jahren (k : Fristkalender) (l : LesartBeguenstigte) (s : SeltenesRecht) (t : Datum)
+    (hg : s.versaeumtInDerZeit + s.versaeumtDanach < 3) : selteneVerjaehrung k l s t = nein := by
+  have h1 : ¬ 3 ≤ s.versaeumtInDerZeit := by omega
+  have h2 : ¬ 3 ≤ s.versaeumtInDerZeit + s.versaeumtDanach := by omega
+  cases hc : inFristMitHemmung k (seltenEnde l s) t s.hemmungBehauptet <;> simp [selteneVerjaehrung, dreiGelegenheiten, hc, h1, h2, und, nicht]
+
+/-- **Befund (§ 1484):** Verjährt ist genau dann sicher, wenn die Zeit abgelaufen ist und in ihr mindestens drei Gelegenheiten versäumt wurden. -/
+theorem selten_verjaehrt_gdw (k : Fristkalender) (l : LesartBeguenstigte) (s : SeltenesRecht) (t : Datum) :
+    selteneVerjaehrung k l s t = ja ↔ (inFristMitHemmung k (seltenEnde l s) t s.hemmungBehauptet = nein ∧ 3 ≤ s.versaeumtInDerZeit) := by
+  by_cases hg : 3 ≤ s.versaeumtInDerZeit <;> by_cases hd : 3 ≤ s.versaeumtInDerZeit + s.versaeumtDanach <;>
+    cases hc : inFristMitHemmung k (seltenEnde l s) t s.hemmungBehauptet <;>
+    simp [selteneVerjaehrung, dreiGelegenheiten, hc, hg, hd, und, nicht]
+
+/-- **Befund (§ 1484):** Bis zum letzten Tag der Frist, diesen eingeschlossen, ist nie verjährt. -/
+theorem selten_bis_zum_letzten_tag (k : Fristkalender) (l : LesartBeguenstigte) (s : SeltenesRecht) (t : Datum)
+    (hk : Datum.le t (seltenEnde l s) = true) : selteneVerjaehrung k l s t = nein := by
+  rw [selteneVerjaehrung, bis_zum_ende_mit_hemmung k _ t _ hk]; rfl
+
+/-- Beispieldaten: Recht einer natürlichen Person, erste Möglichkeit am 10. 6. 1997, drei Gelegenheiten in der Zeit versäumt. -/
+def seltenJuni1997 : SeltenesRecht :=
+  { traeger := .natuerlichePerson, gemeinschaft := false, beginn := ⟨1997, 6, 10⟩, versaeumtInDerZeit := 3, versaeumtDanach := 0,
+    hemmungBehauptet := false }
+
+/-- Beispiele zu den Grenzen. Beginn 10. 6. 1997: Klage am Donnerstag, 10. 6. 2027, nicht verjährt; am 11. 6. verjährt, mit nur zwei versäumten
+    Gelegenheiten nicht, bei behaupteter Hemmung `offen`; steht das Recht einer Gemeinde zu (vierzig Jahre), nicht verjährt. Kommt die dritte
+    Gelegenheit erst nach den dreißig Jahren, `offen`. -/
+theorem selten_beispiele :
+    selteneVerjaehrung (argKalender .offen) .allgemein seltenJuni1997 ⟨2027, 6, 10⟩ = nein ∧
+    selteneVerjaehrung (argKalender .offen) .allgemein seltenJuni1997 ⟨2027, 6, 11⟩ = ja ∧
+    selteneVerjaehrung (argKalender .offen) .allgemein { seltenJuni1997 with versaeumtInDerZeit := 2 } ⟨2027, 6, 11⟩ = nein ∧
+    selteneVerjaehrung (argKalender .offen) .allgemein { seltenJuni1997 with versaeumtInDerZeit := 2, versaeumtDanach := 1 } ⟨2032, 6, 11⟩ = offen ∧
+    selteneVerjaehrung (argKalender .offen) .allgemein { seltenJuni1997 with hemmungBehauptet := true } ⟨2027, 6, 11⟩ = offen ∧
+    selteneVerjaehrung (argKalender .offen) .allgemein { seltenJuni1997 with traeger := .kircheOderGemeinde } ⟨2027, 6, 11⟩ = nein ∧
+    selteneVerjaehrung (argKalender .offen) .allgemein { seltenJuni1997 with gemeinschaft := true } ⟨2027, 6, 11⟩ = nein := by
+  decide +kernel
+
+/-- Beispiele zum Kalender. Beginn 14. 7. 1999, Ende am Samstag, 14. 7. 2029: am Montag, 16. 7., nicht verjährt, am 17. 7. verjährt. Beginn
+    26. 3. 1997, Ende am Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`. Beginn 29. 2. 2000, Ende am Donnerstag, 28. 2. 2030: an diesem
+    Tag nicht verjährt, am 1. 3. verjährt. Bei der unternehmerisch tätigen GmbH kommt es auf die Lesart an (vierzig oder dreißig Jahre). -/
+theorem selten_kalender_beispiele :
+    selteneVerjaehrung (argKalender .offen) .allgemein { seltenJuni1997 with beginn := ⟨1999, 7, 14⟩ } ⟨2029, 7, 16⟩ = nein ∧
+    selteneVerjaehrung (argKalender .offen) .allgemein { seltenJuni1997 with beginn := ⟨1999, 7, 14⟩ } ⟨2029, 7, 17⟩ = ja ∧
+    selteneVerjaehrung (argKalender .offen) .allgemein { seltenJuni1997 with beginn := ⟨1997, 3, 26⟩ } ⟨2027, 3, 30⟩ = offen ∧
+    selteneVerjaehrung (argKalender .offen) .allgemein { seltenJuni1997 with beginn := ⟨2000, 2, 29⟩ } ⟨2030, 2, 28⟩ = nein ∧
+    selteneVerjaehrung (argKalender .offen) .allgemein { seltenJuni1997 with beginn := ⟨2000, 2, 29⟩ } ⟨2030, 3, 1⟩ = ja ∧
+    selteneVerjaehrung (argKalender .offen) .allgemein { seltenJuni1997 with traeger := .unternehmerischeGmbH } ⟨2027, 6, 11⟩ = nein ∧
+    selteneVerjaehrung (argKalender .offen) .erlaubteKoerperschaft { seltenJuni1997 with traeger := .unternehmerischeGmbH } ⟨2027, 6, 11⟩ = ja := by
+  decide +kernel
 
 end AustrianLawLean.ABGB.VerjaehrungAusnahmen

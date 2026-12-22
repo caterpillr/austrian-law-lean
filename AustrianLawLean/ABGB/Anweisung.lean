@@ -41,9 +41,9 @@ Keine Spannung belegt: Die gelesenen Rechtssätze bestätigen oder ergänzen den
 * **§ 1400: Einen unmittelbaren Anspruch erlangt der Empfänger genau mit dem Zugang der Annahmeerklärung des Angewiesenen (`anspruch_gdw_zugekommen`).**
 * **§ 1401: Der Angewiesene muss der Anweisung folgen, soweit er dem Anweisenden schuldet, höchstens bis zum Anweisungsbetrag (`folgepflicht_ist_min`, `folgepflicht_nie_ueber_anweisung`); der Empfänger muss auffordern, wenn die Anweisung seine Schuld tilgen soll und er sie angenommen hat (`aufforderungspflicht_gdw`); er muss unverzüglich anzeigen, wenn er nicht Gebrauch macht oder der Angewiesene verweigert (`anzeigepflicht_gdw`); mangels Vereinbarung tilgt erst die Leistung (`tilgung_mangels_vereinbarung_erst_durch_leistung`).**
 * **§ 1402: Nach der Annahme sind nur Einwendungen gegen die Gültigkeit der Annahme, aus dem Inhalt der Anweisung und aus persönlichen Beziehungen zum Empfänger zulässig (`einwendung_gdw`, `deckung_valuta_nie_zulaessig`).**
-* **§ 1403: Vor der Annahme kann der Anweisende widerrufen, nach ihr nicht (`widerruf_vor_und_nach_annahme`); der Tod beendet die Anweisung nicht (`tod_erlischt_nie`); der Anspruch des Empfängers verjährt mit Ablauf des letzten Tages der drei Jahre: Eine Klage an diesem Tag ist noch rechtzeitig (`verjaehrung_grenze`, `verjaehrung_beispiele`).**
+* **§ 1403: Vor der Annahme kann der Anweisende widerrufen, nach ihr nicht (`widerruf_vor_und_nach_annahme`); der Tod beendet die Anweisung nicht (`tod_erlischt_nie`); der Anspruch des Empfängers verjährt mit Ablauf des letzten Tages der drei Jahre: Eine Klage an diesem Tag ist noch rechtzeitig (`verjaehrung_grenze`, `anspruch_verjaehrung_beispiele`).**
 
-**Annahmen:** (1) Beträge in ganzen Cent. Die Verjährung rechnet in Kalendertagen. Eine Klage am letzten Tag ist rechtzeitig, erst am Tag danach ist verjährt. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, ist die Klage am nächsten Werktag rechtzeitig (§ 903 Satz 3 ABGB, `NOR12018627`; für Verjährungsfristen OGH RS0017550; Rechnung in `Grundlagen.MaterielleFrist`); der Karfreitag bleibt `offen`. Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende `offen`. (2) Ob die Erklärung zugekommen ist, ist Tatsache als Eingabe. (3) Die Vereinbarung über den Zeitpunkt der Tilgung ist Eingabe (`none`: nichts vereinbart).
+**Annahmen:** (1) Beträge in ganzen Cent. Die Verjährung rechnet in Kalendertagen. Eine Klage am letzten Tag ist rechtzeitig, erst am Tag danach ist verjährt. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, ist die Klage am nächsten Werktag rechtzeitig (Sonntag und Feiertag: § 903 Satz 3 ABGB, `NOR12018627`, für Verjährungsfristen OGH RS0017550; auch Samstag: Art 5 EuFrÜb, `NOR12010626`; Rechnung in `Grundlagen.MaterielleFrist`); der Karfreitag bleibt `offen`. Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende `offen`. Eine Klage wahrt die Frist nur, wenn sie gehörig fortgesetzt wird und Erfolg hat (§ 1497 ABGB, `NOR12019245`); das Modell setzt das voraus. (2) Ob die Erklärung zugekommen ist, ist Tatsache als Eingabe. (3) Die Vereinbarung über den Zeitpunkt der Tilgung ist Eingabe (`none`: nichts vereinbart).
 
 ## Nicht modelliert
 
@@ -208,7 +208,7 @@ theorem verjaehrung_grenze (k : Fristkalender) (beginn klage : Grundlagen.Datum)
   rw [anspruchVerjaehrt, bis_zum_ende_mit_hemmung k _ klage h hk]; rfl
 
 /-- **Befund (§ 1403 Abs 2):** Ist eine Hemmung oder Unterbrechung behauptet, meldet das Modell nie sicher „verjährt“. -/
-theorem hemmung_nie_sicher_verjaehrt (k : Fristkalender) (beginn klage : Grundlagen.Datum) :
+theorem anspruch_mit_hemmung_nie_verjaehrt (k : Fristkalender) (beginn klage : Grundlagen.Datum) :
     anspruchVerjaehrt k beginn klage true ≠ .ja := by
   have h := mit_hemmung_nie_abgelaufen k (beginn.plusJahre 3) klage
   unfold anspruchVerjaehrt
@@ -216,15 +216,18 @@ theorem hemmung_nie_sicher_verjaehrt (k : Fristkalender) (beginn klage : Grundla
 
 /-- Beispiele. Beginn 10. 6. 2024: Klage am Donnerstag, 10. 6. 2027, nicht verjährt, am 11. 6. verjährt, bei behaupteter Hemmung `offen`.
     Beginn 14. 7. 2026, Ende am Samstag, 14. 7. 2029: Klage am Montag, 16. 7., nicht verjährt, am 17. 7. verjährt. Beginn 26. 3. 2024, Ende am
-    Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`, am Mittwoch verjährt. -/
-theorem verjaehrung_beispiele :
+    Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`, am Mittwoch verjährt. Beginn 29. 2. 2024: Die drei Jahre
+    enden am Sonntag, 28. 2. 2027; am Montag, 1. 3., nicht verjährt, am 2. 3. verjährt. -/
+theorem anspruch_verjaehrung_beispiele :
     anspruchVerjaehrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 10⟩ false = .nein ∧
     anspruchVerjaehrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 11⟩ false = .ja ∧
     anspruchVerjaehrt (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 11⟩ true = .offen ∧
     anspruchVerjaehrt (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 16⟩ false = .nein ∧
     anspruchVerjaehrt (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 17⟩ false = .ja ∧
     anspruchVerjaehrt (argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 30⟩ false = .offen ∧
-    anspruchVerjaehrt (argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 31⟩ false = .ja := by
+    anspruchVerjaehrt (argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 31⟩ false = .ja ∧
+    anspruchVerjaehrt (argKalender .offen) ⟨2024, 2, 29⟩ ⟨2027, 3, 1⟩ false = .nein ∧
+    anspruchVerjaehrt (argKalender .offen) ⟨2024, 2, 29⟩ ⟨2027, 3, 2⟩ false = .ja := by
   decide +kernel
 
 /-- Beispiele: Angewiesener schuldet 700, Anweisung über 1000: Folgepflicht 700; nach Annahme ist die Einwendung aus dem Valutaverhältnis nicht zulässig, die aus persönlicher Beziehung zulässig; ohne

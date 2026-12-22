@@ -44,7 +44,7 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 * **Dienstbarkeit (`ohne_widersetzlichkeit_nie`, `drei_jahre_grenze`, `richterliche_hilfe_verhindert`, `nicht_wahrnehmbar_offen`):** Ohne Widersetzlichkeit des Verpflichteten verjährt die Dienstbarkeit nie nach § 1488; mit einer Klage bis zum letzten Tag der drei Jahre auch nicht, am Tag danach schon.
 * **Nicht-Leerheit:** `pfand_beispiele` und `freiheit_beispiele` erreichen ja, nein und offen.
 
-**Annahmen:** (1) Beträge in ganzen Cent; die Forderung gilt als nach der allgemeinen Frist (dreißig Jahre, drei Jahre u. a.) abgelaufen (`Pfandlage` setzt den Ablauf voraus). (2) Die Widersetzlichkeit ist eine Tatsache als Eingabe (manifeste Beeinträchtigung durch den Verpflichteten, RS0037141). (3) Die Frist des § 1488 läuft ab der Widersetzlichkeit (RS0034271) und rechnet in Kalendertagen; das Hindernis muss bis zum geprüften Tag fortbestanden haben (RS0034241). Eine Klage am letzten Tag ist rechtzeitig, erst am Tag danach ist verjährt. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, ist die Klage am nächsten Werktag rechtzeitig (§ 903 Satz 3 ABGB, `NOR12018627`; für Verjährungsfristen OGH RS0017550; Rechnung in `Grundlagen.MaterielleFrist`); der Karfreitag bleibt `offen`. Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende `offen`. Zur Ablaufhemmung durch Vergleichsverhandlungen RS0122093 (4 Ob 74/07x). Ob es genügt, die Dienstbarkeit erst am nächsten Werktag wieder auszuüben statt zu klagen, ist nicht untersucht.
+**Annahmen:** (1) Beträge in ganzen Cent; die Forderung gilt als nach der allgemeinen Frist (dreißig Jahre, drei Jahre u. a.) abgelaufen (`Pfandlage` setzt den Ablauf voraus). (2) Die Widersetzlichkeit ist eine Tatsache als Eingabe (manifeste Beeinträchtigung durch den Verpflichteten, RS0037141). (3) Die Frist des § 1488 läuft ab der Widersetzlichkeit (RS0034271) und rechnet in Kalendertagen; das Hindernis muss bis zum geprüften Tag fortbestanden haben (RS0034241). Eine Klage am letzten Tag ist rechtzeitig, erst am Tag danach ist verjährt. Fällt der letzte Tag auf einen Samstag, Sonntag oder Feiertag, ist die Klage am nächsten Werktag rechtzeitig (Sonntag und Feiertag: § 903 Satz 3 ABGB, `NOR12018627`, für Verjährungsfristen OGH RS0017550; auch Samstag: Art 5 EuFrÜb, `NOR12010626`; Rechnung in `Grundlagen.MaterielleFrist`); der Karfreitag bleibt `offen`. Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende `offen`. Eine Klage wahrt die Frist nur, wenn sie gehörig fortgesetzt wird und Erfolg hat (§ 1497 ABGB, `NOR12019245`); das Modell setzt das voraus. Liegt der Tag der Klage vor der Widersetzlichkeit, passen die Eingaben nicht zusammen: `offen`. Zur Ablaufhemmung durch Vergleichsverhandlungen RS0122093 (4 Ob 74/07x). Ob es genügt, die Dienstbarkeit erst am nächsten Werktag wieder auszuüben statt zu klagen, ist nicht untersucht.
 
 ## Nicht modelliert
 
@@ -150,11 +150,13 @@ structure Freiheit where
 
 /-- § 1488: Die Dienstbarkeit ist verjährt, wenn sich der Verpflichtete der Ausübung widersetzt und der Berechtigte durch drei aufeinander folgende
     Jahre sein Recht nicht geltend gemacht hat. Am letzten Tag der drei Jahre `nein`. Ist die Frist abgelaufen, das Hindernis aber nicht wahrnehmbar
-    gewesen, bleibt das Ergebnis `offen`. -/
+    gewesen, bleibt das Ergebnis `offen`; ebenso, wenn der Tag der Klage vor der Widersetzlichkeit liegt (die Eingaben passen nicht zusammen). -/
 def dienstbarkeitVerjaehrt (k : Fristkalender) (f : Freiheit) : Wertung :=
   match f.widersetzlichAb with
   | none => nein
-  | some w => und (nicht (inFristMitHemmung k (w.plusJahre 3) f.klage f.hemmungBehauptet)) (if f.wahrnehmbar then ja else offen)
+  | some w =>
+    if Grundlagen.Datum.lt f.klage w then offen
+    else und (nicht (inFristMitHemmung k (w.plusJahre 3) f.klage f.hemmungBehauptet)) (if f.wahrnehmbar then ja else offen)
 
 /-- **Befund (§ 1488):** Ohne Widersetzlichkeit des Verpflichteten verjährt die Dienstbarkeit nicht nach § 1488, nach noch so vielen Jahren. -/
 theorem ohne_widersetzlichkeit_nie (k : Fristkalender) (f : Freiheit) (h : f.widersetzlichAb = none) : dienstbarkeitVerjaehrt k f = nein := by
@@ -163,26 +165,29 @@ theorem ohne_widersetzlichkeit_nie (k : Fristkalender) (f : Freiheit) (h : f.wid
 /-- **Befund (RS0034241):** Nimmt der Berechtigte bis zum letzten Tag der drei Jahre, diesen eingeschlossen, richterliche Hilfe in Anspruch, tritt
     die Verjährung nach § 1488 nicht ein. -/
 theorem richterliche_hilfe_verhindert (k : Fristkalender) (f : Freiheit) (w : Grundlagen.Datum) (hw : f.widersetzlichAb = some w)
-    (h : Grundlagen.Datum.le f.klage (w.plusJahre 3) = true) : dienstbarkeitVerjaehrt k f = nein := by
-  simp only [dienstbarkeitVerjaehrt, hw]
+    (hn : Grundlagen.Datum.lt f.klage w = false) (h : Grundlagen.Datum.le f.klage (w.plusJahre 3) = true) :
+    dienstbarkeitVerjaehrt k f = nein := by
+  simp only [dienstbarkeitVerjaehrt, hw, hn, Bool.false_eq_true, ite_false]
   rw [bis_zum_ende_mit_hemmung k _ f.klage _ h]; rfl
 
 /-- **Befund (§ 1488, „drey auf einander folgende Jahre“):** Bei wahrnehmbarem Hindernis ist die Dienstbarkeit genau dann sicher verjährt, wenn die drei
     Jahre abgelaufen sind. -/
 theorem drei_jahre_grenze (k : Fristkalender) (f : Freiheit) (w : Grundlagen.Datum) (hw : f.widersetzlichAb = some w)
-    (hv : f.wahrnehmbar = true) :
+    (hn : Grundlagen.Datum.lt f.klage w = false) (hv : f.wahrnehmbar = true) :
     dienstbarkeitVerjaehrt k f = ja ↔ inFristMitHemmung k (w.plusJahre 3) f.klage f.hemmungBehauptet = nein := by
-  cases hc : inFristMitHemmung k (w.plusJahre 3) f.klage f.hemmungBehauptet <;> simp [dienstbarkeitVerjaehrt, hw, hv, hc, und, nicht]
+  cases hc : inFristMitHemmung k (w.plusJahre 3) f.klage f.hemmungBehauptet <;> simp [dienstbarkeitVerjaehrt, hw, hn, hv, hc, und, nicht]
 
 /-- **Befund (RS0134632):** Ist das Hindernis nicht wahrnehmbar, bleibt das Ergebnis offen, auch wenn die Zeit verstrichen ist. -/
 theorem nicht_wahrnehmbar_offen (k : Fristkalender) (f : Freiheit) (w : Grundlagen.Datum) (hw : f.widersetzlichAb = some w)
-    (hj : inFristMitHemmung k (w.plusJahre 3) f.klage f.hemmungBehauptet = nein) (hv : f.wahrnehmbar = false) :
+    (hn : Grundlagen.Datum.lt f.klage w = false) (hj : inFristMitHemmung k (w.plusJahre 3) f.klage f.hemmungBehauptet = nein) (hv : f.wahrnehmbar = false) :
     dienstbarkeitVerjaehrt k f = offen := by
-  simp [dienstbarkeitVerjaehrt, hw, hv, hj, und, nicht]
+  simp [dienstbarkeitVerjaehrt, hw, hn, hv, hj, und, nicht]
 
 /-- Beispiele zu allen Ausgängen. Widersetzlichkeit ab 10. 6. 2024: Klage am Donnerstag, 10. 6. 2027, nicht verjährt, am 11. 6. verjährt; nicht
     wahrnehmbar oder Hemmung behauptet: `offen`. Ab 14. 7. 2026, Ende am Samstag, 14. 7. 2029: am Montag, 16. 7., nicht verjährt, am 17. 7. verjährt.
-    Ab 26. 3. 2024, Ende am Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`. Ohne Widersetzlichkeit nie. -/
+    Ab 26. 3. 2024, Ende am Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`. Ab 29. 2. 2024, Ende am Sonntag,
+    28. 2. 2027: am Montag, 1. 3., nicht verjährt, am 2. 3. verjährt. Klage am Tag vor der Widersetzlichkeit `offen`, am selben Tag nicht
+    verjährt. Ohne Widersetzlichkeit nie. -/
 theorem freiheit_beispiele :
     dienstbarkeitVerjaehrt (argKalender .offen) ⟨some ⟨2024, 6, 10⟩, true, ⟨2027, 6, 10⟩, false⟩ = nein ∧
     dienstbarkeitVerjaehrt (argKalender .offen) ⟨some ⟨2024, 6, 10⟩, true, ⟨2027, 6, 11⟩, false⟩ = ja ∧
@@ -191,6 +196,10 @@ theorem freiheit_beispiele :
     dienstbarkeitVerjaehrt (argKalender .offen) ⟨some ⟨2026, 7, 14⟩, true, ⟨2029, 7, 16⟩, false⟩ = nein ∧
     dienstbarkeitVerjaehrt (argKalender .offen) ⟨some ⟨2026, 7, 14⟩, true, ⟨2029, 7, 17⟩, false⟩ = ja ∧
     dienstbarkeitVerjaehrt (argKalender .offen) ⟨some ⟨2024, 3, 26⟩, true, ⟨2027, 3, 30⟩, false⟩ = offen ∧
+    dienstbarkeitVerjaehrt (argKalender .offen) ⟨some ⟨2024, 2, 29⟩, true, ⟨2027, 3, 1⟩, false⟩ = nein ∧
+    dienstbarkeitVerjaehrt (argKalender .offen) ⟨some ⟨2024, 2, 29⟩, true, ⟨2027, 3, 2⟩, false⟩ = ja ∧
+    dienstbarkeitVerjaehrt (argKalender .offen) ⟨some ⟨2024, 6, 10⟩, true, ⟨2024, 6, 9⟩, false⟩ = offen ∧
+    dienstbarkeitVerjaehrt (argKalender .offen) ⟨some ⟨2024, 6, 10⟩, true, ⟨2024, 6, 10⟩, false⟩ = nein ∧
     dienstbarkeitVerjaehrt (argKalender .offen) ⟨none, true, ⟨2060, 1, 2⟩, false⟩ = nein := by
   decide +kernel
 

@@ -48,7 +48,9 @@ Zitate:
   der Mitteilungspflicht (§ 21) vorsätzlich oder grob fahrlässig veranlasst oder die Vorschüsse
   vorsätzlich oder grob fahrlässig für den Unterhalt des Kindes verbraucht hat. […] (4) Die Ersatzpflicht
   erlischt drei Jahre nach Auszahlung der Vorschüsse.“ Bis zum 31. Dezember 2009 stand derselbe Satz in Abs 3
-  (`NOR12033666`); § 22 in der geltenden Fassung gilt seit 1. Jänner 2010 (§ 37 Abs 1 UVG, `NOR40279833`).
+  (`NOR12033666`); § 22 in der geltenden Fassung gilt seit 1. Jänner 2010 (§ 37 Abs 1 UVG, `NOR40279833`)
+  und ist nach § 37 Abs 11 „auf Handlungen und Unterlassungen anzuwenden, die nach dem 31. Dezember 2009 vorgenommen
+  worden sind“. Am Satz über die drei Jahre ändert das nichts.
 * **§ 24 Satz 1 UVG:** „Für Entscheidungen über die Gewährung oder Weitergewährung von Vorschüssen hat der
   Unterhaltsschuldner eine Pauschalgebühr in Höhe des gewährten (weitergewährten) monatlichen
   Vorschussbetrags, für das Verfahren über die Erhöhung der Vorschüsse eine Pauschalgebühr in Höhe des
@@ -307,20 +309,25 @@ def haftetFuerUnrecht (veranlasst verbraucht qualifiziertesVerschulden : Bool) :
 
 /-- § 22 Abs 4: Ist die Ersatzpflicht für einen am Tag `auszahlung` ausbezahlten Vorschuss erloschen, wenn der Ersatzantrag dem
     Ersatzpflichtigen am Tag `zugekommen` zukommt (OGH 3 Ob 584/85, 2 Ob 577/92)? Am letzten Tag der drei Jahre `nein`,
-    danach `ja`; fällt der letzte Tag auf einen freien Tag, bis zum nächsten Werktag `offen` (Annahme 5). -/
+    danach `ja`; fällt der letzte Tag auf einen freien Tag, bis zum nächsten Werktag `offen` (Annahme 5). Ein
+    Zukommen vor der Auszahlung passt nicht zu den übrigen Eingaben: `offen`. -/
 def ersatzErloschen (k : Fristkalender) (auszahlung zugekommen : Grundlagen.Datum) (hemmungBehauptet : Bool) : Wertung :=
-  (neinWirdOffen (inFristVerschiebungOffen k (auszahlung.plusJahre 3) zugekommen) hemmungBehauptet).nicht
+  if Grundlagen.Datum.lt zugekommen auszahlung then .offen
+  else (neinWirdOffen (inFristVerschiebungOffen k (auszahlung.plusJahre 3) zugekommen) hemmungBehauptet).nicht
 
 /-- Befund (§ 22 Abs 4): Kommt der Antrag bis zum letzten Tag der drei Jahre zu, ist die Ersatzpflicht nicht erloschen. -/
 theorem ersatz_bis_zum_letzten_tag (k : Fristkalender) (auszahlung zugekommen : Grundlagen.Datum) (h : Bool)
+    (hn : Grundlagen.Datum.lt zugekommen auszahlung = false)
     (hz : Grundlagen.Datum.le zugekommen (auszahlung.plusJahre 3) = true) :
     ersatzErloschen k auszahlung zugekommen h = .nein := by
-  simp [ersatzErloschen, inFristVerschiebungOffen, neinWirdOffen, hz, Wertung.nicht]
+  simp [ersatzErloschen, inFristVerschiebungOffen, neinWirdOffen, hn, hz, Wertung.nicht]
 
-/-- Beispiele zu § 22 Abs 4. Aus OGH 2 Ob 577/92: Antrag zugestellt am 1. 10. 1991, Auszahlung am 1. 10. 1988 nicht erloschen, am 1. 9. 1988
-    erloschen. Auszahlung am 10. 6. 2024: Zugang am Donnerstag, 10. 6. 2027, nicht erloschen, am 11. 6. erloschen, bei behaupteter
+/-- Beispiele zu § 22 Abs 4. Dem Fall 2 Ob 577/92 nachgebildet (Zustell- und Auszahlungstag stehen dort nicht fest): Antrag
+    zugestellt am 1. 10. 1991, Auszahlung am 1. 10. 1988 nicht erloschen, am 1. 9. 1988 erloschen. Auszahlung am 10. 6. 2024: Zugang am Donnerstag, 10. 6. 2027, nicht erloschen, am 11. 6. erloschen, bei behaupteter
     Hemmung `offen`. Auszahlung am 14. 7. 2026, Ende am Samstag, 14. 7. 2029: am Samstag nicht erloschen, am Montag, 16. 7., `offen`, am
-    17. 7. erloschen. -/
+    17. 7. erloschen. Auszahlung am 26. 3. 2024, Ende am Karfreitag, 26. 3. 2027: an diesem Tag nicht erloschen, am Dienstag nach Ostern
+    `offen`, am 31. 3. erloschen. Auszahlung am 29. 2. 2024, Ende am Sonntag, 28. 2. 2027: am 1. 3. `offen`, am 2. 3. erloschen. Zugang am Tag
+    vor der Auszahlung `offen`, am selben Tag nicht erloschen. -/
 theorem beispiele_ersatz_erloschen :
     ersatzErloschen (argKalender .offen) ⟨1988, 10, 1⟩ ⟨1991, 10, 1⟩ false = .nein ∧
     ersatzErloschen (argKalender .offen) ⟨1988, 9, 1⟩ ⟨1991, 10, 1⟩ false = .ja ∧
@@ -329,7 +336,14 @@ theorem beispiele_ersatz_erloschen :
     ersatzErloschen (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2027, 6, 11⟩ true = .offen ∧
     ersatzErloschen (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 14⟩ false = .nein ∧
     ersatzErloschen (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 16⟩ false = .offen ∧
-    ersatzErloschen (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 17⟩ false = .ja := by
+    ersatzErloschen (argKalender .offen) ⟨2026, 7, 14⟩ ⟨2029, 7, 17⟩ false = .ja ∧
+    ersatzErloschen (argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 26⟩ false = .nein ∧
+    ersatzErloschen (argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 30⟩ false = .offen ∧
+    ersatzErloschen (argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 31⟩ false = .ja ∧
+    ersatzErloschen (argKalender .offen) ⟨2024, 2, 29⟩ ⟨2027, 3, 1⟩ false = .offen ∧
+    ersatzErloschen (argKalender .offen) ⟨2024, 2, 29⟩ ⟨2027, 3, 2⟩ false = .ja ∧
+    ersatzErloschen (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2024, 6, 9⟩ false = .offen ∧
+    ersatzErloschen (argKalender .offen) ⟨2024, 6, 10⟩ ⟨2024, 6, 10⟩ false = .nein := by
   decide +kernel
 
 /-- Verteilung der hereingebrachten Unterhaltsbeiträge nach § 27 Abs 1. -/
