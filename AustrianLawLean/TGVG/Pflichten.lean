@@ -95,15 +95,15 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "GVG Tir 1996 §4" --gericht Vwgh` 
 Verfahren und zu Art 6 EMRK), `"GVG Tir 1996 §11" --gericht Vwgh --text` (30 Treffer), `"GVG Tir 1996 §12" --gericht Vwgh --text` (12 Treffer),
 `"GVG Tir 1996 §4" --gericht Vfgh` (14 Treffer, nur Normen und ECLI gesehen), `"GVG Tir 1996 §14a"` beim VwGH (0 Treffer).
 
-* **VwGH 27. 5. 2025, Ra 2024/11/0039** (ECLI:AT:VWGH:2025:RA2024110039.L03, Normen §§ 9, 11, 12 TGVG): „Für einen Rechtserwerb kann weder eine
+* **VwGH 27. 5. 2025, Ra 2024/11/0039** (ECLI:AT:VWGH:2025:RA2024110039.L03, Normen §§ 9, 11, 12 TGVG): »Für einen Rechtserwerb kann weder eine
   Erklärungs- noch eine Genehmigungspflicht gemäß § 9 und § 12 TGVG bestehen. Die beiden in § 9 und § 12 TGVG normierten Verpflichtungen können
-  jedoch auch durchaus nebeneinander bzw. gleichzeitig bestehen, d.h. ein Rechtserwerb an einem unbebauten Baugrundstück kann sowohl erklärungs-
-  als auch genehmigungspflichtig im Sinn von § 9 bzw. § 12 TGVG sein. In bestimmten Fällen können Rechtserwerbe nur gemäß § 12 TGVG genehmigungs-,
-  aber nicht gemäß § 9 iVm. § 11 TGVG erklärungspflichtig sein und selbstverständlich kann auch der umgekehrte Fall […] vorliegen.“ Das ist der
+  jedoch auch durchaus nebeneinander bzw. gleichzeitig bestehen, d.h. ein Rechtserwerb an einem unbebauten Baugrundstück kann sowohl 
+  erklärungs- als auch genehmigungspflichtig im Sinn von § 9 bzw. § 12 TGVG sein. In bestimmten Fällen können Rechtserwerbe nur gemäß § 12 TGVG genehmigungs-,
+  aber nicht gemäß § 9 iVm. § 11 TGVG erklärungspflichtig sein und selbstverständlich kann auch der umgekehrte Fall […] vorliegen.« Das ist der
   Die vier Möglichkeiten sind im Modell
   erreichbar (`pflichten_unabhaengig`, ausgewiesen: es folgt aus der Bauart der Funktionen). Nach Ra 2024/11/0039 (ECLI …L02) sind
-  die Erklärungs- und Bebauungsverpflichtung, „für die die Staatsangehörigkeit des Rechtserwerbers keine Rolle spielt“, und die
-  Genehmigungspflicht des Ausländers „voneinander getrennt zu beurteilen“; deshalb nimmt `erklaerungspflicht9` keinen Erwerber als Eingabe.
+  die Erklärungs- und Bebauungsverpflichtung, »für die die Staatsangehörigkeit des Rechtserwerbers keine Rolle spielt«, und die
+  Genehmigungspflicht des Ausländers »voneinander getrennt zu beurteilen«; deshalb nimmt `erklaerungspflicht9` keinen Erwerber als Eingabe.
 * **VwGH 27. 5. 2025, Ra 2024/11/0039** (ECLI …L04): Eine Ausnahme nach § 10 für einen späteren Rechtserwerb führt „für sich genommen“ nicht zum
   Entfall einer bereits bestehenden Bebauungsverpflichtung (Folge für die Fristen: `TGVG/Fristen.lean`).
 
@@ -127,7 +127,7 @@ Verfahren und zu Art 6 EMRK), `"GVG Tir 1996 §11" --gericht Vwgh --text` (30 Tr
 
 **Annahmen (Lesarten):** (0) Die Konstruktoren `Ausnahme5`, `Ausnahme10` und `Ausnahme12` benennen **eine** Ausnahme, auf die sich der Erwerb stützt: Ist sie
 erfüllt, greift sie (`ja`); ist sie nicht erfüllt, bleibt das Ergebnis `offen`, weil die übrigen Ausnahmen (etwa § 5 lit b, Erbteilungsübereinkommen) nicht geprüft sind (`beruft`);
-nur `keine` (Tatsache: kein Ausnahmefall liegt vor) ergibt `nein`. (0a) § 12 Abs 1 spricht von „Rechtsgeschäften und Rechtsvorgängen“: Der originäre Eigentumserwerb bei
+nur `keine` (Tatsache: kein Ausnahmefall liegt vor) ergibt `nein`. (0a) § 12 Abs 1 spricht von ‚Rechtsgeschäften und Rechtsvorgängen‘: Der originäre Eigentumserwerb bei
 Baugrundstücken (`recht12Bau`) ist deshalb `offen`; bei § 4 (nur „Rechtsgeschäfte“) `nein`, die Anzeige regelt § 23a. (0b) Dauer von Bestandrechten in vollen Monaten und darüber hinausgehenden Tagen; „mehr als fünf Jahre“ sind mehr als 60 volle Monate
 oder 60 und mindestens ein Tag. (0c) Sacheinlage und Widmung an eine Privatstiftung sind bei Baugrundstücken nicht eigens genannt; ob
 sie als Erwerb des Eigentums unter § 9 Abs 1 lit a oder § 12 Abs 1 lit a Z 1 fallen, führt das Modell als offen. (1) „Unterliegen“ in § 14a Abs 1 lit a bis c heißt: die Pflicht besteht nach Anwendung der Ausnahmen (§ 5, § 10, § 12 Abs 2); der
