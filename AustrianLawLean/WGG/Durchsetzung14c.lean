@@ -110,11 +110,18 @@ structure Posten where
   nummer : Nat
   arbeit : Vorwegarbeit
 
-/-- § 14c Abs 1 Satz 2: Die Nummern der Arbeiten, deren Durchführung vorweg aufzutragen ist (`ErhaltungVerbesserung.vorweg`); offene werden
-    nicht als vorweg geführt.
+/-- § 14c Abs 1 Satz 2: die Nummern der Arbeiten, die vorweg aufzutragen sind, und getrennt die, bei denen das offen ist. -/
+structure Vorwegliste where
+  vorwegNummern : List Nat
+  offeneNummern : List Nat
+  deriving DecidableEq, Repr
+
+/-- § 14c Abs 1 Satz 2: Aufteilung nach `ErhaltungVerbesserung.vorweg`.
 
     @key p14c/abs1/satz2 -/
-def vorwegAufzutragen (l : List Posten) : List Nat := (l.filter fun p => vorweg p.arbeit == .ja).map Posten.nummer
+def vorwegAufzutragen (l : List Posten) : Vorwegliste :=
+  { vorwegNummern := (l.filter fun p => vorweg p.arbeit == .ja).map Posten.nummer
+    offeneNummern := (l.filter fun p => vorweg p.arbeit == .offen).map Posten.nummer }
 
 /-- § 14c Abs 1 Z 1 und 2: die Antragsteller. -/
 inductive Antragsteller where
@@ -216,12 +223,12 @@ inductive Befugnis where
   | grundbuecherlicheSicherstellung
   deriving DecidableEq, Repr
 
-/-- § 14c Abs 2 Satz 3: befugt nach der Aufzählung; ein Darlehen in anderer Währung nennt sie nicht.
+/-- § 14c Abs 2 Satz 3: befugt nach der Aufzählung; ein Darlehen in anderer Währung oder gegen unangemessene Verzinsung nennt sie nicht
+    (offen, die Aufzählung ist nicht abschließend).
 
     @key p14c/abs2/satz3 -/
 def verwalterBefugt : Befugnis → Wertung
-  | .hypothekardarlehen true w => w
-  | .hypothekardarlehen false _ => .offen
+  | .hypothekardarlehen inland w => if Wertung.und (Wertung.ofBool inland) w = .ja then .ja else .offen
   | .buergschaftAnstreben | .urkundenFertigen | .grundbuecherlicheSicherstellung => .ja
 
 /-- § 14c Abs 2 Satz 4: die sinngemäß anzuwendenden Paragraphen der Exekutionsordnung.
@@ -337,14 +344,16 @@ inductive LesartTeilwiderspruch where
   deriving DecidableEq, Repr
 
 /-- § 14c Abs 4 Satz 2: Ist mit der Entscheidung nach Abs 1 die über die Entgelterhöhung zu verbinden? Auf Antrag (der Bauvereinigung oder
-    eines Verwalters), wenn kein Widerspruch nach Satz 1 erhoben ist oder weitere heranstehende Erhaltungsarbeiten mit erhöhtem Entgelt
-    durchgeführt werden sollen. Ohne berechtigten Antrag sagt der Satz nichts.
+    eines Verwalters) „in diesem Fall“ (beantragte Erhaltungsarbeit, nicht vorweg, erhöhtes Entgelt nötig), wenn kein Widerspruch nach
+    Satz 1 erhoben ist, oder wenn daneben weitere heranstehende Erhaltungsarbeiten mit erhöhtem Entgelt durchgeführt werden sollen. Ohne
+    berechtigten Antrag oder ohne diese Merkmale sagt der Satz nichts.
 
     @key p14c/abs4/satz2 -/
-def verbinden (antragDerBerechtigten mehrheitWiderspricht bauvereinigungWiderspricht weitereArbeiten : Bool)
-    (l : Option LesartTeilwiderspruch) : Wertung :=
-  if !antragDerBerechtigten then .offen
+def verbinden (antragDerBerechtigten : Bool) (erhaltungNichtVorweg : Wertung) (erhoehtesEntgeltNoetig mehrheitWiderspricht
+    bauvereinigungWiderspricht weitereArbeiten : Bool) (l : Option LesartTeilwiderspruch) : Wertung :=
+  if !antragDerBerechtigten || erhaltungNichtVorweg != .ja then .offen
   else if weitereArbeiten then .ja
+  else if !erhoehtesEntgeltNoetig then .offen
   else if mehrheitWiderspricht && bauvereinigungWiderspricht then .nein
   else if !mehrheitWiderspricht && !bauvereinigungWiderspricht then .ja
   else match l with
@@ -371,7 +380,7 @@ theorem auftragsfrist14c_grenzen :
 /-- Die vorwegzunehmenden Arbeiten aus einer Liste. -/
 theorem vorweg_liste :
     vorwegAufzutragen [⟨1, ⟨false, .nein, some .andere⟩⟩, ⟨2, ⟨false, .nein, some .gasleitung⟩⟩, ⟨3, ⟨false, .offen, none⟩⟩,
-      ⟨4, ⟨true, .nein, none⟩⟩] = [2, 4] := by decide
+      ⟨4, ⟨true, .nein, none⟩⟩] = ⟨[2, 4], [3]⟩ := by decide
 
 /-- Die Ziffer 2 nennt niemand; Z 1 und Z 2 des Abs 1 teilen die übrigen auf. -/
 theorem antragsrecht_je_ziffer :
@@ -413,7 +422,7 @@ theorem verwalterantrag_beispiele :
 
 /-- Befugnisse und Zuständigkeit. -/
 theorem befugnis_und_zustaendigkeit :
-    verwalterBefugt (.hypothekardarlehen true .ja) = .ja ∧ verwalterBefugt (.hypothekardarlehen true .nein) = .nein ∧
+    verwalterBefugt (.hypothekardarlehen true .ja) = .ja ∧ verwalterBefugt (.hypothekardarlehen true .nein) = .offen ∧
     verwalterBefugt (.hypothekardarlehen false .ja) = .offen ∧ verwalterBefugt .urkundenFertigen = .ja ∧
     exekutionsentscheidung .keine = .gerichtNach22AusserStreit ∧ exekutionsentscheidung .anhaengig = .nichtGeregelt ∧
     exekutionsentscheidung .verwalterBestellt = .exekutionsgerichtBeauftragtZwangsverwalter ∧
@@ -463,11 +472,15 @@ theorem widerspruch14c_beispiele :
     abzuweisen { beispielWiderspruch with vorwegArbeit := .offen, widersprechendeObjekte := 5 } = some false ∧
     abzuweisen { beispielWiderspruch with gegenstand := .nuetzlicheVerbesserung } = some false := by decide
 
-/-- Verbindung der Entscheidungen, mit beiden Lesarten. -/
+/-- Verbindung der Entscheidungen, mit beiden Lesarten; ohne die Merkmale des ersten Satzes nichts. -/
 theorem verbindung14c_beispiele :
-    verbinden true false false false none = .ja ∧ verbinden true true true false none = .nein ∧
-    verbinden true true true true none = .ja ∧ verbinden false false false false none = .offen ∧
-    verbinden true true false false none = .offen ∧ verbinden true false true false none = .offen ∧
-    verbinden true true false false (some .nurGemeinsamZaehlt) = .ja ∧ verbinden true true false false (some .einerGenuegt) = .nein := by decide
+    verbinden true .ja true false false false none = .ja ∧ verbinden true .ja true true true false none = .nein ∧
+    verbinden true .ja true true true true none = .ja ∧ verbinden false .ja true false false false none = .offen ∧
+    verbinden true .ja true true false false none = .offen ∧ verbinden true .ja true false true false none = .offen ∧
+    verbinden true .ja true true false false (some .nurGemeinsamZaehlt) = .ja ∧
+    verbinden true .ja true true false false (some .einerGenuegt) = .nein ∧
+    verbinden true .nein true false false false none = .offen ∧ verbinden true .offen true false false false none = .offen ∧
+    verbinden true .ja false false false false none = .offen ∧ verbinden true .nein true false false true none = .offen ∧
+    verbinden true .ja false false false true none = .ja := by decide
 
 end AustrianLawLean.WGG.Durchsetzung14c

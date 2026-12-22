@@ -29,6 +29,20 @@ Zitate:
 
 **§ 8 Abs 4 bis 6 WGG** (Verweisnorm zu § 15f; `NOR40216869`, hier nur gelesen und zitiert, nicht selbst erfasst):
 * „Sämtliche Tätigkeiten einer gemeinnützigen Bauvereinigung gemäß Abs. 3 sind vorrangig zugunsten einer Wohnversorgung von österreichischen Staatsbürgern, gemäß Abs. 5 gleichgestellten Personen sowie Ausländern auszurichten, die sich seit mehr als fünf Jahren ununterbrochen und legal in Österreich aufhalten und ein Prüfungszeugnis des Österreichischen Integrationsfonds (ÖIF) nachweisen.“
+* § 8 Abs 5: „Österreichischen Staatsbürgern sind gleichgestellt:“
+* § 8 Abs 5 Z 1: „Ausländer, die die österreichische Staatsbürgerschaft nach dem 6. März 1933 verloren haben, aus politischen, rassischen oder religiösen Gründen aus Österreich auswandern mussten, wieder nach Österreich zurückgekehrt sind und beabsichtigen, sich ständig in Österreich niederzulassen;“
+* § 8 Abs 5 Z 2: „Personen, die österreichischen Staatsbürgern im Hinblick auf den Erhalt von Förderungen durch Staatsverträge gleichgestellt sind;“
+* § 8 Abs 5 Z 3: „Personen, die durch das Abkommen über den Europäischen Wirtschaftsraum begünstigt sind.“
+* § 8 Abs 6: „Die Voraussetzung eines Prüfungszeugnisses des Österreichischen Integrationsfonds (ÖIF) über die erfolgreiche Absolvierung einer Integrationsprüfung gemäß Abs. 4 müssen nicht erfüllt werden, wenn:“
+* § 8 Abs 6 Z 1: „dies einer Person aufgrund eines physisch oder psychisch dauerhaft schlechten Gesundheitszustandes nicht zugemutet werden kann, wobei der Nachweis durch ein amtsärztliches Gutachten zu erfolgen hat, oder“
+* § 8 Abs 6 Z 2: „es sich um Personen handelt, die nach Vollendung des 60. Lebensjahres erstmals ihren Hauptwohnsitz in Österreich begründet haben.“
+
+**§ 18 Abs 3b WGG** (`NOR40177543`; § 18 selbst ist hier nicht modelliert, nur der Maßstab für § 15a Abs 2):
+* § 18 Abs 3b: „Ein Fixpreis gemäß §§ 15a und 15d ist offenkundig unangemessen, wenn er den ortsüblichen Preis für frei finanzierte gleichartige Objekte - in den Fällen des § 15d unter Berücksichtigung der vom Mieter oder sonstigen Nutzungsberechtigten zu übernehmenden Verpflichtungen der Bauvereinigung - übersteigt.“
+
+**§ 39 Abs 37 Satz 2 WGG** (`NOR40268886`; Übergang zu § 15f idF BGBl. I Nr. 85/2019, in Kraft seit 1. August 2019):
+* § 39 Abs 37 Satz 2: „§ 15f, idF BGBl. I Nr. 85/2019, ist ab seinem Inkrafttreten auf alle danach abgeschlossenen Miet- oder sonstigen Nutzungsverhältnisse anzuwenden.“
+Weitere Übergangsregeln des § 39 zu diesem Modul (nur genannt, nicht gerechnet): Abs 31 lit a (§§ 14e, 14f für vor 2007 begründetes Wohnungseigentum ab 1. Jänner 2007), Abs 30 (§ 23 Abs 4c beim Fixpreis nach § 15a) und Abs 21 (§§ 15b bis 15f für Übertragungen nach dem 31. Dezember 2001).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -41,8 +55,8 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §14e“ (1 Treffer), „WGG
 Gerechnet:
 * OGH **RS0129131** (`ECLI:AT:OGH0002:2013:RS0129131`, 5Ob184/13i; 2013-11-06): »dürfen auf den Mieter nur jene Bewirtschaftungskosten überwälzt werden, die auch vor der Wohnungseigentumsbegründung anrechenbar waren« (`WohnungseigentumPreis.ueberwaelzbar`.)
 * OGH **RS0118949** (`ECLI:AT:OGH0002:2001:RS0118949`, 5Ob83/01v; 2001-06-26): »nicht nach Maßgabe der Miteigentumsanteile auf die Käufer überwälzt wurden« (`LesartAnteil.rechtsprechung`; zur früheren Fassung mit einem Ausnahmesatz, den der geltende Text nicht mehr kennt.)
-* Zur offenkundigen Unangemessenheit (§ 18, nicht in diesem Modul): OGH **RS0124635** (`ECLI:AT:OGH0002:2009:RS0124635`, 5Ob15/09f; 2024-05-27): »auch wenn der Fixpreis nur geringfügig höher als der ortsübliche Preis ist« (`nachOrtsueblichem`; zu § 18 Abs 3b idF WRN 2002.)
-* OGH **RS0110802** (`ECLI:AT:OGH0002:1998:RS0110802`, 5Ob210/98p; 2009-03-03): »Nicht jeder, sondern nur ein eklatanter und in seinen Auswirkungen grober Verstoß gegen die einer gemeinnützigen Bauvereinigung auferlegten Preisbildungsvorschriften soll gerichtlich aufgegriffen werden.« (`nachEklatanz`.)
+* Zur offenkundigen Unangemessenheit: Der Maßstab steht in § 18 Abs 3b (oben). Bestätigend OGH **RS0124635** (`ECLI:AT:OGH0002:2009:RS0124635`, 5Ob15/09f; 2024-05-27), zu § 18 Abs 3b idF WRN 2002: »auch wenn der Fixpreis nur geringfügig höher als der ortsübliche Preis ist« (`offenkundigUnangemessen`).
+* Nur Hinweis zur früheren Rechtslage, nicht gerechnet: OGH **RS0110802** (`ECLI:AT:OGH0002:1998:RS0110802`, 5Ob210/98p; 2009-03-03) verlangte einen »eklatanter und in seinen Auswirkungen grober Verstoß«.
 
 Nicht übernommen:
 * OGH **RS0112613**: Teilunwirksamkeit nach § 15 und § 21 WGG 1979 (frühere Fassung); den Teilbetrag rechnet `Entgelt.unwirksamerTeil`.
@@ -54,15 +68,6 @@ Nicht übernommen:
 
 ## Spannungen
 
-### Maßstab der offenkundigen Unangemessenheit
-**Art:** Höchstgericht
-
-**Wortlaut:** § 15a Abs 2 „die offenkundige Unangemessenheit festgestellt“ (`NOR40026142`)
-
-**Rechtsprechung:** OGH RS0124635: »auch wenn der Fixpreis nur geringfügig höher als der ortsübliche Preis ist« gegen RS0110802: »Nicht jeder, sondern nur ein eklatanter und in seinen Auswirkungen grober Verstoß«.
-
-**Modell:** beide Maßstäbe als Lesart, ohne Lesart nur bei Übereinstimmung entschieden (`massstaebe_auseinander`). Die Feststellung selbst ist in `WohnungseigentumPreis.massgeblicherPreis` Eingabe.
-
 **Wortlautfragen:**
 * § 14e: „vorrangig“ lässt offen, woran bei fehlendem wohnungseigentumsrechtlichem Betrag anzuknüpfen ist; das Modell nimmt einen Ersatzbetrag als Eingabe.
 * § 14f: Beginnt oder endet das Verhältnis am Tag der Begründung, ist die Reihenfolge offen.
@@ -72,7 +77,8 @@ Nicht übernommen:
 ## Befunde
 
 * **Deckel im Wohnungseigentum (`ueberwaelzbar_nie_ueber`):** nie mehr, als ohne Wohnungseigentum anrechenbar ist.
-* **Personenkreis (`ausser_kreis_kein_litA`, `im_kreis_unveraendert`):** Außerhalb des Kreises gibt es keinen Anspruch nach lit a; lit b bleibt.
+* **Personenkreis (`ausser_kreis_kein_litA`, `im_kreis_unveraendert`):** Bei Verträgen ab dem 1. August 2019 gibt es außerhalb des Kreises keinen Anspruch nach lit a. Lit b bleibt, außer die Förderung einer geförderten Wohnung ist aufrecht (Abs 2): dann ist offen, was ein dennoch gelegtes Angebot bewirkt (`kreis_beispiele`).
+* **Offenkundige Unangemessenheit (`massstab18_beispiele`):** Schon ein Cent über dem ortsüblichen Preis genügt (§ 18 Abs 3b).
 
 **Annahmen:** Beträge in Cent. Der Stichtag der Personenmerkmale ist Eingabe; „mehr als fünf Jahren“ ist erst nach dem fünften Jahrestag erfüllt. Ob ein Verfahren die offenkundige Unangemessenheit festgestellt hat, ist Eingabe.
 
@@ -88,7 +94,7 @@ Nicht übernommen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 14e, 14f, 15, 15a, 15f WGG, OGH RS0129131, RS0118949, RS0124635, RS0110802 | `ueberwaelzbar_nie_ueber`, `anteilspreis15_beispiele`, `massstaebe_auseinander`, `ausser_kreis_kein_litA`, `personenkreis15f_beispiele`
+-- Modultabelle: §§ 14e, 14f, 15, 15a, 15f WGG, OGH RS0129131, RS0118949, RS0124635, RS0110802 | `ueberwaelzbar_nie_ueber`, `anteilspreis15_beispiele`, `massstab18_beispiele`, `ausser_kreis_kein_litA`, `personenkreis15f_beispiele`
 
 namespace AustrianLawLean.WGG.WohnungseigentumPreis
 
@@ -221,32 +227,13 @@ def massgeblicherPreis (fixpreisCent : Nat) (einwendungenErhoben : Bool) (offenk
       | some p => .vomGericht p
       | none => .nochFestzusetzen
 
-/-- Die zwei Maßstäbe für die offenkundige Unangemessenheit. -/
-inductive LesartOffenkundig where
-  /-- RS0124635: Übersteigen des ortsüblichen Preises für gleichwertige freifinanzierte Objekte. -/
-  | ortsueblich
-  /-- RS0110802: nur ein eklatanter, grober Verstoß gegen die Preisbildungsvorschriften. -/
-  | eklatant
-  deriving DecidableEq, Repr
-
-/-- Maßstab der RS0124635: jedes Übersteigen. -/
-def nachOrtsueblichem (fixpreisCent : Nat) (ortsueblichCent : Option Nat) : Wertung :=
+/-- § 18 Abs 3b, soweit er § 15a betrifft: offenkundig unangemessen ist ein Fixpreis, wenn er den ortsüblichen Preis für frei finanzierte
+    gleichartige Objekte übersteigt (gleich genügt nicht). Fehlt der ortsübliche Preis (`none`), ist offen. (Beim Fixpreis nach § 15d
+    wären die zu übernehmenden Verpflichtungen zu berücksichtigen; das rechnet diese Funktion nicht.) -/
+def offenkundigUnangemessen (fixpreisCent : Nat) (ortsueblichCent : Option Nat) : Wertung :=
   match ortsueblichCent with
   | none => .offen
   | some o => Wertung.ofBool (decide (o < fixpreisCent))
-
-/-- Maßstab der RS0110802: ein nicht eklatanter Verstoß genügt nicht; ein eklatanter allein entscheidet noch nicht (notwendig). -/
-def nachEklatanz (eklatanterVerstoss : Wertung) : Wertung := if eklatanterVerstoss = .nein then .nein else .offen
-
-/-- Offenkundige Unangemessenheit nach der Rechtsprechung: ohne Lesart nur dann entschieden, wenn beide Maßstäbe übereinstimmen. -/
-def offenkundigUnangemessen (fixpreisCent : Nat) (ortsueblichCent : Option Nat) (eklatanterVerstoss : Wertung)
-    (l : Option LesartOffenkundig) : Wertung :=
-  match l with
-  | some .ortsueblich => nachOrtsueblichem fixpreisCent ortsueblichCent
-  | some .eklatant => nachEklatanz eklatanterVerstoss
-  | none =>
-    if nachOrtsueblichem fixpreisCent ortsueblichCent = nachEklatanz eklatanterVerstoss
-    then nachEklatanz eklatanterVerstoss else .offen
 
 /-! ## § 15f: Personenkreis -/
 
@@ -277,16 +264,27 @@ def imPersonenkreis (p : Person) (stichtag : Datum) : Bool :=
   p.oesterreichischeStaatsbuergerschaft || p.gleichgestellt.isSome ||
     (p.aufenthaltSeit.any (fun s => Datum.lt (Datum.plusJahre s 5) stichtag) && (p.pruefungszeugnis || p.zeugnisbefreit))
 
-/-- § 15f Abs 1 Satz 1: Ein Anspruch nach § 15c lit a besteht nur für Personen dieses Kreises; der Anspruch aus dem Angebot (lit b) bleibt.
-    Rechnet auf `Eigentum.anspruch`.
+/-- § 39 Abs 37 Satz 2: Das Verhältnis wurde nach dem Inkrafttreten der Novelle BGBl. I Nr. 85/2019 (1. August 2019, gilt ab
+    Tagesbeginn) abgeschlossen; nur dann gilt § 15f in seiner heutigen Fassung. -/
+def nachInkrafttreten2019 (vertragsabschluss : Datum) : Bool := Datum.le ⟨2019, 8, 1⟩ vertragsabschluss
+
+/-- § 15f Abs 1 Satz 1 mit § 39 Abs 37 Satz 2: Ein Anspruch nach § 15c lit a besteht nur für Personen dieses Kreises; der Anspruch aus
+    dem Angebot (lit b) bleibt. Bei aufrechter Förderung einer geförderten Wohnung darf aber nach Abs 2 nur Personen des Kreises ein
+    Angebot gelegt werden; welche Folge ein dennoch gelegtes hat, ist offen (`none`). Für vor dem 1. August 2019 abgeschlossene
+    Verträge ist die Vorfassung nicht geprüft (`none`). Rechnet auf `Eigentum.anspruch`.
 
     @key p15f/abs1/satz1 -/
-def anspruchMitPersonenkreis (u : Uebertragung) (o : Objekt) (angebot : Bool) (imKreis : Bool) : Grund :=
-  if imKreis then anspruch u o angebot
-  else match anspruch u o angebot with
-    | .beide => .litB
-    | .litA => .keinAnspruchNach15c
-    | g => g
+def anspruchMitPersonenkreis (vertragsabschluss : Datum) (u : Uebertragung) (o : Objekt) (angebot foerderungAufrecht imKreis : Bool) :
+    Option Grund :=
+  if !nachInkrafttreten2019 vertragsabschluss then none
+  else if imKreis then some (anspruch u o angebot)
+  else
+    let angebotGesperrt := angebot && o.oeffentlichGefoerdert && foerderungAufrecht
+    match anspruch u o angebot with
+    | .beide => if angebotGesperrt then none else some .litB
+    | .litB => if angebotGesperrt then none else some .litB
+    | .litA => some .keinAnspruchNach15c
+    | .keinAnspruchNach15c => some .keinAnspruchNach15c
 
 /-- § 15f Abs 1 Satz 2: fehlende Hinweise im Vertrag. -/
 inductive Hinweis where
@@ -300,12 +298,12 @@ inductive Hinweis where
 def fehlendeHinweise (personenkreisGenannt antragsrechteGenannt : Bool) : List Hinweis :=
   (if personenkreisGenannt then [] else [.personenkreis]) ++ (if antragsrechteGenannt then [] else [.antragsrechte])
 
-/-- § 15f Abs 2: Angebot nach § 15c lit b bei aufrechter Förderung nur an Personen des Kreises („nur … gelegt werden“); sonst sagt der Absatz
-    nichts.
+/-- § 15f Abs 2 mit § 39 Abs 37 Satz 2: Angebot nach § 15c lit b bei aufrechter Förderung nur an Personen des Kreises („nur … gelegt
+    werden“), bei Verträgen ab dem 1. August 2019; sonst sagt der Absatz nichts.
 
     @key p15f/abs2 -/
-def angebotDarfGelegtWerden (oeffentlicheMittel foerderungAufrecht imKreis : Bool) : Wertung :=
-  if oeffentlicheMittel && foerderungAufrecht && !imKreis then .nein else .offen
+def angebotDarfGelegtWerden (vertragsabschluss : Datum) (oeffentlicheMittel foerderungAufrecht imKreis : Bool) : Wertung :=
+  if nachInkrafttreten2019 vertragsabschluss && oeffentlicheMittel && foerderungAufrecht && !imKreis then .nein else .offen
 
 /-! ## Sätze -/
 
@@ -364,15 +362,10 @@ theorem fixpreis_beispiele :
     massgeblicherPreis 500 true .offen (some 400) = .offen ∧ massgeblicherPreis 500 true .ja (some 400) = .vomGericht 400 ∧
     massgeblicherPreis 500 true .ja none = .nochFestzusetzen := by decide
 
-/-- Die Maßstäbe gehen auseinander: ein Cent über dem ortsüblichen Preis ohne eklatanten Verstoß. -/
-theorem massstaebe_auseinander :
-    offenkundigUnangemessen 501 (some 500) .nein (some .ortsueblich) = .ja ∧
-    offenkundigUnangemessen 501 (some 500) .nein (some .eklatant) = .nein ∧
-    offenkundigUnangemessen 501 (some 500) .nein none = .offen ∧
-    offenkundigUnangemessen 500 (some 500) .nein none = .nein ∧
-    offenkundigUnangemessen 500 (some 500) .ja none = .offen ∧
-    offenkundigUnangemessen 501 none .nein (some .ortsueblich) = .offen ∧
-    offenkundigUnangemessen 501 (some 500) .ja (some .eklatant) = .offen := by decide
+/-- § 18 Abs 3b: ein Cent über dem ortsüblichen Preis ist offenkundig unangemessen, der ortsübliche Preis selbst nicht. -/
+theorem massstab18_beispiele :
+    offenkundigUnangemessen 501 (some 500) = .ja ∧ offenkundigUnangemessen 500 (some 500) = .nein ∧
+    offenkundigUnangemessen 499 (some 500) = .nein ∧ offenkundigUnangemessen 501 none = .offen := by decide
 
 /-- Beispielperson mit Aufenthalt und Zeugnis. -/
 def beispielPerson : Person := ⟨false, none, some ⟨2020, 5, 1⟩, true, false⟩
@@ -386,27 +379,33 @@ theorem personenkreis15f_beispiele :
     imPersonenkreis { beispielPerson with aufenthaltSeit := none, oesterreichischeStaatsbuergerschaft := true } ⟨2026, 1, 1⟩ = true ∧
     imPersonenkreis { beispielPerson with aufenthaltSeit := none, gleichgestellt := some .ewr } ⟨2026, 1, 1⟩ = true := by decide +kernel
 
-/-- Innerhalb des Kreises ändert § 15f nichts an `Eigentum.anspruch`. -/
-theorem im_kreis_unveraendert (u : Uebertragung) (o : Objekt) (a : Bool) : anspruchMitPersonenkreis u o a true = anspruch u o a := rfl
+/-- Innerhalb des Kreises ändert § 15f bei neuen Verträgen nichts an `Eigentum.anspruch`. -/
+theorem im_kreis_unveraendert (u : Uebertragung) (o : Objekt) (a f : Bool) :
+    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ u o a f true = some (anspruch u o a) := rfl
 
 /-- Außerhalb des Kreises gibt es nie einen Anspruch nach lit a. -/
-theorem ausser_kreis_kein_litA (u : Uebertragung) (o : Objekt) (a : Bool) :
-    anspruchMitPersonenkreis u o a false ≠ .litA ∧ anspruchMitPersonenkreis u o a false ≠ .beide := by
-  have h : ∀ g : Grund, (match g with | .beide => Grund.litB | .litA => .keinAnspruchNach15c | g => g) ≠ .litA ∧
-      (match g with | .beide => Grund.litB | .litA => .keinAnspruchNach15c | g => g) ≠ .beide := by
-    intro g; cases g <;> decide
-  exact h (anspruch u o a)
+theorem ausser_kreis_kein_litA (d : Datum) (u : Uebertragung) (o : Objekt) (a f : Bool) :
+    anspruchMitPersonenkreis d u o a f false ≠ some .litA ∧ anspruchMitPersonenkreis d u o a f false ≠ some .beide := by
+  unfold anspruchMitPersonenkreis
+  split
+  · exact ⟨by simp, by simp⟩
+  · cases anspruch u o a <;> simp <;> split <;> simp
 
-/-- Außerhalb des Kreises: lit a fällt weg, lit b bleibt. -/
+/-- Außerhalb des Kreises: lit a fällt weg, lit b bleibt nur ohne die Sperre des Abs 2; am 31. Juli 2019 offen (Vorfassung). -/
 theorem kreis_beispiele :
-    anspruchMitPersonenkreis Eigentum.beispielUebertragung Eigentum.beispielObjekt false true = .litA ∧
-    anspruchMitPersonenkreis Eigentum.beispielUebertragung Eigentum.beispielObjekt false false = .keinAnspruchNach15c ∧
-    anspruchMitPersonenkreis Eigentum.beispielUebertragung Eigentum.beispielObjekt true false = .litB := by decide
+    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt false true true = some .litA ∧
+    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt false true false
+      = some .keinAnspruchNach15c ∧
+    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt true false false = some .litB ∧
+    anspruchMitPersonenkreis ⟨2019, 8, 1⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt true true false = none ∧
+    anspruchMitPersonenkreis ⟨2019, 7, 31⟩ Eigentum.beispielUebertragung Eigentum.beispielObjekt false true false = none := by
+  decide +kernel
 
 /-- Hinweise und Angebot. -/
 theorem hinweise_und_angebot :
     fehlendeHinweise true true = [] ∧ fehlendeHinweise false true = [.personenkreis] ∧ fehlendeHinweise true false = [.antragsrechte] ∧
-    angebotDarfGelegtWerden true true false = .nein ∧ angebotDarfGelegtWerden true true true = .offen ∧
-    angebotDarfGelegtWerden false true false = .offen ∧ angebotDarfGelegtWerden true false false = .offen := by decide
+    angebotDarfGelegtWerden ⟨2019, 8, 1⟩ true true false = .nein ∧ angebotDarfGelegtWerden ⟨2019, 7, 31⟩ true true false = .offen ∧
+    angebotDarfGelegtWerden ⟨2019, 8, 1⟩ true true true = .offen ∧ angebotDarfGelegtWerden ⟨2019, 8, 1⟩ false true false = .offen ∧
+    angebotDarfGelegtWerden ⟨2019, 8, 1⟩ true false false = .offen := by decide +kernel
 
 end AustrianLawLean.WGG.WohnungseigentumPreis

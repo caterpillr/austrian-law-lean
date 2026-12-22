@@ -38,6 +38,8 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+Übergangsrecht: § 39 Abs 25 Satz 1 zählt eine vor dem 1. Juli 2000 entstandene Hausbesorgerdienstwohnung, solange sie benützt wird, zu den allgemeinen Teilen im Sinne des § 14a Abs 2 Z 1; das Modell nimmt „allgemeiner Teil“ als Eingabe. Sonst nennt § 39 die §§ 14a und 14b nicht.
+
 § 14a folgt § 3 MRG (im Projekt nicht modelliert), § 14b dem § 4 MRG (`MRG.HauptUntermiete`); gemeinsam ist der Mehrheitsbegriff (`MRG.HauptUntermiete.mehrheit`). Anders als § 4 Abs 3 Z 1 MRG verlangt § 14b Abs 2 Z 1 keine Deckung aus Reserven.
 
 ## Rechtsprechung
@@ -45,7 +47,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §14a“ (10 Treffer), „WGG §14b“ (0 Treffer; damit ist nicht geprüft, ob Entscheidungen § 14b anders zitieren). VwGH und VfGH nicht abgefragt.
 
 Gerechnet:
-* Zur Abdingbarkeit, OGH **RS0106158** (`ECLI:AT:OGH0002:1996:RS0106158`, 7Ob2170/96k; 2018-12-13): »kann die Instandhaltungspflicht des Vermieters nach den §§ 14a und 14c WGG nicht abbedungen werden.« (`vorabverzichtWirksam`, `LesartAbdingbarkeit`; vor der Z 2b erging der Satz zur Heiztherme, siehe Spannungen.)
+* Zur Abdingbarkeit, OGH **RS0106158** (`ECLI:AT:OGH0002:1996:RS0106158`, 7Ob2170/96k; 2018-12-13): »kann die Instandhaltungspflicht des Vermieters nach den §§ 14a und 14c WGG nicht abbedungen werden.« (`vorabverzichtWirksam`, `LesartAbdingbarkeit`. Der Rechtssatz von 1996 erging vor der heutigen Fassung des § 14a, siehe Spannungen.)
 * OGH **RS0021233** (`ECLI:AT:OGH0002:1986:RS0021233`, 3Ob633/85; 2026-01-27): »die Pflicht des Bestandgebers zur laufenden Instandhaltung abdingbar und auf den Bestandnehmer überwälzbar« (Lesart `LesartAbdingbarkeit.rechtsprechung`.)
 * OGH **RS0124630** (`ECLI:AT:OGH0002:2009:RS0124630`, 5Ob17/09z; 2025-08-13): »steht ihm - sofern er den Defekt der bei Übergabe des Mietobjekts noch funktionierenden Therme nicht verschuldet hat - für die Dauer und in dem Maß der durch den Heizungsausfall eingetretenen Unbrauchbarkeit des Mietobjekts der Mietzinsminderungsanspruch nach § 1096 Abs 1 Satz 2 ABGB zu.« (`minderungNachRS0124630`; zur früheren Fassung ohne Erneuerungspflicht.)
 * OGH **RS0133641** (`ECLI:AT:OGH0002:2021:RS0133641`, 5Ob161/20t; 2021-03-18): »liegt nur dann vor, wenn sie in qualitativer Hinsicht weder eine spezielle Ausbildung noch die umfassende Kenntnis einschlägiger Vorschriften und/oder besondere Fertigkeiten erfordert oder aber, wenn sie von einem Mieter mit durchschnittlichen Kenntnissen und Fertigkeiten selbst vorgenommen werden kann und der Aufwand an Zeit, Kosten und Mühe nur gering ist.« (`bagatellreparaturMoeglich`; der Rechtssatz führt die Bagatellreparatur unter Z 2a, die geltende Fassung in Z 2b Satz 3.)
@@ -65,6 +67,8 @@ Nicht übernommen:
 **Wortlaut:** § 14a Abs 1 Satz 2 „Weitergehende Ansprüche nach § 1096 ABGB – sofern sich nicht aus den dem Mieter in § 8 Abs. 1 MRG aufgetragenen Pflichten Gegenteiliges ergibt – bleiben unberührt und können im Vorhinein nicht abbedungen werden.“ (`NOR40216874`)
 
 **Rechtsprechung:** OGH 7Ob2170/96k, RS0106158: »Bei derart geschützten Mietverhältnissen bleibt § 1096 ABGB und damit auch die Abdingbarkeit der Erhaltungspflicht des Vermieters nur soweit unberührt, als diese nicht die in § 14a Abs 2 WGG angeführten Arbeiten zum Gegenstand hat.« RS0124632 schließt die subsidiäre Geltung des § 1096 Abs 1 erster Satz ABGB hinsichtlich der Erhaltung für § 3 MRG aus und überträgt das auf § 14a.
+
+**Fassung:** RS0106158 (1996) und die Aussage zur Therme stammen aus der Zeit vor der Wohnrechtsnovelle 2006 (BGBl. I Nr. 124). In der bis 30. September 2006 geltenden Fassung (`NOR40008344`) stand statt des heutigen Satz 2 nur „Im übrigen bleibt § 1096 ABGB unberührt.“; das Verbot, im Vorhinein abzubedingen, gab es damals noch nicht.
 
 **Modell:** führt beide Lesarten als Eingabe (`vorabverzicht_lesarten`); ohne Lesart offen.
 
@@ -261,9 +265,18 @@ def fallZ3 (zurAufrechterhaltungErforderlich : Wertung) (alleVerzichtenFuerGesam
 def fallZ4 (kraftOeffentlicherVerpflichtung neueinfuehrungOderUmgestaltung : Bool) : Wertung :=
   Wertung.ofBool (kraftOeffentlicherVerpflichtung && neueinfuehrungOderUmgestaltung)
 
+/-- § 14a Abs 2 Z 5: die zwei Arten: „technisch geeigneten Gemeinschaftseinrichtungen“ oder die der Senkung des Energieverbrauchs sonst
+    dienende Ausgestaltung der Baulichkeit, von Teilen oder einzelnen Mietgegenständen. -/
+inductive Energieart where
+  | gemeinschaftseinrichtung
+  | sonstigeAusgestaltung
+  deriving DecidableEq, Repr
+
 /-- § 14a Abs 2 Z 5: die Energiemaßnahme. -/
 structure Energiemassnahme where
   nach23 : Wertung
+  art : Energieart
+  /-- Nur bei Gemeinschaftseinrichtungen verlangt. -/
   technischGeeignet : Wertung
   /-- Maßnahme zur Senkung des Energieverbrauchs (dann zählen auch die Einsparungen). -/
   senktVerbrauch : Bool
@@ -277,7 +290,7 @@ structure Energiemassnahme where
 
     @key p14a/abs2/z5 -/
 def anteilZ5 (m : Energiemassnahme) : Option Nat :=
-  match Wertung.und m.nach23 m.technischGeeignet with
+  match Wertung.und m.nach23 (if m.art = .gemeinschaftseinrichtung then m.technischGeeignet else .ja) with
   | .nein => some 0
   | .offen => none
   | .ja =>
@@ -397,13 +410,14 @@ def durchfuehrungspflicht (grundpflicht : Wertung) (l : Verbesserungslage) : Dur
     | .offen => .offen
     | .nein => .nichtGeregelt
 
-/-- § 14b Abs 2 Z 2 („wenn und soweit“): der Kostenumfang in Cent, für den die Pflicht nach Z 1 oder Z 2 besteht (`none`: kein Umfang aus
-    Abs 2 feststellbar).
+/-- § 14b Abs 2 Z 2 („wenn und soweit“): der Kostenumfang in Cent, für den die Pflicht nach `durchfuehrungspflicht` besteht (`none`: sie
+    steht nicht fest, etwa bei einzelnen Gegenständen oder offener Grundpflicht).
 
     @key p14b/abs2/z2 -/
-def pflichtumfang (l : Verbesserungslage) (kostenCent vereinbarterUmfangCent : Nat) : Option Nat :=
-  if abs2Z1 l then some kostenCent
-  else if abs2Z2 l = .ja then some (min kostenCent vereinbarterUmfangCent) else none
+def pflichtumfang (grundpflicht : Wertung) (l : Verbesserungslage) (kostenCent vereinbarterUmfangCent : Nat) : Option Nat :=
+  if durchfuehrungspflicht grundpflicht l != .durchzufuehren then none
+  else if abs2Z1 l then some kostenCent
+  else some (min kostenCent vereinbarterUmfangCent)
 
 /-- § 14b Abs 3: Verbesserungen im Inneren brauchen die Zustimmung des Nutzers; für andere sagt der Absatz nichts.
 
@@ -484,7 +498,7 @@ theorem anlage14a_z3_beispiele :
 
 /-- Beispiel einer Verbrauchssenkung um 1.000 Cent Kosten. -/
 def beispielEnergie : Energiemassnahme :=
-  { nach23 := .ja, technischGeeignet := .ja, senktVerbrauch := true, kostenCent := 1000,
+  { nach23 := .ja, art := .gemeinschaftseinrichtung, technischGeeignet := .ja, senktVerbrauch := true, kostenCent := 1000,
     vertretbarZustandCent := some 800, vertretbarEinsparungCent := some 500 }
 
 /-- „insoweit“: der engere Maßstab begrenzt; ohne Senkung zählen die Einsparungen nicht. -/
@@ -493,7 +507,9 @@ theorem z5_teilbetraege :
     anteilZ5 { beispielEnergie with vertretbarZustandCent := some 2000, vertretbarEinsparungCent := some 3000 } = some 1000 ∧
     anteilZ5 { beispielEnergie with vertretbarEinsparungCent := none } = none ∧
     anteilZ5 { beispielEnergie with vertretbarZustandCent := none } = none ∧
-    anteilZ5 { beispielEnergie with nach23 := .nein } = some 0 ∧ anteilZ5 { beispielEnergie with technischGeeignet := .offen } = none := by decide
+    anteilZ5 { beispielEnergie with nach23 := .nein } = some 0 ∧ anteilZ5 { beispielEnergie with technischGeeignet := .offen } = none ∧
+    anteilZ5 { beispielEnergie with technischGeeignet := .nein } = some 0 ∧
+    anteilZ5 { beispielEnergie with art := .sonstigeAusgestaltung, technischGeeignet := .nein } = some 500 := by decide
 
 /-- Der Anteil übersteigt nie die Kosten. -/
 theorem z5_nie_ueber_kosten (m : Energiemassnahme) (a : Nat) (h : anteilZ5 m = some a) : a ≤ m.kostenCent := by
@@ -555,9 +571,11 @@ theorem verbesserung_durchfuehrung_beispiele :
 
 /-- „soweit“: nur der vereinbarte Teil; nach Z 1 alles. -/
 theorem pflichtumfang_beispiele :
-    pflichtumfang beispielVerbesserung 1000 400 = some 400 ∧ pflichtumfang beispielVerbesserung 1000 2000 = some 1000 ∧
-    pflichtumfang { beispielVerbesserung with erhaltungNichtErforderlich := true } 1000 400 = some 1000 ∧
-    pflichtumfang { beispielVerbesserung with zustimmendeObjekte := 5 } 1000 400 = none ∧
+    pflichtumfang .ja beispielVerbesserung 1000 400 = some 400 ∧ pflichtumfang .ja beispielVerbesserung 1000 2000 = some 1000 ∧
+    pflichtumfang .ja { beispielVerbesserung with erhaltungNichtErforderlich := true } 1000 400 = some 1000 ∧
+    pflichtumfang .ja { beispielVerbesserung with zustimmendeObjekte := 5 } 1000 400 = none ∧
+    pflichtumfang .offen beispielVerbesserung 1000 400 = none ∧ pflichtumfang .nein beispielVerbesserung 1000 400 = none ∧
+    pflichtumfang .ja { beispielVerbesserung with ziel := .einzelnerGegenstand } 1000 400 = none ∧
     zustimmungDesNutzers true = .ja ∧ zustimmungDesNutzers false = .offen ∧
     hatVorrang .baulichkeit .einzelnerGegenstand = true ∧ hatVorrang .einzelnerGegenstand .baulichkeit = false ∧
     hatVorrang .baulichkeit .baulichkeit = false := by decide
