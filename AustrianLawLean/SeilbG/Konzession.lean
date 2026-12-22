@@ -27,12 +27,12 @@ Zitate (Wortlaut RIS):
 
 ## Rechtsprechung
 
-Abgefragt am 22. Dezember 2026 beim VwGH: die Rechtssätze zur Norm ‚SeilbG‘ (zwanzig Treffer, alle gelesen). Keiner
+VwGH, Rechtssätze zur Norm ‚SeilbG‘ (zwanzig Treffer, abgefragt am 21., gelesen am 22. Dezember 2026). Keiner
 betrifft die hier modellierten Fristen der §§ 27 Z 2, 28 Abs 1, 3 und 4 oder 49a. Entscheidungstexte wurden dazu nicht
 durchsucht. Andere Gerichte: nicht abgefragt. **Keine Rechtsprechungssätze in diesem Modul.**
 
-Zum Verlängerungsverfahren nach § 28 gibt es eine Entscheidung, die die Parteistellung betrifft, keine Frist, und nicht
-modelliert ist (VwGH 21. 1. 2019, Ra 2018/03/0118):
+Unter diesen Rechtssätzen betrifft eine Entscheidung das Verlängerungsverfahren nach § 28; es geht um die Parteistellung,
+keine Frist, und ist nicht modelliert (VwGH 21. 1. 2019, Ra 2018/03/0118):
 
 * ECLI:AT:VWGH:2019:RA2018030118.L02: »Aus § 40 SeilbG 2003, der eine Parteistellung von Eigentümern betroffener Liegenschaften oder daran dinglich Berechtigter lediglich für das seilbahnrechtliche Bauverfahren vorsieht, kann nicht abgeleitet werden, dass dem Eigentümer einer betroffenen Liegenschaft Parteistellung in einem Konzessionsverlängerungsverfahren betreffend die in Rede stehende Seilbahn zukäme.«
 
@@ -77,7 +77,8 @@ sind als Schwellen gelesen, die noch eingehalten werden, wenn sie genau erreicht
 * Die wiederkehrenden Überprüfungen nach § 49 (fünfjährige Zeitabstände) und die Abtragung (§ 52).
 * Übergang: Nach § 120 Abs 1 gelten die beim Inkrafttreten des Gesetzes für bereits in Betrieb befindliche Seilbahnen erteilten
   Konzessionen als solche nach diesem Gesetz. Die Hemmung der Fristen der §§ 27 Z 2 und 28 Abs 1 und 3 in der COVID-19-Krise
-  (§ 121: Fristen, die nach dem 13. März 2020 abgelaufen wären) ist nicht berücksichtigt; die Funktionen gelten nicht für
+  (§ 121: Fristen, die nach dem 13. März 2020 abgelaufen wären, bis 30. April 2020; eine Verlängerung durch Verordnung bis
+  längstens 31. Dezember 2021 war möglich, nicht geprüft) ist nicht berücksichtigt; die Funktionen gelten nicht für
   Fristen, die davon betroffen sind.
 * Anwendungsbereich und Begriffsbestimmungen (§§ 1 bis 3, darunter in § 2 die Schlepplifte): Was eine Seilbahn oder ein
   Schlepplift ist, ist Eingabe.

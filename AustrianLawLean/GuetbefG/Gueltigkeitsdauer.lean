@@ -20,8 +20,8 @@ Kundmachung dieses Gesetzes in Kraft getreten.
 
 ## Rechtsprechung
 
-Abgefragt am 22. Dezember 2026 beim VwGH: Rechtssätze zur Norm ‚GütbefG‘ § 5 (65 Treffer, gelesen die der zehn neuesten
-Entscheidungen), § 7a (keine Treffer), § 7b (ein Treffer, zur Fahrtunterbrechung) und § 26 (vier Treffer, zu
+Abgefragt am 22. Dezember 2026 beim VwGH: Rechtssätze zur Norm ‚GütbefG‘ § 5 (65 Treffer; von den zehn neuesten Entscheidungen je ein
+Rechtssatz gelesen, die weiteren nicht), § 7a (keine Treffer), § 7b (ein Treffer, zur Fahrtunterbrechung) und § 26 (vier Treffer, zu
 Übergangsfragen früherer Fassungen); Entscheidungstexte zu den Suchwörtern ‚Gemeinschaftslizenz‘ (95 Treffer) und
 ‚Fahrerbescheinigung‘ (41 Treffer), davon nur ein Teil der neuesten angesehen. Im Gelesenen steht nichts zur
 Gültigkeitsdauer, zur Befristung, zur Abgabepflicht oder zum Nachweis alle zehn Jahre. Die übrigen Treffer sind nicht
@@ -54,7 +54,7 @@ Jahrestag (Lesart; das Gesetz sagt dazu nichts). Ob sich ein Fristende verschieb
 * Die Rückerstattung der Fahrerbescheinigung, wenn ihre Voraussetzungen wegfallen (§ 7b Abs 3): `imBefristungszeitraum`
   sagt nur etwas über die Befristung, nicht, ob die Bescheinigung noch verwendet werden darf.
 * Die Gestaltung der Dokumente und die Seriennummern (§ 7a Abs 3).
-* Übergang und frühere Fassungen des § 5 Abs 1a (nicht geprüft): Bei alten Konzessionen kann ein so errechneter Termin vor
+* Übergang und frühere Fassungen des § 5 Abs 1a (nicht geprüft; Ro 2023/11/0011 gibt Abs 1a in einer früheren Fassung mit ‚alle fünf Jahre‘ wieder): Bei alten Konzessionen kann ein so errechneter Termin vor
   dem Inkrafttreten der Regel liegen.
 * Der übrige Übergang nach § 26, vor allem, welche alten Berechtigungen als Konzessionen nach diesem Gesetz gelten (Abs 1, 3, 5,
   10 und 11).
