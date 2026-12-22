@@ -234,7 +234,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 7 (514 Treffer), § 8 (42 T
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Am Fälligkeitstag selbst (§ 7 Abs 2 Satz 1):** Ob die Fälligkeit am Fälligkeitstag schon ‚eingetreten‘ ist oder erst mit seinem Ablauf, sagt der Text nicht: `offen` (`faelligkeitEingetreten7`). Am letzten Tag der Leistungsfrist ist sie nicht abgelaufen (`ausgeschlossen`).
-* **Freie Tage (§ 7 Abs 2 Satz 1):** Ob sich ein Fälligkeitstag oder das Ende einer Leistungsfrist an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 7 nicht. Das Modell rechnet die Leistungsfrist als materielle Frist (Belege in `Fristart78`). OGH 7 Ob 157/07z entscheidet das nicht: Er nennt die Leistungsfrist des § 409 ZPO nur als Beispiel zu einer Frage, die er offen lässt, und verweist auf zwei Ansichten der Lehre (materiell-rechtlich, oder materiell-rechtlich und prozessual zugleich). Ihr Ende rückt nach § 903 Satz 3 ABGB mit Art 5 EuFrÜb, am Karfreitag bleibt das offen (`Regel.zivilrecht`). Der vereinbarte Fälligkeitstag bleibt im offenen Rahmen bis § 903 ABGB (`rahmen7`), weil die Vereinbarung anderes bestimmen kann. Für Urteile mit Frist nach § 409 ZPO rechnet `ZPO.Urteilsinhalt404.leistungsfristEndeOffen` ebenso (`zeitpunkt7_409_wie_frist`); die Gegenlesart nach § 126 Abs 2 ZPO steht dort.
+* **Freie Tage (§ 7 Abs 2 Satz 1):** Ob sich ein Fälligkeitstag oder das Ende einer Leistungsfrist an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 7 nicht. Das Modell rechnet die Leistungsfrist als materielle Frist (Belege in `Fristart78`); für die Frist des § 409 ZPO rechnet es daneben § 126 Abs 2 ZPO, weil die Einordnung nicht entschieden ist (am Karfreitag `offen`). OGH 7 Ob 157/07z entscheidet das nicht: Er nennt die Leistungsfrist des § 409 ZPO nur als Beispiel zu einer Frage, die er offen lässt, und verweist auf zwei Ansichten der Lehre (materiell-rechtlich, oder materiell-rechtlich und prozessual zugleich). Ihr Ende rückt nach § 903 Satz 3 ABGB mit Art 5 EuFrÜb, am Karfreitag bleibt das offen (`Regel.zivilrecht`). Der vereinbarte Fälligkeitstag bleibt im offenen Rahmen bis § 903 ABGB (`rahmen7`), weil die Vereinbarung anderes bestimmen kann. Für Urteile mit Frist nach § 409 ZPO rechnet `ZPO.Urteilsinhalt404.leistungsfristEndeOffen` beide Regeln (`zeitpunkt7_409_wie_frist`).
 * **Genau 10 % (§ 8 Abs 3 Satz 3):** ‚nicht übersteigen‘: eine Änderung um genau 10 % bleibt unberücksichtigt (`anspruch8_schwelle`).
 * **Gewünschte Leistung nicht angegeben (§ 12 Abs 1 Satz 2):** Ordnungsvorschrift ohne Rechtsfolge im Text (‚nicht geregelt‘, `wahlschuld12`).
 * **‚solange‘ (§ 12 Abs 2) und ‚sobald‘ (§ 13):** als Grenze und frühester Zeitpunkt gelesen (siehe Annahmen).
@@ -244,7 +244,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 7 (514 Treffer), § 8 (42 T
 Das Modul `Bewilligung7` bildet §§ 7, 8, 8a, 9, 10, 12, 13, 14 und 15 in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
 * **Fristende am Feiertag (`zeitpunkt7_feiertag`, `faelligkeit7_beispiele`):** Leistungsfrist bis Dienstag, 8. 12. 2026: Bewilligung am 8. und 9. 12. `ausgeschlossen`, ab 10. 12. ‚nicht geregelt‘; Ende am Freitag, 25. 12.: Frist bis Montag, 28. 12. Fällig am Sonntag, 6. 12.: am 6. und 7. 12. `offen`. Eine Bewilligung vor Beginn der Frist ist zu früh.
-* **Abgleich mit `ZPO.Urteilsinhalt404` (`zeitpunkt7_409`):** Leistungsfrist von 14 Tagen ab Wirksamkeit am 24. 11. 2026: die beiden Lesarten des § 409 ergeben den 7. oder den 9. 12.; die Bewilligung ist am 7. 12. `ausgeschlossen`, am 9. 12. `offen`, ab 10. 12. ‚nicht geregelt‘. Nach einem Rechtsmittel rechnet § 7 die Frist des § 409 für jeden Kalender wie jede andere Frist ab der Rechtskraft (`zeitpunkt7_409_wie_frist`).
+* **Abgleich mit `ZPO.Urteilsinhalt404` (`zeitpunkt7_409`):** Leistungsfrist von 14 Tagen ab Wirksamkeit am 24. 11. 2026: die beiden Lesarten des § 409 ergeben den 7. oder den 9. 12.; die Bewilligung ist am 7. 12. `ausgeschlossen`, am 9. 12. `offen`, ab 10. 12. ‚nicht geregelt‘. Nach einem Rechtsmittel rechnet § 7 die Frist des § 409 wie jede andere Frist ab der Rechtskraft, soweit das Ende nach § 126 Abs 2 ZPO nicht außerhalb des Rahmens der materiellen Frist liegt (`zeitpunkt7_409_wie_frist`). Am Karfreitag, 3. 4. 2026, gehen beide auseinander, wenn er nicht mehr als notifiziert gilt: Die Frist des § 409 ist am 4. 4. noch `offen`.
 * **Abgleich mit `ZPO.Raeumungsfrist573` (`zeitpunkt7_wie_573`):** Für alle Fristenden und Tage schließt § 7 Abs 2 Satz 1 genau dort aus, wo § 573 Abs 3 ZPO ausschließt, und ist genau dort `offen`; wo § 573 die Bewilligung gibt, sagt § 7 nichts.
 * **Abgleich mit `UGB.Zahlungsverzug` (`zinsen8a_wie_456UGB`):** Ein Titel über Verzugszinsen von 9,2 Prozentpunkten über dem Basiszinssatz fällt für alle Basiszinssätze unter § 8a und ergibt denselben Zinssatz wie § 456 UGB.
 * **Lesarten eines Zinstitels (`zinsen8a_lesarten`, RS0130051):** ‚8 % über dem Basiszinssatz‘ bei 3 %: 11 % (Prozentpunkte, § 8a) oder 3,24 % (erhöhter Basiszinssatz, § 8a sagt nichts).
@@ -292,7 +292,7 @@ Nicht abgebildet sind die Verfahren über die Aufhebung der Bestätigung (Zwisch
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 7, 8, 8a, 9, 10, 12, 13, 14, 15 EO, OGH RS0001596, RS0000267, RS0001384, RS0001489, RS0000541, RS0000592 | `zeitpunkt7_feiertag`, `zeitpunkt7_409_wie_frist`, `zeitpunkt7_wie_573`, `anspruch8_schwelle`, `zinsen8a_wie_456UGB`, `urteil10_sichten`, `gemeinde15_sichten`
+-- Modultabelle: §§ 7, 8, 8a, 9, 10, 12, 13, 14, 15 EO, OGH RS0001596, RS0000267, RS0001384, RS0001489, RS0000541, RS0000592 | `zeitpunkt7_feiertag`, `zeitpunkt7_409_wie_frist`, `zeitpunkt7_409_karfreitag`, `zeitpunkt7_wie_573`, `anspruch8_schwelle`, `zinsen8a_wie_456UGB`, `urteil10_sichten`, `gemeinde15_sichten`
 
 namespace AustrianLawLean.EO.Bewilligung7
 
@@ -382,7 +382,7 @@ def faelligkeitEingetreten7 (e : Ende) (tag : Tag) : Wertung :=
     * Keine Stelle des Gesetzes; Baustein zu § 7 Abs 2 Satz 1. -/
 def fristAbgelaufen7 (e : Ende) (tag : Tag) : Wertung := Wertung.nicht (e.rechtzeitig tag)
 
-/-- **§ 7 Abs 2 Satz 1 (Zeitpunkt):** Sind Fälligkeit und Ablauf der Leistungsfrist am Tag `tag` eingetreten? Ob sich ein Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 7 nicht. Die Leistungsfrist ist eine materielle Frist (`Regel.zivilrecht`, § 903 Satz 3 ABGB mit Art 5 EuFrÜb): Ihr Ende rückt auf den nächsten Werktag, am Karfreitag bleibt das offen. Der Fälligkeitstag liegt im offenen Rahmen zwischen keiner Verschiebung und § 903 ABGB; die Frist nach § 409 ZPO rechnet `ZPO.Urteilsinhalt404.leistungsfristEndeOffen`. Rechtskraft vor der Wirksamkeit (unmöglich): `none`.
+/-- **§ 7 Abs 2 Satz 1 (Zeitpunkt):** Sind Fälligkeit und Ablauf der Leistungsfrist am Tag `tag` eingetreten? Ob sich ein Ende an einem Samstag, Sonntag oder Feiertag verschiebt, sagt § 7 nicht. Die Leistungsfrist ist eine materielle Frist (`Regel.zivilrecht`, § 903 Satz 3 ABGB mit Art 5 EuFrÜb): Ihr Ende rückt auf den nächsten Werktag, am Karfreitag bleibt das offen. Der Fälligkeitstag liegt im offenen Rahmen zwischen keiner Verschiebung und § 903 ABGB; die Frist nach § 409 ZPO rechnet `ZPO.Urteilsinhalt404.leistungsfristEndeOffen` (materiell und nach § 126 Abs 2 ZPO, am Karfreitag `offen`). Rechtskraft vor der Wirksamkeit (unmöglich): `none`.
     * @key p7/abs2/satz1 -/
 def eingetreten7 (k : Fristkalender) (t : Termin7) (tag : KalenderTag) : Option Wertung :=
   match t with
@@ -887,10 +887,25 @@ theorem zeitpunkt7_409 :
     zeitpunkt7 kalender2026 (.frist409 true (kt 2026 11 24) (kt 2026 11 24) 14) (kt 2026 12 10) = some .nichtGeregelt ∧
     zeitpunkt7 kalender2026 (.frist409 false (kt 2026 11 24) (kt 2026 11 20) 14) (kt 2026 12 10) = none := by decide
 
-/-- **§ 7 Abs 2 mit § 409 ZPO, nach einem Rechtsmittel:** Die Leistungsfrist des Urteils rechnet wie jede andere Frist ab dem Tag der Rechtskraft (`Termin7.fristAb`), für jeden Kalender, jede Dauer und jeden Tag. § 7 Abs 2 Satz 1 behandelt Urteile und andere Exekutionstitel damit gleich. -/
-theorem zeitpunkt7_409_wie_frist (k : Fristkalender) (w r tag : KalenderTag) (n : Nat) (h : ¬ r.val.toTag < w.val.toTag) :
+/-- **§ 7 Abs 2 mit § 409 ZPO, nach einem Rechtsmittel:** Die Leistungsfrist des Urteils rechnet wie jede andere Frist ab dem Tag der Rechtskraft (`Termin7.fristAb`), für jeden Kalender, jede Dauer und jeden Tag, sofern das Ende nach § 126 Abs 2 ZPO im Rahmen des Endes als materielle Frist liegt (`h2`). Außerhalb davon bleibt die Leistungsfrist wegen der nicht entschiedenen Einordnung `offen` (`zeitpunkt7_409_karfreitag`). -/
+theorem zeitpunkt7_409_wie_frist (k : Fristkalender) (w r tag : KalenderTag) (n : Nat) (h : ¬ r.val.toTag < w.val.toTag)
+    (h2 : (Regel.zivilrecht.ende k (r.val.toTag + n)).frueh ≤ (Regel.zpo126.ende k (r.val.toTag + n)).frueh ∧
+      (Regel.zpo126.ende k (r.val.toTag + n)).spaet ≤ (Regel.zivilrecht.ende k (r.val.toTag + n)).spaet) :
     zeitpunkt7 k (.frist409 false w r n) tag = zeitpunkt7 k (.fristAb r n) tag := by
-  simp only [zeitpunkt7, eingetreten7, ite_eq_right h, ZPO.Urteilsinhalt404.leistungsfristEndeOffen_rechtsmittel]
+  have e : ZPO.Urteilsinhalt404.leistungsfristEndeOffen k false w.val.toTag r.val.toTag n = Regel.zivilrecht.ende k (r.val.toTag + n) := by
+    rw [ZPO.Urteilsinhalt404.leistungsfristEndeOffen_rechtsmittel, ZPO.Urteilsinhalt404.endeBeiderRegeln409,
+      Nat.min_eq_left h2.1, Nat.max_eq_left h2.2]
+    simp only [Regel.ende]
+    cases k.karfreitagNotifiziert <;>
+      first
+      | (simp only [Grundlagen.Fristende.aus_frueh, Grundlagen.Fristende.aus_spaet]; done)
+      | simp [Ende.frueh, Ende.spaet, Ende.aus]
+  simp only [zeitpunkt7, eingetreten7, ite_eq_right h, e]
+
+/-- **§ 7 Abs 2 mit § 409 ZPO, Ende am Karfreitag:** Gilt der Karfreitag nicht mehr als notifiziert, ist eine gewöhnliche materielle Frist ab der Rechtskraft am 20. 3. 2026 am 4. 4. abgelaufen; die Leistungsfrist des Urteils ist es nur nach der materiellen Einordnung, nicht nach § 126 Abs 2 ZPO, also `offen`. -/
+theorem zeitpunkt7_409_karfreitag :
+    zeitpunkt7 (Grundlagen.Fristende.kalender2026Mit .nein) (.fristAb (kt 2026 3 20) 14) (kt 2026 4 4) = some .nichtGeregelt ∧
+    zeitpunkt7 (Grundlagen.Fristende.kalender2026Mit .nein) (.frist409 false (kt 2026 3 2) (kt 2026 3 20) 14) (kt 2026 4 4) = some .offen := by decide
 
 /-- **Abgleich mit `ZPO.Raeumungsfrist573` (für alle Fristenden und Tage):** Bei rechtskräftigem Titel ist die Bewilligung nach § 7 Abs 2 Satz 1 genau dann `ausgeschlossen` oder `offen`, wenn sie es nach § 573 Abs 3 ZPO ist; wo § 573 sie gibt (`besteht`), sagt § 7 nichts. -/
 theorem zeitpunkt7_wie_573 (e : Ende) (tag : Tag) :
