@@ -100,7 +100,7 @@ Nachtrag mit EO Paket 26 (`-j 1 --def wirkung45a --def fortsetzungNachBehoerde45
 
 Nachlauf nach dem Review (voller Lauf, `tools/mutiere.py` mit `-j 2`): 63 Mutanten, 49 gültig, 43 getötet, 6 überlebt, 14 ungültig. Die sechs Überlebenden sind die unten als gleichwertig begründeten; die im ersten Lauf überlebenden und danach durch neue Teilsätze getöteten Mutanten sind getötet.
 
-Erster Lauf (vor dem Review): `tools/mutiere.py` mit `-j 1`: 63 Mutanten, 49 gültig, 40 getötet, 9 überlebt, 14 ungültig. Danach getötet mit neuen Teilsätzen: die verneinten Anträge in `aufschiebungBeide45a` (zwei, `aufschiebung45a_sichten` mit Antrag ohne Zustimmung) und `≤` statt `<` in `einstellung45a` (Beschluss am Tag des Einlangens, `einstellung45a_lesarten`). Nachprüfung als Handmutanten (Kopien unter `~/scratch/eo/tmp-Zahlungsvereinbarung45a/`): getötet.
+Erster Lauf (vor dem Review): `tools/mutiere.py` mit `-j 1`: 63 Mutanten, 49 gültig, 40 getötet, 9 überlebt, 14 ungültig. Danach getötet mit neuen Teilsätzen: die verneinten Anträge in `aufschiebungBeide45a` (zwei, `aufschiebung45a_sichten` mit Antrag ohne Zustimmung) und `≤` statt `<` in `einstellung45a` (Beschluss am Tag des Einlangens, `einstellung45a_lesarten`). Nachprüfung als Handmutanten: getötet.
 
 Gleichwertig und deshalb überlebend (6): vertauschte Glieder des Kleene-‚und‘ und ‚oder‘ in `aufschiebung45a` (zwei), `fortsetzungNachBehoerde45a` und `innehalten46` (kommutativ) sowie vertauschte Sichten oder Lesarten in `einstellungBeide45a` und `innehaltenBeide46` (`Zustaendigkeit5b.beide5b` ist symmetrisch).
 
@@ -170,7 +170,7 @@ def sicherheitsleistung45a (aufschiebung : Ausgang) : Ausgang :=
 
 /-! ## Fortsetzung und Einstellung (§ 45a Abs 1 Satz 2 und 3) -/
 
-/-- **§ 45a Abs 1 Satz 2 (Ende der drei Monate):** Drei Monate ab dem Einlangen des Aufschiebungsantrags bei Gericht (`Datum.plusMonate`, Klemmregel am Monatsende). ‚erst nach Ablauf‘ ist eine Wartezeit, bis zu deren Ende niemand handeln muss; an einem freien Tag rückt das Ende nicht (`Fristart78.Art78.zeitablauf`).
+/-- **§ 45a Abs 1 Satz 2 (Ende der drei Monate):** Drei Monate ab dem Einlangen des Aufschiebungsantrags bei Gericht (`Datum.plusMonate`, Klemmregel am Monatsende). ‚erst nach Ablauf‘ ist eine Wartezeit, bis zu deren Ende niemand handeln muss; an einem freien Tag rückt das Ende nicht (Lesart, `Fristart78.Art78.zeitablauf`).
     * @key p45a/abs1/satz2 -/
 def wartefristEnde45a (k : Fristkalender) (einlangen : KalenderTag) : Ende :=
   Fristart78.ende78 .zeitablauf k (Datum.plusMonate einlangen.val 3).toTag

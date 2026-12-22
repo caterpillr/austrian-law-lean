@@ -49,7 +49,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382j (0 Treffer). Die Recht
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚nicht in Geld bestehenden Forderungen‘ (Abs 1):** Geldforderungen sichert § 379; Abs 1 sagt dazu nichts (`mittel382j`).
-* **‚nicht mehr geltend gemacht werden kann oder … beendet ist‘ (Abs 4):** ‚ab dem‘ eines der beiden Ereignisse eintritt; das Modell nimmt das frühere. Endet die Jahresfrist des § 95 EheG an einem Samstag, Sonntag oder Feiertag, kann der Anspruch noch am nächsten Werktag geltend gemacht werden (OGH 2 Ob 636/90 zum Sonntag, in `EheG.Aufteilung`); so lange setzt Abs 4 keine Grenze. Am Karfreitag bleibt das ‚offen‘.
+* **‚nicht mehr geltend gemacht werden kann oder … beendet ist‘ (Abs 4):** ‚ab dem‘ eines der beiden Ereignisse eintritt; das Modell nimmt das frühere. Endet die Jahresfrist des § 95 EheG an einem Samstag, Sonntag oder Feiertag, kann der Anspruch noch am nächsten Werktag geltend gemacht werden (OGH 2 Ob 636/90 zum Sonntag, in `EheG.Aufteilung`); so lange setzt Abs 4 keine Grenze. Am Karfreitag bleibt das ‚offen‘, ebenso nach dem Jahr, wenn eine Hemmung oder Unterbrechung behauptet ist (OGH RS0034613).
 
 ## Befunde
 
@@ -61,11 +61,11 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 382j (0 Treffer). Die Recht
 * **Übergangsrecht:** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚können insbesondere‘ = Befugnis, die genannten Mittel sind Fälle, andere sagt Abs 1 nichts; ‚kann … auch wenn‘ = die Gefahr ist nicht erforderlich; ‚ist insbesondere abzusehen, wenn‘ = Pflicht im genannten Fall, sonst nichts geregelt; ‚darf nicht hinausgehen‘ = Grenze, innerhalb ‚nicht geregelt‘.
 * Vereitelung des Zwecks, Widerlegung, Deckung des Bedürfnisses und Leistbarkeit sind Wertungen; Anhängigkeit, Mietverhältnis und Daten Tatsachen.
-* § 95 EheG: der Anspruch ist binnen einem Jahr ab Rechtskraft anzuerkennen oder geltend zu machen; das Ende samt freiem Tag rechnet `EheG.Aufteilung.inJahresfrist95`.
+* § 95 EheG: der Anspruch ist binnen einem Jahr ab Rechtskraft anzuerkennen oder geltend zu machen; das Ende samt freiem Tag rechnet `EheG.Aufteilung.inJahresfrist95`; ob eine Hemmung behauptet ist, ist Eingabe.
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): Voller Lauf vor der Umstellung auf `EheG.Aufteilung.inJahresfrist95`: ein Überlebender in einer unveränderten Definition, gleichwertig (vertauschte Argumente der symmetrischen `Wertung.und` in `leistung382j`). Nachlauf `-j 1` für die umgestellten `grenzeAnspruch382j` und `dauer382j`: 7 Mutanten, 3 gültig, 3 getötet, 4 ungültig; dazu vier Handmutanten für die Zweige der Jahresfrist, alle getötet. Handmutanten (4 von 4 getötet) für `mittel382j` und `absehenVonAnhoerung382j` (ohne gültigen Werkzeugmutanten).
+`tools/mutiere.py` (22. Dezember 2026): Voller Lauf vor der Umstellung auf `EheG.Aufteilung.inJahresfrist95`: ein Überlebender in einer unveränderten Definition, gleichwertig (vertauschte Argumente der symmetrischen `Wertung.und` in `leistung382j`). Nachlauf `-j 1` für die umgestellten `grenzeAnspruch382j` und `dauer382j`: 7 Mutanten, 3 gültig, 3 getötet, 4 ungültig; dazu vier Handmutanten für die Zweige der Jahresfrist, alle getötet. Nach der neuen Eingabe `hemmungBehauptet`: 9 Mutanten, 5 gültig, 5 getötet, 4 ungültig, und vier Handmutanten zu dieser Eingabe, alle getötet. Handmutanten (4 von 4 getötet) für `mittel382j` und `absehenVonAnhoerung382j` (ohne gültigen Werkzeugmutanten).
 
 ## Nicht modelliert
 
@@ -199,14 +199,14 @@ def absehenVonAnhoerung382j (vereitelungBesorgt : Wertung) : Ausgang := folgeWen
 
 /-! ## Dauer (§ 382j Abs 4) -/
 
-/-- **§ 382j Abs 4 erster Fall mit § 95 EheG:** Reicht das Ende der Verfügung über den Zeitpunkt hinaus, ab dem der Anspruch nicht mehr geltend gemacht werden kann? Ist er geltend gemacht oder anerkannt oder die Scheidung noch nicht rechtskräftig, setzt dieser Fall keine Grenze (‚nicht geregelt‘). Sonst entscheidet die Jahresfrist (`EheG.Aufteilung.inJahresfrist95`): solange sie läuft, auch bis zum nächsten Werktag nach einem freien Tag, keine Grenze (‚nicht geregelt‘); danach ‚ausgeschlossen‘; bei einem Ende am Karfreitag bis zum nächsten Werktag ‚offen‘.
+/-- **§ 382j Abs 4 erster Fall mit § 95 EheG:** Reicht das Ende der Verfügung über den Zeitpunkt hinaus, ab dem der Anspruch nicht mehr geltend gemacht werden kann? Ist er geltend gemacht oder anerkannt oder die Scheidung noch nicht rechtskräftig, setzt dieser Fall keine Grenze (‚nicht geregelt‘). Sonst entscheidet die Jahresfrist (`EheG.Aufteilung.inJahresfrist95`): solange sie läuft, auch bis zum nächsten Werktag nach einem freien Tag, keine Grenze (‚nicht geregelt‘); danach ‚ausgeschlossen‘; bei einem Ende am Karfreitag bis zum nächsten Werktag ‚offen‘. Ist behauptet, dass die Jahresfrist gehemmt oder unterbrochen war (`hemmungBehauptet`, § 1497 ABGB analog, OGH RS0034613), nach dem Jahr ‚offen‘ statt ‚ausgeschlossen‘.
     * @key 10001700/p382j/abs4 -/
-def grenzeAnspruch382j (k : Fristkalender) (ende : KalenderTag) (rechtskraft : Option KalenderTag) (geltendGemacht : Bool) : Ausgang :=
+def grenzeAnspruch382j (k : Fristkalender) (ende : KalenderTag) (rechtskraft : Option KalenderTag) (geltendGemacht hemmungBehauptet : Bool) : Ausgang :=
   match rechtskraft with
   | none => .nichtGeregelt
   | some r =>
     if geltendGemacht then .nichtGeregelt
-    else match inJahresfrist95 k r.val ende.val with
+    else match inJahresfrist95 k r.val ende.val hemmungBehauptet with
       | .ja => .nichtGeregelt
       | .nein => .ausgeschlossen
       | .offen => .offen
@@ -220,8 +220,9 @@ def grenzeVerfahren382j (ende : KalenderTag) (beendet : Option KalenderTag) : Au
 
 /-- **§ 382j Abs 4:** Darf die Verfügung bis zu diesem Tag getroffen werden? Die Grenze ist die frühere der beiden (‚oder‘): Überschreiten einer ist ‚ausgeschlossen‘, sonst bei offener Jahresfrist ‚offen‘, sonst ‚nicht geregelt‘.
     * @key 10001700/p382j/abs4 -/
-def dauer382j (k : Fristkalender) (ende : KalenderTag) (rechtskraft : Option KalenderTag) (geltendGemacht : Bool) (beendet : Option KalenderTag) : Ausgang :=
-  match grenzeAnspruch382j k ende rechtskraft geltendGemacht, grenzeVerfahren382j ende beendet with
+def dauer382j (k : Fristkalender) (ende : KalenderTag) (rechtskraft : Option KalenderTag) (geltendGemacht hemmungBehauptet : Bool)
+    (beendet : Option KalenderTag) : Ausgang :=
+  match grenzeAnspruch382j k ende rechtskraft geltendGemacht hemmungBehauptet, grenzeVerfahren382j ende beendet with
   | .ausgeschlossen, _ => .ausgeschlossen
   | _, .ausgeschlossen => .ausgeschlossen
   | .offen, _ => .offen
@@ -266,19 +267,20 @@ theorem gefahr382j_ohne_ehesache (w : Wertung) (i : Inhalt381) (g : Gefahr381) (
 theorem absehenVonAnhoerung382j_beispiele :
     absehenVonAnhoerung382j .ja = .besteht ∧ absehenVonAnhoerung382j .nein = .nichtGeregelt ∧ absehenVonAnhoerung382j .offen = .offen := by decide
 
-/-- **§ 382j Abs 4 (Beispiele):** Rechtskraft Sonntag, 6. 12. 2026: Jahrestag Montag, 6. 12. 2027. Bis dahin nicht geregelt, am 7. 12. ausgeschlossen (nicht verschoben). Rechtskraft 8. 12. 2025: Jahrestag 8. 12. 2026 (Feiertag): an ihm und am 9. 12. nicht geregelt (das Ende rückt), am 10. 12. ausgeschlossen. Rechtskraft 3. 4. 2025: Jahrestag am Karfreitag, 3. 4. 2026: am 7. 4. offen, am 8. 4. ausgeschlossen. Geltend gemacht: nur das Verfahrensende begrenzt, und am Tag des Verfahrensendes ist es noch zulässig. -/
+/-- **§ 382j Abs 4 (Beispiele):** Rechtskraft Sonntag, 6. 12. 2026: Jahrestag Montag, 6. 12. 2027. Bis dahin nicht geregelt, am 7. 12. ausgeschlossen (nicht verschoben). Rechtskraft 8. 12. 2025: Jahrestag 8. 12. 2026 (Feiertag): an ihm und am 9. 12. nicht geregelt (das Ende rückt), am 10. 12. ausgeschlossen. Rechtskraft 3. 4. 2025: Jahrestag am Karfreitag, 3. 4. 2026: am 7. 4. offen, am 8. 4. ausgeschlossen. Am 10. 12. mit behaupteter Hemmung der Jahresfrist: offen. Geltend gemacht: nur das Verfahrensende begrenzt, und am Tag des Verfahrensendes ist es noch zulässig. -/
 theorem dauer382j_beispiele :
-    dauer382j argKalender (kt 2027 12 6) (some (kt 2026 12 6)) false none = .nichtGeregelt ∧
-    dauer382j argKalender (kt 2027 12 7) (some (kt 2026 12 6)) false none = .ausgeschlossen ∧
-    dauer382j argKalender (kt 2026 12 8) (some (kt 2025 12 8)) false none = .nichtGeregelt ∧
-    dauer382j argKalender (kt 2026 12 9) (some (kt 2025 12 8)) false none = .nichtGeregelt ∧
-    dauer382j argKalender (kt 2026 12 10) (some (kt 2025 12 8)) false none = .ausgeschlossen ∧
-    dauer382j argKalender (kt 2026 12 10) (some (kt 2025 12 8)) true none = .nichtGeregelt ∧
-    dauer382j argKalender (kt 2028 3 1) none false none = .nichtGeregelt ∧
-    dauer382j argKalender (kt 2027 3 2) none false (some (kt 2027 3 1)) = .ausgeschlossen ∧
-    dauer382j argKalender (kt 2027 3 1) none false (some (kt 2027 3 1)) = .nichtGeregelt ∧
-    dauer382j argKalender (kt 2026 4 7) (some (kt 2025 4 3)) false none = .offen ∧
-    dauer382j argKalender (kt 2026 4 8) (some (kt 2025 4 3)) false none = .ausgeschlossen ∧
-    dauer382j argKalender (kt 2026 4 7) (some (kt 2025 4 3)) false (some (kt 2027 3 1)) = .offen := by decide +kernel
+    dauer382j argKalender (kt 2027 12 6) (some (kt 2026 12 6)) false false none = .nichtGeregelt ∧
+    dauer382j argKalender (kt 2027 12 7) (some (kt 2026 12 6)) false false none = .ausgeschlossen ∧
+    dauer382j argKalender (kt 2026 12 8) (some (kt 2025 12 8)) false false none = .nichtGeregelt ∧
+    dauer382j argKalender (kt 2026 12 9) (some (kt 2025 12 8)) false false none = .nichtGeregelt ∧
+    dauer382j argKalender (kt 2026 12 10) (some (kt 2025 12 8)) false false none = .ausgeschlossen ∧
+    dauer382j argKalender (kt 2026 12 10) (some (kt 2025 12 8)) false true none = .offen ∧
+    dauer382j argKalender (kt 2026 12 10) (some (kt 2025 12 8)) true false none = .nichtGeregelt ∧
+    dauer382j argKalender (kt 2028 3 1) none false false none = .nichtGeregelt ∧
+    dauer382j argKalender (kt 2027 3 2) none false false (some (kt 2027 3 1)) = .ausgeschlossen ∧
+    dauer382j argKalender (kt 2027 3 1) none false false (some (kt 2027 3 1)) = .nichtGeregelt ∧
+    dauer382j argKalender (kt 2026 4 7) (some (kt 2025 4 3)) false false none = .offen ∧
+    dauer382j argKalender (kt 2026 4 8) (some (kt 2025 4 3)) false false none = .ausgeschlossen ∧
+    dauer382j argKalender (kt 2026 4 7) (some (kt 2025 4 3)) false false (some (kt 2027 3 1)) = .offen := by decide +kernel
 
 end AustrianLawLean.EO.Ehewohnung382j

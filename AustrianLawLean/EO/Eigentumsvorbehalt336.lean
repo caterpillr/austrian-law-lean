@@ -167,7 +167,7 @@ def ersatz336 (z : Zahler336) (verlangt : Bool) (notwendig : Wertung) (betrag : 
   | some a, some b => some (beide5b a b)
   | _, _ => none
 
-/-- **§ 336 Abs 3 (Ende der 14 Tage):** ‚binnen 14 Tagen nach Erhalt des Leistungsverbots‘: Der Tag des Erhalts zählt nicht mit (§ 125 Abs 1 ZPO über § 78 EO, § 902 Abs 1 ABGB), das Ende ist der 14. Tag danach und liegt in der Frist (`Saeumnis55a.fristEnde56`). Eine Sperre, die an einem freien Tag nicht rückt (`Fristart78.Art78.zeitablauf`).
+/-- **§ 336 Abs 3 (Ende der 14 Tage):** ‚binnen 14 Tagen nach Erhalt des Leistungsverbots‘: Der Tag des Erhalts zählt nicht mit (§ 125 Abs 1 ZPO über § 78 EO, § 902 Abs 1 ABGB), das Ende ist der 14. Tag danach und liegt in der Frist (`Saeumnis55a.fristEnde56`). Eine Sperre, die an einem freien Tag nicht rückt (Lesart, `Fristart78.Art78.zeitablauf`).
     * @key p336/abs3 -/
 def ende336 (k : Fristkalender) (erhalt : KalenderTag) : Ende :=
   Saeumnis55a.fristEnde56 .zeitablauf k erhalt 14

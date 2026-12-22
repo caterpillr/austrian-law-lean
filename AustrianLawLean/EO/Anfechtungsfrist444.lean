@@ -1,6 +1,6 @@
 import AustrianLawLean.JN.Zustaendigkeit
 import AustrianLawLean.ZPO.UebergangRegel
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Anfechtungsfrist und Hemmung ihres Ablaufs (§ 444 EO)
@@ -73,13 +73,13 @@ entspricht dem § 11 Abs 3 AnfO (`NOR12023217`).
 
 * Ein Jahr und sechs Monate zählen als Tag gleicher Zahl mit Klemmung zum Monatsletzten (`Datum.plusJahre`, `Datum.plusMonate`, § 902 Abs 2 ABGB).
 * ‚Ende des sechsten Monats seit‘ ist der Tag gleicher Zahl sechs Monate nach dem Eintritt der Vollstreckbarkeit.
-* Für ein Fristende vor dem Jahr 2000 rechnet das Modell den freien Tag nicht (Tageszählung ab 2000); jeder Tag nach dem rechnerischen Ende ist dann offen (`verschiebung_ab_2000_444`). Bei Rechtshandlungen, auf die § 444 anzuwenden ist (§ 502 Abs 8), kommt das nicht vor.
+* Für ein Fristende vor dem Jahr 2000 rechnet das Modell den freien Tag nicht (Tageszählung ab 2000); die vier Tage nach dem rechnerischen Ende sind dann offen, jeder spätere Tag ist zu spät (`verschiebung_ab_2000_444`, `Grundlagen.MaterielleFrist`). Bei Rechtshandlungen, auf die § 444 anzuwenden ist (§ 502 Abs 8), kommt das nicht vor.
 * Ohne Vortrag einer Hemmung (keine Lage) rechnet `innerhalb444` die ungehemmte Frist.
 * Unmögliche Eingaben ergeben none: Kenntnis vor der Rechtshandlung, Zustellung vor der Kenntnis.
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026), nach der Umstellung auf OGH 7 Ob 718/87 für die sechs geänderten Definitionen (`bisEnde444`, `vollstreckbarkeit444`, `mitteilungWirksam444`, `hemmungGilt444`, `inHemmung444`, `innerhalb444`): 49 Mutanten, 43 gültig, alle getötet, 6 ungültig. Zwei Handmutanten zur Regel in `bisEnde444` (§ 126 Abs 2 ZPO, keine Verschiebung) getötet, beide durch `freier_tag_444`. Die übrigen Definitionen sind unverändert und im ersten Lauf geprüft; dort überlebte nur ein gleichwertiger Mutant in `klageErfuellt444` (vertauschte Argumente der kommutativen Verknüpfung). Von Hand getötet: `ende444`, `zustellungWieKlage444`, `mitteilungWirkt444`. Nach dem Review: `rueckgerechnet444` 11 Mutanten, alle gültig und getötet. Nach der Änderung für ein Ende vor 2000: `bisEnde444` 8 Mutanten, 7 gültig, 7 getötet, 1 ungültig; vier Handmutanten zur Grenze (1999, 2001, `nein` statt offen, ohne Grenze) getötet.
+`tools/mutiere.py` (22. Dezember 2026), nach der Umstellung auf OGH 7 Ob 718/87 für die sechs geänderten Definitionen (`bisEnde444`, `vollstreckbarkeit444`, `mitteilungWirksam444`, `hemmungGilt444`, `inHemmung444`, `innerhalb444`): 49 Mutanten, 43 gültig, alle getötet, 6 ungültig. Zwei Handmutanten zur Regel in `bisEnde444` (§ 126 Abs 2 ZPO, keine Verschiebung) getötet, beide durch `freier_tag_444`. Die übrigen Definitionen sind unverändert und im ersten Lauf geprüft; dort überlebte nur ein gleichwertiger Mutant in `klageErfuellt444` (vertauschte Argumente der kommutativen Verknüpfung). Von Hand getötet: `ende444`, `zustellungWieKlage444`, `mitteilungWirkt444`. Nach dem Review: `rueckgerechnet444` 11 Mutanten, alle gültig und getötet. Nach der Änderung für ein Ende vor 2000: `bisEnde444` 8 Mutanten, 7 gültig, 7 getötet, 1 ungültig; vier Handmutanten zur Grenze (1999, 2001, `nein` statt offen, ohne Grenze) getötet. Seither rechnet `bisEnde444` mit `Grundlagen.MaterielleFrist.inFrist`: zwei Handmutanten (ohne Verschiebung, ohne Grenze 2000) getötet; die Grenze selbst ist dort geprüft (10 Handmutanten, alle getötet).
 
 ## Nicht modelliert
 
@@ -124,11 +124,10 @@ def ende444 (z : Zeitraum439) (handlung : KalenderTag) : Datum := handlung.val.p
 
 /-- Liegt der Tag nicht nach dem Fristende? Die Anfechtungsfrist ist eine materielle Frist: Ein Ende an einem Samstag, Sonntag oder
     Feiertag rückt auf den nächsten Werktag (OGH 7 Ob 718/87 in einer Hilfsbegründung zum Sonntag, § 903 Satz 3 ABGB; `Regel.zivilrecht`), am Karfreitag bleibt das offen. Endet die
-    Frist rechnerisch vor dem Jahr 2000, ist die Verschiebung nicht gerechnet: jeder Tag nach dem rechnerischen Ende offen. -/
+    Frist rechnerisch vor dem Jahr 2000, ist die Verschiebung nicht gerechnet: die vier Tage danach sind offen, weiter kann sie nicht reichen; jeder spätere Tag `nein`
+    (`Grundlagen.MaterielleFrist.inFrist`). -/
 def bisEnde444 (k : Fristkalender) (ende d : Datum) : Wertung :=
-  if Datum.le d ende then .ja
-  else if ende.jahr < 2000 then .offen
-  else (Regel.zivilrecht.ende k ende.toTag).rechtzeitig d.toTag
+  Grundlagen.MaterielleFrist.inFrist k ende d
 
 /-- **Gegenlesart nach dem Wortlaut von § 439 (Rückrechnung), nur zum Vergleich:** Liegt die Handlung ‚in den letzten … vor der
     Anfechtung‘, wenn man vom Tag der Anfechtung zurückrechnet? Der Zeitraum beginnt am Tag gleicher Zahl so viele Jahre davor (fehlt er, am
@@ -394,7 +393,7 @@ theorem am_letzten_tag_444 (k : Fristkalender) (z : Zeitraum439) (handlung anfec
     (hnach : Datum.lt anfechtung.val handlung.val = false) (hne : anfechtung.val ≠ handlung.val)
     (hle : Datum.le anfechtung.val (ende444 z handlung) = true) :
     innerhalb444 k z handlung anfechtung none = some .ja := by
-  simp [innerhalb444, bisEnde444, hnach, hne, hle]
+  simp [innerhalb444, bisEnde444, Grundlagen.MaterielleFrist.inFrist, hnach, hne, hle]
 
 /-- **Die Hemmung verkürzt nie:** Ist die Handlung ohne Hemmung innerhalb, so auch mit jeder möglichen Lage. -/
 theorem hemmung_erhaelt_ja_444 (k : Fristkalender) (z : Zeitraum439) (handlung anfechtung : KalenderTag)
@@ -470,10 +469,12 @@ theorem hemmung_beispiele_444 :
     innerhalb444 kalender2026 .einJahr (kt 2025 9 2) (kt 2027 1 1)
       (some (beispielLage444 none (kt 2025 10 1) .handlungsgegner (.neu .ja .ja))) = none := by decide
 
-/-- Die Grenze der Verschiebung: Endet die Frist rechnerisch vor 2000, ist jeder Tag danach offen, auch im nächsten Jahr. Der 31. Dezember 1995
-    war ein Sonntag, die Frist lief also erst am 2. Jänner 1996 ab. Endet sie 2000, wird gerechnet. -/
+/-- Die Grenze der Verschiebung: Endet die Frist rechnerisch vor 2000, sind die vier Tage danach offen, auch im nächsten Jahr, und jeder
+    spätere Tag ist `nein`. Der 31. Dezember 1995 war ein Sonntag, die Frist lief also erst am 2. Jänner 1996 ab. Endet sie 2000, wird gerechnet. -/
 theorem verschiebung_ab_2000_444 :
-    bisEnde444 kalender2026 ⟨1999, 3, 1⟩ ⟨1999, 4, 1⟩ = .offen ∧
+    bisEnde444 kalender2026 ⟨1999, 3, 1⟩ ⟨1999, 4, 1⟩ = .nein ∧
+    bisEnde444 kalender2026 ⟨1999, 3, 1⟩ ⟨1999, 3, 5⟩ = .offen ∧
+    bisEnde444 kalender2026 ⟨1999, 3, 1⟩ ⟨1999, 3, 6⟩ = .nein ∧
     bisEnde444 kalender2026 ⟨1999, 3, 1⟩ ⟨1999, 3, 1⟩ = .ja ∧
     bisEnde444 kalender2026 ⟨1995, 12, 31⟩ ⟨1996, 1, 2⟩ = .offen ∧
     bisEnde444 kalender2026 ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = .offen ∧
@@ -491,7 +492,7 @@ theorem vollstreckbar_ab_kenntnis_444 (k : Fristkalender) (ende : Datum) (kenntn
     (Datum.lt v.val kenntnis.val = false → Datum.le v.val ende = true → vollstreckbarkeit444 k ende kenntnis (some v) = .offen) := by
   constructor
   · intro h; simp [vollstreckbarkeit444, h]
-  · intro h he; simp [vollstreckbarkeit444, bisEnde444, h, he]
+  · intro h he; simp [vollstreckbarkeit444, bisEnde444, Grundlagen.MaterielleFrist.inFrist, h, he]
 
 /-- Kenntnis am 1. September 2025, Ablauf am 10. März 2026: Vollstreckbarkeit vor der Kenntnis, am Tag, danach, am letzten Tag und nach dem
     Ablauf; fällig erst nach dem Ablauf hemmt nicht. -/

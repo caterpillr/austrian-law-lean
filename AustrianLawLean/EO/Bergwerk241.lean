@@ -82,7 +82,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung festgestellt (zur geltenden 
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Bergwerk241`. Erster Lauf: 129 Mutanten, 114 gültig, 104 getötet, 10 überlebt, 15 ungültig. Danach neue Fälle in `fehlend242_beispiele` (nur die Bergbuchsabschrift fehlt) und `stelle246_grenze` (Z 2 und § 217 Abs 1 Z 2 je in beide Richtungen, Lohn in Z 2 und Z 3); der nie erreichte Zweig von `rahmen243` ist entfernt. Zweiter, voller Lauf: 128 Mutanten, 112 gültig, 108 getötet, 4 überlebt, 16 ungültig. Die vier Überlebenden sind gleichwertig:
+Werkzeug `tools/mutiere.py` mit `-j 1`. Erster Lauf: 129 Mutanten, 114 gültig, 104 getötet, 10 überlebt, 15 ungültig. Danach neue Fälle in `fehlend242_beispiele` (nur die Bergbuchsabschrift fehlt) und `stelle246_grenze` (Z 2 und § 217 Abs 1 Z 2 je in beide Richtungen, Lohn in Z 2 und Z 3); der nie erreichte Zweig von `rahmen243` ist entfernt. Zweiter, voller Lauf: 128 Mutanten, 112 gültig, 108 getötet, 4 überlebt, 16 ungültig. Die vier Überlebenden sind gleichwertig:
 
 * `erforderlich243` mit vertauschten Lesarten: `beide5b` ist symmetrisch.
 * `sperre243`, `weitererTermin243` und `dreiMonate243` mit einer anderen Frist als `Frist243`-Argument: `erforderlich243` behandelt alle Fristen außer `Frist243.rahmen167` gleich.

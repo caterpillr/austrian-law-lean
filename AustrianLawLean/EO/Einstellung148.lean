@@ -186,19 +186,19 @@ Das Modul `Einstellung148` bildet §§ 148 bis 152 EO in Definitionen und Sätze
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚können … den Antrag stellen‘ = Befugnis (`besteht`); ‚nur diejenigen … zu löschen‘ = die übrigen `ausgeschlossen`; ‚kann … nicht beantragt werden‘ und ‚kann … nicht Folge gegeben werden‘ = `ausgeschlossen`; ‚steht nicht entgegen‘ = Hindernis `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Einlösung, Kostenersatz, Wirkung des Grundes gegen alle sind Wertungen; Antrag, Angebot, Beginn der Versteigerung, Benachrichtigung anderer Personen, Bestellung des Verwalters, Rechtskraft, Veräußerung und Verbot mit Rang sind Tatsachen. Ränge als Zeitpunkte des Einlangens wie `GBG.Rangordnung`.
-* Tage als `KalenderTag`. Fristberechnung: Der Tag der Rechtskraft zählt nicht; halbes Jahr = sechs Monate nach `Grundlagen.Datum.plusMonate`; das halbe Jahr rückt an einem freien Tag nicht (`Fristart78.Art78.zeitablauf`). Die Frist der §§ 151 und 152 ist nach OGH RS0002985 eine Präklusivfrist, bei der das Einlangen zählt; das Modell rechnet ihr Ende als materielle Frist (`Fristart78.Art78.materiell`, Folgerung).
+* Tage als `KalenderTag`. Fristberechnung: Der Tag der Rechtskraft zählt nicht; halbes Jahr = sechs Monate nach `Grundlagen.Datum.plusMonate`; das halbe Jahr rückt an einem freien Tag nicht (Lesart, `Fristart78.Art78.zeitablauf`). Die Frist der §§ 151 und 152 ist nach OGH RS0002985 eine Präklusivfrist, bei der das Einlangen zählt; das Modell rechnet ihr Ende als materielle Frist (`Fristart78.Art78.materiell`, Folgerung).
 * Unmögliche Eingaben ergeben `none`: kein Gläubiger oder eine Forderung null (`befriedigung148`), Beschluss vor dem neuen Antrag (`sperreNach148`), Antrag vor der Rechtskraft oder Postaufgabe nach dem Einlangen (`fristgerecht152`).
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Einstellung148`. Erster Lauf: 148 Mutanten, 108 gültig, 90 getötet, 18 überlebt, 40 ungültig (Typfehler im Mutanten, etwa `Option`-Ersetzungen; in beiden Läufen dieselben, kein paralleler Build). Danach neue Fälle in `sperre148_feiertag` (andere Liegenschaft, nur der Wortlaut sperrt) und `einverleibung152_beispiele` (ohne Anmerkung, Postaufgabe am Tag des Einlangens). Zweiter Lauf: 148 Mutanten, 108 gültig, 93 getötet, 15 überlebt, 40 ungültig. Danach ein Fall in `fortsetzung150_beispiele` (Verpflichteter, Grund aus der Klammer, wirkt gegen alle); Nachlauf `--def fortsetzung150 --def fortsetzungNach150`: 14 Mutanten, 10 gültig, 7 getötet, 3 überlebt, 4 ungültig. Die verbleibenden 14 Überlebenden sind gleichwertig:
+Werkzeug `tools/mutiere.py` mit `-j 1`. Erster Lauf: 148 Mutanten, 108 gültig, 90 getötet, 18 überlebt, 40 ungültig (Typfehler im Mutanten, etwa `Option`-Ersetzungen; in beiden Läufen dieselben, kein paralleler Build). Danach neue Fälle in `sperre148_feiertag` (andere Liegenschaft, nur der Wortlaut sperrt) und `einverleibung152_beispiele` (ohne Anmerkung, Postaufgabe am Tag des Einlangens). Zweiter Lauf: 148 Mutanten, 108 gültig, 93 getötet, 15 überlebt, 40 ungültig. Danach ein Fall in `fortsetzung150_beispiele` (Verpflichteter, Grund aus der Klammer, wirkt gegen alle); Nachlauf `--def fortsetzung150 --def fortsetzungNach150`: 14 Mutanten, 10 gültig, 7 getötet, 3 überlebt, 4 ungültig. Die verbleibenden 14 Überlebenden sind gleichwertig:
 
 * `einstellung148z2`, `belehrung149`, `einverleibung152` und `sperre148` mit vertauschten Sichten oder Lesarten: `beide5b` ist symmetrisch.
 * `sperre148` mit einer Lesart an Stelle der anderen (drei Mutanten): `sperre148` ist `offen`, sobald zwei der vier Ergebnisse abweichen; die ersetzte Lesart weicht nur ab, wenn eine andere Liegenschaft betroffen ist, und dann bleibt die Abweichung zwischen den übrigen drei erhalten.
 * `sperre148` mit vertauschter Forderung und Liegenschaft unter der Lesart ‚dieselbe Liegenschaft‘ (zwei Mutanten): beide müssen gleich sein. Mit verneinter Liegenschaft unter der Lesart ‚jede Versteigerung‘ (zwei Mutanten): diese Lesart liest die Liegenschaft nicht.
 * `fortsetzung150` mit einer Lesart an Stelle der anderen (drei Mutanten): wie bei `sperre148`; die bestimmende und die verweisende Lesart weichen beim Gläubiger in beiden Sichten gleich ab, beim Verpflichteten nach dem Wortlaut nie.
 
-Für `rekurs152` erzeugt das Werkzeug keinen gültigen Mutanten; `rekurs152_feiertag` bricht kein Werkzeug-Mutant. Handmutanten (Kopien unter `~/scratch/eo/tmp-Einstellung148/`): `rekurs152` mit vertauschter Zustellung und Einbringung oder stets `besteht` (zwei Mutanten) bricht `rekurs152_feiertag`.
+Für `rekurs152` erzeugt das Werkzeug keinen gültigen Mutanten; `rekurs152_feiertag` bricht kein Werkzeug-Mutant. Handmutanten: `rekurs152` mit vertauschter Zustellung und Einbringung oder stets `besteht` (zwei Mutanten) bricht `rekurs152_feiertag`.
 
 ## Nicht modelliert
 
@@ -286,7 +286,7 @@ inductive Lesart148 where
   | jedeVersteigerung
   deriving DecidableEq, Repr
 
-/-- **§ 148 Z 2 zweiter Halbsatz (Ende des halben Jahres):** Ein halbes Jahr seit dem Antrag auf Einstellung: sechs Monate (`Datum.plusMonate`, gleicher Monatstag, sonst Monatsende); eine Sperre, die an einem freien Tag nicht rückt (`Fristart78.Art78.zeitablauf`).
+/-- **§ 148 Z 2 zweiter Halbsatz (Ende des halben Jahres):** Ein halbes Jahr seit dem Antrag auf Einstellung: sechs Monate (`Datum.plusMonate`, gleicher Monatstag, sonst Monatsende); eine Sperre, die an einem freien Tag nicht rückt (Lesart, `Fristart78.Art78.zeitablauf`).
     * @key p148/z2 -/
 def sperrEnde148 (k : Fristkalender) (einstellungsantrag : KalenderTag) : Ende :=
   Fristart78.ende78 .zeitablauf k (Datum.plusMonate einstellungsantrag.val 6).toTag

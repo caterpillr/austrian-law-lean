@@ -101,7 +101,7 @@ Das Modul `Vollzug16` bildet §§ 16 bis 18 EO in Definitionen und Sätzen ab; a
 * `ruht18` mit verneintem ersten Argument in der Lesart `LesartBezug18.jedeGeldexekution`: Diese Lesart liest das Argument nicht, die andere schon.
 * `fortsetzung18` mit vertauschten Argumenten von `Zustaendigkeit5b.beide5b`: `beide5b` ist symmetrisch.
 
-Handmutanten für `fortsetzungOhneSicherheit16`, `imAuftragDesGerichts16`, `pruefungDerBewilligung17`, `vollzugVerweigern17` und `zustellung18`, die keinen gültigen Werkzeug-Mutanten haben (Kopien unter `~/scratch/eo/tmp-Vollzug16/hm/`): 14, alle getötet (Wertung nicht verneint oder Ausschluss statt Folge, je ein Zweig auf einen anderen Ausgang; `vonAmtsWegen16_beispiele`, `organ16_beispiele`, `befugnisse17_beispiele`, `zugunstenAller18_beispiele`).
+Handmutanten für `fortsetzungOhneSicherheit16`, `imAuftragDesGerichts16`, `pruefungDerBewilligung17`, `vollzugVerweigern17` und `zustellung18`, die keinen gültigen Werkzeug-Mutanten haben: 14, alle getötet (Wertung nicht verneint oder Ausschluss statt Folge, je ein Zweig auf einen anderen Ausgang; `vonAmtsWegen16_beispiele`, `organ16_beispiele`, `befugnisse17_beispiele`, `zugunstenAller18_beispiele`).
 
 Nachlauf nach dem Review (`-j 1 --def vonAmtsWegen18 --def beginn16 --def begonnen16`): 14 Mutanten, 11 gültig, 11 getötet, 0 überlebt, 3 ungültig.
 
@@ -257,7 +257,7 @@ def vonAmtsWegen18 (vermoegensobjekteAngefuehrt : Bool) (forderung eingebracht :
 
 /-! ## Fortsetzung auf Antrag (§ 18 Abs 3 und 4) -/
 
-/-- **§ 18 Abs 3 (Ende der sechs Monate):** Sechs Monate ab dem Beginn des Ruhens (`Datum.plusMonate`); eine Wartezeit, die an einem freien Tag nicht rückt (`Fristart78.Art78.zeitablauf`).
+/-- **§ 18 Abs 3 (Ende der sechs Monate):** Sechs Monate ab dem Beginn des Ruhens (`Datum.plusMonate`); eine Wartezeit, die an einem freien Tag nicht rückt (Lesart, `Fristart78.Art78.zeitablauf`).
     * @key p18/abs3/satz1 -/
 def ruhensfristEnde18 (k : Fristkalender) (ruhenSeit : KalenderTag) : Ende :=
   Fristart78.ende78 .zeitablauf k (Datum.plusMonate ruhenSeit.val 6).toTag

@@ -251,7 +251,7 @@ def recht475 : Recht475 → Ausgang
   | .einsichtBediensteter => .besteht
   | .einsichtPartei => .nichtGeregelt
 
-/-- **§ 476 Abs 1:** Das Ende der Auflage: drei Wochen ab dem Tag, an dem der Entwurf aufgelegt wird. Eine Dauer, die an einem freien Tag nicht rückt (`Fristart78.Art78.zeitablauf`).
+/-- **§ 476 Abs 1:** Das Ende der Auflage: drei Wochen ab dem Tag, an dem der Entwurf aufgelegt wird. Eine Dauer, die an einem freien Tag nicht rückt (Lesart, `Fristart78.Art78.zeitablauf`).
     * @key p476/abs1 -/
 def auflageende476 (k : Fristkalender) (auflage : KalenderTag) : Ende := Fristart78.ende78 .zeitablauf k (auflage.val.toTag + 21)
 

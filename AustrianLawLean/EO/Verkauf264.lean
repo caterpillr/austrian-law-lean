@@ -10,7 +10,7 @@ Wann der Verkauf gepfändeter Fahrnisse aufzuschieben ist, weil eine Exekution a
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 264 (`NOR40233767`), § 264a (`NOR40233768`), § 265 (`NOR40237119`), § 266 (`NOR40237120`), § 267 (`NOR40234129`), § 268 (`NOR40233769`).
 
-Zitierte Normen außerhalb der Fassung: EO § 7 (`NOR40233494`, in `Bewilligung7`), § 14 (`NOR40233528`, in `Bewilligung7`), § 27 (`NOR40233542`, in `Vollzugsort25b`), § 41 (`NOR40233553`, in `Einstellung39`), § 139 (`NOR40233694`, in `Versteigerung133`), § 249a (`NOR40233808`, in `Fahrnis249`), § 249b (`NOR40233809`, in `Fahrnis249`), § 252c (`NOR40041574`, in `Vollzug252a`), § 261 (`NOR40237118`, in `Verwahrung258`), § 270 Abs 1 (`NOR40233771`, in `Verwertung269`), § 273 Abs 1 (`NOR40234132`, in `Verwertung269`), § 321 (`NOR40233841`, nur zitiert, Tatsache), §§ 317 bis 319 (`NOR40233837`, `NOR40233838`, `NOR40233839`, nur im Zitat); § 126 ZPO (Gesetzesnummer 10001699, `NOR40138482`, nur als Gegenlesart, siehe `Fristart78`).
+Zitierte Normen außerhalb der Fassung: EO § 7 (`NOR40233494`, in `Bewilligung7`), § 14 (`NOR40233528`, in `Bewilligung7`), § 27 (`NOR40233542`, in `Vollzugsort25b`), § 41 (`NOR40233553`, in `Einstellung39`), § 139 (`NOR40233694`, in `Versteigerung133`), § 249a (`NOR40233808`, in `Fahrnis249`), § 249b (`NOR40233809`, in `Fahrnis249`), § 252c (`NOR40041574`, in `Vollzug252a`), § 261 (`NOR40237118`, in `Verwahrung258`), § 270 Abs 1 (`NOR40233771`, in `Verwertung269`), § 273 Abs 1 (`NOR40234132`, in `Verwertung269`), § 321 (`NOR40233841`, nur zitiert, Tatsache), §§ 317 bis 319 (`NOR40233837`, `NOR40233838`, `NOR40233839`, nur im Zitat); § 126 ZPO (Gesetzesnummer 10001699, `NOR40138482`, über `Fristart78.ende78`).
 
 Frühere Fassungen (Geltung nach RIS): § 264 lautete von 1. 7. 1914 bis 30. 6. 1996 (`NOR12021188`) und bis 30. 6. 2021 (`NOR12038140`) ‚Die gepfändeten Sachen sind auf Antrag eines der Gläubiger, für deren vollstreckbare Forderungen sie gepfändet wurden, zu verkaufen.‘ (Verkaufsantrag); der heutige § 264 stand bis 30. 6. 2021 als § 264a (`NOR12021189`, `NOR12038141`), mit ‚im § 296 genannten Forderungen‘ statt § 321. § 265 nannte bis 30. 6. 1996 (`NOR12021190`) ‚zu Gunsten des Ärars oder eines Landesfonds‘, bis 30. 6. 2021 (`NOR12038143`) wie heute in alter Schreibung. § 266 (`NOR12021191`, `NOR12038144`) und § 267 (`NOR12021192`, `NOR12038145`) lauteten bis 30. 6. 2021 wie heute in alter Schreibung. § 268 regelte bis 30. 6. 1996 (`NOR12021193`) Wertpapiere mit Börsenpreis ‚durch Vermittlung eines Handelsmäklers mit möglichster Bedachtnahme auf den jeweiligen Börsenpreis‘ und andere Gegenstände mit Börsen- oder Marktpreis; bis 30. 6. 2021 (`NOR12038146`) ‚Gegenstände, die einen Börsenpreis haben, sind durch Vermittlung eines Handelsmaklers oder Vollstreckungsorgans zum Börsenpreis aus freier Hand zu verkaufen.‘, ohne Wertpapiere allgemein, ohne Handelskommissionär und ohne Abs 2 über den Verwalter.
 
@@ -79,7 +79,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 264 (6 Tr
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **‚vorbehaltlich der Anwendung der §§ 14, 27 Abs. 1 und 41 Abs. 2‘ (§ 264 Satz 1):** Ob die vorbehaltene Bestimmung die Aufschiebung verdrängt oder daneben gilt: Lesart `Lesart264` (`aufschub264_grenzen`).
-* **‚längstens aber für vier Monate‘ (§ 264a Satz 1):** Ob das eine gesetzliche Frist ist, die der Verwalter nach § 249b Abs 3 überschreiten kann, oder eine Höchstdauer: Lesart `Lesart264a` (`innehalten264a_grenze`). An einem freien Tag rückt das Ende in beiden Lesarten nicht: Es begrenzt ein Zuwarten, bis dahin muss niemand handeln (`ende264a`; Lesart, Gegenlesart § 126 Abs 2 ZPO, siehe `Fristart78`).
+* **‚längstens aber für vier Monate‘ (§ 264a Satz 1):** Ob das eine gesetzliche Frist ist, die der Verwalter nach § 249b Abs 3 überschreiten kann, oder eine Höchstdauer: Lesart `Lesart264a` (`innehalten264a_grenze`). Ob das Ende an einem freien Tag rückt, bleibt in beiden Lesarten offen (`ende264a`; Argumente in `Fristart78`).
 * **‚und der betreibende Gläubiger … Sicherheit leistet‘ (§ 266 Abs 1):** Nur beim Wertverlust oder auch bei verderblichen Sachen: Lesart `Lesart266` (`verkauf266_lesarten`, `verkauf266_beide_strenger`); gilt über § 273 Abs 1 Satz 2 auch für die Abkürzung der Fristen.
 * **‚solange das Verkaufsverfahren im Gange ist‘ und ‚während der Anhängigkeit‘ (§ 267 Abs 1 und 2):** gleich gelesen (Annahme).
 * **‚für mindestens 14 Tage‘, ‚soweit tunlich‘ (§ 268 Abs 2 Satz 2):** Die Dauer ist Eingabe in Tagen; ist eine Bekanntmachung nicht tunlich, gilt keine Mindestdauer (`dauer268`, `verwalter268_grenzen`).
@@ -90,7 +90,7 @@ Das Modul `Verkauf264` bildet §§ 264 bis 268 EO in Definitionen und Sätzen ab
 
 * **§ 264 Satz 2 (`aufschub264_satz2`):** Für alle Lesarten und möglichen Eingaben besteht bei einer Forderung nach § 321 keine Pflicht zur Aufschiebung.
 * **§ 264 mit § 249a Abs 1 Z 3 (`aufschub264_mit_249a`):** Für alle Lesarten, Beträge und Wertungen: wo § 264 aufschiebt, ist Z 3 des § 249a mit demselben Erlös nicht erfüllt.
-* **Fristende auf einem Feiertag (`innehalten264a_feiertag`, `innehalten264a_grenze`):** Innehalten ab 8. 8. 2026: die vier Monate enden am Feiertag 8. 12., ab 9. 12. ausgeschlossen; Beginn am 31. 5.: Ende am 30. 9.
+* **Fristende auf einem Feiertag (`innehalten264a_feiertag`, `innehalten264a_grenze`):** Innehalten ab 8. 8. 2026: die vier Monate enden am Feiertag 8. 12. oder am 9. 12. (am 9. 12. offen), ab 10. 12. ausgeschlossen; Beginn am 31. 5.: Ende am 30. 9.
 * **§ 266 (`verkauf266_ohne_sicherheit`, `verkauf266_sperre_abs2`, `verkauf266_beide_strenger`):** Für alle Lesarten und Wertungen ist der Verkauf vor Rechtskraft nur wegen Wertverlusts ohne Sicherheit ausgeschlossen, ebenso stets vor Leistung einer bestimmten Sicherheit (Abs 2); die Lesart ‚beide Fälle‘ ist strenger.
 * **§ 267 mit § 139 (`beitritt267_wie_139`, `beitritt267_gegen_139`):** Für alle Folgen und Einleitungen rechnet § 139 bei vorliegender Anmerkung wie § 267; ohne Anmerkung schließt nur § 267 das besondere Verfahren aus.
 * **§ 268 Abs 1 Z 1 mit § 261 Abs 3 (`preis268_grenzen`):** Der Börsenpreis des Verkaufstags auf den Cent genau.
@@ -100,12 +100,12 @@ Das Modul `Verkauf264` bildet §§ 264 bis 268 EO in Definitionen und Sätzen ab
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚nur‘, ‚erst … wenn‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚darf … nicht‘, ‚nicht mehr‘, ‚Das gilt nicht‘ = `ausgeschlossen` (bei § 264 Satz 2: keine Pflicht, kein Verbot); Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent, Kurse in Cent je Einheit. Die Exekution auf wiederkehrende Geldforderungen, die Forderung nach § 321, Kaution, Ende des Verpflichtungsverhältnisses, Feststellung, Pfandrecht, Rechtskraft, Anhängigkeit, Pfändung zugunsten des Beitretenden, Innehalten und die Art der Sache sind Tatsachen; der voraussichtliche Jahreserlös ist eine Eingabe (etwa `Fahrnis249.jahreserloes249a`); erfolgversprechende Vollzüge, Verderben, Wertverlust, Form der Sicherheit, Berücksichtigung des Schätzwerts und Tunlichkeit sind Wertungen.
-* Tage als `KalenderTag`; die vier Monate über `Datum.plusMonate` ohne Verschiebung (`Fristart78.Art78.zeitablauf`).
+* Tage als `KalenderTag`; die vier Monate über `Datum.plusMonate` mit offenem Ende an einem freien Tag (`Fristart78.Art78.ungeklaert`).
 * Unmögliche Eingaben ergeben `none`: eine Forderung von null Cent (`aufschubNach264`), keine Deckung bei § 41 (`vorbehalt264`), ein Tag vor dem Beginn (`innehaltenNach264a`), eine Sicherheit von null Cent (`sicherheit266`), eine Menge von null (`preis268`).
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Verkauf264`. Erster Lauf: 145 Mutanten, 116 gültig, 104 getötet, 12 überlebt, 29 ungültig (Fehler in einer Definition). Zwei Überlebende waren echt: `innehaltenNach264a` mit `≤` statt `<` (der Beginntag selbst) und `verkaufNach266` mit vertauschten Argumenten von `umstaende266`; seither prüfen `innehalten264a_feiertag` den Beginntag und `verkauf266_lesarten` verderbliche Sachen mit Wertverlust ohne Sicherheit. Nachlauf `--def innehaltenNach264a --def verkaufNach266`: 17 Mutanten, 10 gültig, 10 getötet, 0 überlebt, 7 ungültig. Die übrigen zehn Überlebenden sind gleichwertig:
+Werkzeug `tools/mutiere.py` mit `-j 1`. Erster Lauf: 145 Mutanten, 116 gültig, 104 getötet, 12 überlebt, 29 ungültig (Fehler in einer Definition). Zwei Überlebende waren echt: `innehaltenNach264a` mit `≤` statt `<` (der Beginntag selbst) und `verkaufNach266` mit vertauschten Argumenten von `umstaende266`; seither prüfen `innehalten264a_feiertag` den Beginntag und `verkauf266_lesarten` verderbliche Sachen mit Wertverlust ohne Sicherheit. Nachlauf `--def innehaltenNach264a --def verkaufNach266`: 17 Mutanten, 10 gültig, 10 getötet, 0 überlebt, 7 ungültig. Die übrigen zehn Überlebenden sind gleichwertig:
 
 * `aufschub264`, `innehalten264a`, `verkauf266` und `ungueltig266` mit vertauschten Lesarten oder Sichten: `beide5b` ist symmetrisch.
 * `bewilligung265` und `umstaende266` (zwei Stellen) mit vertauschten Argumenten von `Wertung.und` oder `Wertung.oder`: symmetrisch.
@@ -216,12 +216,12 @@ inductive Lesart264a where
   | hoechstdauer
   deriving DecidableEq, Repr
 
-/-- **§ 264a Satz 1 (Ende):** Bis wann reichen die vier Monate ab dem Beginn des Innehaltens? Vier Monate über `Datum.plusMonate` (Monatsende: der letzte Tag des kürzeren Monats); eine Höchstdauer, die an einem freien Tag nicht rückt (`Fristart78.Art78.zeitablauf`).
+/-- **§ 264a Satz 1 (Ende):** Bis wann reichen die vier Monate ab dem Beginn des Innehaltens? Vier Monate über `Datum.plusMonate` (Monatsende: der letzte Tag des kürzeren Monats); ob ein freier letzter Tag das Ende verschiebt, sagt der Text nicht: offen zwischen keiner Verschiebung und § 126 Abs 2 ZPO (`Fristart78.Art78.ungeklaert`).
     * @key p264a/t1/satz1 -/
 def ende264a (k : Fristkalender) (beginn : KalenderTag) : Ende :=
-  Fristart78.ende78 .zeitablauf k (beginn.val.plusMonate 4).toTag
+  Fristart78.ende78 .ungeklaert k (beginn.val.plusMonate 4).toTag
 
-/-- **§ 264a Satz 1 (je Lesart):** Kann der, der vollzieht, am Tag mit der Anordnung des Verkaufs innehalten? ‚Im Fall des § 252c‘, also solange Vollzüge erfolgversprechend sind (`Vollzug252a.vollzuege252c`, für den Verwalter über `Fahrnis249.regel249b`): Befugnis, ‚längstens aber für vier Monate‘ ab dem Beginn des Innehaltens (`ende264a`): danach `ausgeschlossen`. In der Lesart `Lesart264a.frist` gilt die Grenze für den Verwalter nicht (`Fahrnis249.fristen249b`). Ist es kein Fall des § 252c, sagt § 264a nichts. Ein Tag vor dem Beginn ist unmöglich: `none`.
+/-- **§ 264a Satz 1 (je Lesart):** Kann der, der vollzieht, am Tag mit der Anordnung des Verkaufs innehalten? ‚Im Fall des § 252c‘, also solange Vollzüge erfolgversprechend sind (`Vollzug252a.vollzuege252c`, für den Verwalter über `Fahrnis249.regel249b`): Befugnis, ‚längstens aber für vier Monate‘ ab dem Beginn des Innehaltens (`ende264a`): danach `ausgeschlossen`, im offenen Rahmen `offen`. In der Lesart `Lesart264a.frist` gilt die Grenze für den Verwalter nicht (`Fahrnis249.fristen249b`). Ist es kein Fall des § 252c, sagt § 264a nichts. Ein Tag vor dem Beginn ist unmöglich: `none`.
     * @key p264a/t1/satz1 -/
 def innehaltenNach264a (l : Lesart264a) (v : Vollzieher249b) (erfolgversprechend : Wertung) (k : Fristkalender)
     (beginn tag : KalenderTag) : Option Ausgang :=
@@ -464,10 +464,10 @@ theorem aufschub264_mit_249a (l : Lesart264) (e f : Nat) (w : Wertung) :
     · have : f ≤ e := by omega
       simp [Fahrnis249.z3_249a, hf, this]
 
-/-- **§ 264a Satz 1, Fristende auf einem Feiertag:** Innehalten ab Samstag, 8. 8. 2026, erfolgversprechend, Gerichtsvollzieher: die vier Monate enden am Feiertag 8. 12. und rücken nicht. Am 8. 12. zulässig, am 9. und 10. 12. ausgeschlossen. Nicht erfolgversprechend: § 264a sagt nichts. Am Tag des Beginns zulässig, ein Tag davor unmöglich. -/
+/-- **§ 264a Satz 1, Fristende auf einem Feiertag:** Innehalten ab Samstag, 8. 8. 2026, erfolgversprechend, Gerichtsvollzieher: die vier Monate enden am Feiertag 8. 12. oder am 9. 12. Am 8. 12. zulässig, am 9. 12. `offen`, am 10. 12. ausgeschlossen. Nicht erfolgversprechend: § 264a sagt nichts. Am Tag des Beginns zulässig, ein Tag davor unmöglich. -/
 theorem innehalten264a_feiertag :
     innehalten264a (.organ .gerichtsvollzieher .nein .nein) .ja (argKalender .offen) (kt 2026 8 8) (kt 2026 12 8) = some .besteht ∧
-    innehalten264a (.organ .gerichtsvollzieher .nein .nein) .ja (argKalender .offen) (kt 2026 8 8) (kt 2026 12 9) = some .ausgeschlossen ∧
+    innehalten264a (.organ .gerichtsvollzieher .nein .nein) .ja (argKalender .offen) (kt 2026 8 8) (kt 2026 12 9) = some .offen ∧
     innehalten264a (.organ .gerichtsvollzieher .nein .nein) .ja (argKalender .offen) (kt 2026 8 8) (kt 2026 12 10) = some .ausgeschlossen ∧
     innehalten264a (.organ .gerichtsvollzieher .nein .nein) .nein (argKalender .offen) (kt 2026 8 8) (kt 2026 9 8) = some .nichtGeregelt ∧
     innehalten264a (.organ .gerichtsvollzieher .nein .nein) .ja (argKalender .offen) (kt 2026 8 8) (kt 2026 8 8) = some .besteht ∧

@@ -76,7 +76,7 @@ Rechtssätze im Wortlaut:
 * **‚die dem Gericht … mitgeteilt hat‘ (§ 274g):** Ob der Relativsatz nur die Vollstreckungsbehörde betrifft oder auch die Abgabenbehörde und das Amt für Betrugsbekämpfung, ist Lesart (`Lesart274g`). Für die erste spricht die Einzahl ‚hat‘ und § 286a Abs 4 Satz 1, der denselben Relativsatz nur der Vollstreckungsbehörde anfügt, während § 286a Abs 3 die Abgabenbehörde ohne ihn lädt. Nach beiden Lesarten gleich, wenn die Behörde das Pfandrecht mitgeteilt hat (`verstaendigung274g_mitgeteilt`).
 * **‚Gegenständen nach § 274 Abs. 2‘ (§ 275 Abs 5 Satz 1):** Bis 2008 verwies Abs 5 auf § 274 Abs 1, der damals die Gegenstände des Versteigerungshauses nannte; heute nennt § 274 Abs 2 in Z 1 die Gegenstände für Justiz-Auktion.at und in Z 2 die für das Versteigerungshaus. Ob der Experte des Hauses auch für die Gegenstände der Z 1 bestimmt werden darf, ist Lesart (`Lesart275`); `experte275_lesarten`.
 * **‚Wohnungseinrichtungsstücke und sonstige Gegenstände minderen und allgemein bekannten Werts‘ (§ 275 Abs 5 Satz 2):** Ob Wohnungseinrichtungsstücke immer oder nur bei minderem und allgemein bekanntem Wert vom Vollstreckungsorgan zu schätzen sind, ist Lesart (`LesartWohnung275`).
-* **‚drei Tage‘ (§ 275a Abs 2):** Der Tag, an dem innegehalten wird, zählt nicht; ob ein Ende an einem Samstag, Sonntag oder Feiertag rückt, sagt der Text nicht. Die drei Tage begrenzen ein Zuwarten, bis dahin muss niemand handeln; das Modell rechnet einen bloßen Zeitablauf ohne Verschiebung (`zeitraum275a`; Lesart, Gegenlesart § 126 Abs 2 ZPO, siehe `Fristart78`).
+* **‚drei Tage‘ (§ 275a Abs 2):** Der Tag, an dem innegehalten wird, zählt nicht; ob ein Ende an einem Samstag, Sonntag oder Feiertag sich verschiebt, lässt der Text offen (`zeitraum275a`; Argumente in `Fristart78`).
 
 ## Befunde
 
@@ -89,7 +89,7 @@ Das Modul `Verkaufsverwahrung274f` bildet §§ 274f, 274g, 275 und 275a EO in De
 * **§ 275 Abs 4 (`bestimmer275_eindeutig`):** Für alle Vollzieher und Orte bestimmt höchstens einer den Sachverständigen.
 * **§ 275 Abs 5 Satz 1 (`experte275_nur_haus`):** Für alle Lesarten und Gegenstände: außerhalb des Versteigerungshauses ist der Experte des Hauses ausgeschlossen.
 * **Verschätzen (`verschaetzen275_68`):** Nach der Rechtsprechung ist der Zuschlag wegen eines bloßen Verschätzens nicht mit Vollzugsbeschwerde anfechtbar.
-* **§ 275a (`innehalten275a_beispiele`, `zeitraum275a_feiertag`):** Innehalten am Samstag, 5. 12. 2026: der dritte Tag ist der Feiertag 8. 12.; bis 8. 12. ‚ja‘, ab 9. 12. ‚nein‘.
+* **§ 275a (`innehalten275a_beispiele`, `zeitraum275a_feiertag`):** Innehalten am Samstag, 5. 12. 2026: der dritte Tag ist der Feiertag 8. 12.; bis 8. 12. ‚ja‘, am 9. 12. ‚offen‘, ab 10. 12. ‚nein‘.
 
 **Annahmen:**
 
@@ -101,7 +101,7 @@ Das Modul `Verkaufsverwahrung274f` bildet §§ 274f, 274g, 275 und 275a EO in De
 
 ## Mutationstest
 
-Werkzeug `tools/mutiere.py` mit `-j 1`, Verzeichnis `~/scratch/mut/eo/Verkaufsverwahrung274f`: 80 Mutanten, 68 gültig, 63 getötet, 5 überlebt, 12 ungültig (Fehler in einer Definition). Alle fünf Überlebenden sind gleichwertig:
+Werkzeug `tools/mutiere.py` mit `-j 1`: 80 Mutanten, 68 gültig, 63 getötet, 5 überlebt, 12 ungültig (Fehler in einer Definition). Alle fünf Überlebenden sind gleichwertig:
 
 * `schaden274f` mit vertauschter Beschädigung und Vernichtung: `Versteigerungsort274.schritt274e` verknüpft Fehlen und Mängel mit ‚oder‘.
 * `zulaessig275` und `organ275` mit vertauschten Lesarten: `beide5b` ist symmetrisch.
@@ -362,11 +362,11 @@ def innehalten275a (gerichtHalle exekutionsgericht : Nat) (antrag inAussicht zug
 def mitteilung275a (innegehalten : Bool) : Ausgang :=
   if innegehalten then .besteht else .nichtGeregelt
 
-/-- **§ 275a Abs 2 Halbsatz 2:** Übersteigt der Zeitraum vom Tag des Innehaltens bis zum letzten Tag ‚drei Tage‘ nicht? Der Tag des Innehaltens zählt nicht; eine Höchstdauer, die an einem freien Tag nicht rückt (`Fristart78.Art78.zeitablauf`, über `Saeumnis55a.fristEnde56`): bis zum Ende `ja`, danach `nein`. Ein letzter Tag vor dem Innehalten ist unmöglich (`none`).
+/-- **§ 275a Abs 2 Halbsatz 2:** Übersteigt der Zeitraum vom Tag des Innehaltens bis zum letzten Tag ‚drei Tage‘ nicht? Der Tag des Innehaltens zählt nicht; ein Ende an einem freien Tag liegt zwischen keiner Verschiebung und § 126 Abs 2 ZPO (über `Saeumnis55a.fristEnde56`): bis zum frühesten Ende `ja`, nach dem spätesten `nein`, dazwischen `offen`. Ein letzter Tag vor dem Innehalten ist unmöglich (`none`).
     * @key p275a/abs2 -/
 def zeitraum275a (k : Fristkalender) (beginn ende : KalenderTag) : Option Wertung :=
   if ende.val.toTag < beginn.val.toTag then none
-  else some ((Saeumnis55a.fristEnde56 .zeitablauf k beginn 3).rechtzeitig ende.val.toTag)
+  else some ((Saeumnis55a.fristEnde56 .ungeklaert k beginn 3).rechtzeitig ende.val.toTag)
 
 /-! ## Sätze -/
 
@@ -514,10 +514,10 @@ theorem innehalten275a_beispiele :
     innehalten275a 1 2 true true true .offen = .offen ∧
     mitteilung275a true = .besteht ∧ mitteilung275a false = .nichtGeregelt := by decide
 
-/-- **§ 275a Abs 2 (Feiertag):** Innehalten am Samstag, 5. Dezember 2026: der dritte Tag ist der Feiertag 8. Dezember; bis 8. 12. `ja`, ab 9. 12. `nein`. Ohne freien Tag: Montag, 14. Dezember, bis Donnerstag, 17. Dezember. Ein letzter Tag vor dem Innehalten: `none`. -/
+/-- **§ 275a Abs 2 (Feiertag):** Innehalten am Samstag, 5. Dezember 2026: der dritte Tag ist der Feiertag 8. Dezember; bis 8. 12. `ja`, am 9. 12. `offen` (§ 126 Abs 2 ZPO), ab 10. 12. `nein`. Ohne freien Tag: Montag, 14. Dezember, bis Donnerstag, 17. Dezember. Ein letzter Tag vor dem Innehalten: `none`. -/
 theorem zeitraum275a_feiertag :
     zeitraum275a kalender2026 (kt 2026 12 5) (kt 2026 12 8) = some .ja ∧
-    zeitraum275a kalender2026 (kt 2026 12 5) (kt 2026 12 9) = some .nein ∧
+    zeitraum275a kalender2026 (kt 2026 12 5) (kt 2026 12 9) = some .offen ∧
     zeitraum275a kalender2026 (kt 2026 12 5) (kt 2026 12 10) = some .nein ∧
     zeitraum275a kalender2026 (kt 2026 12 14) (kt 2026 12 17) = some .ja ∧
     zeitraum275a kalender2026 (kt 2026 12 14) (kt 2026 12 18) = some .nein ∧

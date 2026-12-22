@@ -187,10 +187,7 @@ Branch `eo-fristen-c`. Zeiten, bis zu deren Ende niemand handeln muss, rücken a
 | 148 Z 2 (damit §§ 243, 282 Abs 1) | Sperre für eine neue Versteigerung | `Einstellung148.sperrEnde148` |
 | 158 Abs 2 | Fortsetzung nach einem Jahr | `Aufschiebung153.jahresEnde158` |
 | 252e | Sperre nach ergebnislosem Vollzug | `Vollzug252a.sechsMonate252e` |
-| 264a | Höchstdauer des Innehaltens | `Verkauf264.ende264a` |
 | 273 Abs 1 | Mindestabstand zum Termin | `Verwertung269.eingehaltenNach273` |
-| 275a Abs 2 | Höchstdauer des Innehaltens | `Verkaufsverwahrung274f.zeitraum275a` |
-| 277 Abs 3 Z 4 | Höchstdauer der Bietfrist | `Durchfuehrung276.bietfrist277` |
 | 336 Abs 3 | Sperre für den Rücktritt des Verkäufers | `Eigentumsvorbehalt336.ende336` |
 | 476 Abs 1 | Dauer der Auflage | `Vollzugsgebiete474.auflageende476` |
 
@@ -200,13 +197,14 @@ Das ist eine Lesart (Art 5 EuFrÜb verlangt eine Handlung vor Ablauf der Frist).
 
 * **§§ 377 Abs 4, 400:** OGH 6 Ob 594/92 lässt zu § 400 offen, ob die Frist materiell oder verfahrensrechtlich ist, und sagt zum freien Endtag nichts. Der Wortlaut und RS0005689 sprechen für eine reine Sperre. Beide Seiten stehen im Kopf, die Ergebnisse sind unverändert.
 * **§ 261 Abs 5:** ebenso, als eigene Annahme gekennzeichnet.
+* **§§ 264a, 275a Abs 2, 277 Abs 3 Z 4 (Höchstdauern):** Nach oder in der Zeit wird gehandelt; die Gründe für beide Seiten stehen im Kopf von `Fristart78`. Zuerst fest gerechnet, nach dem Review wieder offen.
 * **§ 476 Abs 2 (Stellungnahme):** eigene Definition `stellungnahmeEnde476`. Eine Stellungnahme am letzten Tag der Auflage ist jedenfalls rechtzeitig (`stellungnahme476_bis_auflageende`).
 * **§ 382i Abs 1 Z 2:** Die zwei Tage treffen das Vollstreckungsorgan. Bisher rückten sie fest, jetzt ist das wie bei §§ 25 Abs 3, 25d und 252d offen.
 * **§ 71a:** Der Monatstag selbst bleibt offen. `uebrige71a_wie_119ZPO` gilt nur noch, wenn der Monatstag nicht rückt; `uebrige71a_anders_als_119ZPO` zeigt den Unterschied am Feiertag. Mit Teil (d) neu ansehen.
 
 ## § 444 vor 2000
 
-Die Tageszählung beginnt am 1. 1. 2000. Endet die Anfechtungsfrist rechnerisch vorher, ist jetzt jeder Tag danach `offen`. Bisher war das nächste Kalenderjahr fest verspätet, falsch etwa bei Ende am Sonntag, 31. 12. 1995, und Klage am 2. 1. 1996.
+Die Tageszählung beginnt am 1. 1. 2000. Endet die Anfechtungsfrist rechnerisch vorher, sind jetzt die vier Tage danach `offen` und jeder spätere verspätet. Weiter als vier Tage reicht keine Verschiebung: Eine Rechnung über alle Tage der Jahre 2000 bis 2399 ergab höchstens vier (Karfreitag bis Ostermontag; 25. und 26. 12. mit Wochenende; Christi Himmelfahrt am 30. 4. mit 1. 5. und Wochenende). § 444 und § 95 EheG verwenden dafür den neuen Baustein `Grundlagen.MaterielleFrist`. Bisher war das nächste Kalenderjahr fest verspätet, falsch etwa bei Ende am Sonntag, 31. 12. 1995, und Klage am 2. 1. 1996.
 
 ## § 95 EheG und § 38 EPG
 
@@ -215,13 +213,14 @@ Im Volltext gelesen:
 | Entscheidung | Aussage | Trägt |
 |---|---|---|
 | OGH 2 Ob 636/90 (30. 1. 1991) | Präklusivfrist, nach §§ 902, 903 ABGB zu berechnen; Ende am Sonntag, 22. 1. 1989, Ablauf erst am 23. 1. 1989 | `EheG.Aufteilung.inJahresfrist95`; nur den Sonntag |
-| OGH 4 Ob 285/04x (14. 3. 2005) | materiellrechtlich; gewahrt durch Antragstellung bei Gericht, die Postaufgabe reicht nicht | Eingabe `tag` ist der Tag des Einlangens |
-| OGH 1 Ob 536/92 (19. 2. 1992) | materiellrechtliche Ausschlussfrist; Vergleichsverhandlungen | Hemmung nicht modelliert |
+| OGH 4 Ob 285/04x (14. 3. 2005) | materiellrechtlich; gewahrt durch Antragstellung bei Gericht, die Postaufgabe reicht nicht (nicht tragend) | Eingabe `tag` ist der Tag des Einlangens |
+| OGH 1 Ob 536/92 (19. 2. 1992) | materiellrechtliche Ausschlussfrist; Vergleichsverhandlungen hemmten sie | Eingabe `hemmungBehauptet` |
+| OGH RS0034613 | § 1497 ABGB gilt für die Frist des § 95 EheG analog | Eingabe `hemmungBehauptet`: nach dem Jahr `offen` |
 | OGH 1 Ob 46/13s (11. 4. 2013) | Ausgleichszahlung kann im laufenden Verfahren auch nach dem Jahr verlangt werden | nicht modelliert, im Kopf genannt |
 
 * `EheG.Aufteilung` rechnete in ganzen Monaten und gibt jetzt eine Wertung aus Rechtskraft, Tag und Kalender. `EPG.Aufteilung` und § 382j Abs 4 EO verwenden dieselbe Rechnung; `monateSeit382j` ist entfallen.
 * **Nachgebildeter Fall:** `jahresfrist_sonntag_nachgebildet` rechnet mit 2016/2017, weil die Tageszählung 1989 nicht abdeckt. Name und Beschreibung sagen zuerst, dass die Daten übertragen sind, dann die echten.
-* Endet das Jahr vor 2000, ist jeder spätere Tag `offen`, nie ein falsches Ja oder Nein (`jahresfrist_vor_2000`).
+* Endet das Jahr vor 2000, sind die vier Tage danach `offen`, spätere `nein` (`jahresfrist_vor_2000`).
 * **§ 38 EPG** ist eine Folgerung aus dem gleichen Wortlaut. Suche in der Justiz am 22. 12. 2026 (Rechtssätze und Entscheidungstexte): nichts gefunden. Die Folgerung steht im Modul und in der Antwort von `frage_aufteilung_frist`.
 
 ## Im Review ansehen
@@ -260,3 +259,26 @@ Beim Schreiben kein Gate, kein Vollbau; `LEAN_NUM_THREADS=2`, Mutation `-j 1`.
 * `mutiere.py --def` für die geänderten Definitionen (19 Module): 104 Mutanten, 80 gültig, 80 getötet, 24 ungültig.
 * `stellen.py --streng`, `hinweise.py`, `zitate.py --offline` für die geänderten Module, `check_sources.sh --ohne-tests` und `module_erzeugen.py --pruefen`: OK. `zitate.py` prüft offline nur Dokumente im Zwischenspeicher.
 * Link-Prüfung: nicht gelaufen, sie braucht den Vollbau.
+
+## Nach dem Review
+
+Acht Befunde (K1 0, K2 3, K4 5). Die Zeitabläufe sind bestätigt.
+
+| Befund | Behebung |
+|---|---|
+| K2-1 | Neue Eingabe `hemmungBehauptet` in `inJahresfrist95`, `anspruchBleibt` (EheG und EPG), `grenzeAnspruch382j` und `dauer382j`: Nach dem Jahr `offen` statt `nein`. Satz für alle Eingaben: `hemmung_behauptet_nie_erloschen`. Frage, Antwort und Fall zum EPG nennen den Vorbehalt. |
+| K2-2 | Vor 2000 nur die vier Tage nach dem Ende `offen`, danach `nein`; ein gemeinsamer Baustein `Grundlagen.MaterielleFrist` für § 444 EO, § 95 EheG und § 38 EPG. Kein neuer Kalender. |
+| K2-3 | Entscheidung der Betreuung: §§ 264a, 275a Abs 2 und 277 Abs 3 Z 4 sind `ungeklaert`; ihre Ergebnisse sind damit wieder wie vor dem PR. Die übrigen Zeitabläufe bleiben fest, ‚Lesart‘ steht in jeder Beschreibung. |
+| K4-1 | 4 Ob 285/04x als nicht tragend gekennzeichnet. |
+| K4-2 | Die Antwort zum EPG ordnet jede Regel ihrer Quelle zu. |
+| K4-3 | Gegenargumente zu den drei Höchstdauern im Kopf von `Fristart78`, mit § 304 Satz 3 verglichen. |
+| K4-4 | `CORRECTIONS.md` ergänzt (EPG vor 2000, `uebrige71a_wie_119ZPO`). |
+| K4-5 | Lokale Pfade in allen Modulköpfen gestrichen, die der PR ändert. |
+
+Prüfungen nach dem Review:
+
+* `lake build --wfail` für die geänderten Module und alle, die direkt oder mittelbar von ihnen abhängen (139 Module): OK.
+* Handmutanten: 41, alle getötet. 10 zu `Grundlagen.MaterielleFrist`, 2 zu § 444, 8 zu § 95 EheG, 2 zu § 38 EPG, 4 zu § 382j, 15 zu den drei wieder offenen Höchstdauern.
+* `mutiere.py -j 1 --def` für die geänderten Definitionen (7 Module): 54 Mutanten, 42 gültig, 42 getötet, 12 ungültig.
+* `stellen.py --streng`, `hinweise.py`, `zitate.py --offline` für die geänderten Module, `check_sources.sh --ohne-tests` und `module_erzeugen.py --pruefen`: OK.
+* Kein Gate, kein Vollbau, keine Link-Prüfung.
