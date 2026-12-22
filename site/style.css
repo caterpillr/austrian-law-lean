@@ -158,6 +158,7 @@ main img[src$=".svg"] { margin: 1rem auto; background: #fff; border: 1px solid v
   --farbe-offen: light-dark(#ffe9a8, #392700);
   --farbe-ungeregelt: light-dark(#d0d0d0, #3c3c3c);
   --farbe-start: light-dark(#dbe9f7, #1e2a36);
+  --farbe-bewilligung: light-dark(#fdd9b5, #4a2606);
 }
 .dot-bild { margin: 1rem auto; padding: .6rem; background: var(--dot-flaeche); color: var(--dot-text); border: 1px solid var(--rule); border-radius: 4px; overflow-x: auto; }
 .dot-bild svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
@@ -193,7 +194,7 @@ details.verweise :is(th, td) { text-align: left; padding: .2rem .6rem .2rem 0; b
 details.verweise ul { font-size: .92rem; }
 .farbe { display: inline-block; width: .9em; height: .9em; border: 1px solid var(--farbe-rand); border-radius: 2px; vertical-align: -.1em; }
 .farbe.besteht { background: var(--farbe-besteht); } .farbe.ausgeschlossen { background: var(--farbe-ausgeschlossen); } .farbe.offen { background: var(--farbe-offen); }
-.farbe.ungeregelt { background: var(--farbe-ungeregelt); } .farbe.start { background: var(--farbe-start); }
+.farbe.ungeregelt { background: var(--farbe-ungeregelt); } .farbe.start { background: var(--farbe-start); } .farbe.bewilligung { background: var(--farbe-bewilligung); }
 .absender { display: flex; align-items: center; gap: 1rem; margin: 1.2rem 0 1.8rem; font: 1.05rem/1.35 var(--sans); color: var(--muted); }
 .absender b { color: var(--fg); font-size: 1.3rem; }
 .absender .zeichen { width: 3.9rem; height: 3.3rem; }

@@ -561,6 +561,8 @@ import AustrianLawLean.BierStG.Steuer
 import AustrianLawLean.BierStG.SteuerAllaussagen
 import AustrianLawLean.BierStG.Steuerschuld
 import AustrianLawLean.BierStG.Zwischenerzeugnisse
+import AustrianLawLean.BKJHG.Mitteilung
+import AustrianLawLean.BKJHG.Verfahren
 import AustrianLawLean.BKUVG.Angehoerige
 import AustrianLawLean.BKUVG.Beitraege
 import AustrianLawLean.BKUVG.Dienstunfall
@@ -1059,6 +1061,7 @@ import AustrianLawLean.Faelle.Behandlung
 import AustrianLawLean.Faelle.Behindertenpass
 import AustrianLawLean.Faelle.Behindertenquote
 import AustrianLawLean.Faelle.Bemessungsgrundlagen
+import AustrianLawLean.Faelle.Bestattung
 import AustrianLawLean.Faelle.Betriebsuntersagung
 import AustrianLawLean.Faelle.BewerbungBetriebBeendigung
 import AustrianLawLean.Faelle.Bildungsteilzeit
@@ -1131,6 +1134,7 @@ import AustrianLawLean.Faelle.Kfzhaftpflicht
 import AustrianLawLean.Faelle.Kindergartenpflicht
 import AustrianLawLean.Faelle.Kindergartenplatz
 import AustrianLawLean.Faelle.Kinderwunsch
+import AustrianLawLean.Faelle.Kindeswohlmitteilung
 import AustrianLawLean.Faelle.Kleingarten
 import AustrianLawLean.Faelle.Kommanditgesellschaft
 import AustrianLawLean.Faelle.Konzertueberfall
@@ -1328,6 +1332,7 @@ import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
 import AustrianLawLean.Fragen.Bemessung
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
+import AustrianLawLean.Fragen.Bestattung
 import AustrianLawLean.Fragen.BestattungLaender
 import AustrianLawLean.Fragen.BestattungRest
 import AustrianLawLean.Fragen.Betriebsrat
@@ -1357,6 +1362,7 @@ import AustrianLawLean.Fragen.ElternKindPass
 import AustrianLawLean.Fragen.Energieabgaben
 import AustrianLawLean.Fragen.Energieausweis
 import AustrianLawLean.Fragen.Energiegemeinschaften
+import AustrianLawLean.Fragen.Entschaedigungen
 import AustrianLawLean.Fragen.ErbeUndStiften
 import AustrianLawLean.Fragen.Erdgasabgabe
 import AustrianLawLean.Fragen.Erwachsenenschutz
@@ -1434,6 +1440,7 @@ import AustrianLawLean.Fragen.JahresfristObergrenze
 import AustrianLawLean.Fragen.Journalisten
 import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
 import AustrianLawLean.Fragen.JugendschutzLaender
+import AustrianLawLean.Fragen.JungeErwachsene
 import AustrianLawLean.Fragen.KaerntnerJugendschutz
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.KapitalertragsteuerAbfuhr
@@ -1447,6 +1454,7 @@ import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.Kindergarten
+import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kinderzuschlag
 import AustrianLawLean.Fragen.Kleingarten
@@ -1960,6 +1968,8 @@ import AustrianLawLean.KfzStG.Berechnung
 import AustrianLawLean.KfzStG.Steuerpflicht
 import AustrianLawLean.KfzStG.Steuersatz
 import AustrianLawLean.KfzStG.SteuersatzAllaussagen
+import AustrianLawLean.KGEG.Anspruch
+import AustrianLawLean.KGEG.Hoehe
 import AustrianLawLean.KGG.Konsulargebuehren
 import AustrianLawLean.KGVG.Genehmigung
 import AustrianLawLean.KHVG.Direktanspruch
@@ -1973,6 +1983,7 @@ import AustrianLawLean.KJSG.Allaussagen
 import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.KKBBG.Gruppen
+import AustrianLawLean.KKJHG.JungeErwachsene
 import AustrianLawLean.KlGG.Begriff
 import AustrianLawLean.KlGG.FristenAllaussagen
 import AustrianLawLean.KlGG.Kuendigung
@@ -2266,6 +2277,8 @@ import AustrianLawLean.PKG.Kosten
 import AustrianLawLean.PKG.Kuendigung
 import AustrianLawLean.PKG.Standardprodukt
 import AustrianLawLean.PKG.Vertrag
+import AustrianLawLean.PolBEG.Anspruch
+import AustrianLawLean.PolBEG.Verfahren
 import AustrianLawLean.Praxisfaelle.AbbruchfreigabeVorarlberg
 import AustrianLawLean.Praxisfaelle.AdoptionAltersabstand
 import AustrianLawLean.Praxisfaelle.AusreiseverordnungSchwaz
@@ -2314,6 +2327,7 @@ import AustrianLawLean.Pruefungen.OnlineShopAGB
 import AustrianLawLean.Pruefungen.Rechnung
 import AustrianLawLean.Pruefungen.Umlaufbeschluss
 import AustrianLawLean.Pruefungen.Vereinsstatuten
+import AustrianLawLean.Pruefungen.Wohnungseigentumsvertrag
 import AustrianLawLean.Pruefungen.Wohnungskaufvertrag
 import AustrianLawLean.PSG.Grunderwerb
 import AustrianLawLean.PSG.Privatstiftung
@@ -2373,6 +2387,7 @@ import AustrianLawLean.SchPflG.Schulpflicht
 import AustrianLawLean.SchUG.Aufsteigen
 import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Kopftuchverbot
+import AustrianLawLean.SchUG.Verstaendigung
 import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.SchZG.Schuljahr
 import AustrianLawLean.SHGG.Anrechnung
@@ -3086,6 +3101,8 @@ import AustrianLawLean.VKG.Karenz
 import AustrianLawLean.VKrG.Verbraucherkredit
 import AustrianLawLean.VoBG.Einleitung
 import AustrianLawLean.VoBG.Eintragung
+import AustrianLawLean.VOEG.Anspruch
+import AustrianLawLean.VOEG.Sachschaden
 import AustrianLawLean.VOG.Anspruch
 import AustrianLawLean.VOG.Antrag
 import AustrianLawLean.VOG.AntragAllaussagen
@@ -3239,6 +3256,7 @@ import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.WKG.Grundumlage
 import AustrianLawLean.WKG.Kammerumlage
 import AustrianLawLean.WKG.Neugruendung
+import AustrianLawLean.WKJHG.JungeErwachsene
 import AustrianLawLean.WKlG.Bebauung
 import AustrianLawLean.WKlG.Verfahren
 import AustrianLawLean.WLSG.Strafrahmen
@@ -3251,6 +3269,8 @@ import AustrianLawLean.WMG.Zeitreihe
 import AustrianLawLean.WrBaumSchG.Bewilligung
 import AustrianLawLean.WrBaumSchG.Schutz
 import AustrianLawLean.WrBaumSchG.Strafen
+import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
+import AustrianLawLean.WrBO.KurzfristigeVermietung
 import AustrianLawLean.WrBO.Querschnitt
 import AustrianLawLean.WrBuG.Ausschank
 import AustrianLawLean.WrFischG.Fischkarte
@@ -3265,6 +3285,10 @@ import AustrianLawLean.WrJSchG.Verbote
 import AustrianLawLean.WrKGG.Betrieb
 import AustrianLawLean.WrKGG.Gruppen
 import AustrianLawLean.WrKGG.Personal
+import AustrianLawLean.WrLBG.Bestattung
+import AustrianLawLean.WrLBG.Obduktion
+import AustrianLawLean.WrLBG.Totenbeschau
+import AustrianLawLean.WrLBG.Urne
 import AustrianLawLean.WrParkG.Parkometer
 import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrTanzG.Bewilligung

@@ -231,6 +231,19 @@
         "AustrianLawLean/Faelle/SchuleKopftuchRechtsweg.lean"
       ],
       "notiz": "Strafbestimmungen: Abs 1 (150 € bis 800 €, Ersatzfreiheitsstrafe bis zu zwei Wochen), Abs 2 Z 3 und Z 4 (Erziehungsberechtigte); Z 1 und Z 2 (§ 44) nicht modelliert; in Kraft 1. 9. 2026"
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40273729",
+      "hash": "sha256:46921bc32f83e9a5ef3f098ab72d31e7850f1f75991c4da090f8823e97303035",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SchUG/Verstaendigung.lean"
+      ]
     }
   ],
   "judikatur": [

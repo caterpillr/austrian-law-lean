@@ -21,4 +21,8 @@ Wie alles hier ist es **keine Rechtsauskunft** (siehe [Haftungsausschluss](index
     <b>Strafprozess (StPO)</b>
     <span>Gang eines Strafverfahrens mit Fristen, zuständiges Gericht, Untersuchungshaft, Rechtsmittel und die Verweise zwischen den Hauptstücken; jeder Knoten ein Link.</span>
   </a>
+  <a class="entry-card" href="diagramme/kurzzeitvermietung.html">
+    <b>Kurzzeitvermietung der Eigentumswohnung</b>
+    <span>Darf ich meine Wohnung in Wien über Airbnb vermieten? Entscheidungsbaum mit den Fragen zum Haus und zur Bauordnung.</span>
+  </a>
 </div>
