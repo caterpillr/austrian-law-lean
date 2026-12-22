@@ -129,5 +129,9 @@ Nach der Behebung zusätzlich: `tools/stellen.py --streng` und `tools/module_erz
 
 ## Nicht geprüft und offen
 
-* Gate, Negativkontrollen, Vollbau, Seitenbau, Linkprüfung (`site/build.py --check-only`) und `tools/dot_export.sh --pruefen` nicht gelaufen (kein Vollbau laut Auftrag).
+* Beim Schreiben ohne Gate, Vollbau und Linkprüfung (laut Auftrag); das Gate steht am Ende.
 * `PLAN.md`, `CORRECTIONS.md` unverändert.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf a2578a7d (main bis 8036526d eingemischt): alle 18 Prüfungen grün, samt Negativkontrollen.
