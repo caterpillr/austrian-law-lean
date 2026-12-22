@@ -46,7 +46,7 @@ open AustrianLawLean.Grundlagen.Wertung
     am 20. Mai 2023. -/
 def sachverhalt : Fall where
   trennstuecke := [⟨400, 180000, .ja⟩]
-  lasten := [⟨false, false, false⟩, ⟨true, false, false⟩]
+  lasten := [⟨false, false, false, .sonstige⟩, ⟨true, false, false, .grunddienstbarkeit⟩]
   gesamt := ⟨5000000, 4820000, 0, .ja⟩
   grundbuchskoerperQm := 10000
   fruehere := some ⟨2023, 5, 20⟩
@@ -61,7 +61,7 @@ theorem fall_unzulaessig :
 
 /-- Mit Zustimmung der Bank zur lastenfreien Abschreibung: Das Wegerecht und die zugestimmte Hypothek gelten nicht als Belastung; zulässig. -/
 theorem fall_zustimmung :
-    zulaessig { sachverhalt with lasten := [⟨false, false, true⟩, ⟨true, false, false⟩] } = .ja := by decide
+    zulaessig { sachverhalt with lasten := [⟨false, false, true, .sonstige⟩, ⟨true, false, false, .grunddienstbarkeit⟩] } = .ja := by decide
 
 /-- Die frühere Abschreibung am 12. Dezember 2021 läge mehr als fünf Jahre zurück: zulässig. -/
 theorem fall_nach_fuenf_jahren :

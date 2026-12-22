@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Journalistengesetz: ständige freie Mitarbeiter und Gesamtverträge (§§ 16, 19, 20, 22 JournG)
@@ -39,8 +40,10 @@ Zitate:
 * **Fristen der Gesamtverträge:** Hinterlegung binnen vierzehn Tagen (§ 20 Abs 1), Kundmachung binnen einer Woche nach Vorlage
   (Abs 3), Wirksamkeit am Tag nach der Kundmachung (§ 19 Abs 2), Anzeige des Erlöschens binnen drei Tagen nach Ablauf der
   Kündigungsfrist (§ 22 Abs 2). Das Modell rechnet die Tage mit `Datum.plusTage`; der Tag des Abschlusses bzw. der Vorlage
-  selbst gilt als Tag 0, die Frist läuft bis zum 14. bzw. 7. Tag danach einschließlich; eine Handlung vor dem Abschluss oder vor der
-  Vorlage ist nicht „nach“ ihm und wird nicht als rechtzeitig gewertet (**Lesart** der Zählung).
+  selbst gilt als Tag 0, die Frist läuft bis zum 14. bzw. 7. Tag danach einschließlich (**Lesart** der Zählung). Fällt das Ende auf einen
+  Samstag, Sonntag oder Feiertag, sagt das JournG nichts: Zwischen dem rechnerischen und dem nach § 33 Abs 2 AVG verschobenen Ende ist
+  die Antwort `offen` (`Fristende.rechtzeitigMitOderOhneVerschiebung`). Eine Hinterlegung vor dem Abschluss oder eine Kundmachung vor
+  der Vorlage gibt es nicht (`none`); eine Anzeige vor Ablauf der Kündigungsfrist regelt der Text nicht (`offen`).
 * **Kündigung des Gesamtvertrags (§ 22 Abs 1):** Möglich „nach Ablauf eines Jahres“; das Gesetz sagt nicht, ab wann das Jahr zählt
   (Abschluss oder Wirksamkeitsbeginn); das Modell nimmt den Beginn als Parameter `jahresbeginn`. Das Jahr läuft mit dem Jahrestag ab
   (Klemmregel am 29. Februar), gekündigt werden kann ab dem Tag danach (`kuendigungZulaessig`, **Lesart**). Die Wendung „mit einer Frist von drei
@@ -62,8 +65,9 @@ Abgefragt: `ris.py judikatur "JournG §16"` bei der Justiz (ein Treffer) und bei
   (`orf_nie`): Eine feststehende Ausnahme schlägt die offenen Wertungen.
 * **Ein feststehend fehlendes Merkmal entscheidet gegen offene Wertungen** (`nein_trotz_offen`); ohne Entscheidung bleibt das Ergebnis
   offen (`offen_ohne_entscheidung`).
-* **Die Hinterlegungsfrist hat eine scharfe Grenze** (`hinterlegung_grenze`): 14 Tage nach dem Abschluss noch rechtzeitig, am 15. Tag
-  nicht mehr; ebenso die Kundmachung nach einer Woche (`kundmachung_grenze`) und die Anzeige (`anzeige_grenze`).
+* **Die Hinterlegungsfrist hat eine scharfe Grenze** (`hinterlegung_grenze`): bis zum 14. Tag nach dem Abschluss rechtzeitig; fällt er auf
+  einen freien Tag, ist der nächste Werktag offen; danach nein. Ebenso die Kundmachung nach einer Woche (`kundmachung_grenze`) und die
+  Anzeige (`anzeige_grenze`).
 * **Der Gesamtvertrag endet immer am Monatsletzten und nie vor dem Ende der Dreimonatsfrist** (`ende_ist_monatsletzter`,
   `ende_nicht_vor_fristende`, jeweils für alle Kündigungstage); Beispiele zeigen den Einfluss des Monatsendes (`ende_beispiele`).
 * **Gekündigt werden kann frühestens nach dem ersten Jahr** (`kuendigung_grenze`): am Jahrestag selbst noch nicht, am Tag danach ja.
@@ -74,8 +78,8 @@ Abgefragt: `ris.py judikatur "JournG §16"` bei der Justiz (ein Treffer) und bei
   (§ 23) und die Kosten der Kundmachung; ob eine Berufsvereinigung die Fähigkeit zum Abschluss hat.
 * Das Erlöschen bei Verlust der Kollektivvertragsfähigkeit (§ 22 Abs 3), bei Abschluss eines anderen Gesamtvertrags (Abs 4) und die
   Kundmachung des Erlöschens (Abs 5, 6); Schriftform und eingeschriebener Brief der Kündigung (§ 22 Abs 1 Satz 2).
-* Eine Verschiebung des Fristendes bei Samstag, Sonntag oder Feiertag: Das JournG enthält keine Regel dazu; das Modell
-  verschiebt nicht.
+* Welche Regel ein Fristende an einem freien Tag verschöbe (§ 33 Abs 2 AVG, Art 5 EuFrÜb, § 903 ABGB): offen gelassen (siehe oben).
+  Die Jahresfrist und die Kündigungsfrist des § 22 Abs 1 werden nicht verschoben (an ihrem Ende hängt keine Handlung; **Lesart**).
 * § 21 (§ 20 gilt sinngemäß für Abänderungen und Verlängerungen von Gesamtverträgen): Das Modell rechnet die Fristen des § 20 nur für den
   Abschluss; für eine Abänderung oder Verlängerung gelten sie nach § 21 sinngemäß, ohne eigene Eingabe.
 
@@ -150,37 +154,79 @@ theorem abhaengigkeit_lesart :
     staendigerFreier { musterFreie with wirtschaftlicheAbhaengigkeit := .offen } = .offen ∧
     staendigerFreier musterFreie = .ja := by decide
 
+/-- § 16 Abs 1 nur nach dem Wortlaut, ohne die Frage der wirtschaftlichen Abhängigkeit. -/
+def staendigerFreierWortlaut (m : Mitarbeit) : Wertung :=
+  Wertung.und (Wertung.ofBool (m.inMedienunternehmen && !m.imOrf && m.journalistischMitwirkend))
+    (Wertung.und m.keinArbeitsverhaeltnis
+      (Wertung.und m.staendig
+        (Wertung.und m.keineNebenbeschaeftigung
+          (Wertung.und m.persoenlich m.keineUnternehmerischeStruktur))))
+
+/-- Hilfssatz: `und` ist assoziativ. -/
+theorem und_assoc (a b c : Wertung) : Wertung.und (Wertung.und a b) c = Wertung.und a (Wertung.und b c) := by
+  cases a <;> cases b <;> cases c <;> rfl
+
+/-- **Satz (was die Lesart hinzufügt):** Für alle Eingaben ist das Modell der Wortlaut und die wirtschaftliche Abhängigkeit. -/
+theorem staendiger_eq_wortlaut_und (m : Mitarbeit) :
+    staendigerFreier m = Wertung.und (staendigerFreierWortlaut m) m.wirtschaftlicheAbhaengigkeit := by
+  simp only [staendigerFreier, staendigerFreierWortlaut, und_assoc]
+
+/-- **Satz (wo die Lesart den Ausgang ändert):** Modell und Wortlaut gehen genau dann auseinander, wenn der Wortlaut `ja` gibt und die
+    Abhängigkeit nicht bejaht ist, oder der Wortlaut offen und die Abhängigkeit verneint ist. -/
+theorem abhaengigkeit_aendert_gdw (m : Mitarbeit) :
+    staendigerFreier m ≠ staendigerFreierWortlaut m ↔
+      (staendigerFreierWortlaut m = .ja ∧ m.wirtschaftlicheAbhaengigkeit ≠ .ja) ∨
+      (staendigerFreierWortlaut m = .offen ∧ m.wirtschaftlicheAbhaengigkeit = .nein) := by
+  rw [staendiger_eq_wortlaut_und]
+  cases staendigerFreierWortlaut m <;> cases m.wirtschaftlicheAbhaengigkeit <;> decide
+
+/-- Beispiel: Alle Merkmale des Wortlauts bejaht, Abhängigkeit verneint: Wortlaut `ja`, Modell `nein`. -/
+example : staendigerFreierWortlaut { musterFreie with wirtschaftlicheAbhaengigkeit := .nein } = .ja ∧
+    staendigerFreier { musterFreie with wirtschaftlicheAbhaengigkeit := .nein } = .nein := by
+  decide
+
 /-! ## Fristen der Gesamtverträge -/
 
-/-- § 20 Abs 1: Hinterlegung innerhalb von vierzehn Tagen nach dem Abschluss (Zählung **Lesart**: ab dem Tag des Abschlusses). -/
-def hinterlegungRechtzeitig (abschluss hinterlegung : Datum) : Bool :=
-  Datum.le abschluss hinterlegung && Datum.le hinterlegung (Datum.plusTage abschluss 14)
+/-- § 20 Abs 1: Hinterlegung innerhalb von vierzehn Tagen nach dem Abschluss (Zählung **Lesart**: der Tag des Abschlusses ist Tag 0).
+    Fällt das rechnerische Ende auf einen Samstag, Sonntag oder Feiertag, ist offen, ob es auf den nächsten Werktag rückt
+    (`Fristende.rechtzeitigMitOderOhneVerschiebung`; das JournG regelt es nicht). `none`: eine Hinterlegung vor dem Abschluss gibt es nicht. -/
+def hinterlegungRechtzeitig (abschluss hinterlegung : Datum) : Option Wertung :=
+  if Datum.lt hinterlegung abschluss then none
+  else some (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage abschluss 14) hinterlegung)
 
-/-- § 20 Abs 3: Kundmachung binnen einer Woche nach Vorlage des Gesamtvertrags. -/
-def kundmachungRechtzeitig (vorlage kundmachung : Datum) : Bool :=
-  Datum.le vorlage kundmachung && Datum.le kundmachung (Datum.plusTage vorlage 7)
+/-- § 20 Abs 3: Kundmachung binnen einer Woche nach Vorlage des Gesamtvertrags (Ende wie bei der Hinterlegung; `none` vor der Vorlage). -/
+def kundmachungRechtzeitig (vorlage kundmachung : Datum) : Option Wertung :=
+  if Datum.lt kundmachung vorlage then none
+  else some (Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage vorlage 7) kundmachung)
 
 /-- § 19 Abs 2: Beginn der Rechtswirkungen ohne eigene Vorschrift: der auf die Kundmachung folgende Tag. -/
 def wirkungsbeginn (kundmachung : Datum) : Datum := Datum.plusTage kundmachung 1
 
-/-- § 22 Abs 2: Anzeige des Erlöschens binnen drei Tagen nach Ablauf der Kündigungsfrist (**Lesart**: ab dem Tag nach dem Ende). -/
-def anzeigeRechtzeitig (ende anzeige : Datum) : Bool :=
-  Datum.lt ende anzeige && Datum.le anzeige (Datum.plusTage ende 3)
+/-- § 22 Abs 2: Anzeige des Erlöschens binnen drei Tagen nach Ablauf der Kündigungsfrist (**Lesart**: ab dem Tag nach dem Ende; Ende an
+    freien Tagen wie oben). Zu einer Anzeige am letzten Tag der Kündigungsfrist oder davor sagt der Text nichts: `offen`. -/
+def anzeigeRechtzeitig (ende anzeige : Datum) : Wertung :=
+  if Datum.lt ende anzeige then Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage ende 3) anzeige
+  else .offen
 
-/-- Grenzen der Hinterlegung: Abschluss am 1. 3. 2026: der 15. 3. (14. Tag) noch rechtzeitig, der 16. 3. nicht mehr. -/
+/-- Grenzen der Hinterlegung: Abschluss am 1. 3. 2026: Der 14. Tag ist Sonntag, der 15. 3.; am 13. 3. rechtzeitig, am Sonntag noch, am
+    Montag, 16. 3., offen (Verschiebung), am 17. 3. nicht mehr; vor dem Abschluss `none`. -/
 theorem hinterlegung_grenze :
-    hinterlegungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ = true ∧ hinterlegungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 16⟩ = false := by
-  decide
+    hinterlegungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ = some .ja ∧ hinterlegungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 16⟩ = some .offen ∧
+    hinterlegungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 17⟩ = some .nein ∧ hinterlegungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 2, 28⟩ = none := by
+  decide +kernel
 
-/-- Grenzen der Kundmachung: Vorlage am 1. 3. 2026: der 8. 3. (eine Woche) noch, der 9. 3. nicht mehr. -/
+/-- Grenzen der Kundmachung: Vorlage am 2. 3. 2026: der 9. 3. (Montag, eine Woche) noch, der 10. 3. nicht mehr; vor der Vorlage `none`. -/
 theorem kundmachung_grenze :
-    kundmachungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 8⟩ = true ∧ kundmachungRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 9⟩ = false := by
-  decide
+    kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = some .ja ∧ kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ = some .nein ∧
+    kundmachungRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = none := by
+  decide +kernel
 
-/-- Grenzen der Anzeige: Ende am 30. 4. 2027: der 3. 5. (drei Tage danach) noch, der 4. 5. nicht mehr; am Ende selbst nicht. -/
+/-- Grenzen der Anzeige: Ende am 30. 6. 2027: Der dritte Tag ist Samstag, der 3. 7.; am Samstag rechtzeitig, am Montag, 5. 7., offen, am
+    6. 7. nicht mehr; am letzten Tag der Kündigungsfrist selbst sagt der Text nichts. -/
 theorem anzeige_grenze :
-    anzeigeRechtzeitig ⟨2027, 4, 30⟩ ⟨2027, 5, 3⟩ = true ∧ anzeigeRechtzeitig ⟨2027, 4, 30⟩ ⟨2027, 5, 4⟩ = false ∧
-    anzeigeRechtzeitig ⟨2027, 4, 30⟩ ⟨2027, 4, 30⟩ = false := by decide
+    anzeigeRechtzeitig ⟨2027, 6, 30⟩ ⟨2027, 7, 3⟩ = .ja ∧ anzeigeRechtzeitig ⟨2027, 6, 30⟩ ⟨2027, 7, 5⟩ = .offen ∧
+    anzeigeRechtzeitig ⟨2027, 6, 30⟩ ⟨2027, 7, 6⟩ = .nein ∧ anzeigeRechtzeitig ⟨2027, 6, 30⟩ ⟨2027, 6, 30⟩ = .offen := by
+  decide +kernel
 
 set_option maxRecDepth 100000 in
 /-- Beispiel zu § 19 Abs 2: Kundmachung am 31. 12. 2026, Wirkung ab dem 1. 1. 2027. -/

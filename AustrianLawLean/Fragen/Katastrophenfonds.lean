@@ -16,7 +16,7 @@ namespace AustrianLawLean.Fragen.Katastrophenfonds
 open KatFG.Einsatzkraefte in
 /-- **Frage:** Ein Arbeitnehmer eines privaten Betriebs ist als Mitglied einer anerkannten Einsatzorganisation bei einem Hochwasser mit mehr als 100 Personen im Einsatz, die Schadenslage dauert zehn Stunden, er selbst
     war neun Stunden durchgehend im Einsatz. Kann das Land für diesen Tag vom Katastrophenfonds 200 Euro bekommen, wenn es dem Betrieb das Entgelt abgilt?
-    **Antwort:** Ja, nach § 3 Z 3 lit b KatFG betragen die Fondsmittel pauschal 200 Euro je Dienstnehmer und Tag, wenn der Dienstnehmer bei einem Großschadensereignis zumindest acht Stunden durchgehend eingesetzt war. Das setzt
+    **Antwort:** Ja, nach § 3 Z 3 lit b KatFG betragen die Fondsmittel pauschal 200 Euro je Dienstnehmer und Tag, wenn der Dienstnehmer bei einem Großschadensereignis zumindest acht Stunden durchgehend eingesetzt war. Das setzt ein Schadensereignis ab 1. September 2019 (§ 7 Abs 2i) und
     voraus, dass „mehr als 100 Personen insgesamt notwendig im Einsatz“ im Sinn des Gesetzes zutrifft. Was das Land dem Betrieb tatsächlich zahlt, regelt das Gesetz nicht. -/
 theorem frage_entgeltfortzahlung_hochwasser :
     zuschussCent [{ art := .grossschadensereignis, lage := ⟨600, 150⟩, eigeneDauerMinuten := 540, anerkannteOrganisation := true,
