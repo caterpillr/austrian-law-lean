@@ -57,10 +57,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §29“, „WGG §30“ (je 
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 87 Mutanten, 85 gültig, 83 getötet, 2 überlebt, 2 ungültig. Überlebt sind gleichwertige Vertauschungen in Und-Verknüpfungen.
-
-**§ 39 WGG** (`NOR40268886`), Zusatz für Baulichkeiten im Sinn des Abs 18:
-* § 39 Abs 18 Z 9: „Die Landesregierung hat im Falle eines Verstoßes gegen Z 5 erster Satz dieses Absatzes unter sinngemäßer Anwendung des § 29 Abs. 3 die Abstellung mit Bescheid aufzutragen.“
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 108 Mutanten, 106 gültig, 104 getötet, 2 überlebt, 2 ungültig. Überlebt sind gleichwertige Vertauschungen in Und-Verknüpfungen.
 
 ## Nicht modelliert
 

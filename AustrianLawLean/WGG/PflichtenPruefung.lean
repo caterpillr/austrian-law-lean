@@ -70,10 +70,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 139 Mutanten, 133 gültig, 127 getötet, 6 überlebt, 6 ungültig. Überlebt sind gleichwertige Vertauschungen in Und- und Oder-Verknüpfungen.
-
-**§ 39 WGG** (`NOR40268886`), Zusatz zum Auszug für Baulichkeiten im Sinn des Abs 18:
-* § 39 Abs 18 Z 8: „Die Einhaltung der Verpflichtung gemäß Z 5 erster Satz dieses Absatzes ist nach § 28 zu prüfen und eine Feststellung darüber abzugeben sowie diese Feststellung in den Auszug nach § 28 Abs. 8 aufzunehmen und nach § 29 Abs. 6 zugänglich zu machen.“
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 152 Mutanten, 143 gültig, 137 getötet, 6 überlebt, 9 ungültig. Überlebt sind gleichwertige Vertauschungen in Und- und Oder-Verknüpfungen. Für die Vier-Wochen-Zahl des § 27 Z 1 ein eigener Mutant, getötet.
 
 ## Nicht modelliert
 

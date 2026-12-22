@@ -51,7 +51,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 73 Mutanten, 71 gültig, 70 getötet, 1 überlebt, 2 ungültig. Überlebt ist eine gleichwertige Vertauschung in einer Und-Verknüpfung; für `geschaeftsbetrieb24` ein eigener Mutant, getötet.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 87 Mutanten, 85 gültig, 84 getötet, 1 überlebt, 2 ungültig. Überlebt ist eine gleichwertige Vertauschung in einer Und-Verknüpfung; für `geschaeftsbetrieb24` ein eigener Mutant, getötet.
 
 ## Nicht modelliert
 

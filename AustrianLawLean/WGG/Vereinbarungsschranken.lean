@@ -55,7 +55,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 90 Mutanten, 88 gültig, 87 getötet, 1 überlebt, 2 ungültig. Überlebt ist die gleichwertige Mutation `lt`/`le` bei gleichem Tag in `fristbeginn21`.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 97 Mutanten, 95 gültig, 93 getötet, 2 überlebt, 2 ungültig. Überlebt sind gleichwertige Mutationen: `lt`/`le` bei gleichem Tag in `fristbeginn21` und die Vertauschung von Anträgen und Urkunden in `antragRechtzeitig21`.
 
 ## Nicht modelliert
 

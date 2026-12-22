@@ -65,7 +65,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 60 Mutanten, 55 gültig, 54 getötet, 1 überlebt, 5 ungültig. Überlebt ist eine gleichwertige Vertauschung in einer Oder-Verknüpfung.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 68 Mutanten, 63 gültig, 62 getötet, 1 überlebt, 5 ungültig. Überlebt ist eine gleichwertige Vertauschung in einer Oder-Verknüpfung.
 
 ## Nicht modelliert
 

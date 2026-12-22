@@ -58,3 +58,20 @@ nicht gemacht
 ## Nicht geprüft
 
 Rechtsprechung über die in den Modulköpfen zitierten Sätze hinaus (kein RIS-Abruf); Wortlaut der Rechtssätze außer RS0131218, RS0118030 und den übrigen in §§ 21 bis 23 zitierten (nur wie zitiert gelesen); §§ 18, 35, 35a, 36 und GenRevG; Mutationslauf nicht wiederholt; Gate, `check_sources.sh` (laut Paketbericht auf `wgg-4` vor dem Merge nicht grün, nicht nachgeprüft); Namenskollisionen mit anderen Worktrees (vier der neuen Modulnamen geprüft, sie fehlen auf `origin/main`).
+
+## Behebung
+
+Alle zwölf Befunde am Normtext nachgeprüft; alle tragen.
+
+1. Behoben: `unwirksamNach30`, `zustimmungGeboten30`, `rederecht30` verlangen die Bestellung; `kommissaer30_ohne_voraussetzung`.
+2. Behoben: Altbau und Antragsgegenstand als Eingabe (`ausgeschlossen39Abs8Z3`) in `bezirksgerichtEntscheidet22` und `verfahrenNach22Abs2` (nein) und `verfristet22` (offen, wie in `EndabrechnungEinwendungen`); `altbau22_abs8z3`.
+3. Behoben: `regime26` entscheidet nach Vertragstag und Umstellung; `schablonenAnzuwenden26` liest es (Altfassung offen); Grenztage beidseitig.
+4. Behoben: `erfasstNach25` und `angemessenNach25` lesen `regime26`. `pkwVerordnungAnzuwenden25` bleibt: die Anschaffung eines Dienstwagens ist kein Vertrag nach § 39 Abs 4.
+5. Behoben: Eingabe ‚Fall des § 15c lit b‘; außerhalb entscheidet lit a allein. Ohne erstmalige Überlassung bleibt es offen (lit a: ‚kann‘).
+6. Behoben: `verfahrenNach22Abs2` verlangt `Option Behauptung22`.
+7. Behoben: nur der Einwand der übernommenen Erhaltungspflicht gibt nein (`Einwand22`).
+8. Behoben: je eine Eingabe für die Voraussetzung, mit Sätzen ‚ohne Voraussetzung‘; bei `antragRechtzeitig21` dazu die Urkunden.
+9. Behoben: Stichtag in `antragRechtzeitig21`, `jahresabschlussVorlage27`, `berichteVorgelegt28`.
+10. Behoben: § 39 Abs 18 Z 8 in `auszugVollstaendig28`, Z 9 als `abstellungsauftrag39Abs18Z9`.
+11. Behoben: `nachverhandlungGeboten1a`.
+12. Behoben: Grenze (Zusammensetzung nicht geprüft) im Docstring von `angemessenZiffer6`.

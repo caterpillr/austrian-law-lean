@@ -94,7 +94,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 190 Mutanten, 181 gültig, 179 getötet, 2 überlebt, 9 ungültig. Überlebt sind gleichwertige Mutationen: vertauschte Argumente einer Und-Verknüpfung (`teilnahmeGewaehrt22`) und die Verneinung des unerheblichen Umstands (`zustellungTrotzBeschaedigung22`). Für `angabeRechtzeitig22` ohne gültigen Mutanten und für `beschaedigung22_ohne_einfluss` je ein eigener Mutant, getötet.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 214 Mutanten, 198 gültig, 196 getötet, 2 überlebt, 16 ungültig. Überlebt sind gleichwertige Mutationen: vertauschte Argumente einer Und-Verknüpfung (`teilnahmeGewaehrt22`) und die Verneinung des unerheblichen Umstands (`zustellungTrotzBeschaedigung22`). Für `angabeRechtzeitig22` ohne gültigen Mutanten und für `beschaedigung22_ohne_einfluss` je ein eigener Mutant, getötet.
 
 ## Nicht modelliert
 
