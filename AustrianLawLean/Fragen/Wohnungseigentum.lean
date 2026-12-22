@@ -4,6 +4,7 @@ import AustrianLawLean.WEG.Aenderung
 import AustrianLawLean.WEG.Verwaltung
 import AustrianLawLean.WEG.Minderheit
 import AustrianLawLean.WEG.Ausschluss
+import AustrianLawLean.WrBO.KurzfristigeVermietung
 
 /-!
 # Fragen: Wohnungseigentum
@@ -103,5 +104,29 @@ theorem anfechtung_garagenumbau :
     aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ = true ∧
     aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 4, 30⟩ = true ∧
     aufhebungsantragInFrist true ⟨2027, 1, 31⟩ ⟨2027, 5, 1⟩ = false := by decide
+
+/-! ## Kurzzeitvermietung in Wien -/
+
+open WrBO.KurzfristigeVermietung in
+/-- **Frage:** Darf ich meine Eigentumswohnung in Wien über Airbnb vermieten?
+    **Antwort:** Es gibt zwei Ebenen, und Sie brauchen beide. Im Haus: Vermietung an Touristen ändert
+    grundsätzlich die Widmung der Wohnung (OGH 5 Ob 2/25t). Alle anderen Wohnungseigentümer müssen
+    zustimmen, etwa durch eine Klausel im Wohnungseigentumsvertrag. Verweigert jemand die Zustimmung, kann
+    das Gericht sie unter Voraussetzungen ersetzen (§ 16 Abs 2, § 52 Abs 1 Z 2 WEG). Nach der Bauordnung für
+    Wien: Ohne Bewilligung geht es nur bis 90 Tage im Jahr. Sie müssen dort wohnen bleiben, dürfen keine
+    andere Wohnung in Wien so vermieten und müssen Ortstaxe zahlen (§ 119 Abs 2a lit b). In einer Wohnzone
+    ist auch das offen. Mehr geht nur mit einer Ausnahmebewilligung, höchstens für fünf Jahre (§ 129
+    Abs 1a). Dafür müssen alle Miteigentümer dem Vorhaben eigens schriftlich zustimmen; die Klausel im
+    Vertrag genügt nicht (VwGH Ra 2025/05/0007). Es gibt sie nicht in Wohnzonen und auf bestimmten
+    Kleingartenflächen, nicht bei Wohnbaufördermitteln für die Errichtung, und nur, wenn die Mehrzahl der
+    Wohnungen weiter zum Wohnen dient und höchstens die Hälfte der Einheiten der Beherbergung. Wer schon
+    vermietet, ist nicht geschützt: Die neue Bedingung gilt auch für ihn. Ab 2027 müssen Sie die Wohnung
+    außerdem im Wiener Register für Kurzzeitvermietungen registrieren. -/
+theorem airbnb_eigentumswohnung :
+    erlaubnis beispiel = .ohneBewilligung ∧
+    erlaubnis { beispiel with wohnzone := some true } = .nichtEntschieden ∧
+    erlaubnis { beispiel with tageImJahr := some 91 } = .nurMitAusnahmebewilligung ∧
+    erlaubnis { beispiel with tageImJahr := some 91, wohnzone := some true } = .ausnahmeNichtMoeglich ∧
+    genuegtDemAntrag .nurImWohnungseigentumsvertrag = false := by decide
 
 end AustrianLawLean.Fragen.Wohnungseigentum

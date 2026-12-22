@@ -98,6 +98,17 @@
       "defs": ["muster", "beispielAufstellung"],
       "berichte": ["Aufstellung mit allen fünf Befundarten", "Die Muster-Aufstellung (Familie aus Faelle.Abgabenjahr)"],
       "kurz": "Abgaben-Aufstellung eines Haushalts gegen Abgaben.Lebenslage: fehlende, überzählige, abweichende, doppelte und nicht prüfbare Posten."
+    },
+    {
+      "name": "wohnungseigentumsvertrag",
+      "titel": "Wohnungseigentumsvertrag",
+      "nummer": 13,
+      "datei": "AustrianLawLean/Pruefungen/Wohnungseigentumsvertrag.lean",
+      "beginn": "Wohnungseigentumsvertrag Musterstraße 1, Wien (Entwurf",
+      "formular_ueberschrift": "Feldübersicht des Entwurfs",
+      "defs": ["muster", "beispielEntwurf"],
+      "berichte": ["Entwurf mit Mängeln", "Das Muster"],
+      "kurz": "Wohnungseigentumsvertrag für ein Haus in Wien: Kurzzeitvermietung, Satellitenantenne, Balkonkraftwerk, Klimagerät und die erste Hausverwaltung (WEG, BO für Wien)."
     }
   ]
 }
