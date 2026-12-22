@@ -1,7 +1,7 @@
 /-!
 # Forstgesetz 1975: Wiederbewaldung, Waldverwüstung und Großkahlhieb (§§ 13, 16, 82)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975: § 13 (`NOR40029310`), § 16 (`NOR40172729`), § 82 (`NOR12132213`). Die Liste der Bestimmungen des Gesetzes in der
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975: § 13 (`NOR40029310`), § 16 (`NOR40172729`), § 82 (`NOR12132213`), § 85 Abs 1 lit a (`NOR40029341`). Die Liste der Bestimmungen des Gesetzes in der
 Fassung vom 1. Jänner 2030 (`--datum 2030-01-01`) trägt dieselben Dokumentnummern; eine kundgemachte künftige Fassung gibt es nicht.
 
 Zitate:
@@ -25,12 +25,28 @@ Zitate:
   Verwehung von Waldboden herbeiführen oder 4. die Wirkung von Schutz- oder Bannwäldern gefährden, b) Großkahlhiebe im Hochwald.“ „Ein Großkahlhieb gemäß Abs. 1 lit. b liegt vor, wenn die entstehende Kahlfläche a) bei einer Breite bis zu 50 Meter
   über eine Länge von 600 Metern hinausgeht oder b) bei einer Breite über 50 Meter ein Ausmaß von 2 ha überschreitet. Hiebei sind angrenzende Kahlflächen oder noch nicht gesicherte Verjüngungen ohne Rücksicht auf die Eigentumsgrenzen anzurechnen.“
 
+* **§ 85 Abs 1 lit a ForstG:** „Kahlhiebe und diesen gleichzuhaltende Einzelstammentnahmen (Abs. 2) auf einer zusammenhängenden Fläche ab einer Größe von einem halben Hektar,“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt: `ris.py judikatur "ForstG 1975 §17" --gericht Vwgh --text` und `ris.py judikatur "ForstG 1975 §1a" --gericht Vwgh --text` (die jeweils ersten zehn Treffer gelesen). Zu § 13, § 16 und § 82 wurde nicht gesondert abgefragt, die Zahlen
+Abgefragt: `ris.py judikatur "ForstG 1975 §17" --gericht Vwgh --text` und `ris.py judikatur "ForstG 1975 §1a" --gericht Vwgh --text` (die jeweils ersten zehn Treffer gelesen). Zu § 13 und § 16 wurde nicht gesondert abgefragt, die Zahlen
 stehen im Wortlaut; kein Rechtssatz der gelesenen Treffer betrifft die Fristrechnung des § 13 Abs 2.
+
+Zu § 82: `ris.py judikatur "ForstG 1975 §82" --gericht Vwgh --text` (22. 12. 2026, drei Treffer, alle gelesen; Entscheidungstexte nicht durchsucht).
+* **VwGH 2003/10/0223, 3. 10. 2008** (Rechtssatz, `ECLI:AT:VWGH:2008:2003100223.X01`): »Ein im Sinne des § 82 Abs. 1 lit. b ForstG vorhandener "Großkahlhieb im Hochwald" liegt gemäß § 82 Abs. 2 ForstG nur im Falle der Bildung vom Kahlflächen vor, die das nach § 174 Abs. 1 lit. a Z. 30 iVm mit § 85 Abs. 1 lit. a und b ForstG tatbildliche Flächenmaß (von einem halben Hektar) übersteigen.« Der Satz trägt dort die Konsumtion der Strafnorm § 174 Abs 1 lit a Z 30 durch Z 29.
+
+## Spannungen
+
+### Großkahlhieb erst über einem halben Hektar
+**Art:** Einschränkung
+
+**Wortlaut:** § 82 Abs 2 ForstG (`NOR12132213`): „bei einer Breite bis zu 50 Meter über eine Länge von 600 Metern hinausgeht“; eine Mindestfläche nennt der Absatz für lit a nicht.
+
+**Rechtsprechung:** VwGH 3. 10. 2008, 2003/10/0223 (`ECLI:AT:VWGH:2008:2003100223.X01`): »nur im Falle der Bildung vom Kahlflächen vor, die das nach § 174 Abs. 1 lit. a Z. 30 iVm mit § 85 Abs. 1 lit. a und b ForstG tatbildliche Flächenmaß (von einem halben Hektar) übersteigen«.
+
+**Modell:** folgt dem Rechtssatz (`istGrosskahlhieb`); der Wortlaut allein steht in `istGrosskahlhiebWortlaut`. Ein Streifen von 1 m mal 601 m ist nach dem Wortlaut ein Großkahlhieb, nach dem Rechtssatz nicht (`untergrenze_unterschied`). Der Rechtssatz sagt »übersteigen«, § 85 Abs 1 lit a „ab“: Genau 5 000 m² sind im Modell kein Großkahlhieb, als zusammenhängende Fläche aber nach lit a bewilligungspflichtig.
 
 ## Modellannahmen
 
@@ -40,14 +56,18 @@ stehen im Wortlaut; kein Rechtssatz der gelesenen Treffer betrifft die Fristrech
   Schadholzaufarbeitung (`beginnJahr` ist dann das Jahr dieses Endes).
 * **Räumde und Kahlfläche (§ 1a Abs 7):** Ob eine Fläche Räumde (Überschirmung unter drei Zehnteln) oder Kahlfläche ist, folgt aus der Überschirmung in Prozent; die Grenze ist `< 30`. Der Wortlaut ist in `ForstG.Wald` zitiert.
 * **Abfall (§ 16 Abs 4):** Ob eine Person „festzustellen“ ist, ist eine Eingabe (`verursacherFeststellbar`).
-* **Kahlhieb (§ 82 Abs 2):** Breite und Länge in Metern, Fläche in Quadratmetern (2 ha sind 20 000 m²), einschließlich der angrenzenden Kahlflächen und nicht gesicherten Verjüngungen; die Ausnahmebewilligung nach Abs 3 ist eine Eingabe.
+* **Kahlhieb (§ 82 Abs 2):** Breite und Länge in Metern, Fläche in Quadratmetern (2 ha sind 20 000 m², ein halber Hektar 5 000 m²), einschließlich der angrenzenden Kahlflächen und nicht gesicherten Verjüngungen; die Ausnahmebewilligung nach Abs 3 ist eine Eingabe. Die Untergrenze von mehr als
+  einem halben Hektar stammt aus dem Rechtssatz (siehe Spannungen), nicht aus dem Wortlaut; sie wird auf beide Buchstaben des Abs 2 angewandt (bei lit b ohne
+  Wirkung, weil dort mehr als 2 ha verlangt sind).
 
 ## Befunde
 
 * **Das fünfte Kalenderjahr (`wiederbewaldung_grenzen`):** Eine Kahlfläche, die im Mai 2026 entsteht, muss bis 31. Dezember 2031 wiederbewaldet sein; eine Pflanzung im Jänner 2032 ist zu spät. Die Verlängerung wegen Notlage ist auf zwei Jahre begrenzt
   (`notlage_hoechstens_zwei`), die wegen großflächigen Schadens auf fünf (`schaden_hoechstens_fuenf`).
 * **Der Sprung bei 50 Metern (`sprung_bei_50_metern`):** Ein Kahlhieb mit 50 m Breite und 600 m Länge (3 ha) ist kein Großkahlhieb, einer mit 51 m Breite und nur 400 m Länge (20 400 m², etwas über 2 ha) schon. Die Grenze nach der Länge gilt nur bis 50 m Breite, die
-  Grenze von 2 ha darüber; die Rechenregel `grosskahlhieb` folgt dem Wortlaut und zeigt diese Unstetigkeit.
+  Grenze von 2 ha darüber; die Rechenregel `kahlhieb` zeigt diese Unstetigkeit.
+* **Kein Großkahlhieb bis zu einem halben Hektar (`untergrenze_unterschied`):** Mit dem Rechtssatz erreicht jeder Großkahlhieb die Größe, die § 85 Abs 1 nennt (lit a für die zusammenhängende Fläche, lit b mit angrenzenden
+  Flächen); nach dem Wortlaut allein wäre auch ein Streifen von 601 m² ein Großkahlhieb.
 * **Waldverwüstung braucht einen Grund aus lit a bis d (`verwuestung_nur_mit_grund`):** Ohne einen dieser Gründe liegt keine Waldverwüstung vor; Abfall im Wald ist einer davon. Wer den Abfall abgelagert hat, muss ihn entfernen; ist er nicht feststellbar, trifft es auf Kosten der Gemeinde
   die Gemeinde (`abfall_ohne_verursacher_gemeinde`).
 * **Gesichert erst nach drei Wachstumsperioden (`gesichert_grenzen`):** Zwei Wachstumsperioden genügen nicht, drei mit ausreichender Pflanzenzahl und ohne erkennbare Gefährdung schon.
@@ -61,7 +81,7 @@ stehen im Wortlaut; kein Rechtssatz der gelesenen Treffer betrifft die Fristrech
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 13, 16, 82 ForstG (Wiederbewaldung, Waldverwüstung, Kahlhieb) | `wiederbewaldung_grenzen`, `verlaengerung_nie_frueher`, `notlage_hoechstens_zwei`, `schaden_hoechstens_fuenf`, `notlage_kuerzer`
+-- Modultabelle: §§ 13, 16, 82 ForstG (Wiederbewaldung, Waldverwüstung, Kahlhieb) | `wiederbewaldung_grenzen`, `verlaengerung_nie_frueher`, `notlage_hoechstens_zwei`, `schaden_hoechstens_fuenf`, `notlage_kuerzer`, `untergrenze_unterschied`
 
 namespace AustrianLawLean.ForstG.Wiederbewaldung
 
@@ -155,9 +175,32 @@ inductive Kahlhieb where
   | mitAusnahmebewilligung
   deriving DecidableEq, Repr
 
-/-- § 82 Abs 2 ForstG: Ein Großkahlhieb liegt vor, wenn die entstehende Kahlfläche bei einer Breite bis 50 m über eine Länge von 600 m hinausgeht oder bei einer Breite über 50 m 2 ha (20 000 m²) überschreitet. -/
-def istGrosskahlhieb (breiteM laengeM flaecheM2 : Nat) : Bool :=
+/-- § 82 Abs 2 ForstG, nur der Wortlaut: bei einer Breite bis 50 m eine Länge über 600 m, bei einer Breite über 50 m eine Fläche über 2 ha (20 000 m²). -/
+def istGrosskahlhiebWortlaut (breiteM laengeM flaecheM2 : Nat) : Bool :=
   if breiteM ≤ 50 then decide (600 < laengeM) else decide (20000 < flaecheM2)
+
+/-- § 82 Abs 2 ForstG in der Auslegung des VwGH (2003/10/0223, `ECLI:AT:VWGH:2008:2003100223.X01`): der Wortlaut und zusätzlich eine Kahlfläche von mehr als einem halben Hektar (5 000 m²). -/
+def istGrosskahlhieb (breiteM laengeM flaecheM2 : Nat) : Bool :=
+  istGrosskahlhiebWortlaut breiteM laengeM flaecheM2 && decide (5000 < flaecheM2)
+
+/-- § 85 Abs 1 lit a ForstG: Ein Kahlhieb auf einer zusammenhängenden Fläche ab einem halben Hektar (5 000 m²) bedarf einer Bewilligung. Nur die Größe; gleichgehaltene Einzelstammentnahmen (Abs 2), angrenzende Flächen (lit b) und die übrigen Fälle sind nicht modelliert. -/
+def bewilligungspflichtigNachLitA (flaecheM2 : Nat) : Bool := decide (5000 ≤ flaecheM2)
+
+/-- Jeder Großkahlhieb im Sinn des Rechtssatzes erreicht die Größe von § 85 Abs 1 lit a (für alle Maße; folgt unmittelbar aus der Untergrenze, ausgewiesen). Enthält die Fläche angrenzende Kahlflächen, ist lit b die Grundlage. -/
+theorem grosskahlhieb_bewilligungspflichtig (b l f : Nat) (h : istGrosskahlhieb b l f = true) : bewilligungspflichtigNachLitA f = true := by
+  unfold istGrosskahlhieb at h
+  unfold bewilligungspflichtigNachLitA
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h ⊢
+  omega
+
+/-- Beispiel zu `grosskahlhieb_bewilligungspflichtig`: 10 m mal 601 m (6 010 m²) sind ein Großkahlhieb und bewilligungspflichtig. -/
+example : bewilligungspflichtigNachLitA 6010 = true := grosskahlhieb_bewilligungspflichtig 10 601 6010 (by decide)
+
+/-- Die Untergrenze liegt scharf über 5 000 m²: Ein Streifen von 8 m mal 625 m (5 000 m²) ist kein Großkahlhieb (aber bewilligungspflichtig), 8 m mal 626 m (5 008 m²) ist einer; 1 m mal 601 m (601 m²) ist es nur nach dem Wortlaut und erreicht die Größe von § 85 Abs 1 lit a nicht. -/
+theorem untergrenze_unterschied :
+    istGrosskahlhieb 8 625 5000 = false ∧ bewilligungspflichtigNachLitA 5000 = true ∧ istGrosskahlhieb 8 626 5008 = true ∧
+    istGrosskahlhiebWortlaut 1 601 601 = true ∧ istGrosskahlhieb 1 601 601 = false ∧ bewilligungspflichtigNachLitA 601 = false ∧
+    bewilligungspflichtigNachLitA 4999 = false := by decide
 
 /-- § 82 Abs 1 lit b und Abs 3 ForstG: Großkahlhiebe im Hochwald sind verboten, es sei denn, die Behörde hat auf Antrag eine Ausnahme bewilligt. -/
 def kahlhieb (imHochwald : Bool) (breiteM laengeM flaecheM2 : Nat) (ausnahmeBewilligt : Bool) : Kahlhieb :=
