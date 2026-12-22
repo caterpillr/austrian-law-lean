@@ -173,6 +173,19 @@
       "dateien": [
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
       ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40192603",
+      "hash": "sha256:b7dbeb54069ef4dcdf967467e83506c15a5a1fa9b8f222f61343a79f42a096ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/EO/Verfuegungsrekurs402.lean"
+      ]
     }
   ],
   "judikatur": [
