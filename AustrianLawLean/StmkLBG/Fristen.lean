@@ -37,8 +37,8 @@ Leiche gewährleistet ist. […]“
   sanitätspolizeiliche Bedenken nicht dagegenstehen bzw. wenn durch geeignete Konservierungsmaßnahmen eine ausreichende
   Verzögerung des Zerfalles der Leiche gewährleistet ist“. Ob „bzw.“ eine der beiden Bedingungen genügen lässt oder beide
   verlangt, ist offen; beide sind Wertungen und werden nicht modelliert, ebenso nicht die Anzeige des Aufschubs an die
-  Gemeinde. `nein` heißt hier deshalb nur „nicht nach Satz 1“; `false` sagt noch weniger, nämlich „nicht nach Satz 1 ohne
-  Verschiebung des Endes“ (`rechtzeitigW` kann dort `offen` sein).
+  Gemeinde. `nein` heißt hier deshalb nur ‚nicht nach Satz 1‘; `false` sagt noch weniger, nämlich ‚nicht nach Satz 1 ohne
+  Verschiebung des Endes‘ (`rechtzeitigW` kann dort `offen` sein).
 
 ## Rechtsprechung
 
