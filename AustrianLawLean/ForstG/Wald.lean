@@ -39,7 +39,8 @@ Abgefragt: `ris.py judikatur "ForstG 1975 §1a" --gericht Vwgh --text` (60 Treff
 * **Ausnahmen (Abs 4 und 5):** Nur zwei Ausnahmen haben eine Rechenregel (Abs 4 lit a: Überschirmung unter 30 % bei Bewuchs von mindestens 60 Jahren und anderer als forstlicher Nutzung; Abs 5: Kurzumtrieb mit Umtriebszeit bis 30 Jahre, nicht auf Waldboden
   angelegt und fristgerecht gemeldet); die übrigen (parkmäßig, Strauchflächen, Baumreihen, Grenzflächen) sind Eingaben (`Ausnahme`). Die Klammer „unbeschadet anderer Bestimmungen dieses Bundesgesetzes“ in lit a ist nicht modelliert.
 * **Aufforstung (§ 4 Abs 1 Z 1):** „nach Ablauf von zehn Jahren ab der Durchführung“: Der Tag der Durchführung plus zehn Jahre (Klemmregel) ist das Ende der Zehnjahresfrist, die Grundfläche unterliegt dem Gesetz vom Tag danach (`neubewaldungUnterliegt`); die
-  Rechnung entspricht dem Muster des § 32 Abs 2 AVG, ob sie hier gilt, ist nicht geprüft.
+  Rechnung folgt § 902 Abs 2 ABGB, angewandt auf eine materiellrechtliche Frist (Analogie, VfGH A5/68 und VwGH 92/12/0190, siehe `Landesverfassung.Aufloesung`; keine Verschiebung nach § 33 Abs 2 AVG). Ob die Zehnjahresdauer
+  als Dauerzustand schon am zehnten Jahrestag erfüllt wäre (VwGH 95/08/0240), ist offen; die Gegenlesart steht in `ForstG.Waldboden`.
 * **Naturverjüngung (Z 2):** Überschirmung in Prozent (fünf Zehntel sind 50 %) und Höhe in Zentimetern (3 m sind 300 cm); die Höhe kann für bestimmte Baumarten durch Verordnung abweichend festgelegt werden (Abs 1a): Eingabe `mindesthoehe`.
 * **Ab dem Vorhandensein des Bewuchses (Abs 1 Satz 2):** Die Bestimmungen des IV. Abschnitts (Waldschutz, §§ 43 bis 66, nicht modelliert) gelten schon vorher; hier nicht.
 
@@ -52,7 +53,7 @@ Abgefragt: `ris.py judikatur "ForstG 1975 §1a" --gericht Vwgh --text` (60 Treff
 
 ## Nicht modelliert
 
-* Die Verordnung nach Abs 1a (zusätzliche Arten), die Arten im Anhang, die Kampfzone des Waldes und Windschutzanlagen (§ 2), vorübergehend verminderte Bestockung (Abs 2), dauernd unbestockte Flächen mit Bezug zur Waldbewirtschaftung (Abs 3), Forstgärten
+* Die Verordnung nach Abs 1a (zusätzliche Arten), die Arten im Anhang, die Kampfzone des Waldes und Windschutzanlagen (§ 2), vorübergehend verminderte Bestockung und dauernd unbestockte Nebenflächen (Abs 2 und 3, siehe `ForstG.Waldboden`), Forstgärten
   und Forstsamenplantagen, Christbaumkulturen und Agroforstflächen im Einzelnen (Abs 5), die Bestimmungen der §§ 43 bis 46 (Abs 4 Schlusssatz, Abs 6).
 * Das Verfahren der Feststellung der Waldeigenschaft (§ 5), Rodung (siehe `ForstG.Rodung`), Wiederbewaldung (siehe `ForstG.Wiederbewaldung`).
 
