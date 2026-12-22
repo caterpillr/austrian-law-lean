@@ -3,7 +3,7 @@
 
 Fassung: RIS, Landesrecht Niederösterreich, Fassung vom 22. Dezember 2026 (abgefragt am 22. Dezember 2026), CC BY 4.0.
 NÖ Rettungsdienstgesetz 2017 – NÖ RDG, LGBl. Nr. 101/2016, zuletzt geändert durch LGBl. Nr. 64/2020 (Gesetzesnummer `20001142`).
-Dokumentnummern (NOR): § 3 `LNO40049792`, § 7 `LNO40021528`, § 11 `LNO40049800`, § 12 `LNO40021533`, § 14 `LNO40049803`.
+Dokumentnummern (Landesnummern, NOR): § 3 `LNO40049792`, § 7 `LNO40021528`, § 11 `LNO40049800`, § 12 `LNO40021533`, § 14 `LNO40049803`.
 
 Zitate:
 * **§ 3 Abs 3 NÖ RDG (Auszug):** „Der Vertrag gemäß Abs. 1 hat jedenfalls zu enthalten: 1. die zu erbringende Leistung des regionalen
@@ -40,7 +40,7 @@ Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: J
 
 ## Befunde
 
-* **Ein fehlender Pflichtinhalt macht die Genehmigung zwingend versagungspflichtig (`genehmigungZuVersagen_gdw`):** Der Vertrag
+* **Ein fehlender Pflichtinhalt macht die Versagung zwingend (`genehmigungZuVersagen_gdw`):** Der Vertrag
   muss alle sieben Punkte des § 3 Abs 3 enthalten; fehlt einer, ist nach § 3 Abs 5 zu versagen. Die Vollständigkeit ist hier nur als
   Vorhandensein eines Punktes gemodelt, nicht als inhaltliche Güte (Lesart).
 * **Die Mindestlaufzeit ist eine scharfe Grenze (`laufzeit_grenze`):** Vier Jahre Laufzeit führen zur Versagung, fünf nicht
@@ -49,8 +49,8 @@ Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: J
   den Ersatz; ist er gleich den Kosten oder höher, entfällt der Ersatz (`ersatz_drittzahlung_voll`). Die Kosten sind Eingabe in Cent.
 * **Die Strafe ist nach oben und unten begrenzt (`geldstrafe_grenzen`):** 500 bis 20 000 Euro, nicht unter 500 Euro und nicht über
   20 000 Euro; die Ersatzfreiheitsstrafe liegt zwischen zwei Tagen und vier Wochen (als 28 Tage gezählt, Lesart).
-* **Gerichtszuständigkeit geht vor (`strafbar_nie_bei_gericht`):** Liegt eine Zuständigkeit der Gerichte vor, ist keine
-  Verwaltungsübertretung nach § 12 Abs 1 gegeben, auch wenn ein Tatbestand erfüllt ist.
+* **Gerichtszuständigkeit geht vor (`keine_uebertretung_bei_gericht`):** Liegt eine Zuständigkeit der Gerichte vor, ist die Tat keine
+  Verwaltungsübertretung nach § 12 Abs 1, auch wenn ein Tatbestand erfüllt ist; ob sie dann strafbar ist, sagt das Modell nicht.
 
 ## Nicht modelliert
 
@@ -66,10 +66,11 @@ Abgefragt am 22. Dezember 2026 im RIS mit der Norm „Rettungsdienstgesetz“: J
   steht im Text nicht; deshalb ist die Frist hier nicht als Tageszahl modelliert.
 * **§ 12 Abs 1 Z 4 („ohne Notwendigkeit vorsätzlich“) und Z 5:** Die Tatbestandsmerkmale sind als Tatsachen Eingaben, nicht Wertungen.
 * **§ 13 (Aufgaben des Sprengels, Vorsitz):** Organisationsnorm ohne eigene Zahl oder Frist.
-* **§ 14 (Übergangs- und Schlussbestimmungen):** Die Übergangsfristen 2017 und die Eintrittsregel des Sprengels zum 1. Jänner 2021
-  (§ 14 Abs 10) sind abgelaufen beziehungsweise nur für die Gegenwart geltend; nicht modelliert.
+* **§ 14 (Übergangs- und Schlussbestimmungen):** Nicht modelliert sind die Anerkennungsfiktion für Bestandsorganisationen (Abs 3), die
+  Eintrittsregel des Sprengels in bestehende Verträge zum 1. Jänner 2021 (Abs 10) und die Übergangsfrist für die Anerkennung (Abs 4, bis
+  31. Dezember 2017, abgelaufen).
 -/
--- Modultabelle: §§ 3, 7, 11, 12 NÖ RDG | `genehmigungZuVersagen`, `laufzeit_grenze`, `ersatzBetrag`, `strafbar_nie_bei_gericht`
+-- Modultabelle: §§ 3, 7, 11, 12 NÖ RDG | `genehmigungZuVersagen`, `laufzeit_grenze`, `ersatzBetrag`, `keine_uebertretung_bei_gericht`
 
 namespace AustrianLawLean.NoeRDG.Rettungsdienst
 
@@ -88,7 +89,9 @@ structure Vertrag where
   kuendigungZumJahresende : Bool
 
 /-- § 3 Abs 3 Z 1 bis 7 NÖ RDG: alle sieben Pflichtinhalte sind vorhanden. Z 7 verlangt eine Mindestlaufzeit von fünf Jahren, danach
-eine jährliche Kündigung zum Jahresende mit einem Jahr Frist. Die Kündigungsfrist ist ausgewiesen als „ein Jahr“ (`kuendigungJahre = 1`). -/
+eine jährliche Kündigung zum Jahresende mit einem Jahr Frist. Lesart: „Mindestvertragslaufzeit von fünf Jahren“ wird als mindestens
+fünf Jahre gelesen, „Kündigungsfrist … von einem Jahr“ als genau ein Jahr (`kuendigungJahre = 1`); andere Werte regelt der Wortlaut
+nicht ausdrücklich. -/
 def pflichtinhaltVollstaendig (v : Vertrag) : Bool :=
   v.leistung && v.anzahlRettungsmittel && v.entgelt && v.nachweisMittelverwendung && v.planungFahrzeuge && v.beitritt
     && 5 ≤ v.laufzeitJahre && v.kuendigungJahre = 1 && v.kuendigungZumJahresende
@@ -116,12 +119,13 @@ theorem laufzeit_grenze :
     genehmigungZuVersagen { mustervertrag with laufzeitJahre := 4 } = true ∧
       genehmigungZuVersagen { mustervertrag with laufzeitJahre := 5 } = false := by decide
 
-/-- Satz: Ein Vertrag, der alle Pflichtinhalte hat, wird nie versagt, und einer ohne sie stets. -/
+/-- Ausgewiesen (Entfaltung der Definition): nach § 3 Abs 5 zu versagen genau dann, wenn nicht alle Pflichtinhalte nach Abs 3 vorliegen. -/
 theorem genehmigungZuVersagen_gdw (v : Vertrag) :
     genehmigungZuVersagen v = true ↔ pflichtinhaltVollstaendig v = false := by
   simp [genehmigungZuVersagen]
 
-/-- § 7 Abs 2 NÖ RDG: die vier Voraussetzungen der Anerkennung (Tatsachen). -/
+/-- § 7 Abs 2 NÖ RDG: die vier Voraussetzungen der Anerkennung (Tatsachen). `leistungsfaehig` ist Z 1: „statutengemäß“ Leistungen
+bereitstellen und dazu personell und technisch in der Lage sein. -/
 structure Anerkennung where
   leistungsfaehig : Bool
   mindesterfordernisseErfuellt : Bool
@@ -131,6 +135,10 @@ structure Anerkennung where
 /-- § 7 Abs 2 NÖ RDG: alle vier Voraussetzungen zusammen. -/
 def anerkennungsvoraussetzungenErfuellt (a : Anerkennung) : Bool :=
   a.leistungsfaehig && a.mindesterfordernisseErfuellt && a.vertreterUnbescholten && a.finanzielleMittel
+
+/-- Nicht-Leerheit: alle vier Voraussetzungen erfüllt; fehlt die finanzielle Deckung (Z 4), ist die Anerkennung nicht möglich. -/
+theorem anerkennung_muster : anerkennungsvoraussetzungenErfuellt ⟨true, true, true, true⟩ = true ∧
+    anerkennungsvoraussetzungenErfuellt ⟨true, true, true, false⟩ = false := by decide
 
 /-- § 7 Abs 4 NÖ RDG: die vier Gründe, bei denen die Anerkennung zu entziehen ist. Jeder Grund reicht allein (`wenn`). -/
 structure Entzugsgrund where
@@ -154,7 +162,7 @@ ist (letzter Satz des Abs 4). Die Höhe der Kosten nach der Verordnung des Spren
 def ersatzBetrag (kostenCent drittzahlungCent : Nat) (aufDemWegVerstorben : Bool) : Nat :=
   if aufDemWegVerstorben then 0 else kostenCent - drittzahlungCent
 
-/-- Der Ersatz übersteigt nie die Kosten. -/
+/-- Der Ersatz übersteigt nie die Kosten (Satz über alle Beträge und Fälle). -/
 theorem ersatz_le_kosten (k d : Nat) (v : Bool) : ersatzBetrag k d v ≤ k := by
   unfold ersatzBetrag
   split <;> omega
@@ -199,20 +207,22 @@ structure Verstoss where
   mangelNichtBehoben : Bool
   vorsaetzlichUnnoetigesRettungsereignis : Bool
   rettungsereignisVereitelt : Bool
+  rettungsereignisBehindert : Bool
 
 /-- § 12 Abs 1 NÖ RDG: eine Verwaltungsübertretung liegt vor, wenn einer der fünf Tatbestände erfüllt ist und keine Zuständigkeit der
 Gerichte besteht („sofern keine Zuständigkeit der Gerichte vorliegt“). -/
 def verwaltungsuebertretung (v : Verstoss) (gerichtszustaendig : Bool) : Bool :=
   !gerichtszustaendig &&
     (v.sichAlsOrganisationAusgegeben || v.nichtEntsprechendeOrganisation || v.mangelNichtBehoben ||
-      v.vorsaetzlichUnnoetigesRettungsereignis || v.rettungsereignisVereitelt)
+      v.vorsaetzlichUnnoetigesRettungsereignis || v.rettungsereignisVereitelt || v.rettungsereignisBehindert)
 
-/-- Satz: Liegt eine Zuständigkeit der Gerichte vor, ist die Tat nie Verwaltungsübertretung nach § 12 NÖ RDG. -/
-theorem strafbar_nie_bei_gericht (v : Verstoss) : verwaltungsuebertretung v true = false := by
+/-- Satz: Liegt eine Zuständigkeit der Gerichte vor, ist die Tat nie Verwaltungsübertretung nach § 12 NÖ RDG (strafbar bleibt sie dann
+nach dem Gerichtsrecht; das Modell sagt dazu nichts). -/
+theorem keine_uebertretung_bei_gericht (v : Verstoss) : verwaltungsuebertretung v true = false := by
   simp [verwaltungsuebertretung]
 
 /-- Nicht-Leerheit: jeder der fünf Tatbestände allein reicht (hier Z 5 allein), ohne Gerichtszuständigkeit. -/
 theorem z5_allein_strafbar :
-    verwaltungsuebertretung ⟨false, false, false, false, true⟩ false = true := by decide
+    verwaltungsuebertretung ⟨false, false, false, false, true, false⟩ false = true := by decide
 
 end AustrianLawLean.NoeRDG.Rettungsdienst
