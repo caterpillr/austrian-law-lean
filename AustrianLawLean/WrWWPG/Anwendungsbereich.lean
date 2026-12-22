@@ -8,8 +8,8 @@ Fassung: RIS, Landesrecht Wien, Gesamte Rechtsvorschrift für Wiener Wohn- und P
 
 Zitate (wörtlich nach dem RIS-Text):
 * **§ 1 WWPG:** „Heime sind Einrichtungen, in denen mindestens drei Personen dauerhaft oder auf bestimmte Zeit aufgenommen, betreut und bei Bedarf gepflegt und auch fallweise ärztlich betreut werden.“
-* **§ 2 Abs 1 WWPG:** „Dieses Gesetz findet Anwendung auf: Wohnheime für alte Menschen mit Betreuungsbedarf; Pflegeheime für Menschen mit Betreuungs- und Pflegebedarf; Pflegestationen.“
-* **§ 2 Abs 3 WWPG (Ausnahmen, Auszug):** „Dieses Gesetz findet keine Anwendung auf: die Pflege von Angehörigen im Familienkreis (einschließlich dem Kreis einer eingetragenen Partnerschaft); Einrichtungen, die keine Wohnmöglichkeiten anbieten; Einrichtungen, die nur Wohnmöglichkeiten anbieten; …“
+* **§ 2 Abs 1 WWPG (Z 1 bis 3):** „Dieses Gesetz findet Anwendung auf:“ „Wohnheime für alte Menschen mit Betreuungsbedarf;“ „Pflegeheime für Menschen mit Betreuungs- und Pflegebedarf;“ „Pflegestationen.“
+* **§ 2 Abs 3 WWPG (Ausnahmen Z 1 bis 3):** „Dieses Gesetz findet keine Anwendung auf:“ „die Pflege von Angehörigen im Familienkreis (einschließlich dem Kreis einer eingetragenen Partnerschaft);“ „Einrichtungen, die keine Wohnmöglichkeiten anbieten;“ „Einrichtungen, die nur Wohnmöglichkeiten anbieten;“ (Z 4 bis 6 siehe Felder der Struktur).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
