@@ -318,6 +318,32 @@
         "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/PruefungAllaussagen.lean"
       ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40277419",
+      "hash": "sha256:8ba87d6dfbf5940aaca8bb1eae0555ed95431f73e42fbe7b0c6ad834d413c1ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/FSG/Vormerksystem.lean"
+      ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40277420",
+      "hash": "sha256:7e11178b63cc06476bd2a60b1a946b74ea873303967ccb8c3f5f9cec41fbad66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/FSG/Vormerksystem.lean"
+      ]
     }
   ],
   "judikatur": [
