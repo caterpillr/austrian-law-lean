@@ -35,8 +35,10 @@ Annahmen (Lesarten):
 
 ## Befunde
 
-* **Die Gutachtenschwelle ist strikt und exakt (`gutachten_grenze`, `gutachten_hundertstel_grenze`):** Bei 2 180,00 Euro bleibt es
-  ohne Gutachten, bei 2 180,01 Euro ist es nötig. Das ist die kleinste Einheit des Modells (ein Cent).
+* **Die Gutachtenschwelle ist strikt und exakt (`gutachten_grenze`, `gutachten_hundertstel_grenze`):** In Cent bleibt es bei
+  2 180,00 Euro ohne Gutachten, bei 2 180,01 Euro ist es nötig; in Hundertstel-Cent liegt die Grenze ebenso scharf bei
+  2 180 Euro (ein Hundertstel-Cent darüber genügt). Beide Fassungen stimmen für jeden Cent-Betrag überein
+  (`gutachten_einheiten`).
 * **Die Klage folgt dem Bescheid oder dem Ablauf dreier Monate (`klage_nach_ablauf`):** Ohne Bescheid steht sie genau ab dem Tag
   nach dem Fristende fest, für jeden Antragstag und Klagetag. Mit Bescheid braucht es keine Wartezeit (`klage_bescheid`,
   ausgewiesen); das sagt nichts über Verjährung oder Verzicht.
@@ -86,7 +88,8 @@ theorem gutachten_einheiten (c : Nat) : gutachtenNoetigHundertstel (100 * c) = g
   unfold gutachtenNoetigHundertstel gutachtenNoetig
   exact decide_eq_decide.mpr (by omega)
 
-/-- § 9 Abs 1 Z 2: Der Klagetag liegt nach dem Ablauf dreier Monate nach dem Einlangen des Antrags. -/
+/-- § 9 Abs 1 Z 2: Der Klagetag liegt nach dem Ablauf dreier Monate nach dem Einlangen des Antrags. Reiner Zeitablauf, das Ende
+rückt nicht (`Grundlagen.Fristende.Fristfunktion.zeitablauf`); gerechnet mit `Datum.plusMonate`. -/
 def dreiMonateAbgelaufen (einlangen klagetag : Datum) : Bool :=
   Datum.lt (Datum.plusMonate einlangen 3) klagetag
 
