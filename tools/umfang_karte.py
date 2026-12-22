@@ -10,6 +10,9 @@ der Vorschriften, die eine formal erfasste Gruppe kleiner Vorschriften als Insta
 sie haben denselben Farbton und einen gestrichelten Rand. Eine Bestimmung zählt höchstens einmal, auch wenn `stand/` und eine Gruppe sie
 beide nennen. Die Karte zeigt Umfang, nicht Qualität: Ein Paragraph im Modell ist kein vollständig geprüftes Recht (siehe
 Haftungsausschluss).
+
+Darunter stehen zwei Anteile (`tools/katalog.py`, `site/katalog.json`): am Regelungsgehalt (ohne Kataloge, Vordrucke und Staatsverträge)
+und an allen Bestimmungen.
 """
 from __future__ import annotations
 
@@ -23,10 +26,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import gruppen_erfasst  # noqa: E402
+import katalog as katalog_daten  # noqa: E402
 import stand_daten  # noqa: E402
+
 B, H = 1200, 760  # Zeichenfläche
 KOPF = 54         # Platz für die Überschrift im Bild
-FUSS = 40
+FUSS = 56
 
 
 def squarify(werte: list[float], x: float, y: float, w: float, h: float) -> list[tuple[float, float, float, float]]:
@@ -146,8 +151,10 @@ def kurztext(s: str, breite: float, schrift: float) -> str:
     return s if len(s) <= n else s[: n - 1].rstrip() + "…"
 
 
-def zeichnen(umfang: dict, stand: dict, gruppen: list[gruppen_erfasst.Instanz] | None = None) -> str:
-    """Das Bild; `gruppen` sind die Instanzen der formal erfassten Gruppen (Standard: aus den Daten gelesen, `[]` schaltet sie ab)."""
+def zeichnen(umfang: dict, stand: dict, gruppen: list[gruppen_erfasst.Instanz] | None = None, katalog: dict | None = None) -> str:
+    """Das Bild; `gruppen` sind die Instanzen der formal erfassten Gruppen (Standard: aus den Daten gelesen, `[]` schaltet sie ab),
+    `katalog` die Kataloge und Vordrucke (Standard: `site/katalog.json`)."""
+    katalog = katalog_daten.laden() if katalog is None else katalog
     gesetze = umfang["gesetze"]
     vorhanden = {(g["kreis"], g["gesetzesnummer"]) for g in gesetze}
     dk = Deckung(stand, vorhanden, gruppen)
@@ -158,7 +165,8 @@ def zeichnen(umfang: dict, stand: dict, gruppen: list[gruppen_erfasst.Instanz] |
     reihe = sorted(kreise, key=lambda k: -sum(g["dokumente"] for g in kreise[k]))
     summen = [sum(g["dokumente"] for g in kreise[k]) for k in reihe]
     alle = sum(summen)
-    erfasst = sum(min(deckung.get((g["kreis"], g["gesetzesnummer"]), 0), g["dokumente"]) for g in gesetze)
+    z = katalog_daten.kennzahlen(gesetze, deckung, katalog)
+    erfasst, gehalt = z["alle"]["x"], z["gehalt"]
     mit_modell = len(deckung)
     teile: list[str] = []
     teile.append(
@@ -218,10 +226,13 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
                 name = f"{kreis} · {_z(summe)}"
             teile.append(f'<text x="{zx + 4:.1f}" y="{zy + 11.5:.1f}" font-size="12" font-weight="700" pointer-events="none">{escape(name)}</text>')
     anteil = erfasst / alle if alle else 0
+    anteil_gehalt = gehalt["x"] / gehalt["n"] if gehalt["n"] else 0
     aus_gruppen = sum(dk.davon_gruppe(k, g["dokumente"]) for g in gesetze for k in [(g["kreis"], g["gesetzesnummer"])])
     in_gruppen = sum(1 for g in gesetze if (g["kreis"], g["gesetzesnummer"]) in dk.aus_gruppe)
-    # Fuß in zwei Zeilen, damit nichts über die Breite läuft (jede Zeile unter etwa 1 000 px bei B = 1 200; `verify/test_umfang_karte.py` prüft die Länge).
-    teile.append(f'<text x="12" y="{H - 24}" font-size="13" font-weight="600">Im Modell: {_z(erfasst)} von {_z(alle)} Bestimmungen '
+    # Fuß in drei Zeilen, damit nichts über die Breite läuft (jede Zeile unter etwa 1 000 px bei B = 1 200; `verify/test_umfang_karte.py` prüft die Länge).
+    teile.append(f'<text x="12" y="{H - 40}" font-size="13" font-weight="600">Anteil am Regelungsgehalt (Ziel): {_z(gehalt["x"])} von {_z(gehalt["n"])} '
+                 f'Bestimmungen im Modell ({_prozent(anteil_gehalt)}), ohne Kataloge, Vordrucke und Staatsverträge.</text>')
+    teile.append(f'<text x="12" y="{H - 24}" font-size="13" font-weight="600">Anteil an allen Bestimmungen: {_z(erfasst)} von {_z(alle)} '
                  f'({_prozent(anteil)}) in {_z(mit_modell)} von {_z(len(gesetze))} Gesetzen.</text>')
     teile.append(f'<text x="{B - 12}" y="{H - 24}" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität · Quelle: RIS (CC BY 4.0), stand/, Gruppen</text>')
     teile.append(f'<text x="12" y="{H - 8}" font-size="11" class="s">Darunter {_z(aus_gruppen)} Bestimmungen in {_z(in_gruppen)} Vorschriften formal erfasster Gruppen. '
@@ -236,9 +247,10 @@ def kurztitel(titel: str, laenge: int = 90) -> str:
 
 
 def karte_daten(umfang: dict, stand: dict, seiten: dict[str, str] | None = None,
-                gruppen: list[gruppen_erfasst.Instanz] | None = None) -> dict:
+                gruppen: list[gruppen_erfasst.Instanz] | None = None, katalog: dict | None = None) -> dict:
     """Die Daten der Treemap: Stand und je Gesetz `[Kreis, Gesetzesnummer, Titel, Dokumente, im Modell, Kürzel, davon als Gruppe]`, dazu `d`
-    (Gesetzesnummer → Detailseite). Sie stehen als eigene Datei `umfang-karte.json` neben der Seite; `web/src/scripts/umfangkarte.ts`
+    (Gesetzesnummer → Detailseite), `z` (beide Anteile,
+    `katalog.kennzahlen`) und `k` ("Kreis|Gesetzesnummer" → [Zahl, Art] der eingestuften Kataloge und Vordrucke). Sie stehen als eigene Datei `umfang-karte.json` neben der Seite; `web/src/scripts/umfangkarte.ts`
     lädt sie erst, wenn die Karte sichtbar wird (Zeichnung, Legende und Suche dort und in `web/src/components/Umfangskarte.astro`)."""
     gesetze = umfang["gesetze"]
     vorhanden = {(g["kreis"], g["gesetzesnummer"]) for g in gesetze}
@@ -247,7 +259,9 @@ def karte_daten(umfang: dict, stand: dict, seiten: dict[str, str] | None = None,
                dk.anzahl.get((g["kreis"], g["gesetzesnummer"]), 0), dk.namen.get((g["kreis"], g["gesetzesnummer"]), ""),
                dk.aus_gruppe.get((g["kreis"], g["gesetzesnummer"]), 0)]
               for g in gesetze]
-    kopf = {"stand": umfang.get("stand"), "gesetze": zeilen}
+    katalog = katalog_daten.laden() if katalog is None else katalog
+    kopf = {"stand": umfang.get("stand"), "gesetze": zeilen, "z": katalog_daten.kennzahlen(gesetze, dk.anzahl, katalog),
+            "k": {f"{k[0]}|{k[1]}": [e["zahl"], e["art"]] for k, e in katalog_daten.eingestuft(katalog).items() if k in vorhanden}}
     if seiten:  # Gesetze mit Detailseite (Bund): Gesetzesnummer -> Seite, für den Link „Paragraph für Paragraph“
         kopf["d"] = seiten
     return kopf

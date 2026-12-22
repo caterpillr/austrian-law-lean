@@ -5,7 +5,9 @@
 /** Ein Gesetz: Kreis (Bund oder Land), Gesetzesnummer, Titel, Bestimmungen im RIS, davon im Modell, Kürzel, davon nur als Instanz einer
  *  formal erfassten Gruppe im Modell (`stand/` nennt sie nicht; tools/gruppen_erfasst.py). */
 type Gesetz = [string, string, string, number, number, string, number];
-interface Daten { stand: string | null; gesetze: Gesetz[]; d?: Record<string, string> }
+interface Anteil { x: number; n: number }
+/** `z`: beide Anteile (tools/katalog.py), `k`: "Kreis|Gesetzesnummer" → [Zahl, Art] der eingestuften Kataloge und Vordrucke. */
+interface Daten { stand: string | null; gesetze: Gesetz[]; d?: Record<string, string>; z: { alle: Anteil; gehalt: Anteil }; k: Record<string, [number, 'katalog' | 'vordruck']> }
 type Kasten = [number, number, number, number];
 
 const NS = 'http://www.w3.org/2000/svg';
@@ -51,6 +53,7 @@ const cov = (l: Gesetz[]) => l.reduce((a, g) => a + Math.min(g[4], g[3]), 0);
 const davonGruppe = (g: Gesetz) => Math.min(g[6], g[3]);
 /** Alles im Modell zählt nur über eine Gruppe: gestrichelter Rand. */
 const nurGruppe = (g: Gesetz) => g[6] > 0 && g[6] >= g[4];
+const prozent = (a: Anteil) => (a.n ? (100 * a.x / a.n).toFixed(2).replace('.', ',') : '0') + ' %';
 const rislink = (g: Gesetz) =>
   'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=' + (g[0] === 'Bund' ? 'Bundesnormen' : LR[g[0]]) + '&Gesetzesnummer=' + g[1];
 
@@ -64,6 +67,11 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
   const kreise: Record<string, Gesetz[]> = {};
   G.forEach((g) => { (kreise[g[0]] ??= []).push(g); });
   const reihe = Object.keys(kreise).sort((a, b) => sum(kreise[b]!) - sum(kreise[a]!));
+
+  const katalog = (g: Gesetz) => {
+    const e = D.k[g[0] + '|' + g[1]];
+    return e ? ' · davon ' + fmt(e[0]) + (e[1] === 'vordruck' ? ' Vordrucke' : ' Katalog (zählt nicht zum Regelungsgehalt)') : '';
+  };
 
   function zeichneKreis(kn: string, x: number, y: number, w: number, h: number, gross: boolean) {
     const l = kreise[kn]!.slice().sort((a, b) => b[3] - a[3]), top = gross ? 0 : (h > 40 && w > 90 ? 15 : 0);
@@ -79,14 +87,14 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
         tip.style.display = 'block'; tip.style.left = Math.min(m.clientX + 14, innerWidth - 420) + 'px'; tip.style.top = (m.clientY + 14) + 'px';
         tip.textContent = (g[5] || g[2] || g[1]) + ' — ' + g[2] + ' · ' + fmt(g[3]) + (g[3] === 1 ? ' Bestimmung' : ' Bestimmungen')
           + (c ? ' · ' + g[4] + ' im Modell (' + Math.round(100 * Math.min(g[4], g[3]) / g[3]) + ' %)'
-            + (g[6] > 0 ? nurGruppe(g) ? ', als Gruppe erfasst' : ', davon ' + davonGruppe(g) + ' als Gruppe erfasst' : '') : '');
+            + (g[6] > 0 ? nurGruppe(g) ? ', als Gruppe erfasst' : ', davon ' + davonGruppe(g) + ' als Gruppe erfasst' : '') : '') + katalog(g);
       });
       e.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
       e.addEventListener('click', (ev) => {
         ev.stopPropagation(); info.innerHTML = ''; info.appendChild(document.createElement('b')).textContent = g[2] || g[1];
         info.appendChild(document.createElement('br'));
         info.appendChild(document.createTextNode(g[0] + ' · Gesetzesnummer ' + g[1] + ' · ' + fmt(g[3]) + (g[3] === 1 ? ' geltende Bestimmung' : ' geltende Bestimmungen') + ' im RIS · im Modell: '
-          + (c ? g[4] + (g[5] ? ' (' + g[5] + ')' : '') + (g[6] > 0 ? nurGruppe(g) ? ', als Instanz einer erfassten Gruppe' : ', davon ' + davonGruppe(g) + ' als Instanz einer erfassten Gruppe' : '') : 'nichts') + ' · '));
+          + (c ? g[4] + (g[5] ? ' (' + g[5] + ')' : '') + (g[6] > 0 ? nurGruppe(g) ? ', als Instanz einer erfassten Gruppe' : ', davon ' + davonGruppe(g) + ' als Instanz einer erfassten Gruppe' : '') : 'nichts') + katalog(g) + ' · '));
         const a = document.createElement('a'); a.href = rislink(g); a.textContent = 'Gesetz im RIS'; a.target = '_blank'; a.rel = 'noopener';
         info.appendChild(a);
         const s = D.d?.[g[1]];
@@ -127,10 +135,12 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
     tr.textContent = q ? n + ' Treffer (rot umrandet)' : '';
   }
   zur.addEventListener('click', () => { fokus = null; neu(); }); such.addEventListener('input', neu);
-  const tot = sum(G), cv = cov(G), mg = G.filter((g) => g[4] > 0).length;
+  const mg = G.filter((g) => g[4] > 0).length;
   const gv = G.reduce((a, g) => a + davonGruppe(g), 0), gn = G.filter((g) => g[6] > 0).length;
-  info.insertAdjacentHTML('afterend', '<p><b>Im Modell: ' + fmt(cv) + ' von ' + fmt(tot) + ' Bestimmungen (' + (100 * cv / tot).toFixed(2).replace('.', ',')
-    + ' %) in ' + mg + ' von ' + fmt(G.length) + ' Gesetzen</b> (darunter ' + fmt(gv) + ' Bestimmungen in ' + fmt(gn)
-    + ' Vorschriften formal erfasster Gruppen). Stand RIS ' + D.stand + '. Umfang, nicht Qualität.</p>');
+  const { alle, gehalt } = D.z;
+  info.insertAdjacentHTML('afterend', '<p><b>Anteil am Regelungsgehalt (Ziel): ' + fmt(gehalt.x) + ' von ' + fmt(gehalt.n) + ' Bestimmungen (' + prozent(gehalt)
+    + ')</b><br><b>Anteil an allen Bestimmungen: ' + fmt(alle.x) + ' von ' + fmt(alle.n) + ' (' + prozent(alle) + ')</b> in ' + mg + ' von ' + fmt(G.length)
+    + ' Gesetzen (darunter ' + fmt(gv) + ' Bestimmungen in ' + fmt(gn) + ' Vorschriften formal erfasster Gruppen). Stand RIS ' + D.stand
+    + '. Umfang, nicht Qualität. <a href="#kataloge-und-vordrucke">Welche Kataloge nicht zum Regelungsgehalt zählen</a></p>');
   neu();
 }

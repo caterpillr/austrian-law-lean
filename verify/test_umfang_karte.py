@@ -299,14 +299,15 @@ class Ausgabe(unittest.TestCase):
         stand = {"normen": [norm("1", "NOR1", "ABC")]}
         gruppen = [inst("g", "1", "NOR1", "NOR2"), inst("g", "2", "NOR5", "NOR6")]
         svg = uk.zeichnen(umfang_klein(), stand, gruppen)
-        self.assertIn("Im Modell: 4 von 17 Bestimmungen", svg)
+        self.assertIn("Anteil an allen Bestimmungen: 4 von 17", svg)
+        self.assertIn("Anteil am Regelungsgehalt (Ziel): 4 von 17", svg)
         self.assertIn("(23,53 %)", svg)
         self.assertIn("in 2 von 4 Gesetzen", svg)
         self.assertIn("Darunter 3 Bestimmungen in 2 Vorschriften formal erfasster Gruppen", svg)
         self.assertEqual(svg.count('class="m q"'), 1, "gestrichelt nur, wo alles über die Gruppe zählt (Nr. 2), nicht bei Nr. 1 mit stand/")
         self.assertIn('class="m"', svg)
         ohne = uk.zeichnen(umfang_klein(), stand, [])
-        self.assertIn("Im Modell: 1 von 17 Bestimmungen", ohne)
+        self.assertIn("Anteil an allen Bestimmungen: 1 von 17", ohne)
         self.assertNotIn('class="m q"', ohne)
 
     def test_svg_texte_laufen_nicht_ueber_die_breite(self) -> None:
