@@ -85,3 +85,24 @@ Werkzeuge: `lake build --wfail` der Fragen samt drei Modulen grün; `zitate.py` 
 - VfGH E 1406/2016 und G 62/2017: nicht im Zwischenspeicher, Aussagen im Modul nicht geprüft. Ebenso VfGH B 1302/2013, G 255/07, VwGH Ra 2019/03/0003, 2009/04/0034, die LVwG-Entscheidungen, die Angabe „Rechtssätze gelesen“ und die Vollständigkeit der Suche.
 - EGVG, § 33 AVG samt Rechtsprechung zu materiellrechtlichen Fristen, EuFrÜb (Art 5) auf diese Fristen: nicht gelesen.
 - Hashes in `stand/`, Webseitenbau, Gate, Vollbau, `Axioms.lean`.
+
+## Behebung
+
+22. 12. 2026, Befunde am Normtext (RIS) geprüft.
+
+1. Behoben: die Antwort in `Fragen/` nennt beide Erlöschensgründe des § 4 Abs 5 K-PFG (nicht modelliert) und das Ruhen nach § 2 Abs 4.
+2. Behoben: Eingabe `erfasst` (§ 1 Abs 1 lit a Vbg) in `wahlwerbungInnerhalbGrenze` und `rueckzahlungWahlwerbung`; § 1 in Fassung, Zitaten und `stand/`.
+3. Behoben: Daten sind Tage des Einlangens; Postlauf nicht berücksichtigt, als offen ausgewiesen (keine Aussage zur Natur der Frist).
+4. Behoben: `anteilZaehler` ist ohne Anspruch null; Monotonie mit Hypothese, neuer Satz `vbgAnteil_ohne_anspruch`.
+5. Behoben: `sockelbetragCent` rechnet 130 000 Euro mal Gesamtbetrag durch Gesamtbetrag 2012 (abgerundet als Lesart; `none` bei Gesamtbetrag 2012 gleich 0).
+6. Offen: die Salzburger Wertsicherung legt Ausgangsbasis und Verkettung nicht eindeutig fest; die Kärntner Kürzung bräuchte die Summen aller Landtagsparteien und den Höchstrahmen nach dem PartG (nicht nur klein). Beides Nacharbeit.
+7. Behoben: Zweimonatsfrist (Vbg) und Dreimonatsfrist (Sbg) über `Datum.plusMonate` und `rechtzeitigMitOderOhneVerschiebung`. Neue Lesart Vbg: Zweimonatsfrist versäumt, 30. September eingehalten ist offen.
+8. Behoben: Mutation Vbg 67/67, Sbg 29/29, Ktn 28/28 getötet (ungültig 4, 2, 2).
+9. Behoben: `stand/` um Vbg § 1, Sbg §§ 5, 6, 16 und K §§ 1, 2 ergänzt, Dokumentnummern in den Köpfen.
+10. Behoben: Docstring von `mitglieder` folgt § 4 Abs 3.
+11. Behoben: `site/befunde.md` nennt Mehrfachmitgliedschaft, Wahlvorschlag und zwei Lean-Sätze.
+12. Behoben: die Frage spricht von „gebühren nach § 4“ und nennt § 5 Abs 2 und § 6 Abs 5 (am Text geprüft).
+13. Belassen: `kurz` ist der interne Name im Rechtsstand, gleich gebaut wie „Vbg. PFG“; eine Umbenennung ändert inhaltlich nichts.
+
+VfGH E 1406/2016 und G 62/2017 (Rechtssätze am 22. 12. 2026 mit `tools/ris.py judikatur` gelesen): die Aussagen im Salzburg-Modul tragen; ergänzt wurden
+die mitaufgehobene Wortfolge „und 3“ in § 16 Abs 5, der Gleichheitssatz als Grund und die Rückwirkung.

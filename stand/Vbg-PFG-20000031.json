@@ -10,6 +10,20 @@
       "gesetzesnummer": "20000031",
       "land": "Vorarlberg",
       "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40042916",
+      "hash": "sha256:75c6fe695f64b441b63f6c3a19e03501384bd0195801c99e18f84158b47248fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/VbgPFG/Foerderung.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. PFG",
+      "gesetzesnummer": "20000031",
+      "land": "Vorarlberg",
+      "art": "§",
       "nummer": "1a",
       "dokumentnummer": "LVB40042926",
       "hash": "sha256:4c897263cc117b306255cc52f439bbbbda00e8f76bb06a2607926737ef6eec5a",

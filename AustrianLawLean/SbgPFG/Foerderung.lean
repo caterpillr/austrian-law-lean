@@ -5,7 +5,8 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, Landesrecht Salzburg, Salzburger Parteienförderungsgesetz (Gesetzesnummer `10000389`), konsolidierte Fassung vom
 21. Dezember 2026, StF LGBl Nr 79/1981, letzte Änderung LGBl Nr 133/2025. Dokumentnummern: § 3 (`LSB40000341`), § 4 (`LSB40030175`,
-in Kraft bis 31. Dezember 2026; ab 1. Jänner 2027 `LSB40030177`, Abs 1 bis 3 wortgleich).
+in Kraft bis 31. Dezember 2026; ab 1. Jänner 2027 `LSB40030177`, Abs 1 bis 3 wortgleich), § 5 (`LSB40027340`), § 6 (`LSB40017480`),
+§ 16 (`LSB40030174`).
 
 Zitate (wörtlich, RIS, CC BY 4.0):
 * **§ 3 Abs 2:** „Die Parteienförderung ist bis längstens 1. September des Jahres zu beantragen, das dem Jahr, für das die Förderung
@@ -25,10 +26,14 @@ Zitate (wörtlich, RIS, CC BY 4.0):
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Modelliert sind: der Jahresbetrag der Landtagspartei aus Sockel und Steigerung (§ 4 Abs 1 bis 3), mit dem maßgeblichen Sockelbetrag
-als Eingabe, und die Antragsfrist 1. September des Vorjahres (§ 3 Abs 2 Satz 1).
+als Eingabe, die Antragsfrist 1. September des Vorjahres (§ 3 Abs 2 Satz 1) und die Dreimonatsfrist
+für neu vertretene Parteien (Satz 2).
 
 **Lesarten und Annahmen:**
-* Antrags- und Übermittlungstage sind als gültige Kalendertage vorausgesetzt.
+* Die Antragstage sind **Tage des Einlangens** bei der Landesregierung, als gültige Kalendertage vorausgesetzt (ebenso der Wahltag).
+  Ein Postlauf (etwa nach § 33 Abs 3 AVG) ist nicht berücksichtigt; ob er hier gilt, sagt das Gesetz nicht, das bleibt offen.
+  Geprüft wird nur das Fristende; ein früher eingebrachter Antrag gilt nicht als verspätet.
+* Für welche Förderjahre Satz 2 gilt, sagt der Text nicht; der Aufrufer nennt den Wahltag nur, wenn er den Satz anwendet.
 * § 4 Abs 2 nennt 112 950 Euro, § 4 Abs 4 sichert den Betrag wert. Abs 4 war nach § 16 Abs 7 ab 2019 bis zum Ende der
   16. Gesetzgebungsperiode und ist nach § 16 Abs 10 für 2026 nicht anzuwenden. Ob Anpassungen aus
   den übrigen Jahren in einem solchen Jahr fortwirken, sagt der Text nicht ausdrücklich; das Modell lässt es offen und rechnet keine
@@ -38,7 +43,8 @@ als Eingabe, und die Antragsfrist 1. September des Vorjahres (§ 3 Abs 2 Satz 1)
 * Die Zahl der der Partei zugehörigen Mitglieder des Landtags, die in einem ihrer Wahlvorschläge enthalten waren, ist eine Eingabe (§ 4 Abs 3), ebenso die Vertretung im Landtag.
 * Für eine nicht im Landtag vertretene Partei nennt § 4 keinen Betrag; das Modell sagt dann „nicht geregelt“ (`none`), nicht null.
 * Angenommen ist, dass kein Fall des § 4 Abs 2a vorliegt (ein Mitglied mehrerer Parteien) und dass das Förderjahr kein Wahljahr ist (Abs 5).
-* Ob ein 1. September, der auf einen freien Tag fällt, auf den nächsten Werktag rückt (§ 33 Abs 2 AVG), sagt das Gesetz nicht; zwischen
+* Ob ein 1. September oder das Ende der Dreimonatsfrist, die auf einen freien Tag fallen, auf den nächsten Werktag rücken (§ 33 Abs 2 AVG),
+  sagt das Gesetz nicht; zwischen
   beiden Enden ist das Ergebnis offen.
 
 ## Rechtsprechung
@@ -50,8 +56,9 @@ betreffen § 4 Abs 3 in früheren Fassungen; gelesen sind die Rechtssätze. Die 
 * **VfGH 13. 10. 2016, E 1406/2016** (ECLI:AT:VFGH:2016:E1406.2016), zur Fassung LGBl Nr 68/2015: Der Steigerungsbetrag hing damals an den bei
   der letzten Landtagswahl erzielten Mandaten; Austritte von Abgeordneten aus der Partei änderten ihn nicht. Der geltende Abs 3 zählt
   dagegen die der Partei zugehörigen Mitglieder, die in einem ihrer Wahlvorschläge enthalten waren.
-* **VfGH 14. 6. 2017, G 62/2017 ua** (ECLI:AT:VFGH:2017:G62.2017), hob § 4 Abs 3 in der Fassung LGBl Nr 7/2017 auf, weil sie die Berechnung während
-  der laufenden Gesetzgebungsperiode änderte. Dass die Höhe sowohl an der Teilnahme an der Wahl als auch an der tatsächlichen Zahl der
+* **VfGH 14. 6. 2017, G 62/2017 ua** (ECLI:AT:VFGH:2017:G62.2017), hob § 4 Abs 3 in der Fassung LGBl Nr 7/2017 (und die Wortfolge „und 3“ in § 16 Abs 5) wegen Verstoßes gegen
+  den Gleichheitssatz auf: die Berechnung wurde während der laufenden Gesetzgebungsperiode mit Wirkung für sie geändert (nach dem Leitsatz
+  rückwirkend). Dass die Höhe sowohl an der Teilnahme an der Wahl als auch an der tatsächlichen Zahl der
   zugehörigen Mitglieder hängt, ist nach diesem Rechtssatz grundsätzlich unbedenklich und für künftige Gesetzgebungsperioden möglich.
 
 Das Modell folgt dem geltenden Wortlaut; ein eigener Rechtsprechungssatz ist nicht formalisiert.
@@ -63,20 +70,21 @@ Das Modell folgt dem geltenden Wortlaut; ein eigener Rechtsprechungssatz ist nic
 * **Jedes weitere Mitglied bringt das 1,11-Fache des Sockels (`jahresbetrag_je_mitglied`):** Mit dem Betrag des Gesetzestexts sind das
   125 374,50 Euro, für zwei Mitglieder zusammen mit dem Sockel 363 699 Euro (Rechenbeispiel).
 * **Die Antragsfrist liegt vor dem Jahr, für das gefördert wird (`sbgAntragsfrist_grenze`):** Für das Förderjahr 2027 ist der Antrag am
-  1. September 2026 rechtzeitig, am 2. September 2026 nicht mehr (ohne neu vertretene Parteien). Fällt der 1. September auf einen freien
-  Tag, ist bis zum nächsten Werktag offen.
+  1. September 2026 rechtzeitig, am 2. September 2026 nicht mehr. Fällt der 1. September auf einen freien
+  Tag, ist bis zum nächsten Werktag offen. Eine neu vertretene Partei kann auch noch binnen drei Monaten ab dem Wahltag rechtzeitig sein
+  (`sbgAntragsfrist_neu`).
 
 ## Nicht modelliert
 
 * § 1 (Landtagsparteien) und § 2 (Antragsteller, zustellungsbevollmächtigter Vertreter).
-* § 3 Abs 1 (jährliche Leistung), Abs 3 (Vierteljahresraten), Abs 4 (Empfänger) und die Dreimonatsfrist des Abs 2 Satz 2.
+* § 3 Abs 1 (jährliche Leistung), Abs 3 (Vierteljahresraten), Abs 4 (Empfänger).
 * § 4 Abs 2a (Mitglied mehrerer Parteien), Abs 4 (Rechnung der Wertsicherung samt Rundung auf 10 Cent) und Abs 5 (Wahljahr, Anrechnung).
 * § 5 bis § 14 (Entscheidung, Verwendung, Rückzahlung, Prüfung, Offenlegung, Fraktionenförderung, Wahlwerbungskostenbeitrag).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4 Salzburger Parteienförderungsgesetz: Sockel, Steigerung je Mitglied, Antragsfrist | `jahresbetrag_je_mitglied`, `sbgAntragsfrist_wochenende`
+-- Modultabelle: §§ 3, 4 Salzburger Parteienförderungsgesetz: Sockel, Steigerung je Mitglied, Antragsfristen | `jahresbetrag_je_mitglied`, `sbgAntragsfrist_wochenende`
 
 namespace AustrianLawLean.SbgPFG.Foerderung
 
@@ -91,7 +99,7 @@ def grundsockelCent : Nat := 11295000
 structure Landtagspartei where
   /-- § 4 Abs 2: die Partei ist im Salzburger Landtag vertreten. -/
   landtagsvertreten : Bool
-  /-- § 4 Abs 3: Mitglieder des Landtages, die in einem Wahlvorschlag der Partei enthalten waren. -/
+  /-- § 4 Abs 3: der Partei zugehörige Mitglieder des Landtages, die in einem ihrer Wahlvorschläge für die letzte Landtagswahl enthalten waren. -/
   mitglieder : Nat
 
 /-- § 4 Abs 1 bis 3: Jahresbetrag in Hundertstel Cent: Sockel plus je Mitglied das 1,11-Fache des Sockels. `sockelCent` ist der für das
@@ -100,12 +108,21 @@ Angenommen ist, dass kein Fall des Abs 2a oder Abs 5 vorliegt. -/
 def jahresbetragHundertstelCent (sockelCent : Nat) (p : Landtagspartei) : Option Nat :=
   if p.landtagsvertreten then some (100 * sockelCent + p.mitglieder * (111 * sockelCent)) else none
 
-/-- § 3 Abs 2: Antrag bis 1. September des Jahres vor dem Förderjahr. Ob ein freier Tag die Frist verschiebt, ist offen. Für eine nach einer
-Landtagswahl neu vertretene Partei macht ein Verstreichen dieser Frist den Antrag nicht sicher verspätet (Satz 2, nicht modelliert). -/
-def rechtzeitig (foerderJahr : Nat) (antrag : Datum) (neuVertreten : Bool) : Wertung :=
-  match rechtzeitigMitOderOhneVerschiebung { jahr := foerderJahr - 1, monat := 9, tag := 1 } antrag with
-  | .ja => .ja
-  | w => if neuVertreten then .offen else w
+/-- § 3 Abs 2: welche Fristen für den Antrag gelten. -/
+inductive Antragsart where
+  /-- Antrag einer Partei, die nicht auf Grund einer Landtagswahl neu im Landtag vertreten ist. -/
+  | bisherig
+  /-- Partei, die auf Grund einer Landtagswahl neu im Landtag vertreten ist (Satz 2); Wahltag. -/
+  | neuVertreten (wahltag : Datum)
+
+/-- § 3 Abs 2: ist der Antrag mit dem Tag des Einlangens `einlangen` rechtzeitig? Satz 1: bis 1. September des Jahres vor dem Förderjahr.
+Satz 2: für eine neu vertretene Partei „auch“ binnen drei Monaten ab dem Wahltag. Ob ein freier Tag ein Fristende verschiebt, ist offen;
+ein Postlauf ist nicht berücksichtigt. -/
+def rechtzeitig (foerderJahr : Nat) (einlangen : Datum) : Antragsart → Wertung
+  | .bisherig => rechtzeitigMitOderOhneVerschiebung { jahr := foerderJahr - 1, monat := 9, tag := 1 } einlangen
+  | .neuVertreten w =>
+    Wertung.oder (rechtzeitigMitOderOhneVerschiebung { jahr := foerderJahr - 1, monat := 9, tag := 1 } einlangen)
+      (rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate w 3) einlangen)
 
 /-! ## Sätze -/
 
@@ -143,18 +160,26 @@ example : ∃ x y, jahresbetragHundertstelCent grundsockelCent { landtagsvertret
 
 /-- § 3 Abs 2: für das Förderjahr 2027 ist ein Antrag am 1. September 2026 rechtzeitig, am 2. September 2026 nicht mehr. -/
 theorem sbgAntragsfrist_grenze :
-    rechtzeitig 2027 ⟨2026, 9, 1⟩ false = .ja ∧ rechtzeitig 2027 ⟨2026, 9, 2⟩ false = .nein := by
+    rechtzeitig 2027 ⟨2026, 9, 1⟩ .bisherig = .ja ∧ rechtzeitig 2027 ⟨2026, 9, 2⟩ .bisherig = .nein := by
   decide +kernel
 
 /-- Der 1. September 2029 ist ein Samstag: am Montag, 3. September 2029, ist offen, ob der Antrag noch rechtzeitig ist. -/
-theorem sbgAntragsfrist_wochenende : rechtzeitig 2030 ⟨2029, 9, 3⟩ false = .offen := by
+theorem sbgAntragsfrist_wochenende : rechtzeitig 2030 ⟨2029, 9, 3⟩ .bisherig = .offen := by
   decide +kernel
 
-/-- § 3 Abs 2 Satz 2 ist nicht modelliert: für eine neu vertretene Partei sagt das Modell nie „verspätet“. -/
-theorem sbgAntragsfrist_neu_vertreten (j : Nat) (d : Datum) : rechtzeitig j d true ≠ .nein := by
-  unfold rechtzeitig
-  split <;> simp
+/-- § 3 Abs 2 Satz 2: Wahl am 23. April 2028, Förderjahr 2028. Die drei Monate enden am Sonntag, 23. Juli 2028: am 21. Juli rechtzeitig,
+am 24. Juli offen (Verschiebung), am 25. Juli verspätet. -/
+theorem sbgAntragsfrist_neu :
+    rechtzeitig 2028 ⟨2028, 7, 21⟩ (.neuVertreten ⟨2028, 4, 23⟩) = .ja ∧
+    rechtzeitig 2028 ⟨2028, 7, 24⟩ (.neuVertreten ⟨2028, 4, 23⟩) = .offen ∧
+    rechtzeitig 2028 ⟨2028, 7, 25⟩ (.neuVertreten ⟨2028, 4, 23⟩) = .nein := by
+  decide +kernel
 
-example : rechtzeitig 2027 ⟨2026, 9, 2⟩ true ≠ .nein := sbgAntragsfrist_neu_vertreten _ _
+/-- § 3 Abs 2 Satz 2 („auch“): die Frist des Satzes 1 (1. September 2029, ein Samstag) gilt für eine neu vertretene Partei weiter. -/
+theorem sbgAntragsfrist_neu_satz1 :
+    rechtzeitig 2030 ⟨2029, 9, 1⟩ (.neuVertreten ⟨2028, 4, 23⟩) = .ja ∧
+    rechtzeitig 2030 ⟨2029, 9, 2⟩ (.neuVertreten ⟨2028, 4, 23⟩) = .offen ∧
+    rechtzeitig 2030 ⟨2029, 9, 4⟩ (.neuVertreten ⟨2028, 4, 23⟩) = .nein := by
+  decide +kernel
 
 end AustrianLawLean.SbgPFG.Foerderung
