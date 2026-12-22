@@ -25,14 +25,20 @@ Leiche gewährleistet ist. […]“
   Erklärung oder für eine Leistung bestimmte letzte Tag auf einen Sonntag oder anerkannten Feiertag, so tritt an dessen
   Stelle, vorbehaltlich gegenteiliger Vereinbarung, der nächstfolgende Werktag.“ Ob das für die Bestattungsfrist gilt,
   sagen weder § 23 StLBG noch § 903 ABGB. `rechtzeitig` rechnet ohne Verschiebung; `rechtzeitigW` rechnet beide Enden und
-  gibt dazwischen `offen`. Welche Verschiebung in Betracht kommt, ist ein Parameter (`Regel`).
+  gibt dazwischen `offen`. Welche Verschiebung in Betracht kommt, ist ein Parameter (`Regel`): Art 5 EuFrÜb (`Regel.art5`),
+  dessen Anwendung auf diese öffentlich-rechtliche Pflicht ebenso ungeklärt ist, erfasst auch den Samstag. Die Beispiele mit
+  § 903 Satz 3 ABGB sagen nichts über ein Ende am Samstag.
+* **Der 14. Tag selbst:** Auch `rechtzeitigW` sagt am 14. Tag `ja`: § 23 bestimmt die Frist nur in Tagen, das Modell folgt
+  dafür § 902 Abs 1 ABGB (die Lesart oben). In Oberösterreich und im Burgenland steht der letzte Tag dagegen `offen`, weil dort
+  daneben die Lesart der Module in Stunden steht.
 * **Totenbeschauschein (Tatsache):** Die Bestattung setzt das Vorliegen des Totenbeschauscheins voraus. Das Modell
   übernimmt das als Eingabe (`scheinVorliegt`), ohne Vorgabe.
 * **Aufschub (nicht modelliert):** Ein längerer Aufschub ist nach dem zweiten Satz „nur zulässig, wenn
   sanitätspolizeiliche Bedenken nicht dagegenstehen bzw. wenn durch geeignete Konservierungsmaßnahmen eine ausreichende
   Verzögerung des Zerfalles der Leiche gewährleistet ist“. Ob „bzw.“ eine der beiden Bedingungen genügen lässt oder beide
   verlangt, ist offen; beide sind Wertungen und werden nicht modelliert, ebenso nicht die Anzeige des Aufschubs an die
-  Gemeinde. `false` und `nein` heißen hier deshalb nur „nicht nach Satz 1“.
+  Gemeinde. `nein` heißt hier deshalb nur „nicht nach Satz 1“; `false` sagt noch weniger, nämlich „nicht nach Satz 1 ohne
+  Verschiebung des Endes“ (`rechtzeitigW` kann dort `offen` sein).
 
 ## Rechtsprechung
 
@@ -41,7 +47,7 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 ## Befunde
 
 * **Ein Tag mehr oder weniger entscheidet (`rechtzeitig_plusTage`):** Bei jedem Todesdatum ist eine Bestattung am
-  Tag `Tod + n` genau dann rechtzeitig, wenn `n ≤ 14` ist.
+  Tag `Tod + n` ohne Verschiebung des Endes genau dann rechtzeitig, wenn `n ≤ 14` ist.
 * **Frühere Bestattung bleibt zulässig, wenn die Frist gewahrt ist (`erlaubt_fruehere_bestattung`):** Hat der Schein
   vorgelegen und ist die Bestattung an einem Tag nach dem Tod und rechtzeitig, so ist jeder Tag zwischen Tod und
   Bestattung ebenfalls zulässig (sofern der Schein dann auch vorliegt).
@@ -108,6 +114,11 @@ theorem sonntag_offen :
     rechtzeitigW (argKalender .offen) .abgb903 ⟨2026, 12, 13⟩ ⟨2026, 12, 27⟩ = .ja ∧
     rechtzeitigW (argKalender .offen) .abgb903 ⟨2026, 12, 13⟩ ⟨2026, 12, 28⟩ = .offen ∧
     rechtzeitigW (argKalender .offen) .abgb903 ⟨2026, 12, 13⟩ ⟨2026, 12, 29⟩ = .nein := by decide +kernel
+
+/-- Tod am Samstag, dem 5. Dezember 2026, der 14. Tag ist Samstag, der 19.: am Montag, dem 21., sagt die Regel des § 903 Satz 3
+ABGB `nein`, die des Art 5 EuFrÜb `offen`. -/
+example : rechtzeitigW (argKalender .offen) .abgb903 ⟨2026, 12, 5⟩ ⟨2026, 12, 21⟩ = .nein ∧
+    rechtzeitigW (argKalender .offen) .art5 ⟨2026, 12, 5⟩ ⟨2026, 12, 21⟩ = .offen := by decide +kernel
 
 /-- § 23 Satz 1 StLBG: Die Bestattung ist zulässig, wenn der Totenbeschauschein vorliegt (`scheinVorliegt`, Tatsache)
 und die Frist des § 23 Satz 1 gewahrt ist (Lesart, `rechtzeitig`). Ein Aufschub über die Frist hinaus ist nicht
