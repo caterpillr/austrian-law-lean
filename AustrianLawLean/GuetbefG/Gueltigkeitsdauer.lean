@@ -27,10 +27,10 @@ der Justiz (Norm ‚GütbefG‘) ergab keine Treffer, doch die Suchform war nich
 
 ## Befunde
 
-* **Alte Gemeinschaftslizenzen behalten ihr Datum (`altlizenz_behaelt_datum`):** Die zehn Jahre des § 7a Abs 2 gelten nur für
+* **Alte Gemeinschaftslizenzen behalten ihr Datum (Wortlaut; `altlizenz_behaelt_datum` entfaltet nur die Definition):** Die zehn Jahre des § 7a Abs 2 gelten nur für
   Lizenzen, die seit der Novelle BGBl. I Nr. 41/2025 ausgestellt wurden. Ältere behalten ihr Gültigkeitsdatum (§ 26 Abs 12);
   ohne Kenntnis dieses Datums ist das Ergebnis `datumUnbekannt`.
-* **Abgabepflicht vor Befristung (`abgabe_vor_befristung`):** Endet die Gewerbeberechtigung oder wird die Konzession wegen
+* **Abgabepflicht vor Befristung (Wortlaut; `abgabe_vor_befristung` entfaltet nur die Definition):** Endet die Gewerbeberechtigung oder wird die Konzession wegen
   fehlender Voraussetzungen entzogen, ist die Lizenz abzugeben (§ 7a Abs 5), auch innerhalb der zehn Jahre. Ausgenommen ist
   der Fall des § 3 Abs 2a (weniger Fahrzeuge als vom Konzessionsumfang umfasst).
 * **Grenze der Befristung:** Mit der Lesart ‚am Jahrestag abgelaufen‘ liegt der 119. Monat noch im Zeitraum, der 120. nicht
@@ -42,7 +42,7 @@ der Justiz (Norm ‚GütbefG‘) ergab keine Treffer, doch die Suchform war nich
   verlangt, sind auch dann nachzuweisen.
 
 **Annahmen:** (1) Zeitpunkte sind ganze Monate; ‚zehn Jahre‘ sind 120 Monate, ‚fünf Jahre‘ 60. (2) Die Befristung endet am
-Jahrestag (Lesart; das Gesetz sagt dazu nichts).
+Jahrestag (Lesart; das Gesetz sagt dazu nichts). Ob sich ein Fristende verschiebt, ist nicht modelliert.
 
 ## Nicht modelliert
 
@@ -53,12 +53,14 @@ Jahrestag (Lesart; das Gesetz sagt dazu nichts).
 * Die Gestaltung der Dokumente und die Seriennummern (§ 7a Abs 3).
 * Übergang und frühere Fassungen des § 5 Abs 1a (nicht geprüft): Bei alten Konzessionen kann ein so errechneter Termin vor
   dem Inkrafttreten der Regel liegen.
+* Der übrige Übergang nach § 26, vor allem, welche alten Berechtigungen als Konzessionen nach diesem Gesetz gelten (Abs 1, 3, 5,
+  10 und 11).
 * Anwendungsbereich, Konzessionspflicht und Umfang der Konzession (§§ 1 bis 4).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 Abs 1a, 7a Abs 2 und 5, 7b Abs 2, 26 Abs 12 GütbefG | `altlizenz_behaelt_datum`, `nachweis_faellig_bis_gdw`
+-- Modultabelle: §§ 5 Abs 1a, 7a Abs 2 und 5, 7b Abs 2, 26 Abs 12 GütbefG | `nachweis_faellig_bis_gdw`, `fahrerbescheinigung_grenze`
 
 namespace AustrianLawLean.GuetbefG.Gueltigkeitsdauer
 

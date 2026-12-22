@@ -28,7 +28,7 @@ Nicht abgefragt. Keine Rechtsprechungssätze in diesem Modul.
   Zeitraum kommt es darauf nicht an (`aussetzung_erster_zeitraum`).
 
 **Annahmen:** (1) Zeitpunkte sind ganze Monate; fünf Jahre sind 60 Monate, ein Anlass genau 60 Monate nach dem ersten liegt
-noch im Zeitraum (Lesart). (2) Die Person verfügt über ein Befähigungszeugnis für Schiffsführer, und jeder übergebene Monat ist
+noch im Zeitraum (Lesart). Ob sich ein Fristende verschiebt, ist nicht modelliert. (2) Die Person verfügt über ein Befähigungszeugnis für Schiffsführer, und jeder übergebene Monat ist
 ein Anlass nach § 125 Abs 2. Die früheren Anlässe sind vollständig (nicht geprüft) und zeitlich geordnet; eine falsche Reihenfolge
 ergibt `ungueltig`.
 
@@ -41,12 +41,15 @@ ergibt `ungueltig`.
 * Die sinngemäße Geltung für ausländische und alte Befähigungsausweise (§ 126 Abs 6, § 156 Abs 4).
 * Die zweimalige Verlängerung des Schifferausweises (§ 10 Abs 3 Satz 2) und die Befristung bei österreichischen
   Staatsbürgern nach dem Reisepass (§ 10 Abs 2), die Ausstellung nach § 10 Abs 1, 4 und 5.
-* Geltungsbereich und Begriffsbestimmungen (§§ 1 und 2); Übergangsbestimmungen zu §§ 10 und 125 sind nicht geprüft.
+* Übergang: Nach früheren Rechtsvorschriften ausgestellte Schifferausweise gelten bis zum Ablauf ihrer Gültigkeitsdauer weiter
+  und dürfen nicht verlängert werden (§ 44); `schifferausweisFremde` betrifft nur Ausweise, die nach § 10 ausgestellt werden.
+  Welche alten Befähigungsausweise weitergelten und wie lange, sagt § 156 (Abs 1, 3, 6 und 7).
+* Geltungsbereich und Begriffsbestimmungen (§§ 1 und 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 10 Abs 3, 125 Abs 2 SchFG | `aussetzung_werte`, `aussetzung_erster_zeitraum`, `aussetzung_neubeginn_unterschied`
+-- Modultabelle: §§ 10 Abs 3, 125 Abs 2 SchFG | `aussetzung_erster_zeitraum`, `aussetzung_ohne_neubeginn_spaet`, `aussetzung_neubeginn_unterschied`
 
 namespace AustrianLawLean.SchFG.Befaehigung
 

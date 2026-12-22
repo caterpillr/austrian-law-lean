@@ -49,7 +49,8 @@ nennt u. a. Ra 2025/03/0060 (27. 6. 2025) und Ra 2019/03/0154 (25. 2. 2020); ob 
   Wiederaufstellung, Übergangsfristen für bestehende Anlagen, Fristerstreckung); diese sind nicht modelliert.
 
 **Annahmen:** (1) Zeitpunkte sind ganze Monate seit einem gemeinsamen Nullpunkt. ‚Ein Jahr‘ und ‚drei Jahre‘ sind
-12 und 36 Monate; die tagesgenaue Zählung ist nicht modelliert. (2) Die Monatsgrenzen (‚spätestens‘, ‚frühestens‘, ‚binnen‘)
+12 und 36 Monate; die tagesgenaue Zählung ist nicht modelliert, auch nicht, ob sich ein Fristende an einem Samstag, Sonntag
+oder Feiertag verschiebt (damit ist nicht gesagt, dass es sich nicht verschiebt). (2) Die Monatsgrenzen (‚spätestens‘, ‚frühestens‘, ‚binnen‘)
 sind als Schwellen gelesen, die noch eingehalten werden, wenn sie genau erreicht sind (Lesart, am Grenzfall getestet).
 
 ## Nicht modelliert
@@ -69,6 +70,10 @@ sind als Schwellen gelesen, die noch eingehalten werden, wenn sie genau erreicht
 * Die Änderung des Generalrevisions-Zeitpunkts nach einer grundlegenden Erneuerung (§ 49a Abs 3) sowie die
   Ausnahmen für vor dem 3. Mai 2004 in Betrieb genommene Seilbahnen (§ 49a Abs 8).
 * Die wiederkehrenden Überprüfungen nach § 49 (fünfjährige Zeitabstände) und die Abtragung (§ 52).
+* Übergang: Nach § 120 Abs 1 gelten die beim Inkrafttreten des Gesetzes für bereits in Betrieb befindliche Seilbahnen erteilten
+  Konzessionen als solche nach diesem Gesetz. Die Hemmung der Fristen der §§ 27 Z 2 und 28 Abs 1 und 3 in der COVID-19-Krise
+  (§ 121: Fristen, die nach dem 13. März 2020 abgelaufen wären) ist nicht berücksichtigt; die Funktionen gelten nicht für
+  Fristen, die davon betroffen sind.
 * Anwendungsbereich und Begriffsbestimmungen (§§ 1 bis 3, darunter in § 2 die Schlepplifte): Was eine Seilbahn oder ein
   Schlepplift ist, ist Eingabe.
 
@@ -135,38 +140,44 @@ inductive EinstellungsFolge where
   | keineEntziehungNachZ2
   | entziehungNachZ2
   | offen
+  /-- Das bewilligte neue Fristende liegt vor dem Ende der Einstellungsfrist: keine Verlängerung. -/
+  | ungueltig
   deriving DecidableEq, Repr
 
 /-- § 27 Z 2 SeilbG: `ende` ist das Ende der Einstellungsfrist, `wiederaufnahme` der Monat der Wiederaufnahme.
 Feststehend schlägt offen: Liegt die Wiederaufnahme innerhalb von drei Monaten, kommt es auf die Verlängerung nicht an.
 Bei einer bewilligten Verlängerung bis `n` gibt es zwei Lesarten von ‚dieser Frist‘: `n` ist das neue Ende der
-Dreimonatsfrist, oder `n` ist das neue Ende der Einstellungsfrist, an das sich die drei Monate anschließen. -/
+Dreimonatsfrist, oder `n` ist das neue Ende der Einstellungsfrist, an das sich die drei Monate anschließen. Ein `n` vor `ende`
+ist keine Verlängerung: `ungueltig`. -/
 def einstellungsFolge (ende wiederaufnahme : Nat) (verlaengerung : Verlaengerung) : EinstellungsFolge :=
   if wiederaufnahme ≤ ende + 3 then .keineEntziehungNachZ2
   else match verlaengerung with
     | .keine => .entziehungNachZ2
     | .beantragt => .offen
     | .gewaehrt n =>
-      if wiederaufnahme ≤ n then .keineEntziehungNachZ2
+      if n < ende then .ungueltig
+      else if wiederaufnahme ≤ n then .keineEntziehungNachZ2
       else if n + 3 < wiederaufnahme then .entziehungNachZ2
       else .offen
 
 /-- Zwischen den beiden Lesarten der bewilligten Verlängerung ist das Ergebnis offen. -/
-theorem einstellung_lesarten_offen (ende n w : Nat) (h0 : ende + 3 < w) (h1 : n < w) (h2 : w ≤ n + 3) :
+theorem einstellung_lesarten_offen (ende n w : Nat) (h : ende ≤ n) (h0 : ende + 3 < w) (h1 : n < w) (h2 : w ≤ n + 3) :
     einstellungsFolge ende w (.gewaehrt n) = .offen := by
   have a : ¬ w ≤ ende + 3 := by omega
+  have d : ¬ n < ende := by omega
   have b : ¬ w ≤ n := by omega
   have c : ¬ n + 3 < w := by omega
-  simp [einstellungsFolge, a, b, c]
+  simp [einstellungsFolge, a, b, c, d]
 
 /-- Beispiel zum Satz: Einstellungsfrist bis Monat 10, Verlängerung bis Monat 14, Wiederaufnahme im Monat 15. -/
 example : einstellungsFolge 10 15 (.gewaehrt 14) = .offen :=
-  einstellung_lesarten_offen 10 14 15 (by omega) (by omega) (by omega)
+  einstellung_lesarten_offen 10 14 15 (by omega) (by omega) (by omega) (by omega)
 
 /-- Alle Ausgänge und beide Seiten der Grenzen. -/
 example : einstellungsFolge 10 13 .keine = .keineEntziehungNachZ2 ∧ einstellungsFolge 10 14 .keine = .entziehungNachZ2 ∧
     einstellungsFolge 10 14 .beantragt = .offen ∧ einstellungsFolge 10 14 (.gewaehrt 14) = .keineEntziehungNachZ2 ∧
-    einstellungsFolge 10 17 (.gewaehrt 14) = .offen ∧ einstellungsFolge 10 18 (.gewaehrt 14) = .entziehungNachZ2 := by
+    einstellungsFolge 10 17 (.gewaehrt 14) = .offen ∧ einstellungsFolge 10 18 (.gewaehrt 14) = .entziehungNachZ2 ∧
+    einstellungsFolge 10 14 (.gewaehrt 9) = .ungueltig ∧ einstellungsFolge 10 14 (.gewaehrt 10) = .entziehungNachZ2 := by
   decide
 
 /-- Rechtsfolge der späten Entscheidung nach § 28 Abs 3 Satz 2 SeilbG. -/
