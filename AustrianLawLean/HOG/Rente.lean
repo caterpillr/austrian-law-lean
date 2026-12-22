@@ -41,7 +41,7 @@ Keine Rechtsauskunft. Siehe README.
 ## Nicht modelliert
 
 * Anrechnung des VOG-Ersatzes und Neubemessung (§ 2 Abs 1 Satz 2), Steuer- und Sozialversicherungsfreiheit
-  (§ 2 Abs 1 Satz 3 bis 5), Übergenüsse (§ 2 Abs 1 Satz 3). Rückforderung (§ 9) und die Anpassung 2018 (§ 19a) stehen in `HOG/Verfahren.lean`.
+  (§ 2 Abs 1 Satz 3 bis 5), Übergenüsse (§ 2 Abs 1 Satz 3). Rückforderung (§ 9) und die abweichenden Faktoren 2018 bis 2022 (§§ 19a, 19c bis 19f) stehen in `HOG/Verfahren.lean`.
 * § 2 Abs 2 Satz 3: Der gerundete Betrag ist die Basis der Anpassung für das Folgejahr; das Modell rechnet jede Anpassung
   vom Grundbetrag 2017 aus und bildet die jährliche Zwischenrundung nicht ab. `rentenCent z 0` ist 0 (Nenner 0 ist kein
   gesetzlicher Fall).
