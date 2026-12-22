@@ -137,7 +137,7 @@ Rechtssätze im Wortlaut:
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚binnen der nächsten vierzehn Tage‘ (§ 235 Abs 1):** Ab wann gezählt wird, sagt der Satz nicht; das Modell zählt ab der Zustellung des Auftrags (Annahme), mit offenem Rahmen an freien Tagen wie `Saeumnis55a.fristEnde56` (`exekution235_feiertag`).
+* **‚binnen der nächsten vierzehn Tage‘ (§ 235 Abs 1):** Ab wann gezählt wird, sagt der Satz nicht; das Modell zählt ab der Zustellung des Auftrags (Annahme). Der Meistbotsrest ist eine Zahlung wie das Meistbot (§ 201), die Frist deshalb materiell gerechnet (`Fristart78`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt, am Karfreitag bleibt das offen (`exekution235_feiertag`, `exekution235_werktag_karfreitag`).
 * **‚gesetzlichen Zinsen‘ (§ 235 Abs 1):** 4 % nach § 1000 Abs 1 ABGB wie die Meistbotszinsen des § 201 (`zinsen235_wie_1000`); Zinsen nach § 456 UGB sind nicht erwogen.
 * **‚Diese Verfügungen können auch gesondert getroffen werden‘ (§ 236 Abs 1 Satz 3):** Trifft das Gericht sie gesondert, sagt Satz 1 für den Verteilungsbeschluss nichts (`angabe236`).
 * **‚Soweit das Gesetz nichts anderes bestimmt‘ (§ 238):** Ob ‚Liegenschaft‘ in § 237 anderes bestimmt, bleibt wie in `Versteigerung133.liegenschaft238` offen (`einverleibung237_wie_207`).
@@ -152,7 +152,7 @@ Das Modul `Ausfolgung235` bildet §§ 235 bis 239 EO in Definitionen und Sätzen
 * **§ 239 mit § 65 (`rekursMit239_ausgeschlossen`):** Für alle Sichten und Wertungen ist der Rekurs gegen Beschlüsse der Z 1, 2 und 4 bis 8 und gegen im Termin verkündete Beschlüsse ausgeschlossen.
 * **§ 239 Z 1 und § 132 Z 1 (`rekurs239_wie_132`):** Für alle Sichten und Wertungen rechnet der Rekurs gegen die Anordnung der Anmerkung wie in der Zwangsverwaltung.
 * **§ 235 Abs 3 mit § 233 Abs 2 (`einleitung235_wie_233`):** Für alle Tatsachen rechnet die Einleitung nach Einzahlung wie nach einem Urteil, das die neue Verteilung angeordnet hat, mit der Einzahlung an Stelle der Rechtskraft.
-* **Fristende auf einem Feiertag (`exekution235_feiertag`):** Auftrag zugestellt am 24. 11. 2026: Erlag bis zum Feiertag 8. 12. oder bis 9. 12.; Exekution am 10. 12.
+* **Fristende auf einem Feiertag (`exekution235_feiertag`):** Auftrag zugestellt am 24. 11. 2026: rechnerisches Ende am Feiertag 8. 12., Erlag bis 9. 12.; Exekution am 10. 12.
 
 **Annahmen:**
 
@@ -212,10 +212,10 @@ def zinsen235 (r : Rundung201) (rest : Nat) (zuschlag erlag : KalenderTag) : Opt
   if erlag.val.toTag < zuschlag.val.toTag then none
   else some (Lasten200.zinsen201 r rest (erlag.val.toTag - zuschlag.val.toTag))
 
-/-- **§ 235 Abs 1 (Fristende):** Bis wann hat der Ersteher den Meistbotsrest samt Zinsen zu erlegen? ‚binnen der nächsten vierzehn Tage‘ ab der Zustellung des Auftrags (Annahme): der Zustelltag zählt nicht, ein Ende an einem freien Tag liegt im offenen Rahmen wie bei `Saeumnis55a.fristEnde56`.
+/-- **§ 235 Abs 1 (Fristende):** Bis wann hat der Ersteher den Meistbotsrest samt Zinsen zu erlegen? ‚binnen der nächsten vierzehn Tage‘ ab der Zustellung des Auftrags (Annahme): der Zustelltag zählt nicht, materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen.
     * @key p235/abs1 -/
 def erlagfristEnde235 (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 .ungeklaert k zustellung 14
+  Saeumnis55a.fristEnde56 .materiell k zustellung 14
 
 /-- **§ 235 Abs 2:** Findet am Tag auf Antrag Exekution auf das Vermögen des Erstehers zur Hereinbringung des restlichen Meistbots samt Zinsen statt? ‚nach Ablauf der Frist‘ (`erlagfristEnde235`), wenn nicht erlegt ist (Tatsache), auf Antrag einer der zur Verteilungstagsatzung geladenen Personen (Tatsache): `besteht`; am offenen Ende `offen`; vor dem Ablauf, nach dem Erlag oder auf Antrag anderer sagt Abs 2 nichts.
     * @key p235/abs2/satz1
@@ -418,15 +418,24 @@ theorem zinsen235_wie_1000 (rest : Nat) (zuschlag erlag : KalenderTag) (h : zusc
       some (KSchG.Ruecktrittsfolgen.gesetzlicheZinsenCent rest (erlag.val.toTag - zuschlag.val.toTag)) := by
   simp [zinsen235, Lasten200.zinsen201, KSchG.Ruecktrittsfolgen.gesetzlicheZinsenCent, Nat.not_lt.mpr h]
 
-/-- **§ 235 Abs 2, Fristende auf einem Feiertag:** Auftrag zugestellt am 24. 11. 2026: die 14 Tage enden am Feiertag 8. 12. oder am 9. 12. Nicht erlegt, Antrag einer geladenen Person: am 8. 12. noch keine Exekution, am 9. 12. `offen`, am 10. 12. Exekution; nach dem Erlag oder auf Antrag eines nicht Geladenen sagt Abs 2 nichts. Den Antrag nimmt das Exekutionsgericht entgegen. -/
+/-- **§ 235 Abs 2, Fristende auf einem Feiertag:** Auftrag zugestellt am 24. 11. 2026: die 14 Tage fallen auf den Feiertag 8. 12. und enden am 9. 12. Nicht erlegt, Antrag einer geladenen Person: am 8. und 9. 12. noch keine Exekution, am 10. 12. Exekution; nach dem Erlag oder auf Antrag eines nicht Geladenen sagt Abs 2 nichts. Den Antrag nimmt das Exekutionsgericht entgegen. -/
 theorem exekution235_feiertag :
-    erlagfristEnde235 (argKalender .offen) (kt 2026 11 24) = .offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag ∧
+    erlagfristEnde235 (argKalender .offen) (kt 2026 11 24) = .am (kt 2026 12 9).val.toTag ∧
     exekution235 (argKalender .offen) (kt 2026 11 24) false true (kt 2026 12 8) = .nichtGeregelt ∧
-    exekution235 (argKalender .offen) (kt 2026 11 24) false true (kt 2026 12 9) = .offen ∧
+    exekution235 (argKalender .offen) (kt 2026 11 24) false true (kt 2026 12 9) = .nichtGeregelt ∧
     exekution235 (argKalender .offen) (kt 2026 11 24) false true (kt 2026 12 10) = .besteht ∧
     exekution235 (argKalender .offen) (kt 2026 11 24) true true (kt 2026 12 10) = .nichtGeregelt ∧
     exekution235 (argKalender .offen) (kt 2026 11 24) false false (kt 2026 12 10) = .nichtGeregelt ∧
     antragsgericht235 .exekutionsgericht = .besteht ∧ antragsgericht235 .konkursgericht = .nichtGeregelt := by
+  decide +kernel
+
+/-- **§ 235, Fristende am Werktag und am Karfreitag:** Auftrag zugestellt am 1. 12. 2026: Ende am Dienstag, 15. 12.; Exekution am 16. 12. Auftrag zugestellt am 20. 3. 2026: rechnerisches Ende am Karfreitag, 3. 4.; am 7. 4. `offen`, am 8. 4. Exekution. -/
+theorem exekution235_werktag_karfreitag :
+    exekution235 (argKalender .offen) (kt 2026 12 1) false true (kt 2026 12 15) = .nichtGeregelt ∧
+    exekution235 (argKalender .offen) (kt 2026 12 1) false true (kt 2026 12 16) = .besteht ∧
+    exekution235 (argKalender .offen) (kt 2026 3 20) false true (kt 2026 4 3) = .nichtGeregelt ∧
+    exekution235 (argKalender .offen) (kt 2026 3 20) false true (kt 2026 4 7) = .offen ∧
+    exekution235 (argKalender .offen) (kt 2026 3 20) false true (kt 2026 4 8) = .besteht := by
   decide +kernel
 
 /-- **§ 235 Abs 3 (Beispiel):** Eingezahlt 20 000 Euro; nachfolgend 15 000 Euro und dann 10 000 Euro: 15 000 und 5 000 Euro. Nach der Einzahlung ist das Verfahren einzuleiten. -/

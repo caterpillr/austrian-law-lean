@@ -10,7 +10,7 @@ Was das gerichtliche Pfandrecht von einer vorher abgetretenen oder verpfändeten
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 300a (`NOR40233807`), § 301 (`NOR40233823`), § 302 (`NOR40187914`).
 
-Zitierte Normen außerhalb der Fassung: EO § 56 Abs 3 (`NOR40237076`, in `Saeumnis55a`, über `Saeumnis55a.fristEnde56`), § 75 (`NOR40233591`, in `Kosten74`, über `Drittschuldner292f.ersatz292h`), § 289 Abs 2 (`NOR40233790`, in `Forderungen289`, über `Forderungen289.bestellung289`), § 291c Abs 2 (`NOR40234152`, nur im Normtext und als Eingabe), § 292h (`NOR40021419`, in `Drittschuldner292f`, über `Drittschuldner292f.einbehalt292h` und `Drittschuldner292f.ersatz292h`), § 294 Abs 2 (`NOR40233800`, in `Pfaendung294`, über `Pfaendung294.verwalter294` und `Pfaendung294.aufforderung294`), § 300 Abs 2 und 3 (`NOR40237129`, in `Umfang299`, über `Umfang299.zuteilung300`), § 303 Abs 1 (`NOR40233824`, in `Ueberweisung303`, über `Ueberweisung303.berechtigt303`), § 308 (`NOR40233830`, nur im Normtext); ZPO §§ 41 und 43 (`NOR12020172`, `NOR12020174`, in `ZPO.Kosten`, über `ZPO.Kosten.kostenfolge`), § 64 Abs 1 Z 1 (`NOR40243638`, nur in der Rechtsprechung zu § 302), §§ 125 und 126 (`NOR12020258`, `NOR40138482`, über `Saeumnis55a.fristEnde56`, `Bewilligung7.rahmen7` und `ZPO.Fristberechnung125.wochenfristEnde`).
+Zitierte Normen außerhalb der Fassung: EO § 56 Abs 3 (`NOR40237076`, in `Saeumnis55a`, über `Saeumnis55a.fristEnde56`), § 75 (`NOR40233591`, in `Kosten74`, über `Drittschuldner292f.ersatz292h`), § 289 Abs 2 (`NOR40233790`, in `Forderungen289`, über `Forderungen289.bestellung289`), § 291c Abs 2 (`NOR40234152`, nur im Normtext und als Eingabe), § 292h (`NOR40021419`, in `Drittschuldner292f`, über `Drittschuldner292f.einbehalt292h` und `Drittschuldner292f.ersatz292h`), § 294 Abs 2 (`NOR40233800`, in `Pfaendung294`, über `Pfaendung294.verwalter294` und `Pfaendung294.aufforderung294`), § 300 Abs 2 und 3 (`NOR40237129`, in `Umfang299`, über `Umfang299.zuteilung300`), § 303 Abs 1 (`NOR40233824`, in `Ueberweisung303`, über `Ueberweisung303.berechtigt303`), § 308 (`NOR40233830`, nur im Normtext); ZPO §§ 41 und 43 (`NOR12020172`, `NOR12020174`, in `ZPO.Kosten`, über `ZPO.Kosten.kostenfolge`), § 64 Abs 1 Z 1 (`NOR40243638`, nur in der Rechtsprechung zu § 302), §§ 125 und 126 (`NOR12020258`, `NOR40138482`, über `Saeumnis55a.fristEnde56`, `Fristart78.ende78` und `ZPO.Fristberechnung125.wochenfristEnde`).
 
 Zitate:
 * **§ 300a EO:**
@@ -109,11 +109,11 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 300a (6 T
 
 * **‚Zahlungen auf Grund des vertraglichen Pfandrechts‘ (§ 300a Abs 2 Satz 4):** jede Zahlung oder nur die auf fortlaufende Bezüge des Satzes 3. Lesart `Lesart300a`; `zahlung300a` gibt offen, wo die Lesarten abweichen (`zahlung300a_beispiele`).
 * **‚vor seiner Begründung‘ (§ 300a Abs 1, Abs 2 Satz 1):** am selben Tag ist die Reihenfolge unbekannt (`vorher300a` gibt offen).
-* **‚binnen vier Wochen‘ (§ 301 Abs 1), ‚innerhalb einer Woche nach Ende des Monats‘ (§ 301 Abs 4):** Fristen eines Dritten, keine Prozesshandlungen; ob § 126 Abs 2 ZPO ein Ende an einem freien Tag verschiebt, ist offen (offener Rahmen, `erklaerung301_feiertag`, `verstaendigung301_frist`).
+* **‚binnen vier Wochen‘ (§ 301 Abs 1), ‚innerhalb einer Woche nach Ende des Monats‘ (§ 301 Abs 4):** Fristen eines Dritten, keine Prozesshandlungen; das Modell rechnet sie als materielle Fristen (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen (`erklaerung301_feiertag`, `erklaerung301_werktag_karfreitag`, `verstaendigung301_frist`). Gegenlesart zu Abs 1: Die Erklärung geht auf Auftrag des Gerichts auch an das Gericht, dann rückte auch der Karfreitag fest (§ 126 Abs 2 ZPO über § 78 Abs 1 EO).
 * **‚zu gleichen Teilen‘ (§ 302 Abs 2 Satz 3):** Rundung in Cent als Eingabe (`Verteilung122.Rundung125`, `anteile302`).
 * **‚sofern dadurch der unpfändbare Betrag nicht geschmälert wird; sonst‘ (§ 302 Abs 3 Satz 1):** ganz oder teilweise vom Verpflichteten; dieselbe Wortlautfrage wie § 292h Abs 1 (`Drittschuldner292f.Lesart292h` als Eingabe von `einbehalt302`).
 * **Auftrag durch Gericht und Verwalter (§ 301 Abs 1 und 5):** Ist ein Verwalter bestellt, die Forderung aber nicht von ihm ermittelt, obliegt die Zustellung nach § 294 Abs 2 nicht ihm; ob dann Abs 1 (Gericht) oder Abs 5 (Verwalter) vorgeht, löst der Text nicht auf. Lesart `Lesart301` als Eingabe von `auftragNach301` und `verwalterNach301`; `auftrag301` und `verwalter301` geben dort offen (`auftrag301_beispiele`). Nach keiner Lesart sind Gericht und Verwalter zugleich zuständig (`auftrag301_verwalter301`).
-* **‚nicht‘ bzw. ‚überhaupt nicht … erfüllt‘ (§ 301 Abs 3 Satz 1 und 3) bei verspäteter Abgabe:** ob die Frist zur Pflicht gehört (verspätet = nicht erfüllt) oder eine nachgeholte Erklärung nach ihrem Inhalt zählt. Lesart `Verspaetung301` als Eingabe von `nichtErfuelltNach301`; `nichtErfuellt301` gibt offen, wo die Lesarten abweichen. Ohne Abgabe ist die Pflicht erst nach dem Fristende nicht erfüllt, im offenen Rahmen der Verschiebung offen (`nichtErfuellt301_beispiele`).
+* **‚nicht‘ bzw. ‚überhaupt nicht … erfüllt‘ (§ 301 Abs 3 Satz 1 und 3) bei verspäteter Abgabe:** ob die Frist zur Pflicht gehört (verspätet = nicht erfüllt) oder eine nachgeholte Erklärung nach ihrem Inhalt zählt. Lesart `Verspaetung301` als Eingabe von `nichtErfuelltNach301`; `nichtErfuellt301` gibt offen, wo die Lesarten abweichen. Ohne Abgabe ist die Pflicht erst nach dem Fristende nicht erfüllt (`nichtErfuellt301_beispiele`).
 * **Fristen und Folgen (§ 301 Abs 3 und 4, Review-Fix):** Kosten, Haftung und die Haftung nach Abs 4 lesen das Fristende selbst (`kosten301`, `haftung301`, `haftungAbs4_301` über `verstossAm301` bzw. `verstaendigungsfristEnde301`); ein auf einen freien Tag fallendes Ende wirkt so bis in die Folge (`kosten301_beispiele`, `haftung301_abs4`). Die Obergrenze von 1 000 Euro je Bezugsende steckt in `haftungAbs4_301`.
 
 ## Befunde
@@ -309,10 +309,10 @@ def auftrag301 (andersBeantragt verwalterBestellt ermittelt : Bool) : Ausgang :=
   beide5b (auftragNach301 .abs1 andersBeantragt verwalterBestellt ermittelt)
     (auftragNach301 .abs5 andersBeantragt verwalterBestellt ermittelt)
 
-/-- **§ 301 Abs 1 Satz 1 (Frist):** ‚binnen vier Wochen‘ ab der Zustellung des Auftrags; der Zustelltag zählt nicht (§ 125 ZPO), Ende am gleichnamigen Wochentag. Ob ein Ende an einem freien Tag nach § 126 Abs 2 ZPO verschoben wird, ist offen (Erklärung eines Dritten, keine Prozesshandlung): offener Rahmen nach `Saeumnis55a.fristEnde56`; das frühe Ende ist das der Wochenfrist nach `ZPO.Fristberechnung125.wochenfristEnde` (`erklaerungsfrist301_woche`).
+/-- **§ 301 Abs 1 Satz 1 (Frist):** ‚binnen vier Wochen‘ ab der Zustellung des Auftrags; der Zustelltag zählt nicht (§ 125 ZPO), Ende am gleichnamigen Wochentag. Der Drittschuldner ist nicht Partei, aber vom Gericht beauftragt; weil die Einordnung streitig sein kann: materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen. Das rechnerische Ende ist das der Wochenfrist nach `ZPO.Fristberechnung125.wochenfristEnde` (`erklaerungsfrist301_woche`).
     * @key p301/abs1/satz1 -/
 def erklaerungsfristEnde301 (k : Fristkalender) (zustellung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 .ungeklaert k zustellung 28
+  Saeumnis55a.fristEnde56 .materiell k zustellung 28
 
 /-- **§ 301 Abs 1 Satz 1 (rechtzeitig):** Ist die am Abgabetag abgegebene Erklärung rechtzeitig? Nach dem Ende `erklaerungsfristEnde301` (im offenen Rahmen `offen`); eine Abgabe vor der Zustellung ist unmöglich (`none`).
     * @key p301/abs1/satz1 -/
@@ -493,10 +493,10 @@ def folgemonatsende301 (d : KalenderTag) : Nat :=
   let m := Datum.plusMonate ⟨d.val.jahr, d.val.monat, 1⟩ 1
   Datum.toTag ⟨m.jahr, m.monat, Datum.tageImMonat m.jahr m.monat⟩
 
-/-- **§ 301 Abs 4 Satz 1 (Frist):** ‚innerhalb einer Woche nach Ende des Monats, der dem Monat folgt, in dem das Rechtsverhältnis beendet wurde‘: sieben Tage nach dem letzten Tag des Folgemonats (`folgemonatsende301`). Ob ein Ende an einem freien Tag verschoben wird, ist offen (Pflicht eines Dritten, keine Prozesshandlung): offener Rahmen `Bewilligung7.rahmen7`.
+/-- **§ 301 Abs 4 Satz 1 (Frist):** ‚innerhalb einer Woche nach Ende des Monats, der dem Monat folgt, in dem das Rechtsverhältnis beendet wurde‘: sieben Tage nach dem letzten Tag des Folgemonats (`folgemonatsende301`). Pflicht eines Dritten gegenüber dem Gläubiger: materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen.
     * @key p301/abs4 -/
 def verstaendigungsfristEnde301 (k : Fristkalender) (beendigung : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (folgemonatsende301 beendigung + 7)
+  Fristart78.ende78 .materiell k (folgemonatsende301 beendigung + 7)
 
 /-- **§ 301 Abs 4 Satz 2:** Wie viel (Cent) des Schadens ersetzt der Drittschuldner höchstens, der die Verständigung nach Abs 4 versäumt hat? Höchstens 1 000 Euro je Bezugsende und nie mehr als der Schaden.
     * @key p301/abs4 -/
@@ -691,30 +691,26 @@ theorem verwalter301_aufforderung294 (b e : Bool) (h : Pfaendung294.aufforderung
     verwalter301 b e .zustaendig = .besteht ∧ verwalter301 b e .pflicht = .ausgeschlossen := by
   cases b <;> cases e <;> simp_all [Pfaendung294.aufforderung294, verwalter301, verwalterNach301, beide5b]
 
-/-- **Wochenfrist (für alle Kalender und Tage):** Das frühe Ende der Erklärungsfrist ist das Ende der Vierwochenfrist nach § 125 ZPO (`ZPO.Fristberechnung125.wochenfristEnde`). -/
+/-- **Wochenfrist (für alle Kalender und Tage):** Das rechnerische Ende der Erklärungsfrist ist das Ende der Vierwochenfrist nach § 125 ZPO (`ZPO.Fristberechnung125.wochenfristEnde`); `Fristart78.ende78` rückt es an einem freien Tag. -/
 theorem erklaerungsfrist301_woche (k : Fristkalender) (z : KalenderTag) :
-    some (erklaerungsfristEnde301 k z).frueh = ZPO.Fristberechnung125.wochenfristEnde z.val.toTag 4 := by
-  have hk : ∀ t, Grundlagen.Fristende.Regel.keine.ende k t = .am t := by
-    intro t
-    have h0 : ∀ b, Grundlagen.Fristende.Regel.keine.verschiebe k b t = t := by
-      intro b; unfold Grundlagen.Fristende.Regel.verschiebe
-      cases AVG.Fristen.maxVerschiebung <;> simp [Grundlagen.Fristende.verschiebeP, Grundlagen.Fristende.Regel.frei]
-    unfold Grundlagen.Fristende.Regel.ende; cases k.karfreitagNotifiziert <;> simp [h0, Ende.aus]
-  have hle := Grundlagen.Fristende.ende_frueh_nie_frueher .zpo126 k (z.val.toTag + 28)
-  unfold erklaerungsfristEnde301 Saeumnis55a.fristEnde56 Fristart78.ende78 Bewilligung7.rahmen7
-  rw [Grundlagen.Fristende.aus_frueh, hk]
-  have ha : (Ende.am (z.val.toTag + 28)).frueh = z.val.toTag + 28 := rfl
-  rw [ha, Nat.min_eq_left hle]
-  simp [ZPO.Fristberechnung125.wochenfristEnde]
+    (ZPO.Fristberechnung125.wochenfristEnde z.val.toTag 4).map (Fristart78.ende78 .materiell k) = some (erklaerungsfristEnde301 k z) := by
+  simp [ZPO.Fristberechnung125.wochenfristEnde, erklaerungsfristEnde301, Saeumnis55a.fristEnde56]
 
-/-- **§ 301 Abs 1 Satz 1 (Frist mit Feiertag):** Zustellung am Dienstag, 10. November 2026: vier Wochen später ist der 8. Dezember (Feiertag); ob das Ende auf den 9. Dezember rückt, ist offen. Abgabe am 8. Dezember rechtzeitig, am 9. `offen`, am 10. verspätet; vor der Zustellung unmöglich. -/
+/-- **§ 301 Abs 1 Satz 1 (Frist mit Feiertag):** Zustellung am Dienstag, 10. November 2026: vier Wochen später ist der 8. Dezember (Feiertag), das Ende rückt auf den 9. Dezember. Abgabe am 8. und 9. Dezember rechtzeitig, am 10. verspätet; vor der Zustellung unmöglich. -/
 theorem erklaerung301_feiertag :
-    erklaerungsfristEnde301 argKalender (kt 2026 11 10) = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
+    erklaerungsfristEnde301 argKalender (kt 2026 11 10) = .am (tagNr 2026 12 9) ∧
     erklaerungRechtzeitig301 argKalender (kt 2026 11 10) (kt 2026 12 8) = some .ja ∧
-    erklaerungRechtzeitig301 argKalender (kt 2026 11 10) (kt 2026 12 9) = some .offen ∧
+    erklaerungRechtzeitig301 argKalender (kt 2026 11 10) (kt 2026 12 9) = some .ja ∧
     erklaerungRechtzeitig301 argKalender (kt 2026 11 10) (kt 2026 12 10) = some .nein ∧
     erklaerungRechtzeitig301 argKalender (kt 2026 11 10) (kt 2026 11 9) = none ∧
     erklaerungRechtzeitig301 argKalender (kt 2026 11 10) (kt 2026 11 10) = some .ja := by decide +kernel
+
+/-- **§ 301 Abs 1 Satz 1 (Werktag und Karfreitag):** Zustellung am 17. 11. 2026: die vier Wochen enden am Dienstag, 15. 12. Zustellung am 6. 3. 2026: rechnerisches Ende am Karfreitag, 3. 4.; ob es auf Dienstag, 7. 4. rückt, ist offen, eine Abgabe am 8. 4. ist verspätet. -/
+theorem erklaerung301_werktag_karfreitag :
+    erklaerungsfristEnde301 argKalender (kt 2026 11 17) = .am (tagNr 2026 12 15) ∧
+    erklaerungsfristEnde301 argKalender (kt 2026 3 6) = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    erklaerungRechtzeitig301 argKalender (kt 2026 3 6) (kt 2026 4 7) = some .offen ∧
+    erklaerungRechtzeitig301 argKalender (kt 2026 3 6) (kt 2026 4 8) = some .nein := by decide +kernel
 
 /-- **§ 301 Abs 1 Z 6 und Abs 3 Satz 4 (Beispiele):** Z 6 nur mit Verwalter, Z 1 immer; nach § 289 Abs 2: ein Antrag auch auf sonstige Forderungen verlangt einen Verwalter (Z 6), einer nur auf einzelne nicht, außer einer ist schon bestellt; ein Antrag auf nichts ist unmöglich. Bekanntgabe der Folgen mit der Zustellung des Auftrags. -/
 theorem inhalt301_beispiele :
@@ -731,12 +727,12 @@ theorem uebersendung301_wie303 (b : Bool) (e : Einzieher303) :
     uebersendung301 b (.abschrift e) = berechtigt303 b e := by
   cases b <;> cases e <;> rfl
 
-/-- **§ 301 Abs 3 (nicht erfüllt, Beispiele):** Zustellung des Auftrags am 10. November 2026, Fristende 8. Dezember (Feiertag), mit Verschiebung 9. Dezember. Ohne Abgabe: am 8. 12. läuft die Frist noch (`nein`), am 9. `offen`, am 10. nicht erfüllt. Abgabe am 9. 12.: nach `Verspaetung301.nichtErfuellt` `offen` (Rahmen), nach `Verspaetung301.nachInhalt` erfüllt; zusammen `offen`. Abgabe am 10. 12.: die Lesarten weichen ab (`offen`). Abgabe am 8. 12.: erfüllt. Abgabe am 12. 12., beurteilt am 10.: am Stichtag noch nicht abgegeben, nicht erfüllt; eine Abgabe am Stichtag selbst zählt (nach `Verspaetung301.nachInhalt` erfüllt). -/
+/-- **§ 301 Abs 3 (nicht erfüllt, Beispiele):** Zustellung des Auftrags am 10. November 2026, rechnerisches Ende 8. Dezember (Feiertag), verschoben auf den 9. Dezember. Ohne Abgabe: am 8. und 9. 12. läuft die Frist noch (`nein`), am 10. nicht erfüllt. Abgabe am 9. 12.: nach beiden Lesarten erfüllt. Abgabe am 10. 12.: die Lesarten weichen ab (`offen`). Abgabe am 8. 12.: erfüllt. Abgabe am 12. 12., beurteilt am 10.: am Stichtag noch nicht abgegeben, nicht erfüllt; eine Abgabe am Stichtag selbst zählt (nach `Verspaetung301.nachInhalt` erfüllt). -/
 theorem nichtErfuellt301_beispiele :
     nichtErfuellt301 (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) none (kt 2026 12 8) = .nein ∧
-    nichtErfuellt301 (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) none (kt 2026 12 9) = .offen ∧
+    nichtErfuellt301 (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) none (kt 2026 12 9) = .nein ∧
     nichtErfuellt301 (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) none (kt 2026 12 10) = .ja ∧
-    nichtErfuelltNach301 .nichtErfuellt (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) (some (kt 2026 12 9)) (kt 2026 12 20) = .offen ∧
+    nichtErfuelltNach301 .nichtErfuellt (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) (some (kt 2026 12 9)) (kt 2026 12 20) = .nein ∧
     nichtErfuelltNach301 .nachInhalt (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) (some (kt 2026 12 9)) (kt 2026 12 20) = .nein ∧
     nichtErfuelltNach301 .nichtErfuellt (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) (some (kt 2026 12 10)) (kt 2026 12 20) = .ja ∧
     nichtErfuellt301 (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) (some (kt 2026 12 10)) (kt 2026 12 20) = .offen ∧
@@ -745,12 +741,12 @@ theorem nichtErfuellt301_beispiele :
     nichtErfuelltNach301 .nachInhalt (erklaerungsfristEnde301 argKalender (kt 2026 11 10)) (some (kt 2026 12 10)) (kt 2026 12 10) = .nein := by
   decide +kernel
 
-/-- **§ 301 Abs 3 Satz 1 bis 3 (Kosten und Haftung mit Frist, Beispiele):** Zustellung am 10. November 2026, keine Erklärung, schuldhaft; Drittschuldner obsiegt, Gläubiger nicht überklagt. Beurteilt am 10. 12.: Kosten aufzuerlegen, Haftung bei Ursache; am 9. 12. (Rahmen der Verschiebung) beides `offen`; am 8. 12. läuft die Frist noch: ‚nicht geregelt‘. Rechtzeitige richtige Erklärung am 8. 12.: ‚nicht geregelt‘; rechtzeitige grob fahrlässig unrichtige: Kosten. Überklagt ohne § 43 Abs 2: ‚nicht geregelt‘; mit offenem § 43 Abs 2: `offen`; Drittschuldner unterliegt: ‚nicht geregelt‘. Stichtag oder Abgabe vor der Zustellung: unmöglich; eine richtige Abgabe am Zustelltag: ‚nicht geregelt‘. -/
+/-- **§ 301 Abs 3 Satz 1 bis 3 (Kosten und Haftung mit Frist, Beispiele):** Zustellung am 10. November 2026, keine Erklärung, schuldhaft; Drittschuldner obsiegt, Gläubiger nicht überklagt. Beurteilt am 10. 12.: Kosten aufzuerlegen, Haftung bei Ursache; am 8. und 9. 12. läuft die Frist noch: ‚nicht geregelt‘. Rechtzeitige richtige Erklärung am 8. 12.: ‚nicht geregelt‘; rechtzeitige grob fahrlässig unrichtige: Kosten. Überklagt ohne § 43 Abs 2: ‚nicht geregelt‘; mit offenem § 43 Abs 2: `offen`; Drittschuldner unterliegt: ‚nicht geregelt‘. Stichtag oder Abgabe vor der Zustellung: unmöglich; eine richtige Abgabe am Zustelltag: ‚nicht geregelt‘. -/
 theorem kosten301_beispiele :
     kosten301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 10) true 100000 100000 .nein = some .besteht ∧
     haftung301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 10) .ja = some .besteht ∧
-    kosten301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 9) true 100000 100000 .nein = some .offen ∧
-    haftung301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 9) .ja = some .offen ∧
+    kosten301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 9) true 100000 100000 .nein = some .nichtGeregelt ∧
+    haftung301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 9) .ja = some .nichtGeregelt ∧
     kosten301 argKalender ⟨kt 2026 11 10, none, .richtig, .ja, .nein⟩ (kt 2026 12 8) true 100000 100000 .nein = some .nichtGeregelt ∧
     kosten301 argKalender ⟨kt 2026 11 10, some (kt 2026 12 8), .richtig, .ja, .ja⟩ (kt 2026 12 20) true 100000 100000 .ja =
       some .nichtGeregelt ∧
@@ -784,12 +780,12 @@ theorem kosten301_wie_kostenfolge (k : Fristkalender) (z t : KalenderTag) (inh :
       Wertung.ofBool, Wertung.oder, Wertung.und, folgeWenn]
   · simp [ZPO.Kosten.kostenfolge, h]
 
-/-- **§ 301 Abs 4 (Haftung mit Frist und Obergrenze, Beispiele):** Wiederkehrende Forderung, Beendigung am 15. Jänner 2027, Ende der Verständigungsfrist Sonntag, 7. März (mit Verschiebung 8. März). Keine Verständigung, schuldhaft, Schaden 1 500 Euro: beurteilt am 9. März haftet er für 1 000 Euro, nicht für 1 000,01 Euro; am 8. März `offen`; am 7. März läuft die Frist noch (‚nicht geregelt‘). Rechtzeitige richtige Verständigung am 5. März: ‚nicht geregelt‘. Schaden 500 Euro: 500 Euro ja, 500,01 Euro nein. Keine wiederkehrende Forderung: ‚nicht geregelt‘. Stichtag oder Verständigung vor der Beendigung: unmöglich; eine richtige Verständigung am Tag der Beendigung und ein Stichtag an diesem Tag: ‚nicht geregelt‘. -/
+/-- **§ 301 Abs 4 (Haftung mit Frist und Obergrenze, Beispiele):** Wiederkehrende Forderung, Beendigung am 15. Jänner 2027, rechnerisches Ende der Verständigungsfrist Sonntag, 7. März, verschoben auf Montag, 8. März. Keine Verständigung, schuldhaft, Schaden 1 500 Euro: beurteilt am 9. März haftet er für 1 000 Euro, nicht für 1 000,01 Euro; am 7. und 8. März läuft die Frist noch (‚nicht geregelt‘). Rechtzeitige richtige Verständigung am 5. März: ‚nicht geregelt‘. Schaden 500 Euro: 500 Euro ja, 500,01 Euro nein. Keine wiederkehrende Forderung: ‚nicht geregelt‘. Stichtag oder Verständigung vor der Beendigung: unmöglich; eine richtige Verständigung am Tag der Beendigung und ein Stichtag an diesem Tag: ‚nicht geregelt‘. -/
 theorem haftung301_abs4 :
     haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 3 9) .ja 150000 100000 = some .besteht ∧
     haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 3 9) .ja 150000 100001 =
       some .ausgeschlossen ∧
-    haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 3 8) .ja 150000 100000 = some .offen ∧
+    haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 3 8) .ja 150000 100000 = some .nichtGeregelt ∧
     haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, none, .richtig, .ja, .nein⟩ (kt 2027 3 7) .ja 150000 100000 =
       some .nichtGeregelt ∧
     haftungAbs4_301 argKalender ⟨true, true, kt 2027 1 15, some (kt 2027 3 5), .richtig, .ja, .ja⟩ (kt 2027 3 9) .ja 150000 1000 =
@@ -816,10 +812,11 @@ theorem hoechstbetrag301_grenzen :
 theorem hoechstbetrag301_hoechstens (s : Nat) : hoechstbetrag301 s ≤ 100000 ∧ hoechstbetrag301 s ≤ s := by
   unfold hoechstbetrag301; omega
 
-/-- **§ 301 Abs 4 (Frist mit Wochenende):** Beendigung am 15. Oktober 2026: Ende des Folgemonats 30. November, eine Woche danach Montag, 7. Dezember. Beendigung am 15. Jänner 2027: Ende Februar (28.), eine Woche danach Sonntag, 7. März; ob das Ende auf Montag, 8. März rückt, ist offen. -/
+/-- **§ 301 Abs 4 (Frist mit Wochenende):** Beendigung am 15. Oktober 2026: Ende des Folgemonats 30. November, eine Woche danach Montag, 7. Dezember. Beendigung am 15. Jänner 2027: Ende Februar (28.), eine Woche danach Sonntag, 7. März; das Ende rückt auf Montag, 8. März. Beendigung am 15. Februar 2023: Ende März, eine Woche danach Karfreitag, 7. April 2023; ob das Ende auf Dienstag, 11. April rückt, ist offen. -/
 theorem verstaendigung301_frist :
     verstaendigungsfristEnde301 argKalender (kt 2026 10 15) = .am (tagNr 2026 12 7) ∧
-    verstaendigungsfristEnde301 argKalender (kt 2027 1 15) = .offen (tagNr 2027 3 7) (tagNr 2027 3 8) ∧
+    verstaendigungsfristEnde301 argKalender (kt 2027 1 15) = .am (tagNr 2027 3 8) ∧
+    verstaendigungsfristEnde301 argKalender (kt 2023 2 15) = .offen (tagNr 2023 4 7) (tagNr 2023 4 11) ∧
     verstaendigung301 true true = .besteht ∧ verstaendigung301 true false = .nichtGeregelt := by decide +kernel
 
 /-- **§ 302 Abs 1 und Abs 2 Satz 1 (Beispiele):** 35 Euro bei bestehender wiederkehrender Forderung, sonst 25 Euro; eine inhaltsleere Erklärung: Wortlaut und LG Klagenfurt weichen ab (`offen`); mit Verfahrenshilfe ist die Auferlegung an den Gläubiger `offen`, ohne `besteht`; ohne Abgabe ‚nicht geregelt‘. -/

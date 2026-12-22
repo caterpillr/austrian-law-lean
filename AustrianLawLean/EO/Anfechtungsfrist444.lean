@@ -34,7 +34,8 @@ zehn gelesen; dazu RS0050744 (aus ‚AnfO §3‘, 47 Treffer, nur die ersten zeh
 dem Wortlaut des § 9 AnfO (`NOR12023215`, Fassung vom 30. Juni 2021) deckungsgleich (nur ‚befaßte‘ und ‚im Abs. 1‘ weichen ab); Abs 3
 entspricht dem § 11 Abs 3 AnfO (`NOR12023217`).
 
-* OGH **RS0050744** (`ECLI:AT:OGH0002:1990:RS0050744`, 6Ob567/90; 5Ob286/98i; 3Ob206/10f; 17Ob5/22t; 17Ob5/23v; 2023-07-11): »Der wesentliche Unterschied zwischen den sonst vollkommen übereinstimmenden Anfechtungstatbeständen der §§ 28 und 29 KO einerseits und der §§ 2 und 3 AnfO andererseits liegt ausschließlich im Zeitpunkt, von dem die Anfechtungsfristen zurückzurechnen sind. In den ersteren Fällen ist es die vom Anfechtungswerber (Masseverwalter) nicht beeinflussbare Konkurseröffnung (weshalb es notwendig ist, ihm eine - zusätzliche - Klagefrist einzuräumen), in den letzteren hingegen die Einbringung der Anfechtungsklage selbst, sodass es sich beim zeitlichen Element der Anfechtungstatbestände der AnfO in Wahrheit um Klagefristen vergleichbar jener des § 43 Abs 2 KO handelt, die ebenso wie diese und überhaupt alle Fallfristen in Analogie zu den §§ 1494 ff ABGB der Hemmung bzw der Unterbrechung wie bei der Verjährung unterliegen.« Einordnung: früherer § 2 und § 3 AnfO, gelesen auf §§ 439 und 440. Der Rechtssatz sagt: Klagefrist, Fallfrist, Hemmung und Unterbrechung analog §§ 1494 ff ABGB. Zu einem Ende auf einem freien Tag sagt er nichts; dass es dann wie im Zivilrecht rückt (§ 903 Satz 3 ABGB), ist eine Folgerung und im Modell nur eine Lesart (`Lesart444.verschiebung`).
+* OGH **RS0050744** (`ECLI:AT:OGH0002:1990:RS0050744`, 6Ob567/90; 5Ob286/98i; 3Ob206/10f; 17Ob5/22t; 17Ob5/23v; 2023-07-11): »Der wesentliche Unterschied zwischen den sonst vollkommen übereinstimmenden Anfechtungstatbeständen der §§ 28 und 29 KO einerseits und der §§ 2 und 3 AnfO andererseits liegt ausschließlich im Zeitpunkt, von dem die Anfechtungsfristen zurückzurechnen sind. In den ersteren Fällen ist es die vom Anfechtungswerber (Masseverwalter) nicht beeinflussbare Konkurseröffnung (weshalb es notwendig ist, ihm eine - zusätzliche - Klagefrist einzuräumen), in den letzteren hingegen die Einbringung der Anfechtungsklage selbst, sodass es sich beim zeitlichen Element der Anfechtungstatbestände der AnfO in Wahrheit um Klagefristen vergleichbar jener des § 43 Abs 2 KO handelt, die ebenso wie diese und überhaupt alle Fallfristen in Analogie zu den §§ 1494 ff ABGB der Hemmung bzw der Unterbrechung wie bei der Verjährung unterliegen.« Einordnung: früherer § 2 und § 3 AnfO, gelesen auf §§ 439 und 440. Der Rechtssatz sagt: Klagefrist, Fallfrist, Hemmung und Unterbrechung analog §§ 1494 ff ABGB. Zu einem Ende auf einem freien Tag sagt er nichts; dazu äußert sich OGH 7 Ob 718/87 in einer Hilfsbegründung.
+* **OGH 7 Ob 718/87** (26. 11. 1987, `JJT_19871126_OGH0002_0070OB00718_8700000_000`, im Volltext gelesen), zweijährige Frist der AnfO mit rechnerischem Ende am 17. November 1985: »Da dieser Tag jedoch ein Sonntag war, lief die zweijährige Anfechtungsfrist in analoger Anwendung des § 903 dritter Satz ABGB (SZ 38/54; EvBl 1987/263, ZVR 1974/14, 7 Ob 596/87) erst am nächstfolgenden Werktag, demnach am 18. November 1985, ab.« Einordnung: Das Ende rückt (`bisEnde444`). Die Stelle ist eine Hilfsbegründung (»Im übrigen wäre im vorliegenden Fall die zweijährige Frist […] selbst dann noch nicht abgelaufen gewesen«): In erster Linie stellt der OGH beim Veräußerungs- und Belastungsverbot auf die spätere Eintragung im Grundbuch ab. Sie betrifft die AnfO, nicht die EO, und nur den Sonntag; Feiertag und Samstag sind eine Folgerung aus derselben Analogie und Art 5 EuFrÜb. Eine andere Entscheidung zum freien Endtag der Anfechtungsfrist ist nicht gefunden (RIS Justiz, 22. Dezember 2026).
 * OGH **RS0034507** (`ECLI:AT:OGH0002:1972:RS0034507`, 5Ob135/72 und weitere; 2022-04-11): »§ 1497 ABGB ist analog auch auf einzelne Ausschlussfristen - so insbesonders auch auf die Anfechtungsfrist nach § 43 Abs 2 KO - anzuwenden.« Einordnung: zur Frist nach der KO; die Unterbrechung durch die gehörig fortgesetzte Klage rechnet `Anfechtungsbefugnis443.klageWahrt446`.
 * OGH **RS0114352** (`ECLI:AT:OGH0002:2000:RS0114352`, 2Ob282/00k; 2Ob43/02s; 2002-02-28): »Die Mitteilung der Anfechtungsabsicht muss dem Anfechtungsgegner noch vor Ablauf der Anfechtungsfrist zugestellt worden sein, um die hemmende Wirkung entfalten zu können; eine Mitteilung vor Ablauf der Anfechtungsfrist erfolgt durch das bloße Einlangen des Schriftsatzes bei Gericht nicht.« Einordnung: früherer § 9 AnfO; maßgeblich ist allein der Tag der Zustellung (Feld von `Mitteilung444`), nicht der des Einlangens.
 * OGH **RS0105092** (`ECLI:AT:OGH0002:1996:RS0105092`, 7Ob516/96; 2Ob282/00k; 2Ob43/02s; 2002-02-28): »Erfährt der Gläubiger einer fälligen aber noch nicht vollstreckbaren Forderung von einer anfechtbaren Rechtshandlung des Schuldners, dann muß er, wenn ein Verfahren zur Erlangung eines vollstreckbaren Titels gegen den Schuldner noch nicht anhängig ist, den Schuldner unverzüglich klagen und das Verfahren über die Klage gehörig fortsetzen. Für die Beurteilung der Frage, ob die Klage auf Erlangung eines vollstreckbaren Titels gegen den Schuldner unverzüglich eingebracht wurde, ist nicht der zeitliche Zusammenhang mit der tatsächlich erfolgten Mitteilung von der Anfechtungsabsicht maßgebend sondern der Zeitpunkt der Kenntnisnahme von der anfechtbaren Rechtshandlung. Das Verstreichenlassen eines Zeitraums von knapp 10 Monaten nach Kenntnis von der anfechtbaren Rechtshandlung entspricht nicht dem Gebot zum ehesten Handeln.« Einordnung: ‚unverzüglich‘ ist Wertung in `Klage444`, ab Kenntnis; die knapp zehn Monate sind ein Einzelfall und keine Rechenregel.
@@ -53,7 +54,7 @@ entspricht dem § 11 Abs 3 AnfO (`NOR12023217`).
 
 **Rechtsprechung:** OGH RS0050744 (zur AnfO): in Wahrheit Klagefristen, die der Hemmung und Unterbrechung wie bei der Verjährung unterliegen.
 
-**Modell:** `innerhalb444` rechnet nach dem Wortlaut nur bis zum Tag gleicher Zahl, nach der Lesart Verschiebung (Folgerung aus RS0050744, der die Verschiebung selbst nicht nennt) mit dem Rücken eines freien Endtages (`Regel.zivilrecht`, § 903 Satz 3 ABGB bzw. Art 5 EuFrÜb); `innerhalbBeide444` gibt offen, wo die Lesarten abweichen (`freier_tag_444`). § 126 Abs 2 ZPO gilt nicht: die Anfechtungsfrist ist keine Verfahrensfrist, sondern eine Frist des materiellen Rechts.
+**Modell:** Das Modell folgt der Rechtsprechung: `innerhalb444` rechnet vorwärts ab der Handlung, und ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag (OGH 7 Ob 718/87, Hilfsbegründung zur AnfO; `freier_tag_444`). Die Regel ist die der materiellen Fristen (`Regel.zivilrecht`, § 903 Satz 3 ABGB mit Art 5 EuFrÜb, wie `Fristart78.Art78.materiell`); am Karfreitag bleibt das Ende offen. Gegenlesart nach dem Wortlaut: Die Jahre sind von der Anfechtung zurückzurechnen, dann rückte nichts, denn Art 5 EuFrÜb gilt nicht für zurückgerechnete Fristen (Art 1 Abs 1). Diese Lesart rechnet `rueckgerechnet444` zum Vergleich: Handlung am 8. Dezember 2025, Anfechtung am 9. Dezember 2026 ergibt im Modell `ja`, zurückgerechnet `nein` (`rueckgerechnet_anders_444`). § 126 Abs 2 ZPO gilt nicht: Die Anfechtungsfrist ist keine Verfahrensfrist.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
@@ -65,20 +66,20 @@ entspricht dem § 11 Abs 3 AnfO (`NOR12023217`).
 
 * **Die Hemmung verkürzt nie (`hemmung_erhaelt_ja_444`):** Ist die Handlung ohne Hemmung innerhalb der Frist, bleibt sie es mit jeder Lage der Hemmung.
 * **Z 3 gilt in beiden Fällen (`ohne_mitteilung_keine_hemmung_444`, `ohne_klage_keine_hemmung_444`):** Ohne Mitteilung oder ohne Klage gegen den Schuldner zählt nur die ungehemmte Frist.
-* **Freier Tag am Ende (`freier_tag_444`):** Fällt das Ende auf den 8. Dezember oder auf einen Samstag, weichen der Wortlaut und die Lesart Verschiebung ab.
+* **Freier Tag am Ende (`freier_tag_444`):** Fällt das Ende auf den 8. Dezember, einen Samstag oder einen Sonntag, kann noch am nächsten Werktag angefochten werden; bei einem Ende am Karfreitag ist das offen.
 * **Bis zum letzten Tag (`am_letzten_tag_444`):** Für alle Zeiträume ist eine Anfechtung am Tag gleicher Zahl innerhalb der Frist.
 
 **Annahmen:**
 
 * Ein Jahr und sechs Monate zählen als Tag gleicher Zahl mit Klemmung zum Monatsletzten (`Datum.plusJahre`, `Datum.plusMonate`, § 902 Abs 2 ABGB).
 * ‚Ende des sechsten Monats seit‘ ist der Tag gleicher Zahl sechs Monate nach dem Eintritt der Vollstreckbarkeit.
-* Für ein Fristende vor dem Jahr 2000 rechnet das Modell den freien Tag nicht (Tageszählung ab 2000); ein Tag danach im selben Jahr ist dann nach der Lesart Verschiebung offen. Bei Rechtshandlungen, auf die § 444 anzuwenden ist (§ 502 Abs 8), kommt das nicht vor.
+* Für ein Fristende vor dem Jahr 2000 rechnet das Modell den freien Tag nicht (Tageszählung ab 2000); ein Tag danach im selben Jahr ist dann offen. Bei Rechtshandlungen, auf die § 444 anzuwenden ist (§ 502 Abs 8), kommt das nicht vor.
 * Ohne Vortrag einer Hemmung (keine Lage) rechnet `innerhalb444` die ungehemmte Frist.
 * Unmögliche Eingaben ergeben none: Kenntnis vor der Rechtshandlung, Zustellung vor der Kenntnis.
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): 83 Mutanten, 75 gültig, 73 getötet, 2 überlebt, 8 ungültig. Die beiden Überlebenden sind gleichwertig: die vertauschten Argumente der kommutativen Verknüpfung in `klageErfuellt444` und der symmetrischen `beideWertung444` in `innerhalbBeide444`. Von Hand (9 Mutanten, alle getötet): `ende444`, `zustellungWieKlage444`, `mitteilungWirkt444` und `beideWertung444` (keine gültigen Werkzeugmutanten oder kein brechender Mutant) sowie die Wahl der Lesart in `innerhalbBeide444`. Nach dem Review (22. 12. 2026) neu gerechnet; dazu 3 Handmutanten an den geänderten Stellen (`vollstreckbarkeit444` und ihr Aufruf), alle getötet.
+`tools/mutiere.py` (22. Dezember 2026), nach der Umstellung auf OGH 7 Ob 718/87 für die sechs geänderten Definitionen (`bisEnde444`, `vollstreckbarkeit444`, `mitteilungWirksam444`, `hemmungGilt444`, `inHemmung444`, `innerhalb444`): 49 Mutanten, 43 gültig, alle getötet, 6 ungültig. Zwei Handmutanten zur Regel in `bisEnde444` (§ 126 Abs 2 ZPO, keine Verschiebung) getötet, beide durch `freier_tag_444`. Die übrigen Definitionen sind unverändert und im ersten Lauf geprüft; dort überlebte nur ein gleichwertiger Mutant in `klageErfuellt444` (vertauschte Argumente der kommutativen Verknüpfung). Von Hand getötet: `ende444`, `zustellungWieKlage444`, `mitteilungWirkt444`. Nach dem Review: `rueckgerechnet444` 11 Mutanten, alle gültig und getötet.
 
 ## Nicht modelliert
 
@@ -88,7 +89,7 @@ entspricht dem § 11 Abs 3 AnfO (`NOR12023217`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 444 EO, OGH RS0050744, RS0114352, RS0105092, RS0050314 | `hemmung_erhaelt_ja_444`, `ohne_mitteilung_keine_hemmung_444`, `vollstreckbar_ab_kenntnis_444`, `freier_tag_444`, `am_letzten_tag_444`
+-- Modultabelle: § 444 EO, OGH RS0050744, 7 Ob 718/87, RS0114352, RS0105092, RS0050314 | `hemmung_erhaelt_ja_444`, `ohne_mitteilung_keine_hemmung_444`, `vollstreckbar_ab_kenntnis_444`, `freier_tag_444`, `am_letzten_tag_444`
 
 namespace AustrianLawLean.EO.Anfechtungsfrist444
 
@@ -121,25 +122,26 @@ def Zeitraum439.jahre : Zeitraum439 → Nat
     nach der Rechtshandlung (§ 902 Abs 2 ABGB). -/
 def ende444 (z : Zeitraum439) (handlung : KalenderTag) : Datum := handlung.val.plusJahre z.jahre
 
-/-- Was an einem Ende auf einem freien Tag gilt. -/
-inductive Lesart444 where
-  /-- Wortlaut: ‚in den letzten … Jahren vor der Anfechtung‘, zurückgerechnet bis zum Tag gleicher Zahl; keine Verschiebung. -/
-  | wortlaut
-  /-- Lesart Verschiebung (Folgerung aus RS0050744): Als Klagefrist rückt das Ende wie im Zivilrecht auf den nächsten Werktag. Der Rechtssatz
-      nennt die Verschiebung nicht. -/
-  | verschiebung
-  deriving DecidableEq, Repr
-
-/-- Liegt der Tag nicht nach dem Fristende? Bis zum Ende `ja`; danach nach dem **Wortlaut** `nein`, nach der **Lesart Verschiebung**
-    (Folgerung aus RS0050744) erst nach dem verschobenen freien Endtag. Vor dem Jahr 2000 ist die Verschiebung nicht gerechnet:
-    im selben Jahr offen. -/
-def bisEnde444 (s : Lesart444) (k : Fristkalender) (ende d : Datum) : Wertung :=
+/-- Liegt der Tag nicht nach dem Fristende? Die Anfechtungsfrist ist eine materielle Frist: Ein Ende an einem Samstag, Sonntag oder
+    Feiertag rückt auf den nächsten Werktag (OGH 7 Ob 718/87 in einer Hilfsbegründung zum Sonntag, § 903 Satz 3 ABGB; `Regel.zivilrecht`), am Karfreitag bleibt das offen. Vor
+    dem Jahr 2000 ist die Verschiebung nicht gerechnet: im selben Jahr offen. -/
+def bisEnde444 (k : Fristkalender) (ende d : Datum) : Wertung :=
   if Datum.le d ende then .ja
-  else match s with
-    | .wortlaut => .nein
-    | .verschiebung =>
-      if ende.jahr < 2000 then (if d.jahr = ende.jahr then .offen else .nein)
-      else (Regel.zivilrecht.ende k ende.toTag).rechtzeitig d.toTag
+  else if ende.jahr < 2000 then (if d.jahr = ende.jahr then .offen else .nein)
+  else (Regel.zivilrecht.ende k ende.toTag).rechtzeitig d.toTag
+
+/-- **Gegenlesart nach dem Wortlaut von § 439 (Rückrechnung), nur zum Vergleich:** Liegt die Handlung ‚in den letzten … vor der
+    Anfechtung‘, wenn man vom Tag der Anfechtung zurückrechnet? Der Zeitraum beginnt am Tag gleicher Zahl so viele Jahre davor (fehlt er, am
+    Monatsletzten) und rückt nicht. Ohne Hemmung; Handlung nach der Anfechtung `nein`, am selben Tag offen, wie in `innerhalb444`. Das Modell
+    folgt dieser Lesart nicht (Spannung im Kopf). -/
+def rueckgerechnet444 (z : Zeitraum439) (handlung anfechtung : KalenderTag) : Wertung :=
+  let jahr := anfechtung.val.jahr - z.jahre
+  let monat := anfechtung.val.monat
+  let beginn : Datum := ⟨jahr, monat, min anfechtung.val.tag (Datum.tageImMonat jahr monat)⟩
+  if Datum.lt anfechtung.val handlung.val then .nein
+  else if anfechtung.val = handlung.val then .offen
+  else if Datum.le beginn handlung.val then .ja
+  else .nein
 
 /-! ## Die Hemmung (§ 444) -/
 
@@ -253,13 +255,13 @@ def hemmungsEnde444 (vollstreckbar : KalenderTag) : Datum := vollstreckbar.val.p
 /-- **§ 444 Abs 1 Satz 1 (‚noch nicht vollstreckbar‘):** War die Forderung noch nicht vollstreckbar? Nie vollstreckbar `ja`; schon vor der
     Kenntnis von der Rechtshandlung `nein`; ab der Kenntnis bis zum Ablauf offen, gleich ob vor oder nach der Mitteilung (den
     Bezugszeitpunkt nennt der Text nicht); erst nach dem Ablauf `ja`. -/
-def vollstreckbarkeit444 (s : Lesart444) (k : Fristkalender) (ende : Datum) (kenntnis : KalenderTag) (vollstreckbar : Option KalenderTag) :
+def vollstreckbarkeit444 (k : Fristkalender) (ende : Datum) (kenntnis : KalenderTag) (vollstreckbar : Option KalenderTag) :
     Wertung :=
   match vollstreckbar with
   | none => .ja
   | some v =>
     if Datum.lt v.val kenntnis.val then .nein
-    else match bisEnde444 s k ende v.val with
+    else match bisEnde444 k ende v.val with
       | .nein => .ja
       | _ => .offen
 
@@ -267,29 +269,29 @@ def vollstreckbarkeit444 (s : Lesart444) (k : Fristkalender) (ende : Datum) (ken
     Heilung nicht modelliert), an einen tauglichen Empfänger, vor dem Ablauf der Frist, und war die Forderung noch nicht
     vollstreckbar (`vollstreckbarkeit444`)? Gleichentags mit der Kenntnis offen.
     * @key p444/abs1/z3 -/
-def mitteilungWirksam444 (s : Lesart444) (k : Fristkalender) (ende : Datum) (kenntnis : KalenderTag) (vollstreckbar : Option KalenderTag)
+def mitteilungWirksam444 (k : Fristkalender) (ende : Datum) (kenntnis : KalenderTag) (vollstreckbar : Option KalenderTag)
     (m : Mitteilung444) : Wertung :=
   Wertung.und (zustellweg444 m.weg)
     (Wertung.und (if zustellungWieKlage444 m.form = .besteht then .ja else .offen)
       (Wertung.und (empfaengerTaugt444 m.an)
-        (Wertung.und (bisEnde444 s k ende m.zugestellt.val)
-          (Wertung.und (vollstreckbarkeit444 s k ende kenntnis vollstreckbar)
+        (Wertung.und (bisEnde444 k ende m.zugestellt.val)
+          (Wertung.und (vollstreckbarkeit444 k ende kenntnis vollstreckbar)
             (if m.zugestellt.val = kenntnis.val then .offen else .ja)))))
 
 /-- **§ 444 Abs 1 (Voraussetzungen):** Fällig vor dem Ablauf, die Klage nach Z 1 oder 2 und in beiden Fällen die Mitteilung nach Z 3.
     * @key p444/abs1/satz1 -/
-def hemmungGilt444 (s : Lesart444) (k : Fristkalender) (ende : Datum) (l : Lage444) : Wertung :=
+def hemmungGilt444 (k : Fristkalender) (ende : Datum) (l : Lage444) : Wertung :=
   match l.mitteilung with
   | none => .nein
   | some m =>
-    Wertung.und (bisEnde444 s k ende l.faellig.val)
-      (Wertung.und (klageErfuellt444 l.klage) (mitteilungWirksam444 s k ende l.kenntnis l.vollstreckbar m))
+    Wertung.und (bisEnde444 k ende l.faellig.val)
+      (Wertung.und (klageErfuellt444 l.klage) (mitteilungWirksam444 k ende l.kenntnis l.vollstreckbar m))
 
 /-- Liegt der Tag im gehemmten Zeitraum? Ohne Vollstreckbarkeit läuft die Frist nicht ab (`ja`), sonst bis zum Ende der Hemmung. -/
-def inHemmung444 (s : Lesart444) (k : Fristkalender) (vollstreckbar : Option KalenderTag) (d : Datum) : Wertung :=
+def inHemmung444 (k : Fristkalender) (vollstreckbar : Option KalenderTag) (d : Datum) : Wertung :=
   match vollstreckbar with
   | none => .ja
-  | some v => bisEnde444 s k (hemmungsEnde444 v) d
+  | some v => bisEnde444 k (hemmungsEnde444 v) d
 
 /-- Sind die Tage der Lage möglich: Kenntnis nicht vor der Handlung, Zustellung nicht vor der Kenntnis? -/
 def moeglich444 (handlung : KalenderTag) (l : Lage444) : Bool :=
@@ -298,34 +300,25 @@ def moeglich444 (handlung : KalenderTag) (l : Lage444) : Bool :=
      | none => true
      | some m => Datum.le l.kenntnis.val m.zugestellt.val)
 
-/-- **Der Fristbaustein (je Lesart):** Ist die Handlung ‚in den letzten … vor der Anfechtung‘ vorgenommen, auch mit der Hemmung des § 444?
+/-- **Der Fristbaustein:** Ist die Handlung ‚in den letzten … vor der Anfechtung‘ vorgenommen, auch mit der Hemmung des § 444?
     Handlung nach der Anfechtung `nein`, am selben Tag offen (Reihenfolge); sonst die ungehemmte Frist oder (nie verkürzend) die
     gehemmte. Unmögliche Lage: `none`. Reine Zeitrechnung: ob § 444 für die Handlung gilt (§ 502 Abs 8), ist
     hier nicht geprüft.
     * @key p444/abs1/satz1 -/
-def innerhalb444 (s : Lesart444) (k : Fristkalender) (z : Zeitraum439) (handlung anfechtung : KalenderTag) (hemmung : Option Lage444) :
+def innerhalb444 (k : Fristkalender) (z : Zeitraum439) (handlung anfechtung : KalenderTag) (hemmung : Option Lage444) :
     Option Wertung :=
   if Datum.lt anfechtung.val handlung.val then some .nein
   else if anfechtung.val = handlung.val then some .offen
   else
     let ende := ende444 z handlung
-    let ohne := bisEnde444 s k ende anfechtung.val
+    let ohne := bisEnde444 k ende anfechtung.val
     match hemmung with
     | none => some ohne
     | some l =>
       if moeglich444 handlung l then
         some (Wertung.oder ohne
-          (Wertung.und (hemmungGilt444 s k ende l) (inHemmung444 s k l.vollstreckbar anfechtung.val)))
+          (Wertung.und (hemmungGilt444 k ende l) (inHemmung444 k l.vollstreckbar anfechtung.val)))
       else none
-
-/-- Zwei Wertungen zusammen: gleich, dann diese; sonst offen. -/
-def beideWertung444 (a b : Wertung) : Wertung := if a = b then a else .offen
-
-/-- **Der Fristbaustein (beide Lesarten):** gleich, dann dieser Wert; sonst offen. -/
-def innerhalbBeide444 (k : Fristkalender) (z : Zeitraum439) (handlung anfechtung : KalenderTag) (hemmung : Option Lage444) :
-    Option Wertung :=
-  (innerhalb444 .wortlaut k z handlung anfechtung hemmung).bind (fun a =>
-    (innerhalb444 .verschiebung k z handlung anfechtung hemmung).map (fun b => beideWertung444 a b))
 
 /-! ## Wirkung der Mitteilung -/
 
@@ -350,42 +343,63 @@ def mitteilungWirkt444 : Person444 → Ausgang
 /-- Ein Jahr, zwei Jahre, zehn Jahre: letzter Tag und erster Tag danach, ohne freien Tag; auch die Handlung am 29. Februar. Zehn Jahre ab dem
     ersten Tag, für den § 444 gilt (1. Juli 2021, § 502 Abs 8). -/
 theorem grenzen_444 :
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2026 3 10) none = some .ja ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2026 3 11) none = some .nein ∧
-    innerhalbBeide444 kalender2026 .zweiJahre (kt 2024 3 10) (kt 2026 3 10) none = some .ja ∧
-    innerhalbBeide444 kalender2026 .zweiJahre (kt 2024 3 10) (kt 2026 3 11) none = some .nein ∧
-    innerhalbBeide444 kalender2026 .zehnJahre (kt 2021 7 1) (kt 2031 7 1) none = some .ja ∧
-    innerhalbBeide444 kalender2026 .zehnJahre (kt 2021 7 1) (kt 2031 7 2) none = some .nein ∧
-    innerhalb444 .wortlaut kalender2026 .zweiJahre (kt 2024 2 29) (kt 2026 2 28) none = some .ja := by decide
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2026 3 10) none = some .ja ∧
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2026 3 11) none = some .nein ∧
+    innerhalb444 kalender2026 .zweiJahre (kt 2024 3 10) (kt 2026 3 10) none = some .ja ∧
+    innerhalb444 kalender2026 .zweiJahre (kt 2024 3 10) (kt 2026 3 11) none = some .nein ∧
+    innerhalb444 kalender2026 .zehnJahre (kt 2021 7 1) (kt 2031 7 1) none = some .ja ∧
+    innerhalb444 kalender2026 .zehnJahre (kt 2021 7 1) (kt 2031 7 2) none = some .nein ∧
+    innerhalb444 kalender2026 .zweiJahre (kt 2024 2 29) (kt 2026 2 28) none = some .ja := by decide
 
-/-- Der Endtag auf dem 8. Dezember (Mariä Empfängnis) und auf einem Samstag (28. Februar nach einer Handlung am 29. Februar): Wortlaut
-    `nein`, Lesart Verschiebung `ja`, zusammen offen; nach dem verschobenen Ende beide `nein`. -/
+/-- Der Endtag auf dem 8. Dezember (Mariä Empfängnis), auf einem Sonntag (wie in OGH 7 Ob 718/87) und auf einem Samstag (28. Februar
+    nach einer Handlung am 29. Februar): am nächsten Werktag `ja`, danach `nein`. Ein Ende am Karfreitag, 3. April 2026: am Dienstag nach
+    Ostern, 7. April, offen, danach `nein`. -/
 theorem freier_tag_444 :
-    innerhalb444 .wortlaut kalender2026 .einJahr (kt 2025 12 8) (kt 2026 12 9) none = some .nein ∧
-    innerhalb444 .verschiebung kalender2026 .einJahr (kt 2025 12 8) (kt 2026 12 9) none = some .ja ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 12 8) (kt 2026 12 9) none = some .offen ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 12 8) (kt 2026 12 10) none = some .nein ∧
-    innerhalbBeide444 kalender2026 .zweiJahre (kt 2024 2 29) (kt 2026 3 2) none = some .offen ∧
-    innerhalbBeide444 kalender2026 .zweiJahre (kt 2024 2 29) (kt 2026 3 3) none = some .nein := by decide
+    innerhalb444 kalender2026 .einJahr (kt 2025 12 8) (kt 2026 12 9) none = some .ja ∧
+    innerhalb444 kalender2026 .einJahr (kt 2025 12 8) (kt 2026 12 10) none = some .nein ∧
+    innerhalb444 kalender2026 .zweiJahre (kt 2024 11 15) (kt 2026 11 16) none = some .ja ∧
+    innerhalb444 kalender2026 .zweiJahre (kt 2024 11 15) (kt 2026 11 17) none = some .nein ∧
+    innerhalb444 kalender2026 .zweiJahre (kt 2024 2 29) (kt 2026 3 2) none = some .ja ∧
+    innerhalb444 kalender2026 .zweiJahre (kt 2024 2 29) (kt 2026 3 3) none = some .nein ∧
+    innerhalb444 kalender2026 .einJahr (kt 2025 4 3) (kt 2026 4 7) none = some .offen ∧
+    innerhalb444 kalender2026 .einJahr (kt 2025 4 3) (kt 2026 4 8) none = some .nein := by decide
+
+/-- **Vorwärts mit Verschiebung gegen Rückrechnung (§ 439 Z 4):** Handlung am 8. Dezember 2025. Anfechtung am Feiertag, 8. Dezember 2026: in
+    beiden Lesarten `ja`. Anfechtung am 9. Dezember 2026: im Modell `ja` (das Ende rückt vom Feiertag), zurückgerechnet `nein` (das Jahr beginnt
+    am 9. Dezember 2025). Ohne freien Tag am Ende ergeben beide dasselbe, auch bei zwei und zehn Jahren und bei einer Anfechtung am 29. Februar;
+    Handlung am Tag der Anfechtung offen, danach `nein`. -/
+theorem rueckgerechnet_anders_444 :
+    innerhalb444 kalender2026 .einJahr (kt 2025 12 8) (kt 2026 12 8) none = some .ja ∧
+    rueckgerechnet444 .einJahr (kt 2025 12 8) (kt 2026 12 8) = .ja ∧
+    innerhalb444 kalender2026 .einJahr (kt 2025 12 8) (kt 2026 12 9) none = some .ja ∧
+    rueckgerechnet444 .einJahr (kt 2025 12 8) (kt 2026 12 9) = .nein ∧
+    rueckgerechnet444 .zweiJahre (kt 2024 3 10) (kt 2026 3 10) = .ja ∧
+    rueckgerechnet444 .zweiJahre (kt 2024 3 10) (kt 2026 3 11) = .nein ∧
+    rueckgerechnet444 .zehnJahre (kt 2021 7 1) (kt 2031 7 1) = .ja ∧
+    rueckgerechnet444 .zehnJahre (kt 2021 7 1) (kt 2031 7 2) = .nein ∧
+    rueckgerechnet444 .einJahr (kt 2027 2 28) (kt 2028 2 29) = .ja ∧
+    rueckgerechnet444 .einJahr (kt 2027 2 27) (kt 2028 2 29) = .nein ∧
+    rueckgerechnet444 .einJahr (kt 2026 3 10) (kt 2026 3 10) = .offen ∧
+    rueckgerechnet444 .einJahr (kt 2026 3 10) (kt 2026 3 9) = .nein := by decide
 
 /-- Vor, am und nach dem Tag der Rechtshandlung: nach der Anfechtung vorgenommen `nein`, am selben Tag offen. -/
 theorem selber_tag_444 :
-    innerhalbBeide444 kalender2026 .einJahr (kt 2026 3 10) (kt 2026 3 9) none = some .nein ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2026 3 10) (kt 2026 3 10) none = some .offen ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2026 3 10) (kt 2026 3 11) none = some .ja := by decide
+    innerhalb444 kalender2026 .einJahr (kt 2026 3 10) (kt 2026 3 9) none = some .nein ∧
+    innerhalb444 kalender2026 .einJahr (kt 2026 3 10) (kt 2026 3 10) none = some .offen ∧
+    innerhalb444 kalender2026 .einJahr (kt 2026 3 10) (kt 2026 3 11) none = some .ja := by decide
 
-/-- **Bis zum letzten Tag:** Für alle Zeiträume, Kalender und Lesarten ist ein Anfechtungstag nach der Handlung und nicht nach dem Ende
+/-- **Bis zum letzten Tag:** Für alle Zeiträume und Kalender ist ein Anfechtungstag nach der Handlung und nicht nach dem Ende
     innerhalb der Frist. -/
-theorem am_letzten_tag_444 (s : Lesart444) (k : Fristkalender) (z : Zeitraum439) (handlung anfechtung : KalenderTag)
+theorem am_letzten_tag_444 (k : Fristkalender) (z : Zeitraum439) (handlung anfechtung : KalenderTag)
     (hnach : Datum.lt anfechtung.val handlung.val = false) (hne : anfechtung.val ≠ handlung.val)
     (hle : Datum.le anfechtung.val (ende444 z handlung) = true) :
-    innerhalb444 s k z handlung anfechtung none = some .ja := by
+    innerhalb444 k z handlung anfechtung none = some .ja := by
   simp [innerhalb444, bisEnde444, hnach, hne, hle]
 
 /-- **Die Hemmung verkürzt nie:** Ist die Handlung ohne Hemmung innerhalb, so auch mit jeder möglichen Lage. -/
-theorem hemmung_erhaelt_ja_444 (s : Lesart444) (k : Fristkalender) (z : Zeitraum439) (handlung anfechtung : KalenderTag)
-    (l : Lage444) (w : Wertung) (h : innerhalb444 s k z handlung anfechtung none = some .ja)
-    (hw : innerhalb444 s k z handlung anfechtung (some l) = some w) : w = .ja := by
+theorem hemmung_erhaelt_ja_444 (k : Fristkalender) (z : Zeitraum439) (handlung anfechtung : KalenderTag)
+    (l : Lage444) (w : Wertung) (h : innerhalb444 k z handlung anfechtung none = some .ja)
+    (hw : innerhalb444 k z handlung anfechtung (some l) = some w) : w = .ja := by
   unfold innerhalb444 at h hw
   by_cases h1 : Datum.lt anfechtung.val handlung.val = true
   · simp [h1] at h
@@ -397,27 +411,27 @@ theorem hemmung_erhaelt_ja_444 (s : Lesart444) (k : Fristkalender) (z : Zeitraum
       exact hw.symm
 
 /-- **Z 3 gilt in beiden Fällen:** Ohne Mitteilung ergibt jede mögliche Lage dasselbe wie keine. -/
-theorem ohne_mitteilung_keine_hemmung_444 (s : Lesart444) (k : Fristkalender) (z : Zeitraum439) (handlung anfechtung : KalenderTag)
+theorem ohne_mitteilung_keine_hemmung_444 (k : Fristkalender) (z : Zeitraum439) (handlung anfechtung : KalenderTag)
     (f : KalenderTag) (v : Option KalenderTag) (ke : KalenderTag) (kl : Klage444)
     (hm : moeglich444 handlung ⟨f, v, ke, kl, none⟩ = true) :
-    innerhalb444 s k z handlung anfechtung (some ⟨f, v, ke, kl, none⟩) = innerhalb444 s k z handlung anfechtung none := by
+    innerhalb444 k z handlung anfechtung (some ⟨f, v, ke, kl, none⟩) = innerhalb444 k z handlung anfechtung none := by
   unfold innerhalb444
   split
   · rfl
   · split
     · rfl
     · simp only [hm, hemmungGilt444, ite_true]
-      cases bisEnde444 s k (ende444 z handlung) anfechtung.val <;> rfl
+      cases bisEnde444 k (ende444 z handlung) anfechtung.val <;> rfl
 
 /-- **Ohne Klage gegen den Schuldner keine Hemmung.** -/
-theorem ohne_klage_keine_hemmung_444 (s : Lesart444) (k : Fristkalender) (ende : Datum) (f : KalenderTag) (v : Option KalenderTag)
-    (ke : KalenderTag) (m : Option Mitteilung444) : hemmungGilt444 s k ende ⟨f, v, ke, .keine, m⟩ = .nein := by
+theorem ohne_klage_keine_hemmung_444 (k : Fristkalender) (ende : Datum) (f : KalenderTag) (v : Option KalenderTag)
+    (ke : KalenderTag) (m : Option Mitteilung444) : hemmungGilt444 k ende ⟨f, v, ke, .keine, m⟩ = .nein := by
   unfold hemmungGilt444
   cases m with
   | none => rfl
   | some m =>
     simp only [klageErfuellt444]
-    cases bisEnde444 s k ende f.val <;> rfl
+    cases bisEnde444 k ende f.val <;> rfl
 
 /-- Die Lage der Beispiele: Handlung am 10. März 2025, Forderung fällig am 1. Juni 2025, Kenntnis am 1. September 2025, neue Klage,
     Mitteilung am angegebenen Tag an den angegebenen Empfänger. -/
@@ -425,42 +439,42 @@ def beispielLage444 (v : Option KalenderTag) (zugestellt : KalenderTag) (an : Em
   ⟨kt 2025 6 1, v, kt 2025 9 1, kl, some ⟨zugestellt, .gericht .bezirksgericht .ja, .mitNachweis, an⟩⟩
 
 /-- Die ungehemmte Jahresfrist endet am 10. März 2026. Noch nicht vollstreckbar: die Frist läuft nicht ab. Vollstreckbar am 10. April
-    2026: bis 10. Oktober 2026 (Samstag, nach der Lesart Verschiebung bis 12. Oktober). Zustellung nach Fristablauf, an den
+    2026: rechnerisch bis 10. Oktober 2026 (Samstag), verschoben bis Montag, 12. Oktober. Zustellung nach Fristablauf, an den
     Schuldner oder ohne Klage hemmt nicht; am Tag der Kenntnis offen; vor der Kenntnis unmöglich. Vollstreckbar zwischen Kenntnis und
     Zustellung: offen, soweit die Hemmung bis zum Tag der Anfechtung reichen würde. -/
 theorem hemmung_beispiele_444 :
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
       (some (beispielLage444 none (kt 2025 10 1) .handlungsgegner (.neu .ja .ja))) = some .ja ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2026 10 10)
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2026 10 10)
       (some (beispielLage444 (some (kt 2026 4 10)) (kt 2026 3 10) .erbe (.anhaengig .ja))) = some .ja ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2026 10 12)
-      (some (beispielLage444 (some (kt 2026 4 10)) (kt 2026 3 10) .anfechtungsgegner (.anhaengig .ja))) = some .offen ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2026 10 13)
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2026 10 12)
+      (some (beispielLage444 (some (kt 2026 4 10)) (kt 2026 3 10) .anfechtungsgegner (.anhaengig .ja))) = some .ja ∧
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2026 10 13)
       (some (beispielLage444 (some (kt 2026 4 10)) (kt 2026 3 10) .erbe (.anhaengig .ja))) = some .nein ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
       (some (beispielLage444 none (kt 2026 3 11) .handlungsgegner (.neu .ja .ja))) = some .nein ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
       (some (beispielLage444 none (kt 2025 10 1) .schuldner (.neu .ja .ja))) = some .nein ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
       (some (beispielLage444 none (kt 2025 10 1) .sonstiger (.neu .ja .ja))) = some .nein ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
       (some (beispielLage444 none (kt 2025 10 1) .handlungsgegner (.neu .nein .ja))) = some .nein ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
       (some (beispielLage444 none (kt 2025 10 1) .handlungsgegner (.neu .ja .offen))) = some .offen ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
       (some (beispielLage444 none (kt 2025 9 1) .handlungsgegner (.neu .ja .ja))) = some .offen ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2027 1 1)
       (some (beispielLage444 none (kt 2025 8 31) .handlungsgegner (.neu .ja .ja))) = none ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (kt 2026 3 13)
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (kt 2026 3 13)
       (some (beispielLage444 (some (kt 2025 9 15)) (kt 2025 10 1) .handlungsgegner (.neu .ja .ja))) = some .offen ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 9 2) (kt 2027 1 1)
+    innerhalb444 kalender2026 .einJahr (kt 2025 9 2) (kt 2027 1 1)
       (some (beispielLage444 none (kt 2025 10 1) .handlungsgegner (.neu .ja .ja))) = none := by decide
 
 /-- Die Grenze der Verschiebung: Endet die Frist 1999, ist ein Tag danach im selben Jahr offen; endet sie 2000, wird gerechnet. -/
 theorem verschiebung_ab_2000_444 :
-    bisEnde444 .verschiebung kalender2026 ⟨1999, 3, 1⟩ ⟨1999, 4, 1⟩ = .offen ∧
-    bisEnde444 .verschiebung kalender2026 ⟨1999, 3, 1⟩ ⟨2000, 4, 1⟩ = .nein ∧
-    bisEnde444 .verschiebung kalender2026 ⟨2000, 3, 1⟩ ⟨2000, 4, 3⟩ = .nein := by decide
+    bisEnde444 kalender2026 ⟨1999, 3, 1⟩ ⟨1999, 4, 1⟩ = .offen ∧
+    bisEnde444 kalender2026 ⟨1999, 3, 1⟩ ⟨2000, 4, 1⟩ = .nein ∧
+    bisEnde444 kalender2026 ⟨2000, 3, 1⟩ ⟨2000, 4, 3⟩ = .nein := by decide
 
 /-- Möglich ist die Kenntnis schon am Tag der Handlung; eine Lage ohne Mitteilung ist ebenfalls möglich. -/
 theorem moegliche_lage_444 :
@@ -469,9 +483,9 @@ theorem moegliche_lage_444 :
 
 /-- **Vollstreckbar ab der Kenntnis (§ 444 Abs 1 Satz 1):** Bis zum Ablauf ist die Frage immer offen, vor der Kenntnis immer `nein`; der Tag der
     Mitteilung ändert daran nichts. -/
-theorem vollstreckbar_ab_kenntnis_444 (s : Lesart444) (k : Fristkalender) (ende : Datum) (kenntnis v : KalenderTag) :
-    (Datum.lt v.val kenntnis.val = true → vollstreckbarkeit444 s k ende kenntnis (some v) = .nein) ∧
-    (Datum.lt v.val kenntnis.val = false → Datum.le v.val ende = true → vollstreckbarkeit444 s k ende kenntnis (some v) = .offen) := by
+theorem vollstreckbar_ab_kenntnis_444 (k : Fristkalender) (ende : Datum) (kenntnis v : KalenderTag) :
+    (Datum.lt v.val kenntnis.val = true → vollstreckbarkeit444 k ende kenntnis (some v) = .nein) ∧
+    (Datum.lt v.val kenntnis.val = false → Datum.le v.val ende = true → vollstreckbarkeit444 k ende kenntnis (some v) = .offen) := by
   constructor
   · intro h; simp [vollstreckbarkeit444, h]
   · intro h he; simp [vollstreckbarkeit444, bisEnde444, h, he]
@@ -479,15 +493,15 @@ theorem vollstreckbar_ab_kenntnis_444 (s : Lesart444) (k : Fristkalender) (ende 
 /-- Kenntnis am 1. September 2025, Ablauf am 10. März 2026: Vollstreckbarkeit vor der Kenntnis, am Tag, danach, am letzten Tag und nach dem
     Ablauf; fällig erst nach dem Ablauf hemmt nicht. -/
 theorem vollstreckbarkeit_beispiele_444 :
-    vollstreckbarkeit444 .wortlaut kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) (some (kt 2025 8 31)) = .nein ∧
-    vollstreckbarkeit444 .wortlaut kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) (some (kt 2025 9 1)) = .offen ∧
-    vollstreckbarkeit444 .wortlaut kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) (some (kt 2025 9 30)) = .offen ∧
-    vollstreckbarkeit444 .wortlaut kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) (some (kt 2026 3 10)) = .offen ∧
-    vollstreckbarkeit444 .wortlaut kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) (some (kt 2026 3 11)) = .ja ∧
-    vollstreckbarkeit444 .wortlaut kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) none = .ja ∧
-    hemmungGilt444 .wortlaut kalender2026 ⟨2026, 3, 10⟩
+    vollstreckbarkeit444 kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) (some (kt 2025 8 31)) = .nein ∧
+    vollstreckbarkeit444 kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) (some (kt 2025 9 1)) = .offen ∧
+    vollstreckbarkeit444 kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) (some (kt 2025 9 30)) = .offen ∧
+    vollstreckbarkeit444 kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) (some (kt 2026 3 10)) = .offen ∧
+    vollstreckbarkeit444 kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) (some (kt 2026 3 11)) = .ja ∧
+    vollstreckbarkeit444 kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) none = .ja ∧
+    hemmungGilt444 kalender2026 ⟨2026, 3, 10⟩
       { beispielLage444 none (kt 2025 10 1) .handlungsgegner (.neu .ja .ja) with faellig := kt 2026 3 11 } = .nein ∧
-    hemmungGilt444 .wortlaut kalender2026 ⟨2026, 3, 10⟩
+    hemmungGilt444 kalender2026 ⟨2026, 3, 10⟩
       { beispielLage444 none (kt 2025 10 1) .handlungsgegner (.neu .ja .ja) with faellig := kt 2026 3 10 } = .ja := by decide
 
 /-- Ende der Hemmung sechs Monate später, mit Monatsende. -/
@@ -500,7 +514,7 @@ theorem zustellweg_beispiele_444 :
     zustellweg444 (.gericht .gerichtshofErsterInstanz .ja) = .offen ∧ zustellweg444 .notar = .ja ∧ zustellweg444 .sonst = .nein ∧
     zustellungWieKlage444 .mitNachweis = .besteht ∧ zustellungWieKlage444 .mitNachweisErsatzempfaenger = .besteht ∧
     zustellungWieKlage444 .ohneNachweis = .ausgeschlossen ∧
-    mitteilungWirksam444 .wortlaut kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) none ⟨kt 2025 10 1, .notar, .ohneNachweis, .erbe⟩ = .offen := by
+    mitteilungWirksam444 kalender2026 ⟨2026, 3, 10⟩ (kt 2025 9 1) none ⟨kt 2025 10 1, .notar, .ohneNachweis, .erbe⟩ = .offen := by
   decide
 
 /-- Wirkung der Mitteilung (RS0050314). -/

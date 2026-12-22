@@ -11,7 +11,7 @@ Wann der Verwalter eine Gesellschaft oder die Mitgliedschaft in einer Genossensc
 
 Fassung: RIS, geltende Fassung vom 21. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 339 (`NOR40233859`), § 340 (`NOR40233860`).
 
-Zitierte Normen außerhalb der Fassung: EO § 7 (`NOR40233494`, in `Bewilligung7`, über `Bewilligung7.rahmen7` als Fristbaustein), § 330 Abs 4 Z 4 (`NOR40233850`) und § 331 Abs 1 und Abs 2 Z 5 (`NOR40233851`, beide in `Vermoegensrecht326`, über `Vermoegensrecht326.Verwertungsart331`, `Vermoegensrecht326.genehmigung331` und `Vermoegensrecht326.bestellpflicht330`); UGB (Gesetzesnummer 10001702) § 132 Abs 1 und § 134 (`NOR40069848`, `NOR40069850`, in `UGB.OGAufloesung`, über `UGB.OGAufloesung.kuendigungRechtzeitig`, `UGB.OGAufloesung.spaetesterKuendigungstag` und `UGB.OGAufloesung.kuendigungZulaessig`); GmbHG (Gesetzesnummer 10001720) § 76 Abs 2 Satz 3 (`NOR40233217`, in `GmbHG.Geschaeftsanteile75`, über `GmbHG.Geschaeftsanteile75.vertraglicheVoraussetzungen76`); ZPO § 560 (`NOR12020706`, in `ZPO.Aufkuendigung560`, über `ZPO.Aufkuendigung560.monateVorTermin560` als Baustein der Rückrechnung); nur zitiert, ohne eigene Rechnung: § 141 Abs 2 UGB (`NOR40233272`, Ausscheiden mit dem Ende des Geschäftsjahrs, in `UGB.AuseinandersetzungAusscheidendenGesellschafter`), § 184 Abs 1 UGB (Verweis der stillen Gesellschaft auf § 339 Abs 1), § 62 Abs 2 AktG (im Normtext des § 340 Abs 1 Satz 1), § 126 Abs 2 ZPO über § 78 EO (im offenen Rahmen von `Bewilligung7.rahmen7`).
+Zitierte Normen außerhalb der Fassung: EO § 7 (`NOR40233494`, in `Bewilligung7`, über `Fristart78` als Fristbaustein), § 330 Abs 4 Z 4 (`NOR40233850`) und § 331 Abs 1 und Abs 2 Z 5 (`NOR40233851`, beide in `Vermoegensrecht326`, über `Vermoegensrecht326.Verwertungsart331`, `Vermoegensrecht326.genehmigung331` und `Vermoegensrecht326.bestellpflicht330`); UGB (Gesetzesnummer 10001702) § 132 Abs 1 und § 134 (`NOR40069848`, `NOR40069850`, in `UGB.OGAufloesung`, über `UGB.OGAufloesung.kuendigungRechtzeitig`, `UGB.OGAufloesung.spaetesterKuendigungstag` und `UGB.OGAufloesung.kuendigungZulaessig`); GmbHG (Gesetzesnummer 10001720) § 76 Abs 2 Satz 3 (`NOR40233217`, in `GmbHG.Geschaeftsanteile75`, über `GmbHG.Geschaeftsanteile75.vertraglicheVoraussetzungen76`); ZPO § 560 (`NOR12020706`, in `ZPO.Aufkuendigung560`, über `ZPO.Aufkuendigung560.monateVorTermin560` als Baustein der Rückrechnung); nur zitiert, ohne eigene Rechnung: § 141 Abs 2 UGB (`NOR40233272`, Ausscheiden mit dem Ende des Geschäftsjahrs, in `UGB.AuseinandersetzungAusscheidendenGesellschafter`), § 184 Abs 1 UGB (Verweis der stillen Gesellschaft auf § 339 Abs 1), § 62 Abs 2 AktG (im Normtext des § 340 Abs 1 Satz 1), § 903 ABGB und Art 5 EuFrÜb (über `Fristart78.ende78`).
 
 Zitate:
 * **§ 339 EO:**
@@ -53,7 +53,7 @@ Keine Spannung zwischen Wortlaut und Rechtsprechung: Zu § 339 gibt es keinen Tr
 * **‚innerhalb der letzten sechs Monate‘ (§ 339 Abs 3):** Von der Kündigung zurückgerechnet (`beginn339`); am Tag des Beginns selbst offen (ob er mitzählt), ebenso zwischen dem Tag gleicher Zahl und dem Monatsletzten, wenn am letzten Tag eines kürzeren Monats gekündigt wird (`versuchInnerhalb339_monatsende`).
 * **‚der zustimmungsberechtigten Gesellschaft oder dem … zustimmungsberechtigten Gesellschafter‘ (§ 340 Abs 1 Satz 2):** Sind beide zustimmungsberechtigt und einigt sich nur einer, sagt das ‚oder‘ nicht, ob das genügt: `einigung340` gibt offen (`schaetzung340_beispiele`). Satz 1 (‚sowie‘) verlangt die Bekanntgabe an beide (`bekanntgabe340_beispiele`).
 * **‚sechs Monate vor dem Ende des Geschäftsjahrs‘ (§ 339 Abs 1 und 2):** Dieselbe zurückgerechnete Frist wie in § 132 Abs 1 UGB (`rechtzeitig339`, `termin339_monatsende`), fällt der späteste Tag auf einen Feiertag, offen (`verwalter339_feiertag`); ‚ohne Rücksicht darauf, ob sie für bestimmte Zeit eingegangen ist‘ geht über § 132 Abs 1 UGB hinaus (`verwalter339_bestimmteZeit`).
-* **‚innerhalb von zwei Monaten nach Benachrichtigung‘ (§ 340 Abs 1 Satz 3) und ‚binnen zwei Monaten‘ (§ 340 Abs 3 Satz 2):** Monatsfrist mit offenem Rahmen bei einem Ende an einem freien Tag (`ende340`); den Beginn der zwei Monate in Abs 3 Satz 2 nennt der Text nicht, das Modell nimmt die Verständigung nach Satz 1 (Annahme).
+* **‚innerhalb von zwei Monaten nach Benachrichtigung‘ (§ 340 Abs 1 Satz 3) und ‚binnen zwei Monaten‘ (§ 340 Abs 3 Satz 2):** materielle Monatsfrist (`Fristart78`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt, am Karfreitag bleibt das offen (`ende340`, `zustimmung340_karfreitag`); den Beginn der zwei Monate in Abs 3 Satz 2 nennt der Text nicht, das Modell nimmt die Verständigung nach Satz 1 (Annahme).
 * **‚Verkauf‘ (§ 340 Abs 3 Satz 1):** Ob auch die öffentliche Versteigerung erfasst ist, sagt der Text nicht: `Lesart340`, bei Versteigerung offen (`verstaendigung340_beispiele`).
 
 ## Befunde
@@ -240,10 +240,10 @@ def schaetzung340 (kapitalgesellschaft : Bool) (z : Zustimmende340)
   else if glaeubiger && verpflichteter then folgeWenn (einigung340 z gesellschaftEinig gesellschafterEinig)
   else .nichtGeregelt
 
-/-- **§ 340 Abs 1 Satz 3 (Ende der zwei Monate):** ‚innerhalb von zwei Monaten nach Benachrichtigung des Zustimmungsberechtigten‘: der Tag, der nach seiner Zahl dem Tag der Benachrichtigung entspricht (`Datum.plusMonate`, Klemmregel). Ob ein Ende an einem Samstag, Sonntag oder Feiertag nach § 126 Abs 2 ZPO über § 78 EO verschoben wird, sagt der Text nicht: offener Rahmen (`Bewilligung7.rahmen7`).
+/-- **§ 340 Abs 1 Satz 3 (Ende der zwei Monate):** ‚innerhalb von zwei Monaten nach Benachrichtigung des Zustimmungsberechtigten‘: der Tag, der nach seiner Zahl dem Tag der Benachrichtigung entspricht (`Datum.plusMonate`, Klemmregel). Übernahme gegen Bezahlung, keine Handlung gegenüber dem Gericht: materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen.
     * @key p340/abs1/satz3 -/
 def ende340 (k : Fristkalender) (benachrichtigung : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k (benachrichtigung.val.plusMonate 2).toTag
+  Fristart78.ende78 .materiell k (benachrichtigung.val.plusMonate 2).toTag
 
 /-- Eine Übernahme des Anteils (§ 340 Abs 1 Satz 3). -/
 structure Uebernahme340 where
@@ -437,16 +437,16 @@ theorem schaetzung340_beispiele :
     schaetzung340 false ⟨true, false⟩ true true true true true = .nichtGeregelt ∧
     einigung340 ⟨false, false⟩ true true = .nein := by decide
 
-/-- **§ 340 Abs 1 Satz 3 (Feiertag, Rolle des Zustimmungsberechtigten):** Benachrichtigung am 8. 10. 2026, Schätzwert 1 000 000 Cent. Die zwei Monate enden am 8. 12. (Feiertag; offen bis 9. 12.). Ohne Übernahme ist die Zustimmung am 10. 12. entbehrlich, am 9. 12. offen, am 7. 12. sagt Satz 3 nichts. Übernimmt ein zugelassener Käufer am 1. 12. (oder schon am Tag der Benachrichtigung) zum Schätzwert, bleibt die Zustimmung nötig (nichts entfällt); ist der Käufer nicht zugelassen oder der Preis zu niedrig, entfällt sie. Ein Schätzwert von null ist unmöglich. -/
+/-- **§ 340 Abs 1 Satz 3 (Feiertag, Rolle des Zustimmungsberechtigten):** Benachrichtigung am 8. 10. 2026, Schätzwert 1 000 000 Cent. Die zwei Monate fallen auf den 8. 12. (Feiertag) und enden am 9. 12. Ohne Übernahme ist die Zustimmung am 10. 12. entbehrlich, am 7. und 9. 12. sagt Satz 3 nichts; eine Übernahme am 9. 12. ist rechtzeitig. Übernimmt ein zugelassener Käufer am 1. 12. (oder schon am Tag der Benachrichtigung) zum Schätzwert, bleibt die Zustimmung nötig (nichts entfällt); ist der Käufer nicht zugelassen oder der Preis zu niedrig, entfällt sie. Ein Schätzwert von null ist unmöglich. -/
 theorem zustimmung340_feiertag :
-    ende340 kalender2026 (kt 2026 10 8) = .offen (tagNr 2026 12 8) (tagNr 2026 12 9) ∧
+    ende340 kalender2026 (kt 2026 10 8) = .am (tagNr 2026 12 9) ∧
     zustimmung340 kalender2026 true (some (kt 2026 10 8)) none 1000000 (kt 2026 12 10) = some .ausgeschlossen ∧
-    zustimmung340 kalender2026 true (some (kt 2026 10 8)) none 1000000 (kt 2026 12 9) = some .offen ∧
+    zustimmung340 kalender2026 true (some (kt 2026 10 8)) none 1000000 (kt 2026 12 9) = some .nichtGeregelt ∧
     zustimmung340 kalender2026 true (some (kt 2026 10 8)) none 1000000 (kt 2026 12 7) = some .nichtGeregelt ∧
     zustimmung340 kalender2026 true (some (kt 2026 10 8)) (some ⟨kt 2026 12 1, true, 1000000⟩) 1000000 (kt 2026 12 10) = some .nichtGeregelt ∧
     zustimmung340 kalender2026 true (some (kt 2026 10 8)) (some ⟨kt 2026 12 1, false, 1000000⟩) 1000000 (kt 2026 12 10) = some .ausgeschlossen ∧
     zustimmung340 kalender2026 true (some (kt 2026 10 8)) (some ⟨kt 2026 12 1, true, 999999⟩) 1000000 (kt 2026 12 10) = some .ausgeschlossen ∧
-    zustimmung340 kalender2026 true (some (kt 2026 10 8)) (some ⟨kt 2026 12 9, true, 1000000⟩) 1000000 (kt 2026 12 10) = some .offen ∧
+    zustimmung340 kalender2026 true (some (kt 2026 10 8)) (some ⟨kt 2026 12 9, true, 1000000⟩) 1000000 (kt 2026 12 10) = some .nichtGeregelt ∧
     zustimmung340 kalender2026 true (some (kt 2026 10 8)) (some ⟨kt 2026 12 11, true, 1000000⟩) 1000000 (kt 2026 12 10) = some .ausgeschlossen ∧
     zustimmung340 kalender2026 true (some (kt 2026 10 8)) (some ⟨kt 2026 10 7, true, 1000000⟩) 1000000 (kt 2026 12 10) = some .ausgeschlossen ∧
     zustimmung340 kalender2026 true (some (kt 2026 10 8)) (some ⟨kt 2026 10 8, true, 1000000⟩) 1000000 (kt 2026 12 10) = some .nichtGeregelt ∧
@@ -454,6 +454,12 @@ theorem zustimmung340_feiertag :
     zustimmung340 kalender2026 true none none 1000000 (kt 2026 12 10) = some .nichtGeregelt ∧
     zustimmung340 kalender2026 false (some (kt 2026 10 8)) none 1000000 (kt 2026 12 10) = some .nichtGeregelt ∧
     zustimmung340 kalender2026 true (some (kt 2026 10 8)) none 0 (kt 2026 12 10) = none := by decide +kernel
+
+/-- **§ 340 Abs 1 Satz 3 (Karfreitag):** Benachrichtigung am 3. 2. 2026: die zwei Monate enden am Karfreitag, 3. 4. 2026; ob das Ende auf Dienstag, 7. 4. rückt, ist offen. Ohne Übernahme ist die Zustimmung am 7. 4. `offen`, am 8. 4. entbehrlich. -/
+theorem zustimmung340_karfreitag :
+    ende340 kalender2026 (kt 2026 2 3) = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    zustimmung340 kalender2026 true (some (kt 2026 2 3)) none 1000000 (kt 2026 4 7) = some .offen ∧
+    zustimmung340 kalender2026 true (some (kt 2026 2 3)) none 1000000 (kt 2026 4 8) = some .ausgeschlossen := by decide +kernel
 
 /-- **§ 340 Abs 1 Satz 3 und § 76 Abs 2 Satz 3 GmbHG (für alle Eingaben):** Macht § 340 Abs 1 Satz 3 nichts entbehrlich, rechnet `uebertragbar340` genau wie `GmbHG.Geschaeftsanteile75.vertraglicheVoraussetzungen76`; ist die Zustimmung entbehrlich, wirkt eine verweigerte Zustimmung wie eine erteilte. -/
 theorem uebertragbar340_wie76 (v : Bool) (z w : Wertung) :
@@ -480,12 +486,12 @@ theorem verstaendigung340_beispiele :
     verstaendigungNach340 .auchVersteigerung true .versteigerung = .besteht ∧
     verstaendigung340 true .zwangsverwaltung = .nichtGeregelt ∧ verstaendigung340 false .verkauf = .nichtGeregelt := by decide
 
-/-- **§ 340 Abs 3 Satz 2 (Feiertag, Rolle des Aufgriffsberechtigten):** Verständigung am 8. 10. 2026. Die zwei Monate enden am 8. 12. (Feiertag; offen bis 9. 12.). Erklärung und Zahlung am Tag der Verständigung, am 7. 12. oder Zahlung am 8. 12.: ausgeübt; Zahlung am 9. 12.: offen; am 10. 12.: Satz 2 sagt nichts. Ohne Erklärung gegenüber dem Verwalter, ohne Zahlung, vor der Verständigung oder ohne Verständigung: nichts. -/
+/-- **§ 340 Abs 3 Satz 2 (Feiertag, Rolle des Aufgriffsberechtigten):** Verständigung am 8. 10. 2026. Die zwei Monate fallen auf den 8. 12. (Feiertag) und enden am 9. 12. Erklärung und Zahlung am Tag der Verständigung, am 7. 12. oder Zahlung am 8. oder 9. 12.: ausgeübt; am 10. 12.: Satz 2 sagt nichts. Ohne Erklärung gegenüber dem Verwalter, ohne Zahlung, vor der Verständigung oder ohne Verständigung: nichts. -/
 theorem aufgriff340_feiertag :
     aufgriff340 kalender2026 true (some (kt 2026 10 8)) (some (kt 2026 12 7)) (some (kt 2026 12 7)) true = .besteht ∧
     aufgriff340 kalender2026 true (some (kt 2026 10 8)) (some (kt 2026 10 8)) (some (kt 2026 10 8)) true = .besteht ∧
     aufgriff340 kalender2026 true (some (kt 2026 10 8)) (some (kt 2026 12 7)) (some (kt 2026 12 8)) true = .besteht ∧
-    aufgriff340 kalender2026 true (some (kt 2026 10 8)) (some (kt 2026 12 7)) (some (kt 2026 12 9)) true = .offen ∧
+    aufgriff340 kalender2026 true (some (kt 2026 10 8)) (some (kt 2026 12 7)) (some (kt 2026 12 9)) true = .besteht ∧
     aufgriff340 kalender2026 true (some (kt 2026 10 8)) (some (kt 2026 12 7)) (some (kt 2026 12 10)) true = .nichtGeregelt ∧
     aufgriff340 kalender2026 true (some (kt 2026 10 8)) (some (kt 2026 12 10)) (some (kt 2026 12 7)) true = .nichtGeregelt ∧
     aufgriff340 kalender2026 true (some (kt 2026 10 8)) (some (kt 2026 12 7)) (some (kt 2026 12 7)) false = .nichtGeregelt ∧
