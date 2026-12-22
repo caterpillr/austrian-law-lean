@@ -3,8 +3,9 @@ import AustrianLawLean.BauRG.Bestellung
 /-!
 # Baurechtsgesetz: Wert des Baurechts, des belasteten Grundstücks und des Bauzinses für die Gebührenbemessung
 
-Quelle: RIS, Baurechtsgesetz (BauRG), RGBl. Nr. 86/1912, Gesetzesnummer 10001732, Fassung vom 13. Dezember 2026,
-CC BY 4.0. Die §§ 15 bis 18 gelten unverändert seit 15. Juni 1912.
+Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, BauRG (RGBl. Nr. 86/1912, Gesetzesnummer `10001732`): § 15 (`NOR12023206`), § 16 (`NOR12023186`), § 17 (`NOR12023187`), § 18 (`NOR12023188`), § 19 (`NOR12023189`).
+Die §§ 15 bis 19 gelten unverändert seit 15. Juni 1912. § 18 verweist auf die längste ‚nach § 3, Absatz 1‘ mögliche Dauer: Für
+Baurechte, die vor dem 1. Juli 1990 bestellt wurden, sind das 80 statt 100 Jahre (`BauRG/Regime.lean`).
 
 **§ 15 BauRG** (NOR12023206), Abschnitt III „Gebührenrechtliche Bestimmungen“: „Bei der Bemessung der Gebühr von der
 Einräumung oder Weiterübertragung des Baurechtes oder von der Übertragung des mit diesem Rechte belasteten Grundstückes
@@ -29,6 +30,8 @@ Zehnfachen des jährlichen Bauzinses; 3. wenn dieser Zeitraum mehr als fünfundv
 des jährlichen Bauzinses. Sind in den in Z. 2 und 3 angeführten Fällen die wiederkehrenden Leistungen für die einzelnen
 Jahre von ungleicher Höhe, so hat der für die Gesamtdauer des Baurechtes sich ergebende Jahresdurchschnitt der Bauzinse die
 Grundlage der in Z. 2 und 3 vorgesehenen Berechnung zu bilden.“
+
+**§ 19 BauRG** (NOR12023189): „Insoweit den im Sinne des § 12 des Gesetzes vom 22. Dezember 1910, R. G. Bl. Nr. 242, und des hierzu erlassenen Statuts als gemeinnützig zu behandelnden Bauvereinigungen, welche die im § 4 desselben Gesetzes erwähnten Zwecke verfolgen, hinsichtlich der Gebühren für die Erwerbung oder Veräußerung unbeweglicher Sachen oder hinsichtlich des Gebührenäquivalents von ihrem unbeweglichen Vermögen im Wege der Gesetzgebung Begünstigungen eingeräumt werden, sind diese Begünstigungen auf die Gebühren für die Erwerbung und Weiterveräußerung des Baurechtes durch die angeführten Bauvereinigungen und auf das Gebührenäquivalent von dem Werte des solchen Bauvereinigungen zustehenden Baurechtes sinngemäß anzuwenden.“ „In Absicht auf die Anwendung der einschlägigen Bestimmungen ist das Baurecht, insolange das mit demselben belastete Grundstück unverbaut ist, einem unverbauten Grundstück, nach erfolgter Verbauung aber einem Gebäude rechtlich gleichzuachten; die näheren Vorschriften hierüber werden im Verordnungswege erlassen.“
 
 **§ 18 BauRG** (NOR12023188): „Geht die Dauer des Baurechtes aus dem Vertrage, mit dem es eingeräumt wurde, nicht mit
 Bestimmtheit hervor, aber ist diese Dauer von einer Bedingung abhängig, die im Zeitpunkte der Gebührenbemessung noch in
@@ -95,8 +98,8 @@ sonstigen Randbereich noch eine Abgabe oder Gebühr an diese Vorschriften anknü
 ## Nicht modelliert
 
 * Die „allgemeinen Vorschriften der Gebührengesetze“ für den Gesamtwert der Liegenschaft (der Gesamtwert ist eine Eingabe in
-  Cent); § 16 letzter Satz (andere Bewertungsarten nach dem Gesetz vom 9. Februar 1850, RGBl. Nr. 50), § 19 (Begünstigungen
-  gemeinnütziger Bauvereinigungen, Verordnung), die Abgabenbemessung nach GrEStG 1987, GebG 1957 und GGG 1984 (siehe oben
+  Cent); § 16 letzter Satz (andere Bewertungsarten nach dem Gesetz vom 9. Februar 1850, RGBl. Nr. 50), die Verordnung nach § 19 Satz 2, ob das
+  Gemeinnützigkeitsgesetz von 1910 und damit § 19 heute noch eine Wirkung hat (nicht nachgeprüft), die Abgabenbemessung nach GrEStG 1987, GebG 1957 und GGG 1984 (siehe oben
   unter Rechtsprechung und Einordnung) sowie das historische Gebührenäquivalent.
 * Der Bauzins in einem Zeitraum von weniger als zehn Jahren (§ 17 Z 1): Die Summe der „bedungenen Bauzinse“ ist Eingabe, das
   Gesetz sagt nichts über Teiljahre.
@@ -116,12 +119,19 @@ sonstigen Randbereich noch eine Abgabe oder Gebühr an diese Vorschriften anknü
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15 bis 18 BauRG | `wert_summe`, `wertBaurecht_mono`, `bauzins_konstant_mono`, `massgebendesEnde_hoechstes`
+-- Modultabelle: §§ 15 bis 19 BauRG | `wert_summe`, `wertBaurecht_mono`, `bauzins_konstant_mono`, `massgebendesEnde_hoechstes`, `gleichstellung19_beispiele`
 
 namespace AustrianLawLean.BauRG.Wert
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.BauRG.Bestellung
+open AustrianLawLean.BauRG.Regime
+
+/-! ## § 15 -/
+
+/-! `§ 15` ist eine Verweisung auf die allgemeinen Vorschriften der Gebührengesetze und die §§ 16 bis 19.
+    @nicht-modelliert 10001732/p15/t1: reine Verweisung auf die Gebührengesetze und die §§ 16 bis 19, ohne eigene Rechenregel.
+    @nicht-modelliert 10001732/p16/t1/satz4: lässt andere Bewertungsarten des Gesetzes von 1850 zu, rechnet selbst nichts. -/
 
 /-! ## § 16: Wert des Baurechts und des belasteten Grundstücks -/
 
@@ -130,11 +140,19 @@ open AustrianLawLean.BauRG.Bestellung
 def jahreGerundet (restMonate : Nat) : Nat := (restMonate + 6) / 12
 
 /-- § 16 Satz 2: Wert des Baurechts mit Zubehör in Cent: so viele Hundertstel des Gesamtwerts, wie die gerundete Zahl der
-    Jahre beträgt (*Lesart:* abgerundet auf ganze Cent, das Gesetz regelt die Rundung nicht). -/
+    Jahre beträgt (*Lesart:* abgerundet auf ganze Cent, das Gesetz regelt die Rundung nicht).
+    @key 10001732/p16/t1/satz2 -/
 def wertBaurecht (gesamtwert restMonate : Nat) : Nat := gesamtwert * jahreGerundet restMonate / 100
 
+/-- § 16 Satz 1: Der Gesamtwert der Liegenschaft (nach den Gebührengesetzen, als wäre kein Baurecht darauf) ist die Ausgangsgröße,
+    ‚soweit nicht das bedungene Entgelt die Grundlage der Gebührenbemessung bildet‘; dann greift die Bewertung nach § 16 nicht.
+    @key 10001732/p16/t1/satz1 -/
+def gesamtwertMassgeblich (entgeltIstGrundlage : Bool) (gesamtwert : Nat) : Option Nat :=
+  if entgeltIstGrundlage then none else some gesamtwert
+
 /-- § 16 Satz 3: Wert des belasteten Grundstücks: Gesamtwert abzüglich des Werts des Baurechts (in `Nat`: nie negativ; für
-    Restdauern bis 100 Jahre ist der Abzug exakt, `wert_summe`). -/
+    Restdauern bis 100 Jahre ist der Abzug exakt, `wert_summe`).
+    @key 10001732/p16/t1/satz3 -/
 def wertGrundstueck (gesamtwert restMonate : Nat) : Nat := gesamtwert - wertBaurecht gesamtwert restMonate
 
 /-- **Satz (Rundung beidseitig):** Fünf Monate zählen nicht, sechs Monate ein Jahr; siebzehn Monate ein Jahr,
@@ -200,13 +218,15 @@ def bauzinsWertLang (restMonate jahresDurchschnitt : Nat) : Nat :=
   if restMonate ≤ 540 then 10 * jahresDurchschnitt else 15 * jahresDurchschnitt
 
 /-- § 17: Wert der Bauzinse, alle drei Fälle. `summeRest` ist die Summe der für die Restdauer bedungenen Bauzinse (Z 1,
-    Eingabe), `jahresDurchschnitt` der Jahresbauzins bzw. -durchschnitt (Z 2 und 3). -/
+    Eingabe), `jahresDurchschnitt` der Jahresbauzins bzw. -durchschnitt (Z 2 und 3).
+    @key 10001732/p17/t1/satz1 -/
 def bauzinsWert (restMonate summeRest jahresDurchschnitt : Nat) : Nat :=
   if restMonate < 120 then summeRest else bauzinsWertLang restMonate jahresDurchschnitt
 
 /-- § 17 letzter Satz: Jahresdurchschnitt der Bauzinse über die Gesamtdauer in Jahren (`summeGesamt` in Cent).
     *Lesart:* auf ganze Cent abgerundet, das Gesetz regelt es nicht. Vorausgesetzt ist eine Gesamtdauer von mindestens einem
-    Jahr (bei 0 liefert die Division 0). -/
+    Jahr (bei 0 liefert die Division 0).
+    @key 10001732/p17/t1/satz2 -/
 def durchschnitt (summeGesamt gesamtdauerJahre : Nat) : Nat := summeGesamt / gesamtdauerJahre
 
 /-- **Satz (gleichbleibender Bauzins):** Der Jahresdurchschnitt über jede Gesamtdauer von mindestens einem Jahr ist der
@@ -256,25 +276,79 @@ inductive DauerAngabe where
   deriving DecidableEq, Repr
 
 /-- § 18: das für §§ 16 und 17 anzunehmende Ende: bei Bestimmtheit das vertragliche, bei schwebender Bedingung die längste
-    vertraglich mögliche Dauer, ohne vertragliche Höchstdauer die längste nach § 3 Abs 1 mögliche (hundert Jahre ab dem
-    Beginn). Eine vertragliche Höchstdauer übernimmt die Funktion ungeprüft; dass sie § 3 Abs 1 einhält, prüft
-    `Bestellung.dauerZulaessig`. -/
-def massgebendesEnde (beginn : Datum) : DauerAngabe → Datum
+    vertraglich mögliche Dauer, ohne vertragliche Höchstdauer die längste nach § 3 Abs 1 der Fassung `f` mögliche (hundert, vor 1990
+    achtzig Jahre ab dem Beginn). Eine vertragliche Höchstdauer übernimmt die Funktion ungeprüft; dass sie § 3 Abs 1 einhält, prüft
+    `Bestellung.dauerZulaessig`.
+    @key 10001732/p18/t1 -/
+def massgebendesEnde (f : Fassung) (beginn : Datum) : DauerAngabe → Datum
   | .bestimmt e => e
   | .bedingt (some h) => h
-  | .bedingt none => Datum.plusJahre beginn 100
+  | .bedingt none => Datum.plusJahre beginn (dauerGrenzen f).2
 
-/-- **Satz (längste mögliche Dauer; entfaltet `dauerZulaessig`):** Bei schwebender Bedingung und ohne vertragliche Höchstdauer liegt das nach § 18
-    anzunehmende Ende nicht vor dem Ende irgendeiner nach § 3 Abs 1 zulässigen Dauer. -/
-theorem massgebendesEnde_hoechstes (beginn ende : Datum) (h : dauerZulaessig beginn ende = true) :
-    Datum.le ende (massgebendesEnde beginn (.bedingt none)) = true := by
+/-- § 18 im Regime der Bestellung: Ist die Fassung offen, gilt das Ende nur, wenn beide Fassungen dasselbe annehmen. -/
+def massgebendesEndeRegime (r : Regime) (beginn : Datum) (a : DauerAngabe) : Option Datum :=
+  match r with
+  | .alt => some (massgebendesEnde .alt beginn a)
+  | .neu => some (massgebendesEnde .neu beginn a)
+  | .offen => if massgebendesEnde .alt beginn a = massgebendesEnde .neu beginn a then some (massgebendesEnde .neu beginn a) else none
+
+/-- **Satz (längste mögliche Dauer; entfaltet `dauerZulaessig`):** Bei schwebender Bedingung und ohne vertragliche Höchstdauer liegt das
+    nach § 18 anzunehmende Ende nicht vor dem Ende irgendeiner nach § 3 Abs 1 zulässigen Dauer derselben Fassung. -/
+theorem massgebendesEnde_hoechstes (f : Fassung) (beginn ende : Datum) (h : dauerZulaessig f beginn ende = true) :
+    Datum.le ende (massgebendesEnde f beginn (.bedingt none)) = true := by
   simp only [dauerZulaessig, Bool.and_eq_true] at h
   exact h.2
 
-/-- **§ 18, Beispiele:** bestimmte Dauer: das Vertragsende; schwebend mit Höchstdauer: diese; schwebend ohne: hundert Jahre. -/
+/-- **§ 18, Beispiele:** bestimmte Dauer: das Vertragsende; schwebend mit Höchstdauer: diese; schwebend ohne: hundert Jahre, vor
+    1990 achtzig; bei offenem Regime ist das Ende nur bei Übereinstimmung bestimmt. -/
 theorem massgebendesEnde_beispiele :
-    massgebendesEnde ⟨2027, 3, 1⟩ (.bestimmt ⟨2077, 3, 1⟩) = ⟨2077, 3, 1⟩ ∧
-    massgebendesEnde ⟨2027, 3, 1⟩ (.bedingt (some ⟨2097, 3, 1⟩)) = ⟨2097, 3, 1⟩ ∧
-    massgebendesEnde ⟨2027, 3, 1⟩ (.bedingt none) = ⟨2127, 3, 1⟩ := by decide
+    massgebendesEnde .neu ⟨2027, 3, 1⟩ (.bestimmt ⟨2077, 3, 1⟩) = ⟨2077, 3, 1⟩ ∧
+    massgebendesEnde .neu ⟨2027, 3, 1⟩ (.bedingt (some ⟨2097, 3, 1⟩)) = ⟨2097, 3, 1⟩ ∧
+    massgebendesEnde .neu ⟨2027, 3, 1⟩ (.bedingt none) = ⟨2127, 3, 1⟩ ∧
+    massgebendesEnde .alt ⟨1975, 3, 1⟩ (.bedingt none) = ⟨2055, 3, 1⟩ ∧
+    massgebendesEndeRegime .alt ⟨1975, 3, 1⟩ (.bedingt none) = some ⟨2055, 3, 1⟩ ∧
+    massgebendesEndeRegime .neu ⟨1975, 3, 1⟩ (.bedingt none) = some ⟨2075, 3, 1⟩ ∧
+    massgebendesEndeRegime .offen ⟨1975, 3, 1⟩ (.bedingt none) = none ∧
+    massgebendesEndeRegime .offen ⟨1975, 3, 1⟩ (.bestimmt ⟨2025, 3, 1⟩) = some ⟨2025, 3, 1⟩ := by decide
+
+/-- **§ 16 Satz 1:** Nur wenn das Entgelt nicht die Grundlage ist, zählt der Gesamtwert. -/
+theorem gesamtwert_beispiele :
+    gesamtwertMassgeblich false 100 = some 100 ∧ gesamtwertMassgeblich true 100 = none := by decide
+
+/-! ## § 19: Begünstigungen gemeinnütziger Bauvereinigungen -/
+
+/-- Vorgang, auf den § 19 Satz 1 die Begünstigungen erstreckt, oder ein anderer. -/
+inductive Vorgang19 where
+  | erwerbBaurecht
+  | weiterveraeusserungBaurecht
+  | gebuehrenaequivalent
+  | sonstiger
+  deriving DecidableEq, Repr
+
+/-- § 19 Satz 1: Soweit einer gemeinnützigen Bauvereinigung (im Sinn des Gesetzes von 1910) Begünstigungen eingeräumt werden
+    (`beguenstigung`, Betrag in Cent), gelten sie sinngemäß für Erwerb und Weiterveräußerung des Baurechts und für das
+    Gebührenäquivalent. Sonst sagt § 19 nichts.
+    @key 10001732/p19/t1/satz1 -/
+def beguenstigung19 (gemeinnuetzig : Bool) (vorgang : Vorgang19) (beguenstigung : Nat) : Option Nat :=
+  if gemeinnuetzig && vorgang != .sonstiger then some beguenstigung else none
+
+/-- Gebäude oder unverbautes Grundstück. -/
+inductive Gleichstellung19 where
+  | unverbautesGrundstueck
+  | gebaeude
+  deriving DecidableEq, Repr
+
+/-- § 19 Satz 2: Für die einschlägigen Bestimmungen gilt das Baurecht bis zur Verbauung als unverbautes Grundstück, danach als
+    Gebäude.
+    @key 10001732/p19/t1/satz2 -/
+def gleichstellung19 (verbaut : Bool) : Gleichstellung19 :=
+  if verbaut then .gebaeude else .unverbautesGrundstueck
+
+/-- **§ 19, Beispiele:** beide Zustände und jeder Vorgang. -/
+theorem gleichstellung19_beispiele :
+    gleichstellung19 false = .unverbautesGrundstueck ∧ gleichstellung19 true = .gebaeude ∧
+    beguenstigung19 true .erwerbBaurecht 5 = some 5 ∧ beguenstigung19 true .weiterveraeusserungBaurecht 5 = some 5 ∧
+    beguenstigung19 true .gebuehrenaequivalent 5 = some 5 ∧ beguenstigung19 true .sonstiger 5 = none ∧
+    beguenstigung19 false .erwerbBaurecht 5 = none := by decide
 
 end AustrianLawLean.BauRG.Wert

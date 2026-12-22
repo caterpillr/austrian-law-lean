@@ -3,9 +3,10 @@ import AustrianLawLean.BauRG.Bestellung
 /-!
 # Baurechtsgesetz: Erlöschen des Baurechts (Verzug, Entschädigung für das Bauwerk, Pfandsicherheit)
 
-Quelle: RIS, Baurechtsgesetz (BauRG), RGBl. Nr. 86/1912, Gesetzesnummer 10001732, Fassung vom 13. Dezember 2026,
-CC BY 4.0. Zitiert sind §§ 4 Abs 2 (siehe `BauRG/Bestellung.lean`), 7 und 9, in der Fassung seit 1. Jänner 1978 (§ 7) bzw.
-1. Juli 1990 (§ 9).
+Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, BauRG (RGBl. Nr. 86/1912, Gesetzesnummer `10001732`): § 4 (`NOR12035383`), § 7 (`NOR12023178`), § 9 (`NOR12035386`).
+§ 7 gilt in dieser Form seit 1. Jänner 1978, § 9 seit 1. Juli 1990. Die frühere Fassung von § 9 (`NOR12023180`, in Kraft bis
+30. Juni 1990) hat denselben Wortlaut, nur ohne Absatzbezeichnungen (im RIS gelesen): Für ältere Baurechte gilt bei der Entschädigung
+dasselbe, ohne Unterschied nach dem Bestellungstag.
 
 **§ 7 BauRG** (NOR12023178): „Ein Pfandrecht an einem Baurecht ist als gesetzmäßig sicher (§ 1374 a. b. G. B.) anzusehen,
 wenn die Belastung nicht die Hälfte des Wertes des Baurechtes übersteigt und die Schuld durch die vereinbarten Annuitäten
@@ -59,9 +60,8 @@ Viertelteil nicht berührt; § 7 wurde nicht gesondert abgefragt, die Abfrage �
   Lesarten an ihrer Grenze um einen Tag verschoben.
 * § 7: Wert des Baurechts (er ist eine Eingabe; die Bewertungsregeln der §§ 16 bis 18 gehören zur Gebühr, nicht hierher),
   Folgen der Mündelsicherheit.
-* § 9 Abs 1 (Anfall des Bauwerks, Übergang gesetzlicher Pfand- und Vorzugsrechte), §§ 8 und 10 (Pfandgläubiger und
-  Entschädigung), Begriff „vorhandener Bauwert“ (Bewertung; Eingabe in Cent).
-* Löschung selbst, Zustimmung der Pfandgläubiger, Räumungsanspruch (RS0129004).
+* § 9 Abs 1, §§ 8 und 10 stehen in `BauRG/Rechtsstellung.lean`. Begriff „vorhandener Bauwert“ (Bewertung; Eingabe in Cent).
+* Löschung selbst und Räumungsanspruch (RS0129004).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -76,7 +76,8 @@ open AustrianLawLean.BauRG.Bestellung
 /-! ## § 9 Abs 2: Entschädigung -/
 
 /-- § 9 Abs 2: Entschädigung für das Bauwerk in Cent. `vereinbart = some e`: die Vereinbarung geht vor („Mangels anderer
-    Vereinbarung“), auch `some 0`; `none`: ein Viertelteil des vorhandenen Bauwertes, *Lesart:* abgerundet auf ganze Cent. -/
+    Vereinbarung“), auch `some 0`; `none`: ein Viertelteil des vorhandenen Bauwertes, *Lesart:* abgerundet auf ganze Cent.
+    @key 10001732/p9/abs2 -/
 def entschaedigung (vereinbart : Option Nat) (bauwert : Nat) : Nat :=
   match vereinbart with
   | some e => e
@@ -171,7 +172,8 @@ def tilgungRechtzeitig (l : Lesart) (letzteRate erloschen : Datum) : Bool :=
     Baurechtes übersteigt (`2 · belastung ≤ wert`, Beträge in Cent), (2) die Schuld durch die vereinbarten Annuitäten oder durch gleichmäßige (`tilgungswieVorgeschrieben`, Tatsache) in Zeitabschnitten von höchstens einem
     Jahr (hier: höchstens 12 Monaten) fällige Raten berichtigt wird und (3) die Schuld spätestens im fünften Jahr vor dem Erlöschen
     berichtigt sein wird. *Lesart:* Das Gesetz sagt „als gesetzmäßig sicher (§ 1374 a. b. G. B.) anzusehen, wenn“; ob die Bedingungen auch
-    notwendig sind, regelt es nicht, die Funktion beantwortet nur, ob sie erfüllt sind (kein Umkehrschluss). -/
+    notwendig sind, regelt es nicht, die Funktion beantwortet nur, ob sie erfüllt sind (kein Umkehrschluss).
+    @key 10001732/p7/t1 -/
 def pfandsicherheitErfuellt (l : Lesart) (belastung wert ratenAbstandMonate : Nat) (tilgungswieVorgeschrieben : Bool) (letzteRate erloschen : Datum) : Bool :=
   decide (2 * belastung ≤ wert) && decide (ratenAbstandMonate ≤ 12) && tilgungswieVorgeschrieben &&
     tilgungRechtzeitig l letzteRate erloschen

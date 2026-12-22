@@ -518,6 +518,11 @@ import AustrianLawLean.Bauordnung.GartenhausMonoton
 import AustrianLawLean.Bauordnung.SchwimmbeckenCarportMonoton
 import AustrianLawLean.BauRG.Bestellung
 import AustrianLawLean.BauRG.Erloeschen
+import AustrianLawLean.BauRG.Gesetzeskopf
+import AustrianLawLean.BauRG.Rechtsstellung
+import AustrianLawLean.BauRG.Regime
+import AustrianLawLean.BauRG.Uebergang1990
+import AustrianLawLean.BauRG.Verfahren
 import AustrianLawLean.BauRG.Wert
 import AustrianLawLean.BBG.Behindertenpass
 import AustrianLawLean.BBG.Einschaetzung
