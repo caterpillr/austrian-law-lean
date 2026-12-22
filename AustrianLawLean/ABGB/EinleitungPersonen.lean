@@ -41,7 +41,7 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 * **§ 16 (`geschuetzt_mensch`, `lesarten_traeger_weichen_ab_gdw`):** Menschen sind in beiden Lesarten geschützt, juristische Personen nur beim Recht auf Ehre und nach der Rechtsprechung.
 * **Nicht-Leerheit:** `persoenlichkeit_beispiele` und `traeger_beispiele` erreichen jeden Ausgang.
 
-**Annahmen:** (1) Alle Angaben sind Tatsachen oder Wertungen als Eingabe (Eingriff, Ergebnis der Interessenabwägung, Kernbereich, Wiederholungsgefahr). (2) Die Wertung `gerechtfertigt` bedeutet, dass die Interessenabwägung den Eingriff rechtfertigt (RS0008990); sie wird nicht entschieden. (3) Die Ausnahmen vom Kernbereich („regelmäßig“) sind nicht modelliert; der Kernbereich wird als Wertung geführt, weil er »nicht immer eindeutig abgrenzbar« ist (RS0122148).
+**Annahmen:** (1) Alle Angaben sind Tatsachen oder Wertungen als Eingabe (Eingriff, Ergebnis der Interessenabwägung, Kernbereich, Wiederholungsgefahr). (2) Die Wertung `gerechtfertigt` bedeutet, dass die Interessenabwägung den Eingriff rechtfertigt (RS0008990); sie wird nicht entschieden. (3) Die Ausnahmen vom Kernbereich („regelmäßig“) sind nicht modelliert; der Kernbereich wird als Wertung geführt, weil er nach RS0122148 »nicht immer eindeutig abgrenzbar« ist.
 
 ## Nicht modelliert
 
