@@ -157,6 +157,8 @@ danach ist nicht geprüft).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 4, 5, 9, 10, 12, 14a TGVG, VwGH Ra 2024/11/0039 | `schwager_unterschied_5c_10b`, `bestand_grenzen`, `scheidung_nur_bei_baugrundstuecken`
+
 namespace AustrianLawLean.TGVG.Pflichten
 
 open AustrianLawLean.Grundlagen.Wertung

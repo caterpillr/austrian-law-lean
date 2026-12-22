@@ -87,12 +87,16 @@
       "dateien": [
         "AustrianLawLean/ASVG/Pflichtversicherung.lean",
         "AustrianLawLean/Faelle/Freiwilligenjahr.lean",
-        "AustrianLawLean/Faelle/Pflegegeld.lean"
+        "AustrianLawLean/Faelle/Pflegegeld.lean",
+        "AustrianLawLean/KSVFG/Anspruch.lean"
       ],
       "bekannt": [
         "NOR40281281"
       ],
-      "notiz": "NOR40281281 (ab 2027-04-01, BGBl. I Nr. 89/2026): Abs 1 Z 18 (Zusteller von Zeitungen) durch VfGH aufgehoben; die sonstigen Ausnahmen sind im Modell ein Parameter, Abs 2 und 3 wörtlich gleich."
+      "notiz": "NOR40281281 (ab 2027-04-01, BGBl. I Nr. 89/2026): Abs 1 Z 18 (Zusteller von Zeitungen) durch VfGH aufgehoben; die sonstigen Ausnahmen sind im Modell ein Parameter, Abs 2 und 3 wörtlich gleich.",
+      "historisch": [
+        "NOR40177275"
+      ]
     },
     {
       "kurz": "ASVG",
@@ -763,6 +767,20 @@
         "AustrianLawLean/PKG/Standardprodukt.lean"
       ],
       "notiz": "nur als Parallelnorm zitiert (Waisenpension, Bezugsgröße; Issue #326, Analogie)"
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR40269755",
+      "hash": "sha256:135c3e7fc0cb8971acd90ee66dd26b1d84c22b87ca2ec653472cbc83d6ad4b00",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean"
+      ],
+      "notiz": "nur Abs 1 zitiert (Verweis aus Art. VIII NSchG)"
     }
   ],
   "judikatur": [

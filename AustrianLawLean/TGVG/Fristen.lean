@@ -114,6 +114,8 @@ der früheren Fassung auf zehn (auf Antrag bis 20) Jahre. Das Modul rechnet die 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 11, 14, 16, 23 TGVG, VwGH Ra 2024/11/0039 | `bebauungsfrist_grenze`, `bebauungsfrist_sonntag_offen`, `vorlage_grenze`
+
 namespace AustrianLawLean.TGVG.Fristen
 
 open AustrianLawLean.Grundlagen

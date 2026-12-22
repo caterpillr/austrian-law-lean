@@ -1556,6 +1556,67 @@
       "dateien": [
         "AustrianLawLean/StVfG/Wirksamkeit.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VeranstaltungsG Wr 2020",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrVG/Anmeldung.lean",
+        "AustrianLawLean/WrVG/Spielapparate.lean",
+        "AustrianLawLean/WrVG/Verfahren.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Tir 1996 §12",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TGVG/Erwerber.lean",
+        "AustrianLawLean/TGVG/Pflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Tir 1996 §12",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/TGVG/Erwerber.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Tir 1996 §11",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean",
+        "AustrianLawLean/TGVG/Fristen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "GVG Tir 1996 §4",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VolksanwaltschaftsG 1982 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kollegium.lean",
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VolksanwaltschaftsG 1982 §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ]
     }
   ]
 }
