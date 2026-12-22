@@ -43,8 +43,18 @@ als Eingabe, und die Antragsfrist 1. September des Vorjahres (§ 3 Abs 2 Satz 1)
 
 ## Rechtsprechung
 
-Abfrage vom 21. Dezember 2026 (RIS, Volltextsuche ‚Salzburger Parteienförderungsgesetz‘, VfGH, VwGH, LVwG): keine Treffer. Keine
-Aussage dieses Moduls stützt sich auf eine Entscheidung.
+Abfrage vom 22. Dezember 2026 (RIS, Volltextsuche ‚ParteienförderungsG‘, der Kurztitel im RIS; VfGH, VwGH, LVwG). Beide Entscheidungen
+betreffen § 4 Abs 3 in früheren Fassungen; gelesen sind die Rechtssätze. Die geltende Fassung (LGBl Nr 26/2018) gilt seit Beginn der
+16. Gesetzgebungsperiode (§ 16 Abs 6).
+
+* **VfGH 13. 10. 2016, E 1406/2016** (ECLI:AT:VFGH:2016:E1406.2016), zur Fassung LGBl Nr 68/2015: Der Steigerungsbetrag hing damals an den bei
+  der letzten Landtagswahl erzielten Mandaten; Austritte von Abgeordneten aus der Partei änderten ihn nicht. Der geltende Abs 3 zählt
+  dagegen die der Partei zugehörigen Mitglieder, die in einem ihrer Wahlvorschläge enthalten waren.
+* **VfGH 14. 6. 2017, G 62/2017 ua** (ECLI:AT:VFGH:2017:G62.2017), hob § 4 Abs 3 in der Fassung LGBl Nr 7/2017 auf, weil sie die Berechnung während
+  der laufenden Gesetzgebungsperiode änderte. Dass die Höhe sowohl an der Teilnahme an der Wahl als auch an der tatsächlichen Zahl der
+  zugehörigen Mitglieder hängt, ist nach diesem Rechtssatz grundsätzlich unbedenklich und für künftige Gesetzgebungsperioden möglich.
+
+Das Modell folgt dem geltenden Wortlaut; ein eigener Rechtsprechungssatz ist nicht formalisiert.
 
 ## Befunde
 

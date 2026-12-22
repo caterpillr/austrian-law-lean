@@ -51,7 +51,7 @@ von 90 % und der Rest (§ 4 Abs 2) und die beiden Rückzahlungsgrößen des § 1
 
 ## Rechtsprechung
 
-Abfrage vom 21. Dezember 2026 (RIS, Volltextsuche ‚Parteienförderungsgesetz Vorarlberg‘, VfGH, VwGH, LVwG): LVwG Vorarlberg
+Abfrage vom 22. Dezember 2026 (RIS, Volltextsuche ‚ParteienförderungsG‘, der Kurztitel im RIS; VfGH, VwGH, LVwG): LVwG Vorarlberg
 22. April 2026, LVwG-381-2/2025 (`ECLI:AT:LVWGVO:2026:LVwG.381.2.2025.S2`) und LVwG-381-3/2025 betreffen § 12 Abs 1 lit d und e (unrichtige
 oder unvollständige Angaben), die nicht modelliert sind. Zu den modellierten Bestimmungen wurde dabei nichts gefunden; keine Aussage dieses
 Moduls stützt sich auf eine Entscheidung.

@@ -61,3 +61,6 @@ Nachtrag (Schlussprüfung, 22. Dezember 2026):
 - `wahlwerbungZulaessig` heißt jetzt `wahlwerbungInnerhalbGrenze`: Geprüft wird nur die Höchstsumme des § 1a Abs 1, nicht die §§ 1b und 1c.
 - `vbg_zwei_abgeordnete_kein_sockel` gilt für jede Stimmenzahl.
 - Salzburg: Ob frühere Anpassungen in Jahren ohne Wertsicherung fortwirken (§ 16 Abs 7 und 10), steht nicht mehr als Tatsache im Kopf, sondern als offen. F1 des Rechtsreviews ging hier weiter, als der Text trägt.
+- Rechtsprechung: Die erste Suche mit den vollen Titeln der Gesetze fand die Entscheidungen des VfGH und des VwGH nicht, weil das RIS den Titel zu
+  ‚ParteienförderungsG‘ kürzt. Nachgetragen sind für Salzburg E 1406/2016 und G 62/2017 (zu § 4 Abs 3 in früheren Fassungen), für Kärnten Ra 2019/03/0003,
+  2009/04/0034, B 1302/2013 und G 255/07. An den Definitionen ändert das nichts: Der geltende Wortlaut des § 4 Abs 3 ist modelliert.

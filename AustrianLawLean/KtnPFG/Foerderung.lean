@@ -38,8 +38,19 @@ Eingabe, und die Frist für den Rechenschaftsbericht am 15. Juni des Folgejahres
 
 ## Rechtsprechung
 
-Abfrage vom 21. Dezember 2026 (RIS, Volltextsuche ‚Kärntner Parteienförderungsgesetz‘, VfGH, VwGH, LVwG): LVwG Kärnten
-24. April 2018, KLVwG-547/7/2018 (`ECLI:AT:LVWGKA:2018:KLVwG.547.7.2018`), zu § 1 (Anspruch dem Grunde nach), der nicht modelliert ist.
+Abfrage vom 22. Dezember 2026 (RIS, Volltextsuche ‚ParteienförderungsG‘, der Kurztitel im RIS; VfGH, VwGH, LVwG). Alle Entscheidungen betreffen
+frühere Fassungen und Bestimmungen, die nicht modelliert sind; vom VfGH und VwGH sind die Rechtssätze gelesen.
+
+* **VwGH 24. 4. 2020, Ra 2019/03/0003** (ECLI:AT:VWGH:2020:RA2019030003.L02), zu § 1 Abs 2 in der Fassung LGBl Nr 57/2013: Voraussetzungen, unter denen
+  eine politische Partei Landtagspartei ist; im Modell ist das eine Eingabe. Im selben Fall zuvor LVwG Kärnten 24. 4. 2018, KLVwG-547/7/2018
+  (ECLI:AT:LVWGKA:2018:KLVwG.547.7.2018).
+* **VwGH 26. 6. 2009, 2009/04/0034** (ECLI:AT:VWGH:2009:2009040034.X03), zu § 2 in der Fassung LGBl Nr 79/2008: ob die Förderung jedes Jahr neu zu
+  beantragen ist. Der geltende § 2 Abs 1 verlangt einen jährlich zu stellenden Antrag.
+* **VfGH 11. 3. 2014, B 1302/2013** (ECLI:AT:VFGH:2014:B1302.2013), zu § 5: keine Bedenken gegen die Höchstgrenze für Wahlwerbungsausgaben als
+  Bedingung der Förderung.
+* **VfGH 9. 10. 2008, G 255/07** (ECLI:AT:VFGH:2008:G255.2007), zu § 1 in der Fassung LGBl Nr 57/2005: Aufhebung einer Mindestzahl von zwei Mitgliedern, die während der
+  laufenden Gesetzgebungsperiode eingeführt wurde.
+
 Keine Aussage dieses Moduls stützt sich auf eine Entscheidung.
 
 ## Befunde
