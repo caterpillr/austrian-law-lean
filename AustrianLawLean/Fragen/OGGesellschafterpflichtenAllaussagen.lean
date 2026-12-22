@@ -34,7 +34,7 @@ theorem frage_zinsen_teilen :
 /-- **Frage:** Ein Gesellschafter will im Geschäftszweig der Gesellschaft ein Geschäft für sich machen. Die anderen wussten bei Gründung, dass er an einer anderen gleichartigen Gesellschaft
 als unbeschränkt haftender Gesellschafter beteiligt ist, und haben die Aufgabe dieser Beteiligung nicht ausdrücklich bedungen. Gilt seine Einwilligung damit auch für das Geschäft im Geschäftszweig?
 **Antwort:** Nein. Die Fiktion des § 112 Abs 3 gilt nach dem Wortlaut nur für die „Teilnahme an einer anderen Gesellschaft“. Für das Geschäft im Geschäftszweig entscheidet im Modell allein die
-Einwilligung aller (`einwilligung_geschaeftszweig`); ohne sie ist das Geschäft verboten, die Teilnahme dagegen als eingewilligt anzusehen (`einwilligung_fiktion_nur_teilnahme`). -/
+Einwilligung aller (`einwilligung_geschaeftszweig`); ohne sie ist das Geschäft verboten, die Teilnahme dagegen als eingewilligt anzusehen (`einwilligung_teilnahme`). -/
 theorem frage_fiktion_geschaeftszweig :
     (∀ e : Einwilligung, einwilligungErteilt .geschaeftImGeschaeftszweig e = e.erteiltVonAllen) ∧
     wettbewerbsverbot .geschaeftImGeschaeftszweig ⟨false, true, false⟩ = .verboten ∧

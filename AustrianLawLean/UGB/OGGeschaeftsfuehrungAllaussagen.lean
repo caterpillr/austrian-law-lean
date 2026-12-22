@@ -20,13 +20,8 @@ Docstring; Sätze, die nur eine Definition entfalten, sind als ‚ausgewiesen‘
 * **Haftung für Dritte: kein ‚haftet nicht‘ ohne Text (`haftung_gehilfe_nie_haftetNicht`, `haftung_ohne_gestattung_nichtGeregelt`):** Beim Gehilfen
   (Satz 3) gibt das Modell nie ‚haftet nicht‘; beim Übernehmer (Satz 2) ist die Haftung ohne Gestattung der Übertragung stets ‚nicht geregelt‘ (beim Gehilfen dagegen `haftet`, wenn ihn Verschulden trifft).
   Der Text sagt dort nichts über ein Nichteinstehen.
-* **Einzelgeschäftsführung: der Widerspruch gewinnt im Modell immer (`handlung_einzel_widerspruch`, `handlung_einzel_gdw`):** **Lesart:** § 115 Abs 1 nennt keine Ausnahme vom Widerspruch;
-  das Modell (nur § 115; § 116 ist dabei nicht geprüft) folgert daraus, dass auch Gefahr im Verzug nichts ändert (Abs 2 nennt sie nur für die Gesamtgeschäftsführung; der Umkehrschluss ist nicht belegt). Bei Gesamtgeschäftsführung
-  gilt im Modell: zulässig genau bei Zustimmung aller oder Gefahr im Verzug (`handlung_gesamt_gdw`; Lesart: der Text sagt „bedarf es“, also eine notwendige Bedingung; weitere Voraussetzungen, etwa § 116, sind nicht geprüft, und der Widerspruch bleibt dort unberücksichtigt).
-* **Befugnis, Prokura, Entzug, Kündigung: nur ein ‚nein‘ steht fest, wo der Text eine notwendige Bedingung nennt** (`befugt_ja_gdw`, `befugt_nein_gdw`,
-  `prokuraBestellung_nein_gdw`, `entzug_nein_gdw`, `artKuendigung_nein_gdw`): Das Modell gibt dort nur dann `nein`, wenn die Bedingung fehlt, und nie `ja`,
-  wo der Text nicht mehr als die Bedingung nennt (`prokuraBestellung_nie_ja`, `artKuendigung_nie_ja`). Beim Entzug liegen die Voraussetzungen genau bei Klage aller übrigen und feststehendem Grund
-  vor (`entzug_ja_gdw`). Die Kündigung ist nie `nein`, weil Abs 2 Satz 1 nur eine hinreichende Bedingung nennt (`kuendigung_nie_nein`).
+* **Prokura und Kündigung: nur ein ‚nein‘ steht fest, wo der Text eine notwendige Bedingung nennt** (`prokuraBestellung_nie_ja`, `artKuendigung_nie_ja`). Die Kündigung ist nie `nein`, weil Abs 2 Satz 1 nur eine hinreichende Bedingung nennt
+  (`kuendigung_nie_nein`).
 * **Klage aller übrigen und Haftung des Übernehmers (`alleUebrigenKlagen_gdw`, `haftung_uebernehmer_gdw`, `schadensersatz_ja_gdw`):** Die Klage-Voraussetzung ist erfüllt, wenn alle Gesellschafter außer dem
   Betroffenen klagen (seine eigene Klage ist unerheblich; bei nur einem Gesellschafter vakuum); der Übernehmer haftet bei gestatteter Übertragung genau bei Verschulden bei der Übertragung; die Ersatzpflicht
   nach § 117 Abs 3 Satz 2 besteht im Modell genau bei Unzeit ohne wichtigen Grund (**Lesart:** Satz 2 nennt eine hinreichende Bedingung; andere Rechtsgrundlagen für Schadensersatz sind nicht modelliert,
@@ -34,9 +29,13 @@ Docstring; Sätze, die nur eine Definition entfalten, sind als ‚ausgewiesen‘
 * **Verträglichkeit mit der Informationsordnung (`befugt_mono`, `entzug_mono`, `schadensersatz_mono`, `verwehrung_mono`):** Entscheidet man eine offene Wertung,
   verfeinert sich das Ergebnis dieser Funktionen; ein bereits festes Ergebnis ändert sich dabei nicht, bewiesen nur für den Entzug (`entzug_bestimmt_bleibt`). Annahme: nur die hier genannten Funktionen;
   `uebertragungAnDrittenErlaubt` ist bewusst nicht monoton (Zweifelsregel: `uebertragung_nicht_mono`).
-* **Unerheblich ist, was der Text für unerheblich erklärt (`kontrollrechte_unabhaengig`, `abrede_nur_erweiterung_nicht_nein`):** Die Rechte nach § 118 Abs 1
-  hängen nicht davon ab, ob der Gesellschafter von der Geschäftsführung ausgeschlossen ist; ausgeschlossen oder beschränkt ist die Abrede immer unwirksam, nur die
-  Erweiterung bleibt offen.
+* **Von der Kontrollabrede bleibt nur die Erweiterung offen (`abrede_nur_erweiterung_nicht_nein`):** Ausschluss und Beschränkung sind unwirksam.
+
+## Ausgewiesene Entfaltungen (keine Befunde)
+
+`handlung_einzel_widerspruch`, `handlung_einzel_gdw` (**Lesart:** § 115 Abs 1 nennt keine Ausnahme vom Widerspruch; das Modell folgert daraus, dass auch Gefahr im Verzug nichts ändert; der Umkehrschluss aus Abs 2 ist nicht belegt),
+`handlung_gesamt_gdw` (§ 115 steht genau bei Zustimmung aller oder Gefahr im Verzug nicht entgegen; § 116 ist nicht geprüft), `befugt_ja_gdw`, `befugt_nein_gdw`, `prokuraBestellung_nein_gdw`, `entzug_nein_gdw`, `entzug_ja_gdw`,
+`artKuendigung_nein_gdw`, `kontrollrechte_unabhaengig`.
 
 ## Mutationstest
 
@@ -54,7 +53,7 @@ Gericht, das nach § 117 Abs 1 die Befugnis entzieht, ist nicht modelliert; von 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 114 bis 118 UGB (Allaussagen) | `geschaeftsfuehrer_ausgeschlossen_disjunkt`, `handlung_einzel_gdw`, `befugt_nein_gdw`, `entzug_bestimmt_bleibt`
+-- Modultabelle: §§ 114 bis 118 UGB (Allaussagen) | `geschaeftsfuehrer_ausgeschlossen_disjunkt`, `alleUebrigenKlagen_betroffener_unerheblich`, `befugt_mono`, `entzug_bestimmt_bleibt`
 
 namespace AustrianLawLean.UGB.OGGeschaeftsfuehrung
 
@@ -144,16 +143,16 @@ theorem uebertragung_nie_offen (g : Wertung) : uebertragungAnDrittenErlaubt g �
 
 /-! ## § 115: Handlungsbefugnis -/
 
-/-- Bei Einzelgeschäftsführung bleibt die Handlung bei Widerspruch eines anderen unzulässig, auch bei Zustimmung aller und bei Gefahr im Verzug (§ 115 Abs 1 nennt keine Ausnahme). -/
+/-- Bei Einzelgeschäftsführung bleibt die Handlung bei Widerspruch eines anderen unzulässig, auch bei Zustimmung aller und bei Gefahr im Verzug (§ 115 Abs 1 nennt keine Ausnahme). (ausgewiesen: entfaltet die Definition). -/
 theorem handlung_einzel_widerspruch (z g : Bool) : handlungZulaessig .einzel true z g = false := by
   simp [handlungZulaessig]
 
 /-- Bei Einzelgeschäftsführung steht § 115 der Handlung genau dann nicht entgegen, wenn kein Widerspruch vorliegt; Zustimmung und Gefahr im Verzug sind unerheblich (Lesart, siehe Befund). Ob die Handlung über den gewöhnlichen
-    Geschäftsbetrieb hinausgeht und einen einstimmigen Beschluss braucht (§ 116), ist hier nicht geprüft. -/
+    Geschäftsbetrieb hinausgeht und einen einstimmigen Beschluss braucht (§ 116), ist hier nicht geprüft. (ausgewiesen: entfaltet die Definition). -/
 theorem handlung_einzel_gdw (w z g : Bool) : handlungZulaessig .einzel w z g = true ↔ w = false := by
   cases w <;> simp [handlungZulaessig]
 
-/-- Bei Gesamtgeschäftsführung ist die Handlung genau dann zulässig, wenn alle zustimmen oder Gefahr im Verzug ist; ein Widerspruch ist dort unerheblich (Lesart zu § 115 Abs 2). -/
+/-- Bei Gesamtgeschäftsführung steht § 115 der Handlung genau dann nicht entgegen, wenn alle zustimmen oder Gefahr im Verzug ist; ein Widerspruch ist dort unerheblich (Lesart zu § 115 Abs 2). Ob § 116 entgegensteht, ist nicht geprüft. (ausgewiesen: entfaltet die Definition). -/
 theorem handlung_gesamt_gdw (w z g : Bool) : handlungZulaessig .gesamt w z g = true ↔ (z = true ∨ g = true) := by
   cases z <;> cases g <;> simp [handlungZulaessig]
 
@@ -178,11 +177,11 @@ theorem abweichung_abwarten_gdw (g : Bool) : (pflichtenBeiAbweichung g).abwarten
 /-! ## § 116: Befugnis und Prokura -/
 
 /-- `befugt` ist genau dann `ja`, wenn die Handlung gewöhnlich ist: Der einstimmige Beschluss allein macht aus einer ungewöhnlichen Handlung kein `ja`
-    („erforderlich“ ist eine notwendige Bedingung). -/
+    („erforderlich“ ist eine notwendige Bedingung). (ausgewiesen: entfaltet die Definition). -/
 theorem befugt_ja_gdw (g : Wertung) (b : Bool) : befugt g b = .ja ↔ g = .ja := by
   cases g <;> cases b <;> simp [befugt]
 
-/-- `befugt` ist genau dann `nein`, wenn die Handlung nicht gewöhnlich ist und der einstimmige Beschluss fehlt (§ 116 Abs 2). -/
+/-- `befugt` ist genau dann `nein`, wenn die Handlung nicht gewöhnlich ist und der einstimmige Beschluss fehlt (§ 116 Abs 2). (ausgewiesen: entfaltet die Definition). -/
 theorem befugt_nein_gdw (g : Wertung) (b : Bool) : befugt g b = .nein ↔ (g = .nein ∧ b = false) := by
   cases g <;> cases b <;> simp [befugt]
 
@@ -213,12 +212,12 @@ theorem prokuraWiderruf_befugte (b : List Nat) (w : Nat) (h : w ∈ b) : prokura
 
 /-! ## § 117: Entzug und Kündigung -/
 
-/-- Der Entzug setzt die Klage aller übrigen voraus: Klagen nicht alle, ist das Ergebnis `nein`, welche Wertung auch gilt (Feststehend schlägt offen). -/
+/-- Der Entzug setzt die Klage aller übrigen voraus: Klagen nicht alle, ist das Ergebnis `nein`, welche Wertung auch gilt (Feststehend schlägt offen). (ausgewiesen: entfaltet die Definition). -/
 theorem entzug_nein_gdw (k : Bool) (w : Wertung) :
     entzugVoraussetzungen k w = .nein ↔ (k = false ∨ w = .nein) := by
   cases k <;> cases w <;> simp [entzugVoraussetzungen, Wertung.und, Wertung.ofBool]
 
-/-- Die Voraussetzungen des Entzugs liegen genau dann vor (`ja`), wenn alle übrigen klagen und der wichtige Grund feststeht. -/
+/-- Die Voraussetzungen des Entzugs liegen genau dann vor (`ja`), wenn alle übrigen klagen und der wichtige Grund feststeht. (ausgewiesen: entfaltet die Definition). -/
 theorem entzug_ja_gdw (k : Bool) (w : Wertung) :
     entzugVoraussetzungen k w = .ja ↔ (k = true ∧ w = .ja) := by
   cases k <;> cases w <;> simp [entzugVoraussetzungen, Wertung.und, Wertung.ofBool]

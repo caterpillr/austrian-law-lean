@@ -17,7 +17,7 @@ Keine eigene Abfrage: Alle Sätze dieses Moduls sind Eigenschaften des Modells, 
 
 ## Befunde
 
-* **Niederstwertprinzip (`ansatz_le_kosten`, `abschreibungswert_le_kosten`, `abschreibungswert_le_markt`, `abschreibungswert_eq_kosten_oder_vergleichswert`, `ansatz_nach_abschreibung`):**
+* **Niederstwertprinzip (`ansatz_le_kosten`, `abschreibungswert_le_kosten`, `abschreibungswert_le_markt`, `ansatz_nach_abschreibung`; `abschreibungswert_eq_kosten_oder_vergleichswert`, ausgewiesen):**
   Im Modell liegt der Wert nach § 207 nie über den Kosten und nie über dem maßgebenden Vergleichswert (Börsenkurs oder Marktpreis, ersatzweise beizulegender Wert) und ist gleich den Kosten oder gleich dem Vergleichswert (einschließendes Oder);
   wird er als Abschreibung von den Kosten abgezogen, ergibt § 206 Abs 1 genau diesen Wert. Die Obergrenze durch die Kosten ist eine Lesart: § 207 Satz 1 sagt für sich nur ‚niedrigerer Börsenkurs oder Marktpreis‘,
   die Grenze durch die Kosten folgt aus § 206 Abs 1 („Anschaffungs- oder Herstellungskosten, vermindert um Abschreibungen“). Der Wert ist in den Kosten, im Marktpreis und im beizulegenden Wert nicht fallend (`abschreibungswert_mono_kosten`, `abschreibungswert_mono_markt`, `abschreibungswert_mono_beizulegend`). Das Ausgangsmodul führt Börsenkurs und Marktpreis als einen Wert; § 207 Satz 1 spricht vom niedrigeren von beiden (Lesart: der Aufrufer übergibt den niedrigeren).
@@ -25,7 +25,7 @@ Keine eigene Abfrage: Alle Sätze dieses Moduls sind Eigenschaften des Modells, 
   Beim Geschäfts(Firmen)wert gibt das Modell `keine` (keine Zuschreibungspflicht; § 208 Abs 2 sagt nur, dass Abs 1 dort nicht gilt, ein Verbot der Zuschreibung ist das nicht), was immer die Wertung zu den Gründen ist (feststehend schlägt offen); sonst `keine` bei `nein` und `offen` bei `offen` (Lesart: der Umkehrschluss ‚bestehen die Gründe fort, keine Pflicht‘ ist eine Lesart von Abs 1).
   Der Buchwert nach der Zuschreibung übersteigt die fortgeführten Kosten nie, wenn er sie vorher nicht überstieg. Beobachtung zum Modell: Liegt der beizulegende Wert nicht über dem Buchwert, antwortet das Modell `pflicht 0`
   (nicht `keine`); das ist dasselbe wirtschaftlich (Betrag null), aber ein anderer Konstruktor.
-* **Ansatz von Vertriebskosten (§ 206 Abs 3; `vertriebskosten_ja_gdw`, `vertriebskosten_ohne_kostenrechnung_nein`, `vertriebskosten_kurzer_auftrag_nein`, `vertriebskosten_dauer_mono`):**
+* **Ansatz von Vertriebskosten (§ 206 Abs 3; `vertriebskosten_ohne_kostenrechnung_nein`, `vertriebskosten_kurzer_auftrag_nein`, `vertriebskosten_dauer_mono`; `vertriebskosten_ja_gdw`, ausgewiesen):**
   `ja` (Ansatz möglich, Wahlrecht) genau dann, wenn alle vier Bedingungen des Modells feststehen (Lesart: „soweit“ als „wenn“ gelesen, die Aufzählung als abschließend; das Ausgangsmodul zählt die Bedingungen anders, Dauer, Ausnahmefall, Kostenrechnung, drohende Verluste); fehlt eine feststehend (keine verlässliche Kostenrechnung, Ausführung höchstens zwölf Monate), ist das Ergebnis `nein`, auch wenn die anderen Wertungen offen sind.
   Ein späteres Ende der Ausführung kann die Dauerbedingung nur erfüllen, nie beenden.
 * **Festwert und Gruppenbewertung (§ 209; `festwert_ja_gdw`, `festwertAnpassung_none_gdw`, `festwertAnpassung_wert`, `gruppe_wertpapier_ja`, `gruppe_nein_gdw`):**
@@ -44,7 +44,7 @@ Keine eigene Abfrage: Alle Sätze dieses Moduls sind Eigenschaften des Modells, 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 206 bis 209 UGB (Allaussagen zu Niederstwert, Zuschreibung, Vertriebskosten, Festwert, Durchschnitt und Verbrauchsfolge) | `abschreibungswert_eq_kosten_oder_vergleichswert`, `zuschreibung_obergrenze`, `vertriebskosten_ja_gdw`, `durchschnitt_untergrenze`, `endbestand_gesamtbestand_fifo_lifo`
+-- Modultabelle: §§ 206 bis 209 UGB (Allaussagen zu Niederstwert, Zuschreibung, Vertriebskosten, Festwert, Durchschnitt und Verbrauchsfolge) | `ansatz_nach_abschreibung`, `zuschreibung_obergrenze`, `vertriebskosten_ohne_kostenrechnung_nein`, `durchschnitt_untergrenze`, `endbestand_gesamtbestand_fifo_lifo`
 
 namespace AustrianLawLean.UGB.UmlaufvermoegenWertansaetze
 
@@ -66,7 +66,7 @@ theorem abschreibungswert_le_markt (kosten m b : Nat) :
     umlaufAbschreibungswert kosten (some m) b ≤ m ∧ umlaufAbschreibungswert kosten none b ≤ b := by
   unfold umlaufAbschreibungswert; simp; omega
 
-/-- **Satz (nichts dazwischen):** Der Wert ist genau die Kosten oder der maßgebende Vergleichswert, kein dritter Betrag. -/
+/-- **Satz (nichts dazwischen):** Der Wert ist genau die Kosten oder der maßgebende Vergleichswert, kein dritter Betrag. (ausgewiesen: entfaltet die Definition). -/
 theorem abschreibungswert_eq_kosten_oder_vergleichswert (kosten b : Nat) (m : Option Nat) :
     umlaufAbschreibungswert kosten m b = kosten ∨ umlaufAbschreibungswert kosten m b = m.getD b := by
   unfold umlaufAbschreibungswert; cases m <;> simp <;> omega
@@ -134,7 +134,7 @@ example : zuschreibung 600 1000 1500 .ja false = .pflicht 400 ∧ zuschreibung 6
 
 /-! ## § 206 Abs 3: Vertriebskosten im Auftragsfall -/
 
-/-- **Satz (nur wenn alle vier):** `ja` genau dann, wenn die Ausführung über zwölf Monate dauert, der Ausnahmefall feststeht (`ja`), die Kostenrechnung verlässlich ist und feststeht, dass keine Verluste drohen. -/
+/-- **Satz (nur wenn alle vier):** `ja` genau dann, wenn die Ausführung über zwölf Monate dauert, der Ausnahmefall feststeht (`ja`), die Kostenrechnung verlässlich ist und feststeht, dass keine Verluste drohen. (ausgewiesen: entfaltet die Definition). -/
 theorem vertriebskosten_ja_gdw (a : Auftrag) :
     vertriebskostenAnsetzbar a = .ja ↔
       (ueberZwoelfMonate a = true ∧ a.keinGetreuesBildOhneAnsatz = .ja ∧ a.verlaesslicheKostenrechnung = true ∧ a.verlusteDrohen = .nein) := by

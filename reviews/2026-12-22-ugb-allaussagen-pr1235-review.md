@@ -125,3 +125,24 @@ Am Text geprüft: §§ 244–246 (90 %, 10 %/1 400 000, 5 %/700 000, „oder“ 
 - Gate, Vollbau, Negativkontrollen, Webseitenbau.
 - Keine RIS-Abrufe; Rechtsprechung nur, soweit in den Modulköpfen zitiert.- Die mitgelieferten Reviews und ihre Erledigungstabellen nur stichprobenweise.
 - Doppelungen mit bestehenden Sätzen nur stichprobenweise (Namen und Monotoniesätze; keine gefunden).
+
+## Behebung
+
+Alle Befunde am Normtext geprüft (`tools/saetze.py UGB …`, offline) und behoben.
+
+1. Seitentext: ausgenommen sind nur die Geschäfte, an denen nur hundertprozentige Töchter beteiligt sind.
+2. § 112 Abs 2: „ausdrücklich“ in Docstring und Kommentar gestrichen; Rechnung unverändert.
+3. § 124: Vertragsklausel, Dritter ohne dessen Zustimmung ergibt `offen` (neu `verfuegung_dritter_ohne_zustimmung_nie_ja`); `CORRECTIONS.md`. `some false` bei Zustimmung aller bleibt `nein`: eine Vertragsänderung durch alle ist nicht eindeutig aus § 124 ablesbar, im Modulkopf als Annahme benannt.
+4. § 240 Satz 2: feststehender Nachteil bei großen Gesellschaften ergibt `ausgeschlossen`; Satz in `umsatz_unterschied_nein_entscheidet` und `umsatz_nachteil_ausgeschlossen` geteilt; `CORRECTIONS.md`.
+5. Gewichtssumme null mit Betrag: `arbeitsgesellschafterZuweisung` gibt für den Rest, `nachschussVerteilung` insgesamt `offen`; `CORRECTIONS.md`.
+6. `example : schwellenLe bruttoBis2023 bruttoBis2023`; beide Mutanten getötet.
+7. Zahlen: Summen 28/55, konsolidiert 27/54 Millionen Euro, 100 Arbeitnehmer; „Summen“ statt Mutterunternehmen allein.
+8. „ist einer von beiden“, „keine Zuschreibungspflicht“.
+9. Halbsatz zu §§ 114–118 durch die einzelnen Fälle ersetzt, Umkehrschluss als Lesart bezeichnet.
+10. „steht § 115 genau dann nicht entgegen“; § 116 nicht geprüft.
+11. Beleg `einwilligung_teilnahme`.
+12. Beide unbewiesenen Sätze gestrichen.
+13. Gegenlesart zum Vorzeichen auf den Fall ohne Deckelung eingeschränkt; „nicht immer den Betrag“ mit dem Beispiel 99 von 100 belegt.
+14. Entfaltungen als ausgewiesen gekennzeichnet; Modultabellen und Befunde nennen inhaltliche Sätze, `site/module.md` neu erzeugt.
+
+Prüfläufe: `lake build --wfail` der geänderten Module und ihrer Aufrufer, `zitate --offline`, `hinweise` (ein Hinweis, der bekannte Fehlalarm `pflichten_nein_gdw`), `verify/kernlogik.py`, `stellen --streng`, `module_erzeugen --pruefen`. Kein Gate, kein Vollbau.

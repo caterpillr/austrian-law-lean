@@ -7,7 +7,7 @@ Fassung: wie `AnteilmaessigeKonsolidierungAssoziierte` (RIS, geltende Fassung vo
 Das Ausgangsmodul prüft die Zuordnung des Unterschiedsbetrags (§ 264 Abs 2) und den Folgewert (Abs 4) an Einzelwerten; dieses Modul beweist sie für alle Beträge und alle Listen von Posten.
 Der Wortlaut der Normen steht im Ausgangsmodul; hier wird nichts Neues zitiert. Keine Rechtsprechung (unter ‚UGB §N‘ ist nichts verzeichnet).
 
-**Lesarten des Ausgangsmodells** (nicht des Gesetzes; § 264 Abs 2 Satz 1 sagt weder die Reihenfolge noch das Vorzeichen bei Schulden): Zuordnung der Reihe nach, höchstens bis zum Mehrwert, nur bei gleichem Vorzeichen. Gegenlesart zum Vorzeichen (‚höher oder niedriger‘): Auch entgegengesetzte Mehrwerte werden zugeordnet; dann ist der Rest der Unterschiedsbetrag abzüglich der Summe aller Mehrwerte und im Allgemeinen ein anderer (Beispiel in `Fragen.AssoziierteAllaussagen`). Die Formeln zum Rest unten gelten nur für die Lesart des Modells.
+**Lesarten des Ausgangsmodells** (nicht des Gesetzes; § 264 Abs 2 Satz 1 sagt weder die Reihenfolge noch das Vorzeichen bei Schulden): Zuordnung der Reihe nach, höchstens bis zum Mehrwert, nur bei gleichem Vorzeichen. Gegenlesart zum Vorzeichen (‚höher oder niedriger‘): Auch entgegengesetzte Mehrwerte werden zugeordnet; dann ist der Rest im Allgemeinen ein anderer (Beispiel in `Fragen.AssoziierteAllaussagen`). Der Unterschiedsbetrag abzüglich der Summe aller Mehrwerte ist er nur, solange die Deckelung (höchstens bis zum Mehrwert und bis zum Restbetrag) nicht greift. Die Formeln zum Rest unten gelten nur für die Lesart des Modells.
 
 ## Befunde
 

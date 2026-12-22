@@ -30,7 +30,7 @@ sind als ‚ausgewiesen‘ gekennzeichnet und keine Schlüsselsätze.
 * **Nachschüsse § 109 Abs 3, 4 (`nachschuss_keine_gdw`, `nachschuss_besteht_gdw`, `nachschuss_verteilung_summe_le`,
   `austritt_gdw_ohne_zustimmung`):** Ist die Pflicht im Vertrag vereinbart, besteht sie. Sonst steht ‚keine Pflicht‘ schon fest, sobald eine der beiden Voraussetzungen feststehend fehlt
   (Feststehend schlägt offen), und die Pflicht besteht nur, wenn beide feststehen. Die Verteilung nach Kapitalanteilen verteilt nie mehr als den beschlossenen Betrag (Abrunden je Anteil: Lesart des
-  Ausgangsmoduls). Ein Austrittsrecht nach Satz 2 gibt es nur für einen, der weder zugestimmt noch geleistet hat.
+  Ausgangsmoduls) und weist bei Kapitalanteilen mit Summe null nur zu, wenn nichts zu verteilen ist (`nachschuss_ohne_anteile_nur_ohne_betrag`; sonst `offen`). Ein Austrittsrecht nach Satz 2 gibt es nur für einen, der weder zugestimmt noch geleistet hat.
 
 ## Ausgewiesene Entfaltungen (keine Befunde)
 
@@ -312,19 +312,36 @@ theorem nachschuss_anteile_summe_le (betrag c : Nat) (l : List Nat) :
     rw [h2]
     omega
 
-/-- **Satz (§ 109 Abs 4 Satz 1, Modell, Lesart Abrunden):** Die Verteilung der Nachschüsse nach Kapitalanteilen verteilt nie mehr als den beschlossenen Betrag (Lesart Abrunden). -/
-theorem nachschuss_verteilung_summe_le (betrag : Nat) (kap : List Nat) :
-    (nachschussVerteilung betrag kap).sum ≤ betrag := by
-  unfold nachschussVerteilung
+/-- **Satz (§ 109 Abs 4 Satz 1, Modell, Lesart Abrunden):** Die Verteilung der Nachschüsse nach Kapitalanteilen verteilt nie mehr als den beschlossenen Betrag. -/
+theorem nachschuss_verteilung_summe_le (betrag : Nat) (kap xs : List Nat) (h : nachschussVerteilung betrag kap = .zugewiesen xs) :
+    xs.sum ≤ betrag := by
+  unfold nachschussVerteilung at h
+  split at h
+  · cases h
+  injection h with h; subst h
   refine Nat.le_trans (nachschuss_anteile_summe_le betrag kap.sum kap) ?_
   by_cases hc : kap.sum = 0
   · simp [hc]
   · exact Nat.le_of_eq (Nat.mul_div_cancel betrag (Nat.pos_of_ne_zero hc))
 
 /-- Ausgewiesen als Entfaltung der Definition: Die Verteilung hat je Kapitalanteil genau einen Betrag. -/
-theorem nachschuss_verteilung_laenge (betrag : Nat) (kap : List Nat) :
-    (nachschussVerteilung betrag kap).length = kap.length := by
-  simp [nachschussVerteilung]
+theorem nachschuss_verteilung_laenge (betrag : Nat) (kap xs : List Nat) (h : nachschussVerteilung betrag kap = .zugewiesen xs) :
+    xs.length = kap.length := by
+  unfold nachschussVerteilung at h
+  split at h
+  · cases h
+  injection h with h; subst h
+  simp
+
+/-- **Satz (§ 109 Abs 4 Satz 1, Modell):** Ein beschlossener Betrag verschwindet nie bei Kapitalanteilen, die zusammen null ergeben: Zugewiesen wird dann nur, wenn nichts zu verteilen ist. -/
+theorem nachschuss_ohne_anteile_nur_ohne_betrag (betrag : Nat) (kap xs : List Nat) (h : nachschussVerteilung betrag kap = .zugewiesen xs)
+    (hs : kap.sum = 0) : betrag = 0 := by
+  unfold nachschussVerteilung at h
+  split at h
+  · cases h
+  rename_i hc
+  simp [hs] at hc
+  exact hc
 
 /-- **Satz (§ 109 Abs 4 Satz 2, Modell):** Der Satz liefert genau dann ein Ergebnis (`some`), wenn der Gesellschafter weder zugestimmt noch geleistet hat; sonst gibt er nichts
     (`none`, nicht ‚nein‘). Ob die Frist angemessen ist, bleibt die Wertung im Ergebnis. -/
@@ -339,7 +356,7 @@ theorem verzicht_nie_wirksam_festgestellt (b : Bool) : verzichtAufAustrittWirksa
 /-- Beispiele zu den Allsätzen des Abschnitts: 60 und 40 Kapitalanteile verteilen 1001 Cent auf 600 und 400 (Rest 1 bleibt unverteilt, Summe unter dem Betrag); mit
     Vereinbarung gilt die Pflicht auch bei fehlender Mehrheit; ohne sie schlägt ein feststehendes ‚nein‘ eine offene Wertung. -/
 example :
-    nachschussVerteilung 1001 [60, 40] = [600, 400] ∧ (nachschussVerteilung 1001 [60, 40]).sum = 1000 ∧
+    nachschussVerteilung 1001 [60, 40] = .zugewiesen [600, 400] ∧ [600, 400].sum = 1000 ∧ nachschussVerteilung 1001 [0, 0] = .offen ∧
     nachschusspflicht true .nein .nein = .besteht ∧ nachschusspflicht false .offen .nein = .keine ∧
     nachschusspflicht false .offen .ja = .offen ∧ austrittNachSatz2 true false .ja = none := by
   decide

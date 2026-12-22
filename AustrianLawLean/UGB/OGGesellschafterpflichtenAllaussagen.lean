@@ -32,6 +32,11 @@ Fassung: wie `OGGesellschafterpflichten` (RIS, geltende Fassung vom 16. Dezember
 
 Die Sätze, die nur eine Definition entfalten, sind im Docstring als ‚ausgewiesen‘ gekennzeichnet und zählen nicht als Befund.
 
+## Ausgewiesene Entfaltungen (keine Befunde)
+
+`einwilligung_geschaeftszweig`, `einwilligung_teilnahme`, `einwilligung_fiktion_nur_teilnahme` (die Fiktion des Abs 3 nur bei der Teilnahme; Lesart des Wortlauts), `pflichten_ja_gdw`, `pflichten_nein_gdw`, `pflichten_offen_gdw`
+(‚feststehend schlägt offen‘), `gleichbehandlung_ja_gdw`, `gleichbehandlung_nein_gdw`, `eintrittsfolge_injektiv`.
+
 ## Spannungen
 
 Keine eigenen: Dieses Modul beweist nur Sätze über `OGGesellschafterpflichten`; dessen Wortlautfragen und Lesarten bleiben dort (Rundung der Zinsen, Zählweise der Zinstage, Kleene-Verknüpfung der Pflichten).
@@ -40,8 +45,8 @@ Keine eigenen: Dieses Modul beweist nur Sätze über `OGGesellschafterpflichten`
 
 * **Ersatz bei Verlusten hängt an der unmittelbaren Verursachung (`OGGesellschafterpflichtenAllaussagen.verlustersatz_unmittelbar`, `OGGesellschafterpflichtenAllaussagen.verlustersatz_besteht_gdw`).**
 * **Zinsen für geteilte Zeiträume: Summe der Teile höchstens der Gesamtzins, höchstens ein Cent weniger (`OGGesellschafterpflichtenAllaussagen.zinsen_teilung`).** Annahme: abgerundete Cent, 365 Tage, Zinssatz als Eingabe.
-* **Pflichtverletzung steht schon bei einem feststehenden Teil fest (`OGGesellschafterpflichtenAllaussagen.pflichten_nein_gdw`).**
-* **Fiktion der Einwilligung nur bei Teilnahme, nie bei Geschäften im Geschäftszweig (`OGGesellschafterpflichtenAllaussagen.einwilligung_fiktion_nur_teilnahme`, `OGGesellschafterpflichtenAllaussagen.wettbewerb_verboten_gdw`).**
+* **Die Einwilligung aller macht jede Handlung unverboten (`OGGesellschafterpflichtenAllaussagen.wettbewerb_einwilligung_aller`).**
+* **Die Stimme des verletzenden Gesellschafters ändert den Beschluss über die Geltendmachung nie (`OGGesellschafterpflichtenAllaussagen.geltendmachung_verletzer_stimme_egal`).**
 * **Verjährung: Fünfjahresfrist unabhängig von der Kenntnis (`OGGesellschafterpflichtenAllaussagen.verjaehrung_langfrist_ohne_kenntnis`, `OGGesellschafterpflichtenAllaussagen.verjaehrung_kenntnis_nie_spaeter`).**
 
 **Annahmen:** „Unmittelbar“ (§ 110 Abs 1) führt `OGGesellschafterpflichten` als `Bool`, nicht als Wertung; Befund 1 gilt unter dieser Annahme. Das Verbot und die Einwilligung rechnen mit „Einwilligung“ (Abs 2), das Modell führt die Einwilligung aller als Tatsache. Wie in `OGGesellschafterpflichten`: Beträge in Cent, Zinssatz in Basispunkten je Jahr, 365 Tage je Jahr, abgerundet; die Verjährungsfrist rechnet mit dem Fristende des Zivilrechts
@@ -58,7 +63,7 @@ Geprüft am 21. Dezember 2026 mit `tools/mutiere.py` an `OGGesellschafterpflicht
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 110 bis 113 UGB (Allaussagen) | `zinsen_teilung`, `pflichten_nein_gdw`, `einwilligung_fiktion_nur_teilnahme`, `verjaehrung_langfrist_ohne_kenntnis`
+-- Modultabelle: §§ 110 bis 113 UGB (Allaussagen) | `zinsen_teilung`, `wettbewerb_einwilligung_aller`, `geltendmachung_verletzer_stimme_egal`, `verjaehrung_langfrist_ohne_kenntnis`
 
 namespace AustrianLawLean.UGB.OGGesellschafterpflichtenAllaussagen
 
@@ -188,41 +193,41 @@ example : zinsen 1000000 365 365 = 1000000 * 365 / 10000 ∧ zinsen 100000 10000
 
 /-! ## § 112: Pflichten, Gleichbehandlung, Wettbewerbsverbot -/
 
-/-- **Die Pflicht des Abs 1 Satz 1 ist genau dann erfüllt (`ja`), wenn alle drei Teile erfüllt sind.** -/
+/-- **Die Pflicht des Abs 1 Satz 1 ist genau dann erfüllt (`ja`), wenn alle drei Teile erfüllt sind.** (ausgewiesen: entfaltet die Definition). -/
 theorem pflichten_ja_gdw (a b c : Wertung) : pflichtenErfuellt ⟨a, b, c⟩ = .ja ↔ a = .ja ∧ b = .ja ∧ c = .ja := by
   cases a <;> cases b <;> cases c <;> decide
 
-/-- **Die Pflicht ist verletzt (`nein`), sobald ein Teil feststeht verletzt ist, auch wenn die anderen offen sind** (‚feststehend schlägt offen‘); sonst nicht. -/
+/-- **Die Pflicht ist verletzt (`nein`), sobald ein Teil feststeht verletzt ist, auch wenn die anderen offen sind** (‚feststehend schlägt offen‘); sonst nicht. (ausgewiesen: entfaltet die Definition). -/
 theorem pflichten_nein_gdw (a b c : Wertung) : pflichtenErfuellt ⟨a, b, c⟩ = .nein ↔ a = .nein ∨ b = .nein ∨ c = .nein := by
   cases a <;> cases b <;> cases c <;> decide
 
-/-- Offen bleibt das Ergebnis genau dann, wenn kein Teil feststeht verletzt ist und nicht alle erfüllt sind. -/
+/-- Offen bleibt das Ergebnis genau dann, wenn kein Teil feststeht verletzt ist und nicht alle erfüllt sind. (ausgewiesen: entfaltet die Definition). -/
 theorem pflichten_offen_gdw (a b c : Wertung) :
     pflichtenErfuellt ⟨a, b, c⟩ = .offen ↔ (a ≠ .nein ∧ b ≠ .nein ∧ c ≠ .nein) ∧ (a = .offen ∨ b = .offen ∨ c = .offen) := by
   cases a <;> cases b <;> cases c <;> decide
 
-/-- **Gleichbehandlung (Satz 2):** Gewahrt (`ja`) ist sie genau dann, wenn gleich behandelt wurde, gleich wie die Voraussetzungen zu beurteilen sind. -/
+/-- **Gleichbehandlung (Satz 2):** Gewahrt (`ja`) ist sie genau dann, wenn gleich behandelt wurde, gleich wie die Voraussetzungen zu beurteilen sind. (ausgewiesen: entfaltet die Definition). -/
 theorem gleichbehandlung_ja_gdw (v : Wertung) (g : Bool) : gleichbehandlungGewahrt v g = .ja ↔ g = true := by
   cases v <;> cases g <;> decide
 
 /-- Verletzt (`nein`) ist die Gleichbehandlung genau dann, wenn ungleich behandelt wurde und die Voraussetzungen feststehend gleich waren; bei ungleichen oder offenen Voraussetzungen
-    sagt der Satz nichts (`offen`, **Lesart**, siehe Spannungen in `OGGesellschafterpflichten`). -/
+    sagt der Satz nichts (`offen`, **Lesart**, siehe Spannungen in `OGGesellschafterpflichten`). (ausgewiesen: entfaltet die Definition). -/
 theorem gleichbehandlung_nein_gdw (v : Wertung) (g : Bool) : gleichbehandlungGewahrt v g = .nein ↔ g = false ∧ v = .ja := by
   cases v <;> cases g <;> decide
 
-/-- **Für Geschäfte im Geschäftszweig entscheidet allein die Einwilligung aller**; die Fiktion des Abs 3 gilt dort nicht (gleich was bekannt oder bedungen war). -/
+/-- **Für Geschäfte im Geschäftszweig entscheidet allein die Einwilligung aller**; die Fiktion des Abs 3 gilt dort nicht (gleich was bekannt oder bedungen war). (ausgewiesen: entfaltet die Definition). -/
 theorem einwilligung_geschaeftszweig (e : Einwilligung) : einwilligungErteilt .geschaeftImGeschaeftszweig e = e.erteiltVonAllen := by
   simp [einwilligungErteilt]
 
 /-- **Bei der Teilnahme als unbeschränkt haftender Gesellschafter** gilt die Einwilligung als erteilt, wenn alle eingewilligt haben oder die Teilnahme bei Eingehung bekannt war und die
-    Aufgabe nicht ausdrücklich bedungen wurde (Abs 3). -/
+    Aufgabe nicht ausdrücklich bedungen wurde (Abs 3). (ausgewiesen: entfaltet die Definition). -/
 theorem einwilligung_teilnahme (e : Einwilligung) :
     einwilligungErteilt (.teilnahmeAnGleichartigerGesellschaft true) e = true ↔
       e.erteiltVonAllen = true ∨ (e.bekanntBeiEingehung = true ∧ e.aufgabeAusdruecklichBedungen = false) := by
   simp [einwilligungErteilt]
 
 /-- **Die Fiktion des Abs 3 wirkt nur bei der Teilnahme als unbeschränkt haftender Gesellschafter:** Für jede andere Handlung (Geschäft im Geschäftszweig, Teilnahme ohne unbeschränkte Haftung, sonstige) entscheidet allein die Einwilligung aller.
-    **Lesart** des Wortlauts („Teilnahme an einer anderen Gesellschaft“), ohne Rechtssatz zu § 112 Abs 3. -/
+    **Lesart** des Wortlauts („Teilnahme an einer anderen Gesellschaft“), ohne Rechtssatz zu § 112 Abs 3. (ausgewiesen: entfaltet die Definition). -/
 theorem einwilligung_fiktion_nur_teilnahme (h : Handlung) (e : Einwilligung) (hh : h ≠ .teilnahmeAnGleichartigerGesellschaft true) :
     einwilligungErteilt h e = e.erteiltVonAllen := by
   cases h with
@@ -268,7 +273,7 @@ theorem wahlmoeglichkeiten_bei_verletzung (verletzt : Bool) :
     (wahlmoeglichkeiten verletzt).isSome = verletzt ∧ ∀ l, wahlmoeglichkeiten verletzt = some l → l.length = 2 := by
   cases verletzt <;> simp [wahlmoeglichkeiten]
 
-/-- **Die beiden Folgen des Eintrittsrechts sind verschieden:** Eigene und fremde Rechnung führen zu verschiedenen Folgen. -/
+/-- **Die beiden Folgen des Eintrittsrechts sind verschieden:** Eigene und fremde Rechnung führen zu verschiedenen Folgen. (ausgewiesen: entfaltet die Definition). -/
 theorem eintrittsfolge_injektiv (r s : Rechnung) (h : eintrittsfolge r = eintrittsfolge s) : r = s := by
   cases r <;> cases s <;> simp_all [eintrittsfolge]
 

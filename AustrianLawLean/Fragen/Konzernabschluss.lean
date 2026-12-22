@@ -20,13 +20,13 @@ theorem frage_minderheit_verlangen :
   decide
 
 open AustrianLawLean.UGB.KonzernabschlussPflicht AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen in
-/-- **Frage:** Ein Mutterunternehmen mit Bilanzsumme 28 Millionen Euro und 55 Millionen Euro Umsatzerlösen bei 100 Arbeitnehmern (an beiden Stichtagen; die Nettozahlen des Konzerns liegen weit darüber) ist nach den
+/-- **Frage:** Bei einem Mutterunternehmen mit seinen Tochterunternehmen betragen die Summen der Bilanzsummen 28 Millionen Euro und der Umsatzerlöse 55 Millionen Euro, im Konzernabschluss 27 und 54 Millionen Euro, bei 100 Arbeitnehmern (an beiden Stichtagen). Das Mutterunternehmen ist nach den
     Schwellen ab 2024 (30 und 60 Millionen Euro, Anm. 1 und 2 zu § 246 Abs 1 Z 1) befreit, nach denen bis 2023 nicht. Und war, wer nach den Schwellen bis 2023 befreit war, bei denselben Kennzahlen auch nach denen ab 2024 befreit?
     **Antwort:** Ja, bei denselben Kennzahlen (`befreit_alt_impl_neu`); das Beispiel der Frage zeigt, dass die Gegenrichtung nicht gilt: Nach den Schwellen ab 2024 ist das Mutterunternehmen befreit, nach denen bis 2023 nicht
     (`befreit_neu_nicht_impl_alt`). Die Stufe nach § 246 Abs 2 ist hier nicht geprüft. Welcher Schwellensatz für ein Geschäftsjahr gilt, sagt das Modell nicht; das wählt der Aufrufer (Annahme: Kein verbundenes Unternehmen ist von öffentlichem Interesse, § 246 Abs 3). -/
 theorem frage_schwellen_alt_neu :
-    befreitNachKennzahlen bruttoAb2024 nettoAb2024 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = true ∧
-    befreitNachKennzahlen bruttoBis2023 nettoBis2023 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = false := by
+    befreitNachKennzahlen bruttoAb2024 nettoAb2024 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨2700000000, 5400000000, 100⟩ ⟨2700000000, 5400000000, 100⟩ = true ∧
+    befreitNachKennzahlen bruttoBis2023 nettoBis2023 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨2700000000, 5400000000, 100⟩ ⟨2700000000, 5400000000, 100⟩ = false := by
   decide
 
 open AustrianLawLean.UGB.KonzernabschlussPflicht AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen in

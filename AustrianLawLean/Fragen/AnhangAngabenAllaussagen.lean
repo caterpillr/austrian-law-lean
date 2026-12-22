@@ -31,7 +31,7 @@ theorem frage_kleine_ag_ereignisse :
 
 /-- **Frage:** Unser Anhang führt bei den „folgenden fünf Jahren“ der Verpflichtungen aus nicht bilanzierten Sachanlagen (§ 238 Abs 1 Z 14) einmal die Jahre 1 bis 5, einmal die Jahre 2 bis 6.
 Wie hängen die beiden Summen zusammen?
-**Antwort:** Im Modell gilt ab sechs Jahresbeträgen: erste Summe + sechster Betrag = zweite Summe + erster Betrag (`fuenfJahresSummen_unterschied`); die zweite Summe weicht von der ersten also genau um den Unterschied zwischen sechstem und erstem Betrag ab. Eine Höchstgrenze der Abweichung gibt es nicht.
+**Antwort:** Im Modell gilt ab sechs Jahresbeträgen: erste Summe + sechster Betrag = zweite Summe + erster Betrag (`fuenfJahresSummen_unterschied`); die zweite Summe weicht von der ersten also genau um den Unterschied zwischen sechstem und erstem Betrag ab.
 Beispiel 1, 2, 3, 4, 5, 6, 7: Die Summen sind 15 und 20, und 15 + 6 = 20 + 1. Welche Lesart das Gesetz meint, sagt der Wortlaut nicht. -/
 theorem frage_anhang_fuenf_jahre :
     (fuenfJahresSummen [1, 2, 3, 4, 5, 6, 7]).1 = 15 ∧ (fuenfJahresSummen [1, 2, 3, 4, 5, 6, 7]).2 = 20 ∧

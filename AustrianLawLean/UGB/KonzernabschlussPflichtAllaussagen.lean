@@ -12,7 +12,7 @@ Hier stehen Aussagen für **alle** Eingaben:
 
 * **Stimmrechtsmehrheit (§ 244 Abs 2 Z 1, Abs 4, Abs 5):** `mehrheit_zugerechnete_helfen`, `mehrheit_eigene_anteile_helfen`, `mehrheit_abzug_schadet`
   (Richtung jeder Größe), `mehrheit_nie_zwei_direkte` (zwei Gesellschafter, deren unmittelbare Rechte sich nicht überschneiden, haben nicht beide die Mehrheit),
-  `beherrschung_ja_bei_mehrheit` (feststehend schlägt offen), `beherrschung_nein_gdw`, `beherrschung_ja_gdw`.
+  `beherrschung_ja_bei_mehrheit` (feststehend schlägt offen), `beherrschung_nein_gdw`, `beherrschung_ja_gdw` (beide ausgewiesen).
 * **Pflicht (§ 244 Abs 1, 2):** `pflicht_unterschied_nur_privatstiftung` (nur eine Privatstiftung mit Sitz im Inland unterscheidet Wortlaut und Rechtsprechung,
   RS0124997), `pflicht_privatstiftung_gdw` (und genau dann, wenn nicht beide, Leitung und Beherrschung, verneint sind), `pflicht_feststehend_trotz_offen`.
 * **Minderheit (§ 244 Abs 7 Satz 2, § 245 Abs 1 Z 1 lit c, Z 2):** `antrag_minderheit_gdw_drittland` (die Antragsschwelle ist die der qualifizierten Minderheit
@@ -26,7 +26,7 @@ Hier stehen Aussagen für **alle** Eingaben:
 * **Stufe nach § 246 Abs 2 (RS0125598):** `wirksam_aendert_nur_bei_zwei_gleichen`, `wirksam_gleich_unabhaengig_von_bisher`,
   `wirksam_einzelnes_abweichendes_jahr`, `wirksam_nach_wechsel_haelt_ein_jahr` (jeder Wechsel braucht zwei übereinstimmende Stichtage und hält danach mindestens ein Jahr; ein einzelnes
   Ausreißerjahr ändert nichts).
-* **Befreiung (§ 245 Abs 1 bis 3, § 246 Abs 3):** `voraussetzungenAbs2_nein_gdw`, `voraussetzungenAbs2_ja_gdw` (alle fünf Voraussetzungen nötig; Z 3, die Prüfung, verlangt der Text nur für das Mutterunternehmen nach Abs 1 Z 2, im Fall der EU und des EWR ist sie als `.ja` zu übergeben; ein `nein` entscheidet
+* **Befreiung (§ 245 Abs 1 bis 3, § 246 Abs 3):** `voraussetzungenAbs2_nein_gdw`, `voraussetzungenAbs2_ja_gdw` (beide ausgewiesen; alle fünf Voraussetzungen nötig; Z 3, die Prüfung, verlangt der Text nur für das Mutterunternehmen nach Abs 1 Z 2, im Fall der EU und des EWR ist sie als `.ja` zu übergeben; ein `nein` entscheidet
   auch bei offenen übrigen), `befreiung_ausgeschlossen_bei_abs2_nein` (feststehend schlägt offen), `befreiung_besteht_gdw`, `befreiung_kapitalmarkt_ausgeschlossen`,
   `voraussetzungAbs1_drittland_unabhaengig`, `voraussetzungAbs1_drittland_ja_impl_eu_ja`, `voraussetzungAbs1_ohne_einbeziehung`,
   `groessenbefreiung_oeffentliches_interesse` (*ausgewiesen*, folgt unmittelbar aus der Definition).
@@ -50,11 +50,15 @@ Die Sätze zu den Schwellen ab 2024 sagen nichts darüber, ab wann die Anmerkung
 * **Ein einzelnes abweichendes Geschäftsjahr ändert die Stufe der Befreiung in der Reihe `z, !z, z` nie (`wirksam_einzelnes_abweichendes_jahr`, `wirksam_nach_wechsel_haelt_ein_jahr`).** Wechsel gibt es nur,
   wenn die Merkmale an zwei aufeinanderfolgenden Stichtagen gleich ausgehen; das ist die Lesart des Modells von § 246 Abs 2 mit RS0125598, nicht mehr.
 * **Feststehend schlägt offen:** Fehlt eine der fünf Voraussetzungen des § 245 Abs 2 sicher, ist die Befreiung ausgeschlossen, auch wenn die übrigen offen sind und auch wenn Abs 1 offen ist
-  (`voraussetzungenAbs2_nein_gdw`, `befreiung_ausgeschlossen_bei_abs2_nein`). Hat das Mutterunternehmen sicher die Stimmrechtsmehrheit, ist die Beherrschung `ja`, gleich was bei Z 2 bis 4 offen ist
+  (`befreiung_ausgeschlossen_bei_abs2_nein`). Hat das Mutterunternehmen sicher die Stimmrechtsmehrheit, ist die Beherrschung `ja`, gleich was bei Z 2 bis 4 offen ist
   (`beherrschung_ja_bei_mehrheit`, *ausgewiesen*).
 * **Im Modell gehen Wortlaut- und Rechtsprechungsfassung der Pflicht nur bei der Privatstiftung auseinander (`pflicht_unterschied_nur_privatstiftung`).** Der Wortlaut schweigt dort
   (`nichtGeregelt`), die Rechtsprechung (RS0124997) bejaht die Pflicht oder lässt sie offen, sobald nicht beide, Leitung und Beherrschung, verneint sind (`pflicht_privatstiftung_gdw`). Der Satz hängt am Modell, das den Wortlaut
   für Kapitalgesellschaften unverändert lässt.
+
+## Mutationstest
+
+Nachtrag 22. Dezember 2026: `schwellenLe` mit `tools/mutiere.py` mutiert, 3 Mutanten, 3 gültig, 3 getötet, 0 überlebt.
 
 ## Nicht modelliert
 
@@ -65,7 +69,7 @@ Wie in `UGB.KonzernabschlussPflicht`. Neu hier nicht hinzugekommen. Nicht bewies
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 244, 245, 246 UGB (Ergänzung zu `UGB/KonzernabschlussPflicht.lean`; Rechtsprechung dort) | `schwelle_eu_ab_14_mio`, `antrag_minderheit_gdw_drittland`, `befreit_alt_impl_neu`, `wirksam_nach_wechsel_haelt_ein_jahr`, `voraussetzungenAbs2_nein_gdw`, `pflicht_unterschied_nur_privatstiftung`
+-- Modultabelle: §§ 244, 245, 246 UGB (Ergänzung zu `UGB/KonzernabschlussPflicht.lean`; Rechtsprechung dort) | `schwelle_eu_ab_14_mio`, `antrag_minderheit_gdw_drittland`, `befreit_alt_impl_neu`, `wirksam_nach_wechsel_haelt_ein_jahr`, `befreiung_ausgeschlossen_bei_abs2_nein`, `pflicht_unterschied_nur_privatstiftung`
 
 namespace AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen
 
@@ -120,13 +124,13 @@ theorem beherrschung_ja_bei_mehrheit (s : Stimmrechte) (h : s.mehrheit = true) (
   rw [h]
   rfl
 
-/-- § 244 Abs 2: Die Beherrschung steht genau dann als „nein“ fest, wenn keine Stimmrechtsmehrheit besteht und Z 2 bis 4 sämtlich verneint sind. -/
+/-- § 244 Abs 2: Die Beherrschung steht genau dann als „nein“ fest, wenn keine Stimmrechtsmehrheit besteht und Z 2 bis 4 sämtlich verneint sind. (ausgewiesen: entfaltet die Definition). -/
 theorem beherrschung_nein_gdw (s : Stimmrechte) (z2 z3 z4 : Wertung) :
     beherrschung s z2 z3 z4 = .nein ↔ (s.mehrheit = false ∧ z2 = .nein ∧ z3 = .nein ∧ z4 = .nein) := by
   unfold beherrschung
   cases hm : s.mehrheit <;> cases z2 <;> cases z3 <;> cases z4 <;> simp [Wertung.ofBool, Wertung.oder]
 
-/-- § 244 Abs 2: Die Beherrschung steht genau dann als „ja“ fest, wenn die Stimmrechtsmehrheit besteht oder eines der Merkmale Z 2 bis 4 bejaht ist. -/
+/-- § 244 Abs 2: Die Beherrschung steht genau dann als „ja“ fest, wenn die Stimmrechtsmehrheit besteht oder eines der Merkmale Z 2 bis 4 bejaht ist. (ausgewiesen: entfaltet die Definition). -/
 theorem beherrschung_ja_gdw (s : Stimmrechte) (z2 z3 z4 : Wertung) :
     beherrschung s z2 z3 z4 = .ja ↔ (s.mehrheit = true ∨ z2 = .ja ∨ z3 = .ja ∨ z4 = .ja) := by
   unfold beherrschung
@@ -233,6 +237,9 @@ theorem lesart_oder_gegen_hoeherer_wert :
 /-- Die Schwellen `s` sind je Merkmal nicht höher als `s'` (Hilfsbegriff dieses Moduls). -/
 def schwellenLe (s s' : Schwellen) : Prop := s.bilanzsumme ≤ s'.bilanzsumme ∧ s.umsatz ≤ s'.umsatz ∧ s.arbeitnehmer ≤ s'.arbeitnehmer
 
+/-- Beispiel zu `schwellenLe`: Jeder Schwellensatz ist nicht höher als er selbst (Gleichheit zählt). -/
+example : schwellenLe bruttoBis2023 bruttoBis2023 := by unfold schwellenLe; decide
+
 /-- § 246 Abs 1: Monotonie in den Schwellen: Treffen zwei von drei Merkmale bei den Schwellen `s` zu, treffen sie bei höheren Schwellen `s'` (je Merkmal) erst recht zu. -/
 theorem merkmale_mono_schwellen (s s' : Schwellen) (hle : schwellenLe s s') (b u a : Nat) (h : merkmaleZutreffen s b u a = true) :
     merkmaleZutreffen s' b u a = true := by
@@ -313,11 +320,11 @@ theorem befreit_alt_impl_neu (ba bv na nv : Kennzahlen) (h : befreitNachKennzahl
     befreitNachKennzahlen bruttoAb2024 nettoAb2024 ba bv na nv = true :=
   befreit_mono_schwellen _ _ _ _ schwellen_ordnung.1 schwellen_ordnung.2.1 ba bv na nv h
 
-/-- § 246 Abs 4 (Anm. 1 bis 4): Die Umkehrung von `befreit_alt_impl_neu` gilt nicht: 28 Millionen Euro Bilanzsumme und 55 Millionen Euro Umsatz bei 100 Arbeitnehmern an beiden Stichtagen
-    (Bruttomethode; die Nettozahlen liegen weit darüber) befreien nach den Schwellen ab 2024, nicht nach denen bis 2023. -/
+/-- § 246 Abs 4 (Anm. 1 bis 4): Die Umkehrung von `befreit_alt_impl_neu` gilt nicht: Bei 100 Arbeitnehmern an beiden Stichtagen, Summen aus Mutter- und Tochterunternehmen von
+    28 Millionen Euro Bilanzsumme und 55 Millionen Euro Umsatz (Bruttomethode) und konsolidierten Werten von 27 und 54 Millionen Euro (Nettomethode) befreien nach den Schwellen ab 2024, nicht nach denen bis 2023. -/
 theorem befreit_neu_nicht_impl_alt :
-    befreitNachKennzahlen bruttoAb2024 nettoAb2024 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = true ∧
-    befreitNachKennzahlen bruttoBis2023 nettoBis2023 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = false := by decide
+    befreitNachKennzahlen bruttoAb2024 nettoAb2024 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨2700000000, 5400000000, 100⟩ ⟨2700000000, 5400000000, 100⟩ = true ∧
+    befreitNachKennzahlen bruttoBis2023 nettoBis2023 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨2700000000, 5400000000, 100⟩ ⟨2700000000, 5400000000, 100⟩ = false := by decide
 
 /-- Beispiel zu `befreit_alt_impl_neu`: 20 Millionen Euro Bilanzsumme, 40 Millionen Euro Umsatz, 200 Arbeitnehmer an allen vier Messpunkten sind nach den Schwellen bis 2023 befreit und daher
     auch nach denen ab 2024. -/
@@ -365,12 +372,12 @@ theorem groessenbefreiung_oeffentliches_interesse (befreit : Bool) : groessenbef
 
 /-! ## § 245: befreiender Konzernabschluss -/
 
-/-- § 245 Abs 2: Die Voraussetzungen des Abs 2 stehen genau dann als „nein“ fest, wenn mindestens eine der fünf verneint ist, auch wenn die anderen offen sind (feststehend schlägt offen). -/
+/-- § 245 Abs 2: Die Voraussetzungen des Abs 2 stehen genau dann als „nein“ fest, wenn mindestens eine der fünf verneint ist, auch wenn die anderen offen sind (feststehend schlägt offen). (ausgewiesen: entfaltet die Definition). -/
 theorem voraussetzungenAbs2_nein_gdw (z1 z2 z3 z4 z5 : Wertung) :
     voraussetzungenAbs2 z1 z2 z3 z4 z5 = .nein ↔ (z1 = .nein ∨ z2 = .nein ∨ z3 = .nein ∨ z4 = .nein ∨ z5 = .nein) := by
   cases z1 <;> cases z2 <;> cases z3 <;> cases z4 <;> cases z5 <;> decide
 
-/-- § 245 Abs 2 Satz 1 („alle nachstehenden Voraussetzungen“): Die Voraussetzungen stehen genau dann als „ja“ fest, wenn alle fünf bejaht sind. -/
+/-- § 245 Abs 2 Satz 1 („alle nachstehenden Voraussetzungen“): Die Voraussetzungen stehen genau dann als „ja“ fest, wenn alle fünf bejaht sind. (ausgewiesen: entfaltet die Definition). -/
 theorem voraussetzungenAbs2_ja_gdw (z1 z2 z3 z4 z5 : Wertung) :
     voraussetzungenAbs2 z1 z2 z3 z4 z5 = .ja ↔ (z1 = .ja ∧ z2 = .ja ∧ z3 = .ja ∧ z4 = .ja ∧ z5 = .ja) := by
   cases z1 <;> cases z2 <;> cases z3 <;> cases z4 <;> cases z5 <;> decide

@@ -274,7 +274,7 @@ structure Einwilligung where
 
 /-- § 112 Abs 3: Die Einwilligung zur Teilnahme an einer anderen Gesellschaft gilt als erteilt, wenn den übrigen Gesellschaftern bei Eingehung der Gesellschaft bekannt ist, dass
     der Gesellschafter an einer anderen Gesellschaft als unbeschränkt haftender teilnimmt, und gleichwohl die Aufgabe nicht ausdrücklich bedungen wird. Sonst entscheidet
-    die ausdrückliche Einwilligung aller.
+    die Einwilligung aller.
     @key p112/abs3 -/
 def einwilligungErteilt (h : Handlung) (e : Einwilligung) : Bool :=
   e.erteiltVonAllen ||
@@ -302,7 +302,7 @@ def wettbewerbsverbot (h : Handlung) (e : Einwilligung) : Verbot :=
   | .teilnahmeAnGleichartigerGesellschaft false | .sonstige => .nichtErfasst
 
 theorem wettbewerb_beispiele :
-    -- Geschäft im Geschäftszweig: nur mit ausdrücklicher Einwilligung; die Fiktion des Abs 3 gilt hier nicht
+    -- Geschäft im Geschäftszweig: nur mit Einwilligung; die Fiktion des Abs 3 gilt hier nicht
     wettbewerbsverbot .geschaeftImGeschaeftszweig ⟨false, false, false⟩ = .verboten ∧
     wettbewerbsverbot .geschaeftImGeschaeftszweig ⟨true, false, false⟩ = .durchEinwilligungErlaubt ∧
     wettbewerbsverbot .geschaeftImGeschaeftszweig ⟨false, true, false⟩ = .verboten ∧

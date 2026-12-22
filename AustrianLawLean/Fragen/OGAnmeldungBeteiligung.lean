@@ -48,8 +48,8 @@ theorem frage_nachschuss_offen_oder_keine :
 /-- **Frage:** Die Gesellschafter haben 1001 Cent (10,01 Euro) Nachschuss im Verhältnis 60 : 40 beschlossen. Wird mehr als der Betrag verlangt?
 **Antwort:** Nein. Im Modell (Abrunden je Anteil, Lesart; das Gesetz nennt keine Rundung) verteilt die Verteilung nie mehr als den beschlossenen Betrag; bei 1001 Cent sind es 600 und 400 Cent, ein Cent bleibt unverteilt. -/
 theorem frage_nachschuss_verteilung :
-    (∀ (betrag : Nat) (kap : List Nat), (nachschussVerteilung betrag kap).sum ≤ betrag) ∧
-    nachschussVerteilung 1001 [60, 40] = [600, 400] :=
-  ⟨fun b k => nachschuss_verteilung_summe_le b k, by decide⟩
+    (∀ (betrag : Nat) (kap xs : List Nat), nachschussVerteilung betrag kap = .zugewiesen xs → xs.sum ≤ betrag) ∧
+    nachschussVerteilung 1001 [60, 40] = .zugewiesen [600, 400] :=
+  ⟨fun b k xs h => nachschuss_verteilung_summe_le b k xs h, by decide⟩
 
 end AustrianLawLean.Fragen.OGAnmeldungBeteiligung
