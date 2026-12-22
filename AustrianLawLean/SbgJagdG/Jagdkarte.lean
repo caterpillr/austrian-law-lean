@@ -249,7 +249,7 @@ structure Gast where
   auslaenderMitNachweis : Bool
   deriving Repr
 
-/-- § 48 Abs 1 und 3 („können nur an Personen ausgestellt werden“): Sind Alter und Jagdkarte erfüllt und liegt kein Verweigerungsgrund vor (`ja`), oder darf nicht ausgestellt werden (`nein`)? Ob ein ausländischer Gast mit sonstigem Eignungsnachweis (Abs 3 Satz 2) auch ohne österreichische
+/-- § 48 Abs 1 und 3 („nur an Personen ausgestellt werden“): Sind Alter und Jagdkarte erfüllt und liegt kein Verweigerungsgrund vor (`ja`), oder darf nicht ausgestellt werden (`nein`)? Ob ein ausländischer Gast mit sonstigem Eignungsnachweis (Abs 3 Satz 2) auch ohne österreichische
     Jahresjagdkarte genügt, ist `offen`: Der Satz regelt den Nachweis der Eignung, nicht ob er die Jahresjagdkarte ersetzt. -/
 def gastkarte (g : Gast) (verweigert : Wertung) : Wertung :=
   und (ofBool (18 ≤ g.lebensjahre || g.lehrlingOderFoerstersch))
