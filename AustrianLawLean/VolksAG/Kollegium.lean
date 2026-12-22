@@ -74,8 +74,8 @@ VfGH (1 Treffer) und VwGH (1 Treffer), `"VAG §12"` ohne Treffer, `"Volksanwalts
 * Wer nicht zum Nationalrat wählbar ist oder während der Amtstätigkeit eine Unvereinbarkeit hat (Mandat, Regierungsamt, anderer Beruf), ist nicht geeignet, auch
   wenn die Kenntnisse offen sind (`ausschluss_schlaegt_offen`); vor Amtsantritt hindert ein Mandat die Eignung nicht (Satz 2 spricht von der Amtstätigkeit);
   sonst hängt das Ergebnis allein an den Kenntnissen (`eignung_haengt_an_kenntnissen`), der Offen-Ausgang ist exakt (`eignung_exakt`).
-* Ob „eine mehr als einmalige Wiederwahl“ alle späteren Wiederwahlen meint oder nur die unmittelbar folgende, ist offen (`wiederwahlZulaessig`): Ja nur bei
-  noch keiner Wiederwahl, Nein nach einer unmittelbaren, sonst offen.
+* „Eine mehr als einmalige Wiederwahl“ ist unzulässig, auch wenn die Wiederwahlen nicht unmittelbar aufeinander folgen (`wiederwahlZulaessig`;
+  der Wortlaut unterscheidet nicht), also höchstens zwölf Jahre (`wiederwahl_hoechstens_zwoelf`).
 * Die Frist von acht Wochen (§ 6 VAG) ist bis zum 56. Tag nach Zugang gewahrt; ob § 33 Abs 2 AVG sie an freien Tagen verlängert, ist offen
   (`empfehlungsfrist_beispiel`).
 
@@ -220,23 +220,18 @@ theorem jedes_mitglied_zweimal_vorsitz :
 theorem vorsitz_beispiel :
     (List.range funktionsperiodeJahre).map (vorsitz 0) = [0, 1, 2, 0, 1, 2] := by decide
 
-/-- Art 148g Abs 1 Satz 4 B-VG: „Eine mehr als einmalige Wiederwahl […] ist unzulässig.“ Ob noch einmal wiedergewählt werden darf, nach der Zahl der
-    Wiederwahlen insgesamt (`gesamt`) und der unmittelbar aufeinanderfolgenden (`unmittelbar`): `ja`, wenn noch keine Wiederwahl erfolgt ist;
-    `nein` nach einer unmittelbaren; sonst (eine Wiederwahl, aber nicht unmittelbar) lässt der Wortlaut beide Lesarten zu: `offen`. -/
-def wiederwahlZulaessig (gesamt unmittelbar : Nat) : Wertung :=
-  if gesamt = 0 then .ja else if 1 ≤ unmittelbar then .nein else .offen
+/-- Art 148g Abs 1 Satz 4 B-VG: „Eine mehr als einmalige Wiederwahl […] ist unzulässig.“ Wer schon einmal wiedergewählt wurde, kann nicht noch
+    einmal wiedergewählt werden; der Wortlaut unterscheidet nicht, ob die Wiederwahlen unmittelbar aufeinander folgen. -/
+def wiederwahlZulaessig (bisherigeWiederwahlen : Nat) : Bool := decide (bisherigeWiederwahlen < 1)
 
-/-- Ist eine Wiederwahl sicher zulässig, führt sie höchstens zum zweiten Amt, also zu zwölf Jahren. -/
-theorem wiederwahl_hoechstens_zwoelf (g u : Nat) (h : wiederwahlZulaessig g u = .ja) :
+/-- Ist eine Wiederwahl zulässig, führt sie höchstens zum zweiten Amt, also zu zwölf Jahren. -/
+theorem wiederwahl_hoechstens_zwoelf (g : Nat) (h : wiederwahlZulaessig g = true) :
     (g + 2) * funktionsperiodeJahre ≤ 12 := by
-  unfold wiederwahlZulaessig at h
-  split at h
-  · next hg => subst hg; decide
-  · split at h <;> cases h
+  have : g = 0 := by simpa [wiederwahlZulaessig] using h
+  subst this; decide
 
-/-- Beispiele: erstmals Gewählte ja; nach einer unmittelbaren Wiederwahl nein; nach einer früheren, unterbrochenen offen. -/
-theorem wiederwahl_grenze :
-    wiederwahlZulaessig 0 0 = .ja ∧ wiederwahlZulaessig 1 1 = .nein ∧ wiederwahlZulaessig 1 0 = .offen := by decide
+/-- Beispiele: erstmals Gewählte ja, nach einer Wiederwahl nein. -/
+theorem wiederwahl_grenze : wiederwahlZulaessig 0 = true ∧ wiederwahlZulaessig 1 = false := by decide
 
 /-! ## Gesamtvorschlag des Hauptausschusses (Art 148g Abs 2 B-VG) -/
 
@@ -377,22 +372,31 @@ theorem eignung_beispiele :
 def empfehlungsfristEnde (k : Fristkalender) (zugang : Tag) : Ende :=
   Ende.aus (zugang + 7 * 8) (Regel.avg33.ende k (zugang + 7 * 8)).spaet
 
-/-- Ist die Mitteilung oder Begründung am Tag `tag` rechtzeitig? (§ 6 VAG; die Verlängerung nach Satz 2 ist nicht modelliert.) -/
-def empfehlungRechtzeitig (k : Fristkalender) (zugang tag : Tag) : Wertung :=
-  (empfehlungsfristEnde k zugang).rechtzeitig tag
+/-- Ist die Mitteilung oder Begründung rechtzeitig (§ 6 VAG), aufgegeben am Tag `aufgegeben`, eingelangt am Tag `eingelangt`? Rechtzeitig
+    eingelangt: `ja`. Nur rechtzeitig zur Post gegeben: offen, weil ungeklärt ist, ob § 33 Abs 3 AVG (Postlauf) über § 5 Abs 1 VAG gilt. Die
+    Verlängerung nach Satz 2 ist nicht modelliert. -/
+def empfehlungRechtzeitig (k : Fristkalender) (zugang aufgegeben eingelangt : Tag) : Wertung :=
+  Wertung.oder ((empfehlungsfristEnde k zugang).rechtzeitig eingelangt)
+    (Wertung.und ((empfehlungsfristEnde k zugang).rechtzeitig aufgegeben) .offen)
 
-/-- Bis zum rechnerischen Ende ist die Mitteilung immer rechtzeitig. -/
-theorem empfehlung_bis_rechnerisch (k : Fristkalender) (zugang tag : Tag) (h : tag ≤ zugang + 7 * 8) :
-    empfehlungRechtzeitig k zugang tag = .ja := by
-  unfold empfehlungRechtzeitig empfehlungsfristEnde Ende.aus
-  split <;> simp [Ende.rechtzeitig, Wertung.ofBool, h]
+/-- Bis zum rechnerischen Ende eingelangt ist die Mitteilung immer rechtzeitig. -/
+theorem empfehlung_bis_rechnerisch (k : Fristkalender) (zugang aufgegeben eingelangt : Tag) (h : eingelangt ≤ zugang + 7 * 8) :
+    empfehlungRechtzeitig k zugang aufgegeben eingelangt = .ja := by
+  have h1 : (empfehlungsfristEnde k zugang).rechtzeitig eingelangt = .ja := by
+    unfold empfehlungsfristEnde Ende.aus
+    split <;> simp [Ende.rechtzeitig, Wertung.ofBool, h]
+  unfold empfehlungRechtzeitig
+  rw [h1]
+  cases Wertung.und ((empfehlungsfristEnde k zugang).rechtzeitig aufgegeben) .offen <;> rfl
 
-/-- Beispiel (Kalender 2026): Zugang am Dienstag, 13. Oktober 2026: Der 56. Tag ist der 8. Dezember (Feiertag). Am 8. rechtzeitig, am 9. offen
-    (ob das AVG die Frist verlängert), am 10. verspätet. Zugang am 14. Oktober: Ende am Mittwoch, 9. Dezember, kein freier Tag. -/
+/-- Beispiel (Kalender 2026): Zugang am Dienstag, 13. Oktober 2026: Der 56. Tag ist der 8. Dezember (Feiertag). Am 8. eingelangt rechtzeitig, am 9.
+    offen (AVG-Verschiebung), am 10. verspätet, außer die Sendung wurde bis zum 8. zur Post gegeben (dann offen). Zugang am 14. Oktober: Ende am
+    Mittwoch, 9. Dezember, kein freier Tag. -/
 theorem empfehlungsfrist_beispiel :
-    empfehlungRechtzeitig kalender2026 (tagNr 2026 10 13) (tagNr 2026 12 8) = .ja ∧
-    empfehlungRechtzeitig kalender2026 (tagNr 2026 10 13) (tagNr 2026 12 9) = .offen ∧
-    empfehlungRechtzeitig kalender2026 (tagNr 2026 10 13) (tagNr 2026 12 10) = .nein ∧
+    empfehlungRechtzeitig kalender2026 (tagNr 2026 10 13) (tagNr 2026 12 8) (tagNr 2026 12 8) = .ja ∧
+    empfehlungRechtzeitig kalender2026 (tagNr 2026 10 13) (tagNr 2026 12 9) (tagNr 2026 12 9) = .offen ∧
+    empfehlungRechtzeitig kalender2026 (tagNr 2026 10 13) (tagNr 2026 12 10) (tagNr 2026 12 10) = .nein ∧
+    empfehlungRechtzeitig kalender2026 (tagNr 2026 10 13) (tagNr 2026 12 8) (tagNr 2026 12 11) = .offen ∧
     empfehlungsfristEnde kalender2026 (tagNr 2026 10 14) = .am (tagNr 2026 12 9) := by
   decide
 

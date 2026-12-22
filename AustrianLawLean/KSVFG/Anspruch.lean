@@ -413,6 +413,13 @@ theorem abs9_beispiel :
     untergrenzeErreicht geringfuegigkeit2026 { beispiel with kuenstlerisch := 330659, monate := 6 } = false := by
   decide
 
+/-- Die andere Lesart zum Deckel (Annahme 4): Zählt die Nebentätigkeit nur bis zur Hälfte der **anteiligen** Untergrenze, genügt sie bei sechs
+    Monaten allein nicht. -/
+theorem deckel_andere_lesart :
+    untergrenzeErreicht geringfuegigkeit2026 { beispiel with kuenstlerisch := 0, nebentaetigkeit := 330660, monate := 6 } = true ∧
+    min 330660 (untergrenzeMonate geringfuegigkeit2026 6 / 2) < untergrenzeMonate geringfuegigkeit2026 6 := by
+  decide
+
 /-! ## Rückwirkender Anspruch (§ 19 Abs 1 und 2) -/
 
 /-- § 19 Abs 1: Wirkt der Anspruch für das vergangene Jahr `jahr` zurück? `some true` für die vier Kalenderjahre vor dem der
@@ -472,8 +479,7 @@ theorem rueckwirkung_abs2_grenzen :
     rueckwirkungAbs2 kalender2026 2000 ⟨2027, 3, 15⟩ (tagNr 2027 9 15) .nein .nein .nein = .nein := by
   decide
 
-/-- Ende an einem Sonntag: Feststellung am 4. April 2027, sechs Monate später ist Montag, 4. Oktober; Feststellung am
-    3. April 2027 führt zu Sonntag, 3. Oktober: bis dahin rechtzeitig, am Montag, 4. Oktober, offen, am 5. verspätet. -/
+/-- Ende an einem Sonntag: Feststellung am 3. April 2027 führt zu Sonntag, 3. Oktober: bis dahin rechtzeitig, am Montag, 4. Oktober, offen, am 5. verspätet. -/
 theorem antrag_freier_tag :
     antragFristgerecht kalender2026 ⟨2027, 4, 3⟩ (tagNr 2027 10 3) = .ja ∧
     antragFristgerecht kalender2026 ⟨2027, 4, 3⟩ (tagNr 2027 10 4) = .offen ∧

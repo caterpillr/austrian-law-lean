@@ -114,7 +114,8 @@ Stellvertreters, der nach § 42 ZPO beurteilt; `"GebAG 1975 §19"` beim VwGH, 41
 **Annahmen:** (1) Geld in Cent, Zeit in ganzen Minuten seit Mitternacht (`Grundlagen.Uhrzeit`; „von 22 Uhr bis 6 Uhr“ schließt nach der Regel dieses
 Moduls beide Grenzen ein, das Gesetz sagt es nicht). (2) „Vor 7 Uhr“, „nach 14 Uhr“, „nach 19 Uhr“ sind strenge Vergleiche mit der vollen Stunde
 (Lesart). (3) Reise und Rückreise liegen am selben Tag. (4) Die Stufe der Beträge hängt vom Beginn der Tätigkeit ab (Verordnung § 2 Abs 2, `stufeAm`).
-(5) Die Rundung des § 20 Abs 3 wirkt auf jeden einzelnen Betrag (Lesart). (6) § 9 Abs 1 Z 1 liest „nicht zur Verfügung steht oder … nicht benützt werden kann und
+(8) Verpflegung (§ 14) setzt voraus, dass die Reise oder der Aufenthalt den Zeugen zwingt, die Mahlzeit anderswo als an seinem gewöhnlichen
+Aufenthaltsort einzunehmen (§ 13 Z 1); die Funktionen rechnen nur die Uhrzeiten des § 14 Abs 2. (5) Die Rundung des § 20 Abs 3 wirkt auf jeden einzelnen Betrag (Lesart). (6) § 9 Abs 1 Z 1 liest „nicht zur Verfügung steht oder … nicht benützt werden kann und
 … zu Fuß nicht zumutbar“ als (nicht vorhanden oder nicht benützbar) und unzumutbar. (7) „Die Gebühr … nicht höher“ (§ 9 Abs 1 Z 2) vergleicht die ganze Gebühr,
 nicht nur den Fahrpreis; sie ist darum eine eigene Eingabe.
 
@@ -387,7 +388,7 @@ inductive Zeitentschaedigung where
 
 /-- **Entschädigung für Zeitversäumnis** der Stufe `s` (§ 3 Abs 1 Z 2, Abs 2 Satz 2, § 18). Der öffentlich Bedienstete hat keinen Anspruch; ohne bescheinigten Nachteil
     keiner; sonst Pauschale je begonnene Stunde oder der bescheinigte Schaden (auf volle 10 Cent, § 20 Abs 3). Liegt der verlangte bescheinigte Schaden unter der
-    Pauschale, ist das Ergebnis `offen` (Lesartenstreit, siehe Kopf). -/
+    Pauschale, ist das Ergebnis `offen` (Lesartenstreit, siehe Kopf; verglichen wird der ungerundete Betrag). -/
 def zeit (s : Stufe) (l : ZeitLage) : Zeitentschaedigung :=
   if l.oeffentlichDienstlich then .keine .oeffentlichDienstlich
   else if !l.nachteilBescheinigt then .keine .nachteilNichtBescheinigt
@@ -397,7 +398,7 @@ def zeit (s : Stufe) (l : ZeitLage) : Zeitentschaedigung :=
     | .pauschale => .pauschale p
     | .konkret =>
       match l.konkreterSchaden with
-      | some c => if runde10 c < p then .offen (runde10 c) p else .konkret (runde10 c)
+      | some c => if c < p then .offen (runde10 c) p else .konkret (runde10 c)
       | none => .keine .schadenNichtBescheinigt
 
 /-- Das Produkt aus begonnenen Stunden und Stundensatz wächst mit der Dauer (für jede Stufe). -/
@@ -438,7 +439,7 @@ def mittagGebuehrt (antritt ende : Nat) : Bool := decide (antritt < 11 * 60) && 
 /-- § 14 Abs 2: Der Mehraufwand für das **Abendessen**, wenn er die Reise nach 19 Uhr beenden musste. -/
 def abendGebuehrt (ende : Nat) : Bool := decide (19 * 60 < ende)
 
-/-- § 14: Summe des Mehraufwands für Verpflegung (Cent) bei Antritt und Ende der Reise (Minuten seit Mitternacht, am selben Tag). -/
+/-- § 14: Summe des Mehraufwands für Verpflegung (Cent), **angenommen**, die Reise zwingt zum Essen auswärts (§ 13 Z 1, Annahme 8) bei Antritt und Ende der Reise (Minuten seit Mitternacht, am selben Tag). -/
 def verpflegung (s : Stufe) (antritt ende : Nat) : Nat :=
   (if fruehstueckGebuehrt antritt then betrag s .fruehstueck else 0) +
   (if mittagGebuehrt antritt ende then betrag s .mittag else 0) +
@@ -548,17 +549,21 @@ def auslandGrenze (s : Stufe) : Posten → Option Nat
   | .zeit => none
 
 /-- **§ 16:** Beweist der aus dem Ausland geladene Zeuge höhere Beträge (`bewiesen`) und bescheinigt er, dass sie seinen Lebensverhältnissen entsprechen
-    (`bescheinigt`), gebühren die höheren Kosten `kosten`, höchstens die Grenze je Posten, sonst der Betrag der §§ 14 und 15 (auf volle 10 Cent).
-    `none` für Posten, die § 16 nicht nennt. -/
+    (`bescheinigt`), gebühren die höheren Kosten `kosten`, höchstens die Grenze je Posten. Sonst bleibt es bei den §§ 14 und 15: für die Nächtigung mit
+    bescheinigten Kosten nach § 15 Abs 2 (bis zum Dreifachen), sonst beim festen Betrag. `none` für Posten, die § 16 nicht nennt. -/
 def auslandBetrag (s : Stufe) (p : Posten) (bewiesen bescheinigt : Bool) (kosten : Nat) : Option Nat :=
   (auslandGrenze s p).map fun g =>
-    if bewiesen && bescheinigt then runde10 (max (betrag s p) (min kosten g)) else betrag s p
+    if bewiesen && bescheinigt then runde10 (max (betrag s p) (min kosten g))
+    else if p == .nacht && bescheinigt then nachtBetrag s (some kosten)
+    else betrag s p
 
-/-- Beispiel (Stufe 2024): Frühstück höchstens 17,40, Nächtigung höchstens 108 Euro; ohne Beweis oder Bescheinigung bleibt es beim Betrag der §§ 14, 15. -/
+/-- Beispiel (Stufe 2024): Frühstück höchstens 17,40, Nächtigung höchstens 108 Euro; ohne Beweis bleibt für die bescheinigte Nächtigung § 15 Abs 2
+    (höchstens 54 Euro), sonst der Betrag der §§ 14, 15. -/
 theorem ausland_grenzen_beispiel :
     auslandBetrag .ab2024 .fruehstueck true true 2000 = some 1740 ∧ auslandBetrag .ab2024 .nacht true true 20000 = some 10800 ∧
-    auslandBetrag .ab2024 .nacht true true 5000 = some 5000 ∧ auslandBetrag .ab2024 .nacht true false 5000 = some 1800 ∧
-    auslandBetrag .ab2024 .nacht false true 5000 = some 1800 ∧ auslandBetrag .ab2024 .nacht true true 1000 = some 1800 ∧
+    auslandBetrag .ab2024 .nacht true true 5000 = some 5000 ∧ auslandBetrag .ab2024 .nacht false true 5000 = some 5000 ∧
+    auslandBetrag .ab2024 .nacht false true 20000 = some 5400 ∧ auslandBetrag .ab2024 .nacht true false 5000 = some 1800 ∧
+    auslandBetrag .ab2024 .fruehstueck false true 2000 = some 580 ∧ auslandBetrag .ab2024 .nacht true true 1000 = some 1800 ∧
     auslandBetrag .ab2024 .zeit true true 5000 = none := by
   decide
 

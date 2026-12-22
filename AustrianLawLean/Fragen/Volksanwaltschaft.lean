@@ -49,7 +49,7 @@ open VolksAG.Beschwerde in
     beschweren?
     **Antwort:** Nein, nach dem Modell nicht: Die Tätigkeit eines vom Bund verschiedenen Rechtsträgers gehört nicht zur „Verwaltung des
     Bundes“ (VfGH KV1/91, zu den Monopolkonzessionären). Das Aufsichtsrecht des Bundes über die Konzessionäre bleibt Bundesverwaltung;
-    die Einordnung Ihres Falls trifft der Aufrufer, das Modell nicht. -/
+    ob Ihr Fall so einzuordnen ist, entscheidet das Modell nicht. -/
 theorem frage_konzessionaer :
     pruefen ⟨.andererRechtstraeger, .ja, .nein⟩ = .nichtZustaendigAndererRechtstraeger := by
   decide

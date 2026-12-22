@@ -12,7 +12,7 @@ import AustrianLawLean.GebAG.Frist
 
 Person A, selbständig erwerbstätig, wird im Zivilprozess vor einem Bezirksgericht als Zeugin geladen und am Freitag, 11. Dezember 2026, vernommen. Sie bricht um 6:30 Uhr
 von zu Hause auf, kommt um 20:00 Uhr zurück und ist damit 13 Stunden und 30 Minuten (810 Minuten) von Wohnung und Arbeitsstätte weg (Annahme: Sie nimmt die Arbeit am selben Tag nicht mehr auf). Sie hat die Zeitversäumnis als Vermögensnachteil
-bescheinigt. Sie fragt: Habe ich Anspruch, was bekomme ich, und bis wann muss ich das verlangen?
+bescheinigt, und die Reise zwingt sie, auswärts zu essen (§ 13 Z 1, Annahme des Falls). Sie fragt: Habe ich Anspruch, was bekomme ich, und bis wann muss ich das verlangen?
 
 Varianten: (B) A bescheinigt, dass ihr durch den Ausfall ein Einkommen von 300 Euro entgangen ist, und wählt diesen Betrag. (C) A bescheinigt nur 150 Euro Einkommensentgang;
 sie wählt die Pauschale. (D) A weigert sich, auszusagen; ob das ungerechtfertigt ist, ist noch nicht entschieden. (E) A ist Privatanklägerin im Strafverfahren. (F) A stellt ihren Antrag
