@@ -36,7 +36,7 @@ Abfragen am 14. 12. 2026, jeweils Justiz: `ris.py judikatur "ABGB §936"` (337 T
 **Modell:** Der Wortlaut nennt nur Einwendungen gegen die Gültigkeit eines Vertrages; die Rechtsprechung wendet § 937 auch auf den unbestimmten Verzicht auf die Einwendungen des Bürgen und auf den Verzicht auf ein Recht an. Beide Lesarten sind als `LesartVerzicht937` geführt; sie weichen nur bei diesen beiden Gegenständen ab (`lesarten_verzicht_weichen_nur_ab`, `verzicht_beispiele`). Ob die Rechtssätze über die beiden genannten Gegenstände hinaus reichen, sagen sie nicht.
 
 **Wortlautfragen ohne Rechtssatz** (nicht als Spannung geführt):
-* § 936 Satz 2 nennt die Frist „in einem Jahre nach dem bedungenen Zeitpuncte“. Das Modell lässt sie am gleichnamigen Tag des folgenden Jahres enden (`plusJahre`, Annahme 4) und rechnet das Dringen am letzten Tag noch als rechtzeitig.
+* § 936 Satz 2 nennt die Frist „in einem Jahre nach dem bedungenen Zeitpuncte“. Das Modell lässt sie am gleichnamigen Tag des folgenden Jahres enden (`Datum.plusJahre`, Annahme 4) und rechnet das Dringen am letzten Tag noch als rechtzeitig.
 * § 936 Satz 1 verlangt, dass „sowohl die Zeit der Abschließung, als die wesentlichen Stücke“ bestimmt sind. RS0018034 geht weiter (alle wesentlichen Bestimmungen des Hauptvertrags); das Modell hält beides als Bestimmtheit der wesentlichen Stücke.
 
 ## Befunde
