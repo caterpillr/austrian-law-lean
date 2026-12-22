@@ -41,12 +41,18 @@ Zitate (wörtlich, mit […] gekürzt):
 
 ## Rechtsprechung
 
-Im RIS ist zu „Wiener Sammlungsgesetz“ kein Treffer in Rechtssätzen oder Entscheidungstexten der Gerichte Vwgh, Lvwg und Vfgh
-verzeichnet (Abfrage am 22. Dezember 2026).
+Suche im RIS am 23. Dezember 2026: Suchwort ‚Sammlungsgesetz‘ in den Entscheidungstexten (Justiz, VfGH, VwGH, Landesverwaltungsgerichte) und
+Norm ‚SammlungsG‘ (VfGH, VwGH, Landesverwaltungsgerichte; auch mit dem Zusatz jedes Landes). Weitere Treffer betreffen das niederösterreichische
+und das oberösterreichische Gesetz, darunter VfGH 4. 10. 1967, G 5, 6/67, und VwGH 28. 11. 1967, 1411/66 (Kompetenz beim Aufruf zum Warenkauf).
 
-Nachsuche am 22. Dezember 2026 (Suchwort ‚Sammlungsgesetz‘, nur Rechtssätze): Justiz ohne Treffer; VfGH 4. 10. 1967, G 5, 6/67
-(ECLI:AT:VFGH:1967:G5.1967), und VwGH 28. 11. 1967, 1411/66 (ECLI:AT:VWGH:1967:1966001411.X01), betreffen das niederösterreichische
-Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier modellierten Gesetze. Entscheidungstexte nicht durchsucht.
+* **Verwaltungsgericht Wien 28. 1. 2015, VGW-001/003/25424/2014** (ECLI:AT:LVWGWI:2015:VGW.001.003.25424.2014, Gericht erster Instanz): Wer auf der Straße
+  Passanten für einen Verein um Spenden anspricht, veranstaltet eine öffentliche Sammlung; ohne Bewilligung ist das nach § 2 Abs 1 und § 8 Abs 1 Z 1
+  strafbar. Verantwortlich war der Obmann (§ 9 Abs 1 VStG), die Geldstrafe betrug 560 Euro. Dass Karten verkauft worden seien, nahm das Gericht nicht als
+  erwiesen an (Beispiel nach `ohne_bewilligung_nein`).
+* **VwGH 13. 2. 1991, 90/01/0217** (ECLI:AT:VWGH:1991:1990010217.X01, zu § 2 Abs 4 NÖ Sammlungsgesetz 1974): Eine ‚Beitrittserklärung als Förderer‘, die
+  sich nach ihrem Text in einer jährlichen Zahlung bis auf Widerruf erschöpft, während die Statuten keine Mitgliedschaft nur als Förderer
+  kennen, zielt nicht auf einen Beitritt; die Werbung dafür war eine bewilligungspflichtige Sammlung. Zum ähnlichen
+  Tatbestand des § 8 Abs 1 Z 5 dieses Gesetzes, der hier nicht modelliert ist.
 
 ## Befunde
 
@@ -131,6 +137,10 @@ def bewilligungRechtswidrig (s : Sammlung) : Bool :=
 theorem ohne_bewilligung_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false) (h3 : s.bewilligt = false) :
     verbotFrei s = .nein := by
   simp [verbotFrei, h1, h2, h3]
+
+/-- Nachgerechnet: Verwaltungsgericht Wien 28. 1. 2015, VGW-001/003/25424/2014: Straßensammlung eines Vereins ohne Bewilligung; die
+    verhängten 560 Euro liegen im Strafrahmen des § 8 Abs 1. -/
+example : verbotFrei ⟨true, false, false, .strasse, false⟩ = .nein ∧ 56000 ≤ 210000 := by decide
 
 /-- Befund `abrechnung_vor_bewilligung_rechtswidrig`: Bei den Formen Z 1, 2 und 4 widerspricht eine Bewilligung bei ausstehender
     Abrechnung dem § 6 Abs 3. -/

@@ -41,12 +41,9 @@ folgt daher aus § 1 in Verbindung mit § 10 Abs 1 (Übertretung des § 1).
 
 ## Rechtsprechung
 
-Im RIS (Rechtssätze und Entscheidungstexte, Gerichte Vwgh, Vfgh, Lvwg) ist zu „Steiermärkisches Sammlungsgesetz“ kein Treffer
-verzeichnet (Abfrage am 22. Dezember 2026).
-
-Nachsuche am 22. Dezember 2026 (Suchwort ‚Sammlungsgesetz‘, nur Rechtssätze): Justiz ohne Treffer; VfGH 4. 10. 1967, G 5, 6/67
-(ECLI:AT:VFGH:1967:G5.1967), und VwGH 28. 11. 1967, 1411/66 (ECLI:AT:VWGH:1967:1966001411.X01), betreffen das niederösterreichische
-Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier modellierten Gesetze. Entscheidungstexte nicht durchsucht.
+Suche im RIS am 23. Dezember 2026: Suchwort ‚Sammlungsgesetz‘ in den Entscheidungstexten (Justiz, VfGH, VwGH, Landesverwaltungsgerichte) und
+Norm ‚SammlungsG‘ (VfGH, VwGH, Landesverwaltungsgerichte; auch mit dem Zusatz jedes Landes). Zu diesem Gesetz ist keine Entscheidung verzeichnet. Weitere Treffer betreffen das niederösterreichische
+und das oberösterreichische Gesetz, darunter VfGH 4. 10. 1967, G 5, 6/67, und VwGH 28. 11. 1967, 1411/66 (Kompetenz beim Aufruf zum Warenkauf).
 
 ## Befunde
 

@@ -40,12 +40,22 @@ Zitate (wörtlich, mit […] gekürzt):
 
 ## Rechtsprechung
 
-Im RIS ist zu „Kärntner Sammlungsgesetz“ kein Treffer in Rechtssätzen oder Entscheidungstexten der Gerichte Vwgh, Lvwg und Vfgh
-verzeichnet (Abfrage am 22. Dezember 2026).
+Suche im RIS am 23. Dezember 2026: Suchwort ‚Sammlungsgesetz‘ in den Entscheidungstexten (Justiz, VfGH, VwGH, Landesverwaltungsgerichte) und
+Norm ‚SammlungsG‘ (VfGH, VwGH, Landesverwaltungsgerichte; auch mit dem Zusatz jedes Landes). Weitere Treffer betreffen das niederösterreichische
+und das oberösterreichische Gesetz, darunter VfGH 4. 10. 1967, G 5, 6/67, und VwGH 28. 11. 1967, 1411/66 (Kompetenz beim Aufruf zum Warenkauf).
 
-Nachsuche am 22. Dezember 2026 (Suchwort ‚Sammlungsgesetz‘, nur Rechtssätze): Justiz ohne Treffer; VfGH 4. 10. 1967, G 5, 6/67
-(ECLI:AT:VFGH:1967:G5.1967), und VwGH 28. 11. 1967, 1411/66 (ECLI:AT:VWGH:1967:1966001411.X01), betreffen das niederösterreichische
-Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier modellierten Gesetze. Entscheidungstexte nicht durchsucht.
+* **VfGH 1. 3. 1982, K II-4/79** (ECLI:AT:VFGH:1982:KII4.1979, VfSlg. 9337, zum Entwurf eines Kärntner Sammlungsgesetzes): Spendensammlungen für
+  gemeinnützige und wohltätige Zwecke zu regeln, ist Landessache, soweit nicht besondere Kompetenzen des Bundes bestehen; das Verbot, sie mit
+  einer erwerbswirtschaftlichen Tätigkeit zu verbinden, fiel als Bekämpfung des unlauteren Wettbewerbs in die Zuständigkeit des Bundes. Das
+  erklärt § 1 Abs 2 des geltenden Gesetzes; der Entwurf ist nicht der geltende Text. Seit
+  Art IV der Bundes-Verfassungsgesetz-Novelle 1988, BGBl. Nr. 685/1988, sind verwaltungsbehördliche Beschränkungen gewinnorientierter Tätigkeit in
+  Verbindung mit solchen Sammlungen Landessache.
+* **VwGH 13. 2. 1991, 90/01/0217** (ECLI:AT:VWGH:1991:1990010217.X01, zu § 2 Abs 4 NÖ Sammlungsgesetz 1974): Eine ‚Beitrittserklärung als Förderer‘, die
+  sich nach ihrem Text in einer jährlichen Zahlung bis auf Widerruf erschöpft, während die Statuten keine Mitgliedschaft nur als Förderer
+  kennen, zielt nicht auf einen Beitritt; die Werbung dafür war eine bewilligungspflichtige Sammlung. Der Wortlaut des § 1 Abs 4
+  ist ähnlich; die Übertragung auf Kärnten ist eine **Analogie** (`foerderbeitritt_ohne_bewilligung_nein`).
+* **VwGH 14. 12. 1995, 95/18/0786** (zu einem anderen Gesetz; Wortlaut in `Grundlagen/Fristende.lean`): Auf materiell-rechtliche Fristen des
+  Verwaltungsrechts ist Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen anzuwenden; das Ende verschiebt sich auf den nächsten Werktag.
 
 ## Befunde
 
@@ -59,9 +69,10 @@ Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier mode
   der Text keine Verschiebung an.
 * `fehlender_zweck_nein`: Die Bewilligung ist zu erteilen, wenn die Voraussetzungen des § 3 Abs 2 vorliegen (ja); fehlt eine, ist sie
   nach § 3 Abs 5 zu versagen (nein), sobald die Voraussetzung feststeht. Solange eine Wertung offen ist, bleibt das Ergebnis offen.
-* `rechnung_acht_wochen_grenze`: Die Rechnungslegung ist rechtzeitig bis zum 56. Tag nach Abschluss. Endet die Frist an einem
-  Samstag, Sonntag oder Feiertag, sind die Tage bis zum nächsten Werktag offen (Lesart: ob § 33 Abs 2 AVG für diese Pflicht gilt,
-  sagt das Gesetz nicht).
+* `rechnung_acht_wochen_grenze`: Die Rechnungslegung ist rechtzeitig bis zum 56. Tag nach Abschluss (Lesart: acht Wochen sind 56 Tage). Endet die
+  Frist an einem Samstag, Sonntag oder Feiertag, genügt der nächste Werktag, gleich ob die Frist verfahrensrechtlich (§ 33 Abs 2 AVG) oder
+  materiell-rechtlich ist (Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen, VwGH 95/18/0786).
+* `foerderbeitritt_ohne_bewilligung_nein`: Steht fest, dass eine Vereinswerbung nur auf Zahlungen zielt, ist sie ohne Ausnahme und ohne Bewilligung verboten.
 
 ## Nicht modelliert
 
@@ -133,6 +144,16 @@ theorem verein_offen_nicht_nein (s : Sammlung) (h1 : s.aufforderung = false) (h2
     verbotFrei s = .offen := by
   simp [verbotFrei, istSammlung, h1, h2, h3, h4, h5]
 
+/-- Befund `foerderbeitritt_ohne_bewilligung_nein`: Eine Vereinsaufforderung, die nur eine finanzielle Zuwendung bezweckt (§ 1 Abs 4 bejaht), ist
+    ohne Ausnahme und ohne Bewilligung verboten. Die Wertung ist so getroffen wie in VwGH 13. 2. 1991, 90/01/0217
+    (ECLI:AT:VWGH:1991:1990010217.X01) zum niederösterreichischen Gesetz (Analogie). -/
+theorem foerderbeitritt_ohne_bewilligung_nein (s : Sammlung) (h1 : s.vereinsAufforderung = .ja)
+    (h2 : s.nichtVomGesetzGeregelt = false) (h3 : s.ausgenommen = false) (h4 : s.bewilligt = false) :
+    verbotFrei s = .nein := by
+  simp [verbotFrei, istSammlung, h1, h2, h3, h4]
+
+example : verbotFrei ⟨false, .ja, false, false, false⟩ = .nein := foerderbeitritt_ohne_bewilligung_nein _ rfl rfl rfl rfl
+
 /-- Beispiel: Straßensammlung ohne Bewilligung. -/
 def beispielOhne : Sammlung := ⟨true, .offen, false, false, false⟩
 
@@ -159,15 +180,14 @@ theorem antrag_vier_wochen_grenze : antragRechtzeitig 28 0 = .ja ∧ antragRecht
     antragRechtzeitig 27 1 = .offen ∧ antragRechtzeitig 26 1 = .nein := by decide
 
 /-- § 6 Abs 1: Rechnungslegung „spätestens acht Wochen nach Abschluss“, in Tagen 56. `verschiebung` ist die Zahl der Tage vom
-    56. Tag bis zum nächsten Werktag. -/
+    56. Tag bis zum nächsten Werktag; um sie verlängert sich die Frist (§ 33 Abs 2 AVG, wenn sie verfahrensrechtlich ist, sonst Art 5 EuFrÜb
+    nach VwGH 95/18/0786; beide Wege führen zum nächsten Werktag). -/
 def rechnungRechtzeitig (tageNachAbschluss verschiebung : Nat) : Wertung :=
-  if tageNachAbschluss ≤ 56 then .ja
-  else if tageNachAbschluss ≤ 56 + verschiebung then .offen
-  else .nein
+  if tageNachAbschluss ≤ 56 + verschiebung then .ja else .nein
 
 /-- Befund `rechnung_acht_wochen_grenze`. -/
 theorem rechnung_acht_wochen_grenze : rechnungRechtzeitig 56 0 = .ja ∧ rechnungRechtzeitig 57 0 = .nein ∧
-    rechnungRechtzeitig 57 1 = .offen ∧ rechnungRechtzeitig 58 1 = .nein := by decide
+    rechnungRechtzeitig 57 1 = .ja ∧ rechnungRechtzeitig 58 1 = .nein := by decide
 
 /-! ## Erteilung (§ 3 Abs 2) -/
 

@@ -43,12 +43,9 @@ Zitate (wörtlich, mit […] gekürzt):
 
 ## Rechtsprechung
 
-Im RIS ist zu „Salzburger Sammlungsgesetz 1969“ kein Treffer in Rechtssätzen oder Entscheidungstexten der Gerichte Vwgh, Lvwg und
-Vfgh verzeichnet (Abfrage am 22. Dezember 2026).
-
-Nachsuche am 22. Dezember 2026 (Suchwort ‚Sammlungsgesetz‘, nur Rechtssätze): Justiz ohne Treffer; VfGH 4. 10. 1967, G 5, 6/67
-(ECLI:AT:VFGH:1967:G5.1967), und VwGH 28. 11. 1967, 1411/66 (ECLI:AT:VWGH:1967:1966001411.X01), betreffen das niederösterreichische
-Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier modellierten Gesetze. Entscheidungstexte nicht durchsucht.
+Suche im RIS am 23. Dezember 2026: Suchwort ‚Sammlungsgesetz‘ in den Entscheidungstexten (Justiz, VfGH, VwGH, Landesverwaltungsgerichte) und
+Norm ‚SammlungsG‘ (VfGH, VwGH, Landesverwaltungsgerichte; auch mit dem Zusatz jedes Landes). Zu diesem Gesetz ist keine Entscheidung verzeichnet. Weitere Treffer betreffen das niederösterreichische
+und das oberösterreichische Gesetz, darunter VfGH 4. 10. 1967, G 5, 6/67, und VwGH 28. 11. 1967, 1411/66 (Kompetenz beim Aufruf zum Warenkauf).
 
 ## Befunde
 
@@ -63,8 +60,8 @@ Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier mode
   (§ 8 Abs 3) und eine Sammlung entgegen einem Ausschluss nach § 7 Abs 3 auch mit Bewilligung verboten.
 * `geschlossener_kreis_folgt_paragraph1`: Wo § 5 von der Bewilligung befreit, bleibt § 1 als Grenze; ob die Sammlung dann erlaubt ist, hängt
   an dieser Wertung.
-* `ausnahme_ja`, `anzeige_versaeumt_nein`: Eine Sammlung nach § 3 Abs 1 steht dem Gesetz nicht entgegen, außer die Anzeige nach Abs 2
-  (Z 3 und 5, offener Personenkreis) wurde versäumt.
+* `ausnahme_ja`, `anzeige_versaeumt_offen`: Eine Sammlung nach § 3 Abs 1 steht dem Gesetz nicht entgegen. Wurde die Anzeige nach Abs 2 (Z 3 und 5,
+  offener Personenkreis) versäumt, ist das eine Übertretung (§ 10 Abs 1); ob auch die Sammlung selbst verboten ist, sagt der Text nicht (`offen`).
 
 ## Nicht modelliert
 
@@ -119,23 +116,23 @@ structure Sammlung where
   paragraph1 : Wertung := .offen
 
 /-- Verbotsfreiheit einer Sammlung (`ja`: die §§ 1, 3, 4, 5, 7 und 8 Abs 3 stehen nicht entgegen, `nein`: verboten). § 3 Abs 1 nimmt aus
-    dem Gesetz aus; die Anzeige nach § 3 Abs 2 bleibt für Z 3 und 5 Pflicht. Die Verbote der §§ 7 und 8 Abs 3 gelten auch bei Bewilligung. Der Bescheid nach § 7 Abs 4 hebt nur die
+    dem Gesetz aus; die Anzeige nach § 3 Abs 2 bleibt für Z 3 und 5 Pflicht (versäumt: `offen`). Die Verbote der §§ 7 und 8 Abs 3 gelten auch bei Bewilligung. Der Bescheid nach § 7 Abs 4 hebt nur die
     Sperre nach Abs 1 und 2 auf und ersetzt dann die Bewilligung. Im geschlossenen Kreis braucht es keine Bewilligung (§ 5); dort
     entscheidet § 1. -/
 def verbotFrei (s : Sammlung) : Wertung :=
   if !s.oeffentlich then .ja
-  else if s.anzeigeVersaeumt then .nein
-  else if s.ausgenommen then .ja
+  else if s.ausgenommen then (if s.anzeigeVersaeumt then .offen else .ja)
   else if s.aufsuchen || s.ausgeschlossen || (s.sperre && !s.sperreAusnahme) then .nein
   else if s.bewilligt || (s.sperre && s.sperreAusnahme) then .ja
   else if s.geschlossenerKreis then s.paragraph1
   else .nein
 
 /-- Die Zuständigkeit nach § 4 Abs 3 (Bereich der Sammlung und Zweck). `bereichGemeinde` und `bereichBezirk` sind Tatsachen
-    über den örtlichen Bereich; `ortsinteresse` ist die Tatsache, dass sich das Interesse nur auf die Gemeinde beschränkt. -/
+    über den örtlichen Bereich; `ortsinteresse` ist die Tatsache, dass sich das Interesse nur auf die Gemeinde beschränkt. Was
+    in der Gemeinde bleibt, bleibt auch im Bezirk. -/
 def zustaendigkeit (bereichGemeinde bereichBezirk ortsinteresse : Bool) : Behoerde :=
   if bereichGemeinde && ortsinteresse then .buergermeister
-  else if bereichBezirk then .bezirk
+  else if bereichGemeinde || bereichBezirk then .bezirk
   else .landesregierung
 
 /-- Befund `zustaendigkeit_gemeinde_nur_mit_ortsinteresse`: Der Bürgermeister ist genau dann zuständig, wenn der Bereich nicht über
@@ -144,7 +141,8 @@ theorem zustaendigkeit_gemeinde_nur_mit_ortsinteresse (g b o : Bool) :
     zustaendigkeit g b o = .buergermeister ↔ g = true ∧ o = true := by
   cases g <;> cases b <;> cases o <;> decide
 
-example : zustaendigkeit true true true = .buergermeister ∧ zustaendigkeit true true false = .bezirk := by decide
+example : zustaendigkeit true true true = .buergermeister ∧ zustaendigkeit true true false = .bezirk ∧
+    zustaendigkeit true false false = .bezirk := by decide
 
 /-- Befund: Ein Bereich über den Bezirk hinaus fällt immer an die Landesregierung. -/
 theorem ueber_bezirk_landesregierung (o : Bool) : zustaendigkeit false false o = .landesregierung := by
@@ -223,12 +221,13 @@ theorem ausnahme_ja (s : Sammlung) (h : s.ausgenommen = true) (ha : s.anzeigeVer
 
 example : verbotFrei { beispielFestspiele with ausgenommen := true } = .ja := ausnahme_ja _ rfl rfl
 
-/-- Befund `anzeige_versaeumt_nein`: Ist die Anzeige nach § 3 Abs 2 versäumt, hilft die Ausnahme nicht. -/
-theorem anzeige_versaeumt_nein (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.anzeigeVersaeumt = true) :
-    verbotFrei s = .nein := by
-  simp [verbotFrei, h1, h2]
+/-- Befund `anzeige_versaeumt_offen`: Die versäumte Anzeige nach § 3 Abs 2 ist eine Übertretung (§ 10 Abs 1). Ob die Sammlung selbst dadurch
+    verboten ist, sagt der Text nicht. -/
+theorem anzeige_versaeumt_offen (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = true)
+    (h3 : s.anzeigeVersaeumt = true) : verbotFrei s = .offen := by
+  simp [verbotFrei, h1, h2, h3]
 
-example : verbotFrei { beispielOhne with ausgenommen := true, anzeigeVersaeumt := true } = .nein :=
-  anzeige_versaeumt_nein _ rfl rfl
+example : verbotFrei { beispielOhne with ausgenommen := true, anzeigeVersaeumt := true } = .offen :=
+  anzeige_versaeumt_offen _ rfl rfl rfl
 
 end AustrianLawLean.SbgSG.Sammlung

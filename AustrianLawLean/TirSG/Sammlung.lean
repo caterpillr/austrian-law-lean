@@ -40,12 +40,18 @@ Zitate (wörtlich, mit […] gekürzt):
 
 ## Rechtsprechung
 
-Im RIS ist zu „Sammlungsgesetz 1977“ kein Treffer in Rechtssätzen oder Entscheidungstexten der Gerichte Vwgh, Lvwg und Vfgh
-verzeichnet (Abfrage am 22. Dezember 2026). Der Name ist allgemein; die Abfrage erfasst nur Treffer mit diesem Gesetzesnamen.
+Suche im RIS am 23. Dezember 2026: Suchwort ‚Sammlungsgesetz‘ in den Entscheidungstexten (Justiz, VfGH, VwGH, Landesverwaltungsgerichte) und
+Norm ‚SammlungsG‘ (VfGH, VwGH, Landesverwaltungsgerichte; auch mit dem Zusatz jedes Landes). Zu diesem Gesetz ist keine Entscheidung verzeichnet. Weitere Treffer betreffen das niederösterreichische
+und das oberösterreichische Gesetz, darunter VfGH 4. 10. 1967, G 5, 6/67, und VwGH 28. 11. 1967, 1411/66 (Kompetenz beim Aufruf zum Warenkauf).
 
-Nachsuche am 22. Dezember 2026 (Suchwort ‚Sammlungsgesetz‘, nur Rechtssätze): Justiz ohne Treffer; VfGH 4. 10. 1967, G 5, 6/67
-(ECLI:AT:VFGH:1967:G5.1967), und VwGH 28. 11. 1967, 1411/66 (ECLI:AT:VWGH:1967:1966001411.X01), betreffen das niederösterreichische
-Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier modellierten Gesetze. Entscheidungstexte nicht durchsucht.
+Zu einer gleichlautenden Bestimmung eines anderen Landes:
+* **VfGH 1. 3. 1982, K II-4/79** (ECLI:AT:VFGH:1982:KII4.1979, VfSlg. 9337, zum Entwurf eines Kärntner Sammlungsgesetzes): Spendensammlungen für
+  gemeinnützige und wohltätige Zwecke zu regeln, ist Landessache, soweit nicht besondere Kompetenzen des Bundes bestehen; das Verbot, sie mit
+  einer erwerbswirtschaftlichen Tätigkeit zu verbinden, fiel als Bekämpfung des unlauteren Wettbewerbs in die Zuständigkeit des Bundes. Das
+  im Entwurf vorgesehene Verbot des Warenhinweises ohne vollen Erlös entspricht im Wortlaut § 2 Abs 2 lit b dieses Gesetzes. Über das Tiroler Gesetz hat der
+  VfGH dort nicht entschieden. Seit
+  Art IV der Bundes-Verfassungsgesetz-Novelle 1988, BGBl. Nr. 685/1988, sind verwaltungsbehördliche Beschränkungen gewinnorientierter Tätigkeit in
+  Verbindung mit solchen Sammlungen Landessache. Das Modell bildet den geltenden Text ab.
 
 ## Befunde
 
@@ -98,10 +104,11 @@ structure Sammlung where
   vorRechtskraftAngekuendigt : Bool
 
 /-- Verbotsfreiheit einer Sammlung (`ja`: § 2 Abs 1, § 3 und § 6 stehen nicht entgegen, `nein`: verboten). § 6 gilt auch bei
-    Bewilligung; ob er ausgenommene oder nicht unter § 1 fallende Sammlungen erfasst, bleibt offen. -/
+    Bewilligung; ob er ausgenommene Sammlungen erfasst, bleibt offen. Was nach § 1 keine Sammlung ist, erfasst auch § 6 nicht. -/
 def verbotFrei (s : Sammlung) : Wertung :=
-  if s.dienststelle then (if !s.oeffentlich || s.ausgenommen then .offen else .nein)
-  else if !s.oeffentlich || s.ausgenommen then .ja
+  if !s.oeffentlich then .ja
+  else if s.dienststelle then (if s.ausgenommen then .offen else .nein)
+  else if s.ausgenommen then .ja
   else if s.bewilligt then .ja
   else .nein
 
@@ -124,11 +131,13 @@ theorem dienststelle_auch_bewilligt_nein (s : Sammlung) (h1 : s.oeffentlich = tr
 
 /-- Befund `dienststelle_ausgenommen_offen`: Für eine nach § 3 ausgenommene Sammlung in einer Dienststelle oder Schule ist das
     Ergebnis offen. -/
-theorem dienststelle_ausgenommen_offen (s : Sammlung) (h1 : s.ausgenommen = true) (h2 : s.dienststelle = true) :
-    verbotFrei s = .offen := by
-  simp [verbotFrei, h1, h2]
+theorem dienststelle_ausgenommen_offen (s : Sammlung) (h0 : s.oeffentlich = true) (h1 : s.ausgenommen = true)
+    (h2 : s.dienststelle = true) : verbotFrei s = .offen := by
+  simp [verbotFrei, h0, h1, h2]
 
-example : verbotFrei ⟨true, true, false, true, false⟩ = .offen := dienststelle_ausgenommen_offen _ rfl rfl
+example : verbotFrei ⟨true, true, false, true, false⟩ = .offen := dienststelle_ausgenommen_offen _ rfl rfl rfl
+
+example : verbotFrei ⟨false, false, false, true, false⟩ = .ja := by decide
 
 /-- Befund: eine ausgenommene Sammlung braucht keine Bewilligung (§ 2 Abs 1, § 3), sofern sie nicht in einer
     Dienststelle stattfindet (§ 6). -/

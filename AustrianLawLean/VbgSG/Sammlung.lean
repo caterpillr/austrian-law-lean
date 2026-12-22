@@ -41,11 +41,14 @@ Zitate (wörtlich, mit […] gekürzt):
 
 ## Rechtsprechung
 
-Keine Entscheidung zu diesem Gesetz gefunden.
+Suche im RIS am 23. Dezember 2026: Suchwort ‚Sammlungsgesetz‘ in den Entscheidungstexten (Justiz, VfGH, VwGH, Landesverwaltungsgerichte) und
+Norm ‚SammlungsG‘ (VfGH, VwGH, Landesverwaltungsgerichte; auch mit dem Zusatz jedes Landes). Weitere Treffer betreffen das niederösterreichische
+und das oberösterreichische Gesetz, darunter VfGH 4. 10. 1967, G 5, 6/67, und VwGH 28. 11. 1967, 1411/66 (Kompetenz beim Aufruf zum Warenkauf).
 
-Nachsuche am 22. Dezember 2026 (Suchwort ‚Sammlungsgesetz‘, nur Rechtssätze): Justiz ohne Treffer; VfGH 4. 10. 1967, G 5, 6/67
-(ECLI:AT:VFGH:1967:G5.1967), und VwGH 28. 11. 1967, 1411/66 (ECLI:AT:VWGH:1967:1966001411.X01), betreffen das niederösterreichische
-Sammlungsgesetz 1951 (Kompetenz beim Aufruf zum Warenkauf), keines der hier modellierten Gesetze. Entscheidungstexte nicht durchsucht.
+* **VwGH 16. 1. 1968, 0266/67** (ECLI:AT:VWGH:1968:1967000266.X02, zu § 2 lit b des Vorarlberger Sammlungsgesetzes 1948, also zu einer früheren Fassung): Zum
+  Vertrieb von Waren gehört jede mit dem Absatz zusammenhängende Maßnahme, auch das Ausfüllen eines Bestellscheins. Der geltende § 2 lit b nennt den
+  Kauf und die Bestellung von Waren selbst.
+* Ebenda (ECLI:AT:VWGH:1968:1967000266.X01): Die Anwendung auf den Vertrieb periodischer Druckschriften ist nicht verfassungswidrig.
 
 ## Befunde
 

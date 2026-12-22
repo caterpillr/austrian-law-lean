@@ -106,7 +106,19 @@ die Strafhöchstbeträge; die Übergangsbestimmungen Stmk § 11 Abs 3 und Tirol 
 | 1.2 Wien Erstveranstalter | Feld `abrechnungAusstehend`; Lesart genannt; Beispiel ohne frühere Sammlung. |
 | 1.3 Wien Erteilung | `erteilungErgebnis` sperrt nach § 6 Abs 3 (`abrechnung_sperrt_erteilung`). |
 | 1.4 Stmk `verbotenInDienststelle` | Gestrichen. |
-| 1.5 Sbg Anzeigepflicht | Tatsache `anzeigeVersaeumt`, `anzeige_versaeumt_nein`. |
+| 1.5 Sbg Anzeigepflicht | Tatsache `anzeigeVersaeumt`, zunächst mit Ergebnis `nein` (siehe Nachprüfung unten). |
 | 2.1 bis 2.8 | Köpfe, Felddoku, Fragen berichtigt wie vorgeschlagen; die Sperren des § 7 bei der Erteilung in Salzburg als nicht geprüft genannt. |
 | 2.9 | Allsätze für Kärnten Zweck und Wien Abrechnung; die übrigen Docstrings eingeschränkt. |
 | Klassen 3 und 4 | Listen, Felddoku und Beispiele ergänzt. Das Zitat Wien § 1 Abs 2 und die unmögliche Eingabe der Zuständigkeit sind im Zitat bzw. Allsatz unverändert bzw. ersetzt. |
+
+## Nachprüfung vor dem PR (23. Dezember 2026)
+
+Alle sechs Gesetzestexte wurden noch einmal Satz für Satz neben die Definitionen gelegt, und die Rechtsprechung wurde neu gesucht. Dabei geändert:
+
+| Punkt | Änderung |
+|---|---|
+| Rechtsprechung (Klasse 2) | Die Köpfe sagten, zu keinem der Gesetze gebe es Entscheidungen. Das war falsch: Verwaltungsgericht Wien VGW-001/003/25424/2014 (Wien), VfGH K II-4/79 (Entwurf Kärnten), VwGH 0266/67 (Vorarlberg, Fassung 1948); dazu VwGH 90/01/0217 zur Vereinswerbung (Niederösterreich). Alle gelesen und eingeordnet; neu `foerderbeitritt_ohne_bewilligung_nein`. |
+| Kärnten § 6 Abs 1 (Klasse 2) | Endet die Frist an einem freien Tag, war das Ergebnis `offen`. Nach § 33 Abs 2 AVG wie nach Art 5 EuFrÜb (VwGH 95/18/0786) genügt der nächste Werktag: jetzt `ja`. |
+| Salzburg § 3 Abs 2 (Klasse 2, ändert die Erledigung zu 1.5) | Die versäumte Anzeige ergab ‚Sammlung verboten‘. Der Text macht das Versäumen zur Übertretung, sagt aber nichts über die Sammlung selbst: jetzt `anzeige_versaeumt_offen`. |
+| Salzburg § 4 Abs 3 (Klasse 3) | Bereich in der Gemeinde, aber ‚nicht im Bezirk‘ (unmöglich) führte zur Landesregierung: jetzt Bezirksverwaltungsbehörde. |
+| Tirol § 6 (Klasse 3) | Was nach § 1 keine Sammlung ist, war in einer Dienststelle `offen`: jetzt `ja`, weil § 6 nur Sammlungen erfasst. |

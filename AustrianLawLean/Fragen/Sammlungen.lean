@@ -66,7 +66,8 @@ theorem frage_tir_warenhinweis : AustrianLawLean.TirSG.Sammlung.warenhinweisZula
 /-- **Frage:** Ein Verein wirbt auf der Straße um Mitglieder, und es ist nicht klar, ob es um dauerhafte Mitgliedschaft oder um Geld
     geht. Ist das eine Sammlung nach dem Kärntner Sammlungsgesetz?
     **Antwort:** Offen. Ob eine Vereinsaufforderung eine Sammlung ist, hängt an einer Wertung nach § 1 Abs 4; das Modell lässt sie
-    offen und entscheidet nichts. -/
+    offen. Zum ähnlichen niederösterreichischen Gesetz hat der VwGH (13. 2. 1991, 90/01/0217) eine Werbung von ‚Förderern‘, die nur auf jährliche
+    Zahlungen zielte, als bewilligungspflichtige Sammlung angesehen. -/
 theorem frage_ktn_verein : AustrianLawLean.KtnSG.Sammlung.istSammlung ⟨false, .offen, false, false, false⟩ = .offen := by
   decide
 
