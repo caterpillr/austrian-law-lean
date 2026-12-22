@@ -85,7 +85,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 145 Mutanten, 132 gültig, 129 getötet, 3 überlebt, 13 ungültig. Überlebt sind gleichwertige Mutationen (Vergleich bei Gleichheit ohne Differenz, Reihenfolge von Und). Überlebt sind gleichwertige Mutationen (Vergleich bei Gleichheit ohne Differenz, Reihenfolge von Und). Sätze über die Funktionen des MRG-Moduls brechen nicht an Mutanten dieses Moduls. Die drei Definitionen ohne gültigen Mutanten mit eigenen Mutanten geprüft (getötet).
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 145 Mutanten, 132 gültig, 129 getötet, 3 überlebt, 13 ungültig. Überlebt sind gleichwertige Mutationen (Vergleich bei Gleichheit ohne Differenz, Reihenfolge von Und). Sätze über die Funktionen des MRG-Moduls brechen nicht an Mutanten dieses Moduls. Die drei Definitionen ohne gültigen Mutanten mit eigenen Mutanten geprüft (getötet).
 
 ## Nicht modelliert
 
