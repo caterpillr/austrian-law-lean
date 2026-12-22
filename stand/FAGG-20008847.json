@@ -101,6 +101,32 @@
         "AustrianLawLean/FAGG/Verbraucherkauf.lean",
         "AustrianLawLean/Pruefungen/OnlineShopAGB.lean"
       ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40279239",
+      "hash": "sha256:a59bc0793d881c5f8edba85acd78bde227f6bf98c22e62b9baff960ad62dbdf6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/TNG/Abgrenzung.lean"
+      ]
+    },
+    {
+      "kurz": "FAGG",
+      "gesetzesnummer": "20008847",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40279250",
+      "hash": "sha256:3c18ec864da6e726ec11ae613617d1dc2fd805e4b63f39b4addf0e2186ae89ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/TNG/Abgrenzung.lean"
+      ]
     }
   ],
   "judikatur": [

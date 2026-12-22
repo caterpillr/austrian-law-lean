@@ -1434,6 +1434,7 @@ import AustrianLawLean.Fragen.Jahresfrist
 import AustrianLawLean.Fragen.JahresfristObergrenze
 import AustrianLawLean.Fragen.Journalisten
 import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
+import AustrianLawLean.Fragen.JugendschutzGrenzminute
 import AustrianLawLean.Fragen.JugendschutzLaender
 import AustrianLawLean.Fragen.JungeErwachsene
 import AustrianLawLean.Fragen.KaerntnerJugendschutz
@@ -1610,6 +1611,7 @@ import AustrianLawLean.Fragen.Verwaltungsverfahren
 import AustrianLawLean.Fragen.VolksanwaltschaftAllaussagen
 import AustrianLawLean.Fragen.Volksbegehren
 import AustrianLawLean.Fragen.Vormerkungen
+import AustrianLawLean.Fragen.VormerkungenTage
 import AustrianLawLean.Fragen.VwGGAufwandersatzAllaussagen
 import AustrianLawLean.Fragen.Waehlerevidenz
 import AustrianLawLean.Fragen.Waffen
@@ -1651,6 +1653,7 @@ import AustrianLawLean.FSG.Pruefung
 import AustrianLawLean.FSG.PruefungAllaussagen
 import AustrianLawLean.FSG.Vormerksystem
 import AustrianLawLean.FSG.VormerksystemAllaussagen
+import AustrianLawLean.FSG.VormerksystemFenster
 import AustrianLawLean.FSGGV.Eignung
 import AustrianLawLean.FSGGV.Sehen
 import AustrianLawLean.FSGGV.SehenAllgemein
@@ -1904,6 +1907,7 @@ import AustrianLawLean.JournG.Veraeusserung
 import AustrianLawLean.Jugendschutz
 import AustrianLawLean.Jugendschutz.Allaussagen
 import AustrianLawLean.Jugendschutz.Ausgehzeiten
+import AustrianLawLean.Jugendschutz.AusgehzeitenGrenzminute
 import AustrianLawLean.KAKuG.Aufnahme
 import AustrianLawLean.KAKuG.Kostenbeitrag
 import AustrianLawLean.KAKuG.Krankengeschichte
@@ -2773,6 +2777,7 @@ import AustrianLawLean.TKG.Vertrag
 import AustrianLawLean.TKG.Wechsel
 import AustrianLawLean.TMSG.Anspruch
 import AustrianLawLean.TMSG.Leistungen
+import AustrianLawLean.TNG.Abgrenzung
 import AustrianLawLean.TNG.Begriffe
 import AustrianLawLean.TNG.Ruecktritt
 import AustrianLawLean.TNG.Zahlung
