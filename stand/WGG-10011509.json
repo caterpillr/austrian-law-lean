@@ -13,9 +13,12 @@
       "hash": "sha256:cadd839cf7730a1258babfbcf856c9a67b436be7ceb3aac869ae208a1c6ab52b",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
-      "notiz": "Abs 1 und 4a, 4b zitiert, Abs 2 bis 3 nicht modelliert",
+      "notiz": "Abs 1, 2, 3 Satz 3, 4 bis 8 zugeordnet (Entgelt, Herstellungskosten, Wertsicherung, Wiedervermietung, Nutzflaechenschluessel); Abs 3 Satz 1, 2, 4 nicht modelliert (Verordnung)",
       "dateien": [
-        "AustrianLawLean/WGG/Entgelt.lean"
+        "AustrianLawLean/WGG/Entgelt.lean",
+        "AustrianLawLean/WGG/Herstellungskosten.lean",
+        "AustrianLawLean/WGG/Wertsicherung.lean",
+        "AustrianLawLean/WGG/Wiedervermietung.lean"
       ]
     },
     {
@@ -27,10 +30,13 @@
       "hash": "sha256:45778b8b36e7fdaea10cea0710957e4a56e3c6b8f982f441f2cd05e27e2c5a31",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
-      "notiz": "Abs 1, 7a zitiert; Abs 2 bis 6, 7 bis 9 nicht modelliert",
+      "notiz": "alle Stellen zugeordnet (Entgelt, EvbErhoehung, Entgeltverwendung, Wertsicherung); Abs 1 Satz 1 und Abs 5b nicht modelliert",
       "dateien": [
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean",
         "AustrianLawLean/WGG/Entgelt.lean",
-        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+        "AustrianLawLean/WGG/Entgeltverwendung.lean",
+        "AustrianLawLean/WGG/EvbErhoehung.lean",
+        "AustrianLawLean/WGG/Wertsicherung.lean"
       ]
     },
     {
@@ -42,11 +48,13 @@
       "hash": "sha256:ae5dab32ce89d310a0bac046482b71bdb7cda928476138ec4ffe009cd789c664",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
-      "notiz": "Abs 2, 4 (Entgelt) und Abs 5 Satz 2 (Eigentum)",
+      "notiz": "alle Stellen zugeordnet (Entgelt, EvbPflicht, Wertsicherung, Eigentum); Abs 1a Satz 2 und Abs 3 nicht modelliert",
       "dateien": [
-        "AustrianLawLean/WGG/Entgelt.lean",
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean",
         "AustrianLawLean/WGG/Eigentum.lean",
-        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+        "AustrianLawLean/WGG/Entgelt.lean",
+        "AustrianLawLean/WGG/EvbPflicht.lean",
+        "AustrianLawLean/WGG/Wertsicherung.lean"
       ],
       "historisch": [
         "NOR40105113",
@@ -155,10 +163,11 @@
       "hash": "sha256:cbcb5be8b3eef3064cb895b8c990b4dbb5bd1c42ef2badbfeceb2a7d4251b983",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
-      "notiz": "Abs 1, 4, 5 zitiert; Abs 2, 3, 3a, 6 nicht modelliert",
+      "notiz": "alle Stellen zugeordnet (Mietrecht, Kuendigungsgruende); Abs 1 Z 4, Abs 3, 3a, Abs 5 Z 5 und 7 nicht modelliert",
       "dateien": [
-        "AustrianLawLean/WGG/Mietrecht.lean",
-        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean"
+        "AustrianLawLean/Faelle/Genossenschaftswohnung.lean",
+        "AustrianLawLean/WGG/Kuendigungsgruende.lean",
+        "AustrianLawLean/WGG/Mietrecht.lean"
       ]
     },
     {
@@ -173,17 +182,17 @@
       "dateien": [
         "AustrianLawLean/Faelle/Genossenschaftswohnung.lean",
         "AustrianLawLean/Fragen/Genossenschaftswohnung.lean",
-        "AustrianLawLean/WGG/Eigentum.lean",
-        "AustrianLawLean/WGG/Finanzierungsbeitrag.lean",
-        "AustrianLawLean/WGG/WohnungseigentumPreis.lean",
-        "AustrianLawLean/WGG/ZustimmungSitzverlegung.lean",
+        "AustrianLawLean/WGG/AufsichtRegierungskommissaer.lean",
+        "AustrianLawLean/WGG/BezeichnungAufhebung.lean",
         "AustrianLawLean/WGG/BezirksgerichtsVerfahren22.lean",
-        "AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean",
+        "AustrianLawLean/WGG/Eigentum.lean",
+        "AustrianLawLean/WGG/EntziehungAnerkennung.lean",
+        "AustrianLawLean/WGG/Finanzierungsbeitrag.lean",
         "AustrianLawLean/WGG/GrundsaetzeFixpreisband.lean",
         "AustrianLawLean/WGG/PflichtenPruefung.lean",
-        "AustrianLawLean/WGG/AufsichtRegierungskommissaer.lean",
-        "AustrianLawLean/WGG/EntziehungAnerkennung.lean",
-        "AustrianLawLean/WGG/BezeichnungAufhebung.lean"
+        "AustrianLawLean/WGG/WohnungseigentumPreis.lean",
+        "AustrianLawLean/WGG/ZustimmungSitzverlegung.lean",
+        "AustrianLawLean/WGG/ZuverlaessigkeitBezuege.lean"
       ],
       "notiz": "Übergangsbestimmungen; Abs 37 Satz 1 bis 3 (Vertragszeitpunkt, WGG.Eigentum) modelliert; Abs 36 Satz 2 und Abs 25 genannt; Abs 27 (Rückzahlung bei vor dem 1. 7. 2000 bezogenen Baulichkeiten) zitiert, nicht modelliert (Issue #65)"
     },
@@ -1111,7 +1120,9 @@
       "norm": "WGG 1979 §14",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/WGG/Entgelt.lean"
+        "AustrianLawLean/WGG/Entgelt.lean",
+        "AustrianLawLean/WGG/EvbErhoehung.lean",
+        "AustrianLawLean/WGG/Entgeltverwendung.lean"
       ]
     },
     {
@@ -1119,7 +1130,9 @@
       "norm": "WGG 1979 §14d",
       "gericht": "Justiz",
       "dateien": [
-        "AustrianLawLean/WGG/Entgelt.lean"
+        "AustrianLawLean/WGG/Entgelt.lean",
+        "AustrianLawLean/WGG/EvbErhoehung.lean",
+        "AustrianLawLean/WGG/EvbPflicht.lean"
       ]
     },
     {
@@ -1137,6 +1150,24 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/WGG/Eigentum.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WGG 1979 §13",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WGG/Herstellungskosten.lean",
+        "AustrianLawLean/WGG/Wiedervermietung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "WGG 1979 §20",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/WGG/Mietrecht.lean",
+        "AustrianLawLean/WGG/Kuendigungsgruende.lean"
       ]
     }
   ]
