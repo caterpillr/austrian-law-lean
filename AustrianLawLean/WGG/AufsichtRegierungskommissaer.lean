@@ -53,7 +53,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §29“, „WGG §30“ (je 
 * **Zustimmung nur vorher (`zustimmung30_grenzen`):** eine nachträgliche Zustimmung heilt nicht.
 * **Kein Aufschub (`kommissaer30_person`):** Rechtsmittel gegen Bestellung und Abberufung haben keine aufschiebende Wirkung.
 
-**Annahmen:** Gefahr, Fachkunde, Zuverlässigkeit und Angemessenheit sind Wertungen; Bestellung, Anordnung, Bescheidauftrag, Verfahren nach § 35 oder § 35a, Bescheide und Ereignistage sind Eingaben. Die §§ 35, 35a und 36 sind noch nicht modelliert.
+**Annahmen:** Gefahr, Fachkunde, Zuverlässigkeit und Angemessenheit sind Wertungen; Bestellung, Anordnung, Bescheidauftrag, Verfahren nach § 35 oder § 35a, Bescheide und Ereignistage sind Eingaben. Die §§ 35 und 35a rechnet `EntziehungAnerkennung` (`folge35`), die §§ 36 bis 36b `EntziehungFolgen`; `vorgehenNach35` sagt nur, dass nach § 35 vorzugehen ist, nicht, ob ein Grund nach § 35 Abs 2 vorliegt.
 
 ## Mutationstest
 
@@ -62,7 +62,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §29“, „WGG §30“ (je 
 ## Nicht modelliert
 
 * @nicht-modelliert p29/abs4: Unberührtheit des Prüfungsrechts der Abgabenbehörde, ohne eigene Voraussetzung.
-* Die §§ 35, 35a und 36 (Verfahren zur Entziehung).
+* Die Folgen des Vorgehens nach § 35 (`EntziehungAnerkennung.folge35`, `EntziehungFolgen`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
