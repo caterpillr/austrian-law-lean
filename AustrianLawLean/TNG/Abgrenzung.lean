@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 Quelle: RIS, Fassung vom 13. Dezember 2026, CC BY 4.0.
 
-Fassung: FAGG (Gesetzesnummer `20008847`): § 1 (`NOR40279239`), § 3 (`NOR40279250`).
+Fassung: FAGG (Gesetzesnummer `20008847`): § 1 (`NOR40279239`), § 3 (`NOR40279250`), § 20 (`NOR40279262`).
 
 Fassung: KSchG (Gesetzesnummer `10002462`): § 3 (`NOR40204682`).
 
@@ -130,12 +130,16 @@ siehe `TNG/Begriffe.lean`) betrifft die Bindungsdauer, nicht das Rücktrittsrech
 * Ob die Richtlinie 2008/122/EG dem Rücktrittsrecht nach § 3 KSchG entgegensteht (siehe `## Spannungen`).
 * Weitere Ausnahmen des § 1 Abs 2 FAGG (Z 1 bis 8, 10 bis 14) und das Fernabsatzgeschäft: `faggSonst` ist ein Parameter.
 * Das Versicherungsvertragsgesetz: `versVG` ist ein Parameter.
-* Der Zeitpunkt: Die Sätze geben die zitierten geltenden Fassungen wieder (§ 3 KSchG `NOR40204682` seit 1. Jänner 2019,
-  TNG 2011 für Verträge ab 23. Februar 2011, § 19 Abs 1 TNG). Ab wann die zitierten Bestimmungen des FAGG gelten und was für
-  ältere Verträge nach früheren Fassungen (auch des § 3 Abs 1 und 3 KSchG) gilt, ist nicht geprüft; für Abschlüsse vor dem
-  1. Jänner 2019 ist das Ergebnis keine Aussage über das damals geltende Recht. Die Voraussetzung ‚Abschlussjahr ab 2000‘ in
-  `ohne_information_kschg_laenger` ist nur eine Grenze der Datumsrechnung.
-* Der Vorbehalt des § 8 Abs 4 FAGG im Einleitungssatz des § 1 Abs 2 FAGG.
+* Der Zeitpunkt: Die Sätze geben die zitierten geltenden Fassungen wieder. § 1 FAGG ist in dieser Fassung auf Verträge
+  anzuwenden, die nach dem 30. September 2026 geschlossen werden (§ 20 Abs 5 FAGG, BGBl. I Nr. 59/2026); das FAGG selbst gilt
+  für Fern- und Auswärtsgeschäfte ab 13. Juni 2014 (§ 20 Abs 2). § 3 KSchG (`NOR40204682`) steht seit 1. Jänner 2019 in dieser
+  Fassung, das TNG 2011 gilt für Verträge ab 23. Februar 2011 (§ 19 Abs 1 TNG). Für Verträge bis 30. September 2026 sind die
+  früheren Fassungen (auch des § 3 Abs 1 und 3 KSchG und seine Übergangsregeln) nicht geprüft; dazu sagt das Modul nichts. Die
+  Voraussetzung ‚Abschlussjahr ab 2000‘ in `ohne_information_kschg_laenger` ist nur eine Grenze der Datumsrechnung.
+* Der Vorbehalt des § 8 Abs 4 FAGG im Einleitungssatz des § 1 Abs 2 FAGG: § 8 Abs 4 nennt nur Verträge nach § 1 Abs 2 Z 2, 3
+  und 8, nicht nach Z 9; er ändert hier nichts.
+* Ein Vermittlungsvertrag über Rechte aus einem Nutzungsvergünstigungsvertrag, der nicht unter die Richtlinie fällt: Das Modell
+  behandelt jeden Vermittlungsvertrag als Richtlinienvertrag und hat keine Eingabe dafür, was vermittelt wird (Annahme).
 * § 3 Abs 5 KSchG ist nicht eigens behandelt: `kschgRecht` übernimmt ihn aus `KSchG.Ruecktritt.hatRuecktrittsrecht` samt dessen
   Lesart, dass er auch bei Abgabe in den Geschäftsräumen greift.
 * Rücktritt nach § 3a KSchG, Rechtsfolgen des Rücktritts (§ 11 TNG gegen § 4 KSchG).

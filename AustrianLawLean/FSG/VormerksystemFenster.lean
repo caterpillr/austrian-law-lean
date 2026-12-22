@@ -5,7 +5,7 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Vormerksystem: Zwei- und Dreijahresfenster in Tagen (§ 30a Abs 4 FSG; Vertiefung zu `FSG.Vormerksystem`)
 
-Dieses Modul ergänzt `FSG.Vormerksystem` (Fassung, Dokumentnummern und Wortlaut dort; § 30a FSG `NOR40277414`, RIS-Text geprüft am 18. Dezember 2026) um die Frage, die dort
+Dieses Modul ergänzt `FSG.Vormerksystem` (Fassung, Dokumentnummern und Wortlaut dort; § 30a FSG `NOR40277414`, in dieser Fassung seit 1. September 2026, RIS-Text geprüft am 18. Dezember 2026) um die Frage, die dort
 als Annahme (1) offen bleibt: Dort zählen Zeitpunkte in ganzen Monaten und ‚innerhalb von zwei (drei) Jahren‘ heißt ‚höchstens 24 (36) Monate später‘. Hier steht dieselbe Frist mit Kalendertagen
 (`Grundlagen.Datum`) und mit dem Randfall, den der Text nicht ausdrücklich entscheidet. Die Sätze in `FSG.VormerksystemAllaussagen` bleiben im Monatsraster (‚bei genau 24 oder 36 Monaten ist das tagesgenau offen‘, dort unter ‚Nicht modelliert‘); dieses Modul rechnet den Rand aus. Das Modul ändert keine Definition von `FSG.Vormerksystem`.
 
@@ -25,7 +25,7 @@ Rechtsfolgen auslösenden Delikte innerhalb von zwei Jahren begangen wurden. Wur
 
 * **Genau am Jahrestag ist das Fenster offen** (`binnenW_offen_gdw`), für beliebige Datumswerte und jede Zahl von Jahren.
 * **Das Monatsmodell irrt nur am Rand** (`binnenW_monatsabstand`, gültige Daten, das zweite Delikt nicht vor dem ersten): Liegen zwei Delikte nicht genau `12 n` Kalendermonate auseinander (gezählt als `12 · Jahr + Monat`), entscheidet das Monatsmodell von `FSG.Vormerksystem`
-  wie der Kalender (`ja`, wenn der Abstand kleiner, `nein`, wenn er größer ist). Genau bei 24 Monaten Abstand kann es falsch bejahen (`monatsmodell_zu_grosszuegig`: 15. 1. 2025 und 20. 1. 2027) oder offen sein (`monatsmodell_randtag_offen`).
+  wie der Kalender (`ja`, wenn der Abstand kleiner, `nein`, wenn er größer ist). Genau bei 24 Monaten Abstand kann es falsch bejahen (`monatsmodell_zu_grosszuegig`: 15. 1. 2027 und 20. 1. 2029) oder offen sein (`monatsmodell_randtag_offen`).
 * **Die dritte Tat für § 7 Abs 3 Z 14** (`z14W`, gültige Daten, das zweite Delikt nicht vor dem ersten): Ist der Kalender nicht `nein` (also `ja` oder `offen`), so bejaht `dritteImFenster` im Monatsmodell
   (`z14W_nicht_nein_dann_monatsmodell`); verneint das Monatsmodell, verneint der Kalender (`monatsmodell_nein_dann_z14W_nein`). Das Monatsmodell ist also nie strenger als der Kalender, aber am Rand großzügiger (`monatsmodell_z14_zu_grosszuegig`).
 
@@ -42,7 +42,9 @@ Abfrage im RIS (Webseite, Stichtag 18. Dezember 2026): VwGH, Norm „FSG § 30a�
 * Alles, was `FSG.Vormerksystem` „Nicht modelliert“ nennt (welche Delikte, Rechtskraft, Eintragung, Löschung, Wahl der besonderen Maßnahme, Entziehungsdauer).
 * § 30a Abs 4 Satz 3 und 4 (Delikte, die einer Entziehung zugrunde lagen, zählen nicht mehr) und die Fenster für § 25 Abs 3 Satz 2 und § 30b mit Kalendertagen; nur die Z 14-Kette (zwei Delikte binnen zwei, das dritte binnen drei Jahren) ist hier in Tagen gerechnet.
 * Tateinheit (§ 30a Abs 3): zwei Delikte am selben Tag zählt `z14W` als zwei Delikte.
-* Eine Verschiebung eines auf Wochenende oder Feiertag fallenden Jahrestags (§ 903 ABGB) und das Übergangsrecht zum FSG.
+* Eine Verschiebung eines auf Wochenende oder Feiertag fallenden Jahrestags (§ 903 ABGB).
+* Das Übergangsrecht zum FSG (§§ 41 und 43, nicht gelesen) und frühere Fassungen des § 30a. Alle Beispiele liegen deshalb nach dem 1. September 2026, dem Beginn der zitierten Fassung;
+  ob und wie Delikte davor mitzählen, sagt das Modul nicht. Die Sätze rechnen für jedes gültige Datum, das ist keine Aussage über die zeitliche Geltung.
 * Der Zeitpunkt der Deliktsetzung im Tagesverlauf; „begangen“ ist hier der Kalendertag (§ 30a Abs 1 Satz 4: die Eintragung „gilt ab dem Zeitpunkt der Deliktsetzung“).
 
 Keine Rechtsauskunft. Siehe README.
@@ -254,59 +256,59 @@ theorem monatsmodell_nein_dann_z14W_nein (a b c : Datum) (ha : a.gueltig = true)
 
 /-! ## Beispiele an den Rändern -/
 
-/-- Der Jahrestag ist offen, der Tag davor `ja`, der Tag danach `nein` (erstes Delikt 15. 1. 2025, zwei Jahre). -/
+/-- Der Jahrestag ist offen, der Tag davor `ja`, der Tag danach `nein` (erstes Delikt 15. 1. 2027, zwei Jahre). -/
 example :
-    binnenW 2 ⟨2025, 1, 15⟩ ⟨2027, 1, 14⟩ = ja ∧
-    binnenW 2 ⟨2025, 1, 15⟩ ⟨2027, 1, 15⟩ = offen ∧
-    binnenW 2 ⟨2025, 1, 15⟩ ⟨2027, 1, 16⟩ = nein := by
+    binnenW 2 ⟨2027, 1, 15⟩ ⟨2029, 1, 14⟩ = ja ∧
+    binnenW 2 ⟨2027, 1, 15⟩ ⟨2029, 1, 15⟩ = offen ∧
+    binnenW 2 ⟨2027, 1, 15⟩ ⟨2029, 1, 16⟩ = nein := by
   decide
 
-/-- Der 29. Februar: Der zweite Jahrestag von 29. 2. 2024 ist (Klemmregel) der 28. 2. 2026, auch das ist offen. Der 1. 3. 2026 ist dann `nein`. -/
-example : binnenW 2 ⟨2024, 2, 29⟩ ⟨2026, 2, 28⟩ = offen ∧ binnenW 2 ⟨2024, 2, 29⟩ ⟨2026, 3, 1⟩ = nein := by decide
+/-- Der 29. Februar: Der zweite Jahrestag von 29. 2. 2028 ist (Klemmregel) der 28. 2. 2030, auch das ist offen. Der 1. 3. 2030 ist dann `nein`. -/
+example : binnenW 2 ⟨2028, 2, 29⟩ ⟨2030, 2, 28⟩ = offen ∧ binnenW 2 ⟨2028, 2, 29⟩ ⟨2030, 3, 1⟩ = nein := by decide
 
-/-- **29. Februar, Klemmregel des Moduls** (eine Lesart, `plusJahre`): Der 1. 3. 2026 ist `nein`, und der zweite Jahrestag ist
+/-- **29. Februar, Klemmregel des Moduls** (eine Lesart, `plusJahre`): Der 1. 3. 2030 ist `nein`, und der zweite Jahrestag ist
     nicht der 1. März. Die andere Lesart (‚Rollung auf den 1. März‘) wird hier nicht gerechnet. Ebenso der dritte Jahrestag. -/
 theorem klemmung_unterschied :
-    binnenW 2 ⟨2024, 2, 29⟩ ⟨2026, 3, 1⟩ = nein ∧ Datum.plusJahre ⟨2024, 2, 29⟩ 2 ≠ ⟨2026, 3, 1⟩ ∧
-    binnenW 3 ⟨2024, 2, 29⟩ ⟨2027, 2, 28⟩ = offen := by decide
+    binnenW 2 ⟨2028, 2, 29⟩ ⟨2030, 3, 1⟩ = nein ∧ Datum.plusJahre ⟨2028, 2, 29⟩ 2 ≠ ⟨2030, 3, 1⟩ ∧
+    binnenW 3 ⟨2028, 2, 29⟩ ⟨2031, 2, 28⟩ = offen := by decide
 
 /-- Das zweite Delikt vor dem ersten ist nie innerhalb des Zeitraums. -/
-example : binnenW 2 ⟨2025, 1, 15⟩ ⟨2025, 1, 14⟩ = nein := by decide
+example : binnenW 2 ⟨2027, 1, 15⟩ ⟨2027, 1, 14⟩ = nein := by decide
 
-/-- **Das Monatsmodell bejaht, was der Kalender verneint:** 15. 1. 2025 und 20. 1. 2027 liegen genau 24 Kalendermonate auseinander, aber der zweite Jahrestag des ersten Delikts
-    (15. 1. 2027) ist schon vorbei: `binnenW` ist `nein`, `monatsmodell` `true`. -/
+/-- **Das Monatsmodell bejaht, was der Kalender verneint:** 15. 1. 2027 und 20. 1. 2029 liegen genau 24 Kalendermonate auseinander, aber der zweite Jahrestag des ersten Delikts
+    (15. 1. 2029) ist schon vorbei: `binnenW` ist `nein`, `monatsmodell` `true`. -/
 theorem monatsmodell_zu_grosszuegig :
-    binnenW 2 ⟨2025, 1, 15⟩ ⟨2027, 1, 20⟩ = nein ∧ monatsmodell 2 ⟨2025, 1, 15⟩ ⟨2027, 1, 20⟩ = true := by
+    binnenW 2 ⟨2027, 1, 15⟩ ⟨2029, 1, 20⟩ = nein ∧ monatsmodell 2 ⟨2027, 1, 15⟩ ⟨2029, 1, 20⟩ = true := by
   decide
 
-/-- Bei 24 Monaten Abstand kann der Kalender auch offen sein oder bejahen: 15. 1. 2025 / 15. 1. 2027 (Randtag, offen) und 15. 1. 2025 / 10. 1. 2027 (`ja`); das Monatsmodell bejaht in beiden Beispielen (allgemein gilt das für jeden Abstand von genau `12 n` Monaten bei `mindex a ≤ mindex b`, nach der Definition von `monatsmodell`, hier nicht eigens als Satz). -/
+/-- Bei 24 Monaten Abstand kann der Kalender auch offen sein oder bejahen: 15. 1. 2027 / 15. 1. 2029 (Randtag, offen) und 15. 1. 2027 / 10. 1. 2029 (`ja`); das Monatsmodell bejaht in beiden Beispielen (allgemein gilt das für jeden Abstand von genau `12 n` Monaten bei `mindex a ≤ mindex b`, nach der Definition von `monatsmodell`, hier nicht eigens als Satz). -/
 theorem monatsmodell_randtag_offen :
-    binnenW 2 ⟨2025, 1, 15⟩ ⟨2027, 1, 15⟩ = offen ∧ monatsmodell 2 ⟨2025, 1, 15⟩ ⟨2027, 1, 15⟩ = true ∧
-    binnenW 2 ⟨2025, 1, 15⟩ ⟨2027, 1, 10⟩ = ja ∧ monatsmodell 2 ⟨2025, 1, 15⟩ ⟨2027, 1, 10⟩ = true := by
+    binnenW 2 ⟨2027, 1, 15⟩ ⟨2029, 1, 15⟩ = offen ∧ monatsmodell 2 ⟨2027, 1, 15⟩ ⟨2029, 1, 15⟩ = true ∧
+    binnenW 2 ⟨2027, 1, 15⟩ ⟨2029, 1, 10⟩ = ja ∧ monatsmodell 2 ⟨2027, 1, 15⟩ ⟨2029, 1, 10⟩ = true := by
   decide
 
-/-- Beispiel zu `binnenW_monatsabstand`: 23 Monate Abstand (15. 1. 2025, 20. 12. 2026) ist `ja`, 25 Monate (15. 1. 2025, 2. 2. 2027) ist `nein`; beide Male gleich im Monatsmodell. -/
+/-- Beispiel zu `binnenW_monatsabstand`: 23 Monate Abstand (15. 1. 2027, 20. 12. 2028) ist `ja`, 25 Monate (15. 1. 2027, 2. 2. 2029) ist `nein`; beide Male gleich im Monatsmodell. -/
 example :
-    binnenW 2 ⟨2025, 1, 15⟩ ⟨2026, 12, 20⟩ = ja ∧ monatsmodell 2 ⟨2025, 1, 15⟩ ⟨2026, 12, 20⟩ = true ∧
-    binnenW 2 ⟨2025, 1, 15⟩ ⟨2027, 2, 2⟩ = nein ∧ monatsmodell 2 ⟨2025, 1, 15⟩ ⟨2027, 2, 2⟩ = false := by
+    binnenW 2 ⟨2027, 1, 15⟩ ⟨2028, 12, 20⟩ = ja ∧ monatsmodell 2 ⟨2027, 1, 15⟩ ⟨2028, 12, 20⟩ = true ∧
+    binnenW 2 ⟨2027, 1, 15⟩ ⟨2029, 2, 2⟩ = nein ∧ monatsmodell 2 ⟨2027, 1, 15⟩ ⟨2029, 2, 2⟩ = false := by
   decide
 
-/-- **Z 14: das Monatsmodell nimmt eine bestimmte Tatsache an, die der Kalender verneint:** Delikte am 15. 1. 2025, 1. 2. 2025 und 20. 1. 2028: Das dritte liegt 36 Monate nach dem ersten, aber
-    hinter dessen drittem Jahrestag (15. 1. 2028). `z14W` ist `nein`, `dritteImFenster` `true`. -/
+/-- **Z 14: das Monatsmodell nimmt eine bestimmte Tatsache an, die der Kalender verneint:** Delikte am 15. 1. 2027, 1. 2. 2027 und 20. 1. 2030: Das dritte liegt 36 Monate nach dem ersten, aber
+    hinter dessen drittem Jahrestag (15. 1. 2030). `z14W` ist `nein`, `dritteImFenster` `true`. -/
 theorem monatsmodell_z14_zu_grosszuegig :
-    z14W ⟨2025, 1, 15⟩ ⟨2025, 2, 1⟩ ⟨2028, 1, 20⟩ = nein ∧
-    Vormerksystem.dritteImFenster { fruehere := [mindex ⟨2025, 1, 15⟩, mindex ⟨2025, 2, 1⟩] } (mindex ⟨2028, 1, 20⟩) = true := by
+    z14W ⟨2027, 1, 15⟩ ⟨2027, 2, 1⟩ ⟨2030, 1, 20⟩ = nein ∧
+    Vormerksystem.dritteImFenster { fruehere := [mindex ⟨2027, 1, 15⟩, mindex ⟨2027, 2, 1⟩] } (mindex ⟨2030, 1, 20⟩) = true := by
   decide
 
-/-- Beispiel: Dritte Tat innerhalb der Frist: 15. 1. 2025, 1. 2. 2025, 10. 1. 2028 ist `ja`; am Jahrestag (15. 1. 2028) `offen`. Das zweite Delikt darf bis zu zwei Jahre nach dem ersten liegen
-    (15. 1. 2025, 1. 6. 2026, 10. 1. 2028: `ja`; zweites erst am 1. 2. 2027: `nein`, weil es mehr als zwei Jahre nach dem ersten liegt), und das dritte nicht vor dem zweiten
-    (15. 1. 2025, 1. 2. 2026, 1. 1. 2026: `nein`). -/
+/-- Beispiel: Dritte Tat innerhalb der Frist: 15. 1. 2027, 1. 2. 2027, 10. 1. 2030 ist `ja`; am Jahrestag (15. 1. 2030) `offen`. Das zweite Delikt darf bis zu zwei Jahre nach dem ersten liegen
+    (15. 1. 2027, 1. 6. 2028, 10. 1. 2030: `ja`; zweites erst am 1. 2. 2029: `nein`, weil es mehr als zwei Jahre nach dem ersten liegt), und das dritte nicht vor dem zweiten
+    (15. 1. 2027, 1. 2. 2028, 1. 1. 2028: `nein`). -/
 example :
-    z14W ⟨2025, 1, 15⟩ ⟨2025, 2, 1⟩ ⟨2028, 1, 10⟩ = ja ∧
-    z14W ⟨2025, 1, 15⟩ ⟨2025, 2, 1⟩ ⟨2028, 1, 15⟩ = offen ∧
-    z14W ⟨2025, 1, 15⟩ ⟨2026, 6, 1⟩ ⟨2028, 1, 10⟩ = ja ∧
-    z14W ⟨2025, 1, 15⟩ ⟨2027, 2, 1⟩ ⟨2028, 1, 10⟩ = nein ∧
-    z14W ⟨2025, 1, 15⟩ ⟨2026, 2, 1⟩ ⟨2026, 1, 1⟩ = nein := by
+    z14W ⟨2027, 1, 15⟩ ⟨2027, 2, 1⟩ ⟨2030, 1, 10⟩ = ja ∧
+    z14W ⟨2027, 1, 15⟩ ⟨2027, 2, 1⟩ ⟨2030, 1, 15⟩ = offen ∧
+    z14W ⟨2027, 1, 15⟩ ⟨2028, 6, 1⟩ ⟨2030, 1, 10⟩ = ja ∧
+    z14W ⟨2027, 1, 15⟩ ⟨2029, 2, 1⟩ ⟨2030, 1, 10⟩ = nein ∧
+    z14W ⟨2027, 1, 15⟩ ⟨2028, 2, 1⟩ ⟨2028, 1, 1⟩ = nein := by
   decide
 
 end AustrianLawLean.FSG.VormerksystemFenster

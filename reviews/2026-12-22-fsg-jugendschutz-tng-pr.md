@@ -149,4 +149,15 @@ selben Tag wie im Tagesmodell. Die Untergrenze 273 bleibt richtig.
 | 4.7 | Befund um „nie“, „nicht ausgefolgt“ und die Anwendung ergänzt. |
 | 4.8 | Als „je nach Lesart der Reihenfolge“ eingeschränkt. |
 
+### Nachtrag zu 2.1 und zum Übergangsrecht (Schlussdurchsicht, 22. 12. 2026)
+
+* **FAGG:** § 20 FAGG (`NOR40279262`) liegt in der gespeicherten Gesamtfassung vom 18. 12. 2026 vor und wurde gelesen. Abs 5: § 1 in der
+  zitierten Fassung gilt für Verträge nach dem 30. September 2026; Abs 2: das FAGG gilt für Verträge ab 13. Juni 2014. Kopf, Befund und
+  Frage nennen das jetzt; frühere Fassungen bleiben ungeprüft. § 8 Abs 4 FAGG nennt nur § 1 Abs 2 Z 2, 3 und 8, der Vorbehalt berührt Z 9 nicht.
+* **FSG:** § 30a steht in der zitierten Fassung seit 1. September 2026, die Beispiele begannen aber 2025. Weil §§ 41 und 43 FSG nicht gelesen
+  sind, liegen alle Beispiele und Fragen jetzt danach (um zwei, beim 29. Februar um vier Jahre verschoben; die Abstände sind gleich). Die
+  Daten in `reviews/2026-12-18-fsg-vormerkung-fenster-tage.md` sind die früheren.
+* **Vermittlungsvertrag:** Die Gleichsetzung mit der Richtlinie ist auch beim Vermittlungsvertrag eine Annahme, wenn ein
+  Nutzungsvergünstigungsvertrag vermittelt wird, der nicht unter die Richtlinie fällt; im Kopf genannt.
+
 Keine Rechtsauskunft. Siehe README.

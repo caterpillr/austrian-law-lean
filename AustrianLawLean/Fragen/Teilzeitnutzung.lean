@@ -86,7 +86,7 @@ theorem frage_ferienwohnung_ein_jahr :
     imAnwendungsbereich { jahresvertrag with letzterTag := ⟨2028, 12, 31⟩ } = true := by decide
 
 open TNG.Abgrenzung in
-/-- **Frage:** Ich habe bei einer Verkaufsveranstaltung im Urlaubshotel, zu der mich der Verkäufer eingeladen hat, nach
+/-- **Frage:** Ich habe im November 2026 bei einer Verkaufsveranstaltung im Urlaubshotel, zu der mich der Verkäufer eingeladen hat, nach
     Verkaufsgesprächen einen Timesharing-Vertrag über zehn Jahre um 15.000 Euro unterschrieben (nicht in den Geschäftsräumen
     des Verkäufers, kein Versicherungsvertrag). Gilt für meinen Rücktritt das Fern- und Auswärtsgeschäfte-Gesetz?
     **Antwort:** Nein, nach § 1 Abs 2 Z 9 FAGG gilt das FAGG nicht für Verträge im Geltungsbereich der Richtlinie 2008/122/EG;
