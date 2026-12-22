@@ -18,15 +18,6 @@ theorem frage_abloese_ein_jahr :
     abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 11⟩ = nein := by
   decide
 
-open AustrianLawLean.KlGG.Pachtzins AustrianLawLean.KlGG.PachtzinsAllaussagen AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung.Wertung in
-/-- **Frage:** Ich habe am selben Tag eine überhöhte Ablöse und einen überhöhten Pachtzins bezahlt. Ist die Rückforderung des Pachtzinses möglich, wenn die der Ablöse es ist?
-    **Antwort:** Ja, im Modell für jede Leistung ab dem Jahr 2000, jeden Stichtag und jede Regel, wenn die Rückforderung der Ablöse `ja` ist (`abloese_ja_pachtzins_ja`): Die Frist für den Pachtzins ist drei Jahre (§ 5 Abs 4, § 11 Abs 6 Satz 1), die für
-    die Ablöse ein Jahr (§ 11 Abs 5 Satz 2). Umgekehrt nicht: Am 10. Mai 2029 ist die Ablöse vom 10. Mai 2027 verfristet, der Pachtzins nicht. Eine Hemmung (§ 11 Abs 6 Satz 2) ist nicht modelliert. -/
-theorem frage_abloese_vs_pachtzins :
-    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2029, 5, 10⟩ = ja ∧
-    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2029, 5, 10⟩ = nein := by
-  decide
-
 open AustrianLawLean.KlGG.Pachtzins AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung.Wertung in
 /-- **Frage:** Meine Ablöse vom 10. Juni 2028 (Samstag) war überhöht. Das Jahr endet am Sonntag, 10. Juni 2029. Kann ich am Montag, 11. Juni 2029 noch zurückfordern?
     **Antwort:** Ja, im Modell (Art 5 EuFrÜb, Rückung vom Sonntag; nach § 903 Satz 3 ABGB allein ebenso); am 12. Juni 2029 `nein`. Ob und wie weit die Rückung überhaupt gilt, ordnet das KlGG nicht an

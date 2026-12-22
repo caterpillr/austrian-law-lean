@@ -38,3 +38,8 @@ Ehrlich genannt sind: § 902 ABGB mit Klemmregel (im Kopf und in den Fragen), di
 | K4-3 (Hausstil, Tippfehler) | ‚…‘ statt „…“; „des § 11a“. |
 | K4-4 (Fragen) | Frage 3 als Ja/Nein-Frage; Regel `.zivilrecht` und Lesart in Frage 1 genannt. |
 | K4-5 (Namen, Annahme ab 2000) | Überschrift „Ist die Ablöse rückforderbar, ist es auch der Pachtzins“; Annahme ab 2000 nur bei drei Sätzen. Satzname `abloese_ja_pachtzins_ja` bleibt (sagt die Implikation). |
+
+## Nachtrag (Zusammenlegung)
+
+Die Sätze `abloese_ja_pachtzins_ja` und `pachtzins_nein_abloese_nein` samt Hilfssatz `plusJahre_tag_mono` und die zugehörige Frage wurden
+entfernt: `KlGG/FristenAllaussagen.lean` beweist dieselben Aussagen als `abloese_ja_dann_pachtzins_ja` und `pachtzins_nein_dann_abloese_nein`.

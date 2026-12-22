@@ -7,12 +7,10 @@ Quelle: RIS, Kleingartengesetz (KlGG), BGBl. Nr. 6/1959, Gesetzesnummer 10011324
 Wortlaut der Stellen und Rechtsprechung: Kopf von `KlGG.Pachtzins` (§ 11 Abs 5 Satz 2, NOR12146556: „innerhalb eines Jahres, gerechnet vom Zeitpunkt der
 Leistung“; § 5 Abs 4, NOR12146550, und § 11 Abs 6 Satz 1, NOR12146556: „innerhalb von drei Jahren, gerechnet vom Zeitpunkt der Leistung“). Dieses Modul ändert keine Definition;
 es beweist über `abloeseRueckforderbar` und `pachtzinsRueckforderbar` Aussagen für alle Eingaben, wo `KlGG.Pachtzins` Einzelwerte prüft
-(`rueckforderung_fristen_vergleich`: ‚nicht allgemein bewiesen‘).
+(den Vergleich der beiden Fristen beweist `KlGG.FristenAllaussagen.abloese_ja_dann_pachtzins_ja`).
 
-## Was bewiesen ist (jede Regel und jeder Kalender; gültige Leistungsdaten ab dem Jahr 2000 nur bei `abloese_ja_pachtzins_ja`, `pachtzins_nein_abloese_nein`, `rueckforderbar_spaetere_leistung`)
+## Was bewiesen ist (jede Regel und jeder Kalender; gültige Leistungsdaten ab dem Jahr 2000 nur bei `rueckforderbar_spaetere_leistung`)
 
-* **Ist die Ablöse rückforderbar, ist es auch der Pachtzins** (`abloese_ja_pachtzins_ja`, `pachtzins_nein_abloese_nein`): Ist die überhöhte Ablöse am Stichtag rückforderbar (`ja`), ist es auch der überhöhte Pachtzins aus
-  einer Leistung am selben Tag (zwei Zahlungen am selben Tag; ob eine Zahlung Ablöse oder Pachtzins ist, bleibt außerhalb des Modells); ist die Frist des Pachtzinses ohne Hemmung abgelaufen (`nein`), ist es auch die der Ablöse. Das ist ein Satz über die beiden Zahlen (ein und drei Jahre) im Modell, nicht über das Gesetz.
 * **Monotonie im Stichtag** (`rueckforderbar_frueher`, `verspaetet_spaeter`): Wer an einem Tag zurückfordern kann, konnte es an jedem früheren Stichtag. Der Beginn (Stichtag nicht vor der Leistung) wird nicht geprüft: Auch für Stichtage vor der Leistung ist das Ergebnis `ja`, das Gesetz meint dort keine Rückforderung.
 * **Monotonie in der Leistung** (`rueckforderbar_spaetere_leistung`): Eine spätere Leistung endet nicht früher.
 * **Untere und obere Schranke des Endes** (`rueckforderbar_bis_rechnerisches_ende`, `verspaetet_nach_verschiebung`): Bis zum rechnerischen Ende ist `ja`, nach dem rechnerischen Ende plus 14 Tage
@@ -30,18 +28,13 @@ Die Sätze beweisen nichts über die Höhe der Ablöse oder des Pachtzinses (`Kl
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5 Abs 4, 11 Abs 5 und 6 KlGG, Allaussagen | `abloese_ja_pachtzins_ja`, `rueckforderbar_frueher`, `abgb903_ja_zivilrecht_ja`
+-- Modultabelle: §§ 5 Abs 4, 11 Abs 5 und 6 KlGG, Allaussagen | `rueckforderbar_frueher`, `abgb903_ja_zivilrecht_ja`
 
 namespace AustrianLawLean.KlGG.PachtzinsAllaussagen
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.KlGG.Pachtzins
-
-/-- Hilfssatz (Lesart: Das rechnerische Ende ist der Tag `plusJahre`): Mehr Jahre enden rechnerisch nicht früher. -/
-theorem plusJahre_tag_mono (d : Datum) (n n' : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) (h : n ≤ n') :
-    (Datum.plusJahre d n).toTag ≤ (Datum.plusJahre d n').toTag :=
-  Datum.plusMonate_mono_monate d (12 * n) (12 * n') hd h2000 (by omega)
 
 /-- Hilfssatz: Die Verschiebung über `n` Schritte rückt höchstens um `n` Tage vor. -/
 theorem verschiebeP_le_add (fr : AVG.Fristen.Tag → Bool) : ∀ (n t : Nat), Fristende.verschiebeP fr n t ≤ t + n := by
@@ -65,36 +58,6 @@ theorem ende_spaet_le (r : Fristende.Regel) (k : Fristende.Fristkalender) (t : N
   · rw [Fristende.ende_ja r k t hk]; exact h2
   · rw [Fristende.ende_nein r k t hk]; exact h1
   · rw [Fristende.ende_offen r k t hk, Fristende.aus_spaet]; exact h2
-
-/-- **Ist die Ablöse rückforderbar, ist es auch der Pachtzins** (§ 11 Abs 5 Satz 2 gegen § 11 Abs 6 Satz 1): Ist eine überhöhte Ablöse am Stichtag rückforderbar (`ja`), ist es der überhöhte
-    Pachtzins bei einer Leistung am selben Tag auch. Für jede Regel, jeden Kalender und jede Leistung ab dem Jahr 2000. -/
-theorem abloese_ja_pachtzins_ja (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum)
-    (hd : leistung.gueltig = true) (h2000 : 2000 ≤ leistung.jahr)
-    (h : abloeseRueckforderbar r k leistung stichtag = .ja) : pachtzinsRueckforderbar r k leistung stichtag = .ja := by
-  unfold abloeseRueckforderbar rueckforderungInFrist at h
-  unfold pachtzinsRueckforderbar rueckforderungInFrist
-  have h1 := Fristende.le_frueh_of_rechtzeitig_ja _ _ h
-  have h2 := (Fristende.ende_mono r k _ _ (plusJahre_tag_mono leistung 1 3 hd h2000 (by omega))).1
-  exact Fristende.rechtzeitig_ja_wenn_le_frueh _ _ (Nat.le_trans h1 h2)
-
-/-- **Frist des Pachtzinses abgelaufen, Frist der Ablöse abgelaufen** (Gegenstück): Ist die Frist des Pachtzinses am Stichtag ohne Hemmung abgelaufen (`nein`; Hemmung nach § 5 Abs 4 Satz 2 und § 11 Abs 6 Satz 2 nicht modelliert), ist es die der Ablöse bei einer Leistung am selben Tag auch. -/
-theorem pachtzins_nein_abloese_nein (r : Fristende.Regel) (k : Fristende.Fristkalender) (leistung stichtag : Datum)
-    (hd : leistung.gueltig = true) (h2000 : 2000 ≤ leistung.jahr)
-    (h : pachtzinsRueckforderbar r k leistung stichtag = .nein) : abloeseRueckforderbar r k leistung stichtag = .nein := by
-  unfold pachtzinsRueckforderbar rueckforderungInFrist at h
-  unfold abloeseRueckforderbar rueckforderungInFrist
-  have h1 := Fristende.spaet_lt_of_rechtzeitig_nein _ _ h
-  have h2 := (Fristende.ende_mono r k _ _ (plusJahre_tag_mono leistung 1 3 hd h2000 (by omega))).2
-  exact Fristende.rechtzeitig_nein_wenn_spaet_lt _ _ (Fristende.ende_frueh_le_spaet _ _ _) (Nat.lt_of_le_of_lt h2 h1)
-
-/-- Anwendung auf Zahlen (Ablöse 10. Mai 2027): Am 10. Mai 2028 sind beide rückforderbar, am 10. Mai 2029 nur noch der Pachtzins. -/
-example :
-    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 10⟩ = .ja ∧
-    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2028, 5, 10⟩ = .ja ∧
-    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2029, 5, 10⟩ = .ja ∧
-    abloeseRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2029, 5, 10⟩ = .nein ∧
-    pachtzinsRueckforderbar .zivilrecht beispielKalender ⟨2027, 5, 10⟩ ⟨2030, 5, 11⟩ = .nein := by
-  decide
 
 /-- **Monotonie im Stichtag:** Ist die Rückforderung an einem Stichtag `ja`, ist sie es an jedem früheren Stichtag auch (für jede Frist von `jahre` Jahren, jede Regel,
     jeden Kalender). -/
