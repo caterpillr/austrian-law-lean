@@ -162,7 +162,7 @@ theorem vertriebskosten_dauer_mono (a : Auftrag) (e' : Datum) (h : a.ende.toTag 
   unfold ueberZwoelfMonate at hu ⊢
   simp at hu ⊢; omega
 
-/-- Beispiel: Der Beispielauftrag (1. 3. 2027 bis 1. 3. 2028) bleibt mit Ende 15. 3. 2028 über zwölf Monate. -/
+/-- Beispiel: Der Beispielauftrag (1. 3. 2027 bis 1. 3. 2028) bleibt mit Ende 15. 3. 2028 über zwölf Monate. (Lesart des Ausgangsmoduls: Der Beginntag zählt mit.) -/
 example : ueberZwoelfMonate { beispielAuftrag with ende := ⟨2028, 3, 15⟩ } = true :=
   vertriebskosten_dauer_mono beispielAuftrag ⟨2028, 3, 15⟩ (by decide +kernel) (by decide +kernel)
 

@@ -24,10 +24,11 @@ theorem frage_anmeldung_alle_gesellschafter :
   ⟨fun gs an g h1 h2 => alle_angemeldet_fremde_unerheblich gs an g h1 h2,
     fun gs an ex h => alle_angemeldet_mono gs an ex h, by decide, by decide⟩
 
-/-- **Frage:** Wir sind zwei Gesellschafter einer offenen Gesellschaft; einer bringt 300 Euro ein, der andere arbeitet nur mit und hat im Vertrag keinen Kapitalanteil
-bekommen. Wie sind wir beteiligt?
+/-- **Frage:** Wir sind zwei Gesellschafter einer offenen Gesellschaft; einer bringt 300 Euro ein, der andere arbeitet nur mit, und der Vertrag sagt nichts darüber,
+welchen Wert seine Dienste haben oder wie wir beteiligt sind. Wie sind wir beteiligt?
 **Antwort:** Offen. § 109 Abs 1 sagt nicht, ob dann der Wert null (Satz 1) oder ‚im Zweifel gleiche Teile‘ (Satz 2) gilt; das Modell entscheidet das nicht, sondern gibt `offen`, sobald ein
-Beitrag keinen bestimmten Wert hat. Haben dagegen alle Beiträge einen bestimmten Wert, ist die Beteiligung nie offen. -/
+Beitrag keinen bestimmten Wert hat. Haben dagegen alle Beiträge einen bestimmten Wert, ist die Beteiligung nie offen. Eine Vereinbarung geht vor (§ 109 Abs 1 Satz 1); für den Gewinn eines Arbeitsgesellschafters ohne Kapitalanteil sieht
+§ 121 Abs 3 zudem einen angemessenen Betrag vor (hier nicht geprüft). -/
 theorem frage_beteiligung_arbeitsgesellschafter :
     beteiligung [.einlage 30000, .dienste none] = .offen ∧
     (∀ bs : List Beitrag, (∀ b ∈ bs, b.kapitalanteil ≠ none) → beteiligung bs ≠ .offen) :=

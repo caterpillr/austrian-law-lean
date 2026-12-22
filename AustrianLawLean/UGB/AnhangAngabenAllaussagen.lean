@@ -22,8 +22,8 @@ das Gesetz sagt, steht in seinem Docstring.
   Abschlussstichtag (§ 238 Abs 1 Z 11) genau bei der Rechtsform Aktiengesellschaft (die Klasse `kleinst` gilt im Modell wie klein).
 * **Hundertprozentige Töchter (`nahestehende_tochter_ausgeschlossen`, `nahestehende_klein_nicht_geregelt`):** Nach § 238 Abs 1 Z 12 Satz 3 sind Geschäfte zwischen verbundenen Unternehmen ausgenommen, wenn die beteiligten Tochterunternehmen in hundertprozentigem Anteilsbesitz stehen; im Modell (Eingabe `hundertProzentTochter`, die den Fall der Ausnahme meint) die Angabe über nahe stehende Geschäfte für mittelgroße und große Gesellschaften
   **ausgeschlossen**, wie auch immer Wesentlichkeit und Marktunüblichkeit entschieden werden; für kleine nicht geregelt.
-* **Feststehend schlägt offen (`umsatz_nein_entscheidet`, `nahestehende_nein_entscheidet`):** Steht fest, dass die Umsätze sich nicht erheblich unterscheiden oder dass ein erheblicher Nachteil droht
-  (§ 240) bzw. dass die Geschäfte nicht wesentlich oder nicht marktunüblich sind (§ 238 Abs 1 Z 12), ist das Ergebnis für § 240 `nichtGeregelt`, auch wenn die andere Wertung offen ist; für § 238 Abs 1 Z 12 `nichtGeregelt` oder `ausgeschlossen` (je nach Eingabe `hundertProzentTochter`), nie `offen` (`nahestehende_nein_entscheidet`). Der Name `umsatz_nein_entscheidet` meint die Bedingung ‚Unterschied nein oder Nachteil ja‘.
+* **Feststehend schlägt offen (`umsatz_nein_entscheidet`, `nahestehende_nein_entscheidet`):** Steht fest, dass die Tätigkeitsbereiche und Märkte sich nicht erheblich unterscheiden oder dass ein erheblicher Nachteil droht
+  (§ 240) bzw. dass die Geschäfte nicht wesentlich oder nicht marktunüblich sind (§ 238 Abs 1 Z 12), ist das Ergebnis für § 240 `nichtGeregelt`, auch wenn die andere Wertung offen ist; für § 238 Abs 1 Z 12 `nichtGeregelt` oder `ausgeschlossen` (je nach Eingabe `hundertProzentTochter`), nie `offen` (`nahestehende_nein_entscheidet`). Der Name `umsatz_nein_entscheidet` meint die Bedingung ‚Unterschied nein oder Nachteil ja‘; beim Nachteil ist es die ausdrückliche Ausnahme des § 240 Satz 2 samt Erwähnungspflicht, die das Modell als `nichtGeregelt` ausgibt.
 * **Zwei Lesarten der „folgenden fünf Jahre“ (`fuenfJahresSummen_unterschied`):** Bei sechs oder mehr Jahresbeträgen unterscheiden sich die beiden Lesarten genau um den Unterschied
   zwischen dem sechsten und dem ersten Jahr (`erste + sechstes = zweite + erstes`); Bewiesen ist nur diese Gleichung (eine gemeinsame Restsumme kürzt sich); dass Beträge ab dem siebten Jahr in keine Lesart eingehen, folgt aus der Definition (`take`) und ist nicht eigens bewiesen. Bei genau fünf Jahresbeträgen ist die erste Lesart der Gesamtbetrag
   (`fuenfJahresSummen_kurz`).
@@ -104,7 +104,8 @@ theorem nahestehende_nein_entscheidet (k : Klasse) (w m : Wertung) (t : Bool) (h
   cases k <;> cases t <;> cases w <;> cases m <;>
     simp_all [nahestehendeAngabe, nichtKlein, Klasse.rang, AustrianLawLean.UGB.JahresabschlussGliederung.pflichtNichtKlein, wennDann, Wertung.und]
 
-/-- **Satz (Feststehend schlägt offen, § 240):** Unterscheiden sich die Umsätze nicht erheblich oder droht ein erheblicher Nachteil, ist die Aufgliederung nicht geregelt, auch wenn die andere Wertung offen ist. -/
+/-- **Satz (Feststehend schlägt offen, § 240):** Unterscheiden sich die Tätigkeitsbereiche und geographisch bestimmten Märkte nicht erheblich oder droht ein erheblicher Nachteil, besteht im Modell keine Pflicht zur Aufgliederung
+    (`nichtGeregelt`), auch wenn die andere Wertung offen ist. Beim Nachteil ist das mehr als Schweigen: § 240 Satz 2 sagt, dass dann nicht aufgegliedert zu werden braucht, und verlangt die Erwähnung der Ausnahme im Anhang (`UGB.AnhangAngaben.ausnahmeErwaehnen`). -/
 theorem umsatz_nein_entscheidet (k : Klasse) (v n : Wertung) (h : v = .nein ∨ n = .ja) :
     umsatzAufgliederungErforderlich k v n = .nichtGeregelt := by
   cases k <;> cases v <;> cases n <;> simp_all [umsatzAufgliederungErforderlich, wennDann, Wertung.und, Wertung.nicht]
@@ -157,7 +158,8 @@ theorem aufschluesselung_mono (n m : Nat) (cg : Bool) (h : m ≤ n) (hb : aufsch
   rw [aufschluesselung_gdw] at hb ⊢
   exact ⟨by omega, hb.2⟩
 
-/-- **Satz (Fiktion des Abs 2):** Der Vertrag über Waren gilt kraft Abs 2 genau dann als Derivat, wenn beide zur Barabgeltung berechtigt sind und nicht zugleich der Eigenbedarf besteht und der Vertrag mit Lieferung erfüllt gilt. (ausgewiesen: entfaltet die Definition). -/
+/-- **Satz (Fiktion des Abs 2):** Der Vertrag über Waren gilt kraft Abs 2 genau dann als Derivat, wenn jede Partei zur Abgeltung in bar oder durch ein anderes Finanzinstrument berechtigt ist (`a`) und nicht beides zutrifft:
+    Der Vertrag sichert einen erwarteten Bedarf für Erwerb, Veräußerung oder eigenen Gebrauch ab, und diese Zweckwidmung bestand von Anfang an und besteht noch (`b`); und der Vertrag gilt mit der Lieferung als erfüllt (`c`). (ausgewiesen: entfaltet die Definition). -/
 theorem giltAlsDerivat_gdw (a b c : Bool) :
     giltAlsDerivatKraftAbs2 a b c = true ↔ (a = true ∧ ¬ (b = true ∧ c = true)) := by
   cases a <;> cases b <;> cases c <;> simp [giltAlsDerivatKraftAbs2]

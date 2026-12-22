@@ -23,7 +23,7 @@ open AustrianLawLean.UGB.KonzernabschlussPflicht AustrianLawLean.UGB.Konzernabsc
 /-- **Frage:** Ein Mutterunternehmen mit Bilanzsumme 28 Millionen Euro und 55 Millionen Euro Umsatzerlösen bei 100 Arbeitnehmern (an beiden Stichtagen; die Nettozahlen des Konzerns liegen weit darüber) ist nach den
     Schwellen ab 2024 (30 und 60 Millionen Euro, Anm. 1 und 2 zu § 246 Abs 1 Z 1) befreit, nach denen bis 2023 nicht. Und war, wer nach den Schwellen bis 2023 befreit war, bei denselben Kennzahlen auch nach denen ab 2024 befreit?
     **Antwort:** Ja, bei denselben Kennzahlen (`befreit_alt_impl_neu`); das Beispiel der Frage zeigt, dass die Gegenrichtung nicht gilt: Nach den Schwellen ab 2024 ist das Mutterunternehmen befreit, nach denen bis 2023 nicht
-    (`befreit_neu_nicht_impl_alt`). Welcher Schwellensatz für ein Geschäftsjahr gilt, sagt das Modell nicht; das wählt der Aufrufer (Annahme: Kein verbundenes Unternehmen ist von öffentlichem Interesse, § 246 Abs 3). -/
+    (`befreit_neu_nicht_impl_alt`). Die Stufe nach § 246 Abs 2 ist hier nicht geprüft. Welcher Schwellensatz für ein Geschäftsjahr gilt, sagt das Modell nicht; das wählt der Aufrufer (Annahme: Kein verbundenes Unternehmen ist von öffentlichem Interesse, § 246 Abs 3). -/
 theorem frage_schwellen_alt_neu :
     befreitNachKennzahlen bruttoAb2024 nettoAb2024 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = true ∧
     befreitNachKennzahlen bruttoBis2023 nettoBis2023 ⟨2800000000, 5500000000, 100⟩ ⟨2800000000, 5500000000, 100⟩ ⟨9000000000, 9000000000, 999⟩ ⟨9000000000, 9000000000, 999⟩ = false := by
@@ -32,8 +32,8 @@ theorem frage_schwellen_alt_neu :
 open AustrianLawLean.UGB.KonzernabschlussPflicht AustrianLawLean.UGB.KonzernabschlussPflichtAllaussagen in
 /-- **Frage:** Ein Mutterunternehmen war von der Pflicht zum Konzernabschluss befreit. Die Größenmerkmale trafen am Abschlussstichtag 2024 zu, am Stichtag 2025 trafen sie nicht zu, am Stichtag 2026 treffen sie wieder zu. Ist es nach dem Stichtag 2025 (also ab 2026)
     und nach dem Stichtag 2026 (ab 2027) noch befreit (§ 246 Abs 2 UGB)?
-    **Antwort:** Ja (nach dem Modell von Abs 2 mit RS0125598). Die Rechtsfolgen treten erst ein, wenn die Merkmale an den Abschlussstichtagen von zwei aufeinanderfolgenden Geschäftsjahren zutreffen
-    (oder nicht zutreffen); ein einzelnes abweichendes Jahr ändert den Stand in dieser Reihe nicht (`wirksam_einzelnes_abweichendes_jahr`; der erste Teil des Satzes gilt für 2026, der zweite für 2027). Annahme: Kein verbundenes Unternehmen ist von öffentlichem Interesse (§ 246 Abs 3). -/
+    **Antwort:** Ja (nach dem Modell von Abs 2 mit RS0125598). Nach dem Wortlaut des § 246 Abs 2 treten die Rechtsfolgen ein, wenn die Merkmale an den Abschlussstichtagen von zwei aufeinanderfolgenden Geschäftsjahren zutreffen;
+    dass ebenso ihr Wegfall erst nach zwei Jahren wirkt, folgt nicht aus diesem Wortlaut, sondern aus RS0125598. Danach gilt: ein einzelnes abweichendes Jahr ändert den Stand in dieser Reihe nicht (`wirksam_einzelnes_abweichendes_jahr`; der erste Teil des Satzes gilt für 2026, der zweite für 2027). Annahme: Kein verbundenes Unternehmen ist von öffentlichem Interesse (§ 246 Abs 3). -/
 theorem frage_ausreisserjahr :
     wirksamBefreit true true false = true ∧ wirksamBefreit (wirksamBefreit true true false) false true = true := by
   decide

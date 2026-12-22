@@ -68,3 +68,23 @@ Keine.
 | 7, 12, 13 | Formulierungen angepasst. |
 | 8 | `frage_anmeldung_alle_gesellschafter` enthält jetzt auch den Allsatz aus `alle_angemeldet_mono`. |
 | 9, 10, 11 | Entfaltungen ausgewiesen bzw. verschoben, doppelter Satzanfang gestrichen. |
+
+## Nachtrag: zweite Gegenlesung aller acht Module
+
+Eine weitere Gegenlesung ohne Kenntnis der Definitionsmodule fand keine Funde der Klasse 1, vier der Klasse 2 und zwölf der Klasse 3.
+
+| Nr | Fund | Erledigung |
+|---|---|---|
+| 1 | `verteilung`: Rückfall auf Kapitalanteile trotz ungleicher Mitwirkung | Definition im Ausgangsmodul korrigiert (`abredeErfasst`; siehe `CORRECTIONS.md`); Satz `verteilung_rueckfall_ungleich_offen` |
+| 2 | Lauter Gewichte null: jedem 0 zugewiesen | `verteilung` gibt `offen`; `anteilsbetraege` bleibt reine Rechenfunktion |
+| 3 | `verfuegungUeberAnteilZulaessig` mit Vertragsklausel fragt den Dritten nicht | Im Docstring als Grenze genannt, Definition unverändert |
+| 4 | § 240: Docstring sprach von Umsätzen statt Tätigkeitsbereichen und Märkten | Berichtigt |
+| 5 | § 240 Satz 2 als `nichtGeregelt` | Im Docstring und Kopf benannt, Definition unverändert |
+| 6 | § 121 Abs 2 spricht nur vom Gewinn | Im Satz und Kopf benannt |
+| 7 | Frage zum Arbeitsgesellschafter ohne § 121 Abs 3 | Frage und Antwort ergänzt |
+| 8, 9 | § 116 bei Einzelgeschäftsführung nicht geprüft; Übertragung an niemanden | Als Grenze genannt |
+| 10 | Nichtzutreffen ist RS0125598, nicht Wortlaut des § 246 Abs 2 | Zugeschrieben |
+| 11 | Docstring zu § 238 Abs 2 verkürzt | Vollständig wiedergegeben |
+| 12, 13, 14 | Beginntag, Verschiebung des Fristendes, Addition der Sperrgründe | Als Lesart oder Annahme gekennzeichnet |
+| 15 | Docstring zu `entnahme_ja_gdw` widersprach `entnahme_nein_gdw` | Berichtigt |
+| 16 | `folgewert` ohne § 264 Abs 2 Satz 2 | Als Annahme genannt |

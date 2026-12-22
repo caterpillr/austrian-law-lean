@@ -44,7 +44,7 @@ theorem frage_fiktion_geschaeftszweig :
 /-- **Frage:** Der Anspruch aus § 113 gegen einen Gesellschafter ist vor mehr als fünf Jahren entstanden (das Fristende, nötigenfalls auf den nächsten Werktag verschoben, ist verstrichen); die übrigen
 Gesellschafter erfahren erst jetzt davon. Kann der Anspruch noch geltend gemacht werden, weil die Dreimonatsfrist erst mit der Kenntnis zu laufen beginnt?
 **Antwort:** Nein. Die Fünfjahresfrist gilt „ohne Rücksicht auf diese Kenntnis“: Ist sie abgelaufen (mit dem Fristende des Zivilrechts), ist der Anspruch im Modell verjährt, gleich ob und wann Kenntnis erlangt wurde
-(`verjaehrung_langfrist_ohne_kenntnis`). Beispiel: Entstehung am 1. 3. 2026, Kenntnis am 1. 2. 2031: Am 4. 3. 2031 ist der Anspruch verjährt (das Fristende, Samstag 1. 3. 2031, rückt auf Montag 3. 3.). -/
+(`verjaehrung_langfrist_ohne_kenntnis`). Beispiel: Entstehung am 1. 3. 2026, Kenntnis am 1. 2. 2031: Am 4. 3. 2031 ist der Anspruch verjährt (das Fristende, Samstag 1. 3. 2031, rückt im Modell nach § 903 Satz 3 ABGB und OGH RS0017550 auf Montag 3. 3.; dass das beim Samstag auch für eine Verjährung gilt, führt der Kopf von `UGB.OGGesellschafterpflichten` als Annahme). -/
 theorem frage_verjaehrung_fuenf_jahre :
     (∀ (e : Datum) (k : Option Datum) (t : Datum), fristAbgelaufen (langfristEnde e) t = .ja →
       verjaehrungNachP113 .nachParagraph113 e k t = some .ja) ∧

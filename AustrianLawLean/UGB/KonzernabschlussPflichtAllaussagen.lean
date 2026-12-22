@@ -347,7 +347,7 @@ theorem wirksam_gleich_unabhaengig_von_bisher (bisher bisher' z : Bool) :
     wirksamBefreit bisher z z = wirksamBefreit bisher' z z := by
   simp [wirksamBefreit]
 
-/-- § 246 Abs 2 mit RS0125598: Ein einzelnes abweichendes Geschäftsjahr ändert den Stand in dieser Reihe nie (Stand `z`, Stichtage `z`, `!z`, `z`; andere Reihen folgen aus `wirksam_aendert_nur_bei_zwei_gleichen`): War der Stand `z`, und ist ein Jahr `!z` und das nächste wieder `z`, bleibt der Stand
+/-- § 246 Abs 2 mit RS0125598: Ein einzelnes abweichendes Geschäftsjahr ändert den Stand in dieser Reihe nie (Stand `z`, Stichtage `z`, `!z`, `z`; andere Reihen folgen aus `wirksam_aendert_nur_bei_zwei_gleichen`): Dass auch das Nichtzutreffen erst nach zwei Jahren wirkt, ist RS0125598, nicht der Wortlaut des Abs 2. War der Stand `z`, und ist ein Jahr `!z` und das nächste wieder `z`, bleibt der Stand
     über beide Jahre `z`. -/
 theorem wirksam_einzelnes_abweichendes_jahr (z : Bool) :
     wirksamBefreit z z (!z) = z ∧ wirksamBefreit (wirksamBefreit z z (!z)) (!z) z = z := by

@@ -23,7 +23,7 @@ theorem frage_ausgeschlossen_darf_einsehen :
 
 /-- **Frage:** Wir haben Einzelgeschäftsführung. Ein Geschäftsführer will ein Geschäft abschließen, ein anderer geschäftsführender Gesellschafter widerspricht, es ist aber Gefahr im Verzug. Darf er trotzdem handeln?
     **Antwort:** Nein, im Modell (Lesart). § 115 Abs 1 UGB sagt, die Handlung müsse unterbleiben, wenn ein anderer geschäftsführender Gesellschafter widerspricht, und nennt keine Ausnahme; für die Zustimmung zu einem Geschäft erwähnt die Gefahr im Verzug
-    nur Abs 2 (Gesamtgeschäftsführung; § 115 Abs 3 Satz 2 nennt sie für die Abweichung von Weisungen). Das Modell schließt daraus, dass sie bei Einzelgeschäftsführung nichts ändert (`handlung_einzel_widerspruch`); ob das der Text trägt, ist ein Umkehrschluss. Bei Gesamtgeschäftsführung
+    nur Abs 2 (Gesamtgeschäftsführung; § 115 Abs 3 Satz 2 nennt sie für die Abweichung von Weisungen). Das Modell schließt daraus, dass sie bei Einzelgeschäftsführung nichts ändert (`handlung_einzel_widerspruch`); ob das der Text trägt, ist ein Umkehrschluss. § 116 (ungewöhnliche Geschäfte) ist in beiden Fällen nicht geprüft. Bei Gesamtgeschäftsführung
     genügt im Modell Gefahr im Verzug, auch gegen einen Widerspruch (Lesart; `handlung_gesamt_gdw`; weitere Voraussetzungen nicht geprüft). -/
 theorem frage_widerspruch_einzel :
     handlungZulaessig .einzel true false true = false ∧ handlungZulaessig .gesamt true false true = true := by

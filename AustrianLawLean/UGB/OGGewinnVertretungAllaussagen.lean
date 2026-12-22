@@ -26,12 +26,12 @@ Keine eigenen. Die Wortlautfragen (Rundung, „im Zweifel“, „angemessen“) 
 
 ## Befunde
 
-* **Verteilung verteilt nie mehr als den Betrag (`anteilsbetraege_summe_le`, `verteilung_summe_le`):** Für jeden Betrag und jede Liste von Gewichten ist die Summe der Anteile höchstens der Betrag, und der unverteilte Rest ist höchstens `n - 1` Cent bei `n` Gesellschaftern (`anteilsbetraege_rest_lt_laenge`, Annahme: die Gewichtssumme ist nicht null). Die Summe der Anteile ergibt nach dem Modell also nicht immer den Betrag (`anteilsbetraege_summe_le` ist eine Ungleichung). Sind alle Gewichte null, bleibt der ganze Betrag unverteilt, und `verteilung` gibt trotzdem `zugewiesen` mit lauter Nullen (`anteilsbetraege_gewichte_null`, Lesart des Modells; eine andere Lesart, etwa `offen`, ändert eine Definition und ist hier nicht gewählt). Das gilt im Modell mit Abrunden je Anteil (Annahme 1 von `OGGewinnVertretung`, **Lesart**); der Text nennt die Rundung nicht.
+* **Verteilung verteilt nie mehr als den Betrag (`anteilsbetraege_summe_le`, `verteilung_summe_le`):** Für jeden Betrag und jede Liste von Gewichten ist die Summe der Anteile höchstens der Betrag, und der unverteilte Rest ist höchstens `n - 1` Cent bei `n` Gesellschaftern (`anteilsbetraege_rest_lt_laenge`, Annahme: die Gewichtssumme ist nicht null). Die Summe der Anteile ergibt nach dem Modell also nicht immer den Betrag (`anteilsbetraege_summe_le` ist eine Ungleichung). Sind alle Gewichte null, gibt `verteilung` `offen` (die Rechenfunktion `anteilsbetraege` allein liefert lauter Nullen, `anteilsbetraege_gewichte_null`). Das gilt im Modell mit Abrunden je Anteil (Annahme 1 von `OGGewinnVertretung`, **Lesart**); der Text nennt die Rundung nicht.
 * **Gleiche Gewichte, gleiche Anteile (`anteilsbetraege_gleiche_gewichte`):** Bei `n` gleichen Gewichten bekommt jeder Gesellschafter `betrag / n` (abgerundet). Im Ergebnis des Modells hat niemand mehr als der andere.
-* **Wann die Verteilung offen ist (`verteilung_offen_gdw`):** Genau dann, wenn der Vertrag nichts bestimmt und nicht alle Gesellschafter in gleichem Ausmaß zur Mitwirkung verpflichtet sind (§ 121 Abs 2, Wertung, nicht berechenbar). Bei jeder vertraglichen Abweichung gibt das Modell immer eine Verteilung; auch beim Rückfall auf die Kapitalanteile (Abrede nur für das andere Ergebnis, Willen feststehend) wird die Gleichheit der Mitwirkung nicht geprüft (**Lesart** der bestehenden Definition `verteilung`, `verteilung_nurGewinn_ohne_mitwirkungspruefung`).
-* **Zweifelsregel für jede Abrede (`gewichte_nur_gewinn`, `gewichte_nur_verlust`, `gewichte_beide`):** Eine Abrede nur über den Gewinn gilt für den Gewinn immer, für den Verlust im Zweifel (§ 121 Abs 1 Satz 2), und sonst nicht; dann gelten für das andere Ergebnis im Modell die Kapitalanteile (**Lesart**: Rückfall auf § 121 Abs 1 Satz 1 ohne Prüfung, ob alle in gleichem Ausmaß zur Mitwirkung verpflichtet sind). Eine Abrede über beide ist vom Willen unabhängig.
+* **Wann die Verteilung offen ist (`verteilung_offen_gdw`):** Genau dann, wenn für das verteilte Ergebnis keine Bestimmung des Vertrags gilt und nicht alle Gesellschafter in gleichem Ausmaß zur Mitwirkung verpflichtet sind, oder wenn alle maßgebenden Gewichte null sind. Für den Gewinn ist das § 121 Abs 2 (angemessen zu berücksichtigen, nicht berechenbar); zum Verlust sagt Abs 2 nichts, dort heißt `offen` nur ‚im Modell nicht geregelt‘. Das gilt auch beim Rückfall aus einer Abrede nur über das andere Ergebnis (`verteilung_rueckfall_ungleich_offen`).
+* **Zweifelsregel für jede Abrede (`gewichte_nur_gewinn`, `gewichte_nur_verlust`, `gewichte_beide`):** Eine Abrede nur über den Gewinn gilt für den Gewinn immer, für den Verlust im Zweifel (§ 121 Abs 1 Satz 2), und sonst nicht; dann gelten für das andere Ergebnis im Modell die Kapitalanteile (**Lesart**: Rückfall auf § 121 Abs 1 Satz 1 bei gleichem Ausmaß der Mitwirkung; sonst ist `verteilung` offen). Eine Abrede über beide ist vom Willen unabhängig.
 * **Arbeitsgesellschafter (`arbeitsgesellschafter_summe_le`, `arbeitsgesellschafter_none_gdw`):** Im Modell (Annahme von `OGGewinnVertretung`: ein angemessener Betrag über dem Jahresgewinn wird auf ihn begrenzt, der Text sagt dazu nichts) ist der Betrag für die Arbeitsgesellschafter nie größer als der Jahresgewinn, die Summe aus ihm und dem Rest nach Beteiligung nie größer als der Jahresgewinn; ohne bestimmten angemessenen Betrag kein Ergebnis.
-* **Auszahlbarer Betrag (`auszahlbar_le`, `auszahlbar_beschluss`, `auszahlbar_punkt_gdw`, `auszahlbar_monoton`):** Die Spanne ist nie umgekehrt und nie größer als der Gewinnanteil; ein Beschluss der Gesellschafter sperrt im Modell alles (**Vereinfachung**: § 122 Abs 1 Satz 2 sagt „soweit“ auch beim Beschluss; ein Teilbeschluss ist nicht modelliert); ohne Beschluss ist die Spanne genau dann ein Punkt, wenn der Schaden entschieden ist (`ja` oder `nein`) oder sein Betrag die Auszahlung nicht verkleinert (mit Beschluss ist sie immer der Punkt (0, 0)); ein größerer Gewinnanteil lässt den auszahlbaren Betrag nie sinken.
+* **Auszahlbarer Betrag (`auszahlbar_le`, `auszahlbar_beschluss`, `auszahlbar_punkt_gdw`, `auszahlbar_monoton`):** Die Spanne ist nie umgekehrt und nie größer als der Gewinnanteil; dass sich Einlagenrückstand und Schaden dabei addieren, ist eine **Lesart** des Ausgangsmoduls (der Text reiht die Sperrgründe mit „soweit“ und „oder“); ein Beschluss der Gesellschafter sperrt im Modell alles (**Vereinfachung**: § 122 Abs 1 Satz 2 sagt „soweit“ auch beim Beschluss; ein Teilbeschluss ist nicht modelliert); ohne Beschluss ist die Spanne genau dann ein Punkt, wenn der Schaden entschieden ist (`ja` oder `nein`) oder sein Betrag die Auszahlung nicht verkleinert (mit Beschluss ist sie immer der Punkt (0, 0)); ein größerer Gewinnanteil lässt den auszahlbaren Betrag nie sinken.
 * **Entnahme (`entnahme_ja_gdw`, `entnahme_nein_gdw`, `entnahme_einwilligung_aendert_ja_nicht`, `entnahme_monoton`, `entnahme_ueber_gewinnanteil_nie_ja`):** Lesart des Modells: Eine Entnahme bis zum sicher auszahlbaren Betrag ist der Gewinnanspruch nach Abs 1 und braucht keine Einwilligung (`ja` genau dann, wenn der Betrag darin liegt). Ohne Einwilligung ist eine Entnahme über dem größten möglicherweise auszahlbaren Betrag `nein`, dazwischen (bei offenem Schaden) `offen`; mit Einwilligung ist sie dort höchstens `offen`. Die Einwilligung macht aus einer Entnahme nie ein `ja`, das sie nicht schon ohne sie wäre, und nie ein `nein`; je größer die Entnahme, desto schlechter das Ergebnis (`ja` vor `offen` vor `nein`). Über dem Gewinnanteil ist eine Entnahme nie `ja` (hier wird die Ordnung der Spanne aus `auszahlbar_le` gebraucht).
 * **Verfügung über den Anteil (`verfuegung_ja_nur_mit_vertrag`, `verfuegung_nie_ja_ohne_vertrag`):** Ein `ja` gibt es nur, wenn der Vertrag die Verfügung erlaubt; ohne Vertragsabrede höchstens `offen`, bei Übertragung an einen Dritten ohne Zustimmung des Beitretenden `nein` (RS0061550, über den Wortlaut hinaus). Ohne Vertragsabrede und ohne Zustimmung aller nie etwas anderes als `nein`. Dass bei Übertragung an einen Dritten ohne Zustimmung des Beitretenden `nein` folgt, ist ein Umkehrschluss aus RS0061550 (**Lesart**, über den Wortlaut hinaus).
 * **Ansprüche aus dem Gesellschaftsverhältnis (`verbotUebertragungPfaendung_gdw`, ausgewiesen, im Modell):** Das Verbot des Abs 3 Satz 1 gilt im Modell genau dann nicht, wenn der Anspruch ein Gewinnanteil, ein Auseinandersetzungsguthaben oder ein vor der Auseinandersetzung verlangbarer Geschäftsführungsanspruch ist.
@@ -157,7 +157,7 @@ theorem anteilsbetraege_gleiche_gewichte (betrag n g : Nat) (hg : 0 < g) :
 example : anteilsbetraege 1000 (List.replicate 3 7) = [333, 333, 333] := by decide
 
 
-/-- **Satz (Lesart des Modells, Gewichtssumme null):** Sind alle Gewichte null, bleibt der ganze Betrag unverteilt: Jeder Anteil ist 0. -/
+/-- **Satz (Rechenfunktion, Gewichtssumme null):** `anteilsbetraege` allein liefert bei lauter Gewichten null für jeden den Betrag 0; `verteilung` gibt dafür `offen` (`verteilung_offen_gdw`). -/
 theorem anteilsbetraege_gewichte_null (betrag : Nat) (gewichte : List Nat) (h : gewichte.sum = 0) :
     ∀ x ∈ anteilsbetraege betrag gewichte, x = 0 := by
   intro x hx
@@ -172,30 +172,36 @@ example : anteilsbetraege 1000 [0, 0] = [0, 0] ∧ (anteilsbetraege 1000 [0, 0])
 
 /-! ## § 121: Verteilung und Zweifelsregel -/
 
-/-- **Satz (§ 121 Abs 1 und 2, alle Eingaben):** Die Verteilung ist genau dann `offen`, wenn der Vertrag keine Abweichung nennt und nicht alle Gesellschafter in gleichem Ausmaß zur Mitwirkung verpflichtet sind.
-    Mit einer vertraglichen Abweichung gibt das Modell immer eine Verteilung (§ 108: der Vertrag geht vor). -/
+/-- **Satz (§ 121 Abs 1 und 2, alle Eingaben):** Die Verteilung ist genau dann `offen`, wenn für das verteilte Ergebnis keine Bestimmung des Vertrags gilt (`abredeErfasst`) und
+    nicht alle Gesellschafter in gleichem Ausmaß zur Mitwirkung verpflichtet sind, oder wenn alle maßgebenden Gewichte null sind. Für den Gewinn ist das bei ungleicher
+    Mitwirkung § 121 Abs 2; zum Verlust sagt Abs 2 nichts, dort heißt `offen` nur ‚im Modell nicht geregelt‘. -/
 theorem verteilung_offen_gdw (gleich : Bool) (a : Abweichung) (k : List Nat) (n f : Bool) (betrag : Nat) :
-    verteilung gleich a k n f betrag = .offen ↔ (a = .keine ∧ gleich = false) := by
-  cases a <;> cases gleich <;> simp [verteilung]
+    verteilung gleich a k n f betrag = .offen ↔
+      ((abredeErfasst a n f = false ∧ gleich = false) ∨ (gewichte a k n f).sum = 0) := by
+  unfold verteilung
+  split
+  · rename_i h
+    simpa using h
+  · rename_i h
+    simpa using h
 
 /-- **Beispiel zu `verteilung_offen_gdw`:** Ohne Abrede und bei ungleicher Mitwirkung offen, mit Abrede nicht. -/
 example : verteilung false .keine [60, 40] false true 1000 = .offen ∧
     verteilung false (.beide [1, 1] [1, 3]) [60, 40] false true 1000 ≠ .offen := by decide
 
-/-- **Beispiel (Lesart des Rückfalls):** Bei ungleicher Mitwirkung und einer Abrede nur über den Gewinn, die nach feststehendem Willen nur dafür gilt, gibt das Modell für den Verlust
-    die Kapitalanteile als Verteilung, nicht `offen`; die Gleichheit der Mitwirkung wird dort nicht geprüft. -/
-theorem verteilung_nurGewinn_ohne_mitwirkungspruefung :
-    verteilung false (.nurGewinn [1, 1]) [60, 40] true false 1000 = .zugewiesen [600, 400] := by decide
+/-- **Beispiel (Abrede nur über das andere Ergebnis):** Bei ungleicher Mitwirkung und einer Abrede nur über den Verlust, die nach feststehendem Willen nur dafür gilt, ist die
+    Verteilung des Gewinns offen (§ 121 Abs 2: angemessen zu berücksichtigen), nicht die nach Kapitalanteilen. -/
+theorem verteilung_rueckfall_ungleich_offen :
+    verteilung false (.nurVerlust [1, 3]) [60, 40] true true 1000 = .offen ∧
+    verteilung true (.nurVerlust [1, 3]) [60, 40] true true 1000 = .zugewiesen [600, 400] := by decide
 
 /-- **Satz (§ 121, alle Eingaben):** Was die Verteilung zuweist, ergibt zusammen höchstens den Betrag. -/
 theorem verteilung_summe_le (gleich : Bool) (a : Abweichung) (k : List Nat) (n f : Bool) (betrag : Nat) (xs : List Nat)
     (h : verteilung gleich a k n f betrag = .zugewiesen xs) : xs.sum ≤ betrag := by
   unfold verteilung at h
-  cases a <;> simp only [] at h
-  · split at h
-    · injection h with h; subst h; exact anteilsbetraege_summe_le _ _
-    · cases h
-  all_goals (injection h with h; subst h; exact anteilsbetraege_summe_le _ _)
+  split at h
+  · cases h
+  · injection h with h; subst h; exact anteilsbetraege_summe_le _ _
 
 /-- **Beispiel zu `verteilung_summe_le`:** Verteilung von 1000 Cent auf 60 : 40 : 33 ergibt weniger als 1000 (ein Rest bleibt). -/
 example : ∃ xs, verteilung true .keine [60, 40, 33] false true 1000 = .zugewiesen xs ∧ xs.sum < 1000 := by
@@ -287,7 +293,7 @@ example : auszahlbar 1000 ⟨.offen, true, 0, 400⟩ = (0, 0) ∧ (auszahlbar 10
 /-- **Beispiel zu `auszahlbar_le` und `auszahlbar_monoton`:** Bei offenem Schaden von 400 Cent ist von 1000 zwischen 600 und 1000 auszahlbar, von 1200 zwischen 800 und 1200. -/
 example : auszahlbar 1000 ⟨.offen, false, 0, 400⟩ = (600, 1000) ∧ auszahlbar 1200 ⟨.offen, false, 0, 400⟩ = (800, 1200) := by decide
 
-/-- **Satz (§ 122 Abs 2, Lesart: Entnahmen bis zum sicher auszahlbaren Betrag sind der Gewinnanspruch):** Das Ergebnis ist genau dann `ja` (feststehend zulässig), wenn der Betrag im sicher auszahlbaren Bereich liegt; `offen` und `nein` heißen nicht schon ‚unzulässig‘. -/
+/-- **Satz (§ 122 Abs 2, Lesart: Entnahmen bis zum sicher auszahlbaren Betrag sind der Gewinnanspruch):** Das Ergebnis ist genau dann `ja` (feststehend zulässig), wenn der Betrag im sicher auszahlbaren Bereich liegt; `offen` heißt nicht schon ‚unzulässig‘ (zu `nein` siehe `entnahme_nein_gdw`). -/
 theorem entnahme_ja_gdw (b : Nat) (a : Nat × Nat) (e : Bool) :
     entnahmeZulaessig b a e = .ja ↔ b ≤ a.1 := by
   unfold entnahmeZulaessig
@@ -341,7 +347,7 @@ example : entnahmeZulaessig 1001 (auszahlbar 1000 ⟨.nein, false, 0, 0⟩) fals
 
 /-! ## § 124: Gesamthandbindung -/
 
-/-- **Satz (§ 124 Abs 1, alle Eingaben):** Ein `ja` gibt es nur, wenn der Gesellschaftsvertrag die Verfügung erlaubt (`some true`). -/
+/-- **Satz (§ 124 Abs 1, alle Eingaben):** Ein `ja` gibt es nur, wenn der Gesellschaftsvertrag die Verfügung erlaubt (`some true`). `ja` heißt nur: § 124 Abs 1 steht nicht entgegen. Ob bei einer Übertragung an einen Dritten dieser zustimmt, prüft das Modell bei einer Vertragsklausel nicht (die beiden Eingaben zur Zustimmung bleiben dann unbeachtet). -/
 theorem verfuegung_ja_nur_mit_vertrag (v : Option Bool) (z d b : Bool)
     (h : verfuegungUeberAnteilZulaessig v z d b = .ja) : v = some true := by
   unfold verfuegungUeberAnteilZulaessig massgeblich at h

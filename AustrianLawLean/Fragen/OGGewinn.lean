@@ -18,7 +18,7 @@ theorem frage_rest_bei_drei :
     anteilsbetraege 1000 [1, 1, 1] = [333, 333, 333] ∧ 1000 - (anteilsbetraege 1000 [1, 1, 1]).sum = 1 := by decide
 
 /-- **Frage:** Wir haben im Gesellschaftsvertrag nur den Gewinn nach Köpfen verteilt, den Verlust nicht erwähnt. Gilt die Abrede auch für den Verlust?
-    **Antwort:** Ja, im Zweifel (§ 121 Abs 1 Satz 2 UGB); steht fest, dass sie nur für den Gewinn gewollt war, nein (dann gelten im Modell die Kapitalanteile). Für den Gewinn gilt sie immer
+    **Antwort:** Ja, im Zweifel (§ 121 Abs 1 Satz 2 UGB); steht fest, dass sie nur für den Gewinn gewollt war, nein (dann gelten im Modell die Kapitalanteile, wenn alle in gleichem Ausmaß zur Mitwirkung verpflichtet sind; sonst ist die Verteilung offen). Für den Gewinn gilt sie immer
     (`gewichte_nur_gewinn`). -/
 theorem frage_abrede_nur_gewinn :
     gewichte (.nurGewinn [1, 1]) [60, 40] false false = [1, 1] ∧ gewichte (.nurGewinn [1, 1]) [60, 40] true false = [60, 40] := by decide

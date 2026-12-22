@@ -15,12 +15,13 @@ Docstring; Sätze, die nur eine Definition entfalten, sind als ‚ausgewiesen‘
 
 * **Wer führt, wer ist ausgeschlossen (`geschaeftsfuehrer_oder_ausgeschlossen`, `geschaeftsfuehrer_ausgeschlossen_disjunkt`):** Jeder Gesellschafter ist
   entweder geschäftsführend oder ausgeschlossen, nie beides, bei jeder Liste von Gesellschaftern und jeder Übertragung nach § 114 Abs 2. Geschäftsführer
-  sind immer Gesellschafter (`geschaeftsfuehrer_sublist`); ohne Übertragung führen alle und niemand ist ausgeschlossen.
+  sind immer Gesellschafter (`geschaeftsfuehrer_sublist`); ohne Übertragung führen alle und niemand ist ausgeschlossen. Grenze des Modells: Eine Übertragung an niemanden oder nur an Nichtgesellschafter
+  wird nicht abgefangen (dann führt niemand); § 114 Abs 2 setzt eine Übertragung an Gesellschafter voraus.
 * **Haftung für Dritte: kein ‚haftet nicht‘ ohne Text (`haftung_gehilfe_nie_haftetNicht`, `haftung_ohne_gestattung_nichtGeregelt`):** Beim Gehilfen
   (Satz 3) gibt das Modell nie ‚haftet nicht‘; beim Übernehmer (Satz 2) ist die Haftung ohne Gestattung der Übertragung stets ‚nicht geregelt‘ (beim Gehilfen dagegen `haftet`, wenn ihn Verschulden trifft).
   Der Text sagt dort nichts über ein Nichteinstehen.
 * **Einzelgeschäftsführung: der Widerspruch gewinnt im Modell immer (`handlung_einzel_widerspruch`, `handlung_einzel_gdw`):** **Lesart:** § 115 Abs 1 nennt keine Ausnahme vom Widerspruch;
-  das Modell folgert daraus, dass auch Gefahr im Verzug nichts ändert (Abs 2 nennt sie nur für die Gesamtgeschäftsführung; der Umkehrschluss ist nicht belegt). Bei Gesamtgeschäftsführung
+  das Modell (nur § 115; § 116 ist dabei nicht geprüft) folgert daraus, dass auch Gefahr im Verzug nichts ändert (Abs 2 nennt sie nur für die Gesamtgeschäftsführung; der Umkehrschluss ist nicht belegt). Bei Gesamtgeschäftsführung
   gilt im Modell: zulässig genau bei Zustimmung aller oder Gefahr im Verzug (`handlung_gesamt_gdw`; Lesart: der Text sagt „bedarf es“, also eine notwendige Bedingung; weitere Voraussetzungen, etwa § 116, sind nicht geprüft, und der Widerspruch bleibt dort unberücksichtigt).
 * **Befugnis, Prokura, Entzug, Kündigung: nur ein ‚nein‘ steht fest, wo der Text eine notwendige Bedingung nennt** (`befugt_ja_gdw`, `befugt_nein_gdw`,
   `prokuraBestellung_nein_gdw`, `entzug_nein_gdw`, `artKuendigung_nein_gdw`): Das Modell gibt dort nur dann `nein`, wenn die Bedingung fehlt, und nie `ja`,
@@ -62,7 +63,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## § 114: Geschäftsführer und Ausgeschlossene -/
 
-/-- Jeder Gesellschafter ist geschäftsführend oder ausgeschlossen (§ 114 Abs 1 und 2), für jede Liste und jede Übertragung. -/
+/-- Jeder Gesellschafter ist geschäftsführend oder ausgeschlossen (§ 114 Abs 1 und 2), für jede Liste und jede Übertragung. Eine Übertragung an niemanden oder nur an Nichtgesellschafter ist im Modell nicht abgefangen:
+    Dann führt niemand, obwohl § 114 Abs 2 eine Übertragung an einen oder mehrere Gesellschafter voraussetzt. -/
 theorem geschaeftsfuehrer_oder_ausgeschlossen (gesellschafter : List Nat) (uebertragen : Option (List Nat)) (x : Nat) (hx : x ∈ gesellschafter) :
     x ∈ geschaeftsfuehrer gesellschafter uebertragen ∨ x ∈ ausgeschlossenVonGeschaeftsfuehrung gesellschafter uebertragen := by
   cases uebertragen with
@@ -146,7 +148,8 @@ theorem uebertragung_nie_offen (g : Wertung) : uebertragungAnDrittenErlaubt g �
 theorem handlung_einzel_widerspruch (z g : Bool) : handlungZulaessig .einzel true z g = false := by
   simp [handlungZulaessig]
 
-/-- Bei Einzelgeschäftsführung ist die Handlung genau dann zulässig, wenn kein Widerspruch vorliegt; Zustimmung und Gefahr im Verzug sind unerheblich (Lesart, siehe Befund). -/
+/-- Bei Einzelgeschäftsführung steht § 115 der Handlung genau dann nicht entgegen, wenn kein Widerspruch vorliegt; Zustimmung und Gefahr im Verzug sind unerheblich (Lesart, siehe Befund). Ob die Handlung über den gewöhnlichen
+    Geschäftsbetrieb hinausgeht und einen einstimmigen Beschluss braucht (§ 116), ist hier nicht geprüft. -/
 theorem handlung_einzel_gdw (w z g : Bool) : handlungZulaessig .einzel w z g = true ↔ w = false := by
   cases w <;> simp [handlungZulaessig]
 

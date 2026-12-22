@@ -114,7 +114,7 @@ Keine.
 | 5, 6 | Fragen 3 und 4 mit Annahmen und Fallunterscheidung neu gefasst; RS0061550 als Umkehrschluss-Lesart gekennzeichnet. |
 | 7 | Rechtsprechungsabschnitt: RS0061550 beim richtigen Satz, Rechtssatz von 1977 als solcher benannt. |
 | 8 | Beschluss als Vereinfachung („soweit“) in Docstring, Befund und „Nicht modelliert“. |
-| 9 | Rückfall ohne Mitwirkungsprüfung als Lesart im Befund; Satz `verteilung_nurGewinn_ohne_mitwirkungspruefung` zeigt den Unterschied. Definition unverändert. |
+| 9 | Rückfall ohne Mitwirkungsprüfung als Lesart im Befund; Satz `verteilung_nurGewinn_ohne_mitwirkungspruefung` zeigt den Unterschied. Definition unverändert. Später überholt: Definition korrigiert, der Satz ersetzt durch `verteilung_rueckfall_ungleich_offen` (`CORRECTIONS.md`). |
 | 10, 11, 13 | „im Modell“ bei Arbeitsgesellschafter und Verbot; `ja` als „feststehend zulässig“; Hinweis in „Nicht modelliert“. |
 | 12 | Befund sagt, dass die Summe nicht immer den Betrag ergibt; neuer Satz `anteilsbetraege_gewichte_null` mit Beispiel. |
 | 14 | Beispiele zu den genannten Sätzen ergänzt. |
