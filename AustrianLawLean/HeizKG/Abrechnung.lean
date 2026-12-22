@@ -310,10 +310,10 @@ inductive Rolle where
   | eigentuemergemeinschaft
   deriving DecidableEq, Repr
 
-/-- RS0111294, RS0111295 und 5 Ob 39/18y: Von wem kann die Abrechnung der Heizkosten verlangt werden? Vom Abgeber
+/-- Von wem kann die Abrechnung der Heizkosten verlangt werden? Vom Abgeber
     (§ 17 Abs 1, § 20); von der Eigentümergemeinschaft, wenn sie Wärme übernimmt und im eigenen Namen weitergibt
     (`gemeinschaftIstAbgeber`); vom Verwalter nur, wenn ein Wohnungseigentümer sie verlangt (`vonWohnungseigentuemer`,
-    § 20 Abs 3 WEG 2002). -/
+    § 20 Abs 3 WEG 2002). Rechtsprechung im Modulkopf. -/
 def istAdressat (r : Rolle) (gemeinschaftIstAbgeber vonWohnungseigentuemer : Bool) : Bool :=
   match r with
   | .abgeber => true
@@ -321,7 +321,7 @@ def istAdressat (r : Rolle) (gemeinschaftIstAbgeber vonWohnungseigentuemer : Boo
   | .eigentuemergemeinschaft => gemeinschaftIstAbgeber
 
 /-- Der Verwalter ist genau dann Adressat, wenn ein Wohnungseigentümer die Abrechnung verlangt, gleichgültig, ob die
-    Gemeinschaft selbst Abgeber ist (RS0111294, § 20 Abs 3 WEG 2002 mit 5 Ob 39/18y). -/
+    Gemeinschaft selbst Abgeber ist (§ 20 Abs 3 WEG 2002; Rechtsprechung im Modulkopf). -/
 theorem verwalter_adressat_gdw (g w : Bool) : istAdressat .verwalter g w = true ↔ w = true := Iff.rfl
 
 /-- Periode 1. Jänner bis 31. Dezember 2026: Die Frist endet am 30. Juni 2027; Auflagebeginn am 30. Juni ist
