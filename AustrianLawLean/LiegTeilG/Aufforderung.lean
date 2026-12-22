@@ -166,7 +166,8 @@ theorem rs0121708_ganzer_grundbuchskoerper :
 /-! ## Die Einspruchsfrist (§ 4 Abs 1, § 6 Abs 2, § 7, § 9, § 14 Abs 1, § 20 Abs 1) -/
 
 /-- Die Zahl der Tage der Einspruchsfrist: „30 Tagen“ (§ 4 Abs 1), „innerhalb 30 Tagen“ (§ 14 Abs 1 Satz 1), „innerhalb von 30 Tagen“
-    (§ 20 Abs 1 Satz 1). -/
+    (§ 20 Abs 1 Satz 1).
+    @key 10001787/p4/abs1 -/
 def einspruchsfristTage : Nat := 30
 
 /-- Das rechnerische Ende der Einspruchsfrist: der Tag der Zustellung (Aufforderung nach § 4, bewilligender Beschluss nach § 14 und § 20)
@@ -176,7 +177,8 @@ def rechnerischesEnde (zustellung : Datum) : Datum := Datum.plusTage zustellung 
 /-- **Rechtzeitigkeit des Einspruchs** am Tag `erhoben` (der maßgebliche Tag: Einlangen bei Gericht, § 7 Abs 1, oder Postaufgabe, § 6 Abs 2 Satz 2; welcher es
     ist, regelt `einspruchRechtzeitigPost`): `ja`: rechtzeitig (beim Einspruch gegen die Aufforderung nach § 4 hemmt er dann die Abschreibung, § 9 Abs 1; beim Einspruch nach § 14 und § 20 ist die Abschreibung schon bewilligt, dort gibt es nichts zu hemmen); `nein`: verspätet, er ist von Amts wegen zurückzuweisen
     (§ 7 Abs 2); `offen`: hängt davon ab, ob der Karfreitag nach Art 5 des Fristenübereinkommens noch ein freier Tag ist (Wertung `karfreitag`).
-    Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): das Ergebnis `nein` steht dann fest. -/
+    Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): das Ergebnis `nein` steht dann fest.
+    @key 10001787/p7@NOR12023813/abs2 -/
 def einspruchRechtzeitig (karfreitag : Wertung) (zustellung erhoben : Datum) : Wertung :=
   (Regel.zivilrecht.ende (argKalender karfreitag) (Datum.toTag (rechnerischesEnde zustellung))).rechtzeitig (Datum.toTag erhoben)
 
@@ -229,7 +231,8 @@ def einspruchRechtzeitigNach (l : Eingabetag) (karfreitag : Wertung) (zustellung
   einspruchRechtzeitig karfreitag zustellung (match l with | .einlangen => einlangen | .postaufgabe => postaufgabe)
 
 /-- **Rechtzeitigkeit des Einspruchs bei Postaufgabe** (§ 6 Abs 2 Satz 2, § 7 Abs 1): Beide Lesarten gerechnet; gehen sie gleich aus, steht die Antwort fest, sonst
-    ist sie `offen`. Eine Entscheidung zur Frage fand sich nicht. -/
+    ist sie `offen`. Eine Entscheidung zur Frage fand sich nicht.
+    @key 10001787/p6/abs2/satz2 -/
 def einspruchRechtzeitigPost (karfreitag : Wertung) (zustellung postaufgabe einlangen : Datum) : Wertung :=
   let a := einspruchRechtzeitigNach .einlangen karfreitag zustellung postaufgabe einlangen
   let b := einspruchRechtzeitigNach .postaufgabe karfreitag zustellung postaufgabe einlangen
@@ -274,7 +277,8 @@ inductive Einspruchsgrund where
   deriving DecidableEq, Repr
 
 /-- § 20 Abs 1 Satz 1 in der Auslegung von OGH RS0127270: Der Einspruch ist auf die Behauptung des fehlenden Einvernehmens über die
-    Rechtsabtretung bzw. die fehlende Enteignung beschränkt; nur dieser Grund trägt ihn. -/
+    Rechtsabtretung bzw. die fehlende Enteignung beschränkt; nur dieser Grund trägt ihn.
+    @key 10001787/p20/abs1/satz1 -/
 def einspruch20Traegt : Einspruchsgrund → Bool
   | .fehlendesEinvernehmen => true
   | .anderer => false
@@ -287,7 +291,8 @@ theorem rs0127270_einspruchsgrund (g : Einspruchsgrund) : einspruch20Traegt g = 
 /-- § 20 Abs 1 Satz 2: Der Einspruch eines Buchberechtigten ist unbegründet, soweit die Voraussetzungen für die lastenfreie Abschreibung
     nach § 13 Abs 4 gegeben sind (`Abschreibung.abs4`) **und** innerhalb von fünf Jahren keine Abschreibung auf Grund des § 18 vorgenommen
     worden ist (gerechnet wie `Abschreibung.abs4Z3`, Annahme 5). `ja`: unbegründet; `nein`: kann begründet sein; `offen`: hängt von einer
-    offenen Wertung ab. -/
+    offenen Wertung ab.
+    @key 10001787/p20/abs1/satz2 -/
 def einspruchBuchberechtigterUnbegruendet (f : Abschreibung.Fall) (fruehereAbschreibungNach18 : Option Datum) : Wertung :=
   Wertung.und (Abschreibung.abs4 f) (Wertung.ofBool (Abschreibung.abs4Z3 fruehereAbschreibungNach18 f.bewilligung))
 
@@ -331,7 +336,8 @@ theorem gemeinschaft_beispiele :
 /-! ## Die Anmerkung (§ 5 Abs 2) -/
 
 /-- § 5 Abs 2: Die Anmerkung ist „spätestens aber zwei Jahre nach der Bewilligung der Anmerkung“ von Amts wegen zu löschen: das späteste Datum
-    ist die Bewilligung plus zwei Jahre. -/
+    ist die Bewilligung plus zwei Jahre.
+    @key 10001787/p5/abs2 -/
 def loeschungSpaetestens (bewilligungAnmerkung : Datum) : Datum := Datum.plusJahre bewilligungAnmerkung 2
 
 /-- **Satz (§ 5 Abs 2):** Zwei Jahre sind 730 oder 731 Tage, für jedes gültige Datum ab dem Jahr 2000 (aus `Grundlagen.Datum.zwei_jahre_laenge`). -/
@@ -350,7 +356,9 @@ theorem anmerkung_zwei_jahre :
 /-- § 20 Abs 2 Satz 2 und 3: der **rechnerische** letzte Tag, an dem der Ersatzanspruch noch nicht verjährt ist (Tageszahl, Annahmen 3 und 4), ohne die Verschiebung auf einen
     Werktag (`verjaehrungEnde`).
     `kenntnis`: der Tag, an dem der Schaden dem Geschädigten bekannt wurde (`none`: nicht bekannt geworden); `rechtskraft`: Rechtskraft der
-    Eintragung; `entstanden`: Entstehung des Schadens; `verbrechen`: Schaden aus einem Verbrechen. -/
+    Eintragung; `entstanden`: Entstehung des Schadens; `verbrechen`: Schaden aus einem Verbrechen.
+    @key 10001787/p20/abs2/satz2
+    @key 10001787/p20/abs2/satz3 -/
 def verjaehrungRechnerischesEnde (kenntnis : Option Datum) (rechtskraft entstanden : Datum) (verbrechen : Bool) : Nat :=
   let lang := Datum.toTag (Datum.plusJahre entstanden 10)
   match kenntnis with

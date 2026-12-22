@@ -14,7 +14,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/LiegTeilG/Abschreibung.lean"
+        "AustrianLawLean/LiegTeilG/Abschreibung.lean",
+        "AustrianLawLean/LiegTeilG/Abschreibungsverfahren.lean"
       ],
       "notiz": "Abs 1 zitiert"
     },
@@ -28,8 +29,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/LiegTeilG/Aufforderung.lean",
-        "AustrianLawLean/LiegTeilG/Abschreibung.lean"
+        "AustrianLawLean/LiegTeilG/Abschreibung.lean",
+        "AustrianLawLean/LiegTeilG/Abschreibungsverfahren.lean",
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
       ],
       "notiz": "Abs 1 zitiert"
     },
@@ -43,6 +45,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/LiegTeilG/Abschreibungsverfahren.lean",
         "AustrianLawLean/LiegTeilG/Aufforderung.lean"
       ],
       "notiz": "Abs 1 Satz 1, Abs 2 zitiert"
@@ -57,6 +60,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/LiegTeilG/Abschreibungsverfahren.lean",
         "AustrianLawLean/LiegTeilG/Aufforderung.lean"
       ]
     },
@@ -70,7 +74,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean",
+        "AustrianLawLean/LiegTeilG/Einspruchsverfahren.lean"
       ]
     },
     {
@@ -83,7 +88,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean",
+        "AustrianLawLean/LiegTeilG/Einspruchsverfahren.lean"
       ],
       "notiz": "Abs 1 zitiert"
     },
@@ -97,8 +103,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/Faelle/Grundstuecksabtrennung.lean",
         "AustrianLawLean/LiegTeilG/Abschreibung.lean",
-        "AustrianLawLean/Faelle/Grundstuecksabtrennung.lean"
+        "AustrianLawLean/LiegTeilG/Abschreibungsverfahren.lean"
       ],
       "notiz": "Abs 1 Satz 1, Abs 2 Satz 2 und 3, Abs 3 bis 5 zitiert"
     },
@@ -112,7 +119,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean",
+        "AustrianLawLean/LiegTeilG/Einspruchsverfahren.lean"
       ],
       "notiz": "Abs 1 Satz 1 und 5 zitiert"
     },
@@ -126,9 +134,453 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
-        "AustrianLawLean/LiegTeilG/Aufforderung.lean"
+        "AustrianLawLean/LiegTeilG/Aufforderung.lean",
+        "AustrianLawLean/LiegTeilG/Einspruchsverfahren.lean"
       ],
       "notiz": "Abs 1 Satz 1 bis 3, Abs 2 Satz 2 und 3 zitiert"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12023840",
+      "hash": "sha256:534d509756fd4fddf79786bcffbba460a540117effe93d6142ed43524ab28229",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12023842",
+      "hash": "sha256:c30cfeccfbac1717065c514b6ccf804a0000b08c7b01d0087bffc9a5812a1b19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR12023843",
+      "hash": "sha256:bfdd0a7c3f7e02723455a3685c97299d0062334c60e3cfabb32969ba0a24b0a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR12023844",
+      "hash": "sha256:a67827345ef3c9c74de79c013a6df60204f11105003528317ce7d4ef44e15ff2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40155671",
+      "hash": "sha256:0c2d29f2f26da3d40bb3049d9603dcf64c9ca0257c1c87a36509dad921b1615e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR12160185",
+      "hash": "sha256:e42501dace6c861c36c10ee8e70447d6f01276ba90a5419b6cbae8fae7e5cbe3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12160186",
+      "hash": "sha256:9b308ddc1c580eda2e724561891979405f7957f847b2c285bd25d73d1abcdb7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160184",
+      "hash": "sha256:8957677e409194b66250bfb708313394c55f67e039f9c9a9ec9081e3d259f82e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "Art. 17 §",
+      "nummer": "6",
+      "dokumentnummer": "NOR40155672",
+      "hash": "sha256:dcbbc2ad714eaef2714bf019e984a70ca0dd6c07563b8ff23adf12c39b62c286",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "Art.",
+      "nummer": "31",
+      "dokumentnummer": "NOR40046948",
+      "hash": "sha256:3bda366b2b7ba10d38acafc0198df511eabd2fa61b407e19ea2701da5d142ef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "Art.",
+      "nummer": "32",
+      "dokumentnummer": "NOR12160350",
+      "hash": "sha256:1a5ea8edb77476a6ee84b093ff877b5af7dc653af6a937ba31d0654c465a9be6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "Art. 32 §",
+      "nummer": "8",
+      "dokumentnummer": "NOR40047191",
+      "hash": "sha256:e5e9305b9512953dd961250d80a027463ad45b243e568559b54282e081b92711",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Uebergangsrecht.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12023807",
+      "hash": "sha256:1d9a5770b616392589cef098dbf2d0a73d40f5f0441960fdde6725dfee8262e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Teilungsplan.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40138411",
+      "hash": "sha256:3b27557fbe90f17f9c07ad1338184bedeefca23b198af7548583522ea1018243",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Teilungsplan.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "3a",
+      "dokumentnummer": "NOR40138418",
+      "hash": "sha256:2ebd0567bfe971ded74dde5c6e6e85fdd75aba4c2ab32e6297e07f376749d22a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Teilungsplan.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12023814",
+      "hash": "sha256:19ab81853fde8f25d4316bf8ea46ffd33621becd31a81a228d617002c21e655c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Einspruchsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR12023816",
+      "hash": "sha256:a7a5053620fabf0e286cee64e64a5c7c0e1ea991e9a7f868f21ce1fe1a6f72c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Einspruchsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR12023817",
+      "hash": "sha256:c38b19ce232c2956cbacbd2df809b06de5ade610bb60f92fd8f479a80e8a6f64",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Einspruchsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR12023818",
+      "hash": "sha256:78a4c416896f52cf44fd3c1e53eb77fd4ddd2d82fe38c63aa94e109130dac1b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Einspruchsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40099959",
+      "hash": "sha256:4e5443869513c5259a2e7eaaedd20dc0f70806775512e7da0b9d11b31a6a6072",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Anlagenverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40155670",
+      "hash": "sha256:96393d00b72e3f484279ee061a28fccee9ffa5e6bdfa14a6b1b16a06eabd4326",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Anlagenverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40138414",
+      "hash": "sha256:bbf4f0cfdac3161fb7fbd6dbf3af3c43b0a57a33693c15f33c40d9dc6b081635",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Anlagenverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40099962",
+      "hash": "sha256:3d11719251de0e1a05c561423c01f13474f67dfe1d7da106ddbc40da8e6ce413",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Anlagenverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40099964",
+      "hash": "sha256:3afea19a46ab3e54a72687480b226e3602b76ebd7991bf67b837c67bd81eb0a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Anlagenverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR12023829",
+      "hash": "sha256:69510e246d85e6d470d5ca5c9635a070ad0e1231d2f7935b869abdc9e8805911",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/ZweiGerichte.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR12023830",
+      "hash": "sha256:60dbdf79e077396a8b982a42df9ea9085e0d473c4d96feacfb25e2962554fc9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/ZweiGerichte.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR12023831",
+      "hash": "sha256:04972d488001c10ee3108e29542d949750cd8ba08e4833283ffe3a4aede1551e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/ZweiGerichte.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40099965",
+      "hash": "sha256:55474c91820f097b4a6e5e15ccf11e17b1229207326c906cf75da8decbd1241d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Grundkataster.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40046947",
+      "hash": "sha256:c8b818485f02fd11a014ffee013907184a58083b0905456771d31dfb709622be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Grundkataster.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12023837",
+      "hash": "sha256:595e4b6346f61ecfaf584bb22b880b67e1b85e0949cd42cd04aa5ca54bbcb749",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Grundkataster.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40138416",
+      "hash": "sha256:de018c68ebd70bbe4ac3366eb17ed9f998f9156333958f895f72920c1b46f402",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Grundkataster.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12023839",
+      "hash": "sha256:bdeae4e59b056b2094acbf5fd65237939798df2f85838c8f34cd2cd86f5339f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Grundkataster.lean"
+      ]
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR11001809",
+      "hash": "sha256:0e89ec3a949b59f3fbb24f67205498dcf4456ea6f7e3e95d85e65908fa57cc44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Gesetzeskopf.lean"
+      ],
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR11001809 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht"
+    },
+    {
+      "kurz": "LiegTeilG",
+      "gesetzesnummer": "10001787",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12023826",
+      "hash": "sha256:83828cf37bd29ae80fb826a695a89599f736a5c99a8174702c4fc0448cc68c78",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/LiegTeilG/Anlagenverfahren.lean"
+      ]
     }
   ],
   "judikatur": [

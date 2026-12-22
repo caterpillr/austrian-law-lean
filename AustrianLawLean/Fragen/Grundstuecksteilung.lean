@@ -1,10 +1,12 @@
 import AustrianLawLean.LiegTeilG.Abschreibung
 import AustrianLawLean.LiegTeilG.Aufforderung
+import AustrianLawLean.LiegTeilG.Anlagenverfahren
+import AustrianLawLean.LiegTeilG.Teilungsplan
 
 /-!
 # Fragen: Grundstücksteilung und Pfandrechte (LiegTeilG)
 
-Beispielfragen an `LiegTeilG/Abschreibung.lean` und `LiegTeilG/Aufforderung.lean`. Die Antworten gelten im Modell (siehe Dateikopf der
+Beispielfragen an `LiegTeilG/Abschreibung.lean`, `LiegTeilG/Aufforderung.lean`, `LiegTeilG/Anlagenverfahren.lean` und `LiegTeilG/Teilungsplan.lean`. Die Antworten gelten im Modell (siehe Dateikopf der
 Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -62,5 +64,26 @@ open Aufforderung in
 theorem frage_ersatz_verjaehrt :
     verjaehrt .offen (some ⟨2026, 12, 13⟩) ⟨2026, 6, 1⟩ ⟨2026, 5, 1⟩ false ⟨2029, 12, 14⟩ = .ja ∧
     verjaehrt .offen (some ⟨2026, 12, 13⟩) ⟨2026, 6, 1⟩ ⟨2026, 5, 1⟩ false ⟨2029, 12, 13⟩ = .nein := by decide
+
+/-! ## Straße und Plan -/
+
+open Anlagenverfahren Aufforderung in
+/-- **Frage:** Die Gemeinde hat einen Streifen meines Grundes für eine neue Straße verwendet. Kann sie ihn im Grundbuch ohne meine Zustimmung abschreiben lassen?
+    **Antwort:** Für die Eintragung ja, im Modell: Im Sonderverfahren für Straßen-, Weg-, Eisenbahn- und Wasserbauanlagen ist Ihre Zustimmung nicht nachzuweisen (§ 18 LiegTeilG), wenn die Straße wirklich
+    gebaut ist (§ 15, § 16) und die Vermessungsbehörde das beurkundet hat. Das nimmt Ihnen aber nicht den Rechtsschutz: Innerhalb von 30 Tagen nach Zustellung des Beschlusses können Sie Einspruch erheben, weil
+    weder Einvernehmen über die Abtretung besteht noch enteignet wurde; nur dieser Grund trägt den Einspruch (§ 20 Abs 1 LiegTeilG; OGH RS0127270). Ob die Gemeinde den Grund überhaupt nehmen darf, regelt
+    nicht dieses Gesetz. -/
+theorem frage_strasse_ohne_zustimmung :
+    sonderverfahrenAnwendbar ⟨2026, 12, 22⟩ (.verwendet .strasseWegEisenbahn) .ja = .ja ∧ nachweisNoetig .zustimmungEigentuemer = .nein ∧
+    einspruch20Traegt .fehlendesEinvernehmen = true := by decide
+
+open Teilungsplan in
+/-- **Frage:** Brauche ich für die Teilung meines Grundstücks im Grundbuch einen Plan vom Geometer?
+    **Antwort:** Einen Plan ja, aber nicht unbedingt vom Geometer: Ohne Plan geht es nicht (§ 1 Abs 1 LiegTeilG). Er muss von einem Ingenieurkonsulenten für Vermessungswesen (dem Geometer), einer Vermessungsbehörde,
+    einer Agrarbehörde oder einer Dienststelle mit entsprechend ausgebildetem Personal stammen; andere Verfasser genügen nicht (VwGH 96/06/0155). Der Plan allein macht die Teilung noch nicht möglich
+    (weitere Voraussetzungen, etwa Bescheinigung und Bewilligungen nach Landesrecht, sind hier nicht geprüft). -/
+theorem frage_plan_vom_geometer :
+    durchfuehrbarGrund ⟨2026, 12, 22⟩ none = .nein ∧ durchfuehrbarGrund ⟨2026, 12, 22⟩ (some .ingenieurkonsulent) = .offen ∧
+    durchfuehrbarGrund ⟨2026, 12, 22⟩ (some .vermessungsbehoerde) = .offen ∧ durchfuehrbarGrund ⟨2026, 12, 22⟩ (some .sonstige) = .nein := by decide
 
 end AustrianLawLean.Fragen.Grundstuecksteilung
