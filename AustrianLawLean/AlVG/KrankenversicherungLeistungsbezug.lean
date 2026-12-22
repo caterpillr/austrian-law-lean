@@ -94,7 +94,7 @@ Abgefragt am 16. Dezember 2026, Justiz, mit Text, erste 10 Treffer, Normen „Al
 * **Krankengeld und Wochengeld mit Vergleichsrechnung und Rückgriff bei fehlendem Arbeitsverdienst (`KrankenversicherungLeistungsbezug.krankengeld_beispiele`, `KrankenversicherungLeistungsbezug.wochengeld_beispiele`, `KrankenversicherungLeistungsbezug.wochengeld_nh_beispiele`).**
 * **Die ersten drei Krankheitstage und der Beginn der Abgeltung ab dem vierten Tag (`KrankenversicherungLeistungsbezug.anspruch_am_tag_beispiele`, `KrankenversicherungLeistungsbezug.abgeltungstage_beispiele`).**
 * **COVID-19-Einmalzahlungen in den Staffeln 47, 62, 77 und 32 Tage (`KrankenversicherungLeistungsbezug.einmalzahlung_beispiele`).**
-* **Beitragssatz 7,55 vH bis 2004, 7,5 vH 2005 bis 2007, 7,65 vH ab 2008 (`KrankenversicherungLeistungsbezug.beitragssatz_grenzfaelle`).**
+* **Beitragssatz 7,5 vH 2005 bis 2007, 7,65 vH ab 2008; vor 2005 rechnet das Modell mit den 7,55 vH des heutigen Abs 1, ohne Aussage über das damalige Recht (`KrankenversicherungLeistungsbezug.beitragssatz_grenzfaelle`).**
 * **Abgeltung des Krankengeldes mit Zwölftel und Ausgleich im zweiten Quartal (`KrankenversicherungLeistungsbezug.ausgleich_schliesst`, `KrankenversicherungLeistungsbezug.quartal_grenzfaelle`).**
 * **Fälligkeit der Abgeltung der Schutzfrist: Ende Februar des Folgejahres, im Schaltjahr der 29. (`KrankenversicherungLeistungsbezug.faelligkeit_beispiele`).**
 
@@ -467,7 +467,7 @@ theorem einmalzahlung_beispiele :
 
 /-! ## § 42: Beitrag und Abgeltung -/
 
-/-- Abs 1 und Abs 5 Satz 1: Der Krankenversicherungsbeitrag in Hundertstel Prozent (Basispunkten): 7,55 vH (Abs 1, vor 2005), abweichend 7,5 vH in den
+/-- Abs 1 und Abs 5 Satz 1: Der Krankenversicherungsbeitrag in Hundertstel Prozent (Basispunkten): 7,55 vH (heutiger Abs 1, im Modell für Jahre vor 2005; keine Aussage über das damalige Recht), abweichend 7,5 vH in den
     Jahren 2005 bis 2007 und 7,65 vH ab dem Jahr 2008.
     @key art2p42/abs5/satz1 -/
 def beitragssatz (jahr : Nat) : Nat :=
