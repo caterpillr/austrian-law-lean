@@ -1,4 +1,9 @@
 import AustrianLawLean.ABGB.Kauf
+import AustrianLawLean.ABGB.Pfandrecht
+import AustrianLawLean.GBG.Eintragung
+import AustrianLawLean.GBG.Rechtfertigung
+import AustrianLawLean.GBG.Urkundennachweis
+import AustrianLawLean.GBG.Vormerkung
 import AustrianLawLean.GGG.Eintragungsgebuehr
 import AustrianLawLean.GrEStG.Steuer
 import AustrianLawLean.EStG.Immobilienertragsteuer
@@ -43,6 +48,43 @@ theorem nebenkosten_wohnung_300000 :
     steuer { gegenleistung := 30000000, grundstueckswert := 25000000, verhaeltnis := .sonstige }
       + eigentum (bemessung (wertKauf 30000000 0 0) 0 false)
       + pfandrecht (wertPfandrecht 24000000 6000000) = 1740000 := by
+  decide
+
+/-! ## Grundbuch: zweimal verkauft, Vormerkung, Vollmacht -/
+
+open ABGB.Pfandrecht in
+/-- **Frage:** Die Verkäuferin hat meine Wohnung auch an jemand anderen verkauft. Ich habe am 3. Tag unterschrieben, die andere
+    Person erst am 8. Tag, aber sie hat das Grundbuchsgesuch am 10. Tag eingebracht und ich erst am 30. Wer bekommt die Wohnung?
+    **Antwort:** Die andere Person: Es zählt nicht der frühere Vertrag, sondern wer früher die Einverleibung angesucht hat
+    (§ 440 ABGB); auch der Rang im Grundbuch richtet sich nach dem Einlangen (§ 29 GBG). Eine vorher angemerkte Rangordnung
+    könnte das ändern. -/
+theorem zweimal_verkauft_erstes_gesuch :
+    frueher 10 30 = some true ∧ frueher 30 10 = some false := by
+  decide
+
+open GBG.Eintragung GBG.Vormerkung GBG.Rechtfertigung in
+/-- **Frage:** Im Kaufvertrag fehlt die Aufsandungserklärung der Verkäuferin. Was kann ich dann mit dem Grundbuch noch tun, und
+    was bringt eine Vormerkung?
+    **Antwort:** Die Einverleibung scheitert, eine Vormerkung ist aber möglich, wenn die allgemeinen Erfordernisse erfüllt sind
+    (§§ 35, 26, 27 GBG). Sie wirkt nur, wenn sie gerechtfertigt wird (§ 40), etwa durch eine Klage binnen 14 Tagen nach
+    Zustellung des Vormerkungsbeschlusses (§ 42): Bei Zustellung am 1. Dezember 2026 ist der 15. Dezember noch rechtzeitig,
+    der 16. nicht mehr. -/
+theorem vormerkung_statt_einverleibung :
+    let u := { musterUrkunde with aufsandungserklaerung := false }
+    einverleibbar u = false ∧ vormerkbar35 u = .ja ∧
+      fristWahrt ⟨2026, 12, 1⟩ none ⟨2026, 12, 15⟩ = .ja ∧ fristWahrt ⟨2026, 12, 1⟩ none ⟨2026, 12, 16⟩ = .nein := by
+  decide
+
+open GBG.Urkundennachweis in
+/-- **Frage:** Der Bruder der Verkäuferin unterschreibt den Kaufvertrag mit einer allgemeinen Vollmacht, die sie vor vier Jahren
+    ausgestellt hat. Reicht das für meine Eintragung?
+    **Antwort:** Nein. Gegen die Vollmachtgeberin wird nur einverleibt, wenn die Vollmacht auf das bestimmte Geschäft lautet,
+    nicht früher als drei Jahre vor dem Ansuchen ausgestellt ist oder eine Vorsorgevollmacht oder gewählte
+    Erwachsenenvertretung ist (§ 31 Abs 6 GBG). Ein Ansuchen am 22. Dezember 2026 mit einer allgemeinen Vollmacht vom
+    22. Dezember 2022 genügt nicht. -/
+theorem vollmacht_vier_jahre_alt :
+    vollmachtGenuegt true .allgemein ⟨2022, 12, 22⟩ ⟨2026, 12, 22⟩ = .nein ∧
+      vollmachtGenuegt true .bestimmtesGeschaeft ⟨2022, 12, 22⟩ ⟨2026, 12, 22⟩ = .ja := by
   decide
 
 /-! ## Schenkung in der Familie -/

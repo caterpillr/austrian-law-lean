@@ -39,6 +39,9 @@ Abgefragt am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<nr>" --t
 
 **Annahmen:** Tatsachen (Erfüllung der Erfordernisse, Zeitpunkt des Gesuchs, Zahl der Tage zwischen Zustellung und Klage, richterlicher Ausspruch) sind Pflichtfelder ohne Voreinstellung. Die Glaubwürdigkeit der Urkunde ist eine Wertung. Dass die Zustellung an beide Parteien erfolgt ist (§ 439 Satz 1), wird angenommen, weil erst sie die Frist in Lauf setzt.
 
+**Annahme (Frist):** Die Klagefrist wird in Tagen gezählt, ohne Verschiebung bei einem freien letzten Tag. Mit Datum und dieser
+Frage rechnet `GBG.Rechtfertigung.fristWahrt` (GBG § 42 Abs 1: nach dem 14. Tag bis zum verschobenen Ende offen).
+
 ## Nicht modelliert
 
 Das Grundbuchsverfahren der Vormerkung (§§ 35 ff GBG), die Rangwirkung im Einzelnen (`GBG.Rangordnung`), die Rechtfertigung durch Klage im Prozess, die einstweilige Verfügung als Sicherung (RS0005198, RS0005080), die Rechtsstellung des Vormerkungsberechtigten im Exekutionsverfahren (RS0111341), die Vormerkung der öffentlichen Behörde (RS0050103), die Berechnung der Frist, die Übertragung der Hypothekarforderung (RS0015164) und die Verpfändung verkörperter Forderungen (RS0011409).

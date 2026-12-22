@@ -3,9 +3,8 @@ import AustrianLawLean.ABGB.Kauf
 /-!
 # Grundbuch: Eintragungsgrundsatz, Arten der Eintragung und Urkunden (GBG §§ 4, 8, 9, 26, 27, 31, 32, 33)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026, Allgemeines Grundbuchsgesetz 1955 (Gesetzesnummer
-10001941). § 4 (`NOR12025520`), § 8 (`NOR12025524`), § 9 (`NOR12025525`), § 26 (`NOR12025542`),
-§ 27 (`NOR40138273`), § 31 (`NOR40204928`), § 32 (`NOR12025548`), § 33 (`NOR40173191`).
+Fassung: RIS, geltende Fassung am 22. Dezember 2026, CC BY 4.0, Allgemeines Grundbuchsgesetz 1955 (Gesetzesnummer `10001941`): § 4 (`NOR12025520`), § 8 (`NOR12025524`), § 9 (`NOR12025525`), § 26 (`NOR12025542`), § 27 (`NOR40138273`),
+§ 31 (`NOR40204928`), § 32 (`NOR12025548`), § 33 (`NOR40173191`).
 
 Zitate:
 * **§ 4 GBG:** „Die Erwerbung, Übertragung, Beschränkung und Aufhebung der bücherlichen Rechte (§ 9)
@@ -53,15 +52,72 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* **RS0010950** (ECLI:AT:OGH0002:1977:RS0010950, zuletzt 5 Ob 22/26k): »Eine Grundbuchsurkunde ist in
-  ihrer Gesamtheit zu beurteilen. Auch die Aufsandungserklärung ist ein Teil des Konsensualvertrages.«
-  Im Modell: Eine einzige `Urkunde` trägt Rechtsgrund und Aufsandungserklärung (Abs 2 des § 32 lässt
-  die Erklärung auch in einer besonderen Urkunde zu; das ist nicht modelliert).
-* **RS0060642** (ECLI:AT:OGH0002:1989:RS0060642, zuletzt 5 Ob 88/24p): »Bleiben Zweifel daran offen,
-  ob eine ausdrückliche Aufsandungserklärung desjenigen, dessen Recht beschränkt, belastet oder
-  aufgehoben werden soll, vorhanden ist, kann in der Abweisung des Antrages auf lastenfreie
-  Abschreibung von Liegenschaftsteilstücken kein Rechtsirrtum erblickt werden.« Als Satz (Anwendung auf
-  die Einverleibung des Eigentums, Analogie): `ohne_aufsandung_nicht_einverleibbar`.
+Abgefragt am 22. Dezember 2026 (RIS Justiz, Abfrage „GBG § n“, höchstens zehn Treffer je Paragraph; mehr Treffer wurden nicht gelesen). Die Rechtssätze sind zum Teil zu früheren Fassungen ergangen.
+
+* **RS0010950** (`ECLI:AT:OGH0002:1977:RS0010950`): Zu § 26 und § 32: Eine einzige `Urkunde` trägt Rechtsgrund und Aufsandungserklärung. »Eine Grundbuchsurkunde ist in ihrer Gesamtheit zu beurteilen. Auch die Aufsandungserklärung ist ein Teil des Konsensualvertrages. Es genügt daher bei einer Höchstbetragshypothek, wenn die in der Haftungserklärung angeführten Forderungen in der Aufsandungserklärung durch Angabe der möglichen Rechtsgründe präzisiert werden.«
+* **RS0060642** (`ECLI:AT:OGH0002:1989:RS0060642`): Zu § 32 Abs 1 lit b, als Satz: `ohne_aufsandung_nicht_einverleibbar` (Anwendung auf die Einverleibung des Eigentums, Analogie). »Bleiben Zweifel daran offen, ob eine ausdrückliche Aufsandungserklärung desjenigen, dessen Recht beschränkt, belastet oder aufgehoben werden soll, vorhanden ist, kann in der Abweisung des Antrages auf lastenfreie Abschreibung von Liegenschaftsteilstücken kein Rechtsirrtum erblickt werden.«
+* **RS0000264** (`ECLI:AT:OGH0002:1981:RS0000264`): nicht modelliert: Zug-um-Zug-Verpflichtung bei Veräußerung (§ 26).
+* **RS0002546** (`ECLI:AT:OGH0002:1970:RS0002546`): nicht modelliert: Gütergemeinschaft bloß angemerkt (§ 4).
+* **RS0003037** (`ECLI:AT:OGH0002:1983:RS0003037`): nicht modelliert: Übernahme einer Last durch den Ersteher.
+* **RS0004550** (`ECLI:AT:OGH0002:1971:RS0004550`): nicht modelliert: welche Urteile § 33 Abs 1 lit d erfüllen (`gerichtlichVollziehbar` ist eine Wertung).
+* **RS0004558** (`ECLI:AT:OGH0002:1958:RS0004558`): nicht modelliert: Rechtsgrund in Urteilen (§ 33).
+* **RS0004572** (`ECLI:AT:OGH0002:1958:RS0004572`): nicht modelliert: Einverleibung auf Grund rechtskräftiger Urteile.
+* **RS0008391** (`ECLI:AT:OGH0002:1952:RS0008391`): nicht modelliert: Amtsbestätigung nach § 178 AußStrG (§ 33).
+* **RS0008396** (`ECLI:AT:OGH0002:1923:RS0008396`): nicht modelliert: Rechtskraft der Bestätigung (§ 33).
+* **RS0010723** (`ECLI:AT:OGH0002:1980:RS0010723`): nicht modelliert: Veräußerungs- und Belastungsverbot (§ 364c ABGB).
+* **RS0010817** (`ECLI:AT:OGH0002:1979:RS0010817`): nicht modelliert: Oberösterreichische Bauordnung.
+* **RS0011107** (`ECLI:AT:OGH0002:1992:RS0011107`): nicht modelliert: Begriff des Rechtsgrundes (§ 26 Abs 2; `rechtsgrundGueltig` ist Eingabe).
+* **RS0011230** (`ECLI:AT:OGH0002:1960:RS0011230`): nicht modelliert: Klagebegehren auf Einwilligung.
+* **RS0011256** (`ECLI:AT:OGH0002:1966:RS0011256`): Zu § 4, nur zitiert (siehe `ABGB.Kauf` und § 29): »Das Eigentum an einer veräußerten Liegenschaft geht grundsätzlich schon im Zeitpunkt des Einlangens des (vom Grundbuchsgericht erst später bewilligten und vollzogenen) Grundbuchsgesuches auf den Erwerber über (so schon 3 Ob 462/59 = JBl 1960 S 295; mit ablehnender Besprechung von Wahle).«
+* **RS0011389** (`ECLI:AT:OGH0002:1938:RS0011389`): nicht modelliert: Form der Übertragung einer Hypothekarforderung.
+* **RS0011645** (`ECLI:AT:OGH0002:1993:RS0011645`): nicht modelliert: Urteil nach § 367 EO (§ 33).
+* **RS0016154** (`ECLI:AT:OGH0002:1994:RS0016154`): nicht modelliert: deklarative Eintragung nach § 1422 ABGB (§ 8).
+* **RS0020157** (`ECLI:AT:OGH0002:1950:RS0020157`): nicht modelliert: Nachweis beim Vorkaufsrecht.
+* **RS0022851** (`ECLI:AT:OGH0002:1993:RS0022851`): nicht einschlägig: Rechtsmittelrecht.
+* **RS0024878** (`ECLI:AT:OGH0002:1957:RS0024878`): nicht modelliert: Fristablauf beim Vorkaufsrecht.
+* **RS0035178** (`ECLI:AT:OGH0002:1977:RS0035178`): nicht modelliert: Nachweis der Vertretungsbefugnis.
+* **RS0045887** (`ECLI:AT:OGH0002:1973:RS0045887`): nicht modelliert: Berichtigung nach § 136.
+* **RS0060248** (`ECLI:AT:OGH0002:1995:RS0060248`): nicht modelliert: Vormerkung des Wohnungseigentumsbewerbers.
+* **RS0060269** (`ECLI:AT:OGH0002:1961:RS0060269`): nicht modelliert: Anwartschaften sind nicht verdinglichbar.
+* **RS0060277** (`ECLI:AT:OGH0002:1975:RS0060277`): nicht modelliert: Anwartschaften (§ 8).
+* **RS0060300** (`ECLI:AT:OGH0002:1972:RS0060300`): nicht modelliert: Nichtigkeit grundbuchswidriger Eintragungen.
+* **RS0060311** (`ECLI:AT:OGH0002:1957:RS0060311`): nicht modelliert: Grundverkehrsgenehmigung bei der Vormerkung.
+* **RS0060364** (`ECLI:AT:OGH0002:1960:RS0060364`): nicht modelliert: Nachweis einer Bedingung.
+* **RS0060413** (`ECLI:AT:OGH0002:1981:RS0060413`): nicht modelliert: Rechtsgrund bei Urkunden nach § 33 Abs 1 lit d.
+* **RS0060427** (`ECLI:AT:OGH0002:1993:RS0060427`): nicht modelliert: zweifelhafte Genehmigungsbedürftigkeit.
+* **RS0060430** (`ECLI:AT:OGH0002:1985:RS0060430`): nicht modelliert: Rechtsgrund des Pfandrechts (§ 26 Abs 2).
+* **RS0060458** (`ECLI:AT:OGH0002:1974:RS0060458`): Zu § 27 Abs 1, nur zitiert: »Das im § 27 Abs 1 GBG aufgestellte Erfordernis des Fehlens sichtbarer Mängel auf Urkunden, auf Grund deren die beantragte bücherliche Eintragung geschehen soll, bezweckt, daß nicht durch Einfügungen Unklarheiten über die im Vertrage festgehaltenen Rechte und Verbindlichkeiten der Vertragsparteien geschaffen werden und auch nicht der Verdacht erweckt wird, daß nachträglich der Vertragsinhalt einseitig abgeändert wurde.«
+* **RS0060474** (`ECLI:AT:OGH0002:1971:RS0060474`): Zu §§ 27 und 35 (`GBG.Vormerkung.vormerkbar35`): »Auf Grund einer mit einem Mangel nach § 27 GBG behafteten Urkunde ist auch die Vormerkung der darin begründeten dinglichen Rechte unzulässig.«
+* **RS0060479** (`ECLI:AT:OGH0002:1974:RS0060479`): nicht modelliert: Einfügungen in Urkunden (§ 27).
+* **RS0060482** (`ECLI:AT:OGH0002:1990:RS0060482`): Zu § 27 Abs 2, nur zitiert: »Es ist gleichgültig, ob das Geburtsdatum der am Rechtsgeschäft beteiligten natürlichen Personen bei erstmaliger Nennung der Beteiligten (im allgemeinen im Einleitungssatz), im Verlaufe des weiteren Textes der Urkunde, vor allem in der Aufsandungserklärung oder erst beim letzten Teil der Urkunde über das Rechtsgeschäft, nämlich den die Urkunde abschließenden Unterschriften, genannt wird. Auf die Frage, ob das Geburtsdatum dadurch zum Bestandteil der Unterschrift wird, kommt es gar nicht an. Durch Anführung des Geburtsdatums der am Rechtsgeschäft beteiligten natürlichen Personen an irgendeiner der genannten Urkundenstellen wird dem Wortlaut und dem Sinn des § 27 Abs 2 GBG 1955 Genüge getan.«
+* **RS0060680** (`ECLI:AT:OGH0002:1981:RS0060680`): nicht modelliert: Inhalt des Ausspruchs nach § 33 Abs 1 lit d.
+* **RS0062340** (`ECLI:AT:OGH0002:1995:RS0062340`): nicht modelliert: Berichtigung nach § 136.
+* **RS0097536** (`ECLI:AT:OGH0002:1996:RS0097536`): nicht modelliert: Eintragungsart des Verbots nach § 364c ABGB.
+* **RS0105966** (`ECLI:AT:OGH0002:1996:RS0105966`): nicht modelliert: Nachweis eines Bedingungseintritts.
+* **RS0108861** (`ECLI:AT:OGH0002:1997:RS0108861`): nicht modelliert: Zweck des § 32 Abs 1 lit a.
+* **RS0110534** (`ECLI:AT:OGH0002:1998:RS0110534`): Zu § 27 Abs 1, Lesart (nur zitiert; `ohneSichtbareMaengel` ist Eingabe): »§ 27 Abs 1 GBG ist dann nicht im strengsten Sinn ihres Wortlautes zu verstehen, wenn dies im Einzelfall unter Berücksichtigung der Art der Eintragung und ihres Zweckes nicht geboten ist.«
+* **RS0110762** (`ECLI:AT:OGH0002:1998:RS0110762`): nicht modelliert: Vertrag zugunsten Dritter.
+* **RS0113380** (`ECLI:AT:OGH0002:2000:RS0113380`): nicht modelliert: Rechtsgrund bei Wohnungsrecht und Fruchtgenuss.
+* **RS0115743** (`ECLI:AT:OGH0002:2001:RS0115743`): Lesart zu § 32 Abs 1 lit b: ausdrückliche Erklärung. »§ 32 Abs 1 lit b GBG verlangt für die Einverleibung von Rechten auf Grund von Privaturkunden eine ausdrückliche Erklärung des Vormanns, dass er in die Einverleibung einwilligt. Das erfordert grundsätzlich auch die namentliche Angabe der Person des Rechtserwerbers, doch genügt es, wenn sich diese völlig eindeutig aus dem Kontext der Erklärung ergibt (vgl 5 Ob 78/90) (hier: Gütergemeinschaftsvertrages der Ehegatten).«
+* **RS0116318** (`ECLI:AT:OGH0002:2002:RS0116318`): nicht modelliert: Kaufpreis als wesentlicher Vertragsbestandteil.
+* **RS0118477** (`ECLI:AT:OGH0002:2003:RS0118477`): nicht modelliert: Anmerkung im Wohnungseigentum ohne Aufsandung.
+* **RS0118537** (`ECLI:AT:OGH0002:2003:RS0118537`): nicht modelliert: Umwandlung einer Dienstbarkeit.
+* **RS0122463** (`ECLI:AT:OGH0002:2007:RS0122463`): nicht modelliert: Eintragung des Bestandrechts.
+* **RS0124536** (`ECLI:AT:OGH0002:2008:RS0124536`): nicht modelliert: Nachtragsurkunde mit Aufsandungserklärung.
+* **RS0125697** (`ECLI:AT:OGH0002:2009:RS0125697`): nicht modelliert: Amtsbestätigung nach § 182 AußStrG.
+* **RS0131542** (`ECLI:AT:OGH0002:2017:RS0131542`): nicht modelliert: Antragslegitimation außerbücherlicher Eigentümer.
+* **RS0132143** (`ECLI:AT:OGH0002:2018:RS0132143`): nicht modelliert: Zweigniederlassung.
+* **RS0133643** (`ECLI:AT:OGH0002:2021:RS0133643`): Zu § 27 Abs 2, nur zitiert: »Als am Rechtsgeschäft beteiligte Personen im Sinn des § 27 Abs 2 GBG sind nur diejenigen natürlichen Personen anzusehen, die tatsächlich Partei im grundbuchsrechtlichen Sinn sind. Organschaftliche Vertreter oder Prokuristen eines Rechtsträgers, die im Firmenbuch eingetragen sind und für diesen einen – Eintragungsgrundlage bildenden – Vertrag unterschreiben, sind weder Parteien im grundbuchsrechtlichen Sinn noch am Rechtsgeschäft beteiligte Personen im Sinn des § 27 Abs 2 GBG. Der Angabe ihres Geburtsdatums (im Sinn des § 27 Abs 2 zweiter Satz GBG) und dessen Beglaubigung im Sinn des § 31 GBG bedarf es nicht.«
+* **RS0133819** (`ECLI:AT:OGH0002:2021:RS0133819`): nicht einschlägig: Hypothekenbankengesetz.
+
+**VwGH und VfGH** (Rechtssätze, „GBG § n“, abgefragt am 22. Dezember 2026):
+
+* VwGH (`ECLI:AT:VWGH:1995:1995050135.X02`): Zu § 20 lit b, nur zitiert: Die Ersichtlichmachung von Stellplätzen nach der Oö BauO ist eine Anmerkung.
+* Nicht modelliert (Gebühren-, Agrar-, Bau-, Wasser-, Straßen-, Verfahrensrecht oder ohne Aussage zu den gerechneten Fragen): VfGH `ECLI:AT:VFGH:2021:G32.2021`, VfGH `ECLI:AT:VFGH:1960:B283.1960`, VwGH `ECLI:AT:VWGH:1995:1993070156.X03`, VwGH `ECLI:AT:VWGH:1995:1995050135.X03`, VwGH `ECLI:AT:VWGH:1995:1995050135.X04`, VwGH `ECLI:AT:VWGH:1995:1995050135.X06`, VwGH `ECLI:AT:VWGH:2010:2007170141.X01`, VwGH `ECLI:AT:VWGH:1994:1994070034.X01`, VwGH `ECLI:AT:VWGH:2026:RA2026040018.L08`, VwGH `ECLI:AT:VWGH:2010:2006170142.X01`, VwGH `ECLI:AT:VWGH:2006:2005070125.X05`, VwGH `ECLI:AT:VWGH:2023:RA2022070026.L08`, VwGH `ECLI:AT:VWGH:2017:RA2015070085.L06`, VwGH `ECLI:AT:VWGH:2015:2012070137.X07`, VwGH `ECLI:AT:VWGH:2014:2012050166.X03`, VwGH `ECLI:AT:VWGH:2013:2013070079.X01`, VwGH `ECLI:AT:VWGH:2012:2008070173.X02`, VwGH `ECLI:AT:VWGH:2011:2009070105.X01`, VwGH `ECLI:AT:VWGH:2011:2009070105.X02`, VwGH `ECLI:AT:VWGH:2008:2007050010.X02`, VwGH `ECLI:AT:VWGH:2015:2013160177.X01`, VwGH `ECLI:AT:VWGH:2006:2004050257.X04`, VwGH `ECLI:AT:VWGH:2000:1999050268.X03`, VwGH `ECLI:AT:VWGH:1997:1997070159.X02`, VwGH `ECLI:AT:VWGH:1995:1995050135.X01`, VwGH `ECLI:AT:VWGH:2002:2000050178.X01`, VwGH `ECLI:AT:VWGH:1978:1978000967.X01`.
+
+## Spannungen
+
+Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerechneten Fragen.
 
 ## Befunde
 
@@ -78,18 +134,28 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Jeder einzelne Mangel genügt (`jeder_mangel_verhindert`):** Die Mängelliste enthält genau die
   Erfordernisse der §§ 26, 27, 31, 32; fehlt eines, ist die Urkunde nicht einverleibungsfähig.
 
-**Annahme:** Die „Form“ nach § 26 Abs 1, der „gültige Rechtsgrund“ nach § 26 Abs 2 und das Fehlen
-„sichtbarer Mängel“ (§ 27 Abs 1) sind Parameter (Bool). Dass Anmerkungen keine Rechtsänderung
-bewirken, ist eine Lesart: § 8 Z 1 und 2 beschreiben die Wirkung für Einverleibung und Vormerkung,
-Z 3 nennt „bloße Anmerkungen“.
+## Annahmen
+
+* Die „Form“ nach § 26 Abs 1, der „gültige Rechtsgrund“ nach § 26 Abs 2 und das Fehlen „sichtbarer Mängel“ (§ 27
+  Abs 1) sind Eingaben (Bool). Dass Anmerkungen keine Rechtsänderung bewirken, ist eine Lesart: § 8 Z 1 und 2
+  beschreiben die Wirkung für Einverleibung und Vormerkung, Z 3 nennt ‚bloße Anmerkungen‘.
+* Zwei Zeugen nach § 34 (`Beglaubigung.zeugen34`) setzen voraus, dass die Voraussetzungen dort erfüllt sind
+  (`GBG.Urkundennachweis.zeugenErsetzenBeglaubigung`).
+
+## Übergangsrecht
+
+§ 137 Abs 4 und 5 GBG (am RIS gelesen): Vor dem 1. Jänner 2009 datierte Urkunden müssen bloß den zu diesem Zeitpunkt
+geltenden Bestimmungen entsprechen (§ 27 Abs 2 und 3 idF BGBl. I Nr. 100/2008: etwa ohne Firmenbuchnummer), vor dem
+1. Mai 2012 datierte bloß den früheren (§ 27 Abs 1 Satz 2, Lesbarkeit; BGBl. I Nr. 30/2012). Die Lesbarkeit nach
+Datum rechnet `GBG.Urkundennachweis.maengelNachDatum`; die übrige Liste rechnet das heutige Recht.
 
 ## Nicht modelliert
 
-Die Prüfung durch das Grundbuchsgericht im Verfahren (§§ 94 ff), Vormerkung im Einzelnen (§§ 35 ff),
-Rechtfertigung, Berichtigung, Löschung, Urkundensammlung, ausländische Urkunden (§ 31 Abs 3 bis 5)
-und Urkunden eines Machthabers (§ 31 Abs 6), die Aufsandungserklärung in einer besonderen Urkunde
-oder im Gesuch (§ 32 Abs 2), sonstige öffentliche Urkunden (§ 33 Abs 1 lit b bis d, Abs 2), die
-Rangordnung (siehe `GBG.Rangordnung`), Gebühren (siehe `GGG`).
+Die Prüfung durch das Grundbuchsgericht im Verfahren (§§ 94 ff), Vormerkung im Einzelnen (siehe `GBG.Vormerkung`),
+Rechtfertigung (`GBG.Rechtfertigung`), Berichtigung, Löschung, Urkundensammlung, ausländische Urkunden und Vollmachten
+(§ 31 Abs 3 bis 6, `GBG.Urkundennachweis`), Aufsandungserklärung in besonderer Urkunde (§ 32 Abs 2,
+ebenda), sonstige öffentliche Urkunden (§ 33 Abs 1 lit b bis d, ebenda), die Rangordnung (`GBG.Rangordnung`), Gebühren
+(`GGG`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -119,7 +185,9 @@ inductive Wirkung where
   | keineRechtsaenderung
   deriving DecidableEq, Repr
 
-/-- § 4 mit § 8: Wirkung einer (möglichen) Eintragung; `none` heißt: nicht eingetragen. -/
+/-- § 4 mit § 8: Wirkung einer (möglichen) Eintragung; `none` heißt: nicht eingetragen.
+    @key 10001941/p4/t1
+    @key 10001941/p8 -/
 def wirkung : Option Eintragungsart → Wirkung
   | some .einverleibung => .unbedingterErwerb
   | some .vormerkung => .bedingterErwerb
@@ -140,7 +208,8 @@ inductive Recht where
   | persoenlicheForderung
   deriving DecidableEq, Repr
 
-/-- § 9: Eintragbar sind dingliche Rechte und Lasten, Wiederkaufs-, Vorkaufs- und Bestandrecht. -/
+/-- § 9: Eintragbar sind dingliche Rechte und Lasten, Wiederkaufs-, Vorkaufs- und Bestandrecht.
+    @key 10001941/p9/t1 -/
 def eintragbar : Recht → Bool
   | .persoenlicheForderung => false
   | _ => true
@@ -158,6 +227,9 @@ inductive Beglaubigung where
   | keine
   | gerichtlich
   | notariell
+  /-- § 34: Mitfertigung durch zwei glaubwürdige Zeugen in geringfügigen Grundbuchssachen, deren Voraussetzungen
+      erfüllt sind (`GBG.Urkundennachweis.zeugenErsetzenBeglaubigung`). -/
+  | zeugen34
   deriving DecidableEq, Repr
 
 /-- Eine Urkunde, auf Grund derer die Einverleibung des Eigentums begehrt wird. -/
@@ -209,7 +281,14 @@ inductive Mangel where
 def beglaubigungNoetig (u : Urkunde) : Bool :=
   u.art == .privat && !u.behoerdlicheGenehmigung
 
-/-- Die Mängel einer Urkunde nach §§ 26, 27, 31 Abs 1 und 2, 32 Abs 1 und 33 Abs 1 lit a. -/
+/-- Die Mängel einer Urkunde nach §§ 26, 27, 31 Abs 1 und 2, 32 Abs 1 und 33 Abs 1 lit a.
+    @key 10001941/p26
+    @key 10001941/p27
+    @key 10001941/p31/abs1
+    @key 10001941/p31/abs2
+    @key 10001941/p32/abs1
+    @key 10001941/p33/abs1/lita
+    @key 10001941/p33/abs1/satz1 -/
 def maengel (u : Urkunde) : List Mangel :=
   (if u.formGueltig then [] else [.form]) ++
   (if u.rechtsgrundGueltig then [] else [.rechtsgrund]) ++
@@ -219,7 +298,7 @@ def maengel (u : Urkunde) : List Mangel :=
   (if u.ortUndDatum then [] else [.ortUndDatumFehlt]) ++
   (if beglaubigungNoetig u && u.beglaubigung == .keine
     then [.unterschriftenNichtBeglaubigt] else []) ++
-  (if beglaubigungNoetig u && u.beglaubigung != .keine && !u.vermerkMitGeburtsdatum
+  (if beglaubigungNoetig u && u.beglaubigung != .keine && u.beglaubigung != .zeugen34 && !u.vermerkMitGeburtsdatum
     then [.beglaubigungsvermerkOhneGeburtsdatum] else []) ++
   (if u.liegenschaftBezeichnet then [] else [.liegenschaftNichtBezeichnet]) ++
   (if u.aufsandungserklaerung then [] else [.aufsandungserklaerungFehlt])
@@ -289,6 +368,14 @@ theorem jeder_mangel_verhindert :
       = [.liegenschaftNichtBezeichnet] ∧
     maengel { musterUrkunde with aufsandungserklaerung := false }
       = [.aufsandungserklaerungFehlt] := by
+  decide
+
+/-- § 31 Abs 1 und § 34: Das Geburtsdatum muss auch im gerichtlichen Vermerk stehen; bei Zeugen nach § 34 gibt es keinen
+    Beglaubigungsvermerk. -/
+theorem vermerk_nur_bei_beglaubigung :
+    maengel { musterUrkunde with beglaubigung := .gerichtlich, vermerkMitGeburtsdatum := false }
+      = [.beglaubigungsvermerkOhneGeburtsdatum] ∧
+    maengel { musterUrkunde with beglaubigung := .zeugen34, vermerkMitGeburtsdatum := false } = [] := by
   decide
 
 /-- Beispiele zu §§ 4, 8, 9: alle Ausgänge von `wirkung` und `eintragbar`. -/
