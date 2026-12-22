@@ -33,3 +33,7 @@ Geänderte Module samt Aufrufern mit `--wfail` gebaut; `check_sources.sh --ohne-
 --nur-fehler`, `stellen.py --streng`, `hash_gate.py`, `test_ris.py`, `test_gesetze.py` ohne Fehler. Mutation der geänderten
 Definitionen: `Uebergang1993BPGG` 12 von 12 gültigen getötet, `berechtigte` 5 von 5. Kein Gate, kein Vollbau, keine
 Rechtsprechung neu abgefragt.
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 26f123c5 (main bis f21d9306): alle 18 Prüfungen grün, darunter 31 Negativkontrollen; 491 s.
