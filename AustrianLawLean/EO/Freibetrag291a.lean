@@ -119,6 +119,7 @@ Das Modul `Freibetrag291a` bildet §§ 291a bis 291c EO in Definitionen und Sät
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = ‚besteht‘; ‚nur‘ und ‚erst‘ = notwendige Bedingung; ‚auf Antrag‘ = notwendige Bedingung (wie in `Zusammenrechnung292`); Schweigen = ‚nicht geregelt‘.
 * Beträge in Cent; der Richtsatz ist Eingabe (wie in `Existenzminimum`). Die Rundungen nach § 291a Abs 4 und 5 sind hier Lesarten (`Rundung291a`, `Tagesteil291a`; Unterschied bis 4 Euro im Monat, `grundbetrag291a_rundung`). § 291b (`freibetragNach291b`, `verteilung291b`) und die Folgemodule rechnen dagegen über `Existenzminimum.freibetrag` mit der dort fest gewählten Rundung (Abschnitt ‚Annahmen (Rundung …)‘ in `Existenzminimum`: je Person, 30. Teil auf Cent, also die Lesarten `jePerson` und `aufCent`); an Cent-Grenzen kann das Ergebnis von dieser Wahl abhängen. Die Art des Anspruchs, Zahlungen, Erlag, Anträge, die Exekutionsart und die neuerliche Bewilligung sind Tatsachen; die sonstige Bescheinigung ist Wertung.
 * Unmögliche Eingaben ergeben `none`: mehr führende als Unterhaltsberechtigte (`freibetragNach291b`, `verteilung291b`), ein gedeckter Teil über der Forderung (`zahlung291b`).

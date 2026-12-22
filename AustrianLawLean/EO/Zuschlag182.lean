@@ -218,6 +218,7 @@ Das Modul `Zuschlag182` bildet §§ 182 bis 187a EO in Definitionen und Sätzen 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚nur‘, ‚kein Bedacht‘, ‚nicht zu versagen‘, ‚nicht berechtigt‘, ‚nicht aufzuheben‘ und ‚keine Rückabwicklung‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Anwesenheit, Widerspruch, Termin, Zustellung, Rechtskraft, Erscheinen, Beseitigung, Grundverkehr, Antrag, Aufhebung und Zeitpunkte des Einlangens sind Tatsachen; Begründetheit, Zulässigkeit des Anbots, eigenes Recht, Beeinträchtigung, Wirksamkeitsvoraussetzung, die Voraussetzungen des § 187a und die Erforderlichkeit weiterer Verfügungen sind Wertungen.
 * Tage als `KalenderTag`. Fristberechnung: der Tag des Termins bzw. des Fristbeginns zählt nicht; Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO; die Frist des anwesenden Rekurrenten über `Rekurs65.rekursRechtzeitig65` (Rechtsprechungs-Sicht, ohne Antrag auf Beigebung eines Rechtsanwalts).

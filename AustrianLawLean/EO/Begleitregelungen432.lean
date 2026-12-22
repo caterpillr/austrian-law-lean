@@ -69,6 +69,7 @@ Das Modul `Begleitregelungen432` bildet §§ 432, 435, 436 und 437 EO in Definit
 
 **Annahmen:**
 
+* **Übergangsrecht:** §§ 435 bis 437 gelten seit 1. Juli 2021 ohne weitere Voraussetzung (§ 502 Abs 6 Satz 1 EO, `Uebergang502`); gefragt ist nach einem Tag danach. § 432 hat die Gesamtreform 2021 nicht geändert. Im Vergleich mit § 5a ist der Exekutionsantrag nach dem 30. Juni 2021 eingelangt (§ 502 Abs 1 Satz 2).
 * Die Rechtsnatur ‚aus dem Verhältnis‘, ‚gegenstandslos‘, ‚leicht und sicher‘ und die Zweckmäßigkeit sind Wertungen als Eingabe.
 * Das Ende der Leistungsfrist eines Zahlungsauftrags (§ 436 Abs 2) ist Eingabe; ob es an freien Tagen verschoben wird, entscheidet das Modul nicht.
 
@@ -336,7 +337,7 @@ theorem ueberweisung437_beispiele :
 theorem ueberweisung437_und_5a :
     ueberweisungBeweglich437 (kt 2027 1 1) (kt 2026 6 1) none true .nein { wohnsitze := [7] } (.sache 3) 7 = some .besteht ∧
     ueberweisungBeweglich437 (kt 2027 1 1) (kt 2026 6 1) none true .nein { wohnsitze := [7] } (.sache 3) 3 = some .nichtGeregelt ∧
-    ueberweisung5a .geldforderungBeweglichesVermoegen .verteilungEinesErzieltenErloeses 3 { wohnsitze := [7] } false .ja 7 =
+    ueberweisung5a (kt 2026 6 1) .geldforderungBeweglichesVermoegen .verteilungEinesErzieltenErloeses 3 { wohnsitze := [7] } false .ja 7 =
       .ausgeschlossen := by decide +kernel
 
 end AustrianLawLean.EO.Begleitregelungen432

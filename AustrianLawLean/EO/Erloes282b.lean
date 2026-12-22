@@ -160,6 +160,7 @@ Das Modul `Erloes282b` bildet §§ 282b bis 288 EO in Definitionen und Sätzen a
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚nur auf Anmelden‘ (§ 286a Abs 3 Satz 4, Abs 4 Satz 2) = notwendige Bedingung; ‚bei sonstigem Ausschlusse‘ und ‚nichts‘ (§ 288 Satz 3) = `ausgeschlossen`, als Sperre ‚darf nicht‘; Schweigen des Textes, ‚sofern nicht‘ und Fälle außerhalb des Tatbestands = ‚nicht geregelt‘. Bei `vorgehen286` heißt `ausgeschlossen` nur ‚geht nicht vor‘.
 * Beträge in Cent. Pfandrecht, betreibende Gläubiger, Kosten, Anmeldung, Urkunden, Hindernisse, Mitteilungen und Anfragen sind Tatsachen; die Verjährung der Zinsen ist eine Wertung.
 * Unmögliche Eingaben ergeben `none`: eine Zahlung vor der Versteigerung (`verzugszinsen282b`), mehr ausgefolgt als geschuldet (`tilgung283`), eine Tagsatzung vor ihrer Anberaumung (`betragNach285`, `betrag285`), eine Äußerung oder Antwort vor der Zustellung oder Anfrage (`ausfolgung286a`, `verwendung286a`); `ladungGlaeubiger285` und `ersatz288` geben `none` wie `Pfaendung253.erloeschen256` und `Kosten74.erloschen74`. Mögliche Nullfälle (Kosten über dem Erlös in `betrag282b`, `uebergabe283` und `rest284`) sind im Docstring genannt.

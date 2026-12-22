@@ -222,6 +222,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 370 (56 T
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * ‚kann … bewilligt werden, wenn … glaubhaft gemacht wird‘ (§ 370) ist mit § 371a (‚die im § 370 geforderte Bescheinigung‘) als notwendige Bedingung gerechnet; ‚ist … zu bewilligen‘ (§§ 371, 373) als Pflicht.
 * Beträge in Cent. Die Leistungsfrist, die Zustellung und der Stand der Rechtsmittel sind Tatsachen der Eingabe.
 * Der Zeitraum des Jahres in § 372 grenzt Beträge ab und ist keine Frist für eine Handlung; ein Ende an einem freien Tag verschiebt sich nicht.

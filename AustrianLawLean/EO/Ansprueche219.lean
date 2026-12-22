@@ -172,6 +172,7 @@ Das Modul `Ansprueche219` bildet §§ 219 bis 223 EO in Definitionen und Sätzen
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Rechtsfolge = `besteht`; ‚kann … begehren‘, ‚kann sich … einverstanden erklären‘ = Befugnis (`besteht`); Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent, Zinssätze in Basispunkten (§ 219) oder Promille (§ 223). Art der Forderung, Verzinslichkeit, Zinsenbezug, Anmerkung, Antrag, vorzeitige Löschung und Gegenstand sind Tatsachen; ‚tunlich‘, die Eignung der Sicherheit und die Verweigerung sind Wertungen.
 * Die Stufen der Ausfälle und die von der Simultanhypothek genommenen Beträge je Masse sind Eingabe (aus `Rang215.verteilung216` je Masse).

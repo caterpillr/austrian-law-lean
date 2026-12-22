@@ -161,6 +161,8 @@ Hängt das Ergebnis an einer offenen Wertung, liefern die Funktionen `offen`, ni
   `true` = permissiv für den Antragsteller, ein Antrag wird angenommen).
 * Pflichtparameter ohne Voreinstellung: `beratungAuftragbar` (`schonTeilgenommen`).
 
+**Annahme (Übergangsrecht):** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
+
 ## Nicht modelliert
 
 * Die Unzumutbarkeit des Zusammenlebens oder Zusammentreffens, die Erheblichkeit der Beeinträchtigung

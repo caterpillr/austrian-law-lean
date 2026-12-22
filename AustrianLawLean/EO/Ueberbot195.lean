@@ -164,6 +164,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 195 (11 Treffer, alle geles
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung wie `EO.Termin177`: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ausdrücklich verneint (‚unzulässig‘, ‚ohne Verbesserungsauftrag‘, ‚nicht mehr‘, ‚zurückzuweisen‘) = `ausgeschlossen`; Norm schweigt = ‚nicht geregelt‘; ‚kann … wenn‘ und ‚wird wirksam, wenn‘ ohne Umkehrschluss.
 * Beträge in Cent; der Schätzwert der Liegenschaft und des Zubehörs als eine Zahl; der Zeitpunkt des Einlangens eines Überbots als Zahl (früher ist kleiner); Tage als `KalenderTag`.
 

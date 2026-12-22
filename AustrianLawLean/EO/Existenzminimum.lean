@@ -86,6 +86,8 @@ Sonderzahlungen im Jahr prüft der Aufrufer.
 * **Über der Höchstberechnungsgrundlage zur Gänze pfändbar (`ueber_hoechstgrenze_ganz_pfaendbar`):** Auf
   oder über dem Vierfachen des Richtsatzes (auf 20 Euro abgerundet) ist jeder weitere Euro voll pfändbar.
 
+**Annahme (Übergangsrecht):** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
+
 **Annahmen (Rundung, vom Gesetz nicht eindeutig geregelt):** (1) Beträge in ganzen Cent; der 30. Teil
 des Richtsatzes bei täglicher oder wöchentlicher Leistung wird auf Cent abgerundet. (2) Der
 Unterhaltsgrundbetrag wird je Person auf volle Euro abgerundet (n mal der abgerundete Betrag), der

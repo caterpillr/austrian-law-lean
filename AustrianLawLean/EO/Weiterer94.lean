@@ -58,6 +58,7 @@ Keine Spannung mit Rechtsprechung: Zu § 95 ist nichts verzeichnet; die zwei Rec
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚jedenfalls … aufrecht‘ (§ 95 Abs 1 Satz 2) und ‚erst nach‘ (§ 95 Abs 3) = `ausgeschlossen` im Gegenfall; Norm schweigt = ‚nicht geregelt‘.
 * Tage als `KalenderTag`; Beträge in Cent.
 

@@ -1,6 +1,7 @@
 import AustrianLawLean.EO.Forderungen289
 import AustrianLawLean.EO.Unpfaendbar250
 import AustrianLawLean.EO.Existenzminimum
+import AustrianLawLean.EO.Uebergang502
 
 /-!
 # Einstweilige Verfügungen: Zulässigkeit und Gefährdung (§§ 378, 378a, 380 und 381 EO)
@@ -129,6 +130,7 @@ Unter § 379 gefunden, aber für diese Bestimmungen von Bedeutung:
 
 **Annahmen:**
 
+* **Übergangsrecht:** §§ 378 bis 402 gelten in der geltenden Fassung nur, wenn der Antrag auf die einstweilige Verfügung nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 7 EO, `Uebergang502`). `erlassen378` und `verfuegung378Nach` prüfen das, die übrigen Funktionen setzen es voraus. Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚kann‘ und ‚können‘ = Befugnis (‚besteht‘); ‚auf Antrag‘ = notwendig (ohne Antrag ausgeschlossen, soweit § 378a nichts anderes sagt); ‚können … wenn‘ = hinreichend, sonst nicht geregelt; ‚können … nicht getroffen werden‘ = ausgeschlossen; ‚wird … nicht ausgeschlossen‘ = kein Hindernis. In `hindernis378Nach` heißt ‚ausgeschlossen‘, dass der Einwand ausgeschlossen ist, in `sperre380Nach`, dass die Verfügung den Gegenstand nicht treffen kann.
 * Zeitpunkt, Verfahrensart, Antrag, Zweck, Vollstreckungsstaat und Art des Anspruchs sind Tatsachen oder feststehende Einordnungen; ob eine Gefahr aus konkreten Umständen folgt und ob die Verfügung die Entscheidung vorwegnimmt, sind Wertungen.
 * ‚wenn die Entscheidung in Staaten vollstreckt werden müsste‘: Eingabe ist der Staat, in dem vollstreckt werden muss; kann im Inland vollstreckt werden, ist das Inland einzugeben.
@@ -139,6 +141,8 @@ Unter § 379 gefunden, aber für diese Bestimmungen von Bedeutung:
 `tools/mutiere.py` (22. Dezember 2026): 62 Mutanten, 50 gültig, 43 getötet, 7 überlebt, 12 ungültig (Fehler in einer Definition). Die sieben Überlebenden vertauschen je zwei Argumente einer symmetrischen Verknüpfung (`zusammen378`, zweimal `beide5b`, `Wertung.oder` dreimal, `Wertung.und`) und sind gleichwertig.
 
 Neun Handmutanten auf einer Kopie, alle getötet: die drei Zweige von `zweck378Nach` (ohne gültigen Werkzeug-Mutanten, `zweck378_sichten`), die beiden Zweige von `amtswegig378a` für Einschränken und Aufheben (`amtswegig378a_aendern`), der Ausschluss bei Betagtheit und das offene Eventualbegehren in `hindernis378Nach` (`hindernis378_nie`), `anderer381` nur mit der Wortlautsicht (`anderer381_vorgriff`) und Unionsrecht als ungesichert in `ungesichert378` (`anderer381_vorbringen`).
+
+Übergangsrecht ergänzt (22. Dezember 2026), nur `erlassen378`, `verfuegung378Nach`: 3 Mutanten, 3 gültig, 2 getötet, 1 überlebt, 0 ungültig. Überlebende gleichwertig (vertauschte Argumente von `zusammen378`). Zwei Handmutanten am Stichtag: getötet.
 
 ## Nicht modelliert
 
@@ -153,12 +157,14 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EO.Verfuegung378
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b beide5b)
 open AustrianLawLean.EO.Forderungen289 (Leistung290 Forderung290 unpfaendbar290)
 open AustrianLawLean.EO.Unpfaendbar250 (Sache250 unpfaendbar250)
 open AustrianLawLean.EO.Existenzminimum (Zeitraum)
+open AustrianLawLean.EO.Uebergang502 (verfuegung502 alterAntrag502)
 
 /-! ## Gemeinsame Typen und Bausteine -/
 
@@ -240,12 +246,12 @@ def amtswegig378a (v : Verfahren378a) (m : Massnahme378a) (z : Zeitpunkt378) : A
   | _, .erlassen => .ausgeschlossen
   | _, _ => .nichtGeregelt
 
-/-- **§ 378 Abs 1 mit § 378a (Befugnis):** Kann das Gericht zu dieser Zeit in diesem Verfahren eine einstweilige Verfügung erlassen? Vor und während des Rechtsstreits und während des Exekutionsverfahrens; zu einer anderen Zeit sagt Abs 1 nichts. ‚auf Antrag‘: ohne Antrag nur, was `amtswegig378a` erlaubt.
+/-- **§ 378 Abs 1 mit § 378a (Befugnis):** Kann das Gericht zu dieser Zeit in diesem Verfahren eine einstweilige Verfügung erlassen? Vor und während des Rechtsstreits und während des Exekutionsverfahrens; zu einer anderen Zeit sagt Abs 1 nichts. ‚auf Antrag‘: ohne Antrag nur, was `amtswegig378a` erlaubt. `antrag` ist der Tag, an dem der Antrag eingelangt ist (`none`: kein Antrag); bis 30. Juni 2021 gilt altes Recht, ‚nicht geregelt‘ (§ 502 Abs 7).
     * @key p378/abs1
     * @key p378a/t1 -/
-def erlassen378 (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Bool) : Ausgang :=
-  zusammen378 (if antrag then .besteht else amtswegig378a v .erlassen z)
-    (if z = .sonst then .nichtGeregelt else .besteht)
+def erlassen378 (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Option KalenderTag) : Ausgang :=
+  verfuegung502 antrag (zusammen378 (if antrag.isSome then .besteht else amtswegig378a v .erlassen z)
+    (if z = .sonst then .nichtGeregelt else .besteht))
 
 /-- Wozu die Verfügung dienen soll (§ 378 Abs 1). -/
 inductive Zweck378 where
@@ -287,11 +293,11 @@ def hindernis378Nach (s : Sicht5b) (st : Stand378) : Ausgang :=
   | .eventual _, .wortlaut => .offen
   | .eventual aus, .rechtsprechung => if aus then .nichtGeregelt else .ausgeschlossen
 
-/-- **§ 378 Abs 1 mit § 378a (je Sicht, Befugnis):** Kann das Gericht die Verfügung treffen, wenn die Gefährdung (Ausgang nach § 379, etwa `Geldsicherung379`, oder nach § 381, `anderer381Nach`) sie trägt? Zeitpunkt, Antrag, Zweck und Gefährdung müssen zusammentreffen. Die Bescheinigung des Anspruchs (§§ 389, 390) ist nicht geprüft.
+/-- **§ 378 Abs 1 mit § 378a (je Sicht, Befugnis):** Kann das Gericht die Verfügung treffen, wenn die Gefährdung (Ausgang nach § 379, etwa `Geldsicherung379`, oder nach § 381, `anderer381Nach`) sie trägt? Zeitpunkt, Antrag, Zweck und Gefährdung müssen zusammentreffen. Die Bescheinigung des Anspruchs (§§ 389, 390) ist nicht geprüft. `antrag` ist der Tag, an dem der Antrag eingelangt ist (`none`: kein Antrag); bis 30. Juni 2021 gilt altes Recht, ‚nicht geregelt‘ (§ 502 Abs 7).
     * @key p378/abs1
     * @key p378a/t1 -/
-def verfuegung378Nach (s : Sicht5b) (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Bool) (zweck : Zweck378) (gefaehrdung : Ausgang) : Ausgang :=
-  zusammen378 (zusammen378 (erlassen378 z v antrag) (zweck378Nach s zweck)) gefaehrdung
+def verfuegung378Nach (s : Sicht5b) (z : Zeitpunkt378) (v : Verfahren378a) (antrag : Option KalenderTag) (zweck : Zweck378) (gefaehrdung : Ausgang) : Ausgang :=
+  verfuegung502 antrag (zusammen378 (zusammen378 (erlassen378 z v antrag) (zweck378Nach s zweck)) gefaehrdung)
 
 /-! ## Der Exekution entzogene Ansprüche und Rechte (§ 380) -/
 
@@ -435,11 +441,11 @@ def unwiederbringlich381 (nachteil nichtRueckfuehrbar ersatzUneinbringlich ersat
 
 /-- **§§ 378 und 378a (Beispiele):** Auf Antrag vor und während des Rechtsstreits und im Exekutionsverfahren, zu anderer Zeit ungeregelt. Ohne Antrag im streitigen und im Antragsverfahren nicht, im amtswegigen Außerstreitverfahren schon (vor der Einleitung offen). -/
 theorem erlassen378_beispiele :
-    erlassen378 .vorRechtsstreit .streitig true = .besteht ∧ erlassen378 .imRechtsstreit .streitig true = .besteht ∧
-    erlassen378 .imExekutionsverfahren .streitig true = .besteht ∧ erlassen378 .sonst .streitig true = .nichtGeregelt ∧
-    erlassen378 .imRechtsstreit .streitig false = .ausgeschlossen ∧ erlassen378 .imRechtsstreit .ausserStreitAntrag false = .ausgeschlossen ∧
-    erlassen378 .imRechtsstreit .ausserStreitAmtswegig false = .besteht ∧ erlassen378 .vorRechtsstreit .ausserStreitAmtswegig false = .offen ∧
-    erlassen378 .vorRechtsstreit .ausserStreitAmtswegig true = .besteht := by decide
+    erlassen378 .vorRechtsstreit .streitig (some (kt 2026 3 2)) = .besteht ∧ erlassen378 .imRechtsstreit .streitig (some (kt 2026 3 2)) = .besteht ∧
+    erlassen378 .imExekutionsverfahren .streitig (some (kt 2026 3 2)) = .besteht ∧ erlassen378 .sonst .streitig (some (kt 2026 3 2)) = .nichtGeregelt ∧
+    erlassen378 .imRechtsstreit .streitig none = .ausgeschlossen ∧ erlassen378 .imRechtsstreit .ausserStreitAntrag none = .ausgeschlossen ∧
+    erlassen378 .imRechtsstreit .ausserStreitAmtswegig none = .besteht ∧ erlassen378 .vorRechtsstreit .ausserStreitAmtswegig none = .offen ∧
+    erlassen378 .vorRechtsstreit .ausserStreitAmtswegig (some (kt 2026 3 2)) = .besteht := by decide
 
 /-- **§ 378a (Einschränken und Aufheben):** Von Amts wegen im amtswegigen Außerstreitverfahren zu jeder Zeit; für andere Verfahren sagen §§ 378 und 378a dazu nichts. -/
 theorem amtswegig378a_aendern (z : Zeitpunkt378) :
@@ -447,26 +453,35 @@ theorem amtswegig378a_aendern (z : Zeitpunkt378) :
     amtswegig378a .streitig .aufheben z = .nichtGeregelt ∧ amtswegig378a .ausserStreitAntrag .einschraenken z = .nichtGeregelt := by
   cases z <;> decide
 
+/-- **Grenze des § 502 Abs 7:** Antrag vom 30. Juni 2021 ‚nicht geregelt‘ (auch bei zwecklosem Antrag, den die Rechtsprechung sonst ausschließt), vom 1. Juli 2021 Befugnis. Von Amts wegen ohne Antrag bleibt es beim Ergebnis des § 378a. -/
+theorem verfuegung378_stichtag :
+    erlassen378 .imRechtsstreit .streitig (some (kt 2021 6 30)) = .nichtGeregelt ∧ erlassen378 .imRechtsstreit .streitig (some (kt 2021 7 1)) = .besteht ∧
+    verfuegung378Nach .rechtsprechung .imRechtsstreit .streitig (some (kt 2021 6 30)) .sicherung .besteht = .nichtGeregelt ∧
+    verfuegung378Nach .rechtsprechung .imRechtsstreit .streitig (some (kt 2021 7 1)) .sicherung .besteht = .besteht ∧
+    verfuegung378Nach .rechtsprechung .imRechtsstreit .streitig (some (kt 2021 6 30)) .zwecklos .besteht = .nichtGeregelt ∧
+    verfuegung378Nach .rechtsprechung .imRechtsstreit .streitig (some (kt 2021 7 1)) .zwecklos .besteht = .ausgeschlossen ∧
+    verfuegung378Nach .wortlaut .imRechtsstreit .ausserStreitAmtswegig none .sicherung .besteht = .besteht := by decide
+
 /-- **§ 378 Abs 1 (für alle Sichten, Zeitpunkte, Zwecke und Gefährdungen):** Ohne Antrag gibt es außerhalb der von Amts wegen einleitbaren Außerstreitverfahren keine einstweilige Verfügung. -/
 theorem verfuegung378_ohne_antrag (s : Sicht5b) (z : Zeitpunkt378) (v : Verfahren378a) (w : Zweck378) (g : Ausgang)
-    (h : v ≠ .ausserStreitAmtswegig) : verfuegung378Nach s z v false w g = .ausgeschlossen := by
+    (h : v ≠ .ausserStreitAmtswegig) : verfuegung378Nach s z v none w g = .ausgeschlossen := by
   cases v
-  · cases z <;> simp [verfuegung378Nach, erlassen378, amtswegig378a, zusammen378]
+  · cases z <;> simp [verfuegung378Nach, erlassen378, verfuegung502, alterAntrag502, amtswegig378a, zusammen378]
   · exact absurd rfl h
-  · cases z <;> simp [verfuegung378Nach, erlassen378, amtswegig378a, zusammen378]
+  · cases z <;> simp [verfuegung378Nach, erlassen378, verfuegung502, alterAntrag502, amtswegig378a, zusammen378]
 
 /-- **§ 378 Abs 1 (Zweck, Sichten):** Eine zwecklose Verfügung und eine Verfügung gegen eine rechtskräftige Aufschiebung schließt nur die Rechtsprechung aus. -/
 theorem zweck378_sichten :
-    verfuegung378Nach .wortlaut .imRechtsstreit .streitig true .sicherung .besteht = .besteht ∧
-    verfuegung378Nach .rechtsprechung .imRechtsstreit .streitig true .sicherung .besteht = .besteht ∧
-    verfuegung378Nach .wortlaut .imRechtsstreit .streitig true .zwecklos .besteht = .nichtGeregelt ∧
-    verfuegung378Nach .rechtsprechung .imRechtsstreit .streitig true .zwecklos .besteht = .ausgeschlossen ∧
-    verfuegung378Nach .wortlaut .imExekutionsverfahren .streitig true .gegenAufschiebung .besteht = .nichtGeregelt ∧
-    verfuegung378Nach .rechtsprechung .imExekutionsverfahren .streitig true .gegenAufschiebung .besteht = .ausgeschlossen ∧
-    verfuegung378Nach .wortlaut .imRechtsstreit .streitig true .sicherung .offen = .offen ∧
-    verfuegung378Nach .wortlaut .imRechtsstreit .streitig true .sicherung .nichtGeregelt = .nichtGeregelt ∧
-    verfuegung378Nach .wortlaut .vorRechtsstreit .ausserStreitAmtswegig false .sicherung .nichtGeregelt = .nichtGeregelt ∧
-    verfuegung378Nach .wortlaut .vorRechtsstreit .ausserStreitAmtswegig false .sicherung .besteht = .offen := by decide
+    verfuegung378Nach .wortlaut .imRechtsstreit .streitig (some (kt 2026 3 2)) .sicherung .besteht = .besteht ∧
+    verfuegung378Nach .rechtsprechung .imRechtsstreit .streitig (some (kt 2026 3 2)) .sicherung .besteht = .besteht ∧
+    verfuegung378Nach .wortlaut .imRechtsstreit .streitig (some (kt 2026 3 2)) .zwecklos .besteht = .nichtGeregelt ∧
+    verfuegung378Nach .rechtsprechung .imRechtsstreit .streitig (some (kt 2026 3 2)) .zwecklos .besteht = .ausgeschlossen ∧
+    verfuegung378Nach .wortlaut .imExekutionsverfahren .streitig (some (kt 2026 3 2)) .gegenAufschiebung .besteht = .nichtGeregelt ∧
+    verfuegung378Nach .rechtsprechung .imExekutionsverfahren .streitig (some (kt 2026 3 2)) .gegenAufschiebung .besteht = .ausgeschlossen ∧
+    verfuegung378Nach .wortlaut .imRechtsstreit .streitig (some (kt 2026 3 2)) .sicherung .offen = .offen ∧
+    verfuegung378Nach .wortlaut .imRechtsstreit .streitig (some (kt 2026 3 2)) .sicherung .nichtGeregelt = .nichtGeregelt ∧
+    verfuegung378Nach .wortlaut .vorRechtsstreit .ausserStreitAmtswegig none .sicherung .nichtGeregelt = .nichtGeregelt ∧
+    verfuegung378Nach .wortlaut .vorRechtsstreit .ausserStreitAmtswegig none .sicherung .besteht = .offen := by decide
 
 /-- **§ 378 Abs 2 (für alle Sichten und Ansprüche):** Für keinen Stand des Anspruchs steht fest, dass er der Verfügung entgegensteht. -/
 theorem hindernis378_nie (s : Sicht5b) (st : Stand378) : hindernis378Nach s st ≠ .besteht := by

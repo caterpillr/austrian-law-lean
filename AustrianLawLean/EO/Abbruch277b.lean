@@ -120,6 +120,7 @@ Das Modul `Abbruch277b` bildet §§ 277b, 278, 278a, 279 und 279a EO in Definiti
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚nur‘ und ‚erst‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`, sonst ‚nicht geregelt‘); ‚nicht zugelassen‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘. Für `saeumig278` heißt `besteht`: säumig.
 * Beträge in Cent. Ort, Gebote, Anbote, Zahlungen, Tage, Ersuchen, Aufforderungen, Bekanntgabe und Umzug sind Tatsachen; ‚sofort‘, ‚unverzüglich‘, ‚tunlich‘, ‚zumutbare Erhebungen‘ und ‚genügend entschuldigt‘ sind Wertungen.
 * Der Widerspruch Dritter ist die Einstellung oder Aufschiebung aus § 37 (`Einstellung148.Grund150.p37`).

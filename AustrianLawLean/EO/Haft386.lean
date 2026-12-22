@@ -50,6 +50,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 386 (2 Treffer, beide geles
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚darf nur … wenn‘ = notwendig (erfüllt: ‚nicht geregelt‘); ‚darf nur die Verhaftung und Anhaltung stattfinden‘ = andere Mittel ausgeschlossen; ‚weder … noch‘ = Verbot; ‚kann vollzogen werden‘ = Befugnis (ohne ihre Voraussetzungen gilt § 360 Abs 1: nur im Haftlokal); ‚hat selbst zu tragen‘ = Pflicht.
 * Flucht, Fluchtverdacht, Besorgnis, Gefährdung des Zwecks sind Wertungen; Dienststand, Ansuchen, Ort und rechtzeitiger Erlag Tatsachen.
 

@@ -199,6 +199,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 140 (28 Treffer; nur die er
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung wie `EO.Versteigerung133`: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ausdrücklich verneint (‚nur‘, ‚entfällt‘, ‚erforderlich‘ fehlt) = `ausgeschlossen`; Norm schweigt = ‚nicht geregelt‘.
 * Tage als `KalenderTag`; die Fristen des § 144 und des § 146 Abs 2 wie § 56 (Tag der Zustellung oder Bekanntgabe zählt nicht, Ende an einem freien Tag zwischen keiner Verschiebung und § 126 Abs 2 ZPO offen).
 

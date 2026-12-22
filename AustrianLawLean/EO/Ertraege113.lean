@@ -172,6 +172,7 @@ Das Modul `Ertraege113` bildet §§ 113, 114, 115, 119, 120 und 121 EO in Defini
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚nur insoweit zulässig‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚erfasst … nicht‘ = `ausgeschlossen`; ‚in der Regel‘ ist kein ‚nur‘; ‚insbesondere‘ und das Schweigen des Textes = ‚nicht geregelt‘ oder `offen`.
 * Beträge in Cent, die Regelentlohnung in Hundertstel Cent; Tage als `KalenderTag`; Zeitpunkte der Anmerkung, Pfändung, Übertragung, Übergabe und Fälligkeit der Erträge im Maß der Anmerkung (wie `Wirkung102`). Zählweise der Jahre: Jahrestag mit `Datum.plusJahre` (29. Februar wird zum 28.), genau am Jahrestag `offen`; ‚während der Zwangsverwaltung‘ beginnt mit der Bewilligung und endet mit ihrem Ende (Eingabe).
 * Tatsachen: Bruttobetrag, Beträge, Zeitpunkte, Bestimmung des Erlags, Vereinbarung vor der Bewilligung, Raten, Ränge, Ersichtlichmachung. Wertungen: Nutzung durch Vermietung, außergewöhnliche Umstände, Gebühren des Ertrags, Ansehung der Versicherung, Erhaltung, unangefochten, sichergestellt, unbestrittener Vorrang, unanfechtbar, Verbindung mit der Verwaltung, Entstehung aus der Geschäftsführung.

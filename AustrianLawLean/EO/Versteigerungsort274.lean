@@ -125,6 +125,7 @@ Das Modul `Versteigerungsort274` bildet §§ 274 bis 274e EO in Definitionen und
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`); ‚nur‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚ist kein … zu bestellen‘, ‚dürfen … nicht‘, ‚ausgeschlossen‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘. Wo `ausgeschlossen` ‚keine Pflicht‘ heißt (§ 274c Abs 1 Satz 2, § 274d Abs 1 Satz 2), sagt es der Docstring.
 * Beträge in Cent. Ort, Plattform, Sprengel (Nummern), Ort des Gerichts, Kundmachung, Antrag, Übergaben, Heranziehung eines Frachtführers, Fehlen und Mängel, Beilagen und Tage sind Tatsachen; die Merkmale des Abs 3, die Gegenstände des Abs 2 Z 2, ‚wertvoll‘, ‚offenkundig‘, die fragliche Einbringung, ‚zugleich möglich‘ und ‚ausstellbar‘ sind Wertungen.
 * Erlös und Kosten sind die voraussichtlichen Beträge (‚voraussichtlich‘, ‚zu erwarten‘); die Rechnung allein macht nichts offenkundig.

@@ -83,6 +83,7 @@ Das Modul `Zahlungsvereinbarung45a` bildet §§ 45a und 46 in Definitionen und S
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = `besteht`, ausdrücklich ausgeschlossen (‚erst nach Ablauf‘, ‚ohne Auferlegung‘, ‚nur dann‘) = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘. Ob eine Zahlungsvereinbarung getroffen wurde, ob der Gläubiger zustimmt und ob der Grund nachgewiesen ist, sind Wertungen der Eingabe.
 * Tage als `KalenderTag`; Monate und Jahre mit `Datum.plusMonate` und `Datum.plusJahre` (Klemmregel am Monatsende). Ein Tag vor dem Einlangen des Aufschiebungsantrags gibt `none`.
 * § 45a Abs 2 Satz 1 ersetzt nur die Zahlungsvereinbarung; Antrag oder Zustimmung des Gläubigers bleiben Voraussetzung (`aufschiebungDurchBehoerde45a`). Die drei Monate des Abs 1 Satz 2 gelten für Abs 2 nicht; dort gelten Satz 2 und 3.
