@@ -85,6 +85,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 349 (81 T
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = ‚besteht‘; ‚nur dann …, wenn‘, ‚auf Verfügung‘, ‚nach vorgängiger Androhung‘ als notwendige Bedingung (fehlt sie, ‚ausgeschlossen‘); ‚wenn‘ und Schweigen = ‚nicht geregelt‘.
 * Anwesende Personen, Verwahrung, Verfügung, Bereitstellung, Bekanntheit und geltend gemachte Rechte sind Tatsachen; Erforderlichkeit, Säumnis und mögliche Ansprüche sind Wertungen ohne Voreinstellung.
 * Die Androhung ist die letzte vor dem Verkauf; eine zu frühe wird durch eine spätere ersetzt, indem deren Tag eingegeben wird. Tage ohne Uhrzeit.

@@ -55,6 +55,7 @@ Keine.
 * Anwaltliche Vertretung beim Ordinationsantrag vor dem OGH: nach dem Wortlaut der §§ 422 bis 424 nicht geregelt, nach der Rechtsprechung nicht nötig (`anwaltspflicht422_sichten`).
 
 **Annahmen:**
+* **Übergangsrecht:** Die Gesamtreform 2021 hat diese Bestimmungen im Wortlaut nicht geändert, der Stichtag des § 502 Abs 1 EO (`Uebergang502`) ändert das Ergebnis also nicht. Angenommen ist, dass der das Verfahren einleitende Antrag nach dem 17. Jänner 2017 eingebracht wird (§ 498 Abs 1 EO).
 * Gerichte sind durch die Nummer ihres Sprengels bezeichnet; der Sprengel des Bezirksgerichts Innere Stadt Wien ist Eingabe. ‚Wohnsitz oder gewöhnlicher Aufenthalt‘ sind die Sprengel von `allgemeineGerichtsstaende` (§ 66 JN).
 * Der ‚Aufenthalt‘ des § 423 Abs 3 ist der gewöhnliche Aufenthalt (`Gerichtsstandslage.aufenthalte`); ob ein bloß vorübergehender genügt, sagt der Text nicht.
 * Beim Verfügungsverbot wird ein Konto mit einem Guthaben betrachtet; Beträge in Cent.

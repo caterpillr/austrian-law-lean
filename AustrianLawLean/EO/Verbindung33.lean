@@ -78,6 +78,7 @@ Das Modul `Verbindung33` bildet §§ 33 und 34 in Definitionen und Sätzen ab; a
 
 **Annahmen:**
 
+* **Übergangsrecht:** § 33 Abs 1 gilt auch für ältere Verfahren, wenn sie beim selben Gericht anhängig sind (§ 502 Abs 2 EO, `Uebergang502.verbindung502`), auch nach einer Überweisung nach § 502 Abs 4. Für § 33 Abs 2 ff und § 34 ist angenommen, dass der Exekutionsantrag nach dem 30. Juni 2021 bei Gericht eingelangt ist (§ 502 Abs 1 Satz 2). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = `besteht`; ausdrücklich ausgeschlossen (‚erst nach Durchführung der Räumung‘, ‚nur gegen die Erben‘, ‚nur wegen Nachlaßschulden‘) = `ausgeschlossen`; ‚Norm schweigt‘ = ‚nicht geregelt‘. ‚kann‘ in § 34 ist eine Befugnis.
 * Verpflichtete und Gerichte sind Nummern; ein Verfahren ohne Verpflichteten ist eine unmögliche Eingabe (`none`).
 * Tage als `KalenderTag`; die Reihenfolge innerhalb eines Tages ist keine Eingabe.

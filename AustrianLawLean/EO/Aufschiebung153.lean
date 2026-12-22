@@ -133,6 +133,7 @@ Das Modul `Aufschiebung153` bildet §§ 153 bis 158 EO in Definitionen und Sätz
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht` bei der Frage nach der Befugnis); ‚nur auf Antrag‘ und ‚bei sonstigem Ausschluss‘ = notwendige Bedingung (fehlt sie, `ausgeschlossen`); ‚möglich bis‘ = danach `ausgeschlossen`; ‚keinen Kostenersatz‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Pfändbarer Betrag im Jahr, Erträgnisse, Auslagen, Jahresleistung, Forderung samt Nebengebühren und die vorgehenden Ansprüche sind Eingaben (Prognosen); die Deckung durch gepfändete Objekte, die Vergeblichkeit der Kosten, die Merkmale des § 158 und der Wegfall seiner Voraussetzungen sind Wertungen. `Ertraege113.ueberschuss121` zieht die Auslagen mit natürlicher Subtraktion ab: übersteigen sie die Erträgnisse, ist der Überschuss null.
 * Tage als `KalenderTag`. Verständigung, Antrag, Schätzung, Einlangen, Beginn der Versteigerung und Rechtskraft der Klärung sind Tatsachen. Fristberechnung: Der Tag der Verständigung zählt nicht; Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO.

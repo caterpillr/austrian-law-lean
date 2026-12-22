@@ -697,7 +697,7 @@ theorem stichtag439_beispiel :
 
 /-- **Befund (§ 502 Abs 8):** Für jede Rechtshandlung, deren maßgeblicher Tag nicht nach dem 30. Juni 2021 liegt, ist das Ergebnis ‚nicht geregelt‘, gleich welcher Grund erfüllt ist und wann angefochten wird. -/
 theorem altfall439_nicht_geregelt (s : Sicht5b) (l : Lesart444) (g : Geschaeft439) (a : Anfechtung439) (t : KalenderTag) (r : Ausgang)
-    (ht : massgeblicherTag438 g.zeit = some t) (hs : Grundlagen.Datum.lt stichtag502 t.val = false)
+    (ht : massgeblicherTag438 g.zeit = some t) (hs : Uebergang502.nachStichtag502 t = false)
     (hr : anfechtbar439 s l g a = some r) : r = .nichtGeregelt := by
   have hv := altfall438_nicht_geregelt a.tag t g.zeit g.stand s g.handlung g.tauglich ht hs
   unfold anfechtbar439 at hr

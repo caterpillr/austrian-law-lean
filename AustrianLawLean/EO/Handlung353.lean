@@ -133,6 +133,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 353 (128 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Befugnis = ‚besteht‘; ‚auf Antrag‘ und ‚nur auf Antrag‘ = notwendige Bedingung (ohne Antrag ausgeschlossen); ‚Wenn …, ist …‘ = hinreichend, der Gegenfall ist nicht geregelt. Bei `ermaechtigung353`, `anhaltung354` und `schritt354` heißt ‚besteht‘ Pflicht des Gerichts, bei `vornahme353`, `vorauszahlung353`, `beginn354` und `stattdessen354` Befugnis, bei `kosten353` Ersatzpflicht. Bei `schritt354` heißt ‚ausgeschlossen‘ bei geänderter Sachlage nur, dass die Pflicht zu diesem Schritt nicht besteht.
 * Antrag, Gericht, Zeitpunkt, Stattgebung, Aufschiebung, Tage, Vornahme, Strafen in Cent und Haftdauern sind Tatsachen; Einordnung der Handlung, Inhalt des Antrags, Unmöglichkeit und geänderte Sachlage sind Wertungen des Einzelfalls.
 * Die gewährte Frist läuft ab der Zustellung der Verfügung (§ 125 ZPO über § 78 EO).

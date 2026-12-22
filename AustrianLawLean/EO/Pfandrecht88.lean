@@ -109,6 +109,7 @@ Abgefragt am 20. Dezember 2026, Justiz, mit Text: § 88 (41 Treffer; nur die ers
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚nur‘ (§ 91 Abs 2, § 92 Satz 1) = notwendige Bedingung (verfehlt `ausgeschlossen`, erfüllt ‚nicht geregelt‘); Norm schweigt = ‚nicht geregelt‘. Ordnungsvorschriften ohne Rechtsfolge (§ 89 Abs 3 Satz 1, § 92 Satz 2, § 93) sind Pflichten oder Listen fehlender Angaben, kein Ausschlussgrund.
 * Tage als `KalenderTag`; Ränge als Zeitpunkte des Einlangens (Zahl, wie `GBG.Rangordnung`); Beträge in Cent.
 

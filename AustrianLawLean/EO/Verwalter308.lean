@@ -98,6 +98,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 308 (146 
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Befugnis oder Pflicht = ‚besteht‘; ‚weder … befugt‘, ‚nicht entgegengestellt‘, ‚ohne Einfluss‘, ‚gilt nicht‘ = ‚ausgeschlossen‘; ‚bedarf der Zustimmung‘, ‚hat … vorauszugehen‘, ‚auf Antrag‘ als notwendige Bedingung; ‚bis zur Höhe‘ und ‚vier Wochen nicht überschreitend‘ = ‚ausgeschlossen‘ darüber; Schweigen = ‚nicht geregelt‘.
 * Tage als `KalenderTag`, Beträge in Cent. Rolle, Antrag, Zustimmung, Einvernehmung, Klage, Überweisung, Streitverkündung, Eintritt, Beitritt, Hinweis und Zustellungen sind Tatsachen; Rechtsbestand, Fälligkeit, rechtzeitige Zahlung, Angemessenheit der Frist und die Ersatzpflicht des Beklagten sind Wertungen oder Ausgänge als Eingabe.
 * Unmögliche Eingaben ergeben none: Eintritt vor der Zustellung der Streitverkündung, eine Frist von null Tagen, ein Eintritt über den eingeklagten Betrag.

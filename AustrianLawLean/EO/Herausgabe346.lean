@@ -97,6 +97,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 346 (33 T
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Zuständigkeit = ‚besteht‘; ‚nur dann …, wenn‘ und ‚auf Grund der Ermächtigung‘ als notwendige Bedingung (fehlt sie, ‚ausgeschlossen‘); ‚wenn‘ ohne ‚nur‘ und Schweigen = ‚nicht geregelt‘. In `beitragNach346` heißt ‚ausgeschlossen‘ bei der Lieferung: keine Pflicht, nicht: verboten.
 * Leistung, Auftrag, Gewahrsame, Auffinden, Angaben, Unterschrift, Überweisung und Ermächtigung sind Tatsachen; besonderer Fall und Eignung (§ 24), Glaubhaftmachung, Möglichkeit körperlicher Übergabe, Erkennbarkeit des Merkmals und Erforderlichkeit der Erklärung sind Wertungen ohne Voreinstellung.
 * Haft (§ 346a Abs 3 mit § 48): Grenzen und Zählweise am Ende der sechs Monate wie `Vermoegensverzeichnis47.haftAm48`; dort steht auch die Lesart zu § 361. An die Stelle des Vermögensverzeichnisses tritt die Vermögensangabe nach Abs 1.

@@ -2,13 +2,14 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.ABGB.Verwandtschaft
 import AustrianLawLean.ZPO.UebergangRegel
 import AustrianLawLean.EO.Zustaendigkeit5b
+import AustrianLawLean.EO.Uebergang502
 
 /-!
 # Anfechtung: Rechtshandlung, Wirkung, Rechtsnachfolger, nahe Angehörige (§ 438 EO)
 
 Die gemeinsamen Bausteine der §§ 438 bis 453: was eine anfechtbare Rechtshandlung ist (auch eine Unterlassung), wann die Anfechtung befriedigungstauglich ist, die relative Wirkung, die nach § 438 Satz 2 anzuwendenden §§ 36, 38 und 42 IO (hier nur gerechnet, soweit die EO sie anwendbar macht) und die nahen Angehörigen des § 32 IO als rechnende Funktion (mit § 43 EPG für eingetragene Partner). Außerdem der Typ der Kenntnis (`Kenntnis439`), den die §§ 439 und 447 brauchen. Seit BGBl. I Nr. 86/2021 (in Kraft seit 1. 7. 2021) steht die Anfechtung in der EO; davor die AnfO.
 
-**Übergangsrecht (§ 502 Abs 8 EO, `NOR40237142`):** Die §§ 438 ff gelten nur für Rechtshandlungen nach dem 30. Juni 2021. Für frühere Handlungen gilt weiter das alte Recht (AnfO, Folgerung aus dem Umkehrschluss; nicht modelliert), auch wenn erst heute angefochten wird. `voraussetzungen438` prüft das mit `nachStichtag502` und ergibt sonst ‚nicht geregelt‘. **Annahme für alle übrigen Funktionen dieses Moduls** (Rechtshandlung, Tauglichkeit, Wirkung, Rechtsnachfolger, Aufrechnung, nahe Angehörige): Die Rechtshandlung liegt nach dem 30. Juni 2021.
+**Übergangsrecht (§ 502 Abs 8 EO, `NOR40237142`):** Die §§ 438 ff gelten nur für Rechtshandlungen nach dem 30. Juni 2021. Für frühere Handlungen gilt weiter das alte Recht (AnfO, Folgerung aus dem Umkehrschluss; nicht modelliert), auch wenn erst heute angefochten wird. `voraussetzungen438` prüft das mit `uebergang438` (Stichtag in `Uebergang502`) und ergibt sonst ‚nicht geregelt‘. **Annahme für alle übrigen Funktionen dieses Moduls** (Rechtshandlung, Tauglichkeit, Wirkung, Rechtsnachfolger, Aufrechnung, nahe Angehörige): Die Rechtshandlung liegt nach dem 30. Juni 2021.
 
 Fassung: RIS, geltende Fassung vom 22. Dezember 2026, CC BY 4.0, EO (Gesetzesnummer `10001700`): § 438 (`NOR40233968`).
 
@@ -103,7 +104,7 @@ Wortlautvergleich zur Fortgeltung: § 1 AnfO stimmt mit § 438 Satz 1 überein b
 
 ## Befunde
 
-* Rechtshandlungen bis 30. Juni 2021 erfassen die §§ 438 ff nie, gleich wann angefochten wird (`altfall438_nicht_geregelt`, `stichtag502_beispiele`).
+* Rechtshandlungen bis 30. Juni 2021 erfassen die §§ 438 ff nie, gleich wann angefochten wird (`altfall438_nicht_geregelt`, `uebergang438_beispiele`).
 * Außerhalb eines Insolvenzverfahrens kann die Anfechtung nur bei Befriedigungstauglichkeit und bei einer Rechtshandlung im Sinn des § 36 IO durchdringen (`voraussetzungen438_gdw`, `untauglich438_ausgeschlossen`).
 * Gegenüber anderen als dem anfechtenden Gläubiger bleibt die Handlung wirksam (`relativ438`).
 * Gegen den Erben genügt, dass die Anfechtung gegen den Erblasser begründet ist (`erbe38_gdw`); gegen andere Nachfolger ist sie genau dann zulässig, wenn sie gegen den Vorgänger begründet ist und einer der drei Fälle vorliegt, sonst ausgeschlossen (`nachfolger38_nur`); beim nahen Angehörigen wirkt der dritte Fall, solange die Unkenntnis nicht bewiesen ist (`angehoeriger38_vermutung`).
@@ -119,7 +120,9 @@ Wortlautvergleich zur Fortgeltung: § 1 AnfO stimmt mit § 438 Satz 1 überein b
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. 12. 2026): 101 Mutanten, 83 gültig, 80 getötet, 3 überlebt, 18 ungültig. Die drei Überlebenden vertauschen die Operanden von `Wertung.oder` bzw. `Wertung.und` (in `rechtshandlung438`, `tauglich438`, `gegenNachfolger38`) und sind gleichwertig. `aufrechnung42` hat keinen gültigen Werkzeug-Mutanten; Handmutanten (alle gebrochen) decken `aufrechnung42_beispiele`, ebenso `lesart32_nur_beendet`, `sichten438_nur_antrag` und `erbe38_gdw`. Nach dem Review (22. 12. 2026) neu gerechnet; dazu 5 Handmutanten an den geänderten Stellen (`stichtag502`, `nachStichtag502`, `voraussetzungen438`), alle getötet.
+`tools/mutiere.py` (22. 12. 2026): 101 Mutanten, 83 gültig, 80 getötet, 3 überlebt, 18 ungültig. Die drei Überlebenden vertauschen die Operanden von `Wertung.oder` bzw. `Wertung.und` (in `rechtshandlung438`, `tauglich438`, `gegenNachfolger38`) und sind gleichwertig. `aufrechnung42` hat keinen gültigen Werkzeug-Mutanten; Handmutanten (alle gebrochen) decken `aufrechnung42_beispiele`, ebenso `lesart32_nur_beendet`, `sichten438_nur_antrag` und `erbe38_gdw`. Nach dem Review (22. 12. 2026) neu gerechnet; dazu 5 Handmutanten am Stichtag (heute in `Uebergang502`) und in `voraussetzungen438`, alle getötet.
+
+Übergangsrecht ergänzt (22. Dezember 2026), nur `uebergang438`, `voraussetzungen438`: 10 Mutanten, 4 gültig, 4 getötet, 0 überlebt, 6 ungültig. Zwei Handmutanten am Stichtag: getötet.
 
 ## Nicht modelliert
 
@@ -138,6 +141,7 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (folgeWenn)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b)
+open AustrianLawLean.EO.Uebergang502 (anwendbar502 nachStichtag502)
 
 /-! ## Kenntnis des anderen Teils -/
 
@@ -379,23 +383,18 @@ theorem massgeblicherTag438_beispiele :
 
 /-! ## Übergangsrecht (§ 502 Abs 8) -/
 
-/-- Der letzte Tag, für dessen Rechtshandlungen noch das alte Recht gilt: der 30. Juni 2021. -/
-def stichtag502 : Datum := ⟨2021, 6, 30⟩
-
 /-- **§ 502 Abs 8:** Sind die §§ 438 ff auf die Rechtshandlung anzuwenden? Nur, wenn sie nach dem 30. Juni 2021 liegt; der Tag der Anfechtung ist unerheblich. Bei einer Unterlassung zählt der letzte Tag, an dem die Handlung noch möglich war (RS0050284); ist sie noch möglich, wird sie auch am Tag der Anfechtung noch begangen, dann zählt dieser.
-    * @key 10001700/p502/abs8
-    * @nicht-modelliert 10001700/p502/abs1-7: betrifft nicht die Anfechtung (Exekutionsverfahren, Verwalterliste, einstweilige Verfügungen); Übergangsbestimmungen folgen in Paket 25 der EO
-    * @nicht-modelliert 10001700/p502/abs9: betrifft den Sechsten Teil (Vollzugsgebühr, Vergütungen), nicht die Anfechtung -/
-def nachStichtag502 (anfechtung : KalenderTag) (z : Zeitpunkt438) : Bool :=
-  Datum.lt stichtag502 ((massgeblicherTag438 z).getD anfechtung).val
+    * @key 10001700/p502/abs8 -/
+def uebergang438 (anfechtung : KalenderTag) (z : Zeitpunkt438) : Bool :=
+  anwendbar502 (.rechtshandlung ((massgeblicherTag438 z).getD anfechtung))
 
 /-- **Grenze § 502 Abs 8:** Handlung am 30. Juni 2021 nein, am 1. Juli 2021 ja, bei Anfechtung lange danach; ebenso das Ende einer Unterlassung; bei der noch nachholbaren Unterlassung entscheidet der Tag der Anfechtung. -/
-theorem stichtag502_beispiele :
-    nachStichtag502 (kt 2026 3 2) (.vorgenommen (kt 2021 6 30)) = false ∧
-    nachStichtag502 (kt 2026 3 2) (.vorgenommen (kt 2021 7 1)) = true ∧
-    nachStichtag502 (kt 2026 3 2) (.unterlassenBis (kt 2021 6 30)) = false ∧
-    nachStichtag502 (kt 2026 3 2) (.unterlassenBis (kt 2021 7 1)) = true ∧
-    nachStichtag502 (kt 2021 6 30) .nochNachholbar = false ∧ nachStichtag502 (kt 2021 7 1) .nochNachholbar = true := by
+theorem uebergang438_beispiele :
+    uebergang438 (kt 2026 3 2) (.vorgenommen (kt 2021 6 30)) = false ∧
+    uebergang438 (kt 2026 3 2) (.vorgenommen (kt 2021 7 1)) = true ∧
+    uebergang438 (kt 2026 3 2) (.unterlassenBis (kt 2021 6 30)) = false ∧
+    uebergang438 (kt 2026 3 2) (.unterlassenBis (kt 2021 7 1)) = true ∧
+    uebergang438 (kt 2021 6 30) .nochNachholbar = false ∧ uebergang438 (kt 2021 7 1) .nochNachholbar = true := by
   decide
 
 /-! ## Befriedigungstauglichkeit und Benachteiligung -/
@@ -466,11 +465,11 @@ inductive Verfahrensstand438 where
   | insolvenzEroeffnet
   deriving DecidableEq, Repr
 
-/-- **§ 438 Satz 1:** Liegen die Voraussetzungen vor, unter denen nach den folgenden Bestimmungen angefochten werden kann? Außerhalb eines Insolvenzverfahrens, eine Rechtshandlung, die das Vermögen betrifft, befriedigungstauglich. Untauglichkeit schließt aus (RS0050591); im Insolvenzverfahren und für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8, `nachStichtag502`) regeln die §§ 438 ff nichts. Die Gründe stehen in den §§ 439 und 440.
+/-- **§ 438 Satz 1:** Liegen die Voraussetzungen vor, unter denen nach den folgenden Bestimmungen angefochten werden kann? Außerhalb eines Insolvenzverfahrens, eine Rechtshandlung, die das Vermögen betrifft, befriedigungstauglich. Untauglichkeit schließt aus (RS0050591); im Insolvenzverfahren und für Rechtshandlungen bis 30. Juni 2021 (§ 502 Abs 8, `uebergang438`) regeln die §§ 438 ff nichts. Die Gründe stehen in den §§ 439 und 440.
     * @key 10001700/p438/t1/satz1 -/
 def voraussetzungen438 (anfechtung : KalenderTag) (zeit : Zeitpunkt438) (stand : Verfahrensstand438) (s : Sicht5b) (h : Rechtshandlung438)
     (tauglich : Wertung) : Ausgang :=
-  if stand = .insolvenzEroeffnet ∨ nachStichtag502 anfechtung zeit = false then .nichtGeregelt
+  if stand = .insolvenzEroeffnet ∨ uebergang438 anfechtung zeit = false then .nichtGeregelt
   else if tauglich = .nein ∨ rechtshandlung438 s h = .ausgeschlossen then .ausgeschlossen
   else if rechtshandlung438 s h = .nichtGeregelt then .nichtGeregelt
   else if tauglich = .offen ∨ rechtshandlung438 s h = .offen then .offen
@@ -479,19 +478,19 @@ def voraussetzungen438 (anfechtung : KalenderTag) (zeit : Zeitpunkt438) (stand :
 /-- **Befund (§ 438 Satz 1):** Die Voraussetzungen bestehen genau außerhalb der Insolvenz, für Handlungen nach dem 30. Juni 2021, mit Befriedigungstauglichkeit und Rechtshandlung. -/
 theorem voraussetzungen438_gdw (a : KalenderTag) (z : Zeitpunkt438) (stand : Verfahrensstand438) (s : Sicht5b) (h : Rechtshandlung438) (t : Wertung) :
     voraussetzungen438 a z stand s h t = .besteht ↔
-      stand = .ausserhalbInsolvenz ∧ nachStichtag502 a z = true ∧ t = .ja ∧ rechtshandlung438 s h = .besteht := by
-  cases hz : nachStichtag502 a z <;> cases stand <;> cases t <;> cases hr : rechtshandlung438 s h <;>
+      stand = .ausserhalbInsolvenz ∧ uebergang438 a z = true ∧ t = .ja ∧ rechtshandlung438 s h = .besteht := by
+  cases hz : uebergang438 a z <;> cases stand <;> cases t <;> cases hr : rechtshandlung438 s h <;>
     simp [voraussetzungen438, hr, hz]
 
 /-- **Befund (§ 502 Abs 8):** Liegt der maßgebliche Tag der Rechtshandlung nicht nach dem 30. Juni 2021, regeln die §§ 438 ff nichts, an welchem Tag auch angefochten wird und was sonst feststeht. -/
 theorem altfall438_nicht_geregelt (a t : KalenderTag) (z : Zeitpunkt438) (stand : Verfahrensstand438) (s : Sicht5b) (h : Rechtshandlung438)
-    (w : Wertung) (ht : massgeblicherTag438 z = some t) (hs : Datum.lt stichtag502 t.val = false) :
+    (w : Wertung) (ht : massgeblicherTag438 z = some t) (hs : nachStichtag502 t = false) :
     voraussetzungen438 a z stand s h w = .nichtGeregelt := by
-  simp [voraussetzungen438, nachStichtag502, ht, hs]
+  simp [voraussetzungen438, uebergang438, anwendbar502, ht, hs]
 
 /-- **Befund (RS0050591):** Eine befriedigungsuntaugliche Anfechtung ist außerhalb der Insolvenz bei jeder Handlung nach dem 30. Juni 2021 ausgeschlossen. -/
 theorem untauglich438_ausgeschlossen (a : KalenderTag) (z : Zeitpunkt438) (s : Sicht5b) (h : Rechtshandlung438)
-    (hz : nachStichtag502 a z = true) : voraussetzungen438 a z .ausserhalbInsolvenz s h .nein = .ausgeschlossen := by
+    (hz : uebergang438 a z = true) : voraussetzungen438 a z .ausserhalbInsolvenz s h .nein = .ausgeschlossen := by
   simp [voraussetzungen438, hz]
 
 /-- Beispiele (alle Ausgänge). -/

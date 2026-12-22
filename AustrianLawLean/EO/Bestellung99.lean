@@ -98,6 +98,7 @@ Das Modul `Bestellung99` bildet §§ 99 bis 101 EO in Definitionen und Sätzen a
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚kann‘ = Befugnis (`besteht`, sonst ‚nicht geregelt‘); ‚keinen neuen Verwalter‘, ‚ist nicht zu veranlassen‘ = `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Tage als `KalenderTag`. Erlag, Zustellung, Übergabe, Genehmigung, Auftrag, Ersuchen, Ernennung, Verständigung, Rechtskraft, Gericht des Antrags, angewendeter Vorbehalt, ein anderer Antrag mit Zustimmung des Verpflichteten und ob nach § 110 jemand aufgefordert wurde sind Tatsachen; der Restbetrag aus der Schlussrechnung ist Eingabe in Cent; das Exekutionsobjekt (Anteil ohne Wohnungseigentum) kommt als `Zwangsverwaltung97.Gegenstand97`; Undurchführbarkeit, Beseitigbarkeit und ob das Gesetz bei Anteil und Baurecht anderes bestimmt (§ 131, für die Löschung der Anmerkung) sind Wertungen; der Ablauf der Frist rechnet aus Zustellung, Tagen und Tag des Dartuns; der voraussichtlich pfändbare Jahresbetrag ist Eingabe (Prognose).
 * Unmögliche Eingaben ergeben `none`: Forderung null (`aufschiebung99b`), Frist von null Tagen und Dartun vor der Zustellung (`abweisung101`, `einstellung101`).

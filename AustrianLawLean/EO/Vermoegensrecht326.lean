@@ -166,6 +166,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 326 (9 Tr
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Befugnis, Pflicht oder Zuständigkeit = ‚besteht‘; ‚unpfändbar‘, ‚unwirksam‘, ‚darf nur‘ nicht erfüllt = ‚ausgeschlossen‘; ‚auf Antrag‘ (§ 327 Abs 1, § 330 Abs 1 und 2) und ‚bedürfen der Genehmigung‘ als notwendige Bedingung; ‚insbesondere‘ = Beispiele einer offenen Liste; Schweigen = ‚nicht geregelt‘.
 * Tage als `KalenderTag`, Beträge in Cent. Antrag, Bestellung, Bewilligung, Zustellungen, Arbeitnehmerzahl, Art und Gegenstand der Verwertung sind Tatsachen; vermögenswert, unübertragbar, erforderlich, Befriedigung und höherer Erlös (§ 330 Abs 2) sind Wertungen ohne Voreinstellung; zur Prägung (§ 326 Abs 2 Z 4) nimmt das Modell den Stand der Feststellung (`Praegung326`).
 * Unmögliche Eingaben ergeben none (Haftung und Kosten vor der Zustellung des Auftrags).

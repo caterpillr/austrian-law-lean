@@ -93,6 +93,7 @@ Alle Sätze sind vollständig bewiesen.
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht, Befugnis oder Rechtsfolge = `besteht`; ‚lediglich‘, ‚steht … nicht zu‘ = `ausgeschlossen`; ‚wenn‘ und ‚soweit‘ ohne ‚nur‘ = außerhalb ‚nicht geregelt‘; der Text schweigt = ‚nicht geregelt‘. Satz 4 des § 83a ist nach der Lesart des Wortlauts eine Ordnungsvorschrift ohne Folge.
 * Jedes Rechnungsjahr nach dem ersten dauert zwölf Monate; ‚kürzer als ein Jahr‘ rechnet vom Bezugstag bis zum selben Tag des Folgejahres (29. Februar: 28. Februar). Tage ab dem Jahr 2000.
 * ‚wenn das Gericht nichts anderes anordnet‘, ob eine Rechnung überreicht ist und die Tage der Zustellung des Bestellungsbeschlusses und der Einwendungen sind Tatsachen; ob jemand keine Einwendungen erhoben hat, ist für § 83b Abs 2 eine Wertung (bei den Aufgeforderten aus § 83a gerechnet); ob die Belege die nötigen sind, ob Bedenken bestehen, ob der Verwalter säumig, der Fall dringend, eine Erhebung erforderlich und die Entscheidung für jemanden von Belang ist, sind Wertungen ohne Voreinstellung.

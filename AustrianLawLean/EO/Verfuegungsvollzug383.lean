@@ -95,6 +95,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text: § 383 (1 Treffer), § 384 (29
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Antrag auf die einstweilige Verfügung ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 7 EO, `Uebergang502`). Für ältere Anträge gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: ‚sind … zu‘, ‚hat … zu‘ = Pflicht; ‚auf Antrag‘ = notwendig; ‚kann … befreien‘ = Befugnis; ‚nur für den Fall‘ = notwendig; die Tatsachen (Art der Sache, Daten, Antrag, Freiwilligkeit) sind Eingaben, der Schaden Wertung.
 * Die Verwaltung nach § 383 ist die der genannten Mittel; welches Recht ein Bestandrecht ist, ist Eingabe.
 * Am Tag der Anmerkung selbst ist ‚nach Vollzug‘ offen, am Tag der Zustellung ‚von da an‘ (§ 385 Abs 2): Die Reihenfolge am selben Tag ist nicht Eingabe.

@@ -124,6 +124,7 @@ Das Modul `Verwalter79` bildet §§ 79 bis 80d EO in Definitionen und Sätzen ab
 
 **Annahmen:**
 
+* **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚nur‘, ‚erst‘ und ‚muss‘ = notwendige Bedingung (`ausgeschlossen`, wo sie fehlt); ‚darf kein‘, ‚nicht anfechtbar‘, ‚kein Rekurs zulässig‘ = `ausgeschlossen`; ‚kann … wenn‘ und das Schweigen des Textes = ‚nicht geregelt‘.
 * Tage als `KalenderTag`. Antrag, Erlag, Zustellung, Bestellung, Rechtsform, Verbindung, Mandate und ihr Ende sind Tatsachen; Unbescholtenheit, Verlässlichkeit, Eignung, Unabhängigkeit, Angehörigkeit, Konkurrenz, wichtiger Grund, Bedeutung einer Information, Erforderlichkeit und abweichende Anordnungen sind Wertungen.
 * Unmögliche Eingaben ergeben `none`: keine verbundenen Verfahren oder nur eines bei Verbindung (`verbunden80a`), Zustellung vor der Bestellung (`bekanntgabe80b`).

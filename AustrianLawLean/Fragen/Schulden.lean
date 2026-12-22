@@ -8,7 +8,8 @@ import AustrianLawLean.VKrG.Verbraucherkredit
 # Fragen: Schulden, Pfändung und Privatkonkurs
 
 Beispielfragen an die Module von AP 14. Die Antworten gelten im Modell (siehe Dateikopf der
-Module). Keine Rechtsauskunft. Siehe README.
+Module). Bei den Fragen zur Lohnpfändung ist angenommen, dass der Exekutionsantrag nach dem 30. Juni 2021
+bei Gericht eingelangt ist (§ 502 Abs 1 Satz 2 EO). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Schulden

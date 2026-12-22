@@ -43,7 +43,8 @@ passieren können, wenn Tom sich am 11. Dezember (erst am siebenten Tag) gemelde
   hier unter den vier im Fall entschiedenen Wertungsannahmen erfüllt (`zusammenlebenUnzumutbar := .ja`,
   `zusammentreffenUnzumutbar := .ja`, `dringendesWohnbeduerfnis := .ja` und
   `schwerwiegendeInteressenGegenMittel := .nein`, also keine entgegenstehenden schwerwiegenden Interessen
-  Toms; bleibt `schwerwiegendeInteressenGegenMittel` offen, liefert `kann382c` `offen`); Hauptverfahren
+  Toms; bleibt `schwerwiegendeInteressenGegenMittel` offen, liefert `kann382c` `offen`). Der Antrag vom 7. Dezember 2026
+  fällt unter das geltende Recht (Antrag nach dem 30. Juni 2021, § 502 Abs 7 EO); Hauptverfahren
   wäre bei Verheirateten etwa die Scheidung (§ 382e Abs 4 EO; `einstweilige_verfuegung`). Für
   Lebensgefährten käme nur das Verfahren zur Klärung der Benützungsberechtigung an der Wohnung in
   Betracht.
