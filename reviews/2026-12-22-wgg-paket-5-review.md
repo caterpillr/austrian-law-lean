@@ -52,3 +52,13 @@ nicht gemacht.
 ## Nicht geprüft
 
 Gate, Vollbau, `zitate`, Hashes, Negativkontrollen, Seitenbau; Mutanten von Hand aus dem Paketbericht; Rechtsprechung (RS0125908 nicht nachgelesen); § 39 nur gegen die Stellen dieses Pakets; RIS-PDF zur Abweichung in § 39 Abs 10.
+
+## Behebung
+
+1. Zutreffend; `absehenVoraussetzung35` gibt `.offen`, wenn niemand sicher betroffen ist; `abberufung35_grenzen` ergänzt (der Mutant `== .nein` bricht den Satz).
+2. Zutreffend; `bezeichnungVerboten37` und `firmaVerboten37` mit Eingabe `istBauvereinigung`; Satz `ohneBauvereinigung37_nie_verboten`.
+3. Zutreffend; `rueckwirkung34` bei `.erstNachAnhoerung` `.offen`.
+4. Zutreffend (§ 39 Abs 10 nennt Abs 2, § 39 Abs 8 und § 40 Abs 1 Z 2 nennen Abs 3); `ausserKraft40` und `verweisErsetzt40` mit Erwerbstag, Satz `erwerb1979_grenzen`, Wortlautfrage im Modulkopf.
+5. Zutreffend; § 39 Abs 6a gerechnet (`endeKraftGesetzes39`, `anerkennungWeggefallen35`), Abs 2 Satz 2, 8 und 10 als Grenzen genannt, Module bei § 39 in `stand/` ergänzt.
+6. Zutreffend; Kopf von `AufsichtRegierungskommissaer` und `EntziehungAnerkennung` zur Abgrenzung von `vorgehenNach35` und `folge35` nachgezogen.
+7. Zutreffend; Annahme zu § 33 Abs 3 AVG im Kopf.

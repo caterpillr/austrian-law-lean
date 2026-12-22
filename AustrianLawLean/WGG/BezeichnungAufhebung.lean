@@ -30,6 +30,9 @@ Zitate:
   * § 40 Abs 1 Z 5: „§ 9 Abs. 1 des Bundesgesetzes vom 3. August 1934, BGBl. II Nr. 195, womit Vorschriften für Erwerbs- und Wirtschaftsgenossenschaften erlassen werden (Genossenschaftsnovelle 1934);“
   * § 40 Abs 1 Z 6: „§ 15 Abs. 2 des Bundesgesetzes vom 15. April 1921, BGBl. Nr. 252, betreffend die Ausgestaltung des Staatlichen Wohnungsfürsorgefonds zu einem Bundes-Wohn- und Siedlungsfonds, hinsichtlich der Ausnahme von den Kündigungsbeschränkungen nach den Bestimmungen der §§ 19 bis 23 des Mietengesetzes.“
   * § 40 Abs 2: „Wenn in Bundesgesetzen auf Vorschriften verwiesen wird, die gemäß Abs. 1 ihre Gültigkeit verlieren, so treten an deren Stelle die entsprechenden Bestimmungen dieses Bundesgesetzes; dies gilt nicht für den Bereich des Grunderwerbsteuergesetzes 1955, BGBl. Nr. 140.“
+* **§ 39 WGG** (`NOR40268886`, Übergangsrecht; nicht als Paragraph des Moduls erfasst, nur die zitierten Stellen):
+  * § 39 Abs 8 Satz 1: „Auf Verträge im Sinne des § 13 Abs. 1, welche Baulichkeiten betreffen, die vor dem Inkrafttreten der Bestimmungen dieses Bundesgesetzes erstmalig bezogen wurden oder für die die baubehördliche Benützungsbewilligung vor diesem Zeitpunkt erteilt wurde, gelten die Bestimmungen dieses Bundesgesetzes, soweit in den folgenden Ziffern und Absätzen nicht anderes bestimmt wird; insoweit in den folgenden Ziffern und in den Abs. 9 bis 12 bestimmt wird, daß die Bestimmungen dieses Bundesgesetzes nicht gelten, sind § 7 Abs. 2 des Gesetzes über die Gemeinnützigkeit im Wohnungswesen und § 11 Abs. 3 erster bis dritter Satz der Verordnung zur Durchführung dieses Gesetzes weiter anzuwenden:“
+  * § 39 Abs 10: „Erfolgte der Erwerb des Grundstückes vor dem 1. Juli 1979, ist § 13 Abs. 2 hinsichtlich der Bestimmung für die Berechnung der Grundkosten nicht anzuwenden; diesfalls gelten weiterhin § 7 Abs. 2 des Gesetzes über die Gemeinnützigkeit im Wohnungswesen und § 11 Abs. 2 erster bis dritter Satz der Verordnung zur Durchführung dieses Gesetzes.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -44,12 +47,18 @@ VwGH und VfGH nicht abgefragt.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 37 Abs 1 richtet sich an eine „Bauvereinigung“, die nicht anerkannt ist; wer keine Bauvereinigung ist, ist in diesem Absatz nicht genannt.
+* § 40 Abs 1 Z 2 und § 39 Abs 8 Satz 1 nennen § 11 Abs 3 erster bis dritter Satz WGGDV; § 39 Abs 10 nennt für vor dem 1. Juli 1979 erworbene
+  Grundstücke § 11 Abs 2 erster bis dritter Satz. Das Modell liest beide Anordnungen nebeneinander: die Ausnahme des § 40 gilt stets, die
+  Weitergeltung nach Abs 10 zusätzlich bei diesem Erwerbstag.
 * § 38 Abs 1 nennt die Bezirksverwaltungsbehörde ohne ‚ausschließlich‘; zu anderen Behörden sagt das Modell nichts.
 * § 38 Abs 2 Satz 3 ermöglicht bei besonderen Umständen auch Begründung und Tatbestand; ob das ohne solche Umstände unzulässig ist, sagt der Satz
   nicht ausdrücklich (das Modell gibt dann ‚nicht geregelt‘).
 
 ## Befunde
 
+* **Bauvereinigung (`ohneBauvereinigung37_nie_verboten`):** ohne die Eigenschaft als Bauvereinigung greift keines der Verbote.
+* **Grundstückserwerb (`erwerb1979_grenzen`):** bei Erwerb vor dem 1. Juli 1979 gilt § 11 Abs 2 erster bis dritter Satz WGGDV weiter; ist der
+  Erwerbstag nicht bekannt, ist das offen.
 * **Strafrahmen (`strafe38_grenzen`):** höchstens 7 260 Euro, eine höhere Strafe ist ausgeschlossen.
 * **Mitteilungen (`mitteilungen37_weiterleitung`):** Eintragungen, die die Gerichte mitteilen, teilt die Landesregierung der Finanzbehörde und dem
   Revisionsverband mit.
@@ -60,16 +69,18 @@ Verschiebung (Annahme).
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 101 Mutanten, 96 gültig, 95 getötet, 1 überlebt, 5 ungültig. Der Überlebende setzt die Untergrenze des Strafrahmens in `strafeZulaessig38` von 0 auf 1 Cent; er unterscheidet sich nur für eine Strafe von null, die keine Strafe ist.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 128 Mutanten, 123 gültig, 122 getötet, 1 überlebt, 5 ungültig. Der Überlebende setzt die Untergrenze des Strafrahmens in `strafeZulaessig38` von 0 auf 1 Cent; er unterscheidet sich nur für eine Strafe von null, die keine Strafe ist.
 
 ## Nicht modelliert
 
+* § 39 Abs 8 und 10 im Übrigen (Anwendung des § 13 Abs 2 auf die Grundkosten und die Ziffern des Abs 8).
+* § 39 Abs 2 Satz 2 und Abs 6a (`EntziehungAnerkennung`).
 * Die Bestimmung, welche Vorschriften dieses Gesetzes den aufgehobenen „entsprechen“ (§ 40 Abs 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 37, 38, 40 WGG | `bezeichnung37_faelle`, `mitteilungen37_weiterleitung`, `strafe38_grenzen`, `veroeffentlichung38_faelle`, `aufgehoben40_ausnahmen`, `verweis40_faelle`
+-- Modultabelle: §§ 37, 38, 39 Abs 10, 40 WGG | `bezeichnung37_faelle`, `mitteilungen37_weiterleitung`, `strafe38_grenzen`, `veroeffentlichung38_faelle`, `aufgehoben40_ausnahmen`, `verweis40_faelle`, `ohneBauvereinigung37_nie_verboten`, `erwerb1979_grenzen`
 
 namespace AustrianLawLean.WGG.BezeichnungAufhebung
 
@@ -91,14 +102,14 @@ inductive Verbot37 where
     bezeichnen.
 
     @key p37/abs1/satz1 -/
-def bezeichnungVerboten37 (anerkannt oeffentlich imGeschaeftsverkehr nenntSichGemeinnuetzig : Bool) : Verbot37 :=
-  if !anerkannt && (oeffentlich || imGeschaeftsverkehr) && nenntSichGemeinnuetzig then .verboten else .nichtGeregelt
+def bezeichnungVerboten37 (istBauvereinigung anerkannt oeffentlich imGeschaeftsverkehr nenntSichGemeinnuetzig : Bool) : Verbot37 :=
+  if istBauvereinigung && !anerkannt && (oeffentlich || imGeschaeftsverkehr) && nenntSichGemeinnuetzig then .verboten else .nichtGeregelt
 
 /-- § 37 Abs 1 Satz 2: Die Firma der nicht anerkannten Bauvereinigung darf die Bezeichnung nicht enthalten.
 
     @key p37/abs1/satz2 -/
-def firmaVerboten37 (anerkannt firmaEnthaeltGemeinnuetzig : Bool) : Verbot37 :=
-  if !anerkannt && firmaEnthaeltGemeinnuetzig then .verboten else .nichtGeregelt
+def firmaVerboten37 (istBauvereinigung anerkannt firmaEnthaeltGemeinnuetzig : Bool) : Verbot37 :=
+  if istBauvereinigung && !anerkannt && firmaEnthaeltGemeinnuetzig then .verboten else .nichtGeregelt
 
 /-! ## § 37 Abs 2 und 3: Mitteilungen -/
 
@@ -246,14 +257,21 @@ inductive Vorschrift40 where
   deriving DecidableEq, Repr
 
 /-- § 40 Abs 1: Verliert die Vorschrift durch den Absatz ihre Wirksamkeit („soweit sie heute noch in Kraft stehen“)? Die Ausnahmen (§ 7 Abs 2 WGG 1940,
-    § 11 Abs 3 erster bis dritter Satz WGGDV) verlieren sie nicht; Ungenanntes und bereits außer Kraft Getretenes bleibt offen.
+    § 11 Abs 3 erster bis dritter Satz WGGDV) verlieren sie nicht; Ungenanntes und bereits außer Kraft Getretenes bleibt offen. Bei § 11 Abs 2
+    erster bis dritter Satz WGGDV kommt es nach § 39 Abs 10 auf den Tag des Grundstückserwerbs an: vor dem 1. Juli 1979 gilt die Vorschrift
+    für dieses Grundstück weiter, ohne bekannten Tag ist es offen.
 
     @key p40/abs1/satz1 p40/abs1/z1 p40/abs1/z2 p40/abs1/z3 p40/abs1/z4 p40/abs1/z5 p40/abs1/z6 -/
-def ausserKraft40 (v : Vorschrift40) (nochInKraft : Bool) : Wertung :=
+def ausserKraft40 (v : Vorschrift40) (nochInKraft : Bool) (grundstueckserwerb : Option Datum) : Wertung :=
   if !nochInKraft then .offen
   else match v with
     | .wgg1940 p a => Wertung.ofBool (!(p == 7 && a == 2))
-    | .wggdv1940 p a s => Wertung.ofBool (!(p == 11 && a == 3 && decide (1 ≤ s) && decide (s ≤ 3)))
+    | .wggdv1940 p a s =>
+      if p == 11 && a == 2 && decide (1 ≤ s) && decide (s ≤ 3) then
+        match grundstueckserwerb with
+        | none => .offen
+        | some tag => Wertung.ofBool (!(Datum.lt tag ⟨1979, 7, 1⟩))
+      else Wertung.ofBool (!(p == 11 && a == 3 && decide (1 ≤ s) && decide (s ≤ 3)))
     | .einfuehrungsverordnung1940 | .gebuehrenbefreiung1936 | .genossenschaftsnovelle1934Para9Abs1 => .ja
     | .fondsgesetz1921Para15Abs2 b => if b then .ja else .offen
     | .andere => .offen
@@ -269,20 +287,26 @@ inductive Verweisquelle40 where
     Stelle; nicht im Bereich des Grunderwerbsteuergesetzes 1955.
 
     @key p40/abs2 -/
-def verweisErsetzt40 (q : Verweisquelle40) (v : Vorschrift40) (nochInKraft : Bool) : Wertung :=
+def verweisErsetzt40 (q : Verweisquelle40) (v : Vorschrift40) (nochInKraft : Bool) (grundstueckserwerb : Option Datum) : Wertung :=
   match q with
   | .grunderwerbsteuergesetz1955 => .nein
-  | .bundesgesetz => if ausserKraft40 v nochInKraft = .ja then .ja else .offen
+  | .bundesgesetz => if ausserKraft40 v nochInKraft grundstueckserwerb = .ja then .ja else .offen
   | .andereRechtsquelle => .offen
 
 /-! ## Sätze -/
 
 /-- Verbot nur für die nicht anerkannte Bauvereinigung, öffentlich oder im Geschäftsverkehr. -/
 theorem bezeichnung37_faelle :
-    bezeichnungVerboten37 false true false true = .verboten ∧ bezeichnungVerboten37 false false true true = .verboten ∧
-    bezeichnungVerboten37 false false false true = .nichtGeregelt ∧ bezeichnungVerboten37 true true true true = .nichtGeregelt ∧
-    bezeichnungVerboten37 false true true false = .nichtGeregelt ∧ firmaVerboten37 false true = .verboten ∧
-    firmaVerboten37 true true = .nichtGeregelt ∧ firmaVerboten37 false false = .nichtGeregelt := by decide
+    bezeichnungVerboten37 true false true false true = .verboten ∧ bezeichnungVerboten37 true false false true true = .verboten ∧
+    bezeichnungVerboten37 true false false false true = .nichtGeregelt ∧ bezeichnungVerboten37 true true true true true = .nichtGeregelt ∧
+    bezeichnungVerboten37 true false true true false = .nichtGeregelt ∧ firmaVerboten37 true false true = .verboten ∧
+    firmaVerboten37 true true true = .nichtGeregelt ∧ firmaVerboten37 true false false = .nichtGeregelt := by decide
+
+/-- Wer keine Bauvereinigung ist, dem verbietet § 37 Abs 1 nichts, und § 38 Abs 1 erfasst ihn nicht. -/
+theorem ohneBauvereinigung37_nie_verboten (a o g n f : Bool) :
+    bezeichnungVerboten37 false a o g n = .nichtGeregelt ∧ firmaVerboten37 false a f = .nichtGeregelt ∧
+    zuwiderhandlung38 (bezeichnungVerboten37 false a o g n) (firmaVerboten37 false a f) = false := by
+  simp [bezeichnungVerboten37, firmaVerboten37, zuwiderhandlung38]
 
 /-- Gerichte: an Landesregierung und Revisionsverband; Landesregierung: an Finanzbehörde und Revisionsverband, bei Entscheidungen auch an die
     Firmenbuchgerichte. -/
@@ -323,19 +347,30 @@ theorem frist38_grenzen :
 
 /-- Aufhebung mit den beiden Ausnahmen, beidseitig. -/
 theorem aufgehoben40_ausnahmen :
-    ausserKraft40 (.wgg1940 7 2) true = .nein ∧ ausserKraft40 (.wgg1940 7 1) true = .ja ∧ ausserKraft40 (.wgg1940 6 2) true = .ja ∧
-    ausserKraft40 (.wggdv1940 11 3 1) true = .nein ∧ ausserKraft40 (.wggdv1940 11 3 3) true = .nein ∧
-    ausserKraft40 (.wggdv1940 11 3 4) true = .ja ∧ ausserKraft40 (.wggdv1940 11 3 0) true = .ja ∧
-    ausserKraft40 (.wggdv1940 11 2 1) true = .ja ∧ ausserKraft40 (.wggdv1940 10 3 1) true = .ja ∧
-    ausserKraft40 .einfuehrungsverordnung1940 true = .ja ∧ ausserKraft40 .gebuehrenbefreiung1936 true = .ja ∧
-    ausserKraft40 .genossenschaftsnovelle1934Para9Abs1 true = .ja ∧ ausserKraft40 (.fondsgesetz1921Para15Abs2 true) true = .ja ∧
-    ausserKraft40 (.fondsgesetz1921Para15Abs2 false) true = .offen ∧ ausserKraft40 .andere true = .offen ∧
-    ausserKraft40 (.wgg1940 1 1) false = .offen := by decide
+    ausserKraft40 (.wgg1940 7 2) true none = .nein ∧ ausserKraft40 (.wgg1940 7 1) true none = .ja ∧ ausserKraft40 (.wgg1940 6 2) true none = .ja ∧
+    ausserKraft40 (.wggdv1940 11 3 1) true none = .nein ∧ ausserKraft40 (.wggdv1940 11 3 3) true none = .nein ∧
+    ausserKraft40 (.wggdv1940 11 3 4) true none = .ja ∧ ausserKraft40 (.wggdv1940 11 3 0) true none = .ja ∧
+    ausserKraft40 (.wggdv1940 11 2 1) true (some ⟨1979, 7, 1⟩) = .ja ∧ ausserKraft40 (.wggdv1940 10 3 1) true none = .ja ∧
+    ausserKraft40 .einfuehrungsverordnung1940 true none = .ja ∧ ausserKraft40 .gebuehrenbefreiung1936 true none = .ja ∧
+    ausserKraft40 .genossenschaftsnovelle1934Para9Abs1 true none = .ja ∧ ausserKraft40 (.fondsgesetz1921Para15Abs2 true) true none = .ja ∧
+    ausserKraft40 (.fondsgesetz1921Para15Abs2 false) true none = .offen ∧ ausserKraft40 .andere true none = .offen ∧
+    ausserKraft40 (.wgg1940 1 1) false none = .offen := by decide
 
 /-- Verweise: ersetzt nur in Bundesgesetzen, nie im Grunderwerbsteuergesetz 1955. -/
 theorem verweis40_faelle :
-    verweisErsetzt40 .bundesgesetz (.wgg1940 6 2) true = .ja ∧ verweisErsetzt40 .bundesgesetz (.wgg1940 7 2) true = .offen ∧
-    verweisErsetzt40 .grunderwerbsteuergesetz1955 (.wgg1940 6 2) true = .nein ∧
-    verweisErsetzt40 .andereRechtsquelle (.wgg1940 6 2) true = .offen := by decide
+    verweisErsetzt40 .bundesgesetz (.wgg1940 6 2) true none = .ja ∧ verweisErsetzt40 .bundesgesetz (.wgg1940 7 2) true none = .offen ∧
+    verweisErsetzt40 .grunderwerbsteuergesetz1955 (.wgg1940 6 2) true none = .nein ∧
+    verweisErsetzt40 .andereRechtsquelle (.wgg1940 6 2) true none = .offen := by decide
+
+/-- § 39 Abs 10: Grundstückserwerb vor dem 1. Juli 1979, Grenztage, Sätze 1 bis 3 des § 11 Abs 2 WGGDV; § 7 Abs 2 WGG 1940 gilt unabhängig davon. -/
+theorem erwerb1979_grenzen :
+    ausserKraft40 (.wggdv1940 11 2 1) true (some ⟨1979, 6, 30⟩) = .nein ∧ ausserKraft40 (.wggdv1940 11 2 3) true (some ⟨1960, 1, 1⟩) = .nein ∧
+    ausserKraft40 (.wggdv1940 11 2 3) true (some ⟨1979, 7, 1⟩) = .ja ∧ ausserKraft40 (.wggdv1940 11 2 1) true none = .offen ∧
+    ausserKraft40 (.wggdv1940 11 2 0) true (some ⟨1979, 6, 30⟩) = .ja ∧ ausserKraft40 (.wggdv1940 11 2 4) true (some ⟨1979, 6, 30⟩) = .ja ∧
+    ausserKraft40 (.wggdv1940 10 2 1) true (some ⟨1979, 6, 30⟩) = .ja ∧ ausserKraft40 (.wggdv1940 11 3 1) true (some ⟨1979, 7, 1⟩) = .nein ∧
+    ausserKraft40 (.wgg1940 7 2) true none = .nein ∧ ausserKraft40 (.wggdv1940 11 2 1) false (some ⟨1960, 1, 1⟩) = .offen ∧
+    verweisErsetzt40 .bundesgesetz (.wggdv1940 11 2 1) true (some ⟨1979, 6, 30⟩) = .offen ∧
+    verweisErsetzt40 .bundesgesetz (.wggdv1940 11 2 1) true (some ⟨1979, 7, 1⟩) = .ja ∧
+    verweisErsetzt40 .bundesgesetz (.wggdv1940 11 2 1) true none = .offen := by decide
 
 end AustrianLawLean.WGG.BezeichnungAufhebung

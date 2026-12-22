@@ -20,10 +20,17 @@ Zitate:
   * § 35 Abs 4: „Die Landesregierung hat den Spruch des Bescheides, mit dem die Anerkennung entzogen wurde, auf Kosten der Bauvereinigung im Amtsblatt zu veröffentlichen.“
 * **§ 35a WGG:**
   * § 35a: „Die Landesregierung hat von der Entziehung der Anerkennung der Gemeinnützigkeit abzusehen, wenn die Eigentümer der Bauvereinigung sich binnen angemessener Frist rechtsgeschäftlich verpflichten, ihre Anteile am Unternehmen gegen Ersatz ihrer eingezahlten Einlagen und ihres Anteils am verteilbaren Gewinn dem Land abzutreten.“
+* **§ 39 WGG** (`NOR40268886`, Übergangsrecht; nicht als Paragraph des Moduls erfasst, nur die zitierten Stellen):
+  * § 39 Abs 2 Satz 2: „Im Falle der Nichteinhaltung dieser Verpflichtungen hat die Landesregierung gemäß § 35 vorzugehen.“
+  * § 39 Abs 6a Satz 1: „Mangels gegenteiliger schriftlicher Erklärung gegenüber der Landesregierung bis spätestens 31. März 2001 gelten in der Rechtsform der Kapitalgesellschaft errichtete“
+  * § 39 Abs 6a lit a: „gemeinnützige Bauvereinigungen, die im ausschließlichen Eigentum einer oder mehrerer Gebietskörperschaften oder“
+  * § 39 Abs 6a lit b: „gemeinnützige Bauvereinigungen, die im ausschließlichen Eigentum von Bauvereinigungen gemäß lit. a“
+  * § 39 Abs 6a Schlussteil: „stehen, ab 1. April 2001 nicht mehr als gemeinnützig anerkannt.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-Die Pflicht, nach § 29 Abs 3 Satz 2 gemäß § 35 vorzugehen, rechnet `AufsichtRegierungskommissaer.vorgehenNach35`.
+Die Pflicht, nach § 29 Abs 3 Satz 2 gemäß § 35 vorzugehen, rechnet `AufsichtRegierungskommissaer.vorgehenNach35`: Es sagt nur, ob nach § 35 vorzugehen ist. Ob ein Grund nach § 35 Abs 2 vorliegt und was daraus folgt,
+rechnet erst `folge35`; aus `vorgehenNach35` wird kein Grund abgeleitet.
 
 ## Rechtsprechung
 
@@ -39,31 +46,39 @@ VwGH und VfGH nicht abgefragt.
 * § 35a verlangt Abtretung „gegen Ersatz“ der Einlagen und des Gewinnanteils. Ob die Eigentümer auch mit einem kleineren Ersatz die Bedingung
   erfüllen, sagt der Text nicht; ein größerer genügt nicht.
 * § 35 Abs 2 zählt Entziehungsgründe mit „wenn“ auf; dass außer ihnen keiner besteht, sagt der Satz nicht.
+* § 39 Abs 6a: der 31. März 2001 war ein Samstag. Ob eine Erklärung am folgenden Montag (2. April 2001) genügt (§ 33 Abs 2 AVG), sagt der Absatz
+  nicht; das Modell lässt das offen.
 
 ## Befunde
 
 * **Rangfolge (`folge35_zuEntziehen_gdw`):** Entzogen werden muss nur, wenn ein Grund feststeht, die Voraussetzungen des Absehens nach Abs 3 nicht
   vorliegen und auch keine Verpflichtung nach § 35a besteht. Nach § 35a „hat“ die Landesregierung abzusehen, nach Abs 3 „kann“ sie.
 * **Verzicht (`form35_faelle`):** ein einseitiger Verzicht wirkt nie.
+* **Ende kraft Gesetzes (`ende39Abs6a_grenzen`, `ende39_neben_form35`):** § 39 Abs 6a beendet die Anerkennung ohne Bescheid; § 35 Abs 1 Satz 1 betrifft nur
+  die Entziehung.
 
 **Annahmen:** Die Gründe der Z 1 bis 4, Vorsatz, grobe Fahrlässigkeit und angemessene Frist sind Wertungen. Die Einlagen und der Gewinnanteil nach § 35a
-sind Beträge in Cent. Die Verpflichtung der Eigentümer und ihr Inhalt sind Eingaben.
+sind Beträge in Cent. Die Verpflichtung der Eigentümer und ihr Inhalt sind Eingaben. Bei § 39 Abs 6a sind Rechtsform, Gemeinnützigkeit und Eigentum
+Eingaben zum maßgeblichen Zeitpunkt; der Tag der Erklärung ist der nach dem Verfahrensrecht maßgebliche (Postlauf nicht gerechnet).
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 71 Mutanten, 68 gültig, 66 getötet, 2 überlebt, 3 ungültig. Die Überlebenden vertauschen die Operanden von `Wertung.oder` (`grundLiegtVor35`, `betroffen35`; gleichwertig). Für `entziehungsForm35` bildet das Werkzeug keinen gültigen Mutanten; ein Mutant von Hand (stets offen) bricht `form35_faelle`.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026 (nach der Behebung der Review-Befunde): 106 Mutanten, 103 gültig, 100 getötet, 3 überlebt, 3 ungültig. Die Überlebenden vertauschen die Operanden von `Wertung.oder` (`grundLiegtVor35`, `betroffen35`, `anerkennungWeggefallen35`; gleichwertig). Für `entziehungsForm35` bildet das Werkzeug keinen gültigen Mutanten; ein Mutant von Hand (stets offen) bricht `form35_faelle`. Die Bedingung in `absehenVoraussetzung35` zurück auf ‚niemand sicher nicht betroffen‘ (`== .nein`) bricht `abberufung35_grenzen` (Mutant von Hand).
 
 ## Nicht modelliert
 
+* § 39 Abs 2 Satz 2: ob eine Altvereinigung ihre Verpflichtungen nach Abs 2 nicht eingehalten hat, ist nicht gerechnet (er verweist auf § 35).
+* § 39 Abs 8 und 10 (Weitergeltung alter Vorschriften, `BezeichnungAufhebung.ausserKraft40`).
 * Das Verfahren selbst (Ermittlung, Parteiengehör) und die Wirkung der Entziehung auf den Regierungskommissär (§ 30 Abs 1 Z 2, `AufsichtRegierungskommissaer`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 35, 35a WGG | `form35_faelle`, `gruende35_je_allein`, `abberufung35_grenzen`, `verpflichtung35a_grenzen`, `folge35_zuEntziehen_gdw`, `veroeffentlichung35_faelle`
+-- Modultabelle: §§ 35, 35a, 39 Abs 6a WGG | `form35_faelle`, `gruende35_je_allein`, `abberufung35_grenzen`, `verpflichtung35a_grenzen`, `folge35_zuEntziehen_gdw`, `veroeffentlichung35_faelle`, `ende39Abs6a_grenzen`, `ende39_neben_form35`
 
 namespace AustrianLawLean.WGG.EntziehungAnerkennung
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.AVG.BegruendungVerkuendung (Form)
 open AustrianLawLean.WGG.AnerkennungVerfahren (Stelle33 nurMitBescheid33)
@@ -151,12 +166,12 @@ def personEnthoben35 (v : Verursacher35) (fristAbgelaufen : Wertung) : Wertung :
   else if v.enthoben then v.binnenAngemessenerFrist
   else if fristAbgelaufen = .ja then .nein else .offen
 
-/-- § 35 Abs 3: Alle betroffenen Personen sind enthoben worden. Ist niemand betroffen, ist offen, ob die Bedingung greift (Wortlautfrage).
-    Liegt die Bedingung vor, „kann“ die Landesregierung absehen.
+/-- § 35 Abs 3: Alle sicher oder möglicherweise betroffenen Personen sind enthoben worden. Ist niemand sicher betroffen, ist offen, ob die
+    Bedingung greift (Wortlautfrage). Liegt die Bedingung vor, „kann“ die Landesregierung absehen.
 
     @key p35/abs3 -/
 def absehenVoraussetzung35 (personen : List Verursacher35) (fristAbgelaufen : Wertung) : Wertung :=
-  if personen.all (fun v => betroffen35 v == .nein) then .offen
+  if personen.all (fun v => betroffen35 v != .ja) then .offen
   else personen.foldr (fun v acc => Wertung.und (Wertung.oder (Wertung.nicht (betroffen35 v)) (personEnthoben35 v fristAbgelaufen)) acc) .ja
 
 /-! ## § 35a: Verpflichtung der Eigentümer -/
@@ -222,6 +237,45 @@ def veroeffentlichungEntspricht35 (entzogen : Bool) (teil : Bescheidteil) (imAmt
   else if teil != .spruch then .offen
   else Wertung.ofBool (imAmtsblatt && aufKostenDerBauvereinigung)
 
+/-! ## § 39 Abs 6a: Ende der Anerkennung kraft Gesetzes -/
+
+/-- Eigentum an der Kapitalgesellschaft, soweit § 39 Abs 6a danach unterscheidet: ausschließlich. -/
+inductive Eigentum39 where
+  /-- lit a: ausschließlich einer oder mehrerer Gebietskörperschaften. -/
+  | nurGebietskoerperschaften
+  /-- lit b: ausschließlich von Bauvereinigungen gemäß lit a. -/
+  | nurBauvereinigungenNachLitA
+  | sonstiges
+  deriving DecidableEq, Repr
+
+/-- Eine gegenteilige Erklärung. -/
+structure Erklaerung39 where
+  tag : Datum
+  schriftlich : Bool
+  anDieLandesregierung : Bool
+
+/-- Wirkt die Erklärung gegen das Ende? Schriftlich, gegenüber der Landesregierung, bis 31. März 2001 (Samstag; am 2. April 2001 offen). -/
+def erklaerungWirkt39 : Option Erklaerung39 → Wertung
+  | none => .nein
+  | some x =>
+    if !(x.schriftlich && x.anDieLandesregierung) then .nein
+    else if Datum.le x.tag ⟨2001, 3, 31⟩ then .ja
+    else if Datum.le x.tag ⟨2001, 4, 2⟩ then .offen
+    else .nein
+
+/-- § 39 Abs 6a: Ist die Anerkennung der gemeinnützigen Kapitalgesellschaft durch diesen Absatz beendet (am `stichtag`)? Ohne Bescheid, ab 1. April 2001,
+    wenn das Eigentum unter lit a oder b fällt und keine gegenteilige Erklärung vorliegt. `.nein` heißt nur: nicht durch diesen Absatz. -/
+def endeKraftGesetzes39 (kapitalgesellschaft gemeinnuetzig : Bool) (eigentum : Eigentum39) (erklaerung : Option Erklaerung39)
+    (stichtag : Datum) : Wertung :=
+  if kapitalgesellschaft && gemeinnuetzig && eigentum != .sonstiges && Datum.le ⟨2001, 4, 1⟩ stichtag then
+    Wertung.nicht (erklaerungWirkt39 erklaerung)
+  else .nein
+
+/-- Ist die Anerkennung weggefallen: kraft Gesetzes (§ 39 Abs 6a) oder durch Entziehung mit Bescheid (§ 35 Abs 1 Satz 1)? Der Bescheid allein
+    lässt die Entziehung noch offen (`entziehungsForm35`). -/
+def anerkennungWeggefallen35 (kraftGesetzes : Wertung) (bescheid : Option Form) : Wertung :=
+  Wertung.oder kraftGesetzes (entziehungsForm35 bescheid)
+
 /-! ## Sätze -/
 
 /-- Alle Gründe verneint. -/
@@ -267,7 +321,10 @@ theorem abberufung35_grenzen :
     absehenVoraussetzung35 [{ musterVerursacher35 with binnenAngemessenerFrist := .nein }] .nein = .nein ∧
     absehenVoraussetzung35 [musterVerursacher35, { musterVerursacher35 with enthoben := false }] .ja = .nein ∧
     absehenVoraussetzung35 [musterVerursacher35, { musterVerursacher35 with organ := .sonstige, enthoben := false }] .ja = .ja ∧
-    absehenVoraussetzung35 [] .nein = .offen := by decide
+    absehenVoraussetzung35 [] .nein = .offen ∧
+    absehenVoraussetzung35 [{ musterVerursacher35 with vorsaetzlich := .offen }] .nein = .offen ∧
+    absehenVoraussetzung35 [musterVerursacher35, { musterVerursacher35 with vorsaetzlich := .offen }] .nein = .ja ∧
+    absehenVoraussetzung35 [musterVerursacher35, { musterVerursacher35 with vorsaetzlich := .offen, enthoben := false }] .ja = .offen := by decide
 
 /-- § 35a: jede Voraussetzung einzeln; Ersatzbetrag beidseitig; Frist. -/
 theorem verpflichtung35a_grenzen :
@@ -299,5 +356,25 @@ theorem veroeffentlichung35_faelle :
     veroeffentlichungEntspricht35 true .spruch true false = .nein ∧ veroeffentlichungEntspricht35 true .begruendung true true = .offen ∧
     veroeffentlichungEntspricht35 true .tatbestand true true = .offen ∧ veroeffentlichungEntspricht35 false .spruch true true = .offen := by
   decide
+
+/-- Muster: gemeinnützige Kapitalgesellschaft im Eigentum einer Gebietskörperschaft, am 1. April 2001 ohne Erklärung. -/
+theorem ende39Abs6a_grenzen :
+    endeKraftGesetzes39 true true .nurGebietskoerperschaften none ⟨2001, 4, 1⟩ = .ja ∧
+    endeKraftGesetzes39 true true .nurBauvereinigungenNachLitA none ⟨2001, 4, 1⟩ = .ja ∧
+    endeKraftGesetzes39 true true .sonstiges none ⟨2001, 4, 1⟩ = .nein ∧
+    endeKraftGesetzes39 false true .nurGebietskoerperschaften none ⟨2001, 4, 1⟩ = .nein ∧
+    endeKraftGesetzes39 true false .nurGebietskoerperschaften none ⟨2001, 4, 1⟩ = .nein ∧
+    endeKraftGesetzes39 true true .nurGebietskoerperschaften none ⟨2001, 3, 31⟩ = .nein ∧
+    endeKraftGesetzes39 true true .nurGebietskoerperschaften (some ⟨⟨2001, 3, 31⟩, true, true⟩) ⟨2001, 4, 1⟩ = .nein ∧
+    endeKraftGesetzes39 true true .nurGebietskoerperschaften (some ⟨⟨2001, 4, 1⟩, true, true⟩) ⟨2001, 5, 1⟩ = .offen ∧
+    endeKraftGesetzes39 true true .nurGebietskoerperschaften (some ⟨⟨2001, 4, 2⟩, true, true⟩) ⟨2001, 5, 1⟩ = .offen ∧
+    endeKraftGesetzes39 true true .nurGebietskoerperschaften (some ⟨⟨2001, 4, 3⟩, true, true⟩) ⟨2001, 5, 1⟩ = .ja ∧
+    endeKraftGesetzes39 true true .nurGebietskoerperschaften (some ⟨⟨2001, 3, 1⟩, false, true⟩) ⟨2001, 5, 1⟩ = .ja ∧
+    endeKraftGesetzes39 true true .nurGebietskoerperschaften (some ⟨⟨2001, 3, 1⟩, true, false⟩) ⟨2001, 5, 1⟩ = .ja := by decide
+
+/-- § 39 Abs 6a beendet ohne Bescheid; ohne ihn verlangt § 35 Abs 1 Satz 1 den Bescheid. -/
+theorem ende39_neben_form35 :
+    anerkennungWeggefallen35 .ja none = .ja ∧ anerkennungWeggefallen35 .nein none = .nein ∧
+    anerkennungWeggefallen35 .nein (some .schriftlich) = .offen ∧ anerkennungWeggefallen35 .offen none = .offen := by decide
 
 end AustrianLawLean.WGG.EntziehungAnerkennung
