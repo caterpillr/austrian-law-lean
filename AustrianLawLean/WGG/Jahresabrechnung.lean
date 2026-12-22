@@ -21,6 +21,15 @@ Zitate:
   * § 19 Abs 2 Satz 2: „§ 20 Abs. 4 des Mietrechtsgesetzes gilt sinngemäß.“
   * § 19 Abs 3: „Der Bundesminister für wirtschaftliche Angelegenheiten kann durch Verordnung ÖNORMEN bezeichnen, die in besonderem Maß geeignet sind, das Vorliegen der Voraussetzungen für eine ordnungsgemäße Abrechnung nach Abs. 1 festzustellen.“
 
+## Übergangsrecht (§ 39, `NOR40268886`)
+
+* **§ 39 Abs 31 WGG** (vor dem 1. Jänner 2007 begründetes Wohnungseigentum):
+  * § 39 Abs 31 lit a: „ist für den Zeitraum bis 31. Dezember 2006 eine Schlussabrechnung gemäß § 19b spätestens bis zum 30. Juni 2007 zu legen; die § 14 Abs. 2b, § 14d Abs. 1a, §§ 14e, 14f, 19a, 19c und 19d sind ab 1. Jänner 2007 anzuwenden;“
+  * § 39 Abs 31 lit b: „ist im Rahmen dieser Schlussabrechnung § 19b dergestalt anzuwenden, dass bei Abrechnung der Erhaltungs- und Verbesserungsbeiträge auch die bisher im Sinne des § 14d Abs. 1a geleisteten Beiträge zur Rücklage zu berücksichtigen sind; für Einwendungen gegen diese Abrechnung wird die Frist des § 19 Abs. 1 letzter Satz um weitere sechs Monate verlängert.“
+* **§ 39 Abs 8 Z 2 WGG** (vor Inkrafttreten des WGG bezogene Baulichkeiten): „§ 19 Abs. 1 zweiter Satz findet keine Anwendung; bei der nach dem Inkrafttreten dieses Bundesgesetzes erstmaligen Vorlage der jährlichen Abrechnungen im Sinne des § 19 ist der Saldo zum 31. Dezember 1978 auszuweisen und gilt als endgültig anerkannt;“ (nicht gerechnet: Anerkennung des Saldos 1978 ohne Frist; welchen Satz die Verweisung auf den zweiten Satz heute meint, ist nicht geklärt).
+
+Die verlängerte Frist des Abs 31 lit b ist in den Ereignissen (`schlussabrechnungNach39Abs31`) gerechnet.
+
 ## Rechtsprechung
 
 Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §19“ (11 Treffer, erste 10 gelesen). VwGH und VfGH nicht abgefragt.
@@ -53,7 +62,7 @@ Nicht übernommen:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 61 Mutanten, 55 gültig, 53 getötet, 2 überlebt, 6 ungültig. Überlebt sind gleichwertige Mutationen (Reihenfolge von Und; Vergleich bei gleichem Datum). Die Sätze über `WEG.ErtraegnisseAbrechnung` und der Ausweissatz brechen nicht an Mutanten dieses Moduls; die zwei Definitionen ohne gültigen Mutanten mit eigenen Mutanten geprüft (getötet).
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: @@MUT_JA@@ Überlebt sind gleichwertige Mutationen (Reihenfolge von Und; Vergleich bei gleichem Datum). Die Sätze über `WEG.ErtraegnisseAbrechnung` und der Ausweissatz brechen nicht an Mutanten dieses Moduls; die zwei Definitionen ohne gültigen Mutanten mit eigenen Mutanten geprüft (getötet).
 
 ## Nicht modelliert
 
@@ -63,7 +72,7 @@ Nicht übernommen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 19 WGG, OGH RS0083541, RS0083579, RS0124548, RS0083599, RS0083381 | `abrechnungsfrist_19`, `posten_merkmale`, `ausweis_merkmale`, `ausweisposten_sechs`, `anerkennung_abrechnung`, `durchsetzung_19`
+-- Modultabelle: § 19 WGG, OGH RS0083541, RS0083579, RS0124548, RS0083599, RS0083381 | `abrechnungsfrist_19`, `posten_merkmale`, `ausweis_merkmale`, `ausweisposten_sechs`, `anerkennung_abrechnung`, `schlussabrechnung_frist`, `durchsetzung_19`
 
 namespace AustrianLawLean.WGG.Jahresabrechnung
 
@@ -182,6 +191,8 @@ structure Ereignisse where
   einsicht : Datum
   /-- Tag, an dem die bei der Einsicht verlangte Kopie geliefert wurde (none: nicht verlangt). -/
   kopieGeliefert : Option Datum
+  /-- Schlussabrechnung nach § 39 Abs 31 lit a (vor 2007 begründetes Wohnungseigentum): Frist um sechs Monate länger (lit b). -/
+  schlussabrechnungNach39Abs31 : Bool
   deriving Repr
 
 /-- Der Beginn nach der Lesart. -/
@@ -191,12 +202,15 @@ def beginn (l : Fristbeginn) (e : Ereignisse) : Datum :=
   | .abAuflageUndEinsicht => if Datum.le e.auflage e.einsicht then e.einsicht else e.auflage
   | .abKopie => e.kopieGeliefert.getD e.auflage
 
-/-- § 19 Abs 1 Satz 6: Ende der sechs Monate (Handlung: Einwendung). -/
+/-- § 19 Abs 1 Satz 6 mit § 39 Abs 31 lit b: die Zahl der Monate: sechs, bei der Schlussabrechnung nach Abs 31 lit a zwölf. -/
+def einwendungsMonate (e : Ereignisse) : Nat := if e.schlussabrechnungNach39Abs31 then 12 else 6
+
+/-- § 19 Abs 1 Satz 6: Ende der Einwendungsfrist (`einwendungsMonate`; Handlung: Einwendung). -/
 def einwendungsEnde (k : Fristkalender) (l : Fristbeginn) (e : Ereignisse) : Ende :=
-  Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate (beginn l e) 6))
+  Regel.zivilrecht.ende k (Datum.toTag (Datum.plusMonate (beginn l e) (einwendungsMonate e)))
 
 /-- § 19 Abs 1 Satz 6: Die Abrechnung über Betriebskosten, Gemeinschaftsanlagen und Abgaben gilt als endgültig geprüft und anerkannt,
-    soweit nicht binnen sechs Monaten begründete Einwendungen erhoben werden. einwendung ist der Tag der Einwendung (none: keine),
+    soweit nicht binnen der Frist (`einwendungsMonate`: sechs, nach § 39 Abs 31 lit b zwölf Monate) begründete Einwendungen erhoben werden. einwendung ist der Tag der Einwendung (none: keine),
     begruendet die Wertung. Für Erhaltungs- und Verbesserungsbeiträge sagt der Satz nichts (offen). Vor Fristablauf ohne Einwendung
     ist noch nichts anerkannt.
 
@@ -271,28 +285,37 @@ theorem einsicht_und_auflage :
 /-- Auflage am 8. 5. 2026: Ende 9. 11. 2026. Nach dem Ablauf ohne Einwendung anerkannt, am letzten Tag noch nicht; begründete
     fristgerechte Einwendung hindert, verspätete nicht; offene Begründung bleibt offen; Erhaltungsbeiträge offen. -/
 theorem anerkennung_abrechnung :
-    anerkannt (argKalender .offen) .betriebskosten .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none⟩ none .ja ⟨2026, 11, 9⟩ = .nein ∧
-    anerkannt (argKalender .offen) .betriebskosten .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none⟩ none .ja ⟨2026, 11, 10⟩ = .ja ∧
-    anerkannt (argKalender .offen) .gemeinschaftsanlagen .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none⟩ (some ⟨2026, 11, 9⟩) .ja
+    anerkannt (argKalender .offen) .betriebskosten .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none, false⟩ none .ja ⟨2026, 11, 9⟩ = .nein ∧
+    anerkannt (argKalender .offen) .betriebskosten .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none, false⟩ none .ja ⟨2026, 11, 10⟩ = .ja ∧
+    anerkannt (argKalender .offen) .gemeinschaftsanlagen .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none, false⟩ (some ⟨2026, 11, 9⟩) .ja
       ⟨2027, 1, 1⟩ = .nein ∧
-    anerkannt (argKalender .offen) .oeffentlicheAbgaben .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none⟩ (some ⟨2026, 11, 10⟩) .ja
+    anerkannt (argKalender .offen) .oeffentlicheAbgaben .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none, false⟩ (some ⟨2026, 11, 10⟩) .ja
       ⟨2027, 1, 1⟩ = .ja ∧
-    anerkannt (argKalender .offen) .betriebskosten .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none⟩ (some ⟨2026, 9, 1⟩) .nein
+    anerkannt (argKalender .offen) .betriebskosten .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none, false⟩ (some ⟨2026, 9, 1⟩) .nein
       ⟨2027, 1, 1⟩ = .ja ∧
-    anerkannt (argKalender .offen) .betriebskosten .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none⟩ (some ⟨2026, 9, 1⟩) .offen
+    anerkannt (argKalender .offen) .betriebskosten .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none, false⟩ (some ⟨2026, 9, 1⟩) .offen
       ⟨2027, 1, 1⟩ = .offen ∧
-    anerkannt (argKalender .offen) .erhaltungsVerbesserungsbeitraege .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none⟩ none .ja
+    anerkannt (argKalender .offen) .erhaltungsVerbesserungsbeitraege .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none, false⟩ none .ja
       ⟨2030, 1, 1⟩ = .offen := by decide +kernel
+
+/-- § 39 Abs 31 lit b: Bei der Schlussabrechnung sind es zwölf Monate; am 9. 11. 2026 und noch am 10. 5. 2027 ist nichts anerkannt, die
+    Einwendung vom 10. 11. 2026 hindert. -/
+theorem schlussabrechnung_frist :
+    einwendungsMonate ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none, true⟩ = 12 ∧ einwendungsMonate ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none, false⟩ = 6 ∧
+    anerkannt (argKalender .offen) .betriebskosten .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none, true⟩ none .ja ⟨2026, 11, 10⟩ = .nein ∧
+    anerkannt (argKalender .offen) .betriebskosten .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none, true⟩ none .ja ⟨2027, 5, 11⟩ = .ja ∧
+    anerkannt (argKalender .offen) .betriebskosten .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 5, 8⟩, none, true⟩ (some ⟨2026, 11, 10⟩) .ja
+      ⟨2028, 1, 1⟩ = .nein := by decide +kernel
 
 /-- Die Lesarten zum Beginn unterscheiden sich: Einsicht am 1. 7. 2026 oder Kopie am 1. 8. 2026 verschieben das Ende. -/
 theorem beginn_lesarten_abrechnung :
-    beginn .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 7, 1⟩, some ⟨2026, 8, 1⟩⟩ = ⟨2026, 5, 8⟩ ∧
-    beginn .abAuflageUndEinsicht ⟨⟨2026, 5, 8⟩, ⟨2026, 7, 1⟩, none⟩ = ⟨2026, 7, 1⟩ ∧
-    beginn .abAuflageUndEinsicht ⟨⟨2026, 5, 8⟩, ⟨2026, 3, 1⟩, none⟩ = ⟨2026, 5, 8⟩ ∧
-    beginn .abKopie ⟨⟨2026, 5, 8⟩, ⟨2026, 7, 1⟩, some ⟨2026, 8, 1⟩⟩ = ⟨2026, 8, 1⟩ ∧
-    beginn .abKopie ⟨⟨2026, 5, 8⟩, ⟨2026, 7, 1⟩, none⟩ = ⟨2026, 5, 8⟩ ∧
-    einwendungsEnde (argKalender .offen) .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 7, 1⟩, none⟩ ≠
-      einwendungsEnde (argKalender .offen) .abAuflageUndEinsicht ⟨⟨2026, 5, 8⟩, ⟨2026, 7, 1⟩, none⟩ := by decide +kernel
+    beginn .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 7, 1⟩, some ⟨2026, 8, 1⟩, false⟩ = ⟨2026, 5, 8⟩ ∧
+    beginn .abAuflageUndEinsicht ⟨⟨2026, 5, 8⟩, ⟨2026, 7, 1⟩, none, false⟩ = ⟨2026, 7, 1⟩ ∧
+    beginn .abAuflageUndEinsicht ⟨⟨2026, 5, 8⟩, ⟨2026, 3, 1⟩, none, false⟩ = ⟨2026, 5, 8⟩ ∧
+    beginn .abKopie ⟨⟨2026, 5, 8⟩, ⟨2026, 7, 1⟩, some ⟨2026, 8, 1⟩, false⟩ = ⟨2026, 8, 1⟩ ∧
+    beginn .abKopie ⟨⟨2026, 5, 8⟩, ⟨2026, 7, 1⟩, none, false⟩ = ⟨2026, 5, 8⟩ ∧
+    einwendungsEnde (argKalender .offen) .abAuflage ⟨⟨2026, 5, 8⟩, ⟨2026, 7, 1⟩, none, false⟩ ≠
+      einwendungsEnde (argKalender .offen) .abAuflageUndEinsicht ⟨⟨2026, 5, 8⟩, ⟨2026, 7, 1⟩, none, false⟩ := by decide +kernel
 
 /-- Durchsetzung: nur bei Nichterfüllung mit Antrag; Strafrahmen und Verhängung wie nach § 20 Abs 4 MRG. -/
 theorem durchsetzung_19 :

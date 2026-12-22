@@ -94,8 +94,8 @@ Abs 4 Satz 2 und § 13 Abs 2 in älteren Fassungen ist nicht Teil des geltenden 
 
 * Die Verrechnung mit Forderungen des Vermieters (§ 17 Abs 3 Halbsatz 2), der Verzug und die
   Verzinsung nach acht Wochen, die Höhe der Beträge selbst (Grund- und Baukostenbeiträge nach § 17 Abs 6
-  Satz 1, Preisbasis wird nur als Alter geprüft), die Umfinanzierung (§§ 17a bis 17c: nur der Anspruch
-  auf Rückzahlung nach 8 Wochen ist als `umfinanzierungFaellig` modelliert), Auswirkung der Insolvenz
+  Satz 1, Preisbasis wird nur als Alter geprüft), die Umfinanzierung (§ 17a: nur der Anspruch
+  auf Rückzahlung nach 8 Wochen ist als `umfinanzierungFaellig` modelliert; §§ 17b und 17c rechnet `WGG.Umfinanzierung`), Auswirkung der Insolvenz
   (RS0134344), mehrere Mieter und Erben, die Rückzahlung bei Eintritt (§ 14 MRG, RS0116682, RS0116683).
 * Die Übergangsregel § 39 Abs 27 WGG für vor dem 1. Juli 2000 bezogene Baulichkeiten (Altbetrag mit 2 vH und Aufwertung bis
   31. 12. 2000, danach 1 vH; dazu LG Wr. Neustadt 18 R 132/15p, Rechtssatz RWN0000020, 19. 4. 2016, ECLI:AT:LG00239:2016:RWN0000020:

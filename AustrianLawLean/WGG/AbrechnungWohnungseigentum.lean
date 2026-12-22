@@ -38,6 +38,14 @@ Zitate:
   * § 19d Abs 2: „Zu den Beiträgen gemäß Abs. 1 Z 2 lit. a ist das (anteilige) Ausmaß der aus der Rücklage gemäß § 31 WEG 2002 für Erhaltung und Verbesserung verwendeten Beträge bekannt zu geben.“
   * § 19d Abs 3: „Der Bundesminister für Wirtschaft und Arbeit kann durch Verordnung auch nur diesbezügliche Teile von ÖNORMEN bezeichnen, die in besonderem Maß als Grund- und Vorlage für eine ordentliche Abrechnung gegenüber dem Wohnungseigentums-Mieter geeignet sind.“
 
+* **§ 21 Abs 1 Z 7 MRG** (`NOR40008322`, zu lit a und c): „die im § 22 bestimmten Auslagen für die Verwaltung;“
+
+## Übergangsrecht (§ 39, `NOR40268886`)
+
+* **§ 39 Abs 31 lit a WGG** (vor dem 1. Jänner 2007 begründetes Wohnungseigentum): „ist für den Zeitraum bis 31. Dezember 2006 eine Schlussabrechnung gemäß § 19b spätestens bis zum 30. Juni 2007 zu legen; die § 14 Abs. 2b, § 14d Abs. 1a, §§ 14e, 14f, 19a, 19c und 19d sind ab 1. Jänner 2007 anzuwenden;“
+
+Gerechnet ist die Frist der Schlussabrechnung (`schlussabrechnungAbs31Ende`); dass §§ 19a, 19c und 19d für solches Wohnungseigentum erst ab 1. Jänner 2007 gelten, ist nicht gerechnet. Die verlängerte Einwendungsfrist rechnet `WGG.Jahresabrechnung.anerkannt`.
+
 ## Rechtsprechung
 
 Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §19a“ (1 Treffer), „WGG §19b“ (0), „WGG §19c“ (1), „WGG §19d“ (0). 0 Treffer heißt nicht, dass es keine Rechtsprechung gibt. VwGH und VfGH nicht abgefragt.
@@ -49,7 +57,7 @@ Gerechnet:
 ## Spannungen
 
 **Wortlautfragen:**
-* Lit a nimmt die Z 7 des § 21 Abs 1 MRG aus; welcher Litera sie gehört, sagt lit a nicht (Verwaltungskosten sind eigens in lit c genannt).
+* Lit a nimmt die Z 7 des § 21 Abs 1 MRG aus (Auslagen für die Verwaltung); sie gehört zu den Verwaltungskosten der lit c.
 * § 19d Abs 1 Z 2 verlangt „angemessene“ Rücklagebeiträge; das ist Wertung.
 * § 19d Abs 1 ist hinreichend („jedenfalls“); fehlt etwas, sagt der Satz nichts.
 
@@ -62,17 +70,18 @@ Gerechnet:
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 58 Mutanten, 56 gültig, 56 getötet, 0 überlebt, 2 ungültig. Der Satz zur gleichen Jahresfrist vergleicht zwei fremde Funktionen.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: @@MUT_AW@@ Der Satz zur gleichen Jahresfrist vergleicht zwei fremde Funktionen.
 
 ## Nicht modelliert
 
+* Die Anwendung der §§ 19a, 19c und 19d erst ab 1. Jänner 2007 für vor diesem Tag begründetes Wohnungseigentum (§ 39 Abs 31 lit a): Die Funktionen nehmen keinen Abrechnungszeitraum.
 * @nicht-modelliert p19d/abs3: Verordnungsermächtigung zu ÖNORMEN ohne prüfbare Voraussetzung.
 * Die Abrechnung nach § 34 WEG selbst (siehe `WEG.ErtraegnisseAbrechnung`) und das Entgelt nach § 14e (siehe `WGG.WohnungseigentumPreis`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19a bis 19d WGG, OGH RS0134288, RS0125917 | `jahresfrist_wie_34weg`, `abrechnung_19a`, `gliederung_19a`, `verwalter_grenzen`, `abs37_grenzen`, `abrechnung_19b_19c`, `abrechnung_19d_merkmale`
+-- Modultabelle: §§ 19a bis 19d WGG, OGH RS0134288, RS0125917 | `jahresfrist_wie_34weg`, `abrechnung_19a`, `gliederung_19a`, `verwalter_grenzen`, `abs37_grenzen`, `schlussabrechnung_abs31_frist`, `abrechnung_19b_19c`, `abrechnung_19d_merkmale`
 
 namespace AustrianLawLean.WGG.AbrechnungWohnungseigentum
 
@@ -120,16 +129,16 @@ inductive Litera where
   | a | b | c | d | e | f
   deriving DecidableEq, Repr
 
-/-- § 19a Abs 2: die Gliederung. Die Z 7 des § 21 Abs 1 MRG ist von lit a ausgenommen; wohin sie gehört, sagt lit a nicht (none).
+/-- § 19a Abs 2: die Gliederung. Die Z 7 des § 21 Abs 1 MRG (Auslagen für die Verwaltung) ist von lit a ausgenommen und gehört zu lit c.
 
     @key p19a/abs2/satz1 p19a/abs2/lita p19a/abs2/litb p19a/abs2/litc p19a/abs2/litd p19a/abs2/lite p19a/abs2/litf -/
-def gliederung : Aufwand → Option Litera
-  | .betriebskosten z => if z = 7 then none else some .a
-  | .oeffentlicheAbgabe => some .b
-  | .verwaltungskosten => some .c
-  | .besondereAufwendungen => some .d
-  | .erhaltungVerbesserung => some .e
-  | .uebrigeNichtEntgeltfaehig => some .f
+def gliederung : Aufwand → Litera
+  | .betriebskosten z => if z = 7 then .c else .a
+  | .oeffentlicheAbgabe => .b
+  | .verwaltungskosten => .c
+  | .besondereAufwendungen => .d
+  | .erhaltungVerbesserung => .e
+  | .uebrigeNichtEntgeltfaehig => .f
 
 /-! ## § 19a Abs 4: Verwalter und Vorausschau -/
 
@@ -154,12 +163,14 @@ inductive Uebertragungsweg where
 
 /-- § 19a Abs 4 Satz 2: Solange die Bauvereinigung die Mehrheit hat, ist § 37 Abs 4 WEG für nachträgliche Übertragungen anzuwenden, die
     nicht gemäß § 15c zugunsten der bisherigen Mieter mit zuvor mindestens fünfjähriger Nutzungsdauer erfolgen; dabei tritt an die Stelle
-    des Gutachtens die Vorausschau nach § 20 Abs 2 WEG mit der Angebotslegung. -/
-def abs37Abs4Anwendbar (anteileBv anteileGesamt : Nat) (w : Uebertragungsweg) (angebot : Datum) : Bool :=
-  mehrheitDerAnteile anteileBv anteileGesamt && match w with
+    des Gutachtens die Vorausschau nach § 20 Abs 2 WEG mit der Angebotslegung. Der Satz ordnet die Anwendung nur für diesen Fall an und
+    schließt § 37 Abs 4 WEG sonst nicht aus (offen). -/
+def abs37Abs4Anwendbar (anteileBv anteileGesamt : Nat) (w : Uebertragungsweg) (angebot : Datum) : Wertung :=
+  let angeordnet := mehrheitDerAnteile anteileBv anteileGesamt && match w with
     | .p15cAnBisherige seit => !Datum.le (Datum.plusJahre seit 5) angebot
     | .andereNachtraegliche => true
     | .sonstige => false
+  if angeordnet then .ja else .offen
 
 /-- § 19a Abs 4 Satz 2: Die Vorausschau ist mit der Angebotslegung zu übermitteln.
 
@@ -167,6 +178,11 @@ def abs37Abs4Anwendbar (anteileBv anteileGesamt : Nat) (w : Uebertragungsweg) (a
 def vorausschauRechtzeitig (angebot uebermittelt : Datum) : Bool := Datum.le uebermittelt angebot
 
 /-! ## §§ 19b und 19c: Abrechnung bei der Begründung -/
+
+/-- § 39 Abs 31 lit a: Ende der Frist für die Schlussabrechnung bei vor 2007 begründetem Wohnungseigentum (30. Juni 2007; die Handlung
+    rückt nach der Zivilrechtsregel). -/
+def schlussabrechnungAbs31Ende (k : Fristkalender) : Ende :=
+  AustrianLawLean.Grundlagen.Fristende.Regel.zivilrecht.ende k (Datum.toTag ⟨2007, 6, 30⟩)
 
 /-- § 19b: Bei nachträglicher Wohnungseigentumsbegründung ist die Abrechnung nach § 19 für den Zeitraum bis dahin spätestens mit der ersten
     Abrechnung nach § 19a zu legen (am selben Tag noch).
@@ -238,11 +254,11 @@ theorem abrechnung_19a :
     abrechnungspflicht19a true true = .ja ∧ abrechnungspflicht19a true false = .nein ∧ abrechnungspflicht19a false true = .offen ∧
     abrechnungsfrist (argKalender .offen) ⟨2028, 12, 31⟩ = .am (Datum.toTag ⟨2029, 7, 2⟩) := by decide +kernel
 
-/-- Jeder Aufwand hat seine Litera, die Z 7 der Betriebskosten keine in lit a. -/
+/-- Jeder Aufwand hat seine Litera, die Z 7 der Betriebskosten gehört zu lit c. -/
 theorem gliederung_19a :
-    gliederung (.betriebskosten 1) = some .a ∧ gliederung (.betriebskosten 8) = some .a ∧ gliederung (.betriebskosten 7) = none ∧
-    gliederung .oeffentlicheAbgabe = some .b ∧ gliederung .verwaltungskosten = some .c ∧ gliederung .besondereAufwendungen = some .d ∧
-    gliederung .erhaltungVerbesserung = some .e ∧ gliederung .uebrigeNichtEntgeltfaehig = some .f := by decide
+    gliederung (.betriebskosten 1) = .a ∧ gliederung (.betriebskosten 8) = .a ∧ gliederung (.betriebskosten 7) = .c ∧
+    gliederung .oeffentlicheAbgabe = .b ∧ gliederung .verwaltungskosten = .c ∧ gliederung .besondereAufwendungen = .d ∧
+    gliederung .erhaltungVerbesserung = .e ∧ gliederung .uebrigeNichtEntgeltfaehig = .f := by decide
 
 /-- Mehrheit: genau die Hälfte reicht nicht; dann oder nach Abberufung ist ein anderer Verwalter bestellbar. -/
 theorem verwalter_grenzen :
@@ -250,14 +266,19 @@ theorem verwalter_grenzen :
     andererVerwalterBestellbar 500 1000 false = .ja ∧ andererVerwalterBestellbar 501 1000 false = .offen ∧
     andererVerwalterBestellbar 501 1000 true = .ja := by decide
 
-/-- § 37 Abs 4 WEG: bei Übertragung an bisherige Mieter nach § 15c nur bei weniger als fünf Jahren; nie ohne Mehrheit. -/
+/-- § 37 Abs 4 WEG: bei Übertragung an bisherige Mieter nach § 15c nur bei weniger als fünf Jahren angeordnet; ohne Mehrheit und sonst
+    offen, nie verneint. -/
 theorem abs37_grenzen :
-    abs37Abs4Anwendbar 600 1000 (.p15cAnBisherige ⟨2021, 6, 1⟩) ⟨2026, 6, 1⟩ = false ∧
-    abs37Abs4Anwendbar 600 1000 (.p15cAnBisherige ⟨2021, 6, 2⟩) ⟨2026, 6, 1⟩ = true ∧
-    abs37Abs4Anwendbar 600 1000 .andereNachtraegliche ⟨2026, 6, 1⟩ = true ∧
-    abs37Abs4Anwendbar 600 1000 .sonstige ⟨2026, 6, 1⟩ = false ∧
-    abs37Abs4Anwendbar 500 1000 .andereNachtraegliche ⟨2026, 6, 1⟩ = false ∧
+    abs37Abs4Anwendbar 600 1000 (.p15cAnBisherige ⟨2021, 6, 1⟩) ⟨2026, 6, 1⟩ = .offen ∧
+    abs37Abs4Anwendbar 600 1000 (.p15cAnBisherige ⟨2021, 6, 2⟩) ⟨2026, 6, 1⟩ = .ja ∧
+    abs37Abs4Anwendbar 600 1000 .andereNachtraegliche ⟨2026, 6, 1⟩ = .ja ∧
+    abs37Abs4Anwendbar 600 1000 .sonstige ⟨2026, 6, 1⟩ = .offen ∧
+    abs37Abs4Anwendbar 500 1000 .andereNachtraegliche ⟨2026, 6, 1⟩ = .offen ∧
     vorausschauRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 1⟩ = true ∧ vorausschauRechtzeitig ⟨2026, 6, 1⟩ ⟨2026, 6, 2⟩ = false := by decide
+
+/-- § 39 Abs 31 lit a: Der 30. Juni 2007 ist ein Samstag, das Ende rückt auf den 2. Juli 2007. -/
+theorem schlussabrechnung_abs31_frist :
+    schlussabrechnungAbs31Ende (argKalender .offen) = .am (Datum.toTag ⟨2007, 7, 2⟩) := by decide +kernel
 
 /-- §§ 19b und 19c: am Tag der Bezugsabrechnung noch rechtzeitig, danach nicht; § 19c nur für den erwerbenden Mieter eines nach § 14e
     vermieteten Objekts. -/

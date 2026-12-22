@@ -69,6 +69,11 @@ Das Inkrafttretensdatum steht in den Metadaten der RIS-Dokumente (§§ 15c, 15e,
 **§ 15f WGG** (`NOR40216880`, geltende Fassung):
 * § 15f Abs 1 Satz 1: „Ein Anspruch gemäß § 15c lit. a besteht nur für Personen gemäß § 8 Abs. 4 und ihnen gemäß § 8 Abs. 5 gleichgestellte Personen.“
 
+* § 39 Abs 34: „§ 14d Abs. 5 und § 15g in der Fassung BGBl. I Nr. 157/2015 sind anzuwenden, wenn nach dem 31. Dezember 2015 ein Antrag auf nachträgliche Übertragung in das Wohnungseigentum gemäß § 15e gestellt oder ein Anbot der Bauvereinigung gemäß § 15c lit. b gelegt worden ist.“
+* § 39 Abs 36 Satz 3: „§ 14 Abs. 2 und § 14d Abs. 5, jeweils idF BGBl. I Nr. 85/2019, sind auf alle ab deren Inkrafttreten bereits anhängig gemachten Verfahren anzuwenden.“
+
+Die Anrechnung von 60 vH steht in der Vorfassung vor 2016 (`NOR40105113`) nicht in Abs 5; dort ordnet Abs 8a eine Übertragung in die Rücklage an (nicht modelliert). Die Fassung BGBl. I Nr. 157/2015 (`NOR40177656`) enthält sie.
+
 **Vorfassungen** (gelesen mit Stichtag 30. und 31. Juli 2019), für vor dem 1. August 2019 abgeschlossene Verträge:
 * **§ 15c** (`NOR40026144`, ab 1. Jänner 2002): „bei unter Zuhilfenahme öffentlicher Mittel errichteten Wohnungen (Geschäftsräumen), wenn die Förderung aufrecht ist und neben dem Entgelt nach dem 30. Juni 2000 ein Einmalbetrag im Ausmaß von mehr als 50 € pro Quadratmeter Nutzfläche eingehoben worden ist“. Keine Grenze von 30 Jahren, keine von 40 m².
 * **§ 15e Abs 1** (`NOR40080557`, ab 1. Oktober 2006): „in den Fällen a) des § 15c lit. a Z 1 nach Ablauf von zehn, höchstens aber fünfzehn Jahren nach erstmaligem Bezug der Baulichkeit (eines nachträglich errichteten weiteren Miet- oder Nutzungsgegenstandes), b) des § 15c lit. a Z 2 nach zehn-, höchstens aber fünfzehnjähriger Dauer seines Miet- oder sonstigen Nutzungsvertrages“. Keine Zahl der Anträge genannt.
@@ -132,14 +137,15 @@ die Fälle des § 15c lit a meinen.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 172 Mutanten, 167 gültig, 167 getötet, 0 überlebt, 5 ungültig.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: @@MUT_EI@@
 
 ## Nicht modelliert
 
 * Der Preis (Fixpreis nach § 15d Abs 1, Angemessenheit nach § 23, gerichtliche Festsetzung nach § 15d
   Abs 2 und 3, § 15e Abs 2), das Verfahren nach § 22, die Fristverlängerung bei Einwendungen (§ 15e Abs
-  3a), die Rechtsfolgen der Annahme (Wohnungseigentumsbewerber nach § 2 Abs 6 WEG 2002), Vorkaufsrecht
-  und Veräußerungsverbote (§ 15h ff), Übertragung von Ein- und Abstellplätzen (RS0134530), Nachmieter.
+  3a), die Rechtsfolgen der Annahme (Wohnungseigentumsbewerber nach § 2 Abs 6 WEG 2002), die
+  Veräußerungsverbote, Übertragung von Ein- und Abstellplätzen (RS0134530), Nachmieter. Vorkaufsrecht und Differenzbetrag (§§ 15g,
+  15i) rechnet `WGG.VorkaufsrechtDifferenzbetrag`, den Mietzins nach der Übertragung (§ 15h) `WGG.MietzinsNachEigentumsuebertragung`.
 * Verträge vor dem 1. Jänner 2002 (§ 15c) und vor dem 1. Oktober 2006 (§ 15e): ältere Fassungen nicht gelesen, die Ergebnisse sind
   offen. Die Folge eines Angebots an eine Person außerhalb des Kreises (§ 15f Abs 2) ist offen.
 * Die Abrechnung nach § 19c und die Höhe der nicht verbrauchten Beiträge (Parameter), die Übertragung
@@ -348,12 +354,22 @@ def einwendungRechtzeitig (monateSeitAngebot : Nat) : Bool := monateSeitAngebot 
 /-- § 15e Abs 3: Die Erklärung (Annahme) binnen sechs Monaten (Fristbeginn nicht modelliert). -/
 def erklaerungRechtzeitig (monate : Nat) : Bool := monate ≤ 6
 
-/-- § 14d Abs 5 Satz 2: Zahlungsminderung beim nachträglichen Wohnungseigentumserwerb: 60 vH der nicht
-    verbrauchten Erhaltungs- und Verbesserungsbeiträge (Cent, abgerundet). -/
-def evbAnrechnung (nichtVerbrauchtCent : Nat) : Nat := nichtVerbrauchtCent * 60 / 100
+/-- § 14d Abs 5 Satz 2 mit § 39 Abs 34 und Abs 36 Satz 3: Zahlungsminderung beim nachträglichen Wohnungseigentumserwerb: 60 vH der nicht
+    verbrauchten Erhaltungs- und Verbesserungsbeiträge (Cent, abgerundet), bei Antrag nach § 15e oder Angebot nach § 15c lit b ab
+    1. Jänner 2016; für frühere gibt die Funktion nichts an (none). -/
+def evbAnrechnung (antragOderAngebot : Datum) (nichtVerbrauchtCent : Nat) : Option Nat :=
+  if Datum.le ⟨2016, 1, 1⟩ antragOderAngebot then some (nichtVerbrauchtCent * 60 / 100) else none
 
-theorem evb_anrechnung_le (n : Nat) : evbAnrechnung n ≤ n := by
-  unfold evbAnrechnung; omega
+theorem evb_anrechnung_le (d : Datum) (n a : Nat) (h : evbAnrechnung d n = some a) : a ≤ n := by
+  unfold evbAnrechnung at h
+  split at h
+  · simp only [Option.some.injEq] at h; omega
+  · exact absurd h (by simp)
+
+/-- Grenztage des § 39 Abs 34: Antrag oder Angebot ab 1. Jänner 2016 mit 60 vH, am 31. Dezember 2015 nicht. -/
+theorem evb_anrechnung_grenzen :
+    evbAnrechnung ⟨2016, 1, 1⟩ 10000 = some 6000 ∧ evbAnrechnung ⟨2015, 12, 31⟩ 10000 = none ∧
+    evbAnrechnung ⟨2026, 1, 1⟩ 101 = some 60 := by decide
 
 /-- Bei neuen Verträgen kein Antrag vor dem sechsten Vertragsjahr. -/
 theorem kein_antrag_vor_jahr_6 (d : Datum) (hd : nachInkrafttreten2019 d = true) (x : Anlass) (f : Bool) (n m a : Nat) (h : n ≤ 5) :
@@ -562,6 +578,6 @@ example : angebotsfristMonate none = some 3 ∧ angebotsfristMonate (some 6) = s
     erklaerungRechtzeitig 6 = true ∧ erklaerungRechtzeitig 7 = false := by decide
 
 /-- 60 vH von 1000 Euro nicht verbrauchter Beiträge sind 600 Euro. -/
-example : evbAnrechnung 100000 = 60000 := by decide
+example : evbAnrechnung ⟨2026, 1, 1⟩ 100000 = some 60000 := by decide
 
 end AustrianLawLean.WGG.Eigentum

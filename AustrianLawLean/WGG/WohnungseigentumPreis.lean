@@ -37,7 +37,7 @@ Zitate:
 * § 8 Abs 6 Z 1: „dies einer Person aufgrund eines physisch oder psychisch dauerhaft schlechten Gesundheitszustandes nicht zugemutet werden kann, wobei der Nachweis durch ein amtsärztliches Gutachten zu erfolgen hat, oder“
 * § 8 Abs 6 Z 2: „es sich um Personen handelt, die nach Vollendung des 60. Lebensjahres erstmals ihren Hauptwohnsitz in Österreich begründet haben.“
 
-**§ 18 Abs 3b WGG** (`NOR40177543`; § 18 selbst ist hier nicht modelliert, nur der Maßstab für § 15a Abs 2):
+**§ 18 Abs 3b WGG** (`NOR40177543`; hier nur der Maßstab für § 15a Abs 2; § 18 rechnet `WGG.EndabrechnungEinwendungen`):
 * § 18 Abs 3b: „Ein Fixpreis gemäß §§ 15a und 15d ist offenkundig unangemessen, wenn er den ortsüblichen Preis für frei finanzierte gleichartige Objekte - in den Fällen des § 15d unter Berücksichtigung der vom Mieter oder sonstigen Nutzungsberechtigten zu übernehmenden Verpflichtungen der Bauvereinigung - übersteigt.“
 
 **§ 39 Abs 37 Satz 2 WGG** (`NOR40268886`; Übergang zu § 15f idF BGBl. I Nr. 85/2019, in Kraft seit 1. August 2019):

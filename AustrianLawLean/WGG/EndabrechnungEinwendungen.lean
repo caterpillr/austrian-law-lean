@@ -33,6 +33,12 @@ Zitate:
   * § 18 Abs 4 Satz 3: „§ 19 Abs. 1 letzter Satz bleibt unberührt.“
   * § 18 Abs 5: „Beträge die auf Grund einer unwirksamen (teilunwirksamen) Vereinbarung im Sinne des § 21 Abs. 1 Z 1 geleistet wurden, können innerhalb der Frist des Abs. 3 zurückgefordert werden.“
 
+## Übergangsrecht (§ 39, `NOR40268886`)
+
+* **§ 39 Abs 8 Z 3 WGG** (vor Inkrafttreten des WGG bezogene Baulichkeiten): „§ 22 gilt nicht für Anträge, die auf eine Überprüfung der Endabrechnung der gesamten Baukosten oder des Saldos, der zum 31. Dezember 1978 auszuweisen ist, gerichtet sind; diesbezügliche Einwendungen können nicht nach den Bestimmungen dieses Bundesgesetzes, sondern nur auf Grund der bisherigen gesetzlichen Bestimmungen oder vertraglicher Vereinbarungen erhoben werden;“ (für diese Baulichkeiten gibt `verfristet` nichts an; nicht gerechnet).
+* **§ 39 Abs 26 WGG:** „§ 18 Abs. 5 ist auch auf Vereinbarungen anzuwenden, die vor dem 1. Juli 2000 geschlossen wurden.“ (`rueckforderung` kennt deshalb keinen Tag der Vereinbarung.)
+* § 39 Abs 31 lit b (Einwendungen gegen die Schlussabrechnung nach § 19b) ist im Modul `WGG.Jahresabrechnung` gerechnet.
+
 ## Rechtsprechung
 
 Abgefragt am 22. Dezember 2026 (RIS Justiz): „WGG §18“ (11 Treffer, erste 10 gelesen). VwGH und VfGH nicht abgefragt.
@@ -61,13 +67,13 @@ Nicht übernommen:
 ## Befunde
 
 * **Fristverlängerung (`verlaengerung_grenzen`):** Ohne bekanntgegebene Förderabrechnung steht kein Ende fest.
-* **Prüffähigkeit (`kalenderjahre_lesarten`):** Ohne prüffähige Abrechnung keine Verfristung.
+* **Prüffähigkeit (`kalenderjahre_lesarten`, `verfristet_schliesst_rueckforderung_aus`):** Ohne prüffähige Abrechnung keine Verfristung; verfristet und Rückforderung nach Abs 5 schließen einander aus.
 
 **Annahmen:** Beträge in Cent. Die Verschiebung eines Fristendes: für materielle Handlungen (Endabrechnung, Einsicht) die Zivilrechtsregel, für gerichtliche Einwendungen die Verfahrens- oder Zivilrechtsregel, offen bei Divergenz. ‚spätestens sechs Monate vor Ablauf‘ ist als Genehmigung plus sechs Monate nicht nach dem Fristende gerechnet. Die Förderstelle und ihre Bekanntgabe sind Eingabe. Der Beginn mit der Bauführung wird ab dem Vertragsabschluss gezählt (Lesart).
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 105 Mutanten, 85 gültig, 78 getötet, 7 überlebt, 20 ungültig. Überlebt: die Zahl der höchstens geprüften Verlängerungen (99 oder 101 statt 100), gleichwertige Mutationen (Reihenfolge von Und, gleiche Werte bei Übereinstimmung der Lesarten, Grenztag 1. Jänner 1994 mit gleichem Ergebnis) und das Eklatanz-Merkmal, das unter dem Maßstab des ortsüblichen Preises keine Rolle spielt. `einwendungsEnde18` mit eigenem Mutanten geprüft (getötet).
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: @@MUT_EN@@ `einwendungsEnde18` mit eigenem Mutanten geprüft (getötet).
 
 ## Nicht modelliert
 
@@ -77,7 +83,7 @@ Nicht übernommen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 18 WGG, OGH RS0124635, RS0112051, RS0112050, RS0131042, RS0127757, RS0083189 | `verlaengerung_grenzen`, `kalenderjahre_lesarten`, `fixpreis_einwendung_grenzen`, `unangemessenheit_grenzen`, `entgelt_einwendung_grenzen`, `rueckforderung_abs5`
+-- Modultabelle: § 18 WGG, OGH RS0124635, RS0112051, RS0112050, RS0131042, RS0127757, RS0083189 | `verlaengerung_grenzen`, `kalenderjahre_lesarten`, `fixpreis_einwendung_grenzen`, `unangemessenheit_grenzen`, `entgelt_einwendung_grenzen`, `rueckforderung_abs5`, `verfristet_schliesst_rueckforderung_aus`
 
 namespace AustrianLawLean.WGG.EndabrechnungEinwendungen
 
@@ -158,12 +164,16 @@ def endabrechnungsFrist (bezug : Datum) (gefoerdert : Bool) (genehmigungBekanntg
     | some g => some (verlaengert g maxVerlaengerungen basis)
     | none => none
 
-/-- Ist die Endabrechnung am Tag gelegt rechtzeitig? Die Handlung rückt nach der Zivilrechtsregel. -/
+/-- Ist die Endabrechnung am Tag gelegt rechtzeitig? Die Handlung rückt nach der Zivilrechtsregel. Fehlt bei gefördertem Bauvorhaben die
+    Genehmigung, kann sich die Frist nur verlängern (Abs 3 Satz 2): bis zum Ende der fünf Jahre ja, danach offen. -/
 def endabrechnungRechtzeitig (k : Fristkalender) (bezug : Datum) (gefoerdert : Bool) (genehmigung : Option Datum) (gelegt : Datum) :
     Wertung :=
   match endabrechnungsFrist bezug gefoerdert genehmigung with
   | some f => (Regel.zivilrecht.ende k (Datum.toTag f)).rechtzeitig (Datum.toTag gelegt)
-  | none => .offen
+  | none =>
+    match (Regel.zivilrecht.ende k (Datum.toTag (Datum.plusJahre bezug 5))).rechtzeitig (Datum.toTag gelegt) with
+    | .ja => .ja
+    | .nein | .offen => .offen
 
 /-- § 18 Abs 3 Satz 3: Einsicht in die Belege innerhalb von drei Jahren nach Legung; letzter Tag.
 
@@ -289,11 +299,15 @@ def entgeltEinwendungZulaessig (k : Fristkalender) (bekanntgabe : Datum) (befris
     ((entgeltEinwendungsEnde k bekanntgabe befristet monateBisAufloesung).rechtzeitig (Datum.toTag tag))
 
 /-- § 18 Abs 5: Beträge aus einer unwirksamen (teilunwirksamen) Vereinbarung nach § 21 Abs 1 Z 1 können in der Frist des Abs 3 (drei
-    Kalenderjahre ab Legung) zurückgefordert werden; außerhalb sagt Abs 5 nichts.
+    Kalenderjahre ab Legung, `verfristet` mit derselben Prüffähigkeit) zurückgefordert werden. Ohne unwirksame Vereinbarung sagt Abs 5
+    nichts (offen). Er gilt auch für Vereinbarungen vor dem 1. Juli 2000 (§ 39 Abs 26).
 
     @key p18/abs5 -/
-def rueckforderung (k : Fristkalender) (vereinbarungUnwirksam : Wertung) (legung tag : Datum) (l : Option Jahreslesart) : Wertung :=
-  Wertung.und vereinbarungUnwirksam (Wertung.nicht (verfristet k legung tag .ja l))
+def rueckforderung (k : Fristkalender) (vereinbarungUnwirksam : Wertung) (legung tag : Datum) (pruefFaehig : Wertung)
+    (l : Option Jahreslesart) : Wertung :=
+  match vereinbarungUnwirksam with
+  | .ja => Wertung.nicht (verfristet k legung tag pruefFaehig l)
+  | .nein | .offen => .offen
 
 /-! ## Sätze -/
 
@@ -313,13 +327,16 @@ theorem vertragsangaben :
     fixpreisvertragVollstaendig ⟨false, false, false⟩ = false ∧ fixpreisvertragVollstaendig ⟨true, true, false⟩ = false ∧
     fixpreisvertragVollstaendig ⟨true, true, true⟩ = true := by decide
 
-/-- Fünf Jahre ab 1. 4. 2024 enden am 1. 4. 2029 (Sonntag, also 2. 4.). -/
+/-- Fünf Jahre ab 1. 4. 2024 enden am 1. 4. 2029 (Sonntag; der 2. 4. ist Ostermontag, also 3. 4.). Ohne Förderabrechnung bis dahin ja,
+    danach offen. -/
 theorem endabrechnung_frist :
     endabrechnungsFrist ⟨2024, 4, 1⟩ false none = some ⟨2029, 4, 1⟩ ∧
     endabrechnungRechtzeitig (argKalender .offen) ⟨2024, 4, 1⟩ false none ⟨2029, 4, 3⟩ = .ja ∧
     endabrechnungRechtzeitig (argKalender .offen) ⟨2024, 4, 1⟩ false none ⟨2029, 4, 4⟩ = .nein ∧
     endabrechnungsFrist ⟨2024, 4, 1⟩ true none = none ∧
-    endabrechnungRechtzeitig (argKalender .offen) ⟨2024, 4, 1⟩ true none ⟨2029, 4, 2⟩ = .offen := by decide +kernel
+    endabrechnungRechtzeitig (argKalender .offen) ⟨2024, 4, 1⟩ true none ⟨2025, 4, 1⟩ = .ja ∧
+    endabrechnungRechtzeitig (argKalender .offen) ⟨2024, 4, 1⟩ true none ⟨2029, 4, 3⟩ = .ja ∧
+    endabrechnungRechtzeitig (argKalender .offen) ⟨2024, 4, 1⟩ true none ⟨2029, 4, 4⟩ = .offen := by decide +kernel
 
 /-- Die Verlängerung: Genehmigung genau sechs Monate vor Ablauf verlängert nicht, einen Tag später ein Jahr, sehr spät mehrere Jahre. -/
 theorem verlaengerung_grenzen :
@@ -381,10 +398,20 @@ theorem entgelt_einwendung_grenzen :
     entgeltVerjaehrungsEnde (argKalender .offen) ⟨2026, 3, 16⟩ false = none ∧
     entgeltVerjaehrungsEnde (argKalender .offen) ⟨2026, 3, 16⟩ true = some (.am (Datum.toTag ⟨2036, 3, 17⟩)) := by decide +kernel
 
-/-- Rückforderung: nur bei unwirksamer Vereinbarung und bis zum Ende der Frist. -/
+/-- Rückforderung: bei unwirksamer Vereinbarung bis zum Ende der Frist, ohne sie sagt Abs 5 nichts; ohne prüffähige Abrechnung keine
+    Verfristung. -/
 theorem rueckforderung_abs5 :
-    rueckforderung (argKalender .offen) .ja ⟨2026, 3, 15⟩ ⟨2029, 3, 15⟩ none = .ja ∧
-    rueckforderung (argKalender .offen) .nein ⟨2026, 3, 15⟩ ⟨2029, 3, 15⟩ none = .nein ∧
-    rueckforderung (argKalender .offen) .ja ⟨2026, 3, 15⟩ ⟨2030, 2, 1⟩ none = .nein := by decide +kernel
+    rueckforderung (argKalender .offen) .ja ⟨2026, 3, 15⟩ ⟨2029, 3, 15⟩ .ja none = .ja ∧
+    rueckforderung (argKalender .offen) .nein ⟨2026, 3, 15⟩ ⟨2029, 3, 15⟩ .ja none = .offen ∧
+    rueckforderung (argKalender .offen) .offen ⟨2026, 3, 15⟩ ⟨2029, 3, 15⟩ .ja none = .offen ∧
+    rueckforderung (argKalender .offen) .ja ⟨2026, 3, 15⟩ ⟨2030, 2, 1⟩ .ja none = .nein ∧
+    rueckforderung (argKalender .offen) .ja ⟨2026, 3, 15⟩ ⟨2030, 2, 1⟩ .nein none = .ja ∧
+    rueckforderung (argKalender .offen) .ja ⟨2026, 3, 15⟩ ⟨2030, 2, 1⟩ .offen none = .offen := by decide +kernel
+
+/-- Verfristet und Rückforderung nach Abs 5 schließen einander aus. -/
+theorem verfristet_schliesst_rueckforderung_aus (k : Fristkalender) (u : Wertung) (legung tag : Datum) (p : Wertung)
+    (l : Option Jahreslesart) (h : verfristet k legung tag p l = .ja) : rueckforderung k u legung tag p l ≠ .ja := by
+  unfold rueckforderung
+  cases u <;> simp [h, Wertung.nicht]
 
 end AustrianLawLean.WGG.EndabrechnungEinwendungen
