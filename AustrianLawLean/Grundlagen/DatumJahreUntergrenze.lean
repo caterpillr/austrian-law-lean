@@ -5,8 +5,8 @@ import AustrianLawLean.Grundlagen.DatumJahre
 
 Dieses Modul enthält keine Gesetzeszitate. Es ergänzt `Grundlagen/DatumJahre.lean` (ohne dessen Definitionen oder Sätze zu
 ändern). Dort gilt die untere Schranke `jahreUntergrenze k = 365 · k + (k − 4) / 4` nur bis `k = 103`; für `k` von 104 bis 999 ist
-sie falsch (`jahre_untergrenze_ab_104`, dort bewiesen), und ob sie ab `k = 1000` scheitert, lässt die Kopfzeile
-von `DatumJahre.lean` offen (die Wiederholung alle 400 Jahre ist dort bewiesen, `schaltjahreBis_periodisch`). Hier steht die Antwort für jedes `k`.
+sie falsch (`jahre_untergrenze_ab_104`, dort bewiesen; dort steht auch die Wiederholung alle 400 Jahre, `schaltjahreBis_periodisch`).
+Hier steht die scharfe Schranke für jedes `k`.
 
 ## Befunde
 
