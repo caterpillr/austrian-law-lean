@@ -58,7 +58,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 454, 45
 
 ## Mutationstest
 
-MUTATION
+`tools/mutiere.py` (22. Dezember 2026): 144 Mutanten, 127 gültig, 126 getötet, 1 überlebt, 17 ungültig. Der Überlebende ist gleichwertig: In `paket455` stehen Papiere nach § 321 statt der beweglichen Sachen, beide kosten 7,50 Euro. `weitererAntrag454` hat keinen gültigen Werkzeug-Mutanten; drei Handmutanten sind getötet.
 
 ## Nicht modelliert
 

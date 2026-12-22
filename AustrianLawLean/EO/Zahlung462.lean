@@ -67,7 +67,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 461, 46
 
 ## Mutationstest
 
-MUTATION
+`tools/mutiere.py` (22. Dezember 2026): 237 Mutanten, 221 gültig, 221 getötet, 0 überlebt, 16 ungültig.
 
 ## Nicht modelliert
 
@@ -311,6 +311,12 @@ theorem verguetung462_grenzen :
 theorem stufen462_jede_grenze :
     ∀ s ∈ stufen462, summe462 stufen462 s.1 = summe462 stufen462 (s.1 - 1) + s.2 := by decide
 
+/-- **§ 462 Abs 2 Z 1 bis 10 (Bau der Tabelle):** Die Schwellen folgen je Ziffer in gleichen Abständen: 100 Euro; ab 200 je 100; ab 1 200 je 200; 2 000; ab 2 500 je 500; 7 500 und 10 000; ab 20 000 je 10 000; 60 000 und 80 000; ab 100 000 je 25 000; 200 000 Euro. Die Zuschläge nach Z 2, 3, 5 bis 9 gelten je Schwelle. -/
+theorem stufen462_je_ziffer :
+    let z (anzahl erste abstand zuschlag : Nat) := (List.range anzahl).map fun i => (100 * (erste + abstand * i), 100 * zuschlag)
+    stufen462 = z 1 100 0 3 ++ z 9 200 100 2 ++ z 4 1200 200 1 ++ z 1 2000 0 2 ++ z 6 2500 500 5 ++ z 2 7500 2500 10 ++
+      z 4 20000 10000 30 ++ z 2 60000 20000 20 ++ z 3 100000 25000 25 ++ z 1 200000 0 30 := by decide
+
 /-- **Grenzen des Abschlussbonus (§ 462 Abs 4):** 1 000 Euro, 5 000 Euro und 100 000 Euro jeweils einschließlich, einen Cent darüber die nächste Stufe. -/
 theorem bonus462_grenzen :
     bonus462 100000 = 250 ∧ bonus462 100001 = 500 ∧ bonus462 500000 = 500 ∧ bonus462 500001 = 1000 ∧
@@ -328,8 +334,9 @@ theorem verguetung462_kleinstforderung : verguetung462 false 200 200 = some 250 
 theorem sockel462_ergaenzt_466 (e : Nat) (h : 1000 ≤ e) : sockel462 true e + 200 = sockel462 false e := by
   unfold sockel462; split <;> simp_all; omega
 
-/-- **§ 462 mit § 505 Abs 3 (Beispiel):** Forderung 1 500 Euro, 2023 schon 450 Euro gezahlt. Zahlt der Verpflichtete am 1. Jänner 2024 weitere 100 Euro, gebühren nur 2 Euro (Stufe 500 Euro); am 31. Dezember 2023 galt die frühere Fassung. Ohne weitere Zahlung keine Vergütung. -/
+/-- **§ 462 mit § 505 Abs 3 (Beispiel):** Forderung 1 500 Euro, 2023 schon 450 Euro gezahlt. Zahlt der Verpflichtete am 1. Jänner 2024 weitere 100 Euro, gebühren nur 2 Euro (Stufe 500 Euro); am 31. Dezember 2023 galt die frühere Fassung. Ohne weitere Zahlung keine Vergütung. Nach unterbliebener Pfändung für die ersten 10 Euro nur 3 Euro. -/
 theorem zahlung505_beispiel :
+    zahlung505 (kt 2024 1 1) true 0 1000 150000 = some (.cent 300) ∧
     zahlung505 (kt 2024 1 1) false 45000 10000 150000 = some (.cent 200) ∧
     zahlung505 (kt 2023 12 31) false 45000 10000 150000 = some .nichtGeregelt ∧
     zahlung505 (kt 2024 1 1) false 45000 0 150000 = none ∧ zahlung505 (kt 2024 1 1) false 140000 10001 150000 = none := by decide

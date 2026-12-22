@@ -82,7 +82,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 474 bis
 
 ## Mutationstest
 
-MUTATION
+`tools/mutiere.py` (22. Dezember 2026): 94 Mutanten, 87 gültig, 87 getötet, 0 überlebt, 7 ungültig. `obliegt475`, `bedacht475`, `recht475` und `verfahren478` haben keinen gültigen Werkzeug-Mutanten; 13 Handmutanten, einer je Zweig, sind alle getötet.
 
 ## Nicht modelliert
 
@@ -377,11 +377,12 @@ theorem satz474_werte :
     [Gebiet474.kerngebiet, .agglomeration, .laendlich, .duennBesiedelt, .sehrDuennBesiedelt].map (satz474 .jaenner2024) = [121, 180, 265, 355, 432] ∧
     [Gebiet474.kerngebiet, .agglomeration, .laendlich, .duennBesiedelt, .sehrDuennBesiedelt].map (satz474 .juli2021) = [110, 160, 230, 300, 360] := by decide
 
-/-- **§ 474 mit § 506 Z 2 (Kerngebiet):** Auftrag und Amtshandlung am 29. Juli 2026 1,21 Euro, beide am 30. Juli 2026 1,44 Euro; Auftrag am 29. und Amtshandlung am 30. Juli offen. Amtshandlung vor dem Auftrag unmöglich. -/
+/-- **§ 474 mit § 506 Z 2 (Kerngebiet):** Auftrag und Amtshandlung am 29. Juli 2026 1,21 Euro, beide am 30. Juli 2026 1,44 Euro; Auftrag am 29. Juli 2026 oder schon 2023 und Amtshandlung am 30. Juli offen. Amtshandlung vor dem Auftrag unmöglich. -/
 theorem fahrtkosten474_fassungen :
     fahrtkosten474 .kerngebiet false (kt 2026 7 29) (kt 2026 7 29) = some (.cent 121) ∧
     fahrtkosten474 .kerngebiet false (kt 2026 7 30) (kt 2026 7 30) = some (.cent 144) ∧
     fahrtkosten474 .kerngebiet false (kt 2026 7 29) (kt 2026 7 30) = some .offen ∧
+    fahrtkosten474 .kerngebiet false (kt 2023 12 31) (kt 2026 7 30) = some .offen ∧
     fahrtkosten474 .kerngebiet false (kt 2026 7 30) (kt 2026 7 29) = none := by decide
 
 /-- **§ 474 mit § 505 Abs 1 und § 502 Abs 9 (Kerngebiet):** Auftrag vom 31. Dezember 2023: auch 2025 noch 1,10 Euro; Auftrag vom 1. Jänner 2024: 1,21 Euro. Amtshandlung am 30. Juni 2021 nicht geregelt, am 1. Juli 2021 1,10 Euro. -/

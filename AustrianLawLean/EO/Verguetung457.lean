@@ -62,13 +62,13 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 457 bis
 
 **Annahmen:**
 
-* **Übergangsrecht (§ 502 Abs 9, § 505):** § 457, § 458 und § 460 gelten für Amtshandlungen nach dem 30. Juni 2021 (`Uebergang502`, gerechnet in `anspruch457`). § 459 Abs 2 gilt in der geltenden Fassung seit 1. Jänner 2024 (§ 505 Abs 2, gerechnet in `gesamt459`); die frühere ist nicht modelliert. Die Beträge selbst haben eigene Stichtage (`Zahlung462.nach505`).
+* **Übergangsrecht (§ 502 Abs 9, § 505):** § 457, § 458 und § 460 gelten für Amtshandlungen nach dem 30. Juni 2021 (`Uebergang502`, gerechnet in `anspruch457`). § 459 Abs 2 gilt in der geltenden Fassung seit 1. Jänner 2024 (§ 505 Abs 2, gerechnet in `gesamt459`); die frühere ist nicht modelliert. Die Beträge selbst haben eigene Stichtage (`Zahlung462.nach505`). Die übrigen Funktionen (`verteilung457`, `betrag458`, `unterblieben459`, `zahlung459`, `rueckzahlung460`) kennen keinen Tag und setzen Amtshandlungen und Zahlungen nach dem 31. Dezember 2023 voraus.
 * Die Einheit des § 459 Abs 1 ist das Exekutionsverfahren; bei der Exekution auf bewegliche Sachen bildet jeder Vollzugsauftrag auf Antrag auf neuerlichen Vollzug oder neuerliche Versteigerung eine eigene. `gesamt459` rechnet eine Einheit.
 * ‚nicht nach § 33 verbunden‘ ist eine Tatsache; wann zu verbinden ist, rechnet `Verbindung33.verbinden33`.
 
 ## Mutationstest
 
-MUTATION
+`tools/mutiere.py` (22. Dezember 2026): 105 Mutanten, 96 gültig, 94 getötet, 2 überlebt, 9 ungültig. Beide Überlebenden sind gleichwertig: `beide462` ist symmetrisch (`zahlung459`); und in `unterblieben459` ändert ein Minus statt des Plus nichts, weil die Vergütung für die Zahlung entweder 0 ist oder über 2 Euro liegt.
 
 ## Nicht modelliert
 
@@ -362,6 +362,9 @@ theorem unterblieben459_offen (e f z : Nat) (he : 1000 ≤ e) (h : verguetung462
   simp only [unterblieben459, h, Option.map_some, beide462, Betrag462.cent.injEq]
   rw [ite_eq_right (by omega)]
 
+/-- **§ 459 Abs 1 gegen § 462 Abs 3 unter 10 Euro:** Eine Teilzahlung von 9,99 Euro bringt keine eigene Vergütung; es bleibt nach beiden Bestimmungen bei den 2 Euro. -/
+theorem unterblieben459_unter_10 : unterblieben459 999 100000 = some (.cent 200) := by decide
+
 /-- **§ 462 Abs 3 (für alle möglichen Zahlungen ab 10 Euro):** Stehen die 2 Euro daneben zu, ist die Summe gleich der Vergütung für die Zahlung ohne unterbliebene Pfändung. -/
 theorem unterblieben459_voll (e f z : Nat) (he : 1000 ≤ e) (h : verguetung462 true e f = some z) : verguetung462 false e f = some (200 + z) := by
   have := Zahlung462.sockel462_ergaenzt_466 e he
@@ -378,7 +381,7 @@ theorem nachweis459_beispiele :
     zahlung459 50000 0 100000 = some (.cent 1600) ∧ zahlung459 50000 4000 100000 = some (.cent 1600) ∧
     zahlung459 50000 10000 100000 = some .offen ∧ zahlungNach459 .mitNachgewiesenen 50000 10000 100000 = some 1800 ∧
     zahlungNach459 .nurErhaltene 50000 10000 100000 = some 1600 ∧ zahlung459 50000 50001 100000 = none ∧
-    zahlungNach459 .nurErhaltene 50000 50001 100000 = none := by decide
+    zahlungNach459 .nurErhaltene 50000 50001 100000 = none ∧ zahlungNach459 .nurErhaltene 50000 50000 100000 = some 1600 := by decide
 
 /-- **§ 460 (für alle Beträge):** Nach der Zurückzahlung bleibt der kleinere Betrag; zurückzuzahlen ist genau dann etwas, wenn zu viel ausbezahlt wurde. -/
 theorem rueckzahlung460_genau (a z : Nat) : a - rueckzahlung460 a z = min a z ∧ (0 < rueckzahlung460 a z ↔ z < a) := by

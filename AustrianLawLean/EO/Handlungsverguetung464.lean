@@ -77,7 +77,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit Text, erste 10 Treffer: §§ 464 bis
 
 ## Mutationstest
 
-MUTATION
+`tools/mutiere.py` (22. Dezember 2026): 98 Mutanten, 88 gültig, 88 getötet, 0 überlebt, 10 ungültig. `verguetung464` hat keinen gültigen Werkzeug-Mutanten; ein Handmutant ohne Stichtag bricht `verguetung464_stichtag`.
 
 ## Nicht modelliert
 
