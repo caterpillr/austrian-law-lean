@@ -33,7 +33,7 @@ von `AlVG.Leistungshoehe`; hier werden Normen nur genannt, nicht neu zitiert.
   Anrechnung (genauer: der Zähler der Tagesanrechnung; der Nenner ist nur für Monate 1 bis 12 positiv) ist genau dann null, wenn das Nettoeinkommen die Grenze nicht übersteigt (`anrechnungTag_null_gdw`), wächst mit dem Nettoeinkommen und sinkt mit der Grenze; bei
   einem Nettoeinkommen bis zur Grenze bleibt das Arbeitslosengeld unverändert (`nach_anrechnung_unveraendert`), sonst nie über dem Ausgangswert und genau dann null,
   wenn die Tagesanrechnung das Arbeitslosengeld erreicht (`nach_anrechnung_null_gdw`). Ein Monat mit mehr Tagen hat bei gleichem Nettoeinkommen nie eine höhere
-  Tagesanrechnung (`anrechnungTag_tage_antiton`). ‚Vorübergehend‘ ist nach unten abgeschlossen (`vorUebergehend_abwaerts`).
+  Tagesanrechnung (`anrechnungTag_tage_antiton`). ‚Vorübergehend‘ ist nach unten abgeschlossen (`vorUebergehend_abwaerts`, ausgewiesen: entfaltet die Definition; ebenso `anrechnungTag_tage_antiton`, Kreuzmultiplikation). Zur Satzbau-Lesart: Die Gegenlesart (Grenze kappt auch das Dreifache) ist nicht dargestellt; die Frage zur Grenze antwortet nur unter der Lesart des Modells.
 * **Dauerstufe (Abs 6 Satz 2 und 3).** Je späterem letzten Tag der Maßnahme nie eine niedrigere Stufe (`dauerstufe_mono_ende`; Ordnung der Kalendertage ohne
   Gültigkeitsvoraussetzung, weil `Datum.le` lexikografisch ordnet).
 
