@@ -56,18 +56,21 @@ Verkauf) einen Timesharing-Vertrag. Welches Rücktrittsrecht gilt: das FAGG (Aus
 
 Fehlen dem Verbraucher bei Fristbeginn die Informationen nach § 5 Abs 1 TNG, endet die Frist nach § 9 Abs 1 TNG spätestens nach
 drei Monaten und 14 Tagen (Lesart `kumulativ`, siehe `TNG/Ruecktritt.lean`). Ist ihm keine Urkunde mit Belehrung nach § 3 Abs 1
-KSchG ausgefolgt worden, steht ihm das Rücktrittsrecht nach KSchG zwölf Monate und 14 Tage zu. Für jedes gültige Abschlussdatum ab 2000 endet die
+KSchG ausgefolgt worden und treffen die übrigen Voraussetzungen des § 3 zu, steht ihm das Rücktrittsrecht nach KSchG zwölf
+Monate und 14 Tage zu. Für jedes gültige Abschlussdatum ab 2000 endet die
 KSchG-Frist dann mindestens 273 Tage nach dem Ende der TNG-Frist, wenn das Vertragsdokument spätestens am Abschlusstag übergeben wurde und die
 Informationen nie nachgereicht werden (bei späterer Übergabe beginnt die TNG-Frist später; sie kann dann sogar nach der KSchG-Frist
-enden, `beispiel_spaete_uebergabe`) (`ohne_information_kschg_laenger`; im Tagesmodell und vor jeder Verschiebung über
-freie Tage; 273 wird erreicht, Beispiel `beispiel_abstand_273`). Ob die Vertragsunterlagen eine Urkunde im Sinn des § 3 Abs 1 KSchG sind, ist eine Tatsache des Einzelfalls und geht als
+enden, `beispiel_spaete_uebergabe`). Satz: `ohne_information_kschg_laenger`, im Tagesmodell und vor jeder Verschiebung über
+freie Tage; 273 wird erreicht (`beispiel_abstand_273`). Ob die Vertragsunterlagen eine Urkunde im Sinn des § 3 Abs 1 KSchG sind, ist eine Tatsache des Einzelfalls und geht als
 Parameter ein.
 
 ## Rechnung (Lesarten)
 
 * Das KSchG rechnet in `KSchG.Ruecktritt.fristendeAb` mit 365 Tagen für „zwölf Monate“, das TNG-Modell mit Kalendermonaten
   (`Datum.plusMonate`). Die Brücke `kschgEnde` legt beide auf dieselbe Tageszahl (`Datum.toTag`); der Vertragstag ist der Tag des
-  Abschlusses. Für die Sätze genügt das, sie vergleichen Abstände.
+  Abschlusses. Liegt ein 29. Februar im Zeitraum, liegt `kschgEnde` einen Tag vor dem Ende im Kalender; die Untergrenze in
+  `ohne_information_kschg_laenger` bleibt dann richtig, `gesamtende` und `endeFuerVertrag` geben in diesem Fall als
+  KSchG-Ende den Tag des 365-Tage-Modells aus.
 * Das TNG kennt das Rücktrittsrecht aus § 8 nur für Verträge im Anwendungsbereich; für andere Verträge sagt das Modul nichts
   (`false` heißt „nicht dieses Gesetz“, nicht „kein Rücktritt“).
 
@@ -82,7 +85,7 @@ Parameter ein.
 * In den Geschäftsräumen des Unternehmers gilt das TNG-Recht, das KSchG-Recht ohne Verstoß nach § 3 Abs 5 nicht
   (`tng_recht_ohne_kschg_in_geschaeftsraeumen`).
 * Die offene Frage der Verdrängung ändert das Ende nur, wenn das KSchG-Ende nach dem TNG-Ende liegt
-  (`gesamtende_monoton`, `gesamtende_exakt`).
+  (`gesamtende_offen_gdw`, `feststehend_schlaegt_offen`; ausgewiesen: sie entfalten `gesamtende`).
 
 ## Spannungen
 
@@ -120,7 +123,10 @@ siehe `TNG/Begriffe.lean`) betrifft die Bindungsdauer, nicht das Rücktrittsrech
 * Das Versicherungsvertragsgesetz: `versVG` ist ein Parameter.
 * Der Zeitpunkt: Die Sätze gelten für das TNG 2011 (Verträge ab 23. Februar 2011, § 19 Abs 1 TNG); die frühere Fassung des
   § 3 Abs 3 Z 4 KSchG ist nicht berücksichtigt (Wortlaut der geltenden Fassung: `NOR40204682`).
-* Rücktritt nach § 3 Abs 5 und § 3a KSchG, Rechtsfolgen des Rücktritts (§ 11 TNG gegen § 4 KSchG).
+* Der Vorbehalt des § 8 Abs 4 FAGG im Einleitungssatz des § 1 Abs 2 FAGG.
+* § 3 Abs 5 KSchG ist nicht eigens behandelt: `kschgRecht` übernimmt ihn aus `KSchG.Ruecktritt.hatRuecktrittsrecht` samt dessen
+  Lesart, dass er auch bei Abgabe in den Geschäftsräumen greift.
+* Rücktritt nach § 3a KSchG, Rechtsfolgen des Rücktritts (§ 11 TNG gegen § 4 KSchG).
 * Die Rückabwicklung, wenn beide Rechte nebeneinander bestehen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -371,13 +377,16 @@ theorem gesamtende_exakt (t : Nat) (kschg : Option Nat) :
 
 /-! ## Beide Schritte zusammen -/
 
-/-- Letzter Tag der Rücktrittserklärung für einen Vertrag: zuerst, ob das Recht nach § 3 KSchG besteht (`kschgRecht`), dann
-    `gesamtende`. Das KSchG-Ende `k` zählt nur, wenn das Recht besteht und das TNG es nicht verdrängt; ‚zählt nicht‘ ist damit
-    ‚Recht besteht nicht oder verdrängt‘. -/
+/-- Letzter Tag der Rücktrittserklärung für einen Vertrag im Anwendungsbereich des TNG: zuerst, ob das Recht nach § 3 KSchG
+    besteht (`kschgRecht`), dann `gesamtende`. Das KSchG-Ende `k` zählt nur, wenn das Recht besteht und das TNG es nicht
+    verdrängt; ‚zählt nicht‘ ist damit ‚Recht besteht nicht oder ist verdrängt‘. Außerhalb des TNG sagt die Funktion nichts
+    (`none`: kein TNG-Ende, und das Ende allein nach dem KSchG ist nicht Gegenstand dieses Moduls). -/
 def endeFuerVertrag (v : Begriffe.Vertrag) (g : KSchG.Ruecktritt.Geschaeft) (faggSonst versVG : Bool)
-    (rl kschgVerdraengt : Wertung.Wertung) (tngEnde k : Nat) : Ausgang :=
-  gesamtende (Wertung.Wertung.oder (Wertung.Wertung.nicht (kschgRecht v g faggSonst versVG rl)) kschgVerdraengt)
-    tngEnde (some k)
+    (rl kschgVerdraengt : Wertung.Wertung) (tngEnde k : Nat) : Option Ausgang :=
+  if tngRuecktrittsrecht v then
+    some (gesamtende (Wertung.Wertung.oder (Wertung.Wertung.nicht (kschgRecht v g faggSonst versVG rl)) kschgVerdraengt)
+      tngEnde (some k))
+  else none
 
 /-! ## Beispiel: Verkaufsveranstaltung im Urlaub -/
 
@@ -410,9 +419,10 @@ example :
 example :
     let t := TNG.Ruecktritt.endeKumulativ ohneInformationen.lage
     let k := kschgEnde ohneInformationen none
-    endeFuerVertrag zehnJahre hotelVerkauf true false .offen .nein t k = .am k ∧
-    endeFuerVertrag zehnJahre hotelVerkauf true false .offen .offen t k = .offen ∧
-    endeFuerVertrag zehnJahre { hotelVerkauf with ort := .geschaeftsraeume } true false .offen .offen t k = .am t := by decide
+    endeFuerVertrag zehnJahre hotelVerkauf true false .offen .nein t k = some (.am k) ∧
+    endeFuerVertrag zehnJahre hotelVerkauf true false .offen .offen t k = some .offen ∧
+    endeFuerVertrag zehnJahre { hotelVerkauf with ort := .geschaeftsraeume } true false .offen .offen t k = some (.am t) ∧
+    endeFuerVertrag Begriffe.jahresvertrag hotelVerkauf true false .nein .nein t k = none := by decide
 
 /-- Im Beispiel `ohneInformationen` (Informationen nie erhalten, keine Urkunde nach § 3 Abs 1 KSchG): Das Ende nach dem TNG ist
     der 106. Tag nach dem Abschluss, das nach dem KSchG der 379. Ist offen, ob das TNG das Recht nach § 3 KSchG verdrängt, ist
