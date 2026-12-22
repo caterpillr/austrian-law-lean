@@ -116,7 +116,7 @@ theorem berger_auszug :
 /-- Teil 2 (Kauf): Vertrag von 2010, also Vorfassung: Anspruch nach § 15c lit a ohne Angebot, auch noch nach 30 Jahren seit Erstbezug
     (361 Monate). Antrag im 17. Vertragsjahr nach § 39 Abs 37 Satz 1 zulässig, ein zweiter nicht; im 14. Jahr wäre keiner möglich
     gewesen (Fenster der Vorfassung ab Erstbezug vorbei). Ohne aufrechte Förderung gäbe es weder Anspruch noch Antrag. Von 3000 Euro
-    nicht verbrauchten Beiträgen mindern 60 vH, also 1800 Euro, den Preis. -/
+    nicht verbrauchten Beiträgen mindern 60 vH, also 1800 Euro, den Preis (Antrag 2026, § 39 Abs 34). -/
 theorem berger_kauf :
     Eigentum.anspruch vertragsabschluss uebertragung objekt false .offen = ⟨.ja, .nein⟩ ∧
     Eigentum.anspruch vertragsabschluss { uebertragung with monateSeitErstbezug := 361 } objekt false .offen = ⟨.ja, .nein⟩ ∧
@@ -126,7 +126,7 @@ theorem berger_kauf :
     Eigentum.antragZulaessig vertragsabschluss objekt.anlass true 18 227 1 = .nein ∧
     Eigentum.antragZulaessig vertragsabschluss objekt.anlass false 17 215 0 = .nein ∧
     Eigentum.fenster vertragsabschluss objekt.anlass true 14 181 = .keines ∧
-    Eigentum.evbAnrechnung 300000 = 180000 := by
+    Eigentum.evbAnrechnung ⟨2026, 9, 1⟩ 300000 = some 180000 := by
   decide +kernel
 
 /-- Nach dem Kauf (Z 2a) gelten die Entgeltregeln des WGG bei einer Vermietung durch die Bergers nicht;
