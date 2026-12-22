@@ -156,6 +156,10 @@ Zitate:
   bei 4 800 Euro 175,70 statt 585,50 Euro, dazu 16,30 Euro für die Todesfallaufnahme, wenn der Beschluss nicht schon in
   ihrem Zuge vorbereitet werden kann.
 
+## Übergangsrecht
+
+Art. XVII § 17 BGBl. I Nr. 111/2007: ‚§§ 3 Abs. 1, 4, 8 Abs. 1, 9, 12 bis 14 und 16 bis 22 GKTG (Art. VII) sind auf Gebühren für Tätigkeiten anzuwenden, die nach dem 31. Dezember 2007 erbracht worden sind‘ (Wortlaut aus dem Bundesgesetzblatt, abgerufen am 22. Dezember 2026; nicht im RIS-Text der Norm). Die §§ 4 und 17 sind hier in dieser Fassung abgebildet und damit erst für Tätigkeiten ab 2008 belegt, auch wenn der Stand `euro2002` mit 2002 beginnt; die früheren Fassungen sind nicht gelesen.
+
 ## Nicht modelliert
 
 * Wie Gegenstände bewertet werden (Verkehrswert, Liegenschaftsbewertungsgesetz, Inventar oder Vermögenserklärung nach § 12
@@ -393,7 +397,8 @@ def zahlungspflichtig : Rolle → Wertung
   | .sonstige => .offen
 
 /-- § 4 GKTG, zweiter Halbsatz: Für Anträge nach § 182 Abs 2 AußStrG sind „diejenigen Personen“ verpflichtet, „an deren
-    Stelle der Gerichtskommissär die Anträge einbringt“ (*anSeinerStelle*). Ob daneben andere Parteien für die Gebühr dieses
+    Stelle der Gerichtskommissär die Anträge einbringt“ (*anSeinerStelle*). Reine Abbildung der Eingabe (ausgewiesen): Ob jemand die Person ist, an deren Stelle
+    der Kommissär einbringt, entscheidet das Modell nicht. Ob daneben andere Parteien für die Gebühr dieses
     Antrags haften, lässt das Modell offen (**Lesart**: der Halbsatz kann die Grundregel auch verdrängen). `zahlungspflichtig`
     betrifft die übrigen Gebühren. -/
 def zahlungspflichtigAntrag182 (anSeinerStelle : Bool) : Wertung := if anSeinerStelle then .ja else .offen

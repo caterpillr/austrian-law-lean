@@ -28,6 +28,9 @@ die Gemeinde […] zu verständigen, damit diese für die Bestattung Sorge träg
 * **Minderjährige (nicht geregelt):** Abs 3 Satz 2 reiht bei Nachkommen und Geschwistern nur die volljährigen. Gibt es weder
   Ehegatten bzw. Partner noch volljährige Nachkommen, aber minderjährige Nachkommen, oder nur minderjährige Geschwister, sagt das Modell
   `nichtGeregelt`. Dass Vorfahren und volljährige Geschwister bei minderjährigen Geschwistern zum Zug kommen, ist eine Lesart.
+  Zwei Lesarten würden auch bei minderjährigen Nachkommen ein Ergebnis geben, das Modell entscheidet sich für keine: Erstens, weil Abs 3 Satz 2 nur die volljährigen Nachkommen vor die Vorfahren reiht, kämen neben
+  minderjährigen Nachkommen die Vorfahren zum Zug (so liest das Modell den Satz bei den Geschwistern). Zweitens nennt Abs 2 die ‚nächsten Angehörigen‘, zu denen das Kind selbst gehört: Die Obsorge könnte beim Kind liegen,
+  ausgeübt durch seine gesetzliche Vertretung.
 * **Gemeinde als Auffang (Abs 4):** Ist niemand da, besorgt die Gemeinde die Bestattung. Die Zuständigkeit nach Hauptwohnsitz
   und Sterbeort (Abs 4 Sätze 1 und 2) wird nicht modelliert.
 * **Tatsachen als Eingabe:** Welche Gruppen vorhanden sind, ist eine Pflichtangabe.

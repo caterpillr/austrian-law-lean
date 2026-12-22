@@ -6,7 +6,7 @@ import AustrianLawLean.EStG.AbsetzbetraegeAllaussagen
 Dieses Modul ändert keine Definition von `EStG.Absetzbetraege`. Es beweist, was die dortige Einzelbegrenzung
 (`avab_erstattung_schranken`, `svRueckerstattung_schranken`) **nicht** sichert, und stellt die Gesamtbegrenzung als zweite Lesart daneben.
 
-Fassung: § 33 EStG 1988, geltend ab 30. Juli 2026 (`NOR40279893`, Wortlaut aus dem Zwischenspeicher `.ris-cache/`, dort am 3. 9. 2026 als geändert vermerkt; Abrufdatum nicht festgehalten). Wortlaut:
+Fassung: § 33 EStG 1988, geltend ab 30. Juli 2026 (`NOR40279893`, abgerufen im RIS am 22. Dezember 2026). Wortlaut:
 
 * Abs 8 Z 1: „Ergibt sich nach Abs. 1 und 2 eine Einkommensteuer unter null, ist insoweit der Alleinverdienerabsetzbetrag oder der Alleinerzieherabsetzbetrag zu erstatten.“
 * Abs 8 Z 2 (bei Anspruch auf den Verkehrsabsetzbetrag) und Z 3 (bei Anspruch auf den Pensionistenabsetzbetrag): bei Einkommensteuer unter null SV-Rückerstattung (55 % bzw. 80 % der Werbungskosten, mit Höchstbetrag); beide Fälle schließen einander aus (Abs 5 gegen Abs 6), also höchstens ein AVAB plus eine SV-Rückerstattung. Das Modell führt dafür keine eigene Eingabe, der Prozentsatz und der Deckel sind Parameter.
@@ -16,7 +16,7 @@ Fassung: § 33 EStG 1988, geltend ab 30. Juli 2026 (`NOR40279893`, Wortlaut aus 
 
 Z 5 spricht von „der Erstattung“ in der Einzahl. Ob damit **jede** Erstattung für sich (Lesart A, `erstattungEinzeln`: AVAB-Erstattung und SV-Rückerstattung je bis zur
 negativen Steuer, wie `EStG.Absetzbetraege` sie rechnet) oder **alle Erstattungen zusammen** (Lesart B, `erstattungGesamt`) gemeint sind, sagt der Wortlaut nicht;
-eine Rechtsprechung dazu ist nicht gelesen (keine Suche im RIS für dieses Modul), und die Richtlinie entscheidet es ebenso wenig (siehe unten). Auslegungsargument, kein Beleg: Z 1 begrenzt den AVAB schon durch „insoweit“, Z 5 wäre für ihn überflüssig, wenn es nur die Einzelbegrenzung meinte; für Z 2 und Z 3 steht die Begrenzung nur in Z 5. Das Modell entscheidet nicht, sondern zeigt den Unterschied
+die abgefragte Rechtsprechung behandelt das Zusammentreffen nicht (siehe unten), und die Richtlinie entscheidet es ebenso wenig. Auslegungsargument, kein Beleg: Z 1 begrenzt den AVAB schon durch „insoweit“, Z 5 wäre für ihn überflüssig, wenn es nur die Einzelbegrenzung meinte; für Z 2 und Z 3 steht die Begrenzung nur in Z 5. Das Modell entscheidet nicht, sondern zeigt den Unterschied
 (`einzeln_gegen_gesamt`); für Lesart B beweist es die Schranken, für Lesart A die Obergrenze `erstattungEinzeln_le_doppelt` (die Einzelschranken kommen aus `avab_erstattung_schranken` und `svRueckerstattung_schranken`). Eine dritte Frage: ob der Kindermehrbetrag (Abs 7: „als Kindermehrbetrag zu erstatten“) in „die Erstattung“ der Z 5 einzurechnen ist, sagt der Wortlaut nicht; das Modell rechnet ihn nicht ein (Lesart, offen), alle Sätze gelten ohne Kindermehrbetrag. Bei Lesart B ist die Reihenfolge der Zuteilung (zuerst AVAB, dann SV) ebenfalls Annahme: Der Gesamtbetrag
 hängt davon nicht ab, nur seine Verteilung.
 
@@ -26,6 +26,10 @@ hängt davon nicht ab, nur seine Verteilung.
 * LStR 2002 Rz 811e (nach einem Satz über SV-Rückerstattung und AVAB/AEAB zugleich): „Die Erstattung erfolgt im Wege der Veranlagung und ist mit dem nach § 33 Abs. 1 und 2 EStG 1988 berechneten Betrag unter null begrenzt.“ Das lässt auch Lesart B zu.
 
 Ein Rechenbeispiel mit beiden Erstattungen steht in den Rz 811 bis 811g nicht.
+
+## Rechtsprechung
+
+Abfrage der Rechtssätze zur Norm ‚EStG 1988 §33 Abs8‘ im RIS am 22. Dezember 2026: VwGH 5 Treffer (Ro 2021/15/0009, 2010/15/0155 zweimal, 99/14/0280, 99/14/0124), VfGH 1 (G 261/2017), LVwG 2 (zur Sozialhilfe), Justiz und BVwG 0. Keiner der gelesenen Rechtssätze sagt, wie Z 5 das Zusammentreffen von Absetzbetrag und SV-Rückerstattung begrenzt. Das Bundesfinanzgericht ist nicht abgefragt.
 
 ## Befunde
 
@@ -38,7 +42,7 @@ Ein Rechenbeispiel mit beiden Erstattungen steht in den Rz 811 bis 811g nicht.
 
 ## Nicht modelliert
 
-Verteilung des Gesamtbetrags auf AVAB und SV-Rückerstattung bei Lesart B; Kürzung der Pensionisten-Rückerstattung um steuerfreie Zulagen (Abs 8 Z 3 Satz 2); Einrechnung des Kindermehrbetrags (Abs 7) in den Gesamtdeckel (offene Lesart, siehe oben); Rechtsprechung (im RIS nicht abgefragt).
+Verteilung des Gesamtbetrags auf AVAB und SV-Rückerstattung bei Lesart B; Kürzung der Pensionisten-Rückerstattung um steuerfreie Zulagen (Abs 8 Z 3 Satz 2); Einrechnung des Kindermehrbetrags (Abs 7) in den Gesamtdeckel (offene Lesart, siehe oben); Abs 8 Z 4: „Auf Grund zwischenstaatlicher oder anderer völkerrechtlicher Vereinbarungen steuerfreie Einkünfte sind für Zwecke der Berechnung der Einkommensteuer gemäß Z 1 bis 3 wie steuerpflichtige Einkünfte zu behandeln.“ (dazu VwGH Ro 2021/15/0009; das Modell nimmt die negative Steuer als Eingabe).
 
 Keine Rechtsauskunft. Siehe README.
 -/

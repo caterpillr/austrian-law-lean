@@ -104,21 +104,27 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 43 (34 Tr
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 46a Abs 4 nennt drei Voraussetzungen in Z 1 bis 3; ob sie kumulativ gelten oder Z 2 und 3 alternativ, sagt der Satzbau nicht eindeutig. Das Modell liest Z 1 und (Z 2 oder Z 3) (`abs4_grenzen`); die Lesart ist Annahme.
-* § 45 Abs 2 setzt voraus, dass der bisher zulässige Hauptmietzins niedriger als der Betrag der Geschäftsräumlichkeit ist; die Zulässigkeit nach bisherigem Recht ist als Eingabe `bisher` modelliert.
+* **§ 45 Abs 2 gegen die Voraussetzung des Abs 1 (offen).** Abs 2 erlaubt die Anhebung »abweichend von Abs. 1« nur auf zwei Drittel des zulässigen Betrags. Lesart: Abs 2 ersetzt den ganzen Abs 1, auch die
+  Voraussetzung, dass der bisherige Zins unter dem Betrag liegt. Gegenlesart: »nur« begrenzt nur das Ziel der Anhebung, die Voraussetzung des Abs 1 bleibt. Die Lesarten gehen auseinander, wenn der bisherige Zins unter zwei
+  Dritteln des zulässigen Betrags, aber nicht unter dem Betrag der Kategorie A liegt; dort gibt `anhebung45Geschaeft` `.offenAbs1Voraussetzung` (`abs2_voraussetzung_abs1_offen` im Modul der Allaussagen). Kein Rechtssatz dazu gelesen.
 * § 46b Satz 3 rundet Beträge, die einen halben Cent nicht übersteigen, ab (`runde_abweichung`). Das gilt nur für die Berechnung nach den §§ 46 und 46a. Die Abrundung in `Mietzins.monatsbetrag` ist dagegen eine Modellkonvention ohne eigene Rechtsgrundlage im Text und betrifft Beträge nach § 16; beide Rechnungen werden hier nicht zusammengeführt (`runde` und `angehobenerMonatszins` sind mit keinem Anhebungsergebnis verbunden).
 * § 45 Abs 3 Satz 2 spricht von »diesem Zeitpunkt«; das Modell liest den Zinstermin, zu dem die Anhebung begehrt wird (`hauptstueck_ab_begehren_grenzen`). Die Fristen nach § 45 Abs 1 Satz 4, § 46 Abs 2 Satz 6 und § 46a Abs 6 Satz 2 rechnet das Modell in vollen Monaten ab dem Begehren (`ueberpruefung_nach_anhebung_grenzen`); wie die Monate zu zählen sind, sagt der Text nicht.
 * § 46b Satz 1 spricht vom Anhebungsbegehren; ein nicht schriftliches Begehren ist kein Begehren im Sinn des Satzes, das Modell gibt dann `.ungeregelt`. Die schrittweise Anhebung nach § 46a Abs 5 ist von der Ausnahme »Abs 2 bis 4« nicht erfasst.
 
+## Verhältnis zu den Übergangsbestimmungen von 1993
+
+Art. 2 MRG aus BGBl. Nr. 800/1993 (`NOR12160290`) enthält eigene Übergangsbestimmungen für frühere Verträge, unter anderem dazu, welche Mietzinsvereinbarungen wirksam bleiben (Z 5). Er steht in `MRG.Uebergang1993`; dieses Modul verbindet beide nicht.
+
 ## Befunde
 
 * **Altverträge (§ 43; `altvertrag_grenzen`, `bisheriges_recht_grenzen`):** Das I. Hauptstück gilt auch für frühere Verträge; eine nach dem damaligen Recht unwirksame Mietzinsvereinbarung bleibt unwirksam.
-* **Anhebung (§ 45; `anhebung45_grenzen`, `begehren_rechtzeitig_grenzen`, `betraege_ab2023_ordnung`):** Anhebung nur bei Verträgen vor dem 1. März 1994, mit Beträgen je Kategorie; Begehren spätestens einen Monat vor dem Zinstermin.
+* **Anhebung (§ 45; `anhebung45_grenzen`, `begehren_rechtzeitig_grenzen`, `betraege_ab2023_ordnung`, `betraege_ab2026_ordnung`):** Anhebung nur bei Verträgen vor dem 1. März 1994, mit Beträgen je Kategorie; Begehren spätestens einen Monat vor dem Zinstermin.
 * **Eintritt (§ 46; `zins46_beispiele`, `alte_fassung_grenzen`):** Anhebung nur bei Eintritt von Personen außerhalb des engsten Familienkreises.
 * **Geschäftsräume (§ 46a; `fuenfzehntel_monoton_und_gedeckelt`, `abs4_grenzen`, `pacht_und_veraeusserung_grenzen`):** Schrittweise Anhebung in Fünfzehnteln, nie über den angemessenen Betrag.
 * **Aufforderung und Rundung (§ 46b; `wirkung46b_beispiele`, `runde_grenzen`):** Schriftliches Begehren; halbe Cent werden abgerundet.
 * **Belohnung (§ 46c; `belohnung_grenzen`, `zwanzig_jahre_grenzen`):** Zwanzigjahresfrist ab Abschluss der Arbeiten.
 
-**Annahmen:** Alle Tage sind Eingaben ohne Voreinstellung. Beträge sind in Cent je Quadratmeter geführt; die Beträge ab 2023 (`betraegeAb2023`) sind als Parameter gesetzt, weil sie durch Verordnung valorisiert werden (§ 16 Abs 6). Zulässigkeit nach bisherigem Recht, Brauchbarkeit der Wohnung und Zustand sind Eingaben bzw. `Wertung`.
+**Annahmen:** Alle Tage sind Eingaben ohne Voreinstellung. Beträge sind in Cent je Quadratmeter geführt und als Parameter gesetzt, weil sie valorisiert werden (§ 16 Abs 6): `betraegeAb2026` ab 1. April 2026, `betraegeAb2023` als früherer Stand. Nach § 16 Abs 6 ändern sie sich jeweils am 1. April, das nächste Mal am 1. April 2027. Zulässigkeit nach bisherigem Recht, Brauchbarkeit der Wohnung und Zustand sind Eingaben bzw. `Wertung`.
 
 ## Nicht modelliert
 
@@ -128,7 +134,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 43 (34 Tr
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 43, 45, 46, 46a, 46b, 46c MRG (Altverträge: Anhebung, Eintritt, Geschäftsräume, Aufforderung, Belohnung), OGH RS0008695, RS0128661, RS0125427, RS0110764 u. a. | `altvertrag_grenzen`, `bisheriges_recht_grenzen`, `anhebung45_grenzen`, `anhebung45_geschaeft_grenzen`, `begehren_rechtzeitig_grenzen`, `betraege_ab2023_ordnung`, `zins46_beispiele`, `alte_fassung_grenzen`
+-- Modultabelle: §§ 43, 45, 46, 46a, 46b, 46c MRG (Altverträge: Anhebung, Eintritt, Geschäftsräume, Aufforderung, Belohnung), OGH RS0008695, RS0128661, RS0125427, RS0110764 u. a. | `altvertrag_grenzen`, `bisheriges_recht_grenzen`, `anhebung45_grenzen`, `anhebung45_geschaeft_grenzen`, `begehren_rechtzeitig_grenzen`, `betraege_ab2023_ordnung`, `betraege_ab2026_ordnung`, `zins46_beispiele`, `alte_fassung_grenzen`
 
 namespace AustrianLawLean.MRG.BestimmungenBestehendeMietvertraege
 
@@ -197,8 +203,13 @@ def grundbetraege : Satz45 := ⟨175, 132, 88, 66, 264⟩
 /-- § 45 Abs 3 Satz 4 MRG (Anmerkungen 1 bis 5 des RIS):
     @key p45/abs3/satz4
     Die valorisierten Beträge ab 1. Juli 2023: 2,96 Euro (Anm. 1), 2,23 Euro (Anm. 2), 1,49 Euro (Anm. 3), 1,12 Euro (Anm. 4) und 4,47 Euro (Anm. 5, die
-    Schwelle von 2,64 Euro). Spätere Valorisierungen sind Parameter. -/
+    Schwelle von 2,64 Euro). Früherer Stand, bis 31. März 2026; seither `betraegeAb2026`. -/
 def betraegeAb2023 : Satz45 := ⟨296, 223, 149, 112, 447⟩
+
+/-- Die valorisierten Beträge ab 1. April 2026: 2,99 Euro (Kategorie A und Geschäftsräumlichkeit), 2,25 Euro, 1,50 Euro, 1,13 Euro und 4,51 Euro (Schwelle). Quelle ist nicht der RIS-Text von § 45, sondern die
+    Verlautbarung der Statistik Austria ‚Valorisierung nach dem Richtwertgesetz und dem Mietrechtsgesetz‘ (§ 5 Abs 2 RichtWG, § 16 Abs 6 MRG), https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf,
+    abgerufen am 22. Dezember 2026. -/
+def betraegeAb2026 : Satz45 := ⟨299, 225, 150, 113, 451⟩
 
 /-- Der Betrag, auf den der Vermieter nach Abs 1 anheben kann: nach Mietgegenstand (Geschäftsräumlichkeit oder Kategorie A: `a`; B: `b`; C oder D in
     brauchbarem Zustand: `c`; D in nicht brauchbarem Zustand: `d`). -/
@@ -222,6 +233,8 @@ inductive Anhebung45 where
   | bisherNichtNiedriger
   /-- Der Hauptmietvertrag wurde nicht vor dem 1. März 1994 geschlossen: Abs 1 und 2 ordnen nichts an. -/
   | nichtErfasst
+  /-- Abs 2: Der bisherige Zins liegt unter zwei Dritteln des zulässigen Betrags, aber nicht unter dem Betrag des Abs 1; ob Abs 2 diese Voraussetzung ersetzt, ist offen. -/
+  | offenAbs1Voraussetzung
   deriving DecidableEq, Repr
 
 /-- § 45 Abs 1 Satz 1 und 3 MRG:
@@ -244,12 +257,16 @@ def anhebung45 (s : Satz45) (abschluss : Datum) (geschaeftsraum : Bool) (k : Kat
     @key p45/abs2/satz3
     Ist bei einer Geschäftsräumlichkeit der nach § 16 Abs 1 und 9 zulässige Hauptmietzins (`zulaessig`) niedriger als die (valorisierte) Schwelle von
     2,64 Euro (`Satz45.schwelle`), kann der Vermieter „abweichend von Abs. 1“ nur auf zwei Drittel des zulässigen Betrags anheben. Satz 3: Der letzte Satz des
-    Abs 1 (Abbruch) gilt entsprechend. Ist der zulässige Betrag nicht niedriger als die Schwelle, bleibt es bei Abs 1 (`anhebung45`). -/
+    Abs 1 (Abbruch) gilt entsprechend. Ist der zulässige Betrag nicht niedriger als die Schwelle, bleibt es bei Abs 1 (`anhebung45`).
+    Liegt der bisherige Zins unter zwei Dritteln, aber nicht unter dem Betrag der Kategorie A, ist der Ausgang offen: **Lesart** (Abs 2 ersetzt auch die Voraussetzung des Abs 1) gibt die Anhebung, die **Gegenlesart**
+    (»nur« begrenzt nur das Ziel) gibt sie nicht (`.offenAbs1Voraussetzung`). -/
 def anhebung45Geschaeft (s : Satz45) (abschluss : Datum) (zulaessig bisher : Nat) (abbruch : Bool) : Anhebung45 :=
   if !(vor abschluss maerz1994) then .nichtErfasst
   else if abbruch then .abbruchHindert
   else if zulaessig < s.schwelle then
-    (if 3 * bisher < 2 * zulaessig then .aufZweiDrittelVon zulaessig else .bisherNichtNiedriger)
+    (if 3 * bisher < 2 * zulaessig then
+      (if bisher < s.a then .aufZweiDrittelVon zulaessig else .offenAbs1Voraussetzung)
+    else .bisherNichtNiedriger)
   else if bisher < s.a then .auf s.a else .bisherNichtNiedriger
 
 /-- § 45 Abs 3 Satz 1 MRG:
@@ -355,6 +372,16 @@ theorem betraege_ab2023_ordnung :
     betraegeAb2023 = ⟨296, 223, 149, 112, 447⟩ := by
   decide
 
+/-- **Befund (Verlautbarung zum 1. April 2026):** Jeder neue Betrag ist der alte, um ein Prozent erhöht und auf ganze Cent gerundet (`MRG.Wertsicherung.valorisiere` mit 100 Basispunkten: bis zu einem halben Cent
+    ab, darüber auf). Die Grenze von einem Prozent gilt vor der Rundung; danach kann der Schritt etwas größer sein (2,96 auf 2,99 Euro sind rund 1,01 Prozent). Die Reihenfolge der Beträge bleibt. -/
+theorem betraege_ab2026_ordnung :
+    betraegeAb2026.a = Wertsicherung.valorisiere betraegeAb2023.a 100 ∧ betraegeAb2026.b = Wertsicherung.valorisiere betraegeAb2023.b 100 ∧
+    betraegeAb2026.c = Wertsicherung.valorisiere betraegeAb2023.c 100 ∧ betraegeAb2026.d = Wertsicherung.valorisiere betraegeAb2023.d 100 ∧
+    betraegeAb2026.schwelle = Wertsicherung.valorisiere betraegeAb2023.schwelle 100 ∧
+    betraegeAb2026.d < betraegeAb2026.c ∧ betraegeAb2026.c < betraegeAb2026.b ∧ betraegeAb2026.b < betraegeAb2026.a ∧
+    betraegeAb2026.a < betraegeAb2026.schwelle := by
+  decide
+
 /-! ## § 46: Eintritt in bestehende Hauptmietverträge -/
 
 /-- Die Eintretenden in einen Hauptmietvertrag über eine Wohnung (§ 46 Abs 1 und 2). -/
@@ -446,6 +473,10 @@ theorem alte_fassung_grenzen :
     @key p46/abs2/satz7
     Der Höchstbetrag von 2,64 Euro beträgt ab 1. Juli 2023 4,47 Euro; dieser Betrag begrenzt die Erhöhung, auch wenn der nach § 16 Abs 2 bis 6 zulässige Betrag höher ist. -/
 theorem hoechstbetrag_2023 : betraegeAb2023.schwelle = 447 ∧ zins46 betraegeAb2023 true (⟨false, false, true⟩ : Eintretende) false 600 100 false = .erhoehungBis 447 := by
+  decide
+
+/-- **Befund (§ 46 Abs 2, ab 1. April 2026):** Der Höchstbetrag ist 4,51 Euro; dieser Betrag begrenzt die Erhöhung, auch wenn der zulässige Betrag höher ist. -/
+theorem hoechstbetrag_2026 : betraegeAb2026.schwelle = 451 ∧ zins46 betraegeAb2026 true (⟨false, false, true⟩ : Eintretende) false 600 100 false = .erhoehungBis 451 := by
   decide
 
 /-! ## § 46a: Geschäftsräumlichkeiten -/

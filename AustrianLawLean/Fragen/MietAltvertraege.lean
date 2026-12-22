@@ -4,8 +4,8 @@ import AustrianLawLean.MRG.BestimmungenBestehendeMietvertraegeAllaussagen
 # Fragen: Mietzins bei Altverträgen (§§ 45, 46 und 46b MRG)
 
 Beispielfragen an `MRG.BestimmungenBestehendeMietvertraege` und `MRG.BestimmungenBestehendeMietvertraegeAllaussagen`.
-Die Antworten gelten im Modell (siehe Dateikopf der Module). Die Beträge sind ein Parameter, weil sie nach § 16 Abs 6 MRG valorisiert werden; jede Antwort sagt, welche sie verwendet (`BestimmungenBestehendeMietvertraege.grundbetraege`: Zahlen
-des Gesetzestextes; `betraegeAb2023`: letzter im RIS-Text genannter Stand). Keine Rechtsauskunft. Siehe README.
+Die Antworten gelten im Modell (siehe Dateikopf der Module). Die Beträge sind ein Parameter, weil sie nach § 16 Abs 6 MRG valorisiert werden. Wo die Antwort vom Betrag abhängt, nennt sie den heutigen Stand (`BestimmungenBestehendeMietvertraege.betraegeAb2026`, ab 1. April 2026).
+Die übrigen Antworten hängen nicht vom Betrag ab; ihre Sätze rechnen mit den Zahlen des Gesetzestextes (`grundbetraege`). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.MietAltvertraege
@@ -16,12 +16,12 @@ open AustrianLawLean.MRG.BestimmungenBestehendeMietvertraegeAllaussagen
 
 /-- **Frage:** Mein Hauptmietvertrag über eine Wohnung der Ausstattungskategorie B stammt vom 15. Februar 1994, ich zahle 1,20 Euro je Quadratmeter und Monat. Kann der Vermieter den Zins nach
     § 45 MRG anheben, und worauf?
-    **Antwort:** Ja, auf den valorisierten Betrag der Kategorie B: nach dem letzten im RIS-Text von § 45 genannten Stand (Anmerkung 2, ab 1. Juli 2023) 2,23 Euro je Quadratmeter und Monat (`betraegeAb2023`), sofern er das Begehren
-    spätestens einen Monat vor dem Zinstermin schriftlich bekannt gibt (§ 45 Abs 3 Satz 1 MRG). Die im Gesetzestext selbst stehende Zahl ist 1,32 Euro.
-    **Angenommen:** Seit dem genannten Stand ist kein höherer Betrag verlautbart (nicht geprüft); das Haus hat weder Abbruchbewilligung noch Abbruchauftrag (`abbruch := false`), die Wohnung gehört nicht zum Teilanwendungsbereich;
+    **Antwort:** Ja, auf den valorisierten Betrag der Kategorie B: seit 1. April 2026 (Stand 22. Dezember 2026) 2,25 Euro je Quadratmeter und Monat (`betraegeAb2026`, Verlautbarung der Statistik Austria), sofern er das Begehren
+    spätestens einen Monat vor dem Zinstermin schriftlich bekannt gibt (§ 45 Abs 3 Satz 1 MRG). Die Beträge ändern sich nach § 16 Abs 6 MRG wieder am 1. April 2027 (höchstens um zwei Prozent). Die im Gesetzestext selbst stehende Zahl ist 1,32 Euro.
+    **Angenommen:** Das Haus hat weder Abbruchbewilligung noch Abbruchauftrag (`abbruch := false`), die Wohnung gehört nicht zum Teilanwendungsbereich;
     die Wertungen des § 16 sind nicht berührt. -/
 theorem altvertrag_kategorie_b_anhebung :
-    anhebung45 betraegeAb2023 ⟨1994, 2, 15⟩ false .b true 120 false = .auf 223 := by
+    anhebung45 betraegeAb2026 ⟨1994, 2, 15⟩ false .b true 120 false = .auf 225 := by
   decide
 
 /-- **Frage:** Mein Hauptmietvertrag stammt vom 1. März 1994. Gilt für mich die Anhebung nach § 45 MRG?

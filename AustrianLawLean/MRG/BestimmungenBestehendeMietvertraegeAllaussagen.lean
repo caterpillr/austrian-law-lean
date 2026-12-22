@@ -18,9 +18,9 @@ Fassung: wie `MRG.BestimmungenBestehendeMietvertraege` (RIS, geltende Fassung vo
   Ist die Tabelle geordnet (D unbrauchbar ≤ C ≤ B ≤ A), so ist kein Betrag höher als A, und eine schlechtere Ausstattung bringt nie einen höheren Betrag
   (`satz45_betrag_le_a`, `satz45_betrag_kategorien_geordnet`); in der Tabelle des Abs 1 steht eine Geschäftsräumlichkeit bei Kategorie A (`satz45_betrag_geschaeftsraum`, Entfaltung). Für Geschäftsräumlichkeiten gilt `anhebung45` nur, wenn der zulässige Zins die Schwelle erreicht; darunter geht Abs 2 vor (`anhebung45Geschaeft`).
 * **Geschäftsräumlichkeiten nach § 45 Abs 2.** `.aufZweiDrittelVon z` setzt voraus, dass der zulässige Zins unter der Schwelle liegt und der bisherige Zins unter zwei Dritteln davon
-  (`anhebung45_geschaeft_zweidrittel_gdw`); die Anhebung geht über den bisherigen Zins (`anhebung45_geschaeft_zweidrittel_erhoeht`). **Befund:** Weil Abs 2 „abweichend von Abs. 1“ gilt, kann Abs 2 eine Anhebung
-  zulassen, die nach Abs 1 nicht möglich wäre (`abs2_kann_ueber_abs1_liegen`: bei zulässigen 2,63 Euro und bisher 1,75 Euro; Abs 1 sagt für 1,75 Euro ‚nicht niedriger‘).
-  Das gilt unter der **Lesart**, dass Abs 2 die Voraussetzung des Abs 1 (bisheriger Zins unter dem Betrag der Kategorie A) ersetzt und nicht nur den Zielbetrag; der Text sagt ‚abweichend‘, ein Rechtssatz dazu ist nicht gelesen. Der Befund ist nur für die Beträge des Gesetzestextes (`grundbetraege`) bewiesen.
+  (`anhebung45_geschaeft_zweidrittel_gdw`), und dass er auch unter dem Betrag der Kategorie A liegt; die Anhebung geht über den bisherigen Zins (`anhebung45_geschaeft_zweidrittel_erhoeht`). **Offen:** Liegt der bisherige Zins
+  unter zwei Dritteln, aber nicht unter dem Betrag der Kategorie A, gibt das Modell `.offenAbs1Voraussetzung` (`abs2_voraussetzung_abs1_offen`: bei zulässigen 2,63 Euro und bisher 1,75 Euro; Abs 1 sagt für 1,75 Euro ‚nicht niedriger‘).
+  **Lesart:** Abs 2 gilt ‚abweichend von Abs. 1‘ insgesamt, auch von dessen Voraussetzung; dann wäre die Anhebung zulässig. **Gegenlesart:** ‚nur‘ begrenzt das Ziel, die Voraussetzung bleibt; dann nicht. Kein Rechtssatz dazu gelesen. Das Beispiel ist nur mit den Beträgen des Gesetzestextes (`grundbetraege`) bewiesen.
 * **Eintritt nach § 46.** Der Höchstbetrag der Erhöhung liegt nie über der Schwelle (2,64 Euro, valorisiert, `zins46_erhoehung_le_schwelle`), nie über dem nach § 16 zulässigen Betrag und immer über
   dem bisherigen Zins (`zins46_erhoehung_bedingungen`). Wer als Ehegatte, Lebensgefährte oder minderjähriges Kind eintritt und noch nicht alle Genannten weg sind, löst nie eine Erhöhung nach Abs 2 aus (Voraussetzung: der Vertrag bestand am 1. März 1994; Abs 1 lässt ‚den Hauptmietzins, den er ohne den Eintritt begehren dürfte‘ unberührt, also auch eine Anhebung nach § 45; das Modell gibt `.bisherigerZins`), mit oder ohne
   sonstige Angehörige und welche Beträge es auch sind (`zins46_abs1_schuetzt`). Offene Ersatzansprüche nach § 10 ändern nur, ob angehoben werden darf, nicht den Betrag: Wo ohne sie
@@ -30,11 +30,11 @@ Fassung: wie `MRG.BestimmungenBestehendeMietvertraege` (RIS, geltende Fassung vo
   unter dem angemessenen liegt (`zinsFuenfzehntel_streng`; die Umkehrung ist nicht eigens bewiesen), und nach fünfzehn Jahren ist der angemessene Zins erreicht, sofern der bisherige nicht über dem angemessenen liegt (`zinsFuenfzehntel_erreicht`).
 * **Wirkung und Rundung nach § 46b.** Ohne Schriftform ist die Wirkung immer `.ungeregelt` (`wirkung46b_ohne_schriftform`); `.keinVerlustFuerKalenderjahr` setzt ein schriftliches, verspätetes Begehren bei schrittweiser
   Anhebung voraus (`wirkung46b_kein_verlust_gdw`). Die Rundung: ein halber Cent rundet ab, mehr als ein halber auf, für jeden Centbetrag (`runde_halber_cent`, `runde_ueber_halbem_cent`); genau ausgedrückt
-  `runde_eq` (Entfaltung) (Rest über 50 rundet auf), monoton (`runde_mono`), und ganze Cent bleiben unverändert (`runde_ganze_cent`).
+  `runde_eq` (Entfaltung) (Rest über 50 rundet auf), monoton (`runde46b_mono`), und ganze Cent bleiben unverändert (`runde_ganze_cent`).
 
 **Annahmen:** Wie im Hauptmodul: Beträge in Cent je Quadratmeter und Monat (Hundertstelcent, wo es dort so steht); Tabelle `Satz45` als Parameter (valorisiert nach § 16 Abs 6); Zulässigkeit nach bisherigem Recht, Brauchbarkeit,
-Abbruch und offene Ersatzansprüche sind Eingaben. Die Ordnung der Tabelle (D ≤ C ≤ B ≤ A) ist eine Voraussetzung der Sätze, die sie nennen; `grundbetraege` und `betraegeAb2023` erfüllen sie
-(`grundbetraege_geordnet`, `betraege_ab2023_geordnet`).
+Abbruch und offene Ersatzansprüche sind Eingaben. Die Ordnung der Tabelle (D ≤ C ≤ B ≤ A) ist eine Voraussetzung der Sätze, die sie nennen; `grundbetraege`, `betraegeAb2023` und `betraegeAb2026` erfüllen sie
+(`grundbetraege_geordnet`, `betraege_ab2023_geordnet`, `betraege_ab2026_geordnet`).
 
 ## Nicht bewiesen
 
@@ -53,7 +53,7 @@ Wie in `MRG.BestimmungenBestehendeMietvertraege`; dieses Modul fügt keine Stell
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 45, 46, 46a, 46b MRG (Allaussagen) | `abs2_kann_ueber_abs1_liegen`, `zins46_schwelle_mono`, `zins46_ersatz_nur_hinderung`, `zinsFuenfzehntel_erreicht`, `runde_halber_cent`
+-- Modultabelle: §§ 45, 46, 46a, 46b MRG (Allaussagen) | `abs2_voraussetzung_abs1_offen`, `zins46_schwelle_mono`, `zins46_ersatz_nur_hinderung`, `zinsFuenfzehntel_erreicht`, `runde_halber_cent`
 
 namespace AustrianLawLean.MRG.BestimmungenBestehendeMietvertraegeAllaussagen
 
@@ -130,6 +130,9 @@ theorem grundbetraege_geordnet : geordnet grundbetraege := by decide
 /-- Die Beträge ab 1. Juli 2023 sind geordnet. -/
 theorem betraege_ab2023_geordnet : geordnet betraegeAb2023 := by decide
 
+/-- Die Beträge ab 1. April 2026 sind geordnet. -/
+theorem betraege_ab2026_geordnet : geordnet betraegeAb2026 := by decide
+
 /-- Entfaltung (ausgewiesen): Im Betrag der Tabelle des Abs 1 steht eine Geschäftsräumlichkeit bei Kategorie A; ob Abs 2 vorgeht, sagt dieser Satz nicht. Gleichgültig, was Kategorie und Brauchbarkeit auch sind (Abs 1 Satz 1: „Wohnung der Ausstattungskategorie A oder eine Geschäftsräumlichkeit“). -/
 theorem satz45_betrag_geschaeftsraum (s : Satz45) (k : Kategorie) (br : Bool) : s.betrag true k br = s.a := by
   simp [Satz45.betrag]
@@ -142,8 +145,8 @@ theorem satz45_betrag_le_a (s : Satz45) (hs : geordnet s) (g : Bool) (k : Katego
   obtain ⟨h1, h2, h3⟩ := hs
   cases g <;> cases k <;> cases br <;> simp [Satz45.betrag] <;> omega
 
-/-- Beispiel: höchstens 2,96 Euro nach den Beträgen ab 2023. -/
-example : betraegeAb2023.betrag false .d false ≤ 296 := satz45_betrag_le_a _ betraege_ab2023_geordnet _ _ _
+/-- Beispiel: höchstens 2,99 Euro nach den Beträgen ab 2026. -/
+example : betraegeAb2026.betrag false .d false ≤ 299 := satz45_betrag_le_a _ betraege_ab2026_geordnet _ _ _
 
 /-- Bei geordneter Tabelle bringt eine schlechtere Ausstattung nie einen höheren Betrag: D unbrauchbar ≤ D brauchbar = C ≤ B ≤ A (Wohnungen). -/
 theorem satz45_betrag_kategorien_geordnet (s : Satz45) (hs : geordnet s) :
@@ -159,10 +162,10 @@ example : grundbetraege.betrag false .d false ≤ grundbetraege.betrag false .d 
 /-! ## § 45 Abs 2: Geschäftsräumlichkeiten -/
 
 /-- Entfaltung von `anhebung45Geschaeft` (ausgewiesen): § 45 Abs 2: `.aufZweiDrittelVon z` genau dann, wenn der Vertrag vor dem 1. März 1994 geschlossen wurde, kein Abbruch vorliegt, der zulässige Zins `z` unter der Schwelle liegt
-    und der bisherige Zins unter zwei Dritteln davon (`3 * bisher < 2 * z`). -/
+    der bisherige Zins unter zwei Dritteln davon (`3 * bisher < 2 * z`) und unter dem Betrag der Kategorie A (sonst offen, `abs2_voraussetzung_abs1_offen`). -/
 theorem anhebung45_geschaeft_zweidrittel_gdw (s : Satz45) (abschluss : Datum) (zulaessig bisher : Nat) (abbruch : Bool) (z : Nat) :
     anhebung45Geschaeft s abschluss zulaessig bisher abbruch = .aufZweiDrittelVon z ↔
-      (vor abschluss maerz1994 = true ∧ abbruch = false ∧ zulaessig < s.schwelle ∧ 3 * bisher < 2 * zulaessig ∧ z = zulaessig) := by
+      (vor abschluss maerz1994 = true ∧ abbruch = false ∧ zulaessig < s.schwelle ∧ 3 * bisher < 2 * zulaessig ∧ bisher < s.a ∧ z = zulaessig) := by
   unfold anhebung45Geschaeft
   by_cases h1 : vor abschluss maerz1994 = true <;> by_cases h2 : abbruch = true <;>
     by_cases h3 : zulaessig < s.schwelle <;> by_cases h4 : 3 * bisher < 2 * zulaessig <;> by_cases h5 : bisher < s.a <;>
@@ -170,21 +173,23 @@ theorem anhebung45_geschaeft_zweidrittel_gdw (s : Satz45) (abschluss : Datum) (z
 
 /-- Beispiel: zulässig 150, bisher 99 Cent: zwei Drittel von 150 sind 100. -/
 example : anhebung45Geschaeft grundbetraege ⟨1994, 2, 28⟩ 150 99 false = .aufZweiDrittelVon 150 :=
-  (anhebung45_geschaeft_zweidrittel_gdw _ _ _ _ _ _).2 ⟨by decide, rfl, by decide, by decide, rfl⟩
+  (anhebung45_geschaeft_zweidrittel_gdw _ _ _ _ _ _).2 ⟨by decide, rfl, by decide, by decide, by decide, rfl⟩
 
 /-- Die Anhebung auf zwei Drittel erhöht den Zins: Zwei Drittel des zulässigen Betrags liegen über dem bisherigen (`3 * bisher < 2 * z`). -/
 theorem anhebung45_geschaeft_zweidrittel_erhoeht (s : Satz45) (abschluss : Datum) (zulaessig bisher : Nat) (abbruch : Bool) (z : Nat)
     (h : anhebung45Geschaeft s abschluss zulaessig bisher abbruch = .aufZweiDrittelVon z) : 3 * bisher < 2 * z := by
-  obtain ⟨_, _, _, h4, h5⟩ := (anhebung45_geschaeft_zweidrittel_gdw _ _ _ _ _ _).1 h
+  obtain ⟨_, _, _, h4, _, h5⟩ := (anhebung45_geschaeft_zweidrittel_gdw _ _ _ _ _ _).1 h
   omega
 
 /-- Beispiel: 3 · 99 < 2 · 150. -/
 example : 3 * 99 < 2 * 150 := anhebung45_geschaeft_zweidrittel_erhoeht grundbetraege ⟨1994, 2, 28⟩ 150 99 false 150 (by decide)
 
-/-- **Befund (Wortlaut, keine Rechtsprechung):** Weil Abs 2 „abweichend von Abs. 1“ gilt, kann er eine Anhebung zulassen, die nach Abs 1 nicht möglich wäre: Bei zulässigen
-    2,63 Euro und bisher 1,75 Euro liegen zwei Drittel (rund 1,7533 Euro) über dem bisherigen Zins, während Abs 1 auf den Betrag der Kategorie A (1,75 Euro) nichts mehr anheben lässt. -/
-theorem abs2_kann_ueber_abs1_liegen :
-    anhebung45Geschaeft grundbetraege ⟨1994, 2, 28⟩ 263 175 false = .aufZweiDrittelVon 263 ∧
+/-- **Offene Lesart (§ 45 Abs 2 gegen die Voraussetzung des Abs 1):** Bei zulässigen 2,63 Euro und bisher 1,75 Euro liegen zwei Drittel (rund 1,7533 Euro) über dem bisherigen Zins, während Abs 1 auf den Betrag der
+    Kategorie A (1,75 Euro) nichts anheben lässt. Unter der Lesart, dass Abs 2 auch die Voraussetzung des Abs 1 ersetzt, wäre die Anhebung zulässig, unter der Gegenlesart nicht; das Modell gibt `.offenAbs1Voraussetzung`.
+    Bei 1,74 Euro bisher stimmen beide Lesarten überein. -/
+theorem abs2_voraussetzung_abs1_offen :
+    anhebung45Geschaeft grundbetraege ⟨1994, 2, 28⟩ 263 175 false = .offenAbs1Voraussetzung ∧
+    anhebung45Geschaeft grundbetraege ⟨1994, 2, 28⟩ 263 174 false = .aufZweiDrittelVon 263 ∧
     anhebung45 grundbetraege ⟨1994, 2, 28⟩ true .a true 175 false = .bisherNichtNiedriger := by
   decide
 
@@ -354,7 +359,7 @@ theorem runde_ganze_cent (c : Nat) : runde (100 * c) = c := by
   omega
 
 /-- Die Rundung ist monoton: Ein größerer Betrag wird nie auf weniger gerundet. -/
-theorem runde_mono (h1 h2 : Nat) (h : h1 ≤ h2) : runde h1 ≤ runde h2 := by
+theorem runde46b_mono (h1 h2 : Nat) (h : h1 ≤ h2) : runde h1 ≤ runde h2 := by
   unfold runde
   omega
 
@@ -363,8 +368,8 @@ example : runde 4550 = 45 ∧ runde 4551 = 46 ∧ runde 4549 = 45 ∧ runde 4500
   ⟨runde_halber_cent 45, by simpa using runde_ueber_halbem_cent 45 51 (by decide) (by decide),
     by simpa using runde_unter_halbem_cent 45 49 (by decide), runde_ganze_cent 45, by decide⟩
 
-/-- Beispiel zu `runde_mono` und `runde_eq`: 149 ≤ 151 und 1 ≤ 2; 151 hat Rest 51 über 50, also 1 + 1. -/
+/-- Beispiel zu `runde46b_mono` und `runde_eq`: 149 ≤ 151 und 1 ≤ 2; 151 hat Rest 51 über 50, also 1 + 1. -/
 example : runde 149 ≤ runde 151 ∧ runde 151 = 151 / 100 + (if 50 < 151 % 100 then 1 else 0) :=
-  ⟨runde_mono _ _ (by decide), runde_eq 151⟩
+  ⟨runde46b_mono _ _ (by decide), runde_eq 151⟩
 
 end AustrianLawLean.MRG.BestimmungenBestehendeMietvertraegeAllaussagen
