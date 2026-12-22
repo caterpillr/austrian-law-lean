@@ -457,7 +457,7 @@ theorem faelligkeit34_genuegt (a f : KalenderTag) (h : Datum.lt ⟨1992, 2, 29�
     anwendbar1991 .nov1991abs2 [(.exekutionsantrag, a), (.faelligkeit, f)] = .ja :=
   gilt484_ein_ereignis _ _ .faelligkeit f (by decide) h (by simp)
 
-/-- **Art. XXXIV Abs 2 und Art. VIII Abs 6 (Beispiele):** Alter Antrag und alte Fälligkeit: alte Fassung. Vollzugsauftrag nach dem 30. Juni 1996 in einem Verfahren von 1995: neue Bestimmungen für den Vollzug (Abs 6), sonst nicht (Abs 5). Ohne Tatsachen `offen`; ist nur die alte Fälligkeit genannt, `nein`. -/
+/-- **Art. XXXIV Abs 2 und Art. VIII Abs 6 (Beispiele):** Alter Antrag und alte Fälligkeit: alte Fassung. Vollzugsauftrag nach dem 30. Juni 1996 in einem Verfahren von 1995: neue Bestimmungen für den Vollzug (Abs 6), im Übrigen die alte Fassung (Abs 5). Ohne Tatsachen `offen`; ist nur die alte Fälligkeit genannt, `nein`. -/
 theorem anwendbar1991_beispiele :
     anwendbar1991 .nov1991abs2 [(.exekutionsantrag, kt 1991 5 6), (.faelligkeit, kt 1992 2 1)] = .nein ∧
     anwendbar1991 .nov1995abs6 [(.exekutionsantrag, kt 1995 11 6), (.vollzugsauftrag, kt 1996 7 8)] = .ja ∧
@@ -515,7 +515,7 @@ theorem altTitel34_beispiele :
     altTitel34 (kt 1995 5 8) (some ⟨kt 1995 3 6, some (kt 1995 3 3)⟩) = none ∧
     altTitel34 (kt 1996 1 1) (some ⟨kt 1995 3 6, some (kt 1995 3 6)⟩) = some .ausgeschlossen := by decide +kernel
 
-/-- **Art. XXXIV Abs 4, 6, 15 und 16 (Grenzen):** Anträge und Ergänzungsverfahren ab dem 1. März 1992. Verordnungen: erlassen am 6. Dezember 1991 ‚nicht geregelt‘, am 7. Dezember möglich, wirksam nicht vor dem 1. März 1992. Anträge nach §§ 292 ff nur zusammen mit einem Antrag nach Abs 2. § 290 Abs 1 Z 16 vom 1. März 1992 bis zum 31. Dezember 1993. -/
+/-- **Art. XXXIV Abs 4, 6, 15 und 16 (Grenzen):** Anträge und Ergänzungsverfahren ab dem 1. März 1992. Verordnungen: für den Erlass am 6. Dezember 1991 fehlt noch eine Regel, am 7. Dezember ist er möglich, wirksam nicht vor dem 1. März 1992. Anträge nach §§ 292 ff nur zusammen mit einem Antrag nach Abs 2. § 290 Abs 1 Z 16 vom 1. März 1992 bis zum 31. Dezember 1993. -/
 theorem grenzen34 :
     (∀ a ∈ [AbInkraft34.antrag291c, .antrag292 true, .ergaenzungsverfahren],
       moeglichAb34 a (kt 1992 2 29) = .nichtGeregelt ∧ moeglichAb34 a (kt 1992 3 1) = .besteht) ∧
