@@ -1,58 +1,15 @@
-import AustrianLawLean.VolksAG.Beschwerde
 import AustrianLawLean.VolksAG.Kollegium
 import AustrianLawLean.VolksAG.Kommissionen
 
 /-!
 # Fragen: Volksanwaltschaft
 
-Beispielfragen an die Module zum Volksanwaltschaftsgesetz 1982 und zu Art 148a und 148g B-VG (`VolksAG/Beschwerde.lean`,
-`VolksAG/Kollegium.lean`, `VolksAG/Kommissionen.lean`). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine
+Beispielfragen an die Module zum Volksanwaltschaftsgesetz 1982 (`VolksAG/Kollegium.lean`, `VolksAG/Kommissionen.lean`). Die Antworten
+gelten im Modell (siehe Dateikopf der Module). Keine
 Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Volksanwaltschaft
-
-/-! ## Beschwerde an die Volksanwaltschaft -/
-
-open VolksAG.Beschwerde in
-/-- **Frage:** Ein Bescheid einer Bundesbehörde hat mich benachteiligt, aber die Frist für ein Rechtsmittel ist abgelaufen. Muss die
-    Volksanwaltschaft meine Beschwerde prüfen?
-    **Antwort:** Ja: Wer von dem behaupteten Missstand betroffen ist und kein Rechtsmittel „mehr“ hat, dessen Beschwerde ist zu prüfen
-    (Art 148a Abs 1 B-VG). Angenommen: Sie sind betroffen, die Behörde gehört zur Verwaltung des Bundes, und es gibt kein weiteres
-    Rechtsmittel. Das Ergebnis der Prüfung ist Ihnen mitzuteilen; ein Anspruch auf ein bestimmtes Ergebnis folgt daraus nicht. -/
-theorem frage_frist_abgelaufen :
-    pruefen ⟨.bundesHoheitlich, .ja, .nein⟩ = .mussGeprueftWerden := by
-  decide
-
-open VolksAG.Beschwerde in
-/-- **Frage:** Gegen den Bescheid kann ich noch Beschwerde erheben. Kann ich trotzdem schon zur Volksanwaltschaft gehen?
-    **Antwort:** Nein, nach dem Wortlaut besteht das Beschwerderecht nur, „soweit ihm ein Rechtsmittel nicht oder nicht mehr zur Verfügung
-    steht“. Die Volksanwaltschaft darf einen vermuteten Missstand in der Bundesverwaltung aber von Amts wegen prüfen (Art 148a Abs 2 B-VG).
-    Angenommen: Das Rechtsmittel deckt den ganzen Vorwurf. -/
-theorem frage_rechtsmittel_offen :
-    pruefen ⟨.bundesHoheitlich, .ja, .ja⟩ = .keinBeschwerderechtRechtsmittel ∧
-    vonAmtsWegenPruefbar .bundesHoheitlich = some true := by
-  decide
-
-open VolksAG.Beschwerde in
-/-- **Frage:** Das Gericht entscheidet in meinem Verfahren seit Monaten nicht. Kann ich mich bei der Volksanwaltschaft beschweren, obwohl
-    ich einen Fristsetzungsantrag stellen könnte?
-    **Antwort:** Ja: Bei behaupteter Säumnis eines Gerichts genügt, dass Sie betroffen sind; ein offenes Rechtsmittel steht nicht
-    entgegen (Art 148a Abs 4 B-VG: „Unbeschadet des Abs. 1“). Ob die Volksanwaltschaft die Beschwerde prüfen muss, sagt Abs 4 nicht.
-    Angenommen: Das Verfahren betrifft Sie. -/
-theorem frage_gericht_saeumig :
-    pruefen ⟨.gerichtssaeumnis, .ja, .ja⟩ = .beschwerdeMoeglichPflichtNichtGeregelt := by
-  decide
-
-open VolksAG.Beschwerde in
-/-- **Frage:** Ich habe Probleme mit einem Tabakfachgeschäft, das eine staatliche Konzession hat. Kann ich mich bei der Volksanwaltschaft
-    beschweren?
-    **Antwort:** Nein, nach dem Modell nicht: Die Tätigkeit eines vom Bund verschiedenen Rechtsträgers gehört nicht zur „Verwaltung des
-    Bundes“ (VfGH KV1/91, zu den Monopolkonzessionären). Das Aufsichtsrecht des Bundes über die Konzessionäre bleibt Bundesverwaltung;
-    ob Ihr Fall so einzuordnen ist, entscheidet das Modell nicht. -/
-theorem frage_konzessionaer :
-    pruefen ⟨.andererRechtstraeger, .ja, .nein⟩ = .nichtZustaendigAndererRechtstraeger := by
-  decide
 
 /-! ## Das Kollegium -/
 
@@ -65,14 +22,15 @@ theorem frage_zwei_zu_eins :
     beschluss [.ja, .ja] false = .nichtBeschlussfaehig := by
   decide
 
-open VolksAG.Kollegium in
-/-- **Frage:** Wie oft hat jedes der drei Mitglieder in der sechsjährigen Funktionsperiode den Vorsitz?
-    **Antwort:** Genau zweimal (Art 148g Abs 1 und 3 B-VG: sechs Jahre, jährlicher Wechsel in der Reihenfolge der Mandatsstärke). Lesart:
-    Der Wechsel beginnt mit dem Beginn der Funktionsperiode; wer im ersten Jahr beginnt, sagt der Wortlaut nicht. -/
-theorem frage_vorsitz :
-    ∀ start < mitgliederzahl, ∀ m < mitgliederzahl,
-      ((List.range funktionsperiodeJahre).filter (fun j => vorsitz start j == m)).length = 2 :=
-  jedes_mitglied_zweimal_vorsitz
+open VolksAG.Kollegium AustrianLawLean.AVG.Fristen AustrianLawLean.Grundlagen.Fristende in
+/-- **Frage:** Die Volksanwaltschaft hat einem Ministerium am Dienstag, 13. Oktober 2026, eine Empfehlung zugestellt. Ist eine Antwort, die am
+    8. Dezember 2026 einlangt, rechtzeitig?
+    **Antwort:** Ja: Die acht Wochen des § 6 VAG reichen bis zum 8. Dezember. Weil das ein Feiertag ist, bleibt offen, ob auch der 9. Dezember
+    noch genügt (§ 33 Abs 2 AVG über § 5 Abs 1 VAG); eine Verlängerung nach § 6 Satz 2 ist nicht berücksichtigt. -/
+theorem frage_empfehlung :
+    empfehlungRechtzeitig kalender2026 (tagNr 2026 10 13) (tagNr 2026 12 8) (tagNr 2026 12 8) = .ja ∧
+    empfehlungRechtzeitig kalender2026 (tagNr 2026 10 13) (tagNr 2026 12 9) (tagNr 2026 12 9) = .offen := by
+  decide
 
 open VolksAG.Kommissionen in
 /-- **Frage:** Der Menschenrechtsbeirat tagt mit dem Vorsitzenden und sechs weiteren Mitgliedern. Kann er Beschlüsse fassen?
