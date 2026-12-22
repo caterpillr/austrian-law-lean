@@ -79,7 +79,7 @@ Zwölf Handmutanten auf einer Kopie, alle getötet: die Wertung in `sonstigesMit
 ## Nicht modelliert
 
 * Die Gefährdung nach § 381 (dazu `Verfuegung378.anderer381`), die Bescheinigung (§§ 389, 390), Dauer, Einschränkung und Aufhebung (§§ 391, 399, 399a), Vollzug der Gebote und Verbote (§§ 384 ff.), die Höhe des Unterhalts, die Verwaltung im Einzelnen (§§ 384 ff., §§ 97 ff.).
-* Die besonderen Verfügungen zum Schutz vor Gewalt und vor Eingriffen in die Privatsphäre (§§ 382b bis 382i): `Gewaltschutz382b`, `Gewaltschutzverfahren382f`, `Gewaltschutzvollzug382i`; Ehewohnung und einstweiliger Mietzins (§§ 382j, 382k) sind nicht modelliert.
+* Die besonderen Verfügungen zum Schutz vor Gewalt und vor Eingriffen in die Privatsphäre (§§ 382b bis 382i): `Gewaltschutz382b`, `Gewaltschutzverfahren382f`, `Gewaltschutzvollzug382i`; Ehewohnung und einstweiliger Mietzins (§§ 382j, 382k): `Ehewohnung382j`, `Mietzins382k`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

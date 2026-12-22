@@ -67,21 +67,21 @@ Nicht übernommen:
 * § 52 Abs 2 Z 4 Satz 2: ‚frühestens nach 30 Tagen‘; am 30. Tag selbst bleibt offen.
 * § 52 Abs 2 Z 4 Satz 3: Die Frist ist ein Zeitablauf, keine Handlungsfrist (niemand hat in ihr etwas zu tun); das Ende wird nicht verschoben.
 * § 52 Abs 2 Z 6 Satz 3: ‚von Wohnungseigentümern und Wohnungseigentumsbewerbern‘; nur eine der beiden Gruppen bleibt offen.
-* § 52 Abs 3 mit § 40 Abs 1 MRG: Ob das Ende der vier Wochen auf den nächsten Werktag rückt, sagt das Modul `MRG.Verfahren` nicht (dort ohne
-  Verschiebung); hier bleibt der Zeitraum zwischen beiden Enden offen.
+* § 52 Abs 3 mit § 40 Abs 1 MRG: Die vier Wochen rücken wie in `MRG.Verfahren.anrufungRechtzeitig` auf den nächsten Werktag; ob dort
+  § 126 Abs 2 ZPO oder § 903 ABGB mit Art 5 EuFrÜb gilt, ist offen und wirkt nur am Karfreitag.
 
 ## Befunde
 
 * **Katalog (`ziffer52_beispiele`):** Die Herabsetzung des Verwalterentgelts ist aus Z 6 ausgenommen und steht nicht im Katalog.
 * **Verweis auf das MRG (`mrgVerweis52_beispiele`):** Die Vertretungs- und Anschlagsregeln (§ 37 Abs 3 Z 4 und 9 MRG) sind nicht übernommen; das WEG hat eigene.
-* **Interessenvertreter (`vertretung52_beispiele`):** Anders als in `MRG.Verfahren.vertretungZulaessig` gibt das Modell ihm in allen Instanzen die Befugnis (Satz 3).
+* **Interessenvertreter (`vertretung52_beispiele`):** In allen Instanzen befugt (Satz 3), wie in `MRG.Verfahren.vertretungZulaessig`.
 
 **Annahmen:** Zeitangaben in Tagen; die Zählweise der 30 Tage ist `WEG.Frist.Tag.mindestensTageVor` (Tage ab dem Jahr 2000).
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 159 Mutanten, 148 gültig, 148 getötet, 11 ungültig. Gezielte Mutanten an `parteiEigentuemer52`,
-`zustellungGueltig52` und `einzelzustellungErfuellt52` scheitern (Grundlage der Unabhängigkeitssätze).
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 149 Mutanten, 139 gültig, 139 getötet, 10 ungültig. Gezielte Mutanten an `parteiEigentuemer52`
+und `einzelzustellungErfuellt52` scheitern (Grundlage der Unabhängigkeitssätze).
 
 ## Nicht modelliert
 
@@ -97,7 +97,7 @@ namespace AustrianLawLean.WEG.VerfahrenGebuehren
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel kalender2026)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.MRG.Verfahren (Instanz Vertreter vertretungZulaessig istInteressenvertreter zustellungVollzogen gerichtsverfahrenEinleitbar
   anrufungRechtzeitig)
 
@@ -281,20 +281,22 @@ structure Anschlag52 where
   vorzeitigBeschaedigt : Bool
   deriving DecidableEq, Repr
 
-/-- § 52 Abs 2 Z 4 Satz 4: Ein vorzeitiges Abreißen oder Beschädigen des Anschlags lässt die Gültigkeit der Zustellung unberührt: War er angebracht,
-    ist sie gültig; ohne Anbringen sagt der Satz nichts.
+/-- § 52 Abs 2 Z 4 Satz 4: Ein vorzeitiges Abreißen oder Beschädigen des Anschlags lässt die Gültigkeit der Zustellung unberührt. Ob die Zustellung
+    sonst gültig ist (mehr als sechs Eigentümer, Einzelzustellung nach Satz 5 und das Übrige), ist die Eingabe `sonstGueltig`; war der Anschlag
+    angebracht, bleibt es bei ihr. Ohne Anbringen sagt der Satz nichts.
 
     @key p52/abs2/z4/satz4 -/
-def zustellungGueltig52 (a : Anschlag52) : Wertung := if a.angebracht then .ja else .offen
+def zustellungGueltig52 (a : Anschlag52) (sonstGueltig : Wertung := .offen) : Wertung := if a.angebracht then sonstGueltig else .offen
 
 /-- Die Beschädigung ändert nichts. -/
-theorem beschaedigung_ohne_einfluss52 (a : Anschlag52) (b : Bool) :
-    zustellungGueltig52 { a with vorzeitigBeschaedigt := b } = zustellungGueltig52 a := rfl
+theorem beschaedigung_ohne_einfluss52 (a : Anschlag52) (b : Bool) (s : Wertung) :
+    zustellungGueltig52 { a with vorzeitigBeschaedigt := b } s = zustellungGueltig52 a s := rfl
 
-/-- Verfahrenseinleitend nach 30 Tagen, sonst sofort; Anschlag angebracht gilt. -/
+/-- Verfahrenseinleitend nach 30 Tagen, sonst sofort; bei angebrachtem Anschlag entscheidet, ob sonst gültig zugestellt ist. -/
 theorem zustellung52_beispiele :
     vollzogen52 true ⟨2026, 3, 1⟩ = ⟨2026, 3, 31⟩ ∧ vollzogen52 false ⟨2026, 3, 1⟩ = ⟨2026, 3, 1⟩ ∧
-    zustellungGueltig52 ⟨true, true⟩ = .ja ∧ zustellungGueltig52 ⟨false, false⟩ = .offen := by decide +kernel
+    zustellungGueltig52 ⟨true, true⟩ .ja = .ja ∧ zustellungGueltig52 ⟨true, true⟩ .nein = .nein ∧
+    zustellungGueltig52 ⟨true, false⟩ = .offen ∧ zustellungGueltig52 ⟨false, false⟩ .ja = .offen := by decide +kernel
 
 /-- Wer die Einzelzustellung erhält. -/
 inductive Empfaenger52 where
@@ -346,14 +348,14 @@ def selbstHandeln52 : Instanz → Wertung
   | .zweite => .ja
   | .dritte => .nein
 
-/-- § 52 Abs 2 Z 6: Vertretung. Der Interessenvertreter ist nach Satz 3 in allen Instanzen befugt; sonst wie `MRG.Verfahren.vertretungZulaessig`
-    (Sätze 1 und 2 haben den Wortlaut des § 37 Abs 3 Z 9 MRG).
+/-- § 52 Abs 2 Z 6: Vertretung wie `MRG.Verfahren.vertretungZulaessig` (Sätze 1 bis 3 haben in dem, was die Funktion rechnet, den Wortlaut des § 37
+    Abs 3 Z 9 MRG; der Interessenvertreter ist in allen Instanzen befugt). Wer Interessenvertreter ist, sagt `interessenvertreter52`.
 
     @key p52/abs2/z6/satz1
     @key p52/abs2/z6/satz2
     @key p52/abs2/z6/satz3 -/
 def vertretung52 (instanz : Instanz) (v : Vertreter) (volljaehrigGeschaeftsfaehigOhneVertretung : Bool) : Option Bool :=
-  if v = .interessenvertreter then some true else vertretungZulaessig instanz v volljaehrigGeschaeftsfaehigOhneVertretung
+  vertretungZulaessig instanz v volljaehrigGeschaeftsfaehigOhneVertretung
 
 /-- Dritte Instanz nur Anwalt, Notar, Interessenvertreter; Interessenvertreter auch davor ohne Weiteres. -/
 theorem vertretung52_beispiele :
@@ -387,20 +389,17 @@ theorem interessenvertreter52_beispiele :
 def gerichtsantrag52 (a : Angelegenheit52) (kundmachungsGemeinde vorherBeiGemeinde : Bool) : Wertung :=
   if a = .nutzwert then gerichtsverfahrenEinleitbar kundmachungsGemeinde vorherBeiGemeinde else .offen
 
-/-- § 52 Abs 3 mit § 40 Abs 1 MRG: Ist die Anrufung des Gerichts nach der Entscheidung der Gemeinde rechtzeitig? Bis vier Wochen ja
-    (`MRG.Verfahren.anrufungRechtzeitig`), dann bis zum auf einen Werktag gerückten Ende offen, sonst nein.
+/-- § 52 Abs 3 mit § 40 Abs 1 MRG: Ist die Anrufung des Gerichts nach der Entscheidung der Gemeinde rechtzeitig? Gerechnet wie
+    `MRG.Verfahren.anrufungRechtzeitig` (vier Wochen, Ende an einem freien Tag rückt).
 
     @key p52/abs3 -/
-def anrufung52 (k : Fristkalender) (zustellung anrufung : Datum) : Wertung :=
-  if anrufungRechtzeitig zustellung anrufung then .ja
-  else if (Regel.zivilrecht.ende k (Datum.toTag (Datum.plusTage zustellung 28))).rechtzeitig (Datum.toTag anrufung) = .nein then .nein
-  else .offen
+def anrufung52 (k : Fristkalender) (zustellung anrufung : Datum) : Wertung := anrufungRechtzeitig k zustellung anrufung
 
-/-- Zustellung am 14. 2. 2026: 14. 3. ist ein Samstag, der 16. offen, der 17. zu spät. Gemeinde nur beim Nutzwert. -/
+/-- Zustellung am 14. 2. 2026: 14. 3. ist ein Samstag, der Montag 16. noch rechtzeitig, der 17. zu spät. Gemeinde nur beim Nutzwert. -/
 theorem gemeinde52_beispiele :
     gerichtsantrag52 .nutzwert true false = .nein ∧ gerichtsantrag52 .nutzwert true true = .offen ∧
     gerichtsantrag52 .nutzwert false false = .offen ∧ gerichtsantrag52 .minderheit true false = .offen ∧
-    anrufung52 kalender2026 ⟨2026, 2, 14⟩ ⟨2026, 3, 14⟩ = .ja ∧ anrufung52 kalender2026 ⟨2026, 2, 14⟩ ⟨2026, 3, 16⟩ = .offen ∧
+    anrufung52 kalender2026 ⟨2026, 2, 14⟩ ⟨2026, 3, 14⟩ = .ja ∧ anrufung52 kalender2026 ⟨2026, 2, 14⟩ ⟨2026, 3, 16⟩ = .ja ∧
     anrufung52 kalender2026 ⟨2026, 2, 14⟩ ⟨2026, 3, 17⟩ = .nein ∧ anrufung52 kalender2026 ⟨2026, 2, 10⟩ ⟨2026, 3, 11⟩ = .nein := by decide +kernel
 
 /-! ## Rechtsprechung zu § 52 -/

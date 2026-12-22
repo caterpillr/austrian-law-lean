@@ -69,7 +69,8 @@ Bestimmungen anders zitieren, ist nicht geprüft). Nicht abgefragt: VwGH und VfG
 * §§ 46 und 47 Satz 2 verlangen, dass der Erwerber nicht nahestehend ist; § 51 verlangt nur eine andere Person als den Alleineigentümer.
 * § 49 Abs 2 nennt ‚einer‘ verbundenen Person; ob auch mehrere verbundene Personen neben dem Organisator erfasst sind, bleibt offen.
 * § 48 ‚insbesondere‘: Nicht genannte Regelungen sind damit nicht für anwendbar erklärt.
-* § 46: ob das Ende der drei Jahre nach § 903 ABGB oder Art 5 EuFrÜb auf den nächsten Werktag rückt, ist offen (beide Enden gerechnet).
+* § 46: Die Beschränkung des § 5 Abs 2 gilt ‚bis zum Ablauf von drei Jahren‘; solange die Frist nicht läuft (ohne Fremderwerb, vor dem Beginn)
+  oder nicht abgelaufen ist, gilt sie. Ist das Naheverhältnis unentschieden, ist nur nach dem Jahrestag ab Erwerb offen.
 
 ## Befunde
 
@@ -78,10 +79,12 @@ Bestimmungen anders zitieren, ist nicht geprüft). Nicht abgefragt: VwGH und VfG
 * **§ 44 für Miteigentumsbewerber (`bewerber44_vorlaeufig`):** Bei vorläufigem Wohnungseigentum entscheiden die Miteigentumsbewerber.
 
 **Annahmen:** ‚Familiäres oder wirtschaftliches Naheverhältnis‘ ist eine Wertung. Fristen nach Jahren: Jahrestag, bei Fehlen der Monatsletzte.
+Die drei Jahre nach § 5 Abs 2 sind reiner Zeitablauf (keine Handlung vor Ablauf): Das Ende an einem freien Tag rückt nicht
+(`Grundlagen.Fristende.Fristfunktion.zeitablauf`; keine Entscheidung dazu).
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 137 Mutanten, 117 gültig, 115 getötet, 2 überlebt, 20 ungültig. Beide Überlebenden sind gleichwertig
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 130 Mutanten, 111 gültig, 109 getötet, 2 überlebt, 19 ungültig. Beide Überlebenden sind gleichwertig
 (Reihenfolge der beiden Glieder von `Wertung.und`; außerhalb der Frist ist der Erwerb ohnehin frei, die Eingabe zum Hauptverantwortlichen wirkt nicht).
 Gezielte Mutanten an `fehlendeAngaben45` und `beilagen45` scheitern.
 
@@ -98,7 +101,7 @@ namespace AustrianLawLean.WEG.VorlaeufigesWohnungseigentum
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel kalender2026)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Fristfunktion kalender2026)
 open AustrianLawLean.WEG.BewerberGrundbuch (Lage41)
 open AustrianLawLean.WEG.NutzflaecheNutzwert (Fall9 Antragsrecht Antragsteller9 Ereignisse10 antragsrecht antragsfrist jahresfrist rechtzeitigBeantragt)
 open AustrianLawLean.WEG.Begruendung (darfAbstellplatzErwerben)
@@ -262,8 +265,8 @@ inductive Beginn46 where
   | ab (tag : Datum)
   /-- Noch nicht. -/
   | nochNicht
-  /-- Offen (Naheverhältnis unentschieden). -/
-  | offen
+  /-- Offen (Naheverhältnis unentschieden): Läuft die Frist, dann ab diesem Tag. -/
+  | offen (tag : Datum)
   deriving DecidableEq, Repr
 
 /-- § 46 und § 47 Satz 2: Der Beginn mit dem ersten Fremderwerb; ohne Erwerb oder nur durch nahestehende Personen läuft nichts.
@@ -277,35 +280,36 @@ def fristbeginn46 (e : Option Erwerb) : Beginn46 :=
     match fremderwerb x with
     | .ja => .ab x.datum
     | .nein => .nochNicht
-    | .offen => .offen
+    | .offen => .offen x.datum
 
 /-- Ohne Erwerb, durch Nahestehende, durch Fremde, offen. -/
 theorem fristbeginn46_beispiele :
     fristbeginn46 none = .nochNicht ∧ fristbeginn46 (some ⟨⟨2026, 1, 1⟩, true, .ja, .nein⟩) = .nochNicht ∧
     fristbeginn46 (some ⟨⟨2026, 1, 1⟩, true, .nein, .nein⟩) = .ab ⟨2026, 1, 1⟩ ∧
-    fristbeginn46 (some ⟨⟨2026, 1, 1⟩, true, .offen, .nein⟩) = .offen := by decide
+    fristbeginn46 (some ⟨⟨2026, 1, 1⟩, true, .offen, .nein⟩) = .offen ⟨2026, 1, 1⟩ := by decide
 
-/-- § 46: Liegt `tag` innerhalb der drei Jahre nach § 5 Abs 2? Bis zum Jahrestag ja; nach dem auf den nächsten Werktag gerückten Ende nein, dazwischen
-    offen (Verschiebung offen); vor dem Beginn oder ohne Beginn offen (die Frist läuft noch nicht).
+/-- § 46: Gilt am `tag` noch die dreijährige Beschränkung nach § 5 Abs 2 (`ja`: innerhalb)? Sie gilt ‚bis zum Ablauf von drei Jahren‘: Läuft die
+    Frist noch nicht (kein Fremderwerb, vor dem Beginn) oder ist sie nicht abgelaufen, ja; nach dem Jahrestag nein. Die drei Jahre sind reiner
+    Zeitablauf, ein freier Tag am Ende rückt nicht. Ist das Naheverhältnis unentschieden, ist nur nach dem Jahrestag ab Erwerb offen.
 
     @key p46/t1 -/
 def innerhalbDreiJahre46 (k : Fristkalender) (b : Beginn46) (tag : Datum) : Wertung :=
+  let bisJahrestag (d : Datum) := (Fristfunktion.zeitablauf.ende k (Datum.toTag (Datum.plusJahre d 3))).rechtzeitig (Datum.toTag tag)
   match b with
-  | .ab d =>
-    if Datum.lt tag d then .offen
-    else if Datum.le tag (Datum.plusJahre d 3) then .ja
-    else if (Regel.zivilrecht.ende k (Datum.toTag (Datum.plusJahre d 3))).rechtzeitig (Datum.toTag tag) = .nein then .nein
-    else .offen
-  | _ => .offen
+  | .ab d => bisJahrestag d
+  | .nochNicht => .ja
+  | .offen d => if bisJahrestag d = .ja then .ja else .offen
 
-/-- Beginn 13. 6. 2024: Der Jahrestag 13. 6. 2027 ist ein Sonntag; am 14. offen, am 15. nein; ohne Beginn offen. -/
+/-- Beginn 13. 6. 2024: bis 13. 6. 2027 (ein Sonntag) ja, ab 14. nein, auch vor dem Beginn ja; ohne Fremderwerb ja; offenes Naheverhältnis ab
+    14. offen. -/
 theorem drei_jahre46_beispiele :
     innerhalbDreiJahre46 kalender2026 (.ab ⟨2024, 6, 13⟩) ⟨2024, 6, 13⟩ = .ja ∧
     innerhalbDreiJahre46 kalender2026 (.ab ⟨2024, 6, 13⟩) ⟨2027, 6, 13⟩ = .ja ∧
-    innerhalbDreiJahre46 kalender2026 (.ab ⟨2024, 6, 13⟩) ⟨2027, 6, 14⟩ = .offen ∧
-    innerhalbDreiJahre46 kalender2026 (.ab ⟨2024, 6, 13⟩) ⟨2027, 6, 15⟩ = .nein ∧
-    innerhalbDreiJahre46 kalender2026 (.ab ⟨2024, 6, 13⟩) ⟨2024, 6, 12⟩ = .offen ∧
-    innerhalbDreiJahre46 kalender2026 .nochNicht ⟨2030, 1, 1⟩ = .offen ∧ innerhalbDreiJahre46 kalender2026 .offen ⟨2030, 1, 1⟩ = .offen := by
+    innerhalbDreiJahre46 kalender2026 (.ab ⟨2024, 6, 13⟩) ⟨2027, 6, 14⟩ = .nein ∧
+    innerhalbDreiJahre46 kalender2026 (.ab ⟨2024, 6, 13⟩) ⟨2024, 6, 12⟩ = .ja ∧
+    innerhalbDreiJahre46 kalender2026 .nochNicht ⟨2030, 1, 1⟩ = .ja ∧
+    innerhalbDreiJahre46 kalender2026 (.offen ⟨2024, 6, 13⟩) ⟨2027, 6, 13⟩ = .ja ∧
+    innerhalbDreiJahre46 kalender2026 (.offen ⟨2024, 6, 13⟩) ⟨2027, 6, 14⟩ = .offen := by
   decide +kernel
 
 /-- §§ 46 mit § 5 Abs 2: Darf jemand den (weiteren) Abstellplatz erwerben (`WEG.Begruendung.darfAbstellplatzErwerben`)? Steht nicht fest, ob die
@@ -318,10 +322,11 @@ def abstellplatz46 (innerhalb : Wertung) (bedarfsobjekte bereits ueberzaehlige :
   | .nein => .ofBool (darfAbstellplatzErwerben false bedarfsobjekte bereits ueberzaehlige hauptverantwortlicher)
   | .offen => if darfAbstellplatzErwerben true bedarfsobjekte bereits ueberzaehlige hauptverantwortlicher then .ja else .offen
 
-/-- Innerhalb der Frist braucht es ein Bedarfsobjekt, danach nicht; offen nur, wo es darauf ankommt. -/
+/-- Innerhalb der Frist braucht es ein Bedarfsobjekt, danach nicht; offen nur, wo es darauf ankommt. Ohne Fremderwerb gilt die Beschränkung. -/
 theorem abstellplatz46_beispiele :
     abstellplatz46 .ja 0 0 0 false = .nein ∧ abstellplatz46 .nein 0 0 0 false = .ja ∧ abstellplatz46 .offen 0 0 0 false = .offen ∧
-    abstellplatz46 .offen 1 0 0 false = .ja ∧ abstellplatz46 .ja 1 0 0 false = .ja := by decide
+    abstellplatz46 .offen 1 0 0 false = .ja ∧ abstellplatz46 .ja 1 0 0 false = .ja ∧
+    abstellplatz46 (innerhalbDreiJahre46 kalender2026 .nochNicht ⟨2030, 1, 1⟩) 0 0 0 false = .nein := by decide +kernel
 
 /-! ## § 47: Nutzwerte bei vorläufigem Wohnungseigentum -/
 
@@ -339,24 +344,28 @@ theorem antragsrecht47_beispiele :
 
 /-- § 47 Satz 2: Ist der Antrag am Tag `heute` rechtzeitig? Die Jahresfrist des § 10 Abs 2 läuft vor dem Fremderwerb jedenfalls nicht. Ohne
     Fremderwerb also rechtzeitig; liegt das Ereignis des § 10 nach dem Erwerb, gilt § 10 (`WEG.NutzflaecheNutzwert.antragsfrist`); liegt es davor,
-    ist bis zum Jahr ab Erwerb rechtzeitig, danach nur mit der Lesart `beginntMitErwerb` verspätet, sonst offen. Die Fälle Z 1 und Z 5 sind wie
-    nach § 10 unbefristet.
+    ist bis zum Jahr ab Erwerb rechtzeitig, danach nur mit der Lesart `beginntMitErwerb` verspätet, sonst offen. Ist das Ereignis unbekannt, ist
+    bis zum Jahr ab Erwerb rechtzeitig (die Frist beginnt nicht früher), danach offen. Bei unentschiedenem Naheverhältnis ja, soweit es auch mit
+    dem Erwerb als Beginn ja ist. Die Fälle Z 1 und Z 5 sind wie nach § 10 unbefristet.
 
     @key p47/t1/satz2 -/
 def antragsfrist47 (k : Fristkalender) (f : Fall9) (bewerber : Bool) (e : Ereignisse10) (erwerb : Option Erwerb) (heute : Datum)
     (beginntMitErwerb : Wertung := .offen) : Wertung :=
-  let alt := rechtzeitigBeantragt (antragsfrist k f bewerber e) heute
-  match antragsfrist k f bewerber e, fristbeginn46 erwerb with
-  | .unbefristet, _ => .ja
-  | _, .nochNicht => .ja
-  | _, .offen => if alt = .ja then .ja else .offen
-  | .offen, .ab _ => .offen
-  | .endet ende, .ab d =>
-    if ende.spaet < (jahresfrist k d).frueh then
-      if (jahresfrist k d).rechtzeitig (Datum.toTag heute) = .ja then .ja
-      else if beginntMitErwerb = .ja then (jahresfrist k d).rechtzeitig (Datum.toTag heute)
-      else .offen
-    else alt
+  let frist := antragsfrist k f bewerber e
+  let alt := rechtzeitigBeantragt frist heute
+  let abErwerb (d : Datum) : Wertung :=
+    let jahr := (jahresfrist k d).rechtzeitig (Datum.toTag heute)
+    match frist with
+    | .unbefristet => .ja
+    | .offen => if jahr = .ja then .ja else .offen
+    | .endet ende =>
+      if ende.spaet < (jahresfrist k d).frueh then
+        if jahr = .ja then .ja else if beginntMitErwerb = .ja then jahr else .offen
+      else alt
+  match fristbeginn46 erwerb with
+  | .nochNicht => .ja
+  | .offen d => if abErwerb d = .ja then .ja else .offen
+  | .ab d => abErwerb d
 
 /-- Rechtskraft am 1. 3. 2026. Ohne Fremderwerb bleibt jeder Antrag rechtzeitig; Erwerb 1. 6. 2026: bis 1. 6. 2027 ja, danach offen oder mit Lesart
     nein; Erwerb 1. 2. 2026 (vor der Rechtskraft): § 10 gilt, nein nach dem 1. 3. 2027; Z 1 unbefristet. -/
@@ -373,7 +382,12 @@ theorem antragsfrist47_beispiele :
     antragsfrist47 kalender2026 .z1 false e (fremd ⟨2026, 2, 1⟩) ⟨2030, 3, 2⟩ = .ja ∧
     antragsfrist47 kalender2026 .z2 false e (some ⟨⟨2026, 2, 1⟩, true, .offen, .nein⟩) ⟨2027, 3, 1⟩ = .ja ∧
     antragsfrist47 kalender2026 .z2 false e (some ⟨⟨2026, 2, 1⟩, true, .offen, .nein⟩) ⟨2027, 3, 2⟩ = .offen ∧
-    antragsfrist47 kalender2026 .z3 false e (fremd ⟨2026, 2, 1⟩) ⟨2027, 3, 2⟩ = .offen := by decide +kernel
+    antragsfrist47 kalender2026 .z3 false e (fremd ⟨2026, 2, 1⟩) ⟨2027, 3, 2⟩ = .offen ∧
+    antragsfrist47 kalender2026 .z3 false e (fremd ⟨2026, 6, 1⟩) ⟨2026, 1, 1⟩ = .ja ∧
+    antragsfrist47 kalender2026 .z3 false e (fremd ⟨2026, 6, 1⟩) ⟨2027, 6, 1⟩ = .ja ∧
+    antragsfrist47 kalender2026 .z3 false e (fremd ⟨2026, 6, 1⟩) ⟨2027, 6, 2⟩ = .offen ∧
+    antragsfrist47 kalender2026 .z3 false e (some ⟨⟨2026, 6, 1⟩, true, .offen, .nein⟩) ⟨2027, 6, 1⟩ = .ja ∧
+    antragsfrist47 kalender2026 .z3 false e (some ⟨⟨2026, 6, 1⟩, true, .offen, .nein⟩) ⟨2027, 6, 2⟩ = .offen := by decide +kernel
 
 /-! ## § 48: nicht anwendbare Regelungen -/
 
