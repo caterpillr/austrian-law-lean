@@ -146,3 +146,7 @@ Alle Befunde am Normtext geprüft (`tools/saetze.py UGB …`, offline) und behob
 14. Entfaltungen als ausgewiesen gekennzeichnet; Modultabellen und Befunde nennen inhaltliche Sätze, `site/module.md` neu erzeugt.
 
 Prüfläufe: `lake build --wfail` der geänderten Module und ihrer Aufrufer, `zitate --offline`, `hinweise` (ein Hinweis, der bekannte Fehlalarm `pflichten_nein_gdw`), `verify/kernlogik.py`, `stellen --streng`, `module_erzeugen --pruefen`. Kein Gate, kein Vollbau.
+
+## Gate
+
+22. 12. 2026, Stand 9266c9bd: alle 18 Prüfungen grün, Negativkontrollen 31 von 31 abgelehnt.
