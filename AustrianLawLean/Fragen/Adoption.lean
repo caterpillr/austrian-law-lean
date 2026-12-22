@@ -101,14 +101,20 @@ theorem frage_lebensgefaehrten :
 /-! ## Widerruf -/
 
 open ABGB.AdoptionEnde in
-/-- **Frage:** Wir haben den Adoptionsvertrag vor sechs Jahren nur mündlich geschlossen, das Gericht hat
-    bewilligt. Kann die Bewilligung noch widerrufen werden, weil der Vertrag nicht schriftlich war?
-    **Antwort:** Nein. Ein Widerruf wegen fehlender Schriftform ist nur auf Antrag und nur bis fünf
-    Jahre nach der Rechtskraft des Bewilligungsbeschlusses möglich (§ 200 Abs 1 Z 5 ABGB). Nach sechs
-    Jahren (72 Monaten) gibt es diesen Grund nicht mehr; vier Jahre davor gab es ihn noch. -/
+/-- **Frage:** Wir haben den Adoptionsvertrag nur mündlich geschlossen, das Gericht hat bewilligt, der Beschluss ist seit 10. Juni 2020
+    rechtskräftig. Kann die Bewilligung noch widerrufen werden, weil der Vertrag nicht schriftlich war?
+    **Antwort:** Nicht mehr, wenn der Antrag erst 2026 gestellt wird: Ein Widerruf wegen fehlender Schriftform ist nur auf Antrag möglich und nur,
+    solange nicht mehr als fünf Jahre seit der Rechtskraft verstrichen sind (§ 200 Abs 1 Z 5 ABGB), hier bis 10. Juni 2025. Wurde
+    der Antrag 2024 gestellt und noch 2024 entschieden, gibt es den Grund. Wurde der Antrag im Mai 2025 gestellt und erst im
+    September 2025 entschieden, ist es offen, weil das Gesetz nicht sagt, ob der Antrag oder die Entscheidung zählt. -/
 theorem frage_muendlich_widerruf :
-    widerrufsgruende { schriftlich := false, monateSeitRechtskraft := 72 } = [] ∧
-    widerrufsgruende { schriftlich := false, monateSeitRechtskraft := 48 } = [.nichtSchriftlich] := by
-  decide
+    let k := Grundlagen.Fristende.argKalender .offen
+    let lage := fun w => ({ schriftlich := false, nichtMehrAlsFuenfJahre := w } : WiderrufLage)
+    (fuenfJahreEingehalten k ⟨2020, 6, 10⟩ ⟨2026, 6, 10⟩ none false = .nein ∧ widerrufsgruende (lage .nein) = []) ∧
+    (fuenfJahreEingehalten k ⟨2020, 6, 10⟩ ⟨2024, 6, 10⟩ (some ⟨2024, 12, 2⟩) false = .ja ∧
+      widerrufsgruende (lage .ja) = [.nichtSchriftlich]) ∧
+    (fuenfJahreEingehalten k ⟨2020, 6, 10⟩ ⟨2025, 5, 12⟩ (some ⟨2025, 9, 1⟩) false = .offen ∧
+      .nichtSchriftlich ∈ offeneWiderrufsgruende (lage .offen)) := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Adoption

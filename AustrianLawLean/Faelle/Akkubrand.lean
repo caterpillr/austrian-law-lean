@@ -11,7 +11,7 @@ lässt sie den Akku in ihrer Garage laden, die ihr gehört. Der Akku hat einen Z
 Sicherheit wäre Stufe 5, geboten hat er Stufe 2), überhitzt und setzt die Garage in Brand. Der Akku (800
 Euro) ist zerstört, die Garage und ein darin stehender Rasenmäher sind beschädigt: Schaden 20 000 Euro. Nora
 hatte das Ladegerät zuvor einmal an einem Verlängerungskabel betrieben; ein Gutachten schreibt dem ein
-Viertel der Schadensursache zu. Das Rad wurde im Mai in den Verkehr gebracht; der Schaden entsteht im Monat 8.
+Viertel der Schadensursache zu. Das Rad wurde am 4. Mai 2026 in den Verkehr gebracht; der Schaden entsteht am 15. Jänner 2027.
 Der Händler sagt: „Ich bin nicht schuld, der Akku war ab Werk fehlerhaft.“ Der Hersteller hat nach den
 Prüfprotokollen sorgfältig produziert, der Fehler war ein Ausreißer.
 
@@ -38,7 +38,7 @@ Er stellt die verschuldensunabhängige Produkthaftung (`PHG/Haftung`) der Versch
   Technik nicht erkennbar war (§ 8 Z 2, RS0126150) oder auf eine zwingende Vorschrift zurückgeht (§ 8 Z 1,
   RS0135248), schließt die Haftung aus; Fehlen des Verschuldens tut es nicht (`akku_ausschluesse`). Für
   Sachschäden eines Unternehmers an betrieblich genutzten Sachen gibt es nichts (`tischler`).
-* **Zehn Jahre:** Nach elf Jahren ist der Anspruch erloschen, der ABGB-Anspruch kann noch bestehen
+* **Zehn Jahre:** Entsteht der Schaden erst 2037 und klagt Nora mehr als elf Jahre nach dem Inverkehrbringen, ist der Anspruch erloschen, der ABGB-Anspruch kann noch bestehen
   (`akku_elf_jahre`).
 
 ## Verwendete Normen
@@ -101,7 +101,7 @@ theorem akku_selbst :
     pruefe { nora with art := .schadenAmProduktSelbst, schadenCent := 80000 }
       = .schadenartNichtErfasst ∧
     FAGG.Verbraucherkauf.gewaehrleistungsfristMonate true .beweglicheNeuware false = 24 ∧
-    24 < erloeschensfristMonate := by
+    24 < 12 * erloeschensfristJahre := by
   decide
 
 /-- Teil 5: Ausschlüsse nach § 8: Gelingt der Nachweis, dass der Fehler nach dem Stand der Technik nicht
@@ -123,14 +123,15 @@ theorem tischler :
     pruefe { nora with art := .koerperverletzung } = .haftet 2000000 := by
   decide
 
-/-- Teil 7: Das Rad kam im Monat 0 in den Verkehr, der Schaden trat im Monat 8 ein: die Klage im Monat
-    20 ist klagbar. Klagt Nora erst im Monat 135 (nach dem Schaden im Monat 130), ist der PHG-Anspruch
-    erloschen; die Frist des § 1489 ABGB wäre noch nicht abgelaufen. -/
+/-- Teil 7: Das Rad kam am 4. Mai 2026 in den Verkehr, der Schaden trat am 15. Jänner 2027 ein: Die Klage am 17. Jänner 2028 ist möglich.
+    Tritt der Schaden erst am 16. März 2037 ein und klagt Nora am 10. September 2037, ist der PHG-Anspruch erloschen; die Frist des § 1489 ABGB
+    wäre noch nicht abgelaufen. -/
 theorem akku_elf_jahre :
-    klagbar 0 ⟨8, some 8, false⟩ 20 = true ∧
-    klagbar 0 ⟨130, some 130, false⟩ 135 = false ∧
-    ABGB.Schadenersatz.verjaehrt ⟨130, some 130, false⟩ 135 = false := by
-  decide
+    let k := Grundlagen.Fristende.argKalender .offen
+    klagbar k ⟨2026, 5, 4⟩ (schadenAm ⟨2026, 5, 4⟩ ⟨2027, 1, 15⟩) ⟨2028, 1, 17⟩ false = .ja ∧
+    klagbar k ⟨2026, 5, 4⟩ (schadenAm ⟨2026, 5, 4⟩ ⟨2037, 3, 16⟩) ⟨2037, 9, 10⟩ false = .nein ∧
+    ABGB.VerjaehrungSchadenersatz.klageRechtzeitig k (schadenAm ⟨2026, 5, 4⟩ ⟨2037, 3, 16⟩) ⟨2037, 9, 10⟩ false = .ja := by
+  decide +kernel
 
 /-- Teil 8: Hat der Händler Nora ersetzt und den Fehler nicht selbst verursacht, kann er vom Hersteller
     Rückersatz verlangen (§ 12 Abs 1 PHG). -/

@@ -71,7 +71,13 @@
       "dateien": [
         "AustrianLawLean/GSpG/Spielbank.lean"
       ],
-      "notiz": "Abs 3 mit den vom VfGH aufgehobenen Teilen gekürzt"
+      "notiz": "Abs 3 mit den vom VfGH aufgehobenen Teilen gekürzt. Altfassungen in GSpG/Spielbank.lean zitiert: NOR40068713 (sechs Monate, vom VfGH aufgehoben), NOR40101228 (ab 1. 1. 2009) und NOR40118587 (bis 19. 7. 2010), beide mit sechs Monaten, NOR40119838 (ab 20. 7. 2010, drei Jahre).",
+      "historisch": [
+        "NOR40068713",
+        "NOR40101228",
+        "NOR40118587",
+        "NOR40119838"
+      ]
     },
     {
       "kurz": "GSpG",
@@ -179,7 +185,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean"
+        "AustrianLawLean/GSpG/Gluecksspielabgabe.lean",
+        "AustrianLawLean/GSpG/Spielbank.lean"
       ],
       "notiz": "Abs 47: Fassung nach dem Zeitpunkt der Entstehung der Abgabenschuld"
     },

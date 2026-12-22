@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.Schadenersatz
+import AustrianLawLean.ABGB.VerjaehrungSchadenersatz
 import AustrianLawLean.ABGB.HaftungDritte
 import AustrianLawLean.EKHG.Haftung
 
@@ -34,15 +35,19 @@ theorem frage_mitverschulden :
     ersatz 1280000 (some (1, 4)) = 960000 ∧ ersatz 1280000 none = 640000 := by
   decide
 
-open ABGB.Schadenersatz in
-/-- **Frage:** Ich bin vor genau drei Jahren verletzt worden und habe sofort gewusst, wer schuld ist.
-    Kann ich im 37. Monat noch klagen?
-    **Antwort:** Nein, die Entschädigungsklage verjährt in drei Jahren ab Kenntnis von Schaden und
-    Schädiger (§ 1489 Satz 1 ABGB); im Modell ist der letzte Monat der 36., der 37. ist verjährt. Anders
-    ist es bei vorsätzlichen Straftaten mit mehr als einem Jahr Strafdrohung (30 Jahre). -/
+open ABGB.VerjaehrungSchadenersatz in
+/-- **Frage:** Ich bin am 14. Juli 2026 verletzt worden und habe sofort gewusst, wodurch und wer schuld ist. Kann ich
+    am 25. Juli 2029 noch klagen?
+    **Antwort:** Nein, die Entschädigungsklage verjährt in drei Jahren ab Kenntnis von Schaden und Schädiger (§ 1489 Satz 1
+    ABGB). Der letzte Tag wäre hier Montag, der 16. Juli 2029, weil der 14. Juli 2029 ein Samstag ist. Anders kann es sein, wenn
+    die Verjährung gehemmt oder unterbrochen war, etwa durch Vergleichsgespräche oder ein Anerkenntnis, und bei vorsätzlichen
+    Straftaten mit mehr als einem Jahr Strafdrohung (30 Jahre). -/
 theorem frage_verjaehrung :
-    verjaehrt ⟨0, some 0, false⟩ 37 = true ∧ verjaehrt ⟨0, some 0, true⟩ 37 = false := by
-  decide
+    let k := Grundlagen.Fristende.argKalender .offen
+    klageRechtzeitig k unfallJuli ⟨2029, 7, 25⟩ false = .nein ∧ klageRechtzeitig k unfallJuli ⟨2029, 7, 16⟩ false = .ja ∧
+    klageRechtzeitig k unfallJuli ⟨2029, 7, 25⟩ true = .offen ∧
+    klageRechtzeitig k { unfallJuli with vorsatzstraftat := true } ⟨2029, 7, 25⟩ false = .ja := by
+  decide +kernel
 
 open EKHG.Haftung in
 /-- **Frage:** Ein Reh springt auf die Straße, ich habe alle gebotene Sorgfalt beachtet, das Auto war in

@@ -36,8 +36,8 @@ Vier Module greifen ineinander: Anwendungsbereich (`MRG.Anwendungsbereich`), Hau
   (`mia_voll`).
 * **Der Höchstzins halbiert sich nicht, er sinkt um ein Viertel:** 634,20 Euro ohne, 475,65 Euro mit
   Befristungsabschlag (`mia_hoechstzins`). Die vereinbarten 650 Euro liegen über beiden Werten.
-* **Die Überprüfungsfrist ist wegen der Befristung noch offen:** Nach 43 Monaten wäre die Dreijahresfrist
-  beim unbefristeten Vertrag abgelaufen, beim befristeten läuft sie mindestens bis sechs Monate nach
+* **Die Überprüfungsfrist ist wegen der Befristung noch offen:** Am 4. Dezember 2026 wäre die Dreijahresfrist
+  beim unbefristeten Vertrag abgelaufen (gerechnet ab 1. Mai 2023), beim befristeten läuft sie mindestens bis sechs Monate nach
   Vertragsende; Mia kann alle 44 Monate zurückfordern (7 671,40 Euro ohne Zinsen), die Verjährung beträgt
   zehn Jahre (`mia_zuviel`).
 * **Die Ablöse ist nur bis 1 400 Euro gültig:** Der Wert der Küche und die Übersiedlungskosten decken
@@ -106,15 +106,16 @@ theorem mia_hoechstzins :
     ueberschreitet (.hoechstens 63420) 65000 = some true := by
   decide
 
-/-- Teil 3: Zu viel sind 174,35 Euro im Monat, bei 44 Monaten 7 671,40 Euro. Nach 43 Monaten wäre die
-    Frist bei einem unbefristeten Vertrag abgelaufen; beim befristeten läuft sie noch, die Verjährung
-    beträgt zehn Jahre. Würde der Vertrag unbefristet gelten, wären bei 634,20 Euro 15,80 Euro im Monat
+/-- Teil 3: Zu viel sind 174,35 Euro im Monat, bei 44 Monaten 7 671,40 Euro. Am 4. Dezember
+    2026 wäre die Frist bei einem unbefristeten Vertrag abgelaufen (Annahme: Vereinbarung am 1. Mai 2023, eine frühere änderte
+    nichts); beim befristeten läuft sie noch, die Verjährung beträgt zehn Jahre. Würde der Vertrag unbefristet gelten, wären bei 634,20 Euro 15,80 Euro im Monat
     zu viel. -/
 theorem mia_zuviel :
     mehrzahlungMonat 65000 47565 = 17435 ∧ rueckforderung 65000 47565 44 = 767140 ∧
-    ueberpruefungRechtzeitig false 43 none = false ∧ ueberpruefungRechtzeitig true 43 none = true ∧
+    geltendmachungRechtzeitig (Grundlagen.Fristende.argKalender .offen) (some false) ⟨2023, 5, 1⟩ .laeuft ⟨2026, 12, 4⟩ false = .nein ∧
+    geltendmachungRechtzeitig (Grundlagen.Fristende.argKalender .offen) (some true) ⟨2023, 5, 1⟩ .laeuft ⟨2026, 12, 4⟩ false = .ja ∧
     MRG.Mietzins.verjaehrungJahre true = 10 ∧ mehrzahlungMonat 65000 63420 = 1580 := by
-  decide
+  decide +kernel
 
 /-- Teil 4: Die Ablöse von 3 000 Euro für eine Küche im Wert von 1 200 Euro zuzüglich 200 Euro
     Übersiedlungskosten ist bis 1 400 Euro zulässig, 1 600 Euro sind verboten; der Rückforderungsanspruch

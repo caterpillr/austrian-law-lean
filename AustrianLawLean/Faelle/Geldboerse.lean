@@ -63,10 +63,8 @@ Rechnung noch durchsetzen?
 * **Nur auf Einwendung (§ 1501) und keine Verlängerung (§ 1502):** Wendet Nora nicht ein (Variante I),
   wird zugesprochen (`variante_i`); die Zehnjahresklausel (Variante K) ist unwirksam, die gesetzliche
   Frist bleibt drei Jahre (`variante_k`).
-* **Anschluss an Vorhandenes:** Die Dreijahresfrist hat dieselbe Länge wie in `ABGB.Schadenersatz`
-  (§ 1489) und `AHG.Haftung` (§ 6) (`ABGB.Verjaehrung.schadenersatz_klagefrist_ist_frist`,
-  `ABGB.Verjaehrung.ahg_ohne_hemmung_ist_1489`). Das Schadenersatzmodul zählt aber ganze Monate und ist
-  dadurch bis zu einen Monat großzügiger (`ABGB.Verjaehrung.monatsmodell_ist_grober`); die Frist ohne
+* **Anschluss an Vorhandenes:** Die Dreijahresfrist hat dieselbe Länge wie in § 1489 ABGB
+  (`ABGB.VerjaehrungSchadenersatz`) und § 6 AHG (`AHG.Haftung`; `ABGB.Verjaehrung.ahg_ohne_hemmung_ist_1489`); die Frist ohne
   Kenntnis ist im AHG zehn, in § 1489 dreißig Jahre.
 
 ## Verwendete Normen
