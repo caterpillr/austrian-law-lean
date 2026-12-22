@@ -1,0 +1,39 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000263",
+  "indizes": [
+    "57 Sport"
+  ],
+  "normen": [
+    {
+      "kurz": "K-BSFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40016768",
+      "hash": "sha256:5cd6c1b98f5f340e7173986c955ad916b6c1e777fa4189689743f8b8a9c7b937",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Bergfuehrer.lean",
+        "AustrianLawLean/Fragen/Bergfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40016769",
+      "hash": "sha256:8ac0bd692d2e01f968f0263eb42a7ff7b329b5a6883734635859d0695b904ef3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Bergfuehrer.lean",
+        "AustrianLawLean/Fragen/Bergfuehrer.lean"
+      ]
+    }
+  ]
+}

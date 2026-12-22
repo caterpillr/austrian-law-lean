@@ -1,0 +1,121 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000845",
+  "indizes": [
+    "8040 Altstadterhaltung, Ortsbildschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40049829",
+      "hash": "sha256:306da71900f331845e05f3a755bbc9ce2136ffbaf862e400dba342f89685be20",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LTI40055122",
+      "hash": "sha256:ca1163f551a0044f2f8a0b2c5d1afcc0891e463a592d1b30b4b4377bd92ab6e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LTI40051494",
+      "hash": "sha256:31040306e81a70da87f2dd2968ad65a51f43008245952f8a943eb62e1eb14fe0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40055123",
+      "hash": "sha256:16b4b7be0b0810c5f678ee45ffd1f1e70c7e12a3493bfde6fc7955c3ed392760",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40055124",
+      "hash": "sha256:0154dbb43fdd49ae9c789e1003b74c18c1c524df26992069e3666edecf5e0e89",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LTI40055126",
+      "hash": "sha256:239d3174d0e1cb6a674eb70950bbaaad7001c960ffceee10793197219c7d15b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LTI40049270",
+      "hash": "sha256:09d5289797aa4c593e4aea909c4ca7fbde0ae8f3da5c5623f1e3f7bcb74f0bbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LTI40048025",
+      "hash": "sha256:012e0be1ae3ac7603984dfe3183a2c66effe1ceac11c26c8afc6e7aff8cd50c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Strafen.lean"
+      ]
+    }
+  ]
+}
