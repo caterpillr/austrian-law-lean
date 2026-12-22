@@ -2395,6 +2395,78 @@
     ]
   },
   {
+    "id": "bmf-findok/lstr-2002/rz-811a",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "811a",
+      "kapitel": "11.12 SV-Rückerstattung und Erstattung Absetzbeträge (§ 33 Abs. 8 EStG 1988)"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-18",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "b1556a6e-bc4b-4988-ac97-2f6a9918fd47"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=b1556a6e-bc4b-4988-ac97-2f6a9918fd47#RZ_811a",
+    "abgerufen": "2026-12-22",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:82626510b163ad47b5d3a4a2bc4dc1bf2b0a44be17ee3214556b1a4b042a07ad",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "SV-Rückerstattung für Steuerpflichtige, die Anspruch auf einen Verkehrsabsetzbetrag haben: Die Steuerberechnung nach § 33 Abs. 1 und 2 EStG 1988 ergibt einen Betrag unter null. Die Erstattung ist mit dem errechneten Betrag unter null begrenzt. Es werden jährlich 55% (bis 2020: 50%) der Werbungskosten im Sinne des § 16 Abs. 1 Z 3 lit. a EStG 1988 (ausgenommen Betriebsratsumlagen) und des § 16 Abs. 1 Z 4 und 5 EStG 1988 erstattet - gedeckelt mit dem jährlichen Höchstbetrag (siehe Tabelle Rz 811b), der der Höhe nach dem Verkehrsabsetzbetrag entspricht (siehe Rz 805). Bei Steuerpflichtigen, die Anspruch auf ein Pendlerpauschale haben, erhöht sich der jährliche Höchstbetrag (siehe Tabelle Rz 811b). Für Steuerpflichtige, die den Zuschlag zum Verkehrsabsetzbetrag erhalten, erhöht sich die SV-Rückerstattung um den SV-Bonus (siehe Tabelle Rz 811b). Für das Kalenderjahr 2022 steht zusätzlich ein Teuerungsabsetzbetrag in Höhe von bis zu 500 Euro zu (siehe Rz 811f). Mit diesem wurde die Grenze des maximalen SV-Rückerstattungsbetrages für das Kalenderjahr 2022 auf 1.550 Euro angehoben (siehe Tabelle Rz 811b und § 124b Z 407 lit. a EStG 1988). Für die Kalenderjahre 2022 und 2023 erhöht sich für Steuerpflichtige mit Anspruch auf ein Pendlerpauschale der maximale Erstattungsbetrag zusätzlich um 60 Euro (für 2022) bzw. 40 Euro (für 2023) (siehe Tabelle Rz 811b und § 124b Z 395 lit. d EStG 1988).",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/ErstattungGesamt.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/lstr-2002/rz-811e",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "LStR 2002",
+    "titel": "Lohnsteuerrichtlinien 2002",
+    "stelle": {
+      "rz": "811e",
+      "kapitel": "11.12 SV-Rückerstattung und Erstattung Absetzbeträge (§ 33 Abs. 8 EStG 1988)"
+    },
+    "fassung": {
+      "nr": 26,
+      "gilt_ab": "2025-12-18",
+      "gz": "2025-0.951.634",
+      "in_findok_seit": "2025-12-23"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2025-12-18",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "0c635ba3-ba6d-41d0-acfa-ca5e586b3843",
+      "segment": "b1556a6e-bc4b-4988-ac97-2f6a9918fd47"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=b1556a6e-bc4b-4988-ac97-2f6a9918fd47#RZ_811e",
+    "abgerufen": "2026-12-22",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:d9b01477560a18edcb01ba36046e0ddc93ddf268c05ab2d696f2b73fd8a82a81",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Einkünfte, die auf Grund zwischenstaatlicher oder anderer völkerrechtlicher Vereinbarungen steuerfrei sind, werden für die Berechnung der SV-Rückerstattung und der Erstattung von Alleinverdiener- oder Alleinerzieherabsetzbetrag wie steuerpflichtige Einkünfte behandelt. Bei beschränkt Steuerpflichtigen, die gemäß § 1 Abs. 4 EStG 1988 in die unbeschränkte Steuerpflicht optieren, kann es nur insoweit zu einer Einkommensteuergutschrift im Sinne des § 33 Abs. 8 EStG 1988 kommen, als das Einkommen auch unter Berücksichtigung der nicht steuerbaren ausländischen Einkünfte unter der Besteuerungsgrenze bleibt. Die ausländischen Einkünfte werden durch ihre Berücksichtigung nach § 33 Abs. 8 Z 4 EStG 1988 nicht der österreichischen Einkommensteuer unterworfen, sondern - ähnlich der Anwendung eines Progressionsvorbehalts - lediglich bei der Berechnung der negativen Einkommensteuer im Sinne des § 33 Abs. 8 EStG 1988 entsprechend mit einbezogen (VwGH 03.02.2022, Ro 2021/15/0009). Der Kinderabsetzbetrag gemäß § 33 Abs. 3 EStG 1988 bleibt bei der Steuerberechnung außer Ansatz. Die Erstattung erfolgt im Wege der Veranlagung und ist mit dem nach § 33 Abs. 1 und 2 EStG 1988 berechneten Betrag unter null begrenzt.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/EStG/ErstattungGesamt.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/lstr-2002/rz-835",
     "gruppe": "bmf-findok",
     "art": "richtlinie",

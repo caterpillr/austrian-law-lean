@@ -1976,10 +1976,12 @@ def bericht (titel : String) (v : Vertrag) : String :=
 /-! ## Das erfundene Vertragsformular -/
 
 /-- Die Zinsangaben des Beispiels: Gründerzeithaus in Wien, 60 m², Kategorie A, Richtwert 6,67 Euro
-    (Parameter wie in Prüfung 9), Lagezuschlag 3,00 Euro mit schriftlicher Bekanntgabe. -/
+    (Parameter wie in Prüfung 9), Lagezuschlag 3,00 Euro mit schriftlicher Bekanntgabe. Höchstbeträge der Kategorie D
+    wie vor dem 1. April 2026 (alle Beispielverträge sind davor geschlossen). -/
 def zinsAltbauWien (mietzinsCent : Nat) : Zinsangaben :=
   { ausstattung := { nutzflaecheM2 := 60 }
     richtwertCent := some 667
+    katD := MRG.Mietzins.kategorieDAb2023
     zuschlaege :=
       { sonstigeZuschlaege := 150, sonstigeAbschlaege := 60, lagezuschlagBegehrt := 300
         lageBesserAlsDurchschnitt := true, lageSchriftlichBekanntgegeben := true

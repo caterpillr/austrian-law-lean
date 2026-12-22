@@ -15,7 +15,7 @@ und gegen die Wertsicherung (Mieten-Wertsicherungsgesetz, KSchG).
 Altbauwohnung in Wien (Gründerzeithaus, Baubewilligung 1890, zwölf Wohnungen, Vollanwendungsbereich des
 MRG), Top 12, 60 m² Nutzfläche, Ausstattungskategorie A. Mietzinsklausel des Vertragsformblatts:
 
-* **Berechnung (Parameter):** Richtwert Wien 6,67 Euro je m² und Monat (Kundmachung BGBl. II Nr. 81/2023),
+* **Berechnung (Parameter; Vertrag vor dem 1. April 2026 geschlossen):** Richtwert Wien 6,67 Euro je m² und Monat (Kundmachung BGBl. II Nr. 81/2023),
   Zuschläge 1,50 Euro, Abschläge 0,60 Euro, Lagezuschlag 3,00 Euro (Lage besser als durchschnittlich,
   Umstände dem Mieter schriftlich bis zum Vertragsabschluss mitgeteilt; Grundkostendifferenz 1000 Euro je
   m², Grenze 3,30 Euro). Das ergibt 10,57 Euro je m², 634,20 Euro im Monat; der Vertrag ist auf fünf Jahre
@@ -54,7 +54,7 @@ Mieten-Wertsicherungsgesetz §§ 1, 2, 4 (`NOR40274266`, `NOR40274267`, `NOR4027
 
 * Die Höhe der Zu- und Abschläge und der Grundkostendifferenz im Einzelfall (Parameter, siehe
   `MRG.Mietzins`), der „angemessene Betrag“ nach § 16 Abs 1, Mietverträge außerhalb des Vollanwendungs-
-  bereichs (nur Hinweis) und der Richtwert zum heutigen Datum (im RIS nur bis 1. April 2023).
+  bereichs (nur Hinweis) und die Wahl des Richtwerts nach dem Abschlusstag (Parameter; ab 1. April 2026 siehe `RichtWG.Richtwert.richtwertAb2026`).
 * Betriebskosten, Umsatzsteuer, Heizkosten und Entgelt für Einrichtung (§ 25 MRG): die Prüfung betrifft
   den Hauptmietzins netto.
 * Zahlenmäßig nicht nachgerechnet: die Indexierung im Einzelnen (siehe `MRG.Wertsicherung`), die
@@ -371,12 +371,12 @@ theorem gegenbeispiel_wertsicherung :
 
 /-- **Frage:** Gegenbeispiel E: Eine Substandardwohnung (Kategorie D: Klosett am Gang, 40 m², nicht
     brauchbarer Zustand) wird um 200 Euro vermietet. Zulässig?
-    **Antwort:** Nein. Für Kategorie D gilt der Höchstbetrag des § 16 Abs 5 MRG von 1,12 Euro je m² (nach
-    dem letzten im RIS verzeichneten Wert), also 44,80 Euro; 200 Euro sind zu hoch. -/
+    **Antwort:** Nein. Für Kategorie D gilt der Höchstbetrag des § 16 Abs 5 MRG von 1,13 Euro je m² (seit
+    1. April 2026, Verlautbarung der Statistik Austria), also 45,20 Euro; 200 Euro sind zu hoch. -/
 theorem gegenbeispiel_kategorie_d :
     let k : Klausel := { ausstattung := { nutzflaecheM2 := 40, wcImInneren := false, brauchbar := false }
                          mietzinsCent := some 20000 }
-    kategorie k.ausstattung = some .d ∧ hoechst k false = some 4480 ∧
+    kategorie k.ausstattung = some .d ∧ hoechst k false = some 4520 ∧
     pruefe k = [.hauptmietzinsUeberHoechstzins] := by
   decide
 

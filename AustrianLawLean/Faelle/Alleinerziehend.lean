@@ -100,7 +100,8 @@ theorem selma_keine_wohnbeihilfe :
 /-- Teil 4: Tamara (ein Erwachsener, ein Kind, 1 700 Euro netto, 700 Euro auf 60 Quadratmetern): Das
     Mindesthaushaltseinkommen von 1 561,96 Euro ist erreicht, das Höchsthaushaltseinkommen von 2 292,14 Euro
     nicht überschritten; angerechnet werden nur 60 mal 8,67 Euro gleich 520,20 Euro; zumutbar sind 166,06 Euro.
-    Die Wohnbeihilfe beträgt 354,14 Euro (Annahme: Richtwert 6,67 Euro, Betriebskostenanteil zwei Euro). -/
+    Die Wohnbeihilfe beträgt 354,14 Euro (Annahme: Richtwert von 2023, 6,67 Euro, und Betriebskostenanteil zwei Euro;
+    seit 1. April 2026 ist der Richtwert 6,74 Euro, das ist hier nicht nachgerechnet). -/
 theorem tamara_wohnbeihilfe :
     mindestPromille { minderjaehrige := 1 } = 1270 ∧
     wohnbeihilfe {} { minderjaehrige := 1 } { aufwand := 70000, flaeche := 60 } 122989 667 200 170000 false

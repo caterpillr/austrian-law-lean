@@ -111,8 +111,8 @@ open WWBG.Wohnbeihilfe in
     Betriebskosten und Steuer 650 Euro) und habe 1 500 Euro netto im Monat. Bekomme ich Wohnbeihilfe?
     **Antwort:** Ja, im Modell 166,57 Euro monatlich: anrechenbar sind höchstens 60 Quadratmeter mal 8,67 Euro
     (Richtwert 6,67 Euro plus zwei Euro, Stand der Annahme) gleich 520,20 Euro, zumutbar sind 353,63 Euro
-    (§§ 6, 7 WWBG). Seit 1. April 2026 liegt der Wiener Richtwert um höchstens ein Prozent höher (§ 5 Abs 2
-    RichtWG); der tatsächliche Betrag hängt vom aktuellen Richtwert ab. -/
+    (§§ 6, 7 WWBG). Der Richtwert 6,67 Euro galt bis 31. März 2026; seit 1. April 2026 ist er 6,74 Euro (Verlautbarung
+    der Statistik Austria). Der Betrag der Wohnbeihilfe ist damit nicht neu gerechnet. -/
 theorem frage_wohnbeihilfe_allein :
     wohnbeihilfe {} {} { aufwand := 65000, flaeche := 50 } 122989 667 200 150000 false
       = .beihilfe 16657 := by
