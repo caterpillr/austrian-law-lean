@@ -28,8 +28,12 @@ Zitate (Wortlaut RIS):
 ## Rechtsprechung
 
 VwGH, Rechtssätze zur Norm ‚SeilbG‘ (zwanzig Treffer, abgefragt am 21., gelesen am 22. Dezember 2026). Keiner
-betrifft die hier modellierten Fristen der §§ 27 Z 2, 28 Abs 1, 3 und 4 oder 49a. Entscheidungstexte wurden dazu nicht
-durchsucht. Andere Gerichte: nicht abgefragt. **Keine Rechtsprechungssätze in diesem Modul.**
+betrifft die hier modellierten Fristen der §§ 27 Z 2, 28 Abs 1, 3 und 4 oder 49a.
+
+VwGH, Entscheidungstexte (22. Dezember 2026): Norm ‚SeilbG‘ 16 Treffer, Suchworte ‚Einstellungsfrist Seilbahn‘ kein
+Treffer, ‚Verlängerung der Konzession Seilbahn‘ drei Treffer (zwei davon unter den 16, der dritte von 1975 zum
+Eisenbahngesetz 1957). In den 16 wurde keine Aussage zu diesen Fristen gefunden; ein Teil wurde nur nach Stichworten
+geprüft, nicht ganz gelesen. Andere Gerichte: nicht abgefragt. **Keine Rechtsprechungssätze in diesem Modul.**
 
 Unter diesen Rechtssätzen betrifft eine Entscheidung das Verlängerungsverfahren nach § 28; es geht um die Parteistellung,
 keine Frist, und ist nicht modelliert (VwGH 21. 1. 2019, Ra 2018/03/0118):
