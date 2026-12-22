@@ -30,7 +30,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-17",
       "dateien": [
-        "AustrianLawLean/KtnSHG/Lebensunterhalt.lean"
+        "AustrianLawLean/KtnSHG/Lebensunterhalt.lean",
+        "AustrianLawLean/KtnSHG/LebensunterhaltAllaussagen.lean"
       ]
     }
   ]
