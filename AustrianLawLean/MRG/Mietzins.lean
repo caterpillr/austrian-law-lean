@@ -1,6 +1,7 @@
 import AustrianLawLean.MRG.Anwendungsbereich
 import AustrianLawLean.MRG.Wertsicherung
 import AustrianLawLean.RichtWG.Richtwert
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Hauptmietzins: Richtwert, Kategorie, Befristungsabschlag (§§ 15a, 16 MRG)
@@ -94,6 +95,18 @@ Abgefragt: `ris.py judikatur "MRG §16"` und `"MRG §16 Abs8"` (Justiz).
 * **OGH RS0134477** (`ECLI:AT:OGH0002:2023:RS0134477`): Bei einem unwirksam befristeten Mietverhältnis
   (§ 29 Abs 3 lit a MRG) genügt der Zugang einer einseitigen Erklärung des Vermieters, ein unbefristetes
   Mietverhältnis anzuerkennen, um die Fristen des § 16 Abs 8 Satz 2 und 3 MRG auszulösen.
+* **OGH RS0134476** (`ECLI:AT:OGH0002:2023:RS0134476`, 5 Ob 211/22y vom 29. 8. 2023, Randzahl 41): »Die in § 16 Abs 8 S 3 MRG
+  normierte Verlängerung der Frist zur Geltendmachung der Unwirksamkeit der Mietzinsvereinbarung gilt auch dann, wenn die
+  Befristungsvereinbarung mangels eines der Gültigkeitserfordernisse gemäß § 29 Abs 1 Z 3 MRG nicht durchsetzbar ist.« Der
+  Parameter `befristet` der Frist fragt deshalb nur, ob eine Befristung vereinbart ist. Die ältere Linie (zuletzt 5 Ob 150/21a,
+  Randzahl 21) ließ die Verlängerung in diesem Fall nicht gelten.
+* **OGH RS0112326** (5 Ob 187/99g): Die Frist beginnt mit der Mietzinsvereinbarung. Für Vereinbarungen vor dem 1. März 1994
+  beginnt sie mit diesem Tag (5 Ob 94/98d, 5 Ob 137/98b, 5 Ob 134/98m).
+* **OGH 5 Ob 232/02g** (5. 11. 2002) und **5 Ob 79/02g** (11. 6. 2002, RS0116904): § 1497 ABGB gilt analog auch für die
+  Präklusivfrist des § 16 Abs 8 MRG. Darum ist die Frist nach einer behaupteten Hemmung oder Unterbrechung nicht abgelaufen,
+  sondern `offen`.
+* **OGH RS0119647** (5 Ob 102/04t): Bei aneinandergereihten zulässigen Befristungen läuft die Frist nicht ab, solange nicht sechs
+  Monate nach der zusammengerechneten Befristungszeit vergangen sind; als Ende ist dann das Ende der letzten Befristung einzugeben.
 * **OGH RS0124342** (`ECLI:AT:OGH0002:2008:RS0124342`, 7Ob181/08f; zuletzt 5Ob106/26p vom 22. 10. 2026,
   `ECLI:AT:OGH0002:2026:0050OB00106.26P.1022.000`, zu Abs 1 Z 5): »Zur Erfüllung des Formerfordernisses der
   Schriftlichkeit (das wohl in erster Linie dem Übereilungsschutz des Mieters, aber auch der Beweissicherung
@@ -119,7 +132,9 @@ Abgefragt: `ris.py judikatur "MRG §16"` und `"MRG §16 Abs8"` (Justiz).
   Abschlag nur, wenn der Vertrag ihn ziffernmäßig ausgewiesen hat (`abschlag_entfaellt_nur_bei_ausweisung`).
 * **Die Frist, einen zu hohen Mietzins geltend zu machen, ist bei Befristung länger:** Beim unbefristeten
   Vertrag drei Jahre, beim befristeten mindestens bis sechs Monate nach Ende (oder Umwandlung); die
-  Verjährung beträgt dann zehn Jahre (`ueberpruefung_befristet_nie_kuerzer`, `verjaehrung_befristet`).
+  Verjährung beträgt dann zehn Jahre (`geltendmachung_befristet_nie_kuerzer`, `verjaehrung_befristet`). Gerechnet wird
+  in Kalendertagen (`geltendmachung_unbefristet`, `geltendmachung_befristet`); ist das Ende des Mietverhältnisses nicht
+  bekannt, ist die Frist nach den drei Jahren `offen` (`ohne_bekanntes_ende_nie_abgelaufen`).
 * **Ein Lagezuschlag braucht die Schriftform:** Ohne schriftliche Bekanntgabe der maßgebenden Umstände
   bis zum Vertragsabschluss und ohne bessere als durchschnittliche Lage ist er null, und auch mit ihr nie
   höher als 0,33 vH der Grundkostendifferenz (`lagezuschlag_ohne_voraussetzung_null`,
@@ -133,6 +148,23 @@ Abgefragt: `ris.py judikatur "MRG §16"` und `"MRG §16 Abs8"` (Justiz).
 * **Jede Mehrzahlung ist zurückzufordern, aber nur der Teil über dem Höchstzins:**
   `mehrzahlung_gdw_ueber_hoechstzins`.
 
+## Übergangsrecht zu Abs 8
+
+Satz 3 lautete früher anders: Vom 1. März 1994 an verlängerte sich die Frist nur bei einer Befristung nach § 29 Abs 1 Z 3 lit c um
+sechs Monate (`NOR12037213`); vom 1. März 1997 an endete sie nur bei dieser Befristung frühestens sechs Monate nach der Auflösung
+(`NOR12039909`). Für alle Befristungen gilt das seit dem 1. Juli 2000 (`NOR40008316`; § 49c Abs 1 MRG, `NOR40008336`). Nach § 49c Abs 9
+ist die Novelle „ab dem 1. Juli 2000 auch auf Mietverträge anzuwenden, die vor ihrem Inkrafttreten geschlossen worden sind.“
+Zur gleichlautenden Generalklausel der Novelle 1997 (§ 49b Abs 13, `NOR40048042`) hat der OGH entschieden: Die verlängerte Frist gilt
+auch für frühere Verträge, wenn das befristete Mietverhältnis über das Inkrafttreten hinaus andauert und die Dreijahresfrist da
+noch nicht abgelaufen ist (5 Ob 19/00f vom 15. 2. 2000, `JJT_20000215_OGH0002_0050OB00019_00F0000_000`). Für die Novelle 2000 ist das eine **Folgerung**: Endet die
+Dreijahresfrist am 1. Juli 2000 oder später und dauert das Mietverhältnis über den 30. Juni 2000 hinaus an, gilt Satz 3 in der heutigen
+Fassung. In den übrigen Fällen hängt die Verlängerung davon ab, welche Art der Befristung vorlag, was das Modell nicht abfragt; das Ergebnis
+ist dann `offen`, wenn die Fassungen zu verschiedenen Ergebnissen führen (`geltendmachung_uebergang_2000`).
+
+**Annahme (freier Endtag):** Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, genügt der nächste Werktag, am Karfreitag ist das
+`offen` (`Grundlagen.MaterielleFrist`). Das ist eine Folgerung aus der Regel für materielle Fristen (1 Ob 55/13i, 7 Ob 157/07z); zu
+§ 16 Abs 8 fand sich dazu keine Entscheidung (Suche 22. 12. 2026). 5 Ob 147/98y wendet auf die drei Jahre nur Art 3 und 4 EuFrÜb an.
+
 ## Nicht modelliert
 
 * Die Höhe der Zu- und Abschläge im Einzelfall (Abs 2 Z 1 bis 5: Gesamtschau, Ermessen, Parameter) und
@@ -140,25 +172,30 @@ Abgefragt: `ris.py judikatur "MRG §16"` und `"MRG §16 Abs8"` (Justiz).
   ganze Cent (Abrundung) ist Annahme des Modells.
 * „Angemessener Betrag“ im Fall des Abs 1 (unbestimmt, deshalb `Obergrenze.angemessenerBetrag` ohne
   Zahl) und die Voraussetzungen der Z 1 bis 5 im Einzelnen (Parameter).
-* Der Beginn der Dreijahresfrist des Abs 8 (im Wortlaut nicht geregelt; Parameter
-  `monateSeitVereinbarung`), die Verjährung des Rückforderungsanspruchs im Einzelnen und die
-  gesetzlichen Zinsen (§ 27 Abs 3 MRG).
+* Zu Abs 8: ob das Verfahren nach einem rechtzeitigen Antrag gehörig fortgesetzt wurde (§ 1497 ABGB, analog; `ja` setzt es
+  voraus), der spätere Fristbeginn bei Pauschalmietzins (RS0117160), die Verjährung des Rückforderungsanspruchs im Einzelnen
+  und die gesetzlichen Zinsen (§ 27 Abs 3 MRG).
 * Die Aufwiegungsregel und die Anzeigepflicht bei Unbrauchbarkeit (§ 15a Abs 2), Kategoriebeträge nach
   § 15a Abs 3 nach dem 31. März 2027 (Valorisierung durch Statistik Österreich; im RIS stehen die
   Beträge bis 1. Juli 2023, `kategoriebetragAb2026` folgt der Verlautbarung).
 * Bestandverträge vor 1994 (Übergangsrecht), Kategorie A–C im Vollanwendungsbereich vor dem 1. März
   1994 und die Erhöhungen nach §§ 18 ff MRG.
 * Der Fall unwirksam befristeter Verträge (§ 29 Abs 3 lit a MRG, `MRG.Mietvertrag`): Dann gilt der Vertrag
-  als unbefristet; der Abschlag nach Abs 7 ist im Modell Parameter `befristet`.
+  als unbefristet; der Abschlag nach Abs 7 ist im Modell Parameter `befristet`. Für die Frist nach Abs 8 zählt auch eine
+  nicht durchsetzbare Befristung (RS0134476).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15a, 16 MRG (Richtwert, Kategorie, Lagezuschlag, Befristungsabschlag, Frist), OGH RS0117881, RS0083814 | `befristung_75_prozent`, `befristeter_hoechstzins_nie_hoeher`, `hoechstzins_monoton_im_richtwert`, `lagezuschlag_nie_ueber_grenze`, `ueberpruefung_befristet_nie_kuerzer`, `beispiel_nicht_einstufbar`
+-- Modultabelle: §§ 15a, 16 MRG (Richtwert, Kategorie, Lagezuschlag, Befristungsabschlag, Frist), OGH RS0117881, RS0083814, RS0134476 | `befristung_75_prozent`, `befristeter_hoechstzins_nie_hoeher`, `hoechstzins_monoton_im_richtwert`, `lagezuschlag_nie_ueber_grenze`, `geltendmachung_befristet_nie_kuerzer`, `beispiel_nicht_einstufbar`
 
 namespace AustrianLawLean.MRG.Mietzins
 
 open RichtWG.Richtwert MRG.Wertsicherung
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist neinWirdOffen)
 
 /-- Ausstattungskategorie einer Wohnung (§ 15a Abs 1 MRG). -/
 inductive Kategorie
@@ -357,16 +394,65 @@ def mehrzahlungMonat (vereinbart hoechst : Nat) : Nat := vereinbart - hoechst
 def rueckforderung (vereinbart hoechst monate : Nat) : Nat :=
   mehrzahlungMonat vereinbart hoechst * monate
 
-/-- § 16 Abs 8 Satz 2 und 3 MRG: Kann die Unwirksamkeit noch rechtzeitig geltend gemacht werden?
-    `monateSeitVereinbarung` sind die Monate seit Beginn der Frist (Annahme: Mietzinsvereinbarung),
-    `monateSeitEnde` die Monate seit Auflösung oder Umwandlung (`none`: noch nicht aufgelöst oder
-    umgewandelt). Bei Befristung endet die Frist frühestens sechs Monate danach. -/
-def ueberpruefungRechtzeitig (befristet : Bool) (monateSeitVereinbarung : Nat)
-    (monateSeitEnde : Option Nat) : Bool :=
-  monateSeitVereinbarung ≤ 36 ||
-    (befristet && (match monateSeitEnde with
-      | none => true
-      | some m => m ≤ 6))
+/-- Wann ein befristetes Hauptmietverhältnis geendet hat (§ 16 Abs 8 Satz 3 MRG: Auflösung oder Umwandlung in ein unbefristetes
+    Mietverhältnis; bei nicht durchsetzbarer Befristung auch die Erklärung des Vermieters, das Mietverhältnis sei unbefristet,
+    RS0134477). -/
+inductive Mietende where
+  /-- Das Mietverhältnis ist weder aufgelöst noch umgewandelt. -/
+  | laeuft
+  /-- Aufgelöst oder umgewandelt an diesem Tag. -/
+  | am (tag : Datum)
+  /-- Nicht bekannt. -/
+  | unbekannt
+  deriving DecidableEq, Repr
+
+/-- Beginn der Frist des § 16 Abs 8 MRG: die Mietzinsvereinbarung (RS0112326), bei einer Vereinbarung vor dem 1. März 1994 dieser
+    Tag (5 Ob 94/98d). -/
+def fristbeginnAbs8 (vereinbarung : Datum) : Datum :=
+  if Datum.lt vereinbarung ⟨1994, 3, 1⟩ then ⟨1994, 3, 1⟩ else vereinbarung
+
+/-- Grenztage zum Beginn: Vereinbarung am 28. Februar 1994: Beginn am 1. März 1994; Vereinbarung am 1. und am 2. März 1994: Beginn an
+    diesem Tag. -/
+theorem fristbeginn_abs8_grenze :
+    fristbeginnAbs8 ⟨1994, 2, 28⟩ = ⟨1994, 3, 1⟩ ∧ fristbeginnAbs8 ⟨1994, 3, 1⟩ = ⟨1994, 3, 1⟩ ∧
+    fristbeginnAbs8 ⟨1994, 3, 2⟩ = ⟨1994, 3, 2⟩ := by decide
+
+/-- § 16 Abs 8 Satz 3 MRG: Liegt der Antrag vor dem Ablauf von sechs Monaten nach Auflösung oder Umwandlung? Solange das
+    Mietverhältnis läuft `ja`, ohne bekanntes Ende `offen`. -/
+def sechsMonateNachEnde (k : Fristkalender) (ende : Mietende) (antrag : Datum) : Wertung :=
+  match ende with
+  | .laeuft => .ja
+  | .am tag => inFrist k (Datum.plusMonate tag 6) antrag
+  | .unbekannt => .offen
+
+/-- Gilt § 16 Abs 8 Satz 3 MRG in der heutigen Fassung (seit 1. Juli 2000)? Ja, wenn die Dreijahresfrist (`dreiJahre`: ihr letzter Tag) da noch
+    lief und das Mietverhältnis über den 30. Juni 2000 hinaus andauert (§ 49c Abs 9 MRG; Folgerung aus 5 Ob 19/00f, siehe Kopf). -/
+def satz3Heutig (dreiJahre : Datum) (ende : Mietende) : Bool :=
+  Datum.le ⟨2000, 7, 1⟩ dreiJahre &&
+    (match ende with
+      | .am tag => Datum.le ⟨2000, 7, 1⟩ tag
+      | _ => true)
+
+/-- § 16 Abs 8 Satz 2 und 3 MRG: Ist die Unwirksamkeit am Tag `antrag` noch rechtzeitig geltend gemacht (bei Gericht oder, wo es sie
+    gibt, bei der Schlichtungsstelle)? Die Frist beträgt drei Jahre ab `vereinbarung` (`fristbeginnAbs8`; bei einer Anhebung nach
+    §§ 12a, 45, 46, 46a ab dem Anhebungsbegehren). Ist eine Befristung vereinbart (`befristet`; auch eine nicht durchsetzbare,
+    RS0134476; `none`: nicht bekannt), endet sie frühestens sechs Monate nach Auflösung oder Umwandlung (`ende`).
+    `offen` ist das Ergebnis, wenn die Befristung nicht bekannt ist und es darauf ankommt; wenn es auf eine Fassung vor dem 1. Juli 2000
+    ankommt (`satz3Heutig`, siehe Kopf); und wenn eine Hemmung oder Unterbrechung behauptet
+    ist (`hemmungBehauptet`, § 1497 ABGB analog, 5 Ob 232/02g) und die Frist sonst abgelaufen wäre. -/
+def geltendmachungRechtzeitig (k : Fristkalender) (befristet : Option Bool) (vereinbarung : Datum) (ende : Mietende)
+    (antrag : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  let dreiJahre := Datum.plusJahre (fristbeginnAbs8 vereinbarung) 3
+  let kurz := inFrist k dreiJahre antrag
+  let lang := Wertung.oder kurz (sechsMonateNachEnde k ende antrag)
+  let heutig := satz3Heutig dreiJahre ende
+  let laengste := if !heutig then Wertung.oder lang (inFrist k (Datum.plusMonate dreiJahre 6) antrag) else lang
+  let ergebnis :=
+    if befristet = some false then kurz
+    else if befristet = some true && heutig then lang
+    else if kurz = laengste then kurz
+    else .offen
+  neinWirdOffen ergebnis hemmungBehauptet
 
 /-- § 16 Abs 8 Satz 3 MRG: Verjährungsfrist des Rückforderungsanspruchs in Jahren (zehn bei Befristung,
     sonst drei nach § 27 Abs 3 Satz 3 MRG für Leistungen entgegen den §§ 15 bis 26). -/
@@ -442,12 +528,33 @@ theorem mehrzahlung_gdw_ueber_hoechstzins (v h : Nat) :
     0 < mehrzahlungMonat v h ↔ h < v := by
   unfold mehrzahlungMonat; omega
 
-/-- § 16 Abs 8 Satz 3 MRG: Bei Befristung ist die Frist nie kürzer als beim unbefristeten Vertrag. -/
-theorem ueberpruefung_befristet_nie_kuerzer (m : Nat) (e : Option Nat)
-    (h : ueberpruefungRechtzeitig false m e = true) :
-    ueberpruefungRechtzeitig true m e = true := by
-  unfold ueberpruefungRechtzeitig at *
-  simp_all
+/-- § 16 Abs 8 Satz 3 MRG: Bei Befristung ist die Frist nie kürzer als beim unbefristeten Vertrag, für jede Vereinbarung und
+    jedes Ende. -/
+theorem geltendmachung_befristet_nie_kuerzer (k : Fristkalender) (b : Option Bool) (v : Datum) (e : Mietende) (a : Datum) (m : Bool)
+    (h : geltendmachungRechtzeitig k (some false) v e a m = .ja) :
+    geltendmachungRechtzeitig k b v e a m = .ja := by
+  have hk : inFrist k (Datum.plusJahre (fristbeginnAbs8 v) 3) a = .ja := by
+    cases hw : inFrist k (Datum.plusJahre (fristbeginnAbs8 v) 3) a <;> cases m <;>
+      simp [geltendmachungRechtzeitig, neinWirdOffen, hw] at h ⊢
+  have hj : ∀ w : Wertung, Wertung.oder .ja w = .ja := by intro w; cases w <;> rfl
+  cases hl : satz3Heutig (Datum.plusJahre (fristbeginnAbs8 v) 3) e <;> simp [geltendmachungRechtzeitig, neinWirdOffen, hk, hj, hl]
+
+/-- § 16 Abs 8 Satz 3 MRG: Ist eine Befristung vereinbart oder die Befristung nicht bekannt und steht kein Ende des Mietverhältnisses
+    fest, ist die Frist im Modell nie abgelaufen. -/
+theorem ohne_bekanntes_ende_nie_abgelaufen (k : Fristkalender) (b : Option Bool) (v : Datum) (e : Mietende) (a : Datum) (m : Bool)
+    (hb : b ≠ some false) (he : ∀ d, e ≠ .am d) : geltendmachungRechtzeitig k b v e a m ≠ .nein := by
+  cases e with
+  | am d => exact absurd rfl (he d)
+  | laeuft =>
+      cases hw : inFrist k (Datum.plusJahre (fristbeginnAbs8 v) 3) a <;>
+        cases hx : inFrist k (Datum.plusMonate (Datum.plusJahre (fristbeginnAbs8 v) 3) 6) a <;>
+        cases hl : satz3Heutig (Datum.plusJahre (fristbeginnAbs8 v) 3) .laeuft <;> cases m <;> by_cases ht : b = some true <;>
+        simp [geltendmachungRechtzeitig, sechsMonateNachEnde, neinWirdOffen, Wertung.oder, hw, hx, hl, hb, ht]
+  | unbekannt =>
+      cases hw : inFrist k (Datum.plusJahre (fristbeginnAbs8 v) 3) a <;>
+        cases hx : inFrist k (Datum.plusMonate (Datum.plusJahre (fristbeginnAbs8 v) 3) 6) a <;>
+        cases hl : satz3Heutig (Datum.plusJahre (fristbeginnAbs8 v) 3) .unbekannt <;> cases m <;> by_cases ht : b = some true <;>
+        simp [geltendmachungRechtzeitig, sechsMonateNachEnde, neinWirdOffen, Wertung.oder, hw, hx, hl, hb, ht]
 
 /-- Bei Befristung beträgt die Verjährung zehn Jahre (§ 16 Abs 8 Satz 3 MRG), sonst drei Jahre
     (§ 27 Abs 3 Satz 3 MRG für Leistungen entgegen den §§ 15 bis 26). -/
@@ -539,13 +646,52 @@ theorem beispiel_ueberschreitung :
     rueckforderung 65000 47565 44 = 767140 := by
   decide
 
-/-- Frist: Beim unbefristeten Vertrag nach 37 Monaten zu spät, bei Befristung noch rechtzeitig, solange
-    das Mietverhältnis läuft oder höchstens sechs Monate nach Auflösung; nach sieben Monaten nicht mehr. -/
-theorem beispiel_frist :
-    ueberpruefungRechtzeitig false 36 none = true ∧ ueberpruefungRechtzeitig false 37 none = false ∧
-    ueberpruefungRechtzeitig true 43 none = true ∧ ueberpruefungRechtzeitig true 43 (some 6) = true ∧
-    ueberpruefungRechtzeitig true 60 (some 7) = false := by
-  decide
+/-- Frist beim unbefristeten Vertrag: Vereinbarung am 1. März 2023, Ende am Sonntag, 1. März 2026: am Montag, 2. März, rechtzeitig, am 3.
+    nicht, mit behaupteter Hemmung `offen`. Vereinbarung am 10. Juni 2024, Ende am Donnerstag, 10. Juni 2027: am 10. rechtzeitig, am
+    11. nicht. Vereinbarung am 26. März 2024, Ende am Karfreitag, 26. März 2027: am Dienstag nach Ostern `offen`. Vereinbarung
+    am 1. Februar 1990: Die Frist läuft ab 1. März 1994, der Antrag am 1. März 1997 ist rechtzeitig, am 6. März 1997 nicht. -/
+theorem geltendmachung_unbefristet :
+    geltendmachungRechtzeitig (argKalender .offen) (some false) ⟨2023, 3, 1⟩ .laeuft ⟨2026, 3, 2⟩ false = .ja ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some false) ⟨2023, 3, 1⟩ .laeuft ⟨2026, 3, 3⟩ false = .nein ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some false) ⟨2023, 3, 1⟩ .laeuft ⟨2026, 3, 3⟩ true = .offen ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some false) ⟨2024, 6, 10⟩ .laeuft ⟨2027, 6, 10⟩ false = .ja ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some false) ⟨2024, 6, 10⟩ .laeuft ⟨2027, 6, 11⟩ false = .nein ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some false) ⟨2024, 3, 26⟩ .laeuft ⟨2027, 3, 30⟩ false = .offen ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some false) ⟨1990, 2, 1⟩ .laeuft ⟨1997, 3, 1⟩ false = .ja ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some false) ⟨1990, 2, 1⟩ .laeuft ⟨1997, 3, 6⟩ false = .nein := by
+  decide +kernel
+
+/-- Frist bei Befristung: Vereinbarung am 10. Juni 2024. Solange das Mietverhältnis läuft, ist der Antrag auch 2030 rechtzeitig. Endet es
+    am 31. Mai 2029, endet die Frist am Freitag, 30. November 2029: am 30. rechtzeitig, am 1. Dezember nicht. Endet es schon am
+    31. Juli 2025, bleibt es bei den drei Jahren (10. Juni 2027). Ohne bekanntes Ende oder ohne bekannte Befristung ist es nach den drei
+    Jahren `offen`; nach dem 30. November 2029 kommt es auf die Befristung nicht mehr an (`nein`). -/
+theorem geltendmachung_befristet :
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨2024, 6, 10⟩ .laeuft ⟨2030, 1, 15⟩ false = .ja ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨2024, 6, 10⟩ (.am ⟨2029, 5, 31⟩) ⟨2029, 11, 30⟩ false = .ja ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨2024, 6, 10⟩ (.am ⟨2029, 5, 31⟩) ⟨2029, 12, 1⟩ false = .nein ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨2024, 6, 10⟩ (.am ⟨2025, 7, 31⟩) ⟨2027, 6, 10⟩ false = .ja ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨2024, 6, 10⟩ (.am ⟨2025, 7, 31⟩) ⟨2027, 6, 11⟩ false = .nein ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨2024, 6, 10⟩ .unbekannt ⟨2027, 6, 11⟩ false = .offen ∧
+    geltendmachungRechtzeitig (argKalender .offen) none ⟨2024, 6, 10⟩ .laeuft ⟨2027, 6, 10⟩ false = .ja ∧
+    geltendmachungRechtzeitig (argKalender .offen) none ⟨2024, 6, 10⟩ .laeuft ⟨2027, 6, 11⟩ false = .offen ∧
+    geltendmachungRechtzeitig (argKalender .offen) none ⟨2024, 6, 10⟩ (.am ⟨2029, 5, 31⟩) ⟨2029, 12, 1⟩ false = .nein := by
+  decide +kernel
+
+/-- **Übergang am 1. Juli 2000, bei Befristung:** Das Mietverhältnis endet am 30. Juni 2005. Bei einer Vereinbarung am 1. Juli 1997 lief die
+    Dreijahresfrist am 1. Juli 2000 noch, der Antrag am 15. Dezember 2005 ist rechtzeitig, am 2. Jänner 2006 nicht. Bei einer Vereinbarung
+    am 30. Juni 1997 war sie schon abgelaufen, das Ergebnis ist `offen`. Vereinbarung am 1. September 1997, Antrag am 1. Dezember 2000:
+    rechtzeitig, wenn das Mietverhältnis am 1. Juli 2000 endete, `offen`, wenn es am 30. Juni 2000 endete. Vereinbarung am 15. Mai 1997 und
+    Ende 1998: Nach der Fassung von 1994 käme eine Frist bis 15. November 2000 in Betracht, der Antrag ist an diesem Tag `offen`, am 16.
+    verspätet. -/
+theorem geltendmachung_uebergang_2000 :
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 7, 1⟩ (.am ⟨2005, 6, 30⟩) ⟨2005, 12, 15⟩ false = .ja ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 7, 1⟩ (.am ⟨2005, 6, 30⟩) ⟨2006, 1, 2⟩ false = .nein ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 6, 30⟩ (.am ⟨2005, 6, 30⟩) ⟨2005, 12, 15⟩ false = .offen ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 9, 1⟩ (.am ⟨2000, 7, 1⟩) ⟨2000, 12, 1⟩ false = .ja ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 9, 1⟩ (.am ⟨2000, 6, 30⟩) ⟨2000, 12, 1⟩ false = .offen ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 5, 15⟩ (.am ⟨1998, 6, 30⟩) ⟨2000, 11, 15⟩ false = .offen ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 5, 15⟩ (.am ⟨1998, 6, 30⟩) ⟨2000, 11, 16⟩ false = .nein := by
+  decide +kernel
 
 /-- Abschlag nach Umwandlung: bleibt ohne Ausweisung, entfällt mit Ausweisung; Befristung ohne
     Umwandlung hat ihn immer; unbefristet nie. -/

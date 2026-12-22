@@ -1,0 +1,102 @@
+# Bericht: Fristen in ganzen Monaten, 22. 12. 2026
+
+Branch `fristen-ganze-monate`. Fünf Fristen des Zivilrechts rechneten mit ganzen Monaten oder Monatsnummern. Eine Handlung bis zu einem Monat nach dem Ende galt so als rechtzeitig. Der PR rechnet sie in Kalendertagen, mit `Grundlagen.MaterielleFrist` bzw. `Grundlagen.Fristende`. Kein Mensch hat die rechtliche Richtigkeit geprüft.
+
+## Umgestellte Fristen
+
+| Norm | Definition | Freier Endtag | Hemmung behauptet | Übergangsrecht |
+|---|---|---|---|---|
+| § 16 Abs 8 MRG, auch über §§ 12a, 45, 46, 46a | `MRG/Mietzins.geltendmachungRechtzeitig`, eine Funktion für alle drei Module | rückt (Folgerung) | nach dem Ende `offen` (§ 1497 ABGB analog, 5 Ob 232/02g, 5 Ob 79/02g) | siehe unten |
+| § 13 PHG | `PHG/Haftung.erloschen` | bis zum nächsten Werktag `offen` | keine Eingabe | in Verkehr vor dem 1. 1. 1994: nach dem Ende `offen` (§ 19a Abs 2) |
+| § 1489 ABGB | `ABGB/VerjaehrungSchadenersatz.klageRechtzeitig` | rückt (RS0017550) | nach dem Ende `offen` | war schon im Modul |
+| § 25 Abs 3 GSpG | `GSpG/Spielbank.klagefristGewahrt` | rückt (Folgerung) | nach dem Ende `offen` | Verlust vor dem 1. 1. 2009: `offen` (§ 60 Abs 20) |
+| § 200 Abs 1 Z 5 ABGB | `ABGB/AdoptionEnde.fuenfJahreEingehalten` | `offen` | verspäteter Antrag `offen` | gleicher Wortlaut in § 184 alt |
+| § 201 Abs 1 Z 1 ABGB | `ABGB/AdoptionEnde.antragBinnenJahresfrist` | rückt (Folgerung) | nach dem Ende `offen` | gleicher Wortlaut in § 184a alt |
+
+„Folgerung“ heißt: Aus der Regel für materielle Fristen abgeleitet; eine Entscheidung zu einem freien Endtag gerade bei dieser Norm fand sich nicht.
+
+Das grobe Monatsmodell in `ABGB/Schadenersatz` (`Verjaehrungsfall`, `klagefrist`, `verjaehrt`) ist gestrichen. Alle Aufrufer nutzen jetzt `klageRechtzeitig`.
+
+### § 16 Abs 8 MRG
+
+* **Befristung:** Die Verlängerung gilt auch bei einer nicht durchsetzbaren Befristung (5 Ob 211/22y, RS0134476). Die Eingabe fragt nur, ob eine Befristung vereinbart ist.
+* **Beginn:** Bei Vereinbarungen vor dem 1. 3. 1994 läuft die Frist ab diesem Tag (5 Ob 94/98d).
+* **Übergang am 1. 7. 2000 (Abweichung vom Plan):** Geplant war `offen` für jede Vereinbarung vor diesem Tag. § 49c Abs 9 MRG und 5 Ob 19/00f erlauben mehr: Lief die Dreijahresfrist am 1. 7. 2000 noch und dauerte das Mietverhältnis über den 30. 6. 2000 hinaus, gilt Satz 3 in der heutigen Fassung. 5 Ob 19/00f betrifft die gleichlautende Klausel der Novelle 1997; für 2000 ist es eine Folgerung. Sonst bleibt es `offen`, wenn die Fassungen verschieden ausgehen. Grenztage auf beiden Seiten stehen in `geltendmachung_uebergang_2000`.
+
+### § 13 PHG
+
+* **Entschieden** hat 4 Ob 199/22a nur, dass die Hemmung nach § 2 des 1. COVID-19-JuBG auf die zehn Jahre nicht anzuwenden ist. Dass jede Hemmung ausscheidet, steht in der Begründung. Zum freien Endtag sagt die Entscheidung nichts.
+* **Freier Endtag:** Der Dateikopf nennt beide Argumente (§ 14 PHG mit § 903 ABGB und EuFrÜb gegen Art 11 der Richtlinie 85/374/EWG).
+
+### § 200 ABGB
+
+Der Wortlaut sagt nicht, ob der Antrag oder die Entscheidung in den fünf Jahren liegen muss. `ja` gibt es nur, wenn beide darin liegen, `nein`, wenn schon der Antrag zu spät kommt. Die Materialien von 1960 sind nicht gelesen.
+
+## Geänderte Ergebnisse in Fragen und Fällen
+
+| Stelle | Vorher | Nachher |
+|---|---|---|
+| `Praxisfaelle/MietzinsPraeklusion` (Praxisfall 10), nicht durchsetzbare Befristung | „Nein“, präkludiert | **„Ja“**, rechtzeitig (5 Ob 211/22y). „Nein“ gilt nur für den von Anfang an unbefristeten Vertrag. |
+| `Fragen/Produkthaftung.frage_zehn_jahre` | „Nein“, in Monatsnummern | „Nein“, mit Daten; neu der Hinweis auf einen Anspruch aus Verschulden |
+| `Faelle/Akkubrand.akku_elf_jahre` | Monate 0, 8, 20, 130, 135 | Kalenderdaten, Ergebnis gleich |
+| `Fragen/Schadenersatz.frage_verjaehrung` | „Nein“ im 37. Monat, letzter Monat der 36. | „Nein“ am 25. 7. 2029; letzter Tag 16. 7. 2029; Vorbehalt der Hemmung |
+| `Faelle/HundUndFahrrad.leon_verjaehrung` | Klage bis Monat 36 | Klage bis Montag, 16. 7. 2029 |
+| `Fragen/Adoption.frage_muendlich_widerruf` | „Nein“ nach 72, möglich nach 48 Monaten | „Nein“ bei Antrag 2026; neu `offen`, wenn der Antrag rechtzeitig war und die Entscheidung nach den fünf Jahren fällt |
+| `Faelle/Altbauwohnung.mia_zuviel` | 43 Monate | Kalenderdaten, Ergebnis gleich |
+
+`Faelle/Geldboerse` ist nur im Text angepasst. `Faelle/Stiefkindadoption` und `Faelle/Wirtshausautomat` nutzen die geänderten Fristen nicht.
+
+## Falsche Ergebnisse, für den nächsten PR
+
+Diese acht Stellen prüfen `n ≤ vollendete Jahre` oder Monate. Schon am letzten Tag der Frist melden sie „verjährt“ oder „erloschen“, obwohl die Handlung an diesem Tag noch rechtzeitig ist. Sie kommen vor den übrigen in einen eigenen PR und sind hier nicht geändert.
+
+| Stelle | Norm |
+|---|---|
+| `ABGB/Anweisung.lean:197` | § 1403 Abs 2 ABGB, drei Jahre |
+| `ABGB/BuergschaftErloeschen.lean:116` | § 1363 ABGB, dreißig Jahre |
+| `ABGB/BuergschaftErloeschen.lean:199` | § 1367 ABGB, drei Jahre |
+| `ABGB/Leibrente.lean:151` | drei Jahre, RS0122297 |
+| `ABGB/VerjaehrungAusnahmen.lean:144` | § 1484 ABGB, dreißig Jahre |
+| `ABGB/VerjaehrungPfandDienstbarkeit.lean:150` | § 1488 ABGB, drei Jahre |
+| `EKEG/Eigenkapitalersatz.lean:354` | § 14 Abs 3 EKEG, fünf Jahre |
+| `UVG/Hoehe.lean:284` | § 22 Abs 4 UVG, drei Jahre |
+
+## Weitere Fristen in ganzen Monaten oder Jahren (nur Liste)
+
+Gefunden mit einer Suche nach `Nat`-Eingaben, deren Name Monate oder Jahre nennt; die Treffer sind am Code gelesen, nicht am Gesetz. Zählt die Eingabe vollendete Monate, ist die Handlung im Modell bis zu einen Monat zu lang rechtzeitig. Nicht aufgenommen sind Kündigungsfristen nach Dienstjahren, Mindest- und Höchstdauern, Wartezeiten und Tarifstufen.
+
+**Handlung in der Frist (`monate ≤ n`):**
+
+| Stelle | Norm |
+|---|---|
+| `AVRAG/Betriebsuebergang.lean:199`, `:212` | § 3 AVRAG |
+| `AsylG/Aufenthaltsberechtigung.lean:507` | Verlängerung, 36 Monate |
+| `DMSG/Strafen.lean:248` | § 37 Abs 9 DMSG |
+| `DSGVO/Betroffenenrechte.lean:170`, `:220` | Art 12 DSGVO |
+| `GmbHG/Gesellschafter.lean:143` | § 35 GmbHG |
+| `MeldeG/Meldepflicht.lean:393` | § 11 MeldeG |
+| `NAG/Titel.lean:260` | § 20 NAG |
+| `TKG/Entgelt.lean:194`, `:204`; `TKG/Wechsel.lean:136`, `:144` | TKG 2021 |
+| `TSchG/Hundehaltung.lean:117` | Kennzeichnung, drei Monate |
+| `UG/Pruefungen.lean:164` | § 77 UG |
+| `UStG/Rechnung.lean:323` | § 11 UStG |
+| `VGG/Garantie.lean:185`, `VGG/Frist.lean:187` | §§ 9a, 11 VGG |
+| `WGG/Eigentum.lean:284`, `:346`, `:449`, `:452`; `WGG/Entgelt.lean:440` | WGG; `Entgelt` rechnet dieselbe Verlängerung wie § 16 Abs 8 MRG |
+| `ABGB/Gesellschaft.lean:245`, `UGB/Personengesellschaften.lean:246` | Nachhaftung, fünf Jahre |
+
+**Ablauf der Frist (`n < monate`):**
+
+| Stelle | Norm |
+|---|---|
+| `AngG/Arbeitsvertrag.lean:435`, `UrlG/Anspruch.lean:225` | § 4 Abs 5 UrlG |
+| `AussStrG/Verlassenschaftsverfahren.lean:305` | § 158 Abs 2 AußStrG |
+| `BMSVG/Abfertigung.lean:231` | § 17 BMSVG |
+| `DMSG/Veraenderung.lean:309` | § 5 DMSG |
+| `SbgCampG/Begriff.lean:82` | fünf Jahre |
+| `VerG/Organe.lean:141` | § 2 Abs 3 VerG |
+| `WRG/Bewilligung.lean:160` | Unterbrechung, 36 Monate |
+| `ZaDiG/NichtAutorisiert.lean:426` | § 65 ZaDiG |
+
+## Prüfungen
+
+@@PRUEF@@

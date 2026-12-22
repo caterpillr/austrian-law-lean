@@ -167,7 +167,11 @@
       "dateien": [
         "AustrianLawLean/PHG/Haftung.lean",
         "AustrianLawLean/Faelle/Akkubrand.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR12034530"
+      ],
+      "notiz": "Altfassung NOR12034530 (vor BGBl. Nr. 95/1993, Verjährung statt Erlöschen) für Altprodukte in PHG/Haftung.lean zitiert."
     },
     {
       "kurz": "PHG",
@@ -196,6 +200,19 @@
         "AustrianLawLean/Faelle/Akkubrand.lean"
       ],
       "notiz": "nur Abs 1 zitiert"
+    },
+    {
+      "kurz": "PHG",
+      "gesetzesnummer": "10002864",
+      "art": "§",
+      "nummer": "19a",
+      "dokumentnummer": "NOR40022052",
+      "hash": "sha256:2ad40c1c91a51307576cf9c0e4d51cfdaba19c409e33a97d2b0d6a1be565caca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/PHG/Haftung.lean"
+      ]
     }
   ],
   "judikatur": [

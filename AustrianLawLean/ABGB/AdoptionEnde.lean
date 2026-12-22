@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.ABGB.Adoption
 import AustrianLawLean.ABGB.AdoptionWirkung
 
@@ -86,8 +87,8 @@ hinaus behauptet wird. Keine einschlägige Rechtsprechung gefunden (siehe `Adopt
 
 * **Ein mündlicher Vertrag blockiert die Bewilligung nicht, ist aber fünf Jahre widerrufbar
   (`muendlich_widerrufbar_nur_fuenf_jahre`):** § 192 Abs 1 verlangt den schriftlichen Vertrag; ist er
-  trotzdem nicht schriftlich, widerruft das Gericht nur auf Antrag eines Vertragsteils, und nur bis fünf
-  Jahre nach der Rechtskraft (§ 200 Abs 1 Z 5). Danach bleibt die Annahme bestehen. Alle anderen Gründe
+  trotzdem nicht schriftlich, widerruft das Gericht nur auf Antrag eines Vertragsteils, und nur, solange nicht mehr als fünf
+  Jahre seit der Rechtskraft verstrichen sind (§ 200 Abs 1 Z 5; `fuenf_jahre_beispiele`). Danach bleibt die Annahme bestehen. Alle anderen Gründe
   sind nicht befristet.
 * **Zwei Annehmende ohne Paarbeziehung: widerrufbar (`ohne_paarbeziehung_widerrufbar`).** Für Lebensgefährten und
   eingetragene Partner folgt das Modell einer Lesart, nicht dem Wortlaut (`lebensgefaehrten_wortlaut_ne_lesart`,
@@ -111,8 +112,21 @@ hinaus behauptet wird. Keine einschlägige Rechtsprechung gefunden (siehe `Adopt
 `aufhebungsgruende` sammeln feststehende Gründe, `offeneWiderrufsgruende` und `offeneAufhebungsgruende` die
 offenen Wertungsgründe; `widerrufbar`, `aufhebbar` und `beendigungZulaessig` liefern dreiwertige
 `Grundlagen.Wertung.Wertung` (`ja`, `nein`, `offen`). Ein feststehender Grund schlägt jede offene Wertung.
-„Binnen Jahresfrist“ heißt im Modell höchstens zwölf Monate seit der Entdeckung; „nicht mehr als fünf Jahre“
-heißt höchstens 60 Monate (das Modell zählt ganze Monate, nicht Tage).
+
+**Fristen (Kalendertage, § 902 Abs 2 ABGB):**
+* **Fünf Jahre (§ 200 Abs 1 Z 5, `fuenfJahreEingehalten`):** Der Wortlaut verlangt, dass seit der Rechtskraft „nicht mehr als fünf Jahre
+  verstrichen sind“, sagt aber nicht, ob es auf den Tag des Antrags oder den Tag der Entscheidung ankommt. Eine Entscheidung dazu fand
+  sich nicht, die Materialien von 1960 sind nicht gelesen. Fest ist das Ergebnis deshalb nur, wo beide Lesarten übereinstimmen: `ja`, wenn Antrag und
+  Entscheidung in den fünf Jahren liegen, `nein`, wenn schon der Antrag zu spät kommt. Liegt der Antrag in den fünf Jahren und die
+  Entscheidung danach oder ist ihr Tag nicht bekannt, bleibt es `offen`. Fällt das Ende auf einen Samstag, Sonntag oder Feiertag und kommt
+  der Antrag am nächsten Werktag, ist es ebenfalls `offen`: Nur wenn der Antrag die Frist wahrt, kann § 903 Satz 3 ABGB gelten.
+* **Jahresfrist (§ 201 Abs 1 Z 1, `antragBinnenJahresfrist`):** Hier wahrt nach dem Wortlaut der Antrag die Frist. Ein Ende an einem Samstag,
+  Sonntag oder Feiertag rückt auf den nächsten Werktag; das ist eine Folgerung aus der Regel für materielle Fristen
+  (`Grundlagen.MaterielleFrist`), keine Entscheidung zu § 201.
+* Wird eine Hemmung oder Unterbrechung behauptet, ist eine sonst abgelaufene Frist `offen`. Ob § 1497 ABGB für diese Fristen analog
+  gilt, ist nicht geprüft.
+* Die früheren §§ 184 und 184a ABGB (`NOR12017905`, `NOR12017906`) hatten denselben Fristwortlaut; ein eigenes Übergangsrecht braucht das
+  Modell für die Fristen deshalb nicht.
 
 ## Wertungen (AP 177)
 
@@ -121,7 +135,7 @@ Die fünf unbestimmten Rechtsbegriffe und gerichtlichen Wertungsfelder dieses Mo
 * `WiderrufLage.namensOderSchein` (§ 200 Abs 1 Z 4: „ausschließlich oder vorwiegend in der Absicht …“ /
   Schaffung des äußeren Scheins einer Wahlkindschaft; früher `Bool := false`, stille Verneinung).
 * `AufhebungLage.listOderFurcht` (§ 201 Abs 1 Z 1: „durch List oder ungerechte und gegründete Furcht
-  veranlasst“; früher `Bool := false`; greift nur bei gestelltem Antrag binnen zwölf Monaten).
+  veranlasst“; früher `Bool := false`; greift nur bei gestelltem Antrag binnen Jahresfrist).
 * `AufhebungLage.wohlErnstlichGefaehrdet` (§ 201 Abs 1 Z 2: „das Wohl des minderjährigen oder nicht
   entscheidungsfähigen Wahlkindes ernstlich gefährden würde“; früher `Bool := false`).
 * `AufhebungLage.dientWohlDesWahlkindes` (§ 201 Abs 1 Z 3: „dem Wohle des Wahlkindes dient“; früher
@@ -129,6 +143,9 @@ Die fünf unbestimmten Rechtsbegriffe und gerichtlichen Wertungsfelder dieses Mo
 * `AufhebungLage.widerspricht` (§ 201 Abs 1 Z 3: „einem gerechtfertigten Anliegen des (der) von der
   Aufhebung betroffenen, wenn auch bereits verstorbenen Wahlvaters (Wahlmutter) widerspricht“; früher
   `Bool := false`, stille Verneinung des Widerspruchs).
+
+Dazu kommen seit 22. 12. 2026 die beiden Fristfelder `WiderrufLage.nichtMehrAlsFuenfJahre` und `AufhebungLage.antragInJahresfrist`,
+ebenfalls mit Voreinstellung `offen`; ihre Werte liefern `fuenfJahreEingehalten` und `antragBinnenJahresfrist`.
 
 Alle Entscheidungsfunktionen (`widerrufbar`, `widerrufbarWortlaut`, `aufhebbar`, `beendigungZulaessig`)
 sind mit der früheren Bool-Logik auf entschiedenen Eingaben deckungsgleich, monoton in der
@@ -184,6 +201,9 @@ open AustrianLawLean.Grundlagen.WertungSchnittstelle
   (entscheideWertung entscheideWertung_verfeinert entscheideWertung_ne_offen entscheideWertung_ofBool
    entscheideWertung_und_ja entscheideWertung_und_nein entscheideWertung_oder_ja entscheideWertung_oder_nein
    entscheideWertung_nicht_ja entscheideWertung_nicht_nein)
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristMitHemmung)
 
 /-! ## Widerruf (§ 200) -/
 
@@ -229,12 +249,13 @@ structure WiderrufLage where
       vorgeschriebenen Schriftform ab und verneint damit den Z-5-Widerrufsgrund, solange nicht `false`
       gesetzt wird). -/
   schriftlich : Bool := true
-  /-- Z 5: Monate seit dem Eintritt der Rechtskraft des Bewilligungsbeschlusses. -/
-  monateSeitRechtskraft : Nat := 0
+  /-- Z 5: Seit dem Eintritt der Rechtskraft des Bewilligungsbeschlusses sind nicht mehr als fünf Jahre verstrichen
+      (zu berechnen mit `fuenfJahreEingehalten`; Voreinstellung `Wertung.offen`). -/
+  nichtMehrAlsFuenfJahre : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- Informationsordnung auf `WiderrufLage`: `l'` verfeinert `l`, wenn `namensOderSchein` verfeinert wird
-    und alle Tatsachenfelder gleich bleiben. -/
+/-- Informationsordnung auf `WiderrufLage`: `l'` verfeinert `l`, wenn `namensOderSchein` und
+    `nichtMehrAlsFuenfJahre` verfeinert werden und alle Tatsachenfelder gleich bleiben. -/
 def WiderrufLage.Verfeinert (l l' : WiderrufLage) : Prop :=
   l.annehmenderNichtEntscheidungsfaehig = l'.annehmenderNichtEntscheidungsfaehig ∧
   l.annehmenderSetztFort = l'.annehmenderSetztFort ∧
@@ -244,11 +265,26 @@ def WiderrufLage.Verfeinert (l l' : WiderrufLage) : Prop :=
   l.beziehung = l'.beziehung ∧
   Wertung.Verfeinert l.namensOderSchein l'.namensOderSchein ∧
   l.schriftlich = l'.schriftlich ∧
-  l.monateSeitRechtskraft = l'.monateSeitRechtskraft
+  Wertung.Verfeinert l.nichtMehrAlsFuenfJahre l'.nichtMehrAlsFuenfJahre
 
 /-- Alle Wertungsfelder einer `WiderrufLage` sind entschieden. -/
 def WiderrufLage.entschieden (l : WiderrufLage) : Prop :=
-  l.namensOderSchein ≠ .offen
+  l.namensOderSchein ≠ .offen ∧ l.nichtMehrAlsFuenfJahre ≠ .offen
+
+/-- § 200 Abs 1 Z 5: Sind seit der Rechtskraft (`rechtskraft`) nicht mehr als fünf Jahre verstrichen? Der Wortlaut lässt offen, ob es auf
+    den Tag des Antrags oder den Tag der Entscheidung ankommt (siehe Kopf). `ja`, wenn beide in den fünf Jahren liegen; `nein`, wenn schon
+    der Antrag zu spät kommt; sonst `offen`. `entscheidung = none`: noch nicht entschieden oder nicht bekannt. `hemmungBehauptet`: Eine
+    Hemmung oder Unterbrechung ist behauptet; dann ist ein sonst verspäteter Antrag `offen`. -/
+def fuenfJahreEingehalten (k : Fristkalender) (rechtskraft antrag : Datum) (entscheidung : Option Datum)
+    (hemmungBehauptet : Bool) : Wertung :=
+  let ende := Datum.plusJahre rechtskraft 5
+  match inFristMitHemmung k ende antrag hemmungBehauptet with
+  | .nein => .nein
+  | _ => if Datum.le antrag ende && entscheidung.any (Datum.le · ende) then .ja else .offen
+
+/-- § 200 Abs 1 Z 5 als Kleene-Wertung: Bei Schriftform steht `Wertung.nein` fest. -/
+def WiderrufLage.z5Wertung (l : WiderrufLage) : Wertung :=
+  Wertung.und (Wertung.ofBool !l.schriftlich) l.nichtMehrAlsFuenfJahre
 
 /-- § 200 Abs 1 Z 3 nach dem reinen Wortlaut: Nur Annehmende, die „im Zeitpunkt der Bewilligung miteinander
     verheiratet gewesen“ sind, sind ausgenommen. -/
@@ -260,7 +296,7 @@ def z3Wortlaut (l : WiderrufLage) : Bool := l.mehrAlsEineAnnehmende && l.beziehu
 def z3Lesart (l : WiderrufLage) : Bool := l.mehrAlsEineAnnehmende && l.beziehung == .keine
 
 /-- § 200 Abs 1 ABGB: Alle feststehend erfüllten Widerrufsgründe, in der Reihenfolge der Ziffern (Z 3 nach
-    der Lesart `z3Lesart`). Offene Z-4-Wertung wird hier nicht als feststehend geführt, sondern in
+    der Lesart `z3Lesart`). Offene Wertungen der Z 4 und 5 werden hier nicht als feststehend geführt, sondern in
     `offeneWiderrufsgruende` ausgewiesen (AP 177). -/
 def widerrufsgruende (l : WiderrufLage) : List Widerrufsgrund :=
   (if l.annehmenderNichtEntscheidungsfaehig && !l.annehmenderSetztFort
@@ -269,7 +305,7 @@ def widerrufsgruende (l : WiderrufLage) : List Widerrufsgrund :=
    then [Widerrufsgrund.wahlkindNichtEntscheidungsfaehig] else []) ++
   (if z3Lesart l then [Widerrufsgrund.mehrereNichtVerheiratet] else []) ++
   (if l.namensOderSchein == .ja then [Widerrufsgrund.namensOderScheinabsicht] else []) ++
-  (if !l.schriftlich && decide (l.monateSeitRechtskraft ≤ 60) then [Widerrufsgrund.nichtSchriftlich] else [])
+  (if l.z5Wertung == .ja then [Widerrufsgrund.nichtSchriftlich] else [])
 
 /-- Wie `widerrufsgruende`, aber Z 3 nach dem reinen Wortlaut (`z3Wortlaut`). -/
 def widerrufsgruendeWortlaut (l : WiderrufLage) : List Widerrufsgrund :=
@@ -279,15 +315,16 @@ def widerrufsgruendeWortlaut (l : WiderrufLage) : List Widerrufsgrund :=
    then [Widerrufsgrund.wahlkindNichtEntscheidungsfaehig] else []) ++
   (if z3Wortlaut l then [Widerrufsgrund.mehrereNichtVerheiratet] else []) ++
   (if l.namensOderSchein == .ja then [Widerrufsgrund.namensOderScheinabsicht] else []) ++
-  (if !l.schriftlich && decide (l.monateSeitRechtskraft ≤ 60) then [Widerrufsgrund.nichtSchriftlich] else [])
+  (if l.z5Wertung == .ja then [Widerrufsgrund.nichtSchriftlich] else [])
 
-/-- Offene Wertungsgründe des Widerrufs (§ 200 Abs 1 Z 4: Namens- oder Scheinabsicht). -/
+/-- Offene Gründe des Widerrufs (§ 200 Abs 1 Z 4: Namens- oder Scheinabsicht; Z 5: fünf Jahre). -/
 def offeneWiderrufsgruende (l : WiderrufLage) : List Widerrufsgrund :=
-  if l.namensOderSchein == .offen then [Widerrufsgrund.namensOderScheinabsicht] else []
+  (if l.namensOderSchein == .offen then [Widerrufsgrund.namensOderScheinabsicht] else []) ++
+  (if l.z5Wertung == .offen then [Widerrufsgrund.nichtSchriftlich] else [])
 
 /-- Ist die Bewilligung zu widerrufen (dreiwertig, AP 177; Z 3 nach `z3Lesart`)?
-    Jeder feststehende Widerrufsgrund liefert `Wertung.ja`, auch bei offenem `namensOderSchein`; fehlt ein
-    feststehender Grund, bleibt es bei offenem `namensOderSchein` bei `Wertung.offen`, sonst `Wertung.nein`. -/
+    Jeder feststehende Widerrufsgrund liefert `Wertung.ja`, auch bei offenen Gründen; fehlt ein
+    feststehender Grund, bleibt es bei einem offenen Grund (Z 4 oder Z 5) bei `Wertung.offen`, sonst `Wertung.nein`. -/
 def widerrufbar (l : WiderrufLage) : Wertung :=
   if !(widerrufsgruende l).isEmpty then .ja
   else if !(offeneWiderrufsgruende l).isEmpty then .offen
@@ -313,22 +350,21 @@ def gilt_als_aufhebung (g : Widerrufsgrund) (nichtGekannt beansprucht : Bool) : 
     Widerruf eingewendet werden? Nur wenn er nicht (im Vertrauen) Rechte erworben hat. -/
 def widerrufGegenDritten (imVertrauenErworben : Bool) : Bool := !imVertrauenErworben
 
-/-- Hilfssatz: `widerrufbar` ist exakt die Kleene-Disjunktion der vier Tatsachen-Widerrufsgründe und der
-    Wertung `namensOderSchein`. -/
+/-- Hilfssatz: `widerrufbar` ist exakt die Kleene-Disjunktion der drei Tatsachen-Widerrufsgründe (Z 1 bis 3),
+    der Wertung `namensOderSchein` und der Z 5. -/
 theorem widerrufbar_eq_kleene (l : WiderrufLage) :
     widerrufbar l =
       Wertung.oder
         (Wertung.ofBool
           ((l.annehmenderNichtEntscheidungsfaehig && !l.annehmenderSetztFort) ||
            (l.wahlkindNichtEntscheidungsfaehigSelbst && !l.nachtraeglichZugestimmt) ||
-           z3Lesart l ||
-           (!l.schriftlich && decide (l.monateSeitRechtskraft ≤ 60))))
-        l.namensOderSchein := by
+           z3Lesart l))
+        (Wertung.oder l.namensOderSchein l.z5Wertung) := by
   unfold widerrufbar widerrufsgruende offeneWiderrufsgruende
   cases (l.annehmenderNichtEntscheidungsfaehig && !l.annehmenderSetztFort) <;>
     cases (l.wahlkindNichtEntscheidungsfaehigSelbst && !l.nachtraeglichZugestimmt) <;>
     cases z3Lesart l <;>
-    cases (!l.schriftlich && decide (l.monateSeitRechtskraft ≤ 60)) <;>
+    cases l.z5Wertung <;>
     cases l.namensOderSchein <;> rfl
 
 /-- Hilfssatz: `widerrufbarWortlaut` als Kleene-Disjunktion. -/
@@ -338,26 +374,35 @@ theorem widerrufbarWortlaut_eq_kleene (l : WiderrufLage) :
         (Wertung.ofBool
           ((l.annehmenderNichtEntscheidungsfaehig && !l.annehmenderSetztFort) ||
            (l.wahlkindNichtEntscheidungsfaehigSelbst && !l.nachtraeglichZugestimmt) ||
-           z3Wortlaut l ||
-           (!l.schriftlich && decide (l.monateSeitRechtskraft ≤ 60))))
-        l.namensOderSchein := by
+           z3Wortlaut l))
+        (Wertung.oder l.namensOderSchein l.z5Wertung) := by
   unfold widerrufbarWortlaut widerrufsgruendeWortlaut offeneWiderrufsgruende
   cases (l.annehmenderNichtEntscheidungsfaehig && !l.annehmenderSetztFort) <;>
     cases (l.wahlkindNichtEntscheidungsfaehigSelbst && !l.nachtraeglichZugestimmt) <;>
     cases z3Wortlaut l <;>
-    cases (!l.schriftlich && decide (l.monateSeitRechtskraft ≤ 60)) <;>
+    cases l.z5Wertung <;>
     cases l.namensOderSchein <;> rfl
 
-/-- **Satz (Verhaltenserhalt, `widerrufbar`, AP 177):** Bei entschiedener Wertung `namensOderSchein`
-    gibt es keinen offenen Widerrufsgrund und `widerrufbar` entspricht exakt der früheren Bool-Logik. -/
-theorem widerrufbar_entschieden (l : WiderrufLage) (b : Bool) (h : l.namensOderSchein = Wertung.ofBool b) :
+/-- **Satz (Verhaltenserhalt, `widerrufbar`, AP 177):** Bei entschiedenen Feldern `namensOderSchein` und
+    `nichtMehrAlsFuenfJahre` gibt es keinen offenen Widerrufsgrund und `widerrufbar` entspricht exakt der früheren Bool-Logik. -/
+theorem widerrufbar_entschieden (l : WiderrufLage) (b b5 : Bool) (h : l.namensOderSchein = Wertung.ofBool b)
+    (h5 : l.nichtMehrAlsFuenfJahre = Wertung.ofBool b5) :
     offeneWiderrufsgruende l = [] ∧ widerrufbar l = Wertung.ofBool !(widerrufsgruende l).isEmpty := by
   have ho : offeneWiderrufsgruende l = [] := by
-    unfold offeneWiderrufsgruende; rw [h]; cases b <;> rfl
+    unfold offeneWiderrufsgruende WiderrufLage.z5Wertung; rw [h, h5]
+    cases b <;> cases b5 <;> cases l.schriftlich <;> rfl
   refine ⟨ho, ?_⟩
   unfold widerrufbar
   rw [ho]
   cases (widerrufsgruende l).isEmpty <;> rfl
+
+/-- Hilfssatz: Z 5 ist monoton in der Fristwertung. -/
+theorem WiderrufLage.z5_monoton {l l' : WiderrufLage} (h8 : l.schriftlich = l'.schriftlich)
+    (h9 : Wertung.Verfeinert l.nichtMehrAlsFuenfJahre l'.nichtMehrAlsFuenfJahre) :
+    Wertung.Verfeinert l.z5Wertung l'.z5Wertung := by
+  unfold WiderrufLage.z5Wertung
+  rw [← h8]
+  exact Wertung.und_mono (Wertung.verfeinert_refl _) h9
 
 /-- **Satz (Monotonie, `widerrufbar`, AP 177).** -/
 theorem widerrufbar_monoton {l l' : WiderrufLage} (h : l.Verfeinert l') :
@@ -365,20 +410,22 @@ theorem widerrufbar_monoton {l l' : WiderrufLage} (h : l.Verfeinert l') :
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := h
   rw [widerrufbar_eq_kleene l, widerrufbar_eq_kleene l']
   have hz : z3Lesart l' = z3Lesart l := by simp [z3Lesart, h5, h6]
-  rw [← h1, ← h2, ← h3, ← h4, hz, ← h8, ← h9]
-  exact Wertung.oder_mono (Wertung.verfeinert_refl _) h7
+  rw [← h1, ← h2, ← h3, ← h4, hz]
+  exact Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.oder_mono h7 (WiderrufLage.z5_monoton h8 h9))
 
 /-- **Satz (bestimmt bleibt bestimmt, `widerrufbar`, AP 177).** -/
 theorem widerrufbar_bestimmt_bleibt {l l' : WiderrufLage} (h : l.Verfeinert l')
     (hb : widerrufbar l ≠ .offen) : widerrufbar l' = widerrufbar l :=
   (Wertung.gleich_wenn_bestimmt (widerrufbar_monoton h) hb).symm
 
-/-- **Satz (Verhaltenserhalt, `widerrufbarWortlaut`, AP 177):** Bei entschiedener Wertung `namensOderSchein`
-    gibt es keinen offenen Widerrufsgrund und `widerrufbarWortlaut` entspricht exakt der früheren Bool-Logik. -/
-theorem widerrufbarWortlaut_entschieden (l : WiderrufLage) (b : Bool) (h : l.namensOderSchein = Wertung.ofBool b) :
+/-- **Satz (Verhaltenserhalt, `widerrufbarWortlaut`, AP 177):** Bei entschiedenen Feldern `namensOderSchein` und
+    `nichtMehrAlsFuenfJahre` gibt es keinen offenen Widerrufsgrund und `widerrufbarWortlaut` entspricht exakt der früheren Bool-Logik. -/
+theorem widerrufbarWortlaut_entschieden (l : WiderrufLage) (b b5 : Bool) (h : l.namensOderSchein = Wertung.ofBool b)
+    (h5 : l.nichtMehrAlsFuenfJahre = Wertung.ofBool b5) :
     offeneWiderrufsgruende l = [] ∧ widerrufbarWortlaut l = Wertung.ofBool !(widerrufsgruendeWortlaut l).isEmpty := by
   have ho : offeneWiderrufsgruende l = [] := by
-    unfold offeneWiderrufsgruende; rw [h]; cases b <;> rfl
+    unfold offeneWiderrufsgruende WiderrufLage.z5Wertung; rw [h, h5]
+    cases b <;> cases b5 <;> cases l.schriftlich <;> rfl
   refine ⟨ho, ?_⟩
   unfold widerrufbarWortlaut
   rw [ho]
@@ -390,8 +437,8 @@ theorem widerrufbarWortlaut_monoton {l l' : WiderrufLage} (h : l.Verfeinert l') 
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := h
   rw [widerrufbarWortlaut_eq_kleene l, widerrufbarWortlaut_eq_kleene l']
   have hz : z3Wortlaut l' = z3Wortlaut l := by simp [z3Wortlaut, h5, h6]
-  rw [← h1, ← h2, ← h3, ← h4, hz, ← h8, ← h9]
-  exact Wertung.oder_mono (Wertung.verfeinert_refl _) h7
+  rw [← h1, ← h2, ← h3, ← h4, hz]
+  exact Wertung.oder_mono (Wertung.verfeinert_refl _) (Wertung.oder_mono h7 (WiderrufLage.z5_monoton h8 h9))
 
 /-- **Satz (bestimmt bleibt bestimmt, `widerrufbarWortlaut`, AP 177).** -/
 theorem widerrufbarWortlaut_bestimmt_bleibt {l l' : WiderrufLage} (h : l.Verfeinert l')
@@ -403,40 +450,59 @@ theorem widerrufsgruende_monoton {l l' : WiderrufLage} (h : l.Verfeinert l') {g 
     (hg : g ∈ widerrufsgruende l) : g ∈ widerrufsgruende l' := by
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := h
   have hz : z3Lesart l' = z3Lesart l := by simp [z3Lesart, h5, h6]
+  have hz5 := WiderrufLage.z5_monoton h8 h9
   unfold widerrufsgruende at hg ⊢
-  rw [← h1, ← h2, ← h3, ← h4, hz, ← h8, ← h9]
-  cases hn1 : l.namensOderSchein <;> cases hn2 : l'.namensOderSchein <;>
-    simp_all [Wertung.Verfeinert]
-  rcases hg with h | h | h | h <;> simp [h]
+  rw [← h1, ← h2, ← h3, ← h4, hz]
+  rw [List.mem_append, List.mem_append] at hg ⊢
+  rcases hg with (hg | hg) | hg
+  · exact Or.inl (Or.inl hg)
+  · left; right
+    cases hn1 : l.namensOderSchein <;> cases hn2 : l'.namensOderSchein <;> simp_all [Wertung.Verfeinert]
+  · right
+    cases hv1 : l.z5Wertung <;> cases hv2 : l'.z5Wertung <;> simp_all [Wertung.Verfeinert]
 
 /-- Hilfsfunktion zur konstruktiven Verfeinerung einer `WiderrufLage`. -/
 private def WiderrufLage.verfeinere (l : WiderrufLage) (pos : Bool) : WiderrufLage :=
-  { l with namensOderSchein := entscheideWertung l.namensOderSchein (if pos then .ja else .nein) }
+  { l with
+    namensOderSchein := entscheideWertung l.namensOderSchein (if pos then .ja else .nein)
+    nichtMehrAlsFuenfJahre := entscheideWertung l.nichtMehrAlsFuenfJahre (if pos then .ja else .nein) }
 
 private theorem WiderrufLage.verfeinere_verfeinert (l : WiderrufLage) (pos : Bool) :
     l.Verfeinert (l.verfeinere pos) :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, rfl, rfl⟩
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, entscheideWertung_verfeinert _ _, rfl, entscheideWertung_verfeinert _ _⟩
 
 private theorem WiderrufLage.verfeinere_entschieden (l : WiderrufLage) (pos : Bool) :
     (l.verfeinere pos).entschieden := by
   have hw : (if pos then Wertung.ja else Wertung.nein) ≠ .offen := by cases pos <;> decide
-  exact entscheideWertung_ne_offen _ _ hw
+  exact ⟨entscheideWertung_ne_offen _ _ hw, entscheideWertung_ne_offen _ _ hw⟩
+
+private theorem WiderrufLage.z5_verfeinere_ja (l : WiderrufLage) :
+    (l.verfeinere true).z5Wertung = entscheideWertung l.z5Wertung .ja := by
+  unfold WiderrufLage.z5Wertung WiderrufLage.verfeinere
+  simp only [↓reduceIte]
+  rw [entscheideWertung_und_ja, entscheideWertung_ofBool]
+
+private theorem WiderrufLage.z5_verfeinere_nein (l : WiderrufLage) :
+    (l.verfeinere false).z5Wertung = entscheideWertung l.z5Wertung .nein := by
+  unfold WiderrufLage.z5Wertung WiderrufLage.verfeinere
+  simp only [Bool.false_eq_true, ↓reduceIte]
+  rw [entscheideWertung_und_nein, entscheideWertung_ofBool]
 
 private theorem widerrufbar_verfeinere_ja (l : WiderrufLage) :
     widerrufbar (l.verfeinere true) = entscheideWertung (widerrufbar l) .ja := by
   rw [widerrufbar_eq_kleene (l.verfeinere true), widerrufbar_eq_kleene l]
   have hz : z3Lesart (l.verfeinere true) = z3Lesart l := rfl
   have hns : (l.verfeinere true).namensOderSchein = entscheideWertung l.namensOderSchein .ja := rfl
-  change Wertung.oder (Wertung.ofBool _) (l.verfeinere true).namensOderSchein = _
-  rw [hns, entscheideWertung_oder_ja, entscheideWertung_ofBool]
+  change Wertung.oder (Wertung.ofBool _) (Wertung.oder (l.verfeinere true).namensOderSchein (l.verfeinere true).z5Wertung) = _
+  rw [hns, l.z5_verfeinere_ja, entscheideWertung_oder_ja, entscheideWertung_oder_ja, entscheideWertung_ofBool]
   rfl
 
 private theorem widerrufbar_verfeinere_nein (l : WiderrufLage) :
     widerrufbar (l.verfeinere false) = entscheideWertung (widerrufbar l) .nein := by
   rw [widerrufbar_eq_kleene (l.verfeinere false), widerrufbar_eq_kleene l]
   have hns : (l.verfeinere false).namensOderSchein = entscheideWertung l.namensOderSchein .nein := rfl
-  change Wertung.oder (Wertung.ofBool _) (l.verfeinere false).namensOderSchein = _
-  rw [hns, entscheideWertung_oder_nein, entscheideWertung_ofBool]
+  change Wertung.oder (Wertung.ofBool _) (Wertung.oder (l.verfeinere false).namensOderSchein (l.verfeinere false).z5Wertung) = _
+  rw [hns, l.z5_verfeinere_nein, entscheideWertung_oder_nein, entscheideWertung_oder_nein, entscheideWertung_ofBool]
   rfl
 
 /-- **Satz (Exaktheit, `widerrufbar`, AP 177):** Liefert `widerrufbar l` `Wertung.offen`, so existieren zwei
@@ -454,16 +520,16 @@ private theorem widerrufbarWortlaut_verfeinere_ja (l : WiderrufLage) :
     widerrufbarWortlaut (l.verfeinere true) = entscheideWertung (widerrufbarWortlaut l) .ja := by
   rw [widerrufbarWortlaut_eq_kleene (l.verfeinere true), widerrufbarWortlaut_eq_kleene l]
   have hns : (l.verfeinere true).namensOderSchein = entscheideWertung l.namensOderSchein .ja := rfl
-  change Wertung.oder (Wertung.ofBool _) (l.verfeinere true).namensOderSchein = _
-  rw [hns, entscheideWertung_oder_ja, entscheideWertung_ofBool]
+  change Wertung.oder (Wertung.ofBool _) (Wertung.oder (l.verfeinere true).namensOderSchein (l.verfeinere true).z5Wertung) = _
+  rw [hns, l.z5_verfeinere_ja, entscheideWertung_oder_ja, entscheideWertung_oder_ja, entscheideWertung_ofBool]
   rfl
 
 private theorem widerrufbarWortlaut_verfeinere_nein (l : WiderrufLage) :
     widerrufbarWortlaut (l.verfeinere false) = entscheideWertung (widerrufbarWortlaut l) .nein := by
   rw [widerrufbarWortlaut_eq_kleene (l.verfeinere false), widerrufbarWortlaut_eq_kleene l]
   have hns : (l.verfeinere false).namensOderSchein = entscheideWertung l.namensOderSchein .nein := rfl
-  change Wertung.oder (Wertung.ofBool _) (l.verfeinere false).namensOderSchein = _
-  rw [hns, entscheideWertung_oder_nein, entscheideWertung_ofBool]
+  change Wertung.oder (Wertung.ofBool _) (Wertung.oder (l.verfeinere false).namensOderSchein (l.verfeinere false).z5Wertung) = _
+  rw [hns, l.z5_verfeinere_nein, entscheideWertung_oder_nein, entscheideWertung_oder_nein, entscheideWertung_ofBool]
   rfl
 
 /-- **Satz (Exaktheit, `widerrufbarWortlaut`, AP 177):** Liefert `widerrufbarWortlaut l` `Wertung.offen`,
@@ -477,11 +543,31 @@ theorem widerrufbarWortlaut_exakt (l : WiderrufLage) (ho : widerrufbarWortlaut l
    by rw [widerrufbarWortlaut_verfeinere_ja, ho]; rfl,
    by rw [widerrufbarWortlaut_verfeinere_nein, ho]; rfl⟩
 
-/-- § 200 Abs 1 Z 5: Ein mündlicher Vertrag ist nur bis fünf Jahre nach der Rechtskraft widerrufbar:
-    Nach fünf Jahren ist er (aus diesem Grund) nicht mehr widerrufbar. -/
+/-- § 200 Abs 1 Z 5: Ein mündlicher Vertrag ist aus diesem Grund feststehend nur widerrufbar, wenn feststeht, dass seit der
+    Rechtskraft nicht mehr als fünf Jahre verstrichen sind. -/
 theorem muendlich_widerrufbar_nur_fuenf_jahre (l : WiderrufLage) (h : l.schriftlich = false) :
-    Widerrufsgrund.nichtSchriftlich ∈ widerrufsgruende l ↔ l.monateSeitRechtskraft ≤ 60 := by
-  simp [widerrufsgruende, h]
+    Widerrufsgrund.nichtSchriftlich ∈ widerrufsgruende l ↔ l.nichtMehrAlsFuenfJahre = .ja := by
+  cases hf : l.nichtMehrAlsFuenfJahre <;> simp [widerrufsgruende, WiderrufLage.z5Wertung, h, hf, Wertung.und, Wertung.ofBool]
+
+/-- Ist die Entscheidung nicht bekannt, steht im Modell nie fest, dass die fünf Jahre eingehalten sind, für jeden Kalender. -/
+theorem fuenf_jahre_ohne_entscheidung_nie_ja (k : Fristkalender) (r a : Datum) (m : Bool) :
+    fuenfJahreEingehalten k r a none m ≠ .ja := by
+  unfold fuenfJahreEingehalten
+  cases h : inFristMitHemmung k (Datum.plusJahre r 5) a m <;> simp [h]
+
+/-- Beispiele zu den fünf Jahren. Rechtskraft am 10. Juni 2020, Ende am Dienstag, 10. Juni 2025: Antrag und Entscheidung spätestens
+    an diesem Tag `ja`; Entscheidung am 11. oder nicht bekannt `offen`; Antrag am 11. `nein`, mit behaupteter Hemmung `offen`. Rechtskraft am
+    14. Juni 2021, Ende am Sonntag, 14. Juni 2026: Antrag am Montag, 15. Juni, `offen`, am 16. `nein`. -/
+theorem fuenf_jahre_beispiele :
+    fuenfJahreEingehalten (argKalender .offen) ⟨2020, 6, 10⟩ ⟨2025, 3, 3⟩ (some ⟨2025, 6, 10⟩) false = .ja ∧
+    fuenfJahreEingehalten (argKalender .offen) ⟨2020, 6, 10⟩ ⟨2025, 6, 10⟩ (some ⟨2025, 6, 10⟩) false = .ja ∧
+    fuenfJahreEingehalten (argKalender .offen) ⟨2020, 6, 10⟩ ⟨2025, 6, 10⟩ (some ⟨2025, 6, 11⟩) false = .offen ∧
+    fuenfJahreEingehalten (argKalender .offen) ⟨2020, 6, 10⟩ ⟨2025, 6, 10⟩ none false = .offen ∧
+    fuenfJahreEingehalten (argKalender .offen) ⟨2020, 6, 10⟩ ⟨2025, 6, 11⟩ (some ⟨2025, 9, 1⟩) false = .nein ∧
+    fuenfJahreEingehalten (argKalender .offen) ⟨2020, 6, 10⟩ ⟨2025, 6, 11⟩ (some ⟨2025, 9, 1⟩) true = .offen ∧
+    fuenfJahreEingehalten (argKalender .offen) ⟨2021, 6, 14⟩ ⟨2026, 6, 15⟩ (some ⟨2026, 6, 15⟩) false = .offen ∧
+    fuenfJahreEingehalten (argKalender .offen) ⟨2021, 6, 14⟩ ⟨2026, 6, 16⟩ none false = .nein := by
+  decide +kernel
 
 /-- § 200 Abs 1 Z 3: Wurde das Wahlkind von mehreren Personen angenommen, die keine Paarbeziehung haben,
     ist die Bewilligung feststehend zu widerrufen (`Wertung.ja`, auch bei offenem `namensOderSchein`;
@@ -530,9 +616,9 @@ structure AufhebungLage where
   /-- Z 1: Die Erklärung wurde durch List oder ungerechte und gegründete Furcht veranlasst
       (gerichtliche Wertung, Voreinstellung `Wertung.offen`, AP 177). -/
   listOderFurcht : Wertung := .offen
-  /-- Z 1: Monate seit der Entdeckung der Täuschung oder dem Wegfall der Zwangslage (Antrag binnen
-      Jahresfrist, also höchstens zwölf). -/
-  monateSeitEntdeckung : Nat := 0
+  /-- Z 1: Der Antrag wurde binnen Jahresfrist nach Entdeckung der Täuschung oder Wegfall der Zwangslage gestellt (zu berechnen mit
+      `antragBinnenJahresfrist`; Voreinstellung `Wertung.offen`). -/
+  antragInJahresfrist : Wertung := .offen
   /-- Z 1: Der Betroffene hat die Aufhebung beantragt (Verfahrenstatsache, streng `false`). -/
   antragGestellt : Bool := false
   /-- Z 2: Die Aufrechterhaltung würde das Wohl des minderjährigen oder nicht entscheidungsfähigen
@@ -556,7 +642,7 @@ structure AufhebungLage where
 /-- Informationsordnung auf `AufhebungLage`. -/
 def AufhebungLage.Verfeinert (l l' : AufhebungLage) : Prop :=
   Wertung.Verfeinert l.listOderFurcht l'.listOderFurcht ∧
-  l.monateSeitEntdeckung = l'.monateSeitEntdeckung ∧
+  Wertung.Verfeinert l.antragInJahresfrist l'.antragInJahresfrist ∧
   l.antragGestellt = l'.antragGestellt ∧
   Wertung.Verfeinert l.wohlErnstlichGefaehrdet l'.wohlErnstlichGefaehrdet ∧
   l.ereignis = l'.ereignis ∧
@@ -568,14 +654,21 @@ def AufhebungLage.Verfeinert (l l' : AufhebungLage) : Prop :=
 /-- Alle Wertungsfelder einer `AufhebungLage` sind entschieden. -/
 def AufhebungLage.entschieden (l : AufhebungLage) : Prop :=
   l.listOderFurcht ≠ .offen ∧
+  l.antragInJahresfrist ≠ .offen ∧
   l.wohlErnstlichGefaehrdet ≠ .offen ∧
   l.dientWohlDesWahlkindes ≠ .offen ∧
   l.widerspricht ≠ .offen
 
-/-- § 201 Abs 1 Z 1 ABGB als Kleene-Wertung: Ohne Antrag oder nach Ablauf der zwölf Monate steht
+/-- § 201 Abs 1 Z 1: Wurde die Aufhebung binnen Jahresfrist nach dem Tag `entdeckung` (Entdeckung der Täuschung oder Wegfall der
+    Zwangslage) beantragt? Ein Ende an einem Samstag, Sonntag oder Feiertag rückt (Folgerung, siehe Kopf). `hemmungBehauptet`: Eine
+    Hemmung oder Unterbrechung ist behauptet; dann ist eine sonst abgelaufene Frist `offen`. -/
+def antragBinnenJahresfrist (k : Fristkalender) (entdeckung antrag : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  inFristMitHemmung k (Datum.plusJahre entdeckung 1) antrag hemmungBehauptet
+
+/-- § 201 Abs 1 Z 1 ABGB als Kleene-Wertung: Ohne Antrag oder nach Ablauf der Jahresfrist steht
     `Wertung.nein` auch bei offenem `listOderFurcht` fest. -/
 def AufhebungLage.z1Wertung (l : AufhebungLage) : Wertung :=
-  Wertung.und (Wertung.ofBool (l.antragGestellt && decide (l.monateSeitEntdeckung ≤ 12))) l.listOderFurcht
+  Wertung.und (Wertung.ofBool l.antragGestellt) (Wertung.und l.antragInJahresfrist l.listOderFurcht)
 
 /-- § 201 Abs 1 Z 2 ABGB als Kleene-Wertung. -/
 def AufhebungLage.z2Wertung (l : AufhebungLage) : Wertung := l.wohlErnstlichGefaehrdet
@@ -629,24 +722,25 @@ theorem aufhebbar_eq_kleene (l : AufhebungLage) :
   unfold aufhebbar aufhebungsgruende offeneAufhebungsgruende AufhebungLage.z4Wertung
   cases l.z1Wertung <;> cases l.z2Wertung <;> cases l.z3Wertung <;> cases l.beideBeantragen <;> rfl
 
-/-- **Satz (Verhaltenserhalt, `aufhebbar`, AP 177):** Sind alle vier Wertungsfelder entschieden, gibt es
+/-- **Satz (Verhaltenserhalt, `aufhebbar`, AP 177):** Sind alle fünf Wertungsfelder entschieden, gibt es
     keinen offenen Aufhebungsgrund und `aufhebbar` entspricht exakt der früheren Bool-Logik. -/
-theorem aufhebbar_entschieden (l : AufhebungLage) (b1 b2 b3 b4 : Bool)
+theorem aufhebbar_entschieden (l : AufhebungLage) (b1 b2 b3 b4 b5 : Bool)
     (h1 : l.listOderFurcht = Wertung.ofBool b1) (h2 : l.wohlErnstlichGefaehrdet = Wertung.ofBool b2)
-    (h3 : l.dientWohlDesWahlkindes = Wertung.ofBool b3) (h4 : l.widerspricht = Wertung.ofBool b4) :
+    (h3 : l.dientWohlDesWahlkindes = Wertung.ofBool b3) (h4 : l.widerspricht = Wertung.ofBool b4)
+    (h5 : l.antragInJahresfrist = Wertung.ofBool b5) :
     offeneAufhebungsgruende l = [] ∧
     aufhebbar l = Wertung.ofBool !(aufhebungsgruende l).isEmpty ∧
     aufhebungsgruende l =
-      ((if b1 && l.antragGestellt && decide (l.monateSeitEntdeckung ≤ 12)
+      ((if b1 && l.antragGestellt && b5
         then [Aufhebungsgrund.listOderFurcht] else []) ++
        (if b2 then [Aufhebungsgrund.wohlGefaehrdet] else []) ++
        (if l.ereignis && l.antragWahlkind && b3 && !b4
         then [Aufhebungsgrund.antragWahlkindNachEreignis] else []) ++
        (if l.beideBeantragen then [Aufhebungsgrund.gemeinsamerAntrag] else [])) := by
-  have hz1 : l.z1Wertung = Wertung.ofBool (b1 && l.antragGestellt && decide (l.monateSeitEntdeckung ≤ 12)) := by
+  have hz1 : l.z1Wertung = Wertung.ofBool (b1 && l.antragGestellt && b5) := by
     unfold AufhebungLage.z1Wertung
-    rw [h1]
-    cases b1 <;> cases l.antragGestellt <;> cases decide (l.monateSeitEntdeckung ≤ 12) <;> rfl
+    rw [h1, h5]
+    cases b1 <;> cases l.antragGestellt <;> cases b5 <;> rfl
   have hz2 : l.z2Wertung = Wertung.ofBool b2 := by unfold AufhebungLage.z2Wertung; exact h2
   have hz3 : l.z3Wertung = Wertung.ofBool (l.ereignis && l.antragWahlkind && b3 && !b4) := by
     unfold AufhebungLage.z3Wertung
@@ -655,7 +749,7 @@ theorem aufhebbar_entschieden (l : AufhebungLage) (b1 b2 b3 b4 : Bool)
   have ho : offeneAufhebungsgruende l = [] := by
     unfold offeneAufhebungsgruende
     rw [hz1, hz2, hz3]
-    cases (b1 && l.antragGestellt && decide (l.monateSeitEntdeckung ≤ 12)) <;>
+    cases (b1 && l.antragGestellt && b5) <;>
       cases b2 <;> cases (l.ereignis && l.antragWahlkind && b3 && !b4) <;> rfl
   refine ⟨ho, ?_, ?_⟩
   · unfold aufhebbar
@@ -663,7 +757,7 @@ theorem aufhebbar_entschieden (l : AufhebungLage) (b1 b2 b3 b4 : Bool)
     cases (aufhebungsgruende l).isEmpty <;> rfl
   · unfold aufhebungsgruende AufhebungLage.z4Wertung
     rw [hz1, hz2, hz3]
-    cases (b1 && l.antragGestellt && decide (l.monateSeitEntdeckung ≤ 12)) <;>
+    cases (b1 && l.antragGestellt && b5) <;>
       cases b2 <;> cases (l.ereignis && l.antragWahlkind && b3 && !b4) <;>
       cases l.beideBeantragen <;> rfl
 
@@ -674,8 +768,8 @@ theorem aufhebbar_monoton {l l' : AufhebungLage} (h : l.Verfeinert l') :
   rw [aufhebbar_eq_kleene l, aufhebbar_eq_kleene l']
   have hz1 : Wertung.Verfeinert l.z1Wertung l'.z1Wertung := by
     unfold AufhebungLage.z1Wertung
-    rw [← h2, ← h3]
-    exact Wertung.und_mono (Wertung.verfeinert_refl _) h1
+    rw [← h3]
+    exact Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono h2 h1)
   have hz3 : Wertung.Verfeinert l.z3Wertung l'.z3Wertung := by
     unfold AufhebungLage.z3Wertung
     rw [← h5, ← h6]
@@ -694,8 +788,8 @@ theorem aufhebungsgruende_monoton {l l' : AufhebungLage} (h : l.Verfeinert l') {
     (hg : g ∈ aufhebungsgruende l) : g ∈ aufhebungsgruende l' := by
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := h
   have hz1 : Wertung.Verfeinert l.z1Wertung l'.z1Wertung := by
-    unfold AufhebungLage.z1Wertung; rw [← h2, ← h3]
-    exact Wertung.und_mono (Wertung.verfeinert_refl _) h1
+    unfold AufhebungLage.z1Wertung; rw [← h3]
+    exact Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono h2 h1)
   have hz2 : Wertung.Verfeinert l.z2Wertung l'.z2Wertung := h4
   have hz3 : Wertung.Verfeinert l.z3Wertung l'.z3Wertung := by
     unfold AufhebungLage.z3Wertung; rw [← h5, ← h6]
@@ -719,20 +813,21 @@ private def AufhebungLage.verfeinere (l : AufhebungLage) (pos : Bool) : Aufhebun
   let wNeg : Wertung := if pos then .nein else .ja
   { l with
     listOderFurcht := entscheideWertung l.listOderFurcht wPos
+    antragInJahresfrist := entscheideWertung l.antragInJahresfrist wPos
     wohlErnstlichGefaehrdet := entscheideWertung l.wohlErnstlichGefaehrdet wPos
     dientWohlDesWahlkindes := entscheideWertung l.dientWohlDesWahlkindes wPos
     widerspricht := entscheideWertung l.widerspricht wNeg }
 
 private theorem AufhebungLage.verfeinere_verfeinert (l : AufhebungLage) (pos : Bool) :
     l.Verfeinert (l.verfeinere pos) :=
-  ⟨entscheideWertung_verfeinert _ _, rfl, rfl, entscheideWertung_verfeinert _ _,
+  ⟨entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _, rfl, entscheideWertung_verfeinert _ _,
    rfl, rfl, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _, rfl⟩
 
 private theorem AufhebungLage.verfeinere_entschieden (l : AufhebungLage) (pos : Bool) :
     (l.verfeinere pos).entschieden := by
   have hwPos : (if pos then Wertung.ja else Wertung.nein) ≠ .offen := by cases pos <;> decide
   have hwNeg : (if pos then Wertung.nein else Wertung.ja) ≠ .offen := by cases pos <;> decide
-  exact ⟨entscheideWertung_ne_offen _ _ hwPos, entscheideWertung_ne_offen _ _ hwPos,
+  exact ⟨entscheideWertung_ne_offen _ _ hwPos, entscheideWertung_ne_offen _ _ hwPos, entscheideWertung_ne_offen _ _ hwPos,
     entscheideWertung_ne_offen _ _ hwPos, entscheideWertung_ne_offen _ _ hwNeg⟩
 
 private theorem aufhebbar_verfeinere_ja (l : AufhebungLage) :
@@ -741,7 +836,7 @@ private theorem aufhebbar_verfeinere_ja (l : AufhebungLage) :
   have hz1 : (l.verfeinere true).z1Wertung = entscheideWertung l.z1Wertung .ja := by
     unfold AufhebungLage.z1Wertung AufhebungLage.verfeinere
     simp only [↓reduceIte]
-    rw [entscheideWertung_und_ja, entscheideWertung_ofBool]
+    rw [entscheideWertung_und_ja, entscheideWertung_ofBool, entscheideWertung_und_ja]
   have hz2 : (l.verfeinere true).z2Wertung = entscheideWertung l.z2Wertung .ja := rfl
   have hz3 : (l.verfeinere true).z3Wertung = entscheideWertung l.z3Wertung .ja := by
     unfold AufhebungLage.z3Wertung AufhebungLage.verfeinere
@@ -759,7 +854,7 @@ private theorem aufhebbar_verfeinere_nein (l : AufhebungLage) :
   have hz1 : (l.verfeinere false).z1Wertung = entscheideWertung l.z1Wertung .nein := by
     unfold AufhebungLage.z1Wertung AufhebungLage.verfeinere
     simp only [Bool.false_eq_true, ↓reduceIte]
-    rw [entscheideWertung_und_nein, entscheideWertung_ofBool]
+    rw [entscheideWertung_und_nein, entscheideWertung_ofBool, entscheideWertung_und_nein]
   have hz2 : (l.verfeinere false).z2Wertung = entscheideWertung l.z2Wertung .nein := rfl
   have hz3 : (l.verfeinere false).z3Wertung = entscheideWertung l.z3Wertung .nein := by
     unfold AufhebungLage.z3Wertung AufhebungLage.verfeinere
@@ -784,14 +879,15 @@ theorem aufhebbar_exakt (l : AufhebungLage) (ho : aufhebbar l = .offen) :
 
 /-- **Satz (Verhaltenserhalt, `beendigungZulaessig`, AP 177).** -/
 theorem beendigungZulaessig_entschieden (w : WiderrufLage) (a : AufhebungLage)
-    (bw b1 b2 b3 b4 : Bool)
-    (hw : w.namensOderSchein = Wertung.ofBool bw)
+    (bw bw5 b1 b2 b3 b4 b5 : Bool)
+    (hw : w.namensOderSchein = Wertung.ofBool bw) (hw5 : w.nichtMehrAlsFuenfJahre = Wertung.ofBool bw5)
     (h1 : a.listOderFurcht = Wertung.ofBool b1) (h2 : a.wohlErnstlichGefaehrdet = Wertung.ofBool b2)
-    (h3 : a.dientWohlDesWahlkindes = Wertung.ofBool b3) (h4 : a.widerspricht = Wertung.ofBool b4) :
+    (h3 : a.dientWohlDesWahlkindes = Wertung.ofBool b3) (h4 : a.widerspricht = Wertung.ofBool b4)
+    (h5 : a.antragInJahresfrist = Wertung.ofBool b5) :
     beendigungZulaessig w a =
       Wertung.ofBool (!(widerrufsgruende w).isEmpty || !(aufhebungsgruende a).isEmpty) := by
   unfold beendigungZulaessig
-  rw [(widerrufbar_entschieden w bw hw).2, (aufhebbar_entschieden a b1 b2 b3 b4 h1 h2 h3 h4).2.1,
+  rw [(widerrufbar_entschieden w bw bw5 hw hw5).2, (aufhebbar_entschieden a b1 b2 b3 b4 b5 h1 h2 h3 h4 h5).2.1,
     (Wertung.bool_vertraeglich _ _).2.1]
 
 /-- **Satz (Monotonie, `beendigungZulaessig`, AP 177).** -/
@@ -834,6 +930,18 @@ theorem gemeinsamer_antrag_hebt_auf (l : AufhebungLage) (h : l.beideBeantragen =
   cases hl : aufhebungsgruende l with
   | nil => rw [hl] at hm; simp at hm
   | cons _ _ => rfl
+
+/-- Beispiele zur Jahresfrist. Entdeckung am 9. Juni 2025, Ende am Dienstag, 9. Juni 2026: an diesem Tag `ja`, am 10. `nein`, mit behaupteter
+    Hemmung `offen`. Entdeckung am 9. Mai 2026, Ende am Sonntag, 9. Mai 2027: am Montag `ja`, am Dienstag `nein`. Entdeckung am 26. März
+    2026, Ende am Karfreitag, 26. März 2027: am Dienstag nach Ostern, 30. März, `offen`. -/
+theorem jahresfrist_beispiele :
+    antragBinnenJahresfrist (argKalender .offen) ⟨2025, 6, 9⟩ ⟨2026, 6, 9⟩ false = .ja ∧
+    antragBinnenJahresfrist (argKalender .offen) ⟨2025, 6, 9⟩ ⟨2026, 6, 10⟩ false = .nein ∧
+    antragBinnenJahresfrist (argKalender .offen) ⟨2025, 6, 9⟩ ⟨2026, 6, 10⟩ true = .offen ∧
+    antragBinnenJahresfrist (argKalender .offen) ⟨2026, 5, 9⟩ ⟨2027, 5, 10⟩ false = .ja ∧
+    antragBinnenJahresfrist (argKalender .offen) ⟨2026, 5, 9⟩ ⟨2027, 5, 11⟩ false = .nein ∧
+    antragBinnenJahresfrist (argKalender .offen) ⟨2026, 3, 26⟩ ⟨2027, 3, 30⟩ false = .offen := by
+  decide +kernel
 
 /-- § 201 Abs 2: Gegenüber einem von zwei Wahleltern allein nur bei aufgelöster Ehe zulässig. -/
 theorem aufhebung_nur_gegen_beide :
@@ -916,8 +1024,10 @@ example : widerrufsgruende { mehrAlsEineAnnehmende := true, beziehung := .einget
 example : widerrufsgruendeWortlaut { mehrAlsEineAnnehmende := true, beziehung := .lebensgefaehrten } =
     [.mehrereNichtVerheiratet] := by decide
 example : widerrufsgruende { namensOderSchein := .ja } = [.namensOderScheinabsicht] := by decide
-example : widerrufsgruende { schriftlich := false, monateSeitRechtskraft := 60 } = [.nichtSchriftlich] := by decide
-example : widerrufsgruende { schriftlich := false, monateSeitRechtskraft := 61 } = [] := by decide
+example : widerrufsgruende { schriftlich := false, nichtMehrAlsFuenfJahre := .ja } = [.nichtSchriftlich] := by decide
+example : widerrufbar { schriftlich := false, nichtMehrAlsFuenfJahre := .nein, namensOderSchein := .nein } = .nein := by decide
+example : offeneWiderrufsgruende { schriftlich := false, namensOderSchein := .nein } = [.nichtSchriftlich] := by decide
+example : widerrufbar { schriftlich := false, namensOderSchein := .nein } = .offen := by decide
 example : Widerrufsgrund.nichtSchriftlich.vonAmtsWegen = false := by decide
 example : Widerrufsgrund.namensOderScheinabsicht.vonAmtsWegen = true := by decide
 example : gilt_als_aufhebung .nichtSchriftlich true true = true := by decide
@@ -928,14 +1038,15 @@ example : aufhebungsgruende {} = [] := by decide
 example : offeneAufhebungsgruende {} = [.wohlGefaehrdet] := by decide
 example : aufhebbar {} = .offen := by decide
 example : aufhebbar { wohlErnstlichGefaehrdet := .nein } = .nein := by decide
-example : aufhebungsgruende { listOderFurcht := .ja, antragGestellt := true, monateSeitEntdeckung := 12 } =
+example : aufhebungsgruende { listOderFurcht := .ja, antragGestellt := true, antragInJahresfrist := .ja } =
     [.listOderFurcht] := by decide
-example : aufhebungsgruende { listOderFurcht := .ja, antragGestellt := true, monateSeitEntdeckung := 13 } =
+example : aufhebungsgruende { listOderFurcht := .ja, antragGestellt := true, antragInJahresfrist := .nein } =
     [] := by decide
-example : aufhebbar { antragGestellt := true, monateSeitEntdeckung := 12, wohlErnstlichGefaehrdet := .nein } =
+example : aufhebbar { antragGestellt := true, antragInJahresfrist := .ja, wohlErnstlichGefaehrdet := .nein } =
     .offen := by decide
-example : aufhebbar { antragGestellt := true, monateSeitEntdeckung := 13, wohlErnstlichGefaehrdet := .nein } =
+example : aufhebbar { antragGestellt := true, antragInJahresfrist := .nein, wohlErnstlichGefaehrdet := .nein } =
     .nein := by decide
+example : aufhebbar { antragGestellt := true, listOderFurcht := .ja, wohlErnstlichGefaehrdet := .nein } = .offen := by decide
 example : aufhebungsgruende { wohlErnstlichGefaehrdet := .ja } = [.wohlGefaehrdet] := by decide
 example : aufhebungsgruende
     { ereignis := true, antragWahlkind := true, dientWohlDesWahlkindes := .ja, widerspricht := .nein } =

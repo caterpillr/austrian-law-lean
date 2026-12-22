@@ -1,4 +1,5 @@
 import AustrianLawLean.ABGB.Verjaehrung
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Verjährung des Schadenersatzanspruchs: Kenntnis, Erkundigung, dreißig Jahre, Minderjährige (§§ 1489, 1494 Abs 2 und 3, 1503 Abs 14 ABGB)
@@ -93,13 +94,18 @@ wurden im RIS selbst gelesen.
   anwendbarem § 1494 Abs 2 Satz 2 und unbekanntem Alter (`AlterBeiHandlung.unbekannt`) liegt das Ende der
   langen Frist zwischen 30 Jahren ab der Handlung und 30 Jahren ab 18 Jahren nach der Handlung (jeweils mit
   Ablaufhemmung): davor `.ja`, dazwischen `.offen`, danach `.nein`.
+* **Freier Endtag und behauptete Hemmung (`klageRechtzeitig_beispiele`, `klageRechtzeitig_nie_strenger`):** Endet die Frist an einem
+  Samstag, Sonntag oder Feiertag, genügt die Klage am nächsten Werktag. Ist eine Hemmung oder Unterbrechung behauptet
+  (§§ 1494 bis 1497 ABGB, Vergleichsgespräche), ist die Klage nach dem Ende `offen`, nicht verspätet.
 * **Kenntnis nie vor dem Schaden (`kenntnis_nicht_vor_schadenseintritt`) und Erkundigung nie später
   (`erkundigung_nie_spaeter`):** Die Frist beginnt nicht vor dem Eintritt des Schadens (RS0083144); die
   Erkundigungsobliegenheit zieht den Zeitpunkt nur vor, nie nach hinten.
 
 **Annahmen:** (1) Die Daten liegen ab dem Jahr 2000 (Tageszählung `Grundlagen.Datum`). (2) Ob die
 Erkundigung „ohne nennenswerte Mühe“ möglich war, gibt der Aufrufer vor (`beiErkundigung`). (3) Nach
-Anerkenntnis, Klage und § 903 Satz 3 siehe `ABGB.Verjaehrung` und `ABGB.VerjaehrungHemmung`. (4) Die
+Anerkenntnis und Klage siehe `ABGB.Verjaehrung` und `ABGB.VerjaehrungHemmung`. `rechtzeitig` rechnet nur bis zum rechnerischen Ende;
+`klageRechtzeitig` verschiebt es an einem freien Tag (§ 903 Satz 3 ABGB, auch für Verjährungsfristen: RS0017550; Art 5 EuFrÜb,
+`Grundlagen.Fristende`) und lässt eine abgelaufene Frist `offen`, wenn eine Hemmung oder Unterbrechung behauptet ist. (4) Die
 Ablaufhemmung nach Abs 3 und die Beginnhemmung nach Abs 2 Satz 1 und Abs 1 gibt der Aufrufer als
 `hindernis` vor, wie in `ABGB.Verjaehrung` (`Hindernis.keines`, `Hindernis.dauertAn`, `Hindernis.weggefallen`).
 
@@ -115,7 +121,7 @@ Ablaufhemmung nach Abs 3 und die Beginnhemmung nach Abs 2 Satz 1 und Abs 1 gibt 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1489, 1494 Abs 2 und 3, 1503 Abs 14 ABGB, OGH RS0034951, RS0034327, RS0083144, RS0034502, RS0133416 | `wortlaut_strenger_als_rechtsprechung`, `ende_hoechstens_dreissig_jahre`, `satz2_altfall`, `vorsatzstraftat_ohne_kurze_frist`, `unbekannt_grenzen_beidseitig`
+-- Modultabelle: §§ 1489, 1494 Abs 2 und 3, 1503 Abs 14 ABGB, OGH RS0034951, RS0034327, RS0083144, RS0034502, RS0133416 | `wortlaut_strenger_als_rechtsprechung`, `ende_hoechstens_dreissig_jahre`, `satz2_altfall`, `vorsatzstraftat_ohne_kurze_frist`, `unbekannt_grenzen_beidseitig`, `klageRechtzeitig_nie_strenger`
 
 namespace AustrianLawLean.ABGB.VerjaehrungSchadenersatz
 
@@ -265,7 +271,7 @@ def ende (f : Fall) : Option Tag :=
     zur unteren Grenze (30 Jahre ab Handlung, mit Ablaufhemmung) `.ja`, bis zur oberen Grenze (30 Jahre ab
     `handlung` + 18 Jahre, mit Ablaufhemmung) `.offen`, danach `.nein`. Bei fortdauerndem Hindernis
     (`Hindernis.dauertAn`) bis zur unteren Grundfristgrenze `.ja`, danach `.offen` (nie `.nein`). Die
-    Verschiebung nach § 903 Satz 3 steht in `ABGB.VerjaehrungHemmung`. -/
+    Verschiebung nach § 903 Satz 3 rechnet `klageRechtzeitig`. -/
 def rechtzeitig (f : Fall) (klage : Tag) : Grundlagen.Wertung.Wertung :=
   let (uGrund, oGrund) := grundEnde f
   match mitAblaufhemmung f.hindernis uGrund, mitAblaufhemmung f.hindernis oGrund with
@@ -275,6 +281,21 @@ def rechtzeitig (f : Fall) (klage : Tag) : Grundlagen.Wertung.Wertung :=
       else .nein
   | _, _ =>
       if klage ≤ uGrund then .ja else .offen
+
+/-- Ist die Klage am Tag `klage` rechtzeitig, mit der Verschiebung eines freien Endtags (`Fristende.Regel.zivilrecht`)? Wie
+    `rechtzeitig`, aber die Klage genügt am nächsten Werktag, am Karfreitag ist das `offen`. `hemmungBehauptet`: Eine Hemmung oder
+    Unterbrechung, die der `Fall` nicht enthält (§§ 1494 bis 1497 ABGB, Vergleichsgespräche), ist behauptet; dann ist eine sonst
+    abgelaufene Frist `offen`. -/
+def klageRechtzeitig (k : Grundlagen.Fristende.Fristkalender) (f : Fall) (klage : Datum) (hemmungBehauptet : Bool) :
+    Grundlagen.Wertung.Wertung :=
+  let (uGrund, oGrund) := grundEnde f
+  let bis (e : Tag) := (Grundlagen.Fristende.Regel.zivilrecht.ende k e).rechtzeitig klage.toTag
+  match mitAblaufhemmung f.hindernis uGrund, mitAblaufhemmung f.hindernis oGrund with
+  | some u, some o =>
+      if bis u = .ja then .ja
+      else if bis o = .nein then Grundlagen.MaterielleFrist.neinWirdOffen .nein hemmungBehauptet
+      else .offen
+  | _, _ => if bis uGrund = .ja then .ja else .offen
 
 /-! ## Sätze -/
 
@@ -353,6 +374,22 @@ theorem unbekannt_ohne_satz2_ab_handlung (f : Fall) (hv : f.vorsatzstraftat = tr
     (hg : f.geburt = .unbekannt) (hs : satz2Anwendbar f = false) :
     langBeginn f = some f.handlung := by
   simp [langBeginn, hv, hg, hs]
+
+/-- Befund (§ 903 Satz 3): Eine Klage, die bis zum rechnerischen Ende rechtzeitig ist, ist es auch mit der Verschiebung, für jeden
+    Kalender. -/
+theorem klageRechtzeitig_nie_strenger (k : Grundlagen.Fristende.Fristkalender) (f : Fall) (klage : Datum) (m : Bool)
+    (h : rechtzeitig f klage.toTag = .ja) : klageRechtzeitig k f klage m = .ja := by
+  have hv : ∀ e : Tag, klage.toTag ≤ e →
+      (Grundlagen.Fristende.Regel.zivilrecht.ende k e).rechtzeitig klage.toTag = .ja := fun e he =>
+    Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh _ _
+      (Nat.le_trans he (Grundlagen.Fristende.ende_frueh_nie_frueher Grundlagen.Fristende.Regel.zivilrecht k e))
+  unfold rechtzeitig at h
+  unfold klageRechtzeitig
+  revert h
+  rcases grundEnde f with ⟨u, o⟩
+  cases hu : mitAblaufhemmung f.hindernis u <;> cases ho : mitAblaufhemmung f.hindernis o <;>
+    simp only [hu, ho] <;> intro h
+  all_goals (split at h <;> first | (rename_i hle; simp [hv _ hle]) | (split at h <;> simp at h) | simp at h)
 
 /-! ## Beispiele (Nicht-Leerheit) -/
 
@@ -460,5 +497,36 @@ theorem unbekannt_grenzen_beidseitig :
     rechtzeitig fDauert (tagNr 2051 3 11) = .offen ∧
     ende fNormal = some (tagNr 2033 3 10) := by
   decide
+
+/-- Unfall am 14. Juli 2026; Schaden, Schädiger und Ursache sind sofort bekannt. -/
+def unfallJuli : Fall :=
+  { handlung := ⟨2026, 7, 14⟩, schadenseintritt := ⟨2026, 7, 14⟩,
+    schaden := { tatsaechlich := some ⟨2026, 7, 14⟩ },
+    schaediger := { tatsaechlich := some ⟨2026, 7, 14⟩ },
+    ursache := { tatsaechlich := some ⟨2026, 7, 14⟩ },
+    geburt := .volljaehrig,
+    hindernis := .keines }
+
+/-- Beispiele zu `klageRechtzeitig`: Kenntnis am 14. Juli 2026, die drei Jahre enden am Samstag, 14. Juli 2029: am Montag, 16. Juli,
+    rechtzeitig (ohne Verschiebung nicht), am 17. verjährt, mit behaupteter Hemmung `offen`. Kenntnis am 10. Juni 2024, Ende am
+    Donnerstag, 10. Juni 2027: am 10. rechtzeitig, am 11. verjährt. Ist der Schädiger nicht bekannt, endet die Frist 30 Jahre nach der
+    Handlung, am Freitag, 14. Juli 2056: an diesem Tag noch rechtzeitig, am 15. nicht. Dauert ein Hindernis an, ist die Klage nach dem
+    Ende `offen`. Kenntnis am 26. März 2024, Ende am Karfreitag 2027: am Dienstag nach Ostern `offen`. -/
+theorem klageRechtzeitig_beispiele :
+    let k := Grundlagen.Fristende.argKalender .offen
+    let am (d : Datum) : Fall :=
+      { unfallJuli with
+        handlung := d, schadenseintritt := d, schaden := { tatsaechlich := some d },
+        schaediger := { tatsaechlich := some d }, ursache := { tatsaechlich := some d } }
+    klageRechtzeitig k unfallJuli ⟨2029, 7, 16⟩ false = .ja ∧ rechtzeitig unfallJuli (tagNr 2029 7 16) = .nein ∧
+    klageRechtzeitig k unfallJuli ⟨2029, 7, 17⟩ false = .nein ∧ klageRechtzeitig k unfallJuli ⟨2029, 7, 17⟩ true = .offen ∧
+    klageRechtzeitig k (am ⟨2024, 6, 10⟩) ⟨2027, 6, 10⟩ false = .ja ∧
+    klageRechtzeitig k (am ⟨2024, 6, 10⟩) ⟨2027, 6, 11⟩ false = .nein ∧
+    klageRechtzeitig k { unfallJuli with schaediger := {} } ⟨2056, 7, 14⟩ false = .ja ∧
+    klageRechtzeitig k { unfallJuli with schaediger := {} } ⟨2056, 7, 15⟩ false = .nein ∧
+    klageRechtzeitig k { unfallJuli with hindernis := .dauertAn } ⟨2029, 7, 16⟩ false = .ja ∧
+    klageRechtzeitig k { unfallJuli with hindernis := .dauertAn } ⟨2029, 7, 17⟩ false = .offen ∧
+    klageRechtzeitig k (am ⟨2024, 3, 26⟩) ⟨2027, 3, 30⟩ false = .offen := by
+  decide +kernel
 
 end AustrianLawLean.ABGB.VerjaehrungSchadenersatz
