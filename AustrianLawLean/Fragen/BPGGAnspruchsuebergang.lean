@@ -24,7 +24,7 @@ theorem frage_uebergang_nie_mehr :
 
 /-- **Frage:** Mein Vater hat schon Pflegegeld der Stufe 4 und wird von mir in der Familienhospizkarenz gepflegt; er beantragt in einem laufenden Verfahren einen Vorschuss nach § 18a BPGG.
 Hat er Anspruch auf einen Mindestbetrag als Vorschuss, auch wenn er daneben keine anrechenbare Leistung bezieht?
-**Antwort:** Im Modell nein, der Mindestvorschuss ist null (Abzug des Zuerkannten); ein höherer Vorschuss ist damit nicht ausgeschlossen (§ 18a Abs 3: ‚mindestens‘), das Modell sagt darüber nichts. Nach einer Lesart ohne Abzug stünde ihm die Stufe 4 zu, das Gesetz sagt es nicht. Der Mindestvorschuss ist bei zuerkannter Stufe 3 bis 7 der Betrag der Stufe 4 abzüglich des Zuerkannten und der anrechenbaren Leistungen; bei Stufe 4
+**Antwort:** Nein, im Modell: der Mindestvorschuss ist null (Abzug des Zuerkannten); ein höherer Vorschuss ist damit nicht ausgeschlossen (§ 18a Abs 3: ‚mindestens‘), das Modell sagt darüber nichts. Nach einer Lesart ohne Abzug stünde ihm die Stufe 4 zu, das Gesetz sagt es nicht. Der Mindestvorschuss ist bei zuerkannter Stufe 3 bis 7 der Betrag der Stufe 4 abzüglich des Zuerkannten und der anrechenbaren Leistungen; bei Stufe 4
 und höher ist das zuerkannte Pflegegeld schon so hoch, dass nichts bleibt (2026, jede anrechenbare Leistung). Annahme: Die Lesart des Modells, dass das Zuerkannte abgezogen
 wird; das Gesetz sagt nur, es sei zu „berücksichtigen“. Bei Stufe 3 beträgt der Mindestvorschuss 295,90 Euro (abzüglich der anrechenbaren Leistung). -/
 theorem frage_vorschuss_stufe_4 :
