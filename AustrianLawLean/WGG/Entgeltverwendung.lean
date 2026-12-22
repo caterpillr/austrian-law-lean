@@ -45,6 +45,9 @@ Nicht übernommen: die Rechtssätze zu den Zinsen (RS0118032, RS0118034, RS01180
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * Abs 7 Z 3 nennt ‚für fünf Jahre‘, aber nicht, ab wann; das Modell nimmt die Jahre seit dem Beginn der Verwendung nach Z 3 als Eingabe.
 * Abs 9 Z 1 nennt ‚§ 39 Abs. 18 Z 2‘; für Entgelte, die auf anderer Grundlage berechnet sind, sagt der Absatz nichts.
+* Abs 8 Z 1 nennt ‚25 v.H. des Entgelts‘, der Einleitungssatz aber die Verwendung ‚nach Deckung deren Verwaltungskosten‘: Ob die
+  25 vH vom ganzen Entgelt oder vom Rest zu rechnen sind, sagt der Text nicht eindeutig. Das Modell rechnet beide Lesarten
+  (`Bezug8`) und nennt nur bei Übereinstimmung eine Verteilung.
 * Abs 8 Z 2 verwendet ‚den Rest‘ für die Herstellungskosten ‚und danach‘ für die Beiträge; wie viel nach den Herstellungskosten offen ist, ist Eingabe.
 
 ## Befunde
@@ -54,6 +57,10 @@ Nicht übernommen: die Rechtssätze zu den Zinsen (RS0118032, RS0118034, RS01180
 * **Höchstens 15 Jahre (`abs5a_hoechstens_fuenfzehn`):** Die unberücksichtigte Abnahme ist auf 15 Jahre begrenzt.
 
 **Annahmen:** Geld in Cent, Jahre ganzzahlig. Die Regeln gelten für Sachverhalte ab dem 1. Jänner 2016 (Art. 4 Abs 1q, § 14 Abs 5 und 8 idF 157/2015); Abs 7 und 9 ohne Zeitangabe.
+
+## Mutationstest
+
+`tools/mutiere.py -j 1`, 22. Dezember 2026, nur die nach dem Review geänderten Definitionen (`verteilung8Nach`, `verteilung8`): 27 gültig, 27 getötet, 0 überlebt.
 
 ## Nicht modelliert
 
@@ -186,25 +193,51 @@ structure Verteilung8 where
   erhaltungsbeitraege : Nat
   deriving DecidableEq, Repr
 
-/-- § 14 Abs 8: Nach Deckung der Verwaltungskosten (laut Verordnung nach § 13 Abs 3) gehen 25 vH zu den Betriebskosten, der Rest zu
-    den Herstellungskosten (soweit noch offen) und danach zu den nicht verbrauchten Beiträgen (abgerundet).
+/-- § 14 Abs 8 Z 1: Worauf sich die 25 vH ‚des Entgelts‘ beziehen; der Text sagt es nicht eindeutig. -/
+inductive Bezug8 where
+  /-- Auf das ganze Entgelt (Wortlaut der Z 1), höchstens auf den Rest nach den Verwaltungskosten. -/
+  | ganzesEntgelt
+  /-- Auf den Rest nach Deckung der Verwaltungskosten (Einleitungssatz: ‚nach Deckung deren Verwaltungskosten‘). -/
+  | restNachVerwaltung
+  deriving DecidableEq, Repr
+
+/-- § 14 Abs 8 nach einer Lesart (`Bezug8`): Nach Deckung der Verwaltungskosten (laut Verordnung nach § 13 Abs 3) gehen 25 vH zu den
+    Betriebskosten, der Rest zu den Herstellungskosten (soweit noch offen) und danach zu den nicht verbrauchten Beiträgen
+    (abgerundet). Bleibt nach den Verwaltungskosten weniger als 25 vH des ganzen Entgelts, gehen nur dieser Rest zu den
+    Betriebskosten.
 
     @key p14/abs8/satz1 p14/abs8/z1 p14/abs8/z2 p14/abs8/z3 -/
-def verteilung8 (entgeltCent verwaltungCent offeneHerstellungCent : Nat) : Verteilung8 :=
+def verteilung8Nach (bezug : Bezug8) (entgeltCent verwaltungCent offeneHerstellungCent : Nat) : Verteilung8 :=
   let v := min entgeltCent verwaltungCent
   let netto := entgeltCent - v
-  let bk := netto * 25 / 100
+  let bk := match bezug with
+    | .ganzesEntgelt => min (entgeltCent * 25 / 100) netto
+    | .restNachVerwaltung => netto * 25 / 100
   let h := min (netto - bk) offeneHerstellungCent
   ⟨v, bk, h, netto - bk - h⟩
 
-theorem verteilung8_vollstaendig (e v h : Nat) :
-    let t := verteilung8 e v h
+/-- § 14 Abs 8 für das nach § 13 Abs 5 geleistete Entgelt: die Verteilung, wenn beide Lesarten (`Bezug8`) dasselbe ergeben, sonst
+    `none` (keine Zahl steht fest). Für anderes Entgelt sagt der Absatz nichts (`none`).
+
+    @key p14/abs8/satz1 p14/abs8/z1 -/
+def verteilung8 (entgeltNach13Abs5 : Bool) (entgeltCent verwaltungCent offeneHerstellungCent : Nat) : Option Verteilung8 :=
+  let ganz := verteilung8Nach .ganzesEntgelt entgeltCent verwaltungCent offeneHerstellungCent
+  if entgeltNach13Abs5 && ganz == verteilung8Nach .restNachVerwaltung entgeltCent verwaltungCent offeneHerstellungCent then some ganz
+  else none
+
+theorem verteilung8_vollstaendig (bz : Bezug8) (e v h : Nat) :
+    let t := verteilung8Nach bz e v h
     t.verwaltung + t.betriebskosten + t.herstellung + t.erhaltungsbeitraege = e := by
-  simp only [verteilung8]; omega
+  cases bz <;> simp only [verteilung8Nach] <;> omega
 
 theorem verteilung8_beispiele :
-    verteilung8 1100 100 500 = ⟨100, 250, 500, 250⟩ ∧ verteilung8 1100 100 5000 = ⟨100, 250, 750, 0⟩ ∧
-    verteilung8 50 100 500 = ⟨50, 0, 0, 0⟩ := by decide
+    verteilung8Nach .restNachVerwaltung 1100 100 500 = ⟨100, 250, 500, 250⟩ ∧
+    verteilung8Nach .ganzesEntgelt 1100 100 500 = ⟨100, 275, 500, 225⟩ ∧
+    verteilung8Nach .restNachVerwaltung 1100 100 5000 = ⟨100, 250, 750, 0⟩ ∧
+    verteilung8Nach .ganzesEntgelt 1000 900 5000 = ⟨900, 100, 0, 0⟩ ∧
+    verteilung8Nach .ganzesEntgelt 50 100 500 = ⟨50, 0, 0, 0⟩ ∧
+    verteilung8 true 1100 100 500 = none ∧ verteilung8 true 1100 0 500 = some ⟨0, 275, 500, 325⟩ ∧
+    verteilung8 true 50 100 500 = some ⟨50, 0, 0, 0⟩ ∧ verteilung8 false 1100 0 500 = none := by decide
 
 /-! ## § 14 Abs 9: Mehrerträge -/
 

@@ -96,3 +96,25 @@ nicht gemacht
 * `befristungZulaessig` (älter) hat keine `Lage`, obwohl lit c nur für Z 1 gilt; nicht Teil dieses Pakets.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Behebung
+
+1. Behoben: `ersatz` nimmt eine Beendigung nach dem 28. Februar 2011 an (selbst gerechnet: eine Aufwendung vom 28. Februar 1991 liegt bei Beendigung am 28. Februar 2011 noch in den letzten zwanzig Jahren, `ersatzregel1991` gibt ihr das Zwanzigstel). § 39 Abs 29 steht an `anzeigefrist` und `verlustWegenMangel`.
+2. Behoben: beide Lesarten (`Bezug8`, `verteilung8Nach`); `verteilung8` gibt nur bei Übereinstimmung eine Verteilung, der Betriebskostenanteil ist nie höher als der Rest.
+3. Behoben mit `begruendet : Wertung` und „soweit“ als Annahme. Nicht übernommen: § 39 Abs 31 lit b. Er verlängert die Frist für die Schlussabrechnung bis 31. Dezember 2006 (zu legen bis 30. Juni 2007); § 14d Abs 5 idF 157/2015 gilt nach § 39 Abs 34 nur für Anträge und Anbote nach dem 31. Dezember 2015. Begründung im Docstring.
+4. Behoben: Eingabe `stellplatzAltbau`, Ergebnis `.nein` (§ 39 Abs 9 Satz 1).
+5. Behoben: `evbRueckerstattungFaellig` rechnet über `EvbPflicht.rueckzahlbar39Abs19`. Sätze 2 und 3 als Eingabe `wieDezember1993`, als Lesart mit Gegenlesart.
+6. Behoben: `mrgGeltung .eigentumsuebergang` = lit a und b („sinngemäß“). Z 2b verweist auf die Bestimmungen „dieses Bundesgesetzes“, also nicht des MRG: bleibt offen.
+7. Behoben: ohne Ausnahme gelten die §§ 12 bis 14 MRG, als Lesart mit beiden Gründen, Gegenlesart und RS0133811.
+8. Behoben: `ruecklageHoechst` rechnet § 39 Abs 3 Satz 3; Abs 8 Z 4, Abs 18 Z 1, Abs 31 als Annahmen an `Bestandteile`, `gebunden2b`, `erhaltungskosten`.
+9. Behoben: Tatbestände bei `verteilung8`, `fehlbetrag2a`, `zuordnung8`, `vorlaeufigAussprechbar`, `ersatzVoraussetzungen`; `gebunden2b` mit Wertung zur Angemessenheit; `grundwertNach2c` gibt `none`, wenn die tatsächlichen Kosten über dem Verkehrswert liegen und niedriger ausbedungen ist.
+10. Behoben: `aufzuhebenNachAbs3` und `kostenersatzAbs3`.
+11. Behoben: `mrg_listen` hält die ganze Aufzählung fest.
+12. Behoben: `jede_angabe_noetig`.
+13. Behoben: `evb_tabelle_abschrift` (Abschrift-Kontrolle) und `stand2026_aus_tabelle`.
+14. Behoben: `obergrenze` mit Tatbestand ersetzt `hoechstBeiBaumassnahmen`.
+15. Behoben: `abs2a_wie_abs2` ersetzt durch `begehrenZulaessig2a` und `verteilungsjahre2a`; `eigenmittel13Abs2b` durch `eigenmittel13Abs2b_grenze` (für jede Dauer).
+16. Behoben: „Annahme bei Anwendung auf § 13 Abs 4b“.
+17. Behoben: Veröffentlichung am 22. Dezember 2026 selbst gelesen (eine Zeile für § 13 Abs 6, § 14 Abs 7a, § 39 Abs 18); so zitiert.
+
+Keine Rechtsauskunft. Siehe README.

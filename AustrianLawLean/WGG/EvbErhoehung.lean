@@ -65,10 +65,14 @@ Nicht übernommen: **RS0133478** betrifft die Vereinbarung nach § 28 TWFG (Tiro
 
 * **Fehlbetrag (`fehlbetrag_grenzen`):** Gerechnet wird wie in `WGG.ErhaltungVerbesserung.ungedeckteKosten`; die künftigen Beiträge im Höchstausmaß und die Einnahmen aus Dach- und Fassadenflächen zählen mit.
 * **Verteilungszeitraum (`verteilungsjahre_faelle`):** Grundsätzlich 20 Jahre; erheblich kürzere oder längere Bestanddauer der Arbeiten ersetzt sie.
-* **Höchstbetrag bei Baumaßnahmen (`hoechstbetrag_ohne_baualter`):** Abs 3a Satz 3 erlaubt den gesetzlichen Höchstbetrag unabhängig vom Baualter.
+* **Höchstbetrag bei Baumaßnahmen (`hoechstbetrag_ohne_baualter`, `obergrenze`):** Abs 3a Satz 3 erlaubt den gesetzlichen Höchstbetrag unabhängig vom Baualter.
 * **Förderungsdeckel (`erhoehung5_grenze`):** Trotz Förderung nie mehr als bei bloßer Erhaltung ohne Förderung.
 
-**Annahmen:** Geld in Cent. Entscheidungen des Gerichts (Pauschalbetrag nach § 273 ZPO, Beginn, Umfang, Dauer) sind Eingaben. Die Regeln gelten ab dem 1. Jänner 2016 (Art. 4 Abs 1q: § 14 Abs 1, 2 bis 3a, 5 und 8 idF 157/2015, siehe `WGG.AnwendungSchlussbestimmung`); § 14 Abs 2 idF BGBl. I Nr. 85/2019 auch auf schon anhängige Verfahren (§ 39 Abs 36 Satz 3). Für bis 31. Dezember 1993 angerechnete Beträge gilt § 39 Abs 19 (in `WGG.EvbPflicht`).
+**Annahmen:** Geld in Cent. Entscheidungen des Gerichts (Pauschalbetrag nach § 273 ZPO, Beginn, Umfang, Dauer) sind Eingaben. Die Regeln gelten ab dem 1. Jänner 2016 (Art. 4 Abs 1q: § 14 Abs 1, 2 bis 3a, 5 und 8 idF 157/2015, siehe `WGG.AnwendungSchlussbestimmung`); § 14 Abs 2 idF BGBl. I Nr. 85/2019 auch auf schon anhängige Verfahren (§ 39 Abs 36 Satz 3). Für bis 31. Dezember 1993 angerechnete Beträge und die nach § 39 Abs 19 fortgeschriebenen gilt § 39 Abs 19 (`WGG.EvbPflicht`, `WGG.Entgelt`). § 14 Abs 2b gilt bei vor 2007 begründetem Wohnungseigentum erst ab 1. Jänner 2007 (§ 39 Abs 31 lit a; Annahme bei `gebunden2b`).
+
+## Mutationstest
+
+`tools/mutiere.py -j 1`, 22. Dezember 2026, nur die nach dem Review geänderten Definitionen (Abs 2a, `gebunden2b`, `Angaben2b.vollstaendig`, `obergrenze`, `vorlaeufigAussprechbar`): 55 gültig, 54 getötet, 1 überlebt (gleichwertig: vertauschte Summanden in `begehrenZulaessig2a`).
 
 ## Nicht modelliert
 
@@ -160,14 +164,34 @@ def vereinbarungZulaessig (schriftlich mitAllen : Bool) : Wertung := if schriftl
     Wohnungseigentumsobjekte und Ersatz von Mieterinvestitionen nach § 20 Abs 5.
 
     @key p14/abs2a/satz1 -/
-def fehlbetrag2a (kosten14dAbs1a innen14a ersatz20 : Nat) (vorhandenKuenftig sonstige : Nat) : Nat :=
-  ungedeckteKosten (kosten14dAbs1a + innen14a + ersatz20) vorhandenKuenftig sonstige
+def fehlbetrag2a (vermietungImWohnungseigentum : Bool) (kosten14dAbs1a innen14a ersatz20 : Nat) (vorhandenKuenftig sonstige : Nat) :
+    Option Nat :=
+  if vermietungImWohnungseigentum then some (ungedeckteKosten (kosten14dAbs1a + innen14a + ersatz20) vorhandenKuenftig sonstige)
+  else none
 
-/-- § 14 Abs 2a Satz 2: Abs 2 ist sinngemäß anzuwenden: Begehren beim Fehlbetrag.
+/-- § 14 Abs 2a Satz 1: Bei einem Fehlbetrag kann die Bauvereinigung die Erhöhung begehren; sonst sagt der Satz nichts.
+
+    @key p14/abs2a/satz1 -/
+def begehrenZulaessig2a (vermietungImWohnungseigentum : Bool) (kosten14dAbs1a innen14a ersatz20 vorhandenKuenftig sonstige : Nat) :
+    Wertung :=
+  match fehlbetrag2a vermietungImWohnungseigentum kosten14dAbs1a innen14a ersatz20 vorhandenKuenftig sonstige with
+  | some f => if 0 < f then .ja else .offen
+  | none => .offen
+
+/-- § 14 Abs 2a Satz 2: Abs 2 ist sinngemäß anzuwenden, hier der Verteilungszeitraum (Satz 3 und 4) des Abs 2 für das Begehren
+    nach Abs 2a; ohne Vermietung im Wohnungseigentum der Bauvereinigung sagt der Absatz nichts (`none`).
 
     @key p14/abs2a/satz2 -/
-theorem abs2a_wie_abs2 : fehlbetrag2a 100 200 300 500 100 = 0 ∧ fehlbetrag2a 100 200 301 500 100 = 1 ∧
-    fehlbetrag2a 100 200 300 500 100 = fehlbetrag 600 ⟨500, 0, 100, 0⟩ := by decide
+def verteilungsjahre2a (vermietungImWohnungseigentum : Bool) (erheblichAbweichendeDauer : Wertung) (bestanddauerJahre : Nat) :
+    Option Nat :=
+  if vermietungImWohnungseigentum then verteilungsjahre erheblichAbweichendeDauer bestanddauerJahre else none
+
+theorem abs2a_beispiele :
+    fehlbetrag2a true 100 200 300 500 100 = some 0 ∧ fehlbetrag2a true 100 200 301 500 100 = some 1 ∧
+    fehlbetrag2a false 100 200 301 500 100 = none ∧ begehrenZulaessig2a true 100 200 301 500 100 = .ja ∧
+    begehrenZulaessig2a true 100 200 300 500 100 = .offen ∧ begehrenZulaessig2a false 100 200 301 500 100 = .offen ∧
+    verteilungsjahre2a true .nein 8 = some 20 ∧ verteilungsjahre2a true .ja 8 = some 8 ∧ verteilungsjahre2a false .nein 8 = none := by
+  decide
 
 /-! ## § 14 Abs 2b und 2c: Vereinbarung über Gemeinschaftseinrichtungen und Sanierung -/
 
@@ -201,14 +225,16 @@ def Angaben2b.vollstaendig (a : Angaben2b) : Bool :=
   a.kosten && a.foerderungHoeheAusmass && a.vorhandeneBeitraege && a.gewidmeteBetraege && a.dauerBeginnEnde && a.ausmass
 
 /-- § 14 Abs 2b mit Schlussteil Satz 1: Sind alle Mieter und Nutzungsberechtigten an die schriftliche Vereinbarung gebunden? Ja, wenn
-    die Maßnahme genannt ist, an allgemeinen Teilen ansetzt, öffentlich gefördert ist, eine Sachverständigenstellungnahme (etwa der
-    Förderstelle) zur Angemessenheit vorliegt, die Angaben vollständig sind und mindestens drei Viertel nach der Zahl der vermieteten
-    Gegenstände zustimmen. Sonst sagt der Satz nichts.
+    die Maßnahme genannt ist, an allgemeinen Teilen ansetzt, öffentlich gefördert ist, die Erhöhung angemessen ist (Wertung), eine
+    Sachverständigenstellungnahme (etwa der Förderstelle) zur Angemessenheit der Kosten vorliegt, die Angaben vollständig sind und
+    mindestens drei Viertel nach der Zahl der vermieteten Gegenstände zustimmen. Sonst sagt der Satz nichts. Annahme: Bei
+    Wohnungseigentum, das vor dem 1. Jänner 2007 begründet wurde, gilt Abs 2b erst ab diesem Tag (§ 39 Abs 31 lit a).
 
     @key p14/abs2b/satz1 p14/abs2b/z1 p14/abs2b/z2 p14/abs2b/z3 p14/abs2b/z4 p14/abs2b/s1/satz1 -/
-def gebunden2b (m : Massnahme2b) (schriftlich allgemeineTeile gefoerdert stellungnahme : Bool) (angaben : Angaben2b)
-    (zustimmende vermietete : Nat) : Wertung :=
-  if m != .andere && schriftlich && allgemeineTeile && gefoerdert && stellungnahme && angaben.vollstaendig &&
+def gebunden2b (m : Massnahme2b) (schriftlich allgemeineTeile gefoerdert : Bool) (erhoehungAngemessen : Wertung) (stellungnahme : Bool)
+    (angaben : Angaben2b) (zustimmende vermietete : Nat) : Wertung :=
+  if m != .andere && schriftlich && allgemeineTeile && gefoerdert && erhoehungAngemessen == .ja && stellungnahme &&
+      angaben.vollstaendig &&
       decide (0 < vermietete) && decide (3 * vermietete ≤ 4 * zustimmende) then .ja
   else .offen
 
@@ -217,14 +243,26 @@ def alleAngaben : Angaben2b := ⟨true, true, true, true, true, true⟩
 
 /-- Grenze von drei Vierteln, beidseitig, und jede Voraussetzung einzeln. -/
 theorem dreiViertel_grenze :
-    gebunden2b .ladepunkte true true true true alleAngaben 9 12 = .ja ∧ gebunden2b .ladepunkte true true true true alleAngaben 8 12 = .offen ∧
-    gebunden2b .andere true true true true alleAngaben 12 12 = .offen ∧ gebunden2b .erneuerbareEnergie false true true true alleAngaben 12 12 = .offen ∧
-    gebunden2b .thermischeSanierung true false true true alleAngaben 12 12 = .offen ∧
-    gebunden2b .barrierefreiKinderAlt true true false true alleAngaben 12 12 = .offen ∧
-    gebunden2b .ladepunkte true true true false alleAngaben 12 12 = .offen ∧
-    gebunden2b .ladepunkte true true true true { alleAngaben with ausmass := false } 12 12 = .offen ∧
-    gebunden2b .ladepunkte true true true true alleAngaben 0 0 = .offen ∧
-    gebunden2b .ladepunkte true true true true alleAngaben 1 1 = .ja := by decide
+    gebunden2b .ladepunkte true true true .ja true alleAngaben 9 12 = .ja ∧
+    gebunden2b .ladepunkte true true true .ja true alleAngaben 8 12 = .offen ∧
+    gebunden2b .andere true true true .ja true alleAngaben 12 12 = .offen ∧
+    gebunden2b .erneuerbareEnergie false true true .ja true alleAngaben 12 12 = .offen ∧
+    gebunden2b .thermischeSanierung true false true .ja true alleAngaben 12 12 = .offen ∧
+    gebunden2b .barrierefreiKinderAlt true true false .ja true alleAngaben 12 12 = .offen ∧
+    gebunden2b .ladepunkte true true true .nein true alleAngaben 12 12 = .offen ∧
+    gebunden2b .ladepunkte true true true .offen true alleAngaben 12 12 = .offen ∧
+    gebunden2b .ladepunkte true true true .ja false alleAngaben 12 12 = .offen ∧
+    gebunden2b .ladepunkte true true true .ja true alleAngaben 0 0 = .offen ∧
+    gebunden2b .ladepunkte true true true .ja true alleAngaben 1 1 = .ja := by decide
+
+/-- § 14 Abs 2b Schlussteil Satz 2: Fehlt auch nur eine der sechs Angaben, ist die Liste unvollständig. -/
+theorem jede_angabe_noetig :
+    alleAngaben.vollstaendig = true ∧ { alleAngaben with kosten := false }.vollstaendig = false ∧
+    { alleAngaben with foerderungHoeheAusmass := false }.vollstaendig = false ∧
+    { alleAngaben with vorhandeneBeitraege := false }.vollstaendig = false ∧
+    { alleAngaben with gewidmeteBetraege := false }.vollstaendig = false ∧
+    { alleAngaben with dauerBeginnEnde := false }.vollstaendig = false ∧
+    { alleAngaben with ausmass := false }.vollstaendig = false := by decide
 
 /-- § 14 Abs 2b Schlussteil Satz 3: Für die Wohnbeihilfe gilt eine solche Vereinbarung als gerichtliche Entscheidung im Sinne des
     Abs 2; für andere Zwecke sagt der Satz nichts.
@@ -270,10 +308,12 @@ def entscheidung3a (baumassnahme13Abs7 antragBauvereinigung : Bool) : Wertung :=
     @key p14/abs3a/satz2 -/
 def ausKuenftigenBeitraegen (kostenCent nichtVerbrauchtCent : Nat) : Nat := kostenCent - nichtVerbrauchtCent
 
-/-- § 14 Abs 3a Satz 3: Dabei darf der gesetzliche Höchstbetrag des § 14d Abs 2 unabhängig vom Baualter ausgeschöpft werden.
+/-- § 14 Abs 3a Satz 3: Obergrenze des Beitrags je Quadratmeter und Monat: Bei Baumaßnahmen nach § 13 Abs 7 darf der gesetzliche
+    Höchstbetrag des § 14d Abs 2 unabhängig vom Baualter ausgeschöpft werden, sonst gilt der Satz nach dem Baualter (`jahre`).
 
     @key p14/abs3a/satz3 -/
-def hoechstBeiBaumassnahmen (g : WGG.Entgelt.EvbGrenzen) : Nat := g.hoechstCent
+def obergrenze (g : WGG.Entgelt.EvbGrenzen) (baumassnahme13Abs7 : Bool) (jahre : Nat) : Nat :=
+  if baumassnahme13Abs7 then g.hoechstCent else WGG.Entgelt.evbSatz g jahre
 
 /-- § 14 Abs 3b: Auf Antrag der Bauvereinigung entscheidet das Gericht über die aus Beiträgen zu deckenden Kosten einer Sanierung
     nach § 2 Z 2.
@@ -282,22 +322,25 @@ def hoechstBeiBaumassnahmen (g : WGG.Entgelt.EvbGrenzen) : Nat := g.hoechstCent
 def entscheidung3b (sanierungNachPar2Z2 antragBauvereinigung : Bool) : Wertung :=
   if sanierungNachPar2Z2 && antragBauvereinigung then .ja else .offen
 
-/-- Der nach dem Baualter berechnete Höchstsatz übersteigt den bei Baumaßnahmen ausschöpfbaren nie. -/
-theorem hoechstbetrag_ohne_baualter (g : WGG.Entgelt.EvbGrenzen) (j : Nat) : WGG.Entgelt.evbSatz g j ≤ hoechstBeiBaumassnahmen g :=
-  WGG.Entgelt.evbSatz_le_hoechst g j
+/-- Bei Baumaßnahmen hängt die Obergrenze nicht am Baualter, und sie ist nie niedriger als der Satz nach dem Baualter. -/
+theorem hoechstbetrag_ohne_baualter (g : WGG.Entgelt.EvbGrenzen) (j k : Nat) :
+    obergrenze g true j = obergrenze g true k ∧ obergrenze g false j ≤ obergrenze g true j :=
+  ⟨rfl, WGG.Entgelt.evbSatz_le_hoechst g j⟩
 
 theorem abs3_beispiele :
     grundsatzentscheidung true true = .ja ∧ grundsatzentscheidung true false = .offen ∧ grundsatzentscheidung false true = .offen ∧
     entscheidung3a true true = .ja ∧ entscheidung3a false true = .offen ∧ entscheidung3b true true = .ja ∧ entscheidung3b true false = .offen ∧
-    ausKuenftigenBeitraegen 100 30 = 70 ∧ ausKuenftigenBeitraegen 30 100 = 0 ∧ hoechstBeiBaumassnahmen {} = 200 := by decide
+    ausKuenftigenBeitraegen 100 30 = 70 ∧ ausKuenftigenBeitraegen 30 100 = 0 ∧ obergrenze {} true 0 = 200 ∧
+    obergrenze {} false 0 = 50 := by decide
 
 /-! ## § 14 Abs 4: vorläufige Erhöhung -/
 
-/-- § 14 Abs 4 Satz 1: Verpflichtet sich die Bauvereinigung zur fristgerechten Durchführung, kann das Gericht auf Antrag die
-    vorläufige Erhöhung für zulässig erklären.
+/-- § 14 Abs 4 Satz 1: Verpflichtet sich die Bauvereinigung, die in der Grundsatzentscheidung nach Abs 3 genannten Arbeiten
+    fristgerecht durchzuführen, kann das Gericht auf Antrag die vorläufige Erhöhung für zulässig erklären.
 
     @key p14/abs4/satz1 -/
-def vorlaeufigAussprechbar (verpflichtet antrag : Bool) : Wertung := if verpflichtet && antrag then .ja else .offen
+def vorlaeufigAussprechbar (grundsatzentscheidungNachAbs3 verpflichtet antrag : Bool) : Wertung :=
+  if grundsatzentscheidungNachAbs3 && verpflichtet && antrag then .ja else .offen
 
 /-- § 14 Abs 4 Satz 2: Beginn und Ausmaß dürfen das in der endgültigen Erhöhung voraussichtlich sich ergebende Ausmaß nicht
     übersteigen (hier nur das Ausmaß).
@@ -332,7 +375,8 @@ theorem erhoehung5_grenze : erhoehung5Zulaessig 500 500 = true ∧ erhoehung5Zul
     giltAlsErhaltung true true = .ja ∧ giltAlsErhaltung false true = .offen ∧ giltAlsErhaltung true false = .offen := by decide
 
 theorem abs4_beispiele :
-    vorlaeufigAussprechbar true true = .ja ∧ vorlaeufigAussprechbar false true = .offen ∧ vorlaeufigAussprechbar true false = .offen ∧
+    vorlaeufigAussprechbar true true true = .ja ∧ vorlaeufigAussprechbar false true true = .offen ∧
+    vorlaeufigAussprechbar true false true = .offen ∧ vorlaeufigAussprechbar true true false = .offen ∧
     vorlaeufigZulaessig 100 100 = true ∧ vorlaeufigZulaessig 101 100 = false ∧ rueckzahlung4 .nein 100 7 = some 107 ∧
     rueckzahlung4 .ja 100 7 = none ∧ rueckzahlung4 .offen 100 7 = none := by decide
 

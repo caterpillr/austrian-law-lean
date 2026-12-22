@@ -62,6 +62,10 @@ Rechtssatz mit eigener Aussage zur Rechenregel.
 (Inkrafttreten der Novelle 2015 nach Art. 4 Abs 1q, siehe `WGG.AnwendungSchlussbestimmung`); ältere Fassungen nicht. § 39 Abs 8 Z 4 (frühere Berechnungen, die das Entgelt senken,
 bleiben unberührt) ist nicht gerechnet. Der befristete Eigenmitteleinsatz (Abs 2b) ist in `WGG.Umfinanzierung` gerechnet und hier nur gebunden.
 
+## Mutationstest
+
+`tools/mutiere.py -j 1`, 22. Dezember 2026, nur die nach dem Review geänderten Definitionen (`grundwertNach2c`, `zuordnung8`): 9 gültig, 9 getötet, 0 überlebt.
+
 ## Nicht modelliert
 
 * Die Verteilung der Kosten (§ 16) und die Entgeltrichtlinienverordnung.
@@ -155,24 +159,33 @@ theorem zeitraum_grenzen :
 /-! ## § 13 Abs 2b: befristeter Eigenmitteleinsatz -/
 
 /-- § 13 Abs 2b: Die Regel steht in `WGG.Umfinanzierung` (dort für § 17b Abs 1 Satz 2): befristet mindestens fünf Jahre, nicht für
-    Grundkosten; bei vereinbarter Rückzahlung können Tilgungsraten statt der Abnützung angerechnet werden.
+    Grundkosten; bei vereinbarter Rückzahlung können Tilgungsraten statt der Abnützung angerechnet werden. Der Satz hält diese Grenzen
+    für jede Dauer fest.
 
     @key p13/abs2b/satz1 p13/abs2b/satz2 -/
-theorem eigenmittel13Abs2b :
-    WGG.Umfinanzierung.befristeterEigenmitteleinsatz 5 false = .ja ∧ WGG.Umfinanzierung.befristeterEigenmitteleinsatz 4 false = .nein ∧
-    WGG.Umfinanzierung.befristeterEigenmitteleinsatz 5 true = .nein ∧ WGG.Umfinanzierung.tilgungsratenAnrechenbar true true = .ja := by decide
+theorem eigenmittel13Abs2b_grenze (jahre : Nat) (befristet vereinbart : Bool) :
+    (WGG.Umfinanzierung.befristeterEigenmitteleinsatz jahre false = .ja ↔ 5 ≤ jahre) ∧
+    WGG.Umfinanzierung.befristeterEigenmitteleinsatz jahre true = .nein ∧
+    (WGG.Umfinanzierung.tilgungsratenAnrechenbar befristet vereinbart = .ja ↔ befristet = true ∧ vereinbart = true) := by
+  refine ⟨?_, rfl, ?_⟩
+  · unfold WGG.Umfinanzierung.befristeterEigenmitteleinsatz
+    by_cases h : 5 ≤ jahre <;> simp [h, Wertung.ofBool]
+  · cases befristet <;> cases vereinbart <;> decide
 
 /-! ## § 13 Abs 2c und 2d: vom Veräußerer ausbedungener Grundbetrag -/
 
 /-- § 13 Abs 2c: Statt des Verkehrswertes beim Grunderwerb ist ein niedrigerer Betrag anzusetzen, wenn der Veräußerer ihn zur Senkung
     des Entgelts ausbedungen hat, mindestens in Höhe der tatsächlichen Grunderwerbskosten; sonst bleibt es beim Verkehrswert.
-    Liegt der ausbedungene Betrag unter den tatsächlichen Kosten, gelten diese (‚mindestens‘).
+    Liegt der ausbedungene Betrag unter den tatsächlichen Kosten, gelten diese (‚mindestens‘). Liegen die tatsächlichen Kosten über
+    dem Verkehrswert, gibt es keinen niedrigeren Betrag, der sie erreicht; dazu sagt der Satz nichts (`none`).
 
     @key p13/abs2c -/
-def grundwertNach2c (verkehrswertCent : Nat) (ausbedungenCent : Option Nat) (tatsaechlichCent : Nat) : Nat :=
+def grundwertNach2c (verkehrswertCent : Nat) (ausbedungenCent : Option Nat) (tatsaechlichCent : Nat) : Option Nat :=
   match ausbedungenCent with
-  | some a => if a < verkehrswertCent then max a tatsaechlichCent else verkehrswertCent
-  | none => verkehrswertCent
+  | some a =>
+    if a < verkehrswertCent then (if tatsaechlichCent ≤ verkehrswertCent then some (max a tatsaechlichCent) else none)
+    else some verkehrswertCent
+  | none => some verkehrswertCent
 
 /-- § 13 Abs 2d: Die Grundsätze des Abs 2c können auch bei Veräußerung (Tausch) an andere gemeinnützige Bauvereinigungen angewendet
     werden; bei anderen Erwerbern sagt der Satz nichts.
@@ -180,17 +193,21 @@ def grundwertNach2c (verkehrswertCent : Nat) (ausbedungenCent : Option Nat) (tat
     @key p13/abs2d -/
 def grundsaetze2cBeiVeraeusserung (erwerberGemeinnuetzig : Bool) : Wertung := if erwerberGemeinnuetzig then .ja else .offen
 
-/-- Ausbedungener Betrag: niedriger als der Verkehrswert, nie unter den tatsächlichen Kosten (unter den Voraussetzungen, dass diese
-    nicht über dem Verkehrswert liegen). -/
-theorem grundwert2c_grenzen (v a t : Nat) (h : t ≤ v) : grundwertNach2c v (some a) t ≤ v ∧ (a < v → t ≤ grundwertNach2c v (some a) t) := by
-  unfold grundwertNach2c
-  refine ⟨?_, fun h' => ?_⟩
-  · by_cases ha : a < v <;> simp [ha] <;> omega
-  · simp [h']; omega
+/-- Ein gerechneter Grundwert liegt nie über dem Verkehrswert und, wenn niedriger ausbedungen, nie unter den tatsächlichen Kosten. -/
+theorem grundwert2c_grenzen (v a t g : Nat) (h : grundwertNach2c v (some a) t = some g) : g ≤ v ∧ (a < v → t ≤ g) := by
+  unfold grundwertNach2c at h
+  by_cases ha : a < v
+  · by_cases ht : t ≤ v
+    · simp [ha, ht] at h; omega
+    · simp [ha, ht] at h
+  · simp [ha] at h; omega
 
 theorem grundwert2c_beispiele :
-    grundwertNach2c 1000 (some 700) 600 = 700 ∧ grundwertNach2c 1000 (some 500) 600 = 600 ∧ grundwertNach2c 1000 (some 1000) 600 = 1000 ∧
-    grundwertNach2c 1000 none 600 = 1000 ∧ grundsaetze2cBeiVeraeusserung true = .ja ∧ grundsaetze2cBeiVeraeusserung false = .offen := by decide
+    grundwertNach2c 1000 (some 700) 600 = some 700 ∧ grundwertNach2c 1000 (some 500) 600 = some 600 ∧
+    grundwertNach2c 1000 (some 1000) 600 = some 1000 ∧ grundwertNach2c 1000 none 600 = some 1000 ∧
+    grundwertNach2c 1000 (some 700) 1000 = some 1000 ∧ grundwertNach2c 1000 (some 700) 1200 = none ∧
+    grundwertNach2c 1000 (some 1100) 1200 = some 1000 ∧ grundsaetze2cBeiVeraeusserung true = .ja ∧
+    grundsaetze2cBeiVeraeusserung false = .offen := by decide
 
 /-! ## § 13 Abs 3 Satz 3: rückwirkende Regelung -/
 
@@ -257,19 +274,24 @@ inductive Kostenart where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 13 Abs 8 lit b und c: Sanierungskosten sind Baukosten, Kosten der Sanierungskonzepte sonstige Kosten.
+/-- § 13 Abs 8 lit b und c: Bei zur Sanierung größeren Umfanges erworbenen Baulichkeiten sind Sanierungskosten Baukosten, Kosten
+    der Sanierungskonzepte sonstige Kosten; sonst sagt der Absatz nichts (`none`).
 
     @key p13/abs8/litb p13/abs8/litc -/
-def zuordnung8 : Sanierungsposten → Kostenart
-  | .sanierung => .bau
-  | .sanierungskonzept => .sonstige
+def zuordnung8 (zurSanierungErworben : Bool) (posten : Sanierungsposten) : Option Kostenart :=
+  if zurSanierungErworben then
+    some (match posten with
+      | .sanierung => .bau
+      | .sanierungskonzept => .sonstige)
+  else none
 
 theorem erwerb_vollstaendig (e b : Nat) : erwerbAufteilung true e b = some (min e b, e - min e b) ∧ min e b + (e - min e b) = e := by
   exact ⟨rfl, by omega⟩
 
 theorem sanierung_beispiele :
     erwerbAufteilung true 1000 400 = some (400, 600) ∧ erwerbAufteilung true 1000 2000 = some (1000, 0) ∧
-    erwerbAufteilung false 1000 400 = none ∧ zuordnung8 .sanierung = .bau ∧ zuordnung8 .sanierungskonzept = .sonstige := by decide
+    erwerbAufteilung false 1000 400 = none ∧ zuordnung8 true .sanierung = some .bau ∧
+    zuordnung8 true .sanierungskonzept = some .sonstige ∧ zuordnung8 false .sanierung = none := by decide
 
 /-! ## Beispiel -/
 

@@ -20,6 +20,8 @@ Zitate:
   * § 14d Abs 5 Satz 1 WGG: „Mit Abgabe der Erklärung gemäß § 15e Abs. 3 erwirbt der Mieter oder sonstige Nutzungsberechtigte bei erstmaliger Wohnungseigentumsbegründung einen Anspruch auf Übertragung aller der zum Zeitpunkt der Abrechnung nach § 19b nicht verbrauchten Erhaltungs- und Verbesserungsbeiträge im Ausmaß von 60 vH in die Rücklage gemäß § 31 WEG 2002. Bei nachträglichem Wohnungseigentumserwerb sind 60 vH der auf den jeweiligen Miet- oder sonstigen Nutzungsgegenstand entfallenden, zum Zeitpunkt der Abrechnung nach § 19c nicht verbrauchten Erhaltungs- und Verbesserungsbeiträge zahlungsmindernd zu berücksichtigen.“
   * § 14d Abs 5 Satz 2 WGG: „Soweit gegen die Abrechnungen gemäß § 19b (Schlussabrechnung bei nachträglicher Wohnungseigentumsbegründung) und § 19c (Zwischenabrechnung bei nachträglichem Wohnungseigentumserwerb) nicht binnen sechs Monaten ab Legung vom erwerbenden Mieter oder sonstigen Nutzungsberechtigten begründete Einwendungen gerichtlich erhoben werden, gelten die Abrechnung sowie die Höhe der in die Rücklage gemäß § 31 WEG 2002 zu übertragenden, nicht verbrauchten bzw. die Höhe der zahlungsmindernd zu berücksichtigenden Erhaltungs- und Verbesserungsbeiträge als endgültig geprüft und anerkannt.“
 * **§ 39 Abs 19 Satz 1 WGG:** „Die bis zum 31. Dezember 1993 gemäß § 14 Abs. 1 Z 5 im Entgelt angerechneten Beträge gelten mit 1. Jänner 1994 als zu diesem Zeitpunkt eingehobene, aber nicht rückzahlbare Erhaltungs- und Verbesserungsbeiträge nach § 14d.“
+* **§ 39 Abs 19 Satz 2 WGG:** „Die für den Monat Dezember 1993 zulässigen Beträge zur Bildung einer Rückstellung zur ordnungsgemäßen Erhaltung und für in absehbarer Zeit vorzunehmende nützliche Verbesserungen gemäß § 14 Abs. 1 Z 5 und § 39 Abs. 8 gelten ab 1. Jänner 1994 als vorgeschriebene und nicht rückzahlbare Erhaltungs- und Verbesserungsbeiträge.“
+* **§ 39 Abs 19 Satz 3 WGG:** „Gleiches gilt für Vereinbarungen oder gerichtliche Entscheidungen gemäß § 14 Abs. 2 bis 5 für den vereinbarten oder festgesetzten Erhöhungsbeitrag, jedoch nur auf die Dauer des Erhöhungszeitraumes.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -46,6 +48,10 @@ Zu früheren Fassungen des § 14d, hier nicht gerechnet: **RS0133334** (Anwendun
 * **Sechs Monate (`einwendungsfrist_grenzen`):** Ohne rechtzeitige Einwendung gelten Abrechnung und Betrag als anerkannt.
 
 **Annahmen:** Geld in Cent, abgerundet. Abs 1a und 3 bis 5 gelten idF BGBl. I Nr. 157/2015 seit 1. Jänner 2016 (Art. 4 Abs 1q); Abs 5 idF 157/2015 nach § 39 Abs 34 nur bei Antrag oder Angebot nach dem 31. Dezember 2015 (`WGG.Eigentum.evbAnrechnung`) und idF 85/2019 auch auf schon anhängige Verfahren (§ 39 Abs 36 Satz 3). Die Übertragung in die Rücklage rechnet das Modell ohne diese Zeitprüfung: Der Aufrufer prüft sie. § 39 Abs 33 (Rückerstattung der bis 30. Juni 2016 eingehobenen Beiträge) ist in `WGG.Entgelt` (RS0133453) berücksichtigt.
+
+## Mutationstest
+
+`tools/mutiere.py -j 1`, 22. Dezember 2026, nur die nach dem Review geänderten Definitionen (`anerkannt`, `rueckzahlbar39Abs19`): 13 gültig, 13 getötet, 0 überlebt.
 
 ## Nicht modelliert
 
@@ -76,7 +82,8 @@ def einhebungspflicht (abbruchBewilligt abbruchAufgetragen : Bool) : Wertung :=
 
 /-- § 14d Abs 1 Satz 2 mit Abs 1a Satz 1: Kosten in Cent: die Arbeiten, bei Kapitaleinsatz Verzinsung und Geldbeschaffung, die
     Beiträge zur Rücklage nach § 31 Abs 1 WEG 2002, soweit angemessen und der Erhaltung und Verbesserung gewidmet, und die für den
-    Energieausweis des gesamten Gebäudes als Vermieter aufgewendeten Beträge.
+    Energieausweis des gesamten Gebäudes als Vermieter aufgewendeten Beträge. Annahme: Bei Wohnungseigentum, das vor dem 1. Jänner
+    2007 begründet wurde, gilt Abs 1a erst ab diesem Tag (§ 39 Abs 31 lit a).
 
     @key p14d/abs1/satz2 p14d/abs1a/satz1 -/
 def erhaltungskosten (arbeitenCent : Nat) (kapitalVerwendet : Bool) (zinsenCent beschaffungCent ruecklagenbeitragCent : Nat)
@@ -99,13 +106,20 @@ theorem kosten_mit_kapital :
     @key p14d/abs4/satz2 -/
 def rueckforderungsberechtigt (mieterBeiFaelligkeit : Bool) : Wertung := if mieterBeiFaelligkeit then .ja else .offen
 
-/-- § 39 Abs 19: Beträge, die bis zum 31. Dezember 1993 angerechnet wurden, gelten als nicht rückzahlbare Beiträge; für spätere
-    sagt der Satz nichts. -/
-def rueckzahlbar39Abs19 (angerechnetAm : Datum) : Wertung := if Datum.le angerechnetAm ⟨1993, 12, 31⟩ then .nein else .offen
+/-- § 39 Abs 19: Nicht rückzahlbar sind die bis zum 31. Dezember 1993 angerechneten Beträge (Satz 1) und die ab 1. Jänner 1994 als
+    vorgeschrieben geltenden (`wieDezember1993`); für andere sagt der Absatz nichts.
+
+    Lesart zu `wieDezember1993`: Ein ab 1994 eingehobener Betrag ist nicht rückzahlbar, soweit er dem für Dezember 1993 zulässigen
+    Rückstellungsbetrag (Satz 2) oder dem nach § 14 Abs 2 bis 5 vereinbarten oder festgesetzten Erhöhungsbeitrag während des
+    Erhöhungszeitraums (Satz 3) entspricht. Gegenlesart: Die Sätze 2 und 3 ordnen nur die Überleitung der Einhebung an und lassen
+    spätere Einhebungen beim Rückzahlungsrecht des § 14d. Ob der Betrag dazu gehört, ist Eingabe. -/
+def rueckzahlbar39Abs19 (angerechnetAm : Datum) (wieDezember1993 : Bool) : Wertung :=
+  if Datum.le angerechnetAm ⟨1993, 12, 31⟩ || wieDezember1993 then .nein else .offen
 
 theorem rueckforderung_grenzen :
-    rueckforderungsberechtigt true = .ja ∧ rueckforderungsberechtigt false = .offen ∧ rueckzahlbar39Abs19 ⟨1993, 12, 31⟩ = .nein ∧
-    rueckzahlbar39Abs19 ⟨1994, 1, 1⟩ = .offen := by decide
+    rueckforderungsberechtigt true = .ja ∧ rueckforderungsberechtigt false = .offen ∧
+    rueckzahlbar39Abs19 ⟨1993, 12, 31⟩ false = .nein ∧ rueckzahlbar39Abs19 ⟨1994, 1, 1⟩ false = .offen ∧
+    rueckzahlbar39Abs19 ⟨1994, 1, 1⟩ true = .nein := by decide
 
 /-! ## § 14d Abs 5: Übertragung in die Rücklage und Einwendungen -/
 
@@ -127,19 +141,29 @@ theorem uebertragung_sechzig :
     @key p14d/abs5/satz2 -/
 def einwendungsEnde (k : Fristkalender) (legung : Datum) : Ende := endeZpoOderZivil k (Datum.plusMonate legung 6)
 
-/-- § 14d Abs 5 Satz 2: Gelten Abrechnung und Betrag als endgültig geprüft und anerkannt? Ja, wenn die Frist abgelaufen ist und
-    nicht rechtzeitig begründete Einwendungen gerichtlich erhoben wurden (`einwendung`: Tag der Erhebung, `none`: keine). Ist die
-    Frist noch offen oder streitig, offen. -/
-def anerkannt (k : Fristkalender) (legung : Datum) (einwendung : Option Datum) (heute : Datum) : Wertung :=
+/-- § 14d Abs 5 Satz 2: Gelten Abrechnung und Betrag als endgültig geprüft und anerkannt? ‚Soweit‘ nicht binnen der Frist
+    begründete Einwendungen gerichtlich erhoben werden: Die Eingaben betreffen den geprüften Teil; für nicht angefochtene Teile ist
+    `einwendung` `none`. `einwendung` ist der Tag der gerichtlichen Erhebung, `begruendet` die Wertung darüber. Vor Fristablauf ist
+    nichts anerkannt; ob die Frist abgelaufen oder die Erhebung rechtzeitig ist, kann offen sein.
+
+    § 39 Abs 31 lit b verlängert die Frist des § 19 Abs 1 letzter Satz (`WGG.Jahresabrechnung`) für die Schlussabrechnung bis
+    31. Dezember 2006 (zu legen bis 30. Juni 2007). Diesen Absatz trifft das nicht: Er gilt idF BGBl. I Nr. 157/2015 nach § 39
+    Abs 34 nur für Anträge und Angebote nach dem 31. Dezember 2015. Deshalb hat die Funktion keine verlängerte Frist. -/
+def anerkannt (k : Fristkalender) (legung : Datum) (einwendung : Option Datum) (begruendet : Wertung) (heute : Datum) : Wertung :=
+  let ende := einwendungsEnde k legung
+  let abgelaufen := Wertung.nicht (ende.rechtzeitig (Datum.toTag heute))
   match einwendung with
-  | some e => Wertung.nicht ((einwendungsEnde k legung).rechtzeitig (Datum.toTag e))
-  | none => Wertung.nicht ((einwendungsEnde k legung).rechtzeitig (Datum.toTag heute))
+  | none => abgelaufen
+  | some e => Wertung.und abgelaufen (Wertung.nicht (Wertung.und (ende.rechtzeitig (Datum.toTag e)) begruendet))
 
 theorem einwendungsfrist_grenzen :
     (einwendungsEnde argKalender ⟨2026, 3, 2⟩).rechtzeitig (Datum.toTag ⟨2026, 9, 2⟩) = .ja ∧
-    anerkannt argKalender ⟨2026, 3, 2⟩ none ⟨2026, 9, 2⟩ = .nein ∧
-    anerkannt argKalender ⟨2026, 3, 2⟩ none ⟨2026, 9, 3⟩ = .ja ∧
-    anerkannt argKalender ⟨2026, 3, 2⟩ (some ⟨2026, 9, 2⟩) ⟨2026, 12, 1⟩ = .nein ∧
-    anerkannt argKalender ⟨2026, 3, 2⟩ (some ⟨2026, 9, 3⟩) ⟨2026, 12, 1⟩ = .ja := by decide +kernel
+    anerkannt argKalender ⟨2026, 3, 2⟩ none .offen ⟨2026, 9, 2⟩ = .nein ∧
+    anerkannt argKalender ⟨2026, 3, 2⟩ none .offen ⟨2026, 9, 3⟩ = .ja ∧
+    anerkannt argKalender ⟨2026, 3, 2⟩ (some ⟨2026, 9, 2⟩) .ja ⟨2026, 12, 1⟩ = .nein ∧
+    anerkannt argKalender ⟨2026, 3, 2⟩ (some ⟨2026, 9, 2⟩) .nein ⟨2026, 12, 1⟩ = .ja ∧
+    anerkannt argKalender ⟨2026, 3, 2⟩ (some ⟨2026, 9, 2⟩) .offen ⟨2026, 12, 1⟩ = .offen ∧
+    anerkannt argKalender ⟨2026, 3, 2⟩ (some ⟨2026, 9, 3⟩) .ja ⟨2026, 12, 1⟩ = .ja ∧
+    anerkannt argKalender ⟨2026, 3, 2⟩ (some ⟨2026, 9, 2⟩) .nein ⟨2026, 9, 2⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.WGG.EvbPflicht

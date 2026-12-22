@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.WGG.EvbPflicht
 
 /-!
 # Entgelt der gemeinnützigen Bauvereinigung (§§ 13, 14, 14d WGG)
@@ -139,7 +140,13 @@ Abgefragt: `ris.py judikatur "WGG §14"` und `"WGG §14d"` (Justiz). Nur was im 
 **Annahmen:** (1) Geld in Cent, Flächen in ganzen Quadratmetern (Bruchteile nicht modelliert).
 (2) „Jahre seit Erstbezug“ sind vollendete Jahre; das „n-te Jahr“ des Gesetzes ist das Jahr nach `n - 1` vollendeten Jahren (§ 14d Abs 2, ErläutRV 895 BlgNR XXV. GP). Der Stichtag „genau fünf Jahre“ ohne einen weiteren Tag ist nicht eigens modelliert. (3) Ganzzahlige Division rundet ab; die Höchstbeträge
 sind damit höchstens einen Cent zu niedrig. (4) § 13 Abs 4a und 4b gelten nur für Mietverträge nach dem 31. Dezember 2015
-(Art 4 Abs 1q, siehe `WGG.AnwendungSchlussbestimmung`). (5) Die Verweise des § 20 auf das MRG stehen in `WGG.Mietrecht`.
+(Art 4 Abs 1q, siehe `WGG.AnwendungSchlussbestimmung`). (5) Die Verweise des § 20 auf das MRG stehen in `WGG.Mietrecht`. (6) Bei Baulichkeiten aus der Zeit vor dem WGG bleiben nach § 39 Abs 8 Z 4 entgeltsenkende frühere Berechnungen
+unberührt und bei Baulichkeiten nach § 39 Abs 18 gelten für Z 1 und 3 die Werte nach der Schillingeröffnungsbilanz (Abs 18 Z 1): Die Beträge sind so eingegeben. Verwaltungsvereinigungen: die Hälfte der
+Rücklage (§ 39 Abs 3 Satz 3, `ruecklageHoechst`).
+
+## Mutationstest
+
+`tools/mutiere.py -j 1`, 22. Dezember 2026, nur die nach dem Review geänderten Definitionen (`ruecklageHoechst`, `ruecklageZulaessig`, `evbRueckerstattungFaellig`, `evbTabelle2026`, `EvbGrenzen.stand2026`): 96 gültig, 94 getötet, 2 überlebt (gleichwertig: ein anderer Tag im selben Jahr ändert den Vergleich mit dem 31. Dezember 1993 nicht).
 
 ## Nicht modelliert
 
@@ -191,6 +198,11 @@ theorem kostendeckung_angemessen_iff (e r : Nat) :
 /-- Die Bestandteile des Entgelts nach § 14 Abs 1 Z 1 bis 8, in Cent je Monat (ohne Umsatzsteuer,
     Z 9).
 
+    Annahmen zu § 39 bei Baulichkeiten aus der Zeit vor dem WGG: Zulässige Berechnungen nach dem früheren Gemeinnützigkeitsrecht, die
+    das Entgelt gesenkt haben, bleiben unberührt (Abs 8 Z 4; die Beträge sind schon so gerechnet). Bei Baulichkeiten nach Abs 18
+    (Schillingeröffnungsbilanz, Zinsstopp) sind den Beträgen nach Z 1 und 3 die nach jener Bilanz anzusetzenden Werte zugrunde
+    gelegt (Abs 18 Z 1).
+
     @key p14/abs1/satz4 p14/abs1/z2 p14/abs1/z4 p14/abs1/z5 p14/abs1/z6 p14/abs1/z7 -/
 structure Bestandteile where
   /-- Z 1: Absetzung für Abnützung oder Tilgung. -/
@@ -219,20 +231,27 @@ def Bestandteile.summeZ1bis5 (b : Bestandteile) : Nat :=
 def Bestandteile.summeZ1bis3 (b : Bestandteile) : Nat :=
   b.abnuetzung + b.fremdzins + b.eigenzins
 
-/-- § 14 Abs 1 Z 8: Höchstbetrag der Rücklagen, 2 vH der Beträge aus Z 1 bis 5.
+/-- § 14 Abs 1 Z 8: Höchstbetrag der Rücklagen, 2 vH der Beträge aus Z 1 bis 5. Gemeinnützige Verwaltungsvereinigungen
+    (§ 39 Abs 3) dürfen höchstens die Hälfte dieses Höchstausmaßes verrechnen (§ 39 Abs 3 Satz 3; abgerundet).
 
     Bei Baulichkeiten nach § 39 Abs 8 ist Z 8 nicht anwendbar (`abs1Z1Z2Z8Anwendbar`).
 
     @key p14/abs1/z8 -/
-def ruecklageHoechst (b : Bestandteile) : Nat := b.summeZ1bis5 * 2 / 100
+def ruecklageHoechst (b : Bestandteile) (verwaltungsvereinigung : Bool) : Nat :=
+  if verwaltungsvereinigung then b.summeZ1bis5 * 2 / 100 / 2 else b.summeZ1bis5 * 2 / 100
 
-/-- § 14 Abs 1 Z 8: Ist die Rücklage im Rahmen von 2 vH? -/
-def ruecklageZulaessig (b : Bestandteile) : Bool := b.ruecklage ≤ ruecklageHoechst b
+/-- § 14 Abs 1 Z 8 mit § 39 Abs 3 Satz 3: Ist die Rücklage im Rahmen des Höchstbetrags? -/
+def ruecklageZulaessig (b : Bestandteile) (verwaltungsvereinigung : Bool) : Bool :=
+  b.ruecklage ≤ ruecklageHoechst b verwaltungsvereinigung
 
 theorem ruecklage_zulaessig_iff (b : Bestandteile) :
-    ruecklageZulaessig b = true ↔ b.ruecklage ≤ b.summeZ1bis5 * 2 / 100 := by
+    ruecklageZulaessig b false = true ↔ b.ruecklage ≤ b.summeZ1bis5 * 2 / 100 := by
   unfold ruecklageZulaessig ruecklageHoechst
   exact decide_eq_true_iff
+
+/-- Die Verwaltungsvereinigung darf nie mehr als die Hälfte verrechnen. -/
+theorem verwaltungsvereinigung_haelfte (b : Bestandteile) : 2 * ruecklageHoechst b true ≤ ruecklageHoechst b false := by
+  simp only [ruecklageHoechst, ite_true, Bool.false_eq_true, ite_false]; omega
 
 /-- § 14 Abs 1 Z 9: Entgelt samt Umsatzsteuer (`ustProzent` ist Parameter, ganzzahlig abgerundet).
 
@@ -337,11 +356,14 @@ def evbZulaessig (g : EvbGrenzen) (jahre flaecheM2 verlangt : Nat) : Bool :=
 
 /-- § 14d Abs 4 und RS0133453: Fristablauf nach 20 Kalenderjahren ab der Einhebung. Modellannahme: das
     Einhebungsjahr zählt als erstes Jahr, die Rückerstattung ist ab `einhebung + 20` fällig, wenn der
-    Betrag bis dahin nicht verwendet wurde.
+    Betrag bis dahin nicht verwendet wurde. Nicht rückzahlbare Beträge nach § 39 Abs 19 (vor 1994 eingehobene und nach den Sätzen 2
+    und 3 fortgeschriebene, `wieDezember1993`; die Lesart steht bei `EvbPflicht.rueckzahlbar39Abs19`) werden nie fällig; das rechnet
+    dieselbe Funktion (das Jahr zählt mit seinem 31. Dezember).
 
     @key p14d/abs4/satz1 -/
-def evbRueckerstattungFaellig (einhebungsjahr heute : Nat) (verwendet : Bool) : Bool :=
-  !verwendet && einhebungsjahr + 20 ≤ heute
+def evbRueckerstattungFaellig (einhebungsjahr heute : Nat) (verwendet wieDezember1993 : Bool) : Bool :=
+  !verwendet && decide (EvbPflicht.rueckzahlbar39Abs19 ⟨einhebungsjahr, 12, 31⟩ wieDezember1993 ≠ .nein) &&
+    decide (einhebungsjahr + 20 ≤ heute)
 
 /-! ## § 14 Abs 7a: Deckel nach vollständiger Tilgung (Auslaufannuität) -/
 
@@ -392,8 +414,8 @@ theorem befristet_nach_umwandlung (h : Nat) :
 /-- § 13 Abs 4b Satz 1: unwirksam ist die Vereinbarung nur insoweit, als sie den Höchstbetrag
     überschreitet.
 
-    Annahme: Mietvertrag nach dem 31. Dezember 2015 geschlossen (Art 4 Abs 1q); für ältere Verträge gilt die Neuregelung nicht,
-    den Vertragstag prüft `WGG.AnwendungSchlussbestimmung.befristeterHoechstbetrag1q`.
+    Annahme bei Anwendung auf § 13 Abs 4b: Mietvertrag nach dem 31. Dezember 2015 geschlossen (Art 4 Abs 1q); für ältere Verträge
+    gilt die Neuregelung nicht, den Vertragstag prüft `WGG.AnwendungSchlussbestimmung.befristeterHoechstbetrag1q`.
 
     @key p13/abs4b/satz1 -/
 def unwirksamerTeil (vereinbart hoechst : Nat) : Nat := vereinbart - hoechst
@@ -409,8 +431,8 @@ theorem wirksamer_teil_le (v h : Nat) : v - unwirksamerTeil v h ≤ h := by
     modelliert). Befristet: mindestens bis sechs Monate nach Auflösung oder Umwandlung
     (`monateBisAufloesung`, vom selben Beginn gerechnet).
 
-    Annahme: Mietvertrag nach dem 31. Dezember 2015 geschlossen (Art 4 Abs 1q); für ältere Verträge gilt die Neuregelung nicht,
-    den Vertragstag prüft `WGG.AnwendungSchlussbestimmung.befristeterHoechstbetrag1q`.
+    Annahme bei Anwendung auf § 13 Abs 4b: Mietvertrag nach dem 31. Dezember 2015 geschlossen (Art 4 Abs 1q); für ältere Verträge
+    gilt die Neuregelung nicht, den Vertragstag prüft `WGG.AnwendungSchlussbestimmung.befristeterHoechstbetrag1q`.
 
     @key p13/abs4b/satz2 p13/abs4b/satz3 -/
 def geltendmachungMonate (befristet : Bool) (monateBisAufloesung : Nat) : Nat :=
@@ -419,8 +441,8 @@ def geltendmachungMonate (befristet : Bool) (monateBisAufloesung : Nat) : Nat :=
 /-- Verjährungsfrist in Monaten: bei befristeten Verhältnissen zehn Jahre, sonst nicht geregelt
     (`none`).
 
-    Annahme: Mietvertrag nach dem 31. Dezember 2015 geschlossen (Art 4 Abs 1q); für ältere Verträge gilt die Neuregelung nicht,
-    den Vertragstag prüft `WGG.AnwendungSchlussbestimmung.befristeterHoechstbetrag1q`.
+    Annahme bei Anwendung auf § 13 Abs 4b: Mietvertrag nach dem 31. Dezember 2015 geschlossen (Art 4 Abs 1q); für ältere Verträge
+    gilt die Neuregelung nicht, den Vertragstag prüft `WGG.AnwendungSchlussbestimmung.befristeterHoechstbetrag1q`.
 
     @key p13/abs4b/satz3 -/
 def verjaehrungMonate (befristet : Bool) : Option Nat :=
@@ -499,6 +521,16 @@ example : evbMonat {} 17 70 = 8960 ∧ evbZulaessig {} 17 70 8960 = true ∧
 example : evbSatzVerband2026 0 = 61 ∧ evbSatzVerband2026 4 = 61 ∧ evbSatzVerband2026 5 = 68 ∧
     evbSatzVerband2026 17 = 155 ∧ evbSatzVerband2026 29 = 241 ∧ evbSatzVerband2026 50 = 241 := by decide
 
+/-- Abschrift-Kontrolle der Tabelle (keine Rechtsregel): die ersten fünf Werte sind 61, ab dem fünften Jahr steigt sie in Schritten
+    von 7,210 Cent, kaufmännisch gerundet; die Veröffentlichung spricht seit 2024 von interpolierten Zwischenstufen. -/
+theorem evb_tabelle_abschrift :
+    evbTabelle2026.take 5 = [61, 61, 61, 61, 61] ∧
+    evbTabelle2026.drop 4 = (List.range 26).map (fun k => (61000 + 7210 * k + 500) / 1000) := by decide
+
+/-- Ausgangs- und Höchstbetrag des Jahres 2026 sind die erste und die letzte Zeile der Tabelle. -/
+theorem stand2026_aus_tabelle :
+    EvbGrenzen.stand2026 = ⟨evbTabelle2026.getD 0 0, evbTabelle2026.getD 29 0⟩ := by decide
+
 /-- Die Rechnung des Modells aus dem gerundeten Ausgangsbetrag (61 und 241 Cent) weicht von der Tabelle des
     Verbands für die ersten 40 Jahre um höchstens zwei Cent ab; der Verband rechnet mit dem ungerundeten
     Ausgangsbetrag. -/
@@ -513,8 +545,10 @@ example : eigenzinsHoechstBp 200 = 350 ∧ eigenzinsHoechstBp 450 = 350 ∧ eige
     eigenzinsHoechstBp 800 = 500 := by decide
 
 /-- Rücklage: Z 1 bis 5 gleich 100 Euro, Rücklage 2 Euro zulässig, 3 Euro nicht. -/
-example : ruecklageZulaessig { abnuetzung := 6000, fremdzins := 2000, evb := 2000, ruecklage := 200 } = true ∧
-    ruecklageZulaessig { abnuetzung := 6000, fremdzins := 2000, evb := 2000, ruecklage := 300 } = false := by
+example : ruecklageZulaessig { abnuetzung := 6000, fremdzins := 2000, evb := 2000, ruecklage := 200 } false = true ∧
+    ruecklageZulaessig { abnuetzung := 6000, fremdzins := 2000, evb := 2000, ruecklage := 300 } false = false ∧
+    ruecklageZulaessig { abnuetzung := 6000, fremdzins := 2000, evb := 2000, ruecklage := 100 } true = true ∧
+    ruecklageZulaessig { abnuetzung := 6000, fremdzins := 2000, evb := 2000, ruecklage := 101 } true = false := by
   decide
 
 /-- Deckel nach Tilgung (Nominalbetrag): 70 m² × 1,75 Euro = 122,50 Euro; 120 Euro halten ihn ein, 130
@@ -539,9 +573,9 @@ example : geltendmachungMonate false 0 = 36 ∧ geltendmachungMonate true 24 = 3
 
 /-- Rückerstattung nicht verbrauchter Beiträge: eingehoben 2005, bis 2026 nicht verwendet: fällig; in
     Verwendung oder zu früh: nicht fällig. -/
-example : evbRueckerstattungFaellig 2005 2026 false = true ∧
-    evbRueckerstattungFaellig 2005 2026 true = false ∧
-    evbRueckerstattungFaellig 2010 2026 false = false := by decide
+example : evbRueckerstattungFaellig 2005 2026 false false = true ∧
+    evbRueckerstattungFaellig 2005 2026 true false = false ∧
+    evbRueckerstattungFaellig 2010 2026 false false = false := by decide
 
 /-- Summen der Ziffern, Umsatzsteuer und Eigenmittelzins mit unterscheidbaren Werten. -/
 theorem summen_beispiele :
@@ -551,7 +585,9 @@ theorem summen_beispiele :
 
 /-- Grenzwerte: die Frist von zwanzig Jahren und die Deckel nach vollständiger Tilgung, beidseitig. -/
 theorem entgelt_grenzwerte :
-    evbRueckerstattungFaellig 2006 2026 false = true ∧ evbRueckerstattungFaellig 2007 2026 false = false ∧
+    evbRueckerstattungFaellig 2006 2026 false false = true ∧ evbRueckerstattungFaellig 2007 2026 false false = false ∧
+    evbRueckerstattungFaellig 1993 2026 false false = false ∧ evbRueckerstattungFaellig 1994 2026 false false = true ∧
+    evbRueckerstattungFaellig 1994 2026 false true = false ∧
     auslaufDeckelEingehalten deckelAuslaufCent true 100 { abnuetzung := 17500 } = some true ∧
     auslaufDeckelEingehalten deckelAuslaufCent true 100 { abnuetzung := 17501 } = some false ∧
     auslaufDeckelEingehalten deckelAuslaufCent2026 true 100 { abnuetzung := 21200 } = some true ∧

@@ -80,7 +80,8 @@ außerdem in der Abfrage zu § 17:
 * **OGH RS0105000** (`ECLI:AT:OGH0002:1994:RS0105000`): seit 1. März 1991 kommt es auf die Errichtung durch eine gemeinnützige
   Bauvereinigung im eigenen Namen an (`abs1Anwendbar`).
 * **OGH RS0133811** (`ECLI:AT:OGH0002:2021:RS0133811`): wendet im Fall des § 14 Abs 2 MRG § 46 Abs 2 MRG mit § 13 Abs 6 WGG an
-  (spricht dafür, lit c nur auf die Ausnahmen zu beziehen; nicht als Entscheidung dieser Frage gewertet).
+  (spricht dafür, lit c nur auf die Ausnahmen zu beziehen; nicht als Entscheidung dieser Frage gewertet). Das Modell liest lit c so
+  (`mrgGeltung`: außerhalb der Ausnahmen gelten die §§ 12 bis 14 MRG), mit den dort genannten Gründen und der Gegenlesart.
 * **OGH RS0111649** (`ECLI:AT:OGH0002:1999:RS0111649`): Abs 1 klärt, welche Normen des WGG welche des MRG verdrängen.
 * **OGH RS0111651** (`ECLI:AT:OGH0002:1999:RS0111651`), zu früherer Fassung der Z 2 (vor Z 2a): bei Wohnungseigentum blieben
   bestehende Mietverhältnisse den §§ 14 bis 22 WGG unterworfen; die geltende Z 2a sagt das Gegenteil für ihre Fälle.
@@ -158,7 +159,13 @@ Zur Mindestbefristung (lit c) wurde keine Rechtsprechung gefunden.
 Mindestbefristung zu; das Modell nimmt an, dass damit auch die Mindestdauer des § 29 MRG für diese Verträge
 entfällt (sonst blieben die Ausnahmen leer). (1) Die Lage nach § 20 Abs 1 ist ein Parameter (`Lage`); ob mehrere Ziffern zugleich
 zutreffen, ist nicht modelliert. (2) Cent, ganze Jahre, Abschreibung abgerundet. (3) Die Laufzeit der
-Förderung (Z 1 lit b) ist Parameter in ganzen Jahren, mindestens 1.
+Förderung (Z 1 lit b) ist Parameter in ganzen Jahren, mindestens 1. (4) `ersatz` rechnet Beendigungen nach dem 28. Februar 2011;
+frühere nicht (Art 5 Abs 3 Z 1 lit c BGBl. Nr. 68/1991: `WGG.UebergangNovellen`). Die Regeln zu Anzeige und Verbesserung (Z 4, 4a) gelten bei
+Auflösung nach dem 30. September 2006 (§ 39 Abs 29).
+
+## Mutationstest
+
+`tools/mutiere.py -j 1`, 22. Dezember 2026, nur die nach dem Review geänderten Definitionen (`ersatzVoraussetzungen`, `mrgGeltung`, `mrgNachLitAB`): 13 gültig, 12 getötet, 1 überlebt (gleichwertig: vertauschte Argumente von `Wertung.und`).
 
 ## Nicht modelliert
 
@@ -274,7 +281,7 @@ inductive Frist where
 
 /-- § 20 Abs 5 Z 4: 14 Tage bei einvernehmlicher Auflösung (ab Abschluss) und bei Kündigung durch den
     Mieter (ab Zustellung); sonst zwei Monate ab Rechtskraft des Räumungstitels (oder früher bei
-    Zurückstellung).
+    Zurückstellung). Annahme: Das Verhältnis wird nach dem 30. September 2006 aufgelöst (§ 39 Abs 29).
 
     @key p20/abs5/z4/satz1 p20/abs5/z4/lita p20/abs5/z4/litb p20/abs5/z4/litc -/
 def anzeigefrist : Aufloesung → Frist
@@ -304,8 +311,9 @@ def Aufwand.jahre : Aufwand → Nat
 
 /-- § 20 Abs 5 Z 1: Ersatz in Cent: Aufwand, vermindert um die Abschreibung je vollendetem Jahr. Kein
     Anspruch (0), wenn die Aufwendungen vor mehr als zwanzig Jahren vor Beendigung gemacht wurden. Annahme: Beendigung nach dem
-    30. September 2006 (§ 39 Abs 29; damit liegen alle Aufwendungen der letzten zwanzig Jahre nach dem 1. März 1991,
-    Art 5 Abs 3 BGBl. Nr. 68/1991).
+    28. Februar 2011. Erst dann liegt keine Aufwendung der letzten zwanzig Jahre vor dem 1. März 1991; für ungeförderte Aufwendungen
+    nach dem 1. Jänner 1982 und vor dem 1. März 1991 gilt nach Art 5 Abs 3 Z 1 lit c BGBl. Nr. 68/1991 ein Zwanzigstel ohne
+    Rechnungserfordernis (`UebergangNovellen.ersatzregel1991`), auch wo sonst ein Zehntel gälte.
 
     @key p20/abs5/z1/satz1 p20/abs5/z1/satz2 -/
 def ersatz (aufwandCent : Nat) (art : Aufwand) (jahreSeitAufwand : Nat) : Nat :=
@@ -351,37 +359,51 @@ def mrgNachLitAB : MrgBestimmung → Geltung
   | .p15 | .p37bis40 | .p46 => .nachMassgabe
   | _ => .gilt
 
-/-- § 20 Abs 1 Z 1 und 2: Geltung für die Lage des Gegenstands. Z 2 ordnet nur die lit a und b an. In Z 1 schließt lit c die §§ 12
-    bis 14 MRG ‚abweichend von lit. b‘ aus; ob das nur die Verträge der Ausnahmen aa) bis ee) betrifft oder alle, sagt der
-    Wortlaut nicht (ohne Ausnahme: offen; mit Ausnahme stimmen beide Lesarten überein). Für die übrigen Lagen (Verweise nur
-    sinngemäß oder auf § 1 MRG) offen.
+/-- § 20 Abs 1 Z 1 bis 3: Geltung für die Lage des Gegenstands. Z 2 ordnet die lit a und b an, der Schlussteil der Z 3 ‚§§ 15h bis
+    20 Abs. 1 Z 1 lit. b‘ sinngemäß, also ebenfalls die lit a und b (nicht die lit c); diese Lage wird deshalb wie Z 2 gerechnet
+    (‚sinngemäß‘). Z 1 lit c schließt die §§ 12 bis 14 MRG ‚abweichend von lit. b‘ aus.
+
+    Lesart zu lit c: Der Ausschluss trifft nur die Verträge der Ausnahmen aa) bis ee); sonst gelten die §§ 12 bis 14 MRG (lit b).
+    Gründe: Träfe er alle Verträge, wäre die Nennung der §§ 11 bis 14 in lit b ohne Inhalt (§ 11 ist dort ausgenommen), und § 20
+    Abs 4 setzt bei Genossenschaften den Eintritt nach § 12 oder § 14 MRG voraus. Gegenlesart: lit c steht neben lit b als eigene
+    Abweichung und nimmt die §§ 12 bis 14 MRG für jeden Vertrag aus; der Satzbau allein schließt das nicht aus. RS0133811 wendet
+    § 14 Abs 2 MRG an, entscheidet die Frage aber nicht ausdrücklich.
+
+    In den Lagen Z 2a (Verweis auf § 1 MRG) und Z 2b (die in Z 3 genannten Bestimmungen dieses Bundesgesetzes, nicht des MRG) offen.
 
     @key p20/abs1/z1/litc/satz1 p20/abs1/z2 -/
 def mrgGeltung (lage : Lage) (ausnahme : Option Ausnahme) (b : MrgBestimmung) : Geltung :=
   match lage with
   | .eigentumBauvereinigung =>
-      if b = .p12bis14 then (match ausnahme with | some _ => .giltNicht | none => .offen) else mrgNachLitAB b
-  | .wohnungseigentumBauvereinigung => mrgNachLitAB b
+      if b = .p12bis14 ∧ ausnahme.isSome then .giltNicht else mrgNachLitAB b
+  | .wohnungseigentumBauvereinigung | .eigentumsuebergang => mrgNachLitAB b
   | _ => .offen
 
 theorem mrg_geltung_beispiele :
     mrgGeltung .eigentumBauvereinigung none .p16b = .gilt ∧ mrgGeltung .eigentumBauvereinigung none .p17bis18b = .giltNicht ∧
     mrgGeltung .eigentumBauvereinigung none .p37bis40 = .nachMassgabe ∧ mrgGeltung .eigentumBauvereinigung none .p46 = .nachMassgabe ∧
-    mrgGeltung .eigentumBauvereinigung none .p12bis14 = .offen ∧
+    mrgGeltung .eigentumBauvereinigung none .p12bis14 = .gilt ∧
     mrgGeltung .eigentumBauvereinigung (some .sanierung) .p12bis14 = .giltNicht ∧
+    mrgGeltung .eigentumBauvereinigung (some .sanierung) .p16b = .gilt ∧
     mrgGeltung .wohnungseigentumBauvereinigung (some .sanierung) .p12bis14 = .gilt ∧
-    mrgGeltung .eigentumsuebergang none .p16b = .offen ∧
+    mrgGeltung .eigentumsuebergang none .p16b = .gilt ∧
+    mrgGeltung .eigentumsuebergang (some .sanierung) .p12bis14 = .gilt ∧
+    mrgGeltung .eigentumsuebergang none .p17bis18b = .giltNicht ∧
+    mrgGeltung .sonstNachtraeglichWE none .p16b = .offen ∧ mrgGeltung .eigentumZugunstenMieter none .p16b = .offen ∧
     abs1Anwendbar true true false true = .ja ∧ abs1Anwendbar true true false false = .offen ∧
     abs1Anwendbar false true true false = .offen ∧ abs1Anwendbar true false true false = .offen := by decide
 
 /-! ## § 20 Abs 5: Voraussetzungen, Ausschluss und Verbesserung der Anzeige -/
 
-/-- § 20 Abs 5 Satz 1: Anspruch dem Grunde nach bei Aufwendungen der letzten zwanzig Jahre zur wesentlichen Verbesserung
-    (§ 9 MRG), die über die Nutzungsdauer hinaus wirksam und von Nutzen sind.
+/-- § 20 Abs 5 Satz 1: Anspruch dem Grunde nach bei Aufwendungen der letzten zwanzig Jahre in der überlassenen Wohnung zur
+    wesentlichen Verbesserung (§ 9 MRG), die über die Nutzungsdauer hinaus wirksam und von Nutzen sind. Für anderes als eine
+    Wohnung sagt der Satz nichts (offen).
 
     @key p20/abs5/satz1 -/
-def ersatzVoraussetzungen (jahreSeitAufwand : Nat) (wesentlicheVerbesserung wirksamUndNuetzlich : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (jahreSeitAufwand ≤ 20)) (Wertung.und wesentlicheVerbesserung wirksamUndNuetzlich)
+def ersatzVoraussetzungen (wohnung : Bool) (jahreSeitAufwand : Nat) (wesentlicheVerbesserung wirksamUndNuetzlich : Wertung) : Wertung :=
+  if wohnung then
+    Wertung.und (Wertung.ofBool (jahreSeitAufwand ≤ 20)) (Wertung.und wesentlicheVerbesserung wirksamUndNuetzlich)
+  else .offen
 
 /-- Art der Verbesserung nach § 20 Abs 5 Z 2. -/
 inductive Verbesserungsart where
@@ -411,7 +433,7 @@ def ersatzAusgeschlossen (zustimmungBerechtigtVerweigert anWiederherstellungGebu
 
 /-- § 20 Abs 5 Z 4a: Ist eine rechtzeitige, aber mangelhafte Anzeige verloren? Nur wenn der Aufforderung zur Verbesserung mit
     einer Frist von mindestens 14 Tagen nicht fristgerecht nachgekommen wird (`aufforderungsFristTage`: gesetzte Frist, `none`:
-    keine Aufforderung).
+    keine Aufforderung). Annahme: Das Verhältnis wird nach dem 30. September 2006 aufgelöst (§ 39 Abs 29).
 
     @key p20/abs5/z4a/satz1 p20/abs5/z4a/satz2 -/
 def verlustWegenMangel (aufforderungsFristTage : Option Nat) (fristgerechtVerbessert : Bool) : Wertung :=
@@ -425,14 +447,27 @@ def verlustWegenMangel (aufforderungsFristTage : Option Nat) (fristgerechtVerbes
 def verzichtWirksam (imVoraus : Bool) : Wertung := if imVoraus then .nein else .offen
 
 theorem abs5_beispiele :
-    ersatzVoraussetzungen 20 .ja .ja = .ja ∧ ersatzVoraussetzungen 21 .ja .ja = .nein ∧
-    ersatzVoraussetzungen 5 .offen .ja = .offen ∧ ersatzVoraussetzungen 5 .ja .nein = .nein ∧
+    ersatzVoraussetzungen true 20 .ja .ja = .ja ∧ ersatzVoraussetzungen true 21 .ja .ja = .nein ∧
+    ersatzVoraussetzungen true 5 .offen .ja = .offen ∧ ersatzVoraussetzungen true 5 .ja .nein = .nein ∧
+    ersatzVoraussetzungen false 5 .ja .ja = .offen ∧
     ersatzfaehig .leitungenOderHeizung = .ja ∧ ersatzfaehig .fussboden = .ja ∧ ersatzfaehig (.andere .offen) = .offen ∧
     ersatzAusgeschlossen true false false = .ja ∧ ersatzAusgeschlossen false true false = .ja ∧
     ersatzAusgeschlossen false false true = .ja ∧ ersatzAusgeschlossen false false false = .offen ∧
     verlustWegenMangel (some 14) false = .ja ∧ verlustWegenMangel (some 13) false = .nein ∧
     verlustWegenMangel (some 14) true = .nein ∧ verlustWegenMangel none false = .nein ∧
     verzichtWirksam true = .nein ∧ verzichtWirksam false = .offen := by decide
+
+/-- § 20 Abs 1 Z 1 lit a und b, die ganze Aufzählung: ausgeschlossen (lit a) und nur nach Maßgabe anzuwenden sind genau diese. -/
+theorem mrg_listen :
+    ([.p2, .p3bis6, .p7bis9, .p10, .p11, .p12bis14, .p13Abs3Satz2, .p15, .p15abis16a, .p16b, .p17bis18b, .p18cAbs1u3u4,
+      .p18cAbs2, .p19u20, .p21Abs1Z7u6, .p21Sonst, .p22, .p23, .p24Grundsaetze, .p24Sonst, .p25bis36, .p37bis40, .p41u42a,
+      .p43u45u47, .p46, .p46abis46c, .p49a, .p52a] : List MrgBestimmung).filter (fun b => mrgNachLitAB b = .giltNicht) =
+      [.p3bis6, .p10, .p13Abs3Satz2, .p15abis16a, .p17bis18b, .p18cAbs1u3u4, .p19u20, .p21Abs1Z7u6, .p22, .p24Grundsaetze,
+        .p43u45u47] ∧
+    ([.p2, .p3bis6, .p7bis9, .p10, .p11, .p12bis14, .p13Abs3Satz2, .p15, .p15abis16a, .p16b, .p17bis18b, .p18cAbs1u3u4,
+      .p18cAbs2, .p19u20, .p21Abs1Z7u6, .p21Sonst, .p22, .p23, .p24Grundsaetze, .p24Sonst, .p25bis36, .p37bis40, .p41u42a,
+      .p43u45u47, .p46, .p46abis46c, .p49a, .p52a] : List MrgBestimmung).filter (fun b => mrgNachLitAB b = .nachMassgabe) =
+      [.p15, .p37bis40, .p46] := by decide
 
 /-- Die Entgeltregeln fehlen nur in Z 2a. -/
 theorem entgeltregeln_ausser_2a (l : Lage) : entgeltregelnGelten l = false ↔ l = .eigentumZugunstenMieter := by

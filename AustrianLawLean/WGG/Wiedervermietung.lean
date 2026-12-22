@@ -39,10 +39,16 @@ Nicht übernommen: **RS0112452** betrifft die Grundstufe des Erhaltungsbeitrags 
 * **Deckel und Grundstückszinsen (`wiedervermietung_grenzen`):** Die Zinsen der Grundstückseigenmittel kommen zum Deckelbetrag dazu (Satz 9).
 * **Veröffentlichter Betrag (`deckel_nur_im_jahr`):** Die Veröffentlichung nennt 2,12 Euro für 1. April 2026 bis 31. März 2027; außerhalb dieses Zeitraums gibt das Modell keinen Betrag an. Für 1. April 2027 ist die Änderung noch nicht bekannt.
 
-**Annahmen:** Die Beträge sind Cent je Quadratmeter Nutzfläche und Monat. § 13 Abs 6 und § 14 Abs 7a haben denselben Ausgangsbetrag und dieselbe Anpassungsregel; das Modell nimmt deshalb den in der Veröffentlichung des Revisionsverbands genannten Betrag nach Abs 7a (2,12 Euro, keine Rechtsnorm, siehe `WGG.Entgelt`) auch für Abs 6 an. Abs 6 gilt in der geltenden Fassung seit 1. Juli 2016 (Art. 4 Abs 1q, siehe `WGG.AnwendungSchlussbestimmung`); frühere Fassungen sind nicht gerechnet.
+**Annahmen:** Die Beträge sind Cent je Quadratmeter Nutzfläche und Monat. Die Veröffentlichung des Revisionsverbands (Stand 1. April 2026) nennt in einer Zeile ‚§13 Abs. 6 WGG, § 14 Abs. 7a WGG, § 39 Abs. 18 WGG‘ den Betrag 2,12 Euro (keine Rechtsnorm, siehe `WGG.Entgelt`); das Modell verwendet ihn für Abs 6. Abs 6 gilt in der geltenden Fassung seit 1. Juli 2016 (Art. 4 Abs 1q, siehe `WGG.AnwendungSchlussbestimmung`); frühere Fassungen sind nicht gerechnet.
+
+## Mutationstest
+
+`tools/mutiere.py -j 1`, 22. Dezember 2026, nur die nach dem Review geänderten Definitionen (`vergleichsentgeltZulaessig`): 6 gültig, 6 getötet, 0 überlebt.
 
 ## Nicht modelliert
 
+* § 13 Abs 5 ist nach § 39 Abs 9 auf Einstell- und Abstellplätze in Altbauten (Baulichkeiten nach § 39 Abs 8) nicht anzuwenden
+  (`vergleichsentgeltZulaessig` mit `stellplatzAltbau`).
 * Die Vergleichsmerkmale selbst (Größe, Art, Beschaffenheit, Lage, Ausstattung) und die Begründung der Ausstattungskategorien nach dem MRG.
 
 Keine Rechtsauskunft. Siehe README.
@@ -65,11 +71,14 @@ inductive Objektart where
 
 /-- § 13 Abs 4 und 5: Dürfen bei der Berechnung Größe, Art, Beschaffenheit, Lage, Ausstattung und Erhaltungszustand zugrunde gelegt
     werden? Bei begünstigter Rückzahlung für alle Gegenstände (Abs 4), sonst für Geschäfts- und sonstige Räume (Abs 5); für
-    Wohnungen ohne begünstigte Rückzahlung sagen beide Absätze nichts.
+    Wohnungen ohne begünstigte Rückzahlung sagen beide Absätze nichts. Auf Verträge über Einstell- und Abstellplätze in
+    Baulichkeiten nach § 39 Abs 8 (`stellplatzAltbau`) ist § 13 Abs 5 nicht anzuwenden (§ 39 Abs 9 Satz 1); Abs 4 bleibt. Der
+    RIS-Text hat dort einen Punkt nach ‚§ 13 Abs. 5‘ vor ‚Anwendung‘, gelesen wird ‚mit Ausnahme des § 13 Abs. 5 Anwendung‘.
 
     @key p13/abs4 p13/abs5 -/
-def vergleichsentgeltZulaessig (begruenstigteRueckzahlung : Bool) (art : Objektart) : Wertung :=
+def vergleichsentgeltZulaessig (begruenstigteRueckzahlung stellplatzAltbau : Bool) (art : Objektart) : Wertung :=
   if begruenstigteRueckzahlung then .ja
+  else if stellplatzAltbau then .nein
   else match art with
     | .geschaeftsraum | .sonstigeRaeumlichkeitOderLiegenschaftsteil => .ja
     | .wohnung | .heimWohnraum => .offen
@@ -106,9 +115,11 @@ def deckelAm (tag : Datum) : Option Nat :=
 def deckelNach46Abs2 (imAnwendungsbereich13Abs6 : Bool) : Wertung := if imAnwendungsbereich13Abs6 then .nein else .offen
 
 theorem vergleichsentgelt_faelle :
-    vergleichsentgeltZulaessig true .wohnung = .ja ∧ vergleichsentgeltZulaessig false .wohnung = .offen ∧
-    vergleichsentgeltZulaessig false .heimWohnraum = .offen ∧ vergleichsentgeltZulaessig false .geschaeftsraum = .ja ∧
-    vergleichsentgeltZulaessig false .sonstigeRaeumlichkeitOderLiegenschaftsteil = .ja ∧ deckelNach46Abs2 true = .nein ∧
+    vergleichsentgeltZulaessig true false .wohnung = .ja ∧ vergleichsentgeltZulaessig false false .wohnung = .offen ∧
+    vergleichsentgeltZulaessig false false .heimWohnraum = .offen ∧ vergleichsentgeltZulaessig false false .geschaeftsraum = .ja ∧
+    vergleichsentgeltZulaessig false false .sonstigeRaeumlichkeitOderLiegenschaftsteil = .ja ∧
+    vergleichsentgeltZulaessig false true .sonstigeRaeumlichkeitOderLiegenschaftsteil = .nein ∧
+    vergleichsentgeltZulaessig true true .sonstigeRaeumlichkeitOderLiegenschaftsteil = .ja ∧ deckelNach46Abs2 true = .nein ∧
     deckelNach46Abs2 false = .offen := by decide
 
 theorem wiedervermietung_grenzen :
