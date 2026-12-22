@@ -379,7 +379,8 @@
         "AustrianLawLean/Gruppen/VfghKundmachungen.lean",
         "AustrianLawLean/Praxisfaelle/Handysicherstellung.lean",
         "AustrianLawLean/Praxisfaelle/KopftuchverbotIndividualantrag.lean",
-        "AustrianLawLean/Praxisfaelle/KopftuchverbotVolksschule.lean"
+        "AustrianLawLean/Praxisfaelle/KopftuchverbotVolksschule.lean",
+        "AustrianLawLean/StVfG/Wirksamkeit.lean"
       ],
       "historisch": [
         "NOR12002819",
