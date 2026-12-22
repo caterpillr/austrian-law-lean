@@ -115,3 +115,7 @@ Nach der Behebung wieder: die geänderten Module samt Aufrufern mit `--wfail`, `
 * VfGH V105/2017 (ImmMV) nicht gelesen; die übrigen VwGH-Volltexttreffer nur nach dem Titel eingeordnet.
 * Die Materialien zu Art III MaklerG; § 5 ABGB als Grundlage der Annahme zum Übergang 2010; der Wechsel vom Eskont- zum Basiszinssatz (BGBl I 98/2001) selbst.
 * Selbsttests in `check_sources.sh` und der Link-Check der Webseite (macht das Gate).
+
+## Gate
+
+Volles Gate am 22. 12. 2026 auf 4c9c703a (mit PR #1260 und der geteilten Seite „Spannungen“): alle 18 Prüfungen grün, darunter 31 Negativkontrollen.
