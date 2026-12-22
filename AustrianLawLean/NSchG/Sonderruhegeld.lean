@@ -37,12 +37,12 @@ Abgefragt (RIS, Justiz, 13. 12. 2026): `NSchG ArtX` (ein Rechtssatz); Vwgh: kein
   79/7/EWG […] zu qualifizieren und daher ist eine geschlechtsspezifische Festsetzung des Rentenalters grundsätzlich zulässig.
   […]« Der Rechtssatz betrifft § 253b ASVG (und BSVG), mit Art X Abs 1 und 2 NSchG als zitierten Normen; er sagt nichts zu den
   Altersgrenzen 57 und 52 des Sonderruhegeldes selbst. Das Modell stellt sie nach dem Wortlaut unterschiedlich nach
-  Geschlecht (Quelle der Einordnung als Eingabe, keine Aussage über die Zulässigkeit).
+  Geschlecht (keine Aussage darüber, ob das zulässig ist).
 
 ## Befunde
 
 * **Jede Zahl auf beiden Seiten (`anspruch_grenzen`):** Männer mit 57, Frauen mit 52 Jahren haben den Altersanspruch, mit 56
-  bzw. 51 nicht; 180 Beitragsmonate in den letzten 360 Kalendermonaten genügen, 179 nicht; insgesamt 240 Beitragsmonate genügen,
+  bzw. 51 nicht; 180 Beitragsmonate in den letzten 360 Kalendermonaten genügen, 179 bei insgesamt 200 nicht; insgesamt 240 Beitragsmonate genügen,
   239 nicht; ein Erwerbseinkommen genau in Höhe der Grenze schadet nicht, ein Cent mehr schon.
 * **Mehr Alter, mehr Beitragsmonate, weniger Einkommen: der Anspruch nach Abs 1 bleibt (`anspruch_monoton`):** Für jede Lage gilt:
   Hat jemand im Modell Anspruch nach Abs 1 (ohne Abs 4), so hat auch jeder mit gleichem Geschlecht, gleicher Einkommensgrenze und
@@ -54,7 +54,7 @@ Abgefragt (RIS, Justiz, 13. 12. 2026): `NSchG ArtX` (ein Rechtssatz); Vwgh: kein
 * **Mängel:** `anspruch` ist genau dann wahr, wenn `maengel` leer ist (ausgewiesen: `anspruch_gdw_keine_maengel`); zum Beispiel
   meldet `maengel` jeden der drei Punkte einzeln (`maengel_einzeln`, `maengel_alle_drei`).
 * **Vorfrage (ausgewiesen, `leistungssache_ohne_feststellung`):** Ohne rechtskräftige Feststellung beantragt der Träger das
-  Feststellungsverfahren und unterbricht das eigene (Art. XII Abs. 3). Was bei vorliegender Feststellung gilt, sagt Abs 3 nicht.
+  Feststellungsverfahren und unterbricht das eigene, wenn das Vorliegen als Vorfrage zu entscheiden wäre (Art. XII Abs. 3). Was bei vorliegender Feststellung gilt, sagt Abs 3 nicht.
 
 ## Nicht modelliert
 
@@ -63,8 +63,8 @@ Abgefragt (RIS, Justiz, 13. 12. 2026): `NSchG ArtX` (ein Rechtssatz); Vwgh: kein
 * **Beitragsmonate:** Welche Monate Beitragsmonate im Sinne der §§ 225 und 226 ASVG sind, nicht gelesen. Die Eingaben zählen die
   Monate, die als Beitragsmonate im Sinne des Art. XI Abs. 3 gelten; dazu gehören nach den Übergangsbestimmungen auch Monate
   ohne entrichteten Beitrag: vor dem 1. Juli 1981 (Art. XIII Abs. 6), bei den 1993 neu Einbezogenen vor dem 1. Jänner 1993
-  (Abs. 8), bei Feuerwehr vor dem 1. November 2012 (Abs. 13), und bei Gleichstellung durch Kollektivvertrag nach freiwilliger
-  Beitragsleistung (Abs. 11). Diese Zuordnung trifft der Aufrufer, das Modell prüft sie nicht.
+  (Abs. 8) und bei Feuerwehr vor dem 1. November 2012 (Abs. 13). Bei Gleichstellung durch Kollektivvertrag zählen frühere Monate
+  nur, soweit der Beitrag freiwillig geleistet wurde (Abs. 11). Diese Zuordnung trifft der Aufrufer, das Modell prüft sie nicht.
 * **Anträge vor dem 1. Oktober 1981** (Art. XIV Abs. 3): erledigt, nicht modelliert.
 * **Höhe des Sonderruhegeldes** (Abs 3: in Höhe der Invaliditätspension) und die Berechnung der Invaliditätspension nach
   ASVG.
@@ -245,17 +245,21 @@ inductive Schritt where
   /-- Es liegt keine rechtskräftige Feststellung vor: Einleitung des Verfahrens beim Krankenversicherungsträger beantragen und
       das eigene Verfahren unterbrechen. -/
   | beantragenUndUnterbrechen
+  /-- Das Vorliegen der Voraussetzungen ist im Verfahren gar keine Vorfrage: Art. XII Abs. 3 ordnet nichts an. -/
+  | keineVorfrage
   deriving DecidableEq, Repr
 
 /-- **Art. XII Abs. 3:** Im Leistungsverfahren darf das Vorliegen der Nachtschwerarbeit nicht als Vorfrage entschieden werden.
     Liegt keine rechtskräftige Feststellung des Krankenversicherungsträgers (Art. VII Abs. 5, Art. XII Abs. 1) vor, ist die
     Einleitung des Feststellungsverfahrens zu beantragen und das eigene Verfahren auszusetzen. -/
-def leistungssache (feststellungRechtskraeftig : Bool) : Schritt :=
-  if feststellungRechtskraeftig then .feststellungLiegtVor else .beantragenUndUnterbrechen
+def leistungssache (alsVorfrage feststellungRechtskraeftig : Bool) : Schritt :=
+  if !alsVorfrage then .keineVorfrage
+  else if feststellungRechtskraeftig then .feststellungLiegtVor else .beantragenUndUnterbrechen
 
 /-- **Beispiele (beide Ausgänge, `leistungssache_ohne_feststellung`):** Ohne rechtskräftige Feststellung wird beantragt und
     unterbrochen, mit ihr liegt die Feststellung vor (ausgewiesen: folgt aus der Definition). -/
 theorem leistungssache_ohne_feststellung :
-    leistungssache false = .beantragenUndUnterbrechen ∧ leistungssache true = .feststellungLiegtVor := by decide
+    leistungssache true false = .beantragenUndUnterbrechen ∧ leistungssache true true = .feststellungLiegtVor ∧
+    leistungssache false false = .keineVorfrage := by decide
 
 end AustrianLawLean.NSchG.Sonderruhegeld

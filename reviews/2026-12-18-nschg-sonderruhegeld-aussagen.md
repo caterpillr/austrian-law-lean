@@ -152,3 +152,21 @@ bewiesen (`.mann`, 56, `false`); die Gegenseite (57 genügt) steht in `anspruch_
 5. **Fragen und Fall:** Alle Zahlen stimmen mit den Sätzen überein; Abweichungen nur in der Formulierung (2.10, 2.11, 3.1, 3.2).
 
 Funde: Klasse 1: 0, Klasse 2: 11, Klasse 3: 5, Klasse 4: 7
+
+## Erledigung
+
+| Fund | Was getan wurde |
+|---|---|
+| 2.1, 4.2 | `laermAndauerndZ4` in Zehntel-dB, Docstring berichtigt. |
+| 2.2 bis 2.4, 2.7, 2.8 | Sätze aus Definitionen ausgewiesen oder entfernt (`beitragMonat_ohne_nsm`, `ersatz_hoechstens_110`); Modultabellen bereinigt. |
+| 2.5 | `meldefrist` entfernt; der Befund ist als Lektüre ohne Lean-Satz formuliert. |
+| 2.6, 4.3 | Befunde an `nsm_monoton` angepasst. |
+| 2.9 | Einsatz- und Bereitschaftsminuten getrennt; `feuerwehr_feststehend_nein`. |
+| 2.10, 2.11, 4.7 | Fragen neu gefasst; der Beitrag ist „Offen“. |
+| 3.1, 3.2 | Fall verwendet `kuehlraumZ3` und rechnet den Monat aus den Tagen. |
+| 3.3 | `irgendeine_monoton` und Beispiel einer Verfeinerung. |
+| 3.4 | `anspruchGeprueft`; unmögliche Minuten und Tage sind `offen`. |
+| 3.5 | `kuehlraumZ3` mit Offen-Ausgang. |
+| 4.1 | Als Wortlautfrage geführt. |
+| 4.4, 4.6 | `abs5Gesperrt`, Docstrings ergänzt. |
+| 4.5 | Offen: keine Seite unter `site/fehler/`, weil ältere Fassungen des § 33 ASVG nicht geprüft sind. |

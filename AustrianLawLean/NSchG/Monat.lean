@@ -64,10 +64,12 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
   Tage in sechs Monaten genügen als eigene Regel nur bei Durchrechnung von mehr als drei Monaten
   (`nsm_sechs_monate_braucht_durchrechnung`).
 * **Mehr Tage zählen nie weniger (`nsm_monoton`):** Für jede Verteilung der Nachtschwerarbeitstage und jede Durchrechnung gilt:
-  Wird in keinem der sechs Monate weniger geleistet, bleibt ein Nachtschwerarbeitsmonat einer.
+  Wird in keinem der sechs Monate weniger geleistet, bleibt ein Nachtschwerarbeitsmonat einer (nach der zweiten Lesart von
+  „bzw.“ ebenso: `nsm_jeModell_monoton`).
 * **„bzw.“: zwei Lesarten (`nachtschwerarbeitsmonatW`, `nsm_lesarten_ohne_durchrechnung_gleich`):** Ohne Durchrechnung über mehr als
   drei Monate stimmen sie überein. Bei Durchrechnung kann die Antwort davon abhängen, ob die Zwölf- und die Achtzehn-Tage-Regel
-  auch dann gelten (`nsm_lesarten_abweichung`); das Modell sagt dann `offen`.
+  auch dann gelten (`nsm_lesarten_abweichung`); das Modell sagt dann `offen`. Ebenso `offen` statt `nein` bei einer
+  Arbeitsunterbrechung (Abs 6 Satz 2, `nsm_unterbrechung_offen`).
 * **Wortlaut: Auch ein Monat ohne einen Nachtschwerarbeitstag kann zählen (`nsm_null_tage_wortlaut`, Lesart):** Nach dem
   Wortlaut von Abs 6 Satz 1 zweiter Teil genügt für einen Monat mit weniger als sechs Tagen, auch mit null, dass „in diesem
   Kalendermonat und in dem unmittelbar vorangegangenen Kalendermonat“ zusammen wenigstens zwölf Tage Nachtschwerarbeit
@@ -76,7 +78,7 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
   (`beitragHundertstelCent`), um keine Rundung zu erfinden; die Rundung eines Beitrags auf Cent steht im Gesetz nicht. Art. XI
   Abs. 3 begründet ihn „für jeden Nachtschwerarbeitsmonat“; zu anderen Monaten sagt Abs 3 nichts (`beitragMonat` liefert dort
   `none`, ausgewiesen).
-* **Jahre ohne Anpassung durch Verordnung (`abs5_gesperrt_jahre`):** Art. XIII Abs. 12 schließt Art. XI Abs. 5 in den Jahren 1997
+* **Jahre ohne Anpassung durch Verordnung (ausgewiesen, `abs5_gesperrt_jahre`):** Art. XIII Abs. 12 schließt Art. XI Abs. 5 in den Jahren 1997
   bis 2011, 2017 und 2020 bis 2025 aus (Beispiele an den Grenzen). Ob eine Verordnung den Satz in einem anderen Jahr geändert
   hat, wurde nicht gesucht; das Modell nimmt den Satz als Parameter mit dem Grundwert 2 (`satzGesetz`).
 * **Ersatz des Bundes (`ersatz_voll_gdw`, `ersatz_mindestens_sonderruhegeld`):** Alle Aufwendungen werden genau dann ersetzt, wenn
@@ -99,6 +101,8 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
   Beitragsmonate (Art. XIII Abs. 6, 8, 13) sind nicht modelliert.
 * **Meldungen:** Die Frist der laufenden Meldung (Art. VIII Abs. 2 lit. b, siehe Befunde) und die Erstmeldungen nach Art. XIII
   Abs. 5 und 9 (bis 31. Oktober 1981 bzw. 30. April 1993, erledigt).
+* **Der geltende Beitragssatz:** Verordnungen nach Art. XI Abs. 5 sind nicht gelesen. Das Modell sagt nicht, welcher Satz heute
+  gilt; `satzGesetz` ist nur die Zahl im Wortlaut des Abs 3.
 * **Allgemeine Beitragsgrundlage und Höchstbeitragsgrundlage:** Der Beitrag wird von der Grundlage gerechnet, die der Aufrufer
   angibt; ob und wie das Gesetz die Grundlage nach oben begrenzt (ASVG), ist nicht gelesen. Die Verordnung nach Art. XI Abs. 5
   und deren Wirkung (Beginn mit dem ersten Beitragszeitraum des folgenden Geschäftsjahres) sind nicht modelliert.
@@ -188,31 +192,62 @@ def nachtschwerarbeitsmonatJeModell (pflichtversichert durchrechnungUeberDreiMon
       (if durchrechnungUeberDreiMonate then 36 ≤ t.t0 + t.t1 + t.t2 + t.t3 + t.t4 + t.t5
        else 12 ≤ t.t0 + t.t1 || 18 ≤ t.t0 + t.t1 + t.t2))
 
-/-- Art. XI Abs. 6 über beide Lesarten von „bzw.“: `ja`, wenn beide es sagen, `nein`, wenn keine es sagt, sonst `offen`. -/
-def nachtschwerarbeitsmonatW (pflichtversichert durchrechnungUeberDreiMonate randausfall : Bool) (t : Tage) : Wertung :=
-  if nachtschwerarbeitsmonat pflichtversichert durchrechnungUeberDreiMonate randausfall t =
+/-- Ein Kalendermonat hat höchstens 31 Arbeitstage. -/
+def Tage.moeglich (t : Tage) : Bool :=
+  t.t0 ≤ 31 && t.t1 ≤ 31 && t.t2 ≤ 31 && t.t3 ≤ 31 && t.t4 ≤ 31 && t.t5 ≤ 31
+
+/-- Art. XI Abs. 6 über beide Lesarten von „bzw.“: `ja`, wenn beide es sagen, `nein`, wenn keine es sagt, sonst `offen`.
+    `arbeitsunterbrechung`: In den gezählten Monaten gab es eine Arbeitsunterbrechung bei fortbestehender
+    Pflichtversicherung. Satz 2 lässt sie „außer Betracht“; welche Monate dann zählen, modelliert das Modell nicht, deshalb
+    wird aus einem `nein` ein `offen`. Mehr als 31 Tage in einem Monat beantwortet das Modell nicht. -/
+def nachtschwerarbeitsmonatW (pflichtversichert durchrechnungUeberDreiMonate randausfall arbeitsunterbrechung : Bool)
+    (t : Tage) : Wertung :=
+  if !t.moeglich then .offen
+  else if nachtschwerarbeitsmonat pflichtversichert durchrechnungUeberDreiMonate randausfall t =
       nachtschwerarbeitsmonatJeModell pflichtversichert durchrechnungUeberDreiMonate randausfall t then
-    Wertung.ofBool (nachtschwerarbeitsmonat pflichtversichert durchrechnungUeberDreiMonate randausfall t)
+    if nachtschwerarbeitsmonat pflichtversichert durchrechnungUeberDreiMonate randausfall t then .ja
+    else if pflichtversichert && arbeitsunterbrechung then .offen else .nein
   else .offen
 
-/-- **Satz (`nsm_lesarten_ohne_durchrechnung_gleich`):** Ohne Durchrechnung über mehr als drei Monate ist die Antwort nie offen
-    und gleich der ersten Lesart. -/
-theorem nsm_lesarten_ohne_durchrechnung_gleich (p r : Bool) (t : Tage) :
-    nachtschwerarbeitsmonatW p false r t = Wertung.ofBool (nachtschwerarbeitsmonat p false r t) := by
+/-- **Satz (`nsm_lesarten_ohne_durchrechnung_gleich`):** Ohne Durchrechnung über mehr als drei Monate, ohne
+    Arbeitsunterbrechung und bei möglichen Tageszahlen ist die Antwort nie offen und gleich der ersten Lesart. -/
+theorem nsm_lesarten_ohne_durchrechnung_gleich (p r : Bool) (t : Tage) (ht : t.moeglich = true) :
+    nachtschwerarbeitsmonatW p false r false t = Wertung.ofBool (nachtschwerarbeitsmonat p false r t) := by
   have h : nachtschwerarbeitsmonatJeModell p false r t = nachtschwerarbeitsmonat p false r t := by
     simp [nachtschwerarbeitsmonatJeModell, nachtschwerarbeitsmonat, Bool.or_assoc]
-  simp [nachtschwerarbeitsmonatW, h]
+  cases hb : nachtschwerarbeitsmonat p false r t <;> simp [nachtschwerarbeitsmonatW, ht, h, hb, Wertung.ofBool]
 
 /-- **Beispiele (`nsm_lesarten_abweichung`):** Mit 5 Tagen im Monat und 7 im Vormonat ist bei Durchrechnung die Antwort offen;
     mit 6 Tagen im Monat `ja`, mit 5 und 6 `nein`. -/
 theorem nsm_lesarten_abweichung :
-    nachtschwerarbeitsmonatW true true false ⟨5, 7, 0, 0, 0, 0⟩ = .offen ∧
-    nachtschwerarbeitsmonatW true true false ⟨6, 0, 0, 0, 0, 0⟩ = .ja ∧
-    nachtschwerarbeitsmonatW true true false ⟨5, 6, 0, 0, 0, 0⟩ = .nein := by decide
+    nachtschwerarbeitsmonatW true true false false ⟨5, 7, 0, 0, 0, 0⟩ = .offen ∧
+    nachtschwerarbeitsmonatW true true false false ⟨6, 0, 0, 0, 0, 0⟩ = .ja ∧
+    nachtschwerarbeitsmonatW true true false false ⟨5, 6, 0, 0, 0, 0⟩ = .nein := by decide
+
+/-- **Beispiele (Unterbrechung und unmögliche Eingabe, `nsm_unterbrechung_offen`):** 5 Tage, ein unterbrochener Vormonat und 7
+    Tage davor: ohne den Vermerk `nein`, mit Arbeitsunterbrechung `offen`; 40 Tage in einem Monat sind nicht beantwortet. -/
+theorem nsm_unterbrechung_offen :
+    nachtschwerarbeitsmonatW true false false false ⟨5, 0, 7, 0, 0, 0⟩ = .nein ∧
+    nachtschwerarbeitsmonatW true false false true ⟨5, 0, 7, 0, 0, 0⟩ = .offen ∧
+    nachtschwerarbeitsmonatW true false false false ⟨40, 0, 0, 0, 0, 0⟩ = .offen := by decide
+
+/-- **Satz (`nsm_jeModell_monoton`):** Auch nach der zweiten Lesart bleibt ein Nachtschwerarbeitsmonat einer, wenn in keinem der
+    sechs Monate weniger geleistet wird. Mit `nsm_monoton` gilt das für ein `ja` beider Lesarten. -/
+theorem nsm_jeModell_monoton (p d r : Bool) {t t' : Tage} (h0 : t.t0 ≤ t'.t0) (h1 : t.t1 ≤ t'.t1) (h2 : t.t2 ≤ t'.t2)
+    (h3 : t.t3 ≤ t'.t3) (h4 : t.t4 ≤ t'.t4) (h5 : t.t5 ≤ t'.t5) :
+    nachtschwerarbeitsmonatJeModell p d r t = true → nachtschwerarbeitsmonatJeModell p d r t' = true := by
+  unfold nachtschwerarbeitsmonatJeModell
+  cases p <;> cases d <;> cases r <;> simp <;> omega
+
+/-- **Beispiel:** Ein Tag mehr im Vormonat. -/
+example : nachtschwerarbeitsmonatJeModell true false false ⟨5, 8, 0, 0, 0, 0⟩ = true :=
+  nsm_jeModell_monoton true false false (t := ⟨5, 7, 0, 0, 0, 0⟩) (by decide) (by decide) (by decide) (by decide)
+    (by decide) (by decide) (by decide)
 
 /-! ## Art. XI Abs. 3: Nachtschwerarbeits-Beitrag -/
 
-/-- Art. XI Abs. 3: Der Beitragssatz des Gesetzes, 2 vH. -/
+/-- Art. XI Abs. 3: Der Beitragssatz im Wortlaut des Gesetzes, 2 vH. Er ist nicht notwendig der heute geltende: Abs 5 erlaubt
+    seine Änderung durch Verordnung, und ob eine erlassen wurde, ist nicht geprüft. -/
 def satzGesetz : Nat := 2
 
 /-- **Art. XI Abs. 3 (exakt, in Hundertstelcent):** Der Nachtschwerarbeits-Beitrag beträgt `satz` vH der allgemeinen
