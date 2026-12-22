@@ -78,7 +78,7 @@ def ziffer419 : Akt1 → Nat
   | .ausserstreitbeschluss _ => 6
   | .insolvenzbeschluss _ _ => 7
   | .anmeldungsverzeichnis _ => 7
-  | .strafgerichtserkenntnis _ => 8
+  | .strafgerichtserkenntnis _ _ => 8
   | .geldstrafeDesGerichts _ => 9
   | .verwaltungsentscheidungPrivatrecht _ _ => 10
   | .bescheidDesVersicherungstraegers => 11
@@ -158,7 +158,7 @@ def aufhebungsGericht419 (s : Sicht7) (a : Akt1) (erteilend bei : Nat) : Ausgang
 /-- Jede Ziffer einmal. -/
 theorem ziffer419_beispiele :
     ([Akt1.urteil .ja .ja, .zahlungsauftragWechsel .ja, .unterlassungsauftrag .ja .ja, .zahlungsbefehl .ja, .aufkuendigung .ja .ja, .uebergabeauftrag .ja,
-      .vergleichVorGericht .ja false, .ausserstreitbeschluss .ja, .insolvenzbeschluss .ja .ja, .anmeldungsverzeichnis .ja, .strafgerichtserkenntnis .ja,
+      .vergleichVorGericht .ja false, .ausserstreitbeschluss .ja, .insolvenzbeschluss .ja .ja, .anmeldungsverzeichnis .ja, .strafgerichtserkenntnis .ja .kostenOderPrivatrecht,
       .geldstrafeDesGerichts .ja, .verwaltungsentscheidungPrivatrecht .ja .ja, .bescheidDesVersicherungstraegers, .verwaltungsakt .ja .ja,
       .zahlungsauftragAbgaben .ja, .rueckstandsausweis .ja .ja, .verwaltungsstrafe .ja .ja, .vergleichVorOrgan .ja, .schiedsspruch .ja, .schiedsvergleich,
       .notariatsakt .ja, .restrukturierungsbeschluss .ja].map ziffer419)

@@ -100,7 +100,7 @@ Abgefragt am 22. Dezember 2026, Justiz: §§ 484 bis 496 (je 0 Treffer). Die Bes
 
 **Annahmen:**
 
-* Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Fehlt das Ereignis, an das die Regel anknüpft, ist das Ergebnis `offen`.
+* Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Ist keines der Ereignisse genannt, an die die Regel anknüpft, ist das Ergebnis `offen`; ist eines genannt, gelten die übrigen als nicht nach dem Stichtag eingetreten.
 * Nennt eine Regel mehrere Ereignisse mit ‚oder‘, genügt eines nach dem Stichtag.
 * ‚in diesem Zeitpunkt anhängige‘ Verfahren (§ 490 Abs 2) sind die am 1. März 2008 anhängigen (Abs 1).
 * Das Ergebnis `ja` heißt nur, dass diese Übergangsregel die genannte Fassung zur Anwendung bringt. Ob eine spätere Fassung sie abgelöst hat, ist nicht gerechnet: Für einen Antrag auf einstweilige Verfügung aus dem Jahr 2026 liefert § 489 Abs 2 `ja`, obwohl §§ 493 und 501 dieselben Bestimmungen zum Teil später neu gefasst haben.
@@ -130,7 +130,7 @@ open AustrianLawLean.EO.Uebergang502 (anhaengig502 nachStichtag502)
 
 /-! ## Ereignis und Stichtag -/
 
-/-- Das Ereignis, an dessen Tag eine Übergangsregel der §§ 484 bis 501 anknüpft. -/
+/-- Das Ereignis, an dessen Tag eine Übergangsregel der §§ 484 bis 501 oder eines Änderungsgesetzes von 1983 bis 2009 (`Uebergang1991`, `Uebergang2000`) anknüpft. -/
 inductive Ereignis484 where
   /-- Der Exekutionsantrag langt bei Gericht ein. -/
   | exekutionsantrag
@@ -224,6 +224,32 @@ inductive Ereignis484 where
   | abfrage
   /-- Der Antrag auf Anpassung der einstweiligen Verfügung (§ 399c) langt ein. -/
   | verfuegungsanpassung
+  /-- Der Antrag langt ein, den die geänderte Bestimmung selbst regelt. -/
+  | geregelterAntrag
+  /-- Die mündliche Streitverhandlung erster Instanz wird geschlossen. -/
+  | verhandlungsschluss
+  /-- Datum des Beschlusses nach § 47. -/
+  | beschluss47
+  /-- Die Errichtung des Inventars wird angeordnet. -/
+  | inventaranordnung
+  /-- Der Unterbrechungsgrund tritt ein. -/
+  | unterbrechungsgrund
+  /-- Datum der Entscheidung zweiter Instanz. -/
+  | entscheidungZweiterInstanz
+  /-- Die Vertretungsleistung wird erbracht. -/
+  | vertretungsleistung
+  /-- Die Verhandlung oder Einvernehmung wird verfügt. -/
+  | verhandlungVerfuegt
+  /-- Die Beteiligung erfolgt. -/
+  | beteiligung
+  /-- Datum der Entscheidung, mit der die einstweilige Verfügung von Amts wegen erlassen wird. -/
+  | verfuegungVonAmtsWegen
+  /-- Der Auftrag zur Drittschuldnererklärung wird erteilt. -/
+  | drittschuldnerauftrag
+  /-- Der Ehepakt wird geschlossen. -/
+  | ehepakt
+  /-- Die Drittschuldnererklärung wird abgegeben. Wann sie bei Gericht einlangt, ist `drittschuldnererklaerung`. -/
+  | drittschuldnererklaerungAbgegeben
   deriving DecidableEq, Repr
 
 /-- Eine Übergangsregel: Sie knüpft an eines der Ereignisse an; bis zum genannten Tag gilt noch die alte Fassung. -/
@@ -235,7 +261,7 @@ structure Stichtag484 where
   deriving DecidableEq, Repr
 
 /-- Ist nach der Regel die geänderte Fassung anzuwenden? Ja, wenn eines der Ereignisse, auf die es ankommt, nach dem Stichtag liegt; nein, wenn alle bekannten bis zum Stichtag liegen; ist keines bekannt, `offen`.
-    * Keine eigene Stelle; Baustein für alle Regeln der §§ 486 bis 501. -/
+    * Keine eigene Stelle; Baustein für alle Regeln der §§ 486 bis 501 und der Änderungsgesetze (`Uebergang1991`, `Uebergang2000`). -/
 def gilt484 (s : Stichtag484) (tatsachen : List (Ereignis484 × KalenderTag)) : Wertung :=
   let tage := (tatsachen.filter fun t => s.ereignisse.contains t.1).map (·.2)
   if tage.isEmpty then .offen
