@@ -29,7 +29,7 @@ die Gemeinde […] zu verständigen, damit diese für die Bestattung Sorge träg
   Ehegatten bzw. Partner noch volljährige Nachkommen, aber minderjährige Nachkommen, oder nur minderjährige Geschwister, sagt das Modell
   `nichtGeregelt`. Dass Vorfahren und volljährige Geschwister bei minderjährigen Geschwistern zum Zug kommen, ist eine Lesart.
 * **Gemeinde als Auffang (Abs 4):** Ist niemand da, besorgt die Gemeinde die Bestattung. Die Zuständigkeit nach Hauptwohnsitz
-  und Sterbeort (Abs 4 Sätze 2 bis 3) wird nicht modelliert.
+  und Sterbeort (Abs 4 Sätze 1 und 2) wird nicht modelliert.
 * **Tatsachen als Eingabe:** Welche Gruppen vorhanden sind, ist eine Pflichtangabe.
 
 ## Rechtsprechung
@@ -49,7 +49,7 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 * Feinreihung innerhalb der Nachkommen (dem Alter nach), der Vorfahren (nach dem Grad) und der Geschwister (dem Alter nach,
   Abs 3 Satz 2 „nach dem Alter gereihten Geschwistern“).
 * Wer bei nur minderjährigen Nachkommen oder Geschwistern sorgt (Ergebnis `nichtGeregelt`), etwa über deren gesetzliche Vertretung.
-* Die Übergabe an ein anatomisches Universitätsinstitut anstelle der Bestattung durch die Gemeinde (Abs 4 Satz 4).
+* Die Übergabe an ein anatomisches Universitätsinstitut anstelle der Bestattung durch die Gemeinde (Abs 4 Satz 3).
 * Gemeinde bei tatsächlich untätigen Angehörigen (Abs 4 Satz 1 „Trägt niemand für die Bestattung Sorge“): das Modell setzt die Gemeinde nur,
   wenn keine Stufe vorhanden ist.
 * Abs 5 (Rückgriff der Gemeinde), Kostentragung (§ 5 Abs 3 des Kärntner Pflege- und Betreuungsgesetzes).

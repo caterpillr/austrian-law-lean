@@ -25,7 +25,7 @@ Keine Entscheidung gefunden: Abfrage am 13. 12. 2026 bei Vwgh, Lvwg, Vfgh und Ju
 * **Keine in Stunden oder Tagen bestimmte Obergrenze in § 14 Abs 1 (`keine_obergrenze`):** Ab der Stunde 36 ist die
   Untergrenze nie verletzt. Eine späte Bestattung kann dennoch unzulässig sein, etwa weil sie nach demselben Absatz „sanitäre
   Interessen“ verletzt; das beurteilt das Modell nicht. Im Vergleich: `OoeLBG/Fristen.lean` setzt eine
-  Obergrenze (96 Stunden), `BgldLBG/Fristen.lean` eine von acht Tagen nach der Totenbeschau.
+  Obergrenze (96 Stunden, mit Kühlmöglichkeit zehn Tage), `BgldLBG/Fristen.lean` eine von acht Tagen nach der Totenbeschau.
 
 ## Nicht modelliert
 

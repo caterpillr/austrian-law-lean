@@ -80,8 +80,8 @@ theorem frage_ktn_ehegattin_vor_kindern :
 open AustrianLawLean.KtnBStG.Angehoerige in
 /-- **Frage:** In Kärnten hinterlässt jemand ein zehnjähriges Kind und eine Lebensgefährtin im gemeinsamen Haushalt, sonst
 niemanden. Obliegt die Bestattung der Lebensgefährtin?
-**Antwort:** Offen. Das Kind ist Angehöriger (§ 14 Abs 3), und der Haushalt kommt nur in Ermangelung von Angehörigen zum Zug
-(Abs 2); wer für das minderjährige Kind sorgt, reiht das Gesetz nicht. -/
+**Antwort:** Nein, nicht nach § 14 Abs 2: Das Kind ist Angehöriger (Abs 3), und der Haushalt kommt nur in Ermangelung von
+Angehörigen zum Zug. Wer statt dessen für die Bestattung zu sorgen hat, reiht das Gesetz nicht (Ergebnis `nichtGeregelt`). -/
 theorem frage_ktn_minderjaehriges_kind :
     obsorge (fun s => s == .haushalt) true false = .nichtGeregelt := by
   decide
