@@ -1,10 +1,11 @@
 import AustrianLawLean.VOG.Leistungen
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Antragsfrist und Beginn der Leistungen (§ 10 Abs 1 und 1a VOG)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Verbrechensopfergesetz § 10
-(`NOR40218028`).
+Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. Verbrechensopfergesetz
+(Gesetzesnummer `10008273`) § 10 (`NOR40218028`).
 
 Zitate:
 * **§ 10 Abs 1 Satz 1 und 2 VOG:** „Leistungen nach § 2 dürfen nur von dem Monat an erbracht werden, in
@@ -18,6 +19,10 @@ Zitate:
   beantragen. Ein Leistungsanspruch besteht in diesem Fall bei Erfüllung der sonstigen Voraussetzungen,
   wenn im Strafurteil oder einem im Gerichtsverfahren eingeholten medizinischen Gutachten das Vorliegen
   einer schweren Körperverletzung (§ 84 Abs. 1 StGB) ausdrücklich bestätigt wird.“
+* **§ 16 Abs 22 Satz 2 VOG** (§ 16, `NOR40278485`): „Die §§ 1 Abs. 9 und 10 Abs. 1 erster Satz in der Fassung des
+  Gewaltschutzgesetzes 2019 BGBl. I Nr. 105/2019 sind auf Handlungen im Sinne des § 1 Abs. 1 anzuwenden,
+  die ab dem Inkrafttreten dieses Bundesgesetzes begangen wurden.“ (Inkrafttreten nach Satz 1:
+  1. Jänner 2020.)
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -36,8 +41,16 @@ Abfrage `ris.py judikatur "VOG §10" --gericht Vwgh` (5. 12. 2026): 3 Treffer, a
 
 * **Verspätung kostet Rückwirkung (`verspaetung_kostet_rueckwirkung`):** Wer bei Verdienstentgang binnen
   drei Jahren beantragt, bekommt ihn ab dem Monat, in dem die Voraussetzungen erfüllt sind; wer später
-  beantragt, erst ab dem Monat nach dem Antrag. Ein fristgerechter Antrag beginnt nie später als ein
-  verspäteter (wenn die Voraussetzungen schon vor dem Antrag vorlagen).
+  beantragt, erst ab dem späteren der beiden Monate (Monat nach dem Antrag, Monat der Voraussetzungen).
+  Ein fristgerechter Antrag beginnt nie später als ein verspäteter.
+* **Nie vor den Voraussetzungen:** Kein Ergebnis mit Monat liegt vor dem Monat der Voraussetzungen
+  (Allaussage in `AustrianLawLean.VOG.AntragAllaussagen`). Für verspätete Anträge ist das eine **Lesart:**
+  Satz 2 („mit Beginn des auf den Antrag folgenden Monates zu erbringen“) verschiebt den Beginn, ersetzt
+  aber nicht die Voraussetzungen; Satz 1 erlaubt Leistungen „nur von dem Monat an“, in dem sie erfüllt sind.
+* **Psychotherapiekosten ohne Frist (Abs 1 Satz 4):** Anträge auf Leistungen gemäß § 4 Abs 5 (Kosten
+  psychotherapeutischer Krankenbehandlung, ein Teil der Heilfürsorge) unterliegen keiner Frist; das Modell
+  lässt sie mit dem Monat der Voraussetzungen beginnen. Die Krisenintervention steht in § 4a und hat die
+  Ausnahme nicht.
 * **Heilfürsorge und Verdienstentgang geregelt, Pauschale und Bestattungskosten nicht geregelt
   (`verspaeteter_antrag_pauschale_nicht_geregelt`):** Satz 2 nennt § 2 Z 1, 2, 3 bis 7 und 9. Für Z 2a
   (Krisenintervention), Z 8 (Bestattungskosten) und Z 10 (Pauschalentschädigung) sagt er nichts; das
@@ -47,21 +60,33 @@ Abfrage `ris.py judikatur "VOG §10" --gericht Vwgh` (5. 12. 2026): 3 Treffer, a
 * **Minderjährige (`minderjaehrige_pauschale_nach_strafverfahren`):** Wer bei der Tat minderjährig war,
   kann die Pauschale noch binnen drei Jahren nach dem rechtskräftigen Ende des Strafverfahrens
   beantragen, aber nur, wenn Urteil oder Gutachten die schwere Körperverletzung ausdrücklich bestätigt.
+* **Übergangsrecht (§ 16 Abs 22 Satz 2):** Die Dreijahresfrist des Satz 1 in der geltenden Fassung gilt
+  für Handlungen ab dem 1. Jänner 2020. Für frühere Handlungen liegt die frühere Fassung nicht vor; das
+  Modell gibt dort `vorfassung` aus (nicht entschieden), außer wenn Abs 1 Satz 4 oder Abs 1a greift.
+  **Lesart:** Diese beiden werden in der geltenden Fassung angewandt, weil § 16 Abs 22 Satz 2 nur Satz 1
+  auf die Tatzeit beschränkt.
 
 **Annahmen:** (1) Zeitpunkte sind ganze Monate seit einem Bezugspunkt; „binnen drei Jahren“ heißt im
 Modell höchstens 36 Monate nach dem Monat der Verletzung. Die tagesgenaue Berechnung (Beginn des
 Fristlaufs, § 32 AVG) ist nicht modelliert. (2) Der Monat, in dem die Voraussetzungen erfüllt sind, ist
 ein Parameter. (3) Bei der Pauschale als einmaliger Leistung bedeutet „ab Monat“ nur, dass sie zusteht.
+(4) `kostenNach4Abs5` wirkt nur bei der Leistung Heilfürsorge (§ 4 Abs 5 gehört zu § 4, Heilfürsorge).
 
 ## Nicht modelliert
 
-* Anträge nach § 4 Abs 5 (Krisenintervention, keine Frist), Entscheidung von Amts wegen über die
-  einkommensabhängige Zusatzleistung (Satz 3), Ende und Ruhen der Hilfe (Abs 2 und 4), Anzeige- und
-  Ersatzpflicht (Abs 3 mit Heeresversorgungsgesetz).
+* Entscheidung von Amts wegen über die einkommensabhängige Zusatzleistung (Satz 3), Ende und Ruhen der
+  Hilfe (Abs 2 und 4), Anzeige- und Ersatzpflicht (Abs 3 mit Heeresversorgungsgesetz).
+* Frühere Fassungen des § 10 Abs 1 (Handlungen vor dem 1. Jänner 2020; auch § 16 Abs 13).
 * Zuständigkeit und Verfahren (§ 9: Bundesamt für Soziales und Behindertenwesen; die Fassung ab
   1. September 2026 ändert nur Abs 4a), Wiedereinsetzung, Weiterleitung eines Antrags bei unzuständiger
   Stelle (§ 9 Abs 1), Fristhemmung.
 * Die Frist bei Tod (§ 1 Abs 4): im Modell gilt für „Ereignis“ der Monat der Verletzung oder des Todes.
+
+* @nicht-modelliert p10/abs1/satz3: Entscheidung von Amts wegen über die Zusatzleistung, keine Rechenregel zum Antragsbeginn
+* @nicht-modelliert p10/abs2: Ende der Hilfeleistung, keine Regel zum Antragsbeginn
+* @nicht-modelliert p10/abs3: Verweis auf die §§ 57 und 58 des Heeresversorgungsgesetzes (Anzeige- und Ersatzpflicht), Text nicht gelesen
+* @nicht-modelliert p10/abs4/satz1: Ruhen der Pflegezulage während der Heilbehandlung, keine Regel zum Antragsbeginn
+* @nicht-modelliert p10/abs4/satz2: Verweis auf § 12 Abs 1 des Heeresversorgungsgesetzes, Text nicht gelesen
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -78,15 +103,20 @@ inductive Beginn where
   | abMonat (monat : Nat)
   /-- Das Gesetz sagt nichts über den Beginn (oder die Leistung) bei diesem Antrag. -/
   | nichtGeregelt
+  /-- Handlung vor dem 1. Jänner 2020 (§ 16 Abs 22 Satz 2): Die Frist richtet sich nach der früheren Fassung,
+      die hier nicht vorliegt; das Modell entscheidet nicht. -/
+  | vorfassung
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 1 Satz 1: Antrag „binnen drei Jahren“, im Modell höchstens 36 Monate nach dem Monat der
-    Körperverletzung (§ 1 Abs 1) oder des Todes (§ 1 Abs 4). -/
+    Körperverletzung (§ 1 Abs 1) oder des Todes (§ 1 Abs 4).
+    @key p10/abs1/satz1 -/
 def binnenDreiJahren (monatEreignis monatAntrag : Nat) : Bool :=
   decide (monatAntrag ≤ monatEreignis + 36)
 
 /-- § 10 Abs 1 Satz 2: Die Leistungen, die bei verspätetem Antrag zu erbringen sind: § 2 Z 1, 2, 3 bis 7
-    und 9. -/
+    und 9.
+    @key p10/abs1/satz2 -/
 def beiVerspaetungZuErbringen : Leistung → Bool
   | .verdienstentgang => true
   | .heilfuersorge => true
@@ -110,6 +140,11 @@ structure Antrag where
   monatAntrag : Nat
   /-- Monat, in dem die Voraussetzungen der Leistung erfüllt sind. -/
   monatVoraussetzungen : Nat
+  /-- § 10 Abs 1 Satz 4: Es geht um Leistungen nach § 4 Abs 5 (Kosten psychotherapeutischer
+      Krankenbehandlung). Wirkt nur bei der Leistung Heilfürsorge. -/
+  kostenNach4Abs5 : Bool
+  /-- § 16 Abs 22 Satz 2: Tag der Handlung im Sinne des § 1 Abs 1. -/
+  tattag : Grundlagen.Datum
   /-- § 10 Abs 1a: bei der Tat minderjährig. -/
   minderjaehrigBeiTat : Bool := false
   /-- § 10 Abs 1a: Monat der rechtskräftigen Beendigung oder Einstellung des Strafverfahrens. -/
@@ -119,65 +154,107 @@ structure Antrag where
   schwereBestaetigt : Bool := false
   deriving DecidableEq, Repr
 
+/-- § 16 Abs 22 Satz 2: Die Handlung wurde ab dem Inkrafttreten des Gewaltschutzgesetzes 2019
+    (1. Jänner 2020) begangen. -/
+def handlungAb2020 (tattag : Grundlagen.Datum) : Bool := Grundlagen.Datum.le ⟨2020, 1, 1⟩ tattag
+
+/-- § 10 Abs 1 Satz 4: Der Antrag betrifft Leistungen nach § 4 Abs 5 und unterliegt keiner Frist.
+    @key p10/abs1/satz4 -/
+def fristfrei (a : Antrag) : Bool := a.leistung == .heilfuersorge && a.kostenNach4Abs5
+
 /-- § 10 Abs 1a: Die Pauschale (Z 10) eines bei der Tat Minderjährigen mit Antrag binnen drei Jahren nach
-    dem Ende des Strafverfahrens und ausdrücklicher Bestätigung der schweren Körperverletzung. -/
+    dem Ende des Strafverfahrens und ausdrücklicher Bestätigung der schweren Körperverletzung.
+    @key p10/abs1a/satz1
+    @key p10/abs1a/satz2 -/
 def abs1aErfuellt (a : Antrag) : Bool :=
   a.leistung == .pauschalentschaedigung && a.minderjaehrigBeiTat && a.schwereBestaetigt &&
     match a.monatEndeStrafverfahren with
     | some e => decide (a.monatAntrag ≤ e + 36)
     | none => false
 
-/-- Beginn der Leistung nach § 10 Abs 1 und 1a. -/
+/-- Beginn der Leistung nach § 10 Abs 1 und 1a mit § 16 Abs 22 Satz 2. Bei verspätetem Antrag der spätere
+    von Folgemonat des Antrags und Monat der Voraussetzungen (Lesart, siehe Modulkopf). -/
 def beginn (a : Antrag) : Beginn :=
-  if binnenDreiJahren a.monatEreignis a.monatAntrag then .abMonat a.monatVoraussetzungen
+  if fristfrei a then .abMonat a.monatVoraussetzungen
   else if abs1aErfuellt a then .abMonat a.monatVoraussetzungen
-  else if beiVerspaetungZuErbringen a.leistung then .abMonat (a.monatAntrag + 1)
+  else if !handlungAb2020 a.tattag then .vorfassung
+  else if binnenDreiJahren a.monatEreignis a.monatAntrag then .abMonat a.monatVoraussetzungen
+  else if beiVerspaetungZuErbringen a.leistung then .abMonat (max (a.monatAntrag + 1) a.monatVoraussetzungen)
   else .nichtGeregelt
+
+/-- Ein Antrag zu einer Handlung im Jahr 2026 ohne Psychotherapiekosten (Ausgangspunkt der Beispiele). -/
+def muster : Antrag :=
+  { leistung := .verdienstentgang, monatEreignis := 0, monatAntrag := 30, monatVoraussetzungen := 2,
+    kostenNach4Abs5 := false, tattag := ⟨2026, 3, 1⟩ }
 
 /-- Beispiele: Verdienstentgang, Verletzung im Monat 0, Voraussetzungen im Monat 2: rechtzeitiger Antrag
     im Monat 30 beginnt im Monat 2; Antrag im Monat 40 im Monat 41; die Pauschale bei Antrag im Monat 40
     ist nicht geregelt, mit Abs 1a (minderjährig, Strafverfahren im Monat 30 beendet, bestätigt) beginnt
-    sie. -/
+    sie; liegen die Voraussetzungen erst im Monat 60, beginnt auch der verspätete Antrag erst dann. -/
 theorem beispiele_beginn :
-    beginn { leistung := .verdienstentgang, monatEreignis := 0, monatAntrag := 30,
-             monatVoraussetzungen := 2 } = .abMonat 2 ∧
-    beginn { leistung := .verdienstentgang, monatEreignis := 0, monatAntrag := 36,
-             monatVoraussetzungen := 2 } = .abMonat 2 ∧
-    beginn { leistung := .verdienstentgang, monatEreignis := 0, monatAntrag := 40,
-             monatVoraussetzungen := 2 } = .abMonat 41 ∧
-    beginn { leistung := .pauschalentschaedigung, monatEreignis := 0, monatAntrag := 40,
-             monatVoraussetzungen := 2 } = .nichtGeregelt ∧
-    beginn { leistung := .pauschalentschaedigung, monatEreignis := 0, monatAntrag := 40,
-             monatVoraussetzungen := 2, minderjaehrigBeiTat := true,
-             monatEndeStrafverfahren := some 30, schwereBestaetigt := true } = .abMonat 2 ∧
-    beginn { leistung := .pauschalentschaedigung, monatEreignis := 0, monatAntrag := 40,
-             monatVoraussetzungen := 2, minderjaehrigBeiTat := true,
-             monatEndeStrafverfahren := some 30, schwereBestaetigt := false } = .nichtGeregelt ∧
-    beginn { leistung := .heilfuersorge, monatEreignis := 0, monatAntrag := 60,
-             monatVoraussetzungen := 0 } = .abMonat 61 := by
+    beginn muster = .abMonat 2 ∧
+    beginn { muster with monatAntrag := 36 } = .abMonat 2 ∧
+    beginn { muster with monatAntrag := 40 } = .abMonat 41 ∧
+    beginn { muster with monatAntrag := 40, monatVoraussetzungen := 60 } = .abMonat 60 ∧
+    beginn { muster with leistung := .pauschalentschaedigung, monatAntrag := 40 } = .nichtGeregelt ∧
+    beginn { muster with leistung := .pauschalentschaedigung, monatAntrag := 40, minderjaehrigBeiTat := true,
+                         monatEndeStrafverfahren := some 30, schwereBestaetigt := true } = .abMonat 2 ∧
+    beginn { muster with leistung := .pauschalentschaedigung, monatAntrag := 40, minderjaehrigBeiTat := true,
+                         monatEndeStrafverfahren := some 30, schwereBestaetigt := false } = .nichtGeregelt ∧
+    beginn { muster with leistung := .heilfuersorge, monatAntrag := 60, monatVoraussetzungen := 0 } = .abMonat 61 := by
   decide
 
-/-- Befund (§ 10 Abs 1): Ein fristgerechter Antrag beginnt nie später als ein verspäteter, wenn die
-    Voraussetzungen schon vor dem Antrag vorlagen; verspätet beginnt die Leistung erst im Monat nach
-    dem Antrag. -/
-theorem verspaetung_kostet_rueckwirkung (l : Leistung) (hl : beiVerspaetungZuErbringen l = true)
-    (e vor frueh spaet : Nat) (hv : vor ≤ frueh) (hf : frueh ≤ e + 36) (hs : e + 36 < spaet) :
-    ∃ b b', beginn { leistung := l, monatEreignis := e, monatAntrag := frueh, monatVoraussetzungen := vor }
-        = .abMonat b ∧
-      beginn { leistung := l, monatEreignis := e, monatAntrag := spaet, monatVoraussetzungen := vor }
-        = .abMonat b' ∧ b ≤ b' ∧ b' = spaet + 1 := by
-  refine ⟨vor, spaet + 1, ?_, ?_, ?_, rfl⟩
-  · simp [beginn, binnenDreiJahren, hf]
-  · have h1 : ¬ (spaet ≤ e + 36) := by omega
-    simp [beginn, binnenDreiJahren, h1, abs1aErfuellt, hl]
-  · omega
+/-- Satz 2 für alle Leistungen des § 2: § 2 Z 1, 2, 3 bis 7 und 9 werden bei verspätetem Antrag erbracht, Z 2a, 8 und 10 nicht. -/
+theorem satz2_liste :
+    Leistung.alle.filter beiVerspaetungZuErbringen =
+      [.verdienstentgang, .heilfuersorge, .orthopaedischeVersorgung, .medizinischeRehabilitation, .beruflicheAusbildung,
+       .zuschussDarlehen, .sozialeRehabilitation, .pflegezulage, .zusatzleistung] := by
+  decide
 
-/-- Befund (§ 10 Abs 1 Satz 2): Bei verspätetem Antrag ist die Pauschalentschädigung (Z 10) im Modell
-    `nichtGeregelt`, sofern nicht Abs 1a erfüllt ist; ebenso Krisenintervention und Bestattungskosten. -/
+/-- Abs 1a braucht ein beendetes Strafverfahren. -/
+theorem abs1a_ohne_ende_nicht :
+    abs1aErfuellt { muster with leistung := .pauschalentschaedigung, minderjaehrigBeiTat := true, schwereBestaetigt := true } = false := by
+  decide
+
+/-- Beispiele zu Abs 1 Satz 4: Psychotherapiekosten (§ 4 Abs 5) haben keine Frist; dieselbe Angabe bei
+    anderer Leistung wirkt nicht. -/
+theorem beispiele_fristfrei :
+    beginn { muster with leistung := .heilfuersorge, kostenNach4Abs5 := true, monatAntrag := 60 } = .abMonat 2 ∧
+    beginn { muster with leistung := .heilfuersorge, monatAntrag := 60 } = .abMonat 61 ∧
+    beginn { muster with kostenNach4Abs5 := true, monatAntrag := 60 } = .abMonat 61 := by
+  decide
+
+/-- Grenztag des § 16 Abs 22 Satz 2 beidseitig: Handlung am 31. Dezember 2019 (frühere Fassung) und am
+    1. Jänner 2020; Psychotherapiekosten auch für die ältere Handlung ohne Frist. -/
+theorem beispiele_uebergang :
+    beginn { muster with tattag := ⟨2019, 12, 31⟩ } = .vorfassung ∧
+    beginn { muster with tattag := ⟨2020, 1, 1⟩ } = .abMonat 2 ∧
+    beginn { muster with tattag := ⟨2019, 12, 31⟩, leistung := .heilfuersorge, kostenNach4Abs5 := true } = .abMonat 2 := by
+  decide
+
+/-- Befund (§ 10 Abs 1): Bei Handlungen ab 2020 und Anträgen der Satz-2-Liste ohne Fristfreiheit beginnt ein
+    fristgerechter Antrag nie später als ein verspäteter; verspätet beginnt die Leistung erst im Monat nach
+    dem Antrag und nicht vor den Voraussetzungen. -/
+theorem verspaetung_kostet_rueckwirkung (l : Leistung) (hl : beiVerspaetungZuErbringen l = true)
+    (e vor frueh spaet : Nat) (hf : frueh ≤ e + 36) (hs : e + 36 < spaet)
+    (t : Grundlagen.Datum) (ht : handlungAb2020 t = true) :
+    ∃ b b', beginn { leistung := l, monatEreignis := e, monatAntrag := frueh, monatVoraussetzungen := vor,
+                     kostenNach4Abs5 := false, tattag := t } = .abMonat b ∧
+      beginn { leistung := l, monatEreignis := e, monatAntrag := spaet, monatVoraussetzungen := vor,
+               kostenNach4Abs5 := false, tattag := t } = .abMonat b' ∧
+      b ≤ b' ∧ b' = max (spaet + 1) vor := by
+  refine ⟨vor, max (spaet + 1) vor, ?_, ?_, by omega, rfl⟩
+  · simp [beginn, fristfrei, ht, binnenDreiJahren, hf, abs1aErfuellt]
+  · have h1 : ¬ (spaet ≤ e + 36) := by omega
+    simp [beginn, fristfrei, ht, binnenDreiJahren, h1, abs1aErfuellt, hl]
+
+/-- Befund (§ 10 Abs 1 Satz 2): Bei verspätetem Antrag zu einer Handlung ab 2020 ist die
+    Pauschalentschädigung (Z 10) im Modell `nichtGeregelt`, sofern nicht Abs 1a erfüllt ist. -/
 theorem verspaeteter_antrag_pauschale_nicht_geregelt (a : Antrag)
     (h : binnenDreiJahren a.monatEreignis a.monatAntrag = false) (hp : a.leistung = .pauschalentschaedigung)
-    (h1a : abs1aErfuellt a = false) : beginn a = .nichtGeregelt := by
-  simp [beginn, h, h1a, hp, beiVerspaetungZuErbringen]
+    (ht : handlungAb2020 a.tattag = true) (h1a : abs1aErfuellt a = false) : beginn a = .nichtGeregelt := by
+  have hf : fristfrei a = false := by simp [fristfrei, hp]
+  simp [beginn, hf, h, h1a, ht, hp, beiVerspaetungZuErbringen]
 
 /-- Befund (§ 10 Abs 1a): Mit der Voraussetzung des Abs 1a kommt die Pauschale auch nach mehr als drei
     Jahren seit der Tat, sofern der Antrag binnen drei Jahren nach Ende des Strafverfahrens kommt. -/
@@ -186,6 +263,6 @@ theorem minderjaehrige_pauschale_nach_strafverfahren (a : Antrag)
     (hb : a.schwereBestaetigt = true) (e : Nat) (he : a.monatEndeStrafverfahren = some e)
     (hfrist : a.monatAntrag ≤ e + 36) : beginn a = .abMonat a.monatVoraussetzungen := by
   have h1a : abs1aErfuellt a = true := by simp [abs1aErfuellt, hl, hm, hb, he, hfrist]
-  simp [beginn, h1a]
+  simp [beginn, fristfrei, hl, h1a]
 
 end AustrianLawLean.VOG.Antrag

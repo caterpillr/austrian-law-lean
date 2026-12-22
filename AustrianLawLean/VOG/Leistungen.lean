@@ -88,7 +88,7 @@ beides stimmt mit der Subtraktion überein). (4) Das Modell gilt für Handlungen
 
 * Höhe und Berechnung der übrigen Leistungen (Verdienstentgang, Pflegezulage, Heilfürsorge nach
   §§ 3 bis 7), die einkommensabhängige Zusatzleistung und die Bestattungskosten (§ 2 Z 8 nur als
-  Aufzählungspunkt), Krisenintervention (§§ 4 Abs 5, 4a).
+  Aufzählungspunkt), Krisenintervention (§ 4a) und die Kosten psychotherapeutischer Behandlung (§ 4 Abs 5).
 * Handlungen vor dem 1. April 2013 (ältere Fassungen des § 6a, andere Beträge; § 16 Abs 10 und 13),
   Wertsicherung (Anpassung) der Beträge, falls vorgesehen.
 * § 12 im Einzelnen: Wirksamkeit des Forderungsübergangs gegenüber dem Schädiger (§§ 1395, 1396 ABGB),
