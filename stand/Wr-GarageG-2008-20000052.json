@@ -30,7 +30,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+        "AustrianLawLean/Fragen/Garagen.lean",
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/WrGarG/Stellplatzverpflichtung.lean"
       ],
       "land": "Wien"
     },
@@ -58,9 +60,108 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/WrGarG/Stellplatzverpflichtung.lean"
       ],
       "land": "Wien"
+    },
+    {
+      "kurz": "WGarG 2008",
+      "land": "Wien",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40018223",
+      "hash": "sha256:972f59efa882395f2a543496a4959aefa650753562eda57608f7cb22ab979257",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Ausstattung.lean"
+      ]
+    },
+    {
+      "kurz": "WGarG 2008",
+      "land": "Wien",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40018224",
+      "hash": "sha256:9775187db4cbbab053f9b03e540779ae1a6fe3da154f7f8ca907d48ffe579d65",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Ausstattung.lean"
+      ]
+    },
+    {
+      "kurz": "WGarG 2008",
+      "land": "Wien",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40016498",
+      "hash": "sha256:724a1544fdd228f1f2470564fddb911544e0fa4eb21680e1b1ad68e51296c967",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Ausstattung.lean"
+      ]
+    },
+    {
+      "kurz": "WGarG 2008",
+      "land": "Wien",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40018225",
+      "hash": "sha256:78af1d2b2a66251bfadd3071b906771a04749802802e9e3cb4a0a4b1d5db1509",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Ausstattung.lean"
+      ]
+    },
+    {
+      "kurz": "WGarG 2008",
+      "land": "Wien",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40001277",
+      "hash": "sha256:a6f7faf043fd5bfea223bac8f0a889d9dcbea54032078b039e4f624666de5b13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Ausstattung.lean"
+      ]
+    },
+    {
+      "kurz": "WGarG 2008",
+      "land": "Wien",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40014388",
+      "hash": "sha256:e34f8dad12e2c05569ff9cefb04e91c90946f677632f196d7dc1645228c92c10",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Ausstattung.lean"
+      ]
+    },
+    {
+      "kurz": "WGarG 2008",
+      "land": "Wien",
+      "gesetzesnummer": "20000052",
+      "art": "§",
+      "nummer": "50b",
+      "dokumentnummer": "LWI40016508",
+      "hash": "sha256:1a2eb37d2e139a0db67b7d92c6840caa953b99d49dae9ecb57749c0cdb17d619",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Stellplatzverpflichtung.lean"
+      ]
     }
   ]
 }

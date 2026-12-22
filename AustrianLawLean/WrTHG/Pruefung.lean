@@ -63,6 +63,8 @@ zusätzliche Situationen kommen nach § 5 Abs 3 Satz 2 darüber hinaus (Lesart).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 1, 2, 5, 6a Wiener Hundeführscheinverordnung (Theorie mit 80 %, drei Module, Modul III beim verpflichtenden Hundeführschein) | `theorie_gdw_fehler`, `theorie_grenze_30`, `modul3_radfahrer_offen`
+
 namespace AustrianLawLean.WrTHG.Pruefung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)

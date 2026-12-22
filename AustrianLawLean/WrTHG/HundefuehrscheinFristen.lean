@@ -109,6 +109,8 @@ Modell leer).
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5a Abs 4, 8, 8a, 12 Wiener Tierhaltegesetz im Kalender, Verwaltungsgericht Wien VGW-001/042/9497/2025 | `frist_nie_frueher_als_ab_aufnahme`, `welpe_lesarten`, `fenster_laenge`, `zweiter_verstoss_tage`
+
 namespace AustrianLawLean.WrTHG.HundefuehrscheinFristen
 
 open AustrianLawLean.Grundlagen

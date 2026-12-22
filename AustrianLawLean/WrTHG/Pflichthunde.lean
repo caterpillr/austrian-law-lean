@@ -106,6 +106,8 @@ Erscheinungsbild des Hundes vorzunehmen“, und regelt in Satz 2 nur den Fall mi
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 5a Abs 2 und 10 Wiener Tierhaltegesetz, Verordnung LGBl. Nr. 33/2010 (zwölf Rassen und Kreuzungen), Verwaltungsgericht Wien | `kreuzung_mit_gelistetem_ja`, `nein_gdw`, `offen_nur_spaetere_generation`, `erscheinungsbild_vor_abstammung`, `einstufung_monoton`
+
 namespace AustrianLawLean.WrTHG.Pflichthunde
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
