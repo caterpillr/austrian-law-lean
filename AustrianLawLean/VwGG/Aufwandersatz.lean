@@ -83,6 +83,7 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 47 bis §
 * Beträge sind ganze Cent; die Höhe der Pauschalen setzt der Bundeskanzler per Verordnung fest (§ 49 Abs 1, Abs 2 Satz 1, Abs 4 Satz 2), das ist die VwGH-Aufwandersatzverordnung 2014 (im RIS Bundesrecht konsolidiert); die Beträge sind dort nachzulesen und im Modell Eingabe, nie Konstante.
 * Ob ein Schriftsatz „durch einen Rechtsanwalt (Steuerberater oder Wirtschaftsprüfer)“ eingebracht wurde, ist eine Tatsache (Eingabe der Kostenregel).
 * Die Art 133 Abs 6 Z 2 und 3 und Abs 8 B-VG sind als Tatsache der Fallgruppe Eingabe der Anspruchsregel; ihre Voraussetzungen stehen im B-VG (Modul zur Gerichtsbarkeit des B-VG).
+* § 49 Abs 3 Satz 1: Die Fahrt liegt im Inland, und der Tarifpreis ist der des notwendigen Ausmaßes; weder ‚Inland‘ noch ‚notwendig‘ ist Eingabe (`fahrkostenErsatz` rechnet jede Fahrt).
 * § 47 Abs 5: Wer Rechtsträger ist (der, in dessen Namen die Behörde im Verwaltungsverfahren gehandelt hat), ist eine Tatsache; die Zuweisung des Aufwandersatzes an ihn, auch des vom Revisionswerber zu leistenden, ist hier nur zitiert.
 
 ## Mutationstest
@@ -98,6 +99,8 @@ Abgefragt am 15. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 47 bis §
 * @nicht-modelliert p49/abs1: Verordnungsermächtigung für die Pauschalbeträge (Höhe durch Verordnung des Bundeskanzlers, VwGH-Aufwandersatzverordnung 2014, „durchschnittlichen Kosten“): Betrag ist Eingabe, nicht im Gesetz festgelegt
 * @nicht-modelliert p49/abs2/satz1: Verordnungsermächtigung für die Pauschalbeträge der Behörden („durchschnittlichen Aufwand der Behörden“; VwGH-Aufwandersatzverordnung 2014): Betrag ist Eingabe; die Grenze der Hälfte steht in `pauschaleBehoerdeZulaessig`
 * @nicht-modelliert p49/abs6/satz1: Fiktion (mehrere Mitbeteiligte gelten für jede Art von Aufwendungen als eine Partei); sie wirkt über die Sätze 2 bis 6, die modelliert sind
+* § 49 Abs 3 Satz 1: ‚Inland‘ und das notwendige Ausmaß sind Annahmen der Fahrtkostenregel (siehe Annahmen), nur die Tarifklasse und die Ermäßigung sind gerechnet
+* @nicht-modelliert p49/abs6/satz4: Die Zahlung des errechneten Betrags an den Mitbeteiligten mit der größten Entfernung ist nicht gerechnet (`weitesteEntfernung` gibt nur Kilometer)
 * @nicht-modelliert p49/abs6/satz5: Schuldbefreiende Wirkung der Zahlung gegenüber allen Mitbeteiligten: Rechtsfolge der Zahlung ohne Betrag und Frist
 
 Keine Rechtsauskunft. Siehe README.
@@ -146,8 +149,8 @@ inductive Ausgang where
 def massgeblicherAusgang (a : Ausgang) (nachVorlage aoRevision vorverfahrenEingeleitet : Bool) : Ausgang :=
   match a with
   | .teilaufhebung => .aufhebung
-  | .zurueckweisung => if nachVorlage || (aoRevision && vorverfahrenEingeleitet) then .abweisung else .zurueckweisung
-  | .zurueckziehung => if nachVorlage || (aoRevision && vorverfahrenEingeleitet) then .abweisung else .zurueckziehung
+  | .zurueckweisung => if (!aoRevision && nachVorlage) || (aoRevision && vorverfahrenEingeleitet) then .abweisung else .zurueckweisung
+  | .zurueckziehung => if (!aoRevision && nachVorlage) || (aoRevision && vorverfahrenEingeleitet) then .abweisung else .zurueckziehung
   | .abweisung => .abweisung
   | .aufhebung => .aufhebung
   | .sachentscheidung => .sachentscheidung
@@ -162,6 +165,7 @@ theorem massgeblicherAusgang_faelle :
     massgeblicherAusgang .zurueckziehung false false true = .zurueckziehung ∧ massgeblicherAusgang .zurueckweisung false false false = .zurueckweisung ∧
     massgeblicherAusgang .zurueckziehung false true true = .abweisung ∧ massgeblicherAusgang .zurueckziehung false true false = .zurueckziehung ∧
     massgeblicherAusgang .zurueckweisung false false true = .zurueckweisung ∧
+    massgeblicherAusgang .zurueckweisung true true false = .zurueckweisung ∧ massgeblicherAusgang .zurueckziehung true true false = .zurueckziehung ∧
     massgeblicherAusgang .abweisung false false false = .abweisung ∧ massgeblicherAusgang .aufhebung false false false = .aufhebung ∧
     massgeblicherAusgang .sachentscheidung false false false = .sachentscheidung ∧ massgeblicherAusgang .sonstige false false false = .sonstige := by
   decide
@@ -227,7 +231,8 @@ theorem anspruchNach47bis51_faelle :
     anspruchNach47bis51 .mitbeteiligter .zurueckziehung false false false false = .nichtBegruendet ∧
     anspruchNach47bis51 .mitbeteiligter .zurueckweisung false true true false = .besteht ∧
     anspruchNach47bis51 .mitbeteiligter .zurueckweisung false true false false = .nichtBegruendet ∧
-    anspruchNach47bis51 .mitbeteiligter .zurueckweisung false false true false = .nichtBegruendet := by
+    anspruchNach47bis51 .mitbeteiligter .zurueckweisung false false true false = .nichtBegruendet ∧
+    anspruchNach47bis51 .mitbeteiligter .zurueckweisung true true false false = .nichtBegruendet := by
   decide
 
 /-! ## § 48 VwGG: Ersatzfähige Kosten -/
@@ -322,6 +327,7 @@ def tarifklasse : Verkehrsmittel → Tarifklasse
 theorem tarifklasse_faelle : tarifklasse .eisenbahn = .erste ∧ tarifklasse .anderes = .zweite := by decide
 
 /-- § 49 Abs 3 Satz 3 VwGG: Der Fahrpreis ist nach den geltenden Tarifen zu vergüten, wobei bestehende allgemeine Tarifermäßigungen zu berücksichtigen sind (Beträge in Cent). Die Ermäßigung mindert den Ersatz höchstens auf null.
+    **Annahme** (§ 49 Abs 3 Satz 1): Die Fahrt liegt im Inland und `tarifpreis` ist der des notwendigen Ausmaßes; beides prüft die Funktion nicht.
     @key p49/abs3/satz3 -/
 def fahrkostenErsatz (tarifpreis ermaessigung : Nat) : Nat := tarifpreis - ermaessigung
 
@@ -390,10 +396,9 @@ theorem gleicheTeile_grenzen :
     gleicheTeile 900 3 = some (300, 0) ∧ gleicheTeile 1000 3 = some (333, 1) ∧ gleicheTeile 100 0 = none := by
   decide
 
-/-- § 49 Abs 6 Satz 3 und 4 VwGG: Der Berechnung der Reisekosten sind die Verhältnisse jenes Mitbeteiligten zugrunde zu legen, der die größte Entfernung zurückzulegen hatte; der errechnete Betrag ist an diesen zu zahlen. Gibt die größte Entfernung
+/-- § 49 Abs 6 Satz 3 und 4 VwGG: Der Berechnung der Reisekosten sind die Verhältnisse jenes Mitbeteiligten zugrunde zu legen, der die größte Entfernung zurückzulegen hatte; der errechnete Betrag ist an diesen zu zahlen (Zahlung nicht modelliert). Gibt die größte Entfernung
     (in Kilometern), `none` ohne Mitbeteiligte.
-    @key p49/abs6/satz3
-    @key p49/abs6/satz4 -/
+    @key p49/abs6/satz3 -/
 def weitesteEntfernung (entfernungen : List Nat) : Option Nat :=
   entfernungen.foldl (fun acc e => some (match acc with
     | none => e
