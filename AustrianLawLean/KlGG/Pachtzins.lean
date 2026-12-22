@@ -74,7 +74,7 @@ Abfrage im RIS (Justiz, Norm ‚KlGG §11‘, 3 Treffer, ‚KlGG‘ 65 Treffer).
   2. Juli zu spät (im selben Satz gezeigt).
 * **Vorausschau: letzter Tag des Beginns** (`vorausschau_grenze`, `vorausschau_lesarten`, `vorausschau_frueher_beginn`): Sind die vier Wochen im
   laufenden Kalenderjahr abzuschließen, muss die Auflage spätestens am 4. Dezember beginnen; genügt der Beginn vor Jahresende, auch später.
-  Dazwischen ist das Ergebnis offen. Ein früherer Beginn (auch im Vorjahr) ist nach beiden Lesarten `ja`: „spätestens“ nennt nur eine Obergrenze.
+  Dazwischen ist das Ergebnis offen. Ein Beginn vor dem 1. Jänner des laufenden Jahres ist `offen`: „spätestens“ nennt nur eine Obergrenze, die Vorausschau hängt aber am laufenden Kalenderjahr.
 * **Bekanntmachung „mindestens zwei Wochen vor“** (`bekanntmachungRechtzeitigW`, `bekanntmachung_lesarten`, `bekanntmachung_freier_tag`): Bei genau 14 Tagen zwischen Bekanntmachung
   und Beginn ist das Ergebnis `offen` (strengere Zählung: ganze zwei Wochen vor dem Beginn); ab 15 Tagen `ja`, unter 14 `nein`. Ist der rechnerisch letzte Tag der Bekanntmachung ein freier Tag,
   gilt rückwärts weder Art 5 EuFrÜb noch der **nächste** Werktag; zwischen dem vorangehenden Werktag und dem rechnerischen Tag ist das Ergebnis `offen` (10 ObS 90/20p).
@@ -316,7 +316,8 @@ theorem bekanntmachung_freier_tag :
     **Lesart:** Die vier Wochen (28 Tage ab dem Beginn einschließlich, also die Tage des Beginns bis zum 31. Dezember; anders als
     bei den Fristen mit Ereignis, bei denen der Tag des Ereignisses nicht mitzählt) sind im laufenden Kalenderjahr abzuschließen; der
     Wortlaut „spätestens vor Ablauf des laufenden Kalenderjahres mindestens vier Wochen lang“ lässt auch die Lesart zu, dass
-    nur der Beginn vor Jahresende liegen muss. „Spätestens“ nennt nur eine Obergrenze: Ein früherer Beginn (auch im Vorjahr) ist immer rechtzeitig (**Lesart:** eine Grenze nach unten wäre ein Umkehrschluss). Geprüft wird nur
+    nur der Beginn vor Jahresende liegen muss. „Spätestens“ nennt nur eine Obergrenze: Diese Funktion prüft nur sie, auch ein Beginn im Vorjahr ergibt `true`. Ob eine solche Auflage noch
+    die des laufenden Jahres ist, lässt `vorausschauRechtzeitigW` offen. Geprüft wird nur
     der Beginn, nicht der Inhalt der Vorausschau (Angaben für das folgende Jahr).
     @key 10011324/p11a/abs3 -/
 def vorausschauRechtzeitig (jahr : Nat) (beginn : Datum) : Bool :=
@@ -355,13 +356,15 @@ theorem vorausschau_grenze :
     dürfen ins nächste Jahr reichen); ein früherer Beginn genügt immer. -/
 def vorausschauBeginntImJahr (jahr : Nat) (beginn : Datum) : Bool := beginn.toTag ≤ Datum.toTag ⟨jahr, 12, 31⟩
 
-/-- § 11a Abs 3 ohne Entscheidung zwischen den Lesarten: `ja`, wenn die vier Wochen im laufenden Jahr abgeschlossen sind (dann
+/-- § 11a Abs 3 ohne Entscheidung zwischen den Lesarten: `offen` bei Beginn vor dem 1. Jänner des Jahres `jahr` (der Wortlaut knüpft
+    Auflage und Inhalt an das „laufende Kalenderjahr“, nennt aber nur eine Obergrenze); `ja`, wenn die vier Wochen im laufenden Jahr abgeschlossen sind (dann
     genügt es nach beiden Lesarten), `offen`, wenn die Auflage nicht mehr im laufenden Jahr endet, aber nicht später beginnt als der Tag, auf den
     ein Fristende am 31. Dezember nach der Regel `r` im Kalender `k` rückt (ob „vor Ablauf des laufenden Kalenderjahres“ ein Fristende im Sinn von Art 5 EuFrÜb ist,
     ist eine Lesart; ein Beginn bis zum 31. Dezember liegt immer in dieser Grenze, weil das Fristende nie vor dem
     31. Dezember liegt, `vorausschau_frueher_beginn`); sonst `nein`. -/
 def vorausschauRechtzeitigW (r : Fristende.Regel) (k : Fristende.Fristkalender) (jahr : Nat) (beginn : Datum) : Wertung :=
-  if vorausschauRechtzeitig jahr beginn then .ja
+  if beginn.toTag < Datum.toTag ⟨jahr, 1, 1⟩ then .offen
+  else if vorausschauRechtzeitig jahr beginn then .ja
   else if beginn.toTag ≤ (r.ende k (Datum.toTag ⟨jahr, 12, 31⟩)).spaet then .offen
   else .nein
 
@@ -378,14 +381,15 @@ theorem vorausschau_lesarten :
     vorausschauRechtzeitigW .zivilrecht beispielKalender 2028 ⟨2029, 1, 3⟩ = .nein := by
   decide
 
-/-- **Früher Beginn ist `ja`** (§ 11a Abs 3, „spätestens“): Eine Auflage ab 1. Dezember 2025 genügt für das Kalenderjahr 2026 nach beiden Lesarten (die
-    vier Wochen sind vor Ablauf des 31. Dezember 2026 längst gelegt); ebenso ab 1. Jänner 2026. Am 31. Dezember 2026 (letzter Tag) ist es nur nach der
-    Lesart ‚Beginn genügt‘ rechtzeitig: `offen` (die Bool-Sicht dieser Lesart: ja); am 1. Jänner 2027: `nein` (auch in der Bool-Sicht). -/
+/-- **Ein Beginn im Vorjahr ist `offen`** (§ 11a Abs 3): Eine Auflage ab 1. oder 31. Dezember 2025 wahrt die Obergrenze für 2026 (Bool-Sicht: ja), ob sie
+    die Vorausschau des Jahres 2026 ist, sagt der Text nicht; ab 1. Jänner 2026 `ja`. Am 31. Dezember 2026 (letzter Tag) ist es nur nach der
+    Lesart ‚Beginn genügt‘ rechtzeitig: `offen`; am 1. Jänner 2027: `nein` (auch in der Bool-Sicht). -/
 theorem vorausschau_frueher_beginn :
     vorausschauRechtzeitig 2026 ⟨2025, 12, 1⟩ = true ∧ vorausschauBeginntImJahr 2026 ⟨2025, 12, 1⟩ = true ∧
     vorausschauBeginntImJahr 2026 ⟨2026, 12, 31⟩ = true ∧ vorausschauBeginntImJahr 2026 ⟨2027, 1, 1⟩ = false ∧
     vorausschauRechtzeitig 2026 ⟨2026, 12, 4⟩ = true ∧ vorausschauRechtzeitig 2026 ⟨2026, 12, 5⟩ = false ∧
-    vorausschauRechtzeitigW .zivilrecht beispielKalender 2026 ⟨2025, 12, 1⟩ = .ja ∧
+    vorausschauRechtzeitigW .zivilrecht beispielKalender 2026 ⟨2025, 12, 1⟩ = .offen ∧
+    vorausschauRechtzeitigW .zivilrecht beispielKalender 2026 ⟨2025, 12, 31⟩ = .offen ∧
     vorausschauRechtzeitigW .zivilrecht beispielKalender 2026 ⟨2026, 1, 1⟩ = .ja ∧
     vorausschauRechtzeitigW .zivilrecht beispielKalender 2026 ⟨2026, 12, 31⟩ = .offen ∧
     vorausschauRechtzeitigW .zivilrecht beispielKalender 2026 ⟨2027, 1, 1⟩ = .nein := by
