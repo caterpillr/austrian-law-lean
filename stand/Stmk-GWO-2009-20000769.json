@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000769",
+  "indizes": [
+    "0350 Gemeindewahl"
+  ],
   "normen": [
     {
       "kurz": "Stmk. GWO 2009",

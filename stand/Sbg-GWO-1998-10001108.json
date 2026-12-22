@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "10001108",
+  "indizes": [
+    "2 Gemeindewesen"
+  ],
   "normen": [
     {
       "kurz": "Sbg. GWO 1998",

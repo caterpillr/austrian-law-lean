@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000304",
+  "indizes": [
+    "0350 Gemeindewahl, Bürgermeisterwahl"
+  ],
   "normen": [
     {
       "kurz": "Bgld. GWO 1992",
