@@ -15,12 +15,12 @@ open AustrianLawLean.AVG.Fristen (tagNr)
 
 /-! ## Untersuchungshaft und Freispruch -/
 
-/-- **Frage:** Ich war 100 Tage in Untersuchungshaft und wurde dann freigesprochen. Wie viel Geld steht mir für die Zeit in Haft mindestens und höchstens zu, wenn keine Zeit auf eine andere Strafe angerechnet wurde?
-    **Antwort:** Für die Beeinträchtigung durch den Freiheitsentzug zwischen 2 000,00 Euro (20 Euro je Tag) und 5 000,00 Euro (50 Euro je Tag), § 5 Abs 2 StEG. Der Ersatz eines Vermögensschadens (etwa Verdienstentgang) kommt nach dem ABGB dazu und ist hier nicht berechnet; welcher Betrag im Rahmen angemessen ist, entscheidet das Gericht. -/
+/-- **Frage:** Ich war 100 Tage in Untersuchungshaft und wurde dann freigesprochen. Stehen mir dafür mindestens 2 000 Euro zu, wenn nichts auf eine Strafe angerechnet und nichts gemindert wird?
+    **Antwort:** Ja, nach dem Modell (Haftbeginn nach 2010, Anspruch dem Grunde nach): Für die Beeinträchtigung zwischen 2 000,00 Euro (20 Euro je Tag) und 5 000,00 Euro (50 Euro je Tag), § 5 Abs 2 StEG. Der Ersatz eines Vermögensschadens (etwa Verdienstentgang) ist nicht berechnet; welcher Betrag im Rahmen angemessen ist, entscheidet das Gericht. Ob eine Minderung (§ 3 Abs 2, § 4 Abs 1) unter den Mindestbetrag führen darf, bleibt offen. -/
 theorem frage_rahmen_100_tage : Hoehe.rahmen 100 0 = (200000, 500000) := by decide
 
-/-- **Frage:** Von meinen 100 Tagen in Untersuchungshaft wurden 40 auf eine Strafe in einem anderen Verfahren angerechnet. Wie viel steht mir noch zu?
-    **Antwort:** Nach dem Modell nur noch für 60 Tage: zwischen 1 200,00 und 3 000,00 Euro. Das Gesetz schließt die Haftung aus, „soweit“ die Zeit angerechnet wurde (§ 3 Abs 1 Z 1 StEG); die tageweise Rechnung ist eine Lesart. -/
+/-- **Frage:** Von meinen 100 Tagen in Untersuchungshaft wurden 40 auf eine Strafe in einem anderen Verfahren angerechnet. Bekomme ich die Entschädigung trotzdem für alle 100 Tage?
+    **Antwort:** Nein, nach dem Modell nur für 60 Tage: zwischen 1 200,00 und 3 000,00 Euro (ohne Minderung). Das Gesetz schließt die Haftung aus, „soweit“ die Zeit angerechnet wurde (§ 3 Abs 1 Z 1 StEG); die tageweise Rechnung ist eine Lesart. -/
 theorem frage_anrechnung : Hoehe.rahmen 100 40 = (120000, 300000) := by decide
 
 /-- **Frage:** Ich wurde nach Untersuchungshaft freigesprochen, weil ich die Tat nicht begangen habe (§ 259 Z 3 StPO). Darf das Gericht den Betrag mindern, weil ich zunächst dringend tatverdächtig war?
@@ -38,16 +38,16 @@ theorem frage_diversion :
 
 /-! ## Frist -/
 
-/-- **Frage:** Ich habe am 10. Jänner 2026 von meinem Freispruch erfahren (ohne Aufforderung des Bundes, ohne Wiederaufnahme). Bis wann kann ich klagen?
-    **Antwort:** Bis zum 10. Jänner 2029: Der Anspruch verjährt drei Jahre nach Ablauf des Tages, an dem die anspruchsbegründenden Voraussetzungen bekannt wurden (§ 8 Abs 1 StEG); am 10. Jänner 2029 ist er noch nicht verjährt, am 11. Jänner 2029 ja. Der Tag der Kenntnis zählt nach dem Modell nicht mit (Anwendung der Fristberechnung). -/
+/-- **Frage:** Ich habe am 15. September 2026 von meinem Freispruch erfahren (keine Aufforderung, keine Wiederaufnahme). Ist eine Klage am Montag, 17. September 2029, noch rechtzeitig?
+    **Antwort:** Ja. Drei Jahre ab Kenntnis (§ 8 Abs 1 StEG) enden rechnerisch am 15. September 2029, einem Samstag; das Ende rückt auf den Montag (Art 5 EuFrÜb; zu Verjährungsfristen allgemein OGH RS0017550 und 1 Ob 55/13i, nicht zum StEG ergangen). Am 18. September ist der Anspruch verjährt. -/
 theorem frage_frist_drei_jahre :
-    Verfahren.verjaehrt Verfahren.beispielVerjaehrung (tagNr 2029 1 10) = false ∧
-    Verfahren.verjaehrt Verfahren.beispielVerjaehrung (tagNr 2029 1 11) = true := by decide
+    let v := { Verfahren.beispielVerjaehrung with kenntnis := ⟨2026, 9, 15⟩ }
+    Verfahren.beispielVerjaehrt v (tagNr 2029 9 17) = .nein ∧ Verfahren.beispielVerjaehrt v (tagNr 2029 9 18) = .ja := by decide +kernel
 
-/-- **Frage:** Ich habe am 10. Jänner 2026 von meinem Freispruch erfahren, meine Frist endet also am 10. Jänner 2029. Am 1. Dezember 2028 habe ich den Bund schriftlich aufgefordert, meinen Anspruch zu prüfen; die Finanzprokuratur hat nie geantwortet. Wird meine Frist länger?
-    **Antwort:** Ja: Die Verjährung ist durch die Aufforderung für die dort bestimmte Frist von drei Monaten gehemmt (§ 8 Abs 2, § 9 Abs 1 StEG); nach dem Modell endet die Klagefrist dann 90 Tage später, am 10. April 2029 (statt am 10. Jänner 2029). -/
+/-- **Frage:** Ich habe am 10. Jänner 2026 von meinem Freispruch erfahren. Am 1. Dezember 2028 habe ich den Bund schriftlich aufgefordert, meinen Anspruch zu prüfen; die Finanzprokuratur hat nie geantwortet. Wird meine Frist länger?
+    **Antwort:** Ja: Die Verjährung ist durch die Aufforderung für die dort bestimmte Frist von drei Monaten gehemmt (§ 8 Abs 2, § 9 Abs 1 StEG); nach dem Modell endet die Klagefrist 90 Tage später, am 10. April 2029 (statt am 10. Jänner 2029). -/
 theorem frage_aufforderung :
-    Verfahren.verjaehrt { Verfahren.beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩ } (tagNr 2029 4 10) = false ∧
-    Verfahren.verjaehrt { Verfahren.beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩ } (tagNr 2029 4 11) = true := by decide
+    let v := { Verfahren.beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩ }
+    Verfahren.beispielVerjaehrt v (tagNr 2029 4 10) = .nein ∧ Verfahren.beispielVerjaehrt v (tagNr 2029 4 11) = .ja := by decide +kernel
 
 end AustrianLawLean.Fragen.Haftentschaedigung

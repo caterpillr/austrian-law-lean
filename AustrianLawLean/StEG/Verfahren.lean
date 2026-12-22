@@ -1,4 +1,5 @@
 import AustrianLawLean.AHG.Haftung
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
@@ -20,54 +21,65 @@ Zitate:
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "StEG 2005 §8"` (Justiz, 2 Rechtssätze, im RIS gelesen); zu §§ 7, 9, 11 und 12 keine eigene Abfrage (Ergebnis der Abfrage zu § 8: RS0126070 nennt auch § 9 Abs 1).
-* **OGH RS0126070** (ECLI:AT:OGH0002:2010:RS0126070): »§ 8 Abs 2 StEG 2005 regelt ebenso wie § 6 Abs 1 AHG eine Fortlaufhemmung. Diese wird durch die Antwort des Bundes auf das Aufforderungsschreiben (§ 9 Abs 1 StEG 2005) nur beendet, wenn die Antwort den Ersatzanspruch eindeutig (- ganz oder teilweise -) entweder anerkennt oder ablehnt. Ein ‚unpräjudizielles‘ Vergleichsanbot ist nicht ausreichend.« Im Modell bedeutet `Verjaehrung.antwort = none` auch eine nicht eindeutige Antwort (Satz `unpraejudizielle_antwort_beendet_nicht`).
+* **OGH RS0126070** (ECLI:AT:OGH0002:2010:RS0126070): »§ 8 Abs 2 StEG 2005 regelt ebenso wie § 6 Abs 1 AHG eine Fortlaufhemmung. Diese wird durch die Antwort des Bundes auf das Aufforderungsschreiben (§ 9 Abs 1 StEG 2005) nur beendet, wenn die Antwort den Ersatzanspruch eindeutig (- ganz oder teilweise -) entweder anerkennt oder ablehnt. Ein ‚unpräjudizielles‘ Vergleichsanbot ist nicht ausreichend.« Ob eine Antwort eindeutig ist, ist im Modell eine Wertung (`Antwort.eindeutig`, Voreinstellung `offen`); eine nicht eindeutige Antwort wirkt wie keine (`nicht_eindeutig_wie_keine`).
 * **OGH RS0126596** (ECLI:AT:OGH0002:2010:RS0126596): »Stellt der Europäische Gerichtshof für Menschenrechte (EGMR) die Konventionswidrigkeit einer Verurteilung zu einer Freiheitsstrafe durch ein österreichisches Gericht [...] fest, ist für die Verjährung des Entschädigungsanspruchs nach § 2 Abs 1 Z 3 StEG 2005 nicht auf die Kenntnis der Entscheidung des EGMR abzustellen. Der Anspruch verjährt in der Regel in 3 Jahren nach Ablauf des Tages, an dem der Geschädigte nach Wiederaufnahme oder Erneuerung des Verfahrens Kenntnis von der nachträglichen Einstellung des Verfahrens, von seinem Freispruch oder der Verhängung einer milderen Strafe oder vorbeugenden Maßnahme erhält [...]«. Das Modell nimmt `kenntnis` als gegebenes Datum; wann die »vollständige Kenntnis« eintritt, entscheidet der Aufrufer.
 
 ## Lesarten und Anwendungen (nicht im Wortlaut)
 
-* **Beginn und Ende der Dreijahresfrist (Anwendung, wie im AHG-Modell):** „in drei Jahren nach Ablauf des Tages“: Letzter Tag der Klage ist der Tag, der drei Jahre nach dem Tag der Kenntnis dasselbe Datum trägt (`Grundlagen.Datum.plusJahre`, Fristende nach der Rechenregel des Moduls `AHG.Haftung`).
-* **Zehnjahresfrist (Lesart):** Satz 2 sagt, der Anspruch verjähre dann „erst in zehn Jahren nach der Festnahme oder der Anhaltung“. Das Modell liest „erst“ als Verlängerung: Das Fristende ist das **spätere** von dem Ende nach Satz 1 (drei Jahre ab Kenntnis, mindestens ein Jahr nach Rechtskraft) und dem Ende zehn Jahre nach der Festnahme; die Zehnjahresfrist verkürzt also nie (`zehn_jahre_nie_kuerzer`). Der Wortlaut sagt nicht, ob Satz 2 das Mindestjahr nach Rechtskraft verdrängt; ein Rechtssatz dazu wurde nicht gefunden. Der Unterschied tritt nur auf, wenn die Rechtskraft mehr als neun Jahre nach der Festnahme eintritt (`beispiel_zehn_jahre_lesart`). Ist die Kenntnis nie eingetreten, setzt der Aufrufer `kenntnis` auf den Tag der Festnahme (die drei Jahre sind dann ohne Wirkung).
+* **Beginn und Ende der Dreijahresfrist (Anwendung, wie im AHG-Modell):** „in drei Jahren nach Ablauf des Tages“: Das rechnerische Ende ist der Tag, der drei Jahre nach dem Tag der Kenntnis dasselbe Datum trägt (`Grundlagen.Datum.plusJahre`).
+* **Ende auf einem freien Tag (Anwendung der Rechtsprechung zu Verjährungsfristen, nicht zum StEG ergangen):** Die Klage ist eine Handlung, die vor Fristablauf vorzunehmen ist. Für Verjährungsfristen wendet der OGH § 903 Satz 3 ABGB ausdehnend an (RS0017550) und daneben Art 5 EuFrÜb (1 Ob 55/13i, 1 Ob 41/99g; Nachweise im Kopf von `Grundlagen.Fristende`). Das Modell verschiebt deshalb das Ende, nach dem alle Tage der Hemmung eingerechnet sind; die Regel ist ein Parameter (`Regel.zivilrecht` in den Beispielen), die Feiertage und die offene Notifikation des Karfreitags kommen aus dem `Fristkalender`.
+* **Zehnjahresfrist (Lesart):** Satz 2 sagt, der Anspruch verjähre dann „erst in zehn Jahren nach der Festnahme oder der Anhaltung“. Das Modell liest „erst“ als Verlängerung: Das Fristende ist das **spätere** von dem Ende nach Satz 1 (drei Jahre ab Kenntnis, mindestens ein Jahr nach Rechtskraft) und dem Ende zehn Jahre nach der Festnahme; die Zehnjahresfrist verkürzt also nie (`zehn_jahre_nie_kuerzer`). Der Wortlaut sagt nicht, ob Satz 2 das Mindestjahr nach Rechtskraft verdrängt; ein Rechtssatz dazu wurde nicht gefunden. Wer Satz 2 als eigene Frist anstelle von Satz 1 liest, kommt unter anderem dann auf ein früheres Ende, wenn die Rechtskraft mehr als neun Jahre oder die Kenntnis mehr als sieben Jahre nach der Festnahme eintritt (`beispiel_zehn_jahre_lesart`). Ist die Kenntnis nie eingetreten, setzt der Aufrufer `kenntnis` auf den Tag der Festnahme (die drei Jahre sind dann ohne Wirkung).
 * **Beginn der Zehnjahresfrist (Lesart):** „nach der Festnahme oder der Anhaltung“ liest das Modell als Tag der Festnahme oder, bei einer Anhaltung ohne vorangegangene Festnahme, als deren Beginn; ob bei lang dauernder Anhaltung deren Ende maßgeblich sein könnte, sagt der Wortlaut nicht.
-* **Hemmung nur vor Fristende (Anwendung):** Das Modell lässt die Hemmung nur wirken, wenn die Aufforderung spätestens am letzten Tag der Frist ergeht (einschließlich der Verlängerung durch eine Wiederaufnahme zum Nachteil); eine bereits abgelaufene Frist wird nicht wiederbelebt (wie in `AHG.Haftung.klagefristEnde`; der Wortlaut „gehemmt“ sagt es nicht).
-* **Dauer der Hemmung (Anwendung):** „für die dort bestimmte Frist“ (drei Monate nach § 9 Abs 1) rechnet das Modell mit `AHG.Haftung.aufforderungsfristEnde` (Monatsfrist ab dem Tag der Aufforderung); die Hemmung dauert bis zum Fristende oder, bei Antwort, bis zu deren Zustellung, höchstens bis zum Fristende (Wortlaut: „innerhalb dieser Frist beantwortet“).
-* **Hemmung bei Wiederaufnahme (Anwendung):** Das Modell nimmt die Dauer der Hemmung als gegebene Zahl der Tage (`wiederaufnahmeTage`); wann sie beginnt, sagt § 8 Abs 2 Satz 2 nicht ausdrücklich.
+* **Hemmung nur vor Fristende (Anwendung):** Die Aufforderung wirkt nur, wenn sie spätestens am letzten Tag der (verschobenen) Frist ergeht, einschließlich der Verlängerung durch eine Wiederaufnahme zum Nachteil; eine abgelaufene Frist wird nicht wiederbelebt (wie in `AHG.Haftung`; der Wortlaut „gehemmt“ sagt es nicht).
+* **Hemmung nur, soweit die Frist läuft (Lesart):** Tage der drei Monate, die vor der Kenntnis liegen, verlängern die Frist nicht (`aufforderung_vor_kenntnis`); wer die ganze Dauer anhängt, kommt auf ein späteres Ende.
+* **Dauer der Hemmung (Anwendung):** „für die dort bestimmte Frist“ (drei Monate nach § 9 Abs 1) rechnet das Modell mit `AHG.Haftung.aufforderungsfristEnde` (Monatsfrist ab dem Tag der Aufforderung); bei einer eindeutigen Antwort innerhalb dieser Frist endet die Hemmung mit deren Zustellung.
+* **Hemmung bei Wiederaufnahme (Anwendung):** Das Modell nimmt die Dauer als gegebene Zahl der Tage (`wiederaufnahmeTage`); der Aufrufer zählt nur Tage, die in die laufende Frist fallen. Wann die Hemmung beginnt, sagt § 8 Abs 2 Satz 2 nicht ausdrücklich.
 * **Zusammentreffen beider Hemmungen (Lesart):** Das Modell addiert die Tage der Hemmung durch die Aufforderung und die der Wiederaufnahme; überschneiden sie sich, zählt es die gemeinsamen Tage doppelt (`klagefristEnde` ist dann eher zu spät als zu früh). Das Gesetz regelt das Zusammentreffen nicht.
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
 
-* **„hinreichend deutlich“ (§ 9 Abs 2)** ist eine Wertung (`Aufforderung.hinreichend`, Pflichtfeld, kein Standardwert). Feststehende Gründe schlagen offen: Hat die geschädigte Person vor Ablauf der drei Monate geklagt oder den Anspruch erst im Rechtsstreit geltend gemacht, steht der Kostenersatz fest, gleich was die Wertung ist (`klage_vor_frist_entscheidet`).
+* **„hinreichend deutlich“ (§ 9 Abs 2)** ist eine Wertung (`Aufforderung.hinreichendDeutlich`); ob überhaupt aufgefordert wurde, ist eine Tatsache (`Aufforderung.aufgefordert`). „soweit er den Ersatzanspruch anerkennt oder erfüllt“: Der Kostenersatz reicht nur so weit wie Anerkenntnis oder Erfüllung; das Modell sagt nur, ob es welchen gibt (`anerkanntOderErfuellt`). Feststehende Gründe schlagen offen: Hat die geschädigte Person vor Ablauf der drei Monate geklagt oder den Anspruch erst im Rechtsstreit geltend gemacht, steht der Kostenersatz bei Anerkenntnis fest, gleich was die Wertung ist (`klage_vor_frist_entscheidet`).
+* **Eindeutigkeit der Antwort (§ 8 Abs 2, RS0126070)** ist eine Wertung; ist sie offen, liegt das Fristende zwischen dem mit und dem ohne Ende der Hemmung durch die Antwort (`klagefrist`).
 * `KostenErgebnis` hat die Instanz `Verfeinerbar` (flach); `kostenersatz_monoton` und `kostenersatz_exakt` sind bewiesen.
 
 ## Befunde
 
-* **Verjährung ist ein Fristende, nicht mehr (`verjaehrt_gdw`):** Der Anspruch ist am Tag `klage` verjährt, wenn dieser Tag nach dem Ende der Klagefrist liegt (`klagefristEnde`); am letzten Tag ist er es nicht, am Tag danach ja (`grenze_drei_jahre`).
-* **Die Aufforderung verkürzt die Klagefrist nie (`aufforderung_verlaengert`)**, und bis ein Jahr nach Rechtskraft gilt der Anspruch immer als nicht verjährt, mit oder ohne Hemmung und Zehnjahresfrist (`rechtskraft_haelt_offen`); die Zehnjahresfrist kürzt nie (`zehn_jahre_nie_kuerzer`).
-* **Eine eindeutige Antwort verkürzt die Hemmung, eine nicht eindeutige nicht (`unpraejudizielle_antwort_beendet_nicht`, RS0126070).**
-* **Rückersatz nur bei Vorsatz oder grober Fahrlässigkeit (`rueckersatz_nur_bei_vorsatz_oder_grob`).**
-* **Klage während der Wiederaufnahme (`klage_erst_nach_rechtskraft`):** Solange ein Strafverfahren zum Nachteil der geschädigten Person wiederaufgenommen und nicht rechtskräftig beendet ist, ist die Klage nicht erhebbar; die Verjährung ist währenddessen gehemmt (`wiederaufnahme_hemmt`).
+* **Fällt das Fristende auf einen Samstag, Sonntag oder Feiertag, rückt es (`grenze_samstag`, `grenze_feiertag`):** Das Modell rechnet die Klagefrist über `Grundlagen.Fristende` (Voreinstellung der Beispiele: `Regel.zivilrecht`); eine Klage am nächsten Werktag ist rechtzeitig. Die Verschiebung macht das Ende nie früher (`klagefrist_nie_frueher`).
+* **Die Aufforderung verkürzt die Klagefrist nie (`aufforderung_verlaengert`)**, und bis ein Jahr nach Rechtskraft gilt der Anspruch nicht als verjährt, mit oder ohne Hemmung und Zehnjahresfrist (`rechtskraft_haelt_offen`).
+* **Ob eine Antwort die Hemmung beendet, hängt an ihrer Eindeutigkeit (`antwort_offen_beispiel`, RS0126070):** Ist sie offen, ist zwischen den beiden Fristenden auch die Verjährung offen.
 * **Grenzen des Befunds:** Die Sätze gelten für die Rechenregeln des Modells (Lesarten und Anwendungen oben), nicht als Aussage über jeden Einzelfall.
 
 ## Nicht modelliert
 
 * Die Dauer des Kostenersatzes („für die Dauer von drei Monaten ab Geltendmachung, längstens jedoch bis zum Schluss der mündlichen Streitverhandlung“), die Höhe nach § 45 ZPO, die Verfahrenshilfe (§ 9 Abs 1 Satz 2), die Verordnung nach § 9 Abs 3.
 * Die Verweise des § 7 Satz 2 auf §§ 3 bis 6 Abs 2 AHG und des § 12 Abs 1 auf §§ 9, 10, 13, 14 AHG (die Rückersatzverjährung steht im `AHG.Haftung`-Modell nach § 6 Abs 2 AHG), die Zuständigkeit (§ 9 AHG), die Pflicht zur Verständigung der Finanzprokuratur (§ 11 Abs 1 Satz 2, Abs 3).
-* Eine Verschiebung des Fristendes auf einen Sonntag, Feiertag oder Samstag (§ 903 ABGB): Ob sie für diese Verjährungsfrist gilt, sagen weder § 8 StEG noch die zitierten Rechtssätze; das Modell rechnet das Datum ohne Verschiebung (`klagefristEnde` ist dann in diesem Fall möglicherweise zu früh) und nimmt keine Lesart vorweg.
+* Ob das Ende der drei Monate des § 9 Abs 1 selbst auf den nächsten Werktag rückt (es bestimmt nur die Dauer der Hemmung; gerechnet wie im `AHG.Haftung`-Modell).
 * Was „Verjährung“ im Streit bedeutet (Einwendung), das Verhältnis zu den allgemeinen Hemmungsgründen des ABGB, Zinsen.
 * § 12 Abs 2 (kein Anspruch gegen das Organ im ordentlichen Rechtsweg) und sein Verhältnis zum Amtshaftungsgesetz (§ 1 Abs 2 StEG); § 2 Abs 2 (das schädigende Organ haftet nicht).
-* Ob nach der Rechtskraft des wiederaufgenommenen Verfahrens überhaupt zurückzufordern ist (Ausgang des Verfahrens, § 11 Abs 2): `rueckforderbar` prüft nur den Verbrauch in gutem Glauben und die Verfahrenslage.
+* Ob nach der Rechtskraft des wiederaufgenommenen Verfahrens überhaupt zurückzufordern ist (Ausgang des Verfahrens, § 11 Abs 2): `rueckforderungVoraussetzungenErfuellt` prüft nur den Verbrauch in gutem Glauben und die Verfahrenslage.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 8, 9, 11, 12 StEG; OGH RS0126070, RS0126596 | `rechtskraft_haelt_offen`, `aufforderung_verlaengert`, `grenze_samstag`
+
 namespace AustrianLawLean.StEG.Verfahren
 
 open AustrianLawLean.AVG.Fristen
-open AustrianLawLean.AHG.Haftung (hemmungTage aufforderungsfristEnde)
+open AustrianLawLean.AHG.Haftung (aufforderungsfristEnde)
+open AustrianLawLean.Grundlagen.Fristende
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.ABGB.Schadenersatz (Verschuldensgrad)
 
 /-! ## Verjährung (§ 8) -/
+
+/-- Die Antwort des Bundes auf das Aufforderungsschreiben (§ 8 Abs 2 Satz 1). -/
+structure Antwort where
+  /-- Tag der Zustellung an die geschädigte Person. -/
+  zugestellt : Tag
+  /-- Erkennt die Antwort den Anspruch eindeutig an oder lehnt sie ihn eindeutig ab (RS0126070)? -/
+  eindeutig : Wertung := .offen
 
 /-- Eingaben zur Verjährung eines Ersatzanspruchs nach § 8 StEG. Alle Felder sind Pflichtfelder ohne Voreinstellung. -/
 structure Verjaehrung where
@@ -75,18 +87,18 @@ structure Verjaehrung where
   kenntnis : Datum
   /-- Tag der Festnahme oder, ohne Festnahme, des Beginns der Anhaltung (Abs 1 Satz 2, Lesart zum Beginn). -/
   festnahme : Datum
-  /-- Abs 1 Satz 2: Die Voraussetzungen sind der geschädigten Person nicht bekannt geworden oder der Schaden stammt aus einer nur vorsätzlich begehbaren, mit mehr als einjähriger Freiheitsstrafe bedrohten Handlung. -/
+  /-- Abs 1 Satz 2: Die Voraussetzungen sind der geschädigten Person nicht bekannt geworden oder der Schaden ist aus einer nur vorsätzlich begehbaren, mit mehr als einjähriger Freiheitsstrafe bedrohten Handlung entstanden. -/
   zehnJahre : Bool
   /-- Tag der Rechtskraft der Entscheidung oder Verfügung, aus der der Ersatzanspruch abgeleitet wird, falls es eine gibt (Abs 1 Satz 1). -/
   rechtskraft : Option Datum
   /-- Tag der schriftlichen Aufforderung nach § 9 Abs 1, falls sie erging (Abs 2 Satz 1). -/
   aufforderung : Option Datum
-  /-- Tag der Zustellung einer eindeutigen Antwort des Bundes innerhalb der Frist (Abs 2 Satz 1, RS0126070); `none` bei keiner oder nicht eindeutiger Antwort. -/
-  antwort : Option Tag
-  /-- Abs 2 Satz 2: Zahl der Tage, in denen ein Strafverfahren zum Nachteil der geschädigten Person wiederaufgenommen war (bis zur Rechtskraft), sonst 0. -/
+  /-- Die Antwort des Bundes, falls eine zugestellt wurde. -/
+  antwort : Option Antwort
+  /-- Abs 2 Satz 2: Zahl der Tage innerhalb der laufenden Frist, in denen ein Strafverfahren zum Nachteil der geschädigten Person wiederaufgenommen war (bis zur Rechtskraft), sonst 0. -/
   wiederaufnahmeTage : Nat
 
-/-- § 8 Abs 1 (Lesart zu Satz 2): Letzter Tag der Klage ohne Hemmung. Satz 1: drei Jahre ab Kenntnis, aber nicht vor einem Jahr nach Rechtskraft (das spätere Ende);
+/-- § 8 Abs 1 (Lesart zu Satz 2): Rechnerisches Ende der Frist ohne Hemmung. Satz 1: drei Jahre ab Kenntnis, aber nicht vor einem Jahr nach Rechtskraft (das spätere Ende);
     Satz 2 (`zehnJahre`): nicht vor zehn Jahren nach der Festnahme (das spätere Ende von beiden, siehe Lesarten oben). -/
 def fristEndeOhneHemmung (v : Verjaehrung) : Nat :=
   let satz1 :=
@@ -96,97 +108,138 @@ def fristEndeOhneHemmung (v : Verjaehrung) : Nat :=
        | none => 0)
   if v.zehnJahre then max satz1 (plusJahre v.festnahme 10).toTag else satz1
 
-/-- § 8 Abs 2 (Anwendung): Zahl der Tage der Hemmung durch die Aufforderung; sie wirkt nur, wenn die Aufforderung spätestens am letzten Tag der Frist ergeht (einschließlich der Tage der Wiederaufnahme). -/
-def aufforderungHemmung (v : Verjaehrung) : Nat :=
+/-- § 8 Abs 2 Satz 1: Tag, bis zu dem die Aufforderung vom Tag `a` hemmt: Ende der drei Monate, bei einer eindeutigen Antwort (`eindeutig`) ihre Zustellung, falls sie früher liegt. -/
+def hemmungEnde (v : Verjaehrung) (a : Datum) (eindeutig : Bool) : Nat :=
+  match v.antwort with
+  | some w => if eindeutig then min w.zugestellt (aufforderungsfristEnde a) else aufforderungsfristEnde a
+  | none => aufforderungsfristEnde a
+
+/-- § 8 Abs 2 Satz 1 (Anwendung und Lesart): Zahl der Tage, um die die Aufforderung die Frist verlängert. Sie wirkt nur, wenn sie spätestens am letzten Tag `letzter` der Frist ergeht,
+    und nur mit den Tagen nach der Kenntnis. -/
+def aufforderungHemmung (v : Verjaehrung) (letzter : Nat) (eindeutig : Bool) : Nat :=
   match v.aufforderung with
-  | some a => if a.toTag ≤ fristEndeOhneHemmung v + v.wiederaufnahmeTage then hemmungTage a v.antwort else 0
+  | some a => if a.toTag ≤ letzter then hemmungEnde v a eindeutig - max a.toTag v.kenntnis.toTag else 0
   | none => 0
 
-/-- § 8 Abs 1 und 2: Letzter Tag der Klage unter Einrechnung beider Hemmungen. -/
-def klagefristEnde (v : Verjaehrung) : Nat :=
-  fristEndeOhneHemmung v + aufforderungHemmung v + v.wiederaufnahmeTage
+/-- § 8 Abs 1 und 2: Letzter Tag der Klage nach der Regel `r` im Kalender `k`, unter den Annahmen `kf` (der Karfreitag zählt als freier Tag) und `eindeutig` (die Antwort ist eindeutig).
+    Zuerst werden die Hemmungen dem rechnerischen Ende hinzugezählt, dann wird das Ende verschoben. -/
+def endeUnter (v : Verjaehrung) (r : Regel) (k : Fristkalender) (kf eindeutig : Bool) : Nat :=
+  let basis := fristEndeOhneHemmung v + v.wiederaufnahmeTage
+  r.verschiebe k kf (basis + aufforderungHemmung v (r.verschiebe k kf basis) eindeutig)
 
-/-- § 8: Der Ersatzanspruch ist verjährt, wenn der Tag der Klage nach dem Ende der Klagefrist liegt. -/
-def verjaehrt (v : Verjaehrung) (klage : Tag) : Bool :=
-  klagefristEnde v < klage
+/-- Die Wertung, ob die Antwort eindeutig ist; ohne Antwort `nein`. -/
+def eindeutigkeit (v : Verjaehrung) : Wertung :=
+  match v.antwort with
+  | some w => w.eindeutig
+  | none => .nein
 
-/-- **Satz (Verjährung genau nach dem Fristende):** Verjährt ist der Anspruch genau dann, wenn der Tag der Klage nach dem Ende der Klagefrist liegt (ausgewiesen, Definition). -/
-theorem verjaehrt_gdw (v : Verjaehrung) (klage : Tag) : verjaehrt v klage = true ↔ klagefristEnde v < klage := by
-  simp [verjaehrt]
+/-- § 8: Die Klagefrist: ihr letzter Tag, oder zwei mögliche, wenn die Eindeutigkeit der Antwort oder die Notifikation des Karfreitags offen ist. -/
+def klagefrist (v : Verjaehrung) (r : Regel) (k : Fristkalender) : Ende :=
+  match eindeutigkeit v with
+  | .ja => k.auswerten (fun kf => endeUnter v r k kf true)
+  | .nein => k.auswerten (fun kf => endeUnter v r k kf false)
+  | .offen => Ende.aus (k.auswerten (fun kf => endeUnter v r k kf true)).frueh (k.auswerten (fun kf => endeUnter v r k kf false)).spaet
 
-/-- **Satz (Aufforderung verkürzt nie):** Eine Aufforderung verkürzt die Klagefrist nie; die Klagefrist mit Aufforderung ist mindestens so lang wie ohne. -/
-theorem aufforderung_verlaengert (v : Verjaehrung) (a : Datum) :
-    klagefristEnde { v with aufforderung := none } ≤ klagefristEnde { v with aufforderung := some a } := by
-  simp only [klagefristEnde, aufforderungHemmung, fristEndeOhneHemmung]
-  split <;> simp
+/-- § 8: Ist der Ersatzanspruch am Tag `klage` verjährt? `offen`, wenn der Tag zwischen den möglichen Fristenden liegt. -/
+def verjaehrt (v : Verjaehrung) (r : Regel) (k : Fristkalender) (klage : Tag) : Wertung :=
+  ((klagefrist v r k).rechtzeitig klage).nicht
 
-/-- Mehr Tage der Wiederaufnahme verkürzen die Hemmung durch die Aufforderung nie (die Aufforderung darf dann auch später ergehen). -/
-theorem aufforderungHemmung_mono (v : Verjaehrung) (n : Nat) :
-    aufforderungHemmung v ≤ aufforderungHemmung { v with wiederaufnahmeTage := v.wiederaufnahmeTage + n } := by
+/-- Die Verschiebung eines Fristendes ist monoton: Ein späteres rechnerisches Ende ergibt nie ein früheres. -/
+theorem verschiebe_mono (r : Regel) (k : Fristkalender) (kf : Bool) (a b : Nat) (h : a ≤ b) : r.verschiebe k kf a ≤ r.verschiebe k kf b :=
+  verschiebeP_mono _ _ a b h
+
+/-- **Satz (nie früher als gerechnet):** Die Klagefrist endet unter keiner Annahme vor dem rechnerischen Ende ohne Hemmung. -/
+theorem klagefrist_nie_frueher (v : Verjaehrung) (r : Regel) (k : Fristkalender) (kf e : Bool) :
+    fristEndeOhneHemmung v ≤ endeUnter v r k kf e := by
+  unfold endeUnter
+  exact Nat.le_trans (Nat.le_trans (Nat.le_add_right _ v.wiederaufnahmeTage) (Nat.le_add_right _ _)) (verschiebe_nie_frueher r k kf _)
+
+/-- **Satz (Aufforderung verkürzt nie):** Unter jeder Annahme ist die Klagefrist mit einer Aufforderung mindestens so lang wie ohne. -/
+theorem aufforderung_verlaengert (v : Verjaehrung) (a : Datum) (r : Regel) (k : Fristkalender) (kf e : Bool) :
+    endeUnter { v with aufforderung := none } r k kf e ≤ endeUnter { v with aufforderung := some a } r k kf e := by
+  have hf : ∀ w, fristEndeOhneHemmung { v with aufforderung := w } = fristEndeOhneHemmung v := fun _ => rfl
+  unfold endeUnter
+  apply verschiebe_mono
+  simp only [hf]
+  exact Nat.add_le_add_left (by simp [aufforderungHemmung]) _
+
+/-- **Satz (Wiederaufnahme verkürzt nie):** Mehr Tage der Wiederaufnahme ergeben nie ein früheres Fristende. -/
+theorem wiederaufnahme_hemmt (v : Verjaehrung) (n : Nat) (r : Regel) (k : Fristkalender) (kf e : Bool) :
+    endeUnter v r k kf e ≤ endeUnter { v with wiederaufnahmeTage := v.wiederaufnahmeTage + n } r k kf e := by
   have hf : fristEndeOhneHemmung { v with wiederaufnahmeTage := v.wiederaufnahmeTage + n } = fristEndeOhneHemmung v := rfl
+  have hb : fristEndeOhneHemmung v + v.wiederaufnahmeTage ≤ fristEndeOhneHemmung v + (v.wiederaufnahmeTage + n) := by omega
+  have hg := verschiebe_mono r k kf _ _ hb
+  unfold endeUnter
+  apply verschiebe_mono
+  rw [hf]
+  refine Nat.add_le_add hb ?_
+  show aufforderungHemmung v _ e ≤ aufforderungHemmung v _ e
   unfold aufforderungHemmung
-  cases h : v.aufforderung with
-  | none => simp
+  cases v.aufforderung with
+  | none => exact Nat.le_refl _
   | some a =>
-    show (if a.toTag ≤ fristEndeOhneHemmung v + v.wiederaufnahmeTage then hemmungTage a v.antwort else 0) ≤
-      (if a.toTag ≤ fristEndeOhneHemmung v + (v.wiederaufnahmeTage + n) then hemmungTage a v.antwort else 0)
+    dsimp only
     split
     · rename_i h1
-      split
-      · exact Nat.le_refl _
-      · rename_i h2
-        exact absurd (Nat.le_trans h1 (Nat.add_le_add_left (Nat.le_add_right _ _) _)) h2
+      rw [ite_eq_left (Nat.le_trans h1 hg)]
+      exact Nat.le_refl _
     · exact Nat.zero_le _
-
-/-- **Satz (Wiederaufnahme hemmt):** Jeder weitere Tag, in dem ein Strafverfahren zum Nachteil wiederaufgenommen war, verlängert die Klagefrist um mindestens einen Tag. -/
-theorem wiederaufnahme_hemmt (v : Verjaehrung) (n : Nat) :
-    klagefristEnde v + n ≤ klagefristEnde { v with wiederaufnahmeTage := v.wiederaufnahmeTage + n } := by
-  have h1 := aufforderungHemmung_mono v n
-  have h2 : fristEndeOhneHemmung { v with wiederaufnahmeTage := v.wiederaufnahmeTage + n } = fristEndeOhneHemmung v := rfl
-  unfold klagefristEnde
-  rw [h2]
-  show _ + _ + v.wiederaufnahmeTage + n ≤ _ + _ + (v.wiederaufnahmeTage + n)
-  omega
 
 /-- **Satz (Ablaufhemmung durch Rechtskraft):** Bis ein Jahr nach der Rechtskraft ist der Anspruch nie verjährt (Abs 1 Satz 1 „keinesfalls aber vor“), gleich ob die Zehnjahresfrist gilt
     und ob es Hemmungen gibt. -/
-theorem rechtskraft_haelt_offen (v : Verjaehrung) (r : Datum) (klage : Nat)
-    (hr : v.rechtskraft = some r) (hk : klage ≤ (plusJahre r 1).toTag) : verjaehrt v klage = false := by
-  have hf : ((plusJahre r 1).toTag : Nat) ≤ fristEndeOhneHemmung v := by
+theorem rechtskraft_haelt_offen (v : Verjaehrung) (d : Datum) (klage : Nat) (r : Regel) (k : Fristkalender)
+    (hr : v.rechtskraft = some d) (hk : klage ≤ (plusJahre d 1).toTag) : verjaehrt v r k klage = .nein := by
+  have hf : ((plusJahre d 1).toTag : Nat) ≤ fristEndeOhneHemmung v := by
     unfold fristEndeOhneHemmung
     simp only [hr]
     split
     · exact Nat.le_trans (Nat.le_max_right _ _) (Nat.le_max_left _ _)
     · exact Nat.le_max_right _ _
-  have h2 : fristEndeOhneHemmung v ≤ klagefristEnde v := by unfold klagefristEnde; omega
-  simp only [verjaehrt]
-  rw [decide_eq_false_iff_not]
-  exact Nat.not_lt.mpr (Nat.le_trans hk (Nat.le_trans hf h2))
+  have h : ∀ kf e, klage ≤ endeUnter v r k kf e := fun kf e =>
+    Nat.le_trans hk (Nat.le_trans hf (klagefrist_nie_frueher v r k kf e))
+  have haus : ∀ a b : Nat, klage ≤ a → klage ≤ (Ende.aus a b).frueh := fun a b ha => by rw [aus_frueh]; exact ha
+  have hw : ∀ e, klage ≤ (k.auswerten (fun kf => endeUnter v r k kf e)).frueh := by
+    intro e
+    unfold Fristkalender.auswerten
+    cases k.karfreitagNotifiziert with
+    | ja => exact h true e
+    | nein => exact h false e
+    | offen => exact haus _ _ (h false e)
+  have hfr : klage ≤ (klagefrist v r k).frueh := by
+    unfold klagefrist
+    cases eindeutigkeit v with
+    | ja => exact hw true
+    | nein => exact hw false
+    | offen => exact haus _ _ (hw true)
+  unfold verjaehrt
+  rw [rechtzeitig_ja_wenn_le_frueh _ _ hfr]
+  rfl
 
-/-- **Satz (Zehnjahresfrist verkürzt nie):** Gilt Satz 2 (`zehnJahre`), ist das Fristende nie früher als ohne. -/
+/-- **Satz (Zehnjahresfrist verkürzt nie):** Gilt Satz 2 (`zehnJahre`), ist das rechnerische Fristende nie früher als ohne (Folge der gewählten Lesart). -/
 theorem zehn_jahre_nie_kuerzer (v : Verjaehrung) :
     fristEndeOhneHemmung { v with zehnJahre := false } ≤ fristEndeOhneHemmung { v with zehnJahre := true } := by
   simp only [fristEndeOhneHemmung]
   simp
   omega
 
-/-- **Satz (RS0126070):** Eine eindeutige Antwort beendet die Hemmung früher: Mit Antwort ist die Klagefrist nie länger als ohne (eine nicht eindeutige
-    Antwort ist `antwort = none` und hemmt bis zum Ende der drei Monate). -/
-theorem unpraejudizielle_antwort_beendet_nicht (v : Verjaehrung) (z : Tag) :
-    klagefristEnde { v with antwort := some z } ≤ klagefristEnde { v with antwort := none } := by
-  have hf : ∀ w, fristEndeOhneHemmung { v with antwort := w } = fristEndeOhneHemmung v := fun _ => rfl
-  have h : aufforderungHemmung { v with antwort := some z } ≤ aufforderungHemmung { v with antwort := none } := by
-    unfold aufforderungHemmung
-    simp only [hf]
-    cases v.aufforderung with
+/-- **Satz (RS0126070, nie länger):** Ist die Antwort eindeutig, hemmt die Aufforderung nie länger als bei einer nicht eindeutigen. -/
+theorem eindeutige_antwort_nie_laenger (v : Verjaehrung) (letzter : Nat) :
+    aufforderungHemmung v letzter true ≤ aufforderungHemmung v letzter false := by
+  unfold aufforderungHemmung hemmungEnde
+  cases v.aufforderung with
+  | none => simp
+  | some a =>
+    cases v.antwort with
     | none => simp
-    | some a =>
-      simp only []
+    | some w =>
+      dsimp only
       split
-      · simp only [hemmungTage]; omega
+      · simp; omega
       · exact Nat.le_refl _
-  unfold klagefristEnde
-  exact Nat.add_le_add (Nat.add_le_add (Nat.le_of_eq ((hf _).trans (hf _).symm)) h) (Nat.le_refl _)
+
+/-- **Satz (RS0126070, nicht eindeutig; ausgewiesen: folgt aus der Definition):** Eine nicht eindeutige Antwort ergibt dieselbe Klagefrist wie keine Antwort. -/
+theorem nicht_eindeutig_wie_keine (v : Verjaehrung) (z : Tag) (r : Regel) (k : Fristkalender) :
+    klagefrist { v with antwort := some ⟨z, .nein⟩ } r k = klagefrist { v with antwort := none } r k := rfl
 
 /-- Beispiel: Kenntnis am 10. Jänner 2026, keine Rechtskraft, keine Aufforderung. -/
 def beispielVerjaehrung : Verjaehrung where
@@ -198,67 +251,92 @@ def beispielVerjaehrung : Verjaehrung where
   antwort := none
   wiederaufnahmeTage := 0
 
-/-- **Satz (Grenze der Dreijahresfrist, beidseitig):** Am 10. Jänner 2029 (letzter Tag) ist der Anspruch nicht verjährt, am 11. Jänner 2029 ja. -/
+/-- Kurzform für die Beispiele: verjährt nach der Voreinstellung des Zivilrechts im Kalender des ARG? -/
+abbrev beispielVerjaehrt (v : Verjaehrung) (klage : Tag) : Wertung := verjaehrt v Regel.zivilrecht (argKalender .offen) klage
+
+/-- **Satz (Grenze der Dreijahresfrist, beidseitig):** Am 10. Jänner 2029 (letzter Tag, ein Mittwoch) ist der Anspruch nicht verjährt, am 11. Jänner 2029 ja. -/
 theorem grenze_drei_jahre :
-    verjaehrt beispielVerjaehrung (tagNr 2029 1 10) = false ∧ verjaehrt beispielVerjaehrung (tagNr 2029 1 11) = true := by decide
+    beispielVerjaehrt beispielVerjaehrung (tagNr 2029 1 10) = .nein ∧ beispielVerjaehrt beispielVerjaehrung (tagNr 2029 1 11) = .ja := by decide +kernel
 
 /-- **Satz (Ablaufhemmung, Grenze):** Mit Rechtskraft am 15. März 2028 ist der Anspruch am 15. März 2029 nicht verjährt (obwohl drei Jahre ab Kenntnis am 10. Jänner 2029
     abgelaufen sind), am 16. März 2029 ja. -/
 theorem grenze_rechtskraft :
-    verjaehrt { beispielVerjaehrung with rechtskraft := some ⟨2028, 3, 15⟩ } (tagNr 2029 3 15) = false ∧
-    verjaehrt { beispielVerjaehrung with rechtskraft := some ⟨2028, 3, 15⟩ } (tagNr 2029 3 16) = true := by decide
+    beispielVerjaehrt { beispielVerjaehrung with rechtskraft := some ⟨2028, 3, 15⟩ } (tagNr 2029 3 15) = .nein ∧
+    beispielVerjaehrt { beispielVerjaehrung with rechtskraft := some ⟨2028, 3, 15⟩ } (tagNr 2029 3 16) = .ja := by decide +kernel
 
-/-- **Satz (Zehnjahresfrist):** Mit `zehnJahre` endet die Frist am 1. November 2035, nicht am 10. Jänner 2029 (Festnahme am 1. November 2025). -/
-theorem grenze_zehn_jahre :
-    verjaehrt { beispielVerjaehrung with zehnJahre := true } (tagNr 2035 11 1) = false ∧
-    verjaehrt { beispielVerjaehrung with zehnJahre := true } (tagNr 2035 11 2) = true := by decide
+/-- **Satz (Ende am Samstag):** Kenntnis am 15. September 2026: Der 15. September 2029 ist ein Samstag; eine Klage am Montag, 17. September, ist rechtzeitig, am 18. September verjährt.
+    Ohne Verschiebung (`Regel.keine`) wäre schon der 16. September zu spät. -/
+theorem grenze_samstag :
+    beispielVerjaehrt { beispielVerjaehrung with kenntnis := ⟨2026, 9, 15⟩ } (tagNr 2029 9 17) = .nein ∧
+    beispielVerjaehrt { beispielVerjaehrung with kenntnis := ⟨2026, 9, 15⟩ } (tagNr 2029 9 18) = .ja ∧
+    verjaehrt { beispielVerjaehrung with kenntnis := ⟨2026, 9, 15⟩ } .keine (argKalender .offen) (tagNr 2029 9 16) = .ja := by decide +kernel
 
-/-- **Beispiel (Lesart zu Satz 2):** Liegt die Rechtskraft am 1. Dezember 2035 mehr als neun Jahre nach der Festnahme (1. November 2025), endet die Frist nach dem Modell
-    am 1. Dezember 2036 (ein Jahr nach der Rechtskraft); wer Satz 2 als eigene Frist anstelle von Satz 1 liest, käme auf den 1. November 2035. -/
+/-- **Satz (Zehnjahresfrist und Feiertag):** Mit `zehnJahre` endet die Frist rechnerisch am 1. November 2035 (Allerheiligen, Donnerstag): Sie rückt auf Freitag, den 2. November. -/
+theorem grenze_feiertag :
+    beispielVerjaehrt { beispielVerjaehrung with zehnJahre := true } (tagNr 2035 11 2) = .nein ∧
+    beispielVerjaehrt { beispielVerjaehrung with zehnJahre := true } (tagNr 2035 11 3) = .ja := by decide +kernel
+
+/-- **Beispiel (Lesart zu Satz 2, zwei Lagen):** Rechtskraft am 1. Dezember 2035 oder Kenntnis am 1. Dezember 2033: Das Modell kommt auf den 1. Dezember 2036;
+    wer Satz 2 als eigene Frist anstelle von Satz 1 liest, käme auf den 1. November 2035. -/
 theorem beispiel_zehn_jahre_lesart :
-    klagefristEnde { beispielVerjaehrung with zehnJahre := true, rechtskraft := some ⟨2035, 12, 1⟩ } = tagNr 2036 12 1 ∧
-    (plusJahre beispielVerjaehrung.festnahme 10).toTag = tagNr 2035 11 1 := by decide
+    fristEndeOhneHemmung { beispielVerjaehrung with zehnJahre := true, rechtskraft := some ⟨2035, 12, 1⟩ } = tagNr 2036 12 1 ∧
+    fristEndeOhneHemmung { beispielVerjaehrung with zehnJahre := true, kenntnis := ⟨2033, 12, 1⟩ } = tagNr 2036 12 1 ∧
+    (plusJahre beispielVerjaehrung.festnahme 10).toTag = tagNr 2035 11 1 := by decide +kernel
 
-/-- **Satz (Wiederaufnahme verlängert die Frist für die Aufforderung, Grenze):** 100 Tage Wiederaufnahme verschieben das Fristende auf den 20. April 2029; eine Aufforderung am 1. Februar 2029
-    (nach dem 10. Jänner 2029, aber vor dem 20. April 2029) hemmt noch: Die Frist endet dann 89 Tage später, am 18. Juli 2029. -/
+/-- **Satz (Wiederaufnahme und Aufforderung):** 100 Tage Wiederaufnahme verschieben das Ende auf den 20. April 2029 (Freitag); eine Aufforderung am 1. Februar 2029
+    (nach dem 10. Jänner, aber vor dem 20. April) hemmt noch 89 Tage, bis 18. Juli 2029. -/
 theorem beispiel_aufforderung_in_wiederaufnahme :
-    verjaehrt { beispielVerjaehrung with wiederaufnahmeTage := 100, aufforderung := some ⟨2029, 2, 1⟩ } (tagNr 2029 7 18) = false ∧
-    verjaehrt { beispielVerjaehrung with wiederaufnahmeTage := 100, aufforderung := some ⟨2029, 2, 1⟩ } (tagNr 2029 7 19) = true := by decide
+    beispielVerjaehrt { beispielVerjaehrung with wiederaufnahmeTage := 100, aufforderung := some ⟨2029, 2, 1⟩ } (tagNr 2029 7 18) = .nein ∧
+    beispielVerjaehrt { beispielVerjaehrung with wiederaufnahmeTage := 100, aufforderung := some ⟨2029, 2, 1⟩ } (tagNr 2029 7 19) = .ja := by decide +kernel
 
-/-- **Satz (Aufforderung, beidseitig):** Aufforderung am 1. Dezember 2028 (vor dem letzten Tag, dem 10. Jänner 2029) hemmt bis zum 1. März 2029 (drei Monate, 90 Tage):
-    Die Klagefrist endet am 10. April 2029 statt am 10. Jänner 2029. Eine Antwort, die am 15. Dezember 2028 zugestellt wird, beendet die Hemmung nach 14 Tagen:
-    Die Klagefrist endet dann am 24. Jänner 2029. -/
+/-- **Satz (Aufforderung und Antwort, beidseitig):** Aufforderung am 1. Dezember 2028 hemmt drei Monate (90 Tage): Ende am 10. April 2029 statt am 10. Jänner 2029.
+    Eine eindeutige Antwort, die am 15. Dezember 2028 zugestellt wird, beendet die Hemmung nach 14 Tagen: Ende am 24. Jänner 2029. -/
 theorem beispiel_aufforderung :
-    verjaehrt { beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩ } (tagNr 2029 4 10) = false ∧
-    verjaehrt { beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩ } (tagNr 2029 4 11) = true ∧
-    verjaehrt { beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩, antwort := some (tagNr 2028 12 15) } (tagNr 2029 1 24) = false ∧
-    verjaehrt { beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩, antwort := some (tagNr 2028 12 15) } (tagNr 2029 1 25) = true := by decide
+    beispielVerjaehrt { beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩ } (tagNr 2029 4 10) = .nein ∧
+    beispielVerjaehrt { beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩ } (tagNr 2029 4 11) = .ja ∧
+    beispielVerjaehrt { beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩, antwort := some ⟨tagNr 2028 12 15, .ja⟩ } (tagNr 2029 1 24) = .nein ∧
+    beispielVerjaehrt { beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩, antwort := some ⟨tagNr 2028 12 15, .ja⟩ } (tagNr 2029 1 25) = .ja := by decide +kernel
 
-/-- **Satz (Aufforderung nach Fristende hemmt nichts, Anwendung):** Eine Aufforderung am 11. Jänner 2029, einen Tag nach dem letzten Tag, hemmt nicht. -/
-theorem beispiel_aufforderung_zu_spaet :
-    verjaehrt { beispielVerjaehrung with aufforderung := some ⟨2029, 1, 11⟩ } (tagNr 2029 1 11) = true := by decide
+/-- **Beispiel (offene Eindeutigkeit):** Dieselbe Antwort ohne Entscheidung, ob sie eindeutig ist: Bis 24. Jänner 2029 nicht verjährt, nach dem 10. April 2029 verjährt, dazwischen `offen`. -/
+theorem antwort_offen_beispiel :
+    let v := { beispielVerjaehrung with aufforderung := some ⟨2028, 12, 1⟩, antwort := some ⟨tagNr 2028 12 15, .offen⟩ }
+    beispielVerjaehrt v (tagNr 2029 1 24) = .nein ∧ beispielVerjaehrt v (tagNr 2029 1 25) = .offen ∧
+    beispielVerjaehrt v (tagNr 2029 4 10) = .offen ∧ beispielVerjaehrt v (tagNr 2029 4 11) = .ja := by decide +kernel
+
+/-- **Beispiel (Aufforderung am letzten Tag und danach):** Eine Aufforderung am 10. Jänner 2029 hemmt noch (Ende am 10. April 2029), eine am 11. Jänner nicht. -/
+theorem beispiel_aufforderung_letzter_tag :
+    beispielVerjaehrt { beispielVerjaehrung with aufforderung := some ⟨2029, 1, 10⟩ } (tagNr 2029 4 10) = .nein ∧
+    beispielVerjaehrt { beispielVerjaehrung with aufforderung := some ⟨2029, 1, 11⟩ } (tagNr 2029 1 11) = .ja := by decide +kernel
+
+/-- **Beispiel (Aufforderung vor der Kenntnis, Lesart):** Aufforderung am 1. Jänner 2026, Kenntnis am 10. Jänner 2026: Nur die 81 Tage nach der Kenntnis (bis 1. April 2026) verlängern die Frist,
+    bis 2. April 2029, Ostermontag, also bis Dienstag, 3. April 2029. -/
+theorem aufforderung_vor_kenntnis :
+    beispielVerjaehrt { beispielVerjaehrung with aufforderung := some ⟨2026, 1, 1⟩ } (tagNr 2029 4 3) = .nein ∧
+    beispielVerjaehrt { beispielVerjaehrung with aufforderung := some ⟨2026, 1, 1⟩ } (tagNr 2029 4 4) = .ja := by decide +kernel
 
 /-- **Satz (Wiederaufnahme, Grenze):** 100 Tage Wiederaufnahme verschieben das Fristende vom 10. Jänner 2029 auf den 20. April 2029. -/
 theorem beispiel_wiederaufnahme :
-    verjaehrt { beispielVerjaehrung with wiederaufnahmeTage := 100 } (tagNr 2029 4 20) = false ∧
-    verjaehrt { beispielVerjaehrung with wiederaufnahmeTage := 100 } (tagNr 2029 4 21) = true := by decide
+    beispielVerjaehrt { beispielVerjaehrung with wiederaufnahmeTage := 100 } (tagNr 2029 4 20) = .nein ∧
+    beispielVerjaehrt { beispielVerjaehrung with wiederaufnahmeTage := 100 } (tagNr 2029 4 21) = .ja := by decide +kernel
 
 /-! ## Aufforderung und Kostenersatz (§ 9 Abs 2) -/
 
-/-- Eingaben zum Kostenersatz des Bundes nach § 9 Abs 2. Alle Felder sind Pflichtfelder ohne Voreinstellung. -/
+/-- Eingaben zum Kostenersatz des Bundes nach § 9 Abs 2. -/
 structure Aufforderung where
-  /-- Die geschädigte Person hat den Bund aufgefordert, und zwar „hinreichend deutlich“ (Wertung). -/
-  hinreichend : Wertung
+  /-- Die geschädigte Person hat den Bund zur Anerkennung des Anspruchs aufgefordert. -/
+  aufgefordert : Bool
+  /-- Die Aufforderung war „hinreichend deutlich“ (Wertung; ohne Aufforderung ohne Wirkung). -/
+  hinreichendDeutlich : Wertung := .offen
   /-- Die Klage wurde vor Ablauf der Frist von drei Monaten erhoben. -/
   klageVorFrist : Bool
   /-- Der Anspruch wurde erst im Lauf eines Rechtsstreits geltend gemacht. -/
   erstImStreit : Bool
-  /-- Der Bund erkennt den Ersatzanspruch (soweit) an oder erfüllt ihn. -/
+  /-- Der Bund erkennt den Ersatzanspruch (ganz oder teilweise) an oder erfüllt ihn. -/
   anerkanntOderErfuellt : Bool
 
 /-- Ergebnis zum Kostenersatz. `offen` ist weder Kostenersatz noch kein Kostenersatz. -/
 inductive KostenErgebnis where
-  /-- Dem Bund steht Kostenersatz nach § 45 ZPO zu (Dauer und Höhe nicht modelliert). -/
+  /-- Dem Bund steht, soweit er anerkennt oder erfüllt, Kostenersatz nach § 45 ZPO zu (Dauer und Höhe nicht modelliert). -/
   | kostenersatz
   /-- Kein Kostenersatz nach § 9 Abs 2. -/
   | keinKostenersatz
@@ -267,11 +345,11 @@ inductive KostenErgebnis where
   deriving DecidableEq, Repr
 
 /-- § 9 Abs 2: Kostenersatz steht dem Bund zu, soweit er anerkennt oder erfüllt und die Aufforderung fehlte oder nicht hinreichend deutlich war, die Klage vor Fristablauf
-    erhoben wurde oder der Anspruch erst im Rechtsstreit geltend gemacht wurde. Feststehende Gründe (Klage vor der Frist, erst im Streit) schlagen die offene Wertung. -/
+    erhoben wurde oder der Anspruch erst im Rechtsstreit geltend gemacht wurde. Feststehende Gründe schlagen die offene Wertung. -/
 def kostenersatz (a : Aufforderung) : KostenErgebnis :=
   if !a.anerkanntOderErfuellt then .keinKostenersatz
-  else if a.klageVorFrist || a.erstImStreit then .kostenersatz
-  else match a.hinreichend with
+  else if !a.aufgefordert || a.klageVorFrist || a.erstImStreit then .kostenersatz
+  else match a.hinreichendDeutlich with
     | .ja => .keinKostenersatz
     | .nein => .kostenersatz
     | .offen => .offen
@@ -286,85 +364,119 @@ theorem kein_kostenersatz_ohne_anerkenntnis (a : Aufforderung) (h : a.anerkanntO
     kostenersatz a = .keinKostenersatz := by
   simp [kostenersatz, h]
 
-/-- **Satz (offen genau bei offener Wertung):** Das Ergebnis ist genau dann `offen`, wenn der Bund anerkennt, weder zu früh geklagt noch erst im Streit geltend gemacht wurde
+/-- **Satz (offen genau bei offener Wertung):** Das Ergebnis ist genau dann `offen`, wenn der Bund anerkennt, aufgefordert wurde, weder zu früh geklagt noch erst im Streit geltend gemacht wurde
     und die Wertung offen ist. -/
 theorem kostenersatz_offen_gdw (a : Aufforderung) :
     kostenersatz a = .offen ↔
-      (a.anerkanntOderErfuellt = true ∧ a.klageVorFrist = false ∧ a.erstImStreit = false ∧ a.hinreichend = .offen) := by
+      (a.anerkanntOderErfuellt = true ∧ a.aufgefordert = true ∧ a.klageVorFrist = false ∧ a.erstImStreit = false ∧ a.hinreichendDeutlich = .offen) := by
   unfold kostenersatz
-  cases a.anerkanntOderErfuellt <;> cases a.klageVorFrist <;> cases a.erstImStreit <;> cases a.hinreichend <;> simp
+  cases a.anerkanntOderErfuellt <;> cases a.aufgefordert <;> cases a.klageVorFrist <;> cases a.erstImStreit <;> cases a.hinreichendDeutlich <;> simp
 
 instance : Verfeinerbar KostenErgebnis := Verfeinerbar.flach KostenErgebnis.offen
 
 /-- **Satz (Monotonie, Schnittstelle):** Entscheidet man die Wertung „hinreichend deutlich“, verfeinert sich das Ergebnis. -/
 theorem kostenersatz_monoton (a : Aufforderung) :
-    Monoton (fun w : Wertung => kostenersatz { a with hinreichend := w }) := by
+    Monoton (fun w : Wertung => kostenersatz { a with hinreichendDeutlich := w }) := by
   intro w w' h
   have hh : w = Wertung.offen ∨ w = w' := h
-  show kostenersatz { a with hinreichend := w } = .offen ∨ kostenersatz { a with hinreichend := w } = kostenersatz { a with hinreichend := w' }
+  show kostenersatz { a with hinreichendDeutlich := w } = .offen ∨
+    kostenersatz { a with hinreichendDeutlich := w } = kostenersatz { a with hinreichendDeutlich := w' }
   rcases hh with rfl | rfl
-  · cases h1 : a.anerkanntOderErfuellt <;> cases h2 : a.klageVorFrist <;> cases h3 : a.erstImStreit <;>
+  · cases h1 : a.anerkanntOderErfuellt <;> cases h0 : a.aufgefordert <;> cases h2 : a.klageVorFrist <;> cases h3 : a.erstImStreit <;>
       simp [kostenersatz]
   · exact Or.inr rfl
 
 /-- **Satz (Exaktheit, Schnittstelle):** Ist das Ergebnis nicht entschieden, führen `ja` und `nein` zu verschiedenen entschiedenen Ergebnissen. -/
 theorem kostenersatz_exakt (a : Aufforderung) :
-    Exakt (fun w : Wertung => kostenersatz { a with hinreichend := w }) := by
+    Exakt (fun w : Wertung => kostenersatz { a with hinreichendDeutlich := w }) := by
   intro w hne
-  have h0 : kostenersatz { a with hinreichend := w } = .offen := by
+  have h0 : kostenersatz { a with hinreichendDeutlich := w } = .offen := by
     simpa [Verfeinerbar.Entschieden, Verfeinerbar.flach] using hne
-  obtain ⟨h1, h2, h3, h4⟩ := (kostenersatz_offen_gdw { a with hinreichend := w }).1 h0
-  dsimp only at h1 h2 h3 h4
-  subst h4
+  obtain ⟨h1, h2, h3, h4, h5⟩ := (kostenersatz_offen_gdw { a with hinreichendDeutlich := w }).1 h0
+  dsimp only at h1 h2 h3 h4 h5
+  subst h5
   refine ⟨.ja, .nein, Or.inl rfl, Or.inl rfl, ?_, ?_, ?_⟩ <;>
-    simp [Verfeinerbar.Entschieden, Verfeinerbar.Verfeinert, kostenersatz, h1, h2, h3]
+    simp [Verfeinerbar.Entschieden, Verfeinerbar.Verfeinert, kostenersatz, h1, h2, h3, h4]
 
-/-- **Beispiel (alle Ausgänge):** Ordentliche Aufforderung und Klage nach der Frist: kein Kostenersatz; mangelhafte Aufforderung: Kostenersatz; zu frühe Klage:
+/-- **Beispiel (alle Ausgänge):** Deutliche Aufforderung und Klage nach der Frist: kein Kostenersatz; undeutliche oder fehlende Aufforderung: Kostenersatz; zu frühe Klage oder erst im Streit:
     Kostenersatz, auch bei offener Wertung; offene Wertung ohne feststehenden Grund: offen; ohne Anerkenntnis: keiner. -/
 theorem beispiel_kostenersatz :
-    kostenersatz ⟨.ja, false, false, true⟩ = .keinKostenersatz ∧
-    kostenersatz ⟨.nein, false, false, true⟩ = .kostenersatz ∧
-    kostenersatz ⟨.offen, true, false, true⟩ = .kostenersatz ∧
-    kostenersatz ⟨.offen, false, true, true⟩ = .kostenersatz ∧
-    kostenersatz ⟨.offen, false, false, true⟩ = .offen ∧
-    kostenersatz ⟨.nein, true, true, false⟩ = .keinKostenersatz := by decide
+    kostenersatz ⟨true, .ja, false, false, true⟩ = .keinKostenersatz ∧
+    kostenersatz ⟨true, .nein, false, false, true⟩ = .kostenersatz ∧
+    kostenersatz ⟨false, .offen, false, false, true⟩ = .kostenersatz ∧
+    kostenersatz ⟨true, .offen, true, false, true⟩ = .kostenersatz ∧
+    kostenersatz ⟨true, .offen, false, true, true⟩ = .kostenersatz ∧
+    kostenersatz ⟨true, .offen, false, false, true⟩ = .offen ∧
+    kostenersatz ⟨true, .nein, true, true, false⟩ = .keinKostenersatz := by decide
 
 /-! ## Wiederaufnahme zum Nachteil (§ 11) -/
 
-/-- § 11 Abs 1 Satz 3: Die Klage ist erst nach der Rechtskraft der Entscheidung im wiederaufgenommenen Strafverfahren erhebbar, wenn ein Strafverfahren zum Nachteil
-    der geschädigten Person wiederaufgenommen wurde. -/
-def klageErhebbar (wiederaufgenommenZumNachteil rechtskraeftigBeendet : Bool) : Bool :=
+/-- § 11 Abs 1 Satz 3: Steht die laufende Wiederaufnahme zum Nachteil der Klage **nicht** entgegen? `false`: Die Klage kann noch nicht erhoben werden. `true` sagt nichts über andere Hindernisse. -/
+def klageNichtDurchWiederaufnahmeGesperrt (wiederaufgenommenZumNachteil rechtskraeftigBeendet : Bool) : Bool :=
   !wiederaufgenommenZumNachteil || rechtskraeftigBeendet
 
-/-- **Satz (Klage erst nach Rechtskraft):** Wird das Strafverfahren zum Nachteil wiederaufgenommen und ist es nicht rechtskräftig beendet, ist die Klage nicht erhebbar; sonst ist sie es. -/
+/-- **Satz (Klage erst nach Rechtskraft; ausgewiesen: folgt aus der Definition):** Wird das Strafverfahren zum Nachteil wiederaufgenommen und ist es nicht rechtskräftig beendet, steht § 11 Abs 1 Satz 3 der Klage entgegen. -/
 theorem klage_erst_nach_rechtskraft :
-    klageErhebbar true false = false ∧ klageErhebbar true true = true ∧ klageErhebbar false false = true := by decide
+    klageNichtDurchWiederaufnahmeGesperrt true false = false ∧ klageNichtDurchWiederaufnahmeGesperrt true true = true ∧
+    klageNichtDurchWiederaufnahmeGesperrt false false = true := by decide
 
-/-- § 11 Abs 2 (Teil): Bereits geleistete Entschädigungen sind nach Rechtskraft der Entscheidung im wiederaufgenommenen Strafverfahren zurückzufordern, sofern die geschädigte Person sie nicht
-    gutgläubig verbraucht hat. Geprüft sind nur die Verfahrenslage (zum Nachteil wiederaufgenommen und rechtskräftig beendet), die Leistung und der Verbrauch; ob der Ausgang des Verfahrens die Rückforderung
-    trägt, ist nicht modelliert. -/
-def rueckforderbar (wiederaufgenommenZumNachteil rechtskraeftigBeendet bereitsGeleistet gutglaeubigVerbraucht : Bool) : Bool :=
-  wiederaufgenommenZumNachteil && rechtskraeftigBeendet && bereitsGeleistet && !gutglaeubigVerbraucht
+/-- Die Verfahrenslage zur Rückforderung nach § 11 Abs 2. -/
+structure Rueckforderung where
+  /-- Ein Strafverfahren wurde zum Nachteil der geschädigten Person wiederaufgenommen. -/
+  wiederaufgenommenZumNachteil : Bool
+  /-- Die Entscheidung im wiederaufgenommenen Verfahren ist rechtskräftig. -/
+  rechtskraeftigBeendet : Bool
+  /-- Eine Entschädigung wurde bereits geleistet. -/
+  bereitsGeleistet : Bool
+  /-- Die geschädigte Person hat die Beträge gutgläubig verbraucht. -/
+  gutglaeubigVerbraucht : Bool
 
-/-- **Satz (Rückforderung, § 11 Abs 2, Grenzen):** Nur bei rechtskräftig beendeter Wiederaufnahme zum Nachteil und nur, was geleistet und nicht gutgläubig verbraucht wurde (notwendige Voraussetzungen;
-    ob der Ausgang des Verfahrens sie trägt, bleibt offen). -/
+/-- § 11 Abs 2 (Teil): Liegen die hier geprüften notwendigen Voraussetzungen der Rückforderung vor? Ob der Ausgang des wiederaufgenommenen Verfahrens die Rückforderung trägt, ist nicht modelliert;
+    `true` heißt nicht, dass zurückzufordern ist. -/
+def rueckforderungVoraussetzungenErfuellt (l : Rueckforderung) : Bool :=
+  l.wiederaufgenommenZumNachteil && l.rechtskraeftigBeendet && l.bereitsGeleistet && !l.gutglaeubigVerbraucht
+
+/-- **Satz (Rückforderung, § 11 Abs 2, Grenzen):** Jede der vier Voraussetzungen ist notwendig. -/
 theorem rueckforderung_grenzen :
-    rueckforderbar true true true false = true ∧ rueckforderbar true true true true = false ∧
-    rueckforderbar true true false false = false ∧ rueckforderbar true false true false = false ∧
-    rueckforderbar false true true false = false := by decide
+    rueckforderungVoraussetzungenErfuellt ⟨true, true, true, false⟩ = true ∧ rueckforderungVoraussetzungenErfuellt ⟨true, true, true, true⟩ = false ∧
+    rueckforderungVoraussetzungenErfuellt ⟨true, true, false, false⟩ = false ∧ rueckforderungVoraussetzungenErfuellt ⟨true, false, true, false⟩ = false ∧
+    rueckforderungVoraussetzungenErfuellt ⟨false, true, true, false⟩ = false := by decide
 
 /-! ## Rückersatz (§ 7) -/
 
-/-- § 7 Satz 1: Der Bund kann von seinen Organen Rückersatz begehren, wenn sie den Schaden vorsätzlich oder grob fahrlässig verschuldet haben. -/
-def rueckersatzMoeglich : Verschuldensgrad → Bool
-  | .vorsatz => true
-  | .grob => true
-  | .leicht => false
-  | .keines => false
+/-- Die Lage nach § 7 Satz 1. -/
+structure RueckersatzLage where
+  /-- „Hat der Bund der geschädigten Person den Schaden ersetzt“. -/
+  ersetzt : Bool
+  /-- Die Person hat „als seine Organe gehandelt“. -/
+  alsOrganGehandelt : Bool
+  /-- Grad des Verschuldens am Schaden. -/
+  verschulden : Verschuldensgrad
 
-/-- **Satz (Rückersatz nur bei Vorsatz oder grober Fahrlässigkeit):** Bei leichter Fahrlässigkeit und ohne Verschulden gibt es keinen Rückersatz. -/
-theorem rueckersatz_nur_bei_vorsatz_oder_grob (g : Verschuldensgrad) :
-    rueckersatzMoeglich g = true ↔ (g = .vorsatz ∨ g = .grob) := by
-  cases g <;> simp [rueckersatzMoeglich]
+/-- Ergebnis zum Rückersatz. -/
+inductive RueckersatzErgebnis where
+  /-- Der Bund „kann“ Rückersatz begehren (§ 7 Satz 1; Höhe und Verjährung nach den in Satz 2 genannten Bestimmungen des AHG, nicht modelliert). -/
+  | befugt
+  /-- § 7 Satz 1 gibt keine Befugnis; ob sie sich anderswo ergibt, sagt das Modell nicht. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
+/-- § 7 Satz 1: Rückersatz von Organen, die den ersetzten Schaden vorsätzlich oder grob fahrlässig verschuldet haben. -/
+def rueckersatz (l : RueckersatzLage) : RueckersatzErgebnis :=
+  match l.ersetzt && l.alsOrganGehandelt, l.verschulden with
+  | true, .vorsatz => .befugt
+  | true, .grob => .befugt
+  | _, _ => .nichtGeregelt
+
+/-- **Satz (Befugnis nach § 7 Satz 1 genau bei Ersatz, Organhandeln und grobem Verschulden):** -/
+theorem rueckersatz_befugt_gdw (l : RueckersatzLage) :
+    rueckersatz l = .befugt ↔ (l.ersetzt = true ∧ l.alsOrganGehandelt = true ∧ (l.verschulden = .vorsatz ∨ l.verschulden = .grob)) := by
+  obtain ⟨a, b, g⟩ := l
+  cases a <;> cases b <;> cases g <;> simp [rueckersatz]
+
+/-- **Beispiel (Rückersatz):** Grobe Fahrlässigkeit nach Ersatz: befugt; leichte Fahrlässigkeit oder noch kein Ersatz: nicht geregelt. -/
+theorem beispiel_rueckersatz :
+    rueckersatz ⟨true, true, .grob⟩ = .befugt ∧ rueckersatz ⟨true, true, .leicht⟩ = .nichtGeregelt ∧
+    rueckersatz ⟨false, true, .vorsatz⟩ = .nichtGeregelt := by decide
 
 end AustrianLawLean.StEG.Verfahren
