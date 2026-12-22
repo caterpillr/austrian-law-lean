@@ -111,9 +111,11 @@ es im Gesetz). (3) Einkommen im Sinn des § 7 Abs 1 und 2 ist ein Parameter in C
   einer Zahl.
 * Der Richtwert selbst: Das Modul `RichtWG.Richtwert` hat den letzten im RIS kundgemachten Wiener Richtwert
   (6,67 Euro je Quadratmeter, BGBl. II Nr. 81/2023). Nach § 5 Abs 2 RichtWG steigt der Richtwert am
-  1. April 2026 um höchstens ein Prozent (also auf höchstens 6,74 Euro); den neuen Wert veröffentlicht
-  die Statistik Österreich, nicht das RIS. Die Beispiele rechnen mit 6,67 Euro und sind für 2026 daher
-  um bis zu sieben Cent je Quadratmeter zu niedrig angesetzt; `richtwert` bleibt Parameter.
+  1. April 2026 um höchstens ein Prozent; nach der Verlautbarung der Statistik Austria sind es seither
+  6,74 Euro (`RichtWG.Richtwert.richtwertAb2026`, nicht im RIS). Die Beispiele rechnen mit dem Richtwert
+  von 2023 (6,67 Euro); für Tage ab 1. April 2026 liegt ihr Ansatz um sieben Cent je Quadratmeter darunter.
+  Der Zuschlag nach § 6 Abs 4 WWBG ändert sich mit dem Richtwert und ist nicht nachgerechnet; `richtwert`
+  bleibt Parameter.
 * Zusätzliche Zuschüsse (§ 8 Abs 3 und 4), Verfügungsverbot (§ 8 Abs 5), Dauer der Gewährung, Wegfall.
 
 Keine Rechtsauskunft. Siehe README.

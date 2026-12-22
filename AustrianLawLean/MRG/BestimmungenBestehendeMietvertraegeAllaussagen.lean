@@ -44,7 +44,7 @@ Abbruch und offene Ersatzansprüche sind Eingaben. Die Ordnung der Tabelle (D �
 
 ## Mutationstest
 
-Geprüft am 21. Dezember 2026 mit tools/mutiere.py an `MRG.BestimmungenBestehendeMietvertraege` mit den Sätzen dieses Moduls (`--saetze-in`; mutiert nur `zins46`, `anhebung45`, `anhebung45Geschaeft`, `zinsFuenfzehntel`, `wirkung46b`, `runde`, `Satz45.betrag`, `begehrenRechtzeitig`, `inAbs1Genannt`): 78 Mutanten, 77 gültig, 77 getötet, 0 überlebt, 1 ungültig. An den Definitionen dieses Moduls (`geordnet`): drei Mutanten der Ordnung überlebten zunächst (strengere Vergleiche, deren Sätze weiter beweisbar sind); das Beispiel mit der gleichen Tabelle bei `geordnet` tötet sie.
+Geprüft am 21. Dezember 2026 mit tools/mutiere.py an `MRG.BestimmungenBestehendeMietvertraege` mit den Sätzen dieses Moduls (`--saetze-in`; mutiert nur `zins46`, `anhebung45`, `anhebung45Geschaeft`, `zinsFuenfzehntel`, `wirkung46b`, `runde`, `Satz45.betrag`, `begehrenRechtzeitig`, `inAbs1Genannt`): 78 Mutanten, 77 gültig, 77 getötet, 0 überlebt, 1 ungültig. An den Definitionen dieses Moduls (`geordnet`): drei Mutanten der Ordnung überlebten zunächst (strengere Vergleiche, deren Sätze weiter beweisbar sind); das Beispiel mit der gleichen Tabelle bei `geordnet` tötet sie. Nach der Änderung an `anhebung45Geschaeft` am 22. Dezember 2026 (nur diese Definition und `betraegeAb2026` des Hauptmoduls): 31 Mutanten, 31 gültig, 31 getötet.
 
 ## Nicht modelliert
 

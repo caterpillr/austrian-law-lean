@@ -144,8 +144,8 @@ Abgefragt: `ris.py judikatur "MRG §16"` und `"MRG §16 Abs8"` (Justiz).
   `monateSeitVereinbarung`), die Verjährung des Rückforderungsanspruchs im Einzelnen und die
   gesetzlichen Zinsen (§ 27 Abs 3 MRG).
 * Die Aufwiegungsregel und die Anzeigepflicht bei Unbrauchbarkeit (§ 15a Abs 2), Kategoriebeträge nach
-  § 15a Abs 3 in der heutigen Höhe (nach Valorisierung durch Statistik Österreich; im RIS stehen die
-  Beträge bis 1. Juli 2023).
+  § 15a Abs 3 nach dem 31. März 2027 (Valorisierung durch Statistik Österreich; im RIS stehen die
+  Beträge bis 1. Juli 2023, `kategoriebetragAb2026` folgt der Verlautbarung).
 * Bestandverträge vor 1994 (Übergangsrecht), Kategorie A–C im Vollanwendungsbereich vor dem 1. März
   1994 und die Erhöhungen nach §§ 18 ff MRG.
 * Der Fall unwirksam befristeter Verträge (§ 29 Abs 3 lit a MRG, `MRG.Mietvertrag`): Dann gilt der Vertrag
@@ -200,13 +200,27 @@ def kategorie (a : Ausstattung) : Option Kategorie :=
   else none
 
 /-- § 15a Abs 3 MRG, Anmerkungen 1 bis 4: Kategoriebeträge in Cent je Quadratmeter Nutzfläche und Monat
-    ab 1. Juli 2023 (A 4,47 Euro, B 3,35 Euro, C 2,23 Euro, D 1,12 Euro). Spätere Valorisierungen
-    verlautbart Statistik Österreich (Parameter). -/
+    ab 1. Juli 2023 (A 4,47 Euro, B 3,35 Euro, C 2,23 Euro, D 1,12 Euro). Früherer Stand, bis 31. März 2026;
+    seither `kategoriebetragAb2026`. -/
 def kategoriebetragAb2023 : Kategorie → Nat
   | .a => 447
   | .b => 335
   | .c => 223
   | .d => 112
+
+/-- § 15a Abs 3 MRG: Kategoriebeträge ab 1. April 2026 (A 4,51 Euro, B 3,38 Euro, C 2,25 Euro, D 1,13 Euro) nach der
+    Verlautbarung der Statistik Austria ‚Valorisierung nach dem Richtwertgesetz und dem Mietrechtsgesetz‘,
+    https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf, abgerufen am 22. Dezember 2026. Nächste Änderung frühestens am 1. April 2027 (§ 16 Abs 6). -/
+def kategoriebetragAb2026 : Kategorie → Nat
+  | .a => 451
+  | .b => 338
+  | .c => 225
+  | .d => 113
+
+/-- Jeder Kategoriebetrag ab 1. April 2026 ist der von 2023, um ein Prozent erhöht und auf ganze Cent gerundet. -/
+theorem kategoriebetrag_ab2026_valorisiert (k : Kategorie) :
+    kategoriebetragAb2026 k = Wertsicherung.valorisiere (kategoriebetragAb2023 k) 100 := by
+  cases k <;> decide
 
 /-- Die Fälle des § 16 Abs 1, in denen die Mietzinsbildung frei bis zum angemessenen Betrag ist. -/
 structure Abs1Lage where
@@ -272,12 +286,15 @@ def richtwertzinsJeQm (richtwert : Nat) (z : Zuschlaege) : Nat :=
   (richtwert + z.sonstigeZuschlaege + lagezuschlag z) - (z.sonstigeAbschlaege + lageabstrichWirksam z)
 
 /-- Die beiden Höchstbeträge der Kategorie D nach § 16 Abs 5 in Cent je Quadratmeter und Monat:
-    unbrauchbar und brauchbar. Die Voreinstellung sind die letzten im RIS verzeichneten Werte (ab
-    1. Juli 2023: 1,12 Euro und 2,23 Euro, Anmerkungen 1 und 2); spätere Valorisierung nach § 16 Abs 6. -/
+    unbrauchbar und brauchbar. Die Voreinstellung sind die Werte ab 1. April 2026 (1,13 Euro und 2,25 Euro,
+    Verlautbarung der Statistik Austria, abgerufen am 22. Dezember 2026); für frühere Tage `kategorieDAb2023`. -/
 structure KategorieD where
-  grundbetrag : Nat := 112
-  brauchbarBetrag : Nat := 223
+  grundbetrag : Nat := 113
+  brauchbarBetrag : Nat := 225
   deriving DecidableEq, Repr
+
+/-- Die Höchstbeträge der Kategorie D vom 1. Juli 2023 bis 31. März 2026 (1,12 Euro und 2,23 Euro). -/
+def kategorieDAb2023 : KategorieD := ⟨112, 223⟩
 
 /-- § 16 Abs 5 MRG: Höchstbetrag je Quadratmeter für Kategorie D. -/
 def kategorieDJeQm (brauchbar : Bool) (d : KategorieD) : Nat :=
@@ -492,11 +509,13 @@ theorem beispiel_lagezuschlag :
     lagezuschlag { z with lageSchriftlichBekanntgegeben := true } = 330 := by
   decide
 
-/-- Kategorie D: 1,12 Euro je Quadratmeter, bei brauchbarem Zustand 2,23 Euro; 50 m² geben 56,00 Euro
-    bzw. 111,50 Euro. -/
+/-- Kategorie D: ab 1. April 2026 1,13 Euro je Quadratmeter, bei brauchbarem Zustand 2,25 Euro; 50 m² geben 56,50 Euro
+    bzw. 112,50 Euro. Mit den Beträgen von 2023 waren es 56,00 und 111,50 Euro. -/
 theorem beispiel_kategorie_d :
-    hoechstzins .d false 5000 667 {} {} false = 5600 ∧
-    hoechstzins .d true 5000 667 {} {} false = 11150 := by
+    hoechstzins .d false 5000 667 {} {} false = 5650 ∧
+    hoechstzins .d true 5000 667 {} {} false = 11250 ∧
+    hoechstzins .d false 5000 667 {} kategorieDAb2023 false = 5600 ∧
+    hoechstzins .d true 5000 667 {} kategorieDAb2023 false = 11150 := by
   decide
 
 /-- Abs 1: Neubau nach 1945 (freie Vereinbarung), Geschäftsräumlichkeit, Wohnung über 130 m² der

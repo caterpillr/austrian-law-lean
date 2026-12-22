@@ -341,18 +341,20 @@ theorem ansatz_geschaeft_nie_ueber_richtwert (rw d : Nat) (g : Option Nat) :
   unfold ansatzBenuetzt
   cases g <;> simp <;> split <;> omega
 
-/-- Tag der geprüften Fassung des Gesetzestextes (Abruf aus dem RIS, geltende Fassung); ab dem Folgetag kann eine
+/-- Tag der letzten Prüfung des Betrags (RIS und Verlautbarung der Statistik Austria); ab dem Folgetag kann eine
     spätere Kundmachung bestehen, die der Text nicht kennt. -/
-def letzterBekannterStand : Datum := ⟨2026, 12, 15⟩
+def letzterBekannterStand : Datum := ⟨2026, 12, 22⟩
 
-/-- Valorisierter Betrag der Kategorie D in Cent je Quadratmeter und Monat nach der Anmerkung zu § 20 Abs 1
-    Z 1 lit b lit dd (BGBl. II Nr. 295/2008 bis 170/2023): Stufen ab 1. 9. 2008. Vor dem 1. 9. 2008 nennt die Anmerkung
-    keinen Betrag (`none`). Die letzte Stufe (112 Cent ab 1. 7. 2023) ist der letzte im Gesetzestext der Fassung vom
-    15. Dezember 2026 (`letzterBekannterStand`) genannte Stand; die Valorisierung geht weiter (§ 16 Abs 6), also
-    gilt der Wert nur bis zu diesem Prüfdatum, danach `none`.
+/-- Valorisierter Betrag der Kategorie D in Cent je Quadratmeter und Monat: Stufen ab 1. 9. 2008 nach der Anmerkung zu § 20 Abs 1
+    Z 1 lit b lit dd (BGBl. II Nr. 295/2008 bis 170/2023); vor dem 1. 9. 2008 nennt die Anmerkung keinen Betrag (`none`).
+    Die letzte Stufe (113 Cent ab 1. 4. 2026) steht nicht im RIS, sondern in der Verlautbarung der Statistik Austria
+    ‚Valorisierung nach dem Richtwertgesetz und dem Mietrechtsgesetz‘, https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf,
+    abgerufen am 22. Dezember 2026. Die Valorisierung geht weiter (§ 16 Abs 6), also gilt der Wert nur bis zum Prüfdatum
+    (`letzterBekannterStand`), danach `none`.
     @key p20/abs5/satz2 -/
 def kategorieDBetrag (stichtag : Datum) : Option Nat :=
   if Datum.lt letzterBekannterStand stichtag then none
+  else if Datum.le ⟨2026, 4, 1⟩ stichtag then some 113
   else if Datum.le ⟨2023, 7, 1⟩ stichtag then some 112
   else if Datum.le ⟨2022, 11, 1⟩ stichtag then some 106
   else if Datum.le ⟨2022, 6, 1⟩ stichtag then some 100
@@ -372,7 +374,8 @@ theorem kategorieD_stufen :
     kategorieDBetrag ⟨2014, 4, 1⟩ = some 86 ∧ kategorieDBetrag ⟨2014, 3, 31⟩ = some 81 ∧
     kategorieDBetrag ⟨2011, 8, 1⟩ = some 81 ∧ kategorieDBetrag ⟨2011, 7, 31⟩ = some 77 ∧
     kategorieDBetrag ⟨2008, 9, 1⟩ = some 77 ∧ kategorieDBetrag ⟨2008, 8, 31⟩ = none ∧
-    kategorieDBetrag ⟨2026, 12, 15⟩ = some 112 ∧ kategorieDBetrag ⟨2026, 12, 16⟩ = none := by
+    kategorieDBetrag ⟨2026, 3, 31⟩ = some 112 ∧ kategorieDBetrag ⟨2026, 4, 1⟩ = some 113 ∧
+    kategorieDBetrag ⟨2026, 12, 22⟩ = some 113 ∧ kategorieDBetrag ⟨2026, 12, 23⟩ = none := by
   decide +kernel
 
 /-- § 20 Abs 1 Z 1 lit d: Bei Leerstand trotz Vermietbarkeit von mehr als sechs Monaten (mit nützlichen
