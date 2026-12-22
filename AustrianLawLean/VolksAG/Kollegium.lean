@@ -1,33 +1,18 @@
+import AustrianLawLean.BVG.VolksanwaltschaftOrganisation
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
-# Volksanwaltschaft: Kollegium, Vorsitz, Wahl und Empfehlungsfrist (Art 148g B-VG, §§ 1, 6 VAG)
+# Volksanwaltschaft: kollegiale Beschlussfassung und Empfehlungsfrist (§§ 1, 6 VAG)
 
 Fassung: RIS, geltende Fassungen am 13. Dezember 2026 (Volksanwaltschaftsgesetz 1982, Kurzbezeichnung VAG, BGBl. Nr. 433/1982,
-Gesetzesnummer 10000732; Bundes-Verfassungsgesetz, Gesetzesnummer 10000138). Quelle aller Zitate: Rechtsinformationssystem des
+Gesetzesnummer 10000732). Quelle aller Zitate: Rechtsinformationssystem des
 Bundes (RIS), CC BY 4.0. Das Verzeichnis heißt `VolksAG`, weil `VAG` das Versicherungsaufsichtsgesetz belegt.
 
-**Art 148g Abs 1 B-VG** (`NOR40180903`, ab 1. 1. 2017): „Die Volksanwaltschaft hat ihren Sitz in Wien. Sie besteht aus drei
-Mitgliedern, von denen jeweils eines den Vorsitz ausübt. Die Funktionsperiode beträgt sechs Jahre. Eine mehr als einmalige Wiederwahl der
-Mitglieder der Volksanwaltschaft ist unzulässig.“
-
-**Art 148g Abs 2 B-VG** (`NOR40180903`): „Die Mitglieder der Volksanwaltschaft werden vom Nationalrat auf Grund eines Gesamtvorschlages des
-Hauptausschusses gewählt. Der Hauptausschuss erstellt seinen Gesamtvorschlag bei Anwesenheit von mindestens der Hälfte seiner Mitglieder,
-wobei die drei mandatsstärksten Parteien des Nationalrates das Recht haben, je ein Mitglied für diesen Gesamtvorschlag namhaft zu machen.
-Bei Mandatsgleichheit gibt die Zahl der bei der letzten Nationalratswahl abgegebenen Stimmen den Ausschlag. Die Mitglieder der
-Volksanwaltschaft leisten vor Antritt ihres Amtes dem Bundespräsidenten die Angelobung.“
-
-**Art 148g Abs 3 B-VG** (`NOR40180903`): „Der Vorsitz in der Volksanwaltschaft wechselt jährlich zwischen den Mitgliedern in der Reihenfolge
-der Mandatsstärke, bei Mandatsgleichheit der Stimmenstärke, der die Mitglieder namhaft machenden Parteien. Diese Reihenfolge wird während
-der Funktionsperiode der Volksanwaltschaft unverändert beibehalten.“
-
-**Art 148g Abs 5 B-VG** (`NOR40180903`): „Die Mitglieder der Volksanwaltschaft müssen zum Nationalrat wählbar sein und über Kenntnisse der
-Organisation und Funktionsweise der Verwaltung und Kenntnisse auf dem Gebiet der Menschenrechte verfügen. Sie dürfen während ihrer
-Amtstätigkeit weder einem allgemeinen Vertretungskörper noch dem Europäischen Parlament angehören, nicht Mitglied der Bundesregierung oder
-einer Landesregierung sein und keinen anderen Beruf ausüben.“
+Die Regeln des B-VG zu den Mitgliedern (Art 148g: Zahl, Funktionsperiode, Wiederwahl, Vorschlagsrecht, Vorsitz, Eignung) stehen in
+`BVG.VolksanwaltschaftOrganisation`, die Empfehlungen und die Reaktionspflicht (Art 148c) in `BVG.Volksanwaltschaft`. Dieses Modul ergänzt
+das Volksanwaltschaftsgesetz.
 
 **§ 1 Abs 1 VAG** (`NOR40278023`, ab 12. 6. 2026): „Zur kollegialen Beschlußfassung der Volksanwaltschaft ist die Anwesenheit aller Mitglieder
 erforderlich. Regelungen in der Geschäftsordnung über die Vertretung eines Mitgliedes der Volksanwaltschaft in Angelegenheiten, die der
@@ -48,8 +33,7 @@ anwendbar.
 
 ## Rechtsprechung
 
-Abgefragt am 13. 12. 2026: `ris.py judikatur "VolksanwaltschaftsG §1"` beim VwGH (4 Treffer) und beim VfGH (1 Treffer), `"B-VG Art148g"` beim
-VfGH (1 Treffer) und VwGH (1 Treffer), `"VAG §12"` ohne Treffer, `"VolksanwaltschaftsG 1982 §6"` beim VfGH ohne Treffer.
+Abgefragt am 13. 12. 2026: `ris.py judikatur "VolksanwaltschaftsG §1"` beim VwGH (4 Treffer) und beim VfGH (1 Treffer), `"VAG §12"` ohne Treffer, `"VolksanwaltschaftsG 1982 §6"` beim VfGH ohne Treffer.
 
 * **VwGH Ro 2018/03/0009, 26. 6. 2019** (`ECLI:AT:VWGH:2019:RO2018030009.J02`): »Bei der Volksanwaltschaft handelt es sich um ein
   Hilfsorgan des Nationalrates zur Kontrolle der Verwaltung (VfGH 11.3.1998, G 152/96, VfSlg. 15.127/1998). Ihre Tätigkeit wird somit der
@@ -64,18 +48,6 @@ VfGH (1 Treffer) und VwGH (1 Treffer), `"VAG §12"` ohne Treffer, `"Volksanwalts
 * Bei drei Mitgliedern und Anwesenheit aller gibt es nie Stimmengleichheit; zwei Stimmen genügen
   (`drei_mitglieder_zwei_genuegen`, `kein_patt_bei_drei`). Verlangt die Geschäftsordnung Einstimmigkeit (§ 1 Abs 2 letzter Satz), ist
   das strenger (`einstimmig_strenger`).
-* Der jährlich wechselnde Vorsitz führt in der sechsjährigen Funktionsperiode dazu, dass jedes Mitglied genau zweimal den Vorsitz hat
-  (`jedes_mitglied_zweimal_vorsitz`; Lesart: der Wechsel beginnt mit dem Beginn der Funktionsperiode und zählt in Jahren; die
-  Reihenfolge legt Art 148g Abs 3 fest (Mandatsstärke), wer im ersten Jahr den Vorsitz führt, sagt der Wortlaut nicht). Zwei aufeinanderfolgende Jahre haben nie dasselbe Mitglied im Vorsitz
-  (`vorsitz_wechselt_jaehrlich`).
-* Das Vorschlagsrecht der „drei mandatsstärksten Parteien“ hat bei weniger als vier Parteien jede Partei
-  (`vorschlagsrecht_bei_hoechstens_drei_parteien`); bei gleicher Mandatszahl gibt die Stimmenzahl den Ausschlag
-  (`mandatsgleichheit_stimmen_entscheiden`).
-* Wer nicht zum Nationalrat wählbar ist oder während der Amtstätigkeit eine Unvereinbarkeit hat (Mandat, Regierungsamt, anderer Beruf), ist nicht geeignet, auch
-  wenn die Kenntnisse offen sind (`ausschluss_schlaegt_offen`); vor Amtsantritt hindert ein Mandat die Eignung nicht (Satz 2 spricht von der Amtstätigkeit);
-  sonst hängt das Ergebnis allein an den Kenntnissen (`eignung_haengt_an_kenntnissen`), der Offen-Ausgang ist exakt (`eignung_exakt`).
-* „Eine mehr als einmalige Wiederwahl“ ist unzulässig, auch wenn die Wiederwahlen nicht unmittelbar aufeinander folgen (`wiederwahlZulaessig`;
-  der Wortlaut unterscheidet nicht), also höchstens zwölf Jahre (`wiederwahl_hoechstens_zwoelf`).
 * Die Frist von acht Wochen (§ 6 VAG) ist bis zum 56. Tag nach Zugang gewahrt; ob § 33 Abs 2 AVG sie an freien Tagen verlängert, ist offen
   (`empfehlungsfrist_beispiel`).
 
@@ -93,24 +65,18 @@ VfGH (1 Treffer) und VwGH (1 Treffer), `"VAG §12"` ohne Treffer, `"Volksanwalts
   verfassungsgesetzlich nicht anderes bestimmt ist“), die Zuordnung der Angelegenheiten zur kollegialen Beschlussfassung (§ 1 Abs 2
   Z 1 bis 8), die Vertretungsregeln der Geschäftsordnung (§ 1 Abs 1 Satz 2, Abs 3) und die Geschäftsverteilung (Art 148h Abs 5 B-VG).
   Das Modell zählt Stimmen der anwesenden Mitglieder oder ihrer nach der Geschäftsordnung zulässigen Vertreter.
-* Die Wählbarkeit zum Nationalrat (§ 41 NRWO) ist ein Feld; die „Kenntnisse“ sind eine Wertung (`Wertung`, Voreinstellung `offen`).
-* Die Angelobung vor dem Bundespräsidenten, der Gesamtvorschlag selbst (Zahl der Hauptausschussmitglieder, Wahl durch den Nationalrat),
-  Art 148g Abs 4 (vorzeitiges Ausscheiden, Neuwahl für den Rest der Funktionsperiode) und Abs 6 (Verantwortlichkeit nach Art 142);
-  § 2 VAG (unverzügliche Anzeige des vorzeitigen Ausscheidens an den Präsidenten des Nationalrates).
-* Gleiche Mandats- und Stimmenzahl zweier Parteien: Das Gesetz regelt es nicht; liegen sie an der Grenze zum dritten Platz, ist das Vorschlagsrecht
-  offen (`hatVorschlagsrecht`).
+* § 2 VAG (unverzügliche Anzeige des vorzeitigen Ausscheidens an den Präsidenten des Nationalrates).
 * § 6 Satz 2 VAG (Fristverlängerung auf begründetes Ersuchen) und Satz 3 (Mitteilung an den Beschwerdeführer); Art 148c B-VG
   (Empfehlungen, Fristsetzungsanträge) im Übrigen; die Jahresberichte (§ 3).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art 148g B-VG, §§ 1 und 6 VAG | `drei_mitglieder_zwei_genuegen`, `jedes_mitglied_zweimal_vorsitz`, `ausschluss_schlaegt_offen`, `wiederwahl_hoechstens_zwoelf`
+-- Modultabelle: §§ 1 und 6 VAG | `drei_mitglieder_zwei_genuegen`, `einstimmig_strenger`, `empfehlung_bis_rechnerisch`
 
 namespace AustrianLawLean.VolksAG.Kollegium
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Fristende
 
@@ -132,7 +98,7 @@ inductive Ausgang where
   deriving DecidableEq, Repr
 
 /-- Zahl der Mitglieder der Volksanwaltschaft (Art 148g Abs 1 Satz 2 B-VG). -/
-def mitgliederzahl : Nat := 3
+def mitgliederzahl : Nat := BVG.VolksanwaltschaftOrganisation.sollMitglieder
 
 /-- § 1 Abs 1 VAG: Beschluss der Volksanwaltschaft. Es müssen alle `mitgliederzahl` Mitglieder (oder ihre zulässigen Vertreter)
     stimmen, sonst `nichtBeschlussfaehig`. Ohne Einstimmigkeitsvorgabe entscheidet die Stimmenmehrheit (Satz 3: mehr Ja als Nein);
@@ -153,7 +119,7 @@ theorem ja_plus_nein (s : List Stimme) : s.count .ja + s.count .nein = s.length 
 theorem beschluss_voll (s : List Stimme) (h : s.length = 3) (e : Bool) :
     beschluss s e = if e = true then (if s.count .nein = 0 then .angenommen else .abgelehnt)
       else (if s.count .nein < s.count .ja then .angenommen else .abgelehnt) := by
-  simp [beschluss, mitgliederzahl, h]
+  simp [beschluss, mitgliederzahl, BVG.VolksanwaltschaftOrganisation.sollMitglieder, h]
 
 /-- § 1 Abs 1 VAG bei drei Mitgliedern: Bei Anwesenheit aller ist ein Beschluss ohne Einstimmigkeitsvorgabe angenommen genau dann,
     wenn mindestens zwei Ja-Stimmen vorliegen. Gilt für alle Stimmenlisten der Länge drei. -/
@@ -187,180 +153,6 @@ theorem beschluss_beispiele :
     beschluss [.ja, .ja] false = .nichtBeschlussfaehig ∧
     beschluss [.ja, .ja, .nein] true = .abgelehnt ∧
     beschluss [.ja, .ja, .ja] true = .angenommen := by
-  decide
-
-/-! ## Vorsitz und Funktionsperiode (Art 148g Abs 1 und 3 B-VG) -/
-
-/-- Art 148g Abs 1 Satz 3 B-VG: Die Funktionsperiode beträgt sechs Jahre. -/
-def funktionsperiodeJahre : Nat := 6
-
-/-- Art 148g Abs 3 B-VG: Das Mitglied (0, 1 oder 2 in der Reihenfolge der Mandatsstärke der namhaft machenden Parteien), das im
-    `jahr`-ten Jahr der Funktionsperiode (0 für das erste) den Vorsitz hat; `start` ist das Mitglied des ersten Jahres. Lesart: Der
-    Wechsel beginnt mit dem Beginn der Funktionsperiode; die Reihenfolge legt der Wortlaut fest (Mandatsstärke, 0 die stärkste Partei), wer
-    im ersten Jahr beginnt, sagt er nicht. -/
-def vorsitz (start jahr : Nat) : Nat := (start + jahr) % mitgliederzahl
-
-/-- Art 148g Abs 3 Satz 1 B-VG: Der Vorsitz wechselt jährlich; kein Mitglied hat ihn in zwei aufeinanderfolgenden Jahren. -/
-theorem vorsitz_wechselt_jaehrlich (start jahr : Nat) : vorsitz start jahr ≠ vorsitz start (jahr + 1) := by
-  unfold vorsitz mitgliederzahl; omega
-
-/-- Art 148g Abs 3 Satz 2 B-VG: Die Reihenfolge bleibt unverändert, die Rotation wiederholt sich alle drei Jahre. -/
-theorem vorsitz_wiederholt_sich (start jahr : Nat) : vorsitz start (jahr + mitgliederzahl) = vorsitz start jahr := by
-  unfold vorsitz mitgliederzahl; omega
-
-/-- Art 148g Abs 1 und 3 B-VG: In der Funktionsperiode von sechs Jahren hat jedes der drei Mitglieder genau zweimal den Vorsitz
-    (Lesart wie bei `vorsitz`), für jedes Anfangsmitglied. -/
-theorem jedes_mitglied_zweimal_vorsitz :
-    ∀ start < mitgliederzahl, ∀ m < mitgliederzahl,
-      ((List.range funktionsperiodeJahre).filter (fun j => vorsitz start j == m)).length = 2 := by
-  decide
-
-/-- Beispiel: Beginnt das mandatsstärkste Mitglied (0), haben die Mitglieder in den sechs Jahren den Vorsitz in der Reihenfolge
-    0, 1, 2, 0, 1, 2. -/
-theorem vorsitz_beispiel :
-    (List.range funktionsperiodeJahre).map (vorsitz 0) = [0, 1, 2, 0, 1, 2] := by decide
-
-/-- Art 148g Abs 1 Satz 4 B-VG: „Eine mehr als einmalige Wiederwahl […] ist unzulässig.“ Wer schon einmal wiedergewählt wurde, kann nicht noch
-    einmal wiedergewählt werden; der Wortlaut unterscheidet nicht, ob die Wiederwahlen unmittelbar aufeinander folgen. -/
-def wiederwahlZulaessig (bisherigeWiederwahlen : Nat) : Bool := decide (bisherigeWiederwahlen < 1)
-
-/-- Ist eine Wiederwahl zulässig, führt sie höchstens zum zweiten Amt, also zu zwölf Jahren. -/
-theorem wiederwahl_hoechstens_zwoelf (g : Nat) (h : wiederwahlZulaessig g = true) :
-    (g + 2) * funktionsperiodeJahre ≤ 12 := by
-  have : g = 0 := by simpa [wiederwahlZulaessig] using h
-  subst this; decide
-
-/-- Beispiele: erstmals Gewählte ja, nach einer Wiederwahl nein. -/
-theorem wiederwahl_grenze : wiederwahlZulaessig 0 = true ∧ wiederwahlZulaessig 1 = false := by decide
-
-/-! ## Gesamtvorschlag des Hauptausschusses (Art 148g Abs 2 B-VG) -/
-
-/-- Art 148g Abs 2 Satz 2 B-VG: Der Hauptausschuss erstellt seinen Gesamtvorschlag „bei Anwesenheit von mindestens der Hälfte
-    seiner Mitglieder“: Die Hälfte genügt (`mitglieder ≤ 2 * anwesend`, ohne Rundung). -/
-def gesamtvorschlagMoeglich (mitglieder anwesend : Nat) : Bool := decide (mitglieder ≤ 2 * anwesend)
-
-/-- Beide Seiten der Grenze: bei vier Mitgliedern genügen zwei, eine reicht nicht; bei fünf (ungerade) genügen drei, zwei nicht. -/
-theorem gesamtvorschlag_grenze :
-    gesamtvorschlagMoeglich 4 2 = true ∧ gesamtvorschlagMoeglich 4 1 = false ∧
-    gesamtvorschlagMoeglich 5 3 = true ∧ gesamtvorschlagMoeglich 5 2 = false := by decide
-
-/-- Eine Partei mit Mandaten und bei der letzten Nationalratswahl abgegebenen Stimmen (Art 148g Abs 2 Satz 3 B-VG). -/
-structure Partei where
-  /-- Zahl der Mandate im Nationalrat. -/
-  mandate : Nat
-  /-- Bei der letzten Nationalratswahl abgegebene Stimmen. -/
-  stimmen : Nat
-  deriving DecidableEq, Repr
-
-/-- Art 148g Abs 2 Satz 2 und 3 B-VG: `q` ist stärker als `p`: mehr Mandate, bei Mandatsgleichheit mehr Stimmen. -/
-def staerker (q p : Partei) : Bool :=
-  decide (p.mandate < q.mandate ∨ (p.mandate = q.mandate ∧ p.stimmen < q.stimmen))
-
-/-- Art 148g Abs 2 Satz 2 B-VG: Gehört `p` (ein Eintrag der Liste `alle`) zu den „drei mandatsstärksten Parteien“? `nein`, wenn drei oder mehr
-    Parteien stärker sind; `ja`, wenn höchstens drei Parteien (mit `p`) nicht schwächer sind; sonst, bei Gleichstand in Mandaten und Stimmen an
-    der Grenze, `offen` (das Gesetz regelt ihn nicht). -/
-def hatVorschlagsrecht (p : Partei) (alle : List Partei) : Wertung :=
-  if 3 ≤ (alle.filter (fun q => staerker q p)).length then .nein
-  else if (alle.filter (fun q => !staerker p q)).length ≤ 3 then .ja
-  else .offen
-
-/-- Keine Partei ist stärker als sie selbst. -/
-theorem staerker_irreflexiv (p : Partei) : staerker p p = false := by
-  unfold staerker; simp
-
-/-- Bei höchstens drei Parteien im Nationalrat hat jede Partei das Vorschlagsrecht (für alle Listen). -/
-theorem vorschlagsrecht_bei_hoechstens_drei_parteien (p : Partei) (alle : List Partei)
-    (hp : p ∈ alle) (h3 : alle.length ≤ 3) : hatVorschlagsrecht p alle = .ja := by
-  unfold hatVorschlagsrecht
-  have hlt : (alle.filter (fun q => staerker q p)).length < alle.length := by
-    rw [List.length_filter_lt_length_iff_exists]
-    exact ⟨p, hp, by simp [staerker_irreflexiv]⟩
-  have hle : (alle.filter (fun q => !staerker p q)).length ≤ alle.length := List.length_filter_le _ _
-  rw [ite_eq_right (by omega), ite_eq_left (by omega)]
-
-/-- Bei Mandatsgleichheit gibt die Stimmenzahl den Ausschlag (Art 148g Abs 2 Satz 3 B-VG): Mit gleich vielen Mandaten ist die Partei
-    mit mehr Stimmen stärker, nie umgekehrt. -/
-theorem mandatsgleichheit_stimmen_entscheiden (p q : Partei) (hm : p.mandate = q.mandate) (hs : q.stimmen < p.stimmen) :
-    staerker p q = true ∧ staerker q p = false := by
-  unfold staerker; simp [hm]; omega
-
-/-- Beispiel: Vier Parteien mit 50, 40, 30 und 30 Mandaten; die Stimmen entscheiden zwischen den beiden mit 30 Mandaten (700 000 gegen
-    650 000). Haben sie auch gleich viele Stimmen, ist ihr Vorschlagsrecht offen. -/
-theorem vorschlagsrecht_beispiel :
-    let a : Partei := ⟨50, 1000000⟩
-    let b : Partei := ⟨40, 900000⟩
-    let c : Partei := ⟨30, 700000⟩
-    let d : Partei := ⟨30, 650000⟩
-    hatVorschlagsrecht a [a, b, c, d] = .ja ∧ hatVorschlagsrecht b [a, b, c, d] = .ja ∧
-    hatVorschlagsrecht c [a, b, c, d] = .ja ∧ hatVorschlagsrecht d [a, b, c, d] = .nein ∧
-    hatVorschlagsrecht c [a, b, c, c] = .offen ∧ hatVorschlagsrecht a [a, b, c, c] = .ja := by
-  decide
-
-/-! ## Eignung der Mitglieder (Art 148g Abs 5 B-VG) -/
-
-/-- Tatsachen und Wertung zur Eignung eines Mitglieds (Art 148g Abs 5 B-VG). -/
-structure Kandidat where
-  /-- Wählbar zum Nationalrat (Satz 1; Tatsache, § 41 NRWO nicht modelliert). -/
-  waehlbarZumNationalrat : Bool
-  /-- Gehört einem allgemeinen Vertretungskörper oder dem Europäischen Parlament an (Satz 2). -/
-  gehoertVertretungskoerperOderEP : Bool
-  /-- Ist Mitglied der Bundesregierung oder einer Landesregierung (Satz 2). -/
-  mitgliedRegierung : Bool
-  /-- Übt einen anderen Beruf aus (Satz 2). -/
-  uebtAnderenBerufAus : Bool
-  /-- Wird die Frage für die Zeit der Amtstätigkeit gestellt (nur dort gilt Satz 2) oder vor dem Amtsantritt? -/
-  waehrendAmtstaetigkeit : Bool
-  /-- Kenntnisse der Organisation und Funktionsweise der Verwaltung und auf dem Gebiet der Menschenrechte (Satz 1): unbestimmter
-      Rechtsbegriff, Wertung; Voreinstellung `offen`. -/
-  kenntnisse : Wertung := .offen
-  deriving Repr
-
-/-- Feststehender Ausschluss aus den Tatsachen: nicht zum Nationalrat wählbar (Satz 1), oder während der Amtstätigkeit eine der
-    Unvereinbarkeiten des Satzes 2. -/
-def ausgeschlossen (k : Kandidat) : Bool :=
-  !k.waehlbarZumNationalrat ||
-    (k.waehrendAmtstaetigkeit && (k.gehoertVertretungskoerperOderEP || k.mitgliedRegierung || k.uebtAnderenBerufAus))
-
-/-- Art 148g Abs 5 B-VG: Eignung für das Amt. Ein feststehender Ausschluss ergibt `nein`, sonst entscheidet die Wertung der Kenntnisse
-    (`ja`, `nein` oder `offen`). -/
-def eignung (k : Kandidat) : Wertung :=
-  Wertung.und (Wertung.ofBool !ausgeschlossen k) k.kenntnisse
-
-/-- Feststehend schlägt offen: Ist ein Ausschluss feststehend, ist die Eignung `nein`, gleich was die Kenntnisse sind. -/
-theorem ausschluss_schlaegt_offen (k : Kandidat) (h : ausgeschlossen k = true) : eignung k = .nein := by
-  unfold eignung
-  rw [h]; cases k.kenntnisse <;> rfl
-
-/-- Ohne Ausschluss hängt die Eignung allein an den Kenntnissen. -/
-theorem eignung_haengt_an_kenntnissen (k : Kandidat) (h : ausgeschlossen k = false) : eignung k = k.kenntnisse := by
-  unfold eignung
-  rw [h]; cases k.kenntnisse <;> rfl
-
-/-- Der Offen-Ausgang der Eignung als Funktion der Wertung der Kenntnisse bei fester Tatsachenlage. -/
-def eignungBei (k : Kandidat) (w : Wertung) : Wertung := eignung { k with kenntnisse := w }
-
-/-- Monotonie: Wird die Wertung der Kenntnisse entschieden, entscheidet sich das Ergebnis nur im Sinn der Verfeinerung. -/
-theorem eignung_monoton (k : Kandidat) : Monoton (eignungBei k) := by
-  intro a a' h
-  unfold eignungBei eignung
-  exact Wertung.und_mono (Wertung.verfeinert_refl _) h
-
-/-- Exaktheit: Ist die Eignung offen, gibt es zwei Entscheidungen der Kenntnisse mit verschiedenen Ergebnissen; offen bedeutet hier
-    wirklich, dass die Kenntnisse den Ausschlag geben. -/
-theorem eignung_exakt (k : Kandidat) : Exakt (eignungBei k) := by
-  have h : eignungBei k = fun w => Wertung.und (Wertung.ofBool !ausgeschlossen k) w := rfl
-  rw [h]
-  exact Exakt.ofBool_und _ exakt_wertung
-
-/-- Beispiele: ohne Unvereinbarkeit bei bejahten Kenntnissen geeignet, bei offenen offen, bei verneinten nicht; ein Landtagsmandat schließt in
-    der Amtstätigkeit aus, vor dem Amtsantritt nicht. -/
-theorem eignung_beispiele :
-    eignung ⟨true, false, false, false, true, .ja⟩ = .ja ∧
-    eignung ⟨true, false, false, false, true, .offen⟩ = .offen ∧
-    eignung ⟨true, false, false, false, true, .nein⟩ = .nein ∧
-    eignung ⟨true, true, false, false, true, .offen⟩ = .nein ∧
-    eignung ⟨true, true, false, false, false, .ja⟩ = .ja ∧
-    eignung ⟨false, false, false, false, false, .ja⟩ = .nein := by
   decide
 
 /-! ## Empfehlungsfrist (§ 6 VAG) -/
