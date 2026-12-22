@@ -101,7 +101,8 @@ structure Freiheitsstrafe where
     Tage). -/
 def uebersteigtDreiMonate (f : Freiheitsstrafe) : Bool := decide (3 < f.monate) || (decide (f.monate = 3) && decide (0 < f.tage.val))
 
-/-- Eine gerichtliche Verurteilung (§ 6 Abs 3 Z 1). -/
+/-- Eine gerichtliche Verurteilung (§ 6 Abs 3 Z 1); gleichgestellte ausländische Verurteilungen (§ 6 Abs 4, nicht modelliert) sind hier
+    mit einzutragen. -/
 structure Verurteilung where
   /-- wegen einer mit Vorsatz begangenen strafbaren Handlung -/
   vorsaetzlich : Bool
@@ -197,7 +198,8 @@ instance : Verfeinerbar Nachsicht := Verfeinerbar.flach .offen
 
 /-- **§ 9 Abs 1 Satz 1 und 2, Abs 3:** Nachsicht von der mangelnden Zuverlässigkeit nach § 6 Abs 3 Z 1 oder 2. Ausgeschlossen bei
     einer nicht getilgten Verurteilung wegen eines Verbrechens (Abs 1 Satz 2) oder bei anderen Gründen als denen, für die sie erteilt
-    werden soll (Abs 3); sonst nur auf Antrag und nach der Wertung, ob die Begehung der gleichen oder einer ähnlichen Tat nicht zu
+    werden soll (Abs 3); die Nachsicht gilt „für alle oder bestimmte Veranstaltungsarten“, die Funktion ist je Veranstaltungsart zu lesen;
+    sonst nur auf Antrag und nach der Wertung, ob die Begehung der gleichen oder einer ähnlichen Tat nicht zu
     befürchten ist (Voreinstellung `offen`). -/
 def nachsicht (verbrechenNichtGetilgt andereAusschlussgruende antrag : Bool) (keineBefuerchtung : Wertung := .offen) : Nachsicht :=
   if verbrechenNichtGetilgt || andereAusschlussgruende then .ausgeschlossen

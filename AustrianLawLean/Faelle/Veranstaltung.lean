@@ -26,10 +26,11 @@ wenn der Verein ein anmeldepflichtiges Fest ohne Anmeldung durchführt?
   19. Juni ist Samstag, der 12. Juni), eine am 13. Juni nicht.
 * **Der Verein braucht einen Geschäftsführer (`faell_geschaeftsfuehrer`):** Er ist keine natürliche Person (§ 7 Abs 1). Person A scheidet
   aus: Eine vorsätzliche Verurteilung zu mehr als drei Monaten Freiheitsstrafe, nicht getilgt, nimmt die Zuverlässigkeit (§ 6 Abs 3 Z 1); die
-  Nachsicht nach § 9 gibt es nur auf Antrag und nach Wertung. Bei Person B liegt kein Ausschlussgrund nach
+  § 9 Abs 1 spricht vom Ausschluss von der Durchführung; ob es für die
+  Geschäftsführung eine Nachsicht gibt, ist hier nicht beantwortet. Bei Person B liegt kein Ausschlussgrund nach
   § 6 Abs 3 Z 1 und 2 vor, und die Voraussetzungen des § 6 Abs 2 sind erfüllt.
 * **22:15 Uhr ist zu spät (`faell_sperrzeit`):** Im Freien müssen Veranstaltungen um 22 Uhr beendet sein (§ 24 Abs 1); die Übertretung der Sperrzeit ist
-  mit bis zu 8 000 Euro bedroht (§ 43 Abs 2 Z 14).
+  mit bis zu 8 000 Euro bedroht (§ 43 Abs 2 Z 14); wen die Strafe trifft, sagt § 43 Abs 11 (bei bestellter Geschäftsführung diese).
 * **Anmeldung im vollen Verfahren (`variante_anmeldepflichtig`):** Bei Anmeldepflicht entscheidet die Behörde binnen eines Monats nach Einlangen der
   vollständigen Anmeldung (§ 16 Abs 5); ohne Anmeldung drohen bis zu 8 000 Euro (§ 43 Abs 2 Z 6).
 
@@ -83,11 +84,12 @@ theorem faell_geschaeftsfuehrer :
     Zuverlaessigkeit.persoenlichGeeignet ⟨true, true, false⟩ = true := by
   decide
 
-/-- Teil 4: Ein Ende um 22:15 Uhr hält die Sperrzeit im Freien (22 Uhr) nicht ein; 22:00 Uhr schon. Dem Verein droht dafür ein Strafrahmen
-    bis 8 000 Euro. -/
+/-- Teil 4: Ein Ende um 22:15 Uhr hält die Sperrzeit im Freien (22 Uhr) nicht ein; 22:00 Uhr schon. Der Strafrahmen dafür reicht bis
+    8 000 Euro; ist eine Geschäftsführung bestellt, trifft die Strafe nach § 43 Abs 11 sie (den Verein daneben nur bei Vorwissen oder
+    mangelnder Sorgfalt). -/
 theorem faell_sperrzeit :
-    (Betrieb.sperrzeit .freiesOderZelt Betrieb.ohneSonderfall .samstag' .feiertagOderSonntag).eingehalten (Uhrzeit.um 22 15) = some false ∧
-    (Betrieb.sperrzeit .freiesOderZelt Betrieb.ohneSonderfall .samstag' .feiertagOderSonntag).eingehalten (Uhrzeit.um 22 0) = some true ∧
+    (Betrieb.sperrzeit .freies Betrieb.ohneSonderfall .samstag' .feiertagOderSonntag).eingehalten (Uhrzeit.um 22 15) = some false ∧
+    (Betrieb.sperrzeit .freies Betrieb.ohneSonderfall .samstag' .feiertagOderSonntag).eingehalten (Uhrzeit.um 22 0) = some true ∧
     (Betrieb.hoechststrafe .sperrzeitMissachtet).geldstrafeEuro = 8000 := by
   decide
 
@@ -98,7 +100,7 @@ set_option maxRecDepth 100000 in
 theorem variante_anmeldepflichtig :
     { fest with gleichzeitigGesamt := 300 }.anmeldepflichtW = .ja ∧ { fest with gleichzeitigGesamt := 300 }.anzeigepflichtW = .nein ∧
     { fest with feuerPyroLaserWaffen := true }.anmeldepflichtW = .ja ∧
-    Verfahren.entscheidungsEnde .voll ⟨300, 300⟩ ⟨2027, 5, 1⟩ = .am (Datum.toTag ⟨2027, 6, 1⟩) ∧
+    Verfahren.entscheidungsEnde .voll ⟨300, 300, 0⟩ ⟨2027, 5, 1⟩ = .am (Datum.toTag ⟨2027, 6, 1⟩) ∧
     Betrieb.hoechststrafe .ohneAnmeldungVoll = ⟨8000, 672⟩ ∧ Betrieb.hoechststrafe .ohneAnmeldungVereinfacht = ⟨4000, 336⟩ := by
   decide
 
