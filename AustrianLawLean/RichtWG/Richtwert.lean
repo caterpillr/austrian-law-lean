@@ -59,14 +59,16 @@ Abgefragt: `ris.py judikatur "RichtWG §2"` (Justiz).
 
 ## Befunde
 
-* **Das RIS kennt nur die Richtwerte bis 1. April 2023.** § 5 Abs 2 RichtWG nennt Änderungen am 1. April
+* **Das RIS kennt nur die Richtwerte bis 1. April 2023; die ab 1. April 2026 stehen in der Verlautbarung der Statistik Austria.** § 5 Abs 2 RichtWG nennt Änderungen am 1. April
   2022 und 2023 und dann erst wieder am 1. April 2026 („Am 1. April 2026 und sodann jährlich“); für den
   1. April 2024 und 2025 sieht der Wortlaut keine Änderung vor. Die Richtwerte von 2023 gelten daher bis
   31. März 2026 (`veraenderung 2024 _ = 0`, `veraenderung 2025 _ = 0`). Die geänderten Richtwerte ab
   1. April 2026 verlautbart nach § 5 Abs 2 letzter Satz RichtWG die Statistik Österreich auf ihrer
-  Website, nicht das Bundesgesetzblatt. Das Modell hat deshalb `richtwertAb2023` als letzte im RIS
-  stehende Kundmachung und rechnet die Valorisierung nach Gesetz als Funktion (`richtwertNeu`); der
-  aktuelle Wert bleibt Parameter.
+  Website, nicht das Bundesgesetzblatt. Das Modell führt `richtwertAb2023` als letzte im RIS
+  stehende Kundmachung, `richtwertAb2026` nach der Verlautbarung ‚Valorisierung nach dem Richtwertgesetz und dem Mietrechtsgesetz‘
+  (https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf,
+  abgerufen am 22. Dezember 2026) und rechnet die Valorisierung nach Gesetz als Funktion (`richtwertNeu`). Die neuen Werte
+  sind in jedem Land die alten plus ein Prozent, gerundet (`richtwerte_ab2026_valorisiert`).
 * **Die Valorisierung steigt 2026 und 2027 begrenzt, ab 2028 mit Halbierung über drei Prozent:**
   `richtwert_2026_hoechstens_ein_prozent`, `richtwert_2027_hoechstens_zwei_prozent` (jeweils für jede
   Indexveränderung, die Obergrenze „gegenüber dem jeweils letzten Änderungszeitpunkt“ gilt für den
@@ -78,7 +80,7 @@ Abgefragt: `ris.py judikatur "RichtWG §2"` (Justiz).
 
 * Die Ermittlung der Richtwerte aus Grund- und Baukosten (§ 3 RichtWG, Kostenanteile der Kundmachung),
   die Kundmachung durch Verordnung (§§ 1 Abs 2, 4) und der Beirat (§ 7).
-* Die Werte ab 1. April 2026 (nicht im RIS; Statistik Österreich). Für 2024 und 2025 gibt es keine
+* Die Werte ab 1. April 2027 (noch nicht verlautbart). Für 2024 und 2025 gibt es keine
   Änderung (siehe Befunde).
 * Die Wendung „zwischen 30 Quadratmeter und 130 Quadratmeter“ ist im Modell einschließlich der Grenzen gelesen
   (`30 ≤ m² ≤ 130`); der Wortlaut sagt nichts zu den Randwerten.
@@ -88,7 +90,7 @@ Abgefragt: `ris.py judikatur "RichtWG §2"` (Justiz).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 5 RichtWG, BGBl. II Nr. 81/2023, OGH RS0111204 | `richtwert_2026_hoechstens_ein_prozent`, `richtwert_2027_hoechstens_zwei_prozent`, `richtwerte_2023_ueber_2019`, `normwohnung_gdw_keine_abweichung`
+-- Modultabelle: §§ 1, 2, 5 RichtWG, BGBl. II Nr. 81/2023, OGH RS0111204 | `richtwert_2026_hoechstens_ein_prozent`, `richtwert_2027_hoechstens_zwei_prozent`, `richtwerte_2023_ueber_2019`, `richtwerte_ab2026_valorisiert`, `normwohnung_gdw_keine_abweichung`
 
 namespace AustrianLawLean.RichtWG.Richtwert
 
@@ -122,7 +124,7 @@ def richtwertAb2019 : Bundesland → Nat
     Nutzfläche und Monat. Z 1 Burgenland 6,09 Euro, Z 2 Kärnten 7,81 Euro, Z 3 Niederösterreich
     6,85 Euro, Z 4 Oberösterreich 7,23 Euro, Z 5 Salzburg 9,22 Euro, Z 6 Steiermark 9,21 Euro, Z 7 Tirol
     8,14 Euro, Z 8 Vorarlberg 10,25 Euro, Z 9 Wien 6,67 Euro. Das ist die letzte im RIS kundgemachte
-    Fassung; der heutige Wert ist höher oder gleich (Statistik Österreich, § 5 Abs 2 RichtWG). -/
+    Fassung; sie galt bis 31. März 2026, seither `richtwertAb2026`. -/
 def richtwertAb2023 : Bundesland → Nat
   | .burgenland => 609
   | .kaernten => 781
@@ -133,6 +135,21 @@ def richtwertAb2023 : Bundesland → Nat
   | .tirol => 814
   | .vorarlberg => 1025
   | .wien => 667
+
+/-- Richtwert ab 1. April 2026 in Cent je Quadratmeter Nutzfläche und Monat nach der Verlautbarung der Statistik Austria
+    (§ 5 Abs 2 letzter Satz RichtWG), https://www.statistik.at/fileadmin/pages/2114/VOe_Richtwerte_Kategoriemieten_20260401.pdf,
+    abgerufen am 22. Dezember 2026: Burgenland 6,15, Kärnten 7,89, Niederösterreich 6,92, Oberösterreich 7,30, Salzburg 9,31,
+    Steiermark 9,30, Tirol 8,22, Vorarlberg 10,35, Wien 6,74 Euro. -/
+def richtwertAb2026 : Bundesland → Nat
+  | .burgenland => 615
+  | .kaernten => 789
+  | .niederoesterreich => 692
+  | .oberoesterreich => 730
+  | .salzburg => 931
+  | .steiermark => 930
+  | .tirol => 822
+  | .vorarlberg => 1035
+  | .wien => 674
 
 /-- Eine Wohnung mit den Merkmalen der mietrechtlichen Normwohnung (§ 2 Abs 1 RichtWG). -/
 structure Wohnung where
@@ -205,6 +222,12 @@ theorem richtwert_2027_hoechstens_zwei_prozent (bp : Int) : veraenderung 2027 bp
 /-- Von 2019 auf 2023 ist der Richtwert in jedem Bundesland gestiegen. -/
 theorem richtwerte_2023_ueber_2019 :
     ∀ b ∈ Bundesland.alle, richtwertAb2019 b < richtwertAb2023 b := by
+  decide
+
+/-- Die verlautbarten Richtwerte ab 1. April 2026 sind in jedem Bundesland die von 2023, um ein Prozent erhöht und auf
+    ganze Cent gerundet (§ 5 Abs 2 RichtWG: Deckel von einem Prozent, halber Cent ab). -/
+theorem richtwerte_ab2026_valorisiert :
+    ∀ b ∈ Bundesland.alle, richtwertAb2026 b = valorisiere (richtwertAb2023 b) 100 := by
   decide
 
 /-- § 2 Abs 1 RichtWG: Eine Wohnung ist genau dann Normwohnung, wenn sie in keinem Merkmal abweicht. -/

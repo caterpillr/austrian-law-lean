@@ -180,7 +180,9 @@ prüfbar und aussagekräftig** ist:
        Der Rahmen der Verschiebung (§ 33 Abs 2 AVG, § 126 Abs 2 ZPO, § 903 ABGB, Art 5 EuFrÜb) ist ein Parameter, nie fest verdrahtet: Entscheidet
        ein Sozialversicherungsträger, gilt nicht das AVG. Rückwärts-, Höchst- und Verjährungsfristen werden nicht still verschoben und nicht still
        unverschoben gelassen; wo weder Text noch Rechtssatz es anordnen, ist die Verschiebung eine offene Lesart (beide Enden rechnen, dazwischen
-       `offen`). Maßgeblich ist der Tag, an den der Text die Frist knüpft (KSchG § 30a Abs 4: der Zahlungstermin, nicht der Tag der
+       `offen`). Ausnahme: Ein bloßer Zeitablauf, an dem keine Handlung hängt (Sperre, Wartezeit, Mindestabstand), darf am rechnerischen Tag stehen
+       bleiben, wenn das Modul das als Lesart mit Gegenlesart nennt (Muster `EO/Fristart78.lean`, `Art78.zeitablauf`); hängt am Ende eine
+       Handlung, bleibt es `offen`. Maßgeblich ist der Tag, an den der Text die Frist knüpft (KSchG § 30a Abs 4: der Zahlungstermin, nicht der Tag der
        Vereinbarung). Sagt der Text „verlängert sich“, darf keine Lesart die Frist verkürzen. Die Zählweise (vollendete Monate, Jahrestag,
        Monatsende) steht als Annahme im Kopf, und kein Beispiel legt ein Ergebnis fest, das der Text offen lässt.
      * **Schweigen des Textes ist nicht „nein“ (Umkehrschluss).** Sagt der Text zu einem Fall nichts, ist das Ergebnis `none`, `.offen` oder ein
