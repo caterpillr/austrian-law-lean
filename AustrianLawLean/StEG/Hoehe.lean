@@ -23,7 +23,8 @@ Abfrage `ris.py judikatur "StEG 2005 §5"` und `"StEG 2005 §3"` (Justiz); zu §
 * **Anrechnung je Tag (Lesart, § 3 Abs 1 Z 1):** Das Gesetz schließt die Haftung aus, „soweit“ die Zeit der Anhaltung auf eine Strafe angerechnet wurde. Das Modell zieht die angerechneten Tage von den Tagen des Freiheitsentzugs ab und rechnet nur für den Rest den Betrag nach § 5 Abs 2. Das Gesetz sagt nicht ausdrücklich, dass „soweit“ so tageweise zu rechnen ist. Die Worte ‚mit einer nachfolgenden milderen Strafe oder weniger belastenden Maßnahme‘ liest das Modell als Beschreibung der Wiederaufnahme, nicht als Bedingung der Anrechnung in den anderen Fällen.
 * **Rahmen vor Minderung (Lesart):** Ob eine Minderung nach § 3 Abs 2 oder § 4 Abs 1 unter 20 Euro je Tag führen darf, sagt § 5 Abs 2 nicht. `rahmen` und `imRahmenVorMinderung` beschreiben die Entschädigung ohne solche Minderung.
 * **Tageszählung (Anwendung):** „pro Tag des Freiheitsentzugs“ nennt keine Regel für angefangene Tage. Das Modell nimmt die Tage als gegebene Zahl `tage`; wie ein Tag zu zählen ist, entscheidet es nicht.
-* **Verfügungen nach § 6 Satz 2 (Umkehrschluss):** Das Gesetz erklärt Verfügungen nur „soweit“ für unwirksam, wie Exekution ausgeschlossen ist. Dass sie darüber hinaus wirksam sind, ist ein Umkehrschluss (`verfuegungWirksam`).
+* **Verfügungen nach § 6 Satz 2:** Über die Wirksamkeit außerhalb des § 6 sagt das Modell nichts (`nachParagraph6Unwirksam`).
+* **Keine Haftart im Rahmen:** `rahmen` kennt die Haftart nicht. § 3 Abs 1 Z 1 nennt die Wiederaufnahme nur „mit einer nachfolgenden milderen Strafe oder weniger belastenden Maßnahme“; nach Freispruch im wiederaufgenommenen Verfahren trägt der Aufrufer nach diesem Wortlaut keine angerechneten Tage ein.
 
 ## Befunde
 
@@ -87,7 +88,7 @@ theorem rahmen_je_angerechnetem_tag (tage a : Nat) (h : a + 1 ≤ tage) :
   simp only [rahmen, entschaedigungstage, mindestProTagCent, hoechstProTagCent]
   omega
 
-/-- **Satz (Rechtsprechung RS0134100, rechnerischer Kern):** Ist die gesamte Zeit des Freiheitsentzugs angerechnet, bleibt kein Betrag. -/
+/-- **Satz (alles angerechnet; rechnerischer Kern zu RS0134100; ausgewiesen: folgt aus der Definition):** Ist die gesamte Zeit des Freiheitsentzugs angerechnet, bleibt kein Betrag. -/
 theorem ganz_angerechnet_nichts (tage a : Nat) (h : tage ≤ a) : rahmen tage a = (0, 0) := by
   simp [rahmen, entschaedigungstage, Nat.sub_eq_zero_of_le h]
 
@@ -124,17 +125,17 @@ def exekutionZulaessig : Forderungsart → Bool
   | .unterhaltsaufwendung1042 => true
   | .sonstige => false
 
-/-- § 6 Satz 2 mit Umkehrschluss (Lesart): Die Verfügung der geschädigten Person durch Abtretung, Anweisung, Verpfändung oder ein anderes Rechtsgeschäft unter Lebenden
-    ist unwirksam, soweit Exekution ausgeschlossen ist; sonst wirksam. -/
-def verfuegungWirksam (f : Forderungsart) : Bool := exekutionZulaessig f
+/-- § 6 Satz 2: Ist die Verfügung der geschädigten Person durch Abtretung, Anweisung, Verpfändung oder ein anderes Rechtsgeschäft unter Lebenden **nach § 6** unwirksam? Ja, soweit Exekution
+    ausgeschlossen ist. `false` sagt nur, dass § 6 sie nicht unwirksam macht, nicht, dass sie wirksam ist. -/
+def nachParagraph6Unwirksam (f : Forderungsart) : Bool := !exekutionZulaessig f
 
 /-- **Satz (nur der Unterhalt; ausgewiesen: folgt aus der Definition):** Exekution gegen den Ersatzanspruch ist genau dann zulässig, wenn es um gesetzlichen Unterhalt oder den Ersatz nach § 1042 ABGB geht. -/
 theorem exekution_nur_unterhalt (f : Forderungsart) :
     exekutionZulaessig f = true ↔ (f = .gesetzlicherUnterhalt ∨ f = .unterhaltsaufwendung1042) := by
   cases f <;> simp [exekutionZulaessig]
 
-/-- **Satz (Verfügung folgt der Exekution, § 6 Satz 2):** Eine Abtretung zugunsten einer sonstigen Forderung ist unwirksam; zugunsten des gesetzlichen Unterhalts nicht (Umkehrschluss). -/
+/-- **Satz (Verfügung folgt der Exekution, § 6 Satz 2):** Eine Abtretung zugunsten einer sonstigen Forderung ist nach § 6 unwirksam; zugunsten des gesetzlichen Unterhalts macht § 6 sie nicht unwirksam. -/
 theorem abtretung_sonstige_unwirksam :
-    verfuegungWirksam .sonstige = false ∧ verfuegungWirksam .gesetzlicherUnterhalt = true := by decide
+    nachParagraph6Unwirksam .sonstige = true ∧ nachParagraph6Unwirksam .gesetzlicherUnterhalt = false := by decide
 
 end AustrianLawLean.StEG.Hoehe

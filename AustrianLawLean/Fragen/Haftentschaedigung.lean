@@ -38,10 +38,10 @@ theorem frage_diversion :
 
 /-! ## Frist -/
 
-/-- **Frage:** Ich habe am 15. September 2026 von meinem Freispruch erfahren (keine Aufforderung, keine Wiederaufnahme). Ist eine Klage am Montag, 17. September 2029, noch rechtzeitig?
+/-- **Frage:** Mein Freispruch nach Untersuchungshaft ist am 15. September 2026 rechtskräftig geworden, und ich habe an diesem Tag davon erfahren (keine Aufforderung, keine Wiederaufnahme). Ist eine Klage am Montag, 17. September 2029, noch rechtzeitig?
     **Antwort:** Ja. Drei Jahre ab Kenntnis (§ 8 Abs 1 StEG) enden rechnerisch am 15. September 2029, einem Samstag; das Ende rückt auf den Montag (Art 5 EuFrÜb; zu Verjährungsfristen allgemein OGH RS0017550 und 1 Ob 55/13i, nicht zum StEG ergangen). Am 18. September ist der Anspruch verjährt. -/
 theorem frage_frist_drei_jahre :
-    let v := { Verfahren.beispielVerjaehrung with kenntnis := ⟨2026, 9, 15⟩ }
+    let v := { Verfahren.beispielVerjaehrung with kenntnis := ⟨2026, 9, 15⟩, rechtskraft := some ⟨2026, 9, 15⟩ }
     Verfahren.beispielVerjaehrt v (tagNr 2029 9 17) = .nein ∧ Verfahren.beispielVerjaehrt v (tagNr 2029 9 18) = .ja := by decide +kernel
 
 /-- **Frage:** Ich habe am 10. Jänner 2026 von meinem Freispruch erfahren. Am 1. Dezember 2028 habe ich den Bund schriftlich aufgefordert, meinen Anspruch zu prüfen; die Finanzprokuratur hat nie geantwortet. Wird meine Frist länger?
