@@ -107,10 +107,9 @@ zurückgeführt wird; eine Entscheidung dazu wurde nicht gefunden.
 * Der Stand der Technik, die überwiegende Beeinflussbarkeit (§ 5 Abs 1, 3) und die technische
   Untauglichkeit (§ 5 Abs 2) sind Eingaben. Die gerichtliche Feststellung nach § 5 Abs 2 (Außerstreitverfahren,
   § 25) ist nicht modelliert, nur die Bedingung der Unwirtschaftlichkeit nach § 5 Abs 4.
-* § 9 Abs 2 (Ermittlung statt Messung), § 10 Abs 2 (Grund- und Arbeitspreis bei Wärmelieferverträgen),
-  § 13 Abs 1 Z 3 (abweichende Verteilung des nicht verbrauchsabhängigen Anteils), die Begriffe des § 2
-  (versorgbare Nutzfläche, Nutzungsobjekt), § 6 Abs 2 und 3 (Kosten-Nutzen-Vergleich eines
-  Sachverständigen, Duldung), § 15 (Grundbuch).
+* § 13 Abs 1 Z 3 (abweichende Verteilung des nicht verbrauchsabhängigen Anteils). § 9 Abs 1 und 2 und § 10 Abs 2 sind in
+  `HeizKG.Erfassung`, die Begriffe des § 2 in `HeizKG.Begriffe`, § 5 Abs 3 und § 6 Abs 2 und 3 in `HeizKG.Ausstattung`,
+  § 15 in `HeizKG.WechselGrundbuch`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

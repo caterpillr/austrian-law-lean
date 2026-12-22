@@ -42,9 +42,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/HeizKG/Aufteilung.lean"
+        "AustrianLawLean/HeizKG/Aufteilung.lean",
+        "AustrianLawLean/HeizKG/Ausstattung.lean"
       ],
-      "notiz": "Abs 1, 2 und 4 zitiert"
+      "notiz": "Abs 1, 2, 4 in Aufteilung, Abs 1 bis 4 in Ausstattung",
+      "historisch": [
+        "NOR12078877"
+      ]
     },
     {
       "kurz": "HeizKG",
@@ -56,9 +60,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/HeizKG/Aufteilung.lean"
+        "AustrianLawLean/HeizKG/Aufteilung.lean",
+        "AustrianLawLean/HeizKG/Ausstattung.lean"
       ],
-      "notiz": "nur Abs 1 zitiert"
+      "notiz": "Abs 1 in Aufteilung, Abs 1 bis 3 in Ausstattung",
+      "historisch": [
+        "NOR12081734"
+      ]
     },
     {
       "kurz": "HeizKG",
@@ -70,9 +78,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/HeizKG/Aufteilung.lean"
+        "AustrianLawLean/HeizKG/Aufteilung.lean",
+        "AustrianLawLean/HeizKG/Erfassung.lean"
       ],
-      "notiz": "Abs 1 und 3 zitiert"
+      "notiz": "Abs 1 und 3 in Aufteilung (Abs 3 gerechnet), Abs 1 und 2 in Erfassung",
+      "historisch": [
+        "NOR12078881"
+      ]
     },
     {
       "kurz": "HeizKG",
@@ -84,10 +96,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean",
         "AustrianLawLean/HeizKG/Aufteilung.lean",
-        "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
+        "AustrianLawLean/HeizKG/Erfassung.lean"
       ],
-      "notiz": "nur Abs 1 zitiert"
+      "notiz": "Abs 1 in Aufteilung (gerechnet), Abs 2 in Erfassung"
     },
     {
       "kurz": "HeizKG",
@@ -231,6 +244,125 @@
         "AustrianLawLean/HeizKG/Abrechnung.lean",
         "AustrianLawLean/Faelle/Heizkostenabrechnung.lean"
       ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40234230",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Begriffe.lean"
+      ],
+      "hash": "sha256:0184e5b37f87f217011f84960e9954ae3c0c69343cd1c5d36457b26aa90023c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen, Inhaltsverzeichnis); Hash von Hand über den Text des Einzeldokuments NOR40234230 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden"
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40234260",
+      "hash": "sha256:d6b6694bba32a67341a244cf548e0ea2ff099d7ca0d4fd213d32bc077bb4a3ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40234261",
+      "hash": "sha256:64ac89dd707ef310caea5fd298ab827fb8a4f380cb3878c3430603ffd059bc04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Begriffe.lean"
+      ],
+      "historisch": [
+        "NOR40030018"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40234266",
+      "hash": "sha256:f40a72cd35db396789fdb1b21f786e74ca94a01977f157ec7e2067b1744a6944",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Ausstattung.lean"
+      ],
+      "historisch": [
+        "NOR12078879"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40234267",
+      "hash": "sha256:e89bfbb067d62b83ace0e16907a0e5cff04451b81fa8aa4bec941f2c4e061967",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Ausstattung.lean"
+      ],
+      "historisch": [
+        "NOR12078880"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40234270",
+      "hash": "sha256:bcd177400876aa5844ff98152e6b43e7d5b9dd855fbfff0acbfbab15233cc609",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Erfassung.lean"
+      ],
+      "historisch": [
+        "NOR12078883",
+        "NOR40222982",
+        "NOR40223005"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40234273",
+      "hash": "sha256:ccabd3f90037eec71984a6e0055046223fc190816ca205f1e59b14a5da51bc87",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HeizKG/WechselGrundbuch.lean"
+      ]
+    },
+    {
+      "kurz": "HeizKG",
+      "gesetzesnummer": "10007277",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40234274",
+      "hash": "sha256:4ee66d05d93e629a7431cacc974489ecc8e3e97a73bc6ee0b755278d59010371",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/HeizKG/WechselGrundbuch.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -256,6 +388,55 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/HeizKG/Verhaeltnis.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeizKG §1",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeizKG §2",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Begriffe.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeizKG §5",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Ausstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeizKG §6",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Ausstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeizKG §9",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Erfassung.lean",
+        "AustrianLawLean/HeizKG/Ausstattung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "HeizKG §11",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/HeizKG/Erfassung.lean"
       ]
     }
   ]
