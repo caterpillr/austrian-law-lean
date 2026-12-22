@@ -41,7 +41,7 @@ Spruch: Dem Revisionsrekurs wird nicht Folge gegeben. Der Antrag war nicht präk
 * Die Höhe des zulässigen Hauptmietzinses, die Kategorie der Wohnung (Kategorie D, später WC im Wohnungsverband) und die Rückzahlung von 27.927,90 Euro samt Zinsen.
 * Ob das Schriftformgebot gewahrt ist (Stellvertretung, § 29 Abs 1 Z 3 MRG): Das Modell nimmt die Wirksamkeit der Befristung als Parameter.
 * Der Rechtssatz RS0101797 (ECLI:AT:OGH0002:1996:RS0101797; zuletzt 5 Ob 106/26p vom 22. 10. 2026) lautet: „Jede Befristungsvereinbarung ist ein zweiseitig verbindlicher Vertrag, bei dem das Formgebot der Schriftlichkeit gemäß § 886 ABGB nur durch die Unterschrift aller Parteien erfüllt werden kann.“ Das ändert am Ergebnis dieses Falls nichts (die Unterschrift des einen Hälfteeigentümers auch als Vertreter der anderen, Randzahl 15 bis 30).
-* Die Wirkung der Zusatzvereinbarungen (Aneinanderreihen befristeter Verträge; für die Frist zählt das Ende der letzten Befristung) im Fall einer nicht durchsetzbaren Befristung, die der OGH ausdrücklich offenlässt, und die „stille Annahme“ einer neuen Mietzinsvereinbarung (§ 864 ABGB).
+* Die Wirkung der Zusatzvereinbarungen (Aneinanderreihen befristeter Verträge; für die Frist zählt das Ende der letzten Befristung) wenn eine Befristung erst während der stillschweigenden Verlängerung (§ 29 Abs 3 lit b MRG) unwirksam vereinbart wird: Nur das lässt 5 Ob 211/22y ausdrücklich offen (Randzahl 49); für die Unwirksamkeit schon der ersten Befristung ist die Frage entschieden (Randzahlen 46 und 50). Ebenso die „stille Annahme“ einer neuen Mietzinsvereinbarung (§ 864 ABGB).
 
 Keine Rechtsauskunft. Siehe README.
 -/

@@ -85,6 +85,8 @@ wurden im RIS selbst gelesen.
 * **Dreißig Jahre sind eine Höchstgrenze (`ende_hoechstens_dreissig_jahre`):** Ohne Hemmung endet die
   Klagefrist nie später als 30 Jahre nach der schädigenden Handlung, auch wenn die Kenntnis erst spät
   eintritt (`hoechstfrist_beispiel`: Kenntnis 2045, Handlung 2005, Ende 2035).
+* **Spätere Kenntnis endet die Frist nie früher (`spaetere_kenntnis_nie_frueher`):** Bei gleicher Handlung und gleichem Hindernis, ohne
+  Vorsatzstraftat und mit Kenntnis ab 2000.
 * **Keine kurze Frist bei Vorsatzstraftat (`vorsatzstraftat_ohne_kurze_frist`):** Bei Schaden aus einer nur
   vorsätzlich begehbaren Straftat mit mehr als einjähriger Strafdrohung gibt es nur die 30 Jahre.
 * **Neu seit 2020, auch für Altfälle (`satz2_beginn_nicht_vor_18`, `satz2_altfall`):** Für diese Taten beginnt
@@ -121,7 +123,7 @@ Ablaufhemmung nach Abs 3 und die Beginnhemmung nach Abs 2 Satz 1 und Abs 1 gibt 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1489, 1494 Abs 2 und 3, 1503 Abs 14 ABGB, OGH RS0034951, RS0034327, RS0083144, RS0034502, RS0133416 | `wortlaut_strenger_als_rechtsprechung`, `ende_hoechstens_dreissig_jahre`, `satz2_altfall`, `vorsatzstraftat_ohne_kurze_frist`, `unbekannt_grenzen_beidseitig`, `klageRechtzeitig_nie_strenger`
+-- Modultabelle: §§ 1489, 1494 Abs 2 und 3, 1503 Abs 14 ABGB, OGH RS0034951, RS0034327, RS0083144, RS0034502, RS0133416 | `wortlaut_strenger_als_rechtsprechung`, `ende_hoechstens_dreissig_jahre`, `satz2_altfall`, `vorsatzstraftat_ohne_kurze_frist`, `unbekannt_grenzen_beidseitig`, `spaetere_kenntnis_nie_frueher`, `klageRechtzeitig_nie_strenger`
 
 namespace AustrianLawLean.ABGB.VerjaehrungSchadenersatz
 
@@ -348,6 +350,71 @@ theorem ende_hoechstens_dreissig_jahre (f : Fall) (hw : f.hindernis = .keines)
       exact ⟨Verjaehrung.endeNach 30 f.handlung, by simp [mitAblaufhemmung, hw], Nat.le_refl _⟩
   | some k =>
       exact ⟨min k (Verjaehrung.endeNach 30 f.handlung), by simp [mitAblaufhemmung, hw], Nat.min_le_right _ _⟩
+
+/-- Wer später Kenntnis hat, dessen drei Jahre enden nicht früher: Das Fristende nach `n` Jahren wächst mit dem Beginn (gültige Daten ab 2000,
+    auch am 29. Februar). -/
+theorem endeNach_monoton (n : Nat) (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 2000 ≤ a.jahr)
+    (hb2 : 2000 ≤ b.jahr) (h : a.toTag ≤ b.toTag) : Verjaehrung.endeNach n a ≤ Verjaehrung.endeNach n b := by
+  have hba : Grundlagen.Datum.lt b a = false := by
+    cases hl : Grundlagen.Datum.lt b a with
+    | false => rfl
+    | true => exact absurd (Grundlagen.Datum.toTag_lt b a hb ha hb2 hl) (Nat.not_lt.mpr h)
+  have hf : ∀ d : Datum, d.gueltig = true → Grundlagen.Datum.plusJahre d n =
+      ⟨d.jahr + n, d.monat, min d.tag (Grundlagen.Datum.tageImMonat (d.jahr + n) d.monat)⟩ := by
+    intro d hd
+    simp only [Grundlagen.Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at hd
+    have hj : (d.monat - 1 + 12 * n) / 12 = n := by omega
+    have hm : (d.monat - 1 + 12 * n) % 12 + 1 = d.monat := by omega
+    simp only [Grundlagen.Datum.plusJahre, Grundlagen.Datum.plusMonate, hj, hm]
+  have hga := (Grundlagen.Datum.plusMonate_klemmt a (12 * n) ha).1
+  have hgb := (Grundlagen.Datum.plusMonate_klemmt b (12 * n) hb).1
+  show (Grundlagen.Datum.plusJahre a n).toTag ≤ (Grundlagen.Datum.plusJahre b n).toTag
+  cases hl : Grundlagen.Datum.lt (Grundlagen.Datum.plusJahre a n) (Grundlagen.Datum.plusJahre b n) with
+  | true => exact Nat.le_of_lt (Grundlagen.Datum.toTag_lt _ _ hga hgb (by rw [hf a ha]; exact Nat.le_add_right_of_le ha2) hl)
+  | false =>
+    have hgl : Grundlagen.Datum.plusJahre a n = Grundlagen.Datum.plusJahre b n := by
+      rw [hf a ha, hf b hb] at hl ⊢
+      simp only [Grundlagen.Datum.lt, Bool.or_eq_false_iff, Bool.and_eq_false_iff, decide_eq_false_iff_not, beq_eq_false_iff_ne,
+        ne_eq] at hl hba
+      have h1 : a.jahr = b.jahr := by omega
+      have h2 : a.monat = b.monat := by omega
+      rw [h1, h2] at hl ⊢
+      have h3 : min a.tag (Grundlagen.Datum.tageImMonat (b.jahr + n) b.monat) =
+          min b.tag (Grundlagen.Datum.tageImMonat (b.jahr + n) b.monat) := by omega
+      rw [h3]
+    rw [hgl]
+    exact Nat.le_refl _
+
+/-- Die Ablaufhemmung ändert die Reihenfolge zweier Fristenden nicht. -/
+theorem mitAblaufhemmung_monoton (h : Verjaehrung.Hindernis) (u v e e' : Tag) (huv : u ≤ v) (he : mitAblaufhemmung h u = some e)
+    (he' : mitAblaufhemmung h v = some e') : e ≤ e' := by
+  cases h <;> simp only [mitAblaufhemmung, Option.some.injEq, reduceCtorEq] at he he' <;> omega
+
+/-- Befund (§ 1489 Satz 1): Eine spätere Kenntnis endet die Frist nie früher. Zwei Fälle mit derselben Handlung und demselben Hindernis, ohne
+    Vorsatzstraftat: Ist die Kenntnis im zweiten nicht früher als im ersten (oder noch gar nicht da), endet auch die Frist nicht früher. -/
+theorem spaetere_kenntnis_nie_frueher (f f' : Fall) (a : Datum) (e e' : Tag) (hh : f'.handlung = f.handlung)
+    (hw : f'.hindernis = f.hindernis) (hv : f.vorsatzstraftat = false) (hv' : f'.vorsatzstraftat = false)
+    (hk : kenntnis f = some a) (ha : a.gueltig = true) (ha2 : 2000 ≤ a.jahr)
+    (hk' : ∀ b, kenntnis f' = some b → b.gueltig = true ∧ 2000 ≤ b.jahr ∧ a.toTag ≤ b.toTag)
+    (he : ende f = some e) (he' : ende f' = some e') : e ≤ e' := by
+  have hg : grundEnde f = (min (Verjaehrung.endeNach 3 a) (Verjaehrung.endeNach 30 f.handlung),
+      min (Verjaehrung.endeNach 3 a) (Verjaehrung.endeNach 30 f.handlung)) := by
+    simp [grundEnde, langBeginn, kurzGrundEnde, hv, hk]
+  simp only [ende, hg, ↓reduceIte] at he
+  cases hb : kenntnis f' with
+  | none =>
+    have hg' : grundEnde f' = (Verjaehrung.endeNach 30 f.handlung, Verjaehrung.endeNach 30 f.handlung) := by
+      simp [grundEnde, langBeginn, kurzGrundEnde, hv', hb, hh]
+    simp only [ende, hg', ↓reduceIte, hw] at he'
+    exact mitAblaufhemmung_monoton _ _ _ _ _ (Nat.min_le_right _ _) he he'
+  | some b =>
+    obtain ⟨hb1, hb2, hab⟩ := hk' b hb
+    have hm := endeNach_monoton 3 a b ha hb1 ha2 hb2 hab
+    have hg' : grundEnde f' = (min (Verjaehrung.endeNach 3 b) (Verjaehrung.endeNach 30 f.handlung),
+        min (Verjaehrung.endeNach 3 b) (Verjaehrung.endeNach 30 f.handlung)) := by
+      simp [grundEnde, langBeginn, kurzGrundEnde, hv', hb, hh]
+    simp only [ende, hg', ↓reduceIte, hw] at he'
+    exact mitAblaufhemmung_monoton _ _ _ _ _ (by omega) he he'
 
 /-- Befund (§ 1494 Abs 3): Solange ein Hindernis andauert (`Hindernis.dauertAn`), steht das Ende nicht fest
     (`ende = none`) und `rechtzeitig` liefert nie `.nein`. -/

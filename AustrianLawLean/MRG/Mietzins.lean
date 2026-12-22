@@ -98,7 +98,9 @@ Abgefragt: `ris.py judikatur "MRG §16"` und `"MRG §16 Abs8"` (Justiz).
 * **OGH RS0134476** (`ECLI:AT:OGH0002:2023:RS0134476`, 5 Ob 211/22y vom 29. 8. 2023, Randzahl 41): »Die in § 16 Abs 8 S 3 MRG
   normierte Verlängerung der Frist zur Geltendmachung der Unwirksamkeit der Mietzinsvereinbarung gilt auch dann, wenn die
   Befristungsvereinbarung mangels eines der Gültigkeitserfordernisse gemäß § 29 Abs 1 Z 3 MRG nicht durchsetzbar ist.« Der
-  Parameter `befristet` der Frist fragt deshalb nur, ob eine Befristung vereinbart ist. Die ältere Linie (zuletzt 5 Ob 150/21a,
+  Parameter `befristet` der Frist fragt deshalb nur, ob eine Befristung vereinbart ist. **Grenze:** Ohne bestimmten oder bestimmbaren Endtermin
+  liegt keine Befristung vor, und 5 Ob 211/22y greift nicht (5 Ob 55/26p vom 1. 10. 2026, Randzahlen 11 und 12: Wohnen, bis ein geeigneter Mieter
+  gefunden wird); `befristet` ist dann `some false`. Die ältere Linie (zuletzt 5 Ob 150/21a,
   Randzahl 21) ließ die Verlängerung in diesem Fall nicht gelten.
 * **OGH RS0112326** (5 Ob 187/99g): Die Frist beginnt mit der Mietzinsvereinbarung. Für Vereinbarungen vor dem 1. März 1994
   beginnt sie mit diesem Tag (5 Ob 94/98d, 5 Ob 137/98b, 5 Ob 134/98m).
@@ -152,13 +154,16 @@ Abgefragt: `ris.py judikatur "MRG §16"` und `"MRG §16 Abs8"` (Justiz).
 
 Satz 3 lautete früher anders: Vom 1. März 1994 an verlängerte sich die Frist nur bei einer Befristung nach § 29 Abs 1 Z 3 lit c um
 sechs Monate (`NOR12037213`); vom 1. März 1997 an endete sie nur bei dieser Befristung frühestens sechs Monate nach der Auflösung
-(`NOR12039909`). Für alle Befristungen gilt das seit dem 1. Juli 2000 (`NOR40008316`; § 49c Abs 1 MRG, `NOR40008336`). Nach § 49c Abs 9
+(`NOR12039909`), auch bei der Miete einer Eigentumswohnung in einem Gebäude, das auf Grund einer vor dem 8. Mai 1945 erteilten
+Baubewilligung errichtet wurde (letzter Satz; Gegenstand von 5 Ob 19/00f). Für alle Befristungen gilt das seit dem 1. Juli 2000 (`NOR40008316`; § 49c Abs 1 MRG, `NOR40008336`). Nach § 49c Abs 9
 ist die Novelle „ab dem 1. Juli 2000 auch auf Mietverträge anzuwenden, die vor ihrem Inkrafttreten geschlossen worden sind.“
 Zur gleichlautenden Generalklausel der Novelle 1997 (§ 49b Abs 13, `NOR40048042`) hat der OGH entschieden: Die verlängerte Frist gilt
 auch für frühere Verträge, wenn das befristete Mietverhältnis über das Inkrafttreten hinaus andauert und die Dreijahresfrist da
 noch nicht abgelaufen ist (5 Ob 19/00f vom 15. 2. 2000, `JJT_20000215_OGH0002_0050OB00019_00F0000_000`). Für die Novelle 2000 ist das eine **Folgerung**: Endet die
 Dreijahresfrist am 1. Juli 2000 oder später und dauert das Mietverhältnis über den 30. Juni 2000 hinaus an, gilt Satz 3 in der heutigen
-Fassung. In den übrigen Fällen hängt die Verlängerung davon ab, welche Art der Befristung vorlag, was das Modell nicht abfragt; das Ergebnis
+Fassung. Die Verlängerung um sechs Monate nach der Fassung 1994 kommt danach nur in Betracht, wenn das Mietverhältnis vor dem 1. März 1997
+endete (`satz3Fassung1994`): Die Dreijahresfrist endet nie vor diesem Tag, für alle länger dauernden Mietverhältnisse gilt also schon die
+Fassung 1997 (`geltendmachung_fassung_1994`). In den übrigen Fällen hängt die Verlängerung davon ab, welche Art der Befristung vorlag, was das Modell nicht abfragt; das Ergebnis
 ist dann `offen`, wenn die Fassungen zu verschiedenen Ergebnissen führen (`geltendmachung_uebergang_2000`).
 
 **Annahme (freier Endtag):** Fällt das Ende auf einen Samstag, Sonntag oder Feiertag, genügt der nächste Werktag, am Karfreitag ist das
@@ -182,7 +187,7 @@ ist dann `offen`, wenn die Fassungen zu verschiedenen Ergebnissen führen (`gelt
   1994 und die Erhöhungen nach §§ 18 ff MRG.
 * Der Fall unwirksam befristeter Verträge (§ 29 Abs 3 lit a MRG, `MRG.Mietvertrag`): Dann gilt der Vertrag
   als unbefristet; der Abschlag nach Abs 7 ist im Modell Parameter `befristet`. Für die Frist nach Abs 8 zählt auch eine
-  nicht durchsetzbare Befristung (RS0134476).
+  nicht durchsetzbare Befristung (RS0134476), nicht aber eine Vereinbarung ohne bestimmbaren Endtermin (5 Ob 55/26p).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -433,6 +438,14 @@ def satz3Heutig (dreiJahre : Datum) (ende : Mietende) : Bool :=
       | .am tag => Datum.le ⟨2000, 7, 1⟩ tag
       | _ => true)
 
+/-- Kann die Verlängerung um sechs Monate nach der Fassung vom 1. März 1994 (`NOR12037213`) gelten? Nur, wenn das Mietverhältnis vor dem 1. März
+    1997 endete; sonst gilt schon die Fassung 1997 (§ 49b Abs 13 MRG, 5 Ob 19/00f, siehe Kopf). Dauert das Mietverhältnis an oder ist das
+    Ende nicht bekannt, ist die Frist bei Befristung ohnehin nicht abgelaufen (`sechsMonateNachEnde`). -/
+def satz3Fassung1994 (ende : Mietende) : Bool :=
+  match ende with
+  | .am tag => Datum.lt tag ⟨1997, 3, 1⟩
+  | _ => false
+
 /-- § 16 Abs 8 Satz 2 und 3 MRG: Ist die Unwirksamkeit am Tag `antrag` noch rechtzeitig geltend gemacht (bei Gericht oder, wo es sie
     gibt, bei der Schlichtungsstelle)? Die Frist beträgt drei Jahre ab `vereinbarung` (`fristbeginnAbs8`; bei einer Anhebung nach
     §§ 12a, 45, 46, 46a ab dem Anhebungsbegehren). Ist eine Befristung vereinbart (`befristet`; auch eine nicht durchsetzbare,
@@ -446,7 +459,7 @@ def geltendmachungRechtzeitig (k : Fristkalender) (befristet : Option Bool) (ver
   let kurz := inFrist k dreiJahre antrag
   let lang := Wertung.oder kurz (sechsMonateNachEnde k ende antrag)
   let heutig := satz3Heutig dreiJahre ende
-  let laengste := if !heutig then Wertung.oder lang (inFrist k (Datum.plusMonate dreiJahre 6) antrag) else lang
+  let laengste := if satz3Fassung1994 ende then Wertung.oder lang (inFrist k (Datum.plusMonate dreiJahre 6) antrag) else lang
   let ergebnis :=
     if befristet = some false then kurz
     else if befristet = some true && heutig then lang
@@ -537,7 +550,8 @@ theorem geltendmachung_befristet_nie_kuerzer (k : Fristkalender) (b : Option Boo
     cases hw : inFrist k (Datum.plusJahre (fristbeginnAbs8 v) 3) a <;> cases m <;>
       simp [geltendmachungRechtzeitig, neinWirdOffen, hw] at h ⊢
   have hj : ∀ w : Wertung, Wertung.oder .ja w = .ja := by intro w; cases w <;> rfl
-  cases hl : satz3Heutig (Datum.plusJahre (fristbeginnAbs8 v) 3) e <;> simp [geltendmachungRechtzeitig, neinWirdOffen, hk, hj, hl]
+  cases hl : satz3Heutig (Datum.plusJahre (fristbeginnAbs8 v) 3) e <;> cases h4 : satz3Fassung1994 e <;>
+    simp [geltendmachungRechtzeitig, neinWirdOffen, hk, hj, hl, h4]
 
 /-- § 16 Abs 8 Satz 3 MRG: Ist eine Befristung vereinbart oder die Befristung nicht bekannt und steht kein Ende des Mietverhältnisses
     fest, ist die Frist im Modell nie abgelaufen. -/
@@ -547,14 +561,12 @@ theorem ohne_bekanntes_ende_nie_abgelaufen (k : Fristkalender) (b : Option Bool)
   | am d => exact absurd rfl (he d)
   | laeuft =>
       cases hw : inFrist k (Datum.plusJahre (fristbeginnAbs8 v) 3) a <;>
-        cases hx : inFrist k (Datum.plusMonate (Datum.plusJahre (fristbeginnAbs8 v) 3) 6) a <;>
         cases hl : satz3Heutig (Datum.plusJahre (fristbeginnAbs8 v) 3) .laeuft <;> cases m <;> by_cases ht : b = some true <;>
-        simp [geltendmachungRechtzeitig, sechsMonateNachEnde, neinWirdOffen, Wertung.oder, hw, hx, hl, hb, ht]
+        simp [geltendmachungRechtzeitig, satz3Fassung1994, sechsMonateNachEnde, neinWirdOffen, Wertung.oder, hw, hl, hb, ht]
   | unbekannt =>
       cases hw : inFrist k (Datum.plusJahre (fristbeginnAbs8 v) 3) a <;>
-        cases hx : inFrist k (Datum.plusMonate (Datum.plusJahre (fristbeginnAbs8 v) 3) 6) a <;>
         cases hl : satz3Heutig (Datum.plusJahre (fristbeginnAbs8 v) 3) .unbekannt <;> cases m <;> by_cases ht : b = some true <;>
-        simp [geltendmachungRechtzeitig, sechsMonateNachEnde, neinWirdOffen, Wertung.oder, hw, hx, hl, hb, ht]
+        simp [geltendmachungRechtzeitig, satz3Fassung1994, sechsMonateNachEnde, neinWirdOffen, Wertung.oder, hw, hl, hb, ht]
 
 /-- Bei Befristung beträgt die Verjährung zehn Jahre (§ 16 Abs 8 Satz 3 MRG), sonst drei Jahre
     (§ 27 Abs 3 Satz 3 MRG für Leistungen entgegen den §§ 15 bis 26). -/
@@ -681,16 +693,28 @@ theorem geltendmachung_befristet :
     Dreijahresfrist am 1. Juli 2000 noch, der Antrag am 15. Dezember 2005 ist rechtzeitig, am 2. Jänner 2006 nicht. Bei einer Vereinbarung
     am 30. Juni 1997 war sie schon abgelaufen, das Ergebnis ist `offen`. Vereinbarung am 1. September 1997, Antrag am 1. Dezember 2000:
     rechtzeitig, wenn das Mietverhältnis am 1. Juli 2000 endete, `offen`, wenn es am 30. Juni 2000 endete. Vereinbarung am 15. Mai 1997 und
-    Ende 1998: Nach der Fassung von 1994 käme eine Frist bis 15. November 2000 in Betracht, der Antrag ist an diesem Tag `offen`, am 16.
-    verspätet. -/
+    Ende 1998: Nach jeder Fassung ist die Frist am 15. Mai 2000 abgelaufen, der Antrag am 16. Mai ist verspätet, auch wenn die Befristung
+    nicht bekannt ist. -/
 theorem geltendmachung_uebergang_2000 :
     geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 7, 1⟩ (.am ⟨2005, 6, 30⟩) ⟨2005, 12, 15⟩ false = .ja ∧
     geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 7, 1⟩ (.am ⟨2005, 6, 30⟩) ⟨2006, 1, 2⟩ false = .nein ∧
     geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 6, 30⟩ (.am ⟨2005, 6, 30⟩) ⟨2005, 12, 15⟩ false = .offen ∧
     geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 9, 1⟩ (.am ⟨2000, 7, 1⟩) ⟨2000, 12, 1⟩ false = .ja ∧
     geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 9, 1⟩ (.am ⟨2000, 6, 30⟩) ⟨2000, 12, 1⟩ false = .offen ∧
-    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 5, 15⟩ (.am ⟨1998, 6, 30⟩) ⟨2000, 11, 15⟩ false = .offen ∧
-    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 5, 15⟩ (.am ⟨1998, 6, 30⟩) ⟨2000, 11, 16⟩ false = .nein := by
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 5, 15⟩ (.am ⟨1998, 6, 30⟩) ⟨2000, 5, 15⟩ false = .ja ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1997, 5, 15⟩ (.am ⟨1998, 6, 30⟩) ⟨2000, 5, 16⟩ false = .nein ∧
+    geltendmachungRechtzeitig (argKalender .offen) none ⟨1997, 5, 15⟩ (.am ⟨1998, 6, 30⟩) ⟨2000, 5, 16⟩ false = .nein := by
+  decide +kernel
+
+/-- **Fassung 1994, bei Befristung:** Vereinbarung am 10. Juni 1994, die drei Jahre enden am 10. Juni 1997. Endete das Mietverhältnis am 28. Februar
+    1997, kommt die Verlängerung bis zum 10. Dezember 1997 in Betracht: Der Antrag am 10. November ist `offen`, auch wenn die Befristung nicht
+    bekannt ist, am 15. Dezember verspätet. Endete es am 1. März 1997, gilt die Fassung 1997, die Frist ist am 10. November abgelaufen. -/
+theorem geltendmachung_fassung_1994 :
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1994, 6, 10⟩ (.am ⟨1997, 2, 28⟩) ⟨1997, 11, 10⟩ false = .offen ∧
+    geltendmachungRechtzeitig (argKalender .offen) none ⟨1994, 6, 10⟩ (.am ⟨1997, 2, 28⟩) ⟨1997, 11, 10⟩ false = .offen ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1994, 6, 10⟩ (.am ⟨1997, 2, 28⟩) ⟨1997, 12, 15⟩ false = .nein ∧
+    geltendmachungRechtzeitig (argKalender .offen) (some true) ⟨1994, 6, 10⟩ (.am ⟨1997, 3, 1⟩) ⟨1997, 11, 10⟩ false = .nein ∧
+    geltendmachungRechtzeitig (argKalender .offen) none ⟨1994, 6, 10⟩ (.am ⟨1997, 3, 1⟩) ⟨1997, 11, 10⟩ false = .nein := by
   decide +kernel
 
 /-- Abschlag nach Umwandlung: bleibt ohne Ausweisung, entfällt mit Ausweisung; Befristung ohne

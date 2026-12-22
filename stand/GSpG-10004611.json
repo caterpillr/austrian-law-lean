@@ -71,9 +71,12 @@
       "dateien": [
         "AustrianLawLean/GSpG/Spielbank.lean"
       ],
-      "notiz": "Abs 3 mit den vom VfGH aufgehobenen Teilen gekürzt. Altfassung NOR40101227 (Abs 3 mit sechs Monaten, bis 31. 12. 2008) in GSpG/Spielbank.lean zitiert.",
+      "notiz": "Abs 3 mit den vom VfGH aufgehobenen Teilen gekürzt. Altfassungen in GSpG/Spielbank.lean zitiert: NOR40068713 (sechs Monate, vom VfGH aufgehoben), NOR40101228 (ab 1. 1. 2009) und NOR40118587 (bis 19. 7. 2010), beide mit sechs Monaten, NOR40119838 (ab 20. 7. 2010, drei Jahre).",
       "historisch": [
-        "NOR40101227"
+        "NOR40068713",
+        "NOR40101228",
+        "NOR40118587",
+        "NOR40119838"
       ]
     },
     {

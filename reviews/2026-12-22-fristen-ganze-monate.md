@@ -7,9 +7,10 @@ Branch `fristen-ganze-monate`. Fünf Fristen des Zivilrechts rechneten mit ganze
 | Norm | Definition | Freier Endtag | Hemmung behauptet | Übergangsrecht |
 |---|---|---|---|---|
 | § 16 Abs 8 MRG, auch über §§ 12a, 45, 46, 46a | `MRG/Mietzins.geltendmachungRechtzeitig`, eine Funktion für alle drei Module | rückt (Folgerung) | nach dem Ende `offen` (§ 1497 ABGB analog, 5 Ob 232/02g, 5 Ob 79/02g) | siehe unten |
-| § 13 PHG | `PHG/Haftung.erloschen` | bis zum nächsten Werktag `offen` | keine Eingabe | in Verkehr vor dem 1. 1. 1994: nach dem Ende `offen` (§ 19a Abs 2) |
+| § 13 PHG | `PHG/Haftung.erloschen` | bis zum nächsten Werktag `offen` | keine Eingabe beim Erlöschen | Verkehr nach dem 9. 12. 2026: nach dem Ende `offen` (Richtlinie (EU) 2024/2853); vor dem 1. 7. 1988: kein Anspruch nach dem PHG (§ 19) |
+| § 13 PHG in der Fassung vor 1994 (Verjährung) | `PHG/Haftung.zehnJahreVerjaehrungGewahrt` | rückt (RS0017550) | nach dem Ende `offen` | Verkehr vor dem 1. 1. 1994 (§ 19a Abs 2) |
 | § 1489 ABGB | `ABGB/VerjaehrungSchadenersatz.klageRechtzeitig` | rückt (RS0017550) | nach dem Ende `offen` | war schon im Modul |
-| § 25 Abs 3 GSpG | `GSpG/Spielbank.klagefristGewahrt` | rückt (Folgerung) | nach dem Ende `offen` | Verlust vor dem 1. 1. 2009: `offen` (§ 60 Abs 20) |
+| § 25 Abs 3 GSpG | `GSpG/Spielbank.klagefristGewahrt` | rückt (Folgerung) | nach dem Ende `offen` | drei Jahre für Verluste ab 20. 7. 2010; davor siehe unten |
 | § 200 Abs 1 Z 5 ABGB | `ABGB/AdoptionEnde.fuenfJahreEingehalten` | `offen` | verspäteter Antrag `offen` | gleicher Wortlaut in § 184 alt |
 | § 201 Abs 1 Z 1 ABGB | `ABGB/AdoptionEnde.antragBinnenJahresfrist` | rückt (Folgerung) | nach dem Ende `offen` | gleicher Wortlaut in § 184a alt |
 
@@ -22,11 +23,18 @@ Das grobe Monatsmodell in `ABGB/Schadenersatz` (`Verjaehrungsfall`, `klagefrist`
 * **Befristung:** Die Verlängerung gilt auch bei einer nicht durchsetzbaren Befristung (5 Ob 211/22y, RS0134476). Die Eingabe fragt nur, ob eine Befristung vereinbart ist.
 * **Beginn:** Bei Vereinbarungen vor dem 1. 3. 1994 läuft die Frist ab diesem Tag (5 Ob 94/98d).
 * **Übergang am 1. 7. 2000 (Abweichung vom Plan):** Geplant war `offen` für jede Vereinbarung vor diesem Tag. § 49c Abs 9 MRG und 5 Ob 19/00f erlauben mehr: Lief die Dreijahresfrist am 1. 7. 2000 noch und dauerte das Mietverhältnis über den 30. 6. 2000 hinaus, gilt Satz 3 in der heutigen Fassung. 5 Ob 19/00f betrifft die gleichlautende Klausel der Novelle 1997; für 2000 ist es eine Folgerung. Sonst bleibt es `offen`, wenn die Fassungen verschieden ausgehen. Grenztage auf beiden Seiten stehen in `geltendmachung_uebergang_2000`.
+* **Fassung 1994:** Ihre Verlängerung um sechs Monate kommt nur in Betracht, wenn das Mietverhältnis vor dem 1. 3. 1997 endete (§ 49b Abs 13 MRG, 5 Ob 19/00f; `geltendmachung_fassung_1994`).
+* **Keine Befristung** ist eine Vereinbarung ohne bestimmbaren Endtermin (5 Ob 55/26p).
 
 ### § 13 PHG
 
 * **Entschieden** hat 4 Ob 199/22a nur, dass die Hemmung nach § 2 des 1. COVID-19-JuBG auf die zehn Jahre nicht anzuwenden ist. Dass jede Hemmung ausscheidet, steht in der Begründung. Zum freien Endtag sagt die Entscheidung nichts.
-* **Freier Endtag:** Der Dateikopf nennt beide Argumente (§ 14 PHG mit § 903 ABGB und EuFrÜb gegen Art 11 der Richtlinie 85/374/EWG).
+* **Freier Endtag:** Der Dateikopf nennt beide Argumente (§ 14 PHG mit § 903 ABGB und EuFrÜb gegen Art 11 der Richtlinie 85/374/EWG) und begründet, warum es bei `offen` bleibt.
+
+### § 25 Abs 3 GSpG
+
+* **Fassungen:** sechs Monate bis 19. 7. 2010, drei Jahre seit 20. 7. 2010 (BGBl. I Nr. 54/2010). Der VfGH hob die sechs Monate in der Fassung BGBl. I Nr. 105/2005 auf (G 162/07); seit 1. 1. 2009 standen sie wieder im Gesetz.
+* **Folgerung:** Waren die sechs Monate vor dem 20. 7. 2010 abgelaufen, bleibt es dabei. Liefen sie noch, ist das Ergebnis zwischen den beiden Fristen `offen`. § 60 GSpG regelt den Übergang nicht. Verluste vor 2009 sind `offen`.
 
 ### § 200 ABGB
 
@@ -99,6 +107,8 @@ Gefunden mit einer Suche nach `Nat`-Eingaben, deren Name Monate oder Jahre nennt
 
 ## Prüfungen
 
+Stand vor den Änderungen nach dem Review (Commit 62198b28). Build und Mutation der danach geänderten Module stehen noch aus.
+
 | Prüfung | Ergebnis |
 |---|---|
 | Build der geänderten und aller davon abhängigen Module (226), `--wfail`, nach dem Merge von main (b199777a) | grün |
@@ -108,3 +118,13 @@ Gefunden mit einer Suche nach `Nat`-Eingaben, deren Name Monate oder Jahre nennt
 | `zitate.py`, geänderte Module | 20 Zitate nicht gefunden, alle standen schon vorher auf main |
 | `check_sources.sh --ohne-tests`, `module_erzeugen.py --pruefen` | in Ordnung |
 | Gate, voller Build, Link-Check der Webseite | nicht gelaufen |
+
+## Nach dem unabhängigen Review geändert
+
+Das Review fand ein falsches Ergebnis: § 25 Abs 3 GSpG rechnete die drei Jahre schon für Verluste ab 1. 1. 2009, sie gelten erst ab 20. 7. 2010. Alle Punkte sind am Normtext nachgelesen und umgesetzt:
+
+* § 25 Abs 3 GSpG: Fassungskette und Übergang (oben).
+* § 16 Abs 8 MRG: `offen` nach der Fassung 1994 nur noch bei einem Ende vor dem 1. 3. 1997; Eigentumswohnung im Altbau, Endtermin und die offene Frage aus 5 Ob 211/22y (Randzahl 49) berichtigt.
+* § 13 PHG: frühere Fassung als Verjährung mit Eingabe der Hemmung; § 19 und die Richtlinie (EU) 2024/2853 aufgenommen.
+* § 1489 ABGB: Der mit dem Monatsmodell gestrichene Satz zur späteren Kenntnis gilt jetzt im Kalendermodell (`spaetere_kenntnis_nie_frueher`).
+* `site/befunde.md`: zwei Verweise auf gestrichene Sätze umgestellt.
