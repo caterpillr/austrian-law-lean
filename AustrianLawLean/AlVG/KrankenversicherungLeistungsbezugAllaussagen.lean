@@ -374,4 +374,49 @@ example : rechtzeitigEntrichtet 2026 ⟨2027, 2, 28⟩ = true ∧ rechtzeitigEnt
     rechtzeitigEntrichtet 2027 ⟨2028, 2, 29⟩ = true ∧ abgeltungBetrag (abgeltungsTage 100 20) 3000 765 = abgeltungBetrag 100 3000 765 + abgeltungBetrag 20 3000 765 := by
   decide +kernel
 
+/-! ## Anwendungsbeispiele
+
+Jeder allgemeine Satz wird hier mit konkreten Werten angewandt; so sind auch seine Voraussetzungen erfüllbar. -/
+
+example := abgeltungstage_null_gdw 3
+example := abgeltungstage_succ 10 (by decide)
+example := abgeltungstage_mono 10 30 (by decide)
+example := zwoelf_monate_unter_jahresaufwand 30 4000
+example := jahresaufwand_unter_zwoelf_monate_plus_elf 30 4000
+example := ausgleich_nach_zwoelf_monaten 30 4000
+example := ausgleich_null_gdw 30 4000
+example := beitragssatz_grenzen 2026
+example := beitragssatz_vor_2005 2004 (by decide)
+example := beitragssatz_ab_2008 2026 (by decide)
+example := beitragssatz_2005_2007_niedriger 2004 2006 2008 (by decide) (by decide) (by decide) (by decide)
+example := beitrag_mono_leistung 100000 120000 5000 2026 (by decide)
+example := beitrag_anti_zusatzbetrag 100000 3000 5000 2026 (by decide)
+example := beitrag_null_nur_zusatzbetrag 3000 5000 2026 (by decide)
+example := beitrag_ab_2008_linear 100000 5000 2026 (by decide)
+example := krankengeld_hoechstens_bezug .arbeitslosengeld false 120000 5000 115000 (by decide)
+example := krankengeld_basis_gleich .arbeitslosengeld false 120000 5000 (by decide)
+example := krankengeld_gdw_basis .notstandshilfe false 120000 5000
+example := krankengeld_z3_unerheblich .arbeitslosengeld (by decide) 120000 5000
+example := krankengeld_pensionsvorschuss true 120000 5000
+example := wochengeld_allgemein .arbeitslosengeld (by decide) (by decide) 120000 none
+example := wochengeld_asvg_sonst_unerheblich .arbeitslosengeld (by decide) (by decide) 120000 none (some 200000)
+example := wochengeld_nh_untere_schranken 100000 (.leistungNachAlvg 120000 5000)
+example := wochengeld_nh_gdw 100000 (.leistungNachAlvg 120000 5000)
+example := wochengeld_nh_mono 100000 (.leistungNachAlvg 110000 5000) (.leistungNachAlvg 120000 5000) (by decide)
+example := wochengeld_nh_mono_notstandshilfe 100000 110000 (.kinderbetreuungsgeld 120000 100000) (by decide)
+example := arbeitsverdienst_kbg_hoechstens 120000 100000
+example := arbeitsverdienst_ohne_zusatzbetrag 120000 5000 (by decide)
+example := tageImFenster_hoechstens ⟨2021, 11, 1⟩ ⟨2021, 12, 31⟩ ⟨2021, 11, 1⟩ ⟨2021, 12, 31⟩
+example := tageImFenster_mono_bis ⟨2021, 11, 1⟩ ⟨2021, 11, 30⟩ ⟨2021, 12, 31⟩ ⟨2021, 11, 1⟩ ⟨2021, 12, 31⟩ (by decide +kernel)
+example := tageImFenster_mono_von ⟨2021, 12, 1⟩ ⟨2021, 11, 1⟩ ⟨2021, 12, 31⟩ ⟨2021, 11, 1⟩ ⟨2021, 12, 31⟩ (by decide +kernel)
+example := einmalzahlung_jaenner_staffel_gdw ⟨2021, 11, 1⟩ ⟨2021, 12, 31⟩
+example := einmalzahlung_jaenner_ohne_anschluss ⟨2021, 11, 1⟩ ⟨2021, 12, 31⟩
+example := einmalzahlung_jaenner_mono_bis true ⟨2021, 11, 1⟩ ⟨2021, 11, 30⟩ ⟨2021, 12, 31⟩ (by decide +kernel)
+example := einmalzahlung_dezember_gdw true ⟨2021, 11, 1⟩ ⟨2021, 12, 31⟩
+example := einmalzahlung_dezember_mono_bis ⟨2021, 11, 1⟩ ⟨2021, 12, 15⟩ ⟨2021, 12, 31⟩ (by decide +kernel) (by decide +kernel)
+example := abgeltung_additiv 10 20 4000 765
+example := faelligkeit_letzter_februartag 2027
+example := rechtzeitig_nach_februar_nie 2026 ⟨2027, 3, 1⟩ (by decide)
+example := rechtzeitig_bis_februar 2026 ⟨2027, 2, 28⟩ (by decide) (by decide)
+
 end AustrianLawLean.AlVG.KrankenversicherungLeistungsbezugAllaussagen

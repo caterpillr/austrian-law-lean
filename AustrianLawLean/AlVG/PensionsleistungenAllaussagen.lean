@@ -278,4 +278,41 @@ theorem erstattung_le_rueckerstattet (r p : Nat) (hp : p ≤ 100) :
 /-- **Beispiel zu `uebergang_formel` und `uebergang_null_gdw`:** 50 € gewährt, 5 € Beiträge, 100 € nachzuzahlen: 45 €; Beiträge in Höhe der Leistung: nichts. -/
 example : uebergang true 5000 500 10000 = 4500 ∧ uebergang true 500 500 10000 = 0 := by decide
 
+/-! ## Anwendungsbeispiele
+
+Jeder allgemeine Satz wird hier mit konkreten Werten angewandt; so sind auch seine Voraussetzungen erfüllbar. -/
+
+example := korridor_eq .kuendigungArbeitgeber ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩
+example := korridor_ja_gdw .berechtigterAustritt ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩
+example := korridor_unbegruenstigt_nein (.fristablauf true) (by decide) ⟨2026, 3, 1⟩ none ⟨2026, 6, 1⟩
+example := korridor_ausserhalb_nein .probezeit ⟨2026, 3, 1⟩ none ⟨2028, 1, 1⟩ (by decide +kernel)
+example := korridor_vor_beginn_nein .probezeit ⟨2026, 3, 1⟩ none ⟨2026, 2, 28⟩ (by decide +kernel)
+example := korridor_nach_ende_nein .probezeit ⟨2026, 3, 1⟩ none ⟨2027, 3, 1⟩ (by decide +kernel)
+example := korridor_grenzen .kuendigungArbeitgeber (by decide) ⟨2026, 3, 1⟩ none (by decide +kernel) (by decide +kernel) (by decide)
+example := korridor_schalttag_beispiel.1
+example := ausland_schwelle 150000 130000
+example := ausland_gleichgestellt 90000 130000
+example := ausland_mono false 140000 150000 130000 (by decide) (by decide)
+example := zuerkennung_ohne_wartezeit_nein .offen true false
+example := zuerkennung_offen_nur_umstaende .offen true false false (by decide)
+example := zuerkennung_minderung_ohne_feststellung_nein .ja true
+example := vorschuss_ohne_antrag_nein true .ja true false
+example := vorschuss_ja_gdw true true .ja true false
+example := vorschuss_bestaetigung_nur_alterspension true true .ja true false
+example := vorschuss_monoton true true .offen .ja true false (by decide)
+example := ruht_anstalt_unerheblich ⟨false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false⟩ false true false
+example := ruht_ausland_gemeldet_unerheblich ⟨false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false⟩ true false
+example := ruht_vorschuss_impliziert_ruht ⟨true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false⟩ false (by decide)
+example := hoehe_eq_min 120000 (some 100000)
+example := hoehe_le_gebuehrend 120000 none
+example := hoehe_le_erwartet 120000 100000
+example := hoehe_gleich_gebuehrend_gdw 120000 (some 130000)
+example := rueckwirkend_bis_14_tage_ja ⟨2026, 3, 1⟩ ⟨2026, 3, 15⟩ (by decide +kernel)
+example := uebergang_formel 90000 6000 120000
+example := uebergang_null_gdw true 90000 6000 80000
+example := uebergang_hoechstens_ohne_kv false 90000 6000 120000
+example := uebergang_mono_gewaehrt true 80000 90000 6000 120000 (by decide)
+example := uebergang_anti_kv true 90000 5000 6000 120000 (by decide)
+example := erstattung_le_rueckerstattet 90000 50 (by decide)
+
 end AustrianLawLean.AlVG.Pensionsleistungen

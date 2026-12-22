@@ -55,21 +55,21 @@ open AustrianLawLean.AlVG.Altersteilzeit82
 /-! ## Hilfssätze über die Ordnung der Tage (ausgewiesen: Entfaltung von `Datum.lt` und `Datum.le`) -/
 
 /-- Ausgewiesen (Entfaltung von `Datum.lt`): `a` liegt vor `b` genau dann, wenn Jahr, Monat, Tag lexikographisch kleiner sind. -/
-theorem datum_lt_iff (a b : Datum) : Datum.lt a b = true ↔
+private theorem datum_lt_iff (a b : Datum) : Datum.lt a b = true ↔
     a.jahr < b.jahr ∨ (a.jahr = b.jahr ∧ (a.monat < b.monat ∨ (a.monat = b.monat ∧ a.tag < b.tag))) := by
   simp [Datum.lt]
 
 /-- Ausgewiesen (Entfaltung von `Datum.le`): `a` liegt nicht nach `b` genau dann, wenn Jahr, Monat, Tag lexikographisch nicht größer sind. -/
-theorem datum_le_iff (a b : Datum) : Datum.le a b = true ↔
+private theorem datum_le_iff (a b : Datum) : Datum.le a b = true ↔
     a.jahr < b.jahr ∨ (a.jahr = b.jahr ∧ (a.monat < b.monat ∨ (a.monat = b.monat ∧ a.tag ≤ b.tag))) := by
   simp [Datum.le]
 
 /-- Hilfssatz: Liegt `a` nicht nach `x` und `x` vor `b`, so liegt `a` vor `b` (für beliebige Werte). -/
-theorem datum_le_lt (a x b : Datum) (h1 : Datum.le a x = true) (h2 : Datum.lt x b = true) : Datum.lt a b = true := by
+private theorem datum_le_lt (a x b : Datum) (h1 : Datum.le a x = true) (h2 : Datum.lt x b = true) : Datum.lt a b = true := by
   rw [datum_lt_iff] at h2 ⊢; rw [datum_le_iff] at h1; omega
 
 /-- Hilfssatz: Liegt `x` vor `a` und `a` nicht nach `b`, so liegt `x` vor `b` (für beliebige Werte). -/
-theorem datum_lt_le (x a b : Datum) (h1 : Datum.lt x a = true) (h2 : Datum.le a b = true) : Datum.lt x b = true := by
+private theorem datum_lt_le (x a b : Datum) (h1 : Datum.lt x a = true) (h2 : Datum.le a b = true) : Datum.lt x b = true := by
   rw [datum_lt_iff] at h1 ⊢; rw [datum_le_iff] at h2; omega
 
 /-! ## Abs 1: das Fenster der Vereinbarung -/
@@ -439,5 +439,42 @@ theorem wochen_aussage_gdw (w : Datum) :
 
 /-- Beispiel zu `wochen_schranken`, `wochen_monoton` und `wochen_aussage_gdw`: Laufzeit am 15. 5. 2026 796 Wochen, am 15. 5. 2027 828, am 31. 12. 2025 keine Aussage. -/
 example : wochenErforderlich (d 2026 5 15) = some 796 ∧ wochenErforderlich (d 2027 5 15) = some 828 ∧ wochenErforderlich (d 2025 12 31) = none := by decide
+
+/-! ## Anwendungsbeispiele
+
+Jeder allgemeine Satz wird hier mit konkreten Werten angewandt; so sind auch seine Voraussetzungen erfüllbar. -/
+
+example := abs1_fenster_alle_tage ⟨2003, 6, 1⟩ (by decide) (by decide) (by decide)
+example := abs2_ja_gdw true true false ⟨2004, 1, 1⟩
+example := abs2_nein_gdw true true false ⟨2004, 1, 1⟩
+example := abs2_ja_unabhaengig true true ⟨2004, 1, 1⟩
+example := covid_zeitraum_alle_tage ⟨2020, 6, 1⟩ (by decide) (by decide) (by decide) (by decide)
+example := covid_schadet_ja ⟨2020, 4, 1⟩ ⟨2020, 6, 1⟩ .ja true (by decide +kernel)
+example := covid_fortsetzung_feststehend ⟨2020, 4, 1⟩ ⟨2020, 6, 1⟩ .offen
+example := covid_schadet_nein_oder_wertung ⟨2020, 4, 1⟩ ⟨2020, 6, 1⟩ .offen true
+example := tage_covid_schranke ⟨2020, 4, 1⟩ ⟨2020, 6, 1⟩
+example := tage_covid_im_intervall ⟨2020, 4, 1⟩ ⟨2020, 6, 1⟩
+example := jahreszeitraum_schranken true .ja 365 ⟨2020, 4, 1⟩ ⟨2020, 6, 1⟩ _ rfl
+example := covid_zeitraum_747
+example := abs6_satz1_gdw ⟨2025, 6, 1⟩ true (by decide) (by decide)
+example := abs6_satz2_gdw true ⟨2025, 6, 1⟩ 24 (by decide) (by decide)
+example := neues_recht_blockzeit_gdw ⟨2026, 11, 1⟩ (by decide) (by decide) (by decide)
+example := berechnung_blockzeit_ja ⟨2026, 11, 1⟩ ⟨2026, 11, 1⟩ ⟨2027, 1, 1⟩ (by decide +kernel)
+example := neues_recht_blockzeit_mono ⟨2026, 11, 1⟩ ⟨2027, 1, 1⟩ (by decide +kernel) (by decide +kernel)
+example := berechnung_blockzeit_offen_nur ⟨2000, 1, 1⟩ ⟨2026, 1, 1⟩
+example := massgebliches_jahr_ge ⟨2025, 3, 1⟩ ⟨2025, 3, 1⟩
+example := aufwandsersatz_schranken true ⟨2025, 3, 1⟩ ⟨2025, 3, 1⟩ ⟨2025, 3, 1⟩ _ rfl
+example := aufwandsersatz_antiton ⟨2025, 3, 1⟩ ⟨2025, 3, 1⟩ ⟨2028, 3, 1⟩ ⟨2028, 3, 1⟩ ⟨2028, 3, 1⟩ _ _ (by decide +kernel) rfl rfl
+example := hoechstdauer_antiton ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ (by decide +kernel) 9 8 (by decide +kernel) (by decide +kernel)
+example := hoechstdauer_schranken ⟨2026, 3, 1⟩ 9 (by decide +kernel)
+example := erfuellung_schranken true ⟨2026, 3, 1⟩ 1 false true (by decide +kernel)
+example := erfuellung_antiton_monate true ⟨2026, 3, 1⟩ 6 1 false true (by decide) (by decide +kernel)
+example := wochen_tabelle_sortiert
+example := wochen_tabelle_schranken
+example := wochen_tabelle_ab_2025
+example := last_filter_mono [(⟨2025, 1, 1⟩, 788), (⟨2026, 1, 1⟩, 796)] (by decide) (fun z => z.2 == 788) (fun _ => true) (fun _ _ => rfl) (⟨2025, 1, 1⟩, 788) (by decide)
+example := wochen_schranken ⟨2027, 3, 1⟩ _ rfl
+example := wochen_monoton ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ (by decide +kernel) _ rfl
+example := wochen_aussage_gdw ⟨2027, 3, 1⟩
 
 end AustrianLawLean.AlVG.Altersteilzeit82Allaussagen

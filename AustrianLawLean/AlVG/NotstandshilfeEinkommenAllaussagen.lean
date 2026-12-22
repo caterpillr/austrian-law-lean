@@ -55,12 +55,12 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 /-! ## Hilfssatz: Ordnung der Daten ab 2000 -/
 
 /-- Für gültige Daten ab 2000 ist `Datum.lt` der Vergleich der Tageszahlen (Hilfssatz). -/
-theorem lt_gdw_toTag_alvg (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) :
+private theorem lt_gdw_toTag_alvg (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) :
     Datum.lt a b = true ↔ Datum.toTag a < Datum.toTag b :=
   ⟨Datum.toTag_lt a b ha hb ha2, Datum.lt_of_toTag_lt a b ha hb hb2⟩
 
 /-- Für gültige Daten ab 2000 ist `Datum.le` der Vergleich der Tageszahlen (Hilfssatz). -/
-theorem le_gdw_toTag_alvg (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) :
+private theorem le_gdw_toTag_alvg (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (ha2 : 2000 ≤ a.jahr) (hb2 : 2000 ≤ b.jahr) :
     Datum.le a b = true ↔ Datum.toTag a ≤ Datum.toTag b := by
   have h1 : Datum.le a b = true ↔ ¬ Datum.lt b a = true := by
     simp only [Datum.le, Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
@@ -311,5 +311,43 @@ theorem fortbezug_verlaengerung_hilft (b s : Datum) (hs : s.gueltig = true) (hs2
   rw [lt_gdw_toTag_alvg _ _ e1 hs j1 hs2]
   simp only [fristEndeFortbezug, Datum.toTag_plusTage] at h ⊢
   omega
+
+/-! ## Anwendungsbeispiele
+
+Jeder allgemeine Satz wird hier mit konkreten Werten angewandt; so sind auch seine Voraussetzungen erfüllbar. -/
+
+example := zeitraum_gdw ⟨2026, 3, 1⟩ ⟨2027, 2, 27⟩
+example := zeitraum_letztes_ende ⟨2026, 3, 1⟩ (by decide) (by decide)
+example := zeitraum_spaeter_unzulaessig ⟨2026, 3, 1⟩ ⟨2027, 4, 1⟩ (by decide +kernel)
+example := zeitraum_kuerzer_zulaessig ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ ⟨2026, 6, 1⟩ (by decide +kernel) (by decide +kernel) (by decide +kernel)
+example := unfall_haelfte_grenzen 100001
+example := einkommen_fester_satz_unerheblich ⟨1200000, 0, 0, 0, 0, 0⟩ 5000
+example := einkommen_winterfeiertag_unerheblich ⟨1200000, 0, 0, 0, 0, 0⟩ 5000
+example := einkommen_unfall_haelfte_einzeln ⟨1200000, 0, 0, 0, 0, 0⟩ rfl 100000
+example := einkommen_hinzurechnung_additiv ⟨1200000, 0, 0, 0, 0, 0⟩ 5000
+example := einkommen_pauschalierung_additiv ⟨1200000, 0, 0, 0, 0, 0⟩ 5000
+example := hinzurechnung_mono 1 2 3 4 5 6 (by decide) (by decide) (by decide)
+example := lf_grenzen 1000000
+example := lf_mono 1000000 2000000 (by decide)
+example := pauschalierung_grenzen 1000000 true false
+example := pauschalierung_mono 1000000 2000000 (by decide) true false
+example := pauschalierung_land_forst_null 1000000 false
+example := pauschalierung_nur_durchschnittssaetze 1000000 false
+example := monatswert_durchgehend_grenzen 1200000 true
+example := monatswert_voruebergehend_grenzen 1200000 5 (by decide)
+example := monatswert_ohne_taetigkeit_null 1200000 5
+example := monatswert_mono 1200000 1300000 (by decide) .durchgehend true
+example := vorlaeufiger_monatswert_isSome_gdw 1200000 4
+example := vorlaeufiger_monatswert_durchschnitt 1200000 4 (by decide)
+example := frist_laenge ⟨2024, 3, 10⟩ (by decide) (by decide) 30
+example := frist_laenge_beispiele.1
+example := fortbezug_ausserhalb_gdw ⟨2020, 3, 10⟩ ⟨2026, 3, 1⟩ 0 .ja
+example := fortbezug_ausserhalb_hat_vorrang ⟨2020, 3, 10⟩ ⟨2026, 3, 1⟩ 0 (by decide +kernel) .offen
+example := fortbezug_ermessen_gdw ⟨2024, 3, 10⟩ ⟨2026, 3, 1⟩ 0 .ja (by decide +kernel)
+example := fortbezug_offen_gdw ⟨2024, 3, 10⟩ ⟨2026, 3, 1⟩ 0 .offen (by decide +kernel)
+example := fortbezug_bedingungen_fehlen_gdw ⟨2024, 3, 10⟩ ⟨2026, 3, 1⟩ 0 .nein (by decide +kernel)
+example := fortbezug_spaeter_bleibt_ausserhalb ⟨2020, 3, 10⟩ ⟨2026, 3, 1⟩ ⟨2026, 4, 1⟩ 0 .ja .nein (by decide +kernel) (by decide +kernel)
+example := fortbezug_grenze ⟨2024, 3, 10⟩ 0 .ja
+example := fortbezug_verlaengerung_hilft ⟨2020, 3, 10⟩ ⟨2026, 3, 1⟩ (by decide) (by decide) 0 30 (by decide) .ja .nein (by decide +kernel)
 
 end AustrianLawLean.AlVG.NotstandshilfeEinkommen

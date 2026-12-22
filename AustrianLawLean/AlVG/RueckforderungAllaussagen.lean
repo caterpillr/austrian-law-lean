@@ -180,4 +180,26 @@ theorem nichtLaenger_ja_bis_gleiches_datum (tag zeitpunkt : Datum) (h : zeitpunk
 
 example : nichtLaengerAlsDreiJahreZurueck ⟨2023, 5, 31⟩ ⟨2026, 5, 31⟩ = .ja := by decide +kernel
 
+/-! ## Anwendungsbeispiele
+
+Jeder allgemeine Satz wird hier mit konkreten Werten angewandt; so sind auch seine Voraussetzungen erfüllbar. -/
+
+example := ersatz_ohne_massnahme ⟨true, .ja, true, false, false, false⟩
+example := ersatz_ja_bei_feststehendem_tatbestand ⟨true, .offen, false, false, false, false⟩ (by decide)
+example := ersatz_nein_gdw true ⟨false, .nein, false, false, false, false⟩
+example := ersatz_offen_gdw true ⟨false, .offen, false, false, false, false⟩
+example := ersatz_offen_entscheidet true ⟨false, .offen, false, false, false, false⟩ (by decide)
+example := rueckforderungsBetrag_le true 120000 80000
+example := rueckforderungsBetrag_deckel 120000 80000
+example := rueckforderungWochen_grenzen 1 6 (by decide)
+example := rueckforderungWochen_mono 1 3 6 8 (by decide) (by decide) (by decide)
+example := sonderbeitrag_nur_bei_verspaeteter_meldung true false 5000 3000 (by decide)
+example := sonderbeitrag_hoehe 5000 3000 16000 (by decide)
+example := dritte_vorsatz_oder_grobe_gleich true false true true
+example := dritte_gdw true true false true
+example := aufrechnung_maximal 100001 50000 (by decide)
+example := aufrechnung_mono 100000 120001 (by decide)
+example := aufrechnung_scharf 100001
+example := nichtLaenger_ja_bis_gleiches_datum ⟨2023, 3, 15⟩ ⟨2026, 3, 15⟩ (by decide +kernel)
+
 end AustrianLawLean.AlVG.Rueckforderung

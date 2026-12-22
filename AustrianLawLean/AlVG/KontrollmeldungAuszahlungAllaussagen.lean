@@ -377,4 +377,55 @@ example :
     anordnungZulaessig .notstandshilfe true true = .offen ∧ auszahlungAnDritten .nein .familienangehoeriger .offen = .nein ∧
     gemeindeMussMitwirken .notstandshilfe true .auszahlung = .offen ∧ gemeindeMussMitwirken .arbeitslosengeld true .auszahlung = .ja := by decide
 
+/-! ## Anwendungsbeispiele
+
+Jeder allgemeine Satz wird hier mit konkreten Werten angewandt; so sind auch seine Voraussetzungen erfüllbar. -/
+
+example := zeitraum_eq 100 170 (by decide)
+example := ueber62_eq 100 170 (by decide)
+example := ueber62_null_gdw 100 162 (by decide)
+example := ueber62_mono 100 170 180 (by decide) (by decide)
+example := ueber62_vor_meldung_none 100 99 (by decide)
+example := ueber62_randtage_eq 100 170 (by decide)
+example := lesarten_ueber62_gdw 100 163 (by decide)
+example := lesarten_ueber62_unterschied 100 163 (by decide)
+example := verlorenTage_eq 100 170 3 (by decide)
+example := verlorenTage_null_gdw 100 150 0 (by decide)
+example := verlorenTage_anti 100 170 2 5 (by decide) (by decide)
+example := verlorenTage_ohne_beschaeftigung 100 170
+example := verlust_ja_gdw ⟨true, true, .nein⟩
+example := verlust_nein_unbelehrt true .nein
+example := verlust_nein_nicht_unterlassen true .nein
+example := verlust_nein_triftig true true
+example := ofBool_decide_ja (3 ≤ 4)
+example := kontrollmeldung_nachsicht_ja ZustaendigkeitAntragVerfahren.beispielPerson []
+example := kontrollmeldung_weitere_meldung .nachgesehen ZustaendigkeitAntragVerfahren.beispielPerson [] ⟨true, 1⟩ (by decide)
+example := kontrollmeldung_geringere_vorschreibung .nachgesehen .nachgesehen ZustaendigkeitAntragVerfahren.beispielPerson [] (by decide) (by decide)
+example := vorschreibung_oefter_ja_bei_verdacht 2 .nein
+example := vorschreibung_nachsicht_nur_bei_lage .ja .nein
+example := taetigkeit_nicht_angezeigt_nein .offen
+example := pflichtige_leistungsbezieher .weiterbildungsgeld
+example := anzeigeFristEnde_ge kalender2026 (tagNr 2026 1 5)
+example := anzeigeFristEnde_werktag kalender2026 (tagNr 2026 1 5) (by decide +kernel)
+example := aenderung_siebter_tag kalender2026 (tagNr 2026 1 5)
+example := aenderung_verspaetet_nein kalender2026 (tagNr 2026 1 5) (tagNr 2026 1 20) .ja (by decide +kernel)
+example := auszahlungsmonat_folgemonat 2026 12 (by decide) (by decide)
+example := auszahlungsweg_drittstaat true
+example := auszahlungsweg_ohne_ueberweisung (some .inland)
+example := einbehalt_ergibt_betrag_gdw 100000 5000 200
+example := einbehalt_summe 100000 5000 200 94800 (by decide)
+example := abzufuehren_le 5000 30
+example := datenRechtzeitig_gdw 2026 ⟨2027, 1, 15⟩
+example := datenRechtzeitig_abwaerts 2026 ⟨2026, 5, 10⟩ ⟨2026, 6, 15⟩ (by decide +kernel) (by decide +kernel)
+example := hoechstbetrag_mono 10 20 3000 4000 (by decide) (by decide)
+example := vorzeitig_umgehung_nein .ja true .ja
+example := vorzeitig_nicht_wiederholt_absicht_egal .ja true .ja .ja .nein
+example := anordnung_notstandshilfe_offen true false
+example := dritte_sonstige_offen .ja .nein
+example := empfaenger_none_gdw true .keine
+example := dritte_familie_nein_schlaegt_offen .offen
+example := dritte_gemeinde_verlaesslichkeit_egal .ja .ja .nein
+example := gemeinde_ohne_verlangen_nein .arbeitslosengeld .geltendmachung
+example := gemeinde_unterschied_nur_auszahlung .auszahlung
+
 end AustrianLawLean.AlVG.KontrollmeldungAuszahlungAllaussagen

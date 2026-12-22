@@ -368,4 +368,49 @@ example :
     rang (dauerstufe ⟨2026, 3, 1⟩ ⟨2026, 6, 29⟩) ≤ rang (dauerstufe ⟨2026, 3, 1⟩ ⟨2026, 6, 30⟩) ∧
     rang (dauerstufe ⟨2026, 3, 1⟩ ⟨2026, 6, 30⟩) ≤ rang (dauerstufe ⟨2026, 3, 1⟩ ⟨2027, 2, 28⟩) := by decide +kernel
 
+/-! ## Anwendungsbeispiele
+
+Jeder allgemeine Satz wird hier mit konkreten Werten angewandt; so sind auch seine Voraussetzungen erfüllbar. -/
+
+example := schulungszuschlag_traeger_null .soweit 200 100000 80000 .abVierMonate false
+example := schulungszuschlag_hoechstens_fuenffach .soweit 200 100000 80000 .abZwoelfMonate false false
+example := schulungszuschlag_anderer_hoechstens_dreifach .soweit 200 100000 80000 .abVierMonate false
+example := schulungszuschlag_stufen_geordnet .ganzOderGar 200 100000 80000
+example := schulungszuschlag_antiton_alg .soweit 200 100000 80000 90000 .abZwoelfMonate false false (by decide)
+example := schulungszuschlag_ganz_le_soweit 200 100000 80000 .abZwoelfMonate false false
+example := schulungszuschlag_lesarten_gdw 200 100000 99200
+example := schulungszuschlag_mindestens_dreifach .soweit 200 100000 80000
+example := schulungszuschlag_dreifach_bei_ueberschreitung .soweit 200 80000 99800 (by decide)
+example := schulungszuschlag_soweit_summe_unter_grenze 200 100000 80000 (by decide)
+example := valorisieren_rundung 227 1004
+example := valorisieren_faktor_tausend 227
+example := valorisieren_mono_betrag 227 300 1004 (by decide)
+example := valorisieren_mono_faktor 227 1002 1004 (by decide)
+example := valorisieren_nicht_kleiner 227 1004 (by decide)
+example := wertNachAnpassungen_mono_grundwert 227 300 [1002, 1004] (by decide)
+example := anpassung_je_jahr_gerundet_unterscheidet.1
+example := familienzuschlagBetrag_rundung 97
+example := familienzuschlagBetrag_mono 97 200 (by decide)
+example := familienzuschlagBetrag_null_gdw 15
+example := familienzuschlagBetrag_le 97
+example := familienzuschlagKind_nein_schlaegt_offen false .offen true
+example := familienzuschlagKind_ja_nur_wenn true .ja true
+example := familienzuschlagPartner_nein_schlaegt_offen 60000 55000 .offen 1
+example := familienzuschlagPartner_ja_nur_wenn 0 55000 .ja 1
+example := nettoeinkommen_le 100000 10000 5000
+example := nettoeinkommen_mono 100000 120000 10000 5000 (by decide)
+example := nettoeinkommen_anti_steuern 100000 10000 12000 5000 (by decide)
+example := anrechnungTag_null_gdw 60000 55110 2026 3
+example := anrechnungTag_mono_netto 60000 70000 55110 2026 3 (by decide)
+example := anrechnungTag_anti_grenze 60000 55110 60000 2026 3 (by decide)
+example := anrechnungTag_nenner_mindestens 60000 55110 2026 3 (by decide) (by decide)
+example := anrechnungTag_tage_antiton 60000 55110 2026 2 2026 3 (by decide)
+example := nach_anrechnung_unveraendert 3000 50000 55110 2026 3 (by decide)
+example := nach_anrechnung_le 3000 (60000, 55110)
+example := nach_anrechnung_null_gdw 3000 (60000, 55110)
+example := nach_anrechnung_anti_netto 3000 60000 70000 55110 2026 3 (by decide)
+example := vorUebergehend_abwaerts 20 10 (by decide) (by decide)
+example := dauertMindestens_mono_ende ⟨2026, 1, 1⟩ ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ 4 (by decide +kernel) (by decide +kernel)
+example := dauerstufe_mono_ende ⟨2026, 1, 1⟩ ⟨2026, 6, 30⟩ ⟨2026, 12, 31⟩ (by decide +kernel)
+
 end AustrianLawLean.AlVG.LeistungshoeheAllaussagen

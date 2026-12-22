@@ -162,4 +162,21 @@ theorem rundungsabstand_erreicht :
     bundGesamt true 100050 40050 7 23 = some (1621500, 100) ∧ abrunden (1621500, 100) = 16215 ∧
     abrunden (beitrag 100000 7) + abrunden (beitrag 40000 23) = abrunden (100000 * 7 + 40000 * 23, 100) := by decide
 
+/-! ## Anwendungsbeispiele
+
+Jeder allgemeine Satz wird hier mit konkreten Werten angewandt; so sind auch seine Voraussetzungen erfüllbar. -/
+
+example := abs2_abs4_gleicher_bereich true 130000 45000 100000 7
+example := versorgung_gdw true true 100000 23
+example := ruhegenussfaehig_nie_nein .p14a
+example := ruhegenussfaehig_offen_gdw .p14d
+example := beitrag_mono 100000 120000 7 23 (by decide) (by decide)
+example := bundGesamt_summe 100050 40050 7 23
+example := bundGesamt_mono 100000 100050 40000 40050 7 8 22 23 (by decide) (by decide) (by decide) (by decide)
+example := bundGesamt_bundTraegt 100050 40050 7 23
+example := abrunden_summe_untergrenze 100050 40050 7 23
+example := abrunden_summe_obergrenze 100050 40050 7 23
+example := bundGesamt_abrunden 100050 40050 7 23
+example := rundungsabstand_erreicht.1
+
 end AustrianLawLean.AlVG.PflegekarenzversicherungAllaussagen
