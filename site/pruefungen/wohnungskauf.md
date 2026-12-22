@@ -4,7 +4,7 @@ Ein erfundener Kaufvertrag über eine Eigentumswohnung, der Befehl, der ihn prü
 <!-- ABSCHNITT gesetze -->
 Die Prüfung ist zweistufig: **Stufe 1** prüft den Kaufvertrag als zivilrechtlichen Titel (ABGB §§ 1053–1055), **Stufe 2** prüft die Voraussetzungen für die Einverleibung im Grundbuch (GBG §§ 26, 27, 31, 32, 33; einschlägig sind OGH RS0010950 und RS0060642). Ein unbeglaubigter Vertrag kann als Titel gültig sein, taugt aber nicht für die Verbücherung.
 
-Nicht geprüft werden der Nutzwert und die weiteren Regeln des Wohnungseigentums (WEG), die Treuhandabwicklung über Notar oder Rechtsanwalt, Grunderwerbsteuer und Eintragungsgebühr sowie die Genehmigungen nach dem Grundverkehrsrecht.
+Nicht geprüft werden der Nutzwert und die weiteren Regeln des Wohnungseigentums (WEG), die Treuhandabwicklung über Notar oder Rechtsanwalt, Grunderwerbsteuer und Eintragungsgebühr sowie die Genehmigungen nach dem Grundverkehrsrecht. Den Wohnungseigentumsvertrag selbst, mit den Klauseln zu Kurzzeitvermietung, Satellitenantenne, Balkonkraftwerk und Klimagerät, prüft die Seite [Wohnungseigentumsvertrag](ausprobieren/wohnungseigentumsvertrag.html).
 
 <!-- ABSCHNITT formular_text -->
 Ein Kaufvertragsentwurf über eine Eigentumswohnung ohne Ort/Datum, ohne Beglaubigung und ohne Aufsandungserklärung. Die Feldübersicht wird direkt aus dem Lean-Wert (`formularText`) erzeugt, jedes Feld des Entwurfs kommt darin vor:

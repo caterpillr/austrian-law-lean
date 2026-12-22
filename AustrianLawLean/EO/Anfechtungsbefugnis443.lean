@@ -142,7 +142,7 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.UebergangRegel (KalenderTag kt)
 open AustrianLawLean.EO.Zustaendigkeit5b (Sicht5b)
-open AustrianLawLean.EO.Anfechtungsfrist444 (Zeitraum439 Lage444 innerhalbBeide444)
+open AustrianLawLean.EO.Anfechtungsfrist444 (Zeitraum439 Lage444 innerhalb444)
 open AustrianLawLean.ABGB.VerjaehrungHemmung (Prozess)
 
 /-! ## Befugnis und Formen (§§ 443, 445) -/
@@ -281,13 +281,13 @@ def begehrenWahrt446 (b : Klage446) : Wertung :=
   | .feststellungUndLeistung => .offen
   | .nurUnwirksamkeit => .nein
 
-/-- **Die Klage wahrt die Frist:** nur wenn die Handlung zum Klagetag innerhalb des Zeitraums (mit Hemmung, `innerhalbBeide444`) ist, das
+/-- **Die Klage wahrt die Frist:** nur wenn die Handlung zum Klagetag innerhalb des Zeitraums (mit Hemmung, `innerhalb444`) ist, das
     Begehren dem Gesetz entspricht und die Klage gehörig fortgesetzt wird (§ 1497 ABGB analog, RS0034507). Unmögliche Lage: `none`. Setzt eine Handlung
     nach dem 30. Juni 2021 voraus (§ 502 Abs 8).
     * @key p446/t1 -/
 def klageWahrt446 (k : Fristkalender) (z : Zeitraum439) (handlung klageTag : KalenderTag) (hemmung : Option Lage444) (b : Klage446)
     (p : Prozess) : Option Wertung :=
-  (innerhalbBeide444 k z handlung klageTag hemmung).map (fun frist => Wertung.und frist (Wertung.und (begehrenWahrt446 b) p.gehoerigW))
+  (innerhalb444 k z handlung klageTag hemmung).map (fun frist => Wertung.und frist (Wertung.und (begehrenWahrt446 b) p.gehoerigW))
 
 /-- Wer beklagt wird. -/
 inductive Beklagter446 where
@@ -420,9 +420,9 @@ theorem anfechtungswiderspruch_nicht_213 (l : Verteilung209.Lesart213) (p : Eins
 theorem widerspruch_tag_443 :
     tagDerGeltendmachung443 (.widerspruch (kt 2026 3 9) (some (kt 2026 4 9))) = kt 2026 3 9 ∧
     tagDerGeltendmachung443 (.klage (kt 2026 4 9)) = kt 2026 4 9 ∧ tagDerGeltendmachung443 (.einrede (kt 2026 5 4)) = kt 2026 5 4 ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10)
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10)
       (tagDerGeltendmachung443 (.widerspruch (kt 2026 3 9) (some (kt 2026 4 9)))) none = some .ja ∧
-    innerhalbBeide444 kalender2026 .einJahr (kt 2025 3 10) (tagDerGeltendmachung443 (.klage (kt 2026 4 9))) none = some .nein := by
+    innerhalb444 kalender2026 .einJahr (kt 2025 3 10) (tagDerGeltendmachung443 (.klage (kt 2026 4 9))) none = some .nein := by
   decide
 
 /-- Die Klage der Beispiele: gesetzmäßig. -/

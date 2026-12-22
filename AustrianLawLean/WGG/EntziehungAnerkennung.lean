@@ -264,7 +264,9 @@ def erklaerungWirkt39 : Option Erklaerung39 → Wertung
     else .nein
 
 /-- § 39 Abs 6a: Ist die Anerkennung der gemeinnützigen Kapitalgesellschaft durch diesen Absatz beendet (am `stichtag`)? Ohne Bescheid, ab 1. April 2001,
-    wenn das Eigentum unter lit a oder b fällt und keine gegenteilige Erklärung vorliegt. `.nein` heißt nur: nicht durch diesen Absatz. -/
+    wenn das Eigentum unter lit a oder b fällt und keine gegenteilige Erklärung vorliegt. `.nein` heißt nur: nicht durch diesen Absatz.
+
+    @key p39/abs6a/satz1 p39/abs6a/lita p39/abs6a/litb p39/abs6a/s1 -/
 def endeKraftGesetzes39 (kapitalgesellschaft gemeinnuetzig : Bool) (eigentum : Eigentum39) (erklaerung : Option Erklaerung39)
     (stichtag : Datum) : Wertung :=
   if kapitalgesellschaft && gemeinnuetzig && eigentum != .sonstiges && Datum.le ⟨2001, 4, 1⟩ stichtag then

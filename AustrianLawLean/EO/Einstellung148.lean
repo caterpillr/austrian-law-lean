@@ -177,7 +177,7 @@ Das Modul `Einstellung148` bildet §§ 148 bis 152 EO in Definitionen und Sätze
 * **§ 149 und § 130 Abs 1 (`verstaendigung149_wie_130`):** Für alle Eingaben sind Verpflichteter, betreibender Gläubiger und Verwalter von der Einstellung der Versteigerung so zu verständigen wie von der Einstellung der Zwangsverwaltung nach `Einstellung128.einstellungsfolge130` (der Verwalter erst nach der Rechtskraft).
 * **§ 149 und § 136 (`verstaendigung149_beispiele`):** Den Wiederkaufsberechtigten rechnet `Versteigerung133.zustellung136`: bei der Liegenschaft zu verständigen, beim Anteil über § 238 `offen`.
 * **§ 151 Abs 2 (`loeschung151_nur_ausscheidender`):** Bei der Einstellung gegen einzelne Gläubiger ist die bücherliche Anmerkung eines anderen Gläubigers für alle Tage und Rechtskraftstände nie zu löschen.
-* **Frist der §§ 151 und 152 (`loeschung151_feiertag`, `fristgerecht152_am_tag`):** Rechtskraft am 24. 11. 2026, vierzehn Tage bis zum Feiertag 8. 12., offen bis 9. 12.; Löschung am 10. 12. Ein Antrag am Tag der Rechtskraft ist für alle Kalender und Tage fristgerecht.
+* **Frist der §§ 151 und 152 (`loeschung151_feiertag`, `fristgerecht152_am_tag`):** Rechtskraft am 24. 11. 2026, die vierzehn Tage fallen auf den Feiertag 8. 12. und enden am 9. 12.; Löschung am 10. 12. Bei einem Ende am Karfreitag `offen` bis zum nächsten Werktag (`fristEnde151_werktag_karfreitag`). Ein Antrag am Tag der Rechtskraft ist für alle Kalender und Tage fristgerecht.
 * **Rekurs (`rekurs152_feiertag`):** § 152 Abs 2 Satz 1 rechnet wie § 89 Abs 2 über `Pfandrecht88.rekursRechtzeitig89`.
 * **Nach dem Abstehen (§ 148 Z 2) und § 152 Abs 3:** Das Abstehen ist kein Grund des Abs 3; nach der Einstellung nach § 148 Z 2 kann der Gläubiger das Pfandrecht im Rang der Anmerkung erlangen (`einverleibung152_beispiele` mit dem Grund ‚anderer‘).
 
@@ -186,7 +186,7 @@ Das Modul `Einstellung148` bildet §§ 148 bis 152 EO in Definitionen und Sätze
 * **Übergangsrecht:** Der Exekutionsantrag ist nach dem 30. Juni 2021 bei Gericht eingelangt (§ 502 Abs 1 Satz 2 EO, `Uebergang502`); nach einem Beitritt kommt es auf den Antrag des führenden betreibenden Gläubigers an (§ 502 Abs 5). Für ältere Verfahren gilt die frühere Fassung, soweit die Gesamtreform 2021 die Bestimmungen geändert hat; dieses Modul rechnet sie nicht.
 * Kodierung: Pflicht oder Rechtsfolge = `besteht`; ‚können … den Antrag stellen‘ = Befugnis (`besteht`); ‚nur diejenigen … zu löschen‘ = die übrigen `ausgeschlossen`; ‚kann … nicht beantragt werden‘ und ‚kann … nicht Folge gegeben werden‘ = `ausgeschlossen`; ‚steht nicht entgegen‘ = Hindernis `ausgeschlossen`; Schweigen des Textes = ‚nicht geregelt‘.
 * Beträge in Cent. Einlösung, Kostenersatz, Wirkung des Grundes gegen alle sind Wertungen; Antrag, Angebot, Beginn der Versteigerung, Benachrichtigung anderer Personen, Bestellung des Verwalters, Rechtskraft, Veräußerung und Verbot mit Rang sind Tatsachen. Ränge als Zeitpunkte des Einlangens wie `GBG.Rangordnung`.
-* Tage als `KalenderTag`. Fristberechnung: Der Tag der Rechtskraft zählt nicht; halbes Jahr = sechs Monate nach `Grundlagen.Datum.plusMonate`; Verschiebung offen zwischen keiner und § 126 Abs 2 ZPO.
+* Tage als `KalenderTag`. Fristberechnung: Der Tag der Rechtskraft zählt nicht; halbes Jahr = sechs Monate nach `Grundlagen.Datum.plusMonate`; Verschiebung des halben Jahres offen zwischen keiner und § 126 Abs 2 ZPO. Die Frist der §§ 151 und 152 ist nach OGH RS0002985 eine Präklusivfrist, bei der das Einlangen zählt; das Modell rechnet ihr Ende als materielle Frist (`Fristart78.Art78.materiell`, Folgerung).
 * Unmögliche Eingaben ergeben `none`: kein Gläubiger oder eine Forderung null (`befriedigung148`), Beschluss vor dem neuen Antrag (`sperreNach148`), Antrag vor der Rechtskraft oder Postaufgabe nach dem Einlangen (`fristgerecht152`).
 
 ## Mutationstest
@@ -448,11 +448,11 @@ def fortsetzung150 (b : Betroffen150) (g : Grund150) (wirktGegenAlle : Wertung) 
 
 /-! ## Löschung der Anmerkungen (§ 151) -/
 
-/-- **§ 151 Abs 1 und § 152 Abs 1 (Fristende, offener Rahmen):** Vierzehn Tage seit rechtskräftiger Einstellung; der Tag der Rechtskraft zählt nicht (§ 125 ZPO über § 78 EO); ein Ende an einem Samstag, Sonntag, Feiertag oder Karfreitag liegt zwischen keiner Verschiebung und § 126 Abs 2 ZPO (über `Saeumnis55a.fristEnde56`, `Bewilligung7.rahmen7`). Bei der Einstellung nur gegen einzelne Gläubiger ist es die Rechtskraft des diesen Gläubiger betreffenden Beschlusses (OGH RS0002987, zum früheren § 207 Abs 2).
+/-- **§ 151 Abs 1 und § 152 Abs 1 (Fristende):** Vierzehn Tage seit rechtskräftiger Einstellung; der Tag der Rechtskraft zählt nicht (§ 125 ZPO über § 78 EO); Präklusivfrist (OGH RS0002985), deshalb materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen (über `Saeumnis55a.fristEnde56`). Die Löschung nach § 151 folgt der Antragsfrist des § 152. Bei der Einstellung nur gegen einzelne Gläubiger ist es die Rechtskraft des diesen Gläubiger betreffenden Beschlusses (OGH RS0002987, zum früheren § 207 Abs 2).
     * @key p151/abs1
     * @key p152/abs1 -/
 def fristEnde151 (k : Fristkalender) (rechtskraft : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 .ungeklaert k rechtskraft 14
+  Saeumnis55a.fristEnde56 .materiell k rechtskraft 14
 
 /-- Wie weit das Versteigerungsverfahren eingestellt ist (§ 151 Abs 1 und 2). -/
 inductive Umfang151 where
@@ -462,7 +462,7 @@ inductive Umfang151 where
   | einzelne (zuGunstenDesAusscheidenden : Bool)
   deriving DecidableEq, Repr
 
-/-- **§ 151 Abs 1 und 2:** Hat das Exekutionsgericht am Tag die Löschung der Anmerkung (je betreibender Gläubiger eine Einleitung, `Versteigerung133.Einleitung133`) von Amts wegen zu veranlassen? Nur ‚bücherliche Anmerkungen‘: beim Superädifikat (Anmerkung im Protokoll) und ohne Anmerkung sagt § 151 nichts. Abs 2: Bei der Einstellung nur in Ansehung einzelner Gläubiger ‚sind nur diejenigen bücherlichen Anmerkungen zu löschen, welche zu Gunsten des aus dem Versteigerungsverfahren ausscheidenden Gläubigers eingetragen sind‘: die übrigen `ausgeschlossen`. Abs 1: ‚Nach Ablauf von vierzehn Tagen seit rechtskräftiger Einstellung‘ (`fristEnde151`; Tag der Rechtskraft als Tatsache, noch nicht rechtskräftig: keiner): danach Pflicht (`besteht`), im offenen Rahmen `offen`, vorher sagt Abs 1 nichts.
+/-- **§ 151 Abs 1 und 2:** Hat das Exekutionsgericht am Tag die Löschung der Anmerkung (je betreibender Gläubiger eine Einleitung, `Versteigerung133.Einleitung133`) von Amts wegen zu veranlassen? Nur ‚bücherliche Anmerkungen‘: beim Superädifikat (Anmerkung im Protokoll) und ohne Anmerkung sagt § 151 nichts. Abs 2: Bei der Einstellung nur in Ansehung einzelner Gläubiger ‚sind nur diejenigen bücherlichen Anmerkungen zu löschen, welche zu Gunsten des aus dem Versteigerungsverfahren ausscheidenden Gläubigers eingetragen sind‘: die übrigen `ausgeschlossen`. Abs 1: ‚Nach Ablauf von vierzehn Tagen seit rechtskräftiger Einstellung‘ (`fristEnde151`; Tag der Rechtskraft als Tatsache, noch nicht rechtskräftig: keiner): danach Pflicht (`besteht`), bei einem Ende am Karfreitag bis zum nächsten Werktag `offen`, vorher sagt Abs 1 nichts.
     * @key p151/abs1
     * @key p151/abs2 -/
 def loeschung151 (k : Fristkalender) (rechtskraft : Option KalenderTag) (tag : KalenderTag) (u : Umfang151) (e : Einleitung133) :
@@ -724,11 +724,11 @@ theorem fortsetzung150_beispiele :
 
 /-! ## Sätze zu § 151 -/
 
-/-- **§ 151, Frist auf einem Feiertag:** Einstellung rechtskräftig am 24. 11. 2026; vierzehn Tage bis zum Feiertag 8. 12., offen bis 9. 12. Löschung am 8. 12. ‚nicht geregelt‘, am 9. 12. `offen`, am 10. 12. zu veranlassen; nicht rechtskräftig: ‚nicht geregelt‘. Nur einzelne Gläubiger ausgeschieden: deren Anmerkung zu löschen, die anderen `ausgeschlossen`. Superädifikat und ohne Anmerkung: ‚nicht geregelt‘. -/
+/-- **§ 151, Frist auf einem Feiertag:** Einstellung rechtskräftig am 24. 11. 2026; die vierzehn Tage fallen auf den Feiertag 8. 12. und enden am 9. 12. Löschung am 8. und 9. 12. ‚nicht geregelt‘, am 10. 12. zu veranlassen; nicht rechtskräftig: ‚nicht geregelt‘. Nur einzelne Gläubiger ausgeschieden: deren Anmerkung zu löschen, die anderen `ausgeschlossen`. Superädifikat und ohne Anmerkung: ‚nicht geregelt‘. -/
 theorem loeschung151_feiertag :
-    fristEnde151 kalender2026 (kt 2026 11 24) = .offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag ∧
+    fristEnde151 kalender2026 (kt 2026 11 24) = .am (kt 2026 12 9).val.toTag ∧
     loeschung151 kalender2026 (some (kt 2026 11 24)) (kt 2026 12 8) .ganz ⟨.liegenschaft, kt 2026 3 2, none, some 100⟩ = .nichtGeregelt ∧
-    loeschung151 kalender2026 (some (kt 2026 11 24)) (kt 2026 12 9) .ganz ⟨.liegenschaft, kt 2026 3 2, none, some 100⟩ = .offen ∧
+    loeschung151 kalender2026 (some (kt 2026 11 24)) (kt 2026 12 9) .ganz ⟨.liegenschaft, kt 2026 3 2, none, some 100⟩ = .nichtGeregelt ∧
     loeschung151 kalender2026 (some (kt 2026 11 24)) (kt 2026 12 10) .ganz ⟨.liegenschaft, kt 2026 3 2, none, some 100⟩ = .besteht ∧
     loeschung151 kalender2026 none (kt 2026 12 10) .ganz ⟨.liegenschaft, kt 2026 3 2, none, some 100⟩ = .nichtGeregelt ∧
     loeschung151 kalender2026 (some (kt 2026 11 24)) (kt 2026 12 10) (.einzelne true) ⟨.baurecht, kt 2026 3 2, none, some 100⟩ = .besteht ∧
@@ -736,6 +736,17 @@ theorem loeschung151_feiertag :
       .ausgeschlossen ∧
     loeschung151 kalender2026 (some (kt 2026 11 24)) (kt 2026 12 10) .ganz ⟨.superaedifikat, kt 2026 3 2, none, some 100⟩ = .nichtGeregelt ∧
     loeschung151 kalender2026 (some (kt 2026 11 24)) (kt 2026 12 10) .ganz ⟨.liegenschaft, kt 2026 3 2, none, none⟩ = .nichtGeregelt := by
+  decide +kernel
+
+/-- **§§ 151, 152, Fristende am Werktag und am Karfreitag:** Rechtskraft am 1. 12. 2026: die Frist endet am Dienstag, 15. 12.; Löschung am 15. 12. ‚nicht geregelt‘, am 16. 12. zu veranlassen. Rechtskraft am 20. 3. 2026: rechnerisches Ende am Karfreitag, 3. 4.; am 7. 4. ist die Löschung `offen` und offen, ob ein Antrag noch fristgerecht ist, am 8. 4. ist zu löschen. -/
+theorem fristEnde151_werktag_karfreitag :
+    fristEnde151 kalender2026 (kt 2026 12 1) = .am (kt 2026 12 15).val.toTag ∧
+    loeschung151 kalender2026 (some (kt 2026 12 1)) (kt 2026 12 15) .ganz ⟨.liegenschaft, kt 2026 3 2, none, some 100⟩ = .nichtGeregelt ∧
+    loeschung151 kalender2026 (some (kt 2026 12 1)) (kt 2026 12 16) .ganz ⟨.liegenschaft, kt 2026 3 2, none, some 100⟩ = .besteht ∧
+    fristEnde151 kalender2026 (kt 2026 3 20) = .offen (kt 2026 4 3).val.toTag (kt 2026 4 7).val.toTag ∧
+    loeschung151 kalender2026 (some (kt 2026 3 20)) (kt 2026 4 7) .ganz ⟨.liegenschaft, kt 2026 3 2, none, some 100⟩ = .offen ∧
+    fristgerecht152 .rechtsprechung kalender2026 (kt 2026 3 20) (kt 2026 4 7) none = some .offen ∧
+    loeschung151 kalender2026 (some (kt 2026 3 20)) (kt 2026 4 8) .ganz ⟨.liegenschaft, kt 2026 3 2, none, some 100⟩ = .besteht := by
   decide +kernel
 
 /-- **§ 151 Abs 2 (für alle Eingaben):** Bei der Einstellung nur gegen einzelne Gläubiger ist die bücherliche Anmerkung eines anderen Gläubigers nie zu löschen, an keinem Tag und gleich ob rechtskräftig. -/
@@ -746,10 +757,10 @@ theorem loeschung151_nur_ausscheidender (k : Fristkalender) (r : Option Kalender
 
 /-! ## Sätze zu § 152 -/
 
-/-- **§ 152, Frist und Rang (Spannungen zur Präklusivfrist und zum vorrangigen Verbot, siehe Kopf):** Rechtskraft am 24. 11. 2026, Anmerkung zum Zeitpunkt 100. Antrag eingelangt am 1. 12.: einzuverleiben; am 9. 12. `offen`. Postaufgabe am 7. 12., eingelangt am 11. 12.: nach dem Wortlaut `offen`, nach der Rechtsprechung ausgeschlossen (zusammen `offen`). Ohne Postaufgabe am 11. 12.: nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung ausgeschlossen. Veräußerung hindert nicht; ein vorrangiges Verbot (Zeitpunkt 50): nach dem Wortlaut `offen`, nach der Rechtsprechung ausgeschlossen; ein nachrangiges (Zeitpunkt 150) hindert nicht. Abs 3 (Titel aufgehoben): ausgeschlossen. Ohne Anmerkung oder beim Superädifikat: ‚nicht geregelt‘. Postaufgabe am Tag des Einlangens: wie ohne Postaufgabe. Antrag vor der Rechtskraft: `none`. -/
+/-- **§ 152, Frist und Rang (Spannungen zur Präklusivfrist und zum vorrangigen Verbot, siehe Kopf):** Rechtskraft am 24. 11. 2026, Anmerkung zum Zeitpunkt 100. Antrag eingelangt am 1. 12. oder am 9. 12. (das Ende am Feiertag 8. 12. rückt): einzuverleiben. Postaufgabe am 7. 12., eingelangt am 11. 12.: nach dem Wortlaut `offen`, nach der Rechtsprechung ausgeschlossen (zusammen `offen`). Ohne Postaufgabe am 11. 12.: nach dem Wortlaut ‚nicht geregelt‘, nach der Rechtsprechung ausgeschlossen. Veräußerung hindert nicht; ein vorrangiges Verbot (Zeitpunkt 50): nach dem Wortlaut `offen`, nach der Rechtsprechung ausgeschlossen; ein nachrangiges (Zeitpunkt 150) hindert nicht. Abs 3 (Titel aufgehoben): ausgeschlossen. Ohne Anmerkung oder beim Superädifikat: ‚nicht geregelt‘. Postaufgabe am Tag des Einlangens: wie ohne Postaufgabe. Antrag vor der Rechtskraft: `none`. -/
 theorem einverleibung152_beispiele :
     einverleibung152 kalender2026 (kt 2026 11 24) (kt 2026 12 1) none ⟨.liegenschaft, kt 2026 3 2, none, some 100⟩ .anderer [] = some .besteht ∧
-    einverleibung152 kalender2026 (kt 2026 11 24) (kt 2026 12 9) none ⟨.liegenschaft, kt 2026 3 2, none, some 100⟩ .anderer [] = some .offen ∧
+    einverleibung152 kalender2026 (kt 2026 11 24) (kt 2026 12 9) none ⟨.liegenschaft, kt 2026 3 2, none, some 100⟩ .anderer [] = some .besteht ∧
     einverleibungNach152 .wortlaut kalender2026 (kt 2026 11 24) (kt 2026 12 11) (some (kt 2026 12 7))
       ⟨.liegenschaft, kt 2026 3 2, none, some 100⟩ .anderer [] = some .offen ∧
     einverleibungNach152 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 11) (some (kt 2026 12 7))
@@ -781,17 +792,18 @@ theorem fristgerecht152_am_tag (s : Sicht5b) (k : Fristkalender) (r : KalenderTa
   have h : (fristEnde151 k r).rechtzeitig r.val.toTag = .ja := by
     apply AustrianLawLean.Grundlagen.Fristende.rechtzeitig_ja_wenn_le_frueh
     unfold fristEnde151 Saeumnis55a.fristEnde56
-    exact Nat.le_trans (Nat.le_add_right _ 14) (rahmen7_frueh_ge k _)
+    exact Nat.le_trans (Nat.le_add_right _ 14)
+      (AustrianLawLean.Grundlagen.Fristende.ende_frueh_nie_frueher AustrianLawLean.Grundlagen.Fristende.Regel.zivilrecht k _)
   simp [fristgerecht152, h]
 
-/-- **§ 152 Abs 1 nach der Frist (Spannung zum laufenden Rang, siehe Kopf):** Rechtskraft am 24. 11. 2026, Antrag eingelangt am 11. 12.: nach der Rechtsprechung im laufenden Rang zu bewilligen (§ 88: Antrag des Gläubigers, vollstreckbare Geldforderung, Objekt des Verpflichteten, ohne Last), mit Veräußerungs- und Belastungsverbot ausgeschlossen; nach dem Wortlaut ‚nicht geregelt‘; in der Frist ‚nicht geregelt‘, am 9. 12. `offen`; Antrag vor der Rechtskraft `none`. -/
+/-- **§ 152 Abs 1 nach der Frist (Spannung zum laufenden Rang, siehe Kopf):** Rechtskraft am 24. 11. 2026, Antrag eingelangt am 11. 12.: nach der Rechtsprechung im laufenden Rang zu bewilligen (§ 88: Antrag des Gläubigers, vollstreckbare Geldforderung, Objekt des Verpflichteten, ohne Last), mit Veräußerungs- und Belastungsverbot ausgeschlossen; nach dem Wortlaut ‚nicht geregelt‘; in der Frist (auch am 9. 12.) ‚nicht geregelt‘; Antrag vor der Rechtskraft `none`. -/
 theorem laufenderRang152_beispiele :
     laufenderRangNach152 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 11) .antragDesGlaeubigers .ja .ja .keine = some .besteht ∧
     laufenderRangNach152 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 11) .antragDesGlaeubigers .ja .ja
       .veraeusserungsBelastungsverbot = some .ausgeschlossen ∧
     laufenderRangNach152 .wortlaut kalender2026 (kt 2026 11 24) (kt 2026 12 11) .antragDesGlaeubigers .ja .ja .keine = some .nichtGeregelt ∧
     laufenderRangNach152 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 1) .antragDesGlaeubigers .ja .ja .keine = some .nichtGeregelt ∧
-    laufenderRangNach152 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 9) .antragDesGlaeubigers .ja .ja .keine = some .offen ∧
+    laufenderRangNach152 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 12 9) .antragDesGlaeubigers .ja .ja .keine = some .nichtGeregelt ∧
     laufenderRangNach152 .rechtsprechung kalender2026 (kt 2026 11 24) (kt 2026 11 23) .antragDesGlaeubigers .ja .ja .keine = none := by
   decide +kernel
 

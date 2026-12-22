@@ -147,7 +147,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 282b (0 T
 
 Das Modul `Erloes282b` bildet §§ 282b bis 288 EO in Definitionen und Sätzen ab; alle Sätze sind vollständig bewiesen.
 
-* **§ 282b (`pflicht282b_nur_privat`, `verzugszinsen282b_feiertag`):** Für alle Lesarten, Vollzieher und Orte trifft § 282b weder das Vollstreckungsorgan noch den Leiter der Auktionshalle. Endet die Frist von vier Wochen rechnerisch am Feiertag 8. 12. 2026, fallen am 8. 12. keine Verzugszinsen an, am 9. 12. ist es offen.
+* **§ 282b (`pflicht282b_nur_privat`, `verzugszinsen282b_feiertag`):** Für alle Lesarten, Vollzieher und Orte trifft § 282b weder das Vollstreckungsorgan noch den Leiter der Auktionshalle. Endet die Frist von vier Wochen rechnerisch am Feiertag 8. 12. 2026, fallen bis zum 9. 12. keine Verzugszinsen an (materielle Frist, `Fristart78`); bei einem Ende am Karfreitag ist es bis zum nächsten Werktag offen (`verzugszinsen282b_werktag_karfreitag`).
 * **§ 283 Abs 1 und § 285 Abs 1 (`weg285_genau`):** Für alle Lagen besteht genau eine der Pflichten, zu übergeben oder zu erlegen und zu verteilen; die Übergabe gilt genau beim alleinigen Pfandrecht ohne mehrere betreibende Gläubiger.
 * **§ 283 Abs 1, 3 und 4 (`uebergabe283_summe`):** Für alle Beträge ergeben Übergabe, Rest und die abgezogenen Kosten den Erlös; dem Gläubiger wird nie mehr als die Forderung übergeben, die Tilgung nach Abs 3 ist stets möglich, und einen Rest gibt es nur bei voller Deckung.
 * **§ 283 Abs 2 (`zinsen283_rahmen`):** Die untere Grenze der Zinsen liegt für alle Raten nie über der oberen.
@@ -234,10 +234,10 @@ def pflicht282b (l : Lesart282b) (v : Vollzieher249b) (o : Ort274) (p : Person27
 def betrag282b (erloes kosten : Nat) : Nat :=
   if erloes ≤ kosten then 0 else erloes - kosten
 
-/-- **§ 282b Abs 1 Satz 2 (Frist):** Bis wann ist zu überweisen? ‚binnen vier Wochen nach Versteigerung oder Verkauf‘: 28 Tage, der Tag der Versteigerung zählt nicht; ein Ende an einem freien Tag liegt im offenen Rahmen (über `Saeumnis55a.fristEnde56`).
+/-- **§ 282b Abs 1 Satz 2 (Frist):** Bis wann ist zu überweisen? ‚binnen vier Wochen nach Versteigerung oder Verkauf‘: 28 Tage, der Tag der Versteigerung zählt nicht; materielle Frist (`Fristart78.Art78.materiell`; streitig, weil an das Gericht zu überweisen ist, Begründung und Gegenlesart in `Fristart78`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen (über `Saeumnis55a.fristEnde56`).
     * @key p282b/abs1/satz2 -/
 def fristEnde282b (k : Fristkalender) (versteigerung : KalenderTag) : Ende :=
-  Saeumnis55a.fristEnde56 .ungeklaert k versteigerung 28
+  Saeumnis55a.fristEnde56 .materiell k versteigerung 28
 
 /-- **§ 282b Abs 1 Satz 3:** Sind für die Zahlung an einem Tag gesetzliche Verzugszinsen zu zahlen? Nach dem Ende der Frist (`fristEnde282b`) `besteht`, im offenen Rahmen `offen`, sonst sagt Satz 3 nichts. Eine Zahlung vor der Versteigerung ist unmöglich: `none`. Die Höhe der Zinsen ist nicht modelliert.
     * @key p282b/abs1/satz3 -/
@@ -602,13 +602,21 @@ theorem betrag282b_grenzen (e k : Nat) :
   unfold betrag282b
   split <;> omega
 
-/-- **§ 282b Abs 1 Satz 2 und 3 (Fristende auf einem Feiertag):** Versteigerung am 10. 11. 2026: die vier Wochen enden rechnerisch am Feiertag 8. 12.; Zahlung am Tag der Versteigerung und am 8. 12. ohne Verzugszinsen, am 9. 12. offen (offener Rahmen), am 10. 12. mit Verzugszinsen. Zahlung vor der Versteigerung: `none`. -/
+/-- **§ 282b Abs 1 Satz 2 und 3 (Fristende auf einem Feiertag):** Versteigerung am 10. 11. 2026: die vier Wochen fallen auf den Feiertag 8. 12. und enden am 9. 12.; Zahlung am Tag der Versteigerung, am 8. und am 9. 12. ohne Verzugszinsen, am 10. 12. mit Verzugszinsen. Zahlung vor der Versteigerung: `none`. -/
 theorem verzugszinsen282b_feiertag :
     verzugszinsen282b kalender2026 (kt 2026 11 10) (kt 2026 11 10) = some .nichtGeregelt ∧
     verzugszinsen282b kalender2026 (kt 2026 11 10) (kt 2026 12 8) = some .nichtGeregelt ∧
-    verzugszinsen282b kalender2026 (kt 2026 11 10) (kt 2026 12 9) = some .offen ∧
+    verzugszinsen282b kalender2026 (kt 2026 11 10) (kt 2026 12 9) = some .nichtGeregelt ∧
     verzugszinsen282b kalender2026 (kt 2026 11 10) (kt 2026 12 10) = some .besteht ∧
     verzugszinsen282b kalender2026 (kt 2026 11 10) (kt 2026 11 9) = none := by
+  decide
+
+/-- **§ 282b Abs 1 Satz 2 und 3 (Werktag und Karfreitag):** Versteigerung am 17. 11. 2026: die vier Wochen enden am Dienstag, 15. 12.; Zahlung am 16. 12. mit Verzugszinsen. Versteigerung am 6. 3. 2026: rechnerisches Ende am Karfreitag, 3. 4.; Zahlung am 7. 4. `offen`, am 8. 4. mit Verzugszinsen. -/
+theorem verzugszinsen282b_werktag_karfreitag :
+    verzugszinsen282b kalender2026 (kt 2026 11 17) (kt 2026 12 15) = some .nichtGeregelt ∧
+    verzugszinsen282b kalender2026 (kt 2026 11 17) (kt 2026 12 16) = some .besteht ∧
+    verzugszinsen282b kalender2026 (kt 2026 3 6) (kt 2026 4 7) = some .offen ∧
+    verzugszinsen282b kalender2026 (kt 2026 3 6) (kt 2026 4 8) = some .besteht := by
   decide
 
 /-- **§ 283 Abs 1 und § 285 Abs 1 (für alle Lagen):** Die Übergabe gilt genau, wenn dem betreibenden Gläubiger das alleinige Pfandrecht zusteht und die Versteigerung nicht zu Gunsten mehrerer stattfand; die Pflicht zur Übergabe und die zur Verteilung schließen einander aus, eine von beiden besteht stets. -/

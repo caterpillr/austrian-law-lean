@@ -1,0 +1,408 @@
+Wohnungseigentumsvertrag Musterstraße 1, Wien (Entwurf mit Mängeln)
+Schriftlich: ja. Miteigentümer: Muster-Bauträger GmbH, Anna Muster, Ben Beispiel, Clara Probe.
+Unterschrieben: Muster-Bauträger GmbH, Anna Muster, Ben Beispiel, Clara Probe.
+Bauträger: Muster-Bauträger GmbH, hauptverantwortlich: ja.
+Gewidmet: Top 1, Top 2, Top 3, Top 4, Stellplatz 1, Stellplatz 2. An allgemeinen Teilen: nein.
+  Top 1 (Geschäftslokal): Nutzwert 60, Anteil 60/280, Eigentum Clara Probe, tauglich ja
+  Top 2 (Wohnung): Nutzwert 80, Anteil 80/280, Eigentum Anna Muster, tauglich ja
+  Top 3 (Wohnung): Nutzwert 70, Anteil 75/280, Eigentum Ben Beispiel, tauglich ja
+  Top 4 (Wohnung): Nutzwert 50, Anteil 50/280, Eigentum Muster-Bauträger GmbH, tauglich ja
+  Stellplatz 1 (Stellplatz): Nutzwert 10, Anteil 10/280, Eigentum Anna Muster, tauglich ja
+  Stellplatz 2 (Stellplatz): Nutzwert 10, Anteil 10/280, Eigentum Anna Muster, tauglich ja
+Kostenschlüssel: gesetzlich. Benützungsregelung: verfügbarer allgemeiner Teil.
+Sonderklauseln: Reparaturen macht immer die Baufirma des Bauträgers (künftige Arbeiten oder Vermittlung).
+Vermietungsklausel: höchstens 90 Tage und 4 Gäste, bestimmt genug offen.
+  Geplant: Stichtag 22.12.2026, Ortstaxe ja, Tage 120, Wohnsitz bleibt ja, andere Wohnung in Wien nein, Wohnzone ja,
+    Kleingartenfläche nein, Wohnbauförderung nein, Wohnungen 6 (davon zu Wohnzwecken 5), Nutzungseinheiten 7 (davon Beherbergung 1).
+Antennenklausel: Anschluss unmöglich ja, unzumutbar offen, bis 60 cm, allgemeine Teile ja; Erhaltung ja, Mehrkosten ja, Rückbau ja.
+Balkonkraftwerk: bis 1200 W, allgemeine Teile ja; Erhaltung nein, Mehrkosten ja, Rückbau nein.
+Klimagerät: Lärmwert keiner, bis 80 × 60 × 35 cm, allgemeine Teile ja, Schutzzone nein, Außenwirkung offen; Erhaltung ja, Mehrkosten ja, Rückbau ja.
+Überbindung an Rechtsnachfolger: nein.
+Verwaltung: Beispiel Hausverwaltung GmbH, bestellt im Vertrag durch alle Miteigentümer, ab 1.1.2027 für 120 Monate, Kündigungsverzicht 0 Monate,
+  wichtiger Grund ausgeschlossen ja, beglaubigt: Eigentümer ja, Verwaltung ja,
+  Honorar 2400 Euro je Jahr, nahe zum Bauträger ja.
+KLAUSELTEXT (erfunden, kein Vertrag zum Verwenden)
+
+§ A Kurzfristige Vermietung.
+(1) Alle Miteigentümer stimmen zu, dass die Wohnungen Top 2, Top 3 und Top 4 gegen Entgelt kurzfristig zu
+    Beherbergungszwecken, auch über Online-Plattformen, vermietet werden (Widmungsänderung nach § 16
+    Abs 2 WEG). Die Zustimmung gilt zugunsten aller Wohnungseigentümer in gleicher Weise.
+(2) Zulässig sind höchstens 90 Tage je Kalenderjahr und Wohnung und höchstens 4 Gäste, und nur,
+    soweit die Bauordnung für Wien das im jeweiligen Zeitpunkt erlaubt. Die Vermietenden geben ihren
+    Wohnsitz in der Wohnung nicht dauerhaft auf, vermieten keine andere Wohnung in Wien auf diese Weise
+    und entrichten die Ortstaxe.
+(3) An allgemeinen Teilen werden keine Schlüsselkästen, Schilder oder Geräte angebracht. Die Hausordnung
+    wird den Gästen überbunden.
+(4) Die Vermietung wird der Verwaltung vorher angezeigt; die Anzeige ersetzt keine Zustimmung oder
+    Bewilligung.
+(5) Diese Klausel ist keine Zustimmung nach § 129 Abs 1a der Bauordnung für Wien. Eine solche ist für jede
+    Wohnung und jeden Antrag gesondert schriftlich zu erklären; ein Anspruch darauf wird hier nicht
+    begründet.
+
+§ B Satellitenantenne.
+    Ist der Anschluss an eine bestehende Empfangseinrichtung nicht möglich, darf jeder Wohnungseigentümer für sein
+    Objekt eine Parabolantenne bis 60 cm Durchmesser an der in Beilage 1 bezeichneten Stelle
+    der Fassade oder des Daches anbringen, fachgerecht befestigt, in der Farbe des Untergrunds und unter
+    Einhaltung der Bauvorschriften.
+
+§ C Balkonkraftwerk.
+    Jeder Wohnungseigentümer darf am Balkon oder an der Terrasse seiner Wohnung an der in Beilage 1
+    bezeichneten Stelle eine steckerfertige Photovoltaikanlage mit höchstens 800 W Leistung zur
+    Versorgung der Wohnung anbringen. Elektrorecht, Netzanschluss und Bauvorschriften bleiben unberührt.
+
+§ D Klimagerät.
+    Jeder Wohnungseigentümer darf für sein Objekt ein Außengerät bis 80 × 60 × 35 cm an der in
+    Beilage 1 bezeichneten Stelle samt Leitungen und Kondensatableitung anbringen.
+    Vereinbart ist ein Schalldruckpegel von höchstens 45 dB(A), gemessen am nächstgelegenen Fenster
+    eines fremden Aufenthaltsraums. Dieser Wert ist eine Vereinbarung; Ansprüche nach § 364 Abs 2 ABGB
+    bleiben unberührt.
+    Die Bauvorschriften sind einzuhalten; behördliche Anzeigen und Bewilligungen holt der Berechtigte
+    selbst ein.
+
+Zu B bis D gemeinsam.
+    Alle Miteigentümer stimmen diesen Änderungen vorweg zu. Andere dürfen dadurch nicht geschädigt werden.
+    Der Berechtigte errichtet, wartet und erhält die Anlage auf seine Kosten.
+    Er trägt Mehrkosten der Erhaltung allgemeiner Teile (§ 16 Abs 6 WEG).
+    Bei Außerbetriebnahme entfernt er sie und stellt den früheren Zustand her.
+
+Überbindung.
+    Jeder Miteigentümer überbindet die Zustimmungen und Pflichten dieser Klauseln ausdrücklich und
+    namentlich jedem Einzelrechtsnachfolger samt der Pflicht zur Weiterüberbindung.
+
+§ E Verwaltung.
+(1) Die Miteigentümer bestellen die Beispiel Hausverwaltung GmbH zur Verwalterin vom 1. Jänner 2027 bis 31. Dezember 2029.
+(2) Eine ordentliche Kündigung ist in dieser Zeit nicht vorgesehen; § 21 Abs 3 WEG bleibt unberührt.
+(3) Wird der Vertrag nach Ablauf stillschweigend verlängert, gilt § 21 Abs 6 WEG.
+(4) Das Honorar beträgt 2400 Euro je Jahr zuzüglich der gesetzlichen Umsatzsteuer; eine Wertanpassung ist nicht vereinbart.
+(5) Die Aufgaben richten sich nach § 20 WEG.
+(6) Die Verwalterin steht der Muster-Bauträger GmbH nahe. Gewährleistungsansprüche einzelner Wohnungseigentümer
+    bleiben unberührt.
+(7) Die Unterschriften eines Wohnungseigentümers und der Verwalterin werden zur Ersichtlichmachung
+    (§ 19 WEG) öffentlich beglaubigt.
+PRÜFBERICHT: Entwurf mit Mängeln
+
+Rechtliche Mängel: 5
+[1] Der Anteil von Top 3 passt nicht zum Nutzwert.
+    Norm: § 2 Abs 9 WEG (NOR40080349)
+    Rechtsfolge: Der Mindestanteil ergibt sich aus Nutzwert und Summe aller Nutzwerte.
+[2] Anna Muster erhält mehr Stellplätze, als § 5 Abs 2 erlaubt.
+    Norm: § 5 Abs 2 WEG (NOR40167131)
+    Rechtsfolge: In den ersten drei Jahren erwirbt nur, wer eine Wohnung oder einen Geschäftsraum im Haus hat; mehr Plätze als solche nur, soweit Plätze überzählig sind.
+[3] Unwirksame Sonderklausel: Reparaturen macht immer die Baufirma des Bauträgers.
+    Norm: § 38 Abs 1 WEG (NOR40029923)
+    Rechtsfolge: Diese Klausel ist unwirksam; der übrige Vertrag wird dadurch nicht automatisch unwirksam.
+[4] Die geplante Vermietung ist nach der Bauordnung nicht erlaubt.
+    Norm: § 129 Abs 1a BO für Wien (LWI40017756)
+    Rechtsfolge: Die Klausel ändert daran nichts; eine Ausnahmebewilligung ist nicht möglich. Vorbehalt: nicht geprüft sind Ausnahmen von der Wohnzone (§ 7a Abs 5) und ob eine nicht gewerbliche Vermietung übliche Wohnnutzung ist (§ 119 Abs 2a lit a).
+[5] Die Kündigung aus wichtigem Grund ist ausgeschlossen.
+    Norm: § 21 Abs 3 und 5 WEG (NOR40080382)
+    Rechtsfolge: Der Ausschluss bindet nicht; auch das Gericht kann bei grober Pflichtverletzung auflösen.
+
+Hinweise zur Gestaltung: 6
+[H1] Die Zusatzklauseln verpflichten nicht zur Überbindung.
+    Norm: OGH 5 Ob 15/24b, 5 Ob 25/24y
+    Hinweis: Ob ein neuer Eigentümer gebunden ist, ist ohne Überbindung offen.
+[H2] Das Balkonkraftwerk darf laut Klausel 1200 W haben.
+    Norm: § 16 Abs 2 und 5 WEG (NOR40263403), ElWG
+    Hinweis: Alle können vorweg auch mehr zustimmen. Über 800 W ist es aber keine Kleinsterzeugungsanlage: Dann gilt keine Zustimmungsfiktion (Abs 5); für die Photovoltaik am Balkon oder an der Terrasse bleibt die Erleichterung des Abs 2 Z 2.
+[H3] Balkonkraftwerk: Die Klausel sagt nichts zur Erhaltung.
+    Norm: § 16 Abs 6 und 7 WEG (NOR40263403)
+    Hinweis: Nach Abs 7 wartet und erhält der Eigentümer sein Objekt und die dafür bestimmten Einrichtungen auf eigene Kosten so, dass anderen kein Nachteil erwächst. Sitzt die Anlage an allgemeinen Teilen, ist die Zuordnung offen; die Klausel sollte sie regeln.
+[H4] Balkonkraftwerk: Die Klausel regelt den Rückbau nicht.
+    Norm: Vertragsgestaltung
+    Hinweis: Wer die Anlage am Ende entfernt und den früheren Zustand herstellt, sollte im Vertrag stehen.
+[H5] Die Klimaklausel nennt keinen Lärmmaßstab.
+    Norm: § 364 Abs 2 ABGB (NOR40045307)
+    Hinweis: Die Klausel ist deshalb nicht unwirksam; es gilt nur der Maßstab des Gesetzes, und der ist eine Wertung.
+[H6] Die Verwaltung ist für 120 Monate befristet.
+    Norm: § 21 Abs 2 und 5 WEG (NOR40080382)
+    Hinweis: Nach drei Jahren können Gemeinschaft und Verwaltung trotzdem ohne Angabe von Gründen kündigen.
+
+A) Kurzfristige Vermietung (auch privat)
+   Ohne Klausel: Alle anderen Wohnungseigentümer müssen zustimmen, denn die Vermietung an Touristen ist
+   grundsätzlich eine Widmungsänderung (OGH 5 Ob 2/25t). Das Gericht kann eine Zustimmung unter
+   Voraussetzungen ersetzen (§ 16 Abs 2, § 52 Abs 1 Z 2 WEG).
+   Mit Klausel: Zustimmung aller vorweg: ja; ob die Klausel bestimmt genug ist: offen.
+   Bauordnung für die geplante Nutzung: nicht erlaubt, eine Ausnahmebewilligung ist nicht möglich.
+   Ein Antrag hätte keinen Erfolg. Nicht geprüft ist, ob eine nicht gewerbliche Vermietung übliche Wohnnutzung ist (§ 119 Abs 2a lit a).
+   Auch Ausnahmen von der Wohnzone (§ 7a Abs 5) sind nicht geprüft.
+   Die Klausel erlaubt nichts, was die Bauordnung verbietet.
+   Bleibt nötig: Ab 1. Jänner 2027 Registrierung im Wiener Register für Kurzzeitvermietungen
+   (LGBl. für Wien Nr. 40/2026). Ortstaxe und Gewerberecht sind nicht geprüft.
+B) Satellitenantenne
+   Ohne Klausel, wenn andere beeinträchtigt sein können: Zustimmung aller nötig; ob das Gericht sie ersetzt, ist offen
+   (§ 16 Abs 2, § 52 Abs 1 Z 2 WEG); keine Zustimmungsfiktion.
+   Mit Klausel: Zustimmung aller vorweg: ja.
+   Bleibt nötig: Andere dürfen nicht geschädigt werden. Ohne Baubewilligung und Anzeige sind Antennen nur
+   außerhalb von Schutzzonen, Gebieten mit Bausperre und Grünland-Schutzgebiet frei (§ 62a Abs 1 Z 24 BO für Wien).
+C) Balkonkraftwerk (steckerfertig)
+   Ohne Klausel: keine Zustimmungsfiktion; die Zustimmung aller ist einzuholen, das Gericht kann sie ersetzen (§ 16 Abs 2 WEG).
+   Mit Klausel: Zustimmung aller vorweg: ja, bis 1200 W.
+   Steckerfertige Anlage bis 800 W (Kleinsterzeugungsanlage): nein.
+   Bleibt nötig: Elektrorecht und Netzanschluss (nicht geprüft); in Schutzzonen auch die Bauordnung.
+D) Klimagerät (Außengerät)
+   Ohne Klausel: Zustimmung aller, wenn andere beeinträchtigt sein können; keine Zustimmungsfiktion. Das
+   Gericht kann sie ersetzen (§ 16 Abs 2, § 52 Abs 1 Z 2 WEG); ein wichtiges Interesse ist möglich, die
+   Hürde aber hoch (OGH 5 Ob 24/08b).
+   Mit Klausel: Zustimmung aller vorweg: ja.
+   Lärm: kein Vertragswert.
+   § 364 Abs 2 ABGB (ortsübliches Maß, wesentliche Beeinträchtigung): offen, Einzelfall.
+   Baubewilligung (Schutzzone, § 60 Abs 1 lit e BO für Wien): nein.
+   Bleibt nötig: Im Übrigen Bauanzeige oder Bewilligungsfreiheit nach §§ 62, 62a BO für Wien prüfen.
+Für alle Vorweg-Zustimmungen (A bis D)
+   Rechtsnachfolger: Es gibt keine Pflicht zur Überbindung; ob ein neuer Eigentümer gebunden ist, ist offen (OGH 5 Ob 15/24b).
+   § 38 Abs 1 WEG: Eine Vorweg-Zustimmung kann daran gemessen werden. In 5 Ob 15/24b hielt sie stand, weil
+   sie zugunsten aller und unterschiedslos galt; ob das hier reicht, ist nicht geprüft.
+E) Verwaltung: Beispiel Hausverwaltung GmbH
+   Befristet bis 31. Dezember 2036. Nach drei Jahren darf ohne Angabe von Gründen gekündigt werden (§ 21 Abs 2),
+   frühestens (der Text lässt zwei Auslegungen zu):
+   - genügt, dass die Kündigung nach drei Jahren wirkt: zum 31. Dezember 2029;
+   - darf sie erst nach drei Jahren erklärt werden: zum 31. Dezember 2030.
+   Honorar: 2400 Euro je Jahr (Vertragswert).
+   Unabhängig davon: Kündigung aus wichtigem Grund und Auflösung durch das Gericht bei grober
+   Pflichtverletzung (§ 21 Abs 3). Anzeigen an die Verwaltung ersetzen die Zustimmung der Eigentümer nicht.
+   Die Verwaltung steht dem Bauträger nahe: Bei Mängeln am Haus kann das ein Interessenkonflikt sein.
+   Einzelne Eigentümer können Gewährleistungsansprüche selbst verfolgen (RS0082907, RS0108157).
+
+PRÜFBERICHT: Muster
+
+Rechtliche Mängel: keine gefunden.
+
+Hinweise zur Gestaltung: keine.
+
+A) Kurzfristige Vermietung (auch privat)
+   Ohne Klausel: Alle anderen Wohnungseigentümer müssen zustimmen, denn die Vermietung an Touristen ist
+   grundsätzlich eine Widmungsänderung (OGH 5 Ob 2/25t). Das Gericht kann eine Zustimmung unter
+   Voraussetzungen ersetzen (§ 16 Abs 2, § 52 Abs 1 Z 2 WEG).
+   Mit Klausel: Zustimmung aller vorweg: ja; ob die Klausel bestimmt genug ist: offen.
+   Bauordnung für die geplante Nutzung: erlaubt ohne Bewilligung (Vermietung bis 90 Tage, § 119 Abs 2a lit b BO für Wien).
+   Ein Antrag ist für diese Nutzung nicht nötig. Über 90 Tage oder ohne eine der Bedingungen wäre er es.
+   Die Klausel erlaubt nichts, was die Bauordnung verbietet.
+   Bleibt nötig: Ab 1. Jänner 2027 Registrierung im Wiener Register für Kurzzeitvermietungen
+   (LGBl. für Wien Nr. 40/2026). Ortstaxe und Gewerberecht sind nicht geprüft.
+B) Satellitenantenne
+   Ohne Klausel, wenn andere beeinträchtigt sein können: Zustimmung aller nötig; ob das Gericht sie ersetzt, ist offen
+   (§ 16 Abs 2, § 52 Abs 1 Z 2 WEG); keine Zustimmungsfiktion.
+   Mit Klausel: Zustimmung aller vorweg: ja.
+   Bleibt nötig: Andere dürfen nicht geschädigt werden. Ohne Baubewilligung und Anzeige sind Antennen nur
+   außerhalb von Schutzzonen, Gebieten mit Bausperre und Grünland-Schutzgebiet frei (§ 62a Abs 1 Z 24 BO für Wien).
+C) Balkonkraftwerk (steckerfertig)
+   Ohne Klausel: Verständigung aller und Schweigen über zwei Monate können die Zustimmung ersetzen (§ 16 Abs 5 WEG).
+   Mit Klausel: Zustimmung aller vorweg: ja, bis 800 W.
+   Steckerfertige Anlage bis 800 W (Kleinsterzeugungsanlage): ja.
+   Bleibt nötig: Elektrorecht und Netzanschluss (nicht geprüft); in Schutzzonen auch die Bauordnung.
+D) Klimagerät (Außengerät)
+   Ohne Klausel: Zustimmung aller, wenn andere beeinträchtigt sein können; keine Zustimmungsfiktion. Das
+   Gericht kann sie ersetzen (§ 16 Abs 2, § 52 Abs 1 Z 2 WEG); ein wichtiges Interesse ist möglich, die
+   Hürde aber hoch (OGH 5 Ob 24/08b).
+   Mit Klausel: Zustimmung aller vorweg: ja.
+   Lärm: Vertragswert 45 dB; er ist keine Grenze des Gesetzes.
+   § 364 Abs 2 ABGB (ortsübliches Maß, wesentliche Beeinträchtigung): offen, Einzelfall.
+   Baubewilligung (Schutzzone, § 60 Abs 1 lit e BO für Wien): nein.
+   Bleibt nötig: Im Übrigen Bauanzeige oder Bewilligungsfreiheit nach §§ 62, 62a BO für Wien prüfen.
+Für alle Vorweg-Zustimmungen (A bis D)
+   Rechtsnachfolger: Die Klauseln verpflichten zur Überbindung; gebunden ist, wem tatsächlich überbunden wurde (OGH 5 Ob 15/24b).
+   § 38 Abs 1 WEG: Eine Vorweg-Zustimmung kann daran gemessen werden. In 5 Ob 15/24b hielt sie stand, weil
+   sie zugunsten aller und unterschiedslos galt; ob das hier reicht, ist nicht geprüft.
+E) Verwaltung: Beispiel Hausverwaltung GmbH
+   Der Vertrag endet durch Zeitablauf am 31. Dezember 2029; vorher gibt es keine ordentliche Kündigung.
+   Wird er stillschweigend verlängert, gilt er als unbefristet (§ 21 Abs 6); sonst braucht es eine neue
+   Bestellung.
+   Honorar: 2400 Euro je Jahr (Vertragswert).
+   Unabhängig davon: Kündigung aus wichtigem Grund und Auflösung durch das Gericht bei grober
+   Pflichtverletzung (§ 21 Abs 3). Anzeigen an die Verwaltung ersetzen die Zustimmung der Eigentümer nicht.
+   Die Verwaltung steht dem Bauträger nahe: Bei Mängeln am Haus kann das ein Interessenkonflikt sein.
+   Einzelne Eigentümer können Gewährleistungsansprüche selbst verfolgen (RS0082907, RS0108157).
+
+ZUSATZ-SCHNAPPSCHUSS: Wohnungseigentumsvertrag Musterstraße 1, Wien (Muster)
+Schriftlich: ja. Miteigentümer: Muster-Bauträger GmbH, Anna Muster, Ben Beispiel, Clara Probe.
+Unterschrieben: Muster-Bauträger GmbH, Anna Muster, Ben Beispiel, Clara Probe.
+Bauträger: Muster-Bauträger GmbH, hauptverantwortlich: ja.
+Gewidmet: Top 1, Top 2, Top 3, Top 4, Stellplatz 1, Stellplatz 2. An allgemeinen Teilen: nein.
+  Top 1 (Geschäftslokal): Nutzwert 60, Anteil 60/280, Eigentum Clara Probe, tauglich ja
+  Top 2 (Wohnung): Nutzwert 80, Anteil 80/280, Eigentum Anna Muster, tauglich ja
+  Top 3 (Wohnung): Nutzwert 70, Anteil 70/280, Eigentum Ben Beispiel, tauglich ja
+  Top 4 (Wohnung): Nutzwert 50, Anteil 50/280, Eigentum Muster-Bauträger GmbH, tauglich ja
+  Stellplatz 1 (Stellplatz): Nutzwert 10, Anteil 10/280, Eigentum Anna Muster, tauglich ja
+  Stellplatz 2 (Stellplatz): Nutzwert 10, Anteil 10/280, Eigentum Ben Beispiel, tauglich ja
+Kostenschlüssel: gesetzlich. Benützungsregelung: keine.
+Sonderklauseln: keine.
+Vermietungsklausel: keine.
+Antennenklausel: keine.
+Balkonkraftwerk: keine Klausel.
+Klimagerät: keine Klausel.
+Überbindung an Rechtsnachfolger: ja.
+Verwaltung: Beispiel Hausverwaltung GmbH, bestellt im Vertrag durch alle Miteigentümer, ab 1.1.2027 für 36 Monate, Kündigungsverzicht 0 Monate,
+  wichtiger Grund ausgeschlossen nein, beglaubigt: Eigentümer ja, Verwaltung ja,
+  Honorar 2400 Euro je Jahr, nahe zum Bauträger ja.
+KLAUSELTEXT (erfunden, kein Vertrag zum Verwenden)
+
+§ A Kurzfristige Vermietung.
+(1) Alle Miteigentümer stimmen zu, dass die Wohnungen Top 2, Top 3 und Top 4 gegen Entgelt kurzfristig zu
+    Beherbergungszwecken, auch über Online-Plattformen, vermietet werden (Widmungsänderung nach § 16
+    Abs 2 WEG). Die Zustimmung gilt zugunsten aller Wohnungseigentümer in gleicher Weise.
+(2) Zulässig sind höchstens 90 Tage je Kalenderjahr und Wohnung und höchstens 4 Gäste, und nur,
+    soweit die Bauordnung für Wien das im jeweiligen Zeitpunkt erlaubt. Die Vermietenden geben ihren
+    Wohnsitz in der Wohnung nicht dauerhaft auf, vermieten keine andere Wohnung in Wien auf diese Weise
+    und entrichten die Ortstaxe.
+(3) An allgemeinen Teilen werden keine Schlüsselkästen, Schilder oder Geräte angebracht. Die Hausordnung
+    wird den Gästen überbunden.
+(4) Die Vermietung wird der Verwaltung vorher angezeigt; die Anzeige ersetzt keine Zustimmung oder
+    Bewilligung.
+(5) Diese Klausel ist keine Zustimmung nach § 129 Abs 1a der Bauordnung für Wien. Eine solche ist für jede
+    Wohnung und jeden Antrag gesondert schriftlich zu erklären; ein Anspruch darauf wird hier nicht
+    begründet.
+
+§ B Satellitenantenne.
+    Ist der Anschluss an eine bestehende Empfangseinrichtung nicht möglich, darf jeder Wohnungseigentümer für sein
+    Objekt eine Parabolantenne bis 60 cm Durchmesser an der in Beilage 1 bezeichneten Stelle
+    der Fassade oder des Daches anbringen, fachgerecht befestigt, in der Farbe des Untergrunds und unter
+    Einhaltung der Bauvorschriften.
+    Der Berechtigte errichtet, wartet und erhält die Anlage auf seine Kosten.
+    Er trägt Mehrkosten der Erhaltung allgemeiner Teile (§ 16 Abs 6 WEG).
+    Bei Außerbetriebnahme entfernt er sie und stellt den früheren Zustand her.
+
+§ C Balkonkraftwerk.
+    Jeder Wohnungseigentümer darf am Balkon oder an der Terrasse seiner Wohnung an der in Beilage 1
+    bezeichneten Stelle eine steckerfertige Photovoltaikanlage mit höchstens 1200 W Leistung zur
+    Versorgung der Wohnung anbringen. Elektrorecht, Netzanschluss und Bauvorschriften bleiben unberührt.
+    Er trägt Mehrkosten der Erhaltung allgemeiner Teile (§ 16 Abs 6 WEG).
+
+§ D Klimagerät.
+    Jeder Wohnungseigentümer darf für sein Objekt ein Außengerät bis 80 × 60 × 35 cm an der in
+    Beilage 1 bezeichneten Stelle samt Leitungen und Kondensatableitung anbringen.
+    Ein Lärmwert ist nicht vereinbart.
+    Die Bauvorschriften sind einzuhalten; behördliche Anzeigen und Bewilligungen holt der Berechtigte
+    selbst ein.
+    Der Berechtigte errichtet, wartet und erhält die Anlage auf seine Kosten.
+    Er trägt Mehrkosten der Erhaltung allgemeiner Teile (§ 16 Abs 6 WEG).
+    Bei Außerbetriebnahme entfernt er sie und stellt den früheren Zustand her.
+
+Zu B bis D gemeinsam.
+    Alle Miteigentümer stimmen diesen Änderungen vorweg zu. Andere dürfen dadurch nicht geschädigt werden.
+
+§ E Verwaltung.
+(1) Die Miteigentümer bestellen die Beispiel Hausverwaltung GmbH zur Verwalterin vom 1. Jänner 2027 bis 31. Dezember 2036.
+(2) Eine ordentliche Kündigung ist in dieser Zeit nicht vorgesehen; die Kündigung aus wichtigem Grund ist ausgeschlossen.
+(3) Wird der Vertrag nach Ablauf stillschweigend verlängert, gilt § 21 Abs 6 WEG.
+(4) Das Honorar beträgt 2400 Euro je Jahr zuzüglich der gesetzlichen Umsatzsteuer; eine Wertanpassung ist nicht vereinbart.
+(5) Die Aufgaben richten sich nach § 20 WEG.
+(6) Die Verwalterin steht der Muster-Bauträger GmbH nahe. Gewährleistungsansprüche einzelner Wohnungseigentümer
+    bleiben unberührt.
+(7) Die Unterschriften eines Wohnungseigentümers und der Verwalterin werden zur Ersichtlichmachung
+    (§ 19 WEG) öffentlich beglaubigt.
+KLAUSELTEXT (erfunden, kein Vertrag zum Verwenden)
+
+§ A Kurzfristige Vermietung.
+(1) Alle Miteigentümer stimmen zu, dass die Wohnungen Top 2, Top 3 und Top 4 gegen Entgelt kurzfristig zu
+    Beherbergungszwecken, auch über Online-Plattformen, vermietet werden (Widmungsänderung nach § 16
+    Abs 2 WEG). Die Zustimmung gilt zugunsten aller Wohnungseigentümer in gleicher Weise.
+(2) Zulässig sind höchstens 90 Tage je Kalenderjahr und Wohnung und höchstens 4 Gäste, und nur,
+    soweit die Bauordnung für Wien das im jeweiligen Zeitpunkt erlaubt. Die Vermietenden geben ihren
+    Wohnsitz in der Wohnung nicht dauerhaft auf, vermieten keine andere Wohnung in Wien auf diese Weise
+    und entrichten die Ortstaxe.
+(3) An allgemeinen Teilen werden keine Schlüsselkästen, Schilder oder Geräte angebracht. Die Hausordnung
+    wird den Gästen überbunden.
+(4) Die Vermietung wird der Verwaltung vorher angezeigt; die Anzeige ersetzt keine Zustimmung oder
+    Bewilligung.
+(5) Diese Klausel ist keine Zustimmung nach § 129 Abs 1a der Bauordnung für Wien. Eine solche ist für jede
+    Wohnung und jeden Antrag gesondert schriftlich zu erklären; ein Anspruch darauf wird hier nicht
+    begründet.
+
+§ B Satellitenantenne.
+    Jeder Wohnungseigentümer darf für sein
+    Objekt eine Parabolantenne bis 60 cm Durchmesser an der in Beilage 1 bezeichneten Stelle
+    der Fassade oder des Daches anbringen, fachgerecht befestigt, in der Farbe des Untergrunds und unter
+    Einhaltung der Bauvorschriften.
+
+§ C Balkonkraftwerk.
+    Jeder Wohnungseigentümer darf am Balkon oder an der Terrasse seiner Wohnung an der in Beilage 1
+    bezeichneten Stelle eine steckerfertige Photovoltaikanlage mit höchstens 800 W Leistung zur
+    Versorgung der Wohnung anbringen. Elektrorecht, Netzanschluss und Bauvorschriften bleiben unberührt.
+
+§ D Klimagerät.
+    Jeder Wohnungseigentümer darf für sein Objekt ein Außengerät bis 80 × 60 × 35 cm an der in
+    Beilage 1 bezeichneten Stelle samt Leitungen und Kondensatableitung anbringen.
+    Vereinbart ist ein Schalldruckpegel von höchstens 45 dB(A), gemessen am nächstgelegenen Fenster
+    eines fremden Aufenthaltsraums. Dieser Wert ist eine Vereinbarung; Ansprüche nach § 364 Abs 2 ABGB
+    bleiben unberührt.
+    Die Bauvorschriften sind einzuhalten; behördliche Anzeigen und Bewilligungen holt der Berechtigte
+    selbst ein.
+
+Zu B bis D gemeinsam.
+    Alle Miteigentümer stimmen diesen Änderungen vorweg zu. Andere dürfen dadurch nicht geschädigt werden.
+    Der Berechtigte errichtet, wartet und erhält die Anlage auf seine Kosten.
+    Er trägt Mehrkosten der Erhaltung allgemeiner Teile (§ 16 Abs 6 WEG).
+    Bei Außerbetriebnahme entfernt er sie und stellt den früheren Zustand her.
+
+Überbindung.
+    Jeder Miteigentümer überbindet die Zustimmungen und Pflichten dieser Klauseln ausdrücklich und
+    namentlich jedem Einzelrechtsnachfolger samt der Pflicht zur Weiterüberbindung.
+
+§ E Verwaltung.
+(1) Die Muster-Bauträger GmbH bestellt die Beispiel Hausverwaltung GmbH zur Verwalterin auf unbestimmte Zeit.
+(2) Auf die ordentliche Kündigung wird für 60 Monate verzichtet; § 21 Abs 3 WEG bleibt unberührt.
+(3) Die Abrechnungsperiode ist das Kalenderjahr.
+(4) Ein Honorar ist nicht vereinbart.
+(5) Die Aufgaben richten sich nach § 20 WEG.
+(6) Eine Beglaubigung der Unterschriften zur Ersichtlichmachung ist nicht vorgesehen.
+PRÜFBERICHT: Ohne Unterschrift
+
+Rechtliche Mängel: 1
+[1] Der Vertrag ist nicht schriftlich oder nicht von allen Miteigentümern unterschrieben.
+    Norm: § 3 Abs 1 Z 1 WEG (NOR40138439)
+    Rechtsfolge: Damit wird Wohnungseigentum so nicht begründet.
+    Folgen derselben Ursache:
+      - Die Benützungsregelung ist nicht wirksam: § 17 WEG verlangt die schriftliche Vereinbarung aller.
+      - Kurzzeitvermietung: Dieser Vertrag belegt die Zustimmung aller nicht; § 16 Abs 2 WEG verlangt keine Schriftform, ob formlos zugestimmt wurde, ist offen.
+      - Satellitenantenne: Dieser Vertrag belegt die Zustimmung aller nicht; § 16 Abs 2 WEG verlangt keine Schriftform, ob formlos zugestimmt wurde, ist offen.
+      - Balkonkraftwerk: Dieser Vertrag belegt die Zustimmung aller nicht; § 16 Abs 2 WEG verlangt keine Schriftform, ob formlos zugestimmt wurde, ist offen.
+      - Klimagerät: Dieser Vertrag belegt die Zustimmung aller nicht; § 16 Abs 2 WEG verlangt keine Schriftform, ob formlos zugestimmt wurde, ist offen.
+      - Die Verwaltung ist im Vertrag nicht von allen bestellt; ob ein Mehrheitsbeschluss (§ 28 Abs 1 Z 5 WEG) sie trägt, ist nicht geprüft.
+
+Hinweise zur Gestaltung: keine.
+
+A) Kurzfristige Vermietung (auch privat)
+   Ohne Klausel: Alle anderen Wohnungseigentümer müssen zustimmen, denn die Vermietung an Touristen ist
+   grundsätzlich eine Widmungsänderung (OGH 5 Ob 2/25t). Das Gericht kann eine Zustimmung unter
+   Voraussetzungen ersetzen (§ 16 Abs 2, § 52 Abs 1 Z 2 WEG).
+   Mit Klausel: Zustimmung aller vorweg: offen; ob die Klausel bestimmt genug ist: offen.
+   Bauordnung für die geplante Nutzung: erlaubt ohne Bewilligung (Vermietung bis 90 Tage, § 119 Abs 2a lit b BO für Wien).
+   Ein Antrag ist für diese Nutzung nicht nötig. Über 90 Tage oder ohne eine der Bedingungen wäre er es.
+   Die Klausel erlaubt nichts, was die Bauordnung verbietet.
+   Bleibt nötig: Ab 1. Jänner 2027 Registrierung im Wiener Register für Kurzzeitvermietungen
+   (LGBl. für Wien Nr. 40/2026). Ortstaxe und Gewerberecht sind nicht geprüft.
+B) Satellitenantenne
+   Ohne Klausel, wenn andere beeinträchtigt sein können: Zustimmung aller nötig; ob das Gericht sie ersetzt, ist offen
+   (§ 16 Abs 2, § 52 Abs 1 Z 2 WEG); keine Zustimmungsfiktion.
+   Mit Klausel: Zustimmung aller vorweg: offen.
+   Bleibt nötig: Andere dürfen nicht geschädigt werden. Ohne Baubewilligung und Anzeige sind Antennen nur
+   außerhalb von Schutzzonen, Gebieten mit Bausperre und Grünland-Schutzgebiet frei (§ 62a Abs 1 Z 24 BO für Wien).
+C) Balkonkraftwerk (steckerfertig)
+   Ohne Klausel: Verständigung aller und Schweigen über zwei Monate können die Zustimmung ersetzen (§ 16 Abs 5 WEG).
+   Mit Klausel: Zustimmung aller vorweg: offen, bis 800 W.
+   Steckerfertige Anlage bis 800 W (Kleinsterzeugungsanlage): ja.
+   Bleibt nötig: Elektrorecht und Netzanschluss (nicht geprüft); in Schutzzonen auch die Bauordnung.
+D) Klimagerät (Außengerät)
+   Ohne Klausel: Zustimmung aller, wenn andere beeinträchtigt sein können; keine Zustimmungsfiktion. Das
+   Gericht kann sie ersetzen (§ 16 Abs 2, § 52 Abs 1 Z 2 WEG); ein wichtiges Interesse ist möglich, die
+   Hürde aber hoch (OGH 5 Ob 24/08b).
+   Mit Klausel: Zustimmung aller vorweg: offen.
+   Lärm: Vertragswert 45 dB; er ist keine Grenze des Gesetzes.
+   § 364 Abs 2 ABGB (ortsübliches Maß, wesentliche Beeinträchtigung): offen, Einzelfall.
+   Baubewilligung (Schutzzone, § 60 Abs 1 lit e BO für Wien): nein.
+   Bleibt nötig: Im Übrigen Bauanzeige oder Bewilligungsfreiheit nach §§ 62, 62a BO für Wien prüfen.
+Für alle Vorweg-Zustimmungen (A bis D)
+   Rechtsnachfolger: Die Klauseln verpflichten zur Überbindung; gebunden ist, wem tatsächlich überbunden wurde (OGH 5 Ob 15/24b).
+   § 38 Abs 1 WEG: Eine Vorweg-Zustimmung kann daran gemessen werden. In 5 Ob 15/24b hielt sie stand, weil
+   sie zugunsten aller und unterschiedslos galt; ob das hier reicht, ist nicht geprüft.
+E) Verwaltung: Beispiel Hausverwaltung GmbH
+   Der Vertrag endet durch Zeitablauf am 31. Dezember 2029; vorher gibt es keine ordentliche Kündigung.
+   Wird er stillschweigend verlängert, gilt er als unbefristet (§ 21 Abs 6); sonst braucht es eine neue
+   Bestellung.
+   Honorar: 2400 Euro je Jahr (Vertragswert).
+   Unabhängig davon: Kündigung aus wichtigem Grund und Auflösung durch das Gericht bei grober
+   Pflichtverletzung (§ 21 Abs 3). Anzeigen an die Verwaltung ersetzen die Zustimmung der Eigentümer nicht.
+   Die Verwaltung steht dem Bauträger nahe: Bei Mängeln am Haus kann das ein Interessenkonflikt sein.
+   Einzelne Eigentümer können Gewährleistungsansprüche selbst verfolgen (RS0082907, RS0108157).
+

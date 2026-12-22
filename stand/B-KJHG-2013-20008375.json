@@ -1,0 +1,91 @@
+{
+  "gesetzesnummer": "20008375",
+  "indizes": [
+    "61/04 Jugendfürsorge"
+  ],
+  "normen": [
+    {
+      "kurz": "B-KJHG 2013",
+      "gesetzesnummer": "20008375",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40218041",
+      "hash": "sha256:144a4784fcc39f785f5cc8ee52c1a6ce313575b9bd159f26e73b4e2b9d62640a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Mitteilung.lean",
+        "AustrianLawLean/Faelle/Kindeswohlmitteilung.lean",
+        "AustrianLawLean/Fragen/Kinderschutz.lean"
+      ],
+      "notiz": "Abs 1 bis 5 zitiert"
+    },
+    {
+      "kurz": "B-KJHG 2013",
+      "gesetzesnummer": "20008375",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40149674",
+      "hash": "sha256:e7df7a159a943e2b833e79f7dd5dbb17d7302c2f166290a1679c612df4276aad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Verfahren.lean",
+        "AustrianLawLean/Faelle/Kindeswohlmitteilung.lean"
+      ]
+    },
+    {
+      "kurz": "B-KJHG 2013",
+      "gesetzesnummer": "20008375",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40149676",
+      "hash": "sha256:8f93e3fe9a868578e1a9f5618dc1ec830bc017b4b71e069aecaf7387c851b149",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Verfahren.lean"
+      ]
+    },
+    {
+      "kurz": "B-KJHG 2013",
+      "gesetzesnummer": "20008375",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40149679",
+      "hash": "sha256:6069f6c758484a1b359257fd362a19db533cb3abf2d3c240c945e997d264c1c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-20",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Verfahren.lean"
+      ],
+      "notiz": "Abs 1 bis 3 zitiert"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "B-KJHG 2013 §37",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Mitteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KJHG 2013 §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Mitteilung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-KJHG 2013 §39",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/BKJHG/Verfahren.lean"
+      ]
+    }
+  ]
+}

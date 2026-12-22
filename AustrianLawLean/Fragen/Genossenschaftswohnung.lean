@@ -16,30 +16,33 @@ namespace AustrianLawLean.Fragen.Genossenschaftswohnung
 
 open WGG.Finanzierungsbeitrag in
 /-- **Frage:** Ich habe 2009 für meine Genossenschaftswohnung 14 000 Euro Finanzierungsbeitrag gezahlt.
-    Die Benützungsbewilligung wurde 2009 erteilt, ich ziehe 2026 aus (17 Jahre später). Wie viel bekomme
+    Die Benützungsbewilligung wurde 2009 erteilt und das Haus 2009 bezogen, ich ziehe 2026 aus (17 Jahre später). Wie viel bekomme
     ich zurück? **Antwort:** 11 620 Euro: Der Beitrag wird mit 1 vH pro Jahr ab Benützungsbewilligung
     abgeschrieben, also 2380 Euro (§ 17 Abs 1 und 4 WGG). Ausgezahlt wird binnen acht Wochen nach der
-    Räumung (§ 17 Abs 3 WGG). -/
+    Räumung (§ 17 Abs 3 WGG). Wäre das Haus vor dem 1. Juli 2000 bezogen worden, würde anders gerechnet. -/
 theorem frage_rueckzahlung_17_jahre :
-    anspruch 2009 1400000 17 = .betrag 1162000 := by
-  decide
+    anspruch 2009 (some ⟨2009, 1, 1⟩) 1400000 17 = .betrag 1162000 := by
+  decide +kernel
 
 open WGG.Finanzierungsbeitrag in
 /-- **Frage:** Mein Haus wurde 1954 bezogen und die Benützungsbewilligung ist von 1954. Bekomme ich meinen
-    Baukostenbeitrag nach § 17 WGG zurück? **Antwort:** Nein, für Baulichkeiten mit Benützungsbewilligung
-    vor dem 1. Jänner 1955 gelten § 17 Abs 1 und 2 WGG nicht (§ 17 Abs 5 WGG). -/
+    Baukostenbeitrag zurück? **Antwort:** Offen: § 17 Abs 1 und 2 WGG gelten für Baulichkeiten mit Benützungsbewilligung
+    vor dem 1. Jänner 1955 nicht (§ 17 Abs 5 WGG). Für Häuser, die vor dem 1. Juli 2000 bezogen wurden, ordnet § 39 Abs 27 WGG eine
+    eigene Rückzahlung „abweichend von § 17 Abs. 1“ an und sagt nicht, ob sie auch die nach Abs 5 ausgenommenen Häuser erfasst. -/
 theorem frage_vor_1955 :
-    anspruch 1954 1400000 70 = .geltenNicht := by
-  decide
+    anspruch 1954 (some ⟨1954, 6, 1⟩) 1400000 70 = .offen := by
+  decide +kernel
 
 open WGG.Finanzierungsbeitrag in
-/-- **Frage:** Ich ziehe aus und mein Nachmieter soll mir 12 000 Euro für den alten Finanzierungsbeitrag
+/-- **Frage:** Haus 2009 bewilligt und bezogen. Ich ziehe aus und mein Nachmieter soll mir 12 000 Euro für den alten Finanzierungsbeitrag
     zahlen, obwohl ich nach der Abschreibung nur 11 620 Euro zurückbekäme. Darf die Genossenschaft das vom
     Nachmieter verlangen? **Antwort:** Nein, vom Nachfolgemieter darf neben dem Entgelt höchstens „der
-    Betrag gemäß Abs. 1“ verlangt werden, das sind die 11 620 Euro (§ 17 Abs 2 WGG). -/
+    Betrag gemäß Abs. 1“ verlangt werden, das sind die 11 620 Euro (§ 17 Abs 2 WGG). Für Häuser, die vor dem 1. Juli 2000
+    bezogen wurden, gilt das so nicht. -/
 theorem frage_nachmieter :
-    nachfolgerForderungOk 1200000 1400000 17 = false ∧ nachfolgerForderungOk 1162000 1400000 17 = true := by
-  decide
+    nachfolgerForderungOk 2009 (some ⟨2009, 1, 1⟩) 1200000 1400000 17 = .nein ∧
+    nachfolgerForderungOk 2009 (some ⟨2009, 1, 1⟩) 1162000 1400000 17 = .ja := by
+  decide +kernel
 
 /-! ## Entgelt -/
 
@@ -93,12 +96,15 @@ open WGG.Eigentum in
     Staatsbürger. Das Haus wurde vor 35 Jahren erstmals bezogen. Habe ich noch den Anspruch nach § 15c lit a WGG? **Antwort:** Nein, bei
     Verträgen ab dem 1. August 2019 besteht er nur bis zum Ablauf des 30. Jahres nach Erstbezug. Es bleibt ein Anspruch aus einem
     verbindlichen Angebot der Genossenschaft (lit b), wenn sie eines legt. (Bei einem Vertrag vor dem 1. August 2019 gäbe es die Grenze
-    von 30 Jahren nicht.) -/
+    von 30 Jahren nicht.) Angenommen ist, dass die Förderung 2008 zugesichert wurde und die Grundkosten nicht zum überwiegenden Teil in
+    den ersten Jahren neben dem Entgelt eingehoben wurden (§ 39 Abs 21a WGG). -/
 theorem frage_nach_30_jahren :
     let o := { beispielObjekt with anlass := .spaetereUeberlassungGrundkosten }
     let u := { beispielUebertragung with monateSeitErstbezug := 420 }
-    anspruch ⟨2021, 1, 1⟩ u o false .ja = ⟨.nein, .nein⟩ ∧ anspruch ⟨2021, 1, 1⟩ u o true .ja = ⟨.nein, .ja⟩ ∧
-    anspruch ⟨2018, 1, 1⟩ u o false .ja = ⟨.ja, .nein⟩ := by
+    let g : Option Grundlagen.Datum := some ⟨2008, 1, 1⟩
+    let k : Option (Nat × Nat) := some (1000, 0)
+    anspruch ⟨2021, 1, 1⟩ u o false .ja g k = ⟨.nein, .nein⟩ ∧ anspruch ⟨2021, 1, 1⟩ u o true .ja g k = ⟨.nein, .ja⟩ ∧
+    anspruch ⟨2018, 1, 1⟩ u o false .ja g k = ⟨.ja, .nein⟩ := by
   decide +kernel
 
 /-! ## Befristung -/

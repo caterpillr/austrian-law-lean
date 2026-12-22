@@ -112,7 +112,9 @@ def rueckforderungsberechtigt (mieterBeiFaelligkeit : Bool) : Wertung := if miet
     Lesart zu `wieDezember1993`: Ein ab 1994 eingehobener Betrag ist nicht rückzahlbar, soweit er dem für Dezember 1993 zulässigen
     Rückstellungsbetrag (Satz 2) oder dem nach § 14 Abs 2 bis 5 vereinbarten oder festgesetzten Erhöhungsbeitrag während des
     Erhöhungszeitraums (Satz 3) entspricht. Gegenlesart: Die Sätze 2 und 3 ordnen nur die Überleitung der Einhebung an und lassen
-    spätere Einhebungen beim Rückzahlungsrecht des § 14d. Ob der Betrag dazu gehört, ist Eingabe. -/
+    spätere Einhebungen beim Rückzahlungsrecht des § 14d. Ob der Betrag dazu gehört, ist Eingabe.
+
+    @key p39/abs19/satz1 p39/abs19/satz2 p39/abs19/satz3 -/
 def rueckzahlbar39Abs19 (angerechnetAm : Datum) (wieDezember1993 : Bool) : Wertung :=
   if Datum.le angerechnetAm ⟨1993, 12, 31⟩ || wieDezember1993 then .nein else .offen
 

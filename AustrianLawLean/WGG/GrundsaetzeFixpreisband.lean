@@ -137,7 +137,9 @@ structure Grenzbetraege4b where
 def untergrenze4b (g : Grenzbetraege4b) : Nat := g.grunderwerb + g.aufwandsAbgeltung + g.finanzierung + g.baukosten13Abs2
 
 /-- § 23 Abs 4b Satz 2 mit § 39 Abs 30 lit a: die Obergrenze; nach Abs 30 lit a berechnet die Bauvereinigung bei einem Fixpreis, der nicht
-    aus Anlass der erstmaligen Überlassung ermittelt wird, ohne Pauschalsatz. -/
+    aus Anlass der erstmaligen Überlassung ermittelt wird, ohne Pauschalsatz.
+
+    @key p39/abs30/lita -/
 def obergrenze4b (g : Grenzbetraege4b) (erstmaligeUeberlassung : Bool) : Nat :=
   g.grundkosten13Abs1 + g.baukosten13Abs1 + g.ruecklagen13Abs1 + (if erstmaligeUeberlassung then g.pauschalsatz else 0)
 
@@ -162,7 +164,9 @@ def bandlage4b (g : Grenzbetraege4b) (erstmaligeUeberlassung : Bool) (preisCent 
 /-- § 39 Abs 30: Ist § 23 Abs 4c auf eine Fixpreisermittlung ausgehend von § 15a anzuwenden? Außerhalb der Fälle des § 15c lit b entscheidet
     lit a allein (erstmalige Überlassung: ja). In diesen Fällen verlangt lit b dazu ein verbindliches Anbot vor Ablauf von 20 Jahren; ob dort
     eines der beiden Merkmale genügt, sagt der Text nicht (kein Bindewort). Ohne erstmalige Überlassung ‚kann‘ die Bauvereinigung nach lit a
-    ohne Pauschalsatz rechnen; das schließt Abs 4c nicht ausdrücklich aus (offen). -/
+    ohne Pauschalsatz rechnen; das schließt Abs 4c nicht ausdrücklich aus (offen).
+
+    @key p39/abs30/satz1 p39/abs30/litb -/
 def abs4cNachAbs30 (erstmaligeUeberlassung fall15cLitB anbotVor20Jahren : Bool) : Wertung :=
   if erstmaligeUeberlassung && (!fall15cLitB || anbotVor20Jahren) then .ja else .offen
 

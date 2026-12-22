@@ -144,7 +144,9 @@ def mitteilungErmaechtigt24a (beiVollziehungErmittelt : Bool) (begruendetBedenke
 
 /-! ## § 26 mit § 39 Abs 4 und 37: welche Regel gilt -/
 
-/-- § 39 Abs 4: Verträge der in § 39 Abs 1 genannten Bauvereinigungen aus der Zeit vor dem 1. Jänner 1979 berühren die §§ 25 und 26 nicht. -/
+/-- § 39 Abs 4: Verträge der in § 39 Abs 1 genannten Bauvereinigungen aus der Zeit vor dem 1. Jänner 1979 berühren die §§ 25 und 26 nicht.
+
+    @key p39/abs4 -/
 def unberuehrtNach39Abs4 (bauvereinigungNach39Abs1 : Bool) (abschluss : Datum) : Bool :=
   bauvereinigungNach39Abs1 && Datum.lt abschluss ⟨1979, 1, 1⟩
 
@@ -160,7 +162,7 @@ inductive Regime26 where
     idF BGBl I Nr 85/2019 (1. August 2019, RIS-Metadaten `NOR40216891`) geschlossener folgt weiter § 26 idF BGBl I Nr 69/2018 (nicht
     gerechnet).
 
-    @key p26/t1/satz2 -/
+    @key p26/t1/satz2 p39/abs37/satz4 -/
 def regime26 (umgestellt bauvereinigungNach39Abs1 : Bool) (abschluss : Datum) : Regime26 :=
   if umgestellt then .geltendeFassung
   else if unberuehrtNach39Abs4 bauvereinigungNach39Abs1 abschluss then .nichtBeruehrt

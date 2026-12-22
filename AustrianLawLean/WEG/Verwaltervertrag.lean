@@ -27,6 +27,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 22. Dezember 2026, Justiz (RIS), mit Text, erste 10 Treffer: § 19 (18), § 21 (25). Nicht abgefragt: VwGH und VfGH. Gelesen und gerechnet:
 
 * RS0123757 (§ 19): »Offenkundig der Rechtslage widersprechende Bestellvorgänge verhindern auch nach der neuen Rechtslage die Ersichtlichmachung im Grundbuch«.
+* RS0013769 (§ 19, erste Entscheidung 1 Ob 604/80 noch zum ABGB und zum WEG 1975, zuletzt 5 Ob 5/08h): »Nach herrschender Ansicht kann die Bestellung des Verwalters auch vertraglich durch alle einzelnen Miteigentümer, insbes. auch schon in der Gründungsphase der Wohnungseigentumsgemeinschaft, erfolgen.« (im Modell nicht gerechnet; verwendet von der Prüfung Wohnungseigentumsvertrag).
 * RS0125809 (§ 21): »Der wirksame Beschluss der Eigentümergemeinschaft auf Kündigung des Verwaltungsvertrags ist als Maßnahme der ordentlichen Verwaltung sofort vollziehbar«.
 * RS0125756 (§ 19): »Ab der Bestellung eines neuen Hausverwalters hat sich der frühere Verwalter jeglicher Tätigkeit zu enthalten.«
 * RS0118530 (§ 21 Abs 3, zu § 13a WEG 1975): »setzt grundsätzlich dessen vorherige Bestellung voraus.«
@@ -76,7 +77,7 @@ Nicht übernommen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 19, 21 WEG 2002, OGH RS0123757, RS0125809, RS0125756, RS0083249 | `ersichtlichmachung_verwalter_beispiele`, `Verwaltervertrag.frist_beispiele`, `Verwaltervertrag.kuendigung_beispiele`, `Verwaltervertrag.loeschung_beispiele`, `Verwaltervertrag.verlaengerung_beispiele`
+-- Modultabelle: §§ 19, 21 WEG 2002, OGH RS0123757, RS0013769, RS0125809, RS0125756, RS0083249 | `ersichtlichmachung_verwalter_beispiele`, `Verwaltervertrag.frist_beispiele`, `Verwaltervertrag.kuendigung_beispiele`, `Verwaltervertrag.loeschung_beispiele`, `Verwaltervertrag.verlaengerung_beispiele`
 
 namespace AustrianLawLean.WEG.Verwaltervertrag
 

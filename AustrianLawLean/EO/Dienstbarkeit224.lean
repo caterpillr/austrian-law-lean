@@ -127,7 +127,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text: § 224 (42 Treffer, nur die er
 * **‚wird diesem ausgefolgt‘ (§ 225 Abs 1 Satz 3):** als Anrechnung auf das Meistbot gelesen (Feld uebernommen, `last225`).
 * **Ausgedinge in § 227 Abs 1:** ‚mit Ausnahme der Ausgedinge‘ zusammen mit § 226 Abs 2 (Ergänzung zur ‚unverkürzten Aufrechthaltung‘): `ausgeschlossen`.
 * **‚nicht überwiesenes‘ Bestandrecht (§ 227 Abs 2):** ‚Das Gleiche gilt‘ spricht für ‚nicht voll gedeckt‘ wie in Abs 1; ob ein unteilbares Bestandrecht bei Teildeckung überwiesen ist, entscheidet der Text aber nicht (§ 200 Abs 1 Satz 2): Lesart `Lasten200.Teildeckung200` wie in `Lasten200.bestand200` (`bestand227`).
-* **Rechtfertigungsfrist (§ 228):** Länge und Beginn bestimmt das Grundbuchsrecht (rechnerisches Ende als Eingabe); die Verschiebung an freien Tagen ist offen (`fristEnde228`, Rahmen `Bewilligung7.rahmen7`). Der Tag der Tagsatzung zählt (‚spätestens bei‘).
+* **Rechtfertigungsfrist (§ 228):** Länge und Beginn bestimmt das Grundbuchsrecht (rechnerisches Ende als Eingabe); ein Ende an einem Samstag, Sonntag oder Feiertag rückt nach Art 5 EuFrÜb auf den nächsten Werktag (OGH RS0060996 zum Grundbuch, Wortlaut in `Grundlagen.Fristende`), am Karfreitag bleibt das offen (`fristEnde228`, `Fristart78.Art78.materiell`). Der Tag der Tagsatzung zählt (‚spätestens bei‘).
 * **Ergänzungsbeträge (§ 226 Abs 2):** je Zeitraum Leistung minus Zinsen, höchstens das vorhandene Kapital (`ergaenzung226_grenzen`).
 
 ## Befunde
@@ -343,10 +343,10 @@ def bestand227 (t : Lasten200.Teildeckung200) (ohneAnrechnung : Ausgang) (wert d
 
 /-! ## Bücherliche Vormerkungen (§ 228) -/
 
-/-- **§ 228 (Fristende):** Wann endet die Frist für die Einleitung des Rechtfertigungsverfahrens (rechnerisches Ende als Eingabe; die Frist bestimmt das Grundbuchsrecht)? Ob ein Ende an einem Samstag, Sonntag oder Feiertag verschoben wird, sagt § 228 nicht: offener Rahmen `Bewilligung7.rahmen7` zwischen keiner Verschiebung und der Regel `Grundlagen.Fristende.Regel.zpo126` (wie `Einstellung128`).
+/-- **§ 228 (Fristende):** Wann endet die Frist für die Einleitung des Rechtfertigungsverfahrens (rechnerisches Ende als Eingabe; die Frist bestimmt das Grundbuchsrecht)? Ob ein Ende an einem Samstag, Sonntag oder Feiertag verschoben wird, sagt § 228 nicht. In Grundbuchssachen gilt § 126 Abs 2 ZPO nicht, wohl aber Art 5 EuFrÜb (OGH RS0060996, Wortlaut in `Grundlagen.Fristende`), darum materielle Frist (`Fristart78.Art78.materiell`): Ein Ende an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag bleibt das offen.
     * @key p228 -/
 def fristEnde228 (k : Fristkalender) (rechnerisch : KalenderTag) : Ende :=
-  Bewilligung7.rahmen7 .keine .zpo126 k rechnerisch.val.toTag
+  Fristart78.ende78 .materiell k rechnerisch.val.toTag
 
 /-- **§ 228 (je Sicht):** Ist die bücherliche Vormerkung bei der Verteilung zu berücksichtigen? ‚nur dann …, wenn spätestens bei der letzten Verteilungstagsatzung nachgewiesen wird, dass das Verfahren zur Rechtfertigung der Vormerkung sich im Zuge befindet‘ (Tag des Nachweises; der Tag der Tagsatzung zählt) ‚oder wenn zu dieser Zeit die Frist für die Einleitung dieses Verfahrens noch nicht abgelaufen ist‘ (Fristende, etwa `fristEnde228`): notwendige Bedingung; erfüllt sagt § 228 nichts weiter (‚nicht geregelt‘), fehlt sie `ausgeschlossen`. Nach der **Rechtsprechung** ist ein für Abgaben vorgemerktes Pfandrecht (Tatsache), für das eine Rechtfertigung durch Klage nicht in Betracht kommt, stets zu berücksichtigen (OGH RS0119796: `besteht`, behandelt nach `forderung228`).
     * @key p228 -/
@@ -533,16 +533,23 @@ theorem bestand200_und_227 (t : Lasten200.Teildeckung200) (o : Ausgang) (w d : N
   cases h : Lasten200.gedeckt200 t w d <;> cases o <;>
     simp [Lasten200.bestand200, bestand227, h, ABGB.BestandAufhebung.lage1121]
 
-/-- **§ 228, Fristende am Feiertag:** Rechnerisches Ende der Rechtfertigungsfrist am Dienstag, 8. 12. 2026 (Feiertag): Rahmen vom 8. bis 9. 12. Letzte Tagsatzung am 8. 12. ohne Nachweis: die Frist läuft noch (‚nicht geregelt‘); am 9. 12.: `offen`; am 10. 12.: nicht zu berücksichtigen. Nachweis am 10. 12. bei Tagsatzung am 10. 12.: rechtzeitig; Nachweis am 11. 12.: zu spät. -/
+/-- **§ 228, Fristende am Feiertag:** Rechnerisches Ende der Rechtfertigungsfrist am Dienstag, 8. 12. 2026 (Feiertag): Die Frist endet am 9. 12. Letzte Tagsatzung am 8. oder 9. 12. ohne Nachweis: die Frist läuft noch (‚nicht geregelt‘); am 10. 12.: nicht zu berücksichtigen. Nachweis am 10. 12. bei Tagsatzung am 10. 12.: rechtzeitig; Nachweis am 11. 12.: zu spät. -/
 theorem beruecksichtigung228_feiertag :
-    fristEnde228 kalender2026 (kt 2026 12 8) = .offen (kt 2026 12 8).val.toTag (kt 2026 12 9).val.toTag ∧
+    fristEnde228 kalender2026 (kt 2026 12 8) = .am (kt 2026 12 9).val.toTag ∧
     beruecksichtigung228 false none (kt 2026 12 8) (fristEnde228 kalender2026 (kt 2026 12 8)) = .nichtGeregelt ∧
-    beruecksichtigung228 false none (kt 2026 12 9) (fristEnde228 kalender2026 (kt 2026 12 8)) = .offen ∧
+    beruecksichtigung228 false none (kt 2026 12 9) (fristEnde228 kalender2026 (kt 2026 12 8)) = .nichtGeregelt ∧
     beruecksichtigung228 false none (kt 2026 12 10) (fristEnde228 kalender2026 (kt 2026 12 8)) = .ausgeschlossen ∧
     beruecksichtigung228 false (some (kt 2026 12 10)) (kt 2026 12 10) (fristEnde228 kalender2026 (kt 2026 12 8)) =
       .nichtGeregelt ∧
     beruecksichtigung228 false (some (kt 2026 12 11)) (kt 2026 12 10) (fristEnde228 kalender2026 (kt 2026 12 8)) =
       .ausgeschlossen := by
+  decide +kernel
+
+/-- **§ 228, Fristende am Karfreitag:** Rechnerisches Ende am Karfreitag, 3. 4. 2026; ob es auf Dienstag, 7. 4. rückt, ist offen. Letzte Tagsatzung ohne Nachweis am 7. 4.: `offen`; am 8. 4.: nicht zu berücksichtigen. -/
+theorem beruecksichtigung228_karfreitag :
+    fristEnde228 kalender2026 (kt 2026 4 3) = .offen (kt 2026 4 3).val.toTag (kt 2026 4 7).val.toTag ∧
+    beruecksichtigung228 false none (kt 2026 4 7) (fristEnde228 kalender2026 (kt 2026 4 3)) = .offen ∧
+    beruecksichtigung228 false none (kt 2026 4 8) (fristEnde228 kalender2026 (kt 2026 4 3)) = .ausgeschlossen := by
   decide +kernel
 
 /-- **§ 228 (Spannung zum vorgemerkten Abgabenpfandrecht):** Ein für Abgaben vorgemerktes Pfandrecht nach Ablauf der Frist ohne Nachweis: nach dem Wortlaut nicht zu berücksichtigen, nach der Rechtsprechung stets (zusammen `offen`). Rückstandsausweis bis zur Tagsatzung am 8. 12. 2026: sofort bar; am 9. 12. oder gar nicht: aufschiebend bedingt. -/

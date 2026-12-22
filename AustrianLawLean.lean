@@ -561,6 +561,8 @@ import AustrianLawLean.BierStG.Steuer
 import AustrianLawLean.BierStG.SteuerAllaussagen
 import AustrianLawLean.BierStG.Steuerschuld
 import AustrianLawLean.BierStG.Zwischenerzeugnisse
+import AustrianLawLean.BKJHG.Mitteilung
+import AustrianLawLean.BKJHG.Verfahren
 import AustrianLawLean.BKUVG.Angehoerige
 import AustrianLawLean.BKUVG.Beitraege
 import AustrianLawLean.BKUVG.Dienstunfall
@@ -1137,6 +1139,7 @@ import AustrianLawLean.Faelle.Kfzhaftpflicht
 import AustrianLawLean.Faelle.Kindergartenpflicht
 import AustrianLawLean.Faelle.Kindergartenplatz
 import AustrianLawLean.Faelle.Kinderwunsch
+import AustrianLawLean.Faelle.Kindeswohlmitteilung
 import AustrianLawLean.Faelle.Kleingarten
 import AustrianLawLean.Faelle.Kommanditgesellschaft
 import AustrianLawLean.Faelle.Konzertueberfall
@@ -1438,6 +1441,7 @@ import AustrianLawLean.Fragen.JahresfristObergrenze
 import AustrianLawLean.Fragen.Journalisten
 import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
 import AustrianLawLean.Fragen.JugendschutzLaender
+import AustrianLawLean.Fragen.JungeErwachsene
 import AustrianLawLean.Fragen.KaerntnerJugendschutz
 import AustrianLawLean.Fragen.Kammerumlagen
 import AustrianLawLean.Fragen.KapitalertragsteuerAbfuhr
@@ -1451,6 +1455,7 @@ import AustrianLawLean.Fragen.Kfzversicherung
 import AustrianLawLean.Fragen.KinderbetreuungsgeldAllaussagen
 import AustrianLawLean.Fragen.Kinderbildung
 import AustrianLawLean.Fragen.Kindergarten
+import AustrianLawLean.Fragen.Kinderschutz
 import AustrianLawLean.Fragen.Kinderwunsch
 import AustrianLawLean.Fragen.Kinderzuschlag
 import AustrianLawLean.Fragen.Kleingarten
@@ -1970,6 +1975,7 @@ import AustrianLawLean.KJSG.Allaussagen
 import AustrianLawLean.KJSG.Querschnitt
 import AustrianLawLean.KKBBG.Besuchspflicht
 import AustrianLawLean.KKBBG.Gruppen
+import AustrianLawLean.KKJHG.JungeErwachsene
 import AustrianLawLean.KlGG.Begriff
 import AustrianLawLean.KlGG.FristenAllaussagen
 import AustrianLawLean.KlGG.Kuendigung
@@ -2310,6 +2316,7 @@ import AustrianLawLean.Pruefungen.OnlineShopAGB
 import AustrianLawLean.Pruefungen.Rechnung
 import AustrianLawLean.Pruefungen.Umlaufbeschluss
 import AustrianLawLean.Pruefungen.Vereinsstatuten
+import AustrianLawLean.Pruefungen.Wohnungseigentumsvertrag
 import AustrianLawLean.Pruefungen.Wohnungskaufvertrag
 import AustrianLawLean.PSG.Grunderwerb
 import AustrianLawLean.PSG.Privatstiftung
@@ -2368,6 +2375,7 @@ import AustrianLawLean.SchPflG.Schulpflicht
 import AustrianLawLean.SchUG.Aufsteigen
 import AustrianLawLean.SchUG.Fernbleiben
 import AustrianLawLean.SchUG.Kopftuchverbot
+import AustrianLawLean.SchUG.Verstaendigung
 import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.SchZG.Schuljahr
 import AustrianLawLean.SHGG.Anrechnung
@@ -3207,6 +3215,7 @@ import AustrianLawLean.WGG.ErhaltungVerbesserung
 import AustrianLawLean.WGG.EvbErhoehung
 import AustrianLawLean.WGG.EvbPflicht
 import AustrianLawLean.WGG.Finanzierungsbeitrag
+import AustrianLawLean.WGG.Fixpreisverfahren
 import AustrianLawLean.WGG.Geschaeftskreis
 import AustrianLawLean.WGG.Gewinnverteilung
 import AustrianLawLean.WGG.GrundsaetzeFixpreisband
@@ -3219,19 +3228,24 @@ import AustrianLawLean.WGG.MietzinsNachEigentumsuebertragung
 import AustrianLawLean.WGG.Nutzflaechenschluessel
 import AustrianLawLean.WGG.PflichtenPruefung
 import AustrianLawLean.WGG.Sanierungserwerb
+import AustrianLawLean.WGG.UebergangAltbau
+import AustrianLawLean.WGG.UebergangBestand
 import AustrianLawLean.WGG.UebergangNovellen
+import AustrianLawLean.WGG.UebergangStichtage
 import AustrianLawLean.WGG.Umfinanzierung
 import AustrianLawLean.WGG.Vereinbarungsschranken
 import AustrianLawLean.WGG.VorkaufsrechtDifferenzbetrag
 import AustrianLawLean.WGG.Wertsicherung
 import AustrianLawLean.WGG.Wiedervermietung
 import AustrianLawLean.WGG.WohnungseigentumPreis
+import AustrianLawLean.WGG.Wohnungsvergabe
 import AustrianLawLean.WGG.ZustimmungSitzverlegung
 import AustrianLawLean.WGG.ZuverlaessigkeitBezuege
 import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.WKG.Grundumlage
 import AustrianLawLean.WKG.Kammerumlage
 import AustrianLawLean.WKG.Neugruendung
+import AustrianLawLean.WKJHG.JungeErwachsene
 import AustrianLawLean.WKlG.Bebauung
 import AustrianLawLean.WKlG.Verfahren
 import AustrianLawLean.WLSG.Strafrahmen
@@ -3244,6 +3258,8 @@ import AustrianLawLean.WMG.Zeitreihe
 import AustrianLawLean.WrBaumSchG.Bewilligung
 import AustrianLawLean.WrBaumSchG.Schutz
 import AustrianLawLean.WrBaumSchG.Strafen
+import AustrianLawLean.WrBO.DiagrammKurzzeitvermietung
+import AustrianLawLean.WrBO.KurzfristigeVermietung
 import AustrianLawLean.WrBO.Querschnitt
 import AustrianLawLean.WrBuG.Ausschank
 import AustrianLawLean.WrFischG.Fischkarte
