@@ -82,6 +82,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit der Norm in der Form ‚EO-Nov 2000 
 
 **Annahmen:**
 
+* Das Ergebnis `ja` heißt nur, dass diese Übergangsregel die genannte Fassung zur Anwendung bringt. Ob eine spätere Fassung sie abgelöst hat, ist nicht gerechnet (Beispiel in `Uebergang484`). `nein` heißt nur, dass die geänderte Fassung nicht anzuwenden ist; was früher galt, ist nicht gerechnet.
 * Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Fehlt das Ereignis, an das die Regel anknüpft, ist das Ergebnis `offen`.
 * Art. 10 § 2 (BGBl. I Nr. 113/2003) und Art. 18 § 4 (BGBl. I Nr. 75/2009) nennen den Tag des Inkrafttretens nicht. Verwendet ist der Tag, den das RIS zum Dokument angibt: 1. Jänner 2005 und 1. Jänner 2010.
 * Das Außerstreit-Begleitgesetz wurde am 12. Dezember 2003 kundgemacht (BGBl. I Nr. 112/2003, nach dem RIS).
@@ -215,7 +216,7 @@ def stichtag2000 : Regel2000 → Stichtag484
   | .budget2009abs9 => ⟨[.vollzugshandlung], ⟨2009, 6, 30⟩⟩
   | .famrecht2009 => ⟨[.ehepakt], ⟨2009, 12, 31⟩⟩
 
-/-- Ist die geänderte Fassung nach dieser Regel auf den Fall anzuwenden (`Uebergang484.gilt484`)?
+/-- Ist die geänderte Fassung nach dieser Regel auf den Fall anzuwenden (`Uebergang484.gilt484`)? `ja` heißt nur, dass diese Regel die genannte Fassung zur Anwendung bringt; die Ablösung durch spätere Fassungen ist nicht gerechnet.
     * Keine eigene Stelle; die Stellen stehen bei den Regeln. -/
 def anwendbar2000 (r : Regel2000) (tatsachen : List (Ereignis484 × KalenderTag)) : Wertung := gilt484 (stichtag2000 r) tatsachen
 

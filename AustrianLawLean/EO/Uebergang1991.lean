@@ -91,6 +91,7 @@ Abgefragt am 22. Dezember 2026, Justiz, mit der Norm in der Form ‚EO ArtXXXIV�
 
 **Annahmen:**
 
+* Das Ergebnis `ja` heißt nur, dass diese Übergangsregel die genannte Fassung zur Anwendung bringt. Ob eine spätere Fassung sie abgelöst hat, ist nicht gerechnet (Beispiel in `Uebergang484`). `nein` heißt nur, dass die geänderte Fassung nicht anzuwenden ist; was früher galt, ist nicht gerechnet.
 * Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Fehlt das Ereignis, an das die Regel anknüpft, ist das Ergebnis `offen`. Genügt eines von mehreren Ereignissen, zählt jedes.
 * ‚ab dem 1. Juli 1992 angeordnet‘ und ‚nach dem 30. Juni 1992 angeordnet‘ sind derselbe Stichtag. Wer nach diesem Tag ein Inventar anordnet, tut es in einem dann anhängigen Verfahren.
 * Ein Verfahren über die ergänzende Entscheidung, das am 1. Jänner 1996 eingeleitet wurde, ist an diesem Tag anhängig. Am Tag der Rechtskraft selbst ist das Ergebnis `offen`.
@@ -224,7 +225,7 @@ def stichtag1991 : Regel1991 → Stichtag484
   | .wgn1997z17 => ⟨[.vertretungsleistung], ⟨1997, 12, 31⟩⟩
   | .ehe1999z6satz2 => ⟨[.verfuegungsantrag], ⟨1999, 12, 31⟩⟩
 
-/-- Ist die geänderte Fassung nach dieser Regel auf den Fall anzuwenden (`Uebergang484.gilt484`)?
+/-- Ist die geänderte Fassung nach dieser Regel auf den Fall anzuwenden (`Uebergang484.gilt484`)? `ja` heißt nur, dass diese Regel die genannte Fassung zur Anwendung bringt; die Ablösung durch spätere Fassungen ist nicht gerechnet.
     * Keine eigene Stelle; die Stellen stehen bei den Regeln. -/
 def anwendbar1991 (r : Regel1991) (tatsachen : List (Ereignis484 × KalenderTag)) : Wertung := gilt484 (stichtag1991 r) tatsachen
 

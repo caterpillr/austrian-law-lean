@@ -86,7 +86,7 @@ Abgefragt am 22. Dezember 2026, Justiz: §§ 484 bis 496 (je 0 Treffer). Die Bes
 
 ## Spannungen und Lesarten
 
-* **§ 278 Abs 4 (§ 490 Abs 2 gegen Abs 7):** Nach Abs 2 gilt die Fassung der EO-Novelle 2008 auch in Verfahren, die am 1. März 2008 anhängig sind, nach Abs 7 nur, wenn die Versteigerung nach dem 29. Februar 2008 stattfindet. Für eine frühere Versteigerung in einem noch anhängigen Verfahren widersprechen einander die beiden Absätze: `offen` (`zahlung490_beispiele`).
+* **§ 278 Abs 4 (§ 490 Abs 2 und Abs 7):** Beide Absätze nennen die Bestimmung. Nach Abs 2 gilt die Fassung der EO-Novelle 2008 auch in Verfahren, die am 1. März 2008 anhängig sind, nach Abs 7, wenn die Versteigerung nach dem 29. Februar 2008 stattfindet. Lesart des Modells: Abs 7 ist die speziellere Regel, weil er an ein eigenes Ereignis anknüpft. Für eine Versteigerung bis 29. Februar 2008 gilt also die alte Fassung, auch in einem noch anhängigen Verfahren (`sonderregel490`). Gegenlesart, nicht gerechnet: Abs 2 erfasst in anhängigen Verfahren auch, was nach dem 1. März 2008 noch aus einer früheren Versteigerung zu zahlen ist.
 * **Welche Zählung:** Die genannten Paragraphen sind die der jeweiligen Novelle. Viele tragen seit der Gesamtreform 2021 andere Zahlen oder einen anderen Inhalt (etwa §§ 382b bis 382g). Das Modul übersetzt sie nicht in die heutige Zählung.
 
 ## Befunde
@@ -103,11 +103,12 @@ Abgefragt am 22. Dezember 2026, Justiz: §§ 484 bis 496 (je 0 Treffer). Die Bes
 * Eingabe sind die Tatsachen des einzelnen Anwendungsfalls mit ihrem Tag. Fehlt das Ereignis, an das die Regel anknüpft, ist das Ergebnis `offen`.
 * Nennt eine Regel mehrere Ereignisse mit ‚oder‘, genügt eines nach dem Stichtag.
 * ‚in diesem Zeitpunkt anhängige‘ Verfahren (§ 490 Abs 2) sind die am 1. März 2008 anhängigen (Abs 1).
+* Das Ergebnis `ja` heißt nur, dass diese Übergangsregel die genannte Fassung zur Anwendung bringt. Ob eine spätere Fassung sie abgelöst hat, ist nicht gerechnet: Für einen Antrag auf einstweilige Verfügung aus dem Jahr 2026 liefert § 489 Abs 2 `ja`, obwohl §§ 493 und 501 dieselben Bestimmungen zum Teil später neu gefasst haben.
 * Das Ergebnis `nein` heißt nur, dass die geänderte Fassung nicht anzuwenden ist. Was früher galt, ist nicht gerechnet.
 
 ## Mutationstest
 
-`tools/mutiere.py` (22. Dezember 2026): 341 Mutanten, 321 gültig, 321 getötet, 0 überlebt, 20 ungültig. Im ersten Lauf überlebten drei in `beginn484`; dafür kam `beginn484_ausnahmen` dazu, danach lief nur `beginn484` neu (50 gültig, 50 getötet). `anwendbar484`, `sinngemaess486` und `vorkehrung486` haben keinen gültigen Werkzeug-Mutanten; acht Handmutanten, alle getötet.
+`tools/mutiere.py` (22. Dezember 2026): 341 Mutanten, 321 gültig, 321 getötet, 0 überlebt, 20 ungültig. Im ersten Lauf überlebten drei in `beginn484`; dafür kam `beginn484_ausnahmen` dazu, danach lief nur `beginn484` neu (50 gültig, 50 getötet). `anwendbar484`, `sinngemaess486` und `vorkehrung486` haben keinen gültigen Werkzeug-Mutanten; acht Handmutanten, alle getötet. Nach dem Review ist `zahlung490` gestrichen, sonst keine Definition geändert; Nachlauf (`-j 1 --def anhaengig484`): 4 Mutanten, 1 gültig, 1 getötet, 3 ungültig, dazu drei Handmutanten (Stichtag des § 490 Abs 7, vertauschte Novellen, nur die erste Tatsache gelesen), alle getötet.
 
 ## Nicht modelliert
 
@@ -116,7 +117,7 @@ Abgefragt am 22. Dezember 2026, Justiz: §§ 484 bis 496 (je 0 Treffer). Die Bes
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 484 bis 496 EO | `grenztage484`, `beginn484_schliesst_an`, `exekutionsantrag484_nach_502`, `zahlung490_beispiele`, `vorkehrung486_beispiele`
+-- Modultabelle: §§ 484 bis 496 EO | `grenztage484`, `beginn484_schliesst_an`, `exekutionsantrag484_nach_502`, `sonderregel490`, `vorkehrung486_beispiele`
 
 namespace AustrianLawLean.EO.Uebergang484
 
@@ -403,7 +404,7 @@ def stichtag484 : Regel484 → Stichtag484
   | .p495satz2 => ⟨[.zustellungLadung], ⟨2009, 6, 30⟩⟩
   | .p495satz3 => ⟨[.exekutionsantrag], ⟨2011, 6, 30⟩⟩
 
-/-- **§§ 486 bis 495:** Ist die geänderte Fassung nach dieser Regel auf den Fall anzuwenden (`gilt484`)?
+/-- **§§ 486 bis 495:** Ist die geänderte Fassung nach dieser Regel auf den Fall anzuwenden (`gilt484`)? `ja` heißt nur, dass diese Regel die genannte Fassung zur Anwendung bringt; die Ablösung durch spätere Fassungen ist nicht gerechnet.
     * Keine eigene Stelle; die Stellen stehen bei den Regeln. -/
 def anwendbar484 (r : Regel484) (tatsachen : List (Ereignis484 × KalenderTag)) : Wertung := gilt484 (stichtag484 r) tatsachen
 
@@ -551,24 +552,15 @@ def beginn484 : Regel484 → Option Inkraft484
 inductive Laufend484 where
   /-- § 486 Abs 6: § 42 Abs 1 Z 9, §§ 45a, 46, 48, 58, 86, 140, 200a, 200b, 271a, 282a und 311a. -/
   | novelle2003
-  /-- § 490 Abs 2: §§ 22a, 25 Abs 2 und 3, § 26a, § 68, § 278 Abs 4 und andere. -/
+  /-- § 490 Abs 2: §§ 22a, 25 Abs 2 und 3, § 26a, § 68 und andere, ohne § 278 Abs 4: Dafür gilt Abs 7 (`Regel484.p490abs7`). -/
   | novelle2008
   deriving DecidableEq, Repr
 
-/-- **§ 486 Abs 6, § 490 Abs 2:** Gilt die geänderte Fassung im Verfahren? In jedem neuen und in jedem, das am 1. Jänner 2004 oder am 1. März 2008 anhängig ist. Endet es an diesem Tag, `offen`. Ende vor dem Antrag unmöglich (`none`).
+/-- **§ 486 Abs 6, § 490 Abs 2:** Gilt die geänderte Fassung im Verfahren? In jedem neuen und in jedem, das am 1. Jänner 2004 oder am 1. März 2008 anhängig ist. Endet es an diesem Tag, `offen`. Ende vor dem Antrag unmöglich (`none`). § 278 Abs 4 ist ausgenommen, obwohl § 490 Abs 2 ihn nennt: Er richtet sich nach der Versteigerung (Abs 7, `Regel484.p490abs7`).
     * @key p486/abs6
     * @key p490/abs2 -/
 def anhaengig484 (n : Laufend484) (eingelangt : KalenderTag) (beendet : Option KalenderTag) : Option Wertung :=
   anhaengig502 (ersterTag484 (match n with | .novelle2003 => .p486abs1 | .novelle2008 => .p490abs1)) eingelangt beendet
-
-/-- **§ 490 Abs 2 gegen Abs 7:** Gilt § 278 Abs 4 in der Fassung der EO-Novelle 2008 für eine Versteigerung? Stimmen beide Absätze überein, ihr Ergebnis, sonst `offen`. Versteigerung vor dem Exekutionsantrag oder nach dem Ende des Verfahrens unmöglich (`none`).
-    * @key p490/abs2
-    * @key p490/abs7 -/
-def zahlung490 (eingelangt versteigerung : KalenderTag) (beendet : Option KalenderTag) : Option Wertung :=
-  if Datum.lt versteigerung.val eingelangt.val || beendet.any (fun b => Datum.lt b.val versteigerung.val) then none
-  else
-    let abs7 := anwendbar484 .p490abs7 [(.versteigerung, versteigerung)]
-    (anhaengig484 .novelle2008 eingelangt beendet).map fun abs2 => if abs2 = abs7 then abs2 else .offen
 
 /-! ## Regeln ohne Stichtag (§ 486 Abs 12 bis 14, § 490 Abs 9) -/
 
@@ -715,13 +707,11 @@ theorem anhaengig484_grenzen :
     anhaengig484 .novelle2008 (kt 2007 3 5) (some (kt 2008 3 2)) = some .ja ∧ anhaengig484 .novelle2008 (kt 2007 3 5) (some (kt 2007 3 2)) = none := by
   decide +kernel
 
-/-- **§ 490 Abs 2 gegen Abs 7:** Altes, noch anhängiges Verfahren: Versteigerung am 29. Februar 2008 `offen`, am 1. März 2008 `ja`. Vorher beendetes Verfahren `nein`. Versteigerung vor dem Antrag oder nach dem Ende unmöglich. -/
-theorem zahlung490_beispiele :
-    zahlung490 (kt 2007 3 5) (kt 2008 2 29) none = some .offen ∧ zahlung490 (kt 2007 3 5) (kt 2008 3 1) none = some .ja ∧
-    zahlung490 (kt 2007 3 5) (kt 2007 9 3) (some (kt 2007 12 3)) = some .nein ∧
-    zahlung490 (kt 2007 3 5) (kt 2007 3 2) none = none ∧ zahlung490 (kt 2007 3 5) (kt 2007 9 3) (some (kt 2007 9 3)) = some .nein ∧
-    zahlung490 (kt 2007 3 5) (kt 2007 9 4) (some (kt 2007 9 3)) = none ∧ zahlung490 (kt 2008 3 3) (kt 2008 3 3) none = some .ja := by
-  decide +kernel
+/-- **§ 490 Abs 2 und Abs 7 (Lesart: Abs 7 ist spezieller):** Altes, noch anhängiges Verfahren: Die Bestimmungen des Abs 2 gelten in der Fassung 2008, § 278 Abs 4 bei einer Versteigerung am 29. Februar 2008 aber nicht, bei einer am 1. März 2008 schon. -/
+theorem sonderregel490 :
+    anhaengig484 .novelle2008 (kt 2007 3 5) none = some .ja ∧
+    anwendbar484 .p490abs7 [(.exekutionsantrag, kt 2007 3 5), (.versteigerung, kt 2008 2 29)] = .nein ∧
+    anwendbar484 .p490abs7 [(.exekutionsantrag, kt 2007 3 5), (.versteigerung, kt 2008 3 1)] = .ja := by decide +kernel
 
 /-- **§ 486 Abs 12 und 13:** In der Auktionshalle und für Vollzugsaufträge sinngemäß, für die Verwertung an einem anderen Ort nicht geregelt. -/
 theorem sinngemaess486_beispiele :
