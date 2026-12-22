@@ -10,10 +10,11 @@ Gesetzestext (geltende Fassung einer Bestimmung des Bundesrechts):
 Ein ganzes Gesetz (Liste der geltenden Bestimmungen, mit --text samt Wortlaut):
     python3 tools/ris.py gesetz "Wiener Jugendschutzgesetz" --land Wien
 
-Rechtsprechung zu einer Norm (Rechtssätze und Entscheidungstexte):
+Rechtsprechung zu einer Norm (bei Justiz, Vfgh und Vwgh nur Rechtssätze; mit --entscheidungstexte nur Entscheidungstexte):
     python3 tools/ris.py judikatur "ABGB §367"
     python3 tools/ris.py judikatur "EStG 1988 §33" --gericht Vwgh --text
     python3 tools/ris.py judikatur "B-VG Art44" --gericht Vfgh --anzahl 20
+    python3 tools/ris.py judikatur --suchworte "Überbot UND Exekutionsordnung" --entscheidungstexte
 
 Stand-Abgleich mit stand.json (gesamt oder gezielt für einzelne Normen / Gerichte):
     python3 tools/ris.py stand
@@ -65,6 +66,9 @@ MAX_ABFRAGEN: int | None = None
 # Gerichte, die die Judikatur-Schnittstelle kennt (Auswahl). Der BFG ist nicht dabei.
 GERICHTE = ["Justiz", "Vfgh", "Vwgh", "Bvwg", "Lvwg"]
 SEITE = {10: "Ten", 20: "Twenty", 50: "Fifty", 100: "OneHundred"}
+
+# Gerichte, bei denen das RIS ohne weitere Angabe nur in den Rechtssätzen sucht (geprüft am 2026-12-22)
+NUR_RECHTSSAETZE = {"Justiz", "Vfgh", "Vwgh"}
 
 # Abschnitte der Judikatur-Dokumente, die schon in den Metadaten stehen
 META_ABSCHNITTE = {
@@ -269,21 +273,32 @@ def gesetz(titel: str, gesetzesnummer: str | None, datum: str, land: str | None,
 # --- Judikatur --------------------------------------------------------------------------------
 
 
-def judikatur_params(norm: str | None, suchworte: str | None, gericht: str, anzahl: int) -> dict:
-    """Abfrageparameter der Judikatur: Norm und/oder Suchworte (OGD-API v2.6, Parameter `Suchworte`)."""
+def judikatur_params(norm: str | None, suchworte: str | None, gericht: str, anzahl: int,
+                     entscheidungstexte: bool = False) -> dict:
+    """Abfrageparameter der Judikatur: Norm und/oder Suchworte (OGD-API v2.6, Parameter `Suchworte`).
+
+    Mit `entscheidungstexte` sucht das RIS in den Entscheidungstexten statt in den Rechtssätzen."""
     # das RIS kennt nur 10/20/50/100 je Seite: die nächstgrößere Seite (gekürzt wird beim Aufrufer)
     params = {"Applikation": gericht, "DokumenteProSeite": SEITE[min([k for k in SEITE if k >= anzahl] or [max(SEITE)])]}
     if norm:
         params["Norm"] = norm
     if suchworte:
         params["Suchworte"] = suchworte
+    if entscheidungstexte:
+        params["Dokumenttyp.SucheInEntscheidungstexten"] = "true"
     return params
 
 
-def judikatur(norm: str | None, gericht: str, anzahl: int, mit_text: bool, suchworte: str | None = None) -> int:
-    hits, docs = abfrage("Judikatur", judikatur_params(norm, suchworte, gericht, anzahl))
+def judikatur(norm: str | None, gericht: str, anzahl: int, mit_text: bool, suchworte: str | None = None,
+              entscheidungstexte: bool = False) -> int:
+    hits, docs = abfrage("Judikatur", judikatur_params(norm, suchworte, gericht, anzahl, entscheidungstexte))
     was = " und ".join(x for x in (f"Norm {norm!r}" if norm else "", f"Suchworte {suchworte!r}" if suchworte else "") if x)
-    print(f"{hits} Treffer für {was} ({gericht}), gezeigt: {len(docs)}\n")
+    print(f"{hits} Treffer für {was} ({gericht}), gezeigt: {len(docs)}")
+    if entscheidungstexte:
+        print("Gesucht in den Entscheidungstexten, nicht in den Rechtssätzen.")
+    elif gericht in NUR_RECHTSSAETZE:
+        print("Gesucht nur in den Rechtssätzen; die Entscheidungstexte durchsucht --entscheidungstexte.")
+    print()
     for d in docs:
         j = d["Data"]["Metadaten"]["Judikatur"]
         g = j.get(gericht, {})
@@ -1150,9 +1165,11 @@ def main(argv: list[str]) -> int:
         return stand(a.datei, a.speichern, normen=a.norm, gerichte=a.gericht)
 
     if argv[:1] == ["judikatur"]:
-        p = argparse.ArgumentParser(prog="ris.py judikatur", description="Rechtsprechung zu einer Norm und/oder zu Suchworten im Volltext")
+        p = argparse.ArgumentParser(prog="ris.py judikatur", description="Rechtsprechung zu einer Norm und/oder zu Suchworten")
         p.add_argument("norm", nargs="?", help="Norm wie im RIS, z. B. 'ABGB §367', 'B-VG Art44', 'EStG 1988 §33'")
-        p.add_argument("--suchworte", help="Suchworte im Volltext der Judikatur, z. B. 'bewegliches System'")
+        p.add_argument("--suchworte", help="Suchworte, z. B. 'bewegliches System' oder 'Überbot UND Exekutionsordnung'")
+        p.add_argument("--entscheidungstexte", action="store_true",
+                       help="in den Entscheidungstexten suchen; ohne diese Option durchsucht das RIS bei Justiz, Vfgh und Vwgh nur die Rechtssätze")
         p.add_argument("--gericht", choices=GERICHTE, default="Justiz",
                        help="Justiz (OGH und andere ordentliche Gerichte), Vfgh, Vwgh, … (Standard: Justiz)")
         p.add_argument("--anzahl", type=int, choices=sorted(SEITE), default=10, help="Treffer pro Seite")
@@ -1160,7 +1177,7 @@ def main(argv: list[str]) -> int:
         a = p.parse_args(argv[1:])
         if not a.norm and not a.suchworte:
             p.error("Norm oder --suchworte angeben")
-        return judikatur(a.norm, a.gericht, a.anzahl, a.text, a.suchworte)
+        return judikatur(a.norm, a.gericht, a.anzahl, a.text, a.suchworte, a.entscheidungstexte)
 
     heute = datetime.date.today().isoformat()
     if argv[:1] == ["gesetz"]:
