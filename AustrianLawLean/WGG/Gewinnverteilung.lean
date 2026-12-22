@@ -41,11 +41,11 @@ Nicht übernommen:
 
 **Rechtsprechung:** OGH 15Os131/87, RS0083255: »Auf die Veräußerung von Aktien oder von Geschäftsanteilen einer GmbH oder Genossenschaft an Dritte hingegen ist dieses Verbot nicht anwendbar.«
 
-**Modell:** folgt dem Rechtssatz (`ausscheiden_beispiele`): bei Veräußerung an Dritte kein Höchstbetrag.
+**Modell:** folgt dem Rechtssatz (`ausscheiden10_beispiele`): bei Veräußerung an Dritte sagt § 10 Abs 2 nichts (`none`). Der Rechtssatz (1987) sagt nur, dass § 10 Abs 2 nicht gilt; ein Höchstbetrag folgt daraus nicht und wird damit auch nicht ausgeschlossen. Nach der geltenden Fassung bedarf der Erwerb von Anteilen an einer Bauvereinigung in der Rechtsform einer GmbH oder AG der Zustimmung der Landesregierung (§ 10a Abs 1 lit a), die nach § 10a Abs 2 lit a zu untersagen ist, wenn der Kaufpreis die eingezahlten Einlagen übersteigt; keiner Zustimmung bedarf der Erwerb zum Nennwert, der Voraussetzung für die Nutzung einer Wohnung oder eines Geschäftsraumes ist (§ 10a Abs 3). § 10a ist hier nicht modelliert.
 
 ## Befunde
 
-* **Ausschüttung (`ausschuettung_grenzen`, `verteilbar_nie_ueber_fuenf_vH`):** höchstens der Zinssatz des § 14 Abs 1 Z 3 auf die eingezahlten Anteile, nie über 5 vH.
+* **Ausschüttung (`ausschuettung_grenzen`, `verteilbar_nie_ueber_fuenf_vH`):** höchstens der Zinssatz des § 14 Abs 1 Z 3 auf die eingezahlten Anteile (ohne Kapitalberichtigung, Abs 4), nie über 5 vH.
 * **Gesetzliche Rücklage (`ruecklagenbewegung_beispiele`, `zufuehrung_nie_ueber`):** Zuführung nur, soweit der Jahresüberschuss reicht.
 
 **Annahmen:** Beträge in Cent, Überschuss als ganze Zahl (auch negativ); der Höchstbetrag der Ausschüttung wird abgerundet (ganze Cent). Eine Rücklage wird nicht negativ. Der Zinssatz folgt der Sekundärmarktrendite des vorangegangenen Kalenderjahres (Eingabe).
@@ -62,7 +62,7 @@ Nicht übernommen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 10 WGG, OGH RS0083255 | `ausschuettung_grenzen`, `verteilbar_nie_ueber_fuenf_vH`, `ruecklagenbewegung_beispiele`, `ausscheiden_beispiele`
+-- Modultabelle: § 10 WGG, OGH RS0083255 | `ausschuettung_grenzen`, `verteilbar_nie_ueber_fuenf_vH`, `ruecklagenbewegung_beispiele`, `ausscheiden10_beispiele`
 
 namespace AustrianLawLean.WGG.Gewinnverteilung
 
@@ -123,36 +123,38 @@ theorem kapitalberichtigung_beispiele :
 
 /-! ## § 10 Abs 1: verteilbarer Gewinn und Vorteile -/
 
-/-- § 10 Abs 1 Satz 1 mit § 14 Abs 1 Z 3: Höchstausschüttung: der auf die eingezahlten Anteile bezogene Zinssatz des Geschäftsjahres
-    (`Entgelt.eigenzinsHoechstBp` der Sekundärmarktrendite, Hundertstel Prozent), abgerundet, und nicht mehr als der Überschuss nach der
-    Rücklagenveränderung. Das ist der „verteilbare Gewinn“.
+/-- § 10 Abs 1 Satz 1 mit Abs 4 und § 14 Abs 1 Z 3: Höchstausschüttung: der auf die eingezahlten Anteile (ohne Beträge aus Kapitalberichtigung)
+    bezogene Zinssatz des Geschäftsjahres (`Entgelt.eigenzinsHoechstBp` der Sekundärmarktrendite, Hundertstel Prozent), abgerundet, und nicht mehr
+    als der Überschuss nach der Rücklagenveränderung. Das ist der „verteilbare Gewinn“.
 
     @key p10/abs1/satz1 -/
-def verteilbarerGewinn (eingezahltCent rendite : Nat) (ueberschussDanach : Int) : Nat :=
-  min (eingezahltCent * eigenzinsHoechstBp rendite / 10000) ueberschussDanach.toNat
+def verteilbarerGewinn (eingezahltCent ausKapitalberichtigungCent rendite : Nat) (ueberschussDanach : Int) : Nat :=
+  min (eingezahlt10 eingezahltCent ausKapitalberichtigungCent * eigenzinsHoechstBp rendite / 10000) ueberschussDanach.toNat
 
-/-- 3,5 vH (niedrige Rendite) und 5 vH (hohe Rendite); der Überschuss begrenzt. -/
+/-- 3,5 vH (niedrige Rendite) und 5 vH (hohe Rendite); der Überschuss begrenzt; Berichtigungsbeträge zählen nicht. -/
 theorem verteilbarerGewinn_beispiele :
-    verteilbarerGewinn 1000000 0 100000 = 35000 ∧ verteilbarerGewinn 1000000 700 100000 = 50000 ∧
-    verteilbarerGewinn 1000000 450 100000 = 35000 ∧ verteilbarerGewinn 1000000 451 100000 = 35100 ∧
-    verteilbarerGewinn 1000000 0 100 = 100 ∧ verteilbarerGewinn 1000000 0 (-100) = 0 := by decide
+    verteilbarerGewinn 1000000 0 0 100000 = 35000 ∧ verteilbarerGewinn 1000000 0 700 100000 = 50000 ∧
+    verteilbarerGewinn 1000000 0 450 100000 = 35000 ∧ verteilbarerGewinn 1000000 0 451 100000 = 35100 ∧
+    verteilbarerGewinn 1000000 0 0 100 = 100 ∧ verteilbarerGewinn 1000000 0 0 (-100) = 0 ∧
+    verteilbarerGewinn 1000000 400000 0 100000 = 21000 := by decide
 
 /-- § 10 Abs 1 Satz 1: Eine höhere Ausschüttung aus dem Überschuss ist ausgeschlossen; innerhalb der Grenze folgt daraus allein nichts.
 
     @key p10/abs1/satz1 -/
-def ausschuettungZulaessig1 (betragCent eingezahltCent rendite : Nat) (ueberschussDanach : Int) : Wertung :=
-  if verteilbarerGewinn eingezahltCent rendite ueberschussDanach < betragCent then .nein else .offen
+def ausschuettungZulaessig1 (betragCent eingezahltCent ausKapitalberichtigungCent rendite : Nat) (ueberschussDanach : Int) : Wertung :=
+  if verteilbarerGewinn eingezahltCent ausKapitalberichtigungCent rendite ueberschussDanach < betragCent then .nein else .offen
 
 /-- Die Grenze beidseitig. -/
 theorem ausschuettung_grenzen :
-    ausschuettungZulaessig1 35000 1000000 0 100000 = .offen ∧ ausschuettungZulaessig1 35001 1000000 0 100000 = .nein ∧
-    ausschuettungZulaessig1 1 1000000 0 0 = .nein := by decide
+    ausschuettungZulaessig1 35000 1000000 0 0 100000 = .offen ∧ ausschuettungZulaessig1 35001 1000000 0 0 100000 = .nein ∧
+    ausschuettungZulaessig1 1 1000000 0 0 0 = .nein ∧ ausschuettungZulaessig1 21000 1000000 400000 0 100000 = .offen ∧
+    ausschuettungZulaessig1 21001 1000000 400000 0 100000 = .nein := by decide
 
-/-- Die Ausschüttung aus dem Überschuss übersteigt nie fünf vom Hundert der eingezahlten Anteile. -/
-theorem verteilbar_nie_ueber_fuenf_vH (e r : Nat) (u : Int) : verteilbarerGewinn e r u ≤ e * 500 / 10000 := by
+/-- Die Ausschüttung aus dem Überschuss übersteigt nie fünf vom Hundert der eingezahlten Anteile ohne Kapitalberichtigung. -/
+theorem verteilbar_nie_ueber_fuenf_vH (e k r : Nat) (u : Int) : verteilbarerGewinn e k r u ≤ eingezahlt10 e k * 500 / 10000 := by
   unfold verteilbarerGewinn
   refine Nat.le_trans (Nat.min_le_left _ _) ?_
-  exact Nat.div_le_div_right (Nat.mul_le_mul_left e (WGG.Entgelt.eigenzins_zwischen r).2)
+  exact Nat.div_le_div_right (Nat.mul_le_mul_left _ (WGG.Entgelt.eigenzins_zwischen r).2)
 
 /-- § 10 Abs 1 Satz 2: Vermögensrechtliche Vorteile nur in dem Umfang, in dem sie angemessene Gegenleistung für eine besondere geldwerte Leistung sind.
     `angemessen`: Wert dieser Gegenleistung (`none`: nicht festgestellt); Ergebnis: der zulässige Teil.
@@ -161,7 +163,7 @@ theorem verteilbar_nie_ueber_fuenf_vH (e r : Nat) (u : Int) : verteilbarerGewinn
 def zulaessigerVorteil (vorteilCent : Nat) (angemessen : Option Nat) : Option Nat := angemessen.map (fun a => min vorteilCent a)
 
 /-- Teilweise zulässig; ohne Gegenleistung nichts. -/
-theorem vorteil_beispiele :
+theorem vorteil10_beispiele :
     zulaessigerVorteil 100 (some 60) = some 60 ∧ zulaessigerVorteil 100 (some 100) = some 100 ∧ zulaessigerVorteil 100 (some 150) = some 100 ∧
     zulaessigerVorteil 100 (some 0) = some 0 ∧ zulaessigerVorteil 100 none = none := by decide
 
@@ -175,7 +177,9 @@ inductive Zahlungsweg where
   deriving DecidableEq, Repr
 
 /-- § 10 Abs 2 mit RS0083255: Höchstbetrag beim Ausscheiden: eingezahlte Einlagen (Abs 4) und Anteil am verteilbaren Gewinn. Der Rechtssatz beschränkt
-    das auf Zahlungen aus dem Vermögen; bei Veräußerung an Dritte gilt das Verbot nicht (`none`).
+    das auf Zahlungen aus dem Vermögen; bei Veräußerung an Dritte sagt § 10 Abs 2 nichts (`none`). Für solche Veräußerungen kann § 10a Abs 1 lit a mit
+    Abs 2 lit a gelten (Zustimmung der Landesregierung bei GmbH- und AG-Anteilen, Untersagung bei Kaufpreis über den eingezahlten Einlagen; Ausnahme
+    Abs 3); § 10a ist nicht modelliert.
 
     @key p10/abs2 -/
 def hoechstbetragAusscheiden (w : Zahlungsweg) (einlagenCent ausKapitalberichtigungCent gewinnanteilCent : Nat) : Option Nat :=
@@ -184,7 +188,7 @@ def hoechstbetragAusscheiden (w : Zahlungsweg) (einlagenCent ausKapitalberichtig
   | .veraeusserungAnDritte => none
 
 /-- Die zwei Wege. -/
-theorem ausscheiden_beispiele :
+theorem ausscheiden10_beispiele :
     hoechstbetragAusscheiden .ausDemVermoegenDerBauvereinigung 1000 200 50 = some 850 ∧
     hoechstbetragAusscheiden .veraeusserungAnDritte 1000 200 50 = none := by decide
 
@@ -194,13 +198,11 @@ theorem ausscheiden_beispiele :
 def hoechstbetragAufloesung (einlagenCent ausKapitalberichtigungCent gewinnanteilCent : Nat) : Nat :=
   eingezahlt10 einlagenCent ausKapitalberichtigungCent + gewinnanteilCent
 
-/-- Berichtigungsbeträge erhöhen den Anspruch nie. -/
-theorem aufloesung_ohne_berichtigung (e k g : Nat) : hoechstbetragAufloesung e k g ≤ e + g := by
-  unfold hoechstbetragAufloesung eingezahlt10
-  omega
+/-- Der Höchstbetrag rechnet die Einlagen ohne die Berichtigungsbeträge (ausgewiesen: entfaltet die Definition). -/
+theorem aufloesung_ohne_berichtigung (e k g : Nat) : hoechstbetragAufloesung e k g = (e - k) + g := rfl
 
 /-- Zahlenbeispiele. -/
-theorem aufloesung_beispiele : hoechstbetragAufloesung 1000 200 50 = 850 ∧ hoechstbetragAufloesung 1000 0 0 = 1000 := by decide
+theorem aufloesung10_beispiele : hoechstbetragAufloesung 1000 200 50 = 850 ∧ hoechstbetragAufloesung 1000 0 0 = 1000 := by decide
 
 /-- § 10 Abs 5: Die Bilanzbestandteile der Bauvereinigung (Cent). -/
 structure Eigenkapital5 where

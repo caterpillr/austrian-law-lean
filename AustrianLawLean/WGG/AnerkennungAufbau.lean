@@ -57,14 +57,14 @@ Nicht übernommen (keine Rechenregel zu §§ 1 bis 6):
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 1 Abs 2 Satz 2 nimmt die Gewerbeordnung für Bauvereinigungen ohne Einschränkung aus; RS0083235 bezieht die Ausnahme auf zugelassene Tätigkeiten. Für nicht zugelassene Tätigkeiten gibt das Modell ‚offen‘.
-* § 3 sagt, die Bauvereinigung müsse ‚insbesondere‘ nach Eignung und Zuverlässigkeit der Eigentümer und Organwalter und nach wirtschaftlicher Leistungsfähigkeit als geeignet erscheinen; das Modell behandelt die genannten Merkmale als notwendig (Annahme).
+* § 3 verlangt ein Gesamturteil nach dem Aufbau; Eignung und Zuverlässigkeit von Eigentümern und Organwaltern und die wirtschaftliche Leistungsfähigkeit sind mit ‚insbesondere‘ genannt. Das Modell liest sie als Gegenstände des Gesamturteils, nicht als notwendige Voraussetzungen (Lesart); das Gesamturteil selbst ist eine Wertung ohne Rechenregel und nicht modelliert.
 * § 5 Abs 1 Satz 2 sagt nur, was unter den Voraussetzungen gilt; sonst ist es offen.
 * § 6 Abs 1 Satz 3 sagt nicht, wie viele Stimmen bei Mehrheit von Gebietskörperschaften zulässig sind.
 
 ## Befunde
 
 * **Anerkennung (`anerkennung1_beispiele`)** ist eine hinreichende Bedingung: fehlt eine Voraussetzung, ordnet § 1 Abs 1 nichts an.
-* **Sanierung größeren Umfanges (`sanierung_beispiele`):** Die Hälfte der Wohnungen muss genau erreicht sein; bei ungerader Zahl zählt aufgerundet.
+* **Sanierung größeren Umfanges (`sanierung_beispiele`):** Mindestens die Hälfte der Wohnungen muss Z 2 entsprechen; bei ungerader Zahl zählt aufgerundet.
 * **Kapital (`maengel6_beispiele`, `genossenschaft6_grenzen`):** 218 Euro je Geschäftsanteil, 60 Genossenschafter, drei Millionen Euro Nennkapital.
 * **Stimmrecht (`stimmen6_grenzen`):** Die Ein-Stimmen-Regel entfällt erst bei mehr als der Hälfte der Anteile in der Hand von Gebietskörperschaften.
 
@@ -72,10 +72,11 @@ Nicht übernommen (keine Rechenregel zu §§ 1 bis 6):
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 110 Mutanten, 105 gültig, 100 getötet, 5 überlebt, 5 ungültig. Die 5 Überlebenden vertauschen die Argumente von `Wertung.und` (gleichwertig, das Und ist kommutativ). Ohne brechenden Mutanten: die Sätze über unerhebliche Umstände und `richtlinien_beispiele`, `anhoerung5_beispiele` (die Definitionen erreicht das Werkzeug nicht; gezielte Mutanten, `any` statt `all` und ein festes Ergebnis, scheitern).
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 104 Mutanten, 99 gültig, 94 getötet, 5 überlebt, 5 ungültig. Die 5 Überlebenden vertauschen die Argumente von `Wertung.und` (gleichwertig, das Und ist kommutativ). Ohne brechenden Mutanten: die Sätze über unerhebliche Umstände, `richtlinien_beispiele`, `anhoerung5_beispiele` (die Definitionen erreicht das Werkzeug nicht; gezielte Mutanten, `any` statt `all` und ein festes Ergebnis, scheitern).
 
 ## Nicht modelliert
 
+* @nicht-modelliert p3/t1: Gesamturteil über die Eignung (‚als geeignet erscheinen‘); die genannten Umstände sind dessen Gegenstände, Schwellen oder eine Verknüpfung nennt der Text nicht.
 * @nicht-modelliert p2/t1/satz1: Einleitungssatz der Begriffsbestimmungen; die Begriffe stehen in den Ziffern.
 * Die Wertungen (Eignung, zeitgemäße Wohnbedürfnisse) und die Erlassung der Verordnung nach § 5 Abs 2.
 
@@ -202,8 +203,9 @@ inductive Errichtungstaetigkeit where
   | ausfuehrungsarbeiten
   deriving DecidableEq, Repr
 
-/-- § 2 Z 1: Wer darf die Tätigkeit vornehmen? Pläne und Ausführungsarbeiten sind von den hiezu befugten Personen vorzunehmen (Ergebnis `false` für
-    Unbefugte); für die anderen Tätigkeiten nennt die Ziffer keine Befugnis.
+/-- § 2 Z 1: Verlangt die Ziffer für die Tätigkeit die hiezu befugten Personen? Pläne für die Einreichung und Ausführungsarbeiten sind von ihnen
+    vorzunehmen (`true`); für die anderen Tätigkeiten nennt die Ziffer keine Befugnis (`false` heißt nur: § 2 Z 1 verlangt keine, andere Vorschriften
+    bleiben unberührt).
 
     @key p2/z1 -/
 def errichtungVonBefugtenNoetig (t : Errichtungstaetigkeit) : Bool :=
@@ -211,15 +213,12 @@ def errichtungVonBefugtenNoetig (t : Errichtungstaetigkeit) : Bool :=
   | .einreichplaene | .ausfuehrungsarbeiten => true
   | _ => false
 
-/-- § 2 Z 1: Die Tätigkeit wird rechtmäßig vorgenommen, wenn keine Befugnis verlangt ist oder sie vorliegt. -/
-def errichtungOrdnungsgemaess1 (t : Errichtungstaetigkeit) (befugt : Bool) : Bool := !errichtungVonBefugtenNoetig t || befugt
-
-/-- Nur Pläne und Ausführung verlangen Befugnis. -/
-theorem errichtung_befugnis_beispiele :
-    errichtungOrdnungsgemaess1 .einreichplaene false = false ∧ errichtungOrdnungsgemaess1 .ausfuehrungsarbeiten false = false ∧
-    errichtungOrdnungsgemaess1 .ausfuehrungsarbeiten true = true ∧ errichtungOrdnungsgemaess1 .ueberwachung false = true ∧
-    errichtungOrdnungsgemaess1 .wirtschaftlicheVorbereitung false = true ∧ errichtungOrdnungsgemaess1 .technischeVorbereitung false = true ∧
-    errichtungOrdnungsgemaess1 .kostenabrechnung false = true ∧ errichtungOrdnungsgemaess1 .verwaltungsarbeiten false = true := by decide
+/-- Nur Pläne und Ausführung verlangen nach der Ziffer eine Befugnis. -/
+theorem errichtungVonBefugtenNoetig_beispiele :
+    errichtungVonBefugtenNoetig .einreichplaene = true ∧ errichtungVonBefugtenNoetig .ausfuehrungsarbeiten = true ∧
+    errichtungVonBefugtenNoetig .ueberwachung = false ∧ errichtungVonBefugtenNoetig .wirtschaftlicheVorbereitung = false ∧
+    errichtungVonBefugtenNoetig .technischeVorbereitung = false ∧ errichtungVonBefugtenNoetig .kostenabrechnung = false ∧
+    errichtungVonBefugtenNoetig .verwaltungsarbeiten = false := by decide
 
 /-- § 2 Z 1 zweiter Teil: eine Sanierung. -/
 structure Sanierung where
@@ -254,8 +253,8 @@ theorem sanierung_beispiele :
 
 /-- § 2 Z 2: Merkmale einer Ausstattung. -/
 structure Ausstattung where
-  /-- Ausreichende Anschlussmöglichkeiten für Sanitäreinrichtungen und Haushaltsgeräte. -/
-  anschluesseSanitaerUndGeraete : Bool
+  /-- Ausreichende Anschlussmöglichkeiten für Sanitäreinrichtungen und Haushaltsgeräte (ob ausreichend, ist eine Wertung). -/
+  anschluesseSanitaerUndGeraete : Wertung
   /-- Eine verpflichtend vorgeschriebene barrierefreie Gestaltung besteht. -/
   barrierefreiVorgeschrieben : Bool
   barrierefreiGestaltet : Bool
@@ -269,8 +268,8 @@ structure Ausstattung where
 
     @key p2/z2 -/
 def normaleAusstattung (a : Ausstattung) : Wertung :=
-  if !a.anschluesseSanitaerUndGeraete || (a.barrierefreiVorgeschrieben && !a.barrierefreiGestaltet) then .nein
-  else a.zeitgemaess
+  if a.barrierefreiVorgeschrieben && !a.barrierefreiGestaltet then .nein
+  else Wertung.und a.anschluesseSanitaerUndGeraete a.zeitgemaess
 
 /-- Die Oberflächenendausführung ist unerheblich. -/
 theorem normaleAusstattung_oberflaeche (a : Ausstattung) :
@@ -278,9 +277,10 @@ theorem normaleAusstattung_oberflaeche (a : Ausstattung) :
 
 /-- Die beiden Mindestmerkmale; ohne Vorschrift ist Barrierefreiheit nicht nötig. -/
 theorem normaleAusstattung_beispiele :
-    normaleAusstattung ⟨true, true, true, false, .ja⟩ = .ja ∧ normaleAusstattung ⟨false, true, true, false, .ja⟩ = .nein ∧
-    normaleAusstattung ⟨true, true, false, false, .ja⟩ = .nein ∧ normaleAusstattung ⟨true, false, false, false, .ja⟩ = .ja ∧
-    normaleAusstattung ⟨true, false, false, true, .nein⟩ = .nein ∧ normaleAusstattung ⟨true, false, false, false, .offen⟩ = .offen := by decide
+    normaleAusstattung ⟨.ja, true, true, false, .ja⟩ = .ja ∧ normaleAusstattung ⟨.nein, true, true, false, .ja⟩ = .nein ∧
+    normaleAusstattung ⟨.ja, true, false, false, .ja⟩ = .nein ∧ normaleAusstattung ⟨.ja, false, false, false, .ja⟩ = .ja ∧
+    normaleAusstattung ⟨.ja, false, false, true, .nein⟩ = .nein ∧ normaleAusstattung ⟨.ja, false, false, false, .offen⟩ = .offen ∧
+    normaleAusstattung ⟨.offen, false, false, false, .ja⟩ = .offen ∧ normaleAusstattung ⟨.offen, false, false, false, .nein⟩ = .nein := by decide
 
 /-- § 2 Z 3: Merkmale einer Baulichkeit als Heim. -/
 structure Heim where
@@ -306,26 +306,13 @@ theorem istHeim_gemeinschaftsraeume (h : Heim) :
 
 /-- Jedes notwendige Merkmal einzeln fehlend. -/
 theorem istHeim_beispiele :
-    istHeim ⟨.ja, ⟨true, false, false, false, .ja⟩, true, false⟩ = .ja ∧
-    istHeim ⟨.nein, ⟨true, false, false, false, .ja⟩, true, true⟩ = .nein ∧
-    istHeim ⟨.ja, ⟨false, false, false, false, .ja⟩, true, true⟩ = .nein ∧
-    istHeim ⟨.ja, ⟨true, false, false, false, .ja⟩, false, true⟩ = .nein ∧
-    istHeim ⟨.offen, ⟨true, false, false, false, .ja⟩, true, false⟩ = .offen := by decide
+    istHeim ⟨.ja, ⟨.ja, false, false, false, .ja⟩, true, false⟩ = .ja ∧
+    istHeim ⟨.nein, ⟨.ja, false, false, false, .ja⟩, true, true⟩ = .nein ∧
+    istHeim ⟨.ja, ⟨.nein, false, false, false, .ja⟩, true, true⟩ = .nein ∧
+    istHeim ⟨.ja, ⟨.ja, false, false, false, .ja⟩, false, true⟩ = .nein ∧
+    istHeim ⟨.offen, ⟨.ja, false, false, false, .ja⟩, true, false⟩ = .offen := by decide
 
-/-! ## §§ 3 und 4: Eignung und Vertrag -/
-
-/-- § 3: Erscheint die Bauvereinigung nach ihrem Aufbau als geeignet? Eignung und Zuverlässigkeit von Eigentümern und Organwaltern, wirtschaftliche
-    Leistungsfähigkeit (insbesondere Eigenkapitalausstattung nach § 6) und das Gesamtbild des Aufbaus sind je eine Wertung; Annahme: keines darf
-    feststehend fehlen.
-
-    @key p3/t1 -/
-def eignung3 (eigentuemerUndOrganwalter wirtschaftlicheLeistungsfaehigkeit gesamtbild : Wertung) : Wertung :=
-  Wertung.und eigentuemerUndOrganwalter (Wertung.und wirtschaftlicheLeistungsfaehigkeit gesamtbild)
-
-/-- Jedes Merkmal einzeln fehlend. -/
-theorem eignung3_beispiele :
-    eignung3 .ja .ja .ja = .ja ∧ eignung3 .nein .ja .ja = .nein ∧ eignung3 .ja .nein .offen = .nein ∧ eignung3 .ja .ja .nein = .nein ∧
-    eignung3 .offen .ja .ja = .offen := by decide
+/-! ## § 4: Vertrag -/
 
 /-- § 4: Genossenschaftsvertrag, Gesellschaftsvertrag oder Satzung muss dem Gesetz entsprechen und den örtlichen Geschäftsbereich festlegen.
 

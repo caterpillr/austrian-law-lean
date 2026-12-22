@@ -82,14 +82,14 @@ Nicht übernommen:
 ## Befunde
 
 * **Hauptgeschäfte (`objektNachAbs1_grenzen`):** Wohnungen bis 150 m², Eigenheime mit höchstens zwei solcher Wohnungen.
-* **Nebengeschäfte (`nebengeschaeft_beispiele`):** nur im Inland (`nebengeschaeft_ausland`); Beteiligungen der Z 9 und 10 ohne übermäßige Kapitalbindung.
+* **Nebengeschäfte (`nebengeschaeft3_beispiele`):** nur im Inland (`nebengeschaeft_ausland`); Beteiligungen der Z 9 und 10 ohne übermäßige Kapitalbindung.
 * **Zustimmung (`zustimmbar_beispiele`, `zustimmungsfrei_beispiele`):** Abs 4 Satz 2 sind notwendige, Abs 4b hinreichende Bedingungen.
 
 **Annahmen:** Flächen in Hundertstel Quadratmeter, Anteile in Hundertstel Prozent. In § 7 Abs 2 gelten die 50 vH je Gebietskörperschaft. ‚Mehrheit der Anteile‘ ist mehr als die Hälfte.
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 184 Mutanten, 178 gültig, 170 getötet, 8 überlebt, 6 ungültig. Vier vertauschen die Argumente von `Wertung.und`. Vier sind gleichwertig, weil in beiden Lesartpaaren die engere Lesart die weitere einschließt (mehr als die Hälfte enthält mehr als die Geschäftsräume) und das Drittel an der Stelle schon verfehlt ist. `giltAlsUnternehmenGenRevG` erreicht das Werkzeug nicht; ein gezielter Mutant scheitert.
+`tools/mutiere.py`, `-j 2`, 22. Dezember 2026: 211 Mutanten, 205 gültig, 196 getötet, 9 überlebt, 6 ungültig. Fünf vertauschen die Argumente von `Wertung.und` oder `Wertung.oder`. Vier sind gleichwertig, weil in beiden Lesartpaaren die engere Lesart die weitere einschließt (mehr als die Hälfte enthält mehr als die Geschäftsräume) und das Drittel an der Stelle schon verfehlt ist. `giltAlsUnternehmenGenRevG` erreicht das Werkzeug nicht; ein gezielter Mutant scheitert.
 
 ## Nicht modelliert
 
@@ -100,7 +100,7 @@ Nicht übernommen:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 7 Abs 1 bis 4e WGG | `objektNachAbs1_grenzen`, `geschaeftsraeume_grenzen`, `nebengeschaeft_beispiele`, `zustimmbar_beispiele`, `zustimmungsfrei_beispiele`, `geschaeftskreis4b_beispiele`
+-- Modultabelle: § 7 Abs 1 bis 4e WGG | `objektNachAbs1_grenzen`, `geschaeftsraeume_grenzen`, `nebengeschaeft3_beispiele`, `zustimmbar_beispiele`, `zustimmungsfrei_beispiele`, `geschaeftskreis4b_beispiele`
 
 namespace AustrianLawLean.WGG.Geschaeftskreis
 
@@ -139,15 +139,15 @@ def pflichtNachAbs1 (nachVertrag tatsaechlich eigenkapitalVornehmlich : Wertung)
 
 /-- Die Fläche von genau 150 m² gehört dazu, ein Hundertstel mehr nicht; drei Wohnungen sind zu viel. -/
 theorem objektNachAbs1_grenzen :
-    objektNachAbs1 (.wohnung 15000 ⟨true, false, false, false, .ja⟩) true = .ja ∧
-    objektNachAbs1 (.wohnung 15001 ⟨true, false, false, false, .ja⟩) true = .nein ∧
-    objektNachAbs1 (.wohnung 15000 ⟨true, false, false, false, .ja⟩) false = .nein ∧
-    objektNachAbs1 (.wohnung 15000 ⟨false, false, false, false, .ja⟩) true = .nein ∧
-    objektNachAbs1 (.eigenheim [15000, 15000] ⟨true, false, false, false, .ja⟩) true = .ja ∧
-    objektNachAbs1 (.eigenheim [100, 15001] ⟨true, false, false, false, .ja⟩) true = .nein ∧
-    objektNachAbs1 (.eigenheim [100, 100, 100] ⟨true, false, false, false, .ja⟩) true = .nein ∧
-    objektNachAbs1 (.eigenheim [] ⟨true, false, false, false, .ja⟩) true = .nein ∧
-    objektNachAbs1 (.heim ⟨.ja, ⟨true, false, false, false, .ja⟩, true, false⟩) true = .ja ∧
+    objektNachAbs1 (.wohnung 15000 ⟨.ja, false, false, false, .ja⟩) true = .ja ∧
+    objektNachAbs1 (.wohnung 15001 ⟨.ja, false, false, false, .ja⟩) true = .nein ∧
+    objektNachAbs1 (.wohnung 15000 ⟨.ja, false, false, false, .ja⟩) false = .nein ∧
+    objektNachAbs1 (.wohnung 15000 ⟨.nein, false, false, false, .ja⟩) true = .nein ∧
+    objektNachAbs1 (.eigenheim [15000, 15000] ⟨.ja, false, false, false, .ja⟩) true = .ja ∧
+    objektNachAbs1 (.eigenheim [100, 15001] ⟨.ja, false, false, false, .ja⟩) true = .nein ∧
+    objektNachAbs1 (.eigenheim [100, 100, 100] ⟨.ja, false, false, false, .ja⟩) true = .nein ∧
+    objektNachAbs1 (.eigenheim [] ⟨.ja, false, false, false, .ja⟩) true = .nein ∧
+    objektNachAbs1 (.heim ⟨.ja, ⟨.ja, false, false, false, .ja⟩, true, false⟩) true = .ja ∧
     objektNachAbs1 (.sanierung .ja) true = .ja ∧ objektNachAbs1 (.sanierung .offen) true = .offen := by decide
 
 /-- Vertrag, Tatsache und Eigenkapitaleinsatz: jedes einzeln. -/
@@ -162,13 +162,15 @@ inductive Namen7 where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 1 Satz 2 und Abs 3 Z 1: Für die Geschäfte des Abs 1 wird die Bauvereinigung im eigenen Namen und auf eigene Rechnung tätig; die Errichtung
-    im fremden Namen steht nicht dort, sondern unter Abs 3 Z 1.
+    im fremden Namen steht nicht dort, sondern unter Abs 3 Z 1. `name`: in wessen Namen, `rechnung`: auf wessen Rechnung.
 
     @key p7/abs1/satz2 -/
-def errichtungNachAbs1 (n : Namen7) : Bool := n == .eigen
+def errichtungNachAbs1 (name rechnung : Namen7) : Bool := name == .eigen && rechnung == .eigen
 
-/-- Die Trennung der beiden Fälle. -/
-theorem errichtungNachAbs1_beispiele : errichtungNachAbs1 .eigen = true ∧ errichtungNachAbs1 .fremd = false := by decide
+/-- Name und Rechnung je einzeln. -/
+theorem errichtungNachAbs1_beispiele :
+    errichtungNachAbs1 .eigen .eigen = true ∧ errichtungNachAbs1 .fremd .eigen = false ∧ errichtungNachAbs1 .eigen .fremd = false ∧
+    errichtungNachAbs1 .fremd .fremd = false := by decide
 
 /-- § 7 Abs 1 Satz 3: Zusammenhängende Geschäfte „können“ auch für andere gemeinnützige Bauvereinigungen vorgenommen werden: Befugnis; für andere
     Auftraggeber sagt der Satz nichts.
@@ -205,7 +207,7 @@ def inVerwaltungEingeschlossen : Verwaltungsmassnahme → Wertung
   | .sonstigeBewirtschaftung g => g
 
 /-- Die genannten Maßnahmen und die Bedingungen der zwei beschränkten. -/
-theorem verwaltung_beispiele :
+theorem verwaltung7_beispiele :
     inVerwaltungEingeschlossen .finanzierungDerBewirtschaftung = .ja ∧ inVerwaltungEingeschlossen .instandhaltung = .ja ∧
     inVerwaltungEingeschlossen .instandsetzung = .ja ∧ inVerwaltungEingeschlossen .verbesserung = .ja ∧
     inVerwaltungEingeschlossen (.hauswerkstatt .ja) = .ja ∧ inVerwaltungEingeschlossen (.hauswerkstatt .nein) = .offen ∧
@@ -433,7 +435,7 @@ inductive Nebengeschaeft where
   /-- Z 4a. -/
   | wohnumfeld (w : Wohnumfeld)
   /-- Z 4b: Verwaltung von Baulichkeiten im Miteigentum, nach Sanierung größeren Umfanges oder öffentlich geförderter Errichtung. -/
-  | verwaltungEigenerBaulichkeit (imMiteigentum sanierungDurchgefuehrt errichtungGefoerdert : Bool)
+  | verwaltungEigenerBaulichkeit (imMiteigentum : Bool) (sanierungDurchgefuehrt : Wertung) (errichtungGefoerdert : Bool)
   /-- Z 5: Aufgaben der Wohnhaussanierung, Stadt- oder Dorferneuerung, Assanierung, Stadterneuerung. -/
   | erneuerungsaufgabe (art : Aufgabe5)
   /-- Z 6: Rechtsgeschäfte zur nachträglichen Übertragung des Eigentums. -/
@@ -453,7 +455,8 @@ inductive Nebengeschaeft where
   /-- Z 13: Wohnraum im Sinn des § 1 Abs 2 Z 1a MRG. -/
   | wohnraumNachMrg (nach1Abs2Z1a : Bool)
 
-/-- § 7 Abs 3: Fällt das Geschäft unter eine Ziffer? Nur im Inland (Satz 2). `ja`: ja; `nein`: keine Ziffer (dann Abs 4); `offen`: eine Wertung fehlt.
+/-- § 7 Abs 3: Fällt das Geschäft unter eine Ziffer? Nur im Inland (Satz 2). `ja`: ja; `nein`: keine Ziffer (dann Abs 4, sofern das Geschäft nicht schon unter Abs 1 bis 2 fällt, etwa nach Abs 1a Z 2);
+    `offen`: eine Wertung fehlt.
     Die Beteiligungen der Z 9 und 10 verlangen, dass keine übermäßige Kapitalbindung erfolgt (Z 10 letzter Halbsatz, „bei allen Beteiligungen“).
 
     @key p7/abs3/satz2
@@ -477,7 +480,7 @@ def nebengeschaeft3 (inland : Bool) (uebermaessigeKapitalbindung : Wertung) (g :
     | .stellplaetze u => u
     | .gemeinschaftseinrichtung a t => Wertung.ofBool (einrichtungNachZ4 a t)
     | .wohnumfeld w => wohnumfeldNachZ4a w
-    | .verwaltungEigenerBaulichkeit m s f => Wertung.ofBool (m || s || f)
+    | .verwaltungEigenerBaulichkeit m s f => Wertung.oder (Wertung.ofBool m) (Wertung.oder s (Wertung.ofBool f))
     | .erneuerungsaufgabe a => Wertung.ofBool (aufgabeNachZ5 a)
     | .nachtraeglicheUebertragung z2 zust => Wertung.ofBool (!z2 && !zust)
     | .gelder v => Wertung.ofBool (v != .dritter)
@@ -501,17 +504,18 @@ def nebengeschaeft3 (inland : Bool) (uebermaessigeKapitalbindung : Wertung) (g :
 theorem nebengeschaeft_ausland (k : Wertung) (g : Nebengeschaeft) : nebengeschaeft3 false k g = .nein := rfl
 
 /-- Die Ziffern, je erfüllt und verfehlt. -/
-theorem nebengeschaeft_beispiele :
+theorem nebengeschaeft3_beispiele :
     nebengeschaeft3 true .nein .errichtungFremd = .ja ∧
     nebengeschaeft3 true .nein (.geschaeftsraeume true false ⟨200, 100, 0⟩) = .ja ∧
     nebengeschaeft3 true .nein (.stellplaetze .nein) = .nein ∧ nebengeschaeft3 true .nein (.stellplaetze .offen) = .offen ∧
     nebengeschaeft3 true .nein (.gemeinschaftseinrichtung .bewohner .betrieb) = .ja ∧
     nebengeschaeft3 true .nein (.gemeinschaftseinrichtung (.wohnbevoelkerung false) .betrieb) = .nein ∧
     nebengeschaeft3 true .nein (.wohnumfeld ⟨.ja, .ja, false⟩) = .nein ∧
-    nebengeschaeft3 true .nein (.verwaltungEigenerBaulichkeit true false false) = .ja ∧
-    nebengeschaeft3 true .nein (.verwaltungEigenerBaulichkeit false true false) = .ja ∧
-    nebengeschaeft3 true .nein (.verwaltungEigenerBaulichkeit false false true) = .ja ∧
-    nebengeschaeft3 true .nein (.verwaltungEigenerBaulichkeit false false false) = .nein := by decide
+    nebengeschaeft3 true .nein (.verwaltungEigenerBaulichkeit true .nein false) = .ja ∧
+    nebengeschaeft3 true .nein (.verwaltungEigenerBaulichkeit false .ja false) = .ja ∧
+    nebengeschaeft3 true .nein (.verwaltungEigenerBaulichkeit false .nein true) = .ja ∧
+    nebengeschaeft3 true .nein (.verwaltungEigenerBaulichkeit false .nein false) = .nein ∧
+    nebengeschaeft3 true .nein (.verwaltungEigenerBaulichkeit false .offen false) = .offen := by decide
 
 /-- Z 5 bis Z 8. -/
 theorem nebengeschaeft_beispiele_5bis8 :
@@ -558,23 +562,8 @@ def feststellungspflicht3a (antrag : Bool) (zweifel : Wertung) : Wertung :=
   if antrag && zweifel = .ja then .ja else .offen
 
 /-- Nur auf Antrag und im Zweifel bejaht. -/
-theorem feststellung_beispiele :
+theorem feststellung3a_beispiele :
     feststellungspflicht3a true .ja = .ja ∧ feststellungspflicht3a false .ja = .offen ∧ feststellungspflicht3a true .nein = .offen := by decide
-
-/-- § 7 Abs 4 Satz 1: Bedarf ein Geschäft der Zustimmung? Fällt es unter Abs 1 bis 3, nach diesem Satz nicht; sonst, wenn es im Rahmen ordnungsmäßiger
-    Wirtschaftsführung notwendig wird, ja. Für nicht notwendige Geschäfte sagt der Satz nichts (`offen`).
-
-    @key p7/abs4/satz1 -/
-def zustimmungNoetig4 (unterAbs1bis3 notwendig : Wertung) : Wertung :=
-  match unterAbs1bis3 with
-  | .ja => .nein
-  | .nein => if notwendig = .ja then .ja else .offen
-  | .offen => .offen
-
-/-- Der Zuordnung nach Abs 1 bis 3 geht die Frage der Notwendigkeit nach. -/
-theorem zustimmungNoetig_beispiele :
-    zustimmungNoetig4 .ja .ja = .nein ∧ zustimmungNoetig4 .nein .ja = .ja ∧ zustimmungNoetig4 .nein .nein = .offen ∧
-    zustimmungNoetig4 .offen .ja = .offen := by decide
 
 /-- Eine Beteiligung an anderen als den in Abs 3 Z 9 und 10 genannten Unternehmungen (Abs 4 Satz 2). -/
 structure Beteiligung4 where
@@ -707,6 +696,68 @@ def giltAlsUnternehmenGenRevG (t : Tochter4b) : Wertung := zustimmungsfrei4b t
 theorem genRevG_fiktion_beispiele :
     giltAlsUnternehmenGenRevG ⟨true, true, 5001, .nein, true⟩ = .ja ∧ giltAlsUnternehmenGenRevG ⟨true, true, 1, .nein, true⟩ = .offen := by decide
 
+/-! ## § 7 Abs 4 Satz 1 mit den Ausnahmen der Abs 4a und 4b -/
+
+/-- Was für ein Geschäft es ist, soweit es für die Ausnahmen der Abs 4a und 4b zählt. -/
+inductive Gegenstand4 where
+  /-- Wohnungsbezogene Dienstleistung der Gebäudebewirtschaftung (Abs 4a) mit den zwei Merkmalen. -/
+  | dienstleistung (imZusammenhang vorwiegendFuerBewohner : Wertung)
+  /-- Beteiligung an anderen als den in Abs 3 Z 9 und 10 genannten Unternehmungen (Abs 4b). -/
+  | beteiligung (t : Tochter4b)
+  /-- Weder noch. -/
+  | anderes
+
+/-- Ist das Geschäft nach Abs 4a oder 4b von der Zustimmung ausgenommen? `ja`: ausgenommen (`dienstleistungOhneZustimmung4a` bzw. `zustimmungsfrei4b`);
+    `nein`: eine Voraussetzung fehlt feststehend (dann gilt Abs 4 Satz 1) oder die Ausnahmen sind nicht einschlägig; `offen`: eine Wertung fehlt. -/
+def ausnahme4 : Gegenstand4 → Wertung
+  | .dienstleistung z v =>
+    if dienstleistungOhneZustimmung4a z v = .ja then .ja else if z = .nein ∨ v = .nein then .nein else .offen
+  | .beteiligung t =>
+    if zustimmungsfrei4b t = .ja then .ja
+    else if !(t.gmbh && t.geschaeftskreisBeschraenkt && decide (5000 < t.anteilBauvereinigungen) && t.sichert9a2a) ||
+        t.uebermaessigeKapitalbindung = .ja then .nein
+    else .offen
+  | .anderes => .nein
+
+/-- § 7 Abs 4 Satz 1 mit Abs 4a und 4b: Bedarf ein Geschäft der Zustimmung? Fällt es unter Abs 1 bis 3 oder ist es feststehend nach Abs 4a oder 4b
+    ausgenommen, nein. Ist die Ausnahme offen, offen. Sonst: wenn es im Rahmen ordnungsmäßiger Wirtschaftsführung notwendig wird, ja; für nicht
+    notwendige Geschäfte sagt der Satz nichts (`offen`).
+
+    @key p7/abs4/satz1 -/
+def zustimmungNoetig4 (unterAbs1bis3 notwendig : Wertung) (gegenstand : Gegenstand4) : Wertung :=
+  match unterAbs1bis3, ausnahme4 gegenstand with
+  | .ja, _ | _, .ja => .nein
+  | _, .offen => .offen
+  | .nein, .nein => if notwendig = .ja then .ja else .offen
+  | .offen, .nein => .offen
+
+/-- Was nach Abs 4a oder 4b keiner Zustimmung bedarf, bedarf ihrer auch nach Abs 4 Satz 1 nicht. -/
+theorem zustimmungNoetig4_folgt_abs4a_4b (u n : Wertung) :
+    (∀ z v, dienstleistungOhneZustimmung4a z v = .ja → zustimmungNoetig4 u n (.dienstleistung z v) = .nein) ∧
+    (∀ t, zustimmungsfrei4b t = .ja → zustimmungNoetig4 u n (.beteiligung t) = .nein) := by
+  constructor
+  · intro z v h
+    unfold zustimmungNoetig4 ausnahme4
+    cases u <;> simp [h]
+  · intro t h
+    unfold zustimmungNoetig4 ausnahme4
+    cases u <;> simp [h]
+
+/-- Zuordnung, Ausnahmen und Notwendigkeit je einzeln. -/
+theorem zustimmungNoetig_beispiele :
+    zustimmungNoetig4 .ja .ja .anderes = .nein ∧ zustimmungNoetig4 .nein .ja .anderes = .ja ∧
+    zustimmungNoetig4 .nein .nein .anderes = .offen ∧ zustimmungNoetig4 .offen .ja .anderes = .offen ∧
+    zustimmungNoetig4 .nein .ja (.dienstleistung .ja .ja) = .nein ∧ zustimmungNoetig4 .offen .ja (.dienstleistung .ja .ja) = .nein ∧
+    zustimmungNoetig4 .nein .ja (.dienstleistung .offen .ja) = .offen ∧ zustimmungNoetig4 .nein .ja (.dienstleistung .offen .nein) = .ja ∧
+    zustimmungNoetig4 .nein .ja (.dienstleistung .nein .ja) = .ja ∧
+    zustimmungNoetig4 .nein .ja (.beteiligung ⟨true, true, 5001, .nein, true⟩) = .nein ∧
+    zustimmungNoetig4 .nein .ja (.beteiligung ⟨true, true, 5001, .offen, true⟩) = .offen ∧
+    zustimmungNoetig4 .nein .ja (.beteiligung ⟨true, true, 5001, .ja, true⟩) = .ja ∧
+    zustimmungNoetig4 .nein .ja (.beteiligung ⟨false, true, 5001, .nein, true⟩) = .ja ∧
+    zustimmungNoetig4 .nein .ja (.beteiligung ⟨true, false, 5001, .nein, true⟩) = .ja ∧
+    zustimmungNoetig4 .nein .ja (.beteiligung ⟨true, true, 5000, .nein, true⟩) = .ja ∧
+    zustimmungNoetig4 .nein .ja (.beteiligung ⟨true, true, 5001, .nein, false⟩) = .ja := by decide
+
 /-! ## § 7 Abs 4c, 4d und 4e -/
 
 /-- Zu übermittelnde Schriftstücke nach § 6a KStG. -/
@@ -733,7 +784,7 @@ def uebermittelt4c (betrifftAbs4bis4b : Bool) (s : Schriftstueck4c) : Option Ueb
   else none
 
 /-- Wer was schickt. -/
-theorem uebermittlung_beispiele :
+theorem uebermittlung4c_beispiele :
     uebermittelt4c true .antrag = some .bauvereinigung ∧ uebermittelt4c true .bescheid = some .finanzbehoerde ∧
     uebermittelt4c false .antrag = none := by decide
 
