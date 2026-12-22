@@ -1463,6 +1463,23 @@
         "AustrianLawLean/AGesVG/Vollziehung.lean"
       ],
       "notiz": "RIS-Kürzel Anti-GesichtsverhüllungsG (AGesVG, Gesetzesnummer 20009892); am 21. 12. 2026 abgefragt (Rechtssätze, `tools/rechtsprechung.py norm`); unter dem Kürzel AGesVG findet das RIS nichts"
+    },
+    {
+      "gesichtet": [],
+      "norm": "VolksanwaltschaftsG 1982 §1",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kollegium.lean",
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VolksanwaltschaftsG 1982 §1",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ]
     }
   ]
 }

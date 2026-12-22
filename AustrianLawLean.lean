@@ -1203,6 +1203,7 @@ import AustrianLawLean.Faelle.Wirtshausautomat
 import AustrianLawLean.Faelle.WMGZeitreihe
 import AustrianLawLean.Faelle.Wochenbett
 import AustrianLawLean.Faelle.WohnungLokalBelaestigung
+import AustrianLawLean.Faelle.Zeugenladung
 import AustrianLawLean.Faelle.Zinshaus
 import AustrianLawLean.Faelle.Zivildienst
 import AustrianLawLean.Faelle.ZugangZumAmt
@@ -1427,6 +1428,7 @@ import AustrianLawLean.Fragen.Kriegsopfer
 import AustrianLawLean.Fragen.Krypto
 import AustrianLawLean.Fragen.KuendigungDauerschuld
 import AustrianLawLean.Fragen.Kuendigungsverfahren
+import AustrianLawLean.Fragen.Kuenstler
 import AustrianLawLean.Fragen.Kundgebung
 import AustrianLawLean.Fragen.LandarbeitsG
 import AustrianLawLean.Fragen.Landesabgaben1
@@ -1553,6 +1555,7 @@ import AustrianLawLean.Fragen.VerwaltungspraxisWegzug
 import AustrianLawLean.Fragen.VerwaltungspraxisWertpapiere
 import AustrianLawLean.Fragen.VerwaltungspraxisWohnung
 import AustrianLawLean.Fragen.Verwaltungsverfahren
+import AustrianLawLean.Fragen.Volksanwaltschaft
 import AustrianLawLean.Fragen.Volksbegehren
 import AustrianLawLean.Fragen.Vormerkungen
 import AustrianLawLean.Fragen.Waehlerevidenz
@@ -1579,6 +1582,7 @@ import AustrianLawLean.Fragen.Wohnungskauf
 import AustrianLawLean.Fragen.WohnungUndGeheimnis
 import AustrianLawLean.Fragen.Zahlungsdienste
 import AustrianLawLean.Fragen.Zeitkarte
+import AustrianLawLean.Fragen.Zeugengebuehr
 import AustrianLawLean.Fragen.Zivilprozess
 import AustrianLawLean.Fragen.Zulassung
 import AustrianLawLean.FreiwG.Dienste
@@ -1605,6 +1609,8 @@ import AustrianLawLean.FSVG.Einkauf
 import AustrianLawLean.FSVG.Pflichtversicherung
 import AustrianLawLean.GBG.Eintragung
 import AustrianLawLean.GBG.Rangordnung
+import AustrianLawLean.GebAG.Frist
+import AustrianLawLean.GebAG.Zeuge
 import AustrianLawLean.GebG.Eingaben
 import AustrianLawLean.GebG.Mietvertrag
 import AustrianLawLean.GebG.Reisedokumente
@@ -1945,6 +1951,8 @@ import AustrianLawLean.KSchG.Zusatzzahlungen
 import AustrianLawLean.KStG.KoerperschaftenUndGruppen
 import AustrianLawLean.KStG.Koerperschaftsteuer
 import AustrianLawLean.KStG.Vergleich
+import AustrianLawLean.KSVFG.Anspruch
+import AustrianLawLean.KSVFG.Zuschuss
 import AustrianLawLean.KtnAGO.Gemeinderat
 import AustrianLawLean.KtnBStG.Angehoerige
 import AustrianLawLean.KtnBStG.Fristen
@@ -2999,6 +3007,8 @@ import AustrianLawLean.VOG.Leistungen
 import AustrianLawLean.VoGrG.Amtssprache
 import AustrianLawLean.VoGrG.Topographie
 import AustrianLawLean.VoGrG.Volksgruppen
+import AustrianLawLean.VolksAG.Kollegium
+import AustrianLawLean.VolksAG.Kommissionen
 import AustrianLawLean.VStG.Strafverfahren
 import AustrianLawLean.VStG.Verjaehrung
 import AustrianLawLean.VwGG.AllgemeineBestimmungen

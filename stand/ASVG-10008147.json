@@ -87,12 +87,16 @@
       "dateien": [
         "AustrianLawLean/ASVG/Pflichtversicherung.lean",
         "AustrianLawLean/Faelle/Freiwilligenjahr.lean",
-        "AustrianLawLean/Faelle/Pflegegeld.lean"
+        "AustrianLawLean/Faelle/Pflegegeld.lean",
+        "AustrianLawLean/KSVFG/Anspruch.lean"
       ],
       "bekannt": [
         "NOR40281281"
       ],
-      "notiz": "NOR40281281 (ab 2027-04-01, BGBl. I Nr. 89/2026): Abs 1 Z 18 (Zusteller von Zeitungen) durch VfGH aufgehoben; die sonstigen Ausnahmen sind im Modell ein Parameter, Abs 2 und 3 wörtlich gleich."
+      "notiz": "NOR40281281 (ab 2027-04-01, BGBl. I Nr. 89/2026): Abs 1 Z 18 (Zusteller von Zeitungen) durch VfGH aufgehoben; die sonstigen Ausnahmen sind im Modell ein Parameter, Abs 2 und 3 wörtlich gleich.",
+      "historisch": [
+        "NOR40177275"
+      ]
     },
     {
       "kurz": "ASVG",
