@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "20002994",
+  "indizes": [
+    "93/01 Eisenbahn"
+  ],
   "normen": [
     {
       "kurz": "SeilbG 2003",
@@ -93,6 +96,48 @@
       "dateien": [
         "AustrianLawLean/SeilbG/Konzession.lean"
       ]
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR40209265",
+      "hash": "sha256:a30a1e102ae6dd1fe6d34a0d5a3062bd5a94dda98b344c7b10c7a1ad64034190",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "Abs 1 (Übergang, genannt)"
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR40228890",
+      "hash": "sha256:1a31ec97089e409c80de1c42e8e38c141dd7788feec6340041b20c01dd54250d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "COVID-19-Hemmung, ausgenommen"
+    },
+    {
+      "kurz": "SeilbG 2003",
+      "gesetzesnummer": "20002994",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR40209267",
+      "hash": "sha256:dd10e79961418470c36f3e5fe54985652b9abe9acececd71a9c4c2455f297566",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "Abs 4 Z 2 (Inkrafttreten)"
     }
   ],
   "judikatur": [
@@ -103,6 +148,24 @@
       "dateien": [
         "AustrianLawLean/SeilbG/Konzession.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "SeilbG §49a",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "am 22. 12. 2026: LVwG-2026/15/0885-5 (Tirol, Revision zugelassen)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SeilbG §49a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SeilbG/Konzession.lean"
+      ],
+      "notiz": "am 22. 12. 2026: keine Treffer (Rechtssätze und Entscheidungstexte)"
     }
   ]
 }

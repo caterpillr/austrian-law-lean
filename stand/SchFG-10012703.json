@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "10012703",
+  "indizes": [
+    "94/01 Schiffsverkehr"
+  ],
   "normen": [
     {
       "kurz": "SchFG",
@@ -40,6 +43,68 @@
         "AustrianLawLean/SchFG/Befaehigung.lean"
       ],
       "notiz": "Abs 2 (gültig ab 17. 1. 2022)"
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR12158402",
+      "hash": "sha256:dd7da28fa1744ebdfc2506ac0de09c6bdf4aa9456ad21fab436e00407bc35290",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SchFG/Befaehigung.lean"
+      ],
+      "notiz": "Übergang alter Schifferausweise, genannt"
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR40240204",
+      "hash": "sha256:74348b782755e712c70864434de78c2b7bd48b173729a8ce9e1c95f36a9276b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SchFG/Befaehigung.lean"
+      ],
+      "notiz": "Abs 6, genannt"
+    },
+    {
+      "kurz": "SchFG",
+      "gesetzesnummer": "10012703",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR40240241",
+      "hash": "sha256:3d22179b71f73f34586fd1630ce025836070bb90864a41760bce054215e4a3b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SchFG/Befaehigung.lean"
+      ],
+      "notiz": "Übergang, genannt"
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "SchFG §125",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/SchFG/Befaehigung.lean"
+      ],
+      "notiz": "am 22. 12. 2026: LVwG-459-1/2023-R1 (Vorarlberg)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SchFG §125",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SchFG/Befaehigung.lean"
+      ],
+      "notiz": "am 22. 12. 2026: keine Treffer"
     }
   ]
 }

@@ -5,9 +5,9 @@ import AustrianLawLean.SchFG.Befaehigung
 /-!
 # Fragen: Befristungen im Verkehrsrecht (Seilbahn, Güterbeförderung, Schifffahrt)
 
-Beispielfragen an die Module `SeilbG/Konzession`, `GuetbefG/Gueltigkeitsdauer` und `SchFG/Befaehigung`. Die Antworten gelten im Modell
-(siehe Dateikopf der Module); Monate sind ganze Monate, die Gültigkeit endet am Jahrestag (Lesart). Keine
-Rechtsauskunft. Siehe README.
+Beispielfragen an die Module `SeilbG/Konzession`, `GuetbefG/Gueltigkeitsdauer` und `SchFG/Befaehigung`. Die Antworten gelten im
+Modell (siehe Dateikopf der Module); wo ein Termin auf einen freien Tag fällt oder der Text schweigt, ist die Antwort offen.
+Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Verkehrsrecht
@@ -15,67 +15,93 @@ namespace AustrianLawLean.Fragen.Verkehrsrecht
 /-! ## Seilbahn-Konzession und Verlängerung -/
 
 open AustrianLawLean.SeilbG.Konzession in
-/-- **Frage:** Die Seilbahnkonzession läuft in 30 Monaten ab. Darf ich den Verlängerungsantrag schon jetzt stellen?
-    **Antwort:** Ja, der Antrag ist rechtzeitig: er liegt höchstens 36 und mindestens 12 Monate vor dem Ablauf (§ 28 Abs 1 und 4 SeilbG). -/
-theorem frage_seilbahn_verlaengerung_jetzt : verlaengerungsAntrag 30 0 = .rechtzeitig := by decide
+/-- **Frage:** Meine Seilbahnkonzession läuft am 15. Juni 2030 ab. Kann ich den Verlängerungsantrag am 15. Juni 2029 noch rechtzeitig
+    stellen? **Antwort:** Ja, das ist der letzte sichere Tag: ein Jahr vor dem Ablauf (§ 28 Abs 1 SeilbG). -/
+theorem frage_seilbahn_verlaengerung_jetzt : verlaengerungsAntrag ⟨2030, 6, 15⟩ ⟨2029, 6, 15⟩ = .rechtzeitig := by decide +kernel
 
 open AustrianLawLean.SeilbG.Konzession in
-/-- **Frage:** Ich stelle den Verlängerungsantrag acht Monate vor Ablauf. Ist er rechtzeitig?
-    **Antwort:** Nein, er ist zulässig, gilt aber als verspätet eingebracht (§ 28 Abs 1 Satz 2 SeilbG). -/
-theorem frage_seilbahn_verlaengerung_spaet : verlaengerungsAntrag 100 92 = .verspaetet := by decide
+/-- **Frage:** Ich stelle den Verlängerungsantrag am 20. Juni 2029, die Konzession läuft am 15. Juni 2030 ab. Ist er rechtzeitig?
+    **Antwort:** Nein, er ist zulässig, gilt aber als verspätet eingebracht (§ 28 Abs 1 Satz 2 SeilbG). Entscheidet die Behörde
+    nicht vor dem Ablauf, gilt die Konzession bis zur Entscheidung als verlängert (§ 28 Abs 3 Satz 3, nicht gerechnet). -/
+theorem frage_seilbahn_verlaengerung_spaet : verlaengerungsAntrag ⟨2030, 6, 15⟩ ⟨2029, 6, 20⟩ = .verspaetet := by decide +kernel
 
 open AustrianLawLean.SeilbG.Konzession in
-/-- **Frage:** Die Einstellungsfrist meines Seilbahnbetriebs endete im 10. Monat. Ich nehme den Betrieb im 13. Monat wieder auf. Muss die Konzession nach § 27 Z 2 entzogen werden?
-    **Antwort:** Nein, nicht nach Z 2: die Wiederaufnahme liegt drei Monate nach dem Ende der Einstellungsfrist. Die Gründe der Z 1 und 3 sind damit nicht geprüft. -/
-theorem frage_seilbahn_einstellung : einstellungsFolge 10 13 .keine = .keineEntziehungNachZ2 := by decide
+/-- **Frage:** Die Einstellungsfrist meines Seilbahnbetriebs endete am 1. Jänner 2030. Ich nehme den Betrieb am 30. April 2030 wieder
+    auf. Ist die Konzession nach § 27 Z 2 zu entziehen? **Antwort:** Ja: die Dreimonatsfrist endete am 1. April 2030, sicher war man
+    bis zu diesem Tag. Eine bewilligte Verlängerung ist hier keine. -/
+theorem frage_seilbahn_einstellung : einstellungsFolge ⟨2030, 1, 1⟩ ⟨2030, 4, 30⟩ .keine = .entziehungNachZ2 := by decide +kernel
 
 open AustrianLawLean.SeilbG.Konzession in
-/-- **Frage:** Die Frist wurde einmal bis Monat 14 verlängert, die Einstellungsfrist lief ursprünglich bis Monat 10. Ich nehme im Monat 15 wieder auf. Muss die Konzession entzogen werden?
-    **Antwort:** Offen: Es hängt davon ab, ob ‚diese Frist‘ in § 27 Z 2 SeilbG, die verlängert werden darf, die Dreimonatsfrist oder die Einstellungsfrist meint. -/
-theorem frage_seilbahn_einstellung_verlaengert : einstellungsFolge 10 15 (.gewaehrt 14) = .offen := by decide
+/-- **Frage:** Die Einstellungsfrist endete am 1. Jänner 2030, die Frist wurde bis 2. Mai 2030 verlängert, ich nehme am 3. Juni 2030
+    wieder auf. Ist die Konzession zu entziehen? **Antwort:** Offen: Es hängt davon ab, ob ‚diese Frist‘ in § 27 Z 2 SeilbG die
+    Dreimonatsfrist oder die Einstellungsfrist meint. Sicher war man bis 2. Mai 2030. -/
+theorem frage_seilbahn_einstellung_verlaengert :
+    einstellungsFolge ⟨2030, 1, 1⟩ ⟨2030, 6, 3⟩ (.gewaehrt ⟨2030, 5, 2⟩) = .offen := by decide +kernel
 
 open AustrianLawLean.SeilbG.Konzession in
-/-- **Frage:** Beträgt die Grundfrist des § 49a Abs 2 SeilbG für die erste Generalrevision 40 Jahre ab der erstmaligen Betriebsbewilligung, wenn die Seilbahn kein Schlepplift ist?
-    **Antwort:** Ja, 480 Monate, wenn die Verordnung nach § 49a Abs 8 in Kraft ist. Ob das für eine bestimmte Seilbahn die Fälligkeit ist, sagt das nicht: § 4 SeilGV setzt für viele Fälle andere Fristen. -/
-theorem frage_seilbahn_generalrevision : generalrevisionGrundfrist true false 0 0 = some 480 := by decide
+/-- **Frage:** Die erste Betriebsbewilligung meiner Seilbahn (kein Schlepplift, nicht verlängert, nicht wiederaufgestellt) ist vom
+    6. März 1974. Bis wann muss die erste Generalrevision abgeschlossen sein? **Antwort:** Bis 1. November 2028 (§ 4 Abs 3 Z 2 lit b
+    SeilGV, so auch LVwG Tirol, LVwG-2026/15/0885-5; die Revision ist zugelassen). Sicher ist man, wer bis dahin abschließt. -/
+theorem frage_seilbahn_generalrevision :
+    generalrevisionFaellig (musterAnlage ⟨1974, 3, 6⟩) 0 = .am ⟨2028, 11, 1⟩ := by decide +kernel
 
-/-! ## Gemeinschaftslizenz und Fahrerbescheinigung -/
-
-open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
-/-- **Frage:** Eine Gemeinschaftslizenz wurde nach der Novelle 2025 im Monat 0 ausgestellt, es besteht kein Abgabegrund. Liegt der 100. Monat noch in der Befristung?
-    **Antwort:** Ja, sie wird auf zehn Jahre ausgestellt (§ 7a Abs 2 GütbefG). -/
-theorem frage_lizenz_gueltig : lizenzStand (.nachNovelle 0) false 100 = .innerhalbDerBefristung := by decide
+/-! ## Gemeinschaftslizenz, Fahrerbescheinigung und Nachweis -/
 
 open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
-/-- **Frage:** Meine Gemeinschaftslizenz stammt aus der Zeit vor der Novelle 2025 und endet laut Urkunde mit Beginn des Monats 60. Ist sie im Monat 70 noch innerhalb der Befristung, weil Lizenzen zehn Jahre gelten?
-    **Antwort:** Nein, sie behält ihr Gültigkeitsdatum (§ 26 Abs 12 GütbefG). -/
-theorem frage_altlizenz : lizenzStand (.vorNovelle 0 (some 60)) false 70 = .ausserhalbDerBefristung := by decide
+/-- **Frage:** Eine Gemeinschaftslizenz wurde am 31. Jänner 2026 ausgestellt, es besteht kein Abgabegrund. Liegt der 1. Jänner 2036
+    noch in der Befristung? **Antwort:** Ja, sie wird auf zehn Jahre ausgestellt (§ 7a Abs 2 GütbefG). -/
+theorem frage_lizenz_gueltig :
+    lizenzStand ⟨⟨2026, 1, 31⟩, none⟩ false ⟨2036, 1, 1⟩ = .innerhalbDerBefristung := by decide
 
 open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
-/-- **Frage:** Eine Fahrerbescheinigung wurde im Monat 0 ausgestellt. Liegt der 60. Monat noch in der Befristung?
-    **Antwort:** Nein, sie wird auf fünf Jahre ausgestellt (§ 7b Abs 2 GütbefG); am Jahrestag ist sie nach der Lesart des Modells abgelaufen. -/
-theorem frage_fahrerbescheinigung_abgelaufen : imBefristungszeitraum 0 fahrerbescheinigungDauer 60 = false := by decide
+/-- **Frage:** Meine Gemeinschaftslizenz wurde am 1. Februar 2020 ausgestellt und gilt laut Urkunde bis 31. Jänner 2030. Ist sie am
+    1. März 2030 noch innerhalb der Befristung, weil Lizenzen zehn Jahre gelten? **Antwort:** Nein, sie behält ihr Gültigkeitsdatum
+    (§ 26 Abs 12 GütbefG). -/
+theorem frage_altlizenz :
+    lizenzStand ⟨⟨2020, 2, 1⟩, some ⟨2030, 1, 31⟩⟩ false ⟨2030, 3, 1⟩ = .ausserhalbDerBefristung := by decide
 
 open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
-/-- **Frage:** Ich brauche keine Abstellplätze nachzuweisen (keine Konzession nach § 1 Abs 1 Z 1). Im Verfahren über meine Gemeinschaftslizenz wurden die Voraussetzungen überprüft. Muss ich den fälligen Zehnjahresnachweis trotzdem erbringen?
-    **Antwort:** Offen: Die Überprüfung gilt als Überprüfung der Voraussetzungen (§ 5 Abs 1a Satz 2), ob sie den Nachweis ersetzt, sagt der Text nicht. -/
+/-- **Frage:** Eine Fahrerbescheinigung wurde am 31. Jänner 2026 ausgestellt. Liegt der 31. Jänner 2031 noch in der Befristung?
+    **Antwort:** Offen: Es ist der Jahrestag. § 902 Abs 2 ABGB spricht dafür, dass sie noch gilt, regelt aber Fristen. Sicher ist
+    man bis 30. Jänner 2031. -/
+theorem frage_fahrerbescheinigung_abgelaufen :
+    befristung ⟨2026, 1, 31⟩ fahrerbescheinigungDauer ⟨2031, 1, 31⟩ = .offen := by decide
+
+open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
+/-- **Frage:** Ich brauche keine Abstellplätze nachzuweisen (keine Konzession nach § 1 Abs 1 Z 1). Im Verfahren über meine
+    Gemeinschaftslizenz wurden die Voraussetzungen überprüft. Muss ich den fälligen Zehnjahresnachweis trotzdem erbringen?
+    **Antwort:** Offen: Die Überprüfung gilt als Überprüfung der Voraussetzungen (§ 5 Abs 1a Satz 2), ob sie den Nachweis
+    ersetzt, sagt der Text nicht. -/
 theorem frage_konzession_nachweis : nachweisNoetig true false = .offen := by decide
+
+open AustrianLawLean.GuetbefG.Gueltigkeitsdauer in
+/-- **Frage:** Meine Konzession wurde am 15. Jänner 2019 erteilt, den Fünfjahresnachweis habe ich 2024 erbracht. Ist der nächste am
+    15. Jänner 2029 fällig? **Antwort:** Offen: ab Erteilung zehn Jahre (2029) oder zehn Jahre nach dem Nachweis 2024 (2034), das
+    Gesetz sagt es für alte Konzessionen nicht. Wer den Nachweis bis 15. Jänner 2029 erbringt, ist sicher. -/
+theorem frage_nachweis_alte_konzession : nachweisFaelligAm ⟨2019, 1, 15⟩ 10 = .offen := by decide
 
 /-! ## Schifferausweis und Befähigungszeugnis -/
 
 open AustrianLawLean.SchFG.Befaehigung in
-/-- **Frage:** Nach Vorfällen in den Monaten 0 und 5 passiert im Monat 10 ein dritter Anlass nach § 125 Abs 2. Wird das Befähigungszeugnis für zwei Jahre ausgesetzt?
-    **Antwort:** Ja, es ist der zweite Wiederholungsfall innerhalb von fünf Jahren ab dem ersten Anlass. -/
-theorem frage_befaehigung_aussetzung : aussetzungDauer [0, 5] 10 = .monate 24 := by decide
+/-- **Frage:** Nach Vorfällen am 1. Jänner 2023 und am 1. Juni 2023 passiert am 1. Jänner 2024 ein dritter Anlass nach § 125 Abs 2.
+    Wird das Befähigungszeugnis für zwei Jahre ausgesetzt? **Antwort:** Ja, es ist der zweite Wiederholungsfall innerhalb von fünf
+    Jahren ab dem ersten Anlass. Wie lange man danach wirklich nicht fahren darf, hängt auch vom Beginn der Aussetzung und von der
+    Wiederausfolgung des Zeugnisses ab (§ 125 Abs 7 und 10). -/
+theorem frage_befaehigung_aussetzung :
+    aussetzungDauer [⟨2023, 1, 1⟩, ⟨2023, 6, 1⟩] ⟨2024, 1, 1⟩ = .monate 24 := by decide
 
 open AustrianLawLean.SchFG.Befaehigung in
-/-- **Frage:** Anlässe in den Monaten 0 und 70, der nächste im Monat 75. Wie lange wird ausgesetzt?
-    **Antwort:** Offen: sechs Monate oder ein Jahr, je nachdem, ob mit dem Anlass im Monat 70 ein neuer Beobachtungszeitraum begann (§ 125 Abs 2 SchFG). -/
-theorem frage_befaehigung_neubeginn : aussetzungDauer [0, 70] 75 = .offen := by decide
+/-- **Frage:** Anlässe am 1. Jänner 2023 und am 1. März 2028, der nächste am 1. Juni 2028. Wie lange wird ausgesetzt?
+    **Antwort:** Offen: sechs Monate oder ein Jahr, je nachdem, ob mit dem Anlass 2028 ein neuer Beobachtungszeitraum begann
+    (§ 125 Abs 2 SchFG; die Materialien sprechen dafür, entschieden ist es nicht). -/
+theorem frage_befaehigung_neubeginn :
+    aussetzungDauer [⟨2023, 1, 1⟩, ⟨2028, 3, 1⟩] ⟨2028, 6, 1⟩ = .offen := by decide
 
 open AustrianLawLean.SchFG.Befaehigung in
-/-- **Frage:** Gilt der Schifferausweis eines Fremden mit siebenjähriger Aufenthaltsberechtigung zunächst über fünf Jahre hinaus?
-    **Antwort:** Nein, er ist längstens auf fünf Jahre zu befristen (§ 10 Abs 3 SchFG; Verlängerungen sind hier nicht geprüft). -/
-theorem frage_schifferausweis_fremde : schifferausweisFremde (.befristet 84) = 60 := by decide
+/-- **Frage:** Ich bin Fremder, mein Schifferausweis wird am 1. März 2026 ausgestellt, meine Aufenthaltsberechtigung gilt bis 2033.
+    Kann er über den 1. März 2031 hinaus befristet werden? **Antwort:** Nein, längstens auf fünf Jahre (§ 10 Abs 3 SchFG); nach dem
+    Wortlaut führen auch die Verlängerungen nicht darüber hinaus. -/
+theorem frage_schifferausweis_fremde :
+    schifferausweisFremde ⟨2026, 3, 1⟩ (.befristet ⟨2033, 1, 1⟩) = ⟨2031, 3, 1⟩ := by decide
 
 end AustrianLawLean.Fragen.Verkehrsrecht

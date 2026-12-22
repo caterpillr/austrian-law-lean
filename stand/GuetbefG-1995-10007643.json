@@ -1,5 +1,8 @@
 {
   "gesetzesnummer": "10007643",
+  "indizes": [
+    "50/03 Personen- und Güterbeförderung"
+  ],
   "normen": [
     {
       "kurz": "GütbefG 1995",
@@ -24,7 +27,11 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
-      ]
+      ],
+      "historisch": [
+        "NOR40022563"
+      ],
+      "notiz": "NOR40022563: Fassung ab 11. 8. 2001 (alle fünf Jahre)"
     },
     {
       "kurz": "GütbefG 1995",
@@ -65,6 +72,34 @@
         "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
       ],
       "notiz": "Abs 12 (alte Gemeinschaftslizenzen)"
+    },
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40270523",
+      "hash": "sha256:6039f61badb726b01fb5ec7fc2bfc482f1943c9e65364271f1f2040652d42f73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
+      ],
+      "notiz": "Abs 2a (Abgabepflicht, genannt)"
+    },
+    {
+      "kurz": "GütbefG 1995",
+      "gesetzesnummer": "10007643",
+      "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40270542",
+      "hash": "sha256:df5a2f55b0ec9ff5d02b71badbea06d41375c10becf9f70862397f3539f0ece2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/GuetbefG/Gueltigkeitsdauer.lean"
+      ],
+      "notiz": "Abs 8 (Inkrafttreten der Novelle 2025)"
     }
   ]
 }
