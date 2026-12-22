@@ -74,8 +74,10 @@ Elternbeitragsverordnung), beide zum Gastbeitrag und nicht zu den hier modellier
 **Annahmen:** (1) Arbeitsjahr nach § 8 Abs 1 Oö. KBBG (`LOO40024240`: „Das Arbeitsjahr von Kinderbildungs- und -betreuungseinrichtungen beginnt
 jeweils am 1. September und dauert bis zum 31. August des Folgejahres.“); es wird mit dem Kalenderjahr bezeichnet, in dem es beginnt.
 (2) Vollendung des Lebensjahres: Die erste Lesart ist die Ablaufregel für „bis zum“-Stichtage (`Datum.vollendetBisAblauf`,
-VwGH 95/08/0240, dort zu einem anderen Gesetz, hier **Analogie**; wie bei `NOeKGG.Pflichtjahr`), die Gegenlesart zählt das Lebensjahr erst
-mit dem Geburtstag als vollendet. „Bis zum 31. August nach Vollendung des sechsten Lebensjahres“ wird in beiden als der erste
+VwGH 95/08/0240, dort zu einem anderen Gesetz, hier **Analogie**; ebenso `SchPflG/Schulpflicht.lean`), die Gegenlesart zählt das Lebensjahr
+erst mit dem Geburtstag als vollendet. Auch dafür gibt es einen Rechtssatz, zur Strafmündigkeit, hier ebenso nur **Analogie**:
+VwGH 84/03/0354 (`ECLI:AT:VWGH:1985:1984030354.X02`): »Ein Lebensjahr wird am Geburtstag vollendet«. Beide stehen in
+`Grundlagen/Lebensalter.lean`; zu § 3a Oö. KBBG ist keiner ergangen, deshalb bleibt der 1. September offen. „Bis zum 31. August nach Vollendung des sechsten Lebensjahres“ wird in beiden als der erste
 31. August nach der jeweiligen Vollendung gelesen (**Lesart** für den Fall, dass die Vollendung auf den 31. August selbst fällt).
 (3) Die Meldung nach § 3c an die Bezirksverwaltungsbehörde ist nur als Fristlage modelliert.
 

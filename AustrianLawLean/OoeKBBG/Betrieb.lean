@@ -259,7 +259,7 @@ inductive Traeger where
   deriving DecidableEq, Repr
 
 /-- § 3 Abs 3a, 3b, 7 und 8, § 27 Abs 1a Satz 2: Was für einen Zeitpunkt des Besuchs verlangt werden darf. `vorSchuleintritt`: das Kind
-    ist noch nicht schulpflichtig; `minute`: Minute ab Mitternacht (13:00 Uhr = 780; ein Besuch über 13:00 Uhr hinaus ist davor und
+    besucht noch keine Schule; `minute`: Minute ab Mitternacht (13:00 Uhr = 780; ein Besuch über 13:00 Uhr hinaus ist davor und
     danach verschieden zu beurteilen); `verpflichtend`: der Besuch dient der Kindergartenpflicht (§ 3a). § 27 Abs 1a gilt nur für
     Einrichtungen, die weder frei noch betrieblich sind (§ 3 Abs 7 und 8); bei den anderen folgt das Ergebnis auch für den Pflichtbesuch
     aus Abs 3a. Der Kostenbeitrag bei unregelmäßigem Besuch ohne Rechtfertigung (§ 27 Abs 1a Satz 1) ist nicht abgebildet. Die Funktion prüft nicht, ob die Eingaben zusammenpassen

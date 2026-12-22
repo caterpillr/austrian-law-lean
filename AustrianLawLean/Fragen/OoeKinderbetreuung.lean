@@ -22,7 +22,7 @@ theorem frage_kindergartenpflicht_2026 :
 
 open AustrianLawLean.OoeKBBG.Kindergartenpflicht in
 /-- **Frage:** Mein Kind ist am 1. September 2021 geboren, wir sind in Oberösterreich hauptwohnsitzgemeldet: Ist es schon im Arbeitsjahr ab 1. September 2026 kindergartenpflichtig?
-    **Antwort:** Offen. Das Gesetz sagt nicht, ob an diesem Geburtstag das 5. Lebensjahr noch „bis zum 31. August“ vollendet ist. Nach der Ablaufregel (Vollendung mit Ablauf des Vortags) ja; zählt man erst mit dem Geburtstag, beginnt die Pflicht ein Jahr später. Bei einer Geburt am 2. September 2021: Nein, in diesem Arbeitsjahr noch nicht. -/
+    **Antwort:** Offen. Das Gesetz sagt nicht, ob an diesem Geburtstag das 5. Lebensjahr noch „bis zum 31. August“ vollendet ist. Nach der Ablaufregel (Vollendung mit Ablauf des Vortags, so VwGH 95/08/0240 zu einem anderen Gesetz) ja; zählt man erst mit dem Geburtstag (so VwGH 84/03/0354 zur Strafmündigkeit), beginnt die Pflicht ein Jahr später. Bei einer Geburt am 2. September 2021: Nein, in diesem Arbeitsjahr noch nicht. -/
 theorem frage_kindergartenpflicht_stichtag :
     lage ⟨⟨2021, 9, 1⟩, true, false⟩ 2026 = .stichtagOffen ∧
     ersterPflichtjahr ⟨2021, 9, 1⟩ = 2026 ∧ ersterPflichtjahrGeburtstag ⟨2021, 9, 1⟩ = 2027 ∧
@@ -35,8 +35,8 @@ theorem frage_urlaub_sechs_wochen :
     urlaubNachZ3Gedeckt 6 = false ∧ urlaubNachZ3Gedeckt 5 = true := by decide
 
 open AustrianLawLean.OoeKBBG.Kindergartenpflicht in
-/-- **Frage:** Wir wollen unser Kind vom Kindergartenbesuch abmelden, die Pflicht tritt 2026 ein. Ist die Frist eingehalten, wenn die Abmeldung erst am 16. Juli 2026 bei der Bildungsdirektion einlangt?
-    **Antwort:** Nein. Die Frist läuft „grundsätzlich bis 15. Juli“ (§ 3b Abs 1 Oö. KBBG), 2026 ein Mittwoch. Ob das Gesetz trotz „grundsätzlich“ eine spätere Abmeldung zulässt, sagt es nicht. -/
+/-- **Frage:** Wir wollen unser Kind vom Kindergartenbesuch abmelden, die Pflicht tritt 2026 ein. Ist die reguläre Frist eingehalten, wenn die Abmeldung erst am 16. Juli 2026 bei der Bildungsdirektion einlangt?
+    **Antwort:** Nein. Die Frist läuft „grundsätzlich bis 15. Juli“ (§ 3b Abs 1 Oö. KBBG), 2026 ein Mittwoch. Ob in Ausnahmefällen eine spätere Abmeldung möglich ist, bleibt offen: Das Wort „grundsätzlich“ schließt sie nicht aus, das Gesetz nennt aber keine Ausnahme. -/
 theorem frage_abmeldung_16_juli :
     abmeldungFristgerecht ⟨2026, 7, 16⟩ 2026 = .nein ∧ abmeldungFristgerecht ⟨2026, 7, 15⟩ 2026 = .ja := by decide +kernel
 

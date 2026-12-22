@@ -69,7 +69,8 @@ oder Lesart.
 
 **Annahmen:** (1) Der Stichtag ist der Tag, an dem die Gruppe geführt wird; „bis 31. August 2025“ schließt den 31. August ein. (2) Die
 Übergangshöchstzahl 23/22 gilt für Z 2 und Z 5 (Anmerkung zu Abs 1) und bei der Teilung von Plätzen nach Abs 5 Z 3 für die gleichzeitig
-Betreuten (Anmerkung zu Abs 5, Artikel II Abs 4 LGBl Nr 45/2024). (3) Die geteilten Plätze nach Abs 5 sind Plätze innerhalb der
+Betreuten (Anmerkung zu Abs 5, Artikel II Abs 4 LGBl Nr 45/2024). Artikel III Abs 5 LGBl Nr 56/2023 nennt die Gruppen nicht selbst; dass er
+Z 2 und Z 5 meint, sagt nur die Anmerkung des RIS. (3) Die geteilten Plätze nach Abs 5 sind Plätze innerhalb der
 Höchstzahl; das Modell prüft die Zahl der geteilten Plätze und der gleichzeitig Betreuten, nicht die Zahl der Angemeldeten.
 `belegung` zählt die Kinder der Gruppe (§ 7 Abs 1: ‚Zahl der Kinder pro Gruppe‘, Abs 4) ohne geteilte Plätze; auf die gleichzeitig
 Anwesenden kommt es nur beim Teilen nach Abs 5 an.

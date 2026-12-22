@@ -119,3 +119,8 @@ Klasse 1: keine. Klasse 2: Nr. 1 und 2. Klasse 3: Nr. 3 bis 7. Klasse 4: Nr. 8 b
 Zusätzlich aus der getrennten Durchsicht der Sätze: `kuerzereOeffnungGenuegt` heißt `kuerzereOeffnungUeberUntergrenze` (der Bedarfsnachweis
 wird nicht geprüft); Gegenbeispiel zur Überschneidung mit der Schulpflicht; Beispiele zu den allgemeinen Sätzen und zu den Teilungsfällen
 Z 2, 4 und 5; `lena_pflicht` zeigt auch 2027. Unmögliche Eingaben sind in den Docstrings genannt, nicht abgefangen.
+
+**Schlussprüfung (Claude, 22. Dezember 2026):** Alle Definitionen und Satzaussagen gegen den Text der §§ 2, 3 bis 3c, 7 bis 9, 11 und 27 und
+der vier Übergangsartikel gelesen; keine falsche Zahl. Ergänzt: für den 1. September beide Rechtssätze des VwGH zur Vollendung eines
+Lebensjahres (95/08/0240 und 84/03/0354, beide zu anderen Gesetzen); dass nur die Anmerkung des RIS die Übergangszahlen den Z 2 und Z 5
+zuordnet; `vorSchuleintritt` meint den Schulbesuch, nicht die Schulpflicht; die Frage zum 16. Juli fragt nach der regulären Frist.
