@@ -1622,6 +1622,7 @@ import AustrianLawLean.Fragen.Verbrechensopfer
 import AustrianLawLean.Fragen.VerbrechensopferAntrag
 import AustrianLawLean.Fragen.Vergnuegungssteuer
 import AustrianLawLean.Fragen.Verjaehrungsfristen
+import AustrianLawLean.Fragen.Verkehrsrecht
 import AustrianLawLean.Fragen.Vermoegen
 import AustrianLawLean.Fragen.VersammlungUndVerein
 import AustrianLawLean.Fragen.Verschollenheitsfristen
@@ -1873,6 +1874,7 @@ import AustrianLawLean.GSpG.Spielbankabgabe
 import AustrianLawLean.GSpG.Strafen
 import AustrianLawLean.GSVG.Beitrag
 import AustrianLawLean.GSVG.Beitragsgrundlage
+import AustrianLawLean.GuetbefG.Gueltigkeitsdauer
 import AustrianLawLean.GuKG.Kompetenz
 import AustrianLawLean.GuKG.Pflichten
 import AustrianLawLean.HAG.Hundeabgabe
@@ -2404,6 +2406,7 @@ import AustrianLawLean.SchaumwStG.Aufhebung
 import AustrianLawLean.SchBG.Anspruch
 import AustrianLawLean.SchBG.Besondere
 import AustrianLawLean.SchBG.Hoehe
+import AustrianLawLean.SchFG.Befaehigung
 import AustrianLawLean.SchOG.Berufsschule
 import AustrianLawLean.SchOG.Erwachsene
 import AustrianLawLean.SchOG.Fassung2027
@@ -2424,6 +2427,7 @@ import AustrianLawLean.SchUG.Kopftuchverbot
 import AustrianLawLean.SchUG.Verstaendigung
 import AustrianLawLean.SchUG.Widerspruch
 import AustrianLawLean.SchZG.Schuljahr
+import AustrianLawLean.SeilbG.Konzession
 import AustrianLawLean.SHGG.Anrechnung
 import AustrianLawLean.SHGG.Bezugsberechtigung
 import AustrianLawLean.SHGG.Hoechstsaetze
