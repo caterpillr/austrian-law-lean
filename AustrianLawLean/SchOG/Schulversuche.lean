@@ -47,7 +47,7 @@ viele Versuche in ihr laufen; öffentliche Schulen und Privatschulen mit Öffent
 den Materialien**, keine Rechtsprechung; die Materialien binden nicht wie der Wortlaut. Nichts sagt die Stelle dazu, wie der gesonderte
 Anteil je Bundesland an Pflichtschulen mit dem bundesweiten Anteil zusammenwirkt; die Bezugsmenge bleibt Eingabe. ‚schulartübergreifend‘
 heißt im Modell: Innerhalb der Bezugsmenge, die Abs 8 nennt, wird nicht nach Schularten getrennt gezählt; die Trennung der
-Pflichtschulen nach Bundesländern hebt das nicht auf.
+Pflichtschulen nach Bundesländern bleibt daneben bestehen.
 
 ## Befunde
 
@@ -74,7 +74,8 @@ Fällen mit der Zahl der Zustimmenden.
 ## Nicht modelliert
 
 * Der Schulversuchsplan (Abs 3 Satz 1), die Genehmigung und Betreuung (Abs 1, 5, 9), die Überführung in das Regelschulwesen (Abs 4), die
-  Anhörung des Schulforums (Abs 6), Privatschulen mit Öffentlichkeitsrecht (Abs 2), das Verhältnis zu Schulversuchen vor 2024.
+  Anhörung des Schulforums (Abs 6), die Regeln für Privatschulen mit Öffentlichkeitsrecht in Abs 2 (in den Anteil nach Abs 8 zählen
+  ihre Klassen mit), das Verhältnis zu Schulversuchen vor 2024.
 
 Keine Rechtsauskunft. Siehe README.
 -/

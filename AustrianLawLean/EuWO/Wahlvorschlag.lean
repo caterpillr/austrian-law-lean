@@ -216,9 +216,9 @@ Wahlwerber bei der Europawahl.
 * **Zwei Wege, zwei Fristbeginne (`zwei_wege`, `ziffern_rechtzeitig_gdw`):** Wer die ziffernmäßigen Ermittlungen
   rügt, erhebt zuerst binnen drei Tagen Einspruch (§ 79 EuWO) und hat dann eine Woche ab Zustellung des Bescheids
   (VfGH WI2/2014, § 68 Abs 1 VfGG; die Aussage steht in einer Entscheidung, die selbst andere Rügen betraf); wer anderes rügt, hat die Woche ab der Verlautbarung. Am selben Tag kann die eine
-  Rüge rechtzeitig und die andere verspätet sein. Ohne fristgerechten Einspruch zum gerügten Punkt ist die ziffernmäßige
+  Rüge rechtzeitig und die andere verspätet sein. Ohne wirksamen Einspruch zum gerügten Punkt ist die ziffernmäßige
   Rüge im Modell nie als rechtzeitig festgestellt (`ohne_einspruch_nie`, **Analogie** zu VfGH WI-1/87), bei einer
-  Änderung durch ein fremdes Rechtsmittel `offen`.
+  Änderung durch ein fremdes Rechtsmittel `offen`, ebenso wenn der Bescheid vor der Verlautbarung zugestellt wurde.
 * **Die Termine sind geordnet (`termine_geordnet`, ausgewiesen: Zahlen des Gesetzes):** Stichtag (spätestens 72. Tag vor dem Wahltag), Vorlage und
   förmliche Erklärung der Unionsbürger (44. Tag, 17 Uhr), Ergänzung und Zurückziehung einer Unterstützung (41. Tag),
   Zurückziehung des Wahlvorschlags (34. Tag, 17 Uhr), Zurückweisung und Abschluss (spätestens 31. Tag).
@@ -241,7 +241,7 @@ Wahlwerber bei der Europawahl.
   Europawahl gefunden. Das Modell gibt dem Wahlwerber deshalb höchstens `offen` (`wahlwerberLegitimation`); auch
   Frist und Umfang seiner Anfechtung sind nicht modelliert. `Legitimation.keine` sagt nur, dass der Vertreter
   (§ 80 Satz 1) nicht befugt ist.
-* Beim Einspruch (§ 79): die Begründung (Abs 2), die Richtigstellung und neue Verlautbarung nach einem erfolgreichen
+* Beim Einspruch (§ 79): die Anforderungen an die Begründung (Abs 2; `betrifftPunkt` setzt sie voraus), die Richtigstellung und neue Verlautbarung nach einem erfolgreichen
   Einspruch (Abs 3; `befund` nimmt an, dass es keine gab), Umfang und Frist der Anfechtung nach einem fremden
   Rechtsmittel (VfGH WI-1/87), und ob eine Rüge ziffernmäßige Ermittlungen betrifft (Eingabe `Ruege`).
 * Der Umfang der Anfechtung (Nichtigerklärung des ganzen Verfahrens oder eines Teils, § 80 Satz 2) und die
@@ -653,7 +653,8 @@ structure Einspruchsweg where
   ermittlungVerlautbart : Nat
   /-- Tag, an dem der Einspruch bei der Bundeswahlbehörde einlangt; `none`: keiner erhoben. -/
   einspruch : Option Nat
-  /-- Der Einspruch rügt den Punkt, den die Anfechtung rügt. -/
+  /-- Der Einspruch rügt den Punkt, den die Anfechtung rügt, und ist dazu hinlänglich begründet (§ 79 Abs 2; VfGH
+      WI-1/87 stellt auf das substantiierte Vorbringen ab). -/
   betrifftPunkt : Bool
   /-- Tag der Zustellung des Bescheids, mit dem der Einspruch abgewiesen wird (§ 79 Abs 4); `none`: noch nicht
       zugestellt. -/
@@ -696,7 +697,8 @@ inductive Fristbefund where
   | rechtzeitig
   /-- Ohne eigenen wirksamen Einspruch, aber das Ergebnis wurde durch das Rechtsmittel eines anderen verändert: Nach
       VfGH WI-1/87 ist die Anfechtung dann nicht schon deshalb ausgeschlossen; Umfang und Frist regelt das Modell
-      nicht. -/
+      nicht. Ebenso offen: Der Bescheid über den Einspruch wurde schon vor der Verlautbarung des Ergebnisses
+      zugestellt; ab welchem Tag die Woche dann läuft, sagen weder der Text noch VfGH WI2/2014. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -704,7 +706,9 @@ inductive Fristbefund where
     `einlangen` der Tag, an dem die Anfechtung beim VfGH einlangt. Die sonstige Rüge läuft ab der Verlautbarung, die
     ziffernmäßige ab der Zustellung des Bescheids über den Einspruch; die Dauer ist beide Male die Woche des § 80.
     Angenommen ist, dass die Verlautbarung nicht widerrufen wurde: Ein erfolgreicher Einspruch führt nach § 79 Abs 3
-    zu einer neuen Verlautbarung, die das Modell nicht abbildet. -/
+    zu einer neuen Verlautbarung, die das Modell nicht abbildet. Angenommen ist auch, dass § 84 Abs 1 (freie Tage hindern
+    den Lauf nicht) für das Ende der Woche ab der Zustellung ebenso gilt. Liegt die Zustellung vor der Verlautbarung, ist
+    das Ergebnis `offen`. -/
 def befund (verlautbarung einlangen : Nat) : Ruege → Fristbefund
   | .sonstige =>
       if einlangen < verlautbarung then .zuFrueh
@@ -715,17 +719,18 @@ def befund (verlautbarung einlangen : Nat) : Ruege → Fristbefund
         match bescheid w with
         | none => .instanzenzugNichtErschoepft
         | some z =>
-            if einlangen < z then .instanzenzugNichtErschoepft
+            if z < verlautbarung then .offen
+            else if einlangen < z then .instanzenzugNichtErschoepft
             else if anfechtungRechtzeitig z einlangen then .rechtzeitig else .verspaetet
       else if w.durchFremdesRechtsmittelVeraendert then .offen
       else .instanzenzugNichtErschoepft
 
 /-- Die ziffernmäßige Rüge ist genau dann rechtzeitig, wenn die Anfechtung nicht vor der Verlautbarung einlangt, der
-    Einspruch wirksam war, der Bescheid zugestellt ist und die Anfechtung am Tag der Zustellung oder binnen sieben
-    Tagen danach einlangt. Für alle Tage. -/
+    Einspruch wirksam war, der Bescheid nicht vor der Verlautbarung zugestellt wurde und die Anfechtung am Tag der
+    Zustellung oder binnen sieben Tagen danach einlangt. Für alle Tage. -/
 theorem ziffern_rechtzeitig_gdw (v e : Nat) (w : Einspruchsweg) :
     befund v e (.ziffernmaessig w) = .rechtzeitig ↔
-      v ≤ e ∧ einspruchWirksam w = true ∧ ∃ z, bescheid w = some z ∧ z ≤ e ∧ e ≤ z + 7 := by
+      v ≤ e ∧ einspruchWirksam w = true ∧ ∃ z, bescheid w = some z ∧ v ≤ z ∧ z ≤ e ∧ e ≤ z + 7 := by
   unfold befund
   by_cases hv : e < v
   · simp [hv]; omega
@@ -734,9 +739,11 @@ theorem ziffern_rechtzeitig_gdw (v e : Nat) (w : Einspruchsweg) :
     · cases hz : bescheid w with
       | none => simp [hv, hw, hz]
       | some z =>
-        by_cases h1 : e < z
-        · simp [hv, hw, hz, h1]; omega
-        · simp [hv, hw, hz, h1, anfechtungRechtzeitig]; omega
+        by_cases h0 : z < v
+        · simp [hv, hw, hz, h0]; omega
+        · by_cases h1 : e < z
+          · simp [hv, hw, hz, h0, h1]; omega
+          · simp [hv, hw, hz, h0, h1, anfechtungRechtzeitig]; omega
 
 /-- **Zwei Wege:** Liegt der Tag des Einlangens mehr als eine Woche nach der Verlautbarung, aber höchstens eine Woche
     nach der Zustellung des abweisenden Bescheids über einen wirksamen Einspruch, so ist die ziffernmäßige Rüge
@@ -745,18 +752,19 @@ theorem ziffern_rechtzeitig_gdw (v e : Nat) (w : Einspruchsweg) :
 theorem zwei_wege (v z e : Nat) (w : Einspruchsweg) (hw : einspruchWirksam w = true) (hz : bescheid w = some z)
     (h1 : v + 7 < e) (h2 : z ≤ e) (h3 : e ≤ z + 7) :
     befund v e (.ziffernmaessig w) = .rechtzeitig ∧ befund v e .sonstige = .verspaetet := by
-  refine ⟨(ziffern_rechtzeitig_gdw v e w).2 ⟨by omega, hw, z, hz, h2, h3⟩, ?_⟩
+  refine ⟨(ziffern_rechtzeitig_gdw v e w).2 ⟨by omega, hw, z, hz, by omega, h2, h3⟩, ?_⟩
   have h4 : ¬ e < v := by omega
   have h5 : anfechtungRechtzeitig v e = false := by simp [anfechtungRechtzeitig]; omega
   simp [befund, h4, h5]
 
-/-- Ohne Einspruch steht die ziffernmäßige Rüge an keinem Tag als rechtzeitig fest (**Analogie** zu VfGH WI-1/87);
-    hat ein fremdes Rechtsmittel das Ergebnis verändert, ist sie nach derselben Entscheidung `offen`. -/
-theorem ohne_einspruch_nie (v e : Nat) (w : Einspruchsweg) (h : w.einspruch = none) :
+/-- Ohne wirksamen Einspruch (keiner, verspätet oder zu einem anderen Punkt) steht die ziffernmäßige Rüge an keinem Tag
+    als rechtzeitig fest (**Analogie** zu VfGH WI-1/87); hat ein fremdes Rechtsmittel das Ergebnis verändert, ist sie nach
+    derselben Entscheidung `offen`. -/
+theorem ohne_einspruch_nie (v e : Nat) (w : Einspruchsweg) (h : einspruchWirksam w = false) :
     befund v e (.ziffernmaessig w) ≠ .rechtzeitig := by
   intro hb
   have := ((ziffern_rechtzeitig_gdw v e w).1 hb).2.1
-  simp [einspruchWirksam, h] at this
+  simp [h] at this
 
 /-- Beispiel (angenommen): Verlautbarung am Mittwoch, 27. Juni 2029, Einspruch am Samstag, 30. Juni (dritter Tag),
     Bescheid am Montag, 16. Juli zugestellt. -/
@@ -803,12 +811,23 @@ theorem einspruch_grenzen :
 /-- Anwendung von `ohne_einspruch_nie` und `ziffern_rechtzeitig_gdw`. -/
 example : befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 4)
     (.ziffernmaessig { musterWeg with einspruch := none }) ≠ .rechtzeitig :=
-  ohne_einspruch_nie _ _ _ rfl
+  ohne_einspruch_nie _ _ _ (by decide)
 
 example : befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 20) (.ziffernmaessig musterWeg)
     = .rechtzeitig :=
   (ziffern_rechtzeitig_gdw _ _ _).2
-    ⟨by decide, by decide, AVG.Fristen.tagNr 2029 7 16, by decide, by decide, by decide⟩
+    ⟨by decide, by decide, AVG.Fristen.tagNr 2029 7 16, by decide, by decide, by decide, by decide⟩
+
+/-- Angenommener Einspruch gegen eine früher verlautbarte Landesermittlung (20. Juni 2029), Bescheid schon am
+    26. Juni zugestellt. -/
+def musterWegFrueherBescheid : Einspruchsweg :=
+  { ermittlungVerlautbart := AVG.Fristen.tagNr 2029 6 20, einspruch := some (AVG.Fristen.tagNr 2029 6 22),
+    betrifftPunkt := true, zustellung := some (AVG.Fristen.tagNr 2029 6 26), durchFremdesRechtsmittelVeraendert := false }
+
+/-- Zustellung vor der Verlautbarung am 27. Juni: Der Fristbeginn ist offen. -/
+example : befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 2) (.ziffernmaessig musterWegFrueherBescheid)
+    = .offen := by
+  decide
 
 /-! ## Der Wahlwerber (§ 67 Abs 2 letzter Satz VfGG) -/
 

@@ -102,7 +102,7 @@ open EuWO.Wahlvorschlag in
     am 16. Juli zugestellt. Ist unsere Anfechtung noch rechtzeitig, wenn sie am 23. Juli beim VfGH einlangt?
     **Antwort:** Ja. Bei einer Anfechtung, die auf den Bescheid über den Einspruch gegründet wird, beginnt die Woche des
     § 80 EuWO mit der Zustellung (VfGH WI2/2014, § 68 Abs 1 VfGG). Andere Rügen wären an diesem Tag verspätet.
-    Angenommen: Ihr Einspruch rügt denselben Punkt wie die Anfechtung und wurde abgewiesen; die
+    Angenommen: Ihr Einspruch rügt denselben Punkt wie die Anfechtung, ist hinlänglich begründet und wurde abgewiesen; die
     Verlautbarung wurde nicht widerrufen. Die Entscheidung WI2/2014 selbst betraf andere Rügen. -/
 theorem frage_anfechtung_nach_einspruch :
     befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 23) (.ziffernmaessig musterWeg) = .rechtzeitig ∧
