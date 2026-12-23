@@ -69,7 +69,7 @@ Abgefragt: `ris.py judikatur "KartG 2005 §11"`, `"§12"`, `"§14"` und `"§17"`
 
 * Fristen nach Tagen, Wochen und Monaten: Das KartG sagt nichts zur Berechnung, aber § 38 KartG ordnet das Verfahren außer Streitsachen an (AußStrG; dessen § 23
   Abs 1 erklärt die Fristregeln der ZPO für sinngemäß anwendbar). Das Modell rechnet daher nach den §§ 125, 126 ZPO wie `UbG.Fristen` (der Ereignistag zählt nicht, Fristende
-  an einem Samstag, Sonntag, Feiertag oder Karfreitag verschiebt sich auf den nächsten anderen Tag; Beispielkalender nur für 2026 und 2027). Das ist eine Lesart:
+  an einem Samstag, Sonntag, Feiertag oder Karfreitag verschiebt sich auf den nächsten anderen Tag; Feiertage nach § 7 Abs 2 ARG). Das ist eine Lesart:
   Zu den Fristen des § 11 hat der OGH nur die Aussage RS0121876 (prozessuale Frist, Postaufgabe genügt).
 * Die Frist des § 11 Abs 1 beginnt nach § 10a Abs 2 WettbG erst mit ordnungsgemäßer Vergebührung, frühestens mit Einlangen (`WettbG.Anmeldegebuehr.fristbeginn`). Die
   Verlängerungsereignisse (Begehren des Anmelders, Empfehlung der KommAustria, Mitteilung über das Gremium) wirken nur, wenn sie **innerhalb** der ersten vierwöchigen
@@ -104,7 +104,7 @@ Abgefragt: `ris.py judikatur "KartG 2005 §11"`, `"§12"`, `"§14"` und `"§17"`
 * Ein Prüfungsantrag, der am letzten Tag zur Post gegeben wird und erst danach einlangt (RS0121876, `antragRechtzeitig` ist darauf ausgelegt): `durchfuehrung` nimmt `antragGestellt` und `antragsfristEnde` als gegeben, der Aufrufer muss
   einen solchen Antrag also selbst berücksichtigen.
 * Die Äußerung Dritter im Prüfungsverfahren (§ 11 Abs 3), die Bekanntmachung (§ 10 Abs 3), der Verzicht auf Prüfungsantrag im Einzelnen, Rekursverfahren, Gebühren (§ 54), das
-  Verfahren vor dem Gremium für Mediendienste, Uhrzeiten und Einlangen nach Amtsschluss, Feiertage außerhalb 2026 und 2027, einstweilige Verfügungen (§ 48).
+  Verfahren vor dem Gremium für Mediendienste, Uhrzeiten und Einlangen nach Amtsschluss, einstweilige Verfügungen (§ 48).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -287,7 +287,7 @@ def durchfuehrung (anmeldebeduerftig : Bool) (st : Stand) : Durchfuehrung :=
       | none => false
     if st.verzicht || abgelaufen then (if st.zusage then .nurMitAuflagen else .frei) else .verboten
 
-/-- Beispiele zur Antragsfrist (Mittwoch, 6. Jänner 2027 ist ein Feiertag, Heilige Drei Könige; Kalender `UbG.Fristen.kalenderFrist`): Anmeldung am Dienstag,
+/-- Beispiele zur Antragsfrist (Mittwoch, 6. Jänner 2027 ist ein Feiertag, Heilige Drei Könige; Kalender `AussStrG.Fristen`, `Regel.zpo126`): Anmeldung am Dienstag,
     5. Jänner 2027, vergebührt am selben Tag: vier Wochen enden am Dienstag, 2. Februar 2027. Vergebührung erst am Freitag, 8. Jänner 2027: Frist beginnt am 8. Jänner, Ende Freitag,
     5. Februar 2027. Noch nicht vergebührt: keine Frist. Begehren des Anmelders am 20. Jänner 2027: sechs Wochen, Ende Dienstag, 16. Februar 2027. Begehren nach
     Ablauf der Grundfrist (3. Februar): die Frist bleibt bei vier Wochen. -/
