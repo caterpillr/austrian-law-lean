@@ -25,7 +25,8 @@ Zitate:
 Abgefragt am 23. 12. 2026 (VwGH; Justiz, Lvwg und Vfgh nicht abgefragt). Die Suche nach den Worten ‚Landesstraßen Bauten‘ ergibt 21 Treffer,
 alle Entscheidungstexte ohne Rechtssatz; keiner betrifft erkennbar § 13b oder § 14. Die Suche nach der Norm ‚LStG NÖ 1999 §13b‘ ergibt vier
 Treffer, alle zur selben Entscheidung: VwGH 21. 10. 2014, 2012/03/0178 (ECLI:AT:VWGH:2014:2012030178.X00), zum Ersitzungsverbot des § 13b Abs 5
-an einer Eisenbahnkreuzung (nicht modelliert). Von den zehn neuesten Entscheidungen (2007 bis 2025) nennen die Trefferzeilen § 12 und § 6 NÖ
+an einer Eisenbahnkreuzung: dort nicht
+einschlägig, weil das NÖ Straßengesetz auf die Kreuzung nicht anzuwenden war (nicht modelliert). Von den zehn neuesten Entscheidungen (2008 bis 2025) nennen die Trefferzeilen § 12 und § 6 NÖ
 StraßenG 1999 (Erschließungsstraße) und eine Enteignung in Oberösterreich; keine nennt § 13b. Ergebnis: Zu § 13b Abs 1 bis 3 wurde keine Entscheidung gefunden;
 die Befunde stützen sich auf den Wortlaut.
 

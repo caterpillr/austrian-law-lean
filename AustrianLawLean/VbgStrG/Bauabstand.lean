@@ -21,7 +21,9 @@ Zitate:
 Abgefragt am 23. 12. 2026 (VwGH). Die Suche ‚Bauabstand Vorarlberg‘ ergibt 30 Treffer, überwiegend zu Anlieger- und Aufschließungsbeiträgen;
 die zehn neuesten Entscheidungen enthalten keine Stelle zu § 43 bis § 45. Die Suche nach der Norm ‚StraßenG Vlbg 2012 §43‘ ergibt keine Treffer.
 Zur Vorgängerbestimmung § 36 des Straßengesetzes LGBl. Nr. 8/1969 (dieselben Abstände von 6 m und 4 m) ergibt die Normsuche neun Treffer.
-Sie ergingen nicht zum geltenden Gesetz; ihre Anwendung auf § 43 ist **Analogie**.
+Sie ergingen nicht zum geltenden Gesetz; ihre Anwendung auf § 43 oder § 45 ist **Analogie**. Die alte Fassung wich ab: § 36 Abs 1 galt nicht,
+soweit geschlossene Bauweise bestand, und kleinere Abstände ließ die Behörde nach Abs 2 nur ausnahmsweise zu (»kann«), während nach § 43 Abs 3
+die Zustimmung des Straßenerhalters zu erteilen ist.
 
 * VwGH 23. 11. 1995, 95/06/0168 (ECLI:AT:VWGH:1995:1995060168.X01) zur Zulassung kleinerer Abstände durch die Behörde (§ 36 Abs 2 letzter Satz):
   »Eine ungünstige Rückwirkung für die Straßenbenützer iS dieser Bestimmung ist gegeben, wenn die Sicht in einer Innenkurve verringert wird.«
@@ -30,9 +32,11 @@ Sie ergingen nicht zum geltenden Gesetz; ihre Anwendung auf § 43 ist **Analogie
   Bestimmung auch Auflagen; § 43 Abs 3 Satz 2 sieht dagegen Bedingungen vor, dieser Teil ist nicht übertragbar.
 * VwGH 22. 2. 1996, 96/06/0015 (ECLI:AT:VWGH:1996:1996060015.X01) und VwGH 26. 4. 2002, 2000/06/0060 (ECLI:AT:VWGH:2002:2000060060.X01):
   Parteistellung der Gemeinde und Rechte der Nachbarn im Bauverfahren; nicht modelliert.
+* VwGH 20. 2. 1997, 93/06/0230 (ECLI:AT:VWGH:1997:1993060230.X00) zum Vorläufer von § 45 Abs 2 (§ 38 Abs 2, Rückschnitt einer Hecke): Vor dem
+  Auftrag ist zu prüfen, ob weniger einschneidende Maßnahmen dasselbe Ziel erreichen. § 45 Abs 2 ist nicht modelliert.
 
-Das Modell führt die ungünstige Rückwirkung als Eingabe und entscheidet sie nicht. Zu § 44 und § 45 wurde nichts gefunden; die übrigen
-Befunde stützen sich auf den Wortlaut.
+Das Modell führt die ungünstige Rückwirkung als Eingabe und entscheidet sie nicht. Zu § 44 wurde in diesen Abfragen nichts gefunden (eine Normsuche zu § 44 und
+§ 45 oder ihren Vorläufern gab es nicht); die übrigen Befunde stützen sich auf den Wortlaut.
 
 ## Befunde
 
