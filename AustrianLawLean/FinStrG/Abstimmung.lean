@@ -16,7 +16,9 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 125 `NOR40246
 
 ## Rechtsprechung
 
-RECHTSPRECHUNG
+Abfragen am 23. Dezember 2026 nach Norm bei VwGH, Justiz und VfGH: §§ 129, 131 und 133 ohne Treffer, § 132 (VwGH 2 Dokumente, eine Entscheidung). Zu § 125 siehe `Verhandlung`. Das Bundesfinanzgericht ist nicht durchsucht.
+
+* **VwGH 92/15/0010:** »Das Finanzstrafgesetz sieht eine von der Sachentscheidung abgesonderte, die Zuständigkeit des Spruchsenates ausdrücklich bejahende Entscheidung des Spruchsenates nicht vor.« Die Abstimmung über die Zuständigkeit (§ 132 Abs 1) bleibt also senatsintern.
 
 **Materialien** (Auslegungshilfe): ErläutRV 1534 BlgNR XXVII. GP, Zu Z 11, 16 und 28: Der Umlaufbeschluss galt zuvor befristet nach § 265a Abs 3a und soll ‚in das Dauerrecht übernommen werden‘.
 
