@@ -271,3 +271,7 @@ Geänderte und neue Definitionen (`--def`), fünf Module: 103 Mutanten, 88 gült
 Vorfassungen von §§ 97 bis 99 und § 114 nicht gerechnet; 6Ob151/74 nicht im Volltext; ob § 92b eine ‚andere Vorschrift‘ im Sinn des
 § 83c ist. Kein Gate, kein Vollbau, kein Link-Check über die Gesamtbibliothek. Paket 5 ändert gleichzeitig `Familienzustaendigkeit`
 (zusätzliche Schlüssel) und `WahlgerichtsstandNetzUndReise` (Stichtag § 92c): beim Zusammenführen abgleichen.
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `8cd1da81`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
