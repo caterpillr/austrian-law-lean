@@ -84,3 +84,8 @@ Kein Fund. `anspruchW` ist richtig gebaut: Offen nur, wenn die Lesart der Materi
 | Klasse 3 (intakte Schwangerschaft beim selbst bezahlten Versuch) | Bestehende Lesart der Eingabe `Versuch.schwangerschaft`, nicht Teil dieser Änderung; unverändert. |
 | Klasse 3 (Dokumentation nach ErläutRV 369) | Im Kopf unter „Materialien“ ergänzt. |
 | Klasse 4 | Beide Formulierungen berichtigt. |
+
+Nach dem Review ergänzt (nicht Teil der Gegenprüfung): Für Versuche, die vor dem 1. Oktober 2018 begonnen wurden (§ 9a Abs 2,
+§ 10 Abs 3), antworten `pruefen` und `anspruchW` mit `offen` (`altfall`, `altfall_grenze`); die allgemeinen Sätze tragen dafür
+die Voraussetzung `altfall a = false`. Die Judikaturabfrage vom 23. 12. 2026 (im Modulkopf) ergab keine Entscheidung zu den
+beiden Lesarten.

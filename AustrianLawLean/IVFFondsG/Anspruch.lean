@@ -120,7 +120,14 @@ Schwangerschaft auszugehen‘ (Zitat oben); ebenso ErläutRV 369 BlgNR 22. GP zu
 Das Modell rechnet mit der geltenden Fassung. § 1a gilt in ihr seit 24. 2. 2015 (FMedRÄG 2015, BGBl. I Nr. 35/2015; seit
 damals auch die Paare zweier Frauen), § 4 seit 7. 7. 2021. § 10 Abs 1 setzt das Gesetz mit 1. Jänner 2000 in Kraft. § 9a
 Abs 2 wendet § 4 Abs 4, 4a Z 7 und 6 in der Fassung vor BGBl. I Nr. 37/2018 auf Versuche an, die bis 30. September 2018
-begonnen wurden; solche Altfälle sind nicht modelliert.
+begonnen wurden. Für Versuche vor dem 1. Oktober 2018 antworten `pruefen` und `anspruchW` deshalb mit `offen`
+(`altfall_grenze`). BGBl. I Nr. 129/2021 hat § 4 Abs 4a geändert; die Gruppen dieses Absatzes nimmt das Modell als Tatsache
+je Partner, maßgeblich ist die am Versuchsbeginn geltende Liste.
+
+Frühere Fassungen der modellierten Bestimmungen: § 1a (2004: ‚eine bildlich dokumentierte Schwangerschaft‘ ohne ‚intakte‘,
+ohne eingetragene Partnerschaft; BGBl. I Nr. 3/2010 und 35/2015 haben ihn geändert), § 4 (bis 2015 eine Altersgrenze
+ohne die Partnerin, `NOR40115347`; davor `NOR40051549`, `NOR12057332`), § 5b (seit 2010). `meldungRechtzeitig` und
+`rueckforderung` rechnen nur das geltende Recht; für Versuche vor 2010 gab es keine Meldepflicht in dieser Form.
 
 ## Befunde
 
@@ -142,7 +149,7 @@ begonnen wurden; solche Altfälle sind nicht modelliert.
 * **Eileiterschwangerschaft, offen** (`fuenfter_nach_eileiter`, `eileiter_materialien_grenze`): Ob sie vier weitere Versuche
   eröffnet, hängt an der Lesart (siehe Spannungen); die spontan zurückgebildete zählt auch nach den Erläuterungen nicht
   (`eileiter_spontan`). Ist schon aus einem anderen Grund kein Anspruch gegeben, bleibt die
-  Antwort Nein (`anspruchW_nein_feststehend`, Beispiel `eileiter_und_zu_alt`); ohne frühere Eileiterschwangerschaft kommt es darauf nicht an
+  Antwort Nein (außer bei Altfällen; `anspruchW_nein_feststehend`, Beispiel `eileiter_und_zu_alt`); ohne frühere Eileiterschwangerschaft kommt es darauf nicht an
   (`ohne_eileiterschwangerschaft_wortlaut`).
 * **Altersgrenzen beidseitig** (`alter_frau_grenze`, `alter_partner_grenze`): Beginnt der Versuch am Tag vor dem 40.
   Geburtstag der Frau, ist er gedeckt, am Geburtstag nicht mehr; ebenso der 50. Geburtstag des Mannes oder der Partnerin
@@ -445,8 +452,8 @@ inductive Grund where
 inductive Ergebnis where
   | anspruch
   | keinAnspruch (g : Grund)
-  /-- Die beiden Lesarten zur Eileiterschwangerschaft gehen verschieden aus. Offen kann auch nur der Grund sein; die
-      Antwort dazu gibt `anspruchW`. -/
+  /-- Die beiden Lesarten zur Eileiterschwangerschaft gehen verschieden aus, oder der Versuch ist ein Altfall (`altfall`).
+      Offen kann auch nur der Grund sein; die Antwort dazu gibt `anspruchW`. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -480,8 +487,17 @@ def pruefenLesart (materialien : Bool) (a : Antrag) : Ergebnis :=
   else if !a.krankenanstaltPasst then .keinAnspruch .krankenanstalt
   else .anspruch
 
-/-- § 4 IVF-Fonds-Gesetz mit der offenen Lesart zu § 4 Abs 2 als Eingabe (`Antrag.eileiterZaehlt`). -/
+/-- § 9a Abs 2 und § 10 Abs 3: Für Versuche, die bis 30. September 2018 begonnen wurden, gilt § 4 Abs 4, 4a Z 7 und 6 in
+    der früheren Fassung. -/
+def modellStichtag : Datum := ⟨2018, 10, 1⟩
+
+/-- Der Versuch begann vor dem 1. Oktober 2018; die damalige Rechtslage ist nicht modelliert. -/
+def altfall (a : Antrag) : Bool := Datum.lt a.beginn modellStichtag
+
+/-- § 4 IVF-Fonds-Gesetz mit der offenen Lesart zu § 4 Abs 2 als Eingabe (`Antrag.eileiterZaehlt`). Vor dem 1. Oktober 2018
+    begonnene Versuche: `offen` (`altfall`). -/
 def pruefen (a : Antrag) : Ergebnis :=
+  if altfall a then .offen else
   match a.eileiterZaehlt with
   | .nein => pruefenLesart false a
   | .ja => pruefenLesart true a
@@ -489,6 +505,7 @@ def pruefen (a : Antrag) : Ergebnis :=
 
 /-- Die praktische Antwort auf „Zahlt der Fonds?“: Ein feststehender Mangel geht der offenen Lesart vor. -/
 def anspruchW (a : Antrag) : Wertung :=
+  if altfall a then .offen else
   match pruefen a with
   | .anspruch => .ja
   | .keinAnspruch _ => .nein
@@ -507,23 +524,25 @@ theorem lesart_materialien_weiter (a : Antrag) (h : pruefenLesart false a = .ans
 
 /-- **Satz (feststehend schlägt offen, alle Anträge):** Besteht bei offener Lesart auch nach den Erläuterungen kein Anspruch,
     ist die Antwort Nein. -/
-theorem anspruchW_nein_feststehend (a : Antrag) (h : pruefenLesart true a ≠ .anspruch) :
+theorem anspruchW_nein_feststehend (a : Antrag) (hz : altfall a = false) (h : pruefenLesart true a ≠ .anspruch) :
     anspruchW { a with eileiterZaehlt := .offen } = .nein := by
   have e : ∀ m, pruefenLesart m { a with eileiterZaehlt := .offen } = pruefenLesart m a := fun _ => rfl
+  have ez : altfall { a with eileiterZaehlt := .offen } = false := hz
   have hf : pruefenLesart false a ≠ .anspruch := fun x => h (lesart_materialien_weiter a x)
   by_cases hg : pruefenLesart false a = pruefenLesart true a
-  · have hp : pruefen { a with eileiterZaehlt := .offen } = pruefenLesart false a := by simp [pruefen, e, hg]
+  · have hp : pruefen { a with eileiterZaehlt := .offen } = pruefenLesart false a := by simp [pruefen, ez, e, hg]
     unfold anspruchW
-    rw [hp]
+    rw [ez, hp]
+    simp only [Bool.false_eq_true, ite_false]
     split
     · rename_i x; exact absurd x hf
     · rfl
     · simp [e, h]
-  · have hp : pruefen { a with eileiterZaehlt := .offen } = .offen := by simp [pruefen, e, hg]
-    simp [anspruchW, hp, e, h]
+  · have hp : pruefen { a with eileiterZaehlt := .offen } = .offen := by simp [pruefen, ez, e, hg]
+    simp [anspruchW, ez, hp, e, h]
 
 /-- **Satz (alle Anträge):** Ohne frühere Eileiterschwangerschaft kommt es auf die offene Lesart nicht an. -/
-theorem ohne_eileiterschwangerschaft_wortlaut (a : Antrag) (h : ∀ v ∈ a.bisher, v.eileiterschwangerschaft = false) :
+theorem ohne_eileiterschwangerschaft_wortlaut (a : Antrag) (hz : altfall a = false) (h : ∀ v ∈ a.bisher, v.eileiterschwangerschaft = false) :
     pruefen a = pruefenLesart false a := by
   have hm : a.bisher.map Versuch.nachMaterialien = a.bisher := by
     have : ∀ v ∈ a.bisher, Versuch.nachMaterialien v = v := fun v hv => by
@@ -533,7 +552,7 @@ theorem ohne_eileiterschwangerschaft_wortlaut (a : Antrag) (h : ∀ v ∈ a.bish
     exact (List.map_congr_left this).trans (List.map_id' _)
   have hl : pruefenLesart true a = pruefenLesart false a := by
     simp [pruefenLesart, hm]
-  simp only [pruefen, hl]
+  simp only [pruefen, hz, hl, Bool.false_eq_true, ite_false]
   cases a.eileiterZaehlt <;> simp
 
 /-- **Satz (Monotonie):** Wird die offene Lesart entschieden, bleibt ein entschiedenes Ergebnis, wie es ist. -/
@@ -542,13 +561,16 @@ theorem pruefen_monoton (a : Antrag) : Monoton (fun w : Wertung => pruefen { a w
   show pruefen { a with eileiterZaehlt := v } = .offen ∨
     pruefen { a with eileiterZaehlt := v } = pruefen { a with eileiterZaehlt := w }
   have h' : Wertung.Verfeinert v w := h
+  have ez : ∀ x, altfall { a with eileiterZaehlt := x } = altfall a := fun _ => rfl
+  cases hz : altfall a
+  case true => exact Or.inl (by simp [pruefen, ez, hz])
   rcases h' with h' | h'
   · subst h'
     have e : ∀ x m, pruefenLesart m { a with eileiterZaehlt := x } = pruefenLesart m a := fun _ _ => rfl
     by_cases hg : pruefenLesart false a = pruefenLesart true a
     · refine Or.inr ?_
-      cases w <;> simp [pruefen, e, hg]
-    · exact Or.inl (by simp [pruefen, e, hg])
+      cases w <;> simp [pruefen, ez, hz, e, hg]
+    · exact Or.inl (by simp [pruefen, ez, hz, e, hg])
   · exact Or.inr (by rw [h'])
 
 /-- Musterantrag: Ehe aus Frau (geboren 15. 6. 1988) und Mann (geboren 2. 2. 1985), tubare Sterilität, erster Versuch am
@@ -599,10 +621,10 @@ theorem alter_partner_grenze :
 
 /-- **Satz (Indikation, alle Anträge):** Ohne eine in § 4 Abs 1 genannte Sterilität gibt es keinen Anspruch, wie immer die
     übrigen Tatsachen liegen. Ausgewiesen. -/
-theorem ohne_genannte_sterilitaet_nie (a : Antrag) (h : a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) = false) :
+theorem ohne_genannte_sterilitaet_nie (a : Antrag) (hz : altfall a = false) (h : a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) = false) :
     pruefen a = .keinAnspruch .keineGenannteSterilitaet := by
   have hl : ∀ m, pruefenLesart m a = .keinAnspruch .keineGenannteSterilitaet := fun m => by simp [pruefenLesart, h]
-  simp only [pruefen, hl]
+  simp only [pruefen, hz, hl, Bool.false_eq_true, ite_false]
   cases a.eileiterZaehlt <;> simp
 
 /-- **Satz (zwei Frauen):** Zwei Frauen ohne festgestellte Sterilität (oder nur mit einer nicht genannten oder nicht
@@ -622,6 +644,8 @@ theorem anspruch_voraussetzungen (a : Antrag) (h : pruefen a = .anspruch) :
     Datum.vollendetAmAnfang a.geburtFrau a.beginn 40 = false := by
   have hm : ∃ m, pruefenLesart m a = .anspruch := by
     unfold pruefen at h
+    split at h
+    · simp at h
     split at h
     · exact ⟨false, h⟩
     · exact ⟨true, h⟩
@@ -655,6 +679,15 @@ theorem nur_partnerin_steril :
       .keinAnspruch .keineGenannteSterilitaet ∧
     pruefenJedeGenuegt
       { muster with paarung := .zweiFrauen, sterilitaet := [], sterilitaetPartnerin := [.endometriose] } = .anspruch := by
+  decide
+
+/-! ## Altfälle -/
+
+/-- **Satz (Grenze):** Beginn am 30. September 2018: offen, auch bei sonst erfülltem Musterantrag; am 1. Oktober 2018
+    Anspruch. -/
+theorem altfall_grenze :
+    pruefen { muster with beginn := ⟨2018, 9, 30⟩ } = .offen ∧ anspruchW { muster with beginn := ⟨2018, 9, 30⟩ } = .offen ∧
+    pruefen { muster with beginn := ⟨2018, 10, 1⟩ } = .anspruch := by
   decide
 
 /-! ## Eileiterschwangerschaft -/
@@ -765,12 +798,12 @@ example : verbraucht ([erfolglos, eileiter].map Versuch.nachMaterialien) ≤ ver
     Musterantrag. -/
 example : pruefenLesart true muster = .anspruch ∧ pruefen muster = pruefenLesart false muster ∧
     pruefen { muster with sterilitaetPartnerin := [.tubar] } = pruefen muster :=
-  ⟨lesart_materialien_weiter muster (by decide), ohne_eileiterschwangerschaft_wortlaut muster (by simp [muster]),
+  ⟨lesart_materialien_weiter muster (by decide), ohne_eileiterschwangerschaft_wortlaut muster (by decide) (by simp [muster]),
     sterilitaet_der_partnerin_unerheblich muster _⟩
 
 /-- `anspruchW_nein_feststehend`: eine Frau, die bei Beginn 40 ist. -/
 example : anspruchW { muster with geburtFrau := ⟨1987, 3, 1⟩, bisher := [eileiter], eileiterZaehlt := .offen } = .nein :=
-  anspruchW_nein_feststehend { muster with geburtFrau := ⟨1987, 3, 1⟩, bisher := [eileiter] } (by decide)
+  anspruchW_nein_feststehend { muster with geburtFrau := ⟨1987, 3, 1⟩, bisher := [eileiter] } (by decide) (by decide)
 
 /-- `pruefen_monoton`: von der offenen Lesart zum Wortlaut. -/
 example : Verfeinerbar.Verfeinert
@@ -789,7 +822,7 @@ example : fondsanteil 345670 + eigenanteil 345670 = 345670 ∧ fondsanteil 34567
 
 /-- `ohne_genannte_sterilitaet_nie`: der Musterantrag mit einer nicht genannten Ursache. -/
 example : pruefen { muster with sterilitaet := [.andere, .andere] } = .keinAnspruch .keineGenannteSterilitaet :=
-  ohne_genannte_sterilitaet_nie _ rfl
+  ohne_genannte_sterilitaet_nie _ (by decide) rfl
 
 /-- `anspruch_voraussetzungen` und `geltend_strenger` am Musterantrag. -/
 example : muster.leistungFrau = true ∧ leistungszustaendigFassung2003 muster = true :=
