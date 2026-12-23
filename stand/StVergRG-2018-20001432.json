@@ -1,0 +1,53 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20001432",
+  "indizes": [
+    "7200 Beschaffung, Vergabe"
+  ],
+  "normen": [
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LST40022650",
+      "hash": "sha256:15682dae1d5f49f3080641d949fe5383f6c470ef55ccb66e84daf3835764070a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkVergRSG/Nachpruefung.lean",
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LST40022655",
+      "hash": "sha256:76ce996182e669b414e8ac202e003479aeb784de6d0fdcf8af7d0e419e4c1d06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkVergRSG/Nachpruefung.lean",
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "StVergRG 2018",
+      "gesetzesnummer": "20001432",
+      "land": "Steiermark",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LST40022661",
+      "hash": "sha256:e34e5d1d76584c799329f9b54e0209ed00afba154de8447544c5eab26d067eff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/StmkVergRSG/Nachpruefung.lean"
+      ]
+    }
+  ]
+}

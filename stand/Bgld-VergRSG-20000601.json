@@ -1,0 +1,53 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20000601",
+  "indizes": [
+    "7200 Beschaffung, Vergabe"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LBG40020111",
+      "hash": "sha256:2d627115ea30592bae6eedcb7bff153c3978ac48703b1171feb5d8b764c04c60",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldVergRSG/Nachpruefung.lean",
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG40020126",
+      "hash": "sha256:bef4556230aef17efc41cf8ef136701c9852bd4dbd8274524d52840643b505ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldVergRSG/Nachpruefung.lean",
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. VergRSG",
+      "gesetzesnummer": "20000601",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LBG40020119",
+      "hash": "sha256:edbf85df8452a84b3eca0b6f30bcdf030c9fa5e46dead51f127537f17911abf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BgldVergRSG/Nachpruefung.lean"
+      ]
+    }
+  ]
+}
