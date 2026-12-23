@@ -187,7 +187,7 @@ def durchfuehrung (tag : Datum) (v : Verzichte) (einzustellen : Bool) : Durchfue
   else if einzustellen then .kannUnterbleiben else .noetig
 
 /-- Beispiele zu jedem Verzicht und Grenztag 23. Oktober 2019 für den Amtsbeauftragten. -/
-theorem finstrg_verzicht_beispiele :
+theorem finstrg_verhandlungsverzicht_beispiele :
     let d := durchfuehrung ⟨2026, 12, 23⟩
     d ⟨true, true, true⟩ false = .unterbleibt ∧ d ⟨false, true, true⟩ false = .noetig ∧ d ⟨true, false, true⟩ false = .noetig ∧ d ⟨true, true, false⟩ false = .noetig ∧ d ⟨false, true, true⟩ true = .kannUnterbleiben ∧
     durchfuehrung ⟨2019, 10, 22⟩ ⟨true, true, false⟩ false = .unterbleibt ∧ durchfuehrung ⟨2019, 10, 23⟩ ⟨true, true, false⟩ false = .noetig := by
@@ -339,7 +339,7 @@ def aufnahme (tag : Datum) : Aufnahme → Option Bool
   | .videovernehmung a => if seit .milderung2018 tag then some a else none
 
 /-- Beispiele und Grenztage. -/
-theorem finstrg_aufnahme_beispiele :
+theorem finstrg_verhandlung_aufnahme_beispiele :
     let a := aufnahme ⟨2026, 12, 23⟩
     a .fernsehenFilmFoto = some false ∧ a (.ton true true) = some true ∧ a (.ton false true) = some false ∧ a (.ton true false) = some false ∧ a (.videovernehmung true) = some true ∧ a (.videovernehmung false) = some false ∧
     aufnahme ⟨2002, 6, 25⟩ .fernsehenFilmFoto = none ∧ aufnahme ⟨2002, 6, 26⟩ .fernsehenFilmFoto = some false ∧ aufnahme ⟨2002, 6, 25⟩ (.ton true true) = none ∧ aufnahme ⟨2002, 6, 26⟩ (.ton true true) = some true ∧

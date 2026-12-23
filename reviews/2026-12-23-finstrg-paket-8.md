@@ -84,4 +84,9 @@ VwGH, OGH und VfGH nach Norm zu jedem Paragraphen; Trefferzahlen und gelesene Me
 
 ## Prüfungen
 
-PRUEFUNGEN
+* **Build:** `lake build --wfail` aller Module, die ein FinStrG-Modul importieren, auf dem Stand mit Paket 7: ohne Fehler und Warnung. Danach nur zwei Satznamen in `Verhandlung` geändert und die Module dieses Pakets neu gebaut.
+* **Mutation,** getötete von gültigen Mutanten: Untersuchungsverfahren 47 von 51, Abstimmung 41 von 45, Verhandlung 116 von 118, Erkenntnis 87 von 90. Alle Überlebenden sind gleichwertig: vertauschte Seiten von `Wertung.und` oder `Wertung.oder`, bei `schuldig` drei andere Schreibweisen von „mindestens zwei von drei Stimmen“, bei `tatenFuerStrafe` vertauschte Stimmen in der symmetrischen Funktion `schuldig`.
+* **Skripte:** `check_sources.sh --ohne-tests` und die Python-Tests in `verify/` ohne Fehler; `zitate.py` für die neuen Module ohne Fehlzitat; `hinweise.py --nur-fehler` ohne Treffer in FinStrG. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`; diese Datei ändert der Zweig nicht.
+* **Zitate:** Gesetz, Rechtsprechung und Materialien sind maschinell gegen die geladenen Texte abgeglichen, bei der Rechtsprechung auch, ob das Zitat aus der genannten Entscheidung stammt.
+* **Doppelte Satznamen:** keine neuen.
+* **Nicht gelaufen:** das Gate, der volle Build und die Linkprüfung.
