@@ -1693,6 +1693,79 @@
     ]
   },
   {
+    "id": "bmf-findok/kfzbstr-2021/rz-1695",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KfzBStR 2021",
+    "titel": "Kraftfahrzeugbesteuerungsrichtlinien 2021",
+    "stelle": {
+      "rz": "1695",
+      "kapitel": "D.4.1. Allgemeines"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2024-06-19",
+      "gz": "2024-0.450.492",
+      "in_findok_seit": "2024-07-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-06-19",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "674d4d36-dfa7-41b1-874f-e6435487ba2b",
+      "segment": "0680aee5-5a14-4901-8fa9-d1d0a100a4a6"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=0680aee5-5a14-4901-8fa9-d1d0a100a4a6#RZ_1695",
+    "abgerufen": "2026-12-23",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:b8577c3d06837aac8765a882b8b0088b2b5c9c70eefe2343229a65ac8b907c87",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Die motorbezogene Versicherungssteuer beträgt für jeden Monat des Bestehens eines Versicherungsvertrages über die Kraftfahrzeug-Haftpflichtversicherung für alle anderen Kraftfahrzeuge mit einem höchsten zulässigen Gesamtgewicht bis 3,5 Tonnen (z.B. Fahrzeuge der Klassen L6e oder L7e sowie Lastkraftwagen der Klasse N1), die, vor dem 1. Oktober 2020 erstmalig zugelassen wurden: für die ersten 24 Kilowatt der eingetragenen Leistung je Kilowatt: 0 Euro, für die weiteren 66 kW: 0,62 Euro/kW (Zahlungsweise halbjährlich: 0,6572, vierteljährlich: 0,6696, monatlich: 0,682), für die weiteren 20 kW: 0,66 Euro/kW (Zahlungsweise halbjährlich: 0,6996, vierteljährlich: 0,7128, monatlich: 0,726), für die darüber hinausgehenden Kilowatt: 0,75 Euro/kW (Zahlungsweise halbjährlich: 0,795, vierteljährlich: 0,81, monatlich: 0,825). Die monatliche motorbezogene Versicherungssteuer beträgt mindestens: 6,20 Euro bei jährlicher, 6,572 Euro bei halbjährlicher (Erhöhung um 6%), 6,696 Euro bei vierteljährlicher (Erhöhung um 8%), 6,82 Euro bei monatlicher Zahlungsweise (Erhöhung um 10%). höchstens allerdings 72,00 Euro bei jährlicher, 76,32 Euro bei halbjährlicher (Erhöhung um 6%), 77,76 Euro bei vierteljährlicher (Erhöhung um 8%), 79,20 Euro bei monatlicher Zahlungsweise (Erhöhung um 10%). nach dem 30. September 2020 erstmalig zugelassen wurden: für die ersten 24 Kilowatt der eingetragenen Leistung je Kilowatt: 0 Euro, für die weiteren 66 kW: 0,65 Euro/kW, für die weiteren 20 kW: 0,70 Euro/kW, für die darüber hinausgehenden Kilowatt: 0,79 Euro/kW. Die monatliche motorbezogene Versicherungssteuer beträgt mindestens 6,50 Euro, höchstens allerdings 76,00 Euro. Beispiel 1: Nutzfahrzeug (N1) unter 3,5 t: 190 kW, jährliche Entrichtung der Versicherungsprämie, Erstzulassung 15. August 2019: 190 kW - 24 kW= 166 kW (Bemessungsgrundlage) 66 kW x 0,62 Euro= 40,92 Euro 20 kW x 0,66 Euro= 13,20 Euro 80 kW x 0,75 Euro= 60,00 Euro monatlich: 114,12 Euro (Höchstens 72,00 Euro) jährliche motorbezogene Versicherungssteuer: 864 Euro Beispiel 2: Nutzfahrzeug (N1) unter 3,5 t: 190 kW, CO2: 210 g/km, jährliche Entrichtung der Versicherungsprämie, Erstzulassung 15. Mai 2021: 190 kW - 24 kW= 166 kW (Bemessungsgrundlage) 66 kW x 0,65 Euro= 42,90 Euro 20 kW x 0,70 Euro= 14,00 Euro 80 kW x 0,79 Euro= 63,20 Euro monatlich: 120,10 Euro (Höchstens 76,00 Euro) jährliche motorbezogene Versicherungssteuer: 912 Euro",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/Fragen/Kfzsteuern.lean",
+      "AustrianLawLean/VersStG/Motorbezogen.lean"
+    ]
+  },
+  {
+    "id": "bmf-findok/kfzbstr-2021/rz-1697",
+    "gruppe": "bmf-findok",
+    "art": "richtlinie",
+    "richtlinie": "KfzBStR 2021",
+    "titel": "Kraftfahrzeugbesteuerungsrichtlinien 2021",
+    "stelle": {
+      "rz": "1697",
+      "kapitel": "D.4.1. Allgemeines"
+    },
+    "fassung": {
+      "nr": 2,
+      "gilt_ab": "2024-06-19",
+      "gz": "2024-0.450.492",
+      "in_findok_seit": "2024-07-04"
+    },
+    "kapitelfassung": {
+      "gilt_ab": "2024-06-19",
+      "korrektur": null
+    },
+    "kennung": {
+      "konseh": "674d4d36-dfa7-41b1-874f-e6435487ba2b",
+      "segment": "0680aee5-5a14-4901-8fa9-d1d0a100a4a6"
+    },
+    "url": "https://findok.bmf.gv.at/findok?segmentId=0680aee5-5a14-4901-8fa9-d1d0a100a4a6#RZ_1697",
+    "abgerufen": "2026-12-23",
+    "abgerufen_ueber": "json",
+    "hash": "sha256:e5614124ec2123c0dbb8c635a8c1d9c8bb5f12781353cbde1e815b6af04f415d",
+    "hash_art": "rz-text-v1",
+    "wortlaut": "Endet das Versicherungsverhältnis vor Ablauf des Zeitraumes, für den die Prämie bezahlt wurde, und wird deshalb die Prämie dem Versicherungsnehmer vom Versicherer insoweit zurückgezahlt, ist die darauf entfallene Versicherungssteuer dem Versicherer zu erstatten. Der Erstattung ist der Steuersatz zugrunde zu legen, welcher der seinerzeit vereinbarten Zahlungsweise der Prämie entspricht. Beispiel: Für einen Pkw (120 kW, Erstzulassungsdatum: 27. Oktober 2019) wird ein Haftpflichtversicherungsvertrag mit halbjährlicher Prämienzahlung abgeschlossen. 120 kW - 24 kW= 96 kW (Bemessungsgrundlage) 66 kW x 0,6572 Euro= 43,38 Euro 20 kW x 0,6996 Euro= 13,99 Euro 10 kW x 0,795 Euro= 7,95 Euro monatlich: 65,32 Euro halbjährliche motorbezogene Versicherungssteuer: 391,92 Euro Auf Grund des Diebstahls des Kraftfahrzeuges wird der Haftpflichtversicherungsvertrag bereits nach einem Monat aufgelöst. Die von der Versicherung zu erstattende Steuer beträgt 65,32 Euro x 5 Monate = 326,60 Euro.",
+    "wortlaut_vollstaendig": true,
+    "status": "gilt",
+    "dateien": [
+      "AustrianLawLean/VersStG/Motorbezogen.lean"
+    ]
+  },
+  {
     "id": "bmf-findok/kfzbstr-2021/rz-1730",
     "gruppe": "bmf-findok",
     "art": "richtlinie",
