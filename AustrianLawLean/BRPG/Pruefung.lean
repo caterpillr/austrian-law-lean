@@ -109,8 +109,8 @@ Gelesen am 23. Dezember 2026; Ausschussberichte nicht gelesen.
   weiteren Wiederholungen“. Das stützt die Zahl drei (vier Antritte). Ob je Teilprüfung gezählt wird, sagen die
   Erläuterungen nicht ausdrücklich (Annahme 2 stützt sich auf „jeweils“); ab welchem Tag die zwei Monate laufen,
   sagen weder sie noch § 16 (Annahme 1 bleibt Lesart). § 40 Abs 1 SchUG nicht gelesen.
-* **Frühere Fassung des § 7 Abs 4** (`NOR40100905`, so noch am 1. Juni 2015): „nach Ablauf von drei Monaten höchstens
-  zweimal“. Am 1. Jänner 2016 (`NOR40173183`) standen schon zwei Monate und drei Wiederholungen da. Das Modell rechnet
+* **Frühere Fassung des § 7 Abs 4** (`NOR40100905`, in Kraft bis 31. August 2015): „nach Ablauf von drei Monaten höchstens
+  zweimal“. Seit 1. September 2015 (`NOR40173183`) sind es zwei Monate und drei Wiederholungen. Das Modell rechnet
   die alte Regel nicht; welche Fassung für frühere Antritte gilt (Übergangsrecht), ist nicht geprüft.
 
 ## Befunde
