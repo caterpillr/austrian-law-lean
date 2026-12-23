@@ -1761,6 +1761,7 @@ FRAGEN_GRUPPE = {
     "Kinderwunsch": 1,  # AustrianLawLean/Fragen/Kinderwunsch.lean
     "KaerntnerJugendschutz": 2,  # AustrianLawLean/Fragen/KaerntnerJugendschutz.lean
     "LandesVeranstaltungen": 6,  # AustrianLawLean/Fragen/LandesVeranstaltungen.lean
+    "LandesVeranstaltungenRest": 6,  # AustrianLawLean/Fragen/LandesVeranstaltungenRest.lean
     "LandesProstitution": 7,  # AustrianLawLean/Fragen/LandesProstitution.lean
     "Entschaedigungen": 1,  # AustrianLawLean/Fragen/Entschaedigungen.lean
     "Tanzschulen": 5,  # AustrianLawLean/Fragen/Tanzschulen.lean

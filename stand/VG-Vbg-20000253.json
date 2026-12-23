@@ -1,0 +1,61 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000253",
+  "normen": [
+    {
+      "kurz": "VG Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LVB40003472",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VG Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40032984",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VG Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40042238",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VG Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40032986",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VG Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40032987",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+      ]
+    }
+  ]
+}

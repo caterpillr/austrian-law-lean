@@ -1,0 +1,94 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001596",
+  "normen": [
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LSB40030578",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40030547",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40030548",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40030550",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40030557",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LSB40030558",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40030567",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VAG 2026",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001596",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "LSB40030574",
+      "dateien": [
+        "AustrianLawLean/SbgVAG/Anmeldung.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000208",
+  "normen": [
+    {
+      "kurz": "TVG 2003",
+      "land": "Tirol",
+      "gesetzesnummer": "20000208",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LTI30000209",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2003",
+      "land": "Tirol",
+      "gesetzesnummer": "20000208",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40052286",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2003",
+      "land": "Tirol",
+      "gesetzesnummer": "20000208",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40052288",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2003",
+      "land": "Tirol",
+      "gesetzesnummer": "20000208",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40049217",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Anmeldung.lean"
+      ]
+    }
+  ]
+}
