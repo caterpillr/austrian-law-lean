@@ -57,8 +57,10 @@ theorem frage_bettgitter_heimhelferin :
   decide
 
 open HeimAufG.Freiheitsbeschraenkung in
-/-- **Frage:** Im selben Pflegeheim will eine Ärztin selbst anordnen, dass das Bettgitter hochgezogen wird, als rein pflegerische Maßnahme ohne Zusammenhang mit einer ärztlichen Behandlung. Darf sie das? **Antwort:** Nein. Für Maßnahmen im Rahmen der Pflege ist nur die betraute Pflegeperson des gehobenen Dienstes befugt (§ 5 Abs 1 Z 2 HeimAufG;
-    ErläutRV 601 BlgNR XXIV. GP 20 f; im RIS (Justiz, `HeimAufG §5`) wurde keine Entscheidung zu einem Arzt gefunden). Macht dagegen eine ärztlich angeordnete Maßnahme die Beschränkung unmittelbar notwendig, etwa ein Sitzgurt bei starker Sedierung, ordnet ein Arzt an (Z 1). -/
+/-- **Frage:** Im selben Pflegeheim will eine Ärztin selbst anordnen, dass das Bettgitter hochgezogen wird, als rein pflegerische Maßnahme ohne Zusammenhang mit einer ärztlichen Behandlung. Darf sie das? **Antwort:** Nein, so lesen wir das Gesetz; eine Entscheidung eines
+    Höchstgerichts zu einer Ärztin haben wir nicht gefunden. Pflegerische Beschränkungen ordnet eine diplomierte Pflegeperson an, die das Heim damit betraut hat (§ 5 Abs 1 Z 2 HeimAufG; so auch die Erläuterungen zum Gesetz, ErläutRV 601 BlgNR XXIV. GP 20 f). Sie darf das nur, wenn die
+    Voraussetzungen des § 4 erfüllt sind (ernstliche und erhebliche Gefahr, kein schonenderes Mittel), und muss die Bewohnerin aufklären und die Heimleitung verständigen (§ 7). Eine Ärztin ordnet an, wenn die Maßnahme den Ärzten vorbehalten ist, etwa ein ruhigstellendes Medikament, oder damit
+    unmittelbar zusammenhängt, etwa ein Sitzgurt bei starker Sedierung (Z 1). Die Bewohnerin, ihre Vertretung oder Vertrauensperson und die Heimleitung können die Beschränkung beim Bezirksgericht überprüfen lassen (§ 11). Ein akuter Notfall ist gesondert zu beurteilen. Stand: 23. Dezember 2026. -/
 theorem frage_bettgitter_aerztin :
     anordnungsbefugt .pflege .arzt = false ∧ anordnungsbefugt .aerztlichVorbehalten .arzt = true := by
   decide
