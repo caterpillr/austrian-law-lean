@@ -33,8 +33,8 @@ Rechtssätze zu Z 5 und Z 8 beziehen sich meist auf die damalige Fassung mit den
 * VwGH 2007/16/0139 (ECLI:AT:VWGH:2008:2007160139.X03): Z 5 verlangt, dass der Erwerb unmittelbare Folge der behördlich verfügten Maßnahme ist;
   Rechtssätze X06 und X07 desselben Akts: behördliche Befehlsgewalt, ohne Ausweichmöglichkeit.
 * VwGH 2006/16/0006 (ECLI:AT:VWGH:2006:2006160006.X01): Eine freiwillige Vereinbarung ist keine behördliche Maßnahme.
-* VwGH 2021, Ro 2019/13/0022 (ECLI:AT:VWGH:2021:RO2019130022.J01): Z 5 verlangt eine Maßnahme »nach den für die bessere Gestaltung von Bauland
-  geltenden Vorschriften«.
+* VwGH 19. 3. 2021, Ro 2019/13/0022 (ECLI:AT:VWGH:2021:RO2019130022.J01): entschieden zu § 30 Abs 2 Z 4 EStG 1988; zu § 3 Abs 1 Z 5 GrEStG
+  nur vergleichend: Dessen Wortlaut verlangt eine Maßnahme »nach den für die bessere Gestaltung von Bauland geltenden Vorschriften«.
 * VwGH 89/16/0207 (ECLI:AT:VWGH:1990:1989160207.X02): Z 4 setzt einen Zusammenlegungsbescheid voraus (frühere Fassung, gleicher Gedanke).
 
 ## Befunde

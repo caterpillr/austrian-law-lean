@@ -1,4 +1,5 @@
 import AustrianLawLean.GrEStG.Uebergang
+import AustrianLawLean.GrEStG.Betriebsfreibetrag
 import AustrianLawLean.BAO.Fristen
 import AustrianLawLean.Grundlagen.Wertung
 
@@ -6,8 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 # Grunderwerbsteuer: Wohnstätte unter Ehegatten und eingetragenen Partnern (GrEStG § 3 Abs 1 Z 7 und 7a)
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 3 (`NOR40269927`), § 18
-(`NOR40273550`). Ältere Fassungen des § 3: 2014 (`NOR40162263`), 2016 (`NOR40178349`), 2019 (`NOR40205217`, erstmals mit der Schenkung auf den
-Todesfall in Z 7a).
+(`NOR40273550`). Ältere Fassungen des § 3: 2014 (`NOR40162263`), 1. Jänner 2016 bis 14. August 2018 (`NOR40178349`, ohne die Schenkung auf den
+Todesfall in Z 7a), 15. August 2018 bis 31. Dezember 2019 (`NOR40205217`, erstmals mit ihr).
 
 Zitate:
 * **§ 3 Abs 1 Z 7 GrEStG:** „Erwerbe eines Grundstückes unter Lebenden durch den Ehegatten oder eingetragenen Partner unmittelbar zum Zwecke der
@@ -35,6 +36,12 @@ Abgefragt am 23. Dezember 2026: »GrEStG 1987 §3 Abs1 Z7« und »Z7a« (je 0 Tr
 zu § 3 sowie die Volltextsuchen »'§ 3 Abs. 1 Z 7a' UND GrEStG« (0 Treffer) und »'§ 3 Abs. 1 Z 7' UND GrEStG« (2 Treffer). Zur Aufteilung bei mehr
 als 150 m² nach geltendem Recht wurde keine Entscheidung gefunden; die Aufteilung nach dem Flächenverhältnis ist eine Lesart (Annahmen).
 
+## Materialien
+
+ErläutRV 190 BlgNR 26. GP, Zu Art 6 Z 2 (zur Fassung ab 15. August 2018): Bei Schenkungen auf den Todesfall zwischen Ehepartnern oder eingetragenen
+Partnern ‚kann derzeit weder die Befreiung des § 3 Abs. 1 Z 7 GrEStG 1987 noch jene des § 3 Abs. 1 Z 7a GrEStG 1987 […] beansprucht werden‘; die
+Novelle schließt diese ‚offensichtliche Gesetzeslücke‘.
+
 ## Spannungen
 
 **Wortlautfragen:**
@@ -48,8 +55,12 @@ als 150 m² nach geltendem Recht wurde keine Entscheidung gefunden; die Aufteilu
 * **Die Befreiung kann wegfallen (`einzug_und_fuenf_jahre`).**
 
 **Annahmen:** Beträge in Cent, Flächen in Quadratmetern. Über 150 m² wird der befreite Wert im Verhältnis 150 zur Wohnnutzfläche angesetzt
-(abgerundet). Wann das dringende Wohnbedürfnis vorliegt, ist eine Wertung. Zwischen dem 1. Jänner 2016 und dem 31. Dezember 2018 ist offen, ab
-wann die Schenkung auf den Todesfall in Z 7a steht (die Fassung 2018 kennt sie nicht, die Fassung 2019 schon).
+(abgerundet). Wann das dringende Wohnbedürfnis vorliegt, ist eine Wertung. Die Schenkung auf den Todesfall steht erst seit dem 15. August 2018 in
+Z 7a; bei Tod davor ist sie nicht befreit: Die Aufzählung der Fassung 2016 ist abschließend, § 18 Abs 2p Satz 2 setzt genau diese in Kraft, und die
+Materialien sagen, die Befreiung könne nicht beansprucht werden. Eine Analogie zum Vermächtnis ist nicht gerechnet. Beim Tod entsteht die
+Steuerschuld der Schenkung auf den Todesfall (§ 8 Abs 3), darum zählt für die Änderung 2018 der Todestag. Die fünf Jahre enden wie bei Z 2
+(`Betriebsfreibetrag.innerhalbFuenfJahren`, § 108 Abs 3 BAO offen). Die Aufgabe der Rechte ist erst mit Ablauf der Dreimonatsfrist geschuldet; bis
+dahin ist ein fehlender Verzicht offen.
 
 ## Mutationstest
 
@@ -154,26 +165,29 @@ def bezugVersaeumt (k : Kalender) (art : Erwerbsart) (bezug : Option Datum) (heu
   | none => if einzugsFristEnde k art < heute.toTag then .ja else .offen
 
 /-- Wurde die weitere fünfjährige Benützung ohne Änderung der Eigentumsverhältnisse verkürzt? `ende`: Tag, an dem die Benützung oder das
-    Eigentumsverhältnis endet; `none`: beides dauert an. Am Tag selbst, an dem die fünf Jahre enden, bleibt es offen. -/
-def fuenfJahreVerkuerzt (bezug : Datum) (ende : Option Datum) : Wertung :=
+    Eigentumsverhältnis endet; `none`: beides dauert an. Vom rechnerischen letzten Tag bis zum nächsten nicht freien Tag bleibt es offen (wie
+    bei Z 2, § 108 Abs 3 BAO). -/
+def fuenfJahreVerkuerzt (k : Kalender) (bezug : Datum) (ende : Option Datum) : Wertung :=
   match ende with
   | none => .nein
   | some e =>
       if Datum.lt e (Datum.plusJahre bezug 5) then .ja
-      else if e = Datum.plusJahre bezug 5 then .offen
-      else .nein
+      else match Betriebsfreibetrag.innerhalbFuenfJahren k bezug e with
+        | .nein => .nein
+        | _ => .offen
 
-/-- § 3 Abs 1 Z 7 Satz 2: Fällt die Befreiung weg? Wegen versäumten Bezugs, fehlender Aufgabe der Rechte an der bisherigen Ehewohnung oder verkürzter
-    Benützung. -/
+/-- § 3 Abs 1 Z 7 Satz 2: Fällt die Befreiung weg? Wegen versäumten Bezugs, fehlender Aufgabe der Rechte an der bisherigen Ehewohnung (bis zum
+    Prüfungstag bzw. bis zum Fristende aufgegeben?) oder verkürzter Benützung. Solange die Dreimonatsfrist läuft, führt die noch fehlende Aufgabe nur zu
+    offen. Letzter Tag der Anzeige: `Betriebsfreibetrag.anzeigeFristEnde`. -/
 def wegfall (k : Kalender) (art : Erwerbsart) (bezug ende : Option Datum) (aufgabeBisherigerRechte : Wertung) (heute : Datum) : Wertung :=
+  let fehlendeAufgabe :=
+    if heute.toTag ≤ einzugsFristEnde k art then Wertung.und (Wertung.nicht aufgabeBisherigerRechte) .offen
+    else Wertung.nicht aufgabeBisherigerRechte
   Wertung.oder (bezugVersaeumt k art bezug heute)
-    (Wertung.oder (Wertung.nicht aufgabeBisherigerRechte)
+    (Wertung.oder fehlendeAufgabe
       (match bezug with
-       | some b => fuenfJahreVerkuerzt b ende
+       | some b => fuenfJahreVerkuerzt k b ende
        | none => .nein))
-
-/-- Letzter Tag für die Anzeige der Umstände an das Finanzamt: ein Monat ab Eintritt. -/
-def anzeigeEnde (k : Kalender) (eintritt : Datum) : Tag := BAO.Fristen.fristEnde k (.monate 1) eintritt
 
 /-! ## Z 7a: beim Tod -/
 
@@ -188,7 +202,7 @@ inductive Todeserwerb where
   | weg14
   deriving DecidableEq, Repr
 
-/-- § 3 Abs 1 Z 7a: Die Schenkung auf den Todesfall steht in der Fassung ab 2019; davor (2016 bis 2018) ist offen, ab wann.
+/-- § 3 Abs 1 Z 7a: Die Schenkung auf den Todesfall steht seit dem 15. August 2018 in der Aufzählung (§ 18 Abs 2r); bei Tod davor nicht.
     @key 10004531/p3/abs1/z7a/strich1, 10004531/p3/abs1/z7a/strich2, 10004531/p3/abs1/z7a/strich3, 10004531/p3/abs1/z7a/strich4,
     @key 10004531/p3/abs1/z7a/strich5 -/
 def erwerbswegUmfasst (w : Todeserwerb) (tod : Datum) : Wertung :=
@@ -196,7 +210,7 @@ def erwerbswegUmfasst (w : Todeserwerb) (tod : Datum) : Wertung :=
   | .erbanfall => .ja
   | .vermaechtnis => .ja
   | .pflichtteil v => .ofBool v
-  | .schenkungAufDenTodesfall => if Datum.lt tod ⟨2019, 1, 1⟩ then .offen else .ja
+  | .schenkungAufDenTodesfall => .ofBool (neu .jahressteuergesetz2018 ⟨none, some tod, none, none, none⟩ == some true)
   | .weg14 => .ja
 
 /-- § 3 Abs 1 Z 7a: Erwerb durch den Ehegatten oder eingetragenen Partner, wenn das Grundstück ihm im Zeitpunkt des Todes als Hauptwohnsitz gedient
@@ -232,14 +246,14 @@ theorem lebensgefaehrten_nicht :
     z7a .andere .erbanfall true 100 1000 ⟨2026, 3, 1⟩ = .keine := by
   decide
 
-/-- Befund (Z 7a): Hauptwohnsitz beim Tod ist nötig; Pflichtteil nur vor Beendigung des Verfahrens; Schenkung auf den Todesfall bis Ende 2018 offen. -/
+/-- Befund (Z 7a): Hauptwohnsitz beim Tod ist nötig; Pflichtteil nur vor Beendigung des Verfahrens; Schenkung auf den Todesfall erst ab 15. August 2018. -/
 theorem z7a_bedingungen :
     z7a .ehegatte .erbanfall true 150 1000 ⟨2026, 3, 1⟩ = .befreit 1000 ∧
     z7a .ehegatte .erbanfall false 150 1000 ⟨2026, 3, 1⟩ = .keine ∧
     z7a .ehegatte (.pflichtteil false) true 150 1000 ⟨2026, 3, 1⟩ = .keine ∧
     z7a .eingetragenerPartner (.pflichtteil true) true 300 1000 ⟨2026, 3, 1⟩ = .befreit 500 ∧
-    z7a .ehegatte .schenkungAufDenTodesfall true 100 1000 ⟨2018, 12, 31⟩ = .offen ∧
-    z7a .ehegatte .schenkungAufDenTodesfall true 100 1000 ⟨2019, 1, 1⟩ = .befreit 1000 ∧
+    z7a .ehegatte .schenkungAufDenTodesfall true 100 1000 ⟨2018, 8, 14⟩ = .keine ∧
+    z7a .ehegatte .schenkungAufDenTodesfall true 100 1000 ⟨2018, 8, 15⟩ = .befreit 1000 ∧
     z7a .ehegatte .vermaechtnis true 100 1000 ⟨2015, 12, 31⟩ = .nichtGerechnet ∧
     z7a .ehegatte .weg14 true 100 1000 ⟨2016, 1, 1⟩ = .befreit 1000 := by
   decide
@@ -253,11 +267,16 @@ theorem einzug_und_fuenf_jahre :
     bezugVersaeumt kalender2026 (.anschaffung ⟨2026, 3, 2⟩) none ⟨2026, 4, 1⟩ = .offen ∧
     bezugVersaeumt kalender2026 (.anschaffung ⟨2026, 3, 2⟩) none ⟨2026, 6, 3⟩ = .ja ∧
     einzugsFristEnde kalender2026 (.errichtung ⟨2026, 8, 3⟩ ⟨2018, 8, 3⟩) = tagNr 2026 8 3 ∧
-    fuenfJahreVerkuerzt ⟨2026, 4, 1⟩ (some ⟨2031, 3, 31⟩) = .ja ∧ fuenfJahreVerkuerzt ⟨2026, 4, 1⟩ (some ⟨2031, 4, 1⟩) = .offen ∧
-    fuenfJahreVerkuerzt ⟨2026, 4, 1⟩ (some ⟨2031, 4, 2⟩) = .nein ∧ fuenfJahreVerkuerzt ⟨2026, 4, 1⟩ none = .nein ∧
+    fuenfJahreVerkuerzt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2031, 3, 31⟩) = .ja ∧ fuenfJahreVerkuerzt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2031, 4, 1⟩) = .offen ∧
+    fuenfJahreVerkuerzt kalender2026 ⟨2026, 4, 1⟩ (some ⟨2031, 4, 2⟩) = .nein ∧ fuenfJahreVerkuerzt kalender2026 ⟨2026, 4, 1⟩ none = .nein ∧
     wegfall kalender2026 (.anschaffung ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) none .ja ⟨2026, 7, 1⟩ = .nein ∧
     wegfall kalender2026 (.anschaffung ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) none .nein ⟨2026, 7, 1⟩ = .ja ∧
-    anzeigeEnde kalender2026 ⟨2026, 3, 2⟩ = tagNr 2026 4 2 := by
+    wegfall kalender2026 (.anschaffung ⟨2026, 3, 2⟩) none none .nein ⟨2026, 6, 2⟩ = .offen ∧
+    wegfall kalender2026 (.anschaffung ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) none .nein ⟨2026, 6, 2⟩ = .offen ∧
+    wegfall kalender2026 (.anschaffung ⟨2026, 3, 2⟩) none none .ja ⟨2026, 6, 3⟩ = .ja ∧
+    wegfall kalender2026 (.anschaffung ⟨2026, 3, 2⟩) (some ⟨2026, 4, 1⟩) none .nein ⟨2026, 6, 3⟩ = .ja ∧
+    fuenfJahreVerkuerzt kalender2026 ⟨2026, 3, 1⟩ (some ⟨2031, 3, 3⟩) = .offen ∧
+    fuenfJahreVerkuerzt kalender2026 ⟨2026, 3, 1⟩ (some ⟨2031, 3, 4⟩) = .nein := by
   decide
 
 /-- Grenzfälle: Ohne dringendes Wohnbedürfnis oder ohne den Zweck nichts; wurde vor Juni 2014 verwirklicht und entsteht die Schuld danach, gilt die

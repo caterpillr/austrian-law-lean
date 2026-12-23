@@ -61,6 +61,9 @@ frühere Z 2 (Erwerbe von Todes wegen und Schenkungen) und tragen zum Betriebsfr
 **Annahmen:** Alle Beträge in Cent. Der Wert ist die Summe der begünstigten Grundstückswerte dieses Erwerbs; der aliquote Freibetrag wird abgerundet
 (Cent). Ob ein Grundstück wesentliche Grundlage ist, ob der Übergeber erwerbsunfähig ist und ob das Gutachten bzw. die Beurteilung des
 Sozialversicherungsträgers vorliegt, sind Eingaben. Die Freigrenze des § 3 Abs 1 Z 1 bleibt an der ungekürzten Bemessung.
+Lesart zum Sonderbetriebsvermögen (lit a zweiter Teilstrich): Der Strich nennt die Einkunftsart des § 2 Abs 3 Z 2 oder 3 EStG (bzw. Z 1) nicht; das
+Modell verlangt sie auch dort, weil sich der erste Strich und der Betrieb, dem das Grundstück zur Nutzung überlassen ist, darauf beziehen.
+Gegenlesart: Sonderbetriebsvermögen ist ohne Rücksicht auf die Einkunftsart begünstigt. Die Nacherhebung ist für Erwerbe ab 2016 gerechnet.
 
 ## Mutationstest
 
@@ -297,12 +300,17 @@ def innerhalbFuenfJahren (k : Kalender) (erwerb ereignis : Datum) : Wertung :=
   else if ereignis.toTag ≤ BAO.Fristen.fristEnde k (.tage 0) ende then .offen
   else .nein
 
-/-- § 3 Abs 1 Z 2 lit f: Wird die Steuer nachgehoben?
+/-- § 3 Abs 1 Z 2 lit f: Wird die Steuer nachgehoben? `erwerb` ist der Tag des Erwerbs; für Erwerbe vor dem 1. Jänner 2016 gilt die
+    frühere Fassung, die hier nicht gerechnet ist (`none`).
     @key 10004531/p3/abs1/z2/litf/satz1 -/
-def nacherhebung (k : Kalender) (erwerb ereignisTag : Datum) (e : Ereignis) : Wertung :=
-  Wertung.und (nacherhebungsgrund e) (innerhalbFuenfJahren k erwerb ereignisTag)
+def nacherhebung (k : Kalender) (erwerb ereignisTag : Datum) (e : Ereignis) : Option Wertung :=
+  if neuesBefreiungsrecht (some erwerb) none = some true then
+    some (Wertung.und (nacherhebungsgrund e) (innerhalbFuenfJahren k erwerb ereignisTag))
+  else none
 
-/-- § 3 Abs 1 Z 2 lit f Satz 2: Letzter Tag für die Anzeige an das Finanzamt Österreich, ein Monat nach Eintritt des Umstands.
+/-- § 3 Abs 1 Z 2 lit f Satz 2 und Z 7: Letzter Tag für die Anzeige an das Finanzamt Österreich, ein Monat nach Eintritt des Umstands. Reine
+    Fristrechnung nach § 108 BAO ohne eigenen Stichtag; ob eine Nacherhebung in Betracht kommt, entscheiden `nacherhebung` und
+    `Ehewohnung.wegfall`.
     @key 10004531/p3/abs1/z2/litf/satz2 -/
 def anzeigeFristEnde (k : Kalender) (eintritt : Datum) : Tag := BAO.Fristen.fristEnde k (.monate 1) eintritt
 
@@ -313,7 +321,7 @@ private def uebergabe (wert gegenleistung : Nat) (verh : Verhaeltnis) (alter : N
     some ⟨2026, 3, 1⟩, none⟩
 
 /-- Befund (Freibetrag): Die Mutter (60) schenkt den ganzen Betrieb mit Grundstückswert 1 Million Euro: 900 000 Euro sind befreit, der Rest kostet
-    500 Euro statt 26 750 Euro (Stufentarif ohne Freibetrag). Ein Betrieb mit Grundstückswert 800 000 Euro ist ganz befreit. -/
+    500 Euro statt 25 250 Euro (Stufentarif ohne Freibetrag). Ein Betrieb mit Grundstückswert 800 000 Euro ist ganz befreit. -/
 theorem betrieb_ueber_900000 :
     betriebsbefreiung (uebergabe 100000000 0 .geradeLinie 60 (.betriebsanteil 1000)) = .befreit 90000000 ∧
     steuerNachFreibetrag ⟨0, 100000000, .geradeLinie, 0⟩ 90000000 = 50000 ∧
@@ -366,12 +374,14 @@ theorem vermoegen_grenzen :
 
 /-- Befund (lit f): Der letzte Tag der fünf Jahre zählt; der 1. März 2031 ist ein Samstag, bis zum Montag bleibt es offen, danach nicht. -/
 theorem fuenfjahresfrist_grenzen :
-    nacherhebung kalender2026 ⟨2026, 3, 1⟩ ⟨2031, 3, 1⟩ .aufgabe = .ja ∧
-    nacherhebung kalender2026 ⟨2026, 3, 1⟩ ⟨2031, 3, 3⟩ .aufgabe = .offen ∧
-    nacherhebung kalender2026 ⟨2026, 3, 1⟩ ⟨2031, 3, 4⟩ .aufgabe = .nein ∧
-    nacherhebung kalender2026 ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ (.uebertragung .ja .ja) = .nein ∧
-    nacherhebung kalender2026 ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ (.umgruendung .nein) = .nein ∧
-    nacherhebung kalender2026 ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ (.betriebsfremd .offen) = .offen := by
+    nacherhebung kalender2026 ⟨2026, 3, 1⟩ ⟨2031, 3, 1⟩ .aufgabe = some .ja ∧
+    nacherhebung kalender2026 ⟨2026, 3, 1⟩ ⟨2031, 3, 3⟩ .aufgabe = some .offen ∧
+    nacherhebung kalender2026 ⟨2026, 3, 1⟩ ⟨2031, 3, 4⟩ .aufgabe = some .nein ∧
+    nacherhebung kalender2026 ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ (.uebertragung .ja .ja) = some .nein ∧
+    nacherhebung kalender2026 ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ (.umgruendung .nein) = some .nein ∧
+    nacherhebung kalender2026 ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ (.betriebsfremd .offen) = some .offen ∧
+    nacherhebung kalender2026 ⟨2015, 12, 31⟩ ⟨2016, 6, 1⟩ .aufgabe = none ∧
+    nacherhebung kalender2026 ⟨2016, 1, 1⟩ ⟨2016, 6, 1⟩ .aufgabe = some .ja := by
   decide
 
 /-- Nicht-Leerheit: Vor 2016 nicht gerechnet; bei Tod ab 2016 doch; bei Land- und Forstwirtschaft 365 000 Euro, ohne Personenkreis oder bei höherer

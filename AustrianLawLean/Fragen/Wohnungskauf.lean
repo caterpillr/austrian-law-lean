@@ -212,11 +212,14 @@ theorem schenkung_haus_an_tochter :
 
 open GrEStG.Ehewohnung GrEStG.Steuer in
 /-- **Frage:** Meine Ehefrau überträgt mir die Hälfte unserer Wohnung (Wert der Hälfte 200 000 Euro). Fällt Grunderwerbsteuer an?
-    **Antwort:** Das hängt am Zweck. Dient die Übertragung unmittelbar dazu, dass wir die Wohnung je zur Hälfte anschaffen, und dient sie unserem
-    dringenden Wohnbedürfnis, ist sie bis 150 m² Wohnnutzfläche befreit; darüber bleibt nur der Anteil von 150 m² an der Fläche frei (§ 3 Abs 1 Z 7
-    GrEStG). Sonst gilt der Stufentarif, hier 1 000 Euro. Ob eine Übertragung an der schon gemeinsam bewohnten Wohnung eine Anschaffung ist, ist eine
-    offene Frage des Wortlauts. Die Befreiung fällt weg, wenn die Wohnung nicht fünf Jahre weiter benützt wird oder sich das Eigentum ändert. Ohne
-    diesen Zweck ändert sich nichts daran, dass die Übertragung zu erklären oder selbst zu berechnen ist; Notariat oder Rechtsanwalt fragen. -/
+    **Antwort:** Offen. Eine Befreiung für Ehegatten gibt es, wenn die Übertragung unmittelbar dazu dient, die Wohnung je zur Hälfte anzuschaffen,
+    und die Wohnung Ihrem gemeinsamen dringenden Wohnbedürfnis dient (§ 3 Abs 1 Z 7 GrEStG); bis 150 m² Wohnnutzfläche ist dann der ganze Wert frei,
+    darüber nur der Teil, der 150 m² entspricht. Ob die Hälfte an einer schon gemeinsam bewohnten Wohnung eine Anschaffung ist, lässt der Wortlaut
+    offen. Greift die Befreiung nicht, sind es nach dem Stufentarif 1 000 Euro (angenommen: keine Gegenleistung und keine anderen Erwerbe von Ihrer
+    Ehefrau in den letzten fünf Jahren). Greift sie, müssen Sie die Rechte an einer bisherigen Ehewohnung aufgeben, innerhalb von drei Monaten ab
+    Übergabe dort wohnen und die Wohnung fünf weitere Jahre ohne Änderung der Eigentumsverhältnisse benützen; fällt eines weg, ist das innerhalb
+    eines Monats dem Finanzamt Österreich anzuzeigen, und die Steuer wird nachgehoben. Die Übertragung müssen Sie in jedem Fall erklären oder
+    selbst berechnen lassen; fragen Sie ein Notariat oder eine Rechtsanwaltskanzlei. Stand: 23. Dezember 2026. -/
 theorem grest_haelfte_an_ehefrau :
     z7 ⟨.ehegatte, .ja, .ja, 100, 20000000, .ja, ⟨2026, 3, 1⟩, ⟨2026, 3, 1⟩⟩ = .befreit 20000000 ∧
     z7 ⟨.ehegatte, .nein, .ja, 100, 20000000, .ja, ⟨2026, 3, 1⟩, ⟨2026, 3, 1⟩⟩ = .keine ∧
@@ -226,17 +229,23 @@ theorem grest_haelfte_an_ehefrau :
 
 open GrEStG.Betriebsfreibetrag GrEStG.Steuer in
 /-- **Frage:** Ich übernehme den Betrieb meiner Mutter samt Betriebsgrundstück (Grundstückswert 1 000 000 Euro). Fällt Grunderwerbsteuer an?
-    **Antwort:** Meist nur für den Teil über 900 000 Euro. Ist die Mutter 55 Jahre alt oder erwerbsunfähig und übernehmen Sie den ganzen Betrieb
-    (Gewerbe oder selbständige Arbeit) unentgeltlich, sind 900 000 Euro frei; auf die 100 000 Euro darüber sind es 500 Euro (§ 3 Abs 1 Z 2
-    GrEStG). Ist die Mutter jünger und erwerbsfähig, sind es 25 250 Euro. Die Steuer wird nachgehoben, wenn Sie das Grundstück oder den Betrieb
-    innerhalb von fünf Jahren weitergeben, betriebsfremd verwenden oder aufgeben. Bei Land- und Forstwirtschaft gelten andere Beträge. -/
+    **Antwort:** Ja. Angenommen, es ist ein Gewerbebetrieb oder eine selbständige Arbeit, Sie übernehmen den ganzen Betrieb unentgeltlich und haben in
+    den letzten fünf Jahren nichts von Ihrer Mutter erhalten: Ist sie 55 Jahre alt oder erwerbsunfähig, sind 900 000 Euro frei, und auf die
+    100 000 Euro darüber sind es 500 Euro (§ 3 Abs 1 Z 2 GrEStG). Ist sie jünger und erwerbsfähig, sind es 25 250 Euro. Die Erwerbsunfähigkeit
+    braucht ein Gutachten eines gerichtlich zertifizierten Sachverständigen oder eine Beurteilung des Sozialversicherungsträgers. Die Steuer wird
+    nachgehoben, wenn Sie das Grundstück oder den Betrieb innerhalb von fünf Jahren weitergeben, betriebsfremd verwenden oder aufgeben, nicht aber
+    bei einer selbst begünstigten Weitergabe oder einer Umgründung ohne einen solchen Grund beim Ersatzvermögen; einen Nacherhebungsgrund müssen Sie
+    innerhalb eines Monats dem Finanzamt Österreich anzeigen. Lassen Sie die Übergabe von einem Notariat oder einer Rechtsanwaltskanzlei erklären
+    oder selbst berechnen. Bei Land- und Forstwirtschaft gelten andere Beträge. Stand: 23. Dezember 2026. -/
 theorem grest_betrieb_der_mutter :
     betriebsbefreiung ⟨true, .betriebsvermoegen .selbstaendigOderGewerbe, .unterLebenden 60 .nein false, .betriebsanteil 1000,
         ⟨0, 100000000, .geradeLinie, 0⟩, some ⟨2026, 3, 1⟩, none⟩ = .befreit 90000000 ∧
     steuerNachFreibetrag ⟨0, 100000000, .geradeLinie, 0⟩ 90000000 = 50000 ∧
     betriebsbefreiung ⟨true, .betriebsvermoegen .selbstaendigOderGewerbe, .unterLebenden 54 .nein true, .betriebsanteil 1000,
         ⟨0, 100000000, .geradeLinie, 0⟩, some ⟨2026, 3, 1⟩, none⟩ = .keine ∧
-    steuer ⟨0, 100000000, .geradeLinie, 0⟩ = 2525000 := by
+    steuer ⟨0, 100000000, .geradeLinie, 0⟩ = 2525000 ∧
+    nacherhebung AVG.Fristen.kalender2026 ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ .aufgabe = some .ja ∧
+    nacherhebung AVG.Fristen.kalender2026 ⟨2026, 3, 1⟩ ⟨2027, 1, 1⟩ (.uebertragung .ja .ja) = some .nein := by
   decide
 
 /-! ## Grunderwerbsteuer: Rückabwicklung und Fristen -/
