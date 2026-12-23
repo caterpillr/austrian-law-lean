@@ -3458,6 +3458,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/ABGB/AuslegungWortlaut.lean",
         "AustrianLawLean/BStMG/VignetteAuslegung.lean"
       ]
     },
@@ -3472,6 +3473,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/ABGB/AuslegungWortlaut.lean",
         "AustrianLawLean/BStMG/VignetteAuslegung.lean"
       ]
     },
@@ -18786,6 +18788,7 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/ABGB/Auslegung.lean",
+        "AustrianLawLean/ABGB/AuslegungWortlaut.lean",
         "AustrianLawLean/BStMG/VignetteAuslegung.lean"
       ]
     },
