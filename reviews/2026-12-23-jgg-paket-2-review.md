@@ -219,3 +219,7 @@ Keine veröffentlichten Ergebnisse geändert (alle betroffenen Funktionen sind n
 **Mutation** (`-j 1`, die geänderten und neuen Definitionen in `Jugendstrafvollzug`, `Jugendgerichtshilfe`, `Uebergang`): 128 Mutanten, 103 gültig, 99 getötet, 4 überlebt, alle gleichwertig: drei verschieben in `betrauung48` die Grenze 14 (unter 21 liefert der andere Zweig ebenfalls `ja`), einer vertauscht die Argumente von `Wertung.und`. `gesonderterBereichZulaessig57a` hat keinen gültigen Mutanten.
 
 **Offen:** § 56 Abs 1 bei deutlich älteren wegen einer Jugendstraftat Verurteilten (das Zusammenspiel mit der Altersgrenze 27 des § 55 Abs 3 ist nicht gerechnet). Kein Gate, kein Vollbau, `site/build.py` nicht ausgeführt.
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `a8b4d051e`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
