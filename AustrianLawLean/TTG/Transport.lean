@@ -12,10 +12,16 @@ BGBl. I Nr. 130/2022 (Gesetzesnummer 20005398). Dokumentnummern: Gesamtfassung `
 
 ## Geltungsbeginn
 
-Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). Die hier modellierten Bestimmungen stehen in der Fassung des BGBl. I Nr. 130/2022 (§ 24 Abs 10:
-§ 20a und § 21 Abs 1 und 4 seit 1. September 2022; die Kälberregel des § 20a Abs 1 Satz 2 seit 1. Jänner 2025). Vor dem 1. September 2022 galt
-für § 20a eine andere Fassung; die Funktion `exportAltersbedingung` antwortet dafür `offen` (nicht modelliert). Frühere Fassungen von § 18, § 19 und § 21
-sind nicht gegen die Änderungsgesetze geprüft: die Modelle gelten für die geltende Fassung.
+Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). Frühere Fassungen, am 23. Dezember 2026 im RIS nachgelesen:
+
+* § 20a gab es vor dem 1. September 2022 nicht (§ 24 Abs 10; die Gesamtfassung zum 31. August 2022 führt nur § 20). Die Funktionen zu § 20a
+  antworten für frühere Tage `offen` (Unionsrecht und anderes Recht sind nicht modelliert). Die Kälberregel des § 20a Abs 1 Satz 2 gilt seit
+  1. Jänner 2025.
+* § 21 Abs 1 in der früheren Fassung (`NOR40089270`): Ziffer 29 stand bei bis zu 3 500 Euro, und für die Ziffern 1, 3, 7, 17, 20, 21 und 26 gab es
+  keinen Mindestbetrag. `strafklasseAm` und `mindeststrafeAm` geben für diese Zeit nichts aus (`none`).
+* § 18 in der früheren Fassung (`NOR40089267`): dieselben Zahlen; Abs 2 Satz 2 verwies auf die ‚in Abs. 1 angeführten‘ Dauer statt auf die des
+  ersten Satzes. Die Lesart des Modells wendet die Zahlen seit 1. August 2007 an.
+* § 19 (`NOR40089268`) ist unverändert.
 
 ## Modellierte Bestimmungen
 
@@ -60,13 +66,16 @@ sind nicht gegen die Änderungsgesetze geprüft: die Modelle gelten für die gel
   „kann … erhöht werden“: es ist eine Befugnis, keine Pflicht (`wiederholung_hoechstens_anderthalb`).
 * **Legehennen (Lesart):** § 18 Abs 2 nennt „Nutz- und Zuchttiere sowie Legehennen am Ende ihrer Nutzungsdauer, die für die Schlachtung vorgesehen sind“.
   Die Lesart erfasst die ganze Aufzählung unter demselben Zusatz; die Funktion `nutztierDauerZulaessig` unterscheidet die Tierarten nicht.
+* **Geld:** alle Beträge in Cent.
 * **Alter in Tagen (Lesart):** „drei Wochen“ sind 21 Tage, „vier Wochen“ 28 Tage; „bis zu einem Alter von vier Wochen“ rechnet die Grenze mit
   (`kaelber_28_eingeschlossen`).
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "Tiertransportgesetz"` bei OGH, VwGH und VfGH (Rechtssätze), 23. 12. 2026: 0 Treffer (je Gericht). Keine
-Rechtssätze zu den modellierten Bestimmungen; kein Rechtsprechungssatz in diesem Modul.
+Abfrage `ris.py judikatur "Tiertransportgesetz"` bei OGH, VwGH und VfGH (Rechtssätze), 23. 12. 2026: 0 Treffer (je Gericht).
+Landesverwaltungsgerichte nach Norm, 23. 12. 2026: zu § 18, § 19 und § 20a keine Treffer, zu § 21 25 Treffer (die ersten zehn angesehen). Sie
+betreffen vor allem Pflichten nach der Verordnung (EG) Nr. 1/2005 und die Strafbemessung; keiner legt eine der hier gewählten Lesarten fest.
+Kein Rechtsprechungssatz in diesem Modul.
 
 ## Befunde
 
@@ -75,11 +84,12 @@ Rechtssätze zu den modellierten Bestimmungen; kein Rechtsprechungssatz in diese
   § 18 Abs 1 nie zulässig, auch nicht bei notwendiger Verlängerung. Ob § 19 eine andere Grenze setzt, ist Lesart und nicht modelliert.
 * **Die Lenkerpausen machen den Unterschied zwischen 8 und 8,5 Stunden (`lenkerpausen_verlaengert`):** Ohne Pausenpflicht bleibt es bei 8 Stunden.
 * **Die Kälberregel gilt erst ab 1. 1. 2025 (`kaelber_regel_nur_ab_2025`):** Am 31. 12. 2024 gilt für ein 25 Tage altes Kalb ohne
-  Gesundheitsnachweis noch die Drei-Wochen-Regel (`ja`), am 1. 1. 2025 nicht mehr (`nein`). Ob die Fassung vor dem 1. 9. 2022 dasselbe sagte,
-  ist nicht geprüft (`exportAltersbedingung` liefert dafür `offen`). `ja` bei `exportAltersbedingung` heißt nur: die Altersbedingung ist erfüllt,
+  Gesundheitsnachweis noch die Drei-Wochen-Regel (`ja`), am 1. 1. 2025 nicht mehr (`nein`). Vor dem 1. 9. 2022 gab es § 20a nicht
+  (`exportAltersbedingung` liefert dafür `offen`). `ja` bei `exportAltersbedingung` heißt nur: die Altersbedingung ist erfüllt,
   nicht, dass der Transport zulässig ist (Zielstaat, Ruhezeit, § 20a Abs 5 bleiben offen).
 * **Strafrahmen nach Ziffern, nicht nach Tatbeständen (`strafklasse_vollstaendig`):** Jede Ziffer des § 21 Abs 1 hat genau eine Klasse; eine Ziffer
-  außerhalb von 1 bis 29 hat keinen Rahmen (`none`).
+  außerhalb von 1 bis 29 hat keinen Rahmen (`none`). Für die Ziffern 1, 3, 7, 17, 20, 21, 26 und 29 nennt der Text auch 400 Euro als
+  Mindestbetrag (`mindeststrafe`); außerordentliche Milderung nach dem VStG ist nicht modelliert.
 
 ## Nicht modelliert
 
@@ -131,6 +141,9 @@ def achtStundenAusnahme (erleichterungErlaubt inlandOderNachbar letzterOrtInZehn
 
 /-! ## Transportfähigkeit für die Ausfuhr (§ 20a Abs 1) -/
 
+/-- Inkrafttreten des Gesetzes (§ 24 Abs 1): 1. 8. 2007. -/
+def inKraft2007 : Datum := ⟨2007, 8, 1⟩
+
 /-- Beginn der Fassung 2022 (§ 24 Abs 10): ab hier gilt § 20a in der modellierten Form. -/
 def fassung2022 : Datum := ⟨2022, 9, 1⟩
 
@@ -148,17 +161,23 @@ def exportAltersbedingung (stichtag : Datum) (alterTage : Nat) (istKalb gesundhe
     (if gesundheitGut then .ja else .nein)
   else .ja
 
-/-- § 18 Abs 1 am Stichtag. Die Vorschrift ist in § 24 Abs 10 nicht genannt, doch die Fassung vor dem 1. 9. 2022 ist nicht gegen die
-    Änderungen geprüft: vor diesem Stichtag bleibt es `offen`. -/
+/-- § 18 Abs 1 am Stichtag: die Zahlen gelten seit dem 1. 8. 2007 (§ 24 Abs 1); davor galt anderes Recht (`offen`). -/
 def schlachtZulaessigAm (stichtag : Datum) (dauer : Nat) (lenkerpausen : Bool) (notwendig : Wertung) : Wertung :=
-  if Datum.lt stichtag fassung2022 then .offen else schlachtZulaessig dauer lenkerpausen notwendig
+  if Datum.lt stichtag inKraft2007 then .offen else schlachtZulaessig dauer lenkerpausen notwendig
+
+/-- § 18 Abs 2 am Stichtag, wie `schlachtZulaessigAm`. -/
+def nutztierDauerZulaessigAm (stichtag : Datum) (dauer : Nat) (unumgaenglich : Wertung) : Wertung :=
+  if Datum.lt stichtag inKraft2007 then .offen else nutztierDauerZulaessig dauer unumgaenglich
 
 /-! ## Verbote für Direktausfuhr und Zuchttiere (§ 20a Abs 5 und 6) -/
 
 /-- § 20a Abs 5: Hausequiden, Hausrinder, Hausschafe, Hausziegen und Hausschweine zur unmittelbaren Schlachtung oder Mast, direkt aus
-    Österreich in einen Drittstaat, verboten. Ausnahme: EU-Beitrittskandidaten im Integrationsprozess oder EFTA-Staaten. -/
-def direktausfuhrVerboten (hausTier zweckSchlachtOderMast direkt ausnahmestaat : Bool) : Bool :=
-  hausTier && zweckSchlachtOderMast && direkt && !ausnahmestaat
+    Österreich in einen Drittstaat, verboten. Ausnahme: EU-Beitrittskandidaten im Integrationsprozess oder EFTA-Staaten. `nein` heißt nur:
+    nicht nach Abs 5 verboten. Vor dem 1. 9. 2022 gab es § 20a nicht: `offen`. -/
+def direktausfuhrVerboten (stichtag : Datum) (hausTier zweckSchlachtOderMast direkt inDrittstaat ausnahmestaat : Bool) : Wertung :=
+  if Datum.lt stichtag fassung2022 then .offen
+  else if hausTier && zweckSchlachtOderMast && direkt && inDrittstaat && !ausnahmestaat then .ja
+  else .nein
 
 /-- Anlage 2 zu § 20a Abs 6: Drittstaaten, in die Zuchttiere auf der Straße transportiert werden dürfen. Die Liste ist Regelungsgehalt
     (Ausnahme vom Verbot), nicht Katalog. -/
@@ -167,9 +186,9 @@ def anlage2 : List String :=
 
 /-- § 20a Abs 6: Straßentransport von Zuchttieren in einen Drittstaat ist untersagt, außer er braucht nur eine Ruhezeit (Tatsache) oder der
     Drittstaat steht in Anlage 2. Ergebnis: `ja` = verboten, `nein` = ausgenommen, `offen` = Abs 6 greift nicht (Straße, Zuchttier und
-    Drittstaat müssen feststehen; ob dann etwas anderes gilt, sagt das Modell nicht). -/
-def zuchttierVerbotAbs6 (strasse zuchttier inDrittstaat nurEineRuhezeit : Bool) (staat : String) : Wertung :=
-  if !(strasse && zuchttier && inDrittstaat) then .offen
+    Drittstaat müssen feststehen; ob dann etwas anderes gilt, sagt das Modell nicht). Vor dem 1. 9. 2022 gab es § 20a nicht: `offen`. -/
+def zuchttierVerbotAbs6 (stichtag : Datum) (strasse zuchttier inDrittstaat nurEineRuhezeit : Bool) (staat : String) : Wertung :=
+  if Datum.lt stichtag fassung2022 || !(strasse && zuchttier && inDrittstaat) then .offen
   else if nurEineRuhezeit || anlage2.contains staat then .nein
   else .ja
 
@@ -189,27 +208,37 @@ def strafklasse (z : Nat) : Option Strafklasse :=
   else if z ∈ [1, 3, 7, 17, 20, 21, 26, 29] then some .von400bis5000
   else none
 
-/-- Höchstbetrag einer Strafklasse in Euro (ohne Wiederholungsfall). Ohne Stichtag; für Taten vor dem 1. 9. 2022 siehe `hoechststrafeAm`. -/
+/-- Höchstbetrag einer Strafklasse in Cent (ohne Wiederholungsfall), § 21 Abs 1 in der geltenden Fassung. Ohne Stichtag; für den Stichtag
+    der Tat siehe `strafklasseAm`. -/
 def hoechststrafe : Strafklasse → Nat
-  | .bis2000 => 2000
-  | .bis3500 => 3500
-  | .von400bis5000 => 5000
+  | .bis2000 => 200000
+  | .bis3500 => 350000
+  | .von400bis5000 => 500000
 
-/-- Höchstbetrag einer Strafklasse am Stichtag der Tat (§ 21 Abs 1, Fassung 2022): vor dem 1. 9. 2022 nicht geprüft, daher `none`. -/
-def hoechststrafeAm (stichtag : Datum) (k : Strafklasse) : Option Nat :=
-  if Datum.lt stichtag fassung2022 then none else some (hoechststrafe k)
+/-- Mindestbetrag einer Strafklasse in Cent: nur „von 400 Euro bis zu 5 000 Euro“ nennt einen; sonst keiner (`none`). -/
+def mindeststrafe : Strafklasse → Option Nat
+  | .von400bis5000 => some 40000
+  | _ => none
+
+/-- Strafklasse der Ziffer `z` am Stichtag der Tat: vor dem 1. 9. 2022 galt eine andere Zuordnung, nicht modelliert (`none`). -/
+def strafklasseAm (stichtag : Datum) (z : Nat) : Option Strafklasse :=
+  if Datum.lt stichtag fassung2022 then none else strafklasse z
+
+/-- Mindestbetrag am Stichtag der Tat: vor dem 1. 9. 2022 nicht modelliert (`none`, die frühere Fassung nannte keinen). -/
+def mindeststrafeAm (stichtag : Datum) (k : Strafklasse) : Option Nat :=
+  if Datum.lt stichtag fassung2022 then none else mindeststrafe k
 
 /-- Höchstbetrag bei Wiederholung: bis zu 50 Prozent mehr (Lesart: Obergrenze das 1,5-Fache). -/
 def hoechststrafeWiederholt (k : Strafklasse) : Nat :=
   hoechststrafe k * 3 / 2
 
-/-- § 21 Abs 2: Tierseuchen-Übertretung, Höchstbetrag bei Vorsatz 4 360 Euro, bei Fahrlässigkeit 1 450 Euro. -/
+/-- § 21 Abs 2: Tierseuchen-Übertretung, Höchstbetrag in Cent bei Vorsatz (4 360 Euro) und Fahrlässigkeit (1 450 Euro). -/
 def tierseuchenHoechst (vorsatz : Bool) : Nat :=
-  if vorsatz then 4360 else 1450
+  if vorsatz then 436000 else 145000
 
-/-- § 21 Abs 5: vorläufige Sicherheit, höchstens 1 500 Euro und höchstens 30 vH der Höchststrafe. -/
+/-- § 21 Abs 5: vorläufige Sicherheit in Cent, höchstens 1 500 Euro und höchstens 30 vH der Höchststrafe (in Cent). -/
 def vorlaeufigeSicherheitMax (hoechst : Nat) : Nat :=
-  min 1500 (hoechst * 30 / 100)
+  min 150000 (hoechst * 30 / 100)
 
 /-! ## Beispiele -/
 
@@ -238,26 +267,37 @@ example : exportAltersbedingung ⟨2026, 6, 1⟩ 21 true false = .nein := by dec
 example : exportAltersbedingung ⟨2026, 6, 1⟩ 21 true true = .ja := by decide
 example : exportAltersbedingung ⟨2026, 6, 1⟩ 29 true false = .ja := by decide
 example : exportAltersbedingung ⟨2024, 6, 1⟩ 21 true false = .ja := by decide
-example : direktausfuhrVerboten true true true false = true := by decide
-example : direktausfuhrVerboten true true true true = false := by decide
-example : zuchttierVerbotAbs6 true true true false "Georgien" = .nein := by decide
-example : zuchttierVerbotAbs6 true true true false "Brasilien" = .ja := by decide
-example : zuchttierVerbotAbs6 true true true true "Brasilien" = .nein := by decide
-example : zuchttierVerbotAbs6 true true false false "Brasilien" = .offen := by decide
+example : direktausfuhrVerboten ⟨2026, 6, 1⟩ true true true true false = .ja := by decide
+example : direktausfuhrVerboten ⟨2026, 6, 1⟩ true true true true true = .nein := by decide
+example : direktausfuhrVerboten ⟨2026, 6, 1⟩ true true true false false = .nein := by decide
+example : direktausfuhrVerboten ⟨2022, 9, 1⟩ true true true true false = .ja := by decide
+example : direktausfuhrVerboten ⟨2022, 8, 31⟩ true true true true false = .offen := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false "Georgien" = .nein := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false "Brasilien" = .ja := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true true "Brasilien" = .nein := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true false false "Brasilien" = .offen := by decide
+example : zuchttierVerbotAbs6 ⟨2022, 8, 31⟩ true true true false "Brasilien" = .offen := by decide
 example : strafklasse 26 = some .von400bis5000 := by decide
 example : strafklasse 39 = none := by decide
-example : hoechststrafeWiederholt .bis3500 = 5250 := by decide
-example : hoechststrafeAm ⟨2021, 6, 1⟩ .bis2000 = none := by decide
-example : hoechststrafeAm ⟨2026, 6, 1⟩ .bis2000 = some 2000 := by decide
+example : hoechststrafeWiederholt .bis3500 = 525000 := by decide
+example : strafklasseAm ⟨2022, 8, 31⟩ 29 = none := by decide
+example : strafklasseAm ⟨2022, 9, 1⟩ 29 = some .von400bis5000 := by decide
+example : mindeststrafeAm ⟨2022, 8, 31⟩ .von400bis5000 = none := by decide
+example : mindeststrafeAm ⟨2026, 6, 1⟩ .von400bis5000 = some 40000 := by decide
+example : mindeststrafe .bis3500 = none := by decide
 example : schlachtZulaessigAm ⟨2026, 6, 1⟩ 270 false .offen = .ja := by decide
-example : schlachtZulaessigAm ⟨2021, 6, 1⟩ 270 false .ja = .offen := by decide
-example : tierseuchenHoechst true = 4360 := by decide
-example : vorlaeufigeSicherheitMax 5000 = 1500 := by decide
-example : vorlaeufigeSicherheitMax 2000 = 600 := by decide
+example : schlachtZulaessigAm ⟨2007, 7, 31⟩ 270 false .ja = .offen := by decide
+example : schlachtZulaessigAm ⟨2007, 8, 1⟩ 270 false .ja = .ja := by decide
+example : nutztierDauerZulaessigAm ⟨2007, 7, 31⟩ 480 .nein = .offen := by decide
+example : nutztierDauerZulaessigAm ⟨2007, 8, 1⟩ 480 .nein = .ja := by decide
+example : tierseuchenHoechst true = 436000 := by decide
+example : tierseuchenHoechst false = 145000 := by decide
+example : vorlaeufigeSicherheitMax 500000 = 150000 := by decide
+example : vorlaeufigeSicherheitMax 200000 = 60000 := by decide
 
 /-! ## Sätze -/
 
-/-- Die Grenze von 4,5 Stunden gehört noch zur Zulässigkeit (Lesart). -/
+/-- Die Grenze von 4,5 Stunden gehört noch zur Zulässigkeit (Lesart). Ausgewiesen: entfaltet die Definition. -/
 theorem schlacht_grenze_270 (n : Wertung) (l : Bool) : schlachtZulaessig schlachtDauerBasis l n = .ja := by
   simp [schlachtZulaessig, schlachtDauerBasis]
 
@@ -276,7 +316,7 @@ theorem schlacht_ohne_notwendigkeit_offen (d : Nat) (l : Bool) (h1 : 270 < d) (h
   unfold schlachtZulaessig
   simp [h3, h2]
 
-/-- Die Lenkerpausen verlängern die Grenze von 8 auf 8,5 Stunden. -/
+/-- Die Lenkerpausen verlängern die Grenze von 8 auf 8,5 Stunden. Ausgewiesen: entfaltet die Definition. -/
 theorem lenkerpausen_verlaengert : schlachtDauerVerlaengert true = 510 ∧ schlachtDauerVerlaengert false = 480 := by
   simp [schlachtDauerVerlaengert]
 
@@ -290,7 +330,7 @@ theorem kaelber_28_eingeschlossen :
     exportAltersbedingung ⟨2026, 6, 1⟩ 28 true false = .nein ∧ exportAltersbedingung ⟨2026, 6, 1⟩ 29 true false = .ja := by
   decide
 
-/-- Die Wiederholung verdoppelt den Strafrahmen nicht; sie erhöht ihn höchstens um die Hälfte. -/
+/-- Die Wiederholung erhöht den Höchstbetrag in diesem Modell höchstens um die Hälfte (Lesart, ausgewiesen: folgt aus der Definition). -/
 theorem wiederholung_hoechstens_anderthalb (k : Strafklasse) :
     hoechststrafeWiederholt k * 2 ≤ hoechststrafe k * 3 := by
   unfold hoechststrafeWiederholt

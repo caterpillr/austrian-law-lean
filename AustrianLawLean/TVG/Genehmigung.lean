@@ -13,9 +13,12 @@ BGBl. I Nr. 76/2020 und BGBl. I Nr. 50/2025 (Gesetzesnummer 20008142). Dokumentn
 ## Geltungsbeginn
 
 Das Gesetz gilt seit 1. Jänner 2013 (§ 44 Abs 1); es ersetzt das Tierversuchsgesetz, BGBl. Nr. 501/1989 (§ 44 Abs 2). Die Übergangsbestimmungen
-(§ 42) betreffen Verfahren und Genehmigungen aus der Zeit bis 2013 und 2017 und sind hier nicht modelliert. Die Funktionen `inKraftAm` und `hoechststrafeAbs1Am` geben am Stichtag vor dem 1. 1. 2013 „nein“ bzw. keinen Betrag. Die Strafbeträge und die Fristen
-stehen in der geltenden Fassung; Fassungen vor den Änderungen 2018, 2020 und 2025 sind nicht gegen den Wortlaut geprüft. Die Modelle
-gelten für den Wortlaut vom 23. 12. 2026.
+(§ 42) betreffen Verfahren und Genehmigungen aus der Zeit bis 2013 und 2017 und sind hier nicht modelliert, mit Ausnahme des Abs 10:
+§ 4 Z 10 ist bis zum Ablauf des 10. Juli 2013 nicht anzuwenden (`unzulaessigAm`). Die Funktionen ohne Stichtag gelten ab dem 1. Jänner 2013;
+für Genehmigungen aus dem alten Recht gelten nach § 42 Abs 3 bis Ende 2017 die früheren Regeln über Projekte.
+
+Frühere Fassungen, am 23. Dezember 2026 nachgelesen: §§ 3, 4, 9, 30 und 39 stehen in den Dokumenten von 2012; § 26 Abs 4 und 5 lauteten in der
+Fassung zum 1. Februar 2013 (`NOR40145520`) wie heute (die Änderungen 2020 betreffen nach § 44 Abs 5 nur Abs 2 Z 5 und Abs 8 Z 2).
 
 ## Modellierte Bestimmungen
 
@@ -48,16 +51,19 @@ gelten für den Wortlaut vom 23. 12. 2026.
 
 * **Wiederholungsfall (Lesart):** „im Wiederholungsfall bis zu … Euro“ ist als eigener Höchstbetrag gelesen, nicht als Zuschlag. Der Wortlaut
   nennt ausdrücklich einen Betrag; eine Verdopplung ist dort nicht gesagt, sie stimmt aber mit den Zahlen überein (`wiederholung_verdoppelt`).
-* **Abs 3 bei § 26 (Lesart, Eingabe):** Der Wortlaut zählt drei Bedingungen auf (Z 1: gesetzlich vorgesehen oder Produktionszwecke; Z 2: nur
-  Tierversuche der Stufen „keine Wiederherstellung“, „gering“ oder „mittel“; Z 3: keine Primaten). Die naheliegende Lesart ist die Kumulation:
-  alle drei zusammen. Das Modell nimmt die Frage als Wertung entgegen; `offen` lässt die Frist `none`.
-* **Anordnung vor Ausnahme (Lesart):** § 30 Abs 1 Z 1 sagt „jedenfalls“, Abs 2 „ist keine … erforderlich“. Der Vorrang der behördlichen
-  Anordnung ist als Lesart gewählt; die Funktion `rueckblickendPflichtig` gibt ihn als `true` zurück.
+* **Abs 3 bei § 26 (Eingabe):** Der Wortlaut verbindet drei Bedingungen mit ‚und‘ (Z 1: gesetzlich vorgesehen, Produktions- oder
+  Diagnosezwecke nach bewährten Methoden; Z 2: nur Tierversuche der Stufen ‚keine Wiederherstellung‘, ‚gering‘ oder ‚mittel‘; Z 3: keine
+  Primaten). Das Modell nimmt das Ergebnis als Wertung entgegen; `offen` lässt die Frist `none`.
+* **§ 9 (Lesart):** ‚dürfen nur dann … verwendet werden, wenn‘: Fehlt Z 2, Z 3 oder Z 4, ist es `nein`, denn Abs 2 erlaubt eine Abweichung nur
+  von Z 1. Fehlt nur Z 1, bleibt es `offen` (Ausnahmegenehmigung nach Abs 2 nicht modelliert). Kommen keine anderen Tiere in Betracht,
+  beschränkt Abs 1 nichts; das Modell sagt dann `offen`.
+* **Abs 1 vor Abs 2 (Lesart):** § 30 Abs 1 sagt „jedenfalls“, Abs 2 „ist keine … erforderlich“. Ordnet die Behörde die Bewertung an oder
+  werden Primaten verwendet, geht Abs 1 im Modell auch dann vor, wenn alle Tierversuche nur ‚gering‘ sind.
 
 ## Rechtsprechung
 
 Abfrage `ris.py judikatur "Tierversuchsgesetz"` bei OGH (Justiz), VwGH und VfGH, 23. 12. 2026: je 0 Treffer in den Rechtssätzen. Die
-Landesverwaltungsgerichte sind in diesem Zusammenhang nicht gesondert abgefragt. Kein Rechtsprechungssatz in diesem Modul.
+Landesverwaltungsgerichte zu § 4 und § 39 nach Norm: je 0 Treffer. Kein Rechtsprechungssatz in diesem Modul.
 
 ## Befunde
 
@@ -67,9 +73,8 @@ Landesverwaltungsgerichte sind in diesem Zusammenhang nicht gesondert abgefragt.
   `offen`, weil die übrigen Ziffern des § 4 hier nicht modelliert sind. Das Modell sagt nie „nein“.
 * **Schwere ist der Maßstab für die Pflicht zur rückblickenden Bewertung (`nur_leicht_keine_schwere`):** Ein Projekt, das nur gering oder ohne
   Wiederherstellung ist, braucht keine rückblickende Bewertung, außer die Behörde ordnet sie an oder Primaten werden verwendet.
-* **Ein „schwerer“ neuer Tierversuch ist nie `ja` (`schwer_nie_ja`):** § 9 Abs 1 verbietet die erneute Verwendung nur, wenn andere, noch
-  nicht verwendete Tiere in Betracht kommen; sonst gilt Abs 1 nicht und das Modell sagt `offen`. Ob die Ausnahme des Abs 2 greift, ist
-  nicht modelliert, daher nie `nein`.
+* **Ein schwerer neuer Tierversuch scheidet aus, wenn andere Tiere in Betracht kommen (`schwer_neu_nein`):** Die Ausnahme des § 9 Abs 2
+  hilft nur über die Schwere des früheren Tierversuchs hinweg, nicht über die des neuen.
 * **Die Erstreckung braucht mehr als eine Zahl (Nicht modelliert):** § 26 Abs 5 verlangt Begründung und Mitteilung innerhalb der Frist;
   `erstreckungWerktage` gibt nur die Obergrenze an, die Werktagesrechnung ist nicht als Datum gerechnet.
 
@@ -107,6 +112,12 @@ def unzulaessig (feststehend : Bool) (ersatzOhneTiere : Wertung) : Wertung :=
     | .ja => .ja
     | _ => .offen
 
+/-- § 4 TVG 2012 am Stichtag, mit den Ziffern 5 und 10 getrennt: Z 10 ist erst ab dem 11. 7. 2013 anzuwenden (§ 42 Abs 10). Vor dem
+    1. 1. 2013 galt das Tierversuchsgesetz 1989 (`offen`). -/
+def unzulaessigAm (stichtag : Datum) (z5 z10 : Bool) (ersatzOhneTiere : Wertung) : Wertung :=
+  if Datum.lt stichtag ⟨2013, 1, 1⟩ then .offen
+  else unzulaessig (z5 || (z10 && Datum.le ⟨2013, 7, 11⟩ stichtag)) ersatzOhneTiere
+
 /-- § 30 Abs 1 TVG 2012: rückblickende Bewertung ist jedenfalls durchzuführen, wenn die Behörde sie ausspricht, Primaten verwendet werden
     oder ein „schwer“ eingestufter Tierversuch vorkommt. Die Schweregrade sind eine Liste der Tierversuche des Projekts. -/
 def rueckblickendPflichtig (behoerde primaten : Bool) (schweregrade : List Schwere) : Bool :=
@@ -117,11 +128,13 @@ def nurLeicht (schweregrade : List Schwere) : Bool :=
   schweregrade.all (fun s => s == .gering || s == .keineWiederherstellung)
 
 /-- § 9 Abs 1 TVG 2012: erneute Verwendung eines Tieres. Abs 1 greift nur, wenn für den neuen Tierversuch auch andere, noch nicht verwendete
-    Tiere in Betracht kommen (`andere`, Tatsache). Dann ist `ja` der Ausgang, wenn der vorherige Tierversuch „gering“ oder „mittel“ war, der
-    neue nicht „schwer“ ist und Wiederherstellung sowie tierärztliche Empfehlung vorliegen. Sonst `offen`: die Ausnahme des Abs 2 ist nicht
-    modelliert, daher wird nie `nein` gesagt. -/
+    Tiere in Betracht kommen (`andere`, Tatsache); sonst `offen`. Ist der neue Tierversuch „schwer“ oder fehlen Wiederherstellung oder
+    tierärztliche Empfehlung (Z 2 bis 4), ist es `nein`: Abs 2 weicht nur von Z 1 ab. War nur der frühere Tierversuch nicht „gering“ oder
+    „mittel“, bleibt es `offen` (Genehmigung nach Abs 2 nicht modelliert). -/
 def erneuteVerwendung (andere : Bool) (vorher neu : Schwere) (wiederhergestellt tieraerztlicheEmpfehlung : Bool) : Wertung :=
-  if andere && (vorher == .gering || vorher == .mittel) && neu != .schwer && wiederhergestellt && tieraerztlicheEmpfehlung then .ja
+  if !andere then .offen
+  else if neu == .schwer || !wiederhergestellt || !tieraerztlicheEmpfehlung then .nein
+  else if vorher == .gering || vorher == .mittel then .ja
   else .offen
 
 /-- § 26 Abs 4 TVG 2012: Entscheidungsfrist in Tagen. Der Regelfall beträgt sechs Wochen (42 Tage), der vereinfachte Fall des Abs 3 drei
@@ -141,21 +154,21 @@ def erstreckungWerktage (vereinfacht : Wertung) : Option Nat :=
   | .nein => some 15
   | .offen => none
 
-/-- § 39 Abs 1 TVG 2012: Höchstbetrag in Euro bei Vorsatz und Wiederholung. -/
+/-- § 39 Abs 1 TVG 2012: Höchstbetrag in Cent je nach Vorsatz und Wiederholung. -/
 def hoechststrafeAbs1 (vorsatz wiederholt : Bool) : Nat :=
   match vorsatz, wiederholt with
-  | true, false => 10000
-  | true, true => 20000
-  | false, false => 5000
-  | false, true => 10000
+  | true, false => 1000000
+  | true, true => 2000000
+  | false, false => 500000
+  | false, true => 1000000
 
-/-- § 39 Abs 2 TVG 2012: Höchstbetrag in Euro bei Vorsatz und Wiederholung. -/
+/-- § 39 Abs 2 TVG 2012: Höchstbetrag in Cent je nach Vorsatz und Wiederholung. -/
 def hoechststrafeAbs2 (vorsatz wiederholt : Bool) : Nat :=
   match vorsatz, wiederholt with
-  | true, false => 5000
-  | true, true => 10000
-  | false, false => 2500
-  | false, true => 5000
+  | true, false => 500000
+  | true, true => 1000000
+  | false, false => 250000
+  | false, true => 500000
 
 /-- § 39 Abs 3 TVG 2012 (nur die Subsidiarität): ist die Tat gerichtlich strafbar, liegt keine Verwaltungsübertretung vor. Ob ein Tatbestand
     des Abs 1 oder 2 erfüllt ist, sagt diese Funktion nicht. -/
@@ -171,6 +184,10 @@ def inKraftAm (stichtag : Datum) : Wertung :=
 def hoechststrafeAbs1Am (stichtag : Datum) (vorsatz wiederholt : Bool) : Option Nat :=
   if Datum.lt stichtag ⟨2013, 1, 1⟩ then none else some (hoechststrafeAbs1 vorsatz wiederholt)
 
+/-- § 39 Abs 2 am Stichtag der Tat: vor dem 1. 1. 2013 nicht dieses Gesetz (`none`). -/
+def hoechststrafeAbs2Am (stichtag : Datum) (vorsatz wiederholt : Bool) : Option Nat :=
+  if Datum.lt stichtag ⟨2013, 1, 1⟩ then none else some (hoechststrafeAbs2 vorsatz wiederholt)
+
 /-! ## Beispiele -/
 
 example : unzulaessig true .offen = .ja := by decide
@@ -185,23 +202,31 @@ example : nurLeicht [.gering, .keineWiederherstellung] = true := by decide
 example : nurLeicht [.gering, .mittel] = false := by decide
 example : erneuteVerwendung true .gering .mittel true true = .ja := by decide
 example : erneuteVerwendung true .schwer .gering true true = .offen := by decide
-example : erneuteVerwendung true .gering .schwer true true = .offen := by decide
+example : erneuteVerwendung true .gering .schwer true true = .nein := by decide
+example : erneuteVerwendung true .gering .mittel false true = .nein := by decide
+example : erneuteVerwendung true .gering .mittel true false = .nein := by decide
 example : erneuteVerwendung false .gering .mittel true true = .offen := by decide
+example : unzulaessigAm ⟨2012, 12, 31⟩ true false .offen = .offen := by decide
+example : unzulaessigAm ⟨2013, 1, 1⟩ true false .offen = .ja := by decide
+example : unzulaessigAm ⟨2013, 7, 10⟩ false true .offen = .offen := by decide
+example : unzulaessigAm ⟨2013, 7, 11⟩ false true .offen = .ja := by decide
 example : entscheidungsfristTage .ja = some 21 := by decide
 example : entscheidungsfristTage .offen = none := by decide
 example : erstreckungWerktage .ja = some 0 := by decide
 example : erstreckungWerktage .nein = some 15 := by decide
-example : hoechststrafeAbs1 true true = 20000 := by decide
-example : hoechststrafeAbs2 false false = 2500 := by decide
+example : hoechststrafeAbs1 true true = 2000000 := by decide
+example : hoechststrafeAbs2 false false = 250000 := by decide
+example : hoechststrafeAbs2Am ⟨2012, 12, 31⟩ true false = none := by decide
+example : hoechststrafeAbs2Am ⟨2013, 1, 1⟩ true false = some 500000 := by decide
 example : verwaltungsuebertretungSubsidiaer true = false := by decide
 example : inKraftAm ⟨2012, 12, 31⟩ = .nein := by decide
 example : inKraftAm ⟨2013, 1, 1⟩ = .ja := by decide
 example : hoechststrafeAbs1Am ⟨2012, 12, 31⟩ true false = none := by decide
-example : hoechststrafeAbs1Am ⟨2026, 1, 1⟩ true false = some 10000 := by decide
+example : hoechststrafeAbs1Am ⟨2026, 1, 1⟩ true false = some 1000000 := by decide
 
 /-! ## Sätze -/
 
-/-- Eine feststehende Unzulässigkeit entscheidet die Frage, auch wenn die Ersatzmethode offen ist. -/
+/-- Eine feststehende Unzulässigkeit entscheidet die Frage, auch wenn die Ersatzmethode offen ist. Ausgewiesen: entfaltet die Definition. -/
 theorem unzulaessig_feststehend_schlaegt_offen (w : Wertung) : unzulaessig true w = .ja := by
   unfold unzulaessig
   simp
@@ -224,13 +249,18 @@ theorem nur_leicht_keine_schwere (s : List Schwere) (h : nurLeicht s = true) :
 theorem schwer_nie_ja (a : Bool) (v : Schwere) (g e : Bool) : erneuteVerwendung a v .schwer g e ≠ .ja := by
   cases a <;> cases v <;> cases g <;> cases e <;> decide
 
+/-- Kommen andere Tiere in Betracht, ist ein schwerer neuer Tierversuch mit diesem Tier ausgeschlossen (§ 9 Abs 1 Z 3; Abs 2 weicht nur
+    von Z 1 ab). -/
+theorem schwer_neu_nein (v : Schwere) (g e : Bool) : erneuteVerwendung true v .schwer g e = .nein := by
+  cases v <;> cases g <;> cases e <;> decide
+
 /-- Die Strafbeträge bei Wiederholung betragen das Doppelte des Grundbetrags (§ 39 Abs 1 und 2). -/
 theorem wiederholung_verdoppelt (v : Bool) :
     hoechststrafeAbs1 v true = 2 * hoechststrafeAbs1 v false ∧
       hoechststrafeAbs2 v true = 2 * hoechststrafeAbs2 v false := by
   cases v <;> decide
 
-/-- Im vereinfachten Fall des § 26 Abs 3 ist keine Erstreckung zulässig; im Regelfall höchstens 15 Werktage. -/
+/-- Im vereinfachten Fall des § 26 Abs 3 ist keine Erstreckung zulässig; im Regelfall höchstens 15 Werktage. Ausgewiesen: entfaltet die Definition. -/
 theorem vereinfacht_keine_erstreckung :
     erstreckungWerktage .ja = some 0 ∧ erstreckungWerktage .nein = some 15 := by
   decide

@@ -35,23 +35,23 @@ theorem frage_kalb_ausfuhr :
   decide
 
 open AustrianLawLean.TTG in
-/-- **Frage:** Dürfen Zuchtrinder auf der Straße nach Georgien transportiert werden, und wie ist es bei Brasilien? **Antwort:** Nach Georgien
-    ist es verboten: nein, der Transport ist ausgenommen, weil Georgien in Anlage 2 zu § 20a Abs 6 TTG steht. Nach Brasilien ist es verboten,
+/-- **Frage:** Ist es 2026 verboten, Zuchtrinder auf der Straße nach Georgien zu transportieren, und wie ist es bei Brasilien? **Antwort:** Bei
+    Georgien nein: der Transport ist ausgenommen, weil Georgien in Anlage 2 zu § 20a Abs 6 TTG steht. Bei Brasilien ja,
     außer der Transport braucht nur eine Ruhezeit. Ist der Transport gar keine Straßenbeförderung eines Zuchttiers in einen Drittstaat, sagt
     § 20a Abs 6 nichts: das Modell gibt `offen`, nicht `ja`. -/
 theorem frage_zuchtrinder_drittstaat :
-    zuchttierVerbotAbs6 true true true false "Georgien" = .nein ∧
-      zuchttierVerbotAbs6 true true true false "Brasilien" = .ja ∧
-      zuchttierVerbotAbs6 true true true true "Brasilien" = .nein ∧
-      zuchttierVerbotAbs6 true true false false "Brasilien" = .offen := by
+    zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true false "Georgien" = .nein ∧
+      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true false "Brasilien" = .ja ∧
+      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true true "Brasilien" = .nein ∧
+      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true false false "Brasilien" = .offen := by
   decide
 
 open AustrianLawLean.TTG in
 /-- **Frage:** Ein Transportunternehmer hat die Höchstbeförderungsdauer überschritten (§ 21 Abs 1 Z 26 TTG). Wie hoch kann die Strafe bei einem
-    Wiederholungsfall höchstens sein? **Antwort:** Nach dem Strafrahmen von 400 bis 5 000 Euro ist es im Modell 7 500 Euro, wenn die Erhöhung um
+    Wiederholungsfall höchstens sein? **Antwort:** Offen nach dem Wortlaut, im Modell 7 500 Euro: beim Strafrahmen von 400 bis 5 000 Euro ist das der Betrag, wenn die Erhöhung um
     50 Prozent als Obergrenze gelesen wird (Lesart: das Gesetz sagt „kann … erhöht werden“). -/
 theorem frage_hoechstdauer_wiederholung :
-    strafklasse 26 = some Strafklasse.von400bis5000 ∧ hoechststrafeWiederholt Strafklasse.von400bis5000 = 7500 := by
+    strafklasse 26 = some Strafklasse.von400bis5000 ∧ hoechststrafeWiederholt Strafklasse.von400bis5000 = 750000 := by
   decide
 
 /-! ## Tierversuchsgesetz 2012 -/
@@ -67,10 +67,10 @@ theorem frage_schimpansen :
 open AustrianLawLean.TVG in
 /-- **Frage:** Ein Tier, das schon einen mittelschweren Tierversuch hinter sich hat, soll in einem schweren Tierversuch verwendet werden, und es
     könnten auch andere, noch nicht verwendete Tiere dafür kommen. Ist das erlaubt? **Antwort:** Nach § 9 Abs 1 TVG 2012 nicht, der neue
-    Tierversuch darf nicht „schwer“ sein. Ob die Ausnahme des Abs 2 (starke Schmerzen, einmalige Verwendung) greift, ist nicht modelliert; das
-    Modell sagt deshalb `offen`, nicht `nein`. -/
+    Tierversuch darf nicht „schwer“ sein. Die Ausnahme des Abs 2 hilft hier nicht, sie weicht nur von der Schwere des früheren Tierversuchs
+    ab. -/
 theorem frage_wiederverwendung_schwer :
-    erneuteVerwendung true .mittel .schwer true true = .offen := by
+    erneuteVerwendung true .mittel .schwer true true = .nein := by
   decide
 
 open AustrianLawLean.TVG in
@@ -86,7 +86,7 @@ open AustrianLawLean.TVG in
     2012) höchstens sein? **Antwort:** 5 000 Euro. Bei Vorsatz wären es 10 000 Euro. Die Verwaltungsübertretung entfällt, wenn die Tat eine gerichtlich
     strafbare Handlung ist (§ 39 Abs 3). -/
 theorem frage_aufzeichnung_wiederholt :
-    hoechststrafeAbs2 false true = 5000 ∧ hoechststrafeAbs2 true true = 10000 ∧ verwaltungsuebertretungSubsidiaer true = false := by
+    hoechststrafeAbs2 false true = 500000 ∧ hoechststrafeAbs2 true true = 1000000 ∧ verwaltungsuebertretungSubsidiaer true = false := by
   decide
 
 end AustrianLawLean.Fragen.Tierrecht
