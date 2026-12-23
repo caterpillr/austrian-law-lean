@@ -25,11 +25,14 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Am 23. Dezember 2026 in den Entscheidungstexten (Justiz, VfGH, VwGH) nach ‚§ N JGG‘ gesucht: die Treffer zu §§ 45 und 46a enthalten die Kostenfragen; § 46 wurde nicht gesondert im Volltext gesucht. Unter der Norm (Justiz): zwei Rechtssätze.
 
 * **OLG Wien 21Bs282/26p** (August 2026): Für junge Erwachsene kommt es bei § 46 auf das Alter bei der Erteilung der Weisung an, nicht auf das Alter bei der Tat; wer dann schon 21 ist, fällt nicht darunter. Das Gericht vermerkt, dass ein Teil der Literatur das anders sieht. Das Modell lässt den Fall ‚Tat vor 21, Weisung ab 21‘ offen (`Geltung.verfahrensbestimmungFuerJunge`).
-* **OGH 13Os87/05a** und **OGH RS0087064** (14Os24/89): § 46 ist § 179a Abs 2 StVG und § 41 SMG (früher § 21 SGG) annähernd gleich nachgebildet; keine Aussage zu den heutigen Voraussetzungen.
+* **OGH 13Os87/05a**: § 46 ist § 179a Abs 2 StVG und § 41 SMG (früher § 21 SGG) annähernd gleich nachgebildet.
+* **OGH RS0087064** (14Os24/89, zu § 21 SGG, mit Hinweis auf § 46 JGG 1988): Die Verweisung auf den Tarif der Versicherungsanstalt begrenzt nur die Höhe (»ziffernmäßige Höhe der Gebührensätze der BVA«), nicht den Grund der Übernahme. Das trägt die Lesart von § 46 Abs 1 Satz 2 als Höchstbetrag (`hoehe46`).
 * **OGH RS0086995** (11Os84/88): betrifft den nachträglichen Strafausspruch, nicht § 46; nicht eingeordnet.
 
 
 ## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * Abs 1 Satz 2 übernimmt die Kosten ‚grundsätzlich‘ nur bis zum Tarif der Versicherungsanstalt öffentlicher Bediensteter; wann darüber hinaus, sagt der Text nicht.
 * § 179a Abs 2 StVG (bedingt Entlassene) verlangt fast dasselbe wie § 46 und kennt ebenfalls keinen Behandlungsbeitrag; § 41 SMG verlangt stattdessen grundsätzlich einen Pauschalkostenbeitrag. Kein Vergleich im Modell.

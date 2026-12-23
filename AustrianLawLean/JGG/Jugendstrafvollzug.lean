@@ -97,8 +97,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Am 23. Dezember 2026 in den Entscheidungstexten (Justiz, VfGH, VwGH) nach ‚§ N JGG‘ gesucht: § 55 ohne Treffer, § 56 zwei und § 58 ein Treffer (ältere Rechtslage oder anderes Gesetz), § 52 22 Treffer (21 Justiz; der eine beim VwGH betrifft ein anderes Gesetz). Unter der Norm (Justiz): §§ 51 bis 60 ohne Treffer. Zu § 52:
 
+* **OLG Linz 7Bs58/26t** (April 2026): Bei § 52 ist »auf das Alter im Tatzeitpunkt und nicht im Zeitpunkt der Beschlussfassung abzustellen« (dort mit Verweis auf die Literatur).
 * **OLG Linz 9Bs188/25y**: Trotz des Wortlauts erfasst § 52 auch Verurteilte, die beim Antrag schon 21 sind; er setzt eine beim Antrag schon bestehende Ausbildung voraus, der bloße Beginn genügt nicht. **OLG Graz 8Bs64/26m** stellt ebenfalls auf die Tatzeit ab; nach Auflösung des Lehrverhältnisses kein Aufschub.
-* **OLG Innsbruck 7Bs218/25d**: Kein Raum für § 52, wenn das 21. Lebensjahr längst vollendet ist.
+* **OLG Innsbruck 7Bs218/25d**: Kein Raum für § 52, wenn das 21. Lebensjahr längst vollendet ist. Der Beschluss nennt das Alter bei der Tat nicht; dass es unter 21 lag, ist nicht belegt.
+* **OGH 15Os21/22k** und **12Os25/12m** (gelesen) erwähnen § 52 nur am Rand und entscheiden die Altersfrage nicht.
 
 
 ## Zahlen des § 58 im Vergleich mit dem Strafvollzugsgesetz
@@ -109,18 +111,29 @@ Am 23. Dezember 2026 in den Entscheidungstexten (Justiz, VfGH, VwGH) nach ‚§ 
 | Besuch je Woche | eine Stunde (§ 58 Abs 7 Satz 1) | eine halbe Stunde, alle sechs Wochen eine Stunde (§ 93 Abs 1) |
 | Pakete | einmal im Vierteljahr bis 3 kg Nahrungs- und Genussmittel (§ 58 Abs 6) | im Paketweg nicht zulässig (§ 91 Abs 2) |
 | Gespräch in Einzelhaft | zweimal täglich (§ 58 Abs 8) | einmal täglich aufgesucht (§ 125 Abs 1) |
-| Hausarrest als Ordnungsstrafe | bis 31. Oktober 2026 höchstens eine Woche, seit 1. November 2026 unzulässig (§ 58 Abs 9) | höchstens zwei Wochen (§ 114 Abs 1) |
+| Hausarrest als Ordnungsstrafe | bis 31. Oktober 2026 höchstens eine Woche, seit 1. November 2026 unzulässig (§ 58 Abs 9) | bis 31. Oktober 2026 höchstens vier Wochen, seit 1. November 2026 höchstens zwei Wochen (§ 114 Abs 1) |
 
 ## Spannungen
 
+### § 52: Ob das Alter bei der Tat oder bei der Entscheidung zählt
+**Art:** Gerichte
+
+**Wortlaut:** § 52 JGG „Einem Jugendlichen oder einem Erwachsenen vor Vollendung des einundzwanzigsten Lebensjahres“ (`NOR40281178`); wann, sagt er nicht.
+
+**Rechtsprechung:** OLG Linz 7Bs58/26t (16. April 2026) und 9Bs188/25y sowie OLG Graz 8Bs64/26m stellen auf die Tat ab; OLG Innsbruck 7Bs218/25d verneint § 52, weil das 21. Lebensjahr längst vollendet sei, ohne das Alter bei der Tat zu nennen.
+
+**Modell:** bei Tat vor 21 und heute 21 oder älter offen: `aufschubZurAusbildung52` in `jggAufschub_grenze` (`… 20 21 … = some .offen`).
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * § 55 Abs 3 Z 2 Satz 2 erlaubt das Verbleiben über den 24. Geburtstag hinaus; ob die Bedingung ‚soweit keine schädliche Beeinflussung‘ auch dafür gilt, sagt der Text nicht ausdrücklich. Das Modell nimmt sie mit; bei Beeinflussung ist das Ergebnis dort offen.
 * § 58 Abs 6 spricht von einer Sendung ‚im Gewicht von drei Kilogramm oder mehreren‘, die dieses Gesamtgewicht nicht übersteigen; gerechnet wird die Summe im Vierteljahr.
-* § 52 verlangt die ‚allgemeinen Voraussetzungen‘ des § 6 StVG und erlaubt drei Jahre Strafausmaß, § 6 Abs 1 Z 2 StVG selbst nur ein Jahr; das Sondermaß geht vor.
-* § 52 sagt nicht, zu welchem Zeitpunkt die Person unter 21 sein muss. OLG Linz (9Bs188/25y) und OLG Graz (8Bs64/26m) stellen auf die Tat ab, OLG Innsbruck (7Bs218/25d) auf das Alter jetzt. Bei Tat vor 21 und heute 21 oder älter ist das Ergebnis offen.
+* § 52 verlangt die ‚allgemeinen Voraussetzungen‘ des § 6 StVG und erlaubt drei Jahre Strafausmaß; § 6 Abs 1 Z 2 StVG selbst erlaubt bis 31. Oktober 2026 ein Jahr, seit 1. November 2026 zwei Jahre; das Sondermaß geht vor.
 
 ## Annahmen
 
 * ‚Jugendliche Strafgefangene‘ sind Gefangene unter 18 (Tag der Frage) und nach § 55 Abs 6 die dem Jugendstrafvollzug unterstellten älteren.
+* § 56 Abs 1 erfasst außerdem Ältere, die wegen einer Jugendstraftat (Tat vor 18) verurteilt sind: Satz 2 spricht vom Verurteilten, der beim Strafantritt 18 ist. §§ 57, 57a erfassen nur Jugendliche; § 55 Abs 2 bis 6 gilt dort nur hinsichtlich der Trennung.
 * Stichtage: § 52 ab 1. Jänner 2016 (Grenze drei Jahre); § 55 Abs 4 nach dem Tag (Gericht bis 31. Mai 2020), Abs 5 (Vollzugsdirektion bis 30. Juni 2015), § 56 ab 1. Jänner 2007; § 57 ab 1. September 2023, § 57a ab 1. September 2023; § 58 ab 1. Jänner 2016 (ältere Fassungen nicht gerechnet), Abs 9 nach dem Tag; § 59 ab 1. Jänner 1989; § 60 ab 1. Jänner 2013.
 
 ## Nicht modelliert
@@ -146,7 +159,6 @@ open AustrianLawLean.StVG.Strafzeit (Strafzeit)
 /- @nicht-modelliert p56/abs1/satz4: Verweis auf die allgemeinen Vorschriften über die Zuständigkeit. -/
 /- @nicht-modelliert p57/t1/satz3: Sinngemäße Geltung des § 55 Abs 2 bis 6 für die Trennung; Verweis. -/
 /- @nicht-modelliert p57a/abs3/satz1: Betreuungsauftrag ohne Voraussetzung. -/
-/- @nicht-modelliert p57a/abs3/satz2: Beiziehung eines Facharztes ohne weitere Voraussetzung; die Pflicht wäre ein bloßes Ja. -/
 /- @nicht-modelliert p57a/abs4: Sinngemäße Geltung des § 55 Abs 2 bis 6; Verweis. -/
 /- @nicht-modelliert p58/abs1/satz1: Bedachtnahme darauf, niemanden bloßzustellen; keine Rechenregel. -/
 /- @nicht-modelliert p58/abs2: Verpflegungsgebot ohne Maß. -/
@@ -321,42 +333,59 @@ theorem jggUnterstellt_grenzen :
 structure Anstalt56 where
   /-- Pflicht zur Sonderanstalt. -/
   sonderanstaltPflicht : Wertung
-  /-- Auch allgemeine Anstalt oder gerichtliches Gefangenenhaus möglich. -/
-  allgemeineMoeglich : Bool
+  /-- Auch eine andere Anstalt (allgemeine Strafvollzugsanstalt oder gerichtliches Gefangenenhaus) zulässig. -/
+  allgemeineMoeglich : Wertung
   deriving DecidableEq, Repr
 
-/-- § 56 Abs 1 Satz 1 und 2: Über sechs Monate in Sonderanstalten, außer die Aufgaben können anderswo besser wahrgenommen werden; wer beim Strafantritt 18 ist, kann auch in eine allgemeine Anstalt.
+/-- § 56 Abs 1 Satz 1 und 2. Pflicht zur Sonderanstalt: Strafzeit über sechs Monate, es sei denn, die Aufgaben können in einer anderen Anstalt besser wahrgenommen werden. Zulässig ist eine andere Anstalt, wenn diese Pflicht nicht besteht (§ 55 Abs 1: auch in anderen Anstalten) oder beim Strafantritt das 18. Lebensjahr vollendet ist (Satz 2: trotz Pflicht). Erfasst sind Jugendliche beim Antritt, Unterstellte (§ 55 Abs 6) und wegen einer Jugendstraftat Verurteilte.
     @key p56/abs1/satz1, p56/abs1/satz2 -/
-def anstalt56 (tag : Datum) (s : Strafzeit) (andereAnstaltBesser : Wertung) (alterBeiStrafantritt : Nat) : Option Anstalt56 :=
+def anstalt56 (tag : Datum) (s : Strafzeit) (andereAnstaltBesser : Wertung) (alterBeiTat alterBeiStrafantritt : Nat) (unterstellt : Bool) : Option (Jgg Anstalt56) :=
   if !gilt .bgbl102_2006 tag then none
-  else some ⟨Wertung.und (Wertung.ofBool (s.uebersteigt 6)) (Wertung.nicht andereAnstaltBesser), decide (18 ≤ alterBeiStrafantritt)⟩
+  else
+    let pflicht := Wertung.und (Wertung.ofBool (s.uebersteigt 6)) (Wertung.nicht andereAnstaltBesser)
+    some (Jgg.aus (Wertung.ofBool (jugendvollzug alterBeiStrafantritt unterstellt tag || istJugendlichAm tag alterBeiTat))
+      ⟨pflicht, Wertung.oder (Wertung.nicht pflicht) (Wertung.ofBool (decide (18 ≤ alterBeiStrafantritt)))⟩)
 
 /-- § 56 Abs 1 Satz 3: Wer bestimmt die Anstalt? Seit 1. Juli 2015 das Bundesministerium für Justiz, davor die Vollzugsdirektion (§§ 10, 134 StVG).
     @key p56/abs1/satz3 -/
 def bestimmtAnstalt56 (tag : Datum) : Option Stelle55 :=
   if !gilt .bgbl102_2006 tag then none else some (if gilt .bgbl13_2015 tag then .bundesministeriumFuerJustiz else .vollzugsdirektion)
 
-/-- § 56 Abs 2: Sind weibliche Jugendliche in allgemeine Anstalten oder Gefangenenhäuser zu bringen? Soweit Sonderanstalten oder Abteilungen nicht bestehen; sonst sagt Abs 2 nichts.
+/-- § 56 Abs 2: Sind weibliche Jugendliche (und Unterstellte, § 55 Abs 6) in allgemeine Anstalten oder Gefangenenhäuser zu bringen? Soweit Sonderanstalten oder Abteilungen nicht bestehen; sonst sagt Abs 2 nichts.
     @key p56/abs2 -/
-def allgemeineAnstaltWeiblich56 (tag : Datum) (weiblich sonderEinrichtungBesteht : Bool) : Option Wertung :=
-  if !gilt .bgbl102_2006 tag then none else some (if weiblich && !sonderEinrichtungBesteht then .ja else .offen)
+def allgemeineAnstaltWeiblich56 (tag : Datum) (alter : Nat) (unterstellt weiblich sonderEinrichtungBesteht : Bool) : Option (Jgg Wertung) :=
+  if !gilt .bgbl102_2006 tag then none
+  else some (Jgg.aus (Wertung.ofBool (jugendvollzug alter unterstellt tag)) (if weiblich && !sonderEinrichtungBesteht then .ja else .offen))
 
 /-- § 56 Abs 3: Kann der Entlassungsvollzug in gerichtlichen Gefangenenhäusern erfolgen? Für Jugendliche und Unterstellte; für andere sagt Abs 3 nichts.
     @key p56/abs3 -/
 def entlassungsvollzugImGefangenenhaus56 (tag : Datum) (alter : Nat) (unterstellt : Bool) : Option Wertung :=
   if !gilt .bgbl102_2006 tag then none else some (if jugendvollzug alter unterstellt tag then .ja else .offen)
 
-/-- **Sätze (§ 56):** Genau sechs Monate genügen nicht; 18 beim Antritt öffnet die allgemeine Anstalt. -/
+/-- **Sätze (§ 56 Abs 1):** Mit 17 und genau sechs Monaten keine Pflicht, andere Anstalt zulässig; sechs Monate und ein Tag: Pflicht, unter 18 keine andere Anstalt, mit 18 beim Antritt auch die allgemeine; wer als Erwachsener eine Tat beging und nicht unterstellt ist, ist nicht erfasst. -/
 theorem jggAnstalt_grenze :
-    anstalt56 ⟨2024, 1, 1⟩ { monate := 6 } .nein 17 = some ⟨.nein, false⟩ ∧
-    anstalt56 ⟨2024, 1, 1⟩ { monate := 6, tage := 1 } .nein 18 = some ⟨.ja, true⟩ ∧
-    anstalt56 ⟨2024, 1, 1⟩ { monate := 12 } .ja 17 = some ⟨.nein, false⟩ ∧
-    anstalt56 ⟨2024, 1, 1⟩ { monate := 12 } .offen 17 = some ⟨.offen, false⟩ ∧
+    anstalt56 ⟨2024, 1, 1⟩ { monate := 6 } .nein 17 17 false = some (.geregelt ⟨.nein, .ja⟩) ∧
+    anstalt56 ⟨2024, 1, 1⟩ { monate := 6, tage := 1 } .nein 17 17 false = some (.geregelt ⟨.ja, .nein⟩) ∧
+    anstalt56 ⟨2024, 1, 1⟩ { monate := 6, tage := 1 } .nein 17 18 false = some (.geregelt ⟨.ja, .ja⟩) ∧
+    anstalt56 ⟨2024, 1, 1⟩ { monate := 12 } .ja 17 17 false = some (.geregelt ⟨.nein, .ja⟩) ∧
+    anstalt56 ⟨2024, 1, 1⟩ { monate := 12 } .offen 17 17 false = some (.geregelt ⟨.offen, .offen⟩) ∧
+    anstalt56 ⟨2024, 1, 1⟩ { monate := 12 } .nein 30 30 false = some .nichtGeregelt ∧
+    anstalt56 ⟨2024, 1, 1⟩ { monate := 12 } .nein 30 20 true = some (.geregelt ⟨.ja, .ja⟩) ∧
+    anstalt56 ⟨2024, 1, 1⟩ { monate := 12 } .nein 30 17 false = some (.geregelt ⟨.ja, .nein⟩) ∧
+    anstalt56 ⟨2006, 12, 31⟩ { monate := 12 } .nein 17 17 false = none := by
+  decide
+
+/-- **Sätze (§ 56 Abs 1 Satz 3, Abs 2 und 3):** Zuständigkeit nach dem Tag; die allgemeine Anstalt für weibliche Jugendliche und Unterstellte; Entlassungsvollzug im Gefangenenhaus. -/
+theorem jggAnstalt_weiblich :
     bestimmtAnstalt56 ⟨2015, 6, 30⟩ = some .vollzugsdirektion ∧ bestimmtAnstalt56 ⟨2015, 7, 1⟩ = some .bundesministeriumFuerJustiz ∧
-    allgemeineAnstaltWeiblich56 ⟨2024, 1, 1⟩ true false = some .ja ∧ allgemeineAnstaltWeiblich56 ⟨2024, 1, 1⟩ true true = some .offen ∧
-    allgemeineAnstaltWeiblich56 ⟨2024, 1, 1⟩ false false = some .offen ∧
+    allgemeineAnstaltWeiblich56 ⟨2024, 1, 1⟩ 17 false true false = some (.geregelt .ja) ∧
+    allgemeineAnstaltWeiblich56 ⟨2024, 1, 1⟩ 30 true true false = some (.geregelt .ja) ∧
+    allgemeineAnstaltWeiblich56 ⟨2024, 1, 1⟩ 30 false true false = some .nichtGeregelt ∧
+    allgemeineAnstaltWeiblich56 ⟨2024, 1, 1⟩ 17 false true true = some (.geregelt .offen) ∧
+    allgemeineAnstaltWeiblich56 ⟨2024, 1, 1⟩ 17 false false false = some (.geregelt .offen) ∧
+    allgemeineAnstaltWeiblich56 ⟨2006, 12, 31⟩ 17 false true false = none ∧
     entlassungsvollzugImGefangenenhaus56 ⟨2024, 1, 1⟩ 17 false = some .ja ∧ entlassungsvollzugImGefangenenhaus56 ⟨2024, 1, 1⟩ 30 true = some .ja ∧
-    entlassungsvollzugImGefangenenhaus56 ⟨2024, 1, 1⟩ 30 false = some .offen ∧ anstalt56 ⟨2006, 12, 31⟩ { monate := 12 } .nein 17 = none := by
+    entlassungsvollzugImGefangenenhaus56 ⟨2024, 1, 1⟩ 30 false = some .offen := by
   decide
 
 /-! ## §§ 57, 57a: Unterbringung -/
@@ -370,10 +399,14 @@ inductive Unterbringungsort where
   | anderer
   deriving DecidableEq, Repr
 
+/-- Ergebnis einer Regel der §§ 57, 57a: nur für Jugendliche (`Jgg.nichtGeregelt` sonst). `none`: vor dem 1. September 2023. -/
+def fuerUntergebrachteJugendliche {α : Type} (tag : Datum) (alter : Nat) (wert : α) : Option (Jgg α) :=
+  if !gilt .massnahmen2023 tag then none else some (Jgg.aus (Wertung.ofBool (jugendvollzug alter false tag)) wert)
+
 /-- § 57 Satz 1: Ist der Ort für die Unterbringung Jugendlicher in einer Anstalt für entwöhnungsbedürftige Rechtsbrecher zulässig? Nur die beiden genannten. Seit 1. September 2023 (davor auch andere Maßnahmen, nicht gerechnet).
     @key p57/t1/satz1 -/
-def entwoehnungsOrtZulaessig57 (tag : Datum) (ort : Unterbringungsort) : Option Bool :=
-  if !gilt .massnahmen2023 tag then none else some (decide (ort ≠ .anderer))
+def entwoehnungsOrtZulaessig57 (tag : Datum) (alter : Nat) (ort : Unterbringungsort) : Option (Jgg Bool) :=
+  fuerUntergebrachteJugendliche tag alter (decide (ort ≠ .anderer))
 
 /-- § 57 Satz 2 und § 57a Abs 1 Satz 2: Wer bestimmt die Anstalt? Die Bundesministerin für Justiz (§ 161 StVG).
     @key p57/t1/satz2, p57a/abs1/satz2 -/
@@ -382,8 +415,8 @@ def bestimmtUnterbringungsanstalt57 (tag : Datum) : Option Stelle55 :=
 
 /-- § 57a Abs 1 Satz 1: Darf die Unterbringung nach § 21 StGB auch in gesonderten Bereichen der Jugendstrafvollzugsanstalten erfolgen? Wenn dort angemessen behandelt und betreut werden kann.
     @key p57a/abs1/satz1 -/
-def gesonderterBereichZulaessig57a (tag : Datum) (angemesseneBehandlungMoeglich : Wertung) : Option Wertung :=
-  if !gilt .massnahmen2023 tag then none else some angemesseneBehandlungMoeglich
+def gesonderterBereichZulaessig57a (tag : Datum) (alter : Nat) (angemesseneBehandlungMoeglich : Wertung) : Option (Jgg Wertung) :=
+  fuerUntergebrachteJugendliche tag alter angemesseneBehandlungMoeglich
 
 /-- Bereich im Alltag der Untergebrachten. -/
 inductive Bereich57a where
@@ -395,18 +428,27 @@ inductive Bereich57a where
 
 /-- § 57a Abs 2: Dürfen Untergebrachte den Bereich gemeinsam mit Strafgefangenen benützen? Einrichtungen ja, wenn kein Nachteil für eine Seite zu befürchten ist; Haft- und Wohnräume und Therapie stets getrennt.
     @key p57a/abs2/satz1, p57a/abs2/satz2 -/
-def gemeinsamZulaessig57a (tag : Datum) (b : Bereich57a) (keinNachteilZuBefuerchten : Wertung) : Option Wertung :=
-  if !gilt .massnahmen2023 tag then none
-  else some (match b with | .einrichtungen => keinNachteilZuBefuerchten | .haftUndWohnraeume | .therapie => .nein)
+def gemeinsamZulaessig57a (tag : Datum) (alter : Nat) (b : Bereich57a) (keinNachteilZuBefuerchten : Wertung) : Option (Jgg Wertung) :=
+  fuerUntergebrachteJugendliche tag alter (match b with | .einrichtungen => keinNachteilZuBefuerchten | .haftUndWohnraeume | .therapie => .nein)
 
-/-- **Sätze (§§ 57, 57a):** Ort, Bestimmung, gemeinsame Nutzung; vor September 2023 keine Antwort. -/
+/-- § 57a Abs 3 Satz 2: Ist ein Facharzt für Kinder- und Jugendpsychiatrie beizuziehen? Bei Jugendlichen im Vollzug der Unterbringung ja (Pflicht).
+    @key p57a/abs3/satz2 -/
+def facharztBeizuziehen57a (tag : Datum) (alter : Nat) : Option (Jgg Bool) :=
+  fuerUntergebrachteJugendliche tag alter true
+
+/-- **Sätze (§§ 57, 57a):** Ort, Bestimmung, gemeinsame Nutzung, Facharzt; nur Jugendliche; vor September 2023 keine Antwort. -/
 theorem jggUnterbringung_orte :
-    entwoehnungsOrtZulaessig57 ⟨2023, 9, 1⟩ .erwachsenenanstaltNach159 = some true ∧ entwoehnungsOrtZulaessig57 ⟨2023, 9, 1⟩ .jugendstrafvollzug = some true ∧
-    entwoehnungsOrtZulaessig57 ⟨2023, 9, 1⟩ .anderer = some false ∧ entwoehnungsOrtZulaessig57 ⟨2023, 8, 31⟩ .anderer = none ∧
+    entwoehnungsOrtZulaessig57 ⟨2023, 9, 1⟩ 16 .erwachsenenanstaltNach159 = some (.geregelt true) ∧
+    entwoehnungsOrtZulaessig57 ⟨2023, 9, 1⟩ 16 .jugendstrafvollzug = some (.geregelt true) ∧
+    entwoehnungsOrtZulaessig57 ⟨2023, 9, 1⟩ 16 .anderer = some (.geregelt false) ∧
+    entwoehnungsOrtZulaessig57 ⟨2023, 9, 1⟩ 30 .anderer = some .nichtGeregelt ∧
+    entwoehnungsOrtZulaessig57 ⟨2023, 8, 31⟩ 16 .anderer = none ∧
     bestimmtUnterbringungsanstalt57 ⟨2024, 1, 1⟩ = some .bundesministeriumFuerJustiz ∧
-    gesonderterBereichZulaessig57a ⟨2024, 1, 1⟩ .ja = some .ja ∧ gesonderterBereichZulaessig57a ⟨2024, 1, 1⟩ .nein = some .nein ∧
-    gemeinsamZulaessig57a ⟨2024, 1, 1⟩ .einrichtungen .ja = some .ja ∧ gemeinsamZulaessig57a ⟨2024, 1, 1⟩ .therapie .ja = some .nein ∧
-    gemeinsamZulaessig57a ⟨2024, 1, 1⟩ .haftUndWohnraeume .ja = some .nein ∧ gemeinsamZulaessig57a ⟨2023, 8, 31⟩ .einrichtungen .ja = none := by
+    gesonderterBereichZulaessig57a ⟨2024, 1, 1⟩ 16 .ja = some (.geregelt .ja) ∧ gesonderterBereichZulaessig57a ⟨2024, 1, 1⟩ 16 .nein = some (.geregelt .nein) ∧
+    gesonderterBereichZulaessig57a ⟨2024, 1, 1⟩ 30 .ja = some .nichtGeregelt ∧
+    gemeinsamZulaessig57a ⟨2024, 1, 1⟩ 16 .einrichtungen .ja = some (.geregelt .ja) ∧ gemeinsamZulaessig57a ⟨2024, 1, 1⟩ 16 .therapie .ja = some (.geregelt .nein) ∧
+    gemeinsamZulaessig57a ⟨2024, 1, 1⟩ 16 .haftUndWohnraeume .ja = some (.geregelt .nein) ∧ gemeinsamZulaessig57a ⟨2023, 8, 31⟩ 16 .einrichtungen .ja = none ∧
+    facharztBeizuziehen57a ⟨2024, 1, 1⟩ 17 = some (.geregelt true) ∧ facharztBeizuziehen57a ⟨2024, 1, 1⟩ 18 = some .nichtGeregelt := by
   decide
 
 /-! ## § 58: Behandlung jugendlicher Strafgefangener -/
@@ -509,10 +551,10 @@ inductive Naehe58 where
   | keinAnspruchNachDiesemSatz
   deriving DecidableEq, Repr
 
-/-- § 58 Abs 7 Satz 2: Gelegenheit zum Aufenthalt in einer Wohnsitznähe für Besuche: Strafzeit über vier Wochen beim Antritt, Bedarf, Transport und Haftplatz; bei Strafzeiten bis sechs Monate einmal, sonst halbjährlich.
+/-- § 58 Abs 7 Satz 2: Gelegenheit zum Aufenthalt in einer Wohnsitznähe für Besuche: Die beim Strafantritt zu verbüßende Strafzeit (`strafzeit` ab `antritt`, in Tagen) übersteigt vier Wochen, Bedarf, Transport und Haftplatz; bei Strafzeiten bis sechs Monate einmal, sonst halbjährlich.
     @key p58/abs7/satz2 -/
-def naheAnstalt58 (alter : Nat) (unterstellt : Bool) (tag : Datum) (tageBeimAntritt : Nat) (strafzeit : Strafzeit) (bedarf transportUndHaftplatz : Bool) : Option (Jgg Naehe58) :=
-  fuerJugendvollzug alter unterstellt tag (if decide (28 < tageBeimAntritt) && bedarf && transportUndHaftplatz then
+def naheAnstalt58 (alter : Nat) (unterstellt : Bool) (tag : Datum) (antritt : Datum) (strafzeit : Strafzeit) (bedarf transportUndHaftplatz : Bool) : Option (Jgg Naehe58) :=
+  fuerJugendvollzug alter unterstellt tag (if decide (28 < strafzeit.gesamtTage antritt) && bedarf && transportUndHaftplatz then
     (if strafzeit.uebersteigt 6 then .mindestensHalbjaehrlich else .mindestensEinmal) else .keinAnspruchNachDiesemSatz)
 
 /-- § 58 Abs 8: Gelegenheiten zum Gespräch je Tag in Einzelhaft. -/
@@ -569,7 +611,7 @@ theorem jggVollzug_erwachsene :
     paketZulaessig58 30 false ⟨2024, 1, 1⟩ 0 100 .nein false = some .nichtGeregelt ∧
     paketausschlussMoeglich58 30 false ⟨2024, 1, 1⟩ .ja = some .nichtGeregelt ∧
     besuchVerwehrbar58 30 false ⟨2024, 1, 1⟩ false 60 = some .nichtGeregelt ∧
-    naheAnstalt58 30 false ⟨2024, 1, 1⟩ 60 { monate := 2 } true true = some .nichtGeregelt ∧
+    naheAnstalt58 30 false ⟨2024, 1, 1⟩ ⟨2024, 1, 1⟩ { monate := 2 } true true = some .nichtGeregelt ∧
     gespraecheGenuegen58 30 false ⟨2024, 1, 1⟩ true 1 = some .nichtGeregelt ∧
     zivilkleidung58 30 true ⟨2024, 1, 1⟩ .nein = some (.geregelt .ja) := by
   decide
@@ -605,11 +647,14 @@ theorem jggArbeit_unterricht :
 theorem jggBesuch_hausarrest :
     besuchVerwehrbar58 16 false ⟨2024, 1, 1⟩ false 60 = some (.geregelt .nein) ∧ besuchVerwehrbar58 16 false ⟨2024, 1, 1⟩ false 61 = some (.geregelt .offen) ∧
     besuchVerwehrbar58 16 false ⟨2024, 1, 1⟩ true 30 = some (.geregelt .offen) ∧
-    naheAnstalt58 16 false ⟨2024, 1, 1⟩ 29 { monate := 6 } true true = some (.geregelt .mindestensEinmal) ∧
-    naheAnstalt58 16 false ⟨2024, 1, 1⟩ 29 { monate := 6, tage := 1 } true true = some (.geregelt .mindestensHalbjaehrlich) ∧
-    naheAnstalt58 16 false ⟨2024, 1, 1⟩ 28 { monate := 1 } true true = some (.geregelt .keinAnspruchNachDiesemSatz) ∧
-    naheAnstalt58 16 false ⟨2024, 1, 1⟩ 60 { monate := 2 } false true = some (.geregelt .keinAnspruchNachDiesemSatz) ∧
-    naheAnstalt58 16 false ⟨2024, 1, 1⟩ 60 { monate := 2 } true false = some (.geregelt .keinAnspruchNachDiesemSatz) ∧
+    naheAnstalt58 16 false ⟨2024, 1, 1⟩ ⟨2024, 1, 1⟩ { monate := 6 } true true = some (.geregelt .mindestensEinmal) ∧
+    naheAnstalt58 16 false ⟨2024, 1, 1⟩ ⟨2024, 1, 1⟩ { monate := 6, tage := 1 } true true = some (.geregelt .mindestensHalbjaehrlich) ∧
+    naheAnstalt58 16 false ⟨2024, 1, 1⟩ ⟨2024, 1, 1⟩ { monate := 0, tage := 29 } true true = some (.geregelt .mindestensEinmal) ∧
+    naheAnstalt58 16 false ⟨2024, 1, 1⟩ ⟨2024, 1, 1⟩ { monate := 0, tage := 28 } true true = some (.geregelt .keinAnspruchNachDiesemSatz) ∧
+    naheAnstalt58 16 false ⟨2024, 1, 1⟩ ⟨2025, 2, 1⟩ { monate := 1 } true true = some (.geregelt .keinAnspruchNachDiesemSatz) ∧
+    naheAnstalt58 16 false ⟨2024, 1, 1⟩ ⟨2024, 2, 1⟩ { monate := 1 } true true = some (.geregelt .mindestensEinmal) ∧
+    naheAnstalt58 16 false ⟨2024, 1, 1⟩ ⟨2024, 1, 1⟩ { monate := 2 } false true = some (.geregelt .keinAnspruchNachDiesemSatz) ∧
+    naheAnstalt58 16 false ⟨2024, 1, 1⟩ ⟨2024, 1, 1⟩ { monate := 2 } true false = some (.geregelt .keinAnspruchNachDiesemSatz) ∧
     gespraecheGenuegen58 16 false ⟨2024, 1, 1⟩ true 2 = some (.geregelt true) ∧ gespraecheGenuegen58 16 false ⟨2024, 1, 1⟩ true 1 = some (.geregelt false) ∧
     gespraecheGenuegen58 16 false ⟨2024, 1, 1⟩ false 0 = some (.geregelt true) ∧
     hausarrestZulaessig58 16 false ⟨2026, 10, 31⟩ 7 = some (.geregelt true) ∧ hausarrestZulaessig58 16 false ⟨2026, 10, 31⟩ 8 = some (.geregelt false) ∧

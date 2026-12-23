@@ -54,6 +54,8 @@ Abgefragt am 23. Dezember 2026 unter der Norm (Justiz): §§ 43 und 47 bis 50 oh
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * § 43 Abs 1b Satz 2 verlangt für die Hauptverhandlung ‚in jedem Fall‘ die Jugenderhebungen, Abs 1 Satz 2 lässt sie ausnahmsweise unterbleiben. Sind sie zulässigerweise unterblieben und kommt es doch zur Hauptverhandlung, ist offen, ob sie nachzuholen sind; `hauptverhandlungZulaessig43` antwortet in diesem Fall offen.
 * § 43 Abs 2 Satz 1 verlangt den Verzicht der angeklagten Person, des gesetzlichen Vertreters, der Staatsanwaltschaft und der Verteidigung. Gibt es keinen gesetzlichen Vertreter oder keine Verteidigung, sagt der Text nichts; dann offen.
 * § 48 ist mit ‚insbesondere‘ keine abschließende Liste.
@@ -78,7 +80,7 @@ open Grundlagen Grundlagen.Wertung
 open AustrianLawLean.JGG.Geltung
 
 /- @nicht-modelliert p43/abs1a/satz1: Anforderung an Personal und Vorgehen ohne Rechtsfolge im Einzelfall. -/
-/- @nicht-modelliert p43/abs1a/satz2: Anordnung einer Untersuchung in Zweifelsfällen; der Zweifel selbst ist Gegenstand, sonst würde die Funktion nur ihre Eingabe zurückgeben. -/
+/- @nicht-modelliert p43/abs1a/satz2: Anordnung einer Untersuchung ‚in Zweifelsfällen‘; der Satz nennt kein Merkmal, woran oder wann ein Zweifel besteht, das sich als Eingabe von der Rechtsfolge unterscheiden ließe. -/
 /- @nicht-modelliert p43/abs3: Ergänzung bei wesentlicher Änderung; der Tatbestand ist die Änderung selbst. -/
 /- @nicht-modelliert p47/abs1: Aufgabenbeschreibung ohne eigene Rechtsfolge. -/
 /- @nicht-modelliert p47/abs2/satz1: Art der Berichterstattung; keine Voraussetzung. -/
@@ -197,14 +199,14 @@ inductive Aufgabe48 where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 48: Ist die Betrauung möglich? Z 1 bei Unmündigen und Jugendlichen (nach § 46a Abs 2 auch junge Erwachsene), Z 2 ohne Altersangabe, Z 3 nur bei Unmündigen und Jugendlichen, Z 4 bei Beschuldigten nach § 35 Abs 1; nicht Genanntes offen. Nach den Aufgaben ‚kann‘: Ermessen.
+/-- § 48: Ist die Betrauung möglich? Z 1 bei Unmündigen und Jugendlichen (nach § 46a Abs 2 auch junge Erwachsene), Z 2 nur unter 18 (§ 46a Abs 2 erstreckt von § 48 nur Z 1 und 4; ältere nicht nach dieser Bestimmung), Z 3 nur bei Unmündigen und Jugendlichen, Z 4 bei Beschuldigten nach § 35 Abs 1; nicht Genanntes offen. Nach den Aufgaben ‚kann‘: Ermessen.
     @key p48/t1/satz1, p48/z1, p48/z2, p48/z3, p48/z4/satz1 -/
 def betrauung48 (tag : Datum) (aufgabe : Aufgabe48) (alterBeiTat alterBeiHandlung : Nat) : Option Wertung :=
   if !gilt .bgbl20_2020 tag then none
   else some (
     match aufgabe with
-    | .jugenderhebungen => if alterBeiHandlung < 18 then .ja else jugendOderJunge .p48z1und4 alterBeiTat (some alterBeiHandlung) tag
-    | .tatausgleichMitwirkung => .ja
+    | .jugenderhebungen => if alterBeiHandlung < 14 then .ja else jugendOderJunge .p48z1und4 alterBeiTat (some alterBeiHandlung) tag
+    | .tatausgleichMitwirkung => Wertung.ofBool (decide (alterBeiHandlung < 18))
     | .krisenintervention => Wertung.ofBool (decide (alterBeiHandlung < 18))
     | .haftentscheidungshilfe => jugendOderJunge .p48z1und4 alterBeiTat (some alterBeiHandlung) tag
     | .sonstige => .offen)
@@ -267,14 +269,21 @@ def pflicht50 (tag : Datum) (stelle : Stelle50) : Option Pflicht50 :=
 /-- Empfänger personenbezogener Daten nach § 50 Abs 3 Satz 2. -/
 inductive Empfaenger50 where
   | pflegschaftsgericht | familiengerichtshilfe | leiterBewaehrungshilfe | kinderUndJugendhilfetraeger | sicherheitsbehoerde | strafvollzugsbehoerde
+  /-- Gericht, dem nach § 47 Abs 2 Bericht zu erstatten ist. -/
+  | berichtsgericht
+  /-- Staatsanwaltschaft, der nach § 47 Abs 2 Bericht zu erstatten ist. -/
+  | berichtsstaatsanwaltschaft
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 50 Abs 3 Satz 2: Darf die Jugendgerichtshilfe Daten übermitteln? An die genannten Stellen, soweit die Daten im Einzelfall wesentliche Voraussetzung ihrer Aufgaben sein können; an andere nicht nach diesem Satz.
+/-- § 50 Abs 3 Satz 2: Darf die Jugendgerichtshilfe Daten übermitteln? An die genannten Stellen, soweit die Daten im Einzelfall wesentliche Voraussetzung ihrer Aufgaben sein können; an andere nicht nach diesem Satz. Gericht und Staatsanwaltschaft erhalten den Bericht nach § 47 Abs 2 (‚Im Übrigen‘ in Satz 3 nimmt ihn aus): `ja`.
     @key p50/abs3/satz2 -/
 def uebermittlung50 (tag : Datum) (e : Empfaenger50) (wesentlicheVoraussetzung : Wertung) : Option Wertung :=
   if !gilt .bgbl20_2020 tag then none
-  else some (if e = .sonstige then .nein else wesentlicheVoraussetzung)
+  else some (match e with
+    | .berichtsgericht | .berichtsstaatsanwaltschaft => .ja
+    | .sonstige => .nein
+    | _ => wesentlicheVoraussetzung)
 
 /-- § 50 Abs 3 Satz 3: Verschwiegenheit gegenüber jedermann ‚im Übrigen‘: über Wahrnehmungen aus der Tätigkeit, deren Geheimhaltung im Interesse eines Beteiligten liegt, soweit nicht Satz 2 die Übermittlung erlaubt.
     @key p50/abs3/satz3 -/
@@ -287,7 +296,9 @@ theorem jggAufgaben48_faelle :
     alsZeugeVernehmen47 ⟨2024, 1, 1⟩ false true = some false ∧ alsZeugeVernehmen47 ⟨1988, 12, 31⟩ true true = none ∧
     betrauung48 ⟨2024, 1, 1⟩ .jugenderhebungen 12 12 = some .ja ∧ betrauung48 ⟨2024, 1, 1⟩ .jugenderhebungen 19 19 = some .ja ∧
     betrauung48 ⟨2024, 1, 1⟩ .jugenderhebungen 30 30 = some .nein ∧ betrauung48 ⟨2024, 1, 1⟩ .krisenintervention 17 17 = some .ja ∧
-    betrauung48 ⟨2024, 1, 1⟩ .krisenintervention 18 18 = some .nein ∧ betrauung48 ⟨2024, 1, 1⟩ .tatausgleichMitwirkung 30 30 = some .ja ∧
+    betrauung48 ⟨2024, 1, 1⟩ .krisenintervention 18 18 = some .nein ∧ betrauung48 ⟨2024, 1, 1⟩ .tatausgleichMitwirkung 30 30 = some .nein ∧ betrauung48 ⟨2024, 1, 1⟩ .tatausgleichMitwirkung 17 17 = some .ja ∧
+    betrauung48 ⟨2024, 1, 1⟩ .tatausgleichMitwirkung 17 18 = some .nein ∧ betrauung48 ⟨2024, 1, 1⟩ .jugenderhebungen 13 13 = some .ja ∧
+    betrauung48 ⟨2024, 1, 1⟩ .jugenderhebungen 17 14 = some .ja ∧
     betrauung48 ⟨2024, 1, 1⟩ .haftentscheidungshilfe 19 19 = some .ja ∧ betrauung48 ⟨2024, 1, 1⟩ .haftentscheidungshilfe 30 30 = some .nein ∧ betrauung48 ⟨2024, 1, 1⟩ .sonstige 16 16 = some .offen ∧
     betrauung48 ⟨2020, 5, 31⟩ .jugenderhebungen 16 16 = none ∧
     jugendgerichtshilfeKraftGesetzes49 ⟨2024, 1, 1⟩ true = some .ja ∧ jugendgerichtshilfeKraftGesetzes49 ⟨2024, 1, 1⟩ false = some .offen ∧
@@ -307,7 +318,10 @@ theorem jggVerschwiegenheit_faelle :
     pflicht50 ⟨2024, 1, 1⟩ .sonstige = some ⟨false, false⟩ ∧
     uebermittlung50 ⟨2024, 1, 1⟩ .sicherheitsbehoerde .ja = some .ja ∧ uebermittlung50 ⟨2024, 1, 1⟩ .sonstige .ja = some .nein ∧
     verschwiegen50 ⟨2024, 1, 1⟩ .sonstige .ja .ja = some .ja ∧ verschwiegen50 ⟨2024, 1, 1⟩ .pflegschaftsgericht .ja .ja = some .nein ∧
-    verschwiegen50 ⟨2024, 1, 1⟩ .pflegschaftsgericht .ja .nein = some .nein := by
+    verschwiegen50 ⟨2024, 1, 1⟩ .pflegschaftsgericht .ja .nein = some .nein ∧
+    uebermittlung50 ⟨2024, 1, 1⟩ .berichtsgericht .nein = some .ja ∧ verschwiegen50 ⟨2024, 1, 1⟩ .berichtsgericht .nein .ja = some .nein ∧
+    verschwiegen50 ⟨2024, 1, 1⟩ .berichtsstaatsanwaltschaft .nein .ja = some .nein ∧
+    verschwiegen50 ⟨2024, 1, 1⟩ .pflegschaftsgericht .nein .ja = some .ja := by
   decide
 
 end AustrianLawLean.JGG.Jugendgerichtshilfe

@@ -29,6 +29,8 @@ Am 23. Dezember 2026 in den Entscheidungstexten (Justiz, VfGH, VwGH) nach ‚§ 
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * § 45 Abs 3 nennt die Jugenderhebungen mit den §§ 43 und 48 Z 2; § 48 Z 1 beschreibt die Jugenderhebungen, Z 2 die Mitwirkung am Tatausgleich. Das Wort ‚Jugenderhebungen‘ ist eindeutig, die Ziffer passt nicht dazu; der Fehler steht schon im BGBl I 91/2026 (site/fehler/jgg-45-abs-3-verweis-48-z-2). Das Modell rechnet nach dem Wort (siehe `kostenBemessung45`).
 * § 44 Abs 2 nennt § 197c StPO, der nach seinem Wortlaut Personen betrifft, die Opfer sein könnten, nicht Privatbeteiligte.
 * § 45 Abs 1 und 2 sind ‚Fortkommen‘ als unbestimmter Begriff; Abs 2 nennt Jugendliche, § 46a Abs 2 erstreckt § 45 auf junge Erwachsene.
@@ -120,7 +122,7 @@ def uneinbringlich45 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : 
   if !gilt .bgbl93_2007 tag then none
   else some (Jgg.aus (bereich45 alterBeiTat alterBeiHandlung tag) fortkommenErschwert)
 
-/-- § 45 Abs 2: Ist vom Pauschalkostenbeitrag nach § 388 StPO abzusehen? Wenn die Zahlung das Fortkommen erschweren würde.
+/-- § 45 Abs 2: Ist vom Pauschalkostenbeitrag nach § 388 StPO abzusehen (Diversion: vorläufiger Rücktritt, Einstellung; nicht der Beitrag nach § 381 Abs 1 Z 1 StPO bei Verurteilung, den erfasst Abs 1)? Wenn die Zahlung das Fortkommen erschweren würde.
     @key p45/abs2 -/
 def pauschalbeitragAbsehen45 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) (fortkommenErschwert : Wertung) : Option (Jgg Wertung) :=
   if !gilt .bgbl93_2007 tag then none

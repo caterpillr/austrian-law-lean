@@ -31,6 +31,8 @@ Am 23. Dezember 2026 in den Entscheidungstexten (Justiz, VfGH, VwGH) nach ‚§ 
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * § 40 verweist auf § 49 Z 10 StPO; die Ziffer steht heute in § 49 Abs 1 Z 10 StPO, seit § 49 Absätze hat. Inhaltlich sind die genannten Beweisaufnahmen und Verhandlungen eindeutig: Hauptverhandlung, kontradiktorische Vernehmung und Tatrekonstruktion.
 * § 41 Abs 2 Satz 1 droht Nichtigkeit nur für die unterbliebene Vernehmung an, nicht für die Mitteilung der übrigen Erörterungen (Satz 2).
 

@@ -21,7 +21,7 @@ Das Wort „Jugenderhebungen“ und die Ziffer passen nicht zusammen: Die Jugend
 
 ## Folge
 
-Vermutlich keine: Das Wort „Jugenderhebungen“ und der daneben genannte § 43 sagen klar, welche Kosten gemeint sind. Ob die Materialien etwas dazu sagen, ist nicht geprüft.
+Vermutlich keine: Das Wort „Jugenderhebungen“ und der daneben genannte § 43 sagen klar, welche Kosten gemeint sind. Die Materialien (ErläutRV 625 BlgNR XXVIII. GP, ‚Zu Z 2‘) wiederholen ‚§§ 43, 48 Z 2‘ neben den Jugenderhebungen, ohne die Ziffer zu erklären.
 
 ## Was das Modell tut
 

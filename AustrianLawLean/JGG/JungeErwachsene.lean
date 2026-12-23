@@ -24,12 +24,23 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Am 23. Dezember 2026 in den Entscheidungstexten (Justiz, VfGH, VwGH) nach ‚§ N JGG‘ gesucht: § 46a 21 Treffer in der Justiz, keiner bei VfGH und VwGH. Unter der Norm (Justiz) kein Treffer. Zur Auslegung von Abs 2:
 
 * **OLG Wien 21Bs282/26p** (August 2026): Das Wort ‚beziehungsweise‘ stellt nach diesem Beschluss keine zwei wahlweisen Anknüpfungen auf; für jede genannte Bestimmung ist gesondert zu klären, ob es auf die Tat oder auf die Verfahrenshandlung ankommt (bei § 46 auf die Verfahrenshandlung; anders, wenn die Bestimmung selbst auf die Jugendstrafsache abstellt, als Beispiel wird § 35a genannt). Die Literatur ist geteilt. Das Modell antwortet für ‚Tat vor 21, Handlung ab 21‘ weiter `offen`.
+* **OGH 12Os108/22g** (7. Dezember 2022, zu § 32 Abs 1 iVm § 46a Abs 2): Abwesenheitsverfahren ausgeschlossen, »wenn die Tat vor Vollendung des 21. Lebensjahres begangen wurde oder der Beschuldigte im Zeitpunkt der Verfahrenshandlung das 21. Lebensjahr noch nicht vollendet hat« (mit RS0121343). Der Angeklagte war dort 20, es kam darauf nicht an.
 * Die übrigen Treffer betreffen vor allem Abwesenheitsurteile gegen junge Erwachsene (§ 32 Abs 1 iVm § 46a Abs 2) und die Strafbemessung.
 
 
 ## Spannungen
 
-* § 46a Abs 2 verknüpft ‚Tat vor 21‘ und ‚bei der Verfahrenshandlung noch nicht 21‘ mit ‚beziehungsweise‘; für die Tat vor 21 und eine spätere Handlung ist offen, ob die Bestimmung gilt (`Geltung.verfahrensbestimmungFuerJunge`).
+### § 46a Abs 2: Ob ‚beziehungsweise‘ zwei wahlweise Anknüpfungen gibt
+**Art:** Gerichte
+
+**Wortlaut:** § 46a Abs 2 JGG „in denen die Tat vor Vollendung des einundzwanzigsten Lebensjahres begangen wurde beziehungsweise der Beschuldigte im Zeitpunkt der Verfahrenshandlung das einundzwanzigste Lebensjahr noch nicht vollendet hat“ (`NOR40254238`).
+
+**Rechtsprechung:** OGH 12Os108/22g (7. Dezember 2022) formuliert die Regel alternativ (‚oder‘; kein Fall, in dem es darauf ankam). OLG Wien 21Bs282/26p (27. August 2026): keine Alternativtatbestände, je Bestimmung zu prüfen (bei § 46 die Verfahrenshandlung). OGH 13Os94/12s (18. Oktober 2012) stellt bei § 42 auf die Hauptverhandlung ab, ohne das Alter bei den Taten zu erörtern.
+
+**Modell:** ‚Tat vor 21, Handlung ab 21‘ bleibt offen: `anwendbar46a .p45 19 22 … = some .offen` (`jggJugendgericht_grenze`).
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * § 46a Abs 3 Satz 3 nennt den Aufschub ‚bis zum Eintreffen des Verteidigers oder der Vertrauensperson‘, Satz 1 gibt den Anspruch auf die Vertrauensperson nur ohne Verteidiger.
 
 ## Entscheidungstabelle: welche Bestimmung gilt für junge Erwachsene

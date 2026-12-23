@@ -121,12 +121,14 @@ Zu §§ 61 bis 66 wurde am 23. Dezember 2026 unter der Norm (Justiz) abgefragt: 
 
 ## Spannungen
 
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
 * § 63 Abs 16 und 17 regeln nur einmalige Vorgänge (2023), bleiben aber in der geltenden Fassung.
 * § 62 Abs 4 nennt drei Aufhebungsgründe, die späteren Artikel fünf (mit Erneuerung und Einspruch).
 
 ## Annahmen
 
-* Die Tage, die der Text ‚mit dem der Kundmachung folgenden Tag‘ bestimmt, sind 34/2024: 18. April 2024 und 91/2026: 30. Oktober 2026 (nach den Inkrafttretensangaben des RIS). Für BGBl I 50/2025 (§ 63 Abs 20 Satz 1) ist der Tag nicht erhoben (`none`).
+* Die Tage, die der Text ‚mit dem der Kundmachung folgenden Tag‘ bestimmt, sind 34/2024: 18. April 2024 und 91/2026: 30. Oktober 2026 (nach den Inkrafttretensangaben des RIS). BGBl I 50/2025 wurde am 24. Juli 2025 kundgemacht (§ 63 Abs 20 Satz 1: 25. Juli 2025).
 * Verfahrensgründe beim Günstigkeitsvergleich nach § 61 StGB sind nicht gerechnet.
 
 ## Nicht modelliert
@@ -173,7 +175,7 @@ inductive Stichtag where
   | s63abs18 | s63abs19 | s63abs20Satz1 | s63abs20Satz2 | s63abs21November | s63abs21Kundmachung
   deriving DecidableEq, Repr
 
-/-- Tag der Wirksamkeit (bei Außerkrafttreten der Folgetag). `none`: es gibt keinen (§ 63 Abs 15 Satz 2: diese Bestimmungen treten nicht in Kraft) oder er ist nicht erhoben (Kundmachungstag 50/2025).
+/-- Tag der Wirksamkeit (bei Außerkrafttreten der Folgetag). `none`: es gibt keinen (§ 63 Abs 15 Satz 2: diese Bestimmungen treten nicht in Kraft).
     @key p62/abs1, p62/abs2, p62/abs3/satz1, p63/abs1, p63/abs2, p63/abs3, p63/abs4, p63/abs5/satz1, p63/abs6, p63/abs8, p63/abs9, p63/abs10, p63/abs11, p63/abs12, p63/abs13, p63/abs14, p63/abs15/satz1, p63/abs15/satz2, p63/abs18, p63/abs19, p63/abs20/satz1, p63/abs20/satz2, p63/abs21 -/
 def wirksamAb : Stichtag → Option Datum
   | .s62abs1 => some (ab .stammfassung)
@@ -199,7 +201,7 @@ def wirksamAb : Stichtag → Option Datum
   | .s63abs15NieInKraft => none
   | .s63abs18 => some (ab .bgbl34_2024)
   | .s63abs19 => some (ab .bgbl157_2024)
-  | .s63abs20Satz1 => none
+  | .s63abs20Satz1 => some ⟨2025, 7, 25⟩
   | .s63abs20Satz2 => some (ab .bgbl50_2025)
   | .s63abs21November => some (ab .bgbl91_2026_november)
   | .s63abs21Kundmachung => some (ab .bgbl91_2026)
@@ -226,7 +228,7 @@ theorem jggUebergang_stichtage :
     wirksamAb .s63abs19 = some ⟨2025, 1, 1⟩ ∧
     wirksamAb .s63abs20Satz2 = some ⟨2025, 9, 1⟩ ∧
     wirksamAb .s62abs1 = some ⟨1989, 1, 1⟩ ∧ wirksamAb .s62abs2 = some ⟨1990, 1, 1⟩ ∧ wirksamAb .s63abs11Para46 = some ⟨2012, 7, 1⟩ ∧
-    wirksamAb .s63abs11Uebrige = some ⟨2016, 1, 1⟩ ∧ wirksamAb .s63abs15NieInKraft = none ∧ wirksamAb .s63abs20Satz1 = none ∧
+    wirksamAb .s63abs11Uebrige = some ⟨2016, 1, 1⟩ ∧ wirksamAb .s63abs15NieInKraft = none ∧ wirksamAb .s63abs20Satz1 = some ⟨2025, 7, 25⟩ ∧
     wirksamAb .s63abs21November = some ⟨2026, 11, 1⟩ ∧ wirksamAb .s63abs21Kundmachung = some ⟨2026, 10, 30⟩ := by
   decide
 
@@ -237,11 +239,16 @@ theorem jggUebergang_stichtage :
 def urteil62 (urteil : Option Datum) (erfolg : Option Rechtsmittelerfolg) : Option Vorgehen :=
   uebergangUrteil AustrianLawLean.StGB.AnmerkungsartikelUebergang.gruendeDrei (ab .stammfassung) urteil erfolg
 
-/-- Art 4 Abs 2 (BGBl I 19/2001): wie im StGB, für die geänderten Bestimmungen über Strafdrohungen und Strafbemessung; Stichtag 1. Juli 2001.
+/-- Art 4 Abs 1: Inkrafttreten je nach Teil (früher Teil: Folgetag der Kundmachung).
+    @key art4@NOR40016965/abs1 -/
+def inkraft19_2001JGG (kundmachung : Datum) (frueh : Bool) : Datum :=
+  AustrianLawLean.StGB.AnmerkungsartikelUebergang.inkraft19_2001 kundmachung frueh
+
+/-- Art 4 Abs 2 (BGBl I 19/2001): wie im StGB, für die geänderten Bestimmungen über Strafdrohungen und Strafbemessung; Stichtag ist das Inkrafttreten der jeweiligen Bestimmung (Abs 1: `frueh` für Art II Z 3 und 7 bis 12, sonst 1. Juli 2001).
     @key art4@NOR40016965/abs2/satz1, art4@NOR40016965/abs2/satz2 -/
-def urteil19_2001 (strafdrohungOderBemessung : Wertung) (urteil : Option Datum) (erfolg : Option Rechtsmittelerfolg) :
+def urteil19_2001 (kundmachung : Datum) (frueh : Bool) (strafdrohungOderBemessung : Wertung) (urteil : Option Datum) (erfolg : Option Rechtsmittelerfolg) :
     AustrianLawLean.StGB.AnmerkungsartikelUebergang.Folge :=
-  AustrianLawLean.StGB.AnmerkungsartikelUebergang.art4_19_urteil (ab .bgbl19_2001) strafdrohungOderBemessung urteil erfolg
+  AustrianLawLean.StGB.AnmerkungsartikelUebergang.art4_19_urteil (inkraft19_2001JGG kundmachung frueh) strafdrohungOderBemessung urteil erfolg
 
 /-- Art 6 (BGBl I 93/2007): die geänderten Strafbestimmungen, Stichtag 1. Jänner 2008 (§ 63 Abs 4).
     @key art6/t1/satz1, art6/t1/satz2 -/
@@ -260,8 +267,11 @@ theorem jggUebergang_urteil :
     urteil62 (some ⟨1988, 12, 31⟩) (some .erneuerung) = some .nichtAnzuwenden ∧
     urteil93_2007 (some ⟨2007, 12, 31⟩) (some .erneuerung) = some .nachParagraphen1Und61 ∧
     urteil93_2007 (some ⟨2007, 12, 31⟩) none = some .nichtAnzuwenden ∧ urteil93_2007 (some ⟨2008, 1, 1⟩) none = none ∧
-    urteil19_2001 .ja (some ⟨2001, 6, 30⟩) none = .vorgehen .nichtAnzuwenden ∧ urteil19_2001 .nein (some ⟨2001, 6, 30⟩) none = .keineAussage ∧
-    urteil19_2001 .ja (some ⟨2001, 7, 1⟩) none = .keineAussage ∧
+    urteil19_2001 ⟨2001, 2, 1⟩ false .ja (some ⟨2001, 6, 30⟩) none = .vorgehen .nichtAnzuwenden ∧
+    urteil19_2001 ⟨2001, 2, 1⟩ false .nein (some ⟨2001, 6, 30⟩) none = .keineAussage ∧
+    urteil19_2001 ⟨2001, 2, 1⟩ false .ja (some ⟨2001, 7, 1⟩) none = .keineAussage ∧
+    urteil19_2001 ⟨2001, 2, 1⟩ true .ja (some ⟨2001, 6, 30⟩) none = .keineAussage ∧
+    urteil19_2001 ⟨2001, 2, 1⟩ true .ja (some ⟨2001, 2, 1⟩) none = .vorgehen .nichtAnzuwenden ∧
     urteil109_2007 ⟨2008, 1, 1⟩ (some ⟨2007, 12, 31⟩) none = some .nichtAnzuwenden := by
   decide
 
@@ -287,7 +297,7 @@ inductive Gericht64 where
   | nunmehrZustaendiges
   deriving DecidableEq, Repr
 
-/-- § 63 Abs 7: Die Aufhebung des § 25 (seit 2011): Verfahren, die bis 31. Dezember 2010 anhängig wurden, bleiben bei diesem Gericht; wird nach dem Inkrafttreten ein Urteil aufgehoben, ist das nunmehr zuständige Gericht zuständig. `nichtGeregelt`, wenn erst danach anhängig.
+/-- § 63 Abs 7: Die Aufhebung des § 25 (seit 2011): Verfahren, die bis 31. Dezember 2010 anhängig wurden, bleiben bei diesem Gericht; wird nach dem Inkrafttreten ein Urteil aufgehoben, ist das nunmehr zuständige Gericht zuständig. `none` (der Absatz sagt nichts), wenn erst danach anhängig.
     @key p63/abs7/satz1, p63/abs7/satz2 -/
 def gericht25 (anhaengigSeit : Datum) (urteilAufgehobenNach2010 : Bool) : Option Gericht64 :=
   if urteilAufgehobenNach2010 then some .nunmehrZustaendiges
@@ -367,7 +377,7 @@ def paragraph29Neu2003 (anhaengigSeit : Datum) (anklageEingebracht urteilAufgeho
 
 /-- Art 4 Abs 5 Satz 1: Sind die neuen §§ 194 StPO und 35 Abs 3 JGG anzuwenden? Ab dem 1. Jänner 1994, auch auf vorher verhängte Untersuchungshaft.
     @key art4@NOR12160288/abs5/satz1 -/
-def neueHaftdauer1993 (tag _haftVerhaengtAm : Datum) : Option Bool :=
+def neueHaftdauer1993 (tag : Datum) : Option Bool :=
   if tag.lt (ab .bgbl526_1993) then none else some true
 
 /-- Art 4 Abs 5 Satz 2: Verliert ein Verlängerungsbeschluss des Gerichtshofs zweiter Instanz nach den bisherigen §§ 193 Abs 4 StPO und 35 Abs 3 JGG seine Wirksamkeit? Ja ab 1. Jänner 1994.
@@ -375,11 +385,6 @@ def neueHaftdauer1993 (tag _haftVerhaengtAm : Datum) : Option Bool :=
 def alterVerlaengerungsbeschlussWirksam (tag : Datum) : Bool := tag.lt (ab .bgbl526_1993)
 
 /-! ## Art 4 (BGBl I 19/2001): junge Erwachsene -/
-
-/-- Art 4 Abs 1: Inkrafttreten je nach Teil (früher Teil: Folgetag der Kundmachung).
-    @key art4@NOR40016965/abs1 -/
-def inkraft19_2001JGG (kundmachung : Datum) (frueh : Bool) : Datum :=
-  AustrianLawLean.StGB.AnmerkungsartikelUebergang.inkraft19_2001 kundmachung frueh
 
 /-- Art 4 Abs 3 Satz 1: Bleibt das bisher zuständige Gericht für Strafsachen junger Erwachsener zuständig? Wenn sie vor dem 1. Juli 2001 anhängig geworden sind.
     @key art4@NOR40016965/abs3/satz1 -/
@@ -423,7 +428,7 @@ theorem jggUebergang_artikel :
 
 /-- **Sätze (Art 4):** Untersuchungshaft und junge Erwachsene. -/
 theorem jggUebergang_art4 :
-    neueHaftdauer1993 ⟨1994, 1, 1⟩ ⟨1993, 6, 1⟩ = some true ∧ neueHaftdauer1993 ⟨1994, 1, 1⟩ ⟨1994, 6, 1⟩ = some true ∧ neueHaftdauer1993 ⟨1993, 12, 31⟩ ⟨1993, 6, 1⟩ = none ∧
+    neueHaftdauer1993 ⟨1994, 1, 1⟩ = some true ∧ neueHaftdauer1993 ⟨1993, 12, 31⟩ = none ∧
     alterVerlaengerungsbeschlussWirksam ⟨1993, 12, 31⟩ = true ∧ alterVerlaengerungsbeschlussWirksam ⟨1994, 1, 1⟩ = false ∧
     inkraft19_2001JGG ⟨2001, 2, 1⟩ false = ⟨2001, 7, 1⟩ ∧ inkraft19_2001JGG ⟨2001, 2, 1⟩ true = ⟨2001, 2, 2⟩ ∧
     bisherigesGericht2001 (some ⟨2001, 6, 30⟩) .ja = .gilt ∧ bisherigesGericht2001 (some ⟨2001, 7, 1⟩) .ja = .keineAussage ∧
