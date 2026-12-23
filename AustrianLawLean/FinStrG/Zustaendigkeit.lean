@@ -49,7 +49,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage: `ris.py judikatur "FinStrG §53" --gericht Justiz` (70 Treffer), Vwgh (29 Treffer),
+Abfrage: `ris.py judikatur "FinStrG §53" --gericht Justiz` (70 Treffer), Vwgh (29 Treffer), "FinStrG §265" bei Vfgh (2 Treffer),
 am 23. Dezember 2026; Volltext Justiz »§ 53 Abs 1 FinStrG UND Günstigkeitsvergleich« (9). Das Bundesfinanzgericht ist nicht durchsucht.
 * **OGH RS0086282:** »Der Verkürzungs-Vorsatz des Täters muss sich auf die Höhe des (außerhalb des Tatbestands
   gelegenen) strafbestimmenden Wertbetrages nicht erstrecken; genug daran, dass die tatbestandsmäßige
@@ -112,7 +112,7 @@ am 23. Dezember 2026; Volltext Justiz »§ 53 Abs 1 FinStrG UND Günstigkeitsver
 * **Fahrlässigkeit allein nie Gericht (`fahrlaessig_allein_nie_gericht`);** außer es greift § 53 Abs 3 mit einem
   anderen, vorsätzlichen Vergehen (`abs3_zieht_fahrlaessiges_mit`).
 * **Finanzordnungswidrigkeiten nie Gericht (`finanzordnungswidrigkeit_nie_gericht`),** auch nicht nach Abs 3.
-* **Grenzüberschreitender Umsatzsteuerbetrug immer Gericht (`ustbetrug_immer_gericht`).**
+* **Grenzüberschreitender Umsatzsteuerbetrug seit 23. Juli 2019 immer Gericht (`ustbetrug_immer_gericht`, `ustbetrug_grenztage`).**
 * **Schwellen bei § 53 Abs 2 (`abs2_schwellen_niedriger`, `abs2_gericht_nie_milder`):** Beide Schwellen liegen
   niedriger (75 000 statt 150 000 Euro; 10 000 statt 33 000 Euro); was bei gewöhnlichen Vergehen schon zum Gericht
   gehört, gehört bei § 53 Abs 2 mit demselben Betrag erst recht dorthin.
@@ -424,7 +424,7 @@ theorem abs2_schwellen_niedriger (tag : Datum) (g : Grenzen) (h : grenzenAm tag 
   repeat' split at h
   all_goals simp at h
   all_goals subst h
-  all_goals decide
+  all_goals simp [grenzenHeute]
 
 /-- Befund: Was als gewöhnliches vorsätzliches Vergehen über der Gerichtsgrenze liegt, liegt mit demselben
     Betrag auch als Vergehen nach § 53 Abs 2 darüber (nie umgekehrt milder). -/
@@ -551,7 +551,7 @@ theorem entscheidungstag_ist_am_guenstigsten (tat entscheidung : Datum) (h : Dat
   all_goals repeat' split at h₂
   all_goals simp_all
   all_goals subst h₁ h₂
-  all_goals decide
+  all_goals simp [grenzenHeute]
 
 /-! ## Taten vor 2021: dieselbe Finanzstrafbehörde (§ 265 Abs 2d und 2e) -/
 
@@ -570,7 +570,8 @@ theorem alte_taten_verschiedene_finanzaemter :
     let k : Vergehen := { wertCent := 1000000, vorsaetzlich := true }
     let o := fun (v : Vergehen) (taten : List Datum) (ende2020 : Bool) => organNachRecht ⟨2026, 3, 2⟩ v [v, v] (dieselbeBehoerde taten true ende2020) false
     o a [⟨2020, 5, 4⟩, ⟨2020, 12, 31⟩] false = some .spruchsenatWertbetrag ∧ o a [⟨2020, 5, 4⟩, ⟨2020, 12, 31⟩] true = some .gericht ∧ o a [⟨2021, 1, 1⟩, ⟨2024, 5, 6⟩] false = some .gericht ∧
-    o a [⟨2020, 5, 4⟩, ⟨2024, 5, 6⟩] false = none ∧ o k [⟨2020, 5, 4⟩, ⟨2024, 5, 6⟩] false = some .finanzstrafbehoerde := by
+    o a [⟨2020, 5, 4⟩, ⟨2024, 5, 6⟩] false = none ∧ o k [⟨2020, 5, 4⟩, ⟨2024, 5, 6⟩] false = some .finanzstrafbehoerde ∧
+    organNachRecht ⟨2026, 3, 2⟩ k [k, k] .nein true = some .spruchsenatAufAntrag ∧ organNachRecht ⟨2026, 3, 2⟩ k [k, k] .nein false = some .finanzstrafbehoerde ∧ organNachRecht ⟨2026, 3, 2⟩ k [k, k] .offen true = some .spruchsenatAufAntrag := by
   decide +kernel
 
 /-- Beispiele: zwei Hinterziehungen, für die 2020 verschiedene Finanzämter zuständig gewesen wären. -/

@@ -317,6 +317,8 @@
         "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
       ],
       "historisch": [
+        "NOR40018922",
+        "NOR40088714",
         "NOR40123235",
         "NOR40216019",
         "NOR40224325",
@@ -1834,6 +1836,14 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/FinStrG/Befangenheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §53",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Zustaendigkeit.lean"
       ]
     }
   ]
