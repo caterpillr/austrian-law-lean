@@ -78,22 +78,24 @@ Abgefragt am 23. Dezember 2026, Justiz (höchstens 30 je Bestimmung), VwGH (nur 
 
 ## Befunde
 
-* **Einwilligung hilft nicht (`stvgAerztlichesExperimentVerboten`):** Ein ärztliches Experiment ist auch mit Einwilligung unzulässig; die Einwilligung ist deshalb keine Eingabe.
+* **Einwilligung hilft nicht (§ 67):** Ein ärztliches Experiment ist auch mit Einwilligung unzulässig; das steht so im Gesetz, eine Rechnung gibt es dafür nicht.
 * **Rangfolge der Verständigung (`stvgVerstaendigungGrenzen`):** Die bezeichnete Person geht vor; sonst Ehegatte, ältestes volljähriges Kind, Vater, Mutter, dann der nächste übrige Angehörige, von gleich nahen der älteste.
 
 **Annahmen:** ‚Nicht sachgemäß behandelt‘, ‚nicht abwendbare Gefährdung‘, ‚notwendig‘ und die ärztlichen Einschätzungen sind Wertungen oder Tatsachen. Die Nähe der übrigen Angehörigen ist als Zahl vorgegeben (kleiner heißt näher).
 
 ## Nicht modelliert
 
+* @nicht-modelliert p67/t1: Verbot jedes ärztlichen Experiments, auch mit Einwilligung; keine weitere Voraussetzung, nichts zu berechnen
 * @nicht-modelliert p66/abs1/satz1: allgemeine Sorge für die Gesundheit, Auftrag ohne Voraussetzung
 * @nicht-modelliert p66/abs1/satz2: Überwachung von Gesundheitszustand und Gewicht, Auftrag ohne Voraussetzung
+* @nicht-modelliert p73/abs1/satz1: notwendige Zahnbehandlung; einzige Voraussetzung ist die Notwendigkeit, nichts zu berechnen
 * § 72 Abs 2: Wer Angehöriger im Sinn des § 72 StGB ist, wird hier nicht geprüft; die Liste der Personen ist Eingabe.
 * § 71 Abs 3: Von den Regeln des Unterbringungsgesetzes rechnet das Modell nur die Maßgaben; für die Voraussetzungen ruft es `UbG.Voraussetzungen.pruefe`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 66 bis 68, 70 bis 73a StVG (ärztliche Betreuung, Überstellung in Anstalten, Verständigung, Zahnbehandlung, Ersatzansprüche), OGH RS0061040, RS0135213 | `stvgAerztlichesExperimentVerboten`, `stvgUeberstellungGrenzen`, `stvgVerstaendigungGrenzen`, `stvgZahnersatzGrenzen`
+-- Modultabelle: §§ 66 bis 68, 70 bis 73a StVG (ärztliche Betreuung, Überstellung in Anstalten, Verständigung, Zahnbehandlung, Ersatzansprüche), OGH RS0061040, RS0135213 | `stvgUeberstellungGrenzen`, `stvgVerstaendigungGrenzen`, `stvgZahnersatzGrenzen`
 
 namespace AustrianLawLean.StVG.Gesundheit
 
@@ -128,10 +130,6 @@ def benuetzteGegenstaende (entseuchungMoeglich entseuchungTunlich : Wertung) : G
 @key p66/abs2/satz3 -/
 def raeumeEntseuchen (solcheGefangeneAufgehalten vonUngezieferBefallen : Wertung) : Folge :=
   Folge.wenn (Wertung.oder solcheGefangeneAufgehalten vonUngezieferBefallen)
-
-/-- § 67: Ein ärztliches Experiment an einem Strafgefangenen ist verboten, auch wenn er einwilligt; die Einwilligung ist deshalb keine Eingabe.
-@key p67/t1 -/
-def experimentVerbot (aerztlichesExperiment : Wertung) : Folge := Folge.wenn aerztlichesExperiment
 
 /-! ## §§ 68 und 70: Arzt -/
 
@@ -169,10 +167,9 @@ inductive Ueberstellung where
   deriving DecidableEq, Repr
 
 /-- § 71 Abs 1 und Abs 2 Satz 1: Zuerst die Anstalt, dann die nächste geeignete Anstalt, nur wenn auch dort nicht sachgemäß behandelt werden kann oder die Überstellung das Leben gefährdet, die öffentliche Krankenanstalt.
-Die Krankenanstalt ist zur Aufnahme verpflichtet (Satz 2), die Bewachung erfolgt, soweit erforderlich.
+Die Bewachung erfolgt, soweit erforderlich; die Aufnahmepflicht rechnet `krankenanstaltMussAufnehmen`.
 @key p71/abs1
-@key p71/abs2/satz1
-@key p71/abs2/satz2 -/
+@key p71/abs2/satz1 -/
 def ueberstellung (hierNichtSachgemaessBehandelbar nichtAbwendbareGefahrFuerAndere dortNichtSachgemaessBehandelbar ueberstellungDorthinLebensgefaehrlich : Wertung) : Ueberstellung :=
   match Wertung.oder hierNichtSachgemaessBehandelbar nichtAbwendbareGefahrFuerAndere with
   | .nein => .keine
@@ -187,6 +184,16 @@ def ueberstellung (hierNichtSachgemaessBehandelbar nichtAbwendbareGefahrFuerAnde
 def bewachung (inOeffentlicherKrankenanstalt : Bool) (erforderlich : Wertung) : Folge :=
   Folge.wenn (Wertung.und (Wertung.ofBool inOeffentlicherKrankenanstalt) erforderlich)
 
+/-- § 71 Abs 2 Satz 2, auch im Fall des Abs 3 Z 2 Satz 1: Die öffentliche Krankenanstalt muss den Gefangenen aufnehmen und die Bewachung zulassen.
+@key p71/abs2/satz2
+@key p71/abs3/z2/satz1 -/
+def krankenanstaltMussAufnehmen (inOeffentlicheKrankenanstaltZuBringen : Bool) : Folge :=
+  Folge.wenn (Wertung.ofBool inOeffentlicheKrankenanstaltZuBringen)
+
+/-- § 71 Abs 3 Satz 1: Bei Überstellung in eine öffentliche Krankenanstalt für Psychiatrie oder eine psychiatrische Abteilung gilt im übrigen das Unterbringungsgesetz mit den Maßgaben der Z 1 bis 4.
+@key p71/abs3/satz1 -/
+def unterbringungsgesetzGilt (inPsychiatrie : Bool) : Folge := if inPsychiatrie then .besteht else .nichtGeregelt
+
 /-- § 71 Abs 2 Satz 3: Der Bund trägt die Kosten der Unterbringung bis zu dem Zeitpunkt, in dem der Vollzug nachträglich aufgeschoben oder beendet wird (`none`: noch keines von beidem).
 An dem Tag selbst offen. Vereinbarungen mit Ländern oder privaten Trägern sind nicht gerechnet.
 @key p71/abs2/satz3 -/
@@ -195,10 +202,8 @@ def kostenTraegtBund (tag : Datum) (aufschubOderEnde : Option Datum) : Folge :=
   | none => .besteht
   | some e => if Datum.lt tag e then .besteht else if Datum.lt e tag then .ausgeschlossen else .offen
 
-/-- § 71 Abs 3 Z 1: Bei Überstellung in eine öffentliche Krankenanstalt für Psychiatrie oder eine psychiatrische Abteilung entfällt das Verfahren nach den §§ 8 und 9 UbG; im übrigen gilt das UbG.
-@key p71/abs3/satz1
-@key p71/abs3/z1
-@key p71/abs3/z2/satz1 -/
+/-- § 71 Abs 3 Z 1: Bei Überstellung in eine öffentliche Krankenanstalt für Psychiatrie oder eine psychiatrische Abteilung entfällt das Verfahren nach den §§ 8 und 9 UbG.
+@key p71/abs3/z1 -/
 def verfahrenNachParagraph8Und9 (inPsychiatrie : Bool) : Folge := if inPsychiatrie then .ausgeschlossen else .nichtGeregelt
 
 /-- § 71 Abs 3 Z 2 und 3: Untergebracht werden darf nur bei den Voraussetzungen des § 3 UbG; bei Z 2 zählt, ob Behandlung oder Betreuung mit den Mitteln des allgemeinen Strafvollzugs ausreichend möglich ist
@@ -213,13 +218,19 @@ def unterbringungZulaessig (s : AustrianLawLean.UbG.Voraussetzungen.Sachverhalt)
 def patientenanwaltZustaendig (beziehungZurKrankenanstalt ausDerUnterbringung : Bool) : Folge :=
   Folge.nurWenn (Wertung.ofBool (beziehungZurKrankenanstalt && ausDerUnterbringung))
 
-/-- § 71a: Medizinische Maßnahmen der Rehabilitation sind in den Justizanstalten durchzuführen (Satz 1); § 71 Abs 1 ist anzuwenden (Satz 2), dann also die Überstellung in die nächste geeignete Anstalt.
-Die Regel gilt ab 1. November 2026; davor gab es § 71a nicht.
-@key p71a/t1/satz1
-@key p71a/t1/satz2 -/
+/-- § 71a Satz 1: Medizinische Maßnahmen der Rehabilitation sind in den Justizanstalten durchzuführen. Gilt ab 1. November 2026; davor gab es § 71a nicht.
+@key p71a/t1/satz1 -/
 def rehabilitationInJustizanstalt (tag : Datum) (massnahmeDerRehabilitation : Wertung) : Folge :=
   match AustrianLawLean.StVG.Geltung.fassung AustrianLawLean.StVG.Geltung.standP1 tag with
   | some .neu => Folge.wenn massnahmeDerRehabilitation
+  | some .alt => .nichtGeregelt
+  | none => .offen
+
+/-- § 71a Satz 2: § 71 Abs 1 ist anzuwenden: Kann die Maßnahme in der Anstalt nicht sachgemäß durchgeführt werden oder ginge eine anders nicht abwendbare Gefährdung anderer aus, ist in die nächste geeignete Anstalt zu überstellen. Ab 1. November 2026.
+@key p71a/t1/satz2 -/
+def rehabilitationUeberstellung (tag : Datum) (massnahmeDerRehabilitation hierNichtSachgemaessBehandelbar nichtAbwendbareGefahrFuerAndere : Wertung) : Folge :=
+  match AustrianLawLean.StVG.Geltung.fassung AustrianLawLean.StVG.Geltung.standP1 tag with
+  | some .neu => Folge.wenn (Wertung.und massnahmeDerRehabilitation (Wertung.oder hierNichtSachgemaessBehandelbar nichtAbwendbareGefahrFuerAndere))
   | some .alt => .nichtGeregelt
   | none => .offen
 
@@ -304,10 +315,6 @@ def weitereVerstaendigen (wunsch : Bool) (verstaendig : Wertung) : Folge := Folg
 
 /-! ## § 73: Zahnbehandlung -/
 
-/-- § 73 Abs 1 Satz 1: Die notwendige Zahnbehandlung ist zu gewähren.
-@key p73/abs1/satz1 -/
-def zahnbehandlungZuGewaehren (notwendig : Wertung) : Folge := Folge.wenn notwendig
-
 /-- § 73 Abs 1 Satz 2: Konservierende Behandlung in einfacher Form, soweit nicht eine besondere Ausführung auf eigene Kosten begehrt wird.
 @key p73/abs1/satz2 -/
 def einfacheForm (besondereAusfuehrungBegehrt aufEigeneKosten : Bool) : Folge :=
@@ -342,10 +349,6 @@ def uebergangAufDenBund (leistungNachDiesemUnterabschnitt : Bool) (anspruchGegen
 
 /-! ## Grenzfälle -/
 
-/-- § 67: Ein Experiment ist verboten; die Einwilligung spielt keine Rolle. -/
-theorem stvgAerztlichesExperimentVerboten :
-    experimentVerbot .ja = .besteht ∧ experimentVerbot .nein = .ausgeschlossen ∧ experimentVerbot .offen = .offen := by decide
-
 /-- § 71 und §§ 66, 68, 70: Reihenfolge, Kosten, Arztpflichten. -/
 theorem stvgUeberstellungGrenzen :
     ueberstellung .nein .nein .ja .ja = .keine ∧ ueberstellung .ja .nein .nein .nein = .andereAnstalt
@@ -360,6 +363,11 @@ theorem stvgUeberstellungGrenzen :
       ∧ unterbringungZulaessig ⟨false, true, false⟩ = .ausgeschlossen
       ∧ patientenanwaltZustaendig true true = .nichtAusgeschlossen ∧ patientenanwaltZustaendig true false = .ausgeschlossen
       ∧ rehabilitationInJustizanstalt ⟨2026, 10, 31⟩ .ja = .nichtGeregelt ∧ rehabilitationInJustizanstalt ⟨2026, 11, 1⟩ .ja = .besteht
+      ∧ rehabilitationUeberstellung ⟨2026, 10, 31⟩ .ja .ja .nein = .nichtGeregelt ∧ rehabilitationUeberstellung ⟨2026, 11, 1⟩ .ja .ja .nein = .besteht
+      ∧ rehabilitationUeberstellung ⟨2026, 11, 1⟩ .ja .nein .ja = .besteht ∧ rehabilitationUeberstellung ⟨2026, 11, 1⟩ .ja .nein .nein = .ausgeschlossen
+      ∧ rehabilitationUeberstellung ⟨2026, 11, 1⟩ .nein .ja .ja = .ausgeschlossen
+      ∧ krankenanstaltMussAufnehmen true = .besteht ∧ krankenanstaltMussAufnehmen false = .ausgeschlossen
+      ∧ unterbringungsgesetzGilt true = .besteht ∧ unterbringungsgesetzGilt false = .nichtGeregelt
       ∧ absonderungPflicht .nein .ja = .besteht ∧ absonderungPflicht .ja .nein = .besteht ∧ absonderungPflicht .nein .nein = .ausgeschlossen
       ∧ benuetzteGegenstaende .ja .ja = .entseuchenOderEntwesen ∧ benuetzteGegenstaende .nein .ja = .vernichten
       ∧ benuetzteGegenstaende .ja .nein = .vernichten ∧ raeumeEntseuchen .ja .nein = .besteht ∧ raeumeEntseuchen .nein .ja = .besteht
@@ -410,7 +418,6 @@ theorem stvgVerstaendigungGrenzen :
 theorem stvgZahnersatzGrenzen :
     zahnersatzKosten 100000 100000 .ja = .verteilt 100000 0 0 ∧ zahnersatzKosten 100000 99999 .ja = .verteilt 99999 1 0
       ∧ zahnersatzKosten 100000 0 .nein = .verteilt 0 0 100000 ∧ zahnersatzKosten 100000 40000 .offen = .offen
-      ∧ zahnbehandlungZuGewaehren .ja = .besteht ∧ zahnbehandlungZuGewaehren .nein = .ausgeschlossen
       ∧ einfacheForm true true = .ausgeschlossen ∧ einfacheForm true false = .besteht ∧ einfacheForm false false = .besteht
       ∧ uebergangAufDenBund true 500 300 = 300 ∧ uebergangAufDenBund true 200 300 = 200 ∧ uebergangAufDenBund false 500 300 = 0 := by decide
 

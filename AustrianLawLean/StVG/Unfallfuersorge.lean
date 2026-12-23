@@ -59,6 +59,7 @@ Abgefragt am 23. Dezember 2026, Justiz (höchstens 30 je Bestimmung: § 76 1 Tre
 ## Nicht modelliert
 
 * Die sinngemäße Anwendung der §§ 190, 195 und 196 ASVG (Dauer der Unfallheilbehandlung, Familien- und Taggeld bei Anstaltspflege, besondere Unterstützung) und die Versorgung nach Art und Umfang der Kasse (§ 77 Abs 3, Abs 4 Satz 3).
+* @nicht-modelliert p77/abs1: notwendige Heilfürsorge und erforderliche Versorgung; Umfang ohne weitere Voraussetzung, nichts zu berechnen
 * @nicht-modelliert p78/abs3: Streitigkeiten nach dem ASVG-Verfahren für Ersatzansprüche der Fürsorgeträger
 * @nicht-modelliert p77/abs3: sinngemäße Anwendung dreier ASVG-Bestimmungen
 * @nicht-modelliert p77/abs4/satz3: Art und Umfang nach den Vorschriften für Pflichtversicherte der Kasse
@@ -112,11 +113,6 @@ def unfallfuersorgeKrankheit (voraussetzungenDerAnlage1 durchDieseArbeitVerursac
 
 /-! ## § 77: Umfang -/
 
-/-- § 77 Abs 1: Die Unfallfürsorge umfaßt die notwendige Heilfürsorge (Gesundheit, Erwerbsfähigkeit, Beschwerden, Verschlimmerung) und die erforderliche Versorgung mit Körperersatzstücken und Hilfsmitteln samt Wiederherstellung.
-Ob die Leistung dafür notwendig oder erforderlich ist, ist die Eingabe.
-@key p77/abs1 -/
-def unfallfuersorgeUmfasst (notwendigOderErforderlich : Wertung) : Folge := Folge.wenn notwendigOderErforderlich
-
 /-- § 77 Abs 2: Tag- und Familiengeld gibt es erst ab der Entlassung aus der Strafhaft.
 @key p77/abs2 -/
 def tagUndFamiliengeld (ausDerStrafhaftEntlassen : Bool) : Folge := Folge.wenn (Wertung.ofBool ausDerStrafhaftEntlassen)
@@ -139,9 +135,11 @@ def ersatzAnDieKasse (kosten verwaltungsanteil : Nat) (festgesetzterPauschbetrag
   | none => kosten + verwaltungsanteil
 
 /-- § 78 Abs 2: Die Ersatzansprüche sind ausgeschlossen, wenn sie nicht spätestens sechs Monate nach Beendigung der Leistungen geltend gemacht werden. Bei einem freien Tag am Ende nach § 33 Abs 2 AVG und Art 5 Europäisches Fristenübereinkommen gerechnet.
+Endeten die Leistungen vor dem 1. Jänner 2000, gibt es keine Antwort: Die Tagesrechnung des Projekts beginnt dort.
 @key p78/abs2 -/
-def ersatzanspruchRechtzeitig (leistungenBeendet geltendGemacht : Datum) : Wertung :=
-  AustrianLawLean.Grundlagen.Fristende.rechtzeitigAvgOderArt5 (Datum.plusMonate leistungenBeendet 6) geltendGemacht
+def ersatzanspruchRechtzeitig (leistungenBeendet geltendGemacht : Datum) : Option Wertung :=
+  if Datum.lt leistungenBeendet ⟨2000, 1, 1⟩ then none
+  else some (AustrianLawLean.Grundlagen.Fristende.rechtzeitigAvgOderArt5 (Datum.plusMonate leistungenBeendet 6) geltendGemacht)
 
 /-! ## § 83: Forderungsübergang und Rückersatz -/
 
@@ -184,8 +182,7 @@ theorem stvgArbeitsunfallGrenzen :
       ∧ unfallfuersorgeUnfall .blutspende .nein = .besteht ∧ unfallfuersorgeUnfall .sonstiges .nein = .ausgeschlossen
       ∧ unfallfuersorgeUnfall .beiDerArbeit .ja = .ausgeschlossen ∧ unfallfuersorgeUnfall .beiDerArbeit .offen = .offen
       ∧ unfallfuersorgeKrankheit .ja .ja .nein = .besteht ∧ unfallfuersorgeKrankheit .nein .ja .nein = .ausgeschlossen
-      ∧ unfallfuersorgeKrankheit .ja .nein .nein = .ausgeschlossen ∧ unfallfuersorgeKrankheit .ja .ja .ja = .ausgeschlossen
-      ∧ unfallfuersorgeUmfasst .ja = .besteht ∧ unfallfuersorgeUmfasst .nein = .ausgeschlossen := by decide
+      ∧ unfallfuersorgeKrankheit .ja .nein .nein = .ausgeschlossen ∧ unfallfuersorgeKrankheit .ja .ja .ja = .ausgeschlossen := by decide
 
 /-- §§ 77, 78: nach der Entlassung, Pauschbetrag, die Frist auf den Tag. -/
 theorem stvgFortsetzungUndErsatzGrenzen :
@@ -193,7 +190,8 @@ theorem stvgFortsetzungUndErsatzGrenzen :
       ∧ fortsetzungNachEntlassung .ja .nein = .besteht ∧ fortsetzungNachEntlassung .ja .ja = .ausgeschlossen
       ∧ fortsetzungNachEntlassung .nein .nein = .ausgeschlossen
       ∧ ersatzAnDieKasse 1000 50 none = 1050 ∧ ersatzAnDieKasse 1000 50 (some 900) = 900
-      ∧ ersatzanspruchRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 12⟩ = .ja ∧ ersatzanspruchRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 13⟩ = .nein := by decide +kernel
+      ∧ ersatzanspruchRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 12⟩ = some .ja ∧ ersatzanspruchRechtzeitig ⟨2027, 1, 12⟩ ⟨2027, 7, 13⟩ = some .nein
+      ∧ ersatzanspruchRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = none ∧ ersatzanspruchRechtzeitig ⟨2000, 1, 1⟩ ⟨2000, 7, 1⟩ = some .ja := by decide +kernel
 
 /-- §§ 83, 84: Schmerzengeld bleibt, Übergang höchstens in Höhe der Leistungen, Zuständigkeit. -/
 theorem stvgUebergangGrenzen :

@@ -167,33 +167,41 @@ theorem frage_eigengeld_pfaendung :
 
 open AustrianLawLean.StVG.Briefverkehr in
 /-- **Frage:** Ich bin in Österreich in Strafhaft. Darf die Anstalt meine Briefe lesen? **Antwort:** Das hängt davon ab, an wen oder von wem. Gewöhnliche Briefe dürfen stichprobenweise gelesen werden (§ 90 Abs 1 StVG). Briefe von meinem Anwalt
-    darf die Anstalt nur in meiner Gegenwart und nur bei einem begründeten Verdacht öffnen und nur dann lesen, wenn der Inhalt eine Gefahr für die Sicherheit oder eine Straftat befürchten lässt (§ 90b Abs 3). Ohne Verdacht also nicht. -/
+    darf die Anstalt nur in meiner Gegenwart und nur bei einem begründeten Verdacht öffnen und nur dann lesen, wenn der Inhalt eine Gefahr für die Sicherheit oder eine Straftat befürchten lässt (§ 90b Abs 3). Ohne Verdacht also nicht.
+    Praktisch: Briefe an Gericht, Behörde, Volksanwaltschaft oder Rechtsbeistand kann ich verschlossen und mit meinem richtigen Absender zur Absendung geben (§ 90b Abs 1). Was diese öffentlichen Stellen mir schreiben, darf nur in meiner Gegenwart und nur bei einem Verdacht geöffnet werden.
+    Ob meine eigenen Briefe an eine öffentliche Stelle nach dem Öffnen gelesen werden dürfen, ist nicht klar geregelt. -/
 theorem frage_briefe_lesen :
-    lesenNachParagraph90 true true .nein .nein = .besteht
+    lesenNachParagraph90 .sonstige .eingehend true ⟨.nein, .nein, .nein, .nein⟩ true true .nein .nein = .besteht
       ∧ oeffnen .rechtsbeistand .eingehend true true ⟨.nein, .nein, .nein, .nein⟩ = .ausgeschlossen
-      ∧ lesen .rechtsbeistand .eingehend true ⟨.nein, .nein, .nein, .nein⟩ = .ausgeschlossen := by
+      ∧ lesenNachParagraph90 .rechtsbeistand .eingehend true ⟨.nein, .nein, .nein, .nein⟩ true true .nein .nein = .ausgeschlossen
+      ∧ verschlossenAbsenden .oeffentlicheStelle true = .besteht ∧ verschlossenAbsenden .rechtsbeistand true = .besteht
+      ∧ oeffnen .oeffentlicheStelle .eingehend true true ⟨.nein, .nein, .nein, .nein⟩ = .ausgeschlossen
+      ∧ lesenNachParagraph90 .oeffentlicheStelle .ausgehend true ⟨.nein, .nein, .nein, .nein⟩ true true .nein .nein = .offen := by
   decide
 
 /-! ## Kind in der Haft -/
 
 open AustrianLawLean.StVG.SchwangerschaftUndKind in
-/-- **Frage:** Ich verbüße in Österreich eine Strafe und habe ein Baby (geboren am 10. März 2027). Darf es bei mir bleiben? **Antwort:** Wenn ich das Recht auf Pflege und Erziehung habe und kein Nachteil für das Kind zu befürchten ist, darf ich es
-    bis zu seinem zweiten Geburtstag bei mir behalten (§ 74 Abs 2 StVG). Danach nur, wenn der Anstaltsleiter es erlaubt, die Anstalt dafür eingerichtet ist und am zweiten Geburtstag höchstens noch ein Jahr Strafe offen ist, längstens bis zum dritten
+/-- **Frage:** Ich verbüße in Österreich eine Strafe und habe ein Baby (geboren am 10. März 2027). Darf es bei mir bleiben? **Antwort:** Als Mutter: Wenn ich das Recht auf Pflege und Erziehung habe und kein Nachteil für das Kind zu befürchten ist, darf ich es
+    bis zu seinem zweiten Geburtstag bei mir behalten (§ 74 Abs 2 StVG). Als Vater: § 74 gibt mir kein solches Recht, die Regel nennt nur ‚Weibliche Strafgefangene‘. Danach nur, wenn der Anstaltsleiter es erlaubt, die Anstalt dafür eingerichtet ist und am zweiten Geburtstag höchstens noch ein Jahr Strafe offen ist, längstens bis zum dritten
     Geburtstag; einen Anspruch darauf habe ich nicht. -/
 theorem frage_kind_bei_der_mutter :
     kindBeiSichBehalten true true .nein ⟨2027, 3, 10⟩ ⟨2028, 6, 1⟩ = .besteht
-      ∧ kindBeiSichBehalten true true .nein ⟨2027, 3, 10⟩ ⟨2029, 3, 10⟩ = .ausgeschlossen := by
+      ∧ kindBeiSichBehalten true true .nein ⟨2027, 3, 10⟩ ⟨2029, 3, 10⟩ = .ausgeschlossen
+      ∧ kindBeiSichBehalten false true .nein ⟨2027, 3, 10⟩ ⟨2028, 6, 1⟩ = .ausgeschlossen := by
   decide +kernel
 
 /-! ## Arbeitsunfall in der Haft -/
 
-open AustrianLawLean.StVG.Unfallrente in
+open AustrianLawLean.StVG.Unfallrente AustrianLawLean.StVG.Unfallfuersorge in
 /-- **Frage:** Ich hatte bei der Arbeit in einer österreichischen Justizanstalt einen Unfall und kann seither schlechter arbeiten. Bekomme ich eine Rente? **Antwort:** Ab der Entlassung ja, wenn ich den Unfall nicht selbst vorsätzlich
-    herbeigeführt habe, die Erwerbsfähigkeit um mindestens 20 Prozent und länger als drei Monate gemindert ist und das nach der Entlassung noch andauert (§ 79 Abs 1 StVG). Über die Leistungen entscheidet das Justizministerium (§ 84 Abs 1). -/
+    herbeigeführt habe, die Erwerbsfähigkeit um mindestens 20 Prozent und länger als drei Monate gemindert ist und das nach der Entlassung noch andauert (§ 79 Abs 1 StVG). Praktisch: Über die Leistungen entscheidet das Justizministerium (§ 84 Abs 1) mit Bescheid. Für das Verfahren gelten dem Sinne nach die Regeln des ASVG für die Unfallversicherung (§ 84 Abs 2);
+    gegen den Bescheid führt der Weg daher zur Klage beim Arbeits- und Sozialgericht (vgl. OGH 10ObS62/16i). Die Frist dafür steht im Bescheid. -/
 theorem frage_unfallrente_nach_haft :
-    anspruchAufRente .besteht 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .besteht
-      ∧ anspruchAufRente .besteht 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ false true = .ausgeschlossen
-      ∧ anspruchAufRente .besteht 15 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .ausgeschlossen := by
+    anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .nein) 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .besteht
+      ∧ anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .ja) 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .ausgeschlossen
+      ∧ anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .nein) 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ false true = .ausgeschlossen
+      ∧ anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .nein) 15 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .ausgeschlossen := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Strafvollzug

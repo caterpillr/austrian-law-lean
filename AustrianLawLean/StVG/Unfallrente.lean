@@ -85,10 +85,11 @@ def jahresrenteBeiAnspruch (anspruch : Folge) (bemessungsgrundlageCent minderung
 
 /-! ## § 80: Anzeigepflicht -/
 
-/-- § 80 Abs 2: Änderungen der maßgebenden Verhältnisse und des Wohnsitzes sind binnen zwei Wochen dem Justizministerium anzuzeigen. Ob ein freier Tag am Ende zählt, wie bei § 33 Abs 2 AVG und Art 5 gerechnet.
+/-- § 80 Abs 2: Änderungen der maßgebenden Verhältnisse und des Wohnsitzes sind binnen zwei Wochen dem Justizministerium anzuzeigen. Ob ein freier Tag am Ende zählt, wie bei § 33 Abs 2 AVG und Art 5 gerechnet. Bei Änderungen vor dem 1. Jänner 2000 keine Antwort: Die Tagesrechnung des Projekts beginnt dort.
 @key p80/abs2 -/
-def anzeigeRechtzeitig (aenderung angezeigt : Datum) : Wertung :=
-  AustrianLawLean.Grundlagen.Fristende.rechtzeitigAvgOderArt5 (Datum.plusTage aenderung 14) angezeigt
+def anzeigeRechtzeitig (aenderung angezeigt : Datum) : Option Wertung :=
+  if Datum.lt aenderung ⟨2000, 1, 1⟩ then none
+  else some (AustrianLawLean.Grundlagen.Fristende.rechtzeitigAvgOderArt5 (Datum.plusTage aenderung 14) angezeigt)
 
 /-! ## § 81: Bemessungsgrundlage -/
 
@@ -139,7 +140,8 @@ theorem stvgUnfallrenteGrenzen :
 
 /-- § 80 Abs 2 und § 81: die zwei Wochen auf den Tag, beide Beträge, beide Rundungen. -/
 theorem stvgBemessungsgrundlageGrenzen :
-    anzeigeRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 19⟩ = .ja ∧ anzeigeRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ = .nein
+    anzeigeRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 19⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2027, 1, 5⟩ ⟨2027, 1, 20⟩ = some .nein
+      ∧ anzeigeRechtzeitig ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = none ∧ anzeigeRechtzeitig ⟨2000, 1, 1⟩ ⟨2000, 1, 14⟩ = some .ja
       ∧ bemessungsgrundlage 2026 .uebrige = some ⟨1279227, 1279227⟩ ∧ bemessungsgrundlage 2026 .schwerversehrtOderWitwe = some ⟨2558647, 2558648⟩
       ∧ bemessungsgrundlage 2025 .uebrige = some ⟨1245595, 1245596⟩ ∧ bemessungsgrundlage 2025 .schwerversehrtOderWitwe = some ⟨2491380, 2491380⟩
       ∧ bemessungsgrundlage 2027 .uebrige = none ∧ bemessungsgrundlage 2024 .schwerversehrtOderWitwe = none := by decide +kernel

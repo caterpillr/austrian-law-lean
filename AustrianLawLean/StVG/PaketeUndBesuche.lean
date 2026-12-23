@@ -6,6 +6,7 @@ import AustrianLawLean.StVG.Briefverkehr
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, StVG (Gesetzesnummer `10002135`): § 91 (`NOR40114284`), § 94 (`NOR12037124`) und § 93 (`NOR12037123`).
 § 91 in der gelesenen Fassung gilt seit 1. Jänner 2010 (BGBl I 142/2009, § 181 Abs 19).
+**Ab wann:** Die Regeln ohne Stichtag folgen dem gelesenen heutigen Wortlaut: §§ 93 und 94 Abs 1, 3 und 4 in der Fassung seit 1. Jänner 1994 (§ 181 Abs 4), § 91 Abs 1 und 5 seit 1. Jänner 2010; ältere Fassungen sind nicht modelliert.
 
 Zitate:
 * **§ 91 StVG:**
@@ -42,7 +43,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 23. Dezember 2026, Justiz (höchstens 30 je Bestimmung: 0), VwGH (nur Rechtssätze: § 91 9, § 93 13, § 94 12) und VfGH (§ 91 5, § 93 0, § 94 1).
-* **§ 91 (frühere Fassung):** VwGH 2005/06/0043, 97/20/0597, 98/20/0209 und VfGH B374/99, V72/98, V43/98, V144/97 betreffen den aufgehobenen Abs 3 (Paketausschluss und Ausnahmen).
+* **§ 91 (frühere Fassung):** VwGH 2005/06/0043, 97/20/0597, 98/20/0209 (zweiter Rechtssatz) und VfGH B374/99, V72/98, V43/98, V144/97 betreffen den aufgehobenen Abs 3 (Paketausschluss und Ausnahmen).
+* **§ 94 Abs 1 Satz 4, VwGH 98/20/0209 (erster Rechtssatz):** betrifft den so genannten ‚Tischbesuch‘; er gibt kein subjektives Recht.
 * **§ 93 Abs 2, VwGH 2005/06/0034:** Weder § 93 noch § 94 geben einen Anspruch auf Räume für Intimkontakte; das Besuchsrecht ist durch die genannten Voraussetzungen begrenzt.
 * **§ 93, VwGH 96/20/0726 und 98/20/0176:** Das Besuchsrecht ist durch die Voraussetzungen begrenzt; die Art des Besuchsraums allein ist keine Verweigerung.
 * **§ 93 Abs 2, VwGH 2009/06/0132:** Kein Anspruch auf Überstellung in eine andere Anstalt für einen Familienbesuch.
@@ -55,6 +57,7 @@ Abgefragt am 23. Dezember 2026, Justiz (höchstens 30 je Bestimmung: 0), VwGH (n
 
 **Wortlautfragen:**
 * § 91 Abs 2 Satz 2: ‚bis zum Ausmaß von 50 vH des Höchstmaßes‘: das Höchstmaß hat eine Rundungsspanne, die hier weitergegeben wird.
+* § 96 Abs 1 lässt Besuche öffentlicher Stellen, Betreuungsstellen und Rechtsbeistände ‚auch außerhalb der im § 93 Abs. 1 genannten Zeitabstände während der Amtsstunden‘ zu; ob sie auch außerhalb der Besuchszeiten des § 94 stattfinden, sagt § 94 Abs 1 Satz 1 nicht; `besuchAusserhalbDerZeiten` rechnet § 96 nicht (Paket 4).
 * § 93 Abs 1 Satz 2: ‚wenigstens einmal innerhalb von sechs Wochen‘ wird als laufender Zeitraum gelesen: nach fünf Wochen ohne einstündigen Besuch ist die sechste eine Stunde.
 
 ## Befunde
@@ -67,6 +70,9 @@ Abgefragt am 23. Dezember 2026, Justiz (höchstens 30 je Bestimmung: 0), VwGH (n
 ## Nicht modelliert
 
 * @nicht-modelliert p91/abs2/satz3: aufgehobene Absätze
+* @nicht-modelliert p91/abs1/satz1: Öffnen in Gegenwart des Gefangenen; einzige Voraussetzung ist das Einlangen, nichts zu berechnen
+* @nicht-modelliert p91/abs5: Verweis auf § 41 für Geldsendungen und Erläge, nichts zu berechnen
+* @nicht-modelliert p94/abs2/satz2: Belehrung trifft jeden Besucher ohne Voraussetzung
 * @nicht-modelliert p93/abs1/satz1: Besuche so oft, wie mit vertretbarem Aufwand möglich; kein bestimmtes Maß
 
 Keine Rechtsauskunft. Siehe README.
@@ -82,10 +88,6 @@ open AustrianLawLean.StVG.PflichtenGefangener (Folge seit)
 open AustrianLawLean.StVG.ArbeitsverguetungAnspruch (hoechstmass bisZurSpanne)
 
 /-! ## § 91: Pakete und Geld -/
-
-/-- § 91 Abs 1 Satz 1: Pakete sind in Gegenwart des Gefangenen zu öffnen.
-@key p91/abs1/satz1 -/
-def paketInGegenwartOeffnen (paketEingelangt : Bool) : Folge := Folge.wenn (Wertung.ofBool paketEingelangt)
 
 /-- Was mit dem Inhalt geschieht. -/
 inductive Paketinhalt where
@@ -116,10 +118,6 @@ def eigengeldFuerNahrung (tag : Datum) (arbeitsstundenImMonat alvAnteilCent betr
   match hoechstmass tag arbeitsstundenImMonat alvAnteilCent with
   | none => .offen
   | some s => Folge.wenn (Wertung.und (Wertung.ofBool (!imVierteljahrSchonBenuetzt)) (bisZurSpanne (betragCent * 2) s))
-
-/-- § 91 Abs 5: Geldsendungen und Erläge sind nach § 41 zu behandeln.
-@key p91/abs5 -/
-def nachParagraph41Behandeln (geldsendungOderErlag : Bool) : Folge := Folge.wenn (Wertung.ofBool geldsendungOderErlag)
 
 /-! ## § 93: Besuchsrecht -/
 
@@ -177,14 +175,19 @@ def besuchsortZulaessig (besuchsraum vorgesehenerFreiraum : Bool) (witterungGest
 @key p94/abs1/satz4 -/
 def lockerungBewilligbar (missbrauchZuBesorgen : Wertung) : Folge := Folge.nurWenn (Wertung.nicht missbrauchZuBesorgen)
 
-/-- § 94 Abs 1 Satz 5: Bei bettlägerigen oder abgesonderten Gefangenen sind nach Anhörung des Anstaltsarztes Besuche im Krankenraum zu gestatten, außer eine Gefährdung ist zu besorgen.
+/-- § 94 Abs 1 Satz 5: Verfahrensschritt vor der Gestattung: Bei bettlägerigen oder abgesonderten Gefangenen ist der Anstaltsarzt zu hören. -/
+def anstaltsarztVorherHoeren (bettlaegerigOderAbgesondert : Bool) : Folge := Folge.wenn (Wertung.ofBool bettlaegerigOderAbgesondert)
+
+/-- § 94 Abs 1 Satz 5: Bei bettlägerigen oder abgesonderten Gefangenen sind Besuche im Krankenraum zu gestatten, außer eine Gefährdung ist zu besorgen. Die Anhörung des Anstaltsarztes ist ein Verfahrensschritt davor:
+Fehlt sie noch, wird die Pflicht nicht verneint, sondern bleibt ‚offen‘.
 @key p94/abs1/satz5 -/
 def besuchImKrankenraum (bettlaegerigOderAbgesondert anstaltsarztGehoert : Bool) (gefaehrdungZuBesorgen : Wertung) : Folge :=
-  Folge.wenn (Wertung.und (Wertung.ofBool (bettlaegerigOderAbgesondert && anstaltsarztGehoert)) (Wertung.nicht gefaehrdungZuBesorgen))
+  match Folge.wenn (Wertung.und (Wertung.ofBool bettlaegerigOderAbgesondert) (Wertung.nicht gefaehrdungZuBesorgen)) with
+  | .besteht => if anstaltsarztGehoert then .besteht else .offen
+  | f => f
 
-/-- § 94 Abs 2: Unbekannte Besucher müssen sich ausweisen; alle sind kurz und einfach zu belehren.
-@key p94/abs2/satz1
-@key p94/abs2/satz2 -/
+/-- § 94 Abs 2 Satz 1: Unbekannte Besucher müssen sich ausweisen.
+@key p94/abs2/satz1 -/
 def ausweispflicht (besucherBekannt : Bool) : Folge := Folge.wenn (Wertung.ofBool (!besucherBekannt))
 
 /-- § 94 Abs 3 Satz 1: Besucher dürfen die Vollzugszwecke nicht gefährden und den Anstand nicht verletzen.
@@ -192,34 +195,37 @@ def ausweispflicht (besucherBekannt : Bool) : Folge := Folge.wenn (Wertung.ofBoo
 def verhaltenZulaessig (gefaehrdetVollzugszwecke verletztAnstand : Wertung) : Folge :=
   Folge.wenn (Wertung.nicht (Wertung.oder gefaehrdetVollzugszwecke verletztAnstand))
 
-/-- § 94 Abs 3 Satz 2: Keine Übergabe von Gegenständen.
+/-- § 94 Abs 3 Satz 2: Besucher und Gefangene dürfen einander keine Gegenstände übergeben; das Verbot gilt immer für diese Handlung, zu anderen Handlungen sagt der Satz nichts.
 @key p94/abs3/satz2 -/
-def uebergabeVerboten (gegenstandUebergeben : Bool) : Folge := Folge.wenn (Wertung.ofBool gegenstandUebergeben)
+def uebergabeZulaessig (handlungIstGegenstandsuebergabe : Bool) : Folge :=
+  if handlungIstGegenstandsuebergabe then .ausgeschlossen else .nichtGeregelt
 
-/-- § 94 Abs 4: Das Gespräch muss verständlich und deutsch und leicht zu überwachen sein, soweit es überwacht werden darf; Minderheitensprache und Fremdsprache wie bei Briefen.
+/-- § 94 Abs 4: Soweit die Überwachung des Inhalts nicht zu unterbleiben hat, muss das Gespräch verständlich und leicht zu überwachen sein und in deutscher Sprache geführt werden, außer eine Minderheitensprache oder eine nach Satz 3 zulässige Fremdsprache (`Briefverkehr.fremdspracheZulaessig`) wird gebraucht.
 @key p94/abs4/satz1
 @key p94/abs4/satz2
 @key p94/abs4/satz3 -/
-def gespraechInDeutsch (ueberwachungZuUnterbleiben : Bool) (angehoerigerMinderheit : Bool) (fremdsprache : Folge) : Folge :=
+def gespraechZulaessig (ueberwachungZuUnterbleiben : Bool) (verstaendlich leichtUeberwachbar : Wertung) (inDeutsch angehoerigerMinderheitInSeinerSprache : Bool)
+    (fremdsprache : Folge) : Folge :=
   if ueberwachungZuUnterbleiben then .nichtGeregelt
-  else if angehoerigerMinderheit then .nichtGeregelt
-  else match fremdsprache with
-    | .besteht => .nichtGeregelt
-    | .ausgeschlossen => .besteht
-    | x => x
+  else
+    let sprache : Wertung :=
+      if inDeutsch || angehoerigerMinderheitInSeinerSprache then .ja
+      else match fremdsprache with
+        | .besteht => .ja
+        | .ausgeschlossen => .nein
+        | _ => .offen
+    Folge.nurWenn (Wertung.und verstaendlich (Wertung.und leichtUeberwachbar sprache))
 
 /-! ## Grenzfälle -/
 
 /-- § 91: Pakete, Nahrung, Eigengeld auf den Cent. -/
 theorem stvgPaketGrenzen :
-    paketInGegenwartOeffnen true = .besteht ∧ paketInGegenwartOeffnen false = .ausgeschlossen
-      ∧ paketinhalt .ja = .ausfolgen ∧ paketinhalt .nein = .nachParagraph41 ∧ paketinhalt .offen = .offen
+    paketinhalt .ja = .ausfolgen ∧ paketinhalt .nein = .nachParagraph41 ∧ paketinhalt .offen = .offen
       ∧ nahrungPerPaketZulaessig ⟨2009, 12, 31⟩ true = .offen ∧ nahrungPerPaketZulaessig ⟨2010, 1, 1⟩ true = .ausgeschlossen
       ∧ nahrungPerPaketZulaessig ⟨2026, 12, 23⟩ false = .nichtGeregelt
       ∧ eigengeldFuerNahrung ⟨2026, 6, 30⟩ 160 0 100 false = .offen ∧ eigengeldFuerNahrung ⟨2026, 7, 1⟩ 160 0 1 false = .besteht
       ∧ eigengeldFuerNahrung ⟨2026, 7, 1⟩ 160 0 1 true = .ausgeschlossen ∧ eigengeldFuerNahrung ⟨2026, 7, 1⟩ 160 0 10000000 false = .ausgeschlossen
-      ∧ eigengeldFuerNahrung ⟨2026, 7, 1⟩ 160 0 23360 false = .besteht ∧ eigengeldFuerNahrung ⟨2026, 7, 1⟩ 160 0 23361 false = .ausgeschlossen
-      ∧ nachParagraph41Behandeln true = .besteht ∧ nachParagraph41Behandeln false = .ausgeschlossen := by decide +kernel
+      ∧ eigengeldFuerNahrung ⟨2026, 7, 1⟩ 160 0 23360 false = .besteht ∧ eigengeldFuerNahrung ⟨2026, 7, 1⟩ 160 0 23361 false = .ausgeschlossen := by decide +kernel
 
 /-- § 93 Abs 1: halbe Stunde, sechs Wochen, mehr. -/
 theorem stvgBesuchsdauerGrenzen :
@@ -240,13 +246,21 @@ theorem stvgBesuchsregelnGrenzen :
       ∧ besuchsortZulaessig true false .nein = .nichtAusgeschlossen ∧ besuchsortZulaessig false true .ja = .nichtAusgeschlossen
       ∧ besuchsortZulaessig false true .nein = .ausgeschlossen ∧ besuchsortZulaessig false false .ja = .ausgeschlossen
       ∧ lockerungBewilligbar .nein = .nichtAusgeschlossen ∧ lockerungBewilligbar .ja = .ausgeschlossen
-      ∧ besuchImKrankenraum true true .nein = .besteht ∧ besuchImKrankenraum true false .nein = .ausgeschlossen
+      ∧ besuchImKrankenraum true true .nein = .besteht ∧ besuchImKrankenraum true false .nein = .offen
       ∧ besuchImKrankenraum false true .nein = .ausgeschlossen ∧ besuchImKrankenraum true true .ja = .ausgeschlossen
+      ∧ besuchImKrankenraum true false .ja = .ausgeschlossen ∧ besuchImKrankenraum true true .offen = .offen
+      ∧ anstaltsarztVorherHoeren true = .besteht ∧ anstaltsarztVorherHoeren false = .ausgeschlossen
       ∧ ausweispflicht false = .besteht ∧ ausweispflicht true = .ausgeschlossen
       ∧ verhaltenZulaessig .nein .nein = .besteht ∧ verhaltenZulaessig .ja .nein = .ausgeschlossen ∧ verhaltenZulaessig .nein .ja = .ausgeschlossen
-      ∧ uebergabeVerboten true = .besteht ∧ uebergabeVerboten false = .ausgeschlossen
-      ∧ gespraechInDeutsch true false .ausgeschlossen = .nichtGeregelt ∧ gespraechInDeutsch false true .ausgeschlossen = .nichtGeregelt
-      ∧ gespraechInDeutsch false false .ausgeschlossen = .besteht ∧ gespraechInDeutsch false false .besteht = .nichtGeregelt
-      ∧ gespraechInDeutsch false false .offen = .offen := by decide
+      ∧ uebergabeZulaessig true = .ausgeschlossen ∧ uebergabeZulaessig false = .nichtGeregelt
+      ∧ gespraechZulaessig true .ja .ja true false .ausgeschlossen = .nichtGeregelt
+      ∧ gespraechZulaessig false .ja .ja true false .ausgeschlossen = .nichtAusgeschlossen
+      ∧ gespraechZulaessig false .ja .ja false true .ausgeschlossen = .nichtAusgeschlossen
+      ∧ gespraechZulaessig false .ja .ja false false .besteht = .nichtAusgeschlossen
+      ∧ gespraechZulaessig false .ja .ja false false .ausgeschlossen = .ausgeschlossen
+      ∧ gespraechZulaessig false .nein .ja true false .ausgeschlossen = .ausgeschlossen
+      ∧ gespraechZulaessig false .ja .nein true false .ausgeschlossen = .ausgeschlossen
+      ∧ gespraechZulaessig false .ja .nein false true .ausgeschlossen = .ausgeschlossen
+      ∧ gespraechZulaessig false .ja .ja false false .offen = .offen := by decide
 
 end AustrianLawLean.StVG.PaketeUndBesuche

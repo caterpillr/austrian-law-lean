@@ -7,6 +7,7 @@ import AustrianLawLean.StVG.Geltung
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, StVG (Gesetzesnummer `10002135`): § 64 (`NOR40167989`), § 65 (`NOR40093803`), § 65a (`NOR12037110`), § 75 (`NOR40281209`).
 § 75 Abs 4 Satz 3 gilt ab 1. November 2026 (§ 181 Abs 34); gelesener Stand davor `NOR12028236` ohne diesen Satz.
+**Ab wann:** `verbleib`, `gegenstaendeVerschaffen` und die übrigen Regeln ohne Stichtag folgen dem gelesenen heutigen Wortlaut (§ 64 Abs 1 und 2 und § 65a seit 1. Jänner 1994, § 181 Abs 4; § 65 seit 1. Jänner 2008, § 181 Abs 16); ältere Fassungen sind nicht modelliert.
 
 Zitate:
 * **§ 64 StVG:**
@@ -54,7 +55,9 @@ Abgefragt am 23. Dezember 2026, VwGH (nur Rechtssätze): § 64 (2 Treffer), § 6
 
 ## Nicht modelliert
 
-* @nicht-modelliert p65a/t1/satz1: Ziel der Aktivität im Freien und des Sports, nichts zu berechnen
+* @nicht-modelliert p65a/t1/satz1: Rücksicht ‚nach Möglichkeit‘ auf Gefangene, deren Muttersprache nicht Deutsch ist; Programmsatz ohne bestimmbare Folge
+* @nicht-modelliert p75/abs2/satz2: Unterstützung auf Ansuchen; einzige Voraussetzung ist das Ansuchen, nichts zu berechnen
+* @nicht-modelliert p75/abs4/satz2: Unterstützung auf Ansuchen; einzige Voraussetzung ist das Ansuchen, nichts zu berechnen
 * @nicht-modelliert p75/abs3/satz1: Belehrungsauftrag ohne Voraussetzung
 
 Keine Rechtsauskunft. Siehe README.
@@ -71,10 +74,22 @@ open AustrianLawLean.StVG.BesitzUndBezug (Geldquelle)
 
 /-! ## § 64: Gegenstände -/
 
-/-- § 64 Abs 1 Satz 1: Die zur Ausübung der Rechte nach §§ 62 und 63 (Aufzeichnungen, Malen) erforderlichen Gegenstände sind durch die Anstalt auf Kosten des Gefangenen zu beschaffen.
+/-- Ob die Anstalt beschaffen muss und wer dann zahlt. -/
+inductive Beschaffung where
+  /-- Die Anstalt beschafft, der Gefangene trägt die Kosten. -/
+  | anstaltAufKostenDesGefangenen
+  /-- Die Gegenstände sind für diese Rechte nicht erforderlich: § 64 Abs 1 gibt keine Beschaffungspflicht. -/
+  | keinePflichtNachAbs1
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 64 Abs 1 Satz 1: Die zur Ausübung der Rechte nach §§ 62 und 63 (Aufzeichnungen, Malen) erforderlichen Gegenstände sind durch die Anstalt auf Kosten des Gefangenen zu beschaffen; die Kostentragung ist Rechtsfolge.
 @key p64/abs1/satz1 -/
-def gegenstaendeVerschaffen (erforderlichFuerAufzeichnungenOderMalen : Wertung) (aufKostenDesGefangenen : Bool) : Folge :=
-  Folge.wenn (Wertung.und erforderlichFuerAufzeichnungenOderMalen (Wertung.ofBool aufKostenDesGefangenen))
+def gegenstaendeVerschaffen (erforderlichFuerAufzeichnungenOderMalen : Wertung) : Beschaffung :=
+  match erforderlichFuerAufzeichnungenOderMalen with
+  | .ja => .anstaltAufKostenDesGefangenen
+  | .nein => .keinePflichtNachAbs1
+  | .offen => .offen
 
 /-- Was mit den Aufzeichnungen oder Werken geschieht. -/
 inductive Verbleib where
@@ -125,28 +140,20 @@ def anleitungVorsorge (erforderlich : Wertung) : Vorsorge → Folge
   | .vermoegen => .besteht
   | .unterkunftUndArbeit => Folge.wenn erforderlich
 
-/-- § 75 Abs 2 Satz 2 und Abs 4 Satz 2: Auf Ansuchen sind die Bemühungen mit Rat und Tat zu unterstützen.
-@key p75/abs2/satz2
-@key p75/abs4/satz2 -/
-def unterstuetzungMitRatUndTat (ansuchen : Bool) : Folge := Folge.wenn (Wertung.ofBool ansuchen)
-
 /-- Die Erlaubnisse der §§ 64 Abs 1 Satz 2, 70, 73 Abs 3, 75 Abs 3 Satz 2 und 92 Abs 3 Satz 1, auch Gelder zu verwenden, die sonst nicht für Leistungen im Strafvollzug zur Verfügung stehen (Gegenstände für die Freizeit, anderer Arzt, Zahnbehandlung, Sozialversicherungsbeiträge, Postgebühren):
-Hausgeld und Eigengeld dürfen verwendet werden, die Rücklage nicht (dieselbe Lesart der gleichlautenden Ausnahmen wie bei § 31 Abs 2, `StVG.BesitzUndBezug.darfAusgeben`; für Anschaffungen zum Fortkommen gibt § 54a Abs 3 einen eigenen Weg, der hier nicht gerechnet ist). `StVG.BesitzUndBezug.darfAusgeben` rechnet diese Fälle nicht und sagt dazu ‚nicht geregelt‘. Vor dem 18. Juni 2009 keine Antwort.
+Hausgeld und Eigengeld dürfen verwendet werden, die Rücklage nicht. Die Antwort kommt aus `StVG.BesitzUndBezug.darfAusgeben` (Zweck `andererGesetzlicherFall`), damit die Frage nur an einer Stelle gerechnet ist; für Anschaffungen zum Fortkommen gibt § 54a Abs 3 einen eigenen Weg, der nicht gerechnet ist. Vor dem 18. Juni 2009 keine Antwort.
 @key p64/abs1/satz2
 @key p73/abs3
 @key p75/abs3/satz2
 @key p92/abs3/satz1 -/
 def darfGelderVerwenden (tag : Datum) (q : Geldquelle) : Option Folge :=
-  if !seit AustrianLawLean.StVG.BesitzUndBezug.standGeld tag then none
-  else some (match q with
-    | .hausgeld | .eigengeld => .besteht
-    | .ruecklage => .ausgeschlossen)
+  AustrianLawLean.StVG.BesitzUndBezug.darfAusgeben tag true .andererGesetzlicherFall q
 
-/-- § 75 Abs 4 Satz 3: Die Vollzugsbehörden können die erforderlichen oder unbedingt erforderlichen Daten an die genannten Stellen übermitteln, soweit diese zur Verarbeitung berechtigt sind. Gilt ab 1. November 2026; davor enthielt § 75 keine solche Ermächtigung (`historisch` `NOR12028236`), sie ist dann nicht geregelt.
+/-- § 75 Abs 4 Satz 3: Die Vollzugsbehörden können zu diesem Zweck (Unterkunft und Arbeit nach der Entlassung) die erforderlichen oder unbedingt erforderlichen Daten an die genannten Stellen übermitteln, soweit diese zur Verarbeitung berechtigt sind. Gilt ab 1. November 2026; davor enthielt § 75 keine solche Ermächtigung (`historisch` `NOR12028236`), sie ist dann nicht geregelt.
 @key p75/abs4/satz3 -/
-def datenUebermittlung (tag : Datum) (datenErforderlich empfaengerBerechtigt : Wertung) : Folge :=
+def datenUebermittlung (tag : Datum) (zuUnterkunftUndArbeit datenErforderlich empfaengerBerechtigt : Wertung) : Folge :=
   match AustrianLawLean.StVG.Geltung.fassung AustrianLawLean.StVG.Geltung.standP1 tag with
-  | some .neu => Folge.nurWenn (Wertung.und datenErforderlich empfaengerBerechtigt)
+  | some .neu => Folge.nurWenn (Wertung.und zuUnterkunftUndArbeit (Wertung.und datenErforderlich empfaengerBerechtigt))
   | some .alt => .nichtGeregelt
   | none => .offen
 
@@ -154,7 +161,7 @@ def datenUebermittlung (tag : Datum) (datenErforderlich empfaengerBerechtigt : W
 
 /-- § 64 und § 65: Kosten, Belassen, Veranstaltungszahl. -/
 theorem stvgFreizeitgegenstandGrenzen :
-    gegenstaendeVerschaffen .ja true = .besteht ∧ gegenstaendeVerschaffen .ja false = .ausgeschlossen ∧ gegenstaendeVerschaffen .nein true = .ausgeschlossen
+    gegenstaendeVerschaffen .ja = .anstaltAufKostenDesGefangenen ∧ gegenstaendeVerschaffen .nein = .keinePflichtNachAbs1 ∧ gegenstaendeVerschaffen .offen = .offen
       ∧ verbleib true .nein .nein = .belassen ∧ verbleib false .nein .nein = .wieVerwahrnisse ∧ verbleib true .ja .nein = .wieVerwahrnisse
       ∧ verbleib true .nein .ja = .wieVerwahrnisse ∧ verbleib true .offen .nein = .offen ∧ verbleib false .offen .offen = .wieVerwahrnisse
       ∧ veranstaltungspflichtVerletzt 0 = true ∧ veranstaltungspflichtVerletzt 1 = false := by decide
@@ -166,11 +173,12 @@ theorem stvgSozialeBetreuungGrenzen :
       ∧ anleitungBeziehungen .nein .ja .ja .ja = .ausgeschlossen
       ∧ anleitungVorsorge .nein .vermoegen = .besteht ∧ anleitungVorsorge .nein .unterkunftUndArbeit = .ausgeschlossen
       ∧ anleitungVorsorge .ja .unterkunftUndArbeit = .besteht
-      ∧ unterstuetzungMitRatUndTat true = .besteht ∧ unterstuetzungMitRatUndTat false = .ausgeschlossen
       ∧ darfGelderVerwenden ⟨2026, 12, 23⟩ .eigengeld = some .besteht
       ∧ darfGelderVerwenden ⟨2026, 12, 23⟩ .ruecklage = some .ausgeschlossen
       ∧ darfGelderVerwenden ⟨2008, 1, 1⟩ .hausgeld = none
-      ∧ datenUebermittlung ⟨2026, 10, 31⟩ .ja .ja = .nichtGeregelt ∧ datenUebermittlung ⟨2026, 11, 1⟩ .ja .ja = .nichtAusgeschlossen
-      ∧ datenUebermittlung ⟨2026, 11, 1⟩ .ja .nein = .ausgeschlossen := by decide
+      ∧ darfGelderVerwenden ⟨2009, 6, 17⟩ .eigengeld = none ∧ darfGelderVerwenden ⟨2009, 6, 18⟩ .eigengeld = some .besteht
+      ∧ datenUebermittlung ⟨2026, 10, 31⟩ .ja .ja .ja = .nichtGeregelt ∧ datenUebermittlung ⟨2026, 11, 1⟩ .ja .ja .ja = .nichtAusgeschlossen
+      ∧ datenUebermittlung ⟨2026, 11, 1⟩ .ja .ja .nein = .ausgeschlossen ∧ datenUebermittlung ⟨2026, 11, 1⟩ .nein .ja .ja = .ausgeschlossen
+      ∧ datenUebermittlung ⟨2026, 11, 1⟩ .ja .nein .ja = .ausgeschlossen := by decide
 
 end AustrianLawLean.StVG.FreizeitGegenstaende

@@ -9,6 +9,7 @@ import AustrianLawLean.Grundlagen.Lebensalter
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, StVG (Gesetzesnummer `10002135`): § 74 (`NOR40281208`).
 § 74 Abs 2 Satz 2 gilt ab 1. November 2026 (§ 181 Abs 34); gelesener Stand davor `NOR12037112` ohne diesen Satz.
+**Ab wann:** `jugendhilfeGelegenheit` antwortet ab 1. Jänner 1994 (gelesene Fassung des § 74, § 181 Abs 4 für Abs 1 und 3); die Regeln ohne Stichtag folgen dem heutigen Wortlaut (Abs 1 und 3 seit 1. Jänner 1994, Abs 2 Satz 1 und 3 im Wortlaut auch davor).
 
 Zitate:
 * **§ 74 StVG:**
@@ -41,6 +42,7 @@ Abgefragt am 23. Dezember 2026, Justiz (höchstens 30 Treffer: 0), VwGH (nur Rec
 
 ## Nicht modelliert
 
+* Die Mitwirkung des Kinder- und Jugendhilfeträgers wird nur für ein Kind bei der Mutter beantwortet; ob Satz 2 schon bei der Prüfung davor greift, sagt der Wortlaut nicht (Antwort dort ‚nicht geregelt‘, Lesart).
 * Die §§ 4, 6, 7 und 9 MSchG dem Sinne nach: nur die Fristen vor und nach der Entbindung sind verknüpft.
 * Die Mitwirkung des Kinder- und Jugendhilfeträgers selbst (Abs 2 Satz 2) und die Aufgaben nach den Jugendwohlfahrtsgesetzen der Länder.
 
@@ -84,24 +86,28 @@ def kindBeiSichBehalten (weiblich pflegeUndErziehungsrecht : Bool) (nachteilFuer
   Folge.wenn (Wertung.und (Wertung.ofBool (weiblich && pflegeUndErziehungsrecht && !(Datum.vollendetAmAnfang geburt tag 2)))
     (Wertung.nicht nachteilFuerKindZuBesorgen))
 
-/-- § 74 Abs 2 Satz 3: Höchstens ein weiteres Jahr Strafrest im Zeitpunkt der Vollendung des zweiten Lebensjahres (Ende der Strafzeit spätestens am dritten Geburtstag). -/
-def strafrestHoechstensEinJahr (v : Vollzug) (geburt : Datum) : Bool :=
-  decide (v.endeTag ≤ Datum.toTag (Datum.plusMonate (Datum.geburtstag geburt 2) 12))
+/-- § 74 Abs 2 Satz 3: Höchstens ein weiteres Jahr Strafrest im Zeitpunkt der Vollendung des zweiten Lebensjahres (Ende der Strafzeit spätestens am dritten Geburtstag).
+Keine Antwort, wenn Antritt oder zweiter Geburtstag vor dem 1. Jänner 2000 liegen: Die Tagesrechnung des Projekts beginnt dort. -/
+def strafrestHoechstensEinJahr (v : Vollzug) (geburt : Datum) : Option Bool :=
+  if Datum.lt v.antritt ⟨2000, 1, 1⟩ || Datum.lt (Datum.geburtstag geburt 2) ⟨2000, 1, 1⟩ then none
+  else some (decide (v.endeTag ≤ Datum.toTag (Datum.plusMonate (Datum.geburtstag geburt 2) 12)))
 
 /-- § 74 Abs 2 Satz 3: Der Anstaltsleiter kann gestatten, das Kind bis zur Vollendung des dritten Lebensjahres zu behalten: mit den Einschränkungen des Satzes 1, mit Einrichtungen und höchstens einem Jahr Strafrest. Das Ermessen bleibt: erfüllte Voraussetzungen geben keinen Anspruch.
 @key p74/abs2/satz3 -/
 def gestattungBisDrei (weiblich pflegeUndErziehungsrecht : Bool) (nachteilFuerKindZuBesorgen einrichtungenVerfuegbar : Wertung) (v : Vollzug) (geburt tag : Datum) : Folge :=
-  Folge.nurWenn (Wertung.und (Wertung.ofBool (weiblich && pflegeUndErziehungsrecht && !(Datum.vollendetAmAnfang geburt tag 3)
-      && strafrestHoechstensEinJahr v geburt))
+  Folge.nurWenn (Wertung.und (Wertung.und (Wertung.ofBool (weiblich && pflegeUndErziehungsrecht && !(Datum.vollendetAmAnfang geburt tag 3)))
+      (match strafrestHoechstensEinJahr v geburt with | some b => Wertung.ofBool b | none => .offen))
     (Wertung.und (Wertung.nicht nachteilFuerKindZuBesorgen) einrichtungenVerfuegbar))
 
-/-- § 74 Abs 2 Satz 2: Dem Kinder- und Jugendhilfeträger ist Gelegenheit zur Mitwirkung zu geben. Ab 1. November 2026; davor enthielt § 74 diesen Satz nicht.
+/-- Ältester gelesener Stand für § 74 Abs 2 Satz 2 (gelesene Fassung ohne den Satz). -/
+def standP74 : Datum := ⟨1994, 1, 1⟩
+
+/-- § 74 Abs 2 Satz 2: Dem Kinder- und Jugendhilfeträger ist Gelegenheit zur Mitwirkung zu geben, wenn ein Kind bei der Mutter ist. Ab 1. November 2026; davor enthielt § 74 diesen Satz nicht; vor 1994 keine Antwort.
 @key p74/abs2/satz2 -/
-def jugendhilfeGelegenheit (tag : Datum) : Folge :=
-  match AustrianLawLean.StVG.Geltung.fassung AustrianLawLean.StVG.Geltung.standP1 tag with
-  | some .neu => .besteht
-  | some .alt => .nichtGeregelt
-  | none => .offen
+def jugendhilfeGelegenheit (tag : Datum) (kindBeiDerMutter : Bool) : Option Folge :=
+  (AustrianLawLean.StVG.Geltung.fassung standP74 tag).map (fun
+    | .neu => if kindBeiDerMutter then .besteht else .nichtGeregelt
+    | .alt => .nichtGeregelt)
 
 /-! ## Abs 3: Unterhalt -/
 
@@ -120,7 +126,11 @@ theorem stvgKindBeiDerMutterGrenzen :
     kindBeiSichBehalten true true .nein geburt ⟨2029, 3, 9⟩ = .besteht ∧ kindBeiSichBehalten true true .nein geburt ⟨2029, 3, 10⟩ = .ausgeschlossen
       ∧ kindBeiSichBehalten true true .ja geburt ⟨2028, 1, 1⟩ = .ausgeschlossen ∧ kindBeiSichBehalten false true .nein geburt ⟨2028, 1, 1⟩ = .ausgeschlossen
       ∧ kindBeiSichBehalten true false .nein geburt ⟨2028, 1, 1⟩ = .ausgeschlossen
-      ∧ strafrestHoechstensEinJahr genauEinJahr geburt = true ∧ strafrestHoechstensEinJahr einTagMehr geburt = false
+      ∧ strafrestHoechstensEinJahr genauEinJahr geburt = some true ∧ strafrestHoechstensEinJahr einTagMehr geburt = some false
+      ∧ strafrestHoechstensEinJahr genauEinJahr ⟨1997, 12, 31⟩ = none ∧ strafrestHoechstensEinJahr genauEinJahr ⟨1998, 1, 1⟩ = some false
+      ∧ strafrestHoechstensEinJahr { genauEinJahr with antritt := ⟨1999, 12, 31⟩ } geburt = none
+      ∧ strafrestHoechstensEinJahr { genauEinJahr with antritt := ⟨2000, 1, 1⟩ } geburt = some true
+      ∧ gestattungBisDrei true true .nein .ja { genauEinJahr with antritt := ⟨1999, 12, 31⟩ } geburt ⟨2029, 6, 1⟩ = .offen
       ∧ gestattungBisDrei true true .nein .ja genauEinJahr geburt ⟨2030, 3, 9⟩ = .nichtAusgeschlossen
       ∧ gestattungBisDrei true true .nein .ja genauEinJahr geburt ⟨2030, 3, 10⟩ = .ausgeschlossen
       ∧ gestattungBisDrei true true .nein .nein genauEinJahr geburt ⟨2029, 6, 1⟩ = .ausgeschlossen
@@ -128,7 +138,9 @@ theorem stvgKindBeiDerMutterGrenzen :
       ∧ gestattungBisDrei true false .nein .ja genauEinJahr geburt ⟨2029, 6, 1⟩ = .ausgeschlossen
       ∧ gestattungBisDrei false true .nein .ja genauEinJahr geburt ⟨2029, 6, 1⟩ = .ausgeschlossen
       ∧ gestattungBisDrei true true .nein .ja einTagMehr geburt ⟨2029, 6, 1⟩ = .ausgeschlossen
-      ∧ jugendhilfeGelegenheit ⟨2026, 10, 31⟩ = .nichtGeregelt ∧ jugendhilfeGelegenheit ⟨2026, 11, 1⟩ = .besteht := by decide
+      ∧ jugendhilfeGelegenheit ⟨2026, 10, 31⟩ true = some .nichtGeregelt ∧ jugendhilfeGelegenheit ⟨2026, 11, 1⟩ true = some .besteht
+      ∧ jugendhilfeGelegenheit ⟨2026, 11, 1⟩ false = some .nichtGeregelt
+      ∧ jugendhilfeGelegenheit ⟨1993, 12, 31⟩ true = none ∧ jugendhilfeGelegenheit ⟨1994, 1, 1⟩ true = some .nichtGeregelt := by decide
 
 /-- § 74 Abs 1 und 3: Schwangere, Entbindung, Arbeit, Unterhalt. -/
 theorem stvgSchwangerschaftUndUnterhaltGrenzen :
