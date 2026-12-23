@@ -46,8 +46,8 @@ theorem frage_kaernten_eintragung :
 open SbgVAVbG.Volksbegehren in
 /-- **Frage:** Ich habe am 1. Dezember 2026 einen Volksbegehren-Antrag unterstützt, und die Gemeinde hat meine Unterstützung am selben Tag
     bestätigt. Der Antrag wird am 1. Juni 2027 eingebracht. Zählt meine Unterstützung noch?
-    **Antwort:** Ja, sie zählt noch, weil die Einbringung nicht nach dem Tag liegt, der sechs Monate nach der Bestätigung ist
-    (§ 18 Abs 3 Sbg. VAVbG; Lesart der Klemmregel). Bei einer Einbringung am 2. Juni 2027 zählt sie nicht mehr. -/
+    **Antwort:** Ja, sie zählt noch: die Bestätigung liegt nicht vor dem Tag, der sechs Monate vor der Einbringung ist
+    (§ 18 Abs 3 Sbg. VAVbG; Lesart der Rückrechnung). Bei einer Einbringung am 2. Juni 2027 zählt sie nicht mehr. -/
 theorem frage_salzburg_gueltigkeit :
     zaehlt ⟨2026, 12, 1⟩ ⟨2027, 6, 1⟩ = true ∧ zaehlt ⟨2026, 12, 1⟩ ⟨2027, 6, 2⟩ = false := by
   decide +kernel

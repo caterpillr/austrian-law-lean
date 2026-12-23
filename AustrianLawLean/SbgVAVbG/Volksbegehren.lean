@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.DatumZurueck
 Fassung: RIS, Landesrecht in der geltenden Fassung am 23. Dezember 2026 (abgefragt über die Programmierschnittstelle), CC BY 4.0.
 Salzburger Volksabstimmungs- und Volksbegehrengesetz, LGBl. Nr. 61/1985, zuletzt geändert durch LGBl. Nr. 106/2013 (Gesetzesnummer
 `10000485`; Stand des RIS: 10. März 2025 für die Gesamtfassung). Dokumentnummern: § 6 `LSB40009710`, § 7 `LSB40009711`, § 8 `LSB40009712`,
-§ 18 `LSB40012611`, § 19 `LSB40015526`, § 20 `LSB12005726`. Das Quorum des Art 21 Abs 2 L-VG (10.000 Stimmberechtigte) steht in `Landesverfassung.Volksrechte`.
+§ 18 `LSB40012611`, § 19 `LSB40015526`, § 20 `LSB12005726`, § 23 `LSB40012612`. Das Quorum des Art 21 Abs 2 L-VG (10.000 Stimmberechtigte) steht in `Landesverfassung.Volksrechte`.
 
 Zitate:
 * **§ 18 Abs 3 Satz 1:** „Der Antrag muß von wenigstens 10.000 Antragsberechtigten (§ 3 Abs. 2) unterstützt sein.“
@@ -31,11 +31,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Woche
 
 ## Geltungsbeginn
 
-§ 18 (Antrag, Unterstützung, Vertreter) gilt in der jetzigen Fassung seit dem 1. Juni 2011 (RIS: „ab 2011-06-01“; LGBl. Nr. 53/2011,
+§ 18 (Antrag, Unterstützung, Vertreter) gilt in der jetzigen Fassung seit dem 1. Juni 2011 (RIS: ‚ab 2011-06-01‘; LGBl. Nr. 53/2011,
 § 23 Abs 6 Satz 1: „mit Beginn des auf dessen Kundmachung folgenden Monats“; das Kundmachungsdatum selbst ist nicht geprüft). Für Anträge,
 die früher eingebracht wurden, kennt das Modell die frühere Fassung nicht: `antragReichtAm` und `zaehltAm` geben dann `none` aus.
-§ 7 Abs 4 und 5 sowie § 8 Abs 3 gelten seit dem 1. September 2008 (RIS „ab 2008-09-01“); die Abstimmungsfristen `verlautbarungFrist` und
-`stimmverzeichnisFrist` sind nur für Abstimmungen nach diesem Tag gedacht. § 20 gilt seit dem 1. September 1985 unverändert.
+§ 7 und § 8 gelten im RIS seit dem 1. September 2008 (‚ab 2008-09-01‘, für die Bestimmungen als Ganzes); § 23 Abs 4 nennt für die Fassung
+LGBl. Nr. 63/2008 ausdrücklich nur § 7 Abs 2 und § 8 Abs 2. Die Abstimmungsfristen `verlautbarungFrist` und `stimmverzeichnisFrist` sind
+ohne Geltungssperre modelliert; ob ihre Absätze 4 und 5 bzw. 3 vor 2008 anders lauteten, ist nicht geprüft. § 20 gilt im RIS seit dem
+1. September 1985 (‚ab 1985-09-01‘).
 
 ## Rechtsprechung
 
@@ -54,13 +56,15 @@ Nicht abgefragt in diesem Modul. Die Modelle dieser Datei sind Gesetzeswortlaut.
 
 **Annahmen (Lesarten):**
 (1) „innerhalb der letzten sechs Monate vor dem Tag der Einbringung des Antrages bestätigt wurden“ wird rückwärts vom Einbringungstag gerechnet
-(`DatumZurueck.monateZurueck`, Klemmregel: fehlt der Tag im Zielmonat, gilt der letzte Tag dieses Monats). Die Beispiele unten stimmen auch mit der
-Rechnung von der Bestätigung aus (`Datum.plusMonate`) überein. Der Wortlaut sagt nicht, ob der Tag der Bestätigung selbst mitzählt; das Modell rechnet ihn mit.
+(`DatumZurueck.monateZurueck`, Klemmregel: fehlt der Tag im Zielmonat, gilt der letzte Tag dieses Monats). ‚Vor dem Tag‘ heißt: am Einbringungstag
+selbst bestätigt zählt nicht. Ob der Gesetzgeber den Einbringungstag mitzählen wollte, sagt der Wortlaut nicht sicher. Der Wortlaut sagt nicht, ob der Tag der Bestätigung selbst mitzählt; das Modell rechnet ihn mit.
 (2) Der Stichtag der Stimmverzeichnisfrist (§ 8 Abs 3) ist der Tag 0; „am 21. Tag nach dem Stichtag“ ist der Tag, der 21 Tage nach ihm liegt.
 (3) Der Abstimmungstag hat die Eigenschaft „öffentlicher Ruhetag“ als Eingabe (Feiertagsliste nicht modelliert).
 
 ## Nicht modelliert
 
+* Die Antragsberechtigung (§ 3 Abs 2) und die Zählung nur einer Unterstützungserklärung je Person (§ 18 Abs 3 Satz 6): `gueltigeZahl` zählt doppelte Einträge mit.
+* Der Form-Teil der Unterstützungserklärung und des Antrags (§ 18 Abs 2 und 4 Satz 1, Anlagen 3 und 4) sowie der Gegenstand des Antrags (§ 2 Abs 1).
 * Die Zulässigkeitsprüfung des § 19 Abs 1 (Verbesserung nach § 13 Abs 3 AVG) und die Form der Unterstützungserklärung nach Anlagen 3 und 4 (nicht darstellbar im RIS).
 * Der Anspruch auf Bescheid und Einspruch (§ 16 Abs 2, zwei Wochen) und die Einsichtsfrist (§ 7 Abs 5, zehn Tage).
 * § 20 Abs 2: die Tage des Postlaufes zählen zur Frist; das Modell kennt keine Postlaufzeit.
@@ -69,6 +73,8 @@ Rechnung von der Bestätigung aus (`Datum.plusMonate`) überein. Der Wortlaut sa
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: §§ 7, 8, 18, 20 Sbg. VAVbG (Volksbegehren, Fristen) | `antrag_grenze`, `zaehlt_grenze`, `zaehlt_klemmregel`, `frist_ohne_verschiebung`, `verlautbarung_grenze`, `geltung_grenze`
+
 namespace AustrianLawLean.SbgVAVbG.Volksbegehren
 
 open AustrianLawLean.Grundlagen
@@ -76,11 +82,11 @@ open AustrianLawLean.Grundlagen
 /-- § 18 Abs 3 Satz 1: Mindestzahl gültiger Unterstützungserklärungen für ein Volksbegehren. -/
 def unterstuetzungsMinimum : Nat := 10000
 
-/-- § 18 Abs 3 Satz 7 (Lesart, rückwärts gerechnet): eine Unterstützung zählt für einen Antrag am Tag `einbringung`, wenn sie am Tag
-    `bestaetigt` oder früher bestätigt wurde und dieser Tag nicht vor dem Tag liegt, der sechs Monate vor der Einbringung ist
-    (`DatumZurueck.monateZurueck`, Klemmregel). -/
+/-- § 18 Abs 3 Satz 7 (Lesart, rückwärts gerechnet): eine Unterstützung zählt für einen Antrag am Tag `einbringung`, wenn sie vor diesem
+    Tag bestätigt wurde (`bestaetigt < einbringung`) und der Bestätigungstag nicht vor dem Tag liegt, der sechs Monate vor der Einbringung
+    ist (`DatumZurueck.monateZurueck`, Klemmregel). Eine Bestätigung am Einbringungstag selbst zählt nicht. -/
 def zaehlt (bestaetigt einbringung : Datum) : Bool :=
-  Datum.le (DatumZurueck.monateZurueck einbringung 6) bestaetigt && Datum.le bestaetigt einbringung
+  Datum.le (DatumZurueck.monateZurueck einbringung 6) bestaetigt && Datum.lt bestaetigt einbringung
 
 /-- Gültige Unterstützungserklärungen für einen Antrag am Tag `einbringung`, aus einer Liste von Bestätigungstagen. -/
 def gueltigeZahl (einbringung : Datum) (bestaetigungen : List Datum) : Nat :=
@@ -110,13 +116,13 @@ def stimmverzeichnisFrist (stichtag : Datum) : Datum :=
 /-- Geltungsbeginn der Fassung des § 18 (RIS „ab 2011-06-01“, LGBl. Nr. 53/2011). -/
 def geltungsbeginn : Datum := ⟨2011, 6, 1⟩
 
-/-- § 18 Abs 3 am Stichtag der Einbringung: `none`, wenn der Antrag vor dem Geltungsbeginn eingebracht wurde. -/
-def antragReichtAm (stichtag : Datum) (gueltig : Nat) : Option Bool :=
-  if Datum.le geltungsbeginn stichtag then some (antragReicht gueltig) else none
+/-- § 18 Abs 3 am Tag der Einbringung: `none`, wenn der Antrag vor dem Geltungsbeginn eingebracht wurde. -/
+def antragReichtAm (einbringung : Datum) (gueltig : Nat) : Option Bool :=
+  if Datum.le geltungsbeginn einbringung then some (antragReicht gueltig) else none
 
-/-- § 18 Abs 3 Satz 7 am Stichtag der Einbringung: `none` vor dem Geltungsbeginn. -/
-def zaehltAm (stichtag bestaetigt einbringung : Datum) : Option Bool :=
-  if Datum.le geltungsbeginn stichtag then some (zaehlt bestaetigt einbringung) else none
+/-- § 18 Abs 3 Satz 7 am Tag der Einbringung: `none` vor dem Geltungsbeginn. -/
+def zaehltAm (bestaetigt einbringung : Datum) : Option Bool :=
+  if Datum.le geltungsbeginn einbringung then some (zaehlt bestaetigt einbringung) else none
 
 /-! ## Sätze -/
 
@@ -142,9 +148,9 @@ theorem zaehlt_klemmregel :
     zaehlt ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ = true ∧ zaehlt ⟨2026, 8, 31⟩ ⟨2027, 3, 1⟩ = false := by
   decide
 
-/-- Eine Unterstützung, die erst nach der Einbringung bestätigt wird, zählt nicht. -/
-example : zaehlt ⟨2027, 6, 2⟩ ⟨2027, 6, 1⟩ = false := by
-  decide
+/-- Eine Unterstützung, die erst nach der Einbringung bestätigt wird, zählt nicht; eine am Einbringungstag selbst bestätigte auch nicht. -/
+example : zaehlt ⟨2027, 6, 2⟩ ⟨2027, 6, 1⟩ = false ∧ zaehlt ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ = false := by
+  decide +kernel
 
 /-- Eine Liste mit drei Bestätigungen: zwei davon zählen für einen Antrag am 1. Juni 2027. -/
 example : gueltigeZahl ⟨2027, 6, 1⟩ [⟨2026, 12, 1⟩, ⟨2026, 11, 30⟩, ⟨2027, 5, 1⟩] = 2 := by
