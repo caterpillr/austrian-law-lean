@@ -32,6 +32,11 @@ Nicht modelliert: Aufnahme, Anmeldung und Reihung (§ 8), Musikschulplan (§ 2),
 Landesmusikschulen (§ 11), Förderung von Gemeindemusikschulen einschließlich des Schulgeldes in gleicher Höhe (§ 13 mit Richtlinien),
 Musikschulbeirat (§ 18 ff.).
 
+## Geltungsbeginn
+
+§ 9 gilt seit dem 1. April 2024 (RIS-Fassungsdatum; Gesetz vom 7. Februar 2024, LGBl Nr 12/2024). Ein Vorgängergesetz ist nicht geprüft.
+Gelesen: die Überschrift des Inkrafttretens (§ 22) nur dem Namen nach (offen). Vor dem 1. April 2024 gibt `anteilZumStichtag` `none` aus.
+
 ## Rechtsprechung
 
 Abfrage im RIS am 23. Dezember 2026 (Justiz, Vwgh, Vfgh, Lvwg; Norm „Musikschulgesetz 2024“ und „Tiroler Musikschulgesetz“): keine
@@ -49,6 +54,7 @@ Treffer. Die Lvwg-Suche setzt einen Standard ab 1. Jänner 2014.
 namespace AustrianLawLean.TirMSchG.Schulgeld
 
 open AustrianLawLean.Grundlagen.Wertung
+
 
 /-- Eine Ermäßigung oder ein Erlass des Schulgeldes ist im Gesetz nicht geregelt. ‚nicht geregelt‘ heißt `none`, nicht ‚nein‘
     (Schweigen des Textes ist nicht ‚nein‘). -/
@@ -81,5 +87,12 @@ example : anteilCent 1 3 1000 = some 333 := rfl
 
 /-- Beispiel: Gesamtleistung null: kein Anteil berechenbar. -/
 example : anteilCent 0 0 1000 = none := rfl
+
+/-- Anteil zum Stichtag: nach dem 1. April 2024 `anteilCent`, davor `none` (das Vorgängergesetz ist nicht geprüft). -/
+def anteilZumStichtag (stichtagNachInkraft : Bool) (l g e : Nat) : Option Nat :=
+  if stichtagNachInkraft then anteilCent l g e else none
+
+/-- Vor dem Inkrafttreten gibt das Modell keinen Anteil aus (ausgewiesen: nicht geprüft). -/
+theorem vor_inkraft_kein_anteil (l g e : Nat) : anteilZumStichtag false l g e = none := rfl
 
 end AustrianLawLean.TirMSchG.Schulgeld

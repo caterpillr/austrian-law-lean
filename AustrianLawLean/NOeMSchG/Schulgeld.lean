@@ -38,6 +38,13 @@ Nicht modelliert: Aufnahme und Abmeldung (§ 5; eine Abmeldung während des Schu
 ähnlich schwerwiegenden Gründen zulässig: eine Wertung), Musikschulstatut (§ 8), Musikschulplan (§ 10), Musikschulbeirat (§ 11),
 Förderung des Landes (§ 12 ff.; mit dem Schulgeld verknüpft).
 
+## Geltungsbeginn
+
+§ 6 Abs 3 und 4 in der Fassung ab 18. November 2020 (Abs 4 gleich seit 1. Jänner 2015, RIS). Das Modell unterscheidet die Stände
+über `NOeFassung` und `erhoehungNachStichtag`: vor dem 1. Jänner 2015 `none`. Gelesen: Die Überschriften der Übergangsbestimmungen
+(§ 15) und des Inkrafttretens (§ 16) nur dem Namen nach; ihr Inhalt ist nicht im Wortlaut geprüft (offen). Die Förderbestimmungen §§ 12 und 13
+sind im RIS bis 31. Dezember 2026 befristet angegeben; das Schulgeld nach § 6 ist davon nicht berührt.
+
 ## Rechtsprechung
 
 Abfrage im RIS am 23. Dezember 2026 (Justiz, Vwgh, Vfgh, Lvwg; Norm „NÖ Musikschulgesetz 2000“ und „Musikschulgesetz 2000“): keine Treffer.
@@ -74,14 +81,14 @@ def erhoehungWortlautErfasst (volljaehrigEntscheidungsfaehig eigenesEinkommen au
 
 /-- Erhöhtes Schulgeld nach der jeweiligen Fassung. Vor dem 1. Jänner 2015 `none` (nicht geprüft), sonst der Wortlaut.
     Lesart: „eigenberechtigt“ in der Fassung 2015 bis 2020 ist dieselbe Voraussetzung. -/
-def erhoehungNachFassung (f : NOeFassung) (v e a : Bool) : Option Bool :=
-  match f with
+def erhoehungNachStichtag (stichtagFassung : NOeFassung) (v e a : Bool) : Option Bool :=
+  match stichtagFassung with
   | .vor2015 => none
   | .von2015bisNov2020 => some (erhoehungWortlautErfasst v e a)
   | .abNov2020 => some (erhoehungWortlautErfasst v e a)
 
 /-- Vor dem 1. Jänner 2015 gibt das Modell kein Ergebnis aus (ausgewiesen: nicht geprüft, nicht `nein`). -/
-theorem vor2015_nicht_geregelt (v e a : Bool) : erhoehungNachFassung .vor2015 v e a = none := rfl
+theorem vor2015_nicht_geregelt (v e a : Bool) : erhoehungNachStichtag .vor2015 v e a = none := rfl
 
 /-- Ein Minderjähriger mit Hauptwohnsitz im Gebiet des Erhalters fällt nicht unter den Wortlaut, auch mit eigenem Einkommen
     (ausgewiesen: Auswertung des Falls). -/
@@ -92,14 +99,14 @@ theorem minderjaehrig_im_gebiet_nicht_erfasst (eigenesEinkommen : Bool) :
 /-- Für einen Hauptwohnsitz außerhalb des Gebietes ist das Ergebnis in beiden Fassungen gleich (die zweite Gruppe des Abs 3 war
     unverändert). -/
 theorem auswaerts_zwei_fassungen_gleich (v e : Bool) :
-    erhoehungNachFassung .von2015bisNov2020 v e true = erhoehungNachFassung .abNov2020 v e true := by
-  simp [erhoehungNachFassung]
+    erhoehungNachStichtag .von2015bisNov2020 v e true = erhoehungNachStichtag .abNov2020 v e true := by
+  simp [erhoehungNachStichtag]
 
 /-- Beispiel: Eine volljährige Schülerin mit eigenem Einkommen fällt unter den Wortlaut. -/
 example : erhoehungWortlautErfasst true true false = true := rfl
 
 /-- Beispiel: Hauptwohnsitz außerhalb des Gebietes nach der heutigen Fassung: erfasst. -/
-example : erhoehungNachFassung .abNov2020 false false true = some true := rfl
+example : erhoehungNachStichtag .abNov2020 false false true = some true := rfl
 
 /-- Obergrenze der Ermäßigung nach § 6 Abs 4: die Hälfte des Schulgeldes in ganzen Cent, abgerundet. -/
 def ermaessigungHoechstCent (schulgeldCent : Nat) : Nat := schulgeldCent / 2

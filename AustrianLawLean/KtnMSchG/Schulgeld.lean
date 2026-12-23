@@ -33,6 +33,12 @@ Modell nicht festlegt), und nach § 9 Abs 7 ist von diesen Schülern und von Sch
 für diesen Beitrag gilt § 12 Abs 3 sinngemäß (Ermäßigung und Rückerstattung auch dort; nicht modelliert). Ferner: slowenische
 Musikschule (§ 5a), Musikschulkonzept und Musikschulplan (§ 2).
 
+## Geltungsbeginn
+
+§ 12 gilt seit dem 1. September 2012 (Inkrafttreten nach § 16 Abs 1; das Gesetz LGBl Nr 44/1991 tritt mit diesem Tag außer Kraft). Gelesen:
+§ 16 (Inkrafttreten, Übergang: alte Verträge nach Abs 5, Musikschulbeirat nach Abs 2) und Anlage 1. Vor dem 1. September 2012 gibt die
+Funktion `ermaessigungZumStichtag` `none` aus (nicht geprüft, nicht `nein`).
+
 ## Rechtsprechung
 
 Abfrage im RIS am 23. Dezember 2026 (Justiz, Vwgh, Vfgh, Lvwg; Norm „Kärntner Musikschulgesetz 2012“ und „K-MSchG 2012“): keine
@@ -50,6 +56,7 @@ Treffer. Die Lvwg-Suche setzt einen Standard ab 1. Jänner 2014. Die Lesarten si
 namespace AustrianLawLean.KtnMSchG.Schulgeld
 
 open AustrianLawLean.Grundlagen.Wertung
+
 
 /-- Ermäßigung oder Erlass nach § 12 Abs 3 Satz 1 K-MSchG 2012. Die Landesregierung ‚kann‘: das ist eine Befugnis, keine Pflicht.
     Ohne vorherige Anhörung der Musikschule ist die Ermäßigung nach dieser Norm nicht gedeckt (Lesart, Dateikopf): ‚nein‘.
@@ -96,5 +103,13 @@ example : rueckerstattungPflicht true false .ja = .nein := rfl
 
 /-- Beispiel: Der Schüler konnte das Schuljahr beenden: ‚nein‘ nach dieser Norm. -/
 example : rueckerstattungPflicht false true .ja = .nein := rfl
+
+/-- Ermäßigung zum Stichtag: nach dem Inkrafttreten am 1. September 2012 die Antwort aus `ermaessigungNachGrund`; davor gilt das
+    frühere Gesetz (nicht geprüft), also `none`. -/
+def ermaessigungZumStichtag (stichtagNachInkraft : Bool) (anhoerungErfolgt : Bool) (beruecksichtigungswuerdig : Wertung) : Option Wertung :=
+  if stichtagNachInkraft then some (ermaessigungNachGrund anhoerungErfolgt beruecksichtigungswuerdig) else none
+
+/-- Vor dem Inkrafttreten gibt das Modell keine Antwort (ausgewiesen: nicht geprüft). -/
+theorem vor_inkraft_nicht_geregelt (a : Bool) (g : Wertung) : ermaessigungZumStichtag false a g = none := rfl
 
 end AustrianLawLean.KtnMSchG.Schulgeld

@@ -51,8 +51,8 @@ example : noeUeberHaelfteFrage .ja .nein 500 1000 = .ja := rfl
 /-- Frage (Niederösterreich): Darf die Musikschule für mich einen höheren Beitrag verlangen, wenn ich außerhalb des Gebietes wohne?
     Antwort: Ja, sie darf (es kann ein erhöhtes Schulgeld festgelegt werden), sie muss es nicht. In der Fassung vom 1. Jänner 2015
     bis 17. November 2020 gilt dasselbe für diesen Fall (Lesart); vor 2015 ist nichts geprüft. -/
-def noeErhoehungFrage (f : AustrianLawLean.NOeMSchG.Schulgeld.NOeFassung) : Option Bool :=
-  AustrianLawLean.NOeMSchG.Schulgeld.erhoehungNachFassung f false false true
+def noeErhoehungFrage (stichtagFassung : AustrianLawLean.NOeMSchG.Schulgeld.NOeFassung) : Option Bool :=
+  AustrianLawLean.NOeMSchG.Schulgeld.erhoehungNachStichtag stichtagFassung false false true
 
 /-- Beispiel: Die Antwort nach der heutigen Fassung ist erfasst. -/
 example : noeErhoehungFrage .abNov2020 = some true := rfl
