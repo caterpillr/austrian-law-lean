@@ -23,8 +23,8 @@ theorem jnFrageFirmenbuch :
 
 open JN.BeglaubigungBezirksgericht in
 /-- **Frage:** Muss ich zum Bezirksgericht meines Wohnorts, um eine Unterschrift beglaubigen zu lassen?
-**Antwort:** Nein. Das kann jedes Bezirksgericht machen (§ 121 JN), auch Abschriften von Urkunden. Ein Testament nimmt das Bezirksgericht
-seit dem 1. August 2026 nicht mehr auf. Praktisch: Ruf beim Gericht an und frag nach den Beglaubigungszeiten; nimm die Urkunde und einen
+**Antwort:** Nein. Das kann jedes Bezirksgericht machen (§ 121 JN), auch Abschriften von Urkunden. Ein Testament nimmt seit dem 1. August 2026
+kein Gericht mehr auf; vor zwei Notaren oder einem Notar und zwei Zeugen geht es weiter (§ 583 ABGB). Praktisch: Ruf beim Gericht an und frag nach den Beglaubigungszeiten; nimm die Urkunde und einen
 Lichtbildausweis mit. -/
 theorem jnFrageBeglaubigungWo :
     vornahmeAmBezirksgericht ⟨2026, 9, 1⟩ .unterschriftBeglaubigen = .jedesBezirksgericht ∧

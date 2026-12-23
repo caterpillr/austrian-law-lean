@@ -133,10 +133,11 @@ def haraeg : Datum := ⟨2007, 1, 1⟩
 @key 10001697/art32@NOR40071238/abs2/satz1 -/
 def par51Und87aNeu (klageAm : Datum) : Bool := Datum.le haraeg klageAm
 
-/-- Art. 32 Abs 2 Satz 2: Begründet die angenommene Faktura den Gerichtsstand des § 88 Abs 2 in der neuen Fassung (für Unternehmer)?
+/-- Art. 32 Abs 2 Satz 2: Ist für die angenommene Faktura die neue Fassung des § 88 Abs 2 anzuwenden (nur Unternehmer)? Die Antwort sagt nur, welche
+Fassung gilt; ob die Faktura den Gerichtsstand begründet (Vermerk, Beanstandung, Zurückstellung), rechnet § 88 Abs 2 JN selbst.
 `none`: kein Unternehmer, der Satz sagt nichts.
 @key 10001697/art32@NOR40071238/abs2/satz2 -/
-def fakturaGerichtsstand (unternehmer : Bool) (fakturaAngenommenAm : Datum) : Option Bool :=
+def fakturaNeueFassung (unternehmer : Bool) (fakturaAngenommenAm : Datum) : Option Bool :=
   if !unternehmer then none else some (Datum.le haraeg fakturaAngenommenAm)
 
 /-! ## BGBl. I Nr. 112/2003 und Nr. 75/2009 -/
@@ -203,8 +204,8 @@ theorem jnArt9_stufen_entfallen :
 /-- Die Klagen nach dem HaRÄG-Inkrafttreten sind genau die, für die `Handelssachen` rechnet. -/
 theorem jnArt32_haraeg_und_handelssachen :
     par51Und87aNeu ⟨2006, 12, 31⟩ = false ∧ par51Und87aNeu ⟨2007, 1, 1⟩ = true ∧ Handelssachen.grenze ⟨2006, 12, 31⟩ = none ∧
-      Handelssachen.grenze ⟨2007, 1, 1⟩ = some 1000000 ∧ fakturaGerichtsstand true ⟨2006, 12, 31⟩ = some false ∧
-      fakturaGerichtsstand true ⟨2007, 1, 1⟩ = some true ∧ fakturaGerichtsstand false ⟨2007, 1, 1⟩ = none := by decide
+      Handelssachen.grenze ⟨2007, 1, 1⟩ = some 1000000 ∧ fakturaNeueFassung true ⟨2006, 12, 31⟩ = some false ∧
+      fakturaNeueFassung true ⟨2007, 1, 1⟩ = some true ∧ fakturaNeueFassung false ⟨2007, 1, 1⟩ = none := by decide
 
 /-- Verordnung: erlassen ab dem Tag nach der Kundmachung, wirksam frühestens 2005. -/
 theorem jnArt31_verordnung_grenzen :

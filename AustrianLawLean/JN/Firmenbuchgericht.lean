@@ -182,20 +182,26 @@ inductive Ueberweisung where
   | nachGesetz
   /-- RS0121901: analog für die Z 3 bis 5. -/
   | analog
+  /-- Vor dem 1. April 2009 (ältere Fassung nicht gelesen). -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 120 Abs 4 mit RS0121901.
+/-- § 120 Abs 4 mit RS0121901. Vor dem 1. April 2009 (ältere Fassung nicht gelesen) offen.
 @key 10001697/p120/abs4 -/
-def ueberweisung (a : Angelegenheit) (anderesGerichtZustaendigGewordenVorEntscheidung : Bool) : Ueberweisung :=
-  if !anderesGerichtZustaendigGewordenVorEntscheidung then .keine
+def ueberweisung (am : Datum) (a : Angelegenheit) (anderesGerichtZustaendigGewordenVorEntscheidung : Bool) : Ueberweisung :=
+  if Datum.lt am fassung120 then .offen
+  else if !anderesGerichtZustaendigGewordenVorEntscheidung then .keine
   else match a with
     | .firmenbuch | .ugb | .gesausg => .nachGesetz
     | .aktg | .spaltg | .umwg => .analog
 
 /-- § 120 Abs 5: In diesen Angelegenheiten gibt es keine Delegation aus Zweckmäßigkeit nach § 31. Außerhalb gilt § 31 (`Delegation.delegation31`).
+In den Angelegenheiten des § 120 ist vor dem 1. April 2009 (ältere Fassung nicht gelesen) offen.
 @key 10001697/p120/abs5 -/
-def delegation120 (unter120 : Bool) (antrag : Antrag31) : Delegation31 :=
-  if unter120 then .unzulaessig else delegation31 antrag
+def delegation120 (am : Datum) (unter120 : Bool) (antrag : Antrag31) : Delegation31 :=
+  if !unter120 then delegation31 antrag
+  else if Datum.lt am fassung120 then .offen
+  else .unzulaessig
 
 /-- Sitz im Inland entscheidet; liegt er im Ausland, die früheste Zweigniederlassung; Z 3 bis 5 nach der jeweiligen Gesellschaft. -/
 theorem jn120_oertlich_sitz :
@@ -222,13 +228,17 @@ theorem jn120_verschmelzung_spaltung :
 /-- Die Mitprüfung gibt es beim Gericht nach Abs 2, nicht bei den Z 3 bis 5; ein nachträglicher Zuständigkeitswechsel führt zur Überweisung. -/
 theorem jn120_mitpruefung_und_ueberweisung :
     (mitpruefung ⟨2026, 1, 1⟩ .firmenbuch).map List.length = some 2 ∧ (mitpruefung ⟨2026, 1, 1⟩ .umwg).map List.length = some 0 ∧
-      mitpruefung ⟨2009, 3, 31⟩ .firmenbuch = none ∧ (mitpruefung ⟨2009, 4, 1⟩ .firmenbuch).map List.length = some 2 ∧ ueberweisung .ugb true = .nachGesetz ∧
-      ueberweisung .aktg true = .analog ∧ ueberweisung .firmenbuch false = .keine := by decide
+      mitpruefung ⟨2009, 3, 31⟩ .firmenbuch = none ∧ (mitpruefung ⟨2009, 4, 1⟩ .firmenbuch).map List.length = some 2 ∧ ueberweisung ⟨2026, 1, 1⟩ .ugb true = .nachGesetz ∧
+      ueberweisung ⟨2026, 1, 1⟩ .aktg true = .analog ∧ ueberweisung ⟨2026, 1, 1⟩ .firmenbuch false = .keine ∧
+      ueberweisung ⟨2009, 3, 31⟩ .firmenbuch true = .offen ∧ ueberweisung ⟨2009, 4, 1⟩ .firmenbuch true = .nachGesetz := by decide
 
 /-- Eine sonst zulässige Delegation ist in den Angelegenheiten des § 120 unzulässig. -/
 theorem jn120_keine_zweckdelegation :
-    delegation120 false Delegation.musterAntrag31 = .zulaessig .oberlandesgericht ∧
-      delegation120 true Delegation.musterAntrag31 = .unzulaessig := by decide
+    delegation120 ⟨2026, 1, 1⟩ false Delegation.musterAntrag31 = .zulaessig .oberlandesgericht ∧
+      delegation120 ⟨2026, 1, 1⟩ true Delegation.musterAntrag31 = .unzulaessig ∧
+      delegation120 ⟨2009, 3, 31⟩ true Delegation.musterAntrag31 = .offen ∧
+      delegation120 ⟨2009, 4, 1⟩ true Delegation.musterAntrag31 = .unzulaessig ∧
+      delegation120 ⟨2009, 3, 31⟩ false Delegation.musterAntrag31 = .zulaessig .oberlandesgericht := by decide
 
 /-- Vor der gelesenen Fassung keine Antwort; nur der mit Handelssachen betraute Gerichtshof. -/
 theorem jn120_sachlich :

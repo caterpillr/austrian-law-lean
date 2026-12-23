@@ -1784,7 +1784,7 @@
 | [`JN/Delegation.lean`](AustrianLawLean/JN/Delegation.lean) | §§ 30, 31, 31a JN, OGH RS0046589, RS0046137, RS0130741 | `jn31a_bezirksgericht_an_gerichtshof_nie`, `jn31_widerspruch_ohne_eindeutigkeit`, `jn31a_verweis_auf_261_zweifelhaft` |
 | [`JN/Ehegerichtsstand.lean`](AustrianLawLean/JN/Ehegerichtsstand.lean) | §§ 76 und 76a JN, OGH RS0046586, RS0113165, RS0111895 | `jnInnereStadtAlsLetzter`, `jnPartnerschaftInOesterreich`, `jnVerhandlungGeschlossen` |
 | [`JN/Familienzustaendigkeit.lean`](AustrianLawLean/JN/Familienzustaendigkeit.lean) | §§ 114 und 114a JN, OGH RS0120868, RS0124839 | `jnUnterhaltKetten`, `jnAnerkennungKette` |
-| [`JN/Fideikommiss.lean`](AustrianLawLean/JN/Fideikommiss.lean) | §§ 116 JN | `jn116_statut_geht_vor`, `jn116_altfideikommiss`, `jn116_erloeschen` |
+| [`JN/Fideikommiss.lean`](AustrianLawLean/JN/Fideikommiss.lean) | §§ 116 JN | `jn116_uebergang_1938`, `jn116_bereinigung`, `jn116_altfideikommiss` |
 | [`JN/Firmenbuchgericht.lean`](AustrianLawLean/JN/Firmenbuchgericht.lean) | §§ 120, 120a JN, OGH RS0121901, OLG Wien RW0001097 | `jn120_oertlich_sitz`, `jn120_verschmelzung_spaltung`, `jn120_keine_zweckdelegation`, `jn120a_handelsbuecher` |
 | [`JN/GerichtsstandDesZusammenhangs.lean`](AustrianLawLean/JN/GerichtsstandDesZusammenhangs.lean) | §§ 93 bis 96 JN, OGH RS0035411, RS0117202, RS0046765 | `jnStreitgenossenWechselVorAbsEins`, `jnWiderklageGrenztage` |
 | [`JN/Gesetzeskopf.lean`](AustrianLawLean/JN/Gesetzeskopf.lean) | § 0 JN (Kopf: Stammfassung, Erfassungsstichtag, Wirksamkeit) | `jnKopf_wirksamkeit_nach_beschluss`, `jnKopf_juengste_novelle_nach_stammfassung` |

@@ -38,7 +38,7 @@ Wie die Beglaubigung abläuft, regeln §§ 186 bis 191 AußStrG (`AustrianLawLea
 
 ## Annahmen
 
-Gerichte am Ort sind Sprengelnummern. Wohnsitz und Aufenthalt am Ort sind Eingaben als Sprengel; `none`: an diesem Ort keiner.
+Gerichte am Ort sind Sprengelnummern. Ob die Sache vor das Bezirksgericht gehört (sachliche Zuständigkeit), ist eine Eingabe. Wohnsitz und Aufenthalt am Ort sind Eingaben als Sprengel; `none`: an diesem Ort keiner.
 
 ## Nicht modelliert
 
@@ -94,12 +94,13 @@ structure Person122 where
   gewoehnlicherAufenthalt : Option Nat
   aufenthalt : Option Nat
 
-/-- § 122: Bei welchen Bezirksgerichten am Ort kann die Sache anhängig gemacht werden? `none`: § 122 greift nicht (streitige Sache oder nur ein
-Gericht am Ort) oder der Tag liegt vor dem 1. Mai 1983 (älterer Stand nicht gelesen). Wohnsitz und gewöhnlicher Aufenthalt gehen dem Aufenthalt vor; ohne alles jedes Bezirksgericht am Ort.
+/-- § 122: Bei welchen Bezirksgerichten am Ort kann die Sache anhängig gemacht werden? `vorBezirksgericht`: Die Sache ist ‚bei dem Bezirksgericht
+an einem Ort anzubringen‘ (nicht beim Gerichtshof, etwa das Firmenbuch). `none`: § 122 greift nicht (streitige Sache, Sache vor dem Gerichtshof
+oder nur ein Gericht am Ort) oder der Tag liegt vor dem 1. Mai 1983 (älterer Stand nicht gelesen). Wohnsitz und gewöhnlicher Aufenthalt gehen dem Aufenthalt vor; ohne alles jedes Bezirksgericht am Ort.
 @key 10001697/p122/t1/satz1
 @key 10001697/p122/t1/satz2 -/
-def zustaendigeAmOrt (am : Datum) (nichtStreitig : Bool) (gerichteAmOrt : List Nat) (p : Person122) : Option (List Nat) :=
-  if Datum.lt am ⟨1983, 5, 1⟩ || !nichtStreitig || gerichteAmOrt.length < 2 then none
+def zustaendigeAmOrt (am : Datum) (nichtStreitig vorBezirksgericht : Bool) (gerichteAmOrt : List Nat) (p : Person122) : Option (List Nat) :=
+  if Datum.lt am ⟨1983, 5, 1⟩ || !nichtStreitig || !vorBezirksgericht || gerichteAmOrt.length < 2 then none
   else
     let vorrang := p.wohnsitz.toList ++ p.gewoehnlicherAufenthalt.toList
     some (if !vorrang.isEmpty then vorrang.eraseDups
@@ -109,17 +110,18 @@ def zustaendigeAmOrt (am : Datum) (nichtStreitig : Bool) (gerichteAmOrt : List N
 
 /-- Wohnsitz und gewöhnlicher Aufenthalt gehen dem bloßen Aufenthalt vor; der Aufenthalt entscheidet, wenn beides fehlt. -/
 theorem jn122_wohnsitz_vor_aufenthalt :
-    zustaendigeAmOrt ⟨2026, 1, 1⟩ true [1, 2, 3] ⟨some 1, none, some 2⟩ = some [1] ∧
-      zustaendigeAmOrt ⟨2026, 1, 1⟩ true [1, 2, 3] ⟨none, some 2, some 3⟩ = some [2] ∧
-      zustaendigeAmOrt ⟨2026, 1, 1⟩ true [1, 2, 3] ⟨some 1, some 1, none⟩ = some [1] ∧
-      zustaendigeAmOrt ⟨2026, 1, 1⟩ true [1, 2, 3] ⟨some 1, some 2, none⟩ = some [1, 2] ∧
-      zustaendigeAmOrt ⟨2026, 1, 1⟩ true [1, 2, 3] ⟨none, none, some 3⟩ = some [3] := by decide
+    zustaendigeAmOrt ⟨2026, 1, 1⟩ true true [1, 2, 3] ⟨some 1, none, some 2⟩ = some [1] ∧
+      zustaendigeAmOrt ⟨2026, 1, 1⟩ true true [1, 2, 3] ⟨none, some 2, some 3⟩ = some [2] ∧
+      zustaendigeAmOrt ⟨2026, 1, 1⟩ true true [1, 2, 3] ⟨some 1, some 1, none⟩ = some [1] ∧
+      zustaendigeAmOrt ⟨2026, 1, 1⟩ true true [1, 2, 3] ⟨some 1, some 2, none⟩ = some [1, 2] ∧
+      zustaendigeAmOrt ⟨2026, 1, 1⟩ true true [1, 2, 3] ⟨none, none, some 3⟩ = some [3] := by decide
 
-/-- Ohne Wohnsitz und Aufenthalt freie Wahl; in Streitsachen oder bei nur einem Gericht greift § 122 nicht. -/
+/-- Ohne Wohnsitz und Aufenthalt freie Wahl; in Streitsachen, in Sachen vor dem Gerichtshof oder bei nur einem Gericht greift § 122 nicht. -/
 theorem jn122_freie_wahl :
-    zustaendigeAmOrt ⟨2026, 1, 1⟩ true [1, 2, 3] ⟨none, none, none⟩ = some [1, 2, 3] ∧ zustaendigeAmOrt ⟨2026, 1, 1⟩ false [1, 2, 3] ⟨none, none, none⟩ = none ∧
-      zustaendigeAmOrt ⟨2026, 1, 1⟩ true [1] ⟨none, none, none⟩ = none ∧
-      zustaendigeAmOrt ⟨1983, 4, 30⟩ true [1, 2] ⟨some 1, none, none⟩ = none ∧
-      zustaendigeAmOrt ⟨1983, 5, 1⟩ true [1, 2] ⟨some 1, none, none⟩ = some [1] := by decide
+    zustaendigeAmOrt ⟨2026, 1, 1⟩ true true [1, 2, 3] ⟨none, none, none⟩ = some [1, 2, 3] ∧ zustaendigeAmOrt ⟨2026, 1, 1⟩ false true [1, 2, 3] ⟨none, none, none⟩ = none ∧
+      zustaendigeAmOrt ⟨2026, 1, 1⟩ true false [1, 2, 3] ⟨some 1, none, none⟩ = none ∧
+      zustaendigeAmOrt ⟨2026, 1, 1⟩ true true [1] ⟨none, none, none⟩ = none ∧
+      zustaendigeAmOrt ⟨1983, 4, 30⟩ true true [1, 2] ⟨some 1, none, none⟩ = none ∧
+      zustaendigeAmOrt ⟨1983, 5, 1⟩ true true [1, 2] ⟨some 1, none, none⟩ = some [1] := by decide
 
 end AustrianLawLean.JN.BeglaubigungBezirksgericht

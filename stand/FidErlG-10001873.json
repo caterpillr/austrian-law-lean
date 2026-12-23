@@ -1,0 +1,56 @@
+{
+  "gesetzesnummer": "10001873",
+  "indizes": [
+    "20/04 Erbrecht einschließlich Anerbenrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "FidErlG",
+      "gesetzesnummer": "10001873",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12024613",
+      "dateien": [
+        "AustrianLawLean/JN/Fideikommiss.lean"
+      ],
+      "ausser_kraft": "1999-12-31",
+      "notiz": "Erlöschensgesetz, außer Kraft durch 1. BRBG; nur für Sachverhalte vor 2000"
+    },
+    {
+      "kurz": "FidErlG",
+      "gesetzesnummer": "10001873",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12024633",
+      "dateien": [
+        "AustrianLawLean/JN/Fideikommiss.lean"
+      ],
+      "ausser_kraft": "1999-12-31",
+      "notiz": "Erlöschensgesetz, außer Kraft durch 1. BRBG; nur für Sachverhalte vor 2000"
+    },
+    {
+      "kurz": "FidErlG",
+      "gesetzesnummer": "10001873",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR12024634",
+      "dateien": [
+        "AustrianLawLean/JN/Fideikommiss.lean"
+      ],
+      "ausser_kraft": "1999-12-31",
+      "notiz": "Erlöschensgesetz, außer Kraft durch 1. BRBG; nur für Sachverhalte vor 2000"
+    },
+    {
+      "kurz": "FidErlG",
+      "gesetzesnummer": "10001873",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12024648",
+      "dateien": [
+        "AustrianLawLean/JN/Fideikommiss.lean"
+      ],
+      "ausser_kraft": "1999-12-31",
+      "notiz": "Erlöschensgesetz, außer Kraft durch 1. BRBG; nur für Sachverhalte vor 2000"
+    }
+  ]
+}

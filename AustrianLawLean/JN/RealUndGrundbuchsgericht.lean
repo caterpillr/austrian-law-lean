@@ -7,7 +7,8 @@ Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, JN (Gesetzesnum
 Vorfassungen des § 118, gelesen und verglichen: die Dokumente `NOR40105035` und `NOR12020915`. Seit 1. Mai 2022 gilt für § 118 das Dokument `NOR40243726`;
 davor galten die Fassungen von 1. April 2009 bis 30. April 2022 und die von 1. März 1993 bis 31. März 2009.
 
-Verwandt: GBG 1955 (Gesetzesnummer `10001941`): §§ 59 und 60.
+Verwandt: GBG 1955 (Gesetzesnummer `10001941`): §§ 59, 60 und § 139 (`NOR12025654`). Zum Grazer Namen: § 1 der Bezirksgerichte-Verordnung Steiermark 2015 und
+§ 2a des Gesetzes über den Übergang der Zivil- und Strafsachen bei Auflassung von Bezirksgerichten.
 
 Zitate:
 * **§ 117 JN:** „Die Vornahme aller Realakte, als insbesondere eines Augenscheines und Sachverständigenbefundes, einer Inventur, Schätzung, Feilbietung, Einführung eines Verwalters kommt, soferne nicht bezüglich einzelner Akte oder bestimmter Verfahren etwas anderes angeordnet ist, dem Bezirksgerichte zu, in dessen Sprengel sich die Sache befindet.“
@@ -23,22 +24,25 @@ Zitate:
   * § 118 Z 2 lit g: „das Bezirksgericht Innere Stadt Wien für Wien, Niederösterreich und Burgenland;“
   * § 118 Z 3: „bei unbeweglichen Sachen, die Gegenstand der Eisenbahnbücher sind, das Bezirksgericht am Sitze des Gerichtshofes, der nach den besonderen Vorschriften zur Anlegung und Führung der Eisenbahnbücher zuständig war, in Wien das Bezirksgericht Innere Stadt Wien, in Graz das Bezirksgericht Graz-Ost I;“
   * § 118 Z 4: „bei anderen unbeweglichen Sachen das Bezirksgericht, in dessen Sprengel die unbeweglichen Sachen ganz oder mit ihren Hauptbestandteilen liegen.“
+* **§ 139 GBG 1955:** „Soweit in anderen Bundesgesetzen die durch dieses Bundesgesetz aufgehobenen Vorschriften zitiert sind, treten an deren Stelle die entsprechenden Bestimmungen dieses Bundesgesetzes.“
 * **§ 119 JN:**
   * § 119 Satz 1: „Die gerichtliche Aufkündigung einer Hypothekarforderung (§.“
   * § 119 Satz 2: „59 allgemeines Grundbuchsgesetz) hat stets bei dem Grundbuchsgerichte zu erfolgen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Seit wann.** § 117 in dieser Fassung seit 1920 (StGBl. Nr. 116/1920), § 119 seit 1898, § 118 seit 1. Mai 2022 (Stichtag § 123 Abs 2 Z 1 JN). Die Vorfassungen des
-§ 118 führen die Landtafel als Z 1 und das Bezirksgericht Graz-Ost I erst seit 1. April 2009 (davor ‚Bezirksgericht für Zivilrechtssachen Graz I‘).
-Vor dem 1. März 1993 wurde kein Stand gelesen.
+**Seit wann.** § 117 in dieser Fassung seit 1920 (StGBl. Nr. 116/1920), § 119 seit 1898, § 118 seit 1. Mai 2022 (Stichtag § 123 Abs 2 Z 1 JN).
+Vor dem 1. März 1993 wurde kein Stand gelesen. **Grazer Namen:** § 118 nennt bis heute ein ‚Bezirksgericht Graz-Ost I‘, das es nicht gibt: Die
+Bezirksgerichte-Verordnung Steiermark 2015 führt ‚Graz-Ost‘ (Umbenennung mit 1. Jänner 2007). Die Vorfassung von 1993 bis 2009 nennt
+‚Bezirksgericht für Zivilrechtssachen Graz I‘; nach der Anmerkung des RIS dazu hieß das Gericht seit 1971 ‚Bezirksgericht für Zivilrechtssachen
+Graz‘. ‚Graz-Ost I‘ ist ein möglicher Schreibfehler des Textes (nicht am PDF des Bundesgesetzblatts geprüft).
 
 ## Rechtsprechung
 
 Abgefragt am 23. Dezember 2026, Justiz: § 117 (3 Treffer, alle gelesen), § 118 (1, gelesen), § 119 (0). VwGH und VfGH: nicht abgefragt.
 
 * § 117, OGH **RS0046921** (`ECLI:AT:OGH0002:1961:RS0046921`): »Realakte im Sinne des § 117 JN sind alle außerstreitigen Gerichtshandlungen, die Liegenschaften zum Gegenstand haben und auf Grund selbständiger Anträge vorzunehmen sind (vgl Fasching, Kommentar zu den Zivilprozeßgesetzen I S 553 Anmerkung 2).« Einordnung: Zur Definition der Realakte; bestimmt, wann das Modell den Sprengel nennt.
-* § 117, OGH **RS0046212** (`ECLI:AT:OGH0002:1981:RS0046212`): »Soll eine Inventur und eine Schätzung im Zuge eines anderen außerstreitigen Verfahrens vorgenommen werden, bleibt für Anordnung von Inventur und Schätzung das für dieses Verfahren zuständige Gericht zuständig.« Einordnung: Ohne selbständigen Antrag trennt das Modell Anordnung und Durchführung.
+* § 117, OGH **RS0046212** (`ECLI:AT:OGH0002:1981:RS0046212`): »Soll eine Inventur und eine Schätzung im Zuge eines anderen außerstreitigen Verfahrens vorgenommen werden, bleibt für Anordnung von Inventur und Schätzung das für dieses Verfahren zuständige Gericht zuständig.« Ebenso: »Nur für die Durchführung der Inventur und Schätzung ist das nach § 117 JN zu bestimmende Gericht zuständig, wobei gemäß § 37 Abs 2 JN im Rechtshilfeweg um Vollzug dann zu ersuchen ist, wenn eine Besichtigung durch Gerichtsorgane erforderlich.« Einordnung: Ohne selbständigen Antrag trennt das Modell Anordnung und Durchführung.
 * § 117, OGH **RS0015711** (`ECLI:AT:OGH0002:1968:RS0015711`): »Für die Verwalterbestellung nach § 836 ABGB ist das Bezirksgericht zuständig, in dessen Sprengel sich das Haus befindet.« Einordnung: Anwendungsfall der Grundregel.
 * § 118, OGH **RS0046922** (`ECLI:AT:OGH0002:1992:RS0046922`): »Das Grundbuchsverfahren ist - wie nicht zuletzt aus der Zuständigkeitsbestimmung des § 118 JN zu schließen - ein Außerstreitverfahren.« Einordnung: Einordnung des Verfahrens, für das Modell ohne Rechenregel.
 
@@ -49,8 +53,8 @@ Für eine bewegliche Sache gibt das Modell deshalb keine Antwort.
 
 ## Befunde
 
-§ 119 verweist mit ‚§. 59 allgemeines Grundbuchsgesetz‘ auf eine Bestimmung, die im heutigen GBG 1955 die bedingte Pfandrechtseintragung regelt;
-die Anmerkung der Aufkündigung einer Hypothekarforderung steht heute in § 60 GBG (Fehlerseite ‚jn-119-verweis-59-gbg‘).
+§ 119 verweist mit ‚§. 59 allgemeines Grundbuchsgesetz‘ auf das alte Grundbuchsgesetz. Nach § 139 GBG 1955 treten an die Stelle aufgehobener
+Vorschriften die entsprechenden Bestimmungen; das ist § 60 GBG (auch die Anmerkung des RIS zu § 119).
 
 ## Annahmen
 
@@ -148,8 +152,8 @@ inductive Lage118 where
 /-- Die Bezirksgerichte, die § 118 nennt. `lage`: das Sprengelgericht der Sache. -/
 inductive Buchgericht where
   | grazOstI
-  /-- Bis 31. März 2009. -/
-  | zivilrechtssachenGrazI
+  /-- Bis 31. März 2009 (Text: ‚Graz I‘; das Gericht hieß seit 1971 ‚Bezirksgericht für Zivilrechtssachen Graz‘). -/
+  | zivilrechtssachenGraz
   | innsbruck
   | klagenfurt
   | leoben
@@ -162,9 +166,9 @@ inductive Buchgericht where
   | nichtGenannt
   deriving DecidableEq, Repr
 
-/-- Der Name des Grazer Bezirksgerichts nach dem Tag (laut den Vorfassungen). -/
+/-- Das Grazer Bezirksgericht der jeweiligen Fassung des § 118: bis 31. März 2009 das für Zivilrechtssachen, danach ‚Graz-Ost I‘ (heute Graz-Ost). -/
 def grazerBezirksgericht (am : Datum) : Buchgericht :=
-  if Datum.lt am ⟨2009, 4, 1⟩ then .zivilrechtssachenGrazI else .grazOstI
+  if Datum.lt am ⟨2009, 4, 1⟩ then .zivilrechtssachenGraz else .grazOstI
 
 /-- Z 1 bis 30. April 2022: Landtafeln. Nur für Steiermark, Kärnten, Oberösterreich, Wien, Niederösterreich und Burgenland genannt. -/
 def landtafelGericht (am : Datum) : Lage118 → Buchgericht
@@ -232,7 +236,7 @@ theorem jn118_landtafel_2022 :
 
 /-- Der Grazer Name wechselt am 1. April 2009, die Lage entscheidet bei sonstigen Sachen, Eisenbahnbücher folgen dem Sitz, ohne GBG keine Antwort. -/
 theorem jn118_graz_eisenbahn_lage :
-    buchgericht118 ⟨2009, 3, 31⟩ true .eisenbahnbuchGraz .wien 1 = some .zivilrechtssachenGrazI ∧
+    buchgericht118 ⟨2009, 3, 31⟩ true .eisenbahnbuchGraz .wien 1 = some .zivilrechtssachenGraz ∧
       buchgericht118 ⟨2009, 4, 1⟩ true .eisenbahnbuchGraz .wien 1 = some .grazOstI ∧
       buchgericht118 ⟨2026, 1, 1⟩ true .eisenbahnbuchWien .tirol 1 = some .innereStadtWien ∧
       buchgericht118 ⟨2026, 1, 1⟩ true (.eisenbahnbuch 4) .tirol 1 = some (.amSitz 4) ∧
