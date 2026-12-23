@@ -1310,12 +1310,16 @@ import AustrianLawLean.FHG.Anerkennung
 import AustrianLawLean.FHG.Beitrag
 import AustrianLawLean.FHG.Pruefungen
 import AustrianLawLean.FHG.Zugang
+import AustrianLawLean.FinStrG.Anwendungsbereich
+import AustrianLawLean.FinStrG.Geltung
 import AustrianLawLean.FinStrG.Schenkungsmeldung
+import AustrianLawLean.FinStrG.Schuld
 import AustrianLawLean.FinStrG.Selbstanzeige
 import AustrianLawLean.FinStrG.Strafrahmen
 import AustrianLawLean.FinStrG.Tatbestand
 import AustrianLawLean.FinStrG.Verband
 import AustrianLawLean.FinStrG.Verjaehrung
+import AustrianLawLean.FinStrG.Versuch
 import AustrianLawLean.FinStrG.Zustaendigkeit
 import AustrianLawLean.Fischerei
 import AustrianLawLean.Fischerei.Altersgrenze
@@ -1450,6 +1454,7 @@ import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Feuerwehr
 import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.Fragen.Finanzstrafrecht
+import AustrianLawLean.Fragen.FinanzstrafrechtAllgemein
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender
 import AustrianLawLean.Fragen.FischereiSteiermark
