@@ -5,9 +5,10 @@ import AustrianLawLean.Krankenanstalten.Vergleich
 
 Keine Rechtsauskunft. Siehe README.
 
-Alle Fragen betreffen eine erwachsene Person in der allgemeinen Gebührenklasse, für deren Anstaltspflege die
+Alle Fragen betreffen eine erwachsene, selbst versicherte Person in der allgemeinen Gebührenklasse, für deren Anstaltspflege die
 Sozialversicherung oder der Gesundheitsfonds des Landes aufkommt, ohne Ausnahmegrund, soweit nichts anderes gesagt
-ist. Gemeint ist nur der Kostenbeitrag nach dem Landesgesetz, nicht die weiteren kleinen Beiträge je Tag.
+ist. Gemeint ist nur der Kostenbeitrag nach § 74 StKAG, § 52 Oö. KAG, § 62 SKAG und § 41a Tir KAG, nicht die
+weiteren kleinen Beiträge je Tag und nicht der zusätzliche Beitrag bei mitversicherten Angehörigen.
 -/
 
 namespace AustrianLawLean.Fragen.Krankenanstalten
@@ -51,8 +52,8 @@ theorem salzburg_entbindung :
 
 Nein. Unter dem 1,5-Fachen des Richtsatzes sind es 10,00 statt 13,50 Euro je Tag. -/
 theorem salzburg_geringes_einkommen :
-    SKAG.Kostenbeitrag.betrag 2026 SKAG.Kostenbeitrag.musterPflicht SKAG.Kostenbeitrag.musterAusnahmen true false 10 0
-      = .cent 10000 := by decide
+    SKAG.Kostenbeitrag.betrag 2026 SKAG.Kostenbeitrag.musterPflicht SKAG.Kostenbeitrag.musterAusnahmen
+      (SKAG.Kostenbeitrag.geringesEinkommen 140000 100000) false 10 0 = .cent 10000 := by decide
 
 /-- Frage: Steht fest, wie hoch der Kostenbeitrag 2027 in Tirol ist?
 

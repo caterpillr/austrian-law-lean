@@ -30,21 +30,25 @@ Erfasst sind Verpflegstage ab 1. Jänner 2026. Die Verlautbarung für 2026 ist f
 
 ## Rechtsprechung
 
-Zu § 62 wurde keine Entscheidung gefunden (RIS am 23. Dezember 2026: VwGH mit ‚Kostenbeitrag Krankenanstalt‘
-(20 Treffer), LVwG ebenso (49 Treffer), VfGH mit ‚Krankenanstalt Pflegegebühr‘ (11 Treffer); keiner zu § 62). Ein
-Befund der Suche, kein Beweis, dass es keine gibt.
+Keine Entscheidung zu § 62 gefunden, die hier zitiert wird (RIS am 23. Dezember 2026). Gesucht mit ‚Kostenbeitrag
+Krankenanstalt‘: VfGH (13 Treffer, 4 gelesen), Justiz (14 Treffer, 2 gelesen), VwGH (20 Treffer) und LVwG (49
+Treffer), dort die Übersichten und einzelne Texte; die Abfragen nach der Norm lieferten beim VwGH und LVwG keine
+Treffer. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Beweis, dass es keine gibt.
 
 ## Befunde
 
 * **Verringerter Beitrag bei geringem Einkommen (`verringert_unter_voll`):** 2026 und 2027 liegt er unter dem vollen
-  Beitrag; die Grenze ist „unter“, genau das Eineinhalbfache des Richtsatzes reicht nicht.
+  Beitrag.
+* **Die Einkommensgrenze (`geringesEinkommen`, Beispiele):** Genau das Eineinhalbfache des Richtsatzes reicht nicht.
 
 ## Nicht modelliert
 
+* Der weitere Kostenbeitrag bei mitversicherten Angehörigen (§ 447f Abs 7 ASVG), der neben diesen tritt.
 * § 62 Abs 1 letzter Satz: ‚Bei Mehrlingsgeburten ist bei einer im Zusammenhang mit der Geburt stehenden
   Anstaltspflege der Kostenbeitrag nur für ein Kind einzuheben.‘ Lesart: Neben der Ausnahme für unter 18-Jährige
   (Abs 6) bleibt dem Satz kein erkennbarer Anwendungsfall.
 * § 62 Abs 3 bis 5: weitere Beiträge und Datenübermittlung.
+* Aufnahme- und Entlassungstag: § 62 sagt dazu nichts; die Zahl der Tage ist Eingabe.
 * §§ 66 und 67: Gebührenrechnung und Fälligkeit, ohne Wirkung auf die Höhe.
 * § 68: Behandlungskosten statt Kostenbeitrag für manche ausländische Staatsangehörige durch Verordnung; nicht für
   Pflichtversicherte und EWR-Angehörige. Die Verordnung ist nicht geprüft.

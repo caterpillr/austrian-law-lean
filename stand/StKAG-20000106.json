@@ -15,6 +15,20 @@
       "dateien": [
         "AustrianLawLean/StKAG/Kostenbeitrag.lean"
       ]
+    },
+    {
+      "kurz": "StKAG",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "LST40025315",
+      "hash": "sha256:9beced9f9f20d8163f27b51ecc13aeedad5ffec57387beb726795882944f6cbe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StKAG/Kostenbeitrag.lean"
+      ]
     }
   ]
 }

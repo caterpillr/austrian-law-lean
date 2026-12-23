@@ -17,8 +17,8 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026 (Gesetzesnummer 20000190): �
   Rezeptgebühr nach den sozialversicherungsrechtlichen Vorschriften befreit sind“
 
 **Betrag:** 7,82 Euro ist der Ausgangsbetrag; § 41a Abs 6 passt jährlich durch Verordnung an. Für 2026 gilt die
-Verordnung LGBl. Nr. 92/2025 (§ 1: ‚13,42 Euro pro Pflegetag‘). Eine Verordnung für 2027 wurde am 23. Dezember
-2026 im RIS nicht gefunden.
+Verordnung LGBl. Nr. 92/2025 (§ 1: ‚13,42 Euro pro Pflegetag‘). Sie nennt kein Ablaufdatum; eine Verordnung
+für 2027 wurde am 23. Dezember 2026 im RIS nicht gefunden, das Modell nennt für 2027 keinen Betrag.
 
 **Offene Lesart (lit c):** ‚als solche gelten‘ kann die Gruppe abschließend bestimmen oder nur eine Vermutung
 neben anderen Fällen aufstellen. Wer von der Rezeptgebühr befreit ist, ist jedenfalls ausgenommen; ob sonst
@@ -27,13 +27,14 @@ dort `nein` ein).
 
 ## Geltungsbeginn
 
-Erfasst sind Pflegetage ab 1. Jänner 2026 (LGBl. Nr. 92/2025, § 2).
+Erfasst sind nur Pflegetage des Jahres 2026 (LGBl. Nr. 92/2025, in Kraft seit 1. Jänner 2026).
 
 ## Rechtsprechung
 
-Zu § 41a wurde keine Entscheidung gefunden (RIS am 23. Dezember 2026: VwGH mit ‚Kostenbeitrag Krankenanstalt‘
-(20 Treffer), LVwG ebenso (49 Treffer; zwei Entscheidungen des LVwG Tirol zur Einbringung nach § 43 Tir KAG, nicht
-zur Höhe), VfGH mit ‚Krankenanstalt Pflegegebühr‘ (11 Treffer)). Ein Befund der Suche, kein Beweis.
+Keine Entscheidung zu § 41a gefunden, die hier zitiert wird (RIS am 23. Dezember 2026). Gesucht mit ‚Kostenbeitrag
+Krankenanstalt‘: VfGH (13 Treffer, 4 gelesen), Justiz (14 Treffer, 2 gelesen), VwGH (20 Treffer) und LVwG (49
+Treffer), dort die Übersichten und einzelne Texte; die Abfragen nach der Norm lieferten beim VwGH und LVwG keine
+Treffer. Zwei Entscheidungen des LVwG Tirol zur Einbringung nach § 43 Tir KAG betreffen nicht die Höhe. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Beweis, dass es keine gibt.
 
 ## Befunde
 
@@ -41,9 +42,13 @@ zur Höhe), VfGH mit ‚Krankenanstalt Pflegegebühr‘ (11 Treffer)). Ein Befun
 
 ## Nicht modelliert
 
+* Der weitere Kostenbeitrag bei mitversicherten Angehörigen (§ 447f Abs 7 ASVG), der neben diesen tritt.
 * § 41a Abs 3 bis 5 und 7: weitere Beiträge, Einbringung, Vorauszahlung, Daten. Abs 5 Satz 2 (Überstellung) steht
   in der gemeinsamen Form.
-* § 43: Einbringung. § 44: Vorauszahlung bei Patienten ohne Wohnsitz in Österreich.
+* § 43: Einbringung. § 44 Abs 1 und 2: Vorauszahlung bei Patienten ohne Wohnsitz in Österreich.
+* § 44 Abs 3: Die Landesregierung kann durch Verordnung für fremde Staatsangehörige Behandlungskosten statt der
+  Kostenbeiträge vorsehen, mit Ausnahmen. **Annahme:** Keine solche Verordnung greift; sie ist nicht geprüft.
+* Aufnahme- und Entlassungstag: § 41a sagt dazu nichts; die Zahl der Tage ist Eingabe.
 * §§ 46 und 48: Abgeltung der Krankenanstalten, ohne Wirkung auf die Höhe.
 * Übrige Abschnitte: ohne Wirkung auf den Kostenbeitrag nach § 41a Abs 1.
 -/
@@ -106,7 +111,7 @@ def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (minderjaehrig : Bool) (ta
     { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := minderjaehrig,
       befreit := a.befreit }
 
-/-- 2026 kostet kein Jahr mehr als 375,76 Euro. -/
+/-- 2026 ergibt kein Aufruf mehr als 375,76 Euro. -/
 theorem hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorher c : Nat)
     (h : betrag 2026 p a m tage vorher = .cent c) : c ≤ 37576 := by
   unfold betrag Krankenanstalten.Kostenbeitrag.betrag at h
