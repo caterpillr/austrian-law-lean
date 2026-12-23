@@ -1164,7 +1164,7 @@ theorem handlung_nie_frueher (r : Regel) (k : Fristkalender) (t : Tag) :
     t ≤ ((Fristfunktion.handlung r).ende k t).frueh :=
   ende_frueh_nie_frueher r k t
 
-/-- **Der vorangehende freie Tag nach § 33 Abs 2 AVG liegt nie nach dem rechnerischen Ende.** -/
+/-- **Der vorangehende nicht freie Tag nach § 33 Abs 2 AVG liegt nie nach dem rechnerischen Ende.** -/
 theorem vorangehenderTagAvg_le (k : Fristkalender) (t : Tag) : vorangehenderTagAvg k t ≤ t :=
   rueckVerschiebeP_le _ _ _
 
@@ -1173,7 +1173,7 @@ theorem rueckwaertsBehoerde_spaet (k : Fristkalender) (t : Tag) : (Fristfunktion
   aus_spaet _ _
 
 /-- **Zurückberechnet gegenüber der Behörde, Grenztage:** Samstag (12. 6. 2027), Karfreitag (26. 3. 2027) und 24. Dezember (2027, ein Freitag)
-    sind zwischen dem vorangehenden freien Tag und dem rechnerischen Tag offen; ein Freitag, 11. 6. 2027, steht fest; unter `rueckwaerts`
+    sind zwischen dem vorangehenden nicht freien Tag und dem rechnerischen Tag offen; ein Freitag, 11. 6. 2027, steht fest; unter `rueckwaerts`
     stünde der Samstag fest. -/
 theorem rueckwaertsBehoerde_grenztage :
     Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (tagNr 2027 6 12) = .offen (tagNr 2027 6 11) (tagNr 2027 6 12) ∧
