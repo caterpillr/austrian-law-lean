@@ -1,0 +1,191 @@
+import AustrianLawLean.FinStrG.Geltung
+import AustrianLawLean.FinStrG.Strafrahmen
+
+/-!
+KOPF
+-/
+
+namespace AustrianLawLean.FinStrG.Eingangsabgaben
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
+open Geltung (seit)
+open Strafrahmen (Delikt)
+open Tatbestand (Schuldform)
+
+/-! ## Schmuggel, Zollhinterziehung und die grob fahrlässigen Taten (§§ 35, 36) -/
+
+/-- Was mit der Ware geschah. Jede Angabe ist eine Wertung nach Zollrecht. -/
+structure Zollfall where
+  /-- Die Ware ist eingangsabgabepflichtig. -/
+  eingangsabgabepflichtig : Wertung
+  /-- Die Ware ist ausgangsabgabepflichtig. -/
+  ausgangsabgabepflichtig : Wertung
+  /-- Abs 1 lit a erster Fall: vorschriftswidrig in das Zollgebiet der Union verbracht. -/
+  eingefuehrt : Wertung
+  /-- Abs 1 lit a zweiter Fall: der zollamtlichen Überwachung entzogen. -/
+  entzogen : Wertung
+  /-- Abs 1 lit b: vorschriftswidrig aus dem Zollgebiet der Union verbracht. -/
+  ausgefuehrt : Wertung
+  /-- Abs 2: Eine zollrechtliche Anzeige-, Offenlegungs- oder Wahrheitspflicht wurde verletzt. -/
+  pflichtverletzung : Wertung
+  /-- Abs 3: Die Ware wurde vorschriftswidrig im Zollgebiet der Union befördert, veredelt, gelagert, vorübergehend verwahrt, verwendet oder verwertet. -/
+  vorschriftswidrigBehandelt : Wertung
+  /-- Abs 3: Das wurde dem Zollamt vorher angezeigt. -/
+  vorherAngezeigt : Bool
+  /-- Abs 2 Satz 2, Abs 3: Eine Verkürzung von Eingangs- oder Ausgangsabgaben ist bewirkt. -/
+  verkuerzt : Wertung
+  /-- Abs 2 lit b in der Fassung ab 2027: § 26 Abs 3 Z 2 UStG 1994 (Einfuhrumsatzsteuer über das Finanzamt) zu Unrecht in Anspruch genommen. -/
+  einfuhrumsatzsteuerZuUnrecht : Wertung
+  schuld : Schuldform
+  deriving DecidableEq, Repr
+
+/-- Musterfall: Eingangsabgabepflichtige Ware wird vorsätzlich am Zoll vorbei eingeführt; eine unrichtige Erklärung gibt es nicht. -/
+def musterSchmuggel : Zollfall :=
+  { eingangsabgabepflichtig := .ja, ausgangsabgabepflichtig := .nein, eingefuehrt := .ja, entzogen := .nein, ausgefuehrt := .nein, pflichtverletzung := .nein, vorschriftswidrigBehandelt := .nein, vorherAngezeigt := false, verkuerzt := .nein,
+    einfuhrumsatzsteuerZuUnrecht := .nein, schuld := .vorsatz }
+
+/-- § 35 Abs 1: Ist die Tathandlung des Schmuggels gesetzt? Auf eine Verkürzung kommt es nicht an (OGH RS0132859). -/
+def schmuggelhandlung (f : Zollfall) : Wertung :=
+  Wertung.oder (Wertung.und f.eingangsabgabepflichtig (Wertung.oder f.eingefuehrt f.entzogen)) (Wertung.und f.ausgangsabgabepflichtig f.ausgefuehrt)
+
+/-- § 35 Abs 2: Hinterziehung unter Verletzung einer zollrechtlichen Pflicht; ab 2027 auch durch die unrechtmäßige Inanspruchnahme des § 26 Abs 3 Z 2 UStG. -/
+def erklaerungshandlung (recht : Datum) (f : Zollfall) : Wertung :=
+  Wertung.und f.pflichtverletzung (Wertung.oder f.verkuerzt (if seit .tabakprodukte2027 recht then f.einfuhrumsatzsteuerZuUnrecht else .nein))
+
+/-- § 35 Abs 3: Hinterziehung durch vorschriftswidrigen Umgang mit der Ware ohne vorherige Anzeige. -/
+def behandlungshandlung (f : Zollfall) : Wertung :=
+  Wertung.und (Wertung.und (Wertung.oder f.eingangsabgabepflichtig f.ausgangsabgabepflichtig) f.vorschriftswidrigBehandelt) (Wertung.und (Wertung.ofBool (!f.vorherAngezeigt)) f.verkuerzt)
+
+/-- Ergebnis nach §§ 35 und 36. -/
+inductive Zollvergehen where
+  /-- § 35 Abs 1. -/
+  | schmuggel
+  /-- § 35 Abs 2 und 3. -/
+  | hinterziehung
+  /-- § 36 Abs 1. -/
+  | verzollungsumgehung
+  /-- § 36 Abs 2. -/
+  | grobFahrlaessigeVerkuerzung
+  /-- Weder § 35 noch § 36; andere Tatbestände (§§ 33, 48 ff) bleiben zu prüfen. -/
+  | keines
+  /-- Nicht entschieden, oder die Fassung vor dem 1. Mai 2016 ist nicht hinterlegt. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- §§ 35, 36: Welches Vergehen liegt vor? Abs 2 greift nur, „ohne den Tatbestand des Abs. 1 zu erfüllen“. Leichte Fahrlässigkeit genügt nie. `recht` ist der Tag, dessen Fassung gilt; vor dem 1. Mai 2016 lautete § 35 Abs 1 und 3 anders: `offen`. -/
+def zollvergehen (recht : Datum) (f : Zollfall) : Zollvergehen :=
+  if !seit .zollgebiet2016 recht then .offen
+  else if f.schuld = .leichtFahrlaessig then .keines
+  else match schmuggelhandlung f with
+    | .ja => if f.schuld.istVorsatz then .schmuggel else .verzollungsumgehung
+    | .offen => .offen
+    | .nein => match Wertung.oder (erklaerungshandlung recht f) (behandlungshandlung f) with
+      | .ja => if f.schuld.istVorsatz then .hinterziehung else .grobFahrlaessigeVerkuerzung
+      | .offen => .offen
+      | .nein => .keines
+
+/-- Jeder gesetzliche Fall einmal: Einfuhr, Entziehung, Ausfuhr, falsche Erklärung, vorschriftswidrige Verwendung; mit Anzeige vorher ist Abs 3 nicht erfüllt. -/
+theorem zollvergehen_faelle :
+    let r : Datum := ⟨2026, 6, 1⟩
+    let ohne : Zollfall := { musterSchmuggel with eingefuehrt := .nein }
+    let falsch : Zollfall := { ohne with pflichtverletzung := .ja, verkuerzt := .ja }
+    let verwendet : Zollfall := { ohne with vorschriftswidrigBehandelt := .ja, verkuerzt := .ja }
+    zollvergehen r musterSchmuggel = .schmuggel ∧ zollvergehen r { ohne with entzogen := .ja } = .schmuggel ∧ zollvergehen r { ohne with ausgefuehrt := .ja } = .keines ∧
+    zollvergehen r { ohne with eingangsabgabepflichtig := .nein, ausgangsabgabepflichtig := .ja, ausgefuehrt := .ja } = .schmuggel ∧ zollvergehen r falsch = .hinterziehung ∧ zollvergehen r { falsch with verkuerzt := .nein } = .keines ∧
+    zollvergehen r verwendet = .hinterziehung ∧ zollvergehen r { verwendet with vorherAngezeigt := true } = .keines ∧ zollvergehen r { verwendet with verkuerzt := .nein } = .keines ∧ zollvergehen r { verwendet with ausgangsabgabepflichtig := .ja, eingangsabgabepflichtig := .nein } = .hinterziehung ∧
+    zollvergehen r { verwendet with eingangsabgabepflichtig := .nein } = .keines ∧ zollvergehen r { falsch with eingefuehrt := .ja } = .schmuggel ∧ zollvergehen r { musterSchmuggel with eingefuehrt := .offen } = .offen ∧ zollvergehen r { falsch with verkuerzt := .offen } = .offen := by
+  decide +kernel
+
+/-- Die Schuldform entscheidet zwischen § 35, § 36 und nichts. -/
+theorem zollvergehen_schuldformen :
+    let r : Datum := ⟨2026, 6, 1⟩
+    let falsch : Zollfall := { musterSchmuggel with eingefuehrt := .nein, pflichtverletzung := .ja, verkuerzt := .ja }
+    zollvergehen r { musterSchmuggel with schuld := .wissentlich } = .schmuggel ∧ zollvergehen r { musterSchmuggel with schuld := .grobFahrlaessig } = .verzollungsumgehung ∧ zollvergehen r { musterSchmuggel with schuld := .leichtFahrlaessig } = .keines ∧
+    zollvergehen r { falsch with schuld := .grobFahrlaessig } = .grobFahrlaessigeVerkuerzung ∧ zollvergehen r { falsch with schuld := .leichtFahrlaessig } = .keines := by
+  decide +kernel
+
+/-- Grenztage: Die Fassung gilt seit 1. Mai 2016, der neue Fall der Einfuhrumsatzsteuer ab 1. Jänner 2027. -/
+theorem zollvergehen_grenztage :
+    let eust : Zollfall := { musterSchmuggel with eingefuehrt := .nein, pflichtverletzung := .ja, einfuhrumsatzsteuerZuUnrecht := .ja }
+    zollvergehen ⟨2016, 4, 30⟩ musterSchmuggel = .offen ∧ zollvergehen ⟨2016, 5, 1⟩ musterSchmuggel = .schmuggel ∧ zollvergehen ⟨2026, 12, 31⟩ eust = .keines ∧ zollvergehen ⟨2027, 1, 1⟩ eust = .hinterziehung ∧
+    zollvergehen ⟨2027, 1, 1⟩ { eust with pflichtverletzung := .nein } = .keines := by
+  decide +kernel
+
+/-- **Befund (OGH RS0132859):** Schmuggel braucht keine Verkürzung: Ob eine bewirkt ist, ändert am Schmuggel nichts. -/
+theorem schmuggel_ohne_verkuerzung (f : Zollfall) (v : Wertung) : schmuggelhandlung { f with verkuerzt := v } = schmuggelhandlung f := rfl
+
+/-! ## Der strafbestimmende Wertbetrag (§ 35 Abs 4 und 5) -/
+
+/-- § 35 Abs 4 und § 37 Abs 2: Übersteigt der Wertbetrag 100 000 Euro (dann vier statt zwei Jahre Freiheitsstrafe)? -/
+def ueber100k (wertCent : Nat) : Bool := decide (10000000 < wertCent)
+
+/-- Das Delikt mit seinem Strafrahmen. `none`: kein Vergehen nach §§ 35, 36 oder nicht entschieden. -/
+def Zollvergehen.delikt (wertCent : Nat) : Zollvergehen → Option Delikt
+  | .schmuggel | .hinterziehung => some (.eingangsabgaben (ueber100k wertCent))
+  | .verzollungsumgehung | .grobFahrlaessigeVerkuerzung => some .grobFahrlaessigeEingangsabgaben
+  | .keines | .offen => none
+
+/-- Die Grenze auf den Cent: 100 000 Euro genau bleiben bei zwei Jahren. Bei grober Fahrlässigkeit gibt es keine Freiheitsstrafe. -/
+theorem schmuggel_strafen :
+    ((Zollvergehen.schmuggel.delikt 10000000).bind (Strafrahmen.freiheitsstrafeHoechstMonate · .gericht)) = some 24 ∧ ((Zollvergehen.hinterziehung.delikt 10000001).bind (Strafrahmen.freiheitsstrafeHoechstMonate · .gericht)) = some 48 ∧
+    ((Zollvergehen.verzollungsumgehung.delikt 10000001).bind (Strafrahmen.freiheitsstrafeHoechstMonate · .gericht)) = none ∧ (Zollvergehen.schmuggel.delikt 500000).map (Strafrahmen.geldstrafeHoechstCent · 500000) = some 1000000 ∧
+    (Zollvergehen.grobFahrlaessigeVerkuerzung.delikt 500000).map (Strafrahmen.geldstrafeHoechstCent · 500000) = some 500000 ∧ Zollvergehen.keines.delikt 500000 = none ∧ Zollvergehen.offen.delikt 500000 = none := by
+  decide
+
+/-- § 35 Abs 4 Satz 2 (auch für §§ 36, 37): Der Präferenzzoll tritt an die Stelle des Regelzolls, wenn der Beschuldigte die Voraussetzungen nachweist. -/
+def zollFuerStrafe (regelzollCent praeferenzzollCent : Nat) (voraussetzungenNachgewiesen : Bool) : Nat := if voraussetzungenNachgewiesen then praeferenzzollCent else regelzollCent
+
+/-- § 35 Abs 5 (auch für §§ 36, 37): Umsatz- und Verbrauchsteuern im Wertbetrag, in Cent. `inlandCent` ist der Betrag, der bei Entstehung der Steuerschuld im Inland anzusetzen wäre, `bescheidCent` ein durch rechtskräftigen Bescheid des zuständigen anderen
+    Mitgliedstaates nachgewiesener Betrag. Seit 20. Juli 2024 gelten die Eingangsabgaben in den Fällen des Abs 1 „jedenfalls als im Inland entstanden“ (`abs1`); ob der Nachweis dann noch hilft, ist nicht entschieden: `none`. Vor 2011 gab es Abs 5 nicht: `none`. -/
+def steuernImWertbetrag (recht : Datum) (abs1 : Bool) (inlandCent : Nat) (bescheidCent : Option Nat) : Option Nat :=
+  if !seit .novelle2011 recht then none
+  else match bescheidCent with
+    | none => some inlandCent
+    | some b => if abs1 && seit .novelle2024 recht then none else some b
+
+/-- Beispiele und Grenztage zum Wertbetrag. -/
+theorem wertbetrag_eingangsabgaben :
+    zollFuerStrafe 50000 20000 true = 20000 ∧ zollFuerStrafe 50000 20000 false = 50000 ∧ steuernImWertbetrag ⟨2010, 12, 31⟩ true 300000 none = none ∧ steuernImWertbetrag ⟨2011, 1, 1⟩ true 300000 none = some 300000 ∧
+    steuernImWertbetrag ⟨2024, 7, 19⟩ true 300000 (some 250000) = some 250000 ∧ steuernImWertbetrag ⟨2024, 7, 20⟩ true 300000 (some 250000) = none ∧ steuernImWertbetrag ⟨2024, 7, 20⟩ false 300000 (some 250000) = some 250000 ∧
+    steuernImWertbetrag ⟨2024, 7, 20⟩ true 300000 none = some 300000 := by
+  decide +kernel
+
+/-! ## Abgabenhehlerei (§ 37) -/
+
+/-- Die Vortat, aus der die Sache stammt. -/
+inductive Vortat where
+  | schmuggel
+  | verzollungsumgehung
+  | verkuerzungVerbrauchsteuern
+  | verkuerzungEingangsAusgangsabgaben
+  /-- Jede andere Tat, etwa die Hinterziehung von Umsatzsteuer im Inland. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Was der Hehler tat (§ 37 Abs 1, ebenso § 46 Abs 1). -/
+inductive Hehlerhandlung where
+  /-- lit a: gekauft. -/
+  | gekauft
+  /-- lit a: zum Pfand genommen. -/
+  | zumPfandGenommen
+  /-- lit a: sonst an sich gebracht. -/
+  | anSichGebracht
+  /-- lit a: verheimlicht. -/
+  | verheimlicht
+  /-- lit a: verhandelt. -/
+  | verhandelt
+  /-- lit b: den Täter nach der Tat unterstützt, um die Sache zu verheimlichen oder zu verhandeln. -/
+  | taeterUnterstuetzt
+  /-- Etwas anderes, etwa bloße Kenntnis. -/
+  | anderes
+  deriving DecidableEq, Repr
+
+/-- § 37 Abs 1 und 3: Abgabenhehlerei nach Vortat, Handlung und Schuld, mit dem Strafrahmen für den Verkürzungsbetrag `wertCent`. Seit 23. Juli 2019 ist nur mehr grobe Fahrlässigkeit strafbar, davor jede (Abs 3): `Hehlereiergebnis.andereFassung`. -/
+def hehlerei (v : Vortat) (h : Hehlerhandlung) (schuld : Schuldform) (wertCent : Nat) : Option Delikt :=
+  if v = .andere || h = .anderes then none
+  else if schuld.istVorsatz then some (.abgabenhehlerei (ueber100k wertCent))
+  else if schuld = .grobFahrlaessig then some .grobFahrlaessigeAbgabenhehlerei
+  else none
+
+end AustrianLawLean.FinStrG.Eingangsabgaben

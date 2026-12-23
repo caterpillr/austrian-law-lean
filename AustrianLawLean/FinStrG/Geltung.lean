@@ -16,7 +16,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 4 FinStrG `NO
   anzuwenden.“ In Kraft getreten ist es am 1. Jänner 2011.
 * **§ 265 Abs 1w:** „§ 29 in der Fassung des Bundesgesetzes BGBl. I Nr. 65/2014 ist auf Selbstanzeigen, die nach dem 30. September 2014 erstattet werden, anzuwenden.“
 
-Dieses Modul ist die gemeinsame Stelle für alle Module zum FinStrG: Fassungstage des Allgemeinen Teils, Übergangsregeln des § 265 und der Günstigkeitsvergleich. Wer eine Strafe berechnet, fragt `anzuwendendesRecht`.
+Dieses Modul ist die gemeinsame Stelle für alle Module zum FinStrG: Fassungstage der §§ 1 bis 52, Übergangsregeln des § 265 und der Günstigkeitsvergleich. Wer eine Strafe berechnet, fragt `anzuwendendesRecht`.
 
 ## Rechtsprechung
 
@@ -39,7 +39,7 @@ Abfragen am 23. Dezember 2026: ‚FinStrG § 4‘ bei OGH, VwGH und VfGH (VfGH e
 
 ## Nicht modelliert
 
-* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), die Zuständigkeitsregeln des § 265 Abs 2 bis 2g und die Fassungstage der §§ 33 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
+* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), die Zuständigkeitsregeln des § 265 Abs 2 bis 2g und die Fassungstage der §§ 53 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
 * Wann eine Tat begangen ist, die sich über mehrere Rechtslagen erstreckt.
 * Ob ein Recht in der Gesamtauswirkung günstiger ist, sowie der Fall, dass der Verfassungsgerichtshof eine Abgabenpflicht rückwirkend beseitigt.
 
@@ -54,9 +54,9 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.StGB.UebergangUrteilsregel (Recht Guenstigkeit rechtNachGuenstigkeit)
 
-/-! ## Fassungstage des Allgemeinen Teils -/
+/-! ## Fassungstage der §§ 1 bis 52 -/
 
-/-- Novellen, die §§ 1 bis 32 geändert haben und deren Tag die Module zum Allgemeinen Teil brauchen. -/
+/-- Novellen, die §§ 1 bis 52 geändert haben und deren Tag die Module brauchen. -/
 inductive Novelle where
   /-- BGBl. Nr. 681/1994: Abgaben der Europäischen Union, Zollgebiet. -/
   | eu1995
@@ -76,7 +76,7 @@ inductive Novelle where
   | bundesfinanzgericht2014
   /-- BGBl. I Nr. 118/2015: grobe Fahrlässigkeit (§ 8 Abs 3, § 9). -/
   | grobeFahrlaessigkeit2016
-  /-- BGBl. I Nr. 62/2019: grenzüberschreitender Umsatzsteuerbetrug (§ 2 Abs 1 lit d). -/
+  /-- BGBl. I Nr. 62/2019: grenzüberschreitender Umsatzsteuerbetrug (§ 2 Abs 1 lit d, § 40), höhere Freiheitsstrafen (§§ 33, 35, 37, 39), Wegfall der Gewerbsmäßigkeit (§ 38). -/
   | umsatzsteuerbetrug2019
   /-- BGBl. I Nr. 144/2001: Mindestgeldstrafe in Euro (§ 16). -/
   | euro2002
@@ -90,13 +90,35 @@ inductive Novelle where
   | verjaehrung2023
   /-- BGBl. I Nr. 105/2014: andere Ausschlüsse beim Verkürzungszuschlag (§ 30a Abs 5 und 9). -/
   | zuschlag2014
-  /-- BGBl. I Nr. 107/2024: §§ 22 Abs 3, 30a, 31 Abs 2. -/
+  /-- BGBl. I Nr. 107/2024: §§ 22 Abs 3, 30a, 31 Abs 2, 35 Abs 5, 51b. -/
   | novelle2024
-  /-- BGBl. I Nr. 98/2025: höherer Verkürzungszuschlag (§ 30a). -/
+  /-- BGBl. I Nr. 98/2025: höherer Verkürzungszuschlag (§ 30a), zu Unrecht erklärte Verluste (§§ 33, 34), § 51a. -/
   | zuschlag2026
+  /-- BGBl. I Nr. 112/2012: §§ 38, 38a, 39, 48b, 51. -/
+  | novelle2012
+  /-- BGBl. I Nr. 14/2013: Die Verkürzung ist mit Bekanntgabe des Bescheides bewirkt (§ 33 Abs 3 lit a und c). -/
+  | bescheid2013
+  /-- BGBl. I Nr. 163/2015: Beim Monopolrückfall wird nur noch die Geldstrafe geschärft (§ 47). -/
+  | rueckfall2015
+  /-- BGBl. I Nr. 163/2015: Schmuggel nach dem Zollkodex der Union (§ 35). -/
+  | zollgebiet2016
+  /-- BGBl. I Nr. 77/2016: länderbezogener Bericht (§ 49b). -/
+  | laenderbericht2016
+  /-- BGBl. I Nr. 91/2019: Aufzeichnungen nach § 18 Abs 11 und 12 UStG (§ 49d). -/
+  | plattformen2020
+  /-- BGBl. I Nr. 91/2019: EU-Meldepflichtgesetz (§ 49c). -/
+  | meldepflicht2020
+  /-- BGBl. I Nr. 227/2021: Barmittelverkehr (§ 48b). -/
+  | barmittel2021
+  /-- BGBl. I Nr. 106/2023: Aufzeichnungen der Zahlungsdienstleister (§ 49e). -/
+  | zahlungsdienstleister2024
+  /-- BGBl. I Nr. 62/2026: tabakverwandte Produkte, Waren nach dem Tabakmonopolgesetz, § 26 Abs 3 Z 2 UStG (§§ 35, 43, 44, 46). -/
+  | tabakprodukte2027
+  /-- BGBl. I Nr. 85/2008: unterlassene Schenkungsmeldung (§ 49a Abs 1 und 2). -/
+  | schenkungsmeldung2008
   deriving DecidableEq, Repr
 
-/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 32. -/
+/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 52. -/
 def Novelle.inkraft : Novelle → Datum
   | .eu1995 => ⟨1995, 1, 1⟩
   | .staatsangehoerige1999 => ⟨1999, 1, 13⟩
@@ -116,6 +138,17 @@ def Novelle.inkraft : Novelle → Datum
   | .zuschlag2014 => ⟨2014, 12, 30⟩
   | .novelle2024 => ⟨2024, 7, 20⟩
   | .zuschlag2026 => ⟨2026, 1, 1⟩
+  | .novelle2012 => ⟨2012, 12, 15⟩
+  | .bescheid2013 => ⟨2013, 1, 12⟩
+  | .rueckfall2015 => ⟨2015, 12, 29⟩
+  | .zollgebiet2016 => ⟨2016, 5, 1⟩
+  | .laenderbericht2016 => ⟨2016, 8, 2⟩
+  | .plattformen2020 => ⟨2020, 1, 1⟩
+  | .meldepflicht2020 => ⟨2020, 7, 1⟩
+  | .barmittel2021 => ⟨2021, 12, 31⟩
+  | .zahlungsdienstleister2024 => ⟨2024, 1, 1⟩
+  | .tabakprodukte2027 => ⟨2027, 1, 1⟩
+  | .schenkungsmeldung2008 => ⟨2008, 8, 1⟩
 
 /-- Gilt die Novelle am Tag `tag` schon? -/
 def seit (n : Novelle) (tag : Datum) : Bool := !Datum.lt tag n.inkraft
@@ -139,7 +172,18 @@ theorem novellen_grenztage :
     seit .verjaehrung2023 ⟨2023, 7, 22⟩ = true ∧ seit .verjaehrung2023 ⟨2023, 7, 21⟩ = false ∧
     seit .zuschlag2014 ⟨2014, 12, 30⟩ = true ∧ seit .zuschlag2014 ⟨2014, 12, 29⟩ = false ∧
     seit .novelle2024 ⟨2024, 7, 20⟩ = true ∧ seit .novelle2024 ⟨2024, 7, 19⟩ = false ∧
-    seit .zuschlag2026 ⟨2026, 1, 1⟩ = true ∧ seit .zuschlag2026 ⟨2025, 12, 31⟩ = false := by
+    seit .zuschlag2026 ⟨2026, 1, 1⟩ = true ∧ seit .zuschlag2026 ⟨2025, 12, 31⟩ = false ∧
+    seit .novelle2012 ⟨2012, 12, 15⟩ = true ∧ seit .novelle2012 ⟨2012, 12, 14⟩ = false ∧
+    seit .bescheid2013 ⟨2013, 1, 12⟩ = true ∧ seit .bescheid2013 ⟨2013, 1, 11⟩ = false ∧
+    seit .rueckfall2015 ⟨2015, 12, 29⟩ = true ∧ seit .rueckfall2015 ⟨2015, 12, 28⟩ = false ∧
+    seit .zollgebiet2016 ⟨2016, 5, 1⟩ = true ∧ seit .zollgebiet2016 ⟨2016, 4, 30⟩ = false ∧
+    seit .laenderbericht2016 ⟨2016, 8, 2⟩ = true ∧ seit .laenderbericht2016 ⟨2016, 8, 1⟩ = false ∧
+    seit .plattformen2020 ⟨2020, 1, 1⟩ = true ∧ seit .plattformen2020 ⟨2019, 12, 31⟩ = false ∧
+    seit .meldepflicht2020 ⟨2020, 7, 1⟩ = true ∧ seit .meldepflicht2020 ⟨2020, 6, 30⟩ = false ∧
+    seit .barmittel2021 ⟨2021, 12, 31⟩ = true ∧ seit .barmittel2021 ⟨2021, 12, 30⟩ = false ∧
+    seit .zahlungsdienstleister2024 ⟨2024, 1, 1⟩ = true ∧ seit .zahlungsdienstleister2024 ⟨2023, 12, 31⟩ = false ∧
+    seit .tabakprodukte2027 ⟨2027, 1, 1⟩ = true ∧ seit .tabakprodukte2027 ⟨2026, 12, 31⟩ = false ∧
+    seit .schenkungsmeldung2008 ⟨2008, 8, 1⟩ = true ∧ seit .schenkungsmeldung2008 ⟨2008, 7, 31⟩ = false := by
   decide +kernel
 
 /-! ## Fortgeltung alter Fassungen (§ 265) -/

@@ -120,6 +120,44 @@ inductive Delikt where
   | finanzordnungswidrigkeit51
   /-- § 39 Abs 3: Abgabenbetrug; `ueber500k`: strafbestimmender Wertbetrag über 500 000 Euro (Abs 3 lit b). -/
   | abgabenbetrug (ueber500k : Bool)
+  /-- § 35 Abs 4: Schmuggel und Hinterziehung von Eingangs- oder Ausgangsabgaben; `ueber100k`: strafbestimmender Wertbetrag über 100 000 Euro. -/
+  | eingangsabgaben (ueber100k : Bool)
+  /-- § 36 Abs 3: Verzollungsumgehung und grob fahrlässige Verkürzung von Eingangs- oder Ausgangsabgaben. -/
+  | grobFahrlaessigeEingangsabgaben
+  /-- § 37 Abs 2: Abgabenhehlerei; `ueber100k` wie bei § 35. -/
+  | abgabenhehlerei (ueber100k : Bool)
+  /-- § 37 Abs 3: grob fahrlässige Abgabenhehlerei. -/
+  | grobFahrlaessigeAbgabenhehlerei
+  /-- § 38a Abs 2: Begehung als Mitglied einer Bande oder unter Gewaltanwendung; `gericht`: Die Ahndung ist ausschließlich dem Gericht vorbehalten (lit a). -/
+  | bandeOderGewalt (gericht : Bool)
+  /-- § 40 Abs 2: grenzüberschreitender Umsatzsteuerbetrug. -/
+  | umsatzsteuerbetrug
+  /-- § 43 Abs 3 und 4: verbotene Herstellung von Tabakwaren, vorsätzlich oder fahrlässig. -/
+  | tabakherstellung (vorsatz : Bool)
+  /-- § 44 Abs 2: vorsätzlicher Eingriff in Monopolrechte. -/
+  | monopoleingriff
+  /-- § 45 Abs 2: grob fahrlässiger Eingriff in Monopolrechte. -/
+  | grobFahrlaessigerMonopoleingriff
+  /-- § 46 Abs 2 und 3: Monopolhehlerei, vorsätzlich oder grob fahrlässig. -/
+  | monopolhehlerei (vorsatz : Bool)
+  /-- § 48 Abs 2: Verletzung der Verschlusssicherheit, vorsätzlich oder fahrlässig. -/
+  | verschlusssicherheit (vorsatz : Bool)
+  /-- § 48a Abs 2: Herbeiführung unrichtiger Präferenznachweise, vorsätzlich oder fahrlässig. -/
+  | praeferenznachweis (vorsatz : Bool)
+  /-- § 48b Abs 2: Verletzung von Verpflichtungen im Barmittelverkehr, vorsätzlich oder fahrlässig. -/
+  | barmittel (vorsatz : Bool)
+  /-- § 49a Abs 1: unterlassene Schenkungsmeldung. -/
+  | schenkungsmeldung
+  /-- § 49a Abs 3: unterlassene Mitteilung nach § 109b EStG 1988. -/
+  | mitteilungAusland
+  /-- §§ 49b, 49c, 49d, 49e: Berichts-, Melde- und Aufzeichnungspflichten, vorsätzlich oder grob fahrlässig. -/
+  | meldepflicht (vorsatz : Bool)
+  /-- § 50 Abs 2: erschlichene Zahlungserleichterung. -/
+  | zahlungserleichterung
+  /-- § 51a Abs 2: Verfälschung elektronischer Bücher oder Aufzeichnungen durch ein Programm. -/
+  | programmverfaelschung
+  /-- § 51b Abs 2: falsche oder verfälschte Belege. -/
+  | falscheBelege
   deriving DecidableEq, Repr
 
 /-- Hängt die Strafdrohung von einem Wertbetrag ab (§ 23 Abs 4)? -/
@@ -129,6 +167,12 @@ def Delikt.wertabhaengig : Delikt → Bool
   | .finanzordnungswidrigkeit49 => true
   | .finanzordnungswidrigkeit51 => false
   | .abgabenbetrug _ => false
+  | .eingangsabgaben _ | .grobFahrlaessigeEingangsabgaben | .abgabenhehlerei _ | .grobFahrlaessigeAbgabenhehlerei => true
+  | .bandeOderGewalt gericht => !gericht
+  | .monopoleingriff | .grobFahrlaessigerMonopoleingriff | .monopolhehlerei _ => true
+  | .schenkungsmeldung | .mitteilungAusland => true
+  | .umsatzsteuerbetrug | .tabakherstellung _ | .verschlusssicherheit _ | .praeferenznachweis _ | .barmittel _ => false
+  | .meldepflicht _ | .zahlungserleichterung | .programmverfaelschung | .falscheBelege => false
 
 /-! ## Der strafbestimmende Wertbetrag (§ 33 Abs 5 Satz 3) -/
 
@@ -142,7 +186,8 @@ structure Posten where
   deriving DecidableEq, Repr
 
 /-- Gehört ein Posten mit dieser Schuldform zum Wertbetrag des Delikts? Bei Hinterziehung und § 49:
-    Vorsatz; bei § 34: grobe Fahrlässigkeit (§ 34 Abs 3 mit § 33 Abs 5 Satz 3 sinngemäß). -/
+    Vorsatz; bei § 34: grobe Fahrlässigkeit (§ 34 Abs 3 mit § 33 Abs 5 Satz 3 sinngemäß). Für die anderen Delikte steht keine solche Regel im Gesetz;
+    dort ist der Wertbetrag eine Eingabe von `geldstrafeHoechstCent`, und die Postenliste bleibt leer. -/
 def Delikt.erfasst : Delikt → Schuldform → Bool
   | .hinterziehung, s => s.istVorsatz
   | .finanzordnungswidrigkeit49, s => s.istVorsatz
@@ -178,7 +223,9 @@ theorem wertbetrag_vorsatz (b : Nat) (ps : List Posten) :
 
 /-- Höchstmaß der Geldstrafe in Cent bei Verkürzungsbetrag (Wertbetrag) `w` in Cent: § 33 Abs 5 (das
     Zweifache), § 34 Abs 3 (das Einfache), § 49 Abs 2 (die Hälfte, abgerundet), § 51 Abs 2 (5 000 Euro),
-    § 39 Abs 3 (Geldstrafe neben der Freiheitsstrafe bis 1,5 bzw. 2,5 Millionen Euro). -/
+    § 39 Abs 3 (Geldstrafe neben der Freiheitsstrafe bis 1,5 bzw. 2,5 Millionen Euro). Für die übrigen Delikte ist `w` der Betrag, nach dem sich
+    die Drohung richtet: §§ 35 bis 37 der Abgabenbetrag, §§ 44 bis 46 die Bemessungsgrundlage nach § 44 Abs 2, § 49a der Wert des Vermögens oder der
+    mitzuteilende Betrag (ein Zehntel, abgerundet). -/
 def geldstrafeHoechstCent : Delikt → Nat → Nat
   | .hinterziehung, w => 2 * w
   | .grobFahrlaessigeVerkuerzung, w => w
@@ -186,6 +233,32 @@ def geldstrafeHoechstCent : Delikt → Nat → Nat
   | .finanzordnungswidrigkeit51, _ => 500000
   | .abgabenbetrug false, _ => 150000000
   | .abgabenbetrug true, _ => 250000000
+  | .eingangsabgaben _, w => 2 * w
+  | .grobFahrlaessigeEingangsabgaben, w => w
+  | .abgabenhehlerei _, w => 2 * w
+  | .grobFahrlaessigeAbgabenhehlerei, w => w
+  | .bandeOderGewalt true, _ => 150000000
+  | .bandeOderGewalt false, w => 3 * w
+  | .umsatzsteuerbetrug, _ => 250000000
+  | .tabakherstellung true, _ => 10000000
+  | .tabakherstellung false, _ => 5000000
+  | .monopoleingriff, w => w
+  | .grobFahrlaessigerMonopoleingriff, w => w / 2
+  | .monopolhehlerei true, w => w
+  | .monopolhehlerei false, w => w / 2
+  | .verschlusssicherheit true, _ => 2000000
+  | .verschlusssicherheit false, _ => 500000
+  | .praeferenznachweis true, _ => 4000000
+  | .praeferenznachweis false, _ => 400000
+  | .barmittel true, _ => 10000000
+  | .barmittel false, _ => 1000000
+  | .schenkungsmeldung, w => w / 10
+  | .mitteilungAusland, w => min (w / 10) 2000000
+  | .meldepflicht true, _ => 5000000
+  | .meldepflicht false, _ => 2500000
+  | .zahlungserleichterung, _ => 500000
+  | .programmverfaelschung, _ => 2500000
+  | .falscheBelege, _ => 10000000
 
 /-- § 16 FinStrG: Mindestgeldstrafe 20 Euro (2 000 Cent). -/
 def mindestgeldstrafeCent : Nat := 2000
@@ -319,50 +392,64 @@ theorem zusammentreffen_nie_unter_einzelnem (ds : List (Bool × Nat)) (h : Nat) 
     Zusammenhangs mit einem anderen vor das Gericht (§ 53 Abs 3 und 4), bleibt es bei höchstens drei Monaten (OGH RS0087393). Das Gericht: Hinterziehung
     bis 48 Monate (§ 33 Abs 5), Abgabenbetrug bis 60 Monate, über 500 000 Euro bis 120 Monate (§ 39 Abs 3);
     der Spruchsenat wegen des Wertbetrags höchstens 3 Monate (§ 15 Abs 3), und zwar nur bei den
-    Delikten, die eine Freiheitsstrafe androhen. `none`: keine Freiheitsstrafe möglich. -/
+    Delikten, die eine Freiheitsstrafe androhen. §§ 35 Abs 4 und 37 Abs 2: zwei Jahre, bei einem Wertbetrag über 100 000 Euro vier; § 38a Abs 2: vor Gericht
+    fünf Jahre, sonst drei Monate; § 40 Abs 2: zehn Jahre. `none`: keine Freiheitsstrafe möglich. -/
 def freiheitsstrafeHoechstMonate (d : Delikt) (o : Organ) : Option Nat :=
   match d, o with
   | .hinterziehung, .gericht => some 48
   | .hinterziehung, .spruchsenatWertbetrag => some 3
   | .abgabenbetrug false, .gericht => some 60
   | .abgabenbetrug true, .gericht => some 120
+  | .eingangsabgaben ueber, .gericht | .abgabenhehlerei ueber, .gericht => some (if ueber then 48 else 24)
+  | .eingangsabgaben _, .spruchsenatWertbetrag | .abgabenhehlerei _, .spruchsenatWertbetrag | .bandeOderGewalt false, .spruchsenatWertbetrag => some 3
+  | .bandeOderGewalt true, .gericht => some 60
+  | .umsatzsteuerbetrug, .gericht => some 120
   | _, _ => none
 
-/-- § 39 Abs 3 lit b: Mindestmaß in Monaten (ein Jahr beim Abgabenbetrug über 500 000 Euro); 0 steht
+/-- § 39 Abs 3 lit b, § 40 Abs 2: Mindestmaß in Monaten (ein Jahr beim Abgabenbetrug über 500 000 Euro und beim Umsatzsteuerbetrug); 0 steht
     sonst für „mindestens ein Tag“ (§ 15 Abs 1 Satz 1). -/
 def freiheitsstrafeMindestMonate : Delikt → Nat
-  | .abgabenbetrug true => 12
+  | .abgabenbetrug true | .umsatzsteuerbetrug => 12
   | _ => 0
+
+/-- § 15 Abs 2: Ist die Freiheitsstrafe zwingend zu verhängen, also ohne Prüfung, ob es ihrer bedarf? So bei § 38a Abs 2 lit a, § 39 und § 40. -/
+def freiheitsstrafeZwingend : Delikt → Bool
+  | .abgabenbetrug _ | .bandeOderGewalt true | .umsatzsteuerbetrug => true
+  | _ => false
 
 /-- § 15 Abs 1 bis 3: Ist eine Freiheitsstrafe von `monate` zulässig? Nicht gegen Jugendliche; nicht
     unter dem Mindestmaß; nicht über dem Höchstmaß des Organs; bei nicht zwingender Freiheitsstrafe nur,
-    wenn es ihrer bedarf (Abs 2). Abgabenbetrug droht Freiheitsstrafe zwingend an. -/
+    wenn es ihrer bedarf (Abs 2). -/
 def freiheitsstrafeZulaessig (d : Delikt) (o : Organ) (monate : Nat) (jugendlich bedarf : Bool) : Bool :=
   match freiheitsstrafeHoechstMonate d o with
   | none => false
   | some h =>
     !jugendlich && decide (freiheitsstrafeMindestMonate d ≤ monate) && decide (monate ≤ h) &&
-    (match d with | .abgabenbetrug _ => true | _ => bedarf)
+    (freiheitsstrafeZwingend d || bedarf)
 
 /-- Befund (§ 15 Abs 3): Die Finanzstrafbehörde ohne Spruchsenat und der Spruchsenat auf Antrag können nie
     eine Freiheitsstrafe verhängen. -/
 theorem freiheitsstrafe_organ (d : Delikt) (m : Nat) (j b : Bool) :
     freiheitsstrafeZulaessig d .finanzstrafbehoerde m j b = false ∧
     freiheitsstrafeZulaessig d .spruchsenatAufAntrag m j b = false := by
-  cases d <;> simp [freiheitsstrafeZulaessig, freiheitsstrafeHoechstMonate]
+  cases d with
+  | bandeOderGewalt g => cases g <;> simp [freiheitsstrafeZulaessig, freiheitsstrafeHoechstMonate]
+  | _ => simp [freiheitsstrafeZulaessig, freiheitsstrafeHoechstMonate]
 
 /-- Befund: Der Spruchsenat wegen des Wertbetrags kann nie mehr als drei Monate verhängen, das Gericht
     bei Hinterziehung bis vier Jahre. -/
 theorem spruchsenat_hoechstens_drei_monate (d : Delikt) (m : Nat) (j b : Bool)
     (h : freiheitsstrafeZulaessig d .spruchsenatWertbetrag m j b = true) : m ≤ 3 := by
-  cases d <;> simp_all [freiheitsstrafeZulaessig, freiheitsstrafeHoechstMonate]
-  all_goals omega
+  cases d with
+  | bandeOderGewalt g => cases g <;> simp_all [freiheitsstrafeZulaessig, freiheitsstrafeHoechstMonate]
+  | _ => simp_all [freiheitsstrafeZulaessig, freiheitsstrafeHoechstMonate]
 
 /-- Befund: Wer Jugendlicher ist, bekommt nie eine Freiheitsstrafe (§ 15 Abs 1 Satz 2). -/
 theorem jugendliche_nie_freiheitsstrafe (d : Delikt) (o : Organ) (m : Nat) (b : Bool) :
     freiheitsstrafeZulaessig d o m true b = false := by
   cases d with
   | abgabenbetrug u => cases u <;> cases o <;> simp [freiheitsstrafeZulaessig, freiheitsstrafeHoechstMonate]
+  | bandeOderGewalt u => cases u <;> cases o <;> simp [freiheitsstrafeZulaessig, freiheitsstrafeHoechstMonate]
   | _ => cases o <;> simp [freiheitsstrafeZulaessig, freiheitsstrafeHoechstMonate]
 
 /-- Befund (§ 15 Abs 2): Bei Abgabenhinterziehung braucht es für die Freiheitsstrafe die spezial- oder
@@ -387,10 +474,17 @@ theorem abgabenbetrug_nur_gericht (b : Bool) (o : Organ) (m : Nat) (j bd : Bool)
   cases o <;> simp_all [freiheitsstrafeZulaessig, freiheitsstrafeHoechstMonate]
   all_goals (cases b <;> simp_all)
 
+/-- §§ 38a Abs 2 lit a, 39 Abs 3 und 40 Abs 2: Höchste Freiheitsstrafe in Monaten, neben der noch eine Geldstrafe verhängt werden kann. `none`: Das Delikt kennt keine solche Grenze. -/
+def geldstrafeNebenHoechstMonate : Delikt → Option Nat
+  | .abgabenbetrug ueber500k => some (if ueber500k then 96 else 48)
+  | .bandeOderGewalt true => some 48
+  | .umsatzsteuerbetrug => some 96
+  | _ => none
+
 /-- § 39 Abs 3: Die Geldstrafe neben der Freiheitsstrafe nur, wenn diese vier Jahre (48 Monate), beim
     Abgabenbetrug über 500 000 Euro acht Jahre (96 Monate) nicht übersteigt. -/
 def abgabenbetrugGeldstrafeMoeglich (ueber500k : Bool) (freiheitsMonate : Nat) : Bool :=
-  decide (freiheitsMonate ≤ if ueber500k then 96 else 48)
+  (geldstrafeNebenHoechstMonate (.abgabenbetrug ueber500k)).any (freiheitsMonate ≤ ·)
 
 /-- Befund: Die Geldstrafe neben einer Freiheitsstrafe über vier (bzw. acht) Jahren ist nicht zulässig. -/
 theorem abgabenbetrug_geldstrafe_nur_neben_kurzer_freiheitsstrafe :
@@ -420,6 +514,42 @@ theorem rahmen_feste_werte :
     freiheitsstrafeHoechstMonate .hinterziehung .gericht = some (4 * 12) ∧ freiheitsstrafeHoechstMonate (.abgabenbetrug false) .gericht = some (5 * 12) ∧ freiheitsstrafeHoechstMonate (.abgabenbetrug true) .gericht = some (10 * 12) ∧
     freiheitsstrafeHoechstMonate .hinterziehung .spruchsenatWertbetrag = some 3 ∧ freiheitsstrafeMindestMonate .hinterziehung = 0 ∧ freiheitsstrafeMindestMonate (.abgabenbetrug true) = 12 ∧
     (Delikt.abgabenbetrug true).wertabhaengig = false ∧ wertbetrag .finanzordnungswidrigkeit51 [⟨100, .vorsatz⟩] = 0 := by
+  decide
+
+/-- Die Geldstrafdrohungen der §§ 35 bis 51b, aus dem Text: wertabhängige bei einem Betrag von 1 000 Euro, feste in Euro. -/
+theorem geldstrafen_besonderer_teil :
+    geldstrafeHoechstCent (.eingangsabgaben false) 100000 = 2000 * 100 ∧ geldstrafeHoechstCent .grobFahrlaessigeEingangsabgaben 100000 = 1000 * 100 ∧
+    geldstrafeHoechstCent (.abgabenhehlerei true) 100000 = 2000 * 100 ∧ geldstrafeHoechstCent .grobFahrlaessigeAbgabenhehlerei 100000 = 1000 * 100 ∧
+    geldstrafeHoechstCent (.bandeOderGewalt true) 100000 = 1500000 * 100 ∧ geldstrafeHoechstCent (.bandeOderGewalt false) 100000 = 3000 * 100 ∧ geldstrafeHoechstCent .umsatzsteuerbetrug 0 = 2500000 * 100 ∧
+    geldstrafeHoechstCent (.tabakherstellung true) 0 = 100000 * 100 ∧ geldstrafeHoechstCent (.tabakherstellung false) 0 = 50000 * 100 ∧
+    geldstrafeHoechstCent .monopoleingriff 100000 = 1000 * 100 ∧ geldstrafeHoechstCent .grobFahrlaessigerMonopoleingriff 100000 = 500 * 100 ∧
+    geldstrafeHoechstCent (.monopolhehlerei true) 100000 = 1000 * 100 ∧ geldstrafeHoechstCent (.monopolhehlerei false) 100000 = 500 * 100 ∧
+    geldstrafeHoechstCent (.verschlusssicherheit true) 0 = 20000 * 100 ∧ geldstrafeHoechstCent (.verschlusssicherheit false) 0 = 5000 * 100 ∧
+    geldstrafeHoechstCent (.praeferenznachweis true) 0 = 40000 * 100 ∧ geldstrafeHoechstCent (.praeferenznachweis false) 0 = 4000 * 100 ∧
+    geldstrafeHoechstCent (.barmittel true) 0 = 100000 * 100 ∧ geldstrafeHoechstCent (.barmittel false) 0 = 10000 * 100 ∧
+    geldstrafeHoechstCent .schenkungsmeldung 100000000 = 100000 * 100 ∧ geldstrafeHoechstCent .mitteilungAusland 100000000 = 20000 * 100 ∧ geldstrafeHoechstCent .mitteilungAusland 10000000 = 10000 * 100 ∧
+    geldstrafeHoechstCent (.meldepflicht true) 0 = 50000 * 100 ∧ geldstrafeHoechstCent (.meldepflicht false) 0 = 25000 * 100 ∧
+    geldstrafeHoechstCent .zahlungserleichterung 0 = 5000 * 100 ∧ geldstrafeHoechstCent .programmverfaelschung 0 = 25000 * 100 ∧ geldstrafeHoechstCent .falscheBelege 0 = 100000 * 100 := by
+  decide
+
+/-- Welche Drohungen der §§ 35 bis 51b sich nach einem Wertbetrag richten: Für sie gelten das Zehntel des § 23 Abs 4 und die Summe des § 21 Abs 2. -/
+theorem wertabhaengig_besonderer_teil :
+    ([.eingangsabgaben false, .grobFahrlaessigeEingangsabgaben, .abgabenhehlerei false, .grobFahrlaessigeAbgabenhehlerei, .bandeOderGewalt false, .monopoleingriff, .grobFahrlaessigerMonopoleingriff, .monopolhehlerei true,
+      .schenkungsmeldung, .mitteilungAusland] : List Delikt).all (·.wertabhaengig) = true ∧
+    ([.bandeOderGewalt true, .umsatzsteuerbetrug, .tabakherstellung true, .verschlusssicherheit true, .praeferenznachweis true, .barmittel true, .meldepflicht true, .zahlungserleichterung, .programmverfaelschung,
+      .falscheBelege] : List Delikt).any (·.wertabhaengig) = false := by
+  decide
+
+/-- Die Freiheitsstrafen der §§ 35, 37, 38a und 40 in Monaten; bei den grob fahrlässigen Taten und den Monopolvergehen gibt es keine. -/
+theorem freiheitsstrafen_besonderer_teil :
+    freiheitsstrafeHoechstMonate (.eingangsabgaben false) .gericht = some (2 * 12) ∧ freiheitsstrafeHoechstMonate (.eingangsabgaben true) .gericht = some (4 * 12) ∧
+    freiheitsstrafeHoechstMonate (.abgabenhehlerei false) .gericht = some (2 * 12) ∧ freiheitsstrafeHoechstMonate (.abgabenhehlerei true) .gericht = some (4 * 12) ∧
+    freiheitsstrafeHoechstMonate (.eingangsabgaben false) .spruchsenatWertbetrag = some 3 ∧ freiheitsstrafeHoechstMonate (.abgabenhehlerei false) .spruchsenatWertbetrag = some 3 ∧
+    freiheitsstrafeHoechstMonate (.bandeOderGewalt true) .gericht = some (5 * 12) ∧ freiheitsstrafeHoechstMonate (.bandeOderGewalt false) .spruchsenatWertbetrag = some 3 ∧ freiheitsstrafeHoechstMonate .umsatzsteuerbetrug .gericht = some (10 * 12) ∧
+    freiheitsstrafeMindestMonate .umsatzsteuerbetrug = 12 ∧ freiheitsstrafeMindestMonate (.bandeOderGewalt true) = 0 ∧
+    freiheitsstrafeHoechstMonate .grobFahrlaessigeEingangsabgaben .gericht = none ∧ freiheitsstrafeHoechstMonate .grobFahrlaessigeAbgabenhehlerei .gericht = none ∧ freiheitsstrafeHoechstMonate .monopoleingriff .gericht = none ∧
+    freiheitsstrafeZwingend (.bandeOderGewalt true) = true ∧ freiheitsstrafeZwingend .umsatzsteuerbetrug = true ∧ freiheitsstrafeZwingend (.bandeOderGewalt false) = false ∧ freiheitsstrafeZwingend (.eingangsabgaben true) = false ∧
+    geldstrafeNebenHoechstMonate (.bandeOderGewalt true) = some (4 * 12) ∧ geldstrafeNebenHoechstMonate .umsatzsteuerbetrug = some (8 * 12) ∧ geldstrafeNebenHoechstMonate (.bandeOderGewalt false) = none := by
   decide
 
 end AustrianLawLean.FinStrG.Strafrahmen

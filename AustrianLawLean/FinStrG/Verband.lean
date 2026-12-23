@@ -122,14 +122,21 @@ theorem verantwortlichkeit_gleich (t : VbVG.Verantwortlichkeit.Tat) :
     verantwortlichkeit { t with finanzvergehen := true } = verantwortlichkeit { t with finanzvergehen := false } := by
   rfl
 
-/-- § 28a Abs 1 und 2, § 39 Abs 3: Höchstmaß der Verbandsgeldbuße in Cent bei einfachem Verkürzungsbetrag `w`
+/-- § 28a Abs 1 („sofern in den Tatbeständen nicht anderes bestimmt wird“): Bestimmt der Tatbestand die Verbandsgeldbuße selbst? So § 38a Abs 2 lit a, § 39 Abs 3 und § 40 Abs 2. -/
+def eigeneVerbandsgeldbusse : Delikt → Bool
+  | .abgabenbetrug _ | .bandeOderGewalt true | .umsatzsteuerbetrug => true
+  | _ => false
+
+/-- § 28a Abs 1 und 2, §§ 38a Abs 2 lit a, 39 Abs 3, 40 Abs 2: Höchstmaß der Verbandsgeldbuße in Cent bei einfachem Verkürzungsbetrag `w`
     (OGH RS0134460). Abgabenbetrug: 5 bzw. 8 Millionen Euro (§ 39 Abs 3 lit a und b, „sofern in den
-    Tatbeständen nicht anderes bestimmt wird“). Sonst die angedrohte Geldstrafe; beim Gericht und wenn die
+    Tatbeständen nicht anderes bestimmt wird“). Bande oder Gewalt vor Gericht: das Dreifache des Wertbetrags; Umsatzsteuerbetrug: 8 Millionen Euro. Sonst die angedrohte Geldstrafe; beim Gericht und wenn die
     Voraussetzungen des § 15 Abs 2 vorliegen (`freiheitsstrafeGeboten`) das 1,5-fache. -/
 def verbandsgeldbusseHoechst (d : Delikt) (w : Nat) (o : Organ) (freiheitsstrafeGeboten : Bool) : Nat :=
   match d with
   | .abgabenbetrug false => 500000000
   | .abgabenbetrug true => 800000000
+  | .bandeOderGewalt true => 3 * w
+  | .umsatzsteuerbetrug => 800000000
   | _ =>
     if decide (o = .gericht) && freiheitsstrafeGeboten then geldstrafeHoechstCent d w * 3 / 2
     else geldstrafeHoechstCent d w
@@ -168,19 +175,26 @@ theorem geldbusse_nur_wenn_verantwortlich (t : VbVG.Verantwortlichkeit.Tat) (d :
 /-- Befund (§ 28a Abs 2): Vor der Finanzstrafbehörde ist die Verbandsgeldbuße höchstens so hoch wie die
     angedrohte Geldstrafe (ohne Abgabenbetrug, der nur vor Gericht verhandelt wird). -/
 theorem behoerde_nie_ueber_geldstrafe (d : Delikt) (w : Nat) (o : Organ) (g : Bool)
-    (hd : ∀ b, d ≠ .abgabenbetrug b) (ho : o ≠ .gericht) :
+    (hd : eigeneVerbandsgeldbusse d = false) (ho : o ≠ .gericht) :
     verbandsgeldbusseHoechst d w o g ≤ geldstrafeHoechstCent d w := by
   cases d with
-  | abgabenbetrug b => exact absurd rfl (hd b)
+  | abgabenbetrug b => simp [eigeneVerbandsgeldbusse] at hd
+  | umsatzsteuerbetrug => simp [eigeneVerbandsgeldbusse] at hd
+  | bandeOderGewalt b => cases b <;> simp_all [verbandsgeldbusseHoechst, eigeneVerbandsgeldbusse]
   | _ => simp [verbandsgeldbusseHoechst, ho]
 
 /-- Befund (§ 28a Abs 1): Auch vor dem Gericht ist die Verbandsgeldbuße höchstens das 1,5-fache der
     angedrohten Geldstrafe. -/
 theorem gericht_hoechstens_anderthalbfach (d : Delikt) (w : Nat) (g : Bool)
-    (hd : ∀ b, d ≠ .abgabenbetrug b) :
+    (hd : eigeneVerbandsgeldbusse d = false) :
     verbandsgeldbusseHoechst d w .gericht g ≤ geldstrafeHoechstCent d w * 3 / 2 := by
   cases d with
-  | abgabenbetrug b => exact absurd rfl (hd b)
+  | abgabenbetrug b => simp [eigeneVerbandsgeldbusse] at hd
+  | umsatzsteuerbetrug => simp [eigeneVerbandsgeldbusse] at hd
+  | bandeOderGewalt b =>
+    cases b
+    · cases g <;> simp [verbandsgeldbusseHoechst] <;> omega
+    · simp [eigeneVerbandsgeldbusse] at hd
   | _ =>
     cases g <;> simp [verbandsgeldbusseHoechst] <;> omega
 
@@ -190,6 +204,11 @@ theorem anderthalbfach_nie_milder (d : Delikt) (w : Nat) (o : Organ) :
     verbandsgeldbusseHoechst d w o false ≤ verbandsgeldbusseHoechst d w o true := by
   cases d with
   | abgabenbetrug b => cases b <;> simp [verbandsgeldbusseHoechst]
+  | umsatzsteuerbetrug => simp [verbandsgeldbusseHoechst]
+  | bandeOderGewalt b =>
+    cases b
+    · by_cases ho : o = .gericht <;> simp [verbandsgeldbusseHoechst, ho] <;> omega
+    · simp [verbandsgeldbusseHoechst]
   | _ => by_cases ho : o = .gericht <;> simp [verbandsgeldbusseHoechst, ho] <;> omega
 
 /-- Befund: Hinterziehung von 100 000 Euro (Höchstmaß 200 000 Euro): Verband beim Gericht bis 300 000
@@ -208,6 +227,12 @@ theorem abgabenbetrug_verband :
     verbandsgeldbusseHoechst (.abgabenbetrug false) 0 .gericht false = 500000000 ∧
     verbandsgeldbusseHoechst (.abgabenbetrug false) 99999999999 .gericht true = 500000000 ∧
     verbandsgeldbusseHoechst (.abgabenbetrug true) 0 .gericht false = 800000000 := by
+  decide
+
+/-- §§ 38a Abs 2 und 40 Abs 2: Bei Bande oder Gewalt vor Gericht das Dreifache des Wertbetrags, ohne Anhebung auf das 1,5-fache; bei der Finanzstrafbehörde gilt die allgemeine Regel. Umsatzsteuerbetrug: acht Millionen Euro. -/
+theorem verband_bande_und_umsatzsteuerbetrug :
+    verbandsgeldbusseHoechst (.bandeOderGewalt true) 20000000 .gericht true = 60000000 ∧ verbandsgeldbusseHoechst (.bandeOderGewalt false) 1000000 .finanzstrafbehoerde false = 3000000 ∧
+    verbandsgeldbusseHoechst .umsatzsteuerbetrug 0 .gericht true = 800000000 ∧ eigeneVerbandsgeldbusse (.abgabenbetrug false) = true ∧ eigeneVerbandsgeldbusse (.bandeOderGewalt false) = false := by
   decide
 
 /-- Befund (§ 3 Abs 3 VbVG): Mitarbeitertat ohne Organisationsmangel: Der Verband ist nicht verantwortlich;
