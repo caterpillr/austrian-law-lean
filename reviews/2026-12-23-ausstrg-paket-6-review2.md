@@ -144,3 +144,20 @@ Klasse 1: 1. Klasse 2: 4. Klasse 3: 0. Klasse 4: 3.
 8. Frage ‚kleiner Nachlass‘: Lesart als sicher dargestellt.
 
 **Urteil: nach kleinem Fix.**
+
+## Erledigung
+
+Alle acht Befunde wurden am Normtext bzw. an der Entscheidung nachgeprüft; alle tragen.
+
+1. **§ 144:** Doc-Texte sagen ‚können … vorlegen‘ (§ 3 Abs 1 GKoärG, `NOR40114186`). Die Funktion bleibt unverändert.
+2. **§ 207m Abs 1:** `verteile` und `beendigungRegistrieren` nehmen den Tag der Verteilung bzw. der Handlung im anhängigen Verfahren; Typen unverändert. Grenztage 30. Juni und 1. Juli 2018. Modulköpfe, `Geltung`, die CORRECTIONS-Zeile und der Paketbericht sind berichtigt. Die übrigen Aufrufer zu § 207m Abs 1 aus den Paketen 1 bis 4 (§§ 4, 6 Abs 2, 13, 19, 20, 82, 102 Abs 3) rechnen mit dem Tag der Verfahrenshandlung bzw. der angefochtenen Entscheidung: kein Fehler. Die §§ 116a bis 142 (Paket 5) wurden nicht geprüft.
+3. **§ 143:** `einleitung` antwortet für Todesfälle vor 2005 mit `none`.
+4. **§ 162 Satz 3:** Ergebnis `Mitteilung162`: Bekanntgabe immer, Frist nur, soweit ein Vertreter fehlt (Lesart).
+5. **§ 153 Abs 1:** Die Eingabe ist der Antrag eines dazu Berechtigten; OGH 2 Ob 21/26s (Rz 9 bis 12, Volltext gelesen) steht im Kopf. Der Feldname `Lage.fortsetzungsantrag` bleibt.
+6. **§ 152 Abs 3:** Eingabe und Ausgang `nachNotariatsordnung` entfallen (`urschriftVerwahren : Ausgang`). Fassungen von § 111 NO im Kopf: bis 31. Dezember 2005 stand in Abs 2 die Rückgabe der Urschriften an den Notar, von 1. Jänner 2006 (BGBl I 164/2005) bis 31. Juli 2026 eine Ausnahme von der Übermittlungspflicht, seit 1. August 2026 ist er aufgehoben (BGBl I 62/2026). Offen: Der Verweis geht seit 2006 ins Leere; Übergangsbestimmungen zur Änderung 2006 wurden nicht geprüft.
+7. **§§ 156, 157:** Kopf berichtigt.
+8. **Frage ‚kleiner Nachlass‘:** ‚niemand, der dazu berechtigt ist‘ und ‚nach der hier vertretenen Auslegung‘.
+
+**Mutation** (nur geänderte Definitionen, `-j 1`): `einleitung` und `beendigungRegistrieren` 19 von 19 gültigen getötet; `nachtraeglicheVertretungspflichtMitteilen` 5 von 5; `fassungAbVertreter154` 4 von 4; `unterbleiben153` 20 von 22, die zwei Überlebenden sind gleichwertig (anderer Absatz bzw. Paragraf in `Geltung.stand` mit demselben Stichtag 17. August 2015). `verteile` und `urschriftVerwahren` haben keinen gültigen Mutanten des Werkzeugs.
+
+**Nicht gelaufen:** Gate, Vollbau, Negativkontrollen.

@@ -111,6 +111,7 @@ structure Lage where
   passiven : Nat := 0
   oesterreichischesRecht : Bool := true
   vonGesetzesWegen : Bool := false
+  /-- Antrag auf Fortsetzung von jemandem, der dazu berechtigt ist (OGH 2 Ob 21/26s, `unterbleiben153`). -/
   fortsetzungsantrag : Bool := false
   glaeubigerantrag : Bool := false
   unbedingteErbantritt : Bool := false

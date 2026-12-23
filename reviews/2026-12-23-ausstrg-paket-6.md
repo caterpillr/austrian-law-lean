@@ -29,6 +29,8 @@ Alle Sätze der Module sind in `stellen.py --streng` zugeordnet oder als nicht m
 * **§ 157 Abs 3:** Keine Präklusion. Bei Schutzberechtigten ist offen, ob sie zusätzlich nicht beigezogen werden; das Pflegschaftsgericht ist zu verständigen.
 * **§ 157 Abs 2:** Das Jahr läuft nach dem Kalender ohne die erste Frist; wo das Einrechnen die Antwort ändert, `offen`.
 * **§ 162 Satz 2:** Vertreten kann nur ein Rechtsanwalt, auch unter der Grenze; über der Grenze besteht Vertretungspflicht.
+* **§ 162 Satz 3:** Bekanntgabe immer, Fristsetzung nur, soweit ein Vertreter fehlt (Lesart).
+* **§ 153 Abs 1:** Fortsetzungsantrag nur eines dazu Berechtigten (OGH 2 Ob 21/26s); wer berechtigt ist, ist nicht modelliert.
 * **§ 164:** Gleichtag von Erklärung und Feststellung oder Bindung bleibt offen.
 * **§ 154 Abs 2 Z 3:** Abrundung (Annahme); es wird nie mehr verteilt als die Aktiven (bewiesen).
 
@@ -45,7 +47,7 @@ Alle Sätze der Module sind in `stellen.py --streng` zugeordnet oder als nicht m
 | § 143 Abs 2, § 147 Abs 4, § 150, § 153, § 154 Abs 1, § 160a | Todesfälle ab 17. August 2015 | Todestag | § 207k Abs 3 |
 | §§ 145, 145a, 155, 156, 158 | Verfahren anhängig ab 1. Jänner 2017 | Anhängigkeit | § 207k Abs 1 und 2 |
 | §§ 151, 152 | ab 1. Jänner 2017 | Tag der Handlung | § 207k Abs 1 |
-| § 145a Abs 3, § 154 (2. ErwSchG) | ab 1. Juli 2018, Verfahren anhängig nach dem 30. Juni 2018 (§ 154 Abs 2 in `Geltung` erst ab 23. Mai 2019, gelesene Fassung) | Anhängigkeit | § 207m Abs 1 |
+| § 145a Abs 3, § 154 (2. ErwSchG) | ab 1. Juli 2018 in Verfahren, die nach dem 30. Juni 2018 anhängig sind oder werden, auch früher begonnenen (§ 154 Abs 2 in `Geltung` erst ab 23. Mai 2019, gelesene Fassung) | Tag der Handlung oder Verteilung | § 207m Abs 1 |
 | §§ 156, 157 Abs 3 | ab 1. August 2018 | Tag der Handlung | § 207o |
 | § 146 Abs 4 | ab 1. September 2025 | Tag der Handlung | § 207s (`NOR40271291`) |
 | § 162 | verfahrenseinleitender Antrag nach dem 30. Juni 2009 (5 000 statt 4 000 Euro) | Antragstag | BGBl. I Nr. 52/2009 Art 16 Abs 5 |
@@ -67,17 +69,17 @@ Alle Sätze der Module sind in `stellen.py --streng` zugeordnet oder als nicht m
 | `ausgang` | kleine Aktiven unterblieben ohne Angabe zu Eintragungen | Angabe verpflichtend; mit Eintragung wird abgehandelt; vor 2005 keine Antwort | §§ 153, 205 |
 | `ermaechtigung` | unabhängig vom Unterbleiben | `ermaechtigung153` setzt das Unterbleiben voraus | § 153 Abs 2 |
 | `ueberlassungAnZahlungsStatt` | ohne Datum | vor 17. August 2015 ohne Voraussetzung des österreichischen Rechts; vor 2005 keine Antwort | § 154 Abs 1 |
-| `verteile` | Kosten als ein Betrag, alle Forderungen | sechs Ränge des § 47 Abs 2 IO, nur unbestrittene oder bescheinigte Forderungen, vor 1. Juli 2018 keine Antwort | § 154 Abs 2 |
+| `verteile` | Kosten als ein Betrag, alle Forderungen | sechs Ränge des § 47 Abs 2 IO, nur unbestrittene oder bescheinigte Forderungen, Verteilung vor 1. Juli 2018 keine Antwort | § 154 Abs 2 |
 | `fristZulaessig` | ab 28 Tagen | auch angemessen | § 157 Abs 2 |
 | `bedenkzeitZulaessig` | Tageszahl bis 365 | Daten, Kalenderjahr, Grenzfälle offen | § 157 Abs 2 |
 | `folgeSaeumnis` | nur nach versäumter Frist | hängt an wirksamer Aufforderung; bei Schutzberechtigten Nichtzuziehung offen | § 157 Abs 3 |
 | `kuratorNoetig` | keine Erklärung | zusätzlich Fristen abgelaufen, noch nicht bestellt | § 157 Abs 4 |
 | `ohneRuecksichtMoeglich` | nach mehr als sechs Monaten | Frist nach § 23, ohne Hinweis offen | § 158 |
 | `spaeteErklaerung` | drei Stände | Tage der Erklärung, Feststellung und Bindung, Gleichtag offen | § 164 |
-| `einleitung` | ohne Gerichtsbarkeit; Auslandslage für jeden Todestag | Gerichtsbarkeit als Eingabe; Auslandsfall vor 17. August 2015 keine Antwort | § 143 |
+| `einleitung` | ohne Gerichtsbarkeit; Auslandslage für jeden Todestag | Gerichtsbarkeit als Eingabe; Auslandsfall vor 17. August 2015 keine Antwort, Todesfälle vor 2005 gar keine | § 143 |
 | Frage `frage_kleiner_nachlass` | unterbleibt ohne Weiteres | nur wenn nichts einzutragen ist | § 153 Abs 1 |
 
-Geänderte Signaturen: Die Funktionen zu §§ 143 bis 164 sind aus `Verlassenschaftsverfahren` in die neuen Module gewandert. `Lage` verlangt `todestag` und `eintragungNoetig`; `ausgang` liefert `Option Ausgang`. Angepasst: `Faelle/HermannsTestament`, `Fragen/Testament`, `Fragen/Notargebuehren`, `GKTG/Amtshandlungen`.
+Geänderte Signaturen: Die Funktionen zu §§ 143 bis 164 sind aus `Verlassenschaftsverfahren` in die neuen Module gewandert. `Lage` verlangt `todestag` und `eintragungNoetig`; `ausgang` liefert `Option Ausgang`. Angepasst: `Faelle/HermannsTestament`, `Fragen/Testament`, `Fragen/Notargebuehren`, `GKTG/Amtshandlungen`. Nach dem zweiten Review: `verteile` und `beendigungRegistrieren` nehmen den Tag der Verteilung bzw. Handlung (Typ unverändert); `nachtraeglicheVertretungspflichtMitteilen` liefert `Mitteilung162`; `urschriftVerwahren` hat keine Eingabe mehr, `Verwahrort` ist entfallen.
 
 ## Rechtsprechung
 

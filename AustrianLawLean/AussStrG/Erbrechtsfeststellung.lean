@@ -153,10 +153,21 @@ def muendlicheVerhandlungNoetig : Instanz → Ausgang
   | .erste => .besteht
   | _ => .offen
 
-/-- **§ 162 Satz 3:** Ergibt sich erst später, dass die Grenze überschritten wird, muss das Gericht die Parteien ohne Anwalt informieren und eine Frist setzen.
+/-- Was das Gericht nach § 162 Satz 3 tun muss. -/
+structure Mitteilung162 where
+  /-- Den Parteien bekannt geben, dass der Wert die Grenze übersteigt. -/
+  bekanntgeben : Ausgang
+  /-- Zur Bevollmächtigung eines Vertreters eine Frist setzen. -/
+  fristSetzen : Ausgang
+  deriving DecidableEq, Repr
+
+/-- **§ 162 Satz 3:** Ergibt sich erst später, dass die Grenze überschritten wird, gibt das Gericht dies den Parteien bekannt und setzt ihnen zur Bevollmächtigung eines Vertreters eine Frist.
+    Die Bekanntgabe geschieht immer. **Lesart:** Die Frist ist nur zu setzen, soweit ein Vertreter fehlt; wer schon anwaltlich vertreten ist, braucht keine Frist (der Wortlaut nennt diese Ausnahme nicht).
+    Ohne späteres Erkennen sagt Satz 3 nichts.
     * @key 20003047/p162/t1/satz3 -/
-def nachtraeglicheVertretungspflichtMitteilen (spaeterErkannt anwaltlichVertreten : Bool) : Ausgang :=
-  if spaeterErkannt && !anwaltlichVertreten then .besteht else .nichtGeregelt
+def nachtraeglicheVertretungspflichtMitteilen (spaeterErkannt anwaltlichVertreten : Bool) : Mitteilung162 :=
+  { bekanntgeben := if spaeterErkannt then .besteht else .nichtGeregelt
+    fristSetzen := if spaeterErkannt && !anwaltlichVertreten then .besteht else .nichtGeregelt }
 
 /-! ## Ruhen (§ 163) -/
 
@@ -248,8 +259,8 @@ theorem ausstr_nur_rechtsanwalt :
     handelnKann162 .revisionsrekurs false none = .ausgeschlossen ∧ handelnKann162 .revisionsrekurs false (some .notar) = .ausgeschlossen ∧
     handelnKann162 .rekurs true (some (.stelleNachAbs3 .finanzprokuratur)) = .besteht ∧ handelnKann162 .rekurs true (some .andere) = .ausgeschlossen ∧
     muendlicheVerhandlungNoetig .erste = .besteht ∧ muendlicheVerhandlungNoetig .rekurs = .offen ∧
-    nachtraeglicheVertretungspflichtMitteilen true false = .besteht ∧ nachtraeglicheVertretungspflichtMitteilen true true = .nichtGeregelt ∧
-    nachtraeglicheVertretungspflichtMitteilen false false = .nichtGeregelt := by decide
+    nachtraeglicheVertretungspflichtMitteilen true false = ⟨.besteht, .besteht⟩ ∧ nachtraeglicheVertretungspflichtMitteilen true true = ⟨.besteht, .nichtGeregelt⟩ ∧
+    nachtraeglicheVertretungspflichtMitteilen false false = ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧ nachtraeglicheVertretungspflichtMitteilen false true = ⟨.nichtGeregelt, .nichtGeregelt⟩ := by decide
 
 /-- **§ 163:** Verständigung bei Ruhen oder anderem Stillstand; Aufforderung nach Ablauf der Ruhensfrist; die Folge braucht Aufforderung und Fristversäumung, ohne Hinweis offen. -/
 theorem ausstr_ruhen163 :

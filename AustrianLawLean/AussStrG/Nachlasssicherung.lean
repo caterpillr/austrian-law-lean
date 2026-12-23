@@ -10,6 +10,8 @@ Wann die Verlassenschaft gesichert wird, was zum Begräbnis und an Dritte freige
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 147 (`NOR40173149`), § 148 (`NOR40046776`), § 149 (`NOR40046777`), § 150 (`NOR40173150`), § 151 (`NOR40173151`), § 152 (`NOR40173152`). Gilt ab: § 147 Abs 4 und § 150 für Todesfälle ab 17. August 2015; §§ 151 und 152 für Handlungen ab 1. Jänner 2017; §§ 147 Abs 1 bis 3, 148 und 149 seit 2005.
 
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, Notariatsordnung (Gesetzesnummer `10001677`): § 111 (`NOR40279845`). Die Vorbehaltsnorm des § 152 Abs 3 AußStrG, siehe Befunde.
+
 Vorfassungen, mit denen verglichen wurde: § 147 (`NOR40046775`), § 150 (`NOR40046778`), § 151 (`NOR40046779`), § 152 (`NOR40046780`).
 
 Zitate:
@@ -62,6 +64,7 @@ Nicht übernommen: RS0008136 und RS0008137 (frühere Fassung des § 147, Verstei
 ## Befunde
 
 * § 151 macht die Meinung über die Wirksamkeit für die Pflicht unerheblich; sie ist daher keine Eingabe.
+* § 152 Abs 3 verweist auf § 111 Abs 2 NO. Dort stand bis 31. Dezember 2005 (`NOR40046866`), dass die Urschriften nach der Entsiegelung dem Notar zurückzustellen sind; vom 1. Jänner 2006 (BGBl I 164/2005) bis 31. Juli 2026 (`NOR40072210`, `NOR40072211`) stand dort eine Ausnahme von der Pflicht zur Übermittlung nach Abs 1, nichts zur Verwahrung; seit 1. August 2026 ist der Absatz aufgehoben (BGBl I 62/2026, `NOR40279845`). § 111 Abs 1 NO verpflichtet den Notar weiter zur Übermittlung, Abs 3 bestimmt, dass nur verwahrte Urkunden dem Notar nicht zurückzustellen sind. Die Funktion rechnet für die heutige Rechtslage.
 
 ## Annahmen
 
@@ -221,18 +224,10 @@ def abschriftZuzustellen : Empfaenger → Ausgang
     * @key 20003047/p152/abs2/satz2 -/
 def abschriftZumAkt (beglaubigteAbschrift tagVermerkt : Bool) : Bool := beglaubigteAbschrift && tagVermerkt
 
-/-- Wo die Urschrift bleibt. -/
-inductive Verwahrort where
-  /-- Bei Gericht. -/
-  | gericht
-  /-- Die Sache richtet sich nach § 111 Abs 2 NO. -/
-  | nachNotariatsordnung
-  deriving DecidableEq, Repr
-
-/-- **§ 152 Abs 3:** Die Urschrift ist bei Gericht zu verwahren, soweit sich aus § 111 Abs 2 NO nichts anderes ergibt. Ob das der Fall ist, ist Eingabe.
-    Nach OGH RS0128313 wird die Urschrift nicht ausgefolgt.
+/-- **§ 152 Abs 3:** Ist die Urschrift bei Gericht zu verwahren? Ja. Der Vorbehalt „soweit sich aus § 111 Abs. 2 NO nichts anderes ergibt“ hat heute keinen Fall (Abs 2 ist seit 1. August 2026
+    aufgehoben, siehe Kopf) und ist deshalb keine Eingabe. Nach OGH RS0128313 wird die Urschrift nicht ausgefolgt.
     * @key 20003047/p152/abs3 -/
-def urschriftVerwahren (andersNach111NO : Bool) : Verwahrort := if andersNach111NO then .nachNotariatsordnung else .gericht
+def urschriftVerwahren : Ausgang := .besteht
 
 /-- **§ 152 Abs 4:** Ist die Behauptung einer mündlichen Erklärung des letzten Willens erledigt? Die Zeugen sind über den Inhalt und über die Umstände, von denen die Gültigkeit abhängt, zu befragen, und
     dies ist im Übernahmeprotokoll anzuführen. Ohne Behauptung sagt Abs 4 nichts (`none`). Ob die Erklärung gilt, entscheidet § 584 ABGB (Nottestament, `ABGB.TestamentForm`), nicht diese Pflicht.
@@ -294,7 +289,7 @@ theorem ausstr_uebernahme :
     protokollVollstaendig ⟨true, true⟩ .ja = .ja ∧ protokollVollstaendig ⟨false, true⟩ .ja = .nein ∧ protokollVollstaendig ⟨true, false⟩ .offen = .nein ∧
     protokollVollstaendig ⟨true, true⟩ .offen = .offen ∧ abschriftZuzustellen .partei = .besteht ∧ abschriftZuzustellen .gesetzlicherErbeNachAktenlage = .besteht ∧
     abschriftZuzustellen .andere = .nichtGeregelt ∧ abschriftZumAkt true true = true ∧ abschriftZumAkt true false = false ∧ abschriftZumAkt false true = false ∧
-    urschriftVerwahren false = .gericht ∧ urschriftVerwahren true = .nachNotariatsordnung ∧ muendlicheErklaerungErledigt true true true true = some true ∧
+    urschriftVerwahren = .besteht ∧ muendlicheErklaerungErledigt true true true true = some true ∧
     muendlicheErklaerungErledigt true false true true = some false ∧ muendlicheErklaerungErledigt true true false true = some false ∧
     muendlicheErklaerungErledigt true true true false = some false ∧ muendlicheErklaerungErledigt false true true true = none := by decide
 

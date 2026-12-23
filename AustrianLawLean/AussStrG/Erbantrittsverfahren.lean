@@ -11,7 +11,7 @@ import AustrianLawLean.ABGB.Erbantritt
 
 Kurator, Aufforderung mit Bedenkzeit, unbekannte Erben, Inhalt der Erbantrittserklärung und widersprechende Erklärungen.
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 156 (`NOR40204946`), § 157 (`NOR40204947`), § 158 (`NOR40173157`), § 159 (`NOR40046787`), § 160 (`NOR40046788`), § 160a (`NOR40173167`). Gilt ab: § 156 Abs 3 und § 157 Abs 3 seit 1. August 2018 (vertreterDurchPflegschaftsgericht und saeumnis157 ohne frühere Fassung), die übrigen Absätze je nach `AussStrG.Geltung`; § 160a für Todesfälle ab 17. August 2015; § 158 Abs 1 und 2 für Verfahren, die nach dem 31. Dezember 2016 anhängig wurden (davor nur andere Bezeichnungen).
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 156 (`NOR40204946`), § 157 (`NOR40204947`), § 158 (`NOR40173157`), § 159 (`NOR40046787`), § 160 (`NOR40046788`), § 160a (`NOR40173167`). Gilt ab: § 156 Abs 3 und § 157 Abs 3 im heutigen Wortlaut seit 1. August 2018. `vertreterDurchPflegschaftsgericht` antwortet davor nicht, obwohl die Vorfassung nur anders formuliert war (‚sonst Pflegebefohlener‘ statt ‚sonst schutzberechtigte Person‘); `saeumnis157` führt kein Datum und rechnet die heutige Rechtslage; die übrigen Absätze je nach `AussStrG.Geltung`; § 160a für Todesfälle ab 17. August 2015; § 158 Abs 1 und 2 für Verfahren, die nach dem 31. Dezember 2016 anhängig wurden (davor nur andere Bezeichnungen).
 
 Vorfassungen, mit denen verglichen wurde: § 156 (`NOR40046784`), § 156 (`NOR40173156`), § 157 (`NOR40046785`), § 158 (`NOR40046786`).
 

@@ -29,6 +29,8 @@ Abgefragt am 23. Dezember 2026, Justiz: Rechtssätze zu § 153 (11 Treffer, alle
 * § 153, OGH **RS0133187** (`ECLI:AT:OGH0002:2020:RS0133187`, 2Ob83/19y; 2020-06-29): »Ist ein geringfügiger Nachlass nicht überschuldet, ist die Bekanntgabe einer Geldforderung im Verlassenschaftsverfahren als Antrag auf Erteilung der Ermächtigung zur Übernahme von Bargeld oder Bankguthaben nach § 153 Abs 2 AußStrG zu verstehen.« Einordnung: Bekanntgabe der Forderung als Antrag (bei nicht überschuldetem geringfügigen Nachlass); nicht modelliert.
 * § 153, OGH **RS0133186** (`ECLI:AT:OGH0002:2020:RS0133186`, 2Ob83/19y; 2020-06-29): »Einem Gläubiger der Verlassenschaft kommt im Verfahren zur Erteilung einer Ermächtigung nach § 153 Abs 2 AußStrG sowohl Antrags- als auch Rekurslegitimation zu.« Einordnung: Antragsrecht des Gläubigers; nicht modelliert.
 
+* § 153 Abs 1, OGH 2 Ob 21/26s (`ECLI:AT:OGH0002:2026:0020OB00021.26S.0326.000`, 26. März 2026, Rz 9 bis 11): Wer auf sein gesetzliches Erbrecht und seinen Pflichtteil wirksam verzichtet hat und in keinem Testament zum Erben eingesetzt ist, ist nicht zum Fortsetzungsantrag berechtigt. Ob ein Vermächtnisnehmer oder Gläubiger berechtigt ist, entscheidet der OGH dort nicht (Rz 12; das Rekursgericht hatte es verneint). Einordnung: Die Eingabe ist der Antrag eines dazu Berechtigten; wer berechtigt ist, prüft das Modul nicht.
+
 Nicht übernommen: RS0000260 (Vergleiche vor dem Notar), RS0135437 (in `ZahlungsStatt`), RS0006604, RS0115929 (Einleitung bei später bekanntem Vermögen, § 179), RS0006208 (frühere Fassung), RS0131901 und RRI0000051 (§ 154, dort).
 
 ## Lesart
@@ -73,19 +75,20 @@ def wertgrenzeBis2015 : Nat := 400000
 
 /-- **§ 153 Abs 1:** Unterbleibt die Abhandlung? `todestag` bestimmt die Fassung (§ 207k Abs 3: die neue gilt, wenn der Verstorbene am 17. August 2015 oder danach gestorben ist; davor 4 000 €).
     `aktivenCent`: Wert der Aktiven ohne Abzug der Schulden (nicht über der Grenze heißt: höchstens die Grenze; nicht vorhandene Aktiven sind 0). `vonGesetzesWegen`: Tritt die Rechtsnachfolge nach dem maßgebenden Recht
-    von Gesetzes wegen ein (ErläutRV 688: fremdes Recht mit Rechtsübergang ex lege)? `eintragungNoetig`: Sind Eintragungen in öffentliche Bücher erforderlich? `fortsetzungsantrag`: Liegt ein Antrag auf Fortsetzung vor?
+    von Gesetzes wegen ein (ErläutRV 688: fremdes Recht mit Rechtsübergang ex lege)? `eintragungNoetig`: Sind Eintragungen in öffentliche Bücher erforderlich? `berechtigterFortsetzungsantrag`: Liegt ein Antrag auf Fortsetzung von jemandem vor, der dazu berechtigt ist (OGH 2 Ob 21/26s; wer das ist, prüft das Modul nicht)?
+    Der Antrag eines nicht Berechtigten ist `false`.
 
     **Lesart** (siehe Kopf): Sind Eintragungen erforderlich, unterbleibt die Abhandlung in keinem der drei Fälle. Ohne Ergebnis für Todesfälle vor 2005.
     * @key 20003047/p153/abs1/satz1
     * @key 20003047/p207k/abs3 -/
-def unterbleiben153 (todestag : Datum) (aktivenCent : Nat) (vonGesetzesWegen eintragungNoetig fortsetzungsantrag : Bool) : Option Wertung :=
+def unterbleiben153 (todestag : Datum) (aktivenCent : Nat) (vonGesetzesWegen eintragungNoetig berechtigterFortsetzungsantrag : Bool) : Option Wertung :=
   if todestag.lt Geltung.inkrafttreten then none
   else if Geltung.stand 153 1 todestag = .geltendeFassung then
-    some (if fortsetzungsantrag || eintragungNoetig then .nein
+    some (if berechtigterFortsetzungsantrag || eintragungNoetig then .nein
       else if vonGesetzesWegen || decide (aktivenCent ≤ wertgrenze) then .ja
       else .nein)
   else
-    some (if fortsetzungsantrag then .nein
+    some (if berechtigterFortsetzungsantrag then .nein
       else if aktivenCent ≤ wertgrenzeBis2015 && !eintragungNoetig then .ja else .nein)
 
 /-- **§ 153 Abs 2:** „so hat das Gericht“ die Ermächtigung zu erteilen, auf Antrag, wenn österreichisches Erbrecht anzuwenden ist (seit dem 17. August 2015) und der Anspruch des Antragstellers
@@ -104,7 +107,7 @@ def ermaechtigung153 (todestag : Datum) (unterbleibt : Wertung) (oesterreichisch
 
 /-! ## Sätze -/
 
-/-- **§ 153 Abs 1:** 5 000 Euro genügen noch (nicht „übersteigt“), ein Cent mehr nicht. Ein Fortsetzungsantrag beendet das Unterbleiben. -/
+/-- **§ 153 Abs 1:** 5 000 Euro genügen noch (nicht „übersteigt“), ein Cent mehr nicht. Der Fortsetzungsantrag eines Berechtigten beendet das Unterbleiben. -/
 theorem ausstr_unterbleiben_wertgrenze :
     unterbleiben153 ⟨2026, 1, 1⟩ 500000 false false false = some .ja ∧ unterbleiben153 ⟨2026, 1, 1⟩ 500001 false false false = some .nein ∧
     unterbleiben153 ⟨2026, 1, 1⟩ 500000 false false true = some .nein ∧ unterbleiben153 ⟨2026, 1, 1⟩ 900000 true false false = some .ja ∧

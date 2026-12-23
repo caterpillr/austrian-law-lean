@@ -9,7 +9,7 @@ import AustrianLawLean.ABGB.TestamentVermaechtnis
 
 Voraussetzungen, Verteilung in drei Rängen und Verständigung der Gläubiger bei Überschuldung.
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 154 (`NOR40214097`), § 155 (`NOR40173155`). Gilt ab: § 154 Abs 1 für Todesfälle ab 17. August 2015 (österreichisches Erbrecht), § 154 Abs 2 in der Fassung seit dem 1. Juli 2018 (`verteile`; vom 1. Juli 2018 bis 22. Mai 2019 nannte Z 2 den gerichtlichen Erwachsenenvertreter); bis 30. Juni 2018 lautete Z 2 auf den Sachwalter und die Beträge für das letzte Jahr, was nicht modelliert ist. § 155 für Verfahren, die nach dem 31. Dezember 2016 anhängig wurden, davor mit 4 000 und 20 000 Euro.
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 154 (`NOR40214097`), § 155 (`NOR40173155`). Gilt ab: § 154 Abs 1 für Todesfälle ab 17. August 2015 (österreichisches Erbrecht), § 154 Abs 2 in der Fassung seit dem 1. Juli 2018 (`verteile`, für Verteilungen ab diesem Tag in einem dann anhängigen Verfahren, auch einem früher begonnenen, § 207m Abs 1; vom 1. Juli 2018 bis 22. Mai 2019 nannte Z 2 den gerichtlichen Erwachsenenvertreter); bis 30. Juni 2018 lautete Z 2 auf den Sachwalter und die Beträge für das letzte Jahr, was nicht modelliert ist. § 155 für Verfahren, die nach dem 31. Dezember 2016 anhängig wurden, davor mit 4 000 und 20 000 Euro.
 
 Vorfassungen, mit denen verglichen wurde: § 154 (`NOR40046782`), § 154 (`NOR40118870`), § 154 (`NOR40120170`), § 154 (`NOR40173154`), § 154 (`NOR40192643`), § 155 (`NOR40046783`).
 
@@ -155,14 +155,14 @@ def verteileNeu (masse : Nat) (kosten : Massekosten) (vertreter : Nat) (forderun
 
 /-- **§ 154 Abs 2:** Die Aktiven werden in drei Rängen verteilt: Z 1 die in §§ 46 und 47 IO bezeichneten Forderungen in der dort bestimmten Rangordnung, Z 2 der gesetzliche Vertreter des Verstorbenen mit den ihm beschlussmäßig
     zuerkannten Beträgen, Z 3 alle anderen Gläubiger nach dem Verhältnis, soweit die Forderungen unbestritten oder bescheinigt sind. Gerundet wird bei Z 3 nach unten
-    (Annahme), sodass nie mehr als die Masse verteilt wird. `anhaengig`: Tag, an dem das Verfahren anhängig wurde. Ohne Ergebnis vor dem 1. Juli 2018 (§ 207m Abs 1; davor lautete Z 2 auf den Sachwalter und die
+    (Annahme), sodass nie mehr als die Masse verteilt wird. `tag`: Tag der Verteilung (Entscheidung im anhängigen Verfahren), nicht der Tag, an dem das Verfahren begann; § 207m Abs 1: „auf Verfahren anzuwenden, die nach dem 30. Juni 2018 anhängig sind oder anhängig werden“. Ohne Ergebnis für Verteilungen vor dem 1. Juli 2018 (davor lautete Z 2 auf den Sachwalter und die
     Beträge für das letzte Jahr, nicht modelliert).
     * @key 20003047/p154/abs2/satz1
     * @key 20003047/p154/abs2/z1
     * @key 20003047/p154/abs2/z2
     * @key 20003047/p154/abs2/z3 -/
-def verteile (anhaengig : Datum) (masse : Nat) (kosten : Massekosten) (vertreter : Nat) (forderungen : List Forderung) : Option Verteilung :=
-  Geltung.nurAb fassungAbVertreter154 anhaengig (verteileNeu masse kosten vertreter forderungen)
+def verteile (tag : Datum) (masse : Nat) (kosten : Massekosten) (vertreter : Nat) (forderungen : List Forderung) : Option Verteilung :=
+  Geltung.nurAb fassungAbVertreter154 tag (verteileNeu masse kosten vertreter forderungen)
 
 /-- Alles, was verteilt wird. -/
 def Verteilung.gesamt (v : Verteilung) : Nat := v.massekosten.sum + v.vertreter + v.glaeubiger.sum

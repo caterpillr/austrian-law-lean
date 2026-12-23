@@ -9,7 +9,7 @@ import AustrianLawLean.AussStrG.Geltung
 
 Einleitung von Amts wegen und auf Antrag, die richtige Stelle für Eingaben, die Todesfallaufnahme, die Erhebungen und die Sicherheit dabei.
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 143 (`NOR40173146`), § 144 (`NOR40046772`), § 145 (`NOR40173147`), § 145a (`NOR40192642`), § 146 (`NOR40271290`). Gilt ab: § 143 Abs 2, § 145, § 145a, § 146 Abs 4 je nach Übergangsregel (`AussStrG.Geltung`): § 143 Abs 2 Todesfälle ab 17. August 2015; § 145a Abs 1 und 2 für Verfahren, die nach dem 31. Dezember 2016 anhängig wurden, Abs 3 seit 1. Juli 2018; § 146 Abs 4 seit 1. September 2025 (davor die frühere Fassung).
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 143 (`NOR40173146`), § 144 (`NOR40046772`), § 145 (`NOR40173147`), § 145a (`NOR40192642`), § 146 (`NOR40271290`). Gilt ab: § 143 Abs 2, § 145, § 145a, § 146 Abs 4 je nach Übergangsregel (`AussStrG.Geltung`): § 143 Abs 2 Todesfälle ab 17. August 2015; § 145a Abs 1 und 2 für Verfahren, die nach dem 31. Dezember 2016 anhängig wurden, Abs 3 für Handlungen ab dem 1. Juli 2018 in einem dann anhängigen Verfahren, auch einem früher begonnenen (§ 207m Abs 1); § 146 Abs 4 seit 1. September 2025 (davor die frühere Fassung).
 
 Vorfassungen, mit denen verglichen wurde: § 143 (`NOR40046771`), § 145 (`NOR40046773`), § 145a (`NOR40173166`), § 146 (`NOR40046774`), § 146 (`NOR40173148`).
 
@@ -64,7 +64,7 @@ RS0107896 (Trefferliste zu § 144) betrifft den Unterhaltsvorschuss und ist nich
 
 * § 146 Abs 2: Der Relativsatz ‚die sich auf die Tätigkeit des Verstorbenen im öffentlichen Dienst beziehen‘ wird auf alle vier Gegenstände bezogen (Lesart). Gegenlesart: nur auf Schriftstücke und Akten. Gegen sie spricht, dass ohne diesen Bezug keine Dienstbehörde bestimmt ist, der zu übergeben wäre.
 * § 144 Abs 1 und Abs 2 Satz 2: Beide Sätze machen beide Stellen fristwahrend. Die richtige Stelle ändert daher nur, an wen man sich wenden soll, nicht die Rechtzeitigkeit.
-* Bei schriftlicher Abhandlungspflege ist nach § 3 Abs 1 GKoärG unmittelbar dem Gericht vorzulegen; dorthin eingebracht ist die Eingabe rechtzeitig, beim Gerichtskommissär sagt § 144 nichts.
+* Bei schriftlicher Abhandlungspflege können die Parteien nach § 3 Abs 1 GKoärG unmittelbar dem Gericht vorlegen; dorthin eingebracht ist die Eingabe rechtzeitig, beim Gerichtskommissär sagt § 144 nichts.
 
 ## Annahmen
 
@@ -78,6 +78,7 @@ RS0107896 (Trefferliste zu § 144) betrifft den Unterhaltsvorschuss und ist nich
 * @nicht-modelliert 20003047/p145/abs1/satz1: Zuweisung an den Gerichtskommissär ohne Fallunterscheidung.
 * Die Todesfallmitteilung des Standesamts und der Ablauf der Aufnahme (§ 145 im Übrigen).
 * Die Prüfung der Zuständigkeit nach der EuErbVO.
+* Todesfälle vor 2005: `einleitung` ohne Ergebnis (§ 205 Verfahren, die schon vorher anhängig waren oder hätten eingeleitet werden können, sind nicht modelliert).
 * Todesfälle vor dem 17. August 2015 im Fall des § 143 Abs 2 (alte Regel zu § 106 JN): ohne Ergebnis.
 
 Keine Rechtsauskunft. Siehe README.
@@ -125,12 +126,13 @@ def ausnahmeLage : Auslandslage → Bool
   | .sonst => false
   | _ => true
 
-/-- **§ 143:** Einleitung am Todesfall `todestag`. `bekannt`: durch öffentliche Urkunde oder sonst auf unzweifelhafte Weise. `gerichtsbarkeit`: besteht inländische Gerichtsbarkeit? Ohne Ergebnis für Todesfälle vor dem
-    17. August 2015 im Fall des Abs 2 (§ 207k Abs 3: der alte Abs 2 betraf im Ausland gelegenes bewegliches Vermögen, § 106 JN).
+/-- **§ 143:** Einleitung am Todesfall `todestag`. `bekannt`: durch öffentliche Urkunde oder sonst auf unzweifelhafte Weise. `gerichtsbarkeit`: besteht inländische Gerichtsbarkeit? Ohne Ergebnis für Todesfälle vor 2005 und, im Fall des Abs 2, vor dem
+    17. August 2015 (§ 207k Abs 3: der alte Abs 2 betraf im Ausland gelegenes bewegliches Vermögen, § 106 JN).
     * @key 20003047/p143/abs1
     * @key 20003047/p143/abs2/satz1 -/
 def einleitung (todestag : Datum) (bekannt : Bool) (gerichtsbarkeit : Wertung) (lage : Auslandslage) (antragMitBescheinigterErbenstellung : Bool) : Option Einleitung :=
-  if !bekannt then some .nochNicht
+  if todestag.lt Geltung.inkrafttreten then none
+  else if !bekannt then some .nochNicht
   else match gerichtsbarkeit with
     | .nein => some .keineGerichtsbarkeit
     | .offen => some .offen
@@ -162,7 +164,7 @@ inductive Stelle where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 144 Abs 1 und Abs 2 Satz 1:** An welche Stelle ist das Anbringen zu richten? Bei schriftlicher Abhandlungspflege nimmt Abs 1 die Eingabe aus; nach § 3 Abs 1 GKoärG ist sie dann unmittelbar dem Gericht vorzulegen.
+/-- **§ 144 Abs 1 und Abs 2 Satz 1:** An welche Stelle ist das Anbringen zu richten? Bei schriftlicher Abhandlungspflege nimmt Abs 1 die Eingabe aus; nach § 3 Abs 1 GKoärG können die Parteien sie dann unmittelbar dem Gericht vorlegen; `.gericht` ist die Antwort für diesen gewählten schriftlichen Weg.
     * @key 20003047/p144/abs1
     * @key 20003047/p144/abs2/satz1 -/
 def richtigeStelle (schriftlicheAbhandlungspflege : Bool) : Anbringen → Stelle
@@ -257,10 +259,11 @@ def registerabfrageErledigt (anhaengig : Datum) (zentralesTestamentsregister rec
   Geltung.nurAb Geltung.fassungAb145a anhaengig (zentralesTestamentsregister && rechtsanwaltsregister && dokumentiert)
 
 /-- **§ 145a Abs 3:** Ist die Beendigung zu registrieren? Wenn im Zentralen Vertretungsverzeichnis für den Verstorbenen eine Vorsorgevollmacht oder
-    Erwachsenenvertretung eingetragen ist, ob als vertretene Person oder als Vertreter. Seit dem 1. Juli 2018 (§ 207m Abs 1).
+    Erwachsenenvertretung eingetragen ist, ob als vertretene Person oder als Vertreter. `tag`: Tag der Handlung des Gerichtskommissärs im anhängigen Verfahren, nicht der Tag, an dem das Verfahren begann.
+    Nach § 207m Abs 1 gilt die Bestimmung „auf Verfahren anzuwenden, die nach dem 30. Juni 2018 anhängig sind oder anhängig werden“; ohne Ergebnis für Handlungen vor dem 1. Juli 2018.
     * @key 20003047/p145a/abs3 -/
-def beendigungRegistrieren (anhaengig : Datum) (eingetragenAlsVertretener eingetragenAlsVertreter : Bool) : Option Ausgang :=
-  Geltung.nurAb Geltung.fassungAb145a3 anhaengig (if eingetragenAlsVertretener || eingetragenAlsVertreter then .besteht else .nichtGeregelt)
+def beendigungRegistrieren (tag : Datum) (eingetragenAlsVertretener eingetragenAlsVertreter : Bool) : Option Ausgang :=
+  Geltung.nurAb Geltung.fassungAb145a3 tag (if eingetragenAlsVertretener || eingetragenAlsVertreter then .besteht else .nichtGeregelt)
 
 /-- Eine Vertrauensperson beim Öffnen. -/
 structure Vertrauensperson where
@@ -308,7 +311,7 @@ def geheimnisWahren (tag : Datum) (gesetzlicheGeheimhaltungspflicht amtsOderBeru
 
 /-! ## Sätze -/
 
-/-- **§ 143:** alle Ausgänge; ohne inländische Gerichtsbarkeit wird nicht eingeleitet, die Ausnahme braucht Antrag und bescheinigte Erbenstellung, für Todesfälle vor dem 17. August 2015 gibt es dazu keine Antwort. -/
+/-- **§ 143:** alle Ausgänge; ohne inländische Gerichtsbarkeit wird nicht eingeleitet, die Ausnahme braucht Antrag und bescheinigte Erbenstellung, für Todesfälle vor dem 17. August 2015 gibt es dazu und für Todesfälle vor 2005 überhaupt keine Antwort. -/
 theorem ausstr_einleitung_ausgaenge :
     einleitung ⟨2026, 1, 1⟩ true .ja .sonst false = some .vonAmtsWegen ∧
     einleitung ⟨2026, 1, 1⟩ false .ja .sonst true = some .nochNicht ∧
@@ -321,7 +324,10 @@ theorem ausstr_einleitung_ausgaenge :
     einleitung ⟨2026, 1, 1⟩ true .ja .inlandBeweglichArt11 true = some .aufAntrag ∧
     einleitung ⟨2015, 8, 17⟩ true .ja .ausschliesslichAusland true = some .aufAntrag ∧
     einleitung ⟨2015, 8, 16⟩ true .ja .ausschliesslichAusland true = none ∧
-    einleitung ⟨2015, 8, 16⟩ true .ja .sonst false = some .vonAmtsWegen := by decide
+    einleitung ⟨2015, 8, 16⟩ true .ja .sonst false = some .vonAmtsWegen ∧
+    einleitung ⟨2005, 1, 1⟩ true .ja .sonst false = some .vonAmtsWegen ∧
+    einleitung ⟨2004, 12, 31⟩ true .ja .sonst false = none ∧
+    einleitung ⟨2004, 12, 31⟩ false .ja .sonst false = none := by decide
 
 /-- **§ 143 Abs 2 Satz 2:** eingestellt nur, wenn beide Voraussetzungen vorliegen. -/
 theorem ausstr_einstellung_beide :

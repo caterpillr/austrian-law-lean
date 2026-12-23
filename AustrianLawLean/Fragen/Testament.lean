@@ -83,7 +83,7 @@ open AussStrG.Verlassenschaftsverfahren in
 /-- **Frage:** Mein Vater hinterlässt nur ein Konto mit 4 000 Euro. Muss ein Verlassenschaftsverfahren
     durchgeführt werden?
     **Antwort:** Nein, in der Regel nicht. Solange das Guthaben und das übrige Vermögen zusammen nicht über 5 000 Euro liegen (Schulden werden nicht abgezogen) und nichts in ein öffentliches Buch einzutragen ist, unterbleibt die Abhandlung,
-    wenn niemand die Fortsetzung beantragt (§ 153 Abs 1 AußStrG). Gehört ein Grundstück dazu, wird abgehandelt. Damit die Bank auszahlt, beantragen Sie beim Gericht die Ermächtigung, das Vermögen zu übernehmen (§ 153 Abs 2);
+    wenn niemand, der dazu berechtigt ist, die Fortsetzung beantragt (§ 153 Abs 1 AußStrG). Gehört ein Grundstück dazu, wird nach der hier vertretenen Auslegung abgehandelt. Damit die Bank auszahlt, beantragen Sie beim Gericht die Ermächtigung, das Vermögen zu übernehmen (§ 153 Abs 2);
     in OGH 2 Ob 83/19y wurde der Antrag bei der Todesfallaufnahme gestellt. Angenommen sind ein Todesfall ab dem 17. August 2015 und österreichisches Erbrecht. -/
 theorem frage_kleiner_nachlass :
     ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := false } = some .abhandlungUnterbleibt ∧
