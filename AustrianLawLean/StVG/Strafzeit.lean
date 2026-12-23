@@ -86,8 +86,8 @@ das Modell von Belang:
 
 * Die Anrechnung nach § 66 StGB (Auslieferungs- und andere Haft im Ausland) und die Frage, ob die Vorhaft schon anderweitig
   angerechnet ist; die Zusammenrechnung mehrerer Freiheitsstrafen (§ 46 Abs 5 StGB).
-* Die Entlassung auf richterliche Anordnung (§ 148 Abs 3), die Entlassung in den Stunden zwischen 18 und 8 Uhr bei kurzen Strafen
-  (§ 156 Abs 1 Satz 2), Uhrzeiten.
+* Die Entlassung auf richterliche Anordnung (§ 148 Abs 3), Uhrzeiten. Die Abweichungen für Strafzeiten bis zwei Wochen und
+  bis zu einem Monat (§ 156 Abs 1 und 2) stehen in `StVG.Entlassung`.
 * Die Anordnung des Vollzugs durch das Gericht (§ 3 Abs 1 Satz 1), Vorführung und
   Fahndung (§ 3 Abs 2 bis 3), Verfahren und Widerruf des Aufschubs bei gemeinnützigen Leistungen (§ 3a Abs 3 bis 5). Der Aufschub nach §§ 5 bis 7 steht in `StVG.Aufschub`.
 
@@ -167,7 +167,8 @@ def rueckwaerts : Nat → Tag → Tag
   | n + 1, t => if keineAmtsstunden t then rueckwaerts n (t - 1) else t
 
 /-- § 148 Abs 2 StVG: Der Entlassungstag bei einer Strafzeit, die am Tag `letzterTag` endet: dieser Tag, wenn an ihm Amtsstunden abgehalten
-    werden, sonst der letzte vorangehende Tag mit Amtsstunden (höchstens vierzehn Tage zurück). -/
+    werden, sonst der letzte vorangehende Tag mit Amtsstunden (höchstens vierzehn Tage zurück).
+    Gilt so für Strafzeiten über einem Monat; für kürzere siehe `StVG.Entlassung.entlassungVorverlegen` (§ 156 Abs 1 und 2). -/
 def entlassungstag (letzterTag : Tag) : Tag := rueckwaerts 14 letzterTag
 
 /-- Der Entlassungstag eines Vollzugs: der letzte Tag der Strafzeit ist der Vortag von `endeTag`. -/
