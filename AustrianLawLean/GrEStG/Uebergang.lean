@@ -37,7 +37,8 @@ die Verfahrensbestimmungen der §§ 10 bis 16 (Abs 2x Satz 3) an den Tag der Han
 ## Spannungen
 
 **Wortlautfragen:**
-* Abs 2x nennt nur ein Inkrafttreten (1. April 2026, verschoben auf 1. Jänner 2027), keine Anwendungsregel für §§ 10 bis 16. `verfahrensfassung` folgt der Rechtsprechung zum Verfahrensrecht (Tag der Handlung).
+* Abs 2x Satz 3 nennt für § 7 Abs 3 und §§ 10 bis 16 den 1. April 2026; verschoben (BGBl. II Nr. 75/2026 § 1) sind nur §§ 10 bis 13, 15 und 16,
+  die Aufhebung des § 7 Abs 3 wirkt seit 1. April 2026 (`Regel.jahresbetraege2026`). Abs 2x nennt für §§ 10 bis 16 nur ein Inkrafttreten, keine Anwendungsregel. `verfahrensfassung` folgt der Rechtsprechung zum Verfahrensrecht (Tag der Handlung).
 * § 15 Abs 1 in der Fassung ab 2027 verweist weiter auf die Bestätigung »gemäß § 11 Abs. 3«; in der neuen Fassung steht die Bestätigung in § 11 Abs 4 (Befund in
   `GrEStG/Selbstberechnung`).
 
@@ -59,12 +60,13 @@ Ereignisart der Steuerschuld geführt.
 
 ## Nicht modelliert
 
-* § 18 Abs 1 Satz 2 bis 4: Befreiungen anderer Gesetze, völkerrechtliche Begünstigungen und die §§ 2 und 10 des Strukturverbesserungsgesetzes: Befreiungsrecht, Paket 2.
-* § 18 Abs 2 Satz 2: Beispiele zur Anwendung des alten Rechts (GrEStG 1955, nicht gelesen).
-* § 18 Abs 2p Satz 6, 2w Satz 7 und 8: Zurechnungen innerhalb der Anteilsvereinigung (§ 1), Paket 2.
-* § 18 Abs 2g (letztmalige Anwendung des § 3 Abs 1 Z 3 auf Nachlassteilungen, wenn der Erblasser vor dem 1. August 2008 starb) und Abs 2t Z 1 (§ 18 Abs 2p vorletzter Satz ab 15. August 2018):
-  Befreiungsrecht bzw. Übergangsrecht über Übergangsrecht, Paket 2.
-* § 18 Abs 2r, 2u Satz 2, 2x Satz 1: Inkrafttreten an Kundmachungstagen, die nicht im Text stehen.
+* § 18 Abs 1 Satz 2 bis 4: Befreiungen anderer Gesetze, völkerrechtliche Begünstigungen und die §§ 2 und 10 des Strukturverbesserungsgesetzes.
+* § 18 Abs 2p Satz 6 und 2w Satz 7 (Treuhandanteile vom 31. Dezember 2015) rechnet `GrEStG/Gesellschaftsgrundstueck`, 2w Satz 8 (alter
+  Abs 2a) `GrEStG/Mehrfacherwerb`.
+* Die Voraussetzungen der früheren Befreiung des § 3 Abs 1 Z 3 (gerechnet ist nur, ob sie noch anzuwenden ist, `nachlassteilungAlt`) und
+  § 18 Abs 2t Z 1 (§ 18 Abs 2p vorletzter Satz ab 15. August 2018, Verweiskorrektur).
+* § 18 Abs 2u Satz 2, 2x Satz 1: Inkrafttreten an Kundmachungstagen, die nicht im Text stehen. Der Tag des Abs 2r (15. August 2018) stammt aus dem
+  Inkrafttretensdatum der RIS-Fassungen.
 * § 18 Abs 3 und 4, Art 79 Abs 1, Art 5 § 1 Satz 2: Verweisungen, Vollziehung, Änderungen anderer Gesetze, Verwaltungsvorbereitung.
 
 Keine Rechtsauskunft. Siehe README.
@@ -134,6 +136,9 @@ inductive Regel where
   | gemeinnuetzigkeit2016
   /-- Abs 2t Z 2: § 3 Abs 1 Z 4 idF BGBl. I Nr. 103/2019 (materiell, keine Anwendungsregel: Entstehung). -/
   | befreiungZ4ab2020
+  /-- Abs 2r: §§ 1 Abs 2a, 3 und 5, 3 Abs 1 Z 7a und 7 Abs 2 idF BGBl. I Nr. 62/2018 (materiell, keine Anwendungsregel: Entstehung; Lesart,
+      Gegenlesart Verwirklichung). Der Tag der Freigabe steht nicht im Text, das RIS führt die Fassungen ab 15. August 2018. -/
+  | jahressteuergesetz2018
   /-- Abs 2s: Finanz-Organisationsreformgesetz (nur Inkrafttreten; für die Verfahrensstellen). -/
   | organisationsreform2020
   /-- Abs 2u Satz 1: § 9 Z 2a, § 10 Abs 1a, § 11 Abs 2 idF BGBl. I Nr. 110/2023. -/
@@ -144,6 +149,12 @@ inductive Regel where
   | stiftungen2026
   /-- Abs 2x Satz 2: § 9 Z 3 idF BGBl. I Nr. 97/2025 (materiell, keine Anwendungsregel: Entstehung). -/
   | schuldner2026
+  /-- Abs 2x Satz 1: § 4 Abs 4 und § 7 Abs 2 idF BGBl. I Nr. 97/2025, „mit dem der Kundmachung folgenden Tag“; das Datum steht nicht im Text,
+      sondern als Inkrafttreten am Dokument `NOR40273537` (§ 4) im RIS. -/
+  | novelle2025
+  /-- Abs 2x Satz 3: § 7 Abs 3 idF BGBl. I Nr. 97/2025 (aufgehoben) ab 1. April 2026. Die GV-Verfahrensverordnung (BGBl. II Nr. 75/2026 § 1)
+      verschiebt nur §§ 10 bis 13, 15 und 16, nicht § 7 Abs 3. -/
+  | jahresbetraege2026
   /-- Abs 2x Satz 3 und Anm. 1: §§ 10 bis 16 idF BGBl. I Nr. 97/2025, verschoben (nur Inkrafttreten). -/
   | verfahren2027
   deriving DecidableEq, Repr
@@ -160,6 +171,7 @@ def stichtag : Regel → Datum
   | .erbschaft2008 => ⟨2008, 8, 1⟩
   | .verfahrensaenderung2011 => ⟨2011, 1, 1⟩
   | .befreiungZ7a2016 => ⟨2016, 1, 1⟩
+  | .jahressteuergesetz2018 => ⟨2018, 8, 15⟩
   | .befreiungZ4ab2020 => ⟨2020, 1, 1⟩
   | .organisationsreform2020 => ⟨2020, 7, 1⟩
   | .stiftungen2012 => ⟨2012, 1, 1⟩
@@ -174,6 +186,8 @@ def stichtag : Regel → Datum
   | .budgetbegleitgesetz2025 => ⟨2025, 7, 1⟩
   | .stiftungen2026 => ⟨2026, 1, 1⟩
   | .schuldner2026 => ⟨2026, 1, 1⟩
+  | .novelle2025 => ⟨2025, 12, 24⟩
+  | .jahresbetraege2026 => ⟨2026, 4, 1⟩
   | .verfahren2027 => ⟨2027, 1, 1⟩
 
 /-- Woran die Regel anknüpft. -/
@@ -181,11 +195,11 @@ def anknuepfung : Regel → Anknuepfung
   | .stammfassung | .selbstberechnungsbefugnis2000 | .grundstueckswert2001 | .freigrenze2002 => .verwirklichung
   | .selbstberechnung1999 | .selbstberechnungsverfahren2013 | .selbstberechnungsverfahren2015 => .selbstberechnung
   | .verfahren2002 | .schenkungsmeldegesetz2008 | .stiftungen2012 | .erklaerung2013 | .gemeinnuetzigkeit2016
-  | .abgabenaenderung2024 | .budgetbegleitgesetz2025 | .stiftungen2026 | .befreiungZ4ab2020 | .schuldner2026 => .steuerschuld
+  | .abgabenaenderung2024 | .budgetbegleitgesetz2025 | .stiftungen2026 | .befreiungZ4ab2020 | .schuldner2026 | .novelle2025 | .jahressteuergesetz2018 => .steuerschuld
   | .reform2014 | .landwirtschaft2015 => .verwirklichungOderSteuerschuld
   | .reform2016 => .verwirklichungOderTod
   | .erbschaft2008 | .befreiungZ7a2016 => .tod
-  | .verfahrensaenderung2011 | .organisationsreform2020 | .verfahren2027 => .inkrafttreten
+  | .verfahrensaenderung2011 | .organisationsreform2020 | .jahresbetraege2026 | .verfahren2027 => .inkrafttreten
 
 /-- Die Ereignistage eines Falls; `none`: nicht angegeben oder nicht eingetreten. -/
 structure Fall where
@@ -208,7 +222,7 @@ private def oder (a b : Option Bool) : Option Bool :=
 /-- Gilt die neue Regel für diesen Fall? `none`: der maßgebliche Tag fehlt. Die Übergangsregeln des § 18; weitere Stichtage
     stehen an ihrem Tatbestand (`Steuerschuld.entstehung`, `Erklaerung.erklaerungsFrist`, `Rueckabwicklung.nichtfestsetzung`). §§ 10 bis 16 über
     `verfahrensfassung`.
-    @key 10004531/p18/abs1/satz1, 10004531/p18/abs2/satz1, 10004531/p18/abs2a, 10004531/p18/abs2b, 10004531/p18/abs2c, 10004531/p18/abs2d, 10004531/p18/abs2e/satz1, 10004531/p18/abs2f/satz1, 10004531/p18/abs2f/satz3, 10004531/p18/abs2h/satz1, 10004531/p18/abs2i/satz1, 10004531/p18/abs2i/satz2, 10004531/p18/abs2l/satz2, 10004531/p18/abs2p/satz2, 10004531/p18/abs2s, 10004531/p18/abs2t, 10004531/p18/abs2j, 10004531/p18/abs2k, 10004531/p18/abs2l/satz1, 10004531/p18/abs2m/satz1, 10004531/p18/abs2n/satz1, 10004531/p18/abs2o, 10004531/p18/abs2p/satz1, 10004531/p18/abs2q, 10004531/p18/abs2u/satz1, 10004531/p18/abs2v, 10004531/p18/abs2w/satz1, 10004531/p18/abs2x/satz2, 10004531/p18/abs2x/satz3, 10004531/p18/abs2e/satz3, 10004531/p18/abs2f/satz2, 10004531/p18/abs2h/satz2, 10004531/p18/abs2w/satz2 -/
+    @key 10004531/p18/abs1/satz1, 10004531/p18/abs2/satz1, 10004531/p18/abs2a, 10004531/p18/abs2b, 10004531/p18/abs2c, 10004531/p18/abs2d, 10004531/p18/abs2e/satz1, 10004531/p18/abs2f/satz1, 10004531/p18/abs2f/satz3, 10004531/p18/abs2h/satz1, 10004531/p18/abs2r, 10004531/p18/abs2i/satz1, 10004531/p18/abs2i/satz2, 10004531/p18/abs2l/satz2, 10004531/p18/abs2p/satz2, 10004531/p18/abs2s, 10004531/p18/abs2t/satz1, 10004531/p18/abs2t/z2, 10004531/p18/abs2j, 10004531/p18/abs2k, 10004531/p18/abs2l/satz1, 10004531/p18/abs2m/satz1, 10004531/p18/abs2n/satz1, 10004531/p18/abs2o, 10004531/p18/abs2p/satz1, 10004531/p18/abs2q, 10004531/p18/abs2u/satz1, 10004531/p18/abs2v, 10004531/p18/abs2w/satz1, 10004531/p18/abs2x/satz1, 10004531/p18/abs2x/satz2, 10004531/p18/abs2x/satz3, 10004531/p18/abs2e/satz3, 10004531/p18/abs2f/satz2, 10004531/p18/abs2h/satz2, 10004531/p18/abs2w/satz2 -/
 def neu (r : Regel) (f : Fall) : Option Bool :=
   match anknuepfung r with
   | .verwirklichung => ab (stichtag r) f.verwirklicht
@@ -266,6 +280,9 @@ theorem grestg_uebergang_grenztage :
     neu .reform2016 ⟨some ⟨2015, 12, 31⟩, none, none, some ⟨2016, 1, 1⟩, none⟩ = some true ∧
     neu .verfahren2027 ⟨none, none, none, none, some ⟨2026, 12, 31⟩⟩ = some false ∧
     neu .verfahren2027 ⟨none, none, none, none, some ⟨2027, 1, 1⟩⟩ = some true ∧
+    neu .novelle2025 (nurSchuld ⟨2025, 12, 23⟩) = some false ∧ neu .novelle2025 (nurSchuld ⟨2025, 12, 24⟩) = some true ∧
+    neu .jahresbetraege2026 ⟨none, none, none, none, some ⟨2026, 3, 31⟩⟩ = some false ∧
+    neu .jahresbetraege2026 ⟨none, none, none, none, some ⟨2026, 4, 1⟩⟩ = some true ∧
     neu .stammfassung (nurSchuld ⟨2026, 1, 1⟩) = none := by
   decide
 
@@ -311,6 +328,21 @@ def wahlrecht2016 (steuerschuld : Datum) (verwirklicht tod : Option Datum) : Boo
 theorem wahlrecht_2016_beispiele :
     wahlrecht2016 ⟨2016, 1, 1⟩ (some ⟨2015, 12, 31⟩) none = true ∧ wahlrecht2016 ⟨2016, 1, 1⟩ none (some ⟨2015, 12, 31⟩) = true ∧
     wahlrecht2016 ⟨2015, 12, 31⟩ (some ⟨2015, 1, 1⟩) none = false ∧ wahlrecht2016 ⟨2016, 1, 1⟩ (some ⟨2016, 1, 1⟩) none = false := by
+  decide
+
+/-- § 18 Abs 2g: § 3 Abs 1 Z 3 (alte Fassung, Teilung des Nachlasses unter Miterben) ist letztmalig auf Erwerbsvorgänge eines zum Nachlass
+    gehörigen Grundstückes durch Miterben zur Teilung des Nachlasses anzuwenden, wenn der Erblasser vor dem 1. August 2008 verstorben ist.
+    `false` heißt nur: die alte Befreiung ist nicht mehr anzuwenden (auch wenn der Tag fehlt: dann `none`). Was die alte Befreiung selbst
+    verlangte, wird nicht gerechnet.
+    @key 10004531/p18/abs2g -/
+def nachlassteilungAlt (durchMiterbenZurTeilungDesNachlasses : Bool) (todDesErblassers : Option Datum) : Option Bool :=
+  if !durchMiterbenZurTeilungDesNachlasses then some false
+  else todDesErblassers.map fun t => Datum.lt t (stichtag .erbschaft2008)
+
+/-- Befund: Tod am 31. Juli 2008 ja, am 1. August 2008 nein; ohne Teilung unter Miterben nie, ohne Todestag offen. -/
+theorem grest_nachlassteilung_grenze :
+    nachlassteilungAlt true (some ⟨2008, 7, 31⟩) = some true ∧ nachlassteilungAlt true (some ⟨2008, 8, 1⟩) = some false ∧
+    nachlassteilungAlt false (some ⟨2008, 7, 31⟩) = some false ∧ nachlassteilungAlt true none = none := by
   decide
 
 /-! ## Entstehung bei Übergaben um den 1. August 2008 (Abs 2f Satz 4 bis 6) -/
@@ -460,9 +492,9 @@ theorem stichtage_laut_text :
     stichtag .selbstberechnungsverfahren2013 = ⟨2013, 1, 1⟩ ∧ stichtag .reform2014 = ⟨2014, 6, 1⟩ ∧
     stichtag .landwirtschaft2015 = ⟨2015, 1, 1⟩ ∧ stichtag .selbstberechnungsverfahren2015 = ⟨2015, 1, 1⟩ ∧
     stichtag .reform2016 = ⟨2016, 1, 1⟩ ∧ stichtag .befreiungZ7a2016 = ⟨2016, 1, 1⟩ ∧ stichtag .gemeinnuetzigkeit2016 = ⟨2016, 1, 1⟩ ∧
-    stichtag .befreiungZ4ab2020 = ⟨2020, 1, 1⟩ ∧ stichtag .organisationsreform2020 = ⟨2020, 7, 1⟩ ∧
+    stichtag .befreiungZ4ab2020 = ⟨2020, 1, 1⟩ ∧ stichtag .jahressteuergesetz2018 = ⟨2018, 8, 15⟩ ∧ stichtag .organisationsreform2020 = ⟨2020, 7, 1⟩ ∧
     stichtag .abgabenaenderung2024 = ⟨2024, 1, 1⟩ ∧ stichtag .stiftungen2026 = ⟨2026, 1, 1⟩ ∧ stichtag .schuldner2026 = ⟨2026, 1, 1⟩ ∧
-    stichtag .verfahren2027 = ⟨2027, 1, 1⟩ := by
+    stichtag .novelle2025 = ⟨2025, 12, 24⟩ ∧ stichtag .jahresbetraege2026 = ⟨2026, 4, 1⟩ ∧ stichtag .verfahren2027 = ⟨2027, 1, 1⟩ := by
   decide
 
 /-- Grenzen der Wahlrechte und des offenen Falls: ein fehlender Tag entscheidet nicht, der Stichtag selbst ist kein alter Vorfall. -/
@@ -541,15 +573,10 @@ theorem strafbestimmung_beispiele :
     @nicht-modelliert 10004531/p18/abs1/satz4: §§ 2 und 10 Strukturverbesserungsgesetz (Bilanzstichtag); Befreiungsrecht.
     @nicht-modelliert 10004531/p18/abs2/satz2: Beispiele zum alten Recht (GrEStG 1955), das nicht gelesen wurde.
     @nicht-modelliert 10004531/p18/abs2p/satz4: Klarstellung: das Inkrafttreten verwirklicht keinen Erwerbsvorgang.
-    @nicht-modelliert 10004531/p18/abs2g: Letztmalige Anwendung des § 3 Abs 1 Z 3 auf Nachlassteilungen bei Tod vor dem 1. August 2008; Befreiungsrecht.
-    @nicht-modelliert 10004531/p18/abs2p/satz6: Zurechnung 2015 treuhändig gehaltener Anteile nach § 1 Abs 2a und 3 (Paket 2).
-    @nicht-modelliert 10004531/p18/abs2r: Inkrafttreten am Tag der Freigabe im Bundesgesetzblatt, der im Text nicht steht.
+    @nicht-modelliert 10004531/p18/abs2t/z1: Verweiskorrektur ohne sachliche Änderung; gerechnet in `Gesellschaftsgrundstueck.treuhandZurechnungAnzuwenden`.
     @nicht-modelliert 10004531/p18/abs2u/satz2: Inkrafttreten am Tag nach der Kundmachung, der im Text nicht steht.
     @nicht-modelliert 10004531/p18/abs2w/satz3: Klarstellung: das Inkrafttreten verwirklicht keinen Erwerbsvorgang.
-    @nicht-modelliert 10004531/p18/abs2w/satz7: Zurechnung 2015 treuhändig gehaltener Anteile nach § 1 Abs 3 Z 7 (Paket 2).
-    @nicht-modelliert 10004531/p18/abs2w/satz8: Gleichstellung für § 1 Abs 5 (Paket 2).
     @nicht-modelliert 10004531/p18/abs2w/satz9: Ende der Fundstellenangabe des Satzes davor.
-    @nicht-modelliert 10004531/p18/abs2x/satz1: Inkrafttreten am Tag nach der Kundmachung, der im Text nicht steht.
     @nicht-modelliert 10004531/p18/abs2x/satz4: Verordnungen dürfen ab der Kundmachung erlassen werden; Verordnungsrecht.
     @nicht-modelliert 10004531/p18/abs2x/satz5: Frühester Anwendungstag der Verordnungen; Verordnungsrecht.
     @nicht-modelliert 10004531/p18/abs3: Verweisungen anderer Gesetze auf das GrEStG 1955 und dynamische Verweisung auf das GGG.

@@ -1,4 +1,6 @@
+import AustrianLawLean.EStG.Abzugsteuer
 import AustrianLawLean.GGG.Eintragungsgebuehr
+import AustrianLawLean.GrEStG.Uebergang
 
 /-!
 # Grunderwerbsteuer: Steuerbarkeit, Bemessung und Stufentarif (GrEStG §§ 1, 3, 4, 5, 6, 7)
@@ -39,6 +41,8 @@ Zitate:
   Erwerbsvorgänge – durch den Erwerber (horizontale Zusammenrechnung), jeweils soweit die Steuer
   nach dieser Litera berechnet wurde. Dabei sind frühere Erwerbe mit ihrem früheren Wert anzusetzen.“
 * **§ 7 Abs 1 Z 3 GrEStG:** „In allen übrigen Fällen beträgt die Steuer 3,5%.“
+* **§ 204 Abs 1 Satz 2 BAO** (`NOR40246305`, gleich lautend seit mindestens 2016, `NOR40018892`): „Hiebei sind Beträge unter 0,5 Cent
+  abzurunden, Beträge ab 0,5 Cent aufzurunden.“ Abs 2: „Für die Selbstberechnung von Abgaben (§ 201) gilt Abs. 1 sinngemäß.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -75,8 +79,10 @@ VwGH 21. 4. 2026, Ro 2023/16/0008 (Rechtssätze ECLI:AT:VWGH:2026:RO2023160008.J
 * **Normaler Kauf (`kauf_um_300000`):** 3,5 Prozent der Gegenleistung, mindestens des
   Grundstückswerts; 300 000 Euro Kaufpreis ergeben 10 500 Euro.
 
-**Annahmen:** Alle Beträge in Cent, der Prozentsatz wird ganzzahlig gerechnet (Rest wird
-abgerundet; Beispiele gehen ohne Rest auf). Die Zusammenrechnung der Vorerwerbe ist im Modell
+**Annahmen:** Alle Beträge in Cent. § 204 BAO rundet den Abgabenbetrag, nicht die Bemessungsgrundlage: gerechnet wird in Tausendstel Cent,
+gerundet wird je Steuerfall einmal am Ende (`runden`, die Rundungsfunktion aller GrEStG-Module). `steuer` rechnet für Erwerbsvorgänge, die ab
+dem 1. Jänner 2016 verwirklicht werden (§ 18 Abs 2p Satz 1); davor kein Ergebnis (das Wahlrecht nach Satz 3 hat `GrEStG/Tarif`). `betrag` ist
+nur der Rechenkern dieser Fassung ohne Tag und beantwortet keine Frage zu einem Vorgang. Die Zusammenrechnung der Vorerwerbe ist im Modell
 ein Parameter (die Summe der früheren Werte, soweit nach lit a besteuert, mit dem früheren Wert),
 und der neue Erwerb beginnt im Stufentarif hinter den Vorerwerben (Stufenverbrauch, gedeckt durch
 VwGH Ro 2023/16/0008 J01 und J03). Der eine Parameter passt nur, wenn alle Vorerwerbe derselben
@@ -88,12 +94,12 @@ angesetzt (Lesart des Satzes „insoweit keine Gegenleistung zu erbringen ist“
 
 ## Nicht modelliert
 
-Land- und forstwirtschaftliche Grundstücke (Einheitswert, § 4 Abs 2, § 7 Abs 1 Z 2 lit d),
-Betriebsübergabe (§ 3 Abs 1 Z 2 mit Freibetrag 900 000 Euro), Umgründungen und Anteilsvereinigung
+Land- und forstwirtschaftliche Grundstücke (Einheitswert, § 4 Abs 2, § 7 Abs 1 Z 2 lit d; gerechnet in `GrEStG/Tarif`),
+die Befreiungen des § 3 über die Freigrenze hinaus (`GrEStG/Betriebsfreibetrag`, `GrEStG/Ehewohnung`, `GrEStG/Befreiungen`, `GrEStG/Realteilung`), Umgründungen und Anteilsvereinigung
 (§ 1 Abs 2 und 3, § 4 Abs 4, § 7 Abs 1 Z 2 lit b und c), Stiftungen (§ 7 Abs 2), Tausch (§ 4 Abs 5),
-die übrigen Befreiungen des § 3, die Gegenleistung im Einzelnen (§ 5 Abs 2 und 3), Wertermittlung
+die Gegenleistung im Einzelnen (§ 5 Abs 2 und 3), Wertermittlung
 (§ 6), Steuerschuld und Steuerschuldner (§§ 8, 9), Selbstberechnung und Fälligkeit, nicht zu
-ermittelnde Gegenleistung (§ 7 Abs 1 Z 1 lit d), der Erbanfall als unentgeltlicher Erwerb (§ 7 Abs 1 Z 1 lit b; hier über Gegenleistung 0, siehe `Vermoegen/Belastung`). Bei der Zusammenrechnung: welche Erwerbe in den
+ermittelnde Gegenleistung (§ 7 Abs 1 Z 1 lit d, `GrEStG/Tarif`), der Erbanfall als unentgeltlicher Erwerb (§ 7 Abs 1 Z 1 lit b; hier über Gegenleistung 0, siehe `Vermoegen/Belastung`). Bei der Zusammenrechnung: welche Erwerbe in den
 Parameter `vorerwerbe` gehören (Fünfjahresfrist ab Entstehen der Steuerschuld, früherer Wert, nur der
 nach lit a besteuerte Teil eines teilentgeltlichen Vorerwerbs), die vom Steuerschuldner bekannt
 zu gebende Reihenfolge gleichzeitiger Erwerbe und das Zusammentreffen vertikaler und horizontaler
@@ -122,8 +128,9 @@ inductive Rechtsvorgang where
   deriving DecidableEq, Repr
 
 /-- § 1 Abs 1: Der Vorgang bezieht sich auf ein inländisches Grundstück und ist einer der Z 1 oder 2.
-    `false` heißt: kein Tatbestand des Abs 1 Z 1 oder 2; Abs 1 Z 3 bis 5, Abs 2 und 3 sind nicht
-    modelliert. -/
+    `false` heißt: kein Tatbestand des Abs 1 Z 1 oder 2; Abs 1 Z 3 bis 5 rechnet `GrEStG/Abtretung`,
+    Abs 2 `GrEStG/Verwertungsbefugnis`, Abs 3 `GrEStG/Anteile`.
+    @key 10004531/p1/abs1/z1, 10004531/p1/abs1/z2 -/
 def steuerbar (v : Rechtsvorgang) (inlandsgrundstueck : Bool) : Bool :=
   inlandsgrundstueck && v != .ohneUebereignung
 
@@ -149,49 +156,63 @@ structure Erwerb where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 1 Z 1 lit a: Einstufung nach dem Verhältnis von Gegenleistung zu Grundstückswert
-    (Kreuzmultiplikation: 30 Prozent, 70 Prozent). -/
+    (Kreuzmultiplikation: 30 Prozent, 70 Prozent).
+    @key 10004531/p7/abs1/strich1, 10004531/p7/abs1/strich2, 10004531/p7/abs1/strich3, 10004531/p7/abs1/s1 -/
 def entgeltlichkeit (g w : Nat) : Entgeltlichkeit :=
   if g * 100 ≤ 30 * w then .unentgeltlich
   else if g * 100 ≤ 70 * w then .teilentgeltlich
   else .entgeltlich
 
 /-- § 7 Abs 1 Z 1 lit a und c: Erwerb im begünstigten Personenkreis gilt als unentgeltlich, sonst
-    entscheidet die Gegenleistung. -/
+    entscheidet die Gegenleistung.
+    @key 10004531/p7/abs1/litc -/
 def einstufung (e : Erwerb) : Entgeltlichkeit :=
   if beguenstigt e.verhaeltnis then .unentgeltlich
   else entgeltlichkeit e.gegenleistung e.grundstueckswert
 
 /-- § 4 Abs 1 und Abs 3 Z 1: Bemessungsgrundlage. Beim unentgeltlichen und teilentgeltlichen
-    Erwerb der Grundstückswert, sonst die Gegenleistung, mindestens der Grundstückswert. -/
+    Erwerb der Grundstückswert, sonst die Gegenleistung, mindestens der Grundstückswert.
+    @key 10004531/p4/abs1, 10004531/p4/abs3/z1 -/
 def grundlage (e : Erwerb) : Nat :=
   if einstufung e = .entgeltlich then max e.gegenleistung e.grundstueckswert
   else e.grundstueckswert
 
 /-- Stufentarif, bezogen auf einen Gesamtbetrag `x` (Cent), in Tausendstel Cent: die ersten
     250 000 Euro zu 0,5 Prozent, die nächsten 150 000 Euro zu 2 Prozent, der Rest zu 3,5 Prozent
-    (§ 7 Abs 1 Z 2 lit a). -/
+    (§ 7 Abs 1 Z 2 lit a).
+    @key 10004531/p7/z2/lita, 10004531/p7/abs1/z2/lita/s1/satz1 -/
 def stufenBetrag (x : Nat) : Nat :=
   min x 25000000 * 5 + (min x 40000000 - min x 25000000) * 20 + (x - min x 40000000) * 35
 
-/-- Steuer (Cent) auf `w` nach dem Stufentarif, wenn die Vorerwerbe `v` schon in den unteren
-    Stufen liegen (§ 7 Abs 1 Z 2 lit a, Zusammenrechnung). -/
-def stufenSteuer (v w : Nat) : Nat :=
-  (stufenBetrag (v + w) - stufenBetrag v) / 1000
+/-- § 204 Abs 1 Satz 2 BAO: von Tausendstel Cent auf Cent (ab 0,5 Cent aufrunden). -/
+def runden (tausendstel : Nat) : Nat := EStG.Abzugsteuer.rundeKaufm tausendstel 1000
 
-/-- Normaltarif: 3,5 Prozent (§ 7 Abs 1 Z 3), in Cent. -/
-def regelSteuer (x : Nat) : Nat := x * 35 / 1000
+/-- Stufentarif auf `w` hinter den Vorerwerben `v`, ungerundet in Tausendstel Cent (§ 7 Abs 1 Z 2 lit a, Zusammenrechnung). -/
+def stufenMilli (v w : Nat) : Nat := stufenBetrag (v + w) - stufenBetrag v
 
-/-- Die Steuer (Cent): Unterhalb der Freigrenze von 1 100 Euro keine (§ 3 Abs 1 Z 1 lit a), sonst
-    entgeltlich 3,5 Prozent der Bemessungsgrundlage, unentgeltlich der Stufentarif vom
-    Grundstückswert, teilentgeltlich der Stufentarif vom unentgeltlichen Teil (Grundstückswert
-    minus Gegenleistung) und 3,5 Prozent der Gegenleistung. -/
-def steuer (e : Erwerb) : Nat :=
+/-- Steuer (Cent) auf `w` nach dem Stufentarif, wenn die Vorerwerbe `v` schon in den unteren Stufen liegen; für sich gerundet. -/
+def stufenSteuer (v w : Nat) : Nat := runden (stufenMilli v w)
+
+/-- Normaltarif: 3,5 Prozent (§ 7 Abs 1 Z 3), in Cent, für sich gerundet.
+    @key 10004531/p7/abs1/z2/litc/satz3 -/
+def regelSteuer (x : Nat) : Nat := runden (x * 35)
+
+/-- Die ungerundete Steuer in Tausendstel Cent nach der Fassung ab 2016: unterhalb der Freigrenze von 1 100 Euro keine
+    (§ 3 Abs 1 Z 1 lit a), sonst entgeltlich 3,5 Prozent der Bemessungsgrundlage, unentgeltlich der Stufentarif vom Grundstückswert,
+    teilentgeltlich der Stufentarif vom unentgeltlichen Teil (Grundstückswert minus Gegenleistung) und 3,5 Prozent der Gegenleistung. -/
+def milli (e : Erwerb) : Nat :=
   if grundlage e ≤ 110000 then 0
   else match einstufung e with
-    | .entgeltlich => regelSteuer (grundlage e)
-    | .unentgeltlich => stufenSteuer e.vorerwerbe e.grundstueckswert
-    | .teilentgeltlich =>
-        stufenSteuer e.vorerwerbe (e.grundstueckswert - e.gegenleistung) + regelSteuer e.gegenleistung
+    | .entgeltlich => grundlage e * 35
+    | .unentgeltlich => stufenMilli e.vorerwerbe e.grundstueckswert
+    | .teilentgeltlich => stufenMilli e.vorerwerbe (e.grundstueckswert - e.gegenleistung) + e.gegenleistung * 35
+
+/-- Rechenkern der Fassung ab 2016 in Cent, einmal gerundet. Ohne Tag: das Ergebnis für einen Vorgang liefert `steuer`. -/
+def betrag (e : Erwerb) : Nat := runden (milli e)
+
+/-- Die Steuer (Cent) für einen Erwerb unter Lebenden, der am Tag `verwirklicht` verwirklicht wird; `none` vor dem 1. Jänner 2016. -/
+def steuer (e : Erwerb) (verwirklicht : Grundlagen.Datum) : Option Nat :=
+  if Grundlagen.Datum.lt verwirklicht (Uebergang.stichtag .reform2016) then none else some (betrag e)
 
 /-- Hilfssatz: Der Stufenbetrag wächst mit dem Betrag. -/
 theorem stufenBetrag_monoton (x y : Nat) (h : x ≤ y) : stufenBetrag x ≤ stufenBetrag y := by
@@ -201,13 +222,13 @@ theorem stufenBetrag_monoton (x y : Nat) (h : x ≤ y) : stufenBetrag x ≤ stuf
 /-- Befund (§ 7 Abs 1 Z 2 lit a gegen Z 3): Der Stufentarif ist nie höher als die 3,5 Prozent des
     Normaltarifs, auch mit Vorerwerben. -/
 theorem stufentarif_nie_ueber_regeltarif (v w : Nat) : stufenSteuer v w ≤ regelSteuer w := by
-  simp only [stufenSteuer, stufenBetrag, regelSteuer]
+  simp only [stufenSteuer, stufenMilli, stufenBetrag, regelSteuer, runden, EStG.Abzugsteuer.rundeKaufm]
   omega
 
 /-- Befund (Progression): Mit mehr Vorerwerben ist derselbe Erwerb nie billiger. -/
 theorem vorerwerbe_nie_guenstiger (v v' w : Nat) (h : v ≤ v') :
     stufenSteuer v w ≤ stufenSteuer v' w := by
-  simp only [stufenSteuer, stufenBetrag]
+  simp only [stufenSteuer, stufenMilli, stufenBetrag, runden, EStG.Abzugsteuer.rundeKaufm]
   omega
 
 /-- Befund (§ 7 Abs 1 Z 1 lit c): Ein Erwerb unter Lebenden im begünstigten Personenkreis ist stets
@@ -221,24 +242,24 @@ theorem familie_kauf_ist_unentgeltlich (e : Erwerb) (h : beguenstigt e.verhaeltn
     Gegenleistung nie teurer. -/
 theorem familie_nie_teurer (g w v : Nat) (verh : Verhaeltnis) (h : beguenstigt verh = true)
     (hw : 110000 < w) (hg : 70 * w < g * 100) :
-    steuer { gegenleistung := g, grundstueckswert := w, verhaeltnis := verh, vorerwerbe := v }
-      ≤ steuer { gegenleistung := g, grundstueckswert := w, verhaeltnis := .sonstige,
+    betrag { gegenleistung := g, grundstueckswert := w, verhaeltnis := verh, vorerwerbe := v }
+      ≤ betrag { gegenleistung := g, grundstueckswert := w, verhaeltnis := .sonstige,
                  vorerwerbe := v } := by
-  have e1 : steuer { gegenleistung := g, grundstueckswert := w, verhaeltnis := verh,
+  have e1 : betrag { gegenleistung := g, grundstueckswert := w, verhaeltnis := verh,
                      vorerwerbe := v } = stufenSteuer v w := by
-    simp [steuer, grundlage, einstufung, h, Nat.not_le.mpr hw]
+    simp [betrag, milli, stufenSteuer, grundlage, einstufung, h, Nat.not_le.mpr hw]
   have h3 : ¬ g * 100 ≤ 30 * w := by omega
   have h4 : ¬ g * 100 ≤ 70 * w := by omega
   have h5 : ¬ max g w ≤ 110000 := by
     have := Nat.le_max_right g w
     omega
-  have e2 : steuer { gegenleistung := g, grundstueckswert := w, verhaeltnis := .sonstige,
+  have e2 : betrag { gegenleistung := g, grundstueckswert := w, verhaeltnis := .sonstige,
                      vorerwerbe := v } = regelSteuer (max g w) := by
-    simp [steuer, grundlage, einstufung, beguenstigt, entgeltlichkeit, h3, h4, h5]
+    simp [betrag, milli, regelSteuer, grundlage, einstufung, beguenstigt, entgeltlichkeit, h3, h4, h5]
   rw [e1, e2]
-  have := stufentarif_nie_ueber_regeltarif v w
+  have h7 := stufentarif_nie_ueber_regeltarif v w
   have h6 := Nat.le_max_right g w
-  simp only [regelSteuer] at this ⊢
+  simp only [regelSteuer, runden, EStG.Abzugsteuer.rundeKaufm] at h7 ⊢
   omega
 
 /-- Nicht-Leerheit, Kauf: Kaufpreis 300 000 Euro, Grundstückswert 250 000 Euro, ein Fremder:
@@ -247,8 +268,8 @@ theorem familie_nie_teurer (g w v : Nat) (verh : Verhaeltnis) (h : beguenstigt v
 theorem kauf_um_300000 :
     let k : Erwerb := { gegenleistung := 30000000, grundstueckswert := 25000000,
                         verhaeltnis := .sonstige }
-    einstufung k = .entgeltlich ∧ grundlage k = 30000000 ∧ steuer k = 1050000 ∧
-    steuer { k with grundstueckswert := 32000000 } = 1120000 := by
+    einstufung k = .entgeltlich ∧ grundlage k = 30000000 ∧ steuer k ⟨2026, 3, 1⟩ = some 1050000 ∧
+    steuer { k with grundstueckswert := 32000000 } ⟨2026, 3, 1⟩ = some 1120000 := by
   decide
 
 /-- Nicht-Leerheit, Schenkung: Das Haus (Grundstückswert 400 000 Euro) geht an die Tochter. Der
@@ -259,27 +280,28 @@ theorem kauf_um_300000 :
     Preis vom Vater, bleibt es bei 4 250 Euro. -/
 theorem beispiel_schenkung_tochter :
     let s : Erwerb := { gegenleistung := 0, grundstueckswert := 40000000, verhaeltnis := .geradeLinie }
-    einstufung s = .unentgeltlich ∧ steuer s = 425000 ∧
-    steuer { s with vorerwerbe := 25000000 } = 1175000 ∧
-    steuer { s with gegenleistung := 40000000, verhaeltnis := .sonstige } = 1400000 ∧
-    steuer { s with gegenleistung := 40000000 } = 425000 := by
+    einstufung s = .unentgeltlich ∧ betrag s = 425000 ∧
+    betrag { s with vorerwerbe := 25000000 } = 1175000 ∧
+    betrag { s with gegenleistung := 40000000, verhaeltnis := .sonstige } = 1400000 ∧
+    betrag { s with gegenleistung := 40000000 } = 425000 := by
   decide
 
 /-- Befund (VwGH Ro 2023/16/0008 J01): Mit Zusammenrechnung lohnt es sich nicht, einen Erwerb auf
     zwei Erwerbsvorgänge aufzuteilen. Vor der Rundung (in Tausendstel Cent) ergeben beide Teile
-    zusammen genau den Betrag für den Erwerb in einem Stück. In Cent kann die Aufteilung höchstens
-    1 Cent günstiger sein, weil jeder Teil für sich abgerundet wird; teurer ist sie nie. -/
+    zusammen genau den Betrag für den Erwerb in einem Stück. In Cent weichen sie um höchstens 1 Cent
+    ab, weil jeder Vorgang für sich gerundet wird. -/
 theorem aufteilen_lohnt_nicht (a b : Nat) :
-    stufenBetrag a + (stufenBetrag (a + b) - stufenBetrag a) = stufenBetrag (a + b) ∧
-    stufenSteuer 0 a + stufenSteuer a b ≤ stufenSteuer 0 (a + b) ∧
+    stufenMilli 0 a + stufenMilli a b = stufenMilli 0 (a + b) ∧
+    stufenSteuer 0 a + stufenSteuer a b ≤ stufenSteuer 0 (a + b) + 1 ∧
     stufenSteuer 0 (a + b) ≤ stufenSteuer 0 a + stufenSteuer a b + 1 := by
-  simp only [stufenSteuer, stufenBetrag]
+  simp only [stufenSteuer, stufenMilli, stufenBetrag, runden, EStG.Abzugsteuer.rundeKaufm]
   omega
 
-/-- Der Rundungscent ist echt: Zwei Erwerbe zu je 1 Euro kosten je 0 Cent, ein Erwerb von 2 Euro
-    1 Cent (die Freigrenze des § 3 ist hier nicht berücksichtigt, `stufenSteuer` ist nur der Tarif). -/
+/-- Der Rundungscent ist echt: Zwei Erwerbe zu je 1 Euro kosten je 1 Cent (0,5 Cent aufgerundet),
+    ein Erwerb von 2 Euro auch nur 1 Cent (die Freigrenze des § 3 ist hier nicht berücksichtigt,
+    `stufenSteuer` ist nur der Tarif). -/
 theorem aufteilen_rundungscent :
-    stufenSteuer 0 100 + stufenSteuer 100 100 = 0 ∧ stufenSteuer 0 200 = 1 := by
+    stufenSteuer 0 100 + stufenSteuer 100 100 = 2 ∧ stufenSteuer 0 200 = 1 := by
   decide
 
 /-- Gegenprobe: Ohne Zusammenrechnung würde die Aufteilung sparen. Zwei Hälften zu je 200 000 Euro
@@ -297,13 +319,15 @@ theorem ohne_zusammenrechnung_lohnt_aufteilen :
     bei 150 000 Euro gegen 250 000 Euro teilentgeltlich (60 vH): Stufentarif auf 100 000 Euro (500 Euro)
     plus 3,5 Prozent von 150 000 Euro (5 250 Euro). Alle drei Einstufungen werden erreicht. -/
 theorem beispiel_teilentgelt :
-    steuer { gegenleistung := 100000, grundstueckswert := 100000, verhaeltnis := .sonstige } = 0 ∧
+    steuer { gegenleistung := 100000, grundstueckswert := 100000, verhaeltnis := .sonstige } ⟨2026, 3, 1⟩ = some 0 ∧
     einstufung { gegenleistung := 20000000, grundstueckswert := 25000000, verhaeltnis := .sonstige }
       = .entgeltlich ∧
     einstufung { gegenleistung := 15000000, grundstueckswert := 25000000, verhaeltnis := .sonstige }
       = .teilentgeltlich ∧
-    steuer { gegenleistung := 15000000, grundstueckswert := 25000000, verhaeltnis := .sonstige }
-      = 575000 ∧
+    steuer { gegenleistung := 15000000, grundstueckswert := 25000000, verhaeltnis := .sonstige } ⟨2016, 1, 1⟩
+      = some 575000 ∧
+    steuer { gegenleistung := 15000000, grundstueckswert := 25000000, verhaeltnis := .sonstige } ⟨2015, 12, 31⟩
+      = none ∧
     einstufung { gegenleistung := 5000000, grundstueckswert := 25000000, verhaeltnis := .sonstige }
       = .unentgeltlich := by
   decide

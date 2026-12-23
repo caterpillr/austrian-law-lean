@@ -148,6 +148,19 @@
         "NOR40152005"
       ],
       "notiz": "Fassung bis 31. 8. 2024 (NOR40152005, § 37 Abs 2 Z 2 alt, Verfall) zum Vergleich zitiert (Issue #83)."
+    },
+    {
+      "kurz": "DMSG 1923",
+      "gesetzesnummer": "10009184",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40261049",
+      "hash": "sha256:3de0142d01e56f8259e47ff46d4bb01df21d64da9f35c2081d93569188596da8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/DMSG/Strafen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -174,6 +187,14 @@
       "dateien": [
         "AustrianLawLean/DMSG/Unterschutzstellung.lean",
         "AustrianLawLean/DMSG/Veraenderung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "DMSG 1923 §37",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/DMSG/Strafen.lean"
       ]
     }
   ]

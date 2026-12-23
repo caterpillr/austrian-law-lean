@@ -16,11 +16,16 @@
       "dateien": [
         "AustrianLawLean/Faelle/HertasSchenkungen.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GrEStG/Abtretung.lean",
         "AustrianLawLean/GrEStG/Anteile.lean",
-        "AustrianLawLean/GrEStG/Steuer.lean"
+        "AustrianLawLean/GrEStG/Mehrfacherwerb.lean",
+        "AustrianLawLean/GrEStG/Steuer.lean",
+        "AustrianLawLean/GrEStG/Verwertungsbefugnis.lean"
       ],
       "notiz": "nur Abs 1 Z 1 und 2 zitiert",
       "historisch": [
+        "NOR12049297",
+        "NOR40173902",
         "NOR40205216"
       ]
     },
@@ -35,9 +40,21 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GrEStG/Befreiungen.lean",
+        "AustrianLawLean/GrEStG/Betriebsfreibetrag.lean",
+        "AustrianLawLean/GrEStG/Ehewohnung.lean",
+        "AustrianLawLean/GrEStG/Realteilung.lean",
         "AustrianLawLean/GrEStG/Steuer.lean"
       ],
-      "notiz": "nur Abs 1 Z 1 lit a zitiert"
+      "notiz": "nur Abs 1 Z 1 lit a zitiert",
+      "historisch": [
+        "NOR40019037",
+        "NOR40162263",
+        "NOR40178349",
+        "NOR40205217",
+        "NOR40218868",
+        "NOR40254509"
+      ]
     },
     {
       "kurz": "GrEStG 1987",
@@ -54,10 +71,16 @@
         "AustrianLawLean/Faelle/Vermoegensbelastung.lean",
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GrEStG/Anteile.lean",
+        "AustrianLawLean/GrEStG/Bemessungsgrundlage.lean",
+        "AustrianLawLean/GrEStG/Grundstueckswert.lean",
         "AustrianLawLean/GrEStG/Steuer.lean",
         "AustrianLawLean/UmgrStG/Grunderwerbsteuer.lean"
       ],
-      "notiz": "nur Abs 1 und Abs 3 Z 1 zitiert"
+      "notiz": "nur Abs 1 und Abs 3 Z 1 zitiert",
+      "historisch": [
+        "NOR40178351",
+        "NOR40269928"
+      ]
     },
     {
       "kurz": "GrEStG 1987",
@@ -70,6 +93,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GrEStG/Gegenleistung.lean",
         "AustrianLawLean/GrEStG/Steuer.lean"
       ],
       "notiz": "nur Abs 1 Z 1 zitiert"
@@ -85,9 +109,13 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
+        "AustrianLawLean/GrEStG/Grundstueckswert.lean",
         "AustrianLawLean/GrEStG/Steuer.lean"
       ],
-      "notiz": "nur Abs 1 Z 2 zitiert"
+      "notiz": "nur Abs 1 Z 2 zitiert",
+      "historisch": [
+        "NOR40162265"
+      ]
     },
     {
       "kurz": "GrEStG 1987",
@@ -106,13 +134,19 @@
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GrEStG/Anteile.lean",
         "AustrianLawLean/GrEStG/Steuer.lean",
+        "AustrianLawLean/GrEStG/Tarif.lean",
         "AustrianLawLean/PSG/Grunderwerb.lean",
         "AustrianLawLean/StiftEG/Fassungen.lean",
         "AustrianLawLean/UmgrStG/Grunderwerbsteuer.lean"
       ],
       "notiz": "Abs 1 Z 1 lit a und c, Z 2 lit a, Z 3 zitiert; Fassung vom 1. 5. 2013 (NOR40133322): Abs 1 Z 1 und 3, Abs 2",
       "historisch": [
-        "NOR40133322"
+        "NOR40133322",
+        "NOR40178352",
+        "NOR40254510",
+        "NOR40269931",
+        "NOR40273538",
+        "NOR40273539"
       ]
     },
     {
@@ -146,6 +180,11 @@
       "dateien": [
         "AustrianLawLean/Faelle/Zinshaus.lean",
         "AustrianLawLean/GrEStG/Anteile.lean",
+        "AustrianLawLean/GrEStG/Befreiungen.lean",
+        "AustrianLawLean/GrEStG/Betriebsfreibetrag.lean",
+        "AustrianLawLean/GrEStG/Ehewohnung.lean",
+        "AustrianLawLean/GrEStG/Gesellschaftsgrundstueck.lean",
+        "AustrianLawLean/GrEStG/Mehrfacherwerb.lean",
         "AustrianLawLean/GrEStG/Uebergang.lean"
       ],
       "notiz": "Abs 2w (Inkrafttreten und Übergang)"

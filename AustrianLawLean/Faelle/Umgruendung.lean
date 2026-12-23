@@ -84,9 +84,9 @@ theorem maria_frist :
 
 /-- Teil 3 (Grunderwerbsteuer): Ohne Immobiliengesellschaft 2 000 Euro; mit Immobiliengesellschaft und nicht nahestehenden Gesellschaftern 35 000 Euro; mit nahestehenden Gesellschaftern wieder 2 000 Euro. -/
 theorem maria_grunderwerbsteuer :
-    Grunderwerbsteuer.steuer ⟨40000000, 100000000, false, false⟩ = 200000 ∧
-    Grunderwerbsteuer.steuer ⟨40000000, 100000000, true, false⟩ = 3500000 ∧
-    Grunderwerbsteuer.steuer ⟨40000000, 100000000, true, true⟩ = 200000 := by
+    Grunderwerbsteuer.steuer ⟨40000000, 100000000, .nein, false⟩ ⟨2026, 9, 30⟩ = some 200000 ∧
+    Grunderwerbsteuer.steuer ⟨40000000, 100000000, .ja, false⟩ ⟨2026, 9, 30⟩ = some 3500000 ∧
+    Grunderwerbsteuer.steuer ⟨40000000, 100000000, .ja, true⟩ ⟨2026, 9, 30⟩ = some 200000 := by
   decide
 
 /-- Teil 4 (Pauls Zusammenschluss): Der Teilbetrieb gegen Gesellschafterrechte mit Bilanz und gültigem Stichtag ist anwendbar; ein Kapitalanteil von 100 Prozent allein nicht, neben dem Teilbetrieb aber schon (VwGH Ra 2025/13/0080);

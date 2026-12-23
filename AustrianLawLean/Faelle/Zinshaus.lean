@@ -111,7 +111,7 @@ open GrEStG PSG
 
 /-- Das Zinshaus: Grundstückswert 800 000 Euro, gemeiner Wert 1 000 000 Euro, die GmbH vermietet nur
     (Vermögen und Einkünfte zu 100 Prozent aus Grundstücken). -/
-def gmbh : Anteile.Gesellschaft := ⟨1000, 1000⟩
+def gmbh : Anteile.Gesellschaft := ⟨1000, 1000, .offen⟩
 
 /-- Der Vorgang nach § 1 Abs 3 bei Fremden: Grundstückswert und gemeiner Wert wie im Sachverhalt. -/
 def vorgangFremde : Anteile.Vorgang := ⟨80000000, 100000000, gmbh, false⟩
@@ -123,9 +123,9 @@ def vorgangFremde : Anteile.Vorgang := ⟨80000000, 100000000, gmbh, false⟩
 theorem kauf_durch_gmbh :
     let kauf : Steuer.Erwerb := { gegenleistung := 90000000, grundstueckswert := 80000000,
                                   verhaeltnis := .sonstige }
-    Steuer.einstufung kauf = .entgeltlich ∧ Steuer.steuer kauf = 3150000 ∧
+    Steuer.einstufung kauf = .entgeltlich ∧ Steuer.steuer kauf ⟨2026, 3, 1⟩ = some 3150000 ∧
     Steuer.einstufung { kauf with verhaeltnis := .geradeLinie } = .unentgeltlich ∧
-    Steuer.steuer { kauf with verhaeltnis := .geradeLinie } = 1825000 ∧
+    Steuer.steuer { kauf with verhaeltnis := .geradeLinie } ⟨2026, 3, 1⟩ = some 1825000 ∧
     GmbHG.Gruendung.befund GmbHG.Gruendung.mindestStammeinlage GmbHG.Gruendung.beispielVertrag
       = .tauglich := by
   decide
@@ -182,15 +182,15 @@ theorem berichtigung_buero :
     dem begünstigten Personenkreis an: 0,5 Prozent vom Grundstückswert, 4 000 Euro; sonst wären es 3,5
     Prozent vom gemeinen Wert, 35 000 Euro. -/
 theorem anteile_an_kinder :
-    Anteile.immobiliengesellschaft gmbh = true ∧
+    Anteile.immobiliengesellschaft gmbh = .ja ∧
     Anteile.z1 true 0 [⟨0, 500, false⟩, ⟨0, 500, false⟩] = true ∧
     Anteile.z2 true 0 [500, 500] false = false ∧
     Anteile.tatbestand true false = .gesellschafterwechsel ∧
     Anteile.schuldner true false ⟨2028, 12, 1⟩ = some .gesellschaft ∧
     Anteile.z2 true 0 [500, 500] true = true ∧
     Anteile.schuldner true true ⟨2028, 12, 1⟩ = some .erwerberDerVereinigung ∧
-    Anteile.steuer { vorgangFremde with alleAngehoerige := true } = 400000 ∧
-    Anteile.steuer vorgangFremde = 3500000 := by
+    Anteile.steuer { vorgangFremde with alleAngehoerige := true } ⟨2028, 12, 1⟩ = some 400000 ∧
+    Anteile.steuer vorgangFremde ⟨2028, 12, 1⟩ = some 3500000 := by
   decide
 
 /-- Teil 3, Etappen: 70 Prozent im Dezember 2028 (Monat 0) lösen keine Steuer aus, weitere 10 Prozent
@@ -208,10 +208,9 @@ theorem etappen_innerhalb_sieben_jahre :
 theorem variante_stiftung_haus :
     let haus : Steuer.Erwerb := { gegenleistung := 0, grundstueckswert := 80000000,
                                   verhaeltnis := .sonstige }
-    Grunderwerb.steuerStiftung haus false = 4625000 ∧
-    Steuer.steuer { haus with verhaeltnis := .geradeLinie } = 1825000 ∧
-    Steuer.steuer { haus with verhaeltnis := .geradeLinie } <
-      Grunderwerb.steuerStiftung haus false := by
+    let t : Grundlagen.Datum := ⟨2026, 3, 1⟩
+    Grunderwerb.steuerStiftung haus false t t = some 4625000 ∧
+    Steuer.steuer { haus with verhaeltnis := .geradeLinie } t = some 1825000 := by
   decide
 
 /-- Teil 4b: Die Anteile statt des Hauses an die Privatstiftung: Gesellschafterwechsel (Z 1) und
@@ -221,8 +220,8 @@ theorem variante_stiftung_haus :
 theorem variante_stiftung_anteile :
     Anteile.z1 true 0 [⟨0, 1000, false⟩] = true ∧ Anteile.z2 true 0 [1000] false = true ∧
     Anteile.schuldner true true ⟨2028, 12, 1⟩ = some .erwerberDerVereinigung ∧
-    Anteile.steuer vorgangFremde = 3500000 ∧
-    Anteile.steuer { vorgangFremde with alleAngehoerige := true } < Anteile.steuer vorgangFremde := by
+    Anteile.steuer vorgangFremde ⟨2028, 12, 1⟩ = some 3500000 ∧
+    Anteile.steuer { vorgangFremde with alleAngehoerige := true } ⟨2028, 12, 1⟩ = some 400000 := by
   decide
 
 /-- Teil 4c: Die Stiftungserklärung (800 000 Euro Vermögen, Zweck, Begünstigte Karin und Peter, Name und
