@@ -1055,10 +1055,11 @@ theorem arbeitsrecht_kuendigungsfristen_und_symmetrie (art : AngG.Arbeitsvertrag
     Arbeitgeber seiner Aufforderungs- und Hinweispflicht nicht nachgekommen ist. Eine
     Arbeitsvertragsklausel über vorzeitigen Urlaubsverfall ist nach §§ 4 Abs 5, 12 UrlG und OGH
     RS0077517 zwingend rechtsunwirksam. -/
-theorem arbeitsrecht_urlaub_keine_verjaehrung_ohne_hinweis (monate karenz dj wt : Nat) (ab : Bool) :
-    AngG.Arbeitsvertrag.unionsrechtlicherUrlaubVerjaehrt monate karenz false = false ∧
+theorem arbeitsrecht_urlaub_keine_verjaehrung_ohne_hinweis (k : Grundlagen.Fristende.Fristkalender) (ende klage : Grundlagen.Datum)
+    (karenz : Option UrlG.Verjaehrung.Karenz) (hemmung : Bool) (dj wt : Nat) (ab : Bool) :
+    AngG.Arbeitsvertrag.unionsrechtlicherUrlaubVerjaehrt k ende klage karenz hemmung false = .nein ∧
     AngG.Arbeitsvertrag.urlaubsklauselZulaessig dj wt true ab = false :=
-  ⟨AngG.Arbeitsvertrag.urlaub_verjaehrt_nicht_ohne_hinweispflicht monate karenz,
+  ⟨AngG.Arbeitsvertrag.urlaub_verjaehrt_nicht_ohne_hinweispflicht k ende klage karenz hemmung,
    AngG.Arbeitsvertrag.urlaubsverfall_klausel_unwirksam dj wt ab⟩
 
 /-- **Frage:** Ich werde im Urlaub krank: Ab wie vielen Tagen werden die Krankheitstage nicht auf

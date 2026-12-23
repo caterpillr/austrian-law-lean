@@ -31,7 +31,7 @@ danach `offen` (`Grundlagen.MaterielleFrist`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Verjährung bei Klage: letzter Tag, freier Tag, Hemmung im Frühjahr 2020 (§§ 903, 1497 ABGB, Art 5 EuFrÜb, § 2 1. COVID-19-JuBG), gemeinsame Funktion der Fachmodule | `klage_bis_zum_letzten_tag`, `klage_mit_hemmung_nie_verjaehrt`, `covid_ohne_bedeutung`, `covid_verkuerzt_nie`, `klagefrist_beispiele`, `klage_covid_beispiele`
+-- Modultabelle: Verjährung bei Klage: letzter Tag, freier Tag, Hemmung im Frühjahr 2020 (§§ 903, 1497 ABGB, Art 5 EuFrÜb, § 2 1. COVID-19-JuBG), gemeinsame Funktion der Fachmodule | `klage_bis_zum_letzten_tag`, `klage_mit_hemmung_nie_verjaehrt`, `verjaehrt_nur_nach_ablauf`, `covid_ohne_bedeutung`, `covid_verkuerzt_nie`, `klagefrist_beispiele`, `klage_covid_beispiele`
 
 namespace AustrianLawLean.ABGB.VerjaehrungKlage
 
@@ -71,6 +71,19 @@ theorem klage_mit_hemmung_nie_verjaehrt (k : Fristkalender) (beginn letzterTag k
     verjaehrtBeiKlage k beginn letzterTag klage true ≠ .ja := by
   unfold verjaehrtBeiKlage
   cases inKlagefrist k beginn letzterTag klage <;> simp [neinWirdOffen, Wertung.nicht]
+
+/-- Was verjährt ist, dessen Frist ist auch rechnerisch abgelaufen: Die Klage liegt nach dem rechnerischen letzten Tag. Die Umkehrung gilt nicht: Am
+    Montag nach einem Ende am Sonntag ist die Frist rechnerisch abgelaufen, die Klage aber rechtzeitig. -/
+theorem verjaehrt_nur_nach_ablauf (k : Fristkalender) (beginn letzterTag klage : Datum) (h : Bool)
+    (hv : verjaehrtBeiKlage k beginn letzterTag klage h = .ja) : Datum.lt letzterTag klage = true := by
+  cases hle : Datum.le klage letzterTag with
+  | true =>
+    rw [klage_bis_zum_letzten_tag k beginn letzterTag klage h hle] at hv
+    exact absurd hv (by decide)
+  | false =>
+    rw [← Bool.not_eq_true] at hle
+    simp only [Datum.le, Datum.lt, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at *
+    omega
 
 /-- **Befund:** Beginnt die Frist am 30. April 2020 oder später, ändert das COVID-19-Gesetz nichts. -/
 theorem covid_ohne_bedeutung (k : Fristkalender) (beginn ende tag : Datum) (h : covidBis ≤ beginn.toTag) :
