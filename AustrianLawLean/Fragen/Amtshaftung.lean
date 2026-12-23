@@ -45,4 +45,33 @@ theorem frage_aufforderung_frist :
     kostenersatzNachParagraf45 true false false true = false := by
   decide
 
+open AHG.Haftung AVG.Fristen in
+/-- **Frage:** Der Schaden ist am 1. März 2017 entstanden, ich habe aber erst am 1. März 2026 davon erfahren. Habe ich für die
+Amtshaftungsklage noch drei Jahre Zeit? **Antwort:** Nein, die Frist endet am 1. März 2027, zehn Jahre nach der Entstehung: Wer vor
+Ablauf der zehn Jahre Kenntnis erlangt, muss noch innerhalb dieser Frist klagen (§ 6 Abs 1 AHG, OGH RS0130160). Angenommen: keine
+rechtsverletzende Entscheidung mit späterer Rechtskraft, keine Aufforderung und keine sonstige Hemmung. -/
+theorem frage_spaete_kenntnis :
+    beispielVerjaehrt { kenntnis := ⟨2026, 3, 1⟩, entstehung := ⟨2017, 3, 1⟩ } (tagNr 2027 3 2) = .ja := by
+  decide +kernel
+
+open AHG.Haftung AVG.Fristen in
+/-- **Frage:** Für meinen Anspruch gilt die zehnjährige Frist, die am 9. Oktober 2036 abläuft, aber die rechtsverletzende
+Entscheidung wird erst am 15. Juni 2038 rechtskräftig. Ist der Anspruch dann schon verjährt? **Antwort:** Nein, auch die
+zehnjährige Frist endet nicht vor einem Jahr nach der Rechtskraft (§ 6 Abs 1 AHG, OGH RS0050336); die Klage am 15. Juni 2039 ist
+rechtzeitig. Angenommen: Die Voraussetzungen der zehnjährigen Frist (§ 6 Abs 1 Satz 2) liegen vor. -/
+theorem frage_zehn_jahre_rechtskraft :
+    beispielVerjaehrt { beispielVerjaehrung with zehnJahre := true, rechtskraft := some ⟨2038, 6, 15⟩ } (tagNr 2039 6 15) = .nein := by
+  decide +kernel
+
+open AHG.Haftung AVG.Fristen in
+/-- **Frage:** Die drei Jahre sind schon um, das Jahr nach der Rechtskraft läuft noch, und erst jetzt fordere ich den Rechtsträger
+auf. Gewinne ich dadurch drei Monate über dieses Jahr hinaus? **Antwort:** Offen: Das Gesetz sagt nur, dass die Verjährung durch die
+Aufforderung gehemmt wird. In OGH 1 Ob 55/04a wurde eine solche Verlängerung zugrunde gelegt, weil die beklagte Partei sie nicht
+bezweifelte; entschieden ist die Frage damit nicht. Bis zum Ende des Jahres ist die Klage jedenfalls rechtzeitig. Beispiel: Kenntnis
+am 10. Jänner 2026, Rechtskraft am 1. Februar 2028, Aufforderung am 31. Jänner 2029. -/
+theorem frage_aufforderung_im_mindestjahr :
+    beispielVerjaehrt beispielAufforderungImMindestjahr (tagNr 2029 2 1) = .nein ∧
+    beispielVerjaehrt beispielAufforderungImMindestjahr (tagNr 2029 3 1) = .offen := by
+  decide +kernel
+
 end AustrianLawLean.Fragen.Amtshaftung
