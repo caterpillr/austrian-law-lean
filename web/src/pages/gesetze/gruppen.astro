@@ -10,25 +10,15 @@ const titel = 'Gruppen kleiner Gesetze und Verordnungen';
 const n = gruppen.reduce((s, g) => s + g.n, 0);
 const dokumente = gruppen.reduce((s, g) => s + g.dokumente, 0);
 const imModell = gruppen.reduce((s, g) => s + g.dokumente_modell, 0);
-const formal = gruppen.filter((g) => g.formal).length;
 ---
 <Seite titel={titel} aktuell="gesetze/gruppen.html">
 <p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a> · <a href={ziel('gesetze.html#sachgebiete')}>Sachgebiete</a></p>
 <h1 id={anker(titel)}>{titel}</h1>
 <p><em>Inoffiziell, keine Rechtsauskunft (siehe <a href={ziel('index.html#haftungsausschluss')}>Haftungsausschluss</a>).</em></p>
-<p>Im RIS stehen sehr viele kleine Vorschriften derselben Art, etwa rund 240 Verordnungen, die je eine Notarstelle errichten, oder je
-Monat eine Verordnung über Kaufkraftausgleichszulagen. Einzeln sagen sie wenig; zusammen füllen sie lange Listen. Darum stehen sie hier
-nach Thema in Gruppen, je Gruppe auf einer Seite mit einer Tabelle aller Einträge, bei räumlichem Bezug mit einer Karte und, wo die Titel ein
-Muster tragen (Monate, Jahre, Straßen, Nennwerte), mit einer Grafik. Die Grafiken zählen Titel im RIS; sie sagen nichts darüber, was heute gilt.</p>
-<p>Jede Gruppe hat eine <b>Regel</b> (steht in der Tabelle unter der Gruppe; meist ein Muster für den Kurztitel und der Typ, etwa „Verordnung“), und jeder Eintrag gehört höchstens
-einer Gruppe an (<a href="https://github.com/haraldschilly/austrian-law-lean/blob/main/site/gesetzesgruppen.json">site/gesetzesgruppen.json</a>,
-geprüft mit <code>verify/test_gesetzesgruppen.py</code>). Eine Gruppe ist <b>formal erfasst</b>, wenn sie ein Schema und je Vorschrift eine Instanz in Lean hat (<code>AustrianLawLean/Gruppen/</code>); die Bestimmungen,
-die ihre Instanzen nennen (nicht unbedingt jede Bestimmung der Verordnung), zählen dann als „im Modell“, auf der <a href={ziel('karte.html')}>Umfangskarte</a> (gestrichelter Rand) und in allen Zahlen, eine Bestimmung höchstens einmal. Eine Gruppe,
-die nur der Navigation dient, zählt nichts. Ein Gesetz, zu dem das Modell sonst etwas enthält (Lean-Modul), bleibt zusätzlich einzeln in seinem Sachgebiet
-(<a href={ziel('gesetze.html#sachgebiete')}>Übersicht der Sachgebiete</a>).</p>
-<p class="kennzahl"><b>{gruppen.length} Gruppen</b> mit {zahl(n)} Einträgen und {zahl(dokumente)} Bestimmungen im RIS, davon <b>{zahl(imModell)} Bestimmungen im Modell</b> ({formal} {formal === 1 ? 'Gruppe' : 'Gruppen'} formal erfasst).</p>
-<div class="table-wrap"><table class="gruppen sortierbar"><thead><tr><th data-filter="text">Gruppe</th><th data-art="zahl" data-filter="zahl" data-einheit="Einträge" aria-sort="descending">Einträge</th><th data-art="zahl" data-filter="zahl" data-einheit="Bestimmungen">Bestimmungen (im Modell)</th><th data-filter="wahl">Rechtskreis</th><th data-filter="wahl">Karte</th><th data-filter="wahl">Grafik</th></tr></thead><tbody>{gruppen.map((g) =>
-<Fragment><tr><td><a href={ziel(g.pfad)}>{g.name}</a></td><td class="zahl" data-wert={g.n}>{zahl(g.n)} {g.einheit[1]}</td><td class="zahl" data-wert={g.dokumente}>{zahl(g.dokumente)} ({zahl(g.dokumente_modell)})</td><td>{g.kreise.join(', ')}</td><td>{g.karte ? 'ja' : 'nein'}</td><td>{g.grafik ? ({ raster: 'Monatsraster', leiste: 'Jahresleiste', balken: 'Balken' })[g.grafik.art] : 'nein'}</td></tr>
-<tr class="zusatz"><td colspan="6"><b>Regel:</b> {g.regel}</td></tr></Fragment>
+<p>Viele Vorschriften gleichen einander: rund 240 Verordnungen errichten je eine Notarstelle, jeden Monat erscheint eine neue über
+Kaufkraftausgleichszulagen. Hier stehen sie nach Thema gesammelt, manche mit Karte oder Grafik.</p>
+<p class="kennzahl"><b>{gruppen.length} Gruppen</b> mit {zahl(n)} Einträgen und {zahl(dokumente)} Bestimmungen im RIS, davon <b>{zahl(imModell)} erfasst</b>.</p>
+<div class="table-wrap"><table class="gruppen sortierbar"><thead><tr><th data-filter="text">Gruppe</th><th data-art="zahl" data-filter="zahl" data-einheit="Einträge" aria-sort="descending">Einträge</th><th data-art="zahl" data-filter="zahl" data-einheit="Bestimmungen">Bestimmungen (erfasst)</th><th data-filter="wahl">Rechtskreis</th><th data-filter="wahl">Karte</th><th data-filter="wahl">Grafik</th></tr></thead><tbody>{gruppen.map((g) =>
+<tr><td><a href={ziel(g.pfad)}>{g.name}</a></td><td class="zahl" data-wert={g.n}>{zahl(g.n)} {g.einheit[1]}</td><td class="zahl" data-wert={g.dokumente}>{zahl(g.dokumente)} ({zahl(g.dokumente_modell)})</td><td>{g.kreise.join(', ')}</td><td>{g.karte ? 'ja' : 'nein'}</td><td>{g.grafik ? ({ raster: 'Monatsraster', leiste: 'Jahresleiste', balken: 'Balken' })[g.grafik.art] : 'nein'}</td></tr>
 )}</tbody></table></div>
 </Seite>

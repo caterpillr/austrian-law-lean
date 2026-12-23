@@ -415,9 +415,9 @@ class Gruppenseiten(unittest.TestCase):
         import gesetze_seite as gs
         alle, seiten, zahlen = gs.baue(ROOT)   # der Einstieg auf gesetze.html: Sachgebiete und Gruppen
         self.assertIn("kleine Vorschriften in Gruppen", alle)
+        self.assertIn('href="gesetze/gruppen.html"', alle)   # nur ein Verweis auf die Übersicht, keine zweite Liste
         for g in zahlen["alle_daten"]["gruppen"]:
-            if g["formal"]:
-                self.assertIn(f"davon {gs.zahl(g['modell_x'])} im Modell (formal erfasst)", alle)
+            self.assertNotIn(g["href"], alle)
 
 
 if __name__ == "__main__":
