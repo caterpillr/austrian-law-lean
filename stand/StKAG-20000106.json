@@ -1,6 +1,9 @@
 {
   "land": "Steiermark",
   "gesetzesnummer": "20000106",
+  "indizes": [
+    "9440 Krankenanstalten"
+  ],
   "normen": [
     {
       "kurz": "StKAG",
@@ -29,6 +32,21 @@
       "dateien": [
         "AustrianLawLean/StKAG/Kostenbeitrag.lean"
       ]
+    },
+    {
+      "kurz": "StKAG",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "LST40014873",
+      "hash": "sha256:a11db2ef389ab870e5332c13a5eb9d87f1eb17dcc7f8b10c339d3cacec1e1003",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/Fragen/Krankenanstalten.lean"
+      ],
+      "notiz": "Gebührenrechnung, Einspruch",
+      "land": "Steiermark"
     }
   ]
 }

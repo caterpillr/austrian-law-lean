@@ -33,6 +33,36 @@
       "dateien": [
         "AustrianLawLean/OoeKAG/Kostenbeitrag.lean"
       ]
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "LOO40014463",
+      "hash": "sha256:392ab51864736b7df671b63e99cde3e1fcc2f756aaf91ffbd4d330342f467697",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/Fragen/Krankenanstalten.lean"
+      ],
+      "notiz": "Einbringung, Einspruch",
+      "land": "Oberösterreich"
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LOO40015307",
+      "hash": "sha256:71f40c63390fdf6b8bb0f615066d08f41d70fe250e7e18891464a96087790c0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Kostenbeitrag.lean"
+      ],
+      "notiz": "Beitrag Angehörige und BSVG-Versicherte",
+      "land": "Oberösterreich"
     }
   ]
 }

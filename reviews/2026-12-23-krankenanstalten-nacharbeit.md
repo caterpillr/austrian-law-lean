@@ -1,5 +1,7 @@
 # Review: Kostenbeitrag im Spital in Steiermark, Oberösterreich, Salzburg und Tirol (23. 12. 2026)
 
+Hinweis: In Teilen überholt (Stand der Befunde und VfGH-Trefferzahl), siehe reviews/2026-12-23-pr1296-maintainer.md.
+
 Umfang: `AustrianLawLean/Krankenanstalten/Kostenbeitrag.lean`, `AustrianLawLean/Krankenanstalten/Vergleich.lean`,
 `AustrianLawLean/StKAG/Kostenbeitrag.lean`, `AustrianLawLean/OoeKAG/Kostenbeitrag.lean`,
 `AustrianLawLean/SKAG/Kostenbeitrag.lean`, `AustrianLawLean/TirKAG/Kostenbeitrag.lean`,

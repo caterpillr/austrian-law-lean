@@ -17,11 +17,40 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026 (Gesetzesnummer 20000045): �
   werden“ und „Die Landesregierung kann ergänzend zu den lit a bis f durch Verordnung bestimmen, dass von Personen
   mit einem geringen Einkommen nur ein verringerter Kostenbeitrag von 5,80 € einzuheben ist.“
 
+**Verordnung zum verringerten Satz:** Die in § 62 Abs 1 vorgesehene Verordnung ist LGBl. Nr. 48/2005 (Gesetzesnummer
+20000383, § 1 `LSB40006615`, in Kraft seit 24. Juni 2005): „Von Patienten der allgemeinen Gebührenklasse, bei welchen das
+durchschnittliche monatliche Nettoeinkommen der im gemeinsamen Haushalt lebenden Personen unter dem 1,5-fachen des Richtsatzes gemäß
+§ 293 ASVG liegt, ist je Verpflegstag ein verringerter Kostenbeitrag gemäß § 62 Abs 1 SKAG in der Höhe von 5,80 € einzuheben.“ Ohne sie
+gäbe es den verringerten Satz nicht; die Verlautbarungen setzen nur die Höhe fort.
+
 **Betrag:** 7,82 und 5,80 Euro sind Ausgangsbeträge; § 62 Abs 2 passt jährlich an. Kundgemacht: LGBl. Nr. 115/2025
 (2026: 13,50 Euro, verringert 10,00 Euro) und LGBl. Nr. 127/2026 (2027: 14,00 Euro, verringert 10,40 Euro). Beide
 (§ 2 Abs 2): ‚Ein geringes Einkommen ist gegeben, wenn das durchschnittliche monatliche Nettoeinkommen des
 Patienten zusammen mit den mit ihm im gemeinsamen Haushalt lebenden Personen unter dem 1,5-Fachen des Richtsatzes
 gemäß § 293 ASVG liegt.‘ Welcher Richtsatz des § 293 ASVG gemeint ist, sagt die Verlautbarung nicht; er ist Eingabe.
+
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **§ 62 Abs 1 SKAG und das Grundsatzgesetz stehen in Spannung.** Ausnahme für Ausnahme:
+  * Kostenbeitrag nach bundesgesetzlichen Bestimmungen: lit f deckt sich.
+  * Mutterschaft: lit e nennt Anstaltspflege ‚wegen einer mit einer Schwangerschaft in Zusammenhang stehenden Erkrankung, zum Zweck
+    der Entbindung oder als Folge der Entbindung‘; das Grundsatzgesetz nennt den ‚Fall der Mutterschaft‘ allgemein.
+  * Organspende: lit a nennt Personen, die ‚zum Zweck der Organspende stationär aufgenommen werden‘; das Grundsatzgesetz sagt ‚im
+    Zusammenhang mit einer Organspende‘ (weiter).
+  * Besondere soziale Schutzbedürftigkeit: lit b bis d nennen nur einzelne Gruppen, keine allgemeine Ausnahme. Beim verringerten
+    Satz für geringe Einkommen wird nicht befreit, sondern nur ermäßigt.
+
+  **Grundsatzgesetz:** § 27a Abs 1 Satz 3 KAKuG (`NOR40190593`): „Von der Kostenbeitragspflicht sind jedenfalls Personen, für die
+  bereits ein Kostenbeitrag nach anderen bundesgesetzlichen Regelungen geleistet wird, die Anstaltspflege im Fall der Mutterschaft, im
+  Krankheitsfall im Zusammenhang mit der Mutterschaft oder als Folge der Niederkunft in Anspruch nehmen, die Anstaltspflege im
+  Zusammenhang mit einer Organspende in Anspruch nehmen, sowie jene Personen ausgenommen, für die eine besondere soziale
+  Schutzbedürftigkeit gegeben ist, wobei die Familien-, Einkommens- und Vermögensverhältnisse sowie die Art und Dauer der Erkrankung
+  zu berücksichtigen sind.“
+
+  Ob § 62 grundsatzgesetzkonform auszulegen ist, ist nicht entschieden (keine Entscheidung dazu gefunden). **Modell:** Wortlaut des
+  Landesgesetzes; wer unter eine nur im Grundsatzgesetz genannte Gruppe fällt, bekommt dort einen Betrag (`sbg_ohne_grundsatzausnahme`).
 
 ## Geltungsbeginn
 
@@ -31,26 +60,38 @@ Erfasst sind Verpflegstage der Jahre 2026 und 2027. Die Verlautbarung für 2026 
 ## Rechtsprechung
 
 Keine Entscheidung zu § 62 gefunden, die hier zitiert wird (RIS am 23. Dezember 2026). Gesucht mit ‚Kostenbeitrag
-Krankenanstalt‘: VfGH (13 Treffer, 4 gelesen), Justiz (14 Treffer, 2 gelesen), VwGH (20 Treffer) und LVwG (49
+Krankenanstalt‘: VfGH (12 Treffer in den Entscheidungstexten, 4 gelesen), Justiz (14 Treffer, 2 gelesen), VwGH (20 Treffer) und LVwG (49
 Treffer), dort die Übersichten und einzelne Texte; die Abfragen nach der Norm lieferten beim VwGH und LVwG keine
 Treffer. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Beweis, dass es keine gibt.
+
+Zum Verhältnis zu § 447f Abs 7 ASVG: VwGH 20. 2. 2008, 2007/08/0308, liest in den Beitrag nach Abs 7 keine Ausnahme wegen
+sozialer Schutzbedürftigkeit hinein und gibt dabei den Ablehnungsbeschluss VfGH B 772/06-11 wieder, der die
+krankenanstaltenrechtlichen Beiträge in einer Begründung zur Gleichheitsfrage so nennt:
+ECLI:AT:VWGH:2008:2007080308.X00 »hier nur subsidiär eingreifenden«. Über die Ausnahmen der Ländergesetze sagt die Entscheidung nichts.
 
 ## Befunde
 
 * **Verringerter Beitrag bei geringem Einkommen (`verringert_unter_voll`):** 2026 und 2027 liegt er unter dem vollen
   Beitrag.
 * **Die Einkommensgrenze (`geringesEinkommen`, ausgewiesen: Definition mit Beispielen):** Genau das Eineinhalbfache des Richtsatzes reicht nicht.
+* **Vorbehalt:** Auch wer sehr wenig verdient, zahlt nach dem Salzburger Gesetz den verringerten Beitrag, wenn kein Ausnahmegrund
+  aus lit a bis f vorliegt; das Bundesgesetz, nach dem sich die Länder richten sollen, befreit besonders Schutzbedürftige (siehe
+  ‚Spannungen‘).
 
 ## Nicht modelliert
 
-* Der weitere Kostenbeitrag bei mitversicherten Angehörigen (§ 447f Abs 7 ASVG). Wie er sich zur Ausnahme für
-  Beiträge nach Bundesrecht verhält, ist nicht geprüft.
+* §§ 66 und 67 (Rechnung, Hereinbringung, Bestreiten): siehe `Fragen/Krankenanstalten.lean`.
+* Der weitere Kostenbeitrag nach § 447f Abs 7 ASVG bei mitversicherten Angehörigen und bei nach dem BSVG Versicherten
+  (`NOR40269465`: „Ausgenommen im ambulanten Bereich hat der (die) Versicherte bei Anstaltspflege eines Angehörigen nach diesem
+  Bundesgesetz und nach dem BSVG und bei Anstaltspflege eines Versicherten nach dem BSVG an den Landesgesundheitsfonds einen
+  Kostenbeitrag zu leisten.“) ist nicht modelliert. Lesart: Er ist ein Kostenbeitrag nach Bundesrecht und wird als Eingabe
+  `bundesrecht` eingegeben (`Krankenanstalten.Vergleich.bauern_mit_bundesbeitrag`); das ist nicht entschieden. Zum Verhältnis
+  siehe ‚Rechtsprechung‘.
 * § 62 Abs 1 letzter Satz: ‚Bei Mehrlingsgeburten ist bei einer im Zusammenhang mit der Geburt stehenden
   Anstaltspflege der Kostenbeitrag nur für ein Kind einzuheben.‘ Lesart: Neben der Ausnahme für unter 18-Jährige
   (Abs 6) bleibt dem Satz kein erkennbarer Anwendungsfall.
 * § 62 Abs 3 bis 5: weitere Beiträge und Datenübermittlung.
 * Aufnahme- und Entlassungstag: § 62 sagt dazu nichts; die Zahl der Tage ist Eingabe.
-* §§ 66 und 67: Gebührenrechnung und Fälligkeit, ohne Wirkung auf die Höhe.
 * § 68: Behandlungskosten statt Kostenbeitrag für manche ausländische Staatsangehörige durch Verordnung; nicht für
   Pflichtversicherte und EWR-Angehörige. Die Verordnung ist nicht geprüft.
 * Übrige Abschnitte (Errichtung, Betrieb, Organisation, Gebühren, Strafen, Schluss): ohne Wirkung auf § 62 Abs 1.
@@ -134,6 +175,15 @@ def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (gering minderjaehrig : Bo
     { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := minderjaehrig,
       befreit := a.befreit }
 
+/-- Ohne Ausnahme aus lit a bis f und ohne geringes Einkommen ergibt § 62 den vollen Betrag, auch wenn das Grundsatzgesetz
+wegen besonderer sozialer Schutzbedürftigkeit befreien würde (ausgewiesen: folgt aus der Definition). -/
+theorem sbg_ohne_grundsatzausnahme (tage : Nat) (h : 1 ≤ tage) :
+    betrag 2026 ⟨true, true, false⟩ ⟨false, false, false, false, false, false⟩ false false tage 0
+      = .cent (1350 * min tage 28) := by
+  have hz : min tage 28 ≠ 0 := by omega
+  simp [betrag, Krankenanstalten.Kostenbeitrag.betrag, satzVoll, hoechstdauer, Pflicht.pflichtig, Ausnahmen.befreit,
+    Wertung.ofBool, Krankenanstalten.Kostenbeitrag.zaehltage, hz]
+
 /-- In jedem erfassten Jahr liegt der verringerte Betrag unter dem vollen. -/
 theorem verringert_unter_voll (jahr v g : Nat) (hv : satzVoll jahr = some v) (hg : satzVerringert jahr = some g) :
     g < v := by
@@ -149,6 +199,9 @@ def musterPflicht : Pflicht := ⟨true, true, false⟩
 def musterAusnahmen : Ausnahmen := ⟨false, false, false, false, false, false⟩
 
 example : betrag 2026 musterPflicht musterAusnahmen false false 40 0 = .cent 37800 := by decide
+/-- Anwendung: 3 Tage. -/
+example : betrag 2026 ⟨true, true, false⟩ ⟨false, false, false, false, false, false⟩ false false 3 0 = .cent (1350 * 3) :=
+  sbg_ohne_grundsatzausnahme 3 (by decide)
 example : betrag 2026 musterPflicht musterAusnahmen true false 40 0 = .cent 28000 := by decide
 example : betrag 2027 musterPflicht musterAusnahmen false false 1 0 = .cent 1400 := by decide
 example : betrag 2027 musterPflicht musterAusnahmen true false 1 0 = .cent 1040 := by decide

@@ -95,7 +95,7 @@ theorem betrag_offen_nur_mit_tagen (satz : Option Nat) (hoechst : Nat) (t : Jahr
     by_cases hz : zaehltage hoechst t = 0 <;> cases satz <;> simp [hz]
 
 /-- Die Entscheidung der offenen Ausnahme ändert ein entschiedenes Ergebnis nicht (Monotonie in der Wertung). -/
-theorem betrag_monoton (satz : Option Nat) (hoechst : Nat) (t : Jahresteil) :
+theorem beitrag_monoton_befreit (satz : Option Nat) (hoechst : Nat) (t : Jahresteil) :
     Monoton (fun w : Wertung => betrag satz hoechst { t with befreit := w }) := by
   intro a b hab
   rcases hab with ha | ha
@@ -186,10 +186,10 @@ example : betrag (some 1000) 28 { musterJahresteil with pflichtig := false } = .
 /-- Anwendung von `betrag_ohne_ausnahme`. -/
 example : betrag (some 500) 28 musterJahresteil = .cent (500 * zaehltage 28 musterJahresteil) :=
   betrag_ohne_ausnahme 500 28 musterJahresteil rfl rfl rfl
-/-- Anwendung von `betrag_monoton`: Wird die offene Ausnahme mit `ja` entschieden, verfeinert sich das Ergebnis. -/
+/-- Anwendung von `beitrag_monoton_befreit`: Wird die offene Ausnahme mit `ja` entschieden, verfeinert sich das Ergebnis. -/
 example : Verfeinerbar.Verfeinert (betrag (some 500) 28 { musterJahresteil with befreit := .offen })
     (betrag (some 500) 28 { musterJahresteil with befreit := .ja }) :=
-  betrag_monoton (some 500) 28 musterJahresteil .offen .ja (Or.inl rfl)
+  beitrag_monoton_befreit (some 500) 28 musterJahresteil .offen .ja (Or.inl rfl)
 /-- Anwendung von `betrag_offen_nur_mit_tagen`. -/
 example : betrag (some 500) 28 { musterJahresteil with befreit := .offen } = .offen :=
   (betrag_offen_nur_mit_tagen _ _ _).mpr ⟨by decide, rfl, rfl, by decide, rfl⟩

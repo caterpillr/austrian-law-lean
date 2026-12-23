@@ -25,6 +25,13 @@ neben anderen Fällen aufstellen. Wer von der Rezeptgebühr befreit ist, ist jed
 besondere Schutzbedürftigkeit genügt, ist die Eingabe `sonstSchutzbeduerftig` (wer die erste Lesart vertritt, gibt
 dort `nein` ein).
 
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **Organspende:** § 41a Abs 2 lit a nennt die Aufnahme ‚zum Zweck‘ der Organspende, § 27a Abs 1 KAKuG (`NOR40190593`) Anstaltspflege ‚im
+  Zusammenhang‘ mit einer Organspende, also weiter (etwa Folgen der Spende). Das Modell folgt dem Landesgesetz.
+
 ## Geltungsbeginn
 
 Erfasst sind nur Pflegetage des Jahres 2026 (LGBl. Nr. 92/2025, in Kraft seit 1. Jänner 2026).
@@ -32,9 +39,14 @@ Erfasst sind nur Pflegetage des Jahres 2026 (LGBl. Nr. 92/2025, in Kraft seit 1.
 ## Rechtsprechung
 
 Keine Entscheidung zu § 41a gefunden, die hier zitiert wird (RIS am 23. Dezember 2026). Gesucht mit ‚Kostenbeitrag
-Krankenanstalt‘: VfGH (13 Treffer, 4 gelesen), Justiz (14 Treffer, 2 gelesen), VwGH (20 Treffer) und LVwG (49
+Krankenanstalt‘: VfGH (12 Treffer in den Entscheidungstexten, 4 gelesen), Justiz (14 Treffer, 2 gelesen), VwGH (20 Treffer) und LVwG (49
 Treffer), dort die Übersichten und einzelne Texte; die Abfragen nach der Norm lieferten beim VwGH und LVwG keine
 Treffer. Zwei Entscheidungen des LVwG Tirol zur Einbringung nach § 43 Tir KAG betreffen nicht die Höhe. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Beweis, dass es keine gibt.
+
+Zum Verhältnis zu § 447f Abs 7 ASVG: VwGH 20. 2. 2008, 2007/08/0308, liest in den Beitrag nach Abs 7 keine Ausnahme wegen
+sozialer Schutzbedürftigkeit hinein und gibt dabei den Ablehnungsbeschluss VfGH B 772/06-11 wieder, der die
+krankenanstaltenrechtlichen Beiträge in einer Begründung zur Gleichheitsfrage so nennt:
+ECLI:AT:VWGH:2008:2007080308.X00 »hier nur subsidiär eingreifenden«. Über die Ausnahmen der Ländergesetze sagt die Entscheidung nichts.
 
 ## Befunde
 
@@ -42,8 +54,12 @@ Treffer. Zwei Entscheidungen des LVwG Tirol zur Einbringung nach § 43 Tir KAG b
 
 ## Nicht modelliert
 
-* Der weitere Kostenbeitrag bei mitversicherten Angehörigen (§ 447f Abs 7 ASVG). Wie er sich zur Ausnahme für
-  Beiträge nach Bundesrecht verhält, ist nicht geprüft.
+* Der weitere Kostenbeitrag nach § 447f Abs 7 ASVG bei mitversicherten Angehörigen und bei nach dem BSVG Versicherten
+  (`NOR40269465`: „Ausgenommen im ambulanten Bereich hat der (die) Versicherte bei Anstaltspflege eines Angehörigen nach diesem
+  Bundesgesetz und nach dem BSVG und bei Anstaltspflege eines Versicherten nach dem BSVG an den Landesgesundheitsfonds einen
+  Kostenbeitrag zu leisten.“) ist nicht modelliert. Lesart: Er ist ein Kostenbeitrag nach Bundesrecht und wird als Eingabe
+  `bundesrecht` eingegeben (`Krankenanstalten.Vergleich.bauern_mit_bundesbeitrag`); das ist nicht entschieden. Zum Verhältnis
+  siehe ‚Rechtsprechung‘.
 * § 41a Abs 3 bis 5 und 7: weitere Beiträge, Einbringung, Vorauszahlung, Daten. Abs 5 Satz 2 (Überstellung) steht
   in der gemeinsamen Form.
 * § 43: Einbringung. § 44 Abs 1 und 2: Vorauszahlung bei Patienten ohne Wohnsitz in Österreich.

@@ -28,6 +28,13 @@ Verordnung LGBl. Nr. 122/2025 (§ 1: ‚beträgt 10,30 Euro pro Verpflegstag ab 
 Ablaufdatum; eine Verordnung für 2027 wurde am 23. Dezember 2026 im RIS nicht gefunden, das Modell nennt für 2027
 keinen Betrag.
 
+## Spannungen
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+
+* **Organspende:** § 74 Abs 1 Z 3 nennt die Aufnahme ‚zum Zweck‘ der Organspende, § 27a Abs 1 KAKuG (`NOR40190593`) Anstaltspflege ‚im
+  Zusammenhang‘ mit einer Organspende, also weiter (etwa Folgen der Spende). Das Modell folgt dem Landesgesetz.
+
 ## Geltungsbeginn
 
 Erfasst sind nur Verpflegstage des Jahres 2026 (LGBl. Nr. 122/2025, in Kraft seit 1. Jänner 2026). Für frühere Tage gilt die Vorgängerverordnung
@@ -36,9 +43,14 @@ weiter (§ 3 der Verordnung), sie ist nicht modelliert. § 74 Abs 7 gilt seit 1.
 ## Rechtsprechung
 
 Keine Entscheidung zu § 74 gefunden, die hier zitiert wird (RIS am 23. Dezember 2026). Gesucht mit ‚Kostenbeitrag
-Krankenanstalt‘: VfGH (13 Treffer, 4 gelesen), Justiz (14 Treffer, 2 gelesen), VwGH (20 Treffer) und LVwG (49
+Krankenanstalt‘: VfGH (12 Treffer in den Entscheidungstexten, 4 gelesen), Justiz (14 Treffer, 2 gelesen), VwGH (20 Treffer) und LVwG (49
 Treffer), dort die Übersichten und einzelne Texte; die Abfragen nach der Norm lieferten beim VwGH und LVwG keine
 Treffer. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Beweis, dass es keine gibt.
+
+Zum Verhältnis zu § 447f Abs 7 ASVG: VwGH 20. 2. 2008, 2007/08/0308, liest in den Beitrag nach Abs 7 keine Ausnahme wegen
+sozialer Schutzbedürftigkeit hinein und gibt dabei den Ablehnungsbeschluss VfGH B 772/06-11 wieder, der die
+krankenanstaltenrechtlichen Beiträge in einer Begründung zur Gleichheitsfrage so nennt:
+ECLI:AT:VWGH:2008:2007080308.X00 »hier nur subsidiär eingreifenden«. Über die Ausnahmen der Ländergesetze sagt die Entscheidung nichts.
 
 ## Befunde
 
@@ -52,8 +64,12 @@ Die Eingabe `schutzbeduerftig` ist das Ergebnis der Beurteilung; die bloße Beha
 
 ## Nicht modelliert
 
-* Der weitere Kostenbeitrag bei mitversicherten Angehörigen (§ 447f Abs 7 ASVG). Wie er sich zur Ausnahme für
-  Beiträge nach Bundesrecht verhält, ist nicht geprüft.
+* Der weitere Kostenbeitrag nach § 447f Abs 7 ASVG bei mitversicherten Angehörigen und bei nach dem BSVG Versicherten
+  (`NOR40269465`: „Ausgenommen im ambulanten Bereich hat der (die) Versicherte bei Anstaltspflege eines Angehörigen nach diesem
+  Bundesgesetz und nach dem BSVG und bei Anstaltspflege eines Versicherten nach dem BSVG an den Landesgesundheitsfonds einen
+  Kostenbeitrag zu leisten.“) ist nicht modelliert. Lesart: Er ist ein Kostenbeitrag nach Bundesrecht und wird als Eingabe
+  `bundesrecht` eingegeben (`Krankenanstalten.Vergleich.bauern_mit_bundesbeitrag`); das ist nicht entschieden. Zum Verhältnis
+  siehe ‚Rechtsprechung‘.
 * Eine Nacht über den Jahreswechsel (Aufnahme am 31. Dezember, Entlassung am 1. Jänner innerhalb von 24 Stunden):
   § 74 sagt nicht, zu welchem Jahr der eine Beitrag gehört; Jahr und Zahl der Tage sind Eingaben.
 * § 74 Abs 2 und 4: Einbringung und Daten, keine Wirkung auf die Höhe.

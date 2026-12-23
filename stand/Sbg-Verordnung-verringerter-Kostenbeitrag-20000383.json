@@ -1,0 +1,24 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000383",
+  "indizes": [
+    "11 Krankenanstalten"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg Verordnung verringerter Kostenbeitrag",
+      "gesetzesnummer": "20000383",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40006615",
+      "hash": "sha256:96182c3dc07b5cfc335bd03a787e17abc4eef39bcf2f1f8934b281fa87bdea06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SKAG/Kostenbeitrag.lean"
+      ],
+      "notiz": "Verringerter Kostenbeitrag bei geringem Einkommen (LGBl. Nr. 48/2005)"
+    }
+  ]
+}

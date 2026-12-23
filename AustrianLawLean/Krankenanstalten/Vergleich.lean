@@ -10,7 +10,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Verglichen werden nur Betrag je Tag und Höchstdauer (voller Beitrag, 2026) bei gleicher Zahl der Tage und gleicher
 Zahl früherer Tage, für eine Person, die in jedem der Länder beitragspflichtig, erwachsen und nicht ausgenommen
-ist. Die Ausnahmen selbst sind je Land verschieden (etwa Arbeitslosengeld nur in Salzburg), darüber sagt der
+ist (nicht bei der Bauernversicherung, siehe `bauern_mit_bundesbeitrag`). Die Ausnahmen selbst sind je Land verschieden (etwa Arbeitslosengeld nur in Salzburg), darüber sagt der
 Vergleich nichts. Die Frühertage zählen je Gesetz; ob Tage aus einem anderen Bundesland auf die Höchstdauer
 angerechnet werden, sagt keine der vier Bestimmungen ausdrücklich, das Modell vergleicht daher nur Gleiches mit
 Gleichem. Wien ist nicht dabei (`KAKuG/Kostenbeitrag.lean`).
@@ -57,6 +57,19 @@ theorem summen_wie_in_den_modulen (tage vorher : Nat) :
    Krankenanstalten.Kostenbeitrag.betrag_ohne_ausnahme 1342 25 _ rfl rfl rfl,
    Krankenanstalten.Kostenbeitrag.betrag_ohne_ausnahme 1350 28 _ rfl rfl rfl,
    Krankenanstalten.Kostenbeitrag.betrag_ohne_ausnahme 1342 28 _ rfl rfl rfl⟩
+
+/-- Nach dem BSVG selbst Versicherte, bei denen der Beitrag nach § 447f Abs 7 ASVG als Kostenbeitrag nach Bundesrecht
+eingegeben wird (Lesart): Steiermark, Salzburg und Tirol nehmen aus, § 52 Oö. KAG kennt diese Ausnahme nicht (dort zahlt man nach dem
+Wortlaut 3 Tage zu 13,42 Euro; dazu § 64 Abs 2 Oö. KAG). -/
+theorem bauern_mit_bundesbeitrag :
+    StKAG.Kostenbeitrag.betrag 2026 StKAG.Kostenbeitrag.musterPflicht
+      { StKAG.Kostenbeitrag.musterAusnahmen with bundesrecht := true } false 3 0 = .cent 0 ∧
+    SKAG.Kostenbeitrag.betrag 2026 SKAG.Kostenbeitrag.musterPflicht
+      { SKAG.Kostenbeitrag.musterAusnahmen with bundesrecht := true } false false 3 0 = .cent 0 ∧
+    TirKAG.Kostenbeitrag.betrag 2026 TirKAG.Kostenbeitrag.musterPflicht
+      { TirKAG.Kostenbeitrag.musterAusnahmen with bundesrecht := true } false 3 0 = .cent 0 ∧
+    OoeKAG.Kostenbeitrag.betrag 2026 OoeKAG.Kostenbeitrag.musterPflicht OoeKAG.Kostenbeitrag.musterAusnahmen false 3 0
+      = .cent 4026 := by decide
 
 /-- Bei gleichen Tagen und Vortagen kostet Oberösterreich nie mehr als Tirol (gleicher Betrag, kürzere Höchstdauer). -/
 theorem ooe_le_tirol (tage vorher : Nat) : ooe tage vorher ≤ tirol tage vorher := by
