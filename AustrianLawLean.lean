@@ -1310,6 +1310,7 @@ import AustrianLawLean.ForstG.Rodung
 import AustrianLawLean.ForstG.Strafen
 import AustrianLawLean.ForstG.Wald
 import AustrianLawLean.ForstG.WaldAllaussagen
+import AustrianLawLean.ForstG.Waldboden
 import AustrianLawLean.ForstG.Wiederbewaldung
 import AustrianLawLean.ForstG.WiederbewaldungAllaussagen
 import AustrianLawLean.FPG.Abschiebung
@@ -1684,6 +1685,7 @@ import AustrianLawLean.Fragen.VwGGAufwandersatzAllaussagen
 import AustrianLawLean.Fragen.Waehlerevidenz
 import AustrianLawLean.Fragen.Waffen
 import AustrianLawLean.Fragen.WaldBegriff
+import AustrianLawLean.Fragen.WaldFlaechen
 import AustrianLawLean.Fragen.WasserWald
 import AustrianLawLean.Fragen.Wegzug
 import AustrianLawLean.Fragen.Wehrpflicht

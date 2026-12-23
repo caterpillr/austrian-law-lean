@@ -105,10 +105,10 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu ABGB § 1486, § 1497 und § 
 ## Befunde
 
 * **AHG und PHG: gleiche Dreijahresfrist, nicht dieselbe Frist ohne Kenntnis
-  (`ahg_ohne_hemmung_ist_1489`):** Ohne Rechtskraft und ohne Zehnjahresfrist endet die Frist des § 6 AHG
-  genau dann, wenn auch die Frist nach § 1489 Satz 1 enden würde: drei Jahre nach Kenntnis. Für den
-  Schaden, der nicht bekannt wurde, kennt § 6 AHG aber zehn Jahre ab der Entstehung des Schadens, § 1489
-  Satz 2 dreißig Jahre. Das PHG verweist über § 14 nur
+  (`ahg_ohne_hemmung_ist_1489`):** Ohne Aufforderung, ohne Rechtskraft, ohne strafbare Handlung, ab Kenntnis
+  seit dem 30. April 2020 (davor verlängert § 2 1. COVID-19-JuBG) und solange die drei Jahre nicht nach den zehn enden, endet die Frist des § 6 AHG rechnerisch mit der des § 1489 Satz 1:
+  drei Jahre nach Kenntnis. § 6 AHG begrenzt sie aber mit zehn Jahren ab der Entstehung des Schadens
+  (auch bei später Kenntnis, RS0130160), § 1489 Satz 2 mit dreißig Jahren. Das PHG verweist über § 14 nur
   für die Verjährung auf § 1489 (zusätzlich erlischt der Anspruch nach zehn Jahren, § 13 PHG).
 * **Anerkenntnis verlängert, wenn rechtzeitig (`anerkenntnis_nach_ablauf_wirkungslos`,
   `anerkenntnis_beispiele`):** Ein Anerkenntnis vor dem Ende der Frist lässt sie neu beginnen; ein
@@ -406,12 +406,26 @@ def vereinbarung (gesetzlich vereinbart : Nat) (verzichtImVoraus : Bool) : Verei
 
 /-! ## Sätze -/
 
-/-- Befund (§ 6 AHG mit § 1489): Ohne Rechtskraft und ohne Zehnjahresfrist endet die Frist des AHG am
-    selben Tag wie die Frist nach § 1489 Satz 1: drei Jahre nach der Kenntnis. -/
-theorem ahg_ohne_hemmung_ist_1489 (v : AHG.Haftung.Verjaehrung) (h10 : v.zehnJahre = false)
-    (hr : v.rechtskraft = none) :
-    AHG.Haftung.fristEndeOhneHemmung v = endeNach Frist.schadenersatz.jahre v.kenntnis := by
-  simp [AHG.Haftung.fristEndeOhneHemmung, h10, hr, endeNach, Frist.jahre]
+/-- Befund (§ 6 AHG mit § 1489): Ohne Aufforderung, ohne Rechtskraft, ohne strafbare Handlung, wenn die drei Jahre nicht nach den zehn Jahren enden und der Schaden seit dem 30. April 2020
+    bekanntgeworden ist (sonst verlängert § 2 1. COVID-19-JuBG), endet die Frist des AHG vor der Verschiebung an einem freien Tag am selben Tag wie die Frist nach § 1489 Satz 1: drei Jahre
+    nach der Kenntnis. -/
+theorem ahg_ohne_hemmung_ist_1489 (v : AHG.Haftung.Verjaehrung) (d : Datum) (r : Grundlagen.Fristende.Regel) (k : Grundlagen.Fristende.Fristkalender) (kf b g : Bool)
+    (hk : v.kenntnis = some d) (ha : v.aufforderung = none) (h10 : (plusJahre d 3).toTag ≤ (plusJahre v.entstehung 10).toTag)
+    (h20 : AHG.Haftung.covidBis ≤ d.toTag) :
+    AHG.Haftung.grundEnde v 0 r k kf false b false g = endeNach Frist.schadenersatz.jahre d := by
+  have h0 : ∀ t, AHG.Haftung.covidTage r k kf g d.toTag t = 0 := fun t => by
+    have h : AHG.Haftung.covidBis - max d.toTag (AHG.Haftung.covidVon - 1) = 0 :=
+      Nat.sub_eq_zero_of_le (Nat.le_trans h20 (Nat.le_max_left _ _))
+    unfold AHG.Haftung.covidTage
+    repeat' split
+    all_goals first | exact h | rfl
+  have h3 : AHG.Haftung.mitHemmung v r k kf b g d.toTag ((plusJahre d 3).toTag + 0) = (plusJahre d 3).toTag := by
+    simp [AHG.Haftung.mitHemmung, ha, h0]
+  have h10' := AHG.Haftung.mitHemmung_nie_frueher v r k kf b g v.entstehung.toTag ((plusJahre v.entstehung 10).toTag + 0)
+  unfold AHG.Haftung.grundEnde
+  simp only [hk, h3, Bool.false_eq_true, ite_false]
+  show min _ _ = (plusJahre d 3).toTag
+  exact Nat.min_eq_left (Nat.le_trans h10 (Nat.le_trans (Nat.le_add_right _ _) h10'))
 
 /-- **Satz (Monotonie von `klageWirkt`, AP 177).** -/
 theorem klageWirkt_mono {v v' : Sachverhalt} (h : v.Verfeinert v') :

@@ -19,14 +19,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Die Aussagen folgen aus den Zahlen des Wortlauts. Die Abfragen zu `ForstG.Wiederbewaldung` (VwGH, ForstG 1975 § 17 und § 1a) ergaben nichts zur Fristrechnung. Zu § 82 (Review, `ris.py judikatur "ForstG 1975 §82" --gericht Vwgh --text`, drei Treffer):
 
-* **VwGH 2003/10/0223 (Rechtssatz, 3. 10. 2008, ECLI:AT:VWGH:2008:2003100223.X01):** Ein Großkahlhieb im Hochwald liegt nach § 82 Abs 2 nur bei der Bildung von Kahlflächen vor, die das nach § 174 Abs 1 lit a Z 30 in Verbindung mit § 85 Abs 1 lit a und b ForstG tatbildliche Flächenmaß von einem halben Hektar übersteigen (sinngemäß wiedergegeben). Das ist eine Untergrenze über den Wortlaut des Abs 2 hinaus (Rechtsprechung, kein Gesetzestext): Ein Streifen unter einem halben Hektar ist danach kein Großkahlhieb, auch wenn er länger als 600 m ist. Das Modell `istGrosskahlhieb` kennt diese Untergrenze nicht; die Sätze unten gelten im **Wortlaut-Modell** des Abs 2 (siehe Modellannahmen).
+* **VwGH 2003/10/0223 (Rechtssatz, 3. 10. 2008, ECLI:AT:VWGH:2008:2003100223.X01):** Ein Großkahlhieb im Hochwald liegt nach § 82 Abs 2 nur bei der Bildung von Kahlflächen vor, die das nach § 174 Abs 1 lit a Z 30 in Verbindung mit § 85 Abs 1 lit a und b ForstG tatbildliche Flächenmaß von einem halben Hektar übersteigen (sinngemäß wiedergegeben). Das ist eine Untergrenze über den Wortlaut des Abs 2 hinaus (Rechtsprechung, kein Gesetzestext): Ein Streifen bis zu einem halben Hektar wäre danach kein Großkahlhieb, auch wenn er länger als 600 m ist. Zu beurteilen war in der Entscheidung aber kein solcher Streifen; das Modell führt den Fall deshalb als `offen`. `istGrosskahlhieb` ist der Wortlaut ohne diese Untergrenze (`ForstG.Wiederbewaldung.grosskahlhiebStand` gibt dort `offen`); die Sätze unten gelten im **Wortlaut-Modell** des Abs 2 (siehe Modellannahmen).
 * VwGH 87/10/0126 (Rechtssatz): Das Verbot gilt auch für hiebsunreife Bestände; ohne Einfluss auf die Sätze.
 
 ## Modellannahmen
 
 * **Rechteck (Anwendung):** Die Sätze über Rechtecke (`istGrosskahlhieb b l (b * l)`) wenden § 82 Abs 2 auf eine rechteckige Kahlfläche an, deren Fläche Breite mal Länge ist. Das Gesetz sagt nicht, wie bei unregelmäßigen Flächen „Breite“ und „Länge“ zu messen sind; das ist offen
   und hier nicht entschieden.
-* **Untergrenze von einem halben Hektar (Rechtsprechung, nicht modelliert):** Nach VwGH 2003/10/0223 (Rechtssatz, siehe oben) liegt ein Großkahlhieb nur bei einer Kahlfläche über einem halben Hektar (5 000 m²) vor. `istGrosskahlhieb` und alle Sätze unten rechnen nur nach dem Wortlaut des Abs 2: Sie nennen daher auch einen Streifen von 1 m mal 601 m (601 m²) einen Großkahlhieb, den die Rechtsprechung nicht erfasst. Wo das für ein Ergebnis zählt (nur bei Rechtecken mit höchstens 5 000 m², länger als 600 m, also höchstens 8 m breit), ist das hier nicht entschieden; die Beispiele und Fragen mit Streifen haben mehr als 5 000 m² (10 m mal 601 m: 6 010 m²).
+* **Untergrenze von einem halben Hektar (Rechtsprechung):** Die Sätze über `istGrosskahlhieb` rechnen nur nach dem Wortlaut des Abs 2: Sie nennen daher auch einen Streifen von 1 m mal 601 m (601 m²) einen Großkahlhieb. `ForstG.Wiederbewaldung.grosskahlhiebStand` gibt nach VwGH 2003/10/0223 bis 5 000 m² `offen` (nur bei Rechtecken, die länger als 600 m und höchstens 8 m breit sind); `kahlhieb` und `kahlhieb_verboten_gdw` folgen dem Stand.
 * **Anrechnung (Lesart):** Dass angrenzende Kahlflächen und nicht gesicherte Verjüngungen (Satz 2) Länge und Fläche nur vergrößern, ist die Lesart des Modells (`grosskahlhieb_anrechnung_mono`); wie das Maß dann gemessen wird, regelt das Gesetz nicht.
 * **Fristrechnung:** Wie in `ForstG.Wiederbewaldung` (Kalenderjahre, Verlängerung als Eingabe).
 * **Ein Verlängerungsgrund:** Die Sätze über die Höchstfrist nehmen die Frist nach Abs 2 (Saat oder Pflanzung) mit **einem** Verlängerungsgrund (Abs 5 oder Abs 6). Ob die
@@ -43,7 +43,7 @@ Die Aussagen folgen aus den Zahlen des Wortlauts. Die Abfragen zu `ForstG.Wieder
 
 ## Nicht modelliert
 
-* Die Untergrenze von einem halben Hektar (VwGH 2003/10/0223), unregelmäßige Kahlflächen, die Messung von Breite und Länge, der Begriff des Hochwalds, die Ausnahmebewilligung nach § 82 Abs 3 im Einzelnen, die Kahlhiebe nach Abs 1 lit a (siehe `ForstG.Wiederbewaldung`).
+* Unregelmäßige Kahlflächen, die Messung von Breite und Länge, der Begriff des Hochwalds, die Ausnahmebewilligung nach § 82 Abs 3 im Einzelnen, die Kahlhiebe nach Abs 1 lit a (siehe `ForstG.Wiederbewaldung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -211,11 +211,11 @@ theorem grosskahlhieb_anrechnung_mono (b l l' f f' : Nat) (hl : l ≤ l') (hf : 
 /-- Ein Beispiel zur Anrechnung: Eine eigene Fläche von 51 m mal 300 m (15 300 m²) ist kein Großkahlhieb; mit einer angrenzenden Kahlfläche von 6 000 m² (insgesamt 21 300 m²) ist es einer. -/
 example : istGrosskahlhieb 51 300 15300 = false ∧ istGrosskahlhieb 51 300 21300 = true := by decide
 
-/-- § 82 Abs 1 lit b und Abs 3 ForstG: Verboten ist ein Kahlhieb genau dann, wenn er im Hochwald liegt, ein Großkahlhieb ist und keine Ausnahme bewilligt wurde (für alle Eingaben; Definitionssatz, ausgewiesen: entfaltet `kahlhieb`). -/
+/-- § 82 Abs 1 lit b und Abs 3 ForstG: Verboten ist ein Kahlhieb genau dann, wenn er im Hochwald liegt, der Stand des Großkahlhiebs `ja` ist (Wortlaut und mehr als ein halber Hektar) und keine Ausnahme bewilligt wurde (für alle Eingaben; Definitionssatz, ausgewiesen: entfaltet `kahlhieb`). -/
 theorem kahlhieb_verboten_gdw (h : Bool) (b l f : Nat) (a : Bool) :
-    kahlhieb h b l f a = .verboten ↔ (h = true ∧ istGrosskahlhieb b l f = true ∧ a = false) := by
+    kahlhieb h b l f a = .verboten ↔ (h = true ∧ AustrianLawLean.ForstG.Wiederbewaldung.grosskahlhiebStand b l f = .ja ∧ a = false) := by
   unfold kahlhieb
-  cases h <;> cases a <;> cases istGrosskahlhieb b l f <;> simp
+  cases h <;> cases a <;> cases grosskahlhiebStand b l f <;> simp
 
 /-- Mit bewilligter Ausnahme oder außerhalb des Hochwalds ist ein Kahlhieb nach § 82 Abs 1 lit b nie verboten. -/
 theorem kahlhieb_nie_verboten (b l f : Nat) :
