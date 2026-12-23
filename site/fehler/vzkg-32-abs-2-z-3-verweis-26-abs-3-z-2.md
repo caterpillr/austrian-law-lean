@@ -2,7 +2,7 @@
 titel: VZKG § 32 Abs 2 Z 3 verweist auf Verordnungen nach § 26 Abs 3 Z 2, die es nicht gibt
 bestimmung: § 32 Abs 2 Z 3 Verbraucherzahlungskontogesetz (VZKG)
 art: Verweis ins Leere
-issue: 0
+issue: 1298
 modul: AustrianLawLean/VZKG/Valorisierung.lean
 kurz: Die Strafbestimmung für zu hohe Entgelte beim Basiskonto nennt eine Z 2 in § 26 Abs 3, die nur der Ministerialentwurf hatte.
 ---
