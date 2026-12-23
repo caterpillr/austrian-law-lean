@@ -1,0 +1,37 @@
+{
+  "gesetzesnummer": "20011087",
+  "indizes": [
+    "22/04 Sonstiges Zivilprozess, Außerstreitiges Verfahren"
+  ],
+  "normen": [
+    {
+      "kurz": "1. COVID-19-JuBG",
+      "gesetzesnummer": "20011087",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40221458",
+      "hash": "sha256:c8353e65c1f6693421fa3f20f5b80da57abc711846e1dbb5d807b5b77e02ca4f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2020-05-01",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean",
+        "AustrianLawLean/StEG/Verfahren.lean"
+      ],
+      "notiz": "Fortlaufhemmung 22. 3. bis 30. 4. 2020; Gesetz am 30. 6. 2023 außer Kraft"
+    },
+    {
+      "kurz": "1. COVID-19-JuBG",
+      "gesetzesnummer": "20011087",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40221468",
+      "hash": "sha256:3fc52b73eeddeea17b893a94f7d4eeaf4c423a4c258f1125149bf5db36351a14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2020-05-01",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean"
+      ],
+      "notiz": "Inkrafttreten; Gesetz am 30. 6. 2023 außer Kraft"
+    }
+  ]
+}

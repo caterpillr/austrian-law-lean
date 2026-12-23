@@ -58,6 +58,9 @@
       "dateien": [
         "AustrianLawLean/AHG/Haftung.lean",
         "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
+      ],
+      "historisch": [
+        "NOR12012971"
       ]
     },
     {
@@ -87,6 +90,20 @@
         "AustrianLawLean/AHG/Haftung.lean",
         "AustrianLawLean/Faelle/Betriebsuntersagung.lean"
       ]
+    },
+    {
+      "kurz": "AHG",
+      "gesetzesnummer": "10000227",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40270763",
+      "hash": "sha256:49549dc02589b45c196f6dbe94f21e04407eb883ea3d04e4106474869544ddce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AHG/Haftung.lean"
+      ],
+      "notiz": "Abs 2: Geltungsbeginn des § 6 Abs 1"
     }
   ],
   "judikatur": [

@@ -60,13 +60,14 @@ theorem frage_wiederaufnahme_haftzeit :
 /-- **Frage:** Mein Freispruch nach Untersuchungshaft ist am 15. September 2026 rechtskräftig geworden, und ich habe an diesem Tag davon erfahren (keine Aufforderung, keine Wiederaufnahme). Ist eine Klage am Montag, 17. September 2029, noch rechtzeitig?
     **Antwort:** Ja. Drei Jahre ab Kenntnis (§ 8 Abs 1 StEG) enden rechnerisch am 15. September 2029, einem Samstag; das Ende rückt auf den Montag (Art 5 EuFrÜb; zu Verjährungsfristen allgemein OGH RS0017550, nicht zum StEG ergangen). Am 18. September ist der Anspruch verjährt. -/
 theorem frage_frist_drei_jahre :
-    let v := { Verfahren.beispielVerjaehrung with kenntnis := ⟨2026, 9, 15⟩, rechtskraft := some ⟨2026, 9, 15⟩ }
+    let v := { Verfahren.beispielVerjaehrung with kenntnis := some ⟨2026, 9, 15⟩, rechtskraft := some ⟨2026, 9, 15⟩ }
     Verfahren.beispielVerjaehrt v (tagNr 2029 9 17) = some .nein ∧ Verfahren.beispielVerjaehrt v (tagNr 2029 9 18) = some .ja := by decide +kernel
 
 /-- **Frage:** Mein Freispruch ist am 10. Jänner 2026 rechtskräftig geworden, und ich habe an diesem Tag davon erfahren. Am 1. Dezember 2028 habe ich den Bund schriftlich aufgefordert, meinen Anspruch zu prüfen; die Finanzprokuratur hat nie geantwortet. Wird meine Frist länger?
-    **Antwort:** Ja: Die Verjährung ist durch die Aufforderung für die dort bestimmte Frist von drei Monaten gehemmt (§ 8 Abs 2, § 9 Abs 1 StEG); nach dem Modell endet die Klagefrist 90 Tage später, am 10. April 2029 (statt am 10. Jänner 2029). -/
+    **Antwort:** Ja: Die Verjährung ist durch die Aufforderung für die dort bestimmte Frist von drei Monaten gehemmt (§ 8 Abs 2, § 9 Abs 1 StEG); nach dem Modell endet die Klagefrist rund drei Monate später als am 10. Jänner 2029: jedenfalls rechtzeitig ist die Klage bis 10. April 2029; ob der Tag des Zugangs mitzählt (dann bis 11. April), ist offen. -/
 theorem frage_aufforderung :
     let v := { Verfahren.beispielVerjaehrung with rechtskraft := some ⟨2026, 1, 10⟩, aufforderung := some ⟨2028, 12, 1⟩ }
-    Verfahren.beispielVerjaehrt v (tagNr 2029 4 10) = some .nein ∧ Verfahren.beispielVerjaehrt v (tagNr 2029 4 11) = some .ja := by decide +kernel
+    Verfahren.beispielVerjaehrt v (tagNr 2029 4 10) = some .nein ∧ Verfahren.beispielVerjaehrt v (tagNr 2029 4 11) = some .offen ∧
+    Verfahren.beispielVerjaehrt v (tagNr 2029 4 12) = some .ja := by decide +kernel
 
 end AustrianLawLean.Fragen.Haftentschaedigung
