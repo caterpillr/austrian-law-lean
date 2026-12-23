@@ -6,7 +6,7 @@ import AustrianLawLean.LiegTeilG.Uebergangsrecht
 # Liegenschaftsteilungsgesetz: der Teilungsplan (§§ 1, 2 und 3a)
 
 Fassung: RIS, geltende Fassung am 22. Dezember 2026, CC BY 4.0. Liegenschaftsteilungsgesetz, BGBl. Nr. 3/1930 (Gesetzesnummer `10001787`):
-§ 1 (`NOR12023807`), § 2 (`NOR40138411`), § 3a (`NOR40138418`).
+§ 1 (`NOR12023807`), § 2 (`NOR40138411`; Fassung 2009 bis April 2012 `NOR40099956`, sie hat nur Satz 1), § 3a (`NOR40138418`).
 
 Modelliert ist, wer einen für die grundbücherliche Teilung geeigneten Plan verfassen darf (§ 1), dass ein Plan nur zur Gänze und je Antrag nur einer durchgeführt werden darf
 und worauf der Antrag hinzuweisen hat (§ 2), und was bei fehlender Angabe zu einer Grunddienstbarkeit des herrschenden Grundstücks geschieht (§ 3a). § 1 gilt in dieser Fassung seit
@@ -60,6 +60,8 @@ Die weiteren Treffer zu §§ 1 und 2 betreffen die Planbescheinigung nach § 39 
 
 * Die Planbescheinigung des Vermessungsamtes nach § 39 VermG und das Verfahren dazu (anderes Gesetz).
 * Die Einholung des Gutachtens der Ingenieurkammern vor der Verordnung nach § 1 Abs 2.
+
+**Mutation (23. 12. 2026), geänderte Definitionen `planzahlZulaessig`:** 11 Mutanten, 10 gültig, 10 getötet, 1 ungültig.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -147,16 +149,17 @@ theorem ganzheit_seit_2009 :
     teildurchfuehrungZulaessig ⟨2010, 1, 1⟩ ⟨2010, 1, 1⟩ false false = .ja ∧
     teildurchfuehrungZulaessig ⟨2008, 12, 31⟩ ⟨2008, 1, 1⟩ true true = .nein := by decide
 
-/-- § 2 Abs 1 Satz 2: Dürfen in diesem Antrag mehrere Pläne begehrt werden? Vor 2009 und im Anwendungsbereich des alten § 2 sagt das Gesetz nichts.
+/-- § 2 Abs 1 Satz 2: Dürfen in diesem Antrag mehrere Pläne begehrt werden? Den Satz gibt es seit 1. 5. 2012 (BGBl. I Nr. 30/2012); davor und im Anwendungsbereich des alten § 2 sagt das Gesetz nichts.
     @key 10001787/p2/abs1/satz2 -/
 def planzahlZulaessig (antrag : Datum) (gespeichert : Bool) (plaene : Nat) : Wertung :=
-  if Uebergangsrecht.fassungGilt .p2 antrag == .vorher || Uebergangsrecht.altesRechtPlan antrag gespeichert then .offen
+  if Uebergangsrecht.fassungGilt .p2 antrag != .novelle2012 || Uebergangsrecht.altesRechtPlan antrag gespeichert then .offen
   else if 1 < plaene then .nein else .offen
 
-/-- Ein oder zwei Pläne, beidseits des 1. 1. 2009. -/
+/-- Ein oder zwei Pläne, beidseits des 1. 5. 2012 (Beginn des Satzes 2). -/
 theorem ein_plan_je_antrag :
-    planzahlZulaessig ⟨2009, 1, 1⟩ true 2 = .nein ∧ planzahlZulaessig ⟨2009, 1, 1⟩ true 1 = .offen ∧
-    planzahlZulaessig ⟨2008, 12, 31⟩ true 2 = .offen ∧ planzahlZulaessig ⟨2009, 1, 1⟩ false 2 = .offen := by decide
+    planzahlZulaessig ⟨2012, 5, 1⟩ true 2 = .nein ∧ planzahlZulaessig ⟨2012, 5, 1⟩ true 1 = .offen ∧
+    planzahlZulaessig ⟨2012, 4, 30⟩ true 2 = .offen ∧ planzahlZulaessig ⟨2009, 1, 1⟩ true 2 = .offen ∧
+    planzahlZulaessig ⟨2012, 5, 1⟩ false 2 = .offen := by decide
 
 /-! ## § 2 Abs 2: Hinweis statt Beilage -/
 

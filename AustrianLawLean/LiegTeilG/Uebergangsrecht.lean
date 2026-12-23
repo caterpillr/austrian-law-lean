@@ -9,7 +9,7 @@ Fassung: RIS, geltende Fassung am 22. Dezember 2026, CC BY 4.0. Liegenschaftstei
 § 34 (`NOR12023840`), § 36 (`NOR12023842`), § 37 (`NOR12023843`), § 38 (`NOR12023844`), § 39 (`NOR40155671`), § 7 (`NOR12160185`),
 § 8 (`NOR12160186`), Art. 2 (`NOR12160184`), Art. 17 § 6 (`NOR40155672`), Art. 31 (`NOR40046948`), Art. 32 (`NOR12160350`), Art. 32 § 8 (`NOR40047191`).
 
-`fassungGilt` ist die einzige Stelle, an der das Modell entscheidet, welche Fassung an einem Tag gilt; die anderen Module rufen sie auf.
+`fassungGilt` sagt, welche Fassung einer Bestimmung der Novellen 2008 bis 2013 an einem Tag gilt; daneben gibt es eigene Funktionen für die anderen Übergangsregeln (Wertgrenzen, §§ 34 und 39). Jeder Datumsvergleich läuft über `neuesRecht`.
 
 Zitate:
 * **§ 34:** „Die Bestimmungen der §§ 15 bis 22 sind auf bereits anhängige Fälle der Verbücherung von Straßen-, Weg- und Wasserbauanlagen anzuwenden, sofern nicht die Anordnungen im Sinne der §§ 3 und 16 des Gesetzes vom 11. Mai 1894, R. G. Bl. Nr. 126, schon getroffen worden sind.“
@@ -64,6 +64,7 @@ Keine.
 * Der Tag, mit dem das Gesetz in Kraft trat (7. April 1930), ist dem RIS-Feld ‚Inkrafttretensdatum‘ der Stammfassung entnommen; der Kundmachungstag ist nicht gelesen.
 * Die Novellen 2012 (§ 39 Abs 6) und 2013 (Abs 7) nennen kein anknüpfendes Ereignis; die Funktion nimmt den Tag, den der Aufrufer nennt (Lesart: Tag des Antrags bzw.
   Beschlusses). Nur Abs 3 bis 5 haben eigene Anknüpfungen.
+* Art XLI Z 6 der Erweiterten Wertgrenzen-Novelle 1989 (BGBl. Nr. 343/1989, an der Kundmachung gelesen) ordnet an, dass die neue Strafhöhe des § 28 (Art XVIII Z 3) auf Verhalten nach dem 31. 7. 1989 anzuwenden ist; `grenze28` rechnet so. Die Regel steht nicht in der konsolidierten Fassung des RIS. Für die §§ 13, 17 und 18 enthält Art XLI keine eigene Regel.
 * Die alten Wertgrenzen sind aus den Fassungen im RIS gelesen (Abfragen mit Fassungsdatum 1. 1. 1990, 31. 12. 2001, 31. 12. 2008); die Modelle der alten §§ 13, 17 und 18
   rechnen nur die Grenze, nicht die übrigen Voraussetzungen.
 
@@ -71,6 +72,8 @@ Keine.
 
 * Die Vollziehung durch den Bundesminister für Justiz (§ 39 Abs 1) und die Gesetzeslisten der Novellen, die andere Gesetze betreffen (Art 32 Z 1 lit a bis c).
 * Die Anmerkungen ‚Z 2 bis 15 betreffen andere Rechtsvorschriften‘ und ‚Z 17 bis 20‘.
+
+**Mutation (23. 12. 2026), geänderte Definitionen `Stichtag.datum`, `aufAnhaengige`:** 64 Mutanten, 64 gültig, 64 getötet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -103,12 +106,13 @@ inductive Stichtag where
   | jaenner2002
   | jaenner2005
   | jaenner2009
+  | jaenner2012
   | mai2012
   | november2012
   | juli2013
   deriving DecidableEq, Repr
 
-/-- Der Tag des Inkrafttretens zu einem Stichtag (§ 39 Abs 1 für 1930; Abs 2, 6 und 7 für 2009, 2012 und 2013; Art 32 Z 1 lit d für 1998).
+/-- Der Tag des Inkrafttretens zu einem Stichtag (§ 39 Abs 1 für 1930; Abs 2, 6 und 7 für 2009, 2012 und 2013; Art 32 Z 1 lit d für 1998; 1. 1. 2012 ist der Beginn der geltenden Fassung des § 126 ZPO im RIS).
     @key 10001787/art32/z1/litd
     @key 10001787/p39/abs1 -/
 def Stichtag.datum : Stichtag → Datum
@@ -122,6 +126,7 @@ def Stichtag.datum : Stichtag → Datum
   | .jaenner2002 => ⟨2002, 1, 1⟩
   | .jaenner2005 => ⟨2005, 1, 1⟩
   | .jaenner2009 => ⟨2009, 1, 1⟩
+  | .jaenner2012 => ⟨2012, 1, 1⟩
   | .mai2012 => ⟨2012, 5, 1⟩
   | .november2012 => ⟨2012, 11, 1⟩
   | .juli2013 => ⟨2013, 7, 1⟩
@@ -177,6 +182,7 @@ theorem fassungen_an_den_grenztagen :
 theorem aeltere_stichtage :
     neuesRecht .jaenner1969 ⟨1968, 12, 31⟩ = false ∧ neuesRecht .jaenner1969 ⟨1969, 1, 1⟩ = true ∧
     neuesRecht .juli1975 ⟨1975, 6, 30⟩ = false ∧ neuesRecht .juli1975 ⟨1975, 7, 1⟩ = true ∧
+    neuesRecht .jaenner2012 ⟨2011, 12, 31⟩ = false ∧ neuesRecht .jaenner2012 ⟨2012, 1, 1⟩ = true ∧
     fassungGilt .p13 ⟨2009, 1, 1⟩ = .novelle2008 ∧ fassungGilt .p16 ⟨2008, 12, 31⟩ = .vorher := by decide
 
 /-! ## § 39 Abs 5: anhängige Sonderverfahren -/
@@ -301,20 +307,31 @@ inductive Anlass34 where
   | ausdehnung1944
   deriving DecidableEq, Repr
 
-/-- § 34 und § 8 (1944): Sind die §§ 15 ff auf den Fall anzuwenden, weil er schon anhängig war? Für nicht anhängige Fälle sagen beide nichts.
+/-- Art der Anlage, deren Verbücherung anhängig ist. -/
+inductive Anlagenart where
+  | strasse
+  | weg
+  | wasserbau
+  | eisenbahn
+  deriving DecidableEq, Repr
+
+/-- § 34 und § 8 (1944): Sind die §§ 15 ff auf den Fall anzuwenden, weil er schon anhängig war? Für nicht anhängige Fälle sagen beide nichts; § 34 nennt nur Straßen-, Weg- und Wasserbauanlagen
+    (für Eisenbahnanlagen offen), § 8 auch Eisenbahnanlagen.
     @key 10001787/p34/t1
     @key 10001787/p8@NOR12160186/t1 -/
-def aufAnhaengige (anlass : Anlass34) (anhaengig : Bool) : Wertung :=
+def aufAnhaengige (anlass : Anlass34) (anlage : Anlagenart) (anhaengig : Bool) : Wertung :=
   if !anhaengig then .offen
   else match anlass with
-    | .stammfassung1930 getroffen => Wertung.ofBool (!getroffen)
+    | .stammfassung1930 getroffen => if anlage == .eisenbahn then .offen else Wertung.ofBool (!getroffen)
     | .ausdehnung1944 => .ja
 
 /-- § 34 und § 8 an allen Ausgängen. -/
 theorem anhaengige_faelle :
-    aufAnhaengige (.stammfassung1930 false) true = .ja ∧ aufAnhaengige (.stammfassung1930 true) true = .nein ∧
-    aufAnhaengige .ausdehnung1944 true = .ja ∧ aufAnhaengige .ausdehnung1944 false = .offen ∧
-    aufAnhaengige (.stammfassung1930 false) false = .offen := by decide
+    aufAnhaengige (.stammfassung1930 false) .strasse true = .ja ∧ aufAnhaengige (.stammfassung1930 false) .weg true = .ja ∧
+    aufAnhaengige (.stammfassung1930 false) .wasserbau true = .ja ∧ aufAnhaengige (.stammfassung1930 false) .eisenbahn true = .offen ∧
+    aufAnhaengige (.stammfassung1930 true) .strasse true = .nein ∧ aufAnhaengige (.stammfassung1930 true) .eisenbahn true = .offen ∧
+    aufAnhaengige .ausdehnung1944 .eisenbahn true = .ja ∧ aufAnhaengige .ausdehnung1944 .strasse false = .offen ∧
+    aufAnhaengige (.stammfassung1930 false) .strasse false = .offen := by decide
 
 /-- § 7 (1944) Satz 1: Gelten die §§ 15 bis 22a in diesem Gebiet? Wo sie schon galten, ja; sonst ab dem 1. 10. 1944.
     @key 10001787/p7@NOR12160185/t1/satz1 -/

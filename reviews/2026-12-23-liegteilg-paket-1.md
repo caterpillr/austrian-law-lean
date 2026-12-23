@@ -1,6 +1,6 @@
 # LiegTeilG, Paket 1: Liegenschaftsteilungsgesetz (BGBl. Nr. 3/1930)
 
-Stand: 22. Dezember 2026, Zweig `liegteilg-1`. Keine Rechtsauskunft.
+Stand: 23. Dezember 2026 (nach dem Review, 22 Befunde behoben, `reviews/2026-12-23-liegteilg-paket-1-review.md`), Zweig `liegteilg-1`. Keine Rechtsauskunft.
 
 ## Umfang
 
@@ -18,14 +18,16 @@ Stand: 22. Dezember 2026, Zweig `liegteilg-1`. Keine Rechtsauskunft.
 | `LiegTeilG/Grundkataster` | §§ 26, 28, 31 bis 33 |
 | `LiegTeilG/Gesetzeskopf` | § 0 |
 
-In `LiegTeilG/Abschreibung` und `LiegTeilG/Aufforderung` sind nur `@key`-Verweise ergänzt. `Fragen/Grundstuecksteilung` hat zwei neue Fragen (Straße ohne Zustimmung; Plan vom Geometer).
+In `LiegTeilG/Abschreibung` sind nur `@key`-Verweise ergänzt, in `LiegTeilG/Aufforderung` `@key`-Verweise und `einspruchRechtzeitigTrotzGesuch` (§ 6 Abs 2 Satz 1 und 3). `Fragen/Grundstuecksteilung` hat zwei neue Fragen (Straße ohne Zustimmung; Plan vom Geometer).
 
 ## Lesarten und Annahmen
 
 * Ohne ‚nur‘ kein Umkehrschluss: die Funktionen geben außerhalb des geregelten Falls ‚offen‘.
-* § 3 Abs 1 nach OGH RS0131185 und RS0132926 für Miteigentümer und Nacherben teleologisch reduziert; RS0066239 (1965) spricht für Miteigentümer anders (Spannung im Modul).
-* § 20 Abs 2 Satz 1: das Verschulden trägt die Haftung (RS0066358, 1977, zur alten Fassung). Der Wortlaut der geltenden Fassung nennt es nicht.
-* § 28 Abs 3: Überschreitung der Frist nach der Freie-Tage-Regel des Grundbuchsverfahrens (`GBG.Grundbuchsfristen.fristGB`), obwohl § 28 Abs 4 auf das Außerstreitverfahren verweist. Nicht geprüft.
+* § 3 Abs 1 nach OGH RS0131185 für Miteigentümer teleologisch reduziert (RS0066239 von 1965 ist überholt); beim Nacherben ist die Zustimmung nur bei Genehmigung der Substitutionsbehörde entbehrlich (RS0132926).
+* § 4 Abs 1: ein Verbot nach § 364c ABGB sperrt das Aufforderungsverfahren nicht (5 Ob 100/93, RS0018226; RS0018219 ist aufgegeben).
+* § 20 Abs 2 Satz 1: mit Verschulden haftet der Antragsteller, ohne Verschulden ist es offen (der Wortlaut nennt keines, RS0066358 von 1977 zur alten Fassung verlangt eines).
+* § 28 Abs 3: Fristende nach § 126 Abs 2 ZPO (über § 23 AußStrG) und nach Art 5 EuFrÜb (Art 1 Abs 1 lit a erfasst gerichtlich bestimmte Fristen); nur bei Übereinstimmung eine Antwort, sonst ‚offen‘, vor dem 1. 1. 2012 ‚offen‘.
+* §§ 15, 18 alt und neu: maßgeblich ist der Tag der Entscheidung (§ 39 Abs 5). Was die alte Liste nicht nennt (Lawinenschutz, Reste mit Eigentumsübertragung, ohne Bau Aufgelassenes), ist ‚offen‘; bei § 18 alt folgen die Ziffern der alten Fassung (Z 2 = Aufgelassenes, Z 3 = Reste).
 * § 1 Abs 1 Z 3: ‚mindestens zwei Jahre‘ als 24 Monate.
 * § 2: der Tag des Antrags bestimmt die Fassung, § 39 Abs 3 und 4 knüpfen an Bescheinigung und Speicherung an.
 * § 11: fehlt eine Voraussetzung, sagt die Funktion, dass der Einspruch nicht unter § 11 fällt.
@@ -39,6 +41,9 @@ Eine Funktion entscheidet die Fassung: `Uebergangsrecht.fassungGilt` (Vergleich 
 | Antrag (§ 2) | 1. 1. 2009 / 1. 5. 2012 | alte Fassung | Fassung 2008 / 2012 |
 | Abschreibung (§§ 3 Abs 3, 4 Abs 4) | 1. 5. 2012 | nur Ausfertigung | auch Zustimmung, Treuhänder |
 | Antrag (§ 3a) | 1. 11. 2012 | offen | Eintragung unterbleibt ohne Angabe |
+| Antrag (§ 2 Abs 1 Satz 2) | 1. 5. 2012 | offen | nur ein Plan je Antrag |
+| Entscheidung (§§ 15, 18, 19; § 39 Abs 5) | 1. 1. 2009 | alte Fassung mit Wertgrenze | ohne Zustimmung |
+| Fristende § 28 | 1. 1. 2012 | offen | § 126 ZPO und Art 5 |
 | Beschluss (§§ 13, 16) | 1. 1. 2009 / 1. 7. 2013 | offen | Fassung 2008 / 2013 (Rang) |
 | §§ 14, 15, 19, 22 | 1. 1. 2009 | alte Fassung | Fassung 2008 |
 | §§ 18, 20, 32 | 1. 1. 2009 / 1. 5. 2012 | alt | 2008 / 2012 |
@@ -46,7 +51,7 @@ Eine Funktion entscheidet die Fassung: `Uebergangsrecht.fassungGilt` (Vergleich 
 | Sonderverfahren (§ 39 Abs 5): Entscheidung | 1. 1. 2009 | alt, auch bei Einlangen davor | neu, auch bei Einlangen davor (RS0127788) |
 | Plan (§ 39 Abs 3): Bescheinigung | 1. 1. 2009 | keine Ganzheit | nur zur Gänze |
 | Frühere lastenfreie Abschreibung (Art 2) | 6. 7. 1961 | zählt für die Fünfjahressperre | offen |
-| Verhalten (Art 32 Z 16, Strafe § 28) | 1. 1. 1998 | 5 000 S | 6 500 S, ab 2002 500 Euro |
+| Verhalten (Art 32 Z 16, Strafe § 28; bis dahin Art XLI Z 6 WGN 1989: ab 1. 8. 1989 5 000 S) | 1. 1. 1998 | 5 000 S | 6 500 S, ab 2002 500 Euro |
 | Abhandlung (Art 32 § 8) | 1. 1. 2005 | alt | neu |
 | Ausdehnung §§ 15 bis 22a (1944) | 1. 10. 1944 | nur, wo schon geltend | überall |
 
@@ -55,7 +60,28 @@ Vor dem 1. 8. 1989: `none` (keine Fassung im RIS abgerufen).
 
 ## Geänderte veröffentlichte Ergebnisse
 
-Keine. Kein bestehendes Modul rechnet anders, keine Signatur ist geändert.
+Keine. Die Module, die schon auf `main` sind (`Abschreibung`, `Aufforderung`, die vier alten Fragen in `Fragen/Grundstuecksteilung`), rechnen nicht anders und behalten ihre Signaturen; `Aufforderung` hat nur eine Funktion dazu.
+Für CORRECTIONS.md ist daher nichts zu übernehmen.
+
+Geänderte Signaturen und Ergebnisse gegenüber dem ersten Stand dieses Zweigs (nie veröffentlicht):
+
+| Name | vorher | jetzt |
+| --- | --- | --- |
+| `Teilungsplan.planzahlZulaessig` | `nein` ab 1. 1. 2009 | `nein` ab 1. 5. 2012 |
+| `Abschreibungsverfahren.aufforderungEinleitbar` | Sperre bei Verbot | entfällt (`Aufforderung.aufforderungAnwendbar`) |
+| `Abschreibungsverfahren.Beteiligter.nacherbe` | stets `nein` | Eingabe Genehmigung: mit ihr `ja` |
+| `Einspruchsverfahren.haftet` | ohne Verschulden `nein` | `offen` |
+| `Anlagenverfahren.Grundstueck.rest`, `.aufgelassen` | ohne Eingabe | Eingabe Übertragung bzw. bei Herstellung; vor 2009 teils `offen` |
+| `Anlagenverfahren.alteDurchfuehrung` | (tag, aufgelassen, neueEinlage, …) | (tag, Grundstueck, neueEinlage, …); Grenze auch für Aufgelassenes |
+| `Anlagenverfahren.beschlussGrundlage`, `nachweisNoetig` | ohne Tag | Tag, vor 2009 `offen` |
+| `Anlagenverfahren.kuratorBestellen` | `Wertung` | `Kuratorschritt` |
+| `Anlagenverfahren.durchfuehrungOhneZustimmung` | neu | wählt über `verfahrensrecht39` alt oder neu |
+| `Uebergangsrecht.aufAnhaengige` | (anlass, anhaengig) | (anlass, Anlagenart, anhaengig); § 34 bei Eisenbahn `offen` |
+| `ZweiGerichte.wirktNachAbschreibung` | (fallParagraf3) | (neueEinlage, passendeEinlage, uebertragen) |
+| `Grundkataster.fristUeberschritten` | Freitagsregel GBG | (karfreitag, …); § 126 ZPO und Art 5 |
+| `Grundkataster.Kenntnisquelle.verlassenschaft` | Bool | Daten der Abhandlung (`neuesAbhandlungsrecht`) |
+| `Aufforderung.einspruchRechtzeitigTrotzGesuch` | neu | Gesuch ändert die Frist nicht |
+| `Gesetzeskopf.liegteilg_kopf` und Konstanten | Satz | entfällt, reiner Text |
 
 ## Rechtsprechung
 
@@ -66,7 +92,7 @@ Zu den Übergangsbestimmungen der Artikel: Suchworte in den Entscheidungstexten 
 
 ## Nicht modelliert
 
-`@nicht-modelliert`: § 3 Abs 4 und § 13 Abs 2 Satz 3 (Verständigung), § 6 Abs 1 (Zustellvorschriften), § 6 Abs 2 Satz 1 und 3 (keine Erstreckung, keine Wiedereinsetzung), § 7 Abs 1 Satz 2 (Verständigung),
+`@nicht-modelliert`: § 3 Abs 4 und § 13 Abs 2 Satz 3 (Verständigung), § 6 Abs 1 (Zustellvorschriften), § 7 Abs 1 Satz 2 (Verständigung),
 Art 17 § 6 (Sprachklausel), Art 32 Z 1 Satz 1 und lit a bis c (andere Gesetze), Art 32 Z 16 Satz 2.
 Außerdem: Planbescheinigung nach § 39 VermG, Teilung ohne wirtschaftliches Interesse (RS0066232), Rekursfristen, Einbücherung nach § 18 Abs 2 alt.
 
@@ -77,12 +103,13 @@ Außerdem: Planbescheinigung nach § 39 VermG, Teilung ohne wirtschaftliches Int
 
 Die zwei Überlebenden sind gleichwertig: in `zulaessigMitAnderenGesetzen` und `faelltUnter11` werden nur die beiden Argumente von `Wertung.und` vertauscht.
 
-Die Änderungen an `Abschreibung`, `Aufforderung` (nur Docstrings) und die zwei neuen Fragen sind nicht mutiert.
+Die Änderungen an `Abschreibung` (nur Docstrings) und die zwei Fragen sind nicht mutiert.
+
+Nach der Behebung des Reviews (23. Dezember 2026) wurden nur die geänderten Definitionen mutiert (`-j 1`): 180 Mutanten, 168 gültig, 167 getötet, 1 überlebt, 12 ungültig. Der Überlebende ist gleichwertig: in
+`durchfuehrungOhneZustimmung` liefert `nachweisNoetig` für Eigentümer und Buchberechtigte dasselbe ‚nein‘.
 
 ## Nicht geprüft
 
 * Kein Gate, kein Vollbau, keine Linkprüfung der Webseite (`verify/ApiIndex.lean` braucht den Vollbau).
-* **`verify/test_ris.py` schlägt in diesem Stand fehl** (`Doppelter Eintrag in stand.json`, LiegTeilG §§ 7 und 8). Die §§ 7 und 8 aus dRGBl. I S 216/1944 stehen im RIS unter derselben Bezeichnung wie die §§ 7 und 8
-  des Stammgesetzes. Nötig sind zwei Zeilen in `UEBERGANGSPARAGRAPHEN` (wie für das WGG, Commit fba0f030). `verify/` lag außerhalb des Auftrags; mit dem Zusatz liefen alle 89 Tests durch.
 * Vorfassungen vor dem 1. 8. 1989 (außer § 2 ab 1969 und dem Stammwortlaut von 1930).
 * Die Kundmachungstage der Novellen.

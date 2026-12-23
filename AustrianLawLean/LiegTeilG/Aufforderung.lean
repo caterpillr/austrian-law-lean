@@ -88,8 +88,8 @@ und § 14 null Treffer). Die Rechtssätze wurden im Wortlaut der Abfrage gelesen
 * **Die Postlaufzeit ist offen (§ 6 Abs 2 Satz 2, der Wortlaut ist zweideutig, `Eingabetag`, `einspruchRechtzeitigPost`):** „Bei ihrer Berechnung dürfen die Tage
   des Postenlaufes nicht abgerechnet werden“ lässt sich so lesen, dass der Postlauf nicht von der Frist abzuziehen ist (dann zählt das Einlangen bei Gericht, § 7 Abs 1, und
   der Absender trägt das Risiko), oder so, dass er nicht mitgerechnet wird (dann genügt die Postaufgabe). Das Modell rechnet beide Tage und gibt, wenn sie verschieden ausgehen, `offen`
-  (`einspruch_post_lesarten`); eine Entscheidung dazu fand sich nicht. Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): das Modell hat dafür keine
-  Eingabe, ein verspäteter Einspruch ist nach § 7 Abs 2 zurückzuweisen (`einspruch_verspaetet_zurueckzuweisen`).
+  (`einspruch_post_lesarten`); eine Entscheidung dazu fand sich nicht. Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): ein Gesuch darum ändert die Frist nicht
+  (`einspruchRechtzeitigTrotzGesuch`, `keine_erstreckung_keine_wiedereinsetzung`), ein verspäteter Einspruch ist nach § 7 Abs 2 zurückzuweisen (`einspruch_verspaetet_zurueckzuweisen`).
 * **Ein Mitberechtigter genügt (`rs0122077_einer_genuegt`):** Steht ein Servitutsrecht allen Mit- und Wohnungseigentümern der herrschenden
   Liegenschaft gemeinsam zu, verhindert der Widerspruch eines Einzigen die lastenfreie Abschreibung ganz (OGH RS0122077). Die Übertragung auf
   andere Gemeinschaften von Buchberechtigten ist eine **Analogie** und nicht modelliert; dass die Abschreibung „möglich“ ist, wenn niemand widerspricht, steht nicht im
@@ -122,15 +122,11 @@ nennt (die Lesart steht in `einspruchRechtzeitigPost`).
 
 ## Nicht modelliert
 
-* Die Zustellung nach den Vorschriften für Klagen (§ 6 Abs 1, § 19), Kuratoren (§ 19 Abs 2), die Bestätigung des Gerichts über den
-  unterbliebenen Einspruch (§ 8), die Zahlung der Schuld und die Entscheidung über die Unwirksamkeit des Einspruchs und den Grundtausch
-  (§§ 9 Abs 2, 10 bis 12), die Wiederherstellung des früheren Grundbuchsstandes (§ 14 Abs 1 Satz 4, § 20 Abs 1 Satz 4), die Anmerkung des
-  Einspruchs (§ 14 Abs 2) und die Anmerkungen der Rangordnung (§ 3 Abs 3).
-* Die Sonderbestimmungen für Straßen-, Weg-, Eisenbahn- und Wasserbauanlagen (§§ 15 bis 22) im Übrigen: Das Modul rechnet nur die Frist des
-  § 20 Abs 1 und die Verjährung des § 20 Abs 2, nicht, ob das Sonderverfahren anwendbar ist (§ 15).
-* Das Verfahren der Abschreibung und Zuschreibung bei zwei Gerichten (§§ 23 bis 25), die Übereinstimmung mit dem Grundkataster (§ 26), die
-  Geldstrafe bis 500 Euro bei Säumnis mit der Eigentumseintragung (§ 28 Abs 3), die Anfechtung (§ 32).
-* Die Höhe des Schadensersatzes nach § 20 Abs 2 und das Verschulden.
+* Die Zustellung nach den Vorschriften für Klagen (§ 6 Abs 1, § 19 Abs 1) und die Höhe des Schadenersatzes nach § 20 Abs 2.
+* Was dieses Modul nicht rechnet, steht in eigenen Modulen: Einspruchsfolgen, Unwirksamerklärung, Wiederherstellung und das Verschulden (`Einspruchsverfahren`), die Rangordnung (`Abschreibungsverfahren`), die §§ 15 bis 22
+  (`Anlagenverfahren`), zwei Gerichte (`ZweiGerichte`), Grundkataster, Geldstrafe und Rechtsmittel (`Grundkataster`).
+
+**Mutation (23. 12. 2026), geänderte Definitionen `einspruchRechtzeitigTrotzGesuch`:** 3 Mutanten, 3 gültig, 3 getötet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -217,6 +213,31 @@ theorem einspruch_karfreitag :
     Wertung zum Karfreitag offen ist: ein Beispiel für die Regel, dass es keine Wiedereinsetzung gibt. -/
 theorem einspruch_verspaetet_zurueckzuweisen :
     einspruchRechtzeitig .offen ⟨2026, 9, 7⟩ ⟨2026, 11, 1⟩ = .nein := by decide
+
+/-- Womit ein Aufgeforderter die Frist verlängern will. -/
+inductive Fristgesuch where
+  | keines
+  | erstreckung (beantragtBis : Datum)
+  | wiedereinsetzung
+  deriving DecidableEq, Repr
+
+/-- § 6 Abs 2 Satz 1 und 3: Ist der Einspruch rechtzeitig, wenn um Erstreckung oder Wiedereinsetzung angesucht wurde? Ein Gesuch ändert nichts, die gesetzliche Frist gilt.
+    @key 10001787/p6/abs2/satz1
+    @key 10001787/p6/abs2/satz3 -/
+def einspruchRechtzeitigTrotzGesuch (karfreitag : Wertung) (gesuch : Fristgesuch) (zustellung erhoben : Datum) : Wertung :=
+  match gesuch with
+  | .keines => einspruchRechtzeitig karfreitag zustellung erhoben
+  | .erstreckung _ => einspruchRechtzeitig karfreitag zustellung erhoben
+  | .wiedereinsetzung => einspruchRechtzeitig karfreitag zustellung erhoben
+
+/-- **Satz:** Ein Einspruch nach Fristende bleibt verspätet, auch wenn um Erstreckung bis zu einem späteren Tag oder um Wiedereinsetzung angesucht wurde. -/
+theorem keine_erstreckung_keine_wiedereinsetzung :
+    einspruchRechtzeitigTrotzGesuch .offen (.erstreckung ⟨2026, 11, 30⟩) ⟨2026, 9, 7⟩ ⟨2026, 10, 8⟩ = .nein ∧
+    einspruchRechtzeitigTrotzGesuch .offen .wiedereinsetzung ⟨2026, 9, 7⟩ ⟨2026, 10, 8⟩ = .nein ∧
+    einspruchRechtzeitigTrotzGesuch .offen .keines ⟨2026, 9, 7⟩ ⟨2026, 10, 7⟩ = .ja ∧
+    einspruchRechtzeitigTrotzGesuch .offen .keines ⟨2026, 9, 7⟩ ⟨2026, 10, 8⟩ = .nein ∧
+    einspruchRechtzeitigTrotzGesuch .offen (.erstreckung ⟨2026, 11, 30⟩) ⟨2026, 9, 7⟩ ⟨2026, 10, 7⟩ = .ja ∧
+    einspruchRechtzeitigTrotzGesuch .offen .wiedereinsetzung ⟨2026, 9, 7⟩ ⟨2026, 10, 7⟩ = .ja := by decide
 
 /-- Welcher Tag für die Rechtzeitigkeit des Einspruchs zählt (§ 6 Abs 2 Satz 2: „Bei ihrer Berechnung dürfen die Tage des Postenlaufes nicht abgerechnet werden“; **offene Lesart**). -/
 inductive Eingabetag where

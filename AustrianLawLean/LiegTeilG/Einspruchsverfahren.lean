@@ -54,8 +54,8 @@ Zu § 20 in Fassungen vor 2009 (Ausschlussfrist, alte Verjährung) siehe `Auffor
 
 ## Spannungen
 
-* **§ 20 Abs 2 Satz 1 gegen OGH RS0066358:** Der Wortlaut lässt den Antragsteller haften, wenn er ohne Einvernehmen oder Enteignung beantragt; der Rechtssatz von 1977 verlangt zu § 20 ein Verschulden. Er
-  betrifft eine alte Fassung; das Modell führt das Verschulden als Wertung, die die Haftung trägt, und hält die Frage nach der neuen Fassung damit offen, wenn sie offen ist.
+* **§ 20 Abs 2 Satz 1 gegen OGH RS0066358:** Nach dem Gesetzestext haftet, wer ohne Einvernehmen oder Enteignung beantragt; der Text nennt kein Verschulden. Der Rechtssatz von 1977 verlangt eines, legt aber den damaligen § 20 aus,
+  der auf die Regeln des Schadenersatzrechts verwies. Ob heute ein Verschulden nötig ist, ist nicht entschieden (neuere Entscheidung nicht gefunden). Die Funktion sagt deshalb bei Verschulden ‚ja‘ und sonst ‚offen‘, nie ‚nein‘.
 
 ## Befunde
 
@@ -72,6 +72,8 @@ Zu § 20 in Fassungen vor 2009 (Ausschlussfrist, alte Verjährung) siehe `Auffor
 * Die Verständigung des Antragstellers vom Einspruch (§ 7 Abs 1 Satz 2).
 * Die Sicherheit nach § 1374 ABGB (dort prüfbar), die Katastralmappe und die Zeugnisse selbst.
 * Die Anfechtung nach den §§ 870 ff ABGB (RS0129844: nicht im Einspruchsverfahren).
+
+**Mutation (23. 12. 2026), geänderte Definitionen `haftet`:** 11 Mutanten, 11 gültig, 11 getötet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -314,15 +316,15 @@ theorem umfang_der_wiederherstellung :
 def vereinbarungTraegtEinvernehmen (genehmigungNoetig genehmigt : Bool) : Wertung :=
   if genehmigungNoetig && !genehmigt then .nein else .offen
 
-/-- § 20 Abs 2 Satz 1: Haftet der Antragsteller für den Schaden? Er haftet, wenn er einen Antrag nach § 16 ohne Einvernehmen oder Enteignungsverfahren stellte und ihn ein Verschulden trifft (RS0066358, zur alten Fassung).
-    Sonst sagt Abs 2 nichts.
+/-- § 20 Abs 2 Satz 1: Haftet der Antragsteller für den Schaden? Er haftet, wenn er einen Antrag nach § 16 ohne Einvernehmen oder Enteignungsverfahren stellte und ihn ein Verschulden trifft. Ohne Verschulden ist die Haftung offen
+    (der Wortlaut nennt kein Verschulden, RS0066358 zur alten Fassung verlangt eines). Sonst sagt Abs 2 nichts.
     @key 10001787/p20/abs2/satz1 -/
 def haftet (antrag16 einvernehmen enteignungsverfahren : Bool) (verschulden : Wertung) : Wertung :=
-  if antrag16 && !einvernehmen && !enteignungsverfahren then verschulden else .offen
+  if antrag16 && !einvernehmen && !enteignungsverfahren && verschulden == .ja then .ja else .offen
 
-/-- **Satz:** Die Haftung setzt Antrag ohne Einvernehmen und ohne Enteignung voraus und folgt dem Verschulden. -/
+/-- **Satz:** Die Haftung ist nur bei Antrag ohne Einvernehmen, ohne Enteignung und mit Verschulden sicher; ohne Verschulden bleibt sie offen. -/
 theorem haftung_ausgaenge :
-    haftet true false false .ja = .ja ∧ haftet true false false .offen = .offen ∧ haftet true false false .nein = .nein ∧
+    haftet true false false .ja = .ja ∧ haftet true false false .offen = .offen ∧ haftet true false false .nein = .offen ∧
     haftet true true false .ja = .offen ∧ haftet true false true .ja = .offen ∧ haftet false false false .ja = .offen ∧
     vereinbarungTraegtEinvernehmen true false = .nein ∧ vereinbarungTraegtEinvernehmen true true = .offen ∧
     vereinbarungTraegtEinvernehmen false false = .offen := by decide

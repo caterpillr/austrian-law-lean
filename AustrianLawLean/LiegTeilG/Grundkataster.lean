@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.GBG.Grundbuchsfristen
+import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.LiegTeilG.Teilungsplan
 import AustrianLawLean.LiegTeilG.Uebergangsrecht
 
@@ -11,7 +11,7 @@ Fassung: RIS, geltende Fassung am 22. Dezember 2026, CC BY 4.0. Liegenschaftstei
 § 32 (`NOR40138416`), § 33 (`NOR12023839`).
 
 Zitate:
-* **§ 26:** „Soweit die Eintragungen im Gutsbestandsblatte des Grundbuches sich auf Tatsachen beziehen, die aus dem Grundkataster ersichtlich sind, hat das Gericht Veränderungen auf Grund des Anmeldungsbogens ohne Einvernehmung der Parteien von Amts wegen durchzuführen, wenn sich aus dem Grundbuchsstande keine Hindernisse ergeben.“
+* **§ 26 (nach dem Vermerk im RIS für das automationsunterstützte Grundbuch gegenstandslos, § 2 Abs 2 GUG):** „Soweit die Eintragungen im Gutsbestandsblatte des Grundbuches sich auf Tatsachen beziehen, die aus dem Grundkataster ersichtlich sind, hat das Gericht Veränderungen auf Grund des Anmeldungsbogens ohne Einvernehmung der Parteien von Amts wegen durchzuführen, wenn sich aus dem Grundbuchsstande keine Hindernisse ergeben.“
 * **§ 28 Abs 1:** „Erlangt das Buchgericht durch eine Mitteilung der Vermessungsbehörde amtliche Kenntnis, daß die bücherliche Eintragung des Eigentums unterblieben ist, so hat es der säumigen Partei nach deren Einvernehmung eine Frist zu bestimmen, innerhalb welcher sie die Ordnung des Grundbuchsstandes zu bewirken oder sich über die Schritte auzuweisen hat, die sie zur Beseitigung entgegenstehender Hindernisse unternommen hat.“
 * **§ 28 Abs 2:** „In gleicher Weise ist vorzugehen, wenn der Ersteher im Fall einer Zwangsversteigerung mit dem Antrag auf Einverleibung seines Eigentums und Löschung der nicht übernommenen Lasten und Rechte (§ 237 E. O.) säumig und das Exekutionsgericht zugleich Grundbuchsgericht ist; andernfalls hat das Exekutionsgericht das Grundbuchsgericht von der Säumigkeit des Erstehers zu verständigen, worauf dieses nach Absatz 1 vorzugehen hat.“
 * **§ 28 Abs 3:** „Das Überschreiten der Frist, deren Einhaltung von Amts wegen zu überwachen ist, wird durch eine im vorhinein anzudrohende und im Falle der Wiederholung zu steigernde Geldstrafe bis 500 Euro geahndet.“
@@ -54,8 +54,9 @@ Keine.
 
 ## Annahmen
 
-* Für die Überschreitung der Frist nach § 28 Abs 3 ist die Regel über Fristenden auf freie Tage angewandt (`GBG.Grundbuchsfristen.fristGB`; Grundbuchsverfahren, OGH RS0060996 dort). § 28 Abs 4 verweist aber auf das Außerstreitverfahren: ob dessen Regeln
-  zum gleichen Ergebnis führen, ist nicht geprüft.
+* Die Frist nach § 28 Abs 3 ist eine gerichtlich bestimmte Frist. § 28 Abs 4 verweist auf das Außerstreitverfahren, dort gelten nach § 23 Abs 1 AußStrG (`NOR40124990`) die Fristregeln der ZPO, also § 126 Abs 2 ZPO (`NOR40138482`: Samstag, Sonntag, Feiertag und Karfreitag verschieben das Ende).
+  Daneben gilt Art 5 EuFrÜb auch für Fristen, die ein Gericht festsetzt (Art 1 Abs 1 lit a, `NOR12010622`). `fristUeberschritten` sagt nur dann etwas, wenn beide Regeln gleich ausgehen; sonst, etwa am Karfreitag, ‚offen‘.
+* Vor dem 1. 1. 2012 (Fassung des § 126 ZPO im RIS davor ohne Samstag und Karfreitag, Samstagsgesetz nicht gelesen) ist die Frage offen.
 * Die Höchststrafe richtet sich nach dem Tag des Verhaltens (Art 32 Z 16; für die Euro-Umstellung dieselbe Regel angenommen).
 
 ## Nicht modelliert
@@ -63,6 +64,8 @@ Keine.
 * Die Einvernehmung der säumigen Partei und die Verständigung zwischen Exekutions- und Grundbuchsgericht.
 * Die Rekursfrist (§ 32 Satz 1 Außerstreit; OGH RS0007021 zur alten Fassung) und die Zulässigkeit des Revisionsrekurses.
 * Die Übermittlung der Anzeige durch die Vermessungsbehörde.
+
+**Mutation (23. 12. 2026), geänderte Definitionen `fristUeberschritten`, `fristSetzen`:** 12 Mutanten, 9 gültig, 9 getötet, 3 ungültig.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -74,6 +77,7 @@ namespace AustrianLawLean.LiegTeilG.Grundkataster
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.LiegTeilG
+open AustrianLawLean.Grundlagen.Fristende (Regel argKalender)
 
 /-! ## § 26: Veränderungen auf Grund des Anmeldungsbogens -/
 
@@ -99,22 +103,24 @@ theorem amtswegig_faelle :
 inductive Kenntnisquelle where
   | vermessungsbehoerde
   | exekution
-  | verlassenschaft (abhandlungAlt : Bool)
+  /-- `erstmalsAnhaengig`: wann die Abhandlung erstmals anhängig gemacht wurde; sonst `moeglichAb`, seit wann sie anhängig gemacht werden konnte. -/
+  | verlassenschaft (erstmalsAnhaengig : Option Datum) (moeglichAb : Datum)
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 28 Abs 1 mit OGH RS0066376: Ist die Frist zu bestimmen? Bei Kenntnis aus Mitteilung der Vermessungsbehörde oder aus einer Exekution ja; bei Verlassenschaft nach alter Fassung (Abhandlung vor 2005) ja; sonst offen.
+/-- § 28 Abs 1 mit OGH RS0066376: Ist die Frist zu bestimmen? Bei Kenntnis aus Mitteilung der Vermessungsbehörde oder aus einer Exekution ja; bei Verlassenschaft nach alter Fassung (Abhandlung vor 2005, Art 32 § 8) ja; sonst offen.
     @key 10001787/p28/abs1
     @key 10001787/p28/abs2 -/
 def fristSetzen : Kenntnisquelle → Wertung
   | .vermessungsbehoerde | .exekution => .ja
-  | .verlassenschaft alt => if alt then .ja else .offen
+  | .verlassenschaft erstmals moeglich => if Uebergangsrecht.neuesAbhandlungsrecht erstmals moeglich then .offen else .ja
   | .sonstige => .offen
 
 /-- Die Kenntnisquellen. -/
 theorem kenntnisquellen :
-    fristSetzen .vermessungsbehoerde = .ja ∧ fristSetzen .exekution = .ja ∧ fristSetzen (.verlassenschaft true) = .ja ∧
-    fristSetzen (.verlassenschaft false) = .offen ∧ fristSetzen .sonstige = .offen := by decide
+    fristSetzen .vermessungsbehoerde = .ja ∧ fristSetzen .exekution = .ja ∧ fristSetzen (.verlassenschaft (some ⟨2004, 12, 31⟩) ⟨2000, 1, 1⟩) = .ja ∧
+    fristSetzen (.verlassenschaft (some ⟨2005, 1, 1⟩) ⟨2000, 1, 1⟩) = .offen ∧ fristSetzen (.verlassenschaft none ⟨2004, 12, 31⟩) = .ja ∧
+    fristSetzen (.verlassenschaft none ⟨2005, 1, 1⟩) = .offen ∧ fristSetzen .sonstige = .offen := by decide
 
 /-- Mit welchem Interesse sich jemand beteiligen will. -/
 inductive Interesse28 where
@@ -131,9 +137,15 @@ def antragsrecht28 : Interesse28 → Wertung
 theorem antragsrecht28_faelle :
     antragsrecht28 .blossesInteresseAnRichtigemGrundbuch = .nein ∧ antragsrecht28 .berichtigungsanspruch136 = .offen := by decide
 
-/-- § 28 Abs 3: Ist die Frist überschritten? Nach den Regeln des Grundbuchsverfahrens (freie Tage verschieben das Ende). -/
-def fristUeberschritten (letzter erfuellt : Datum) : Wertung :=
-  Wertung.nicht (AustrianLawLean.GBG.Grundbuchsfristen.fristGB letzter erfuellt)
+/-- § 28 Abs 3 und 4: Ist die Frist überschritten? `letzter`: der letzte Tag der bestimmten Frist, `erfuellt`: der Tag der Erfüllung. Gerechnet nach § 126 Abs 2 ZPO (über § 23 AußStrG) und nach Art 5 EuFrÜb; gehen beide gleich
+    aus, steht die Antwort fest, sonst ‚offen‘. `karfreitag`: ob der Karfreitag nach Art 5 noch als freier Tag gilt. Vor dem 1. 1. 2012 offen.
+    @key 10001787/p28/abs3 -/
+def fristUeberschritten (karfreitag : Wertung) (letzter erfuellt : Datum) : Wertung :=
+  if !Uebergangsrecht.neuesRecht .jaenner2012 letzter then .offen
+  else
+    let zpo := (Regel.zpo126.ende (argKalender karfreitag) (Datum.toTag letzter)).rechtzeitig (Datum.toTag erfuellt)
+    let art5 := (Regel.zivilrecht.ende (argKalender karfreitag) (Datum.toTag letzter)).rechtzeitig (Datum.toTag erfuellt)
+    if zpo = art5 then Wertung.nicht zpo else .offen
 
 /-- § 28 Abs 3: Darf diese Geldstrafe verhängt werden? Nur bei Überschreitung, nach vorheriger Androhung, bis zur Höchststrafe, die am Tag des Verhaltens galt; `none`: Höchststrafe für den Tag unbekannt oder andere Währung.
     @key 10001787/p28/abs3 -/
@@ -159,10 +171,13 @@ theorem strafe_nur_angedroht :
     strafeZulaessig ⟨1985, 1, 1⟩ ⟨100, .schilling⟩ true .ja = none ∧ steigerungErfuellt (some 100) 101 = .ja ∧
     steigerungErfuellt (some 100) 100 = .nein ∧ steigerungErfuellt none 100 = .offen := by decide
 
-/-- Die Frist am freien Tag: Ende an einem Samstag, erfüllt am Montag ist nicht überschritten. -/
+/-- Die Frist am freien Tag: Ende an einem Samstag, erfüllt am Montag ist nicht überschritten; endet sie am Karfreitag (3. 4. 2026) und wird am Dienstag nach Ostern erfüllt, ist es nur sicher, wenn der Karfreitag auch nach Art 5 frei ist. -/
 theorem frist28_wochenende :
-    fristUeberschritten ⟨2026, 3, 14⟩ ⟨2026, 3, 16⟩ = .nein ∧ fristUeberschritten ⟨2026, 3, 14⟩ ⟨2026, 3, 17⟩ = .ja ∧
-    fristUeberschritten ⟨2026, 3, 13⟩ ⟨2026, 3, 13⟩ = .nein := by decide +kernel
+    fristUeberschritten .offen ⟨2026, 3, 14⟩ ⟨2026, 3, 16⟩ = .nein ∧ fristUeberschritten .offen ⟨2026, 3, 14⟩ ⟨2026, 3, 17⟩ = .ja ∧
+    fristUeberschritten .offen ⟨2026, 3, 13⟩ ⟨2026, 3, 13⟩ = .nein ∧
+    fristUeberschritten .ja ⟨2026, 4, 3⟩ ⟨2026, 4, 7⟩ = .nein ∧ fristUeberschritten .offen ⟨2026, 4, 3⟩ ⟨2026, 4, 7⟩ = .offen ∧
+    fristUeberschritten .nein ⟨2026, 4, 3⟩ ⟨2026, 4, 7⟩ = .offen ∧ fristUeberschritten .offen ⟨2012, 1, 2⟩ ⟨2012, 1, 2⟩ = .nein ∧
+    fristUeberschritten .offen ⟨2011, 12, 30⟩ ⟨2011, 12, 30⟩ = .offen := by decide +kernel
 
 /-! ## § 32 und § 28 Abs 4: Rechtsmittelregime -/
 

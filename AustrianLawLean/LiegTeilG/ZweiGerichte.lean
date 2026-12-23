@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.LiegTeilG.Abschreibungsverfahren
 
 /-!
 # Liegenschaftsteilungsgesetz: Ab- und Zuschreibung bei zwei Gerichten und Wirkung der Eintragungen (§§ 23 bis 25)
@@ -50,14 +51,17 @@ Keine.
 * Die Verständigung der Beteiligten und die Aufbewahrung des Gesuchs über den Ort hinaus.
 * Die materielle Reichweite einer Dienstbarkeit (RS0107386: § 25 Abs 2 ist nur Eintragungsrecht).
 
+**Mutation (23. 12. 2026), geänderte Definitionen `wirktNachAbschreibung`:** 10 Mutanten, 10 gültig, 10 getötet.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 23 bis 25 LiegTeilG, OGH RS0061062, RS0130358, RS0107386 | `spaetere_nur_bei_abweisung`, `raeumliche_beschraenkung_bleibt`, `zweites_gericht_weg`, `ein_gesuch`
+-- Modultabelle: §§ 23 bis 25 LiegTeilG, OGH RS0061062, RS0130358, RS0107386 | `spaetere_nur_bei_abweisung`, `raeumliche_beschraenkung_bleibt`, `zweites_gericht_weg`, `ein_gesuch`, `wirkt_nur_im_fall_des_paragraf_3`
 
 namespace AustrianLawLean.LiegTeilG.ZweiGerichte
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.LiegTeilG
 
 /-! ## § 23: ein Gesuch, zwei Gerichte -/
 
@@ -134,9 +138,18 @@ theorem zweites_gericht_weg :
 
 /-! ## § 25: Wirkung der Eintragungen -/
 
-/-- § 25 Abs 1: Behalten Eintragungen für den abgeschriebenen Bestandteil Wirksamkeit? Nur im Fall des § 3; sonst erlischt sie.
+/-- § 25 Abs 1: Behalten Eintragungen für den abgeschriebenen Bestandteil Wirksamkeit? Nur im Fall des § 3: Die Rechte werden in die Einlage des Trennstücks eingetragen (`Abschreibungsverfahren.zustimmungEntbehrlich`
+    für Buchberechtigte: neue oder passende Einlage mit Übertragung). Ohne Übertragung erlischt die Wirksamkeit; mit Übertragung ohne solche Einlage offen.
     @key 10001787/p25/abs1 -/
-def wirktNachAbschreibung (fallParagraf3 : Bool) : Wertung := Wertung.ofBool fallParagraf3
+def wirktNachAbschreibung (neueEinlage passendeEinlage uebertragen : Bool) : Wertung :=
+  if Abschreibungsverfahren.zustimmungEntbehrlich .buchberechtigter neueEinlage passendeEinlage uebertragen == .ja then .ja
+  else if uebertragen then .offen else .nein
+
+/-- **Satz:** Ohne Übertragung der Rechte erlischt die Wirksamkeit; mit Übertragung in eine neue oder passende Einlage bleibt sie. -/
+theorem wirkt_nur_im_fall_des_paragraf_3 :
+    wirktNachAbschreibung true false true = .ja ∧ wirktNachAbschreibung false true true = .ja ∧
+    wirktNachAbschreibung false false true = .offen ∧ wirktNachAbschreibung true false false = .nein ∧
+    wirktNachAbschreibung false false false = .nein := by decide
 
 /-- Was für eine Eintragung des aufnehmenden Körpers auf dem zugeschriebenen Stück gilt. -/
 structure Zuschreibungswirkung where
@@ -152,6 +165,6 @@ def wirkungZugeschrieben (raeumlichBeschraenkt : Bool) : Zuschreibungswirkung :=
 /-- **Satz:** Die Belastung trifft auch das Stück, der beschränkte Bereich bleibt. -/
 theorem raeumliche_beschraenkung_bleibt :
     (wirkungZugeschrieben true).wirktAuchFuerStueck = .ja ∧ (wirkungZugeschrieben true).raeumlicheBeschraenkungErweitert = .nein ∧
-    (wirkungZugeschrieben false).wirktAuchFuerStueck = .ja ∧ (wirkungZugeschrieben false).raeumlicheBeschraenkungErweitert = .offen ∧ wirktNachAbschreibung false = .nein ∧ wirktNachAbschreibung true = .ja := by decide
+    (wirkungZugeschrieben false).wirktAuchFuerStueck = .ja ∧ (wirkungZugeschrieben false).raeumlicheBeschraenkungErweitert = .offen := by decide
 
 end AustrianLawLean.LiegTeilG.ZweiGerichte

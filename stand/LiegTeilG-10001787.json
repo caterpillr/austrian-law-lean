@@ -319,6 +319,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/LiegTeilG/Teilungsplan.lean"
+      ],
+      "historisch": [
+        "NOR40099956"
       ]
     },
     {
@@ -397,6 +400,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/LiegTeilG/Anlagenverfahren.lean"
+      ],
+      "historisch": [
+        "NOR12023820"
       ]
     },
     {
@@ -423,6 +429,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/LiegTeilG/Anlagenverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40021879"
       ]
     },
     {
@@ -436,6 +445,9 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/LiegTeilG/Anlagenverfahren.lean"
+      ],
+      "historisch": [
+        "NOR12023824"
       ]
     },
     {

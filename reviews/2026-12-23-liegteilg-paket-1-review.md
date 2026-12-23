@@ -149,3 +149,30 @@ Exit 0; „1561 Fehlzitate in 435 Dateien (Bestand 1581)“, 132 Dateien ohne Te
 * Die älteren Teile von `Aufforderung` und `Abschreibung` (nur Stellen-Verweise geändert) außer im Zusammenhang der Fragen.
 * Landesrecht, VermG, Grundbuchsverfahren außerhalb der zitierten Bestimmungen.
 * 25 Rechtssatz-Zitate, die das Werkzeug mangels Zwischenspeicher nicht prüft, nur soweit oben genannt.
+
+## Behebung
+
+Geprüft am Normtext (RIS) und, wo genannt, am Entscheidungs- oder Kundmachungstext. Alle 22 Befunde trugen.
+
+1. §§ 17, 18 alt: `alteDurchfuehrung` rechnet mit den Ziffern der alten Fassung (`NOR12023820`, `NOR40021879`); Grenze für Z 1 und 2, Reste (alt Z 3) ohne, Ausgleich nur für Z 1.
+2. `planzahlZulaessig`: `nein` erst ab 1. 5. 2012, Grenztage 30. 4. und 1. 5.
+3. Sperre gestrichen (`aufforderungEinleitbar` entfällt), RS0018219 als aufgegeben geführt; 5 Ob 100/93 im Volltext gelesen.
+4. `haftet`: ohne Verschulden `offen`; Spannung neu gefasst.
+5. Nacherbe: Genehmigung der Substitutionsbehörde als Eingabe.
+6. `Grundstueck.rest`/`.aufgelassen` mit Eingaben; was die alte Liste nicht nennt, ist vor 2009 `offen` (RS0118784 genannt).
+7. `aufAnhaengige` mit `Anlagenart`; § 34 bei Eisenbahn `offen`.
+8. `kuratorBestellen` mit dem Zustand `aeusserungAusstehend`.
+9. `einspruchRechtzeitigTrotzGesuch` an die Einspruchsfrist angeschlossen (Schlüssel § 6 Abs 2 Satz 1 und 3).
+10. `beschlussGrundlage` und `nachweisNoetig` mit Tag, vor 2009 `offen`.
+11. `fristUeberschritten`: § 126 ZPO und Art 5 (Art 1 Abs 1 lit a erfasst gerichtliche Fristen), nur bei Übereinstimmung; vor 2012 `offen`. Damit ist der Karfreitagsfall ohne Entscheidung zur Notifikation `offen`.
+12. Satz und Konstanten gestrichen, § 0 ist reiner Text (kein Schlüssel braucht die Konstanten).
+13. `wirktNachAbschreibung` hängt an `zustimmungEntbehrlich` (§ 3).
+14. `verfahrensrecht39` über `durchfuehrungOhneZustimmung`, `neuesAbhandlungsrecht` über `fristSetzen` angeschlossen.
+15. Satz zu `fassungGilt` berichtigt.
+16. Art XLI Z 6 WGN 1989 genannt (BGBl. Nr. 343/1989 gelesen).
+17. RS0066239 als überholt bezeichnet.
+18. RS0017895 und VwGH 2008/06/0016 als altes Recht gekennzeichnet.
+19. Vermerk ‚gegenstandslos‘ (§ 2 Abs 2 GUG) bei § 26.
+20. Frage zur Straße: Rekurs (30 Tage) und Ersatzanspruch mit Fristen, Stand und Annahme.
+21. Frage zum Plan: Wirkungsbereich, Planbescheinigung nach § 39 VermG als Bundesrecht.
+22. ‚Nicht modelliert‘ in `Aufforderung` verweist auf die neuen Module.

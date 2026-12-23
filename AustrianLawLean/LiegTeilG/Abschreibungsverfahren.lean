@@ -1,5 +1,4 @@
 import AustrianLawLean.LiegTeilG.Abschreibung
-import AustrianLawLean.LiegTeilG.Aufforderung
 import AustrianLawLean.LiegTeilG.Uebergangsrecht
 
 /-!
@@ -42,7 +41,7 @@ Abgefragt am 22. Dezember 2026 (RIS Justiz: `"LiegTeilG §3"` 33 Treffer, `§4` 
 * **OGH RS0018222** (`ECLI:AT:OGH0002:1980:RS0018222`, 5Ob14/80 u. a.): »Eine lastenfreie Abschreibung ohne Zustimmung des Dienstbarkeitsberechtigten ist nur zulässig, wenn feststeht, dass sich die Dienstbarkeit nicht länger auch auf das abzuschreibende Trennstück erstreckt. Das hat der Antragsteller durch für das Grundbuchsverfahren ausreichende Urkunden darzutun. Dass der zur Zeit der Dienstbarkeitsherstellung erstellte Plan nicht mehr in der Urkundensammlung vorhanden ist, geht zu Lasten des Antragstellers.«
 * **OGH RS0061113** (`ECLI:AT:OGH0002:1993:RS0061113`, 5Ob1105/92; 5Ob90/99t; 5Ob39/13s; 5Ob111/18m; 5Ob191/21f): »Wird die lastenfreie Abschreibung beantragt, so darf die Abschreibung unter Mitübertragung der Lasten nicht bewilligt werden, weil sie etwas anderes darstellt, als die Partei zunächst begehrte«
 * **OGH RS0060791** (`ECLI:AT:OGH0002:1979:RS0060791`, 5Ob34/79): »Die bei einer Abschreibung zu verständigenden Buchberechtigten sind auch Rekursberechtigte gemäß § 122 GBG. Wird ohne Zustimmung der Servitutsberechtigten und ohne Aufforderungsverfahren ein Teil einer Liegenschaft lastenfrei abgeschrieben, obwohl sich eine Servitut auch auf diesen Teil erstreckt, so ist der Servitutsberechtigte in seinen bücherlichen Rechten verletzt.«
-* **OGH RS0018219** (`ECLI:AT:OGH0002:1976:RS0018219`, 5Ob22/76; 5Ob100/93): »Bei Beschränkung der Antragsteller in der Verfügung über die Substanz der Liegenschaft (Verbot nach § 364 c ABGB) darf das Verfahren nach § 4 LiegTeilG nicht eingeleitet werden.«
+* **OGH RS0018219** (`ECLI:AT:OGH0002:1976:RS0018219`, 5Ob22/76; 5Ob100/93), **aufgegeben:** »Bei Beschränkung der Antragsteller in der Verfügung über die Substanz der Liegenschaft (Verbot nach § 364 c ABGB) darf das Verfahren nach § 4 LiegTeilG nicht eingeleitet werden.« 5 Ob 100/93 (21. 12. 1993, Volltext gelesen) hat die Vorentscheidung SZ 49/125 ausdrücklich nicht aufrecht erhalten: Trotz Verbots nach § 364c ABGB kann das Verfahren eingeleitet werden, der Verbotsberechtigte ist als Buchberechtigter aufzufordern (RS0018226, `Aufforderung`). Das Modell sperrt deshalb nicht.
 * **VwGH** (`ECLI:AT:VWGH:2021:RA2021060066.L01`, Ra 2021/06/0066): »Die Beurkundung gemäß § 13 LiegTeilG 1929 stellt keinen Bescheid dar. Sie bildet als öffentliche Urkunde nur einen Teilakt im Verfahren zur Verbücherung von Abschreibungen von einem Grundbuchskörper, die die Voraussetzungen des § 13 Abs. 3 und 4 LiegTeilG 1929 erfüllen, und entfaltet insbesondere hinsichtlich (der Wirksamkeit) des Titels des Eigentumserwerbs keine Bindungswirkung für das Zivilgericht.«
 
 Die übrigen Treffer zu § 3 betreffen den Umfang einzelner dinglicher Rechte (Bestandrecht, Vorkaufsrecht, Wiederkaufsrecht, Wohnungsrecht, Fischereirecht, Reallast), die Teilung von
@@ -50,11 +49,11 @@ Grundbuchskörpern ohne wirtschaftliche Notwendigkeit (RS0017870, RS0066232) und
 
 ## Spannungen
 
-* **OGH RS0066239 (1965) gegen RS0131185:** Der ältere Rechtssatz verlangt bei neuer Einlage nicht die Zustimmung aller Miteigentümer, der jüngere (2016) verlangt sie wegen § 828 ABGB. Das Modell folgt RS0131185.
+Keine. OGH RS0066239 (1965) ist überholt: Er verlangt bei neuer Einlage nicht die Zustimmung aller Miteigentümer, führt aber selbst 5 Ob 128/16h (RS0131185) als gegenteilig; das Modell folgt RS0131185.
 
 ## Befunde
 
-* **Die Rechte der Buchberechtigten allein ersetzen weder die Miteigentümer noch die Nacherben (`miteigentuemer_und_nacherbe_stets`):** OGH RS0131185, RS0132926.
+* **Die Übertragung der Rechte ersetzt die Zustimmung der Miteigentümer nie, beim Nacherben nur mit Genehmigung der Substitutionsbehörde (`miteigentuemer_stets_nacherbe_ohne_genehmigung`):** OGH RS0131185, RS0132926.
 * **Bestandrechte fallen durch die räumliche Beschränkung nicht weg (`bestandrecht_bleibt`):** OGH RS0122788.
 * **Der Weg über die Beurkundung braucht weder Urkunde noch Zustimmung noch Aufforderung (`beurkundung_ersetzt`).**
 * **Die Rangfolge zweier Beschlüsse entscheidet die Übergabe an die Einlaufstelle; bei gleicher Zeit offen (`rang_nach_uebergabe`).**
@@ -68,19 +67,18 @@ Grundbuchskörpern ohne wirtschaftliche Notwendigkeit (RS0017870, RS0066232) und
 
 * Die Verständigung aller Beteiligten (§ 3 Abs 4, § 13 Abs 2 Satz 3): eine Verfahrenspflicht ohne Rechtsfolge im Modell; nach RS0060791 sind die Verständigten rekursberechtigt.
 * Die Zustellung der Aufforderung nach den Vorschriften für Klagen (§ 6 Abs 1).
-* Erstreckung und Wiedereinsetzung (§ 6 Abs 2 Satz 1 und 3): Es gibt sie nicht, daher rechnet `Aufforderung.einspruchRechtzeitig` nur mit Zustellung und Einbringung.
 * Die Höhe der Entschädigungen und die Teilung ohne wirtschaftliches Interesse (RS0066232).
+
+**Mutation (23. 12. 2026), geänderte Definitionen `zustimmungEntbehrlich`:** 9 Mutanten, 9 gültig, 9 getötet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
 /-! @nicht-modelliert 10001787/p3/abs4: Reine Verständigungspflicht des Gerichts, kein Ergebnis hängt im Modell davon ab.
     @nicht-modelliert 10001787/p13/abs2/satz3: Reine Verständigungspflicht; die Folge (Rekursrecht) steht in § 122 GBG.
-    @nicht-modelliert 10001787/p6/abs1: Verweis auf die Zustellvorschriften für Klagen (ZPO), hier nicht modelliert.
-    @nicht-modelliert 10001787/p6/abs2/satz1: Verbot der Erstreckung; die Fristberechnung hat keinen Eingang dafür.
-    @nicht-modelliert 10001787/p6/abs2/satz3: Ausschluss der Wiedereinsetzung; die Fristberechnung hat keinen Eingang dafür. -/
+    @nicht-modelliert 10001787/p6/abs1: Verweis auf die Zustellvorschriften für Klagen (ZPO), hier nicht modelliert. -/
 
--- Modultabelle: §§ 3 bis 6, 13 Abs 1 und 2 LiegTeilG, OGH RS0131185, RS0122788, RS0109559, RS0018219, VwGH Ra 2021/06/0066 | `miteigentuemer_und_nacherbe_stets`, `bestandrecht_bleibt`, `rangordnung_an_den_grenzen`, `rang_nach_uebergabe`, `beurkundung_ersetzt`
+-- Modultabelle: §§ 3 bis 6, 13 Abs 1 und 2 LiegTeilG, OGH RS0131185, RS0132926, RS0122788, RS0109559, VwGH Ra 2021/06/0066 | `miteigentuemer_stets_nacherbe_ohne_genehmigung`, `bestandrecht_bleibt`, `rangordnung_an_den_grenzen`, `rang_nach_uebergabe`, `beurkundung_ersetzt`
 
 namespace AustrianLawLean.LiegTeilG.Abschreibungsverfahren
 
@@ -94,21 +92,24 @@ open AustrianLawLean.LiegTeilG
 inductive Beteiligter where
   | buchberechtigter
   | miteigentuemer
-  | nacherbe
+  /-- `behoerdeGenehmigt`: die Substitutionsbehörde hat die Verfügung genehmigt. -/
+  | nacherbe (behoerdeGenehmigt : Bool)
   deriving DecidableEq, Repr
 
 /-- § 3 Abs 1: Ist die Zustimmung entbehrlich? `uebertragen`: die Rechte werden in die Einlage des Trennstücks eingetragen, Pfandrechte als Simultanhypotheken. `neueEinlage`: eine neue Einlage wird eröffnet;
-    `passendeEinlage`: das Trennstück wird einer bestehenden Einlage ohne oder mit gleichrangiger und inhaltlich gleicher Belastung zugeschrieben (RS0109559). Miteigentümer und Nacherben müssen stets zustimmen
-    (RS0131185, RS0132926). Sonst sagt Abs 1 nichts.
+    `passendeEinlage`: das Trennstück wird einer bestehenden Einlage ohne oder mit gleichrangiger und inhaltlich gleicher Belastung zugeschrieben (RS0109559). Miteigentümer müssen stets zustimmen (RS0131185);
+    die Zustimmung des Nacherben ist nur bei Genehmigung der Substitutionsbehörde entbehrlich (RS0132926). Sonst sagt Abs 1 nichts.
     @key 10001787/p3/abs1 -/
 def zustimmungEntbehrlich (b : Beteiligter) (neueEinlage passendeEinlage uebertragen : Bool) : Wertung :=
   match b with
-  | .miteigentuemer | .nacherbe => .nein
+  | .miteigentuemer => .nein
+  | .nacherbe genehmigt => Wertung.ofBool genehmigt
   | .buchberechtigter => if (neueEinlage || passendeEinlage) && uebertragen then .ja else .offen
 
-/-- **Satz (OGH RS0131185, RS0132926):** Die Übertragung der Rechte ersetzt die Zustimmung der Miteigentümer und Nacherben nie. -/
-theorem miteigentuemer_und_nacherbe_stets (n p u : Bool) :
-    zustimmungEntbehrlich .miteigentuemer n p u = .nein ∧ zustimmungEntbehrlich .nacherbe n p u = .nein := by
+/-- **Satz (OGH RS0131185, RS0132926):** Die Übertragung der Rechte ersetzt die Zustimmung der Miteigentümer nie, die des Nacherben nicht ohne Genehmigung der Substitutionsbehörde; mit ihr ist sie entbehrlich. -/
+theorem miteigentuemer_stets_nacherbe_ohne_genehmigung (n p u : Bool) :
+    zustimmungEntbehrlich .miteigentuemer n p u = .nein ∧ zustimmungEntbehrlich (.nacherbe false) n p u = .nein ∧
+    zustimmungEntbehrlich (.nacherbe true) n p u = .ja := by
   cases n <;> cases p <;> cases u <;> decide
 
 /-- Für sonstige Buchberechtigte: neue oder passende Einlage mit Übertragung genügt; ohne Übertragung oder ohne Einlage bleibt es offen. -/
@@ -158,16 +159,9 @@ theorem rangordnung_an_den_grenzen :
     rangordnungHindert ⟨2012, 4, 30⟩ true true false false = false ∧ rangordnungHindert ⟨2026, 1, 1⟩ true false false false = true ∧
     rangordnungHindert ⟨2026, 1, 1⟩ false false false false = false := by decide
 
-/-! ## §§ 4 und 5: Antrag auf Aufforderung und seine Anmerkung -/
+/-! ## §§ 4 und 5: Antrag auf Aufforderung und seine Anmerkung
 
-/-- § 4 Abs 1 mit OGH RS0018219: Darf das Aufforderungsverfahren eingeleitet werden? Nicht, wenn der Antragsteller in der Verfügung über die Substanz beschränkt ist (Verbot nach § 364c ABGB). -/
-def aufforderungEinleitbar (g : Aufforderung.Gegenstand) (verfuegungsverbot : Bool) : Bool :=
-  Aufforderung.aufforderungAnwendbar g && !verfuegungsverbot
-
-/-- **Satz (OGH RS0018219, RS0121708):** Weder ein Verfügungsverbot noch der ganze Grundbuchskörper erlaubt die Aufforderung. -/
-theorem aufforderung_einleitung :
-    aufforderungEinleitbar .teil false = true ∧ aufforderungEinleitbar .teil true = false ∧
-    aufforderungEinleitbar .ganzerGrundbuchskoerper false = false := by decide
+Ob das Aufforderungsverfahren möglich ist, sagt `Aufforderung.aufforderungAnwendbar`. -/
 
 /-- Nutzungsrechte nach dem Patent RGBl. Nr. 130/1853 am Grundbuchskörper. -/
 inductive Nutzungsrecht where
