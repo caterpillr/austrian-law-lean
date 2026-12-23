@@ -341,7 +341,9 @@ theorem noe_fiktion_grenzen :
       zustimmungsFiktion .keine AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ .keine = .fristLaeuft ∧
       zustimmungsFiktion .keine AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ (.am ⟨2026, 3, 1⟩) =
         .eingabeUnmoeglich ∧
-      zustimmungsFiktion .keine AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ .unbekannt = .offen := by
+      zustimmungsFiktion .keine AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ .unbekannt = .offen ∧
+      zustimmungsFiktion .keine AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (.am ⟨2026, 3, 2⟩) =
+        .versagt := by
   decide
 
 end AustrianLawLean.NOeStrG.Bauabstand
