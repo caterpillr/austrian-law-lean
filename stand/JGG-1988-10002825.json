@@ -86,7 +86,13 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JGG/Geltung.lean"
+        "AustrianLawLean/JGG/Geltung.lean",
+        "AustrianLawLean/JGG/JungeErwachsene.lean"
+      ],
+      "historisch": [
+        "NOR40016963",
+        "NOR40177410",
+        "NOR40250213"
       ]
     },
     {
@@ -99,7 +105,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/JGG/Geltung.lean"
+        "AustrianLawLean/JGG/Geltung.lean",
+        "AustrianLawLean/JGG/Uebergang.lean"
       ]
     },
     {
@@ -525,6 +532,474 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/JGG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40093035",
+      "hash": "sha256:90c92b82072eb98a864e7eb7f7d707e5b6b78410bc55742eac7b2147ed8ba17d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Hauptverhandlung.lean"
+      ],
+      "historisch": [
+        "NOR12034464"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12034465",
+      "hash": "sha256:7d7c9bd39fe6653bf3bb541f267a2cb6952f58a7b24a711835a3417f98681ddf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Hauptverhandlung.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40177406",
+      "hash": "sha256:6500567e42d01f6795f0cca611c6aa53237a44ecc66b18241646452279b36aa2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Hauptverhandlung.lean"
+      ],
+      "historisch": [
+        "NOR40016961"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40221719",
+      "hash": "sha256:1b067f7488a7e172ec1c612e9e893895bea01a14e0c39a4a847fcc6c05ac55aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendgerichtshilfe.lean"
+      ],
+      "historisch": [
+        "NOR40093036",
+        "NOR40177420"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40177411",
+      "hash": "sha256:39a1b509d88857173f3dafe17b2126461be2bd9539f32ae50f5c539d67d1206e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendgerichtshilfe.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40221702",
+      "hash": "sha256:c3135ce507cc970027abb1a6527ad935e09c0696473ccf9652ff5b0a8c91a498",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendgerichtshilfe.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40177413",
+      "hash": "sha256:bc159e62312c0e898e1deadfd714f60fed02409820e7ff68bc544aac17970a3a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendgerichtshilfe.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40221720",
+      "hash": "sha256:28066f4dd9b4183fb32c25129529fd4ea0a4d6ba19daae7e7ca42cb17e4961e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendgerichtshilfe.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40267270",
+      "hash": "sha256:53de42288c9467402d8d41ac145c73011ab93f7f2ccc8006a9b169883aa332f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/PrivatanklageKosten.lean"
+      ],
+      "historisch": [
+        "NOR40093037",
+        "NOR40177408"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40281177",
+      "hash": "sha256:311409c2a2028c8f21c2dde150dd452a5f4df01c8db05ee59e7f93ff2e482672",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/PrivatanklageKosten.lean"
+      ],
+      "historisch": [
+        "NOR40093038"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40177409",
+      "hash": "sha256:1aedba1a10318a9ddd97d8d4b9f1c565d421c1c6a968c6dc1788fcdff193e304",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Behandlungskosten.lean"
+      ],
+      "historisch": [
+        "NOR40093039"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR12040899",
+      "hash": "sha256:7db92dbdae0182a2e503cb01a72c71df318df6cc348a031acfbed88abc788476",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendstrafvollzug.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40281178",
+      "hash": "sha256:70d5ae31e4dadf80bba425e2238afdd564819f7748a8333b020f13ae0394db3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendstrafvollzug.lean"
+      ],
+      "historisch": [
+        "NOR40016964",
+        "NOR40177415",
+        "NOR40250214"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR12034476",
+      "hash": "sha256:621a9ce439bd94535a717d28a7448447c589f8ed733a83b9a77b569185e63bf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendstrafvollzug.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40221721",
+      "hash": "sha256:05836cf8ed3a8ffee6921ce1fc9035449c16fd8e1c66b87d5adb77814312a95f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendstrafvollzug.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40221722",
+      "hash": "sha256:d5014da860b3dda0428c476e4a0462c8fa4745f715ee59bef206cf58e9d899c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendstrafvollzug.lean"
+      ],
+      "historisch": [
+        "NOR40078645",
+        "NOR40168021"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40168022",
+      "hash": "sha256:baf8854626cdee453217604e21079b13a60d9bf8ae30c163ed1754f3ecf9ac83",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendstrafvollzug.lean"
+      ],
+      "historisch": [
+        "NOR40078646"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40250215",
+      "hash": "sha256:9c1bfe79dfc100bd82079641abca607c8d95a63c4d724b6f3862a6d9d05e8c3f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendstrafvollzug.lean"
+      ],
+      "historisch": [
+        "NOR40078647",
+        "NOR40168023"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "57a",
+      "dokumentnummer": "NOR40250218",
+      "hash": "sha256:00bc30389d14d69328eeb84e1645152887f2a983146efbe3e0929bd7908b3c68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendstrafvollzug.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40281179",
+      "hash": "sha256:8b13dc6efed8249d6c8f774392435e9f08b1da5cee97302240c5e284a7f1d1f3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendstrafvollzug.lean"
+      ],
+      "historisch": [
+        "NOR40177416"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR12034482",
+      "hash": "sha256:139d1ad65c7cb4a917b7b8868e13efe5ede815393358851daa8c5dca639409b5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendstrafvollzug.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40145200",
+      "hash": "sha256:29ad1a9746dcb7682064e4ac54bff618d5da74bd993972e21f18df42e346e699",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Jugendstrafvollzug.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40177421",
+      "hash": "sha256:85159ec59e54c74cc1a2057fe713ad11c78e30eca1f0d63d0a4f9a14dd7f7dbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40177422",
+      "hash": "sha256:a552c9dcded92abaf870fee03e92c7d6a482ad9c46404e861ed224715642fd4e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40177424",
+      "hash": "sha256:cd4804b94bbdfff04bc47e0ac85a16931aa65312a87f991a6440b3a810780770",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40261203",
+      "hash": "sha256:16358c148e93aeb4d960208a40566512f8dbcc2649e35593b747efeb20146d17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40177425",
+      "hash": "sha256:f832d054c6a486719607bf7c9b46c938414b304ca7bbd404206ab4939336180d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "Art. 3 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40041481",
+      "hash": "sha256:e1bf3f7dde6caea0d1db42c23fc52961ae44a29105fc03dcf244517a823a90bd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "Art. 3 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40041483",
+      "hash": "sha256:c6acfec557396fc41927e87eb6ba2420998b46048ef7731e29404df9a218c286",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR12160288",
+      "hash": "sha256:ef2513d3b66c6ca0fb7084d224480e3daf7edc2ab58b6f5cad1cbf567272dafb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40016965",
+      "hash": "sha256:5c35adae975cfd8bee61c2f0b081397a8271e30af49305cd55226512eee91b13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "Art.",
+      "nummer": "6",
+      "dokumentnummer": "NOR40093045",
+      "hash": "sha256:baaa2d7cb67368e1827b2a0004224b526db9e7218303ed136c24a5b4bdd0e445",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "JGG 1988",
+      "gesetzesnummer": "10002825",
+      "art": "Art.",
+      "nummer": "7",
+      "dokumentnummer": "NOR40093672",
+      "hash": "sha256:6e458deda22cba259d67ff835c9e08850cf4c8940a068d49aac024bf8c7374a2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JGG/Uebergang.lean"
       ]
     }
   ],
