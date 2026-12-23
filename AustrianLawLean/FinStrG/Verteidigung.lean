@@ -31,11 +31,18 @@ Abfragen am 23. Dezember 2026 nach Norm: § 77 (VwGH 46, zwanzig gelesen; Justiz
 
 ## Befunde
 
-* **Der Antrag auf den Spruchsenat öffnet die Verfahrenshilfe** (`senatsantrag_oeffnet_verfahrenshilfe`): Wer mittellos ist und wegen eines kleinen Betrags verfolgt wird, bekommt vor der Behörde ohne Senat keinen Verteidiger; verlangt er rechtzeitig den Senat, kann er ihn bekommen.
+* **Der Antrag auf den Spruchsenat öffnet die Verfahrenshilfe** (`senatsantrag_oeffnet_verfahrenshilfe`): Wer mittellos ist und wegen eines kleinen Betrags verfolgt wird, bekommt vor der Behörde ohne Senat keinen Verteidiger; verlangt er rechtzeitig den Senat, kann er ihn bekommen. Für Jugendliche gilt § 180 Abs 2 (nicht modelliert).
 * **Gespräche mit dem Verteidiger werden seit 2. August 2016 nie überwacht** (`heute_nie_ueberwacht`), auch nicht bei Verdunkelungsgefahr.
 * **Mit 15. August 2018 fiel die Verteidigung durch andere Wirtschaftstreuhänder als Steuerberater weg** (`finstrg_verteidiger_beispiele`).
 
+## Zeitlicher Bereich
+
+* `berufZugelassen` und `verteidigerInVerhandlung` gelten für Tage ab 1. Jänner 1986. Die übrigen Funktionen mit Tag nennen ihren Beginn selbst (`none` davor). Funktionen ohne Tag geben die heutige Fassung wieder.
+
 ## Nicht modelliert
+
+* Rechtsmittel: Gegen den Ausschluss eines Verteidigers als Zeuge ist nach § 78 Abs 1 die Beschwerde möglich (§ 152), gegen den Ausschluss von einer Beweisaufnahme nach Abs 2 ein abgesondertes Rechtsmittel.
+* Wann zu entscheiden ist: über den Antrag unverzüglich, die Beigebung in den Fällen des § 77 Abs 3 und 3a vor der Vernehmung.
 
 * Jugendliche: Ihnen ist nach § 180 Abs 2 unter eigenen Voraussetzungen auch ohne Antrag ein Verteidiger beizugeben. `verteidigerBeizugeben` antwortet nur nach § 77.
 * Welche Folge ein mangelhafter Verzicht hat; Bevollmächtigte der Nebenbeteiligten; Gesellschaften als Verteidiger; Kosten und Bestellung durch die Kammer (Abs 4); gemeinsamer Verteidiger (Abs 5); Widerruf (Abs 7). Verfahrenshilfe vor 2008 ist nicht geprüft (`none`).
@@ -143,7 +150,7 @@ theorem finstrg_erklaerung_beispiele :
 structure Hilfelage where
   /-- Wer nach § 58 Abs 2 zu entscheiden hat (`Zustaendigkeit.organ`). -/
   organ : Zustaendigkeit.Organ
-  /-- Es wird über Festnahme und Verwahrung (§ 85) oder über die Untersuchungshaft (§ 86) entschieden. -/
+  /-- Es wird über Festnahme und Verwahrung (§ 85) oder „über die Verhängung der Untersuchungshaft nach § 86“ entschieden. -/
   haftentscheidung : Bool
   /-- Der Beschuldigte hat den Verteidiger beantragt. -/
   antrag : Bool

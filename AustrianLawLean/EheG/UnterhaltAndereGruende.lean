@@ -65,7 +65,7 @@ namespace AustrianLawLean.EheG.UnterhaltAndereGruende
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.EheG.UnterhaltBemessung (Angehoeriger befreit)
+open AustrianLawLean.EheG.UnterhaltBemessung (Angehoeriger billigBefreit)
 
 /-- § 69 Abs 1: Gelten §§ 66 und 67 entsprechend? `gruende`: die Gründe, aus denen geschieden wurde (nur §§ 50 und 52, vor dem 1.
     Juli 2018 §§ 50 bis 53, und keiner sonst: „allein“); `schuldausspruch`: das Urteil enthält einen.
@@ -76,37 +76,41 @@ def gelten6667 (schriftsatz : Datum) (gruende : List Nat) (schuldausspruch : Boo
 
 /-- § 69 Abs 2 Satz 1: Gilt für den beklagten Ehegatten auch nach der Scheidung § 94 ABGB? Bei Scheidung nach § 55 mit dem
     Ausspruch nach § 61 Abs 3; nicht, wenn das Urteil auf der früheren Fassung des § 55 beruht (Art XXIII § 3 Abs 4 BGBl 280/1978).
+    `false` heißt dann nur, dass die Fassung 1978 nicht gilt; was das bisherige Recht gibt, sagen die Folgefunktionen nicht.
     * @key 10001871/p69/abs2/satz1 -/
 def gilt94 (nach55 ausspruch613 beklagter urteilAlt55 : Bool) : Bool :=
   nach55 && ausspruch613 && beklagter && !urteilAlt55
 
 /-- § 69 Abs 2 Satz 2: Der Unterhalt nach § 94 ABGB samt den Beiträgen zur freiwilligen gesetzlichen Krankenversicherung des
-    beklagten Ehegatten (Monatsbeträge in Cent).
+    beklagten Ehegatten (Monatsbeträge in Cent). `none` auch bei einem Urteil nach altem § 55 (`urteilAlt55`): § 69 in der
+    Fassung 1978 gilt dann nicht (Art XXIII § 3 Abs 4 BGBl 280/1978), das bisherige Recht ist nicht gelesen.
     * @key 10001871/p69/abs2/satz2 -/
-def unterhalt94MitBeitraegen (gilt : Bool) (unterhalt94 beitraege : Option Nat) : Option Nat :=
-  if !gilt then some 0
+def unterhalt94MitBeitraegen (urteilAlt55 gilt : Bool) (unterhalt94 beitraege : Option Nat) : Option Nat :=
+  if urteilAlt55 then none
+  else if !gilt then some 0
   else unterhalt94.bind (fun u => beitraege.map (u + ·))
 
 /-- § 69 Abs 2 Satz 3: Ist die Unterhaltspflicht für diese Person bei der Bemessung zu berücksichtigen? Ein neuer Ehegatte oder
-    eingetragener Partner nur, wenn es aus Gründen der Billigkeit geboten ist.
+    eingetragener Partner nur, wenn es aus Gründen der Billigkeit geboten ist. Bei einem Urteil nach altem § 55 `offen`
+    (Art XXIII § 3 Abs 4 BGBl 280/1978).
     * @key 10001871/p69/abs2/satz3 -/
-def beiBemessung69 (a : Angehoeriger) (billigGeboten : Wertung) : Wertung :=
+def beiBemessung69 (urteilAlt55 : Bool) (a : Angehoeriger) (billigGeboten : Wertung) : Wertung :=
+  if urteilAlt55 then .offen else
   match a with
   | .neuerEhegatte => billigGeboten
   | .eingetragenerPartner => billigGeboten
   | _ => .ja
 
 /-- § 69 Abs 3: Enthält das Urteil keinen Schuldausspruch, schuldet Unterhalt, wer die Scheidung verlangt hat, wenn und soweit
-    es billig ist; ganz befreit nach § 67 Abs 2 (Gefährdung und Vermögensstamm).
+    es billig ist; ganz befreit nach § 67 Abs 2 (Gefährdung und Vermögensstamm). Bei einem Urteil nach altem § 55 `none`
+    (Art XXIII § 3 Abs 4 BGBl 280/1978: das bisherige Recht ist nicht gelesen).
     * @key 10001871/p69/abs3/satz1
     * @key 10001871/p69/abs3/satz2 -/
-def unterhaltOhneSchuld (schuldausspruch verlangtVomPflichtigen : Bool) (billig : Option Nat) (gefaehrdet stamm : Wertung) :
-    Option Nat :=
-  if schuldausspruch || !verlangtVomPflichtigen then some 0
-  else match befreit gefaehrdet stamm with
-    | .ja => some 0
-    | .nein => billig
-    | .offen => if billig = some 0 then some 0 else none
+def unterhaltOhneSchuld (urteilAlt55 schuldausspruch verlangtVomPflichtigen : Bool) (billig : Option Nat)
+    (gefaehrdet stamm : Wertung) : Option Nat :=
+  if urteilAlt55 then none
+  else if schuldausspruch || !verlangtVomPflichtigen then some 0
+  else billigBefreit billig gefaehrdet stamm
 
 /-- § 69a Abs 1: Der Teil des nach § 55a Abs 2 vereinbarten Unterhalts, der einem gesetzlichen gleichsteht (soweit angemessen).
     * @key 10001871/p69a/abs1 -/
@@ -122,10 +126,7 @@ def vertraglicherTeil (vereinbart angemessen : Nat) : Nat := vereinbart - angeme
     * @key 10001871/p69a/abs2 -/
 def unterhaltOhneVereinbarung (schluss : Datum) (vereinbarungWirksam : Wertung) (billig : Option Nat)
     (gefaehrdet stamm : Wertung) : Option Nat :=
-  let ohne : Option Nat := match befreit gefaehrdet stamm with
-    | .ja => some 0
-    | .nein => billig
-    | .offen => if billig = some 0 then some 0 else none
+  let ohne : Option Nat := billigBefreit billig gefaehrdet stamm
   let neu : Option Nat := match vereinbarungWirksam with
     | .ja => some 0
     | .nein => ohne
@@ -148,25 +149,30 @@ theorem ehegAlleinAus50Und52 :
 theorem ehegAltes55KeinUnterhaltNach94 :
     gilt94 true true true false = true ∧ gilt94 true true true true = false ∧ gilt94 true false true false = false ∧
     gilt94 true true false false = false ∧ gilt94 false true true false = false ∧
-    unterhalt94MitBeitraegen true (some 90000) (some 8000) = some 98000 ∧ unterhalt94MitBeitraegen true (some 90000) none = none ∧
-    unterhalt94MitBeitraegen false (some 90000) (some 8000) = some 0 := by decide
+    unterhalt94MitBeitraegen false true (some 90000) (some 8000) = some 98000 ∧ unterhalt94MitBeitraegen false true (some 90000) none = none ∧
+    unterhalt94MitBeitraegen false false (some 90000) (some 8000) = some 0 ∧
+    unterhalt94MitBeitraegen true false (some 90000) (some 8000) = none ∧
+    unterhalt94MitBeitraegen true true (some 90000) (some 8000) = none := by decide
 
 /-- Neue Ehegatten zählen nur, wenn die Billigkeit es gebietet; Kinder immer. -/
 theorem ehegNeuerEhegatteNurAusBilligkeit :
-    beiBemessung69 .neuerEhegatte .nein = .nein ∧ beiBemessung69 .eingetragenerPartner .ja = .ja ∧
-    beiBemessung69 .neuerEhegatte .offen = .offen ∧ beiBemessung69 (.kind true false) .nein = .ja ∧
-    beiBemessung69 .sonstige .nein = .ja := by decide
+    beiBemessung69 false .neuerEhegatte .nein = .nein ∧ beiBemessung69 false .eingetragenerPartner .ja = .ja ∧
+    beiBemessung69 false .neuerEhegatte .offen = .offen ∧ beiBemessung69 false (.kind true false) .nein = .ja ∧
+    beiBemessung69 false .sonstige .nein = .ja ∧
+    beiBemessung69 true (.kind true false) .ja = .offen ∧ beiBemessung69 true .neuerEhegatte .nein = .offen := by decide
 
 /-- Ohne Schuldausspruch zahlt nur, wer die Scheidung verlangt hat. -/
 theorem ehegBilligkeitNurVomVerlangenden :
-    unterhaltOhneSchuld false true (some 30000) .nein .nein = some 30000 ∧
-    unterhaltOhneSchuld false false (some 30000) .nein .nein = some 0 ∧
-    unterhaltOhneSchuld true true (some 30000) .nein .nein = some 0 ∧
-    unterhaltOhneSchuld false true (some 30000) .ja .ja = some 0 ∧
-    unterhaltOhneSchuld false true (some 30000) .ja .offen = none ∧
-    unterhaltOhneSchuld false true none .nein .nein = none ∧
-    unterhaltOhneSchuld false true (some 0) .ja .offen = some 0 ∧ unterhaltOhneSchuld false true (some 1) .ja .offen = none ∧
-    unterhaltOhneSchuld false true none .ja .offen = none := by decide
+    unterhaltOhneSchuld false false true (some 30000) .nein .nein = some 30000 ∧
+    unterhaltOhneSchuld false false false (some 30000) .nein .nein = some 0 ∧
+    unterhaltOhneSchuld false true true (some 30000) .nein .nein = some 0 ∧
+    unterhaltOhneSchuld false false true (some 30000) .ja .ja = some 0 ∧
+    unterhaltOhneSchuld false false true (some 30000) .ja .offen = none ∧
+    unterhaltOhneSchuld false false true none .nein .nein = none ∧
+    unterhaltOhneSchuld false false true (some 0) .ja .offen = some 0 ∧ unterhaltOhneSchuld false false true (some 1) .ja .offen = none ∧
+    unterhaltOhneSchuld false false true none .ja .offen = none ∧
+    unterhaltOhneSchuld true false true (some 30000) .nein .nein = none ∧
+    unterhaltOhneSchuld true true true (some 30000) .nein .nein = none := by decide
 
 /-- Der vereinbarte Unterhalt steht nur bis zur Angemessenheit dem gesetzlichen gleich. -/
 theorem ehegNurAngemessenesIstGesetzlich (v a : Nat) : gesetzlicherTeil v a + vertraglicherTeil v a = v := by

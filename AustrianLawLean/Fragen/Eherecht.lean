@@ -6,6 +6,7 @@ import AustrianLawLean.EheG.UnterhaltWegfall
 import AustrianLawLean.EheG.UnterhaltVergangenheit
 import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.EheG.AufteilungAnordnungen
+import AustrianLawLean.EheG.Geltung
 
 /-!
 # Fragen: Ehe schließen, anfechten, verzeihen, nach der Scheidung
@@ -98,10 +99,31 @@ open EheG.AufteilungAnordnungen EheG.Aufteilung in
 theorem frage_mietwohnung :
     zulaessig87 ⟨2026, 1, 1⟩ false false false .eintritt .offen = .ja ∧
     zulaessig87 ⟨2026, 1, 1⟩ false false false .beitritt .offen = .nein ∧
-    aufteilbar { art := .ehewohnung, eingebrachtOderGeerbtOderGeschenkt := true } = false ∧
+    aufteilbarNach81 ⟨2026, 1, 1⟩ none ⟨2025, 6, 1⟩ { art := .ehewohnung, eingebrachtOderGeerbtOderGeschenkt := true } =
+      some false ∧
     aufteilbar { art := .ehewohnung, eingebrachtOderGeerbtOderGeschenkt := true, einbeziehungVereinbart := true } = true ∧
     aufteilbar { art := .ehewohnung, eingebrachtOderGeerbtOderGeschenkt := true, anderer_angewiesen := true } = true ∧
     aufteilbar { art := .ehewohnung, eingebrachtOderGeerbtOderGeschenkt := true, kindBedarf := true } = true := by
   decide
+
+open EheG.Geltung EheG.Aufhebung EheG.Eheverbote in
+/-- **Frage:** Wir haben vor dem August 2025 geheiratet. Gelten für unsere Ehe jetzt die neuen Regeln? **Antwort:** Bei
+    Scheidung, Unterhalt und Aufteilung hat die Novelle 2025 nichts geändert. Anders bei Fragen zur Hochzeit selbst: Wer
+    heiraten durfte und welche Verwandten einander nicht heiraten durften, richtet sich bei Ihrer Ehe weiter nach dem alten
+    Recht. Eine Ehe zwischen Cousin und Cousine aus der Zeit davor bleibt erlaubt. Auch die Frist für eine Aufhebungsklage und
+    die Folgen einer Aufhebung richten sich nach der alten Fassung, ebenso die Aufhebung, weil bei einer minderjährigen Person
+    die Zustimmung fehlte. Wer eine Ehe für nichtig erklären lassen darf (§ 28 EheG) und welche Aufhebungsgründe es gibt
+    (§ 33 EheG), regelt dagegen die neue Fassung, auch für ältere Ehen. Im Zweifel hilft das Bezirksgericht am Amtstag oder
+    eine Familienberatungsstelle. -/
+theorem frage_alte_ehe_neue_regeln :
+    ehefassung ⟨2025, 7, 31⟩ = .vor2025 ∧ ehefassung ⟨2025, 8, 1⟩ = .ab2025 ∧
+    (∀ p, 46 ≤ p → geaendert2025 p = false) ∧
+    [1, 6, 10, 22, 35, 40, 42].map altfassungFuerAltehen = [true, true, true, true, true, true, true] ∧
+    altfassungFuerAltehen 28 = false ∧ altfassungFuerAltehen 33 = false ∧
+    verbotVerwandtschaft (ehefassung ⟨2019, 6, 1⟩) (verwandtschaftNachZeugungen (some (2, 2))) true = false ∧
+    grundZulaessig (ehefassung ⟨2019, 6, 1⟩) .ohneZustimmungVertreter = true ∧
+    grundZulaessig (ehefassung ⟨2025, 8, 1⟩) .ohneZustimmungVertreter = false := by
+  refine ⟨by decide, by decide, ehegNovelle2025OhneScheidungsfolgen, by decide, by decide, by decide, by decide, by decide,
+    by decide⟩
 
 end AustrianLawLean.Fragen.Eherecht

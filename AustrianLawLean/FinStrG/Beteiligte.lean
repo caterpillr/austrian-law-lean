@@ -16,24 +16,32 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 75 `NOR120431
 
 Abfragen am 23. Dezember 2026 nach Norm: § 75 (VwGH 7, Justiz 0), § 76 (VwGH 5, Justiz 5), § 79 (VwGH 37, zwanzig gelesen; VfGH 0). Volltext: »§ 79 Abs. 4 FinStrG« (VwGH 5), »FinStrG UND Akteneinsicht UND § 79« (VfGH 0), »FinStrG UND Akteneinsicht UND Erledigungsentwürfe« (VwGH 1), »BAO UND Akteneinsicht UND Erledigungsentwürfe« (VwGH 7). Das Bundesfinanzgericht ist nicht durchsucht.
 
-* **VwGH Ro 2023/16/0010:** Nach Abschluss des Verfahrens ist keine Sachentscheidung mehr zu erwarten; deshalb »konnte die Entscheidung über den Antrag auf Akteneinsicht mit Beschwerde angefochten werden«. So rechnet `verweigerungGesondertAnfechtbar`.
+* **VwGH Ro 2023/16/0010** (Rn 25, als Schritt in einer Frage der Zuständigkeit, keine Entscheidung über § 79 Abs 4 selbst): Nach Abschluss des Verfahrens ist keine Sachentscheidung mehr zu erwarten; deshalb »konnte die Entscheidung über den Antrag auf Akteneinsicht mit Beschwerde angefochten werden«. So rechnet `verweigerungGesondertAnfechtbar`.
 * **VwGH 2002/14/0073:** Das Recht bezieht sich »nicht auf Akten, die auf Grund eines Verfahrens gegen einen anderen Beschuldigten entstanden sind«.
 * **VwGH 2012/16/0162:** Die Gestattung ist »ein Realakt, der nicht einer besonderen Genehmigung bedarf«; ein bloßer Antrag auf Einsicht verpflichtet noch nicht zu einem Bescheid.
-* **VwGH 0151/54:** Wer die Sache schon vor der Beschlagnahme veräußert hat, hat »keine Parteistellung« (`Sachrecht.anderes`).
+* **VwGH 0151/54** (1956, zum Abgabenstrafrecht vor dem Finanzstrafgesetz): Wer die Sache schon vor der Beschlagnahme veräußert hat, hat »keine Parteistellung« (`Sachrecht.anderes`).
 * **VwGH 88/16/0002:** Niemand darf im selben Verfahren als Zeuge über Tatsachen vernommen werden, die für die Schuld eines Mitbeschuldigten maßgebend sind, wenn er selbst Beschuldigter ist: »Zeuge kann weder der Beschuldigte noch der Mitbeschuldigte sein.«
 * **VwGH Ro 2017/15/0021** (zu § 90 Abs 2 BAO, dessen Aufzählung und Nebensatz § 79 Abs 2 FinStrG gleichen): »der absolute Ausschluss der Beratungsprotokolle, Amtsvorträge und Erledigungsentwürfe von der Akteneinsicht« fällt auch nach der Entscheidung nicht weg, auch nicht bei einem einzelnen Organwalter. Ebenso VwGH 91/16/0057.
+
+* **VwGH 94/15/0046** (ECLI:AT:VWGH:1997:1994150046.X04): Hat die Ehefrau des Betroffenen vermutete Anzeiger bedroht, »so ist die Schädigung berechtigter Interessen des Anzeigers zu befürchten«; die Anzeige durfte von der Einsicht ausgenommen werden.
+* **VwGH 95/14/0120** (ECLI:AT:VWGH:1996:1995140120.X03): Verweist ein Bescheid zur Begründung auf ein Schreiben, das die Parteien nicht kennen (hier ein nach § 79 Abs 2 ausgenommener Bericht), ist das eine »Verletzung von Verfahrensvorschriften«. Aufgehoben wurde der Bescheid nicht, weil die übrige Begründung genügte.
+* **VwGH 90/14/0088:** Ob eine Anzeige zu Recht ausgenommen war, »kann auf sich beruhen«, solange das Verfahren läuft (§ 79 Abs 4).
 
 **Materialien** (Auslegungshilfe, keine Rechtsprechung): ErläutRV 310 BlgNR XXVIII. GP, Zu Z 24 (§ 79 Abs. 1): Das Recht auf Akteneinsicht solle ‚unabhängig von finanzstrafrechtlichen oder abgabenrechtlichen Interessen zustehen‘ und an § 90 BAO und § 17 AVG angeglichen werden.
 
 ## Befunde
 
 * **Schon eine Hausdurchsuchung gibt die Rechte eines Beschuldigten** (`finstrg_stellung_beispiele`), auch wenn das Verfahren noch nicht eingeleitet ist.
-* **Seit 2026 braucht die Akteneinsicht keinen Grund mehr** (`einsicht_ohne_grund`).
-* **Nach dem Untersuchungsverfahren hält eine Gefahr für die Ermittlungen nichts mehr zurück** (`nach_untersuchung_kein_aufschub`).
+* **Seit 2026 braucht die Akteneinsicht keinen Grund mehr** (`finstrg_akteneinsicht_beispiele`).
+* **Nach dem Untersuchungsverfahren hält eine Gefahr für die Ermittlungen nichts mehr zurück** (`finstrg_akteneinsicht_beispiele`).
 
 ## Auslegung
 
-* **§ 79 Abs 2, interne Schriftstücke:** Der Nebensatz ‚deren Einsichtnahme …‘ kann sich nur auf die sonstigen Schriftstücke beziehen (Lesart 1: Beratungsprotokolle, Amtsvorträge und Entwürfe sind immer ausgenommen) oder auf alle aufgezählten (Lesart 2: auch sie nur, wenn Dritte geschädigt würden). Beispiel: ein Amtsvortrag, der niemandem schadet. Lesart 1 verweigert ihn, Lesart 2 gibt ihn heraus. Der Verwaltungsgerichtshof hat das zum gleich gebauten § 90 Abs 2 BAO im Sinn von Lesart 1 entschieden (Ro 2017/15/0021); danach rechnet `akteneinsicht`. Eine Entscheidung zu § 79 Abs 2 FinStrG selbst ist beim VwGH mit den oben genannten Suchworten nicht gefunden.
+* **§ 79 Abs 2, interne Schriftstücke:** Der Nebensatz ‚deren Einsichtnahme …‘ kann sich nur auf die sonstigen Schriftstücke beziehen (Lesart 1: Beratungsprotokolle, Amtsvorträge und Entwürfe sind immer ausgenommen) oder auf alle aufgezählten (Lesart 2: auch sie nur, wenn Dritte geschädigt würden). Beispiel: ein Amtsvortrag, der niemandem schadet. Lesart 1 verweigert ihn, Lesart 2 gibt ihn heraus. Der Verwaltungsgerichtshof hat das zum gleich gebauten § 90 Abs 2 BAO im Sinn von Lesart 1 entschieden (Ro 2017/15/0021); danach rechnet `akteneinsicht`. Eine Entscheidung zu den internen Schriftstücken nach § 79 Abs 2 FinStrG selbst ist beim VwGH mit den oben genannten Suchworten nicht gefunden; 94/15/0046, 95/14/0120 und 90/14/0088 betreffen Anzeigen und Berichte.
+
+## Zeitlicher Bereich
+
+* `stellung` und `verfallsbeteiligt` haben keinen Tag: § 75 gilt so seit 1. Jänner 1976, § 76 seit 1. Jänner 1959. `akteneinsicht` gilt für Tage ab 1. Jänner 1976.
 
 ## Nicht modelliert
 
@@ -85,7 +93,7 @@ def stellung (s : Verfahrensstand) : Stellung :=
   else if s.verfolgungshandlung then .verdaechtigerMitRechten
   else .nochNicht
 
-/-- § 75: Gelten für die Person die Bestimmungen über Beschuldigte (Verteidiger, Schweigen, Akteneinsicht)? -/
+/-- § 75: Gelten für die Person die Bestimmungen über Beschuldigte im laufenden Verfahren (Verteidiger, Schweigen)? Die Akteneinsicht gehört nicht dazu: Sie besteht nach § 79 Abs 1 „auch nach dessen Abschluss“ (`akteneinsicht`). -/
 def hatBeschuldigtenrechte (s : Verfahrensstand) : Bool := stellung s = .beschuldigter || stellung s = .verdaechtigerMitRechten
 
 /-- Beispiele zu § 75: Schon die Hausdurchsuchung gibt die Rechte eines Beschuldigten, auch ohne Verständigung von der Einleitung. -/

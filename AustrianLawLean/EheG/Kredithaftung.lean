@@ -49,6 +49,9 @@ wurde.
   Bürgen begründet sind (Eingabe `inEigenerPerson`).
 * Die Angemessenheit der Frist, in der hereinzubringen ist.
 
+Die 1978 eingeführten Aufteilungsbestimmungen gelten nicht für ältere Scheidungen (Art XXIII § 3 Abs 5 BGBl 280/1978); die
+Weiche steht am Eingang in `EheG.Aufteilung.aufteilbarNach81`, die Funktionen hier setzen sie voraus.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
