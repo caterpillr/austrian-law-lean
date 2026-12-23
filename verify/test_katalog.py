@@ -178,10 +178,10 @@ class Texte(unittest.TestCase):
 
     def test_offene_faelle_und_stundentafeln_nur_wenn_da(self) -> None:
         ohne = kt.seite(self.Z, datei(), GESETZE)
-        self.assertNotIn("zählen voll zum Regelungsgehalt", ohne)
+        self.assertNotIn("noch einzeln zu prüfen sind", ohne)
         self.assertNotIn("Stundentafel", ohne)
-        self.assertIn("zählen voll zum Regelungsgehalt", kt.seite(self.Z, datei(status="aufteilung offen"), GESETZE))
-        self.assertIn("Stundentafeln sind trotzdem zu formalisieren", kt.seite(self.Z, datei(rahmen_offen="Stundentafel"), GESETZE))
+        self.assertIn("noch einzeln zu prüfen sind", kt.seite(self.Z, datei(status="aufteilung offen"), GESETZE))
+        self.assertIn("auch Stundentafeln. Die sollen noch erfasst werden", kt.seite(self.Z, datei(rahmen_offen="Stundentafel"), GESETZE))
 
     def test_vertraege_und_links(self) -> None:
         d = datei(kreis="Wien")

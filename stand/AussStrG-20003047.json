@@ -1396,13 +1396,394 @@
       "kurz": "AußStrG",
       "gesetzesnummer": "20003047",
       "art": "§",
+      "nummer": "204",
+      "dokumentnummer": "NOR40079151",
+      "hash": "sha256:43ce6d997916e19175c89c5cb3a3bb49ff45d38cc4fb1013ac3c53291dca531c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "207a",
+      "dokumentnummer": "NOR40072371",
+      "hash": "sha256:e849c99c608f9be2ee6a1f7b1148fa20f283ab2e3a2c19c23ee1fab433aea459",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "207e",
+      "dokumentnummer": "NOR40108868",
+      "hash": "sha256:3bfe90dbbdfba09b42eaefbf26491a3ae99bde424a3d60523da885e8e5c23f1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "207i",
+      "dokumentnummer": "NOR40147068",
+      "hash": "sha256:bc7e8b094b1550ca619e58da081fcd90ba19e44be7f7a599e3662a891c9994f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "207r",
+      "dokumentnummer": "NOR40263295",
+      "hash": "sha256:d47fb340d6802300545ace08091248353be61c901946070bfc1b40cdd529ef30",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40214096",
+      "hash": "sha256:6652bb90ee86235cd51e5e00f8cf9e65c60769b37ce5a29fddba2684987ac6ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abstammungsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046709"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40192607",
+      "hash": "sha256:4ebf3cdd10fda92d02562dade6aa10546c48ff7c5cd5fb732f698c85b296cac5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abstammungsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046710",
+        "NOR40072365"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40105097",
+      "hash": "sha256:7009ad4fd1454319b095f32f0bdb176949afd2224e70726497bd0eb58db3e34d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abstammungsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046711"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40046712",
+      "hash": "sha256:369b2ba04044ca446fa84c7f192875554f8d863c21d323a2bd363d44cc12f867",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abstammungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40046713",
+      "hash": "sha256:39f624c8ac93770fd84ab9c0d1925a6af48c2750ef82c058838c9bd441767ca5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abstammungsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40046714",
+      "hash": "sha256:631d0688cf5b3c07e14e4f29dfa5050285eea6e008b138b4b62fdbff2015ba98",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Adoptionsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40046715",
+      "hash": "sha256:87bdbe0c8a15ebfa91582b201fd869b99200c1fa9711562837ce5750c7b1aad6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Adoptionsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40192593",
+      "hash": "sha256:a47e67aaf360a637007c6d4b3957f37f6b0ae610c92453db4e9d8d9c470ba06b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Adoptionsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046716"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR40146999",
+      "hash": "sha256:913810cf73d800792471cd0bce7213fca3be22486516094ad448d28940612b42",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Adoptionsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046717"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
       "nummer": "90",
       "dokumentnummer": "NOR40192594",
       "hash": "sha256:4dca57db70c3c0b38d72bb856829530e70e02e435e827bec11f2d98824f4b03e",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean",
+        "AustrianLawLean/AussStrG/Adoptionsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046718",
+        "NOR40108859"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR40046719",
+      "hash": "sha256:e9bc8b114993d37fa8caae63a51a62199258780acc03d9f7006387e4f65e8eca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Adoptionsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "91a",
+      "dokumentnummer": "NOR40108860",
+      "hash": "sha256:f3acd604eeff354737f3f26bbc937ecaf68171fc9e7e79f958539df074d0b57a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/AuslandsAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "91b",
+      "dokumentnummer": "NOR40108862",
+      "hash": "sha256:d40909187e21fbfe62fe780ad3a4be42d11d94ff5f40d33fcb08f1d06ba29808",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/AuslandsAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "91c",
+      "dokumentnummer": "NOR40108863",
+      "hash": "sha256:4182ba2095888e2d4af285cc0a754993b22930d8e995795dd9084b388053df1e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/AuslandsAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "91d",
+      "dokumentnummer": "NOR40108864",
+      "hash": "sha256:f6657b2892f097d8244652c468097ec8e7505f5d203eca9bd8e01861543c9bf9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/AuslandsAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40046725",
+      "hash": "sha256:72f849f7a5b5eef793520bffb7461abb5fa4a424051e514e240bd35b8ecfc3a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/AuslandsAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40046726",
+      "hash": "sha256:8d134d4c7d8222bfd3242fddadefc7219b3c1a78d2b73d9580b14c6f58829a6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/AuslandsAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "99",
+      "dokumentnummer": "NOR40046727",
+      "hash": "sha256:dfd9ed8dac9200e9dc5f27d405c6cd979348ee194ae56f76525a1897eba4aba1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/AuslandsAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "100",
+      "dokumentnummer": "NOR40046728",
+      "hash": "sha256:eec9d0905c99b6cffbfcec724062c6a50657e72a9b57e074b0f844ac5e424598",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/AuslandsAnerkennung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40263293",
+      "hash": "sha256:a3b26e1799696f9f161b3f10aa7d78440b9bde7b68a9e8a87405461b5224d7dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Eheverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046721"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR40046722",
+      "hash": "sha256:5cf728f19265023f300a78c0542c406a554642a5c17350a198072590f5af6ce7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Eheverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40254139",
+      "hash": "sha256:5947ec547cd974fc7b63848f593b3c7b3f4a1b961edee7ba71be22d2e3346100",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Eheverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046723",
+        "NOR40108865",
+        "NOR40147049",
+        "NOR40214646"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR40046724",
+      "hash": "sha256:c349e851272bde4f72dd747c68e57e1b9812401b48645abaf443b83f53bf242f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Eheverfahren.lean"
       ]
     },
     {
@@ -1455,6 +1836,22 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40192596",
+      "hash": "sha256:e5abe953799623827d1bde65c95a8903484ea1be100bbbad5b380af3bf5d3a70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "historisch": [
+        "NOR40046733"
+      ],
+      "dateien": [
+        "AustrianLawLean/AussStrG/Adoptionsverfahren.lean"
       ]
     },
     {

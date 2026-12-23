@@ -242,10 +242,10 @@ structure Begruendung39 where
 def begruendungVollstaendig (b : Begruendung39) : Bool := b.antraege && b.feststellungen && b.beweiswuerdigung && b.rechtlicheBeurteilung
 
 /-- **§ 39 Abs 4:** Darf die Begründung unterbleiben? Bei Stattgebung gleichgerichteter Anträge, bei Entsprechen des erklärten Willens aller Parteien, oder bei mündlicher Verkündung in Gegenwart aller und
-    Rechtsmittelverzicht aller.
+    Rechtsmittelverzicht aller. Nicht, wenn eine besondere Vorschrift die Begründung verlangt (`begruendungVorgeschrieben`: § 83 Abs 5 Satz 2 Abstammung, § 96 Abs 2 Scheidung).
     * @key 20003047/p39/abs4 -/
-def begruendungEntbehrlich (gleichgerichteteAntraegeStattgegeben entsprichtWillenAller inGegenwartAllerVerkuendet alleVerzichten : Bool) : Bool :=
-  gleichgerichteteAntraegeStattgegeben || entsprichtWillenAller || (inGegenwartAllerVerkuendet && alleVerzichten)
+def begruendungEntbehrlich (begruendungVorgeschrieben gleichgerichteteAntraegeStattgegeben entsprichtWillenAller inGegenwartAllerVerkuendet alleVerzichten : Bool) : Bool :=
+  !begruendungVorgeschrieben && (gleichgerichteteAntraegeStattgegeben || entsprichtWillenAller || (inGegenwartAllerVerkuendet && alleVerzichten))
 
 /-- Wer die Gerichtsaktfassung unterschreibt. -/
 inductive Unterschreiber39 where
@@ -334,9 +334,9 @@ theorem ausstr_begruendung_teile :
     begruendungVollstaendig ⟨true, true, true, false⟩ = false := by decide
 
 theorem ausstr_begruendung_entbehrlich :
-    begruendungEntbehrlich true false false false = true ∧ begruendungEntbehrlich false true false false = true ∧
-    begruendungEntbehrlich false false true true = true ∧ begruendungEntbehrlich false false true false = false ∧
-    begruendungEntbehrlich false false false true = false := by decide
+    begruendungEntbehrlich false true false false false = true ∧ begruendungEntbehrlich false false true false false = true ∧
+    begruendungEntbehrlich false false false true true = true ∧ begruendungEntbehrlich false false false true false = false ∧
+    begruendungEntbehrlich false false false false true = false ∧ begruendungEntbehrlich true true true true true = false := by decide
 
 theorem ausstr_unterschrift39 :
     unterschreiber39 true = .vorsitzender ∧ unterschreiber39 false = .richterOderRechtspfleger := by decide

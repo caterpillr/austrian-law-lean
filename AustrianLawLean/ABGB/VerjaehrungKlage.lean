@@ -31,7 +31,7 @@ danach `offen` (`Grundlagen.MaterielleFrist`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Verjährung bei Klage: letzter Tag, freier Tag, Hemmung im Frühjahr 2020 (§§ 903, 1497 ABGB, Art 5 EuFrÜb, § 2 1. COVID-19-JuBG), gemeinsame Funktion der Fachmodule | `klage_bis_zum_letzten_tag`, `klage_mit_hemmung_nie_verjaehrt`, `verjaehrt_nur_nach_ablauf`, `covid_ohne_bedeutung`, `covid_verkuerzt_nie`, `klage_beispiele`, `klage_covid_beispiele`
+-- Modultabelle: Verjährung bei Klage: letzter Tag, freier Tag, Hemmung im Frühjahr 2020 (§§ 903, 1497 ABGB, Art 5 EuFrÜb, § 2 1. COVID-19-JuBG), gemeinsame Funktion der Fachmodule | `klage_bis_zum_letzten_tag`, `klage_mit_hemmung_nie_verjaehrt`, `verjaehrt_nur_nach_ablauf`, `covid_ohne_bedeutung`, `covid_verkuerzt_nie`, `klagefrist_beispiele`, `klage_covid_beispiele`
 
 namespace AustrianLawLean.ABGB.VerjaehrungKlage
 
@@ -134,7 +134,7 @@ theorem covid_verkuerzt_nie (k : Fristkalender) (beginn ende tag : Datum) (h : i
     Sonntag, 31. 12. 2028: am Dienstag, 2. 1. 2029, nicht verjährt (Neujahr ist frei), am 3. 1. verjährt. Letzter Tag Samstag, 28. 2. 2026: am Montag,
     2. 3., nicht verjährt, am 3. 3. verjährt. Letzter Tag Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`, am Mittwoch verjährt. Letzter Tag
     30. 9. 1998: am 4. 10. `offen`, am 5. 10. verjährt. -/
-theorem klage_beispiele :
+theorem klagefrist_beispiele :
     verjaehrtBeiKlage (argKalender .offen) ⟨2023, 9, 30⟩ ⟨2026, 9, 30⟩ ⟨2026, 9, 30⟩ false = .nein ∧
     verjaehrtBeiKlage (argKalender .offen) ⟨2023, 9, 30⟩ ⟨2026, 9, 30⟩ ⟨2026, 10, 1⟩ false = .ja ∧
     verjaehrtBeiKlage (argKalender .offen) ⟨2023, 9, 30⟩ ⟨2026, 9, 30⟩ ⟨2026, 10, 1⟩ true = .offen ∧

@@ -153,14 +153,16 @@ Original (Wortlaut, mit Dokumentnummer `JFR_…` im RIS). Gefunden und **nicht**
   FAG 2017 übersteigen würde« (die Grenze des Gesetzes, nicht die engere des Äquivalenzprinzips, wurde geprüft). VfGH
   V 435/2020 (30. September 2021, `ECLI:AT:VFGH:2021:V435.2020`): »in der Einrichtung erst dann ein Überschuss entsteht, wenn der mutmaßliche Jahresertrag der Gebühren das Jahreserfordernis für die Erhaltung und den Betrieb der Einrichtung sowie für die Verzinsung und Tilgung der Errichtungskosten unter Berücksichtigung einer der Art der Einrichtung oder Anlage entsprechenden Lebensdauer übersteigt«. Dieselbe Entscheidung prüft, ob die Gemeinde »Überschüsse in einer Höhe erzielt hätte, die allfälligen Kostenüberdeckungen den Charakter einer Steuer verleihen
   würden« (verneint). Sie misst die Überdeckung also am einfachen Jahreserfordernis, nicht am doppelten, sagt aber nicht,
-  wie sich das zur Grenze des § 17 Abs 3 Z 4 FAG verhält.
+  wie sich das zur Grenze des § 17 Abs 3 Z 4 FAG verhält. Das sagt VfGH B260/01 (nächster Punkt).
+* **Obergrenze und Äquivalenzprinzip:** VfGH B260/01 (10. Oktober 2001, `ECLI:AT:VFGH:2001:B260.2001`, Entscheidungstext am
+  23. Dezember 2026 gelesen, zu § 15 Abs 3 Z 5 FAG 1997, dieselbe Grenze wie heute) hat keine Bedenken gegen die Ermächtigung bis zum
+  doppelten Jahreserfordernis (das Äquivalenzprinzip ist verfassungsrechtlich nicht geboten), liest sie aber so: »Die Ermächtigung muß so verstanden werden, daß ihre Ausschöpfung nur aus Gründen in Betracht kommt, die mit der betreffenden Einrichtung in einem inneren Zusammenhang stehen.« Ebenso VfGH 7. 12. 2023, V76/2023 ua (zu § 17 Abs 3 Z 4 FAG 2017); Näheres und die Rechnung mit Wertung: `GemeindeAbg.Kanal.fagHoehe`.
 * **BAO § 3:** `ris.py judikatur "BAO §3" --gericht Vwgh` (47 Treffer, die zehn jüngsten angesehen, nur die Normzeilen): Rechtssätze zu
   Einzelfragen (etwa § 3 Abs 2 lit a BAO und § 29 Abs 6 FinStrG, VwGH Ro 2022/16/0020; § 236 BAO, Ra 2024/16/0038); keiner
   davon betrifft den Abgabenbegriff, sie sind nicht verwertet.
 * **Nicht gefunden (offen):** ein Rechtssatz, der Steuer, Gebühr und Beitrag allgemein gegeneinander abgrenzt (die
   Suche nach „Abgabenbegriff“ mit „Gegenleistung“, „Beitrag“ und „Gebühr“ brachte nur die oben genannten Entscheidungen);
-  ein Rechtssatz, der die Obergrenze des § 17 Abs 3 Z 4 FAG (doppeltes Jahreserfordernis) zum Äquivalenzprinzip (Ertrag
-  höchstens gleich Aufwand) ins Verhältnis setzt; Rechtsprechung zum Verhältnis der Zuschlagsgrenze des § 15 Abs 2 FAG 2024
+  Rechtsprechung zum Verhältnis der Zuschlagsgrenze des § 15 Abs 2 FAG 2024
   (das Gesetz ist neu). Das Modell macht hier nur, was Wortlaut und die zitierten Rechtssätze tragen.
 
 ## Was modelliert ist
@@ -178,7 +180,7 @@ Original (Wortlaut, mit Dokumentnummer `JFR_…` im RIS). Gefunden und **nicht**
   § 17 FAG), die Gruppen des § 16 FAG und ihre Ermächtigung nach § 17 (`Fag16`, `Fag16.grenze`).
 * **Grenzen:** Zuschlag der Länder bis 150 % (`zuschlagZulaessig`, § 15 Abs 2 FAG), Hebesatz der Grundsteuer bis 500 %
   (`hebesatzZulaessig`, § 17 Abs 1), Lustbarkeitsabgabe bis 25 % und 10 % (`lustbarkeitGrenze`), Gebühr für Gemeindeeinrichtungen
-  bis zum doppelten Jahreserfordernis (`gebuehrFagZulaessig`) und das Äquivalenzprinzip der Rechtsprechung (`aequivalent`).
+  bis zum doppelten Jahreserfordernis (`gebuehrInFagGrenze`, nur die Zahlengrenze) und das Äquivalenzprinzip der Rechtsprechung (`aequivalent`).
 * **BAO:** Nebenansprüche (`Nebenanspruch`, § 3 Abs 2 BAO), ihre Ausnahme von der Teilung (§ 10 Abs 2 FAG) und der
   Anwendungsbereich der BAO (`unterliegtBAO`, § 1 BAO).
 
@@ -220,8 +222,10 @@ Original (Wortlaut, mit Dokumentnummer `JFR_…` im RIS). Gefunden und **nicht**
 * **Zwei Maßstäbe für Gebühren (`aequivalenz_genuegt_fag`, `fag_grenze_nicht_aequivalent`):** Das FAG lässt für
   Gemeindeeinrichtungen einen Jahresertrag bis zum Doppelten des Jahreserfordernisses zu; das Äquivalenzprinzip verlangt nach
   dem VfGH, dass die Erträge nicht höher sind als die Aufwendungen. Wer das Äquivalenzprinzip einhält, hält die Grenze des
-  FAG ein; umgekehrt nicht. Ob das Äquivalenzprinzip die Grenze des FAG bei Gemeindegebühren verengt, ist nicht belegt
-  (offen).
+  FAG ein; umgekehrt nicht. Der VfGH (B260/01, V76/2023 ua) sagt, wie beide zusammengehen: Das Äquivalenzprinzip ist kein
+  Verfassungsgebot, über die vollen Kosten hinaus darf die Ermächtigung aber nur aus Gründen ausgeschöpft werden, die mit der
+  Einrichtung in einem inneren Zusammenhang stehen. `gebuehrInFagGrenze` prüft nur die Zahlengrenze, die Wertung zum
+  Zusammenhang führt `GemeindeAbg.Kanal.fagHoehe`.
 
 **Annahmen:** Der Gemeinderatsbeschluss wird im Stufenbau als Verordnung einer Landesbehörde geführt (`Glied.stufe`);
 `Stufenbau` kennt keine eigene Stufe für Gemeindeverordnungen (die zitierten Verfahren V 77/05, V 31/2019, V 435/2020,
@@ -249,7 +253,7 @@ im Modell die Summe aus Erhaltung und Betrieb sowie Verzinsung und Tilgung (`jah
   Tiere in Ausübung eines Berufes oder Erwerbes sind ausgenommen) und der Z 4 (nur Einrichtungen, die für Zwecke der
   öffentlichen Verwaltung betrieben werden, ohne Weg- und Brückenmauten).
 * Der Vorbehalt des § 17 Abs 3 („vorbehaltlich weitergehender Ermächtigung durch die Landesgesetzgebung“): Die Grenzen der
-  Z 1 bis 5 (`Fag16.grenze`, `lustbarkeitGrenze`, `gebuehrFagZulaessig`) sind die Grenzen der Bundesermächtigung; ein Landesgesetz
+  Z 1 bis 5 (`Fag16.grenze`, `lustbarkeitGrenze`, `gebuehrInFagGrenze`) sind die Grenzen der Bundesermächtigung; ein Landesgesetz
   kann darüber hinaus ermächtigen (so die Steuernseite zum Tiroler VergnügungssteuerG 2017). Das Hebesatz-Höchstmaß des Abs 1
   (500 %) hat diesen Vorbehalt nicht.
 * Das Verhältnis von Zuschlägen mehrerer Länder und Gemeinden zueinander und die einheitliche Festlegung „für alle
@@ -695,32 +699,33 @@ def jahreserfordernis (erhaltungBetrieb verzinsungTilgung : Nat) : Nat := erhalt
 
 /-- § 17 Abs 3 Z 4 FAG 2024: Der mutmaßliche Jahresertrag der Gebühren darf das doppelte Jahreserfordernis nicht
     übersteigen (Grenze der Bundesermächtigung, vorbehaltlich weitergehender Ermächtigung durch das Landesrecht; nur für
-    Einrichtungen, die für Zwecke der öffentlichen Verwaltung betrieben werden, ohne Weg- und Brückenmauten). -/
-def gebuehrFagZulaessig (jahresertrag erfordernis : Nat) : Bool := decide (jahresertrag ≤ 2 * erfordernis)
+    Einrichtungen, die für Zwecke der öffentlichen Verwaltung betrieben werden, ohne Weg- und Brückenmauten). Nur die Zahlengrenze:
+    Über dem einfachen Jahreserfordernis braucht es zusätzlich Gründe mit innerem Zusammenhang (VfGH B260/01), `true` heißt also nicht ‚zulässig‘. -/
+def gebuehrInFagGrenze (jahresertrag erfordernis : Nat) : Bool := decide (jahresertrag ≤ 2 * erfordernis)
 
 /-- Äquivalenzprinzip nach VfGH E 248/2019 (dort zu einer Bundesgebühr, der Jahresgebühr nach der TabakgebührenV): Die
     gesamten Erträge dürfen nicht höher sein als die gesamten Aufwendungen der Einrichtung. Der Aufwand wird hier dem
-    Jahreserfordernis gleichgesetzt (Annahme); ob und wie das Prinzip für Gemeindegebühren gilt, ist offen. -/
+    Jahreserfordernis gleichgesetzt (Annahme). Für Benützungsgebühren der Gemeinde ist das Prinzip kein Verfassungsgebot (B260/01); die Ausschöpfung darüber hinaus braucht Gründe mit innerem Zusammenhang. -/
 def aequivalent (ertrag aufwand : Nat) : Bool := decide (ertrag ≤ aufwand)
 
 /-- Wer das Äquivalenzprinzip einhält, hält die Grenze des FAG ein. -/
-theorem aequivalenz_genuegt_fag (e a : Nat) (h : aequivalent e a = true) : gebuehrFagZulaessig e a = true := by
+theorem aequivalenz_genuegt_fag (e a : Nat) (h : aequivalent e a = true) : gebuehrInFagGrenze e a = true := by
   have h1 : e ≤ a := of_decide_eq_true h
-  simp only [gebuehrFagZulaessig, decide_eq_true_eq]
+  simp only [gebuehrInFagGrenze, decide_eq_true_eq]
   omega
 
 /-- Die Grenze des FAG ist weiter als das Äquivalenzprinzip: Ein Jahresertrag von 150 bei einem Aufwand von 100 ist nach
-    der Grenze des FAG zulässig, liegt aber über dem Aufwand des Äquivalenzprinzips (im Modell, mit der Annahme
-    Aufwand gleich Jahreserfordernis). Ob das Äquivalenzprinzip bei Gemeindegebühren die Grenze des FAG verengt und ob
-    dann ein solcher Ertrag unzulässig wäre, ist offen. -/
+    der Grenze des FAG nicht zu hoch, liegt aber über dem Aufwand des Äquivalenzprinzips (im Modell, mit der Annahme
+    Aufwand gleich Jahreserfordernis). Ob ein solcher Ertrag gedeckt ist, hängt am inneren Zusammenhang (B260/01;
+    `GemeindeAbg.Kanal.fagHoehe`). -/
 theorem fag_grenze_nicht_aequivalent :
-    ∃ e a : Nat, gebuehrFagZulaessig e a = true ∧ aequivalent e a = false := ⟨150, 100, by decide, by decide⟩
+    ∃ e a : Nat, gebuehrInFagGrenze e a = true ∧ aequivalent e a = false := ⟨150, 100, by decide, by decide⟩
 
 /-- Die Gebühr für eine Gemeindeeinrichtung wächst mit dem Erfordernis (Monotonie der Obergrenze). -/
-theorem gebuehr_grenze_monoton (e a b : Nat) (h : a ≤ b) (h1 : gebuehrFagZulaessig e a = true) :
-    gebuehrFagZulaessig e b = true := by
+theorem gebuehr_grenze_monoton (e a b : Nat) (h : a ≤ b) (h1 : gebuehrInFagGrenze e a = true) :
+    gebuehrInFagGrenze e b = true := by
   have h2 : e ≤ 2 * a := of_decide_eq_true h1
-  simp only [gebuehrFagZulaessig, decide_eq_true_eq]
+  simp only [gebuehrInFagGrenze, decide_eq_true_eq]
   omega
 
 /-! ## Die Ermächtigung der Gemeinde zum Beschluss einer Abgabe -/
@@ -1059,12 +1064,12 @@ example :
        verletztWirtschaftseinheit := true } : Landesabgabe).zulaessig = false := by
   decide
 
-/-- Gebühr: Aufwand 100 000 Euro (Cent 10 000 000), Jahresertrag 150 000 Euro: nach dem FAG zulässig, nach dem
-    Äquivalenzprinzip nicht; 250 000 Euro sind auch nach dem FAG unzulässig. -/
+/-- Gebühr: Aufwand 100 000 Euro (Cent 10 000 000), Jahresertrag 150 000 Euro: in der Zahlengrenze des FAG, nach dem
+    Äquivalenzprinzip nicht; 250 000 Euro liegen auch über der Grenze des FAG. -/
 example :
-    gebuehrFagZulaessig 15000000 (jahreserfordernis 6000000 4000000) = true ∧
+    gebuehrInFagGrenze 15000000 (jahreserfordernis 6000000 4000000) = true ∧
     aequivalent 15000000 (jahreserfordernis 6000000 4000000) = false ∧
-    gebuehrFagZulaessig 25000000 (jahreserfordernis 6000000 4000000) = false ∧
+    gebuehrInFagGrenze 25000000 (jahreserfordernis 6000000 4000000) = false ∧
     aequivalent 9000000 (jahreserfordernis 6000000 4000000) = true := by
   decide
 

@@ -57,5 +57,16 @@
       "notiz": "Fassung seit 31.7.2026: Strafen 2 000 Euro, 600 bis 10 000 Euro, 1 000 bis 35 000 Euro",
       "land": "Oberösterreich"
     }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Oö. NSchG 2001 §10",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/Naturschutz/Tabelle.lean"
+      ],
+      "notiz": "LVwG Oö. 29. 11. 2023 (LVWGT_OB_20231129_LVwG_552484_16_Kue_GSc_00) und 24. 9. 2015 (LVWGT_OB_20150924_LVwG_550455_10_Kü_BBa_00)"
+    }
   ]
 }

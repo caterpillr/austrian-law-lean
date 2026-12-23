@@ -446,6 +446,15 @@ theorem urlaub_verjaehrt_nicht_ohne_hinweispflicht (k : Grundlagen.Fristende.Fri
     unionsrechtlicherUrlaubVerjaehrt k ende klage karenz hemmung false = .nein := by
   simp [unionsrechtlicherUrlaubVerjaehrt]
 
+/-- Beispiele zur Urlaubsverjährung mit Hinweis des Arbeitgebers, Urlaubsjahr bis 30. 9. 2024: am Mittwoch, 30. 9. 2026, nicht verjährt, am 1. 10. 2026
+    verjährt, bei behaupteter Hemmung (Krankenstand) `offen`; ohne Hinweis auch dann nicht verjährt. -/
+theorem unionsurlaub_mit_hinweis_beispiele :
+    unionsrechtlicherUrlaubVerjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2024, 9, 30⟩ ⟨2026, 9, 30⟩ none false true = .nein ∧
+    unionsrechtlicherUrlaubVerjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2024, 9, 30⟩ ⟨2026, 10, 1⟩ none false true = .ja ∧
+    unionsrechtlicherUrlaubVerjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2024, 9, 30⟩ ⟨2026, 10, 1⟩ none true true = .offen ∧
+    unionsrechtlicherUrlaubVerjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2024, 9, 30⟩ ⟨2026, 10, 1⟩ none true false = .nein := by
+  decide +kernel
+
 /-- Prüfung einer Erkrankung während des Urlaubs (§ 5 Abs 1–3 UrlG + OGH RS0077534):
     Ergebnis unterscheidet ehrlich zwischen Unterbrechung der Anrechnung (ohne Verlängerung des
     Urlaubszeitraumes nach OGH RS0077534) und fehlender Unterbrechung. -/

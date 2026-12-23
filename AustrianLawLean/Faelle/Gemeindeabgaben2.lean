@@ -92,7 +92,7 @@ theorem fall_wassergebuehr :
 
 /-- **Frage:** Was kostet die Tonne im Jahr, und was gilt für den Jahresertrag der Gemeinde? **Antwort:** 221 Euro (8,50 Euro Grundgebühr mal 26 Abfuhren); der Jahresertrag darf das Doppelte des Jahresaufwandes nicht überschreiten. -/
 theorem fall_abfall :
-    Abfall.noeTonnen 850 1 26 = 22100 ∧ Abfall.aufkommenPruefen .niederoesterreich 100000000 200000000 = .zulaessig ∧
+    Abfall.noeTonnen 850 1 26 = 22100 ∧ Abfall.aufkommenPruefen .niederoesterreich 100000000 200000000 = .bisZumDoppelten ∧
     Abfall.aufkommenPruefen .niederoesterreich 100000000 200000001 = .unzulaessig := by decide
 
 /-- **Frage:** Was zahlt die Familie im ersten Jahr laufend? **Antwort:** 1.017 Euro (460 plus 6 plus 330 plus 221 Euro). -/

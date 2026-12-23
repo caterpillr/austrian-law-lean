@@ -12,16 +12,17 @@ namespace AustrianLawLean.Fragen.Abfallgebuehren
 open GemeindeAbg.Abfall GemeindeAbg.AbfallAllaussagen Grundlagen.Wertung
 
 /-- **Frage:** Eine Tiroler Gemeinde gehört für die gesamte Müllentsorgung einem Gemeindeverband an; ihr Anteil am Verbandsaufwand ist 8.000 Euro, ihr Jahreserfordernis 10.000 Euro. Darf das Gebührenaufkommen 16.000 Euro betragen?
-    **Antwort:** Offen. Nach dem Tiroler Abfallgebührengesetz (§ 2 Abs 4) darf im Gemeindeverband nur der Anteil am Verbandsaufwand hereinkommen, also nein. Diese Bestimmung gilt, und die Behörden wenden sie an, solange der Verfassungsgerichtshof sie nicht aufhebt. Der Verfassungsgerichtshof hat aber vergleichbare Schranken in der Steiermark und im Burgenland aufgehoben (G229/02, G76/02), weil die Gemeinden nach dem Finanzausgleichsgesetz (§ 17 Abs 3 Z 4 FAG 2024) Benützungsgebühren bis zum doppelten Jahreserfordernis einheben dürfen. Eine Entscheidung zu Tirol haben wir nicht gefunden. Ohne Gemeindeverband wären 16.000 Euro zulässig, wenn es sachliche Gründe für den Betrag über den Kosten gibt. -/
+    **Antwort:** Offen. Nach dem Tiroler Abfallgebührengesetz (§ 2 Abs 4) darf im Gemeindeverband nur der Anteil am Verbandsaufwand hereinkommen, also nein. Diese Bestimmung gilt, und die Behörden wenden sie an, solange der Verfassungsgerichtshof sie nicht aufhebt. Der Verfassungsgerichtshof hat aber vergleichbare Schranken in der Steiermark und im Burgenland aufgehoben (G229/02, G76/02), weil die Gemeinden nach dem Finanzausgleichsgesetz (§ 17 Abs 3 Z 4 FAG 2024) Benützungsgebühren bis zum doppelten Jahreserfordernis einheben dürfen. Eine Entscheidung zu Tirol haben wir nicht gefunden. Ohne Gemeindeverband wären 16.000 Euro zulässig, wenn die Gründe für den Betrag über den Kosten mit der Einrichtung zusammenhängen; sind sie nicht bekannt, bleibt es offen. -/
 theorem frage_tirol_verband :
     tirolPruefen 1000000 1600000 (.alleAufgaben 800000) = .offen ∧ tirolLandesgrenze 1000000 1600000 (.alleAufgaben 800000) = .nein ∧
-    tirolPruefen 1000000 1600000 .keiner = .ja := by
+    tirolPruefen 1000000 1600000 .keiner = .offen ∧ tirolPruefen 1000000 1600000 .keiner .ja = .ja ∧
+    tirolPruefen 1000000 1600000 .keiner .nein = .nein := by
   decide
 
 /-- **Frage:** Eine niederösterreichische Gemeinde hat 100.000 Euro Jahresaufwand und 80.000 Euro Erträgnisse aus der Erfassung und Behandlung von Abfällen und keine Förderungen. Darf die Abfallwirtschaftsgebühr 120.000 Euro einbringen?
     **Antwort:** Ja, was die Obergrenze des § 24 Abs 3 NÖ AWG 1992 betrifft: Gebühr und Erträgnisse zusammen (200.000 Euro) erreichen den doppelten Jahresaufwand, überschreiten ihn aber nicht. Einnahmen über den Kosten brauchen nach der Rechtsprechung sachliche Gründe, die mit der Einrichtung zusammenhängen (VfGH B260/01); das ist angenommen. Die eigene Grenze für den Bereitstellungsanteil (§ 24 Abs 2 Z 2) ist nicht geprüft. -/
 theorem frage_noe_ertraege :
-    noeGebuehrPruefen 10000000 8000000 12000000 = .zulaessig ∧ noeGebuehrPruefen 10000000 8000000 12000001 = .unzulaessig := by
+    noeGebuehrPruefen 10000000 8000000 12000000 = .bisZumDoppelten ∧ noeGebuehrPruefen 10000000 8000000 12000001 = .unzulaessig := by
   decide
 
 /-- **Frage:** Darf ein burgenländischer Abfallverband seine Tarife so festlegen, dass der zu erwartende Jahresertrag höher ist als sein jährliches Erfordernis?

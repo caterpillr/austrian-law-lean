@@ -34,6 +34,9 @@ html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--kopf) + 1r
 body { margin: 0; background: var(--bg); color: var(--fg); font: 1.0625rem/1.6 var(--serif); }
 a { color: var(--accent); text-underline-offset: .16em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
+/* Links zum Gesetzestext im RIS: grau und gepunktet unterstrichen, damit sie sich von Links innerhalb der Webseite unterscheiden (Tooltip: grund.ts) */
+a[href*="ris.bka.gv.at/"] { color: var(--muted); text-decoration-line: underline; text-decoration-style: dotted; }
+a[href*="ris.bka.gv.at/"]:hover { color: var(--fg); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .sprung { position: absolute; left: -99rem; }
 .sprung:focus { left: 1rem; top: .5rem; z-index: 30; background: var(--bg); padding: .3rem .6rem; }
@@ -433,7 +436,7 @@ details > summary { cursor: pointer; }
 .hilfen { margin: 0.6rem 0 1rem 0.2rem; }
 .hilfen p.hilfen-titel { margin: 0 0 0.3rem; color: var(--muted); font-size: 0.92rem; }
 .highlight pre { margin: 0.4rem 0; }
-a.ris code { color: var(--accent); }
+a.ris code { color: inherit; }
 .fall-fragen { margin: 0.8rem 0 1.4rem; }
 .fall-fragen p.quelle { font-size: 0.9rem; color: var(--muted); }
 

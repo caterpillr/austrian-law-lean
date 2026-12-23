@@ -63,6 +63,20 @@
         "AustrianLawLean/Raumordnung/Plan.lean"
       ],
       "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ ROG 2014",
+      "gesetzesnummer": "20001080",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LNO40086845",
+      "hash": "sha256:33a9c8920577d28d7ca3c5d790e1703809ae61f243db7412b1bb7967cbe27a9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/NOeStrG/Bauabstand.lean"
+      ]
     }
   ]
 }

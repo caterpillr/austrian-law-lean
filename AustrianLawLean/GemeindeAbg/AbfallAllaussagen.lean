@@ -12,7 +12,7 @@ Fassung: wie `GemeindeAbg/Abfall.lean` (RIS, Landesrecht in der geltenden Fassun
 
 ## Was bewiesen ist (Aussagen mit `∀`)
 
-* Tirol, Grenze des Landesgesetzes (`tirolLandesgrenze`): `tirol_landesgrenze_enger`: Besorgt der Verband alle Aufgaben und ist der Anteil höchstens so hoch wie das Jahreserfordernis der Gemeinde, ist jedes Aufkommen über dem Anteil nach dem Landesgesetz unzulässig; bis zum Doppelten des Erfordernisses wäre es ohne Verband zulässig. `tirol_teil_offen_gdw`: Bei teilweiser Besorgung ist die Grenze des Landesgesetzes genau zwischen den beiden Beträgen offen.
+* Tirol, Grenze des Landesgesetzes (`tirolLandesgrenze`): `tirol_landesgrenze_enger`: Besorgt der Verband alle Aufgaben und ist der Anteil höchstens so hoch wie das Jahreserfordernis der Gemeinde, ist jedes Aufkommen über dem Anteil nach dem Landesgesetz unzulässig; bis zum Doppelten des Erfordernisses hielte es ohne Verband die Grenze des Landesgesetzes ein. `tirol_teil_offen_gdw`: Bei teilweiser Besorgung ist die Grenze des Landesgesetzes genau zwischen den beiden Beträgen offen.
 * Tirol mit § 17 Abs 3 Z 4 FAG 2024 (`tirolPruefen`): `tirol_verband_offen_gdw`: Mit Verband (alle oder ein Teil der Aufgaben) ist das Ergebnis genau dann offen, wenn das Aufkommen über dem Anteil und höchstens beim Doppelten liegt. `tirol_vertraeglich`: Was die Grenze des Landesgesetzes bejaht, bejaht auch die Antwort; was die Antwort verneint, verneint auch die Grenze.
 * Niederösterreich: `noe_gebuehr_gdw`, `noe_abzug_zu_streng`: Die Erträgnisse zählen zur begrenzten Summe. Wer sie stattdessen vom Aufwand abzieht, verliert bei der Höchstgebühr genau ihren Betrag (Erträgnisse größer null und höchstens so hoch wie der Aufwand).
 * Salzburg: `sbg_bereitstellung_groesster`: Der höchste zulässige Betrag der Bereitstellungsgebühren ist `7 e / 10` (abgerundet).
@@ -45,14 +45,14 @@ open Kanal Abfall Grundlagen.Wertung
 
 /-! ## Tirol: Gemeindeverband -/
 
-/-- Grenze des Landesgesetzes: Besorgt der Verband alle Aufgaben und liegt der Anteil `v` nicht über dem Jahreserfordernis `e`, so ist jedes Aufkommen über `v` unzulässig; ohne Verband wäre es bis `2 * e` zulässig. -/
+/-- Grenze des Landesgesetzes: Besorgt der Verband alle Aufgaben und liegt der Anteil `v` nicht über dem Jahreserfordernis `e`, so ist jedes Aufkommen über `v` unzulässig; ohne Verband hielte es bis `2 * e` die Grenze des Landesgesetzes ein. -/
 theorem tirol_landesgrenze_enger {e v a : Nat} (hv : v ≤ e) (ha : v < a) (h2 : a ≤ 2 * e) :
     tirolLandesgrenze e a (.alleAufgaben v) = .nein ∧ tirolLandesgrenze e a .keiner = .ja ∧ v ≤ 2 * e := by
   refine ⟨?_, ?_, by omega⟩
   · simp [tirolLandesgrenze, show ¬ e < v by omega, show ¬ a ≤ v by omega]
   · simp [tirolLandesgrenze, h2]
 
-/-- Aufwand der Gemeinde 10.000 Euro, Verbandsanteil 8.000 Euro: 16.000 Euro wären ohne Verband zulässig, mit Verband nach dem Landesgesetz nicht. -/
+/-- Aufwand der Gemeinde 10.000 Euro, Verbandsanteil 8.000 Euro: 16.000 Euro halten ohne Verband die Grenze des Landesgesetzes ein, mit Verband nicht. -/
 example : tirolLandesgrenze 1000000 1600000 (.alleAufgaben 800000) = .nein ∧ tirolLandesgrenze 1000000 1600000 .keiner = .ja ∧ 800000 ≤ 2 * 1000000 :=
   tirol_landesgrenze_enger (by omega) (by omega) (by omega)
 
@@ -71,19 +71,36 @@ theorem tirol_verband_offen_gdw {e v : Nat} (hv : v ≤ e) (a : Nat) :
     (tirolPruefen e a (.alleAufgaben v) = .offen ↔ v < a ∧ a ≤ 2 * e) ∧
     (tirolPruefen e a (.teilAufgaben v) = .offen ↔ v < a ∧ a ≤ 2 * e) := by
   have h1 : ¬ e < v := by omega
-  by_cases h2 : a ≤ v <;> by_cases h3 : a ≤ 2 * e <;> simp [tirolPruefen, h1, h2, h3] <;> omega
+  have hf : v < a → Grundlagen.Wertung.Wertung.und .offen (fagHoehe e a .offen) = if a ≤ 2 * e then .offen else .nein := by
+    intro _
+    unfold fagHoehe
+    by_cases h : a ≤ e <;> by_cases h' : a ≤ 2 * e <;> simp [h, h', Grundlagen.Wertung.Wertung.und] <;> omega
+  by_cases h2 : a ≤ v
+  · simp [tirolPruefen, h1, h2]; omega
+  · rw [show tirolPruefen e a (.alleAufgaben v) = if a ≤ 2 * e then .offen else .nein by simp [tirolPruefen, h1, h2, hf (by omega)],
+        show tirolPruefen e a (.teilAufgaben v) = if a ≤ 2 * e then .offen else .nein by simp [tirolPruefen, h1, h2, hf (by omega)]]
+    by_cases h3 : a ≤ 2 * e <;> simp [h3] <;> omega
 
-/-- Die beiden Funktionen widersprechen sich nicht: Ein Ja der Grenze des Landesgesetzes ist ein Ja der Antwort, ein Nein der Antwort ist ein Nein der Grenze. -/
+/-- Steht der innere Zusammenhang fest, widersprechen sich die beiden Funktionen nicht: Ein Ja der Grenze des Landesgesetzes ist ein Ja der Antwort, ein Nein der Antwort ist ein Nein der Grenze. -/
 theorem tirol_vertraeglich (e a : Nat) (verband : Verband) :
-    (tirolLandesgrenze e a verband = .ja → tirolPruefen e a verband = .ja) ∧
-    (tirolPruefen e a verband = .nein → tirolLandesgrenze e a verband = .nein) := by
+    (tirolLandesgrenze e a verband = .ja → tirolPruefen e a verband .ja = .ja) ∧
+    (tirolPruefen e a verband .ja = .nein → tirolLandesgrenze e a verband = .nein) := by
+  have hf : fagHoehe e a .ja = if a ≤ 2 * e then .ja else .nein := by
+    unfold fagHoehe
+    by_cases h : a ≤ e <;> by_cases h' : a ≤ 2 * e <;> simp [h, h'] <;> omega
   cases verband with
-  | keiner => exact ⟨id, id⟩
+  | keiner => simp only [tirolPruefen, tirolLandesgrenze, hf]; exact ⟨id, id⟩
   | alleAufgaben v =>
-      by_cases h1 : e < v <;> by_cases h2 : a ≤ v <;> by_cases h3 : a ≤ 2 * e <;> simp [tirolPruefen, tirolLandesgrenze, h1, h2, h3]
+      by_cases h1 : e < v <;> by_cases h2 : a ≤ v <;> by_cases h3 : a ≤ 2 * e <;>
+        simp [tirolPruefen, tirolLandesgrenze, hf, h1, h2, h3, Grundlagen.Wertung.Wertung.und]
   | teilAufgaben v =>
-      simp only [tirolPruefen, tirolLandesgrenze]
-      exact ⟨id, id⟩
+      by_cases h1 : e < v <;> by_cases h2 : a ≤ v <;> by_cases h3 : a ≤ 2 * e <;>
+        simp [tirolPruefen, tirolLandesgrenze, hf, h1, h2, h3, Grundlagen.Wertung.Wertung.und]
+
+/-- Ohne Verband ist die Antwort die der bundesgesetzlichen Ermächtigung (ausgewiesen, Definitionssatz). -/
+theorem tirol_ohne_verband (e a : Nat) (z : Grundlagen.Wertung.Wertung) : tirolPruefen e a .keiner z = fagHoehe e a z := rfl
+
+example : tirolPruefen 100 150 .keiner = .offen := tirol_ohne_verband 100 150 .offen
 
 /-- Alle drei Ausgänge bei teilweiser Besorgung. -/
 example : tirolLandesgrenze 100 50 (.teilAufgaben 60) = .ja ∧ tirolLandesgrenze 100 201 (.teilAufgaben 60) = .nein ∧
@@ -95,17 +112,17 @@ example : tirolPruefen 100 61 (.alleAufgaben 60) = .offen := ((tirol_verband_off
 
 /-! ## Niederösterreich: Erträgnisse -/
 
-/-- § 24 Abs 3, für alle Beträge: Die Gebühr ist genau dann zulässig, wenn Gebühr und Erträgnisse zusammen höchstens das Doppelte des Aufwands sind (ausgewiesen, Definitionssatz). -/
+/-- § 24 Abs 3, für alle Beträge: Die Gebühr hält die Grenze genau dann ein, wenn Gebühr und Erträgnisse zusammen höchstens das Doppelte des Aufwands sind (ausgewiesen, Definitionssatz). -/
 theorem noe_gebuehr_gdw (aufwand ertraege g : Nat) :
-    noeGebuehrPruefen aufwand ertraege g = .zulaessig ↔ g + ertraege ≤ 2 * aufwand := by
+    noeGebuehrPruefen aufwand ertraege g = .bisZumDoppelten ↔ g + ertraege ≤ 2 * aufwand := by
   unfold noeGebuehrPruefen aufkommenPruefen
   simp only [deckel]
   split <;> simp <;> omega
 
 /-- Wer die Erträgnisse vom Aufwand abzieht (`erfordernisNetto`, so in Tirol oder Kärnten), lässt in Niederösterreich zu wenig zu: Decken die Erträgnisse den Aufwand höchstens, so ist die Gebühr
-    `2 * aufwand - ertraege` nach § 24 zulässig, nach der Abzugsrechnung aber um den Betrag der Erträgnisse zu hoch. -/
+    `2 * aufwand - ertraege` innerhalb der Grenze des § 24, nach der Abzugsrechnung aber um den Betrag der Erträgnisse zu hoch. -/
 theorem noe_abzug_zu_streng {aufwand ertraege : Nat} (h : ertraege ≤ aufwand) (hp : 0 < ertraege) :
-    noeGebuehrPruefen aufwand ertraege (2 * aufwand - ertraege) = .zulaessig ∧
+    noeGebuehrPruefen aufwand ertraege (2 * aufwand - ertraege) = .bisZumDoppelten ∧
     aufkommenPruefen .niederoesterreich (erfordernisNetto aufwand ertraege) (2 * aufwand - ertraege) = .unzulaessig ∧
     (2 * aufwand - ertraege) - 2 * erfordernisNetto aufwand ertraege = ertraege := by
   refine ⟨(noe_gebuehr_gdw _ _ _).2 (by omega), ?_, by unfold erfordernisNetto; omega⟩
@@ -113,13 +130,13 @@ theorem noe_abzug_zu_streng {aufwand ertraege : Nat} (h : ertraege ≤ aufwand) 
   simp only [deckel]
   split <;> first | omega | rfl
 
-/-- Aufwand 1,00 Euro, Erträgnisse 0,80 Euro: 1,20 Euro Gebühr sind zulässig; die Abzugsrechnung erlaubte nur 0,40 Euro. -/
-example : noeGebuehrPruefen 100 80 120 = .zulaessig ∧ noeGebuehrPruefen 100 80 121 = .unzulaessig ∧
-    aufkommenPruefen .niederoesterreich (erfordernisNetto 100 80) 40 = .zulaessig ∧
+/-- Aufwand 1,00 Euro, Erträgnisse 0,80 Euro: 1,20 Euro Gebühr halten die Grenze ein; die Abzugsrechnung erlaubte nur 0,40 Euro. -/
+example : noeGebuehrPruefen 100 80 120 = .bisZumDoppelten ∧ noeGebuehrPruefen 100 80 121 = .unzulaessig ∧
+    aufkommenPruefen .niederoesterreich (erfordernisNetto 100 80) 40 = .bisZumDoppelten ∧
     aufkommenPruefen .niederoesterreich (erfordernisNetto 100 80) 41 = .unzulaessig := by decide
 
 /-- Beispiel zu `noe_abzug_zu_streng`: Aufwand 100, Erträgnisse 80. -/
-example : noeGebuehrPruefen 100 80 (2 * 100 - 80) = .zulaessig ∧
+example : noeGebuehrPruefen 100 80 (2 * 100 - 80) = .bisZumDoppelten ∧
     aufkommenPruefen .niederoesterreich (erfordernisNetto 100 80) (2 * 100 - 80) = .unzulaessig ∧
     (2 * 100 - 80) - 2 * erfordernisNetto 100 80 = 80 :=
   noe_abzug_zu_streng (by omega) (by omega)

@@ -597,10 +597,15 @@ prüfbar und aussagekräftig** ist:
      Andere Bedeutungen von „Dokument“ (Vertrag, PDF, API-Dokumentation) und der Fachbegriff „Dokumentnummer“ bleiben; Code-Bezeichner (`dokumente`) auch.
    * **Liste vor Text:** Eine Übersichtsseite beginnt mit höchstens zwei kurzen Absätzen, dann kommt die Liste oder Tabelle der Unterseiten.
      Erklärungen (Zählweise, Quellen, Aufbau) stehen darunter, mit einem Link dorthin in der Einleitung.
+   * **Texte für interessierte Menschen (Haralds Vorgabe 23. 12. 2026):** Kurz und in Alltagssprache. Keine Werkzeuge, Dateinamen (`stand.json`),
+     Tags oder Hashes in den Texten der Seiten, keine Erklärung, wie man Links oder Tabellen bedient, nichts Selbstverständliches (etwa dass die
+     Gliederung aus dem Gesetz stammt). Technisches gehört in AGENTS.md, CONTRIBUTING.md oder Code-Kommentare. Auf eine Übersicht verlinken, statt sie zu wiederholen.
+   * **Links ins RIS** sehen anders aus als interne: grau, gepunktet unterstrichen, mit Tooltip. Das machen `site/style.css` und
+     `web/src/scripts/grund.ts` für jede Adresse mit `ris.bka.gv.at`; Texte müssen es nicht erklären.
    * **Sortierbare Tabellen:** Eine Tabelle mit Klasse `sortierbar` bekommt in `web/src/scripts/tabelle.ts` (als Komponente
      `web/src/components/Tabelle.astro`) klickbare Spaltenköpfe und je Kopf
      mit `data-filter` (`text`, `wahl`, `zahl`) einen Trichter zum Filtern; Zahlenspalten tragen `data-art="zahl"` und je Zelle
-     `data-wert`. Muster: `tabelle_rahmen` in `tools/gesetze_seite.py` (`gesetze/sachgebiet/<id>.html`). Ohne JavaScript bleibt die Reihenfolge aus dem Bau. Ein langer Text je Zeile (Regel in `gesetze/gruppen.html`) steht in einer Zusatzzeile `tr.zusatz` (eine Zelle mit `colspan`) unter ihrer Zeile; sie wandert beim Ordnen und Filtern mit.
+     `data-wert`. Muster: `tabelle_rahmen` in `tools/gesetze_seite.py` (`gesetze/sachgebiet/<id>.html`). Ohne JavaScript bleibt die Reihenfolge aus dem Bau. Ein langer Text je Zeile steht in einer Zusatzzeile `tr.zusatz` (eine Zelle mit `colspan`) unter ihrer Zeile; sie wandert beim Ordnen und Filtern mit.
    * **Startseite kurz:** Beispiel, Übersicht, Haftungsausschluss, Umfang. Längere Texte über das Projekt gehören nach `site/ueber.md`.
    * **Farben:** nur über die Variablen in `site/style.css`, jede mit hellem und dunklem Wert (`light-dark()`). Grün, Rot und Ocker bedeuten
      ja, nein und offen und sind sonst tabu; der Akzent ist Tintenblau.
