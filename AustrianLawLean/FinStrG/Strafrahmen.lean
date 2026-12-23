@@ -4,7 +4,7 @@ import AustrianLawLean.FinStrG.Zustaendigkeit
 /-!
 # Strafrahmen (§§ 15, 16, 21, 23, 33 Abs 5, 34 Abs 3, 39, 49, 51 FinStrG)
 
-Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. FinStrG § 15 (`NOR40123208`), § 16
+Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. FinStrG § 15 (`NOR40123208`), § 16
 (`NOR40093319`), § 21 (`NOR40123210`), § 23 (`NOR40216012`), § 33 (`NOR40273559`), § 34 (`NOR40273560`),
 § 39 (`NOR40216016`), § 49 (`NOR40123233`), § 51 (`NOR40173953`).
 
@@ -38,7 +38,8 @@ Zitate:
   Freiheitsstrafe nur in den Fällen des § 58 Abs. 2 lit. a verhängt werden; sie darf das Höchstmaß von drei
   Monaten nicht übersteigen.“
 * **§ 16 FinStrG:** „Die Mindestgeldstrafe beträgt 20 Euro.“
-* **§ 21 Abs 2 Satz 3 FinStrG:** „Hängen die zusammentreffenden Strafdrohungen von Wertbeträgen ab, so ist
+* **§ 21 Abs 2 Satz 1 und 3 FinStrG:** „Die einheitliche Geld- oder Freiheitsstrafe ist jeweils nach der Strafdrohung zu bestimmen, welche die
+  höchste Strafe androht.“ „Hängen die zusammentreffenden Strafdrohungen von Wertbeträgen ab, so ist
   für die einheitliche Geldstrafe die Summe dieser Strafdrohungen maßgebend.“
 * **§ 23 Abs 4 FinStrG:** „Bei Finanzvergehen, deren Strafdrohung sich nach einem Wertbetrag richtet, hat die
   Bemessung der Geldstrafe mit mindestens einem Zehntel des Höchstmaßes der angedrohten Geldstrafe zu
@@ -56,6 +57,8 @@ bei Vwgh und Justiz). Für den Strafrahmen wird nur Wortlaut umgesetzt.
   Strafrahmens (§ 23 Abs 2 FinStrG in Verbindung mit § 32 Abs 3 StGB) Berücksichtigung finden«. Das betrifft die
   Gerichtsgrenze (`FinStrG/Zustaendigkeit.lean`); der Wortlaut des § 33 Abs 5 Satz 3 (Vorsatz bezieht sich auf die
   Unrichtigkeiten) wird in `wertbetrag` umgesetzt. Wie beides zusammenpasst, sagt die Fundstelle nicht (offen).
+* **OGH RS0087393:** Fällt ein Vergehen »nur wegen eines Zusammenhanges (§ 53 Abs 3 und Abs 4 FinStrG) in die gerichtliche Zuständigkeit, so bewirkt
+  diese Kompetenzverschiebung keine Veränderung der Strafdrohung« (`freiheitsstrafeHoechstMonate`).
 
 ## Befunde
 
@@ -75,8 +78,12 @@ bei Vwgh und Justiz). Für den Strafrahmen wird nur Wortlaut umgesetzt.
 * **Nur der vom Vorsatz erfasste Betrag zählt (`wertbetrag_vorsatz`, `wertbetrag_monoton`):** Der strafbestimmende
   Wertbetrag zählt nur die Posten, auf die sich der Vorsatz bezieht (§ 33 Abs 5 Satz 3); ein weiterer Posten macht
   ihn nie kleiner.
-* **Zusammentreffen (`zusammentreffen_nie_unter_einzelnem`):** Die einheitliche Geldstrafe (Wertbeträge, § 21 Abs 2
-  Satz 3) hat nie ein kleineres Höchstmaß als jede Einzeldrohung.
+* **Zusammentreffen (`zusammentreffen_faelle`, `zusammentreffen_nie_unter_einzelnem`):** Summiert werden nur Drohungen, die von
+  Wertbeträgen abhängen (§ 21 Abs 2 Satz 3); sonst gilt die höchste (Satz 1). Steht das Höchstmaß fest, ist es nie kleiner als eine
+  Einzeldrohung. Trifft eine feste Drohung mit wertabhängigen zusammen, gilt die höchste Einzeldrohung, solange die Summe
+  der wertabhängigen nicht darüber liegt. Liegt sie darüber (mehrere Hinterziehungen neben einer Ordnungswidrigkeit), ist
+  das Höchstmaß offen (`none`): Lesart Summe, Gegenlesart höchste Einzeldrohung, weil nicht alle Drohungen von Wertbeträgen
+  abhängen.
 * **Abgabenbetrug (`abgabenbetrug_nur_gericht`, `abgabenbetrug_geldstrafe_nur_neben_kurzer_freiheitsstrafe`):**
   Immer Freiheitsstrafe; die Geldstrafe kann nur neben einer Freiheitsstrafe bis vier Jahre (ab 500 000 Euro bis acht
   Jahre) verhängt werden.
@@ -88,16 +95,16 @@ Modell steht 0 für „mindestens ein Tag“).
 
 ## Nicht modelliert
 
-* Ersatzfreiheitsstrafe (§ 20), Verfall und Wertersatz (§§ 17 bis 19), bedingte Strafnachsicht (§ 26),
-  Strafbemessung im Rahmen (§ 23 Abs 1 bis 3; Erschwerungs- und Milderungsgründe), Anrechnung von Haft (§ 23 Abs 5
-  bis 7), Zusatzstrafen (§ 21 Abs 3 und 4), Jugendliche (§ 15 Abs 1 Satz 2: im Modell ein Parameter), der Tarif bei
+* In eigenen Modulen: Ersatzfreiheitsstrafe und bedingte Nachsicht (`Strafarten`), Verfall und Wertersatz (`Verfall`), Strafbemessung und
+  Haftanrechnung (`Bemessung`), Zusatzstrafe und StGB-Delikte (`Zusammentreffen`).
+* Jugendliche (§ 15 Abs 1 Satz 2: im Modell ein Parameter), die Strafdrohungen vor dem 23. Juli 2019 (bei § 33 bis dahin zwei Jahre), der Tarif bei
   zu Unrecht erklärten Verlusten (§ 33 Abs 5 Satz 2: der Wertbetrag ist dort eine Eingabe), Schmuggel und
   Hehlerei (§§ 35 bis 38a).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15, 16, 21, 23, 33 Abs 5, 34 Abs 3, 39 Abs 3, 49 Abs 2, 51 Abs 2 FinStrG, OGH RS0086282 | `wertbetrag_monoton`, `gericht_nie_unter_zehntel`, `freiheitsstrafe_organ`, `zusammentreffen_nie_unter_einzelnem`
+-- Modultabelle: §§ 15, 16, 21, 23, 33 Abs 5, 34 Abs 3, 39 Abs 3, 49 Abs 2, 51 Abs 2 FinStrG, OGH RS0086282, RS0087393 | `wertbetrag_monoton`, `gericht_nie_unter_zehntel`, `freiheitsstrafe_organ`, `zusammentreffen_nie_unter_einzelnem`
 
 namespace AustrianLawLean.FinStrG.Strafrahmen
 
@@ -188,10 +195,11 @@ def mindestgeldstrafeCent : Nat := 2000
 
 /-- § 23 Abs 4 mit § 16: Mindestgeldstrafe. Bei wertabhängiger Strafdrohung ein Zehntel des Höchstmaßes
     (beim Gericht immer; sonst nur, wenn keine besonderen Gründe für ein Unterschreiten vorliegen), nie
-    weniger als 20 Euro. -/
+    weniger als 20 Euro. „mindestens einem Zehntel“: auf den nächsten Cent aufgerundet. Geltendes Recht (seit 1. Jänner 2011 und
+    29. Dezember 2007); für frühere Fassungen `Bemessung.mindestAm`. -/
 def geldstrafeMindestCent (d : Delikt) (w : Nat) (gericht besondereGruende : Bool) : Nat :=
   if d.wertabhaengig && (gericht || !besondereGruende) then
-    max mindestgeldstrafeCent (geldstrafeHoechstCent d w / 10)
+    max mindestgeldstrafeCent ((geldstrafeHoechstCent d w + 9) / 10)
   else mindestgeldstrafeCent
 
 /-- Ist eine Geldstrafe von `betragCent` im Rahmen? -/
@@ -209,10 +217,10 @@ theorem hinterziehung_doppelt (w : Nat) :
 /-- Befund (§ 23 Abs 4 Satz 1): Beim Gericht liegt die Geldstrafe bei wertabhängiger Drohung nie unter
     einem Zehntel des Höchstmaßes. -/
 theorem gericht_nie_unter_zehntel (d : Delikt) (w : Nat) (bg : Bool) (hd : d.wertabhaengig = true) :
-    geldstrafeHoechstCent d w / 10 ≤ geldstrafeMindestCent d w true bg := by
+    geldstrafeHoechstCent d w ≤ 10 * geldstrafeMindestCent d w true bg := by
   have h : (d.wertabhaengig && (true || !bg)) = true := by simp [hd]
   simp only [geldstrafeMindestCent, h, ite_true]
-  exact Nat.le_max_right _ _
+  omega
 
 /-- Befund (§ 23 Abs 4 Satz 2): Die Finanzstrafbehörde darf aus besonderen Gründen bis auf die
     Mindestgeldstrafe von 20 Euro hinuntergehen, das Gericht nie. Bei 100 000 Euro Verkürzung (Höchstmaß
@@ -244,22 +252,72 @@ theorem mindest_nie_ueber_hoechst (d : Delikt) (w : Nat) (g b : Bool)
     omega
   · exact h
 
-/-- § 21 Abs 2 Satz 3: Höchstmaß der einheitlichen Geldstrafe beim Zusammentreffen: die Summe der
-    Einzeldrohungen (Delikt und Wertbetrag je Tat), soweit sie von Wertbeträgen abhängen. -/
-def zusammentreffenHoechstCent : List (Delikt × Nat) → Nat
-  | [] => 0
-  | (d, w) :: r => geldstrafeHoechstCent d w + zusammentreffenHoechstCent r
+/-- Summe der Höchstmaße aller Drohungen, die von Wertbeträgen abhängen. Eine Drohung ist hier das Paar aus „hängt vom Wertbetrag ab“ und Höchstmaß in Cent. -/
+def summeWertabhaengig (ds : List (Bool × Nat)) : Nat := ((ds.filter (·.1)).map (·.2)).sum
 
-/-- Befund: Beim Zusammentreffen ist das Höchstmaß der einheitlichen Geldstrafe nie kleiner als jede
-    Einzeldrohung. -/
-theorem zusammentreffen_nie_unter_einzelnem (d : Delikt) (w : Nat) (r : List (Delikt × Nat)) :
-    geldstrafeHoechstCent d w ≤ zusammentreffenHoechstCent ((d, w) :: r) := by
-  simp only [zusammentreffenHoechstCent]
-  omega
+/-- Das größte Höchstmaß unter allen Drohungen. -/
+def groessteEinzelne (ds : List (Bool × Nat)) : Nat := (ds.map (·.2)).foldr max 0
+
+/-- § 21 Abs 2 Satz 1 und 3: Höchstmaß der einheitlichen Geldstrafe. Hängen alle Drohungen von Wertbeträgen ab, ihre Summe; hängt keine davon ab, die höchste. Treffen beide Arten zusammen, gibt es zwei Lesarten: (a) Die wertabhängigen werden summiert, und es
+    gilt die höhere von Summe und fester Drohung. (b) Satz 3 gilt nur, wenn alle Drohungen von Wertbeträgen abhängen; dann gilt die höchste Einzeldrohung (Satz 1). Führen beide zum selben Betrag, ist er das Ergebnis, sonst `none`. -/
+def einheitlichHoechst (ds : List (Bool × Nat)) : Option Nat :=
+  if ds.any (!·.1) then (if summeWertabhaengig ds ≤ groessteEinzelne ds then some (groessteEinzelne ds) else none) else some (summeWertabhaengig ds)
+
+/-- § 21 Abs 2 Satz 1 und 3: Höchstmaß der einheitlichen Geldstrafe für mehrere Vergehen (Delikt und Wertbetrag je Tat). `none`: nicht entschieden (siehe `einheitlichHoechst`). -/
+def zusammentreffenHoechstCent (ds : List (Delikt × Nat)) : Option Nat := einheitlichHoechst (ds.map fun x => (x.1.wertabhaengig, geldstrafeHoechstCent x.1 x.2))
+
+/-- Zusammentreffen: zwei Hinterziehungen werden summiert, zwei Pflichtverletzungen nach § 51 nicht; neben einer einzigen Hinterziehung gilt die höhere der beiden Drohungen. Neben zwei Hinterziehungen bleibt es offen, wenn ihre Summe über jeder Einzeldrohung liegt (Summe oder höchste Einzeldrohung). -/
+theorem zusammentreffen_faelle :
+    zusammentreffenHoechstCent [(.hinterziehung, 10000000), (.grobFahrlaessigeVerkuerzung, 5000000)] = some 25000000 ∧
+    zusammentreffenHoechstCent [(.finanzordnungswidrigkeit51, 0), (.finanzordnungswidrigkeit51, 0)] = some 500000 ∧
+    zusammentreffenHoechstCent [(.hinterziehung, 10000000), (.finanzordnungswidrigkeit51, 0)] = some 20000000 ∧
+    zusammentreffenHoechstCent [(.hinterziehung, 100000), (.finanzordnungswidrigkeit51, 0)] = some 500000 ∧
+    zusammentreffenHoechstCent [(.hinterziehung, 10000000), (.hinterziehung, 5000000), (.finanzordnungswidrigkeit51, 0)] = none ∧
+    zusammentreffenHoechstCent [(.hinterziehung, 100000), (.hinterziehung, 100000), (.finanzordnungswidrigkeit51, 0)] = some 500000 ∧
+    zusammentreffenHoechstCent [(.hinterziehung, 250000), (.finanzordnungswidrigkeit51, 0)] = some 500000 := by
+  decide
+
+/-- Hilfssatz: Kein Summand übersteigt die Summe. -/
+private theorem mem_le_sum (l : List Nat) (x : Nat) (h : x ∈ l) : x ≤ l.sum := by
+  induction l with
+  | nil => cases h
+  | cons a r ih =>
+    simp only [List.sum_cons]
+    rcases List.mem_cons.mp h with rfl | h'
+    · omega
+    · have := ih h'; omega
+
+/-- Hilfssatz: Kein Element übersteigt das Maximum. -/
+private theorem mem_le_foldr_max (l : List Nat) (x : Nat) (h : x ∈ l) : x ≤ l.foldr max 0 := by
+  induction l with
+  | nil => cases h
+  | cons a r ih =>
+    simp only [List.foldr_cons]
+    rcases List.mem_cons.mp h with rfl | h'
+    · exact Nat.le_max_left _ _
+    · exact Nat.le_trans (ih h') (Nat.le_max_right _ _)
+
+/-- Befund: Steht das Höchstmaß fest, ist es nie kleiner als eine der Einzeldrohungen. -/
+theorem zusammentreffen_nie_unter_einzelnem (ds : List (Bool × Nat)) (h : Nat) (hh : einheitlichHoechst ds = some h) (x : Bool × Nat) (hx : x ∈ ds) : x.2 ≤ h := by
+  have hw : x.1 = true → x.2 ≤ summeWertabhaengig ds := fun hb => mem_le_sum _ _ (List.mem_map.mpr ⟨x, List.mem_filter.mpr ⟨hx, by simp [hb]⟩, rfl⟩)
+  have he : x.2 ≤ groessteEinzelne ds := mem_le_foldr_max _ _ (List.mem_map.mpr ⟨x, hx, rfl⟩)
+  unfold einheitlichHoechst at hh
+  split at hh
+  · split at hh
+    · cases hh
+      exact he
+    · cases hh
+  · rename_i ha
+    cases hh
+    refine hw ?_
+    cases hb : x.1
+    · exact absurd (List.any_eq_true.mpr ⟨x, hx, by simp [hb]⟩) ha
+    · rfl
 
 /-! ## Freiheitsstrafe (§ 15) -/
 
-/-- Höchstmaß der Freiheitsstrafe in Monaten, die das Organ verhängen kann. Das Gericht: Hinterziehung
+/-- Höchstmaß der Freiheitsstrafe in Monaten. `o` ist das Organ, dem die Ahndung dieses Vergehens für sich vorbehalten ist: Kommt es nur wegen des
+    Zusammenhangs mit einem anderen vor das Gericht (§ 53 Abs 3 und 4), bleibt es bei höchstens drei Monaten (OGH RS0087393). Das Gericht: Hinterziehung
     bis 48 Monate (§ 33 Abs 5), Abgabenbetrug bis 60 Monate, über 500 000 Euro bis 120 Monate (§ 39 Abs 3);
     der Spruchsenat wegen des Wertbetrags höchstens 3 Monate (§ 15 Abs 3), und zwar nur bei den
     Delikten, die eine Freiheitsstrafe androhen. `none`: keine Freiheitsstrafe möglich. -/
@@ -355,6 +413,14 @@ theorem beispiele_geldstrafe :
       = 12000000 ∧
     wertbetrag .grobFahrlaessigeVerkuerzung
       [⟨10000000, .vorsatz⟩, ⟨5000000, .grobFahrlaessig⟩, ⟨2000000, .leichtFahrlaessig⟩] = 5000000 := by
+  decide
+
+/-- Die festen Beträge und Dauern: §§ 16, 33 Abs 5, 39 Abs 3 und 15 Abs 3. Beim Abgabenbetrug hängt die Drohung von keinem Wertbetrag ab, deshalb gilt das Zehntel des § 23 Abs 4 nicht. -/
+theorem rahmen_feste_werte :
+    mindestgeldstrafeCent = 20 * 100 ∧ geldstrafeHoechstCent (.abgabenbetrug false) 0 = 1500000 * 100 ∧ geldstrafeHoechstCent (.abgabenbetrug true) 0 = 2500000 * 100 ∧
+    freiheitsstrafeHoechstMonate .hinterziehung .gericht = some (4 * 12) ∧ freiheitsstrafeHoechstMonate (.abgabenbetrug false) .gericht = some (5 * 12) ∧ freiheitsstrafeHoechstMonate (.abgabenbetrug true) .gericht = some (10 * 12) ∧
+    freiheitsstrafeHoechstMonate .hinterziehung .spruchsenatWertbetrag = some 3 ∧ freiheitsstrafeMindestMonate .hinterziehung = 0 ∧ freiheitsstrafeMindestMonate (.abgabenbetrug true) = 12 ∧
+    (Delikt.abgabenbetrug true).wertabhaengig = false ∧ wertbetrag .finanzordnungswidrigkeit51 [⟨100, .vorsatz⟩] = 0 := by
   decide
 
 end AustrianLawLean.FinStrG.Strafrahmen
