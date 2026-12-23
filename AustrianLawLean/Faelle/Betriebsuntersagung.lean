@@ -76,7 +76,7 @@ AHG §§ 1, 2, 3, 6, 8 und 9 (`NOR40148282`, `NOR40148283`, `NOR40148284`, `NOR4
   hätte, die Revision an den VwGH, die Bindung des Amtshaftungsgerichts an die Entscheidung des VwGH
   (RS0050218).
 * Mitverschulden (§ 1304 ABGB), Höhe der Mäßigung des Rückersatzes (§ 3 Abs 2 AHG, § 2 Abs 2 DHG),
-  Feiertage bei der Berechnung der Fristen im AHG.
+  Vergleichsverhandlungen und andere Hemmungsgründe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -84,6 +84,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: Fall 7.11: AHG §§ 1, 2, 3, 6, 8, 9, VwGVG § 7 | `variante_a_versaeumte_beschwerde`, `variante_c_erkenntnis`, `variante_d_organ_und_regress`
 
 namespace AustrianLawLean.Faelle.Betriebsuntersagung
+
+open AustrianLawLean.Grundlagen.Fristende
 
 open AustrianLawLean.AHG.Haftung
 open AustrianLawLean.AVG.Fristen
@@ -148,9 +150,9 @@ theorem variante_e_aufforderung_und_verjaehrung :
     aufforderungsfristEnde ⟨2026, 12, 5⟩ = tagNr 2027 3 5 ∧
     klageVorFristablauf ⟨2026, 12, 5⟩ (tagNr 2027 3 6) = false ∧
     kostenersatzNachParagraf45 false false false true = true ∧
-    klagefristEnde v = tagNr 2029 10 9 ∧
-    klagefristEnde { v with aufforderung := some ⟨2026, 12, 5⟩, antwort := some (tagNr 2026 12 20) }
-      = tagNr 2029 10 24 := by
-  decide
+    klagefrist v .art5 (argKalender .offen) = .am (tagNr 2029 10 9) ∧
+    klagefrist { v with aufforderung := some ⟨2026, 12, 5⟩, antwort := some (tagNr 2026 12 20) } .art5 (argKalender .offen)
+      = .am (tagNr 2029 10 24) := by
+  decide +kernel
 
 end AustrianLawLean.Faelle.Betriebsuntersagung
