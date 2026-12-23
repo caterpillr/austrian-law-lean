@@ -2146,49 +2146,29 @@ def _zahl(n: int) -> str:
 
 
 def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict], fehler_liste: list[dict]) -> str:
-    """Tabelle für `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->`: Kennzahlen je Ebene direkt aus den Quellen gezählt."""
+    """Tabelle für `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->`: Kennzahlen direkt aus den Quellen gezählt."""
     lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
     satz_re = SATZ_RE
     beispiel_re = re.compile(r"^\s*example\b", re.M)
-    def_re = re.compile(
-        r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial)\s+)*"
-        r"(?:def|structure|inductive|abbrev|instance|class)\s",
-        re.M,
-    )
-    saetze = beispiele = defs = schnittstelle_module = 0
+    saetze = beispiele = 0
     for f in lean_dateien:
         t = f.read_text(encoding="utf-8")
         saetze += len(satz_re.findall(t))
         beispiele += len(beispiel_re.findall(t))
-        defs += len(def_re.findall(t))
-        if re.search(r"^import\s+\S*Grundlagen\.WertungSchnittstelle\b", t, re.M):
-            schnittstelle_module += 1
     stand = stand_gesamt()
     normen = stand.get("normen", [])
     gesetze = {(n.get("land"), n["kurz"]) for n in normen}
-    judikatur = stand.get("judikatur", [])
-    snapshots = len(list((ROOT / "verify" / "snapshots" / "pruefungen").glob("*.txt")))
-    bool_defaults = json.loads((ROOT / "verify" / "bool_defaults.json").read_text(encoding="utf-8"))
-    bool_dateien = len(bool_defaults)
-    bool_felder = sum(bool_defaults.values())
-    reviews = sorted((ROOT / "reviews").glob("*.md"))
-    mut_reviews = sum(1 for r in reviews if re.search(r"Mutant|Mutation", r.read_text(encoding="utf-8")))
+    reviews = list((ROOT / "reviews").glob("*.md"))
     zeilen = [
-        "| Ebene | Kennzahl | Wert |",
-        "|---|---|---:|",
-        f"| 1 · Kernel | Lean-Module (`AustrianLawLean/`) | {_zahl(len(lean_dateien))} |",
-        f"| 1 · Kernel | Definitionen, Typen und Instanzen | {_zahl(defs)} |",
-        f"| 1 · Kernel | Bewiesene Sätze (`theorem` / `lemma`) | {_zahl(saetze)} |",
-        f"| 1 · Kernel | Geprüfte Beispiele (`example`) | {_zahl(beispiele)} |",
-        f"| 1 · Kernel | Module, die `Grundlagen.WertungSchnittstelle` importieren | {_zahl(schnittstelle_module)} |",
-        f"| 2 · Geprüft | Zitierte Bestimmungen in `stand.json` (aus {_zahl(len(gesetze))} Gesetzen und Verordnungen) | {_zahl(len(normen))} |",
-        f"| 2 · Geprüft | Überwachte Abfragen nach neuer Rechtsprechung (Norm und Gericht, in `stand.json`; Abgleich mit `tools/ris.py stand`) | {_zahl(len(judikatur))} |",
-        f"| 2 · Geprüft | Schnappschüsse der Prüfungsseiten (`verify/snapshots/pruefungen/`) | {_zahl(snapshots)} |",
-        f"| 2 · Geprüft | Semantische Reviews (`reviews/`), davon mit Erwähnung von Mutationstests | {_zahl(len(reviews))} ({_zahl(mut_reviews)}) |",
-        f"| 2 · Geprüft | Nachgerechnete Praxisfälle ([Praxisfälle](praxisfaelle.html)) | {_zahl(len(praxisfaelle))} |",
-        f"| 2 · Geprüft | Altlast: stille Ja/Nein-Voreinstellungen in Eingabefeldern (Obergrenze in `verify/bool_defaults.json`, darf nur sinken) | {_zahl(bool_felder)} in {_zahl(bool_dateien)} Dateien |",
-        f"| 3 · Offen | Dokumentierte Spannungen ([Spannungen](spannungen.html)) | {_zahl(len(spannung_liste))} |",
-        f"| 3 · Offen | Mutmaßliche Fehler im geltenden Text ([Fehler](fehler.html)) | {_zahl(len(fehler_liste))} |",
+        "| | Anzahl |",
+        "|---|---:|",
+        f"| Bewiesene Sätze | {_zahl(saetze)} |",
+        f"| Nachgerechnete Beispiele | {_zahl(beispiele)} |",
+        f"| Zitierte Bestimmungen (aus {_zahl(len(gesetze))} Gesetzen und Verordnungen) | {_zahl(len(normen))} |",
+        f"| Berichte vom Gegenlesen | {_zahl(len(reviews))} |",
+        f"| Nachgerechnete [Praxisfälle](praxisfaelle.html) | {_zahl(len(praxisfaelle))} |",
+        f"| Offene [Spannungen](spannungen.html) | {_zahl(len(spannung_liste))} |",
+        f"| Mutmaßliche [Fehler im Gesetz](fehler.html) | {_zahl(len(fehler_liste))} |",
     ]
     return "\n".join(zeilen)
 

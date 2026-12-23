@@ -73,32 +73,20 @@ Alle Fälle stehen auf der Seite [Fälle](faelle.html).
 
 ## Praxisfälle
 
-Lean prüft, dass das Modell in sich stimmt; ob es der Wirklichkeit entspricht, zeigen Tests aus der echten Welt. Ein
-**Praxisfall** nimmt eine Entscheidung von OGH, VwGH oder VfGH mit bekanntem Ergebnis, setzt den Sachverhalt und die
-Wertungen des Gerichts in das Modell ein und vergleicht das Ergebnis mit dem Spruch. Gewählt werden nur Entscheidungen
-auf gefestigter Rechtsprechung (ein Rechtssatz mit mehreren Entscheidungen) und nur, wenn alles Nötige modelliert ist;
-geht ein Fall nicht auf, wird er nicht passend gemacht, sondern das Modell korrigiert oder die Abweichung als Spannung
-festgehalten. Mehr auf der Seite [Praxisfälle](praxisfaelle.html).
+Lean prüft, ob das Modell in sich stimmt. Ob es zur Wirklichkeit passt, zeigen echte Entscheidungen von OGH, VwGH und VfGH:
+Kommt das Modell zum selben Ergebnis wie das Gericht? Wenn nicht, wird das Modell korrigiert oder der Widerspruch offen
+ausgewiesen, nie der Fall zurechtgebogen. Mehr unter [Praxisfälle](praxisfaelle.html).
+
+## Mietvertrag, Arbeitsvertrag, Statuten
+
+Auch ganze Dokumente lassen sich prüfen: Fehlt etwas, das das Gesetz verlangt? Widerspricht eine Klausel zwingendem Recht?
+Das gibt es für Mietverträge, Arbeitsverträge, Vereinsstatuten, die Geschäftsbedingungen von Online-Shops und mehr, siehe
+[Prüfungen](pruefungen.html). Beispiele mit vollständigem Ergebnis stehen unter [Ausprobieren](ausprobieren.html).
 
 ## Steuern und Abgaben
 
-Wie viele Steuern, Abgaben und Gebühren gibt es in Österreich, und auf welchem Gesetz beruhen sie? Die Übersicht
-[Steuern und Abgaben](steuern.html) listet sie nach Gruppen auf, jede mit Gesetz, Paragraph und Link in den Text im RIS,
-mit Satz oder Betrag nur dort, wo er im Gesetz gelesen wurde, und mit dem Hinweis, ob das Projekt sie im Modell
-nachrechnet. Es sind deutlich mehr als 100; die Seite zählt sie einzeln auf und sagt, wie sie zählt.
-
-## Dokumentenprüfungen
-
-Neben einzelnen Fragen und Prüfungsfällen lassen sich auch konkrete Dokumente als Datenstruktur erfassen und
-zweistufig prüfen — zuerst auf Vollständigkeit der gesetzlichen Pflichtinhalte, dann auf Rechtskonformität gegen
-zwingendes Recht und OGH-Rechtsprechung. Umgesetzt sind bisher Vereinsstatuten (VerG 2002 samt vier
-OGH-Rechtssätzen), Wohnungsmietverträge (MRG, ABGB, KSchG inkl. der 5-Jahres-Mindestbefristung für Unternehmer
-seit 1. Jänner 2026 samt sieben OGH-Rechtssätzen), Online-Shop-AGB (FAGG, VGG inkl. „Recht auf Reparatur“
-2026 mit 36 Monaten Gewährleistung bei Verbesserung, KSchG samt sechs OGH-Rechtssätzen) und Arbeitsverträge /
-Dienstzettel (AngG, ABGB § 1159 inkl. freie Dienstnehmer 2026, UrlG, AZG, AVRAG § 2 i. d. F. 2024 samt acht
-OGH-Rechtssätzen). Mehr auf der Seite
-[Prüfungen](pruefungen.html). Wie man einen Prüfer selbst laufen lässt (Mietvertrag, Arbeitsvertrag, Vereinsstatuten, Umlaufbeschluss), mit Eingabe,
-Befehl und vollständiger Ausgabe, zeigt die Seite [Ausprobieren](ausprobieren.html).
+Wie viele Steuern, Abgaben und Gebühren gibt es in Österreich? Deutlich mehr als 100. Die Seite
+[Steuern und Abgaben](steuern.html) zählt sie auf, jede mit dem Gesetz, auf dem sie beruht.
 
 ## Papers
 
@@ -110,44 +98,22 @@ Drei Papers beschreiben das Projekt und zwei Anwendungen (jeweils das PDF der ne
 
 ## Wie weit ist das Projekt?
 
-Auf der [Karte](karte.html) ist jedes geltende Gesetz des Bundes und der Länder ein Kasten (Fläche = Zahl der Bestimmungen im
-RIS). Grün sind die Gesetze, aus denen das Projekt Bestimmungen formalisiert hat. Die Karte ist interaktiv und zeigt
-den Umfang, nicht die Qualität.
+Aktuell umfasst das Projekt <!-- KENNZAHLEN --> (Rechtsstand <!-- STAND -->). Auf der [Karte](karte.html) ist jedes geltende
+Gesetz ein Kasten; je mehr davon erfasst ist, desto grüner. Was zu den einzelnen Gesetzen vorliegt, steht unter
+[Was bisher erfasst ist](inhalt.html), was als Nächstes kommt, im [Plan](plan.html).
 
 [![Karte aller geltenden Bestimmungen des RIS je Gesetz](umfang.svg)](karte.html)
 
-## Was bisher erfasst ist
+## Kann man sich darauf verlassen?
 
-Aktuell umfasst das Projekt <!-- KENNZAHLEN --> (Rechtsstand <!-- STAND -->). Die vollständige, laufend
-wachsende Tabelle aller formalisierten Gesetze, Paragraphen und wichtigsten Sätze steht auf der eigenen
-Übersichtsseite [Was bisher erfasst ist](inhalt.html).
+- **Die Beweise stimmen.** Lean prüft jeden einzelnen, Lücken sind nicht erlaubt.
+- **Der Gesetzestext kommt aus dem RIS**, dem Rechtsinformationssystem des Bundes, und wird regelmäßig auf neue Fassungen
+  abgeglichen.
+- **Die Übersetzung kann falsch sein.** Ob eine Regel das Gesetz richtig wiedergibt, kann Lean nicht wissen. Das wird
+  gegengelesen und an echten Entscheidungen erprobt, Fehler bleiben trotzdem möglich. Gefundene stehen offen in der
+  [Liste der Korrekturen](https://github.com/haraldschilly/austrian-law-lean/blob/main/CORRECTIONS.md).
 
-Jede Datei beginnt mit dem zitierten Wortlaut aus dem [RIS](https://www.ris.bka.gv.at) und einer Liste dessen, was
-**nicht** modelliert ist. Ziele und nächste Schritte stehen im [Plan](plan.html).
-
-## Wie geprüft wird
-
-- Lean prüft jeden Beweis mit seinem Kernel. Es gibt kein `sorry` (unbewiesene Lücke), kein zusätzliches Axiom und
-  kein `native_decide` (Rechnen am Kernel vorbei). Das prüft die CI bei jeder Änderung.
-- Jeder zitierte Gesetzestext kommt aus dem RIS, nicht aus dem Gedächtnis.
-- **Aktualität:** Die Datei [`stand.json`](stand.json) hält fest, welche Fassung jeder Bestimmung zitiert wird.
-  Ein Abgleich mit dem RIS meldet neue und schon angekündigte Fassungen sowie neue Rechtsprechung.
-  Rechtsstand: <!-- STAND -->.
-
-### Was dieses Projekt behauptet — und was nicht
-
-Eine ausführliche Einordnung in drei Ebenen (vom Kernel bewiesen, laufend geprüft, bewusst offen gelassen)
-mit aktuellen Zahlen aus dem Repository steht auf der Seite
-[Was Lean hier beweist (und was nicht)](was-lean-beweist.html).
-
-| Ebene | Behauptet | Ausdrücklich nicht behauptet |
-| --- | --- | --- |
-| **Quelle und Stand** | Wortgetreue Zitate aus dem RIS (OGD, CC BY 4.0) mit Dokumentnummer und Stichtag in [`stand.json`](stand.json). | Authentische BGBl.-/LGBl.-Fassung oder Geltung nach späteren Novellen ohne RIS-Abgleich. |
-| **Wortlaut und Modell** | Gesetzeszitate (über 25 Zeichen, mit NOR-Nummer) sind mit tools/zitate.py gegen das RIS prüfbar; Normmodule nennen „Nicht modelliert“; dokumentierte Korrekturen in [CORRECTIONS.md](https://github.com/haraldschilly/austrian-law-lean/blob/main/CORRECTIONS.md). | Fehlerfreie juristische Übersetzung des Wortlauts in Lean-Code. |
-| **Beweise (Kernel)** | Vom Lean-Kernel geprüft: kein `sorry`, kein zusätzliches Axiom, kein `native_decide`. | Dass ein Satz über das echte Gesetz gilt — ein Beweis gilt immer nur *im Modell*. |
-| **Wertungen und Ermessen** | Dreiwertige Wertungen (ja, nein, offen) über `Grundlagen.Wertung` und `Grundlagen.WertungSchnittstelle`. | Dass das Modell Abwägungen trifft; Altbestands-Module werden schrittweise umgestellt. |
-| **Rechtsprechung und Fälle** | Ausgewählte OGH-, VwGH-, VfGH- und EGMR-Entscheidungen mit Fundstelle sowie Praxisfälle und Spannungen. | Vollständige Judikatur-Datenbank, verbindliche Auslegung oder Rechtsauskunft. |
-| **Struktur und Verweise** | Typkorrektheit aller Module (Build); einzelne Verweisbefunde als Lean-Sätze (`Befunde.Register`, `Grundlagen.Verweispruefung`). | Eine RIS-weite Verweisprüfung über das gesamte Bundes- und Landesrecht. |
+Genauer erklärt das die Seite [Was Lean hier beweist (und was nicht)](was-lean-beweist.html).
 
 ## Quellen und Lizenz
 
