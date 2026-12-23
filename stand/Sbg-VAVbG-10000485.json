@@ -1,0 +1,107 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000485",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Sbg VAVbG",
+      "gesetzesnummer": "10000485",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40009710",
+      "hash": "sha256:62a61691a74148e1de4d367edeb688925443a6b5fc86cc23ce0ddd39a33a1519",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgVAVbG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg VAVbG",
+      "gesetzesnummer": "10000485",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40009711",
+      "hash": "sha256:cbd5770ef2e2c4b8a736507deb2182fa49a1941de0d0ba48398940fb018b99d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgVAVbG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg VAVbG",
+      "gesetzesnummer": "10000485",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LSB40009712",
+      "hash": "sha256:c23ef5990f45a5600ae142f881b6296fba14761d7ccf15652b773a8e566b794c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgVAVbG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg VAVbG",
+      "gesetzesnummer": "10000485",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40012611",
+      "hash": "sha256:480af2996a1b07a00ed8f7e16c4d49dd29d533bce5341de1050af7245f1c2b11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgVAVbG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg VAVbG",
+      "gesetzesnummer": "10000485",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LSB40015526",
+      "hash": "sha256:c4c4843e025a4839ffb66d13d13c48684731de9a30c977179f0f56958611d48b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgVAVbG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg VAVbG",
+      "gesetzesnummer": "10000485",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LSB12005726",
+      "hash": "sha256:f0c650ab89874daa55fec9a5aea6bf13e3d0696a4da6f72bc74a61a20b2b6fec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgVAVbG/Volksbegehren.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg VAVbG",
+      "gesetzesnummer": "10000485",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LSB40012612",
+      "hash": "sha256:b5f03e1ce20a92c988c760ae5476c852b9f638d9951625629d2e1a61c049057e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgVAVbG/Volksbegehren.lean"
+      ]
+    }
+  ]
+}
