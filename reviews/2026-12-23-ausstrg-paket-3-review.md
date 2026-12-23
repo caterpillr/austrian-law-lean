@@ -221,3 +221,36 @@ Klasse 1: 5. Klasse 2: 9. Klasse 3: 0. Klasse 4: 4.
 16. K4 Docstring `fassungAb`.
 17. K4 § 92 ‚aufgehoben‘.
 18. K4 Lesart zum Unionsrecht in § 91d.
+
+## Erledigung
+
+Alle 18 Befunde am Normtext und an den genannten Entscheidungen nachgeprüft (2 Ob 181/06s im Volltext); alle tragen. Behoben am 23. Dezember 2026.
+
+| Befund | Erledigung |
+| --- | --- |
+| 1 | `nachDreissigJahren83` hat das Datum der Entscheidung erster Instanz; vor 2005 kein Ergebnis (§ 203 Abs 8), Grenztage als Satz. |
+| 2 | `anhoerung90` mit den Ausnahmen des § 105 Abs 2 als Wertungen; `anhoerungDurchAndere105` für Abs 1 Satz 2. Keine Stellen-Tags für § 105. |
+| 3 | Bei offenem Vorrang ist das Ergebnis immer offen. |
+| 4 | Widerruf an die vermittelnde Stelle auch ohne anhängiges Verfahren. |
+| 5 | `zuruecknahme94` mit formeller Rechtskraft, `wirkungslosBeiTod94` mit dem ersten Tag der Wirkung; Satz `ausstr_scheidung_formell_und_zustellung`. |
+| 6 | § 43 Abs 1 Z 2 EPG in `Eheverfahren`, `AuslandsAnerkennung` und in den Fragen zitiert („§§ 93 bis 98 und 99“, § 100 nicht genannt); keine eigene Eingabe. |
+| 7 | `vertretung93` mit Instanz über `Vertretung.vertretungspflicht6`; Notar auch im Rechtsmittelverfahren ausgeschlossen (Lesart: § 93 ist die besondere Regel). `doppelvertretung93` mit Angelegenheit, unbekanntes Einlangen bei der Scheidung offen. |
+| 8 | `ergebnis` kennt § 91a Abs 3 (Grund `zustimmungsrechte`, Felder in `Lage`). |
+| 9 | `voraussetztNichtabstammung` in Z 1 bis 3; neu `verbindungPflicht84` für Abs 3 Satz 1. |
+| 10 | `unmittelbarerZwang85` mit Mitwirkungspflicht und Probenart. |
+| 11 | `erstreckungWegenBeratung95` mit Vertretung und Beratung. |
+| 12 | `widerrufZulaessig87` und `zustimmungVerwendbar87` mit Erklärungsdatum, vor 2005 kein Ergebnis. |
+| 13 | Frage ergänzt: anderer Ehegatte, beidseitiger Rechtsmittelverzicht, Scheidungsfolgenvergleich (RS0106968, altes Recht), Tod, Partner. |
+| 14 | Paket 2: `beantwortungsfristEnde48` mit `Eigenfrist46`; `begruendungEntbehrlich` mit `begruendungVorgeschrieben`; `rechtzeitigAnerkennung` für § 91b Abs 4, § 98 Abs 4. |
+| 15 | § 39 Abs 4. |
+| 16 | `fassungAb`: §§ 207a bis 207r. |
+| 17 | Paketbericht: § 92 aufgehoben. |
+| 18 | Unionsrecht geht wegen seines Anwendungsvorrangs auch in Adoptionssachen vor; die Unterscheidung nach der Quelle ist entfallen (`Vorrang` ohne `Quelle`). |
+
+**Geänderte Ergebnisse in Modulen aus Paket 2** (noch nicht veröffentlicht oder kurz davor): `beantwortungsfristEnde48` gibt `Option Tag` und für Verfahren mit eigener Frist nicht mehr vierzehn Tage; `begruendungEntbehrlich` ist `false`, wenn eine besondere Vorschrift die Begründung verlangt.
+
+Zusatzfrage 6: Titel und Geltungsbeginn der Verordnung (EU) 2019/1111 wurden nicht nachgeprüft; die Module nennen deshalb nur die Nummer.
+
+**Mutation** (`tools/mutiere.py`, `-j 1`, nur die geänderten und neuen Definitionen): 139 Mutanten, 108 gültig, 97 getötet, 11 überlebt, 31 ungültig. Zehn Überlebende sind gleichwertig: vertauschte Operanden von `Wertung.und`/`Wertung.oder` (`anhoerung90`, `anhoerungDurchAndere105`, `grundLiegtVor` dreimal, `verweigern`, `ergebnis`), vertauschte Summanden in `beantwortungsfristEnde48` und die bei ausgeschlossener Verfahrensart wirkungslosen Argumente von `abaenderungZulaessig90` (zweimal). Der elfte (Adressierung in `rechtzeitigAnerkennung`) hat einen Testfall bekommen; im Nachlauf sind alle gültigen Mutanten dieser Definition getötet.
+
+**Offen:** § 104 (späteres Paket); kein Gate und kein Vollbau (nur die AußStrG-Module und die Fragen mit `--wfail`).

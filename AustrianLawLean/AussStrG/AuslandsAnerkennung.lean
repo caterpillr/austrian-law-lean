@@ -443,6 +443,8 @@ theorem ausstr_anerkennung_rechtzeitig :
     rechtzeitigAnerkennung kalender2026 .ehe ⟨2026, 4, 1⟩ ⟨2026, 4, 10⟩ ⟨false, true, .offen⟩ (tagNr 2026 5 8) (tagNr 2026 5 11) true = .ja ∧
     rechtzeitigAnerkennung kalender2026 .ehe ⟨2026, 4, 1⟩ ⟨2026, 4, 10⟩ ⟨false, true, .offen⟩ (tagNr 2026 5 12) (tagNr 2026 5 13) true = .offen ∧
     rechtzeitigAnerkennung kalender2026 .ehe ⟨2026, 4, 1⟩ ⟨2026, 4, 10⟩ ⟨false, true, .ja⟩ (tagNr 2026 6 11) (tagNr 2026 6 11) true = .nein ∧
+    rechtzeitigAnerkennung kalender2026 .ehe ⟨2026, 4, 1⟩ ⟨2026, 4, 10⟩ ⟨false, false, .ja⟩ (tagNr 2026 5 8) (tagNr 2026 5 13) false = .nein ∧
+    rechtzeitigAnerkennung kalender2026 .ehe ⟨2026, 4, 1⟩ ⟨2026, 4, 10⟩ ⟨false, false, .ja⟩ (tagNr 2026 5 8) (tagNr 2026 5 13) true = .offen ∧
     rechtzeitigAnerkennung kalender2026 .ehe ⟨2004, 12, 31⟩ ⟨2026, 4, 10⟩ ⟨false, true, .ja⟩ (tagNr 2026 5 1) (tagNr 2026 5 1) true = .offen := by decide
 
 theorem ausstr_anerkennung_rekursfrist_wie_46 (k : Fristkalender) (e z : Datum) :
