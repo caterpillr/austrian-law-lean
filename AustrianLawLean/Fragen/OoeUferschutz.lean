@@ -13,8 +13,7 @@ open AustrianLawLean.Naturschutz.Tabelle
 
 /-- **Frage:** Muss für 12 m² versiegelten Boden auf einer Wiese 150 m von der Donau eine naturschutzrechtliche Bewilligung nach § 10 Abs 2 Oö. NSchG 2001 her, wenn die Wiese in einer
     geschlossenen Ortschaft ohne Bebauungsplan liegt? **Antwort:** Nein. Nach dem Ausschussbericht 1103/2019 genügt eines der beiden Merkmale (geschlossene Ortschaft oder Bebauungsplan);
-    der Wortlaut mit „oder außerhalb“ ließe sich auch anders lesen, ein Gericht hat das nach der Suche des Modells nicht entschieden. Angenommen sind Grünland, die Donau dass nicht § 9
-    anzuwenden ist und keine Verordnung nach § 10 Abs 4 das Vorhaben ausnimmt (für die Donau gibt es eine Ausnahmeverordnung, hier nicht gelesen). Geprüft ist nur diese Bewilligung; andere naturschutzrechtliche
+    der Wortlaut mit „oder außerhalb“ ließe sich auch anders lesen, ein Gericht hat das nach der Suche des Modells nicht entschieden. Angenommen sind Grünland, dass nicht § 9 anzuwenden ist und keine Verordnung nach § 10 Abs 4 das Vorhaben ausnimmt (für die Donau gibt es eine Ausnahmeverordnung, hier nicht gelesen). Geprüft ist nur diese Bewilligung; andere naturschutzrechtliche
     Pflichten (etwa nach §§ 6, 11, 24 oder 25) und Verfahren nach anderem Recht sind es nicht. -/
 theorem frage_ortschaft_ohne_plan :
     ooeImSchutzbereich .donauInnSalzach false 150 = true ∧

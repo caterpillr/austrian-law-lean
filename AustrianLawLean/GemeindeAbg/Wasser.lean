@@ -161,7 +161,7 @@ def gebuehrRegel (l : Land) : Option GebuehrRegel :=
   | .wien => some ⟨2, .ausdruecklichNachrangig, 0⟩
   | _ => none
 
-/-- Prüfung des Ertrags gegen das Jahreserfordernis (Cent); Niederösterreich zählt Anschlussabgaben und Gebühren zusammen, der Aufrufer übergibt die Summe. -/
+/-- Prüfung des Ertrags gegen das Jahreserfordernis (Cent); Niederösterreich zählt Anschlussabgaben und Gebühren zusammen, der Aufrufer übergibt die Summe. Nur die Zahlengrenze: `.zulaessig` heißt „nicht über dem Doppelten“ (Annahme 7). -/
 def gebuehrPruefen (l : Land) (erfordernis ertrag : Nat) : Pruefung :=
   match gebuehrRegel l with
   | none => .keineRegelGelesen

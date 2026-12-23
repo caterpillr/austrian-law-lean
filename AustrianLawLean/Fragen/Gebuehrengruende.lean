@@ -17,7 +17,7 @@ open GemeindeAbg.Kanal
 theorem frage_ueberschuss_ohne_zweck : fagHoehe 10000000 15000000 .nein = .nein := by decide
 
 /-- **Frage:** Dürfen die Kanalgebühren 17,5 % über den Kosten liegen, wenn der Überschuss Folgekosten des Kanalbaus deckt?
-    **Antwort:** Ja, was die Höhe des Ertrags betrifft, unter der Annahme, dass dieser Zusammenhang besteht und der Zweck aus den Verordnungsakten erkennbar ist. So lag der Fall in VfGH B260/01. -/
+    **Antwort:** Ja, was die Höhe des Ertrags betrifft, unter der Annahme, dass dieser Zusammenhang besteht und der Zweck aus den Verordnungsakten erkennbar ist. Höhe und Widmung wie in VfGH B260/01, wo sie auf dem unwidersprochen gebliebenen Vorbringen der Gemeinde beruhten. -/
 theorem frage_folgekosten : fagHoehe 10000000 11750000 .ja = .ja := by decide
 
 /-- **Frage:** Eine Gemeinde hebt Kanalgebühren vom Anderthalbfachen der Kosten ein. Mehr ist nicht bekannt. Ist die Höhe gedeckt?

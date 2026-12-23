@@ -54,7 +54,7 @@ Zitate (Wortlaut RIS):
 
 **Höhe der Benützungsgebühren über dem einfachen Jahreserfordernis** (Entscheidungstexte am 23. Dezember 2026 auf der RIS-Webseite gelesen):
 * VfGH 10. 10. 2001, B260/01, zu Kanalbenützungsgebühren nach dem NÖ Kanalgesetz und § 15 Abs 3 Z 5 FAG 1997 (dieselbe Grenze wie heute), ECLI:AT:VFGH:2001:B260.2001: »Die Ermächtigung muß so verstanden werden, daß ihre Ausschöpfung nur aus Gründen in Betracht kommt, die mit der betreffenden Einrichtung in einem inneren Zusammenhang stehen.« Im Fall lag der Ertrag nach dem unwidersprochenen Vorbringen der Marktgemeinde 17,5 % über dem Jahreserfordernis, der Zuschlag überwiegend für Folgekosten des Kanalbaus gewidmet; die Beschwerde wurde abgewiesen.
-* VfGH 7. 12. 2023, V76/2023 ua, zu Kanal- und Wassergebührenordnungen einer oberösterreichischen Gemeinde, ECLI:AT:VFGH:2023:V76.2023: »Ob ein solcher Zusammenhang besteht, ist im Einzelfall nach dem Gesamtbild der Verhältnisse und unter Berücksichtigung eines längeren Zeitraumes zu beurteilen«. Gemeinde und Landesregierung brachten vor, die Gebühren seien mehr als kostendeckend, blieben aber unter dem Doppelten; der VfGH fand den Kostendeckungsgrad zunächst nicht gänzlich nachvollziehbar und hielt für entscheidend, dass die Verordnungsakten nicht erkennen ließen, wofür die Überschüsse verwendet werden. Ein erst im Verfahren genanntes Lenkungsziel half nicht. Die angefochtenen Bestimmungen erwiesen sich »auch deshalb als gesetzwidrig.« (daneben wegen der Unsachlichkeit der Mindestgebühr).
+* VfGH 7. 12. 2023, V76/2023 ua, zu Kanal- und Wassergebührenordnungen einer oberösterreichischen Gemeinde, ECLI:AT:VFGH:2023:V76.2023: »Ob ein solcher Zusammenhang besteht, ist im Einzelfall nach dem Gesamtbild der Verhältnisse und unter Berücksichtigung eines längeren Zeitraumes zu beurteilen«. Gemeinde und Landesregierung brachten vor, die Gebühren seien mehr als kostendeckend, blieben aber unter dem Doppelten; der VfGH fand den Kostendeckungsgrad zunächst nicht gänzlich nachvollziehbar und hielt für entscheidend, dass die Verordnungsakten nicht erkennen ließen, wofür die Überschüsse verwendet werden. Ein erst im Verfahren genanntes Lenkungsziel half nicht. Die angefochtenen Bestimmungen erwiesen sich »auch deshalb als gesetzwidrig.« (daneben wegen der Unsachlichkeit der Mindestgebühr und der unterschiedlichen Gebührenhöhe für Eigentums- und Mietwohnungen).
 
 ## Spannungen
 
@@ -239,13 +239,13 @@ def gebuehrRegel (l : Land) : Option GebuehrRegel :=
   | .wien => some ⟨2, .ausdruecklichNachrangig, 0⟩
   | _ => none
 
-/-- Prüfung des Gebührenaufkommens gegen das Jahreserfordernis (Cent). -/
+/-- Prüfung des Gebührenaufkommens gegen das Jahreserfordernis (Cent). Nur die Zahlengrenze: `.zulaessig` heißt „nicht über dem Doppelten“, den inneren Zusammenhang prüft `fagHoehe`. -/
 def gebuehrPruefen (l : Land) (erfordernis aufkommen : Nat) : Pruefung :=
   match gebuehrRegel l with
   | none => .keineRegelGelesen
   | some r => if aufkommen ≤ r.faktor * erfordernis then .zulaessig else .unzulaessig
 
-/-- Höhe des Jahresertrags der Benützungsgebühren nach § 17 Abs 3 Z 4 FAG 2024 in der Auslegung des VfGH (B260/01, V76/2023 ua), Beträge in Cent: bis zum einfachen Jahreserfordernis gedeckt (`.ja`), über dem Doppelten nicht (`.nein`), dazwischen entscheidet die Wertung `zusammenhang`, ob die Gründe für den Überschuss mit der Einrichtung in einem inneren Zusammenhang stehen (Folgekosten, Lenkungsziele, Rücklagen und anderes; Gesamtbild über einen längeren Zeitraum). `.ja` setzt voraus, dass der Verwendungszweck aus den Verordnungsakten erkennbar ist (V76/2023 ua). `.nein` über dem Doppelten gilt für die bundesgesetzliche Ermächtigung; eine weitergehende landesgesetzliche ist nicht berücksichtigt. Geprüft wird nur die Höhe des Gesamtertrags, nicht die Aufteilung auf die Benützer. -/
+/-- Höhe des Jahresertrags der Benützungsgebühren nach § 17 Abs 3 Z 4 FAG 2024 in der Auslegung des VfGH (B260/01, V76/2023 ua), Beträge in Cent: bis zum einfachen Jahreserfordernis gedeckt (`.ja`), über dem Doppelten nicht (`.nein`), dazwischen entscheidet die Wertung `zusammenhang`, ob die Gründe für den Überschuss mit der Einrichtung in einem inneren Zusammenhang stehen (Folgekosten, Lenkungsziele, Rücklagen und anderes; Gesamtbild über einen längeren Zeitraum). Die Eingabe `zusammenhang = .ja` setzt voraus, dass der Verwendungszweck aus den Verordnungsakten erkennbar ist (V76/2023 ua). `.nein` über dem Doppelten gilt für die bundesgesetzliche Ermächtigung; eine weitergehende landesgesetzliche ist nicht berücksichtigt. Geprüft wird nur die Höhe des Gesamtertrags, nicht die Aufteilung auf die Benützer. -/
 def fagHoehe (erfordernis aufkommen : Nat) (zusammenhang : Grundlagen.Wertung.Wertung := .offen) : Grundlagen.Wertung.Wertung :=
   if aufkommen ≤ erfordernis then .ja
   else if aufkommen ≤ 2 * erfordernis then zusammenhang
