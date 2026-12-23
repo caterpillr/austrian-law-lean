@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.ABGB.VerjaehrungKurzeFristen
 
 /-!
 # Rechte und Pflichten der eingetragenen Partner (§§ 8, 9, 11, 12 EPG)
@@ -25,10 +25,15 @@ Zitate:
 * **§ 11 Abs 2 Satz 1 EPG:** „Für die Mitwirkung besteht ein Anspruch auf angemessene Abgeltung.“
 * **§ 11 Abs 3 Satz 2 EPG:** „Der Anspruch auf Abgeltung verjährt in sechs Jahren vom Ende des Monats, in dem die
   Leistung erbracht worden ist.“
+* **§ 2 1. COVID-19-JuBG** (`NOR40221458`): „Die Zeit vom Inkrafttreten dieses Bundesgesetzes bis zum Ablauf des 30. April 2020 wird in die Zeit,
+  in der bei einem Gericht eine Klage oder ein Antrag zu erheben oder eine Erklärung abzugeben ist, nicht eingerechnet.“
 * **§ 11 Abs 4 EPG:** „Die Abs. 2 und 3 berühren nicht vertragliche Ansprüche aus einem Mit- oder Zusammenwirken
   im Erwerb. Solche Ansprüche schließen einen Anspruch nach Abs. 2 aus; bei einem Dienstverhältnis bleibt dem
   eingetragenen Partner jedoch der Anspruch nach Abs. 2 gewahrt, soweit dieser die Ansprüche aus dem
   Dienstverhältnis übersteigt.“
+* **§ 1495 Satz 2 ABGB** (`NOR40193085`): „Das gilt nicht für die Ansprüche eines Ehegatten oder eines eingetragenen Partners auf Abgeltung der
+  Mitwirkung im Erwerb des anderen Teils, doch wird die Verjährung so lange gehemmt, als zwischen den Ehegatten oder eingetragenen Partnern ein
+  gerichtliches Verfahren zur Entscheidung über einen Anspruch auf Abgeltung anhängig ist und gehörig fortgesetzt wird.“
 * **§ 12 Abs 1 EPG:** „Die eingetragenen Partner haben nach ihren Kräften und gemäß der Gestaltung ihrer
   Lebensgemeinschaft zur Deckung der ihren Lebensverhältnissen angemessenen Bedürfnisse gemeinsam
   beizutragen.“
@@ -56,8 +61,10 @@ hier nicht verwendet wird; zu §§ 9, 11, 12 keine Treffer.
   Besteht ein vertraglicher Anspruch, schließt er den gesetzlichen Abgeltungsanspruch aus. Bei einem
   Dienstverhältnis bleibt der Anspruch nur, soweit er die Ansprüche aus dem Dienstverhältnis übersteigt: Der
   Partner erhält dann in Summe nie weniger als die angemessene Abgeltung.
-* **Verjährung (`verjaehrt_beispiel`):** Die sechs Jahre laufen ab dem Ende des Monats der Leistung (Lesart für
-  das Fristende: `Datum.plusJahre`, siehe Annahmen).
+* **Verjährung (`verjaehrt_beispiel`, `abgeltung_bis_zum_letzten_tag`):** Die sechs Jahre laufen ab dem Ende des Monats der Leistung (Lesart für
+  das Fristende: `Datum.plusJahre`, siehe Annahmen). Am letzten Tag ist die Klage rechtzeitig, am Tag danach verjährt; ein freier letzter Tag
+  rückt auf den nächsten Werktag. Lief die Frist am 22. März 2020, kommen bis zu 40 Tage dazu. Die Frist läuft auch während der Partnerschaft (§ 1495 Satz 2 ABGB). Ist eine Hemmung oder Unterbrechung
+  behauptet, ist das Ergebnis nach dem Ende `offen` (`abgeltung_mit_hemmung_nie_verjaehrt`).
 * **Unterhalt in drei Gründen (`unterhaltsgruende_beispiele`):** Der laufende Unterhalt kommt aus der
   Haushaltsführung, setzt sich nach Aufhebung des Haushalts fort, wenn die Geltendmachung kein Rechtsmissbrauch
   ist, und steht auch dem zu, der seinen Beitrag nicht leisten kann. Ein Verzicht im Vorhinein ist unwirksam
@@ -66,9 +73,12 @@ hier nicht verwendet wird; zu §§ 9, 11, 12 keine Treffer.
 **Annahmen:** (1) Geld in Cent. (2) Die Verjährung nach § 11 Abs 3 endet nach **Lesart** am Tag, der dem letzten
 Tag des Monats der Leistung sechs Jahre später entspricht (Frist nach Jahren wie § 902 Abs 2 ABGB); das EPG
 ordnet das nicht an, Rechtsprechung dazu wurde nicht gefunden. Randfall: Eine Leistung im Februar 2022 hat das
-Monatsende am 28. 2. 2022; das Modell endet die Frist am 28. 2. 2028, obwohl der Februar 2028 bis zum 29. dauert
-(`verjaehrungsEnde`, Klemmung nur bei fehlendem Tag); ob das Ende der letzte Tag des Monats ist, sagt das Gesetz
-nicht. (3) Zumutbarkeit, Üblichkeit, gerechtfertigte
+Monatsende am 28. 2. 2022; der Februar 2028 dauert bis zum 29. Ob die Frist am 28. (`verjaehrungsEnde`, Tag mit derselben Zahl) oder
+am 29. endet, sagt das Gesetz nicht; eine Klage am 29. 2. 2028 ist darum `offen`. Ein letzter Tag an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag (Sonntag und Feiertag: § 903 Satz 3 ABGB,
+`NOR12018627`, für Verjährungsfristen OGH RS0017550; auch Samstag: Art 5 EuFrÜb, `NOR12010626`), am Karfreitag ist es `offen`; zu § 11 EPG selbst
+ist keine Entscheidung gefunden. Eine Klage wahrt die Frist nur, wenn sie gehörig fortgesetzt wird und Erfolg hat (§ 1497 ABGB, `NOR12019245`); das
+Modell setzt das voraus. Eine Klage vor der Leistung passt nicht zu den Eingaben: `offen`; ebenso eine Leistung vor
+dem 1. 1. 2010, dem Inkrafttreten des § 11 EPG (BGBl. I Nr. 135/2009). (3) Zumutbarkeit, Üblichkeit, gerechtfertigte
 Gründe, Unzumutbarkeit des Zusammenlebens, Rechtsmissbrauch und Unvermögen sind Wertungen und daher Parameter.
 
 ## Nicht modelliert
@@ -89,6 +99,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EPG.Pflichten
 
 open Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.ABGB.VerjaehrungKurzeFristen (ende1486a verjaehrt1486a abgeltung1486a_bis_zum_letzten_tag abgeltung1486a_mit_hemmung_nie_verjaehrt)
 
 /-! ## Gestaltung der Lebensgemeinschaft und Wohnen (§§ 8, 9) -/
 
@@ -166,24 +179,59 @@ example :
     abgeltung 60000 none false = 60000 ∧ abgeltung 60000 (some 25000) false = 0 := by
   decide
 
-/-- Letzter Tag des Kalendermonats, in dem `d` liegt. -/
-def monatsende (d : Datum) : Datum := ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩
-
 /-- § 11 Abs 3 Satz 2 EPG (Lesart für das Fristende, siehe Annahmen): Letzter Tag der Verjährungsfrist von
-    sechs Jahren vom Ende des Monats, in dem die Leistung erbracht wurde. -/
+    sechs Jahren vom Ende des Monats, in dem die Leistung erbracht wurde. Gerechnet wie § 1486a ABGB, der für Ehegatten denselben Wortlaut hat. -/
 def verjaehrungsEnde (leistung : Datum) : Datum :=
-  (monatsende leistung).plusJahre 6
+  ende1486a leistung
 
-/-- Ist der Abgeltungsanspruch am Tag `heute` verjährt? -/
-def verjaehrt (leistung heute : Datum) : Bool :=
-  Datum.lt (verjaehrungsEnde leistung) heute
+/-- § 11 Abs 3 Satz 2 EPG: Ist der Abgeltungsanspruch verjährt, wenn am Tag `klage` geklagt wird? Am letzten Tag `nein`; ein freier letzter Tag
+    rückt auf den nächsten Werktag. Ist eine Hemmung oder Unterbrechung behauptet, ist es nach dem Ende `offen`; ebenso, wenn die Klage vor der
+    Leistung liegt oder die Leistung vor dem 1. 1. 2010 (§ 11 EPG galt noch nicht). -/
+def verjaehrt (k : Fristkalender) (leistung klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  if Datum.lt leistung ⟨2010, 1, 1⟩ then .offen else verjaehrt1486a k leistung klage hemmungBehauptet
 
-/-- Beispiel: Leistung am 10. März 2022: Fristbeginn 31. März 2022, Ende 31. März 2028; am 31. März 2028 noch
-    nicht, am 1. April 2028 verjährt. -/
+/-- **Befund (§ 11 Abs 3 EPG):** Bis zum letzten Tag der sechs Jahre ist der Anspruch für eine Leistung ab 2010 nicht verjährt, für jeden Kalender. -/
+theorem abgeltung_bis_zum_letzten_tag (k : Fristkalender) (leistung klage : Datum) (h : Bool) (hn : Datum.lt klage leistung = false)
+    (hg : Datum.lt leistung ⟨2010, 1, 1⟩ = false) (hz : Datum.le klage (verjaehrungsEnde leistung) = true) :
+    verjaehrt k leistung klage h = .nein := by
+  have hj : 2000 ≤ leistung.jahr := by
+    simp only [Datum.lt, Bool.or_eq_false_iff, decide_eq_false_iff_not] at hg
+    omega
+  simp only [verjaehrt, hg, Bool.false_eq_true, ite_false]
+  exact abgeltung1486a_bis_zum_letzten_tag k leistung klage h hn hj hz
+
+/-- Ist eine Hemmung oder Unterbrechung behauptet, ist der Anspruch im Modell nie sicher verjährt. -/
+theorem abgeltung_mit_hemmung_nie_verjaehrt (k : Fristkalender) (leistung klage : Datum) : verjaehrt k leistung klage true ≠ .ja := by
+  unfold verjaehrt
+  split
+  · simp
+  · exact abgeltung1486a_mit_hemmung_nie_verjaehrt k leistung klage
+
+/-- Beispiele. Leistung am 10. 3. 2022: Fristbeginn 31. 3. 2022, Ende am Freitag, 31. 3. 2028; an diesem Tag nicht verjährt, am 1. 4. verjährt, bei
+    behaupteter Hemmung `offen`. Leistung im Dezember 2022, Ende am Sonntag, 31. 12. 2028: am Dienstag, 2. 1. 2029, nicht verjährt (Neujahr ist frei),
+    am 3. 1. verjährt. Leistung im Februar 2026, Ende am Samstag, 28. 2. 2032: am Montag, 1. 3., nicht verjährt, am 2. 3. verjährt. Klage am Tag vor
+    der Leistung: `offen`. Leistung im Februar 2022: Klage am Dienstag, 29. 2. 2028, `offen`, am 1. 3. verjährt. Leistung im März 2045, Ende am Karfreitag,
+    31. 3. 2051: am Dienstag nach Ostern `offen`. Leistung im Mai 2014, rechnerisches Ende 31. 5. 2020: 40 Tage länger (§ 2 1. COVID-19-JuBG), am 10. 7.
+    2020 nicht verjährt, am 11. 7. verjährt. Leistung am 31. 12. 2009 `offen`, am 1. 1. 2010 Ende am Sonntag, 31. 1. 2016, am 2. 2. verjährt. -/
 theorem verjaehrt_beispiel :
-    verjaehrungsEnde ⟨2022, 3, 10⟩ = ⟨2028, 3, 31⟩ ∧
-    verjaehrt ⟨2022, 3, 10⟩ ⟨2028, 3, 31⟩ = false ∧ verjaehrt ⟨2022, 3, 10⟩ ⟨2028, 4, 1⟩ = true := by
-  decide
+    verjaehrungsEnde ⟨2022, 3, 10⟩ = ⟨2028, 3, 31⟩ ∧ verjaehrungsEnde ⟨2024, 2, 10⟩ = ⟨2030, 2, 28⟩ ∧
+    verjaehrt (argKalender .offen) ⟨2022, 3, 10⟩ ⟨2028, 3, 31⟩ false = .nein ∧
+    verjaehrt (argKalender .offen) ⟨2022, 3, 10⟩ ⟨2028, 4, 1⟩ false = .ja ∧
+    verjaehrt (argKalender .offen) ⟨2022, 3, 10⟩ ⟨2028, 4, 1⟩ true = .offen ∧
+    verjaehrt (argKalender .offen) ⟨2022, 12, 5⟩ ⟨2029, 1, 2⟩ false = .nein ∧
+    verjaehrt (argKalender .offen) ⟨2022, 12, 5⟩ ⟨2029, 1, 3⟩ false = .ja ∧
+    verjaehrt (argKalender .offen) ⟨2026, 2, 10⟩ ⟨2032, 3, 1⟩ false = .nein ∧
+    verjaehrt (argKalender .offen) ⟨2026, 2, 10⟩ ⟨2032, 3, 2⟩ false = .ja ∧
+    verjaehrt (argKalender .offen) ⟨2022, 3, 10⟩ ⟨2022, 3, 9⟩ false = .offen ∧
+    verjaehrt (argKalender .offen) ⟨2022, 3, 10⟩ ⟨2022, 3, 10⟩ false = .nein ∧
+    verjaehrt (argKalender .offen) ⟨2022, 2, 10⟩ ⟨2028, 2, 29⟩ false = .offen ∧
+    verjaehrt (argKalender .offen) ⟨2022, 2, 10⟩ ⟨2028, 3, 1⟩ false = .ja ∧
+    verjaehrt (argKalender .offen) ⟨2045, 3, 10⟩ ⟨2051, 4, 4⟩ false = .offen ∧
+    verjaehrt (argKalender .offen) ⟨2014, 5, 10⟩ ⟨2020, 7, 10⟩ false = .nein ∧
+    verjaehrt (argKalender .offen) ⟨2014, 5, 10⟩ ⟨2020, 7, 11⟩ false = .ja ∧
+    verjaehrt (argKalender .offen) ⟨2009, 12, 31⟩ ⟨2016, 2, 2⟩ false = .offen ∧
+    verjaehrt (argKalender .offen) ⟨2010, 1, 1⟩ ⟨2016, 2, 2⟩ false = .ja := by
+  decide +kernel
 
 /-! ## Laufender Unterhalt (§ 12) -/
 

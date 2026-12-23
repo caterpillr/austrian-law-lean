@@ -1456,6 +1456,32 @@
       "dateien": [
         "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
       ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR40192615",
+      "hash": "sha256:be8086f6135cd683f451858a0f54c845fb9db01d60257d7fd716bbcd2567e33d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erwachsenenschutz.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR40272257",
+      "hash": "sha256:94b69debb0211525083520ee6df37785a778ef155920a56cca4870673315e4a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/ABGB/Erwachsenenschutz.lean"
+      ]
     }
   ],
   "judikatur": [
