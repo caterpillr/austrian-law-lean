@@ -394,3 +394,7 @@ Geänderte Module samt Aufrufern mit `--wfail` gebaut. `module_erzeugen.py --pru
 * Die Form des Einspruchs (§ 120 Abs 2 Satz 5) wird als eingehalten vorausgesetzt.
 * Ob § 112 Abs 4 im Hausarrest gilt, bleibt offen; die Beschränkung der Überwachung auf Stichproben wird nicht gerechnet.
 * Die vom Review als schwach bezeichneten `@nicht-modelliert` (`p101b/abs1/satz2`, `p116/abs1/satz3`) und der Hinweis auf VwGH 2011/01/0247 sind keine Befunde und unverändert.
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `21579a8b`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
