@@ -8,7 +8,7 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Oberösterreichisches Landesrecht, Fassung vom 23. Dezember 2026 (Gesetzesnummer 10000612, „Oö. Aufzugsgesetz 1998“, StF LGBl. Nr. 69/1998). Die Dokumentnummer (NOR) ist noch nicht ermittelt (CC BY 4.0).
 
 Zitat (wörtlich, gekürzt):
-* **§ 8 Abs 1** (Oö. Aufzugsgesetz 1998, Satz 2 und 3): „Die Zeitabstände zwischen den einzelnen Überprüfungen und deren Umfang kann die Landesregierung unter Berücksichtigung der technischen Anforderungen gemäß § 3 durch Verordnung näher regeln. Die Behörde kann im Einzelfall Überprüfungen in kürzeren Zeiträumen anordnen, wenn dies aus Sicherheitsgründen erforderlich ist.“
+* **§ 8 Abs 1** (Oö. Aufzugsgesetz 1998, Satz 3 und 4): „Die Zeitabstände zwischen den einzelnen Überprüfungen und deren Umfang kann die Landesregierung unter Berücksichtigung der technischen Anforderungen gemäß § 3 durch Verordnung näher regeln. Die Behörde kann im Einzelfall Überprüfungen in kürzeren Zeiträumen anordnen, wenn dies aus Sicherheitsgründen erforderlich ist.“
 
 ## Annahmen und Lesarten
 
@@ -36,6 +36,7 @@ Das Gesetz selbst nennt keinen Zeitabstand. Ob und welche Verordnung der Landesr
 ## Nicht modelliert
 
 * § 8 Abs 2 bis 4 (Anzeige des Aufzugsprüfers, Befund, Mängelfrist), § 9 (außerordentliche Überprüfung), § 5 Abs 1 (Erledigung einer Anzeige binnen längstens acht Wochen ab Einlangen; nicht als Fristrechnung modelliert, das Fristende nach § 33 AVG wäre ein eigener Parameter).
+* § 8 Abs 1 Satz 4 (die Behörde kann im Einzelfall kürzere Zeiträume anordnen): keine Eingabe des Modells; offen.
 * Übergangsbestimmungen (Z. 70 und Z. 256 des RIS-Textes) und Inkrafttreten (Z. 277 ff.): nicht geprüft.
 * Verwaltungsstrafen.
 

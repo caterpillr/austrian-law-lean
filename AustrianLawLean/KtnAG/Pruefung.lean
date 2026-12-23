@@ -17,16 +17,18 @@ Zitat (wörtlich, § 8 Abs 3):
   genannten Fristen dürfen höchstens um drei Monate überschritten werden, wobei jedoch der Stichtag für die regelmäßige
   Überprüfung, der sich nach der Abnahmeprüfung richtet, unberührt bleibt.“
 
-Die Abstände stehen im Gesetz selbst (Abs 3); eine Verordnung, die sie ändern könnte, ist nicht gelesen (siehe „Nicht modelliert“).
+Die Abstände stehen im Gesetz selbst (Abs 3).
 
 ## Annahmen und Lesarten
 
-1. **Lesart Stichtag.** Der Stichtag „richtet sich nach der Abnahmeprüfung“: das Modell nimmt ihn als Eingabe `faelligkeit`
+1. **Lesart Stichtag.** Der Stichtag, „der sich nach der Abnahmeprüfung richtet“ (wörtlich): das Modell nimmt ihn als Eingabe `faelligkeit`
    (erster Stichtag aus der Abnahmeprüfung, danach jeweils vom vorigen Stichtag).
 2. **Lesart Toleranz.** Wie in § 11 Abs 2 des Wiener Aufzugsgesetzes 2006 (Vergleichsmodul `AustrianLawLean.WrAufzG.Pruefung`):
    eine Überprüfung ist rechtzeitig, wenn sie spätestens an dem Tag liegt, der drei Monate nach dem Stichtag kalendarisch
    entspricht (`Datum.plusMonate`, Klemmregel).
-3. **Kleingüteraufzug.** Die Nutzmasse ist eine Tatfrage (bis 100 kg oder darüber); das Modell nimmt sie als Eingabe.
+3. **Lesart „zumindest“.** Die Angabe „zumindest einmal jährlich“ wird als Höchstabstand von 12 Monaten ab Stichtag gelesen; das Modell zählt nicht nach Kalenderjahren.
+4. **Treppenschrägaufzüge.** Nach § 1 Abs 4 (Z. 85) unterliegen Treppenschrägaufzüge in nicht allgemein zugänglichen Bereichen nicht dem Gesetz (Ausnahme vom Gesetz, nicht gelesen im Wortlaut der Absätze 4 und 5); das Modell nimmt sie als Eingabe nicht heraus, sondern die Gruppe nennt sie unverändert (offen).
+5. **Kleingüteraufzug.** Die Nutzmasse ist eine Tatfrage (bis 100 kg oder darüber); das Modell nimmt sie als Eingabe.
    „Kleingüteraufzug“ als Begriff ist nicht aus § 2 gelesen; die Gruppe „Kleingüter“ kommt aus der Aufzählung in Abs 3.
 
 ## Geltungsbeginn
@@ -54,7 +56,8 @@ Rechtssatz zu § 8 Abs 3 eingeführt. Die übrigen Treffer (vierzehn) sind nicht
 
 * § 8 Abs 1, 2 und 4 (Auftrag an Aufzugsprüfer, Anzeige des Wechsels, Mängelfrist).
 * § 9 (außerordentliche Überprüfung), Aufzugsbuch (Anlagenbuch), Hebeanlagenwärter (§ 12), Aufzugsprüfer (§§ 13 ff).
-* Verordnung nach § 17 Abs 2 (Verweisungsliste der technischen Verordnungen): nur als Titel im Gesetzestext gelesen, nicht modelliert.
+* § 17 Abs 2 (Verweisungsliste der Bundesverordnungen mit ihren Fassungen): nur als Titel gelesen, nicht modelliert.
+* § 1 Abs 5 (Ausnahmen, etwa gewerbliche Betriebsanlagen): nicht gelesen, daher nicht im Modell.
 * Übergangsbestimmungen (ab Z. 419 des RIS-Textes) und Inkrafttreten (Z. 426 ff.): nicht auf bestehende Anlagen geprüft.
 * Verwaltungsstrafen.
 
