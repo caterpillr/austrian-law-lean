@@ -61,6 +61,12 @@ Abfrage `"BSVG §30"` (40 Treffer, die ersten zehn gesehen, das erste gelesen): 
 (ECLI:AT:VWGH:2024:RA2023080141.L07) betrifft die Vermutung forstwirtschaftlicher Flächen (§ 2 Abs 1 Z 1 zweiter Satz BSVG) und nennt »auch zu den Beiträgen in der Unfallversicherung § 23 Abs. 3 lit. g iVm. § 30 Abs. 1 BSVG«; keine Entscheidung zur Höhe des
 Betriebsbeitrags oder zur Mindestgrundlage bei Option. Zur Beitragsgrundlage siehe `BSVG.Beitragsgrundlage`.
 
+Stand der Suche zum Verweis des § 30 Abs 1 bei Option (Issue #866, teilweise, 23. Dezember 2026): VwGH, Norm „BSVG §30“ mit
+Suchwort ‚Mindestbeitragsgrundlage‘ (5 Treffer) und Volltextsuche ‚Mindestbeitragsgrundlage Unfallversicherung Option BSVG‘
+(2 Treffer): keine Entscheidung zu Zeiträumen ab 2020 darunter. BVwG, dieselbe Volltextsuche (49 Treffer, 24 ab 2020): die
+zehn neuesten nur per Textsuche durchsucht, nicht ganz gelesen; keine Stelle gefunden, die entscheidet, welcher Betrag der
+sublit. bb beim Betriebsbeitrag gilt (§ 30 Abs 1 wird nur wiedergegeben); die übrigen 14 sind nicht gelesen.
+
 ## Spannungen
 
 ### BSVG ab 2027: Beim Aufschub oder bei Erwerbstätigkeit neben der Pension ergeben die zwei Teile 17,00 Prozent statt 17,4 Prozent
@@ -102,6 +108,37 @@ Prozent und aus 17,4 Prozent genau 7,82 und 9,58 Prozent (`entfall_materialien`)
 geschlossen (`beschluss_schliesst_luecke`). Wird der Beschluss kundgemacht, ist `pvPerson2027` durch die beschlossene
 Fassung zu ersetzen und die Spannung aufzulösen.
 
+### Bei Option verweist § 30 Abs 1 BSVG auf die Krankenversicherung, sublit. bb nennt für die Unfallversicherung seit 2020 einen eigenen Betrag
+**Art:** Materialien
+
+**Wortlaut:** § 30 Abs 1 BSVG (`NOR40217519`): „im Falle der Option nach § 23 Abs. 1a die Mindestbeitragsgrundlage in der
+Krankenversicherung nach § 23 Abs. 10 lit. a erster Satz zweiter Halbsatz heranzuziehen ist“; § 23 Abs 10 lit a sublit bb
+(`NOR40225019`): „in der Krankenversicherung den Betrag nach § 5 Abs. 2 ASVG (Mindestbeitragsgrundlage) und in der
+Unfallversicherung 1 549,35 €“.
+
+**Materialien:** Erläuterungen zur Regierungsvorlage 284 d.B. XXVII. GP (BGBl. I Nr. 73/2020), Besonderer Teil, zu Art. 3
+Z 3 bis 5, https://www.parlament.gv.at/dokument/XXVII/I/284/fnameorig_807436.html (gelesen am 23. Dezember 2026): ‚Durch
+die Absenkung der Mindestbeitragsgrundlage in der Krankenversicherung im BSVG kommt es zu einer Entlastung im bäuerlichen
+Bereich‘, und die festen Beträge der sublit. ab und bb würden nach § 47 aufgewertet, ‚der Betrag von 824,51 € also zu
+850,07 € und der Betrag von 1 549,35 € zu 1 597,38 €‘. § 30 nennen die Erläuterungen nicht. Die Schlussbestimmung § 373
+Abs 1 BSVG setzt die neue sublit. bb rückwirkend mit 1. Jänner 2020 in Kraft; § 30 ändert das Gesetz nicht.
+Auseinander gehen beide darin: Die Erläuterungen führen 1 597,38 € als den für 2020 geltenden Betrag der sublit. bb, nach
+dem Wortlaut des § 30 Abs 1 kommt dieser Betrag beim Betriebsbeitrag aber nicht zur Anwendung.
+
+Die Fassungsgeschichte (RIS, gelesen am 23. Dezember 2026): § 30 Abs 1 bis 31. Dezember 2004 (`NOR40022053`) enthält den
+Verweis nicht; er steht seit der Fassung ab 1. Jänner 2005 (`NOR40055184`, BGBl. I Nr. 105/2004). Damals nannte § 23 Abs 10
+lit a (`NOR40055182`) bei Option nur Beträge der Pensionsversicherung (1 950,70 €) und der Krankenversicherung (1 096,42 €),
+keinen der Unfallversicherung. In den gelesenen Fassungen ab 2006, 2016 und 2019 (`NOR40071165`, `NOR40178512`,
+`NOR40178511`) heißt die sublit. bb ‚in der Kranken- und Unfallversicherung 1 096,42 €‘: ein Betrag für
+beide, beide Lesarten ergaben dasselbe. Erst die Fassung ab 1. Jänner 2020 (`NOR40225039`) trennt die Beträge.
+
+**Modell:** Das Modell folgt weiter dem Wortlaut (`uvMindestOption`, Annahme 4) und stellt die zweite Lesart daneben
+(`uvMindestOptionUvBetrag`: der Betrag der Unfallversicherung aus sublit. bb). Für die endgültige Grundlage jedes Jahres (mit den Beträgen 2026) ergibt die zweite nie
+weniger; beide sind genau dann gleich, wenn die Grundlage nach dem Wortlaut mindestens 2 050,52 Euro beträgt, und der
+Beitrag unterscheidet sich um höchstens 28,49 Euro im Monat (`uv_option_lesarten`). Nach dem Wortlaut liegt die Grundlage
+bei Option unter jener ohne Option, wenn die Einkünfte samt vorgeschriebenen Beiträgen abzüglich Gewinnabzug
+höchstens null sind (`uv_option_wortlaut_unter_ohne_option`).
+
 ## Befunde
 
 * **Bäuerinnen und Bauern tragen 6,8 plus 17 Prozent selbst (2026), 6,8 plus 17,4 Prozent (2027) (`saetze2026_summe`,
@@ -139,8 +176,12 @@ Fassung zu ersetzen und die Spannung aufzulösen.
   die höhere der Unfallversicherung (2 050,52 Euro); Lesart: Der Verweis ist wörtlich genommen (Annahme 4). Die
   Sublit. bb, auf die verwiesen wird, nennt beide Beträge (Krankenversicherung: Betrag nach § 5 Abs 2 ASVG,
   Unfallversicherung: 1 549,35 Euro, 2026 durch Verordnung 2 050,52 Euro); die Beitragstabelle der SVS (Wegweiser, kein
-  Beleg) führt bei Option für die Unfallversicherung 2 050,52 Euro. Wortlaut und Tabelle gehen auseinander
-  (Issue-Kandidat, Review AP 121).
+  Beleg) führt bei Option für die Unfallversicherung 2 050,52 Euro. Wortlaut und Tabelle gehen auseinander (Issue #866);
+  zur Fassungsgeschichte und zu den Materialien siehe `## Spannungen`.
+* **Was die Lesart ausmacht (`uv_option_lesarten`, `uv_option_wortlaut_unter_ohne_option`):** Ab einer Grundlage von
+  2 050,52 Euro ist die Frage ohne Folge, darunter kostet die zweite Lesart bis zu 28,49 Euro im Monat mehr. Nach dem
+  Wortlaut hat, wer optiert und dessen Einkünfte samt Beiträgen abzüglich Gewinnabzug höchstens null sind, eine niedrigere
+  Grundlage in der Unfallversicherung (551,10 Euro) als ohne Option bei jedem Einheitswert (mindestens 1 091,21 Euro).
 
 **Annahmen:** (1) Beträge in Cent, Sätze in Hundertstel Prozent (Basispunkten). (2) Die Beiträge werden je Teil kaufmännisch
 auf Cent gerundet (Abs 5 sagt nur „zu runden“; die Art der Rundung steht nicht im Text, Annahme; das GSVG kennt keine
@@ -234,6 +275,10 @@ def uvBgl (hs : Beitragsgrundlage.Hundertsaetze) (ew mindestUv hoechst : Nat) : 
     nach § 23 Abs 10 lit a erster Satz zweiter Halbsatz, also der Betrag nach § 5 Abs 2 ASVG; Lesart des Wortlauts). -/
 def uvMindestOption : Nat := Beitragsgrundlage.mindestKvPv2026
 
+/-- Zweite Lesart zu § 30 Abs 1 Satz 1 (Issue #866, nicht der Wortlaut): Bei Option gilt der Betrag, den § 23 Abs 10
+    lit a sublit bb selbst für die Unfallversicherung nennt (2026: 2 050,52 Euro). Siehe `## Spannungen`. -/
+def uvMindestOptionUvBetrag : Nat := Beitragsgrundlage.mindestOptionUv2026
+
 /-- Der Zuschlag nach § 30 Abs 3 in Cent: 300 % des Grundsteuermessbetrags (Cent). -/
 def zuschlag (messbetrag : Nat) : Nat := messbetrag * 3
 
@@ -323,6 +368,82 @@ Die Sätze oben rechnen bei 4 000 Euro. Die folgenden gelten für jede Beitragsg
 /-- Der Beitrag steigt nie, wenn die Beitragsgrundlage sinkt (für jeden Satz). -/
 theorem beitrag_monoton (a b bp : Nat) (h : a ≤ b) : beitrag a bp ≤ beitrag b bp :=
   Nat.div_le_div_right (Nat.add_le_add_right (Nat.mul_le_mul_right bp h) 5000)
+
+/-- § 30 Abs 1 Satz 1, beide Lesarten, für die endgültige Grundlage bei Option (Beträge 2026), bei beliebigen Einkünften: Die Grundlage nach dem Betrag der
+    Unfallversicherung ist nie niedriger als jene nach dem Wortlaut; gleich sind sie genau dann, wenn die Grundlage nach dem
+    Wortlaut mindestens 2 050,52 Euro beträgt; der Beitrag (1,9 Prozent) unterscheidet sich um höchstens 28,49 Euro. -/
+theorem uv_option_lesarten (j : GSVG.Beitragsgrundlage.Jahr) :
+    let w := Beitragsgrundlage.bglOption uvMindestOption GSVG.Beitragsgrundlage.hbgMonat2026 j
+    let u := Beitragsgrundlage.bglOption uvMindestOptionUvBetrag GSVG.Beitragsgrundlage.hbgMonat2026 j
+    w ≤ u ∧ (w = u ↔ 205052 ≤ w) ∧ uvBeitrag u ≤ uvBeitrag w + 2849 := by
+  have a : uvMindestOption = 55110 := by decide
+  have b : uvMindestOptionUvBetrag = 205052 := by decide
+  have hb : GSVG.Beitragsgrundlage.hbgMonat2026 = 808500 := by decide
+  intro w u
+  have hw : 55110 ≤ w ∧ (w ≤ u ∧ (w = u ↔ 205052 ≤ w) ∧ (u = 205052 ∨ u = w)) := by
+    simp only [w, u, a, b, hb, Beitragsgrundlage.bglOption, GSVG.Beitragsgrundlage.endgueltig,
+      GSVG.Beitragsgrundlage.klemme]
+    omega
+  refine ⟨hw.2.1, hw.2.2.1, ?_⟩
+  rcases hw.2.2.2 with h | h
+  · have m := beitrag_monoton 55110 w 190 hw.1
+    have e1 : beitrag 55110 190 = 1047 := by decide
+    have e2 : beitrag 205052 190 = 3896 := by decide
+    simp only [uvBeitrag, h]
+    omega
+  · rw [h]
+    omega
+
+/-- Beispiele zu `uv_option_lesarten`: bei Verlust 10,47 gegen 38,96 Euro Beitrag; bei 36 000 Euro Einkünften in zwölf
+    Monaten (3 000 Euro je Monat) sind beide Grundlagen gleich. -/
+example :
+    uvBeitrag (Beitragsgrundlage.bglOption uvMindestOption GSVG.Beitragsgrundlage.hbgMonat2026
+      { einkuenfte := -500000, monate := 12, beitraege := 0 }) = 1047 ∧
+    uvBeitrag (Beitragsgrundlage.bglOption uvMindestOptionUvBetrag GSVG.Beitragsgrundlage.hbgMonat2026
+      { einkuenfte := -500000, monate := 12, beitraege := 0 }) = 3896 ∧
+    Beitragsgrundlage.bglOption uvMindestOption GSVG.Beitragsgrundlage.hbgMonat2026
+        { einkuenfte := 3600000, monate := 12, beitraege := 0 } =
+      Beitragsgrundlage.bglOption uvMindestOptionUvBetrag GSVG.Beitragsgrundlage.hbgMonat2026
+        { einkuenfte := 3600000, monate := 12, beitraege := 0 } := by
+  decide
+
+/-- Grenzfall zu `uv_option_lesarten`: Bei 2 050,52 Euro je Monat sind beide Grundlagen gleich, bei einem Cent weniger
+    nicht. -/
+example :
+    Beitragsgrundlage.bglOption uvMindestOption GSVG.Beitragsgrundlage.hbgMonat2026
+        { einkuenfte := 205052, monate := 1, beitraege := 0 } =
+      Beitragsgrundlage.bglOption uvMindestOptionUvBetrag GSVG.Beitragsgrundlage.hbgMonat2026
+        { einkuenfte := 205052, monate := 1, beitraege := 0 } ∧
+    Beitragsgrundlage.bglOption uvMindestOption GSVG.Beitragsgrundlage.hbgMonat2026
+        { einkuenfte := 205051, monate := 1, beitraege := 0 } ≠
+      Beitragsgrundlage.bglOption uvMindestOptionUvBetrag GSVG.Beitragsgrundlage.hbgMonat2026
+        { einkuenfte := 205051, monate := 1, beitraege := 0 } := by
+  decide
+
+/-- § 30 Abs 1 nach dem Wortlaut (2026): Ergeben die Einkünfte samt Beiträgen und Abzug höchstens null, so liegt die
+    Grundlage bei Option unter der Grundlage ohne Option, bei jedem Einheitswert. -/
+theorem uv_option_wortlaut_unter_ohne_option (ew : Nat) (j : GSVG.Beitragsgrundlage.Jahr)
+    (h : j.einkuenfte + j.beitraege - j.gewinnAbzug ≤ 0) :
+    Beitragsgrundlage.bglOption uvMindestOption GSVG.Beitragsgrundlage.hbgMonat2026 j <
+      uvBgl Beitragsgrundlage.hundertsaetze2026 ew Beitragsgrundlage.mindestUv2026 GSVG.Beitragsgrundlage.hbgMonat2026 := by
+  have a : uvMindestOption = 55110 := by decide
+  have m : Beitragsgrundlage.mindestUv2026 = 109121 := by decide
+  have hb : GSVG.Beitragsgrundlage.hbgMonat2026 = 808500 := by decide
+  have q : (j.einkuenfte + j.beitraege - j.gewinnAbzug) / (j.monate : Int) ≤ 0 := by
+    rcases Nat.eq_zero_or_pos j.monate with z | z
+    · simp [z]
+    · exact Int.le_of_lt_add_one (Int.ediv_lt_of_lt_mul (by omega) (by omega))
+  have o := (Beitragsgrundlage.bgl_zwischen Beitragsgrundlage.hundertsaetze2026 ew 109121 808500 (by omega)).1
+  simp only [uvBgl, a, m, hb, Beitragsgrundlage.bglOption, GSVG.Beitragsgrundlage.endgueltig,
+    GSVG.Beitragsgrundlage.klemme]
+  omega
+
+/-- Beispiel: Einheitswert 2 000 Euro, Verlust: 551,10 Euro mit Option, 1 091,21 Euro ohne. -/
+example :
+    Beitragsgrundlage.bglOption uvMindestOption GSVG.Beitragsgrundlage.hbgMonat2026
+        { einkuenfte := -500000, monate := 12, beitraege := 0 } <
+      uvBgl Beitragsgrundlage.hundertsaetze2026 2000 Beitragsgrundlage.mindestUv2026 GSVG.Beitragsgrundlage.hbgMonat2026 :=
+  uv_option_wortlaut_unter_ohne_option 2000 _ (by decide)
 
 /-- Befund (für jeden Einheitswert, ohne Option): Ein Betriebsführer zahlt 2026 in der Kranken- und
     Pensionsversicherung zusammen (Beiträge nach § 24 Abs 1 und 2, 6,8 und 17 Prozent; ohne den Zusatzbeitrag für
