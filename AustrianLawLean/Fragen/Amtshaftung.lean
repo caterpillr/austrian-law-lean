@@ -46,13 +46,13 @@ theorem frage_aufforderung_frist :
   decide
 
 open AHG.Haftung AVG.Fristen in
-/-- **Frage:** Der Schaden ist am 1. März 2017 entstanden, ich habe aber erst am 1. März 2026 davon erfahren. Habe ich für die
-Amtshaftungsklage noch drei Jahre Zeit? **Antwort:** Nein, die Frist endet am 1. März 2027, zehn Jahre nach der Entstehung: Wer vor
+/-- **Frage:** Der Schaden ist am 1. März 2022 entstanden, ich habe aber erst am 1. März 2031 davon erfahren. Habe ich für die
+Amtshaftungsklage noch drei Jahre Zeit? **Antwort:** Nein, die Frist endet am 1. März 2032, zehn Jahre nach der Entstehung: Wer vor
 Ablauf der zehn Jahre Kenntnis erlangt, muss noch innerhalb dieser Frist klagen (§ 6 Abs 1 AHG, OGH RS0130160). Angenommen: keine
 rechtsverletzende Entscheidung mit späterer Rechtskraft, keine Aufforderung und keine sonstige Hemmung. -/
 theorem frage_spaete_kenntnis :
-    beispielVerjaehrt { kenntnis := ⟨2026, 3, 1⟩, entstehung := ⟨2017, 3, 1⟩ } (tagNr 2027 3 1) = .nein ∧
-    beispielVerjaehrt { kenntnis := ⟨2026, 3, 1⟩, entstehung := ⟨2017, 3, 1⟩ } (tagNr 2027 3 2) = .ja := by
+    beispielVerjaehrt { kenntnis := ⟨2031, 3, 1⟩, entstehung := ⟨2022, 3, 1⟩ } (tagNr 2032 3 1) = .nein ∧
+    beispielVerjaehrt { kenntnis := ⟨2031, 3, 1⟩, entstehung := ⟨2022, 3, 1⟩ } (tagNr 2032 3 2) = .ja := by
   decide +kernel
 
 open AHG.Haftung AVG.Fristen in

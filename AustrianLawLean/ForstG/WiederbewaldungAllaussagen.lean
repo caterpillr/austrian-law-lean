@@ -17,16 +17,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Die Aussagen folgen aus den Zahlen des Wortlauts und, beim Großkahlhieb, aus der Untergrenze des Rechtssatzes. Die Abfragen zu `ForstG.Wiederbewaldung` (VwGH, ForstG 1975 § 17 und § 1a) ergaben nichts zur Fristrechnung. Zu § 82 (Review, `ris.py judikatur "ForstG 1975 §82" --gericht Vwgh --text`, drei Treffer):
+Die Aussagen folgen aus den Zahlen des Wortlauts. Die Abfragen zu `ForstG.Wiederbewaldung` (VwGH, ForstG 1975 § 17 und § 1a) ergaben nichts zur Fristrechnung. Zu § 82 (Review, `ris.py judikatur "ForstG 1975 §82" --gericht Vwgh --text`, drei Treffer):
 
-* **VwGH 2003/10/0223 (Rechtssatz, 3. 10. 2008, ECLI:AT:VWGH:2008:2003100223.X01):** Ein Großkahlhieb im Hochwald liegt nach § 82 Abs 2 nur bei Kahlflächen vor, die einen halben Hektar übersteigen (sinngemäß; Wortlaut des Rechtssatzes in `ForstG.Wiederbewaldung`). `istGrosskahlhieb` enthält diese Untergrenze.
+* **VwGH 2003/10/0223 (Rechtssatz, 3. 10. 2008, ECLI:AT:VWGH:2008:2003100223.X01):** Ein Großkahlhieb im Hochwald liegt nach § 82 Abs 2 nur bei der Bildung von Kahlflächen vor, die das nach § 174 Abs 1 lit a Z 30 in Verbindung mit § 85 Abs 1 lit a und b ForstG tatbildliche Flächenmaß von einem halben Hektar übersteigen (sinngemäß wiedergegeben). Das ist eine Untergrenze über den Wortlaut des Abs 2 hinaus (Rechtsprechung, kein Gesetzestext): Ein Streifen unter einem halben Hektar ist danach kein Großkahlhieb, auch wenn er länger als 600 m ist. `istGrosskahlhieb` ist der Wortlaut ohne diese Untergrenze (`ForstG.Wiederbewaldung.grosskahlhiebStand` gibt dort `offen`); die Sätze unten gelten im **Wortlaut-Modell** des Abs 2 (siehe Modellannahmen).
 * VwGH 87/10/0126 (Rechtssatz): Das Verbot gilt auch für hiebsunreife Bestände; ohne Einfluss auf die Sätze.
 
 ## Modellannahmen
 
 * **Rechteck (Anwendung):** Die Sätze über Rechtecke (`istGrosskahlhieb b l (b * l)`) wenden § 82 Abs 2 auf eine rechteckige Kahlfläche an, deren Fläche Breite mal Länge ist. Das Gesetz sagt nicht, wie bei unregelmäßigen Flächen „Breite“ und „Länge“ zu messen sind; das ist offen
   und hier nicht entschieden.
-* **Untergrenze von einem halben Hektar (Rechtsprechung):** `istGrosskahlhieb` verlangt nach VwGH 2003/10/0223 mehr als 5 000 m²; der Wortlaut allein steht in `istGrosskahlhiebWortlaut`. Ein Streifen bis 5 000 m² ist im Modell kein Großkahlhieb, auch wenn er länger als 600 m ist.
+* **Untergrenze von einem halben Hektar (Rechtsprechung):** Die Sätze über `istGrosskahlhieb` rechnen nur nach dem Wortlaut des Abs 2: Sie nennen daher auch einen Streifen von 1 m mal 601 m (601 m²) einen Großkahlhieb. `ForstG.Wiederbewaldung.grosskahlhiebStand` gibt nach VwGH 2003/10/0223 bis 5 000 m² `offen` (nur bei Rechtecken, die länger als 600 m und höchstens 8 m breit sind); `kahlhieb` und `kahlhieb_verboten_gdw` folgen dem Stand.
 * **Anrechnung (Lesart):** Dass angrenzende Kahlflächen und nicht gesicherte Verjüngungen (Satz 2) Länge und Fläche nur vergrößern, ist die Lesart des Modells (`grosskahlhieb_anrechnung_mono`); wie das Maß dann gemessen wird, regelt das Gesetz nicht.
 * **Fristrechnung:** Wie in `ForstG.Wiederbewaldung` (Kalenderjahre, Verlängerung als Eingabe).
 * **Ein Verlängerungsgrund:** Die Sätze über die Höchstfrist nehmen die Frist nach Abs 2 (Saat oder Pflanzung) mit **einem** Verlängerungsgrund (Abs 5 oder Abs 6). Ob die
@@ -37,8 +37,8 @@ Die Aussagen folgen aus den Zahlen des Wortlauts und, beim Großkahlhieb, aus de
 
 * **Das Fristende ist genau Jahr + 5 + Verlängerung (`rechtzeitig_gdw`):** Eine Maßnahme ist rechtzeitig genau dann, wenn ihr Jahr nicht nach Entstehungsjahr + 5 + Verlängerung liegt; das Jahr danach ist für jede Eingabe zu spät (`verspaetet_gdw`).
 * **Höchstens sieben bzw. zehn Jahre nach dem Beginnjahr (`notlage_spaetestens_jahr_plus_7`, `schaden_spaetestens_jahr_plus_10`; Frist nach Abs 2, ein Verlängerungsgrund, siehe Modellannahmen):** Gemessen vom Beginnjahr Y der Frist endet sie mit zulässiger Verlängerung spätestens im Jahr Y + 7 (Notlage, Abs 5) bzw. Y + 10 (großflächiger Schaden, Abs 6); beide Grenzen werden erreicht. Y ist das Entstehungsjahr der Kahlfläche, bei Abs 6 aber das Jahr der Beendigung der Schadholzaufarbeitung (Abs 6 Satz 1); vom Jahr des Schadens aus kann es also später werden.
-* **Ein Großkahlhieb kann klein sein, ein Hieb von 3 ha keiner (`grosskahlhieb_kleine_flaeche`, `kein_grosskahlhieb_flaeche_max`; die Beispiele stehen als `example`):** Für Rechtecke ist ein Streifen von 10 m mal 601 m (6 010 m²) ein Großkahlhieb, 8 m mal 625 m (5 000 m²) keiner, ein Rechteck von 50 m mal 600 m (30 000 m²) nicht. Die Fläche allein entscheidet bei einer Breite bis 50 m nicht
-  (lit a stellt auf die Länge ab; die Untergrenze des Rechtssatzes kommt dazu). Für Rechtecke über 5 000 m² ist jede Länge über 600 m bei jeder Breite ein Großkahlhieb (`laenge_ueber_600`, Anwendung auf Rechtecke); bei einer unregelmäßigen Fläche mit angegebener Fläche unter 2 ha und Breite über 50 m gilt das nicht. Ein Rechteck, das nur nach dem Wortlaut ein Großkahlhieb ist, ist bei ganzen Metern höchstens 8 m breit (`untergrenze_nur_schmale_streifen`).
+* **Ein Großkahlhieb kann klein sein, ein Hieb von 3 ha keiner (`grosskahlhieb_kleine_flaeche`, `kein_grosskahlhieb_flaeche_max`; die Beispiele stehen als `example`):** Für Rechtecke ist ein Streifen von 10 m mal 601 m (6 010 m²) ein Großkahlhieb, ein Rechteck von 50 m mal 600 m (30 000 m²) nicht. Die Fläche allein entscheidet bei einer Breite bis 50 m nicht
+  (Wortlaut, nicht Lesart: lit a stellt auf die Länge ab). Für Rechtecke ist im Wortlaut-Modell jede Länge über 600 m bei jeder Breite ein Großkahlhieb (`laenge_ueber_600`, Anwendung auf Rechtecke; die Rechtsprechung verlangt mehr als einen halben Hektar, siehe Modellannahmen); bei einer unregelmäßigen Fläche mit angegebener Fläche unter 2 ha und Breite über 50 m gilt das nicht.
 * **Breiter wird nie besser (`grosskahlhieb_breite_mono`):** Für Rechtecke gleicher Länge macht eine größere Breite aus einem Großkahlhieb nie einen Nicht-Großkahlhieb, obwohl die Regel bei 50 m von der Länge auf die Fläche wechselt (Anwendung auf Rechtecke).
 
 ## Nicht modelliert
@@ -48,7 +48,7 @@ Die Aussagen folgen aus den Zahlen des Wortlauts und, beim Großkahlhieb, aus de
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 13 Abs 2, 5, 6, 8, § 82 Abs 1 und 2 ForstG (Allaussagen) | `rechtzeitig_gdw`, `notlage_spaetestens_jahr_plus_7`, `grosskahlhieb_kleine_flaeche`, `grosskahlhieb_breite_mono`, `untergrenze_nur_schmale_streifen`
+-- Modultabelle: § 13 Abs 2, 5, 6, 8, § 82 Abs 1 und 2 ForstG (Allaussagen) | `rechtzeitig_gdw`, `notlage_spaetestens_jahr_plus_7`, `grosskahlhieb_kleine_flaeche`, `grosskahlhieb_breite_mono`
 
 namespace AustrianLawLean.ForstG.WiederbewaldungAllaussagen
 
@@ -134,50 +134,26 @@ example : verjuengungGesichert 2 true true = false ∧ verjuengungGesichert 5 tr
 
 /-! ## Großkahlhieb (§ 82 Abs 1 und 2) -/
 
-/-- § 82 Abs 2 lit a ForstG, Rechteck: Bis 50 m Breite ist ein Rechteck genau dann ein Großkahlhieb, wenn die Länge über 600 m hinausgeht und die Fläche über 5 000 m² liegt (VwGH 2003/10/0223; für alle Längen; Definitionssatz, ausgewiesen: entfaltet `istGrosskahlhieb`). -/
-theorem grosskahlhieb_schmal (b l : Nat) (h : b ≤ 50) : istGrosskahlhieb b l (b * l) = true ↔ (600 < l ∧ 5000 < b * l) := by
-  unfold istGrosskahlhieb istGrosskahlhiebWortlaut
+/-- § 82 Abs 2 lit a ForstG, Rechteck: Bis 50 m Breite ist ein Rechteck genau dann ein Großkahlhieb, wenn die Länge über 600 m hinausgeht; die Fläche spielt keine Rolle (für alle Längen; Definitionssatz, ausgewiesen: entfaltet `istGrosskahlhieb`). -/
+theorem grosskahlhieb_schmal (b l : Nat) (h : b ≤ 50) : istGrosskahlhieb b l (b * l) = true ↔ 600 < l := by
+  unfold istGrosskahlhieb
   simp [h]
 
 /-- § 82 Abs 2 lit b ForstG, Rechteck: Über 50 m Breite ist ein Rechteck genau dann ein Großkahlhieb, wenn die Fläche 2 ha (20 000 m²) überschreitet; die Länge allein spielt keine Rolle (Definitionssatz, ausgewiesen: entfaltet `istGrosskahlhieb`). -/
 theorem grosskahlhieb_breit (b l : Nat) (h : 50 < b) : istGrosskahlhieb b l (b * l) = true ↔ 20000 < b * l := by
-  unfold istGrosskahlhieb istGrosskahlhiebWortlaut
+  unfold istGrosskahlhieb
   have : ¬ b ≤ 50 := by omega
   simp [this]
-  omega
 
-/-- Jede Länge über 600 m ist bei jeder Breite ein Großkahlhieb, wenn die Rechteckfläche über einem halben Hektar liegt (VwGH 2003/10/0223; ohne diese Bedingung falsch, siehe `untergrenze_unterschied`). -/
-theorem laenge_ueber_600 (b l : Nat) (h : 600 < l) (hf : 5000 < b * l) : istGrosskahlhieb b l (b * l) = true := by
+/-- Jede Länge über 600 m ist bei jeder Breite ein Großkahlhieb (Rechteck; Wortlaut-Modell des Abs 2). Bei Breite 0 gibt es keine Fläche; der Satz gilt dort trivial mit, weil lit a nur auf die Länge sieht. Die Rechtsprechung verlangt zusätzlich mehr als
+    einen halben Hektar (VwGH 2003/10/0223, siehe Rechtsprechung im Kopf): Für Rechtecke mit höchstens 5 000 m² (länger als 600 m, also höchstens 8 m breit) sagt der Satz mehr, als die Rechtsprechung gelten lässt. -/
+theorem laenge_ueber_600 (b l : Nat) (h : 600 < l) : istGrosskahlhieb b l (b * l) = true := by
   by_cases hb : b ≤ 50
-  · exact (grosskahlhieb_schmal b l hb).2 ⟨h, hf⟩
+  · exact (grosskahlhieb_schmal b l hb).2 h
   · have hb' : 50 < b := by omega
     rw [grosskahlhieb_breit b l hb']
     have : 51 * 601 ≤ b * l := Nat.mul_le_mul (by omega) (by omega)
     omega
-
-/-- Beispiel zu `laenge_ueber_600`: 9 m mal 601 m (5 409 m²). -/
-example : istGrosskahlhieb 9 601 (9 * 601) = true := laenge_ueber_600 9 601 (by decide) (by decide)
-
-/-- Wortlaut und Rechtssatz gehen bei Rechtecken nur bei schmalen Streifen auseinander: Ist ein Rechteck nach dem Wortlaut ein Großkahlhieb, mit der Untergrenze aber nicht, so ist es höchstens 8 m breit und länger als 600 m (für alle Maße). -/
-theorem untergrenze_nur_schmale_streifen (b l : Nat) (w : istGrosskahlhiebWortlaut b l (b * l) = true) (n : istGrosskahlhieb b l (b * l) = false) : b ≤ 8 ∧ 600 < l := by
-  have hf : b * l ≤ 5000 := by
-    unfold istGrosskahlhieb at n
-    simp [w] at n
-    omega
-  unfold istGrosskahlhiebWortlaut at w
-  by_cases hb : b ≤ 50
-  · simp [hb] at w
-    refine ⟨?_, w⟩
-    apply Nat.le_of_lt_succ
-    apply Nat.lt_of_not_le
-    intro h9
-    have : 9 * 601 ≤ b * l := Nat.mul_le_mul h9 (by omega)
-    omega
-  · simp [hb] at w
-    omega
-
-/-- Beispiel zu `untergrenze_nur_schmale_streifen`: 8 m mal 601 m (4 808 m²). -/
-example : (8 : Nat) ≤ 8 ∧ 600 < 601 := untergrenze_nur_schmale_streifen 8 601 (by decide) (by decide)
 
 /-- Ein Großkahlhieb kann klein sein: Ist die Rechteckfläche höchstens 2 ha und liegt ein Großkahlhieb vor, so ist das Rechteck höchstens 50 m breit und mindestens 601 m lang (also ein Streifen). -/
 theorem grosskahlhieb_kleine_flaeche (b l : Nat) (hf : b * l ≤ 20000) (e : istGrosskahlhieb b l (b * l) = true) : b ≤ 50 ∧ 601 ≤ l := by
@@ -187,17 +163,12 @@ theorem grosskahlhieb_kleine_flaeche (b l : Nat) (hf : b * l ≤ 20000) (e : ist
   · have := (grosskahlhieb_breit b l (by omega)).1 e
     omega
 
-/-- Beispiel zu `grosskahlhieb_kleine_flaeche`: 10 m mal 601 m. -/
-example : (10 : Nat) ≤ 50 ∧ 601 ≤ 601 := grosskahlhieb_kleine_flaeche 10 601 (by decide) (by decide)
-
 /-- Liegt kein Großkahlhieb vor, so hat das Rechteck höchstens 30 000 m² (3 ha); die Grenze wird von 50 m mal 600 m erreicht (scharf). -/
 theorem kein_grosskahlhieb_flaeche_max (b l : Nat) (e : istGrosskahlhieb b l (b * l) = false) : b * l ≤ 30000 := by
   by_cases hb : b ≤ 50
-  · by_cases hf : b * l ≤ 5000
-    · omega
-    have h : ¬ 600 < l := by
+  · have h : ¬ 600 < l := by
       intro h
-      have := (grosskahlhieb_schmal b l hb).2 ⟨h, by omega⟩
+      have := (grosskahlhieb_schmal b l hb).2 h
       simp [e] at this
     have : b * l ≤ 50 * 600 := Nat.mul_le_mul hb (by omega)
     omega
@@ -207,9 +178,9 @@ theorem kein_grosskahlhieb_flaeche_max (b l : Nat) (e : istGrosskahlhieb b l (b 
       simp [e] at this
     omega
 
-/-- Die Beispiele zu den Rechtecksätzen: 1 m mal 601 m (601 m², unter einem halben Hektar) ist kein Großkahlhieb, 10 m mal 601 m (6 010 m²) ist einer, 50 m mal 600 m (30 000 m²) nicht; 51 m mal 393 m (20 043 m²) ist einer, 51 m mal 392 m (19 992 m²) nicht; 400 m mal 51 m (20 400 m²) ist einer; genau 20 000 m² (100 m mal 200 m) sind keiner, 100 m mal 201 m (20 100 m²) einer. -/
+/-- Die Beispiele zu den Rechtecksätzen (Wortlaut-Modell; 1 m mal 601 m hat nur 601 m² und liegt unter der Untergrenze der Rechtsprechung von einem halben Hektar, siehe Kopf): 1 m mal 601 m (601 m²) und 10 m mal 601 m (6 010 m²) sind Großkahlhiebe, 50 m mal 600 m (30 000 m²) nicht; 51 m mal 393 m (20 043 m²) ist einer, 51 m mal 392 m (19 992 m²) nicht; 400 m mal 51 m (20 400 m²) ist einer; genau 20 000 m² (100 m mal 200 m) sind keiner, 100 m mal 201 m (20 100 m²) einer. -/
 example :
-    istGrosskahlhieb 1 601 (1 * 601) = false ∧ istGrosskahlhieb 10 601 (10 * 601) = true ∧ istGrosskahlhieb 50 600 (50 * 600) = false ∧
+    istGrosskahlhieb 1 601 (1 * 601) = true ∧ istGrosskahlhieb 10 601 (10 * 601) = true ∧ istGrosskahlhieb 50 600 (50 * 600) = false ∧
     istGrosskahlhieb 51 393 (51 * 393) = true ∧ istGrosskahlhieb 51 392 (51 * 392) = false ∧
     istGrosskahlhieb 400 51 (400 * 51) = true ∧ istGrosskahlhieb 100 200 (100 * 200) = false ∧ istGrosskahlhieb 100 201 (100 * 201) = true := by decide
 
@@ -218,8 +189,7 @@ theorem grosskahlhieb_breite_mono (b b' l : Nat) (h : b ≤ b') (e : istGrosskah
   by_cases hb' : b' ≤ 50
   · have hb : b ≤ 50 := by omega
     rw [grosskahlhieb_schmal b l hb] at e
-    have : b * l ≤ b' * l := Nat.mul_le_mul_right l h
-    exact (grosskahlhieb_schmal b' l hb').2 ⟨e.1, by omega⟩
+    exact (grosskahlhieb_schmal b' l hb').2 e
   · have hl : 20000 < b' * l := by
       by_cases hb : b ≤ 50
       · have e' := (grosskahlhieb_schmal b l hb).1 e
@@ -235,17 +205,17 @@ example : istGrosskahlhieb 50 601 (50 * 601) = true ∧ istGrosskahlhieb 60 601 
 
 /-- § 82 Abs 2 Satz 2 ForstG (Lesart): Rechnet man angrenzende Kahlflächen oder nicht gesicherte Verjüngungen an, wachsen Länge und Fläche; ein Großkahlhieb bleibt es dann bei gleicher Breite (für alle Längen und Flächen). -/
 theorem grosskahlhieb_anrechnung_mono (b l l' f f' : Nat) (hl : l ≤ l') (hf : f ≤ f') (e : istGrosskahlhieb b l f = true) : istGrosskahlhieb b l' f' = true := by
-  unfold istGrosskahlhieb istGrosskahlhiebWortlaut at *
+  unfold istGrosskahlhieb at *
   by_cases h : b ≤ 50 <;> simp [h] at e ⊢ <;> omega
 
 /-- Ein Beispiel zur Anrechnung: Eine eigene Fläche von 51 m mal 300 m (15 300 m²) ist kein Großkahlhieb; mit einer angrenzenden Kahlfläche von 6 000 m² (insgesamt 21 300 m²) ist es einer. -/
 example : istGrosskahlhieb 51 300 15300 = false ∧ istGrosskahlhieb 51 300 21300 = true := by decide
 
-/-- § 82 Abs 1 lit b und Abs 3 ForstG: Verboten ist ein Kahlhieb genau dann, wenn er im Hochwald liegt, ein Großkahlhieb ist und keine Ausnahme bewilligt wurde (für alle Eingaben; Definitionssatz, ausgewiesen: entfaltet `kahlhieb`). -/
+/-- § 82 Abs 1 lit b und Abs 3 ForstG: Verboten ist ein Kahlhieb genau dann, wenn er im Hochwald liegt, der Stand des Großkahlhiebs `ja` ist (Wortlaut und mehr als ein halber Hektar) und keine Ausnahme bewilligt wurde (für alle Eingaben; Definitionssatz, ausgewiesen: entfaltet `kahlhieb`). -/
 theorem kahlhieb_verboten_gdw (h : Bool) (b l f : Nat) (a : Bool) :
-    kahlhieb h b l f a = .verboten ↔ (h = true ∧ istGrosskahlhieb b l f = true ∧ a = false) := by
+    kahlhieb h b l f a = .verboten ↔ (h = true ∧ AustrianLawLean.ForstG.Wiederbewaldung.grosskahlhiebStand b l f = .ja ∧ a = false) := by
   unfold kahlhieb
-  cases h <;> cases a <;> cases istGrosskahlhieb b l f <;> simp
+  cases h <;> cases a <;> cases grosskahlhiebStand b l f <;> simp
 
 /-- Mit bewilligter Ausnahme oder außerhalb des Hochwalds ist ein Kahlhieb nach § 82 Abs 1 lit b nie verboten. -/
 theorem kahlhieb_nie_verboten (b l f : Nat) :

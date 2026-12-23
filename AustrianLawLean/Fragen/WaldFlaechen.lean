@@ -20,13 +20,13 @@ theorem frage_kahlschlag_bleibt_wald :
 theorem frage_rueckeweg :
     istWald (waldeigenschaft false 400 0 4 none) .nein (nachAbs3 true .ja .ja) = .ja := nebenflaeche_ohne_mindestmass 400 0 4
 
-/-- **Frage:** Ich habe 300 Höhenmeter unter der natürlichen Baumgrenze gefördert aufgeforstet; die Förderung ist ausgezahlt, die Kultur erst eine Wachstumsperiode alt. Ist das schon Waldboden? **Antwort:** Nein: In der Hochlage (innerhalb
+/-- **Frage:** Ich habe 300 Höhenmeter unter der natürlichen Baumgrenze gefördert aufgeforstet; die Förderung ist ausgezahlt, die Kultur erst eine Wachstumsperiode alt. Ist das schon Waldboden? **Antwort:** Nein, wenn die Förderung eine nach dem X. Abschnitt des ForstG ist (angenommen): In der Hochlage (innerhalb
     von 500 Höhenmetern unter der Baumgrenze) gilt die Fläche erst ab Sicherung der Kultur als Waldboden (§ 4 Abs 3 ForstG). -/
 theorem frage_hochlage_foerderung :
     foerderungUnterliegt true (verjuengungGesichert 1 true true) 1600 1900 = some false := by decide
 
-/-- **Frage:** Ich schlage in meinem Hochwald einen 1 Meter breiten und 700 Meter langen Streifen kahl. Ist das ein verbotener Großkahlhieb? **Antwort:** Nein: Mit 700 m² liegt die Fläche nicht über einem halben Hektar, den die
-    Rechtsprechung verlangt (VwGH 2003/10/0223), obwohl § 82 Abs 2 lit a ForstG nur die Länge nennt. Angenommen sind ein Rechteck, keine anzurechnenden angrenzenden Kahlflächen oder nicht gesicherten Verjüngungen (Abs 2 letzter Satz) und keine Ausnahmebewilligung (Abs 3). Andere Kahlhiebverbote (Abs 1 lit a) sind hier nicht geprüft. -/
-theorem frage_sehr_schmaler_streifen : kahlhieb true 1 700 (1 * 700) false = .keinGrosskahlhieb := by decide
+/-- **Frage:** Ich schlage in meinem Hochwald einen 1 Meter breiten und 700 Meter langen Streifen kahl. Ist das ein verbotener Großkahlhieb? **Antwort:** Offen: § 82 Abs 2 lit a ForstG nennt nur die Länge, der VwGH (2003/10/0223)
+    verlangt für einen Großkahlhieb mehr als einen halben Hektar, hatte aber keinen solchen Streifen zu beurteilen. Angenommen sind ein Rechteck, keine anzurechnenden angrenzenden Kahlflächen oder nicht gesicherten Verjüngungen (Abs 2 letzter Satz) und keine Ausnahmebewilligung (Abs 3). Andere Kahlhiebverbote (Abs 1 lit a) sind hier nicht geprüft. -/
+theorem frage_sehr_schmaler_streifen : kahlhieb true 1 700 (1 * 700) false = .offen := by decide
 
 end AustrianLawLean.Fragen.WaldFlaechen

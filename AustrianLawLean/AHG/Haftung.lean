@@ -116,8 +116,8 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
   dass eine Frist zur Gänze in der Zeit der anderen liegt, ist davon auszugehen, dass die kürzere Ablaufhemmung in der längeren
   aufgeht.«
 * **OGH 1 Ob 53/07m vom 26. 6. 2007** (§ 6 Abs 1): Ein Aufforderungsschreiben, das bei noch mehr als drei Monaten Ablaufhemmung
-  zugeht, ist für die Verjährungsfrage bedeutungslos (so schon 1 Ob 373/98d); die gegenteilige Ansicht des OLG Wien
-  (14 R 155/02w: auch das verlängerte Jahr werde gehemmt) hat der OGH abgelehnt.
+  zugeht, ist für die Verjährungsfrage bedeutungslos (so schon 1 Ob 373/98d); die gegenteilige Ansicht des Berufungsgerichts
+  (auch das verlängerte Jahr werde gehemmt) hat der OGH abgelehnt.
 * **OGH 1 Ob 55/04a vom 17. 5. 2004** (`ECLI:AT:OGH0002:2004:0010OB00055.04A.0517.000`, § 6 Abs 1, § 8): Reichte die Hemmung über
   das Jahr nach Rechtskraft hinaus, legte der OGH die Verlängerung zugrunde, weil die beklagte Partei die Ansicht »nicht in
   Zweifel zieht«. Für diesen Fall wurde keine Entscheidung gefunden, die die Frage selbst entscheidet (23. Dezember 2026: alle
@@ -131,8 +131,9 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
   20. 1. 1997 abgelaufenen Verjährungsfrist datiert, sodass die im § 6 Abs 1 letzter Satz AHG normierte
   Hemmung der Verjährung nicht mehr eintreten konnte.« Das entscheidet den Fall der Aufforderung nach
   Ablauf der Dreijahresfrist (Annahme 5, `klagefrist`, `aufforderung_nach_ablauf_hemmt_nicht`).
-  Offen bleibt der Grenztag: dass die Aufforderung am letzten Tag der Frist noch hemmt, folgt aus der
-  Entscheidung nur im Umkehrschluss (Annahme des Modells).
+  Den Grenztag entscheidet OGH 1 Ob 41/99g vom 27. 4. 1999 (`ECLI:AT:OGH0002:1999:0010OB00041.99G.0427.000`): Eine am
+  letzten Tag der Frist zugegangene Aufforderung hemmt; dort endete die verlängerte Frist wegen eines Samstags erst am
+  folgenden Montag.
 * **OGH RS0134228** (§ 8 Abs 1): »Die Drei-Monats-Frist des § 8 Abs 1 AHG hat keinen Einfluss auf die
   Fälligkeit einer an den belangten Rechtsträger herangetragenen Schadenersatzforderung.«
 * **OGH RS0022989** (§ 9 Abs 5, § 1295 ABGB): »Wenn - aus welchen Gründen immer - ein Anspruch gegen
@@ -187,17 +188,19 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
 **Annahmen:** (1) Zeitpunkte sind ganze Tage; Monats- und Jahresfristen enden am Tag mit derselben Zahl. Die Tageszählung beginnt am
 1. Jänner 2000; frühere Daten bildet das Modell nicht ab. Der letzte Tag der Klagefrist rückt nach der Regel, die der Aufrufer
 wählt (`Grundlagen/Fristende.lean`). Die Beispiele rechnen `Regel.zivilrecht` (Art 5 EuFrÜb, auch der Samstag rückt); § 903 Satz 3
-ABGB nennt nur Sonn- und Feiertage und gilt nach RS0017550 auch für Verjährungsfristen (`Regel.abgb903`). Ob der Karfreitag nach
+ABGB nennt nur Sonn- und Feiertage und gilt nach RS0017550 auch für Verjährungsfristen (`Regel.abgb903`). OGH 1 Ob 41/99g ließ bei einer Frist nach § 6 AHG
+auch den Samstag rücken. Ob der Karfreitag nach
 Art 5 EuFrÜb noch frei ist, bleibt offen. (2) Die Hemmung wird als Verlängerung der Frist um die Hemmungsdauer gerechnet
 (Anwendung; RS0111778 spricht von »Fortlaufhemmung«, die Berechnung ist nicht Gegenstand des Rechtssatzes). Die Antwort, deren
 Zustellung die Hemmung beendet, gibt der Aufrufer an; die zum StEG ergangene RS0126070 (nur eine eindeutige Antwort), die das RIS
-auch zu § 6 AHG führt, wird nicht angewandt. (3) „Vor Ablauf der Frist von drei Monaten“ (§ 8 Abs 2) heißt
+auch zu § 6 AHG führt, wird nicht angewandt. Die Hemmungstage zählen als Abstand von
+Aufforderung und Ende der Hemmung (Lesart; 1 Ob 107/15i rechnet beim Rest den Zugangstag mit, das ergäbe einen Tag mehr). (3) „Vor Ablauf der Frist von drei Monaten“ (§ 8 Abs 2) heißt
 im Modell: höchstens am letzten Tag der Frist. (4) Ob die Aufgabe hoheitlich ist, ob das Verhalten
 rechtswidrig und schuldhaft ist (Vertretbarkeit der Rechtsansicht) und welcher Teil des Schadens
 vermeidbar gewesen wäre, sind Eingaben; ob das Rechtsmittel offenbar aussichtslos und das Unterlassen
 sorglos war (RS0052920, RS0027565), sind Wertungsfelder (`Wertung`, Voreinstellung `offen`).
 (5) Die Hemmung nach § 6 Abs 1 Satz 3 wirkt nur, wenn die Aufforderung spätestens am letzten Tag der Frist
-ergeht (eine abgelaufene Frist kann nicht gehemmt werden; so OGH 1 Ob 8/02m, siehe Rechtsprechung).
+ergeht (eine abgelaufene Frist kann nicht gehemmt werden; so OGH 1 Ob 8/02m; am letzten Tag hemmt sie, OGH 1 Ob 41/99g, siehe Rechtsprechung).
 (6) Lesart: Mit `zehnJahre` (Satz 2, „erst nach zehn Jahren“) läuft die dreijährige Frist nicht früher ab; der allgemein gefasste
 RS0130160 ließe sich auch anders lesen (`beispiel_straftat_lesart`).
 (7) Anwendung: Das Ende der drei Monate der Aufforderung rückt nicht auf den nächsten Werktag (`beispiel_ende_drei_monate_lesart`).
@@ -258,6 +261,9 @@ Ergebnis an einer offenen Wertung, liefert `pruefe` den eigenen Offen-Ausgang `r
 * Zu § 8 Abs 2: die zeitliche Begrenzung des Kostenersatzes („für die Dauer von drei Monaten ab
   Geltendmachung, längstens jedoch bis zum Schluß der mündlichen Streitverhandlung“): Das Modell fragt
   nur, ob die Voraussetzungen des Kostenersatzes vorliegen, nicht, für welchen Zeitraum er zusteht.
+* **COVID-19-Fristenhemmung:** § 2 1. COVID-19-JuBG (die Zeit vom 22. März bis 30. April 2020 wird in Verjährungsfristen nicht
+  eingerechnet) wendet der OGH auch auf § 6 AHG an (1 Ob 87/23k, `ECLI:AT:OGH0002:2023:0010OB00087.23K.0713.000`). Das Modell
+  rechnet sie nicht: Für Fristen, die in diesem Zeitraum liefen, ist sein Ergebnis um diese Tage zu früh.
 * Zu § 6 und § 8: Hemmung durch Feststellungsklage und die allgemeinen Gründe der §§ 1494 ff ABGB
   (RS0109755), Vergleichsverhandlungen (RS0034526), Fälligkeit und Zinsen (RS0134228), Verfahrenshilfe (§ 8 Abs 1 Satz 2), Kostenersatz
   der Höhe nach (§ 45 ZPO).
@@ -690,7 +696,7 @@ structure Verjaehrung where
       Entscheidungen, die der Rechtskraft fähig sind; nach RS0050345 der Tag, an dem über die bekämpfte Entscheidung
       endgültig abgesprochen wurde). -/
   rechtskraft : Option Datum := none
-  /-- Tag der Aufforderung nach § 8, falls sie erging. -/
+  /-- Tag, an dem die Aufforderung nach § 8 dem Rechtsträger zuging, falls sie erging. -/
   aufforderung : Option Datum := none
   /-- Tag der Zustellung der Antwort des Rechtsträgers, falls er antwortete. -/
   antwort : Option Tag := none
@@ -761,7 +767,8 @@ def endeUnter (v : Verjaehrung) (r : Regel) (k : Fristkalender) (kf voll : Bool)
 
 /-- § 6 Abs 1: Die Klagefrist: ihr letzter Tag, oder `offen` zwischen zwei Tagen, wenn die Lesart zur Hemmung oder die
     Notifikation des Karfreitags das Ergebnis ändert. Die Regel `r` der Verschiebung eines freien Endtags wählt der Aufrufer
-    (RS0017550: § 903 Satz 3 ABGB gilt auch für Verjährungsfristen; `Regel.zivilrecht` in den Beispielen). -/
+    (RS0017550: § 903 Satz 3 ABGB gilt auch für Verjährungsfristen; `Regel.zivilrecht` in den Beispielen). Die Hemmung nach
+    § 2 1. COVID-19-JuBG (22. März bis 30. April 2020, 1 Ob 87/23k) ist nicht eingerechnet. -/
 def klagefrist (v : Verjaehrung) (r : Regel) (k : Fristkalender) : Ende :=
   Ende.aus (k.auswerten fun kf => endeUnter v r k kf false).frueh (k.auswerten fun kf => endeUnter v r k kf true).spaet
 
@@ -948,11 +955,11 @@ theorem verjaehrung_beispiele :
     beispielVerjaehrt { v with rechtskraft := some ⟨2028, 11, 1⟩ } (tagNr 2029 11 3) = .ja := by
   decide +kernel
 
-/-- **Grenze (RS0130160):** Schaden entstanden am 1. März 2017, bekannt erst am 1. März 2026: nicht drei Jahre ab Kenntnis,
-    sondern Ende am 1. März 2027, zehn Jahre nach der Entstehung. -/
+/-- **Grenze (RS0130160):** Schaden entstanden am 1. März 2022, bekannt erst am 1. März 2031: nicht drei Jahre ab Kenntnis,
+    sondern Ende am 1. März 2032, zehn Jahre nach der Entstehung. -/
 theorem beispiel_zehnjahresschranke :
-    let v : Verjaehrung := { kenntnis := ⟨2026, 3, 1⟩, entstehung := ⟨2017, 3, 1⟩ }
-    beispielVerjaehrt v (tagNr 2027 3 1) = .nein ∧ beispielVerjaehrt v (tagNr 2027 3 2) = .ja := by
+    let v : Verjaehrung := { kenntnis := ⟨2031, 3, 1⟩, entstehung := ⟨2022, 3, 1⟩ }
+    beispielVerjaehrt v (tagNr 2032 3 1) = .nein ∧ beispielVerjaehrt v (tagNr 2032 3 2) = .ja := by
   decide +kernel
 
 /-- **Grenze (RS0050336):** Zehnjahresfrist und Rechtskraft erst am 15. Juni 2038: ein volles Jahr ab Rechtskraft. -/
@@ -967,8 +974,8 @@ example : beispielVerjaehrt { beispielVerjaehrung with zehnJahre := true, rechts
   rechtskraft_haelt_verjaehrung_offen _ _ _ ⟨2038, 6, 15⟩ _ rfl (by decide)
 
 /-- Anwendung des Satzes `zehnjahresschranke` auf den Fall oben. -/
-example : endeUnter { kenntnis := ⟨2026, 3, 1⟩, entstehung := ⟨2017, 3, 1⟩ } .art5 (argKalender .offen) false false ≤
-    Regel.art5.verschiebe (argKalender .offen) false (tagNr 2027 3 1) :=
+example : endeUnter { kenntnis := ⟨2031, 3, 1⟩, entstehung := ⟨2022, 3, 1⟩ } .art5 (argKalender .offen) false false ≤
+    Regel.art5.verschiebe (argKalender .offen) false (tagNr 2032 3 1) :=
   (zehnjahresschranke _ _ _ _ _ rfl rfl rfl).2
 
 /-- Anwendung des Satzes `aufforderung_verlaengert` auf die Aufforderung vom 5. Dezember 2026. -/
@@ -991,7 +998,9 @@ theorem beispiel_mindestjahr_offen :
   decide +kernel
 
 /-- **Offene Lesart (Aufforderung vor der Kenntnis):** Aufforderung am 1. Jänner 2026, Kenntnis am 10. Jänner 2026: Ob nur die
-    81 Tage nach der Kenntnis oder alle 90 Tage zählen, ist offen. -/
+    81 Tage nach der Kenntnis oder alle 90 Tage zählen, ist offen. Für die erste Zählung spricht, dass nach OGH 1 Ob 107/15i und
+    1 Ob 87/23k eine Fortlaufhemmung »Beginn oder Weiterlauf der Frist« hindert und danach die ganze Frist oder der Rest ablaufen
+    muss; keine der beiden Entscheidungen betraf eine Aufforderung vor Fristbeginn. -/
 theorem beispiel_vor_kenntnis_offen :
     let v : Verjaehrung := { kenntnis := ⟨2026, 1, 10⟩, entstehung := ⟨2026, 1, 10⟩, aufforderung := some ⟨2026, 1, 1⟩ }
     beispielVerjaehrt v (tagNr 2029 4 3) = .nein ∧ beispielVerjaehrt v (tagNr 2029 4 4) = .offen ∧
@@ -999,12 +1008,12 @@ theorem beispiel_vor_kenntnis_offen :
   decide +kernel
 
 /-- Befund (§ 6 Abs 1 Satz 3, OGH 1 Ob 8/02m): Eine Aufforderung nach dem Ende der Frist hemmt nichts: Kenntnis am 1. Jänner
-    2020, Ende am 2. Jänner 2023 (der 1. ist ein Sonntag); eine Aufforderung am 1. Februar 2023 verlängert die Frist nicht,
+    2021, Ende am 2. Jänner 2024 (der 1. ist ein Feiertag); eine Aufforderung am 1. Februar 2024 verlängert die Frist nicht,
     die Aufforderung am letzten Tag schon. -/
 theorem aufforderung_nach_ablauf_hemmt_nicht :
-    let v : Verjaehrung := { kenntnis := ⟨2020, 1, 1⟩, entstehung := ⟨2020, 1, 1⟩ }
-    beispielVerjaehrt { v with aufforderung := some ⟨2023, 2, 1⟩ } (tagNr 2023 3 15) = .ja ∧
-    beispielVerjaehrt { v with aufforderung := some ⟨2023, 1, 2⟩ } (tagNr 2023 3 15) = .nein := by
+    let v : Verjaehrung := { kenntnis := ⟨2021, 1, 1⟩, entstehung := ⟨2021, 1, 1⟩ }
+    beispielVerjaehrt { v with aufforderung := some ⟨2024, 2, 1⟩ } (tagNr 2024 3 15) = .ja ∧
+    beispielVerjaehrt { v with aufforderung := some ⟨2024, 1, 2⟩ } (tagNr 2024 3 15) = .nein := by
   decide +kernel
 
 /-- **Grenze (OGH 1 Ob 53/07m):** Kenntnis am 1. März 2023, Rechtskraft am 2. November 2025, Aufforderung am 4. Juni 2026:

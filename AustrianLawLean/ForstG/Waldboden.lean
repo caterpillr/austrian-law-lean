@@ -143,7 +143,8 @@ theorem istWald_ausgaenge :
     istWald (.keinWald .baumreihe) .ja .ja = .nein ∧
     istWald (.keinWald .andersGenutztOhneDichtenBewuchs) .nein .ja = .offen ∧
     istWald (.keinWald .andersGenutztOhneDichtenBewuchs) .nein .nein = .nein ∧ istWald .wald .nein .nein = .ja ∧
-    nachAbs3 false .ja .ja = .nein := by decide
+    nachAbs3 false .ja .ja = .nein ∧
+    istWald .keinWaldMindestmassOderBewuchs .nein (nachAbs3 true .ja .ja) = .ja := by decide
 
 /-- § 4 Abs 3 ForstG: Liegt die Fläche in der Hochlage (höchstens 500 Höhenmeter unter der natürlichen Baumgrenze)? `none`: über der Baumgrenze, dazu sagt der Text nichts. -/
 def hochlage (flaecheM baumgrenzeM : Nat) : Option Bool :=
