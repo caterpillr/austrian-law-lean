@@ -459,6 +459,7 @@ import AustrianLawLean.AussStrG.Abstammungsverfahren
 import AustrianLawLean.AussStrG.Adoptionsverfahren
 import AustrianLawLean.AussStrG.AuslandsAnerkennung
 import AustrianLawLean.AussStrG.Beschluesse
+import AustrianLawLean.AussStrG.Beurkundungen
 import AustrianLawLean.AussStrG.Beweis
 import AustrianLawLean.AussStrG.Durchsetzung
 import AustrianLawLean.AussStrG.DurchsetzungObsorge
@@ -468,6 +469,11 @@ import AustrianLawLean.AussStrG.Einleitung
 import AustrianLawLean.AussStrG.Erbantrittsverfahren
 import AustrianLawLean.AussStrG.Erbrechtsfeststellung
 import AustrianLawLean.AussStrG.Erbteilungsuebereinkommen
+import AustrianLawLean.AussStrG.ErwachsenenschutzVerfahrensrechte
+import AustrianLawLean.AussStrG.ErwachsenenvertreterBeschluss
+import AustrianLawLean.AussStrG.ErwachsenenvertreterVerfahren
+import AustrianLawLean.AussStrG.ErwachsenenvertretungAenderung
+import AustrianLawLean.AussStrG.ErwachsenenvertretungKontrolle
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Geltung
 import AustrianLawLean.AussStrG.Inventar
@@ -479,6 +485,9 @@ import AustrianLawLean.AussStrG.Nachlasssicherung
 import AustrianLawLean.AussStrG.Obsorgeverfahren
 import AustrianLawLean.AussStrG.Parteiantrag
 import AustrianLawLean.AussStrG.Parteien
+import AustrianLawLean.AussStrG.PflegschaftsAufsicht
+import AustrianLawLean.AussStrG.Pflegschaftsrechnung
+import AustrianLawLean.AussStrG.PflegschaftsVerfahrensschutz
 import AustrianLawLean.AussStrG.Rechtskraft
 import AustrianLawLean.AussStrG.Rekurs
 import AustrianLawLean.AussStrG.RekursAufhebung
@@ -486,8 +495,10 @@ import AustrianLawLean.AussStrG.RekursAusspruch
 import AustrianLawLean.AussStrG.RekursVerfahren
 import AustrianLawLean.AussStrG.Revisionsrekurs
 import AustrianLawLean.AussStrG.RevisionsrekursVerfahren
+import AustrianLawLean.AussStrG.SchutzentscheidungenAusland
 import AustrianLawLean.AussStrG.Stillstand
 import AustrianLawLean.AussStrG.Todesfallverfahren
+import AustrianLawLean.AussStrG.Uebergangsrecht
 import AustrianLawLean.AussStrG.Unterhaltsverfahren
 import AustrianLawLean.AussStrG.Verfahrensbehelfe
 import AustrianLawLean.AussStrG.Verfahrensfuehrung
@@ -1321,12 +1332,16 @@ import AustrianLawLean.FHG.Anerkennung
 import AustrianLawLean.FHG.Beitrag
 import AustrianLawLean.FHG.Pruefungen
 import AustrianLawLean.FHG.Zugang
+import AustrianLawLean.FinStrG.Anwendungsbereich
+import AustrianLawLean.FinStrG.Geltung
 import AustrianLawLean.FinStrG.Schenkungsmeldung
+import AustrianLawLean.FinStrG.Schuld
 import AustrianLawLean.FinStrG.Selbstanzeige
 import AustrianLawLean.FinStrG.Strafrahmen
 import AustrianLawLean.FinStrG.Tatbestand
 import AustrianLawLean.FinStrG.Verband
 import AustrianLawLean.FinStrG.Verjaehrung
+import AustrianLawLean.FinStrG.Versuch
 import AustrianLawLean.FinStrG.Zustaendigkeit
 import AustrianLawLean.Fischerei
 import AustrianLawLean.Fischerei.Altersgrenze
@@ -1405,6 +1420,7 @@ import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenversicherung
 import AustrianLawLean.Fragen.Befunde
+import AustrianLawLean.Fragen.Beglaubigung
 import AustrianLawLean.Fragen.Behindertenpass
 import AustrianLawLean.Fragen.Behinderung
 import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
@@ -1461,6 +1477,7 @@ import AustrianLawLean.Fragen.FamilieUndEhe
 import AustrianLawLean.Fragen.Feuerwehr
 import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.Fragen.Finanzstrafrecht
+import AustrianLawLean.Fragen.FinanzstrafrechtAllgemein
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender
 import AustrianLawLean.Fragen.FischereiSteiermark
@@ -1562,6 +1579,7 @@ import AustrianLawLean.Fragen.Konzernabschluss
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Fragen.KorruptionAllaussagen
 import AustrianLawLean.Fragen.Kraftstoff
+import AustrianLawLean.Fragen.Krankenanstalten
 import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
 import AustrianLawLean.Fragen.KrankenversicherungLeistungsbezugAllaussagen
@@ -2181,6 +2199,8 @@ import AustrianLawLean.KOVG.Anspruch
 import AustrianLawLean.KOVG.Minderung
 import AustrianLawLean.KOVG.Rente
 import AustrianLawLean.KOVG.RenteAllaussagen
+import AustrianLawLean.Krankenanstalten.Kostenbeitrag
+import AustrianLawLean.Krankenanstalten.Vergleich
 import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 import AustrianLawLean.KSchG.Angeld
 import AustrianLawLean.KSchG.Anmerkungsartikel
@@ -2446,6 +2466,7 @@ import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.OoeJSchG.QuerschnittAllaussagen
+import AustrianLawLean.OoeKAG.Kostenbeitrag
 import AustrianLawLean.OoeKBBG.Betrieb
 import AustrianLawLean.OoeKBBG.Gruppen
 import AustrianLawLean.OoeKBBG.Kindergartenpflicht
@@ -2627,6 +2648,7 @@ import AustrianLawLean.SHGG.Anrechnung
 import AustrianLawLean.SHGG.Bezugsberechtigung
 import AustrianLawLean.SHGG.Hoechstsaetze
 import AustrianLawLean.SJG.Querschnitt
+import AustrianLawLean.SKAG.Kostenbeitrag
 import AustrianLawLean.SMG.Gesundheit
 import AustrianLawLean.SMG.Ruecktritt
 import AustrianLawLean.SMG.Suchtgift
@@ -2783,6 +2805,7 @@ import AustrianLawLean.StGG.Volksstaemme
 import AustrianLawLean.StiftEG.Eingangssteuer
 import AustrianLawLean.StiftEG.Fassungen
 import AustrianLawLean.StJG.Querschnitt
+import AustrianLawLean.StKAG.Kostenbeitrag
 import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBuG.Ausschank
@@ -3036,6 +3059,7 @@ import AustrianLawLean.TirGVBG.Dienstverhaeltnis
 import AustrianLawLean.TirHPG.Anwendungsbereich
 import AustrianLawLean.TirHPG.Anzeige
 import AustrianLawLean.TirJagdG.Jagdkarte
+import AustrianLawLean.TirKAG.Kostenbeitrag
 import AustrianLawLean.TirLFG.Kosten
 import AustrianLawLean.TirLFG.Mitglieder
 import AustrianLawLean.TirLTWO.Wahlrecht
@@ -3426,6 +3450,7 @@ import AustrianLawLean.VwGVG.Vorverfahren
 import AustrianLawLean.VwGVG.Wiederaufnahme
 import AustrianLawLean.VZKG.Basiskonto
 import AustrianLawLean.VZKG.Kontowechsel
+import AustrianLawLean.VZKG.Valorisierung
 import AustrianLawLean.WaffG.Anzahl
 import AustrianLawLean.WaffG.AnzahlStufen
 import AustrianLawLean.WaffG.Dokumente

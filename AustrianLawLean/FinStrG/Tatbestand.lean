@@ -13,7 +13,8 @@ Zitate:
 * **§ 8 Abs 2 FinStrG:** „Fahrlässig handelt, wer die Sorgfalt außer acht läßt, zu der er nach den Umständen
   verpflichtet und nach seinen geistigen und körperlichen Verhältnissen befähigt ist und die ihm zuzumuten
   ist, und deshalb nicht erkennt, daß er einen Sachverhalt verwirklichen könne, der einem gesetzlichen
-  Tatbild entspricht.“
+  Tatbild entspricht. Fahrlässig handelt auch, wer es für möglich hält, daß er einen solchen Sachverhalt
+  verwirkliche, ihn aber nicht herbeiführen will.“
 * **§ 8 Abs 3 FinStrG:** „Grob fahrlässig handelt, wer ungewöhnlich und auffallend sorgfaltswidrig handelt,
   sodass der Eintritt eines dem gesetzlichen Tatbild entsprechenden Sachverhaltes als geradezu wahrscheinlich
   vorhersehbar war.“
@@ -93,7 +94,7 @@ Abfragen: `ris.py judikatur "FinStrG §33" --gericht Vwgh` (399 Treffer, die ers
 * **Fünf-Tage-Grenze (`fuenf_tage_grenze`):** Die Zahlung am fünften Tag nach Fälligkeit ist noch keine
   Finanzordnungswidrigkeit nach § 49 Abs 1 lit a; am sechsten Tag schon, außer die Höhe wurde bis zum fünften
   Tag bekanntgegeben (`bekanntgabe_verhindert_49`). Gerechnet werden Kalendertage, ohne Verschiebung auf
-  einen Werktag (Lesart des Wortlauts: „über den fünften Tag nach Fälligkeit hinaus“ ist kein
+  einen Werktag (Lesart des Wortlauts: ‚über den fünften Tag nach Fälligkeit hinaus‘ ist kein
   Fristende, das § 108 Abs 3 BAO verschöbe; § 56 Abs 2 FinStrG verweist für „Fristen“ nur im
   verwaltungsbehördlichen Verfahren auf die BAO; kein Rechtssatz gefunden; die Säumnis nach § 217 BAO
   rechnet dagegen in Werktagen, siehe `BAO/Saeumnis.lean`). Belegt ist nur, dass sich der Fälligkeitstag selbst
@@ -113,19 +114,23 @@ Abfragen: `ris.py judikatur "FinStrG §33" --gericht Vwgh` (399 Treffer, die ers
   Entscheidung W233 1222337-4, nur Sachverhalt) nennen den Tag nur als Tatbild; zu Samstag, Sonntag, Feiertag
   oder § 108 Abs 3 BAO nichts. OGH (Justiz): keine Treffer; Rechtssätze zu BAO § 108 (VwGH Ra 2022/13/0035,
   Ra 2020/15/0124, Ra 2018/15/0038) betreffen Einbringung von Schriftsätzen. Zwei Websuchen ohne bindenden Fund.
-  Das Modell bleibt bei Kalendertagen (`fuenf_tage_grenze_wochenende`). Offen bleibt auch die Dreitagesfrist des § 211 Abs 2 BAO
+  Das Modell bleibt bei Kalendertagen (`fuenf_tage_grenze_wochenende`). Offen bleibt auch die Dreitagesfrist des § 211 Abs 2 BAO (`NOR40274683`)
   (Gutschrift „zwar verspätet, aber noch innerhalb von drei Tagen nach Ablauf der zur Entrichtung einer Abgabe
   zustehenden Frist“ bleibt „ohne Rechtsfolgen“), ob sie im Finanzstrafrecht neben der Fünf-Tage-Grenze wirkt.
 
 **Annahmen:** Alle Merkmale (Pflichtverletzung, Verkürzung bewirkt, unmittelbares Ansetzen, Schuldform) sind
-Eingaben; das Modell prüft nicht, ob eine Pflicht verletzt wurde. Es gibt genau eine Schuldform je Tat.
+Eingaben; das Modell prüft nicht, ob eine Pflicht verletzt wurde. Es gibt genau eine Schuldform je Tat. Es gilt das
+Recht seit 1. Jänner 2016: Davor strafte § 34 (`NOR40123219`) jede Fahrlässigkeit; für solche Taten gibt
+`FinStrG/Schuld.lean` keine `Schuldform` heraus, sondern `fahrlaessigAlt`, und beurteilt sie selbst.
 
 ## Nicht modelliert
 
 * Zu Unrecht erklärte Verluste (§ 33 Abs 1 zweite Alternative, Abs 3a), die Bewirkung nach § 33 Abs 3 lit c
   bis f und der Zeitpunkt der Vollendung im Einzelnen (nur `stand_bei_nichtabgabe`), Konsumtion (OGH
-  RS0086719), Konkurrenz mit Abgabenbetrug (§ 39, siehe `FinStrG/Strafrahmen.lean`), Beteiligung (§ 11),
-  Tatbestandsirrtum, Zurechnungsfähigkeit und Jugendliche (§ 7), Schmuggel und Hehlerei (§§ 35 bis 37).
+  RS0086719), Konkurrenz mit Abgabenbetrug (§ 39, siehe `FinStrG/Strafrahmen.lean`), Schmuggel und Hehlerei (§§ 35 bis 37).
+* Untauglicher Versuch und Rücktritt (§ 13 Abs 3, § 14) sowie Beteiligung (§§ 11, 12) stehen in
+  `FinStrG/Versuch.lean`, Irrtum, Alter und Zurechnungsfähigkeit (§§ 7, 9) in `FinStrG/Schuld.lean`. Das Ergebnis
+  `hinterziehungsversuch` heißt daher nur, dass ein Versuch vorliegt, nicht, dass er strafbar ist.
 * Beweisfragen: Vorsatz und grobe Fahrlässigkeit sind Wertungen, die im Verfahren festzustellen sind (VwGH
   Ra 2025/13/0112: anderes Beweismaß als im Abgabenverfahren).
 * Finanzordnungswidrigkeiten außer § 49 Abs 1 lit a (§ 49 Abs 1 lit b, §§ 49a bis 49e, 51 bis 51b nur im
@@ -214,7 +219,8 @@ inductive Grund where
 inductive Ergebnis where
   /-- § 33: vollendete Abgabenhinterziehung. -/
   | hinterziehung
-  /-- § 33 mit § 13: versuchte Abgabenhinterziehung. -/
+  /-- § 33 mit § 13 Abs 1 und 2: versuchte Abgabenhinterziehung; Untauglichkeit und Rücktritt sind nicht geprüft
+      (`FinStrG.Versuch.versuchStrafbar`). -/
   | hinterziehungsversuch
   /-- § 34: grob fahrlässige Abgabenverkürzung. -/
   | grobFahrlaessigeVerkuerzung
