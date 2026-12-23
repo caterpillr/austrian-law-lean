@@ -59,6 +59,8 @@ gesichtet. Nicht abgefragt: VwGH und VfGH.
 
 ## Befunde
 
+* § 75 Abs 2 nennt Vertretung durch ein Ärar- oder Landesorgan und Gemeindeverwaltung nebeneinander, ohne Vorrang;
+  `gerichtsstand75` nimmt das Organ (Lesart).
 * § 67 gilt für Personen ohne Wohnsitz und ohne gewöhnlichen Aufenthalt irgendwo; wer im Ausland wohnt, fällt nicht darunter
   (`jnWohnsitzImAuslandSchliesstAus`).
 
@@ -133,16 +135,32 @@ structure Wehrlage where
   /-- Bei Abs 3 Satz 2: Sprengel der Dienststelle, welche die Entsendung führt. -/
   dienststelle : Nat
 
-/-- § 68 Abs 1 und 3: Welcher Ort gilt als Wohnsitz? Für die Zeit ab dem 1. April 2009. `none`: nicht von § 68 erfasst oder vorher.
+/-- Ergebnis des § 68: der als Wohnsitz geltende Ort. -/
+inductive Wohnsitz68 where
+  | ort (sprengel : Nat)
+  /-- Von § 68 nicht erfasst. -/
+  | nichtErfasst
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 68 Abs 1 und 3: Welcher Ort gilt als Wohnsitz? Für die Zeit ab dem 1. April 2009; davor `offen` (Vorfassungen nicht
+modelliert). Lesart: Ob Satz 2 auch gilt, solange sich die entsandte Person im Inland befindet, sagt der Text nicht (anders als
+Satz 1 nennt er das Ausland nur bei der Entsendung); dann `offen`.
 @key p68/abs1
 @key p68/abs3/satz1
 @key p68/abs3/satz2 -/
-def wohnsitz68 (klage : Datum) (l : Wehrlage) : Option Nat :=
-  if Datum.lt klage ⟨2009, 4, 1⟩ then none
+def wohnsitz68 (klage : Datum) (l : Wehrlage) : Wohnsitz68 :=
+  if Datum.lt klage ⟨2009, 4, 1⟩ then .offen
   else match l.person with
-    | .soldat => some l.garnison
-    | .entsandterNichtSoldat => if l.imInland then none else some l.dienststelle
-    | .sonstige => none
+    | .soldat => .ort l.garnison
+    | .entsandterNichtSoldat => if l.imInland then .offen else .ort l.dienststelle
+    | .sonstige => .nichtErfasst
+
+/-- Bei der entsandten Person, die keine Soldatin ist, hängt die Antwort davon ab, wo sie sich befindet. -/
+theorem jnEntsandteImInlandOffen (g d : Nat) :
+    wohnsitz68 ⟨2026, 1, 1⟩ ⟨.entsandterNichtSoldat, true, g, d⟩ = .offen ∧
+      wohnsitz68 ⟨2026, 1, 1⟩ ⟨.entsandterNichtSoldat, false, g, d⟩ = .ort d := by
+  constructor <;> simp [wohnsitz68, Datum.lt]
 
 /-- § 68 Abs 2: Beim Wechsel der Garnison dauert der Gerichtsstand bis zum Eintreffen in der neuen Garnison fort.
 @key p68/abs2 -/
@@ -208,7 +226,9 @@ structure Verband where
   unterGemeindeverwaltung : Option Nat
 
 /-- § 75: Vorrang hat die allgemein verbindliche Festsetzung; dann bei Vertretung durch ein Ärar- oder Landesorgan oder bei
-Gemeindeverwaltung § 74 (Abs 2); sonst der Sitz, im Zweifel der Verwaltungsort (Abs 1).
+Gemeindeverwaltung § 74 (Abs 2); sonst der Sitz, im Zweifel der Verwaltungsort (Abs 1). Lesart: Treffen Vertretung durch ein
+Ärar- oder Landesorgan und Gemeindeverwaltung zusammen, zählt das Organ; der Text ordnet keinen Vorrang an
+(`jnAerarVorGemeinde`).
 @key p75/abs1/satz1
 @key p75/abs1/satz2
 @key p75/abs1/satz3
@@ -223,16 +243,20 @@ def gerichtsstand75 (v : Verband) : Anknuepfung :=
     | none, some g => gerichtsstandGemeinde g
     | none, none => .allgemein (v.sitz.getD v.verwaltung)
 
+/-- Lesart zu § 75 Abs 2: Trifft beides zu, gewinnt der Sitz des Organs, nicht der der Gemeindevorstehung. -/
+theorem jnAerarVorGemeinde (s : Option Nat) (w a g : Nat) :
+    gerichtsstand75 ⟨none, s, w, some a, some g⟩ = .allgemein a := rfl
+
 theorem jnSitzVorVerwaltung (s w : Nat) :
     gerichtsstand75 ⟨none, some s, w, none, none⟩ = .allgemein s := rfl
 
 theorem jnAllgemeinerGerichtsstandBeispiele :
     gerichtsstand67 ⟨false, some 1, some 2, true⟩ = .allgemein 1 ∧ gerichtsstand67 ⟨false, none, some 2, true⟩ = .besonderer 2 ∧
       gerichtsstand67 ⟨false, none, some 2, false⟩ = .keiner ∧ gerichtsstand67 ⟨false, none, none, true⟩ = .keiner ∧
-      wohnsitz68 ⟨2026, 1, 1⟩ ⟨.soldat, true, 3, 4⟩ = some 3 ∧ wohnsitz68 ⟨2009, 3, 31⟩ ⟨.soldat, true, 3, 4⟩ = none ∧
-      wohnsitz68 ⟨2009, 4, 1⟩ ⟨.entsandterNichtSoldat, false, 3, 4⟩ = some 4 ∧
-      wohnsitz68 ⟨2026, 1, 1⟩ ⟨.entsandterNichtSoldat, true, 3, 4⟩ = none ∧
-      wohnsitz68 ⟨2026, 1, 1⟩ ⟨.sonstige, false, 3, 4⟩ = none ∧ garnisonBeiWechsel 3 5 false = 3 ∧
+      wohnsitz68 ⟨2026, 1, 1⟩ ⟨.soldat, true, 3, 4⟩ = .ort 3 ∧ wohnsitz68 ⟨2009, 3, 31⟩ ⟨.soldat, true, 3, 4⟩ = .offen ∧
+      wohnsitz68 ⟨2009, 4, 1⟩ ⟨.entsandterNichtSoldat, false, 3, 4⟩ = .ort 4 ∧
+      wohnsitz68 ⟨2026, 1, 1⟩ ⟨.entsandterNichtSoldat, true, 3, 4⟩ = .offen ∧
+      wohnsitz68 ⟨2026, 1, 1⟩ ⟨.sonstige, false, 3, 4⟩ = .nichtErfasst ∧ garnisonBeiWechsel 3 5 false = 3 ∧
       garnisonBeiWechsel 3 5 true = 5 ∧ gerichtsstand69 ⟨true, true, some 7⟩ 9 = some 7 ∧
       gerichtsstand69 ⟨true, true, none⟩ 9 = some 9 ∧ gerichtsstand69 ⟨false, true, some 7⟩ 9 = none ∧
       gerichtsstand69 ⟨true, false, some 7⟩ 9 = none ∧ gerichtsstand71 true false (.einer 1) = some 1 ∧

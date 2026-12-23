@@ -213,3 +213,39 @@ Klasse 1: 3. Klasse 2: 10. Klasse 3: 1. Klasse 4: 7.
 21. K4 Fragen: Bezirksgericht und Auslandsvorbehalt fehlen.
 
 Urteil: **nach kleinem Fix**.
+
+## Erledigung
+
+Stand 23. Dezember 2026, nach dem Merge der Pakete 1 und 2. Alle 21 Befunde am Normtext bzw. Rechtssatztext geprüft; alle tragen.
+
+| Befund | Erledigung |
+|---|---|
+| 1 | `wertunabhaengigZugewiesen` wirkt nur auf die Zuständigkeitsgrenze; Testfall mit Senat und Besetzungsgrenze. RS0116856 mit dieser Reichweite beschrieben. |
+| 2 | § 77: Eingabe `ueberlassenAnZahlungsStatt` (RS0046596), Satz `jnUeberlassungBeendet`. |
+| 3 | `wahlNachLage` vereinigt beide Gruppen ohne Doppelte; Beispiel berichtigt. |
+| 4 | `inlandsgerichtsbarkeit76` nimmt `vorrang` und liefert `Gerichtsbarkeit` wie `InlaendischeGerichtsbarkeit` (statt `nichtGeregelt` nun `nichtNachDiesemAbsatz`); Satz `jnEheVorrangigesRecht`. |
+| 5 | `wertLiegenschaft` nimmt `ueberpruefungNachAbs1`; Spannung ‚Einschränkung‘ zu RS0109017. |
+| 6 | `gerichtsstandBetriebsstaette` mit Wohnsitz und Aufenthalt, Ergebnis `Ort87`. `offen` dort, wo die beiden Orte verschieden ausgehen, und wenn keiner angegeben ist; liegt die Betriebsstätte außerhalb beider, bleibt es bei ‚dort‘. |
+| 7 | `reallastRueckstand` verlangt die rückständige Reallastleistung. |
+| 8 | `gerichtsstandGut` mit Gebäuden und Stellung als Eigentümer, Nutznießer oder Pächter. |
+| 9 | `begehungsorte83c` rechnet Abs 3 aus Tatorten, Empfangsorten und Absendung aus dem Ausland. |
+| 10 | `vereinbarungZulaessig` nimmt `Unabdingbar` (Kuratorsache oder Vereinigungsstreit). |
+| 11 | § 77 antwortet `offen`, wenn das Verfahren nicht nach dem 31. Dezember 2004 erstmals anhängig wurde oder früher hätte eingeleitet werden können (Art. XXXII § 3 Abs 2 BGBl. I Nr. 112/2003, `NOR40047042`, in `stand/` eingetragen); Grenztage in `jnAltverfahrenOffen`. Ergebnis `Gericht77`. |
+| 12 | `wohnsitz68` liefert `Wohnsitz68`; Entsandte im Inland und Klagen vor dem 1. April 2009 `offen`, Lesart benannt. |
+| 13 | `streitgenossen83c` liefert `vor`, `nicht` oder `offen`. |
+| 14 | Satz ersetzt durch `jnSchadenNurAusDenGenanntenArten`; er behauptet nichts mehr zum Erfolgsort. |
+| 15 bis 19 | Text berichtigt; zu § 75 Abs 2 die Lesart mit Satz `jnAerarVorGemeinde`. |
+| 20 | RS0046569 enger, RS0046225 eingeordnet, RS0112136 als aufgegeben statt als Spannung. |
+| 21 | Antworten nennen das Bezirksgericht, bei der Scheidung den Auslandsvorbehalt; die Sätze decken beides. |
+
+Anschluss an Paket 2: `jnHandelssacheOhneRuecksichtAufDenWert`, `jnWettbewerbsstreitBeimUnternehmen`, `jnSchutzrechtGehtParagraph83cVor`.
+`Lage83c.streitNachParagraph51` bleibt Eingabe, weil `Handelssachen.erfuellt` auch für Ziffern wahr ist, die § 83c nicht nennt.
+
+Geänderte veröffentlichte Ergebnisse: keine (die Module sind neu), daher keine Zeile in CORRECTIONS.md.
+
+Mutation der geänderten und neuen Definitionen: 98 Mutanten, 82 gültig, 79 getötet, 3 überlebt, 16 ungültig. Die Überlebenden sind
+gleichwertig (Sitznummer in `vereinbarungZulaessig` wirkt nicht; `gerichtsstandAerarOderLand` und `gerichtsstandGemeinde` liefern
+für denselben Sitz dasselbe). Von Hand für `wahlNachLage`, `schadensGerichtsstaende` und den Vorrang in `gerichtsstand75`: alle
+getötet.
+
+Offen: Die Fassung des § 77 vor 2005 (`NOR12020859`) ist nicht modelliert. Kein Gate und kein Vollbau.

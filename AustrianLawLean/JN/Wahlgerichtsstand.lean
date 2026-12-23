@@ -72,13 +72,13 @@ angezeigte gesichtet. Nicht abgefragt: VwGH und VfGH.
 
 ## Nicht modelliert
 
-* Die §§ 88, 93 bis 103 (außer § 104 in `JN.Zustaendigkeit`).
+* § 88 Abs 2 (Faktura-Klausel); § 88 Abs 1 und § 104 stehen in `JN.Zustaendigkeit`. Die §§ 93 bis 103.
 * Ob ein Wechsel formgültig ist (WG) und ob die Klage eine Vertragsklage ist.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 86a bis 92a JN, OGH RS0046720, RS0046729, RS0127013 | `jnSchadenOrtDesVerhaltens`, `jnFrist87a`, `jnVorarlbergFeldkirch`
+-- Modultabelle: §§ 86a bis 92a JN, OGH RS0046720, RS0046729, RS0127013 | `jnSchadenNurAusDenGenanntenArten`, `jnFrist87a`, `jnVorarlbergFeldkirch`
 
 namespace AustrianLawLean.JN.Wahlgerichtsstand
 
@@ -113,14 +113,36 @@ theorem jnVorarlbergFeldkirch : gerichtsort86a true (some .vorarlberg) = some .f
 
 /-! ## § 87: Niederlassung und Betriebsstätte -/
 
-/-- § 87 Abs 1: Wer außerhalb des Sprengels seines Wohnsitzes eine Betriebsstätte hat, kann in Sachen seiner geschäftlichen oder
-beruflichen Tätigkeit auch dort geklagt werden. Zweigniederlassungen fallen unter Abs 2 (RS0046726).
+/-- Ergebnis eines besonderen Gerichtsstands nach § 87 Abs 1. -/
+inductive Ort87 where
+  | dort (sprengel : Nat)
+  | keiner
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 87 Abs 1: Wer außerhalb des Sprengels ‚seines Wohnsitzes oder seines gewöhnlichen Aufenthalts‘ eine Betriebsstätte hat, kann in
+Sachen seiner geschäftlichen oder beruflichen Tätigkeit auch dort geklagt werden. Liegt die Betriebsstätte in einem der beiden
+Sprengel, im anderen aber nicht, oder ist keiner von beiden angegeben, ist es `offen` (der Text sagt nicht, welcher zählt).
+Zweigniederlassungen fallen unter Abs 2 (RS0046726).
 @key p87/abs1 -/
-def gerichtsstandBetriebsstaette (betriebsstaetteSprengel : Option Nat) (wohnsitzSprengel : Nat)
-    (sachlichBezug : Bool) : Option Nat :=
+def gerichtsstandBetriebsstaette (betriebsstaetteSprengel wohnsitzSprengel aufenthaltSprengel : Option Nat)
+    (sachlichBezug : Bool) : Ort87 :=
   match betriebsstaetteSprengel with
-  | some s => if s ≠ wohnsitzSprengel && sachlichBezug then some s else none
-  | none => none
+  | none => .keiner
+  | some s =>
+    if !sachlichBezug then .keiner
+    else
+      let orte := [wohnsitzSprengel, aufenthaltSprengel].filterMap id
+      if orte.isEmpty then .offen
+      else if orte.all (· == s) then .keiner
+      else if orte.all (· != s) then .dort s
+      else .offen
+
+/-- Liegt die Betriebsstätte im Wohnsitzsprengel und der gewöhnliche Aufenthalt anderswo, entscheidet der Text nicht. -/
+theorem jnBetriebsstaetteZweiOrte :
+    gerichtsstandBetriebsstaette (some 1) (some 1) (some 2) true = .offen ∧
+      gerichtsstandBetriebsstaette (some 3) (some 1) (some 2) true = .dort 3 ∧
+      gerichtsstandBetriebsstaette (some 3) none (some 2) true = .dort 3 := by decide
 
 /-- § 87 Abs 2: Inhaber von Unternehmen mit besonderen Niederlassungen außerhalb des Sitzes können in Sachen, die sich auf diese
 Niederlassung beziehen (wirtschaftlicher Zusammenhang genügt, RS0116153), dort geklagt werden.
@@ -128,11 +150,13 @@ Niederlassung beziehen (wirtschaftlicher Zusammenhang genügt, RS0116153), dort 
 def gerichtsstandNiederlassung (niederlassungSprengel sitzSprengel : Nat) (bezugAufNiederlassung : Wertung) : Wertung :=
   if niederlassungSprengel = sitzSprengel then .nein else bezugAufNiederlassung
 
-/-- § 87 Abs 3: Wer ein Gut mit Wohn- oder Wirtschaftsgebäuden als Eigentümer, Nutznießer oder Pächter bewirtschaftet oder
-bewirtschaften lässt, kann in Sachen der Bewirtschaftung am Ort des Gutes geklagt werden.
+/-- § 87 Abs 3: Wer ein mit Wohn- oder Wirtschaftsgebäuden versehenes Gut als Eigentümer, Nutznießer oder Pächter bewirtschaftet oder
+durch Bestellte bewirtschaften lässt, kann in Sachen der Bewirtschaftung am Ort des Gutes geklagt werden.
 @key p87/abs3 -/
-def gerichtsstandGut (bewirtschaftetSelbstOderDurchBestellte bezugAufBewirtschaftung : Bool) (lageDesGutes : Nat) : Option Nat :=
-  if bewirtschaftetSelbstOderDurchBestellte && bezugAufBewirtschaftung then some lageDesGutes else none
+def gerichtsstandGut (gutMitGebaeuden eigentuemerNutzniesserOderPaechter bewirtschaftetSelbstOderDurchBestellte
+    bezugAufBewirtschaftung : Bool) (lageDesGutes : Nat) : Option Nat :=
+  if gutMitGebaeuden && eigentuemerNutzniesserOderPaechter && bewirtschaftetSelbstOderDurchBestellte && bezugAufBewirtschaftung
+  then some lageDesGutes else none
 
 /-! ## § 87a: Warenschulden unter Unternehmern -/
 
@@ -157,7 +181,8 @@ def klagefrist87a (letzteBestellung klage : Datum) : Wertung :=
   let ende := Datum.plusJahre letzteBestellung 2
   fristBis (Datum.folgetag ende) ende klage
 
-/-- § 87a: Kann am Ort der Niederlassung des Klägers geklagt werden? Verlangt die Voraussetzungen beider Sätze.
+/-- § 87a: Kann am Ort der Niederlassung des Klägers geklagt werden? Verlangt die Voraussetzungen beider Sätze. Die Feldnamen
+(‚Unternehmer‘) folgen dem Wortlaut für Klagen ab 2007; die Vorfassung sprach von ‚Kaufleuten‘ und ist nicht gesondert gerechnet.
 @key p87a/t1/satz1
 @key p87a/t1/satz2 -/
 def gerichtsstand87a (k : Warenklage) : Wertung :=
@@ -171,7 +196,8 @@ theorem jnFrist87a :
 
 /-! ## §§ 89 bis 92a -/
 
-/-- § 89: Aus einem Wechsel Verpflichtete können vom Inhaber bei dem Gericht des Zahlungsortes belangt werden.
+/-- § 89: Aus einem Wechsel Verpflichtete können vom Inhaber bei dem Gericht des Zahlungsortes belangt werden. Gegen Verbraucher
+beschränkt § 14 Abs 1 KSchG diesen Gerichtsstand (`KSchG.Gerichtsstand`); das prüft die Funktion nicht.
 @key p89/t1 -/
 def wechselGerichtsstand (klaegerInhaber beklagterAusWechselVerpflichtet : Bool) (zahlungsortSprengel : Nat) : Option Nat :=
   if klaegerInhaber && beklagterAusWechselVerpflichtet then some zahlungsortSprengel else none
@@ -202,7 +228,8 @@ def verbindungMitPfandklage (klagenPassenZusammen derselbeBeklagte : Bool) (geri
 
 /-- § 91 Abs 2: Rückstände aus einer Reallast können gegen den Besitzer des belasteten Grundstücks am Lageort eingeklagt werden.
 @key p91/abs2 -/
-def reallastRueckstand (gegenBesitzer : Bool) (lage : Nat) : Option Nat := if gegenBesitzer then some lage else none
+def reallastRueckstand (rueckstaendigeReallastleistung gegenBesitzer : Bool) (lage : Nat) : Option Nat :=
+  if rueckstaendigeReallastleistung && gegenBesitzer then some lage else none
 
 /-- § 91 Abs 3: Klagen über Verträge über die Übergabe der in § 560 ZPO genannten Sachen können auch ohne § 83 am Lageort erhoben werden
 (auch die Feststellung der Unwirksamkeit, RS0133212).
@@ -236,23 +263,29 @@ def schadensGerichtsstaende (schaden : Schadensart) (verhaltensSprengel : List N
   | .toetungOderVerletzung | .freiheitsberaubung | .sachbeschaedigung => verhaltensSprengel
   | .reinerVermoegensschaden | .sonstiger => []
 
-theorem jnSchadenOrtDesVerhaltens (l : List Nat) :
-    schadensGerichtsstaende .toetungOderVerletzung l = l ∧ schadensGerichtsstaende .reinerVermoegensschaden l = [] :=
+/-- § 92a nennt nur Tötung, Verletzung, Freiheitsberaubung und Sachbeschädigung: Ein reiner Vermögensschaden und jeder andere Schaden
+begründen den Gerichtsstand nicht (RS0046729). -/
+theorem jnSchadenNurAusDenGenanntenArten (l : List Nat) :
+    schadensGerichtsstaende .reinerVermoegensschaden l = [] ∧ schadensGerichtsstaende .sonstiger l = [] :=
   ⟨rfl, rfl⟩
 
 theorem jnWahlgerichtsstandBeispiele :
     gerichtsort86a true (some .wien) = some .wienErsterBezirk ∧
       gerichtsort86a true (some .tirol) = some (.landeshauptstadt .tirol) ∧ gerichtsort86a false (some .wien) = none ∧
-      gerichtsort86a true none = none ∧ gerichtsstandBetriebsstaette (some 2) 1 true = some 2 ∧
-      gerichtsstandBetriebsstaette (some 1) 1 true = none ∧ gerichtsstandBetriebsstaette (some 2) 1 false = none ∧
-      gerichtsstandBetriebsstaette none 1 true = none ∧ gerichtsstandNiederlassung 2 1 .ja = .ja ∧
-      gerichtsstandNiederlassung 1 1 .ja = .nein ∧ gerichtsstandGut true true 3 = some 3 ∧ gerichtsstandGut false true 3 = none ∧
-      gerichtsstandGut true false 3 = none ∧ wechselGerichtsstand true true 4 = some 4 ∧ wechselGerichtsstand false true 4 = none ∧
+      gerichtsort86a true none = none ∧ gerichtsstandBetriebsstaette (some 2) (some 1) none true = .dort 2 ∧
+      gerichtsstandBetriebsstaette (some 1) (some 1) (some 1) true = .keiner ∧
+      gerichtsstandBetriebsstaette (some 2) (some 1) none false = .keiner ∧
+      gerichtsstandBetriebsstaette none (some 1) none true = .keiner ∧
+      gerichtsstandBetriebsstaette (some 2) none none true = .offen ∧ gerichtsstandNiederlassung 2 1 .ja = .ja ∧
+      gerichtsstandNiederlassung 1 1 .ja = .nein ∧ gerichtsstandGut true true true true 3 = some 3 ∧ gerichtsstandGut false true true true 3 = none ∧
+      gerichtsstandGut true false true true 3 = none ∧ gerichtsstandGut true true false true 3 = none ∧
+      gerichtsstandGut true true true false 3 = none ∧ wechselGerichtsstand true true 4 = some 4 ∧ wechselGerichtsstand false true 4 = none ∧
       wechselGerichtsstand true false 4 = none ∧ schiffsGerichtsstaende .seefracht (some 1) none (some 2) none = [1, 2] ∧
       schiffsGerichtsstaende .schiffsmiete none (some 3) none (some 4) = [3, 4] ∧
       schiffsGerichtsstaende .binnenschifffahrtOderSonstige (some 1) none none none = [] ∧
       verbindungMitPfandklage true true 5 = some 5 ∧ verbindungMitPfandklage true false 5 = none ∧
-      verbindungMitPfandklage false true 5 = none ∧ reallastRueckstand true 6 = some 6 ∧ reallastRueckstand false 6 = none ∧
+      verbindungMitPfandklage false true 5 = none ∧ reallastRueckstand true true 6 = some 6 ∧ reallastRueckstand true false 6 = none ∧
+      reallastRueckstand false true 6 = none ∧
       uebergabeAnSprengelDerLage true 7 = some 7 ∧ uebergabeAnSprengelDerLage false 7 = none ∧
       besitzstoerungsort true false 8 = some 8 ∧ besitzstoerungsort true true 8 = none ∧ besitzstoerungsort false false 8 = none ∧
       schadensGerichtsstaende .freiheitsberaubung [1] = [1] ∧ schadensGerichtsstaende .sachbeschaedigung [1] = [1] ∧

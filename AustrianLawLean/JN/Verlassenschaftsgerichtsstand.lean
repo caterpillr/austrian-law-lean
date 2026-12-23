@@ -19,8 +19,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 **Seit wann und für wen.** § 77 Abs 1 und 2 in der heutigen Fassung gelten, wenn der Verstorbene am oder nach dem 17. August 2015
 gestorben ist (BGBl I Nr. 87/2015 Art 16). Für frühere Todesfälle gilt die Fassung vom 1. Jänner 2005 bis 16. August 2015
 (`NOR40046890`): Abs 1 ‚solange die Verlassenschaft nicht rechtskräftig eingeantwortet wurde‘, Abs 2 ‚auch nach Rechtskraft der
-Einantwortung‘. Verfahren, die schon vor 2005 anhängig wurden, und die noch ältere Fassung (`NOR12020859`, dort auch
-Erbrechtsklagen) sind nicht modelliert. § 78 steht seit 1898.
+Einantwortung‘. Diese Fassung gilt für Verlassenschaftsverfahren, die nach dem 31. Dezember 2004 erstmals bei Gericht oder beim
+Gerichtskommissär anhängig gemacht wurden, sofern sie nicht früher hätten eingeleitet werden können (Art. XXXII § 3 Abs 2
+BGBl I Nr. 112/2003, `NOR40047042`). Für die anderen Verfahren antwortet das Modell `offen`: die noch ältere Fassung
+(`NOR12020859`, dort auch Erbrechtsklagen) ist nicht modelliert. § 78 steht seit 1898.
 
 ## Rechtsprechung
 
@@ -29,8 +31,6 @@ Abgefragt am 23. Dezember 2026, Justiz: § 77 (15 Treffer, gesichtet), § 78 (0)
   RS0130006 (ein zulässig anhängig gemachter Rechtsstreit bleibt bei diesem Gericht, auch wenn währenddessen eingeantwortet wird),
   RS0129347 (Annexzuständigkeit; die internationale Zuständigkeit reicht nicht weiter als die für die Abhandlung), RS0046578 (Abs 2:
   Bezirksgericht des allgemeinen Gerichtsstands des Erblassers).
-
-## Spannungen
 
 ## Befunde
 
@@ -48,7 +48,7 @@ Abgefragt am 23. Dezember 2026, Justiz: § 77 (15 Treffer, gesichtet), § 78 (0)
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 77 und 78 JN, OGH RS0046596, RS0130006, RS0046578 | `jnEinantwortungNachNeuemRecht`, `jnErbteilungNachBeendigung`
+-- Modultabelle: §§ 77 und 78 JN, OGH RS0046596, RS0130006, RS0046578 | `jnEinantwortungNachNeuemRecht`, `jnUeberlassungBeendet`, `jnAltverfahrenOffen`
 
 namespace AustrianLawLean.JN.Verlassenschaftsgerichtsstand
 
@@ -71,27 +71,61 @@ structure Lage where
   beendet : Bool
   /-- Die Verlassenschaft wurde rechtskräftig eingeantwortet (Fassung bis 16. August 2015). -/
   eingeantwortet : Bool
+  /-- Das Verfahren wurde durch Überlassung an Zahlungs statt rechtskräftig beendet (RS0046596). -/
+  ueberlassenAnZahlungsStatt : Bool
+  /-- Tag, an dem das Verlassenschaftsverfahren erstmals bei Gericht oder beim Gerichtskommissär anhängig gemacht wurde. -/
+  anhaengigSeit : Datum
+  /-- Es hätte schon vor 2005 eingeleitet werden können. -/
+  vor2005Einleitbar : Bool
   /-- Sprengel des Gerichts, bei dem die Verlassenschaftsabhandlung anhängig ist oder war. -/
   verlassenschaftsgericht : Nat
 
-/-- § 77 Abs 1 und 2: Welches Gericht? `some`: das Verlassenschaftsgericht. `none`: § 77 begründet hier keinen Gerichtsstand. Der
-Todestag wählt die Fassung.
+/-- Ergebnis des § 77. -/
+inductive Gericht77 where
+  | verlassenschaftsgericht (sprengel : Nat)
+  /-- § 77 begründet hier keinen Gerichtsstand. -/
+  | keiner
+  /-- Für das Verfahren gilt eine nicht modellierte ältere Fassung. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Gilt die Fassung seit 2005 (Art. XXXII § 3 Abs 2 BGBl I Nr. 112/2003)? -/
+def fassungSeit2005 (l : Lage) : Bool := Datum.lt ⟨2004, 12, 31⟩ l.anhaengigSeit && !l.vor2005Einleitbar
+
+/-- § 77 Abs 1 und 2: Welches Gericht? Der Todestag wählt zwischen Einantwortung und Beendigung; eine Überlassung an Zahlungs statt
+beendet das Verfahren ebenso (RS0046596). `offen`: für das Verfahren gilt die nicht modellierte Fassung vor 2005.
 @key p77/abs1
 @key p77/abs2 -/
-def gerichtsstand77 (l : Lage) : Option Nat :=
-  let abgeschlossen := if Datum.lt l.tod ⟨2015, 8, 17⟩ then l.eingeantwortet else l.beendet
+def gerichtsstand77 (l : Lage) : Gericht77 :=
+  let abgeschlossen := l.ueberlassenAnZahlungsStatt || (if Datum.lt l.tod ⟨2015, 8, 17⟩ then l.eingeantwortet else l.beendet)
   match l.anspruch with
-  | .vermaechtnisOderVerfuegung | .glaeubiger => if abgeschlossen then none else some l.verlassenschaftsgericht
-  | .erbteilung => some l.verlassenschaftsgericht
-  | .sonstige => none
+  | .sonstige => .keiner
+  | .vermaechtnisOderVerfuegung | .glaeubiger =>
+    if !fassungSeit2005 l then .offen
+    else if abgeschlossen then .keiner else .verlassenschaftsgericht l.verlassenschaftsgericht
+  | .erbteilung => if fassungSeit2005 l then .verlassenschaftsgericht l.verlassenschaftsgericht else .offen
 
-theorem jnErbteilungNachBeendigung (tod : Datum) (b e : Bool) (g : Nat) :
-    gerichtsstand77 ⟨tod, .erbteilung, b, e, g⟩ = some g := rfl
+theorem jnErbteilungNachBeendigung (tod seit : Datum) (b e u : Bool) (g : Nat) (h : Datum.lt ⟨2004, 12, 31⟩ seit = true) :
+    gerichtsstand77 ⟨tod, .erbteilung, b, e, u, seit, false, g⟩ = .verlassenschaftsgericht g := by
+  simp [gerichtsstand77, fassungSeit2005, h]
 
 theorem jnEinantwortungNachNeuemRecht (g : Nat) :
-    gerichtsstand77 ⟨⟨2015, 8, 17⟩, .glaeubiger, false, true, g⟩ = some g ∧
-      gerichtsstand77 ⟨⟨2015, 8, 16⟩, .glaeubiger, false, true, g⟩ = none := by
-  constructor <;> simp [gerichtsstand77, Datum.lt]
+    gerichtsstand77 ⟨⟨2015, 8, 17⟩, .glaeubiger, false, true, false, ⟨2015, 9, 1⟩, false, g⟩ = .verlassenschaftsgericht g ∧
+      gerichtsstand77 ⟨⟨2015, 8, 16⟩, .glaeubiger, false, true, false, ⟨2015, 9, 1⟩, false, g⟩ = .keiner := by
+  constructor <;> simp [gerichtsstand77, fassungSeit2005, Datum.lt]
+
+/-- Die Überlassung an Zahlungs statt beendet den Gerichtsstand des Abs 1, auch ohne Einantwortung (RS0046596). -/
+theorem jnUeberlassungBeendet (g : Nat) :
+    gerichtsstand77 ⟨⟨2010, 1, 1⟩, .glaeubiger, false, false, true, ⟨2010, 2, 1⟩, false, g⟩ = .keiner ∧
+      gerichtsstand77 ⟨⟨2010, 1, 1⟩, .glaeubiger, false, false, false, ⟨2010, 2, 1⟩, false, g⟩ = .verlassenschaftsgericht g := by
+  constructor <;> simp [gerichtsstand77, fassungSeit2005, Datum.lt]
+
+/-- Ein bis 31. Dezember 2004 anhängiges Verfahren beantwortet das Modell nicht, eines ab 1. Jänner 2005 schon. -/
+theorem jnAltverfahrenOffen (g : Nat) :
+    gerichtsstand77 ⟨⟨2004, 6, 1⟩, .glaeubiger, false, false, false, ⟨2004, 12, 31⟩, false, g⟩ = .offen ∧
+      gerichtsstand77 ⟨⟨2004, 6, 1⟩, .glaeubiger, false, false, false, ⟨2005, 1, 1⟩, false, g⟩ = .verlassenschaftsgericht g ∧
+      gerichtsstand77 ⟨⟨2004, 6, 1⟩, .glaeubiger, false, false, false, ⟨2005, 1, 1⟩, true, g⟩ = .offen := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [gerichtsstand77, fassungSeit2005, Datum.lt]
 
 /-- § 78 Abs 1: Die dem Gerichtshof zugewiesenen Klagen in Fideikommissangelegenheiten gehören vor den Gerichtshof, der die
 nichtstreitige Gerichtsbarkeit über das Fideikommiss in erster Instanz ausübt.
@@ -109,10 +143,14 @@ def gerichtsstandLehen (nachParagraph77 : Option Nat) (landesfuerstlich lehenshe
   | none => if landesfuerstlich && lehensherrNimmtTeil then sitzLehenstube else lageDesLehens
 
 theorem jnVerlassenschaftBeispiele :
-    gerichtsstand77 ⟨⟨2020, 1, 1⟩, .vermaechtnisOderVerfuegung, true, false, 1⟩ = none ∧
-      gerichtsstand77 ⟨⟨2020, 1, 1⟩, .vermaechtnisOderVerfuegung, false, false, 1⟩ = some 1 ∧
-      gerichtsstand77 ⟨⟨2010, 1, 1⟩, .vermaechtnisOderVerfuegung, true, false, 1⟩ = some 1 ∧
-      gerichtsstand77 ⟨⟨2020, 1, 1⟩, .sonstige, false, false, 1⟩ = none ∧
+    gerichtsstand77 ⟨⟨2020, 1, 1⟩, .vermaechtnisOderVerfuegung, true, false, false, ⟨2020, 2, 1⟩, false, 1⟩ = .keiner ∧
+      gerichtsstand77 ⟨⟨2020, 1, 1⟩, .vermaechtnisOderVerfuegung, false, false, false, ⟨2020, 2, 1⟩, false, 1⟩
+        = .verlassenschaftsgericht 1 ∧
+      gerichtsstand77 ⟨⟨2020, 1, 1⟩, .glaeubiger, false, false, true, ⟨2020, 2, 1⟩, false, 1⟩ = .keiner ∧
+      gerichtsstand77 ⟨⟨2010, 1, 1⟩, .vermaechtnisOderVerfuegung, true, false, false, ⟨2010, 2, 1⟩, false, 1⟩
+        = .verlassenschaftsgericht 1 ∧
+      gerichtsstand77 ⟨⟨2020, 1, 1⟩, .sonstige, false, false, false, ⟨2020, 2, 1⟩, false, 1⟩ = .keiner ∧
+      gerichtsstand77 ⟨⟨2000, 1, 1⟩, .erbteilung, false, false, false, ⟨2000, 2, 1⟩, false, 1⟩ = .offen ∧
       gerichtsstandFideikommiss 3 = 3 ∧ gerichtsstandLehen (some 1) true true 2 3 = 1 ∧
       gerichtsstandLehen none true true 2 3 = 2 ∧ gerichtsstandLehen none true false 2 3 = 3 ∧
       gerichtsstandLehen none false true 2 3 = 3 := by decide
