@@ -674,4 +674,116 @@ example : ort .zellenEinbringen .dritte = .nurZugelasseneKrankenanstalt ∧
     ort .vereinigungAusserhalb .desPaares = .nurZugelasseneKrankenanstalt :=
   ⟨dritte_nur_krankenanstalt _, ivf_nur_krankenanstalt _⟩
 
+/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948) -/
+
+/-- Ist keine der vier Wertungen der Lage offen, ändert keine Verfeinerung die Lage
+    (`Grundlagen.WertungSchnittstelle.EntschiedenMaximal`). -/
+theorem lage_entschiedenMaximal : Grundlagen.WertungSchnittstelle.EntschiedenMaximal Lage := by
+  refine ⟨fun l => ?_, fun l l' hl h => ?_⟩
+  · exact ⟨_, _, _, _, rfl, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _,
+      Wertung.verfeinert_refl _⟩
+  obtain ⟨p, a, i, e, rfl, hp, ha, hi, he⟩ := h
+  obtain ⟨dp, da, di, de⟩ := hl
+  obtain rfl := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ dp hp
+  obtain rfl := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ da ha
+  obtain rfl := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ di hi
+  obtain rfl := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ de he
+  rfl
+
+/-- Die Umkehrung dazu: Entschieden ist `Lage` genau dann, wenn keine Verfeinerung etwas ändert. Damit ist
+    `Entschieden` nach beiden Seiten festgelegt. -/
+theorem lage_entschieden_gdw (x : Lage) :
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden x ↔ ∀ y, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert x y → y = x := by
+  refine ⟨fun h y hy => lage_entschiedenMaximal.2 x y h hy, fun h => ?_⟩
+  have ne : ∀ {w : Wertung}, Grundlagen.WertungSchnittstelle.entscheideWertung w .ja = w → w ≠ .offen := by
+    intro w hw ho; subst ho; exact absurd hw (by decide)
+  have he := h (x.mitWertungen (Grundlagen.WertungSchnittstelle.entscheideWertung x.zweckZulaessigePid .ja) (Grundlagen.WertungSchnittstelle.entscheideWertung x.andereBehandlungenErfolglos .ja)
+      (Grundlagen.WertungSchnittstelle.entscheideWertung x.infektionsgefahr .ja) (Grundlagen.WertungSchnittstelle.entscheideWertung x.z3EntsprechendFuerEhe .ja))
+    ⟨_, _, _, _, rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩
+  exact ⟨ne (congrArg Lage.zweckZulaessigePid he), ne (congrArg Lage.andereBehandlungenErfolglos he),
+    ne (congrArg Lage.infektionsgefahr he), ne (congrArg Lage.z3EntsprechendFuerEhe he)⟩
+
+/-- Sind die vier Wertungen der Lage entschieden, ist auch die Zulässigkeit nach `pruefen` nicht offen. -/
+theorem pruefen_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig pruefen :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig lage_entschiedenMaximal.2 pruefen_monoton_exakt.2
+
+/-- Nicht-Leerheit: Eine Lage mit vier entschiedenen Wertungen. -/
+example : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+    ({ beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true, zweckZulaessigePid := .nein,
+       andereBehandlungenErfolglos := .ja, infektionsgefahr := .nein, z3EntsprechendFuerEhe := .nein } : Lage) :=
+  ⟨by decide, by decide, by decide, by decide⟩
+
+/-- Anwendung: An entschiedenen Daten ändert keine Verfeinerung etwas. -/
+example (y : Lage) (h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert
+    ({
+       beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true, zweckZulaessigePid := .nein,
+       andereBehandlungenErfolglos := .ja, infektionsgefahr := .nein, z3EntsprechendFuerEhe := .nein } : Lage) y) :
+    y = ({
+       beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true, zweckZulaessigePid := .nein,
+       andereBehandlungenErfolglos := .ja, infektionsgefahr := .nein, z3EntsprechendFuerEhe := .nein } : Lage) :=
+  (lage_entschieden_gdw _).1 ⟨by decide, by decide, by decide, by decide⟩ y h
+
+/-- Anwendung: Für entschiedene Daten ist das Ergebnis entschieden. -/
+example : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (pruefen
+    ({
+       beziehung := .ehe, paarung := .frauUndMann, beziehungAufrecht := true, zweckZulaessigePid := .nein,
+       andereBehandlungenErfolglos := .ja, infektionsgefahr := .nein, z3EntsprechendFuerEhe := .nein } : Lage)) :=
+  pruefen_vollstaendig _ ⟨by decide, by decide, by decide, by decide⟩
+
+/-- Ist keine der drei Wertungen der Lage zur Präimplantationsdiagnostik offen, ändert keine Verfeinerung die Lage. -/
+theorem pidLage_entschiedenMaximal : Grundlagen.WertungSchnittstelle.EntschiedenMaximal PidLage := by
+  refine ⟨fun l => ?_, fun l l' hl h => ?_⟩
+  · exact ⟨_, _, _, rfl, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _⟩
+  obtain ⟨a, b, c, rfl, ha, hb, hc⟩ := h
+  obtain ⟨da, db, dc⟩ := hl
+  obtain rfl := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ da ha
+  obtain rfl := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ db hb
+  obtain rfl := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ dc hc
+  rfl
+
+/-- Die Umkehrung dazu: Entschieden ist `PidLage` genau dann, wenn keine Verfeinerung etwas ändert. Damit ist
+    `Entschieden` nach beiden Seiten festgelegt. -/
+theorem pidLage_entschieden_gdw (x : PidLage) :
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden x ↔ ∀ y, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert x y → y = x := by
+  refine ⟨fun h y hy => pidLage_entschiedenMaximal.2 x y h hy, fun h => ?_⟩
+  have ne : ∀ {w : Wertung}, Grundlagen.WertungSchnittstelle.entscheideWertung w .ja = w → w ≠ .offen := by
+    intro w hw ho; subst ho; exact absurd hw (by decide)
+  have he := h (x.mitWertungen (Grundlagen.WertungSchnittstelle.entscheideWertung x.genetischeUrsacheAnzunehmen .ja) (Grundlagen.WertungSchnittstelle.entscheideWertung x.genetischeUrsacheWahrscheinlich .ja)
+      (Grundlagen.WertungSchnittstelle.entscheideWertung x.ernsteGefahr .ja))
+    ⟨_, _, _, rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩
+  exact ⟨ne (congrArg PidLage.genetischeUrsacheAnzunehmen he), ne (congrArg PidLage.genetischeUrsacheWahrscheinlich he),
+    ne (congrArg PidLage.ernsteGefahr he)⟩
+
+/-- Sind die drei Wertungen entschieden, ist auch das Ergebnis von `pid` nicht offen. -/
+theorem pid_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig pid :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig pidLage_entschiedenMaximal.2 pid_monoton_exakt.2
+
+/-- Nicht-Leerheit: Eine Lage zur Präimplantationsdiagnostik mit drei entschiedenen Wertungen. -/
+example : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden
+    ({ uebertragungenOhneSchwangerschaft := 3, fehlOderTotgeburten := 0, genetischeUrsacheAnzunehmen := .ja,
+       genetischeUrsacheWahrscheinlich := .nein, ernsteGefahr := .nein } : PidLage) :=
+  ⟨by decide, by decide, by decide⟩
+
+/-- Anwendung: An entschiedenen Daten ändert keine Verfeinerung etwas. -/
+example (y : PidLage) (h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert
+    ({
+       uebertragungenOhneSchwangerschaft := 3, fehlOderTotgeburten := 0, genetischeUrsacheAnzunehmen := .ja,
+       genetischeUrsacheWahrscheinlich := .nein, ernsteGefahr := .nein } : PidLage) y) :
+    y = ({
+       uebertragungenOhneSchwangerschaft := 3, fehlOderTotgeburten := 0, genetischeUrsacheAnzunehmen := .ja,
+       genetischeUrsacheWahrscheinlich := .nein, ernsteGefahr := .nein } : PidLage) :=
+  (pidLage_entschieden_gdw _).1 ⟨by decide, by decide, by decide⟩ y h
+
+/-- Anwendung: Für entschiedene Daten ist das Ergebnis entschieden. -/
+example : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (pid
+    ({
+       uebertragungenOhneSchwangerschaft := 3, fehlOderTotgeburten := 0, genetischeUrsacheAnzunehmen := .ja,
+       genetischeUrsacheWahrscheinlich := .nein, ernsteGefahr := .nein } : PidLage)) :=
+  pid_vollstaendig _ ⟨by decide, by decide, by decide⟩
+
 end AustrianLawLean.FMedG.Zulaessigkeit

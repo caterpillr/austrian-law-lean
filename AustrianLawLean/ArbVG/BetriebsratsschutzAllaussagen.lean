@@ -44,6 +44,10 @@ sagt nichts darüber, ob das Gesetz die Frist so zählt.
 * **Die Klausel des § 120 Abs 1 Satz 3 trifft nur Z 3 und Z 4 je im ersten Satzteil und Z 5 des § 122 Abs 1 (neben § 121 Z 3; `klausel_beruehrt_straftat_nicht`, `klausel_beruehrt_irrtum_nicht`, `klausel_beruehrt_vorteile_nebengeschaeft_nicht`, `klausel_wirkt_bei_z3_z4_z5`):** Bei einer Straftat nach Z 2 und bei Irrtum nach Z 1 ändert sie nichts;
   das folgt aus dem Wortlaut (die Klausel nennt „Z 3 erster Satzteil, Z 4 erster Satzteil und Z 5“), keine Rechtsprechung dazu gelesen.
 
+**Entschiedene Eingaben (Schnittstelle, Issue #948):** `Entschieden` heißt bei beiden Sachverhalten, dass keine Verfeinerung etwas ändert
+(`kuendigung121_entschieden_gdw`, `entlassung122_entschieden_gdw`); dann ist auch die Voraussetzung entschieden (`voraussetzung121_vollstaendig`,
+`voraussetzung122_vollstaendig`). Das sind Aussagen über das Modell, nicht über das Recht.
+
 **Nicht bewiesen:** Exaktheit des Offen-Ausgangs (`WertungSchnittstelle.Exakt`) von `voraussetzung121` und `voraussetzung122`. Bei § 121 kommt jede Wertung nur einmal vor (read-once); der
 Beweis über `einmalig_exakt` brauchte eine Übersetzung der Struktur in einen `Ausdruck` und ist hier nicht geführt. Bei § 122 kommt die Mandatsschutzklausel dreimal vor; `einmalig_exakt` gilt dort nicht.
 
@@ -485,5 +489,151 @@ open Grundlagen.WertungSchnittstelle in
 theorem voraussetzung122_bestimmt_bleibt (a b : Entlassung122) (h : Verfeinerbar.Verfeinert a b)
     (he : Verfeinerbar.Entschieden (voraussetzung122 a)) : voraussetzung122 b = voraussetzung122 a :=
   Monoton.bestimmt_bleibt (Verfeinerbar.flach_maximal GerichtsVoraussetzung.offen) voraussetzung122_monoton h he
+
+/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948) -/
+
+open Grundlagen.WertungSchnittstelle in
+/-- Ist keine der acht Wertungen zur Kündigung offen, ändert keine Verfeinerung den Sachverhalt (§ 121 ArbVG). -/
+theorem kuendigung121_entschiedenMaximal : EntschiedenMaximal Kuendigung121 := by
+  refine ⟨fun x => ?_, fun x y hx hxy => ?_⟩
+  · exact ⟨Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _⟩
+  obtain ⟨x0, x1, x2, x3, x4, x5, x6, x7⟩ := x
+  obtain ⟨y0, y1, y2, y3, y4, y5, y6, y7⟩ := y
+  obtain ⟨d0, d1, d2, d3, d4, d5, d6, d7⟩ := hx
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7⟩ := hxy
+  obtain rfl : y0 = x0 := wertung_maximal.2 _ _ d0 h0
+  obtain rfl : y1 = x1 := wertung_maximal.2 _ _ d1 h1
+  obtain rfl : y2 = x2 := wertung_maximal.2 _ _ d2 h2
+  obtain rfl : y3 = x3 := wertung_maximal.2 _ _ d3 h3
+  obtain rfl : y4 = x4 := wertung_maximal.2 _ _ d4 h4
+  obtain rfl : y5 = x5 := wertung_maximal.2 _ _ d5 h5
+  obtain rfl : y6 = x6 := wertung_maximal.2 _ _ d6 h6
+  obtain rfl : y7 = x7 := wertung_maximal.2 _ _ d7 h7
+  rfl
+
+open Grundlagen.WertungSchnittstelle in
+/-- Die Umkehrung dazu: Entschieden ist `Kuendigung121` genau dann, wenn keine Verfeinerung etwas ändert. Damit ist
+    `Entschieden` nach beiden Seiten festgelegt. -/
+theorem kuendigung121_entschieden_gdw (x : Kuendigung121) :
+    Verfeinerbar.Entschieden x ↔ ∀ y, Verfeinerbar.Verfeinert x y → y = x := by
+  refine ⟨fun h y hy => kuendigung121_entschiedenMaximal.2 x y h hy, fun h => ?_⟩
+  have ne : ∀ {w : Wertung}, entscheideWertung w .ja = w → w ≠ .offen := by
+    intro w hw ho; subst ho; exact absurd hw (by decide)
+  have he := h ⟨(entscheideWertung x.einstellungOderEinschraenkung .ja),
+      (entscheideWertung x.nachweisKeineWeiterbeschaeftigung .ja), (entscheideWertung x.arbeitsunfaehig .ja),
+      (entscheideWertung x.wiederherstellungAbsehbar .ja),
+      (entscheideWertung x.weiterbeschaeftigungZumutbarKrank .ja), (entscheideWertung x.beharrlich .ja),
+      (entscheideWertung x.unzumutbarDisziplin .ja), (entscheideWertung x.mandatsklausel .ja)⟩
+    ⟨entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _,
+      entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _,
+      entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _⟩
+  exact ⟨ne (congrArg Kuendigung121.einstellungOderEinschraenkung he),
+    ne (congrArg Kuendigung121.nachweisKeineWeiterbeschaeftigung he), ne (congrArg Kuendigung121.arbeitsunfaehig he),
+    ne (congrArg Kuendigung121.wiederherstellungAbsehbar he),
+    ne (congrArg Kuendigung121.weiterbeschaeftigungZumutbarKrank he), ne (congrArg Kuendigung121.beharrlich he),
+    ne (congrArg Kuendigung121.unzumutbarDisziplin he), ne (congrArg Kuendigung121.mandatsklausel he)⟩
+
+open Grundlagen.WertungSchnittstelle in
+/-- Sind alle acht Wertungen entschieden, ist auch die Voraussetzung nach § 121 nicht offen. -/
+theorem voraussetzung121_vollstaendig : Vollstaendig voraussetzung121 := by
+  have hu : ∀ {v w : Wertung}, v ≠ .offen → w ≠ .offen → und v w ≠ .offen :=
+    fun hv hw => und_vollstaendig (_, _) ⟨hv, hw⟩
+  have ho : ∀ {v w : Wertung}, v ≠ .offen → w ≠ .offen → oder v w ≠ .offen :=
+    fun hv hw => oder_vollstaendig (_, _) ⟨hv, hw⟩
+  have hn : ∀ {v : Wertung}, v ≠ .offen → nicht v ≠ .offen := fun hv => nicht_vollstaendig _ hv
+  have hg : ∀ {v : Wertung}, v ≠ .offen → voraussetzungAus v ≠ .offen := by
+    intro v hv; cases v <;> first | exact absurd rfl hv | decide
+  rintro ⟨x0, x1, x2, x3, x4, x5, x6, x7⟩ ⟨d0, d1, d2, d3, d4, d5, d6, d7⟩
+  exact hg (ho (hu d0 d1) (ho (hu d2 (hu (hn d3) (hn d4))) (hu d5 (hu d6 (hn d7)))))
+
+open Grundlagen.WertungSchnittstelle in
+/-- Nicht-Leerheit: Ein Sachverhalt, in dem jede Wertung verneint ist, ist entschieden. -/
+example : Verfeinerbar.Entschieden (⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ : Kuendigung121) :=
+  ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+
+open Grundlagen.WertungSchnittstelle in
+/-- Anwendung: An entschiedenen Daten ändert keine Verfeinerung etwas. -/
+example (y : Kuendigung121) (h : Verfeinerbar.Verfeinert
+    (⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ : Kuendigung121) y) :
+    y = (⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ : Kuendigung121) :=
+  (kuendigung121_entschieden_gdw _).1 ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩ y h
+
+open Grundlagen.WertungSchnittstelle in
+/-- Anwendung: Für entschiedene Daten ist das Ergebnis entschieden. -/
+example : Verfeinerbar.Entschieden (voraussetzung121
+    (⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ : Kuendigung121)) :=
+  voraussetzung121_vollstaendig _ ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+
+open Grundlagen.WertungSchnittstelle in
+/-- Ist keine der neun Wertungen zur Entlassung offen, ändert keine Verfeinerung den Sachverhalt (§ 122 ArbVG). -/
+theorem entlassung122_entschiedenMaximal : EntschiedenMaximal Entlassung122 := by
+  refine ⟨fun x => ?_, fun x y hx hxy => ?_⟩
+  · exact ⟨Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _⟩
+  obtain ⟨x0, x1, x2, x3, x4, x5, x6, x7, x8⟩ := x
+  obtain ⟨y0, y1, y2, y3, y4, y5, y6, y7, y8⟩ := y
+  obtain ⟨d0, d1, d2, d3, d4, d5, d6, d7, d8⟩ := hx
+  obtain ⟨h0, h1, h2, h3, h4, h5, h6, h7, h8⟩ := hxy
+  obtain rfl : y0 = x0 := wertung_maximal.2 _ _ d0 h0
+  obtain rfl : y1 = x1 := wertung_maximal.2 _ _ d1 h1
+  obtain rfl : y2 = x2 := wertung_maximal.2 _ _ d2 h2
+  obtain rfl : y3 = x3 := wertung_maximal.2 _ _ d3 h3
+  obtain rfl : y4 = x4 := wertung_maximal.2 _ _ d4 h4
+  obtain rfl : y5 = x5 := wertung_maximal.2 _ _ d5 h5
+  obtain rfl : y6 = x6 := wertung_maximal.2 _ _ d6 h6
+  obtain rfl : y7 = x7 := wertung_maximal.2 _ _ d7 h7
+  obtain rfl : y8 = x8 := wertung_maximal.2 _ _ d8 h8
+  rfl
+
+open Grundlagen.WertungSchnittstelle in
+/-- Die Umkehrung dazu: Entschieden ist `Entlassung122` genau dann, wenn keine Verfeinerung etwas ändert. Damit ist
+    `Entschieden` nach beiden Seiten festgelegt. -/
+theorem entlassung122_entschieden_gdw (x : Entlassung122) :
+    Verfeinerbar.Entschieden x ↔ ∀ y, Verfeinerbar.Verfeinert x y → y = x := by
+  refine ⟨fun h y hy => entlassung122_entschiedenMaximal.2 x y h hy, fun h => ?_⟩
+  have ne : ∀ {w : Wertung}, entscheideWertung w .ja = w → w ≠ .offen := by
+    intro w hw ho; subst ho; exact absurd hw (by decide)
+  have he := h ⟨(entscheideWertung x.irrtum .ja), (entscheideWertung x.straftat .ja), (entscheideWertung x.untreue .ja),
+      (entscheideWertung x.vorteile .ja), (entscheideWertung x.geheimnisverrat .ja),
+      (entscheideWertung x.nebengeschaeft .ja), (entscheideWertung x.taetlichkeit .ja),
+      (entscheideWertung x.mandatsklausel .ja), (entscheideWertung x.weiterbeschaeftigungZumutbar .ja)⟩
+    ⟨entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _,
+      entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _,
+      entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _, entscheideWertung_verfeinert _ _⟩
+  exact ⟨ne (congrArg Entlassung122.irrtum he), ne (congrArg Entlassung122.straftat he),
+    ne (congrArg Entlassung122.untreue he), ne (congrArg Entlassung122.vorteile he),
+    ne (congrArg Entlassung122.geheimnisverrat he), ne (congrArg Entlassung122.nebengeschaeft he),
+    ne (congrArg Entlassung122.taetlichkeit he), ne (congrArg Entlassung122.mandatsklausel he),
+    ne (congrArg Entlassung122.weiterbeschaeftigungZumutbar he)⟩
+
+open Grundlagen.WertungSchnittstelle in
+/-- Sind alle neun Wertungen entschieden, ist auch die Voraussetzung nach § 122 nicht offen. -/
+theorem voraussetzung122_vollstaendig : Vollstaendig voraussetzung122 := by
+  have hu : ∀ {v w : Wertung}, v ≠ .offen → w ≠ .offen → und v w ≠ .offen :=
+    fun hv hw => und_vollstaendig (_, _) ⟨hv, hw⟩
+  have ho : ∀ {v w : Wertung}, v ≠ .offen → w ≠ .offen → oder v w ≠ .offen :=
+    fun hv hw => oder_vollstaendig (_, _) ⟨hv, hw⟩
+  have hn : ∀ {v : Wertung}, v ≠ .offen → nicht v ≠ .offen := fun hv => nicht_vollstaendig _ hv
+  have hg : ∀ {v : Wertung}, v ≠ .offen → voraussetzungAus v ≠ .offen := by
+    intro v hv; cases v <;> first | exact absurd rfl hv | decide
+  rintro ⟨x0, x1, x2, x3, x4, x5, x6, x7, x8⟩ ⟨d0, d1, d2, d3, d4, d5, d6, d7, d8⟩
+  exact hg (hu (ho d0 (ho d1 (ho (hu d2 (hn d7)) (ho d3 (ho (hu d4 (hn d7)) (ho d5 (hu d6 (hn d7)))))))) (hn d8))
+
+open Grundlagen.WertungSchnittstelle in
+/-- Nicht-Leerheit: Ein Sachverhalt, in dem jede Wertung verneint ist, ist entschieden. -/
+example : Verfeinerbar.Entschieden (⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ : Entlassung122) :=
+  ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
+
+open Grundlagen.WertungSchnittstelle in
+/-- Anwendung: An entschiedenen Daten ändert keine Verfeinerung etwas. -/
+example (y : Entlassung122) (h : Verfeinerbar.Verfeinert
+    (⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ : Entlassung122) y) :
+    y = (⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ : Entlassung122) :=
+  (entlassung122_entschieden_gdw _).1 ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩ y h
+
+open Grundlagen.WertungSchnittstelle in
+/-- Anwendung: Für entschiedene Daten ist das Ergebnis entschieden. -/
+example : Verfeinerbar.Entschieden (voraussetzung122
+    (⟨.nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein, .nein⟩ : Entlassung122)) :=
+  voraussetzung122_vollstaendig _ ⟨by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide, by decide⟩
 
 end AustrianLawLean.ArbVG.BetriebsratsschutzAllaussagen
