@@ -91,8 +91,9 @@ open KSchG.Heimvertrag in
 /-- **Frage:** Mein Vater stört den Heimbetrieb schwer. Das Heim hat ihn ermahnt und mit ihm gesprochen, aber keine
     zumutbare Behandlung organisiert. Darf es trotzdem kündigen?
     **Antwort:** Nein, unter der Annahme, dass die Behandlung dem Heim zumutbar war: Der OGH (7 Ob 102/16z, nach
-    ErläutRV 202 BlgNR XXII. GP) verlangt, dass der Träger alle ihm zumutbaren Maßnahmen ergriffen hat, im Allgemeinen auch eine
-    medizinische, psychotherapeutische oder psychologische Behandlung. -/
+    ErläutRV 202 BlgNR XXII. GP) verlangt, dass der Träger alle ihm zumutbaren Maßnahmen ergriffen hat. Dass er im Allgemeinen
+    auch für eine entsprechende medizinische, psychotherapeutische oder psychologische Behandlung zu sorgen hat, hält der
+    Justizausschuss fest (AB 377 BlgNR XXII. GP). -/
 theorem frage_stoerung_massnahme_unterlassen (w : Grundlagen.Wertung.Wertung) :
     grundLiegtVorW
       { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := true, alleZumutbarenErgriffen := .nein,
@@ -112,9 +113,8 @@ theorem frage_stoerung_keine_massnahme_moeglich :
   decide
 
 open KSchG.Heimvertrag in
-/-- **Frage:** Das Heim hat meiner Mutter vertraglich besondere Pflege zugesagt, die auch ihr störendes Verhalten auffangen
-    soll. Darf es ihr wegen dieses Verhaltens kündigen?
-    **Antwort:** Nein, unter der Annahme, dass die Zusage so weit reicht: Nach OGH 7 Ob 102/16z (und ErläutRV 202 BlgNR XXII. GP) kann sich der
+/-- **Frage:** Das Heim hat sich meiner Mutter gegenüber vertraglich zu besonderen Pflegeleistungen verpflichtet. Darf es ihr wegen dieses Verhaltens kündigen?
+    **Antwort:** Nein, unter der Annahme, dass es eine solche Verpflichtung zu besonderen Pflegeleistungen ist: Nach OGH 7 Ob 102/16z (und ErläutRV 202 BlgNR XXII. GP) kann sich der
     Träger dann nicht auf § 27i Abs 1 Z 3 berufen. Im Wortlaut steht das nicht. -/
 theorem frage_stoerung_pflegezusage :
     pruefeKuendigung
