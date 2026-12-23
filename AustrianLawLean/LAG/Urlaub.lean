@@ -216,14 +216,17 @@ theorem verzicht_doppelt : entgeltBeiVerzichtCent 9600 9600 = 19200 ∧ entgeltB
 
 /-- § 100 Abs 7 LAG: Ist der Urlaubsanspruch aus dem Urlaubsjahr, das am `ende` endet, verjährt, wenn am Tag `klage` geklagt wird? Satz 1 lautet wie § 4 Abs 5
     UrlG, darum rechnet `UrlG.Verjaehrung.verjaehrt`: zwei Jahre, verlängert um eine Karenz nach den §§ 35 bis 39 (in Tagen und Monaten), ein freier
-    letzter Tag rückt. Ob die Verjährung ohne Hinweis des Betriebs eintritt, sagt das Modell nicht (Kopf). -/
+    letzter Tag rückt. Eine Klage vor dem 1. 7. 2021 ist `offen` (das LAG 2021 galt noch nicht). Ob die Verjährung ohne Hinweis des Betriebs eintritt, sagt das Modell nicht (Kopf). -/
 def verjaehrt (k : Fristende.Fristkalender) (ende klage : Datum) (karenz : Option UrlG.Verjaehrung.Karenz) (hemmungBehauptet : Bool) : Wertung.Wertung :=
-  UrlG.Verjaehrung.verjaehrt k ende klage karenz hemmungBehauptet
+  if Datum.lt klage ⟨2021, 7, 1⟩ then .offen else UrlG.Verjaehrung.verjaehrt k ende klage karenz hemmungBehauptet
 
 /-- Befund (§ 100 Abs 7), Urlaubsjahr bis 31. 12. 2026: Das rechnerische Ende ist Sonntag, der 31. 12. 2028; am Dienstag, 2. 1. 2029, ist der Anspruch nicht
     verjährt, am 3. 1. verjährt, bei behaupteter Hemmung `offen`. Mit zwölf Monaten Karenz (365 Tage) endet die Frist am Montag, 31. 12. 2029: an diesem
-    Tag nicht verjährt, am 1. 1. 2030 verjährt. Mit zwei Monaten (62 Tagen) gehen die Rechnungen am 1. 3. 2029 auseinander: `offen`. -/
+    Tag nicht verjährt, am 1. 1. 2030 verjährt. Mit zwei Monaten (62 Tagen) gehen die Rechnungen am 1. 3. 2029 auseinander: `offen`.
+    Urlaubsjahr bis 31. 12. 2018: am 30. 6. 2021 `offen` (LAG 2021 noch nicht in Kraft), am 1. 7. 2021 verjährt. -/
 theorem lag_urlaub_klage_beispiele :
+    verjaehrt (Fristende.argKalender .offen) ⟨2018, 12, 31⟩ ⟨2021, 6, 30⟩ none false = .offen ∧
+    verjaehrt (Fristende.argKalender .offen) ⟨2018, 12, 31⟩ ⟨2021, 7, 1⟩ none false = .ja ∧
     verjaehrt (Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 2⟩ none false = .nein ∧
     verjaehrt (Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 3⟩ none false = .ja ∧
     verjaehrt (Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 3⟩ none true = .offen ∧

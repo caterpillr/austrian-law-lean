@@ -1,6 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.Grundlagen.Verjaehrung
+import AustrianLawLean.ABGB.VerjaehrungKlage
 
 /-!
 # Unterhalt unter Verwandten: Großeltern, Erben, Kinder gegenüber Eltern, Kosten der Entbindung (§§ 232 bis 235 ABGB)
@@ -32,7 +32,7 @@ Keine mit Beleg (Wortlaut gegen Rechtsprechung): Es fand sich keine Entscheidung
 * § 233 Satz 2 und 3: Satz 2 rechnet auf „den Anspruch des Kindes“ an, was das Kind nach dem Verstorbenen erhält; Satz 1 begrenzt die Schuld der Erben „bis zum Wert der Verlassenschaft“. Ob zuerst angerechnet und dann begrenzt wird oder umgekehrt, sagt der Wortlaut nicht, und das Ergebnis ist verschieden. Das Modell führt beide Lesarten (`Lesart233`) und beweist die Beziehung (`lesarten233_ordnung`, `lesarten233_beispiel`). Ob Zuwendungen aus der Verlassenschaft selbst (Erbteil, Pflichtteil) den Wert der Verlassenschaft bereits mindern, sagt der Wortlaut ebenfalls nicht; der Wert ist Eingabe.
 * § 232 Satz 2 sagt „§ 231 sinngemäß“; welche Teile des § 231 (etwa die Prozentsatzmethode, die Betreuung als Beitrag) auf die Großeltern anzuwenden sind, sagt der Wortlaut nicht. Das Modell setzt nur den Bedarf des Kindes (nach den Lebensverhältnissen der Eltern), die Eigeneinkünfte, den zumutbaren Stamm und die Leistungsfähigkeit ein.
 * § 234 Abs 2 sagt „im Rang nach“ gegenüber dem Ehegatten, früheren Ehegatten, Vorfahren und Nachkommen näheren Grades; wie viel diese tatsächlich decken, ist Eingabe (`vorrangDeckt`).
-* § 235 Abs 2 sagt „mit Ablauf von drei Jahren nach der Entbindung“; welcher Tag der letzte ist, sagt der Wortlaut nicht. Das Modell rechnet mit `Datum.plusJahre` und der dort dokumentierten Klemmregel für den 29. Februar. Es ist eine Verjährung („verjährt“), also wahrt eine Klage die Frist (§ 1497 ABGB, `NOR12019245`). Ein letzter Tag an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag ist es `offen` (Folgerung: § 903 Satz 3 ABGB, `NOR12018627`, für Verjährungsfristen OGH RS0017550; Samstag: Art 5 EuFrÜb, `NOR12010626`; Rechnung in `Grundlagen.Verjaehrung`). Zu § 235 selbst ist keine Entscheidung dazu gefunden (Abfragen am 23. 12. 2026, Justiz, Volltext: ‚§ 235 ABGB‘ mit ‚verjährt‘ ein Treffer aus 1993, zu § 1489; ‚§ 168 ABGB‘ mit ‚Entbindung‘ und ‚verjährt‘ kein Treffer).
+* § 235 Abs 2 sagt „mit Ablauf von drei Jahren nach der Entbindung“; welcher Tag der letzte ist, sagt der Wortlaut nicht. Das Modell rechnet mit `Datum.plusJahre` und der dort dokumentierten Klemmregel für den 29. Februar. Es ist eine Verjährung („verjährt“), also wahrt eine Klage die Frist (§ 1497 ABGB, `NOR12019245`). Ein letzter Tag an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag ist es `offen` (Folgerung: § 903 Satz 3 ABGB, `NOR12018627`, für Verjährungsfristen OGH RS0017550; Samstag: Art 5 EuFrÜb, `NOR12010626`; Rechnung in `ABGB.VerjaehrungKlage`). Lief die Frist am 22. März 2020, ist sie um bis zu 40 Tage länger (§ 2 1. COVID-19-JuBG). Zu § 235 selbst ist keine Entscheidung dazu gefunden (Abfragen am 23. 12. 2026, Justiz, Volltext: ‚§ 235 ABGB‘ mit ‚verjährt‘ ein Treffer aus 1993, zu § 1489; ‚§ 168 ABGB‘ mit ‚Entbindung‘ und ‚verjährt‘ kein Treffer).
 
 ## Befunde
 
@@ -217,18 +217,18 @@ def letzterTag235 (entbindung : Datum) : Datum := Datum.plusJahre entbindung 3
     Unterbrechung behauptet, ist es nach dem Ende `offen`; ebenso, wenn die Klage vor der Entbindung liegt (die Eingaben passen nicht zusammen). -/
 def verjaehrt235 (k : Grundlagen.Fristende.Fristkalender) (entbindung klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
   if Datum.lt klage entbindung then .offen
-  else Grundlagen.Verjaehrung.verjaehrtBeiKlage k (letzterTag235 entbindung) klage hemmungBehauptet
+  else ABGB.VerjaehrungKlage.verjaehrtBeiKlage k entbindung (letzterTag235 entbindung) klage hemmungBehauptet
 
 /-- **Befund (§ 235 Abs 2 „mit Ablauf von drei Jahren“):** Bis zum letzten Tag der drei Jahre ist die Forderung nicht verjährt, für jeden Kalender. -/
 theorem forderung235_bis_zum_letzten_tag (k : Grundlagen.Fristende.Fristkalender) (entbindung klage : Datum) (h : Bool)
     (hn : Datum.lt klage entbindung = false) (hz : Datum.le klage (letzterTag235 entbindung) = true) :
     verjaehrt235 k entbindung klage h = .nein := by
-  simp [verjaehrt235, hn, Grundlagen.Verjaehrung.klage_bis_zum_letzten_tag k _ klage h hz]
+  simp [verjaehrt235, hn, ABGB.VerjaehrungKlage.klage_bis_zum_letzten_tag k entbindung _ klage h hz]
 
 /-- **Befund (§ 235 Abs 2):** Entbindung am 27. 10. 2025, Ende am Freitag, 27. 10. 2028: an diesem Tag nicht verjährt, am 28. 10. verjährt, bei behaupteter Hemmung `offen`. Entbindung
     am 28. 10. 2025, Ende am Samstag, 28. 10. 2028: am Montag, 30. 10., nicht verjährt, am 31. 10. verjährt. Entbindung am 29. 2. 2024, Ende am Sonntag, 28. 2. 2027 (Klemmregel): am Montag,
     1. 3., nicht verjährt, am 2. 3. verjährt. Entbindung am 26. 3. 2024, Ende am Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`, am Mittwoch verjährt. Klage am Tag vor der Entbindung `offen`, am selben Tag
-    nicht verjährt. -/
+    nicht verjährt. Entbindung am 31. 5. 2017, rechnerisches Ende 31. 5. 2020: 40 Tage länger (§ 2 1. COVID-19-JuBG), am 10. 7. 2020 nicht verjährt, am 11. 7. verjährt. -/
 theorem verjaehrt235_grenze :
     verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2025, 10, 27⟩ ⟨2028, 10, 27⟩ false = .nein ∧
     verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2025, 10, 27⟩ ⟨2028, 10, 28⟩ false = .ja ∧
@@ -240,7 +240,9 @@ theorem verjaehrt235_grenze :
     verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 30⟩ false = .offen ∧
     verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 31⟩ false = .ja ∧
     verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2025, 10, 28⟩ ⟨2025, 10, 27⟩ false = .offen ∧
-    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2025, 10, 28⟩ ⟨2025, 10, 28⟩ false = .nein := by
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2025, 10, 28⟩ ⟨2025, 10, 28⟩ false = .nein ∧
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2017, 5, 31⟩ ⟨2020, 7, 10⟩ false = .nein ∧
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2017, 5, 31⟩ ⟨2020, 7, 11⟩ false = .ja := by
   decide +kernel
 
 end AustrianLawLean.ABGB.UnterhaltVerwandte

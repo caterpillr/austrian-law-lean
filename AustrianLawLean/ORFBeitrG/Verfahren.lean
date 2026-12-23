@@ -1,5 +1,5 @@
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
-import AustrianLawLean.Grundlagen.Verjaehrung
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # ORF-Beitrag: Meldung, Zahlung, Säumnis, Strafe (§§ 9, 10, 12, 17, 18 ORF-Beitrags-Gesetz 2024)
@@ -54,7 +54,7 @@ Zur Verjährung (§ 17 Abs 6), Abfrage am 23. 12. 2026 in den Entscheidungstexte
 * **VwGH 27. 2. 2013, 2010/17/0022** (`JWT_2010170022_20130227X00`): Das AVG kenne »anders als insbesondere die Bundesabgabenordnung«
   keine Verjährungsregeln; die Verjährung bestehe im öffentlichen Recht nur dort, »wo das Gesetz dies ausdrücklich vorsieht«. Die Regeln des
   ABGB gelten danach nicht ohne Weiteres.
-* **VwGH 7. 12. 2020, Ro 2018/15/0122** (`JWT_2018150122_20201207L00`): Daraufhin habe der Gesetzgeber mit BGBl. I Nr. 70/2016 eine Verjährung
+* **VwGH 7. 12. 2020, Ra 2018/15/0122** (`JWT_2018150122_20201207L00`): Daraufhin habe der Gesetzgeber mit BGBl. I Nr. 70/2016 eine Verjährung
   nach drei Jahren in das Rundfunkgebührengesetz eingefügt. § 17 Abs 6 ORFBeitrG entspricht ihr in der Sache.
 * **VwGH 14. 12. 1995, 95/18/0786** (siehe `Grundlagen.Fristende`): Auf eine materiellrechtliche Frist des Verwaltungsrechts ist Art 5 EuFrÜb
   (`NOR12010626`) anzuwenden, nicht § 33 Abs 2 AVG.
@@ -101,7 +101,7 @@ namespace AustrianLawLean.ORFBeitrG.Verfahren
 open Beitragspflicht
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
-open AustrianLawLean.Grundlagen.Verjaehrung (verjaehrtBeiKlage klage_bis_zum_letzten_tag klage_mit_hemmung_nie_verjaehrt)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristMitHemmung bis_zum_ende_mit_hemmung mit_hemmung_nie_abgelaufen)
 
 /-! ## Zahlung (§ 12 Abs 2, § 17 Abs 4 und 5) -/
 
@@ -170,7 +170,7 @@ def hoechstVerguetung (eingehoben : Nat) : Nat := eingehoben * 22 / 1000
     (hier vorgegebenen) `beginn`; am letzten Tag `nein`. Passen die Tage nicht zusammen oder liegt der Beginn vor dem 1. 1. 2024, `offen`. -/
 def verjaehrt (k : Fristkalender) (beginn geltendmachung : Grundlagen.Datum) (hemmungBehauptet : Bool) : Wertung :=
   if Grundlagen.Datum.lt beginn ⟨2024, 1, 1⟩ || Grundlagen.Datum.lt geltendmachung beginn then .offen
-  else verjaehrtBeiKlage k (beginn.plusJahre 3) geltendmachung hemmungBehauptet
+  else (inFristMitHemmung k (beginn.plusJahre 3) geltendmachung hemmungBehauptet).nicht
 
 /-- Befund: Der Säumniszuschlag ist höchstens ein Zehntel des Rückstands. -/
 theorem saeumniszuschlag_hoechstens_zehntel (r : Nat) : hoechstSaeumniszuschlag r * 10 ≤ r := by
@@ -185,14 +185,16 @@ theorem verguetung_monat : hoechstVerguetung beitragMonat = 33 := by decide
 theorem orf_bis_zum_letzten_tag (k : Fristkalender) (beginn t : Grundlagen.Datum) (h : Bool)
     (hb : Grundlagen.Datum.lt beginn ⟨2024, 1, 1⟩ = false) (hn : Grundlagen.Datum.lt t beginn = false)
     (hz : Grundlagen.Datum.le t (beginn.plusJahre 3) = true) : verjaehrt k beginn t h = .nein := by
-  simp [verjaehrt, hb, hn, klage_bis_zum_letzten_tag k _ t h hz]
+  simp [verjaehrt, hb, hn, bis_zum_ende_mit_hemmung k _ t h hz, Wertung.nicht]
 
 /-- Ist eine Hemmung oder Unterbrechung behauptet, ist die Forderung im Modell nie sicher verjährt. -/
 theorem orf_mit_hemmung_nie_verjaehrt (k : Fristkalender) (beginn t : Grundlagen.Datum) : verjaehrt k beginn t true ≠ .ja := by
+  have h := mit_hemmung_nie_abgelaufen k (beginn.plusJahre 3) t
   unfold verjaehrt
   split
   · simp
-  · exact klage_mit_hemmung_nie_verjaehrt k _ t
+  · revert h
+    cases inFristMitHemmung k (beginn.plusJahre 3) t true <;> simp [Wertung.nicht]
 
 /-- Beispiele. Beginn 10. 6. 2024: am Donnerstag, 10. 6. 2027, nicht verjährt, am 11. 6. verjährt, bei behaupteter Hemmung `offen`. Beginn
     10. 7. 2024, Ende am Samstag, 10. 7. 2027: am Montag, 12. 7., nicht verjährt, am 13. 7. verjährt. Beginn 26. 3. 2024, Ende am Karfreitag,

@@ -245,6 +245,7 @@
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungAusnahmen.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungKlage.lean",
         "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
         "AustrianLawLean/ABGB/VerjaehrungPfandDienstbarkeit.lean",
         "AustrianLawLean/AStG/Verfahren.lean",
@@ -262,7 +263,6 @@
         "AustrianLawLean/Fragen/Lebensalter.lean",
         "AustrianLawLean/GlBG/Fristen.lean",
         "AustrianLawLean/Grundlagen/Lebensalter.lean",
-        "AustrianLawLean/Grundlagen/Verjaehrung.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
         "AustrianLawLean/OoeLBG/Fristen.lean",
         "AustrianLawLean/StmkLBG/Fristen.lean",
@@ -3325,13 +3325,13 @@
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungAusnahmen.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungKlage.lean",
         "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
         "AustrianLawLean/ABGB/VerjaehrungPfandDienstbarkeit.lean",
         "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
         "AustrianLawLean/EPG/Pflichten.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean",
-        "AustrianLawLean/Grundlagen/Verjaehrung.lean",
         "AustrianLawLean/UrlG/Verjaehrung.lean"
       ]
     },
@@ -11408,6 +11408,9 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean"
+      ],
+      "historisch": [
+        "NOR12019233"
       ]
     },
     {
@@ -11498,7 +11501,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/EinleitungGeltung.lean"
+        "AustrianLawLean/ABGB/EinleitungGeltung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean"
       ]
     },
     {

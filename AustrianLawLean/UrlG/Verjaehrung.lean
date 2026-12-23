@@ -1,5 +1,5 @@
 import AustrianLawLean.Grundlagen.Lesarten
-import AustrianLawLean.Grundlagen.Verjaehrung
+import AustrianLawLean.ABGB.VerjaehrungKlage
 
 /-!
 # Verjährung des Urlaubsanspruchs in Kalendertagen (§ 4 Abs 5 UrlG)
@@ -43,11 +43,17 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 4. Eine Klage wahrt die Frist nur, wenn sie gehörig fortgesetzt wird und Erfolg hat (§ 1497 ABGB, `NOR12019245`); das Modell setzt das voraus.
 5. Daten sind gültige Kalendertage ab dem 1. 1. 2000. Eine Klage vor dem Ende des Urlaubsjahres ist nicht verjährt; ob der Anspruch schon entstanden ist
    (§ 2 Abs 2 UrlG), prüft das Modul nicht.
+6. **Ältere Fassungen:** Bis 27. 3. 2012 verlängerte sich die Frist nur „um jenen Zeitraum, um den die Karenz zehn Monate übersteigt“ (`NOR40031556`,
+   Fassung 1. 7. 2002 bis 27. 3. 2012; davor für den Karenzurlaub ebenso, `NOR12097973`). Welche Fassung für eine Karenz um diesen Tag gilt, ist nicht
+   geprüft. Für Urlaubsjahre, die davor endeten, rechnet das Modell mit der ganzen Karenz und ohne Karenz; dazwischen ist es `offen`. Die zwei Jahre
+   sind in allen Fassungen seit 1990 gleich.
+7. **Frühjahr 2020 (Folgerung):** Lief die Frist am 22. März 2020, wird sie um bis zu 40 Tage länger (§ 2 1. COVID-19-JuBG, gerechnet in
+   `ABGB.VerjaehrungKlage`). Eine Entscheidung zum Urlaub ist dazu nicht gesucht.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4 Abs 5 UrlG: Verjährung bei Klage in Kalendertagen, freier letzter Tag, Karenz in Tagen und Monaten; OGH 8 ObA 62/18b, RS0113021 | `urlaub_klage_bis_zum_letzten_tag`, `urlaub_mit_hemmung_nie_verjaehrt`, `karenz_verlaengert_die_frist`, `urlaub_verjaehrung_beispiele`, `urlaub_karenz_beispiele`
+-- Modultabelle: § 4 Abs 5 UrlG: Verjährung bei Klage in Kalendertagen, freier letzter Tag, Karenz in Tagen und Monaten; OGH 8 ObA 62/18b, RS0113021 | `urlaub_klage_bis_zum_letzten_tag`, `urlaub_mit_hemmung_nie_verjaehrt`, `karenz_verlaengert_die_frist`, `urlaub_verjaehrung_beispiele`, `urlaub_covid_beispiele`, `urlaub_karenz_vor_2012`, `urlaub_karenz_beispiele`
 
 namespace AustrianLawLean.UrlG.Verjaehrung
 
@@ -55,7 +61,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Lesarten (zusammen zusammen_ja_gdw)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
-open AustrianLawLean.Grundlagen.Verjaehrung (verjaehrtBeiKlage klage_bis_zum_letzten_tag klage_mit_hemmung_nie_verjaehrt verjaehrt_nur_nach_ablauf)
+open AustrianLawLean.ABGB.VerjaehrungKlage (verjaehrtBeiKlage klage_bis_zum_letzten_tag klage_mit_hemmung_nie_verjaehrt verjaehrt_nur_nach_ablauf)
 
 /-- Der Zeitraum einer Karenz, um den sich die Frist verlängert, in beiden Einheiten (Annahme 3). -/
 structure Karenz where
@@ -73,38 +79,55 @@ def letzterTagMonate (ende : Datum) (karenzMonate : Nat) : Datum := ende.plusMon
 /-- Der rechnerische letzte Tag der Frist, wenn die Karenz in Kalendertagen gerechnet wird: `karenzTage` Tage nach dem Ende der zwei Jahre. -/
 def letzterTagTage (ende : Datum) (karenzTage : Nat) : Datum := (ende.plusMonate 24).plusTage karenzTage
 
+/-- Die Verjährung mit der ganzen Karenz: nur einig, wenn die Rechnung in Tagen und die in Monaten gleich ausgehen (Annahme 3), sonst `offen`. -/
+def mitGanzerKarenz (k : Fristkalender) (ende klage : Datum) (z : Karenz) (hemmungBehauptet : Bool) : Wertung :=
+  zusammen (verjaehrtBeiKlage k ende (letzterTagTage ende z.tage) klage hemmungBehauptet)
+    (zusammen (verjaehrtBeiKlage k ende (letzterTagMonate ende z.monate) klage hemmungBehauptet)
+      (verjaehrtBeiKlage k ende (letzterTagMonate ende (z.monate + if z.angebrochen then 1 else 0)) klage hemmungBehauptet))
+
 /-- § 4 Abs 5 UrlG: Ist der Urlaubsanspruch aus dem Urlaubsjahr, das am `ende` endet, verjährt, wenn am Tag `klage` geklagt wird? Zwei Jahre, verlängert
-    um eine Karenz (`none`: keine). Mit Karenz antwortet die Funktion nur, wenn die Rechnung in Tagen und die in Monaten gleich ausgehen (Annahme 3). Bei
-    behaupteter Hemmung oder Unterbrechung ist es nach dem Ende `offen`. -/
+    um eine Karenz (`none`: keine; `mitGanzerKarenz`). Endete das Urlaubsjahr vor dem 28. 3. 2012, verlängerte höchstens ein Teil der Karenz (Annahme 6):
+    Die Funktion antwortet dann nur, wenn es ohne und mit der ganzen Karenz gleich ausgeht. Bei behaupteter Hemmung oder Unterbrechung ist es nach dem
+    Ende `offen`. -/
 def verjaehrt (k : Fristkalender) (ende klage : Datum) (karenz : Option Karenz) (hemmungBehauptet : Bool) : Wertung :=
   match karenz with
-  | none => verjaehrtBeiKlage k (letzterTagMonate ende 0) klage hemmungBehauptet
+  | none => verjaehrtBeiKlage k ende (letzterTagMonate ende 0) klage hemmungBehauptet
   | some z =>
-    zusammen (verjaehrtBeiKlage k (letzterTagTage ende z.tage) klage hemmungBehauptet)
-      (zusammen (verjaehrtBeiKlage k (letzterTagMonate ende z.monate) klage hemmungBehauptet)
-        (verjaehrtBeiKlage k (letzterTagMonate ende (z.monate + if z.angebrochen then 1 else 0)) klage hemmungBehauptet))
+    if Datum.lt ende ⟨2012, 3, 28⟩ then
+      zusammen (mitGanzerKarenz k ende klage z hemmungBehauptet) (verjaehrtBeiKlage k ende (letzterTagMonate ende 0) klage hemmungBehauptet)
+    else mitGanzerKarenz k ende klage z hemmungBehauptet
+
+/-- Hilfssatz: Mit Karenz verjährt heißt auch, mit der ganzen Karenz verjährt. -/
+theorem verjaehrt_mit_ganzer_karenz (k : Fristkalender) (ende klage : Datum) (z : Karenz) (h : Bool) (hv : verjaehrt k ende klage (some z) h = .ja) :
+    mitGanzerKarenz k ende klage z h = .ja := by
+  unfold verjaehrt at hv
+  dsimp only at hv
+  split at hv
+  · exact ((zusammen_ja_gdw _ _).1 hv).1
+  · exact hv
 
 /-- **Befund (§ 4 Abs 5 Satz 1):** Bis zum letzten Tag der zwei Jahre ist der Anspruch nicht verjährt, für jeden Kalender. -/
 theorem urlaub_klage_bis_zum_letzten_tag (k : Fristkalender) (ende klage : Datum) (h : Bool)
     (hz : Datum.le klage (letzterTagMonate ende 0) = true) : verjaehrt k ende klage none h = .nein :=
-  klage_bis_zum_letzten_tag k _ klage h hz
+  klage_bis_zum_letzten_tag k ende _ klage h hz
 
 /-- Ist eine Hemmung oder Unterbrechung behauptet (etwa ein langer Krankenstand, RS0113021), ist der Anspruch im Modell nie sicher verjährt, mit und
     ohne Karenz. -/
 theorem urlaub_mit_hemmung_nie_verjaehrt (k : Fristkalender) (ende klage : Datum) (karenz : Option Karenz) :
     verjaehrt k ende klage karenz true ≠ .ja := by
   cases karenz with
-  | none => exact klage_mit_hemmung_nie_verjaehrt k _ klage
+  | none => exact klage_mit_hemmung_nie_verjaehrt k ende _ klage
   | some z =>
     intro h
-    exact klage_mit_hemmung_nie_verjaehrt k _ klage ((zusammen_ja_gdw _ _).1 h).1
+    exact klage_mit_hemmung_nie_verjaehrt k ende _ klage ((zusammen_ja_gdw _ _).1 (verjaehrt_mit_ganzer_karenz k ende klage z true h)).1
 
 /-- **Befund (§ 4 Abs 5 Satz 2):** Eine Karenz verkürzt die Frist nie: Was mit Karenz verjährt ist, dessen zwei Jahre sind auch ohne Karenz rechnerisch
     abgelaufen (für gültige Daten ab 2000). -/
 theorem karenz_verlaengert_die_frist (k : Fristkalender) (ende klage : Datum) (z : Karenz) (h : Bool) (he : ende.gueltig = true)
     (he2 : 2000 ≤ ende.jahr) (hs : klage.gueltig = true) (hv : verjaehrt k ende klage (some z) h = .ja) :
     Datum.lt (letzterTagMonate ende 0) klage = true := by
-  have hm := verjaehrt_nur_nach_ablauf k _ klage h ((zusammen_ja_gdw _ _).1 ((zusammen_ja_gdw _ _).1 hv).2).1
+  have hm := verjaehrt_nur_nach_ablauf k ende _ klage h
+    ((zusammen_ja_gdw _ _).1 ((zusammen_ja_gdw _ _).1 (verjaehrt_mit_ganzer_karenz k ende klage z h hv)).2).1
   unfold letzterTagMonate at hm ⊢
   have hj : 2000 ≤ (ende.plusMonate (24 + z.monate)).jahr := by simp only [Datum.plusMonate]; omega
   have hs2 : 2000 ≤ klage.jahr := by
@@ -131,6 +154,28 @@ theorem urlaub_verjaehrung_beispiele :
     verjaehrt (argKalender .offen) ⟨2025, 3, 26⟩ ⟨2027, 3, 30⟩ none false = .offen ∧
     verjaehrt (argKalender .offen) ⟨2025, 3, 26⟩ ⟨2027, 3, 31⟩ none false = .ja ∧
     verjaehrt (argKalender .offen) ⟨2026, 12, 31⟩ ⟨2026, 6, 1⟩ none false = .nein := by
+  decide +kernel
+
+/-- Beispiele zu § 2 1. COVID-19-JuBG. Urlaubsjahr bis 31. 5. 2018, rechnerisches Ende am Sonntag, 31. 5. 2020: 40 Tage länger, am Freitag, 10. 7. 2020,
+    nicht verjährt, am 11. 7. verjährt. Urlaubsjahr bis 31. 12. 2019, Ende am Freitag, 31. 12. 2021, und 40 Tage: am Mittwoch, 9. 2. 2022, nicht
+    verjährt, am 10. 2. verjährt. Urlaubsjahr bis 31. 12. 2017, Ende am Dienstag, 31. 12. 2019: am 2. 1. 2020 verjährt. -/
+theorem urlaub_covid_beispiele :
+    verjaehrt (argKalender .offen) ⟨2018, 5, 31⟩ ⟨2020, 7, 10⟩ none false = .nein ∧
+    verjaehrt (argKalender .offen) ⟨2018, 5, 31⟩ ⟨2020, 7, 11⟩ none false = .ja ∧
+    verjaehrt (argKalender .offen) ⟨2019, 12, 31⟩ ⟨2022, 2, 9⟩ none false = .nein ∧
+    verjaehrt (argKalender .offen) ⟨2019, 12, 31⟩ ⟨2022, 2, 10⟩ none false = .ja ∧
+    verjaehrt (argKalender .offen) ⟨2017, 12, 31⟩ ⟨2020, 1, 2⟩ none false = .ja := by
+  decide +kernel
+
+/-- Beispiele zur Fassung bis 27. 3. 2012, zwölf Monate Karenz (365 Tage). Urlaubsjahr bis 27. 3. 2012: am Donnerstag, 27. 3. 2014, nicht verjährt, am
+    28. 3. 2014 und am Freitag, 27. 3. 2015, `offen`, am Montag, 30. 3. 2015, verjährt. Urlaubsjahr bis 28. 3. 2012: am Freitag, 27. 3. 2015, nicht
+    verjährt. -/
+theorem urlaub_karenz_vor_2012 :
+    verjaehrt (argKalender .offen) ⟨2012, 3, 27⟩ ⟨2014, 3, 27⟩ (some ⟨12, false, 365⟩) false = .nein ∧
+    verjaehrt (argKalender .offen) ⟨2012, 3, 27⟩ ⟨2014, 3, 28⟩ (some ⟨12, false, 365⟩) false = .offen ∧
+    verjaehrt (argKalender .offen) ⟨2012, 3, 27⟩ ⟨2015, 3, 27⟩ (some ⟨12, false, 365⟩) false = .offen ∧
+    verjaehrt (argKalender .offen) ⟨2012, 3, 27⟩ ⟨2015, 3, 30⟩ (some ⟨12, false, 365⟩) false = .ja ∧
+    verjaehrt (argKalender .offen) ⟨2012, 3, 28⟩ ⟨2015, 3, 27⟩ (some ⟨12, false, 365⟩) false = .nein := by
   decide +kernel
 
 /-- Beispiele mit Karenz, Urlaubsjahr bis 31. 12. 2026. Zwei volle Monate, 1. 7. bis 31. 8. 2027 (62 Tage): nach Monaten endet die Frist am Mittwoch,
