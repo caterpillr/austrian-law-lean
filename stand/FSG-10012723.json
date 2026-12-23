@@ -318,6 +318,10 @@
         "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/PruefungAllaussagen.lean",
         "AustrianLawLean/FSGPV/Pruefungsfahrzeug.lean"
+      ],
+      "historisch": [
+        "NOR40147655",
+        "NOR40172240"
       ]
     },
     {

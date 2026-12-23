@@ -17,12 +17,43 @@
         "AustrianLawLean/FSGPV/Pruefungsfahrzeug.lean"
       ],
       "historisch": [
+        "NOR40010443",
+        "NOR40050724",
         "NOR40140908",
         "NOR40156566",
         "NOR40172205",
         "NOR40172219",
         "NOR40216800"
       ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40216802",
+      "ohne_normtext": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Pruefungsfahrzeug.lean"
+      ],
+      "notiz": "Abs 3 aufgehoben mit 1. 10. 2019; modelliert ist die Fassung NOR40140904 (Übergang bis 1. 10. 2013)",
+      "historisch": [
+        "NOR40140904"
+      ]
+    },
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40226746",
+      "hash": "sha256:14c7aba2802689cf7b6285c8d7fe219702cc0a89893149631b0e8dc176ff59ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Pruefungsfahrzeug.lean"
+      ],
+      "notiz": "nur Tage des Inkrafttretens (Abs 11, 13 bis 16)"
     }
   ]
 }
