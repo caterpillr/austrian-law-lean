@@ -195,3 +195,7 @@ genannt), `bestaetigen` (hat `nichtErfasst`).
 * `verify/zitate_gate.py` meldet Fehlzitate in `OeZG/Offenhaltezeiten.lean`; die Datei ist gegenüber `main` unverändert.
 
 Mutation: siehe Paketbericht.
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `57b6d3ac3`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist. Der erste Lauf auf `0b6a553fc` war nur bei den Zitaten rot: `OeZG/Offenhaltezeiten.lean` enthielt zehn Zitate ohne Quelle oder in falschen Anführungszeichen; das ist behoben.
