@@ -68,7 +68,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
-        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
+        "AustrianLawLean/FinStrG/Strafarten.lean"
       ],
       "notiz": "Abs 1 bis 3"
     },
@@ -83,7 +84,12 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
-        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
+        "AustrianLawLean/FinStrG/Strafarten.lean"
+      ],
+      "historisch": [
+        "NOR40024953",
+        "NOR40051961"
       ]
     },
     {
@@ -97,9 +103,12 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
-        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
+        "AustrianLawLean/FinStrG/Zusammentreffen.lean"
       ],
-      "notiz": "nur Abs 2 Satz 3 modelliert"
+      "historisch": [
+        "NOR12043052"
+      ]
     },
     {
       "kurz": "FinStrG",
@@ -112,9 +121,12 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
-        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
+        "AustrianLawLean/FinStrG/Bemessung.lean"
       ],
-      "notiz": "nur Abs 4 modelliert"
+      "historisch": [
+        "NOR40051964"
+      ]
     },
     {
       "kurz": "FinStrG",
@@ -126,7 +138,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Geltung.lean"
+        "AustrianLawLean/FinStrG/Geltung.lean",
+        "AustrianLawLean/FinStrG/Haftung.lean"
       ],
       "historisch": [
         "NOR12051328"
@@ -158,7 +171,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FinStrG/Selbstanzeige.lean",
-        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
+        "AustrianLawLean/FinStrG/Verfall.lean"
       ],
       "notiz": "Abs 1 bis 3, 5, 6"
     },
@@ -175,7 +189,13 @@
         "AustrianLawLean/FinStrG/Verjaehrung.lean",
         "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
       ],
-      "notiz": "Abs 1 bis 5"
+      "notiz": "Abs 1 bis 5",
+      "historisch": [
+        "NOR40099535",
+        "NOR40205276",
+        "NOR40218693",
+        "NOR40254859"
+      ]
     },
     {
       "kurz": "FinStrG",
@@ -544,6 +564,184 @@
         "NOR12048852",
         "NOR12052114",
         "NOR40047380"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40246339",
+      "hash": "sha256:d88e71400cb4caafff597b7d1a5293e54857b031ab9aae7bffbe6f7af0861ffd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Bemessung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40088711",
+      "hash": "sha256:4dbdf94d99eee3b7302771d00b411ea6cc3505f1f875169ae6d125b922ae4da5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Bemessung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR12043061",
+      "hash": "sha256:e47a4a657a145867474814062f9f5ce0c67b36b28e828111118c0a8cd2bcbc0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Haftung.lean",
+        "AustrianLawLean/FinStrG/Verfall.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40051962",
+      "hash": "sha256:86fdd39c3c8bcbd0a48ec3b01afd4d59109102a80264f049fb65202f5b23b5f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafarten.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40205275",
+      "hash": "sha256:f953254ddc1292fc698a5fe33742cb64d1f8892027c126ac07cf0f1717c50b3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafarten.lean"
+      ],
+      "historisch": [
+        "NOR12057362"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12043058",
+      "hash": "sha256:909c2766d6e505cf754a1c6b7014575a9107d0258af3e840fa960b0209fff329",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafarten.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40123209",
+      "hash": "sha256:c17b0bafca104b326269756cf721cac8d8649957febd749014c15e864dc06a5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verfall.lean"
+      ],
+      "historisch": [
+        "NOR12054009"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR12043049",
+      "hash": "sha256:5662bd1481b92a1467c0b36097ffecfb0c2dbec1d7ac4c8f0f662abda0451884",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verfall.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12049688",
+      "hash": "sha256:5488e94d59805f15f8246b1808749b1487e9dd7b2a9980ca668b5866e285970e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verfall.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "30a",
+      "dokumentnummer": "NOR40273558",
+      "hash": "sha256:32d7406ea29550aaa9e6aa024ee5f48b5e9552b9f5a0b1e0253556dcc6660f9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verfall.lean",
+        "AustrianLawLean/FinStrG/Verkuerzungszuschlag.lean"
+      ],
+      "historisch": [
+        "NOR40123217",
+        "NOR40144874",
+        "NOR40166767",
+        "NOR40264215"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "NOR40161302",
+      "hash": "sha256:b925385c043a4a503c50b7a6698478adcb8f17b914d5f7af9d64eb3ca8615331",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Vollstreckungsverjaehrung.lean"
+      ],
+      "historisch": [
+        "NOR12043063",
+        "NOR40088713"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40264214",
+      "hash": "sha256:4113e42a82c7deb7d0d56aa5e70d210237d463b450d5cce3fc1d2a825c12cffc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Zusammentreffen.lean"
+      ],
+      "historisch": [
+        "NOR40051963",
+        "NOR40178603"
       ]
     }
   ],

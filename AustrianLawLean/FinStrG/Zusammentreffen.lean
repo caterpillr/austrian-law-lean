@@ -24,8 +24,8 @@ Abfragen am 23. Dezember 2026 nach Norm: § 21 (Justiz 29, VwGH 24 Treffer; ‚Z
 
 * **OGH RS0133991:** Bei Schuldsprüchen nach § 39 und nach § 33 ist »neben der Freiheitsstrafe (§ 39 Abs 3 FinStrG) eine Geldstrafe (§ 33 Abs 5 FinStrG) zu verhängen« (`einheitlich_faelle`).
 * **OGH RS0085981:** Nur inländische Vorverurteilungen zählen, anders als nach § 31 Abs 2 StGB. **OGH RS0086065, RS0085988:** Nur eine frühere Strafe wegen eines Finanzvergehens zählt. **OGH RS0086048:** Auch auf eine Wertersatzstrafe ist Bedacht zu nehmen. **OGH RS0090610** (zu § 31 StGB): Die frühere Entscheidung muss rechtskräftig sein.
-* **OGH RS0118271:** § 22 Abs 2 schließt nur Betrug und Täuschung durch dieselbe Tat aus. **OGH RS0086155:** Wer ohne jede Abgabenpflicht eine Gutschrift herauslockt, begeht Betrug und kein Finanzvergehen; dann greift Abs 2 nicht.
-* **OGH RS0133495:** Legt der Täter nach vollendetem Abgabenbetrug in der Prüfung falsche Beweismittel für einen anderen Sachverhalt vor, fehlt der Zusammenhang nach Abs 3.
+* **OGH RS0118271:** § 22 Abs 2 schließt nur Betrug und Täuschung durch dieselbe Tat aus. **OGH RS0086155:** Wer ohne jede Abgabenpflicht eine Gutschrift herauslockt, begeht Betrug und keine Abgabenhinterziehung.
+* **OGH RS0133495:** Legt der Täter nach vollendetem Abgabenbetrug in der Prüfung falsche Beweismittel für einen anderen Sachverhalt vor, ist diese Beweismittelfälschung nicht von § 22 Abs 3 erfasst.
 * **OGH RS0142724:** § 22 Abs 1 gilt auch für Verbände: gesonderte Geldbußen. **OGH RS0086122:** Die gesonderten Strafen sind verfassungsrechtlich unbedenklich.
 
 ## Befunde

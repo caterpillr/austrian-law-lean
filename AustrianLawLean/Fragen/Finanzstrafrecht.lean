@@ -87,7 +87,7 @@ open FinStrG.Verjaehrung AVG.Fristen in
     zehnjährigen Frist (§ 207 Abs 2 BAO) aber noch festsetzen. -/
 theorem frage_strafverjaehrung :
     verjaehrt { tatEnde := ⟨2020, 6, 30⟩, erfolgEintritt := some ⟨2020, 6, 30⟩,
-                anspruchEntstehungsJahr := some 2019 } (tagNr 2026 12 5) = true := by
+                anspruchEntstehungsJahr := some 2019 } ⟨2026, 12, 5⟩ = .ja := by
   decide
 
 end AustrianLawLean.Fragen.Finanzstrafrecht

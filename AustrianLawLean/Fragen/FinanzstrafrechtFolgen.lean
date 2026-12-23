@@ -1,0 +1,78 @@
+import AustrianLawLean.FinStrG.Haftung
+import AustrianLawLean.FinStrG.Strafarten
+import AustrianLawLean.FinStrG.Verfall
+import AustrianLawLean.FinStrG.Verkuerzungszuschlag
+import AustrianLawLean.FinStrG.Vollstreckungsverjaehrung
+import AustrianLawLean.FinStrG.Zusammentreffen
+
+/-!
+# Fragen: Finanzstrafrecht, Strafen und ihre Folgen
+
+Beispielfragen zu §§ 15 bis 32 FinStrG. Die Antworten gelten im Modell (siehe Kopf der Module in `FinStrG/`). Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.FinanzstrafrechtFolgen
+
+open FinStrG
+
+/-- **Frage:** Bei einer Betriebsprüfung sind 20 000 Euro Steuer für 2023 offen geblieben, und die Prüferin vermutet ein Finanzvergehen. Kann ich ein Strafverfahren abwenden, indem ich mehr zahle?
+    **Antwort:** Ja, das geht oft mit dem Verkürzungszuschlag (§ 30a Finanzstrafgesetz): 10 % mehr, hier 2 000 Euro. Seit 2026 darf die Nachforderung höchstens 33 000 Euro für ein Jahr und 100 000 Euro insgesamt betragen; über 50 000 Euro sind es
+    15 %. Sie müssen spätestens 14 Tage nach der Festsetzung der Nachforderung zustimmen, auf ein Rechtsmittel gegen den Zuschlag verzichten und alles binnen eines Monats zahlen. Das geht nicht, wenn schon ein Finanzstrafverfahren läuft, wenn Sie
+    Selbstanzeige erstattet haben, bei Zöllen, oder wenn eine Strafe nötig ist, um Sie von weiteren Taten abzuhalten. Den Zuschlag setzt das Finanzamt fest; es darf das, muss aber nicht. -/
+theorem frage_verkuerzungszuschlag :
+    Verkuerzungszuschlag.festsetzbar ⟨2026, 3, 20⟩ Verkuerzungszuschlag.musterAntrag = .ja ∧ Verkuerzungszuschlag.zuschlagCent ⟨2026, 3, 20⟩ Verkuerzungszuschlag.musterAntrag.nachforderungen = 200000 ∧
+    Verkuerzungszuschlag.festsetzbar ⟨2026, 3, 20⟩ { Verkuerzungszuschlag.musterAntrag with strafverfahrenAnhaengig := true } = .nein ∧
+    Verkuerzungszuschlag.straffrei ⟨2026, 3, 2⟩ ⟨2026, 3, 20⟩ none (some ⟨2026, 4, 2⟩) (some ⟨2026, 4, 20⟩) = .ja := by
+  decide +kernel
+
+/-- **Frage:** Mein Angestellter hat bei der Arbeit Abgaben hinterzogen und kann seine Geldstrafe nicht zahlen. Muss ich sie als Arbeitgeber zahlen?
+    **Antwort:** Nur, wenn Sie selbst ein Verschulden trifft (§ 28 Finanzstrafgesetz): Sie haben ihn auffallend sorglos ausgewählt oder beaufsichtigt, oder Sie wussten von der Tat (oder wussten es nur aus auffallender Sorglosigkeit nicht) und hätten sie
+    verhindern können. Außerdem muss er die Tat im Rahmen seiner dienstlichen Aufgaben begangen haben, und bei ihm selbst darf nichts zu holen sein. Ist gegen Ihr Unternehmen eine Verbandsgeldbuße zu verhängen, haften Sie daneben nicht. Zeigen Sie
+    die Tat so früh an, dass auch eine Selbstanzeige noch gewirkt hätte, haften Sie ebenfalls nicht (§ 30 Abs 2). -/
+theorem frage_haftung_arbeitgeber :
+    Haftung.haftet .ja Haftung.musterSorgfaeltig .nein = .nein ∧ Haftung.haftet .ja { Haftung.musterSorgfaeltig with auswahlAufsicht := .ja } .nein = .ja ∧ Haftung.haftet .ja { Haftung.musterSorgfaeltig with wusste := true } .ja = .nein ∧
+    Haftung.inAnspruchZuNehmen ⟨2026, 3, 2⟩ .ja true false .nein = .ja ∧ Haftung.inAnspruchZuNehmen ⟨2026, 3, 2⟩ .ja false false .nein = .nein ∧ Haftung.inAnspruchZuNehmen ⟨2026, 3, 2⟩ .ja true false .ja = .nein := by
+  decide +kernel
+
+/-- **Frage:** Ich habe mein Auto verliehen, und der Freund hat darin versteckte Ware geschmuggelt. Verliere ich das Auto?
+    **Antwort:** Nein, wenn Sie Ihr Eigentum nachweisen und Ihnen niemand vorwerfen kann, dass Sie davon wussten oder auffallend sorglos waren (§ 17 Abs 3 Finanzstrafgesetz). Dann muss Ihr Freund stattdessen den Wert ersetzen (§ 19). Trifft Sie ein solcher
+    Vorwurf, kann das Auto verfallen. Hat das Auto ein eingebautes Versteck, das sich nicht entfernen lässt, verfällt es auch ohne Ihr Verschulden. -/
+theorem frage_verliehenes_auto :
+    let auto : Verfall.Lage := { Verfall.musterWare with gegenstand := .befoerderungsmittel, verborgen := .ja, eigentum := .dritterNachgewiesen }
+    Verfall.folge ⟨2026, 3, 2⟩ auto = .wertersatz ∧ Verfall.folge ⟨2026, 3, 2⟩ { auto with vorwurfDritter := .ja } = .verfall ∧ Verfall.folge ⟨2026, 3, 2⟩ { auto with gegenstand := .mitVorrichtung } = .verfall := by
+  decide +kernel
+
+/-- **Frage:** Das Finanzamt hat gegen mich eine Geldstrafe verhängt, die ich nicht zahlen kann. Muss ich ins Gefängnis?
+    **Antwort:** Das ist möglich. Mit der Geldstrafe wird immer auch eine Ersatzfreiheitsstrafe festgesetzt, für den Fall, dass die Geldstrafe nicht eingebracht werden kann (§ 20 Finanzstrafgesetz). Bei der Finanzstrafbehörde sind es höchstens sechs Wochen, bei
+    einem Spruchsenat, der wegen der Höhe des Betrags zuständig ist, drei Monate, beim Gericht ein bis zwei Jahre. Beantragen Sie rechtzeitig Zahlungserleichterungen und lassen Sie sich beraten. -/
+theorem frage_geldstrafe_nicht_bezahlt :
+    Strafarten.ersatzHoechst ⟨2026, 3, 2⟩ .finanzstrafbehoerde 2000000 1000000 = some (.wochen 6) ∧ Strafarten.ersatzHoechst ⟨2026, 3, 2⟩ .spruchsenatWertbetrag 20000000 10000000 = some (.monate 3) ∧
+    Strafarten.ersatzHoechst ⟨2026, 3, 2⟩ .gericht 40000000 20000000 = some (.monate 12) ∧ Strafarten.ersatzHoechst ⟨2026, 3, 2⟩ .gericht 120000000 60000000 = some (.monate 24) := by
+  decide +kernel
+
+/-- **Frage:** Kann eine Geldstrafe wegen Steuerhinterziehung zur Bewährung ausgesetzt werden?
+    **Antwort:** Nur zum Teil und nur vom Gericht, nicht von der Finanzstrafbehörde (§ 26 Finanzstrafgesetz). Höchstens die Hälfte darf bedingt sein, und zu zahlen bleiben immer mindestens 10 % des hinterzogenen Betrags. Beispiel: 200 000 Euro hinterzogen,
+    100 000 Euro Geldstrafe: Bis zu 50 000 Euro können bedingt sein. Bei nur 30 000 Euro Geldstrafe sind es höchstens 10 000. Die noch offene Steuer müssen Sie auf Weisung des Gerichts trotzdem zahlen. -/
+theorem frage_geldstrafe_bedingt :
+    Strafarten.nachsehbar false .geldstrafe = false ∧ Strafarten.nachsehbar true .geldstrafe = true ∧ Strafarten.geldstrafeHoechstensBedingt ⟨2026, 3, 2⟩ 10000000 20000000 = some 5000000 ∧
+    Strafarten.geldstrafeHoechstensBedingt ⟨2026, 3, 2⟩ 3000000 20000000 = some 1000000 ∧ Strafarten.weisung true 500000 .nein = .sofort 500000 := by
+  decide +kernel
+
+/-- **Frage:** Meine Finanzstrafe ist seit 10. März 2021 rechtskräftig, und ich habe nie bezahlt. Kann sie noch eingetrieben werden?
+    **Antwort:** Fünf Jahre lang, hier also bis 10. März 2026 (§ 32 Finanzstrafgesetz). Die Frist verlängert sich aber oft: Nicht mitgezählt werden etwa die Probezeit, ein bewilligter Zahlungsaufschub, Zeiten im Ausland oder in Haft und die Dauer eines Verfahrens
+    beim Verfassungs- oder Verwaltungsgerichtshof. Werden Sie in dieser Zeit wieder wegen eines Finanzvergehens bestraft, bleibt die alte Strafe mindestens so lange vollstreckbar wie die neue. Ist die Geldstrafe verjährt, darf auch die
+    Ersatzfreiheitsstrafe nicht mehr vollzogen werden. -/
+theorem frage_alte_finanzstrafe :
+    let bis (z : Vollstreckungsverjaehrung.Zeiten) := Vollstreckungsverjaehrung.vollstreckbarBis ⟨2026, 3, 2⟩ ⟨2021, 3, 10⟩ none z none
+    bis Vollstreckungsverjaehrung.keineZeiten = ⟨2026, 3, 10⟩ ∧ bis { Vollstreckungsverjaehrung.keineZeiten with aufschub := 31 } = ⟨2026, 4, 10⟩ ∧
+    Vollstreckungsverjaehrung.ersatzfreiheitsstrafeVollstreckbar ⟨2026, 3, 10⟩ ⟨2026, 3, 11⟩ true = false := by
+  decide +kernel
+
+/-- **Frage:** Ich habe für die Steuer eine Rechnung gefälscht. Werde ich auch wegen Urkundenfälschung bestraft?
+    **Antwort:** Nein, wenn die Fälschung im Zusammenhang mit dem Finanzvergehen steht: Dann werden Sie nur nach dem Finanzstrafgesetz bestraft (§ 22 Abs 3). Haben Sie mit der Rechnung auch jemand anderen getäuscht, etwa eine Bank, fehlt für diese Tat der
+    Zusammenhang, und die Strafen kommen zusammen. Dasselbe gilt für andere Straftaten, die § 22 nicht nennt, etwa Bestechung. -/
+theorem frage_gefaelschte_rechnung :
+    Zusammentreffen.nurFinanzvergehen ⟨2026, 3, 2⟩ .p223 .ja true = .ja ∧ Zusammentreffen.nurFinanzvergehen ⟨2026, 3, 2⟩ .p223 .nein true = .nein ∧ Zusammentreffen.nurFinanzvergehen ⟨2026, 3, 2⟩ .andere .ja true = .nein := by
+  decide +kernel
+
+end AustrianLawLean.Fragen.FinanzstrafrechtFolgen

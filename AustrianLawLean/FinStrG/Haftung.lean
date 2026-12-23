@@ -19,16 +19,14 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 28 `NOR400723
 
 Abfragen am 23. Dezember 2026 nach Norm: § 28 (Justiz 19, VwGH 14 Treffer), § 30 (VwGH 4); in Entscheidungstexten der Justiz ‚§ 28 Abs 6 FinStrG‘ (1). Das Bundesfinanzgericht ist nicht durchsucht.
 
-* **OGH RS0086144:** Die Haftung ist keine Strafe, sondern eine »strafrechtliche (kriminelle) Bürgschaft«. **OGH RS0086184:** Die Haftung nach Abs 2 und 3 ist »bloße Ausfallshaftung«; nur die alte nach Abs 1 traf zur ungeteilten Hand.
+* **OGH RS0086144:** Die Haftung ist keine Strafe, sondern eine »strafrechtliche (kriminelle) Bürgschaft«. **OGH RS0086184:** Die Haftung nach Abs 2 und 3 ist »bloße Ausfallshaftung«; nur die alte nach Abs 1 traf zur ungeteilten Hand (**RS0086186**).
 * **OGH RS0086223:** Es genügt, wenn die Person des Abs 5 letzter Satz das Vergehen selbst verübt hat.
-* **OGH RS0086226, 12 Os 50/95:** Mitglieder einer Personenvereinigung haften nie für Geldstrafen, nur für den ungedeckten Teil des Wertersatzes.
+* **OGH RS0086226:** Mitglieder einer Personenvereinigung haften nicht für Geldstrafen. **OGH 12 Os 50/95:** Ihre Haftung erfasst nur Wertersätze und diese nur, soweit sie nicht im Vermögen der Vereinigung Deckung finden; jedes Mitglied haftet für seinen Anteil an diesem ungedeckten Teil (`mitgliedAnteil`).
 * **VwGH Ra 2020/16/0136:** Für Taten ab 1. Jänner 2006 ist an die Stelle der Haftung nach Abs 1 die Verantwortlichkeit des Verbands getreten.
 
 ## Befunde
 
 * **Vor 2006 haftete die Gesellschaft ohne Verschulden, heute nicht** (`haftung_abs1_grenztage`); dafür gibt es die Verbandsgeldbuße, und die schließt die Haftung aus (`haftung_faelle`).
-
-**Lesart (`mitgliedAnteil`):** Reicht das Vermögen der Vereinigung teilweise, kann der ‚Teil des Wertersatzes‘ vom ganzen oder vom ungedeckten Wertersatz zu rechnen sein. Eine Entscheidung dazu ist nicht gefunden; das Modell gibt beide Werte an, den kleineren zuerst.
 
 ## Nicht modelliert
 
@@ -124,14 +122,11 @@ theorem haftung_abs1_grenztage :
 
 /-! ## Mitglieder von Personenvereinigungen (§ 28 Abs 6) -/
 
-/-- § 28 Abs 6 Satz 2: Wofür haftet ein Mitglied mit seinem privaten Vermögen, in Cent? `anteil` von `nenner` ist seine Beteiligung, `gedecktCent` das, was das Vermögen der Vereinigung deckt. Zwei Lesarten: Anteil am ungedeckten Teil, oder Anteil am ganzen Wertersatz, höchstens der ungedeckte Teil. Für Geldstrafen haftet es nie. -/
-def mitgliedAnteil (wertersatzCent gedecktCent anteil nenner : Nat) : Nat × Nat :=
-  let ungedeckt := wertersatzCent - gedecktCent
-  (ungedeckt * anteil / nenner, min ungedeckt (wertersatzCent * anteil / nenner))
+/-- § 28 Abs 6 Satz 2: Wertersatz in Cent, für den ein Mitglied mit seinem privaten Vermögen haftet: der Anteil seiner Beteiligung (`anteil` von `nenner`) an dem Teil, den das Vermögen der Vereinigung nicht deckt (OGH 12 Os 50/95), abgerundet. Für Geldstrafen haftet es nie. -/
+def mitgliedAnteil (wertersatzCent gedecktCent anteil nenner : Nat) : Nat := (wertersatzCent - gedecktCent) * anteil / nenner
 
-/-- Wertersatz 9 000, Beteiligung ein Drittel: ohne Deckung 3 000 nach beiden Lesarten; sind 3 000 gedeckt, 2 000 oder 3 000; ist alles gedeckt, nichts. -/
-theorem mitglied_beispiel :
-    mitgliedAnteil 9000 0 1 3 = (3000, 3000) ∧ mitgliedAnteil 9000 3000 1 3 = (2000, 3000) ∧ mitgliedAnteil 9000 8000 1 3 = (333, 1000) ∧ mitgliedAnteil 9000 9000 1 3 = (0, 0) := by
+/-- Wertersatz 9 000, Beteiligung ein Drittel: ohne Deckung 3 000; sind 3 000 gedeckt, 2 000; ist alles gedeckt, nichts. -/
+theorem mitglied_beispiel : mitgliedAnteil 9000 0 1 3 = 3000 ∧ mitgliedAnteil 9000 3000 1 3 = 2000 ∧ mitgliedAnteil 9000 9000 1 3 = 0 ∧ mitgliedAnteil 9000 9500 1 3 = 0 := by
   decide
 
 end AustrianLawLean.FinStrG.Haftung

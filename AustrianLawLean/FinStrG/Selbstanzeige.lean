@@ -1,12 +1,13 @@
 import AustrianLawLean.BAO.Fristen
+import AustrianLawLean.FinStrG.Geltung
 import AustrianLawLean.FinStrG.Tatbestand
 
 /-!
 # Selbstanzeige (§ 29 FinStrG, § 14 Abs 3 FinStrG)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. FinStrG § 29 (`NOR40218770`), § 14
-(`NOR40273557`). Eine künftige Fassung ist im RIS nicht kundgemacht (`ris.py … § 29 --datum 2028-06-01` liefert
-dieselbe Dokumentnummer).
+(`NOR40273557`). Das Modell rechnet nach der Fassung für Selbstanzeigen ab 1. Oktober 2014 (§ 265 Abs 1w,
+`Geltung.fassungSelbstanzeige`); für frühere Selbstanzeigen gibt `ergebnisAm` `none`.
 
 Zitate:
 * **§ 29 Abs 1 FinStrG:** „Wer sich eines Finanzvergehens schuldig gemacht hat, wird insoweit straffrei, als er
@@ -20,7 +21,9 @@ Zitate:
   herangezogen werden kann, tatsächlich mit schuldbefreiender Wirkung entrichtet werden. Die Monatsfrist beginnt
   bei selbst zu berechnenden Abgaben (§§ 201 und 202 BAO) mit der Selbstanzeige, in allen übrigen Fällen mit der
   Bekanntgabe des Abgaben- oder Haftungsbescheides zu laufen und kann durch Gewährung von Zahlungserleichterungen
-  (§ 212 BAO) auf höchstens zwei Jahre verlängert werden.“
+  (§ 212 BAO) auf höchstens zwei Jahre verlängert werden. Lebt die Schuld nach Entrichtung ganz oder teilweise
+  wieder auf, so bewirkt dies unbeschadet der Bestimmungen des § 31 insoweit auch das Wiederaufleben der
+  Strafbarkeit.“
 * **§ 29 Abs 3 FinStrG:** „Straffreiheit tritt nicht ein, a) wenn zum Zeitpunkt der Selbstanzeige
   Verfolgungshandlungen (§ 14 Abs. 3) gegen den Anzeiger, gegen andere an der Tat Beteiligte oder gegen Hehler
   gesetzt waren, b) wenn zum Zeitpunkt der Selbstanzeige die Tat hinsichtlich ihrer objektiven Tatbestandsmerkmale
@@ -77,8 +80,13 @@ Justiz` (44 Treffer, die ersten zehn gelesen).
   schon vor ihrer bescheidmäßigen Festsetzung durch Zahlungsvorgänge - wie etwa eine Zahlung aufgrund einer
   Selbstanzeige - getilgt werden; ein Guthaben auf dem Abgabenkonto entsteht dadurch nicht.«
 
+* **VfGH E 2751/2018:** Die Abgabenerhöhung als weitere Voraussetzung der Straffreiheit verletzt weder den
+  Gleichheitssatz noch Art 7 EMRK.
+
 ## Befunde
 
+* **Wiederaufleben (`wiederaufleben_faelle`):** Lebt die bezahlte Schuld zum Teil wieder auf (etwa nach einer
+  Anfechtung), geht die Straffreiheit insoweit wieder verloren.
 * **Alles oder nichts je Voraussetzung (`straffrei_setzt_alles_voraus`):** Ohne Darlegung, bei Betretung auf
   frischer Tat, bei früherer Verfolgungshandlung oder Entdeckung ist die Selbstanzeige nie strafbefreiend.
 * **Prüfung nur zu Beginn (`pruefung_nie_straffrei_ohne_beginn`):** Bei Vorsatz und einer Selbstanzeige anlässlich
@@ -103,10 +111,9 @@ Aufteilung auf Taten).
 ## Nicht modelliert
 
 * Welche Zahlungen „mit schuldbefreiender Wirkung“ entrichtet sind und wieweit Zahlungen auf mehrere Abgaben
-  aufzuteilen sind, Wiederaufleben der Schuld (Abs 2 letzter Satz), Verfall von Monopolgegenständen (Abs 4),
+  aufzuteilen sind, Verfall von Monopolgegenständen (Abs 4, siehe `Verfall`),
   Selbstanzeigen im Zuge der Umsatzsteuerjahreserklärung (Abs 7), die Sonderregeln für Finanzordnungswidrigkeiten
-  nach §§ 49a, 49e und den Ausschluss der Selbstanzeige nach §§ 49b, 49c, Entdeckung zollrechtlicher
-  Verpflichtungen (Abs 3 lit b zweiter Fall), Verschiebung der Monatsfrist auf einen Werktag (die Abfrage fand
+  nach §§ 49a, 49e und den Ausschluss der Selbstanzeige nach §§ 49b, 49c, Verschiebung der Monatsfrist auf einen Werktag (die Abfrage fand
   keine Rechtsprechung dazu), Verjährung und Entstehung der Abgabenerhöhung (VwGH Ro 2022/16/0020), die
   Selbstanzeige beim Rücktritt vom Versuch (§ 14).
 
@@ -173,6 +180,9 @@ structure Selbstanzeige where
   verfolgungshandlung : Option Tag := none
   /-- § 29 Abs 3 lit b: Die Tat war ganz oder zum Teil entdeckt und das war dem Anzeiger bekannt. -/
   entdecktUndBekannt : Bool := false
+  /-- § 29 Abs 3 lit b: Die Entdeckung der Verletzung einer zollrechtlichen Verpflichtung stand unmittelbar bevor
+      und das war dem Anzeiger bekannt. -/
+  zollentdeckungBevorstehend : Bool := false
   /-- § 29 Abs 3 lit c: Die Selbstanzeige erfolgt anlässlich einer Nachschau, Beschau, Abfertigung oder
       Prüfung von Büchern oder Aufzeichnungen. -/
   anlassPruefung : Bool := false
@@ -194,6 +204,8 @@ structure Selbstanzeige where
   geschuldetCent : Nat := 0
   /-- § 29 Abs 2: Davon binnen der Frist mit schuldbefreiender Wirkung entrichtet, in Cent. -/
   fristgerechtGezahltCent : Nat := 0
+  /-- § 29 Abs 2 letzter Satz: Davon später wieder aufgelebte Schuld in Cent. -/
+  wiederaufgelebtCent : Nat := 0
   /-- § 29 Abs 6: Summe der Mehrbeträge aller Selbstanzeigen in Cent. -/
   mehrbetragSummeCent : Nat := 0
   /-- § 29 Abs 6: Die Abgabenerhöhung wurde (unter sinngemäßer Anwendung des Abs 2) entrichtet. -/
@@ -212,6 +224,8 @@ inductive Grund where
   | verfolgungshandlungGesetzt
   /-- Abs 3 lit b: Tat entdeckt und dem Anzeiger bekannt. -/
   | tatEntdeckt
+  /-- Abs 3 lit b zweiter Fall: Entdeckung einer Zollverletzung stand bekanntermaßen bevor. -/
+  | zollentdeckungBevorstehend
   /-- Abs 3 lit c: bei Vorsatz nicht schon bei Beginn der Prüfung. -/
   | pruefungNichtBeiBeginn
   /-- Abs 3 lit d: schon einmal angezeigt. -/
@@ -258,6 +272,9 @@ def erhoehungProzent (summeCent : Nat) : Nat :=
     aller Mehrbeträge ab (VwGH Ro 2022/16/0020). -/
 def abgabenerhoehungSumme (summeCent : Nat) : Nat := summeCent * erhoehungProzent summeCent / 100
 
+/-- § 29 Abs 2: Fristgerecht gezahlt und nicht wieder aufgelebt, in Cent. -/
+def getilgtCent (s : Selbstanzeige) : Nat := s.fristgerechtGezahltCent - s.wiederaufgelebtCent
+
 /-- § 29: Prüfung der Selbstanzeige: Abs 1, Abs 3, Abs 2, Abs 6 in dieser Reihenfolge. -/
 def ergebnis (s : Selbstanzeige) : Ergebnis :=
   if !s.praezise then .nichtStraffrei .nichtDargelegt
@@ -265,25 +282,32 @@ def ergebnis (s : Selbstanzeige) : Ergebnis :=
   else if s.frischeTat then .nichtStraffrei .frischeTat
   else if verfolgungVorher s then .nichtStraffrei .verfolgungshandlungGesetzt
   else if s.entdecktUndBekannt then .nichtStraffrei .tatEntdeckt
+  else if s.zollentdeckungBevorstehend then .nichtStraffrei .zollentdeckungBevorstehend
   else if s.schuld.istVorsatz && s.anlassPruefung && s.nichtBeiBeginn then
     .nichtStraffrei .pruefungNichtBeiBeginn
   else if s.fruehereSelbstanzeige && !s.vorauszahlungen then .nichtStraffrei .zweiteSelbstanzeige
   else if s.mitVerkuerzung && !s.umstaendeOhneVerzug then .nichtStraffrei .umstaendeNichtOffengelegt
-  else if s.mitVerkuerzung && 0 < s.geschuldetCent && s.fristgerechtGezahltCent = 0 then
+  else if s.mitVerkuerzung && 0 < s.geschuldetCent && getilgtCent s = 0 then
     .nichtStraffrei .zahlungFehlt
   else if erhoehungGilt s && !s.erhoehungEntrichtet then .nichtStraffrei .abgabenerhoehungNichtEntrichtet
-  else if s.mitVerkuerzung && s.fristgerechtGezahltCent < s.geschuldetCent then .teilweiseStraffrei
+  else if s.mitVerkuerzung && getilgtCent s < s.geschuldetCent then .teilweiseStraffrei
   else .straffrei
+
+/-- § 29 mit § 265 Abs 1w: Ergebnis nur für Selbstanzeigen, die ab 1. Oktober 2014 einlangen; für frühere `none`. -/
+def ergebnisAm (s : Selbstanzeige) : Option Ergebnis :=
+  match Geltung.fassungSelbstanzeige (AustrianLawLean.AVG.Fristen.Datum.ofTag s.einlangen) with
+  | .neues => some (ergebnis s)
+  | .altes => none
 
 /-- Befund (OGH RS0106202: alle Voraussetzungen strikt): Straffreiheit setzt Darlegung, die richtige Behörde,
     keine Betretung, keine frühere Verfolgungshandlung und keine bekannte Entdeckung voraus. -/
 theorem straffrei_setzt_alles_voraus (s : Selbstanzeige) (h : ergebnis s = .straffrei) :
     s.praezise = true ∧ s.richtigeBehoerde = true ∧ s.frischeTat = false ∧ verfolgungVorher s = false ∧
-    s.entdecktUndBekannt = false := by
-  unfold ergebnis at h
-  repeat' split at h
-  all_goals try (simp at h; done)
-  all_goals simp_all
+    s.entdecktUndBekannt = false ∧ s.zollentdeckungBevorstehend = false := by
+  revert h
+  unfold ergebnis
+  cases s.praezise <;> cases s.richtigeBehoerde <;> cases s.frischeTat <;> cases verfolgungVorher s <;>
+    cases s.entdecktUndBekannt <;> cases s.zollentdeckungBevorstehend <;> simp
 
 /-- Befund (§ 29 Abs 3 lit c): Bei Vorsatz und einer Selbstanzeige anlässlich einer Prüfung, die nicht schon
     bei Beginn der Amtshandlung erstattet wird, tritt nie Straffreiheit ein (auch nicht teilweise). -/
@@ -291,8 +315,8 @@ theorem pruefung_nie_straffrei_ohne_beginn (s : Selbstanzeige) (hv : s.schuld.is
     (hp : s.anlassPruefung = true) (hb : s.nichtBeiBeginn = true) :
     ergebnis s ≠ .straffrei ∧ ergebnis s ≠ .teilweiseStraffrei := by
   unfold ergebnis
-  repeat' split
-  all_goals simp_all
+  cases s.praezise <;> cases s.richtigeBehoerde <;> cases s.frischeTat <;> cases verfolgungVorher s <;>
+    cases s.entdecktUndBekannt <;> cases s.zollentdeckungBevorstehend <;> simp [hv, hp, hb]
 
 /-- Befund (OGH RS0086250): Maßgebend ist das Einlangen: Verfolgungshandlung am 10., Postaufgabe am 9.,
     Einlangen am 11.: zu spät; Einlangen am 9. (vor der Verfolgungshandlung): rechtzeitig. -/
@@ -357,6 +381,7 @@ theorem beispiele_ergebnis :
     ergebnis { b with frischeTat := true } = .nichtStraffrei .frischeTat ∧
     ergebnis { b with verfolgungshandlung := some 50 } = .nichtStraffrei .verfolgungshandlungGesetzt ∧
     ergebnis { b with entdecktUndBekannt := true } = .nichtStraffrei .tatEntdeckt ∧
+    ergebnis { b with zollentdeckungBevorstehend := true } = .nichtStraffrei .zollentdeckungBevorstehend ∧
     ergebnis { b with anlassPruefung := true, nichtBeiBeginn := true }
       = .nichtStraffrei .pruefungNichtBeiBeginn ∧
     ergebnis { b with fruehereSelbstanzeige := true } = .nichtStraffrei .zweiteSelbstanzeige ∧
@@ -370,5 +395,16 @@ theorem beispiele_ergebnis :
     ergebnis { b with anlassPruefung := true, pruefungAngemeldet := true, schuld := .leichtFahrlaessig }
       = .straffrei := by
   decide
+
+/-- **Befund (§ 29 Abs 2 letzter Satz):** Von 10 000 Euro leben 4 000 wieder auf: nur noch teilweise straffrei; leben alle wieder auf, gar nicht. -/
+theorem wiederaufleben_faelle :
+    let b : Selbstanzeige := { einlangen := 100, schuld := .vorsatz, geschuldetCent := 1000000, fristgerechtGezahltCent := 1000000 }
+    ergebnis { b with wiederaufgelebtCent := 400000 } = .teilweiseStraffrei ∧ ergebnis { b with wiederaufgelebtCent := 1000000 } = .nichtStraffrei .zahlungFehlt := by
+  decide
+
+/-- Grenztage des § 265 Abs 1w: Eine am 30. September 2014 eingelangte Selbstanzeige beurteilt das Modell nicht. -/
+theorem ergebnis_grenztage :
+    ergebnisAm { einlangen := tagNr 2014 10 1, schuld := .vorsatz } = some .straffrei ∧ ergebnisAm { einlangen := tagNr 2014 9 30, schuld := .vorsatz } = none := by
+  decide +kernel
 
 end AustrianLawLean.FinStrG.Selbstanzeige

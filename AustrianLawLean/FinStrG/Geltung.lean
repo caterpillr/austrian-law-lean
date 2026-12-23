@@ -88,6 +88,8 @@ inductive Novelle where
   | milderung2018
   /-- § 31 Abs 2: zehn Jahre bei schwerem Abgabenbetrug und Umsatzsteuerbetrug. -/
   | verjaehrung2023
+  /-- BGBl. I Nr. 105/2014: andere Ausschlüsse beim Verkürzungszuschlag (§ 30a Abs 5 und 9). -/
+  | zuschlag2014
   /-- BGBl. I Nr. 107/2024: §§ 22 Abs 3, 30a, 31 Abs 2. -/
   | novelle2024
   /-- BGBl. I Nr. 98/2025: höherer Verkürzungszuschlag (§ 30a). -/
@@ -111,6 +113,7 @@ def Novelle.inkraft : Novelle → Datum
   | .mindestgeldstrafe2007 => ⟨2007, 12, 29⟩
   | .milderung2018 => ⟨2018, 8, 15⟩
   | .verjaehrung2023 => ⟨2023, 7, 22⟩
+  | .zuschlag2014 => ⟨2014, 12, 30⟩
   | .novelle2024 => ⟨2024, 7, 20⟩
   | .zuschlag2026 => ⟨2026, 1, 1⟩
 
@@ -134,6 +137,7 @@ theorem novellen_grenztage :
     seit .mindestgeldstrafe2007 ⟨2007, 12, 29⟩ = true ∧ seit .mindestgeldstrafe2007 ⟨2007, 12, 28⟩ = false ∧
     seit .milderung2018 ⟨2018, 8, 15⟩ = true ∧ seit .milderung2018 ⟨2018, 8, 14⟩ = false ∧
     seit .verjaehrung2023 ⟨2023, 7, 22⟩ = true ∧ seit .verjaehrung2023 ⟨2023, 7, 21⟩ = false ∧
+    seit .zuschlag2014 ⟨2014, 12, 30⟩ = true ∧ seit .zuschlag2014 ⟨2014, 12, 29⟩ = false ∧
     seit .novelle2024 ⟨2024, 7, 20⟩ = true ∧ seit .novelle2024 ⟨2024, 7, 19⟩ = false ∧
     seit .zuschlag2026 ⟨2026, 1, 1⟩ = true ∧ seit .zuschlag2026 ⟨2025, 12, 31⟩ = false := by
   decide +kernel

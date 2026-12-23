@@ -25,11 +25,11 @@ Abfragen am 23. Dezember 2026 nach Norm: § 23 (Justiz 43, VwGH 119, VfGH 2 Tref
 
 * **OGH RS0086302, RS0086318:** Die Höhe des Wertbetrags bestimmt schon die Strafdrohung und darf nicht zusätzlich erschweren. **OGH RS0085962:** Dasselbe gilt für das Zusammentreffen zweier Finanzvergehen, wenn es die Drohung erhöht hat. Dagegen lässt RS0086300 die Begehung zweier verschiedener Finanzvergehen durch eine Tat als erschwerend gelten. Ob ein Umstand die Drohung bestimmt, ist deshalb eine Eingabe.
 * **OGH 13 Os 27/20z:** Die Absicht wiederkehrender Begehung ist seit 23. Juli 2019 nur noch ein Erschwerungsgrund und hebt den Strafrahmen nicht mehr.
-* **OGH RS0125615:** § 23 Abs 4 ändert nicht den Strafsatz. **OGH RS0132216:** Treffen Taten vor und nach 1. Jänner 2011 zusammen, gilt Abs 4 in der neuen Fassung. **VfGH G 49/2017:** Mindeststrafe und Höchstmaß sind nicht unsachlich.
-* **VwGH 2008/15/0284:** Dass der Täter kein Vermögen hat, schließt die Geldstrafe nicht aus; lange Verfahrensdauer mildert.
-* **VwGH 91/13/0210:** Die beiden Voraussetzungen des § 25 müssen zugleich vorliegen; Beträge mehrerer Jahre werden nicht aufgeteilt; Wiedergutmachung wie in § 42 StGB zählt nicht. **VwGH 2002/16/0151:** Spätere Entrichtung macht die Folgen nicht unbedeutend; bei Vorsatz ist das Verschulden nur unter besonderen Umständen geringfügig.
-* **VwGH 98/16/0199:** Bei rund 23 000 S Verkürzung (rund 1 670 Euro) sind die Folgen nicht mehr unbedeutend. Eine untere Grenze ist nicht gefunden.
-* **OGH RS0087532:** Bei Jugendlichen kann der Ausspruch des Wertersatzes aufgeschoben werden, nicht der des Verfalls.
+* **OGH RS0125615:** § 23 Abs 4 ändert nicht den Strafsatz. **OGH RS0132216:** Treffen Taten vor und nach 1. Jänner 2011 zusammen, gilt Abs 4 in der neuen Fassung. **VfGH G 49/2017:** Die Höchstdrohung der Abgabenhinterziehung ist nicht unsachlich, die Mindeststrafe nicht unverhältnismäßig.
+* **VwGH 2008/15/0284:** Dass der Täter kein Vermögen hat, steht einer Bestrafung nicht entgegen; eine unverhältnismäßig lange Verfahrensdauer mildert.
+* **VwGH 91/13/0210:** Die beiden Voraussetzungen des § 25 müssen zugleich vorliegen; Beträge mehrerer Jahre werden nicht aufgeteilt; die Begünstigung der Wiedergutmachung in § 42 StGB lässt sich nicht übertragen. **VwGH 2002/16/0151:** Spätere Entrichtung macht die Folgen nicht unbedeutend; bei Vorsatz ist das Verschulden nur unter besonderen Umständen geringfügig.
+* **VwGH 98/16/0199:** Bei rund 23 000 S Verkürzung (rund 1 670 Euro) sind die Folgen nicht mehr unbedeutend, ebenso bei rund 37 000 Euro (**2010/16/0201**) und 43 000 Euro (**2011/16/0161**). Eine untere Grenze ist nicht gefunden.
+* **OGH RS0087532:** Bei Jugendlichen können Ausspruch und Vollziehung des Wertersatzes aufgeschoben werden, nicht aber der Ausspruch des Verfalls.
 
 ## Befunde
 
