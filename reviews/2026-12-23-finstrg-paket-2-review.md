@@ -198,3 +198,7 @@ Jeder Befund ist vor der Änderung am Gesetzestext oder an der Entscheidung nach
 | K4-10 | Umgesetzt: Zahlungserleichterung bis sechs Monate ergänzt; die Antwort zum Auto unterscheidet schon seit einem früheren Stand dieses PR, ob der Verfall angedroht ist. |
 | K4-11 | Umgesetzt. |
 | K4-12 | Umgesetzt: `ersatzgeldstrafeCent` wendet die Obergrenze an. |
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `cee8fc92` (PRs #1301, #1302 und #1303 gemeinsam): alle 18 Spalten 0, Negativkontrollen eingeschlossen.
