@@ -263,6 +263,9 @@
         "AustrianLawLean/UVG/Hoehe.lean",
         "AustrianLawLean/UmgrStG/Gesellschaftsrecht.lean",
         "AustrianLawLean/VerG/Mitgliedschaft.lean",
+        "AustrianLawLean/ZPO/Bestandverfahren568.lean",
+        "AustrianLawLean/ZPO/Raeumungsfrist573.lean",
+        "AustrianLawLean/ZPO/Urteilsinhalt404.lean",
         "AustrianLawLean/ZustG/Uebersendung.lean"
       ]
     },
