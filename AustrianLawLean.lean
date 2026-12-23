@@ -1321,6 +1321,7 @@ import AustrianLawLean.Fragen.Abschluss1
 import AustrianLawLean.Fragen.Abschluss2
 import AustrianLawLean.Fragen.Absetzbetraege
 import AustrianLawLean.Fragen.Adoption
+import AustrianLawLean.Fragen.Alleinerziehende
 import AustrianLawLean.Fragen.Altersteilzeitgeld
 import AustrianLawLean.Fragen.AltersteilzeitUebergang
 import AustrianLawLean.Fragen.Amtshaftung
@@ -2437,6 +2438,7 @@ import AustrianLawLean.PolBEG.Anspruch
 import AustrianLawLean.PolBEG.Verfahren
 import AustrianLawLean.Praxisfaelle.AbbruchfreigabeVorarlberg
 import AustrianLawLean.Praxisfaelle.AdoptionAltersabstand
+import AustrianLawLean.Praxisfaelle.ASVGKinderzuschuss
 import AustrianLawLean.Praxisfaelle.AusreiseverordnungSchwaz
 import AustrianLawLean.Praxisfaelle.Bannmeile
 import AustrianLawLean.Praxisfaelle.BAOVerjaehrung1
@@ -3010,6 +3012,8 @@ import AustrianLawLean.UbG.Fortdauer
 import AustrianLawLean.UbG.Fristen
 import AustrianLawLean.UbG.Kontrolle
 import AustrianLawLean.UbG.Voraussetzungen
+import AustrianLawLean.UFGAE.Beguenstigte
+import AustrianLawLean.UFGAE.Zuwendung
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.Studium
