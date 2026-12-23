@@ -70,9 +70,14 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/BWG/Bankgeheimnis.lean"
+        "AustrianLawLean/BWG/Bankgeheimnis.lean",
+        "AustrianLawLean/FinStrG/Auskunft.lean"
       ],
-      "notiz": "Bankgeheimnis und Ausnahmen; keine künftige Fassung"
+      "notiz": "Bankgeheimnis und Ausnahmen; keine künftige Fassung",
+      "historisch": [
+        "NOR40174424",
+        "NOR40174426"
+      ]
     },
     {
       "kurz": "BWG",

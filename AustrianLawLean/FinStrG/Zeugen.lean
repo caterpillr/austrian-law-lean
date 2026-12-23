@@ -12,13 +12,14 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 102 `NOR40205
 * **§ 103:** Nicht vernommen werden dürfen lit a Wahrnehmungsunfähige, lit b Geistliche über das Beichtgeheimnis, lit c Organe der Gebietskörperschaften, „wenn sie durch ihre Aussage eine sie treffende gesetzliche Pflicht zur Geheimhaltung verletzen würden, insofern sie der Pflicht zur Geheimhaltung nicht entbunden sind“, lit d „die Nebenbeteiligten des Verfahrens“. Bis 31. August 2025 stand in lit c „das ihnen obliegende Amtsgeheimnis“ (`NOR12043133`).
 * **§ 104 Abs 1:** Verweigern darf die Aussage lit a „ein Angehöriger (§ 72 StGB) des Beschuldigten oder eines Nebenbeteiligten“, lit b wer sich oder Nahestehenden „die Gefahr einer strafgerichtlichen oder finanzstrafbehördlichen Verfolgung zuziehen würde“, lit c bei unmittelbarem bedeutendem Vermögensnachteil oder Schande, „es sei denn, daß der Auskunft voraussichtlich für das Verfahren entscheidende Bedeutung zukommt und die Finanzstrafbehörde unter Hinweis darauf vom Zeugen die Auskunft verlangt“, lit d bei einer Verschwiegenheitspflicht, „von der er nicht gültig entbunden wurde“, oder einem Kunst- oder technischen Betriebsgeheimnis. **Abs 2:** Berufsmäßige Parteienvertreter „und ihre Hilfskräfte“. **Abs 3:** Die Gründe sind „glaubhaft zu machen“. Bis 14. August 2018 (`NOR12043134`) verwies lit a auf § 25 BAO, lit b nannte Vormund, Mündel und Pflegebefohlene.
 * **§ 105:** Ersatz der Barauslagen „abgesehen von Zwangsstrafen“; zwangsweise Vorführung „auf Grund einer schriftlichen Anordnung“, „wenn dies in der Vorladung angedroht war“.
+* **§ 91 BAO** (über § 56 Abs 2, `NOR40246287`): Die Vorladung nennt auch Ort, Zeit, Eigenschaft des Vorgeladenen, ob er „persönlich zu erscheinen hat“ und „welche Folgen an ein Ausbleiben geknüpft sind“ (Abs 2). Zwangsstrafen sind „nur zulässig, wenn sie in der Vorladung angedroht und die Vorladung zu eigenen Handen zugestellt war“ (Abs 3), je „5 000 Euro“ höchstens (§ 111 Abs 3 BAO, `NOR40263544`). **§ 112 BAO** (`NOR40093316`): Wer stört, ist zu ermahnen; bleibt das erfolglos, ist „nach vorausgegangener Androhung“ eine „Ordnungsstrafe bis 700 Euro“ möglich.
 * **§ 106 Abs 1:** Befragung über die persönlichen Verhältnisse, „erforderlichenfalls“ Belehrung über Weigerungsgründe, Ermahnung zur Wahrheit, Hinweis auf „die strafrechtlichen Folgen einer falschen Aussage“. **Abs 2:** „Zeugen dürfen, abgesehen von Zwangsstrafen, zur Beantwortung der an sie gestellten Fragen nicht gezwungen werden.“ **Abs 3:** Fragen, die Tatumstände vorhalten, „sind möglichst zu vermeiden“ und sonst in der Niederschrift ersichtlich zu machen.
 * **§ 107:** Eid nur über „Tatsachen von besonderer Tragweite“ und wenn „unbedingt erforderlich“; Abs 3 nennt sieben Gründe, die ihn ausschließen.
 * **§ 108:** Reise- und Aufenthaltskosten und Entschädigung für Zeitversäumnis wie „Zeugen im gerichtlichen Verfahren sowie Anspruch auf Ersatz von notwendigen Barauslagen“ (die Barauslagen seit 20. Juli 2022; davor `NOR12043138`), „bei sonstigem Verlust binnen zwei Wochen nach der Vernehmung“.
 
 ## Rechtsprechung
 
-Abfragen am 23. Dezember 2026 nach Norm beim VwGH: § 102 (19 Treffer), § 103 (2), § 104 (3), § 105 (2), § 108 (11), §§ 106 und 107 (keiner); beim VfGH § 102 (2) und § 104 (2), bei der Justiz § 104 (1). Volltext beim VwGH: »FinStrG UND „§ 103“« (30), »FinStrG UND „§ 104“« (12), »FinStrG UND „§ 105“« (14), »FinStrG UND „§ 106“« (15). Gelesen sind die Rechtssätze und die unten genannten Stellen. Die Entscheidungen des Bundesfinanzgerichts sind nicht durchsucht.
+Abfragen am 23. Dezember 2026 nach Norm beim VwGH: § 102 (19 Treffer), § 103 (2), § 104 (3), § 105 (2), § 108 (11), §§ 106 und 107 (keiner); beim VfGH § 102 (2) und § 104 (2), bei der Justiz § 104 (1). Volltext beim VwGH: »FinStrG UND „§ 103“« (30), »FinStrG UND „§ 104“« (12), »FinStrG UND „§ 105“« (14), »FinStrG UND „§ 106“« (15). Gelesen sind die Rechtssätze und die unten genannten Stellen. Die Trefferzahlen zählen Rechtssätze und Entscheidungstexte zusammen. Die Entscheidungen des Bundesfinanzgerichts sind nicht durchsucht.
 
 * **VwGH 88/16/0002** (ECLI:AT:VWGH:1988:1988160002.X01): »Zeuge kann weder der Beschuldigte noch der Mitbeschuldigte sein.« Ebenso 97/15/0167 (X03) und 2002/16/0054 (X04). § 103 nennt sie nicht (`Zeugenlage.beschuldigt`).
 * **VwGH 89/16/0067** (ECLI:AT:VWGH:1989:1989160067.X05): Auch Verfallsbeteiligte »dürfen nicht als Zeugen vernommen werden«.
@@ -31,7 +32,7 @@ Abfragen am 23. Dezember 2026 nach Norm beim VwGH: § 102 (19 Treffer), § 103 (
 
 * **Angehörige dürfen ganz schweigen, alle anderen nur zu einzelnen Fragen** (`Weigerungsgrund.umfang`).
 * **Die Beichte bleibt auch dann tabu, wenn der Geistliche aussagen will** (`beichte_ohne_ausnahme`): § 103 ist ein Verbot, kein Recht zu schweigen, und lit b kennt anders als lit c keine Entbindung.
-* **Vor Schande schützt lit c nur, solange es auf die Antwort nicht entscheidend ankommt** (`schande_weicht`). Die Gefahr, verfolgt zu werden, weicht nie.
+* **Der Schutz vor Schande oder Vermögensnachteil entfällt erst, wenn die Antwort voraussichtlich entscheidend ist und die Behörde sie unter Hinweis darauf verlangt** (`schande_weicht`). Die Gefahr, verfolgt zu werden, weicht nie.
 * **Barauslagen stehen erst seit 20. Juli 2022 im Gesetz,** zu ersetzen waren sie nach dem VwGH schon davor (`barauslagen_grenztag`).
 
 ## Auslegung
@@ -40,13 +41,18 @@ Abfragen am 23. Dezember 2026 nach Norm beim VwGH: § 102 (19 Treffer), § 103 (
 * **Vorführung eines entschuldigten Zeugen:** § 105 Satz 3 wiederholt die Entschuldigung nicht. Das Modell verlangt, dass der Zeuge ohne Entschuldigung ausgeblieben ist (Lesart 1, nach dem Zusammenhang mit Satz 1). Lesart 2 (`vorfuehrungWortlaut`): Es genügt, dass die Behörde die Vorführung für geboten hält. Sie trennen sich beim kranken Zeugen (`vorfuehrung_lesarten`).
 * **Verhältnismäßigkeit der Vorführung:** Sie steht nicht in § 105; das Modell führt sie als Eingabe, weil die Vorführung in die persönliche Freiheit eingreift.
 
+* **Zwangsstrafe, angedroht ohne Betrag:** Lesart 1: § 91 Abs 3 BAO verlangt nur, dass sie „angedroht“ war. Lesart 2: Die Drohung braucht einen Betrag, wie der VwGH in einem Disziplinarfall sagte (90/09/0181). `zwangsstrafe` ist dann `offen`; ebenso, wenn mehr verhängt als angedroht wurde.
+* **Vorlage anderer Gegenstände:** § 102 Abs 4 zählt auf, was ein Zeuge vorlegen muss. Lesart 1: Anderes muss er nicht vorlegen. Lesart 2: Über § 99 Abs 1 (`NOR40278433`: „andere Unterlagen, die für das Finanzstrafverfahren von Bedeutung sind“) trifft ihn die Pflicht als Auskunftsperson. `offen`.
+* **Vorladung ohne Hinweis auf Zeugengebühren:** § 91 Abs 2 BAO verlangt ihn, § 108 Abs 1 FinStrG verlangt eine Belehrung, ohne den Zeitpunkt zu nennen. Ob die Vorladung ohne ihn vollständig ist, bleibt `offen`.
+
 ## Zeitlicher Bereich
 
 * `berechtigt` antwortet zu Angehörigen erst ab 15. August 2018; davor ist es `offen`, weil § 25 BAO nicht verglichen ist. § 103 lit c fragt nach der Geheimhaltungspflicht, die am Tag der Vernehmung gilt. Die übrigen Regeln sind seit 1. Jänner 1986 sachlich gleich; `barauslagen` und `Vorlage.daten` nennen ihre Grenztage.
 
 ## Nicht modelliert
 
-* Höhe und Verfahren der Zwangsstrafe (§ 56 Abs 2 mit § 111 BAO), Bescheid über den Kostenersatz, wer über die Gebühren entscheidet (§ 108 Abs 2), das Verfahren bei der Eidesablegung nach dem Gesetz vom 3. Mai 1868.
+* Bemessung der Zwangs- und Ordnungsstrafe unter dem Höchstbetrag, Ordnungsstrafe für beleidigende Eingaben (§ 112 Abs 3 BAO), Bescheid über den Kostenersatz, wer über die Gebühren entscheidet (§ 108 Abs 2), das Verfahren bei der Eidesablegung nach dem Gesetz vom 3. Mai 1868.
+* Schriftliche Aussage statt des Erscheinens (§ 102 Abs 3): Ob das Erscheinen „erforderlich“ ist, entscheidet die Behörde. Erinnerung an einen früheren Eid (§ 107 Abs 2).
 * Vernehmung über Video: `Verfahrensgrundsaetze.videovernehmung` (§ 56b). Strafbarkeit einer falschen Aussage.
 * Ob jemand unfähig, gefährdet oder zur Verschwiegenheit verpflichtet ist: Eingaben.
 
@@ -164,7 +170,7 @@ theorem finstrg_aussageverweigerung_beispiele :
     s (.verschwiegenheit .ja false) = .ja ∧ s (.verschwiegenheit .ja true) = .nein ∧ s (.verschwiegenheit .offen false) = .offen ∧ s (.betriebsgeheimnis .ja) = .ja ∧ s (.betriebsgeheimnis .nein) = .nein ∧ s (.parteienvertreter false) = .ja ∧ s (.parteienvertreter true) = .offen := by
   decide +kernel
 
-/-- **Befund (§ 104 Abs 1 lit c):** Vor Schande oder Vermögensnachteil schützt das Gesetz nur, solange die Antwort nicht entscheidend ist und eigens verlangt wird. Bei Verfolgungsgefahr gibt es diese Ausnahme nicht. -/
+/-- **Befund (§ 104 Abs 1 lit c):** Der Schutz vor Schande oder Vermögensnachteil entfällt erst, wenn die Antwort voraussichtlich entscheidend ist und die Behörde sie unter Hinweis darauf verlangt. Bei Verfolgungsgefahr gibt es diese Ausnahme nicht. -/
 theorem schande_weicht :
     let s := fun g => darfSchweigen ⟨2026, 3, 2⟩ g .ja
     s (.nachteilOderSchande .selbst .ja .nein false) = .ja ∧ s (.nachteilOderSchande .selbst .ja .ja true) = .nein ∧ s (.nachteilOderSchande .selbst .ja .ja false) = .ja ∧ s (.nachteilOderSchande .selbst .ja .nein true) = .ja ∧
@@ -198,13 +204,36 @@ theorem finstrg_aussagepflicht_beispiele :
 
 /-! ## Vorladung und Vorlage (§ 102 Abs 2 und 4) -/
 
-/-- § 102 Abs 2: Enthält die Vorladung alles Nötige? `gegenstand`: Sie sagt, worum es geht; `mitzubringendes`: Sie nennt die mitzubringenden Beweismittel und Gegenstände, soweit es welche gibt; `erschwerung`: Besondere Umstände lassen befürchten, dass die Bekanntgabe des Gegenstandes die Untersuchung erschwert. -/
-def vorladungVollstaendig (gegenstand mitzubringendes : Bool) (erschwerung : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool mitzubringendes) (Wertung.oder (Wertung.ofBool gegenstand) erschwerung)
+/-- Was in der Vorladung einer Zeugin steht (§ 102 Abs 2 FinStrG, § 91 Abs 2 BAO). -/
+structure Vorladung where
+  ortUndZeit : Bool
+  /-- Sie sagt, worum es geht. -/
+  gegenstand : Bool
+  /-- In welcher Eigenschaft die Person kommen soll, hier als Zeugin. -/
+  eigenschaft : Bool
+  /-- Mitzubringende Beweismittel und Gegenstände, soweit es welche gibt. -/
+  mitzubringendes : Bool
+  /-- Ob sie persönlich kommen muss oder ein Vertreter genügt. -/
+  persoenlich : Bool
+  /-- Welche Folgen ein Ausbleiben hat. -/
+  folgen : Bool
+  /-- Hinweis auf die Zeugengebühren. -/
+  gebuehren : Bool
+  deriving DecidableEq, Repr
 
-/-- Beispiele zur Vorladung. -/
+/-- § 102 Abs 2 FinStrG mit § 91 Abs 2 BAO (§ 56 Abs 2): Enthält die Vorladung alles Nötige? `erschwerung`: Besondere Umstände lassen befürchten, dass die Bekanntgabe des Gegenstandes die Untersuchung erschwert. -/
+def vorladungVollstaendig (v : Vorladung) (erschwerung : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool (v.ortUndZeit && v.eigenschaft && v.mitzubringendes && v.persoenlich && v.folgen)) <|
+    Wertung.und (Wertung.oder (Wertung.ofBool v.gegenstand) erschwerung) (if v.gebuehren then .ja else .offen)
+
+/-- Musterfall: Die Vorladung enthält alles. -/
+def musterVorladung : Vorladung := ⟨true, true, true, true, true, true, true⟩
+
+/-- Beispiele zu jeder Angabe. -/
 theorem finstrg_vorladung_beispiele :
-    vorladungVollstaendig true true .nein = .ja ∧ vorladungVollstaendig false true .nein = .nein ∧ vorladungVollstaendig false true .ja = .ja ∧ vorladungVollstaendig true false .nein = .nein ∧ vorladungVollstaendig false true .offen = .offen := by
+    let m := musterVorladung
+    vorladungVollstaendig m .nein = .ja ∧ vorladungVollstaendig { m with gegenstand := false } .nein = .nein ∧ vorladungVollstaendig { m with gegenstand := false } .ja = .ja ∧ vorladungVollstaendig { m with gegenstand := false } .offen = .offen ∧ vorladungVollstaendig { m with mitzubringendes := false } .nein = .nein ∧
+    vorladungVollstaendig { m with ortUndZeit := false } .nein = .nein ∧ vorladungVollstaendig { m with eigenschaft := false } .nein = .nein ∧ vorladungVollstaendig { m with persoenlich := false } .nein = .nein ∧ vorladungVollstaendig { m with folgen := false } .nein = .nein ∧ vorladungVollstaendig { m with gebuehren := false } .nein = .offen := by
   decide
 
 /-- Was die Finanzstrafbehörde vom Zeugen sehen will (§ 102 Abs 4). -/
@@ -217,7 +246,7 @@ inductive Vorlage where
   | verwahrterGegenstand
   /-- Verschlossenes Behältnis, das der Zeuge dem Beschuldigten überlassen hat, etwa ein Schließfach. -/
   | ueberlassenesBehaeltnis
-  /-- Anderes, etwa ein eigener Gegenstand des Zeugen. -/
+  /-- Anderes, etwa ein eigener Gegenstand des Zeugen; § 102 Abs 4 nennt es nicht (siehe Auslegung). -/
   | anderes
   deriving DecidableEq, Repr
 
@@ -226,13 +255,13 @@ def mussVorlegen (tag : Datum) (aussagepflicht : Wertung) : Vorlage → Option W
   | .unterlage b => some (Wertung.und aussagepflicht (Wertung.ofBool b))
   | .daten b => if seit .bundesfinanzgericht2014 tag then some (Wertung.und aussagepflicht (Wertung.ofBool b)) else none
   | .verwahrterGegenstand | .ueberlassenesBehaeltnis => some aussagepflicht
-  | .anderes => some .nein
+  | .anderes => some (Wertung.und aussagepflicht .offen)
 
 /-- Beispiele zur Vorlage, Grenztag 1. Jänner 2014. -/
 theorem finstrg_vorlage_beispiele :
     let v := mussVorlegen ⟨2026, 3, 2⟩
     v .ja (.unterlage true) = some .ja ∧ v .ja (.unterlage false) = some .nein ∧ v .nein (.unterlage true) = some .nein ∧ v .ja (.daten true) = some .ja ∧ v .ja (.daten false) = some .nein ∧ v .ja .verwahrterGegenstand = some .ja ∧
-    v .nein .verwahrterGegenstand = some .nein ∧ v .ja .ueberlassenesBehaeltnis = some .ja ∧ v .ja .anderes = some .nein ∧ mussVorlegen ⟨2013, 12, 31⟩ .ja (.daten true) = none ∧ mussVorlegen ⟨2014, 1, 1⟩ .ja (.daten true) = some .ja := by
+    v .nein .verwahrterGegenstand = some .nein ∧ v .ja .ueberlassenesBehaeltnis = some .ja ∧ v .ja .anderes = some .offen ∧ v .nein .anderes = some .nein ∧ mussVorlegen ⟨2013, 12, 31⟩ .ja (.daten true) = none ∧ mussVorlegen ⟨2014, 1, 1⟩ .ja (.daten true) = some .ja := by
   decide +kernel
 
 /-! ## Wenn der Zeuge nicht mitwirkt (§ 105) -/
@@ -293,12 +322,57 @@ theorem vorfuehrung_lesarten :
     vorfuehrung { musterVorfuehrung with entschuldigt := .ja } = .nein ∧ vorfuehrungWortlaut { musterVorfuehrung with entschuldigt := .ja } = .ja ∧ vorfuehrungWortlaut musterVorfuehrung = vorfuehrung musterVorfuehrung := by
   decide
 
-/-- § 105 mit § 56 Abs 2 und VwGH 90/09/0181: Darf gegen den ausgebliebenen Zeugen eine Zwangsstrafe verhängt werden? `betragAngedroht`: in der Vorladung mit einem Betrag angedroht; `eigenhaendig`: zu eigenen Handen zugestellt. -/
-def zwangsstrafe (entschuldigt : Wertung) (betragAngedroht eigenhaendig : Bool) : Wertung := Wertung.und (Wertung.nicht entschuldigt) (Wertung.ofBool (betragAngedroht && eigenhaendig))
+/-- Wie die Zwangsstrafe in der Vorladung angedroht war. -/
+inductive Androhung where
+  | keine
+  /-- Angedroht, aber ohne Betrag. -/
+  | ohneBetrag
+  /-- Angedroht mit einem Betrag in Euro. -/
+  | mitBetrag (euro : Nat)
+  deriving DecidableEq, Repr
 
-/-- Beispiele zur Zwangsstrafe. -/
+/-- § 111 Abs 3 BAO: Höchstbetrag der einzelnen Zwangsstrafe in Euro. -/
+def zwangsstrafeHoechstens : Nat := 5000
+
+/-- § 105 mit § 91 Abs 3 und § 111 Abs 3 BAO (§ 56 Abs 2): Darf gegen den ausgebliebenen Zeugen eine Zwangsstrafe von `euro` verhängt werden? `eigenhaendig`: Die Vorladung war zu eigenen Handen zugestellt. Ohne angedrohten Betrag und über dem angedrohten Betrag `offen` (siehe Auslegung). -/
+def zwangsstrafe (entschuldigt : Wertung) (a : Androhung) (eigenhaendig : Bool) (euro : Nat) : Wertung :=
+  Wertung.und (Wertung.nicht entschuldigt) <| Wertung.und (Wertung.ofBool (eigenhaendig && decide (euro ≤ zwangsstrafeHoechstens))) <| match a with
+    | .keine => .nein
+    | .ohneBetrag => .offen
+    | .mitBetrag b => if euro ≤ b then .ja else .offen
+
+/-- Beispiele zu jeder Voraussetzung und zum Höchstbetrag. -/
 theorem finstrg_zwangsstrafe_beispiele :
-    zwangsstrafe .nein true true = .ja ∧ zwangsstrafe .ja true true = .nein ∧ zwangsstrafe .nein false true = .nein ∧ zwangsstrafe .nein true false = .nein ∧ zwangsstrafe .offen true true = .offen := by
+    zwangsstrafe .nein (.mitBetrag 500) true 500 = .ja ∧ zwangsstrafe .nein (.mitBetrag 500) true 501 = .offen ∧ zwangsstrafe .ja (.mitBetrag 500) true 500 = .nein ∧ zwangsstrafe .nein .keine true 500 = .nein ∧ zwangsstrafe .nein .ohneBetrag true 500 = .offen ∧ zwangsstrafe .nein (.mitBetrag 500) false 500 = .nein ∧
+    zwangsstrafe .offen (.mitBetrag 500) true 500 = .offen ∧ zwangsstrafe .nein (.mitBetrag 6000) true 5000 = .ja ∧ zwangsstrafe .nein (.mitBetrag 6000) true 5001 = .nein := by
+  decide
+
+/-- Wer die Amtshandlung stört oder den Anstand verletzt, und was schon geschah (§ 112 BAO). -/
+structure Stoerung where
+  ermahnt : Bool
+  /-- Nach der erfolglosen Ermahnung wurde die Ordnungsstrafe angedroht. -/
+  angedroht : Bool
+  /-- Er vertritt als öffentliches Organ oder berufsmäßiger Parteienvertreter und untersteht einem Disziplinarrecht (Abs 5). -/
+  disziplinarrecht : Bool
+  deriving DecidableEq, Repr
+
+/-- Was der Leiter der Amtshandlung als Nächstes darf. -/
+inductive Ordnungsfolge where
+  | ermahnen
+  | androhen
+  /-- Ordnungsstrafe bis zu diesem Betrag in Euro. -/
+  | strafeBis (euro : Nat)
+  /-- Keine Strafe, sondern Anzeige an die Disziplinarbehörde. -/
+  | anzeige
+  deriving DecidableEq, Repr
+
+/-- § 112 Abs 2 und 5 BAO (§ 56 Abs 2): Störung bei einer Vernehmung im Untersuchungsverfahren. Nach der Androhung darf er statt der Strafe auch das Wort entziehen, die Person entfernen lassen oder ihr auftragen, einen Bevollmächtigten zu bestellen. Abs 5 ersetzt nur die Strafe; angedroht werden muss die Anzeige nicht. Für die mündliche Verhandlung hat § 127 FinStrG eigene Regeln. -/
+def ordnungsstrafe (s : Stoerung) : Ordnungsfolge :=
+  if !s.ermahnt then .ermahnen else if s.disziplinarrecht then .anzeige else if !s.angedroht then .androhen else .strafeBis 700
+
+/-- Beispiele zu jeder Stufe. -/
+theorem finstrg_ordnungsstrafe_beispiele :
+    ordnungsstrafe ⟨false, false, false⟩ = .ermahnen ∧ ordnungsstrafe ⟨true, false, false⟩ = .androhen ∧ ordnungsstrafe ⟨true, true, false⟩ = .strafeBis 700 ∧ ordnungsstrafe ⟨true, true, true⟩ = .anzeige ∧ ordnungsstrafe ⟨false, false, true⟩ = .ermahnen := by
   decide
 
 /-! ## Vernehmung und Eid (§§ 106, 107) -/
@@ -410,7 +484,7 @@ def barauslagen (tag : Datum) : Barauslagengrund := if seit .aufnahme2022 tag th
 theorem barauslagen_grenztag : barauslagen ⟨2022, 7, 19⟩ = .analogie ∧ barauslagen ⟨2022, 7, 20⟩ = .gesetz := by
   decide +kernel
 
-/-- **Brücke zum GebAG:** „im gleichen Ausmaß wie Zeugen im gerichtlichen Verfahren“: Für eine Vernehmung im Jahr 2026 beträgt die Pauschale für Zeitversäumnis 20,60 Euro je begonnener Stunde (§ 18 Abs 1 Z 1 GebAG). -/
+/-- **Brücke zum GebAG:** „im gleichen Ausmaß wie Zeugen im gerichtlichen Verfahren“: Für eine Vernehmung im Jahr 2026 beträgt die Pauschale für Zeitversäumnis 20,60 Euro je begonnener Stunde (§ 18 Abs 1 Z 1 GebAG; der Betrag stammt aus der Anpassungsverordnung). Sie steht nur zu, soweit der Zeuge „einen Vermögensnachteil erleidet“ (§ 3 Abs 1 Z 2 GebAG, `NOR40095132`). -/
 theorem zeugengebuehr_wie_gericht :
     (GebAG.Zeuge.stufeAm (Datum.toTag ⟨2026, 3, 2⟩)).map (fun s => GebAG.Zeuge.betrag s .zeit) = some 2060 := by
   decide +kernel
