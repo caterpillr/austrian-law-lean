@@ -7,7 +7,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 </style>
 <rect width="1200" height="760" fill="var(--bg)"/>
 <text x="12" y="24" font-size="18" font-weight="700">Wie weit ist das Projekt? Alle geltenden Gesetze</text>
-<text x="12" y="44" font-size="12.5" class="s">Je größer das Feld, desto umfangreicher das Gesetz (Stand 2026-12-09) · je dunkler das Grün, desto mehr ist erfasst · gestrichelt = kleine Vorschriften, als Gruppe erfasst</text>
+<text x="12" y="44" font-size="12.5" class="s">Je größer das Feld, desto umfangreicher das Gesetz (Stand 2026-12-09) · je dunkler das Grün, desto mehr ist erfasst · gestrichelt = als Gruppe</text>
 <rect x="6.0" y="69.0" width="700.9" height="635.0" fill="var(--zelle)"/>
 <rect class="k" x="6.0" y="451.3" width="45.1" height="31.4" fill="var(--zelle)"><title>Geschäftsordnung für die Gerichte I. und II. Instanz (506 Bestimmungen)</title></rect>
 <rect class="k" x="6.0" y="482.7" width="45.1" height="31.3" fill="var(--zelle)"><title>Assoziierungsabkommen zwischen EU, EURATOM, Mitgliedstaaten und Moldau (505 Bestimmungen)</title></rect>

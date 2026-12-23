@@ -183,7 +183,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
     teile.append(f'<rect width="{B}" height="{H}" fill="var(--bg)"/>')
     teile.append(f'<text x="12" y="24" font-size="18" font-weight="700">Wie weit ist das Projekt? Alle geltenden Gesetze</text>')
     teile.append(f'<text x="12" y="44" font-size="12.5" class="s">Je größer das Feld, desto umfangreicher das Gesetz (Stand {escape(str(umfang.get("stand")))}) · '
-                 f'je dunkler das Grün, desto mehr ist erfasst · gestrichelt = kleine Vorschriften, als Gruppe erfasst</text>')
+                 f'je dunkler das Grün, desto mehr ist erfasst · gestrichelt = als Gruppe</text>')
     zonen = squarify(summen, 6, KOPF, B - 12, H - KOPF - FUSS)
     for kreis, (zx, zy, zw, zh), summe in zip(reihe, zonen, summen):
         liste = sorted(kreise[kreis], key=lambda g: -g["dokumente"])
