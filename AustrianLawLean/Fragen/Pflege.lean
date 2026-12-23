@@ -113,9 +113,10 @@ theorem frage_stoerung_keine_massnahme_moeglich :
   decide
 
 open KSchG.Heimvertrag in
-/-- **Frage:** Das Heim hat sich meiner Mutter gegenüber vertraglich zu besonderen Pflegeleistungen verpflichtet. Darf es ihr wegen dieses Verhaltens kündigen?
+/-- **Frage:** Das Heim hat sich meiner Mutter gegenüber vertraglich zu besonderen Pflegeleistungen verpflichtet. Darf es ihr kündigen, weil sie den Heimbetrieb schwer stört?
     **Antwort:** Nein, unter der Annahme, dass es eine solche Verpflichtung zu besonderen Pflegeleistungen ist: Nach OGH 7 Ob 102/16z (und ErläutRV 202 BlgNR XXII. GP) kann sich der
-    Träger dann nicht auf § 27i Abs 1 Z 3 berufen. Im Wortlaut steht das nicht. -/
+    Träger dann nicht auf § 27i Abs 1 Z 3 berufen. Im Wortlaut steht das nicht. Andere Kündigungsgründe (etwa Z 2 oder Z 4)
+    betrifft die Antwort nicht. -/
 theorem frage_stoerung_pflegezusage :
     pruefeKuendigung
       { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := true, alleZumutbarenErgriffen := .ja,

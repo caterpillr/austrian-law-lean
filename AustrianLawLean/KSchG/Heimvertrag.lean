@@ -247,14 +247,16 @@ fehlender Maßnahme auseinandergehen können, bleibt es `offen` (`ohne_zumutbare
   Leistungen im Sinn von § 27d Abs 2 erbringt (der Aufrufer meldet nur, ob die Angabe oder der Hinweis
   im Vertrag steht).
 * Der zeitliche Geltungsbereich: Das Modell prüft kein Datum; § 27i gilt in der gelesenen Fassung seit 1. 7. 2004. Für
-  ältere Verträge enthält § 41a Abs 17 KSchG eine Übergangsbestimmung; nach dem Justizausschuss (AB 377 BlgNR XXII. GP, zu
-  Z 4) sollen die neuen Bestimmungen auf sie anzuwenden sein, wenn sich der maßgebliche Sachverhalt nach dem Inkrafttreten
-  ereignet. Ihr Wortlaut ist hier nicht gelesen.
+  ältere Verträge enthält § 41a Abs 17 KSchG eine Übergangsbestimmung; nach der im Bericht AB 377 BlgNR XXII. GP wiedergegebenen
+  Begründung des Abänderungsantrags (‚Zu Z 4‘) sollen die neuen Bestimmungen auf sie anzuwenden sein, wenn sich der
+  maßgebliche Sachverhalt nach dem Inkrafttreten ereignet. Der Justizausschuss hält selbst fest, dass sonst keine Rückwirkung
+  auf vor dem 1. 7. 2004 geschlossene Verträge stattfindet, und geht von einer Anpassung in angemessener Zeit aus.
+  Ihr Wortlaut ist hier nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 27b, 27d bis 27i KSchG, OGH RS0130860, RS0130861, RS0124338, RS0121719 | `z4_braucht_ermahnung_und_zwei_monate`, `genehmigung_entfaellt_nur_bei_gedecktem_entgelt`, `sprung_bei_vier_tagen`, `erstattung_le_voraus`, `grundLiegtVorW_exakt`, `ohne_zumutbare_massnahme_lesarten`
+-- Modultabelle: §§ 27b, 27d bis 27i KSchG, OGH RS0130860, RS0130861, RS0124338, RS0121719 | `z4_braucht_ermahnung_und_zwei_monate`, `genehmigung_entfaellt_nur_bei_gedecktem_entgelt`, `sprung_bei_vier_tagen`, `erstattung_le_voraus`, `grundLiegtVorW_exakt`, `unterlassene_massnahme_kein_grund`
 
 namespace AustrianLawLean.KSchG.Heimvertrag
 
@@ -576,10 +578,10 @@ inductive Ergebnis where
   | formMangel
   /-- Es liegt kein wichtiger Grund vor; die Kündigung ist nach § 27i Abs 1 nicht zulässig. -/
   | keinWichtigerGrund
-  /-- Schriftform und Angabe der Gründe sind gewahrt, die Tatsachen der Z 3 (ordnungsgemäße Ermahnung, ergriffene Abhilfe)
-      stehen fest, aber ob dem Träger oder den anderen Bewohnern der weitere Aufenthalt nicht mehr zugemutet werden kann
-      (`unzumutbar`), oder bei einem sonstigen Grund, ob das Gericht ihn als gleich bedeutsam wertet (`gleichwertig`), ist
-      `offen` (AP 209c): weder zulässig noch unzulässig, kein Ende berechnet. -/
+  /-- Schriftform und Angabe der Gründe sind gewahrt, kein Glied von `grundLiegtVorW` steht auf `nein`, aber mindestens eine
+      Wertung, auf die es ankommt, ist `offen` (bei Z 3 `alleZumutbarenErgriffen`, `ohnePflegezusage`, `unzumutbar` und, wenn
+      keine Maßnahme ergriffen wurde, `ohneMassnahmeGenuegt`; bei einem sonstigen Grund `gleichwertig`; AP 209c, Issue #873):
+      weder zulässig noch unzulässig, kein Ende berechnet. -/
   | wichtigerGrundOffen
   /-- Zulässig; das Vertragsverhältnis endet zum Ende dieses Monats (Monatsnummer). -/
   | zulaessigZumEnde (monat : Nat)
@@ -587,7 +589,7 @@ inductive Ergebnis where
 
 /-- § 27i Abs 1: Prüfung der Kündigung durch den Heimträger. Zuerst die Form (Schriftform, Gründe angegeben: `formMangel`),
     dann der Grund (`grundLiegtVorW`): `nein` ergibt `keinWichtigerGrund` (auch wenn eine Wertung offen ist, aber eine Tatsache
-    fehlt), `ja` das Ende `zulaessigZumEnde`, `offen` den Ausgang `wichtigerGrundOffen`. -/
+    fehlt oder eine andere Wertung verneint ist), `ja` das Ende `zulaessigZumEnde`, `offen` den Ausgang `wichtigerGrundOffen`. -/
 def pruefeKuendigung (k : Kuendigung) : Ergebnis :=
   if !k.schriftlich || !k.gruendeAngegeben then .formMangel
   else match grundLiegtVorW k with
@@ -1154,7 +1156,7 @@ example : pruefeKuendigung
       ohnePflegezusage := .ja, unzumutbar := .ja, kuendigungsMonat := 5 } = .keinWichtigerGrund := by decide
 
 /-- **Satz (Lesarten ohne ergriffene Maßnahme):** War keine Maßnahme zumutbar (`alleZumutbarenErgriffen = ja` ohne
-    ergriffene Maßnahme) und steht alles andere fest, hängt der Ausgang allein an `ohneMassnahmeGenuegt`: offen, nach dem Schluss aus ‚alle zumutbaren‘ zulässig, nach der Lesart des Wortlauts kein Grund. -/
+    ergriffene Maßnahme) und steht alles andere fest, hängt der Ausgang allein an `ohneMassnahmeGenuegt`: offen, nach dem Schluss aus ‚alle zumutbaren‘ zulässig, nach der Lesart des Wortlauts kein Grund. (Ausgewiesen: folgt durch Ausrechnen der Definition.) -/
 theorem ohne_zumutbare_massnahme_lesarten (m : Nat) :
     let k : Kuendigung :=
       { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := false, alleZumutbarenErgriffen := .ja,
