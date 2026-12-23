@@ -93,13 +93,13 @@ siehe unten).
 Gelesen am 23. Dezember 2026; Ausschussberichte nicht gelesen.
 
 * **§ 3 Abs 2, Verweis ‚Abs. 3 Z 2‘** (Issue #1052, zweite Stelle): In der Fassung vom 1. April 2017 (`NOR40173182`)
-  stand dort „Abs. 1 Z 3 bzw. Z 4“. Der Initiativantrag 2017/A XXV. GP, Begründung ‚Zu Z 2 (§ 3 Abs. 2)‘
+  stand dort „Abs. 1 Z 3 bzw. Z 4“. Der Initiativantrag 2017/A XXV. GP (zur Novelle BGBl. I Nr. 47/2017), Begründung ‚Zu Z 2 (§ 3 Abs. 2)‘
   (https://www.parlament.gv.at/dokument/XXV/A/2017/fnameorig_619243.html), beschreibt § 3 Abs 3 Z 2 (Projektarbeit
   statt Klausurarbeit im Fachbereich) und sagt, eine Anrechnung gleichwertiger Projektarbeiten sei bisher nicht
   vorgesehen ‚und soll durch eine Ausweitung des Zitats in § 3 Abs. 2 auch auf die Bestimmung des Abs. 3 Z 2
   ermöglicht werden.‘ Danach ist der Verweis gewollt, kein Redaktionsfehler. Im Modell ohne Folge: Der Fachbereich ist
   eine Teilprüfung, gleich in welcher Form (`entfallBerechtigt`).
-* **§ 7 Abs 4, zwei Monate und drei Wiederholungen** (Issue #1053): ErläutRV 682 BlgNR XXV. GP, ‚Zu Z 6 und 7 (§ 7
+* **§ 7 Abs 4, zwei Monate und drei Wiederholungen** (Issue #1053): ErläutRV 682 BlgNR XXV. GP (zur Novelle BGBl. I Nr. 97/2015), ‚Zu Z 6 und 7 (§ 7
   Abs. 4 und § 8a Abs. 5)‘ (https://www.parlament.gv.at/dokument/XXV/I/682/fnameorig_423801.html): ‚Im
   Wiederholungsfall kann bereits nach zwei Monaten angetreten werden (vgl. die analoge Bestimmung des § 16 Abs. 1 der
   Externistenprüfungsverordnung). Es bestehen drei Wiederholungsmöglichkeiten (vgl. § 16 Abs. 1 und 2 der
@@ -109,8 +109,9 @@ Gelesen am 23. Dezember 2026; Ausschussberichte nicht gelesen.
   weiteren Wiederholungen“. Das stützt die Zahl drei (vier Antritte). Ob je Teilprüfung gezählt wird, sagen die
   Erläuterungen nicht ausdrücklich (Annahme 2 stützt sich auf „jeweils“); ab welchem Tag die zwei Monate laufen,
   sagen weder sie noch § 16 (Annahme 1 bleibt Lesart). § 40 Abs 1 SchUG nicht gelesen.
-* **Frühere Fassung des § 7 Abs 4** (am 1. Jänner 2012, `NOR40100905`): „nach Ablauf von drei Monaten höchstens
-  zweimal“. Das Modell rechnet nur die geltende Fassung; für frühere Antritte gelten seine Zahlen nicht.
+* **Frühere Fassung des § 7 Abs 4** (`NOR40100905`, so noch am 1. Juni 2015): „nach Ablauf von drei Monaten höchstens
+  zweimal“. Am 1. Jänner 2016 (`NOR40173183`) standen schon zwei Monate und drei Wiederholungen da. Das Modell rechnet
+  die alte Regel nicht; welche Fassung für frühere Antritte gilt (Übergangsrecht), ist nicht geprüft.
 
 ## Befunde
 
@@ -164,11 +165,11 @@ zuständige Bundesminister hat durch Verordnung jene Meister-, Befähigungs- und
 diesen Anforderungen entsprechen.“ (`NOR40192069`)
 
 **Rechtsprechung:** VfGH V 11/2018, 14. 6. 2018 (Rechtssatz, `ECLI:AT:VFGH:2018:V11.2018`,
-https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20180614_18V00011_01): „Jene Meister-,
+https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Vfgh&Dokumentnummer=JFR_20180614_18V00011_01): »Jene Meister-,
 Befähigungs- und sonstigen Prüfungen, die diesen Anforderungen entsprechen, sind vom zuständigen Bundesminister durch
-Verordnung abschließend festzulegen. Nach diesem System scheidet eine Einzelfallprüfung aus.“ Zugleich: „Aus §3 Abs2
+Verordnung abschließend festzulegen. Nach diesem System scheidet eine Einzelfallprüfung aus.« Zugleich: »Aus §3 Abs2
 BRPG folgt, dass die Einbeziehung von Abschlussprüfungen, die an anderen als nach dem SchOG geregelten Schulen
-abgelegt werden, in §2 Z5 BRP-Ersatz-V nicht nur zulässig, sondern im Fall der Gleichwertigkeit verpflichtend ist.“
+abgelegt werden, in §2 Z5 BRP-Ersatz-V nicht nur zulässig, sondern im Fall der Gleichwertigkeit verpflichtend ist.«
 
 **Modell:** folgt dem VfGH: Der Entfall hängt an der Eigenschaft „in der Verordnung genannt“ (`entfallBerechtigt`); eine
 Einzelfall-Gleichwertigkeit gibt es im Modell nicht. Die Verordnung selbst (welche Prüfungen sie nennt) ist nicht
@@ -180,9 +181,9 @@ legt nach dem Wortlaut nur fest, welche Prüfungen das sind.
 * Inhalt, Dauer und Form der Teilprüfungen (fünf Stunden, viereinhalb Stunden, mündlich und schriftlich), die Wahlfreiheit
   der Fremdsprache, Projektarbeit (§ 3 Abs 3; der Entfall nach § 3 Abs 2 erfasst sie mit dem Fachbereich, siehe
   „Materialien“), die Verordnung über den Ersatz von Prüfungsgebieten (BGBl. II Nr. 268/2000; nicht geprüft).
-* Ob neben § 7 Abs 4 über § 1 Abs 3 weitere Regeln des § 16 der Externistenprüfungsverordnung gelten (etwa die
-  Höchstfrist von vier Monaten oder der Termin nach den Hauptferien), und die frühere Fassung des § 7 Abs 4 (siehe
-  „Materialien“).
+* Welche weiteren Regeln des § 16 der Externistenprüfungsverordnung über § 1 Abs 3 neben § 7 Abs 4 gelten (etwa Abs 3:
+  keine Wiederholung einer positiv beurteilten Klausurarbeit; die Höchstfrist von vier Monaten).
+* Die frühere Fassung des § 7 Abs 4 (siehe „Materialien“).
 * Prüfungskommission, Vorsitz, Termine (§§ 5, 6 Abs 1 bis 4), Lehrgänge und ihre Anerkennung (§§ 8, 8a), Zeugnisse
   (§ 9a), Prüfungsgebühren und Abgeltung (§ 11), Übergangsbestimmungen (§§ 11b, 11c).
 * Widerspruch (§ 10 mit §§ 70, 71 SchUG; zwei Wochen, begründeter Antrag beim Vorsitzenden; nicht gegen die
