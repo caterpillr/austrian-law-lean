@@ -1,0 +1,48 @@
+import AustrianLawLean.ABGB.AuslegungWortlaut
+
+/-!
+# Fragen: Eindeutiger Wortlaut
+
+Beispielfragen an `ABGB.AuslegungWortlaut` (Issue #399). Die Antworten gelten im Modell und nur für die dort gelesenen
+Rechtssätze. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.AuslegungWortlaut
+
+open ABGB.AuslegungWortlaut
+
+/-- **Frage:** Der Wortlaut eines Gesetzes ist klar. Genügt das allein, damit nach der Rechtsprechung des OGH eine
+    ‚korrigierende‘ Auslegung nach dem Zweck ausgeschlossen ist?
+    **Antwort:** Offen, soweit es um die gelesenen Rechtssätze geht: RS0008768 schließt die Korrektur nur aus, wenn außerdem das
+    Gesetz relativ jung ist und die Materialien mit dem Wortlaut vollkommen übereinstimmen. Dass der klare Wortlaut allein genügt,
+    sagt keiner von ihnen, dass er nicht genügt, ebenso wenig. -/
+theorem frage_wortlaut_allein :
+    korrekturAusgeschlossen ⟨.offen, .ja, .offen, .nein⟩ = .offen ∧
+    korrekturAusgeschlossen ⟨.ja, .ja, .ja, .nein⟩ = .ja := by
+  decide
+
+/-- **Frage:** Wörtlich gelesen bliebe eine Bestimmung des Gesetzes ohne jedes Anwendungsgebiet. Die Materialien decken den
+    Wortlaut nicht. Bleibt ein Zivilgericht trotzdem beim klaren Wortlaut stehen?
+    **Antwort:** Nein, nach OGH RS0010053 darf bei der wörtlichen Auslegung dann nicht stehengeblieben werden. -/
+theorem frage_sinnlose_bestimmung :
+    korrekturAusgeschlossen ⟨.offen, .ja, .nein, .ja⟩ = .nein := by
+  decide
+
+/-- **Frage:** Ein Verwaltungsgesetz ist nach seinem Wortlaut klar und eindeutig. Ist nach dem Verwaltungsgerichtshof noch Raum
+    für eine weitergehende Auslegung nach anderen Methoden?
+    **Antwort:** Nein, grundsätzlich nicht (VwGH, ECLI:AT:VWGH:2022:RO2018080001.J03). ‚Grundsätzlich‘ lässt Ausnahmen offen, die
+    das Modell nicht kennt. -/
+theorem frage_vwgh :
+    vwghKeinRaum .ja = .ja := by
+  decide
+
+/-- **Frage:** Ist ein eindeutiger Wortlaut nach dem OGH die Grenze jeder juristischen Argumentation, auch der Analogie?
+    **Antwort:** Offen ohne Wertung: Nach RS0008765 ist er es nicht, nach dem Beisatz T2 gilt das aber nicht, wenn er keine
+    offenbaren Wertungswidersprüche provoziert, mit dem Wertungskonsens nicht unvereinbar ist und der Natur der Sache nicht
+    zuwiderläuft. -/
+theorem frage_grenze_der_argumentation :
+    keineGrenze ⟨.offen, .offen, .offen⟩ = .offen ∧ keineGrenze ⟨.ja, .offen, .offen⟩ = .ja ∧
+    keineGrenze ⟨.nein, .nein, .nein⟩ = .nein := by
+  decide
+
+end AustrianLawLean.Fragen.AuslegungWortlaut
