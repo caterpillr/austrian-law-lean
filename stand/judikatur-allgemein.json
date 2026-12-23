@@ -1559,6 +1559,44 @@
     },
     {
       "gesichtet": [],
+      "norm": "SammlungsG Wr",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WrSG/Sammlung.lean"
+      ],
+      "notiz": "VGW-001/003/25424/2014 (Straßensammlung ohne Bewilligung), im Kopf; erste Instanz"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SammlungsG Krnt",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/KtnSG/Sammlung.lean"
+      ],
+      "notiz": "K II-4/79 (Kompetenzfeststellung zum Entwurf), im Kopf"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SammlungsG Vlbg",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgSG/Sammlung.lean"
+      ],
+      "notiz": "0266/67, drei Rechtssätze zur Fassung 1948, im Kopf"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SammlungsG NÖ 1974 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnSG/Sammlung.lean",
+        "AustrianLawLean/WrSG/Sammlung.lean",
+        "AustrianLawLean/Fragen/Sammlungen.lean"
+      ],
+      "notiz": "90/01/0217 (Förderer-Werbung als bewilligungspflichtige Sammlung), in KtnSG, WrSG und Fragen"
+    },
+    {
+      "gesichtet": [],
       "norm": "VeranstaltungsG Wr 2020",
       "gericht": "Vwgh",
       "dateien": [
