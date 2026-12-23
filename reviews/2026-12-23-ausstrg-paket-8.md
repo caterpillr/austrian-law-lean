@@ -6,7 +6,7 @@
 | --- | --- |
 | `AussStrG/Beurkundungen.lean` (neu) | §§ 186 bis 191, 206, 207b, 207l |
 | `AussStrG/Uebergangsrecht.lean` (neu) | §§ 200, 201, 207, Art 12 § 1, Art 16 (BGBl I 52/2009), Art 18 §§ 3 und 4 |
-| `AussStrG/Geltung.lean` (ergänzt) | Geltungsbeginn je Absatz für §§ 187 bis 191; zwei Textstellen im Dateikopf |
+| `AussStrG/Geltung.lean` (ergänzt) | Geltungsbeginn je Absatz für §§ 187 bis 191, Ausgang `nichtInGeltung` (§ 191 von 2009 bis 2015, §§ 192 bis 198 seit 2009); Textstellen im Dateikopf |
 | `Fragen/Beglaubigung.lean` (neu) | zwei Fragen (Beglaubigung beim Gericht; Gültigkeit des Vertrags) |
 
 ## Lesarten
@@ -24,7 +24,7 @@
 | Bestimmung | Funktion | Tag davor | Tag danach |
 | --- | --- | --- | --- |
 | § 199 Abs 1 | `Geltung.stand` (bestand) | 31.12.2004 | 1.1.2005 |
-| § 199 Abs 2 | Vermerk in `Geltung` (Paket 5 bzw. Paket 6) | | |
+| § 199 Abs 2 | nicht gerechnet, Vermerk in `Geltung`: Sachwalterrecht vor dem 1.7.2018 | | |
 | § 200 Abs 1 | `Uebergangsrecht.aufgehoben200` | | |
 | § 200 Abs 2 | `altesRechtWeiter` | 31.12.2004: weiter, wenn angeordnet | 1.1.2005: nein |
 | § 201 | `verweisZiel201` | | |
@@ -39,7 +39,8 @@
 | § 207l | `beurkundungsRecht` (§ 188 Abs 2), `schriftform188` | 30.6.2016 | 1.7.2016 |
 | §§ 207a, 207c bis 207i, 207n | `Geltung` (bestand) | | |
 | § 207j, § 207m, §§ 207o bis 207t | `Geltung` (Paket 5) | | |
-| § 207g zu § 154, § 207k, § 207s zu § 146 Abs 4 | Paket 6 | | |
+| § 207g zu § 154, § 207k Abs 2 und 3 für §§ 143 bis 160a, § 207s zu § 146 Abs 4 | Paket 6 | | |
+| § 207k Abs 3 für § 191 | `einwand191` (Todestag) | 16.8.2015: nicht geregelt | 17.8.2015: besteht |
 | § 208 | nicht modelliert (Vollziehung) | | |
 | Art 16 Abs 1 Satz 1 (52/2009) | `inKraft2009Nr52` | | 1.7.2009 |
 | Art 16 Abs 4 (§§ 62, 63) | `neu62Und63` | 30.6.2009: alt | 1.7.2009: neu |
@@ -63,7 +64,7 @@
 | `anbringung188` | § 188 Abs 1 Schlussteil | „entsprechend dem Antrag entweder … oder“, „Signatur der Justiz“ |
 | `aufbewahrung188` | § 188 Abs 1 Schlussteil | „Falls der Antragsteller nicht anderes bestimmt“, „mindestens zehn Jahre“ |
 | `schriftform188` | § 188 Abs 2 | „nach den Bestimmungen dieses Hauptstückes beglaubigten elektronischen Signaturen“, „Schriftlichkeit im Sinne des § 886 ABGB“ |
-| `protokoll188` | § 188 Abs 3 | „Ausweis mit Ausstellungsdatum und ausstellender Behörde“, „Gegenstand der Urkunde“, „zu unterschreiben“, „zweier Zeugen, von denen einer den Namen … beisetzt“ |
+| `protokoll188` | § 188 Abs 3, Abs 4 Satz 4 | „Das Protokoll kann sich auf einen Hinweis … beschränken“, „Ausweis mit Ausstellungsdatum und ausstellender Behörde“, „Gegenstand der Urkunde“, „zu unterschreiben“, „zweier Zeugen, von denen einer den Namen … beisetzt“ |
 | `nurHinweis188` | § 188 Abs 4 Satz 4 | „wenn auch der Identitätsnachweis … in elektronischer Form … aufbewahrt werden kann“ |
 | `fehlt188` | § 188 Abs 4 | „Vor- und Familiennamen sowie die Anschrift“, „Auf Verlangen …, in Grundbuchssachen auch von Amts wegen“, „auf besonderen Wunsch auch der Ort“, „hinzuweisen“ |
 | `vermerkBestaetigt` | § 188 Abs 1, OGH 7 Ob 91/06t | „die Echtheit“ |
@@ -73,7 +74,7 @@
 | `gerichtsurkundeSignieren188` | § 188 Abs 7 | „Von den Gerichten ausgestellte öffentliche Urkunden, die den Namen des gerichtlichen Entscheidungsorgans enthalten“ |
 | `uebersetzer190` | § 190 Abs 1, 2 | „allgemein beeideten und gerichtlich zertifizierten“, „nicht beigezogen werden“, „befähigte Person“, „zu beeiden“ |
 | `beifuegungen190` | § 190 Abs 1 | „Datum der Übersetzung, der Unterschrift und des Siegels“ |
-| `einwand191` | § 191, § 207k Abs 3 | „Einwände gegen die Authentizität“, „Art. 59 Abs. 2 EuErbVO“ |
+| `einwand191` | § 191, § 207k Abs 3 | „Einwände gegen die Authentizität“, „Art. 59 Abs. 2 EuErbVO“, „an oder nach diesem Tag gestorben“ |
 | `aufgehoben200`, `altesRechtWeiter` | § 200 | „soweit dies im Folgenden angeordnet ist“ |
 | `verweisZiel201` | § 201 | „in bundesgesetzlichen Vorschriften“, „Erste Hauptstück … einschließlich der Übergangsvorschriften“ |
 | `feilbietungsrecht` | § 207, Art 12 § 1 Abs 2 | „nach dem 31. Dezember 2004 bei Gericht eingelangt“, „vor dem 1. Jänner 2009 bei Gericht eingelangt“ |
@@ -83,10 +84,10 @@
 
 ## Schnittstellen
 
-* Paket 6: § 205, § 207k Abs 3 (bei `einwand191` Eingabe), § 207g zu § 154, § 207s zu § 146 Abs 4, § 199 Abs 2 für §§ 143 ff.
+* Paket 6: § 205, § 207k Abs 2 und 3 für §§ 143 bis 160a, § 207g zu § 154, § 207s zu § 146 Abs 4. § 207k Abs 3 für § 191 rechnet dieses Paket.
 * Paket 7: § 172 (Amtsbestätigung zur Vertretung der Verlassenschaft); `bestaetigung186` liefert dafür `gerichtskommissaer`.
 * Paket 5: nichts importiert; `Geltung`-Funktionen zu §§ 204 Abs 7/8, 207m, 207j, 207o bis 207t und der Vermerk zu § 199 Abs 2 unverändert.
-* Beim Zusammenführen: In `Geltung.fassungAb` stehen neue Zweige für §§ 187 bis 191. Ergänzt ein anderes Paket selbst einen Zweig für § 191, ist er doppelt.
+* Beim Zusammenführen: In `Geltung.fassungAb` stehen neue Zweige für §§ 187 bis 198; `Geltung.Stand` hat den Konstruktor `nichtInGeltung`, jedes `match` darüber braucht den Zweig.
 * `Grundlagen.Datum.toTag` wird nicht verwendet.
 
 ## Geänderte veröffentlichte Ergebnisse
@@ -100,9 +101,12 @@ Vorher gab `Geltung.fassungAb` für diese Stellen den 1.1.2005; betroffen sind d
 | `Geltung.stand` § 188 Abs 2, 1.1.2005 bis 30.6.2016 | heutige Fassung | frühere Fassung | § 207l |
 | `Geltung.stand` § 189, 1.1.2005 bis 31.12.2009 | heutige Fassung | frühere Fassung | § 207b |
 | `Geltung.stand` § 190 Abs 1, 1.1.2005 bis 31.12.2009 | heutige Fassung | frühere Fassung | § 207b |
-| `Geltung.stand` § 191, 1.1.2005 bis 16.8.2015 | heutige Fassung | frühere Fassung (2009 bis 2015 gab es keinen § 191) | BGBl I 87/2015 |
+| `Geltung.stand` § 191, 1.1.2005 bis 31.12.2008 | heutige Fassung | frühere Fassung (freiwillige Feilbietung) | BGBl I 87/2015 |
+| `Geltung.stand` § 191, 1.1.2009 bis 16.8.2015 | heutige Fassung | nicht in Geltung | BGBl I 68/2008 |
+| `Geltung.stand` §§ 192 bis 198, 1.1.2005 bis 31.12.2008 | heutige Fassung | frühere Fassung | BGBl I 68/2008 |
+| `Geltung.stand` §§ 192 bis 198, seit 1.1.2009 | heutige Fassung | nicht in Geltung | BGBl I 68/2008 |
 
-Kein bisher bestehender Satz außerhalb von `Geltung` hat sich geändert; die 36 direkten Importeure bauen mit `--wfail`. Keine Signatur geändert.
+`Rekurs`, `RekursAusspruch` und `Revisionsrekurs` haben je einen Zweig für `nichtInGeltung` bekommen (von ihren Paragrafen nie erreicht); kein Ergebnis dort ändert sich. Alle 95 direkten und indirekten Importeure von `Geltung` bauen mit `--wfail`.
 
 ## Nicht modelliert
 
@@ -124,6 +128,13 @@ Kein Satz ohne brechenden Mutanten, keine Definition ohne Killer; `unberuehrt200
 * 1 verschiebt bei `schriftform188` den 1. auf den 2. Jänner 2010; der 1. Jänner 2010 erreicht diesen Zweig nicht.
 
 Der erste Lauf hatte Lücken (Zwischenzeit 2010 bis 2016, Protokoll vor 2010, § 186 im Jahr 2007, Listen in § 200 Abs 1 und Art 16 Abs 1); dafür sind `ausstr_beurkundung_zwischenzeit` und `ausstr_listen_vollstaendig` hinzugekommen. Nach der letzten Ergänzung wurden nur `bestaetigung186` und `zeugnis186` neu mutiert (36 gültig, 6 überlebt); die Zahl 48 ist daraus und aus dem zweiten vollen Lauf berechnet.
+
+Nach den Korrekturen aus dem Review wurden die geänderten Definitionen neu mutiert (die Zahlen oben sind für diese überholt):
+
+| Modul, Definitionen | Mutanten | gültig | getötet | überlebt |
+| --- | --- | --- | --- | --- |
+| `Geltung`: `stand`, `istAufgehoben`, `niemals`, `aufhebungFeilbietung` | 53 | 53 | 47 | 6 |
+| `Beurkundungen`: die elf im Review-Bericht genannten | 178 | 138 | 99 | 39 |
 
 ## Prüfungen
 

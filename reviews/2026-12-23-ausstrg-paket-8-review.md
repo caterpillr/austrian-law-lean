@@ -131,3 +131,34 @@ Je Befund eine Zeile:
 10. Zwei OGH-Entscheidungen zu Art 18 fehlen.
 11. Frage zum Grundbuch: Geburtsdatum nur als Partei.
 12. Drei Funktionen ohne Tag.
+
+## Erledigung
+
+Alle zwölf Befunde tragen.
+
+1. `protokoll188` rechnet § 188 Abs 4 Satz 4: neue Felder `imArchiv`, `nachweisElektronisch`, `archivHinweis`. In einem beschränkten Protokoll sind fehlender Ausweis und Gegenstand kein Mangel; die fehlende Unterschrift ist offen. Vor 2010 gilt der Satz nicht.
+2. `Geltung.Stand` hat den Ausgang `nichtInGeltung`: § 191 von 1. 1. 2009 bis 16. 8. 2015, §§ 192 bis 198 seit 1. 1. 2009. Von 2005 bis 2008 ist es `fruehereFassung` (auch die andere Materie, so im Docstring). `fassungAb` gibt für §§ 192 bis 198 das Datum `niemals`, `nurGeltend` hat dort nie ein Ergebnis. Die Vorfassungen §§ 191 bis 198 wurden zum 1. 1. 2007, 31. 12. 2008, 1. 1. 2009, 1. 1. 2012 und heute einzeln abgefragt (nicht jeder Paragraf zu jedem Tag). Zeile in `CORRECTIONS.md`.
+3. `nurHinweis188` und `gerichtsurkundeSignieren188` gehen über `beurkundungsRecht`; am 1. 1. 2010 `.offen`.
+4. `einwand191 (einwandNachArt59 : Bool) (todestag : Datum) : Ausgang` vergleicht nach § 207k Abs 3; `@key p207k/abs3`.
+5. `stelle189` und `siegelBestaetigen189` geben am 1. 1. 2010 `some none`, `signaturUeberbeglaubigung189` `some .offen`.
+6. `fehlt188`: nur der Ort gewünscht und sonst nichts fehlt: `some none`. Fehlt anderes, wird nur dieses gemeldet.
+7. Sätze `stand_ausstrg_grenzen_feilbietung` und `ausstr_einwand191_faelle` mit beiden Grenztagen.
+8. Der Vermerk zu § 199 Abs 2 war mit Paket 5 schon berichtigt. Betroffen sind §§ 122 Abs 3 und 4, 123 Abs 1 Z 6 und 7, 124 Abs 1, 126 Abs 1, 3 und 4, 127 und 130 in der Fassung BGBl I 92/2006; bis 30. 6. 2007 galt die Stammfassung (nachgelesen für §§ 127 und 130: `NOR40046755`, `NOR40046758`). Der alte Vermerk zu § 207k Abs 3 ist entfernt, der Paketbericht berichtigt.
+9. Zeile in `CORRECTIONS.md`.
+10. OGH 1 Ob 144/12a und 8 Ob 88/24k im Volltext gelesen und in `Uebergangsrecht` aufgenommen; `ehepaktAltesRecht` nennt Ehepakte nach §§ 1217 ff ABGB.
+11. Die Frage sagt: nur wenn du selbst Vertragspartei bist und es um das Grundbuch geht.
+12. `einsicht` und `anbringung188` haben den Tag als Eingabe. `fehlt187` bleibt ohne Tag (Angaben 2005 bis 2009 gleich aufgebaut), der Docstring sagt, dass sie das Recht vor 2005 nicht beantwortet.
+
+Geänderte Signaturen: `Geltung.Stand` (neuer Konstruktor; neu `aufhebungFeilbietung`, `istAufgehoben`, `niemals`), `Protokoll188` (drei Felder), `einsicht (tag) … : Option Ausgang`, `anbringung188 (tag) … : Option (Option Anbringung188)`, `einwand191`, `stelle189 : Option (Option Stelle189)`, `siegelBestaetigen189 : Option (Option Bool)`. `Rekurs`, `RekursAusspruch`, `Revisionsrekurs`: je ein Zweig für den neuen Konstruktor.
+
+### Offen
+
+* **§ 207g zu § 154 (Paket 6, hier nicht geändert):** § 154 Abs 1 lautet seit 1. 8. 2010 neu („Verlassenschaftsinsolvenzverfahren“ statt „Verlassenschaftskonkurs“, `NOR40118870` gegen `NOR40120170`). Paket 6 rechnet für § 154 Abs 1 nur den 17. 8. 2015; die Grenze 1. 8. 2010 fehlt.
+* Die Zweige ausstr-6 und ausstr-7 haben in `Rekurs`, `RekursAusspruch` und `Revisionsrekurs` dieselben `match` über `Stand`; sie bekommen die neuen Zweige beim Einmischen.
+* `stand` sagt für später eingefügte Absätze weiterhin `fruehereFassung`, auch wenn es den Absatz damals nicht gab.
+
+### Mutation
+
+`tools/mutiere.py -j 1`, nur geänderte Definitionen, ohne `fassungAb` (498 Datumsmutanten; neu ist dort nur der Zweig für §§ 192 bis 198). `Geltung`: 53 gültig, 47 getötet, 6 überlebt. `Beurkundungen`: 138 gültig, 99 getötet, 39 überlebt, 40 ungültig. Alle Überlebenden sind gleichwertig: Paragraf oder Absatz auf eine Stelle mit demselben Geltungsbeginn, verschobene Werte von `niemals`, bei `schriftform188` der 2. statt 1. 1. 2010 (der 1. 1. erreicht den Zweig nicht).
+
+Kein Gate, kein Vollbau. `zitate_gate.py` meldet weiterhin die zwei Zitate in `FinStrG/Tatbestand.lean`.

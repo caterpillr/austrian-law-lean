@@ -171,6 +171,7 @@ def wertgrenze62 (entscheidungZweiterInstanz : Datum) : Option Nat :=
   | .geltendeFassung => some 3000000
   | .fruehereFassung => some 2000000
   | .altesRecht => none
+  | .nichtInGeltung => none
 
 /-- **§ 62 Abs 3 (mit Abs 4):** Ist der Revisionsrekurs wegen des Werts jedenfalls unzulässig (außer nach § 63 Abs 3)? Rein vermögensrechtlich, Wert nicht über der Grenze, ordentlicher nicht zugelassen.
     * @key 20003047/p62/abs3
@@ -254,6 +255,7 @@ def begruendungNoetig63 (beschlussDatum : Datum) : Ausgang :=
   | .geltendeFassung => .ausgeschlossen
   | .fruehereFassung => .nichtGeregelt
   | .altesRecht => .offen
+  | .nichtInGeltung => .offen
 
 /-- **§ 64 Abs 1 Satz 2:** Darf das Rekursgericht beim Aufhebungsbeschluss den Revisionsrekurs zulassen? Nur wenn § 62 Abs 1 und 2 es erlauben.
     * @key 20003047/p64/abs1/satz2

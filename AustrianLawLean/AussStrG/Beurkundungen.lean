@@ -5,11 +5,11 @@ import AustrianLawLean.Grundlagen.Wertung
 /-!
 # Beurkundungen: Amtsbestätigungen, Zeugnisse, Beglaubigungen (§§ 186 bis 191, 206, 207b, 207l AußStrG)
 
-Amtsbestätigung und Gesetzeszeugnis (§ 186), Beglaubigung von Abschriften und Ausdrucken (§ 187), von Unterschriften (§ 188), Überbeglaubigung (§ 189), Übersetzungen (§ 190) und die Zuständigkeit für Einwände gegen die Authentizität einer öffentlichen Urkunde (§ 191). **Ab wann:** §§ 186 und 190 Abs 2 gelten seit 1. Jänner 2005 im heutigen Wortlaut (§ 206). §§ 187 bis 189 und § 190 Abs 1 lauten seit 1. Jänner 2010 neu und sind auf Beglaubigungen nach diesem Tag anzuwenden (§ 207b); § 188 Abs 2 gilt im heutigen Wortlaut seit 1. Juli 2016 (§ 207l), davor verwies er auf das Signaturgesetz. § 191 gilt seit 17. August 2015; ob der Todesfall unter § 207k Abs 3 fällt, ist hier Eingabe (Paket 6).
+Amtsbestätigung und Gesetzeszeugnis (§ 186), Beglaubigung von Abschriften und Ausdrucken (§ 187), von Unterschriften (§ 188), Überbeglaubigung (§ 189), Übersetzungen (§ 190) und die Zuständigkeit für Einwände gegen die Authentizität einer öffentlichen Urkunde (§ 191). **Ab wann:** §§ 186 und 190 Abs 2 gelten seit 1. Jänner 2005 im heutigen Wortlaut (§ 206). §§ 187 bis 189 und § 190 Abs 1 lauten seit 1. Jänner 2010 neu und sind auf Beglaubigungen nach diesem Tag anzuwenden (§ 207b); § 188 Abs 2 gilt im heutigen Wortlaut seit 1. Juli 2016 (§ 207l), davor verwies er auf das Signaturgesetz. § 191 gilt seit 17. August 2015 und ist anzuwenden, wenn der Verstorbene an oder nach diesem Tag gestorben ist (§ 207k Abs 3); Eingabe ist der Todestag.
 
-**Die eine Funktion, die über das zeitliche Regime dieses Moduls entscheidet, ist `beurkundungsRecht`.** Sie verwendet `Geltung.stand` und ergänzt nur den 1. Jänner 2010, für den der Wortlaut offen bleibt.
+**Die eine Funktion, die über das zeitliche Regime der §§ 186 bis 190 entscheidet, ist `beurkundungsRecht`.** Sie verwendet `Geltung.stand` und ergänzt nur den 1. Jänner 2010, für den der Wortlaut offen bleibt. § 191 knüpft an den Todestag und geht direkt über `Geltung.stand`.
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 186 (`NOR40046814`), § 187 (`NOR40072367`), § 188 (`NOR40182060`), § 189 (`NOR40072369`), § 190 (`NOR40072370`), § 191 (`NOR40173174`), § 206 (`NOR40046834`), § 207b (`NOR40095165`), § 207l (`NOR40182061`). Vorfassungen, gelesen am 23. Dezember 2026 und verglichen (bis 31. Dezember 2009): § 187 (`NOR40046815`, alt), § 188 (`NOR40046816`, alt; von 1. Jänner 2010 bis 30. Juni 2016: `NOR40072368`), § 189 (`NOR40046817`, alt), § 190 (`NOR40046818`, alt).
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 186 (`NOR40046814`), § 187 (`NOR40072367`), § 188 (`NOR40182060`), § 189 (`NOR40072369`), § 190 (`NOR40072370`), § 191 (`NOR40173174`), § 206 (`NOR40046834`), § 207b (`NOR40095165`), § 207k (`NOR40173175`), § 207l (`NOR40182061`). Vorfassungen, gelesen am 23. Dezember 2026 und verglichen (bis 31. Dezember 2009): § 187 (`NOR40046815`, alt), § 188 (`NOR40046816`, alt; von 1. Jänner 2010 bis 30. Juni 2016: `NOR40072368`), § 189 (`NOR40046817`, alt), § 190 (`NOR40046818`, alt).
 
 Zitate:
 * **§ 186 AußStrG:**
@@ -71,6 +71,8 @@ Zitate:
   * § 206: „Die Bestimmungen über Beurkundungen (§§ 186 bis 190) sind auf alle Beurkundungen anzuwenden, die nach dem In-Kraft-Treten dieses Bundesgesetzes vorgenommen werden.“
 * **§ 207b AußStrG:**
   * § 207b: „§§ 187, 188, 189 und 190 Abs. 1 jeweils in der Fassung des Bundesgesetzes BGBl. I Nr. 164/2005 treten mit 1. Jänner 2010 in Kraft und sind auf Beglaubigungen anzuwenden, die nach dem 1. Jänner 2010 erfolgen.“
+* **§ 207k AußStrG:**
+  * § 207k Abs 3: „§§ 143 Abs. 2, 147 Abs. 4, 150, 153, 154 Abs. 1, 160a, 165 Abs. 1 Z 6 und 7, 181a, 181b, 182 Abs. 4, 182a, 184 Abs. 1 erster Satz, 184a und 191 in der Fassung des ErbRÄG 2015 treten mit 17. August 2015 in Kraft und sind anzuwenden, wenn der Verstorbene an oder nach diesem Tag gestorben ist.“
 * **§ 207l AußStrG:**
   * § 207l: „§ 188 Abs. 2 in der Fassung des Bundesgesetzes BGBl. I Nr. 50/2016 tritt mit 1. Juli 2016 in Kraft.“
 
@@ -103,14 +105,15 @@ Abgefragt am 23. Dezember 2026 (RIS Justiz, Norm ‚AußStrG §186‘ bis ‚§1
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 * § 207b lässt die neuen §§ 187 bis 190 Abs 1 mit dem 1. Jänner 2010 in Kraft treten, wendet sie aber auf Beglaubigungen ‚nach dem‘ 1. Jänner 2010 an. Was am 1. Jänner 2010 selbst gilt, bleibt offen.
 * § 206 spricht von Beurkundungen ‚nach dem In-Kraft-Treten‘. Lesart: der 1. Jänner 2005 zählt schon, weil das Gesetz mit Beginn dieses Tages gilt.
-* Ob der Ort der Geburt ohne Verlangen nach dem Tag und außerhalb der Grundbuchssachen aufgenommen wird, sagt Abs 4 nicht.
+* Ob der Ort der Geburt ohne Verlangen nach dem Tag und außerhalb der Grundbuchssachen aufgenommen wird, sagt Abs 4 nicht (`fehlt188`: offen, sofern sonst nichts fehlt).
+* Ob ein nach § 188 Abs 4 Satz 4 auf den Hinweis beschränktes Protokoll zu unterschreiben ist (Abs 3 Satz 2), sagt Satz 4 nicht.
 * Beim nach § 190 Abs 2 beeideten Dolmetsch ist offen, ob ein Siegel beizusetzen ist.
 
 ## Befunde
 
 * **Die Beglaubigung sagt nichts über den Vertrag** (`ausstr_vermerkBestaetigt_nicht_den_willen`): Sie bestätigt die Echtheit der Unterschrift, nicht den Willen und nicht die Gültigkeit.
 * **Gericht und Notar verlangen nicht dasselbe** (`ausstr_gericht_ohne_erklaerung`): § 79 Abs 1 Z 2 NO verlangt die Erklärung, den Inhalt zu kennen und frei von Zwang zu unterfertigen; § 188 nicht.
-* **Grundbuch** (`ausstr_grundbuch_vermerk_mit_geburtstag`): In Grundbuchssachen verlangt § 188 Abs 4 den Tag der Geburt, den § 31 Abs 1 GBG im Beglaubigungsvermerk braucht.
+* **Grundbuch** (`ausstr_grundbuch_vermerk_mit_geburtstag`): In Grundbuchssachen verlangt § 188 Abs 4 den Tag der Geburt, den § 31 Abs 1 GBG für die Parteien im Beglaubigungsvermerk braucht (für Parteienvertreter nicht, OGH 5 Ob 14/08g).
 * **Die Bestimmungen davor** waren für Unterschriften nur auf Papier, mit Handzeichen als Wahlmöglichkeit auch für Schreibkundige (`ausstr_handzeichen_vor_2010_waehlbar`).
 
 ## Annahmen
@@ -292,7 +295,7 @@ inductive Angabe187 where
   | geaendert
   deriving DecidableEq, Repr
 
-/-- **§ 187 Abs 2 und 3:** Fehlende Angaben. Abs 2 jedenfalls, Abs 3 nur, wenn die Umstände nicht ohnehin eindeutig erkennbar sind; Z 2 und 3 nur, wenn sie vorliegen. Die Liste der Angaben ist seit 2005 dieselbe, ihr Inhalt ist 2010 um elektronische Formen und Signaturen erweitert worden.
+/-- **§ 187 Abs 2 und 3:** Fehlende Angaben. Abs 2 jedenfalls, Abs 3 nur, wenn die Umstände nicht ohnehin eindeutig erkennbar sind; Z 2 und 3 nur, wenn sie vorliegen. Die Liste der Angaben ist seit 2005 dieselbe, ihr Inhalt ist 2010 um elektronische Formen und Signaturen erweitert worden. Ohne Tag: Die Antwort gilt für Beglaubigungen ab 2005, für das Recht davor sagt die Funktion nichts.
     * @key 20003047/p187/abs2/satz1
     * @key 20003047/p187/abs2/z1
     * @key 20003047/p187/abs2/z2
@@ -318,10 +321,14 @@ def archivEinstellen (tag : Datum) (zustimmung : Bool) : Option Ausgang :=
   | some _ => none
   | none => some .offen
 
-/-- **§ 187 Abs 4 Satz 2, § 188 Abs 5 Satz 1:** Wer ist einsichtsberechtigt? Der Antragsteller und die von ihm Ermächtigten; über andere sagt der Text nichts.
+/-- **§ 187 Abs 4 Satz 2, § 188 Abs 5 Satz 1:** Wer ist einsichtsberechtigt? Der Antragsteller und die von ihm Ermächtigten; über andere sagt der Text nichts. `none` vor 2010 (kein Beglaubigungsarchiv im Gesetz).
     * @key 20003047/p187/abs4/satz2
     * @key 20003047/p188/abs5/satz1 -/
-def einsicht (antragsteller ermaechtigt : Bool) : Ausgang := if antragsteller || ermaechtigt then .besteht else .nichtGeregelt
+def einsicht (tag : Datum) (antragsteller ermaechtigt : Bool) : Option Ausgang :=
+  match beurkundungsRecht 187 4 tag with
+  | some .geltendeFassung => some (if antragsteller || ermaechtigt then .besteht else .nichtGeregelt)
+  | some _ => none
+  | none => some .offen
 
 /-! ## § 188: Beglaubigung von Unterschriften -/
 
@@ -405,14 +412,19 @@ inductive Anbringung188 where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- **§ 188 Abs 1 Schlussteil Satz 1 und 2:** ‚Entsprechend dem Antrag‘ auf der Papierurkunde oder an der elektronischen Urkunde; bei elektronisch unterfertigten Urkunden zwingend elektronisch mit der Signatur der Justiz.
+/-- **§ 188 Abs 1 Schlussteil Satz 1 und 2:** ‚Entsprechend dem Antrag‘ auf der Papierurkunde oder an der elektronischen Urkunde; bei elektronisch unterfertigten Urkunden zwingend elektronisch mit der Signatur der Justiz. `none` vor 2010 (der frühere Wortlaut regelt die Anbringung nicht), `some none` am offenen 1. Jänner 2010.
     * @key 20003047/p188/abs1/s1/satz1
     * @key 20003047/p188/abs1/s1/satz2 -/
-def anbringung188 (form beantragt : Urkundenform) : Anbringung188 :=
-  match form, beantragt with
-  | .elektronisch, _ => .elektronischMitSignaturDerJustiz
-  | .papier, .papier => .aufPapierurkunde
-  | .papier, .elektronisch => .nichtGeregelt
+def anbringung188 (tag : Datum) (form beantragt : Urkundenform) : Option (Option Anbringung188) :=
+  let wie : Anbringung188 :=
+    match form, beantragt with
+    | .elektronisch, _ => .elektronischMitSignaturDerJustiz
+    | .papier, .papier => .aufPapierurkunde
+    | .papier, .elektronisch => .nichtGeregelt
+  match beurkundungsRecht 188 1 tag with
+  | some .geltendeFassung => some (some wie)
+  | some _ => none
+  | none => some none
 
 /-- **§ 188 Abs 1 Schlussteil Satz 4:** Muss die Urkunde an diesem Tag noch im Archiv bleiben? Mindestens zehn Jahre ab Einstellung, außer der Antragsteller bestimmt anderes (dann sagt der Satz nichts); danach ist nichts angeordnet. `none` für eine Einstellung vor 2010.
     * @key 20003047/p188/abs1/s1/satz4 -/
@@ -431,6 +443,7 @@ def schriftform188 (tag : Datum) (nachDiesemHauptstueckBeglaubigt : Bool) : Opti
   | some .geltendeFassung => some wirkung
   | some .altesRecht => none
   | some .fruehereFassung => some (if (tag.lt ⟨2010, 1, 1⟩) then .nichtGeregelt else wirkung)
+  | some .nichtInGeltung => none
   | none => some .offen
 
 /-- Das Protokoll über die Beglaubigung. -/
@@ -453,6 +466,12 @@ structure Protokoll188 where
   zeugen : Nat
   /-- Ein Zeuge hat den Namen des Unterzeichneten beigesetzt. -/
   zeugeSetztNamenBei : Bool
+  /-- Die Urkunde ist in das Beglaubigungsarchiv aufgenommen. -/
+  imArchiv : Bool
+  /-- Auch der Identitätsnachweis kann in elektronischer Form aufbewahrt werden. -/
+  nachweisElektronisch : Bool
+  /-- Das Protokoll enthält den Hinweis auf die Aufnahme in das Archiv. -/
+  archivHinweis : Bool
 
 /-- Ein Mangel des Protokolls. -/
 inductive Protokollmangel188 where
@@ -461,27 +480,36 @@ inductive Protokollmangel188 where
   | unterschrift
   deriving DecidableEq, Repr
 
-/-- **§ 188 Abs 3:** Mängel des Protokolls. Unterschreiben, wer schreiben kann; sonst Handzeichen mit zwei Zeugen, von denen einer den Namen beisetzt. Die Fassung bis 2009 ließ das Handzeichen mit zwei Zeugen auch Schreibkundigen offen. `none` vor dem 1. Jänner 2005.
+/-- **§ 188 Abs 3 und Abs 4 Satz 4:** Mängel des Protokolls. Unterschreiben, wer schreiben kann; sonst Handzeichen mit zwei Zeugen, von denen einer den Namen beisetzt. Die Fassung bis 2009 ließ das Handzeichen mit zwei Zeugen auch Schreibkundigen offen. Seit 2010 kann sich das Protokoll auf den Hinweis auf das Archiv beschränken, wenn auch der Identitätsnachweis elektronisch aufbewahrt werden kann: Dann sind fehlender Ausweis und Gegenstand kein Mangel; fehlt in einem so beschränkten Protokoll die Unterschrift, ist das offen (Satz 4 sagt dazu nichts). `none` vor dem 1. Jänner 2005, `some none` offen.
     * @key 20003047/p188/abs3/satz1
     * @key 20003047/p188/abs3/satz2
-    * @key 20003047/p188/abs3/satz3 -/
+    * @key 20003047/p188/abs3/satz3
+    * @key 20003047/p188/abs4/satz4 -/
 def protokoll188 (tag : Datum) (p : Protokoll188) : Option (Option (List Protokollmangel188)) :=
   let mitHandzeichen := p.handzeichen && 2 ≤ p.zeugen && p.zeugeSetztNamenBei
-  let maengel (s : Stand) : List Protokollmangel188 :=
+  let inhalt : List Protokollmangel188 :=
     (if p.ausweisBezeichnet && p.ausstellungsdatum && p.behoerde then [] else [.ausweis]) ++
-    (if p.gegenstandBezeichnet then [] else [.gegenstand]) ++
-    (if s = .fruehereFassung then (if p.unterschrieben || mitHandzeichen then [] else [.unterschrift])
-     else if p.kannSchreiben then (if p.unterschrieben then [] else [.unterschrift])
-     else (if mitHandzeichen then [] else [.unterschrift]))
+    (if p.gegenstandBezeichnet then [] else [.gegenstand])
+  let unterfertigung (s : Stand) : List Protokollmangel188 :=
+    if s = .fruehereFassung then (if p.unterschrieben || mitHandzeichen then [] else [.unterschrift])
+    else if p.kannSchreiben then (if p.unterschrieben then [] else [.unterschrift])
+    else (if mitHandzeichen then [] else [.unterschrift])
+  let ergebnis (s : Stand) : Option (List Protokollmangel188) :=
+    if s = .geltendeFassung && p.imArchiv && p.nachweisElektronisch && p.archivHinweis && !inhalt.isEmpty then
+      (if (unterfertigung s).isEmpty then some [] else none)
+    else some (inhalt ++ unterfertigung s)
   match beurkundungsRecht 188 3 tag with
   | some .altesRecht => none
-  | some s => some (some (maengel s))
+  | some s => some (ergebnis s)
   | none => some none
 
-/-- **§ 188 Abs 4 Satz 4:** Darf sich das Protokoll auf den Hinweis auf das Archiv beschränken? Nur, wenn die Urkunde im Archiv ist und der Identitätsnachweis elektronisch aufbewahrt werden kann; sonst gilt Abs 3 voll.
+/-- **§ 188 Abs 4 Satz 4:** Darf sich das Protokoll auf den Hinweis auf das Archiv beschränken? Nur, wenn die Urkunde im Archiv ist und der Identitätsnachweis elektronisch aufbewahrt werden kann; sonst gilt Abs 3 voll. `none` vor 2010.
     * @key 20003047/p188/abs4/satz4 -/
 def nurHinweis188 (tag : Datum) (imArchiv nachweisElektronisch : Bool) : Option Ausgang :=
-  nurAb (fassungAb 188 4) tag (if imArchiv && nachweisElektronisch then .besteht else .ausgeschlossen)
+  match beurkundungsRecht 188 4 tag with
+  | some .geltendeFassung => some (if imArchiv && nachweisElektronisch then .besteht else .ausgeschlossen)
+  | some _ => none
+  | none => some .offen
 
 /-- Der Beglaubigungsvermerk auf der Urkunde. -/
 structure Vermerk188 where
@@ -515,7 +543,7 @@ inductive Angabe188 where
   | archivHinweis
   deriving DecidableEq, Repr
 
-/-- **§ 188 Abs 4 Satz 1 bis 3:** Fehlende Angaben. Tag der Geburt auf Verlangen oder in Grundbuchssachen, der Ort nur auf besonderen Wunsch dazu; der Archivhinweis erst im heutigen Wortlaut. `none` vor dem 1. Jänner 2005, `some none` am offenen 1. Jänner 2010.
+/-- **§ 188 Abs 4 Satz 1 bis 3:** Fehlende Angaben. Tag der Geburt auf Verlangen oder in Grundbuchssachen, der Ort nur auf besonderen Wunsch dazu; der Archivhinweis erst im heutigen Wortlaut. Ist nur der Ort gewünscht und der Tag nicht verlangt, sagt Abs 4 nichts: offen, sofern sonst nichts fehlt. `none` vor dem 1. Jänner 2005, `some none` am offenen 1. Jänner 2010 und im offenen Fall des Ortes.
     * @key 20003047/p188/abs4/satz1
     * @key 20003047/p188/abs4/satz2
     * @key 20003047/p188/abs4/satz3 -/
@@ -529,7 +557,8 @@ def fehlt188 (tag : Datum) (v : Vermerk188) : Option (Option (List Angabe188)) :
     (if s = .geltendeFassung && v.imArchiv && !v.archivHinweis then [.archivHinweis] else [])
   match beurkundungsRecht 188 4 tag with
   | some .altesRecht => none
-  | some s => some (some (fehlende s))
+  | some s =>
+    some (if (fehlende s).isEmpty && !tagPflicht && v.ortGewuenscht && !v.geburtsort then none else some (fehlende s))
   | none => some none
 
 /-- Was man dem Beglaubigungsvermerk entnehmen kann. -/
@@ -565,13 +594,14 @@ inductive Stelle189 where
   | praesidentLandesgericht
   deriving DecidableEq, Repr
 
-/-- **§ 189 Satz 1:** Wer beglaubigt die Echtheit? `none` vor 2005 und am offenen 1. Jänner 2010.
+/-- **§ 189 Satz 1:** Wer beglaubigt die Echtheit? `none` vor 2005, `some none` am offenen 1. Jänner 2010.
     * @key 20003047/p189/t1/satz1 -/
-def stelle189 (tag : Datum) : Option Stelle189 :=
+def stelle189 (tag : Datum) : Option (Option Stelle189) :=
   match beurkundungsRecht 189 1 tag with
-  | some .geltendeFassung => some .praesidentLandesgericht
-  | some .fruehereFassung => some .praesidentGerichtshofErsterInstanz
-  | _ => none
+  | some .geltendeFassung => some (some .praesidentLandesgericht)
+  | some .fruehereFassung => some (some .praesidentGerichtshofErsterInstanz)
+  | some _ => none
+  | none => some none
 
 /-- **§ 189 Satz 1:** Muss der Präsident beglaubigen? Auf Antrag, bei öffentlichen Urkunden von Gerichten oder Notaren seines Sprengels; für andere Urkunden, Aussteller und fremde Sprengel sagt der Satz nichts. Die Voraussetzungen lauteten bis 2009 ebenso. `none` vor dem 1. Jänner 2005.
     * @key 20003047/p189/t1/satz1 -/
@@ -579,25 +609,30 @@ def ueberbeglaubigung189 (tag : Datum) (antrag oeffentlicheUrkunde : Bool) (auss
   nurAb inkrafttreten tag
     (if !oeffentlicheUrkunde || aussteller == .andere || !eigenerSprengel then .nichtGeregelt else if antrag then .besteht else .ausgeschlossen)
 
-/-- **§ 189 Satz 1:** Gehört das Siegel zur Bestätigung? Heute ‚gegebenenfalls‘, also wenn ein Siegel vorhanden ist; bis 2009 Unterschrift und Siegel ohne Vorbehalt. `none` wie `stelle189`.
+/-- **§ 189 Satz 1:** Gehört das Siegel zur Bestätigung? Heute ‚gegebenenfalls‘, also wenn ein Siegel vorhanden ist; bis 2009 Unterschrift und Siegel ohne Vorbehalt. `none` und `some none` wie `stelle189`.
     * @key 20003047/p189/t1/satz1 -/
-def siegelBestaetigen189 (tag : Datum) (siegelVorhanden : Bool) : Option Bool :=
+def siegelBestaetigen189 (tag : Datum) (siegelVorhanden : Bool) : Option (Option Bool) :=
   match beurkundungsRecht 189 1 tag with
-  | some .geltendeFassung => some siegelVorhanden
-  | some .fruehereFassung => some true
-  | _ => none
+  | some .geltendeFassung => some (some siegelVorhanden)
+  | some .fruehereFassung => some (some true)
+  | some _ => none
+  | none => some none
 
-/-- **§ 189 Satz 2:** Bei elektronischer Signatur der Justiz geschieht die Bestätigung von Authentizität und Integrität durch Beglaubigung mit sicherer elektronischer Signatur; sonst sagt der Satz nichts. `none` vor 2010.
+/-- **§ 189 Satz 2:** Bei elektronischer Signatur der Justiz geschieht die Bestätigung von Authentizität und Integrität durch Beglaubigung mit sicherer elektronischer Signatur; sonst sagt der Satz nichts. `none` vor 2010, am 1. Jänner 2010 `.offen`.
     * @key 20003047/p189/t1/satz2 -/
 def signaturUeberbeglaubigung189 (tag : Datum) (elektronischeSignaturDerJustiz : Bool) : Option Ausgang :=
   match beurkundungsRecht 189 2 tag with
   | some .geltendeFassung => some (if elektronischeSignaturDerJustiz then .besteht else .nichtGeregelt)
-  | _ => none
+  | some _ => none
+  | none => some .offen
 
-/-- **§ 188 Abs 7:** Gerichtliche öffentliche Urkunden mit dem Namen des Entscheidungsorgans sind durch die elektronische Signatur der Justiz zu beglaubigen. `none` vor 2010.
+/-- **§ 188 Abs 7:** Gerichtliche öffentliche Urkunden mit dem Namen des Entscheidungsorgans sind durch die elektronische Signatur der Justiz zu beglaubigen. `none` vor 2010, am 1. Jänner 2010 `.offen`.
     * @key 20003047/p188/abs7 -/
 def gerichtsurkundeSignieren188 (tag : Datum) (gerichtlicheOeffentlicheUrkunde mitNameDesOrgans : Bool) : Option Ausgang :=
-  nurAb (fassungAb 188 7) tag (if gerichtlicheOeffentlicheUrkunde && mitNameDesOrgans then .besteht else .nichtGeregelt)
+  match beurkundungsRecht 188 7 tag with
+  | some .geltendeFassung => some (if gerichtlicheOeffentlicheUrkunde && mitNameDesOrgans then .besteht else .nichtGeregelt)
+  | some _ => none
+  | none => some .offen
 
 /-! ## § 190: Beglaubigung von Übersetzungen -/
 
@@ -617,14 +652,11 @@ def beifuegungen190 (tag : Datum) (zertifiziert datum unterschrift siegel : Bool
 
 /-! ## § 191: Einwände gegen die Authentizität -/
 
-/-- **§ 191:** Ist über den Einwand nach dem AußStrG zu entscheiden? Bei einem Einwand nach Art 59 Abs 2 EuErbVO gegen eine öffentliche Urkunde, wenn der Todesfall unter § 207k Abs 3 fällt (Tod ab dem 17. August 2015; Eingabe, Paket 6); sonst sagt § 191 nichts.
-    * @key 20003047/p191/t1 -/
-def einwand191 (einwandNachArt59 : Bool) (todesfallNach207kAbs3 : Wertung) : Ausgang :=
-  if !einwandNachArt59 then .nichtGeregelt
-  else match todesfallNach207kAbs3 with
-    | .ja => .besteht
-    | .nein => .nichtGeregelt
-    | .offen => .offen
+/-- **§ 191 mit § 207k Abs 3:** Ist über den Einwand nach dem AußStrG zu entscheiden? Bei einem Einwand nach Art 59 Abs 2 EuErbVO gegen eine öffentliche Urkunde, wenn der Verstorbene am 17. August 2015 oder danach gestorben ist; sonst sagt § 191 nichts.
+    * @key 20003047/p191/t1
+    * @key 20003047/p207k/abs3 -/
+def einwand191 (einwandNachArt59 : Bool) (todestag : Datum) : Ausgang :=
+  if einwandNachArt59 && stand 191 1 todestag = .geltendeFassung then .besteht else .nichtGeregelt
 
 /-! ## Sätze -/
 
@@ -695,17 +727,37 @@ theorem ausstr_grundbuch_vermerk_mit_geburtstag :
 
 /-- Vor 2010 durfte auch, wer schreiben kann, das Handzeichen mit zwei Zeugen setzen; seither nicht. -/
 theorem ausstr_handzeichen_vor_2010_waehlbar :
-    protokoll188 ⟨2009, 12, 31⟩ ⟨true, true, true, true, true, false, true, 2, true⟩ = some (some []) ∧
-    protokoll188 ⟨2026, 12, 1⟩ ⟨true, true, true, true, true, false, true, 2, true⟩ = some (some [.unterschrift]) ∧
-    protokoll188 ⟨2026, 12, 1⟩ ⟨true, true, true, true, false, false, true, 2, true⟩ = some (some []) ∧
-    protokoll188 ⟨2026, 12, 1⟩ ⟨true, true, true, true, false, false, true, 1, true⟩ = some (some [.unterschrift]) ∧
-    protokoll188 ⟨2026, 12, 1⟩ ⟨true, true, true, true, false, false, true, 2, false⟩ = some (some [.unterschrift]) ∧
-    protokoll188 ⟨2026, 12, 1⟩ ⟨true, true, true, true, false, false, false, 2, true⟩ = some (some [.unterschrift]) ∧
-    protokoll188 ⟨2026, 12, 1⟩ ⟨false, false, false, false, true, true, false, 0, false⟩ = some (some [.ausweis, .gegenstand]) ∧
-    protokoll188 ⟨2026, 12, 1⟩ ⟨true, false, true, true, true, true, false, 0, false⟩ = some (some [.ausweis]) ∧
-    protokoll188 ⟨2026, 12, 1⟩ ⟨true, true, false, true, true, true, false, 0, false⟩ = some (some [.ausweis]) ∧
-    protokoll188 ⟨2010, 1, 1⟩ ⟨true, true, true, true, true, true, false, 0, false⟩ = some none ∧
-    protokoll188 ⟨2004, 12, 31⟩ ⟨true, true, true, true, true, true, false, 0, false⟩ = none := by
+    protokoll188 ⟨2009, 12, 31⟩ ⟨true, true, true, true, true, false, true, 2, true, false, false, false⟩ = some (some []) ∧
+    protokoll188 ⟨2026, 12, 1⟩ ⟨true, true, true, true, true, false, true, 2, true, false, false, false⟩ = some (some [.unterschrift]) ∧
+    protokoll188 ⟨2026, 12, 1⟩ ⟨true, true, true, true, false, false, true, 2, true, false, false, false⟩ = some (some []) ∧
+    protokoll188 ⟨2026, 12, 1⟩ ⟨true, true, true, true, false, false, true, 1, true, false, false, false⟩ = some (some [.unterschrift]) ∧
+    protokoll188 ⟨2026, 12, 1⟩ ⟨true, true, true, true, false, false, true, 2, false, false, false, false⟩ = some (some [.unterschrift]) ∧
+    protokoll188 ⟨2026, 12, 1⟩ ⟨true, true, true, true, false, false, false, 2, true, false, false, false⟩ = some (some [.unterschrift]) ∧
+    protokoll188 ⟨2026, 12, 1⟩ ⟨false, false, false, false, true, true, false, 0, false, false, false, false⟩ = some (some [.ausweis, .gegenstand]) ∧
+    protokoll188 ⟨2026, 12, 1⟩ ⟨true, false, true, true, true, true, false, 0, false, false, false, false⟩ = some (some [.ausweis]) ∧
+    protokoll188 ⟨2026, 12, 1⟩ ⟨true, true, false, true, true, true, false, 0, false, false, false, false⟩ = some (some [.ausweis]) ∧
+    protokoll188 ⟨2010, 1, 1⟩ ⟨true, true, true, true, true, true, false, 0, false, false, false, false⟩ = some none ∧
+    protokoll188 ⟨2004, 12, 31⟩ ⟨true, true, true, true, true, true, false, 0, false, false, false, false⟩ = none := by
+  decide
+
+/-- § 188 Abs 4 Satz 4: Ein auf den Hinweis beschränktes Protokoll braucht weder Ausweis noch Gegenstand, nur mit Archivaufnahme, elektronischem Nachweis und Hinweis, erst seit 2010; die fehlende Unterschrift bleibt dabei offen. -/
+theorem ausstr_protokoll188_nur_hinweis :
+    protokoll188 ⟨2026, 12, 1⟩ ⟨false, false, false, false, true, true, false, 0, false, true, true, true⟩ = some (some []) ∧
+    protokoll188 ⟨2026, 12, 1⟩ ⟨false, false, false, false, true, false, false, 0, false, true, true, true⟩ = some none ∧
+    protokoll188 ⟨2026, 12, 1⟩ ⟨true, true, true, true, true, false, false, 0, false, true, true, true⟩ = some (some [.unterschrift]) ∧
+    protokoll188 ⟨2026, 12, 1⟩ ⟨false, false, false, false, true, true, false, 0, false, false, true, true⟩ = some (some [.ausweis, .gegenstand]) ∧
+    protokoll188 ⟨2026, 12, 1⟩ ⟨false, false, false, false, true, true, false, 0, false, true, false, true⟩ = some (some [.ausweis, .gegenstand]) ∧
+    protokoll188 ⟨2026, 12, 1⟩ ⟨false, false, false, false, true, true, false, 0, false, true, true, false⟩ = some (some [.ausweis, .gegenstand]) ∧
+    protokoll188 ⟨2009, 12, 31⟩ ⟨false, false, false, false, true, true, false, 0, false, true, true, true⟩ = some (some [.ausweis, .gegenstand]) ∧
+    protokoll188 ⟨2010, 1, 2⟩ ⟨false, false, false, false, true, true, false, 0, false, true, true, true⟩ = some (some []) := by
+  decide
+
+/-- § 188 Abs 4 Satz 2: Ist nur der Geburtsort gewünscht, sagt der Text nichts; fehlt sonst etwas, wird das gemeldet. -/
+theorem ausstr_geburtsort_ohne_tag :
+    fehlt188 ⟨2026, 12, 1⟩ ⟨true, true, true, false, false, false, false, false, true, false⟩ = some none ∧
+    fehlt188 ⟨2026, 12, 1⟩ ⟨true, true, true, false, true, false, false, false, true, false⟩ = some (some []) ∧
+    fehlt188 ⟨2026, 12, 1⟩ ⟨true, true, false, false, false, false, false, false, true, false⟩ = some (some [.anschrift]) ∧
+    fehlt188 ⟨2007, 1, 1⟩ ⟨true, true, true, false, false, false, false, false, true, false⟩ = some none := by
   decide
 
 /-- Zehn Jahre Aufbewahrung: am zehnten Jahrestag noch, am Tag danach nicht mehr angeordnet. -/
@@ -773,14 +825,20 @@ theorem ausstr_vermerk187_faelle :
 theorem ausstr_archiv_und_einsicht :
     archivEinstellen ⟨2026, 12, 1⟩ true = some .besteht ∧ archivEinstellen ⟨2026, 12, 1⟩ false = some .ausgeschlossen ∧
     archivEinstellen ⟨2009, 12, 31⟩ true = none ∧ archivEinstellen ⟨2010, 1, 1⟩ true = some .offen ∧
-    einsicht true false = .besteht ∧ einsicht false true = .besteht ∧ einsicht false false = .nichtGeregelt ∧
+    einsicht ⟨2026, 12, 1⟩ true false = some .besteht ∧ einsicht ⟨2026, 12, 1⟩ false true = some .besteht ∧ einsicht ⟨2026, 12, 1⟩ false false = some .nichtGeregelt ∧
+    einsicht ⟨2009, 12, 31⟩ true true = none ∧ einsicht ⟨2010, 1, 1⟩ true true = some .offen ∧ einsicht ⟨2010, 1, 2⟩ true false = some .besteht ∧
+    nurHinweis188 ⟨2010, 1, 1⟩ true true = some .offen ∧ nurHinweis188 ⟨2010, 1, 2⟩ true true = some .besteht ∧
     nurHinweis188 ⟨2026, 12, 1⟩ true true = some .besteht ∧ nurHinweis188 ⟨2026, 12, 1⟩ true false = some .ausgeschlossen ∧
     nurHinweis188 ⟨2026, 12, 1⟩ false true = some .ausgeschlossen ∧ nurHinweis188 ⟨2009, 12, 31⟩ true true = none := by
   decide
 
 theorem ausstr_form_und_signatur188 :
-    anbringung188 .papier .papier = .aufPapierurkunde ∧ anbringung188 .elektronisch .elektronisch = .elektronischMitSignaturDerJustiz ∧
-    anbringung188 .elektronisch .papier = .elektronischMitSignaturDerJustiz ∧ anbringung188 .papier .elektronisch = .nichtGeregelt ∧
+    anbringung188 ⟨2026, 12, 1⟩ .papier .papier = some (some .aufPapierurkunde) ∧
+    anbringung188 ⟨2026, 12, 1⟩ .elektronisch .elektronisch = some (some .elektronischMitSignaturDerJustiz) ∧
+    anbringung188 ⟨2026, 12, 1⟩ .elektronisch .papier = some (some .elektronischMitSignaturDerJustiz) ∧
+    anbringung188 ⟨2026, 12, 1⟩ .papier .elektronisch = some (some .nichtGeregelt) ∧
+    anbringung188 ⟨2009, 12, 31⟩ .papier .papier = none ∧ anbringung188 ⟨2010, 1, 1⟩ .papier .papier = some none ∧
+    gerichtsurkundeSignieren188 ⟨2010, 1, 1⟩ true true = some .offen ∧ gerichtsurkundeSignieren188 ⟨2010, 1, 2⟩ true true = some .besteht ∧
     schriftform188 ⟨2026, 12, 1⟩ true = some .besteht ∧ schriftform188 ⟨2015, 1, 1⟩ true = some .besteht ∧
     schriftform188 ⟨2016, 6, 30⟩ false = some .nichtGeregelt ∧ schriftform188 ⟨2009, 12, 31⟩ true = some .nichtGeregelt ∧
     schriftform188 ⟨2010, 1, 1⟩ true = some .offen ∧ schriftform188 ⟨2004, 12, 31⟩ true = none ∧
@@ -789,14 +847,15 @@ theorem ausstr_form_und_signatur188 :
   decide
 
 theorem ausstr_ueberbeglaubigung189_faelle :
-    stelle189 ⟨2026, 12, 1⟩ = some .praesidentLandesgericht ∧ stelle189 ⟨2009, 12, 31⟩ = some .praesidentGerichtshofErsterInstanz ∧
-    stelle189 ⟨2010, 1, 1⟩ = none ∧ stelle189 ⟨2004, 12, 31⟩ = none ∧
+    stelle189 ⟨2026, 12, 1⟩ = some (some .praesidentLandesgericht) ∧ stelle189 ⟨2009, 12, 31⟩ = some (some .praesidentGerichtshofErsterInstanz) ∧
+    stelle189 ⟨2010, 1, 1⟩ = some none ∧ stelle189 ⟨2004, 12, 31⟩ = none ∧
     ueberbeglaubigung189 ⟨2026, 12, 1⟩ true true .gericht true = some .besteht ∧ ueberbeglaubigung189 ⟨2026, 12, 1⟩ true true .notar true = some .besteht ∧
     ueberbeglaubigung189 ⟨2026, 12, 1⟩ true true .andere true = some .nichtGeregelt ∧ ueberbeglaubigung189 ⟨2026, 12, 1⟩ true true .gericht false = some .nichtGeregelt ∧
     ueberbeglaubigung189 ⟨2026, 12, 1⟩ false true .gericht true = some .ausgeschlossen ∧
     ueberbeglaubigung189 ⟨2026, 12, 1⟩ true false .gericht true = some .nichtGeregelt ∧
-    siegelBestaetigen189 ⟨2026, 12, 1⟩ false = some false ∧ siegelBestaetigen189 ⟨2026, 12, 1⟩ true = some true ∧
-    siegelBestaetigen189 ⟨2009, 12, 31⟩ false = some true ∧ siegelBestaetigen189 ⟨2010, 1, 1⟩ true = none ∧
+    siegelBestaetigen189 ⟨2026, 12, 1⟩ false = some (some false) ∧ siegelBestaetigen189 ⟨2026, 12, 1⟩ true = some (some true) ∧
+    siegelBestaetigen189 ⟨2009, 12, 31⟩ false = some (some true) ∧ siegelBestaetigen189 ⟨2010, 1, 1⟩ true = some none ∧
+    siegelBestaetigen189 ⟨2004, 12, 31⟩ true = none ∧ signaturUeberbeglaubigung189 ⟨2010, 1, 1⟩ true = some .offen ∧
     signaturUeberbeglaubigung189 ⟨2026, 12, 1⟩ true = some .besteht ∧ signaturUeberbeglaubigung189 ⟨2026, 12, 1⟩ false = some .nichtGeregelt ∧
     signaturUeberbeglaubigung189 ⟨2009, 12, 31⟩ true = none := by
   decide
@@ -810,8 +869,10 @@ theorem ausstr_uebersetzung190_faelle :
     beifuegungen190 ⟨2026, 12, 1⟩ false true true false = some .offen ∧ beifuegungen190 ⟨2004, 12, 31⟩ true true true true = none := by
   decide
 
+/-- § 207k Abs 3: Der Todestag entscheidet, beide Seiten des 17. August 2015. -/
 theorem ausstr_einwand191_faelle :
-    einwand191 true .ja = .besteht ∧ einwand191 true .nein = .nichtGeregelt ∧ einwand191 true .offen = .offen ∧ einwand191 false .ja = .nichtGeregelt := by
+    einwand191 true ⟨2015, 8, 16⟩ = .nichtGeregelt ∧ einwand191 true ⟨2015, 8, 17⟩ = .besteht ∧ einwand191 true ⟨2007, 1, 1⟩ = .nichtGeregelt ∧
+    einwand191 false ⟨2026, 12, 1⟩ = .nichtGeregelt := by
   decide
 
 /-- Zwischen 2010 und 30. Juni 2016 ist nur Abs 2 des § 188 in früherer Fassung: die übrigen Regeln gelten schon im heutigen Wortlaut; vor 2010 verlangt das Protokoll eine Unterschrift oder ein Handzeichen mit Zeugen. § 186 gilt schon seit 2005. -/
@@ -819,8 +880,8 @@ theorem ausstr_beurkundung_zwischenzeit :
     unterschrift188 ⟨2012, 1, 1⟩ { musterLage188 with geburtstagImVermerk := true } = some (.nichtZuBestaetigen [.geburtsdatum]) ∧
     aufbewahrung188 ⟨2012, 1, 1⟩ ⟨2015, 1, 1⟩ true false = some .besteht ∧
     signaturUeberbeglaubigung189 ⟨2012, 1, 1⟩ true = some .besteht ∧
-    protokoll188 ⟨2012, 1, 1⟩ ⟨true, true, true, true, true, false, true, 2, true⟩ = some (some [.unterschrift]) ∧
-    protokoll188 ⟨2008, 1, 1⟩ ⟨true, true, true, true, true, false, false, 0, false⟩ = some (some [.unterschrift]) ∧
+    protokoll188 ⟨2012, 1, 1⟩ ⟨true, true, true, true, true, false, true, 2, true, false, false, false⟩ = some (some [.unterschrift]) ∧
+    protokoll188 ⟨2008, 1, 1⟩ ⟨true, true, true, true, true, false, false, 0, false, false, false, false⟩ = some (some [.unterschrift]) ∧
     schriftform188 ⟨2010, 1, 2⟩ true = some .besteht ∧
     bestaetigung186 ⟨2007, 1, 1⟩ { antrag := true, partei := false, vertretungNach810 := false } = some .nichtGeregelt ∧
     zeugnis186 ⟨2007, 1, 1⟩ true false .ja .nein = some .besteht := by

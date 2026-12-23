@@ -44,8 +44,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026 (RIS Justiz, Norm ‚AußStrG §199‘ bis ‚§208‘, alle Treffer, bei § 203 alle 11; Volltext ‚§ 207 AußStrG‘ mit ‚Feilbietung‘ ohne Treffer; VfGH §§ 199 bis 208: keine Treffer). Zu den Artikeln der Novellen nicht abgefragt.
+Abgefragt am 23. Dezember 2026 (RIS Justiz, Norm ‚AußStrG §199‘ bis ‚§208‘, alle Treffer, bei § 203 alle 11; Volltext ‚§ 207 AußStrG‘ mit ‚Feilbietung‘ ohne Treffer; VfGH §§ 199 bis 208: keine Treffer). Zu Art 18 §§ 3 und 4 die zwei unten genannten Entscheidungen im Volltext gelesen; zu Art 12 und Art 16 nicht abgefragt.
 
+* Art 18 § 4, OGH 1 Ob 144/12a (`ECLI:AT:OGH0002:2012:0010OB00144.12A.1115.000`): »Diese Regelung betrifft lediglich Ehepakte im Sinn der §§ 1217 ff ABGB und ist daher auf die Neuregelung des § 97 EheG nicht anzuwenden« Einordnung: `ehepaktAltesRecht` meint nur Ehepakte.
+* Art 18 § 4, OGH 8 Ob 88/24k (`ECLI:AT:OGH0002:2024:0080OB00088.24K.0926.000`, Morgengabe): »Zur Entscheidung des vorliegenden Falls ist damit weiterhin das ABGB in seiner bis 31. 12. 2009 geltenden Fassung anzuwenden« Einordnung: `ehepaktAltesRecht`; stützt den Stichtag.
 * §§ 199, 200, OGH **RS0124370** (`ECLI:AT:OGH0002:2008:RS0124370`, 6Ob244/08p): »Gemäß § 91 AußStrG richten sich Verfahren über die Aufhebung der Annahme an Kindes statt nach den Bestimmungen des Außerstreitgesetzes, welches im Hinblick auf § 199 AußStrG in seiner Fassung BGBl I Nr 111/2003 auch auf die Aufhebung von Adoptionsverträgen anzuwenden ist, die bereits vor dem 1. 1. 2005 abgeschlossen wurden.« Einordnung: Anwendung des § 199 Abs 1 Satz 2, in `Geltung.stand`.
 * § 202, OGH **RS0119814** (`ECLI:AT:OGH0002:2005:RS0119814`, 1Ob112/04h; 6Ob148/06t): »Das Außerstreitgesetz idF BGBl I 2003/111, nach welchem nun auch Unterhaltsansprüche volljähriger Kinder im Außerstreitverfahren geltend zu machen sind (Art III Z 1 AußStr-BegleitG, BGBl 112/2003), ist gemäß seinem § 202 auf bereits anhängige Streitigkeiten nicht anzuwenden.« Einordnung: Anwendungsfall von `Geltung.aufAlteStreitsacheAnwendbar`.
 * § 202, OGH **RS0123808** (`ECLI:AT:OGH0002:2008:RS0123808`, 3Ob72/08x ua): »Das gilt auch für die Wiederaufnahme derartiger bereits abgeschlossener Verfahren.« Einordnung: `Geltung.aufAlteStreitsacheAnwendbar` mit dem Tag des ursprünglichen Anhängigwerdens.
@@ -58,7 +60,7 @@ Abgefragt am 23. Dezember 2026 (RIS Justiz, Norm ‚AußStrG §199‘ bis ‚§2
 Keine dokumentierte Abweichung zwischen Wortlaut und Rechtsprechung in den gerechneten Fragen.
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
-* Art 18 § 4 nennt das Inkrafttreten des Gesetzes nicht; das Modell setzt den 1. Jänner 2010, den Art 18 § 3 als Stichtag erkennen lässt.
+* Art 18 § 4 nennt das Inkrafttreten des Gesetzes nicht; das Modell setzt den 1. Jänner 2010, den Art 18 § 3 als Stichtag erkennen lässt (OGH 8 Ob 88/24k wendet für ältere Ehepakte das ABGB in der bis 31. Dezember 2009 geltenden Fassung an).
 * Art 12 § 1 Abs 2 Satz 2 lässt für frühere Anträge das Recht vom 31. Dezember 2008 gelten; dass damit auch § 207 Satz 2 für vor 2005 eingelangte Anträge weitergilt, ist die Lesart des Modells.
 
 ## Befunde
@@ -232,7 +234,7 @@ def neu101Und162 (eingebracht : Datum) : Bool := (⟨2009, 6, 30⟩ : Datum).lt 
     * @key 20003047/art18p3/t1 -/
 def neu2009Nr75 (eingebracht : Datum) : Bool := (⟨2009, 12, 31⟩ : Datum).lt eingebracht
 
-/-- **Art 18 § 4:** Gelten für Ehepakte dieses Tages die bisher geltenden Bestimmungen weiter? Wenn sie vor dem Inkrafttreten (angenommen 1. Jänner 2010) geschlossen wurden.
+/-- **Art 18 § 4:** Gelten für Ehepakte im Sinn der §§ 1217 ff ABGB dieses Tages die bisher geltenden Bestimmungen weiter (OGH 1 Ob 144/12a; nicht für Vereinbarungen nach § 97 EheG)? Wenn sie vor dem Inkrafttreten (angenommen 1. Jänner 2010) geschlossen wurden.
     * @key 20003047/art18p4/t1 -/
 def ehepaktAltesRecht (geschlossen : Datum) : Bool := geschlossen.lt ⟨2010, 1, 1⟩
 

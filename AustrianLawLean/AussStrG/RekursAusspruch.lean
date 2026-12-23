@@ -100,6 +100,7 @@ def bewertungsgrenze59 (rekursentscheidung : Datum) (verlassenschaftVor2017Anhae
   | .geltendeFassung => some (if verlassenschaftVor2017Anhaengig then 2000000 else 3000000)
   | .fruehereFassung => some 2000000
   | .altesRecht => none
+  | .nichtInGeltung => none
 
 /-- **§ 59 Abs 2:** Ist auch auszusprechen, ob der Wert die Grenze übersteigt? Wenn der ordentliche Revisionsrekurs nicht zugelassen ist und der rein vermögensrechtliche Gegenstand nicht ausschließlich in einem
     Geldbetrag besteht.

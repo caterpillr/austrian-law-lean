@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Zeitliches Regime des AußStrG (§§ 199, 202 bis 204, 207a bis 207r)
 
-Ab welchem Tag ein Absatz der §§ 1 bis 100 im heutigen Wortlaut gilt, steht in `fassungAb` (für Teile eines Absatzes in eigenen Konstanten); `Geltung.stand` entscheidet danach. Datiert rechnen die Funktionen, die einen Tag als Eingabe nehmen. Nicht datiert sind unter anderem §§ 1 bis 3, die Verfahrensregeln der §§ 81 bis 100, die keinen Tag als Eingabe nehmen (etwa §§ 83 Abs 1 bis 4, 84, 85, 87, 93 Abs 1 bis 3, 94, 96), `selbstHandeln`, `vertreterBefugt6`, `vertretungspflicht6`, `auftragBevollmaechtigten`, § 9, § 10 Abs 6, §§ 14 bis 17, § 21, § 23 Abs 2, § 26, `fortsetzungNachRuhen`, § 28 Abs 4 bis 6 und §§ 32 bis 34: Sie gelten für die heutige Rechtslage, und für eine frühere sagen sie nichts. Maßgeblicher Tag ist der in § 203 bzw. § 207h genannte Anknüpfungstag, sonst der Tag der Verfahrenshandlung. Für §§ 116a bis 142 (Paket 5) steht der Beginn je Absatz in `fassungAb` und in eigenen Konstanten (etwa `fassungAb116a` für die Buchstabenparagrafen); die Übergangsbestimmungen sind §§ 207j, 207m, 207p, 207q, 207s und 207t. Spätere Pakete erweitern `fassungAb` und die Übergangsregeln.
+Ab welchem Tag ein Absatz der §§ 1 bis 100 im heutigen Wortlaut gilt, steht in `fassungAb` (für Teile eines Absatzes in eigenen Konstanten); `Geltung.stand` entscheidet danach. Wo eine Bestimmung an dem Tag gar nicht galt (§§ 192 bis 198 seit 1. Jänner 2009, § 191 von 1. Jänner 2009 bis 16. August 2015), ist der Ausgang `nichtInGeltung`. Datiert rechnen die Funktionen, die einen Tag als Eingabe nehmen. Nicht datiert sind unter anderem §§ 1 bis 3, die Verfahrensregeln der §§ 81 bis 100, die keinen Tag als Eingabe nehmen (etwa §§ 83 Abs 1 bis 4, 84, 85, 87, 93 Abs 1 bis 3, 94, 96), `selbstHandeln`, `vertreterBefugt6`, `vertretungspflicht6`, `auftragBevollmaechtigten`, § 9, § 10 Abs 6, §§ 14 bis 17, § 21, § 23 Abs 2, § 26, `fortsetzungNachRuhen`, § 28 Abs 4 bis 6 und §§ 32 bis 34: Sie gelten für die heutige Rechtslage, und für eine frühere sagen sie nichts. Maßgeblicher Tag ist der in § 203 bzw. § 207h genannte Anknüpfungstag, sonst der Tag der Verfahrenshandlung. Für §§ 116a bis 142 (Paket 5) steht der Beginn je Absatz in `fassungAb` und in eigenen Konstanten (etwa `fassungAb116a` für die Buchstabenparagrafen); die Übergangsbestimmungen sind §§ 207j, 207m, 207p, 207q, 207s und 207t. Spätere Pakete erweitern `fassungAb` und die Übergangsregeln.
 
 Vorfassungen: am 23. Dezember 2026 über die Fassungen des RIS je Stichtag gelesen und Absatz für Absatz verglichen. Seit 1. Jänner 2005 wortgleich (die Vorfassungen änderten nur andere Absätze): § 4 Abs 2; § 5 Abs 1, 3, 4; § 6 Abs 1, 4; § 7 Abs 2; § 10 Abs 1 bis 5; § 13 Abs 1, 3; § 18 Abs 1; § 19 Abs 1, 3, 4, 5; § 20 Abs 1 Satz 1 und 2, Abs 2; § 23 Abs 2; § 25 Abs 1 Z 1 bis 3 und 5, Abs 2; § 30 Abs 1, Abs 2 Satz 1 und 2, Abs 3; § 31 Abs 1 bis 5. Geändert: § 4 Abs 1 (2018), Abs 3 (2009, BGBl I 30/2009); § 5 Abs 2 (2009 und 2018, nur die ABGB-Verweise; das Modell rechnet ab der heutigen Fassung von 2018); § 6 Abs 2 (2018), Abs 3 (26. April 2017, BGBl I 59/2017); § 7 Abs 1 (2009, BGBl I 40/2009); § 10 Abs 6 neu (2011, BGBl I 111/2010); § 13 Abs 2, § 19 Abs 2, § 20 Abs 1 Satz 3 (2018, BGBl I 59/2017); § 23 Abs 1 (2011, BGBl I 111/2010); § 25 Abs 1 Z 4 (2010, BGBl I 58/2010); §§ 18 Abs 2 und 3, 30 Abs 2 Satz 3, 31 Abs 6 neu (2023, BGBl I 77/2023); § 35 (2009: zuerst Bild und Ton, BGBl I 30/2009, dann abgesonderte und Minderjährigenvernehmung, BGBl I 40/2009).
 
@@ -60,9 +60,7 @@ Zum Übergangsrecht der §§ 199 und 203 (Justiz, § 203: 11 Treffer, alle abgef
 
 ## Nicht modelliert
 
-* **Übergangsbestimmungen anderer Module:** § 205 (Verlassenschaftsverfahren, Paket 6); §§ 206, 207b, 207l in `AussStrG.Beurkundungen`; §§ 200, 201, 207 und die Artikel in `AussStrG.Uebergangsrecht`.
-
-@nicht-modelliert p207k/abs3: Verlassenschaftsbestimmungen (§§ 143 ff), späteres Paket.
+* **Übergangsbestimmungen anderer Module:** § 205 und § 207k Abs 3 für §§ 143 bis 160a (Verlassenschaftsverfahren, Paket 6); §§ 206, 207b, 207l und § 207k Abs 3 für § 191 in `AussStrG.Beurkundungen`; §§ 200, 201, 207 und die Artikel in `AussStrG.Uebergangsrecht`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -81,8 +79,10 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 inductive Stand where
   /-- Die hier gelesene, geltende Fassung der Bestimmung. -/
   | geltendeFassung
-  /-- Das AußStrG gilt, der Absatz aber in einem früheren Wortlaut. -/
+  /-- Das AußStrG gilt, unter dieser Nummer aber ein früherer Wortlaut; das kann auch eine andere Materie sein (§§ 191 bis 198 von 2005 bis 2008: freiwillige Feilbietung). -/
   | fruehereFassung
+  /-- Das AußStrG gilt, die Bestimmung dieser Nummer aber nicht: aufgehoben und (noch) nicht neu belegt. -/
+  | nichtInGeltung
   /-- Vor dem 1. Jänner 2005: das AußStrG 1854, nicht modelliert. -/
   | altesRecht
   deriving DecidableEq, Repr
@@ -90,6 +90,15 @@ inductive Stand where
 /-- Der Tag des Inkrafttretens des AußStrG (§ 199 Abs 1 Satz 1).
     * @key 20003047/p199/abs1/satz1 -/
 def inkrafttreten : Datum := ⟨2005, 1, 1⟩
+
+/-- Ab diesem Tag sind die §§ 191 bis 198 in der Fassung von 2005 (freiwillige Feilbietung) aufgehoben (BGBl I 68/2008, Art 12 § 1 Abs 2; RIS: letzter Tag 31. Dezember 2008). § 191 ist seit 17. August 2015 neu belegt. -/
+def aufhebungFeilbietung : Datum := ⟨2009, 1, 1⟩
+
+/-- Die §§ 192 bis 198 gibt es seit 2009 nicht mehr; zu ihnen gibt es keine geltende Fassung. -/
+def istAufgehoben (paragraph : Nat) : Bool := 192 ≤ paragraph && paragraph ≤ 198
+
+/-- Kein Tag liegt danach: Für die aufgehobenen §§ 192 bis 198 gibt es keine heutige Fassung. -/
+def niemals : Datum := ⟨9999, 1, 1⟩
 
 /-- Ab wann der heutige Wortlaut des Absatzes `absatz` des § `paragraph` gilt (§ 199, §§ 207a bis 207r; unnumerierte Paragrafen haben den Absatz 1). Alles nicht Genannte
     gilt seit dem Inkrafttreten. § 207m Abs 2 setzt § 6 Abs 3 mit dem Tag nach der Kundmachung in Kraft (BGBl I 59/2017, RIS: 26. April 2017). §§ 10a und 35: eigene
@@ -228,6 +237,7 @@ def fassungAb (paragraph absatz : Nat) : Datum :=
   | 189, _ => ⟨2010, 1, 1⟩
   | 190, 1 => ⟨2010, 1, 1⟩
   | 191, _ => ⟨2015, 8, 17⟩
+  | 192, _ | 193, _ | 194, _ | 195, _ | 196, _ | 197, _ | 198, _ => niemals
   | _, _ => inkrafttreten
 
 /-- Ab wann § 10a gilt (§ 207d).
@@ -355,13 +365,16 @@ def standAb (beginn tag : Datum) : Stand :=
     * @key 20003047/p207q/t1 -/
 def stand (paragraph absatz : Nat) (tag : Datum) : Stand :=
   if paragraph == 102 && (absatz == 1 || absatz == 2 || absatz == 4) && !tag.lt auskunftAb102 then .geltendeFassung
+  else if istAufgehoben paragraph then
+    if tag.lt inkrafttreten then .altesRecht else if tag.lt aufhebungFeilbietung then .fruehereFassung else .nichtInGeltung
+  else if paragraph == 191 && !tag.lt aufhebungFeilbietung && tag.lt (fassungAb 191 1) then .nichtInGeltung
   else standAb (fassungAb paragraph absatz) tag
 
 /-- Ein Ergebnis nur, wenn am Anknüpfungstag der Wortlaut mit Beginn `beginn` gilt. -/
 def nurAb {α : Type} (beginn tag : Datum) (ergebnis : α) : Option α :=
   if standAb beginn tag = .geltendeFassung then some ergebnis else none
 
-/-- Ein Ergebnis nur, wenn am Anknüpfungstag der heutige Wortlaut des Absatzes gilt; sonst kein Ergebnis (`none`). -/
+/-- Ein Ergebnis nur, wenn am Anknüpfungstag der heutige Wortlaut des Absatzes gilt; sonst kein Ergebnis (`none`). Zu den aufgehobenen §§ 192 bis 198 gibt es nie eines (`fassungAb`). -/
 def nurGeltend {α : Type} (paragraph absatz : Nat) (tag : Datum) (ergebnis : α) : Option α :=
   nurAb (fassungAb paragraph absatz) tag ergebnis
 
@@ -397,6 +410,16 @@ theorem stand_ausstrg_grenzen :
     stand 31 6 ⟨2023, 7, 13⟩ = .fruehereFassung ∧ stand 31 6 ⟨2023, 7, 14⟩ = .geltendeFassung ∧ stand 31 5 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
     fassungAb10a = ⟨2009, 6, 1⟩ ∧ fassungAb35 .ursprung = ⟨2005, 1, 1⟩ ∧ fassungAb35 .bildUndTon = ⟨2009, 4, 1⟩ ∧
     fassungAb35 .schutzVernehmungen = ⟨2009, 6, 1⟩ := by decide
+
+/-- §§ 191 bis 198: bis 2008 der frühere Wortlaut (Feilbietung), seit 2009 nicht in Geltung; § 191 seit 17. August 2015 neu (BGBl I 87/2015). § 199 und § 190 sind davon nicht berührt. -/
+theorem stand_ausstrg_grenzen_feilbietung :
+    stand 191 1 ⟨2004, 12, 31⟩ = .altesRecht ∧ stand 191 1 ⟨2005, 1, 1⟩ = .fruehereFassung ∧ stand 191 1 ⟨2008, 12, 31⟩ = .fruehereFassung ∧
+    stand 191 1 ⟨2009, 1, 1⟩ = .nichtInGeltung ∧ stand 191 1 ⟨2015, 8, 16⟩ = .nichtInGeltung ∧ stand 191 1 ⟨2015, 8, 17⟩ = .geltendeFassung ∧
+    stand 192 1 ⟨2004, 12, 31⟩ = .altesRecht ∧ stand 192 1 ⟨2005, 1, 1⟩ = .fruehereFassung ∧ stand 192 1 ⟨2008, 12, 31⟩ = .fruehereFassung ∧
+    stand 192 1 ⟨2009, 1, 1⟩ = .nichtInGeltung ∧ stand 192 1 ⟨2026, 12, 1⟩ = .nichtInGeltung ∧ stand 198 1 ⟨2008, 12, 31⟩ = .fruehereFassung ∧
+    stand 198 1 ⟨2009, 1, 1⟩ = .nichtInGeltung ∧ stand 199 1 ⟨2009, 1, 1⟩ = .geltendeFassung ∧ stand 190 1 ⟨2012, 1, 1⟩ = .geltendeFassung ∧
+    nurGeltend 192 1 ⟨2008, 1, 1⟩ (1 : Nat) = none ∧ nurGeltend 198 1 ⟨2026, 12, 1⟩ (1 : Nat) = none ∧
+    nurGeltend 199 1 ⟨2008, 1, 1⟩ (1 : Nat) = some 1 := by decide
 
 /-- Vor dem Inkrafttreten gibt es für keinen Absatz ein Ergebnis. -/
 theorem nurGeltend_vor_inkrafttreten {α : Type} (p a : Nat) (e : α) : nurGeltend p a ⟨2004, 12, 31⟩ e = none := by
