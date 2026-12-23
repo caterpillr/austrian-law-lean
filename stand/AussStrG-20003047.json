@@ -760,6 +760,702 @@
       "dateien": [
         "AustrianLawLean/AussStrG/Beweis.lean"
       ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40046664",
+      "hash": "sha256:a748652d2e50896ba301017b6a61bfdfa4f871b41218f79c4932548b450a162b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40046665",
+      "hash": "sha256:36b189b3d8f7af21e8763dba4803625d86bf9ea9af8e851893dab8c67aa85774",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40046666",
+      "hash": "sha256:0a3beb26a6560cb28bd41bb8a015c0605cd3d2628c0134e9c86dee62c03b2a62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40046667",
+      "hash": "sha256:217a7c95e6cb8074783cba13151b0c158fbd611f91306e72039676f228524a6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40046668",
+      "hash": "sha256:fbeff1d3eb9e8869bc5bcdd303549d3f0c43b667458d67ca977c75dfec31c581",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40046669",
+      "hash": "sha256:d467aca2beb10a9329a56d1fea847485522518d81f51d9bb21247e02a64c201c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Beschluesse.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40046670",
+      "hash": "sha256:41fefe6731d369dc6105e29135a31da7b292559888d9d6d4bcbb5ad25a5f9d22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Rechtskraft.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40046671",
+      "hash": "sha256:47bb2f87b594afbf488a5fe927a1458dbdbfde83d32cd142fc73613b4bc32b92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Rechtskraft.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40046672",
+      "hash": "sha256:ebe4e999f7393e9e1a55273feac44361e5ac453c8770568b5372804bc89d27a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Rechtskraft.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40046673",
+      "hash": "sha256:2badd5a777b2322208930760139e84a798989826e7418119cf9f3edb3fb5f76d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Rekurs.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40124991",
+      "hash": "sha256:f1b08c7ebb5296e69ab5faf6eb754b255369ef07669df11bdc851d7fbce23e61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Rekurs.lean"
+      ],
+      "historisch": [
+        "NOR40046674"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40124992",
+      "hash": "sha256:1e89fd571f4d651b472212085ed6394e8f0e9b26010b6e2b592fffb4b0c5d66f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Rekurs.lean"
+      ],
+      "historisch": [
+        "NOR40046675"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40046676",
+      "hash": "sha256:c9350957a6afd2c18cdb79a340ac6360e164f012a6ae00b8b42e932801014677",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Rekurs.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR40046677",
+      "hash": "sha256:ddaeba38f07b55f8e16ef438da8b557cb481c6cdc7ec425bc73e27b9297d67e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Rekurs.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40046678",
+      "hash": "sha256:06ac4f105e280dcb56938440879bff17c3b1a98375454adef7b80544f60845c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Rekurs.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR40046679",
+      "hash": "sha256:2d495e3c63b54530b2e341ab36c203c250ad16b726e3cdf2f664600c3d34eada",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RekursVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40046680",
+      "hash": "sha256:8e8efd5493c891fa0657c89aa2310135b2277a6c605c10e42304710d642c3d68",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RekursVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR40046681",
+      "hash": "sha256:c30028eecfbcadc0ce52e523ec8372463e18aef1851e74e22675a4473a096ce4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RekursVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "NOR40046682",
+      "hash": "sha256:f180e13750a62739b6b52f35a41691a87e0cb734a42b67f2da990a86e7ceead0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RekursVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR40046683",
+      "hash": "sha256:5a3566c99f7a3315d09de12581fb7d476e79feff1f36691322b7a2a87c13f3bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RekursVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR40046684",
+      "hash": "sha256:fb53b20be9994934891dc434d609f6c7e105ccba717246bee81404fef63ffdb3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RekursAufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR40046685",
+      "hash": "sha256:4f2aa5f7408c3faafb69d592828858562193d072ddbbee3eb3c90bb0e6b9808a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RekursAufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR40046686",
+      "hash": "sha256:fbc3826afe70bd29e96724afbf21dbd27da3ab5ad0db84680d4ccd6b7ddf7a38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RekursAufhebung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR40173144",
+      "hash": "sha256:fdccb51a655cd0fc8693c0e5cbfc06ce6189ceff568267457a4422608c7cb32b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RekursAusspruch.lean"
+      ],
+      "historisch": [
+        "NOR40046687",
+        "NOR40167551"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40046688",
+      "hash": "sha256:1ca32d31b429d6af1b62956b42d4dff7ae4168c8d3c133640c566f36de0ec75e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RekursAusspruch.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR40046689",
+      "hash": "sha256:24d5467acd17ba7dd309ed5bc006e16799d14bf10b7a9650e76ebb7806ed7eff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RekursAusspruch.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR40106033",
+      "hash": "sha256:3f1d1cf973162fe2dd1630d8032a801edcb1986a2275de0b997da0392a441918",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Revisionsrekurs.lean"
+      ],
+      "historisch": [
+        "NOR40046690"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR40214094",
+      "hash": "sha256:704eb67713853b17ec95d4b357141f8130d1409104383ca6a764cea91d17bd40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Revisionsrekurs.lean"
+      ],
+      "historisch": [
+        "NOR40046691",
+        "NOR40106034"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR40046692",
+      "hash": "sha256:347a5bbccdb88580901442defb3f799a258cdf86b98c0c40aaaf41336878b7f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Revisionsrekurs.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "NOR40046693",
+      "hash": "sha256:559eaa3e1765a2db483c591c079c11ce39a4404498f51e45f408159f5b7f7da0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Revisionsrekurs.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "66",
+      "dokumentnummer": "NOR40046694",
+      "hash": "sha256:2d925fa4aaf8e7f49fd39dd1b8c899cbbd120e862b03c5744375f38fbafc1b73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Revisionsrekurs.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40046695",
+      "hash": "sha256:b7672be0e703ff670f7f810f6117442a06a95b9325402193e307fd7da866f64b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Revisionsrekurs.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40046696",
+      "hash": "sha256:8708bd6907d1f34c6fa97a45f9b66d90fce6cd2cb8316018c23aef7567e80bbf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RevisionsrekursVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40046697",
+      "hash": "sha256:9b653003bdc541355a9c8c2549bf3f3a5f874691c1fde52a521fdccdc823af80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RevisionsrekursVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR40046698",
+      "hash": "sha256:e9d346012d83cd48db834f79503614738029d14ece38dca81e5ee4d632b2af2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RevisionsrekursVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR40046699",
+      "hash": "sha256:15d210e6ad8326589cdfdc882665a8e9fed3dca34d42e867509f83cc9a6bb9e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/RevisionsrekursVerfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40046700",
+      "hash": "sha256:348276a4b313b41f415b7d5b434e9f916f26d965b1b116203f13d10cffedc73d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR40046701",
+      "hash": "sha256:d6ee3890ee7c83ae0e160df8d80d1ebe7e97d1801c3e2b95f81293952e444408",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR40046702",
+      "hash": "sha256:a7eba396cede5b59b1d5fc5e4f4286dcf194d0babf9584c9a3e8e57f8537090c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40046703",
+      "hash": "sha256:816c1886ecb258fc83286ef82057e07159e98f3f90fbe586c52167069959f5c2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40046704",
+      "hash": "sha256:b51e256e54159f45df3b0e309bb860a409740276f1cc387815aa1919aa183fe3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40046705",
+      "hash": "sha256:b933072d82feea3f9341281a5f2d1074c4763ba174791e4538b09e09928fd470",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40254138",
+      "hash": "sha256:787f986323c613b7799da9749782841903319830c1935ba24ef9ba032724da1d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Kostenersatz.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40046707",
+      "hash": "sha256:8c8c971095625144478fad36d2f9f4e9b539a3d8088c3e8c52f4f65749d8aa8e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Durchsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40046708",
+      "hash": "sha256:048adbfc8ce24fa680535cd89f45b1d902a31954e1cf07a1ad09e599906f1826",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Durchsetzung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "80a",
+      "dokumentnummer": "NOR40214095",
+      "hash": "sha256:f12894d53a51fe1757f52ca7a466027d9de0453e454091eb01d736246f539555",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Parteiantrag.lean"
+      ],
+      "historisch": [
+        "NOR40166314"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "207k",
+      "dokumentnummer": "NOR40173175",
+      "hash": "sha256:c6ab45bfc27ea2d03886ee74a819fb1c27544f63af5562b1cc02f47a300eb903",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40192594",
+      "hash": "sha256:4dca57db70c3c0b38d72bb856829530e70e02e435e827bec11f2d98824f4b03e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40254140",
+      "hash": "sha256:7a7f4764b27a71a6a95018d2c8d12afa6618ca71158398e8f267d580c8310e14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "111d",
+      "dokumentnummer": "NOR40194084",
+      "hash": "sha256:bb53cea464dbc67890c582a7596cf3a0a86cbd066f37a939cb83839245e70840",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR40192639",
+      "hash": "sha256:80c2d99980ff3a4ea83e213bbfd0755481132045ea0b33ee0d95002513356a6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "180",
+      "dokumentnummer": "NOR40046808",
+      "hash": "sha256:d5c647e31d888b9a4e1faa4f8b985a8761e1e06ed8334272538af7d006790e75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
     }
   ],
   "judikatur": [
