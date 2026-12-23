@@ -231,6 +231,7 @@ example : inKraftAm ⟨2012, 12, 31⟩ = .nein := by decide
 example : inKraftAm ⟨2013, 1, 1⟩ = .ja := by decide
 example : hoechststrafeAbs1Am ⟨2012, 12, 31⟩ true false = none := by decide
 example : hoechststrafeAbs1Am ⟨2026, 1, 1⟩ true false = some 1000000 := by decide
+example : hoechststrafeAbs1Am ⟨2013, 1, 1⟩ true false = some 1000000 := by decide
 
 /-! ## Sätze -/
 

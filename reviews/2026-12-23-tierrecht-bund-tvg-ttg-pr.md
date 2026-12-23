@@ -106,3 +106,5 @@ Zahlen, Grenzen und Stichtage beider Gesetze, die früheren Fassungen (`NOR40089
 * Beispielland in `zuchttierVerbotAbs6` und der Frage: Türkei statt Brasilien (Abs 6 betrifft Transporte auf der Straße).
 * LVwG Kärnten KLVwG-732/4/2024 zu § 21 Abs 1 Z 26 TTG im Kopf genannt: Die Ziffer gilt nur für Transporte im Inland.
 * TVG: § 42 Abs 5 und § 4 Z 9a im Kopf genannt; Docstring von `rueckblickendPflichtig` sagt, was `false` bei „mittel“ heißt.
+* Mutationstest (`tools/mutiere.py`): 321 gültige Mutanten, 308 getötet, jeder Satz wird von mindestens einem gebrochen; für die 13 überlebenden
+  sind Grenzbeispiele ergänzt.

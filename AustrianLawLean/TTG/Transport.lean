@@ -314,6 +314,11 @@ example : tierseuchenHoechst true = 436000 := by decide
 example : tierseuchenHoechst false = 145000 := by decide
 example : vorlaeufigeSicherheitMax 500000 = 150000 := by decide
 example : vorlaeufigeSicherheitMax 200000 = 60000 := by decide
+example : vorlaeufigeSicherheitMax 525000 = 150000 := by decide
+example : hoechststrafe .bis2000 = 200000 ∧ hoechststrafe .von400bis5000 = 500000 := by decide
+example : mindeststrafeAm ⟨2022, 9, 1⟩ .von400bis5000 = some 40000 := by decide
+example : schlachtZulaessigAm ⟨2026, 6, 1⟩ 300 false .ja = .ja ∧ schlachtZulaessigAm ⟨2026, 6, 1⟩ 300 false .nein = .nein := by decide
+example : anlage2.length = 7 ∧ anlage2.contains "Armenien" = true ∧ anlage2.contains "Usbekistan" = true := by decide
 
 /-! ## Sätze -/
 
