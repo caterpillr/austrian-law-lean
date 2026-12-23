@@ -76,7 +76,7 @@ open WrVbegG.Volksbegehren in
     **Antwort:** Nein, die Bestätigung liegt länger als ein Jahr vor der Einbringung zurück (§ 6 Abs 4 WVBegG). Am Tag des Jahrestags,
     also am 3. März 2026, hätte sie noch gezählt. -/
 theorem frage_wien_erklaerung :
-    erklaerungZaehlt ⟨2025, 3, 3⟩ ⟨2026, 3, 4⟩ = false ∧ erklaerungZaehlt ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ = true := by
+    erklaerungZaehlt ⟨2025, 3, 3⟩ ⟨2026, 3, 4⟩ = .nein ∧ erklaerungZaehlt ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ = .ja := by
   decide +kernel
 
 open WrVbegG.Volksbegehren in

@@ -2549,7 +2549,7 @@
 | [`StiftEG/Fassungen.lean`](AustrianLawLean/StiftEG/Fassungen.lean) | StiftEG §§ 1, 2, 5 in den Fassungen seit 1. 8. 2008 (2,5 vH, Grundstückszuschlag bis 2011, 3,5 vH ab 2026) | `erhoeht_zehnfach`, `satz_springt_2026`, `vor_august_2008_kein_stiftEG`, `grundstueck_bis_2011`, `grundstueck_ab_2012`, `satz_2026_wie_modell` |
 | [`StKAG/Kostenbeitrag.lean`](AustrianLawLean/StKAG/Kostenbeitrag.lean) | § 74 StKAG (Kostenbeitrag je Verpflegstag) | `stmk_hoechstens_2026` |
 | [`StLSG/Strafrahmen.lean`](AustrianLawLean/StLSG/Strafrahmen.lean) | § 4 Abs 1 bis 4, § 4a Abs 3 StLSG (Steiermark) | `stmk_ess_nur_vstg`, `stmk_jugend_keine_ersatzfreiheit`, `jugend_219` |
-| [`StmkAWG/Strafen.lean`](AustrianLawLean/StmkAWG/Strafen.lean) | § 18 Abs 1 und 2 Steiermärkisches AWG 2004 | `ergebnisAm`, `strafe_grenze` |
+| [`StmkAWG/Strafen.lean`](AustrianLawLean/StmkAWG/Strafen.lean) | § 18 Abs 1 Steiermärkisches AWG 2004 | `ergebnisAm`, `strafe_grenze` |
 | [`StmkBauG/Querschnitt.lean`](AustrianLawLean/StmkBauG/Querschnitt.lean) | §§ 19, 20, 21 Stmk. BauG, VwGH Ra 2016/06/0149 | `pv_randfaelle`, `melden_nur_mit_abstaenden`, `gartenhaus_randfaelle` |
 | [`StmkBuG/Ausschank.lean`](AustrianLawLean/StmkBuG/Ausschank.lean) | §§ 2, 3, 4 StBuG 1979 | `beginn_braucht_vier_wochen`, `zeit_grenzen` |
 | [`StmkFischG/Fangregeln.lean`](AustrianLawLean/StmkFischG/Fangregeln.lean) | §§ 12, 26, 26a Stmk. FischG 2000, Schonzeiten-Verordnung LGBl. Nr. 81/2000 | `entnahme_kein_verbot_gdw`, `schonzeit_grenzen`, `bachforelle_schonzeit_gdw`, `salmoniden_schonzeit_gleich`, `regenbogenforelle_schonzeit_nur_fruehjahr` |
@@ -3403,7 +3403,7 @@
 | [`WrTHG/Pflichthunde.lean`](AustrianLawLean/WrTHG/Pflichthunde.lean) | § 5a Abs 2 und 10 Wiener Tierhaltegesetz, Verordnung LGBl. Nr. 33/2010 (zwölf Rassen und Kreuzungen), Verwaltungsgericht Wien | `kreuzung_mit_gelistetem_ja`, `nein_gdw`, `offen_nur_spaetere_generation`, `einstufung_monoton`, `einstufung_lesarten` |
 | [`WrTHG/Pruefung.lean`](AustrianLawLean/WrTHG/Pruefung.lean) | §§ 1, 2, 5, 6a Wiener Hundeführscheinverordnung (Theorie mit 80 %, drei Module, Modul III beim verpflichtenden Hundeführschein) | `theorie_gdw_fehler`, `theorie_grenze_30`, `modul3_radfahrer_offen` |
 | [`WrTHG/Strafen.lean`](AustrianLawLean/WrTHG/Strafen.lean) | § 13 Wiener Tierhaltegesetz | `mindest_nie_ueber_hoechst`, `hundefuehrschein_mindeststrafe`, `maulkorb_bissig_mindeststrafe_hoeher`, `organstrafverfuegung_nur_leichte` |
-| [`WrVbegG/Volksbegehren.lean`](AustrianLawLean/WrVbegG/Volksbegehren.lean) | §§ 3, 6, 10, 11, 12 WVBegG, § 131b Abs 1 WStV | `bevollmaechtigte_grenze`, `jahresfrist_grenze`, `jahresfrist_schaltjahr`, `pruefung_grenze`, `mindestanzahl_beispiel`, `geltung_grenze` |
+| [`WrVbegG/Volksbegehren.lean`](AustrianLawLean/WrVbegG/Volksbegehren.lean) | §§ 3, 6, 10, 11, 12 WVBegG, § 131b Abs 1 WStV | `bevollmaechtigte_grenze`, `jahresfrist_grenze`, `jahrestag_am_sonntag_offen`, `jahresfrist_schaltjahr`, `pruefung_grenze`, `mindestanzahl_beispiel`, `geltung_grenze` |
 | [`WrVG/Anmeldung.lean`](AustrianLawLean/WrVG/Anmeldung.lean) | §§ 1 bis 5 Wr. VG, VwGH Ra 2026/02/0041, Ra 2023/02/0015 | `anmeldepflichtW`, `anzeigepflichtW`, `anmeldepflicht_feststehend_schlaegt_offen` |
 | [`WrVG/Betrieb.lean`](AustrianLawLean/WrVG/Betrieb.lean) | §§ 24, 43 Wr. VG | `sperrzeit`, `freitagnacht_offen`, `hoechststrafe` |
 | [`WrVG/Geltung.lean`](AustrianLawLean/WrVG/Geltung.lean) | § 46 Wr. VG, Art. II LGBl. Nr. 33/2025 | `regime`, `wrvg_regime_grenzen` |

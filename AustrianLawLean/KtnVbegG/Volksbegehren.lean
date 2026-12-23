@@ -225,7 +225,7 @@ theorem wochentag_beispiel : Datum.wochentag ⟨2027, 3, 1⟩ = 0 := by
   decide
 
 /-- § 8 Abs 3 Satz 1 (Grenze): Verlautbarung am 5. Januar 2027 (Dienstag). Am 9. März 2027 (63 Tage später) reicht der Abstand nicht,
-    am 10. März 2027 (64 Tage später, Mittwoch) schon. -/
+    am 10. März 2027 (64 Tage später, Mittwoch) schon. Nach der Gegenlesart (Abstand von 63 Tagen, Annahme 1) wäre schon der 9. März zulässig. -/
 theorem eintragungszeitraum_grenzen :
     abstandZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 9⟩ = false ∧
     abstandZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 10⟩ = true := by

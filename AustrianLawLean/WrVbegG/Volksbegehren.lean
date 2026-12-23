@@ -1,5 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.DatumZurueck
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Wiener Volksbegehrensgesetz: Bevollmächtigte, Gültigkeit der Erklärungen und Vorlage des Antrags (§§ 3, 4, 6, 9, 10, 11, 12 WVBegG)
@@ -48,23 +50,24 @@ keine Treffer. Die Bestimmungen sind hier aus dem Gesetzeswortlaut modelliert; d
 ## Befunde
 
 * **Die Erklärung verliert nach einem Jahr ihre Wirkung, am Jahrestag noch nicht (`erklaerungZaehlt`, `jahresfrist_grenze`).** Eine Bestätigung vom
-  1. März 2025 zählt für einen Antrag am 1. März 2026 noch, am 2. März 2026 nicht mehr (Lesart: Annahme 1).
-* **Die Jahresfrist ist im Schaltjahr genau gefasst (`jahresfrist_schaltjahr`, `jahresfrist_rueckwaerts`).** Eine am 29. Februar 2024 bestätigte Erklärung
-  zählt für einen Antrag am 28. Februar 2025, nicht am 1. März 2025; eine am 28. Februar 2023 bestätigte zählt für einen Antrag am 29. Februar 2024
-  (Rückrechnung mit der Klemmregel).
+  3. März 2025 zählt für einen Antrag am 3. März 2026 (Dienstag) noch, am 4. März 2026 nicht mehr.
+* **Fällt der Jahrestag auf einen freien Tag, ist der nächste Werktag offen (`jahrestag_am_sonntag_offen`).** Bestätigung am 1. März 2025, Jahrestag am
+  Sonntag, dem 1. März 2026: Für einen Antrag am Montag, dem 2. März, gibt das Modell `offen`, am 3. März `nein` (Annahme 4).
+* **Im Schaltjahr gehen die Zählweisen auseinander (`jahresfrist_schaltjahr`, `jahresfrist_rueckwaerts`).** Eine am 29. Februar 2024 bestätigte Erklärung
+  zählt für einen Antrag am 28. Februar 2025, nicht am 1. März 2025; für eine am 28. Februar 2023 bestätigte und einen Antrag am 29. Februar 2024
+  ist das Ergebnis `offen` (vom Antrag zurückgerechnet zählt sie, von der Bestätigung vorwärts gerechnet nicht mehr; Annahme 1).
 * **Die Mindestanzahl ist eine Verordnungszahl, nicht die Rechnung des Modells (`pruefeMindestanzahl`).** § 6 Abs 1 gibt die Zahl durch Verordnung,
   die Stadtverfassung gibt 5 v. H. vor. Das Modell nimmt die Verordnungszahl als Eingabe und rechnet nur zur Veranschaulichung nach (`mindestanzahlLesart`).
 * **Bevollmächtigte: drei bis sechs (`bevollmaechtigteZulaessig`).** Das Modell prüft nur die Anzahl; ob jeder Bevollmächtigte eine eigene
   Erklärung abgegeben hat (§ 4 Abs 1), wird nicht geprüft.
 
 **Annahmen (Lesarten):**
-(1) „länger als ein Jahr, gerechnet vom Tag der Einbringung des Antrages beim Magistrat, zurückliegt“ wird vom Einbringungstag zurückgerechnet
-(`DatumZurueck.monateZurueck`, zwölf Monate): die Bestätigung zählt, wenn sie nicht vor dem Tag liegt, der ein Jahr vor der Einbringung ist.
-Der Jahrestag selbst zählt noch.
-Gegenlesart: vorwärts von der Bestätigung gerechnet (28. Februar 2023 plus ein Jahr) wäre am 29. Februar 2024 die Frist schon abgelaufen.
+(1) „länger als ein Jahr, gerechnet vom Tag der Einbringung des Antrages beim Magistrat, zurückliegt“ lässt sich vom Einbringungstag zurück
+(`DatumZurueck.monateZurueck`, zwölf Monate) oder von der Bestätigung vorwärts rechnen (`Datum.plusJahre`). Der Jahrestag selbst zählt nach beiden
+noch. Wo sie auseinandergehen (Bestätigung am 28. Februar 2023, Antrag am 29. Februar 2024), gibt das Modell `offen`.
 (2) Die Klemmregel des § 32 Abs 2 AVG (über § 12 Abs 1 WVBegG) gibt für einen im Zielmonat fehlenden Tag den letzten Tag dieses Monats.
 (4) § 12 Abs 1 nennt nur § 32 Abs 2 AVG; ob nach § 33 Abs 2 AVG ein Jahrestag an einem Samstag, Sonntag oder Feiertag (etwa Sonntag, 1. März 2026)
-auf den nächsten Werktag rückt, ist offen. Das Modell verschiebt nicht.
+auf den nächsten Werktag rückt, ist offen; das Modell gibt für die Tage dazwischen `offen`.
 (3) „Dezimalreste sind unbeachtlich“ wird als Abrunden gelesen (`mindestanzahlLesart`: 5 v. H. von 1 999 sind 99,95 und ergeben 99).
 
 ## Nicht modelliert
@@ -79,11 +82,12 @@ auf den nächsten Werktag rückt, ist offen. Das Modell verschiebt nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 6, 10, 11, 12 WVBegG, § 131b Abs 1 WStV | `bevollmaechtigte_grenze`, `jahresfrist_grenze`, `jahresfrist_schaltjahr`, `pruefung_grenze`, `mindestanzahl_beispiel`, `geltung_grenze`
+-- Modultabelle: §§ 3, 6, 10, 11, 12 WVBegG, § 131b Abs 1 WStV | `bevollmaechtigte_grenze`, `jahresfrist_grenze`, `jahrestag_am_sonntag_offen`, `jahresfrist_schaltjahr`, `pruefung_grenze`, `mindestanzahl_beispiel`, `geltung_grenze`
 
 namespace AustrianLawLean.WrVbegG.Volksbegehren
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- § 131b Abs 1 WStV: Prozentsatz der letzten Landtagswahl-Wahlberechtigten, den die Mindestanzahl erreichen muss. -/
 def mindestProzent : Nat := 5
@@ -96,11 +100,16 @@ def mindestanzahlLesart (wahlberechtigte : Nat) : Nat :=
 def bevollmaechtigteZulaessig (anzahl : Nat) : Bool :=
   decide (3 ≤ anzahl ∧ anzahl ≤ 6)
 
-/-- § 6 Abs 4 (Lesart, rückwärts vom Einbringungstag gerechnet; die Klemmregel des § 32 Abs 2 AVG über § 12 Abs 1 gilt entsprechend):
-    die Erklärung zählt, wenn sie nicht vor dem Tag bestätigt wurde, der ein Jahr vor der Einbringung ist
-    (`DatumZurueck.monateZurueck` mit zwölf Monaten), und nicht nach der Einbringung. -/
-def erklaerungZaehlt (bestaetigt einbringung : Datum) : Bool :=
-  Datum.le (DatumZurueck.monateZurueck einbringung 12) bestaetigt && Datum.le bestaetigt einbringung
+/-- § 6 Abs 4 mit § 12 Abs 1 (§ 32 Abs 2 AVG): Zählt eine Erklärung, die am Tag `bestaetigt` bestätigt wurde, für einen Antrag am Tag `einbringung`?
+    `ja` bis zum Jahrestag der Bestätigung (Klemmregel). `offen`, wenn der Jahrestag auf einen freien Tag fällt, bis zum nächsten Werktag (§ 33 Abs 2 AVG
+    ist in § 12 Abs 1 nicht genannt), und wenn nur die Rückrechnung vom Einbringungstag (`DatumZurueck.monateZurueck`) die Erklärung noch zählt.
+    Sonst `nein`, auch bei einer Bestätigung nach der Einbringung (§ 9). -/
+def erklaerungZaehlt (bestaetigt einbringung : Datum) : Wertung :=
+  if Datum.lt einbringung bestaetigt then .nein
+  else match Fristende.rechtzeitigMitOderOhneVerschiebung (bestaetigt.plusJahre 1) einbringung with
+    | .ja => .ja
+    | .offen => .offen
+    | .nein => if Datum.le (DatumZurueck.monateZurueck einbringung 12) bestaetigt then .offen else .nein
 
 /-- Ergebnis der Prüfung nach § 10 Abs 1 und § 11 Abs 1. -/
 inductive Ausgang where
@@ -119,7 +128,7 @@ def pruefeMindestanzahl (gueltig mindest : Nat) : Ausgang :=
 def geltungsbeginnVerfahren : Datum := ⟨2016, 4, 20⟩
 
 /-- § 6 Abs 4 und § 12 Abs 1 am Tag der Einbringung: `none` vor dem 20. April 2016. -/
-def erklaerungZaehltAm (bestaetigt einbringung : Datum) : Option Bool :=
+def erklaerungZaehltAm (bestaetigt einbringung : Datum) : Option Wertung :=
   if Datum.le geltungsbeginnVerfahren einbringung then some (erklaerungZaehlt bestaetigt einbringung) else none
 
 /-- § 10 Abs 1 und § 11 Abs 1 am Tag der Einbringung: `none` vor dem 20. April 2016. -/
@@ -131,7 +140,7 @@ def pruefeMindestanzahlAm (einbringung : Datum) (gueltig mindest : Nat) : Option
 /-- Geltungsbeginn (Grenze): eine Einbringung am 19. April 2016 fällt noch unter die frühere Fassung (`none`), am 20. April 2016 nicht mehr. -/
 theorem geltung_grenze :
     erklaerungZaehltAm ⟨2015, 6, 1⟩ ⟨2016, 4, 19⟩ = none ∧
-    erklaerungZaehltAm ⟨2015, 6, 1⟩ ⟨2016, 4, 20⟩ = some true := by
+    erklaerungZaehltAm ⟨2015, 6, 1⟩ ⟨2016, 4, 20⟩ = some .ja := by
   decide +kernel
 
 /-- § 3 lit c: 2 Bevollmächtigte sind zu wenig, 3 und 6 reichen, 7 sind zu viele. -/
@@ -140,23 +149,29 @@ theorem bevollmaechtigte_grenze :
     bevollmaechtigteZulaessig 6 = true ∧ bevollmaechtigteZulaessig 7 = false := by
   decide
 
-/-- § 6 Abs 4 (Grenze): Bestätigung am 1. März 2025 zählt für einen Antrag am 1. März 2026, nicht am 2. März 2026. -/
+/-- § 6 Abs 4 (Grenze): Bestätigung am 3. März 2025 zählt für einen Antrag am 3. März 2026 (Dienstag), nicht am 4. März 2026. -/
 theorem jahresfrist_grenze :
-    erklaerungZaehlt ⟨2025, 3, 1⟩ ⟨2026, 3, 1⟩ = true ∧ erklaerungZaehlt ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ = false := by
+    erklaerungZaehlt ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ = .ja ∧ erklaerungZaehlt ⟨2025, 3, 3⟩ ⟨2026, 3, 4⟩ = .nein := by
   decide +kernel
 
-/-- § 6 Abs 4 (Rückrechnung, Schaltjahr): Bestätigung am 28. Februar 2023 zählt für einen Antrag am 29. Februar 2024. -/
+/-- Jahrestag am Sonntag, 1. März 2026: an diesem Tag zählt die Erklärung, am Montag ist es offen (Verschiebung nach § 33 Abs 2 AVG?), am Dienstag nicht mehr. -/
+theorem jahrestag_am_sonntag_offen :
+    erklaerungZaehlt ⟨2025, 3, 1⟩ ⟨2026, 3, 1⟩ = .ja ∧ erklaerungZaehlt ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ = .offen ∧
+    erklaerungZaehlt ⟨2025, 3, 1⟩ ⟨2026, 3, 3⟩ = .nein := by
+  decide +kernel
+
+/-- § 6 Abs 4 (Schaltjahr): Bestätigung am 28. Februar 2023, Antrag am 29. Februar 2024: zurückgerechnet zählt sie, vorwärts gerechnet nicht mehr, also offen. -/
 theorem jahresfrist_rueckwaerts :
-    erklaerungZaehlt ⟨2023, 2, 28⟩ ⟨2024, 2, 29⟩ = true := by
+    erklaerungZaehlt ⟨2023, 2, 28⟩ ⟨2024, 2, 29⟩ = .offen := by
   decide +kernel
 
 /-- § 12 Abs 1 mit § 32 Abs 2 AVG (Schaltjahr): Bestätigung am 29. Februar 2024 zählt noch am 28. Februar 2025, nicht am 1. März 2025. -/
 theorem jahresfrist_schaltjahr :
-    erklaerungZaehlt ⟨2024, 2, 29⟩ ⟨2025, 2, 28⟩ = true ∧ erklaerungZaehlt ⟨2024, 2, 29⟩ ⟨2025, 3, 1⟩ = false := by
+    erklaerungZaehlt ⟨2024, 2, 29⟩ ⟨2025, 2, 28⟩ = .ja ∧ erklaerungZaehlt ⟨2024, 2, 29⟩ ⟨2025, 3, 1⟩ = .nein := by
   decide +kernel
 
-/-- Nicht-Leerheit: Bestätigung und Einbringung am selben Tag zählt. -/
-example : erklaerungZaehlt ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ = true := by
+/-- Nicht-Leerheit: Bestätigung und Einbringung am selben Tag zählt, eine Bestätigung danach nicht. -/
+example : erklaerungZaehlt ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ = .ja ∧ erklaerungZaehlt ⟨2026, 1, 16⟩ ⟨2026, 1, 15⟩ = .nein := by
   decide +kernel
 
 /-- § 131b Abs 1 WStV (Lesart): 5 v. H. von 100 000 sind 5 000; von 1 999 sind 99 (Dezimalreste abgerundet). -/

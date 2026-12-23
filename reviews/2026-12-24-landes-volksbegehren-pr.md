@@ -113,3 +113,4 @@ Verschiebung. Wien 2/3 und 6/7; 5 v. H. abgerundet. Alle wie im Modell.
 | 2.3 | Anlage 7, Art II Abs 3 als Voraussetzung genannt |
 | 2.4 | `zaehlt_klemmregel` prüft jetzt einen geklemmten Tag |
 | 3, 4 | Fragen mit Land und Verlautbarungstag, Gegenlesarten, Zählung der Sätze und Abfragen berichtigt. Keine eigene Fehlerseite zum Verweis auf Abs 5: als offene Lesart im Modulkopf |
+| Nachtrag zu 2.2 (Endprüfung) | `erklaerungZaehlt` ist jetzt eine `Wertung`: `offen` bis zum nächsten Werktag, wenn der Jahrestag auf einen freien Tag fällt (`jahrestag_am_sonntag_offen`), und wo Vorwärts- und Rückrechnung auseinandergehen (`jahresfrist_rueckwaerts`); vorher ein festes Ja oder Nein |

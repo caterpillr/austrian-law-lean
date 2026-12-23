@@ -40,7 +40,7 @@ Die Tatbestände des § 18 Abs 1 Z 1 bis 8 (als Tatfrage: `erfasst` als Eingabe;
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 18 Abs 1 und 2 Steiermärkisches AWG 2004 | `ergebnisAm`, `strafe_grenze`
+-- Modultabelle: § 18 Abs 1 Steiermärkisches AWG 2004 | `ergebnisAm`, `strafe_grenze`
 
 namespace AustrianLawLean.StmkAWG.Strafen
 
