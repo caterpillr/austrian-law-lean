@@ -105,15 +105,18 @@ open Grundlagen Grundlagen.Bauen in
 /-- **Frage:** In der Steiermark liegt mein Gartenhaus mit 40 m² im Bauland, aber die Abstandsflächen
     sind nicht eingehalten. Sagt das Modell, dass es dann weniger streng behandelt wird als ein
     Gartenhaus mit 41 m²?
-    **Antwort:** Offen: das Modell sagt es nicht. Es kennt für das 41-m²-Häuschen die vereinfachte Baubewilligung, für das
+    **Antwort:** Offen: das Modell vergleicht die beiden nicht. Das 41-m²-Häuschen ist kein Nebengebäude mehr und
+    braucht die Baubewilligung (§ 4 Z 47, § 19 Z 1 Stmk. BauG). Für das
     40-m²-Häuschen ohne eingehaltene Abstandsflächen aber keine Antwort (`none`;
-    `StmkBauG.meldung` gibt die Mitteilung nur bei eingehaltenen Abstandsflächen). Das ist eine Lücke
-    des Modells, kein Satz des Gesetzes; deshalb verlangt `kleiner_nie_strenger` eingehaltene Abstandsflächen. -/
+    `StmkBauG.meldung` gibt die Mitteilung nur bei eingehaltenen Abstandsflächen). Bloß gemeldet wäre es nach
+    VwGH 2003/06/0064 vorschriftswidrig (`StmkBauG.meldungVerletztAbstand`); welches Verfahren es heilt (etwa
+    eine Zulassung geringerer Abstände nach § 13 Abs 8 oder 10), sagt das Modell nicht. Deshalb verlangt
+    `kleiner_nie_strenger` eingehaltene Abstandsflächen. -/
 theorem gartenhaus_stmk_abstandsflaechen_offen :
     StmkBauG.verfahren (.gartenhaus (qm 40) 250 300 true)
         { Lage.hausgarten with abstandsflaechenEingehalten := false } = none ∧
     StmkBauG.verfahren (.gartenhaus (qm 41) 250 300 true)
-        { Lage.hausgarten with abstandsflaechenEingehalten := false } = some .bewilligungVereinfacht := by
+        { Lage.hausgarten with abstandsflaechenEingehalten := false } = some .bewilligung := by
   decide
 
 /-! ## Schwimmbecken und Carport: kleiner ist nie strenger -/

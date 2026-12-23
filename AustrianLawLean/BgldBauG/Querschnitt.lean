@@ -1,9 +1,10 @@
 import AustrianLawLean.Grundlagen.Bauen
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Burgenländisches Baugesetz 1997 (Querschnitt: Gartenhaus, Schwimmbecken, Carport, Einfriedung)
 
-Fassung: RIS, geltende Fassung am 4. Dezember 2026. § 16: LBG40020734, § 17: LBG40029791. (Querschnitt:
+Fassung: RIS, geltende Fassung am 23. Dezember 2026. § 16: LBG40020734, § 17: LBG40029791. (Querschnitt:
 die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
 
 § 16 Abs 1 Bgld. BauG: „Maßnahmen zur Erhaltung, Instandsetzung oder Verbesserung von Bauten und
@@ -25,9 +26,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abfrage beim VwGH (`ris.py judikatur "Bgld BauG 1997 §16" --gericht Vwgh`): 12 Treffer, der erste
-(Ra 2020/06/0253, ECLI:AT:VWGH:2023:RA2020060253.L01, zu §§ 16 und 17) betrifft Verfahrensfragen und
-wurde nicht ausgewertet. Es wird keine Rechtsprechung übernommen.
+VwGH 27. 9. 2018, Ra 2016/06/0030, Rechtssätze (zu § 16 in der Fassung vor LGBl. Nr. 29/2019):
+ECLI:AT:VWGH:2018:RA2016060030.L01: »Allein aus der Größe einer Baulichkeit von rund 8 m2 lässt sich nicht ableiten, dass das baupolizeiliche Interesse der mechanischen Festigkeit und Standsicherheit betroffen ist«.
+ECLI:AT:VWGH:2018:RA2016060030.L02: »Die Ansicht, wonach bereits der Umstand der Errichtung eines Gebäudes das baupolizeiliche Interesse des Orts- und Landschaftsbildes berühre, würde jedenfalls der in den Materialien zum Bgld. BauG« zum Ausdruck gebrachten Absicht widersprechen, die in der demonstrativen
+Aufzählung Gerätehütten und Gartenhäuschen nenne (Materialien nicht gelesen).
+VwGH 17. 12. 2020, Ra 2018/06/0108, ECLI:AT:VWGH:2020:RA2018060108.L01: Ob ein geringfügiges Bauvorhaben
+vorliegt, »unterliegt grundsätzlich der einzelfallbezogenen Beurteilung des VwG«.
+
+Abfrage beim VwGH zur Norm „Bgld BauG 1997 §16“ (RIS, 23. 12. 2026): acht Entscheidungen; die übrigen
+betreffen das Verfahren oder andere Vorhaben.
 
 ## Befunde
 
@@ -36,6 +43,12 @@ wurde nicht ausgewertet. Es wird keine Rechtsprechung übernommen.
   Schwimmbecken bis einschließlich 1,8 m durchschnittlicher Tiefe und 50 m² Wasserfläche und eine
   Einfriedung bis einschließlich 2 m sind geringfügig: kein Bauverfahren, aber Mitteilung mindestens
   14 Tage vor Baubeginn (`mitteilungsfrist_tage`). Frei im Sinn von „gar nichts“ ist keines davon.
+* **Die Liste gilt nur „vorbehaltlich des Abs. 1“ (`verfahren_setzt_nein_voraus`,
+  `verfahrenBeiBeurteilung`):** Die Mitteilung, die `verfahren` für die Vorhaben der Liste nennt, setzt
+  voraus, dass keine baupolizeilichen Interessen wesentlich beeinträchtigt werden. Mit dieser Beurteilung
+  als Eingabe (`Wertung`) antwortet `verfahrenBeiBeurteilung` auch für größere Bauten: nicht
+  beeinträchtigt, Mitteilung; beeinträchtigt, Baubewilligung; offen, keine Antwort (§ 16 Abs 2:
+  Feststellung der Behörde im Zweifelsfall).
 * **Darüber ehrlich `none` (`ueber_schwelle_none`):** Die Liste des Abs 3 ist nicht abschließend
   („insbesondere“), und „geringfügig“ hängt nach Abs 1 an den baupolizeilichen Interessen. Ein größeres
   Vorhaben ist deshalb in der Regel, aber nicht notwendig, bewilligungspflichtig (§ 17 Abs 1); das
@@ -61,7 +74,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.BgldBauG
 
-open Grundlagen.Bauen
+open Grundlagen.Bauen Grundlagen.Wertung
 
 /-- § 16 Abs 1: Die Mitteilung ist spätestens 14 Tage vor Baubeginn zu erstatten. -/
 def mitteilungsfristTage : Nat := 14
@@ -127,5 +140,49 @@ theorem ueber_schwelle_none (v : Vorhaben) (l : Lage) :
 
 /-- Die Mitteilung ist 14 Tage vor Baubeginn zu erstatten (§ 16 Abs 1). -/
 theorem mitteilungsfrist_tage : mitteilungsfristTage = 14 := rfl
+
+/-- § 16 Abs 1 und 3, § 17 Abs 1 mit ausdrücklicher Beurteilung: `interessen` sagt, ob baupolizeiliche
+    Interessen (§ 3) wesentlich beeinträchtigt werden. `ja`: nicht geringfügig, Baubewilligung; `nein`:
+    geringfügig, Mitteilung; `offen`: Das Modell antwortet nicht (im Zweifel stellt die Baubehörde fest,
+    § 16 Abs 2). Die Beurteilung gilt auch für die Vorhaben der Liste des Abs 3, denn diese gelten nur
+    „vorbehaltlich des Abs. 1“. Größe und Widmung sind hier Teil der Beurteilung und entscheiden nicht für
+    sich; `none` auch in Schutzzonen (wie `verfahren`).
+
+    @key 10000504/p16/abs1 -/
+def verfahrenBeiBeurteilung (l : Lage) (interessen : Wertung) : Option Verfahren :=
+  if l.schutzzone then none else
+  match interessen with
+  | .ja => some .bewilligung
+  | .nein => some .mitteilung
+  | .offen => none
+
+/-- Wo `verfahren` eine Antwort hat, ist es die Antwort unter der Beurteilung `nein`: Die Liste des
+    Abs 3 in `verfahren` setzt voraus, dass keine baupolizeilichen Interessen wesentlich beeinträchtigt
+    werden. -/
+theorem verfahren_setzt_nein_voraus (v : Vorhaben) (l : Lage) (r : Verfahren)
+    (h : verfahren v l = some r) : verfahrenBeiBeurteilung l .nein = some r := by
+  have hs : l.schutzzone = false := by
+    cases hl : l.schutzzone
+    · rfl
+    · simp [verfahren, hl] at h
+  rcases ueber_schwelle_none v l with hn | hm
+  · simp [hn] at h
+  · rw [hm] at h
+    simp [verfahrenBeiBeurteilung, hs, ← h]
+
+/-- Beispiele: Ein Gartenhaus mit 30 m² (über der Schwelle der Liste) ist in `verfahren` offen; unter der
+    Beurteilung `nein` genügt die Mitteilung, unter `ja` braucht es die Bewilligung. Auch beim 15-m²-Haus,
+    für das `verfahren` die Mitteilung nennt, führt `ja` zur Bewilligung. -/
+example :
+    verfahren (.gartenhaus (qm 30) 300 700 true) Lage.hausgarten = none ∧
+    verfahrenBeiBeurteilung Lage.hausgarten .nein = some .mitteilung ∧
+    verfahrenBeiBeurteilung Lage.hausgarten .ja = some .bewilligung ∧
+    verfahrenBeiBeurteilung Lage.hausgarten .offen = none ∧
+    verfahren (.gartenhaus (qm 15) 250 400 true) Lage.hausgarten = some .mitteilung := by
+  decide
+
+/-- Anwendung von `verfahren_setzt_nein_voraus` auf das 20-m²-Gartenhaus. -/
+example : verfahrenBeiBeurteilung Lage.hausgarten .nein = some .mitteilung :=
+  verfahren_setzt_nein_voraus (.gartenhaus (qm 20) 300 500 true) _ _ gartenhaus_randfaelle.1
 
 end AustrianLawLean.BgldBauG
