@@ -88,8 +88,8 @@ und § 14 null Treffer). Die Rechtssätze wurden im Wortlaut der Abfrage gelesen
 * **Die Postlaufzeit ist offen (§ 6 Abs 2 Satz 2, der Wortlaut ist zweideutig, `Eingabetag`, `einspruchRechtzeitigPost`):** „Bei ihrer Berechnung dürfen die Tage
   des Postenlaufes nicht abgerechnet werden“ lässt sich so lesen, dass der Postlauf nicht von der Frist abzuziehen ist (dann zählt das Einlangen bei Gericht, § 7 Abs 1, und
   der Absender trägt das Risiko), oder so, dass er nicht mitgerechnet wird (dann genügt die Postaufgabe). Das Modell rechnet beide Tage und gibt, wenn sie verschieden ausgehen, `offen`
-  (`einspruch_post_lesarten`); eine Entscheidung dazu fand sich nicht. Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): das Modell hat dafür keine
-  Eingabe, ein verspäteter Einspruch ist nach § 7 Abs 2 zurückzuweisen (`einspruch_verspaetet_zurueckzuweisen`).
+  (`einspruch_post_lesarten`); eine Entscheidung dazu fand sich nicht. Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): ein Gesuch darum ändert die Frist nicht
+  (`einspruchRechtzeitigTrotzGesuch`, `keine_erstreckung_keine_wiedereinsetzung`), ein verspäteter Einspruch ist nach § 7 Abs 2 zurückzuweisen (`einspruch_verspaetet_zurueckzuweisen`).
 * **Ein Mitberechtigter genügt (`rs0122077_einer_genuegt`):** Steht ein Servitutsrecht allen Mit- und Wohnungseigentümern der herrschenden
   Liegenschaft gemeinsam zu, verhindert der Widerspruch eines Einzigen die lastenfreie Abschreibung ganz (OGH RS0122077). Die Übertragung auf
   andere Gemeinschaften von Buchberechtigten ist eine **Analogie** und nicht modelliert; dass die Abschreibung „möglich“ ist, wenn niemand widerspricht, steht nicht im
@@ -122,15 +122,11 @@ nennt (die Lesart steht in `einspruchRechtzeitigPost`).
 
 ## Nicht modelliert
 
-* Die Zustellung nach den Vorschriften für Klagen (§ 6 Abs 1, § 19), Kuratoren (§ 19 Abs 2), die Bestätigung des Gerichts über den
-  unterbliebenen Einspruch (§ 8), die Zahlung der Schuld und die Entscheidung über die Unwirksamkeit des Einspruchs und den Grundtausch
-  (§§ 9 Abs 2, 10 bis 12), die Wiederherstellung des früheren Grundbuchsstandes (§ 14 Abs 1 Satz 4, § 20 Abs 1 Satz 4), die Anmerkung des
-  Einspruchs (§ 14 Abs 2) und die Anmerkungen der Rangordnung (§ 3 Abs 3).
-* Die Sonderbestimmungen für Straßen-, Weg-, Eisenbahn- und Wasserbauanlagen (§§ 15 bis 22) im Übrigen: Das Modul rechnet nur die Frist des
-  § 20 Abs 1 und die Verjährung des § 20 Abs 2, nicht, ob das Sonderverfahren anwendbar ist (§ 15).
-* Das Verfahren der Abschreibung und Zuschreibung bei zwei Gerichten (§§ 23 bis 25), die Übereinstimmung mit dem Grundkataster (§ 26), die
-  Geldstrafe bis 500 Euro bei Säumnis mit der Eigentumseintragung (§ 28 Abs 3), die Anfechtung (§ 32).
-* Die Höhe des Schadensersatzes nach § 20 Abs 2 und das Verschulden.
+* Die Zustellung nach den Vorschriften für Klagen (§ 6 Abs 1, § 19 Abs 1) und die Höhe des Schadenersatzes nach § 20 Abs 2.
+* Was dieses Modul nicht rechnet, steht in eigenen Modulen: Einspruchsfolgen, Unwirksamerklärung, Wiederherstellung und das Verschulden (`Einspruchsverfahren`), die Rangordnung (`Abschreibungsverfahren`), die §§ 15 bis 22
+  (`Anlagenverfahren`), zwei Gerichte (`ZweiGerichte`), Grundkataster, Geldstrafe und Rechtsmittel (`Grundkataster`).
+
+**Mutation (23. 12. 2026), geänderte Definitionen `einspruchRechtzeitigTrotzGesuch`:** 3 Mutanten, 3 gültig, 3 getötet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -166,7 +162,8 @@ theorem rs0121708_ganzer_grundbuchskoerper :
 /-! ## Die Einspruchsfrist (§ 4 Abs 1, § 6 Abs 2, § 7, § 9, § 14 Abs 1, § 20 Abs 1) -/
 
 /-- Die Zahl der Tage der Einspruchsfrist: „30 Tagen“ (§ 4 Abs 1), „innerhalb 30 Tagen“ (§ 14 Abs 1 Satz 1), „innerhalb von 30 Tagen“
-    (§ 20 Abs 1 Satz 1). -/
+    (§ 20 Abs 1 Satz 1).
+    @key 10001787/p4/abs1 -/
 def einspruchsfristTage : Nat := 30
 
 /-- Das rechnerische Ende der Einspruchsfrist: der Tag der Zustellung (Aufforderung nach § 4, bewilligender Beschluss nach § 14 und § 20)
@@ -176,7 +173,8 @@ def rechnerischesEnde (zustellung : Datum) : Datum := Datum.plusTage zustellung 
 /-- **Rechtzeitigkeit des Einspruchs** am Tag `erhoben` (der maßgebliche Tag: Einlangen bei Gericht, § 7 Abs 1, oder Postaufgabe, § 6 Abs 2 Satz 2; welcher es
     ist, regelt `einspruchRechtzeitigPost`): `ja`: rechtzeitig (beim Einspruch gegen die Aufforderung nach § 4 hemmt er dann die Abschreibung, § 9 Abs 1; beim Einspruch nach § 14 und § 20 ist die Abschreibung schon bewilligt, dort gibt es nichts zu hemmen); `nein`: verspätet, er ist von Amts wegen zurückzuweisen
     (§ 7 Abs 2); `offen`: hängt davon ab, ob der Karfreitag nach Art 5 des Fristenübereinkommens noch ein freier Tag ist (Wertung `karfreitag`).
-    Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): das Ergebnis `nein` steht dann fest. -/
+    Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): das Ergebnis `nein` steht dann fest.
+    @key 10001787/p7@NOR12023813/abs2 -/
 def einspruchRechtzeitig (karfreitag : Wertung) (zustellung erhoben : Datum) : Wertung :=
   (Regel.zivilrecht.ende (argKalender karfreitag) (Datum.toTag (rechnerischesEnde zustellung))).rechtzeitig (Datum.toTag erhoben)
 
@@ -216,6 +214,31 @@ theorem einspruch_karfreitag :
 theorem einspruch_verspaetet_zurueckzuweisen :
     einspruchRechtzeitig .offen ⟨2026, 9, 7⟩ ⟨2026, 11, 1⟩ = .nein := by decide
 
+/-- Womit ein Aufgeforderter die Frist verlängern will. -/
+inductive Fristgesuch where
+  | keines
+  | erstreckung (beantragtBis : Datum)
+  | wiedereinsetzung
+  deriving DecidableEq, Repr
+
+/-- § 6 Abs 2 Satz 1 und 3: Ist der Einspruch rechtzeitig, wenn um Erstreckung oder Wiedereinsetzung angesucht wurde? Ein Gesuch ändert nichts, die gesetzliche Frist gilt.
+    @key 10001787/p6/abs2/satz1
+    @key 10001787/p6/abs2/satz3 -/
+def einspruchRechtzeitigTrotzGesuch (karfreitag : Wertung) (gesuch : Fristgesuch) (zustellung erhoben : Datum) : Wertung :=
+  match gesuch with
+  | .keines => einspruchRechtzeitig karfreitag zustellung erhoben
+  | .erstreckung _ => einspruchRechtzeitig karfreitag zustellung erhoben
+  | .wiedereinsetzung => einspruchRechtzeitig karfreitag zustellung erhoben
+
+/-- **Satz:** Ein Einspruch nach Fristende bleibt verspätet, auch wenn um Erstreckung bis zu einem späteren Tag oder um Wiedereinsetzung angesucht wurde. -/
+theorem keine_erstreckung_keine_wiedereinsetzung :
+    einspruchRechtzeitigTrotzGesuch .offen (.erstreckung ⟨2026, 11, 30⟩) ⟨2026, 9, 7⟩ ⟨2026, 10, 8⟩ = .nein ∧
+    einspruchRechtzeitigTrotzGesuch .offen .wiedereinsetzung ⟨2026, 9, 7⟩ ⟨2026, 10, 8⟩ = .nein ∧
+    einspruchRechtzeitigTrotzGesuch .offen .keines ⟨2026, 9, 7⟩ ⟨2026, 10, 7⟩ = .ja ∧
+    einspruchRechtzeitigTrotzGesuch .offen .keines ⟨2026, 9, 7⟩ ⟨2026, 10, 8⟩ = .nein ∧
+    einspruchRechtzeitigTrotzGesuch .offen (.erstreckung ⟨2026, 11, 30⟩) ⟨2026, 9, 7⟩ ⟨2026, 10, 7⟩ = .ja ∧
+    einspruchRechtzeitigTrotzGesuch .offen .wiedereinsetzung ⟨2026, 9, 7⟩ ⟨2026, 10, 7⟩ = .ja := by decide
+
 /-- Welcher Tag für die Rechtzeitigkeit des Einspruchs zählt (§ 6 Abs 2 Satz 2: „Bei ihrer Berechnung dürfen die Tage des Postenlaufes nicht abgerechnet werden“; **offene Lesart**). -/
 inductive Eingabetag where
   /-- Der Tag, an dem der Einspruch bei Gericht einlangt (§ 7 Abs 1); der Postlauf wird von der Frist nicht abgezogen, der Absender trägt das Risiko. -/
@@ -229,7 +252,8 @@ def einspruchRechtzeitigNach (l : Eingabetag) (karfreitag : Wertung) (zustellung
   einspruchRechtzeitig karfreitag zustellung (match l with | .einlangen => einlangen | .postaufgabe => postaufgabe)
 
 /-- **Rechtzeitigkeit des Einspruchs bei Postaufgabe** (§ 6 Abs 2 Satz 2, § 7 Abs 1): Beide Lesarten gerechnet; gehen sie gleich aus, steht die Antwort fest, sonst
-    ist sie `offen`. Eine Entscheidung zur Frage fand sich nicht. -/
+    ist sie `offen`. Eine Entscheidung zur Frage fand sich nicht.
+    @key 10001787/p6/abs2/satz2 -/
 def einspruchRechtzeitigPost (karfreitag : Wertung) (zustellung postaufgabe einlangen : Datum) : Wertung :=
   let a := einspruchRechtzeitigNach .einlangen karfreitag zustellung postaufgabe einlangen
   let b := einspruchRechtzeitigNach .postaufgabe karfreitag zustellung postaufgabe einlangen
@@ -274,7 +298,8 @@ inductive Einspruchsgrund where
   deriving DecidableEq, Repr
 
 /-- § 20 Abs 1 Satz 1 in der Auslegung von OGH RS0127270: Der Einspruch ist auf die Behauptung des fehlenden Einvernehmens über die
-    Rechtsabtretung bzw. die fehlende Enteignung beschränkt; nur dieser Grund trägt ihn. -/
+    Rechtsabtretung bzw. die fehlende Enteignung beschränkt; nur dieser Grund trägt ihn.
+    @key 10001787/p20/abs1/satz1 -/
 def einspruch20Traegt : Einspruchsgrund → Bool
   | .fehlendesEinvernehmen => true
   | .anderer => false
@@ -287,7 +312,8 @@ theorem rs0127270_einspruchsgrund (g : Einspruchsgrund) : einspruch20Traegt g = 
 /-- § 20 Abs 1 Satz 2: Der Einspruch eines Buchberechtigten ist unbegründet, soweit die Voraussetzungen für die lastenfreie Abschreibung
     nach § 13 Abs 4 gegeben sind (`Abschreibung.abs4`) **und** innerhalb von fünf Jahren keine Abschreibung auf Grund des § 18 vorgenommen
     worden ist (gerechnet wie `Abschreibung.abs4Z3`, Annahme 5). `ja`: unbegründet; `nein`: kann begründet sein; `offen`: hängt von einer
-    offenen Wertung ab. -/
+    offenen Wertung ab.
+    @key 10001787/p20/abs1/satz2 -/
 def einspruchBuchberechtigterUnbegruendet (f : Abschreibung.Fall) (fruehereAbschreibungNach18 : Option Datum) : Wertung :=
   Wertung.und (Abschreibung.abs4 f) (Wertung.ofBool (Abschreibung.abs4Z3 fruehereAbschreibungNach18 f.bewilligung))
 
@@ -331,7 +357,8 @@ theorem gemeinschaft_beispiele :
 /-! ## Die Anmerkung (§ 5 Abs 2) -/
 
 /-- § 5 Abs 2: Die Anmerkung ist „spätestens aber zwei Jahre nach der Bewilligung der Anmerkung“ von Amts wegen zu löschen: das späteste Datum
-    ist die Bewilligung plus zwei Jahre. -/
+    ist die Bewilligung plus zwei Jahre.
+    @key 10001787/p5/abs2 -/
 def loeschungSpaetestens (bewilligungAnmerkung : Datum) : Datum := Datum.plusJahre bewilligungAnmerkung 2
 
 /-- **Satz (§ 5 Abs 2):** Zwei Jahre sind 730 oder 731 Tage, für jedes gültige Datum ab dem Jahr 2000 (aus `Grundlagen.Datum.zwei_jahre_laenge`). -/
@@ -350,7 +377,9 @@ theorem anmerkung_zwei_jahre :
 /-- § 20 Abs 2 Satz 2 und 3: der **rechnerische** letzte Tag, an dem der Ersatzanspruch noch nicht verjährt ist (Tageszahl, Annahmen 3 und 4), ohne die Verschiebung auf einen
     Werktag (`verjaehrungEnde`).
     `kenntnis`: der Tag, an dem der Schaden dem Geschädigten bekannt wurde (`none`: nicht bekannt geworden); `rechtskraft`: Rechtskraft der
-    Eintragung; `entstanden`: Entstehung des Schadens; `verbrechen`: Schaden aus einem Verbrechen. -/
+    Eintragung; `entstanden`: Entstehung des Schadens; `verbrechen`: Schaden aus einem Verbrechen.
+    @key 10001787/p20/abs2/satz2
+    @key 10001787/p20/abs2/satz3 -/
 def verjaehrungRechnerischesEnde (kenntnis : Option Datum) (rechtskraft entstanden : Datum) (verbrechen : Bool) : Nat :=
   let lang := Datum.toTag (Datum.plusJahre entstanden 10)
   match kenntnis with
