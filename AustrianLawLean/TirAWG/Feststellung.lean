@@ -29,16 +29,18 @@ Gelesen: § 22 Abs 1 Inkrafttreten (1. Jänner 2009). Die RIS-Fassung von § 3 g
 * **Fällt das Ende auf einen freien Tag, ist es offen (`abaenderungRechtzeitig`):** Ob die Verschiebung nach § 33 Abs 2 AVG gilt, sagt der Text nicht; das Modell lässt beide Lesarten offen, zwischen dem rechnerischen Tag und dem verschobenen Werktag.
 * **Ab dem 22. April 2023 (`abaenderungRechtzeitigAm`):** Für Bescheide, die früher einlangten, sagt das Modell nichts (`none`).
 
-**Annahmen (Lesarten):** (1) Die acht Wochen sind Kalenderwochen zu sieben Tagen. (2) Die Frist beginnt am Tag nach dem Einlangen. (3) Die Frist ist eine Höchstfrist der Landesregierung; deshalb ist die Verschiebung mit der Lesart ohne Verschiebung gerechnet, dazwischen offen. (4) Der Grund der Abänderung (Buchstabe a oder b) ist eine Tatfrage; das Modell prüft ihn nicht. (5) Ob der Versandtag der Abänderung oder ihr Zugang zählt, sagt der Text nicht; das Modell nimmt den Versand als Lesart, wie in Oö § 23 Abs 4 gesagt.
+**Annahmen (Lesarten):** (1) Die acht Wochen sind Kalenderwochen zu sieben Tagen. (2) Die Frist beginnt am Tag nach dem Einlangen. (3) Die Frist ist eine Höchstfrist der Landesregierung; deshalb ist die Verschiebung mit der Lesart ohne Verschiebung gerechnet, dazwischen offen. (4) Der Grund der Abänderung (Buchstabe a oder b) ist eine Tatfrage; das Modell prüft ihn nicht. (5) Ob der Versand der Abänderung oder ihre Zustellung zählt, sagt § 3 Abs 3 nicht; das Modell lässt beide Lesarten offen (Eingaben `versand` und `zustellung`).
 
 ## Nicht modelliert
+
+Die Abänderung nach Abs 3 betrifft nur den Bescheid nach § 3 Abs 2 (Verpflichtungen der Gemeinde bei Siedlungsabfällen); der Geltungsbereich (§ 1) wird nicht geprüft.
 
 Das Verfahren der Feststellung nach § 3 Abs 1 und 2 (die Bezirksverwaltungsbehörde, der Antrag, die Übermittlung nach Abs 3 Satz 1), die Aufhebung nach § 68 AVG, die Verfahren zu Abfallkonzepten (§ 6), die Auflegung und Stellungnahmen (§ 6 Abs 2 und 3) und die Strafbestimmungen (siehe `TirAWG.Strafen`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 3 Abs 3 Satz 2 und 3 Tiroler AWG | `abaenderungsEnde`, `abaenderungRechtzeitig`, `abaenderung_grenze`
+-- Modultabelle: § 3 Abs 3 Satz 2 und 3 Tiroler AWG | `abaenderungsEnde`, `abaenderungRechtzeitig`, `abaenderung_grenze`, `ende_am_freien_tag`
 
 namespace AustrianLawLean.TirAWG.Feststellung
 
@@ -49,41 +51,58 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 def abaenderungsEnde (einlangen : Datum) (hemmung : Nat) : Datum :=
   einlangen.plusTage (56 + hemmung)
 
-/-- Ob eine Abänderung am Tag `versand` noch rechtzeitig ist; offen, wo das Ende auf einen freien Tag fällt (Lesart ohne Verschiebung). -/
-def abaenderungRechtzeitig (einlangen versand : Datum) (hemmung : Nat) : Wertung :=
-  Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (abaenderungsEnde einlangen hemmung) versand
+/-- Ob eine Abänderung noch rechtzeitig ist. Ob der Versand (`versand`) oder die Zustellung (`zustellung`) zählt, sagt § 3 Abs 3 nicht:
+    Liegt die Zustellung in der Frist, ja; liegt nur der Versand darin, offen; sonst nein. Fällt das Ende auf einen freien Tag, ist der
+    Zwischenraum ebenfalls offen. -/
+def abaenderungRechtzeitig (einlangen versand zustellung : Datum) (hemmung : Nat) : Wertung :=
+  match Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (abaenderungsEnde einlangen hemmung) zustellung with
+  | .ja => .ja
+  | .offen => .offen
+  | .nein =>
+    match Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (abaenderungsEnde einlangen hemmung) versand with
+    | .nein => .nein
+    | _ => .offen
 
 /-- Die Fassung gilt für Bescheide, die ab dem 22. April 2023 einlangen. -/
 def fassungGilt (stichtag : Datum) : Bool :=
   Datum.le ⟨2023, 4, 22⟩ stichtag
 
 /-- Wie `abaenderungRechtzeitig`, aber nur, wenn das Einlangen am oder nach dem 22. April 2023 liegt (Stichtag der Fassung); davor `none`. -/
-def abaenderungRechtzeitigAm (einlangen versand : Datum) (hemmung : Nat) : Option Wertung :=
-  if fassungGilt einlangen then some (abaenderungRechtzeitig einlangen versand hemmung) else none
+def abaenderungRechtzeitigAm (einlangen versand zustellung : Datum) (hemmung : Nat) : Option Wertung :=
+  if fassungGilt einlangen then some (abaenderungRechtzeitig einlangen versand zustellung hemmung) else none
 
 /-! ## Grenzen der acht Wochen -/
 
-/-- Einlangen am Dienstag, 3. März 2026: das rechnerische Ende ist Dienstag, 28. April 2026, ohne Verschiebung. Am 28. April ist es noch rechtzeitig, am 29. April nicht. -/
+/-- Einlangen am Dienstag, 3. März 2026: das rechnerische Ende ist Dienstag, 28. April 2026. Wird am 28. April zugestellt, ist es noch
+    rechtzeitig; wird erst am 29. April versandt, nicht. -/
 theorem abaenderung_grenze :
-    abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 28⟩ 0 = .ja ∧
-      abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 29⟩ 0 = .nein := by
+    abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 28⟩ ⟨2026, 4, 28⟩ 0 = .ja ∧
+      abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 29⟩ ⟨2026, 4, 30⟩ 0 = .nein := by
   decide
 
-/-- Die Hemmung um zehn Tage verschiebt das Ende auf Freitag, 8. Mai 2026 (kein freier Tag): am 8. Mai noch rechtzeitig, am 9. Mai nicht. -/
+/-- Versand in der Frist, Zustellung danach: offen. -/
+theorem versand_ohne_zustellung_offen :
+    abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 28⟩ ⟨2026, 4, 30⟩ 0 = .offen := by
+  decide
+
+/-- Die Hemmung um zehn Tage verschiebt das Ende auf Freitag, 8. Mai 2026 (kein freier Tag). -/
 theorem hemmung_verschiebt_ende :
-    abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 5, 8⟩ 10 = .ja ∧
-      abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 5, 9⟩ 10 = .nein ∧
-      abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 28⟩ 10 = .ja := by
+    abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 5, 8⟩ ⟨2026, 5, 8⟩ 10 = .ja ∧
+      abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 5, 9⟩ ⟨2026, 5, 9⟩ 10 = .nein ∧
+      abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 28⟩ ⟨2026, 4, 28⟩ 10 = .ja := by
   decide
 
-/-- Nicht-Leerheit: ein Versand am Einlangenstag selbst ist rechtzeitig. -/
-example : abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 3⟩ 0 = .ja := by
-  decide
+/-- Ende am Karfreitag, 3. April 2026 (Einlangen 6. Februar): bis dahin ja, am 7. April offen, am 8. April nein. -/
+theorem ende_am_freien_tag :
+    abaenderungRechtzeitig ⟨2026, 2, 6⟩ ⟨2026, 4, 3⟩ ⟨2026, 4, 3⟩ 0 = .ja ∧
+      abaenderungRechtzeitig ⟨2026, 2, 6⟩ ⟨2026, 4, 7⟩ ⟨2026, 4, 7⟩ 0 = .offen ∧
+      abaenderungRechtzeitig ⟨2026, 2, 6⟩ ⟨2026, 4, 8⟩ ⟨2026, 4, 8⟩ 0 = .nein := by
+  decide +kernel
 
 /-- Vor dem 22. April 2023 ist das Ergebnis unbekannt (`none`). -/
 theorem vor_fassung :
-    abaenderungRechtzeitigAm ⟨2023, 4, 21⟩ ⟨2023, 4, 22⟩ 0 = none ∧
-      abaenderungRechtzeitigAm ⟨2023, 4, 22⟩ ⟨2023, 4, 22⟩ 0 = some .ja := by
+    abaenderungRechtzeitigAm ⟨2023, 4, 21⟩ ⟨2023, 4, 22⟩ ⟨2023, 4, 22⟩ 0 = none ∧
+      abaenderungRechtzeitigAm ⟨2023, 4, 22⟩ ⟨2023, 4, 22⟩ ⟨2023, 4, 22⟩ 0 = some .ja := by
   decide
 
 end AustrianLawLean.TirAWG.Feststellung

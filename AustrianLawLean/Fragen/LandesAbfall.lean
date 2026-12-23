@@ -25,8 +25,8 @@ theorem frage_biotonne_drei_wochen :
 /-- **Frage:** Unsere Anzeige zur Beseitigung von Abfällen aus Niederösterreich geht am 3. März 2026 vollständig ein. Dürfen wir am 18. März 2026 beginnen, wenn die Landesregierung bis dahin nichts untersagt und keinen Auflagenbescheid erlassen hat?
     **Antwort:** Ja. Nach dem Ablauf der 14 Tage darf ohne Untersagung mit der Beseitigung begonnen werden (§ 23 Abs 6 Oö AWG 2009). Die Frist endet am 17. März 2026, ein Dienstag. -/
 theorem frage_anzeige_beginn :
-    OoeAWG.Anzeige.beginnDarf ⟨2026, 3, 3⟩ ⟨2026, 3, 18⟩ false false false = .ja := by
-  decide
+    OoeAWG.Anzeige.beginnDarf ⟨2026, 3, 3⟩ ⟨2026, 3, 18⟩ false false false = some .ja := by
+  decide +kernel
 
 /-- **Frage:** Die Bezirksverwaltungsbehörde verhängt gegen einen Veranstalter in Oberösterreich eine Geldstrafe von 20 000 Euro, weil er kein Abfallkonzept vorgelegt hat. Ist das vom Gesetz gedeckt?
     **Antwort:** Nein. Für diesen Verstoß (§ 25 Abs 3a Oö AWG 2009) liegt die Obergrenze bei 18 000 Euro. -/
@@ -47,13 +47,13 @@ theorem frage_stmk_subsidiaer :
   decide
 
 /-- **Frage:** Die Bezirksverwaltungsbehörde übermittelt in Tirol einen Feststellungsbescheid, der am 3. März 2026 bei der Landesregierung einlangt. Darf die Landesregierung ihn am 29. April 2026 noch abändern?
-    **Antwort:** Nein. Die acht Wochen laufen bis zum 28. April 2026, ohne Zeit des Parteiengehörs (§ 3 Abs 3 Tiroler AWG). -/
+    **Antwort:** Nein, nach § 3 Abs 3 Tiroler AWG nicht mehr, wenn es kein Parteiengehör gab: Die acht Wochen laufen dann bis zum 28. April 2026. Das gilt für einen Bescheid nach Abs 2; eine Abänderung nach § 68 AVG bleibt unberührt. -/
 theorem frage_tirol_feststellung :
-    TirAWG.Feststellung.abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 29⟩ 0 = .nein := by
+    TirAWG.Feststellung.abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 29⟩ ⟨2026, 4, 29⟩ 0 = .nein := by
   decide
 
-/-- **Frage:** In Tirol hat jemand versucht, Abfälle entgegen § 20 Abs 1 zu verbringen, aber die Tat nicht vollendet. Ist der Versuch strafbar, und bis zu welchem Betrag?
-    **Antwort:** Ja. Der Versuch ist strafbar (§ 20 Abs 3 Tiroler AWG). Das Modell setzt dafür die Obergrenze der vollendeten Tat, 36 000 Euro, an; das ist eine Lesart. -/
+/-- **Frage:** In Tirol hat jemand eine Verwaltungsübertretung nach § 20 Abs 1 Tiroler AWG versucht, aber nicht vollendet. Ist der Versuch strafbar, und bis zu welchem Betrag?
+    **Antwort:** Ja. Der Versuch ist strafbar (§ 20 Abs 3 Tiroler AWG). Das Modell setzt dafür die Obergrenze der vollendeten Tat, 36 000 Euro, an; das ist eine Lesart. Der Satz zeigt nur den gewählten Betrag; dass der Versuch strafbar ist, steht im Gesetzestext. -/
 theorem frage_tirol_versuch :
     TirAWG.Strafen.versuchHoechstbetrag TirAWG.Strafen.Absatz.abs1 = 36000 := by
   decide

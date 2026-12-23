@@ -38,12 +38,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 §§ 1 bis 6, 9 und 10 gelten in der jetzigen Fassung seit dem 1. Januar 2014 (RIS: „ab 2014-01-01“), §§ 7, 8, 11 und 12 seit dem
 20. April 2016 (RIS: ‚ab 2016-04-20‘, LGBl. Nr. 20/2016). Für Anträge, die vor dem 20. April 2016 eingebracht wurden, kennt das Modell die
 früheren Fassungen von §§ 7, 8, 11 und 12 nicht (nicht gelesen): `erklaerungZaehltAm` und `pruefeMindestanzahlAm` geben dort `none` aus.
-Für 2014 bis April 2016 ist die Aussage des Modells daher ohne Geltungsbeginn zu lesen; die Fassungen vor 2014 sind nicht geprüft.
+Für Anträge aus 2014 bis April 2016 geben diese beiden Funktionen keine Antwort; die Fassungen vor 2014 sind nicht geprüft.
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026 (LVwG und VwGH, Rechtssätze und Entscheidungstexte): keine Treffer zu „Volksbegehren“ in diesen Gerichten
-(Prüfblatt, Tabelle 3). Die Bestimmungen sind hier aus dem Gesetzeswortlaut modelliert; die Jahresfrist folgt dem AVG nach der Verweisung in § 12 Abs 1.
+Abgefragt am 23. Dezember 2026: Rechtssätze der Landesverwaltungsgerichte und Entscheidungstexte des VwGH zum Wort ‚Volksbegehren‘,
+keine Treffer. Die Bestimmungen sind hier aus dem Gesetzeswortlaut modelliert; die Jahresfrist folgt dem AVG nach der Verweisung in § 12 Abs 1.
 
 ## Befunde
 
@@ -61,13 +61,17 @@ Abgefragt am 23. Dezember 2026 (LVwG und VwGH, Rechtssätze und Entscheidungstex
 (1) „länger als ein Jahr, gerechnet vom Tag der Einbringung des Antrages beim Magistrat, zurückliegt“ wird vom Einbringungstag zurückgerechnet
 (`DatumZurueck.monateZurueck`, zwölf Monate): die Bestätigung zählt, wenn sie nicht vor dem Tag liegt, der ein Jahr vor der Einbringung ist.
 Der Jahrestag selbst zählt noch.
+Gegenlesart: vorwärts von der Bestätigung gerechnet (28. Februar 2023 plus ein Jahr) wäre am 29. Februar 2024 die Frist schon abgelaufen.
 (2) Die Klemmregel des § 32 Abs 2 AVG (über § 12 Abs 1 WVBegG) gibt für einen im Zielmonat fehlenden Tag den letzten Tag dieses Monats.
+(4) § 12 Abs 1 nennt nur § 32 Abs 2 AVG; ob nach § 33 Abs 2 AVG ein Jahrestag an einem Samstag, Sonntag oder Feiertag (etwa Sonntag, 1. März 2026)
+auf den nächsten Werktag rückt, ist offen. Das Modell verschiebt nicht.
 (3) „Dezimalreste sind unbeachtlich“ wird als Abrunden gelesen (`mindestanzahlLesart`: 5 v. H. von 1 999 sind 99,95 und ergeben 99).
 
 ## Nicht modelliert
 
+* Die Ergänzung von Erklärungen nach § 6 Abs 3.
 * Die Prüfung der Form und der Gleichförmigkeit der Erklärungen (§ 6 Abs 2, § 8 Abs 1 lit a und Abs 4) und der Verweigerung der Bestätigung (§ 8).
-* Der Antrag nach § 3 lit a (Titel und Wortlaut), lit b (vollständiger Entwurf) und lit d sowie § 2 (Vorlage durch das Magistrat): `pruefeMindestanzahl` prüft nur die Zahl.
+* Der Antrag nach § 3 lit a (Titel und Wortlaut), lit b (vollständiger Entwurf) und lit d sowie § 2 (Vorlage durch den Magistrat): `pruefeMindestanzahl` prüft nur die Zahl.
 * Der Verbesserungsweg und die Berichterstattung des Magistrats (§ 10 Abs 2 und 3; Kompetenzverstoß, Gleichförmigkeit der Texte).
 * Die Verfahrenseinstellung, wenn kein Bevollmächtigter mehr da ist (§ 4 Abs 2). § 9 (keine weiteren Erklärungen nach der Einbringung) steht im Text, ist aber nicht als Funktion modelliert.
 * Die Wirkung der Abweisung für einen erneuten Antrag und die Beschwerde an das Verwaltungsgericht Wien (§ 11 Abs 2, § 8 Abs 3).
@@ -164,5 +168,9 @@ theorem mindestanzahl_beispiel :
 theorem pruefung_grenze :
     pruefeMindestanzahl 4999 5000 = .abweisung ∧ pruefeMindestanzahl 5000 5000 = .vorlage := by
   decide
+/-- § 10 Abs 1 mit Stichtag: vor dem 20. April 2016 keine Antwort. -/
+example : pruefeMindestanzahlAm ⟨2016, 4, 19⟩ 5000 5000 = none ∧
+    pruefeMindestanzahlAm ⟨2016, 4, 20⟩ 5000 5000 = some .vorlage := by
+  decide +kernel
 
 end AustrianLawLean.WrVbegG.Volksbegehren

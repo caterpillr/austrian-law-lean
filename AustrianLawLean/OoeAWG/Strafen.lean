@@ -24,8 +24,8 @@ Gelesen: § 29 Inkrafttreten (1. August 2009) und § 28 Übergangsbestimmungen (
 
 ## Befunde
 
-* **Vier Absätze, vier Obergrenzen (`hoechstbetrag`):** 3 500 Euro (Abs 3), 8 500 Euro (Abs 2), 18 000 Euro (Abs 3a) und 36 000 Euro (Abs 1). Die Grenzen steigen in dieser Reihenfolge (`hoechstbetrag_ordnung`).
-* **Eine Obergrenze, kein Mindestbetrag (`imRahmen`):** Der Text nennt nur „bis zu“. Jeder Betrag von 1 Euro bis zur Obergrenze liegt im Rahmen; ein Betrag darüber nicht (`strafe_grenze`). Die Bemessung innerhalb des Rahmens (§ 19 VStG) ist nicht modelliert.
+* **Vier Absätze, vier Obergrenzen (`hoechstbetrag`):** 3 500 Euro (Abs 3), 8 500 Euro (Abs 2), 18 000 Euro (Abs 3a) und 36 000 Euro (Abs 1). Die Reihenfolge der Beträge hält `hoechstbetrag_ordnung` fest (ausgewiesen, ein Vergleich der Konstanten).
+* **Eine Obergrenze, kein Mindestbetrag (`imRahmen`):** Der Text nennt nur „bis zu“. Im Modell liegt ein Betrag bis zur Obergrenze im Rahmen, ein höherer nicht; an den Grenzen geprüft (`strafe_grenze`). Die Bemessung innerhalb des Rahmens (§ 19 VStG) ist nicht modelliert.
 * **Die Beträge gelten für Taten ab dem 1. Jänner 2022 (`hoechstbetragAm`):** Die Fassung von § 25 gilt seit diesem Tag. Vor diesem Tag ergibt das Modell `none`, nie den heutigen Betrag (`betrag_vor_fassung`).
 * **Der Tatbestand selbst ist nicht modelliert:** Ob ein Verhalten einem Z zugehört, ist eine Tatfrage; das Modell nimmt den Absatz als Eingabe und gibt nur den Höchstbetrag aus.
 
@@ -33,7 +33,7 @@ Gelesen: § 29 Inkrafttreten (1. August 2009) und § 28 Übergangsbestimmungen (
 
 ## Nicht modelliert
 
-Die einzelnen Tatbestände der Z 1 bis 10 in Abs 2, der Z 1 bis 7 in Abs 3 und der Z 1 und 2 in Abs 3a, die Ersatzfreiheitsstrafe (der Text nennt sie nicht), die Verjährung (§ 31 VStG, siehe die Hinweise im Gesetz über Verwaltungsübertretungen, nicht geprüft), die Verwendung der Strafgelder (§ 25 Abs 4) und die Übergangsbestimmung § 28.
+Die einzelnen Tatbestände der Z 1 bis 10 in Abs 2, der Z 1 bis 7 in Abs 3 und der Z 1 und 2 in Abs 3a, die Ersatzfreiheitsstrafe (der Text nennt sie nicht), die Verjährung (§ 31 VStG, nicht geprüft), die Verwendung der Strafgelder (§ 25 Abs 4) und der Geltungsbereich (§ 3 Abs 2) und die Übergangsbestimmung § 28.
 
 Keine Rechtsauskunft. Siehe README.
 -/

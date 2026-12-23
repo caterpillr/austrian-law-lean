@@ -33,7 +33,7 @@ Gelesen: § 29 Inkrafttreten (1. August 2009) und § 28 Übergangsbestimmungen (
 
 ## Nicht modelliert
 
-Die Abholung im Abholbereich nach der Abfallordnung (§ 5 Abs 2 Satz 3, § 6), der Sammelbetrieb mit Sammelstellen (§ 5 Abs 4), die Sammlung von Grünabfällen (§ 5 Abs 4), die Eigenkompostierung als Voraussetzung im Einzelfall, die Abstände für haushaltsähnliche Gewerbeabfälle (§ 5 Abs 5, eigene Abstände, nicht modelliert), die Pflicht zur Sammlung sperriger Abfälle (§ 5 Abs 6), die Vereinbarung mit der Gemeinde (§ 5 Abs 7) und die Fassung vor 18. August 2021.
+Die Abholung im Abholbereich nach der Abfallordnung (§ 5 Abs 2 Satz 3, § 6), der Sammelbetrieb mit Sammelstellen (§ 5 Abs 4), die Sammlung von Grünabfällen (§ 5 Abs 4), die Eigenkompostierung als Voraussetzung im Einzelfall, die Abstände für haushaltsähnliche Gewerbeabfälle (§ 5 Abs 5, eigene Abstände, nicht modelliert), die Pflicht zur Sammlung sperriger Abfälle (§ 5 Abs 6), die Vereinbarung mit der Gemeinde (§ 5 Abs 7) der Geltungsbereich (§ 3 Abs 2: unter anderem keine gefährlichen Abfälle) und die Fassung vor 18. August 2021.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -102,5 +102,12 @@ theorem abstand_vor_fassung :
     hausabfallAbstand ⟨2021, 8, 17⟩ 7 false = none ∧
       hausabfallAbstand ⟨2021, 8, 18⟩ 7 false = some true := by
   decide
+/-- Anwendung: 21 Tage sind beim Hausabfall ohne Verlängerung zulässig, also auch mit ihr. -/
+example : hausabfallAbstandZulaessig 21 true = true :=
+  hausabfall_verlaengerung_monoton 21 (by decide)
+
+/-- Anwendung: was bei der Biotonne mit 14 Tagen zulässig ist, ist es auch beim Hausabfall. -/
+example : hausabfallAbstandZulaessig 14 false = true :=
+  biotonne_strenger_als_hausabfall 14 (by decide)
 
 end AustrianLawLean.OoeAWG.Sammlung

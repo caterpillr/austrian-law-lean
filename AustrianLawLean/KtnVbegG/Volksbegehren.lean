@@ -41,16 +41,17 @@ Anlage 7, Art II Abs 2 und 3). Das Modell rechnet solche Fälle nicht: `eintragu
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026 (VfGH, Justiz, LVwG; Rechtssätze und Entscheidungstexte): keine Treffer zu diesem Gesetz (Einzelheiten
-im Prüfblatt, Tabelle 3). Die Bestimmungen sind aus dem Gesetzeswortlaut modelliert; die Landesverfassung (Art 31 K-LVG, Quorum 7.500)
+Abgefragt am 23. Dezember 2026: VfGH- und Justiz-Rechtssätze und LVwG-Entscheidungstexte zum Gesetzesnamen (keine Treffer), VfGH-Entscheidungstexte
+zum Wort ‚Volksbegehren‘ (ein Treffer zum Vorarlberger Gesetz, nicht zitiert). Die Bestimmungen sind aus dem Gesetzeswortlaut modelliert; die Landesverfassung (Art 31 K-LVG, Quorum 7.500)
 steht in `Landesverfassung.Volksrechte`.
 
 ## Befunde
 
-* **Kostenbeitrag: Rückerstattung und Verfall gehen auseinander, und ein Fall ist nicht geregelt (`kostenbeitrag`,
+* **Kostenbeitrag: Rückerstattung und Verfall gehen auseinander, und zum Rückzug der Anmeldung steht nichts da (`kostenbeitrag`,
   `anmeldung_zurueck_ungeregelt`).** Wird die Anmeldung vor dem Einleitungsantrag zurückgezogen, sagt das Gesetz nichts zum
-  Kostenbeitrag (§ 4 Abs 6). Das Modell gibt dort `nichtGeregelt` aus, nicht ‚verfallen‘ und nicht ‚zurückerstattet‘.
-* **Verweis auf ‚Abs. 5‘ in § 3 Abs 7 und 8 geht ins Leere.** Der Kostenbeitrag steht nach dem Wortlaut in § 3 Abs 6; Abs 5 betrifft
+  Kostenbeitrag (§ 4 Abs 6). Das Modell gibt dort `nichtGeregelt` aus, nicht ‚verfallen‘ und nicht ‚zurückerstattet‘. Auch die
+  Nichtzulassung (§ 4 Abs 2 und 3) und der Fristablauf ohne Einleitungsantrag (§ 4 Abs 7) sind nicht als Anlass geführt.
+* **Verweis auf ‚Abs. 5‘ in § 3 Abs 7 und 8 zeigt auf den falschen Absatz.** Der Kostenbeitrag steht nach dem Wortlaut in § 3 Abs 6; Abs 5 betrifft
   die Bevollmächtigten und ihre Stellvertreter. Das Modell liest „Abs. 5“ als Verweis auf den Kostenbeitrag (Abs 6). Das ist eine
   Lesart, kein gesicherter Fehler des Textes; ob der Gesetzgeber einen Fehler gemacht hat, bleibt offen.
 * **Mindestzahl und Eintragungszeitraum (`einleitungsAntragGenug`, `eintragungszeitraum_grenzen`).** 1 999 Unterstützungserklärungen
@@ -66,13 +67,18 @@ Abstand von 63 Tagen, wäre der 63. Tag zulässig; der Wortlaut entscheidet das 
 gilt der letzte Tag dieses Monats. Das Gesetz enthält dazu keine eigene Regel.
 (3) ‚entsprechend‘ verlängert: jeder Feiertag im Zeitraum verlängert um einen Tag. Die Zahl der Feiertage ist eine Eingabe; das
 Modell prüft nicht, ob sie zur gewählten Länge passt (die Länge hängt von der Zahl ab, die Zahl von der Länge).
+(3a) Gegenlesarten: ein Feiertag, der auf ein Wochenende fällt, verlängert vielleicht nicht; statt unzulässig zu sein könnte sich ein
+Zeitraum, der am Wochenende enden würde, bis Montag verlängern; § 8 Abs 2 spricht nur ‚grundsätzlich‘ von acht Tagen.
 (4) Die Ende-Regel gilt für den Tag, an dem der Zeitraum tatsächlich endet (der letzte Tag ist der Tag, der `laenge − 1` Tage nach
 dem ersten liegt).
 
 ## Nicht modelliert
 
+* `eintragungszeitraumAm` setzt voraus, dass die Anmeldung nicht vor der Kundmachung dieses Gesetzes schriftlich angemeldet wurde (Anlage 7,
+  Art II Abs 3: dann gilt das Gesetz von 1975); geprüft wird nur der Tag des Einleitungsantrags.
+* Die abweichende Entscheidung des Verfassungsgerichtshofs nach § 17 und ihre Folgen für den Kostenbeitrag.
 * Die Überschreitung der Abstandsgrenze bei Katastrophe oder Notstand (§ 8 Abs 5) und die Neufestsetzung des Zeitraums.
-* Die Zulassungsvoraussetzungen der Anmeldung (§ 3 Abs 2, 3 und 5; § 4 Abs 2 und 3): sie sind im Modell keine Eingabe; die Zählung nach § 6 Abs 5 (eine Unterstützungserklärung je Person) und die Übergangszahlen des § 22 Abs 4 (vor 2025 gesammelte Unterschriften) ebenso.
+* Die Zulassungsvoraussetzungen der Anmeldung (§ 3 Abs 2, 3 und 5; § 4 Abs 2 und 3): sie sind im Modell keine Eingabe; die Zählung nach § 6 Abs 5 (eine Unterstützungserklärung je Person) und die Unterstützungserklärungen aus der Zeit vor 2025 (§ 22 Abs 4) ebenso.
 * Die Entscheidungsfristen des § 4 Abs 1 (zwei Wochen) und des § 7 Abs 1 (ein Monat): das Gesetz sagt nicht, wie sie zu rechnen sind
   (kein eigener Fristlauf wie in § 20 Salzburg). Ohne Rahmen gibt es kein Fristende.
 * Das Quorum des Art 31 Abs 2 K-LVG und die Entscheidung der Landeswahlbehörde nach § 15 Abs 2 (`Landesverfassung.Volksrechte`).
@@ -84,7 +90,7 @@ dem ersten liegt).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 3, 4, 5, 7, 8, 15, 22 K-VbegG 2023 | `einleitung_grenze`, `volksbegehren_grenze`, `kostenbeitrag_betrag`, `anmeldung_zurueck_ungeregelt`, `eintragungszeitraum_grenzen`, `randtag_samstag`, `sechs_monate_grenze`, `geltung_grenze`
+-- Modultabelle: §§ 1, 3, 4, 5, 7, 8, 15, 22 K-VbegG 2023 | `einleitung_grenze`, `volksbegehren_grenze`, `eintragungszeitraum_grenzen`, `randtag_samstag`, `sechs_monate_grenze`, `geltung_grenze`
 
 namespace AustrianLawLean.KtnVbegG.Volksbegehren
 
@@ -143,7 +149,7 @@ def istWerktag (d : Datum) : Bool :=
 /-- § 8 Abs 2 Satz 1: die Grundlänge des Eintragungszeitraums sind acht aufeinanderfolgende Tage. -/
 def grundlaenge : Nat := 8
 
-/-- § 8 Abs 2 Satz 3 (Lesart): jeder gesetzliche Feiertag im Zeitraum verlängert ihn um einen Tag.
+/-- § 8 Abs 2 Satz 2 (Lesart): jeder gesetzliche Feiertag im Zeitraum verlängert ihn um einen Tag.
     Die Zahl der Feiertage ist eine Eingabe. -/
 def laengeEintragungszeitraum (feiertage : Nat) : Nat :=
   grundlaenge + feiertage
@@ -152,7 +158,7 @@ def laengeEintragungszeitraum (feiertage : Nat) : Nat :=
 def eintragungsEnde (beginn : Datum) (feiertage : Nat) : Datum :=
   Datum.plusTage beginn (laengeEintragungszeitraum feiertage - 1)
 
-/-- § 8 Abs 2 Satz 2: weder der erste noch der letzte Tag fällt auf einen Samstag oder Sonntag. -/
+/-- § 8 Abs 2 Satz 1: weder der erste noch der letzte Tag fällt auf einen Samstag oder Sonntag. -/
 def randtagenZulaessig (beginn : Datum) (feiertage : Nat) : Bool :=
   istWerktag beginn && istWerktag (eintragungsEnde beginn feiertage)
 
@@ -174,7 +180,8 @@ def eintragungszeitraumZulaessig (verlautbarung beginn : Datum) (feiertage : Nat
 def geltungsbeginn : Datum := ⟨2025, 7, 1⟩
 
 /-- § 8 Abs 2 und 3 am Tag der Einbringung des Einleitungsantrags: `none`, wenn der Antrag vor dem Geltungsbeginn eingebracht wurde
-    (dann gilt das Gesetz von 1975, § 22 Abs 3). -/
+    (dann gilt das Gesetz von 1975, § 22 Abs 3). Vorausgesetzt ist, dass die Anmeldung nicht vor der Kundmachung dieses Gesetzes
+    eingebracht wurde (Anlage 7, Art II Abs 3; nicht geprüft). -/
 def eintragungszeitraumAm (einbringung verlautbarung beginn : Datum) (feiertage : Nat) : Option Bool :=
   if Datum.le geltungsbeginn einbringung then some (eintragungszeitraumZulaessig verlautbarung beginn feiertage) else none
 
@@ -228,11 +235,11 @@ theorem eintragungszeitraum_grenzen :
 example : eintragungszeitraumZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 10⟩ 0 = true := by
   decide
 
-/-- § 8 Abs 2 Satz 2 (Randtag): Ein Zeitraum ab Freitag, 12. März 2027, mit einem Feiertag (neun Tage) endet am Samstag,
-    20. März 2027, und ist unzulässig. Ohne Feiertag endet er am Freitag, 19. März, und wäre zulässig. -/
+/-- § 8 Abs 2 Satz 1 (Randtag): Ein Zeitraum ab Freitag, 22. Oktober 2027, mit einem Feiertag (26. Oktober, neun Tage) endet
+    am Samstag, 30. Oktober 2027, und ist unzulässig. Ohne Feiertag (acht Tage) endete er am Freitag, 29. Oktober. -/
 theorem randtag_samstag :
-    eintragungszeitraumZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 12⟩ 1 = false ∧
-    eintragungszeitraumZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 12⟩ 0 = true := by
+    eintragungszeitraumZulaessig ⟨2027, 8, 2⟩ ⟨2027, 10, 22⟩ 1 = false ∧
+    eintragungszeitraumZulaessig ⟨2027, 8, 2⟩ ⟨2027, 10, 22⟩ 0 = true := by
   decide
 
 /-- § 8 Abs 3 Satz 2 (Grenze, Lesart Klemmregel): Verlautbarung am 5. Januar 2027; ein achttägiger Zeitraum, der am 28. Juni 2027 beginnt,
@@ -241,7 +248,7 @@ theorem sechs_monate_grenze :
     endeInSechsMonaten ⟨2027, 1, 5⟩ ⟨2027, 6, 28⟩ 0 = true ∧ endeInSechsMonaten ⟨2027, 1, 5⟩ ⟨2027, 6, 29⟩ 0 = false := by
   decide +kernel
 
-/-- § 8 Abs 2 Satz 2 (Beginn): Ein Zeitraum, der am Samstag, 13. März 2027, beginnt, ist unzulässig. -/
+/-- § 8 Abs 2 Satz 1 (Beginn): Ein Zeitraum, der am Samstag, 13. März 2027, beginnt, ist unzulässig. -/
 example : eintragungszeitraumZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 13⟩ 0 = false := by
   decide
 

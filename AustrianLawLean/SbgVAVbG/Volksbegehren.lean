@@ -11,7 +11,7 @@ Salzburger Volksabstimmungs- und Volksbegehrengesetz, LGBl. Nr. 61/1985, zuletzt
 
 Zitate:
 * **§ 18 Abs 3 Satz 1:** „Der Antrag muß von wenigstens 10.000 Antragsberechtigten (§ 3 Abs. 2) unterstützt sein.“
-* **§ 18 Abs 3 Satz 6 und 7:** „Jeder Antragsteller darf nur eine Unterstützungserklärung abgeben. Es zählen nur solche
+* **§ 18 Abs 3 Satz 5 und 6:** „Jeder Antragsteller darf nur eine Unterstützungserklärung abgeben. Es zählen nur solche
   Unterstützungserklärungen, die innerhalb der letzten sechs Monate vor dem Tag der Einbringung des Antrages bestätigt wurden.“
 * **§ 18 Abs 4:** „Der Antrag gemäß Abs. 1 hat außer dem Gesetzesantrag die Bezeichnung eines der Antragsteller als bevollmächtigten
   Vertreter sowie zweier weiterer als seiner Stellvertreter zu enthalten.“
@@ -41,14 +41,14 @@ ohne Geltungssperre modelliert; ob ihre Absätze 4 und 5 bzw. 3 vor 2008 anders 
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026 (VfGH, Entscheidungstexte): keine Treffer zu diesem Gesetz (Prüfblatt, Tabelle 3). Die Modelle dieser Datei
+Abgefragt am 23. Dezember 2026 (VfGH, Entscheidungstexte): keine Treffer zu diesem Gesetz. Die Modelle dieser Datei
 sind Gesetzeswortlaut.
 
 ## Befunde
 
 * **Die Unterstützung zählt nur, wenn sie nicht älter als sechs Monate ist (`zaehlt`, `zaehlt_grenze`).** Eine Bestätigung am 1. Dezember
-  2026 zählt für einen Antrag am 1. Juni 2027, nicht für einen am 2. Juni. Die Klemmregel gilt für den 31. August: die Bestätigung vom
-  31. August 2026 zählt noch am 28. Februar 2027, nicht am 1. März (Lesart: Annahme unten).
+  2026 zählt für einen Antrag am 1. Juni 2027, nicht für einen am 2. Juni. Für einen Antrag am 31. August 2027 klemmt die Rückrechnung
+  auf den 28. Februar 2027: eine an diesem Tag bestätigte Unterstützung zählt, eine vom 27. Februar nicht (`zaehlt_klemmregel`).
 * **Schwelle 10 000 ist genau gefasst (`antrag_grenze`).** Der Antrag braucht mindestens 10 000 gültige Unterstützungserklärungen; 9 999
   reichen nicht.
 * **Der Abstimmungstag ist ein Sonntag oder ein Ruhetag, und § 20 Abs 1 verschiebt nichts (`frist_ohne_verschiebung`).** Ein Fristende auf
@@ -58,16 +58,16 @@ sind Gesetzeswortlaut.
 **Annahmen (Lesarten):**
 (1) „innerhalb der letzten sechs Monate vor dem Tag der Einbringung des Antrages bestätigt wurden“ wird rückwärts vom Einbringungstag gerechnet
 (`DatumZurueck.monateZurueck`, Klemmregel: fehlt der Tag im Zielmonat, gilt der letzte Tag dieses Monats). ‚Vor dem Tag‘ heißt: am Einbringungstag
-selbst bestätigt zählt nicht. Ob der Gesetzgeber den Einbringungstag mitzählen wollte, sagt der Wortlaut nicht sicher. Der Wortlaut sagt nicht, ob der Tag der Bestätigung selbst mitzählt; das Modell rechnet ihn mit.
+selbst bestätigt zählt nicht; der Tag sechs Monate davor zählt mit (Lesart; eine Rechnung vorwärts vom Bestätigungstag könnte am Monatsende anders ausgehen).
 (2) Der Stichtag der Stimmverzeichnisfrist (§ 8 Abs 3) ist der Tag 0; „am 21. Tag nach dem Stichtag“ ist der Tag, der 21 Tage nach ihm liegt.
 (3) Der Abstimmungstag hat die Eigenschaft „öffentlicher Ruhetag“ als Eingabe (Feiertagsliste nicht modelliert).
 
 ## Nicht modelliert
 
-* Die Antragsberechtigung (§ 3 Abs 2) und die Zählung nur einer Unterstützungserklärung je Person (§ 18 Abs 3 Satz 6): `gueltigeZahl` zählt doppelte Einträge mit.
+* Die Antragsberechtigung (§ 3 Abs 2) und die Zählung nur einer Unterstützungserklärung je Person (§ 18 Abs 3 Satz 5): `gueltigeZahl` zählt doppelte Einträge mit.
 * Der Form-Teil der Unterstützungserklärung und des Antrags (§ 18 Abs 2 und 4 Satz 1, Anlagen 3 und 4) sowie der Gegenstand des Antrags (§ 2 Abs 1).
-* Die Zulässigkeitsprüfung des § 19 Abs 1 (Verbesserung nach § 13 Abs 3 AVG) und die Form der Unterstützungserklärung nach Anlagen 3 und 4 (nicht darstellbar im RIS).
-* Der Anspruch auf Bescheid und Einspruch (§ 16 Abs 2, zwei Wochen) und die Einsichtsfrist (§ 7 Abs 5, zehn Tage).
+* Die Zulässigkeitsprüfung des § 19 Abs 1 (Verbesserung nach § 13 Abs 3 AVG).
+* Der Einspruch gegen den Bescheid über das Abstimmungsergebnis (§ 16 Abs 2, zwei Wochen) und die Einsichtsfrist (§ 7 Abs 5, zehn Tage).
 * § 20 Abs 2: die Tage des Postlaufes zählen zur Frist; das Modell kennt keine Postlaufzeit.
 * Die Wirkungen der Volksabstimmung (§ 17) und die Entscheidung über Gesamtänderungen der Landesverfassung (§ 6 Z 1, Art 23 L-VG).
 
@@ -83,7 +83,7 @@ open AustrianLawLean.Grundlagen
 /-- § 18 Abs 3 Satz 1: Mindestzahl gültiger Unterstützungserklärungen für ein Volksbegehren. -/
 def unterstuetzungsMinimum : Nat := 10000
 
-/-- § 18 Abs 3 Satz 7 (Lesart, rückwärts gerechnet): eine Unterstützung zählt für einen Antrag am Tag `einbringung`, wenn sie vor diesem
+/-- § 18 Abs 3 Satz 6 (Lesart, rückwärts gerechnet): eine Unterstützung zählt für einen Antrag am Tag `einbringung`, wenn sie vor diesem
     Tag bestätigt wurde (`bestaetigt < einbringung`) und der Bestätigungstag nicht vor dem Tag liegt, der sechs Monate vor der Einbringung
     ist (`DatumZurueck.monateZurueck`, Klemmregel). Eine Bestätigung am Einbringungstag selbst zählt nicht. -/
 def zaehlt (bestaetigt einbringung : Datum) : Bool :=
@@ -121,7 +121,7 @@ def geltungsbeginn : Datum := ⟨2011, 6, 1⟩
 def antragReichtAm (einbringung : Datum) (gueltig : Nat) : Option Bool :=
   if Datum.le geltungsbeginn einbringung then some (antragReicht gueltig) else none
 
-/-- § 18 Abs 3 Satz 7 am Tag der Einbringung: `none` vor dem Geltungsbeginn. -/
+/-- § 18 Abs 3 Satz 6 am Tag der Einbringung: `none` vor dem Geltungsbeginn. -/
 def zaehltAm (bestaetigt einbringung : Datum) : Option Bool :=
   if Datum.le geltungsbeginn einbringung then some (zaehlt bestaetigt einbringung) else none
 
@@ -144,10 +144,10 @@ theorem zaehlt_grenze :
     zaehlt ⟨2026, 12, 1⟩ ⟨2027, 6, 1⟩ = true ∧ zaehlt ⟨2026, 12, 1⟩ ⟨2027, 6, 2⟩ = false := by
   decide
 
-/-- Klemmregel (Lesart): Bestätigung am 31. August 2026 zählt noch am 28. Februar 2027 und nicht mehr am 1. März 2027. -/
+/-- Klemmregel (Lesart): sechs Monate vor dem 31. August 2027 liegt der 28. Februar 2027; dieser Tag zählt noch, der 27. nicht. -/
 theorem zaehlt_klemmregel :
-    zaehlt ⟨2026, 8, 31⟩ ⟨2027, 2, 28⟩ = true ∧ zaehlt ⟨2026, 8, 31⟩ ⟨2027, 3, 1⟩ = false := by
-  decide
+    zaehlt ⟨2027, 2, 28⟩ ⟨2027, 8, 31⟩ = true ∧ zaehlt ⟨2027, 2, 27⟩ ⟨2027, 8, 31⟩ = false := by
+  decide +kernel
 
 /-- Eine Unterstützung, die erst nach der Einbringung bestätigt wird, zählt nicht; eine am Einbringungstag selbst bestätigte auch nicht. -/
 example : zaehlt ⟨2027, 6, 2⟩ ⟨2027, 6, 1⟩ = false ∧ zaehlt ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ = false := by
@@ -181,6 +181,9 @@ theorem frist_ohne_verschiebung :
 
 /-- § 8 Abs 3 (Grenze): Stichtag 1. Juni 2027, Frist bis 22. Juni 2027. -/
 example : stimmverzeichnisFrist ⟨2027, 6, 1⟩ = ⟨2027, 6, 22⟩ := by
+  decide +kernel
+/-- § 18 Abs 3 mit Stichtag: vor dem 1. Juni 2011 keine Antwort. -/
+example : zaehltAm ⟨2011, 1, 3⟩ ⟨2011, 5, 31⟩ = none ∧ zaehltAm ⟨2011, 1, 3⟩ ⟨2011, 6, 1⟩ = some true := by
   decide +kernel
 
 end AustrianLawLean.SbgVAVbG.Volksbegehren

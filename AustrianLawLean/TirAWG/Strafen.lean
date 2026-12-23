@@ -23,16 +23,16 @@ Gelesen: § 22 Abs 1 Inkrafttreten (1. Jänner 2009, §§ 9 und 9a ausgenommen) 
 
 ## Befunde
 
-* **Zwei Obergrenzen: 36 000 Euro für Abs 1, 3 600 Euro für Abs 2 (`hoechstbetrag`):** Der Betrag von Abs 1 ist zehnmal so hoch wie der von Abs 2 (`hoechstbetrag_verhaeltnis`).
+* **Zwei Obergrenzen: 36 000 Euro für Abs 1, 3 600 Euro für Abs 2 (`hoechstbetrag`):** Der Betrag von Abs 1 ist zehnmal so hoch wie der von Abs 2 (`hoechstbetrag_verhaeltnis`, ausgewiesen: ein Vergleich der Konstanten).
 * **Der Versuch hat keinen eigenen Rahmen (`versuchHoechstbetrag`):** § 20 Abs 3 macht den Versuch strafbar, nennt aber keinen Betrag. Das Modell nimmt an, dass der Rahmen des vollendeten Tatbestands gilt (Lesart); der Text sagt das nicht ausdrücklich.
-* **Nur „bis zu“, kein Mindestbetrag (`imRahmen`):** Jeder Betrag bis zur Obergrenze liegt im Rahmen; ein Betrag darüber nicht (`strafe_grenze`).
+* **Nur „bis zu“, kein Mindestbetrag (`imRahmen`):** Im Modell liegt ein Betrag bis zur Obergrenze im Rahmen, ein höherer nicht; an den Grenzen geprüft (`strafe_grenze`).
 * **Die Beträge gelten für Taten ab dem 1. Jänner 2020 (`hoechstbetragAm`):** Vor diesem Tag ist das Ergebnis `none`.
 
 **Annahmen (Lesarten):** (1) Der Tatbestand (Abs 1 lit a und b, Abs 2 lit a bis f) ist eine Tatfrage; das Modell nimmt den Absatz als Eingabe. (2) Die Tat zählt nach dem Tag der Begehung. (3) Der Versuchsrahmen ist der des vollendeten Tatbestands (Lesart).
 
 ## Nicht modelliert
 
-Die einzelnen Tatbestände des § 20 Abs 1 lit a und b und des Abs 2 lit a bis f, der Tatort (Abs 4, Abs 5), die Zuweisung der Geldstrafen an das Land Tirol (Abs 6), der Auftrag nach Abs 7 (Beseitigung des Zustands, soweit möglich), die Ausnahme in Abs 2 lit e für den Fall einer anderen Verwaltungsübertretung und die Bemessung innerhalb des Rahmens (§ 19 VStG).
+Die einzelnen Tatbestände des § 20 Abs 1 lit a und b und des Abs 2 lit a bis f, der Tatort (Abs 4, Abs 5), die Zuweisung der Geldstrafen an das Land Tirol (Abs 6), der Auftrag nach Abs 7 (Beseitigung des Zustands, soweit möglich), die Ausnahme in Abs 2 lit e für den Fall einer anderen Verwaltungsübertretung die Bemessung innerhalb des Rahmens (§ 19 VStG) und der Geltungsbereich des Gesetzes (§ 1).
 
 Keine Rechtsauskunft. Siehe README.
 -/

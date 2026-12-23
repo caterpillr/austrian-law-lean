@@ -31,12 +31,12 @@ Gelesen: § 22 Inkrafttreten (1. November 2004, Monatserster nach der Kundmachun
 
 ## Nicht modelliert
 
-Die Tatbestände des § 18 Abs 1 Z 1 bis 8 (als Tatfrage: `erfasst` als Eingabe; Z 7 nimmt Gebührenbescheide aus, nicht modelliert), die Ersatzfreiheitsstrafe bis zu sechs Wochen, der Versuch (nicht geregelt in § 18), die Verwaltungsübertretungen anderer Gesetze und die Bemessung innerhalb des Rahmens (§ 19 VStG).
+Die Tatbestände des § 18 Abs 1 Z 1 bis 8 (als Tatfrage: `erfasst` als Eingabe; Z 7 nimmt Gebührenbescheide aus, nicht modelliert), die Ersatzfreiheitsstrafe bis zu sechs Wochen, der Versuch (nicht geregelt in § 18), die Verwaltungsübertretungen anderer Gesetze die Bemessung innerhalb des Rahmens (§ 19 VStG) und der Geltungsbereich des Gesetzes (§ 3).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 18 Abs 1 und 2 Steiermärkisches AWG 2004 | `ergebnis`, `ergebnisAm`, `strafe_grenze`
+-- Modultabelle: § 18 Abs 1 und 2 Steiermärkisches AWG 2004 | `ergebnisAm`, `strafe_grenze`
 
 namespace AustrianLawLean.StmkAWG.Strafen
 
