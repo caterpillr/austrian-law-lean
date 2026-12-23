@@ -38,8 +38,8 @@ Stelle tretende Index ist zu verketten, das ist nicht modelliert.
 
 * **Die Behördenangabe folgt nicht aus den veröffentlichten Indexzahlen (`behoerdenangabe_nicht_rechnerisch`):**
   Die Rechnung nach Abs 3 aus den oben genannten Augustwerten ergibt in keinem Jahr von 2017 bis 2026 83,45
-  oder 41,73 Euro. Für 2019 und 2020 ergibt sie 83,50 und 41,75 Euro, für 2025 und 2026 106,51 und 53,25 Euro
-  (`rechnerisch_werte`). Wie die Behörden auf 83,45 und 41,73 Euro kommen, ist aus ihren Seiten nicht zu
+  oder 41,73 Euro (83,45 nennen Finanzmarktaufsicht und Sozialministerium, 41,73 nur das Sozialministerium). Für 2019 und 2020 ergibt sie 83,50 und 41,75 Euro, für 2025 und 2026 106,51 und 53,25 Euro
+  (`rechnerisch_werte`). Wie diese Beträge berechnet wurden, ist aus den genannten Seiten nicht zu
   ersehen.
 * **Drei Lesarten, eine dreiwertige Antwort (`urteil_ja_gdw`, `urteil_nein_gdw`):** Für 2019 bis 2026 ist ein
   Entgelt nach allen drei Lesarten zulässig, wenn es den Betrag des Gesetzestextes (80 bzw. 40 Euro) nicht
@@ -56,23 +56,28 @@ Bundesminister für Arbeit, Soziales und Konsumentenschutz im Bundesgesetzblatt 
 (`NOR40181602`)
 
 **Verwaltungspraxis:** Finanzmarktaufsicht (abgerufen am 23. 12. 2026): ‚Das Basiskonto darf nicht mehr als
-83,45 Euro pro Jahr kosten.‘ Sozialministerium, Infoblatt Stand 2020: 83,45 und 41,73 Euro. Eine Kundmachung
+83,45 Euro pro Jahr kosten.‘, für besonders Schutzbedürftige dort höchstens 40 Euro (Gesetzestext).
+Sozialministerium, Infoblatt Stand 2020: 83,45 und 41,73 Euro. Eine Kundmachung
 im Bundesgesetzblatt wurde nicht gefunden.
 
 **Modell:** entscheidet nicht zwischen den Lesarten. `gesetzlich` (Änderung erst mit der Kundmachung),
 `rechnerisch` (Änderung kraft Gesetzes) und `behoerdenangabe` stehen nebeneinander, `urteil` ist offen, wo sie
-auseinandergehen; `urteil_beispiele` zeigt den Unterschied an 95 Euro.
+auseinandergehen; `urteil_beispiele` zeigt den Unterschied an 95 Euro. Für eine Änderung kraft Gesetzes spricht
+der Wortlaut ‚ändern sich‘; die Kundmachungspflicht und § 32 Abs 2 Z 3 lassen die andere Lesart zu.
 
 Auch die Strafbestimmung knüpft an einen Akt des Ministers an: § 32 Abs 2 Z 3 VZKG misst an „§ 26 Abs. 1 und
 den vom Bundesminister für Arbeit, Soziales und Konsumentenschutz gemäß § 26 Abs. 2 und 3 Z 2 erlassenen
-Verordnungen“. § 26 Abs 3 hat keine Z 2 und sieht eine Kundmachung vor, keine Verordnung. Was daraus für die
+Verordnungen“ (`NOR40200923`). § 26 Abs 3 hat keine Z 2 und sieht eine Kundmachung vor, keine Verordnung. Was daraus für die
 Strafbarkeit folgt, entscheidet das Modell nicht.
 
 **Annahmen:** (1) Gerechnet wird mit den heute in der Reihe geführten Indexzahlen mit einer Nachkommastelle,
 im Verhältnis zu August 2016, kaufmännisch auf ganze Cent gerundet (`Basiskonto.valorisiere`). Eine Rundung
 der Veränderungsrate vor der Multiplikation nennt der Text nicht; sie ergäbe andere Cent-Beträge, für 2019
 etwa 83,52 statt 83,50 Euro (`rateGerundet_weicht_ab`), und damit eine andere obere Grenze von `urteil`. (2) Jede Anpassung geht von 80 bzw. 40 Euro
-aus, weil Abs 3 gegen August 2016 vergleicht. (3) Die Lesart „Behördenangabe“ wird für 2019 bis 2026
+aus, weil Abs 3 gegen August 2016 vergleicht. (3) Als Index
+dient durchgehend die Reihe des VPI 2015, auch für 2020, 2022 und 2024. Abs 3 nennt auch den „an seine Stelle
+tretenden Index“; ein Nachfolgeindex könnte die Beträge und damit die obere Grenze von `urteil` um Cent
+verschieben, das ist eine Lesart. (4) Die Lesart ‚Behördenangabe‘ wird für 2019 bis 2026
 mitgeführt; die Seiten sagen nicht, ab wann der Betrag gilt.
 
 ## Nicht modelliert
