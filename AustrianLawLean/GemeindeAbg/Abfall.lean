@@ -1,4 +1,5 @@
 import AustrianLawLean.GemeindeAbg.Kanal
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Abfallgebühren der Gemeinden (Landesrecht, Rahmen der Gemeindeabgabe)
@@ -46,10 +47,11 @@ Zitate (Wortlaut RIS):
 * **Der Faktor 2 steht nicht in allen Landesgesetzen.** Ausdrücklich: Niederösterreich, Steiermark, Tirol, Vorarlberg; Wien nennt ihn ebenfalls, die Landesermächtigung ist aber nach § 34 Abs 2 nur anwendbar, wenn die bundesgesetzliche entfällt oder eingeschränkt wird (`doppeltNachrangig`); Salzburg verweist auf die bundesgesetzliche Ermächtigung, ohne den Faktor zu nennen; Kärnten nennt nur den Aufwand und den Mindestanteil der Entsorgungsgebühr; Oberösterreich verweist für die Abfallgebührenordnung auf § 17 FAG 2017; Burgenland: **Beiträge des Verbandes nur bis zur Kostendeckung (Faktor 1, § 64 Abs 3 und 7)**, die Gemeinde nur für Sammelstellen und Behandlungsanlagen mit der bundesgesetzlichen Höchstgrenze (`deckel`, `faktor_nicht_ueberall`).
 * **Niederösterreich: Die Summe aus Abfallwirtschaftsgebühr und Erträgnissen aus Erfassung und Behandlung ist gedeckelt** (§ 24), nicht die Gebühr allein; `aufkommenPruefen` erwartet dort die Summe beider als `aufkommen`.
 * **Oberösterreich: veralteter Verweis.** § 18 Abs 9 verweist auf § 17 des Finanzausgleichsgesetzes 2017 in der Fassung 2021; die Ermächtigung steht heute in § 17 Abs 3 Z 4 FAG 2024. Ob der Verweis dynamisch auf das aktuelle FAG zu lesen ist, ist offen (Issue-Kandidat, in der Paketdatei unter `offen`).
-* **Salzburg: Wer von der Teilnahme befreit ist, zahlt 20 bis 40 vH** (`sbg_befreite`); **bei geteilter Gebühr decken die Bereitstellungsgebühren höchstens 70 vH des Jahreserfordernisses** (`sbgBereitstellung`, § 19 Abs 4); **Kärnten: unbewohnte Grundstücke zahlen nach drei Monaten nur die Bereitstellungsgebühr**, wenn die Entsorgungsgebühr nicht nach der Masse bemessen wird (`ktn_unbewohnt`).
+* **Salzburg: Wer von der Teilnahme befreit ist, zahlt 20 bis 40 vH** (`sbg_befreite`); **bei geteilter Gebühr decken die Bereitstellungsgebühren höchstens 70 vH des Jahreserfordernisses** (`sbgBereitstellung`, § 19 Abs 4); **Kärnten: ein bebautes, zumindest drei Monate ununterbrochen unbewohntes Grundstück zahlt spätestens nach dem dritten Monat nur die Bereitstellungsgebühr**, wenn die Entsorgungsgebühr nicht nach der Masse bemessen wird; die Abfuhrordnung darf früher entlasten, das Modell rechnet den höchstens zulässigen Betrag (`ktn_unbewohnt`).
+* **Tirol, Gemeindeverband (§ 2 Abs 4):** „Haben sich Gemeinden zur Besorgung von Aufgaben der Entsorgung von Abfällen oder der Abfallberatung zu einem Gemeindeverband zusammengeschlossen, so dürfen die Abfallgebühren höchstens so hoch festgesetzt werden, daß der auf die Gemeinde entfallende Anteil am Aufwand des Gemeindeverbandes durch das zu erwartende Gebührenaufkommen nicht überschritten wird.“ Besorgt der Verband alle Aufgaben, gilt also nicht das Doppelte, sondern der einfache Anteil; bei nur einem Teil der Aufgaben lässt das Modell den Bereich zwischen den Grenzen offen (`tirolPruefen`; `aufkommenPruefen .tirol` gilt nur für Gemeinden ohne Gemeindeverband).
 * **Wien: fiktives Fassungsvermögen 110 und 220 Liter** für 120- und 240-Liter-Behälter (`wien_fiktiv`); der Grundbetrag steht in einer Verordnung des Gemeinderates, die im RIS nicht gefunden wurde.
 
-**Annahmen:** (1) Beträge in Cent, Mengen in Litern und Stück, abgerundet (keine Rundung im Wortlaut). (2) `Gebuehr` fasst die Gebühr in einen Grundteil und einen mengenabhängigen Teil; Oberösterreich (drei Beiträge) und Burgenland (Verbandsbeiträge) sind nicht in diese Teile zerlegt. (3) Die Zeit der Gebührenpflicht und Aliquotierung im Jahr ist nicht modelliert. (4) Das Jahreserfordernis wird als Eingabe nach Abzug von Erlösen und Beiträgen Dritter geführt (Vorarlberg § 17 Abs 2; Kärnten § 56 Abs 2).
+**Annahmen:** (1) Beträge in Cent, Mengen in Litern und Stück, abgerundet (keine Rundung im Wortlaut). (2) `Gebuehr` fasst die Gebühr in einen Grundteil und einen mengenabhängigen Teil; Oberösterreich (drei Beiträge) und Burgenland (Verbandsbeiträge) sind nicht in diese Teile zerlegt. (3) Die Zeit der Gebührenpflicht und Aliquotierung im Jahr ist nicht modelliert. (4) Das Jahreserfordernis wird als Eingabe nach Abzug von Erlösen und Beiträgen Dritter geführt (Tirol § 2 Abs 3; Kärnten § 56 Abs 2; Vorarlberg § 17 Abs 2 verlangt, sie zu berücksichtigen, Abzug als Lesart). Nicht in Niederösterreich: Dort zählen die Erträgnisse zur begrenzten Summe, der Aufwand wird nicht gekürzt (§ 24 Abs 3, `noeGebuehrPruefen`).
 
 ## Nicht modelliert
 
@@ -91,7 +93,7 @@ def deckel (l : Land) : Deckel :=
   | .oberoesterreich => .verweisFag2017
   | .burgenland => .verbandKostendeckung
 
-/-- Prüfung des Gebührenaufkommens (Cent) gegen das Jahreserfordernis (Cent, nach Abzug von Erlösen und Beiträgen Dritter): doppelt, wo das Landesgesetz oder die Ermächtigung es nennt; Burgenland: das Aufkommen der Verbandsbeiträge höchstens das einfache Erfordernis des Verbandes. Niederösterreich: `aufkommen` ist die Summe aus Abfallwirtschaftsgebühr und Erträgnissen aus Erfassung und Behandlung (§ 24). -/
+/-- Prüfung des Gebührenaufkommens (Cent) gegen das Jahreserfordernis (Cent, nach Abzug von Erlösen und Beiträgen Dritter; Tirol nur ohne Gemeindeverband, sonst `tirolPruefen`; Niederösterreich ohne Abzug der Erträgnisse): doppelt, wo das Landesgesetz oder die Ermächtigung es nennt; Burgenland: das Aufkommen der Verbandsbeiträge höchstens das einfache Erfordernis des Verbandes. Niederösterreich: `aufkommen` ist die Summe aus Abfallwirtschaftsgebühr und Erträgnissen aus Erfassung und Behandlung (§ 24). -/
 def aufkommenPruefen (l : Land) (erfordernis aufkommen : Nat) : Pruefung :=
   match deckel l with
   | .doppeltAusdruecklich | .doppeltNachrangig | .doppeltVerweisFag => if aufkommen ≤ 2 * erfordernis then .zulaessig else .unzulaessig
@@ -104,6 +106,31 @@ def sbgBereitstellung (bereitstellung erfordernis : Nat) : Pruefung :=
 
 /-- Das Jahreserfordernis nach Abzug von Erlösen aus der Verwertung und Beiträgen Dritter (nicht negativ). -/
 def erfordernisNetto (aufwand erloese : Nat) : Nat := aufwand - erloese
+
+/-- Niederösterreich, § 24 Abs 3: Die Gebühr (`gebuehr`, Jahresertrag) zusammen mit den Erträgnissen aus Erfassung und Behandlung darf den doppelten Jahresaufwand nicht überschreiten. Der Aufwand wird nicht um die Erträgnisse gekürzt. Förderungen (Satz 2) sind nicht modelliert. -/
+def noeGebuehrPruefen (aufwand ertraege gebuehr : Nat) : Pruefung :=
+  aufkommenPruefen .niederoesterreich aufwand (gebuehr + ertraege)
+
+/-- Tirol, § 2 Abs 4: ob sich die Gemeinde zur Entsorgung oder Abfallberatung einem Gemeindeverband angeschlossen hat. `anteil` ist der auf die Gemeinde entfallende Anteil am Aufwand des Verbandes (Cent, ermittelt nach Abs 2 und 3 sinngemäß). -/
+inductive Verband where
+  /-- Kein Gemeindeverband: Abs 2 allein. -/
+  | keiner
+  /-- Der Verband besorgt alle Aufgaben, für die die Gebühr eingehoben wird. -/
+  | alleAufgaben (anteil : Nat)
+  /-- Der Verband besorgt nur einen Teil der Aufgaben (etwa nur die Abfallberatung). -/
+  | teilAufgaben (anteil : Nat)
+  deriving DecidableEq, Repr
+
+/-- Tirol, § 2 Abs 2 und 4: Ist ein Gebührenaufkommen (Cent) zulässig? Ohne Verband höchstens das doppelte Jahreserfordernis (Abs 2). Besorgt der Verband alle Aufgaben, höchstens der Anteil am Verbandsaufwand (Abs 4, Wortlaut).
+    Der Wortlaut von Abs 4 erfasst auch den Zusammenschluss nur für einen Teil (er deckelte dann die ganze Gebühr mit dem Anteil). Weil dann die übrigen Kosten der Gemeinde nicht gedeckt wären, lässt das Modell diese Frage offen (Lesart aus dem Zweck):
+    innerhalb beider Grenzen ja, über beiden nein, dazwischen offen. Annahme: `erfordernis` ist das gesamte Jahreserfordernis der Gemeinde einschließlich des Verbandsanteils (Anteil höchstens so hoch). -/
+def tirolPruefen (erfordernis aufkommen : Nat) : Verband → Grundlagen.Wertung.Wertung
+  | .keiner => if aufkommen ≤ 2 * erfordernis then .ja else .nein
+  | .alleAufgaben v => if aufkommen ≤ v then .ja else .nein
+  | .teilAufgaben v =>
+      if aufkommen ≤ v ∧ aufkommen ≤ 2 * erfordernis then .ja
+      else if v < aufkommen ∧ 2 * erfordernis < aufkommen then .nein
+      else .offen
 
 /-- Die Abfallgebühr eines Grundstücks: Grundgebühr und mengenabhängige Gebühr in Cent. -/
 structure Gebuehr where
@@ -120,7 +147,7 @@ def Gebuehr.summe (g : Gebuehr) : Nat := g.grund + g.menge
 def ktnEntsorgungsanteil (entsorgung gesamt : Nat) : Pruefung :=
   if 50 * gesamt ≤ 100 * entsorgung then .zulaessig else .unzulaessig
 
-/-- Kärnten, § 56 Abs 4: Bei einem mindestens drei Monate unbewohnten bebauten Grundstück ist nach dem dritten Monat nur die Bereitstellungsgebühr zu zahlen, wenn die Entsorgungsgebühr nicht nach der Masse bemessen wird. Die Gebühr des Jahres bei `unbewohntMonate` Leerstand (Entsorgungsgebühr nicht nach der Masse): Die Entsorgungsgebühr (`menge`) entfällt für die Monate nach dem dritten Monat des Leerstands (Lesart: anteilig je Monat, der Wortlaut nennt keinen Monatsschlüssel). -/
+/-- Kärnten, § 56 Abs 4 (Annahme: der Leerstand beginnt mit dem Jahr; dauert er schon an, ist der Höchstbetrag niedriger, das rechnet das Modell nicht): Die Abfuhrordnung hat vorzusehen, dass die Eigentümer eines mindestens drei Monate ununterbrochen unbewohnten bebauten Grundstückes „spätestens nach dem Ablauf des dritten Monats lediglich die Bereitstellungsgebühr zu entrichten haben“, wenn die Entsorgungsgebühr nicht nach der Masse bemessen wird. Das Ergebnis ist der **höchstens** zulässige Betrag; die Abfuhrordnung darf früher entlasten. Höchstbetrag des Jahres bei `unbewohntMonate` Leerstand (Entsorgungsgebühr nicht nach der Masse): Die Entsorgungsgebühr (`menge`) entfällt für die Monate nach dem dritten Monat des Leerstands (Lesart: anteilig je Monat, der Wortlaut nennt keinen Monatsschlüssel). -/
 def ktnMitLeerstand (g : Gebuehr) (unbewohntMonate : Nat) : Nat :=
   if unbewohntMonate < 3 then g.summe else g.grund + g.menge * (12 - (unbewohntMonate - 3)) / 12
 
@@ -176,7 +203,7 @@ theorem erfordernis_netto (aufwand erloese : Nat) :
 theorem ktn_entsorgungsanteil :
     ktnEntsorgungsanteil 50 100 = .zulaessig ∧ ktnEntsorgungsanteil 49 100 = .unzulaessig := by decide
 
-/-- Kärnten: Bei Leerstand unter drei Monaten die volle Gebühr, danach sinkt der mengenabhängige Teil (Lesart: anteilig je Monat); die Grundgebühr bleibt. -/
+/-- Kärnten, Höchstbeträge: Bei Leerstand unter drei Monaten die volle Gebühr, danach sinkt der mengenabhängige Teil (Lesart: anteilig je Monat); die Grundgebühr bleibt. -/
 theorem ktn_unbewohnt :
     ktnMitLeerstand ⟨6000, 12000⟩ 2 = 18000 ∧ ktnMitLeerstand ⟨6000, 12000⟩ 3 = 18000 ∧
     ktnMitLeerstand ⟨6000, 12000⟩ 15 = 6000 := by decide
