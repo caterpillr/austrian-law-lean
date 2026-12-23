@@ -593,7 +593,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Geltung.lean"
+        "AustrianLawLean/FinStrG/Geltung.lean",
+        "AustrianLawLean/FinStrG/Datentraeger.lean"
       ],
       "notiz": "Abs 1h, 1p, 1w; Tage des Inkrafttretens"
     },
@@ -607,13 +608,19 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Versuch.lean"
+        "AustrianLawLean/FinStrG/Versuch.lean",
+        "AustrianLawLean/FinStrG/Beschlagnahme.lean"
       ],
       "notiz": "nur Abs 2 (Organe)",
       "historisch": [
         "NOR12048852",
         "NOR12052114",
-        "NOR40047380"
+        "NOR40047380",
+        "NOR40088724",
+        "NOR40123242",
+        "NOR40144900",
+        "NOR40185972",
+        "NOR40205284"
       ]
     },
     {
@@ -1747,6 +1754,219 @@
         "NOR40047383",
         "NOR40216023"
       ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40218781",
+      "hash": "sha256:0165bb8932d48a9f1ae93e1ff3d994f531c9f18989d34518859e749c8b89418e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR12043121",
+      "hash": "sha256:a9d14da11c35903653da55651cf8cc56ab9bb184c589ae828be083e360aa8f0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR12043122",
+      "hash": "sha256:a19d7148996fbde2d40e71f44f4f1a3bccceb38630e74a1e25383613e94710ce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR12043126",
+      "hash": "sha256:5c1c0949629385c830fdfb9d38be7197f44c21e3799b792de32e8f900ccd9480",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "92a",
+      "dokumentnummer": "NOR40273583",
+      "hash": "sha256:2ff22c80f2e5ecf72ec9274bcb24fda9df7c4060eb1bbb02058c14743eb36982",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Datentraeger.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "92b",
+      "dokumentnummer": "NOR40273584",
+      "hash": "sha256:45123db03ff54df8ff339608ec02d07d4274d14b60752a3e5cc805f5cfa62c66",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Datentraeger.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "92c",
+      "dokumentnummer": "NOR40273585",
+      "hash": "sha256:16cd30db6df9a2966a3f9c6cb54e022743b6e66206573a4a4a6a831893354ad1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Datentraeger.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "92d",
+      "dokumentnummer": "NOR40273586",
+      "hash": "sha256:a2f23034bf6274d51a85840fe646607db8f531ab03d00231f12c965e46db5dba",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Datentraeger.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "92e",
+      "dokumentnummer": "NOR40273587",
+      "hash": "sha256:16923284ddea2feaf2b66566e1d063dd104e992077977ba2ea855d290cae28f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Datentraeger.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "92f",
+      "dokumentnummer": "NOR40273588",
+      "hash": "sha256:0c5a7c94bf419e8fc931186207875c7709d741f061b09b0483e5c7c918a39e62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Datentraeger.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "92g",
+      "dokumentnummer": "NOR40273589",
+      "hash": "sha256:831d9863804d33ce98899cccf3a86a03804aab576269847944824ff90adc389d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Datentraeger.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "92h",
+      "dokumentnummer": "NOR40273590",
+      "hash": "sha256:71abf2f8edea2814bf3316d52d8645108d2e4a1e07851c2efd3701d019541dc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Datentraeger.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR40273577",
+      "hash": "sha256:2483b83e564c9edc58f59b8597e062ef1533be49a833b8168a417d4010579d08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Durchsuchung.lean"
+      ],
+      "historisch": [
+        "NOR12043123",
+        "NOR40123243",
+        "NOR40144902"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR12043124",
+      "hash": "sha256:cbb11483871ce64cc9e0d1bdd4eb9e406cbe12d2d7e67545e7f090ab770b10b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Durchsuchung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "95",
+      "dokumentnummer": "NOR40218782",
+      "hash": "sha256:ca8872bfb084ea0cdd6bca9fe51cea951c7c2fee97203eb9296d80e3e644fbed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Durchsuchung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40218783",
+      "hash": "sha256:6ef874f8bb0b8f8bf0f25675cd45f1c0685324d8b855d247ad2af2fc1d66557c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Durchsuchung.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -2233,6 +2453,118 @@
       "gericht": "Vfgh",
       "dateien": [
         "AustrianLawLean/FinStrG/Zustaendigkeit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §89",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §89",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §89",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §90",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §91",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §91",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §92",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §96",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beschlagnahme.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §93",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Durchsuchung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §93",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Durchsuchung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §93",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Durchsuchung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §94",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Durchsuchung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §97",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Durchsuchung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §92b",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Datentraeger.lean"
       ]
     }
   ]
