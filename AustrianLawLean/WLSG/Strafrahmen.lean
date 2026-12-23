@@ -94,7 +94,7 @@ def strafrahmen : Tatbestand → Strafrahmen
   | .wegweisungMissachtet => ⟨700, .wochen 1⟩
 
 /-- § 2 Abs 3: Ausnahme. `ausgenommen` ist die Tatsache, dass die Tat gerichtlich strafbar ist oder nach § 8 des
-Sammlungsgesetzes zu bestrafen ist: feststehend, vom Aufrufer eingetragen (Rechtsfrage; eine Wertung mit „offen“
+Sammlungsgesetzes zu bestrafen ist (`WrSG.Sammlung`): feststehend, vom Aufrufer eingetragen (Rechtsfrage; eine Wertung mit „offen“
 wäre ein eigener Schritt, hier nicht modelliert). Pflichtfeld, keine Voreinstellung. `none` heißt: keine
 Verwaltungsübertretung. -/
 def betteleiVerwaltungsrechtlich (ausgenommen : Bool) : Option Strafrahmen :=

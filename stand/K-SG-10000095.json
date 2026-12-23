@@ -1,0 +1,93 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000095",
+  "indizes": [
+    "28 Veranstaltungswesen und Jugendschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "K-SG",
+      "gesetzesnummer": "10000095",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LKT12000884",
+      "hash": "sha256:a39350a753420ed71fdc8b548a488d6a4a824e6bc5b883db423cd977990eee3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SG",
+      "gesetzesnummer": "10000095",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LKT12000885",
+      "hash": "sha256:31a1f265cbd48d25df21f10a04b7d98ee70c43e2079a61d697fb9b9f8b6b6f4b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SG",
+      "gesetzesnummer": "10000095",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT12000886",
+      "hash": "sha256:467a4b45bb9e09f1ae7c7c0e9c70d0113cce1143fdd5153e5f6ed58bfb303ae2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SG",
+      "gesetzesnummer": "10000095",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40009551",
+      "hash": "sha256:154e841301864e7b240ec2c97002a631be70a5ff73b7a1e9cb112e51d5d2c5d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SG",
+      "gesetzesnummer": "10000095",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LKT40009552",
+      "hash": "sha256:1f128f0e998ba12174cbc35e48ffae1cdb5846f6f7d0957d68bfe6571e548b56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "K-SG",
+      "gesetzesnummer": "10000095",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT12000892",
+      "hash": "sha256:e33ca2276f13896f3fc838c3a76a30cb818f986d953301e57942ae6e7dc956da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnSG/Sammlung.lean"
+      ]
+    }
+  ]
+}
