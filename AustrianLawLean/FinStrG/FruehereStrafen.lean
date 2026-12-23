@@ -2,8 +2,36 @@ import AustrianLawLean.FinStrG.Geltung
 import AustrianLawLean.FinStrG.Strafrahmen
 
 /-!
-KOPF
+# Frühere Strafdrohungen (§§ 33, 35, 37, 38, 39, 48b FinStrG vor der heutigen Fassung)
+
+Fassungen: RIS, abgerufen am 23. Dezember 2026, CC BY 4.0. § 33 `NOR40205277`, § 35 `NOR40178604`, § 37 `NOR40123222`, § 38 `NOR40178605` (2016 bis 22. Juli 2019), `NOR40143681`, `NOR40123223`, § 39 `NOR40173952`, § 48b `NOR40051392`, `NOR40093324`, `NOR40143684`.
+
+Welches Recht für eine Tat gilt, entscheidet `Geltung.anzuwendendesRecht` (§ 4 Abs 2). Dieses Modul liefert die Zahlen für den Vergleich.
+
+* **§ 38 Abs 1** (bis 22. Juli 2019): „Mit Geldstrafe bis zum Dreifachen des Betrages, nach dem sich sonst die Strafdrohung richtet, ist zu bestrafen, wer, ohne den Tatbestand des § 38a oder des § 39 zu erfüllen, die Abgabenhinterziehung, den Schmuggel, die Hinterziehung von Eingangs- oder Ausgangsabgaben oder die Abgabenhehlerei nach § 37 Abs. 1 gewerbsmäßig begeht. Daneben ist nach Maßgabe des § 15 auf Freiheitsstrafe bis zu drei Jahren, bei einem strafbestimmenden Wertbetrag von mehr als 500 000 Euro auf Freiheitsstrafe bis zu fünf Jahren zu erkennen.“
+* **§ 38 Abs 2** (seit 2016): Gewerbsmäßig handelt, wer die Tat „mit der Absicht ausführt, sich durch ihre wiederkehrende Begehung einen nicht bloß geringfügigen fortlaufenden abgabenrechtlichen Vorteil zu verschaffen, und 1. unter Einsatz besonderer Fähigkeiten oder Mittel handelt, die eine wiederkehrende Begehung nahelegen, oder 2. zwei weitere solche Taten schon im Einzelnen geplant hat oder 3. bereits zwei solche Taten begangen hat oder einmal wegen einer solchen Tat bestraft worden ist“; der Vorteil muss „monatlich den Betrag von 400 Euro“ übersteigen.
+* **§ 39 Abs 3** (2011 bis 22. Juli 2019): bis zu drei Jahre und eine Million Euro; über 250 000 Euro „Freiheitsstrafe von sechs Monaten bis zu fünf Jahren“; über 500 000 Euro „Freiheitsstrafe von einem bis zu zehn Jahren“, für Verbände „bis zum Vierfachen des strafbestimmenden Wertbetrages“.
+
+## Rechtsprechung
+
+Abfragen wie in `Qualifikation` und `Hinterziehung`.
+
+* **OGH RS0132910:** »Bei einem strafbestimmenden Wertbetrag von bis zu 500.000 Euro« ist § 38 Abs 1 alter Fassung günstiger als § 33 Abs 5 neuer Fassung. Die Geldstrafdrohungen sind dabei »bedeutungslos«, weil die Freiheitsstrafe das schwerere Übel ist.
+* **OGH RS0131593:** Seit 2016 muss der Täter sich selbst einen abgabenrechtlichen Vorteil verschaffen wollen; der Vorteil für das Unternehmen, an dem er beteiligt ist, genügt nicht.
+
+## Befunde
+
+* **Das Ende der Gewerbsmäßigkeit half nur bei großen Beträgen** (`gewerbsmaessig_guenstiger`): Bis 500 000 Euro drohten früher drei, seit 2019 vier Jahre.
+* **Beim Abgabenbetrug wurde 2019 der untere Bereich strenger und der mittlere verlor die Mindeststrafe** (`betrug_2019_gemischt`).
+
+## Nicht modelliert
+
+* Fassungen vor 2011 (außer § 48b); § 4 Abs 2 selbst (`Geltung`); § 38a, dessen Strafen seit 2011 gleich sind.
+
+Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 33, 35, 37, 38, 39, 48b FinStrG in früheren Fassungen (Freiheitsstrafen, Gewerbsmäßigkeit, Abgabenbetrug, Bargeld), OGH RS0132910, RS0131593 | `fruehere_strafen_grenztage`, `gewerbsmaessig_guenstiger`, `betrugsrahmen_stufen`, `heute_wie_strafrahmen`
 
 namespace AustrianLawLean.FinStrG.FruehereStrafen
 

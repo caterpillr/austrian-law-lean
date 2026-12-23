@@ -1,8 +1,40 @@
 import AustrianLawLean.FinStrG.Eingangsabgaben
 
 /-!
-KOPF
+# Tabakmonopol: verbotene Herstellung, Eingriff und Monopolhehlerei (§§ 43 bis 46 FinStrG)
+
+Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 43 `NOR40264218`, § 44 `NOR40123231`, § 45 `NOR40216017`, § 46 `NOR40216018`; ab 1. Jänner 2027 § 43 `NOR40279949`, § 44 `NOR40279950`, § 46 `NOR40279951`. Der Rückfall (§ 47) steht in `Qualifikation`.
+
+* **§ 43 Abs 1:** Strafbar ist, wer „vorsätzlich ohne die nach dem TabStG 2022 erforderliche Bewilligung gewerblich im Steuergebiet Tabakwaren herstellt“. **Abs 2:** ebenso, wer dafür Räume, Geräte, Rohstoffe oder Verpackungen, „die nach ihrer besonderen Beschaffenheit dazu bestimmt sind“, „errichtet, anfertigt, von einem anderen übernimmt, sich oder einem anderen verschafft, einem anderen überlässt oder sonst besitzt“. **Abs 4:** „Wer die im Abs. 1 bezeichnete Tat fahrlässig begeht, ist mit Geldstrafe bis zu 50 000 Euro zu bestrafen.“
+* **§ 44 Abs 1:** Strafbar ist, wer „zu seinem oder eines anderen Vorteil vorsätzlich die in den Vorschriften über das Tabakmonopol enthaltenen Gebote oder Verbote hinsichtlich des Handels mit Monopolgegenständen verletzt; hievon ausgenommen ist der Handel mit Tabakerzeugnissen, für die Tabaksteuer entrichtet wurde oder die von der Tabaksteuer befreit sind“.
+* **§ 44 Abs 2:** „Die Bemessungsgrundlage ist für Monopolgegenstände, für die ein Kleinverkaufspreis festgesetzt ist, nach diesem, für andere Monopolgegenstände nach dem Kleinverkaufspreis der nach Beschaffenheit und Qualität am nächsten kommenden Monopolgegenstände und, wenn ein solcher Vergleich nicht möglich ist, nach dem gemeinen Wert zu berechnen.“
+* **§ 45 Abs 2:** „Der grob fahrlässige Eingriff in Monopolrechte wird mit einer Geldstrafe bis zur Hälfte der Bemessungsgrundlage nach § 44 Abs. 2 geahndet.“
+* **§ 46 Abs 4:** „Die Monopolhehlerei ist ohne Rücksicht darauf strafbar, ob der Eingriff in Monopolrechte geahndet werden kann.“
+
+Früher: Bis 22. Juli 2019 war bei §§ 45 und 46 Abs 3 jede Fahrlässigkeit strafbar (`NOR40123232`, `NOR40144877`). § 43 gilt seit 2011 (bis 19. Juli 2024 `NOR40123245`, mit Verweis auf das Tabaksteuergesetz 1995). Vor 2011 waren mehr Monopole geschützt (§ 44 `NOR12055228`): `offen`.
+
+## Rechtsprechung
+
+Abfragen am 23. Dezember 2026 nach Norm: § 43 (VwGH 0 Treffer), § 44 (Justiz 16, VwGH 7), § 45 (VwGH 0), § 46 (Justiz 4, VwGH 3). Das Bundesfinanzgericht ist nicht durchsucht.
+
+* **OGH RS0119558:** Seit 2002 enthält das Tabakmonopolgesetz weder ein Ausfuhrverbot noch das Verbot, Tabakerzeugnisse zu gewerblichen Zwecken in den freien Verkehr überzuführen. Ob die Einfuhr allein § 44 erfüllt, richtet sich danach.
+* **OGH RS0120331:** Übergibt der Schmuggler die Ware einem Dritten zum Verkauf, kann das Handel nach § 44 sein. Der erste Übernehmer ist dann nicht Hehler, sondern kommt als Beteiligter am Eingriff in Betracht; Folgeübernehmer können Hehler sein.
+* **OGH RS0086515:** Abgabenhehlerei und Monopolhehlerei können zugleich vorliegen.
+
+## Befunde
+
+* **Hehler und Händler zahlen dasselbe:** höchstens den Kleinverkaufspreis, bei grober Fahrlässigkeit die Hälfte, nie Freiheitsstrafe (`monopol_strafen`, `bemessungsgrundlage_beispiel`). Die Strafe wegen Schmuggels oder Abgabenhehlerei kommt dazu.
+* **Verbotene Herstellung ist auch leicht fahrlässig strafbar** (`tabakherstellung_faelle`), anders als die übrigen Monopolvergehen.
+* **Lücke ab 2027 bei tabakverwandten Produkten** (`produktErfasst`): Überschrift und Strafsatz des § 43 nennen sie, die Tathandlung in Abs 1 lautet aber weiter „Tabakwaren herstellt“. Das spricht gegen die Strafbarkeit, der übrige Text dafür; Rechtsprechung kann es dazu noch nicht geben. Ergebnis `offen`.
+
+## Nicht modelliert
+
+* Welche Gebote und Verbote das Tabakmonopolgesetz enthält, was Tabakwaren sind und wann Tabaksteuer entrichtet ist: Eingaben. Verfall: `Verfallsdrohung`.
+
+Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 43, 44, 45, 46 FinStrG (verbotene Herstellung von Tabakwaren, Eingriff in Monopolrechte, Bemessungsgrundlage, Monopolhehlerei), OGH RS0119558, RS0120331, RS0086515 | `tabakherstellung_faelle`, `eingriff_faelle`, `bemessungsgrundlage_beispiel`, `monopolhehlerei_faelle`, `monopol_strafen`
 
 namespace AustrianLawLean.FinStrG.Monopol
 

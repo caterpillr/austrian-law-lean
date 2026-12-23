@@ -2,8 +2,51 @@ import AustrianLawLean.FinStrG.Geltung
 import AustrianLawLean.FinStrG.Strafrahmen
 
 /-!
-KOPF
+# Schmuggel, Zollhinterziehung und Abgabenhehlerei (§§ 35, 36, 37 FinStrG)
+
+Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 35 `NOR40264217`, ab 1. Jänner 2027 `NOR40279948`; § 36 `NOR40173951`, § 37 `NOR40216015`.
+
+* **§ 35 Abs 1:** Schmuggel begeht, wer „a) eingangsabgabepflichtige Waren vorsätzlich vorschriftswidrig in das Zollgebiet der Union verbringt oder der zollamtlichen Überwachung entzieht oder b) ausgangsabgabepflichtige Waren vorsätzlich vorschriftswidrig aus dem Zollgebiet der Union verbringt.“
+* **§ 35 Abs 2:** Hinterziehung begeht, wer, „ohne den Tatbestand des Abs. 1 zu erfüllen, vorsätzlich unter Verletzung einer zollrechtlichen Anzeige-, Offenlegungs- oder Wahrheitspflicht eine Verkürzung von Eingangs- oder Ausgangsabgaben bewirkt.“ Ab 1. Jänner 2027 auch, wer auf diese Weise „§ 26 Abs. 3 Z 2 des Umsatzsteuergesetzes 1994 zu Unrecht in Anspruch nimmt“.
+* **§ 35 Abs 3:** ebenso, wer die Verkürzung „dadurch bewirkt, daß er eingangs- oder ausgangsabgabepflichtige Waren vorschriftswidrig im Zollgebiet der Union befördert, veredelt, lagert, vorübergehend verwahrt, verwendet oder verwertet, und es unterläßt, dies dem Zollamt vorher anzuzeigen“.
+* **§ 35 Abs 4:** „Der Geldstrafe ist an Stelle des Regelzollsatzes der Präferenzzollsatz zugrunde zu legen, wenn der Beschuldigte nachweist, daß die Voraussetzungen für dessen Inanspruchnahme gegeben waren. Neben der Geldstrafe ist nach Maßgabe des § 15 auf Freiheitsstrafe bis zu zwei Jahren, übersteigt der strafbestimmende Wertbetrag 100 000 Euro, auf Freiheitsstrafe bis zu vier Jahren zu erkennen.“
+* **§ 35 Abs 5:** Umsatz- und Verbrauchsteuern zählen mit den Beträgen, „die bei Entstehung der Steuerschuld im Inland anzusetzen wären, es sei denn, der Beschuldigte weist deren Höhe durch einen rechtskräftigen Bescheid des zur Abgabenerhebung zuständigen anderen Mitgliedstaates der Europäischen Union nach. In den Fällen des Abs. 1 gelten die Eingangsabgaben für Zwecke der Berechnung des strafbestimmenden Wertbetrages jedenfalls als im Inland entstanden.“
+* **§ 36 Abs 1 und 2:** Verzollungsumgehung und grob fahrlässige Verkürzung begeht, wer die Taten des § 35 „grob fahrlässig begeht“.
+* **§ 37 Abs 1:** Abgabenhehlerei begeht, wer vorsätzlich „a) eine Sache oder Erzeugnisse aus einer Sache, hinsichtlich welcher ein Schmuggel, eine Verzollungsumgehung, eine Verkürzung von Verbrauchsteuern oder von Eingangs- oder Ausgangsabgaben begangen wurde, kauft, zum Pfand nimmt oder sonst an sich bringt, verheimlicht oder verhandelt“ oder b) den Täter „nach der Tat dabei unterstützt“.
+* **§ 37 Abs 5:** „Die Abgabenhehlerei ist auch dann strafbar, wenn die Person, die den Schmuggel, die Verzollungsumgehung oder die Verkürzung von Verbrauchsteuern oder von Eingangs- oder Ausgangsabgaben begangen hat, nicht bestraft werden kann.“
+
+Früher: §§ 35 und 36 sind ab 1. Mai 2016 umgesetzt (`NOR40178604`, `NOR40216014`); davor lautete § 35 Abs 1 und 3 anders (`NOR40123220`): `offen`. Abs 5 gibt es seit 2011, den Satz zum Schmuggel seit 20. Juli 2024. § 37 ist ab 2011 umgesetzt; bis 22. Juli 2019 war
+jede Fahrlässigkeit strafbar (`NOR40123222`).
+
+## Rechtsprechung
+
+Abfragen am 23. Dezember 2026 nach Norm: § 35 (Justiz 172, VwGH 227 Treffer, je die ersten fünfzig Rechtssätze gelesen), § 36 (VwGH 29, die ersten zwanzig), § 37 (Justiz 46, alle; VwGH 72, die ersten fünfzig). Das Bundesfinanzgericht ist nicht durchsucht.
+
+* **OGH RS0132859:** Eine Abgabenverkürzung ist »nicht Tatbestandsmerkmal des Schmuggels. Dieser ist daher mit Vornahme der tatbildlichen Tätigkeit vollendet.«
+* **OGH RS0107296:** § 35 Abs 2 ist »kraft ausdrücklicher Subsidiarität ein Auffangdelikt«; er kommt in Betracht, wenn die Ware nach Art und Menge richtig erklärt wird, »aber hinsichtlich des Wertes falsche Angaben gemacht werden«.
+* **OGH RS0107587:** »Innerhalb des Zollgebietes der Gemeinschaften kann kein Schmuggel begangen werden.«
+* **OGH RS0129423:** Lässt sich die Route in einen anderen Mitgliedstaat zurückverfolgen, zählen auch die dort zu erhebende Einfuhrumsatzsteuer und Tabaksteuer zum Wertbetrag. Das Urteil betrifft die Fassung vor 2024.
+* **OGH RS0133124:** Bei Abs 2 tritt der Erfolg im Fall der Nichtfestsetzung mit der Entstehung der Schuld ein, bei zu niedriger Festsetzung mit der Zustellung des Bescheids.
+* **VwGH 87/16/0090:** Die Hehlerei braucht eine vollendete Vortat aus der erschöpfenden Aufzählung, mit allen Tatbestandsmerkmalen. **VwGH 92/16/0064:** »Verkürzung« meint auch die fahrlässige. **VwGH 93/16/0193:** Auch Schuldausschließungsgründe beim Vortäter helfen dem Hehler nicht.
+* **OGH RS0086489:** Hehler kann nur sein, wer nicht selbst an der Vortat beteiligt war.
+* **VwGH 89/16/0091:** Bedingter Vorsatz über die Herkunft genügt; den Vortäter muss der Hehler nicht kennen. **VwGH 91/16/0118:** Wer die Sache gutgläubig und unbedenklich erworben hat und später von der Herkunft erfährt, ist nicht schon wegen des bloßen Behaltens Hehler, wohl aber, wenn er sie dann verheimlicht.
+
+## Befunde
+
+* **Schmuggel braucht keinen Schaden** (`schmuggel_ohne_verkuerzung`). Bei der Zollhinterziehung ist die Verkürzung dagegen Voraussetzung.
+* **Ab 2027 genügt die missbrauchte Einfuhrumsatzsteuer** (`zollvergehen_grenztage`): Wer die Einfuhrumsatzsteuer zu Unrecht über das Finanzamt laufen lässt und dabei eine Zollpflicht verletzt, begeht eine Hinterziehung, auch wenn keine Verkürzung bewirkt ist.
+* **Beim Schmuggel ist der Nachweis der ausländischen Steuer seit 2024 zweifelhaft** (`wertbetrag_eingangsabgaben`): Abs 5 Satz 2 lässt die Abgaben „jedenfalls als im Inland entstanden“ gelten. Ob der Bescheid nach Satz 1 dann noch hilft, sagt das Gesetz nicht; das Ergebnis ist `none`.
+
+## Nicht modelliert
+
+* Welche Ware abgabepflichtig ist, was vorschriftswidrig oder eine Entziehung ist und wie hoch die Abgaben sind: Das bestimmen der Zollkodex der Union und die Steuergesetze.
+* Der Wertbetrag des neuen Falls ab 2027 (Abs 2 lit b): Abs 4 stellt weiter auf den „Verkürzungsbetrag“ ab, ohne ihn für diesen Fall zu bestimmen.
+* Versuch und Vollendung an der Zollstelle (`Versuch`), die Zuständigkeit (`Zustaendigkeit`), der Verfall (`Verfallsdrohung`).
+
+Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 35, 36, 37 FinStrG (Schmuggel, Zollhinterziehung, Verzollungsumgehung, Abgabenhehlerei, Wertbetrag), OGH RS0132859, RS0107296, RS0129423, RS0086489, VwGH 87/16/0090, 92/16/0064, 93/16/0193 | `zollvergehen_faelle`, `zollvergehen_grenztage`, `schmuggel_ohne_verkuerzung`, `hehlerei_faelle`
 
 namespace AustrianLawLean.FinStrG.Eingangsabgaben
 

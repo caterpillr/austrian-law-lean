@@ -4,8 +4,48 @@ import AustrianLawLean.FinStrG.Schenkungsmeldung
 import AustrianLawLean.FinStrG.Strafrahmen
 
 /-!
-KOPF
+# Gefährdungstaten und Finanzordnungswidrigkeiten (§§ 48 bis 52 FinStrG)
+
+Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 48 `NOR40093322`, § 48a `NOR40093323`, § 48b `NOR40240462`, § 49 `NOR40123233`, § 49a `NOR40123234`, § 49b `NOR40185974`, § 49c `NOR40218699`, § 49d `NOR40218700`, § 49e `NOR40254687`, § 50 `NOR40093325`, § 51 `NOR40173953`, § 51a `NOR40273561`, § 51b `NOR40264221`, § 52 `NOR40093327`.
+
+* **§ 48 Abs 2:** „deren Höchstmaß bei vorsätzlicher Begehung 20 000 Euro, bei fahrlässiger Begehung 5 000 Euro beträgt“; **§ 48a Abs 2:** 40 000 und 4 000 Euro; **§ 48b Abs 2:** 100 000 und 10 000 Euro.
+* **§ 49a Abs 3:** Strafbar ist, wer, „ohne hiedurch den Tatbestand eines mit strengerer Strafe bedrohten Finanzvergehens zu erfüllen, es vorsätzlich unterlässt, eine dem § 109b EStG 1988 entsprechende Mitteilung zu erstatten“; bis „zu 10 % des mitzuteilenden Betrages, höchstens jedoch bis zu 20 000 Euro“.
+* **§ 49b Abs 2:** „Wer die Tat nach Abs. 1 grob fahrlässig begeht, ist mit Geldstrafe bis zu 25 000 Euro zu bestrafen. Die fahrlässige Übermittlung unrichtiger Daten ist nach dieser Bestimmung nicht strafbar.“ **Abs 3** (ebenso § 49c Abs 4): „§ 29 ist nicht anzuwenden.“
+* **§ 49e Abs 4:** Bei Abs 1 Z 2 und 3 „tritt Straffreiheit einer Selbstanzeige unbeschadet der in § 29 Abs. 3 genannten Gründe auch dann nicht mehr ein, wenn eine solche erst mehr als ein Jahr ab dem Ende der Frist in § 18a Abs. 8 Z 2 oder 3 des Umsatzsteuergesetzes 1994 erstattet wird“.
+* **§ 50 Abs 1:** Strafbar ist, wer „vorsätzlich unter Verletzung der abgabenrechtlichen Offenlegungs- oder Wahrheitspflicht für die Entrichtung von Abgabenschuldigkeiten ungerechtfertigt Zahlungserleichterungen erwirkt“.
+* **§ 51 Abs 1:** gilt nur, „ohne hiedurch den Tatbestand eines anderen Finanzvergehens zu erfüllen“; **§ 51a Abs 1:** „ohne hiedurch den Tatbestand eines anderen Finanzvergehens mit Ausnahme eines solchen nach § 51 zu erfüllen“.
+* **§ 51b Abs 1:** Strafbar ist, wer „mit dem Vorsatz, einen Geschäftsvorgang vorzutäuschen oder dessen wahren Gehalt zu verschleiern, für abgaben- oder monopolrechtlich zu führende Bücher oder Aufzeichnungen Belege verfälscht, falsche oder unrichtige Belege herstellt oder verfälschte, falsche oder unrichtige Belege verwendet“.
+* **§ 52 Abs 2:** „Die selbstverschuldete Berauschung wird mit einer Geldstrafe bis zu 2 000 Euro geahndet; die Geldstrafe darf jedoch nicht höher bemessen werden, als sie das Gesetz für das im Rausch begangene Finanzvergehen androht.“
+
+Früher: Die Beginntage stehen in `fassungAb`. § 51a ohne den Zusatz zu § 51: bis 31. Dezember 2025 (`NOR40173955`). § 51 vor 2016 `NOR40143685`, vor 15. Dezember 2012 `NOR40093326`. Frühere Beträge zu § 48b: `FruehereStrafen`.
+
+## Rechtsprechung
+
+Abfragen am 23. Dezember 2026 nach Norm: § 48 (VwGH 8 Treffer), §§ 48a, 48b, 49a, 49b (VwGH je 0), § 49 (Justiz 4, VwGH 87, die ersten fünfzig gelesen), § 50 (VwGH 2), § 51 (Justiz 2, VwGH 28). § 51a (VwGH 0), § 52 (VwGH 0, Justiz 4); VfGH zu §§ 49 und 51 (2 und 1, zum Verfahren); Suchworte »FinStrG UND Barmittel« (VwGH 0). Das Bundesfinanzgericht ist nicht durchsucht.
+
+* **VwGH 94/16/0230:** § 48 ist ein »Gefährdungsdelikt«, die Strafe »nicht vom Nachweis eines Schmuggels oder einer Verkürzung von Eingangsabgaben abhängig«.
+* **VwGH 2011/16/0080** (ständige Rechtsprechung): Bei § 49 Abs 1 lit a muss sich der Vorsatz nur auf die Versäumung des Zahlungstermins beziehen. Die Bekanntgabe der Höhe ist ein »Strafausschließungsgrund«; warum sie unterblieb, ist gleichgültig. **VwGH 2007/15/0165:** Zahlungsschwierigkeiten schließen den Vorsatz nicht aus.
+* **VwGH 2003/17/0249:** Zur Hinterziehung (§ 33) wird die Nichtzahlung erst durch eine zusätzliche Verletzung der Anzeige-, Offenlegungs- oder Wahrheitspflicht. **VwGH 2002/13/0222:** Liegt § 33 Abs 2 lit a vor, geht § 49 Abs 1 lit a darin auf.
+* **VwGH 2006/15/0308:** Wer vorsätzlich keine Steuererklärung abgibt, begeht als erfasster Steuerpflichtiger die Ordnungswidrigkeit nach § 51 Abs 1 lit a. **OGH RS0052748:** ebenso, solange keine Abgabe verkürzt ist.
+* **OGH RS0086783** und **RS0086784:** Volle Berauschung nach § 52 liegt nicht schon beim Wegfall von Hemmungen vor, sondern erst, wenn dem Täter die Einsichts- oder die Steuerungsfähigkeit fehlt.
+* **VwGH 2011/16/0073:** Das Lohnkonto gehört zu den Aufzeichnungen nach § 51 Abs 1 lit c.
+
+## Befunde
+
+* **Die Lücke bei der manipulierten Kasse ist seit 2026 geschlossen** (`programm_und_buchfuehrung`): Bis dahin traten §§ 51 und 51a wörtlich beide zurück, wenn der andere erfüllt war.
+* **Bargeld an der Grenze:** Wer es aus einfacher Unachtsamkeit nicht anmeldet, dem drohen bis 10 000 Euro; bei den Meldepflichten der §§ 49b bis 49e bleibt leichte Fahrlässigkeit straflos (`hoechststrafen_je_verstoss`).
+* **Keine Selbstanzeige beim länderbezogenen Bericht und bei gemeldeten Steuergestaltungen**; bei der Schenkungsmeldung und bei Zahlungsdienstleistern nur ein Jahr lang (`selbstanzeige_ordnungswidrigkeiten`).
+
+## Nicht modelliert
+
+* Ob eine Pflicht verletzt ist: Das bestimmen BAO, EStG, UStG, VPDG, EU-MPfG und Zollrecht. § 49 Abs 1 lit a prüft `Tatbestand.finanzordnungswidrigkeit49`, § 49a Abs 1 `Schenkungsmeldung.beurteile`; dort bleiben die Fristfragen offen, die dort stehen (Issue #41).
+* Dass § 49 hinter § 33 zurücktritt (VwGH 2002/13/0222), und das Verhältnis des § 51b zu §§ 33 und 39: Beides steht nicht im Text; `nachrangig` gibt nur die ausdrücklichen Regeln wieder.
+* Gerichtlich strafbare Taten im Rausch und die Grenze zwischen Rausch und verminderter Zurechnungsfähigkeit (`Schuld`).
+
+Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 48, 48a, 48b, 49, 49a, 49b, 49c, 49d, 49e, 50, 51, 51a, 51b, 52 FinStrG (Gefährdungstaten, Finanzordnungswidrigkeiten, Nachrang, Selbstanzeige, Berauschung), VwGH 94/16/0230, 2011/16/0080, 2003/17/0249, 2006/15/0308, OGH RS0052748 | `hoechststrafen_je_verstoss`, `nachrang_faelle`, `programm_und_buchfuehrung`, `selbstanzeige_ordnungswidrigkeiten`, `rausch_nie_strenger`
 
 namespace AustrianLawLean.FinStrG.Ordnungswidrigkeiten
 

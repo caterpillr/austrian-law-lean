@@ -2,10 +2,10 @@ import AustrianLawLean.VbVG.Verantwortlichkeit
 import AustrianLawLean.FinStrG.Strafrahmen
 
 /-!
-# Verbandsverantwortlichkeit bei Finanzvergehen (§ 28a FinStrG, § 39 Abs 3 FinStrG, §§ 1 bis 3 VbVG)
+# Verbandsverantwortlichkeit bei Finanzvergehen (§§ 28a, 38a Abs 2, 39 Abs 3, 40 Abs 2 FinStrG, §§ 1 bis 3 VbVG)
 
 Fassung: RIS, geltende Fassung am 5. Dezember 2026, CC BY 4.0. FinStrG § 28a (`NOR40123215`), § 39
-(`NOR40216016`), § 53 (`NOR40273562`). Die Voraussetzungen der Verantwortlichkeit liegen im Modul
+(`NOR40216016`), § 38a (`NOR40143682`), § 40 (`NOR40216026`), § 53 (`NOR40273562`). Die Voraussetzungen der Verantwortlichkeit liegen im Modul
 `VbVG/Verantwortlichkeit.lean` (VbVG §§ 1 bis 3), dessen Ergebnis `finanzvergehenNachFinStrG` hierher verweist.
 
 Zitate:
@@ -23,6 +23,8 @@ Zitate:
 * **§ 39 Abs 3 FinStrG** (Verbände): „Verbände sind mit einer Verbandsgeldbuße bis zu fünf Millionen Euro zu
   bestrafen.“ (lit a) und „Verbände sind mit einer Verbandsgeldbuße bis zu acht Millionen Euro zu bestrafen.“
   (lit b, Wertbetrag über 500 000 Euro).
+* **§ 38a Abs 2 lit a FinStrG:** „Verbände sind mit einer Verbandsgeldbuße bis zum Dreifachen des strafbestimmenden Wertbetrages zu bestrafen“.
+* **§ 40 Abs 2 FinStrG:** „Verbände sind mit einer Verbandsgeldbuße bis zu acht Millionen Euro zu bestrafen.“
 * **§ 53 Abs 4a FinStrG:** „Die Zuständigkeit des Gerichts nach den Abs. 1, 1a, 2 oder 3 zur Ahndung von
   Finanzvergehen des Täters begründet auch dessen Zuständigkeit zur Ahndung der Verantwortlichkeit von
   Verbänden für diese Finanzvergehen.“
@@ -87,7 +89,7 @@ Verkürzungsbetrag (OGH RS0134460).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 28a, § 39 Abs 3 FinStrG, §§ 2, 3 VbVG, OGH RS0134460, RS0134213, VwGH Ra 2024/13/0008 | `uebergabe_an_finstrg`, `behoerde_nie_ueber_geldstrafe`, `gericht_hoechstens_anderthalbfach`, `anderthalbfach_nie_milder`, `verantwortlichW` (Sicht ohne Grund), `folge_geldbusse_gdw`
+-- Modultabelle: §§ 28a, 38a Abs 2, 39 Abs 3, 40 Abs 2 FinStrG, §§ 2, 3 VbVG, OGH RS0134460, RS0134213, VwGH Ra 2024/13/0008 | `uebergabe_an_finstrg`, `behoerde_nie_ueber_geldstrafe`, `gericht_hoechstens_anderthalbfach`, `anderthalbfach_nie_milder`, `verantwortlichW` (Sicht ohne Grund), `folge_geldbusse_gdw`
 
 namespace AustrianLawLean.FinStrG.Verband
 

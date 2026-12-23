@@ -3,8 +3,50 @@ import AustrianLawLean.FinStrG.Strafrahmen
 import AustrianLawLean.Grundlagen.Lebensalter
 
 /-!
-KOPF
+# Bande, Abgabenbetrug, Umsatzsteuerbetrug und Rückfall (§§ 38a, 39, 40, 41, 47 FinStrG)
+
+Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 38a `NOR40143682`, § 39 `NOR40216016`, § 40 `NOR40216026`, § 41 `NOR12057368`, § 47 `NOR40178606`. § 38 (gewerbsmäßige Begehung) ist seit 23. Juli 2019 aufgehoben: `FruehereStrafen`.
+
+* **§ 38a Abs 1:** Strenger bestraft wird, wer, „ohne den Tatbestand des § 39 zu erfüllen, a) die Abgabenhinterziehung, den Schmuggel, die Hinterziehung von Eingangs- oder Ausgangsabgaben oder die Abgabenhehlerei nach § 37 Abs. 1 als Mitglied einer Bande von mindestens drei Personen, die sich zur Tatbegehung verbunden haben, unter Mitwirkung (§ 11) eines anderen Bandenmitglieds begeht; b) einen Schmuggel begeht, bei dem er oder mit seinem Wissen ein anderer an der Tat Beteiligter eine Waffe oder ein anderes Mittel bei sich führt, wobei es ihm darauf ankommt, damit den Widerstand einer Person zu überwinden oder zu verhindern“.
+* **§ 38a Abs 3:** „Die Strafdrohung gilt nur für diejenigen Beteiligten, deren Vorsatz die im Abs. 1 bezeichneten erschwerenden Umstände umfasst.“
+* **§ 39 Abs 1:** Abgabenbetrug begeht, wer „ausschließlich durch das Gericht zu ahndende“ Hinterziehungen, Schmuggel oder Hehlereien „a) unter Verwendung falscher oder verfälschter Urkunden, falscher oder verfälschter Daten oder anderer solcher Beweismittel mit Ausnahme unrichtiger nach abgaben-, monopol- oder zollrechtlichen Vorschriften zu erstellenden Abgabenerklärungen, Anmeldungen, Anzeigen, Aufzeichnungen und Gewinnermittlungen oder b) unter Verwendung von Scheingeschäften oder anderen Scheinhandlungen (§ 23 BAO)“ oder c) mit Büchern begeht, die durch ein Programm „beeinflusst wurden“.
+* **§ 39 Abs 2:** ebenso, wer „Vorsteuerbeträge geltend macht, denen keine Lieferungen oder sonstigen Leistungen zugrunde liegen, um dadurch eine Abgabenverkürzung zu bewirken“.
+* **§ 40 Abs 1:** Umsatzsteuerbetrug begeht, wer „vorsätzlich ein grenzüberschreitendes Betrugssystem, in welchem Lieferungen oder sonstige Leistungen ganz oder zum Teil ausgeführt oder vorgetäuscht werden, schafft oder sich daran beteiligt“, auf einem von drei Wegen, „und der Einnahmenausfall an Umsatzsteuer im Gemeinschaftsgebiet (§ 1 Abs. 3 Umsatzsteuergesetz 1994) insgesamt mindestens zehn Millionen Euro beträgt“.
+* **§ 41 Abs 1:** „Ist der Täter schon zweimal wegen eines der in den §§ 33, 35 oder 37 Abs. 1 bezeichneten Finanzvergehen bestraft worden und wurden die Strafen wenigstens zum Teil, wenn auch nur durch Anrechnung einer Vorhaft, vollzogen, so kann, wenn er nach Vollendung des neunzehnten Lebensjahres neuerlich ein solches Finanzvergehen begeht, das Höchstmaß der angedrohten Freiheitsstrafe, bei Finanzvergehen, für deren Verfolgung die Finanzstrafbehörde zuständig ist, das der angedrohten Geldstrafe um die Hälfte überschritten werden.“
+* **§ 41 Abs 2** (ebenso § 47 Abs 2): „Eine frühere Strafe bleibt außer Betracht, wenn seit ihrem Vollzug bis zur folgenden Tat mehr als fünf Jahre vergangen sind. In diese Frist werden Zeiten, in denen der Bestrafte auf behördliche Anordnung angehalten worden ist, nicht eingerechnet.“
+* **§ 47 Abs 1:** dasselbe für §§ 44 und 46 Abs 1; überschritten werden kann „das Höchstmaß der angedrohten Geldstrafe“.
+
+Früher: Die Bande zählt bei der Abgabenhehlerei erst seit 15. Dezember 2012 (davor `NOR40123225`), das Manipulationsprogramm seit 2016 (davor `NOR40143683`). Vor 2011 stand die Bande in § 38 (`NOR40068103`): `offen`.
+
+## Rechtsprechung
+
+Abfragen am 23. Dezember 2026 nach Norm: § 38 (Justiz 55 Treffer, die ersten zwanzig Rechtssätze gelesen), § 38a (Justiz 0), § 39 (Justiz 12), § 40 (Justiz 2, beide zur alten Fassung), § 41 (Justiz 7, VwGH 0), § 47 (VwGH 0); Volltext mit den Suchworten »FinStrG UND Bande UND Schmuggel« (Justiz 3) und »FinStrG UND Umsatzsteuerbetrug UND grenzüberschreitend« (Justiz 0). Das Bundesfinanzgericht ist nicht durchsucht.
+
+* **OGH RS0130035:** Mehrere gleichartige Taten werden beim Abgabenbetrug zusammengezählt, aber »ausschließlich solche Finanzvergehen […], die unter Einsatz einer qualifizierenden Tatmodalität begangen worden sind« (`betrugsbetragCent`).
+* **OGH RS0134425:** Ist Abs 1 erfüllt, verdrängt er Abs 2. **OGH RS0131592:** Ein Scheingeschäft liegt vor, wenn die Parteien schon beim Abschluss einig sind, »dass das offen geschlossene Geschäft nicht oder nicht so gelten soll, wie die Erklärungen lauten«.
+* **OGH RS0130536:** Wer Einkünfte verschweigt und eine falsche Urkunde bereithält, um sie auf Verlangen vorzulegen, »verwendet ein falsches Beweismittel«.
+* **OGH RS0133991:** Treffen § 39 und § 33 zusammen, ist neben der Freiheitsstrafe eine Geldstrafe zu verhängen.
+* **OGH RS0086954** (zu § 38 alter Fassung): Ein Bandenmitglied muss an der Tat in einer der Formen des § 11 mitwirken; beim sonstigen Beitrag muss es nicht anwesend sein.
+* **OGH RS0086724** und **RS0086982** (zu § 38 alter Fassung): Eine Bande ist auf eine Mehrzahl von Taten angelegt; nicht alle Mitglieder müssen unmittelbare Täter sein. Ob das auch für die Worte „zur Tatbegehung verbunden“ in § 38a gilt, ist nicht entschieden; die Zahl der Verbundenen ist
+  eine Eingabe.
+* **OGH RS0086279:** Auch Vorstrafen der Finanzstrafbehörde begründen den Rückfall. **OGH RS0076118:** »Getilgte Vorstrafen können nie rückfallsbegründend sein.« **OGH RS0085984:** Strafen im Verhältnis des § 21 Abs 3 »gelten als eine einzige«.
+
+## Befunde
+
+* **Eine falsche Steuererklärung allein ist nie Abgabenbetrug** (`abgabenbetrug_faelle`), auch nicht bei Millionenbeträgen. Es braucht falsche Belege, Scheingeschäfte, ein Manipulationsprogramm oder erfundene Vorsteuer.
+* **Unter der Gerichtsgrenze gibt es keinen Abgabenbetrug:** Derselbe gefälschte Beleg bei 80 000 Euro bleibt einfache Hinterziehung (`abgabenbetrug_faelle`).
+* **Bei der Bande ist die Geldstrafe vor Gericht gedeckelt** (`bande_geldstrafe`): höchstens 1,5 Millionen Euro, bei der Finanzstrafbehörde das Dreifache des Betrags.
+
+## Nicht modelliert
+
+* Ob die Beteiligten eine Bande sind, ob ein Beweismittel falsch ist, ob ein Betrugssystem besteht: Eingaben. Bei § 40 gilt die Schwelle von zehn Millionen Euro hier für alle drei Wege; der Satzbau lässt auch die Lesart zu, dass sie nur zu lit c gehört.
+* Ob eine frühere Bestrafung nach §§ 38a oder 39 zu den „in den §§ 33, 35 oder 37 Abs. 1 bezeichneten Finanzvergehen“ zählt: Eingabe `einschlaegig`. Die Tageszählung der Fünfjahresfrist gilt ab 1. Jänner 2000.
+* Ob von der Schärfung Gebrauch gemacht wird („kann“), und wie sie sich zum Zehntel des § 23 Abs 4 verhält.
+
+Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 38a, 39, 40, 41, 47 FinStrG (Bande, Waffe, Abgabenbetrug, Umsatzsteuerbetrug, Rückfall), OGH RS0130035, RS0134425, RS0130536, RS0086279, RS0076118, RS0085984 | `abgabenbetrug_faelle`, `strafrahmen_rangfolge`, `betrugsbetrag_beispiel`, `umsatzsteuerbetrug_faelle`, `rueckfall_grenzen`
 
 namespace AustrianLawLean.FinStrG.Qualifikation
 

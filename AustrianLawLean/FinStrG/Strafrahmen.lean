@@ -2,11 +2,16 @@ import AustrianLawLean.FinStrG.Tatbestand
 import AustrianLawLean.FinStrG.Zustaendigkeit
 
 /-!
-# Strafrahmen (§§ 15, 16, 21, 23, 33 Abs 5, 34 Abs 3, 39, 49, 51 FinStrG)
+# Strafrahmen (§§ 15, 16, 21, 23, 33 bis 51b FinStrG)
+
+Heutiger Strafrahmen aller Finanzvergehen des besonderen Teils. Die Tatbestände prüfen `Tatbestand`, `Eingangsabgaben`, `Qualifikation`, `Monopol` und `Ordnungswidrigkeiten`, frühere Drohungen `FruehereStrafen`.
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. FinStrG § 15 (`NOR40123208`), § 16
 (`NOR40093319`), § 21 (`NOR40123210`), § 23 (`NOR40216012`), § 33 (`NOR40273559`), § 34 (`NOR40273560`),
-§ 39 (`NOR40216016`), § 49 (`NOR40123233`), § 51 (`NOR40173953`).
+§ 35 (`NOR40264217`), § 36 (`NOR40173951`), § 37 (`NOR40216015`), § 38a (`NOR40143682`), § 39 (`NOR40216016`), § 40 (`NOR40216026`),
+§ 43 (`NOR40264218`), § 44 (`NOR40123231`), § 45 (`NOR40216017`), § 46 (`NOR40216018`), § 48 (`NOR40093322`), § 48a (`NOR40093323`),
+§ 48b (`NOR40240462`), § 49 (`NOR40123233`), § 49a (`NOR40123234`), § 49b (`NOR40185974`), § 49c (`NOR40218699`), § 49d (`NOR40218700`),
+§ 49e (`NOR40254687`), § 50 (`NOR40093325`), § 51 (`NOR40173953`), § 51a (`NOR40273561`), § 51b (`NOR40264221`).
 
 Zitate:
 * **§ 33 Abs 5 FinStrG:** „Die Abgabenhinterziehung wird mit einer Geldstrafe bis zum Zweifachen des für den
@@ -30,6 +35,12 @@ Zitate:
   gemachten Abgabengutschrift beträgt.“
 * **§ 51 Abs 2 FinStrG:** „Die Finanzordnungswidrigkeit wird mit einer Geldstrafe bis zu 5 000 Euro
   geahndet.“
+* **§ 38a Abs 2 FinStrG:** „a) ausschließlich dem Gericht vorbehalten, ist auf Freiheitsstrafe bis zu fünf Jahren zu erkennen. Neben einer
+  Freiheitsstrafe von bis zu vier Jahren kann eine Geldstrafe bis zu 1,5 Millionen Euro verhängt werden.“ und „b) nicht dem Gericht vorbehalten,
+  ist auf Geldstrafe bis zum Dreifachen des Betrages, nach dem sich sonst die Strafdrohung richtet, zu erkennen. Daneben ist nach Maßgabe des
+  § 15 auf Freiheitsstrafe bis zu drei Monaten zu erkennen.“
+* **§ 40 Abs 2 FinStrG:** „Der grenzüberschreitende Umsatzsteuerbetrug ist mit Freiheitsstrafe von einem bis zu zehn Jahren zu ahnden.“
+* Die übrigen Beträge stehen in den Modulen der Tatbestände.
 * **§ 15 Abs 1 bis 3 FinStrG:** „Die Freiheitsstrafe beträgt mindestens einen Tag. Über Jugendliche (§ 7 Abs.
   3) darf eine Freiheitsstrafe nicht verhängt werden.“ „Bei Finanzvergehen, die nicht mit einer zwingend zu
   verhängenden Freiheitsstrafe bedroht sind, darf auf eine solche nur erkannt werden, wenn es ihrer bedarf,
@@ -85,7 +96,8 @@ bei Vwgh und Justiz). Für den Strafrahmen wird nur Wortlaut umgesetzt.
   Immer Freiheitsstrafe; die Geldstrafe kann nur neben einer Freiheitsstrafe bis vier Jahre (ab 500 000 Euro bis acht
   Jahre) verhängt werden.
 
-**Annahmen:** Beträge in Cent, Höchstmaß „Hälfte“ (§ 49 Abs 2) abgerundet. Der „maßgebliche Verkürzungsbetrag“
+**Annahmen:** Beträge in Cent, Höchstmaß „Hälfte“ (§§ 45, 46 Abs 3, 49 Abs 2) und Zehntel (§ 49a) abgerundet. Die Drohungen des § 49a richten sich hier „nach
+einem Wertbetrag“ im Sinn des § 23 Abs 4 (Lesart: der gemeine Wert des Vermögens und der mitzuteilende Betrag sind solche Werte; Rechtsprechung ist nicht gefunden). Der „maßgebliche Verkürzungsbetrag“
 ist der Wertbetrag der Posten, auf die sich Vorsatz (bei § 33) bzw. grobe Fahrlässigkeit (bei § 34) bezieht;
 Freiheitsstrafen in ganzen Monaten (das Mindestmaß von einem Tag nach § 15 Abs 1 ist nicht modelliert; im
 Modell steht 0 für „mindestens ein Tag“).
@@ -94,14 +106,13 @@ Modell steht 0 für „mindestens ein Tag“).
 
 * In eigenen Modulen: Ersatzfreiheitsstrafe und bedingte Nachsicht (`Strafarten`), Verfall und Wertersatz (`Verfall`), Strafbemessung und
   Haftanrechnung (`Bemessung`), Zusatzstrafe und StGB-Delikte (`Zusammentreffen`).
-* Jugendliche (§ 15 Abs 1 Satz 2: im Modell ein Parameter), die Strafdrohungen vor dem 23. Juli 2019 (bei § 33 bis dahin zwei Jahre), der Tarif bei
-  zu Unrecht erklärten Verlusten (§ 33 Abs 5 Satz 2: der Wertbetrag ist dort eine Eingabe), Schmuggel und
-  Hehlerei (§§ 35 bis 38a).
+* Jugendliche (§ 15 Abs 1 Satz 2: im Modell ein Parameter), die Strafdrohungen vor dem 23. Juli 2019 (bei § 33 bis dahin zwei Jahre) (`FruehereStrafen`), der Tarif bei
+  zu Unrecht erklärten Verlusten (§ 33 Abs 5 Satz 2: `Hinterziehung.verlustWertbetragCent`), die Schärfung bei Rückfall (`Qualifikation`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 15, 16, 21, 23, 33 Abs 5, 34 Abs 3, 39 Abs 3, 49 Abs 2, 51 Abs 2 FinStrG, OGH RS0086282, RS0087393 | `wertbetrag_monoton`, `gericht_nie_unter_zehntel`, `freiheitsstrafe_organ`, `zusammentreffen_nie_unter_einzelnem`
+-- Modultabelle: §§ 15, 16, 21, 23, 33 bis 51b FinStrG (heutige Strafdrohungen), OGH RS0086282, RS0087393 | `wertbetrag_monoton`, `gericht_nie_unter_zehntel`, `freiheitsstrafe_organ`, `zusammentreffen_nie_unter_einzelnem`
 
 namespace AustrianLawLean.FinStrG.Strafrahmen
 
