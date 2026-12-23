@@ -1,6 +1,6 @@
 import AustrianLawLean.EheG.Scheidung
 import AustrianLawLean.EheG.Verschuldensausspruch
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.EheG.Geltung
 
 /-!
 # Unterhalt nach Scheidung wegen Verschuldens: der Grundsatz (§ 66 EheG)
@@ -47,8 +47,9 @@ Keine zwischen Wortlaut und den gelesenen Rechtssätzen gefunden; die Prozentwer
 
 * Der angemessene Unterhalt (`angemessen`), die Vermögenseinkünfte und die erwartbaren Erträge sind Monatsbeträge in Cent;
   ist einer unbekannt (`none`), ist auch der Rest unbekannt.
-* Die alte Fassung (Art XXIII § 3 Abs 5 BGBl 280/1978) gilt, wenn das Urteil vor dem 1. Juli 1978 rechtskräftig wurde oder die
-  mündliche Verhandlung vorher geschlossen war; ihr Wortlaut ist nicht gelesen.
+* Die alte Fassung (Art XXIII § 3 Abs 5 BGBl 280/1978, `Geltung.neuesRecht`) gilt, wenn das Urteil vor dem 1. Juli 1978
+  rechtskräftig wurde oder die mündliche Verhandlung, auf die das Urteil ergeht, vorher geschlossen war (nach OGH 4 Ob 509/82,
+  16. März 1982, die Berufungsverhandlung); ihr Wortlaut ist nicht gelesen.
 
 ## Nicht modelliert
 
@@ -69,6 +70,7 @@ namespace AustrianLawLean.EheG.UnterhaltGrundsatz
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.EheG.Scheidung (Schuldausspruch)
 open AustrianLawLean.EheG.Verschuldensausspruch (Partei)
+open AustrianLawLean.EheG.Geltung (neuesRecht)
 
 /-- § 66: Wer ist der allein oder überwiegend schuldige Ehegatte? `none`: keiner (beide gleich schuldig, dann § 68). -/
 def pflichtiger : Schuldausspruch → Option Partei
@@ -77,17 +79,11 @@ def pflichtiger : Schuldausspruch → Option Partei
   | .klaegerUeberwiegt => some .klaeger
   | .beideSchuldig => none
 
-/-- Gilt § 66 in der heutigen Fassung? Nicht, wenn das Urteil vor dem 1. Juli 1978 rechtskräftig wurde oder die mündliche
-    Verhandlung davor geschlossen war (Art XXIII § 3 Abs 5 BGBl 280/1978). `schlussDerVerhandlung`: `none`, wenn das Urteil
-    schon vorliegt und dafür kein Tag angegeben ist. -/
-def neuesRecht (rechtskraft : Datum) (schlussDerVerhandlung : Option Datum) : Bool :=
-  !Datum.lt rechtskraft ⟨1978, 7, 1⟩ &&
-    (match schlussDerVerhandlung with | some s => !Datum.lt s ⟨1978, 7, 1⟩ | none => true)
-
 /-- § 66: Der Betrag, der nach dieser Bestimmung geschuldet wird: bei allein oder überwiegend Schuldigen der angemessene
     Unterhalt, soweit die Einkünfte aus Vermögen, die erwartbaren Erträge und die Pension (RS0110630) nicht reichen; bei gleich
-    Schuldigen nichts nach § 66. `none`: ein Betrag ist unbekannt, oder § 66 in dieser Fassung gilt nicht (`neuesRecht` mit
-    `rechtskraft` und `schlussDerVerhandlung`; das alte Recht rechnet das Modell nicht). Alle in Cent pro Monat.
+    Schuldigen nichts nach § 66. `none`: ein Betrag ist unbekannt, oder § 66 in dieser Fassung gilt nicht (`Geltung.neuesRecht` mit
+    `rechtskraft` und `schlussDerVerhandlung`, das ist die Verhandlung, auf die das Urteil ergeht, nach OGH 4 Ob 509/82 die
+    Berufungsverhandlung; das alte Recht rechnet das Modell nicht). Alle in Cent pro Monat.
     * @key 10001871/p66/t1 -/
 def unterhaltsrest (rechtskraft : Datum) (schlussDerVerhandlung : Option Datum) (s : Schuldausspruch)
     (angemessen vermoegenseinkuenfte erwartbareErtraege pension : Option Nat) : Option Nat := do

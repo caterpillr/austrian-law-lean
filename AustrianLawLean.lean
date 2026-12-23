@@ -810,6 +810,10 @@ import AustrianLawLean.EheG.Scheidung
 import AustrianLawLean.EheG.ScheidungAndereGruende
 import AustrianLawLean.EheG.ScheidungsrechtAusschluss
 import AustrianLawLean.EheG.Sondervorschriften
+import AustrianLawLean.EheG.Uebergang1938Dispensehe
+import AustrianLawLean.EheG.Uebergang1938Gueltigkeit
+import AustrianLawLean.EheG.Uebergang1938Trennung
+import AustrianLawLean.EheG.UebergangNovellen
 import AustrianLawLean.EheG.UnterhaltAndereGruende
 import AustrianLawLean.EheG.UnterhaltBemessung
 import AustrianLawLean.EheG.UnterhaltGrundsatz
@@ -1361,8 +1365,10 @@ import AustrianLawLean.FinStrG.Anwendungsbereich
 import AustrianLawLean.FinStrG.Befangenheit
 import AustrianLawLean.FinStrG.Behoerden
 import AustrianLawLean.FinStrG.Bemessung
+import AustrianLawLean.FinStrG.Beteiligte
 import AustrianLawLean.FinStrG.Datenschutz
 import AustrianLawLean.FinStrG.Eingangsabgaben
+import AustrianLawLean.FinStrG.Einleitung
 import AustrianLawLean.FinStrG.FruehereStrafen
 import AustrianLawLean.FinStrG.Geltung
 import AustrianLawLean.FinStrG.Haftung
@@ -1378,6 +1384,7 @@ import AustrianLawLean.FinStrG.Spruchsenate
 import AustrianLawLean.FinStrG.Strafarten
 import AustrianLawLean.FinStrG.Strafrahmen
 import AustrianLawLean.FinStrG.Tatbestand
+import AustrianLawLean.FinStrG.Untersuchungshaft
 import AustrianLawLean.FinStrG.Verband
 import AustrianLawLean.FinStrG.Verfahrensgrundsaetze
 import AustrianLawLean.FinStrG.Verfall
@@ -1385,6 +1392,7 @@ import AustrianLawLean.FinStrG.Verfallsdrohung
 import AustrianLawLean.FinStrG.Verjaehrung
 import AustrianLawLean.FinStrG.Verkuerzungszuschlag
 import AustrianLawLean.FinStrG.Versuch
+import AustrianLawLean.FinStrG.Verteidigung
 import AustrianLawLean.FinStrG.Vollstreckungsverjaehrung
 import AustrianLawLean.FinStrG.Zusammentreffen
 import AustrianLawLean.FinStrG.Zustaendigkeit
@@ -1527,6 +1535,7 @@ import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.FinanzstrafrechtAllgemein
 import AustrianLawLean.Fragen.FinanzstrafrechtDelikte
 import AustrianLawLean.Fragen.FinanzstrafrechtFolgen
+import AustrianLawLean.Fragen.FinanzstrafrechtRechte
 import AustrianLawLean.Fragen.FinanzstrafrechtVerfahren
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender
@@ -1649,6 +1658,7 @@ import AustrianLawLean.Fragen.Landespolizeistrafrecht
 import AustrianLawLean.Fragen.LandesProstitution
 import AustrianLawLean.Fragen.Landesumlagen
 import AustrianLawLean.Fragen.LandesVeranstaltungen
+import AustrianLawLean.Fragen.LandesVeranstaltungenRest
 import AustrianLawLean.Fragen.Landesverfassungen
 import AustrianLawLean.Fragen.Landtagswahl
 import AustrianLawLean.Fragen.Lebensalter
@@ -2706,6 +2716,7 @@ import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ersatz
 import AustrianLawLean.SbgStrG.Bauabstand
+import AustrianLawLean.SbgVAG.Anmeldung
 import AustrianLawLean.SbgWFG.Foerderungswerber
 import AustrianLawLean.SchaumwStG.Aufhebung
 import AustrianLawLean.SchBG.Anspruch
@@ -3158,6 +3169,7 @@ import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirSG.Sammlung
 import AustrianLawLean.TirStrG.Bauabstand
+import AustrianLawLean.TirVAG.Anmeldung
 import AustrianLawLean.TirWFG.Foerderungswerber
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKBG.Besuchspflicht
@@ -3411,6 +3423,7 @@ import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbgPFG.Foerderung
 import AustrianLawLean.VbgSG.Sammlung
 import AustrianLawLean.VbgStrG.Bauabstand
+import AustrianLawLean.VbgVAG.Bewilligung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Ruecktritt

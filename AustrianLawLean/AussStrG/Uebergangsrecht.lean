@@ -231,11 +231,13 @@ def neu101Und162 (eingebracht : Datum) : Bool := (⟨2009, 6, 30⟩ : Datum).lt 
 /-! ## Art 18 BGBl I 75/2009 -/
 
 /-- **Art 18 § 3:** Ist § 95 AußStrG (und sind § 181 ABGB, die §§ 82, 87, 97, 98 EheG und § 460 ZPO) in der Fassung 2009 anzuwenden? Wenn der verfahrenseinleitende Antrag oder die Klage nach dem 31. Dezember 2009 eingebracht wird.
-    * @key 20003047/art18p3/t1 -/
+    * @key 20003047/art18p3/t1
+    * @key 10001871/art18p3/t1 -/
 def neu2009Nr75 (eingebracht : Datum) : Bool := (⟨2009, 12, 31⟩ : Datum).lt eingebracht
 
 /-- **Art 18 § 4:** Gelten für Ehepakte im Sinn der §§ 1217 ff ABGB dieses Tages die bisher geltenden Bestimmungen weiter (OGH 1 Ob 144/12a; nicht für Vereinbarungen nach § 97 EheG)? Wenn sie vor dem Inkrafttreten (angenommen 1. Jänner 2010) geschlossen wurden.
-    * @key 20003047/art18p4/t1 -/
+    * @key 20003047/art18p4/t1
+    * @key 10001871/art18p4/t1 -/
 def ehepaktAltesRecht (geschlossen : Datum) : Bool := geschlossen.lt ⟨2010, 1, 1⟩
 
 /-! ## Sätze -/

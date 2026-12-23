@@ -1518,6 +1518,235 @@
         "NOR40173957",
         "NOR40271138"
       ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR12043106",
+      "hash": "sha256:2ae47c187e2a4fc5edb7f2ab0df328c32e643bd2dd6b143719c1358f7d227605",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beteiligte.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR12043107",
+      "hash": "sha256:e55433512e70c505fc89a5be47f380917ecbf64f1b6f3318b0fd655bad6a6b03",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beteiligte.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR40273572",
+      "hash": "sha256:8822e82790ba9c8a7883ea4942f9c491faf74f96ba37dda4b8345fbb30331288",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beteiligte.lean"
+      ],
+      "historisch": [
+        "NOR12057319"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40273571",
+      "hash": "sha256:41f779546165728d0f8c91076a78060a23580643f5fdf4b7c6ba4eaa8eaf6ff5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verteidigung.lean"
+      ],
+      "historisch": [
+        "NOR40088717",
+        "NOR40185969",
+        "NOR40205281",
+        "NOR40216021",
+        "NOR40261205"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR40185970",
+      "hash": "sha256:82c767f84d85c92525d441efc01520423f6df598a19c0ce816c6cd1cb63f51a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verteidigung.lean"
+      ],
+      "historisch": [
+        "NOR12043109",
+        "NOR40088718"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR40202639",
+      "hash": "sha256:ce42c29c240ad5cb370893d2b48ccb05a76c68f05603d7cc1eb9390f79e5f52b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Einleitung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "81",
+      "dokumentnummer": "NOR40214688",
+      "hash": "sha256:20161f958865360529e399f272410558e92755cf7dec20d6fc3018c4596dfc38",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Einleitung.lean"
+      ],
+      "historisch": [
+        "NOR12043112"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR40144895",
+      "hash": "sha256:524847fa7a8998ec117a5e3988d56627c2a404fee746c0462b46bb6a8ee73e0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Einleitung.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR40173954",
+      "hash": "sha256:874d9a9ef8989ed7c9405136833aca0efd1a578e9ecf05a3f6a41dcfcf9e932b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Einleitung.lean"
+      ],
+      "historisch": [
+        "NOR40088720",
+        "NOR40123241"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR40273573",
+      "hash": "sha256:4498382e8d8360f76fa05ef5c6d00ab3946d7e78d75b2250a4af511c96eaca0f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Einleitung.lean"
+      ],
+      "historisch": [
+        "NOR40267248"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40273574",
+      "hash": "sha256:d5e51a4a4770f034921646d37d9e2623fffc4b7420301fda23c893cb43d020a5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Untersuchungshaft.lean"
+      ],
+      "historisch": [
+        "NOR40261207"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR40273575",
+      "hash": "sha256:52eb241a1afdb46d9f15fc1a902623633235d9d95bb8dc4b988e3851644a9417",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Untersuchungshaft.lean"
+      ],
+      "historisch": [
+        "NOR12043117"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40224327",
+      "hash": "sha256:b84c6a3c5f790458623926aea1dce49a73251a05128c8a854cab392f8cf87754",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Untersuchungshaft.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40205283",
+      "hash": "sha256:7de8ac8eaee0c3f831ef3fcec531607c0c0e2b55adb5c266a46cca7ac7aec620",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Untersuchungshaft.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR40246351",
+      "hash": "sha256:5e2574a96a6047b86160c7e2de815ec2a704244d244041e984f9cd083bb1536d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Untersuchungshaft.lean"
+      ],
+      "historisch": [
+        "NOR40047383",
+        "NOR40216023"
+      ]
     }
   ],
   "judikatur": [
@@ -1836,6 +2065,166 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/FinStrG/Befangenheit.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §75",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beteiligte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §76",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beteiligte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §76",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beteiligte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §79",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Beteiligte.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §77",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verteidigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §77",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verteidigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §78",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verteidigung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §80",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Einleitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §81",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Einleitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §82",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Einleitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §82",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Einleitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §83",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Einleitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §83",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Einleitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §83",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Einleitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §84",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Einleitung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §85",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Untersuchungshaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §85",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Untersuchungshaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §86",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Untersuchungshaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §87",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Untersuchungshaft.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §88",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Untersuchungshaft.lean"
       ]
     },
     {
