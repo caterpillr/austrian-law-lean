@@ -20,7 +20,7 @@ Zitat (wörtlich, vollständige Aufzählung):
 ## Annahmen und Lesarten
 
 1. **Lesart Stichtag.** Für bestehende Aufzüge bestimmt § 21 Abs 6 den Stichtag nach dem Datum der letzten durchgeführten
-   Überprüfung; für neue Anlagen ist seine Herkunft nicht gelesen. Das Modell nimmt ihn als Eingabe. Alle weiteren Stichtage werden vom ersten aus
+   Überprüfung; für neue Anlagen sagt das Gesetz nicht ausdrücklich, woraus er sich ergibt. Das Modell nimmt ihn als Eingabe. Alle weiteren Stichtage werden vom ersten aus
    gerechnet (Lesart, damit eine Klemmung am Monatsende nicht weiterwirkt).
 2. **Lesart Toleranz.** Die Frist darf um höchstens 3 Monate überschritten werden: eine Überprüfung ist rechtzeitig, wenn sie
    am Stichtag oder spätestens an dem Tag, der drei Monate danach kalendarisch entspricht (`Datum.plusMonate`, Klemmregel:
@@ -36,6 +36,10 @@ Zitat (wörtlich, vollständige Aufzählung):
    Hubtische mit Bedienpersonen passen in keine Gruppe des § 11 Abs 2 und sind nicht erfasst.
 5. **Anwendungsbereich.** Die Anlage fällt unter § 1 Abs 1 (kraftschlüssige Verbindung mit dem Bauwerk; keine bundes- oder
    andere landesgesetzliche Regelung). Das ist vorausgesetzt.
+6. **Außerbetriebnahme.** § 13 Abs 4 kennt „eine über den Stichtag für die nächst fällige regelmäßige Überprüfung im Sinne des
+   § 11 hinausgehende Außerbetriebnahme eines Aufzuges“: Sie ist zu melden, und vor der Wiederinbetriebnahme hat eine
+   regelmäßige Überprüfung zu erfolgen. Ob die Überprüfung dann verspätet ist, sagt der Text nicht; das Ergebnis nach dem Ende
+   der Toleranz bleibt für diesen Fall offen (Eingabe `ausserBetrieb`).
 
 ## Geltungsbeginn
 
@@ -63,6 +67,7 @@ geprüft.
 ## Nicht modelliert
 
 * § 11 Abs 1 und 3 bis 6 (Gutachten, Aufzugsbuch, Mängelfrist, Wärter, außerordentliche Überprüfung).
+* § 13 (Sperre; Meldung und Überprüfung bei der Wiederinbetriebnahme nach Abs 4), außer wie in Annahme 6.
 * § 12 Abs 8b (Erstreckung der Betriebskontrollen auf viermal jährlich für Anlagen mit Fernüberwachung unter den Voraussetzungen der Ziffern 1 bis 5; betrifft die Betriebskontrolle, nicht die regelmäßige Überprüfung nach § 11): die Voraussetzungen sind Tatfragen, nicht gerechnet.
 * Aufzugsprüfer, Berufsanerkennung (§§ 16a bis 16q), Betreuungsunternehmen, Sicherheitsprüfung und Maßnahmenfristen (§ 22).
 * Übergangsbestimmungen (§§ 21 und 26) außer § 21 Abs 6 und die Sicherheitsprüfung bestehender Aufzüge (§ 22).
@@ -70,7 +75,7 @@ geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 11 Abs 2 Wiener Aufzugsgesetz 2006 (Intervalle, Toleranz, Stichtag) | `rechtzeitig`, `nie_nein_in_der_toleranz`
+-- Modultabelle: § 11 Abs 2 Wiener Aufzugsgesetz 2006 (Intervalle, Toleranz, Stichtag) | `rechtzeitig`, `nie_nein_in_der_toleranz`, `ausser_betrieb_nie_nein`
 
 namespace AustrianLawLean.WrAufzG.Pruefung
 
@@ -114,20 +119,21 @@ def naechsterStichtag (erster : Datum) (monate k : Nat) : Datum :=
   erster.plusMonate (k * monate)
 
 /-- Ist eine Überprüfung am Tag `tag` bei diesem Stichtag noch rechtzeitig (Lesart 2)? `offen` vor der gelesenen Fassung und
-    zwischen dem rechnerischen und dem auf den nächsten Werktag verschobenen Ende. -/
-def rechtzeitig (stichtag tag : Datum) : Wertung :=
+    zwischen dem rechnerischen und dem auf den nächsten Werktag verschobenen Ende. War der Aufzug über den Stichtag hinaus außer
+    Betrieb (`ausserBetrieb`, § 13 Abs 4), ist das Ergebnis nach dem Ende `offen` statt „nein“ (Lesart 6). -/
+def rechtzeitig (ausserBetrieb : Bool) (stichtag tag : Datum) : Wertung :=
   if stichtag.lt fassungAb then .offen
-  else rechtzeitigMitOderOhneVerschiebung (stichtag.plusMonate toleranzMonate) tag
+  else match rechtzeitigMitOderOhneVerschiebung (stichtag.plusMonate toleranzMonate) tag, ausserBetrieb with
+    | .nein, true => .offen
+    | w, _ => w
 
 /-! ## Sätze und Beispiele -/
 
 /-- Bis zum rechnerischen Ende der Toleranz sagt das Modell nie „nein“, für jeden Stichtag und jeden Tag. -/
-theorem nie_nein_in_der_toleranz (s t : Datum) (h : t.toTag ≤ (s.plusMonate toleranzMonate).toTag) :
-    rechtzeitig s t ≠ .nein := by
-  unfold rechtzeitig
-  split
-  · simp
-  · unfold rechtzeitigMitOderOhneVerschiebung Ende.aus Ende.rechtzeitig
+theorem nie_nein_in_der_toleranz (b : Bool) (s t : Datum) (h : t.toTag ≤ (s.plusMonate toleranzMonate).toTag) :
+    rechtzeitig b s t ≠ .nein := by
+  have hr : rechtzeitigMitOderOhneVerschiebung (s.plusMonate toleranzMonate) t ≠ .nein := by
+    unfold rechtzeitigMitOderOhneVerschiebung Ende.aus Ende.rechtzeitig
     split
     · rename_i x he
       split at he
@@ -137,21 +143,42 @@ theorem nie_nein_in_der_toleranz (s t : Datum) (h : t.toTag ≤ (s.plusMonate to
       split at he
       · cases he
       · cases he; simp [h]
+  unfold rechtzeitig
+  split
+  · simp
+  · split
+    · simp
+    · exact hr
 
-example : rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ ≠ .nein :=
-  nie_nein_in_der_toleranz ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ (by decide +kernel)
+/-- § 13 Abs 4: War der Aufzug über den Stichtag hinaus außer Betrieb, sagt das Modell nie „nein“. -/
+theorem ausser_betrieb_nie_nein (s t : Datum) : rechtzeitig true s t ≠ .nein := by
+  unfold rechtzeitig
+  split
+  · simp
+  · split
+    · simp
+    · rename_i h
+      intro hn
+      exact h hn rfl
+
+/-- Derselbe Tag nach dem Ende der Toleranz: im Betrieb zu spät, außer Betrieb offen; vor dem Ende in beiden Fällen rechtzeitig. -/
+example : rechtzeitig true ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = .offen := by decide +kernel
+example : rechtzeitig true ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = .ja := by decide +kernel
+
+example : rechtzeitig false ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ ≠ .nein :=
+  nie_nein_in_der_toleranz false ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ (by decide +kernel)
 
 /-- Grenze an einem Werktag: Stichtag 15. Jänner 2026, der 15. April 2026 (Mittwoch) ist rechtzeitig, der 16. April nicht. -/
-example : rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = .ja := by decide +kernel
-example : rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = .nein := by decide +kernel
+example : rechtzeitig false ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = .ja := by decide +kernel
+example : rechtzeitig false ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = .nein := by decide +kernel
 
 /-- Ende am Sonntag (Stichtag 1. August 2026, Ende 1. November 2026, Allerheiligen): der Montag danach ist offen, der Dienstag
     zu spät. -/
-example : rechtzeitig ⟨2026, 8, 1⟩ ⟨2026, 11, 2⟩ = .offen := by decide +kernel
-example : rechtzeitig ⟨2026, 8, 1⟩ ⟨2026, 11, 3⟩ = .nein := by decide +kernel
+example : rechtzeitig false ⟨2026, 8, 1⟩ ⟨2026, 11, 2⟩ = .offen := by decide +kernel
+example : rechtzeitig false ⟨2026, 8, 1⟩ ⟨2026, 11, 3⟩ = .nein := by decide +kernel
 
 /-- Vor der gelesenen Fassung kein Urteil. -/
-example : rechtzeitig ⟨2023, 11, 13⟩ ⟨2023, 11, 13⟩ = .offen := by decide +kernel
+example : rechtzeitig false ⟨2023, 11, 13⟩ ⟨2023, 11, 13⟩ = .offen := by decide +kernel
 example : intervall ⟨2023, 11, 13⟩ .kleinGueter false = none := by decide
 example : intervall fassungAb .kleinGueter false = some 36 := by decide
 
@@ -166,10 +193,10 @@ example : naechsterStichtag ⟨2026, 8, 31⟩ 6 1 = ⟨2027, 2, 28⟩ := by deci
 example : naechsterStichtag ⟨2026, 8, 31⟩ 6 2 = ⟨2027, 8, 31⟩ := by decide
 
 /-- Monatsende: 31. August + 3 Monate = 30. November 2026 (Montag). -/
-example : rechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 11, 30⟩ = .ja := by decide +kernel
-example : rechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 12, 1⟩ = .nein := by decide +kernel
+example : rechtzeitig false ⟨2026, 8, 31⟩ ⟨2026, 11, 30⟩ = .ja := by decide +kernel
+example : rechtzeitig false ⟨2026, 8, 31⟩ ⟨2026, 12, 1⟩ = .nein := by decide +kernel
 
 /-- Feiertag an einem Werktag: Ende am 14. Mai 2026 (Christi Himmelfahrt), der 15. Mai ist offen. -/
-example : rechtzeitig ⟨2026, 2, 14⟩ ⟨2026, 5, 15⟩ = .offen := by decide +kernel
+example : rechtzeitig false ⟨2026, 2, 14⟩ ⟨2026, 5, 15⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.WrAufzG.Pruefung

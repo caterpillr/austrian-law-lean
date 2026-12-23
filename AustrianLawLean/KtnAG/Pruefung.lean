@@ -58,6 +58,8 @@ Abfrage im RIS (Lvwg, Stichwort „Aufzugsgesetz“, Rechtssatz und Text): 24 Tr
 
 ## Nicht modelliert
 
+* Eine Fristenhemmung oder Fristverlängerung im Frühjahr 2020 (COVID-19): nicht geprüft; für Fristen in dieser Zeit ist „nein“ nur
+  ohne sie gemeint.
 * § 8 Abs 1, 2 und 4 (Auftrag an Aufzugsprüfer, Anzeige des Wechsels, Mängelfrist).
 * § 8 Abs 5 bis 7 (außerordentliche Überprüfung, Zutritt, Wärter), § 9 (Mängel), § 12 (Hebeanlagenwärter), § 13
   (Betreuungsunternehmen), § 14 (Aufzugsbuch), § 15 (Aufzugsprüfer).

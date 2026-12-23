@@ -53,6 +53,8 @@ nicht auf Prüfintervalle gelesen. Abfrage „Aufzugsprüfer“ (Lvwg, Vwgh, Jus
 
 ## Nicht modelliert
 
+* Eine Fristenhemmung oder Fristverlängerung im Frühjahr 2020 (COVID-19): nicht geprüft; für Fristen in dieser Zeit ist „nein“ nur
+  ohne sie gemeint.
 * § 8 Abs 1, 2 und 4 (Betriebskontrolle; Abs 3 verweist auf die HBV 2009).
 * § 10 Abs 1, 2 und 4 bis 7 (Prüfer, Befund, außerordentliche Überprüfung), § 12 (Sperre).
 * § 17 (sicherheitstechnische Prüfung), § 18 (Umbau und Modernisierung).

@@ -40,6 +40,8 @@ Das Gesetz selbst nennt keinen Zeitabstand. Ob und welche Verordnung der Landesr
 
 ## Nicht modelliert
 
+* Eine Fristenhemmung oder Fristverlängerung im Frühjahr 2020 (COVID-19): nicht geprüft; für Fristen in dieser Zeit ist „nein“ nur
+  ohne sie gemeint.
 * § 8 Abs 2 bis 4 (Anzeige des Aufzugsprüfers, Befund, Mängelfrist), § 9 (außerordentliche Überprüfung), § 5 Abs 1 (Erledigung einer Anzeige binnen längstens acht Wochen ab Einlangen; nicht als Fristrechnung modelliert, das Fristende nach § 33 AVG wäre ein eigener Parameter).
 * Übergangsbestimmungen (§ 16) und die Sperre bei unterbliebener Überprüfung (§ 10 Abs 4).
 * Verwaltungsstrafen.

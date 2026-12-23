@@ -63,3 +63,10 @@ Nach den Durchgängen wurde die Seite der Bestimmung im RIS gelesen: § 10 (`LTI
 spätere Fassung ist dort nicht ausgewiesen. Die Grenze `fassungAb` in `AustrianLawLean/TirAufzHG/Pruefung.lean` wurde vom 7. Juli 2026
 (Datum der Novelle zu § 8) auf den 22. Dezember 2012 vorverlegt, mit Beispielen an beiden Seiten; die Norm steht in `stand/`. Die
 Angaben oben zum 6. bzw. 7. Juli 2026 sind damit überholt.
+
+## Nachtrag: Wien § 13 Abs 4 und Fristen im Frühjahr 2020
+
+Bei der Schlussprüfung fiel auf: § 13 Abs 4 des Wiener Aufzugsgesetzes 2006 lässt eine Außerbetriebnahme über den Stichtag hinaus zu
+und verlangt die regelmäßige Überprüfung vor der Wiederinbetriebnahme. `rechtzeitig` gab auch dann »nein«. Jetzt ist die
+Außerbetriebnahme eine Eingabe, das Ergebnis nach dem Ende der Toleranz ist in diesem Fall offen (`ausser_betrieb_nie_nein`).
+In den übrigen vier Modulen steht nun, dass eine Fristenhemmung im Frühjahr 2020 nicht geprüft ist.

@@ -25,12 +25,12 @@ theorem frage_wien_tragmittel_sechs_monate :
     intervall ⟨2026, 1, 15⟩ .personenMitEinemTragmittel false = some 6 := by decide
 
 open AustrianLawLean.WrAufzG.Pruefung in
-/-- **Frage:** Der Stichtag für die Überprüfung meines Wiener Aufzugs war der 15. Jänner 2026. Ist eine Überprüfung am
+/-- **Frage:** Der Stichtag für die Überprüfung meines Wiener Aufzugs, der durchgehend in Betrieb ist, war der 15. Jänner 2026. Ist eine Überprüfung am
     16. April 2026 noch rechtzeitig?
     **Antwort:** Nein, die Frist darf um höchstens drei Monate überschritten werden; am 15. April 2026, einem Mittwoch, wäre sie
     noch rechtzeitig gewesen. -/
 theorem frage_wien_drei_monate_und_ein_tag :
-    rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = .nein ∧ rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = .ja := by decide +kernel
+    rechtzeitig false ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = .nein ∧ rechtzeitig false ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = .ja := by decide +kernel
 
 open AustrianLawLean.KtnAG.Pruefung in
 /-- **Frage:** Ein Kleingüteraufzug in Kärnten hat 90 kg Nutzmasse. Genügt eine Überprüfung alle drei Jahre (Stichtag 2026)?

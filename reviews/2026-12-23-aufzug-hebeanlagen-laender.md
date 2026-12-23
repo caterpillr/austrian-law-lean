@@ -1,6 +1,6 @@
 # Review: Aufzugs- und Hebeanlagengesetze der Länder (23. 12. 2026)
 
-Geprüft gegen die gespeicherten RIS-Texte in `fleet/state/ris-web/aufzug-hebeanlagen-laender/` (Z. = Zeile der jeweiligen txt-Datei).
+Geprüft gegen die gespeicherten RIS-Texte (Z. = Zeile der jeweiligen txt-Datei).
 
 ## Prüfung
 

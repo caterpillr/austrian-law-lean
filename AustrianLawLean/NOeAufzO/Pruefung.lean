@@ -37,6 +37,8 @@ Die Aufzugsordnung nennt selbst keinen Zeitabstand. Die Fristen hängen nach dem
 
 ## Nicht modelliert
 
+* Eine Fristenhemmung oder Fristverlängerung im Frühjahr 2020 (COVID-19): nicht geprüft; für Fristen in dieser Zeit ist „nein“ nur
+  ohne sie gemeint.
 * Die Fristen für die sicherheitstechnische Prüfung nach Baujahr (§ 9 Abs 2, Verordnung) und die Prüfbereiche, die ebenfalls an einer Verordnung hängen.
 * Inspektionsstellen (Verzeichnis, Akkreditierung), Gebrechen und Maßnahmefristen (§ 7 Abs 5, § 9 Abs 4).
 * Übergangsbestimmungen (§ 20) und die Sperre (§ 11).
