@@ -86,6 +86,8 @@ VfGH 7. Oktober 2014, G 27/2014 ua (`ECLI:AT:VFGH:2014:G27.2014`): Der Antrag, �
 
 @nicht-modelliert 20003047/p168/abs3: Die Verlassenschaft trägt die Kosten jedes Inventars; keine Voraussetzung, die zu prüfen wäre.
 
+@nicht-modelliert 20003047/p169/t1/satz2: „Einer Annahme zu Gericht bedarf es nicht“ knüpft keine Rechtsfolge an eine Eingabe.
+
 ## Annahmen
 
 * Ob eine Person „dazu berechtigt“ ist, ist außer bei Pflichtteilsberechtigten und Kurator eine Wertung; ebenso ob die Verlassenschaft erblos zufallen könnte.
@@ -374,10 +376,6 @@ inductive Uebermittlung169 where
     * @key 20003047/p169/t1/satz1 -/
 def uebermittlung169 (partei : Bool) : Option Uebermittlung169 := if partei then some .ohneZustellnachweis else none
 
-/-- **§ 169 Satz 2:** Ist das Inventar errichtet und für das Verfahren wirksam? Einer Annahme zu Gericht bedarf es nicht; `angenommen` ändert nichts.
-    * @key 20003047/p169/t1/satz2 -/
-def inventarWirksam169 (errichtet angenommen : Bool) : Bool := errichtet || (errichtet && angenommen)
-
 /-- **§ 170 Satz 1:** Hat der Erbe eine Vermögenserklärung abzugeben? Wenn kein Inventar zu errichten ist; ist eines zu errichten, sagt der Satz nichts.
     * @key 20003047/p170/t1/satz1 -/
 def vermoegenserklaerung170 (inventar : Wertung) : Ausgang :=
@@ -421,26 +419,26 @@ def verzeichnis170 (inventar : Wertung) : Verzeichnis170 :=
 
 /-! ## Sätze -/
 
-private def a (l : Anlass165) : Option Umfang165 := umfang165 ⟨2026, 1, 1⟩ l
+private def musterUmfang (l : Anlass165) : Option Umfang165 := umfang165 ⟨2026, 1, 1⟩ l
 
 /-- **§ 165 Abs 1:** Je Anlass einer; „wenn“ führt zum ganzen Inventar, „soweit“ nur zum Teil; ohne Anlass keines. -/
 theorem ausstr_inventar_umfang :
-    a musterAnlass = some .keines ∧ a { musterAnlass with bedingteErklaerung := true } = some .vollstaendig ∧
-    a { musterAnlass with pflichtteilMinderjaehrig := true } = some .vollstaendig ∧
-    a { musterAnlass with pflichtteilVertreterAusAnderemGrund := true } = some .vollstaendig ∧
-    a { musterAnlass with absonderungBewilligt := true } = some .vollstaendig ∧
-    a { musterAnlass with nacherbschaftZuBedenken := true } = some .soweit ∧
-    a { musterAnlass with privatstiftungLetztwillig := true } = some .soweit ∧
-    a { musterAnlass with koennteErblosZufallen := .ja } = some .vollstaendig ∧
-    a { musterAnlass with koennteErblosZufallen := .offen } = some .offen ∧
-    a { musterAnlass with antrag := some .kurator } = some .soweit ∧
-    a { musterAnlass with antrag := some .pflichtteilsberechtigter } = some .soweit ∧
-    a { musterAnlass with antrag := some (.andere .ja) } = some .soweit ∧
-    a { musterAnlass with antrag := some (.andere .nein) } = some .keines ∧
-    a { musterAnlass with antrag := some (.andere .offen) } = some .offen ∧
-    a { musterAnlass with erbstatutBeschraenktHaftung := true } = some .vollstaendig ∧
-    a { musterAnlass with erbeBeschraenktHaftungDurchErklaerung := true } = some .vollstaendig ∧
-    a { musterAnlass with bedingteErklaerung := true, antrag := some .kurator } = some .vollstaendig := by decide
+    musterUmfang musterAnlass = some .keines ∧ musterUmfang { musterAnlass with bedingteErklaerung := true } = some .vollstaendig ∧
+    musterUmfang { musterAnlass with pflichtteilMinderjaehrig := true } = some .vollstaendig ∧
+    musterUmfang { musterAnlass with pflichtteilVertreterAusAnderemGrund := true } = some .vollstaendig ∧
+    musterUmfang { musterAnlass with absonderungBewilligt := true } = some .vollstaendig ∧
+    musterUmfang { musterAnlass with nacherbschaftZuBedenken := true } = some .soweit ∧
+    musterUmfang { musterAnlass with privatstiftungLetztwillig := true } = some .soweit ∧
+    musterUmfang { musterAnlass with koennteErblosZufallen := .ja } = some .vollstaendig ∧
+    musterUmfang { musterAnlass with koennteErblosZufallen := .offen } = some .offen ∧
+    musterUmfang { musterAnlass with antrag := some .kurator } = some .soweit ∧
+    musterUmfang { musterAnlass with antrag := some .pflichtteilsberechtigter } = some .soweit ∧
+    musterUmfang { musterAnlass with antrag := some (.andere .ja) } = some .soweit ∧
+    musterUmfang { musterAnlass with antrag := some (.andere .nein) } = some .keines ∧
+    musterUmfang { musterAnlass with antrag := some (.andere .offen) } = some .offen ∧
+    musterUmfang { musterAnlass with erbstatutBeschraenktHaftung := true } = some .vollstaendig ∧
+    musterUmfang { musterAnlass with erbeBeschraenktHaftungDurchErklaerung := true } = some .vollstaendig ∧
+    musterUmfang { musterAnlass with bedingteErklaerung := true, antrag := some .kurator } = some .vollstaendig := by decide
 
 /-- **§ 207k Abs 3 und § 205:** Z 7 ab dem 17. August 2015 (beide Randtage); vor 2005 keine Antwort, ab dem 1. Jänner 2005 eine. -/
 theorem ausstr_inventar_z7_stichtag :
@@ -473,7 +471,8 @@ theorem ausstr_oder_konto :
     oderKontoAktiva 1000000 (some (1, 2)) false = some 500000 ∧ oderKontoAktiva 1000000 (some (1, 2)) true = none ∧
     oderKontoAktiva 1000000 none false = none ∧ oderKontoAktiva 1001 (some (1, 2)) false = none ∧
     oderKontoAktiva 1000000 (some (3, 2)) false = none ∧ oderKontoAktiva 1000000 (some (1, 0)) false = none ∧
-    oderKontoAktiva 1000000 (some (1, 1)) false = some 1000000 := by decide
+    oderKontoAktiva 1000000 (some (1, 1)) false = some 1000000 ∧
+    oderKontoAktiva 1000000 (some (0, 0)) false = none ∧ oderKontoAktiva 10 (some (3, 5)) false = some 6 := by decide
 
 /-- **§ 167 Abs 1 und 2:** Beweglich immer nach Verkehrswert; unbeweglich nach dreifachem Einheitswert, ein Antrag oder Schutzinteresse führt zum Liegenschaftsbewertungsgesetz. -/
 theorem ausstr_massstab167 :
@@ -507,13 +506,9 @@ theorem ausstr_verfahren168 :
     schaetzungBeiwohnen168 ⟨2004, 12, 31⟩ true = none ∧ beiziehung168 true = .besteht ∧ beiziehung168 false = .nichtGeregelt ∧
     gebuehrenbeschluss168 true = .ausgeschlossen ∧ gebuehrenbeschluss168 false = .nichtGeregelt := by decide
 
-/-- **§ 169 Satz 2:** Die Annahme zu Gericht ändert nichts. -/
-theorem ausstr_annahme_unerheblich (errichtet : Bool) : inventarWirksam169 errichtet true = inventarWirksam169 errichtet false := by
-  cases errichtet <;> rfl
-
 /-- **§§ 169 und 170:** Übermittlung an Parteien; ohne Inventar die Vermögenserklärung, vom Erben oder Vertreter unterschrieben, sie tritt an die Stelle. -/
 theorem ausstr_vermoegenserklaerung :
-    uebermittlung169 true = some .ohneZustellnachweis ∧ uebermittlung169 false = none ∧ inventarWirksam169 true false = true ∧ inventarWirksam169 false true = false ∧
+    uebermittlung169 true = some .ohneZustellnachweis ∧ uebermittlung169 false = none ∧
     vermoegenserklaerung170 .nein = .besteht ∧ vermoegenserklaerung170 .ja = .nichtGeregelt ∧ vermoegenserklaerung170 .offen = .offen ∧
     erklaerungVollstaendig170 ⟨true, true, true, false⟩ = true ∧ erklaerungVollstaendig170 ⟨true, true, false, true⟩ = true ∧
     erklaerungVollstaendig170 ⟨true, true, false, false⟩ = false ∧ erklaerungVollstaendig170 ⟨false, true, true, false⟩ = false ∧
