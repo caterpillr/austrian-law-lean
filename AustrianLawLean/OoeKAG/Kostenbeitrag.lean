@@ -13,7 +13,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026 (Gesetzesnummer 10000568): �
   durch einen Träger der Sozialversicherung oder durch eine sonstige Körperschaft des öffentlichen Rechts als
   Krankenfürsorgeeinrichtung getragen werden, ist durch die Träger der öffentlichen Krankenanstalten ein
   Kostenbeitrag in der Höhe von 7,82 Euro pro Pflegetag einzuheben.“
-* **Satz 3 und 4:** „Dieser Beitrag ist pro Patient für höchstens 25 Kalendertage in jedem Kalenderjahr einzuheben.
+* **Satz 2 und 3:** „Dieser Beitrag ist pro Patient für höchstens 25 Kalendertage in jedem Kalenderjahr einzuheben.
   Er ist auch für den Aufnahme- und Entlassungstag zu leisten; bei Überstellung in eine andere öffentliche
   Krankenanstalt innerhalb Oberösterreichs hat nur die übernehmende Krankenanstalt Anspruch auf den Kostenbeitrag
   für diesen Tag.“
@@ -33,22 +33,29 @@ anzuwenden (LGBl. Nr. 108/2026, § 4).
 
 ## Rechtsprechung
 
-Zu § 52 wurde keine Entscheidung gefunden (RIS am 23. Dezember 2026: VwGH mit ‚Kostenbeitrag Krankenanstalt‘
-(20 Treffer), LVwG ebenso (49 Treffer), VfGH mit ‚Krankenanstalt Pflegegebühr‘ (11 Treffer); keiner zum
-Kostenbeitrag nach § 52). Ein Befund der Suche, kein Beweis, dass es keine gibt.
+Keine Entscheidung zu § 52 gefunden, die hier zitiert wird (RIS am 23. Dezember 2026). Gesucht mit ‚Kostenbeitrag
+Krankenanstalt‘: VfGH (13 Treffer, 4 gelesen), Justiz (14 Treffer, 2 gelesen), VwGH (20 Treffer) und LVwG (49
+Treffer), dort die Übersichten und einzelne Texte; die Abfragen nach der Norm lieferten beim VwGH und LVwG keine
+Treffer. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Beweis, dass es keine gibt.
 
 ## Befunde
 
 * **Nur 25 Tage:** Oberösterreich hebt den Beitrag höchstens 25 Tage im Jahr ein, 2026 also höchstens 335,50 Euro
-  (`hoechstens_2026`).
+  (`hoechstens_2026` für einen Aufruf, `zwei_aufenthalte` für mehrere Aufenthalte).
 
 ## Nicht modelliert
 
 * § 52 Abs 3 bis 5: weitere Beiträge (1,45 und 0,73 Euro) und deren Verwendung.
 * § 52 Abs 6 für die Beiträge nach Abs 3 und 4 (nur Abs 1 ist modelliert).
-* §§ 53 bis 58: Sondergebühren, Einbringung und Festsetzung; § 63: ausländische Staatsangehörige.
-* Übrige Bestimmungen des Gesetzes: nicht durchgesehen (die Gesamtfassung war im RIS nicht abrufbar); eine
-  abweichende Regel dort ist nicht ausgeschlossen.
+* §§ 53 bis 58: Sondergebühren, Einbringung und Festsetzung.
+* § 63 Abs 2: Die Landesregierung kann durch Verordnung für ausländische Staatsangehörige Behandlungskosten statt
+  des Kostenbeitrags vorsehen, mit Ausnahmen. **Annahme:** Keine solche Verordnung greift; sie ist nicht geprüft.
+* § 64 Abs 2: ein weiterer Kostenbeitrag des Versicherten bei Anstaltspflege eines anspruchsberechtigten
+  Angehörigen, neben § 52; nicht modelliert.
+* §§ 18, 66, 68: Ethikkommission bzw. Abgeltung, ohne Wirkung auf die Höhe nach § 52.
+* Übrige Bestimmungen des Gesetzes: nicht durchgesehen (die Gesamtfassung war im RIS nicht abrufbar; die
+  Volltextsuche nach Formen von ‚Kostenbeitrag‘ zeigte nur die genannten), das Übergangsrecht (§§ 96 bis 104) ist
+  nicht geprüft.
 -/
 
 -- Modultabelle: § 52 Oö. KAG 1997 (Kostenbeitrag je Pflegetag) | `betrag`, `hoechstens_2026`
@@ -65,11 +72,11 @@ def satzCent : Nat → Option Nat
   | 2027 => some 1389
   | _ => none
 
-/-- § 52 Abs 1 Satz 3: höchstens 25 Kalendertage je Kalenderjahr.
+/-- § 52 Abs 1 Satz 2: höchstens 25 Kalendertage je Kalenderjahr.
 @key 10000568/p52/abs1/satz3 -/
 def hoechstdauer : Nat := 25
 
-/-- Die Voraussetzungen nach § 52 Abs 1 Satz 1 und 2.
+/-- Die Voraussetzungen nach § 52 Abs 1 Satz 1.
 @key 10000568/p52/abs1/satz1
 @key 10000568/p52/abs1/satz2 -/
 structure Pflicht where
@@ -101,7 +108,7 @@ def Ausnahmen.befreit (a : Ausnahmen) : Wertung :=
   Wertung.ofBool (a.rezeptgebuehrBefreit || a.lebensbedarfHilfe || a.behindertenhilfeStaendig || a.organspende
     || a.mutterschaft)
 
-/-- § 52 Abs 1 Satz 4: Aufnahme- und Entlassungstag zählen beide; `none`, wenn die Entlassung vor der Aufnahme
+/-- § 52 Abs 1 Satz 3: Aufnahme- und Entlassungstag zählen beide; `none`, wenn die Entlassung vor der Aufnahme
 liegt. @key 10000568/p52/abs1/satz4 -/
 def pflegetage (auf ab : Nat) : Option Nat := if ab < auf then none else some (kalendertage auf ab)
 
@@ -115,7 +122,7 @@ def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (minderjaehrig : Bool) (ta
     { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := minderjaehrig,
       befreit := a.befreit }
 
-/-- 2026 kostet kein Jahr mehr als 335,50 Euro. -/
+/-- 2026 ergibt kein Aufruf mehr als 335,50 Euro. -/
 theorem hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorher c : Nat)
     (h : betrag 2026 p a m tage vorher = .cent c) : c ≤ 33550 := by
   unfold betrag Krankenanstalten.Kostenbeitrag.betrag at h

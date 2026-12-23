@@ -6,7 +6,7 @@ import AustrianLawLean.Krankenanstalten.Kostenbeitrag
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026 (Gesetzesnummer 20000106): § 74 (`LST40022192`, seit 1. Jänner
-2017, zuletzt geändert durch LGBl. Nr. 3/2018). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+2017, zuletzt geändert durch LGBl. Nr. 3/2018), § 73 (`LST40025315`). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **§ 74 Abs 1 Satz 1:** „Von sozialversicherten Patientinnen/Patienten der allgemeinen Gebührenklasse, für deren
   Anstaltspflege als Sachleistung Gebührenersätze zur Gänze durch einen Träger der Sozialversicherung bzw. die
@@ -17,33 +17,43 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026 (Gesetzesnummer 20000106): �
   Aufnahme und Entlassung innerhalb von 24 Stunden liegen, nur einmal zu entrichten.“
 * **§ 74 Abs 1 Z 4:** „Personen, bei denen eine besondere soziale Schutzbedürftigkeit gegeben ist.“ und
   „Jedenfalls ausgenommen von der Verpflichtung zur Entrichtung des Kostenbeitrages sind:“ (lit a, b).
+* **§ 73 Abs 4 Satz 2:** „Bei Überstellung einer in Anstaltspflege befindlichen Person in eine andere
+  Krankenanstalt hat nur die übernehmende Krankenanstalt Anspruch auf die Pflegegebühren
+  (Pflegegebührenersätze) bzw. LKF-Gebühren und den Kostenbeitrag nach § 74 für diesen Tag.“
+* **§ 82 Abs 2:** Fremde Staatsangehörige, für die Abs 1a nicht gilt, zahlen statt der Gebühren ‚sowie
+  Kostenbeiträge‘ die tatsächlichen Behandlungskosten, mit Ausnahmen (Eingabe `behandlungskostenStattBeitrag`).
 
 **Betrag:** Die 3,63 Euro sind der Ausgangsbetrag; § 74 Abs 3 valorisiert ihn jährlich. Für 2026 gilt die
-Verordnung LGBl. Nr. 122/2025 (§ 1: ‚beträgt 10,30 Euro pro Verpflegstag ab 1. Jänner 2026‘). Eine Verordnung für
-2027 wurde am 23. Dezember 2026 im RIS nicht gefunden.
+Verordnung LGBl. Nr. 122/2025 (§ 1: ‚beträgt 10,30 Euro pro Verpflegstag ab 1. Jänner 2026‘). Sie nennt kein
+Ablaufdatum; eine Verordnung für 2027 wurde am 23. Dezember 2026 im RIS nicht gefunden, das Modell nennt für 2027
+keinen Betrag.
 
 ## Geltungsbeginn
 
-Erfasst sind Verpflegstage ab 1. Jänner 2026 (LGBl. Nr. 122/2025, § 2). Für frühere Tage gilt die Vorgängerverordnung
+Erfasst sind nur Verpflegstage des Jahres 2026 (LGBl. Nr. 122/2025, in Kraft seit 1. Jänner 2026). Für frühere Tage gilt die Vorgängerverordnung
 weiter (§ 3 der Verordnung), sie ist nicht modelliert. § 74 Abs 7 gilt seit 1. Jänner 2017.
 
 ## Rechtsprechung
 
-Zu § 74 wurde keine Entscheidung gefunden (RIS am 23. Dezember 2026: VwGH mit ‚Kostenbeitrag Krankenanstalt‘
-(20 Treffer), LVwG ebenso (49 Treffer), VfGH mit ‚Krankenanstalt Pflegegebühr‘ (11 Treffer); keiner zu § 74). Ein
-Befund der Suche, kein Beweis, dass es keine gibt.
+Keine Entscheidung zu § 74 gefunden, die hier zitiert wird (RIS am 23. Dezember 2026). Gesucht mit ‚Kostenbeitrag
+Krankenanstalt‘: VfGH (13 Treffer, 4 gelesen), Justiz (14 Treffer, 2 gelesen), VwGH (20 Treffer) und LVwG (49
+Treffer), dort die Übersichten und einzelne Texte; die Abfragen nach der Norm lieferten beim VwGH und LVwG keine
+Treffer. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Beweis, dass es keine gibt.
 
 ## Befunde
 
-* **Höchstens 28 Tage je Jahr:** 2026 also höchstens 288,40 Euro (`hoechstens_2026`).
+* **Höchstens 28 Tage je Jahr:** 2026 also höchstens 288,40 Euro (`hoechstens_2026` für einen Aufruf; mehrere
+  Aufenthalte mit richtig gezählten Vortagen teilen die 28 Tage, `zwei_aufenthalte`).
 * **Unter 24 Stunden nur einmal:** Eine Aufnahme am Abend mit Entlassung am nächsten Morgen kostet einen Tag
   (`verpflegstage`).
 
 ## Nicht modelliert
 
+* Der weitere Kostenbeitrag bei mitversicherten Angehörigen (§ 447f Abs 7 ASVG), der neben diesen tritt.
 * § 74 Abs 2 und 4: Einbringung und Daten, keine Wirkung auf die Höhe.
 * § 74 Abs 5 und 6: weitere Beiträge von 1,45 und 0,73 Euro.
-* §§ 82 bis 85: Vorauszahlung, Einbringung, Verzugszinsen.
+* § 82 Abs 1 bis 1a, 3 ff., §§ 83 bis 85: Vorauszahlung, Einbringung, Verzugszinsen. Die Ausnahmen des § 82
+  Abs 2 sind nicht einzeln modelliert (Eingabe, siehe oben).
 * § 88, § 89, § 96: Leistungsabgeltung und Anspruchsdauer, § 74 bleibt unberührt.
 * §§ 75 bis 79: Sondergebühren.
 * Übrige Abschnitte (Errichtung, Betrieb, Organisation, Fonds, Strafen, Schluss): ohne Wirkung auf den Kostenbeitrag
@@ -76,9 +86,13 @@ structure Pflicht where
   ersaetzeSVTraeger : Bool
   /-- LKF-Gebührenersätze durch den Gesundheitsfonds Steiermark. -/
   lkfFonds : Bool
+  /-- § 82 Abs 2: fremde Staatsangehörige, die (ohne Ausnahme dieser Bestimmung) statt des Kostenbeitrags die
+  tatsächlichen Behandlungskosten zahlen. -/
+  behandlungskostenStattBeitrag : Bool
 
 def Pflicht.pflichtig (p : Pflicht) : Bool :=
   p.sozialversichert && p.allgemeineKlasse && (p.ersaetzeSVTraeger || p.lkfFonds)
+    && !p.behandlungskostenStattBeitrag
 
 /-- Ausnahmen nach § 74 Abs 1 Z 1 bis 4. -/
 structure Ausnahmen where
@@ -104,9 +118,16 @@ def Ausnahmen.befreit (a : Ausnahmen) : Wertung :=
       || a.einkommenBisRichtsatz))
     a.schutzbeduerftig
 
-/-- § 74 Abs 1 Satz 3: Verpflegstage aus Aufnahme- und Entlassungstag (laufende Tagesnummern); `none` bei
+/-- § 74 Abs 1 Satz 3 und § 73 Abs 4: Verpflegstage aus Aufnahme- und Entlassungstag (laufende Tagesnummern); `none` bei
 unmöglichen Angaben (Entlassung vor Aufnahme, oder innerhalb von 24 Stunden bei zwei Tagen Abstand).
-@key 20000106/p74/abs1/satz3 -/
+@key 20000106/p74/abs1/satz3
+@key 20000106/p73/abs4
+@nicht-modelliert 20000106/p73/abs1: Abgeltung durch Gebühren.
+@nicht-modelliert 20000106/p73/abs2: Sonderaufwendungen.
+@nicht-modelliert 20000106/p73/abs3: übrige Entgelte, ohne Wirkung auf den Kostenbeitrag.
+@nicht-modelliert 20000106/p73/abs5: Zuschläge in der Sonderklasse.
+@nicht-modelliert 20000106/p73/abs6: Entgelt für Begleitpersonen.
+@nicht-modelliert 20000106/p73/abs7: Entgelt für Begleitpersonen. -/
 def verpflegstage (auf ab : Nat) (innerhalb24h : Bool) : Option Nat :=
   if ab < auf then none
   else if innerhalb24h then (if ab ≤ auf + 1 then some 1 else none)
@@ -123,7 +144,7 @@ def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (minderjaehrig : Bool) (ta
     { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := minderjaehrig,
       befreit := a.befreit }
 
-/-- 2026 kostet kein Jahr mehr als 288,40 Euro. -/
+/-- 2026 ergibt kein Aufruf mehr als 288,40 Euro. -/
 theorem hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorher c : Nat)
     (h : betrag 2026 p a m tage vorher = .cent c) : c ≤ 28840 := by
   unfold betrag Krankenanstalten.Kostenbeitrag.betrag at h
@@ -140,13 +161,15 @@ theorem hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorher c 
       omega
 
 /-- Musterfälle nur für die Beispiele. -/
-def musterPflicht : Pflicht := ⟨true, true, true, false⟩
+def musterPflicht : Pflicht := ⟨true, true, true, false, false⟩
 def musterAusnahmen : Ausnahmen := ⟨false, false, false, false, false, .nein⟩
 
 example : betrag 2026 musterPflicht musterAusnahmen false 40 0 = .cent 28840 := by decide
 /-- Anwendung von `hoechstens_2026`. -/
 example : (28840 : Nat) ≤ 28840 :=
   hoechstens_2026 musterPflicht musterAusnahmen false 40 0 28840 (by decide)
+example : betrag 2026 { musterPflicht with behandlungskostenStattBeitrag := true } musterAusnahmen false 3 0
+    = .cent 0 := by decide
 example : betrag 2026 musterPflicht musterAusnahmen false 1 27 = .cent 1030 := by decide
 example : betrag 2026 musterPflicht musterAusnahmen false 1 28 = .cent 0 := by decide
 example : betrag 2027 musterPflicht musterAusnahmen false 3 0 = .keinBetragErfasst := by decide

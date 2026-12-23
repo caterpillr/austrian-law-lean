@@ -105,6 +105,18 @@ theorem betrag_monoton (satz : Option Nat) (hoechst : Nat) (t : Jahresteil) :
   · subst ha
     exact Or.inr rfl
 
+/-! ## Mehrere Aufenthalte im selben Jahr -/
+
+/-- Zwei Aufenthalte im selben Kalenderjahr, der zweite mit den zählenden Tagen des ersten als Vortagen, haben
+zusammen so viele zählende Tage wie ein Aufenthalt mit allen Tagen: die Höchstdauer gilt für das Jahr. -/
+theorem zwei_aufenthalte (h v t u : Nat) :
+    min t (h - v) + min u (h - (v + min t (h - v))) = min (t + u) (h - v) := by
+  omega
+
+/-- Anwendung: 20 und 12 Tage, Höchstdauer 28: zusammen 28. -/
+example : min 20 (28 - 0) + min 12 (28 - (0 + min 20 (28 - 0))) = min (20 + 12) (28 - 0) :=
+  zwei_aufenthalte 28 0 20 12
+
 /-! ## Jahreswechsel -/
 
 /-- Die zählenden Tage übersteigen nie die Höchstdauer. -/
@@ -135,7 +147,9 @@ example : min 10 28 ≤ min 3 28 + min (10 - 3) 28 := jahreswechsel_nie_weniger 
 /-- Zahl der Kalendertage von `auf` bis `ab`, beide eingeschlossen (Tage als laufende Nummern). -/
 def kalendertage (auf ab : Nat) : Nat := ab + 1 - auf
 
-/-- Alle vier Gesetze geben den Tag der Überstellung nur der übernehmenden Krankenanstalt. Zählt die erste
+/-- Der Tag der Überstellung gehört nur der übernehmenden Krankenanstalt: § 73 Abs 4 StKAG, § 62 Abs 1 SKAG,
+§ 41a Abs 5 Tir KAG; § 52 Abs 1 Oö. KAG nur bei Überstellung in eine andere öffentliche Krankenanstalt innerhalb
+Oberösterreichs. Zählt die erste
 Anstalt die Tage vor dem Überstellungstag `u` und die zweite ab `u`, ist kein Tag doppelt und keiner verloren
 (ausgewiesen: folgt aus der Zählung). -/
 theorem ueberstellung_ohne_doppelzaehlung (auf u ab : Nat) (h1 : auf < u) (h2 : u ≤ ab) :
