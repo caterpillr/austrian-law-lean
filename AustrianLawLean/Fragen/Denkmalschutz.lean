@@ -84,4 +84,30 @@ theorem frage_sondengaenger :
     verboten { sondengaenger with suchtDenkmale := false } = false := by
   decide
 
+open DMSG.Strafen AVG.Fristen in
+/-- **Frage:** Ich habe 2025 ohne Bewilligung ein geschütztes Haus verändert, das Bundesdenkmalamt hat erst 2028
+    davon erfahren. Ist die Sache nach einem Jahr verjährt?
+    **Antwort:** Nein. Bei den Verwaltungsübertretungen des § 37 laufen die Fristen erst ab Kenntnis des
+    Bundesdenkmalamtes und Ausforschung der Person (Abs 9), jedenfalls aber nur bis fünf Jahre nach Beendigung der
+    Tat. Annahmen: vorsätzliche Veränderung, beendet am 1. Juni 2025, Kenntnis 1. März 2028, ausgeforscht am
+    1. März 2029, Verfolgungshandlung am 15. März 2029, keine nicht eingerechneten Zeiten; geprüft wird ein
+    Straferkenntnis am 2. Juni 2026 (ein Jahr nach der Tat) und am 31. Mai 2030. -/
+theorem frage_denkmal_verjaehrung :
+    verjaehrungAbs9 kalender2026 .veraenderung ⟨2025, 6, 1⟩ (some ⟨2028, 3, 1⟩) (some ⟨2029, 3, 1⟩) 0 0
+      [tagNr 2029 3 15] (tagNr 2030 5 31) = some .nichtVerjaehrt ∧
+    verjaehrungAbs9 kalender2026 .veraenderung ⟨2025, 6, 1⟩ (some ⟨2028, 3, 1⟩) (some ⟨2029, 3, 1⟩) 0 0
+      [tagNr 2029 3 15] (tagNr 2026 6 2) = some .nichtVerjaehrt := by
+  decide
+
+open DMSG.Bodenfunde DMSG.Strafen in
+/-- **Frage:** Ich suche mit dem Metallsuchgerät ohne Bewilligung nach Münzen, und zwar auf einem Grundstück mit
+    geschütztem Bodendenkmal. Bekomme ich dafür zwei Strafen?
+    **Antwort:** Offen. Beide Verbote des § 10 sind verletzt; ob die Strafen nach § 22 Abs 2 VStG nebeneinander zu
+    verhängen sind oder die Geräteverwendung in der unbewilligten Nachforschung aufgeht, ist nicht entschieden.
+    Annahmen: Gesucht wird nach archäologischen Denkmalen (die Münzen sind solche, § 10 Abs 1), nicht in Vollziehung der
+    Gesetze, und mit Vorsatz. -/
+theorem frage_zwei_strafen :
+    geraetGesondert { sondengaenger with grundstueckMitGeschuetztemDenkmal := true } = .offen := by
+  decide
+
 end AustrianLawLean.Fragen.Denkmalschutz

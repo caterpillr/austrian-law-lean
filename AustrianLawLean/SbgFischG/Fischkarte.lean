@@ -1,3 +1,4 @@
+import AustrianLawLean.Fischerei.Altersgrenze
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Lebensalter
 
@@ -47,15 +48,17 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zu den modellierte
 * **Fischereiausübungsberechtigter (§ 2 Z 6):** Das Gesetz verlangt Karte *und* privatrechtliche Erlaubnis des
   Bewirtschafters. Das Modell übernimmt diese Berechtigung als Tatsache (`berechtigt`).
 
-**Lesart („vollendet“):** „bis zum vollendeten 15. Lebensjahr“ (§ 15 Abs 3 Z 1) wird als `alter < 15` gelesen (ein Fünfzehnjähriger ist
-nicht mehr erfasst: `fischenSbg 15 true false = .keinModellierterGrund`); „das 12. Lebensjahr vollendet haben“ (§ 16 Abs 3
-lit a) als `12 ≤ alter`. Das Gesetz sagt nicht, ob der Tag der Vollendung noch erfasst ist, und die Rechtsprechung ist dazu gespalten:
-Das Repo folgt der Konvention aus `Grundlagen/Lebensalter.lean` (das Alter gilt am Geburtstag schon, `Datum.vollendetAmAnfang`; eine
-Höchstgrenze endet am Geburtstag; VwGH 95/08/0240), während VwGH 84/03/0354 einen an die Vollendung anknüpfenden Rechtsverlust erst mit dem Ende des
-Geburtstags eintreten lässt (Spannung `vwgh_84_03_0354_ne_95_08_0240`; zum Salzburger Fischereigesetz gibt es keine Entscheidung). Mit
-`alter` gleich `Datum.lebensalter geb stichtag` (`fischenSbgAm`) endet Z 1 am 15. Geburtstag; nach der Ablaufregel wäre das 15. Lebensjahr
-an diesem Tag noch nicht vollendet (`fischenSbgAm_geburtstag` zeigt den Unterschied am Beispiel). Die andere Lesart ist im Modell
-nicht ausdrückbar.
+**Lesart („vollendet“):** „bis zum vollendeten 15. Lebensjahr“ (§ 15 Abs 3 Z 1) ist eine Höchstgrenze. Das Gesetz sagt nicht, ob der
+Tag der Vollendung noch erfasst ist, und die Rechtsprechung ist dazu gespalten: Nach VwGH 95/08/0240 endet das Alter mit Ablauf des
+Vortags (so auch die Konvention aus `Grundlagen/Lebensalter.lean`), VwGH 84/03/0354 lässt einen an die Vollendung anknüpfenden
+Rechtsverlust erst mit dem Ende des Geburtstags eintreten (Spannung `vwgh_84_03_0354_ne_95_08_0240`; zum Salzburger Fischereigesetz
+gibt es keine Entscheidung). `begleitAusnahmeW` (mit Geburtsdatum) gibt am 15. Geburtstag `offen`. Die Funktion `fischenSbg` mit
+ganzen Jahren liest `alter < 15`; an allen anderen Tagen stimmen beide überein (`begleitAusnahmeW_eq_fischenSbg`,
+`begleitAusnahmeW_geburtstag`). „das 12. Lebensjahr vollendet haben“ (§ 16 Abs 3 lit a) ist eine Untergrenze für den Erwerb
+eines Rechts und gilt am Geburtstag (`12 ≤ alter`, § 903 Satz 1 ABGB).
+
+**Stand ab 24. März 2020 (`sbgVorStand`):** Die gelesene Fassung von § 15 gilt seit diesem Tag. Davor brauchte es nach § 15 Abs 3
+die Gestattung des Bewirtschafters; für frühere Tage ist `begleitAusnahmeW` `offen`, ebenso für einen Tag vor der Geburt.
 
 ## Nicht modelliert
 
@@ -118,43 +121,6 @@ example : fischenSbg 16 false true = .berechtigt := by decide
 example : fischenSbg 16 false false = .keinModellierterGrund := by decide
 example : fischenSbg 13 false false = .keinModellierterGrund := by decide
 
-open AustrianLawLean.Grundlagen in
-/-- § 15 Abs 3 Z 1 mit Geburtsdatum und Stichtag: Das Alter ist `Datum.lebensalter` (Konvention des Repos, `Grundlagen/Lebensalter.lean`:
-das Lebensjahr gilt mit dem Anfang des Geburtstags als vollendet). „Bis zum vollendeten 15. Lebensjahr“ endet damit am 15. Geburtstag; die
-Spannung VwGH 84/03/0354 gegen VwGH 95/08/0240 ist nicht entschieden (siehe Dateikopf). -/
-def fischenSbgAm (geb stichtag : Datum) (begleitet berechtigt : Bool) : Fischen :=
-  fischenSbg (Datum.lebensalter geb stichtag) begleitet berechtigt
-
-open AustrianLawLean.Grundlagen in
-/-- Die Obergrenze von Z 1 folgt der Konvention: Ist das 15. Lebensjahr nach `Datum.vollendetAmAnfang` vollendet (für gültige Daten mit Geburt vor
-oder am Stichtag), gibt es keinen Begleitfall mehr (ausgewiesen: entfaltet die Definition und die Konvention). -/
-theorem fischenSbgAm_ab_fuenfzehn (geb stichtag : Datum) (berechtigt : Bool) (hg : geb.gueltig = true)
-    (hle : Datum.le geb stichtag = true) (h : Datum.vollendetAmAnfang geb stichtag 15 = true) :
-    fischenSbgAm geb stichtag true berechtigt ≠ .begleitet :=
-  fischenSbg_ab_fuenfzehn _ _ ((Datum.lebensalter_charakterisierung geb stichtag 15 hg hle).mp h)
-
-open AustrianLawLean.Grundlagen in
-/-- Ist das 15. Lebensjahr nach `Datum.vollendetAmAnfang` noch nicht vollendet, gilt Z 1 mit Begleitung (ausgewiesen: entfaltet die Definition und die
-Konvention). -/
-theorem fischenSbgAm_unter_fuenfzehn (geb stichtag : Datum) (berechtigt : Bool) (hg : geb.gueltig = true)
-    (hle : Datum.le geb stichtag = true) (h : Datum.vollendetAmAnfang geb stichtag 15 = false) :
-    fischenSbgAm geb stichtag true berechtigt = .begleitet := by
-  have h2 : ¬ 15 ≤ Datum.lebensalter geb stichtag := fun h' =>
-    absurd ((Datum.lebensalter_charakterisierung geb stichtag 15 hg hle).mpr h') (by simp [h])
-  exact fischenSbg_begleitet _ _ (by omega)
-
-open AustrianLawLean.Grundlagen in
-/-- Der Unterschied der Lesarten am Beispiel (15. Geburtstag am 15. Mai 2026, mit Begleitung, ohne Berechtigung): Nach der Konvention
-(`Datum.vollendetAmAnfang`) greift Z 1 an diesem Tag nicht mehr; nach der Ablaufregel (`Datum.vollendetNachAblauf`, VwGH 84/03/0354) wäre das
-15. Lebensjahr an diesem Tag noch nicht vollendet, und Z 1 würde noch gelten. Das Modell rechnet nur die erste Lesart; die zweite ist nur
-als Unterschied der beiden Vollendungsregeln gezeigt, nicht als Ergebnis der Prüfung. -/
-theorem fischenSbgAm_geburtstag :
-    fischenSbgAm ⟨2011, 5, 15⟩ ⟨2026, 5, 15⟩ true false = .keinModellierterGrund ∧
-    fischenSbgAm ⟨2011, 5, 16⟩ ⟨2026, 5, 15⟩ true false = .begleitet ∧
-    Datum.vollendetAmAnfang ⟨2011, 5, 15⟩ ⟨2026, 5, 15⟩ 15 = true ∧
-    Datum.vollendetNachAblauf ⟨2011, 5, 15⟩ ⟨2026, 5, 15⟩ 15 = false := by
-  decide
-
 /-- § 16 Abs 3 lit a bis d (notwendige Bedingungen, „darf nur … ausgestellt werden“): Liegen die Voraussetzungen vor?
 `ja` heißt nur, dass lit a bis d erfüllt sind, nicht, dass die Karte ausgestellt wird (Zuständigkeit, Antrag und Nachweis der
 Eignung nach § 17 sind nicht geprüft). `geeignet` (lit b, fischereifachliche Eignung) und `umlage` (lit d) sind Tatsachen;
@@ -186,5 +152,70 @@ example : jahresKarteVoraussetzungen 12 true offen true = offen := by decide
 example : jahresKarteVoraussetzungen 12 true nein true = nein := by decide
 example : jahresKarteVoraussetzungen 12 false offen true = nein := by decide
 example : jahresKarteVoraussetzungen 12 true ja false = nein := by decide
+
+/-! ## Dieselbe Obergrenze mit offenem Geburtstag -/
+
+open AustrianLawLean.Grundlagen AustrianLawLean.Fischerei
+
+/-- Liegt der Tag vor dem gelesenen Stand von § 15 (24. März 2020)? -/
+def sbgVorStand (d : Datum) : Bool := Datum.lt d ⟨2020, 3, 24⟩
+
+/-- § 15 Abs 3 Z 1 mit Geburtsdatum und Stichtag, ohne die Vollendungsregel festzulegen: Trägt die Begleitausnahme („bis zum
+vollendeten 15. Lebensjahr“)? `begleitet` wie bei `fischenSbg`. `offen` vor dem 24. März 2020 und für einen Stichtag vor der
+Geburt. -/
+def begleitAusnahmeW (geb stichtag : Datum) (begleitet : Bool) : Wertung :=
+  if sbgVorStand stichtag || Datum.lt stichtag geb then offen
+  else und (unterBisVollendet geb stichtag 15) (ofBool begleitet)
+
+/-- Im gelesenen Stand ist die Ausnahme nur am 15. Geburtstag offen und nur, wenn die Person begleitet wird. -/
+theorem begleitAusnahmeW_offen_gdw (geb stichtag : Datum) (begleitet : Bool)
+    (h0 : (sbgVorStand stichtag || Datum.lt stichtag geb) = false) :
+    begleitAusnahmeW geb stichtag begleitet = offen ↔ begleitet = true ∧ stichtag = Datum.geburtstag geb 15 := by
+  rw [← unterBisVollendet_offen_gdw]
+  unfold begleitAusnahmeW
+  rw [h0]
+  cases begleitet <;> cases unterBisVollendet geb stichtag 15 <;> simp [und, ofBool]
+
+/-- Außer am 15. Geburtstag stimmt die Begleitausnahme mit `fischenSbg` überein (gültige Daten, Geburt vor oder am Stichtag, im
+gelesenen Stand). -/
+theorem begleitAusnahmeW_eq_fischenSbg (geb stichtag : Datum) (begleitet berechtigt : Bool) (hg : geb.gueltig = true)
+    (hle : Datum.le geb stichtag = true) (hs : sbgVorStand stichtag = false) (h : stichtag ≠ Datum.geburtstag geb 15) :
+    begleitAusnahmeW geb stichtag begleitet =
+      ofBool (decide (fischenSbg (Datum.lebensalter geb stichtag) begleitet berechtigt = .begleitet)) := by
+  unfold begleitAusnahmeW
+  rw [hs, Datum.lt_eq_false_of_le stichtag geb hle]
+  simp only [Bool.or_self, Bool.false_eq_true, ↓reduceIte]
+  cases hu : unterBisVollendet geb stichtag 15 with
+  | ja =>
+    have h15 := unterBisVollendet_ja_lebensalter geb stichtag 15 hg hle hu
+    cases begleitet <;> cases berechtigt <;> simp [fischenSbg, h15, und, ofBool]
+  | nein =>
+    have h15 : ¬ Datum.lebensalter geb stichtag < 15 :=
+      Nat.not_lt.mpr (unterBisVollendet_nein_lebensalter geb stichtag 15 hg hle hu)
+    cases begleitet <;> cases berechtigt <;> simp [fischenSbg, h15, und, ofBool]
+  | offen => exact absurd ((unterBisVollendet_offen_gdw geb stichtag 15).mp hu) h
+
+/-- Am 15. Geburtstag gehen die Lesarten auseinander (15. Mai 2026, mit Begleitung, ohne Berechtigung): `begleitAusnahmeW` lässt
+den Tag offen, `fischenSbg` mit dem Alter nach der Konvention sagt schon `keinModellierterGrund`, nach der Ablaufregel
+(VwGH 84/03/0354) wäre das 15. Lebensjahr noch nicht vollendet. -/
+theorem begleitAusnahmeW_geburtstag :
+    begleitAusnahmeW ⟨2011, 5, 15⟩ ⟨2026, 5, 15⟩ true = offen ∧
+    fischenSbg (Datum.lebensalter ⟨2011, 5, 15⟩ ⟨2026, 5, 15⟩) true false = .keinModellierterGrund ∧
+    Datum.vollendetAmAnfang ⟨2011, 5, 15⟩ ⟨2026, 5, 15⟩ 15 = true ∧
+    Datum.vollendetNachAblauf ⟨2011, 5, 15⟩ ⟨2026, 5, 15⟩ 15 = false := by
+  decide
+
+example : begleitAusnahmeW ⟨2011, 5, 15⟩ ⟨2026, 5, 14⟩ true = ja := by decide
+example : begleitAusnahmeW ⟨2011, 5, 15⟩ ⟨2026, 5, 15⟩ true = offen := by decide
+example : begleitAusnahmeW ⟨2011, 5, 15⟩ ⟨2026, 5, 16⟩ true = nein := by decide
+example : begleitAusnahmeW ⟨2011, 5, 15⟩ ⟨2026, 5, 15⟩ false = nein := by decide
+-- Stand 24. März 2020, beidseitig, und Stichtag vor der Geburt.
+example : begleitAusnahmeW ⟨2010, 5, 15⟩ ⟨2020, 3, 23⟩ true = offen := by decide
+example : begleitAusnahmeW ⟨2010, 5, 15⟩ ⟨2020, 3, 24⟩ true = ja := by decide
+example : begleitAusnahmeW ⟨2025, 5, 15⟩ ⟨2025, 5, 14⟩ true = offen := by decide
+example : begleitAusnahmeW ⟨2025, 5, 15⟩ ⟨2025, 5, 15⟩ true = ja := by decide
+example : begleitAusnahmeW ⟨2012, 5, 15⟩ ⟨2026, 6, 1⟩ true =
+    ofBool (decide (fischenSbg (Datum.lebensalter ⟨2012, 5, 15⟩ ⟨2026, 6, 1⟩) true false = .begleitet)) :=
+  begleitAusnahmeW_eq_fischenSbg _ _ _ _ (by decide) (by decide) (by decide) (by decide)
 
 end AustrianLawLean.SbgFischG

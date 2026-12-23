@@ -40,6 +40,18 @@ open JournG.Kuendigung in
 theorem frage_urlaub_zehn_jahre :
     urlaubMindestWerktage ⟨2014, 3, 1⟩ ⟨2024, 3, 1⟩ = 30 ∧ urlaubMindestWerktage ⟨2014, 3, 1⟩ ⟨2024, 3, 2⟩ = 39 := by decide
 
+open JournG.Kuendigung in
+/-- **Frage:** Über den Zeitungsverlag ist das Insolvenzverfahren eröffnet. Ich bin seit drei Jahren Redakteurin, im Vertrag stehen sechs
+    Monate Kündigungsfrist. Muss der Insolvenzverwalter diese sechs Monate einhalten, wenn er nach § 25 Abs 1 IO kündigt?
+    **Antwort:** Nein, nach der Lesart des Modells: § 25 Abs 1 IO nennt die gesetzliche, die kollektivvertragliche und eine vereinbarte
+    **kürzere** Frist; das sind hier die drei Monate des § 4 JournG (angenommen: kein Kollektivvertrag mit längerer Frist, das
+    Arbeitsverhältnis ist angetreten, der Zeitraum der Z 1 bis 3 gewahrt und die Zeitungsunternehmung wird nicht aufgelassen; bei einer
+    Auflassung sind es sechs Monate nach § 10 JournG). Den Schaden kann die Redakteurin als Insolvenzforderung
+    verlangen (§ 25 Abs 2 IO, nicht modelliert). Zur Vorgängerbestimmung § 25 Abs 1 KO hat der OGH als Obersatz gesagt, dass der
+    Masseverwalter nur an die gesetzliche oder die vereinbarte kürzere Frist gebunden ist (4 Ob 88, 89/78, SZ 51/186); für das
+    geltende Recht und das JournG ist das eine Analogie. -/
+theorem frage_insolvenzverwalter_frist : fristInsolvenzverwalter false none (some 6) .offen 3 = some 3 := by decide
+
 /-! ## Verkauf der Zeitung -/
 
 open JournG.Veraeusserung in

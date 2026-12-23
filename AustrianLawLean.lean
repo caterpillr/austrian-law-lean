@@ -1279,6 +1279,7 @@ import AustrianLawLean.FinStrG.Verband
 import AustrianLawLean.FinStrG.Verjaehrung
 import AustrianLawLean.FinStrG.Zustaendigkeit
 import AustrianLawLean.Fischerei
+import AustrianLawLean.Fischerei.Altersgrenze
 import AustrianLawLean.FLAG.BeitragLandwirtschaft
 import AustrianLawLean.FLAG.Dienstgeberbeitrag
 import AustrianLawLean.FLAG.Familienbeihilfe
@@ -2950,6 +2951,7 @@ import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirFischG.Fischkarte
+import AustrianLawLean.TirFischG.Versagung
 import AustrianLawLean.TirGO.Gemeinderat
 import AustrianLawLean.TirGVBG.Dienstverhaeltnis
 import AustrianLawLean.TirHPG.Anwendungsbereich

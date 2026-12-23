@@ -58,7 +58,7 @@ die Voraussetzungen vorliegen.
   kann ein „ja“ nur in „nein“ oder „offen“ ändern.
 * **Fünf Prozent genau (`flaeche_grenze`, `flaeche_iff`):** Bei 10 000 m² Fläche des Grundbuchskörpers sind 500 m² Trennstücke
   zulässig, 501 nicht; allgemein genau dann, wenn 20 mal die Summe nicht größer ist als die Fläche des Grundbuchskörpers. Eine leere Liste
-  von Trennstücken erfüllt Abs 3 vacuously (`abs3Alle` ist dann `ja`); das Modell prüft nicht, dass es mindestens ein Trennstück gibt.
+  von Trennstücken erfüllt den Tatbestand des Abs 1 nicht (`abs3Alle` ist dann `nein`, `ohne_trennstueck_nein`).
 * **Fünf Jahre beidseitig (`frist_fuenf_jahre_grenze`):** Eine lastenfreie Abschreibung auf Grund dieses Absatzes am 13. 12. 2021 liegt
   für eine Bewilligung am 13. 12. 2026 noch im Zeitraum (nicht zulässig), am 12. 12. 2021 nicht mehr.
 
@@ -108,6 +108,16 @@ structure Trennstueck where
   /-- Steht dieser Wert „offenbar“ fest (Abs 3: „offenbar um nicht mehr als“)? Wertung; keine Voreinstellung. -/
   offenbar : Wertung
 
+/-- Die Art des bücherlichen Rechts, soweit § 13 Abs 5 danach unterscheidet: Z 1 nennt Dienstbarkeiten, Z 2 Grunddienstbarkeiten. -/
+inductive Lastart where
+  /-- Grunddienstbarkeit. -/
+  | grunddienstbarkeit
+  /-- Eine andere Dienstbarkeit. -/
+  | andereDienstbarkeit
+  /-- Kein Servitutsrecht (etwa ein Pfandrecht). -/
+  | sonstige
+  deriving DecidableEq, Repr
+
 /-- Ein bücherliches Recht am Grundbuchskörper und die drei Tatsachen des § 13 Abs 5, die es zur Nicht-Belastung machen. -/
 structure Last where
   /-- Abs 5 Z 1: Dienstbarkeit mit bestimmten räumlichen Grenzen (§ 12 Abs 2 GBG), die sich nicht auf die Trennstücke bezieht
@@ -117,6 +127,8 @@ structure Last where
   mituebertragen : Bool
   /-- Abs 5 Z 3: Der Buchberechtigte hat der lastenfreien Abschreibung zugestimmt. -/
   zugestimmt : Bool
+  /-- Art des Rechts: Z 1 wirkt nur bei Dienstbarkeiten, Z 2 nur bei Grunddienstbarkeiten. -/
+  art : Lastart
 
 /-- § 13 Abs 5: Die Last gilt als Belastung im Sinn des Abs 4, wenn **keine** der drei Ausnahmen der Ziffern 1 bis 3 zutrifft.
     @key 10001787/p13/abs5/satz1
@@ -124,7 +136,19 @@ structure Last where
     @key 10001787/p13/abs5/z2
     @key 10001787/p13/abs5/z3 -/
 def Last.giltAlsBelastung (l : Last) : Bool :=
-  !(l.raeumlichBegrenztOhneBezug || l.mituebertragen || l.zugestimmt)
+  !((l.raeumlichBegrenztOhneBezug && l.art != .sonstige) || (l.mituebertragen && l.art == .grunddienstbarkeit) || l.zugestimmt)
+
+/-- **Satz (Abs 5 Z 1 und 2):** Ein Recht, das keine Dienstbarkeit ist (etwa ein Pfandrecht), gilt ohne Zustimmung immer als Belastung,
+    welche Angaben zu räumlichen Grenzen oder zur Mitübertragung auch gemacht werden. -/
+theorem sonstige_last_ohne_zustimmung_belastet (r m : Bool) :
+    (Last.mk r m false .sonstige).giltAlsBelastung = true := by
+  cases r <;> cases m <;> rfl
+
+/-- **Satz (Abs 5 Z 1 und 2 bei einer anderen Dienstbarkeit):** Z 1 nimmt sie aus der Belastung aus, die Mitübertragung nach Z 2
+    (nur Grunddienstbarkeiten) nicht. -/
+theorem andere_dienstbarkeit_nur_z1 :
+    (Last.mk true false false .andereDienstbarkeit).giltAlsBelastung = false ∧
+    (Last.mk false true false .andereDienstbarkeit).giltAlsBelastung = true := by decide
 
 /-- § 13 Abs 4 Satz 1 („belasteten Grundbuchskörper“) in Verbindung mit Abs 5: Der Grundbuchskörper ist belastet, wenn mindestens eine
     seiner Lasten als Belastung gilt. -/
@@ -155,9 +179,10 @@ def abs3 (t : Trennstueck) : Wertung :=
   Wertung.und (Wertung.ofBool (decide (t.wertverlustCent ≤ wertgrenzeCent))) t.offenbar
 
 /-- § 13 Abs 3 („jedes einzelnen Trennstücks“): Alle Trennstücke erfüllen Abs 3; ein überschrittenes Trennstück entscheidet auf `nein`
-    (Feststehend schlägt offen). -/
+    (Feststehend schlägt offen). Ohne Trennstück ist der Tatbestand des § 13 Abs 1 („ein Trennstück oder mehrere Trennstücke“) nicht
+    erfüllt: `nein`. -/
 def abs3Alle (ts : List Trennstueck) : Wertung :=
-  ts.foldl (fun acc t => Wertung.und acc (abs3 t)) .ja
+  if ts.isEmpty then .nein else ts.foldl (fun acc t => Wertung.und acc (abs3 t)) .ja
 
 /-- Summe der Flächeninhalte der Trennstücke in Quadratmetern (Abs 4 Z 2). -/
 def flaecheSumme (ts : List Trennstueck) : Nat := (ts.map Trennstueck.flaecheQm).sum
@@ -246,7 +271,7 @@ theorem abs4Z1_grenze :
 
 /-- **Satz:** Alle Trennstücke erfüllen Abs 3 genau dann, wenn jedes einzelne es tut (ein `foldl` über die Liste ist das „jedes einzelnen
     Trennstücks“ des Wortlauts). -/
-theorem abs3Alle_ja_iff (ts : List Trennstueck) : abs3Alle ts = .ja ↔ ∀ t ∈ ts, abs3 t = .ja := by
+theorem abs3Alle_ja_iff (ts : List Trennstueck) : abs3Alle ts = .ja ↔ ts ≠ [] ∧ ∀ t ∈ ts, abs3 t = .ja := by
   have key : ∀ (acc : Wertung) (ts : List Trennstueck),
       ts.foldl (fun a t => Wertung.und a (abs3 t)) acc = .ja ↔ acc = .ja ∧ ∀ t ∈ ts, abs3 t = .ja := by
     intro acc ts
@@ -258,8 +283,14 @@ theorem abs3Alle_ja_iff (ts : List Trennstueck) : abs3Alle ts = .ja ↔ ∀ t �
       · rintro ⟨⟨h1, h2⟩, h3⟩; exact ⟨h1, h2, h3⟩
       · rintro ⟨h1, h2, h3⟩; exact ⟨⟨h1, h2⟩, h3⟩
   unfold abs3Alle
-  rw [key]
-  simp
+  cases ts with
+  | nil => simp
+  | cons x xs =>
+    simp only [List.isEmpty_cons, Bool.false_eq_true, ite_false, key]
+    simp
+
+/-- Ohne Trennstück gibt es den Weg des § 13 nicht. -/
+theorem ohne_trennstueck_nein : abs3Alle [] = .nein := by decide
 
 /-- **Satz (Monotonie in der Zahl):** Verringert sich der Wertverlust eines Trennstücks (bei gleicher Offenbarkeit), bleibt Abs 3 erfüllt.
     Eine Grenze, die nur nach oben begrenzt, wird mit weniger Wertverlust nicht schlechter. -/
@@ -304,7 +335,7 @@ theorem zustimmung_macht_unbelastet (ls : List Last) (h : ∀ l ∈ ls, l.zugest
     frühere lastenfreie Abschreibung, Bewilligung am 13. Dezember 2026, Dienstbarkeit unbehindert. -/
 def beispielBelastet : Fall where
   trennstuecke := [⟨200, 150000, .ja⟩]
-  lasten := [⟨false, false, false⟩]
+  lasten := [⟨false, false, false, .sonstige⟩]
   gesamt := ⟨5000000, 4850000, 0, .ja⟩
   grundbuchskoerperQm := 10000
   fruehere := none
@@ -329,7 +360,7 @@ theorem beispiel_offen_und_nein :
 /-- **Beispiel zu `zustimmung_macht_unbelastet`:** Hat der Hypothekargläubiger zugestimmt, ist der Grundbuchskörper unbelastet, und die
     Abs-4-Voraussetzungen (hier: 600 m², 6 Prozent) sind nicht zu prüfen; die Abschreibung ist zulässig. -/
 theorem beispiel_zustimmung :
-    zulaessig { beispielBelastet with lasten := [⟨false, false, true⟩], trennstuecke := [⟨600, 150000, .ja⟩] } = .ja := by decide
+    zulaessig { beispielBelastet with lasten := [⟨false, false, true, .sonstige⟩], trennstuecke := [⟨600, 150000, .ja⟩] } = .ja := by decide
 
 /-- **Befund (Lesart, siehe Kopf):** Bei unbelastetem Grundbuchskörper dürfen drei Trennstücke zu je 2 000 Euro Wertverlust (zusammen
     6 000 Euro) gleichzeitig abgeschrieben werden: Abs 3 begrenzt nur jedes einzelne. -/
