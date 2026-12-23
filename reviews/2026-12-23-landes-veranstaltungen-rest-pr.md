@@ -1,5 +1,7 @@
 # Review: Landes-Veranstaltungsgesetze Tirol, Vorarlberg, Salzburg (23. 12. 2026)
 
+Hinweis der Maintainer: Stand vor der Schlussprüfung; Code und Verweise auf Arbeitsdateien können überholt sein (siehe `2026-12-23-pr1309-maintainer.md`).
+
 Geprüft: `TirVAG/Anmeldung.lean`, `VbgVAG/Bewilligung.lean`, `SbgVAG/Anmeldung.lean`, `Fragen/LandesVeranstaltungenRest.lean` gegen die
 gespeicherten RIS-Seiten (ohne neue Abfragen; Beweise nicht neu gebaut). Die sieben Fragen wurden vorab ohne Code beantwortet.
 

@@ -1,5 +1,7 @@
 # Review: Landes-Veranstaltungsgesetze Tirol, Vorarlberg, Salzburg
 
+Hinweis der Maintainer: Stand vor der Schlussprüfung; Code und Verweise auf Arbeitsdateien können überholt sein (siehe `2026-12-23-pr1309-maintainer.md`).
+
 ## Ergebnis
 Nicht abnahmereif: Salzburg § 13 Abs 2 lit b hat eine falsche Uhrzeit, mehrere Antworten und Funktionen geben Lesern ein falsches Ergebnis, und die Fragen passen nicht mehr zum geänderten Tirol-Modul (TirVAG wurde während des Reviews bearbeitet; geprüft ist der Stand von 16:16).
 

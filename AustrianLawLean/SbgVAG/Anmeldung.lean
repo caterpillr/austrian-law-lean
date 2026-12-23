@@ -7,7 +7,8 @@ import AustrianLawLean.ARG.Feiertage
 Fassung: RIS, Landesrecht konsolidiert, Gesetzesnummer 20001596, Dokumentnummer LSB40030578 (Kopf); Kurztitel „Salzburger
 Veranstaltungsgesetz 2026“, Abkürzung „S.VAG 2026“, Kundmachung „LGBl Nr 32/2026“, Inkrafttreten 1. Mai 2026 (§ 33 Abs 1:
 „mit dem auf die Kundmachung folgenden Monat“). Paragraphen gelesen am 23. Dezember 2026 (je Dokumentnummer: § 3
-LSB40030547, § 4 LSB40030548, § 6 LSB40030550, § 13 LSB40030557, § 14 LSB40030558, § 23 LSB40030567, § 30 LSB40030574).
+LSB40030547, § 4 LSB40030548, § 6 LSB40030550, § 13 LSB40030557, § 14 LSB40030558, § 23 LSB40030567, § 30 LSB40030574,
+§ 33 LSB40030577).
 Das Salzburger Veranstaltungsgesetz 1997 (LGBl Nr 100/1997) tritt mit demselben Zeitpunkt außer Kraft (§ 33 Abs 2).
 CC BY 4.0.
 
@@ -50,20 +51,25 @@ LGBl Nr 46/2019, weiter.“ Für solche Verfahren gelten die Funktionen nicht; d
 
 ## Rechtsprechung
 
-Gesucht am 23. Dezember 2026 im RIS (LVwG, Suchworte „Salzburger Veranstaltungsgesetz“, Salzburg: 5 Treffer). Gelesen ist der
+Gesucht am 23. Dezember 2026 im RIS (LVwG, Suchworte ‚Salzburger Veranstaltungsgesetz‘, Salzburg: 5 Treffer). Gelesen ist der
 Rechtssatz LVwG Salzburg 4. 4. 2019, 405-10/678/1/9-2019, ECLI:AT:LVWGSA:2019:405.10.678.1.9.2019 (Anmeldepflicht nach § 12
-S.VAG 1997). Er erging zum Gesetz von 1997 und wird nicht auf das Gesetz von 2026 übertragen. Die übrigen Treffer sind nicht
-gelesen.
+S.VAG 1997). Er erging zum Gesetz von 1997 und wird nicht auf das Gesetz von 2026 übertragen. Gelesen ist außerdem VwGH 17. 1. 2018,
+Ra 2017/02/0234, ECLI:AT:VWGH:2018:RA2017020234.L00 (Zuständigkeit der Landespolizeidirektion für Verwaltungsstrafen nach dem Gesetz von
+1997): keine der hier modellierten Regeln. Die übrigen Treffer sind nicht gelesen, beim VfGH ist nicht abgefragt.
 
 ## Annahmen und Lesarten
 
-1. **Werktage (§ 14 Abs 1):** Ihre Zahl ist eine Eingabe; das Modell zählt sie nicht. Liegt der siebente Werktag vor der Veranstaltung
+1. **Werktage (§ 14 Abs 1):** Ihre Zahl ist eine Eingabe; das Modell zählt sie nicht. Gezählt werden die Werktage vom Anmeldetag
+   (mitgezählt) bis zum Tag vor der Veranstaltung: Wer am siebenten Werktag davor anmeldet, kommt auf sieben
+   (`anmeldung_am_siebenten_werktag`), am dritten auf drei (`anmeldung_am_dritten_werktag`). Ob der Samstag ein Werktag ist, sagt § 14
+   nicht; das ist eine offene Annahme, die der Aufrufer beim Zählen trifft. Liegt der siebente Werktag vor der Veranstaltung
    noch vor dem 1. Mai 2026 (Veranstaltungen in den ersten Tagen der Geltung), gibt das Modell keine Antwort.
 2. **Letzter Satz des § 13 Abs 2** („Dies gilt jedoch nicht für …“): auf alle drei lit bezogen.
 3. **Zeiten:** „nicht vor 7:00 Uhr beginnt“ erlaubt 7:00; „nicht nach 24:00 Uhr endet“ und „nicht nach 22:00 Uhr endet“ erlauben
    das Ende genau dann.
-4. **Wertungen:** Ob bei der Veranstaltung „keine Gefährdung der teilnehmenden Personen zu erwarten ist“ (§ 13 Abs 2) und ob
-   außergewöhnliche oder unvorhersehbare Umstände vorliegen (§ 14 Abs 1), entscheidet der Aufrufer (`Wertung`).
+4. **Wertungen:** Ob bei der Veranstaltung „keine Gefährdung der teilnehmenden Personen zu erwarten ist“ (§ 13 Abs 2) und ob die
+   Siebentagefrist wegen außergewöhnlicher oder unvorhersehbarer Umstände nicht eingehalten werden konnte (§ 14 Abs 1; bloß dass solche
+   Umstände vorliegen, genügt nicht), entscheidet der Aufrufer (`Wertung`).
 
 ## Befunde
 
@@ -115,7 +121,10 @@ structure Ausnahme where
 def geltungsbeginn : Datum := { jahr := 2026, monat := 5, tag := 1 }
 
 /-- § 13 Abs 2: von der Anmeldepflicht ausgenommen. `some .nein` heißt nur: nicht nach Abs 2 (die Gemeinde kann nach Abs 3 durch
-Verordnung ausnehmen). `none` auch, wenn das Ende vor dem Beginn liegt (Eingabefehler, etwa 2:00 als 120 statt 1560). -/
+Verordnung ausnehmen). `none` auch, wenn das Ende vor dem Beginn liegt (Eingabefehler, etwa 2:00 als 120 statt 1560). Vorausgesetzt ist, dass
+das Gesetz gilt (§ 1 Abs 4 nimmt etwa Spielplätze und Filmvorführungen im Freien mit bis zu 500 Besuchern aus) und die Veranstaltung nicht
+bewilligungspflichtig ist (§ 13 Abs 1; die Bewilligungspflicht nach § 4 ist nicht modelliert): `some .ja` heißt nicht, dass keine
+Bewilligung nötig ist. -/
 def ausgenommen (stichtag : Datum) (a : Ausnahme) : Option Wertung :=
   if Datum.le geltungsbeginn stichtag && decide (a.beginn ≤ a.ende) then
     some (if !a.verboteneArt &&
@@ -127,16 +136,18 @@ def ausgenommen (stichtag : Datum) (a : Ausnahme) : Option Wertung :=
   else none
 
 /-- § 3 Abs 2: Großveranstaltung bei mehr als 2.000 gleichzeitig erwarteten teilnehmenden Personen (ohne die Personen, die nach
-§ 3 Abs 2 nicht mitzählen). Setzt eine anmeldepflichtige Veranstaltung voraus. -/
+§ 3 Abs 2 nicht mitzählen). Setzt eine anmeldepflichtige Veranstaltung voraus, also auch, dass das Gesetz gilt (§ 1 Abs 4) und die
+Veranstaltung nicht bewilligungspflichtig ist (§ 4). -/
 def istGrossveranstaltung (stichtag : Datum) (teilnehmer : Nat) : Option Bool :=
   if Datum.le geltungsbeginn stichtag then some (decide (2000 < teilnehmer)) else none
 
-/-- § 14 Abs 1: sieben Werktage, bei außergewöhnlichen oder unvorhersehbaren Umständen bis zu drei. `siebenterWerktag` ist der
-siebente Werktag vor der Veranstaltung (der letzte Tag der Regelfrist), `werktage` die Zahl der Werktage zwischen Anmeldung und
-Veranstaltung. Lag jener Tag vor dem Inkrafttreten, `none`. -/
-def rechtzeitig (siebenterWerktag : Datum) (werktage : Nat) (ausnahmeUmstaende : Wertung) : Option Wertung :=
+/-- § 14 Abs 1: sieben Werktage; konnte diese Frist wegen außergewöhnlicher oder unvorhersehbarer Umstände nicht eingehalten werden
+(`fristNichtEinhaltbar`), bis zu drei. `siebenterWerktag` ist der siebente Werktag vor der Veranstaltung (der letzte Tag der Regelfrist),
+`werktage` die Zahl der Werktage vom Anmeldetag (mitgezählt) bis zum Tag vor der Veranstaltung. Ob der Samstag zählt, entscheidet der
+Aufrufer (offene Annahme). Lag der siebente Werktag vor dem Inkrafttreten, `none`. -/
+def rechtzeitig (siebenterWerktag : Datum) (werktage : Nat) (fristNichtEinhaltbar : Wertung) : Option Wertung :=
   if Datum.le geltungsbeginn siebenterWerktag then
-    some (if 7 ≤ werktage then .ja else if 3 ≤ werktage then ausnahmeUmstaende else .nein)
+    some (if 7 ≤ werktage then .ja else if 3 ≤ werktage then fristNichtEinhaltbar else .nein)
   else none
 
 /-- Ist der Tag ein Karfreitag oder ein 24. Dezember? -/
@@ -157,7 +168,7 @@ def geldstrafeCent (tattag : Datum) (litFOderJ : Bool) : Option (Option Nat × N
   else none
 
 /-- § 13 Abs 2 letzter Satz, ausgewiesen (entfaltet nur die Definition): keine der drei Ausnahmen gilt für Motorsport, Schusswaffen oder Spielapparate. -/
-theorem verbotene_art_nie_ausgenommen (d : Datum) (a : Ausnahme) (hd : Datum.le geltungsbeginn d = true)
+theorem verbotene_art_nicht_nach_abs2 (d : Datum) (a : Ausnahme) (hd : Datum.le geltungsbeginn d = true)
     (hz : a.beginn ≤ a.ende) (h : a.verboteneArt = true) : ausgenommen d a = some .nein := by
   simp [ausgenommen, hd, hz, h]
 
@@ -170,7 +181,7 @@ def beispielStaette : Ausnahme :=
 
 /-- Dieselbe Veranstaltung mit Schusswaffen. -/
 example : ausgenommen beispielTag { beispielStaette with verboteneArt := true } = some .nein :=
-  verbotene_art_nie_ausgenommen _ _ (by decide) (by decide) rfl
+  verbotene_art_nicht_nach_abs2 _ _ (by decide) (by decide) rfl
 
 /-- § 13 Abs 2 an den Grenzen: 500 und 501 Personen, 6:59 und 7:00, Ende 24:00 (lit b) und 22:00 (lit c), 600 und 601 im Freien,
 500 und 501 Plätze im Gastgewerbe; vor dem 1. Mai 2026 keine Antwort. -/
@@ -185,6 +196,8 @@ theorem ausnahme_anmeldung_grenze :
     ausgenommen beispielTag { beispielStaette with ort := .freiluft, zahl := 600 } = some .ja ∧
     ausgenommen beispielTag { beispielStaette with ort := .freiluft, zahl := 601 } = some .nein ∧
     ausgenommen beispielTag { beispielStaette with ort := .freiluft, ende := 1321 } = some .nein ∧
+    ausgenommen beispielTag { beispielStaette with ort := .freiluft, beginn := 419 } = some .nein ∧
+    ausgenommen beispielTag { beispielStaette with ort := .freiluft, beginn := 420 } = some .ja ∧
     ausgenommen beispielTag { beispielStaette with ort := .gastgewerbe } = some .ja ∧
     ausgenommen beispielTag { beispielStaette with ort := .gastgewerbe, zahl := 501 } = some .nein ∧
     ausgenommen beispielTag { beispielStaette with keineGefaehrdung := .nein } = some .nein ∧
@@ -203,7 +216,21 @@ theorem werktage_anmeldung :
     rechtzeitig beispielTag 7 .nein = some .ja ∧ rechtzeitig beispielTag 6 .nein = some .nein ∧
     rechtzeitig beispielTag 3 .ja = some .ja ∧ rechtzeitig beispielTag 2 .ja = some .nein ∧
     rechtzeitig beispielTag 6 .offen = some .offen ∧
-    rechtzeitig { jahr := 2026, monat := 4, tag := 30 } 7 .nein = none := by
+    rechtzeitig { jahr := 2026, monat := 4, tag := 30 } 7 .nein = none ∧
+    rechtzeitig { jahr := 2026, monat := 5, tag := 1 } 7 .nein = some .ja := by
+  decide +kernel
+
+/-- § 14 Abs 1 am Grenzfall der Regelfrist: Anmeldung am siebenten Werktag vor der Veranstaltung (sieben Werktage vom Anmeldetag an) ist
+ohne besondere Umstände rechtzeitig, am sechsten nicht. -/
+theorem anmeldung_am_siebenten_werktag :
+    rechtzeitig beispielTag 7 .nein = some .ja ∧ rechtzeitig beispielTag 6 .nein = some .nein := by
+  decide +kernel
+
+/-- § 14 Abs 1 am Grenzfall der verkürzten Frist: Anmeldung am dritten Werktag vor der Veranstaltung ist rechtzeitig, wenn die
+Siebentagefrist wegen außergewöhnlicher oder unvorhersehbarer Umstände nicht eingehalten werden konnte, sonst nicht. -/
+theorem anmeldung_am_dritten_werktag :
+    rechtzeitig beispielTag 3 .ja = some .ja ∧ rechtzeitig beispielTag 3 .nein = some .nein ∧
+    rechtzeitig beispielTag 3 .offen = some .offen := by
   decide +kernel
 
 /-- § 23 Abs 1: Karfreitag (26. März 2027) und 24. Dezember; jedes der beiden Merkmale genügt. -/
@@ -213,6 +240,8 @@ theorem karfreitag_verbot :
     verbotenNachAbs1 { jahr := 2027, monat := 3, tag := 26 } .nein .nein = .nein ∧
     verbotenNachAbs1 { jahr := 2027, monat := 3, tag := 26 } .nein .offen = .offen ∧
     verbotenNachAbs1 { jahr := 2027, monat := 3, tag := 25 } .ja .ja = .nein ∧
+    verbotenNachAbs1 { jahr := 2027, monat := 12, tag := 23 } .ja .ja = .nein ∧
+    verbotenNachAbs1 { jahr := 2027, monat := 11, tag := 24 } .ja .ja = .nein ∧
     verbotenNachAbs1 { jahr := 2026, monat := 4, tag := 3 } .ja .ja = .offen := by
   decide +kernel
 

@@ -22,8 +22,9 @@ wenn der Verein ein anmeldepflichtiges Fest ohne Anmeldung durchführt?
 * **Anzeige statt Anmeldung (`faell_einstufung`):** 280 Personen liegen unter den 300 des § 4 Abs 1 Z 1, die Musik überschreitet die
   Grenzwerte nicht; es ist also nicht anmeldepflichtig, aber nach § 5 Z 1 anzuzeigen. Mit 300 Personen oder geplanter Pyrotechnik wäre es
   anmeldepflichtig (`variante_anmeldepflichtig`).
-* **Eine Woche Vorlauf (`faell_anzeige_frist`):** Die Anzeige am 12. Juni 2027 wahrt die Frist von § 23 Abs 8 (zurückgerechnet: sieben Tage vor dem
-  19. Juni ist Samstag, der 12. Juni), eine am 13. Juni nicht.
+* **Eine Woche Vorlauf (`faell_anzeige_frist`):** Zurückgerechnet ist der letzte Tag der Frist des § 23 Abs 8 der 12. Juni 2027, ein Samstag.
+  Die Anzeige am Freitag, 11. Juni, wahrt die Frist, eine am 12. Juni nach der Lesart des § 33 Abs 2 AVG nicht sicher (offen), eine am
+  13. Juni nicht.
 * **Der Verein braucht einen Geschäftsführer (`faell_geschaeftsfuehrer`):** Er ist keine natürliche Person (§ 7 Abs 1). Person A scheidet
   aus: Eine vorsätzliche Verurteilung zu mehr als drei Monaten Freiheitsstrafe, nicht getilgt, nimmt die Zuverlässigkeit (§ 6 Abs 3 Z 1); 
   § 9 Abs 1 spricht vom Ausschluss von der Durchführung; ob es für die
@@ -65,9 +66,10 @@ theorem faell_einstufung :
     fest.oeffentlich = true ∧ fest.anmeldepflichtW = .nein ∧ fest.anzeigepflichtW = .ja := by
   decide
 
-/-- Teil 2: Anzeige am 12. Juni 2027 wahrt eine Woche vor dem Beginn am 19. Juni, am 13. Juni nicht mehr. -/
+/-- Teil 2: Anzeige am 11. Juni 2027 wahrt eine Woche vor dem Beginn am 19. Juni, am Samstag, 12. Juni, ist offen, am 13. Juni nicht mehr. -/
 theorem faell_anzeige_frist :
-    Verfahren.rechtzeitigVorher Verfahren.vorlaufWoche ⟨2027, 6, 12⟩ ⟨2027, 6, 19⟩ = .ja ∧
+    Verfahren.rechtzeitigVorher Verfahren.vorlaufWoche ⟨2027, 6, 11⟩ ⟨2027, 6, 19⟩ = .ja ∧
+    Verfahren.rechtzeitigVorher Verfahren.vorlaufWoche ⟨2027, 6, 12⟩ ⟨2027, 6, 19⟩ = .offen ∧
     Verfahren.rechtzeitigVorher Verfahren.vorlaufWoche ⟨2027, 6, 13⟩ ⟨2027, 6, 19⟩ = .nein := by
   decide
 
