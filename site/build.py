@@ -327,7 +327,7 @@ THEMA_GESETZ = {
        "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG",
     6: "AGesVG AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG WrVG "
        "NOeVAG StmkVAG KtnVAG NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG GuetbefG SeilbG SchFG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht "
-       "FSGGV LandesProstitution KtnProstG NOeProstG StmkProstG WrProstG WrWettG StEG",
+       "FSGGV LandesProstitution OoeProstG KtnProstG NOeProstG StmkProstG WrProstG WrWettG StEG",
     7: "BVG EMRK StGG DSG DSGVO NRWO GemeindeWahl SbgGWO BgldGWO StmkGWO KtnLWO LTWO SbgLTWO TirLTWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG IntG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
        "AHG PolBEG JN ZPO UrhG MedienG VersG RAO NO WTBG NISG EGovG KDDG Landesverfassung GOGNR PersFrBVG GRBG StVStGermain StVWien VoGrG "
        "GebAG VolksAG RATG GemeindeOrdnung BgldGO KtnAGO NOeGO OoeGO SbgGO StmkGO TirGO KtnPFG SbgPFG VbgPFG KtnFwG NOeFwG OoeFwG StmkFwG VbgFwG WrFwG TirLFG SbgFwG BgldFwG",
@@ -1762,6 +1762,7 @@ FRAGEN_GRUPPE = {
     "KaerntnerJugendschutz": 2,  # AustrianLawLean/Fragen/KaerntnerJugendschutz.lean
     "LandesVeranstaltungen": 6,  # AustrianLawLean/Fragen/LandesVeranstaltungen.lean
     "LandesProstitution": 7,  # AustrianLawLean/Fragen/LandesProstitution.lean
+    "ProstitutionLaender": 7,  # AustrianLawLean/Fragen/ProstitutionLaender.lean
     "Entschaedigungen": 1,  # AustrianLawLean/Fragen/Entschaedigungen.lean
     "Tanzschulen": 5,  # AustrianLawLean/Fragen/Tanzschulen.lean
     "Feuerwehr": 6, "Jagdgesetze": 4,
