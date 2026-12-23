@@ -64,7 +64,7 @@ im Bundesgesetzblatt wurde nicht gefunden.
 **Modell:** entscheidet nicht zwischen den Lesarten. `gesetzlich` (Änderung erst mit der Kundmachung),
 `rechnerisch` (Änderung kraft Gesetzes) und `behoerdenangabe` stehen nebeneinander, `urteil` ist offen, wo sie
 auseinandergehen; `urteil_beispiele` zeigt den Unterschied an 95 Euro. Für eine Änderung kraft Gesetzes spricht
-der Wortlaut ‚ändern sich‘; die Kundmachungspflicht und § 32 Abs 2 Z 3 lassen die andere Lesart zu.
+der Wortlaut „ändern sich“; die Kundmachungspflicht und § 32 Abs 2 Z 3 lassen die andere Lesart zu.
 
 Auch die Strafbestimmung knüpft an einen Akt des Ministers an: § 32 Abs 2 Z 3 VZKG misst an „§ 26 Abs. 1 und
 den vom Bundesminister für Arbeit, Soziales und Konsumentenschutz gemäß § 26 Abs. 2 und 3 Z 2 erlassenen
