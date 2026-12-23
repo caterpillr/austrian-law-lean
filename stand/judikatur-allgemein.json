@@ -1665,6 +1665,14 @@
       "dateien": [
         "AustrianLawLean/VolksAG/Kommissionen.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "EuropawahlO §79",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
     }
   ]
 }
