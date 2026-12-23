@@ -1,0 +1,74 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000208",
+  "normen": [
+    {
+      "kurz": "TVG 2003",
+      "land": "Tirol",
+      "gesetzesnummer": "20000208",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LTI30000209",
+      "ohne_normtext": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2003",
+      "land": "Tirol",
+      "gesetzesnummer": "20000208",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LTI40052286",
+      "hash": "sha256:babefc884ea3b1f1a1f3439e0f8e893e715c9d68724bd5925d8f29b5d35d7d73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2003",
+      "land": "Tirol",
+      "gesetzesnummer": "20000208",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40052288",
+      "hash": "sha256:d334f3e5826a1dc638fa9b4abd8ad788f85210bf2c56525cb0e0775a40bae8d8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2003",
+      "land": "Tirol",
+      "gesetzesnummer": "20000208",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40049217",
+      "hash": "sha256:96d4693271c9d89713f124f38455870425c2e8efc680c9355a8e5545c7ba021f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Anmeldung.lean"
+      ]
+    },
+    {
+      "kurz": "TVG 2003",
+      "land": "Tirol",
+      "gesetzesnummer": "20000208",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40049218",
+      "hash": "sha256:d4547575ad68bb85f02b41533de803932fde410ba1b66149621dd03adac5bec0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TirVAG/Anmeldung.lean"
+      ]
+    }
+  ]
+}

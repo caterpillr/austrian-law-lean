@@ -1,0 +1,88 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000253",
+  "normen": [
+    {
+      "kurz": "VG Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LVB40003472",
+      "ohne_normtext": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VG Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40032984",
+      "hash": "sha256:41c69b64f98c47d8e1d948f6633ce11fedbab7f4f59e37d466c49c21db3194fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VG Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LVB40042238",
+      "hash": "sha256:3227405c80934712674d4d21d357df0db891aebd457d3715f5692f4fecccbf7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VG Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LVB40032986",
+      "hash": "sha256:e72b295ed21fb4743e4b3aeaae5fd52565bbd56a49488ce0b20e0b4c2dab382e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VG Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LVB40032987",
+      "hash": "sha256:73760b6af67fe57932ce11e6dc8d406bc59ee144da455137b33d0bbeaa7e6944",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VG Vbg",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000253",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LVB40042239",
+      "hash": "sha256:5ea01541604ec63bc4ea65d674aa7ac3c662cf15e53cfde70f98c4c47bad4d5d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgVAG/Bewilligung.lean"
+      ]
+    }
+  ]
+}
