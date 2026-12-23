@@ -244,6 +244,23 @@
       "dateien": [
         "AustrianLawLean/SchUG/Verstaendigung.lean"
       ]
+    },
+    {
+      "kurz": "SchUG",
+      "gesetzesnummer": "10009600",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40245009",
+      "hash": "sha256:76f75c4607f4ecb4612025f7682e4e6afa20c7d988e21f702df48be2a525ffc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean"
+      ],
+      "historisch": [
+        "NOR40169436"
+      ],
+      "notiz": "nur zu BRPG § 7 Abs 4 zitiert (ErläutRV 682 XXV. GP), nicht modelliert"
     }
   ],
   "judikatur": [

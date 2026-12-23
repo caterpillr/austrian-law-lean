@@ -2766,6 +2766,7 @@ import AustrianLawLean.SchaumwStG.Aufhebung
 import AustrianLawLean.SchBG.Anspruch
 import AustrianLawLean.SchBG.Besondere
 import AustrianLawLean.SchBG.Hoehe
+import AustrianLawLean.SchBG.Verminderung
 import AustrianLawLean.SchFG.Befaehigung
 import AustrianLawLean.SchOG.Berufsschule
 import AustrianLawLean.SchOG.Erwachsene
