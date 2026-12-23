@@ -246,17 +246,22 @@ theorem schritte : verfahrensschritt none = .einigungAnstreben ∧ verfahrenssch
 /-! ## §§ 14 und 20: Einspruch, Anmerkung, Wiederherstellung -/
 
 /-- § 14 Abs 1 Satz 1 und 5: Ist der Einspruch eines Buchberechtigten gegen die Abschreibung nach § 13 erhoben und rechtzeitig? Statthaft nur mit der Behauptung eines Mangels und ohne Zustimmung; die 30 Tage
-    ab Zustellung des Beschlusses rechnet `Aufforderung.einspruchRechtzeitig` (§ 6 Abs 2 sinngemäß).
+    ab Zustellung des Beschlusses rechnet `Aufforderung.einspruchRechtzeitig` (§ 6 Abs 2 sinngemäß). Ist die Zustimmung strittig, bleibt ein
+    rechtzeitiger Einspruch `offen`; ein verspäteter ist in jedem Fall `nein`.
     @key 10001787/p14/abs1/satz1
     @key 10001787/p14/abs1/satz5 -/
-def einspruch14Wirksam (behauptet zugestimmt : Bool) (karfreitag : Wertung) (zustellung erhoben : Datum) : Wertung :=
-  if Aufforderung.einspruch14Statthaft behauptet zugestimmt then Aufforderung.einspruchRechtzeitig karfreitag zustellung erhoben else .nein
+def einspruch14Wirksam (behauptet : Bool) (zugestimmt karfreitag : Wertung) (zustellung erhoben : Datum) : Wertung :=
+  Wertung.und (Aufforderung.einspruch14Statthaft behauptet zugestimmt)
+    (Aufforderung.einspruchRechtzeitig karfreitag zustellung erhoben)
 
-/-- Beispiele zu § 14 Abs 1. -/
+/-- Beispiele zu § 14 Abs 1: rechtzeitig ohne Zustimmung, mit Zustimmung, bei strittiger Zustimmung; ohne Behauptung; verspätet, auch
+    bei strittiger Zustimmung. -/
 theorem einspruch14_beispiele :
-    einspruch14Wirksam true false .offen ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .ja ∧ einspruch14Wirksam true true .offen ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .nein ∧
-    einspruch14Wirksam false false .offen ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .nein ∧
-    einspruch14Wirksam true false .offen ⟨2026, 3, 2⟩ ⟨2026, 4, 15⟩ = .nein := by decide +kernel
+    einspruch14Wirksam true .nein .offen ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .ja ∧ einspruch14Wirksam true .ja .offen ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .nein ∧
+    einspruch14Wirksam true .offen .offen ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .offen ∧
+    einspruch14Wirksam false .nein .offen ⟨2026, 3, 2⟩ ⟨2026, 3, 16⟩ = .nein ∧
+    einspruch14Wirksam true .nein .offen ⟨2026, 3, 2⟩ ⟨2026, 4, 15⟩ = .nein ∧
+    einspruch14Wirksam true .offen .offen ⟨2026, 3, 2⟩ ⟨2026, 4, 15⟩ = .nein := by decide +kernel
 
 /-- § 14 Abs 1 Satz 4 (sinngemäß § 20 Abs 1 Satz 4): Ist der frühere Stand wiederherzustellen? Nach Rechtskraft eines stattgebenden Beschlusses.
     @key 10001787/p14/abs1/satz4 -/

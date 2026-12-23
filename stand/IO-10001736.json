@@ -439,6 +439,19 @@
       "dateien": [
         "AustrianLawLean/EO/Rechtshandlung438.lean"
       ]
+    },
+    {
+      "kurz": "IO",
+      "gesetzesnummer": "10001736",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40236896",
+      "hash": "sha256:3fa560bbbb42919c3c0ad2d077fab80a95557bbdc8dfb549d7ae1f0db92523e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/JournG/Kuendigung.lean"
+      ]
     }
   ],
   "judikatur": [
