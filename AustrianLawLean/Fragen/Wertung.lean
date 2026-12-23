@@ -60,16 +60,17 @@ theorem frage_mehr_als_dominanz (ps : List (Praejudiz Kriterium)) (neu : Fall Kr
   monoton_einig_gdw ps neu e hex
 
 open Grundlagen.Abwaegung Grundlagen.Abwaegung.Sittenwidrigkeit Grundlagen.Wertung in
-/-- **Frage:** Erfundene Urteile: ‚Keine Haftungsgrenze und Überrumpelung‘ war sittenwidrig, ‚Verharmlosung und Zwangslage‘ auch, ‚keine
+/-- **Frage:** Bürgschaft eines Angehörigen, bei der Schuld und Leistungsfähigkeit krass auseinanderklaffen (Auslöser der Prüfung nach OGH RS0113490). Erfundene Urteile dazu: ‚Keine Haftungsgrenze und Überrumpelung‘ war sittenwidrig, ‚Verharmlosung und Zwangslage‘ auch, ‚keine
     Haftungsgrenze und Verharmlosung‘ nicht. Ist ‚Überrumpelung und Zwangslage‘ sittenwidrig?
     **Antwort:** Offen: Keines der Urteile deckt den Fall, und eine Regel, bei der ein zusätzlicher Umstand nie schadet, kann zu allen drei passen
     und ihn verneinen. Nimmt man zusätzlich an, dass sich die Umstände wie Gewichte zusammenzählen (Annahme des Modells, kein Rechtssatz),
-    scheiden solche Regeln aus: Jede passende zusammenzählende Regel sagt dann ‚sittenwidrig‘. -/
+    scheiden solche Regeln aus: Jede passende zusammenzählende Regel sagt dann ‚sittenwidrig‘. Ohne das krasse Missverhältnis sagt das Modell nichts (`offen`). -/
 theorem frage_tausch_der_umstaende :
-    abwaegung tausch tauschNeu = Grundlagen.Wertung.Wertung.offen ∧
+    pruefung true tausch tauschNeu = Grundlagen.Wertung.Wertung.offen ∧
+    pruefung false tausch tauschNeu = Grundlagen.Wertung.Wertung.offen ∧
     (∃ f, Monoton f ∧ Vertraeglich tausch f ∧ f tauschNeu = false) ∧
     (∀ w t, Vertraeglich tausch (additiv w alleFaktoren t) → additiv w alleFaktoren t tauschNeu = true) :=
-  ⟨beispiel_ausgleich.1, ohne_additivitaet_offen, beispiel_ausgleich.2⟩
+  ⟨beispiel_ausgleich.1, rfl, ohne_additivitaet_offen, beispiel_ausgleich.2⟩
 
 /-! ## Offene Wertung in einer Rechnung -/
 

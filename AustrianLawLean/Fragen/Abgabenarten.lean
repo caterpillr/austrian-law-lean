@@ -77,8 +77,8 @@ open Grundlagen.Abgabenarten in
     Höchstausmaß bestimmt (§ 8 Abs 5 F-VG; VfGH V 77/05 zum FAG 2001, Übertragung auf das FAG 2024 ist Anwendung). Ein
     Landesgesetz ohne Höchstausmaß genügt nicht. Anders bei Benützungsgebühren für Gemeindeeinrichtungen: Für sie gibt es die
     Ermächtigung des § 17 Abs 3 Z 4 FAG (bis zum doppelten Jahreserfordernis; nur für Einrichtungen, die für Zwecke der
-    öffentlichen Verwaltung betrieben werden, ohne Weg- und Brückenmauten); das Äquivalenzprinzip der Rechtsprechung (Erträge
-    nicht höher als Aufwendungen) ist enger, und ob es die Grenze des FAG verengt, ist offen. -/
+    öffentlichen Verwaltung betrieben werden, ohne Weg- und Brückenmauten). Über die vollen Kosten hinaus darf die Gemeinde
+    diese Grenze aber nur aus Gründen ausschöpfen, die mit der Einrichtung zusammenhängen (VfGH B260/01). -/
 theorem frage_interessentenbeitrag :
     Fag16.interessentenbeitrag.fagErmaechtigt = false ∧
     (Ermaechtigung.fuerFag .interessentenbeitrag false false).reicht = false ∧

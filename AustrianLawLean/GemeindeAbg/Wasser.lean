@@ -46,6 +46,17 @@ Zitate (Wortlaut RIS):
 
 * VfGH 7. 12. 2023, V76/2023 ua, zu Wasser- und Kanalgebührenordnungen einer oberösterreichischen Gemeinde (Entscheidungstext am 23. Dezember 2026 gelesen), ECLI:AT:VFGH:2023:V76.2023: »Ob ein solcher Zusammenhang besteht, ist im Einzelfall nach dem Gesamtbild der Verhältnisse und unter Berücksichtigung eines längeren Zeitraumes zu beurteilen«. Zur Grundlage (B260/01) und zur Spannung mit dem Wortlaut siehe `GemeindeAbg.Kanal`; für Oberösterreich führt dieses Modul kein Landesgesetz (`gebuehrPruefen` sagt `.keineRegelGelesen`), die Höhe prüft `Kanal.fagHoehe` unmittelbar nach dem FAG.
 
+## Spannungen
+
+### In Niederösterreich zählen die Wasseranschlussabgaben in die Schranke der Gebühren
+**Art:** Höchstgericht
+
+**Wortlaut:** § 10 Abs 5 NÖ Gemeindewasserleitungsgesetz 1978 (LNO40004767): „daß der voraussichtliche Jahresertrag an Wasserversorgungsabgaben und Wassergebühren den für die Erhaltung und den Betrieb der Gemeindewasserleitung sowie die Verzinsung und Tilgung der Anlagekosten erforderlichen voraussichtlichen doppelten Jahresaufwand nicht übersteigt“; „Die Grundgebühr darf nicht höher sein als das Doppelte des nach der Anlage 1 errechneten Wertes.“
+
+**Rechtsprechung:** VfGH 10. 10. 2002, G229/02 ua, ECLI:AT:VFGH:2002:G229.2002: eine landesgesetzliche Ermächtigung darf die bundesgesetzliche »nur konkretisieren und nicht einschränken«; § 17 Abs 3 Z 4 FAG 2024 begrenzt nach seinem Wortlaut den Ertrag der Gebühren.
+
+**Modell:** Die Schranke zählt die Anschlussabgaben mit und kann insoweit enger sein als die Ermächtigung. Ob sie hält, ist offen; zu ihr wurde keine Entscheidung gelesen. `gebuehrPruefen` rechnet den Wortlaut des Landesgesetzes, `Kanal.fagHoehe` nur den Gebührenertrag.
+
 ## Befunde
 
 * **Tirol und Vorarlberg: kein Landesgesetz über Wasseranschlussabgaben oder Wassergebühren gefunden.** Volltextsuche im RIS-Landesrecht (7. 12. 2026) nach „Wasserversorgung“, „Wasserleitung“, „Wasseranschluss“ mit „Abgabe“, „Gebühr“ ergab für beide Länder 0 Treffer. Das heißt: **nicht gefunden, nicht „gibt es nicht“**. Für das Burgenland ist zwar das Wasserleitungsabgabengesetz (einmalige Abgabe) gelesen, aber **kein Landesgesetz über die laufende Wasserbezugsgebühr gefunden**.
@@ -55,7 +66,7 @@ Zitate (Wortlaut RIS):
 * **Steiermark: Die Anschlussgebühr für die Anschlussleitung ist auf die tatsächlichen Herstellungskosten begrenzt**, der Wasserleitungsbeitrag auf 7,5 vH der Meterkosten; das Wasserzinsrecht bleibt dem Bundesrecht (FAG) überlassen: Das Landesgesetz regelt die Höhe des Wasserzinses nicht.
 * **Wien: Der Einheitssatz nach § 6a Abs 7 (30 vH der Kosten je Laufmeter DN 100, `wienEinheitssatzAbs7`) gilt nach Abs 11 nicht, solange eine bundesgesetzliche Ermächtigung besteht**; dann setzt der Gemeinderat den Einheitssatz durch Verordnung fest (mit Wertsicherung möglich), der Wortlaut nennt keine Grenze (`satzgrenze .wien = keine`). Auch die Ermächtigung zur Wasserbezugsgebühr (§ 20 Abs 2 mit dem doppelten Jahreserfordernis) ist nach § 20 Abs 3 nur anwendbar, wenn die bundesgesetzliche entfällt oder eingeschränkt wird (`ausdruecklichNachrangig`). Die Verordnung mit dem Betrag ist im RIS nicht gefunden. Ein bezahlter Anliegerbeitrag wird nach § 51 BO für Wien anteilig angerechnet.
 
-**Annahmen:** (1) Beträge in Cent, Wassermengen in Zehntel m³/h, Flächen in ganzen m², abgerundet (keine Rundung im Wortlaut). (2) Kärnten: Bewertungseinheiten mindestens 1 (Lesart „anzurechnen“), Wohnraum 0,01 je m² (10 Tausendstel). (3) Die Klassen der Wasserzähler über 40 m³/h (10er-Klassen, „jeweiliger Mittelwert“) sind Lesart: Mitte der Klasse (45 für über 40 bis 50). (4) Niederösterreich: Die Anlage 1 (Grundgebühr) ist nicht modelliert, der Wert nach Anlage 1 ist Eingabe. (5) Wien: Der Anteil des Anliegerbeitrags für die Verlegung der Versorgungsleitung (Hundertsatz) ist Eingabe. (6) Burgenland: Die Abschläge (70 vH, 25 vH) sind die Höchstwerte nach dem Wortlaut („maximal“, „begrenzt“); das Modell rechnet mit ihnen, Zwischenwerte sind nicht gerundet, das Ergebnis ist abgerundet. (7) `gebuehrPruefen` prüft nur die Zahlengrenze: `.zulaessig` heißt dort „nicht über dem Doppelten“. Über dem einfachen Jahreserfordernis braucht es bei Benützungsgebühren Gründe mit innerem Zusammenhang (VfGH B260/01, V76/2023 ua), siehe `Kanal.fagHoehe`; bei Niederösterreich ist dort nur der Gebührenertrag gemeint, nicht die Summe mit den Anschlussabgaben nach § 10 Abs 5.
+**Annahmen:** (1) Beträge in Cent, Wassermengen in Zehntel m³/h, Flächen in ganzen m², abgerundet (keine Rundung im Wortlaut). (2) Kärnten: Bewertungseinheiten mindestens 1 (Lesart „anzurechnen“), Wohnraum 0,01 je m² (10 Tausendstel). (3) Die Klassen der Wasserzähler über 40 m³/h (10er-Klassen, „jeweiliger Mittelwert“) sind Lesart: Mitte der Klasse (45 für über 40 bis 50). (4) Niederösterreich: Die Anlage 1 (Grundgebühr) ist nicht modelliert, der Wert nach Anlage 1 ist Eingabe. (5) Wien: Der Anteil des Anliegerbeitrags für die Verlegung der Versorgungsleitung (Hundertsatz) ist Eingabe. (6) Burgenland: Die Abschläge (70 vH, 25 vH) sind die Höchstwerte nach dem Wortlaut („maximal“, „begrenzt“); das Modell rechnet mit ihnen, Zwischenwerte sind nicht gerundet, das Ergebnis ist abgerundet. (7) `gebuehrPruefen` prüft nur die Zahlengrenze (`.bisZumDoppelten`), kein Urteil, ob die Gebühr zulässig ist. Über dem einfachen Jahreserfordernis braucht es bei Benützungsgebühren Gründe mit innerem Zusammenhang (VfGH B260/01, V76/2023 ua), siehe `Kanal.fagHoehe`; bei Niederösterreich ist dort nur der Gebührenertrag gemeint, nicht die Summe mit den Anschlussabgaben nach § 10 Abs 5. (8) Engere Landesschranken (siehe Spannungen): Niederösterreich (§ 10 Abs 5: Abgaben und Gebühren zusammen; Grundgebühr höchstens das Doppelte des Wertes nach Anlage 1; § 9 Abs 2: Bereitstellungsgebühren höchstens 50 vH des Jahresaufwandes, ein Teilbereich). Wien nennt das doppelte Jahreserfordernis wie das FAG; Salzburg und Kärnten verweisen auf das FAG (Kärnten mit Mindestanteil der Benützungsgebühr). Zeit von `Kanal.fagHoehe`: siehe `GemeindeAbg.Kanal`, Annahme 9.
 
 ## Nicht modelliert
 
@@ -66,7 +77,7 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Wasseranschlussbeiträge und Wassergebühren der Gemeinden (Burgenland, Kärnten ohne Eurodeckel, Niederösterreich mit Verrechnungsgröße und Bereitstellungsgebühr, Steiermark, Burgenland mit 70-vH-Regel für kleine Wohngebäude und 25 vH für Löschwasser, Wien mit Kennzahl und Anrechnung, Einheitssatz nachrangig); Tirol und Vorarlberg sowie die laufende Gebühr im Burgenland: nicht gefunden | `bgld_grenze`, `noe_grenze`, `stmk_grenze`, `ktn_kein_deckel`, `wien_einheitssatz`, `wien_kennzahl_monoton`, `wien_anrechnung`, `schluessel_offen_und_nicht_gefunden`, `wasser_gebuehr_doppeltes_erfordernis`, `noe_verrechnungsgroesse`, `noe_bereitstellung`, `noe_grundgebuehr`, `fuenf_laender_zulaessig`, `gebuehrPruefen_zulaessig_gdw_fagHoehe`
+-- Modultabelle: Wasseranschlussbeiträge und Wassergebühren der Gemeinden (Burgenland, Kärnten ohne Eurodeckel, Niederösterreich mit Verrechnungsgröße und Bereitstellungsgebühr, Steiermark, Burgenland mit 70-vH-Regel für kleine Wohngebäude und 25 vH für Löschwasser, Wien mit Kennzahl und Anrechnung, Einheitssatz nachrangig); Tirol und Vorarlberg sowie die laufende Gebühr im Burgenland: nicht gefunden | `bgld_grenze`, `noe_grenze`, `stmk_grenze`, `ktn_kein_deckel`, `wien_einheitssatz`, `wien_kennzahl_monoton`, `wien_anrechnung`, `schluessel_offen_und_nicht_gefunden`, `wasser_gebuehr_doppeltes_erfordernis`, `noe_verrechnungsgroesse`, `noe_bereitstellung`, `noe_grundgebuehr`, `fuenf_laender_zulaessig`, `wasser_gebuehrPruefen_bisZumDoppelten_gdw_fagHoehe`
 
 namespace AustrianLawLean.GemeindeAbg.Wasser
 
@@ -161,15 +172,15 @@ def gebuehrRegel (l : Land) : Option GebuehrRegel :=
   | .wien => some ⟨2, .ausdruecklichNachrangig, 0⟩
   | _ => none
 
-/-- Prüfung des Ertrags gegen das Jahreserfordernis (Cent); Niederösterreich zählt Anschlussabgaben und Gebühren zusammen, der Aufrufer übergibt die Summe. Nur die Zahlengrenze: `.zulaessig` heißt „nicht über dem Doppelten“ (Annahme 7). -/
+/-- Prüfung des Ertrags gegen das Jahreserfordernis (Cent); Niederösterreich zählt Anschlussabgaben und Gebühren zusammen, der Aufrufer übergibt die Summe. Nur die Zahlengrenze: `.bisZumDoppelten` heißt „nicht über dem Doppelten“ (Annahme 7), nicht ‚zulässig‘. -/
 def gebuehrPruefen (l : Land) (erfordernis ertrag : Nat) : Pruefung :=
   match gebuehrRegel l with
   | none => .keineRegelGelesen
-  | some r => if ertrag ≤ r.faktor * erfordernis then .zulaessig else .unzulaessig
+  | some r => if ertrag ≤ r.faktor * erfordernis then .bisZumDoppelten else .unzulaessig
 
-/-- Wie `Kanal.gebuehrPruefen_zulaessig_gdw_fagHoehe` für die Wassergebühr: Wo eine Regel über die Gebühr allein gelesen ist, setzt `.zulaessig` den inneren Zusammenhang voraus. Niederösterreich ist ausgenommen, weil dort `gebuehrPruefen` die Summe mit den Anschlussabgaben prüft (§ 10 Abs 5), `fagHoehe` aber nur den Gebührenertrag. -/
-theorem gebuehrPruefen_zulaessig_gdw_fagHoehe (l : Land) (e a : Nat) (hl : gebuehrRegel l ≠ none) (_hn : l ≠ .niederoesterreich) :
-    gebuehrPruefen l e a = .zulaessig ↔ fagHoehe e a .ja = .ja := by
+/-- Wie `Kanal.gebuehrPruefen_bisZumDoppelten_gdw_fagHoehe` für die Wassergebühr: Wo eine Regel über die Gebühr allein gelesen ist, setzt `.bisZumDoppelten` den inneren Zusammenhang voraus. Niederösterreich ist ausgenommen, weil dort `gebuehrPruefen` die Summe mit den Anschlussabgaben prüft (§ 10 Abs 5), `fagHoehe` aber nur den Gebührenertrag. -/
+theorem wasser_gebuehrPruefen_bisZumDoppelten_gdw_fagHoehe (l : Land) (e a : Nat) (hl : gebuehrRegel l ≠ none) (_hn : l ≠ .niederoesterreich) :
+    gebuehrPruefen l e a = .bisZumDoppelten ↔ fagHoehe e a .ja = .ja := by
   have h2 : ∀ r, gebuehrRegel l = some r → r.faktor = 2 := by
     intro r; cases l <;> simp [gebuehrRegel] <;> intro h <;> subst h <;> rfl
   rw [fagHoehe_ja_gdw]
@@ -180,8 +191,8 @@ theorem gebuehrPruefen_zulaessig_gdw_fagHoehe (l : Land) (e a : Nat) (hl : gebue
     rw [h2 r h]
     split <;> simp <;> omega
 
-example : gebuehrPruefen .salzburg 1000000 2000001 = .zulaessig ↔ fagHoehe 1000000 2000001 .ja = .ja :=
-  gebuehrPruefen_zulaessig_gdw_fagHoehe .salzburg _ _ (by decide) (by decide)
+example : gebuehrPruefen .salzburg 1000000 2000001 = .bisZumDoppelten ↔ fagHoehe 1000000 2000001 .ja = .ja :=
+  wasser_gebuehrPruefen_bisZumDoppelten_gdw_fagHoehe .salzburg _ _ (by decide) (by decide)
 
 /-- Die Verrechnungsgröße des Wasserzählers in m³/h nach § 9 Abs 3 Niederösterreich aus dem größten zulässigen Durchfluss `q` in m³/h (Klassen bis 40; darüber 10er-Klassen, Mitte der Klasse: Lesart). -/
 def verrechnungsgroesse (q : Nat) : Nat :=
@@ -264,8 +275,8 @@ theorem schluessel_offen_und_nicht_gefunden (k : Kosten) (a : Anschluss) (s : Na
 
 /-- Das doppelte Jahreserfordernis als Obergrenze (Wien ausdrücklich, aber nachrangig zur bundesgesetzlichen Ermächtigung; Niederösterreich für Abgaben und Gebühren zusammen; Kärnten und Salzburg Verweis auf das FAG); Burgenland, Oberösterreich, Steiermark, Tirol, Vorarlberg: im gelesenen Wortlaut keine Regel. -/
 theorem wasser_gebuehr_doppeltes_erfordernis :
-    gebuehrPruefen .wien 1000000 2000000 = .zulaessig ∧ gebuehrPruefen .wien 1000000 2000001 = .unzulaessig ∧
-    gebuehrPruefen .niederoesterreich 1000000 2000001 = .unzulaessig ∧ gebuehrPruefen .kaernten 1000000 2000000 = .zulaessig ∧
+    gebuehrPruefen .wien 1000000 2000000 = .bisZumDoppelten ∧ gebuehrPruefen .wien 1000000 2000001 = .unzulaessig ∧
+    gebuehrPruefen .niederoesterreich 1000000 2000001 = .unzulaessig ∧ gebuehrPruefen .kaernten 1000000 2000000 = .bisZumDoppelten ∧
     gebuehrPruefen .salzburg 1000000 2000001 = .unzulaessig ∧
     gebuehrPruefen .steiermark 1 1000000000 = .keineRegelGelesen ∧ gebuehrPruefen .burgenland 1 5 = .keineRegelGelesen ∧
     gebuehrPruefen .tirol 1 5 = .keineRegelGelesen ∧ gebuehrPruefen .vorarlberg 1 5 = .keineRegelGelesen ∧

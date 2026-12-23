@@ -6,6 +6,7 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, Landesrecht in der geltenden Fassung am 7. Dezember 2026, CC BY 4.0 (Abruf mit `ris.py gesetz ... --land ... --datum 2026-12-07`). Die Fassung ab 1. Jänner 2027
 (Abruf mit `--datum 2027-01-01`, Textvergleich je Gesetz) ist bei allen gelesenen Kanalgesetzen gleich: keine kundgemachte Änderung.
+**Zeit:** Die Rechnungen gelten für die gelesenen Fassungen; die Höhe nach dem FAG (`fagHoehe`) für das FAG 2024 ab 1. Jänner 2024 (Näheres in Annahme 9).
 Rechtsgrundlage der Ermächtigung der Gemeinden sind § 16 Abs 1 Z 15 FAG 2024 (Interessentenbeiträge von Grundstückseigentümern und Anrainern als ausschließliche Gemeindeabgaben, **ohne Höhenbegrenzung im FAG**; die Grenzen setzt das Landesgesetz)
 und § 17 Abs 3 Z 4 FAG 2024 (Gebühren für die Benützung von Gemeindeeinrichtungen „bis zu einem Ausmaß, bei dem der mutmaßliche Jahresertrag der Gebühren das doppelte Jahreserfordernis“ nicht übersteigt, „vorbehaltlich weitergehender Ermächtigung durch die Landesgesetzgebung“;
 Wortlaut siehe `GemeindeAbg.Hundeabgabe` für die Ermächtigungsnorm § 17 Abs 3 FAG 2024). Das Landesgesetz setzt den Rahmen, die **Gemeinde setzt Beitragssatz oder Einheitssatz
@@ -52,7 +53,7 @@ Zitate (Wortlaut RIS):
 * VwGH 30. 9. 2025, Ra 2024/13/0098 (Stmk Kanalabgabengesetz 1955 §§ 2, 4): Rechtssatz: Der Verweis des § 4 Abs 6 auf das Steiermärkische Baugesetz betrifft nach dem Wortlaut die baurechtlichen Bestimmungen dieses Paragrafen, diese sind aber in gleicher Weise zur Auslegung des § 2 heranzuziehen; nicht weiter gelesen.
 * Die Rechtssätze nennen keine Zahlen zu Beitrags- oder Gebührensätzen; die Entscheidungstexte zweier Beschlüsse nennen aber Zahlen zur Kanaleinmündungsabgabe: VwGH 28. 3. 2025, Ra 2024/13/0013 (Regenwasserkanal, 8.141,20 Euro zuzüglich Umsatzsteuer bei Berechnungsfläche 785,83 m² und Einheitssatz 10,36 Euro; Revision zurückgewiesen) und VwGH 15. 4. 2025, Ra 2021/13/0021 (Wiederaufnahme; Berechnungsfläche 7.723,33 m², 196.079,91 Euro; Revision zurückgewiesen). **Praxisfall-Kandidat, nicht angelegt** (Paketdatei, `offen`): Der Streit geht um das „einheitliche Gebäude“ und die Geschoßzahl, die Berechnung im Einzelnen (Regenwasserkanal, Teile der Fläche) ist nicht Teil des Modells.
 
-**Höhe der Benützungsgebühren über dem einfachen Jahreserfordernis** (Entscheidungstexte am 23. Dezember 2026 auf der RIS-Webseite gelesen):
+**Höhe der Benützungsgebühren über dem einfachen Jahreserfordernis** (Entscheidungstexte am 23. Dezember 2026 auf der RIS-Webseite gelesen; G229/02 ua siehe Spannungen):
 * VfGH 10. 10. 2001, B260/01, zu Kanalbenützungsgebühren nach dem NÖ Kanalgesetz und § 15 Abs 3 Z 5 FAG 1997 (dieselbe Grenze wie heute), ECLI:AT:VFGH:2001:B260.2001: »Die Ermächtigung muß so verstanden werden, daß ihre Ausschöpfung nur aus Gründen in Betracht kommt, die mit der betreffenden Einrichtung in einem inneren Zusammenhang stehen.« Im Fall lag der Ertrag nach dem unwidersprochenen Vorbringen der Marktgemeinde 17,5 % über dem Jahreserfordernis, der Zuschlag überwiegend für Folgekosten des Kanalbaus gewidmet; die Beschwerde wurde abgewiesen.
 * VfGH 7. 12. 2023, V76/2023 ua, zu Kanal- und Wassergebührenordnungen einer oberösterreichischen Gemeinde, ECLI:AT:VFGH:2023:V76.2023: »Ob ein solcher Zusammenhang besteht, ist im Einzelfall nach dem Gesamtbild der Verhältnisse und unter Berücksichtigung eines längeren Zeitraumes zu beurteilen«. Gemeinde und Landesregierung brachten vor, die Gebühren seien mehr als kostendeckend, blieben aber unter dem Doppelten; der VfGH fand den Kostendeckungsgrad zunächst nicht gänzlich nachvollziehbar und hielt für entscheidend, dass die Verordnungsakten nicht erkennen ließen, wofür die Überschüsse verwendet werden. Ein erst im Verfahren genanntes Lenkungsziel half nicht. Die angefochtenen Bestimmungen erwiesen sich »auch deshalb als gesetzwidrig.« (daneben wegen der Unsachlichkeit der Mindestgebühr und der unterschiedlichen Gebührenhöhe für Eigentums- und Mietwohnungen).
 * VfGH 2. 3. 2005, G76/02 ua, V22/02 ua, ECLI:AT:VFGH:2005:G76.2002, hob § 11 Abs 1 des Burgenländischen Kanalabgabegesetzes in der damaligen Fassung auf (LGBl. Nr. 41/1984 idF LGBl. Nr. 37/1990): Ein Landesgesetz darf die Ermächtigung des FAG nicht auf das einfache Jahreserfordernis (zuzüglich einer Erneuerungsrücklage) einschränken. Zugleich wiederholt er B260/01: Über dem einfachen Jahreserfordernis ermächtigt das FAG nur dann, »wenn dafür Gründe maßgeblich sind, die mit der betreffenden Einrichtung oder Anlage in einem inneren Zusammenhang stehen«.
@@ -66,7 +67,16 @@ Zitate (Wortlaut RIS):
 
 **Rechtsprechung:** VfGH 10. 10. 2001, B260/01, ECLI:AT:VFGH:2001:B260.2001: »nur aus Gründen in Betracht kommt, die mit der betreffenden Einrichtung in einem inneren Zusammenhang stehen.«
 
-**Modell:** `gebuehrPruefen` rechnet nur die Zahlengrenze, `fagHoehe` folgt der Rechtsprechung; `bis_zum_doppelten_reicht_nicht` zeigt den Unterschied.
+**Modell:** `gebuehrPruefen` rechnet nur die Zahlengrenze (Ergebnis ‚bis zum Doppelten‘, nicht ‚zulässig‘), `fagHoehe` folgt der Rechtsprechung; `bis_zum_doppelten_reicht_nicht` zeigt den Unterschied.
+
+### Landesschranken, die enger sein können als die bundesgesetzliche Ermächtigung
+**Art:** Höchstgericht
+
+**Wortlaut:** § 11 Abs 2 Burgenländisches Kanalabgabegesetz (LBG40015022): Zu den Errichtungskosten zählen nicht „der Gemeinde für die Errichtung oder Änderung der Kanalisationsanlage gewährten Zuschüsse, die nicht zurückzuzahlen sind“ und der durch Kanalisationsbeiträge gedeckte Teil. § 22 Abs 2 Vorarlberger Kanalisationsgesetz (LVB40028090) nimmt ebenso Zuschüsse und den durch Kanalisationsbeiträge gedeckten Teil aus.
+
+**Rechtsprechung:** VfGH 10. 10. 2002, G229/02 ua, V55/02 ua, ECLI:AT:VFGH:2002:G229.2002, zum FAG 1997: »Zwar ist nach der Rechtsprechung des Verfassungsgerichtshofes eine landesgesetzliche Ermächtigung zur Einhebung von Benützungsgebühren zusätzlich zur bundesgesetzlichen Ermächtigung zulässig, jedoch darf sie die bundesgesetzliche Ermächtigung nur konkretisieren und nicht einschränken« (Wortlaut des Prüfungsbeschlusses, den das Erkenntnis bestätigt). Aufgehoben wurden steirische Schranken auf das einfache Jahreserfordernis; davon unterscheidet der VfGH den Fall, »in dem das Landesgesetz selbst nur einen Teil dieses Freiraums näher determiniert, ihn aber im übrigen unberührt läßt«.
+
+**Modell:** Ob das Jahreserfordernis des FAG solche Zuschüsse und Beitragsteile mitrechnet, ist nicht gelesen; wenn ja, wären die Schranken in Burgenland und Vorarlberg insoweit enger. Ob sie dann halten, ist offen; zu ihnen wurde keine Entscheidung gelesen. `gebuehrPruefen` rechnet in beiden Ländern mit dem Eingabewert `erfordernis`, ohne selbst abzuziehen.
 
 ## Befunde
 
@@ -76,7 +86,7 @@ Zitate (Wortlaut RIS):
 * **Kärnten, Burgenland, Vorarlberg: Beitragssatz mit Höchstgrenze nach Kosten; Kärnten mit festem Eurobetrag** (3.500 Euro je Bewertungseinheit, `ktn_deckel`). Kärnten verlangt bei geteilter Gebühr mindestens 50 vH Benützungsgebühr (`ktn_benuetzungsanteil`).
 * **Wien: Die Kanaleinmündungsgebühr schließt die Umsatzsteuer ein; der Einheitssatz nach § 8 Abs 4 (11/30 der Meterkosten, `wienEinheitssatzAbs4`) gilt nach § 8 Abs 10 nicht, solange eine bundesgesetzliche Ermächtigung besteht.** Dann setzt der Gemeinderat den Einheitssatz durch Verordnung fest und kann eine Wertsicherung (Baupreisindex) vorsehen; eine Grenze nennt der Wortlaut nicht (`satzgrenze .wien = keine`, `wien_einheitssatz`). Die Verordnung mit dem Einheitssatz wurde im RIS nicht gefunden (nicht modelliert). Die Wiener Abwassergebühr je Kubikmeter steht in keiner gefundenen Verordnung; gelesen ist nur der Rahmen (doppeltes Jahreserfordernis).
 
-**Annahmen:** (1) Beträge in Cent, Flächen in ganzen m², Rundung abgerundet (der Wortlaut regelt keine Rundung). (2) `Objekt` ist ein Eingabesatz: jedes Land liest nur die Felder, die sein Wortlaut verwendet (`bebaut`, `geschosse`, `unbebaut`, `wohnNutz`, `brutto`, `befestigt`, `front`, `bebauungsfaktor` in Hundertsteln, `geschossflaeche`). Es werden nur die Hauptfälle (Wohnnutzfläche, Geschoßfläche) abgebildet. (3) Kärnten: Die Bewertungseinheiten sind mindestens 1 (Grundeinheit, Lesart: „anzurechnen“ als Untergrenze); bei Wohnraum 0,01 je m² (10 Tausendstel). (4) Burgenland: Die Berechnungsfläche eines Wohnhauses ist die Hälfte der bebauten Fläche und die Wohnnutzfläche mit Faktor 1; weitere Bewertungsfaktoren (Betriebe, Heime) sind nicht modelliert. (5) Vorarlberg: `brutto` ist die Geschoßfläche nach § 14 Abs 2 lit a. (6) Die Höchstgrenzen rechnen mit den Kosten der gesamten Anlage, ohne die Zuschüsse abzuziehen (Burgenland § 2 Abs 2 und Steiermark § 4 Abs 2 verlangen den Abzug; der Abzug ist Sache des Eingabewertes `errichtung`). (7) `gebuehrPruefen` prüft nur die Zahlengrenze: `.zulaessig` heißt dort „nicht über dem Doppelten“. Über dem einfachen Jahreserfordernis braucht es zusätzlich Gründe mit innerem Zusammenhang (VfGH B260/01, V76/2023 ua); das entscheidet `fagHoehe` mit einer Wertung. Dass dies auch dort gilt, wo ein Landesgesetz selbst das Doppelte nennt, ist außer für Niederösterreich (B260/01) eine Anwendung; zu den geltenden Regeln der übrigen Länder wurde keine Entscheidung gelesen (G76/02 ua betraf die frühere, engere Fassung im Burgenland). Die Aufteilung der Gebühr auf die Benützer (Gleichheitssatz) wird nicht geprüft.
+**Annahmen:** (1) Beträge in Cent, Flächen in ganzen m², Rundung abgerundet (der Wortlaut regelt keine Rundung). (2) `Objekt` ist ein Eingabesatz: jedes Land liest nur die Felder, die sein Wortlaut verwendet (`bebaut`, `geschosse`, `unbebaut`, `wohnNutz`, `brutto`, `befestigt`, `front`, `bebauungsfaktor` in Hundertsteln, `geschossflaeche`). Es werden nur die Hauptfälle (Wohnnutzfläche, Geschoßfläche) abgebildet. (3) Kärnten: Die Bewertungseinheiten sind mindestens 1 (Grundeinheit, Lesart: „anzurechnen“ als Untergrenze); bei Wohnraum 0,01 je m² (10 Tausendstel). (4) Burgenland: Die Berechnungsfläche eines Wohnhauses ist die Hälfte der bebauten Fläche und die Wohnnutzfläche mit Faktor 1; weitere Bewertungsfaktoren (Betriebe, Heime) sind nicht modelliert. (5) Vorarlberg: `brutto` ist die Geschoßfläche nach § 14 Abs 2 lit a. (6) Die Höchstgrenzen rechnen mit den Kosten der gesamten Anlage, ohne die Zuschüsse abzuziehen (Burgenland § 2 Abs 2 und Steiermark § 4 Abs 2 verlangen den Abzug; der Abzug ist Sache des Eingabewertes `errichtung`). (7) `gebuehrPruefen` prüft nur die Zahlengrenze (`.bisZumDoppelten`), kein Urteil, ob die Gebühr zulässig ist. Über dem einfachen Jahreserfordernis braucht es zusätzlich Gründe mit innerem Zusammenhang (VfGH B260/01, V76/2023 ua); das entscheidet `fagHoehe` mit einer Wertung. Dass dies auch dort gilt, wo ein Landesgesetz selbst das Doppelte nennt, ist außer für Niederösterreich (B260/01) eine Anwendung; zu den geltenden Regeln der übrigen Länder wurde keine Entscheidung gelesen (G76/02 ua betraf die frühere, engere Fassung im Burgenland). (8) Engere Landesschranken als § 17 Abs 3 Z 4 FAG 2024 (siehe Spannungen): Burgenland und Vorarlberg nehmen Zuschüsse und Beitragsteile aus den Errichtungskosten aus; Niederösterreich (je Quadratmeter, B260/01: entspricht dem FAG), Steiermark und Wien nennen im gelesenen Wortlaut keine solche Ausnahme und keine niedrigere Zahl; Salzburg und Kärnten verweisen auf das FAG (Kärnten dazu mindestens 50 vH Benützungsgebühr, eine Vorgabe zur Zusammensetzung). (9) Zeit: `fagHoehe` gilt für das FAG 2024 (seit 1. Jänner 2024) und wortgleiche Vorgänger, soweit gelesen (FAG 1993 und 1997 nach B260/01, FAG 2017 nach V76/2023 ua), nicht für die Zeit bis zum FAG 1989. Die Aufteilung der Gebühr auf die Benützer (Gleichheitssatz) wird nicht geprüft.
 
 ## Nicht modelliert
 
@@ -89,7 +99,7 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Kanalanschlussbeiträge und Kanalgebühren der Gemeinden nach den Landesgesetzen von Burgenland, Kärnten, Niederösterreich, Oberösterreich, Salzburg, Steiermark, Vorarlberg und Wien (Höchstsatz je Bemessungseinheit oder Einheitssatz, Deckel der Summe, doppeltes Jahreserfordernis der Gebühr nach § 17 Abs 3 Z 4 FAG 2024, Gemeinde-Sätze als Eingaben; NÖ Benützungsgebühr aus der Geschoßfläche, Wiener Einheitssatz nur nachrangig zur bundesgesetzlichen Ermächtigung ohne Grenze im Modell); Tirol: kein Landesgesetz mit Abgabenregelung gefunden; VwGH Ra 2021/13/0022, Ra 2021/13/0021, Ra 2024/13/0013, Ra 2024/13/0098 | `bgld_grenze`, `ktn_deckel`, `noe_grenze`, `noe_unbebaut_deckel`, `stmk_grenze`, `vbg_grenze`, `vbg_gemeinsame_ara_hoeher`, `wien_einheitssatz`, `schluessel_offen_und_nicht_gefunden`, `summe_deckel_bgld_ooe_sbg`, `noe_pauschal`, `noe_beitrag_monoton`, `gebuehr_doppeltes_erfordernis`, `gebuehr_keine_regel_oo_tirol`, `ktn_benuetzungsanteil`, `noe_gebuehr_grenze`, `noe_einheitssatz_monoton`, `sechs_laender_zulaessig`, `bis_zum_doppelten_reicht_nicht`, `fagHoehe_offen_gdw`, `gebuehrPruefen_zulaessig_gdw_fagHoehe`
+-- Modultabelle: Kanalanschlussbeiträge und Kanalgebühren der Gemeinden nach den Landesgesetzen von Burgenland, Kärnten, Niederösterreich, Oberösterreich, Salzburg, Steiermark, Vorarlberg und Wien (Höchstsatz je Bemessungseinheit oder Einheitssatz, Deckel der Summe, doppeltes Jahreserfordernis der Gebühr nach § 17 Abs 3 Z 4 FAG 2024, Gemeinde-Sätze als Eingaben; NÖ Benützungsgebühr aus der Geschoßfläche, Wiener Einheitssatz nur nachrangig zur bundesgesetzlichen Ermächtigung ohne Grenze im Modell); Tirol: kein Landesgesetz mit Abgabenregelung gefunden; VwGH Ra 2021/13/0022, Ra 2021/13/0021, Ra 2024/13/0013, Ra 2024/13/0098 | `bgld_grenze`, `ktn_deckel`, `noe_grenze`, `noe_unbebaut_deckel`, `stmk_grenze`, `vbg_grenze`, `vbg_gemeinsame_ara_hoeher`, `wien_einheitssatz`, `schluessel_offen_und_nicht_gefunden`, `summe_deckel_bgld_ooe_sbg`, `noe_pauschal`, `noe_beitrag_monoton`, `gebuehr_doppeltes_erfordernis`, `gebuehr_keine_regel_oo_tirol`, `ktn_benuetzungsanteil`, `noe_gebuehr_grenze`, `noe_einheitssatz_monoton`, `sechs_laender_zulaessig`, `bis_zum_doppelten_reicht_nicht`, `fagHoehe_offen_gdw`, `gebuehrPruefen_bisZumDoppelten_gdw_fagHoehe`
 
 namespace AustrianLawLean.GemeindeAbg.Kanal
 
@@ -188,12 +198,14 @@ def beitrag (l : Land) (o : Objekt) (satz : Nat) : Beitrag :=
 def beitragGeprueft (l : Land) (k : Kosten) (gemeinsameARA : Bool) (o : Objekt) (satz : Nat) : Beitrag :=
   if satzPasst (satzgrenze l k gemeinsameARA) satz then beitrag l o satz else .satzUnzulaessig
 
-/-- Das Ergebnis einer Prüfung gegen eine Regel des Landesgesetzes. -/
+/-- Das Ergebnis einer Prüfung gegen eine Regel. -/
 inductive Pruefung where
   /-- Die Regel ist eingehalten. -/
   | zulaessig
   /-- Die Regel ist verletzt. -/
   | unzulaessig
+  /-- Nur für Höchstgrenzen der Gebühr beim doppelten Jahreserfordernis: Die Zahlengrenze ist eingehalten. **Kein „zulässig“:** Über dem einfachen Jahreserfordernis braucht es zusätzlich Gründe mit innerem Zusammenhang (`fagHoehe`). -/
+  | bisZumDoppelten
   /-- Im gelesenen Wortlaut steht keine solche Regel (für das Land oder die Art). -/
   | keineRegelGelesen
   deriving DecidableEq, Repr
@@ -240,13 +252,13 @@ def gebuehrRegel (l : Land) : Option GebuehrRegel :=
   | .wien => some ⟨2, .ausdruecklichNachrangig, 0⟩
   | _ => none
 
-/-- Prüfung des Gebührenaufkommens gegen das Jahreserfordernis (Cent). Nur die Zahlengrenze: `.zulaessig` heißt „nicht über dem Doppelten“, den inneren Zusammenhang prüft `fagHoehe`. -/
+/-- Prüfung des Gebührenaufkommens gegen das Jahreserfordernis (Cent). Nur die Zahlengrenze: `.bisZumDoppelten` heißt „nicht über dem Doppelten“, den inneren Zusammenhang prüft `fagHoehe`. -/
 def gebuehrPruefen (l : Land) (erfordernis aufkommen : Nat) : Pruefung :=
   match gebuehrRegel l with
   | none => .keineRegelGelesen
-  | some r => if aufkommen ≤ r.faktor * erfordernis then .zulaessig else .unzulaessig
+  | some r => if aufkommen ≤ r.faktor * erfordernis then .bisZumDoppelten else .unzulaessig
 
-/-- Höhe des Jahresertrags der Benützungsgebühren nach § 17 Abs 3 Z 4 FAG 2024 in der Auslegung des VfGH (B260/01, V76/2023 ua), Beträge in Cent: bis zum einfachen Jahreserfordernis gedeckt (`.ja`), über dem Doppelten nicht (`.nein`), dazwischen entscheidet die Wertung `zusammenhang`, ob die Gründe für den Überschuss mit der Einrichtung in einem inneren Zusammenhang stehen (Folgekosten, Lenkungsziele, Rücklagen und anderes; Gesamtbild über einen längeren Zeitraum). Die Eingabe `zusammenhang = .ja` setzt voraus, dass der Verwendungszweck aus den Verordnungsakten erkennbar ist (V76/2023 ua). `.nein` über dem Doppelten gilt für die bundesgesetzliche Ermächtigung; eine weitergehende landesgesetzliche ist nicht berücksichtigt. Geprüft wird nur die Höhe des Gesamtertrags, nicht die Aufteilung auf die Benützer. -/
+/-- Höhe des Jahresertrags der Benützungsgebühren nach § 17 Abs 3 Z 4 FAG 2024 in der Auslegung des VfGH (B260/01, V76/2023 ua), Beträge in Cent: bis zum einfachen Jahreserfordernis gedeckt (`.ja`), über dem Doppelten nicht (`.nein`), dazwischen entscheidet die Wertung `zusammenhang`, ob die Gründe für den Überschuss mit der Einrichtung in einem inneren Zusammenhang stehen (Folgekosten, Lenkungsziele, Rücklagen und anderes; Gesamtbild über einen längeren Zeitraum). Als **Folgerung** aus V76/2023 ua liest das Modell `zusammenhang = .ja` nur so, dass der Verwendungszweck aus den Verordnungsakten erkennbar ist (dort war das von entscheidender Bedeutung; in B260/01 genügte das unwidersprochen gebliebene Vorbringen der Gemeinde im Verfahren). `.nein` über dem Doppelten gilt für die bundesgesetzliche Ermächtigung; eine weitergehende landesgesetzliche ist nicht berücksichtigt. Geprüft wird nur die Höhe des Gesamtertrags, nicht die Aufteilung auf die Benützer. **Zeit:** für § 17 Abs 3 Z 4 FAG 2024 (in Kraft seit 1. Jänner 2024, § 32 Abs 1); wortgleich ist nach B260/01 die Ermächtigung in FAG 1993 und FAG 1997, angewandt auf § 17 Abs 3 Z 4 FAG 2017 in V76/2023 ua. Die übrigen Finanzausgleichsgesetze sind nicht gelesen. Für die Zeit bis einschließlich FAG 1989 (ohne ausdrückliche Grenze; nach B260/01 nur bis zum einfachen Jahreserfordernis) antwortet die Funktion nicht. -/
 def fagHoehe (erfordernis aufkommen : Nat) (zusammenhang : Grundlagen.Wertung.Wertung := .offen) : Grundlagen.Wertung.Wertung :=
   if aufkommen ≤ erfordernis then .ja
   else if aufkommen ≤ 2 * erfordernis then zusammenhang
@@ -261,6 +273,10 @@ theorem fagHoehe_ja_gdw (e a : Nat) (z : Grundlagen.Wertung.Wertung) :
   · split <;> simp [*]
 
 example : fagHoehe 1000000 1175000 .ja = .ja := (fagHoehe_ja_gdw _ _ _).2 (Or.inr (by decide))
+
+/-- Grenzwerte: genau das Erfordernis ist gedeckt (auch ohne Zusammenhang), ein Cent mehr hängt an der Wertung; beim Erfordernis null ist jeder Ertrag nicht gedeckt. -/
+example : fagHoehe 100 100 .nein = .ja ∧ fagHoehe 100 101 = .offen ∧ fagHoehe 100 101 .nein = .nein ∧ fagHoehe 100 200 = .offen ∧
+    fagHoehe 100 201 .ja = .nein ∧ fagHoehe 0 0 .nein = .ja ∧ fagHoehe 0 1 .ja = .nein := by decide
 
 /-- Nach der bundesgesetzlichen Ermächtigung nicht gedeckt ist sie genau dann, wenn der Ertrag das Doppelte übersteigt oder über dem einfachen Erfordernis liegt und der innere Zusammenhang fehlt. -/
 theorem fagHoehe_nein_gdw (e a : Nat) (z : Grundlagen.Wertung.Wertung) :
@@ -312,9 +328,9 @@ theorem fagHoehe_monoton (e a : Nat) {z z' : Grundlagen.Wertung.Wertung} (h : Gr
 example : Grundlagen.Wertung.Wertung.Verfeinert (fagHoehe 100 150 .offen) (fagHoehe 100 150 .nein) :=
   fagHoehe_monoton 100 150 (Grundlagen.Wertung.Wertung.offen_verfeinert _)
 
-/-- Wo ein Landesgesetz über die Kanalgebühr gelesen ist, sagt `gebuehrPruefen` genau dann `.zulaessig`, wenn die Höhe bei **unterstelltem** innerem Zusammenhang gedeckt ist: Die Zahlengrenze setzt den Zusammenhang voraus, sie prüft ihn nicht. -/
-theorem gebuehrPruefen_zulaessig_gdw_fagHoehe (l : Land) (e a : Nat) (hl : gebuehrRegel l ≠ none) :
-    gebuehrPruefen l e a = .zulaessig ↔ fagHoehe e a .ja = .ja := by
+/-- Wo ein Landesgesetz über die Kanalgebühr gelesen ist, sagt `gebuehrPruefen` genau dann `.bisZumDoppelten`, wenn die Höhe bei **unterstelltem** innerem Zusammenhang gedeckt ist: Die Zahlengrenze setzt den Zusammenhang voraus, sie prüft ihn nicht. -/
+theorem gebuehrPruefen_bisZumDoppelten_gdw_fagHoehe (l : Land) (e a : Nat) (hl : gebuehrRegel l ≠ none) :
+    gebuehrPruefen l e a = .bisZumDoppelten ↔ fagHoehe e a .ja = .ja := by
   have h2 : ∀ r, gebuehrRegel l = some r → r.faktor = 2 := by
     intro r; cases l <;> simp [gebuehrRegel] <;> intro h <;> subst h <;> rfl
   rw [fagHoehe_ja_gdw]
@@ -325,12 +341,12 @@ theorem gebuehrPruefen_zulaessig_gdw_fagHoehe (l : Land) (e a : Nat) (hl : gebue
     rw [h2 r h]
     split <;> simp <;> omega
 
-example : gebuehrPruefen .wien 1000000 2000000 = .zulaessig ↔ fagHoehe 1000000 2000000 .ja = .ja :=
-  gebuehrPruefen_zulaessig_gdw_fagHoehe .wien _ _ (by decide)
+example : gebuehrPruefen .wien 1000000 2000000 = .bisZumDoppelten ↔ fagHoehe 1000000 2000000 .ja = .ja :=
+  gebuehrPruefen_bisZumDoppelten_gdw_fagHoehe .wien _ _ (by decide)
 
-/-- Rechtsprechung (B260/01, V76/2023 ua) gegen die bloße Zahlengrenze, die Zahlen sind ein Beispiel: Ein Ertrag von 150 % des Erfordernisses liegt unter dem Doppelten (`gebuehrPruefen` sagt `.zulaessig`), ist ohne inneren Zusammenhang aber nicht gedeckt. -/
+/-- Rechtsprechung (B260/01, V76/2023 ua) gegen die bloße Zahlengrenze, die Zahlen sind ein Beispiel: Ein Ertrag von 150 % des Erfordernisses liegt unter dem Doppelten (`gebuehrPruefen` sagt `.bisZumDoppelten`), ist ohne inneren Zusammenhang aber nicht gedeckt. -/
 theorem bis_zum_doppelten_reicht_nicht :
-    gebuehrPruefen .niederoesterreich 1000000 1500000 = .zulaessig ∧ fagHoehe 1000000 1500000 .nein = .nein := by
+    gebuehrPruefen .niederoesterreich 1000000 1500000 = .bisZumDoppelten ∧ fagHoehe 1000000 1500000 .nein = .nein := by
   decide
 
 /-- Kärnten: Bei geteilter Gebühr muss die Benützungsgebühr mindestens 50 vH des Aufkommens ausmachen. -/
@@ -440,9 +456,9 @@ theorem noe_beitrag_monoton (o : Objekt) (m satz : Nat) :
 
 /-- Das doppelte Jahreserfordernis als Obergrenze: Aufkommen bis genau zum Doppelten liegt innerhalb der Zahlengrenze, ein Cent mehr nicht; ob über dem einfachen Erfordernis die Gründe genügen, prüft `fagHoehe` (Burgenland, Steiermark, Vorarlberg, Niederösterreich ausdrücklich; Wien ausdrücklich, aber nachrangig zur bundesgesetzlichen Ermächtigung; Kärnten und Salzburg Verweis auf das FAG). -/
 theorem gebuehr_doppeltes_erfordernis :
-    gebuehrPruefen .burgenland 1000000 2000000 = .zulaessig ∧ gebuehrPruefen .burgenland 1000000 2000001 = .unzulaessig ∧
-    gebuehrPruefen .steiermark 1000000 2000001 = .unzulaessig ∧ gebuehrPruefen .vorarlberg 1000000 2000000 = .zulaessig ∧
-    gebuehrPruefen .wien 1000000 2000001 = .unzulaessig ∧ gebuehrPruefen .kaernten 1000000 2000000 = .zulaessig ∧
+    gebuehrPruefen .burgenland 1000000 2000000 = .bisZumDoppelten ∧ gebuehrPruefen .burgenland 1000000 2000001 = .unzulaessig ∧
+    gebuehrPruefen .steiermark 1000000 2000001 = .unzulaessig ∧ gebuehrPruefen .vorarlberg 1000000 2000000 = .bisZumDoppelten ∧
+    gebuehrPruefen .wien 1000000 2000001 = .unzulaessig ∧ gebuehrPruefen .kaernten 1000000 2000000 = .bisZumDoppelten ∧
     gebuehrPruefen .salzburg 1000000 2000001 = .unzulaessig ∧ gebuehrPruefen .niederoesterreich 1000000 2000001 = .unzulaessig := by decide
 
 /-- Oberösterreich und Tirol: kein Landesgesetz über die Kanalgebühr gefunden (nicht gefunden, nicht „gibt es nicht“). -/

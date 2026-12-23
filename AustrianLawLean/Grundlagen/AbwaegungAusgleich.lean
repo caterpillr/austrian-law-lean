@@ -481,6 +481,28 @@ theorem ohne_additivitaet_offen :
         unfold Praejudiz.deckt; decide
       exact this p hp hd)
 
+/-- Nicht-Leerheit der Sätze mit Voraussetzungen: `tausch` hat eine monotone, verträgliche Regel. -/
+theorem tausch_regel : ∃ f, Monoton f ∧ Vertraeglich tausch f := ⟨_, additiv_monoton _ _ _, tausch_vertraeglich⟩
+
+example : additiv tauschGewicht alleFaktoren 2 tauschJa1.fall = true :=
+  deckt_bindet (additiv_monoton _ _ _) tausch_vertraeglich (p := tauschJa1) (by simp [tausch]) ⟨rfl, staerkerFuer_refl _ _⟩
+
+example : (∀ f, Monoton f → Vertraeglich tausch f → f tauschNeu = true) ↔ ∃ p ∈ tausch, p.deckt tauschNeu true :=
+  monoton_einig_gdw tausch tauschNeu true tausch_regel
+
+example : abwaegung tausch tauschNeu = Grundlagen.Wertung.Wertung.ofBool true ↔
+    ∀ f, Monoton f → Vertraeglich tausch f → f tauschNeu = true :=
+  abwaegung_exakt tausch tauschNeu true tausch_regel
+
+example : (∃ f, Monoton f ∧ Vertraeglich tausch f ∧ f tauschNeu = true) ∧ (∃ f, Monoton f ∧ Vertraeglich tausch f ∧ f tauschNeu = false) :=
+  (abwaegung_offen_gdw tausch tauschNeu tausch_regel).1 beispiel_ausgleich.1
+
+example : AusgleichJa alleFaktoren tauschJa1.fall [tauschJa1.fall] [] 1 :=
+  ausgleichJa_von_deckt alleFaktoren (p := tauschJa1) ⟨rfl, staerkerFuer_refl _ _⟩
+
+example : AusgleichNein alleFaktoren tauschNein.fall [] [tauschNein.fall] 1 :=
+  ausgleichNein_von_deckt alleFaktoren (p := tauschNein) ⟨rfl, staerkerFuer_refl _ _⟩
+
 /-- **Erfunden:** Spiegelbild für ‚nein‘: Die Ja-Entscheidung betrifft die Mischung, die beiden Nein-Entscheidungen die Teile. -/
 def spiegel : List (Praejudiz Kriterium) :=
   [⟨tauschNein.fall, true⟩, ⟨tauschJa1.fall, false⟩, ⟨tauschJa2.fall, false⟩]

@@ -4,7 +4,7 @@ import AustrianLawLean.Naturschutz.Tabelle
 # Fragen: Uferschutz an Flüssen in Oberösterreich
 
 Beispielfragen zur Ortslage in § 10 Abs 2 Oö. NSchG 2001 (siehe `AustrianLawLean.Naturschutz.Tabelle`). Die Antworten gelten im Modell und
-für die Fassung seit 1. August 2019. Keine Rechtsauskunft. Siehe README.
+für die Fassung seit 1. August 2019. Nachfragen: bei der Bezirksverwaltungsbehörde (Naturschutzbehörde nach § 48 Abs 1 Oö. NSchG 2001, soweit nichts anderes bestimmt ist). Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.OoeUferschutz
