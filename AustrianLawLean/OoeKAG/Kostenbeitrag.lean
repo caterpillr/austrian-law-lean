@@ -48,7 +48,7 @@ Treffer. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Bewe
 
 ## Nicht modelliert
 
-* § 52 Abs 3 bis 5: weitere Beiträge (1,45 und 0,73 Euro) und deren Verwendung.
+* § 52 Abs 3 und 4: weitere Beiträge (1,45 und 0,73 Euro). § 52 Abs 5: Einbringung und Datenbeschaffung.
 * § 52 Abs 6 für die Beiträge nach Abs 3 und 4 (nur Abs 1 ist modelliert).
 * §§ 53 bis 58: Sondergebühren, Einbringung und Festsetzung.
 * § 63 Abs 2: Die Landesregierung kann durch Verordnung für ausländische Staatsangehörige Behandlungskosten statt
@@ -121,7 +121,7 @@ def pflegetage (auf ab : Nat) : Option Nat := if ab < auf then none else some (k
 @key 10000568/p52/abs6
 @nicht-modelliert 10000568/p52/abs3: weiterer Beitrag von 1,45 Euro.
 @nicht-modelliert 10000568/p52/abs4: weiterer Beitrag von 0,73 Euro.
-@nicht-modelliert 10000568/p52/abs5: Verwendung der Beiträge. -/
+@nicht-modelliert 10000568/p52/abs5: Einbringung und Datenbeschaffung, ohne Wirkung auf die Höhe. -/
 def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (minderjaehrig : Bool) (tage vorher : Nat) : Beitrag :=
   Krankenanstalten.Kostenbeitrag.betrag (satzCent jahr) hoechstdauer
     { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := minderjaehrig,

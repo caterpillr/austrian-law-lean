@@ -24,7 +24,7 @@ theorem stmk_40_tage :
 24 Stunden) wie in der Steiermark nur als ein Tag berechnet?
 
 Nein. In der Steiermark ist der Beitrag dann nur einmal zu entrichten; § 52 Oö. KAG kennt diese Regel nicht und
-verlangt ihn für Aufnahme- und Entlassungstag. -/
+verlangt ihn nach dem Wortlaut für Aufnahme- und Entlassungstag. -/
 theorem eine_nacht :
     StKAG.Kostenbeitrag.verpflegstage 10 11 true = some 1 ∧ OoeKAG.Kostenbeitrag.pflegetage 10 11 = some 2 := by
   decide

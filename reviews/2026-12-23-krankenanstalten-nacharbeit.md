@@ -179,3 +179,15 @@ mehr sagte als der Satz, und Definitionen, die als Befund auftraten.
 | `@key` § 73 Abs 4 bei `verpflegstage` | zum Satz zur Überstellung verschoben |
 | Drei Sätze gleichen Namens | `stmk_hoechstens_2026`, `ooe_hoechstens_2026`, `tirol_hoechstens_2026`; Modultabelle nennt nur Sätze |
 | Befundzeile ohne Reichweite, Frage zum Jahreswechsel | Einschränkung ergänzt |
+
+## Abschließende Durchsicht
+
+Alle Sätze und Definitionen noch einmal gegen die fünf Paragraphen, § 82 Abs 2 und § 118a StKAG und die Verordnungen
+und Verlautbarungen gelesen; kein falsches Ergebnis. Geändert:
+
+| Stelle | Was getan wurde |
+|---|---|
+| `OoeKAG/Kostenbeitrag.lean`, § 52 Abs 5 | Begründung war falsch (‚Verwendung der Beiträge‘); der Absatz regelt Einbringung und Daten |
+| `StKAG/Kostenbeitrag.lean`, zweite Durchsicht Klasse 4 Nr. 2 | die Nacht über den Jahreswechsel steht jetzt unter „Nicht modelliert“ |
+| `Krankenanstalten/Vergleich.lean` | Anrechnung von Tagen aus anderen Ländern: Aussage auf die vier Bestimmungen begrenzt (die Gesetze sind nicht ganz gelesen); Docstrings der drei Vergleichssätze ergänzt; Verweis auf Wien |
+| `Fragen/Krankenanstalten.lean`, `eine_nacht` | Antwort zu Oberösterreich als Wortlaut gekennzeichnet |

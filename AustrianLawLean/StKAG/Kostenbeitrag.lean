@@ -54,6 +54,8 @@ Die Eingabe `schutzbeduerftig` ist das Ergebnis der Beurteilung; die bloße Beha
 
 * Der weitere Kostenbeitrag bei mitversicherten Angehörigen (§ 447f Abs 7 ASVG). Wie er sich zur Ausnahme für
   Beiträge nach Bundesrecht verhält, ist nicht geprüft.
+* Eine Nacht über den Jahreswechsel (Aufnahme am 31. Dezember, Entlassung am 1. Jänner innerhalb von 24 Stunden):
+  § 74 sagt nicht, zu welchem Jahr der eine Beitrag gehört; Jahr und Zahl der Tage sind Eingaben.
 * § 74 Abs 2 und 4: Einbringung und Daten, keine Wirkung auf die Höhe.
 * § 74 Abs 5 und 6: weitere Beiträge von 1,45 und 0,73 Euro.
 * § 82 Abs 1 bis 1a, 3 ff., §§ 83 bis 85: Vorauszahlung, Einbringung, Verzugszinsen. Die Ausnahmen des § 82

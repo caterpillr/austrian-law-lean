@@ -12,8 +12,8 @@ Verglichen werden nur Betrag je Tag und Höchstdauer (voller Beitrag, 2026) bei 
 Zahl früherer Tage, für eine Person, die in jedem der Länder beitragspflichtig, erwachsen und nicht ausgenommen
 ist. Die Ausnahmen selbst sind je Land verschieden (etwa Arbeitslosengeld nur in Salzburg), darüber sagt der
 Vergleich nichts. Die Frühertage zählen je Gesetz; ob Tage aus einem anderen Bundesland auf die Höchstdauer
-angerechnet werden, regelt keines der vier Gesetze ausdrücklich, das Modell vergleicht daher nur Gleiches mit
-Gleichem.
+angerechnet werden, sagt keine der vier Bestimmungen ausdrücklich, das Modell vergleicht daher nur Gleiches mit
+Gleichem. Wien ist nicht dabei (`KAKuG/Kostenbeitrag.lean`).
 
 ## Geltungsbeginn
 
@@ -58,14 +58,17 @@ theorem summen_wie_in_den_modulen (tage vorher : Nat) :
    Krankenanstalten.Kostenbeitrag.betrag_ohne_ausnahme 1350 28 _ rfl rfl rfl,
    Krankenanstalten.Kostenbeitrag.betrag_ohne_ausnahme 1342 28 _ rfl rfl rfl⟩
 
+/-- Bei gleichen Tagen und Vortagen kostet Oberösterreich nie mehr als Tirol (gleicher Betrag, kürzere Höchstdauer). -/
 theorem ooe_le_tirol (tage vorher : Nat) : ooe tage vorher ≤ tirol tage vorher := by
   simp only [ooe, tirol, summe, OoeKAG.Kostenbeitrag.hoechstdauer, TirKAG.Kostenbeitrag.hoechstdauer]
   exact Nat.mul_le_mul (Nat.le_refl _) (by omega)
 
+/-- Bei gleichen Tagen und Vortagen kostet Tirol nie mehr als Salzburg (gleiche Höchstdauer, kleinerer Betrag). -/
 theorem tirol_le_salzburg (tage vorher : Nat) : tirol tage vorher ≤ salzburg tage vorher := by
   simp only [tirol, salzburg, summe, TirKAG.Kostenbeitrag.hoechstdauer, SKAG.Kostenbeitrag.hoechstdauer]
   exact Nat.mul_le_mul (by omega) (Nat.le_refl _)
 
+/-- Ohne frühere Tage im selben Jahr kostet die Steiermark nie mehr als Oberösterreich. -/
 theorem stmk_le_ooe_ohne_vortage (tage : Nat) : stmk tage 0 ≤ ooe tage 0 := by
   simp only [stmk, ooe, summe, StKAG.Kostenbeitrag.hoechstdauer, OoeKAG.Kostenbeitrag.hoechstdauer]
   omega
