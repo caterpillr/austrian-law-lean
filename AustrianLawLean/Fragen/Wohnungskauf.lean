@@ -12,6 +12,8 @@ import AustrianLawLean.GBG.Rekursverfahren
 import AustrianLawLean.GBG.Urkundennachweis
 import AustrianLawLean.GBG.Vormerkung
 import AustrianLawLean.GGG.Eintragungsgebuehr
+import AustrianLawLean.GrEStG.Betriebsfreibetrag
+import AustrianLawLean.GrEStG.Ehewohnung
 import AustrianLawLean.GrEStG.Erklaerung
 import AustrianLawLean.GrEStG.Rueckabwicklung
 import AustrianLawLean.GrEStG.Selbstberechnung
@@ -206,6 +208,35 @@ theorem schenkung_haus_an_tochter :
     let s : Erwerb :=
       { gegenleistung := 0, grundstueckswert := 40000000, verhaeltnis := .geradeLinie }
     steuer s = 425000 ∧ steuer s ≠ 1400000 := by
+  decide
+
+open GrEStG.Ehewohnung GrEStG.Steuer in
+/-- **Frage:** Meine Ehefrau überträgt mir die Hälfte unserer Wohnung (Wert der Hälfte 200 000 Euro). Fällt Grunderwerbsteuer an?
+    **Antwort:** Das hängt am Zweck. Dient die Übertragung unmittelbar dazu, dass wir die Wohnung je zur Hälfte anschaffen, und dient sie unserem
+    dringenden Wohnbedürfnis, ist sie bis 150 m² Wohnnutzfläche befreit; darüber bleibt nur der Anteil von 150 m² an der Fläche frei (§ 3 Abs 1 Z 7
+    GrEStG). Sonst gilt der Stufentarif, hier 1 000 Euro. Ob eine Übertragung an der schon gemeinsam bewohnten Wohnung eine Anschaffung ist, ist eine
+    offene Frage des Wortlauts. Die Befreiung fällt weg, wenn die Wohnung nicht fünf Jahre weiter benützt wird oder sich das Eigentum ändert. Ohne
+    diesen Zweck ändert sich nichts daran, dass die Übertragung zu erklären oder selbst zu berechnen ist; Notariat oder Rechtsanwalt fragen. -/
+theorem grest_haelfte_an_ehefrau :
+    z7 ⟨.ehegatte, .ja, .ja, 100, 20000000, .ja, ⟨2026, 3, 1⟩, ⟨2026, 3, 1⟩⟩ = .befreit 20000000 ∧
+    z7 ⟨.ehegatte, .nein, .ja, 100, 20000000, .ja, ⟨2026, 3, 1⟩, ⟨2026, 3, 1⟩⟩ = .keine ∧
+    z7 ⟨.ehegatte, .offen, .ja, 100, 20000000, .ja, ⟨2026, 3, 1⟩, ⟨2026, 3, 1⟩⟩ = .offen ∧
+    steuer { gegenleistung := 0, grundstueckswert := 20000000, verhaeltnis := .ehegatte true } = 100000 := by
+  decide
+
+open GrEStG.Betriebsfreibetrag GrEStG.Steuer in
+/-- **Frage:** Ich übernehme den Betrieb meiner Mutter samt Betriebsgrundstück (Grundstückswert 1 000 000 Euro). Fällt Grunderwerbsteuer an?
+    **Antwort:** Meist nur für den Teil über 900 000 Euro. Ist die Mutter 55 Jahre alt oder erwerbsunfähig und übernehmen Sie den ganzen Betrieb
+    (Gewerbe oder selbständige Arbeit) unentgeltlich, sind 900 000 Euro frei; auf die 100 000 Euro darüber sind es 500 Euro (§ 3 Abs 1 Z 2
+    GrEStG). Ist die Mutter jünger und erwerbsfähig, sind es 25 250 Euro. Die Steuer wird nachgehoben, wenn Sie das Grundstück oder den Betrieb
+    innerhalb von fünf Jahren weitergeben, betriebsfremd verwenden oder aufgeben. Bei Land- und Forstwirtschaft gelten andere Beträge. -/
+theorem grest_betrieb_der_mutter :
+    betriebsbefreiung ⟨true, .betriebsvermoegen .selbstaendigOderGewerbe, .unterLebenden 60 .nein false, .betriebsanteil 1000,
+        ⟨0, 100000000, .geradeLinie, 0⟩, some ⟨2026, 3, 1⟩, none⟩ = .befreit 90000000 ∧
+    steuerNachFreibetrag ⟨0, 100000000, .geradeLinie, 0⟩ 90000000 = 50000 ∧
+    betriebsbefreiung ⟨true, .betriebsvermoegen .selbstaendigOderGewerbe, .unterLebenden 54 .nein true, .betriebsanteil 1000,
+        ⟨0, 100000000, .geradeLinie, 0⟩, some ⟨2026, 3, 1⟩, none⟩ = .keine ∧
+    steuer ⟨0, 100000000, .geradeLinie, 0⟩ = 2525000 := by
   decide
 
 /-! ## Grunderwerbsteuer: Rückabwicklung und Fristen -/

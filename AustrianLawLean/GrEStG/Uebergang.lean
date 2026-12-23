@@ -59,11 +59,11 @@ Ereignisart der Steuerschuld geführt.
 
 ## Nicht modelliert
 
-* § 18 Abs 1 Satz 2 bis 4: Befreiungen anderer Gesetze, völkerrechtliche Begünstigungen und die §§ 2 und 10 des Strukturverbesserungsgesetzes: Befreiungsrecht, Paket 2.
-* § 18 Abs 2 Satz 2: Beispiele zur Anwendung des alten Rechts (GrEStG 1955, nicht gelesen).
-* § 18 Abs 2p Satz 6, 2w Satz 7 und 8: Zurechnungen innerhalb der Anteilsvereinigung (§ 1), Paket 2.
-* § 18 Abs 2g (letztmalige Anwendung des § 3 Abs 1 Z 3 auf Nachlassteilungen, wenn der Erblasser vor dem 1. August 2008 starb) und Abs 2t Z 1 (§ 18 Abs 2p vorletzter Satz ab 15. August 2018):
-  Befreiungsrecht bzw. Übergangsrecht über Übergangsrecht, Paket 2.
+* § 18 Abs 1 Satz 2 bis 4: Befreiungen anderer Gesetze, völkerrechtliche Begünstigungen und die §§ 2 und 10 des Strukturverbesserungsgesetzes.
+* § 18 Abs 2p Satz 6 und 2w Satz 7 (Treuhandanteile vom 31. Dezember 2015) rechnet `GrEStG/Gesellschaftsgrundstueck`, 2w letzter Satz (alter
+  Abs 2a) `GrEStG/Mehrfacherwerb`.
+* § 18 Abs 2g (letztmalige Anwendung der früheren Z 3 auf Nachlassteilungen, wenn der Erblasser vor dem 1. August 2008 starb) und Abs 2t Z 1
+  (§ 18 Abs 2p vorletzter Satz ab 15. August 2018): aufgehobene Befreiung bzw. Übergangsrecht über Übergangsrecht.
 * § 18 Abs 2r, 2u Satz 2, 2x Satz 1: Inkrafttreten an Kundmachungstagen, die nicht im Text stehen.
 * § 18 Abs 3 und 4, Art 79 Abs 1, Art 5 § 1 Satz 2: Verweisungen, Vollziehung, Änderungen anderer Gesetze, Verwaltungsvorbereitung.
 
