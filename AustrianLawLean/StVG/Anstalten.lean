@@ -51,7 +51,8 @@ vor der Einrichtung der Verwaltungsgerichte (bis 2013); seither entscheidet übe
 
 * **RS0087290 (OGH):** Mehrere Strafen sind für die Wahl der Anstalt zusammenzurechnen (siehe `StVG.Begriffe.strafblockZeit`).
 * **RS0087466 und RS0087464 (OGH):** Die Bestimmung und Änderung der Anstalt ist Sache des Bundesministeriums, nicht des Gerichtes; die Einleitung darf nicht davon abhängig gemacht werden.
-* **VwGH 95/20/0750, 2003/20/0222 und 2005/06/0072 (frühere Rechtslage):** Ein Strafgefangener mit mehr als einjähriger Strafe hat ein subjektives Recht auf Entscheidung über den Antrag nach § 10 Abs 1 Z 2.
+* **VwGH 95/20/0750 und 2003/20/0222 (frühere Rechtslage):** Ein Strafgefangener mit mehr als einjähriger Strafe hat ein subjektives Recht auf Entscheidung über den Antrag nach § 10 Abs 1 Z 2.
+* **VwGH 2005/06/0072 (frühere Rechtslage):** Auf die Erledigung des Antrags auf Vollzugsortsänderung besteht ein Rechtsanspruch; dieser Rechtssatz nennt keine Mindeststrafzeit.
 * **VwGH 2003/20/0275 (frühere Rechtslage):** Der bloße Hinweis auf ‚begrenzte Platzkapazität‘ begründet die Ablehnung nicht.
 * **VfGH B245/85 und B696/86:** Ein Recht, in einer bestimmten Anstalt angehalten zu werden, gibt es nicht; **VfGH G13/95** betraf ein befristetes Sondergesetz.
 * **VwGH 2011/01/0233:** Die nach § 9 zuständige Anstalt wird in der Vollzugsanordnung bestimmt.

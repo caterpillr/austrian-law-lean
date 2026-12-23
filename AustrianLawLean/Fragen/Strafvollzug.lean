@@ -84,23 +84,30 @@ open AustrianLawLean.AVG.Fristen AustrianLawLean.Grundlagen.Wertung AustrianLawL
     kommt in Betracht, wenn ich ihn beantrage und er für mein Fortkommen oder den Betrieb zweckmäßiger ist als der sofortige Antritt (§ 6 Abs 1 Z 2 StVG). Ich darf außerdem nicht als besonders gefährlich gelten
     und keine Unterbringung darf angeordnet sein. Über den Antrag entscheidet der Vorsitzende (Einzelrichter) des Gerichtes, das verurteilt hat (§ 7 Abs 1); dort stelle ich ihn, am besten sofort und noch vor der Aufnahme
     in die Anstalt. Ob der Aufschub zweckmäßiger ist, entscheidet das Gericht; hier ist angenommen, dass es das bejaht und mich nicht für gefährlich hält. Der Höchstzeitraum läuft ab dem Tag, an dem ich ohne
-    Aufschub hätte antreten müssen (etwa 4. Jänner 2027: bis 4. Jänner 2028). -/
+    Aufschub hätte antreten müssen (etwa 4. Jänner 2027: bis 4. Jänner 2028). Der Antrag allein stoppt den Antritt nicht in jedem Fall: Die Aufforderung zum Antritt wird bis zur Entscheidung nur gehemmt, wenn nicht sofort
+    entschieden werden kann, der Antrag nicht offenbar aussichtslos ist und kein sofortiger Vollzug nötig ist (§ 7 Abs 3 StVG). -/
 theorem frage_haftantritt_verschieben :
     aufschubNachAbs1 ⟨2027, 1, 4⟩ .nein false { monate := 12 } .verurteilter (.zweckmaessig .ja) = some .ja
-      ∧ hoechstdauer .neu (.zweckmaessig .ja) .nein = .monate 12
-      ∧ aufschubHoechstBis ⟨2027, 1, 4⟩ (.monate 12) = some (.am (tagNr 2028 1 4)) := by
+      ∧ hoechstdauer .neu (.zweckmaessig .ja) .wirtschaftsbetrieb .nein = .monate 12
+      ∧ aufschubHoechstBis ⟨2027, 1, 4⟩ (.monate 12) = some (.am (tagNr 2028 1 4))
+      ∧ vorlaeufigHemmen false false .nein .nein = .ja ∧ vorlaeufigHemmen false false .nein .ja = .nein ∧ vorlaeufigHemmen true false .nein .nein = .nein := by
   decide +kernel
 
-/-! ## Schwanger und in Haft -/
+/-! ## Schwanger vor dem Haftantritt -/
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.StVG.Aufschub in
 /-- **Frage:** Ich bin schwanger und soll meine Strafe antreten. Was gilt? **Antwort:** Die Einleitung des Vollzuges ist aufzuschieben bis zum Ablauf der sechsten Woche nach der Entbindung, und darüber hinaus,
     solange das Kind in meiner Pflege ist, höchstens bis ein Jahr nach der Entbindung (§ 5 Abs 2 StVG). Verlange ich den Antritt selbst, wird eingeleitet, wenn weder meine Gesundheit noch die des Kindes gefährdet
-    ist und der Vollzug durchführbar ist. Ich wende mich an das Gericht, das verurteilt hat. Beispiel: Entbindung am 10. Jänner 2027, das Kind ist bei mir: Aufschub bis 10. Jänner 2028. -/
+    ist und der Vollzug durchführbar ist. Ausnahme: Bei besonderer Gefährlichkeit, angeordneter Unterbringung oder einer Strafe über drei Jahre mit Fluchtverdacht kann statt des Aufschubs eine Haft vollzogen werden
+    (§ 5 Abs 3 StVG; hier ist angenommen, dass das nicht zutrifft). Ich wende mich an das Gericht, das verurteilt hat. Beispiel: Entbindung am 10. Jänner 2027, das Kind ist bei mir: Aufschub bis 10. Jänner 2028. -/
 theorem frage_schwanger_haftantritt :
     aufschubNachAbs2 ⟨2026, 12, 1⟩ true none false false .nein .ja = .ja
       ∧ aufschubNachAbs2 ⟨2028, 1, 10⟩ false (some ⟨2027, 1, 10⟩) true false .nein .ja = .ja
-      ∧ aufschubNachAbs2 ⟨2028, 1, 11⟩ false (some ⟨2027, 1, 10⟩) true false .nein .ja = .nein := by
+      ∧ aufschubNachAbs2 ⟨2028, 1, 11⟩ false (some ⟨2027, 1, 10⟩) true false .nein .ja = .nein
+      ∧ haftStattStrafe { monate := 12 } ⟨.ja, .nein, .nein, .nein, false, .ja, .ja⟩ = .nein
+      ∧ haftStattStrafe { monate := 12 } ⟨.ja, .ja, .nein, .nein, false, .ja, .ja⟩ = .ja
+      ∧ haftStattStrafe { monate := 12 } ⟨.ja, .nein, .nein, .nein, true, .ja, .ja⟩ = .ja
+      ∧ haftStattStrafe { monate := 37 } ⟨.ja, .nein, .nein, .ja, false, .ja, .ja⟩ = .ja := by
   decide +kernel
 
 /-! ## Welches Gefängnis -/

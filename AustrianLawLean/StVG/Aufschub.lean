@@ -8,7 +8,7 @@ import AustrianLawLean.Grundlagen.Fristende
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. Strafvollzugsgesetz (StVG), Gesetzesnummer `10002135`: § 4 (`NOR40281183`), seit 1. November 2026,
 davor `NOR12028164`, § 5 (`NOR40250226`), § 6 (`NOR40281184`), seit 1. November 2026, davor `NOR40250227` ab 1. März 2023, und § 7 (`NOR40281185`), davor `NOR40093781`.
 
-§§ 3 und 3a (Strafantritt, gemeinnützige Leistungen) stehen in `StVG.Strafzeit`; dieses Modul nimmt die Antrittsfrist von dort.
+§§ 3 und 3a (Strafantritt, gemeinnützige Leistungen) stehen in `StVG.Strafzeit`. Dieses Modul rechnet die Antrittsfrist nicht von dort (`antrittsfristEnde` wird nicht verwendet): Der Tag, an dem die Strafe ohne Aufschub anzutreten wäre, ist Eingabe.
 
 Zitate:
 * **§ 4 StVG:**
@@ -59,19 +59,25 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt (Justiz): `StVG §4` (7 Treffer), `§5` (13), `§6` (12), `§7` (16), alle gelesen; VwGH/VfGH zu § 6 (7 VwGH, keine VfGH-Treffer). Einige Rechtssätze
 ergingen zu früheren Fassungen.
 
-* **RS0087375 (OGH, 1971):** Die Aufschubdauer beginnt mit Ablauf der Monatsfrist zum Strafantritt nach § 3 Abs 2 StVG (`antrittsfristEnde`).
+* **RS0087375 (OGH, 1971):** Die Aufschubdauer beginnt mit Ablauf der Monatsfrist zum Strafantritt nach § 3 Abs 2 StVG.
 * **RS0087378:** Zeiten, in denen der Verurteilte nach § 5 vollzugsuntauglich war, werden auf die Aufschubfrist nicht angerechnet; nicht modelliert.
-* **RS0087418 (OGH, 1976, zu einer früheren Fassung):** § 6 gebe dem Gericht Ermessen; der heutige Wortlaut lautet „ist die Einleitung … aufzuschieben“.
-* **RS0087422:** Finanzstraftäter sind nicht schon deshalb für das Eigentum besonders gefährlich (`haftStattStrafe`: die Gefährlichkeit ist eine Wertung).
+* **RS0087418 (OGH 10 Os 168/75, 13. Jänner 1976):** »§ 6 StVG ins pflichtgemäße Ermessen des Gerichtes gestellte Strafaufschubsgründe normiert«.
+* **RS0087422:** »Finanzstraftäter sind nicht "eigentumsgefährlich".« (zu § 5 Abs 3 Z 1 lit b; die Gefährlichkeit ist in `haftStattStrafe` eine Wertung).
+* **RS0087424:** § 6 gilt auch für Ersatzfreiheitsstrafen; die Höchstfrist des § 6 Abs 1 läuft bei ihnen erst ab der Aufforderung zum Antritt der Ersatzfreiheitsstrafe (zu einer früheren Fassung: letzter Satz des Abs 1).
+* **RS0087426:** Bei teilbedingten Freiheitsstrafen und Strafresten kommt es für § 6 Abs 1 Z 1 und 2 auf die Dauer der Strafe an, die Gegenstand der Strafvollzugsanordnung ist, nicht auf die gesamte verhängte Strafe.
 * **RS0087427 und RS0132035:** Maßgeblich für die Höchststrafen der Z 1 bis 3 ist das Ausmaß der einzelnen Strafvollzugsanordnung samt Widerruf, keine Zusammenrechnung.
 * **RS0119768:** § 6 gibt keinen Aufschub für die Zahlung einer Geldstrafe.
 * **RI0000014 und RS0087423:** Ein Aufschub ist nur bis zur Aufnahme in die Anstalt möglich; maßgeblich ist der Zeitpunkt des Antrags.
 * **RG0000105 (zu § 4):** Die Haft dauert bis zur tatsächlichen Übergabe.
 * **RS0124881 (zu § 4):** Die Übergabe nach dem Europäischen Haftbefehl steht der Auslieferung gleich.
-* **RL0000166 und RS0134296/RG0000098 (zu § 133a):** Zum vorläufigen Absehen wegen Einreise- oder Aufenthaltsverbots (§ 133a, Paket 4) stehen
-  Linzer und Grazer Praxis nebeneinander; § 4 betrifft nur die Auslieferung.
+* **RS0134296 (OGH 14 Os 4/23d, 28. Februar 2023, zu § 4 Satz 1):** Bezugspunkt der generalpräventiven Gegenanzeige ist die Strafe des jeweiligen Verfahrens (samt gleichzeitig widerrufener Teile); Stichtage wie die Hälfte oder
+  zwei Drittel der Strafe sieht § 4 nicht vor.
+* **RL0000166 (OLG Linz 9 Bs 49/16v, 26. Februar 2016, zu § 4):** Nach Vollzug von zwei Dritteln stehen auch besondere generalpräventive Gründe dem vorläufigen Absehen nicht mehr entgegen.
+* **RG0000098 (OLG Graz 10 Bs 153/13w, 13. Juni 2013, zu § 4):** In Fällen schwerer Kriminalität wird nicht vor Verbüßung der Hälfte nach § 4 abgesehen.
 * **RS0087459:** Ein nachträglicher Aufschub nach Strafantritt (§ 133) steht dem Vollzugsgericht zu.
-* **RS0087363, RS0143701, RS0087474:** Über die Hemmung nach § 7 Abs 3 ist unverzüglich zu entscheiden; sie ist kein anfechtbarer Beschluss.
+* **RS0087363:** Beantragt der Verurteilte nach Rechtskraft einen Aufschub, ist er trotzdem zum Antritt aufzufordern; über die Hemmung der Vollzugsanordnung ist unverzüglich zu entscheiden.
+* **RS0143701:** Die Entscheidung nach § 7 Abs 3 ist kein anfechtbarer Beschluss mit Begründungspflicht der StPO.
+* **RS0087474:** Die Hemmung nach § 7 Abs 3 bezieht sich auf die Aufforderung zum Strafantritt, nicht auf die Strafvollzugsanordnung im engeren Sinn.
 * **RG0000030 (zu § 5):** Gutachterkosten zur Vollzugsuntauglichkeit trägt die verurteilte Person (§ 381 StPO).
 * **OLG Linz 9Bs222/26z (22. September 2026, Entscheidungstext):** § 5 Abs 2 gibt ein subjektives Recht auf Aufschub ohne Ermessen; bis zum Ablauf der sechsten Woche nach der Entbindung unabhängig davon,
   ob das Kind bei der Verurteilten ist, darüber hinaus nur bei Pflege durch sie (im Modell `aufschubWegenEntbindung`).
@@ -84,7 +90,20 @@ ergingen zu früheren Fassungen.
 gibt an solchen Tagen „offen“ zwischen dem gerechneten und dem verschobenen Tag aus (`aufschubHoechstBis`, `zeitraumEingehalten`; Lesart). Abgefragt: ‚Strafaufschub Samstag Sonntag StVG‘, keine Treffer.
 
 ### Ermessen oder Pflicht in § 6
-RS0087418 spricht vom Ermessen; der Wortlaut ist eine Pflicht, wenn die Voraussetzungen erfüllt sind. `aufschubNachAbs1` rechnet die Voraussetzungen als Pflicht.
+**Art:** Höchstgericht
+
+**Wortlaut:** § 6 Abs 1 StVG: „so ist die Einleitung des Vollzuges einer Freiheitsstrafe aufzuschieben“ (`NOR40281184`).
+
+**Rechtsprechung:** RS0087418 (OGH 10 Os 168/75, 13. Jänner 1976): »§ 6 StVG ins pflichtgemäße Ermessen des Gerichtes gestellte Strafaufschubsgründe normiert«. OLG Linz 9 Bs 222/26z vom 22. September 2026 (Entscheidungstext, zu § 5 Abs 2): § 5 Abs 2 lasse anders als § 6 keinen Ermessensspielraum zu.
+
+**Modell:** `aufschubNachAbs1` folgt der Lesart, dass „ist aufzuschieben“ bei erfüllten Voraussetzungen eine Pflicht ist; diese Lesart ist strittig. `aufschubErmessensLesart` rechnet die Gegenlesart, `stvgErmessenStreitig` zeigt den Unterschied.
+
+### Halbe und zwei Drittel der Strafe beim Absehen wegen Auslieferung
+**Art:** Gerichte
+
+**Rechtsprechung:** RS0134296 (OGH 14 Os 4/23d, 28. Februar 2023): Stichtage wie Hälfte oder zwei Drittel sieht § 4 nicht vor. RL0000166 (OLG Linz, 2016) zieht bei zwei Dritteln, RG0000098 (OLG Graz, 2013) bei schwerer Kriminalität bei der Hälfte eine Grenze. Die Sätze stehen in Spannung.
+
+**Modell:** Ob besondere Gründe den unverzüglichen Vollzug verlangen, bleibt Eingabe von `beiAuslieferung`; das Modell rechnet keine Bruchteile.
 
 ## Befunde
 
@@ -237,9 +256,9 @@ def haftMitAnstaltsVorbehalt (s : Strafzeit) (m : HaftMerkmale) : Wertung :=
 def haftStattStrafe (s : Strafzeit) (m : HaftMerkmale) : Wertung :=
   Wertung.und m.strafeNichtVollziehbar (Wertung.oder (haftOhneAnstaltsVorbehalt m) (haftMitAnstaltsVorbehalt s m))
 
-/-- Ist in den Fällen der Z 1 lit a oder Z 3 erforderlichenfalls in einer öffentlichen Krankenanstalt zu vollziehen? -/
-def krankenanstaltErforderlichenfalls (s : Strafzeit) (m : HaftMerkmale) : Wertung :=
-  Wertung.und (haftStattStrafe s m) (haftOhneAnstaltsVorbehalt m)
+/-- Ist in den Fällen der Z 1 lit a oder Z 3 in einer öffentlichen Krankenanstalt zu vollziehen? Nur „erforderlichenfalls“ (`erforderlich`). -/
+def krankenanstaltErforderlichenfalls (s : Strafzeit) (m : HaftMerkmale) (erforderlich : Wertung) : Wertung :=
+  Wertung.und (haftStattStrafe s m) (Wertung.und (haftOhneAnstaltsVorbehalt m) erforderlich)
 
 /-- Die Strafe gilt nach Maßgabe der Dauer der Haft als vollzogen.
 @key p5/abs4/satz2
@@ -320,6 +339,21 @@ def aufschubNachAbs1 (tag : Datum) (besondersGefaehrlich : Wertung) (unterbringu
       (Wertung.und (Wertung.nicht besondersGefaehrlich) (Wertung.ofBool (!unterbringungAngeordnet)))
       (Wertung.und (Wertung.ofBool (!s.uebersteigt (strafgrenzeMonate f antrag) && antragZulaessig wer antrag)) (grundErfuellt antrag))
 
+/-- Gegenlesart zu `aufschubNachAbs1` (RS0087418, OLG Linz 9 Bs 222/26z): § 6 lässt dem Gericht Ermessen; erfüllte Voraussetzungen ergeben dann nicht schon die Pflicht, sondern „offen“. -/
+def aufschubErmessensLesart (pflicht : Option Wertung) : Option Wertung := pflicht.map fun w => Wertung.und w .offen
+
+/-- Wofür der Aufschub nach Z 2 (früher Z 2 lit a) beantragt wird. -/
+inductive ZweckZ2 where
+  /-- Späteres Fortkommen, etwa die Berufsausbildung. -/
+  | spaeteresFortkommen
+  /-- Wirtschaftsbetrieb, in dem der Verurteilte tätig ist. -/
+  | wirtschaftsbetrieb
+  /-- Unterhalt der unterhaltsberechtigten Personen. -/
+  | unterhalt
+  /-- Gutmachung des Schadens. -/
+  | schadensgutmachung
+  deriving DecidableEq, Repr
+
 /-- Höchstdauer eines Aufschubs nach Abs 1. -/
 inductive Hoechstdauer where
   /-- Höchstens so viele Monate. -/
@@ -332,15 +366,16 @@ inductive Hoechstdauer where
   | keineGenannt
   deriving DecidableEq, Repr
 
-/-- Z 1 höchstens ein Monat; Z 2 höchstens ein Jahr, seit 1. November 2026 auch mehr, wenn es für den Abschluss der Berufsausbildung notwendig ist; für den militärdienstlichen Aufschub nennt das Gesetz keine Grenze.
+/-- Z 1 höchstens ein Monat; Z 2 höchstens ein Jahr; seit 1. November 2026 auch mehr, wenn der Aufschub zur Förderung des späteren Fortkommens beantragt ist (`zweck`) und dies für den Abschluss der Berufsausbildung notwendig ist;
+    für den militärdienstlichen Aufschub nennt das Gesetz keine Grenze.
 @key p6/abs1/s1/satz1
 @key p6/abs1/s1/satz2 -/
-def hoechstdauer (f : Fassung) (antrag : Antrag) (fuerBerufsausbildungNoetig : Wertung) : Hoechstdauer :=
+def hoechstdauer (f : Fassung) (antrag : Antrag) (zweck : ZweckZ2) (fuerBerufsausbildungNoetig : Wertung) : Hoechstdauer :=
   match antrag with
   | .persoenlich _ => .monate 1
   | .militaerdienst _ _ => .keineGenannt
   | .zweckmaessig _ =>
-    if f = .alt then .monate 12
+    if f = .alt ∨ zweck ≠ .spaeteresFortkommen then .monate 12
     else match fuerBerufsausbildungNoetig with
       | .ja => .auchUeberEinJahr
       | .nein => .monate 12
@@ -352,10 +387,11 @@ def aufschubHoechstBis (antrittstag : Datum) (h : Hoechstdauer) : Option Ende :=
   | .monate n => some (monatsEnde antrittstag n)
   | _ => none
 
-/-- Ist wegen eines laufenden Verfahrens über den nachträglichen Strafausspruch oder den Widerruf aufzuschieben (nach Anhörung)?
+/-- Ist wegen eines Verfahrens über den nachträglichen Strafausspruch oder den Widerruf aufzuschieben (nach Anhörung)? `verfahrenAnhaengig`: Es gibt ein solches Verfahren (auch nach seiner Entscheidung, solange der Vollzug nicht angeordnet ist);
+    ohne Verfahren gibt Abs 2 keinen Aufschub.
 @key p6/abs2 -/
-def aufschubNachAbs2Verfahren (entschieden ausspruchOderWiderruf vollzugAngeordnet : Bool) : Bool :=
-  !entschieden || (ausspruchOderWiderruf && !vollzugAngeordnet)
+def aufschubNachAbs2Verfahren (verfahrenAnhaengig entschieden ausspruchOderWiderruf vollzugAngeordnet : Bool) : Bool :=
+  verfahrenAnhaengig && (!entschieden || (ausspruchOderWiderruf && !vollzugAngeordnet))
 
 /-- Sind Weisungen zu erteilen (nur beim Aufschub aus Gründen der Zweckmäßigkeit)?
 @key p6/abs3 -/
@@ -425,6 +461,13 @@ theorem stvgAufschubGrenzeZweiJahreNeu :
       ∧ aufschubNachAbs1 ⟨2026, 11, 1⟩ .nein false ⟨24, 1⟩ .verurteilter (.zweckmaessig .ja) = some .nein
       ∧ aufschubNachAbs1 ⟨2023, 2, 28⟩ .nein false ⟨6, 0⟩ .verurteilter (.zweckmaessig .ja) = none := by decide
 
+/-- Bei erfüllten Voraussetzungen sagt die Pflicht-Lesart „ja“, die Ermessens-Lesart „offen“; wo eine Voraussetzung fehlt, sagen beide „nein“. -/
+theorem stvgErmessenStreitig :
+    aufschubNachAbs1 ⟨2026, 12, 1⟩ .nein false ⟨6, 0⟩ .verurteilter (.zweckmaessig .ja) = some .ja
+      ∧ aufschubErmessensLesart (aufschubNachAbs1 ⟨2026, 12, 1⟩ .nein false ⟨6, 0⟩ .verurteilter (.zweckmaessig .ja)) = some .offen
+      ∧ aufschubErmessensLesart (aufschubNachAbs1 ⟨2026, 12, 1⟩ .ja false ⟨6, 0⟩ .verurteilter (.zweckmaessig .ja)) = some .nein
+      ∧ aufschubErmessensLesart (aufschubNachAbs1 ⟨2023, 2, 28⟩ .nein false ⟨6, 0⟩ .verurteilter (.zweckmaessig .ja)) = none := by decide
+
 /-- Grenzen der Z 1 und 3: drei Jahre und ein Jahr, je ein Tag darüber nein; der Dienstgeber kann aus persönlichen Gründen nicht beantragen. -/
 theorem stvgAufschubGrenzenUndAntragsteller :
     aufschubNachAbs1 ⟨2026, 12, 1⟩ .nein false ⟨36, 0⟩ (.angehoeriger true) (.persoenlich .begraebnis) = some .ja
@@ -437,9 +480,15 @@ theorem stvgAufschubGrenzenUndAntragsteller :
 
 /-- Höchstdauer: ein Monat, ein Jahr, länger nur für die Berufsausbildung seit 1. November 2026, beim Militär nichts genannt. -/
 theorem stvgHoechstdauerBeispiele :
-    hoechstdauer .neu (.persoenlich .besuch) .nein = .monate 1 ∧ hoechstdauer .neu (.zweckmaessig .ja) .nein = .monate 12
-      ∧ hoechstdauer .neu (.zweckmaessig .ja) .ja = .auchUeberEinJahr ∧ hoechstdauer .alt (.zweckmaessig .ja) .ja = .monate 12
-      ∧ hoechstdauer .neu (.zweckmaessig .ja) .offen = .offen ∧ hoechstdauer .neu (.militaerdienst true true) .nein = .keineGenannt := by decide
+    hoechstdauer .neu (.persoenlich .besuch) .spaeteresFortkommen .nein = .monate 1 ∧ hoechstdauer .neu (.zweckmaessig .ja) .spaeteresFortkommen .nein = .monate 12
+      ∧ hoechstdauer .neu (.zweckmaessig .ja) .spaeteresFortkommen .ja = .auchUeberEinJahr ∧ hoechstdauer .alt (.zweckmaessig .ja) .spaeteresFortkommen .ja = .monate 12
+      ∧ hoechstdauer .neu (.zweckmaessig .ja) .spaeteresFortkommen .offen = .offen ∧ hoechstdauer .neu (.militaerdienst true true) .unterhalt .nein = .keineGenannt := by decide
+
+/-- Die Verlängerung über ein Jahr gibt es nur für das spätere Fortkommen; für Betrieb, Unterhalt und Schadensgutmachung bleibt es bei zwölf Monaten, auch wenn die Ausbildung die Wertung „ja“ hätte. -/
+theorem stvgLaengerAlsEinJahrNurFortkommen :
+    hoechstdauer .neu (.zweckmaessig .ja) .wirtschaftsbetrieb .ja = .monate 12 ∧ hoechstdauer .neu (.zweckmaessig .ja) .unterhalt .ja = .monate 12
+      ∧ hoechstdauer .neu (.zweckmaessig .ja) .schadensgutmachung .offen = .monate 12
+      ∧ hoechstdauer .neu (.zweckmaessig .ja) .spaeteresFortkommen .ja = .auchUeberEinJahr := by decide
 
 /-- Ein Monat ab dem 4. Jänner 2027 endet am Donnerstag, 4. Februar; ab dem 6. Februar 2027 endet er an einem Samstag, offen bis Montag, 8. März. -/
 theorem stvgAufschubEndeAmFreienTag :
@@ -477,8 +526,9 @@ theorem stvgHaftStattStrafeBeiStaatsgefaehrlichkeit :
     let m : HaftMerkmale := ⟨.ja, .ja, .nein, .nein, false, .nein, .nein⟩
     let e : HaftMerkmale := ⟨.ja, .nein, .ja, .nein, false, .nein, .ja⟩
     let f : HaftMerkmale := ⟨.ja, .nein, .nein, .ja, false, .ja, .ja⟩
-    haftStattStrafe ⟨6, 0⟩ m = .ja ∧ krankenanstaltErforderlichenfalls ⟨6, 0⟩ m = .ja ∧ haftStattStrafe ⟨6, 0⟩ e = .nein
-      ∧ haftStattStrafe ⟨36, 0⟩ f = .nein ∧ haftStattStrafe ⟨36, 1⟩ f = .ja ∧ krankenanstaltErforderlichenfalls ⟨36, 1⟩ f = .nein
+    haftStattStrafe ⟨6, 0⟩ m = .ja ∧ krankenanstaltErforderlichenfalls ⟨6, 0⟩ m .ja = .ja ∧ krankenanstaltErforderlichenfalls ⟨6, 0⟩ m .nein = .nein
+      ∧ krankenanstaltErforderlichenfalls ⟨6, 0⟩ m .offen = .offen ∧ haftStattStrafe ⟨6, 0⟩ e = .nein
+      ∧ haftStattStrafe ⟨36, 0⟩ f = .nein ∧ haftStattStrafe ⟨36, 1⟩ f = .ja ∧ krankenanstaltErforderlichenfalls ⟨36, 1⟩ f .ja = .nein
       ∧ haftStattStrafe ⟨36, 1⟩ { f with strafeNichtVollziehbar := .nein } = .nein
       ∧ haftStattStrafe ⟨6, 0⟩ { m with gefaehrlichStaatOderPerson := .nein, unterbringungAngeordnet := true } = .ja
       ∧ alsVollzogenTage 10 20 = 10 := by decide
@@ -488,8 +538,9 @@ theorem stvgWiderrufBeispiele :
     widerruf true true false .nein .nein = .ja ∧ widerruf true false true .nein .nein = .ja ∧ widerruf true false false .ja .nein = .ja
       ∧ widerruf true false false .nein .offen = .offen ∧ widerruf false true true .ja .ja = .nein
       ∧ weisungenErteilen (.zweckmaessig .ja) .ja = .ja ∧ weisungenErteilen (.persoenlich .begraebnis) .ja = .nein
-      ∧ aufschubNachAbs2Verfahren false false false = true ∧ aufschubNachAbs2Verfahren true true true = false ∧ aufschubNachAbs2Verfahren true true false = true
-      ∧ aufschubNachAbs2Verfahren true false false = false := by decide
+      ∧ aufschubNachAbs2Verfahren true false false false = true ∧ aufschubNachAbs2Verfahren true true true true = false ∧ aufschubNachAbs2Verfahren true true true false = true
+      ∧ aufschubNachAbs2Verfahren true true false false = false ∧ aufschubNachAbs2Verfahren false false false false = false
+      ∧ aufschubNachAbs2Verfahren false true true false = false := by decide
 
 /-- Zuständigkeit und Hemmung. -/
 theorem stvgZustaendigkeitUndHemmung :

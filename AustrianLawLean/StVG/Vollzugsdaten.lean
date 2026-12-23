@@ -6,7 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. Strafvollzugsgesetz (StVG), Gesetzesnummer `10002135`: § 15a (`NOR40281192`), davor `NOR40203091`, § 15b (`NOR40281193`), davor `NOR40203092`,
 § 15c (`NOR40281194`), davor `NOR40203093`, § 15d (`NOR40281249`), neu seit 1. November 2026, und § 19 (`NOR12028179`). §§ 15a bis 15c gelten in dieser Fassung seit 1. November 2026; die früheren
-Fassungen waren enger (Kreis der Dritten in § 15a Abs 2 Z 1 und 2, kein § 15b Abs 4a, § 15c Abs 5 ohne Z 5) und werden hier nicht gerechnet.
+Fassungen waren enger (Kreis der Dritten in § 15a Abs 2 Z 1 und 2, kein § 15b Abs 4a, § 15c Abs 5 ohne Z 5). Regeln, die es davor noch nicht gab (§ 15b Abs 4a, § 15d, die Frist für die Kontaktpersonen im Hausarrest
+nach § 15c Abs 5), geben vorher keine Antwort; die übrigen Löschfristen nach § 15c Abs 5 galten ab dem gelesenen Stand (25. Mai 2018) schon gleich.
 
 Zitate:
 * **§ 15a StVG:**
@@ -81,7 +82,7 @@ Abgefragt: `StVG §15a` bis `§15d` und `§19`, keine Treffer. Die Datenschutz-E
 ## Nicht modelliert
 
 * Die technische Abwicklung (elektronischer Rechtsverkehr, Prüfung der Richtigkeit), die Sicherheitspolizei-Verweisung und die Aktenführung nach § 19.
-* Die früheren Fassungen der §§ 15a bis 15c.
+* Die früheren Fassungen der §§ 15a bis 15c, außer soweit sie mit der heutigen übereinstimmen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -98,6 +99,8 @@ open AustrianLawLean.StVG.Geltung
 
 /-- Voraussetzungen der Verarbeitung: bei besonderen Daten (§ 39 DSG) unbedingt erforderlich, sonst erforderlich, jeweils verhältnismäßig und mit wirksamen Schutzmaßnahmen. -/
 structure Voraussetzungen where
+  /-- Die Verarbeitung geschieht „für Zwecke des Strafvollzuges“. -/
+  zweckStrafvollzug : Wertung
   /-- Erforderlich (Fall des § 38 DSG). -/
   erforderlich : Wertung
   /-- Unbedingt erforderlich (Fall des § 39 DSG). -/
@@ -107,10 +110,11 @@ structure Voraussetzungen where
   /-- Wirksame Schutzmaßnahmen. -/
   schutzmassnahmen : Wertung
 
-/-- Erforderlichkeit (je nach Datenart), Verhältnismäßigkeit und Schutz. -/
+/-- Zweck des Strafvollzuges, Erforderlichkeit (je nach Datenart), Verhältnismäßigkeit und Schutz. -/
 def datenVoraussetzungen (besondereDaten : Bool) (v : Voraussetzungen) : Wertung :=
-  Wertung.und (if besondereDaten then v.unbedingtErforderlich else v.erforderlich)
-    (Wertung.und v.verhaeltnismaessig v.schutzmassnahmen)
+  Wertung.und v.zweckStrafvollzug
+    (Wertung.und (if besondereDaten then v.unbedingtErforderlich else v.erforderlich)
+      (Wertung.und v.verhaeltnismaessig v.schutzmassnahmen))
 
 /-- Verarbeitung von Daten über Insassen: Bezug auf strafbare Handlungen oder vollzugsrelevante Lebensumstände.
 @key p15a/abs1/satz2
@@ -173,12 +177,12 @@ def uebermittlungDurchAuftragsverarbeiter (istAuftragsverarbeiter weisungVorlieg
 
 /-! ## § 15b: Übermittlung -/
 
-/-- Zweckänderung: nur für rechtmäßig verarbeitete Daten und wenn §§ 38 und 39 DSG erfüllt sind.
+/-- Zweckänderung: nur für rechtmäßig verarbeitete Daten, für einen in § 36 Abs 1 DSG angeführten Zweck und wenn §§ 38 und 39 DSG erfüllt sind.
 @key p15b/abs2
 @nicht-modelliert p15b/abs1/satz1: Weg der Übermittlung (elektronischer Rechtsverkehr nach technischen Möglichkeiten)
 @nicht-modelliert p15b/abs1/satz2: Sorgfaltspflicht zur Prüfung vor jeder Übermittlung -/
-def andererZweckZulaessig (rechtmaessigVerarbeitet : Bool) (voraussetzungenP38P39 : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool rechtmaessigVerarbeitet) voraussetzungenP38P39
+def andererZweckZulaessig (rechtmaessigVerarbeitet : Bool) (zweckInP36Abs1 voraussetzungenP38P39 : Wertung) : Wertung :=
+  Wertung.und (Wertung.ofBool rechtmaessigVerarbeitet) (Wertung.und zweckInP36Abs1 voraussetzungenP38P39)
 
 /-- Richtung der Überstellung. -/
 inductive Ueberstellung where
@@ -203,13 +207,15 @@ def uebermittlungspflichtig (r : Ueberstellung) (zumVollzugBenoetigt : Bool) : O
     | .indieAnstalt => some .sicherheitsbehoerde
     | .anDieSicherheitsbehoerde => some .justizanstalt
 
-/-- Muss der Anstaltsleiter die Sicherheitsbehörde über eine flüchtige Person informieren? Soweit die Daten für die Aufenthaltsermittlung benötigt werden.
+/-- Muss der Anstaltsleiter die Sicherheitsbehörde über eine flüchtige Person informieren? Soweit die Daten für die Aufenthaltsermittlung benötigt werden. `none` vor dem 1. November 2026: § 15b Abs 4a gab es noch nicht.
 @key p15b/abs4a/satz1
 @nicht-modelliert p15b/abs4a/satz2: Ermächtigung der Sicherheitsbehörden
 @nicht-modelliert p15b/abs4a/satz3: Verweisung auf § 58 SPG
 @nicht-modelliert p15b/abs5: Ermächtigung zur Übermittlung für Archiv-, Forschungs- und Statistikzwecke nach Maßgabe des § 77 Abs 2 StPO -/
-def fluchtdatenPflicht (fluechtig benoetigtFuerAufenthaltsermittlung : Wertung) : Wertung :=
-  Wertung.und fluechtig benoetigtFuerAufenthaltsermittlung
+def fluchtdatenPflicht (tag : Datum) (fluechtig benoetigtFuerAufenthaltsermittlung : Wertung) : Option Wertung :=
+  match fassung standP9 tag with
+  | some .neu => some (Wertung.und fluechtig benoetigtFuerAufenthaltsermittlung)
+  | _ => none
 
 /-! ## § 15c: eingeschränkter Zugriff und Löschung -/
 
@@ -243,45 +249,81 @@ def protokollZuSpeichern (abfrage tag : Datum) : Bool := !Datum.lt (abfrage.plus
 @key p15c/abs4 -/
 def loeschungNach80Jahren (endeLetzteHaft tag : Datum) : Bool := Datum.le (endeLetzteHaft.plusJahre 80) tag
 
-/-- Löschfrist in Jahren nach dem letzten Kontakt für Daten von Personen, die keine Insassen sind: Z 1 bis 3 und 5 drei Jahre, mit Zustimmung fünf; Z 4 zehn.
+/-- Löschfrist in Jahren nach dem letzten Kontakt für Daten von Personen, die keine Insassen sind: Z 1 bis 3 und 5 drei Jahre, mit Zustimmung fünf; Z 4 zehn. `none`: keine dieser Gruppen; für die Z 5 (Hausarrest) vor dem
+    1. November 2026, weil § 15c Abs 5 sie noch nicht nannte; vor dem 25. Mai 2018 ist die Vorfassung nicht gelesen.
 @key p15c/abs5 -/
-def drittdatenLoeschfristJahre (g : Personengruppe) (zustimmung : Bool) : Option Nat :=
-  match g with
-  | .verdaechtige => some 10
-  | .sonstige => none
-  | _ => some (if zustimmung then 5 else 3)
+def drittdatenLoeschfristJahre (tag : Datum) (g : Personengruppe) (zustimmung : Bool) : Option Nat :=
+  match fassung standP9 tag with
+  | none => none
+  | some f =>
+    match g with
+    | .verdaechtige => some 10
+    | .sonstige => none
+    | .hausarrestKontakt => if f = .neu then some (if zustimmung then 5 else 3) else none
+    | _ => some (if zustimmung then 5 else 3)
 
 /-! ## § 15d: Auskunftsersuchen und Gesundheitsdaten -/
 
-/-- Darf eine Vollzugsbehörde eine Stelle um Daten ersuchen? Soweit erforderlich und sie zur Verarbeitung ermächtigt ist.
+/-- Wen eine Vollzugsbehörde ersuchen kann (Aufzählung des § 15d Abs 1 Satz 1). -/
+inductive Adressat where
+  /-- Behörde des Bundes, eines Landes oder einer Gemeinde. -/
+  | behoerde
+  /-- Geschäftsstelle des Arbeitsmarktservice. -/
+  | arbeitsmarktservice
+  /-- Träger der Sozialversicherung. -/
+  | sozialversicherung
+  /-- Träger einer öffentlichen Krankenanstalt. -/
+  | oeffentlicheKrankenanstalt
+  /-- Betreuungsstelle nach § 90b Abs 6. -/
+  | betreuungsstelle
+  /-- Nachbetreuungseinrichtung nach § 179a Abs 1. -/
+  | nachbetreuungseinrichtung
+  /-- Jede andere Stelle. -/
+  | andereStelle
+  deriving DecidableEq, Repr
+
+/-- Darf eine Vollzugsbehörde eine Stelle um Daten ersuchen? Die Stelle muss in Abs 1 genannt sein und die Daten rechtmäßig verarbeiten (Lesart: das gilt für alle genannten Stellen, nicht nur die zuletzt genannte), die Übermittlung
+    erforderlich und die Vollzugsbehörde zur Verarbeitung ermächtigt sein. Eine andere Stelle: nach dieser Bestimmung nein. `none` vor dem 1. November 2026: § 15d gab es noch nicht.
 @key p15d/abs1/satz1
 @nicht-modelliert p15d/abs1/satz2: Ermächtigung der ersuchten Stellen
 @nicht-modelliert p15d/abs1/satz3: Rücksicht auf das Vertrauensverhältnis, Abwägungsmaßstab
 @nicht-modelliert p15d/abs1/satz5: Beschränkung des Umfangs auf das unbedingt Erforderliche -/
-def ersuchenZulaessig (erforderlich : Wertung) (verarbeitungsermaechtigt : Bool) : Wertung :=
-  Wertung.und erforderlich (Wertung.ofBool verarbeitungsermaechtigt)
+def ersuchenZulaessig (tag : Datum) (a : Adressat) (erforderlich : Wertung) (verarbeitungsermaechtigt : Bool) (verarbeitetRechtmaessig : Wertung) : Option Wertung :=
+  match fassung standP9 tag with
+  | some .neu => some (Wertung.und (Wertung.ofBool (a != .andereStelle))
+      (Wertung.und erforderlich (Wertung.und (Wertung.ofBool verarbeitungsermaechtigt) verarbeitetRechtmaessig)))
+  | _ => none
 
-/-- Betreuungsstellen und Nachbetreuungseinrichtungen dürfen nur übermitteln, soweit zur Sicherheit und Ordnung im Vollzug oder zur Gefahrenabwehr erforderlich.
+/-- Betreuungsstellen und Nachbetreuungseinrichtungen dürfen nur übermitteln, soweit zur Sicherheit und Ordnung im Vollzug oder zur Gefahrenabwehr erforderlich. `none` vor dem 1. November 2026: § 15d gab es noch nicht.
 @key p15d/abs1/satz4 -/
-def betreuungsstelleDarfUebermitteln (sicherheitUndOrdnung gefahrenabwehr : Wertung) : Wertung :=
-  Wertung.oder sicherheitUndOrdnung gefahrenabwehr
+def betreuungsstelleDarfUebermitteln (tag : Datum) (sicherheitUndOrdnung gefahrenabwehr : Wertung) : Option Wertung :=
+  match fassung standP9 tag with
+  | some .neu => some (Wertung.oder sicherheitUndOrdnung gefahrenabwehr)
+  | _ => none
 
-/-- Ist das Ersuchen zu begründen? Außer bei Gefahr im Verzug.
+/-- Ist das Ersuchen zu begründen? Außer bei Gefahr im Verzug. `none` vor dem 1. November 2026: § 15d gab es noch nicht.
 @key p15d/abs2/satz1
 @nicht-modelliert p15d/abs2/satz2: unverzügliche Erledigung, ohne Frist -/
-def ersuchenZuBegruenden (gefahrImVerzug : Bool) : Bool := !gefahrImVerzug
+def ersuchenZuBegruenden (tag : Datum) (gefahrImVerzug : Bool) : Option Bool :=
+  match fassung standP9 tag with
+  | some .neu => some (!gefahrImVerzug)
+  | _ => none
 
-/-- Darf die Auskunft verweigert werden?
+/-- Darf die Auskunft verweigert werden? `none` vor dem 1. November 2026: § 15d gab es noch nicht.
 @key p15d/abs2/satz3 -/
-def verweigerungZulaessig (andereInteressenUeberwiegen weitergehendeGeheimhaltungspflicht : Wertung) : Wertung :=
-  Wertung.oder andereInteressenUeberwiegen weitergehendeGeheimhaltungspflicht
+def verweigerungZulaessig (tag : Datum) (andereInteressenUeberwiegen weitergehendeGeheimhaltungspflicht : Wertung) : Option Wertung :=
+  match fassung standP9 tag with
+  | some .neu => some (Wertung.oder andereInteressenUeberwiegen weitergehendeGeheimhaltungspflicht)
+  | _ => none
 
-/-- Gesundheitsdaten nur, soweit für Untersuchung oder Krankenbehandlung unbedingt erforderlich und nach § 39 DSG.
+/-- Gesundheitsdaten nur, soweit für Untersuchung oder Krankenbehandlung unbedingt erforderlich und nach § 39 DSG. `none` vor dem 1. November 2026: § 15d gab es noch nicht.
 @key p15d/abs3
 @nicht-modelliert p19/abs1: Verzeichnis der Strafgefangenen, Verwaltungspflicht
 @nicht-modelliert p19/abs2: Personalakt, Verwaltungspflicht -/
-def gesundheitsdatenZulaessig (fuerBehandlungUnbedingtErforderlich nachP39 : Wertung) : Wertung :=
-  Wertung.und fuerBehandlungUnbedingtErforderlich nachP39
+def gesundheitsdatenZulaessig (tag : Datum) (fuerBehandlungUnbedingtErforderlich nachP39 : Wertung) : Option Wertung :=
+  match fassung standP9 tag with
+  | some .neu => some (Wertung.und fuerBehandlungUnbedingtErforderlich nachP39)
+  | _ => none
 
 /-! ## Sätze -/
 
@@ -293,35 +335,55 @@ theorem stvgEingeschraenkterZugriffNachZehnJahren :
 
 /-- Löschfristen für Dritte; Protokoll mindestens ein Jahr; nach 80 Jahren alles. -/
 theorem stvgLoeschfristenDritter :
-    drittdatenLoeschfristJahre .opfer false = some 3 ∧ drittdatenLoeschfristJahre .hausarrestKontakt true = some 5
-      ∧ drittdatenLoeschfristJahre .verdaechtige true = some 10 ∧ drittdatenLoeschfristJahre .sonstige true = none
+    drittdatenLoeschfristJahre ⟨2026, 11, 1⟩ .opfer false = some 3 ∧ drittdatenLoeschfristJahre ⟨2026, 11, 1⟩ .hausarrestKontakt true = some 5
+      ∧ drittdatenLoeschfristJahre ⟨2026, 11, 1⟩ .verdaechtige true = some 10 ∧ drittdatenLoeschfristJahre ⟨2026, 11, 1⟩ .sonstige true = none
       ∧ protokollZuSpeichern ⟨2027, 1, 1⟩ ⟨2028, 1, 1⟩ = true ∧ protokollZuSpeichern ⟨2027, 1, 1⟩ ⟨2028, 1, 2⟩ = false
       ∧ loeschungNach80Jahren ⟨2026, 1, 1⟩ ⟨2105, 12, 31⟩ = false ∧ loeschungNach80Jahren ⟨2026, 1, 1⟩ ⟨2106, 1, 1⟩ = true := by decide
 
-/-- Die Erlaubnis für Insassendaten verlangt Bezug, Erforderlichkeit, Verhältnismäßigkeit und Schutz; für besondere Daten unbedingte Erforderlichkeit. -/
-theorem stvgDatenVoraussetzungenBeispiele :
-    insassendatenErlaubt .ja false ⟨.ja, .nein, .ja, .ja⟩ = .ja ∧ insassendatenErlaubt .ja true ⟨.ja, .nein, .ja, .ja⟩ = .nein
-      ∧ insassendatenErlaubt .nein false ⟨.ja, .ja, .ja, .ja⟩ = .nein ∧ insassendatenErlaubt .ja false ⟨.ja, .ja, .ja, .nein⟩ = .nein
-      ∧ insassendatenErlaubt .ja false ⟨.ja, .ja, .offen, .ja⟩ = .offen
-      ∧ drittdatenErlaubt ⟨2026, 11, 1⟩ .opfer false ⟨.ja, .ja, .ja, .ja⟩ = some .ja
-      ∧ drittdatenErlaubt ⟨2026, 11, 1⟩ .sonstige false ⟨.ja, .ja, .ja, .ja⟩ = some .nein
-      ∧ drittdatenErlaubt ⟨2026, 10, 31⟩ .opfer false ⟨.ja, .ja, .ja, .ja⟩ = none := by decide
+/-- Vor dem 1. November 2026 nennt § 15c Abs 5 die Kontaktpersonen im Hausarrest nicht; die übrigen Fristen galten ab dem 25. Mai 2018 schon gleich. -/
+theorem stvgLoeschfristenVorNovelle :
+    drittdatenLoeschfristJahre ⟨2026, 10, 31⟩ .hausarrestKontakt false = none ∧ drittdatenLoeschfristJahre ⟨2026, 11, 1⟩ .hausarrestKontakt false = some 3
+      ∧ drittdatenLoeschfristJahre ⟨2026, 10, 31⟩ .verkehrMitInsassen true = some 5 ∧ drittdatenLoeschfristJahre ⟨2026, 10, 31⟩ .verdaechtige false = some 10
+      ∧ drittdatenLoeschfristJahre ⟨2018, 5, 25⟩ .opfer false = some 3 ∧ drittdatenLoeschfristJahre ⟨2018, 5, 24⟩ .opfer false = none := by decide
 
-/-- Verantwortung, Weisung, Überstellung, Ersuchen. -/
+/-- Die Erlaubnis für Insassendaten verlangt Bezug, Vollzugszweck, Erforderlichkeit, Verhältnismäßigkeit und Schutz; für besondere Daten unbedingte Erforderlichkeit. -/
+theorem stvgDatenVoraussetzungenBeispiele :
+    insassendatenErlaubt .ja false ⟨.ja, .ja, .nein, .ja, .ja⟩ = .ja ∧ insassendatenErlaubt .ja true ⟨.ja, .ja, .nein, .ja, .ja⟩ = .nein
+      ∧ insassendatenErlaubt .nein false ⟨.ja, .ja, .ja, .ja, .ja⟩ = .nein ∧ insassendatenErlaubt .ja false ⟨.ja, .ja, .ja, .ja, .nein⟩ = .nein
+      ∧ insassendatenErlaubt .ja false ⟨.ja, .ja, .ja, .offen, .ja⟩ = .offen
+      ∧ insassendatenErlaubt .ja false ⟨.nein, .ja, .ja, .ja, .ja⟩ = .nein
+      ∧ drittdatenErlaubt ⟨2026, 11, 1⟩ .opfer false ⟨.ja, .ja, .ja, .ja, .ja⟩ = some .ja
+      ∧ drittdatenErlaubt ⟨2026, 11, 1⟩ .opfer false ⟨.nein, .ja, .ja, .ja, .ja⟩ = some .nein
+      ∧ drittdatenErlaubt ⟨2026, 11, 1⟩ .sonstige false ⟨.ja, .ja, .ja, .ja, .ja⟩ = some .nein
+      ∧ drittdatenErlaubt ⟨2026, 10, 31⟩ .opfer false ⟨.ja, .ja, .ja, .ja, .ja⟩ = none := by decide
+
+/-- Verantwortung, Weisung, Überstellung, Zweckänderung. -/
 theorem stvgDatenwegeBeispiele :
     verantwortlich true = .bundesministerium ∧ verantwortlich false = .behoerdeErsterInstanz ∧ betroffenenrechte true = none
       ∧ uebermittlungDurchAuftragsverarbeiter true false = some false ∧ uebermittlungDurchAuftragsverarbeiter false false = none
-      ∧ andererZweckZulaessig false .ja = .nein ∧ fluchtdatenPflicht .ja .ja = .ja
+      ∧ andererZweckZulaessig false .ja .ja = .nein ∧ andererZweckZulaessig true .nein .ja = .nein ∧ andererZweckZulaessig true .ja .nein = .nein
+      ∧ andererZweckZulaessig true .ja .ja = .ja ∧ andererZweckZulaessig true .offen .ja = .offen
       ∧ uebermittlungspflichtig .anDieSicherheitsbehoerde true = some .justizanstalt
-      ∧ uebermittlungspflichtig .indieAnstalt true = some .sicherheitsbehoerde ∧ uebermittlungspflichtig .indieAnstalt false = none ∧ ersuchenZulaessig .ja false = .nein ∧ ersuchenZuBegruenden true = false
-      ∧ verweigerungZulaessig .nein .nein = .nein ∧ betreuungsstelleDarfUebermitteln .nein .ja = .ja
-      ∧ gesundheitsdatenZulaessig .nein .ja = .nein := by decide
+      ∧ uebermittlungspflichtig .indieAnstalt true = some .sicherheitsbehoerde ∧ uebermittlungspflichtig .indieAnstalt false = none := by decide
 
-/-- Betroffenenrechte und die zweiseitigen Bedingungen: jede einzelne reicht oder fehlt wie angegeben. -/
+/-- Betroffenenrechte; Flucht, Ersuchen, Auskunft und Gesundheitsdaten am 1. November 2026: jede einzelne Voraussetzung reicht oder fehlt wie angegeben. -/
 theorem stvgBetroffeneUndBedingungen :
-    betroffenenrechte false = some .behoerdeErsterInstanz ∧ fluchtdatenPflicht .ja .nein = .nein ∧ fluchtdatenPflicht .nein .ja = .nein
-      ∧ verweigerungZulaessig .ja .nein = .ja ∧ verweigerungZulaessig .nein .ja = .ja
-      ∧ drittdatenErlaubt ⟨2026, 11, 1⟩ .verdaechtige false ⟨.ja, .ja, .ja, .ja⟩ = some .ja
-      ∧ drittdatenErlaubt ⟨2026, 11, 1⟩ .opfer true ⟨.ja, .nein, .ja, .ja⟩ = some .nein := by decide
+    betroffenenrechte false = some .behoerdeErsterInstanz
+      ∧ fluchtdatenPflicht ⟨2026, 11, 1⟩ .ja .ja = some .ja ∧ fluchtdatenPflicht ⟨2026, 11, 1⟩ .ja .nein = some .nein ∧ fluchtdatenPflicht ⟨2026, 11, 1⟩ .nein .ja = some .nein
+      ∧ ersuchenZulaessig ⟨2026, 11, 1⟩ .behoerde .ja true .ja = some .ja ∧ ersuchenZulaessig ⟨2026, 11, 1⟩ .andereStelle .ja true .ja = some .nein
+      ∧ ersuchenZulaessig ⟨2026, 11, 1⟩ .arbeitsmarktservice .ja false .ja = some .nein ∧ ersuchenZulaessig ⟨2026, 11, 1⟩ .sozialversicherung .nein true .ja = some .nein
+      ∧ ersuchenZulaessig ⟨2026, 11, 1⟩ .oeffentlicheKrankenanstalt .ja true .nein = some .nein ∧ ersuchenZulaessig ⟨2026, 11, 1⟩ .nachbetreuungseinrichtung .ja true .offen = some .offen
+      ∧ ersuchenZuBegruenden ⟨2026, 11, 1⟩ true = some false ∧ ersuchenZuBegruenden ⟨2026, 11, 1⟩ false = some true
+      ∧ verweigerungZulaessig ⟨2026, 11, 1⟩ .nein .nein = some .nein ∧ verweigerungZulaessig ⟨2026, 11, 1⟩ .ja .nein = some .ja ∧ verweigerungZulaessig ⟨2026, 11, 1⟩ .nein .ja = some .ja
+      ∧ betreuungsstelleDarfUebermitteln ⟨2026, 11, 1⟩ .nein .ja = some .ja ∧ betreuungsstelleDarfUebermitteln ⟨2026, 11, 1⟩ .ja .nein = some .ja
+      ∧ gesundheitsdatenZulaessig ⟨2026, 11, 1⟩ .nein .ja = some .nein ∧ gesundheitsdatenZulaessig ⟨2026, 11, 1⟩ .ja .ja = some .ja
+      ∧ drittdatenErlaubt ⟨2026, 11, 1⟩ .verdaechtige false ⟨.ja, .ja, .ja, .ja, .ja⟩ = some .ja
+      ∧ drittdatenErlaubt ⟨2026, 11, 1⟩ .opfer true ⟨.ja, .ja, .nein, .ja, .ja⟩ = some .nein := by decide
+
+/-- Vor dem 1. November 2026 gab es §§ 15b Abs 4a und 15d noch nicht: keine Antwort. -/
+theorem stvgNeueRegelnVorNovelleOhneAntwort :
+    fluchtdatenPflicht ⟨2026, 10, 31⟩ .ja .ja = none ∧ ersuchenZulaessig ⟨2026, 10, 31⟩ .behoerde .ja true .ja = none
+      ∧ betreuungsstelleDarfUebermitteln ⟨2026, 10, 31⟩ .ja .ja = none ∧ ersuchenZuBegruenden ⟨2026, 10, 31⟩ false = none
+      ∧ verweigerungZulaessig ⟨2026, 10, 31⟩ .ja .ja = none ∧ gesundheitsdatenZulaessig ⟨2026, 10, 31⟩ .ja .ja = none := by decide
 
 end AustrianLawLean.StVG.Vollzugsdaten

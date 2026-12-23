@@ -38,8 +38,9 @@ Abgefragt: `ris.py judikatur "StVG §1"` (14 Treffer) und `"StVG §2"` (keine Tr
   einheitliche Strafzeit darstellen.« Das steht neben RS0087290 (Zusammenrechnung mehrerer Strafen für die Wahl der Anstalt nach § 9, siehe `StVG.Anstalten`):
   Ob zusammengerechnet wird, hängt von der Frage ab, für die man die Strafzeit braucht. Die Zusammenrechnung nach § 1 Z 5 Satz 1 betrifft nur Strafurteile, die
   unmittelbar nacheinander zu vollziehen sind.
-* **RS0087337 und RS0087272 (OGH):** Haft nach Rechtskraft des Urteils zählt zur Strafhaft; **RS0087344:** Untersuchungshaft vor Rechtskraft nicht.
-  Das Modell bildet die Fälle in `Haftlage` ab; **RS0087280** und **RS0087284** betreffen die Wiederfestnahme vor der Überstellung.
+* **RS0087337 (OGH):** Haft nach Rechtskraft des Urteils zählt zur Strafhaft; **RS0087344:** Untersuchungshaft vor Rechtskraft nicht.
+* **RS0087272, RS0087280 und RS0087284 (OGH 9 Os 53/72):** Sie betreffen geflohene Strafgefangene: Auch die ausländische Auslieferungshaft eines im Inland Entwichenen ist Strafhaft, und die Haft von der Festnahme bis
+  zur Wiedereinlieferung in die zuständige Anstalt ist Strafhaft. Das Modell bildet die Fälle in `Haftlage` ab.
 * **RS0087340 (OGH 9Os110/76, zur früheren Fassung des § 46 StGB):** kürzeste zu messende Strafzeit ist eine Stunde; das Modell rechnet in ganzen Tagen
   und gibt bei einem Bruchteil, der keine ganze Zahl von Tagen ergibt, nichts aus (`bruchteil`).
 * **RS0128144 (OGH, zu § 133a StVG):** betrifft die Anrechnung beim vorläufigen Absehen; siehe `StVG.BedingteEntlassung`.
@@ -119,8 +120,8 @@ inductive Haftlage where
   | vollzug
   /-- Haft nach Rechtskraft des Urteils, die dem Vollzug dient. -/
   | nachRechtskraft
-  /-- Wiederfestnahme vor der Überstellung in die Anstalt. -/
-  | wiederfestgenommenVorUeberstellung
+  /-- Haft eines geflohenen Strafgefangenen von der Festnahme bis zur Wiedereinlieferung in die zuständige Anstalt. -/
+  | geflohenBisWiedereinlieferung
   /-- Untersuchungshaft vor Rechtskraft. -/
   | untersuchungshaftVorRechtskraft
   deriving DecidableEq, Repr
@@ -249,7 +250,7 @@ theorem stvgStrafgefangenerIstVerurteilter (v voll m : Bool) (h : istStatus .str
 /-- Untersuchungshaft vor der Rechtskraft ist keine Strafhaft, die übrigen Hafttypen sind es. -/
 theorem stvgUntersuchungshaftKeineStrafhaft :
     istStrafhaft .untersuchungshaftVorRechtskraft = false ∧ istStrafhaft .nachRechtskraft = true ∧ istStrafhaft .vollzug = true
-      ∧ istStrafhaft .wiederfestgenommenVorUeberstellung = true := by decide
+      ∧ istStrafhaft .geflohenBisWiedereinlieferung = true := by decide
 
 /-- Die Hälfte von drei Monaten und zehn Tagen sind ein Monat und zwanzig Tage; die Hälfte von 25 Tagen lässt sich nicht in ganzen Tagen ausdrücken. -/
 theorem stvgBruchteilBeispiele :

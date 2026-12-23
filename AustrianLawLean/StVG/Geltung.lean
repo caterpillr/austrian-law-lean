@@ -18,7 +18,7 @@ rechnet für jede Regel nur ab dem ältesten Stand, den das Paket gelesen hat.
 | § 6 (Aufschub aus anderen Gründen) | 1. 3. 2023 | 1. 11. 2026 | § 181 Abs 32 und 34 |
 | § 7 (Zuständigkeit, Verfahren) | 1. 1. 2008 | 1. 11. 2026 | § 181 Abs 34 |
 | §§ 9, 10, 15a bis 15c (Anstalt, Daten) | 25. 5. 2018 | 1. 11. 2026 | § 181 Abs 34 |
-| §§ 16, 17, 18b (Vollzugsgericht) | 1. 1. 2014 | 1. 11. 2026 | § 181 Abs 26 und 34 |
+| §§ 16, 17, 18b (Vollzugsgericht) | 1. 1. 2014 (§ 181 Abs 26 nennt bei § 16 nur den Abs 3) | 1. 11. 2026 | § 181 Abs 26 und 34 |
 | § 18c (Vollzugssenate) | 1. 1. 2026 | 1. 11. 2026 | § 181 Abs 33 und 34 |
 | § 22 (Ordnungen und Befehle) | 18. 6. 2009 | 1. 11. 2026 | § 181 Abs 34 |
 | § 17 Abs 2 (Verfahrenshilfe) | 1. 1. 2014 | 1. 7. 2026 | BGBl. I Nr. 43/2026 |

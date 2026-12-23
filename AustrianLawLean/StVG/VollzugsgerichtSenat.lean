@@ -203,16 +203,20 @@ inductive Besetzung where
   | vorsitzenderAllein
   /-- Kein Senatsfall: der Einzelrichter nach § 16 Abs 1. -/
   | einzelrichter
+  /-- Nicht nach § 16: Die Zuständigkeit richtet sich nach § 179; die Besetzung rechnet das Modell dann nicht. -/
+  | nachP179
   deriving DecidableEq, Repr
 
-/-- Besetzung nach Strafzeit, Sache und Tag; `none` vor dem 1. Jänner 2026.
+/-- Besetzung nach Strafzeit, Sache und Tag; `none` vor dem 1. Jänner 2026. `abweichendNachP179`: Die Zuständigkeit richtet sich abweichend nach § 179 (Vorbehalt in § 16 Abs 2 Z 12, siehe `StVG.Vollzugsgericht`);
+    dann gilt nicht diese Regel (`nachP179`).
 @key p18c/abs1/satz1
 @key p18c/abs1/satz2
 @key p18c/abs1/satz3
 @key p18c/abs1/satz4 -/
-def besetzung (tag : Datum) (s : Strafzeit) (lebenslang : Bool) (sache : Sache) : Option Besetzung :=
+def besetzung (tag : Datum) (s : Strafzeit) (lebenslang : Bool) (sache : Sache) (abweichendNachP179 : Bool) : Option Besetzung :=
   (fassung standP18c tag).map fun f =>
-    if !(lebenslang || s.uebersteigt 36) then .einzelrichter
+    if abweichendNachP179 then .nachP179
+    else if !(lebenslang || s.uebersteigt 36) then .einzelrichter
     else match f, sache with
       | _, .zurueckweisung => .vorsitzenderAllein
       | .neu, .entlassung => .senat
@@ -405,16 +409,16 @@ def reisekostenNachGebAG (art : Laienrichterart) : Bool := art == .bewaehrungshi
 
 /-- Genau drei Jahre sind kein Senatsfall, ein Tag mehr und lebenslang schon. -/
 theorem stvgSenatErstUeberDreiJahre :
-    besetzung ⟨2026, 11, 1⟩ ⟨36, 0⟩ false .entlassung = some .einzelrichter ∧ besetzung ⟨2026, 11, 1⟩ ⟨36, 1⟩ false .entlassung = some .senat
-      ∧ besetzung ⟨2026, 11, 1⟩ ⟨0, 0⟩ true .widerruf = some .senat ∧ besetzung ⟨2025, 12, 31⟩ ⟨48, 0⟩ false .entlassung = none := by decide
+    besetzung ⟨2026, 11, 1⟩ ⟨36, 0⟩ false .entlassung false = some .einzelrichter ∧ besetzung ⟨2026, 11, 1⟩ ⟨36, 1⟩ false .entlassung false = some .senat
+      ∧ besetzung ⟨2026, 11, 1⟩ ⟨0, 0⟩ true .widerruf false = some .senat ∧ besetzung ⟨2025, 12, 31⟩ ⟨48, 0⟩ false .entlassung false = none := by decide
 
 /-- Weisungen allein: seit 1. November 2026 der Vorsitzende, davor der Senat; Zurückweisung immer der Vorsitzende. -/
 theorem stvgSenatNurEntlassungUndWiderruf :
-    besetzung ⟨2026, 11, 1⟩ ⟨48, 0⟩ false .nurWeisungenOderBewaehrungshelfer = some .vorsitzenderAllein
-      ∧ besetzung ⟨2026, 10, 31⟩ ⟨48, 0⟩ false .nurWeisungenOderBewaehrungshelfer = some .senat
-      ∧ besetzung ⟨2026, 11, 1⟩ ⟨48, 0⟩ false .sonstigeAnordnung = some .senat
-      ∧ besetzung ⟨2026, 11, 1⟩ ⟨48, 0⟩ false .uebriges = some .vorsitzenderAllein
-      ∧ besetzung ⟨2026, 10, 31⟩ ⟨48, 0⟩ false .zurueckweisung = some .vorsitzenderAllein := by decide
+    besetzung ⟨2026, 11, 1⟩ ⟨48, 0⟩ false .nurWeisungenOderBewaehrungshelfer false = some .vorsitzenderAllein
+      ∧ besetzung ⟨2026, 10, 31⟩ ⟨48, 0⟩ false .nurWeisungenOderBewaehrungshelfer false = some .senat
+      ∧ besetzung ⟨2026, 11, 1⟩ ⟨48, 0⟩ false .sonstigeAnordnung false = some .senat
+      ∧ besetzung ⟨2026, 11, 1⟩ ⟨48, 0⟩ false .uebriges false = some .vorsitzenderAllein
+      ∧ besetzung ⟨2026, 10, 31⟩ ⟨48, 0⟩ false .zurueckweisung false = some .vorsitzenderAllein := by decide
 
 /-- Zwei von drei Stimmen reichen, eine von drei nicht; eine Enthaltung ist unzulässig. -/
 theorem stvgSenatZweiVonDrei :
@@ -451,5 +455,10 @@ theorem stvgSenatsbesetzungUndAusschluss :
       ∧ bestellbarNachP18d true false false true = true ∧ bestellbarNachP18d true true false true = false
       ∧ bestellbarNachP18d true true true true = true ∧ bestellbarNachP18d true false false false = false
       ∧ bestellbarNachP18d false false false true = false := by decide
+
+/-- Richtet sich die Zuständigkeit nach § 179, gilt die Besetzungsregel des § 18c hier nicht, auch nicht bei lebenslanger Strafe. -/
+theorem stvgSenatNichtBeiP179 :
+    besetzung ⟨2026, 11, 1⟩ ⟨48, 0⟩ false .widerruf true = some .nachP179 ∧ besetzung ⟨2026, 11, 1⟩ ⟨0, 0⟩ true .entlassung true = some .nachP179
+      ∧ besetzung ⟨2025, 12, 31⟩ ⟨48, 0⟩ false .widerruf true = none := by decide
 
 end AustrianLawLean.StVG.VollzugsgerichtSenat

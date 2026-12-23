@@ -52,8 +52,12 @@ Abgefragt: `StVG §20` (4 Treffer), `§20a`, `§22`, `§24` (Justiz: keine zu §
 
 * **RS0087344 (OGH):** Untersuchungshaft ist nicht Strafhaft (vgl § 20); siehe `StVG.Begriffe`.
 * **VwGH 97/20/0742 und 2005/06/0345:** Auf die genannten Vergünstigungen besteht bei Vorliegen der Voraussetzungen ein Rechtsanspruch.
-* **VwGH 97/20/0076:** Ein Recht auf geeignete Vergünstigungen, nicht auf eine bestimmte.
-* **VwGH 92/01/0040:** »Auf die Gewährung einer Vergünstigung nach § 24 StVG besteht kein Rechtsanspruch«.
+* **VwGH 97/20/0076 (21. Jänner 1999, ECLI:AT:VWGH:1999:1997200076.X02, Volltext gelesen):** Bei Vorliegen der Voraussetzungen besteht ein Anspruch auf die in § 24 Abs 3 besonders angeführte
+  Vergünstigung. Die Ansicht, es bestehe nur ein Recht auf irgendeine geeignete Vergünstigung und nicht auf eine bestimmte, ist für diese Arten unzutreffend. Ob für nicht angeführte Arten etwas anderes gilt, ließ der
+  Gerichtshof offen.
+* **VwGH 92/01/0040:** »Auf die Gewährung einer Vergünstigung nach § 24 StVG besteht kein Rechtsanspruch«. Laut VwGH 97/20/0076 betraf dieses Erkenntnis eine nicht angeführte Vergünstigung (hier: Zukauf von Obst).
+* **VwGH 95/20/0750 (12. September 1996) und 2008/06/0013:** Wer mit einem Ansuchen ein subjektives Recht verfolgt, bekommt in einschränkender Auslegung des § 22 Abs 3 einen Bescheid, auf Verlangen schriftlich
+  ausgefertigt (Anlass: Vollzugsortsänderung nach § 10 Abs 1 Z 2, frühere Rechtslage).
 * **VwGH 0813/79:** Ein Anspruch besteht nur, soweit § 20 nicht entgegensteht.
 * **VwGH 99/20/0261:** Ein strafweiser Entzug außerhalb des vorgesehenen Verfahrens ist nicht rechtmäßig.
 * **VwGH 89/01/0048:** Ein Ausschluss vom Paketempfang ist kein Entzug einer Vergünstigung.
@@ -61,14 +65,20 @@ Abgefragt: `StVG §20` (4 Treffer), `§20a`, `§22`, `§24` (Justiz: keine zu §
 
 ## Spannungen
 
-### Rechtsanspruch auf eine Vergünstigung
-VwGH 92/01/0040 verneint einen Anspruch, VwGH 97/20/0742 bejaht ihn für die im Gesetz genannten Arten; 97/20/0076 verneint den Anspruch auf eine bestimmte Vergünstigung. `verguenstigungZuGewaehren` rechnet die Voraussetzungen des Wortlauts
-(„sind … zu gewähren“) und sagt nichts über die Wahl zwischen geeigneten Vergünstigungen.
+### Bescheid bei einem subjektiven Recht
+**Art:** Höchstgericht
+
+**Wortlaut:** § 22 Abs 3 Satz 1 StVG: „soweit im folgenden nichts anderes bestimmt wird, ohne förmliches Verfahren und ohne Erlassung eines Bescheides zu treffen“; Satz 6: „nur in den Fällen der §§ 17, 116 und 121“ (`NOR40281201`).
+
+**Rechtsprechung:** VwGH 95/20/0750 vom 12. September 1996, wiedergegeben in VwGH 2008/06/0013: Bei einem Ansuchen, mit dem ein subjektives Recht verfolgt wird, ist eine bescheidmäßige, auf Verlangen schriftlich auszufertigende Erledigung zu fordern (einschränkende Auslegung).
+
+**Modell:** Ob ein subjektives Recht verfolgt wird, ist Eingabe; bei Ja geben `bescheidNoetig`, `formlos` und `ausfertigungVerlangbar` „offen“ (`stvgSubjektivesRechtOffen`). Die Entscheidungen ergingen zum Rechtszug vor 2014.
 
 ## Befunde
 
 * **Kostenersatz nur bei Vergünstigungen der Z 3, nur über die einfache Lebensführung hinaus (`stvgKostenersatzNurTechnischeGeraete`).**
 * **Ohne Ansuchen keine Vergünstigung, auch bei Mitwirkung (`stvgOhneAnsuchenKeineVerguenstigung`).**
+* **Ob Ansuchen oder Anordnungen formlos erledigt werden, hängt an zwei Ausnahmen (`stvgSubjektivesRechtOffen`):** an anderen Bestimmungen und an der Rechtsprechung zum subjektiven Recht.
 
 **Annahme:** Die durchschnittlich anfallenden Kosten und ihr Anteil der einfachen Lebensführung werden als Beträge in Cent eingegeben.
 
@@ -97,13 +107,14 @@ open AustrianLawLean.StVG.Geltung
 def lockerungenEntfallen (untersuchungshaftNurWegenStrafhaft : Bool) (zweckErfordertEs : Wertung) : Wertung :=
   Wertung.und (Wertung.ofBool untersuchungshaftNurWegenStrafhaft) zweckErfordertEs
 
-/-- Dürfen Betreuung und Ausbildung durch diese Person erbracht werden? Durch Strafvollzugsbedienstete immer, durch andere befugte nur, soweit notwendig.
+/-- Dürfen Betreuung und Ausbildung durch diese Person erbracht werden? Durch Strafvollzugsbedienstete immer, durch andere befugte nur, soweit notwendig. `none` vor dem 1. November 2026: § 20a gab es noch nicht.
 @key p20a/abs1 -/
-def betreuungDurch (bediensteter andereBefugtePerson : Bool) (notwendig : Wertung) : Wertung :=
-  if bediensteter then .ja
-  else Wertung.und (Wertung.ofBool andereBefugtePerson) notwendig
+def betreuungDurch (tag : Datum) (bediensteter andereBefugtePerson : Bool) (notwendig : Wertung) : Option Wertung :=
+  match fassung standP22 tag with
+  | some .neu => some (if bediensteter then .ja else Wertung.und (Wertung.ofBool andereBefugtePerson) notwendig)
+  | _ => none
 
-/-- Dürfen Daten an die beigezogene Person übermittelt werden? Wenn sie durch Vertrag oder Gesetz beigezogen ist und die Daten erforderlich (§ 38 DSG) oder unbedingt erforderlich (§ 39 DSG) sind. Vor dem 1. November 2026 keine Antwort.
+/-- Dürfen Daten an die beigezogene Person übermittelt werden? Wenn sie durch Vertrag oder Gesetz beigezogen ist und die Daten erforderlich (§ 38 DSG) oder unbedingt erforderlich (§ 39 DSG) sind. `none` vor dem 1. November 2026: § 20a gab es noch nicht.
 @key p20a/abs2 -/
 def datenAnBeigezogene (tag : Datum) (beigezogen besondereDaten : Bool) (erforderlich unbedingtErforderlich : Wertung) : Option Wertung :=
   match fassung standP22 tag with
@@ -143,13 +154,25 @@ inductive Anordnungsart where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- Ist ein Ermittlungsverfahren mit Bescheid nötig? In den Fällen der §§ 116 und 121.
+/-- Ist ein Bescheid zu erlassen? In den Fällen der §§ 116 und 121 ja. Bei anderen Anordnungen nur, soweit „im folgenden“ (oder anderswo im Gesetz) etwas anderes bestimmt ist (`anderesBestimmt`); verfolgt das Ansuchen ein
+    subjektives Recht (`subjektivesRechtVerfolgt`), verlangt VwGH 95/20/0750 einen Bescheid, der Wortlaut nicht: offen. Die Entscheidung des Gerichtes nach § 17 ist kein Bescheid. `none` bei der Ordnungsstrafverfügung:
+    Sie folgt dem abgekürzten Verfahren des § 116a (schriftlich mit Mindestinhalt, nachweislich auszuhändigen; nicht in diesem Modul).
 @key p22/abs3/satz2 -/
-def bescheidNoetig (a : Anordnungsart) : Bool := a == .p116 || a == .p121
+def bescheidNoetig (a : Anordnungsart) (anderesBestimmt subjektivesRechtVerfolgt : Wertung) : Option Wertung :=
+  match a with
+  | .p116 => some .ja
+  | .p121 => some .ja
+  | .p17 => some .nein
+  | .ordnungsstrafverfuegung => none
+  | .sonstige => some (Wertung.oder anderesBestimmt (Wertung.und subjektivesRechtVerfolgt .offen))
 
-/-- Ohne förmliches Verfahren und ohne Bescheid, soweit nichts anderes bestimmt ist. Der wesentliche Inhalt ist, soweit nötig, im Personalakt festzuhalten.
+/-- Ist ohne förmliches Verfahren und ohne Bescheid zu entscheiden? Außerhalb eines gerichtlichen Verfahrens, soweit nichts anderes bestimmt ist; der wesentliche Inhalt ist, soweit nötig, im Personalakt festzuhalten.
+    `none` bei der Ordnungsstrafverfügung (§ 116a, gesondert geregelt).
 @key p22/abs3/satz1 -/
-def formlos (a : Anordnungsart) : Bool := !bescheidNoetig a && a != .p17
+def formlos (a : Anordnungsart) (anderesBestimmt subjektivesRechtVerfolgt : Wertung) : Option Wertung :=
+  match a with
+  | .p17 => some .nein
+  | _ => (bescheidNoetig a anderesBestimmt subjektivesRechtVerfolgt).map Wertung.nicht
 
 /-- Mündlich bekanntzugeben sind alle, außer den Ordnungsstrafverfügungen.
 @key p22/abs3/satz3 -/
@@ -161,9 +184,16 @@ def muendlichBekanntzugeben (a : Anordnungsart) : Bool := a != .ordnungsstrafver
 def schriftlichMitZustellung (tag : Datum) (ortsaenderungVorBekanntgabe : Bool) : Option Bool :=
   (fassung standP22 tag).map fun f => f == .neu && ortsaenderungVorBekanntgabe
 
-/-- Kann eine schriftliche Ausfertigung verlangt werden? Nur in den Fällen der §§ 17, 116 und 121.
+/-- Kann eine schriftliche Ausfertigung verlangt werden? Nach dem Wortlaut nur in den Fällen der §§ 17, 116 und 121; verfolgt ein anderes Ansuchen ein subjektives Recht, ist nach VwGH 95/20/0750 auf Verlangen schriftlich
+    auszufertigen, deshalb offen.
 @key p22/abs3/satz6 -/
-def ausfertigungVerlangbar (a : Anordnungsart) : Bool := a == .p17 || a == .p116 || a == .p121
+def ausfertigungVerlangbar (a : Anordnungsart) (subjektivesRechtVerfolgt : Wertung) : Wertung :=
+  match a with
+  | .p17 => .ja
+  | .p116 => .ja
+  | .p121 => .ja
+  | .ordnungsstrafverfuegung => .nein
+  | .sonstige => Wertung.und subjektivesRechtVerfolgt .offen
 
 /-! ## § 24: Vergünstigungen -/
 
@@ -181,7 +211,8 @@ inductive Verguenstigungsart where
   | andere
   deriving DecidableEq, Repr
 
-/-- Sind geeignete Vergünstigungen zu gewähren? Wer mitwirkt, hat ansucht; sie darf die Vollzugszwecke nicht beeinträchtigen.
+/-- Sind geeignete Vergünstigungen zu gewähren? Wer mitwirkt, hat ansucht; sie darf die Vollzugszwecke nicht beeinträchtigen. Auf die in § 24 Abs 3 angeführte Vergünstigung besteht dann ein Anspruch (VwGH 97/20/0076);
+    die Funktion rechnet die Voraussetzungen für die jeweils beantragte Art.
 @key p24/abs1
 @key p24/abs2 -/
 def verguenstigungZuGewaehren (wirktMit : Wertung) (angesucht : Bool) (geeignet zweckeBeeintraechtigt : Wertung) : Wertung :=
@@ -226,14 +257,25 @@ theorem stvgKostenersatzNurTechnischeGeraete :
 /-- Schriftlich mit Zustellung nur nach Ortsänderung vor der Bekanntgabe und erst seit 1. November 2026. -/
 theorem stvgSchriftlichNurNachOrtsaenderung :
     schriftlichMitZustellung ⟨2026, 11, 1⟩ true = some true ∧ schriftlichMitZustellung ⟨2026, 11, 1⟩ false = some false
-      ∧ schriftlichMitZustellung ⟨2026, 10, 31⟩ true = some false ∧ bescheidNoetig .p116 = true ∧ bescheidNoetig .sonstige = false
-      ∧ formlos .sonstige = true ∧ formlos .p17 = false ∧ muendlichBekanntzugeben .ordnungsstrafverfuegung = false
-      ∧ muendlichBekanntzugeben .p121 = true ∧ ausfertigungVerlangbar .sonstige = false ∧ ausfertigungVerlangbar .p17 = true := by decide
+      ∧ schriftlichMitZustellung ⟨2026, 10, 31⟩ true = some false ∧ bescheidNoetig .p116 .nein .nein = some .ja ∧ bescheidNoetig .sonstige .nein .nein = some .nein
+      ∧ formlos .sonstige .nein .nein = some .ja ∧ formlos .p17 .nein .nein = some .nein ∧ formlos .ordnungsstrafverfuegung .nein .nein = none
+      ∧ muendlichBekanntzugeben .ordnungsstrafverfuegung = false
+      ∧ muendlichBekanntzugeben .p121 = true ∧ ausfertigungVerlangbar .sonstige .nein = .nein ∧ ausfertigungVerlangbar .p17 .nein = .ja := by decide
+
+/-- Eine andere Bestimmung macht einen Bescheid nötig; bei einem subjektiven Recht stehen Wortlaut und Rechtsprechung nebeneinander: offen; bei §§ 116 und 121 ist der Bescheid unabhängig davon nötig. -/
+theorem stvgSubjektivesRechtOffen :
+    bescheidNoetig .sonstige .ja .nein = some .ja ∧ formlos .sonstige .ja .nein = some .nein
+      ∧ bescheidNoetig .sonstige .nein .ja = some .offen ∧ formlos .sonstige .nein .ja = some .offen
+      ∧ ausfertigungVerlangbar .sonstige .ja = .offen ∧ ausfertigungVerlangbar .sonstige .offen = .offen
+      ∧ bescheidNoetig .sonstige .offen .nein = some .offen ∧ bescheidNoetig .p121 .nein .nein = some .ja
+      ∧ bescheidNoetig .p17 .ja .ja = some .nein ∧ formlos .p116 .nein .nein = some .nein
+      ∧ formlos .p17 .ja .ja = some .nein ∧ bescheidNoetig .ordnungsstrafverfuegung .ja .ja = none := by decide
 
 /-- Lockerungen, Betreuung durch Dritte, Verlassen, Anrede, Entzug. -/
 theorem stvgVollzugsalltagBeispiele :
-    lockerungenEntfallen true .ja = .ja ∧ lockerungenEntfallen false .ja = .nein ∧ betreuungDurch true false .nein = .ja
-      ∧ betreuungDurch false true .nein = .nein ∧ betreuungDurch false false .ja = .nein
+    lockerungenEntfallen true .ja = .ja ∧ lockerungenEntfallen false .ja = .nein ∧ betreuungDurch ⟨2026, 11, 1⟩ true false .nein = some .ja
+      ∧ betreuungDurch ⟨2026, 11, 1⟩ false true .nein = some .nein ∧ betreuungDurch ⟨2026, 11, 1⟩ false false .ja = some .nein
+      ∧ betreuungDurch ⟨2026, 10, 31⟩ true true .ja = none ∧ betreuungDurch ⟨2026, 11, 1⟩ false true .ja = some .ja
       ∧ datenAnBeigezogene ⟨2026, 11, 1⟩ true true .ja .nein = some .nein ∧ datenAnBeigezogene ⟨2026, 10, 31⟩ true false .ja .ja = none
       ∧ verlassenOderVerkehr false = some false ∧ verlassenOderVerkehr true = none ∧ aussenarbeitZulaessig false false = some false
       ∧ aussenarbeitZulaessig true false = some true ∧ mitHerrOderFrau true true = true ∧ mitHerrOderFrau false true = false
@@ -243,7 +285,7 @@ theorem stvgVollzugsalltagBeispiele :
 /-- Die Anordnungsarten mit Bescheid und mit Ausfertigung, vollständig; Ausnahmen vom Aufsichtsgebot. -/
 theorem stvgAnordnungsartenVollstaendig :
     let alle : List Anordnungsart := [.p116, .ordnungsstrafverfuegung, .p121, .p17, .sonstige]
-    alle.filter bescheidNoetig = [.p116, .p121] ∧ alle.filter ausfertigungVerlangbar = [.p116, .p121, .p17]
+    alle.filter (fun a => bescheidNoetig a .nein .nein = some .ja) = [.p116, .p121] ∧ alle.filter (fun a => ausfertigungVerlangbar a .nein = .ja) = [.p116, .p121, .p17]
       ∧ aussenarbeitZulaessig false true = none ∧ aussenarbeitZulaessig true true = none
       ∧ datenAnBeigezogene ⟨2026, 11, 1⟩ false false .ja .ja = some .nein
       ∧ datenAnBeigezogene ⟨2026, 11, 1⟩ true false .ja .nein = some .ja := by decide
