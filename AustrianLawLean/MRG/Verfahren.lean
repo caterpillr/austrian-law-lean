@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.AussStrG.Fristen
 
 /-!
 # Aufschub der Räumungsexekution, Ausmietungsschaden und Verfahren (§§ 35, 36, 37, 38, 39, 40 MRG)
@@ -455,6 +456,17 @@ def istInteressenvertreter (funktionaerOderAngestellter vereinszweckSchutz : Boo
     @key p37/abs3/z15/satz1 p37/abs3/z16/satz2 -/
 def rechtsmittelfristEnde (k : Fristkalender) (zustellung : Datum) : Datum :=
   Datum.ofTag (Regel.zpo126.ende k (Datum.toTag (Datum.plusTage zustellung 28))).frueh
+
+/-- Dieselbe Antwort wie die Fristberechnung des § 23 AußStrG (`AussStrG.Fristen.tagesfrist23`), auf die das MRG-Verfahren aufbaut (§ 37 Abs 3 MRG). -/
+theorem rechtsmittelfrist_wie_ausstrg (k : Fristkalender) (z : Datum) (h : Datum.toTag (Datum.plusTage z 28) = Datum.toTag z + 28) :
+    rechtsmittelfristEnde k z = Datum.ofTag (AussStrG.Fristen.tagesfrist23 k (Datum.toTag z) 28) := by
+  have hf : Regel.zpo126.frei k true = Regel.zpo126.frei k false := by funext x; rfl
+  have hv : Regel.zpo126.verschiebe k true = Regel.zpo126.verschiebe k false := by
+    funext t; simp only [Regel.verschiebe, hf]
+  unfold rechtsmittelfristEnde
+  rw [h]
+  simp only [AussStrG.Fristen.tagesfrist23, ZPO.Bevollmaechtigte34.tagesfristEnde, Regel.ende, hv]
+  cases k.karfreitagNotifiziert <;> simp [Grundlagen.Fristende.Ende.aus, Grundlagen.Fristende.Ende.frueh]
 
 /-- § 37 Abs 3 Z 16 Satz 1: Die maßgebliche Wertgrenze für den Revisionsrekurs beträgt 10 000 Euro (in Cent).
     @key p37/abs3/z16/satz1 -/

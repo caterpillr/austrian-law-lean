@@ -45,7 +45,7 @@ Abgefragt: `ris.py judikatur "UbG §3" --gericht Justiz --text` (die ersten zehn
 * **Der Verein vertritt kraft Gesetzes nur bei Unterbringung ohne Verlangen (`ohne_verlangen_immer_vertreten`):** Bei der Unterbringung auf Verlangen vertritt er nur mit Zustimmung des Patienten
   (§ 14 Abs 6, `auf_verlangen_nur_mit_zustimmung`).
 
-**Annahmen:** „Werktag“ ist nach dem Wortlaut kein Samstag; das Modell nimmt Montag bis Freitag ohne gesetzliche Feiertage (`UbG.Fristen.kalenderWerktag`, Beispielkalender für 2026 und 2027); die
+**Annahmen:** „Werktag“ ist nach dem Wortlaut kein Samstag; das Modell nimmt Montag bis Freitag ohne gesetzliche Feiertage (`UbG.Fristen.keinWerktag`, Feiertage nach § 7 Abs 2 ARG für jedes Jahr); die
 Tageszeit („am Vormittag“) ist nicht modelliert. Ob die Aufnahmepflicht des § 10 Abs 1 das Gegenstück „keine Aufnahme ohne Zeugnis“ einschließt, ist Folgerung (siehe oben). Der Verein im Sinn des § 14
 ist der für die Patientenanwälte zuständige Verein (§ 13), die Patientenanwälte üben seine Befugnisse aus.
 

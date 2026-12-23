@@ -512,6 +512,19 @@
       "dateien": [
         "AustrianLawLean/AbgEO/Zusammentreffen.lean"
       ]
+    },
+    {
+      "kurz": "AbgEO",
+      "gesetzesnummer": "10003825",
+      "art": "§",
+      "nummer": "90a",
+      "dokumentnummer": "NOR40218107",
+      "hash": "sha256:b00962db1e7648e094d8cc3ce24cecad52e699ae40b48ef8246f5be88034e6df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -658,6 +671,30 @@
       "dateien": [
         "AustrianLawLean/AbgEO/Gebuehren.lean",
         "AustrianLawLean/AbgEO/Sachen.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "AbgEO §68",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "AbgEO §68",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
+      ],
+      "gesichtet": []
+    },
+    {
+      "norm": "AbgEO §69",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/AbgEO/Forderungen.lean"
       ],
       "gesichtet": []
     }
