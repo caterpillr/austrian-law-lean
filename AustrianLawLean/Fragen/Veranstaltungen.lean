@@ -58,11 +58,13 @@ open WrVG.Verfahren in
 /-- **Frage:** Mein Straßenfest mit Live-Musik im Freien soll am Sonntag, 20. Juni 2027, beginnen. Genügt eine Anzeige am Sonntag,
     13. Juni?
     **Antwort (angenommen: das Fest ist anzeigepflichtig):** Offen. § 23 Abs 8 Wr. VG verlangt die Anzeige mindestens eine Woche vorher und
-    nennt keine Zählregel. Zurückgerechnet ist der 13. Juni der letzte Tag, ein Sonntag; nach der anderen Lesart muss die Anzeige schon am
-    Samstag, 12. Juni, vorliegen. Am 12. Juni ist sie sicher rechtzeitig, am 14. Juni verspätet. -/
+    nennt keine Zählregel. Zurückgerechnet ist der 13. Juni der letzte Tag, ein Sonntag; nach der anderen Lesart (§ 33 Abs 2 AVG
+    spiegelbildlich, Samstag und Sonntag frei) muss die Anzeige schon am Freitag, 11. Juni, vorliegen. Am 11. Juni ist sie sicher
+    rechtzeitig, am 12. Juni offen, am 14. Juni verspätet. -/
 theorem frage_anzeige_eine_woche :
     rechtzeitigVorher vorlaufWoche ⟨2027, 6, 13⟩ ⟨2027, 6, 20⟩ = .offen ∧
-    rechtzeitigVorher vorlaufWoche ⟨2027, 6, 12⟩ ⟨2027, 6, 20⟩ = .ja ∧
+    rechtzeitigVorher vorlaufWoche ⟨2027, 6, 11⟩ ⟨2027, 6, 20⟩ = .ja ∧
+    rechtzeitigVorher vorlaufWoche ⟨2027, 6, 12⟩ ⟨2027, 6, 20⟩ = .offen ∧
     rechtzeitigVorher vorlaufWoche ⟨2027, 6, 14⟩ ⟨2027, 6, 20⟩ = .nein := by
   decide
 

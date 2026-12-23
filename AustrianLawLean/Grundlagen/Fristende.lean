@@ -229,6 +229,14 @@ rückwärts wie nach Art 5 als frei behandelt (Ende am Freitag), setzt Art 5 rü
 (10) Ob ein ‚Rückblickfenster‘ (zum Beispiel „innerhalb von 24 Monaten vor“, „höchstens neun Monate vor“, „letzten drei Monate vor“) und die Einreichung von Rechnungslegungsunterlagen an der Verjährungs- und Handlungsfristlinie hängen, ist eine Analogie zu den
 privatrechtlichen Handlungs- und Rückwärtsfristen: 10 ObS 90/20p betraf eine Erklärungsfrist (§ 5a Abs 2 KBGG), keine Rechnungslegungsfrist; die Fachmodule weisen sie bei ihren Fristen aus.
 
+**Zurückberechnete Fristen gegenüber Verwaltungsbehörden:** (11) § 33 Abs 2 AVG verschiebt ein Fristende vorwärts; ob er auf eine
+zurückberechnete Anzeige- oder Anmeldefrist spiegelbildlich anzuwenden ist, sagt der Wortlaut nicht, und eine Rechtsprechung dazu ist
+nicht bekannt. `Fristfunktion.rueckwaertsBehoerde` rechnet darum beide Lesarten: das rechnerische Ende (der freie Tag ändert nichts) und den
+vorangehenden Tag, der kein Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember ist; dazwischen `offen`. Gegenlesart: Nach VwGH
+95/18/0786 gilt § 33 Abs 2 AVG nur für verfahrensrechtliche Fristen; ist die Frist materiellrechtlich, bliebe nur `rueckwaerts` (der Samstag
+als Ende steht dann fest). Art 5 EuFrÜb gilt auch hier nicht (Art 1 Abs 1 letzter Satz). Andere Module mit Fristen gegenüber Behörden rechnen
+weiter mit `rueckwaerts`.
+
 ## Nicht modelliert
 
 * Fristen nach Stunden, die Notifikation anderer Länder, Landesfeiertage und
@@ -387,6 +395,12 @@ def rueckVerschiebeP (fr : Tag → Bool) : Nat → Nat → Nat
 def vorangehenderWerktag (k : Fristkalender) (t : Tag) : Tag :=
   rueckVerschiebeP (Regel.abgb903.frei k false) maxVerschiebung t
 
+/-- **Der vorangehende Tag, der nach § 33 Abs 2 AVG kein freier Tag ist** (für zurückberechnete Fristen gegenüber Verwaltungsbehörden): ab
+    `t` rückwärts der erste Tag, der kein Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember ist. Spiegelbildliche Anwendung des
+    § 33 Abs 2 AVG (Lesart; der Wortlaut ordnet nur die Verschiebung eines Fristendes auf den nächsten Tag an). -/
+def vorangehenderTagAvg (k : Fristkalender) (t : Tag) : Tag :=
+  rueckVerschiebeP (Regel.avg33.frei k true) maxVerschiebung t
+
 /-! ## Die Fristfunktion: vorwärts, nur Zeitablauf, rückwärts -/
 
 /-- **Wie eine Frist endet** (Fristfunktion): Der Aufrufer sagt, welche Art Frist vorliegt, und bekommt über `Fristfunktion.ende` das Ende; die Regel der Verschiebung steht nur dort, wo sie
@@ -398,7 +412,9 @@ def vorangehenderWerktag (k : Fristkalender) (t : Tag) : Tag :=
       Übereinkommen nicht (Nr 30: ‚not applicable with regard to other provisions stipulating, for instance, that the mere passing of a certain period of time entails certain legal effects‘). Die Rechtsprechung
       reicht nur bis zu Altersstufen (OGH 10 ObS 160/20g) und einer Zeitdauer (OLG Wien 33 R 165/25i, siehe Kopf); die Einordnung der übrigen Fristen ist eine Annahme des Aufrufers. Das Ende ist das rechnerische.
     * `rueckwaerts`: **Zurückberechnete** Frist („mindestens … vor“): Art 5 gilt nicht (Art 1 Abs 1 letzter Satz, RS0116194). Das Ende ist zwischen zwei Lesarten offen, nie der nächste
-      Werktag: kein Einfluss des freien Tages (das rechnerische Ende) oder der vorangehende Werktag (`vorangehenderWerktag`; der Samstag zählt dort als Werktag, beide Lesarten stimmen dann überein). -/
+      Werktag: kein Einfluss des freien Tages (das rechnerische Ende) oder der vorangehende Werktag (`vorangehenderWerktag`; der Samstag zählt dort als Werktag, beide Lesarten stimmen dann überein).
+    * `rueckwaertsBehoerde`: zurückberechnete Frist für ein Anbringen an eine **Verwaltungsbehörde**: offen zwischen dem rechnerischen Ende und dem vorangehenden Tag, der nach § 33 Abs 2 AVG nicht
+      frei ist (`vorangehenderTagAvg`, Annahme 11). -/
 inductive Fristfunktion where
   /-- Vorwärts, bis zum Ende ist eine Handlung vorzunehmen; das Ende rückt nach der Regel `r`. -/
   | handlung (r : Regel)
@@ -406,6 +422,9 @@ inductive Fristfunktion where
   | zeitablauf
   /-- Zurückberechnet: das rechnerische Ende oder der vorangehende Werktag (offen). -/
   | rueckwaerts
+  /-- Zurückberechnet, Anbringen an eine Verwaltungsbehörde: das rechnerische Ende oder der vorangehende Tag, der nach § 33 Abs 2 AVG
+      nicht frei ist (offen; Samstag, Karfreitag und 24. Dezember zählen als freie Tage). -/
+  | rueckwaertsBehoerde
   deriving DecidableEq, Repr
 
 /-- **Die Voreinstellung des Zivilrechts** für eine vorwärts berechnete Frist mit einer Handlung: `Fristfunktion.handlung Regel.zivilrecht`. -/
@@ -418,6 +437,7 @@ def Fristfunktion.ende (f : Fristfunktion) (k : Fristkalender) (t : Tag) : Ende 
   | .handlung r => r.ende k t
   | .zeitablauf => .am t
   | .rueckwaerts => Ende.aus (vorangehenderWerktag k t) t
+  | .rueckwaertsBehoerde => Ende.aus (vorangehenderTagAvg k t) t
 
 /-- Der Beispielkalender 2026 und 2027 (`AVG.Fristen.kalender2026`) mit offener Notifikation des Karfreitags. Deckt nur die Feiertage der Jahre
     2026 und 2027 ab (dort äquivalent zu `argKalender .offen`, `ende_kalender2026_eq_argKalender_offen`); für allgemeine Jahre und Fristen über
@@ -1143,6 +1163,26 @@ theorem samstag_rueckwaerts (k : Fristkalender) (t : Tag) (hs : wtNr t = 5) (hf 
 theorem handlung_nie_frueher (r : Regel) (k : Fristkalender) (t : Tag) :
     t ≤ ((Fristfunktion.handlung r).ende k t).frueh :=
   ende_frueh_nie_frueher r k t
+
+/-- **Der vorangehende nicht freie Tag nach § 33 Abs 2 AVG liegt nie nach dem rechnerischen Ende.** -/
+theorem vorangehenderTagAvg_le (k : Fristkalender) (t : Tag) : vorangehenderTagAvg k t ≤ t :=
+  rueckVerschiebeP_le _ _ _
+
+/-- **Zurückberechnet gegenüber der Behörde: Das späteste Ende ist das rechnerische** (ausgewiesen, entfaltet die Definition). -/
+theorem rueckwaertsBehoerde_spaet (k : Fristkalender) (t : Tag) : (Fristfunktion.rueckwaertsBehoerde.ende k t).spaet = t :=
+  aus_spaet _ _
+
+/-- **Zurückberechnet gegenüber der Behörde, Grenztage:** Samstag (12. 6. 2027), Karfreitag (26. 3. 2027) und 24. Dezember (2027, ein Freitag)
+    sind zwischen dem vorangehenden nicht freien Tag und dem rechnerischen Tag offen; ein Freitag, 11. 6. 2027, steht fest; unter `rueckwaerts`
+    stünde der Samstag fest. -/
+theorem rueckwaertsBehoerde_grenztage :
+    Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (tagNr 2027 6 12) = .offen (tagNr 2027 6 11) (tagNr 2027 6 12) ∧
+    Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (tagNr 2027 6 13) = .offen (tagNr 2027 6 11) (tagNr 2027 6 13) ∧
+    Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (tagNr 2027 3 26) = .offen (tagNr 2027 3 25) (tagNr 2027 3 26) ∧
+    Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (tagNr 2027 12 24) = .offen (tagNr 2027 12 23) (tagNr 2027 12 24) ∧
+    Fristfunktion.rueckwaertsBehoerde.ende (argKalender .offen) (tagNr 2027 6 11) = .am (tagNr 2027 6 11) ∧
+    Fristfunktion.rueckwaerts.ende (argKalender .offen) (tagNr 2027 6 12) = .am (tagNr 2027 6 12) := by
+  decide +kernel
 
 /-! ## Beispiele -/
 
