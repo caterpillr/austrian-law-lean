@@ -19,6 +19,21 @@
         "AustrianLawLean/Gruppen/Strassenverlauf.lean"
       ],
       "notiz": "Einteilung und Erklärung von Straßen (Gruppe strassenverlauf): Abs 5 Landesstraßen B oder L durch Verordnung der Landesregierung, Abs 6 Verlauf durch Festlegung der Straßenachse; eine Fassung seit 1. 10. 2005"
+    },
+    {
+      "kurz": "Bgld. StrG 2005",
+      "gesetzesnummer": "20000352",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LBG40005869",
+      "hash": "sha256:4ab67bc8c7939cfff745f792df123bab61b10900381a12185fdfaf752b7cadb2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/BgldStrG/Bauabstand.lean",
+        "AustrianLawLean/Fragen/StrassenRest.lean"
+      ]
     }
   ]
 }

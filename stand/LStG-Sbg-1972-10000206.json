@@ -1,0 +1,38 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000206",
+  "indizes": [
+    "4 Straßen und Wege"
+  ],
+  "normen": [
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40002340",
+      "hash": "sha256:5ef405bd518077f8230463739324d5f745966f761df68affe2572bd094383e17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Bauabstand.lean",
+        "AustrianLawLean/Fragen/StrassenRest.lean"
+      ]
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40002888",
+      "hash": "sha256:a17ce5a9fac31a092062b933d68ea28c68e444e2db45962012177cca77b62565",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Bauabstand.lean"
+      ]
+    }
+  ]
+}
