@@ -153,8 +153,8 @@ Nr. 72/2018 (Aufhebung des § 4a durch den VfGH), BGBl. II Nr. 60/2018 (Verbrauc
 BGBl. II Nr. 255/2016 (Verordnung nach § 26 Abs 2) und Gesetze, die das VZKG nur am Rande ändern oder nennen (Bundesfinanzgesetze,
 ZaDiG 2018, FM-GwG, Sanktionengesetz 2024, VKrG 2026); keine Kundmachung der Beträge nach Abs 3. Ob die Änderung
 kraft Gesetzes eintritt oder erst mit der Kundmachung, ist ohne Rechtsprechung nicht entschieden; das Modell
-rechnet daher **keine** Beträge hoch. `valorisiere` bildet nur die Rechenregel des Abs 3 ab (Indexzahlen als
-Parameter). Die Beträge, die Finanzmarktaufsicht und Sozialministerium nennen (83,45 und 41,73 Euro), und die
+setzt in diesem Modul daher **keine** Beträge an. `valorisiere` bildet nur die Rechenregel des Abs 3 ab (Indexzahlen als
+Parameter). Die Beträge, die Finanzmarktaufsicht (83,45 Euro) und Sozialministerium (83,45 und 41,73 Euro) nennen, und die
 Rechnung aus den veröffentlichten Indexzahlen stehen getrennt in `VZKG/Valorisierung.lean` (Stand 23. 12. 2026);
 welche Beträge gelten, bleibt offen.
 
@@ -347,8 +347,8 @@ theorem gesetzlich_schutzbeduerftig_haelfte :
 
 /-- § 26 Abs 3 Satz 2: Der neue Betrag ist der alte Betrag mal Indexzahl des Augusts des Vorjahres durch
     Indexzahl August 2016 („in dem Ausmaß, in dem sich die […] Indexzahl […] geändert hat“), kaufmännisch
-    auf ganze Cent gerundet (Halbe nach oben). Die Indexzahlen sind Parameter, das Modell kennt den VPI nicht;
-    es rechnet damit keine tatsächlichen Beträge aus (Issue #57). `indexAlt = 0` ergibt 0 und ist
+    auf ganze Cent gerundet (Halbe nach oben). Die Indexzahlen sind Parameter; veröffentlichte Werte setzt
+    `VZKG/Valorisierung.lean` ein (Issue #57). `indexAlt = 0` ergibt 0 und ist
     nicht sinnvoll. -/
 def valorisiere (betragCent indexNeu indexAlt : Nat) : Nat :=
   (betragCent * indexNeu * 2 + indexAlt) / (2 * indexAlt)
