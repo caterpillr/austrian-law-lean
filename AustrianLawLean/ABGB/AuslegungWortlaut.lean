@@ -49,8 +49,9 @@ diesem Stand sagt das Modell nichts. Übergangsbestimmungen wurden nicht gelesen
 
 ## Befunde
 
-* **RS0008768 schließt die korrigierende Auslegung erst unter drei Voraussetzungen aus** (`korrektur_ja_gdw`,
-  `wortlaut_allein_nie_ja`): klarer Wortlaut, relativ junges Gesetz und volle Übereinstimmung mit den Materialien. Allgemeinere
+* **RS0008768 schließt die korrigierende Auslegung unter drei Voraussetzungen aus** (`korrektur_ja_gdw`,
+  `wortlaut_allein_nie_ja`): klarer Wortlaut, relativ junges Gesetz und volle Übereinstimmung mit den Materialien. Dass sie ohne
+  diese Voraussetzungen möglich wäre, sagt der Rechtssatz nicht; das Modell antwortet dann nicht `.ja`. Allgemeinere
   Sätze (RS0031382, VwGH) bildet `korrekturAusgeschlossen` nicht ab; dort bleibt es beim klaren Wortlaut allein `.offen`.
 * **Ob der Satz aus RS0008765 (keine unübersteigbare Grenze) gilt, hängt nach T2 an drei Umständen** (`keineGrenze_ja_gdw`,
   `keineGrenze_nein_gdw`).
@@ -178,7 +179,7 @@ def zusammen : Wertung → Wertung → Wertung
 def korrekturAusgeschlossen (l : Lage) : Wertung :=
   zusammen (und l.relativJung (und l.klarerWortlaut l.materialienStimmen)) l.ohneAnwendungsgebiet
 
-/-- **Satz (Ausschluss beim OGH):** ausgeschlossen genau dann, wenn das Gesetz relativ jung, der Wortlaut klar und die Materialien
+/-- **Satz (Ausschluss im Modell):** ausgeschlossen genau dann, wenn das Gesetz relativ jung, der Wortlaut klar und die Materialien
     übereinstimmend sind und keine Bestimmung ohne Anwendungsgebiet bliebe. -/
 theorem korrektur_ja_gdw (l : Lage) :
     korrekturAusgeschlossen l = .ja ↔

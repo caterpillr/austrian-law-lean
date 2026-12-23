@@ -13,7 +13,7 @@ open ABGB.AuslegungWortlaut
 
 /-- **Frage:** Der Wortlaut eines Gesetzes ist klar. Genügt das allein, damit nach der Rechtsprechung des OGH eine
     ‚korrigierende‘ Auslegung nach dem Zweck ausgeschlossen ist?
-    **Antwort:** Offen, soweit es um die gelesenen Rechtssätze geht: RS0008768 schließt die Korrektur nur aus, wenn außerdem das
+    **Antwort:** Offen, soweit es um die gelesenen Rechtssätze geht: RS0008768 schließt die Korrektur aus, wenn außerdem das
     Gesetz relativ jung ist und die Materialien mit dem Wortlaut vollkommen übereinstimmen. Dass der klare Wortlaut allein genügt,
     sagt keiner von ihnen, dass er nicht genügt, ebenso wenig. -/
 theorem frage_wortlaut_allein :
