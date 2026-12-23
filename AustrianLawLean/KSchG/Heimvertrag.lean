@@ -246,12 +246,13 @@ fehlender Maßnahme auseinandergehen können, bleibt es `offen` (`ohne_zumutbare
 * Die Zumutbarkeit nach § 27i Abs 1 Z 3 (Wertung, Parameter `unzumutbar`; das Modell entscheidet sie nicht), die Prüfung, ob die Einrichtung die
   Leistungen im Sinn von § 27d Abs 2 erbringt (der Aufrufer meldet nur, ob die Angabe oder der Hinweis
   im Vertrag steht).
-* Der zeitliche Geltungsbereich: Das Modell prüft kein Datum; § 27i gilt in der gelesenen Fassung seit 1. 7. 2004. Für
-  ältere Verträge enthält § 41a Abs 17 KSchG eine Übergangsbestimmung; nach der im Bericht AB 377 BlgNR XXII. GP wiedergegebenen
-  Begründung des Abänderungsantrags (‚Zu Z 4‘) sollen die neuen Bestimmungen auf sie anzuwenden sein, wenn sich der
-  maßgebliche Sachverhalt nach dem Inkrafttreten ereignet. Der Justizausschuss hält selbst fest, dass sonst keine Rückwirkung
-  auf vor dem 1. 7. 2004 geschlossene Verträge stattfindet, und geht von einer Anpassung in angemessener Zeit aus.
-  Ihr Wortlaut ist hier nicht gelesen.
+* Der zeitliche Geltungsbereich: Das Modell prüft kein Datum. Nach § 41a Abs 17 KSchG treten die §§ 27b bis 27i ‚mit 1. Juli
+  2004 in Kraft. Sie sind nur auf Sachverhalte anzuwenden, die nach diesem Zeitpunkt verwirklicht werden.‘ Das gilt auch für
+  ältere Verträge; ob der maßgebliche Sachverhalt später liegt, stellt der Aufrufer fest. Wortlaut nach dem vom
+  Justizausschuss beschlossenen Gesetzestext (AB 377 BlgNR XXII. GP,
+  `https://www.parlament.gv.at/dokument/XXII/I/377/fname_014420.pdf`, abgerufen am 23. 12. 2026), nicht nach dem RIS
+  geprüft. Der Ausschussbericht hält dazu fest, dass sonst keine Rückwirkung auf vor dem 1. 7. 2004 geschlossene Verträge
+  stattfindet, und geht von einer Anpassung in angemessener Zeit aus.
 
 Keine Rechtsauskunft. Siehe README.
 -/

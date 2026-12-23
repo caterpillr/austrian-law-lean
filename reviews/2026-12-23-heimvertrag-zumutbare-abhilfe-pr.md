@@ -52,5 +52,5 @@ Keine Funde.
 | 1 (Klasse 2) | Docstring von `Ergebnis.wichtigerGrundOffen` nennt alle Wertungen, die offen sein können. |
 | 2 (Klasse 3) | `ohne_zumutbare_massnahme_lesarten` ist als ausgewiesen gekennzeichnet; die Modultabelle nennt `unterlassene_massnahme_kein_grund`. |
 | 3 (Klasse 3) | `frage_stoerung_pflegezusage`: Störung in der Frage genannt, Antwort auf Z 3 begrenzt. |
-| 4 (Klasse 4) | „Nicht modelliert“: Begründung des Abänderungsantrags und Feststellung des Justizausschusses getrennt. |
+| 4 (Klasse 4) | „Nicht modelliert“ gibt nun den Wortlaut des § 41a Abs 17 nach dem beschlossenen Gesetzestext und die Feststellung des Justizausschusses wieder. |
 | 5 (Klasse 4) | Docstring von `pruefeKuendigung` nennt auch die verneinte Wertung. |
