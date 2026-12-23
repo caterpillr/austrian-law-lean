@@ -1362,11 +1362,13 @@ import AustrianLawLean.FHG.Beitrag
 import AustrianLawLean.FHG.Pruefungen
 import AustrianLawLean.FHG.Zugang
 import AustrianLawLean.FinStrG.Anwendungsbereich
+import AustrianLawLean.FinStrG.Auskunft
 import AustrianLawLean.FinStrG.Befangenheit
 import AustrianLawLean.FinStrG.Behoerden
 import AustrianLawLean.FinStrG.Bemessung
 import AustrianLawLean.FinStrG.Beschlagnahme
 import AustrianLawLean.FinStrG.Beteiligte
+import AustrianLawLean.FinStrG.Beweise
 import AustrianLawLean.FinStrG.Datenschutz
 import AustrianLawLean.FinStrG.Datentraeger
 import AustrianLawLean.FinStrG.Durchsuchung
@@ -1380,6 +1382,7 @@ import AustrianLawLean.FinStrG.Monopol
 import AustrianLawLean.FinStrG.Ordnungswidrigkeiten
 import AustrianLawLean.FinStrG.Qualifikation
 import AustrianLawLean.FinStrG.Rechtsschutzbeauftragter
+import AustrianLawLean.FinStrG.Sachverstaendige
 import AustrianLawLean.FinStrG.Schenkungsmeldung
 import AustrianLawLean.FinStrG.Schuld
 import AustrianLawLean.FinStrG.Selbstanzeige
@@ -1397,6 +1400,7 @@ import AustrianLawLean.FinStrG.Verkuerzungszuschlag
 import AustrianLawLean.FinStrG.Versuch
 import AustrianLawLean.FinStrG.Verteidigung
 import AustrianLawLean.FinStrG.Vollstreckungsverjaehrung
+import AustrianLawLean.FinStrG.Zeugen
 import AustrianLawLean.FinStrG.Zusammentreffen
 import AustrianLawLean.FinStrG.Zustaendigkeit
 import AustrianLawLean.Fischerei
@@ -1536,6 +1540,7 @@ import AustrianLawLean.Fragen.Feuerwehr
 import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.FinanzstrafrechtAllgemein
+import AustrianLawLean.Fragen.FinanzstrafrechtBeweise
 import AustrianLawLean.Fragen.FinanzstrafrechtDelikte
 import AustrianLawLean.Fragen.FinanzstrafrechtErmittlung
 import AustrianLawLean.Fragen.FinanzstrafrechtFolgen
