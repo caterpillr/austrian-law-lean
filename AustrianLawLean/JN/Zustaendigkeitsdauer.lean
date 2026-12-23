@@ -6,7 +6,8 @@ import AustrianLawLean.JN.Geltung
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, JN (Gesetzesnummer `10001697`): § 29 (`NOR12039775`).
 
-§ 29 gilt in dieser Fassung seit 1. Jänner 1998. Davor galt (`NOR12020805`) mit anderem zweiten Satz.
+§ 29 gilt in dieser Fassung für Klagen, die nach dem 31. Dezember 1997 angebracht werden (Art. XXXII Z 8 BGBl. I Nr. 140/1997,
+`NOR12160346`). Für frühere Klagen gilt die Fassung davor (`NOR12020805`) mit anderem zweiten Satz.
 
 Zitate:
 * **§ 29 JN:**
@@ -26,15 +27,13 @@ Abfrage ‚JN §29‘ (Justiz, mit Text), 59 Treffer, die ersten 30 gelesen, abg
 
 ## Spannungen
 
-**Wortlautfrage.** Satz 2 nennt Immunität und den Entzug aus dem Wirkungskreis der ordentlichen Gerichte. Nach RS0007405 bleibt die
-Zuständigkeit dagegen nicht, wenn die inländische Gerichtsbarkeit nach einem Staatsvertrag wegfällt. Das Modell führt diesen Fall als
-Eingabe und lässt ihn offen.
+**Wortlautfrage.** Satz 2 nennt Immunität und den Entzug aus dem Wirkungskreis der ordentlichen Gerichte. RS0007405 verneint die
+perpetuatio fori dagegen für Schutzmaßnahmen für Minderjährige nach einem Staatsvertrag. Für den Regelfall sagt RS0119204 das Gegenteil.
+Das Modell führt den Fall als Eingabe (`abkommenEigenerZeitpunkt`) und lässt ihn nur für Klagen nach dem neuen Recht offen.
 
 ## Annahmen
 
-Der Tag ist der Tag der Änderung; daneben zählt, seit wann die Sache anhängig ist. Die Übergangsbestimmung der WGN 1997 ist nicht gelesen:
-Für Sachen, die vor 1998 anhängig wurden, und Änderungen danach steht das Ergebnis nur dann fest, wenn alte und neue Fassung gleich
-entscheiden. Die Materialien sind nicht gelesen.
+Der Tag der Klage entscheidet über die Fassung; wann sich die Umstände ändern, spielt dafür keine Rolle. Die Materialien sind nicht gelesen.
 
 ## Nicht modelliert
 
@@ -89,46 +88,45 @@ def alteFassung : Aenderung → Dauer
     `abkommenEigenerZeitpunkt`, ob ein Staatsvertrag die internationale Zuständigkeit an einen späteren Zeitpunkt knüpft (RS0007405).
     @key p29/t1/satz1
     @key p29/t1/satz2 -/
-def dauer (anhaengigSeit geaendertAm : Datum) (rechtmaessig abkommenEigenerZeitpunkt : Wertung) (a : Aenderung) : Dauer :=
+def dauer (klageAm : Datum) (rechtmaessig abkommenEigenerZeitpunkt : Wertung) (a : Aenderung) : Dauer :=
   match rechtmaessig with
   | .nein => .nichtGeregelt
   | .offen => .offen
   | .ja =>
-    if a = .inlaendischeGerichtsbarkeitEntfaellt ∧ abkommenEigenerZeitpunkt ≠ .nein then .offen
-    else if Datum.lt geaendertAm Geltung.wgn1997 then alteFassung a
-    else if Datum.lt anhaengigSeit Geltung.wgn1997 then (if alteFassung a = neueFassung a then neueFassung a else .offen)
+    if !Geltung.angebrachtNachWgn1997 klageAm then alteFassung a
+    else if a = .inlaendischeGerichtsbarkeitEntfaellt ∧ abkommenEigenerZeitpunkt ≠ .nein then .offen
     else neueFassung a
 
 /-- Ein Umzug oder ein geänderter Streitwert beendet die Zuständigkeit nicht. -/
 theorem jn29_wohnsitzwechsel_bleibt :
-    dauer ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ .ja .nein .sonstigerUmstand = .bleibtZustaendig ∧
-      dauer ⟨1995, 3, 3⟩ ⟨1996, 3, 3⟩ .ja .nein .sonstigerUmstand = .bleibtZustaendig := by decide
+    dauer ⟨2025, 3, 3⟩ .ja .nein .sonstigerUmstand = .bleibtZustaendig ∧
+      dauer ⟨1995, 3, 3⟩ .ja .nein .sonstigerUmstand = .bleibtZustaendig := by decide
 
 /-- Immunität und Entzug aus dem Wirkungskreis der ordentlichen Gerichte beenden sie. -/
 theorem jn29_immunitaet_und_entzug_enden :
-    dauer ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ .ja .nein .immunitaet = .endet ∧
-      dauer ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ .ja .nein .entzogenOrdentlicheGerichte = .endet := by decide
+    dauer ⟨2025, 3, 3⟩ .ja .nein .immunitaet = .endet ∧
+      dauer ⟨2025, 3, 3⟩ .ja .nein .entzogenOrdentlicheGerichte = .endet := by decide
 
-/-- Der Wegfall der inländischen Gerichtsbarkeit entscheidet sich vor und nach 1998 verschieden; dazwischen ist er offen. -/
+/-- Der Wegfall der inländischen Gerichtsbarkeit entscheidet sich nach dem Tag der Klage: bis 1997 endet die Zuständigkeit, danach bleibt sie. -/
 theorem jn29_gerichtsbarkeit_vor_und_nach_1998 :
-    dauer ⟨1997, 6, 1⟩ ⟨1997, 12, 31⟩ .ja .nein .inlaendischeGerichtsbarkeitEntfaellt = .endet ∧
-      dauer ⟨1998, 1, 1⟩ ⟨1998, 1, 1⟩ .ja .nein .inlaendischeGerichtsbarkeitEntfaellt = .bleibtZustaendig ∧
-      dauer ⟨1997, 12, 31⟩ ⟨1998, 1, 1⟩ .ja .nein .inlaendischeGerichtsbarkeitEntfaellt = .offen := by decide
+    dauer ⟨1997, 12, 31⟩ .ja .nein .inlaendischeGerichtsbarkeitEntfaellt = .endet ∧
+      dauer ⟨1997, 12, 31⟩ .ja .ja .inlaendischeGerichtsbarkeitEntfaellt = .endet ∧
+      dauer ⟨1998, 1, 1⟩ .ja .nein .inlaendischeGerichtsbarkeitEntfaellt = .bleibtZustaendig := by decide
 
 /-- Auch nach der alten Fassung beenden Immunität und Entzug aus den ordentlichen Gerichten die Zuständigkeit. -/
 theorem jn29_alte_fassung_entzug :
-    dauer ⟨1995, 3, 3⟩ ⟨1996, 3, 3⟩ .ja .nein .immunitaet = .endet ∧
-      dauer ⟨1995, 3, 3⟩ ⟨1996, 3, 3⟩ .ja .nein .entzogenOrdentlicheGerichte = .endet := by decide
+    dauer ⟨1995, 3, 3⟩ .ja .nein .immunitaet = .endet ∧
+      dauer ⟨1995, 3, 3⟩ .ja .nein .entzogenOrdentlicheGerichte = .endet := by decide
 
 /-- Ein Staatsvertrag mit eigenem Zeitpunkt und eine offene Frage danach lassen den Wegfall offen, andere Änderungen nicht. -/
 theorem jn29_abkommen_offen :
-    dauer ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ .ja .ja .inlaendischeGerichtsbarkeitEntfaellt = .offen ∧
-      dauer ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ .ja .offen .inlaendischeGerichtsbarkeitEntfaellt = .offen ∧
-      dauer ⟨2025, 3, 3⟩ ⟨2026, 3, 3⟩ .ja .ja .sonstigerUmstand = .bleibtZustaendig := by decide
+    dauer ⟨2025, 3, 3⟩ .ja .ja .inlaendischeGerichtsbarkeitEntfaellt = .offen ∧
+      dauer ⟨2025, 3, 3⟩ .ja .offen .inlaendischeGerichtsbarkeitEntfaellt = .offen ∧
+      dauer ⟨2025, 3, 3⟩ .ja .ja .sonstigerUmstand = .bleibtZustaendig := by decide
 
 /-- War die Anhängigmachung nicht rechtmäßig, sagt § 29 nichts; ist das offen, bleibt das Ergebnis offen. -/
-theorem jn29_nur_bei_rechtmaessiger_anhaengigkeit (a : Aenderung) (s g : Datum) (w : Wertung) :
-    dauer s g .nein w a = .nichtGeregelt ∧ dauer s g .offen w a = .offen := by
+theorem jn29_nur_bei_rechtmaessiger_anhaengigkeit (a : Aenderung) (k : Datum) (w : Wertung) :
+    dauer k .nein w a = .nichtGeregelt ∧ dauer k .offen w a = .offen := by
   simp [dauer]
 
 end AustrianLawLean.JN.Zustaendigkeitsdauer

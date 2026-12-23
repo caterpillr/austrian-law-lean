@@ -54,7 +54,7 @@ Text, 23. Dezember 2026. VwGH und VfGH: nicht abgefragt.
 
 Art: Verweis
 **Wortlaut:** § 31a Abs 3 Satz 2 erklärt den sechsten bis achten Satz des § 261 Abs 6 ZPO für sinngemäß anwendbar. Der Absatz hat
-heute sieben Sätze. In der Fassung von 1990 und 1998 hatte er neun; der vierte und der siebte sind seither weggefallen. Der sechste bis
+heute sieben Sätze. In der Fassung von 1990 und 1998 hatte er neun; der vierte und der siebte sind seither weggefallen (ZVN 2002, BGBl. I Nr. 76/2002, Klagen ab 2003). Der sechste bis
 achte Satz hießen damals: Streitanhängigkeit bleibt, keine neuerliche erste Tagsatzung, neue Verhandlung mit dem Protokoll.
 
 **Rechtsprechung:** Die gelesenen Rechtssätze zu § 31a äußern sich dazu nicht.
@@ -148,6 +148,8 @@ structure Antrag31 where
   zweckmaessigEindeutig : Wertung
   ursprung : Gericht
   neu : Gericht
+  /-- Ist `neu` ein anderes Gericht als das bisher zuständige? -/
+  andererSitz : Bool
   zielImSelbenSprengel : Bool
 
 /-- § 31 Abs 1 und 2 mit RS0046074, RS0046168, RS0109369 und RS0046589: zulässig, unzulässig oder offen.
@@ -158,7 +160,7 @@ def delegation31 (a : Antrag31) : Delegation31 :=
   else
     let widerspruchsfall : Wertung := if a.widerspruch then a.zweckmaessigEindeutig else .ja
     match Wertung.und (Wertung.und a.zustaendigesGerichtAngerufen a.zweckmaessig)
-        (Wertung.und widerspruchsfall (gleicheGattung a.ursprung a.neu)) with
+        (Wertung.und widerspruchsfall (ersatzgericht30 a.ursprung a.neu a.andererSitz)) with
     | .ja => .zulaessig (delegationsgericht a.zielImSelbenSprengel)
     | .nein => .unzulaessig
     | .offen => .offen
@@ -209,6 +211,8 @@ structure Lage31a where
   zeit : Antragszeit
   ursprung : Gericht
   neu : Gericht
+  /-- Ist `neu` ein anderes Gericht als das bisherige? -/
+  andererSitz : Bool
   ausschliesslichGerichtshof : Bool
   insolvenzverfahren : Bool
   gegenstand : Gegenstand
@@ -232,12 +236,12 @@ def anDasBezirksgericht (l : Lage31a) : Bool :=
   decide (ersteInstanz l.ursprung = some .gerichtshofErsterInstanz) && decide (ersteInstanz l.neu = some .bezirksgericht)
     && !l.ausschliesslichGerichtshof
 
-/-- § 31a Abs 1: Übereinstimmender Antrag spätestens zu Beginn der Streitverhandlung.
+/-- § 31a Abs 1: Übereinstimmender Antrag spätestens zu Beginn der Streitverhandlung, an ein anderes Gericht.
     @key p31a/abs1/satz1
     @key p31a/abs1/satz2 -/
 def abs1 (l : Lage31a) : Uebertragung :=
   if !l.streitsache || !l.beideBeantragen || l.insolvenzverfahren || decide (l.zeit = .nachBeginn) then .nicht
-  else match Wertung.oder (gleicheGattung l.ursprung l.neu) (Wertung.ofBool (anDasBezirksgericht l)) with
+  else match Wertung.oder (ersatzgericht30 l.ursprung l.neu l.andererSitz) (Wertung.ofBool (anDasBezirksgericht l)) with
     | .ja => .muss
     | .nein => .nicht
     | .offen => .offen
@@ -256,7 +260,7 @@ def erfasst : Gegenstand → Bool
 def abs2 (l : Lage31a) : Uebertragung :=
   if !l.streitsache || !erfasst l.gegenstand || !l.gleichartigesVerfahrenBeimNeuen || !l.alsErstesBeimNeuen
       || l.insolvenzverfahren then .nicht
-  else match Wertung.und (gleicheGattung l.ursprung l.neu) l.aufwandVerringernd with
+  else match Wertung.und (ersatzgericht30 l.ursprung l.neu l.andererSitz) l.aufwandVerringernd with
     | .ja => .kann
     | .nein => .nicht
     | .offen => .offen
@@ -346,7 +350,7 @@ theorem jn30_gattung :
 def musterAntrag31 : Antrag31 :=
   { antragEinerPartei := true, anhaengig := true, zustaendigesGerichtAngerufen := .ja, zweckmaessig := .ja,
     nurAblehnungsgruende := false, widerspruch := false, zweckmaessigEindeutig := .offen, ursprung := .landesgericht,
-    neu := .landesgericht, zielImSelbenSprengel := true }
+    neu := .landesgericht, andererSitz := true, zielImSelbenSprengel := true }
 
 /-- Innerhalb eines Sprengels entscheidet das Oberlandesgericht, über die Grenze hinweg der Oberste Gerichtshof. -/
 theorem jn31_entscheider :
@@ -361,7 +365,8 @@ theorem jn31_voraussetzungen :
       delegation31 { musterAntrag31 with zustaendigesGerichtAngerufen := .nein } = .unzulaessig ∧
       delegation31 { musterAntrag31 with zweckmaessig := .nein } = .unzulaessig ∧
       delegation31 { musterAntrag31 with zweckmaessig := .offen } = .offen ∧
-      delegation31 { musterAntrag31 with neu := .bezirksgericht } = .unzulaessig := by decide
+      delegation31 { musterAntrag31 with neu := .bezirksgericht } = .unzulaessig ∧
+      delegation31 { musterAntrag31 with andererSitz := false } = .unzulaessig := by decide
 
 /-- Widerspricht eine Partei, hängt die Delegation an der Eindeutigkeit der Zweckmäßigkeit (RS0046589). -/
 theorem jn31_widerspruch_ohne_eindeutigkeit :
@@ -372,14 +377,15 @@ theorem jn31_widerspruch_ohne_eindeutigkeit :
 /-- Beispiel zu § 31a: Schadenersatz nach einem Verkehrsunfall, das andere Verfahren läuft bereits. -/
 def musterLage31a : Lage31a :=
   { streitsache := true, beideBeantragen := true, zeit := .vorStreitverhandlung, ursprung := .landesgericht,
-    neu := .landesgericht, ausschliesslichGerichtshof := false, insolvenzverfahren := false, gegenstand := .sachbeschaedigung,
+    neu := .landesgericht, andererSitz := true, ausschliesslichGerichtshof := false, insolvenzverfahren := false, gegenstand := .sachbeschaedigung,
     gleichartigesVerfahrenBeimNeuen := true, alsErstesBeimNeuen := true, aufwandVerringernd := .ja }
 
 /-- Beide Parteien beantragen rechtzeitig: Das Gericht muss übertragen. Nach Beginn der Verhandlung nicht mehr nach Abs 1. -/
 theorem jn31a_antrag_zeit :
     abs1 musterLage31a = .muss ∧ abs1 { musterLage31a with zeit := .zuBeginnDerStreitverhandlung } = .muss ∧
       abs1 { musterLage31a with zeit := .nachBeginn } = .nicht ∧ abs1 { musterLage31a with beideBeantragen := false } = .nicht ∧
-      abs1 { musterLage31a with streitsache := false } = .nicht ∧ abs1 { musterLage31a with insolvenzverfahren := true } = .nicht := by
+      abs1 { musterLage31a with streitsache := false } = .nicht ∧ abs1 { musterLage31a with insolvenzverfahren := true } = .nicht ∧
+      abs1 { musterLage31a with andererSitz := false } = .nicht ∧ abs2 { musterLage31a with andererSitz := false } = .nicht := by
   decide
 
 /-- Vom Gerichtshof an das Bezirksgericht geht es nur bei nicht ausschließlich zugewiesenen Sachen, umgekehrt nie (RS0046137). -/

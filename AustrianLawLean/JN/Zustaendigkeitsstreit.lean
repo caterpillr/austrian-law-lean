@@ -22,7 +22,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 1. ‚Zunächst übergeordnetes gemeinsames höheres Gericht‘ ist organisatorisch zu verstehen (RS0046343). Ein Bezirksgericht und sein
    Landesgericht haben als gemeinsames höheres Gericht das Oberlandesgericht.
-2. Ein Streit setzt voraus, dass beide Gerichte rechtskräftig entschieden haben (RS0046354, RS0046374).
+2. Ein Streit setzt voraus, dass beide Gerichte rechtskräftig entschieden haben (RS0046354, RS0046374). Beim verneinenden Streit verlangt
+   RS0046374 außerdem, dass kein weiteres Gericht zuständig sein kann.
 
 ## Rechtsprechung
 
@@ -30,7 +31,7 @@ Abfrage ‚JN §47‘ (47 Treffer), Justiz mit Text, 23. Dezember 2026; die erst
 * OGH **RS0046343**: »jenes, das organisatorisch unmittelbar über den vom Zuständigkeitsstreit betroffenen Gerichten erster Instanz
   steht«. Im Modell `gemeinsamesHoeheres`.
 * OGH **RS0046354**: der Streit ist erst gegeben, »wenn rechtskräftige, die Zuständigkeit verneinende Beschlüsse« vorliegen.
-  **RS0046374**: ebenso bei mehrfacher Bejahung. Im Modell `streitLage`.
+* OGH **RS0046374**: »Ein Zuständigkeitsstreit im Sinne des § 47 JN liegt nur vor, wenn mehrere Gerichte ihre Zuständigkeit bejaht oder in einer Weise verneint haben, dass die Möglichkeit einer Zuständigkeit eines weiteren Gerichtes ausgeschlossen wäre, und diese Entscheidungen in Rechtskraft erwachsen sind.« Im Modell `streitLage`.
 * OGH **RS0046391**: »auf eine allfällige Bindungswirkung des ersten Beschlusses, auch wenn dieser vielleicht unrichtig war, Bedacht
   zu nehmen«. Im Modell `bindungDesErsten`.
 * OGH **RS0118458**: § 47 Abs 1 »setzt die Existenz beider über die Zuständigkeit streitenden Gerichte voraus.«
@@ -103,13 +104,19 @@ inductive StreitLage where
   | negativ
   | positiv
   | keiner
+  /-- Ob ein weiteres Gericht zuständig sein kann, ist offen. -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- § 47 Abs 1: Streit nur bei zwei rechtskräftigen Entscheidungen gleicher Richtung (RS0046354, RS0046374). -/
-def streitLage (a b : Stand) : StreitLage :=
+/-- § 47 Abs 1: Streit nur bei zwei rechtskräftigen Entscheidungen gleicher Richtung (RS0046354, RS0046374). Beim verneinenden Streit muss
+    außerdem ausgeschlossen sein, dass ein weiteres Gericht zuständig ist (`weiteresAusgeschlossen`, RS0046374). -/
+def streitLage (a b : Stand) (weiteresAusgeschlossen : Wertung) : StreitLage :=
   if a.rechtskraeftig && b.rechtskraeftig then
     match a.haltung, b.haltung with
-    | .verneint, .verneint => .negativ
+    | .verneint, .verneint => match weiteresAusgeschlossen with
+      | .ja => .negativ
+      | .nein => .keiner
+      | .offen => .offen
     | .bejaht, .bejaht => .positiv
     | _, _ => .keiner
   else .keiner
@@ -121,10 +128,14 @@ def bindungDesErsten (ersterBindet : Wertung) (widersprichtIhm : Bool) : Wertung
 /-- § 47 Abs 2: Antrag einer Partei, Anzeige eines beteiligten Gerichts oder der Rekurs gegen eine Zuständigkeitsentscheidung; jeder
     Anlass genügt.
     @key p47/abs2/satz1
-    @nicht-modelliert p47/abs2/satz2: Die mündliche Verhandlung entfällt und die Äußerungen sind im Ermessen; keine Rechtsfolge zu berechnen.
-    @nicht-modelliert p47/abs3: Die Mitteilung durch das bestimmte Gericht hat keine weitere Folge im Modell. -/
+    @nicht-modelliert p47/abs2/satz2: Die mündliche Verhandlung entfällt und die Äußerungen sind im Ermessen; keine Rechtsfolge zu berechnen. -/
 def anlassZurEntscheidung (antragEinerPartei anzeigeEinesGerichts rekursGegenZustaendigkeit : Bool) : Bool :=
   antragEinerPartei || anzeigeEinesGerichts || rekursGegenZustaendigkeit
+
+/-- § 47 Abs 3: Gegen die Entscheidung über den Streit gibt es kein Rechtsmittel. Die Mitteilung durch das bestimmte Gericht hat keine
+    weitere Folge im Modell.
+    @key p47/abs3 -/
+def rechtsmittelGegenStreitentscheidung : Bool := false
 
 /-- § 47 Abs 4: Zwischenverfügungen, solange nicht entschieden ist, und nur wenn nötig (RS0130467).
     @key p47/abs4 -/
@@ -159,9 +170,15 @@ theorem jn47_handelssachen :
 
 /-- Ohne beiderseitige Rechtskraft gibt es keinen Streit; einer bejaht, einer verneint ist keiner. -/
 theorem jn47_streit_braucht_rechtskraft :
-    streitLage ⟨.verneint, true⟩ ⟨.verneint, true⟩ = .negativ ∧ streitLage ⟨.bejaht, true⟩ ⟨.bejaht, true⟩ = .positiv ∧
-      streitLage ⟨.verneint, true⟩ ⟨.verneint, false⟩ = .keiner ∧ streitLage ⟨.bejaht, true⟩ ⟨.verneint, true⟩ = .keiner ∧
-      streitLage ⟨.nochNichtEntschieden, true⟩ ⟨.nochNichtEntschieden, true⟩ = .keiner := by decide
+    streitLage ⟨.verneint, true⟩ ⟨.verneint, true⟩ .ja = .negativ ∧ streitLage ⟨.bejaht, true⟩ ⟨.bejaht, true⟩ .nein = .positiv ∧
+      streitLage ⟨.verneint, true⟩ ⟨.verneint, false⟩ .ja = .keiner ∧ streitLage ⟨.bejaht, true⟩ ⟨.verneint, true⟩ .ja = .keiner ∧
+      streitLage ⟨.nochNichtEntschieden, true⟩ ⟨.nochNichtEntschieden, true⟩ .ja = .keiner := by decide
+
+/-- Beim verneinenden Streit muss ein weiteres zuständiges Gericht ausgeschlossen sein (RS0046374); beim bejahenden nicht. Gegen die
+    Entscheidung gibt es kein Rechtsmittel (Abs 3). -/
+theorem jn47_weiteres_gericht :
+    streitLage ⟨.verneint, true⟩ ⟨.verneint, true⟩ .nein = .keiner ∧ streitLage ⟨.verneint, true⟩ ⟨.verneint, true⟩ .offen = .offen ∧
+      streitLage ⟨.bejaht, true⟩ ⟨.bejaht, true⟩ .offen = .positiv ∧ rechtsmittelGegenStreitentscheidung = false := by decide
 
 /-- Gegen den bindenden ersten Beschluss wird nicht entschieden; Zwischenverfügungen nur vor der Entscheidung. -/
 theorem jn47_bindung_und_zwischenzeit :

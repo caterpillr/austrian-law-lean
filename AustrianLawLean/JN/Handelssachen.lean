@@ -40,7 +40,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 1. § 51 Abs 1 verlangt den Tatbestand und einen Streitwert über der Grenze; Abs 2 hat keine Wertgrenze.
 2. § 51 Abs 1 Z 1: drei Bedingungen zugleich (eingetragener Unternehmer als Beklagter, unternehmensbezogenes Geschäft auf dessen Seite,
    Streit aus dem Geschäft); für Z 4 genügt der Streit zwischen den Vertragsteilen (RS0133066).
-3. Die Ausnahme für Arbeitsrechtssachen steht bei Z 3, Z 6 und in Z 10 nur beim unlauteren Wettbewerb.
+3. § 53 geht als die engere Regel den §§ 51 und 52 vor. Die Eingabe zur Verletzung steht an Z 9, weil nur dort Erfindungen, Muster, Modelle
+   und Marken vorkommen.
+4. Die Ausnahme für Arbeitsrechtssachen steht bei Z 3, Z 6 und in Z 10 nur beim unlauteren Wettbewerb.
 
 ## Rechtsprechung
 
@@ -86,7 +88,7 @@ inductive Tatbestand where
   | z8
   | z8a
   | z8b
-  | z9 (andereVorschriftBesteht : Bool)
+  | z9 (andereVorschriftBesteht verletztSchutzrecht : Bool)
   | z10Wettbewerb (arbeitsrechtssache : Bool)
   | z10UrhGKSchGZinsRAeG
   | z11 (faelltUnter49Z5bis7 andereVorschriftBesteht : Bool)
@@ -115,7 +117,7 @@ def erfuellt : Tatbestand → Bool
   | .z5 => true
   | .z6 arbeit => !arbeit
   | .z7 | .z8 | .z8a | .z8b => true
-  | .z9 andere => !andere
+  | .z9 andere _ => !andere
   | .z10Wettbewerb arbeit => !arbeit
   | .z10UrhGKSchGZinsRAeG => true
   | .z11 miete andere => !miete && !andere
@@ -124,7 +126,7 @@ def erfuellt : Tatbestand → Bool
 /-- Gilt § 51 Abs 2: ohne Rücksicht auf den Wert?
     @key p51/abs2/satz1 -/
 def wertunabhaengig : Tatbestand → Bool
-  | .z9 _ | .z10Wettbewerb _ | .z10UrhGKSchGZinsRAeG | .z11 _ _ => true
+  | .z9 _ _ | .z10Wettbewerb _ | .z10UrhGKSchGZinsRAeG | .z11 _ _ => true
   | _ => false
 
 /-- Die Wertgrenze der §§ 51 und 52 in Cent nach dem Tag der Klage. Vor 2007 nicht gerechnet. -/
@@ -141,25 +143,11 @@ inductive Gericht52 where
   | handelsgericht
   | handelssenatDesLandesgerichts
   | bezirksgerichtFuerHandelssachen
+  /-- § 53 geht §§ 51 und 52 vor. -/
+  | handelsgerichtWienAusschliesslich
   | nichtNach51und52
   | offen
   deriving DecidableEq, Repr
-
-/-- §§ 51 und 52: Welches Gericht ist für die Handelssache zuständig? Abs 3: ohne selbständiges Handelsgericht der Handelssenat.
-    `wert` in Cent; `offen` heißt: Klage vor 2007.
-    @key p51/abs1/satz1
-    @key p51/abs3
-    @key p52/abs1
-    @key p52/abs2 -/
-def handelsgericht (t : Tatbestand) (klageAm : Datum) (wert : Nat) (ort : Ortslage) : Gericht52 :=
-  match grenze klageAm with
-  | none => .offen
-  | some g =>
-    if !erfuellt t then .nichtNach51und52
-    else if wertunabhaengig t || g < wert then
-      if ort.selbstaendigesHandelsgericht then .handelsgericht else .handelssenatDesLandesgerichts
-    else if ort.bezirksgerichtFuerHandelssachen then .bezirksgerichtFuerHandelssachen
-    else .nichtNach51und52
 
 inductive Gericht53 where
   | handelsgerichtWienAusschliesslich
@@ -178,6 +166,29 @@ def schutzrechtsgericht (klageAm : Datum) (verletztGewerblichesSchutzrecht : Boo
 def einstweiligeVerfuegungBeimHandelsgerichtWien (klageAm : Datum) (verletzt : Bool) : Bool :=
   schutzrechtsgericht klageAm verletzt == .handelsgerichtWienAusschliesslich
 
+/-- Fällt der Streit unter § 53: Verletzung eines gewerblichen Schutzrechts, Klage ab 2014? -/
+def vorParagraph53 (klageAm : Datum) : Tatbestand → Bool
+  | .z9 _ verletzt => schutzrechtsgericht klageAm verletzt == .handelsgerichtWienAusschliesslich
+  | _ => false
+
+/-- §§ 51 und 52: Welches Gericht ist für die Handelssache zuständig? Abs 3: ohne selbständiges Handelsgericht der Handelssenat.
+    Die Verletzung gewerblicher Schutzrechte geht ausschließlich an das Handelsgericht Wien (§ 53, Klage ab 2014) und geht den §§ 51 und 52
+    vor, auch wenn eine andere Vorschrift besteht. `wert` in Cent; `offen` heißt: Klage vor 2007.
+    @key p51/abs1/satz1
+    @key p51/abs3
+    @key p52/abs1
+    @key p52/abs2 -/
+def handelsgericht (t : Tatbestand) (klageAm : Datum) (wert : Nat) (ort : Ortslage) : Gericht52 :=
+  match grenze klageAm with
+  | none => .offen
+  | some g =>
+    if vorParagraph53 klageAm t then .handelsgerichtWienAusschliesslich
+    else if !erfuellt t then .nichtNach51und52
+    else if wertunabhaengig t || g < wert then
+      if ort.selbstaendigesHandelsgericht then .handelsgericht else .handelssenatDesLandesgerichts
+    else if ort.bezirksgerichtFuerHandelssachen then .bezirksgerichtFuerHandelssachen
+    else .nichtNach51und52
+
 /-! ## Sätze -/
 
 /-- Z 1 braucht alle drei Bedingungen; Z 4 nur den Streit zwischen den Vertragsteilen. -/
@@ -189,7 +200,7 @@ theorem jn51_unternehmen_beklagt :
 theorem jn51_ausnahmen :
     erfuellt (.z3 true) = false ∧ erfuellt (.z3 false) = true ∧ erfuellt (.z6 true) = false ∧
       erfuellt (.z10Wettbewerb true) = false ∧ erfuellt (.z10Wettbewerb false) = true ∧
-      erfuellt .z10UrhGKSchGZinsRAeG = true ∧ erfuellt (.z9 true) = false ∧ erfuellt (.z11 true false) = false ∧
+      erfuellt .z10UrhGKSchGZinsRAeG = true ∧ erfuellt (.z9 true false) = false ∧ erfuellt (.z11 true false) = false ∧
       erfuellt (.z11 false true) = false ∧ erfuellt (.z11 false false) = true ∧ erfuellt .keiner = false ∧
       erfuellt (.z2 true) = true ∧ erfuellt .z8b = true := by decide
 
@@ -216,8 +227,22 @@ theorem jn52_gleiche_grenze (wert : Nat) (h : wert ≤ AustrianLawLean.JN.Zustae
   have h' : wert ≤ 1500000 := h
   have g : grenze ⟨2026, 1, 1⟩ = some 1500000 := by decide
   constructor
-  · simp [handelsgericht, g, erfuellt, wertunabhaengig, Nat.not_lt.mpr h']
+  · simp [handelsgericht, g, vorParagraph53, erfuellt, wertunabhaengig, Nat.not_lt.mpr h']
   · simp [AustrianLawLean.JN.Zustaendigkeit.sachlichZustaendig, h]
+
+/-- § 53 geht §§ 51 und 52 vor: Ein verletztes gewerbliches Schutzrecht führt ab 2014 nach Wien, gleich welcher Wert, Ort und welche andere
+    Vorschrift. -/
+theorem jn53_vor_51 (andere : Bool) (wert : Nat) (ort : Ortslage) :
+    handelsgericht (.z9 andere true) ⟨2026, 1, 1⟩ wert ort = .handelsgerichtWienAusschliesslich := by
+  have g : grenze ⟨2026, 1, 1⟩ = some 1500000 := by decide
+  have s : schutzrechtsgericht ⟨2026, 1, 1⟩ true = .handelsgerichtWienAusschliesslich := by decide
+  simp [handelsgericht, g, vorParagraph53, s]
+
+/-- Vor 2014 bleibt es bei §§ 51 und 52; ohne Verletzung auch danach. -/
+theorem jn53_grenzen :
+    handelsgericht (.z9 false true) ⟨2013, 1, 1⟩ 1 ⟨true, true⟩ = .handelsgericht ∧
+      handelsgericht (.z9 false false) ⟨2026, 1, 1⟩ 1 ⟨true, true⟩ = .handelsgericht ∧
+      handelsgericht (.z9 false false) ⟨2026, 1, 1⟩ 1 ⟨false, false⟩ = .handelssenatDesLandesgerichts := by decide
 
 /-- § 53 gilt ab 2014, auch für die einstweilige Verfügung. -/
 theorem jn53_schutzrechte :

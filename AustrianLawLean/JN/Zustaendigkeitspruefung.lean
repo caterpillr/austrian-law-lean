@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.JN.Geltung
 
 /-!
 # Verfahrensart und Prüfung der Zuständigkeit (§§ 40a bis 43 JN)
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, JN (Gesetzesnummer `10001697`): § 40a (`NOR12020818`), § 41 (`NOR40119946`), § 42 (`NOR12039777`), § 43 (`NOR40057866`).
 
-§ 40a gilt seit 1. Mai 1983, § 41 seit 1. August 2010, § 42 seit 1. Jänner 1998, § 43 seit 1. Jänner 2005. Zu § 42 rechnet das Modul auch die Fassung bis 31. Dezember 1997 (`NOR12020820`): sie kennt die Ausnahme der Heilung nach § 104 nicht, und Abs 2 ist nicht auf Immunität beschränkt.
+§ 40a gilt seit 1. Mai 1983, § 41 seit 1. August 2010, § 42 seit 1. Jänner 1998, § 43 seit 1. Jänner 2005. Welche Fassung der §§ 42 und 43 gilt, bestimmt der Tag, an dem die Klage angebracht wurde (Art. XXXII Z 8 BGBl. I Nr. 140/1997, `NOR12160346`: nach dem 31. Dezember 1997 die neue). Zu § 42 rechnet das Modul auch die Fassung davor (`NOR12020820`): sie kennt die Ausnahme der Heilung nach § 104 nicht, und Abs 2 ist nicht auf Immunität beschränkt. Zu § 43 davor (`NOR12020821`): die Einrede ist die Einrede der Unzuständigkeit, und die fehlende inländische Gerichtsbarkeit gehört nicht zu § 43, sondern zu § 42.
 
 Zitate:
 * **§ 40a JN:**
@@ -61,7 +62,9 @@ Treffern die ersten dreißig gelesen. VwGH und VfGH: nicht abgefragt.
 
 ## Annahmen
 
-Ob eine Einrede rechtzeitig war, ob ein Mangel geheilt ist und ob eine Unzuständigkeit prorogabel ist, wird eingegeben.
+Ob eine Einrede rechtzeitig war, ob ein Mangel geheilt ist, ob eine Unzuständigkeit prorogabel ist und welches Gericht angerufen wurde
+(für § 43 Abs 3), wird eingegeben. Die Änderungen des § 43 zwischen 1998 und 2004 sind nicht gelesen; für Klagen ab 1998 rechnet das Modul
+den heutigen Text.
 
 ## Nicht modelliert
 
@@ -145,7 +148,8 @@ inductive Entzug where
   deriving DecidableEq, Repr
 
 structure Lage42 where
-  am : Datum
+  /-- Der Tag, an dem die Klage oder der Antrag angebracht wurde. -/
+  klageAm : Datum
   entzug : Entzug
   geheiltNach104 : Wertung
   wegenImmunitaet : Bool
@@ -160,15 +164,12 @@ inductive Ausspruch42 where
   | offen
   deriving DecidableEq, Repr
 
-/-- Tag, ab dem die heutige Fassung des § 42 gilt. -/
-def neueFassung42 : Datum := ⟨1998, 1, 1⟩
-
-/-- Wie die Heilung nach § 104 wirkt: nur beim Fehlen der inländischen Gerichtsbarkeit, und erst in der heutigen Fassung. -/
+/-- Wie die Heilung nach § 104 wirkt: nur beim Fehlen der inländischen Gerichtsbarkeit, und erst bei Klagen nach dem 31. Dezember 1997. -/
 def heilungNimmtAus (l : Lage42) : Wertung :=
-  if Datum.lt l.am neueFassung42 || l.entzug != .inlaendischeGerichtsbarkeit then .nein else l.geheiltNach104
+  if !JN.Geltung.angebrachtNachWgn1997 l.klageAm || l.entzug != .inlaendischeGerichtsbarkeit then .nein else l.geheiltNach104
 
 /-- § 42 Abs 1 bis 3. Während des Verfahrens spricht das angerufene Gericht (auch das höhere) aus; nach Rechtskraft nur noch der OGH
-    auf Antrag, seit 1998 nur bei Immunität. Eine bindende Entscheidung sperrt (RS0046234: gilt für alle Prozesshindernisse).
+    auf Antrag, bei Klagen ab 1998 nur bei Immunität. Eine bindende Entscheidung sperrt (RS0046234: gilt für alle Prozesshindernisse).
     @key p42/abs1/satz1
     @key p42/abs1/satz2
     @key p42/abs2
@@ -179,7 +180,7 @@ def ausspruch42 (l : Lage42) : Ausspruch42 :=
   | .offen => .offen
   | .nein =>
     if l.verfahrenRechtskraeftigBeendet then
-      if l.antragDerObersterVerwaltungsbehoerde && (l.wegenImmunitaet || Datum.lt l.am neueFassung42) then .nichtigDurchOGH else .keiner
+      if l.antragDerObersterVerwaltungsbehoerde && (l.wegenImmunitaet || !JN.Geltung.angebrachtNachWgn1997 l.klageAm) then .nichtigDurchOGH else .keiner
     else match heilungNimmtAus l with
       | .ja => .keiner
       | .nein => .unzustaendigUndNichtig
@@ -207,46 +208,6 @@ inductive Stadium where
   | bedingterZahlungsbefehl
   deriving DecidableEq, Repr
 
-structure Lage43 where
-  mangel : Mangel
-  stadium : Stadium
-  einredeRechtzeitig : Bool
-  geheilt : Wertung
-
-inductive Ausspruch43 where
-  | klageZurueckweisen
-  | unzustaendigErklaeren
-  | nichtsMehr
-  | offen
-  deriving DecidableEq, Repr
-
-/-- Sind Ladung, Beantwortungsauftrag oder Zahlungsbefehl schon ergangen? -/
-def schonAngelaufen (s : Stadium) : Bool := s != .vorLadung
-
-/-- § 43 Abs 1: Vor der Ladung weist das Gericht die Klage von Amts wegen zurück; danach nur auf rechtzeitige Einrede (Z 1) oder wenn
-    der Mangel nicht geheilt ist und entweder die inländische Gerichtsbarkeit fehlt oder keine Vereinbarung helfen kann (Z 2).
-    @key p43/abs1/satz1
-    @key p43/abs1/satz2
-    @key p43/abs1/satz3
-    @key p43/abs1/satz4
-    @key p43/abs1/z1
-    @key p43/abs1/z2 -/
-def ausspruch43 (l : Lage43) : Ausspruch43 :=
-  if !schonAngelaufen l.stadium then .klageZurueckweisen
-  else if l.einredeRechtzeitig && l.mangel != .inlaendischeGerichtsbarkeit then .unzustaendigErklaeren
-  else match l.mangel with
-    | .prorogabel => .nichtsMehr
-    | .inlaendischeGerichtsbarkeit | .unprorogabel => match l.geheilt with
-      | .nein => .unzustaendigErklaeren
-      | .ja => .nichtsMehr
-      | .offen => .offen
-
-/-- § 43 Abs 2: Der Ausspruch ergeht mit Beschluss.
-    @key p43/abs2 -/
-def formDesAusspruchs : Ausspruch43 → Option String
-  | .klageZurueckweisen | .unzustaendigErklaeren => some "Beschluss"
-  | .nichtsMehr | .offen => none
-
 /-- Die Gerichte, zwischen denen § 43 Abs 3 die Einrede der sachlichen Unzuständigkeit ausschließt. -/
 inductive Anrufung where
   | einzelrichterEinesGerichtshofs (andererGerichtshofZustaendig : Bool)
@@ -259,6 +220,55 @@ def sachlicheEinredeAusgeschlossen : Anrufung → Bool
   | .einzelrichterEinesGerichtshofs anderer => anderer
   | .bezirksgericht anderes => anderes
   | .sonst => false
+
+structure Lage43 where
+  mangel : Mangel
+  stadium : Stadium
+  einredeRechtzeitig : Bool
+  geheilt : Wertung
+  /-- Der Tag, an dem die Klage angebracht wurde. -/
+  klageAm : Datum
+  /-- Bei wem geklagt wurde, für den Ausschluss der Einrede nach Abs 3. -/
+  anrufung : Anrufung
+
+inductive Ausspruch43 where
+  | klageZurueckweisen
+  | unzustaendigErklaeren
+  | nichtsMehr
+  /-- Vor 1998 gehört die fehlende inländische Gerichtsbarkeit nicht zu § 43, sondern zu § 42. -/
+  | nachParagraph42
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Sind Ladung, Beantwortungsauftrag oder Zahlungsbefehl schon ergangen? -/
+def schonAngelaufen (s : Stadium) : Bool := s != .vorLadung
+
+/-- § 43 Abs 1 bis 3: Vor der Ladung weist das Gericht die Klage von Amts wegen zurück; danach nur auf rechtzeitige Einrede (Z 1), die
+    nicht nach Abs 3 ausgeschlossen ist, oder wenn der Mangel nicht geheilt ist und entweder die inländische Gerichtsbarkeit fehlt oder keine
+    Vereinbarung helfen kann (Z 2). Bei Klagen vor 1998 ist die fehlende inländische Gerichtsbarkeit nicht Sache des § 43.
+    @key p43/abs1/satz1
+    @key p43/abs1/satz2
+    @key p43/abs1/satz3
+    @key p43/abs1/satz4
+    @key p43/abs1/z1
+    @key p43/abs1/z2 -/
+def ausspruch43 (l : Lage43) : Ausspruch43 :=
+  if !JN.Geltung.angebrachtNachWgn1997 l.klageAm && l.mangel == .inlaendischeGerichtsbarkeit then .nachParagraph42
+  else if !schonAngelaufen l.stadium then .klageZurueckweisen
+  else if l.einredeRechtzeitig && l.mangel != .inlaendischeGerichtsbarkeit && !sachlicheEinredeAusgeschlossen l.anrufung then
+    .unzustaendigErklaeren
+  else match l.mangel with
+    | .prorogabel => .nichtsMehr
+    | .inlaendischeGerichtsbarkeit | .unprorogabel => match l.geheilt with
+      | .nein => .unzustaendigErklaeren
+      | .ja => .nichtsMehr
+      | .offen => .offen
+
+/-- § 43 Abs 2: Der Ausspruch ergeht mit Beschluss.
+    @key p43/abs2 -/
+def formDesAusspruchs : Ausspruch43 → Option String
+  | .klageZurueckweisen | .unzustaendigErklaeren => some "Beschluss"
+  | .nichtsMehr | .nachParagraph42 | .offen => none
 
 /-! ## Sätze -/
 
@@ -278,7 +288,7 @@ theorem jn41_grundlage :
       pruefungsgrundlage .exekution false true false = .eigeneUntersuchung ∧
       aufklaerungenForderbar .insolvenzeroeffnung = true ∧ aufklaerungenForderbar .streitig = false := by decide
 
-/-- Ein geheiltes Fehlen der inländischen Gerichtsbarkeit führt seit 1998 zu keinem Ausspruch; die Heilung hilft aber nicht beim
+/-- Ein geheiltes Fehlen der inländischen Gerichtsbarkeit führt bei Klagen ab 1998 zu keinem Ausspruch; die Heilung hilft aber nicht beim
     Rechtsweg. Vor Rechtskraft entscheidet allein der Zustand, nicht die Instanz. -/
 theorem jn42_nichtigkeit_in_jeder_lage :
     ausspruch42 ⟨⟨2026, 1, 1⟩, .inlaendischeGerichtsbarkeit, .ja, false, false, false, .nein⟩ = .keiner ∧
@@ -286,7 +296,7 @@ theorem jn42_nichtigkeit_in_jeder_lage :
       ausspruch42 ⟨⟨2026, 1, 1⟩, .ordentlicheGerichte, .ja, false, false, false, .nein⟩ = .unzustaendigUndNichtig ∧
       ausspruch42 ⟨⟨2026, 1, 1⟩, .inlaendischeGerichtsbarkeit, .offen, false, false, false, .nein⟩ = .offen := by decide
 
-/-- Nach Rechtskraft nur auf Antrag der obersten Verwaltungsbehörde, seit 1998 nur bei Immunität; eine bindende Entscheidung sperrt. -/
+/-- Nach Rechtskraft nur auf Antrag der obersten Verwaltungsbehörde, bei Klagen ab 1998 nur bei Immunität; eine bindende Entscheidung sperrt. -/
 theorem jn42_nach_rechtskraft :
     ausspruch42 ⟨⟨2026, 1, 1⟩, .ordentlicheGerichte, .nein, true, true, true, .nein⟩ = .nichtigDurchOGH ∧
       ausspruch42 ⟨⟨2026, 1, 1⟩, .ordentlicheGerichte, .nein, false, true, true, .nein⟩ = .keiner ∧
@@ -296,7 +306,7 @@ theorem jn42_nach_rechtskraft :
       ausspruch42 ⟨⟨2026, 1, 1⟩, .ordentlicheGerichte, .nein, false, false, false, .offen⟩ = .offen ∧
       abs4Anwendbar true false = true ∧ abs4Anwendbar true true = false ∧ abs4Anwendbar false false = false := by decide
 
-/-- Die heutige Fassung gilt ab dem 1. Jänner 1998, am Tag davor die alte. -/
+/-- Die heutige Fassung gilt für Klagen ab dem 1. Jänner 1998, für Klagen vom Tag davor die alte. -/
 theorem jn42_stichtag :
     ausspruch42 ⟨⟨1998, 1, 1⟩, .inlaendischeGerichtsbarkeit, .ja, false, false, false, .nein⟩ = .keiner ∧
       ausspruch42 ⟨⟨1998, 1, 1⟩, .ordentlicheGerichte, .nein, false, true, true, .nein⟩ = .keiner ∧
@@ -304,20 +314,35 @@ theorem jn42_stichtag :
 
 /-- Vor der Ladung wird zurückgewiesen; danach braucht eine prorogable Unzuständigkeit die rechtzeitige Einrede. -/
 theorem jn43_nach_ladung_nur_einrede :
-    ausspruch43 ⟨.prorogabel, .vorLadung, false, .nein⟩ = .klageZurueckweisen ∧
-      ausspruch43 ⟨.prorogabel, .tagsatzungBestimmt, false, .nein⟩ = .nichtsMehr ∧
-      ausspruch43 ⟨.prorogabel, .beantwortungAufgetragen, true, .nein⟩ = .unzustaendigErklaeren ∧
-      ausspruch43 ⟨.prorogabel, .bedingterZahlungsbefehl, false, .nein⟩ = .nichtsMehr := by decide
+    ausspruch43 ⟨.prorogabel, .vorLadung, false, .nein, ⟨2026, 1, 1⟩, .sonst⟩ = .klageZurueckweisen ∧
+      ausspruch43 ⟨.prorogabel, .tagsatzungBestimmt, false, .nein, ⟨2026, 1, 1⟩, .sonst⟩ = .nichtsMehr ∧
+      ausspruch43 ⟨.prorogabel, .beantwortungAufgetragen, true, .nein, ⟨2026, 1, 1⟩, .sonst⟩ = .unzustaendigErklaeren ∧
+      ausspruch43 ⟨.prorogabel, .bedingterZahlungsbefehl, false, .nein, ⟨2026, 1, 1⟩, .sonst⟩ = .nichtsMehr := by decide
 
 /-- Unprorogabel und fehlende Gerichtsbarkeit: ungeheilt noch nachher, geheilt nicht; die Einrede allein hilft bei der
     Gerichtsbarkeit nicht (Z 1 nennt nur sachliche und örtliche Zuständigkeit). -/
 theorem jn43_heilung :
-    ausspruch43 ⟨.unprorogabel, .tagsatzungBestimmt, false, .nein⟩ = .unzustaendigErklaeren ∧
-      ausspruch43 ⟨.unprorogabel, .tagsatzungBestimmt, false, .ja⟩ = .nichtsMehr ∧
-      ausspruch43 ⟨.unprorogabel, .tagsatzungBestimmt, false, .offen⟩ = .offen ∧
-      ausspruch43 ⟨.inlaendischeGerichtsbarkeit, .tagsatzungBestimmt, true, .ja⟩ = .nichtsMehr ∧
-      ausspruch43 ⟨.inlaendischeGerichtsbarkeit, .tagsatzungBestimmt, false, .nein⟩ = .unzustaendigErklaeren ∧
+    ausspruch43 ⟨.unprorogabel, .tagsatzungBestimmt, false, .nein, ⟨2026, 1, 1⟩, .sonst⟩ = .unzustaendigErklaeren ∧
+      ausspruch43 ⟨.unprorogabel, .tagsatzungBestimmt, false, .ja, ⟨2026, 1, 1⟩, .sonst⟩ = .nichtsMehr ∧
+      ausspruch43 ⟨.unprorogabel, .tagsatzungBestimmt, false, .offen, ⟨2026, 1, 1⟩, .sonst⟩ = .offen ∧
+      ausspruch43 ⟨.inlaendischeGerichtsbarkeit, .tagsatzungBestimmt, true, .ja, ⟨2026, 1, 1⟩, .sonst⟩ = .nichtsMehr ∧
+      ausspruch43 ⟨.inlaendischeGerichtsbarkeit, .tagsatzungBestimmt, false, .nein, ⟨2026, 1, 1⟩, .sonst⟩ = .unzustaendigErklaeren ∧
       formDesAusspruchs .klageZurueckweisen = some "Beschluss" ∧ formDesAusspruchs .nichtsMehr = none := by decide
+
+/-- Abs 3 sperrt die Einrede der sachlichen Unzuständigkeit, wenn nur ein anderes gleiches Gericht zuständig wäre. -/
+theorem jn43_abs3_sperrt_einrede :
+    ausspruch43 ⟨.prorogabel, .tagsatzungBestimmt, true, .nein, ⟨2026, 1, 1⟩, .bezirksgericht true⟩ = .nichtsMehr ∧
+      ausspruch43 ⟨.prorogabel, .tagsatzungBestimmt, true, .nein, ⟨2026, 1, 1⟩, .einzelrichterEinesGerichtshofs true⟩ = .nichtsMehr ∧
+      ausspruch43 ⟨.prorogabel, .tagsatzungBestimmt, true, .nein, ⟨2026, 1, 1⟩, .bezirksgericht false⟩ = .unzustaendigErklaeren := by
+  decide
+
+/-- Bei Klagen vor 1998 führt die fehlende inländische Gerichtsbarkeit zu § 42, in jedem Stadium; ab 1998 nicht. -/
+theorem jn43_alte_fassung_gerichtsbarkeit :
+    ausspruch43 ⟨.inlaendischeGerichtsbarkeit, .vorLadung, false, .nein, ⟨1997, 12, 31⟩, .sonst⟩ = .nachParagraph42 ∧
+      ausspruch43 ⟨.inlaendischeGerichtsbarkeit, .tagsatzungBestimmt, false, .nein, ⟨1997, 12, 31⟩, .sonst⟩ = .nachParagraph42 ∧
+      ausspruch43 ⟨.inlaendischeGerichtsbarkeit, .vorLadung, false, .nein, ⟨1998, 1, 1⟩, .sonst⟩ = .klageZurueckweisen ∧
+      ausspruch43 ⟨.prorogabel, .tagsatzungBestimmt, true, .nein, ⟨1997, 12, 31⟩, .sonst⟩ = .unzustaendigErklaeren ∧
+      formDesAusspruchs .nachParagraph42 = none := by decide
 
 /-- Beim Einzelrichter des Gerichtshofs und beim Bezirksgericht hilft die Einrede nicht, wenn nur ein anderes gleiches Gericht
     sachlich zuständig wäre. -/

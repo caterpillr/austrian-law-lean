@@ -88,15 +88,15 @@ inductive Organ34 where
 def einzelhandlungZulaessig (gesetzlichBestimmt durchGeschaeftsordnungBezeichnet : Wertung) : Wertung :=
   Wertung.oder gesetzlichBestimmt durchGeschaeftsordnungBezeichnet
 
-/-- § 34 Abs 2: Wer darf an ein Mitglied übertragen? Der Senat, soweit nichts anderes angeordnet ist; der Vorsitzende nur mit
-    Ermächtigung.
+/-- § 34 Abs 2: Wer darf an ein Mitglied übertragen? Der Senat, soweit nichts anderes angeordnet ist; der Vorsitzende mit Ermächtigung.
+    Eine andere Anordnung kann auch etwas anderes als eine Befugnis des Vorsitzenden enthalten, daher ist er dann offen.
     @key p34/abs2 -/
 def uebertragungsbefugt (organ : Organ34) (vorsitzenderErmaechtigt andereAnordnung : Wertung) : Wertung :=
   match organ with
   | .senat => match andereAnordnung with
     | .nein => .ja
     | _ => .offen
-  | .vorsitzender => Wertung.oder vorsitzenderErmaechtigt andereAnordnung
+  | .vorsitzender => Wertung.oder vorsitzenderErmaechtigt (Wertung.und andereAnordnung .offen)
 
 /-- § 35 Abs 1: Im Verfahren vor Gerichtshöfen sind richterliche Amtshandlungen außerhalb von Verhandlung und Sitzung, für die kein
     Rechtshilfeersuchen nötig wäre, einem beauftragten Richter zu übertragen.
@@ -140,7 +140,7 @@ theorem jn34_uebertragung_durch_senat :
     einzelhandlungZulaessig .nein .nein = .nein ∧ einzelhandlungZulaessig .ja .nein = .ja ∧
       einzelhandlungZulaessig .nein .ja = .ja ∧ uebertragungsbefugt .senat .nein .nein = .ja ∧
       uebertragungsbefugt .senat .nein .ja = .offen ∧ uebertragungsbefugt .vorsitzender .nein .nein = .nein ∧
-      uebertragungsbefugt .vorsitzender .ja .nein = .ja ∧ uebertragungsbefugt .vorsitzender .nein .ja = .ja := by decide
+      uebertragungsbefugt .vorsitzender .ja .nein = .ja ∧ uebertragungsbefugt .vorsitzender .nein .ja = .offen := by decide
 
 /-- Der beauftragte Richter kommt nur beim Gerichtshof und ohne Rechtshilfebedarf zum Zug. -/
 theorem jn35_beauftragter :

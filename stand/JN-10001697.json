@@ -774,7 +774,8 @@
         "AustrianLawLean/JN/Streitwert.lean"
       ],
       "historisch": [
-        "NOR40021753"
+        "NOR40021753",
+        "NOR12020834"
       ]
     },
     {
@@ -943,6 +944,9 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/JN/Zustaendigkeitspruefung.lean"
+      ],
+      "historisch": [
+        "NOR12020821"
       ]
     },
     {
@@ -995,6 +999,21 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/JN/Streitwert.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "Art.",
+      "nummer": "32",
+      "dokumentnummer": "NOR12160346",
+      "hash": "sha256:52a8b0eaa89c160d6df3e4b980aa110e980793f23188276d9c40cc27df2875c9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Geltung.lean",
+        "AustrianLawLean/JN/Zustaendigkeitsdauer.lean",
+        "AustrianLawLean/JN/Zustaendigkeitspruefung.lean"
       ]
     }
   ],

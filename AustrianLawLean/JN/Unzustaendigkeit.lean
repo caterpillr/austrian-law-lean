@@ -89,10 +89,11 @@ def folge44 (bereich : Bereich) (beiAntragstellungZustaendig : Bool) (anderesGer
     | .offen => .offen
     | .ja => if bestimmbar then .unzustaendigUndUeberweisen else .unzustaendigOhneUeberweisung
 
-/-- § 44 Abs 3: Sicherungsverfügungen bis zur Rechtskraft, wenn ohne Überweisung ausgesprochen wurde.
+/-- § 44 Abs 3: Verfügungen bis zur Rechtskraft, wenn ohne Überweisung ausgesprochen wurde und sie zur Wahrung öffentlicher Interessen oder
+    zur Sicherung der Parteien oder des Zweckes des Verfahrens nötig sind (`noetig`).
     @key p44/abs3 -/
-def vorlaeufigeVerfuegungenZulaessig (folge : Folge44) (rechtskraeftig : Bool) : Bool :=
-  folge == .unzustaendigOhneUeberweisung && !rechtskraeftig
+def vorlaeufigeVerfuegungenZulaessig (folge : Folge44) (rechtskraeftig noetig : Bool) : Bool :=
+  folge == .unzustaendigOhneUeberweisung && !rechtskraeftig && noetig
 
 /-! ## § 45: Anfechtbarkeit -/
 
@@ -119,7 +120,9 @@ def anfechtung45 (art : Zustaendigkeitsart) (nachStreitanhaengigkeit bejaht sitz
 /-- Weshalb das erste Gericht sich für unzuständig erklärt hat. -/
 inductive Grund46 where
   | wertDesStreitgegenstands
-  | handelssache
+  /-- Abs 3: Verweisung vom Handels- an die allgemeine Gerichtsbarkeit oder Unzuständigkeit dieser wegen § 51. `zurAnderenGerichtsbarkeit`
+      sagt, ob das später angerufene Gericht zur anderen Gerichtsbarkeit gehört. -/
+  | handelssache (zurAnderenGerichtsbarkeit : Bool)
   | sonstSachlich
   | oertlich
   deriving DecidableEq, Repr
@@ -137,7 +140,8 @@ inductive Spaeter where
   deriving DecidableEq, Repr
 
 /-- § 46: Ist das später angerufene Gericht gebunden? Nach Rechtskraft jedes Gericht (Abs 1); vor der Rechtskraft der Gerichtshof bei
-    der Wertentscheidung des Bezirksgerichts (Abs 2) und entsprechend bei Handelssachen (Abs 3). `none`: § 46 regelt es nicht.
+    der Wertentscheidung des Bezirksgerichts (Abs 2) und entsprechend beim Wechsel zwischen Handels- und allgemeiner Gerichtsbarkeit
+    (Abs 3). `none`: § 46 regelt es nicht.
     @key p46/abs1
     @key p46/abs2
     @key p46/abs3 -/
@@ -146,8 +150,8 @@ def bindet (e : Entscheidung) (spaeter : Spaeter) : Option Bool :=
   else if e.inHoehererInstanzRechtskraeftigAbgeaendert then some false
   else if e.rechtskraeftig then some true
   else if e.grund == .wertDesStreitgegenstands && e.vonBezirksgericht && spaeter == .gerichtshofErsterInstanz then some true
-  else if e.grund == .handelssache then some true
-  else some false
+  else if e.grund == .handelssache true then some true
+  else none
 
 /-! ## Sätze -/
 
@@ -158,11 +162,12 @@ theorem jn44_ueberweisung :
       folge44 .streitig false .ja true = .nichtNach44 ∧ folge44 .nichtstreitig false .nein true = .keine ∧
       folge44 .nichtstreitig false .offen true = .offen := by decide
 
-/-- Vorläufige Verfügungen nur ohne Überweisung und vor der Rechtskraft. -/
+/-- Vorläufige Verfügungen nur ohne Überweisung, vor der Rechtskraft und wenn nötig. -/
 theorem jn44_vorlaeufig :
-    vorlaeufigeVerfuegungenZulaessig .unzustaendigOhneUeberweisung false = true ∧
-      vorlaeufigeVerfuegungenZulaessig .unzustaendigOhneUeberweisung true = false ∧
-      vorlaeufigeVerfuegungenZulaessig .unzustaendigUndUeberweisen false = false := by decide
+    vorlaeufigeVerfuegungenZulaessig .unzustaendigOhneUeberweisung false true = true ∧
+      vorlaeufigeVerfuegungenZulaessig .unzustaendigOhneUeberweisung false false = false ∧
+      vorlaeufigeVerfuegungenZulaessig .unzustaendigOhneUeberweisung true true = false ∧
+      vorlaeufigeVerfuegungenZulaessig .unzustaendigUndUeberweisen false true = false := by decide
 
 /-- Die Bejahung ist nach Streitanhängigkeit unanfechtbar, die Verneinung nur innerhalb derselben Gemeinde. -/
 theorem jn45_anfechtbarkeit :
@@ -170,14 +175,16 @@ theorem jn45_anfechtbarkeit :
       anfechtung45 .sachlich true false false = .nichtAusgeschlossen ∧ anfechtung45 .sachlich false true true = .nichtNach45 ∧
       anfechtung45 .oertlich true true true = .nichtNach45 := by decide
 
-/-- Rechtskräftig bindet jeden; vor der Rechtskraft den Gerichtshof bei der Wertentscheidung des Bezirksgerichts. -/
+/-- Rechtskräftig bindet jeden; vor der Rechtskraft den Gerichtshof bei der Wertentscheidung des Bezirksgerichts und das Gericht der
+    anderen Gerichtsbarkeit bei Handelssachen; sonst regelt § 46 nichts. -/
 theorem jn46_bindung :
     bindet ⟨.sonstSachlich, false, true, false⟩ .anderesGericht = some true ∧
       bindet ⟨.wertDesStreitgegenstands, true, false, false⟩ .gerichtshofErsterInstanz = some true ∧
-      bindet ⟨.wertDesStreitgegenstands, true, false, false⟩ .anderesGericht = some false ∧
-      bindet ⟨.wertDesStreitgegenstands, false, false, false⟩ .gerichtshofErsterInstanz = some false ∧
-      bindet ⟨.handelssache, false, false, false⟩ .anderesGericht = some true ∧
-      bindet ⟨.sonstSachlich, true, false, false⟩ .gerichtshofErsterInstanz = some false ∧
+      bindet ⟨.wertDesStreitgegenstands, true, false, false⟩ .anderesGericht = none ∧
+      bindet ⟨.wertDesStreitgegenstands, false, false, false⟩ .gerichtshofErsterInstanz = none ∧
+      bindet ⟨.handelssache true, false, false, false⟩ .anderesGericht = some true ∧
+      bindet ⟨.handelssache false, false, false, false⟩ .anderesGericht = none ∧
+      bindet ⟨.sonstSachlich, true, false, false⟩ .gerichtshofErsterInstanz = none ∧
       bindet ⟨.wertDesStreitgegenstands, true, false, true⟩ .gerichtshofErsterInstanz = some false ∧
       bindet ⟨.oertlich, false, true, false⟩ .anderesGericht = none := by decide
 

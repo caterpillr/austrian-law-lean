@@ -147,3 +147,46 @@ Nicht gemacht.
 ## Nicht geprüft
 
 Bauen, Gate, Mutation, Webseiten-Links; Entscheidungstexte; VwGH und VfGH; nicht zitierte Rechtsprechung; Materialien; Übergang zu BGBl. I Nr. 98/2001, 58/2010 und 50/2025; § 240 ZPO; GitHub-Issues.
+
+## Erledigung
+
+Jeden Befund am Normtext oder am Rechtssatz geprüft. Alle 24 tragen; bei 19 bleibt eine Gegenlesart offen (siehe unten).
+
+| Nr | Erledigung |
+|---|---|
+| 1 | `JN.Geltung.angebrachtNachWgn1997` (Art. XXXII Z 8, `NOR12160346`) als gemeinsame Weiche; `Lage42.klageAm` statt `am`. |
+| 2 | `verbandsklageUntergrenze` rechnet 1. 8. 1989 bis 2001 mit 60 000 Schilling (`NOR12020834`, Beginn nach Art 41 Z 7 lit a BGBl. Nr. 343/1989), Beträge als `JN.Besetzung.Betrag`; davor und in falscher Währung `none`. |
+| 3 | `abzulehnen` nimmt die Bestimmbarkeit; Abs 4 geht vor (`jn37_weiterleitung_vor_ablehnung`). |
+| 4 | `zuUebertragen` mit ‚Beweisaufnahme‘ und den beiden Gründen des Abs 3 (`jn36_beweisaufnahme_vorrang`). Ordnet eine besondere Vorschrift die Übertragung an, ohne dass ein Grund des Abs 3 vorliegt: offen. |
+| 5 | Eine andere Anordnung macht den Vorsitzenden nur noch ‚offen‘, nicht ‚ja‘. |
+| 6 | `handelsgericht` lässt § 53 vorgehen (`vorParagraph53`, `jn53_vor_51`); die Eingabe zur Verletzung steht an Z 9. |
+| 7 | Eine Eingabezeile je Anspruch mit Kennung; nur der gleiche solidarische Anspruch zählt einmal. Unabhängigkeit von der Reihenfolge: `jn55_werte_reihenfolge`. |
+| 8 | Frage nennt zuerst § 230a ZPO mit der Frist (im Beweis über `ZPO.Klage226`), dann § 261 Abs 6 und das Stadium. |
+| 9 | Fehlerseite: sechster und siebter Satz nach dem Wortlaut. |
+| 10 | `dauer` verzweigt nur nach dem Klagetag; der Tag der Änderung ist gestrichen. |
+| 11 | `ausspruch43` führt Klagetag und Anrufung (Abs 3); vor 1998 gehört die fehlende inländische Gerichtsbarkeit zu § 42 (`nachParagraph42`). |
+| 12 | `streitLage` verlangt beim verneinenden Streit, dass ein weiteres Gericht ausgeschlossen ist; Rechtssatz wörtlich im Kopf. |
+| 13 | `rechtsmittelGegenStreitentscheidung` (§ 47 Abs 3). |
+| 14 | ‚vermögensrechtlich‘ als Eingabe bei `wertOhneGeldbetrag` und `wertInteresse`. |
+| 15 | `streitgericht` liefert auch vor dem 25. 5. 2018 das Gericht, gekennzeichnet als Rechtsprechung (RS0046197). |
+| 16 | `andererSitz` in `Antrag31` und `Lage31a`. |
+| 17 | ‚nötig‘ als Eingabe bei § 44 Abs 3. |
+| 18 | `bindet` gibt für nicht Geregeltes `none`; bei Handelssachen nur beim Wechsel der Gerichtsbarkeit. |
+| 19 | Zwanzigfaches bei immerwährendem Unterhalt, als Lesart mit Beispiel (`jn58_immerwaehrend`). |
+| 20 | `wertPfand` mit `Option Nat`; ohne Pfandgegenstand die Forderung. |
+| 21 | Spannung auf Schutzmaßnahmen für Minderjährige eingeengt. |
+| 22 | `p37/abs1` an `pflichtZurRechtshilfe`, `p39/abs1/satz1` an `vorgehen`, Satz 2 an `vonAmtsWegenZuTreffen`. |
+| 23 | Frage neu gefasst: § 31 steht ohne Einigung immer offen. |
+| 24 | Paketbericht und Fehlerseite um Übergangsrecht WGN 1997 und ZVN 2002 (BGBl. I Nr. 76/2002, Art. XI Abs 2, selbst gelesen) ergänzt. |
+
+**Offen.** Befund 19: RS0046544 sagt ‚immer mit dem Dreifachen‘; das Modell folgt für die immerwährende Dauer dem Wortlaut, bei
+bestimmter Dauer bleibt es wie bisher offen. Die Änderungen des § 43 zwischen 1998 und 2004 und eine Übergangsbestimmung zum Beginn des
+§ 55 Abs 4 nach 2001 sind nicht gelesen.
+
+**Geänderte veröffentlichte Ergebnisse:** keine (die neun Module und drei Fragen sind nur auf diesem Zweig; `JN.Geltung` ist nur ergänzt).
+
+**Geänderte Signaturen:** `dauer`, `Lage42`, `Lage43`, `Ausspruch43`, `zuUebertragen`, `abzulehnen`, `streitgericht`, `Antrag31`,
+`Lage31a`, `vorlaeufigeVerfuegungenZulaessig`, `Grund46.handelssache`, `streitLage`, `StreitLage`, `Tatbestand.z9`, `Gericht52`,
+`werte`, `verbandsklageUntergrenze`, `wertOhneGeldbetrag`, `wertInteresse`, `wertPfand`.
+
+**Mutation:** 280 Mutanten, 239 gültig, 233 getötet, 6 überlebt (Argumente symmetrischer Verknüpfungen), 41 ungültig.

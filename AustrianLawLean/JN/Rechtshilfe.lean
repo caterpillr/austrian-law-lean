@@ -64,6 +64,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 3. § 39 Abs 3 in der Zeit von 2004 bis 24. Juli 2025 verweist auf Art 12 der Verordnung (EG) 1206/2001 (`NOR40046887`), heute auf
    Art 14 der Verordnung (EU) 1783/2020.
 
+4. § 36 Abs 3 geht als die engere Regel dem Abs 1 vor: Für Beweisaufnahmen genügen Erleichterung und Kostenvermeidung nicht. Ob eine
+   besondere Vorschrift, die die Übertragung anordnet, den Abs 3 verdrängt, ist offen.
+5. § 37 Abs 4 geht dem Abs 3 vor: Ein unzuständiges Gericht, das das zuständige bestimmen kann, leitet weiter und lehnt nicht ab.
+6. § 37 Abs 6 vor dem 25. Mai 2018: Die Zuständigkeit des übergeordneten Gerichts folgt aus der Rechtsprechung (RS0046197).
+
 ## Rechtsprechung
 
 Abfragen ‚JN §36‘ (2), ‚JN §37‘ (18), ‚JN §37a‘ (0), ‚JN §38‘ (3), ‚JN §39‘ (1), ‚JN §39a‘ (0), ‚JN §40‘ (4 Treffer), Justiz mit
@@ -97,13 +102,6 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.JN.Zustaendigkeitsstreit (Knoten gemeinsamesHoeheres)
 
-/-- § 36 Abs 1 Satz 1: Hat der Gerichtshof eine eigene Amtshandlung einem Bezirksgericht seines Sprengels zu übertragen?
-    @key p36/abs1/satz1
-    @nicht-modelliert p36/abs2/satz1: Wie das Ersuchen gestellt wird, hat keine weitere Folge im Modell.
-    @nicht-modelliert p36/abs2/satz2: Der Inhalt der Staatsverträge und Verordnungen ist nicht gelesen. -/
-def zuUebertragen (angeordnetDurchGesetz erleichtertBehandlung vermeidetKosten : Wertung) : Wertung :=
-  Wertung.oder angeordnetDurchGesetz (Wertung.oder erleichtertBehandlung vermeidetKosten)
-
 /-- § 36 Abs 1 Satz 2: Braucht es Rechtshilfe? Ja, wenn die Handlung außerhalb des eigenen Sprengels vorzunehmen ist.
     @key p36/abs1/satz2 -/
 def rechtshilfeNoetig (eigenerSprengel handlungsSprengel : Nat) : Bool := eigenerSprengel != handlungsSprengel
@@ -114,6 +112,20 @@ def rechtshilfeNoetig (eigenerSprengel handlungsSprengel : Nat) : Bool := eigene
 def beweisersuchenZulaessig (unuebersteiglicheHindernisse unverhaeltnismaessigeKosten : Wertung) : Wertung :=
   Wertung.oder unuebersteiglicheHindernisse unverhaeltnismaessigeKosten
 
+/-- § 36 Abs 1 Satz 1 und Abs 3: Hat der Gerichtshof eine eigene Amtshandlung einem Bezirksgericht seines Sprengels zu übertragen?
+    Geht es um eine Beweisaufnahme, geht Abs 3 vor: Erleichterung oder Kostenvermeidung genügen dann nicht. Ordnet eine besondere Vorschrift
+    die Übertragung an und liegt kein Grund des Abs 3 vor, ist das Verhältnis offen.
+    @key p36/abs1/satz1
+    @nicht-modelliert p36/abs2/satz1: Wie das Ersuchen gestellt wird, hat keine weitere Folge im Modell.
+    @nicht-modelliert p36/abs2/satz2: Der Inhalt der Staatsverträge und Verordnungen ist nicht gelesen. -/
+def zuUebertragen (beweisaufnahme : Bool) (angeordnetDurchGesetz erleichtertBehandlung vermeidetKosten
+    unuebersteiglicheHindernisse unverhaeltnismaessigeKosten : Wertung) : Wertung :=
+  let abs1 := Wertung.oder angeordnetDurchGesetz (Wertung.oder erleichtertBehandlung vermeidetKosten)
+  if beweisaufnahme then
+    Wertung.und (Wertung.oder (beweisersuchenZulaessig unuebersteiglicheHindernisse unverhaeltnismaessigeKosten)
+      (Wertung.und angeordnetDurchGesetz .offen)) abs1
+  else abs1
+
 /-- Wer ersucht wird. -/
 inductive Adressat where
   | bezirksgerichtDesVollzugsortes
@@ -122,7 +134,6 @@ inductive Adressat where
   deriving DecidableEq, Repr
 
 /-- § 37 Abs 2: An welches Gericht geht das Ersuchen im Inland?
-    @key p37/abs1
     @key p37/abs2/satz1
     @key p37/abs2/satz2 -/
 def adressat (andersBestimmt nurBeiBestimmtemGericht : Bool) : Adressat :=
@@ -144,16 +155,24 @@ def weitererAblehnungsgrund : Einwand → Bool
   | .unzulaessigerRechtsweg | .unerlaubt | .unbestimmt | .offenbareNichtigkeit => true
   | .zweckmaessigkeit | .prozessualeRichtigkeit => false
 
-/-- § 37 Abs 3: Ist das Ersuchen abzulehnen? Bei örtlicher Unzuständigkeit; daneben die Gründe der Rechtsprechung.
-    @key p37/abs3 -/
-def abzulehnen (oertlichUnzustaendig : Bool) (einwand : Option Einwand) : Bool :=
-  oertlichUnzustaendig || (einwand.map weitererAblehnungsgrund).getD false
-
 /-- § 37 Abs 4 und 5: Ein unzuständiges Gericht leitet weiter, wenn es das zuständige bestimmen kann; bei mehreren Bezirksgerichten in
     einer Gemeinde wählt das ersuchende Gericht.
     @key p37/abs4/satz1
     @key p37/abs4/satz2 -/
 def weiterzuleiten (unzustaendig zustaendigesBestimmbar : Bool) : Bool := unzustaendig && zustaendigesBestimmbar
+
+/-- § 37 Abs 3 und 4: Ist das Ersuchen abzulehnen? Bei örtlicher Unzuständigkeit, wenn das zuständige Gericht nicht bestimmbar ist; sonst
+    geht die Weiterleitung nach Abs 4 vor. Daneben die Gründe der Rechtsprechung.
+    @key p37/abs3 -/
+def abzulehnen (oertlichUnzustaendig zustaendigesBestimmbar : Bool) (einwand : Option Einwand) : Bool :=
+  if weiterzuleiten oertlichUnzustaendig zustaendigesBestimmbar then false
+  else oertlichUnzustaendig || (einwand.map weitererAblehnungsgrund).getD false
+
+/-- § 37 Abs 1: Die Gerichte im Geltungsgebiet leisten einander Rechtshilfe, soweit das Ersuchen nicht abzulehnen ist. Für andere
+    Gerichte sagt Abs 1 nichts (`none`).
+    @key p37/abs1 -/
+def pflichtZurRechtshilfe (beideImGeltungsgebiet ablehnbar : Bool) : Option Bool :=
+  if beideImGeltungsgebiet then some (!ablehnbar) else none
 
 /-- @key p37/abs5 -/
 def bezirksgerichtBeiMehreren (zustaendige : List Nat) (auswahlDesErsuchenden : Nat) : Option Nat :=
@@ -173,10 +192,19 @@ def datenschutz2018 : Datum := ⟨2018, 5, 25⟩
 def anrufungsberechtigt (ersuchtAm : Datum) (seite : Seite) : Option Bool :=
   if Datum.lt ersuchtAm datenschutz2018 then none else some (seite == .ersuchend)
 
-/-- § 37 Abs 6: Das beiden übergeordnete Gericht entscheidet; dieselbe Rangfolge wie bei § 47.
+/-- Woraus die Zuständigkeit des übergeordneten Gerichts folgt. -/
+inductive Streitgrundlage where
+  /-- § 37 Abs 6, Ersuchen ab dem 25. Mai 2018. -/
+  | gesetz
+  /-- Vor dem 25. Mai 2018 die Rechtsprechung (RS0046197, analog § 47 Abs 1). -/
+  | analogieRechtsprechung
+  deriving DecidableEq, Repr
+
+/-- § 37 Abs 6: Das beiden übergeordnete Gericht entscheidet; dieselbe Rangfolge wie bei § 47. Vor dem 25. Mai 2018 folgt das aus der
+    Rechtsprechung (RS0046197), seither aus dem Gesetz.
     @key p37/abs6 -/
-def streitgericht (ersuchtAm : Datum) (a b : AustrianLawLean.JN.Zustaendigkeitsstreit.Ort) : Option Knoten :=
-  if Datum.lt ersuchtAm datenschutz2018 then none else gemeinsamesHoeheres a b
+def streitgericht (ersuchtAm : Datum) (a b : AustrianLawLean.JN.Zustaendigkeitsstreit.Ort) : Option (Streitgrundlage × Knoten) :=
+  (gemeinsamesHoeheres a b).map fun k => (if Datum.lt ersuchtAm datenschutz2018 then .analogieRechtsprechung else .gesetz, k)
 
 /-- § 37a Satz 1: Muss das Gericht Akten an eine Verwaltungsbehörde übermitteln? Vor dem 25. Mai 2018 keine Regel.
     @key p37a/t1/satz1
@@ -205,13 +233,23 @@ def auslaendischesErsuchen (andereAnordnung gerichtenEntzogen verboten : Bool) :
 def anBehoerdeLeiten (gerichtenEntzogen behoerdeZustaendig : Bool) : Bool := gerichtenEntzogen && behoerdeZustaendig
 
 /-- § 39 Abs 2: Abweichen vom inländischen Recht nur bei ausdrücklichem Ersuchen um einen bestimmten, nicht verbotenen Vorgang.
-    @key p39/abs1/satz1
-    @key p39/abs1/satz2
     @key p39/abs2 -/
 def abweichungGestattet (ausdruecklichErsucht bestimmterVorgang verbotenNachInland : Bool) : Bool :=
   ausdruecklichErsucht && bestimmterVorgang && !verbotenNachInland
 
-/-- § 39 Abs 1 Satz 2: Was zur Erfüllung nötig und zulässig ist, trifft das ersuchte Gericht von Amts wegen. -/
+/-- Nach welchem Recht die Rechtshilfe gewährt wird. -/
+inductive Vorgehen where
+  | nachInlandsrecht
+  | mitAuslaendischemVorgang
+  deriving DecidableEq, Repr
+
+/-- § 39 Abs 1 Satz 1: Die Rechtshilfe wird nach dem für das ersuchte Gericht verbindlichen Recht gewährt; nur beim gestatteten Vorgang
+    (Abs 2) nach dem ausländischen Recht.
+    @key p39/abs1/satz1 -/
+def vorgehen (abweichungErlaubt : Bool) : Vorgehen := if abweichungErlaubt then .mitAuslaendischemVorgang else .nachInlandsrecht
+
+/-- § 39 Abs 1 Satz 2: Was zur Erfüllung nötig und zulässig ist, trifft das ersuchte Gericht von Amts wegen.
+    @key p39/abs1/satz2 -/
 def vonAmtsWegenZuTreffen (zulaessig erforderlich : Bool) : Bool := zulaessig && erforderlich
 
 /-- Auf welche Vorschrift § 39 Abs 3 für die Teilnahme des ersuchenden Gerichts verweist. -/
@@ -270,8 +308,17 @@ def oberlandesgerichtEntscheidet (verweigertOderStrittig begehrtVonAuslaendische
 
 /-- Die Pflicht aus Satz 1 entsteht bei Gesetzesbefehl, Erleichterung oder Kostenvermeidung. -/
 theorem jn36_uebertragung :
-    zuUebertragen .ja .nein .nein = .ja ∧ zuUebertragen .nein .ja .nein = .ja ∧ zuUebertragen .nein .nein .ja = .ja ∧
-      zuUebertragen .nein .nein .nein = .nein ∧ rechtshilfeNoetig 1 2 = true ∧ rechtshilfeNoetig 2 2 = false := by decide
+    zuUebertragen false .ja .nein .nein .nein .nein = .ja ∧ zuUebertragen false .nein .ja .nein .nein .nein = .ja ∧
+      zuUebertragen false .nein .nein .ja .nein .nein = .ja ∧ zuUebertragen false .nein .nein .nein .nein .nein = .nein ∧
+      zuUebertragen true .nein .ja .nein .ja .nein = .ja ∧ zuUebertragen true .nein .nein .nein .ja .nein = .nein ∧
+      zuUebertragen true .nein .ja .nein .offen .nein = .offen ∧ zuUebertragen true .ja .nein .nein .nein .nein = .offen ∧
+      zuUebertragen true .ja .nein .nein .ja .nein = .ja ∧ rechtshilfeNoetig 1 2 = true ∧ rechtshilfeNoetig 2 2 = false := by decide
+
+/-- Abs 3 geht vor: ohne unübersteigliche Hindernisse und unverhältnismäßige Kosten wird keine Beweisaufnahme übertragen, auch wenn sie
+    erleichterte oder Kosten sparte. -/
+theorem jn36_beweisaufnahme_vorrang (erleichtert vermeidet : Wertung) :
+    zuUebertragen true .nein erleichtert vermeidet .nein .nein = .nein := by
+  cases erleichtert <;> cases vermeidet <;> decide
 
 /-- Um Beweise wird nur bei Hindernis oder unverhältnismäßigen Kosten ersucht. -/
 theorem jn36_beweisersuchen :
@@ -283,11 +330,21 @@ theorem jn37_adressat (anders : Bool) :
     adressat anders true = .bestimmtesGericht ∧ adressat false false = .bezirksgerichtDesVollzugsortes ∧
       adressat true false = .nachAndererRegel := by cases anders <;> decide
 
-/-- Zweckmäßigkeit und Richtigkeit rechtfertigen keine Ablehnung; Unzuständigkeit und Nichtigkeit schon. -/
+/-- Zweckmäßigkeit und Richtigkeit rechtfertigen keine Ablehnung; Unzuständigkeit ohne bestimmbares Gericht und Nichtigkeit schon. -/
 theorem jn37_ablehnung :
-    abzulehnen true none = true ∧ abzulehnen false none = false ∧ abzulehnen false (some .offenbareNichtigkeit) = true ∧
-      abzulehnen false (some .unbestimmt) = true ∧ abzulehnen false (some .zweckmaessigkeit) = false ∧
-      abzulehnen false (some .prozessualeRichtigkeit) = false := by decide
+    abzulehnen true false none = true ∧ abzulehnen true true none = false ∧ abzulehnen false true none = false ∧
+      abzulehnen false false (some .offenbareNichtigkeit) = true ∧ abzulehnen false false (some .unbestimmt) = true ∧
+      abzulehnen false false (some .zweckmaessigkeit) = false ∧ abzulehnen false false (some .prozessualeRichtigkeit) = false := by decide
+
+/-- Abs 4 geht Abs 3 vor: Was weiterzuleiten ist, wird nicht abgelehnt. -/
+theorem jn37_weiterleitung_vor_ablehnung (unzustaendig bestimmbar : Bool) (e : Option Einwand)
+    (h : weiterzuleiten unzustaendig bestimmbar = true) : abzulehnen unzustaendig bestimmbar e = false := by
+  simp [abzulehnen, h]
+
+/-- Die Pflicht besteht zwischen inländischen Gerichten, außer das Ersuchen ist abzulehnen. -/
+theorem jn37_pflicht :
+    pflichtZurRechtshilfe true false = some true ∧ pflichtZurRechtshilfe true true = some false ∧
+      pflichtZurRechtshilfe false false = none := by decide
 
 /-- Weitergeleitet wird nur, wenn das zuständige Gericht bestimmbar ist; gewählt wird unter den zuständigen. -/
 theorem jn37_weiterleitung :
@@ -299,10 +356,11 @@ theorem jn37_anrufung :
     anrufungsberechtigt ⟨2026, 1, 1⟩ .ersuchend = some true ∧ anrufungsberechtigt ⟨2026, 1, 1⟩ .ersucht = some false ∧
       anrufungsberechtigt ⟨2018, 5, 25⟩ .ersuchend = some true ∧ anrufungsberechtigt ⟨2018, 5, 24⟩ .ersuchend = none := by decide
 
-/-- Das übergeordnete Gericht entscheidet über den Streit erst für Ersuchen ab dem 25. Mai 2018. -/
+/-- Das übergeordnete Gericht entscheidet über den Streit; vor dem 25. Mai 2018 aus der Rechtsprechung, seither aus dem Gesetz. -/
 theorem jn37_streitgericht :
-    streitgericht ⟨2018, 5, 25⟩ ⟨.bezirksgericht, 1, 5, 0, 1⟩ ⟨.bezirksgericht, 2, 5, 0, 1⟩ = some (.landesgericht 5) ∧
-      streitgericht ⟨2018, 5, 24⟩ ⟨.bezirksgericht, 1, 5, 0, 1⟩ ⟨.bezirksgericht, 2, 5, 0, 1⟩ = none ∧
+    streitgericht ⟨2018, 5, 25⟩ ⟨.bezirksgericht, 1, 5, 0, 1⟩ ⟨.bezirksgericht, 2, 5, 0, 1⟩ = some (.gesetz, .landesgericht 5) ∧
+      streitgericht ⟨2018, 5, 24⟩ ⟨.bezirksgericht, 1, 5, 0, 1⟩ ⟨.bezirksgericht, 2, 5, 0, 1⟩ =
+        some (.analogieRechtsprechung, .landesgericht 5) ∧
       aktenuebermittlung ⟨2018, 5, 25⟩ .ja .nein = some .ja := by decide
 
 /-- Akten nur mit ausdrücklicher Grundlage und ohne entgegenstehende Vorschrift. -/
@@ -320,7 +378,8 @@ theorem jn38_verweigerung (e v : Bool) :
 theorem jn39_abweichung_nur_dann :
     abweichungGestattet true true false = true ∧ abweichungGestattet false true false = false ∧
       abweichungGestattet true false false = false ∧ abweichungGestattet true true true = false ∧
-      vonAmtsWegenZuTreffen true true = true ∧ vonAmtsWegenZuTreffen false true = false := by decide
+      vonAmtsWegenZuTreffen true true = true ∧ vonAmtsWegenZuTreffen false true = false ∧
+      vorgehen true = .mitAuslaendischemVorgang ∧ vorgehen false = .nachInlandsrecht := by decide
 
 /-- Die Teilnahme richtet sich nach dem Tag des Ersuchens. -/
 theorem jn39_teilnahme :
