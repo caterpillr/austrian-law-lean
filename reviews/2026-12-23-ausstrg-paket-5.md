@@ -124,3 +124,7 @@ Nach der Erledigung: geänderte Module und ihre direkten Aufrufer mit `--wfail` 
 * Keine Sichtprüfung der Webseite und kein Link-Check (braucht den Vollbau).
 * Erläuterungen (Materialien) zum 2. ErwSchG wurden nicht gelesen; die Lesarten stützen sich auf Wortlaut und Rechtssätze.
 * Rechtsprechung zum Haager Erwachsenenschutzübereinkommen und Literatur.
+
+## Gate
+
+Gate am 23. 12. 2026 auf Stand 4fd60a39: alle Prüfungen grün, auch die Negativkontrollen (sie liefen, weil zwei Tests nachgezogen wurden).

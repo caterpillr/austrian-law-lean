@@ -121,3 +121,7 @@ In `Geltung` (hier nicht neu mutiert) überlebte beim ersten Lauf kein Mutant au
 Grün: `check_sources.sh --ohne-tests`, `test_ris.py`, `test_gesetze.py`, `test_rechtsprechung.py`, `hash_gate.py`, `kernlogik.py` (0 harte Verstöße), `stellen.py --streng` (sieben Module, `Geltung`, `Beschluesse`: 113/113 Absätze, 192/192 Sätze), `hinweise.py --nur-fehler` (0 Fehler), keine doppelten Satznamen, `module_erzeugen.py --pruefen`, die geänderten Module samt Aufrufern mit `--wfail`.
 
 Nicht grün: `zitate_gate.py` meldet zwei Zitate in `FinStrG/Tatbestand.lean`; die Datei ist in diesem Zweig nicht geändert. Aus diesem Paket kein Fehlzitat.
+
+## Gate
+
+Gate am 23. 12. 2026 auf Stand 4fd60a39: alle Prüfungen grün, auch die Negativkontrollen (sie liefen, weil zwei Tests nachgezogen wurden).

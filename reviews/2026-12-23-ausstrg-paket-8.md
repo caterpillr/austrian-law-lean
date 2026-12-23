@@ -146,3 +146,7 @@ Nach den Korrekturen aus dem Review wurden die geänderten Definitionen neu muti
 * VwGH nur zu § 188.
 * Die Verordnung nach § 188 Abs 8 und die GOG-Verweise wurden nicht gelesen bzw. nicht modelliert.
 * Gesamt-Build, Link-Check über `AustrianLawLean` und Webseitenbau.
+
+## Gate
+
+Gate am 23. 12. 2026 auf Stand 4fd60a39: alle Prüfungen grün, auch die Negativkontrollen (sie liefen, weil zwei Tests nachgezogen wurden).
