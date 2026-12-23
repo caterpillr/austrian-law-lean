@@ -16,7 +16,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 5 Abs 2 und 3 Oö AWG 2009 gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei sind Gesetzeswortlaut.
+Keine Entscheidung zu § 5 Abs 2 und 3 Oö AWG 2009 gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei enthalten die ausgewiesenen Lesarten (siehe Annahmen).
 
 ## Geltungsbeginn
 
@@ -33,7 +33,7 @@ Gelesen: § 29 Inkrafttreten (1. August 2009) und § 28 Übergangsbestimmungen (
 
 ## Nicht modelliert
 
-Die Abholung im Abholbereich nach der Abfallordnung (§ 5 Abs 2 Satz 3, § 6), der Sammelbetrieb mit Sammelstellen (§ 5 Abs 4 und 5), die Sammlung von Grünabfällen (§ 5 Abs 4), die Eigenkompostierung als Voraussetzung im Einzelfall, die Befugnis zur Sammlung von sperrigen Abfällen (§ 5 Abs 6, Abs 7) und die Fassung vor 18. August 2021.
+Die Abholung im Abholbereich nach der Abfallordnung (§ 5 Abs 2 Satz 3, § 6), der Sammelbetrieb mit Sammelstellen (§ 5 Abs 4), die Sammlung von Grünabfällen (§ 5 Abs 4), die Eigenkompostierung als Voraussetzung im Einzelfall, die Abstände für haushaltsähnliche Gewerbeabfälle (§ 5 Abs 5, eigene Abstände, nicht modelliert), die Pflicht zur Sammlung sperriger Abfälle (§ 5 Abs 6), die Vereinbarung mit der Gemeinde (§ 5 Abs 7) und die Fassung vor 18. August 2021.
 
 Keine Rechtsauskunft. Siehe README.
 -/

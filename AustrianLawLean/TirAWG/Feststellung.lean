@@ -16,7 +16,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 3 Abs 3 Tiroler AWG gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei sind Gesetzeswortlaut.
+Keine Entscheidung zu § 3 Abs 3 Tiroler AWG gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei enthalten die ausgewiesenen Lesarten (siehe Annahmen).
 
 ## Geltungsbeginn
 
@@ -24,12 +24,12 @@ Gelesen: § 22 Abs 1 Inkrafttreten (1. Jänner 2009). Die RIS-Fassung von § 3 g
 
 ## Befunde
 
-* **Acht Wochen sind 56 Tage (`abaenderungsEnde`):** Die Frist läuft ab dem Einlangen des Feststellungsbescheids; der Tag des Einlangens zählt nicht mit (Lesart). Am 56. Tag ist eine Abänderung noch rechtzeitig, am 57. nicht (`abaenderung_grenze`).
+* **Acht Wochen sind 56 Tage (`abaenderungsEnde`):** Die Frist läuft ab dem Einlangen des Feststellungsbescheids bei der Landesregierung (nach der Übermittlung durch die Bezirksverwaltungsbehörde, Abs 3 Satz 1); der Tag des Einlangens zählt nicht mit (Lesart). Am 56. Tag ist eine Abänderung noch rechtzeitig, am 57. nicht (`abaenderung_grenze`).
 * **Die Zeit des Parteiengehörs hemmt die Frist (`abaenderungsEnde`, `hemmung`):** Der Text schiebt das Ende um die Zeit des Parteiengehörs hinaus. Das Modell rechnet diese Zeit in Kalendertagen als Eingabe. Wie lange das Parteiengehör dauert und ob es stattfand, ist eine Tatfrage.
 * **Fällt das Ende auf einen freien Tag, ist es offen (`abaenderungRechtzeitig`):** Ob die Verschiebung nach § 33 Abs 2 AVG gilt, sagt der Text nicht; das Modell lässt beide Lesarten offen, zwischen dem rechnerischen Tag und dem verschobenen Werktag.
 * **Ab dem 22. April 2023 (`abaenderungRechtzeitigAm`):** Für Bescheide, die früher einlangten, sagt das Modell nichts (`none`).
 
-**Annahmen (Lesarten):** (1) Die acht Wochen sind Kalenderwochen zu sieben Tagen. (2) Die Frist beginnt am Tag nach dem Einlangen. (3) Die Frist ist eine Höchstfrist der Landesregierung; deshalb ist die Verschiebung mit der Lesart ohne Verschiebung gerechnet, dazwischen offen. (4) Der Grund der Abänderung (Buchstabe a oder b) ist eine Tatfrage; das Modell prüft ihn nicht.
+**Annahmen (Lesarten):** (1) Die acht Wochen sind Kalenderwochen zu sieben Tagen. (2) Die Frist beginnt am Tag nach dem Einlangen. (3) Die Frist ist eine Höchstfrist der Landesregierung; deshalb ist die Verschiebung mit der Lesart ohne Verschiebung gerechnet, dazwischen offen. (4) Der Grund der Abänderung (Buchstabe a oder b) ist eine Tatfrage; das Modell prüft ihn nicht. (5) Ob der Versandtag der Abänderung oder ihr Zugang zählt, sagt der Text nicht; das Modell nimmt den Versand als Lesart, wie in Oö § 23 Abs 4 gesagt.
 
 ## Nicht modelliert
 
@@ -57,9 +57,9 @@ def abaenderungRechtzeitig (einlangen versand : Datum) (hemmung : Nat) : Wertung
 def fassungGilt (stichtag : Datum) : Bool :=
   Datum.le ⟨2023, 4, 22⟩ stichtag
 
-/-- Wie `abaenderungRechtzeitig`, aber nur, wenn der Stichtag (Tag des Einlangens) nach dem 22. April 2023 liegt; davor `none`. -/
-def abaenderungRechtzeitigAm (stichtag einlangen versand : Datum) (hemmung : Nat) : Option Wertung :=
-  if fassungGilt stichtag then some (abaenderungRechtzeitig einlangen versand hemmung) else none
+/-- Wie `abaenderungRechtzeitig`, aber nur, wenn das Einlangen am oder nach dem 22. April 2023 liegt (Stichtag der Fassung); davor `none`. -/
+def abaenderungRechtzeitigAm (einlangen versand : Datum) (hemmung : Nat) : Option Wertung :=
+  if fassungGilt einlangen then some (abaenderungRechtzeitig einlangen versand hemmung) else none
 
 /-! ## Grenzen der acht Wochen -/
 
@@ -82,8 +82,8 @@ example : abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 3⟩ 0 = .ja := by
 
 /-- Vor dem 22. April 2023 ist das Ergebnis unbekannt (`none`). -/
 theorem vor_fassung :
-    abaenderungRechtzeitigAm ⟨2023, 4, 21⟩ ⟨2023, 4, 21⟩ ⟨2023, 4, 22⟩ 0 = none ∧
-      abaenderungRechtzeitigAm ⟨2023, 4, 22⟩ ⟨2023, 4, 22⟩ ⟨2023, 4, 22⟩ 0 = some .ja := by
+    abaenderungRechtzeitigAm ⟨2023, 4, 21⟩ ⟨2023, 4, 22⟩ 0 = none ∧
+      abaenderungRechtzeitigAm ⟨2023, 4, 22⟩ ⟨2023, 4, 22⟩ 0 = some .ja := by
   decide
 
 end AustrianLawLean.TirAWG.Feststellung

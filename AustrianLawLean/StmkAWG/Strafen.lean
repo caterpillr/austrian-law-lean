@@ -14,7 +14,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 18 Steiermärkisches AWG 2004 gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei sind Gesetzeswortlaut.
+Keine Entscheidung zu § 18 Steiermärkisches AWG 2004 gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei enthalten die ausgewiesenen Lesarten (siehe Annahmen).
 
 ## Geltungsbeginn
 
@@ -22,16 +22,16 @@ Gelesen: § 22 Inkrafttreten (1. November 2004, Monatserster nach der Kundmachun
 
 ## Befunde
 
-* **Die Obergrenze ist 30 000 Euro, die Ersatzfreiheitsstrafe bis zu sechs Wochen (`Ergebnis`, `hoechstbetrag`):** Der Strafrahmen gilt, wenn § 18 Abs 1 anwendbar ist. Der Text nennt nur die Obergrenze; jeder Betrag bis 30 000 Euro liegt im Rahmen (`strafe_grenze`).
-* **Die Subsidiarität verdrängt die Landesstrafe (`ergebnisAm`, `verdraengt_wenn_strenger`):** Ist die Tat eine gerichtlich strafbare Handlung oder steht eine andere Verwaltungsstrafbestimmung mit strengerer Strafe, ergibt das Modell `verdraengt`. Das ist kein Betrag: die Landesstrafe gilt dann nicht. Ob die andere Bestimmung strenger ist, ist eine Tatfrage, die als Eingabe kommt.
+* **Die Obergrenze ist 30 000 Euro (`Ergebnis`, `hoechstbetrag`):** Der Strafrahmen gilt, wenn § 18 Abs 1 anwendbar ist. Die Ersatzfreiheitsstrafe bis zu sechs Wochen ist nicht modelliert. Der Text nennt nur die Obergrenze; jeder Betrag bis 30 000 Euro liegt im Rahmen (`strafe_grenze`).
+* **Die Subsidiarität verdrängt die Landesstrafe (`ergebnisAm`, `verdraengt_wenn_strenger`):** Ist die Tat eine gerichtlich strafbare Handlung oder steht eine andere Verwaltungsstrafbestimmung mit strengerer Strafe, ergibt das Modell `verdraengt`. Das ist kein Betrag: die Landesstrafe gilt dann nicht. Eine Tat außerhalb der Z 1 bis 8 ergibt `nichtErfasst`. Ob die andere Bestimmung strenger ist, ist eine Tatfrage, die als Eingabe kommt.
 * **Der Text gilt seit dem 1. November 2004 (`ergebnisAm`):** Für frühere Taten sagt das Modell nichts (`vorFassung`). Dieser Stichtag ist das Datum der Fassung im RIS; ob die Bestimmung vorher anders lautete, ist nicht abgefragt.
 * **Die Geldstrafe fließt der Gemeinde zu (§ 18 Abs 2):** Das ist keine Strafzumessung; das Modell rechnet es nicht.
 
-**Annahmen (Lesarten):** (1) Die Tat zählt nach dem Tag der Begehung. (2) „Strengere Strafe“ wird als Vergleich des Höchstbetrags mit den anderen Bestimmungen verstanden; die Entscheidung über den Vergleich ist Eingabe, nicht berechnet. (3) Die Ersatzfreiheitsstrafe ist eine Obergrenze in Wochen; die Umrechnung in Tage (sechs Wochen als 42 Tage) ist nicht modelliert.
+**Annahmen (Lesarten):** (1) Die Tat zählt nach dem Tag der Begehung. (2) ‚Strengere Strafe‘ wird als Vergleich des Höchstbetrags mit den anderen Bestimmungen verstanden; die Entscheidung über den Vergleich ist Eingabe, nicht berechnet. (3) Die Ersatzfreiheitsstrafe ist nicht modelliert.
 
 ## Nicht modelliert
 
-Die Tatbestände des § 18 Abs 1 Z 1 bis 8 (als Tatfrage: `erfasst` als Eingabe), die Gebührenbescheide (Z 7 ausgenommen), der Versuch (nicht geregelt in § 18), die Verwaltungsübertretungen anderer Gesetze und die Bemessung innerhalb des Rahmens (§ 19 VStG).
+Die Tatbestände des § 18 Abs 1 Z 1 bis 8 (als Tatfrage: `erfasst` als Eingabe; Z 7 nimmt Gebührenbescheide aus, nicht modelliert), die Ersatzfreiheitsstrafe bis zu sechs Wochen, der Versuch (nicht geregelt in § 18), die Verwaltungsübertretungen anderer Gesetze und die Bemessung innerhalb des Rahmens (§ 19 VStG).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -46,6 +46,7 @@ open AustrianLawLean.Grundlagen (Datum)
 inductive Ergebnis where
   | hoechstens (euro : Nat)
   | verdraengt
+  | nichtErfasst
   | vorFassung
   deriving DecidableEq, Repr
 
@@ -59,7 +60,7 @@ def fassungGilt (stichtag : Datum) : Bool :=
 /-- § 18 Abs 1 für eine Tat am `tatTag`. `erfasst`: die Tat fällt unter Z 1 bis 8. `strengerAnders`: die Tat ist gerichtlich strafbar oder nach einer anderen Verwaltungsstrafbestimmung mit strengerer Strafe bedroht (Tatfrage). -/
 def ergebnisAm (stichtag : Datum) (erfasst strengerAnders : Bool) : Ergebnis :=
   if !fassungGilt stichtag then .vorFassung
-  else if !erfasst then .verdraengt
+  else if !erfasst then .nichtErfasst
   else if strengerAnders then .verdraengt
   else .hoechstens hoechstbetrag
 
@@ -84,9 +85,9 @@ theorem verdraengt_wenn_strenger :
       ergebnisAm ⟨2010, 6, 1⟩ true false = .hoechstens 30000 := by
   decide
 
-/-- Eine Tat außerhalb der Z 1 bis 8 wird nicht nach § 18 bestraft. -/
+/-- Eine Tat außerhalb der Z 1 bis 8 wird nicht nach § 18 bestraft (`nichtErfasst`, nicht `verdraengt`: die Landesstrafe ist dann gar nicht berührt). -/
 theorem nicht_erfasst :
-    ergebnisAm ⟨2010, 6, 1⟩ false false = .verdraengt := by
+    ergebnisAm ⟨2010, 6, 1⟩ false false = .nichtErfasst := by
   decide
 
 /-- Vor dem 1. November 2004 ist das Ergebnis unbekannt (`vorFassung`); am Stichtag gilt die Fassung. -/
