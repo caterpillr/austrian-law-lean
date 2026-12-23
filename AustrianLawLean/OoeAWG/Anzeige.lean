@@ -18,7 +18,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 23 Oö AWG 2009 gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei sind Gesetzeswortlaut.
+Keine Entscheidung zu § 23 Oö AWG 2009 gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei enthalten die ausgewiesenen Lesarten (siehe Annahmen).
 
 ## Geltungsbeginn
 
@@ -26,16 +26,16 @@ Gelesen: § 29 Inkrafttreten (Monatserster nach der Kundmachung, 1. August 2009)
 
 ## Befunde
 
-* **Der Fristtag ist der 14. Tag nach dem Einlangen (`fristEnde`):** Die Frist läuft ab dem Einlangen der vollständigen Anzeige; der Tag des Einlangens zählt nicht mit (Lesart nach § 32 Abs 2 AVG-Muster). Am 14. Tag ist die Untersagung noch gewahrt, am 15. nicht mehr, wenn der Bescheid nicht schon früher versandt wurde (`untersagung_grenze`).
+* **Der Fristtag ist der 14. Tag nach dem Einlangen (`fristEnde`):** Die Frist läuft ab dem Einlangen der vollständigen Anzeige; der Tag des Einlangens zählt nicht mit (Lesart nach dem Muster der Fristberechnung; die Vorschrift selbst ist hier nicht gelesen). Am 14. Tag ist die Untersagung noch gewahrt, am 15. nicht mehr, wenn der Bescheid nicht schon früher versandt wurde (`untersagung_grenze`).
 * **Fällt der 14. Tag auf einen Samstag, Sonntag oder freien Tag, ist das Ende offen (`verschiebung_offen`):** Der Text sagt nichts dazu. Ob die Verschiebung nach § 33 Abs 2 AVG gilt, bleibt eine Lesart. Das Modell gibt dort `offen` zurück, zwischen dem rechnerischen Tag und dem verschobenen Werktag.
-* **Ohne Untersagung darf nach Fristende begonnen werden (`beginnDarf`):** Die Erlaubnis nach § 23 Abs 6 betrifft nur die Beseitigung nach der Anzeige. Sie sagt nichts über andere Handlungen, über Abfälle aus Oberösterreich und über Auflagen nach § 23 Abs 5.
-* **Die Wirksamkeit endet fünf Jahre nach Fristende (`wirksamkeitEnde`):** Die Jahrzählung folgt der Klemmregel von `Datum.plusJahre` (am 29. Februar wird der 28. Februar genommen, Lesart). Der Satz gilt für Anzeigen, deren Frist 2026 bis 2031 endet, und ist kein Allsatz über alle Jahre.
+* **Ohne Untersagung darf nach Fristende begonnen werden (`beginnDarf`):** Die Erlaubnis nach § 23 Abs 6 betrifft nur die Beseitigung nach der Anzeige. Ist ein Bescheid nach Abs 5 mit Auflagen ergangen, darf erst nach dessen Zustellung begonnen werden (Eingabe `auflagenBescheid`: dann `offen`). Die Untersagung (Eingabe `untersagt`) wird hier nicht auf ihren Zeitpunkt geprüft.
+* **Die Wirksamkeit endet fünf Jahre nach dem rechnerischen Fristende (`wirksamkeitEnde`):** Die Jahrzählung folgt der Klemmregel von `Datum.plusJahre` (am 29. Februar wird der 28. Februar genommen, Lesart). Das Ende rechnet vom unverschobenen 14. Tag; fällt dieser auf einen freien Tag, ist die Verschiebung hier nicht berücksichtigt. Bewiesen ist nur das Beispiel vom 3. März 2026, kein Allsatz.
 
-**Annahmen (Lesarten):** (1) Die 14 Tage sind Kalendertage, die Frist beginnt am Tag nach dem Einlangen. (2) Das Einlangen ist der Tag, an dem die vollständige Anzeige eingeht; die Vollständigkeit nach Abs 2 Z 1 bis 7 ist Eingabe, nicht geprüft. (3) Die Untersagung nach Abs 4 wird als Bescheid versandt; ob der Versand am letzten Tag früh genug ist, ist eine Tatfrage, die das Modell als Eingabe nimmt.
+**Annahmen (Lesarten):** (0) „nachweisbar“ aus Abs 4 wird nicht geprüft; die Versandzeit ist eine Tatfrage. (1) Die 14 Tage sind Kalendertage, die Frist beginnt am Tag nach dem Einlangen. (2) Das Einlangen ist der Tag, an dem die vollständige Anzeige eingeht; die Vollständigkeit nach Abs 2 Z 1 bis 7 ist Eingabe, nicht geprüft. (3) Die Untersagung nach Abs 4 wird als Bescheid versandt; ob der Versand am letzten Tag früh genug ist, ist eine Tatfrage, die das Modell als Eingabe nimmt.
 
 ## Nicht modelliert
 
-Die Abfallarten und Mengen (§ 23 Abs 2 Z 1 bis 7), der Vorrang der Nähe (§ 23 Abs 1), die Auflagen und Befristungen nach Abs 5 (außer dem Satz, dass die Wirksamkeit nach fünf Jahren erlischt), die Verwaltungsstrafe nach § 25 Abs 1 Z 1 bis 3 (siehe `OoeAWG.Strafen`) und die Übergangsbestimmung § 28. Die Verschiebung nach § 33 Abs 2 AVG ist nicht geregelt und bleibt als Lesart offen.
+Die Abfallarten und Mengen (§ 23 Abs 2 Z 1 bis 7), der Vorrang der Nähe (§ 23 Abs 1), die Auflagen und Befristungen nach Abs 5 (außer dem Satz, dass die Wirksamkeit nach fünf Jahren erlischt; die Wirksamkeit nach Abs 5 Satz 2 läuft ab Rechtskraft und ist nicht modelliert), die nachträgliche Untersagung nach Abs 7, die Mengenverordnung nach Abs 8, die Verwaltungsstrafe nach § 25 Abs 1 Z 1 bis 3 (siehe `OoeAWG.Strafen`) und die Übergangsbestimmung § 28. Die Verschiebung nach § 33 Abs 2 AVG ist nicht geregelt und bleibt als Lesart offen. Ob das Versanddatum oder der Zugang zählt, sagt der Text nicht; das Modell nimmt den Versand (Abs 4 Satz 2) als Tatfrage.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -84,15 +84,16 @@ theorem verschiebung_offen :
 def fassungGilt (stichtag : Datum) : Bool :=
   Datum.le ⟨2021, 8, 18⟩ stichtag
 
-/-- Wie `untersagungRechtzeitig`, aber nur für Anzeigen, deren Stichtag (Tag des Einlangens) nach dem 17. August 2021 liegt; davor `none`. -/
-def untersagungRechtzeitigAm (stichtag einlangen versand : Datum) : Option Wertung :=
-  if fassungGilt stichtag then some (untersagungRechtzeitig einlangen versand) else none
+/-- Wie `untersagungRechtzeitig`, aber nur für Anzeigen, deren Einlangen nach dem 17. August 2021 liegt (Stichtag der Fassung); davor `none`. -/
+def untersagungRechtzeitigAm (einlangen versand : Datum) : Option Wertung :=
+  if fassungGilt einlangen then some (untersagungRechtzeitig einlangen versand) else none
 
 /-! ## Beginn nach Ablauf der Frist (§ 23 Abs 6) -/
 
-/-- § 23 Abs 6: Ohne (rechtzeitige) Untersagung darf mit der Beseitigung begonnen werden. Eine Mitteilung der Behörde vor Fristende steht gleich. Eine Untersagung, die bereits wirksam ist, verbietet den Beginn. Innerhalb der Frist ist der Beginn offen, nach der Frist erlaubt. Die Erlaubnis gilt nur für die Beseitigung nach dieser Anzeige. -/
-def beginnDarf (einlangen heute : Datum) (untersagt mitgeteilt : Bool) : Wertung :=
+/-- § 23 Abs 6: Ohne Untersagung darf mit der Beseitigung begonnen werden. Eine Mitteilung der Behörde vor Fristende steht gleich. Eine Untersagung (Eingabe `untersagt`, Zeitpunkt nicht geprüft) verbietet den Beginn. Ein Auflagenbescheid nach Abs 5 (Eingabe `auflagenBescheid`) macht den Beginn offen, denn Abs 6 Satz 3 verlangt dessen Zustellung (nicht modelliert). Innerhalb der Frist ist der Beginn offen, nach der Frist erlaubt. Die Erlaubnis gilt nur für die Beseitigung nach dieser Anzeige. -/
+def beginnDarf (einlangen heute : Datum) (untersagt mitgeteilt auflagenBescheid : Bool) : Wertung :=
   if untersagt then .nein
+  else if auflagenBescheid then .offen
   else if mitgeteilt then .ja
   else match Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (fristEnde einlangen) heute with
     | .ja => .offen
@@ -101,19 +102,19 @@ def beginnDarf (einlangen heute : Datum) (untersagt mitgeteilt : Bool) : Wertung
 
 /-- Vor dem Fristende ist der Beginn offen, nach dem Ende ohne Untersagung erlaubt, mit Untersagung nie. -/
 theorem beginn_vor_und_nach_frist :
-    beginnDarf ⟨2026, 3, 3⟩ ⟨2026, 3, 10⟩ false false = .offen ∧
-      beginnDarf ⟨2026, 3, 3⟩ ⟨2026, 3, 18⟩ false false = .ja ∧
-      beginnDarf ⟨2026, 3, 3⟩ ⟨2026, 3, 18⟩ true false = .nein := by
+    beginnDarf ⟨2026, 3, 3⟩ ⟨2026, 3, 10⟩ false false false = .offen ∧
+      beginnDarf ⟨2026, 3, 3⟩ ⟨2026, 3, 18⟩ false false false = .ja ∧
+      beginnDarf ⟨2026, 3, 3⟩ ⟨2026, 3, 18⟩ true false false = .nein := by
   decide
 
 /-- Eine Mitteilung vor dem Fristende erlaubt den Beginn sofort. -/
-example : beginnDarf ⟨2026, 3, 3⟩ ⟨2026, 3, 10⟩ false true = .ja := by
+example : beginnDarf ⟨2026, 3, 3⟩ ⟨2026, 3, 10⟩ false true false = .ja := by
   decide
 
 /-- Vor dem 18. August 2021 ist die Untersagung unbekannt (`none`); danach gilt die 14-Tage-Frist. -/
 theorem untersagung_vor_fassung :
-    untersagungRechtzeitigAm ⟨2021, 8, 17⟩ ⟨2026, 3, 3⟩ ⟨2026, 3, 10⟩ = none ∧
-      untersagungRechtzeitigAm ⟨2021, 8, 18⟩ ⟨2026, 3, 3⟩ ⟨2026, 3, 10⟩ = some .ja := by
+    untersagungRechtzeitigAm ⟨2021, 8, 17⟩ ⟨2021, 8, 25⟩ = none ∧
+      untersagungRechtzeitigAm ⟨2021, 8, 18⟩ ⟨2021, 8, 25⟩ = some Wertung.ja := by
   decide
 
 /-! ## Wirksamkeit der Anzeige (§ 23 Abs 3 Satz 2) -/

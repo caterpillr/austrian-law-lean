@@ -15,7 +15,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 20 Tiroler AWG gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei sind Gesetzeswortlaut.
+Keine Entscheidung zu § 20 Tiroler AWG gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei enthalten die ausgewiesenen Lesarten (siehe Annahmen).
 
 ## Geltungsbeginn
 
@@ -32,7 +32,7 @@ Gelesen: § 22 Abs 1 Inkrafttreten (1. Jänner 2009, §§ 9 und 9a ausgenommen) 
 
 ## Nicht modelliert
 
-Die einzelnen Tatbestände des § 20 Abs 1 lit a und b und des Abs 2 lit a bis f, der Tatort (Abs 4, Abs 5), die Zuweisung der Geldstrafen an das Land Tirol (Abs 6), die Verpflichtung zur Auskunft oder Schadenersatz (Abs 7) und die Bemessung innerhalb des Rahmens (§ 19 VStG).
+Die einzelnen Tatbestände des § 20 Abs 1 lit a und b und des Abs 2 lit a bis f, der Tatort (Abs 4, Abs 5), die Zuweisung der Geldstrafen an das Land Tirol (Abs 6), der Auftrag nach Abs 7 (Beseitigung des Zustands, soweit möglich), die Ausnahme in Abs 2 lit e für den Fall einer anderen Verwaltungsübertretung und die Bemessung innerhalb des Rahmens (§ 19 VStG).
 
 Keine Rechtsauskunft. Siehe README.
 -/

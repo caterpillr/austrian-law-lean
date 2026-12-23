@@ -16,7 +16,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 25 Oö AWG 2009 gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei sind Gesetzeswortlaut.
+Keine Entscheidung zu § 25 Oö AWG 2009 gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei enthalten die ausgewiesenen Lesarten (siehe Annahmen).
 
 ## Geltungsbeginn
 
@@ -29,7 +29,7 @@ Gelesen: § 29 Inkrafttreten (1. August 2009) und § 28 Übergangsbestimmungen (
 * **Die Beträge gelten für Taten ab dem 1. Jänner 2022 (`hoechstbetragAm`):** Die Fassung von § 25 gilt seit diesem Tag. Vor diesem Tag ergibt das Modell `none`, nie den heutigen Betrag (`betrag_vor_fassung`).
 * **Der Tatbestand selbst ist nicht modelliert:** Ob ein Verhalten einem Z zugehört, ist eine Tatfrage; das Modell nimmt den Absatz als Eingabe und gibt nur den Höchstbetrag aus.
 
-**Annahmen (Lesarten):** (1) Die Tat zählt nach dem Tag, an dem sie begangen wurde (Tatzeit, § 32 VStG), nicht nach dem Tag der Entscheidung. (2) Ob mehrere Tatbestände zusammentreffen, ist nicht modelliert; das Modell gibt je Absatz einen Höchstbetrag, keine Summe.
+**Annahmen (Lesarten):** (1) Die Tat zählt nach dem Tag, an dem sie begangen wurde (Tatzeit; § 1 Abs 2 VStG mit Günstigkeitsvergleich, nicht im Text dieser Sitzung gelesen), nicht nach dem Tag der Entscheidung. (2) Ob mehrere Tatbestände zusammentreffen, ist nicht modelliert; das Modell gibt je Absatz einen Höchstbetrag, keine Summe.
 
 ## Nicht modelliert
 
