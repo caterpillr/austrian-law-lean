@@ -1,0 +1,81 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000263",
+  "indizes": [
+    "57 Sport"
+  ],
+  "normen": [
+    {
+      "kurz": "K-BSFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40016768",
+      "hash": "sha256:5cd6c1b98f5f340e7173986c955ad916b6c1e777fa4189689743f8b8a9c7b937",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Bergfuehrer.lean",
+        "AustrianLawLean/Fragen/Bergfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40016769",
+      "hash": "sha256:8ac0bd692d2e01f968f0263eb42a7ff7b329b5a6883734635859d0695b904ef3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Bergfuehrer.lean",
+        "AustrianLawLean/Fragen/Bergfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT12004809",
+      "hash": "sha256:36d0eaff5f8c7d0b6e0a20a31657220618dce9e7618b804962daf5113ccf71e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Bergfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LKT40016772",
+      "hash": "sha256:0231ae4a61e6e64b2cf4f7fea8a51e599498853c9d8345441d986b39dbb448f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Bergfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "K-BSFG",
+      "land": "Kärnten",
+      "gesetzesnummer": "10000263",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LKT40019653",
+      "hash": "sha256:82b41b9c22546ddcf1322aa3b530e730fe4c561f3f7d5945c9fe53d7fc8f176a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KtnBSFG/Bergfuehrer.lean"
+      ]
+    }
+  ]
+}

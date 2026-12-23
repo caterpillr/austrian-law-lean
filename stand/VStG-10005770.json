@@ -192,7 +192,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EAVG/Strafe.lean",
-        "AustrianLawLean/EMRK/Doppelbestrafung.lean"
+        "AustrianLawLean/EMRK/Doppelbestrafung.lean",
+        "AustrianLawLean/TRDG/Strafen.lean"
       ],
       "notiz": "Abs 1: gerichtlich strafbare Tat ist keine Verwaltungsübertretung (Subsidiarität auch bei § 9 EAVG in der Fassung 2026)"
     },

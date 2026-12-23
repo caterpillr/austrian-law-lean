@@ -1,0 +1,52 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000715",
+  "indizes": [
+    "15 Fremdenverkehr"
+  ],
+  "normen": [
+    {
+      "kurz": "S.BFG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000715",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40019490",
+      "hash": "sha256:a9514dd4eabf44cc7c2d9465a08092b1b9b6ff3b3db7991ea587c07aa7957a0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Bergfuehrer.lean",
+        "AustrianLawLean/Fragen/Bergfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "S.BFG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000715",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LSB40012291",
+      "hash": "sha256:2c96e0d93cac75ec70d4dc12bd457c517f4ac2490faf9cbc79f9843a7342eb0d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Bergfuehrer.lean"
+      ]
+    },
+    {
+      "kurz": "S.BFG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000715",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LSB40019494",
+      "hash": "sha256:5a489a5b2e8be104bf8b407664b9a4c56649da60653ca6766c7cae2beceedf48",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgBSFG/Bergfuehrer.lean"
+      ]
+    }
+  ]
+}

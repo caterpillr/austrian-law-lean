@@ -1,0 +1,136 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000159",
+  "indizes": [
+    "40 Innere Verwaltung, Veranstaltungs- und Schulrecht (I)",
+    "40/10 Angelegenheiten der inneren Verwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "Wr. Sammlungsgesetz",
+      "gesetzesnummer": "20000159",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40009752",
+      "hash": "sha256:1bef2478003ca4ef115266afab74d32aa5a7bc9612a9692fba44bec37b89c3ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. Sammlungsgesetz",
+      "gesetzesnummer": "20000159",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40003079",
+      "hash": "sha256:121e6e9a5fd6c9aa7f7d527288e65873d997e3412cc2ba5dab6be643cf24496a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. Sammlungsgesetz",
+      "gesetzesnummer": "20000159",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LWI40003080",
+      "hash": "sha256:6fa2634dbb8fa932083882d71617baa887f5b95bec13dbfcb7dad176c2bd80cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. Sammlungsgesetz",
+      "gesetzesnummer": "20000159",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LWI40003081",
+      "hash": "sha256:797a8ac56eb210cd241e59f3f5fc2d8e7f1f34693edb8af2fc24929f73a47b08",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. Sammlungsgesetz",
+      "gesetzesnummer": "20000159",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40003082",
+      "hash": "sha256:55aa2ab1d5a01e5df626097b509e0a03eec8569430e6c00b5b1be8d2e6006a73",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. Sammlungsgesetz",
+      "gesetzesnummer": "20000159",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LWI40009757",
+      "hash": "sha256:7b82d3b5f9657f1ee60bb2b61eadbed4d3335723b1744626b8138428381b671c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. Sammlungsgesetz",
+      "gesetzesnummer": "20000159",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LWI40009758",
+      "hash": "sha256:cbce887f43f4bd9c07d704f913f2209375d08ee57fb68fc47e3e33e85d28347a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. Sammlungsgesetz",
+      "gesetzesnummer": "20000159",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40009759",
+      "hash": "sha256:e8a1417610c95ee5eb3a7c020946f9bcb54cb6849a1d43f96bec13f9d8c63ba2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrSG/Sammlung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. Sammlungsgesetz",
+      "gesetzesnummer": "20000159",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LWI40003086",
+      "hash": "sha256:59c4489c4b2e0c41c881edf979add1195db566c54b00a493d3fa731d0f8c4715",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/WrSG/Sammlung.lean"
+      ]
+    }
+  ]
+}

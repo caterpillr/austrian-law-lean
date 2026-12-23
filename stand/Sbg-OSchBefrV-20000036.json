@@ -1,0 +1,23 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000036",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
+  "normen": [
+    {
+      "land": "Salzburg",
+      "gesetzesnummer": "20000036",
+      "kurz": "Sbg-OSchBefrV",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40000898",
+      "hash": "sha256:8911cc56404540a4cb8e5cb3249590c1c50c3849a95c51c65f4a9b1cb4dc08e8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Bewilligung.lean"
+      ]
+    }
+  ]
+}

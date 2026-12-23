@@ -3233,6 +3233,14 @@
         "AustrianLawLean/BVG/Beschwerde.lean"
       ],
       "notiz": "VfGH B711/94, E2917/2020: Beschwerde gegen Erkenntnisse der Verwaltungsgerichte; Abtretung an den VwGH"
+    },
+    {
+      "gesichtet": [],
+      "norm": "B-VG Art148a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ]
     }
   ]
 }
