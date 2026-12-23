@@ -53,7 +53,7 @@ Die Lvwg-Suche setzt einen Standard ab 1. Jänner 2014. Die Lesarten sind daher 
 ## Befunde
 
 * **Abzug über der Hälfte ist nach Abs 4 nicht gedeckt (`ueber_haelfte_nicht_voll_nein`):** Ein Abzug über der Hälfte ist ‚nein‘,
-  ein voller Erlass ist ‚offen‘ (Lesart).
+  ein voller Erlass ist ‚offen‘ (Lesart), ohne jeden Grund ‚nein‘.
 * **Vor dem 1. Jänner 2015 gibt das Modell keine Antwort (`vor2015_nicht_geregelt`):** ausgewiesen.
 
 -/

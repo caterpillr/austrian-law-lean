@@ -52,11 +52,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Geltungsbeginn
 
 * Das Gesetz tritt nach § 19 Abs 1 „mit Ablauf des Tages seiner Kundmachung im Landesgesetzblatt für Oberösterreich in Kraft“.
-  Der Kundmachungstag des LGBl. Nr. 80/2012 steht im gelesenen Text nicht; das Modell rechnet deshalb nicht ab 2012, sondern ab
-  dem Tag der Fassung LGBl. Nr. 27/2018. Der RIS-Vermerk „Anm: LGBl. Nr. 27/2018“ steht bei §§ 2, 3, 5, 6, 7, 8, 11, 17 und 18;
-  die Trefferliste nennt für § 2 die Fassung vom 30. 3. 2018. Für die übrigen Paragraphen ist dieser Tag nicht geprüft (offen).
-* Nur `mindestalterVerbotAb` ist mit diesem Tag gesperrt (`none` davor). Die übrigen Funktionen rechnen die heutige Fassung ohne Sperre;
-  für Sachverhalte vor 2018 ist ihr Ergebnis nicht geprüft.
+  Im RIS stehen §§ 4 und 19 mit Fassungsbeginn 29. September 2012, §§ 2, 3, 5, 6 und 17 in der Fassung LGBl. Nr. 27/2018 mit
+  Fassungsbeginn 30. März 2018. Die Fassungen davor sind nicht gelesen.
+* Die Funktionen mit Stichtag (`mindestalterVerbotAb`, `abstandAb`, `geldstrafeAb`, `verlaesslichkeitAb`) geben vor dem 30. März 2018
+  `none`; die Funktionen ohne Stichtag rechnen die Fassung ab diesem Tag.
 * Die Übergangsbestimmungen des § 19 Abs 5 und 6 (Bordelle, die beim Inkrafttreten bestehen) sind nicht gerechnet, siehe
   „Nicht modelliert“.
 
@@ -64,7 +63,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **Der Abstand ist eine Grenze, und genau an ihr bleibt die Frage offen:** Eine Einrichtung in mehr als 150 Metern schließt den
   Standort nicht aus, eine in weniger als 150 Metern schon (`oo_abstand_150_grenze`). Ob genau 150 Meter noch im Umkreis liegen,
-  sagt der Text nicht; das Modell führt die Lesart als Eingabe mit der Voreinstellung `offen`.
+  sagt der Text nicht; das Modell führt die Lesart als Eingabe (`offen`, wenn sie nicht entschieden ist).
 * **Abgrenzung hebt den Schutz für dieses eine Schutzobjekt auf, unabhängig vom Abstand:** Liegt eine Bahntrasse oder Einfriedungsmauer dazwischen (ohne Verbindungswege und Sichtverbindung), reicht
   auch ein Abstand unter 150 Metern (`oo_abgrenzung_hebt_schutz`). Die Abgrenzung ist eine Tatsache der Eingabe.
 * **Mindestalter ist ein Verbot:** Wer das 18. Lebensjahr nicht vollendet hat, darf die Sexualdienstleistung
@@ -84,14 +83,13 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   als Rechnung geführt werden; sie gehen in die Eingaben der Bewilligung ein, ohne Modell.
 * § 3 Abs 2 bis 4 im Übrigen (Mitführen des Gesundheitsbuchs, Überlassung von Räumen, Bewerbungsverbote, Verordnung über
   Nutzung nach Abs 4): nur die Strafbarkeit der Verbote in § 17 ist mit den Strafrahmen verbunden.
-* § 5 Abs 1 Z 2 (Staatsangehörigkeit und Aufenthaltstitel), Abs 3 und 4 (juristische Personen, Geschäftsführung): Eingaben.
+* § 5 Abs 1 Z 1 (Eigenberechtigung), Z 2 (Staatsangehörigkeit und Aufenthaltstitel), Abs 3 und 4 (juristische Personen, Geschäftsführung): Eingaben.
 * § 6 Abs 1 Z 2 bis 6 (Verordnungen der Gemeinde, Verkehr und Nachbarschaft, Gebäudenutzung, Sicherheit, Hygiene) und Abs 2
   (Verordnung der Landesregierung).
 * § 7 bis § 11 (Verfahren, Verantwortung, Erlöschen, Mängelbehebung, Schließung), § 12 (Peep-Shows), § 13 (Hausbesuche),
   § 15 und § 16 (Überprüfung, Mitwirkung der Sicherheitsorgane), § 17 Abs 1 Z 3 bis 9 und Abs 2 (Versuch), Abs 5.
 * § 18 (Verweisungen) und § 19 Abs 2 bis 6 (Außerkrafttreten des Oö. Polizeistrafgesetzes, Übergangsfristen für bestehende Bordelle
-  mit drei und sechs Monaten). Das Inkrafttretensdatum (Kundmachung im LGBl. Nr. 80/2012) steht nicht im gelesenen Text; die
-  Übergangsfristen sind nicht gerechnet.
+  mit drei und sechs Monaten): nicht gerechnet.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -109,7 +107,7 @@ Eingaben: Geburtsdatum und Stichtag. `some true` = das Verbot greift, `none` = e
 def mindestalterVerbot (geburt stichtag : Datum) : Option Bool :=
   unter18 geburt stichtag
 
-/-- Die Fassung LGBl. Nr. 27/2018 (Geltungsbeginn laut Trefferliste für § 2: 30. 3. 2018) gilt für den Stichtag.
+/-- Die Fassung LGBl. Nr. 27/2018 (§§ 2, 3, 5, 6 und 17, Fassungsbeginn im RIS: 30. 3. 2018) gilt für den Stichtag.
 Davor gibt es kein Ergebnis: die heutige Fassung ist für frühere Sachverhalte nicht geprüft (siehe Geltungsbeginn im Dateikopf). -/
 def fassung2018Gilt (stichtag : Datum) : Bool :=
   AustrianLawLean.LandesProstitution.Gemeinsam.zeitfolge ⟨2018, 3, 30⟩ stichtag
@@ -181,5 +179,26 @@ example : verlaesslichkeitOoe false true false = .nein := by decide
 
 /-- Ohne Fall bleibt die Verlässlichkeit offen, sie wird nicht unterstellt. -/
 example : verlaesslichkeitOoe false false false = .offen := by decide
+
+/-- `abstandOoe` für einen Stichtag: vor der Fassung 2018 `none` (nicht geprüft). -/
+def abstandAb (stichtag : Datum) (lesart : Wertung) (abgegrenzt : Bool) (abstandMeter : Option Nat) : Option Wertung :=
+  if fassung2018Gilt stichtag then some (abstandOoe lesart abgegrenzt abstandMeter) else none
+
+/-- `geldstrafeHoechstCent` für den Tag der Tat: vor der Fassung 2018 `none` (nicht geprüft). -/
+def geldstrafeAb (tat : Datum) (ohneBewilligung wiederholt : Bool) : Option Nat :=
+  if fassung2018Gilt tat then some (geldstrafeHoechstCent ohneBewilligung wiederholt) else none
+
+/-- `verlaesslichkeitOoe` für einen Stichtag: vor der Fassung 2018 `none` (nicht geprüft). -/
+def verlaesslichkeitAb (stichtag : Datum) (z1Verurteilt z2Verstoss z3Konkurs : Bool) : Option Wertung :=
+  if fassung2018Gilt stichtag then some (verlaesslichkeitOoe z1Verurteilt z2Verstoss z3Konkurs) else none
+
+/-- Beispiele an der Grenze der Fassung: am 29. März 2018 keine Antwort, am 30. März 2018 die Antwort der Fassung. -/
+example : abstandAb ⟨2018, 3, 29⟩ .offen false (some 120) = none ∧
+    abstandAb ⟨2018, 3, 30⟩ .offen false (some 120) = some .nein := by decide
+
+example : geldstrafeAb ⟨2018, 3, 29⟩ true false = none ∧ geldstrafeAb ⟨2018, 3, 30⟩ true false = some 1000000 := by decide
+
+example : verlaesslichkeitAb ⟨2018, 3, 29⟩ true false false = none ∧
+    verlaesslichkeitAb ⟨2018, 3, 30⟩ true false false = some .nein := by decide
 
 end AustrianLawLean.OoeProstG.Querschnitt

@@ -75,6 +75,7 @@ geänderte Regel (§ 3 Abs 1 Wallfahrtsorte, § 7 Veranstaltungen) `offen`. Die 
 
 ## Nicht modelliert
 
+* Das Bundesrecht dazu (§§ 3 bis 6 ÖZG, auch der 24. und 31. Dezember) rechnet `OeZG.Offenhaltezeiten`; dieses Modul sagt nur, was die Landesverordnung erlaubt.
 * **§ 1 Abs 1 und Abs 2 (Wochen-Gesamtzeit 87,5 Stunden):** nicht modelliert; sie zählt nicht.
 * **§ 3 Abs 2 (Wallfahrtsorte an Sonn- und Feiertagen):** Die Wallfahrtszeit ist im Text nicht bestimmt; das Modell
   gibt `offen`.
@@ -82,7 +83,7 @@ geänderte Regel (§ 3 Abs 1 Wallfahrtsorte, § 7 Veranstaltungen) `offen`. Die 
   Modell `offen`.
 * **§ 7 Z 1 (Fronleichnam):** Das Datum ist nicht berechnet; die Eingabe `veranstaltung` trägt es.
 * **§ 8 (Erzeugerverkauf):** Die sinngemäße Geltung der §§ 2 bis 6 für Erzeuger ist nicht modelliert.
-* **§ 10 (Beschäftigung), § 12 (Strafe):** nicht Offenhalten; nicht modelliert.
+* **§ 10 (Beschäftigung):** nicht Offenhalten; nicht modelliert.
 
 ## Befunde
 

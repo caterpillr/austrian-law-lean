@@ -2,6 +2,7 @@ import AustrianLawLean.VbgOeffnV.Offenhaltezeiten
 import AustrianLawLean.NOeOeffnV.Offenhaltezeiten
 import AustrianLawLean.StmkOeffnV.Offenhaltezeiten
 import AustrianLawLean.SbgOeffnV.Offenhaltezeiten
+import AustrianLawLean.OeZG.Offenhaltezeiten
 
 /-!
 # Fragen: Landes-Öffnungszeitenverordnungen (Vorarlberg, Niederösterreich, Steiermark, Salzburg)
@@ -54,7 +55,7 @@ open AustrianLawLean.NOeOeffnV in
 /-- **Frage:** Darf ein Geschäft in Niederösterreich am Montag, dem 21. Dezember 2026, um 5.30 Uhr öffnen?
     **Antwort:** Ja, § 2 Abs 1 NÖ erlaubt Verkaufsstellen ab 5.00 Uhr an Montagen bis Freitagen. Die Verordnung sagt nicht,
     bis wann; das Modell nimmt die Zeit bis 5.59 Uhr als Erweiterung, danach gilt das Bundesrecht (`offen`). -/
-theorem frage_noe_frueh_545 :
+theorem frage_noe_frueh_530 :
     offenhalten { beispielLaden with ort := .allgemein, feiertag := false, anlage1 := false, inBetriebszeit := false, festRahmen := false, flughafenWienSchwechat := false } ⟨2026, 12, 21⟩ (Uhrzeit.um 5 30) = Wertung.ja := by
   decide
 
@@ -70,7 +71,7 @@ theorem frage_stmk_camping_samstag :
   decide
 
 open AustrianLawLean.StmkOeffnV in
-/-- **Frage:** Darf in der Steiermark am Sonntag, dem 1. November 2026, um 17.30 Uhr Kerzen oder Grablichter verkauft werden?
+/-- **Frage:** Dürfen in der Steiermark am Sonntag, dem 1. November 2026, um 17.30 Uhr Kerzen oder Grablichter verkauft werden?
     **Antwort:** Ja, § 1 Abs 4 Stmk erlaubt den Handel mit Kerzen und Grablichtern am 1. November eines jeden Jahres von
     8 bis 18 Uhr, auch an diesem Sonntag. Annahme: der Verkauf dauert höchstens acht Stunden. Der 30. Oktober zählt dagegen
     nur, wenn er auf einen Sonntag fällt. -/
@@ -92,10 +93,13 @@ theorem frage_sbg_skiverleih :
 
 open AustrianLawLean.SbgOeffnV in
 /-- **Frage:** Mein Geschäft in Salzburg ist am 24. Dezember 2026 (Donnerstag) um 16.00 Uhr noch offen. Ist das erlaubt?
-    **Antwort:** Offen. § 5 Abs 1 Sbg erlaubt Verkaufsstellen am 24. Dezember als Werktag nur von 6.00 bis 14.00 Uhr; danach
-    schweigt die Verordnung, und das Bundesrecht (§ 6 ÖZG) entscheidet. Die Antwort ist also nicht Nein. -/
+    **Antwort:** Nein. § 5 Abs 1 Z 1 Sbg erlaubt an diesem Werktag nur 6.00 bis 14.00 Uhr; danach schweigt die Verordnung (`offen`),
+    und das Bundesrecht erlaubt ebenfalls nur 6 bis 14 Uhr (§ 6 Abs 1 ÖZG, `OeZG.Offenhaltezeiten`). Annahme: keine Süßwaren,
+    Naturblumen oder Christbäume, keine Ausnahme des § 4 Sbg. -/
 theorem frage_sbg_heiligabend_1600 :
-    offenhalten { beispielLaden with ort := .allgemein, feiertag := false, winterListe := false, sommerListe := false, schutzzone := false, wocheGenutzt := false, veranstaltungRahmen := false, zeitlaufend := false, sommerzeit := false, dauerMinuten := 0 } ⟨2026, 12, 24⟩ (Uhrzeit.um 16 0) = Wertung.offen := by
-  decide
+    offenhalten { beispielLaden with ort := .allgemein, feiertag := false, winterListe := false, sommerListe := false, schutzzone := false, wocheGenutzt := false, veranstaltungRahmen := false, zeitlaufend := false, sommerzeit := false, dauerMinuten := 0 } ⟨2026, 12, 24⟩ (Uhrzeit.um 16 0) = Wertung.offen ∧
+    AustrianLawLean.OeZG.Offenhaltezeiten.darfOffenHalten AustrianLawLean.OeZG.Offenhaltezeiten.keine
+      AustrianLawLean.OeZG.Offenhaltezeiten.mode ⟨2026, 12, 24⟩ (16 * 60) (16 * 60) = some false := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.LandesOeffnungszeiten

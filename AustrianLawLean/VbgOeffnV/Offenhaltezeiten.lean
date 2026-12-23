@@ -66,6 +66,7 @@ geprüft.
 
 ## Nicht modelliert
 
+* Das Bundesrecht dazu (§§ 3 bis 6 ÖZG, auch der 24. und 31. Dezember) rechnet `OeZG.Offenhaltezeiten`; dieses Modul sagt nur, was die Landesverordnung erlaubt.
 * **Sonn- und Feiertage:** Die Verordnung regelt sie nicht; ÖZG § 3 schließt (Bundesrecht). Das Modell gibt `offen`.
 * **Ostern:** Vom Zeitraum „27. Dezember bis zum ersten Samstag nach Ostern“ (§ 3 Abs 4) ist der Teil bis 27. März
   gerechnet. Ab 28. März ist Ostern nötig, das keine Eingabe ist; dort gibt das Modell für Samstage nach 17.00 Uhr

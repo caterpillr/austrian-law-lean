@@ -120,3 +120,15 @@ Nach der zweiten Prüfung, im selben Beitrag:
 | 15 bis 18 | Texte berichtigt |
 | 19 | behoben: Beispiel 5.29 Uhr ergänzt |
 | 20 bis 24 | Texte berichtigt |
+
+## Schlussprüfung
+
+Danach wurden alle geänderten Definitionen noch einmal neben den Wortlaut gelegt. Funde, alle behoben:
+
+| Fund | Erledigung |
+| --- | --- |
+| `NOeOeffnV`: Die Behebung von Fund 9 ging zu weit: Am Samstagfeiertag galt auch § 2 Abs 4, der nach der Überschrift des § 2 nur Werktage regelt | dort `offen`, nur § 3 Abs 1 gilt weiter; Beispiel 15. August 2037 |
+| `SbgOeffnV`: Der bis 30. April 2021 geltende § 7 Abs 4 ist nicht gelesen, das Modell gab in dieser Zeit trotzdem `ja`; der Kopf nannte einen Beginn, der in § 14 Abs 10 nicht steht | 1. Jänner bis 30. April 2021 `offen`, Kopf berichtigt |
+| `frage_sbg_heiligabend_1600`: „Offen“, obwohl § 6 Abs 1 ÖZG (im Modul `OeZG.Offenhaltezeiten`) die Frage entscheidet | „Nein“, mit dem Bundesmodul bewiesen |
+| `OoeProstG`: Abstand, Geldstrafe und Verlässlichkeit ohne Stichtag | `abstandAb`, `geldstrafeAb`, `verlaesslichkeitAb`: vor dem 30. März 2018 `none`; Fragen mit Datum |
+| Köpfe: Fassungsbeginn der Oö. Paragraphen, § 12 Stmk als „Strafe“, fehlender Verweis auf das Bundesmodul | berichtigt |

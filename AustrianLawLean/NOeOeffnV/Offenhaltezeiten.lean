@@ -50,7 +50,8 @@ Erfassungsstichtag für ältere Fassungen), § 3 ab 30. Dezember 2023 (LGBl. Nr.
   Modell gibt dort an Werktagen, bis zur Klärung, `offen` für alle Zeiten aus, auch für die Erweiterungen dieser
   Verordnung. Fällt der Tag auf einen Sonn- oder Feiertag, gelten die Regeln des § 3 (§ 6 ÖZG erfasst nur Werktage).
 * **Feiertag und Sonntag:** § 3 erfasst Sonn- und Feiertage zusammen; das Modell behandelt sie so. An einem Feiertag,
-  der auf einen Samstag fällt, gelten auch die Samstagsregeln (§ 2 Abs 4, § 3 Abs 1).
+  der auf einen Samstag fällt, gilt auch § 3 Abs 1 (Lesart: ‚An Samstagen‘ in der Bestimmung über Wochenenden und
+  Feiertage); § 2 Abs 4 gilt dort nicht, weil § 2 nach seiner Überschrift nur Werktage regelt (Ergebnis `offen`).
 * **Anlage 1 (Gemeindeliste):** Die Liste ist eine PDF-Anlage ohne RIS-Text. Ob eine Gemeinde darin steht, ist eine
   Tatsache der Eingabe `anlage1`, nicht aus dem Gesetz gelesen.
 * **Ausnahmen „während der Betriebszeit“ und „während der Veranstaltung“:** Ob die Zeit gerade läuft, ist eine
@@ -58,6 +59,7 @@ Erfassungsstichtag für ältere Fassungen), § 3 ab 30. Dezember 2023 (LGBl. Nr.
 
 ## Nicht modelliert
 
+* Das Bundesrecht dazu (§§ 3 bis 6 ÖZG, auch der 24. und 31. Dezember) rechnet `OeZG.Offenhaltezeiten`; dieses Modul sagt nur, was die Landesverordnung erlaubt.
 * **§ 2 Abs 5 (Süßwaren, 75 Stunden) und die Gesamtoffenhaltezeit des ÖZG:** nicht modelliert.
 * **§ 2 Abs 3 (Orts- und Straßenfeste):** Die Höchstzahl von vier Werktagen ist eine Eingabe (`festRahmen`); das
   Modell zählt nicht.
@@ -165,6 +167,10 @@ def samstagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
       giltP3 stichtag && l.inBetriebszeit && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 23 59) t
   | _ => false
 
+/-- Die Samstagsregeln des § 3 Abs 1 allein (ohne § 2 Abs 4): sie gelten auch, wenn der Samstag ein Feiertag ist. -/
+def samstagP3Erlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
+  l.ort != .naturblumenKrankenhaus && l.ort != .suesswaren && samstagErlaubt l stichtag t
+
 /-- Sonn- und Feiertag: § 3 Abs 2 (Anlage 1 von 8.00 bis 20.00 Uhr, am 8. Dezember überall), Abs 3 (Naturblumen
     von 8.00 bis 12.00 Uhr überall; gebratene Kartoffel vom 1. Oktober bis 30. April von 8.00 bis 20.00 Uhr). -/
 def sonnFeiertagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
@@ -178,7 +184,7 @@ def sonnFeiertagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
 /-- Offenhalten nach dieser Verordnung: `ja`, wenn eine Regel der Verordnung die Zeit erlaubt, sonst `offen`. -/
 def offenhalten (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
   if l.feiertag || stichtag.wochentag == 6 then
-    ausgabe (sonnFeiertagErlaubt l stichtag t || (stichtag.wochentag == 5 && samstagErlaubt l stichtag t))
+    ausgabe (sonnFeiertagErlaubt l stichtag t || (stichtag.wochentag == 5 && samstagP3Erlaubt l stichtag t))
   else if stichtag.monat == 12 && (stichtag.tag == 24 || stichtag.tag == 31) then Wertung.offen
   else if stichtag.wochentag == 5 then ausgabe (samstagErlaubt l stichtag t)
   else ausgabe (moFrErlaubt l stichtag t)
@@ -260,7 +266,11 @@ example : offenhalten { beispielLaden with ort := .badeplatz, inBetriebszeit := 
 example : offenhalten { beispielLaden with anlage1 := true } ⟨2026, 11, 22⟩ (Uhrzeit.um 10 0) = Wertung.offen := by
   decide
 
-/-- **Beispiel (Feiertag am Samstag, 15. August 2037):** Die Samstagsregel des Badeplatzes gilt weiter. -/
+/-- **Beispiel (Feiertag am Samstag, 15. August 2037):** Süßwaren (§ 2 Abs 4, nur Werktage) sind `offen`. -/
+example : offenhalten { beispielLaden with ort := .suesswaren, feiertag := true } ⟨2037, 8, 15⟩
+    (Uhrzeit.um 19 0) = Wertung.offen := by decide
+
+/-- **Beispiel (Feiertag am Samstag, 15. August 2037):** Die Samstagsregel des Badeplatzes (§ 3 Abs 1) gilt weiter. -/
 example : offenhalten { beispielLaden with ort := .badeplatz, inBetriebszeit := true, feiertag := true } ⟨2037, 8, 15⟩
     (Uhrzeit.um 19 0) = Wertung.ja := by decide
 

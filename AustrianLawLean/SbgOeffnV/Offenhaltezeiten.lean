@@ -19,7 +19,9 @@ Die Verordnung gilt seit 1. Jänner 2008 (§ 14 Abs 1). Für frühere Stichtage 
 Fassungen: § 3 steht im RIS in der Fassung vom 4. November 2010 (LGBl. Nr. 77/2010), die Veranstaltungsregel zählt ab
 diesem Tag; § 4 Abs 1 (Messen) seit 1. Juni 2012 (§ 14 Abs 5); §§ 7 Abs 1, 8 Abs 1 und 9 seit 22. Februar 2014 (§ 14
 Abs 6). § 7 Abs 3 und § 8 Abs 3 (Ortslisten) wurden mehrfach geändert, zuletzt mit LGBl. Nr. 42/2023; die Listen sind
-Eingaben. § 7 Abs 4 (1. Dezember 2020 bis 30. April 2021) ist nicht modelliert. Frühere Fassungen sind nicht gelesen.
+Eingaben. § 7 Abs 4 (LGBl. Nr. 8/2021) trat mit dem Tag nach der Kundmachung in Kraft und
+mit Ablauf des 30. April 2021 außer Kraft (§ 14 Abs 10); sein Inhalt ist nicht gelesen, das Modell gibt für Wintersportorte vom
+1. Jänner bis 30. April 2021 `offen`. Frühere Fassungen sind nicht gelesen.
 
 ## Zitate
 
@@ -69,6 +71,9 @@ Eingaben. § 7 Abs 4 (1. Dezember 2020 bis 30. April 2021) ist nicht modelliert.
 
 ## Nicht modelliert
 
+* Das Bundesrecht dazu (§§ 3 bis 6 ÖZG, auch der 24. und 31. Dezember) rechnet `OeZG.Offenhaltezeiten`; dieses Modul sagt nur, was die Landesverordnung erlaubt.
+* **§ 1 Abs 4 (Automaten, Gastgewerbe, Konditorgewerbe, Tankstellen, Kasernen, Marktverkehr):** von der Verordnung ausgenommen;
+  das Modell setzt eine erfasste Verkaufsstelle voraus.
 * **§ 2 Abs 4 (72 Stunden je Kalenderwoche):** nicht modelliert.
 * **§ 3 Abs 4 (18 Werktage in den Orten des § 7 Abs 3 und § 8 Abs 3) und Abs 5 (Events):** Die Eingabe `veranstaltungRahmen`
   trägt, ob das Fest innerhalb der erlaubten Anzahl liegt; das Modell zählt nicht.
@@ -217,16 +222,21 @@ def werktagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
   gilt stichtag && !l.feiertag && decide (stichtag.wochentag ≤ 5)
     && (if sonderTag stichtag then sonderZeit l stichtag t else allgemeinErlaubt l stichtag t)
 
+/-- § 7 Abs 1 in der modellierten Fassung: ab 22. Februar 2014 (§ 14 Abs 6), ohne 1. Jänner bis 30. April 2021 (der nicht gelesene
+    § 7 Abs 4, § 14 Abs 10). -/
+def giltWinter (stichtag : Datum) : Bool :=
+  Datum.le ⟨2014, 2, 22⟩ stichtag && !(Datum.le ⟨2021, 1, 1⟩ stichtag && Datum.le stichtag ⟨2021, 4, 30⟩)
+
 /-- Sonn- und Feiertag: § 7 (Wintersport), § 8 (Sommersaison), § 9 (Innenstadt). Die Begrenzung „bis zu vier Stunden“
     prüft die Eingabe `dauerMinuten`. -/
 def sonnFeiertagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
   gilt stichtag && (l.feiertag || stichtag.wochentag == 6) &&
     (match l.ort with
      | .wintersportSport =>
-         Datum.le ⟨2014, 2, 22⟩ stichtag && l.winterListe && (imZeitraum stichtag 1201 1231 || imZeitraum stichtag 101 430)
+         giltWinter stichtag && l.winterListe && (imZeitraum stichtag 1201 1231 || imZeitraum stichtag 101 430)
            && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t
      | .wintersportLebensmittel =>
-         Datum.le ⟨2014, 2, 22⟩ stichtag && l.winterListe && (imZeitraum stichtag 1201 1231 || imZeitraum stichtag 101 430)
+         giltWinter stichtag && l.winterListe && (imZeitraum stichtag 1201 1231 || imZeitraum stichtag 101 430)
            && l.dauerMinuten ≤ 240 && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t
      | .sommersaisonSport =>
          Datum.le ⟨2014, 2, 22⟩ stichtag && l.sommerListe && imZeitraum stichtag 615 915
@@ -294,6 +304,13 @@ example : offenhalten { beispielLaden with ort := .wintersportSport, winterListe
 
 example : offenhalten { beispielLaden with ort := .wintersportSport, winterListe := true }
     ⟨2026, 5, 3⟩ (Uhrzeit.um 10 0) = Wertung.offen := by decide
+
+/-- **Beispiel (Winter 2021):** Am Sonntag, dem 7. Februar 2021, `offen` (§ 7 Abs 4 nicht gelesen); am 6. Februar 2022 erlaubt. -/
+example : offenhalten { beispielLaden with ort := .wintersportSport, winterListe := true }
+    ⟨2021, 2, 7⟩ (Uhrzeit.um 10 0) = Wertung.offen := by decide
+
+example : offenhalten { beispielLaden with ort := .wintersportSport, winterListe := true }
+    ⟨2022, 2, 6⟩ (Uhrzeit.um 10 0) = Wertung.ja := by decide
 
 /-- **Beispiel (24. Dezember, § 5):** Ein Werktag: Allgemeine Läden bis 14.00 Uhr, danach nichts (nicht 21.00 Uhr). -/
 example : offenhalten beispielLaden ⟨2026, 12, 24⟩ (Uhrzeit.um 14 0) = Wertung.ja := by decide
