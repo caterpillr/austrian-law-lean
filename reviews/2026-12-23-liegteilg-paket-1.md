@@ -113,3 +113,7 @@ Nach der Behebung des Reviews (23. Dezember 2026) wurden nur die geänderten Def
 * Kein Gate, kein Vollbau, keine Linkprüfung der Webseite (`verify/ApiIndex.lean` braucht den Vollbau).
 * Vorfassungen vor dem 1. 8. 1989 (außer § 2 ab 1969 und dem Stammwortlaut von 1930).
 * Die Kundmachungstage der Novellen.
+
+## Gate
+
+Volles Gate auf `ada91543` (23. Dezember 2026): alle 18 Spalten grün, auch die Negativkontrollen.
