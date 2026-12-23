@@ -201,3 +201,7 @@ Jeder Befund ist vor der Änderung am Gesetzestext, an den Materialien oder an d
 | K4.5 | Umgesetzt: Verweis auf die Voraussetzungen der §§ 14 und 29. |
 | K4.6 | Umgesetzt: frühere Fassung `NOR12054020` im Kopf und bei `rueckfall47`. |
 | K4.7 | Umgesetzt. |
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `87bff2ea`: alle Spalten 0; die Negativkontrollen waren nicht nötig, weil sich am Prüfcode nichts geändert hat.
