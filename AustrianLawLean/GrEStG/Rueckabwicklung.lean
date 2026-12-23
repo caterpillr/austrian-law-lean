@@ -43,7 +43,7 @@ RS0060919, RS0060965, keiner zur Rückgängigmachung). Entscheidungstexte nicht 
 * **Ohne entstandene Schuld keine Nichtfestsetzung nach § 17 (`ohne_schuld_nicht`).**
 * **Die Dreijahresfrist gilt nur für Z 1 und Abs 3 Z 1 (`frist_nur_bei_z1_und_abs3`).**
 * **Weiterverkauf an einen vorbestimmten Käufer ist kein Rückgängigmachen (`nur_weiterverkauf_nicht`).**
-* **Antragsfrist: nie vor dem fünften Folgejahr und nie vor einem Jahr nach der Festsetzung (`antragsfrist_mindestens`, `antragsfrist_beispiele`).**
+* **Antragsfrist: nie vor dem fünften Folgejahr und nie vor einem Jahr nach der Festsetzung (`antragsfrist_mindestens`, `grestg_antragsfrist_beispiele`).**
 
 **Annahmen:** Der Kalender ist Eingabe; § 108 Abs 3 BAO wird auf die Antragsfrist angewendet. Liegt ein Ereignis nach dem Ablauf der drei Jahre, aber nicht nach dem nächsten
 freien Tag, bleibt das Ergebnis offen. Ereignisse vor dem 1. Jänner 1994 und bei Z 4 und Abs 2 vor dem 18. Juni 2009 bleiben offen (älteste gelesene Fassungen).
@@ -62,7 +62,7 @@ freien Tag, bleibt das Ergebnis offen. Ereignisse vor dem 1. Jänner 1994 und be
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 17 GrEStG (Rückgängigmachung, Herabsetzung, Antragsfrist), VwGH Ra 2025/16/0028 und Ra 2018/16/0128 | `ohne_schuld_nicht`, `nur_weiterverkauf_nicht`, `frist_nur_bei_z1_und_abs3`, `antragsfrist_mindestens`, `antragsfrist_beispiele`
+-- Modultabelle: § 17 GrEStG (Rückgängigmachung, Herabsetzung, Antragsfrist), VwGH Ra 2025/16/0028 und Ra 2018/16/0128 | `ohne_schuld_nicht`, `nur_weiterverkauf_nicht`, `frist_nur_bei_z1_und_abs3`, `antragsfrist_mindestens`, `grestg_antragsfrist_beispiele`
 
 namespace AustrianLawLean.GrEStG.Rueckabwicklung
 
@@ -147,7 +147,7 @@ theorem frist_nur_bei_z1_und_abs3 :
   decide
 
 /-- Befund: Vereinbarung nur zwischen denselben Parteien; Z 4 bei der Schenkung ist ohne den Nachsatz offen, vor Juni 2009 ebenfalls. -/
-theorem grund_beispiele :
+theorem grestg_grund_beispiele :
     nichtfestsetzung kalender2026 (.am ⟨2026, 3, 2⟩) (.z1 (.vereinbarung false) .ja) ⟨2026, 4, 1⟩ = .nein ∧
     nichtfestsetzung kalender2026 (.am ⟨2026, 3, 2⟩) (.z1 .wiederkaufsrecht .ja) ⟨2026, 4, 1⟩ = .ja ∧
     nichtfestsetzung kalender2026 (.am ⟨2026, 3, 2⟩) (.z4Schenkung .ja .nein) ⟨2027, 1, 1⟩ = .offen ∧
@@ -259,7 +259,7 @@ def erledigung (s : Stand) (antrag : Bool) : Option Erledigung :=
     | .selbstberechnet => .festsetzungOderBescheid)
 
 /-- Befund: Die Selbstberechnung wendet § 17 nicht an (§ 11 Abs 1 Satz 3); die Behörde setzt fest oder bescheidet. -/
-theorem erledigung_beispiele :
+theorem grestg_erledigung_beispiele :
     erledigung .selbstberechnet true = some .festsetzungOderBescheid ∧ erledigung .festgesetzt true = some .abaenderung ∧
     erledigung .nichtFestgesetzt true = some .nichtfestsetzung ∧ erledigung .festgesetzt false = none := by
   decide
@@ -281,7 +281,7 @@ theorem antragsfrist_mindestens (k : Kalender) (d w : Datum) :
   exact ⟨Nat.le_max_left _ _, Nat.le_max_right _ _⟩
 
 /-- Nicht-Leerheit: Ereignis 2026: bis 31. Dezember 2031; eine spät (am 1. März 2031) wirksame Festsetzung verlängert bis 1. März 2032. -/
-theorem antragsfrist_beispiele :
+theorem grestg_antragsfrist_beispiele :
     antragsfrist kalender2026 ⟨2026, 6, 1⟩ none = tagNr 2031 12 31 ∧
     antragsfrist kalender2026 ⟨2026, 6, 1⟩ (some ⟨2027, 1, 4⟩) = tagNr 2031 12 31 ∧
     antragsfrist kalender2026 ⟨2026, 6, 1⟩ (some ⟨2031, 3, 1⟩) = tagNr 2032 3 1 := by

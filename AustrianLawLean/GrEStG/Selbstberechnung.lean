@@ -53,7 +53,7 @@ nicht gelesen.
 
 * **Gleicher Tag für Erklärung und Selbstberechnung (`selbstberechnung_bis_erklaerungsfrist`):** Die Selbstberechnung muss innerhalb der Erklärungsfrist erfolgen, die Frist ist
   nicht erstreckbar.
-* **Fälligkeit nach dem Monat der Selbstberechnung (`faelligkeit_beispiele`):** Nicht nach dem Monat der Entstehung.
+* **Fälligkeit nach dem Monat der Selbstberechnung (`grestg_faelligkeit_beispiele`):** Nicht nach dem Monat der Entstehung.
 * **Die Anmeldung entfällt ab 2027 (`anmeldung_nur_alte_fassung`).**
 * **Haftung am Jahreswechsel (`haftung_grenzen`):** Bei Selbstberechnung im November 2026 (fällig 15. Jänner 2027) ist die Haftung offen.
 * **Verteilung der Zahlung erhält die Summe (`verteilung_erhaelt_summe`):** Im Zweifel tragen die Steuerschuldner anteilig.
@@ -115,7 +115,7 @@ theorem selbstberechnung_bis_erklaerungsfrist :
   decide
 
 /-- Befund: Beide Berufe sind befugt, andere nicht; ohne Bevollmächtigung und nach Aberkennung nicht. -/
-theorem befugnis_beispiele :
+theorem grestg_befugnis_beispiele :
     befugt .rechtsanwalt true false = true ∧ befugt .notar true false = true ∧ befugt .sonstige true false = false ∧
     befugt .rechtsanwalt true true = false ∧ befugt .notar false false = false := by
   decide
@@ -146,7 +146,7 @@ def dauerZulaessig : Dauer → Bool
   | .unbefristet => true
 
 /-- Befund: Drei Jahre sind die Untergrenze. -/
-theorem dauer_grenze : dauerZulaessig (.jahre 2) = false ∧ dauerZulaessig (.jahre 3) = true ∧ dauerZulaessig .unbefristet = true := by
+theorem grestg_dauer_grenze : dauerZulaessig (.jahre 2) = false ∧ dauerZulaessig (.jahre 3) = true ∧ dauerZulaessig .unbefristet = true := by
   decide
 
 /-- § 11 Abs 2 Satz 4: Aufhebung einer unbefristeten Aberkennung auf Antrag, frühestens fünf Jahre nach der Aberkennung und wenn künftige
@@ -188,7 +188,7 @@ theorem grundbuchserklaerung_beispiele :
 def faelligkeit (k : Kalender) (selbstberechnet : Datum) : Tag := fristtag k selbstberechnet
 
 /-- Befund: Es zählt der Monat der Selbstberechnung; Jahreswechsel und freier Tag (15. August 2026 ist ein Samstag und Feiertag). -/
-theorem faelligkeit_beispiele :
+theorem grestg_faelligkeit_beispiele :
     faelligkeit kalender2026 ⟨2026, 11, 30⟩ = tagNr 2027 1 15 ∧ faelligkeit kalender2026 ⟨2026, 12, 1⟩ = tagNr 2027 2 15 ∧
     faelligkeit kalender2026 ⟨2026, 6, 1⟩ = tagNr 2026 8 17 := by
   decide
@@ -223,16 +223,16 @@ theorem haftung_grenzen :
     @key 10004531/p13/abs1/satz7 -/
 def verteilung (zahlung : Nat) (schulden : List Nat) : List Nat := schulden.map (zahlung * ·)
 
-private theorem summe_mal (z : Nat) : ∀ l : List Nat, (l.map (z * ·)).sum = z * l.sum
+private theorem grestg_summe_mal (z : Nat) : ∀ l : List Nat, (l.map (z * ·)).sum = z * l.sum
   | [] => by simp
-  | a :: l => by simp [summe_mal z l, Nat.mul_add]
+  | a :: l => by simp [grestg_summe_mal z l, Nat.mul_add]
 
 /-- Befund: Die Anteile ergeben zusammen die Zahlung (Summe der Zähler durch die Summe der Schulden). -/
 theorem verteilung_erhaelt_summe (zahlung : Nat) (schulden : List Nat) :
-    (verteilung zahlung schulden).sum = zahlung * schulden.sum := summe_mal zahlung schulden
+    (verteilung zahlung schulden).sum = zahlung * schulden.sum := grestg_summe_mal zahlung schulden
 
 /-- Nicht-Leerheit: 300 Cent auf zwei Schuldner mit 100 und 500 Cent: 50 und 250 Cent (Nenner 600). -/
-theorem verteilung_beispiel : verteilung 300 [100, 500] = [30000, 150000] ∧ 30000 / 600 = 50 ∧ 150000 / 600 = 250 := by
+theorem grestg_verteilung_beispiel : verteilung 300 [100, 500] = [30000, 150000] ∧ 30000 / 600 = 50 ∧ 150000 / 600 = 250 := by
   decide
 
 /-! ## Aufbewahrung, FMA (§§ 15, 16) -/
@@ -253,7 +253,7 @@ def aufbewahrung (abrufbar : Bool) (bezugsjahr jahr : Nat) (v : BAO.Aufzeichnung
   else .nachBao (BAO.AufzeichnungenUndKasse.status [.baoBeleg bezugsjahr] jahr v)
 
 /-- Nicht-Leerheit: sieben Jahre ab dem Ende des Bezugsjahrs, abrufbare Unterlagen entfallen, ein Verfahren verlängert. -/
-theorem aufbewahrung_beispiele :
+theorem grestg_aufbewahrung_beispiele :
     aufbewahrung false 2026 2033 ⟨.nein, .nein⟩ = .nachBao .aufbewahren ∧
     aufbewahrung false 2026 2034 ⟨.nein, .nein⟩ = .nachBao .gepruefteFristenAbgelaufen ∧
     aufbewahrung false 2026 2034 ⟨.ja, .nein⟩ = .nachBao .aufbewahren ∧

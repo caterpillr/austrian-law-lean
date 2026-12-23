@@ -70,7 +70,7 @@ Ereignisart der Steuerschuld geführt.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 0, 18 GrEStG, Art 1, 5 § 1, 79 (Übergang und Inkrafttreten), VwGH Ra 2019/13/0111 | `verfahrensfassung_alt_nur_vor_2027`, `inkrafttreten_materiell_nach_entstehung`, `uebergang_grenztage`, `jaenner_2002_frist`, `art_eins_beide_anknuepfungen`
+-- Modultabelle: §§ 0, 18 GrEStG, Art 1, 5 § 1, 79 (Übergang und Inkrafttreten), VwGH Ra 2019/13/0111 | `verfahrensfassung_alt_nur_vor_2027`, `inkrafttreten_materiell_nach_entstehung`, `grestg_uebergang_grenztage`, `jaenner_2002_frist`, `art_eins_beide_anknuepfungen`
 
 namespace AustrianLawLean.GrEStG.Uebergang
 
@@ -249,7 +249,7 @@ private def nurSchuld (d : Datum) : Fall := ⟨none, some d, none, none, none⟩
 
 /-- Nicht-Leerheit mit beiden Grenztagen je Anknüpfung: Stammfassung (30. 6. / 1. 7. 1987), Selbstberechnung 1999, Steuerschuld 2002 und 2025,
     Verwirklichung oder Steuerschuld 2014, Tod 2008, Inkrafttreten 2027 und der fehlende Tag. -/
-theorem uebergang_grenztage :
+theorem grestg_uebergang_grenztage :
     neu .stammfassung (nurVerwirklicht ⟨1987, 6, 30⟩) = some false ∧
     neu .stammfassung (nurVerwirklicht ⟨1987, 7, 1⟩) = some true ∧
     neu .selbstberechnung1999 ⟨none, none, some ⟨1999, 6, 30⟩, none, none⟩ = some false ∧
@@ -502,7 +502,7 @@ def verordnungZulaessig (kundmachung erlassen wirksam gesetzInKraft : Datum) : B
   Datum.lt kundmachung erlassen && Datum.le gesetzInKraft wirksam
 
 /-- Nicht-Leerheit: am Tag der Kundmachung nicht, am Folgetag schon; Wirksamkeit am Tag des Inkrafttretens geht, davor nicht. -/
-theorem verordnung_beispiele :
+theorem grestg_verordnung_beispiele :
     verordnungZulaessig ⟨2013, 1, 10⟩ ⟨2013, 1, 10⟩ ⟨2013, 1, 11⟩ ⟨2013, 1, 11⟩ = false ∧
     verordnungZulaessig ⟨2013, 1, 10⟩ ⟨2013, 1, 11⟩ ⟨2013, 1, 11⟩ ⟨2013, 1, 11⟩ = true ∧
     verordnungZulaessig ⟨2013, 1, 10⟩ ⟨2013, 1, 11⟩ ⟨2013, 1, 10⟩ ⟨2013, 1, 11⟩ = false := by

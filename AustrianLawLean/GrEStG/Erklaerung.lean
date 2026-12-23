@@ -45,7 +45,7 @@ Keine davon trägt zu § 10 bei.
 * **Gleicher Tag in beiden Fassungen:** Die Frist ist in beiden Fassungen der 15. Tag des zweitfolgenden Monats; `erklaerungsFrist` hat darum keine Fassung als Eingabe.
 * **Unrichtige Angaben (`befreit_bleibt_erklaerungspflichtig`):** Nach einer Selbstberechnung mit unrichtigen Angaben ist doch zu erklären (§ 11 Abs 3 Satz 2).
 * **Schrift ab 2027 (`schrift_beispiele`):** Bei den Befreiungen des § 3 Abs 1 Z 4 und 5 ist sie ohne Verlangen zu übermitteln.
-* **Freie Endtage rücken (`erklaerung_beispiele`):** Schuld im November 2026: der 15. Jänner 2027 ist ein Freitag. Schuld im März 2026: der 15. Mai 2026 (Freitag);
+* **Freie Endtage rücken (`grestg_erklaerung_beispiele`):** Schuld im November 2026: der 15. Jänner 2027 ist ein Freitag. Schuld im März 2026: der 15. Mai 2026 (Freitag);
   Schuld im Juni 2026: der 15. August 2026 ist Samstag und Feiertag, die Frist endet am 17. August.
 * **Ausgenommen heißt nicht frei von der Erklärung (`befreit_bleibt_erklaerungspflichtig`):** Nur die Befreiung des § 3 Abs 1 Z 1 lit b und die
   Selbstberechnung entbinden.
@@ -68,7 +68,7 @@ gelesene Fassung 2010), Nachlasszeugnisse vor dem 1. Jänner 2024 ebenso (§ 18 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 10 GrEStG (Abgabenerklärung: Frist, Verpflichtete, Selbstberechnung, Zusatzleistungen), § 108 Abs 3 BAO | `schrift_beispiele`, `befreit_bleibt_erklaerungspflichtig`, `nachlasszeugnis_statt_einantwortung`, `erklaerung_beispiele`
+-- Modultabelle: § 10 GrEStG (Abgabenerklärung: Frist, Verpflichtete, Selbstberechnung, Zusatzleistungen), § 108 Abs 3 BAO | `schrift_beispiele`, `befreit_bleibt_erklaerungspflichtig`, `nachlasszeugnis_statt_einantwortung`, `grestg_erklaerung_beispiele`
 
 namespace AustrianLawLean.GrEStG.Erklaerung
 
@@ -129,7 +129,7 @@ theorem nachlasszeugnis_statt_einantwortung :
 
 /-- Nicht-Leerheit: Frist über den Jahreswechsel (Schuld November 2026: 15. Jänner 2027; Dezember 2026: 15. Februar 2027), freier Endtag
     (Juni 2026: 17. August), Zusatzleistung, ungeklärte und alte Fälle. -/
-theorem erklaerung_beispiele :
+theorem grestg_erklaerung_beispiele :
     erklaerungsFrist kalender2026 (.steuerschuld (.unbedingt ⟨2026, 11, 30⟩)) = .bis (tagNr 2027 1 15) ∧
     erklaerungsFrist kalender2026 (.steuerschuld (.unbedingt ⟨2026, 12, 1⟩)) = .bis (tagNr 2027 2 15) ∧
     erklaerungsFrist kalender2026 (.steuerschuld (.unbedingt ⟨2026, 6, 30⟩)) = .bis (tagNr 2026 8 17) ∧
@@ -203,7 +203,7 @@ def darfUebermitteln (p : Person) (parteienvertretung befreitZ4oder5 : Bool) : B
   parteienvertretung || (p == .steuerschuldnerin && befreitZ4oder5)
 
 /-- Nicht-Leerheit: Verpflichtete und Befugte. -/
-theorem uebermittlung_beispiele :
+theorem grestg_uebermittlung_beispiele :
     verpflichtet .steuerschuldnerin = some true ∧ verpflichtet (.bevollmaechtigte true) = some true ∧
     verpflichtet (.bevollmaechtigte false) = none ∧ verpflichtet .andere = none ∧
     darfUebermitteln .steuerschuldnerin false false = false ∧ darfUebermitteln .steuerschuldnerin false true = true ∧

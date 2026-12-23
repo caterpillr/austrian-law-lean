@@ -152,7 +152,7 @@ theorem bedingung_und_genehmigung_der_spaetere_tag :
 
 /-- Nicht-Leerheit mit Grenztagen: Kauf mit Genehmigung; Schenkung auf den Todesfall am 31. 7. und am 1. 8. 2008; Einantwortung am 31. 5. und am
     1. 6. 2014. -/
-theorem entstehung_beispiele :
+theorem grestg_entstehung_beispiele :
     entstehung (.genehmigungspflichtig (some ⟨2026, 11, 5⟩)) = .am ⟨2026, 11, 5⟩ ∧
     entstehung (.genehmigungspflichtig none) = .nochNicht ∧
     entstehung (.bedingt .aufschiebend ⟨2026, 3, 1⟩ (some ⟨2026, 9, 1⟩)) = .am ⟨2026, 9, 1⟩ ∧
@@ -223,7 +223,7 @@ theorem schuldner_bei_anteilen :
   decide
 
 /-- Nicht-Leerheit (§ 9 Z 1, 2, 2a, 4): Kauf, Enteignung, Zuschlag, Schenkung auf den Todesfall, Kaufanbot am Grenztag. -/
-theorem schuldner_beispiele :
+theorem grestg_schuldner_beispiele :
     schuldner .sonstiger ⟨2026, 11, 5⟩ = some [.beteiligte] ∧
     schuldner .kraftGesetzes ⟨2026, 11, 5⟩ = some [.bisherigerEigentuemer, .erwerber] ∧
     schuldner .enteignung ⟨2026, 11, 5⟩ = some [.erwerber] ∧
