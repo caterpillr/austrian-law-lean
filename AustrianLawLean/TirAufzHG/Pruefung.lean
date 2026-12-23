@@ -115,8 +115,9 @@ example : intervall ⟨2027, 1, 15⟩ .aufzugOderHebeeinrichtung = some 12 := by
 example : intervall ⟨2027, 1, 15⟩ .kleinGueterUeber100kg = some 24 := by decide
 example : intervall ⟨2027, 1, 15⟩ .kleinGueterBis100kg = some 36 := by decide
 
-/-- Vor `fassungAb` kein Urteil. -/
+/-- Ab `fassungAb`, dem ersten Tag, ein Urteil, davor keines. -/
 example : intervall ⟨2012, 12, 22⟩ .kleinGueterBis100kg = some 36 := by decide
+example : rechtzeitig ⟨2012, 12, 22⟩ ⟨2012, 12, 22⟩ = .ja := by decide +kernel
 example : intervall ⟨2007, 1, 15⟩ .kleinGueterBis100kg = none := by decide
 example : rechtzeitig ⟨2007, 1, 15⟩ ⟨2007, 1, 15⟩ = .offen := by decide +kernel
 
