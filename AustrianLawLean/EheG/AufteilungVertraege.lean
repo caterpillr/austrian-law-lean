@@ -63,6 +63,9 @@ Offene Wortfragen (Lesarten des Modells):
 * Die Gesichtspunkte beim Abweichen (Abs 4: Lebensverhältnisse, Dauer der Ehe, Beratung, Form) und die Höhe der Ausgleichszahlung.
 * Andere Gründe, aus denen eine Vereinbarung nicht gilt (etwa § 879 ABGB), auch bei Vereinbarungen nach Abs 5.
 
+Die 1978 eingeführten Aufteilungsbestimmungen gelten nicht für ältere Scheidungen (Art XXIII § 3 Abs 5 BGBl 280/1978); die
+Weiche steht am Eingang in `EheG.Aufteilung.aufteilbarNach81`, die Funktionen hier setzen sie voraus.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
