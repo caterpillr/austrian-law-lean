@@ -5965,12 +5965,13 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051380/LTI40051380.html"
    }
   ],
-  "satz": "das zu erwartende Aufkommen darf das doppelte Jahreserfordernis nicht übersteigen (§ 2 Abs 2); Grundgebühr und weitere Gebühr (§ 3 Abs 1) – Stand RIS 7. 12. 2026",
+  "satz": "das zu erwartende Aufkommen darf das doppelte Jahreserfordernis nicht übersteigen (§ 2 Abs 2), besorgt ein Gemeindeverband alle Aufgaben, nach dem Landesgesetz höchstens der Anteil der Gemeinde am Verbandsaufwand (§ 2 Abs 4; bei einem Teil der Aufgaben offen; ob die Schranke neben dem doppelten Jahreserfordernis des § 17 Abs 3 Z 4 FAG 2024 hält, ist offen); Grundgebühr und weitere Gebühr (§ 3 Abs 1) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Abfall.lean",
+   "AustrianLawLean/GemeindeAbg/AbfallAllaussagen.lean",
    "AustrianLawLean/Abgaben/Lebenslage.lean"
   ],
-  "satzname": "faktor_nicht_ueberall",
+  "satzname": "tirol_verband_offen_gdw",
   "anmerkung": "Die Gemeinden sind ermächtigt, zur Deckung des Aufwandes für die Entsorgung von Abfällen und die Abfallberatung Abfallgebühren zu erheben (§ 1); die Gemeinde setzt sie durch Verordnung fest (§ 2 Abs 1).",
   "quelle": "Tir. AbfallgebührenG §§ 1, 2 (RIS LTI12003346, LTI40051380)"
  },

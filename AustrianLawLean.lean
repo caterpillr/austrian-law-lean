@@ -1312,6 +1312,7 @@ import AustrianLawLean.FPG.SchubhaftDauer
 import AustrianLawLean.FPG.Strafen
 import AustrianLawLean.Fragen
 import AustrianLawLean.Fragen.Abfall
+import AustrianLawLean.Fragen.Abfallgebuehren
 import AustrianLawLean.Fragen.AbfuhrHaftungAllaussagen
 import AustrianLawLean.Fragen.Abgabenarten
 import AustrianLawLean.Fragen.Abgabenexekution
@@ -1773,6 +1774,7 @@ import AustrianLawLean.GelverkG.Lenker
 import AustrianLawLean.GelverkG.Strafen
 import AustrianLawLean.GelverkG.Tarif
 import AustrianLawLean.GemeindeAbg.Abfall
+import AustrianLawLean.GemeindeAbg.AbfallAllaussagen
 import AustrianLawLean.GemeindeAbg.Anliegerleistungen
 import AustrianLawLean.GemeindeAbg.Aufschliessung
 import AustrianLawLean.GemeindeAbg.Ausgleichsabgaben
