@@ -6,6 +6,9 @@ import AustrianLawLean.AussStrG.Kostenersatz
 import AustrianLawLean.AussStrG.Eheverfahren
 import AustrianLawLean.AussStrG.Obsorgeverfahren
 import AustrianLawLean.AussStrG.VorlaeufigeMassnahmenKjht
+import AustrianLawLean.AussStrG.ErwachsenenschutzVerfahrensrechte
+import AustrianLawLean.AussStrG.Pflegschaftsrechnung
+import AustrianLawLean.AussStrG.ErwachsenenvertretungAenderung
 
 /-!
 # Fragen: Verfahren außer Streitsachen
@@ -138,5 +141,43 @@ theorem frage_kindesabnahme_fristen :
     rechtsmittel107a ⟨2026, 3, 2⟩ .vorlaeufigZulaessig = some .ausgeschlossen ∧
     antragsfristEnde107a2 kalender2026 ⟨2026, 3, 2⟩ = (⟨2026, 6, 2⟩ : AustrianLawLean.Grundlagen.Datum).toTag := by
   decide
+
+open AustrianLawLean.AussStrG.ErwachsenenschutzVerfahrensrechte AustrianLawLean.AussStrG.Rekurs AustrianLawLean.Grundlagen.Fristende AustrianLawLean.AVG.Fristen in
+/-- **Frage:** Das Gericht bestellt für mich einen Erwachsenenvertreter, und ich will das nicht. Kann ich mich wehren?
+    **Antwort:** Ja, auch wenn du sonst nicht selbst vor Gericht handeln könntest (§ 116a Abs 1 AußStrG). Alle Beschlüsse werden dir zugestellt, der Bestellungsbeschluss persönlich (§ 116a Abs 2). Du kannst Rekurs
+    erheben. Es genügt, dass aus deinem Schreiben klar wird, dass du nicht einverstanden bist (§ 116a Abs 4). Die Frist ist vierzehn Tage ab der Zustellung an dich (§ 46 Abs 1). Beispiel: Zustellung am Freitag,
+    11. Dezember 2026, letzter Tag ist Montag, 28. Dezember 2026. Bis die Entscheidung rechtskräftig ist, wirkt die Bestellung nicht (§ 125); für einen einstweiligen Vertreter gilt das nicht, er ist sofort wirksam.
+    Annahme: Stand Dezember 2026, das Verfahren läuft nach den Regeln seit 1. Juli 2018. Praktisch: Schreib sofort auf, wann du den Beschluss bekommen hast, und gib dein Schreiben beim Bezirksgericht ab; der
+    Erwachsenenschutzverein berät dich. -/
+theorem frage_erwachsenenvertreter_wehren :
+    verfahrenshandlung116a ⟨2026, 12, 1⟩ true false = some .besteht ∧ mindestinhaltGenuegt ⟨2026, 12, 1⟩ true .ja = some .besteht ∧
+    rekursfristEnde46 kalender2026 (tagNr 2026 12 11) = tagNr 2026 12 28 := by
+  decide
+
+open AustrianLawLean.AussStrG.Pflegschaftsrechnung in
+/-- **Frage:** Ich bin Erwachsenenvertreterin meiner Mutter. Muss ich dem Gericht jedes Jahr eine Abrechnung schicken?
+    **Antwort:** Als Tochter bist du eine nächste Angehörige: Eine laufende Abrechnung musst du nur legen, wenn das Gericht sie aus besonderen Gründen verlangt (§ 135 Abs 2 AußStrG). Eine Antrittsrechnung und
+    am Ende eine Schlussrechnung musst du legen. Außerdem bewahrst du die Belege auf, wenn das Vermögen nennenswert ist, und meldest dem Gericht, wenn deine Mutter eine Liegenschaft erwirbt oder ihr Vermögen 15 000 Euro
+    übersteigt (§ 135 Abs 3). Annahme: Stand Dezember 2026; bei Gefahr für deine Mutter kann das Gericht eine besondere Abrechnung verlangen (§ 135 Abs 4). Wann das Gericht überhaupt überwacht, hängt vom Vermögen
+    ab (§ 133). Praktisch: Führe von Anfang an ein einfaches Kassenbuch und hebe Kontoauszüge und Rechnungen in einer Mappe auf; frag beim Amtstag, welche Termine für dich gelten. -/
+theorem frage_abrechnung_erwachsenenvertreterin :
+    rechnungPflicht135 ⟨2026, 12, 1⟩ .naechsterAngehoeriger .laufendeRechnung false = some .ausgeschlossen ∧
+    rechnungPflicht135 ⟨2026, 12, 1⟩ .naechsterAngehoeriger .antrittsrechnung false = some .besteht ∧
+    rechnungPflicht135 ⟨2026, 12, 1⟩ .naechsterAngehoeriger .schlussrechnung false = some .besteht ∧
+    sammelpflicht135 ⟨2026, 12, 1⟩ .ja false 1500001 = some ⟨true, true⟩ := by
+  decide
+
+open AustrianLawLean.AussStrG.ErwachsenenvertretungAenderung AustrianLawLean.Grundlagen.Fristende in
+/-- **Frage:** Endet die gerichtliche Erwachsenenvertretung meines Vaters von selbst?
+    **Antwort:** Ja, sie ist befristet: Bei Beschlüssen seit 1. Juli 2025 endet sie spätestens nach fünf Jahren (§ 246 Abs 1 Z 6 ABGB). Das Gericht informiert spätestens sechs Monate vor dem Ende
+    (§ 128 Abs 4 AußStrG). Wird die Erneuerung vor dem Ende beantragt, bleibt die Vertretung bis zur rechtskräftigen Entscheidung aufrecht. Ohne Erneuerung stellt das Gericht die Beendigung mit Beschluss fest.
+    Beispiel: Die Vertretung läuft bis 1. Juli 2030; ein Antrag am 3. Juni 2030 ist rechtzeitig. Annahmen: Stand Dezember 2026; für ältere Vertretungen gelten Übergangsregeln (§ 1503 ABGB). Praktisch:
+    Sprich früh mit dem Gericht oder dem Erwachsenenschutzverein, nicht erst kurz vor Ablauf, und lass dir den rechtzeitigen Antrag bestätigen. -/
+theorem frage_erwachsenenvertretung_endet :
+    informationBis ⟨2026, 12, 1⟩ ⟨2030, 7, 1⟩ = some ⟨2030, 1, 1⟩ ∧
+    antragRechtzeitig128 kalender2026 ⟨2030, 6, 3⟩ ⟨2030, 7, 1⟩ = .ja ∧
+    erneuerungAnhaengig128 kalender2026 ⟨2030, 6, 3⟩ ⟨2030, 7, 1⟩ false = .ja ∧
+    beendigungFeststellen ⟨2026, 12, 1⟩ false = some .besteht := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Ausserstreit
