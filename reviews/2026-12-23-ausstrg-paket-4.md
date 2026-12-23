@@ -1,6 +1,6 @@
 # AußStrG, Paket 4: §§ 101 bis 116 (Unterhalt, Obsorge und Kontakte, HKÜ, Vollstreckbarerklärung)
 
-Stand 23. Dezember 2026. Branch `ausstr-4`. Kein Review durch eine zweite Instanz.
+Stand 23. Dezember 2026. Branch `ausstr-4`. Review und Erledigung: `2026-12-23-ausstrg-paket-4-review.md`; dieser Bericht ist danach berichtigt.
 
 ## Umfang
 
@@ -23,7 +23,7 @@ Geändert: `AussStrG/Geltung.lean` (Geltungsbeginn je Absatz, Übergangsbestimmu
 * § 101 Abs 1 und § 107 Abs 1 Z 1: relative Anwaltspflicht; wer sich nicht vertreten lässt, ist davon nicht erfasst.
 * § 101 Abs 2: für Kosten nach der Volljährigkeit sagt Abs 2 nichts (RS0123811).
 * § 107a Abs 1 Satz 4: die drei Tage gelten nur für den Rekurs; die Beantwortung hat 14 Tage (§ 48 Abs 2). Andere Lesart: drei Tage für beides.
-* § 110 Abs 2 Satz 4: für Kontaktregelungen entscheidet das Modell nicht über unmittelbaren Zwang (‚nichtGeregelt‘). Der Auftrag las „nur für Obsorge“; der Satz selbst enthält kein „nur“. Ein Gegenschluss ist möglich und hier nicht gezogen; die Materialien wurden nicht gelesen.
+* § 110 Abs 2 Satz 4: unmittelbarer Zwang bei Kontaktregelungen ist ‚ausgeschlossen‘ (ErläutRV 224 BlgNR XXII. GP zu § 110, gelesen: nur bei Obsorge; für den persönlichen Verkehr nicht vorgesehen).
 * § 110 Abs 3 gegen RS0008614 (auch Unverhältnismäßigkeit): das Modell folgt dem Wortlaut; die Spannung steht im Modulkopf.
 * § 111 Satz 2 gegen RS0125571 (Begleitung auch von Amts wegen): beides im Kopf.
 * § 111c Abs 8 Satz 2: Berichts-, keine Entscheidungsfrist; Ende nach § 23 AußStrG verschoben.
@@ -51,7 +51,7 @@ Vorfassungen wurden über die NOR-Nummern verglichen; ihr Inhalt wird nicht gere
 * `befragung105` (Adoptionsverfahren) ist die eine Antwort für § 90 Abs 1 und § 105; § 90 Abs 2 Satz 2 führt auf `selbststaendigHandeln104`.
 * `abaenderungAusgeschlossen` (Abänderungsantrag) gilt für §§ 107 Abs 1 Z 4 und 111d.
 * `zwangsmittelZulaessig79` (Durchsetzung) wird in § 110 Abs 2 Satz 2 weiterverwendet.
-* Rekursfristen: `eigenfrist107a` und `eigenfrist114` als `Eigenfrist46` für `rekursRechtzeitig46` und `beantwortungsfristEnde48`; Sätze `ausstr_kjht_rekurs_einheitlich` und `ausstr_vollstreck_rekurs_und_beantwortung`.
+* Rekursfristen: `eigenfrist107a` und `eigenfrist114` (mit Instanz) als `Eigenfrist46` für `rekursRechtzeitig46`; Rekursbeantwortung nach § 114 über `beantwortungsfrist114` ab der Zustellung der Gleichschrift; Sätze `ausstr_kjht_rekurs_einheitlich` und `ausstr_vollstreck_rekurs_und_beantwortung`.
 * `ABGB.KjhtAufgaben.antragRechtzeitig` (acht Tage für den Träger) und die Vier-Wochen-Frist sind verschiedene Fristen.
 
 ## Geänderte veröffentlichte Ergebnisse
@@ -69,7 +69,7 @@ Vorfassungen wurden über die NOR-Nummern verglichen; ihr Inhalt wird nicht gere
 | § 107 Abs 2 bis 5, §§ 108, 109, § 110 Abs 1 und 2, § 111, § 112 Abs 1, § 115 | geltendeFassung | fruehereFassung bis 31.1.2013 | § 207i |
 | § 110 Abs 4 | geltendeFassung | fruehereFassung bis 25.4.2017 | § 207m Abs 2 |
 
-`anhoerung90` rechnet unverändert (nur umgestellt auf `befragung105`). Keine Signatur geändert; neu in `Geltung` die Konstanten und Übergangsfunktionen des Pakets, neu `Adoptionsverfahren.befragung105`.
+`anhoerung90` rechnet unverändert (nur umgestellt auf `befragung105`). Keine Signatur eines früher veröffentlichten Moduls geändert; neu in `Geltung` die Konstanten und Übergangsfunktionen des Pakets, neu `Adoptionsverfahren.befragung105`. `stand` meldet für § 102 Abs 1, 2 und 4 seit dem Review ab 13. Dezember 2003 ‚geltendeFassung‘. Beide Änderungen an `stand` stehen in `CORRECTIONS.md`.
 
 ## Nicht modelliert
 
@@ -77,7 +77,7 @@ Je Modulkopf. Die wichtigsten: Streitwertberechnung im Unterhalt, Verweigerungsr
 
 ## Rechtsprechung
 
-Alle Treffer der Rechtssatzabfragen je Paragraph (höchstens 50; § 107 mit 50 Treffern mit Grenze 100 nachgeprüft) sind in den Modulköpfen eingeordnet oder als nicht einschlägig aufgezählt. Ein großer Teil unter §§ 102 bis 116 betrifft das AußStrG 1854. VfGH: keine Aufhebung; G 217/2026 (§ 107a Abs 1 letzter Satz) als unzulässig zurückgewiesen. VwGH nicht abgefragt, Entscheidungstexte nicht gesondert durchsucht.
+Alle Treffer der Rechtssatzabfragen je Paragraph (höchstens 50; § 107 mit 50 Treffern mit Grenze 100 nachgeprüft) sind in den Modulköpfen eingeordnet oder als nicht einschlägig aufgezählt. Ein großer Teil unter §§ 102 bis 116 betrifft das AußStrG 1854. VfGH: keine Aufhebung gefunden (Suchworte und Treffer im Review-Bericht, ‚Erledigung‘); G 217/2026 (§ 107a Abs 1 letzter Satz) als unzulässig zurückgewiesen. VwGH nicht abgefragt, Entscheidungstexte nicht gesondert durchsucht.
 
 ## Mutation
 

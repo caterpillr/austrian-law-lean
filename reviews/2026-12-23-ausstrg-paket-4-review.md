@@ -164,3 +164,38 @@ Klasse 1: 5 (Befunde 1 bis 5). Klasse 2: 2 (6, 7). Klasse 3: 0. Klasse 4: 2 (8, 
 7. Fehlende Voraussetzung ergibt ‚nicht geregelt‘ statt ‚ausgeschlossen‘.
 8. Ungenaue und grammatisch falsche Stellen in zwei Antworten.
 9. `stand 102 1` und `auskunftspflicht102` widersprechen sich für 2004.
+
+## Erledigung
+
+23. Dezember 2026. Jeder Befund wurde am Normtext und, wo genannt, an Materialien oder Entscheidung geprüft. Alle neun tragen; Befund 6 ist schwächer, als er klingt (ein Rekurs richtet sich immer gegen eine Entscheidung erster Instanz, die Instanz ist jetzt trotzdem Eingabe).
+
+1. **Erledigt.** ErläutRV 224 BlgNR XXII. GP zu § 110 selbst gelesen (parlament.gv.at, `XXII/I/224`): unmittelbarer Zwang ‚nur‘ bei Obsorgeentscheidungen, beim persönlichen Verkehr ‚nicht vorgesehen‘. `unmittelbarerZwang110` gibt für Kontakte ‚ausgeschlossen‘. Keine zweite Antwort: `Durchsetzung.zwangsmittelZulaessig79` führt ihn nicht als Zwangsmittel, § 85 Abs 3 (Gewebeproben) ist ein anderer Fall, in Fragen und ABGB-Modulen kommt er beim Kontaktrecht nicht vor (Stichwortsuche).
+2. **Erledigt.** Minderjährig ist, wer noch nicht 18 ist (§ 21 Abs 2 ABGB), am Tag der Verfahrenshandlung, bei § 104 Abs 3 am Tag des Antrags, bei § 108 am Tag der Entscheidung. Neu `minderjaehrigAm`; geprüft in `selbststaendigHandeln104` (auch Annahme nach § 90 Abs 2), `verfahrenshilfeRevisionsrekurs104`, `befragungInPflegeUndKontakt105` (**neuer Parameter `geburtstag`**), `anhoerungDurchAndereInPflege105` und `ablehnungDurchKind108`. Volljährige: ‚nicht geregelt‘ durch die Sonderregel. Grenztage 14 und 18 beidseitig samt 29. Februar (`ausstr_kind_minderjaehrigkeit_grenzen`, `ausstr_obsorge_ablehnung108`). § 104a endet ohnehin unter 16; `anhoerung90` hat die Minderjährigkeit als Eingabe. Für ein beim 18. Geburtstag anhängiges Verfahren fand sich in den abgefragten Rechtssätzen nichts; das Modell regelt es nicht.
+3. **Erledigt.** `frage_obsorge_anwalt`: erste und zweite Instanz selbst, Revisionsrekurs nur mit Vertretung; der Satz rechnet beides aus `Vertretung`.
+4. **Erledigt.** RS0129658, 4 Ob 139/14s und 4 Ob 83/18m im Volltext gelesen. Neue Maßnahmenart `psychotherapie` (ausgeschlossen); für `sonstige` neue Wertung `gleichwertig` (Voreinstellung offen). Modulkopf berichtigt.
+5. **Erledigt.** Die Beantwortungsfrist läuft ab der Zustellung der Gleichschrift: neu `beantwortungsfrist114`; der Satz hat für Rekurs und Beantwortung getrennte Beginne. `beantwortungsfrist107a` nimmt schon die Zustellung der Gleichschrift. In `AuslandsAnerkennung` (§§ 91b, 98) ist `zustellung` bereits als die an diese Partei, bei der Beantwortung die der Gleichschrift, beschrieben (`rechtzeitigAnerkennung`); sonst rechnet niemand mit `Eigenfrist46` eine Beantwortung ab der Zustellung der Entscheidung. Kein Ergebnis früherer Pakete geändert.
+6. **Erledigt.** `eigenfrist114` hat den Parameter `gegenEntscheidungErsterInstanz`; sonst ‚keine eigene Frist‘.
+7. **Erledigt, etwas weiter.** `durchsetzbar110` gibt bei feststehend fehlender Bestimmtheit ‚ausgeschlossen‘ (RS0130949), `unmittelbarerZwang110` bei feststehend unangemessenem Zwang (RS0008614), `massnahmeAnzuordnen107` bei jeder feststehend fehlenden Voraussetzung: Erforderlichkeit (RS0129700), Anhaltspunkte (RS0129701) und die Grenze ‚soweit … nicht‘, weil Abs 3 die Grundlage des Eingriffs ist.
+8. **Erledigt.** ‚hört das Kind grundsätzlich an‘, der unbelegte Satz zum Gespräch und zur Ablehnung gestrichen, ‚so kannst du … oder kann das Kind‘; die Altersangabe nennt jetzt auch den 18. Geburtstag.
+9. **Erledigt.** `stand 102 1`, `2` und `4` geben ab 13. Dezember 2003 ‚geltendeFassung‘ (§ 204 Abs 4). Zeile in `CORRECTIONS.md`, ebenso für die Stichtage, die Paket 4 in `stand` eingetragen hat.
+
+**Geänderte Signaturen:** `eigenfrist114` (Instanz), `befragungInPflegeUndKontakt105` (Geburtstag), `Massnahmenlage107` (Feld `gleichwertig`), `Massnahme107` (`psychotherapie`). Neu: `beantwortungsfrist114`, `minderjaehrigAm`. `Geltung`: nur `stand` ändert Ergebnisse, Signatur gleich.
+
+**VfGH zu §§ 101 bis 116:** Normabfrage je `AußStrG §101` bis `§116` (samt 107a, 107b, 111a): nur KI 3/2024, G 217/2026 und KI 18/2019. Textsuche ‚AußStrG AND Obsorge AND aufgehoben‘ (0), ‚§ 107 AußStrG‘ (G 97/2019, G 219/2016, beide zurückgewiesen), ‚§ 107a AußStrG‘ (0), ‚§ 108 AußStrG‘ (G 329/2018 zu anderen Bestimmungen, G 208/02 zum alten Recht), ‚§ 110 AußStrG‘ (G 164/2020 zum VVG). Keine Aufhebung in §§ 101 bis 116 gefunden.
+
+**Offen:**
+* `besuchsbegleitung111`: verlangt das Wohl die Begleitung nicht, bleibt es ‚nicht geregelt‘, obwohl RS0118258 das Wohl als Voraussetzung nennt (nicht Teil der Befunde).
+* Die Verhältnismäßigkeit nach RS0129701 ist keine eigene Eingabe; sie steckt in den Grenzen des § 107 Abs 3.
+* Verfahren, in denen das Kind 18 wird.
+
+**Mutation** (`tools/mutiere.py -j 1`, nur geänderte und neue Definitionen):
+
+| Modul | Mutanten | gültig | getötet | überlebt |
+| --- | --- | --- | --- | --- |
+| DurchsetzungObsorge | 19 | 12 | 9 | 3 |
+| Obsorgeverfahren | 39 | 36 | 30 | 6 |
+| MinderjaehrigeImVerfahren | 51 | 41 | 35 | 6 |
+| Vollstreckbarerklaerung | 8 | 4 | 4 | 0 |
+| Geltung (`stand`) | 20 | 20 | 20 | 0 |
+
+Die 15 Überlebenden sind gleichwertig: 12 ändern in `nurGeltend p a` eine Nummer auf eine Stelle mit demselben Geltungsbeginn (die Grenzsätze prüfen den Tag davor und danach), 3 vertauschen die Argumente von `Wertung.und`.
