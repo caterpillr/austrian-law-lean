@@ -36,10 +36,11 @@ theorem frage_vwgh :
     vwghKeinRaum .ja = .ja := by
   decide
 
-/-- **Frage:** Ist ein eindeutiger Wortlaut nach dem OGH die Grenze jeder juristischen Argumentation, auch der Analogie?
-    **Antwort:** Offen ohne Wertung: Nach RS0008765 ist er es nicht, nach dem Beisatz T2 gilt das aber nicht, wenn er keine
+/-- **Frage:** Ein Wortlaut ist eindeutig. Gilt dann der Satz des OGH, er sei keine unübersteigbare Grenze juristischer
+    Argumentation?
+    **Antwort:** Offen ohne Wertung: RS0008765 sagt es, nach dem Beisatz T2 gilt das aber nicht, wenn der Wortlaut keine
     offenbaren Wertungswidersprüche provoziert, mit dem Wertungskonsens nicht unvereinbar ist und der Natur der Sache nicht
-    zuwiderläuft. -/
+    zuwiderläuft. Ob eine Analogie zulässig ist, ist damit nicht beantwortet. -/
 theorem frage_grenze_der_argumentation :
     keineGrenze ⟨.offen, .offen, .offen⟩ = .offen ∧ keineGrenze ⟨.ja, .offen, .offen⟩ = .ja ∧
     keineGrenze ⟨.nein, .nein, .nein⟩ = .nein := by
