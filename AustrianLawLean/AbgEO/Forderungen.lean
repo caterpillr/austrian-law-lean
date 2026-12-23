@@ -69,12 +69,12 @@ Treffer). Verwaltungsrecht, daher VwGH.
 
 Zu § 68 Abs 1 und § 69 Abs 3 (Jahresfrist, Rundung) wurde in VwGH und Justiz nichts gefunden (abgefragt am 23. Dezember 2026: Norm ‚AbgEO §68‘ und
 ‚AbgEO §69‘). Zum gleichlautenden § 299 Abs 1 EO (**Analogie**):
-* **OGH RS0003941** (9 ObA 89/88; ECLI:AT:OGH0002:1988:RS0003941): »Ein durch Lohnpfändung erworbenes Pfandrecht erlischt, wenn der Verpflichtete das
+* **OGH RS0003941** (9 ObA 89/88, 13. April 1988; ECLI:AT:OGH0002:1988:RS0003941): »Ein durch Lohnpfändung erworbenes Pfandrecht erlischt, wenn der Verpflichtete das
   Arbeitsverhältnis auflöst, selbst wenn er später mit demselben AG einen neuen Arbeitsvertrag schließt.« Zur früheren Rechtslage ergangen. Im selben
   Rechtssatz ist 9 ObA 107/01b (2001) als gegenteilig geführt: Die Erstreckung gelte auch bei einem neuen Arbeitsverhältnis mit demselben Arbeitgeber
   innerhalb der damaligen Sechsmonatsfrist, sofern sich beide im Wesenskern nicht unterscheiden. Für die Zeit nach der Frist führt das Modell das
   Erlöschen als eigene Folgerung (`erstreckungNachRsp`).
-* **OGH 9 Ob 9/18s** (28. Juni 2018; zu einer vertraglichen Verpfändung): Die Unterbrechung setze die Identität des Drittschuldners voraus.
+* **OGH 9 Ob 9/18s** (28. Juni 2018; ECLI:AT:OGH0002:2018:0090OB00009.18S.0628.000; zu einer vertraglichen Verpfändung): Die Unterbrechung setze die Identität des Drittschuldners voraus.
 
 ## Befunde
 
