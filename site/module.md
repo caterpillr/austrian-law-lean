@@ -2075,7 +2075,7 @@
 | [`OeZG/Offenhaltezeiten.lean`](AustrianLawLean/OeZG/Offenhaltezeiten.lean) | §§ 3 bis 6, 8 bis 11 ÖZG, § 27 ARG; keine Rechtsprechung | `ohne_verordnung_ruhetage_geschlossen`, `verordnung_nie_strenger`, `hoechstmass_mindestens_72`, `gesamtOk_mit_verordnung`, `voller_rahmen_ueberschreitet`, `bedienung_nach_ende` |
 | [`OFG/Anspruch.lean`](AustrianLawLean/OFG/Anspruch.lean) | § 1 OFG, VwGH 2013/09/0136, 2009/09/0062 | `haft_ohne_schwere_12`, `schwere_leiden_offen`, `zeitraum_zwingend`, `verfolgung_ohne_kampf` |
 | [`OFG/Leistungen.lean`](AustrianLawLean/OFG/Leistungen.lean) | §§ 4, 11 Abs 2 OFG | `ausweis_nach_buchstabe`, `vermutung_ab_75`, `vermutetMde_mono` |
-| [`OoeAufzG/Pruefung.lean`](AustrianLawLean/OoeAufzG/Pruefung.lean) | § 8 Abs 1 Oö. Aufzugsgesetz 1998 (Verordnungsvorbehalt) | `rechtzeitig`, `anordnung_nur_strenger` |
+| [`OoeAufzG/Pruefung.lean`](AustrianLawLean/OoeAufzG/Pruefung.lean) | § 8 Abs 1 Oö. Aufzugsgesetz 1998 (Verordnungsvorbehalt) | `rechtzeitig`, `frist` |
 | [`OoeBauO/Querschnitt.lean`](AustrianLawLean/OoeBauO/Querschnitt.lean) | §§ 24, 25, 26 Oö. BauO 1994 | `gartenhaus_randfaelle`, `pool_volumen_egal`, `carport_randfaelle` |
 | [`OoeFischG/Legitimation.lean`](AustrianLawLean/OoeFischG/Legitimation.lean) | §§ 13, 14, 15, 16, 20 Oö. Fischereigesetz 2020 | `jahreskarte_ab_zwoelf`, `dritte_gastkarte_nie`, `sperre_endet_spaetestens`, `fischfang_ohne_legitimation_nie_zulaessig` |
 | [`OoeFischG/Schonzeit.lean`](AustrianLawLean/OoeFischG/Schonzeit.lean) | §§ 30, 48 Oö. Fischereigesetz 2020 | `entnahme_erlaubt_genau_dann`, `ohne_legitimation_strenger_als_vergessen`, `verfall_nur_bei_schwerem` |
