@@ -8,11 +8,14 @@ import AustrianLawLean.StVG.Anstalten
 import AustrianLawLean.StVG.Arbeitspflicht
 import AustrianLawLean.StVG.VerpflegungKleidungHaftraum
 import AustrianLawLean.StVG.Verwahrnisse
+import AustrianLawLean.StVG.Briefverkehr
+import AustrianLawLean.StVG.SchwangerschaftUndKind
+import AustrianLawLean.StVG.Unfallrente
 
 /-!
 # Fragen: Strafvollzug und Bewährungshilfe
 
-Beispielfragen an die Module von AP 154 und an das StVG-Paket 2 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
+Beispielfragen an die Module von AP 154 und an die StVG-Pakete 2 und 3 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
 (Prognose, Missbrauchsgefahr, „geeignete“ Unterkunft) sind in den Fragen als gegeben angenommen. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -156,5 +159,38 @@ theorem frage_eigengeld_pfaendung :
     pfaendbarEigengeldCent ⟨2026, 12, 23⟩ 130000 200000 .anderer = some 70000
       ∧ pfaendbarEigengeldCent ⟨2026, 12, 23⟩ 130000 200000 .vorsaetzlicherSchadenAnstaltsgut = some 200000 := by
   decide
+
+/-! ## Briefe in der Haft -/
+
+open AustrianLawLean.StVG.Briefverkehr in
+/-- **Frage:** Ich bin in Österreich in Strafhaft. Darf die Anstalt meine Briefe lesen? **Antwort:** Das hängt davon ab, an wen oder von wem. Gewöhnliche Briefe dürfen stichprobenweise gelesen werden (§ 90 Abs 1 StVG). Briefe von meinem Anwalt
+    darf die Anstalt nur in meiner Gegenwart und nur bei einem begründeten Verdacht öffnen und nur dann lesen, wenn der Inhalt eine Gefahr für die Sicherheit oder eine Straftat befürchten lässt (§ 90b Abs 3). Ohne Verdacht also nicht. -/
+theorem frage_briefe_lesen :
+    lesenNachParagraph90 true true .nein .nein = .besteht
+      ∧ oeffnen .rechtsbeistand .eingehend true true ⟨.nein, .nein, .nein, .nein⟩ = .ausgeschlossen
+      ∧ lesen .rechtsbeistand .eingehend true ⟨.nein, .nein, .nein, .nein⟩ = .ausgeschlossen := by
+  decide
+
+/-! ## Kind in der Haft -/
+
+open AustrianLawLean.StVG.SchwangerschaftUndKind in
+/-- **Frage:** Ich verbüße in Österreich eine Strafe und habe ein Baby (geboren am 10. März 2027). Darf es bei mir bleiben? **Antwort:** Wenn ich das Recht auf Pflege und Erziehung habe und kein Nachteil für das Kind zu befürchten ist, darf ich es
+    bis zu seinem zweiten Geburtstag bei mir behalten (§ 74 Abs 2 StVG). Danach nur, wenn der Anstaltsleiter es erlaubt, die Anstalt dafür eingerichtet ist und am zweiten Geburtstag höchstens noch ein Jahr Strafe offen ist, längstens bis zum dritten
+    Geburtstag; einen Anspruch darauf habe ich nicht. -/
+theorem frage_kind_bei_der_mutter :
+    kindBeiSichBehalten true true .nein ⟨2027, 3, 10⟩ ⟨2028, 6, 1⟩ = .besteht
+      ∧ kindBeiSichBehalten true true .nein ⟨2027, 3, 10⟩ ⟨2029, 3, 10⟩ = .ausgeschlossen := by
+  decide +kernel
+
+/-! ## Arbeitsunfall in der Haft -/
+
+open AustrianLawLean.StVG.Unfallrente in
+/-- **Frage:** Ich hatte bei der Arbeit in einer österreichischen Justizanstalt einen Unfall und kann seither schlechter arbeiten. Bekomme ich eine Rente? **Antwort:** Ab der Entlassung ja, wenn ich den Unfall nicht selbst vorsätzlich
+    herbeigeführt habe, die Erwerbsfähigkeit um mindestens 20 Prozent und länger als drei Monate gemindert ist und das nach der Entlassung noch andauert (§ 79 Abs 1 StVG). Über die Leistungen entscheidet das Justizministerium (§ 84 Abs 1). -/
+theorem frage_unfallrente_nach_haft :
+    anspruchAufRente .besteht 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .besteht
+      ∧ anspruchAufRente .besteht 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ false true = .ausgeschlossen
+      ∧ anspruchAufRente .besteht 15 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .ausgeschlossen := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Strafvollzug
