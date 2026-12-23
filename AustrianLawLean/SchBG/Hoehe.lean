@@ -145,8 +145,9 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
   Antrag am 19.06.2020 gestellt, weshalb gemäß § 18 Abs. 3 SchBG 1983 der Anspruch für die Monate Februar bis Mai
   2020 entfällt.“ und in der Rechnung „4 Monate Kürzung wg. verspäteter Einreichung“ (die Wiedergabe des Bescheids
   in derselben Entscheidung nennt den 19.07.2020; maßgeblich ist die Feststellung des Gerichts). Der Antragsmonat
-  zählt dort mit. Für das Unterrichtsjahr (`gebuehrendeZehntel`) ist das eine **Analogie**: derselbe Satz 2 des
-  § 18 Abs 3 („die vor der Einbringung des Antrages liegenden Monate“) gilt für beide.
+  zählt dort mit. Für das Unterrichtsjahr (`gebuehrendeZehntel`) entscheidet das Gericht damit nichts; derselbe
+  Satz 2 des § 18 Abs 3 („die vor der Einbringung des Antrages liegenden Monate“) gilt für beide, und sein Zweck
+  steht in den Materialien (Abschnitt ‚Materialien zum Antragsmonat‘).
 * Abfragen: `ris.py judikatur "SchBeihG 1983 §12" --gericht Vwgh` (4 Treffer, alle 92/10/0434),
   `"SchBeihG 1983 §9"` und `"SchBeihG 1983 §18"` beim VwGH (0 Treffer), Volltext ‚Schülerbeihilfe zweiten
   Elternteil Absetzbetrag‘ beim BVwG (4 Treffer). Zum Absetzbetrag für den zweiten Elternteil (§ 12 Abs 9: „Für
@@ -166,14 +167,29 @@ Verordnung 2025 (`betraegeFuerSchuljahr`).
   nicht, und „Bei einer materiell-rechtlichen Fallfrist kommt eine Wiedereinsetzung in den vorigen Stand
   grundsätzlich nicht in Betracht.“ (Verfahren, nicht modelliert) Ob der Monat des Antrags noch zählt, entscheidet es nicht (im Fall lag der ganze Zeitraum Jahre davor).
 
+## Materialien zum Antragsmonat (§ 18 Abs 3 Satz 2, Issue #786)
+
+ErläutRV 350 BlgNR XIII. GP (1972), zu Art. I Z 7 (S. 5; gelesen im gescannten Original auf parlament.gv.at am
+23. 12. 2026). Die Vorlage betrifft § 15 Abs 3 des Schülerbeihilfengesetzes, BGBl. Nr. 253/1971, nach Aufbau und
+Wortlaut die Vorgängerbestimmung des § 18 Abs 3. Bis dahin bestand bei einem späten Antrag der Anspruch erst
+‚ab dem auf die Einbringung des vollständigen Antrages folgenden Monat‘ (Gegenüberstellung). Zum neuen Satz 2:
+‚Der zweite Satz soll eine Härte beseitigen, die dadurch entsteht, daß im Falle eines verspäteten Ansuchens auch
+für den Monat, in dem das Ansuchen eingebracht wird, kein Anspruch auf Beihilfen besteht.‘ Der Antragsmonat
+soll also zählen. Der Satz 2 der Vorlage („die vor der Einbringung des Antrages liegenden Monate“) hat denselben
+Wortlaut wie der geltende. Die Regierungsvorlage 831 BlgNR XV. GP (1981) führt ihn so als damals geltende Fassung
+an (mit einer anderen Frist in Satz 1, ‚zweiten Monates‘) und verlängert die Frist bis Ende Dezember; sie nennt
+unter den Änderungen des Gesetzes BGBl. Nr. 285/1972. Dass diese Novelle die Vorlage 350 umsetzt, ist daraus
+geschlossen, nicht am Bundesgesetzblatt geprüft; ein Ausschussbericht wurde nicht gelesen. Materialien sind
+Auslegungsbehelf, keine Rechtsprechung.
+
 ## Befunde
 
 * **Der Antrag im Jänner statt im Dezember kostet vier Zehntel (`antrag_ende_dezember_voll`,
   `antrag_jaenner_sechs_zehntel`, `spaeter_nie_mehr`):** Ein Antrag bis Ende Dezember bringt die volle
   Jahresbeihilfe, ein Antrag im Jänner nur sechs Zehntel (Jänner bis Juni), § 18 Abs 3; das gilt für Schul-, Heim-
-  und Fahrtkostenbeihilfe (§ 18 Abs 3 nennt §§ 9, 11 und 11a). Lesart: der Monat des Antrags zählt noch mit (er
-  liegt nicht „vor der Einbringung“; für das Halbjahr so BVwG W128 2235160-2, für das Unterrichtsjahr Analogie;
-  BVwG W129 2345433-1 lässt die Frage offen),
+  und Fahrtkostenbeihilfe (§ 18 Abs 3 nennt §§ 9, 11 und 11a). Der Monat des Antrags zählt noch mit (er
+  liegt nicht „vor der Einbringung“; so der Zweck des Satzes nach den Materialien zur Fassung 1972, ErläutRV 350 BlgNR XIII. GP, für das Halbjahr
+  einer Semesterform auch die Rechnung in BVwG W128 2235160-2; BVwG W129 2345433-1 lässt die Frage offen),
   das Unterrichtsjahr hat die zehn Monate September bis Juni.
 * **Keine Sprungstelle bei den Eltern (`elternstaffel_grenzrate`, `elternstaffel_monoton`):** Für jede geordnete
   Tabelle und jede Bemessungsgrundlage gilt: Ein Euro mehr Bemessungsgrundlage der Eltern erhöht die zumutbare
@@ -997,7 +1013,8 @@ inductive Antrag where
   deriving DecidableEq, Repr
 
 /-- § 18 Abs 3: Zahl der Zehntel, die gebühren. Bis Ende Dezember (Monat 4) alle zehn; sonst entfallen die Monate
-    vor dem Antragsmonat (Lesart: der Antragsmonat zählt mit). -/
+    vor dem Antragsmonat. Der Antragsmonat zählt mit
+    (Materialien zur Fassung 1972, ErläutRV 350 BlgNR XIII. GP, siehe Kopf). -/
 def gebuehrendeZehntel : Antrag → Nat
   | .vorBeginn => 10
   | .imMonat k => if k ≤ 4 then 10 else 11 - k
