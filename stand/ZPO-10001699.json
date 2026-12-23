@@ -368,6 +368,7 @@
         "AustrianLawLean/UbG/Fristen.lean",
         "AustrianLawLean/VfGG/FristberechnungVfGH.lean",
         "AustrianLawLean/ZPO/Fristberechnung125.lean",
+        "AustrianLawLean/ZPO/Urteilsinhalt404.lean",
         "AustrianLawLean/ZPO/Verfahrensgang.lean"
       ],
       "notiz": "Abs 1 und 2 zitiert"

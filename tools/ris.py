@@ -296,6 +296,10 @@ def judikatur(norm: str | None, gericht: str, anzahl: int, mit_text: bool, suchw
     print(f"{hits} Treffer für {was} ({gericht}), gezeigt: {len(docs)}")
     if entscheidungstexte:
         print("Gesucht in den Entscheidungstexten, nicht in den Rechtssätzen.")
+        if norm and gericht == "Justiz":
+            # Stichproben 22. 12. 2026: ZPO §569 nur 1947/1950, ABGB §1111 nur 1950 bis 1983
+            print("Warnung: Bei der Justiz tragen fast nur alte Entscheidungstexte eine Norm, neuere fehlen in dieser Suche. "
+                  "Besser die Norm in die Suchworte nehmen, z. B. --suchworte \"'§ 569 ZPO' UND Werktag\".", file=sys.stderr)
     elif gericht in NUR_RECHTSSAETZE:
         print("Gesucht nur in den Rechtssätzen; die Entscheidungstexte durchsucht --entscheidungstexte.")
     print()
@@ -1169,7 +1173,8 @@ def main(argv: list[str]) -> int:
         p.add_argument("norm", nargs="?", help="Norm wie im RIS, z. B. 'ABGB §367', 'B-VG Art44', 'EStG 1988 §33'")
         p.add_argument("--suchworte", help="Suchworte, z. B. 'bewegliches System' oder 'Überbot UND Exekutionsordnung'")
         p.add_argument("--entscheidungstexte", action="store_true",
-                       help="in den Entscheidungstexten suchen; ohne diese Option durchsucht das RIS bei Justiz, Vfgh und Vwgh nur die Rechtssätze")
+                       help="in den Entscheidungstexten suchen; ohne diese Option durchsucht das RIS bei Justiz, Vfgh und Vwgh nur die Rechtssätze; "
+                            "bei Justiz nicht mit einer Norm verbinden (findet fast nur alte Entscheidungen)")
         p.add_argument("--gericht", choices=GERICHTE, default="Justiz",
                        help="Justiz (OGH und andere ordentliche Gerichte), Vfgh, Vwgh, … (Standard: Justiz)")
         p.add_argument("--anzahl", type=int, choices=sorted(SEITE), default=10, help="Treffer pro Seite")

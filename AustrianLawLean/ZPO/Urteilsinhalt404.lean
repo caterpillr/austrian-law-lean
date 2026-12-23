@@ -3,7 +3,7 @@ import AustrianLawLean.ZPO.Bevollmaechtigte34
 /-!
 # Urteilsinhalt, Bindung an die Anträge, Leistungsfrist, Rechtskraft (§§ 404, 405, 406, 407, 408, 409, 410, 411 ZPO)
 
-Das Modul erfasst, was das Urteil enthalten darf und muss: die Erledigung aller Hauptsacheanträge und das gemeinschaftliche Urteil bei verbundenen Rechtsstreitigkeiten (§ 404), die Bindung des Gerichts an die Anträge (§ 405), die Fälligkeit bei der Verurteilung und die Alimente für die Zukunft (§ 406), die Sicherheitsleistung bei Geldrenten (§ 407), die Entschädigung für mutwillige Prozessführung (§ 408), die Leistungsfrist mit ihrem Beginn (§ 409), die Lösungsbefugnis (§ 410) und die Rechtskraft des Urteils mit ihrem Umfang (§ 411). Unbestimmte Begriffe („offenbar notwendig“, „offenbar mutwillig“, „erheblich verschlechtert“) sind Wertungen der Eingabe; die Leistungsfrist ist eine richterliche Frist, deren Ende über die Bausteine der Fristberechnung läuft (§ 126 Abs 1 nennt gesetzliche und richterliche Fristen).
+Das Modul erfasst, was das Urteil enthalten darf und muss: die Erledigung aller Hauptsacheanträge und das gemeinschaftliche Urteil bei verbundenen Rechtsstreitigkeiten (§ 404), die Bindung des Gerichts an die Anträge (§ 405), die Fälligkeit bei der Verurteilung und die Alimente für die Zukunft (§ 406), die Sicherheitsleistung bei Geldrenten (§ 407), die Entschädigung für mutwillige Prozessführung (§ 408), die Leistungsfrist mit ihrem Beginn (§ 409), die Lösungsbefugnis (§ 410) und die Rechtskraft des Urteils mit ihrem Umfang (§ 411). Unbestimmte Begriffe („offenbar notwendig“, „offenbar mutwillig“, „erheblich verschlechtert“) sind Wertungen der Eingabe; die Leistungsfrist wird als materielle Frist gerechnet (`Grundlagen.Fristende`, `Regel.zivilrecht`), die Verschiebung nach § 126 Abs 2 ZPO steht als Gegenlesart daneben.
 
 Fassung: RIS, geltende Fassung vom 18. Dezember 2026, CC BY 4.0, ZPO (Gesetzesnummer `10001699`): § 404 (`NOR12020541`), § 405 (`NOR12020542`), § 406 (`NOR12020543`), § 407 (`NOR12020544`), § 408 (`NOR12020545`), § 409 (`NOR12020546`), § 410 (`NOR12020547`), § 411 (`NOR12020548`).
 
@@ -124,8 +124,13 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze zur Wertsicherung un
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Beginn der Leistungsfrist (§ 409 Abs 3):** Der Text rechnet im ersten Fall „von dem Tage an“, an dem das Urteil wirksam geworden ist, im zweiten „von dem Tage nach“ dem Eintritt der Rechtskraft; § 125 Abs 1 lässt den Tag des Ereignisses nicht mitzählen. Ob der Wirksamkeitstag im ersten Fall mitzählt (Ende 13 Tage danach) oder nicht (14 Tage danach), ist offen. Das Modell führt die Lesart als Pflichtparameter (`Lesart409`, kein Standardwert) und zeigt den Unterschied an einem Beispiel (`lesarten_409_verschieden`: 14. gegen 15. 12. 2026, 24. gegen 28. 12. 2026); `leistungsfristEndeOffen` gibt bei verschiedenen Enden `offen`. Im zweiten Fall wirkt die Lesart nicht.
-* **Fristverschiebung der Leistungsfrist:** § 126 Abs 1 nennt gesetzliche und richterliche Fristen, und Abs 2 spricht vom Ende ‚einer Frist‘ ohne Einschränkung; die Leistungsfrist ist eine richterliche Frist, ihr Ende verschiebt sich nach dem Wortlaut (`leistungsfristEnde`). Offen ist nur, ob an das Gericht gerichtete Ordnungsfristen als ‚Fristen‘ im Sinn des Abs 2 gelten; das betrifft die Leistungsfrist nicht.
+* **Beginn der Leistungsfrist (§ 409 Abs 3):** Der Text rechnet im ersten Fall „von dem Tage an“, an dem das Urteil wirksam geworden ist, im zweiten „von dem Tage nach“ dem Eintritt der Rechtskraft; § 125 Abs 1 lässt den Tag des Ereignisses nicht mitzählen (ist die Frist materiell, so gelten die §§ 123 bis 129 ZPO nicht, und dasselbe folgt aus § 902 Abs 1 ABGB, `NOR12018626`, und Art 3 Abs 1 EuFrÜb). Ob der Wirksamkeitstag im ersten Fall mitzählt (Ende 13 Tage danach) oder nicht (14 Tage danach), ist offen. Das Modell führt die Lesart als Pflichtparameter (`Lesart409`, kein Standardwert) und zeigt den Unterschied an einem Beispiel (`lesarten_409_verschieden`: 14. gegen 15. 12. 2026, 24. gegen 28. 12. 2026); `leistungsfristEndeOffen` gibt bei verschiedenen Enden `offen`. Im zweiten Fall wirkt die Lesart nicht.
+* **Fristverschiebung der Leistungsfrist (§ 409):** Der Paragraph sagt nicht, was gilt, wenn die Leistungsfrist an einem freien Tag endet, und keine gelesene Entscheidung entscheidet es.
+  * **Lesart des Modells:** Die Frist ist materiell, weil sie bestimmt, bis wann der Verpflichtete dem Gegner leistet, nicht bis wann er im Verfahren handelt. § 903 Satz 3 ABGB (`NOR12018627`) stellt ausdrücklich auf den letzten Tag ab, der „für eine Leistung“ bestimmt ist, und Art 1 Abs 1 EuFrÜb (`NOR12010622`) erfasst Fristen, die „von einem Gericht“ festgesetzt sind. Danach rückt das Ende von Samstag, Sonntag und Feiertag auf den nächsten Werktag; am Karfreitag hängt es davon ab, ob er noch notifiziert ist (`Regel.zivilrecht`).
+  * **Beleg:** OGH 7 Ob 157/07z (26. 9. 2007, `JJT_20070926_OGH0002_0070OB00157_07Z0000_000`, zu § 382b Abs 4 EO) nennt die Leistungsfrist als Beispiel: Sie werde »als materiell-rechtliche Frist« oder als Frist »mit materiell-rechtlichem und prozessualen Charakter« angesehen, und auch für die zweite Ansicht seien die §§ 123 bis 129 ZPO nach Buchegger nicht anwendbar. Die Frage war dort »nicht abschließend zu beantworten«. Für »alle materiell-rechtlichen Fristen des Privatrechts« gilt danach die Verschiebung nach § 903 Satz 3 ABGB und Art 5 EuFrÜb, auch am Samstag. Dass die Leistungsfrist so rückt, ist eine **Folgerung** daraus, nicht entschieden.
+  * **Gegenlesart:** § 126 Abs 1 ZPO (`NOR40138482`) nennt gesetzliche und richterliche Fristen, Abs 2 spricht vom Ende ‚einer Frist‘ ohne Einschränkung. Danach rückt auch ein Ende am Karfreitag fest (`leistungsfristEndeNach409` mit `Regel.zpo126`). An Samstagen, Sonntagen und Feiertagen führen beide Lesarten zum selben Tag.
+  * **Rechnung:** Die offene Lesart wird nicht entschieden: `leistungsfristEnde` rechnet beide Regeln (`endeBeiderRegeln409`), ein Ende steht nur fest, wenn sie übereinstimmen. Am Karfreitag ist es deshalb auch dann `offen`, wenn er nicht mehr als notifiziert gilt (`leistungsfrist409_freie_tage`); gilt er als notifiziert, rücken beide Regeln auf denselben Tag.
+  * **Suche** in den Entscheidungstexten der Justiz am 22. Dezember 2026: „Leistungsfrist“ mit „Samstag“ 20 Treffer, mit „Sonntag“ 16, mit „§ 903 ABGB“ 2, mit „126 Abs 2 ZPO“ 1. Einschlägig war nur 7 Ob 157/07z. Kommentare sind nicht eingesehen.
 * **Reine Unterlassung (§ 409 Abs 1 Satz 1):** Der Wortlaut nennt „die Verbindlichkeit zu einer Leistung“ ohne Einschränkung; dass bei reinen Unterlassungsansprüchen keine Frist zu setzen ist, stützt sich allein auf OGH RS0041265 und RS0041260 (`leistungsfristZuBestimmen`).
 * **Bezug des Relativsatzes (§ 411 Abs 1 Satz 1):** ‚hinsichtlich dessen gemäß §§ 236 oder 259 die Feststellung begehrt wurde‘ kann sich auf das Rechtsverhältnis oder Recht allein oder auch auf den durch Klage oder Widerklage geltend gemachten Anspruch beziehen. Das Modell nimmt das Erste an (sonst wäre jedes Leistungsurteil ohne Feststellungsbegehren nicht rechtskraftfähig); der Text sagt es nicht ausdrücklich.
 * **Teilbetrag bei der Gegenforderung (§ 411 Abs 1 Satz 3):** ‚nur bis zur Höhe des Betrages, mit welchem aufgerechnet werden soll‘ nennt eine Obergrenze; ob die Rechtskraft darüber hinaus bei einer Gegenforderung, die kleiner als der Aufrechnungsbetrag ist, den Rest erfasst, sagt der Text nicht (`rechtskraftGegenforderung` fragt nach einem Betrag und vergleicht ihn mit dem Aufrechnungsbetrag).
@@ -134,20 +139,21 @@ Gelesen und als nicht einschlägig gestrichen: Rechtssätze zur Wertsicherung un
 
 ## Befunde
 
-Das Modul `Urteilsinhalt404` bildet § 404, § 405, § 406, § 407, § 408, § 409, § 410, § 411 in 39 Definitionen und Typen ab; alle 21 Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
+Das Modul `Urteilsinhalt404` bildet § 404, § 405, § 406, § 407, § 408, § 409, § 410, § 411 in 40 Definitionen und Typen ab; alle 23 Sätze sind ohne `sorry` bewiesen. Die Befunde im Einzelnen:
 
 * **Urteilsinhalt (`erledigungspflicht_beispiele`, `abweisung_beispiele`, `gemeinschaftliches_urteil_beispiele`):** Die Hauptsacheanträge sind zu erledigen, soweit nicht früher entschieden oder abgesondert vorbehalten; bedingte Entscheidungen sind unzulässig; die Verbindung nach § 187 erlaubt das gemeinschaftliche Urteil.
 * **Bindung an die Anträge (`antragsbindung_beispiele`, `eventualbegehren_beispiele`):** Ohne Antrag kein Zuspruch, auch nicht von Früchten, Zinsen und Nebenforderungen; ein Minus ist zulässig; das Eventualbegehren entfällt bei Stattgebung des Hauptbegehrens.
 * **Fälligkeit (`faelligkeit_beispiele`, `verurteilung_monoton`, `eingetretene_faelligkeit_genuegt_nicht`, `fehlende_faelligkeit_schliesst_aus`):** Die Fälligkeit zur Zeit des Schlusses der Verhandlung ist notwendig (fehlt sie, ist die Verurteilung ausgeschlossen), aber nicht hinreichend (sie macht die Verurteilung nicht schon zulässig); Alimente für die Zukunft nur bei Verzug oder drohender Verletzung.
 * **Sicherheit, Mutwille (`sicherheit_beispiele`, `mutwillen_beispiele`):** Sicherheitsleistung bei Geldrenten wegen Tötung, Körperverletzung oder Freiheitsentziehung; Entschädigung für mutwillige Prozessführung nur der siegenden Partei und mit ziffernmäßigem Antrag.
-* **Leistungsfrist und Lösungsbefugnis (`leistungsfrist_beispiele`, `leistungsfristende_beispiele`, `loesungsbefugnis_beispiele`):** Vierzehn Tage bei Geld und Sachen, angemessene Frist bei Arbeit, keine bei reiner Unterlassung; Fristbeginn mit der Wirksamkeit oder der Rechtskraft, im ersten Fall mit Lesart als Pflichtparameter (`lesarten_409_verschieden`, `lesart_409_nur_ohne_rechtsmittel`); Weihnachten 2026 als Verschiebungsfall; Lösungsbefugnis nur bei Stattgebung.
+* **Leistungsfrist und Lösungsbefugnis (`leistungsfrist_beispiele`, `leistungsfristende_beispiele`, `loesungsbefugnis_beispiele`):** Vierzehn Tage bei Geld und Sachen, angemessene Frist bei Arbeit, keine bei reiner Unterlassung; Fristbeginn mit der Wirksamkeit oder der Rechtskraft, im ersten Fall mit Lesart als Pflichtparameter (`lesarten_409_verschieden`, `lesart_409_nur_ohne_rechtsmittel`); Weihnachten 2026 als Verschiebungsfall; freie Endtage in beiden Lesarten (`leistungsfrist409_freie_tage`); mit Rechtsmittel steht ein einziges rechnerisches Ende (`leistungsfristEndeOffen_rechtsmittel`); Lösungsbefugnis nur bei Stattgebung.
 * **Rechtskraft (`rechtskraft_beispiele`, `gegenforderung_beispiele`, `gegenforderung_nicht_ueber_aufrechnung`, `rechtskraft_von_amts_wegen`, `beruecksichtigung_beispiele`):** Nicht mehr anfechtbare Urteile erwachsen in Rechtskraft über Ansprüche aus Klage oder Widerklage und über Feststellungen nach § 236 oder § 259, nur soweit entschieden ist; die Vorfrage in den Gründen erwächst nicht (RS0041180); die Gegenforderung nur bis zum Aufrechnungsbetrag; die Rechtskraft ist von Amts wegen zu berücksichtigen, die Einrede ist unerheblich.
 
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, Voraussetzung feststehend verfehlt oder Verbot = `ausgeschlossen`, ‚Norm schweigt‘ = `nichtGeregelt`.
 * Beträge sind in Cent; der maßgebende Zeitpunkt der Fälligkeit ist der Schluss der Verhandlung (OGH RS0036969).
-* Fristbeginn § 409 Abs 3: Lesart des Wirksamkeitstags ist Pflichtparameter; die Leistungsfrist ist eine richterliche Frist nach § 126 Abs 1 und verschiebt sich nach Abs 2.
+* Fristbeginn § 409 Abs 3: Lesart des Wirksamkeitstags ist Pflichtparameter; die Leistungsfrist ist als materielle Frist (`Regel.zivilrecht`) und nach der Gegenlesart (`Regel.zpo126`) gerechnet; die materielle Einordnung ist eine Folgerung (siehe die Wortlautfrage zur Fristverschiebung).
+* **Zeitlicher Bereich:** Gerechnet wird nach geltendem Recht; Fristenden vor dem 1. 1. 2012 sind nicht geprüft. Bis dahin verschob § 126 Abs 2 ZPO nach seinem Wortlaut nur ein Ende an einem Sonntag oder Feiertag; die heutige Fassung (`NOR40138482`) gilt seit 1. 1. 2012.
 * § 411: Der Relativsatz ‚hinsichtlich dessen …‘ bezieht sich auf das Rechtsverhältnis oder Recht (Wortlautfrage); Rechtskraft setzt voraus, dass über den Gegenstand entschieden ist (‚insoweit als‘).
 * Die Wertungen (drohende Verletzung, offenbare Notwendigkeit, Mutwillen, Verschlechterung der Vermögensverhältnisse) sind Eingabe.
 
@@ -158,6 +164,8 @@ Nicht abgebildet sind das Rechtsmittelrecht (Mangelhaftigkeit statt unrichtiger 
 ## Mutationstest
 
 Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`; nach dem Review neu gelaufen am 18. Dezember 2026): 64 Mutanten, 60 gültig, 59 getötet, 1 überlebt, 4 ungültig (Fehler in einer Definition; zählen nicht).
+* **Nach der Umstellung der Leistungsfrist (22. Dezember 2026, `-j 1`, Issue #1176; die übrigen Zahlen sind der Stand davor):** `fristBezugstag`, `leistungsfristEndeNach409`, `leistungsfristEnde`, `leistungsfristEndeOffen`: 15 Mutanten, 14 gültig, alle getötet, 1 ungültig.
+* **Nach dem Review (23. Dezember 2026, `-j 1`):** `endeBeiderRegeln409`, `leistungsfristEnde`: 7 Mutanten, 7 gültig, alle getötet; dazu 2 Handmutanten (nur eine der beiden Regeln), getötet.
 * **Sätze ohne brechenden Mutanten (2 von 21):** `erledigungspflicht_beispiele`, `rechtskraft_von_amts_wegen`. Jeder ist durch mindestens einen Handmutanten gebrochen (Handmutanten der Definitionen ohne gültigen Mutanten oder gezielte Mutanten, siehe unten).
 * **Definitionen ohne Killer (0):** – (der einzige gleichwertige Mutant von `leistungsfristEnde` überlebt, siehe Überlebende; die übrigen Mutanten werden getötet).
 * **Definitionen ohne gültigen Mutanten (8):** `urteilMussErledigen`, `bedingteEntscheidungZulaessig`, `hauptsacheDurchAntragAufhaltbar`, `leistungsfristZuBestimmen`, `ausspruchAnfechtbar`, `ablehnungDesAusspruchsAnfechtbar`, `exekutionAufAbfindungsleistung`, `rechtskraftZuBeruecksichtigen`. Dafür Handmutanten (Konstruktoren `Ausgang`, Wertungen, Bool-Literale tauschen; `befugnis` und `Ausgang.ausWertung`, `Wertung.und` und `Wertung.oder` gegeneinander tauschen, `Wertung.nicht` und `!` weglassen): 12 gebildet, 12 gültig, 12 getötet, 0 überlebt.
@@ -174,16 +182,15 @@ Prüfung mit `tools/mutiere.py` (18. Dezember 2026, `-j 2`; nach dem Review neu 
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 404, 405, 406, 407, 408, 409, 410, 411 ZPO, OGH RS0006324, RS0040903, RS0037485, RS0037603, RS0037625, RS0036969, RS0041109, RS0047184, RS0041155, RS0041164, RS0041171, RS0041173, RS0041191, RS0041260, RS0041265, RS0123981, RS0001415, RS0041467, RS0041477, RS0041484, RS0112038, RS0041180 | `erledigungspflicht_beispiele`, `abweisung_beispiele`, `gemeinschaftliches_urteil_beispiele`, `antragsbindung_beispiele`, `eventualbegehren_beispiele`, `faelligkeit_beispiele`, `verurteilung_monoton`, `sicherheit_beispiele`, `mutwillen_beispiele`, `leistungsfrist_beispiele`, `leistungsfristende_beispiele`, `lesarten_409_verschieden`, `loesungsbefugnis_beispiele`, `rechtskraft_beispiele`, `gegenforderung_beispiele`, `rechtskraft_von_amts_wegen`
+-- Modultabelle: §§ 404, 405, 406, 407, 408, 409, 410, 411 ZPO, OGH RS0006324, RS0040903, RS0037485, RS0037603, RS0037625, RS0036969, RS0041109, RS0047184, RS0041155, RS0041164, RS0041171, RS0041173, RS0041191, RS0041260, RS0041265, RS0123981, RS0001415, RS0041467, RS0041477, RS0041484, RS0112038, RS0041180 | `erledigungspflicht_beispiele`, `abweisung_beispiele`, `gemeinschaftliches_urteil_beispiele`, `antragsbindung_beispiele`, `eventualbegehren_beispiele`, `faelligkeit_beispiele`, `verurteilung_monoton`, `sicherheit_beispiele`, `mutwillen_beispiele`, `leistungsfrist_beispiele`, `leistungsfristende_beispiele`, `lesarten_409_verschieden`, `leistungsfrist409_freie_tage`, `leistungsfristEndeOffen_rechtsmittel`, `loesungsbefugnis_beispiele`, `rechtskraft_beispiele`, `gegenforderung_beispiele`, `rechtskraft_von_amts_wegen`
 
 namespace AustrianLawLean.ZPO.Urteilsinhalt404
 
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende kalender2026)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende Regel kalender2026 kalender2026Mit)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Bevollmaechtigte34 (tagesfristEnde)
 
 /-! ## Inhalt des Urteils (§ 404) -/
 
@@ -385,13 +392,13 @@ def fristDarfErntearbeitenNichtHindern (hindertDieFrist : Bool) : Ausgang := if 
     ist ein Pflichtparameter, das Modell entscheidet sie nicht (Satz `lesarten_409_verschieden` zeigt den Unterschied).
     * Wortlautfrage, keine Stelle des Gesetzes. -/
 inductive Lesart409 where
-  /-- Der Wirksamkeitstag ist der Tag des Ereignisses und zählt nach § 125 Abs 1 nicht mit: Die Frist von 14 Tagen endet 14 Tage danach. -/
+  /-- Der Wirksamkeitstag ist der Tag des Ereignisses und zählt nicht mit (§ 125 Abs 1 ZPO; § 902 Abs 1 ABGB): Die Frist von 14 Tagen endet 14 Tage danach. -/
   | wirksamkeitstagZaehltNicht
   /-- „von dem Tage an“ wörtlich: Der Wirksamkeitstag ist der erste Tag der Frist und zählt mit: Die Frist von 14 Tagen endet 13 Tage danach. -/
   | wirksamkeitstagZaehltMit
   deriving DecidableEq, Repr
 
-/-- **§ 409 Abs 3:** Der Bezugstag, von dem die Frist nach Tagen gezählt wird (Ereignistag im Sinn des § 125 Abs 1; die Frist endet nach der Zahl der Tage ab ihm): Wurde innerhalb der Rechtsmittelfrist
+/-- **§ 409 Abs 3:** Der Bezugstag, von dem die Frist nach Tagen gezählt wird (Ereignistag im Sinn des § 125 Abs 1 ZPO und des § 902 Abs 1 ABGB; die Frist endet nach der Zahl der Tage ab ihm): Wurde innerhalb der Rechtsmittelfrist
     kein Rechtsmittel eingelegt oder ein eingelegtes vor der Entscheidung der höheren Instanz zurückgenommen, ist es der Tag, mit dem das Urteil gegenüber dem Verpflichteten wirksam geworden ist (§ 416),
     je nach Lesart zählt dieser Tag nicht mit (Bezugstag ist er selbst) oder als erster Tag mit (Bezugstag ist der Vortag); sonst gilt „von dem Tage nach Eintritt der Rechtskraft“: Der erste Tag der Frist
     ist der Tag nach der Rechtskraft, Bezugstag ist der Rechtskrafttag; die Lesart wirkt dann nicht (Satz `lesart_409_nur_ohne_rechtsmittel`).
@@ -403,19 +410,29 @@ def fristBezugstag (l : Lesart409) (keinRechtsmittelOderZurueckgenommen : Bool) 
     | .wirksamkeitstagZaehltMit => wirksamGewordenAm - 1
   else rechtskraftAm
 
-/-- **§ 409 Abs 3 und Abs 1 Satz 2:** Ende der Leistungsfrist von tage Tagen für eine Lesart. Die Leistungsfrist ist eine richterliche Frist; § 126 Abs 1 nennt gesetzliche und richterliche Fristen, nach
-    Abs 2 ist der nächste Werktag (kein Samstag, Sonntag, Feiertag oder Karfreitag) der letzte Tag (`tagesfristEnde`). Dass die Leistungsfrist eine Frist des § 126 ist, ist nach dem Wortlaut nicht fraglich
-    (offen ist nur, ob an das Gericht gerichtete Ordnungsfristen darunter fallen, das betrifft die Leistungsfrist nicht).
+/-- **§ 409 Abs 3 und Abs 1 Satz 2 (ein Rahmen der Verschiebung):** Ende der Leistungsfrist von `tage` Tagen für eine Lesart zum Fristbeginn und den Rahmen `r`, nach dem ein Ende an einem freien Tag
+    rückt. § 409 nennt den Rahmen nicht; `leistungsfristEnde` rechnet `Regel.zivilrecht` und die Gegenlesart `Regel.zpo126` (Kopf, Fristverschiebung der Leistungsfrist).
     * @key p409/abs3 -/
-def leistungsfristEnde (l : Lesart409) (k : Fristkalender) (keinRechtsmittelOderZurueckgenommen : Bool) (wirksamGewordenAm rechtskraftAm : Tag) (tage : Nat) : Tag :=
-  tagesfristEnde k (fristBezugstag l keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm) tage
+def leistungsfristEndeNach409 (r : Regel) (l : Lesart409) (k : Fristkalender) (keinRechtsmittelOderZurueckgenommen : Bool) (wirksamGewordenAm rechtskraftAm : Tag) (tage : Nat) : Ende :=
+  r.ende k (fristBezugstag l keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm + tage)
 
-/-- Ende der Leistungsfrist, wenn die Lesart offen ist: ein bestimmter Tag, wenn beide Lesarten übereinstimmen, sonst `offen` zwischen dem Ende nach der Lesart ‚Wirksamkeitstag zählt mit‘ und dem nach
-    ‚zählt nicht‘.
+/-- Zwei Regeln der Verschiebung, zwischen denen die Einordnung offen ist: vom frühesten bis zum spätesten Ende; ein bestimmter Tag nur, wenn beide übereinstimmen.
+    * Hilfsdefinition; keine Stelle des Gesetzes. -/
+def endeBeiderRegeln409 (a b : Ende) : Ende := Ende.aus (min a.frueh b.frueh) (max a.spaet b.spaet)
+
+/-- **§ 409 Abs 3 und Abs 1 Satz 2:** Ende der Leistungsfrist von `tage` Tagen für eine Lesart zum Fristbeginn. Ob die Frist materiell (`Regel.zivilrecht`: § 903 Satz 3 ABGB, Art 5 EuFrÜb) oder prozessual (`Regel.zpo126`: § 126 Abs 2 ZPO) ist,
+    ist nicht entschieden (OGH 7 Ob 157/07z lässt es offen): Das Modell rechnet beide, ein Ende an Samstag, Sonntag oder Feiertag rückt fest, am Karfreitag ist es `offen`, solange die Regeln auseinandergehen.
+    * @key p409/abs3 -/
+def leistungsfristEnde (l : Lesart409) (k : Fristkalender) (keinRechtsmittelOderZurueckgenommen : Bool) (wirksamGewordenAm rechtskraftAm : Tag) (tage : Nat) : Ende :=
+  endeBeiderRegeln409 (leistungsfristEndeNach409 .zivilrecht l k keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm tage)
+    (leistungsfristEndeNach409 .zpo126 l k keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm tage)
+
+/-- Ende der Leistungsfrist, wenn die Lesart zum Fristbeginn offen ist: vom frühesten Ende der Lesart ‚Wirksamkeitstag zählt mit‘ bis zum spätesten der Lesart ‚zählt nicht‘; ein bestimmter Tag, wenn beide
+    zusammenfallen.
     * Hilfsdefinition zu § 409 Abs 3. -/
 def leistungsfristEndeOffen (k : Fristkalender) (keinRechtsmittelOderZurueckgenommen : Bool) (wirksamGewordenAm rechtskraftAm : Tag) (tage : Nat) : Ende :=
-  Ende.aus (leistungsfristEnde .wirksamkeitstagZaehltMit k keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm tage)
-    (leistungsfristEnde .wirksamkeitstagZaehltNicht k keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm tage)
+  Ende.aus (leistungsfristEnde .wirksamkeitstagZaehltMit k keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm tage).frueh
+    (leistungsfristEnde .wirksamkeitstagZaehltNicht k keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm tage).spaet
 
 /-- Ohne richterlichen Ausspruch einer Leistungsfrist ist das Urteil sofort vollstreckbar; es tritt keine „gesetzliche Exekutionsstundung“ ein (OGH RS0123981; `ausgeschlossen`).
     * Keine Stelle des Gesetzes; Rechtsprechung zu § 409 Abs 1. -/
@@ -579,23 +596,47 @@ theorem leistungsfristende_beispiele :
     fristBezugstag .wirksamkeitstagZaehltNicht true (tagNr 2026 12 1) (tagNr 2026 12 20) = tagNr 2026 12 1 ∧
     fristBezugstag .wirksamkeitstagZaehltMit true (tagNr 2026 12 1) (tagNr 2026 12 20) = tagNr 2026 11 30 ∧
     fristBezugstag .wirksamkeitstagZaehltNicht false (tagNr 2026 12 1) (tagNr 2026 12 20) = tagNr 2026 12 20 ∧
-    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 true (tagNr 2026 12 11) (tagNr 2026 12 20) 14 = tagNr 2026 12 28 ∧
-    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 true (tagNr 2026 12 1) (tagNr 2026 12 20) 14 = tagNr 2026 12 15 ∧
-    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 false (tagNr 2026 12 1) (tagNr 2026 12 1) 14 = tagNr 2026 12 15 := by decide
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 true (tagNr 2026 12 11) (tagNr 2026 12 20) 14 = .am (tagNr 2026 12 28) ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 true (tagNr 2026 12 1) (tagNr 2026 12 20) 14 = .am (tagNr 2026 12 15) ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 false (tagNr 2026 12 1) (tagNr 2026 12 1) 14 = .am (tagNr 2026 12 15) := by decide
 
 /-- Die Lesarten zum Fristbeginn sind verschieden: Wurde das Urteil am 1. 12. 2026 wirksam, endet die Leistungsfrist von 14 Tagen am 14. 12. (Wirksamkeitstag zählt mit) oder am 15. 12. (zählt nicht); bei
     der Wirksamkeit am 11. 12. am 24. 12. oder, wegen des Feiertags am 25. 12., am 28. 12. Das Ende ist dann `offen` (kein einzelner Tag). -/
 theorem lesarten_409_verschieden :
-    leistungsfristEnde .wirksamkeitstagZaehltMit kalender2026 true (tagNr 2026 12 1) (tagNr 2026 12 20) 14 = tagNr 2026 12 14 ∧
-    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 true (tagNr 2026 12 1) (tagNr 2026 12 20) 14 = tagNr 2026 12 15 ∧
-    leistungsfristEnde .wirksamkeitstagZaehltMit kalender2026 true (tagNr 2026 12 11) (tagNr 2026 12 20) 14 = tagNr 2026 12 24 ∧
-    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 true (tagNr 2026 12 11) (tagNr 2026 12 20) 14 = tagNr 2026 12 28 ∧
+    leistungsfristEnde .wirksamkeitstagZaehltMit kalender2026 true (tagNr 2026 12 1) (tagNr 2026 12 20) 14 = .am (tagNr 2026 12 14) ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 true (tagNr 2026 12 1) (tagNr 2026 12 20) 14 = .am (tagNr 2026 12 15) ∧
+    leistungsfristEnde .wirksamkeitstagZaehltMit kalender2026 true (tagNr 2026 12 11) (tagNr 2026 12 20) 14 = .am (tagNr 2026 12 24) ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 true (tagNr 2026 12 11) (tagNr 2026 12 20) 14 = .am (tagNr 2026 12 28) ∧
     leistungsfristEndeOffen kalender2026 true (tagNr 2026 12 1) (tagNr 2026 12 20) 14 = .offen (tagNr 2026 12 14) (tagNr 2026 12 15) ∧
     leistungsfristEndeOffen kalender2026 true (tagNr 2026 12 11) (tagNr 2026 12 20) 14 = .offen (tagNr 2026 12 24) (tagNr 2026 12 28) := by decide
 
 /-- Im zweiten Fall des § 409 Abs 3 („von dem Tage nach Eintritt der Rechtskraft“) wirkt die Lesart nicht: Beide Lesarten ergeben dasselbe Ende, das Ende steht fest. -/
 theorem lesart_409_nur_ohne_rechtsmittel (k : Fristkalender) (w r : Tag) (n : Nat) :
     leistungsfristEnde .wirksamkeitstagZaehltMit k false w r n = leistungsfristEnde .wirksamkeitstagZaehltNicht k false w r n := rfl
+
+/-- Leistungsfrist von 14 Tagen nach einem Rechtsmittel, Ende an einem freien Tag. Rechtskraft am Samstag, 14. 11. 2026: rechnerisches Ende am Samstag, 28. 11.; am Sonntag, 15. 11.: Ende am Sonntag, 29. 11.;
+    am Freitag, 11. 12.: Ende am Freitag, 25. 12. (Feiertag). Beide Rahmen geben den nächsten Werktag, Montag, 30. 11., und Montag, 28. 12. Bei Rechtskraft am Freitag, 20. 3. 2026, fällt das Ende auf den
+    Karfreitag, 3. 4.: `offen` bis Dienstag, 7. 4., nach der Gegenlesart allein (§ 126 Abs 2 ZPO) fest der 7. 4. Gilt der Karfreitag nicht mehr als notifiziert, gibt die materielle Regel allein den 3. 4.; das Ende bleibt `offen`. Gilt er als notifiziert, steht der 7. 4. fest. Ist auch der Fristbeginn offen (Wirksamkeit am 20. 3.), beginnt der offene
+    Rahmen am Gründonnerstag, 2. 4. -/
+theorem leistungsfrist409_freie_tage :
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 false (tagNr 2026 11 2) (tagNr 2026 11 14) 14 = .am (tagNr 2026 11 30) ∧
+    leistungsfristEndeNach409 .zpo126 .wirksamkeitstagZaehltNicht kalender2026 false (tagNr 2026 11 2) (tagNr 2026 11 14) 14 = .am (tagNr 2026 11 30) ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 false (tagNr 2026 11 2) (tagNr 2026 11 15) 14 = .am (tagNr 2026 11 30) ∧
+    leistungsfristEndeNach409 .zpo126 .wirksamkeitstagZaehltNicht kalender2026 false (tagNr 2026 11 2) (tagNr 2026 11 15) 14 = .am (tagNr 2026 11 30) ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 false (tagNr 2026 11 2) (tagNr 2026 12 11) 14 = .am (tagNr 2026 12 28) ∧
+    leistungsfristEndeNach409 .zpo126 .wirksamkeitstagZaehltNicht kalender2026 false (tagNr 2026 11 2) (tagNr 2026 12 11) 14 = .am (tagNr 2026 12 28) ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht kalender2026 false (tagNr 2026 3 2) (tagNr 2026 3 20) 14 = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    leistungsfristEndeNach409 .zpo126 .wirksamkeitstagZaehltNicht kalender2026 false (tagNr 2026 3 2) (tagNr 2026 3 20) 14 = .am (tagNr 2026 4 7) ∧
+    leistungsfristEndeOffen kalender2026 true (tagNr 2026 3 20) (tagNr 2026 4 20) 14 = .offen (tagNr 2026 4 2) (tagNr 2026 4 7) ∧
+    leistungsfristEndeNach409 .zivilrecht .wirksamkeitstagZaehltNicht (kalender2026Mit .nein) false (tagNr 2026 3 2) (tagNr 2026 3 20) 14 = .am (tagNr 2026 4 3) ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht (kalender2026Mit .nein) false (tagNr 2026 3 2) (tagNr 2026 3 20) 14 = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    leistungsfristEnde .wirksamkeitstagZaehltNicht (kalender2026Mit .ja) false (tagNr 2026 3 2) (tagNr 2026 3 20) 14 = .am (tagNr 2026 4 7) := by decide
+
+/-- Mit Rechtsmittel (zweiter Fall des § 409 Abs 3) wirkt die Lesart zum Fristbeginn nicht: Das Ende ist das der beiden Regeln ab der Rechtskraft, für jeden Kalender und jede Dauer. -/
+theorem leistungsfristEndeOffen_rechtsmittel (k : Fristkalender) (w r : Tag) (n : Nat) :
+    leistungsfristEndeOffen k false w r n = endeBeiderRegeln409 (Regel.zivilrecht.ende k (r + n)) (Regel.zpo126.ende k (r + n)) := by
+  simp only [leistungsfristEndeOffen, leistungsfristEnde, leistungsfristEndeNach409, fristBezugstag, endeBeiderRegeln409,
+    Bool.false_eq_true, ite_false, Grundlagen.Fristende.aus_frueh, Grundlagen.Fristende.aus_spaet]
 
 /-- Lösungsbefugnis: nur bei stattgebendem Urteil über einen Nicht-Geld-Gegenstand und erklärtem Anbot des Klägers. -/
 theorem loesungsbefugnis_beispiele :
