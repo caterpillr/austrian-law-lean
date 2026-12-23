@@ -17,11 +17,22 @@ open StGB.Analogieverbot ABGB.Auslegung in
 /-- **Frage:** Ein Gericht möchte eine Strafbestimmung auf einen ähnlichen Fall erweitern, den der mögliche Wortsinn der Bestimmung nicht mehr deckt.
     Darf es den Täter bestrafen?
     **Antwort:** Nein, im Modell begründet eine Analogie keine Strafbarkeit: Der Fall wird von der erweiterten Lesart zwar erfasst, liegt aber außerhalb
-    des äußersten Wortsinns und ist nicht strafbar (§ 1 Abs 1 StGB; OGH RS0107583; RS0008831 sagt es noch allgemeiner, steht aber in Spannung zu RS0088691, siehe `StGB.Analogieverbot`). Im Strafverfahrensrecht gilt das Verbot nicht (RS0088780). -/
+    des äußersten Wortsinns und ist nicht strafbar (§ 1 Abs 1 StGB; OGH RS0107583; RS0008831 sagt es noch allgemeiner, steht aber in Spannung zu RS0088691, siehe `StGB.Analogieverbot`). Im Strafverfahrensrecht gilt das Verbot für Verfahrensvorschriften nicht (RS0088780), für Eingriffe in Rechte von Personen schon (§ 5 Abs 1 StPO, 14 Os 85/25v). -/
 theorem frage_analogie_strafrecht :
     (lageStrafrecht.mitAnalogie rahmenBsp.ueblich).erfasst 3 = true ∧
     strafbar rahmenBsp (lageStrafrecht.mitAnalogie rahmenBsp.ueblich) 3 = false ∧
     analogieZuLasten .materiellesStrafrecht = .verboten ∧ analogieZuLasten .strafverfahren = .erlaubt := by
+  decide
+
+open StGB.Analogieverbot ABGB.Auslegung StPO.Verfahrensgrundsaetze ZPO.Prozessfaehigkeit in
+/-- **Frage:** Die Kriminalpolizei hält eine Zwangsmaßnahme für nötig, aber die Befugnisnorm deckt den Fall nicht mehr mit ihrem Wortlaut. Darf sie
+    die Norm im Wege der Analogie anwenden?
+    **Antwort:** Nein, im Modell: In Rechte von Personen darf nur eingegriffen werden, soweit es gesetzlich ausdrücklich vorgesehen ist (§ 5 Abs 1
+    Satz 1 StPO); die Analogie zu Lasten ist insoweit verboten (OGH 14 Os 85/25v). Ob Beweise trotzdem verwertet werden dürfen, ist eine andere Frage
+    (nicht modelliert). Das Modell übersetzt ‚ausdrücklich vorgesehen‘ mit der Grenze des möglichen Wortsinns. -/
+theorem frage_analogie_zwangsmassnahme :
+    analogieZuLasten .strafverfahrenEingriff = .verboten ∧
+    eingriffZulaessig (befugnisVorgesehen lageStrafrecht.rahmen (lageStrafrecht.mitAnalogie rahmenBsp.ueblich) 3) true = .ausgeschlossen := by
   decide
 
 open StGB.Analogieverbot ABGB.Auslegung in
