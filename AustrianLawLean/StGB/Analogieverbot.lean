@@ -4,7 +4,7 @@ import AustrianLawLean.StPO.Verfahrensgrundsaetze
 /-!
 # Analogieverbot im Strafrecht (§ 1 Abs 1 StGB, Art 7 MRK)
 
-Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Dokumentnummern: § 1 StGB `NOR12029542`, Art 7 MRK `NOR12016938`.
+Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Dokumentnummern: § 1 StGB `NOR12029542`, Art 7 MRK `NOR12016938`, § 5 StPO `NOR40181015`.
 Rechtsprechung (RIS Justiz) am 10. Dezember 2026 abgefragt: `ris.py judikatur "StGB §1"` (alle 94 Rechtssätze, davon die zum Analogieverbot
 gelesen), dazu VwGH `ris.py judikatur "ABGB §6"` (Verwaltungsstrafrecht). Zu Eingriffen im Strafverfahren am 23. Dezember 2026 auf der
 RIS-Webseite gelesen: RS0088780, RS0105930 und RS0124162, Justiz zur Norm `StPO §5` (42 Treffer, 7 Rechtssätze mit Text) und nach den
@@ -41,7 +41,9 @@ Zitate:
   relevanten Fall des § 5 Abs 1 erster Fall StPO abgesehen – zwar einer Analogie zugänglich sind« (14 Os 85/25v). Der Fall des § 5 war dort nicht
   zu entscheiden. OLG Wien 32 Bs 135/21v (15. September 2021, zweite Instanz): »Aus dieser Bestimmung ist ein Analogieverbot für (für den
   Betroffenen nachteilige) Grundrechtseingriffe abzuleiten«. OGH 13 Os 83/08t (27. August 2008) nimmt ein solches Verbot nur an, um zu zeigen, dass
-  es der Verwertung dort nicht entgegenstand (RS0124162).
+  es der Verwertung dort nicht entgegenstand (RS0124162). OGH RS0124164 (13 Os 83/08t): »Das aus Gründen der Beweistauglichkeit geltende
+  Verhüllungsverbot des § 162 StPO betrifft nur Zeugen, die Vorschrift des § 5 Abs 1 erster Satz StPO steht seiner Ausdehnung auf Angeklagte
+  entgegen.« OGH 12 Os 93/14i (5. März 2015) spricht vom »Analogieverbot des § 5 StPO«, das der dort beurteilten Auslegung nicht entgegenstand.
 * **§ 5 Abs 1 Satz 1 StPO** (`StPO.Verfahrensgrundsaetze.eingriffZulaessig`): „Kriminalpolizei, Staatsanwaltschaft und Gericht dürfen bei der
   Ausübung von Befugnissen und bei der Aufnahme von Beweisen nur soweit in Rechte von Personen eingreifen, als dies gesetzlich ausdrücklich
   vorgesehen und zur Aufgabenerfüllung erforderlich ist.“
@@ -97,11 +99,21 @@ Zitate:
 
 **Modell:** folgt RS0088691 (`strafbar`: erfasst und im äußersten Wortsinn); `extensive_auslegung_beispiel` zeigt einen Fall, der unter der üblichen Lesart nicht, unter der äußersten strafbar ist. Folgte das Modell RS0008831 wörtlich, wäre nur die übliche Lesart zulässig.
 
+### »Kein Analogieverbot im Strafverfahrensrecht« (RS0105930) gegen ‚gesetzlich ausdrücklich vorgesehen‘ (§ 5 Abs 1 StPO)
+**Art:** Einschränkung
+
+**Wortlaut:** § 5 Abs 1 Satz 1 StPO: „Kriminalpolizei, Staatsanwaltschaft und Gericht dürfen bei der Ausübung von Befugnissen und bei der Aufnahme von Beweisen nur soweit in Rechte von Personen eingreifen, als dies gesetzlich ausdrücklich vorgesehen und zur Aufgabenerfüllung erforderlich ist.“ (`NOR40181015`)
+
+**Rechtsprechung:** OGH RS0105930 (15 Os 155/96, 7. November 1996, vor der Geltung des § 5 in dieser Gestalt): »Kein Analogieverbot im Strafverfahrensrecht.« OGH 14 Os 85/25v (7. Oktober 2025), Beisatz T3 zu RS0088780: »Abgesehen vom Fall des § 5 Abs 1 erster Satz StPO.«
+
+**Modell:** führt Eingriffe als eigenes Gebiet (`Gebiet.strafverfahrenEingriff`); `eingriff_analogie_verboten` und `strafverfahren_analogie_erlaubt` zeigen den Unterschied.
+
 ## Nicht modelliert
 
-* Ob Beweise, die ohne ausdrückliche Regelung gewonnen wurden, verwertet werden dürfen: Das Analogieverbot allein sagt darüber nichts
-  (RS0124162); zur Ausdehnung eines Verhüllungsverbots auf Angeklagte RS0124164.
-* Die günstige Analogie bei Eingriffen (zum Vorteil des Betroffenen): Die Entscheidungen oben nennen nur die nachteilige.
+* Ob Beweise, die ohne ausdrückliche Regelung gewonnen wurden, verwertet werden dürfen: Nach RS0124162 steht selbst ein angenommenes
+  Analogieverbot der Verwertung nicht entgegen, solange nicht gerade in der Vorführung ein Grundrechtseingriff liegt.
+* Die Analogie zum Vorteil des Betroffenen bei Eingriffen: Das Modell sagt dazu nichts. Die Richtung (‚nachteilig‘) nennt ausdrücklich nur das
+  OLG Wien.
 * Das Rückwirkungsverbot und der Günstigkeitsvergleich (§ 1 Abs 2, § 61 StGB): andere Frage, nicht Analogie.
 * Ob der VwGH-Satz zu § 1 VStG ins Strafrecht des StGB übertragen werden darf, und umgekehrt: Der Wortlaut des Rechtssatzes betrifft § 1 Abs 1 VStG
   (eine Entscheidung); für das StGB tragen RS0008831, RS0107583, RS0088691, RS0088977 und § 1 Abs 1 selbst.
@@ -182,7 +194,8 @@ inductive Zulaessig where
   deriving DecidableEq, Repr
 
 /-- Analogie zulasten des Täters oder Betroffenen: verboten im materiellen Strafrecht (§ 1 Abs 1 StGB, RS0008831, RS0107583), im
-    Verwaltungsstrafrecht (VwGH, eine Entscheidung) und bei Eingriffen im Strafverfahren (§ 5 Abs 1 Satz 1 StPO, 14 Os 85/25v), sonst erlaubt
+    Verwaltungsstrafrecht (VwGH, eine Entscheidung) und bei Eingriffen im Strafverfahren (§ 5 Abs 1 Satz 1 StPO; 14 Os 85/25v, OLG Wien
+    32 Bs 135/21v), sonst erlaubt
     im Strafverfahrensrecht (RS0088780 mit 9, RS0105930 mit 1 Entscheidung). -/
 def analogieZuLasten : Gebiet → Zulaessig
   | .materiellesStrafrecht => .verboten
@@ -190,15 +203,16 @@ def analogieZuLasten : Gebiet → Zulaessig
   | .strafverfahren => .erlaubt
   | .strafverfahrenEingriff => .verboten
 
-/-- **Satz (Verbot nur im Strafrecht):** Im materiellen Strafrecht und im Verwaltungsstrafrecht ist die Analogie zulasten verboten,
-    im Strafverfahren erlaubt. Ausgewiesen: Folgt aus `analogieZuLasten`. -/
+/-- **Satz (Verbot im Strafrecht):** Im materiellen Strafrecht und im Verwaltungsstrafrecht ist die Analogie zulasten verboten; zum
+    Strafverfahren siehe `strafverfahren_analogie_erlaubt` und `eingriff_analogie_verboten`. Ausgewiesen: Folgt aus `analogieZuLasten`. -/
 theorem materiell_und_verwaltungsstraf_verboten :
     analogieZuLasten .materiellesStrafrecht = .verboten ∧ analogieZuLasten .verwaltungsstrafrecht = .verboten := ⟨rfl, rfl⟩
 
-/-- Ausgewiesen: Im Strafverfahrensrecht ist die Analogie erlaubt (RS0088780). -/
+/-- Ausgewiesen: Im Strafverfahrensrecht ist die Analogie ohne Eingriff in Rechte erlaubt (RS0088780). -/
 theorem strafverfahren_analogie_erlaubt : analogieZuLasten .strafverfahren = .erlaubt := rfl
 
-/-- Ausgewiesen: Bei Eingriffen in Rechte ist die Analogie zulasten verboten (§ 5 Abs 1 Satz 1 StPO; 14 Os 85/25v). -/
+/-- Ausgewiesen: Bei Eingriffen in Rechte ist die Analogie zulasten verboten (§ 5 Abs 1 Satz 1 StPO; 14 Os 85/25v nimmt diesen Fall von der
+    Analogie aus; zur Richtung ‚nachteilig‘ OLG Wien 32 Bs 135/21v). -/
 theorem eingriff_analogie_verboten : analogieZuLasten .strafverfahrenEingriff = .verboten := rfl
 
 /-! ## § 5 Abs 1 StPO: Eine Analogie schafft keine Befugnis -/
@@ -207,10 +221,10 @@ open AustrianLawLean.StPO.Verfahrensgrundsaetze (eingriffZulaessig)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 
 /-- ‚Gesetzlich ausdrücklich vorgesehen‘ (§ 5 Abs 1 Satz 1 StPO) als Lesart: Die Befugnisnorm, gelesen als `b`, erfasst den Fall, und er
-    liegt im äußersten möglichen Wortsinn. -/
+    liegt im äußersten möglichen Wortsinn. Das ist die weiteste Lesart mit Wortsinngrenze; ‚ausdrücklich‘ kann enger zu verstehen sein. -/
 def befugnisVorgesehen {α : Type} (r : Rahmen α) (b : Lesart α) (x : α) : Bool := b.erfasst x && r.aeusserst.erfasst x
 
-/-- **Satz (Analogie ändert die Befugnis nicht):** Ob ein Eingriff nach § 5 Abs 1 Satz 1 StPO ausgeschlossen ist, hängt im Modell nicht davon
+/-- **Satz (Analogie ändert die Befugnis nicht; ausgewiesen: folgt aus `analogie_nicht_strafbegruendend`):** Ob ein Eingriff nach § 5 Abs 1 Satz 1 StPO ausgeschlossen ist, hängt im Modell nicht davon
     ab, ob die Befugnisnorm analog erweitert wird. -/
 theorem analogie_gibt_keine_befugnis {α : Type} (l : Lage α) (b : Lesart α) (x : α) (erforderlich : Bool) :
     eingriffZulaessig (befugnisVorgesehen l.rahmen (l.mitAnalogie b) x) erforderlich =
