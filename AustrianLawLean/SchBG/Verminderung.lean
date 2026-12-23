@@ -38,8 +38,7 @@ gleichzeitigem Bezug‘). Mit halber Verminderung und Rundung jeder Beihilfe fü
 Grundbeträge (9 500 und 11 200 S) beim selben Einkommen, die Summe also um 200 S (`rundung_je_haelfte_sprung`).
 Für die heutige Rundung auf volle Euro wird daraus kein Schluss gezogen.
 
-`SchBG/Hoehe.lean` (Annahme 1 im Kopf und der Kommentar zu `LesartBeide`) sagt noch, Materialien dazu seien nicht
-gefunden worden; insoweit ist es durch diesen Abschnitt überholt. Materialien sind Auslegungsbehelf, keine Rechtsprechung.
+`SchBG/Hoehe.lean` (Annahme 1 im Kopf) verweist auf diesen Abschnitt. Materialien sind Auslegungsbehelf, keine Rechtsprechung.
 Nicht gelesen: der Ausschussbericht und die Kundmachung; dass die Sätze Gesetz wurden, ist aus der Übereinstimmung
 mit dem geltenden Wortlaut geschlossen. Die Suche nach Rechtsprechung steht in `SchBG/Hoehe.lean`, Annahme 1.
 
