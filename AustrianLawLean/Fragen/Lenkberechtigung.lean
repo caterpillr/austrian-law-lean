@@ -67,7 +67,7 @@ open FSG.Pruefung in
     **Antwort:** Nach dem Modell ab 23. Dezember: Der nicht bestandene Prüfungsteil darf nicht vor Ablauf von zwölf Tagen wiederholt werden (§ 11 Abs 6 FSG); das Modell zählt den Tag der Prüfung nicht mit, am 22. Dezember geht
     es noch nicht. Die theoretische Prüfung gilt dafür nur, wenn die praktische innerhalb von 18 Monaten danach bestanden wird. -/
 theorem frage_wiederholung :
-    wiederholungErlaubt ⟨2026, 12, 10⟩ ⟨2026, 12, 22⟩ = false ∧ wiederholungErlaubt ⟨2026, 12, 10⟩ ⟨2026, 12, 23⟩ = true := by
+    wiederholungErlaubt ⟨2026, 12, 10⟩ ⟨2026, 12, 22⟩ = .nein ∧ wiederholungErlaubt ⟨2026, 12, 10⟩ ⟨2026, 12, 23⟩ = .ja := by
   decide
 
 end AustrianLawLean.Fragen.Lenkberechtigung
