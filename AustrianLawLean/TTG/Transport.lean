@@ -69,7 +69,7 @@ Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). Frühere Fassungen, am 23. De
   „kann … erhöht werden“: es ist eine Befugnis, keine Pflicht.
 * **Welche Tiere § 18 Abs 2 erfasst (offen):** Der Zusatz ‚am Ende ihrer Nutzungsdauer, die für die Schlachtung vorgesehen sind‘ kann nur die
   Legehennen oder die ganze Aufzählung samt Nutz- und Zuchttieren betreffen. Das Modell entscheidet das nicht: `nutztierDauerZulaessig` setzt
-  voraus, dass das Tier unter Abs 2 fällt.
+  voraus, dass das Tier unter Abs 2 fällt. Die Materialien (ErläutRV 142 BlgNR XXIII. GP) sind nicht gelesen.
 * **Geld:** alle Beträge in Cent.
 * **Alter in Tagen (Lesart):** „drei Wochen“ sind 21 Tage, „vier Wochen“ 28 Tage; „bis zu einem Alter von vier Wochen“ rechnet die Grenze mit
   (`kaelber_28_eingeschlossen`).
@@ -79,6 +79,9 @@ Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). Frühere Fassungen, am 23. De
 Abfrage `ris.py judikatur "Tiertransportgesetz"` bei OGH, VwGH und VfGH (Rechtssätze), 23. 12. 2026: 0 Treffer (je Gericht).
 Landesverwaltungsgerichte nach Norm, 23. 12. 2026: zu § 18, § 19 und § 20a keine Treffer, zu § 21 25 Treffer (die ersten zehn angesehen). Sie
 betreffen vor allem Pflichten nach der Verordnung (EG) Nr. 1/2005 und die Strafbemessung; von den zehn angesehenen legt keiner eine der hier gewählten Lesarten fest.
+Das einzige der 25 Dokumente, dessen Normen die Ziffer 26 nennen, ist LVwG Kärnten KLVwG-732/4/2024, 19. 8. 2024, ECLI:AT:LVWGKA:2024:KLVwG.732.4.2024 (kein
+Höchstgericht): Auf einen Transport nach Bulgarien ist die Ziffer nicht anwendbar, weil sie sich nur auf Transporte im Inland bezieht. Zur
+Höchstdauer selbst und zu § 19 (Fahrt in einen benachbarten Mitgliedstaat) sagt das Erkenntnis nichts.
 Kein Rechtsprechungssatz in diesem Modul.
 
 ## Befunde
@@ -86,8 +89,8 @@ Kein Rechtsprechungssatz in diesem Modul.
 * **Höchstdauer ist eine Grenze, und ihre Verlängerung ist eine offene Frage (`schlacht_ueber_verlaengerung_nein`, `schlacht_ohne_notwendigkeit_offen`, `schlacht_ohne_verlaengerung_nein`):**
   Über 4,5 Stunden hinaus ist der Transport ohne die Verlängerung unzulässig; über 8 oder 8,5 Stunden (je nach Lenkerpausen) ist er nach
   § 18 Abs 1 nie zulässig, auch nicht bei notwendiger Verlängerung. Ob § 19 eine andere Grenze setzt, ist Lesart und nicht modelliert.
-* **Die Lenkerpausen machen den Unterschied zwischen 8 und 8,5 Stunden (`lenkerpausen_verlaengert`):** Ohne Pausenpflicht bleibt es bei 8 Stunden.
-* **Die Kälberregel gilt erst ab 1. 1. 2025 (`kaelber_regel_nur_ab_2025`):** Am 31. 12. 2024 gilt für ein 25 Tage altes Kalb ohne
+* **Die Kälberregel gilt erst ab 1. 1. 2025 (`kaelber_regel_gdw`):** Für ein Kalb von 21 bis 28 Tagen ohne gute Kälbergesundheit im Bestand ist die
+  Altersbedingung seit 1. 9. 2022 genau dann nicht erfüllt, wenn der Stichtag am oder nach dem 1. 1. 2025 liegt. Am 31. 12. 2024 gilt für ein 25 Tage altes Kalb ohne
   Gesundheitsnachweis noch die Drei-Wochen-Regel (`ja`), am 1. 1. 2025 nicht mehr (`nein`). Vor dem 1. 9. 2022 gab es § 20a nicht
   (`exportAltersbedingung` liefert dafür `offen`). `ja` bei `exportAltersbedingung` heißt nur: die Altersbedingung ist erfüllt,
   nicht, dass der Transport zulässig ist (Zielstaat, Ruhezeit, § 20a Abs 5 bleiben offen).
@@ -107,7 +110,7 @@ Kein Rechtsprechungssatz in diesem Modul.
   Rahmen, nicht die Strafe.
 -/
 
--- Modultabelle: §§ 18, 19, 20a, 21 TTG 2007, Anlage 2 | `schlacht_ueber_verlaengerung_nein`, `kaelber_regel_nur_ab_2025`, `strafklasse_vollstaendig`
+-- Modultabelle: §§ 18, 19, 20a, 21 TTG 2007, Anlage 2 | `schlacht_ueber_verlaengerung_nein`, `kaelber_regel_gdw`, `strafklasse_vollstaendig`
 
 namespace AustrianLawLean.TTG
 
@@ -189,7 +192,8 @@ def direktausfuhrVerbotAbs5 (stichtag : Datum) (hausTier zweckSchlachtOderMast d
 def anlage2 : List String :=
   ["Armenien", "Aserbaidschan", "Georgien", "Kasachstan", "Kirgisistan", "Russische Föderation", "Usbekistan"]
 
-/-- § 20a Abs 6 (Staatsnamen in der Schreibweise der Anlage 2, etwa „Russische Föderation“): Straßentransport von Zuchttieren in einen Drittstaat ist untersagt, außer er braucht nur eine Ruhezeit (Tatsache) oder der
+/-- § 20a Abs 6 (Staatsnamen in der Schreibweise der Anlage 2, etwa „Russische Föderation“): Straßentransport von Zuchttieren in einen Drittstaat ist untersagt, außer er braucht nur eine Ruhezeit (Tatsache;
+    braucht er gar keine, ist ebenfalls `true` zu übergeben, Lesart) oder der
     Drittstaat steht in Anlage 2. Ergebnis: `ja` = verboten, `nein` = ausgenommen, `offen` = Abs 6 greift nicht (Straße, Zuchttier und
     Drittstaat müssen feststehen; ob dann etwas anderes gilt, sagt das Modell nicht). Vor dem 1. 9. 2022 gab es § 20a nicht: `offen`. -/
 def zuchttierVerbotAbs6 (stichtag : Datum) (strasse zuchttier inDrittstaat nurEineRuhezeit : Bool) (staat : String) : Wertung :=
@@ -278,13 +282,13 @@ example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ true true true false false = 
 example : direktausfuhrVerbotAbs5 ⟨2022, 9, 1⟩ true true true true false = .ja := by decide
 example : direktausfuhrVerbotAbs5 ⟨2022, 8, 31⟩ true true true true false = .offen := by decide
 example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false "Georgien" = .nein := by decide
-example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false "Brasilien" = .ja := by decide
-example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true true "Brasilien" = .nein := by decide
-example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true false false "Brasilien" = .offen := by decide
-example : zuchttierVerbotAbs6 ⟨2022, 8, 31⟩ true true true false "Brasilien" = .offen := by decide
-example : zuchttierVerbotAbs6 ⟨2022, 9, 1⟩ true true true false "Brasilien" = .ja := by decide
-example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ false true true false "Brasilien" = .offen := by decide
-example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true false true false "Brasilien" = .offen := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false "Türkei" = .ja := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true true "Türkei" = .nein := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true false false "Türkei" = .offen := by decide
+example : zuchttierVerbotAbs6 ⟨2022, 8, 31⟩ true true true false "Türkei" = .offen := by decide
+example : zuchttierVerbotAbs6 ⟨2022, 9, 1⟩ true true true false "Türkei" = .ja := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ false true true false "Türkei" = .offen := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true false true false "Türkei" = .offen := by decide
 example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ false true true true false = .nein := by decide
 example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ true false true true false = .nein := by decide
 example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ true true false true false = .nein := by decide
@@ -348,6 +352,16 @@ theorem lenkerpausen_verlaengert : schlachtDauerVerlaengert true = 510 ∧ schla
 theorem kaelber_regel_nur_ab_2025 :
     exportAltersbedingung ⟨2024, 12, 31⟩ 25 true .nein = .ja ∧ exportAltersbedingung ⟨2025, 1, 1⟩ 25 true .nein = .nein := by
   decide
+
+/-- Ab der Fassung 2022 scheitert ein Kalb von 21 bis 28 Tagen ohne gute Kälbergesundheit genau dann an der Altersbedingung, wenn der
+    Stichtag am oder nach dem 1. 1. 2025 liegt (§ 20a Abs 1 Satz 2). -/
+theorem kaelber_regel_gdw (t : Datum) (a : Nat) (ht : Datum.lt t fassung2022 = false) (h1 : 21 ≤ a) (h2 : a ≤ 28) :
+    exportAltersbedingung t a true .nein = .nein ↔ Datum.le kaelberRegel t = true := by
+  have h3 : ¬ a < 21 := by omega
+  cases h : Datum.le kaelberRegel t <;> simp [exportAltersbedingung, ht, h3, h2, h]
+
+example : exportAltersbedingung ⟨2025, 1, 1⟩ 28 true .nein = .nein :=
+  (kaelber_regel_gdw ⟨2025, 1, 1⟩ 28 (by decide) (by decide) (by decide)).2 (by decide)
 
 /-- Ein Kalb von 28 Tagen (vier Wochen) fällt unter die Kälberregel: es braucht die Gesundheit (Lesart, Grenze eingeschlossen). Ausgewiesen: zwei ausgewertete Beispiele. -/
 theorem kaelber_28_eingeschlossen :

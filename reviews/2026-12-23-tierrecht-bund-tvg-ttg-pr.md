@@ -96,3 +96,13 @@ Signaturen enthielten Docstrings und einzelne Werte des Modells.
 Zusätzlich aus einer Prüfung nur der Lean-Aussagen: `schlacht_ueber_verlaengerung_nein` (scharfe Grenze je nach Lenkerpausen) und
 `schlacht_ohne_verlaengerung_nein`; die Kälbergesundheit ist eine `Wertung`; `direktausfuhrVerbotAbs5` und `verwaltungsuebertretungNachAbs3`
 heißen nach ihrem Inhalt; Fragen beginnen mit Ja oder Nein bzw. Offen; fehlende Beispiele ergänzt.
+
+## Nachtrag: Schlussdurchsicht
+
+Zahlen, Grenzen und Stichtage beider Gesetze, die früheren Fassungen (`NOR40089267`, `NOR40089270`, `NOR40145520`) und die Übergangsregeln (§ 24 TTG,
+§§ 42 und 44 TVG) noch einmal gegen den Wortlaut gelesen: kein sachlicher Fehler. Geändert:
+
+* Befunde, die nur eine Definition entfalten, gestrichen; statt zweier Beispiele zur Kälberregel jetzt der Satz `kaelber_regel_gdw`.
+* Beispielland in `zuchttierVerbotAbs6` und der Frage: Türkei statt Brasilien (Abs 6 betrifft Transporte auf der Straße).
+* LVwG Kärnten KLVwG-732/4/2024 zu § 21 Abs 1 Z 26 TTG im Kopf genannt: Die Ziffer gilt nur für Transporte im Inland.
+* TVG: § 42 Abs 5 und § 4 Z 9a im Kopf genannt; Docstring von `rueckblickendPflichtig` sagt, was `false` bei „mittel“ heißt.

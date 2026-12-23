@@ -35,15 +35,15 @@ theorem frage_kalb_ausfuhr :
   decide
 
 open AustrianLawLean.TTG in
-/-- **Frage:** Ist es 2026 verboten, Zuchtrinder auf der Straße nach Georgien zu transportieren, und wie ist es bei Brasilien? **Antwort:** Nein bei
-    Georgien: der Transport ist ausgenommen, weil Georgien in Anlage 2 zu § 20a Abs 6 TTG steht. Bei Brasilien ja,
-    außer der Transport braucht nur eine Ruhezeit. Ist der Transport gar keine Straßenbeförderung eines Zuchttiers in einen Drittstaat, sagt
+/-- **Frage:** Ist es 2026 verboten, Zuchtrinder auf der Straße nach Georgien zu transportieren, und wie ist es bei der Türkei? **Antwort:** Nein bei
+    Georgien: der Transport ist ausgenommen, weil Georgien in Anlage 2 zu § 20a Abs 6 TTG steht. Bei der Türkei ja, sie steht dort nicht,
+    außer der Transport braucht nur eine Ruhezeit (die Ausnahme für Beitrittskandidaten steht nur in Abs 5, nicht in Abs 6). Ist der Transport gar keine Straßenbeförderung eines Zuchttiers in einen Drittstaat, sagt
     § 20a Abs 6 nichts: das Modell gibt `offen`, nicht `ja`. -/
 theorem frage_zuchtrinder_drittstaat :
     zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true false "Georgien" = .nein ∧
-      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true false "Brasilien" = .ja ∧
-      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true true "Brasilien" = .nein ∧
-      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true false false "Brasilien" = .offen := by
+      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true false "Türkei" = .ja ∧
+      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true true "Türkei" = .nein ∧
+      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true false false "Türkei" = .offen := by
   decide
 
 open AustrianLawLean.TTG in

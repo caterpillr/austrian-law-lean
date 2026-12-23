@@ -17,7 +17,8 @@ BGBl. I Nr. 76/2020 und BGBl. I Nr. 50/2025 (Gesetzesnummer 20008142). Dokumentn
 Das Gesetz gilt seit 1. Jänner 2013 (§ 44 Abs 1); es ersetzt das Tierversuchsgesetz, BGBl. Nr. 501/1989 (§ 44 Abs 2). Die Übergangsbestimmungen
 (§ 42) betreffen Verfahren und Genehmigungen aus der Zeit bis 2013 und 2017 und sind hier nicht modelliert, mit Ausnahme des Abs 10:
 § 4 Z 10 ist bis zum Ablauf des 10. Juli 2013 nicht anzuwenden (`unzulaessigAm`). Die Funktionen ohne Stichtag gelten ab dem 1. Jänner 2013;
-für Genehmigungen aus dem alten Recht gelten nach § 42 Abs 3 bis Ende 2017 die früheren Regeln über Projekte.
+für Genehmigungen aus dem alten Recht gelten nach § 42 Abs 3 bis Ende 2017 die früheren Regeln über Projekte
+(statt §§ 26 und 28 bis 31, also auch statt § 30), und in den Fällen des § 42 Abs 1 bis 4 ist nach Abs 5 nur ein Teil der Ziffern des § 39 strafbar.
 
 Frühere Fassungen, am 23. Dezember 2026 nachgelesen: §§ 3, 4, 9, 30 und 39 stehen in den Dokumenten von 2012; § 26 Abs 4 und 5 lauteten in der
 Fassung zum 1. Februar 2013 (`NOR40145520`) wie heute (die Änderungen 2020 betreffen nach § 44 Abs 5 nur Abs 2 Z 5 und Abs 8 Z 2).
@@ -29,7 +30,7 @@ Fassung zum 1. Februar 2013 (`NOR40145520`) wie heute (die Änderungen 2020 betr
   zufriedenstellende und rechtlich zulässige Methode oder Versuchsstrategie gibt, bei der keine lebenden Tiere verwendet werden, …
   5. der Tierversuch an a) allen Arten und Unterarten der Schimpansen …, Bonobos … und Gorillas …, sowie … Orang Utans … und Gibbons … oder b)
   streunenden oder verwilderten Tieren durchgeführt werden soll, … 10. der Tierversuch gemäß Art. 18 der Verordnung (EG) Nr. 1223/2009 über
-  kosmetische Mittel … unzulässig ist, …“ Die Ziffern 2 bis 4, 6 bis 9 und 11 bleiben außerhalb dieses Moduls.
+  kosmetische Mittel … unzulässig ist, …“ Die Ziffern 2 bis 4, 6 bis 9, 9a (bis 10. Juli 2013) und 11 bleiben außerhalb dieses Moduls.
 * **§ 9 Abs 1 TVG (erneute Verwendung):** „Tiere, die bereits in einem oder mehreren Tierversuchen verwendet wurden, dürfen nur dann in einem
   neuen Tierversuch, für den auch andere, zuvor noch nicht verwendete Tiere verwendet werden könnten, verwendet werden, wenn 1. der tatsächliche Schweregrad des vorherigen Tierversuchs „gering“ oder „mittel“ war, 2. der
   allgemeine Gesundheitszustand und das Wohlergehen der Tiere erwiesenermaßen vollständig wiederhergestellt ist, 3. der weitere Tierversuch
@@ -69,22 +70,19 @@ Landesverwaltungsgerichte zu § 4 und § 39 nach Norm: je 0 Treffer. Kein Rechts
 
 ## Befunde
 
-* **Eine feststehende Unzulässigkeit schlägt jede offene Ersatzfrage (`unzulaessig_feststehend_schlaegt_offen`):** Trifft Ziffer 5 oder 10
-  zu, ist der Tierversuch unzulässig, auch wenn die Ersatzmethode offen bleibt.
 * **Schweigen ist nicht „zulässig“ (`unzulaessig_nie_nein`):** Ohne feststehenden Tatbestand und ohne Ersatzmethode bleibt die Unzulässigkeit
   `offen`, weil die übrigen Ziffern des § 4 hier nicht modelliert sind. Das Modell sagt nie „nein“.
 * **Nur leichte Versuche lösen für sich keine rückblickende Bewertung aus (`nur_leicht_keine_pflicht`):** Ein Projekt, das nur gering oder ohne
   Wiederherstellung ist, braucht keine rückblickende Bewertung, außer die Behörde ordnet sie an oder Primaten werden verwendet.
 * **Ein schwerer neuer Tierversuch scheidet aus, wenn andere Tiere in Betracht kommen (`schwer_neu_nein`):** Die Ausnahme des § 9 Abs 2
   hilft nur über die Schwere des früheren Tierversuchs hinweg, nicht über die des neuen.
-* **Die Erstreckung braucht mehr als eine Zahl (Nicht modelliert):** § 26 Abs 5 verlangt Begründung und Mitteilung innerhalb der Frist;
-  `erstreckungWerktage` gibt nur die Obergrenze an, die Werktagesrechnung ist nicht als Datum gerechnet.
 
 ## Nicht modelliert
 
 * §§ 5 bis 8 (Zwecke, Grundsätze, Tötungsmethoden, Betäubung), §§ 10 bis 15 (Freilassung, Abschluss, besondere Tierarten), §§ 16 bis 25 (Betriebe).
-* § 4 Z 2 bis 4, 6 bis 9 und 11; die Ausnahme bei der Wiederverwendung (§ 9 Abs 2).
-* §§ 27 bis 29 (Projektleitung, Änderung, Projektbeurteilung), die Voraussetzungen der Erstreckung (§ 26 Abs 5 Z 1 bis 3), § 31.
+* § 4 Z 2 bis 4, 6 bis 9, 9a und 11; die Ausnahme bei der Wiederverwendung (§ 9 Abs 2).
+* §§ 27 bis 29 (Projektleitung, Änderung, Projektbeurteilung), die Voraussetzungen der Erstreckung (§ 26 Abs 5 Z 1 bis 3; `erstreckungWerktage` gibt
+  nur die Obergrenze, kein Datum), § 31.
 * §§ 32 bis 38 (Kontrollen, Kommissionen, Zusammenarbeit), § 40, die Verordnungen nach § 43 und die Übergangsbestimmungen des § 42 außer Abs 10.
 -/
 
@@ -119,7 +117,8 @@ def unzulaessigAm (stichtag : Datum) (z5 z10 : Bool) (ersatzOhneTiere : Wertung)
   else unzulaessig (z5 || (z10 && Datum.le ⟨2013, 7, 11⟩ stichtag)) ersatzOhneTiere
 
 /-- § 30 Abs 1 TVG 2012: rückblickende Bewertung ist jedenfalls durchzuführen, wenn die Behörde sie ausspricht, Primaten verwendet werden
-    oder ein „schwer“ eingestufter Tierversuch vorkommt. Die Schweregrade sind eine Liste der Tierversuche des Projekts. -/
+    oder ein „schwer“ eingestufter Tierversuch vorkommt. Die Schweregrade sind eine Liste der Tierversuche des Projekts.
+    `false` heißt: keiner der drei Gründe des Abs 1 liegt vor. Bei „mittel“ hängt die Bewertung also am Ausspruch der Behörde (Z 1). -/
 def rueckblickendPflichtig (behoerde primaten : Bool) (schweregrade : List Schwere) : Bool :=
   behoerde || primaten || schweregrade.any (fun s => s == .schwer)
 
