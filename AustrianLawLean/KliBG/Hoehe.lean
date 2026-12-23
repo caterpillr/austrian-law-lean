@@ -1,3 +1,6 @@
+import AustrianLawLean.Grundlagen.Lebensalter
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Klimabonus 2024: Höhe des Sockelbetrags und des Regionalausgleichs (§§ 3, 4 KliBG)
 
@@ -42,10 +45,14 @@ Lesarten:
   Eine Entscheidung dazu ist nicht bekannt.
 * **Halbe Cent:** Nach der Halbierung kann ein Bruchteil eines Cents entstehen; das Gesetz sagt nichts zur
   Rundung. Das Modell rechnet ohne Rundung.
-* **Minderjährig im Jahr (§ 3 Abs 2):** Wer im Auszahlungsjahr 18 wird, hat das 18. Lebensjahr in diesem Jahr
-  vollendet (keine Halbierung). Eingabe ist nur das Geburtsjahr. Wer am 1. Jänner 2007 geboren ist, zählt hier für 2024
-  als minderjährig; wer das Lebensjahr schon mit Ablauf des Vortags des Geburtstags vollendet sieht, käme für diesen
-  einen Geburtstag zum vollen Betrag. Diese Frage ist nicht entschieden.
+* **Minderjährig im Jahr (§ 3 Abs 2):** „die das 18. Lebensjahr im Jahr, für welches die Auszahlung erfolgt, noch nicht
+  vollendet haben“. Wer spätestens am 31. Dezember 2024 den 18. Geburtstag hat, hat das Lebensjahr im Jahr vollendet (keine
+  Halbierung); wer ihn erst am 2. Jänner 2025 oder später hat, hat es nicht vollendet (Halbierung). Am Geburtstag 1. Jänner 2025
+  (Geburt am 1. Jänner 2007) gehen die Vollendungsregeln auseinander: Nach § 903 Satz 1 ABGB (`Datum.vollendetAmAnfang`) zählt erst
+  der Anfang des 1. Jänner 2025, nach VwGH 95/08/0240 ist das Lebensjahr schon mit Ablauf des Vortags, also noch 2024, vollendet
+  (`Datum.vollendetBisAblauf`; Stellen in `Grundlagen/Lebensalter.lean`). Das Modell legt keine Lesart fest: Das Ergebnis ist
+  `offen` (`none`), außer die Halbierung ist ohnehin ausgeschlossen (Mobilitätseinschränkung, weite Lesart). Wie in
+  `Fischerei/Altersgrenze.lean` bleibt der Grenztag offen.
 
 ## Rechtsprechung
 
@@ -58,7 +65,8 @@ Zu §§ 3 und 4 wurde keine Entscheidung gefunden (Abfragen im Kopf von `KliBG.A
 * **Eine höhere Kategorie bringt einem Erwachsenen ohne Mobilitätseinschränkung nie weniger
   (`kategorie_monoton`).** Bei Mobilitätseinschränkung wirkt die Kategorie nicht (§ 3 Abs 3, `mobil_kategorie_egal`).
 * **Minderjährige ohne Mobilitätseinschränkung erhalten die Hälfte (`minder_haelfte`):** Kategorie 4 mit
-  Geburtsjahr 2006 290 Euro, mit 2007 145 Euro (für 2024, `minder_grenze`).
+  Geburtstag bis 31. Dezember 2006 290 Euro, ab 2. Jänner 2007 145 Euro, am 1. Jänner 2007 offen (für 2024,
+  `minder_grenze`).
 * **Ein halber Cent entsteht ohne Mobilitätseinschränkung nur bei Minderjährigen in Kategorie 2
   (`halbcent_nur_minderjaehrig_kategorie2`):** 96,425 Euro.
 * **Mobilitätseingeschränkte Minderjährige erhalten nach der Hauptlesart, die die Erläuterungen stützen, den vollen Betrag
@@ -83,6 +91,9 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.KliBG.Hoehe
 
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+
 /-- Hauptwohnsitz-Kategorie nach § 4 Abs 1 Z 1 bis 4 (Eingabe; die Zuordnung steht in der Verordnung nach
 § 4 Abs 4). -/
 inductive Kategorie
@@ -106,100 +117,142 @@ def regionalProzent : Kategorie → Nat
 structure Empfaenger where
   /-- Kategorie des Hauptwohnsitzes (§ 4 Abs 1; Eingabe aus der Verordnung). -/
   kategorie : Kategorie
-  /-- Geburtsjahr (§ 3 Abs 2: Vollendung des 18. Lebensjahres im Auszahlungsjahr). -/
-  geburtsjahr : Nat
+  /-- Geburtsdatum (§ 3 Abs 2: Vollendung des 18. Lebensjahres im Auszahlungsjahr). -/
+  geburtsdatum : Datum
   /-- Parkausweis (§ 29b StVO) oder Zusatzeintragung im Behindertenpass (§ 3 Abs 3). -/
   mobilitaetseingeschraenkt : Bool
 
-/-- § 3 Abs 2: Minderjährig im Jahr, wenn das 18. Lebensjahr im Jahr nicht vollendet ist. Nach der Lesart
-des Kopfs: Geburtsjahr plus 18 liegt nach dem Jahr. -/
-def minderjaehrig (jahr : Nat) (e : Empfaenger) : Bool :=
-  decide (jahr < e.geburtsjahr + 18)
+/-- § 3 Abs 2: Hat die Person das 18. Lebensjahr im Jahr `jahr` „noch nicht vollendet“ (`ja`)? `nein`, wenn der 18.
+Geburtstag spätestens am 31. Dezember liegt; `offen` beim Geburtstag am 1. Jänner danach (Lesarten im Kopf). -/
+def minderjaehrig (jahr : Nat) (e : Empfaenger) : Wertung :=
+  if Datum.vollendetAmAnfang e.geburtsdatum ⟨jahr, 12, 31⟩ 18 then .nein
+  else if Datum.vollendetBisAblauf e.geburtsdatum ⟨jahr, 12, 31⟩ 18 then .offen
+  else .ja
+
+/-- Eingabe möglich: gültiges Geburtsdatum, spätestens am 31. Dezember des Jahres. -/
+def moeglich (jahr : Nat) (e : Empfaenger) : Bool :=
+  e.geburtsdatum.gueltig && Datum.le e.geburtsdatum ⟨jahr, 12, 31⟩
 
 /-- § 3 Abs 3: Mobilitätseingeschränkte erhalten den Regionalausgleich der Kategorie 4 (100 Prozent). -/
 def ausgleichProzent (e : Empfaenger) : Nat :=
   if e.mobilitaetseingeschraenkt then 100 else regionalProzent e.kategorie
 
-/-- § 3 Abs 2 Satz 1 ohne § 3 Abs 3 („Dabei ist Abs. 2 nicht anzuwenden“): Halbierung nur für Minderjährige,
-die nicht mobilitätseingeschränkt sind. Lesart, siehe Kopf. -/
-def halbiert (jahr : Nat) (e : Empfaenger) : Bool :=
-  minderjaehrig jahr e && !e.mobilitaetseingeschraenkt
-
-/-- Auszahlung 2024 in Hundertstel-Cent (§ 3 Abs 1 bis 3, § 4 Abs 1). -/
-def auszahlung2024 (e : Empfaenger) : Nat :=
+/-- Auszahlung 2024 in Hundertstel-Cent (§ 3 Abs 1 bis 3, § 4 Abs 1). Mobilitätseingeschränkte erhalten die volle
+Leistung („Dabei ist Abs. 2 nicht anzuwenden“, weite Lesart, siehe Kopf). `none`: offen (Geburt am 1. Jänner 2007 ohne
+Mobilitätseinschränkung) oder unmögliche Eingabe (ungültiges oder nach 2024 liegendes Geburtsdatum). -/
+def auszahlung2024 (e : Empfaenger) : Option Nat :=
   let s := sockel2024
   let a := s * ausgleichProzent e / 100
-  if halbiert 2024 e then s / 2 + a / 2 else s + a
+  if !moeglich 2024 e then none
+  else if e.mobilitaetseingeschraenkt then some (s + a)
+  else match minderjaehrig 2024 e with
+    | .ja => some (s / 2 + a / 2)
+    | .nein => some (s + a)
+    | .offen => none
 
 /-- Die enge Lesart zu § 3 Abs 3 Satz 2: Der Regionalausgleich der Mobilitätseingeschränkten wird nicht
 halbiert, der Sockelbetrag der Minderjährigen aber schon. -/
-def auszahlung2024Eng (e : Empfaenger) : Nat :=
-  if minderjaehrig 2024 e && e.mobilitaetseingeschraenkt then
-    sockel2024 / 2 + sockel2024 * ausgleichProzent e / 100
+def auszahlung2024Eng (e : Empfaenger) : Option Nat :=
+  if !moeglich 2024 e then none
+  else if e.mobilitaetseingeschraenkt then
+    let s := sockel2024
+    let a := s * ausgleichProzent e / 100
+    match minderjaehrig 2024 e with
+    | .ja => some (s / 2 + a)
+    | .nein => some (s + a)
+    | .offen => none
   else auszahlung2024 e
 
 /-! ## Beispiele und Sätze -/
 
 /-- Erwachsene (geboren 1990), ohne Mobilitätseinschränkung, in Kategorie `k`. -/
 def erwachsen (k : Kategorie) : Empfaenger :=
-  { kategorie := k, geburtsjahr := 1990, mobilitaetseingeschraenkt := false }
+  { kategorie := k, geburtsdatum := ⟨1990, 1, 1⟩, mobilitaetseingeschraenkt := false }
 
-/-- Minderjährige (geboren 2007, 2024 noch nicht 18), in Kategorie `k`. -/
+/-- Am 15. Mai 2007 geboren (2024 noch nicht 18), in Kategorie `k`. -/
 def minderjaehrig17 (k : Kategorie) : Empfaenger :=
-  { kategorie := k, geburtsjahr := 2007, mobilitaetseingeschraenkt := false }
+  { kategorie := k, geburtsdatum := ⟨2007, 5, 15⟩, mobilitaetseingeschraenkt := false }
 
 /-- § 3 Abs 1 und § 4 Abs 1: Kategorie 1 ergibt genau den Sockelbetrag, 145 Euro. -/
-theorem kat1_erwachsen : auszahlung2024 (erwachsen .kat1) = euro 145 := by decide
+theorem kat1_erwachsen : auszahlung2024 (erwachsen .kat1) = some (euro 145) := by decide
 
 /-- § 4 Abs 1 Z 4: Kategorie 4 ergibt den doppelten Sockelbetrag, 290 Euro. -/
-theorem kat4_erwachsen : auszahlung2024 (erwachsen .kat4) = euro 290 := by decide
+theorem kat4_erwachsen : auszahlung2024 (erwachsen .kat4) = some (euro 290) := by decide
 
 /-- § 4 Abs 1 Z 2: Kategorie 2 ergibt 192,85 Euro (145 Euro und 33 Prozent davon). -/
-theorem kat2_erwachsen : auszahlung2024 (erwachsen .kat2) = 1928500 := by decide
+theorem kat2_erwachsen : auszahlung2024 (erwachsen .kat2) = some 1928500 := by decide
 
 /-- Erwachsene ohne Mobilitätseinschränkung: alle vier Kategorien ergeben ganze Cent. -/
 theorem erwachsen_ganze_cent :
     [Kategorie.kat1, .kat2, .kat3, .kat4].all
-      (fun k => auszahlung2024 (erwachsen k) % 100 == 0) = true := by decide
+      (fun k => (auszahlung2024 (erwachsen k)).any (fun b => b % 100 == 0)) = true := by decide
 
 /-- Erwachsene ohne Mobilitätseinschränkung: Eine höhere Kategorie erhält nie weniger (§ 4 Abs 1). -/
 theorem kategorie_monoton :
-    auszahlung2024 (erwachsen .kat1) ≤ auszahlung2024 (erwachsen .kat2) ∧
-    auszahlung2024 (erwachsen .kat2) ≤ auszahlung2024 (erwachsen .kat3) ∧
-    auszahlung2024 (erwachsen .kat3) ≤ auszahlung2024 (erwachsen .kat4) := by decide
+    (auszahlung2024 (erwachsen .kat1)).getD 0 ≤ (auszahlung2024 (erwachsen .kat2)).getD 0 ∧
+    (auszahlung2024 (erwachsen .kat2)).getD 0 ≤ (auszahlung2024 (erwachsen .kat3)).getD 0 ∧
+    (auszahlung2024 (erwachsen .kat3)).getD 0 ≤ (auszahlung2024 (erwachsen .kat4)).getD 0 := by decide
 
 /-- § 4 Abs 1 Z 3: Kategorie 3 ergibt 240,70 Euro. -/
-theorem kat3_erwachsen : auszahlung2024 (erwachsen .kat3) = 2407000 := by decide
+theorem kat3_erwachsen : auszahlung2024 (erwachsen .kat3) = some 2407000 := by decide
 
 /-- § 3 Abs 2: Minderjährige ohne Mobilitätseinschränkung erhalten in jeder Kategorie die Hälfte. -/
 theorem minder_haelfte (k : Kategorie) :
-    auszahlung2024 (minderjaehrig17 k) * 2 = auszahlung2024 (erwachsen k) := by
+    (auszahlung2024 (minderjaehrig17 k)).map (· * 2) = auszahlung2024 (erwachsen k) := by
   cases k <;> decide
 
 /-- § 3 Abs 3: Bei Mobilitätseinschränkung kommt es auf die Kategorie nicht an. -/
-theorem mobil_kategorie_egal (k l : Kategorie) (jahr : Nat) :
-    auszahlung2024 { kategorie := k, geburtsjahr := jahr, mobilitaetseingeschraenkt := true } =
-      auszahlung2024 { kategorie := l, geburtsjahr := jahr, mobilitaetseingeschraenkt := true } := by
-  simp [auszahlung2024, ausgleichProzent, halbiert, minderjaehrig]
+theorem mobil_kategorie_egal (k l : Kategorie) (geb : Datum) :
+    auszahlung2024 { kategorie := k, geburtsdatum := geb, mobilitaetseingeschraenkt := true } =
+      auszahlung2024 { kategorie := l, geburtsdatum := geb, mobilitaetseingeschraenkt := true } := by
+  simp [auszahlung2024, ausgleichProzent, moeglich]
 
-/-- § 3 Abs 2: Grenze beidseitig. Geboren 2006 ist im Jahr 2024 nicht minderjährig (volle 290 Euro in
-Kategorie 4), geboren 2007 schon (halbiert, 145 Euro). -/
+/-- Kategorie 4, nicht mobilitätseingeschränkt, geboren am `geb`. -/
+def kategorie4 (geb : Datum) : Empfaenger :=
+  { kategorie := .kat4, geburtsdatum := geb, mobilitaetseingeschraenkt := false }
+
+/-- § 3 Abs 2: Grenze beidseitig für 2024. Am 31. Dezember 2006 (und davor) Geborene bekommen 290 Euro, am 2. Jänner
+2007 (und danach) Geborene 145 Euro; am 1. Jänner 2007 ist es offen. Wer mobilitätseingeschränkt ist, bekommt auch dann
+290 Euro. -/
 theorem minder_grenze :
-    auszahlung2024 { kategorie := .kat4, geburtsjahr := 2006, mobilitaetseingeschraenkt := false } = euro 290 ∧
-    auszahlung2024 (minderjaehrig17 .kat4) = euro 145 := by decide
+    auszahlung2024 (kategorie4 ⟨2006, 12, 31⟩) = some (euro 290) ∧
+    auszahlung2024 (kategorie4 ⟨2007, 1, 1⟩) = none ∧
+    auszahlung2024 (kategorie4 ⟨2007, 1, 2⟩) = some (euro 145) ∧
+    auszahlung2024 { kategorie4 ⟨2007, 1, 1⟩ with mobilitaetseingeschraenkt := true } = some (euro 290) := by decide
+
+/-- § 3 Abs 2: Wer 2006 geboren ist (im Jahr 2024 18 geworden), erhält die volle Leistung, wer im Jahr 2007 nach dem
+1. Jänner geboren ist, die halbe. -/
+theorem minderjaehrig_grenztage :
+    minderjaehrig 2024 (kategorie4 ⟨2006, 1, 1⟩) = .nein ∧
+    minderjaehrig 2024 (kategorie4 ⟨2006, 12, 31⟩) = .nein ∧
+    minderjaehrig 2024 (kategorie4 ⟨2007, 1, 1⟩) = .offen ∧
+    minderjaehrig 2024 (kategorie4 ⟨2007, 1, 2⟩) = .ja := by decide
+
+/-- Unmögliche Eingaben (Geburt nach 2024, ungültiges Datum) ergeben nichts. -/
+theorem geburtsdatum_unmoeglich :
+    auszahlung2024 (kategorie4 ⟨2030, 1, 1⟩) = none ∧
+    auszahlung2024 (kategorie4 ⟨2025, 1, 1⟩) = none ∧
+    auszahlung2024 (kategorie4 ⟨2000, 2, 30⟩) = none ∧
+    auszahlung2024Eng (kategorie4 ⟨2030, 1, 1⟩) = none ∧
+    auszahlung2024 (kategorie4 ⟨2024, 12, 31⟩) = some (euro 145) ∧
+    auszahlung2024Eng { kategorie4 ⟨2025, 1, 1⟩ with mobilitaetseingeschraenkt := true } = none ∧
+    auszahlung2024Eng { kategorie4 ⟨2024, 12, 31⟩ with mobilitaetseingeschraenkt := true } = some 2175000 := by decide
 
 /-- Halbe Cent: Ohne Mobilitätseinschränkung ergibt nur minderjährig in Kategorie 2 keinen ganzen Cent
 (96,425 Euro); die Rundung ist nicht geregelt. -/
 theorem halbcent_nur_minderjaehrig_kategorie2 :
-    auszahlung2024 (minderjaehrig17 .kat2) = 964250 ∧ auszahlung2024 (minderjaehrig17 .kat2) % 100 = 50 ∧
+    auszahlung2024 (minderjaehrig17 .kat2) = some 964250 ∧ 964250 % 100 = 50 ∧
     [Kategorie.kat1, .kat3, .kat4].all
-      (fun k => auszahlung2024 (minderjaehrig17 k) % 100 == 0) = true := by decide
+      (fun k => (auszahlung2024 (minderjaehrig17 k)).any (fun b => b % 100 == 0)) = true := by decide
 
 /-- Die beiden Lesarten zu § 3 Abs 3 Satz 2 am Beispiel: mobilitätseingeschränkt, 17 Jahre, Kategorie 1:
 290 Euro (weit) oder 217,50 Euro (eng). -/
 theorem lesarten_behindert_minderjaehrig :
-    auszahlung2024 { kategorie := .kat1, geburtsjahr := 2007, mobilitaetseingeschraenkt := true } = euro 290 ∧
-    auszahlung2024Eng { kategorie := .kat1, geburtsjahr := 2007, mobilitaetseingeschraenkt := true } = 2175000 := by
+    auszahlung2024 { minderjaehrig17 .kat1 with mobilitaetseingeschraenkt := true } = some (euro 290) ∧
+    auszahlung2024Eng { minderjaehrig17 .kat1 with mobilitaetseingeschraenkt := true } = some 2175000 ∧
+    auszahlung2024Eng { kategorie4 ⟨2006, 5, 1⟩ with mobilitaetseingeschraenkt := true } = some (euro 290) ∧
+    auszahlung2024Eng { kategorie4 ⟨2007, 1, 1⟩ with mobilitaetseingeschraenkt := true } = none ∧
+    auszahlung2024Eng (minderjaehrig17 .kat4) = some (euro 145) := by
   decide
 
 end AustrianLawLean.KliBG.Hoehe

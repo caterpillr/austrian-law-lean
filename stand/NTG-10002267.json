@@ -14,7 +14,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/NotTarif/Tarif.lean"
+        "AustrianLawLean/NTG/Tarif.lean"
       ]
     },
     {
@@ -27,7 +27,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/NotTarif/Tarif.lean"
+        "AustrianLawLean/NTG/Tarif.lean"
       ]
     },
     {
@@ -40,7 +40,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/NotTarif/Tarif.lean"
+        "AustrianLawLean/NTG/Tarif.lean"
       ]
     },
     {
@@ -53,7 +53,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/NotTarif/Tarif.lean"
+        "AustrianLawLean/NTG/Tarif.lean"
       ]
     },
     {
@@ -66,7 +66,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/NotTarif/Tarif.lean"
+        "AustrianLawLean/NTG/Tarif.lean"
       ]
     }
   ]

@@ -21,16 +21,19 @@ Kategorie 2 für das Jahr 2024 mehr als 190 Euro Klimabonus?
     **Antwort:** Ja, 192,85 Euro (145 Euro Sockelbetrag und 33 Prozent davon als Regionalausgleich), wenn
     die Anspruchsvoraussetzungen vorliegen. -/
 theorem frage_klimabonus_kategorie2 :
-    auszahlung2024 (erwachsen .kat2) > euro 190 ∧ auszahlung2024 (erwachsen .kat2) = 1928500 := by decide
+    auszahlung2024 (erwachsen .kat2) = some 1928500 ∧ 1928500 > euro 190 := by decide
 
 open AustrianLawLean.KliBG.Hoehe in
-/-- **Frage:** Bekommt eine 17-jährige, nicht mobilitätseingeschränkte Person in Kategorie 4 für das Jahr
-2024 den vollen Betrag von 290 Euro?
-    **Antwort:** Nein, sie bekommt 145 Euro: Sockelbetrag und Regionalausgleich werden je halbiert. Für
-    Mobilitätseingeschränkte gilt § 3 Abs 3; nach den Erläuterungen entfällt die Halbierung dann ganz (Lesart
-    im Kopf von `KliBG.Hoehe`). -/
+/-- **Frage:** Eine nicht mobilitätseingeschränkte Person mit Hauptwohnsitz in Kategorie 4 ist am 31. Dezember 2024 noch
+nicht 18 Jahre alt (hier: geboren am 15. Mai 2007). Bekommt sie für 2024 den vollen Betrag von 290 Euro? Zum Vergleich: Wer
+im Jahr 2024 18 wird, bekommt 290 Euro.
+    **Antwort:** Nein, sie bekommt 145 Euro: Sockelbetrag und Regionalausgleich werden je halbiert (bei der im Jahr 2024
+    18 gewordenen Person nicht). Wer am 1. Jänner 2007 geboren ist, liegt auf der Grenze; dort bleibt das Ergebnis offen.
+    Für Mobilitätseingeschränkte gilt § 3 Abs 3; nach den Erläuterungen entfällt die Halbierung dann ganz (Lesart im Kopf
+    von `KliBG.Hoehe`). -/
 theorem frage_klimabonus_minderjaehrig_halbiert :
-    auszahlung2024 (minderjaehrig17 .kat4) = euro 145 := by decide
+    auszahlung2024 (minderjaehrig17 .kat4) = some (euro 145) ∧
+    auszahlung2024 (kategorie4 ⟨2006, 5, 15⟩) = some (euro 290) := by decide
 
 open AustrianLawLean.KliBG.Anspruch in
 /-- **Frage:** Entsteht ein Anspruch auf den Klimabonus für 2024, wenn der Hauptwohnsitz nur an 182 Tagen
@@ -46,14 +49,17 @@ gemacht werden?
     **Antwort:** Nein, die Geltendmachung ist bis zum 31. Dezember 2027 möglich, danach erlischt der
     Anspruch. -/
 theorem frage_klimabonus_2028 :
-    geltendmachungFristgerecht 2024 2028 = false := by decide
+    geltendmachungFristgerecht 2024 2028 = some false := by decide
 
-/-! ## Wohn- und Heizkostenzuschuss -/
+/-! ## Wohn- und Heizkostenzuschuss
+
+Der Zweckzuschuss geht an die Länder. Haushalte haben aus dem WHKZG selbst keinen Anspruch; die Beihilfen richten sich nach
+Landesrecht (nicht modelliert). -/
 
 open AustrianLawLean.WHKZG.Zuschuss in
-/-- **Frage:** Erhält Wien vom Zweckzuschuss des Bundes von 450 Millionen Euro (2023) mehr als 96 Millionen Euro?
+/-- **Frage:** Erhält das Land Wien vom Zweckzuschuss des Bundes an die Länder von 450 Millionen Euro (2023) mehr als 96 Millionen Euro?
     **Antwort:** Ja, 96 588 000 Euro (21,464 Prozent nach § 2), sofern die Voraussetzungen des § 1 Abs 3 erfüllt
-    sind. -/
+    sind. Das ist Geld für das Land, kein Anspruch eines Haushalts. -/
 theorem frage_heizkostenzuschuss_wien :
     zuschuss 450000000 .wien > 96000000 ∧ zuschuss 450000000 .wien = 96588000 := by decide
 
@@ -68,12 +74,13 @@ theorem frage_heizkostenzuschuss_ausschluss :
 /-! ## Gebührenbremse -/
 
 open AustrianLawLean.GebBremseG.Zuschuss in
-/-- **Frage:** Werden die 150 Millionen Euro der Gebührenbremse ganz auf die Länder verteilt, wenn sie im
-Verhältnis der Volkszahlen geteilt werden?
-    **Antwort:** Ja, die neun Anteile ergeben zusammen den ganzen Zuschuss (Lesart Verhältnis, ohne
-    Rundung). -/
-theorem frage_gebuehrenbremse_ganz (v : AustrianLawLean.WHKZG.Zuschuss.Land → Nat) :
-    summe (anteilZaehler v) = zweckzuschuss * summe v :=
-  anteile_summe_ganz v
+/-- **Frage:** Ändern sich die Anteile der Länder an den 150 Millionen Euro der Gebührenbremse, wenn sich die Volkszahl für
+die Ertragsanteile des Jahres 2024 ändert?
+    **Antwort:** Nein. Nach § 2 richten sich die Anteile nach der Volkszahl, die für die Verteilung der Ertragsanteile für das
+    Jahr 2023 heranzuziehen ist (Lesart Verhältnis, ohne Rundung). Die 150 Millionen Euro gehen an die Länder; wie sie den
+    Gemeinden und Gebührenzahlern zukommen, regeln die Länder (nicht modelliert). -/
+theorem frage_gebuehrenbremse_volkszahl (v w : Nat → AustrianLawLean.WHKZG.Zuschuss.Land → Nat) (h : v 2023 = w 2023)
+    (l : AustrianLawLean.WHKZG.Zuschuss.Land) : anteilZaehler v l = anteilZaehler w l :=
+  volkszahl_2023_allein v w h l
 
 end AustrianLawLean.Fragen.Teuerungszuschuesse

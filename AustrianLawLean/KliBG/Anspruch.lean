@@ -50,31 +50,37 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **§ 2 Abs 4 als Voraussetzung des Anspruchs:** Der Text knüpft die Auszahlung („wird … nur dann
   ausbezahlt“) an den Aufenthalt. Das Modell behandelt ihn wie eine Voraussetzung. Ob eine der im Absatz
   genannten Alternativen erfüllt ist, ist eine Eingabe.
-* **Tage** sind Kalendertage im Kalenderjahr. „zumindest 183 Tagen“ ist ein Mindestwert (183 reichen,
+* **Tage** sind Kalendertage im Kalenderjahr. Mehr als 366 Tage (2024 ist ein Schaltjahr) sind unmöglich: Das Ergebnis
+  ist dann `.offen`, nie „ja“. Eine Geltendmachung vor dem Anspruchsjahr ist nicht möglich (`none`). „zumindest 183 Tagen“ ist ein Mindestwert (183 reichen,
   182 nicht); „mehr als 183 Tagen“ in Haft schließt erst ab 184 Tagen aus.
 * **Frist des § 9a Abs 3:** Der 31. Dezember 2027 ist ein Freitag; eine Verschiebung stellt sich nicht.
 
 ## Rechtsprechung
 
-Zu §§ 2 und 9a wurde keine Entscheidung gefunden. Abgefragt am 23. Dezember 2026: Entscheidungstexte mit
+Zu §§ 2 und 9a wurde in den nachgelesenen Treffern keine Entscheidung gefunden. Abgefragt am 23. Dezember 2026: Entscheidungstexte mit
 dem Suchwort ‚Klimabonus‘ beim OGH und den ordentlichen Gerichten (5 Treffer, Strafsachen), beim
 Verwaltungsgerichtshof (1 Treffer, Sozialhilfe-Eigenmittel Niederösterreich), beim
 Bundesverwaltungsgericht (10 Treffer, nach den Normlisten Fremdenrecht und andere Materien) und beim
-Verfassungsgerichtshof; die Treffer außer dem folgenden wurden nur nach Gericht und Normliste eingeordnet,
-nicht im Volltext gelesen.
+Verfassungsgerichtshof. Ebenso bei den Landesverwaltungsgerichten (14 Treffer, nach den Normlisten vor allem
+Sozialhilfe, Mindestsicherung und Grundversorgung; keiner nennt das KliBG in der Normliste). Von diesen Treffern wurden der
+VfGH-Treffer und LVwG Tirol, LVwG-2023/19/1843-14 (siehe unten) gelesen, die übrigen nur nach Gericht und Normliste
+eingeordnet.
 
 * VfGH 25. 6. 2024, G55/2024 (ECLI:AT:VFGH:2024:G55.2024): betrifft § 7 KliBG, wonach der Klimabonus bei
   der Sozialhilfe nicht angerechnet werden darf (nicht modelliert), nicht §§ 2 bis 4 und 9a. Der Gerichtshof
   hob Teile des Tiroler Mindestsicherungsgesetzes auf.
+* LVwG Tirol 9. 10. 2024, LVwG-2023/19/1843-14 (ECLI:AT:LVWGTI:2024:LVwG.2023.19.1843.14): im Anschluss an dieses
+  Erkenntnis bleibt ein ausgezahlter Klimabonus bei der Bemessung der Mindestsicherung außer Betracht (§ 7 KliBG, nicht
+  modelliert); zu §§ 2 bis 4 und 9a sagt die Entscheidung nichts.
 
 ## Befunde
 
-* **Zwei Zeitschwellen in verschiedene Richtungen (`hauptwohnsitz_grenze`, `haft_grenze`):** 183 Tage
+* **Zwei Zeitschwellen in verschiedene Richtungen (`hauptwohnsitz_grenze`, `klibg_haft_grenze`):** 183 Tage
   Hauptwohnsitz genügen, 182 ohne Nachweis nicht; 183 Tage Haft schließen nicht aus, 184 schon.
 * **Der Nachweis allein entscheidet im Modell nicht (`nachweis_offen`).**
 * **Der Anspruch endet mit dem Jahr 2024 (`nach_2024_keiner`), die Geltendmachung mit dem 31. Dezember
   2027 (`geltendmachung_bis_2027`):** Für jedes Anspruchsjahr 2022 bis 2024 ist eine Geltendmachung im Jahr
-  2027 noch rechtzeitig, eine im Jahr 2028 nicht mehr.
+  2027 noch rechtzeitig, eine im Jahr 2028 nicht mehr (`geltendmachung_bis_2027`).
 
 ## Nicht modelliert
 
@@ -92,7 +98,7 @@ nicht im Volltext gelesen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 9a KliBG (Anspruch, Geltendmachung) | `hauptwohnsitz_grenze`, `haft_grenze`, `geltendmachung_bis_2027`
+-- Modultabelle: §§ 2, 9a KliBG (Anspruch, Geltendmachung) | `hauptwohnsitz_grenze`, `klibg_haft_grenze`, `geltendmachung_bis_2027`
 
 namespace AustrianLawLean.KliBG.Anspruch
 
@@ -116,7 +122,8 @@ structure Person where
 /-- § 2 Abs 1 Satz 1: 183 Tage mit Hauptwohnsitz im Inland reichen. Mit Nachweis nach § 19a, aber
 weniger Tagen, ist das Ergebnis offen (Lesarten im Kopf); ohne beides nein. -/
 def hauptwohnsitz (p : Person) : Wertung :=
-  if 183 ≤ p.hauptwohnsitzTage then .ja
+  if 366 < p.hauptwohnsitzTage then .offen
+  else if 183 ≤ p.hauptwohnsitzTage then .ja
   else if p.nachweisHauptwohnsitz then .offen
   else .nein
 
@@ -124,6 +131,10 @@ def hauptwohnsitz (p : Person) : Wertung :=
 Anspruch für das Jahr aus. -/
 def haftschluss (p : Person) : Bool :=
   decide (183 < p.haftTage)
+
+/-- Unmögliche Tageszahlen: Das Kalenderjahr 2024 hat 366 Tage. -/
+def tageUnmoeglich (p : Person) : Bool :=
+  decide (366 < p.hauptwohnsitzTage) || decide (366 < p.haftTage)
 
 /-- § 2 Abs 4: Österreichische Staatsbürger oder eine der Alternativen für andere. -/
 def aufenthaltErfuellt (p : Person) : Bool :=
@@ -135,18 +146,21 @@ def anspruchsjahr (j : Nat) : Bool :=
 
 /-- Anspruch auf den Klimabonus für das Jahr `j` (§ 2 Abs 1, 2 und 4). Außerhalb von 2022 bis 2024 keiner; für
 2022 und 2023 offen (frühere Fassung, siehe Kopf); für 2024 gehen feststehende Ausschlüsse der offenen Frage des
-Nachweises vor. -/
+Nachweises vor. Unmögliche Tageszahlen ergeben für 2024 `.offen`. -/
 def anspruch (j : Nat) (p : Person) : Wertung :=
   if anspruchsjahr j then
     if j < 2024 then .offen
+    else if tageUnmoeglich p then .offen
     else if !haftschluss p && aufenthaltErfuellt p then hauptwohnsitz p else .nein
   else .nein
 
 /-- § 9a Abs 3 und Abs 1: Reine Fristprüfung. Ein Anspruch für ein Anspruchsjahr (2022 bis 2024) wird im
 Kalenderjahr `geltendJahr` noch rechtzeitig geltend gemacht („bis zum 31. Dezember 2027“). Ob die
-Voraussetzungen vorlagen und noch nicht ausgezahlt wurde, prüft diese Funktion nicht. -/
-def geltendmachungFristgerecht (anspruchsJahr geltendJahr : Nat) : Bool :=
-  anspruchsjahr anspruchsJahr && decide (geltendJahr ≤ 2027)
+Voraussetzungen vorlagen und noch nicht ausgezahlt wurde, prüft diese Funktion nicht. `none`, wenn `geltendJahr` vor
+dem Anspruchsjahr liegt (unmögliche Eingabe). -/
+def geltendmachungFristgerecht (anspruchsJahr geltendJahr : Nat) : Option Bool :=
+  if geltendJahr < anspruchsJahr then none
+  else some (anspruchsjahr anspruchsJahr && decide (geltendJahr ≤ 2027))
 
 /-! ## Beispiele und Grenzen -/
 
@@ -170,9 +184,18 @@ theorem nachweis_offen :
   decide
 
 /-- § 2 Abs 1 Satz 2: 183 Tage Haft schließen nicht aus, 184 Tage schon. -/
-theorem haft_grenze :
+theorem klibg_haft_grenze :
     anspruch 2024 { muster with haftTage := 183 } = .ja ∧
     anspruch 2024 { muster with haftTage := 184 } = .nein := by decide
+
+/-- Unmögliche Tageszahlen: 366 Tage sind möglich (2024), 367 ergeben offen. -/
+theorem tage_hoechstens_366 :
+    anspruch 2024 { muster with hauptwohnsitzTage := 366 } = .ja ∧
+    anspruch 2024 { muster with hauptwohnsitzTage := 367 } = .offen ∧
+    anspruch 2024 { muster with haftTage := 366 } = .nein ∧
+    anspruch 2024 { muster with haftTage := 367 } = .offen ∧
+    hauptwohnsitz { muster with hauptwohnsitzTage := 367 } = .offen ∧
+    anspruch 2024 { muster with hauptwohnsitzTage := 367, haftTage := 184 } = .offen := by decide
 
 /-- § 2 Abs 4: Ohne Staatsbürgerschaft braucht es eine der Alternativen des Absatzes. -/
 theorem nicht_staatsbuerger :
@@ -195,10 +218,16 @@ example : anspruch 2025 muster = .nein := nach_2024_keiner 2025 (by omega) muste
 
 /-- Ausgewiesen (folgt unmittelbar aus der Definition), § 9a Abs 3: Für jedes Anspruchsjahr 2022 bis 2024 ist 2027 rechtzeitig und 2028 zu spät. -/
 theorem geltendmachung_bis_2027 (j : Nat) (h1 : 2022 ≤ j) (h2 : j ≤ 2024) :
-    geltendmachungFristgerecht j 2027 = true ∧ geltendmachungFristgerecht j 2028 = false := by
-  simp [geltendmachungFristgerecht, anspruchsjahr, h1, h2]
+    geltendmachungFristgerecht j 2027 = some true ∧ geltendmachungFristgerecht j 2028 = some false := by
+  have a : ¬ 2027 < j := by omega
+  have b : ¬ 2028 < j := by omega
+  simp [geltendmachungFristgerecht, anspruchsjahr, h1, h2, a, b]
+
+/-- Vor dem Anspruchsjahr kann nichts geltend gemacht werden; im Anspruchsjahr selbst schon. -/
+example : geltendmachungFristgerecht 2024 2020 = none ∧ geltendmachungFristgerecht 2024 2023 = none ∧
+    geltendmachungFristgerecht 2024 2024 = some true := by decide
 
 /-- Anwendung des Satzes auf das Anspruchsjahr 2023. -/
-example : geltendmachungFristgerecht 2023 2027 = true := (geltendmachung_bis_2027 2023 (by omega) (by omega)).1
+example : geltendmachungFristgerecht 2023 2027 = some true := (geltendmachung_bis_2027 2023 (by omega) (by omega)).1
 
 end AustrianLawLean.KliBG.Anspruch

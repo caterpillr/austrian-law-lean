@@ -38,12 +38,16 @@ Lesarten:
 ## Rechtsprechung
 
 Abgefragt am 23. Dezember 2026: Entscheidungstexte mit den Suchworten ‚Heizkostenzuschussgesetz‘ (VfGH, ein
-Treffer) und ‚Wohnkostenzuschussgesetz‘ (BVwG, keiner).
+Treffer), ‚Wohnkostenzuschussgesetz‘ (BVwG, keiner) und ‚Heizkostenzuschussgesetz‘ bei den Landesverwaltungsgerichten
+(ein Treffer).
 
 * VfGH 25. 6. 2024, G55/2024 (ECLI:AT:VFGH:2024:G55.2024): betrifft § 4 Abs 4 (nicht modelliert), wonach
   Wohnkostenzuschüsse aus diesem Zweckzuschuss sinngemäß als Leistung nach § 7 Abs 5a
   Sozialhilfe-Grundsatzgesetz gelten. Weil das Tiroler Mindestsicherungsgesetz solche Leistungen nicht von der
   Anrechnung ausnahm, wurden Teile davon aufgehoben.
+* LVwG Tirol 9. 10. 2024, LVwG-2023/19/1843-14 (ECLI:AT:LVWGTI:2024:LVwG.2023.19.1843.14): Ein aus dem Zweckzuschuss
+  finanzierter Wohnkostenzuschuss (wie auch ein Klimabonus) ist im Anschluss an G 55/2024 bei der Mindestsicherung nicht
+  anzurechnen (§ 4 Abs 4, nicht modelliert).
 
 ## Befunde
 

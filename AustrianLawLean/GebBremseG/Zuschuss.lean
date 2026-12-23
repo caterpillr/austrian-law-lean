@@ -5,7 +5,8 @@ import AustrianLawLean.WHKZG.Zuschuss
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. Bundesgesetz über einen Zuschuss an die
 Länder zur Finanzierung einer Gebührenbremse (Gesetzesnummer 20012378; BGBl. I Nr. 122/2023, in Kraft
-13. Oktober 2023). § 1 (`NOR40256343`), § 2 (`NOR40256344`), § 3 (`NOR40256345`).
+13. Oktober 2023). Das RIS führt das Gesetz als ‚Zuschuss an die Länder zur Finanzierung einer Gebührenbremse‘ ohne
+Abkürzung; ‚Gebührenbremse-Gesetz‘ und der Ordnername `GebBremseG` sind eigene Kürzel dieses Projekts. § 1 (`NOR40256343`), § 2 (`NOR40256344`), § 3 (`NOR40256345`).
 
 Zitate:
 * **§ 1 Gebührenbremse-Gesetz:** „Der Bund gewährt den Ländern im Jahr 2023 einen einmaligen Zweckzuschuss in
@@ -28,7 +29,7 @@ Lesarten:
   Bruch mit dem Zähler `anteilZaehler` und dem Nenner `summe` der Volkszahlen, ohne Rundung.
 * **Ausweispflicht (§ 2 Satz 3):** Ob auch Wien die gesenkten Gebühren ausweisen muss, ist nicht modelliert
   und offen: Der Satz nennt „Die Länder“, knüpft aber an die durch „diese Richtlinien“ gesenkten Gebühren an,
-  und die Richtlinien legen nach Satz 2 „die Länder (ohne Wien)“ fest.
+  und die Richtlinien sind nach Satz 2 „von den Ländern (ohne Wien)“ festzulegen.
 
 ## Rechtsprechung
 
@@ -37,11 +38,11 @@ Verfassungsgerichtshofs mit dem Suchwort ‚Gebührenbremse‘ (keine Treffer).
 
 ## Befunde
 
-* **Das Gesetz nennt keine Anteile in Zahlen:** Sie folgen erst aus der Volkszahl (§ 2 Satz 1).
-* **Nach der Lesart als Verhältnis ergeben die Anteile zusammen den ganzen Zuschuss (`anteile_summe_ganz`)**,
-  ohne Rundung. Sind alle Volkszahlen null, sagt das nichts.
+* **Das Gesetz nennt keine Anteile in Zahlen:** Sie folgen erst aus der Volkszahl, die für die Verteilung der
+  Ertragsanteile für das Jahr 2023 heranzuziehen ist (§ 2 Satz 1). Die Volkszahl eines anderen Jahres wirkt nicht
+  (ausgewiesen: `volkszahl_2023_allein`).
 
-**Annahmen:** (1) Die Volkszahlen sind eine Eingabe. (2) Die Gemeindeanteile (§ 2 Satz 2) sind Richtlinien
+**Annahmen:** (1) Die Volkszahlen sind eine Eingabe je Jahr der Ertragsanteile. (2) Die Gemeindeanteile (§ 2 Satz 2) sind Richtlinien
 der Länder.
 
 ## Nicht modelliert
@@ -54,7 +55,7 @@ der Länder.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 3 des Gebührenbremse-Gesetzes (Zuschuss 2023) | `anteile_summe_ganz`
+-- Modultabelle: §§ 1 bis 3 des Gebührenbremse-Gesetzes (Zuschuss 2023) | `anteilZaehler` (Anteil nach der Volkszahl für 2023)
 
 namespace AustrianLawLean.GebBremseG.Zuschuss
 
@@ -67,30 +68,52 @@ def zweckzuschuss : Nat := 150000000
 def summe (f : Land → Nat) : Nat :=
   alle.foldl (fun acc l => acc + f l) 0
 
+/-- § 2 Satz 1: Das Jahr, für dessen Ertragsanteile die Volkszahl heranzuziehen ist. -/
+def volkszahlJahr : Nat := 2023
+
 /-- § 2 Satz 1 (Lesart: Verhältnis der Volkszahlen): Zähler des Anteils eines Landes; der Anteil in Euro ist
-`anteilZaehler v l / summe v` als Bruch. `v` sind die Volkszahlen, eine Eingabe. -/
-def anteilZaehler (v : Land → Nat) (l : Land) : Nat :=
-  zweckzuschuss * v l
+`anteilZaehler v l / summe (v volkszahlJahr)` als Bruch. `v j l` ist die Volkszahl des Landes `l` für die Ertragsanteile des
+Jahres `j` (Eingabe). `none`, wenn alle Volkszahlen für 2023 null sind (kein Verhältnis bildbar). -/
+def anteilZaehler (v : Nat → Land → Nat) (l : Land) : Option Nat :=
+  if summe (v volkszahlJahr) = 0 then none else some (zweckzuschuss * v volkszahlJahr l)
 
 /-! ## Sätze und Beispiele -/
 
-/-- Die neun Anteile (als Zähler über dem gemeinsamen Nenner `summe v`) ergeben zusammen den ganzen
-Zweckzuschuss, für jede Verteilung der Volkszahlen. -/
-theorem anteile_summe_ganz (v : Land → Nat) : summe (anteilZaehler v) = zweckzuschuss * summe v := by
-  simp [summe, alle, anteilZaehler, Nat.mul_add]
+/-- Ausgewiesen (entfaltet die Definition), § 2 Satz 1: Nur die Volkszahl für die Ertragsanteile 2023 wirkt. -/
+theorem volkszahl_2023_allein (v w : Nat → Land → Nat) (h : v 2023 = w 2023) (l : Land) :
+    anteilZaehler v l = anteilZaehler w l := by
+  unfold anteilZaehler volkszahlJahr
+  rw [h]
+
+/-- Ausgewiesen (Distributivgesetz): Die neun Zähler ergeben zusammen den Zweckzuschuss mal der Summe der Volkszahlen. -/
+theorem anteile_summe_ganz (v : Land → Nat) :
+    summe (fun l => zweckzuschuss * v l) = zweckzuschuss * summe v := by
+  simp [summe, alle, Nat.mul_add]
 
 /-- Beispiel: Bei gleichen Volkszahlen ist der Anteil jedes Landes ein Neuntel. -/
-example (l : Land) : anteilZaehler (fun _ => 1) l * 9 = zweckzuschuss * summe (fun _ => 1) := by
+example (l : Land) : anteilZaehler (fun _ _ => 1) l = some (zweckzuschuss * 1) ∧ summe (fun _ => 1) = 9 := by
   cases l <;> decide
 
-/-- Ausgewiesen (folgt unmittelbar aus der Definition), § 2 Satz 1 (Lesart): Ein Land mit größerer Volkszahl erhält nie weniger als ein Land mit kleinerer. -/
-theorem anteil_monoton (v : Land → Nat) (l1 l2 : Land) (h : v l1 ≤ v l2) :
-    anteilZaehler v l1 ≤ anteilZaehler v l2 :=
-  Nat.mul_le_mul_left _ h
+/-- § 1: Der Zweckzuschuss beträgt 150 Millionen Euro (Zähler bei gleichen Volkszahlen 1). -/
+example : anteilZaehler (fun _ _ => 1) .wien = some 150000000 := by decide
+
+/-- Sind alle Volkszahlen für 2023 null, gibt es keinen Anteil, auch wenn die Zahlen anderer Jahre nicht null sind. -/
+example : anteilZaehler (fun j _ => if j = 2023 then 0 else 5) .wien = none := by decide
+
+/-- Die Volkszahl 2024 ändert die Anteile nicht, die für 2023 schon. -/
+example : anteilZaehler (fun j l => if j = 2023 then 1 else if l = .wien then 9 else 1) .wien = some zweckzuschuss ∧
+    anteilZaehler (fun j l => if j = 2023 ∧ l = .wien then 2 else 1) .wien = some (zweckzuschuss * 2) := by decide
+
+/-- Ausgewiesen (folgt unmittelbar aus der Definition), § 2 Satz 1 (Lesart): Ein Land mit größerer Volkszahl erhält nie
+weniger als ein Land mit kleinerer. -/
+theorem gebuehrenbremse_anteil_monoton (v : Nat → Land → Nat) (l1 l2 : Land) (h : v 2023 l1 ≤ v 2023 l2)
+    (hs : summe (v 2023) ≠ 0) :
+    ∃ a b, anteilZaehler v l1 = some a ∧ anteilZaehler v l2 = some b ∧ a ≤ b := by
+  refine ⟨_, _, ?_, ?_, Nat.mul_le_mul_left zweckzuschuss h⟩ <;> simp [anteilZaehler, volkszahlJahr, hs]
 
 /-- Anwendung: Tirol mit kleinerer Volkszahl als Wien erhält nicht mehr. -/
-example : anteilZaehler (fun l => if l = .wien then 2 else 1) .tirol ≤
-    anteilZaehler (fun l => if l = .wien then 2 else 1) .wien :=
-  anteil_monoton _ _ _ (by decide)
+example : ∃ a b, anteilZaehler (fun _ l => if l = .wien then 2 else 1) .tirol = some a ∧
+    anteilZaehler (fun _ l => if l = .wien then 2 else 1) .wien = some b ∧ a ≤ b :=
+  gebuehrenbremse_anteil_monoton _ _ _ (by decide) (by decide)
 
 end AustrianLawLean.GebBremseG.Zuschuss
