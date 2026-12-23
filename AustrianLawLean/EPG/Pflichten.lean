@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.MaterielleFrist
+import AustrianLawLean.ABGB.VerjaehrungKurzeFristen
 
 /-!
 # Rechte und Pflichten der eingetragenen Partner (§§ 8, 9, 11, 12 EPG)
@@ -99,7 +99,7 @@ namespace AustrianLawLean.EPG.Pflichten
 open Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
-open AustrianLawLean.Grundlagen.MaterielleFrist (inFristMitHemmung bis_zum_ende_mit_hemmung mit_hemmung_nie_abgelaufen)
+open AustrianLawLean.ABGB.VerjaehrungKurzeFristen (ende1486a verjaehrt1486a abgeltung1486a_bis_zum_letzten_tag abgeltung1486a_mit_hemmung_nie_verjaehrt)
 
 /-! ## Gestaltung der Lebensgemeinschaft und Wohnen (§§ 8, 9) -/
 
@@ -177,34 +177,25 @@ example :
     abgeltung 60000 none false = 60000 ∧ abgeltung 60000 (some 25000) false = 0 := by
   decide
 
-/-- Letzter Tag des Kalendermonats, in dem `d` liegt. -/
-def monatsende (d : Datum) : Datum := ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩
-
 /-- § 11 Abs 3 Satz 2 EPG (Lesart für das Fristende, siehe Annahmen): Letzter Tag der Verjährungsfrist von
-    sechs Jahren vom Ende des Monats, in dem die Leistung erbracht wurde. -/
+    sechs Jahren vom Ende des Monats, in dem die Leistung erbracht wurde. Gerechnet wie § 1486a ABGB, der für Ehegatten denselben Wortlaut hat. -/
 def verjaehrungsEnde (leistung : Datum) : Datum :=
-  (monatsende leistung).plusJahre 6
+  ende1486a leistung
 
 /-- § 11 Abs 3 Satz 2 EPG: Ist der Abgeltungsanspruch verjährt, wenn am Tag `klage` geklagt wird? Am letzten Tag `nein`; ein freier letzter Tag
     rückt auf den nächsten Werktag. Ist eine Hemmung oder Unterbrechung behauptet, ist es nach dem Ende `offen`; ebenso, wenn die Klage vor der
     Leistung liegt. -/
 def verjaehrt (k : Fristkalender) (leistung klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
-  if Datum.lt klage leistung then .offen
-  else (inFristMitHemmung k (verjaehrungsEnde leistung) klage hemmungBehauptet).nicht
+  verjaehrt1486a k leistung klage hemmungBehauptet
 
 /-- **Befund (§ 11 Abs 3 EPG):** Bis zum letzten Tag der sechs Jahre ist der Anspruch nicht verjährt, für jeden Kalender. -/
 theorem abgeltung_bis_zum_letzten_tag (k : Fristkalender) (leistung klage : Datum) (h : Bool) (hn : Datum.lt klage leistung = false)
     (hz : Datum.le klage (verjaehrungsEnde leistung) = true) : verjaehrt k leistung klage h = .nein := by
-  simp [verjaehrt, hn, bis_zum_ende_mit_hemmung k _ klage h hz, Wertung.nicht]
+  exact abgeltung1486a_bis_zum_letzten_tag k leistung klage h hn hz
 
 /-- Ist eine Hemmung oder Unterbrechung behauptet, ist der Anspruch im Modell nie sicher verjährt. -/
 theorem abgeltung_mit_hemmung_nie_verjaehrt (k : Fristkalender) (leistung klage : Datum) : verjaehrt k leistung klage true ≠ .ja := by
-  have h := mit_hemmung_nie_abgelaufen k (verjaehrungsEnde leistung) klage
-  unfold verjaehrt
-  split
-  · simp
-  · revert h
-    cases inFristMitHemmung k (verjaehrungsEnde leistung) klage true <;> simp [Wertung.nicht]
+  exact abgeltung1486a_mit_hemmung_nie_verjaehrt k leistung klage
 
 /-- Beispiele. Leistung am 10. 3. 2022: Fristbeginn 31. 3. 2022, Ende am Freitag, 31. 3. 2028; an diesem Tag nicht verjährt, am 1. 4. verjährt, bei
     behaupteter Hemmung `offen`. Leistung im Dezember 2022, Ende am Sonntag, 31. 12. 2028: am Dienstag, 2. 1. 2029, nicht verjährt (Neujahr ist frei),

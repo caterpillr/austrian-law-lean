@@ -1,5 +1,4 @@
-import AustrianLawLean.Grundlagen.Wertung
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Verjährung: Mitwirkung im Erwerb des Ehegatten, erbrechtliche Ansprüche, Verweise auf kürzere Fristen (§§ 1486a, 1487a, 1491, 1492 ABGB)
@@ -8,6 +7,7 @@ Fassung: RIS, geltende Fassung vom 15. Dezember 2026, CC BY 4.0, Allgemeines bü
 
 Zitate:
 * **§ 1486a ABGB:** „Der Anspruch eines Ehegatten auf Abgeltung seiner Mitwirkung im Erwerb des anderen (§ 98) verjährt in sechs Jahren vom Ende des Monats, in dem die Leistung erbracht worden ist.“
+* **§ 1495 Satz 2 ABGB** (`NOR40193085`): „Das gilt nicht für die Ansprüche eines Ehegatten oder eines eingetragenen Partners auf Abgeltung der Mitwirkung im Erwerb des anderen Teils, doch wird die Verjährung so lange gehemmt, als zwischen den Ehegatten oder eingetragenen Partnern ein gerichtliches Verfahren zur Entscheidung über einen Anspruch auf Abgeltung anhängig ist und gehörig fortgesetzt wird.“
 * **§ 1487a ABGB:** „(1) Das Recht, eine Erklärung des letzten Willens umzustoßen, den Geldpflichtteil zu fordern, letztwillige Bedingungen oder Belastungen von Zuwendungen anzufechten, nach erfolgter Einantwortung ein besseres oder gleiches Recht geltend zu machen, den Geschenknehmer wegen Verkürzung des Pflichtteils in Anspruch zu nehmen oder sonstige Rechte aus einem Geschäft von Todes wegen zu fordern, muss binnen drei Jahren ab Kenntnis der für das Bestehen des Anspruchs maßgebenden Tatsachen gerichtlich geltend gemacht werden. Unabhängig von dieser Kenntnis verjähren diese Rechte dreißig Jahre nach dem Tod des Verstorbenen. (2) Abs. 1 gilt sinngemäß für die Aneignung durch den Bund.“
 * **§ 1491 ABGB:** „Einige Rechte sind von den Gesetzen auf eine noch kürzere Zeit eingeschränkt. Hierüber kommen die Vorschriften an den Orten, wo diese Rechte abgehandelt werden, vor.“
 * **§ 1492 ABGB:** „Wie lange das Wechselrecht einem Wechselbriefe zu Statten komme, ist in der Wechselordnung bestimmt.“
@@ -42,12 +42,12 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 
 ## Befunde
 
-* **§ 1486a (`ende_1486a_unabhaengig_vom_tag`, `ende_1486a_beispiele`, `verjaehrt_1486a_grenze`):** Das Ende der Frist hängt nur vom Monat der Leistung ab, nicht vom Tag; sie endet sechs Jahre nach dem letzten Tag des Monats (28. Februar 2030 bei einer Leistung im Februar 2024) und tritt erst am Tag danach ein.
+* **§ 1486a (`ende_1486a_unabhaengig_vom_tag`, `ende_1486a_beispiele`, `verjaehrt_1486a_grenze`):** Das Ende der Frist hängt nur vom Monat der Leistung ab, nicht vom Tag; sie endet sechs Jahre nach dem letzten Tag des Monats (28. Februar 2030 bei einer Leistung im Februar 2024) und tritt erst am Tag danach ein. Ein freier letzter Tag rückt auf den nächsten Werktag. Die Frist läuft auch während der Ehe (§ 1495 Satz 2). Ist eine Hemmung oder Unterbrechung behauptet, ist das Ergebnis nach dem Ende `offen` (`abgeltung1486a_mit_hemmung_nie_verjaehrt`). `EPG.Pflichten` rechnet für eingetragene Partner mit derselben Funktion.
 * **§ 1487a (`ende_hoechstens_dreissig_jahre`, `ohne_kenntnis_nur_lang`, `pflichtteil_beginn_fruehestens_ein_jahr`, `lesarten_gleich_ohne_spaetes_recht`):** Die Frist endet spätestens dreißig Jahre nach dem Tod; mit Kenntnis drei Jahre nach der Kenntnis, wenn das früher ist; bei Pflichtteilsansprüchen beginnt die kurze Frist frühestens ein Jahr nach dem Tod.
 * **§ 1491 (`unverschuldet_aendert_nichts`, `veranlasst_offen`):** Der Ablauf einer Ausschlussfrist wirkt auch bei unverschuldeter Versäumung; steht ein veranlassendes Verhalten des Gegners fest, bleibt die Berufung auf den Ablauf offen.
 * **Nicht-Leerheit:** `ende_1486a_beispiele`, `pflichtteil_beispiel`, `lange_lesart_beispiel` und `berufung_beispiele` erreichen jeden Ausgang.
 
-**Annahmen:** (1) Daten als gültige Kalendertage (`Grundlagen.Datum`); die Frist endet an dem Tag, der entsteht, wenn man die Jahre zum Beginn addiert (Klemmregel), und tritt mit Ablauf dieses Tages ein. (2) Alle Angaben sind Tatsachen als Eingabe: Tag des Todes, Kenntnis, ob ein Pflichtteilsanspruch vorliegt, ob ein spätes Recht vorliegt. (3) Die Kenntnis betrifft die maßgebenden Tatsachen, nicht die Rechtslage (RS0133836). (4) Altsachverhalte vor dem 1. 1. 2017 (Übergangsrecht, RS0132882, RS0134175) sind nicht modelliert.
+**Annahmen:** (1) Daten als gültige Kalendertage (`Grundlagen.Datum`); die Frist endet an dem Tag, der entsteht, wenn man die Jahre zum Beginn addiert (Klemmregel), und tritt mit Ablauf dieses Tages ein. (2) Alle Angaben sind Tatsachen als Eingabe: Tag des Todes, Kenntnis, ob ein Pflichtteilsanspruch vorliegt, ob ein spätes Recht vorliegt. (3) Die Kenntnis betrifft die maßgebenden Tatsachen, nicht die Rechtslage (RS0133836). (4) § 1486a: Ein letzter Tag an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag (Sonntag und Feiertag: § 903 Satz 3 ABGB, `NOR12018627`, für Verjährungsfristen OGH RS0017550; auch Samstag: Art 5 EuFrÜb, `NOR12010626`), am Karfreitag ist es `offen`; zu § 1486a selbst ist keine Entscheidung dazu gefunden. Eine Klage wahrt die Frist nur, wenn sie gehörig fortgesetzt wird und Erfolg hat (§ 1497 ABGB, `NOR12019245`); das Modell setzt das voraus. Eine Klage vor der Leistung passt nicht zu den Eingaben: `offen`. Bei § 1487a rechnet das Modell nur das rechnerische Fristende, ohne Verschiebung. (5) Altsachverhalte vor dem 1. 1. 2017 (Übergangsrecht, RS0132882, RS0134175) sind nicht modelliert.
 
 ## Nicht modelliert
 
@@ -65,6 +65,8 @@ namespace AustrianLawLean.ABGB.VerjaehrungKurzeFristen
 
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristMitHemmung bis_zum_ende_mit_hemmung mit_hemmung_nie_abgelaufen)
 
 /-! ## Mitwirkung im Erwerb des anderen (§ 1486a) -/
 
@@ -75,8 +77,26 @@ def monatsende (leistung : Datum) : Datum :=
 /-- § 1486a: Die Frist von sechs Jahren endet sechs Jahre nach dem Monatsende (Klemmregel für den 29. Februar). -/
 def ende1486a (leistung : Datum) : Datum := Datum.plusJahre (monatsende leistung) 6
 
-/-- § 1486a: Verjährt ist der Anspruch erst an dem Tag nach dem Fristende. -/
-def verjaehrt1486a (leistung heute : Datum) : Bool := Datum.lt (ende1486a leistung) heute
+/-- § 1486a: Ist der Anspruch verjährt, wenn am Tag `klage` geklagt wird? Am letzten Tag `nein`; ein freier letzter Tag rückt auf den nächsten
+    Werktag. Ist eine Hemmung oder Unterbrechung behauptet, ist es nach dem Ende `offen`; ebenso, wenn die Klage vor der Leistung liegt. Gilt mit
+    demselben Wortlaut für eingetragene Partner (§ 11 Abs 3 EPG, `EPG.Pflichten.verjaehrt`). -/
+def verjaehrt1486a (k : Fristkalender) (leistung klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  if Datum.lt klage leistung then offen
+  else nicht (inFristMitHemmung k (ende1486a leistung) klage hemmungBehauptet)
+
+/-- **Befund (§ 1486a):** Bis zum letzten Tag der sechs Jahre ist der Anspruch nicht verjährt, für jeden Kalender. -/
+theorem abgeltung1486a_bis_zum_letzten_tag (k : Fristkalender) (leistung klage : Datum) (h : Bool) (hn : Datum.lt klage leistung = false)
+    (hz : Datum.le klage (ende1486a leistung) = true) : verjaehrt1486a k leistung klage h = nein := by
+  simp [verjaehrt1486a, hn, bis_zum_ende_mit_hemmung k _ klage h hz, nicht]
+
+/-- Ist eine Hemmung oder Unterbrechung behauptet, ist der Anspruch im Modell nie sicher verjährt. -/
+theorem abgeltung1486a_mit_hemmung_nie_verjaehrt (k : Fristkalender) (leistung klage : Datum) : verjaehrt1486a k leistung klage true ≠ ja := by
+  have h := mit_hemmung_nie_abgelaufen k (ende1486a leistung) klage
+  unfold verjaehrt1486a
+  split
+  · simp
+  · revert h
+    cases inFristMitHemmung k (ende1486a leistung) klage true <;> simp [nicht]
 
 /-- **Befund (§ 1486a):** Das Fristende hängt nur von Jahr und Monat der Leistung ab, nicht vom Tag. -/
 theorem ende_1486a_unabhaengig_vom_tag (j m t1 t2 : Nat) : ende1486a ⟨j, m, t1⟩ = ende1486a ⟨j, m, t2⟩ := by
@@ -88,9 +108,21 @@ theorem ende_1486a_beispiele :
     ende1486a ⟨2020, 3, 15⟩ = ⟨2026, 3, 31⟩ ∧ ende1486a ⟨2024, 2, 10⟩ = ⟨2030, 2, 28⟩ ∧
     ende1486a ⟨2020, 12, 1⟩ = ⟨2026, 12, 31⟩ := by decide
 
-/-- **Befund (§ 1486a, Grenzfall):** Am Fristende ist der Anspruch noch nicht verjährt, am Tag danach verjährt. -/
+/-- **Befund (§ 1486a, Grenzfall):** Leistung am 15. 3. 2020, Ende am Dienstag, 31. 3. 2026: an diesem Tag nicht verjährt, am 1. 4. verjährt, bei
+    behaupteter Hemmung `offen`. Leistung im Dezember 2022, Ende am Sonntag, 31. 12. 2028: am Dienstag, 2. 1. 2029, nicht verjährt (Neujahr ist frei),
+    am 3. 1. verjährt. Leistung im Februar 2026, Ende am Samstag, 28. 2. 2032: am Montag, 1. 3., nicht verjährt, am 2. 3. verjährt. Klage am Tag vor
+    der Leistung `offen`, am selben Tag nicht verjährt. -/
 theorem verjaehrt_1486a_grenze :
-    verjaehrt1486a ⟨2020, 3, 15⟩ ⟨2026, 3, 31⟩ = false ∧ verjaehrt1486a ⟨2020, 3, 15⟩ ⟨2026, 4, 1⟩ = true := by decide
+    verjaehrt1486a (argKalender .offen) ⟨2020, 3, 15⟩ ⟨2026, 3, 31⟩ false = .nein ∧
+    verjaehrt1486a (argKalender .offen) ⟨2020, 3, 15⟩ ⟨2026, 4, 1⟩ false = .ja ∧
+    verjaehrt1486a (argKalender .offen) ⟨2020, 3, 15⟩ ⟨2026, 4, 1⟩ true = .offen ∧
+    verjaehrt1486a (argKalender .offen) ⟨2022, 12, 5⟩ ⟨2029, 1, 2⟩ false = .nein ∧
+    verjaehrt1486a (argKalender .offen) ⟨2022, 12, 5⟩ ⟨2029, 1, 3⟩ false = .ja ∧
+    verjaehrt1486a (argKalender .offen) ⟨2026, 2, 10⟩ ⟨2032, 3, 1⟩ false = .nein ∧
+    verjaehrt1486a (argKalender .offen) ⟨2026, 2, 10⟩ ⟨2032, 3, 2⟩ false = .ja ∧
+    verjaehrt1486a (argKalender .offen) ⟨2022, 3, 10⟩ ⟨2022, 3, 9⟩ false = .offen ∧
+    verjaehrt1486a (argKalender .offen) ⟨2022, 3, 10⟩ ⟨2022, 3, 10⟩ false = .nein := by
+  decide +kernel
 
 /-! ## Erbrechtliche Ansprüche (§ 1487a) -/
 

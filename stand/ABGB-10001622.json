@@ -244,6 +244,7 @@
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungAusnahmen.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
         "AustrianLawLean/ABGB/VerjaehrungPfandDienstbarkeit.lean",
         "AustrianLawLean/AStG/Verfahren.lean",
         "AustrianLawLean/BauRG/Bestellung.lean",
@@ -3320,6 +3321,7 @@
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungAusnahmen.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
         "AustrianLawLean/ABGB/VerjaehrungPfandDienstbarkeit.lean",
         "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
         "AustrianLawLean/EPG/Pflichten.lean",
@@ -3366,6 +3368,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
         "AustrianLawLean/EPG/Pflichten.lean"
       ]
     },
