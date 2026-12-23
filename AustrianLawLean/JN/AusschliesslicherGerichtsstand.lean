@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.JN.Handelssachen
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
@@ -59,7 +60,7 @@ angezeigten gesichtet. Nicht abgefragt: VwGH und VfGH.
 
 ## Befunde
 
-* § 83 Abs 1 ist nach dem Wortlaut ausschließlich, § 91 Abs 3 lässt für die Übergabe derselben Sachen daneben das Gericht der Lage zu;
+* § 83 Abs 1 sagt ‚gehören vor das Gericht‘; die Ausschließlichkeit stammt aus der Rechtsprechung (RS0020570). § 91 Abs 3 lässt für die Übergabe derselben Sachen daneben das Gericht der Lage zu;
   siehe `uebergabeAnSprengelDerLage` in `JN.Wahlgerichtsstand`.
 
 **Annahmen:**
@@ -68,14 +69,15 @@ angezeigten gesichtet. Nicht abgefragt: VwGH und VfGH.
 
 ## Nicht modelliert
 
-* §§ 80, 81, 85, 86 (dingliche Gerichtsstände, in `JN.Zustaendigkeit` nur § 81 Abs 1).
+* § 81 (dinglicher Gerichtsstand): nur Abs 1 steht in `JN.Zustaendigkeit`. § 80 ist aufgehoben (BGBl. Nr. 20/1949); §§ 85 und 86
+  stehen nicht in der geltenden Fassung.
 * Ob eine Streitigkeit unter § 49 Abs 2 Z 5 oder § 51 fällt (Paket 1 und 2); diese Einordnung ist Eingabe.
 * Die Streitgenossenschaft selbst (§ 11 ZPO); ihr Vorliegen ist eine Wertung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 79, 82 bis 84 JN, OGH RS0046661, RS0118828, RS0064467 | `jnAusschliesslichOhneVereinbarung`, `jnBegehungsortNurSubsidiaer`, `jnRichterKlageGeht`
+-- Modultabelle: §§ 79, 82 bis 84 JN, OGH RS0046661, RS0118828, RS0064467 | `jnKuratorUndVereinigungOhneVereinbarung`, `jnBegehungsortNurSubsidiaer`, `jnRichterKlageGeht`
 
 namespace AustrianLawLean.JN.AusschliesslicherGerichtsstand
 
@@ -143,16 +145,6 @@ def gerichtsstandKurator : Kuratorsache → Option Nat
   | .teilschuldverschreibung s => some s
   | .sonstige => none
 
-/-- § 83a Abs 3 und § 83b Abs 2: Die Änderung dieser Gerichtsstände durch Vereinbarung ist unzulässig.
-@key p83a/abs3
-@key p83b/abs2 -/
-def vereinbarungZulaessig (gerichtsstand : Option Nat) : Ausgang :=
-  match gerichtsstand with
-  | some _ => .ausgeschlossen
-  | none => .nichtGeregelt
-
-theorem jnAusschliesslichOhneVereinbarung (s : Nat) : vereinbarungZulaessig (some s) = .ausgeschlossen := rfl
-
 /-- § 83b Abs 1: Streitigkeiten aus dem Rechtsverhältnis zwischen AG, KGaA, Aktienverein, GmbH oder Genossenschaft und Mitgliedern über
 Ansprüche, die allen oder einer Gruppe gemeinsam sind, und die Anfechtung von Generalversammlungsbeschlüssen: der Gerichtshof am
 Sitz der Vereinigung. Individuelle Streitigkeiten fallen nicht darunter (RS0064467).
@@ -160,6 +152,25 @@ Sitz der Vereinigung. Individuelle Streitigkeiten fallen nicht darunter (RS00644
 def vereinigungsStreit (vereinigungDerGenanntenArt anspruchAllerOderEinerGruppe anfechtungVonBeschluessen : Bool)
     (gerichtshofAmSitz : Nat) : Option Nat :=
   if vereinigungDerGenanntenArt && (anspruchAllerOderEinerGruppe || anfechtungVonBeschluessen) then some gerichtshofAmSitz else none
+
+/-- Die Gerichtsstände, deren Änderung durch Vereinbarung § 83a Abs 3 und § 83b Abs 2 ausschließen: die Kuratorsachen und der
+Streit mit der Vereinigung. Für andere, etwa die Bestandsachen des § 83 (RS0046668: Aufkündigung), gilt das Verbot nicht. -/
+inductive Unabdingbar where
+  | kurator (sache : Kuratorsache)
+  | vereinigung (vereinigungDerGenanntenArt anspruchAllerOderEinerGruppe anfechtungVonBeschluessen : Bool)
+  deriving DecidableEq, Repr
+
+/-- § 83a Abs 3 und § 83b Abs 2: Die Änderung dieser Gerichtsstände durch Vereinbarung ist unzulässig. `nichtGeregelt`: kein Fall
+der §§ 83a oder 83b.
+@key p83a/abs3
+@key p83b/abs2 -/
+def vereinbarungZulaessig : Unabdingbar → Ausgang
+  | .kurator s => if (gerichtsstandKurator s).isSome then .ausgeschlossen else .nichtGeregelt
+  | .vereinigung v a b => if (vereinigungsStreit v a b 0).isSome then .ausgeschlossen else .nichtGeregelt
+
+theorem jnKuratorUndVereinigungOhneVereinbarung (g : Nat) :
+    vereinbarungZulaessig (.kurator (.gemeinsamerKurator g)) = .ausgeschlossen ∧
+      vereinbarungZulaessig (.vereinigung true true false) = .ausgeschlossen := ⟨rfl, rfl⟩
 
 /-! ## § 83c: Streitigkeiten in Wettbewerbs- und Schutzrechtssachen -/
 
@@ -178,17 +189,25 @@ structure Lage83c where
   unternehmen : Option Unternehmen
   allgemeinerGerichtsstand : Option Nat
   aufenthalt : Option Nat
-  /-- Begehungsorte im Inland; bei vom Ausland abgesendeten Schriften, Druckwerken oder Gegenständen jeder Ort, wo der Gegenstand
-  eingelangt ist oder zur Abgabe oder Verbreitung gelangt ist (Abs 3). -/
-  begehungsorte : List Nat
+  /-- Sprengel im Inland, in denen die Handlung begangen wurde. -/
+  tatorte : List Nat
+  /-- Die Handlung wird durch Schriften, Druckwerke oder andere Gegenstände bewirkt, die vom Ausland abgesendet wurden. -/
+  vomAuslandAbgesendet : Bool
+  /-- Sprengel, wo ein solcher Gegenstand eingelangt oder zur Abgabe oder Verbreitung gelangt ist. -/
+  empfangsorte : List Nat
+
+/-- § 83c Abs 3: die Begehungsorte. Bei vom Ausland abgesendeten Gegenständen gilt auch jeder Ort des Einlangens, der Abgabe oder
+Verbreitung als Begehungsort.
+@key p83c/abs3 -/
+def begehungsorte83c (l : Lage83c) : List Nat :=
+  if l.vomAuslandAbgesendet then (l.tatorte ++ l.empfangsorte).eraseDups else l.tatorte
 
 /-- § 83c Abs 1 und 3: die wählbaren Gerichte. Unternehmen im Inland: Hauptniederlassung oder betroffene Niederlassung (Satz 1); ohne
 Unternehmen der allgemeine Gerichtsstand (Satz 2); ohne beides der inländische Aufenthaltsort, sonst jeder Begehungsort
-(Satz 3, Abs 3, RS0118828). `[]`: nicht § 83c.
+(Satz 3, RS0118828; Begehungsorte nach `begehungsorte83c`). `[]`: nicht § 83c.
 @key p83c/abs1/satz1
 @key p83c/abs1/satz2
-@key p83c/abs1/satz3
-@key p83c/abs3 -/
+@key p83c/abs1/satz3 -/
 def gerichte83c (l : Lage83c) : List Nat :=
   if !l.streitNachParagraph51 || l.andereVorschrift then []
   else match l.unternehmen with
@@ -199,31 +218,53 @@ def gerichte83c (l : Lage83c) : List Nat :=
       | none =>
         match l.aufenthalt with
         | some s => [s]
-        | none => l.begehungsorte
+        | none => begehungsorte83c l
 
 theorem jnBegehungsortNurSubsidiaer (l : Lage83c) (s : Nat) (hu : l.unternehmen = none)
     (ha : l.allgemeinerGerichtsstand = some s) (hs : l.streitNachParagraph51 = true) (hv : l.andereVorschrift = false) :
     gerichte83c l = [s] := by
   simp [gerichte83c, hu, ha, hs, hv]
 
+/-- Anschluss an `JN.Handelssachen`: Ein Wettbewerbsstreit (§ 51 Abs 2 Z 10), der keine Arbeitsrechtssache ist und nicht unter § 53
+fällt, geht bei inländischem Unternehmen an dessen Gerichte. -/
+theorem jnWettbewerbsstreitBeimUnternehmen (l : Lage83c) (klage : AustrianLawLean.Grundlagen.Datum) (u : Unternehmen)
+    (hu : l.unternehmen = some u) :
+    gerichte83c { l with streitNachParagraph51 := AustrianLawLean.JN.Handelssachen.erfuellt (.z10Wettbewerb false),
+                         andereVorschrift := AustrianLawLean.JN.Handelssachen.vorParagraph53 klage (.z10Wettbewerb false) }
+      = u.hauptniederlassung :: u.betroffeneNiederlassungen := by
+  simp [gerichte83c, AustrianLawLean.JN.Handelssachen.erfuellt, AustrianLawLean.JN.Handelssachen.vorParagraph53, hu]
+
+/-- Anschluss an § 53: Bei der Verletzung eines gewerblichen Schutzrechts (Klage ab 2014) besteht eine andere gesetzliche
+Vorschrift, und § 83c gibt keinen Gerichtsstand. -/
+theorem jnSchutzrechtGehtParagraph83cVor (l : Lage83c) :
+    gerichte83c { l with andereVorschrift := AustrianLawLean.JN.Handelssachen.vorParagraph53 ⟨2014, 1, 1⟩ (.z9 false true) } = [] := by
+  have h : AustrianLawLean.JN.Handelssachen.vorParagraph53 ⟨2014, 1, 1⟩ (.z9 false true) = true := by decide
+  simp [gerichte83c, h]
+
+/-- Ergebnis des § 83c Abs 2. -/
+inductive Streitgenossen where
+  /-- Die Beklagten können gemeinsam vor jedem dieser Gerichte geklagt werden. -/
+  | vor (gerichte : List Nat)
+  | nicht
+  | offen
+  deriving DecidableEq, Repr
+
 /-- § 83c Abs 2: Sind die Voraussetzungen des § 11 ZPO gegeben, können mehrere Beklagte vor jedem der für sie begründeten Gerichte
-gemeinsam geklagt werden. `none`: die Voraussetzungen fehlen oder stehen nicht fest.
+gemeinsam geklagt werden. `nicht`: die Voraussetzungen fehlen; `offen`: sie stehen nicht fest.
 @key p83c/abs2 -/
-def streitgenossen83c (voraussetzungenDesParagraph11 : Wertung) (gerichteJeBeklagten : List (List Nat)) : Option (List Nat) :=
+def streitgenossen83c (voraussetzungenDesParagraph11 : Wertung) (gerichteJeBeklagten : List (List Nat)) : Streitgenossen :=
   match voraussetzungenDesParagraph11 with
-  | .ja => some gerichteJeBeklagten.flatten
-  | _ => none
+  | .ja => .vor gerichteJeBeklagten.flatten.eraseDups
+  | .nein => .nicht
+  | .offen => .offen
 
 /-! ## § 84: Lage der Sache -/
 
-/-- § 84 Abs 1: Liegt die Sache in mehreren Sprengeln, wählt der Kläger (Satz 1); ebenso wenn wegen der Grenzen zweifelhaft ist, welches
-Gericht zuständig ist (Satz 2). Sonst bleibt es beim Sprengel der Lage.
+/-- § 84 Abs 1: Liegt die Sache in mehreren Sprengeln, wählt der Kläger (Satz 1); ‚Gleiches gilt‘ für die Gerichte, die wegen der
+Grenzen zweifelhaft sind (Satz 2). Beide Gruppen stehen zur Wahl, ohne Doppelte.
 @key p84/abs1/satz1
 @key p84/abs1/satz2 -/
-def wahlNachLage (gelegenIn zweifelhaft : List Nat) : List Nat :=
-  if 2 ≤ gelegenIn.length then gelegenIn
-  else if zweifelhaft ≠ [] then zweifelhaft
-  else gelegenIn
+def wahlNachLage (gelegenIn zweifelhaft : List Nat) : List Nat := (gelegenIn ++ zweifelhaft).eraseDups
 
 /-- § 84 Abs 2: Werden mehrere Ansprüche verbunden, die nach der Lage der Sache vor verschiedene Gerichte gehören, kann die Klage bei
 jedem davon erhoben werden.
@@ -237,15 +278,23 @@ theorem jnAusschliesslicherGerichtsstandBeispiele :
       bestandGerichtsstand true true 2 = some 2 ∧ bestandGerichtsstand true false 2 = none ∧
       bestandGerichtsstand false true 2 = none ∧ bestandVerfuegungen true 2 = some 2 ∧ bestandVerfuegungen false 2 = none ∧
       gerichtsstandKurator (.gemeinsamerKurator 4) = some 4 ∧ gerichtsstandKurator (.teilschuldverschreibung 5) = some 5 ∧
-      gerichtsstandKurator .sonstige = none ∧ vereinbarungZulaessig none = .nichtGeregelt ∧
+      gerichtsstandKurator .sonstige = none ∧ vereinbarungZulaessig (.kurator .sonstige) = .nichtGeregelt ∧
+      vereinbarungZulaessig (.kurator (.teilschuldverschreibung 5)) = .ausgeschlossen ∧
+      vereinbarungZulaessig (.vereinigung true false true) = .ausgeschlossen ∧
+      vereinbarungZulaessig (.vereinigung true false false) = .nichtGeregelt ∧
+      vereinbarungZulaessig (.vereinigung false true true) = .nichtGeregelt ∧
       vereinigungsStreit true true false 6 = some 6 ∧ vereinigungsStreit true false true 6 = some 6 ∧
       vereinigungsStreit true false false 6 = none ∧ vereinigungsStreit false true true 6 = none ∧
-      gerichte83c ⟨true, false, some ⟨1, [2]⟩, some 3, some 4, [5]⟩ = [1, 2] ∧
-      gerichte83c ⟨true, false, none, some 3, some 4, [5]⟩ = [3] ∧ gerichte83c ⟨true, false, none, none, some 4, [5]⟩ = [4] ∧
-      gerichte83c ⟨true, false, none, none, none, [5, 6]⟩ = [5, 6] ∧ gerichte83c ⟨false, false, none, some 3, none, []⟩ = [] ∧
-      gerichte83c ⟨true, true, none, some 3, none, []⟩ = [] ∧ streitgenossen83c .ja [[1], [2]] = some [1, 2] ∧
-      streitgenossen83c .nein [[1], [2]] = none ∧ streitgenossen83c .offen [[1], [2]] = none ∧
-      wahlNachLage [1, 2] [] = [1, 2] ∧ wahlNachLage [1, 2] [3] = [1, 2] ∧ wahlNachLage [1] [1, 2] = [1, 2] ∧ wahlNachLage [1] [] = [1] ∧
+      gerichte83c ⟨true, false, some ⟨1, [2]⟩, some 3, some 4, [5], false, []⟩ = [1, 2] ∧
+      gerichte83c ⟨true, false, none, some 3, some 4, [5], false, []⟩ = [3] ∧
+      gerichte83c ⟨true, false, none, none, some 4, [5], false, []⟩ = [4] ∧
+      gerichte83c ⟨true, false, none, none, none, [5, 6], false, [7]⟩ = [5, 6] ∧
+      gerichte83c ⟨true, false, none, none, none, [5], true, [5, 7]⟩ = [5, 7] ∧
+      gerichte83c ⟨true, false, none, none, none, [], true, [7, 8]⟩ = [7, 8] ∧
+      gerichte83c ⟨false, false, none, some 3, none, [], false, []⟩ = [] ∧
+      gerichte83c ⟨true, true, none, some 3, none, [], false, []⟩ = [] ∧ streitgenossen83c .ja [[1], [2, 1]] = .vor [1, 2] ∧
+      streitgenossen83c .nein [[1], [2]] = .nicht ∧ streitgenossen83c .offen [[1], [2]] = .offen ∧
+      wahlNachLage [1, 2] [] = [1, 2] ∧ wahlNachLage [1, 2] [3] = [1, 2, 3] ∧ wahlNachLage [1] [1, 2] = [1, 2] ∧ wahlNachLage [1] [] = [1] ∧
       verbundeneAnsprueche [[1, 2], [2, 3]] = [1, 2, 3] := by decide
 
 end AustrianLawLean.JN.AusschliesslicherGerichtsstand

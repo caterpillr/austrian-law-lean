@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.JN.Besetzung
+import AustrianLawLean.JN.Handelssachen
 import AustrianLawLean.ZPO.Unterlassungsauftrag549
 
 /-!
@@ -36,15 +37,28 @@ VwGH und VfGH.
   Bewertungen sind unbeachtlich (`ZPO.Unterlassungsauftrag549.bewertungBeachtlich549`).
 * § 60 Abs 1: OGH RS0046484 (auch ein nach § 59 angegebener Wert ist prüfbar), RS0046518 (Zweck: die Erschleichung der
   Gerichtshofzuständigkeit oder der Senatsbesetzung hintanhalten), RS0045918 (ist ohnehin schon ein Einzelrichter zuständig, ist
-  für die Frage, ob der Wert unter der Besetzungsgrenze liegt, nicht zu erheben), RS0116856 (keine Abtretung nach § 60 bei einer
-  Handelssache ohne Rücksicht auf den Wert), RS0046575 (keine Änderung der Bewertung während des Verfahrens), RS0046521 (das
+  für die Frage, ob der Wert unter der Besetzungsgrenze liegt, nicht zu erheben), RS0116856 (eine Verbandsklage nach den §§ 28 bis 30 KSchG, die ohne
+  Rücksicht auf den Wert vor ein Handelsgericht gehört, kann nicht nach § 60 an ein Bezirksgericht abgetreten werden; über die
+  Besetzung nach § 7a sagt der Rechtssatz nichts), RS0046575 (keine Änderung der Bewertung während des Verfahrens), RS0046521 (das
   Berufungsgericht prüft nicht).
 * § 60 Abs 2: OGH RS0046509, RS0053191 und RS0046526 (nur wenn die Liegenschaft selbst streitverfangen ist; ‚Steuerschätzwert‘ ist
   ein Vielfaches des Einheitswerts; kein Anteil des Einheitswerts für eine einzelne Grundparzelle), RS0109017 und RS0046480 (in erster
-  Instanz nur zur Überprüfung einer übermäßig hohen, nie einer zu niedrigen Bewertung), RS0046569 (nicht für das Vermögen eines
-  fremden Staates, das keinen Einheitswert hat).
+  Instanz nur zur Überprüfung einer übermäßig hohen, nie einer zu niedrigen Bewertung), RS0046569 (für eine Liegenschaft, die für
+  hoheitliche Aufgaben eines fremden Staates verwendet wird und darum keinen Einheitswert hat, ist die Bewertung durch das Gericht
+  zweiter Instanz maßgebend).
 
 ## Spannungen
+
+### Der Steuerschätzwert gilt nur zur Überprüfung einer übermäßig hohen Bewertung
+**Art:** Einschränkung
+
+**Wortlaut:** § 60 Abs 2: „Als Wert einer grund- oder hauszinssteuerpflichtigen unbeweglichen Sache ist jener Betrag anzusehen, welcher als Steuerschätzwert für die Gebürenbemessung in Betracht kommt.“ (`NOR40106051`)
+
+**Rechtsprechung:** OGH RS0109017 (1Ob348/97a): »Die Bewertungsvorschrift des § 60 Abs 2 JN ist im Verfahren erster Instanz nur für die Überprüfung des Werts des Streitgegenstands nach übermäßig hoher Bewertung im Sinne des § 60 Abs 1 JN von Bedeutung.«
+
+**Modell:** `wertLiegenschaft` folgt der Rechtsprechung und gibt den Steuerschätzwert nur bei der Überprüfung nach Abs 1 aus (`jnSteuerschaetzwertNurZurUeberpruefung`); nach dem Wortlaut gälte er immer.
+
+**Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * Abs 1 nennt nur § 56 Abs 1 und 2, nicht den Wert des Interesses nach § 59. OGH RS0046484 zählt ihn dazu; `amtswegigePruefung`
   folgt dem mit der Angabe `interesse`.
@@ -56,8 +70,9 @@ VwGH und VfGH.
 
 **Annahmen:**
 * Die beiden Wertungen ‚übermäßig hoch‘ und ‚Wertgrenze wahrscheinlich nicht erreicht‘ trifft das Gericht; hier sind sie Eingaben.
-* Die Zuständigkeitsgrenze zwischen Bezirksgericht und Gerichtshof und die wertunabhängige Zuweisung sind Eingaben
-  (Paket 2, Handelssachen; `JN.Zustaendigkeit.grenzeBezirksgericht`).
+* Die Zuständigkeitsgrenze zwischen Bezirksgericht und Gerichtshof ist eine Eingabe
+  (`JN.Zustaendigkeit.grenzeBezirksgericht`); die wertunabhängige Zuweisung kommt aus `JN.Handelssachen.wertunabhaengig`
+  (`jnHandelssacheOhneRuecksichtAufDenWert`) oder ist Eingabe.
 
 ## Nicht modelliert
 
@@ -105,7 +120,8 @@ structure Pruefungslage where
   angabe : Wertangabe
   /-- Die Klage wurde bei einem Gerichtshof erster Instanz angebracht. -/
   beimGerichtshof : Bool
-  /-- Die Sache gehört ohne Rücksicht auf den Wert vor den Gerichtshof (RS0116856). -/
+  /-- Die Sache gehört ohne Rücksicht auf den Wert vor den Gerichtshof; dann zählt nur die Besetzungsgrenze (RS0116856 betrifft die
+  Abtretung an das Bezirksgericht). -/
   wertunabhaengigZugewiesen : Bool
   /-- ‚übermäßig hoch gegriffen‘. -/
   uebermaessigHoch : Wertung
@@ -116,9 +132,10 @@ structure Pruefungslage where
   /-- Bei richtigerer Bewertung dürfte die für die Besetzung maßgebende Wertgrenze (§ 7a) nicht erreicht werden. -/
   besetzungsgrenzeWohlNichtErreicht : Wertung
 
-/-- Ob eine der beiden maßgebenden Wertgrenzen wahrscheinlich nicht erreicht wird. -/
+/-- Ob eine der beiden maßgebenden Wertgrenzen wahrscheinlich nicht erreicht wird. Gehört die Sache ohne Rücksicht auf den Wert vor den
+Gerichtshof, gibt es keine Wertgrenze der Zuständigkeit (RS0116856); die Besetzungsgrenze bleibt. -/
 def grenzeWohlNichtErreicht (p : Pruefungslage) : Wertung :=
-  Wertung.oder p.zustaendigkeitsgrenzeWohlNichtErreicht
+  Wertung.oder (if p.wertunabhaengigZugewiesen then .nein else p.zustaendigkeitsgrenzeWohlNichtErreicht)
     (if p.senatInBetracht then p.besetzungsgrenzeWohlNichtErreicht else .nein)
 
 /-- § 60 Abs 1 Satz 1 und 2: Darf das Gericht von Amts wegen Erhebungen zur Bewertung anordnen? `besteht`, wenn die Klage beim
@@ -129,11 +146,19 @@ Gerichtshof angebracht ist, die Bewertung übermäßig hoch erscheint und eine W
 @key p60/abs1/satz2 -/
 def amtswegigePruefung (p : Pruefungslage) : Ausgang :=
   if p.angabe = .geldforderung then .nichtGeregelt
-  else if !p.beimGerichtshof || p.wertunabhaengigZugewiesen then .ausgeschlossen
+  else if !p.beimGerichtshof then .ausgeschlossen
   else match Wertung.und p.uebermaessigHoch (grenzeWohlNichtErreicht p) with
     | .ja => .besteht
     | .nein => .ausgeschlossen
     | .offen => .offen
+
+/-- Anschluss an `JN.Handelssachen` (§ 51 Abs 2): Gehört die Handelssache ohne Rücksicht auf den Wert vor den Gerichtshof und kommt
+kein Senat in Betracht, ist die Bewertung nicht zu prüfen (RS0116856). -/
+theorem jnHandelssacheOhneRuecksichtAufDenWert (t : AustrianLawLean.JN.Handelssachen.Tatbestand) (p : Pruefungslage)
+    (ht : AustrianLawLean.JN.Handelssachen.wertunabhaengig t = true) (hg : p.angabe ≠ .geldforderung) (hs : p.senatInBetracht = false) :
+    amtswegigePruefung { p with wertunabhaengigZugewiesen := AustrianLawLean.JN.Handelssachen.wertunabhaengig t } = .ausgeschlossen := by
+  unfold amtswegigePruefung grenzeWohlNichtErreicht
+  cases p.uebermaessigHoch <;> cases p.beimGerichtshof <;> simp [ht, hg, hs, Wertung.und, Wertung.oder]
 
 /-- § 60 Abs 1 Satz 2 am Ende: die Begutachtung durch Sachverständige, nur wenn die Prüfung zulässig ist, ohne erheblichen
 Kostenaufwand und ohne besondere Verzögerung.
@@ -169,11 +194,16 @@ theorem jnUnterbewertungBindet (p : Pruefungslage) (ha : p.angabe ≠ .geldforde
     split <;> simp [Wertung.und]
   exact ⟨by simp [bewertungBindend, ha, this], this⟩
 
-/-- § 60 Abs 2: Bei einer grundsteuerpflichtigen unbeweglichen Sache, die selbst streitverfangen ist (RS0046509), ist der
-Steuerschätzwert der Wert. `none`: Abs 2 greift nicht oder kein Steuerschätzwert bekannt.
+/-- § 60 Abs 2: Bei einer grundsteuerpflichtigen unbeweglichen Sache, die selbst streitverfangen ist (RS0046509), ist bei der
+Überprüfung einer übermäßig hohen Bewertung nach Abs 1 der Steuerschätzwert der Wert. Außerhalb dieser Überprüfung bindet die
+Bewertung (RS0109017, RS0046480), siehe `bewertungBindend`. `none`: Abs 2 greift nicht oder kein Steuerschätzwert bekannt.
 @key p60/abs2 -/
-def wertLiegenschaft (streitverfangen steuerpflichtig : Bool) (steuerschaetzwert : Option Betrag) : Option Betrag :=
-  if streitverfangen && steuerpflichtig then steuerschaetzwert else none
+def wertLiegenschaft (ueberpruefungNachAbs1 streitverfangen steuerpflichtig : Bool) (steuerschaetzwert : Option Betrag) : Option Betrag :=
+  if ueberpruefungNachAbs1 && streitverfangen && steuerpflichtig then steuerschaetzwert else none
+
+/-- Ohne Überprüfung nach Abs 1 gibt der Steuerschätzwert keinen Wert: Die Bewertung der klagenden Partei steht. -/
+theorem jnSteuerschaetzwertNurZurUeberpruefung (v s : Bool) (w : Option Betrag) : wertLiegenschaft false v s w = none := by
+  simp [wertLiegenschaft]
 
 /-- Die Schwelle des § 60 Abs 3 Satz 2 nach dem Tag der Klage. `none`: vor dem 1. Mai 1983 nicht gelesen. -/
 def kostenschwelle (klage : Datum) : Option Betrag :=
@@ -226,13 +256,17 @@ theorem jnPruefungBeispiele :
     amtswegigePruefung beispielPruefung = .besteht ∧
       amtswegigePruefung { beispielPruefung with beimGerichtshof := false } = .ausgeschlossen ∧
       amtswegigePruefung { beispielPruefung with wertunabhaengigZugewiesen := true } = .ausgeschlossen ∧
+      amtswegigePruefung ⟨.bewertung, true, true, .ja, .ja, true, .ja⟩ = .besteht ∧
+      amtswegigePruefung ⟨.bewertung, true, true, .ja, .ja, true, .nein⟩ = .ausgeschlossen ∧
+      bewertungBindend ⟨.bewertung, true, true, .ja, .ja, true, .ja⟩ = .nichtGeregelt ∧
       amtswegigePruefung { beispielPruefung with angabe := .geldforderung } = .nichtGeregelt ∧
       amtswegigePruefung ⟨.bewertung, true, false, .ja, .nein, true, .ja⟩ = .besteht ∧
       amtswegigePruefung ⟨.bewertung, true, false, .ja, .nein, false, .ja⟩ = .ausgeschlossen ∧
       sachverstaendige beispielPruefung .ja .nein = .nichtGeregelt ∧ sachverstaendige beispielPruefung .ja .ja = .besteht ∧
       vorVerhandlung beispielPruefung .ja = .besteht ∧ vorVerhandlung beispielPruefung .nein = .nichtGeregelt ∧ bewertungBindend beispielPruefung = .nichtGeregelt ∧
-      wertLiegenschaft true true (some (.euro 3000000)) = some (.euro 3000000) ∧
-      wertLiegenschaft false true (some (.euro 3000000)) = none ∧ wertLiegenschaft true false (some (.euro 3000000)) = none := by
+      wertLiegenschaft true true true (some (.euro 3000000)) = some (.euro 3000000) ∧
+      wertLiegenschaft false true true (some (.euro 3000000)) = none ∧ wertLiegenschaft true false true (some (.euro 3000000)) = none ∧
+      wertLiegenschaft true true false (some (.euro 3000000)) = none := by
   decide
 
 end AustrianLawLean.JN.StreitwertPruefung

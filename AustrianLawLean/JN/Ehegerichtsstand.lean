@@ -1,5 +1,5 @@
 import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.JN.InlaendischeGerichtsbarkeit
 
 /-!
 # Gerichtsstand in Ehe- und Partnerschaftssachen (§§ 76 und 76a JN)
@@ -30,17 +30,14 @@ sich in den genannten Ziffern des § 49 Abs 2 unterscheiden; nicht modelliert, w
 
 Abgefragt am 23. Dezember 2026, Justiz: § 76 (47 Treffer, die ersten 30 gelesen), § 76a (10). Nicht abgefragt: VwGH und VfGH.
 * § 76: OGH RS0046577 und RS0046583 (gewöhnlicher Aufenthalt: tatsächlicher Lebensmittelpunkt, kein Bleibewille), RS0046586 (mehrere
-  letzte gewöhnliche Aufenthalte sind möglich), RS0112136, RS0113165 und RS0113166 (für die Ehenichtigkeitsklage des
-  Staatsanwalts gilt Abs 1 nicht, zuständig ist das Gericht am allgemeinen Gerichtsstand des beklagten Ehegatten, für den anderen die
-  Streitgenossenschaft nach § 93 Abs 1), RS0119390 (die Wiederaufnahme wegen des Verschuldens ist keine Klage über die Scheidung).
+  letzte gewöhnliche Aufenthalte sind möglich), RS0113165 und RS0113166 (für die Ehenichtigkeitsklage des Staatsanwalts gilt Abs 1
+  nicht, zuständig ist das Gericht am allgemeinen Gerichtsstand des beklagten Ehegatten, für den anderen die Streitgenossenschaft
+  nach § 93 Abs 1; RS0113165 geht damit ausdrücklich von RS0112136 ab, das das Bezirksgericht Innere Stadt Wien nannte),
+  RS0119390 (die Wiederaufnahme wegen des Verschuldens ist keine Klage über die Scheidung). `gerichtsstand76` folgt RS0113165
+  (`nichtNachParagraph76`).
 * § 76a: OGH RS0046499 und RS0044093 (das ‚gegenseitige Verhältnis‘ bestimmt sich abstrakt nach den Rechtsbeziehungen der
-  Ehegatten), RS0111895 (ist die neue Klage am Tag des Schlusses der Verhandlung eingelangt, gilt § 76a nicht), RS0046225.
-
-## Spannungen
-
-* Abs 1 Satz 2 verweist auf den gewöhnlichen Aufenthalt der beklagten Partei; bei der Klage des Staatsanwalts gegen beide Ehegatten
-  in verschiedenen Sprengeln sagt der Wortlaut nicht, welcher gilt. OGH RS0112136 und RS0113165 lösen das verschieden;
-  `gerichtsstand76` folgt RS0113165 (`nichtNachParagraph76`).
+  Ehegatten), RS0111895 (ist die neue Klage am Tag des Schlusses der Verhandlung eingelangt, gilt § 76a nicht), RS0046225 (§ 76a
+  regelt nur die örtliche Zuständigkeit, nicht die internationale).
 
 ## Befunde
 
@@ -50,7 +47,8 @@ Abgefragt am 23. Dezember 2026, Justiz: § 76 (47 Treffer, die ersten 30 gelesen
 **Annahmen:**
 * ‚Gewöhnlicher Aufenthalt‘ und die Sprengel sind Eingaben.
 * Gerichtsstand und inländische Gerichtsbarkeit sind getrennte Fragen; Unionsrecht und Staatsverträge zur internationalen
-  Zuständigkeit (in Ehesachen insbesondere Verordnungen der EU) können vorgehen und wurden nicht geprüft.
+  Zuständigkeit (in Ehesachen insbesondere Verordnungen der EU) können vorgehen; ob das zutrifft, ist die Eingabe `vorrang` und
+  wurde nicht geprüft.
 
 ## Nicht modelliert
 
@@ -65,7 +63,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.JN.Ehegerichtsstand
 
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
+open AustrianLawLean.JN.InlaendischeGerichtsbarkeit (Gerichtsbarkeit)
 
 /-- Die Lage bei Erhebung der Klage nach § 76 Abs 1. Alle Sprengel sind inländisch. -/
 structure Ehelage where
@@ -115,20 +113,27 @@ structure Inlandsbezug where
   /-- Eine in Österreich eingetragene Partnerschaft: Streit über Auflösung, Nichtigerklärung oder Bestehen (Abs 3). -/
   inOesterreichEingetragenePartnerschaft : Bool
 
-/-- § 76 Abs 2 und 3: Besteht die inländische Gerichtsbarkeit für die Streitigkeiten des Abs 1? `besteht` in einem der Fälle der
-Ziffern 1 bis 3 oder des Abs 3; sonst `nichtGeregelt` (§ 76 sagt nichts, andere Quellen können eine Gerichtsbarkeit geben).
+/-- § 76 Abs 2 und 3: Besteht die inländische Gerichtsbarkeit für die Streitigkeiten des Abs 1? `vorrang`: Unionsrecht (in Ehesachen
+etwa die Verordnung Brüssel IIb) oder ein Übereinkommen regelt die Frage; dann `nachVorrangigemRecht` (wie in
+`JN.InlaendischeGerichtsbarkeit.gerichtsbarkeit`). Sonst `besteht` in einem der Fälle der Ziffern 1 bis 3 oder des Abs 3, sonst
+`nichtNachDiesemAbsatz` (§ 76 begründet sie nicht; andere Quellen können eine Gerichtsbarkeit geben).
 @key p76/abs2/satz1
 @key p76/abs2/z1
 @key p76/abs2/z2
 @key p76/abs2/z3
 @key p76/abs3 -/
-def inlandsgerichtsbarkeit76 (i : Inlandsbezug) : Ausgang :=
-  if i.inOesterreichEingetragenePartnerschaft || i.parteiOesterreicher || i.beklagteImInland
+def inlandsgerichtsbarkeit76 (i : Inlandsbezug) (vorrang : Bool) : Gerichtsbarkeit :=
+  if vorrang then .nachVorrangigemRecht
+  else if i.inOesterreichEingetragenePartnerschaft || i.parteiOesterreicher || i.beklagteImInland
       || (i.klaegerImInland && (i.letzterGemeinsamerImInland || i.klaegerStaatenlos || i.klaegerOesterreicherBeiSchliessung))
-  then .besteht else .nichtGeregelt
+  then .besteht else .nichtNachDiesemAbsatz
 
 theorem jnPartnerschaftInOesterreich (i : Inlandsbezug) (h : i.inOesterreichEingetragenePartnerschaft = true) :
-    inlandsgerichtsbarkeit76 i = .besteht := by simp [inlandsgerichtsbarkeit76, h]
+    inlandsgerichtsbarkeit76 i false = .besteht := by simp [inlandsgerichtsbarkeit76, h]
+
+/-- Regelt Unionsrecht oder ein Übereinkommen die Frage, gibt § 76 Abs 2 keine Antwort, auch bei österreichischer Staatsbürgerschaft. -/
+theorem jnEheVorrangigesRecht (i : Inlandsbezug) : inlandsgerichtsbarkeit76 i true = .nachVorrangigemRecht := by
+  simp [inlandsgerichtsbarkeit76]
 
 /-- Die sonstige Streitigkeit aus dem gegenseitigen Verhältnis (§ 76a). -/
 structure Annex where
@@ -164,13 +169,14 @@ theorem jnEhegerichtsstandBeispiele :
       gerichtsstand76 ⟨false, [1], [2], [1]⟩ = .sprengel [1] ∧
       gerichtsstand76 ⟨false, [1], [], [3]⟩ = .sprengel [3] ∧ gerichtsstand76 ⟨false, [], [2], [3]⟩ = .sprengel [2] ∧
       gerichtsstand76 ⟨false, [1], [], [1]⟩ = .sprengel [1] ∧ gerichtsstand76 ⟨true, [1], [1], [1]⟩ = .nichtNachParagraph76 ∧
-      inlandsgerichtsbarkeit76 ⟨true, false, false, false, false, false, false⟩ = .besteht ∧
-      inlandsgerichtsbarkeit76 ⟨false, true, false, false, false, false, false⟩ = .besteht ∧
-      inlandsgerichtsbarkeit76 ⟨false, false, true, true, false, false, false⟩ = .besteht ∧
-      inlandsgerichtsbarkeit76 ⟨false, false, true, false, true, false, false⟩ = .besteht ∧
-      inlandsgerichtsbarkeit76 ⟨false, false, true, false, false, true, false⟩ = .besteht ∧
-      inlandsgerichtsbarkeit76 ⟨false, false, true, false, false, false, false⟩ = .nichtGeregelt ∧
-      inlandsgerichtsbarkeit76 ⟨false, false, false, true, true, true, false⟩ = .nichtGeregelt ∧
+      inlandsgerichtsbarkeit76 ⟨true, false, false, false, false, false, false⟩ false = .besteht ∧
+      inlandsgerichtsbarkeit76 ⟨false, true, false, false, false, false, false⟩ false = .besteht ∧
+      inlandsgerichtsbarkeit76 ⟨false, false, true, true, false, false, false⟩ false = .besteht ∧
+      inlandsgerichtsbarkeit76 ⟨false, false, true, false, true, false, false⟩ false = .besteht ∧
+      inlandsgerichtsbarkeit76 ⟨false, false, true, false, false, true, false⟩ false = .besteht ∧
+      inlandsgerichtsbarkeit76 ⟨false, false, true, false, false, false, false⟩ false = .nichtNachDiesemAbsatz ∧
+      inlandsgerichtsbarkeit76 ⟨false, false, false, true, true, true, false⟩ false = .nichtNachDiesemAbsatz ∧
+      inlandsgerichtsbarkeit76 ⟨true, true, true, true, true, true, true⟩ true = .nachVorrangigemRecht ∧
       ausschliesslich76a ⟨true, true, 4, some ⟨2026, 5, 2⟩, ⟨2026, 5, 1⟩⟩ = some 4 ∧
       ausschliesslich76a ⟨true, true, 4, some ⟨2026, 5, 2⟩, ⟨2026, 5, 2⟩⟩ = none ∧
       ausschliesslich76a ⟨true, true, 4, none, ⟨2026, 5, 2⟩⟩ = some 4 ∧

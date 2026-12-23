@@ -1885,6 +1885,19 @@
       "historisch": [
         "NOR12020912"
       ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "Art.",
+      "nummer": "32 § 3",
+      "dokumentnummer": "NOR40047042",
+      "hash": "sha256:2b301940b3afed787051482c78a4412c03bda68a195e931a4064a418837d65b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Verlassenschaftsgerichtsstand.lean"
+      ]
     }
   ],
   "judikatur": [
