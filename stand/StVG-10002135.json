@@ -8,6 +8,20 @@
       "kurz": "StVG",
       "gesetzesnummer": "10002135",
       "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40269735",
+      "hash": "sha256:5c76fa5fd585fa9709c22663e856570fe6ecbedbf4eef210af012e1a373d4cf4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "notiz": "Kopf des Gesetzes (Titel, Fundstellen); Hash von Hand über den Text des Einzeldokuments NOR40269735 (norm-text-v1), weil `gesamtfassung.py` den Kopf nicht hasht; `--hash-pruefen` meldet ihn deshalb als nicht zu finden",
+      "dateien": [
+        "AustrianLawLean/StVG/Gesetzeskopf.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
       "nummer": "3",
       "dokumentnummer": "NOR40281182",
       "hash": "sha256:f0bb94f39cf8cdc03f6005538ec8d1a4bb8d4611e6dd62ce6c9e17379edcc54c",
@@ -355,6 +369,533 @@
         "AustrianLawLean/StVG/Hausarrest.lean"
       ],
       "notiz": "Entscheidung über den Hausarrest; nur Abs 2 zitiert"
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40250226",
+      "hash": "sha256:e88bf101e2a22fd2b1b0b72dfc9565fe68e960e6d5be7181caf3ad08d3861f94",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Aufschub.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR12028168",
+      "hash": "sha256:75ae501599862a39884f9abb7b5840b000bba801b8e88e76aa77c4fd8cb8e855",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Anstalten.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "NOR40014463",
+      "hash": "sha256:fe9b56bb3e48dc99d09ef298b54b0f73585c3710107fa9e1467c103039a5dc5a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsbehoerden.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "NOR40281188",
+      "hash": "sha256:536932889834f56983b1aeaba63eb31b28065067279d5f18bbca5cdce388b251",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsbehoerden.lean"
+      ],
+      "historisch": [
+        "NOR40203088"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40203088."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "13a",
+      "dokumentnummer": "NOR40114300",
+      "hash": "sha256:dc85cdaf5f0e066489c4a166b90c496e1b0f5bf22075c2c5f0ba0d261a6ab4a7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsbehoerden.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40281189",
+      "hash": "sha256:980f08c3a715f5a88824231c8e7b0b687702ec69a25451dfb415d266da8eeb01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsbehoerden.lean"
+      ],
+      "historisch": [
+        "NOR40203089"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40203089."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "14a",
+      "dokumentnummer": "NOR40281190",
+      "hash": "sha256:ea5d15ed08f9199de9855fc25aaf3c14b09a1c96f291860b23a0fd1b023e71be",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsbehoerden.lean"
+      ],
+      "historisch": [
+        "NOR40203090"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40203090."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "14b",
+      "dokumentnummer": "NOR40281248",
+      "hash": "sha256:36871a540a697640c6c64cf213c2d14217b71c5a0b77373b0cb5f8d7b038d0a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsbehoerden.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40281191",
+      "hash": "sha256:9d53d586ab6d484e83eb371fd2f791df9da67cf11b47ea45fd2f273761dd2400",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsbehoerden.lean"
+      ],
+      "historisch": [
+        "NOR40093783"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40093783."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR12028179",
+      "hash": "sha256:7fcd110a81ea1b189ae947bf4a1fd407df6137968042b64b0a39e09a37530c93",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsdaten.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40167985",
+      "hash": "sha256:535056c8cfcf7e9827e7f6d02dec1859f7f1310d37d44e434454cdb4abf2dafb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/VollzugsgerichtSenat.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR12037081",
+      "hash": "sha256:659368f1697f46afdb337da2754d79102d23361ab228c5a0026f7eb3c6a3db80",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR12028180",
+      "hash": "sha256:3b4987dec965cc2d942f0be8b4c06ba23fac556a15b978cbbd69ee1724b49f0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Verguenstigungen.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR12028181",
+      "hash": "sha256:7983f15a5ede9a97302ee0a2fde7de59979dca8889fa721525bf20d9f6e45d40",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Verguenstigungen.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40281183",
+      "hash": "sha256:8bb4e5a43007c77dc9c96f9b5f9b519628e8af1fa0b371ef224aa4e4d3f79ece",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Aufschub.lean"
+      ],
+      "historisch": [
+        "NOR12028164"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR12028164."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40281184",
+      "hash": "sha256:26b3b017a9cabb2cf0f7889fb7616420cd48c05a5004290b09663a7b2bf99410",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Aufschub.lean"
+      ],
+      "historisch": [
+        "NOR40250227"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40250227."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40281185",
+      "hash": "sha256:5dcb1c1120da1553aec533577b994033e89f76ce87d17c542781304d3d6a791e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Aufschub.lean"
+      ],
+      "historisch": [
+        "NOR40093781"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40093781."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40281181",
+      "hash": "sha256:f2a364176951c5f75a26858292f96cd60775ecc6a65944dfa82259e8a1ab2ee7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Begriffe.lean"
+      ],
+      "historisch": [
+        "NOR12028161"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR12028161."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "18a",
+      "dokumentnummer": "NOR40281198",
+      "hash": "sha256:d41b93bcd1f2f6c69a2d607537542a4981a699d30e73235f6c29954b4e111e5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/VollzugsgerichtSenat.lean"
+      ],
+      "historisch": [
+        "NOR40203095"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40203095."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "18b",
+      "dokumentnummer": "NOR40281199",
+      "hash": "sha256:c3bbd7274c89241879fcf56d5c7d7d7f87a487b6d5bd97cc826362120163657f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/VollzugsgerichtSenat.lean"
+      ],
+      "historisch": [
+        "NOR40156037"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40156037."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "18c",
+      "dokumentnummer": "NOR40281200",
+      "hash": "sha256:389ba7e53a65fc0dd7e76ee578724107150f3cfa21df6d9813df23cf1711288c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/VollzugsgerichtSenat.lean"
+      ],
+      "historisch": [
+        "NOR40269750"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40269750."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "18d",
+      "dokumentnummer": "NOR40269751",
+      "hash": "sha256:b317e57871c9e467b89822ea994b277eb0e2f8173cdcd91a52c7ea0a61466f18",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/VollzugsgerichtSenat.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40281195",
+      "hash": "sha256:15f0f8e4b448b2be73852b4eb8371a36ef927522b9bd1008e44afd46c731bd22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsgericht.lean"
+      ],
+      "historisch": [
+        "NOR40156027"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40156027."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "16a",
+      "dokumentnummer": "NOR40281196",
+      "hash": "sha256:2dc7557588c3487e8aa107880590b1e9945d29cea0697108e0e574c91cab8937",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsgericht.lean"
+      ],
+      "historisch": [
+        "NOR40203094"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40203094."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40281197",
+      "hash": "sha256:76a32a960d213d2de9c0d0c7152101e62bdccce85ebe7b06be98c6ff3bc69681",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsgericht.lean"
+      ],
+      "historisch": [
+        "NOR40156028",
+        "NOR40278452"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40156028, NOR40278452."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "15a",
+      "dokumentnummer": "NOR40281192",
+      "hash": "sha256:8cebda8120c428a29c554fc27049ba0a532db5b115a89fdaf50d025cb79dda09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsdaten.lean"
+      ],
+      "historisch": [
+        "NOR40203091"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40203091."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "15b",
+      "dokumentnummer": "NOR40281193",
+      "hash": "sha256:7b4933679cfb7a01018018d981d70d229ada16c9208f82ce0bb5bc58a8c47758",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsdaten.lean"
+      ],
+      "historisch": [
+        "NOR40203092"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40203092."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "15c",
+      "dokumentnummer": "NOR40281194",
+      "hash": "sha256:1a0d32b425751538f1da72e322ae5c57f8cc4cc4dfdeda67a71ef15721f25510",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsdaten.lean"
+      ],
+      "historisch": [
+        "NOR40203093"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40203093."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "15d",
+      "dokumentnummer": "NOR40281249",
+      "hash": "sha256:72bca7e48cf52c4f4a39733d4196d3a4673410022a4ba85bd91ec4a50dddade2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Vollzugsdaten.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR40281250",
+      "hash": "sha256:443ccb71011109a2ec6dbb6eee62d4baf1edd980c85bbb7a055d4cbdc1e09943",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Verguenstigungen.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40281201",
+      "hash": "sha256:289d0d9bdf094d55db8354f50ebcb2e239546071d92a862521c4477dee705404",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Verguenstigungen.lean"
+      ],
+      "historisch": [
+        "NOR40106118"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40106118."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40281202",
+      "hash": "sha256:43fd335deccf197e851c32fbc1afb33a2ef61d85c2f58c4aeaad8c94edb55d2c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Verguenstigungen.lean"
+      ],
+      "historisch": [
+        "NOR40203096"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40203096."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40281186",
+      "hash": "sha256:d5523198adfbbd505a2925545c1f86ae4ccaa1eca291afa5a6561da337a7c682",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Anstalten.lean"
+      ],
+      "historisch": [
+        "NOR40203086"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40203086."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40281187",
+      "hash": "sha256:dd2ec676306d9a3b1114b68024bfe6a07aa68b51eed5b90415e56baa504a3b72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Anstalten.lean"
+      ],
+      "historisch": [
+        "NOR40203087"
+      ],
+      "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40203087."
     }
   ],
   "judikatur": [

@@ -3,6 +3,8 @@ import AustrianLawLean.StVG.Hausarrest
 import AustrianLawLean.StVG.Ausgang
 import AustrianLawLean.StVG.Arbeitsverguetung
 import AustrianLawLean.BewHG.Anordnung
+import AustrianLawLean.StVG.Aufschub
+import AustrianLawLean.StVG.Anstalten
 
 /-!
 # Fragen: Strafvollzug und Bewährungshilfe
@@ -73,6 +75,43 @@ open AustrianLawLean.StVG.Strafzeit AustrianLawLean.BewHG.Anordnung in
 theorem frage_bewaehrungshilfe_ueber_fuenf_jahre :
     let e : Entlassung := { strafe := .zeitlich { monate := 72 }, vorZweiDrittel := true }
     anordnung e true false = .anzuordnen ∧ pflicht e = .stets := by
+  decide
+
+/-! ## Haftantritt verschieben -/
+
+open AustrianLawLean.AVG.Fristen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Fristende AustrianLawLean.StVG.Aufschub in
+/-- **Frage:** Ich habe eine Freiheitsstrafe von zwölf Monaten bekommen, ohne die Arbeit wäre mein Betrieb in Gefahr. Kann ich den Antritt verschieben? **Antwort:** Ja, ein Aufschub von höchstens einem Jahr
+    kommt in Betracht, wenn ich ihn beantrage und er für mein Fortkommen oder den Betrieb zweckmäßiger ist als der sofortige Antritt (§ 6 Abs 1 Z 2 StVG). Ich darf außerdem nicht als besonders gefährlich gelten
+    und keine Unterbringung darf angeordnet sein. Über den Antrag entscheidet der Vorsitzende (Einzelrichter) des Gerichtes, das verurteilt hat (§ 7 Abs 1); dort stelle ich ihn, am besten sofort und noch vor der Aufnahme
+    in die Anstalt. Ob der Aufschub zweckmäßiger ist, entscheidet das Gericht; hier ist angenommen, dass es das bejaht und mich nicht für gefährlich hält. Der Höchstzeitraum läuft ab dem Tag, an dem ich ohne
+    Aufschub hätte antreten müssen (etwa 4. Jänner 2027: bis 4. Jänner 2028). -/
+theorem frage_haftantritt_verschieben :
+    aufschubNachAbs1 ⟨2027, 1, 4⟩ .nein false { monate := 12 } .verurteilter (.zweckmaessig .ja) = some .ja
+      ∧ hoechstdauer .neu (.zweckmaessig .ja) .nein = .monate 12
+      ∧ aufschubHoechstBis ⟨2027, 1, 4⟩ (.monate 12) = some (.am (tagNr 2028 1 4)) := by
+  decide +kernel
+
+/-! ## Schwanger und in Haft -/
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.StVG.Aufschub in
+/-- **Frage:** Ich bin schwanger und soll meine Strafe antreten. Was gilt? **Antwort:** Die Einleitung des Vollzuges ist aufzuschieben bis zum Ablauf der sechsten Woche nach der Entbindung, und darüber hinaus,
+    solange das Kind in meiner Pflege ist, höchstens bis ein Jahr nach der Entbindung (§ 5 Abs 2 StVG). Verlange ich den Antritt selbst, wird eingeleitet, wenn weder meine Gesundheit noch die des Kindes gefährdet
+    ist und der Vollzug durchführbar ist. Ich wende mich an das Gericht, das verurteilt hat. Beispiel: Entbindung am 10. Jänner 2027, das Kind ist bei mir: Aufschub bis 10. Jänner 2028. -/
+theorem frage_schwanger_haftantritt :
+    aufschubNachAbs2 ⟨2026, 12, 1⟩ true none false false .nein .ja = .ja
+      ∧ aufschubNachAbs2 ⟨2028, 1, 10⟩ false (some ⟨2027, 1, 10⟩) true false .nein .ja = .ja
+      ∧ aufschubNachAbs2 ⟨2028, 1, 11⟩ false (some ⟨2027, 1, 10⟩) true false .nein .ja = .nein := by
+  decide +kernel
+
+/-! ## Welches Gefängnis -/
+
+open AustrianLawLean.StVG.Anstalten in
+/-- **Frage:** In welches Gefängnis komme ich? Meine Strafe beträgt zwölf Monate, ich wohne im Sprengel des Landesgerichtes Steyr und bin nicht in Haft. **Antwort:** Bei zwölf Monaten (bis achtzehn Monate) kommen
+    das Gefangenenhaus eines Landesgerichtes oder eine Strafvollzugsanstalt in Frage (§ 9 Abs 2 StVG). Für das Gefangenenhaus gilt der Wohnsitz; für den Sprengel Steyr ist Linz zuständig (§ 9 Abs 4). Die Anstalt
+    steht in der Aufforderung zum Strafantritt (Lesart, VwGH 2011/01/0233). Eine Änderung kann ich beim Bundesministerium für Justiz beantragen, etwa wenn sie meine Wiedereingliederung fördert (§ 10 Abs 1 Z 2). -/
+theorem frage_welche_anstalt :
+    zulaessigeAnstalten { monate := 12 } = [.gefangenenhaus, .strafvollzugsanstalt]
+      ∧ zustaendigesGefangenenhaus none (some .steyr) none none (.anderer "Wels") = .linz := by
   decide
 
 end AustrianLawLean.Fragen.Strafvollzug
