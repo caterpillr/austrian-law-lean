@@ -35,10 +35,12 @@ theorem frage_finanzstrafe_des_angestellten :
   decide +kernel
 
 /-- **Frage:** Ich habe mein Auto verliehen, und der Freund hat darin versteckte Ware geschmuggelt. Verliere ich das Auto?
-    **Antwort:** Nein, wenn Sie Ihr Eigentum nachweisen und Ihnen niemand vorwerfen kann, dass Sie davon wussten oder auffallend sorglos waren (§ 17 Abs 3 Finanzstrafgesetz). Dann muss Ihr Freund stattdessen den Wert ersetzen (§ 19). Trifft Sie ein solcher
-    Vorwurf, kann das Auto verfallen. Hat das Auto ein eingebautes Versteck, das sich nicht entfernen lässt, verfällt es auch ohne Ihr Verschulden. -/
+    **Antwort:** Hat Ihr Freund allein geschmuggelt und hat das Auto kein eingebautes Versteck: nein. Dann verfällt nur die Ware (§ 35 Abs 4 Finanzstrafgesetz). Hat er als Mitglied einer Bande, mit einer Waffe oder mit gefälschten Papieren als
+    Abgabenbetrug geschmuggelt (§§ 38a und 39), kann auch das Auto verfallen. Sie behalten es, wenn Sie Ihr Eigentum nachweisen und Ihnen niemand vorwerfen kann, dass Sie davon wussten oder auffallend sorglos waren (§ 17 Abs 3); Ihr Freund muss
+    dann den Wert ersetzen (§ 19). Hat das Auto ein eingebautes Versteck, das sich nicht entfernen lässt, verfällt es auch ohne Ihr Verschulden. -/
 theorem frage_verliehenes_auto :
     let auto : Verfall.Lage := { Verfall.musterWare with gegenstand := .befoerderungsmittel, verborgen := .ja, eigentum := .dritterNachgewiesen }
+    Verfall.folge ⟨2026, 3, 2⟩ { auto with angedroht := false } = .keine ∧
     Verfall.folge ⟨2026, 3, 2⟩ auto = .wertersatz ∧ Verfall.folge ⟨2026, 3, 2⟩ { auto with vorwurfDritter := .ja } = .verfall ∧ Verfall.folge ⟨2026, 3, 2⟩ { auto with gegenstand := .mitVorrichtung } = .verfall := by
   decide +kernel
 
