@@ -24,7 +24,7 @@ Abfragen im RIS (Rechtssätze) am 23. Dezember 2026: VwGH und VfGH zu „K-AWO �
 
 ## Befunde
 
-* **Tirol: Im Gemeindeverband gilt nicht das Doppelte (`tirol_verband_enger`).** Annahme: Der Verband besorgt alle Aufgaben; bei einem Teil der Aufgaben bleibt der Bereich zwischen den Grenzen offen. Das ist eine Lesart aus dem Zweck: Nach dem Wortlaut deckelte der Anteil auch dort.
+* **Tirol: Im Gemeindeverband gilt nicht das Doppelte (`tirol_verband_enger`).** Annahme: Der Verband besorgt alle Aufgaben; bei einem Teil der Aufgaben bleibt der Bereich zwischen den Grenzen offen. Das ist eine Lesart aus dem Zweck: Nach dem Wortlaut deckelte der Anteil auch dort. Nur nach dem Landesgesetz; das Verhältnis zur Ermächtigung in § 17 Abs 3 Z 4 FAG 2024 ist nicht geprüft (Annahme 5 in `Abfall`).
 * **Niederösterreich: Erträgnisse sind kein Abzug vom Aufwand (`noe_abzug_zu_streng`).** Ohne Förderungen (§ 24 Abs 3 Satz 2).
 * **Wien: Die Abgabe ist nicht in jeder Größe monoton (`wien_nicht_monoton_im_volumen`).** Ein fiktives Fassungsvermögen ist nur für 120 und 240 Liter angeordnet; ob es einen 119-Liter-Behälter gibt, sagt das Gesetz nicht.
 

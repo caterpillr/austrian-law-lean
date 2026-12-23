@@ -12,7 +12,7 @@ namespace AustrianLawLean.Fragen.Abfallgebuehren
 open GemeindeAbg.Abfall GemeindeAbg.AbfallAllaussagen Grundlagen.Wertung
 
 /-- **Frage:** Eine Tiroler Gemeinde gehört für die gesamte Müllentsorgung einem Gemeindeverband an; ihr Anteil am Verbandsaufwand ist 8.000 Euro, ihr Jahreserfordernis 10.000 Euro. Darf das Gebührenaufkommen 16.000 Euro betragen?
-    **Antwort:** Nein. Im Gemeindeverband darf der Anteil am Verbandsaufwand nicht überschritten werden (§ 2 Abs 4 Tiroler Abfallgebührengesetz), nicht erst das Doppelte. Angenommen ist, dass der Verband alle Aufgaben besorgt. -/
+    **Antwort:** Nein, nach dem Landesgesetz. Im Gemeindeverband darf der Anteil am Verbandsaufwand nicht überschritten werden (§ 2 Abs 4 Tiroler Abfallgebührengesetz), nicht erst das Doppelte. Angenommen ist, dass der Verband alle Aufgaben besorgt. Nicht geprüft ist, ob sich die Gemeinde daneben unmittelbar auf die Ermächtigung in § 17 Abs 3 Z 4 FAG 2024 (bis zum Doppelten) stützen kann. -/
 theorem frage_tirol_verband :
     tirolPruefen 1000000 1600000 (.alleAufgaben 800000) = .nein ∧ tirolPruefen 1000000 1600000 .keiner = .ja := by
   decide
