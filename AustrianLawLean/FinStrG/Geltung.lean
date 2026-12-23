@@ -10,7 +10,8 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 4 FinStrG `NO
 * **§ 4 Abs 1:** „Eine Strafe wegen eines Finanzvergehens darf nur verhängt werden, wenn die Tat schon zur Zeit ihrer Begehung mit Strafe bedroht war.“
 * **§ 4 Abs 2:** „Die Strafe richtet sich nach dem zur Zeit der Tat geltenden Recht, es sei denn, dass das zur Zeit der Entscheidung des Gerichtes erster Instanz oder der Finanzstrafbehörde geltende Recht in seiner Gesamtauswirkung für
   den Täter günstiger wäre.“ Bis 31. Dezember 2013 (`NOR12043035`) hieß es „zur Zeit der Entscheidung erster Instanz“; am Ergebnis ändert das nichts.
-* **§ 265 Abs 1h Satz 2:** „§ 28 Abs. 1 in der vor In-Kraft-Treten des Bundesgesetzes BGBl. I Nr. 161/2005 geltenden Fassung ist auf vor In-Kraft-Treten des Bundesgesetzes BGBl. I Nr. 161/2005 begangene Finanzvergehen weiter anzuwenden.“
+* **§ 265 Abs 1h Satz 2:** „§ 28 Abs. 1 in der vor In-Kraft-Treten des Bundesgesetzes BGBl. I Nr. 161/2005 geltenden Fassung ist auf vor In-Kraft-Treten des Bundesgesetzes BGBl. I Nr. 161/2005 begangene Finanzvergehen weiter anzuwenden.“ Für § 28 nennt § 265 keinen
+  eigenen Tag. Das Gesetz trat insoweit am 31. Dezember 2005 in Kraft (`NOR40072321`; bis 30. Dezember 2005 `NOR12051328`); der 1. Jänner 2006 in Satz 1 gilt nur für „§§ 68 und 99 Abs. 4“.
 * **§ 265 Abs 1p:** „Die §§ 38, 39, 40 und 44 in der vor Inkrafttreten des Bundesgesetzes BGBl. I Nr. 104/2010 geltenden Fassung sind auf vor Inkrafttreten des Bundesgesetzes BGBl. I Nr. 104/2010 begangene Finanzvergehen weiterhin
   anzuwenden.“ In Kraft getreten ist es am 1. Jänner 2011.
 * **§ 265 Abs 1w:** „§ 29 in der Fassung des Bundesgesetzes BGBl. I Nr. 65/2014 ist auf Selbstanzeigen, die nach dem 30. September 2014 erstattet werden, anzuwenden.“
@@ -25,14 +26,14 @@ Abfragen am 23. Dezember 2026: ‚FinStrG § 4‘ bei OGH, VwGH und VfGH (VfGH e
   prüfen, welches Gesetz in seiner Gesamtauswirkung für den Täter günstiger wäre.« Deshalb ist die Günstigkeit eine Eingabe und wird nicht aus Einzelwerten berechnet.
 * **OGH RS0086016:** »§ 4 Abs 1 und 2 FinStrG stellt nur auf die Änderung finanzstrafrechtlicher Vorschriften ab und kommt daher bei Gesetzesänderungen im außerstrafrechtlichen Bereich der Abgabenfestsetzung nicht zum Tragen.« Ebenso OGH
   RS0132285 und VwGH Ra 2021/01/0026. Eine später gesenkte Steuer hilft dem Täter also nicht.
-* **OGH RS0085934:** Verglichen werden Tatbestandsmerkmale und Strafbestimmungen, nicht Zuständigkeit und Verfahren. **VwGH 2002/16/0149:** »Die Verjährung zählt zu den Strafaufhebungsgründen.« Sie wird mit verglichen.
+* **OGH RS0085934:** Verglichen werden Tatbestandsmerkmale und Strafbestimmungen, nicht Zuständigkeit und Verfahren (ergangen zur Übergangsregel Art VII § 2 BGBl. Nr. 335/1975, nicht zu § 4 Abs 2). **VwGH 2002/16/0149:** »Die Verjährung zählt zu den Strafaufhebungsgründen.« Sie wird mit verglichen.
 * **VwGH Ra 2021/01/0026:** § 265 Abs 1p macht das Recht der Tatzeit kraft Gesetzes auch zum Recht der Entscheidung; ein Vergleich findet insoweit nicht statt.
 * Recht, das nur zwischen Tat und Entscheidung galt, bleibt außer Betracht (OGH 16 Os 62/91, 14 Os 62/00). Das Modell kennt deshalb nur zwei Rechtslagen.
 
 ## Befunde
 
-* **Bei Gleichstand gilt im Finanzstrafrecht das alte Recht, im StGB das neue** (`gleichstand_anders_als_stgb`): § 4 Abs 2 verlangt, dass das spätere Recht günstiger ist; nach § 61 StGB genügt es, dass das frühere nicht günstiger war. Das folgt aus
-  dem Wortlaut; eine Entscheidung zum Gleichstand nach § 4 Abs 2 ist nicht gefunden.
+* **Bei Gleichstand gilt nach § 4 Abs 2 das alte Recht, nach dem StGB das neue** (`gleichstand_anders_als_stgb`): § 4 Abs 2 verlangt, dass das spätere Recht günstiger ist; nach § 61 StGB genügt es, dass das frühere nicht günstiger war. Das folgt aus
+  dem Wortlaut; eine Entscheidung zum Gleichstand nach § 4 Abs 2 ist nicht gefunden. Die Übergangsregeln der Novellen 1975 und 1985 stellen anders als § 4 Abs 2 darauf ab, ob das alte Recht günstiger war; dort gilt der Satz nicht.
 * **Fällt die Strafdrohung bis zur Entscheidung weg, darf nicht mehr gestraft werden** (`strafdrohung_weggefallen`), außer § 265 lässt die alte Fassung weiter gelten (`fortgeltung_haelt_strafbarkeit`).
 * **Die Fortgeltung geht dem Vergleich vor** (`fortgeltung_schlaegt_guenstigkeit`), auch wenn das neue Recht günstiger wäre.
 
@@ -119,18 +120,18 @@ inductive Bestimmung where
 /-- § 265 Abs 1h und 1p: Ist auf eine Tat dieses Tages die alte Fassung kraft Gesetzes weiter anzuwenden? -/
 def fortgeltung (b : Bestimmung) (tat : Datum) : Bool :=
   match b with
-  | .p28Abs1 => Datum.lt tat ⟨2006, 1, 1⟩
+  | .p28Abs1 => Datum.lt tat ⟨2005, 12, 31⟩
   | .p38 | .p39 | .p40 | .p44 => Datum.lt tat ⟨2011, 1, 1⟩
   | .andere => false
 
-/-- Grenztage der Fortgeltung: 31. Dezember 2005 und 1. Jänner 2006 bei § 28 Abs 1, 31. Dezember 2010 und 1. Jänner 2011 bei den §§ 38, 39, 40 und 44. -/
+/-- Grenztage der Fortgeltung: 30. und 31. Dezember 2005 bei § 28 Abs 1, 31. Dezember 2010 und 1. Jänner 2011 bei den §§ 38, 39, 40 und 44. -/
 theorem fortgeltung_grenztage :
-    fortgeltung .p28Abs1 ⟨2005, 12, 31⟩ = true ∧ fortgeltung .p28Abs1 ⟨2006, 1, 1⟩ = false ∧
+    fortgeltung .p28Abs1 ⟨2005, 12, 30⟩ = true ∧ fortgeltung .p28Abs1 ⟨2005, 12, 31⟩ = false ∧
     fortgeltung .p38 ⟨2010, 12, 31⟩ = true ∧ fortgeltung .p38 ⟨2011, 1, 1⟩ = false ∧
     fortgeltung .p39 ⟨2010, 12, 31⟩ = true ∧ fortgeltung .p39 ⟨2011, 1, 1⟩ = false ∧
     fortgeltung .p40 ⟨2010, 12, 31⟩ = true ∧ fortgeltung .p40 ⟨2011, 1, 1⟩ = false ∧
     fortgeltung .p44 ⟨2010, 12, 31⟩ = true ∧ fortgeltung .p44 ⟨2011, 1, 1⟩ = false ∧
-    fortgeltung .andere ⟨2005, 12, 31⟩ = false := by
+    fortgeltung .andere ⟨2005, 12, 30⟩ = false := by
   decide +kernel
 
 /-- § 265 Abs 1w: Auf welche Fassung des § 29 kommt es bei einer Selbstanzeige dieses Tages an? Maßgebend ist der Tag der Selbstanzeige, nicht der Tat. `neues` ist die Fassung BGBl. I Nr. 65/2014. -/

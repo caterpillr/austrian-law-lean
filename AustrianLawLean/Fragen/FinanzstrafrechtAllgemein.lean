@@ -14,7 +14,7 @@ open FinStrG
 
 /-- **Frage:** Ich habe eine falsche Einkommensteuererklärung abgegeben, um Steuer zu sparen. Der Bescheid ist noch nicht da. Kann ich noch straffrei werden?
     **Antwort:** Ja, wenn Sie die Erklärung richtigstellen, bevor der Bescheid ergeht und bevor das Finanzamt den Fehler erkennt (§ 14 Abs 1 Finanzstrafgesetz). Abwarten genügt nicht: Mit dem Einreichen haben Sie schon alles getan, was die
-    Tat braucht. Zu spät ist es, wenn schon wegen dieser Sache gegen Sie ermittelt wird und das Ihnen, einem anderen Beteiligten oder einem Hehler bekannt ist. Lassen Sie sich vorher beraten, etwa von einer Steuerberatung; für die Selbstanzeige nach dem Bescheid gelten strengere
+    Tat braucht. Zu spät ist es auch, wenn die Behörde oder ein Gericht wegen dieser Tat schon gegen jemanden als Verdächtigen vorgeht, etwa gegen einen Mitbeteiligten, und Sie, ein anderer Beteiligter oder ein Hehler davon wissen. Lassen Sie sich vorher beraten, etwa von einer Steuerberatung; für die Selbstanzeige nach dem Bescheid gelten strengere
     Regeln. -/
 theorem frage_falsche_erklaerung_berichtigen :
     Versuch.zurueckgetreten { Versuch.musterRuecktritt with beendet := true, erfolgAbgewendet := true } = .ja ∧ Versuch.zurueckgetreten { Versuch.musterRuecktritt with beendet := true, aufgegeben := true } = .nein ∧
@@ -46,11 +46,14 @@ theorem frage_beihilfe :
   decide
 
 /-- **Frage:** Ich habe das Unrecht meiner falschen Steuererklärung nicht erkannt, hätte es aber leicht erkennen können. Bin ich wegen Hinterziehung strafbar?
-    **Antwort:** Nein, nicht wegen Abgabenhinterziehung, denn bei einem solchen Irrtum wird Ihnen kein Vorsatz zugerechnet (§ 9 Finanzstrafgesetz). War der Irrtum unentschuldbar, bleibt aber grobe Fahrlässigkeit, und das reicht für eine
-    Strafe wegen grob fahrlässiger Abgabenverkürzung (§ 34). War er entschuldbar, wird Ihnen nichts zugerechnet. -/
+    **Antwort:** Nein, nicht wegen Abgabenhinterziehung, denn bei einem solchen Irrtum wird Ihnen kein Vorsatz zugerechnet (§ 9 Finanzstrafgesetz). War der Irrtum unentschuldbar, bleibt aber grobe Fahrlässigkeit, und das reicht bei der
+    Jahreserklärung für eine Strafe wegen grob fahrlässiger Abgabenverkürzung (§ 34), nicht aber bei der Umsatzsteuer-Voranmeldung. War er entschuldbar, wird Ihnen nichts zugerechnet. Anders ist es, wenn Sie nicht wussten, was Sie erklären müssen:
+    Dann fehlt schon der Vorsatz, und strafbar sind Sie nach § 34 nur, wenn Sie wirklich grob fahrlässig waren. -/
 theorem frage_irrtum :
-    Schuld.zurechnung ⟨2024, 3, 1⟩ .vorsatz .unentschuldbar .nein = .schuld .grobFahrlaessig ∧ Schuld.zurechnung ⟨2024, 3, 1⟩ .vorsatz .entschuldbar .nein = .keine ∧
-    Tatbestand.ergebnis { schuld := .grobFahrlaessig } = .grobFahrlaessigeVerkuerzung := by
+    Schuld.zurechnung ⟨2024, 3, 1⟩ (.schuld .vorsatz) .unentschuldbar .nein = .schuld .grobFahrlaessig ∧ Schuld.zurechnung ⟨2024, 3, 1⟩ (.schuld .vorsatz) .entschuldbar .nein = .keine ∧
+    Tatbestand.ergebnis { schuld := .grobFahrlaessig } = .grobFahrlaessigeVerkuerzung ∧
+    Tatbestand.ergebnis { weg := .voranmeldung, schuld := .grobFahrlaessig } = .tatbestandNichtErfuellt .wissentlichkeitFehlt ∧
+    Schuld.zurechnung ⟨2024, 3, 1⟩ (Schuld.schuldform ⟨2024, 3, 1⟩ { Schuld.musterInnen with sorgfaltswidrig := .ja }) .keiner .nein = .schuld .leichtFahrlaessig := by
   decide +kernel
 
 end AustrianLawLean.Fragen.FinanzstrafrechtAllgemein

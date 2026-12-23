@@ -18,7 +18,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. FinStrG § 1 `NO
 * **§ 2 Abs 2 und 3:** „Die Stempel- und Rechtsgebühren und die Konsulargebühren sind – mit Ausnahme der Wettgebühren nach § 33 TP 17 Abs. 1 Z 1 GebG 1957 – keine Abgaben im Sinne des Abs. 1.“ „Monopol im Sinne dieses Artikels ist das
   Tabakmonopol.“
 * **§ 3 Abs 1:** „Die Bestimmungen dieses Hauptstückes sind, soweit sich aus ihnen nicht anderes ergibt, unabhängig davon anzuwenden, ob das Finanzvergehen vom Gericht oder von der Finanzstrafbehörde zu ahnden ist.“ Die Funktionen zum
-  Allgemeinen Teil haben deshalb keine Eingabe für die Behörde.
+  Allgemeinen Teil haben deshalb keine Eingabe für die Behörde. **§ 3 Abs 2:** „Wo in diesem Bundesgesetz von Gerichten die Rede ist, sind darunter die ordentlichen Gerichte zu verstehen.“ Das Bundesfinanzgericht nennt das Gesetz deshalb eigens.
 * **§ 5 Abs 1 und 2:** „Ein Finanzvergehen ist nur strafbar, wenn es im Inland begangen worden ist.“ „Ein Finanzvergehen ist im Inland begangen, wenn der Täter im Inland gehandelt hat oder hätte handeln sollen oder wenn der dem Tatbild
   entsprechende Erfolg im Inland eingetreten ist oder nach der Vorstellung des Täters hätte eintreten sollen. Wird das Finanzvergehen nicht im Inland, aber im Zollgebiet der Europäischen Union begangen und im Inland entdeckt oder wird es von
   einem österreichischen Staatsangehörigen im Ausland begangen oder wird es gegenüber einem auf Grund eines zwischenstaatlichen Vertrages im Ausland einschreitenden Organ einer Abgabenbehörde begangen, so gilt es als im Inland begangen.“
@@ -258,12 +258,13 @@ theorem auslandstat_staatsangehoeriger :
 
 /-- § 5 Abs 3: Dürfen Auslieferung und Vollstreckung einer ausländischen Strafe erfolgen? Bis Ende 2007 nur auf Grund eines Staatsvertrags, seit 1. Jänner 2008 auch auf Grund eines Bundesgesetzes. Maßgebend ist der Tag der
     Entscheidung darüber. -/
-def auslieferungErlaubt (tag : Datum) (vertragErlaubt gesetzErlaubt : Bool) : Bool := vertragErlaubt || (gesetzErlaubt && seit .auslieferung2008 tag)
+def auslieferungErlaubt (tag : Datum) (vertragErlaubt gesetzErlaubt : Wertung) : Wertung :=
+  Wertung.oder vertragErlaubt (Wertung.und gesetzErlaubt (ofBool (seit .auslieferung2008 tag)))
 
 /-- Ohne Vertrag und Gesetz nie; das Gesetz zählt erst seit 1. Jänner 2008. -/
 theorem auslieferung_faelle :
-    auslieferungErlaubt ⟨2026, 12, 23⟩ false false = false ∧ auslieferungErlaubt ⟨2008, 1, 1⟩ false true = true ∧ auslieferungErlaubt ⟨2007, 12, 31⟩ false true = false ∧
-    auslieferungErlaubt ⟨2007, 12, 31⟩ true false = true := by
+    auslieferungErlaubt ⟨2026, 12, 23⟩ .nein .nein = .nein ∧ auslieferungErlaubt ⟨2008, 1, 1⟩ .nein .ja = .ja ∧ auslieferungErlaubt ⟨2007, 12, 31⟩ .nein .ja = .nein ∧
+    auslieferungErlaubt ⟨2007, 12, 31⟩ .ja .nein = .ja ∧ auslieferungErlaubt ⟨2026, 12, 23⟩ .offen .nein = .offen ∧ auslieferungErlaubt ⟨2026, 12, 23⟩ .nein .offen = .offen := by
   decide +kernel
 
 end AustrianLawLean.FinStrG.Anwendungsbereich
