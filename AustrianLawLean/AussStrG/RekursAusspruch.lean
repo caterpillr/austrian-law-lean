@@ -6,9 +6,9 @@ import AustrianLawLean.AussStrG.Geltung
 /-!
 # Ausspruch, Ausfertigung und Bindung des Rekursgerichts (§§ 59 bis 61 AußStrG)
 
-Die Aussprüche über den Revisionsrekurs und die Bewertung, die Ausfertigung der Rekursentscheidung und die Bindung bei Zurückverweisung. **Ab wann:** nur, wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2004 liegt (§ 203 Abs 7). Der heutige § 59 Abs 2 (30 000 Euro) und Abs 3 gelten seit 1. Jänner 2017 (§ 207k Abs 1); § 207k Abs 2 knüpft die Anwendung in Verlassenschaftsverfahren an das Anhängigwerden nach dem 31. Dezember 2016.
+Die Aussprüche über den Revisionsrekurs und die Bewertung, die Ausfertigung der Rekursentscheidung und die Bindung bei Zurückverweisung. **Ab wann:** nur, wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2004 liegt (§ 203 Abs 7). Der heutige § 59 Abs 2 (30 000 Euro) gilt seit 1. Jänner 2017 (§ 207k Abs 1), Abs 3 in seinem heutigen Wortlaut schon seit 1. August 2015 (VfGH 4. Dezember 2014, G135/2014, Aufhebung der Wortfolge „und 60 Abs. 2“ mit Ablauf des 31. Juli 2015, Kundmachung BGBl I 1/2015); § 207k Abs 2 knüpft die Anwendung in Verlassenschaftsverfahren an das Anhängigwerden nach dem 31. Dezember 2016.
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 59 (`NOR40173144`), § 60 (`NOR40046688`), § 61 (`NOR40046689`). Vorfassungen, Absatz für Absatz verglichen: § 59 (`NOR40046687`, bis 2015; `NOR40167551`, 2016; beide mit 20 000 Euro in Abs 2).
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 59 (`NOR40173144`), § 60 (`NOR40046688`), § 61 (`NOR40046689`). Vorfassungen, Absatz für Absatz verglichen: § 59 (`NOR40046687`, bis 31. Juli 2015, in Abs 3 Satz 1 zusätzlich § 60 Abs 2 JN; `NOR40167551`, 1. August 2015 bis 31. Dezember 2016; beide mit 20 000 Euro in Abs 2).
 
 Zitate:
 * **§ 59 AußStrG:**
@@ -35,7 +35,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026, Justiz, mit Text, bis zu 50 Treffer je Paragraf (§ 59: 33, § 60: 0, § 61: 11 Treffer). VfGH nicht abgefragt. Die Rechtssätze sind nur im Wortlaut gelesen.
+Abgefragt am 23. Dezember 2026, Justiz, mit Text, bis zu 50 Treffer je Paragraf (§ 59: 33, § 60: 0, § 61: 11 Treffer). VfGH: zu § 59 das Erkenntnis G135/2014 im Volltext gelesen (`ECLI:AT:VFGH:2014:G135.2014`), sonst nicht abgefragt. Die Rechtssätze sind nur im Wortlaut gelesen.
 * § 59, OGH **RS0121486** (`ECLI:AT:OGH0002:2006:RS0121486`, 4Ob53/06g; 10Ob27/18w; 5Ob72/26p; 2026-10-01): »Eine vom Rekursgericht unzulässiger Weise beschränkte Zulassung des Revisionsrekurses ist als nicht weiter beschränkte Zulassung des Revisionsrekurses gegen die Entscheidung zu verstehen.« Einordnung: im Modell berücksichtigt: die beschränkte Zulassung ist als unbeschränkt zu lesen (Eingabe ‚zulässig‘ ohne Beschränkung).
 * § 61, OGH **RS0110248** (`ECLI:AT:OGH0002:1998:RS0110248`, 2Ob159/98s; 7Ob144/05k; 1Ob47/08f; 2023-09-20): »Die Bindung an eine in einem Aufhebungsbeschluss eines Rechtsmittelgerichts ausgeführte Rechtsansicht besteht nur insoweit, als diese Ausführungen für die Aufhebung maßgebend waren.« Einordnung: im Modell berücksichtigt in `AustrianLawLean.AussStrG.RekursAusspruch.bindung61`: nur die tragenden Ausführungen binden.
 * § 61, OGH **RS0042181** (`ECLI:AT:OGH0002:1968:RS0042181`, 3Ob41/68; 5Ob250/69; 5Ob16/70; 2025-03-26): »Auch das Berufungsgericht ist an seine, in einem Aufhebungsbeschluss enthaltene Rechtsansicht gebunden. Geht es von ihr trotzdem ab, so ist dies ohne Bedeutung, wenn der OGH die erste Ansicht des Berufungsgerichtes als unrichtig, die zweite jedoch als richtig bezeichnet.« Einordnung: zum Zivilprozess (Bindung des Berufungsgerichts an seine Ansicht); nicht modelliert.
@@ -91,7 +91,7 @@ inductive Ausspruchart59 where
     * @key 20003047/p59/abs1/z2 -/
 def ausspruch59 (fallDesPar62Abs2 : Bool) : Ausspruchart59 := if fallDesPar62Abs2 then .jedenfallsUnzulaessig else .obOrdentlichZulaessig
 
-/-- **§ 59 Abs 2** (Fassung am Tag der Rekursentscheidung; Verlassenschaften vor 2017 anhängig: alter Text): Die Bewertungsgrenze in Cent. Vor 2005 nicht gerechnet. § 207k Abs 2 ist nur für § 59 wiedergegeben, die übrigen dort genannten Paragrafen gehören zum Verlassenschaftsverfahren.
+/-- **§ 59 Abs 2** (Fassung am Tag der Rekursentscheidung; Verlassenschaften vor 2017 anhängig: alter Text): Die Bewertungsgrenze in Cent. Sondergesetze setzen eigene Grenzen (§ 37 Abs 3 Z 16 MRG: 10 000 Euro). Vor 2005 nicht gerechnet. § 207k Abs 2 ist nur für § 59 wiedergegeben, die übrigen dort genannten Paragrafen gehören zum Verlassenschaftsverfahren.
     * @key 20003047/p59/abs2
     * @key 20003047/p207k/abs1
     * @key 20003047/p207k/abs2 -/
@@ -135,7 +135,7 @@ def geltendMachbar59 : Ausspruch59Ziel → Geltendmachung → Ausgang
   | _, .rechtsmittel => .ausgeschlossen
   | _, _ => .nichtGeregelt
 
-/-- **§ 59 Abs 3 Satz 2:** Bindet der Ausspruch? Der nach Abs 1 Z 1 weder Parteien noch Gerichte; zu den anderen sagt der Satz nichts.
+/-- **§ 59 Abs 3 Satz 2:** Bindet der Ausspruch? Der nach Abs 1 Z 1 weder Parteien noch Gerichte; zu den anderen sagt der Satz nichts. Dass der Oberste Gerichtshof an den Ausspruch nach Abs 1 Z 2 nicht gebunden ist, rechnet `RevisionsrekursVerfahren.ohgGebunden71` (§ 71 Abs 1).
     * @key 20003047/p59/abs3/satz2 -/
 def ausspruchBindet59 : Ausspruch59Ziel → Ausgang
   | .jedenfallsUnzulaessig => .ausgeschlossen
@@ -147,9 +147,9 @@ def begruendungsPflicht59 : Ausspruch59Ziel → Ausgang
   | .zulassung => .besteht
   | _ => .nichtGeregelt
 
-/-- **§ 60 Abs 1:** Muss die Ausfertigung die Richternamen enthalten? Ja.
+/-- **§ 60 Abs 1:** Enthält die Ausfertigung die Namen aller Richter, die an der Entscheidung mitgewirkt haben? Richter sind durch Nummern unterschieden.
     * @key 20003047/p60/abs1 -/
-def richternamenEnthalten60 (namenEnthalten : Bool) : Ausgang := if namenEnthalten then .besteht else .ausgeschlossen
+def richternamenVollstaendig60 (mitgewirkt genannt : List Nat) : Bool := mitgewirkt.all genannt.contains
 
 /-- **§ 61:** Bindet die rechtliche Beurteilung das Gericht, an das zurückverwiesen wird? Ja, soweit die Ausführungen für die Aufhebung maßgebend waren (RS0110248); ohne Zurückverweisung regelt § 61 nichts.
     * @key 20003047/p61/t1 -/
@@ -174,7 +174,7 @@ theorem ausstr_geltendmachung59 :
 
 theorem ausstr_bindung_und_begruendung59 :
     ausspruchBindet59 .jedenfallsUnzulaessig = .ausgeschlossen ∧ ausspruchBindet59 .zulassung = .nichtGeregelt ∧ begruendungsPflicht59 .zulassung = .besteht ∧
-    begruendungsPflicht59 .bewertung = .nichtGeregelt ∧ richternamenEnthalten60 true = .besteht ∧ richternamenEnthalten60 false = .ausgeschlossen := by decide
+    begruendungsPflicht59 .bewertung = .nichtGeregelt ∧ richternamenVollstaendig60 [1, 2, 3] [3, 2, 1] = true ∧ richternamenVollstaendig60 [1, 2, 3] [1, 2] = false := by decide
 
 theorem ausstr_bindung61 :
     bindung61 true true = .besteht ∧ bindung61 true false = .nichtGeregelt ∧ bindung61 false true = .nichtGeregelt := by decide

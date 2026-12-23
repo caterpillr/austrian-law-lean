@@ -8,6 +8,8 @@ Ab welchem Tag ein Absatz der §§ 1 bis 100 im heutigen Wortlaut gilt, steht in
 
 Vorfassungen: am 23. Dezember 2026 über die Fassungen des RIS je Stichtag gelesen und Absatz für Absatz verglichen. Seit 1. Jänner 2005 wortgleich (die Vorfassungen änderten nur andere Absätze): § 4 Abs 2; § 5 Abs 1, 3, 4; § 6 Abs 1, 4; § 7 Abs 2; § 10 Abs 1 bis 5; § 13 Abs 1, 3; § 18 Abs 1; § 19 Abs 1, 3, 4, 5; § 20 Abs 1 Satz 1 und 2, Abs 2; § 23 Abs 2; § 25 Abs 1 Z 1 bis 3 und 5, Abs 2; § 30 Abs 1, Abs 2 Satz 1 und 2, Abs 3; § 31 Abs 1 bis 5. Geändert: § 4 Abs 1 (2018), Abs 3 (2009, BGBl I 30/2009); § 5 Abs 2 (2009 und 2018, nur die ABGB-Verweise; das Modell rechnet ab der heutigen Fassung von 2018); § 6 Abs 2 (2018), Abs 3 (26. April 2017, BGBl I 59/2017); § 7 Abs 1 (2009, BGBl I 40/2009); § 10 Abs 6 neu (2011, BGBl I 111/2010); § 13 Abs 2, § 19 Abs 2, § 20 Abs 1 Satz 3 (2018, BGBl I 59/2017); § 23 Abs 1 (2011, BGBl I 111/2010); § 25 Abs 1 Z 4 (2010, BGBl I 58/2010); §§ 18 Abs 2 und 3, 30 Abs 2 Satz 3, 31 Abs 6 neu (2023, BGBl I 77/2023); § 35 (2009: zuerst Bild und Ton, BGBl I 30/2009, dann abgesonderte und Minderjährigenvernehmung, BGBl I 40/2009).
 
+§ 59 Abs 3: Der VfGH hat mit Erkenntnis vom 4. Dezember 2014, G135/2014, die Wortfolge „und 60 Abs. 2“ mit Ablauf des 31. Juli 2015 aufgehoben (Kundmachung BGBl I 1/2015); seit dem 1. August 2015 lautet Abs 3 wie heute. Für den Anlassfall gilt die Aufhebung schon vorher (Art 140 Abs 7 B-VG); das Modell rechnet nur den Stichtag.
+
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 199 (`NOR40079150`), § 202 (`NOR40046830`), § 203 (`NOR40046831`), § 207c (`NOR40105098`), § 207d (`NOR40105200`), § 207g (`NOR40120171`), § 207h (`NOR40124993`), § 207k (`NOR40173175`), § 207m (`NOR40192644`), § 207o (`NOR40204952`), § 207q (`NOR40254144`), § 204 (`NOR40079151`), § 207a (`NOR40072371`), § 207e (`NOR40108868`), § 207i (`NOR40147068`), § 207r (`NOR40263295`).
 
 Zitate:
@@ -121,7 +123,7 @@ def fassungAb (paragraph absatz : Nat) : Datum :=
   | 46, 3 => ⟨2011, 7, 1⟩
   | 47, 1 => ⟨2011, 5, 1⟩
   | 59, 2 => ⟨2017, 1, 1⟩
-  | 59, 3 => ⟨2017, 1, 1⟩
+  | 59, 3 => ⟨2015, 8, 1⟩
   | 62, 3 => ⟨2009, 7, 1⟩
   | 62, 5 => ⟨2009, 7, 1⟩
   | 63, 1 => ⟨2009, 7, 1⟩
@@ -144,7 +146,7 @@ def fassungAb (paragraph absatz : Nat) : Datum :=
     * @key 20003047/p207d/t1 -/
 def fassungAb10a : Datum := ⟨2009, 6, 1⟩
 
-/-- Ab wann § 80a Abs 1 (Verweis auf § 528b ZPO) gilt: der Parteiantrag auf Normenkontrolle wurde mit 1. Jänner 2015 eingeführt (RIS: das Dokument `NOR40166314` führt das Gesetz seit 2015). -/
+/-- Ab wann § 80a Abs 1 (Verweis auf § 528b ZPO) gilt. Das RIS nennt für die erste Fassung (`NOR40166314`, BGBl I 92/2014) als Inkrafttreten den 17. Dezember 2014; das Modell setzt den 1. Jänner 2015, weil der Parteiantrag auf Normenkontrolle, auf den § 528b ZPO reagiert, erst ab dann gestellt werden kann. -/
 def fassungAb80a1 : Datum := ⟨2015, 1, 1⟩
 
 /-- Ab wann § 80a Abs 2 im heutigen Wortlaut gilt (§ 254 ABGB statt § 283; BGBl I 38/2019). -/
@@ -269,8 +271,8 @@ theorem stand_erster_tag_der_aenderung :
 theorem stand_ausstrg_grenzen_paket2 :
     stand 46 3 ⟨2011, 6, 30⟩ = .fruehereFassung ∧ stand 46 3 ⟨2011, 7, 1⟩ = .geltendeFassung ∧ stand 46 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
     stand 47 1 ⟨2011, 4, 30⟩ = .fruehereFassung ∧ stand 47 1 ⟨2011, 5, 1⟩ = .geltendeFassung ∧ stand 47 3 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
-    stand 59 2 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 59 2 ⟨2017, 1, 1⟩ = .geltendeFassung ∧ stand 59 3 ⟨2016, 12, 31⟩ = .fruehereFassung ∧
-    stand 59 3 ⟨2017, 1, 1⟩ = .geltendeFassung ∧ stand 59 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 59 2 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 59 2 ⟨2017, 1, 1⟩ = .geltendeFassung ∧ stand 59 3 ⟨2015, 7, 31⟩ = .fruehereFassung ∧
+    stand 59 3 ⟨2015, 8, 1⟩ = .geltendeFassung ∧ stand 59 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
     stand 62 3 ⟨2009, 6, 30⟩ = .fruehereFassung ∧ stand 62 3 ⟨2009, 7, 1⟩ = .geltendeFassung ∧ stand 62 5 ⟨2009, 6, 30⟩ = .fruehereFassung ∧
     stand 62 5 ⟨2009, 7, 1⟩ = .geltendeFassung ∧ stand 62 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
     stand 63 1 ⟨2009, 6, 30⟩ = .fruehereFassung ∧ stand 63 1 ⟨2009, 7, 1⟩ = .geltendeFassung ∧

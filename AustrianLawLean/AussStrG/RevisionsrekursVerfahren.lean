@@ -3,6 +3,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Rekurs
+import AustrianLawLean.AussStrG.RekursAusspruch
 
 /-!
 # Beantwortung, Vorlage, Entscheidung und Verfahren beim Revisionsrekurs (§§ 68 bis 71 AußStrG)
@@ -74,9 +75,8 @@ Gelesen und ohne Beitrag: Postlauf und unrichtige Adresse (RS0060177, RS0041584,
 
 ## Nicht modelliert
 
-* **§ 71 Abs 1** (keine Bindung an den Zulässigkeitsausspruch), **§ 68 Abs 5** (Verständigung), **§ 69 Abs 2 Halbsatz 2** (Weiterbeförderung), **§ 71 Abs 2 Satz 2 und 3** (Verständigungen und Aktenvorlage), **§ 71 Abs 3** (Befugnisse zur Begründung).
+* **§ 68 Abs 5** (Verständigung), **§ 69 Abs 2 Halbsatz 2** (Weiterbeförderung), **§ 71 Abs 2 Satz 2 und 3** (Verständigungen und Aktenvorlage), **§ 71 Abs 3** (Befugnisse zur Begründung).
 
-@nicht-modelliert p71/abs1: fehlende Bindung an den Zulässigkeitsausspruch, ohne Eingabe und ohne Voraussetzung.
 @nicht-modelliert p68/abs5: Verständigung der anderen Parteien ohne prüfbare Voraussetzung.
 @nicht-modelliert p71/abs2/satz2: Verständigung der Gerichte und des Revisionsrekurswerbers.
 @nicht-modelliert p71/abs2/satz3: Aktenvorlage nach Verständigung.
@@ -207,13 +207,19 @@ def zurueckverweisung70 (ergaenzungErsteInstanz amtswegigerMangelErsterInstanz :
 def zurueckverweisungWegenBerechnungen70 (ausLoesungDerErheblichenFrage naeherePruefungNoetig : Bool) : Ausgang :=
   if ausLoesungDerErheblichenFrage && naeherePruefungNoetig then .besteht else .nichtGeregelt
 
+/-- **§ 71 Abs 1:** Ist der Oberste Gerichtshof bei der Prüfung der Zulässigkeit an diesen Ausspruch gebunden? An den nach § 59 Abs 1 Z 2 nicht, er kann also trotz Zulassung zurückweisen; zu den anderen Aussprüchen sagt Abs 1 nichts.
+    * @key 20003047/p71/abs1 -/
+def ohgGebunden71 : AustrianLawLean.AussStrG.RekursAusspruch.Ausspruch59Ziel → Ausgang
+  | .zulassung => .ausgeschlossen
+  | _ => .nichtGeregelt
+
 /-- **§ 71 Abs 2 Satz 1:** Ist dem Gegner die Beantwortung freizustellen? Wenn der außerordentliche Revisionsrekurs nicht schon bei der ersten Prüfung mangels § 62 Abs 1 zurückzuweisen ist.
     * @key 20003047/p71/abs2/satz1 -/
 def freistellung71 (beiErsterPruefungZurueckzuweisen : Bool) : Ausgang := if beiErsterPruefungZurueckzuweisen then .nichtGeregelt else .besteht
 
-/-- **§ 71 Abs 3 Satz 3:** Braucht diese Entscheidung eine Begründung? Die Verneinung von Mangelhaftigkeit oder Aktenwidrigkeit und die Zurückweisung eines außerordentlichen Revisionsrekurses nicht.
+/-- **§ 71 Abs 3 Satz 3:** Besteht für diese Entscheidung eine Begründungspflicht? Für die Verneinung von Mangelhaftigkeit oder Aktenwidrigkeit und die Zurückweisung eines außerordentlichen Revisionsrekurses nicht (ausgeschlossen); sonst sagt Satz 3 nichts.
     * @key 20003047/p71/abs3/satz3 -/
-def begruendungsfrei71 (verneinungEinerRuege zurueckweisungAusserordentlich : Bool) : Ausgang :=
+def begruendungsPflicht71 (verneinungEinerRuege zurueckweisungAusserordentlich : Bool) : Ausgang :=
   if verneinungEinerRuege || zurueckweisungAusserordentlich then .ausgeschlossen else .nichtGeregelt
 
 /-- **§ 71 Abs 4:** Gelten die Bestimmungen über den Rekurs sinngemäß? Ja, soweit nichts Abweichendes angeordnet ist, **nicht** § 50 Abs 1 Z 4.
@@ -245,7 +251,10 @@ theorem ausstr_entscheidung70 :
 
 theorem ausstr_verfahren71 :
     freistellung71 false = .besteht ∧ freistellung71 true = .nichtGeregelt ∧
-    begruendungsfrei71 true false = .ausgeschlossen ∧ begruendungsfrei71 false true = .ausgeschlossen ∧ begruendungsfrei71 false false = .nichtGeregelt := by decide
+    begruendungsPflicht71 true false = .ausgeschlossen ∧ begruendungsPflicht71 false true = .ausgeschlossen ∧ begruendungsPflicht71 false false = .nichtGeregelt := by decide
+
+theorem ausstr_bindung_ohg71 :
+    ohgGebunden71 .zulassung = .ausgeschlossen ∧ ohgGebunden71 .jedenfallsUnzulaessig = .nichtGeregelt ∧ ohgGebunden71 .bewertung = .nichtGeregelt := by decide
 
 theorem ausstr_sinngemaess71 :
     sinngemaess71 false false = .besteht ∧ sinngemaess71 false true = .ausgeschlossen ∧ sinngemaess71 true false = .ausgeschlossen := by decide

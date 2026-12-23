@@ -108,11 +108,12 @@ structure Wirkungslage where
   erstrecktSichAufAlle : Bool
   /-- Letzter Tag der bestimmten Leistungsfrist oder der Fälligkeitszeitpunkt. -/
   leistungsfristEnde : Option Tag
-  /-- Mündlich verkündet und auf Rechtsmittel verzichtet, aber die Ausfertigung ist zuzustellen: Tag der Zustellung (‚none‘: dieser Fall liegt nicht vor). -/
+  /-- Diese Partei hat auf Rechtsmittel gegen den mündlich verkündeten Beschluss verzichtet, die Ausfertigung ist aber zuzustellen: Tag der Zustellung (‚none‘: dieser Fall liegt nicht vor). -/
   zustellungNachVerzicht : Option Tag
 
 /-- **§ 43 Abs 1 bis 4:** Der erste Tag der Wirkung für diese Partei (‚none‘: noch nicht eingetreten). Mit der Rechtskraft; bei Erstreckung erst, wenn keine Partei mehr anfechten kann (Abs 2); nach Verzicht bei
-    mündlicher Verkündung mit Zustellung (Abs 4); die Vollstreckbarkeit erst nach Ablauf der Leistungsfrist (Abs 3).
+    mündlicher Verkündung mit Zustellung (Abs 4); die Vollstreckbarkeit erst nach Ablauf der Leistungsfrist (Abs 3). Abs 2 gilt neben Abs 4: Bei Erstreckung entscheidet der spätere der beiden Tage, und der
+    Verzicht einer Partei ersetzt nicht den der anderen (Lesart: Abs 4 knüpft an den Verzicht der Partei an, Abs 2 an alle).
     * @key 20003047/p43/abs1
     * @key 20003047/p43/abs2
     * @key 20003047/p43/abs3
@@ -120,7 +121,7 @@ structure Wirkungslage where
 def wirktAb (w : Wirkung43) (l : Wirkungslage) : Option Tag :=
   let basis : Option Tag :=
     match l.zustellungNachVerzicht with
-    | some z => some z
+    | some z => if l.erstrecktSichAufAlle then l.allenNichtMehrAnfechtbarAb.map (max z) else some z
     | none => if l.erstrecktSichAufAlle then l.allenNichtMehrAnfechtbarAb else l.parteiNichtMehrAnfechtbarAb
   match w, l.leistungsfristEnde with
   | .vollstreckbarkeit, some ende => basis.map (fun b => max b (ende + 1))
@@ -151,7 +152,8 @@ def vorlaeufigWirksam (zugestelltAm : Option Tag) (rechtskraftSacheAm : Option T
       | none => .ja
       | some r => if tag < r then .ja else if tag = r then .offen else .nein
 
-/-- **§ 44 Abs 1 Satz 3:** Darf die Entscheidung über die Zuerkennung geändert werden? Ja (ein ‚kann‘).
+/-- **§ 44 Abs 1 Satz 3:** Darf die Entscheidung über die Zuerkennung geändert werden? „kann … geändert werden, insbesondere wenn …“: Drohen dem Rekurswerber die erheblicheren Nachteile, ja. Sonst offen:
+    „insbesondere“ nennt nur ein Beispiel, die anderen Gründe und ihre Maßstäbe nennt der Satz nicht.
     * @key 20003047/p44/abs1/satz3 -/
 def zuerkennungAenderbar (erheblichereNachteileDesRekurswerbers : Wertung) : Ausgang :=
   if erheblichereNachteileDesRekurswerbers = .ja then .besteht else .offen
@@ -188,7 +190,9 @@ theorem ausstr_vollstreckbar_nach_leistungsfrist :
     wirktAb .vollstreckbarkeit ⟨some 10, some 10, false, none, none⟩ = some 10 := by decide
 
 theorem ausstr_wirkung_mit_zustellung :
-    wirktAb .verbindlichkeit ⟨none, none, true, none, some 7⟩ = some 7 ∧ wirktAb .vollstreckbarkeit ⟨none, none, false, some 14, some 7⟩ = some 15 := by decide
+    wirktAb .verbindlichkeit ⟨none, none, false, none, some 7⟩ = some 7 ∧ wirktAb .vollstreckbarkeit ⟨none, none, false, some 14, some 7⟩ = some 15 ∧
+    wirktAb .verbindlichkeit ⟨some 7, none, true, none, some 7⟩ = none ∧ wirktAb .verbindlichkeit ⟨some 7, some 20, true, none, some 9⟩ = some 20 ∧
+    wirktAb .verbindlichkeit ⟨some 7, some 5, true, none, some 9⟩ = some 9 := by decide
 
 theorem ausstr_verfahrensleitend_wirkung :
     verfahrensleitendVerbindlichAb (some 5) (some 9) = some 5 ∧ verfahrensleitendVerbindlichAb none (some 9) = some 9 ∧ verfahrensleitendVerbindlichAb none none = none := by decide

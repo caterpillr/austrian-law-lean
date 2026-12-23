@@ -46,7 +46,7 @@ Gelesen und ohne Beitrag: Kindeswohl und Vollzug (RS0008614, RS0007203), Ordnung
 ## Annahmen
 
 * Ob eine Verfügung für den Fortgang notwendig ist und das Mittel angemessen, sind Wertungen.
-* Die Rückzahlung einer Geldstrafe folgt § 359 Abs 2 EO (`EO.Unterlassung355.rueckzahlung359`).
+* Die Rückzahlung einer Geldstrafe folgt sinngemäß § 359 Abs 2 EO (`rueckzahlung79`, rechnet mit `EO.Unterlassung355.rueckzahlung359`); den Antrag auf Beschluss nach § 359 Abs 2 Satz 2 EO rechnet das Modell nicht.
 
 ## Nicht modelliert
 
@@ -109,6 +109,12 @@ def zwangsmittelZulaessig79 (m : Zwangsmittel79) (a : Pflichtart79) (angemessen 
 def geldstrafeUeberHoechstbetrag79 (betragCent : Nat) : Ausgang :=
   if AustrianLawLean.EO.Unterlassung355.hoechstbetrag359 false false none < betragCent then .ausgeschlossen else .nichtGeregelt
 
+/-- **§ 79 Abs 2 Z 1 mit § 359 Abs 2 EO (sinngemäß):** Ist eine erhaltene Geldstrafe zurückzuzahlen? Wie `EO.Unterlassung355.rueckzahlung359`: zu Unrecht verhängt, oder der Antrag vor Rechtskraft zurückgezogen. Im amtswegigen
+    Verfahren gibt es keinen Antrag; dort ist `rueckziehung` ‚none‘ und es zählt nur ‚zu Unrecht‘.
+    * @key 20003047/p79/abs2/z1 -/
+def rueckzahlung79 (erhaltenCent : Nat) (zuUnrecht : Wertung) (rueckziehung rechtskraft : Option AustrianLawLean.ZPO.UebergangRegel.KalenderTag) : Ausgang :=
+  AustrianLawLean.EO.Unterlassung355.rueckzahlung359 erhaltenCent zuUnrecht rueckziehung rechtskraft
+
 /-- **§ 80:** Nach der Exekutionsordnung ist zu vollstrecken, soweit nicht anderes angeordnet ist.
     * @key 20003047/p80/t1 -/
 def vollstreckungNachEO80 (anderesAngeordnet : Bool) : Ausgang := if anderesAngeordnet then .ausgeschlossen else .besteht
@@ -132,6 +138,13 @@ theorem ausstr_mittel_offen :
 
 theorem ausstr_geldstrafe79 :
     geldstrafeUeberHoechstbetrag79 10000000 = .nichtGeregelt ∧ geldstrafeUeberHoechstbetrag79 10000001 = .ausgeschlossen := by decide
+
+theorem ausstr_rueckzahlung79 :
+    rueckzahlung79 100 .ja none none = .besteht ∧ rueckzahlung79 100 .nein none none = .nichtGeregelt ∧ rueckzahlung79 100 .offen none none = .offen ∧
+    rueckzahlung79 0 .ja none none = .nichtGeregelt ∧
+    rueckzahlung79 100 .nein (some (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 1)) none = .besteht ∧
+    rueckzahlung79 100 .nein (some (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 1)) (some (AustrianLawLean.ZPO.UebergangRegel.kt 2020 2 1)) = .besteht ∧
+    rueckzahlung79 100 .nein (some (AustrianLawLean.ZPO.UebergangRegel.kt 2020 2 1)) (some (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 1)) = .nichtGeregelt := by decide
 
 theorem ausstr_vollstreckung80 : vollstreckungNachEO80 false = .besteht ∧ vollstreckungNachEO80 true = .ausgeschlossen := by decide
 
