@@ -46,7 +46,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 23. Dezember 2026, Justiz, mit Text, alle Treffer geholt: § 130: 14, § 131: 11. VwGH nicht abgefragt; VfGH abgefragt (Rechtssätze je Norm, 23. Dezember 2026): keine Treffer, keine Aufhebung.
-* § 131, OGH **RS0128129** (`ECLI:AT:OGH0002:2012:RS0128129`, 4Ob59/12y; 2012-06-12): »Im nach § 131 AußStrG durchzuführenden Verfahren über die Genehmigung der Zustimmung zu einer medizinischen Maßnahme, die eine dauernde Fortpflanzungsunfähigkeit der behinderten Person zum Ziel hat, ist vom Pflegschaftsgericht ein „besonderer Sachwalter“ zu bestellen, dessen Wirkungskreis die Vertretung der behinderten Person in diesem Verfahren umfasst. Liegt bereits ein verfahrenseinleitender Antrag des bestellten Sachwalters vor, kommt es im Genehmigungsverfahren auf eine weitere (formale) Zustimmung des besonderen Sachwalters zur beantragten Maßnahme nicht an.« Einordnung: im Modell berücksichtigt in `sachverstaendigeAnzahl131`: bei Sterilisation zwei voneinander unabhängige Sachverständige.
+* § 131, OGH **RS0128129** (`ECLI:AT:OGH0002:2012:RS0128129`, 4Ob59/12y; 2012-06-12): »Im nach § 131 AußStrG durchzuführenden Verfahren über die Genehmigung der Zustimmung zu einer medizinischen Maßnahme, die eine dauernde Fortpflanzungsunfähigkeit der behinderten Person zum Ziel hat, ist vom Pflegschaftsgericht ein „besonderer Sachwalter“ zu bestellen, dessen Wirkungskreis die Vertretung der behinderten Person in diesem Verfahren umfasst. Liegt bereits ein verfahrenseinleitender Antrag des bestellten Sachwalters vor, kommt es im Genehmigungsverfahren auf eine weitere (formale) Zustimmung des besonderen Sachwalters zur beantragten Maßnahme nicht an.« Einordnung: gelesen: bei der Genehmigung einer Sterilisation ist ein besonderer Sachwalter für dieses Verfahren zu bestellen; liegt schon ein Antrag des Sachwalters vor, braucht es dessen weitere Zustimmung nicht. Im Modell nicht gerechnet.
 * § 130: gelesen und nicht übernommen (Wortlaut der älteren Fassung, anderer Gegenstand oder bloße Wiederholung): RS0007909, RS0008110, RS0006692, RS0008109, RS0008111, RS0006709, RS0006724, RS0006717, RS0006702, RS0111921, RS0006269, RS0006332, RS0006726, RS0006733.
 * § 131: gelesen und nicht übernommen (Wortlaut der älteren Fassung, anderer Gegenstand oder bloße Wiederholung): RS0006519, RS0008117, RS0008113, RS0007717, RS0006747, RS0007721, RS0008119, RS0008115, RS0008116.
 
@@ -130,7 +130,7 @@ inductive Anzahl131 where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- **§ 131 Abs 1 und 3:** Wie viele Sachverständige sind beizuziehen? Bei der Behandlung einer, bei der Fortpflanzungsunfähigkeit zwei voneinander unabhängige (RS0128129); bei der Wohnortänderung verlangt Abs 2 keinen.
+/-- **§ 131 Abs 1 und 3:** Wie viele Sachverständige sind beizuziehen? Bei der Behandlung einer, bei der Fortpflanzungsunfähigkeit zwei voneinander unabhängige; bei der Wohnortänderung verlangt Abs 2 keinen.
     * @key 20003047/p131/abs1/s1/satz2
     * @key 20003047/p131/abs3/satz2 -/
 def sachverstaendigeAnzahl131 (tag : Datum) : Genehmigungsgegenstand → Option Anzahl131

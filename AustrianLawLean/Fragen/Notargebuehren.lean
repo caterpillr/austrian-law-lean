@@ -60,7 +60,7 @@ open GKTG.Amtshandlungen in
     Beschlusses 30 vH der Gebühr (§ 18 GKTG): 175,70 Euro, oder 192 Euro, wenn die Todesfallaufnahme gesondert zu entlohnen
     ist. -/
 theorem frage_kleine_verlassenschaft :
-    AussStrG.Verlassenschaftsverfahren.abhandlungUnterbleibt 480000 false false false = true ∧
+    AussStrG.AbhandlungUnterbleiben.unterbleiben153 ⟨2026, 1, 1⟩ 480000 false false false = some .ja ∧
     gebuehrUnterbleiben .vo2023 false 480000 true = 17570 ∧ gebuehrUnterbleiben .vo2023 false 480000 false = 19200 := by decide
 
 open GKTG.Tarif GKTG.Amtshandlungen in

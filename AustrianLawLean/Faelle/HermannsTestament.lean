@@ -63,8 +63,7 @@ Fünf Module greifen ineinander: Form (`TestamentForm`), Widerruf (`TestamentWid
 RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 ABGB §§ 578 bis 580, 583, 584, 587 bis 591 (`TestamentForm`), §§ 713, 714, 717 bis 719, 721 bis 724
 (`TestamentWiderruf`), §§ 647 bis 651, 653 (`TestamentVermaechtnis`), §§ 797 bis 805
-(`Erbantritt`); AußStrG §§ 143, 145, 153, 154, 157, 158, 161, 164, 165, 177, 178
-(`Verlassenschaftsverfahren`).
+(`Erbantritt`); AußStrG §§ 153, 154 (`AbhandlungUnterbleiben`, `ZahlungsStatt`) und §§ 165, 177, 178 (`Verlassenschaftsverfahren`).
 
 ## Nicht modelliert
 
@@ -151,22 +150,22 @@ theorem ueberschuldete_verlassenschaft :
     Verlassenschaftsverfahren.inventarErforderlich
       { bedingteErklaerung := Verlassenschaftsverfahren.istBedingt .bedingt } = true ∧
     Verlassenschaftsverfahren.ausgang
-      { aktiven := 20000000, passiven := 26000000, glaeubigerantrag := true }
-      = .ueberlassungAnZahlungsStatt ∧
+      { todestag := ⟨2026, 12, 1⟩, aktiven := 20000000, eintragungNoetig := false, passiven := 26000000, glaeubigerantrag := true }
+      = some .ueberlassungAnZahlungsStatt ∧
     Verlassenschaftsverfahren.ausgang
-      { aktiven := 20000000, passiven := 26000000, glaeubigerantrag := true,
-        unbedingteErbantritt := true } = .verfahrenLaeuft ∧
+      { todestag := ⟨2026, 12, 1⟩, aktiven := 20000000, eintragungNoetig := false, passiven := 26000000, glaeubigerantrag := true,
+        unbedingteErbantritt := true } = some .verfahrenLaeuft ∧
     Verlassenschaftsverfahren.ausgang
-      { aktiven := 20000000, passiven := 3000000, einantwortungsreif := true } = .einantwortung := by
+      { todestag := ⟨2026, 12, 1⟩, aktiven := 20000000, eintragungNoetig := false, passiven := 3000000, einantwortungsreif := true } = some .einantwortung := by
   decide
 
-/-- Teil 6: Nur ein Konto mit 4 800 Euro: Die Abhandlung unterbleibt ohne Fortsetzungsantrag, mit
-    Antrag nicht; die Angehörigen können sich ermächtigen lassen (§ 153 Abs 2 AußStrG). -/
+/-- Teil 6: Nur ein Konto mit 4 800 Euro, nichts im Grundbuch: Die Abhandlung unterbleibt ohne Fortsetzungsantrag, mit Antrag nicht; wer nach der Aktenlage berufen ist, kann sich ermächtigen lassen
+    (§ 153 Abs 2 AußStrG). -/
 theorem kleiner_nachlass :
-    Verlassenschaftsverfahren.ausgang { aktiven := 480000 } = .abhandlungUnterbleibt ∧
-    Verlassenschaftsverfahren.ausgang { aktiven := 480000, fortsetzungsantrag := true }
-      = .verfahrenLaeuft ∧
-    Verlassenschaftsverfahren.ermaechtigung true true true = true := by
+    Verlassenschaftsverfahren.ausgang { todestag := ⟨2026, 12, 1⟩, aktiven := 480000, eintragungNoetig := false } = some .abhandlungUnterbleibt ∧
+    Verlassenschaftsverfahren.ausgang { todestag := ⟨2026, 12, 1⟩, aktiven := 480000, eintragungNoetig := false, fortsetzungsantrag := true }
+      = some .verfahrenLaeuft ∧
+    AussStrG.AbhandlungUnterbleiben.ermaechtigung153 ⟨2026, 12, 1⟩ .ja true true .ja = some .besteht := by
   decide
 
 end AustrianLawLean.Faelle.HermannsTestament

@@ -93,7 +93,7 @@ ansagte; ausdrücklich entscheidet das Gericht diese Frage nicht.
   für C zu erfüllen (`c_werte_genuegen_c1`), für D1 nicht ganz: D nennt keine Mindestmasse.
 * **Die Klassenfrage beantworten § 12 Abs 2 FSG und dieses Modul gleich** (`falsche_klasse_nie`): Fällt der Kraftwagen in keine nach `FSG.Pruefung.pruefungsfahrzeugKlasse` zulässige Klasse, genügt er auch hier nicht. Für A1, A2, A und
   F gilt nur § 7 FSG-PV.
-* **Ältere Lkw und Busse waren bis 1. Oktober 2013 zulässig** (`uebergang_grenztage`): § 17 Abs 3 ließ Fahrzeuge für C, C1 und D nach den Werten vor 2004 noch zu.
+* **Ältere Lkw und Busse waren bis 1. Oktober 2013 zulässig** (`fsgpv_uebergang_grenztage`): § 17 Abs 3 ließ Fahrzeuge für C, C1 und D nach den Werten vor 2004 noch zu.
 * **Nur wer Automatik gefahren ist, wird eingeschränkt, und bei B, A1, A2, A und F immer** (`automatik_ohne_ausnahme`). Mit Schaltgetriebe in B bleibt die Prüfung für C auf Automatik ohne Folge (`automatik_grenzen`).
 
 ## Nicht modelliert
@@ -110,7 +110,7 @@ ansagte; ausdrücklich entscheidet das Gericht diese Frage nicht.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 7 FSG-PV, § 12 Abs 2 FSG (Prüfungsfahrzeuge für A1, A2, A, B, C1, C, D1, D und F, Automatik, Funk; Fassungen seit 2013), § 17 Abs 3 FSG-PV, Richtlinie 2012/36/EU | `motorrad_grenzen`, `elektro_grenzen`, `a2_und_a_getrennt`, `elektro_hoechstgewicht`, `f_grenzen`, `kraftwagen_grenzen`, `uebergang_grenztage`, `automatik_grenzen`
+-- Modultabelle: § 7 FSG-PV, § 12 Abs 2 FSG (Prüfungsfahrzeuge für A1, A2, A, B, C1, C, D1, D und F, Automatik, Funk; Fassungen seit 2013), § 17 Abs 3 FSG-PV, Richtlinie 2012/36/EU | `motorrad_grenzen`, `elektro_grenzen`, `a2_und_a_getrennt`, `elektro_hoechstgewicht`, `f_grenzen`, `kraftwagen_grenzen`, `fsgpv_uebergang_grenztage`, `automatik_grenzen`
 
 namespace AustrianLawLean.FSGPV.Pruefungsfahrzeug
 
@@ -537,7 +537,7 @@ theorem kraftwagen_c_2013 :
 
 /-- **§ 17 Abs 3, die Grenztage:** Fahrzeuge, die nur den Werten vor 2004 genügen, waren am 30. September und am 1. Oktober 2013 noch zulässig, am 2. Oktober nicht mehr: ein Lkw für C mit 10 000 kg und 7 m, einer für C1 ohne
     Antiblockiersystem, Kontrollgerät und geschlossenen Frachtraum, ein Bus für D mit 9 m. Für B und D1 half § 17 Abs 3 nie. -/
-theorem uebergang_grenztage :
+theorem fsgpv_uebergang_grenztage :
     kraftwagenGenuegt .C ⟨2013, 9, 30⟩ beispielAlterLkwC = .ja ∧ kraftwagenGenuegt .C ⟨2013, 10, 1⟩ beispielAlterLkwC = .ja ∧ kraftwagenGenuegt .C ⟨2013, 10, 2⟩ beispielAlterLkwC = .nein ∧
     kraftwagenGenuegt .C1 ⟨2013, 9, 30⟩ beispielAlterLkwC1 = .ja ∧ kraftwagenGenuegt .C1 ⟨2013, 10, 1⟩ beispielAlterLkwC1 = .ja ∧ kraftwagenGenuegt .C1 ⟨2013, 10, 2⟩ beispielAlterLkwC1 = .nein ∧
     kraftwagenGenuegt .D ⟨2013, 9, 30⟩ beispielAlterBus = .ja ∧ kraftwagenGenuegt .D ⟨2013, 10, 1⟩ beispielAlterBus = .ja ∧ kraftwagenGenuegt .D ⟨2013, 10, 2⟩ beispielAlterBus = .nein ∧

@@ -14,7 +14,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AussStrG/Todesfallverfahren.lean",
         "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046771"
       ]
     },
     {
@@ -27,7 +31,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AussStrG/Todesfallverfahren.lean",
         "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046773"
       ]
     },
     {
@@ -40,7 +48,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AussStrG/AbhandlungUnterbleiben.lean",
         "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046781"
       ]
     },
     {
@@ -53,7 +65,15 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean",
+        "AustrianLawLean/AussStrG/ZahlungsStatt.lean"
+      ],
+      "historisch": [
+        "NOR40046782",
+        "NOR40118870",
+        "NOR40120170",
+        "NOR40173154",
+        "NOR40192643"
       ]
     },
     {
@@ -66,7 +86,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AussStrG/Erbantrittsverfahren.lean",
         "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046785"
       ]
     },
     {
@@ -79,7 +103,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AussStrG/Erbantrittsverfahren.lean",
         "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046786"
       ]
     },
     {
@@ -92,6 +120,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AussStrG/Erbrechtsfeststellung.lean",
         "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
       ]
     },
@@ -105,6 +134,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AussStrG/Erbrechtsfeststellung.lean",
         "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
       ]
     },
@@ -1884,6 +1914,9 @@
       "dateien": [
         "AustrianLawLean/ABGB/Erwachsenenschutz.lean",
         "AustrianLawLean/AussStrG/ErwachsenenvertretungAenderung.lean"
+      ],
+      "historisch": [
+        "NOR40192620"
       ]
     },
     {
@@ -2248,6 +2281,269 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/AussStrG/Vollstreckbarerklaerung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "144",
+      "dokumentnummer": "NOR40046772",
+      "hash": "sha256:47bfb0f7a602a099093461b32d2e0695bcb64128062a77456ea01f24833364b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Todesfallverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "145a",
+      "dokumentnummer": "NOR40192642",
+      "hash": "sha256:291edd19ae1ac14dac69d6002eb413d35018c978fda38bc6f1d75b830089f771",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Todesfallverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40173166"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "146",
+      "dokumentnummer": "NOR40271290",
+      "hash": "sha256:6067f5554e86af319b60561e941bab32e62f148b1f7deea384ae3161d88bb7c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Todesfallverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046774",
+        "NOR40173148"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "147",
+      "dokumentnummer": "NOR40173149",
+      "hash": "sha256:1fe6b5810bfc165a225c564a010b0fe65053b09aa19cf0c774d575c239f43891",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Nachlasssicherung.lean"
+      ],
+      "historisch": [
+        "NOR40046775"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "148",
+      "dokumentnummer": "NOR40046776",
+      "hash": "sha256:c752abacdef5427a8e9cbc4d53e55fa0c69208d9464b74cf7f85147e23cafd57",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Nachlasssicherung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "149",
+      "dokumentnummer": "NOR40046777",
+      "hash": "sha256:d63d2a8c2454376f274739dcf39f16a229634538043f0f18fb2de84dcbc4fff6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Nachlasssicherung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "150",
+      "dokumentnummer": "NOR40173150",
+      "hash": "sha256:0589dda8574e57289460131781e2ee68272f76f56a3db19327494f77a93ce802",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Nachlasssicherung.lean"
+      ],
+      "historisch": [
+        "NOR40046778"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "151",
+      "dokumentnummer": "NOR40173151",
+      "hash": "sha256:44a2426afa5e08919698e4424641f94cfb088f726c473daac61612848cfae289",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Nachlasssicherung.lean"
+      ],
+      "historisch": [
+        "NOR40046779"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR40173152",
+      "hash": "sha256:f2b6b4313d3810205f9beff2bfb6d1bac3ebf8b37328d2d9b89282823c71d3a8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Nachlasssicherung.lean"
+      ],
+      "historisch": [
+        "NOR40046780"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "155",
+      "dokumentnummer": "NOR40173155",
+      "hash": "sha256:6a33ff57655117fb745cf105ffaa8454a18ffabbfaf5503eff8e3da14cb94179",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/ZahlungsStatt.lean"
+      ],
+      "historisch": [
+        "NOR40046783"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "156",
+      "dokumentnummer": "NOR40204946",
+      "hash": "sha256:7a94d15908f71a442c60f8f9d31f5b2bcf73ea3301fa221f5545952ebb14a3ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Erbantrittsverfahren.lean"
+      ],
+      "historisch": [
+        "NOR40046784",
+        "NOR40173156"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "159",
+      "dokumentnummer": "NOR40046787",
+      "hash": "sha256:d2febf3bf34d3772df4c665e96e4aeb6cd7eda6b9e3f7075d862456ece6f0f6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Erbantrittsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "160",
+      "dokumentnummer": "NOR40046788",
+      "hash": "sha256:2f0731617bc74c60cc2e2aed06056c5835311a6abeb880c7b28311f07c9e7c7a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Erbantrittsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "160a",
+      "dokumentnummer": "NOR40173167",
+      "hash": "sha256:b9c6e6dd34a52c71c9fd03c791958455421d2a3bd48a62bfadfbad790027ff06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Erbantrittsverfahren.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "162",
+      "dokumentnummer": "NOR40106036",
+      "hash": "sha256:946b5012938d68f8da011919017b18bd4144d5dda5b86ba7150026cdbadbcbce",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Erbrechtsfeststellung.lean"
+      ],
+      "historisch": [
+        "NOR40046790"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "163",
+      "dokumentnummer": "NOR40046791",
+      "hash": "sha256:2258ae1b0b208cb7473b728056f299e874dd73ce7fdcb9bf02b6977ca38822e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Erbrechtsfeststellung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "205",
+      "dokumentnummer": "NOR40046833",
+      "hash": "sha256:7762e83966d7386bc6f0a3c1ad03bd4308c4340e5422ff093023dc980b0f4fcd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "207s",
+      "dokumentnummer": "NOR40271291",
+      "hash": "sha256:d1c058f440356a0350b5ed455b97e4dcacb8d243d70b668e5b7f12c88c2f91ac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Geltung.lean"
       ]
     },
     {
@@ -2641,6 +2937,10 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/AussStrG/Pflegschaftsrechnung.lean"
+      ],
+      "historisch": [
+        "NOR40046765",
+        "NOR40192637"
       ]
     },
     {

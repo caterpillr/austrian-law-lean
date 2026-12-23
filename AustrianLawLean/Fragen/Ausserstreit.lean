@@ -8,6 +8,8 @@ import AustrianLawLean.AussStrG.Obsorgeverfahren
 import AustrianLawLean.AussStrG.VorlaeufigeMassnahmenKjht
 import AustrianLawLean.AussStrG.ErwachsenenschutzVerfahrensrechte
 import AustrianLawLean.AussStrG.Pflegschaftsrechnung
+import AustrianLawLean.AussStrG.ErwachsenenvertretungKontrolle
+import AustrianLawLean.ABGB.ErwachsenenvertreterPflichten
 import AustrianLawLean.AussStrG.ErwachsenenvertretungAenderung
 
 /-!
@@ -157,12 +159,14 @@ theorem frage_erwachsenenvertreter_wehren :
     rekursfristEnde46 kalender2026 (tagNr 2026 12 11) = tagNr 2026 12 28 := by
   decide
 
-open AustrianLawLean.AussStrG.Pflegschaftsrechnung AustrianLawLean.AussStrG.PflegschaftsAufsicht in
+open AustrianLawLean.AussStrG.Pflegschaftsrechnung AustrianLawLean.AussStrG.PflegschaftsAufsicht AustrianLawLean.AussStrG.ErwachsenenvertretungKontrolle AustrianLawLean.ABGB.ErwachsenenvertreterPflichten
+  AustrianLawLean.Grundlagen.Fristende AustrianLawLean.AVG.Fristen in
 /-- **Frage:** Ich bin Erwachsenenvertreterin meiner Mutter. Muss ich dem Gericht jedes Jahr eine Abrechnung schicken?
     **Antwort:** Abrechnen musst du überhaupt nur, wenn das Gericht deine Vermögensverwaltung überwacht (§ 134 AußStrG). Bei dir als nächster Angehöriger tut es das, wenn das Vermögen nennenswert ist und dazu eine Liegenschaft gehört oder Vermögen
     oder Jahreseinkünfte wesentlich über 15 000 Euro liegen, außerdem bei unmittelbar drohender Gefahr (§ 133 Abs 2 und 3). Auch dann ist eine laufende Abrechnung nur zu legen, wenn das Gericht sie aus besonderen Gründen verlangt
     (§ 135 Abs 2); die Antrittsrechnung und am Ende die Schlussrechnung musst du legen. Unabhängig davon bewahrst du die Belege auf, wenn das Vermögen nennenswert ist, und meldest dem Gericht, wenn deine Mutter eine Liegenschaft erwirbt
-    oder ihr Vermögen 15 000 Euro übersteigt (§ 135 Abs 3). Beispiel: Deine Mutter hat 8 000 Euro Erspartes, 14 000 Euro Jahreseinkünfte und keine Liegenschaft; ohne Gefahr überwacht das Gericht nicht, du musst keine Rechnung legen.
+    oder ihr Vermögen 15 000 Euro übersteigt (§ 135 Abs 3). Auch ohne Abrechnung berichtest du jedes Jahr über eure Kontakte, Wohnort, Befinden und Angelegenheiten deiner Mutter (§ 259 Abs 1 ABGB), erstmals binnen vier Wochen nach Beginn deiner Vertretung über ihre Lebenssituation (§ 130 Abs 1 AußStrG);
+    verwaltest du Vermögen oder Einkommen, gibst du bei Antritt außerdem das Vermögen im Einzelnen an (§ 259 Abs 2 ABGB). Beispiel: Deine Mutter hat 8 000 Euro Erspartes, 14 000 Euro Jahreseinkünfte und keine Liegenschaft; ohne Gefahr überwacht das Gericht nicht, du musst keine Rechnung legen.
     Annahme: Stand Dezember 2026; zur Abwehr einer Gefährdung kann das Gericht eine besondere Abrechnung verlangen (§ 135 Abs 4). Praktisch: Führe von Anfang an ein einfaches Kassenbuch und hebe Kontoauszüge und Rechnungen in einer Mappe auf;
     frag beim Amtstag, welche Termine für dich gelten. -/
 theorem frage_abrechnung_erwachsenenvertreterin :
@@ -174,7 +178,9 @@ theorem frage_abrechnung_erwachsenenvertreterin :
     rechnungPflicht135 ⟨2026, 12, 1⟩ .naechsterAngehoeriger .laufendeRechnung false .besteht = some .ausgeschlossen ∧
     rechnungPflicht135 ⟨2026, 12, 1⟩ .naechsterAngehoeriger .antrittsrechnung false .besteht = some .besteht ∧
     rechnungPflicht135 ⟨2026, 12, 1⟩ .naechsterAngehoeriger .schlussrechnung false .besteht = some .besteht ∧
-    sammelpflicht135 ⟨2026, 12, 1⟩ .ja false 1500001 = some ⟨.ja, true⟩ := by
+    sammelpflicht135 ⟨2026, 12, 1⟩ .ja false 1500001 = some ⟨.ja, true⟩ ∧
+    (pflichten259 .gesetzlich false).bericht = true ∧ (pflichten259 .gesetzlich true).vermoegensangabe = true ∧
+    berichtBis ⟨2026, 3, 2⟩ kalender2026 (tagNr 2026 3 2) = some (tagNr 2026 3 30) := by
   decide
 
 open AustrianLawLean.AussStrG.ErwachsenenvertretungAenderung AustrianLawLean.Grundlagen.Fristende in

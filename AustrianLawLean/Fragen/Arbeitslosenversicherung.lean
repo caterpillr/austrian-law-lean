@@ -5,7 +5,7 @@ import AustrianLawLean.AMPFG.Arbeitslosenversicherung
 
 Beispielfragen an `AMPFG.Arbeitslosenversicherung` (Staffel nach § 2a AMPFG bis 2026, Übergang nach § 11 Abs 6 AMPFG ab
 2027). Die Antworten gelten im Modell (siehe Dateikopf des Moduls: die Grenzen eines Jahres sind Parameter, betrachtet wird nur
-der Arbeitslosenversicherungsbeitrag, nicht Kranken- und Pensionsversicherung oder Lohnsteuer). Stand 10. 12. 2026. Keine
+der Arbeitslosenversicherungsbeitrag, nicht Kranken- und Pensionsversicherung oder Lohnsteuer). Stand 10. 12. 2026, Materialien am 23. 12. 2026 ergänzt. Keine
 Rechtsauskunft. Siehe README.
 -/
 
@@ -37,11 +37,23 @@ open AMPFG.Arbeitslosenversicherung in
 /-- **Frage:** Ich habe seit 2020 eine Teilzeitstelle mit einer Beitragsgrundlage in der ersten Stufe der Staffel. Zahle ich 2029
     noch weniger als den normalen Anteil von 2,95 Prozent?
     **Antwort:** Ja, 1,5 Prozent (§ 11 Abs 6 Z 1 AMPFG für am 31. Dezember 2026 aufrechte Dienstverhältnisse). 2031 sind es
-    2,5 Prozent, ab 2032 nennt das Gesetz keinen Satz mehr, dann gilt nach der Lesart des Modells der normale Anteil. Vorausgesetzt
+    2,5 Prozent, ab 2032 nennt das Gesetz keinen Satz mehr, dann gilt nach der Lesart des Modells, die die Erläuterungen stützen
+    (ErläutRV 523 BlgNR 28. GP), der normale Anteil. Vorausgesetzt
     ist, dass die Beitragsgrundlage in dem Jahr nicht über der aufgewerteten ersten Grenze liegt. -/
 theorem frage_teilzeit_2029 :
     anteilDnJahr .bestehend 2029 .eins = 150 ∧ anteilDnJahr .bestehend 2031 .eins = 250 ∧
     anteilDnJahr .bestehend 2032 .eins = 295 := by
+  decide
+
+open AMPFG.Arbeitslosenversicherung in
+/-- **Frage:** Ich arbeite seit Jahren Teilzeit, meine Beitragsgrundlage liegt in der zweiten Stufe. 2029 nennt das Gesetz
+    2,5 Prozent, für 2030 nichts mehr. Zahle ich 2030 wieder nur 1 Prozent wie 2026?
+    **Antwort:** Nein, nach der Lesart des Modells: 2030 gilt der normale Anteil von 2,95 Prozent. Die Erläuterungen (ErläutRV
+    523 BlgNR 28. GP) sagen, die Staffel solle stufenweise abgeschafft werden; eine Entscheidung dazu fand die Abfrage beim
+    VwGH nicht. Der Wortlaut allein ließe auch 1 Prozent zu. Vorausgesetzt ist, dass das Dienstverhältnis schon am
+    31. Dezember 2026 bestand, die Beitragsgrundlage auch 2030 in der zweiten Stufe liegt und das Gesetz bis dahin gleich bleibt. -/
+theorem frage_teilzeit_2030 :
+    anteilDnJahr .bestehend 2029 .zwei = 250 ∧ anteilDnJahr .bestehend 2030 .zwei = 295 ∧ anteilDnJahr .bestehend 2026 .zwei = 100 := by
   decide
 
 open AMPFG.Arbeitslosenversicherung in

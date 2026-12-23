@@ -10,10 +10,10 @@ import AustrianLawLean.AussStrG.ErwachsenenvertreterVerfahren
 # Erweiterung, Einschränkung, Übertragung, Erneuerung, Beendigung und Genehmigungsvorbehalt (§§ 128 und 129 AußStrG)
 
 Wie eine bestehende gerichtliche Erwachsenenvertretung geändert, verlängert oder beendet wird, welche Schritte das Gericht dabei setzen muss und kann, und was für die Anordnung oder Aufhebung eines Genehmigungsvorbehalts gilt. **Ab wann:** seit
-1. Juli 2018 (§ 207m Abs 1); § 128 Abs 5 seit 1. August 2018 (§ 207o); § 128 Abs 3 in drei Fassungen (vor 1. Juli 2025, bis 3. November 2025, ab 4. November 2025; §§ 207s und 207t, auch für schon eingerichtete Vertretungen).
+1. Juli 2018 (§ 207m Abs 1); § 128 Abs 5 ebenfalls, die dort genannte Einleitung des Erneuerungsverfahrens erst seit 1. August 2018 (§ 207o; `Geltung.stand` entscheidet je Absatz und gibt für den Juli 2018 ‚fruehereFassung‘; Vorfassung `NOR40192620`); § 128 Abs 3 in drei Fassungen (vor 1. Juli 2025, bis 3. November 2025, ab 4. November 2025; §§ 207s und 207t, auch für schon eingerichtete Vertretungen).
 Für frühere Tage ‚none‘. Die Befristung nach § 246 ABGB steht in `ABGB.Erwachsenenschutz` (dort `Befristung.erneuerungAnhaengig`), der Bestellungsbeschluss in `AussStrG.ErwachsenenvertreterBeschluss`.
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 128 (`NOR40272257`), § 129 (`NOR40192621`).
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 128 (`NOR40272257`), § 129 (`NOR40192621`). Vorfassung: § 128 (`NOR40192620`, 1. bis 31. Juli 2018).
 
 Zitate:
 * **§ 128 AußStrG:**
@@ -42,12 +42,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 23. Dezember 2026, Justiz, mit Text, alle Treffer geholt: § 128: 35, § 129: 33. VwGH nicht abgefragt; VfGH abgefragt (Rechtssätze je Norm, 23. Dezember 2026): keine Treffer, keine Aufhebung.
-* § 128, OGH **RS0126279** (`ECLI:AT:OGH0002:2010:RS0126279`, 2Ob101/10g; 7Ob36/11m; 2011-03-30): »Unter den „Vorschriften für das Verfahren zur Bestellung eines Sachwalters“ sind insbesondere die §§ 117 bis 127 AußStrG zu verstehen.« Einordnung: im Modell berücksichtigt: für Änderungen gelten die Regeln der Bestellung sinngemäß.
-* § 128, OGH **RS0120329** (`ECLI:AT:OGH0002:2005:RS0120329`, 1Ob182/05d; 2Ob102/08a; 2015-09-22): »Auf das Verfahren zur Bewirkung eines Wechsels in der Person des Sachwalters ist § 128 AußStrG nicht anzuwenden. Unanwendbar sind aber auch die anderen Sonderbestimmungen betreffend das Verfahren über die Sachwalterschaft für behinderte Personen (§§ 117 ff AußStrG), maßgebend sind vielmehr die Allgemeinen Verfahrensbestimmungen des Außerstreitgesetzes.« Einordnung: gelesen (zur Sachwalterschaft): die Person des Sachwalters ist wegen des Wohls zu ändern; im Modell kein eigener Fall neben `Aenderungsart`.
-* § 128, OGH **RS0132244** (`ECLI:AT:OGH0002:2018:RS0132244`, 6Ob145/18v; 6Ob186/18y; 2018-12-19): »Da § 207m Abs 4 AußStrG eine sinngemäße Geltung des Absatz 3 für Altverfahren zur Änderung, Übertragung oder Beendigung einer Sachwalterschaft anordnet, ist in diesen Verfahren außerdem § 128 AußStrG idF 2. Erwachsenenschutz-Gesetz anzuwenden.« Einordnung: im Modell berücksichtigt in `Geltung.fortsetzung207m`: das Verfahren nach dem alten Recht wird nach § 128 neu fortgeführt.
+* § 128, OGH **RS0126279** (`ECLI:AT:OGH0002:2010:RS0126279`, 2Ob101/10g; 7Ob36/11m; 2011-03-30): »Unter den „Vorschriften für das Verfahren zur Bestellung eines Sachwalters“ sind insbesondere die §§ 117 bis 127 AußStrG zu verstehen.« Einordnung: im Modell berücksichtigt in `bestellungsregelnSinngemaess`: zu den anzuwendenden Vorschriften des Bestellungsverfahrens gehören insbesondere §§ 117 bis 127.
+* § 128, OGH **RS0120329** (`ECLI:AT:OGH0002:2005:RS0120329`, 1Ob182/05d; 2Ob102/08a; 2015-09-22): »Auf das Verfahren zur Bewirkung eines Wechsels in der Person des Sachwalters ist § 128 AußStrG nicht anzuwenden. Unanwendbar sind aber auch die anderen Sonderbestimmungen betreffend das Verfahren über die Sachwalterschaft für behinderte Personen (§§ 117 ff AußStrG), maßgebend sind vielmehr die Allgemeinen Verfahrensbestimmungen des Außerstreitgesetzes.« Einordnung: gelesen: auf den Wechsel in der Person des Sachwalters sind § 128 und §§ 117 ff nicht anzuwenden, sondern die allgemeinen Verfahrensbestimmungen. Für die Übertragung ist das durch § 128 Abs 1 in der Fassung des 2. ErwSchG überholt.
+* § 128, OGH **RS0132244** (`ECLI:AT:OGH0002:2018:RS0132244`, 6Ob145/18v; 6Ob186/18y; 2018-12-19): »Da § 207m Abs 4 AußStrG eine sinngemäße Geltung des Absatz 3 für Altverfahren zur Änderung, Übertragung oder Beendigung einer Sachwalterschaft anordnet, ist in diesen Verfahren außerdem § 128 AußStrG idF 2. Erwachsenenschutz-Gesetz anzuwenden.« Einordnung: gelesen: in Altverfahren zur Änderung, Übertragung oder Beendigung einer Sachwalterschaft ist außerdem § 128 idF 2. ErwSchG anzuwenden (`Geltung.fortsetzung207m` rechnet nur die Fortsetzung nach § 207m Abs 3 und 4).
 * § 128, OGH **RS0143748** (`ECLI:AT:OGH0002:2026:RS0143748`, 8Ob142/25b; 2026-01-28): »§ 128 Abs 2 Satz 2 AußStrG gilt auch für den Fall, dass eine betroffene Person mehrere gerichtliche Erwachsenenvertreter hat. Jedem von ihnen kommt dann die Stellung eines Rechtsbeistands im Verfahren zu, ohne Unterschied, ob das Verfahren über die Erweiterung, Einschränkung, Übertragung, Erneuerung und Beendigung der gerichtlichen Erwachsenenvertretung auf Antrag des einen oder anderen von ihnen oder von Amts wegen geführt wird. Im Sinne des § 116a Abs 1 Satz 2 AußStrG sind alle widerstreitende Anträge inhaltlich zu berücksichtigen.« Einordnung: im Modell berücksichtigt in `rechtsbeistandDurchVertreter`: gilt für alle gerichtlichen Erwachsenenvertreter.
-* § 128, OGH **RS0132309** (`ECLI:AT:OGH0002:2018:RS0132309`, 6Ob186/18y; 2Ob127/22y; 2025-09-25): »Im Beendigungsverfahren obliegt es (ausschließlich) dem Gericht zu entscheiden, ob es weitere Erhebungsmaßnahmen für erforderlich hält. Die Beauftragung des Erwachsenenschutzvereins mit einer Abklärung, die Einholung eines Sachverständigengutachtens und die Durchführung einer mündlichen Verhandlung sind nicht zwingend erforderlich.« Einordnung: im Modell berücksichtigt in `schrittErforderlich128`: in den Verfahren der Z 3 zwingt ein Antrag nicht zu den Schritten.
-* § 129, OGH **RS0132737** (`ECLI:AT:OGH0002:2019:RS0132737`, 4Ob115/19v; 6Ob244/19d; 2023-04-18): »Bei der Beurteilung, ob ein Genehmigungsvorbehalt angeordnet werden muss oder nicht, ist ausschließlich auf die Interessen der betroffenen Person Rücksicht zu nehmen, wobei die vom Gesetz ausdrücklich vorgegebene Zielrichtung in der größtmöglichen Wahrung der Autonomie und der Selbstbestimmung der betroffenen Person besteht.« Einordnung: gelesen (§ 242 Abs 2 ABGB): Voraussetzungen des Genehmigungsvorbehalts; materiell in `ABGB`.
+* § 128, OGH **RS0132309** (`ECLI:AT:OGH0002:2018:RS0132309`, 6Ob186/18y; 2Ob127/22y; 2025-09-25): »Im Beendigungsverfahren obliegt es (ausschließlich) dem Gericht zu entscheiden, ob es weitere Erhebungsmaßnahmen für erforderlich hält. Die Beauftragung des Erwachsenenschutzvereins mit einer Abklärung, die Einholung eines Sachverständigengutachtens und die Durchführung einer mündlichen Verhandlung sind nicht zwingend erforderlich.« Einordnung: im Modell berücksichtigt in `schrittErforderlich128`: im Beendigungsverfahren entscheidet allein das Gericht über weitere Erhebungen; Abklärung, Gutachten und mündliche Verhandlung sind nicht zwingend.
+* § 129, OGH **RS0132737** (`ECLI:AT:OGH0002:2019:RS0132737`, 4Ob115/19v; 6Ob244/19d; 2023-04-18): »Bei der Beurteilung, ob ein Genehmigungsvorbehalt angeordnet werden muss oder nicht, ist ausschließlich auf die Interessen der betroffenen Person Rücksicht zu nehmen, wobei die vom Gesetz ausdrücklich vorgegebene Zielrichtung in der größtmöglichen Wahrung der Autonomie und der Selbstbestimmung der betroffenen Person besteht.« Einordnung: gelesen: ob ein Genehmigungsvorbehalt anzuordnen ist, richtet sich ausschließlich nach den Interessen der betroffenen Person mit größtmöglicher Wahrung ihrer Autonomie; materiell in `ABGB`.
 * § 129, OGH **RS0133034** (`ECLI:AT:OGH0002:2020:RS0133034`, 2Ob203/19w; 2020-01-30): »Die im Rahmen eines Erweiterungsverfahrens in einem Beschluss über die Bestellung zum einstweiligen Erwachsenenvertreter angeordneten Genehmigungsvorbehalte wirken nicht über die rechtskräftige Beendigung des Erweiterungsverfahrens hinaus.« Einordnung: gelesen: der Genehmigungsvorbehalt aus dem Erweiterungsverfahren endet mit dessen rechtskräftiger Beendigung.
 * § 128: gelesen und nicht übernommen (Wortlaut der älteren Fassung, anderer Gegenstand oder bloße Wiederholung): RS0132952, RS0124204, RS0143716, RS0143717, RS0007737, RS0112219, RS0133034, RS0130298, RS0130296, RS0130969, RS0007761, RS0008075, RS0120156, RS0007771, RS0120206, RS0006724, RS0115660, RS0115348, RS0113565, RS0008069, RS0008072, RS0052775, RS0008065, RS0006747, RS0007653, RS0008068, RS0008073, RS0008070, RS0008067, RS0007742.
 * § 129: gelesen und nicht übernommen (Wortlaut der älteren Fassung, anderer Gegenstand oder bloße Wiederholung): RS0007737, RS0008077, RS0008104, RS0008088, RS0008080, RS0008097, RS0006288, RS0008108, RFE0100013, RS0008093, RS0106036, RS0120206, RS0119538, RS0115660, RS0115388, RS0113565, RS0007754, RS0008091, RS0008072, RS0008084, RS0008087, RS0007881, RS0008089, RS0008095, RS0007852, RS0008073, RS0008083, RS0008099, RS0007454, RS0006744, RS0008098, RS0105014.
@@ -56,7 +56,7 @@ Abgefragt am 23. Dezember 2026, Justiz, mit Text, alle Treffer geholt: § 128: 3
 
 **Wortlautfragen.**
 * § 128 Abs 1 Satz 1 und Abs 3: Verweist Abs 1 auf die Bestellungsregeln, also auch auf den Antrag auf Sachverständigen (§ 120a) und Verhandlung (§ 121 Abs 1), oder verdrängt Abs 3 das für die Erneuerung und die wichtige Erweiterung, weil er dort beides nicht
-  nennt? Das Modell gibt bei einem solchen Antrag ohne Erforderlichkeit ‚offen‘. Für die übrigen Verfahren (Z 3) entscheidet allein das Gericht (RS0132309).
+  nennt? Das Modell gibt bei einem solchen Antrag ohne Erforderlichkeit ‚offen‘. Für die übrigen Verfahren (Z 3) entscheidet das Gericht über die Erforderlichkeit (für die Beendigung: RS0132309).
 * § 128 Abs 4: ‚vor Ablauf der Frist‘. Ob ein Antrag am letzten Tag der Befristung noch ‚vor‘ dem Ablauf gestellt ist, hängt davon ab, ob die Frist mit Beginn oder mit Ende dieses Tages abläuft: hier gilt der Tag als noch davor (§ 902 Abs 2 ABGB); liegt das Ende an
   einem Samstag, Sonntag oder Feiertag und wird erst danach beantragt, ist das Ergebnis offen.
 * § 128 Abs 3 Z 1 lautet seit 4. November 2025 anders als im Budgetbegleitgesetz 2025; die Übergangsregel (§ 207t) erfasst auch schon eingerichtete Vertretungen.
@@ -177,7 +177,7 @@ def regime128 (tag : Datum) : Option Regime128 :=
   nurAb fassungAb116a tag
     (if tag.lt fassungAb128z2 then .bisJuni2025 else if tag.lt fassungAb128z1 then .ab1Juli2025 else .ab4November2025)
 
-/-- Muss der Schritt gesetzt werden? Zwingend nach Abs 3 Z 1 und 2 (je Fassung); sonst, wenn das Gericht es für erforderlich hält; in den Verfahren der Z 3 erzwingt ein Antrag nichts (RS0132309). Abklärung bei der Übertragung
+/-- Muss der Schritt gesetzt werden? Zwingend nach Abs 3 Z 1 und 2 (je Fassung); sonst, wenn das Gericht es für erforderlich hält; in den Verfahren der Z 3 erzwingt ein Antrag nichts (Lesart; für die Beendigung RS0132309). Abklärung bei der Übertragung
     nicht („ausgenommen“). Antrag auf Sachverständigen oder Verhandlung bei Erneuerung oder wichtiger Erweiterung ohne Erforderlichkeit: offen (Reichweite des Verweises in Abs 1). -/
 def schrittErforderlichIm (r : Regime128) (l : Lage128) (s : Schritt128) : Ausgang :=
   let kann : Ausgang := match l.erforderlich with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen
@@ -245,11 +245,12 @@ inductive Eintragung128 where
   | bestellung
   deriving DecidableEq, Repr
 
-/-- **§ 128 Abs 5:** Hat das Gericht dies im Zentralen Vertretungsverzeichnis einzutragen? Änderung (Erweiterung, Einschränkung), Übertragung, Einleitung des Erneuerungsverfahrens, Erneuerung und Beendigung.
+/-- **§ 128 Abs 5:** Hat das Gericht dies im Zentralen Vertretungsverzeichnis einzutragen? Änderung (Erweiterung, Einschränkung), Übertragung, Einleitung des Erneuerungsverfahrens, Erneuerung und Beendigung. Ab 1. Juli 2018; die Einleitung des Erneuerungsverfahrens nennt der Text erst seit 1. August 2018 (`NOR40192620`: davor ‚nicht geregelt‘).
     * @key 20003047/p128/abs5 -/
 def eintragungAenderung (tag : Datum) : Eintragung128 → Option Ausgang
-  | .bestellung => nurGeltend 128 5 tag .nichtGeregelt
-  | _ => nurGeltend 128 5 tag .besteht
+  | .bestellung => nurAb fassungAb116a tag .nichtGeregelt
+  | .einleitungErneuerung => nurAb fassungAb116a tag (if !tag.lt (AustrianLawLean.AussStrG.Geltung.fassungAb 128 5) then .besteht else .nichtGeregelt)
+  | _ => nurAb fassungAb116a tag .besteht
 
 /-- Anordnung oder Aufhebung des Genehmigungsvorbehalts. -/
 inductive Vorbehaltsschritt where
@@ -292,7 +293,9 @@ theorem ausstr_aenderung128 :
     eintragungAenderung ⟨2026, 3, 1⟩ .erweiterung = some .besteht ∧ eintragungAenderung ⟨2026, 3, 1⟩ .einschraenkung = some .besteht ∧
     eintragungAenderung ⟨2026, 3, 1⟩ .uebertragung = some .besteht ∧ eintragungAenderung ⟨2026, 3, 1⟩ .einleitungErneuerung = some .besteht ∧
     eintragungAenderung ⟨2026, 3, 1⟩ .erneuerung = some .besteht ∧ eintragungAenderung ⟨2026, 3, 1⟩ .beendigung = some .besteht ∧
-    eintragungAenderung ⟨2026, 3, 1⟩ .bestellung = some .nichtGeregelt ∧ eintragungAenderung ⟨2018, 7, 31⟩ .beendigung = none ∧ eintragungAenderung ⟨2018, 7, 31⟩ .bestellung = none := by decide
+    eintragungAenderung ⟨2026, 3, 1⟩ .bestellung = some .nichtGeregelt ∧ eintragungAenderung ⟨2018, 7, 31⟩ .beendigung = some .besteht ∧ eintragungAenderung ⟨2018, 7, 31⟩ .bestellung = some .nichtGeregelt ∧
+    eintragungAenderung ⟨2018, 7, 31⟩ .einleitungErneuerung = some .nichtGeregelt ∧ eintragungAenderung ⟨2018, 8, 1⟩ .einleitungErneuerung = some .besteht ∧
+    eintragungAenderung ⟨2018, 6, 30⟩ .einleitungErneuerung = none := by decide
 
 theorem ausstr_kosten128 :
     kosten128 ⟨2026, 3, 1⟩ .einschraenkung = some .bund ∧ kosten128 ⟨2026, 3, 1⟩ .beendigung = some .bund ∧ kosten128 ⟨2026, 3, 1⟩ .erweiterung = some .nach124 ∧
@@ -359,6 +362,6 @@ theorem ausstr_erstertag128_129 :
     (gilt125Bei128 ⟨2018, 7, 1⟩ .beendigung).isSome = true ∧ (einleitungAufAntragDesVertreters ⟨2018, 7, 1⟩ true).isSome = true ∧ (rechtsbeistandDurchVertreter ⟨2018, 7, 1⟩ .erweiterung false).isSome = true ∧
     (informationBis ⟨2018, 7, 1⟩ ⟨2029, 1, 1⟩).isSome = true ∧ (bestaetigungAntrag ⟨2018, 7, 1⟩ true).isSome = true ∧ (beendigungFeststellen ⟨2018, 7, 1⟩ false).isSome = true ∧
     (eindruck129 ⟨2018, 7, 1⟩ .anordnung .ja).isSome = true ∧ (vorbehaltVorAbklaerung129 ⟨2018, 7, 1⟩ true true .ja .ja).isSome = true ∧ (weitererSchritt129 ⟨2018, 7, 1⟩ .abklaerung .ja).isSome = true ∧
-    (andererRechtsbeistandBestellbar128 ⟨2018, 7, 1⟩ .uebertragung .ja).isSome = true ∧ (eintragungAenderung ⟨2018, 8, 1⟩ .erneuerung).isSome = true := by decide
+    (andererRechtsbeistandBestellbar128 ⟨2018, 7, 1⟩ .uebertragung .ja).isSome = true ∧ (eintragungAenderung ⟨2018, 7, 1⟩ .erneuerung).isSome = true ∧ (eintragungAenderung ⟨2018, 7, 1⟩ .einleitungErneuerung).isSome = true ∧ (eintragungAenderung ⟨2018, 7, 1⟩ .bestellung).isSome = true := by decide
 
 end AustrianLawLean.AussStrG.ErwachsenenvertretungAenderung

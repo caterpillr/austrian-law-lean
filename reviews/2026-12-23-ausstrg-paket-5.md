@@ -1,6 +1,6 @@
 # AußStrG, Paket 5: §§ 116a bis 142 (Erwachsenenschutz, ausländische Schutzentscheidungen, Pflegschaftssachen)
 
-Stand 23. Dezember 2026. Branch `ausstr-5`. Review und Erledigung: `2026-12-23-ausstrg-paket-5-review.md`; dieser Bericht ist danach berichtigt.
+Stand 23. Dezember 2026. Branch `ausstr-5`. Review und Erledigung: `2026-12-23-ausstrg-paket-5-review.md` und `2026-12-23-ausstrg-paket-5-review2.md`; dieser Bericht ist danach berichtigt.
 
 ## Umfang
 
@@ -37,6 +37,7 @@ Geändert: `AussStrG/Geltung.lean` (Geltungsbeginn je Absatz für §§ 117 bis 1
 * § 131 Abs 1 Schlussteil Satz 3: die Fortsetzung nach beendeter Behandlung nur für Abs 1.
 * § 134: ‚erstes volles Jahr‘ in zwei Lesarten (zwölf Monate, Kalenderjahr); beide gerechnet, keine bevorzugt.
 * § 135 Abs 1 und 2 vom 1. bis 31. Juli 2018 nach `NOR40192635` gerechnet (Eltern nur von der laufenden Rechnung befreit).
+* § 128 Abs 5 im Juli 2018: die Einleitung des Erneuerungsverfahrens nennt der Text noch nicht (‚nichtGeregelt‘).
 * § 139 Abs 1 Satz 2: Volljährige und Minderjährige ab dem 14. Geburtstag; darunter ‚ausgeschlossen‘.
 
 Befunde (nur gemeldet, nicht in CORRECTIONS.md): § 131c Abs 1 verweist für Maßnahmen auf ‚§ 131a Abs. 2‘, den es nicht gibt (gelesen als Z 2). § 136 Abs 2 Satz 2 verweist für die Belege auf § 135 Abs 4; die Sammelpflicht steht in § 135 Abs 3 (Abs 4 ist der besondere Auftrag).
@@ -47,7 +48,7 @@ Befunde (nur gemeldet, nicht in CORRECTIONS.md): § 131c Abs 1 verweist für Ma�
 | --- | --- | --- |
 | §§ 116a bis 131g, 132 bis 141 | 1. Juli 2018, Verfahren, die nach dem 30. Juni 2018 anhängig sind oder werden | § 207m Abs 1 |
 | Anhängiges Sachwalterverfahren | Fortsetzung nach neuem Recht, Überweisung bei fehlenden Grundlagen; die Abklärung im Ermessen ist nicht modelliert; einstweiliger Sachwalter wird einstweiliger Erwachsenenvertreter | § 207m Abs 3, 4 (`fortsetzung207m`, `einstweiligerWirdErwachsenenvertreter`) |
-| §§ 126 Abs 2 Satz 1, 128 Abs 5, 135 Abs 1 und 2, 137 Abs 2 | 1. August 2018 (gleichlautende Sätze in §§ 120 Abs 3 und 126 Abs 2 schon ab 1. Juli 2018) | § 207o |
+| §§ 126 Abs 2 Satz 1, 135 Abs 1 und Abs 2 Satz 1, 137 Abs 2 Satz 1, ‚Einleitung des Erneuerungsverfahrens‘ in § 128 Abs 5 | 1. August 2018; gleichlautende Sätze (§§ 120 Abs 3, 126 Abs 2 Satz 2, 128 Abs 5 im Übrigen, 135 Abs 2 Satz 2, 137 Abs 2 Satz 2 bis 4) werden schon ab 1. Juli 2018 gerechnet | § 207o |
 | § 118 Abs 4, § 120a Satz 5, § 121 Abs 6, § 131 Abs 4 Satz 2 | 14. Juli 2023 | § 207q |
 | §§ 131a bis 131g (auch §§ 131b und 131e, seither nur Bezeichnungen und Zitate geändert) | 1. November 2013, auch ältere Entscheidungen und anhängige Verfahren | § 207j |
 | § 131b Abs 4 (heutiger Wortlaut) | 1. September 2022 | § 207p |
@@ -56,7 +57,7 @@ Befunde (nur gemeldet, nicht in CORRECTIONS.md): § 131c Abs 1 verweist für Ma�
 | §§ 134 bis 138 | Rechnungszeiträume, die nach dem 31. Dezember 2004 beginnen | § 204 Abs 7 (`anwendbar134`) |
 | § 130 (Sachwalter) | Berichtsfrist nach § 204 Abs 8 | `bericht204Abs8` |
 
-Vorfassungen wurden je Absatz über die NOR-Nummern verglichen. Vor dem 1. Juli 2018 (‚Sachwalter‘) liefern die Funktionen ‚none‘. Seit 2005 unverändert und entsprechend weiter zurück gerechnet sind § 133 Abs 4, § 134, § 136 Abs 2 und 3, § 137 Abs 1, § 139 Abs 2, § 140 Abs 2 und 3 und § 142.
+Vorfassungen wurden je Absatz über die NOR-Nummern verglichen. Vor dem 1. Juli 2018 (‚Sachwalter‘) liefern die Funktionen ‚none‘. Seit 2005 unverändert und entsprechend weiter zurück gerechnet sind § 133 Abs 4, § 134, § 136 Abs 2 und 3, § 137 Abs 1, § 139 Abs 2, § 140 Abs 2 und 3, § 142 und § 137 Abs 2 Satz 5. `Geltung.stand` entscheidet je Absatz und kann deshalb für einzelne Sätze ‚fruehereFassung‘ geben, obwohl die Funktion schon rechnet.
 
 ## Schnittstellen zu anderen Paketen
 
@@ -109,7 +110,7 @@ Justiz: alle Rechtssätze zu §§ 116a bis 142 geholt und gesichtet (je Bestimmu
 
 `Geltung` (`--def bericht204Abs8`): 13 gültig, 11 getötet, 2 gleichwertig (Beginn 2. Juli 2007 führt zum selben Ende; Karfreitag trifft den 1. Jänner nicht).
 
-Ein Fund aus dem Lauf ist behoben: `eintragungAenderung` prüft jetzt auch für die Bestellung den Tag vor dem 1. August 2018.
+Ein Fund aus dem Lauf war behoben worden (`eintragungAenderung`, Stichtag bei der Bestellung); nach dem zweiten Review gilt dort der 1. Juli 2018 (siehe dessen Erledigung mit neuer Messung der geänderten Definitionen).
 
 `ausstr_genehmigungsvorbehalt129`, `geheimhaltungVerpflichten` und alle übrigen Sätze der geänderten Module haben jetzt brechende Mutanten, außer `ausstr_streitweg137` (zeigt, dass der Parameter `_bestaetigt` ohne Einfluss ist; den Wert selbst hält `ausstr_schluss138`) und `ausstr_kosten_abaenderung139` (konstante Antworten, für die das Werkzeug keine Mutationsart hat). Ohne eigenen Killer bleiben `zuLaden121`, `eindruck131`, `videoNach131` und `geheimhaltungsbeschlussAnfechtbar`: ihre überlebenden Mutanten sind die gleichwertigen Index-Mutanten oben, ihre Werte stehen in Sätzen. `ErwachsenenschutzVerfahrensrechte` ist unverändert und nicht neu gemessen; `ausstr_handlung_unabhaengig_von_faehigkeit` zeigt die Unabhängigkeit von der Verfahrensfähigkeit, `ausstr_erstertag116a` prüft nur die Datumsgrenze.
 
