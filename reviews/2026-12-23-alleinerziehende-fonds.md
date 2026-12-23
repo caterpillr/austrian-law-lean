@@ -81,3 +81,10 @@ Fragen allein aus dem Gesetzestext und eine Gegenlesung an den Materialien. Date
 
 Blinde Nachrechnung: neun von zehn Antworten wie im Modell. Abweichung: Kind von 18 ohne Obsorge allein aus dem Text
 ‚offen‘; das Modell antwortet `ja` mit den Sätzen 1 und 2 des § 2 Z 2 und den ErläutRV.
+
+## Schlussdurchsicht (23. 12. 2026)
+
+| Klasse | Fund | Erledigung |
+|---|---|---|
+| 2 | `kindGilt` ließ bei Volljährigen außer Acht, dass die Kindeseigenschaft nach § 2 Z 2 Satz 2 nur „fort“ besteht, also bis zur Volljährigkeit bestanden haben muss | Behoben: Eingabe `kindBisVolljaehrigkeit`, Satz `volljaehrig_nur_fortbestand`, Beispiel, Befund und Frage angepasst |
+| 2 | Doc-Kommentare von `unterhaltGeleistet` und `uvgGeleistet` beschrieben das Gegenteil des Feldnamens | Behoben |

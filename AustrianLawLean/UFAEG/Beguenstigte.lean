@@ -29,9 +29,11 @@ nichts verzeichnet ist.
 
 ## Befunde
 
-* **Volljährige Kinder brauchen keine Obsorge** (`kindGilt`, `volljaehrig_ohne_obsorge`): § 2 Z 2 Satz 1 verlangt die
+* **Volljährige Kinder brauchen keine aufrechte Obsorge** (`kindGilt`, `volljaehrig_ohne_obsorge`): § 2 Z 2 Satz 1 verlangt die
   Zuständigkeit für Obsorge oder Pflege und Erziehung bei den minderjährigen Kindern; nach dem 18. Lebensjahr besteht
-  die Kindeseigenschaft unter den Bedingungen des Satz 2 fort. So auch die ErläutRV 503 BlgNR XXVIII. GP, ‚Zu § 2‘.
+  die Kindeseigenschaft unter den Bedingungen des Satz 2 fort. „Fort“ setzt voraus, dass sie bis dahin bestand
+  (`volljaehrig_nur_fortbestand`, Eingabe `kindBisVolljaehrigkeit`). Auch die ErläutRV 503 BlgNR XXVIII. GP, ‚Zu § 2‘,
+  nennen die Obsorge nur bei den Kindern unter 18 Jahren.
 * **Waisen ohne Wartezeit** (`waise_ohne_pension_ja`): § 4 Abs 2 Z 2 ist eine eigene Alternative neben Z 1; liegt sie
   vor und wird weder Unterhalt noch Unterhaltsvorschuss geleistet, bleiben die Leistungen aus, ohne dass
   Aussichtslosigkeit oder Unzumutbarkeit geprüft werden. Wird an die Waise geleistet, ist das Ergebnis `offen`
@@ -140,6 +142,10 @@ structure Kind where
   /-- § 2 Z 2 Satz 1: die alleinerziehende Person ist für Obsorge bzw. Pflege und Erziehung zuständig. Gelesen wird
       das Feld nur bei Minderjährigen. -/
   obsorgeBeiDerPerson : Bool
+  /-- § 2 Z 2 Satz 2 („besteht nach der Vollendung des 18. Lebensjahres fort“): Bis zur Volljährigkeit war es ein Kind
+      nach Satz 1, die Person war also für Obsorge bzw. Pflege und Erziehung zuständig. Gelesen wird das Feld nur bei
+      Volljährigen. -/
+  kindBisVolljaehrigkeit : Bool
   /-- § 2 Z 2 zweiter Satz: zielstrebig verfolgte Schul- oder Berufsausbildung zur Erstausbildung. -/
   erstausbildung : Bool
   /-- § 2 Z 2 zweiter Satz: wegen einer Behinderung nachweislich (§ 8 Abs 6 FLAG oder gleichwertig) voraussichtlich
@@ -154,14 +160,15 @@ structure Kind where
   untergebracht : Bool
 
 /-- Kindeseigenschaft nach § 2 Z 2 am Stichtag: Kind, Wahlkind oder Enkelkind; minderjährig mit Obsorge bei der Person,
-    oder volljährig in Erstausbildung bis zur Vollendung des 19. Lebensjahres, oder volljährig und behindert
-    (Eintritt nach § 2 Z 2, Feld `behinderungFruehOderBerufsausbildung`).
+    oder volljährig, bis zur Volljährigkeit schon Kind nach Satz 1 („besteht … fort“) und entweder in Erstausbildung bis
+    zur Vollendung des 19. Lebensjahres oder behindert (Eintritt nach § 2 Z 2, Feld
+    `behinderungFruehOderBerufsausbildung`).
 -/
 def kindGilt (k : Kind) (stichtag : Datum) : Bool :=
   let alter := Datum.lebensalter k.geburt stichtag
   k.kindWahlkindOderEnkel &&
     ((decide (alter < 18) && k.obsorgeBeiDerPerson) ||
-      (decide (18 ≤ alter) &&
+      (decide (18 ≤ alter) && k.kindBisVolljaehrigkeit &&
         ((k.erstausbildung && decide (alter < 19)) ||
           (k.behinderungNachgewiesen && k.behinderungFruehOderBerufsausbildung))))
 
@@ -195,9 +202,9 @@ structure Fall where
       (Sozialentschädigungsgesetze oder andere Rechtsgrundlagen) oder einer entsprechenden ausländischen Leistung.
       Dann kann keine Zuwendung gewährt werden. -/
   waisenleistungBezogen : Bool
-  /-- § 4 Abs 2 Z 1: für das Kind wird kein Unterhalt (§ 231 ABGB) geleistet. -/
+  /-- § 4 Abs 2 Z 1: `true`, wenn für das Kind Unterhalt (§ 231 ABGB) geleistet wird; Z 1 verlangt `false`. -/
   unterhaltGeleistet : Bool
-  /-- § 4 Abs 2 Z 1: für das Kind wird kein Unterhaltsvorschuss (UVG) geleistet. -/
+  /-- § 4 Abs 2 Z 1: `true`, wenn für das Kind Unterhaltsvorschuss (UVG) geleistet wird; Z 1 verlangt `false`. -/
   uvgGeleistet : Bool
   /-- § 2 Z 3, erster „jedenfalls“-Fall: Schuldnerin bzw. Schuldner nachweislich nicht leistungsfähig oder nicht greifbar. -/
   schuldnerNichtLeistungsfaehigOderNichtGreifbar : Bool
@@ -254,6 +261,7 @@ def musterKind19 : Kind :=
   { geburt := ⟨2007, 12, 24⟩
     kindWahlkindOderEnkel := true
     obsorgeBeiDerPerson := false
+    kindBisVolljaehrigkeit := true
     erstausbildung := true
     behinderungNachgewiesen := false
     behinderungFruehOderBerufsausbildung := false
@@ -278,11 +286,19 @@ theorem waise_ohne_pension_ja (f : Fall) (stichtag : Datum) (h : f.waiseWartezei
   rw [hv, h, hu]
   simp
 
-/-- § 2 Z 2: Bei Volljährigen kommt es auf die Obsorge nicht an. -/
+/-- § 2 Z 2: Bei Volljährigen kommt es auf eine Obsorge am Stichtag nicht an (wohl aber darauf, dass die
+    Kindeseigenschaft bis zur Volljährigkeit bestand: `volljaehrig_nur_fortbestand`). -/
 theorem volljaehrig_ohne_obsorge (k : Kind) (stichtag : Datum) (h : 18 ≤ Datum.lebensalter k.geburt stichtag) :
     kindGilt { k with obsorgeBeiDerPerson := false } stichtag = kindGilt k stichtag := by
   have h' : ¬ Datum.lebensalter k.geburt stichtag < 18 := by omega
   simp [kindGilt, h']
+
+/-- § 2 Z 2 Satz 2: Bei Volljährigen besteht die Kindeseigenschaft nur „fort“; wer bis zur Volljährigkeit nicht Kind nach
+    Satz 1 war, wird es danach nicht, auch nicht bei Ausbildung oder Behinderung. -/
+theorem volljaehrig_nur_fortbestand (k : Kind) (stichtag : Datum) (h : 18 ≤ Datum.lebensalter k.geburt stichtag)
+    (hf : k.kindBisVolljaehrigkeit = false) : kindGilt k stichtag = false := by
+  have h' : ¬ Datum.lebensalter k.geburt stichtag < 18 := by omega
+  simp [kindGilt, h', hf]
 
 /-- § 23: Vor dem 1. Juli 2026 gibt es keine Zuwendung. -/
 theorem vor_inkrafttreten_nein (f : Fall) (stichtag : Datum) (h : Datum.lt stichtag inKraft) :
@@ -336,6 +352,7 @@ def musterKind2015 : Kind :=
   { geburt := ⟨2015, 3, 1⟩
     kindWahlkindOderEnkel := true
     obsorgeBeiDerPerson := true
+    kindBisVolljaehrigkeit := true
     erstausbildung := false
     behinderungNachgewiesen := false
     behinderungFruehOderBerufsausbildung := false
@@ -445,6 +462,10 @@ example :
 
 /-- Beispiel: 18 Jahre, Erstausbildung, keine Obsorge. -/
 example : kindGilt musterKind19 ⟨2026, 12, 23⟩ = true := by decide
+
+/-- Beispiel: Dasselbe Kind, das bis zur Volljährigkeit nicht in der Obsorge der Person stand, zählt nicht. -/
+example : kindGilt { musterKind19 with kindBisVolljaehrigkeit := false } ⟨2026, 12, 23⟩ = false :=
+  volljaehrig_nur_fortbestand _ _ (by decide) rfl
 
 /-- Beispiel: Ein Minderjähriger ohne Obsorge bei der Person ist kein Kind im Sinn des § 2 Z 2. -/
 example : kindGilt { musterKind2015 with obsorgeBeiDerPerson := false } musterStichtag = false := by decide

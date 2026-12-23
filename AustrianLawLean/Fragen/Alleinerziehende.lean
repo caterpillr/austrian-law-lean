@@ -33,8 +33,9 @@ theorem frage_unterhalt_geleistet :
 
 open AustrianLawLean.UFAEG.Beguenstigte in
 /-- **Frage:** Meine Tochter ist 18 und in ihrer ersten Berufsausbildung; die Obsorge ist mit der Volljährigkeit
-    weggefallen. Zählt sie noch als Kind im Sinn des Gesetzes?
-    **Antwort:** Ja, bis zur Vollendung des 19. Lebensjahres; die Obsorge verlangt § 2 Z 2 nur für Minderjährige. -/
+    weggefallen, bis dahin hatte ich sie. Zählt sie noch als Kind im Sinn des Gesetzes?
+    **Antwort:** Ja, bis zur Vollendung des 19. Lebensjahres; die Obsorge verlangt § 2 Z 2 nur für Minderjährige, danach
+    besteht die Kindeseigenschaft fort. -/
 theorem frage_tochter_18 : kindGilt musterKind19 ⟨2026, 12, 23⟩ = true := by decide
 
 open AustrianLawLean.UFAEG.Zuwendung in
