@@ -167,3 +167,238 @@ Klasse 1: 14 · Klasse 2: 7 · Klasse 3: 4 · Klasse 4: 5 (zusammen 30).
 28. K4 `erneuerungAnhaengig128` liefert keine Eingabe
 29. K4 Docstring § 127 Abs 1 Vorsorgevollmacht
 30. K4 Frage zum Ende: Beschlussdatum nennen
+
+## Erledigung
+
+Stand 23. Dezember 2026. Alle 30 Befunde wurden am Wortlaut und, wo genannt, an der Entscheidung nachgeprüft. Alle tragen; bei 8 wurde dafür zusätzlich § 246 Abs 1 Z 6 ABGB in der Fassung vom 10. Jänner 2024 (`NOR40193052`) gelesen, bei 11 die Fassungen der §§ 131b und 131e vom 15. Jänner 2014 und 15. Juli 2018.
+
+| Befund | Erledigung |
+| --- | --- |
+| 1 | `einstellungBeschluss122`: Z 2 ist die Anregung durch Gericht oder Behörde. |
+| 2 | `Beschlussinhalt123`: Z 1 bis 5 nach dem Wortlaut, ohne Genehmigungsvorbehalt; beim einstweiligen Vertreter ohne Z 4 und 5. |
+| 3 | `begruendungUndDarstellung` gestrichen; `ausspruchVoraussetzungen123` (Abs 2 Satz 2), `begruendungErfuellt123` (Abs 3), Abs 2 Satz 1 als nicht modelliert. |
+| 4 | `videoVerhandlung` nur noch mit den drei Voraussetzungen des Gesetzes. |
+| 5 | Neu `gutachtenInVideotagsatzung120a` (§ 31 Abs 6: Erörterung des Gutachtens begreifen). |
+| 6 | `verlesen121` gestrichen, Schlüssel des § 121 berichtigt. |
+| 7 | ‚untunlich‘ ergänzt. |
+| 8 | Neu `hoechstfristBeimBeschluss123` (drei Jahre vor, fünf ab 1. 7. 2025); `hoechstfrist` im ABGB-Modul beantwortet weiter das Ende bestehender Vertretungen, der Doc-Kommentar sagt das. Ein Ende am freien letzten Tag folgend ist ‚offen‘. |
+| 9 | `bestaetigungAntrag` ohne Bedingungen. |
+| 10 | `rechtsbeistandDurchVertreter` bei der Übertragung ‚besteht‘, außer das Gericht bestellt einen anderen; neu `andererRechtsbeistandBestellbar128` (Satz 3). |
+| 11 | `anerkannt131b` und `vollstreckbarErklaeren131e` ab 1. November 2013. |
+| 12 | `einleitung131` und `kostenteilung131` ab 1. Juli 2018. |
+| 13 | `rechnungPflicht135` verlangt das Ergebnis von `ueberwachungPflicht`; die Frage nennt die Bedingung zuerst und hat ein Beispiel mit kleinem Vermögen. |
+| 14 | `auskunftErteilen`: nach dem Tod nur Erben und erbantrittserklärte Personen; je ein Beispiel. |
+| 15 | `kenntnisGeben127` rechnet § 127 Abs 4 (Abgabestelle, Äußerungsunfähigkeit). |
+| 16 | Jede genannte Stelle gerechnet (`uebernahmeAuffordern138`, `hinweisEinziehung138`, `anmerkungLoeschen138`, `vortragPflicht121`, `beweisaufnahme121`, `beiziehungTraeger121`, `geheimhaltungsinteresseWahren`, `verstaendigungPflicht`, `festsetzungFreieUeberzeugung137`, `sinngemaess131f`, `abschlussHinweis`, `eintragungVorbehaltRegister126`). Bei der Funktion-für-Funktion-Lesung außerdem: §§ 121 Abs 2, 131 Abs 2 Satz 2 (Verständigung getrennt), 131c Abs 5 Satz 2 (`fristsetzung131c`), 132 Abs 2 (Wechsel der Anlageform), 140 Abs 3 (Kenntnis nur durch das Verfahren). |
+| 17 | `rechtsbeistand119` auch bei einstweiliger Bestellung vor der Erstanhörung. |
+| 18 | `sachverstaendigeAnzahl131` gibt bei der Wohnortänderung ‚nichtGeregelt‘ statt 0. |
+| 19 | Abklärung bei der Übertragung ‚ausgeschlossen‘. |
+| 20 | Antrag auf Sachverständigen oder Verhandlung bei Erneuerung und wichtiger Erweiterung: ‚offen‘ als Lesart (Reichweite des Verweises in § 128 Abs 1). |
+| 21 | `bericht204Abs8` rechnet mit dem Fristbaustein: 2. Jänner 2008. |
+| 22 | `abklaerungPflicht207m` und `abklaerung207m_ermessen` gestrichen, § 207m Abs 3 Satz 2 als nicht modelliert vermerkt. |
+| 23 | Siehe Mutation. |
+| 24 | Je Funktion Beispiele je gesetzlicher Alternative, aus dem Wortlaut. |
+| 25 | `bestellungWirktAm` gestrichen; `bestellungWirksam117` mit Geltungsbeginn. |
+| 26 | Spannung zu § 120 Abs 2 neu nach 5 Ob 224/21h Rz 3.4.4; ‚offen‘ nur nach Abklärung. |
+| 27 | Vermerk zu § 199 Abs 2 berichtigt. |
+| 28 | Docstring und Paketbericht berichtigt: `erneuerungAnhaengig128` gibt eine `Wertung`, die nicht in das `Bool`-Feld passt. |
+| 29 | Docstring § 127 Abs 1: nur die Erwachsenenvertreter-Verfügung. |
+| 30 | Frage nennt den Tag im Beschluss (OGH 6 Ob 198/25y). |
+
+### Funktion für Funktion gegen den Wortlaut
+
+| Funktion | Stelle | Tragende Worte | Stand |
+| --- | --- | --- | --- |
+| `verfahrenshandlung116a` | § 116a Abs 1 | „Die betroffene Person kann in Erwachsenenschutzverfahren unabhängig von ihrer Verfahrensfähigkeit“ | passt |
+| `alleAntraegeZuBeruecksichtigen` | § 116a Abs 1 Satz 2 | „Stimmen ihre Anträge nicht mit jenen ihres Vertreters überein, so sind bei der Entscheidung alle“ | passt |
+| `beideRekurseZuPruefen` | § 116a Abs 1 | „alle Anträge inhaltlich zu berücksichtigen“ | passt |
+| `eigenesRechtsmittelNebenVertreter` | § 116a Abs 1 | „unabhängig von ihrer Verfahrensfähigkeit Verfahrenshandlungen vornehmen“ | passt |
+| `fertigungOghNoetig` | § 116a | ‚Fertigung‘, siehe Modul | passt |
+| `zustellungenAnBetroffene` | § 116a Abs 2 | „Der betroffenen Person sind sämtliche Beschlüsse zuzustellen.“ | passt |
+| `eigenhaendigZuzustellen` | § 116a Abs 2 | „Die Zustellung des Beschlusses über die Bestellung eines Erwachsenenvertreters hat zu eigenen“ | passt |
+| `erlaeuterungDurchRechtsbeistand` | § 116a Abs 3 | „der Rechtsbeistand im Verfahren hat ihr dessen Inhalt in geeigneter Weise zu erläutern“ | passt |
+| `zustellungWirksam116a` | § 116a Abs 3 | „Kann die betroffene Person den Zustellvorgang oder den Inhalt der Entscheidung auch nicht annähernd“ | passt |
+| `mindestinhaltGenuegt` | § 116a Abs 4 | „Will die betroffene Person Beschlüsse anfechten, so genügt es, dass aus dem Schriftstück deutlich“ | passt |
+| `einleitung117` | § 117 Abs 1 | „wenn sie selbst die Bestellung beantragt oder von Amts wegen“ | passt |
+| `fruehesteEinleitung` | § 117 Abs 2 | „frühestens drei Monate vor Erreichen der Volljährigkeit“ | passt |
+| `einleitungWegenAlters` | § 117 Abs 2 | „frühestens drei Monate vor Erreichen der Volljährigkeit“ | passt |
+| `bestellungWirksam117` | § 117 Abs 2 | „wird nicht vor Eintritt der Volljährigkeit wirksam“ | geändert |
+| `clearingPflicht` | § 117a Abs 1 Satz 1 | „konkrete und begründete Anhaltspunkte“ | passt |
+| `beilagenVollstaendig117a` | § 117a Abs 1 Satz 2 | „dem Auftrag beizulegen“ | geändert |
+| `verstaendigungVonBefassung` | § 117a Abs 2 | „unverzüglich von der Befassung“ | passt |
+| `erstanhoerungVollstaendig` | § 118 Abs 1 | „einen persönlichen Eindruck“ | passt |
+| `erstanhoerungNachZustaendigkeitswechsel` | § 118 Abs 1 (RS0131332) | „Setzt das Gericht das Verfahren fort“ | passt |
+| `massnahme118` | § 118 Abs 2 | „unmöglich, untunlich oder ihrem Wohl abträglich“ | passt |
+| `rechtshilfe118` | § 118 Abs 3 | „so kann die Erstanhörung im Weg der Rechtshilfe erfolgen“ | passt |
+| `videoErstanhoerung` | § 118 Abs 4 | „die Gefährdung nicht anders abgewendet werden kann“ | passt |
+| `rechtsbeistand119` | § 119 Satz 1 und 2 | „Hat sie keinen geeigneten gesetzlichen oder selbstgewählten Vertreter“ | geändert |
+| `rechtsbeistandSofortWirksam` | § 119 Satz 2 | „mit sofortiger Wirksamkeit“ | passt |
+| `rechtsbeistandEntheben` | § 119 Satz 3 | „sobald die betroffene Person einen anderen geeigneten Vertreter gewählt und dem Gericht bekannt gegeben hat“ | passt |
+| `einstweiligBestellen` | § 120 Abs 1 | „Erfordert es das Wohl der betroffenen Person“ | passt |
+| `einstweiligSofortWirksam` | § 120 Abs 1 | „mit sofortiger Wirksamkeit“ | passt |
+| `einstweiligBesteht` | § 120 Abs 1 | „längstens für die Dauer des Verfahrens“ | passt |
+| `einstweiligVorAbklaerung` | § 120 Abs 2 Satz 1 | „erheblicher und unwiederbringlicher Nachteil“ | geändert |
+| `nachholenPflicht` | § 120 Abs 2 Satz 2 | „unverzüglich nachzuholen“ | passt |
+| `einstweiligNebenBestehendemVertreter` | § 120 Abs 3 Satz 1 | „auch für denselben Wirkungsbereich“ | geändert |
+| `einstweiligRegelnGerichtlich` | § 120 Abs 3 Satz 2 | „die Regelungen über die gerichtliche Erwachsenenvertretung“ | geändert |
+| `einstweiligEinzutragen` | § 120 Abs 3 Satz 3 | „im Österreichischen Zentralen Vertretungsverzeichnis einzutragen“ | geändert |
+| `sachverstaendigerBeiziehen` | § 120a Satz 1 | „Das Gericht hat einen Sachverständigen zu bestellen, wenn es dies für erforderlich hält oder die“ | passt |
+| `gutachtenOrdnungsgemaess` | § 120a Satz 2 bis 4 | „Der Sachverständige hat ein schriftliches Gutachten zu erstatten.“ | passt |
+| `gutachtenInVideotagsatzung120a` | § 120a Satz 5 | „die Erörterung des Gutachtens“ | geändert |
+| `verhandlungDurchfuehren` | § 121 Abs 1 | „Über die Bestellung eines gerichtlichen Erwachsenenvertreters hat das Gericht mündlich zu“ | geändert |
+| `zuLaden121` | § 121 Abs 2 | „Zur mündlichen Verhandlung sind die betroffene Person, ihr Rechtsbeistand (§ 119), ihr“ | geändert |
+| `amAufenthaltsort121` | § 121 Abs 3 Satz 1 | „untunlich“ | geändert |
+| `ohnePersonVerhandeln` | § 121 Abs 3 Satz 2 | „Gelingt dies nicht oder gefährdet die Teilnahme an der Verhandlung das Wohl der betroffenen Person“ | geändert |
+| `beweisaufnahme121` | § 121 Abs 4 Satz 1 | „Bei der mündlichen Verhandlung sind die für die Feststellung des Sachverhalts erforderlichen“ | geändert |
+| `vortragPflicht121` | § 121 Abs 4 Satz 2 | „Wenn dies die betroffene Person beantragt oder das Gericht für erforderlich hält, haben ein“ | geändert |
+| `beiziehungTraeger121` | § 121 Abs 4 Satz 3 | „Bei entsprechenden Hinweisen kann auch ein informierter Mitarbeiter des Trägers der Sozial- oder“ | geändert |
+| `informationNichtRechtskundiger` | § 121 Abs 5 | „Sofern eine rechtsunkundige Person zum gerichtlichen Erwachsenenvertreter bestellt werden soll, ist“ | passt |
+| `videoVerhandlung` | § 121 Abs 6 | „Das Gericht kann die mündliche Verhandlung unter Verwendung geeigneter technischer“ | geändert |
+| `einstellungOderBestellung` | § 122 Abs 1 | „Gelangt das Gericht zum Ergebnis, dass ein gerichtlicher Erwachsenenvertreter nicht zu bestellen“ | geändert |
+| `einstellungBeschluss122` | § 122 Abs 2 | „angeregt hat“ | geändert |
+| `mitteilungEinstellung` | § 122 Abs 4 | „Gerichte oder Behörden, die die Einleitung des Verfahrens angeregt haben, sowie der“ | geändert |
+| `beschlussVollstaendig123` | § 123 Abs 1 | „die Bezeichnung der Person des Erwachsenenvertreters“ | geändert |
+| `hoechstfristBeimBeschluss123` | § 246 Abs 1 Z 6 ABGB | „mit dem Ablauf von fünf Jahren nach Beschlussfassung erster Instanz über die Bestellung“ | geändert |
+| `befristungZulaessig123` | § 123 Abs 1 Z 4 | „den konkreten Zeitpunkt, in dem die Erwachsenenvertretung endet, wenn nicht zuvor ein“ | geändert |
+| `befristungAnfechtbar` | § 123 Abs 1 Z 4 (RS0143703) | Rechtssatz, kein Gesetzeswort | passt |
+| `ausspruchVoraussetzungen123` | § 123 Abs 2 Satz 2 | „Gegebenenfalls kann es auch aussprechen, dass für nicht von der gerichtlichen Erwachsenenvertretung“ | geändert |
+| `begruendungErfuellt123` | § 123 Abs 3 | „Der Beschluss über die Bestellung eines gerichtlichen Erwachsenenvertreters ist für die betroffene“ | geändert |
+| `kostenteilung124` | § 124 | „Bei Bestellung eines gerichtlichen Erwachsenenvertreters sind die dem Bund erwachsenen Kosten der“ | passt |
+| `vorlaeufigeWirksamkeit125` | § 125 | „Dem Beschluss, mit dem der gerichtliche Erwachsenenvertreter bestellt wird (§ 123 Abs. 1), kann“ | passt |
+| `verstaendigen126` | § 126 Abs 1 Satz 1 | „Von der Bestellung des gerichtlichen Erwachsenenvertreters sind auf geeignete Weise diejenigen“ | geändert |
+| `verstaendigenBeendeterVertreter126` | § 126 Abs 1 Satz 2 | „Von der Beendigung einer Vorsorgevollmacht oder einer gesetzlichen oder gewählten“ | geändert |
+| `eintragungVorbehaltRegister126` | § 126 Abs 2 Satz 1 | „Das Gericht hat zu veranlassen, dass die Anordnung eines Genehmigungsvorbehalts in die öffentlichen“ | geändert |
+| `eintragungZvv126` | § 126 Abs 2 Satz 2 | „Darüber hinaus hat es die Bestellung des gerichtlichen Erwachsenenvertreters im Österreichischen“ | geändert |
+| `angehoerigerIm127` | § 127 Abs 1 | „die Eltern und volljährigen Kinder der betroffenen Person sowie die in einer Erwachsenenvertreter-Verfügung bezeichnete Person“ | geändert |
+| `kenntnisGeben127` | § 127 Abs 1 und 4 | „von einer Verständigung desselben abzusehen“ | geändert |
+| `anhoeren127` | § 127 Abs 2 | „Ergibt sich unter solchen Angehörigen im Rahmen der Abklärung durch den Erwachsenenschutzverein“ | geändert |
+| `rekursAngehoerige127` | § 127 Abs 3 | „Einem Angehörigen im Sinn des Abs. 1, dessen Verständigung die betroffene Person nicht abgelehnt“ | passt |
+| `bestellungsregelnSinngemaess` | § 128 Abs 1 Satz 1 | „sind auch auf das Verfahren über die Erweiterung“ | passt |
+| `kosten128` | § 128 Abs 1 Satz 2 | „hat stets der Bund die Kosten endgültig zu tragen“ | passt |
+| `gilt125Bei128` | § 128 Abs 1 Satz 3 | „gilt nur für den Beschluss über die Erweiterung“ | geändert |
+| `einleitungAufAntragDesVertreters` | § 128 Abs 2 Satz 1 | „auch auf Antrag des gerichtlichen Erwachsenenvertreters“ | passt |
+| `rechtsbeistandDurchVertreter` | § 128 Abs 2 Satz 2 | „kommen die Aufgaben des Rechtsbeistands“ | geändert |
+| `andererRechtsbeistandBestellbar128` | § 128 Abs 2 Satz 3 | „erforderlichenfalls“ | geändert |
+| `regime128` | §§ 207s, 207t | Stichtage der drei Fassungen | passt |
+| `schrittErforderlichIm` | § 128 Abs 3 | „ausgenommen im Verfahren über die Übertragung“ | geändert |
+| `schrittErforderlich128` | § 128 Abs 3 | „wenn es das für erforderlich hält“ | passt |
+| `informationBis` | § 128 Abs 4 Satz 1 | „zumindest ein halbes Jahr vor“ | passt |
+| `antragRechtzeitig128` | § 128 Abs 4 Satz 2 | „Wurde vor dem in § 123 Abs. 1 Z 4 genannten Zeitpunkt ein Antrag auf Erneuerung gestellt“ | passt |
+| `erneuerungAnhaengig128` | § 128 Abs 4 Satz 2 | „bis zur rechtskräftigen Entscheidung über die Erneuerung aufrecht“ | passt |
+| `bestaetigungAntrag` | § 128 Abs 4 Satz 3 | „Über das Einbringen des Antrags ist eine Bestätigung auszustellen.“ | geändert |
+| `beendigungFeststellen` | § 128 Abs 4 Satz 4 | „Unterbleibt eine Erneuerung“ | passt |
+| `eintragungAenderung` | § 128 Abs 5 | „Einleitung des Erneuerungsverfahrens“ | geändert |
+| `eindruck129` | § 129 Satz 1 | „nur dann“ | geändert |
+| `weitererSchritt129` | § 129 Satz 2 | „Wenn dies das Gericht für erforderlich hält“ | passt |
+| `vorbehaltVorAbklaerung129` | § 129 Satz 3 | „gelten sinngemäß“ | geändert |
+| `berichtBis` | § 130 Abs 1 | „binnen vier Wochen“ | passt |
+| `berichtAufAnordnung` | § 130 Abs 2 Satz 1 | „auch einen Auftrag“ | passt |
+| `berichtEinschraenkbar` | § 130 Abs 2 Satz 2 | „kein Nachteil für die vertretene Person zu besorgen ist“ | passt |
+| `auskunftVertretung` | § 130 Abs 3 | „ein rechtliches Interesse glaubhaft macht“ | passt |
+| `vereinAlsRechtsbeistand` | § 131 Abs 1 und 3 | „soweit er nicht bereits Erwachsenenvertreter“ | geändert |
+| `sachverstaendigeAnzahl131` | § 131 Abs 1 und 3 | „zwei voneinander unabhängige Sachverständige“ | geändert |
+| `eindruck131` | § 131 Abs 2 Satz 1 | „einen persönlichen Eindruck“ | passt |
+| `abklaerung131` | § 131 Abs 2 Satz 1 | „zu erkennen gibt, dass sie ihren Wohnort nicht ändern will“ | passt |
+| `verstaendigungGericht131` | § 131 Abs 2 Satz 2 | „so ist das Gericht zu verständigen“ | geändert |
+| `ergaenzendeAbklaerung131` | § 131 Abs 2 Satz 2 | „mit dessen Einvernehmen“ | geändert |
+| `eindruckInErstanhoerung131` | § 131 Abs 2 Satz 3 | „im Rahmen der Erstanhörung“ | passt |
+| `fortsetzungNachBehandlung` | § 131 Abs 1 Schlussteil Satz 3 | „zwischenzeitig beendet“ | passt |
+| `videoNach131` | § 131 Abs 4 Satz 2 | „nach § 118 Abs. 4, § 120a und § 121 Abs. 6“ | geändert |
+| `einleitung131` | § 131 Abs 4 Satz 1 | „sowie von Amts wegen“ | geändert |
+| `kostenteilung131` | § 131 Abs 4 Satz 3 und 4 | „hat der Bund die Kosten endgültig zu tragen“ | geändert |
+| `genannterGegenstand` | § 131a Z 1 | „insbesondere über“ | passt |
+| `art131a` | § 131a | „nicht Vertragsstaat“ | passt |
+| `grundZurVerweigerung131b` | § 131b Abs 4 | „Die Anerkennung der Entscheidung zum Schutz eines Erwachsenen (§ 131a Z 1) ist zu verweigern, wenn“ | passt |
+| `anerkannt131b` | § 131b Abs 1 und 2 | „wenn kein Grund zur Verweigerung der Anerkennung vorliegt“ | geändert |
+| `vorfrage131b` | § 131b Abs 3 | „als Vorfrage“ | passt |
+| `antragsbefugt131c` | § 131c Abs 1 | „wer ein rechtliches Interesse daran hat“ | passt |
+| `beilagenVollstaendig131c` | § 131c Abs 2 | „Dem Antrag sind eine Ausfertigung der Entscheidung, ein Nachweis ihrer Rechtskraft oder vorläufigen“ | passt |
+| `rekursmonate131c` | § 131c Abs 3 | „Richtet sich ein Rekurs gegen eine Entscheidung erster Instanz, so beträgt die Frist für Rekurs und“ | passt |
+| `eigenfrist131c` | § 131c Abs 3 | „zwei Monate“ | passt |
+| `kostenersatz131c` | § 131c Abs 4 | „Ein Kostenersatz findet nicht statt.“ | passt |
+| `unterbrechung131c` | § 131c Abs 5 Satz 1 | „auf Antrag einer Partei“ | passt |
+| `fristsetzung131c` | § 131c Abs 5 Satz 2 | „Erforderlichenfalls kann einer Partei eine Frist“ | geändert |
+| `pflichtAnwendbar131c` | § 131c Abs 6 | „Die Verständigungspflichten des § 126 Abs. 1 und 2 sowie des § 128 Abs. 1 sind in Verfahren über“ | passt |
+| `entsprechend131d` | § 131d | „entsprechend anzuwenden“ | passt |
+| `vollstreckung131e` | § 131e Abs 1 | „nur vollstreckt werden“ | passt |
+| `vollstreckbarErklaeren131e` | § 131e Abs 2 und 3 | „nach dem Recht des Ursprungsstaats vollstreckbar“ | geändert |
+| `beilagenVollstreckbarerklaerung` | § 131f Abs 1 | „ein Nachweis über die Vollstreckbarkeit“ | passt |
+| `sinngemaess131f` | § 131f Abs 2 | „§ 131c Abs. 3 bis 6 sinngemäß“ | geändert |
+| `zugleichEntscheiden131f` | § 131f Abs 3 | „soweit eine solche im Verfahren außer Streitsachen erfolgt“ | geändert |
+| `exekutionNachEo` | § 131g Abs 1 | „ausgeschlossen“ | passt |
+| `zwangsmittel131g` | § 131g Abs 2 Satz 1 | „angemessene Zwangsmittel nach § 79 Abs. 2“ | passt |
+| `unmittelbarerZwang131g` | § 131g Abs 2 Satz 2 | „die nicht das Recht auf persönliche Kontakte betreffen“ | passt |
+| `absehen131g` | § 131g Abs 3 | „nur absehen, wenn und solange“ | passt |
+| `entscheidungZulaessig132` | § 132 Abs 1 Satz 1 und 2 | „keine inhaltlich abweichende Fassung“ | passt |
+| `begruendungAusreichend132` | § 132 Abs 1 Satz 3 und 4 | „immer zu begründen“ | passt |
+| `bestaetigungAufUrkunde` | § 132 Abs 1 Satz 5 | „Auf Antrag“ | passt |
+| `sachverstaendiger132` | § 132 Abs 2 | „sowie des Erfordernisses eines Wechsels der Anlageform“ | geändert |
+| `wesentlichUeberGrenze` | § 133 Abs 2 | „15 000 Euro“ | passt |
+| `erforschungPflicht` | § 133 Abs 1 | „nennenswert“ | passt |
+| `ueberwachungPflicht` | § 133 Abs 1 bis 3 | „Unter diesen Voraussetzungen hat das Gericht auch die Verwaltungstätigkeit eines Kinder- und“ | passt |
+| `massnahme133` | § 133 Abs 4 | „insbesondere“ | passt |
+| `antrittsrechnungBis` | § 134 Satz 1 | „ersten vollen Jahres“ | passt |
+| `abstandLaufendeZulaessig` | § 134 Satz 1 | „höchstens drei Jahren“ | passt |
+| `auftragMitLetzterEntscheidung` | § 134 Satz 2 | „mit der Entscheidung über die letzte Rechnung“ | passt |
+| `rechnungPflicht135` | §§ 134, 135 Abs 1 und 2 | „Im Rahmen der Überwachung der Verwaltung des Vermögens“ | geändert |
+| `einschraenkungLaufende` | § 135 Abs 2 Satz 2 | „kann das Gericht einschränken“ | passt |
+| `sammelpflicht135` | § 135 Abs 3 | „Belege über die Verwaltung nennenswerten Vermögens zu sammeln“ | geändert |
+| `besondererAuftrag135` | § 135 Abs 4 | „Zur Abwehr einer Gefährdung des Wohles“ | passt |
+| `rechnungOrdnungsgemaess` | § 136 Abs 1 und 3, § 138 Abs 1 Satz 1 | „leicht nachvollziehbar“ | geändert |
+| `abschlussHinweis` | § 136 Abs 2 Satz 1 | „in der Rechnung darauf hinzuweisen“ | geändert |
+| `abschlussAnschliessen` | § 136 Abs 2 Satz 1 | „soweit bereits verfügbar“ | passt |
+| `belegeVorlegen` | § 136 Abs 2 Satz 2 | „nur auf Verlangen des Gerichtes“ | passt |
+| `rechnungsentscheidung` | § 137 Abs 1 Satz 1 und 2 | „so ist die Bestätigung zu versagen“ | passt |
+| `massnahmenNachRechnung` | § 137 Abs 1 Satz 3 | „nicht gesetzmäßig angelegt“ | passt |
+| `ueberAnspruecheEntscheiden` | § 137 Abs 2 Satz 1 | „über Anträge des gesetzlichen Vertreters“ | passt |
+| `entnahme137` | § 137 Abs 2 Satz 2 | „ohne Beeinträchtigung ihres notwendigen Unterhalts“ | passt |
+| `vermoegensbekenntnis137` | § 137 Abs 2 Satz 3 | „ein Vermögensbekenntnis“ | geändert |
+| `festsetzungFreieUeberzeugung137` | § 137 Abs 2 Satz 4 | „nach freier Überzeugung festzusetzen“ | geändert |
+| `vorschuss137` | § 137 Abs 2 Satz 5 | „soweit er bescheinigt“ | passt |
+| `streitwegBeschraenkt` | § 137 Abs 3 | „auf dem streitigen Rechtsweg“ | passt |
+| `schlussrechnungErlaeutern` | § 138 Abs 1 Satz 2 | „soweit dies erforderlich ist“ | geändert |
+| `uebergabeAuftrag` | § 138 Abs 2 | „erforderlichenfalls“ | passt |
+| `uebernahmeAuffordern138` | § 138 Abs 3 Satz 1 | „das sich in gerichtlicher Verwahrung befindet“ | geändert |
+| `hinweisEinziehung138` | § 138 Abs 3 Satz 2 | „über die Einziehung gerichtlicher Verwahrnisse“ | geändert |
+| `massnahmenAufheben` | § 138 Abs 3 Satz 3 | „sofern die zuvor vertretene Person nicht deren befristete Aufrechterhaltung“ | geändert |
+| `anmerkungLoeschen138` | § 138 Abs 3 Satz 4 | „gelöscht wird“ | geändert |
+| `zustellungAnVertretene` | § 139 Abs 1 Satz 1 | „sämtliche Beschlüsse zuzustellen“ | passt |
+| `sinngemaessesVerfahrensrecht` | § 139 Abs 1 Satz 2 | „ab Vollendung des 14. Lebensjahres“ | passt |
+| `kostenersatz139` | § 139 Abs 2 | „Kostenersatz“ | passt |
+| `abaenderung139` | § 139 Abs 2 | „Abänderungsverfahren finden nicht statt“ | passt |
+| `oeffentlichkeitHerstellbar` | § 140 Abs 1 Satz 1 und 2 | „wenn sich keine Partei dagegen ausspricht“ | passt |
+| `teilnahme140` | § 140 Abs 1 Satz 3 | „An den nichtöffentlichen Teilen des Beweisverfahrens können neben den im § 19 Abs. 5 genannten“ | passt |
+| `veroeffentlichung140` | § 140 Abs 2 | „ausschließlich durch das Verfahren“ | passt |
+| `geheimhaltungVerpflichten` | § 140 Abs 3 Satz 1 | „von denen sie ausschließlich durch das Verfahren Kenntnis erlangt haben“ | geändert |
+| `geheimhaltungsbeschlussAnfechtbar` | § 140 Abs 3 Satz 2 | „selbständig anfechtbar“ | passt |
+| `auskunftErteilen` | § 141 Abs 1 | „Nach dem Tod der vertretenen Person dürfen Erben und erbantrittserklärten Personen“ | geändert |
+| `amtshilfeZulaessig` | § 141 Abs 2 | „Im Rahmen der Amtshilfe darf das Gericht Auskünfte über Einkommens- und Vermögensverhältnisse der“ | passt |
+| `geheimhaltungsinteresseWahren` | § 141 Abs 2 Schlussteil Satz 1 | „haben das Geheimhaltungsinteresse“ | geändert |
+| `verstaendigungPflicht` | § 141 Abs 2 Schlussteil Satz 2 | „über die erteilten Auskünfte zu informieren“ | geändert |
+| `verstaendigungUnterbleiben` | § 141 Abs 2 Schlussteil Satz 3 | „solange unterbleiben“ | geändert |
+| `zustellungAnBevollmaechtigten` | § 142 | „nicht eindeutig beschränkt“ | passt |
+
+### § 207m Abs 1: Anhängigkeit (Hinweis aus dem Review von Paket 6)
+
+Alle Funktionen dieses Pakets nehmen den Tag der Verfahrenshandlung oder Entscheidung, keine den Tag, an dem das Verfahren anhängig wurde. Ein 2017 begonnenes, 2019 noch laufendes Verfahren bekommt damit für 2019 das neue Recht, wie § 207m Abs 1 es verlangt (`neuesRecht207m`); für Bestellungs- und Änderungsverfahren rechnet `fortsetzung207m` Abs 3 und 4. Nichts zu ändern.
+
+### Offen
+
+* `zitate_gate.py` meldet zwei Zitate in `FinStrG/Tatbestand.lean`. Die Datei ist gleich wie auf `main` und gehört nicht zu diesem Paket.
+* Kein Gate, kein Vollbau, kein Link-Check, keine Sichtprüfung.
+
+### Mutation
+
+`tools/mutiere.py`, `-j 1`, die acht geänderten Module: 910 gültige Mutanten, 601 getötet, 309 überlebt. Die Überlebenden:
+
+* 279 Index-Mutanten `nurGeltend p a`: auf einen Absatz mit demselben Geltungsbeginn, oder (bei `videoNach131` und `vorbehaltVorAbklaerung129`) vor eine innere Funktion mit eigenem, gleichem oder späterem Stichtag. Gleichwertig.
+* 18 vertauschte Argumente von `Wertung.und`/`oder` (kommutativ).
+* 8 in `fruehesteEinleitung` und `informationBis`: die Jahreszahl in `tageImMonat` für Monate, deren Länge nicht vom Schaltjahr abhängt (gleichwertig).
+* 4 Testdaten `v0`.
+* 1 `fassungAb 135 1` gegen den Nachbarabsatz (gleiches Datum).
+
+`Geltung` (`--def bericht204Abs8`): 13 gültig, 11 getötet, 2 gleichwertig (Beginn 2. Juli 2007 führt zum selben Ende; Karfreitag trifft den 1. Jänner nicht).
+
+Ein Fund aus dem Lauf ist behoben: `eintragungAenderung` prüft jetzt auch für die Bestellung den Tag vor dem 1. August 2018.
+
+Zu Befund 23: `ausstr_genehmigungsvorbehalt129`, `geheimhaltungVerpflichten` und alle übrigen Sätze der geänderten Module haben jetzt brechende Mutanten, außer `ausstr_streitweg137` (zeigt, dass der Parameter `_bestaetigt` ohne Einfluss ist; den Wert selbst hält `ausstr_schluss138`) und `ausstr_kosten_abaenderung139` (konstante Antworten, für die das Werkzeug keine Mutationsart hat). Ohne eigenen Killer bleiben `zuLaden121`, `eindruck131`, `videoNach131` und `geheimhaltungsbeschlussAnfechtbar`: ihre überlebenden Mutanten sind die gleichwertigen Index-Mutanten oben, ihre Werte stehen in Sätzen. `ErwachsenenschutzVerfahrensrechte` ist unverändert und nicht neu gemessen; `ausstr_handlung_unabhaengig_von_faehigkeit` zeigt die Unabhängigkeit von der Verfahrensfähigkeit, `ausstr_erstertag116a` prüft nur die Datumsgrenze.

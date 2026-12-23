@@ -8,8 +8,10 @@ import AustrianLawLean.AussStrG.Geltung
 # Gutachten, Verhandlung, Entscheidung und Beschwerde im Bestellungsverfahren (§§ 120a bis 127 AußStrG)
 
 Wann ein Sachverständiger beigezogen wird, wie die mündliche Verhandlung läuft, wie das Verfahren endet (Einstellung oder Bestellungsbeschluss), wer die Kosten trägt, wann die Bestellung wirkt, wer
-verständigt wird und was nahe Angehörige anfechten können. **Ab wann:** seit 1. Juli 2018 (§ 207m Abs 1), § 120a Satz 5 und § 121 Abs 6 (Videoverhandlung) seit 14. Juli 2023 (§ 207q), § 126 Abs 2
-seit 1. August 2018 (§ 207o); für frühere Tage ‚none‘. Die Höchstfrist der Vertretung steht in `ABGB.Erwachsenenschutz.hoechstfrist` (§ 246 ABGB); der Rekurs im Übrigen in `AussStrG.Rekurs`.
+verständigt wird und was nahe Angehörige anfechten können. **Ab wann:** seit 1. Juli 2018 (§ 207m Abs 1), § 120a Satz 5 und § 121 Abs 6 (Videoverhandlung) seit 14. Juli 2023 (§ 207q), § 126 Abs 2 Satz 1
+seit 1. August 2018 (§ 207o), § 126 Abs 2 Satz 2 seit 1. Juli 2018; für frühere Tage ‚none‘. Die Höchstfrist beim Beschluss rechnet `hoechstfristBeimBeschluss123` (§ 246 Abs 1 Z 6 ABGB in der am Beschlusstag geltenden Fassung; das Ende schon eingerichteter Vertretungen: `ABGB.Erwachsenenschutz.hoechstfrist`); der Rekurs im Übrigen in `AussStrG.Rekurs`.
+
+Die Höchstfrist: § 246 Abs 1 Z 6 ABGB, heute „mit dem Ablauf von fünf Jahren nach Beschlussfassung erster Instanz über die Bestellung“ (`NOR40279769` für das Übergangsrecht § 1503 Abs 27), am 10. Jänner 2024 „mit dem Ablauf von drei Jahren nach Beschlussfassung erster Instanz über die Bestellung“ (`NOR40193052`); so OGH 9 Ob 122/25v und 6 Ob 198/25y (Festsetzung »im Rahmen der anzuwendenden gesetzlichen Höchstfrist«).
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 120a (`NOR40254142`), § 121 (`NOR40254143`), § 122 (`NOR40192614`), § 123 (`NOR40192615`), § 124 (`NOR40192616`), § 125 (`NOR40192617`), § 126 (`NOR40204942`), § 127 (`NOR40192619`).
 
@@ -75,7 +77,7 @@ anderen Bestimmungen gleicher Nummer und früherer Rechtslage). VwGH nicht abgef
 * § 122, OGH **RS0130296** (`ECLI:AT:OGH0002:2015:RS0130296`, 6Ob157/15d; 1Ob104/17a; 2019-02-26): »Die Bestellung des Sachwalters wird erst mit Rechtskraft des Bestellungsbeschlusses wirksam. Das Verfahren kann daher bis zu diesem Zeitpunkt gem § 122 Abs 1 AußStrG eingestellt werden; erst danach läge eine „Beendigung“ iSd § 128 Abs 1 AußStrG vor.« Einordnung: im Modell berücksichtigt in `einstellungOderBestellung`: das Verfahren ist einzustellen, wenn die Voraussetzungen fehlen.
 * § 122, OGH **RS0130297** (`ECLI:AT:OGH0002:2015:RS0130297`, 6Ob157/15d; 7Ob62/16t; 2018-08-23): »Das Verfahren über die Bestellung eines Sachwalters ist in jeder Lage einzustellen, wenn das Gericht zu dem Ergebnis gelangt, dass ein Sachwalter nicht zu bestellen ist. Dabei besteht zum einen keine Verpflichtung des Gerichts, einen bestimmten Verfahrensabschnitt abzuwarten, zum anderen hat auch noch der Oberste Gerichtshof eine Einstellung auszusprechen, wenn er mit der erforderlichen Sicherheit zu dem Ergebnis gelangt, dass die Voraussetzungen für eine Sachwalterbestellung nicht vorliegen.« Einordnung: gelesen: die Einstellung wirkt mit Rechtskraft, danach ist eine Beendigung nach § 128 zu beschließen (Abgrenzung im Kopf von `ErwachsenenvertretungAenderung`).
 * § 122, OGH **RS0115849** (`ECLI:AT:OGH0002:2001:RS0115849`, 7Ob228/01g; 1Ob9/02h; 2009-01-28): »Dritte Personen, insbesondere auch nahe Verwandte des Betroffenen, sind zur Erhebung eines Rechtsmittels gegen den Beschluss auf Einstellung des Verfahrens zur Prüfung der Notwendigkeit der Bestellung eines Sachwalters (§ 243 AußStrG) nicht legitimiert (vergleiche hinsichtlich des nicht rechtswirksam bestellten Sachwalters RIS-Justiz RS0006603, im Gegensatz zum einstweiligen Sachwalter RIS-Justiz RS0008543).« Einordnung: im Modell berücksichtigt in `rekursAngehoerige127`: gegen die Einstellung kein Rechtsmittel Dritter.
-* § 123, OGH **RS0143716** (`ECLI:AT:OGH0002:2026:RS0143716`, 6Ob198/25y; 7Ob214/25h; 2026-05-27): »Aus der Höchstfrist der gerichtlichen Erwachsenenvertretung gemäß § 246 Abs 1 Z 6 ABGB folgt, dass der im Spruch eines gerichtlichen Beschlusses angegebene konkrete Zeitpunkt, in dem die gerichtliche Erwachsenenvertretung endet, kein bloß "deklarativer" Beschlussbestandteil sein kann. Vielmehr legt das Gericht damit konstitutiv die konkrete (weitere) Dauer der gerichtlichen Erwachsenenvertretung (im Rahmen der anzuwendenden gesetzlichen Höchstfrist) fest.« Einordnung: gelesen: die Befristung nach § 123 Abs 1 Z 4 bildet Zeitraum und Grenze ab und ist konstitutiv.
+* § 123, OGH **RS0143716** (`ECLI:AT:OGH0002:2026:RS0143716`, 6Ob198/25y; 7Ob214/25h; 2026-05-27): »Aus der Höchstfrist der gerichtlichen Erwachsenenvertretung gemäß § 246 Abs 1 Z 6 ABGB folgt, dass der im Spruch eines gerichtlichen Beschlusses angegebene konkrete Zeitpunkt, in dem die gerichtliche Erwachsenenvertretung endet, kein bloß "deklarativer" Beschlussbestandteil sein kann. Vielmehr legt das Gericht damit konstitutiv die konkrete (weitere) Dauer der gerichtlichen Erwachsenenvertretung (im Rahmen der anzuwendenden gesetzlichen Höchstfrist) fest.« Einordnung: gelesen: die Befristung nach § 123 Abs 1 Z 4 ist konstitutiv; die Grenze ist die am Tag des Beschlusses geltende Höchstfrist (`hoechstfristBeimBeschluss123`).
 * § 123, OGH **RS0143703** (`ECLI:AT:OGH0002:2026:RS0143703`, 9Ob122/25v; 2026-01-27): »Der Betroffene kann die Festlegung des konkreten Zeitpunkts, in dem die gerichtliche Erwachsenenvertretung endet, mit einem Rekurs anfechten.« Einordnung: im Modell berücksichtigt in `befristungAnfechtbar`: die betroffene Person kann die Festlegung anfechten.
 * § 123, OGH **RS0143717** (`ECLI:AT:OGH0002:2026:RS0143717`, 6Ob198/25y; 7Ob214/25h; 2026-05-27): »Eine Verlängerung einer aufrechten gerichtlichen Erwachsenenvertretung nach § 246 Abs 1 Z 6 ABGB idF BudgetbegleitG 2025, BGBl I 2025/25, und § 1503 Abs 27 ABGB um zwei Jahre ohne Durchführung eines Erneuerungsverfahrens ist nicht zulässig.« Einordnung: gelesen: maßgebend ist der voraussichtliche Zeitraum der Verbesserung (Wertung).
 * § 127, OGH **RS0142766** (`ECLI:AT:OGH0002:2025:RS0142766`, 2Ob172/25w; 7Ob114/26d; 2026-08-18): »Die Rechtsmittellegitimation naher Angehöriger nach § 127 Abs 3 AußStrG beschränkt sich im Wesentlichen auf das Vorbringen, die Auswahl des gerichtlichen Erwachsenenvertreters sei nicht im Einklang mit § 274 ABGB erfolgt; dass überhaupt ein Erwachsenenvertreter bestellt oder mit welchem Wirkungsbereich dieser betraut wurde, kann von Angehörigen nicht (erfolgreich) angefochten werden.« Einordnung: im Modell berücksichtigt in `rekursAngehoerige127`: gegen die Bestellung dem Grunde nach kein Rekurs der Angehörigen.
@@ -93,21 +95,24 @@ anderen Bestimmungen gleicher Nummer und früherer Rechtslage). VwGH nicht abgef
 
 ## Befunde
 
-* **Einen Sachverständigen muss das Gericht nur auf Antrag der betroffenen Person oder wenn es ihn für erforderlich hält beiziehen (`ausstr_sachverstaendiger`).**
-* **Die Videoverhandlung hat eigene, strengere Voraussetzungen als sonst (§ 18 Abs 2 gilt nicht; `ausstr_video_verhandlung`).**
-* **Eine Befristung über die Höchstfrist des § 246 ABGB hinaus ist nicht zulässig (`ausstr_befristung123`).**
-* **Die Bestellung wirkt erst mit Rechtskraft; die vorläufige Wirksamkeit darf nicht zuerkannt werden (`ausstr_wirksamkeit125`).**
+* **Einen Sachverständigen muss das Gericht nur auf Antrag der betroffenen Person oder wenn es ihn für erforderlich hält bestellen (`ausstr_sachverstaendiger`).**
+* **Die Videoverhandlung setzt Krisensituation, ernstliche Gesundheitsgefährdung und fehlende Abwendbarkeit voraus; § 18 Abs 2 gilt nicht (`ausstr_video_verhandlung`).**
+* **Die Höchstfrist beim Bestellungsbeschluss richtet sich nach dem Tag des Beschlusses: drei Jahre vor dem 1. Juli 2025, fünf Jahre ab diesem Tag (`ausstr_befristung123`).**
+* **Die Bestellung kann nicht für vorläufig wirksam erklärt werden (`ausstr_wirksamkeit125`).**
 * **Angehörige können nur die Person des Vertreters anfechten (`ausstr_rekurs_angehoerige`).**
 
 ## Annahmen
 
 * Erforderlichkeit, Sachverständigenbedarf, der Unterhalt als Grenze der Kosten, ‚dem Wohl abträglich‘ und das berechtigte Interesse sind Wertungen.
 * Beträge sind Cent; § 124 wird als Teilbetrag gerechnet: die Person trägt höchstens, was ohne Gefährdung des notwendigen Unterhalts möglich ist, den Rest der Bund.
+* § 121 Abs 3 Satz 2 und Abs 6 (‚kann‘ unter Bedingung): Ohne die Bedingung ist das Verhandeln ohne die Person bzw. die Videoverhandlung ‚ausgeschlossen‘ (vgl OGH RS0124603 zum Fernbleiben).
+* § 122 Abs 2: Liegt Z 1 oder Z 2 vor, ist mit Beschluss einzustellen; der Wortlaut (‚nur dann‘) nennt die Bedingung als notwendige, die Einstellung selbst folgt aus Abs 1.
+* § 123 Abs 1 Z 4: Die Höchstfrist wird rechnerisch gezählt (`Datum.plusJahre`); ist ihr letzter Tag ein Samstag, Sonntag oder Feiertag und das festgesetzte Ende liegt dazwischen, ist das Ergebnis ‚offen‘ (wie `ABGB.Erwachsenenschutz.abgelaufen`).
 
 ## Nicht modelliert
 
-* § 121 Abs 3 (Verlesen) wird nur als Pflicht auf Verlangen oder nach Erforderlichkeit geführt, nicht welche Berichte.
-* § 122 Abs 3 (§ 122 Abs 3 Satz 1 und 2): Das Gericht ‚kann‘ im Einstellungsbeschluss aussprechen, dass die Voraussetzungen einer gesetzlichen oder gewählten Erwachsenenvertretung nicht vorliegen, oder deren Beendigung anordnen; keine Voraussetzung.
+* Die Art, wie der Schutz des Privat- und Familienlebens bei der Verständigung nach § 122 Abs 4 gewahrt wird.
+* § 127 Abs 4: dass der Angehörige ‚wie eine nicht aktenkundige Partei zu behandeln‘ ist, über das Absehen von der Verständigung hinaus.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -118,11 +123,12 @@ namespace AustrianLawLean.AussStrG.ErwachsenenvertreterBeschluss
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristVerschiebungOffen)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ABGB.Erwachsenenschutz (hoechstfrist)
 open AustrianLawLean.AussStrG.Geltung (nurAb nurGeltend fassungAb120a5 fassungAb116a)
 
-/-- **§ 120a Satz 1:** Ist ein Sachverständiger beizuziehen? Wenn das Gericht es für erforderlich hält oder die betroffene Person es beantragt.
+/-- **§ 120a Satz 1:** Ist ein Sachverständiger zu bestellen? Wenn das Gericht es für erforderlich hält oder die betroffene Person es beantragt.
     * @key 20003047/p120a/t1/satz1 -/
 def sachverstaendigerBeiziehen (tag : Datum) (erforderlich : Wertung) (antragDerPerson : Bool) : Option Ausgang :=
   nurAb fassungAb116a tag
@@ -143,64 +149,82 @@ structure Gutachten where
 def gutachtenOrdnungsgemaess (tag : Datum) (g : Gutachten) : Option Bool :=
   nurAb fassungAb116a tag (g.schriftlich && g.anPersonUndRechtsbeistandUebermittelt && (!g.verhandlungAnberaumt || g.uebermitteltVorVerhandlung))
 
-/-- **§ 120a Satz 5:** Ist § 31 Abs 6 (Beweiswürdigung aus einer Aufzeichnung) anwendbar? Nur, wenn anzunehmen ist, dass die betroffene Person die Bedeutung und Tragweite erfassen kann.
+/-- **§ 120a Satz 5 mit § 31 Abs 6:** Darf der Sachverständige sein Gutachten in einer nach § 18 Abs 2 anberaumten Videotagsatzung mündlich erstatten oder erörtern lassen? Nur, wenn die betroffene Person die Erörterung des
+    Gutachtens unter Verwendung technischer Kommunikationsmittel begreifen kann. Ohne eine solche Tagsatzung ist § 31 Abs 6 nicht berührt (‚nichtGeregelt‘). § 121 Abs 6 Satz 2 schließt § 18 Abs 2 für die Verhandlung dort aus.
     * @key 20003047/p120a/t1/satz5 -/
-def aufzeichnungVerwertbar120a (tag : Datum) (personKannErfassen : Wertung) : Option Ausgang :=
-  nurAb fassungAb120a5 tag (match personKannErfassen with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
+def gutachtenInVideotagsatzung120a (tag : Datum) (videotagsatzungNach18Abs2 : Bool) (personBegreiftEroerterung : Wertung) : Option Ausgang :=
+  nurAb fassungAb120a5 tag
+    (if !videotagsatzungNach18Abs2 then .nichtGeregelt else match personBegreiftEroerterung with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
 
 /-- **§ 121 Abs 1:** Ist mündlich zu verhandeln? Wenn das Gericht es für erforderlich hält oder die betroffene Person es beantragt.
-    * @key 20003047/p121/abs1/satz1 -/
+    * @key 20003047/p121/abs1 -/
 def verhandlungDurchfuehren (tag : Datum) (erforderlich : Wertung) (antragDerPerson : Bool) : Option Ausgang :=
   nurGeltend 121 1 tag
     (if antragDerPerson then .besteht else match erforderlich with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
 
-/-- Wer zur Verhandlung geladen ist. -/
+/-- Wer zur Verhandlung geladen wird. -/
 inductive Ladung121 where
   | betroffenePerson
   | rechtsbeistand
   | einstweiligerVertreter
   | inAussichtGenommenerVertreter
+  /-- Jemand anderes; dazu sagt Abs 2 nichts. -/
+  | sonstige
   deriving DecidableEq, Repr
 
-/-- **§ 121 Abs 1 Satz 2:** Ist diese Person zur Verhandlung zu laden? Alle vier (der einstweilige, wenn es einen gibt).
-    * @key 20003047/p121/abs1/satz2 -/
-def zuLaden121 (tag : Datum) (_ : Ladung121) : Option Ausgang := nurGeltend 121 1 tag .besteht
+/-- **§ 121 Abs 2:** Ist diese Person zur Verhandlung zu laden? Die vier genannten (den einstweiligen Vertreter, soweit es einen gibt).
+    * @key 20003047/p121/abs2 -/
+def zuLaden121 (tag : Datum) : Ladung121 → Option Ausgang
+  | .sonstige => nurGeltend 121 2 tag .nichtGeregelt
+  | _ => nurGeltend 121 2 tag .besteht
 
-/-- **§ 121 Abs 2 Satz 1:** Ist die Verhandlung am Aufenthaltsort durchzuführen? Wenn die Person nicht zu Gericht kommen kann oder es ihrem Wohl abträglich wäre.
-    * @key 20003047/p121/abs2/satz1 -/
-def amAufenthaltsort121 (tag : Datum) (kannNichtKommen wohlAbtraeglich : Wertung) : Option Ausgang :=
-  nurGeltend 121 2 tag (match Wertung.oder kannNichtKommen wohlAbtraeglich with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
+/-- **§ 121 Abs 3 Satz 1:** Ist die Verhandlung am Aufenthaltsort durchzuführen? Wenn das Erscheinen vor Gericht unmöglich, untunlich oder dem Wohl abträglich ist.
+    * @key 20003047/p121/abs3/satz1 -/
+def amAufenthaltsort121 (tag : Datum) (unmoeglich untunlich abtraeglich : Wertung) : Option Ausgang :=
+  nurGeltend 121 3 tag (match Wertung.oder unmoeglich (Wertung.oder untunlich abtraeglich) with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
 
-/-- **§ 121 Abs 2 Satz 2:** Darf ohne die betroffene Person verhandelt werden? Wenn auch die Verhandlung am Aufenthaltsort nicht möglich ist oder ihr Wohl gefährdet.
-    * @key 20003047/p121/abs2/satz2 -/
-def ohnePersonVerhandeln (tag : Datum) (verhandlungOrtNichtMoeglich wohlGefaehrdet : Wertung) : Option Ausgang :=
-  nurGeltend 121 2 tag (match Wertung.oder verhandlungOrtNichtMoeglich wohlGefaehrdet with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
+/-- **§ 121 Abs 3 Satz 2:** Darf ohne die betroffene Person verhandelt werden? Wenn die Verhandlung am Aufenthaltsort nicht gelingt oder die Teilnahme das Wohl gefährdet.
+    * @key 20003047/p121/abs3/satz2 -/
+def ohnePersonVerhandeln (tag : Datum) (verhandlungOrtGelingtNicht teilnahmeGefaehrdetWohl : Wertung) : Option Ausgang :=
+  nurGeltend 121 3 tag (match Wertung.oder verhandlungOrtGelingtNicht teilnahmeGefaehrdetWohl with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
 
-/-- **§ 121 Abs 3:** Sind Berichte, Gutachten und Aktenteile zu verlesen? Auf Verlangen oder wenn erforderlich.
-    * @key 20003047/p121/abs3 -/
-def verlesen121 (tag : Datum) (verlangt : Bool) (erforderlich : Wertung) : Option Ausgang :=
-  nurGeltend 121 3 tag (if verlangt then .besteht else match erforderlich with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
+/-- **§ 121 Abs 4 Satz 1:** Ist dieser Beweis in der Verhandlung aufzunehmen? Wenn er für die Feststellung des Sachverhalts erforderlich ist.
+    * @key 20003047/p121/abs4/satz1 -/
+def beweisaufnahme121 (tag : Datum) (fuerSachverhaltErforderlich : Wertung) : Option Ausgang :=
+  nurGeltend 121 4 tag (match fuerSachverhaltErforderlich with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
 
-/-- **§ 121 Abs 4:** Sind bei der Verhandlung die erforderlichen Beweise aufzunehmen und wer ist beizuziehen? Die Beweise ja; ein Mitarbeiter des Vereins (Abklärung), wenn die Person es beantragt oder das Gericht es für erforderlich hält; ein
-    informierter Mitarbeiter des Sozial- oder Behindertenhilfeträgers kann bei Hinweisen beigezogen werden.
-    * @key 20003047/p121/abs4/satz1
-    * @key 20003047/p121/abs4/satz2
+/-- Wer in der Verhandlung vorträgt (§ 121 Abs 4 Satz 2). -/
+inductive Vortragender121 where
+  /-- Ein Mitarbeiter des Erwachsenenschutzvereins die Abklärung. -/
+  | vereinsmitarbeiter
+  /-- Der Sachverständige das Gutachten. -/
+  | sachverstaendiger
+  | andere
+  deriving DecidableEq, Repr
+
+/-- **§ 121 Abs 4 Satz 2:** Muss er in der Verhandlung vortragen? Wenn die Person es beantragt oder das Gericht es für erforderlich hält.
+    * @key 20003047/p121/abs4/satz2 -/
+def vortragPflicht121 (tag : Datum) (wer : Vortragender121) (antragDerPerson : Bool) (erforderlich : Wertung) : Option Ausgang :=
+  nurGeltend 121 4 tag
+    (if wer == .andere then .nichtGeregelt else if antragDerPerson then .besteht else match erforderlich with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
+
+/-- **§ 121 Abs 4 Satz 3:** Darf ein informierter Mitarbeiter des Trägers der Sozial- oder Behindertenhilfe beigezogen werden? Bei entsprechenden Hinweisen (‚kann‘).
     * @key 20003047/p121/abs4/satz3 -/
-def beiziehung121 (tag : Datum) (antragDerPerson : Bool) (erforderlich : Wertung) : Option Ausgang :=
-  nurGeltend 121 4 tag (if antragDerPerson then .besteht else match erforderlich with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
+def beiziehungTraeger121 (tag : Datum) (entsprechendeHinweise : Wertung) : Option Ausgang :=
+  nurGeltend 121 4 tag (match entsprechendeHinweise with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
 
-/-- **§ 121 Abs 5:** Ist eine nicht rechtskundige in Aussicht genommene Person über die Aufgaben zu informieren? Ja.
+/-- **§ 121 Abs 5:** Ist die in Aussicht genommene Person über die Grundzüge der Erwachsenenvertretung zu informieren? Wenn sie rechtsunkundig ist.
     * @key 20003047/p121/abs5 -/
 def informationNichtRechtskundiger (tag : Datum) (inAussichtGenommenIstRechtskundig : Bool) : Option Ausgang :=
   nurGeltend 121 5 tag (if inAussichtGenommenIstRechtskundig then .nichtGeregelt else .besteht)
 
-/-- **§ 121 Abs 6:** Darf die Verhandlung mit Bild- und Tonübertragung geführt werden? Nur bei einer ernstlich gefährdenden Krisensituation, die nicht anders abwendbar ist, wenn die Person nicht widerspricht und
-    der unmittelbare Eindruck sichergestellt ist; § 18 Abs 2 (die allgemeine Videotagsatzung) ist nicht anzuwenden, ohne diese Voraussetzungen also ausgeschlossen.
-    * @key 20003047/p121/abs6 -/
-def videoVerhandlung (tag : Datum) (krisensituation gesundheitErnstlichGefaehrdet nichtAndersAbwendbar personWiderspricht eindruckSichergestellt : Wertung) : Option Ausgang :=
+/-- **§ 121 Abs 6:** Darf die Verhandlung mit Bild- und Tonübertragung geführt werden? Nur, wenn die persönliche Teilnahme aufgrund einer allgemein vorherrschenden Krisensituation die Gesundheit eines Beteiligten ernstlich gefährden
+    würde und die Gefährdung nicht anders abgewendet werden kann; § 18 Abs 2 (die allgemeine Videotagsatzung) ist nicht anzuwenden.
+    * @key 20003047/p121/abs6/satz1
+    * @key 20003047/p121/abs6/satz2 -/
+def videoVerhandlung (tag : Datum) (krisensituation gesundheitErnstlichGefaehrdet nichtAndersAbwendbar : Wertung) : Option Ausgang :=
   nurGeltend 121 6 tag
-    (match Wertung.und krisensituation (Wertung.und gesundheitErnstlichGefaehrdet (Wertung.und nichtAndersAbwendbar
-        (Wertung.und (Wertung.nicht personWiderspricht) eindruckSichergestellt))) with
+    (match Wertung.und krisensituation (Wertung.und gesundheitErnstlichGefaehrdet nichtAndersAbwendbar) with
      | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
 
 /-- Wie das Bestellungsverfahren endet. -/
@@ -212,58 +236,82 @@ inductive Verfahrensende where
   | offen
   deriving DecidableEq, Repr
 
-/-- **§ 122 Abs 1:** Kommt die Bestellung in Frage (kein Erwachsenenvertreter zu bestellen)? Sonst ist einzustellen. `zuBestellen` ist die Wertung nach §§ 271 ff ABGB.
-    * @key 20003047/p122/abs1
-    * @key 20003047/p122/abs2 -/
+/-- **§ 122 Abs 1:** Ist einzustellen? Wenn kein gerichtlicher Erwachsenenvertreter zu bestellen ist. `zuBestellen` ist die Wertung nach §§ 271 ff ABGB.
+    * @key 20003047/p122/abs1 -/
 def einstellungOderBestellung (tag : Datum) (zuBestellen : Wertung) : Option Verfahrensende :=
   nurGeltend 122 1 tag (match zuBestellen with | .ja => .bestellung | .nein => .einstellung | .offen => .offen)
 
-/-- **§ 122 Abs 2:** Ist die Einstellung mit Beschluss auszusprechen? „Nur dann“, wenn die Person vom Verfahren Kenntnis erlangt hat oder die Einstellung beantragt wurde. Sonst braucht es keinen Beschluss.
-    * @key 20003047/p122/abs2 -/
-def einstellungBeschluss122 (tag : Datum) (personHatKenntnis einstellungBeantragt : Bool) : Option Ausgang :=
-  nurGeltend 122 2 tag (if personHatKenntnis || einstellungBeantragt then .besteht else .ausgeschlossen)
+/-- **§ 122 Abs 2:** Ist über die Einstellung ein Beschluss zu fassen? „Nur dann“, wenn die Person von der Anregung oder dem Verfahren bereits Kenntnis erlangt hat (Z 1) oder ein Gericht oder eine Behörde die Einleitung angeregt hat (Z 2).
+    * @key 20003047/p122/abs2/satz1
+    * @key 20003047/p122/abs2/z1
+    * @key 20003047/p122/abs2/z2 -/
+def einstellungBeschluss122 (tag : Datum) (personHatKenntnis gerichtOderBehoerdeHatAngeregt : Bool) : Option Ausgang :=
+  nurGeltend 122 2 tag (if personHatKenntnis || gerichtOderBehoerdeHatAngeregt then .besteht else .ausgeschlossen)
 
-/-- **§ 122 Abs 4:** Ist die Einstellung mitzuteilen? Den Gerichten und Behörden, die das Verfahren angeregt haben, und dem befassten Verein.
+/-- **§ 122 Abs 4:** Ist die Einstellung mitzuteilen? Den Gerichten oder Behörden, die angeregt haben, und dem Erwachsenenschutzverein, der die Abklärung vorgenommen hat; dabei ist der Schutz des Privat- oder Familienlebens zu wahren.
     * @key 20003047/p122/abs4
     * @nicht-modelliert 20003047/p122/abs3: Befugnis des Gerichts („kann“) ohne gesetzliche Voraussetzung. -/
-def mitteilungEinstellung (tag : Datum) (veranlassendesGerichtOderBehoerde vereinBefasst : Bool) : Option Ausgang :=
-  nurGeltend 122 4 tag (if veranlassendesGerichtOderBehoerde || vereinBefasst then .besteht else .nichtGeregelt)
+def mitteilungEinstellung (tag : Datum) (anregendesGerichtOderBehoerde vereinHatAbgeklaert : Bool) : Option Ausgang :=
+  nurGeltend 122 4 tag (if anregendesGerichtOderBehoerde || vereinHatAbgeklaert then .besteht else .nichtGeregelt)
 
 /-- Der Inhalt eines Bestellungsbeschlusses (§ 123 Abs 1). -/
 structure Beschlussinhalt123 where
-  /-- Person des Vertreters mit Art der Vertretung (Z 1). -/
-  personUndArt : Bool
-  /-- Die Angelegenheiten (Z 2). -/
+  /-- Ausspruch, dass ein gerichtlicher Erwachsenenvertreter bestellt wird (Z 1). -/
+  ausspruchBestellung : Bool
+  /-- Umschreibung der Angelegenheiten (Z 2). -/
   angelegenheiten : Bool
-  /-- Ein Genehmigungsvorbehalt samt Umfang (Z 3, ‚gegebenenfalls‘). -/
-  vorbehaltVorhanden : Bool
-  vorbehaltUmschrieben : Bool
-  /-- Der Zeitpunkt des Erlöschens (Z 4). -/
-  erloeschenAm : Bool
-  /-- Die Kosten (Z 5). -/
+  /-- Bezeichnung der Person des Vertreters (Z 3). -/
+  personBezeichnet : Bool
+  /-- Konkreter Zeitpunkt des Endes (Z 4). -/
+  endzeitpunkt : Bool
+  /-- Ausspruch über die Kosten (Z 5). -/
   kosten : Bool
 
-/-- **§ 123 Abs 1:** Ist der Beschluss vollständig? Bei einstweiligen Vertretungen sind Z 4 und 5 nicht gefordert (§ 120 Abs 3 Satz 4).
-    * @key 20003047/p123/abs1
+/-- **§ 123 Abs 1:** Ist der Beschluss vollständig? Beim einstweiligen Vertreter gelten Z 4 und 5 nicht (§ 120 Abs 3 Satz 4).
+    * @key 20003047/p123/abs1/satz1
+    * @key 20003047/p123/abs1/z1
+    * @key 20003047/p123/abs1/z2
+    * @key 20003047/p123/abs1/z3
+    * @key 20003047/p123/abs1/z5
     * @key 20003047/p120/abs3/satz4 -/
 def beschlussVollstaendig123 (tag : Datum) (einstweilig : Bool) (b : Beschlussinhalt123) : Option Bool :=
   nurGeltend 123 1 tag
-    (b.personUndArt && b.angelegenheiten && (!b.vorbehaltVorhanden || b.vorbehaltUmschrieben) && (einstweilig || (b.erloeschenAm && b.kosten)))
+    (b.ausspruchBestellung && b.angelegenheiten && b.personBezeichnet && (einstweilig || (b.endzeitpunkt && b.kosten)))
 
-/-- **§ 123 Abs 1 Z 4:** Darf das Ende auf `ende` festgesetzt werden? Nicht über die Höchstfrist des § 246 ABGB (`ABGB.Erwachsenenschutz.hoechstfrist` ab `beschluss`); zwischen den zwei Grenzen offen.
+/-- **§ 246 Abs 1 Z 6 ABGB in der am Tag des Beschlusses geltenden Fassung:** Der letzte Tag der Höchstfrist, die das Gericht festsetzen darf: drei Jahre nach dem Beschluss erster Instanz, bei Beschlüssen seit 1. Juli 2025 fünf.
+    Die spätere Verlängerung ändert einen festgesetzten Tag nicht (OGH 6 Ob 198/25y). -/
+def hoechstfristBeimBeschluss123 (beschluss : Datum) : Datum :=
+  if beschluss.lt ⟨2025, 7, 1⟩ then beschluss.plusJahre 3 else beschluss.plusJahre 5
+
+/-- **§ 123 Abs 1 Z 4:** Darf das Ende im Beschluss vom `beschluss` auf `ende` festgesetzt werden? Bis zum letzten Tag der Höchstfrist; ist dieser frei und `ende` der folgende Werktag, offen; später nicht.
     * @key 20003047/p123/abs1/z4 -/
-def befristungZulaessig123 (tag beschluss ende : Datum) : Option Ausgang :=
-  nurGeltend 123 1 tag
-    (let (frueh, spaet) := hoechstfrist beschluss
-     if Datum.le ende frueh then .besteht else if Datum.lt spaet ende then .ausgeschlossen else .offen)
-
-/-- **§ 123 Abs 2 und 3:** Sind die Gründe zu begründen und die Rechtsfolgen und Rechte in verständlicher Form darzustellen? Ja.
-    * @key 20003047/p123/abs2
-    * @key 20003047/p123/abs3 -/
-def begruendungUndDarstellung (tag : Datum) : Option Ausgang := nurGeltend 123 2 tag .besteht
+def befristungZulaessig123 (k : Fristkalender) (beschluss ende : Datum) : Option Ausgang :=
+  nurGeltend 123 1 beschluss
+    (let max := hoechstfristBeimBeschluss123 beschluss
+     if ende.le max then .besteht else match inFristVerschiebungOffen k max ende with
+       | .nein => .ausgeschlossen
+       | _ => .offen)
 
 /-- **RS0143703:** Kann die betroffene Person die Festlegung des Endes anfechten? Ja. -/
 def befristungAnfechtbar (tag : Datum) : Option Ausgang := nurGeltend 123 1 tag .besteht
+
+/-- Die Angelegenheiten des Ausspruchs nach § 123 Abs 2 Satz 2. -/
+inductive Angelegenheit123 where
+  | vonDerGerichtlichenVertretungUmfasst
+  | nichtUmfasst
+  deriving DecidableEq, Repr
+
+/-- **§ 123 Abs 2 Satz 2:** Darf das Gericht aussprechen, dass die Voraussetzungen einer Vorsorgevollmacht oder einer gewählten oder gesetzlichen Vertretung vorliegen? Nur für die nicht umfassten Angelegenheiten sagt der Satz das.
+    * @key 20003047/p123/abs2/satz2
+    * @nicht-modelliert 20003047/p123/abs2/satz1: Befugnis des Gerichts („kann“) zu Genehmigungsvorbehalt (§ 242 Abs 2 ABGB) und Beendigung anderer Vertretungen; ihre Voraussetzungen stehen im ABGB. -/
+def ausspruchVoraussetzungen123 (tag : Datum) : Angelegenheit123 → Option Ausgang
+  | .nichtUmfasst => nurGeltend 123 2 tag .besteht
+  | .vonDerGerichtlichenVertretungUmfasst => nurGeltend 123 2 tag .nichtGeregelt
+
+/-- **§ 123 Abs 3:** Genügt die Begründung? Der Beschluss ist zu begründen, für die betroffene Person möglichst verständlich.
+    * @key 20003047/p123/abs3 -/
+def begruendungErfuellt123 (tag : Datum) (begruendet : Bool) (moeglichstVerstaendlich : Wertung) : Option Wertung :=
+  nurGeltend 123 3 tag (Wertung.und (Wertung.ofBool begruendet) moeglichstVerstaendlich)
 
 /-- Die Kostentragung nach § 124. -/
 structure Kostenteilung where
@@ -273,38 +321,35 @@ structure Kostenteilung where
   bund : Nat
   deriving DecidableEq, Repr
 
-/-- **§ 124:** Wer trägt die Kosten bei einer Bestellung oder Erweiterung? Die Person, soweit ihr notwendiger Unterhalt und der ihrer Angehörigen nicht gefährdet wird (`tragbar`), sonst insoweit der Bund.
+/-- **§ 124:** Wer trägt die dem Bund erwachsenen Kosten bei einer Bestellung? Die Person, soweit ihr notwendiger Unterhalt und der ihrer Familie, für die sie zu sorgen hat, nicht gefährdet wird (`tragbar`), sonst insoweit der Bund.
     ‚none‘: `tragbar` unbekannt oder vor 1. Juli 2018.
-    * @key 20003047/p124/t1 -/
+    * @key 20003047/p124/t1/satz1
+    * @key 20003047/p124/t1/satz2 -/
 def kostenteilung124 (tag : Datum) (kosten : Nat) (tragbar : Option Nat) : Option Kostenteilung :=
   (nurGeltend 124 1 tag ()).bind fun _ => tragbar.map fun t => ⟨min kosten t, kosten - min kosten t⟩
 
-/-- **§ 125:** Darf dem Bestellungsbeschluss die vorläufige Wirksamkeit zuerkannt werden? Nein. Die Bestimmung gilt sinngemäß für die Erweiterung (§ 128 Abs 1 Satz 3); für den einstweiligen Vertreter gilt § 120 Abs 1.
+/-- **§ 125:** Darf dem Bestellungsbeschluss die vorläufige Wirksamkeit zuerkannt werden? Nein. Für die Erweiterung siehe § 128 Abs 1 Satz 3; für den einstweiligen Vertreter gilt § 120 Abs 1.
     * @key 20003047/p125/t1 -/
 def vorlaeufigeWirksamkeit125 (tag : Datum) : Option Ausgang := nurGeltend 125 1 tag .ausgeschlossen
 
-/-- **§ 125 und § 117 Abs 2:** Wirkt die Bestellung am Tag? Erst mit Rechtskraft. -/
-def bestellungWirktAm (tag rechtskraft : Datum) : Bool := !tag.lt rechtskraft
+/-- **§ 126 Abs 1 Satz 1:** Ist diese Person oder Stelle von der Bestellung zu verständigen? Wenn sie nach den aktenkundigen Ergebnissen, insbesondere den Angaben des Vertreters, ein begründetes Interesse hat.
+    * @key 20003047/p126/abs1/satz1 -/
+def verstaendigen126 (tag : Datum) (begruendetesInteresse : Wertung) : Option Ausgang :=
+  nurGeltend 126 1 tag (match begruendetesInteresse with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
 
-/-- Der Vorgang für die Verständigung nach § 126. -/
-structure Verstaendigung where
-  /-- Personen oder Stellen mit begründetem Interesse. -/
-  begruendetesInteresse : Wertung
-  /-- Eine andere Vertretung erlischt durch den Beschluss. -/
-  andereVertretungErlischt : Bool
-  /-- Der Genehmigungsvorbehalt umfasst Rechte in öffentlichen Büchern oder Registern. -/
-  vorbehaltUmfasstRegisterrechte : Bool
+/-- **§ 126 Abs 1 Satz 2:** Ist der bisherige Vertreter zu verständigen? Wenn seine Vorsorgevollmacht oder gesetzliche oder gewählte Vertretung beendet wurde.
+    * @key 20003047/p126/abs1/satz2 -/
+def verstaendigenBeendeterVertreter126 (tag : Datum) (seineVertretungBeendet : Bool) : Option Ausgang :=
+  nurGeltend 126 1 tag (if seineVertretungBeendet then .besteht else .nichtGeregelt)
 
-/-- **§ 126 Abs 1:** Muss das Gericht in geeigneter Weise verständigen oder eintragen lassen? Bei begründetem Interesse, dem Erlöschen einer anderen Vertretung oder Registerrechten.
-    * @key 20003047/p126/abs1 -/
-def verstaendigen126 (tag : Datum) (v : Verstaendigung) : Option Ausgang :=
-  nurGeltend 126 1 tag
-    (if v.andereVertretungErlischt || v.vorbehaltUmfasstRegisterrechte then .besteht
-     else match v.begruendetesInteresse with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
+/-- **§ 126 Abs 2 Satz 1:** Hat das Gericht die Anordnung eines Genehmigungsvorbehalts in die öffentlichen Bücher und Register eintragen zu lassen? Wenn der Vorbehalt die dort eingetragenen Rechte umfasst. Seit 1. August 2018.
+    * @key 20003047/p126/abs2/satz1 -/
+def eintragungVorbehaltRegister126 (tag : Datum) (vorbehaltAngeordnet umfasstEingetrageneRechte : Bool) : Option Ausgang :=
+  nurGeltend 126 2 tag (if vorbehaltAngeordnet && umfasstEingetrageneRechte then .besteht else .nichtGeregelt)
 
-/-- **§ 126 Abs 2:** Ist die Bestellung im Zentralen Vertretungsverzeichnis einzutragen? Ja.
-    * @key 20003047/p126/abs2 -/
-def eintragungZvv126 (tag : Datum) : Option Ausgang := nurGeltend 126 2 tag .besteht
+/-- **§ 126 Abs 2 Satz 2:** Ist die Bestellung im Österreichischen Zentralen Vertretungsverzeichnis einzutragen? Ja. Der Satz steht seit 1. Juli 2018 gleichlautend da.
+    * @key 20003047/p126/abs2/satz2 -/
+def eintragungZvv126 (tag : Datum) : Option Ausgang := nurAb fassungAb116a tag .besteht
 
 /-- Die Beziehung zur betroffenen Person (§ 127 Abs 1). -/
 inductive Angehoeriger where
@@ -313,26 +358,31 @@ inductive Angehoeriger where
   | lebensgefaehrte
   | elternteil
   | volljaehrigesKind
-  /-- Die Person aus einer Verfügung (Vorsorgevollmacht, Erwachsenenvertreter-Verfügung). -/
+  /-- Die in einer Erwachsenenvertreter-Verfügung bezeichnete Person (§ 244 Abs 1 ABGB). -/
   | ausVerfuegung
   | sonstige
   deriving DecidableEq, Repr
 
-/-- **§ 127 Abs 1:** Gehört die Person zum Kreis, dem das Verfahren zur Kenntnis zu bringen und vom Ergebnis zu verständigen ist? Die genannten Angehörigen und die Person aus einer Verfügung.
-    * @key 20003047/p127/abs1 -/
+/-- **§ 127 Abs 1:** Gehört die Person zum Kreis? Ehegatte, eingetragener Partner, Lebensgefährte, Eltern, volljährige Kinder und die in einer Erwachsenenvertreter-Verfügung bezeichnete Person. -/
 def angehoerigerIm127 : Angehoeriger → Bool
   | .sonstige => false
   | _ => true
 
-/-- **§ 127 Abs 1 und 4:** Ist dieser Person Kenntnis zu geben? Nur, wenn sie zum Kreis gehört und die Person nichts anderes verfügt oder geäußert hat.
+/-- **§ 127 Abs 1 und 4:** Ist diese Person von der Einleitung zu verständigen? Wer zum Kreis gehört, soweit die betroffene Person nichts anderes verfügt hat oder zu erkennen gibt, dass sie das nicht will. Von der Verständigung ist abzusehen,
+    wenn die Abgabestelle nicht mit geringfügigem Aufwand ermittelt werden kann oder er zu einer Äußerung nicht nur vorübergehend unfähig ist (Abs 4).
+    * @key 20003047/p127/abs1
     * @key 20003047/p127/abs4 -/
-def kenntnisGeben127 (tag : Datum) (a : Angehoeriger) (personWillNichtVerstaendigt : Bool) : Option Ausgang :=
-  nurGeltend 127 1 tag (if !angehoerigerIm127 a then .nichtGeregelt else if personWillNichtVerstaendigt then .ausgeschlossen else .besteht)
+def kenntnisGeben127 (tag : Datum) (a : Angehoeriger) (personVerfuegtOderWillNicht : Bool) (abgabestelleNichtMitGeringemAufwandErmittelbar dauerhaftAeusserungsunfaehig : Wertung) : Option Ausgang :=
+  nurGeltend 127 1 tag
+    (if !angehoerigerIm127 a then .nichtGeregelt
+     else if personVerfuegtOderWillNicht then .ausgeschlossen
+     else match Wertung.oder abgabestelleNichtMitGeringemAufwandErmittelbar dauerhaftAeusserungsunfaehig with
+       | .ja => .ausgeschlossen | .nein => .besteht | .offen => .offen)
 
-/-- **§ 127 Abs 2:** Sind die Angehörigen zu hören? Bei fehlendem Einvernehmen über die Person des Vertreters.
+/-- **§ 127 Abs 2:** Sind die Angehörigen zu hören? Wenn sich unter ihnen bei der Abklärung durch den Verein kein Einvernehmen über die Person des Vertreters ergibt.
     * @key 20003047/p127/abs2 -/
-def anhoeren127 (tag : Datum) (einvernehmenUeberPerson : Bool) : Option Ausgang :=
-  nurGeltend 127 2 tag (if einvernehmenUeberPerson then .nichtGeregelt else .besteht)
+def anhoeren127 (tag : Datum) (keinEinvernehmenBeiAbklaerung : Bool) : Option Ausgang :=
+  nurGeltend 127 2 tag (if keinEinvernehmenBeiAbklaerung then .besteht else .nichtGeregelt)
 
 /-- Wogegen sich der Rekurs richten soll. -/
 inductive Anfechtungsgegenstand where
@@ -347,7 +397,7 @@ inductive Anfechtungsgegenstand where
   | einstellung
   deriving DecidableEq, Repr
 
-/-- **§ 127 Abs 3:** Steht einer Angehörigen oder der Verfügungsperson der Rekurs zu? Nur, wenn sie nicht abgelehnt hat, zum Kreis des Abs 1 gehört und es um die Person des Vertreters geht (RS0142766).
+/-- **§ 127 Abs 3:** Steht einem Angehörigen der Rekurs zu? Nur, wenn die betroffene Person seine Verständigung nicht abgelehnt hat, er zum Kreis des Abs 1 gehört und es um die Person des Vertreters geht (RS0142766).
     Gegen den einstweiligen Vertreter, den Rechtsbeistand und die Einstellung nicht (RS0133667, RS0135408, RS0115849); gegen die abgewiesene Übertragung ja (RS0132952).
     * @key 20003047/p127/abs3 -/
 def rekursAngehoerige127 (tag : Datum) (a : Angehoeriger) (abgelehnt : Bool) (g : Anfechtungsgegenstand) : Option Ausgang :=
@@ -357,31 +407,41 @@ def rekursAngehoerige127 (tag : Datum) (a : Angehoeriger) (abgelehnt : Bool) (g 
        | .personDesVertreters | .abweisungUebertragung => .besteht
        | _ => .ausgeschlossen)
 
+/-- Antrag und Erforderlichkeit führen jeweils zum Sachverständigen; ohne beides ist nichts geregelt. -/
 theorem ausstr_sachverstaendiger :
     sachverstaendigerBeiziehen ⟨2026, 3, 1⟩ .nein true = some .besteht ∧ sachverstaendigerBeiziehen ⟨2026, 3, 1⟩ .ja false = some .besteht ∧
     sachverstaendigerBeiziehen ⟨2026, 3, 1⟩ .nein false = some .nichtGeregelt ∧ sachverstaendigerBeiziehen ⟨2026, 3, 1⟩ .offen false = some .offen ∧
     gutachtenOrdnungsgemaess ⟨2026, 3, 1⟩ ⟨true, true, true, true⟩ = some true ∧ gutachtenOrdnungsgemaess ⟨2026, 3, 1⟩ ⟨false, true, true, true⟩ = some false ∧
     gutachtenOrdnungsgemaess ⟨2026, 3, 1⟩ ⟨true, false, true, true⟩ = some false ∧ gutachtenOrdnungsgemaess ⟨2026, 3, 1⟩ ⟨true, true, true, false⟩ = some false ∧
     gutachtenOrdnungsgemaess ⟨2026, 3, 1⟩ ⟨true, true, false, false⟩ = some true ∧
-    aufzeichnungVerwertbar120a ⟨2026, 3, 1⟩ .ja = some .besteht ∧ aufzeichnungVerwertbar120a ⟨2026, 3, 1⟩ .nein = some .ausgeschlossen ∧
-    aufzeichnungVerwertbar120a ⟨2026, 3, 1⟩ .offen = some .offen ∧ aufzeichnungVerwertbar120a ⟨2023, 7, 13⟩ .ja = none := by decide
+    gutachtenInVideotagsatzung120a ⟨2026, 3, 1⟩ true .ja = some .besteht ∧ gutachtenInVideotagsatzung120a ⟨2026, 3, 1⟩ true .nein = some .ausgeschlossen ∧
+    gutachtenInVideotagsatzung120a ⟨2026, 3, 1⟩ true .offen = some .offen ∧ gutachtenInVideotagsatzung120a ⟨2026, 3, 1⟩ false .ja = some .nichtGeregelt ∧
+    gutachtenInVideotagsatzung120a ⟨2023, 7, 13⟩ true .ja = none := by decide
 
+/-- Jede Alternative der §§ 121 Abs 1 bis 5 einzeln. -/
 theorem ausstr_verhandlung121 :
-    verhandlungDurchfuehren ⟨2026, 3, 1⟩ .nein true = some .besteht ∧ verhandlungDurchfuehren ⟨2026, 3, 1⟩ .nein false = some .nichtGeregelt ∧
-    verhandlungDurchfuehren ⟨2026, 3, 1⟩ .offen false = some .offen ∧ zuLaden121 ⟨2026, 3, 1⟩ .rechtsbeistand = some .besteht ∧
-    amAufenthaltsort121 ⟨2026, 3, 1⟩ .nein .ja = some .besteht ∧ amAufenthaltsort121 ⟨2026, 3, 1⟩ .nein .nein = some .nichtGeregelt ∧
-    ohnePersonVerhandeln ⟨2026, 3, 1⟩ .nein .nein = some .ausgeschlossen ∧ ohnePersonVerhandeln ⟨2026, 3, 1⟩ .ja .nein = some .besteht ∧
-    ohnePersonVerhandeln ⟨2026, 3, 1⟩ .nein .offen = some .offen ∧
-    verlesen121 ⟨2026, 3, 1⟩ true .nein = some .besteht ∧ verlesen121 ⟨2026, 3, 1⟩ false .nein = some .nichtGeregelt ∧ verlesen121 ⟨2026, 3, 1⟩ false .ja = some .besteht ∧
-    informationNichtRechtskundiger ⟨2026, 3, 1⟩ false = some .besteht ∧ informationNichtRechtskundiger ⟨2026, 3, 1⟩ true = some .nichtGeregelt ∧
-    beiziehung121 ⟨2026, 3, 1⟩ true .nein = some .besteht ∧ beiziehung121 ⟨2026, 3, 1⟩ false .ja = some .besteht ∧
-    beiziehung121 ⟨2026, 3, 1⟩ false .nein = some .nichtGeregelt ∧ beiziehung121 ⟨2026, 3, 1⟩ false .offen = some .offen := by decide
+    verhandlungDurchfuehren ⟨2026, 3, 1⟩ .nein true = some .besteht ∧ verhandlungDurchfuehren ⟨2026, 3, 1⟩ .ja false = some .besteht ∧
+    verhandlungDurchfuehren ⟨2026, 3, 1⟩ .nein false = some .nichtGeregelt ∧ verhandlungDurchfuehren ⟨2026, 3, 1⟩ .offen false = some .offen ∧
+    zuLaden121 ⟨2026, 3, 1⟩ .betroffenePerson = some .besteht ∧ zuLaden121 ⟨2026, 3, 1⟩ .rechtsbeistand = some .besteht ∧
+    zuLaden121 ⟨2026, 3, 1⟩ .einstweiligerVertreter = some .besteht ∧ zuLaden121 ⟨2026, 3, 1⟩ .inAussichtGenommenerVertreter = some .besteht ∧
+    zuLaden121 ⟨2026, 3, 1⟩ .sonstige = some .nichtGeregelt ∧
+    amAufenthaltsort121 ⟨2026, 3, 1⟩ .ja .nein .nein = some .besteht ∧ amAufenthaltsort121 ⟨2026, 3, 1⟩ .nein .ja .nein = some .besteht ∧
+    amAufenthaltsort121 ⟨2026, 3, 1⟩ .nein .nein .ja = some .besteht ∧ amAufenthaltsort121 ⟨2026, 3, 1⟩ .nein .nein .nein = some .nichtGeregelt ∧
+    amAufenthaltsort121 ⟨2026, 3, 1⟩ .nein .offen .nein = some .offen ∧
+    ohnePersonVerhandeln ⟨2026, 3, 1⟩ .ja .nein = some .besteht ∧ ohnePersonVerhandeln ⟨2026, 3, 1⟩ .nein .ja = some .besteht ∧
+    ohnePersonVerhandeln ⟨2026, 3, 1⟩ .nein .nein = some .ausgeschlossen ∧ ohnePersonVerhandeln ⟨2026, 3, 1⟩ .nein .offen = some .offen ∧
+    beweisaufnahme121 ⟨2026, 3, 1⟩ .ja = some .besteht ∧ beweisaufnahme121 ⟨2026, 3, 1⟩ .nein = some .nichtGeregelt ∧
+    vortragPflicht121 ⟨2026, 3, 1⟩ .vereinsmitarbeiter true .nein = some .besteht ∧ vortragPflicht121 ⟨2026, 3, 1⟩ .sachverstaendiger false .ja = some .besteht ∧
+    vortragPflicht121 ⟨2026, 3, 1⟩ .sachverstaendiger false .nein = some .nichtGeregelt ∧ vortragPflicht121 ⟨2026, 3, 1⟩ .vereinsmitarbeiter false .offen = some .offen ∧
+    vortragPflicht121 ⟨2026, 3, 1⟩ .andere true .ja = some .nichtGeregelt ∧
+    beiziehungTraeger121 ⟨2026, 3, 1⟩ .ja = some .besteht ∧ beiziehungTraeger121 ⟨2026, 3, 1⟩ .nein = some .nichtGeregelt ∧
+    informationNichtRechtskundiger ⟨2026, 3, 1⟩ false = some .besteht ∧ informationNichtRechtskundiger ⟨2026, 3, 1⟩ true = some .nichtGeregelt := by decide
 
+/-- Die drei Voraussetzungen der Videoverhandlung sind jede für sich nötig. -/
 theorem ausstr_video_verhandlung :
-    videoVerhandlung ⟨2026, 3, 1⟩ .ja .ja .ja .nein .ja = some .besteht ∧ videoVerhandlung ⟨2026, 3, 1⟩ .ja .ja .ja .ja .ja = some .ausgeschlossen ∧
-    videoVerhandlung ⟨2026, 3, 1⟩ .ja .ja .ja .nein .nein = some .ausgeschlossen ∧ videoVerhandlung ⟨2026, 3, 1⟩ .nein .ja .ja .nein .ja = some .ausgeschlossen ∧
-    videoVerhandlung ⟨2026, 3, 1⟩ .ja .nein .ja .nein .ja = some .ausgeschlossen ∧ videoVerhandlung ⟨2026, 3, 1⟩ .ja .ja .nein .nein .ja = some .ausgeschlossen ∧
-    videoVerhandlung ⟨2026, 3, 1⟩ .ja .ja .ja .offen .ja = some .offen ∧ videoVerhandlung ⟨2023, 7, 13⟩ .ja .ja .ja .nein .ja = none := by decide
+    videoVerhandlung ⟨2026, 3, 1⟩ .ja .ja .ja = some .besteht ∧ videoVerhandlung ⟨2026, 3, 1⟩ .nein .ja .ja = some .ausgeschlossen ∧
+    videoVerhandlung ⟨2026, 3, 1⟩ .ja .nein .ja = some .ausgeschlossen ∧ videoVerhandlung ⟨2026, 3, 1⟩ .ja .ja .nein = some .ausgeschlossen ∧
+    videoVerhandlung ⟨2026, 3, 1⟩ .ja .ja .offen = some .offen ∧ videoVerhandlung ⟨2023, 7, 13⟩ .ja .ja .ja = none := by decide
 
 theorem ausstr_einstellung122 :
     einstellungOderBestellung ⟨2026, 3, 1⟩ .ja = some .bestellung ∧ einstellungOderBestellung ⟨2026, 3, 1⟩ .nein = some .einstellung ∧
@@ -390,25 +450,32 @@ theorem ausstr_einstellung122 :
     einstellungBeschluss122 ⟨2026, 3, 1⟩ false true = some .besteht ∧ mitteilungEinstellung ⟨2026, 3, 1⟩ true false = some .besteht ∧
     mitteilungEinstellung ⟨2026, 3, 1⟩ false true = some .besteht ∧ mitteilungEinstellung ⟨2026, 3, 1⟩ false false = some .nichtGeregelt := by decide
 
+/-- Jede der Z 1 bis 5 fehlt je einmal; beim einstweiligen Vertreter fallen Z 4 und 5 weg. -/
 theorem ausstr_beschluss123 :
-    beschlussVollstaendig123 ⟨2026, 3, 1⟩ false ⟨true, true, false, false, true, true⟩ = some true ∧
-    beschlussVollstaendig123 ⟨2026, 3, 1⟩ false ⟨false, true, false, false, true, true⟩ = some false ∧
-    beschlussVollstaendig123 ⟨2026, 3, 1⟩ false ⟨true, false, false, false, true, true⟩ = some false ∧
-    beschlussVollstaendig123 ⟨2026, 3, 1⟩ false ⟨true, true, true, false, true, true⟩ = some false ∧
-    beschlussVollstaendig123 ⟨2026, 3, 1⟩ false ⟨true, true, true, true, true, true⟩ = some true ∧
-    beschlussVollstaendig123 ⟨2026, 3, 1⟩ false ⟨true, true, false, false, false, true⟩ = some false ∧
-    beschlussVollstaendig123 ⟨2026, 3, 1⟩ false ⟨true, true, false, false, true, false⟩ = some false ∧
-    beschlussVollstaendig123 ⟨2026, 3, 1⟩ true ⟨true, true, false, false, false, false⟩ = some true ∧
-    begruendungUndDarstellung ⟨2026, 3, 1⟩ = some .besteht ∧ befristungAnfechtbar ⟨2026, 3, 1⟩ = some .besteht := by decide
+    beschlussVollstaendig123 ⟨2026, 3, 1⟩ false ⟨true, true, true, true, true⟩ = some true ∧
+    beschlussVollstaendig123 ⟨2026, 3, 1⟩ false ⟨false, true, true, true, true⟩ = some false ∧
+    beschlussVollstaendig123 ⟨2026, 3, 1⟩ false ⟨true, false, true, true, true⟩ = some false ∧
+    beschlussVollstaendig123 ⟨2026, 3, 1⟩ false ⟨true, true, false, true, true⟩ = some false ∧
+    beschlussVollstaendig123 ⟨2026, 3, 1⟩ false ⟨true, true, true, false, true⟩ = some false ∧
+    beschlussVollstaendig123 ⟨2026, 3, 1⟩ false ⟨true, true, true, true, false⟩ = some false ∧
+    beschlussVollstaendig123 ⟨2026, 3, 1⟩ true ⟨true, true, true, false, false⟩ = some true ∧
+    beschlussVollstaendig123 ⟨2026, 3, 1⟩ true ⟨true, true, false, true, true⟩ = some false ∧
+    ausspruchVoraussetzungen123 ⟨2026, 3, 1⟩ .nichtUmfasst = some .besteht ∧
+    ausspruchVoraussetzungen123 ⟨2026, 3, 1⟩ .vonDerGerichtlichenVertretungUmfasst = some .nichtGeregelt ∧
+    begruendungErfuellt123 ⟨2026, 3, 1⟩ true .ja = some .ja ∧ begruendungErfuellt123 ⟨2026, 3, 1⟩ false .ja = some .nein ∧
+    begruendungErfuellt123 ⟨2026, 3, 1⟩ true .nein = some .nein ∧ begruendungErfuellt123 ⟨2026, 3, 1⟩ true .offen = some .offen ∧
+    befristungAnfechtbar ⟨2026, 3, 1⟩ = some .besteht := by decide
 
-/-- Beschluss am 1. 12. 2026: Höchstfrist am 1. 12. 2031. -/
+/-- Beschluss vom 10. 1. 2024: drei Jahre (10. 1. 2027, ein Sonntag, dann offen bis Montag, 11. 1.); ab 1. 7. 2025 fünf Jahre. -/
 theorem ausstr_befristung123 :
-    befristungZulaessig123 ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ ⟨2031, 12, 1⟩ = some .besteht ∧
-    befristungZulaessig123 ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ ⟨2031, 12, 2⟩ = some .ausgeschlossen ∧
-    befristungZulaessig123 ⟨2024, 1, 10⟩ ⟨2024, 1, 10⟩ ⟨2027, 1, 10⟩ = some .besteht ∧
-    befristungZulaessig123 ⟨2024, 1, 10⟩ ⟨2024, 1, 10⟩ ⟨2028, 1, 10⟩ = some .offen ∧
-    befristungZulaessig123 ⟨2024, 1, 10⟩ ⟨2024, 1, 10⟩ ⟨2029, 1, 10⟩ = some .offen ∧
-    befristungZulaessig123 ⟨2024, 1, 10⟩ ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ = some .ausgeschlossen := by decide +kernel
+    hoechstfristBeimBeschluss123 ⟨2025, 6, 30⟩ = ⟨2028, 6, 30⟩ ∧ hoechstfristBeimBeschluss123 ⟨2025, 7, 1⟩ = ⟨2030, 7, 1⟩ ∧
+    befristungZulaessig123 kalender2026 ⟨2024, 1, 10⟩ ⟨2027, 1, 10⟩ = some .besteht ∧
+    befristungZulaessig123 kalender2026 ⟨2024, 1, 10⟩ ⟨2027, 1, 11⟩ = some .offen ∧
+    befristungZulaessig123 kalender2026 ⟨2024, 1, 10⟩ ⟨2027, 1, 12⟩ = some .ausgeschlossen ∧
+    befristungZulaessig123 kalender2026 ⟨2024, 1, 10⟩ ⟨2028, 1, 10⟩ = some .ausgeschlossen ∧
+    befristungZulaessig123 kalender2026 ⟨2026, 12, 1⟩ ⟨2031, 12, 1⟩ = some .besteht ∧
+    befristungZulaessig123 kalender2026 ⟨2026, 12, 1⟩ ⟨2031, 12, 2⟩ = some .ausgeschlossen ∧
+    befristungZulaessig123 kalender2026 ⟨2018, 6, 30⟩ ⟨2020, 1, 1⟩ = none := by decide +kernel
 
 theorem ausstr_kosten124 :
     kostenteilung124 ⟨2026, 3, 1⟩ 100000 (some 40000) = some ⟨40000, 60000⟩ ∧ kostenteilung124 ⟨2026, 3, 1⟩ 100000 (some 100000) = some ⟨100000, 0⟩ ∧
@@ -416,11 +483,15 @@ theorem ausstr_kosten124 :
     kostenteilung124 ⟨2018, 6, 30⟩ 100000 (some 0) = none := by decide
 
 theorem ausstr_wirksamkeit125 :
-    vorlaeufigeWirksamkeit125 ⟨2026, 3, 1⟩ = some .ausgeschlossen ∧
-    bestellungWirktAm ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = true ∧ bestellungWirktAm ⟨2026, 2, 28⟩ ⟨2026, 3, 1⟩ = false ∧
-    verstaendigen126 ⟨2026, 3, 1⟩ ⟨.nein, true, false⟩ = some .besteht ∧ verstaendigen126 ⟨2026, 3, 1⟩ ⟨.nein, false, true⟩ = some .besteht ∧
-    verstaendigen126 ⟨2026, 3, 1⟩ ⟨.ja, false, false⟩ = some .besteht ∧ verstaendigen126 ⟨2026, 3, 1⟩ ⟨.nein, false, false⟩ = some .nichtGeregelt ∧
-    verstaendigen126 ⟨2026, 3, 1⟩ ⟨.offen, false, false⟩ = some .offen ∧ eintragungZvv126 ⟨2026, 3, 1⟩ = some .besteht ∧ eintragungZvv126 ⟨2018, 7, 31⟩ = none := by decide
+    vorlaeufigeWirksamkeit125 ⟨2026, 3, 1⟩ = some .ausgeschlossen ∧ vorlaeufigeWirksamkeit125 ⟨2018, 6, 30⟩ = none := by decide
+
+/-- Verständigung und Eintragung nach § 126, je Satz. -/
+theorem ausstr_verstaendigung126 :
+    verstaendigen126 ⟨2026, 3, 1⟩ .ja = some .besteht ∧ verstaendigen126 ⟨2026, 3, 1⟩ .nein = some .nichtGeregelt ∧ verstaendigen126 ⟨2026, 3, 1⟩ .offen = some .offen ∧
+    verstaendigenBeendeterVertreter126 ⟨2026, 3, 1⟩ true = some .besteht ∧ verstaendigenBeendeterVertreter126 ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧
+    eintragungVorbehaltRegister126 ⟨2026, 3, 1⟩ true true = some .besteht ∧ eintragungVorbehaltRegister126 ⟨2026, 3, 1⟩ true false = some .nichtGeregelt ∧
+    eintragungVorbehaltRegister126 ⟨2026, 3, 1⟩ false true = some .nichtGeregelt ∧ eintragungVorbehaltRegister126 ⟨2018, 7, 31⟩ true true = none ∧
+    eintragungZvv126 ⟨2018, 7, 1⟩ = some .besteht ∧ eintragungZvv126 ⟨2018, 6, 30⟩ = none := by decide
 
 theorem ausstr_rekurs_angehoerige :
     rekursAngehoerige127 ⟨2026, 3, 1⟩ .elternteil false .personDesVertreters = some .besteht ∧
@@ -430,31 +501,40 @@ theorem ausstr_rekurs_angehoerige :
     rekursAngehoerige127 ⟨2026, 3, 1⟩ .elternteil false .personDesRechtsbeistands = some .ausgeschlossen ∧
     rekursAngehoerige127 ⟨2026, 3, 1⟩ .elternteil false .einstellung = some .ausgeschlossen ∧
     rekursAngehoerige127 ⟨2026, 3, 1⟩ .elternteil true .personDesVertreters = some .ausgeschlossen ∧
-    rekursAngehoerige127 ⟨2026, 3, 1⟩ .sonstige false .personDesVertreters = some .ausgeschlossen ∧
-    kenntnisGeben127 ⟨2026, 3, 1⟩ .ehegatte false = some .besteht ∧ kenntnisGeben127 ⟨2026, 3, 1⟩ .ausVerfuegung true = some .ausgeschlossen ∧
-    kenntnisGeben127 ⟨2026, 3, 1⟩ .sonstige false = some .nichtGeregelt ∧ kenntnisGeben127 ⟨2026, 3, 1⟩ .lebensgefaehrte false = some .besteht ∧
-    kenntnisGeben127 ⟨2026, 3, 1⟩ .eingetragenerPartner false = some .besteht ∧ anhoeren127 ⟨2026, 3, 1⟩ false = some .besteht ∧
-    anhoeren127 ⟨2026, 3, 1⟩ true = some .nichtGeregelt := by decide
+    rekursAngehoerige127 ⟨2026, 3, 1⟩ .sonstige false .personDesVertreters = some .ausgeschlossen := by decide
+
+/-- Der Kreis des § 127 Abs 1 und die Ausnahmen der Abs 1 und 4. -/
+theorem ausstr_kenntnis127 :
+    kenntnisGeben127 ⟨2026, 3, 1⟩ .ehegatte false .nein .nein = some .besteht ∧ kenntnisGeben127 ⟨2026, 3, 1⟩ .eingetragenerPartner false .nein .nein = some .besteht ∧
+    kenntnisGeben127 ⟨2026, 3, 1⟩ .lebensgefaehrte false .nein .nein = some .besteht ∧ kenntnisGeben127 ⟨2026, 3, 1⟩ .elternteil false .nein .nein = some .besteht ∧
+    kenntnisGeben127 ⟨2026, 3, 1⟩ .volljaehrigesKind false .nein .nein = some .besteht ∧ kenntnisGeben127 ⟨2026, 3, 1⟩ .ausVerfuegung false .nein .nein = some .besteht ∧
+    kenntnisGeben127 ⟨2026, 3, 1⟩ .sonstige false .nein .nein = some .nichtGeregelt ∧ kenntnisGeben127 ⟨2026, 3, 1⟩ .ausVerfuegung true .nein .nein = some .ausgeschlossen ∧
+    kenntnisGeben127 ⟨2026, 3, 1⟩ .elternteil false .ja .nein = some .ausgeschlossen ∧ kenntnisGeben127 ⟨2026, 3, 1⟩ .elternteil false .nein .ja = some .ausgeschlossen ∧
+    kenntnisGeben127 ⟨2026, 3, 1⟩ .elternteil false .offen .nein = some .offen ∧
+    anhoeren127 ⟨2026, 3, 1⟩ true = some .besteht ∧ anhoeren127 ⟨2026, 3, 1⟩ false = some .nichtGeregelt := by decide
 
 /-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018). -/
 theorem ausstr_beginn120a_127 :
     let d : Datum := ⟨2018, 6, 30⟩
     sachverstaendigerBeiziehen d .ja true = none ∧ gutachtenOrdnungsgemaess d ⟨true, true, true, true⟩ = none ∧ verhandlungDurchfuehren d .ja true = none ∧
-    zuLaden121 d .rechtsbeistand = none ∧ amAufenthaltsort121 d .ja .ja = none ∧ ohnePersonVerhandeln d .ja .ja = none ∧ verlesen121 d true .ja = none ∧
-    beiziehung121 d true .ja = none ∧ informationNichtRechtskundiger d false = none ∧ einstellungOderBestellung d .ja = none ∧
-    einstellungBeschluss122 d true true = none ∧ mitteilungEinstellung d true true = none ∧ beschlussVollstaendig123 d false ⟨true, true, false, false, true, true⟩ = none ∧
-    befristungZulaessig123 d d ⟨2020, 1, 1⟩ = none ∧ begruendungUndDarstellung d = none ∧ befristungAnfechtbar d = none ∧
-    vorlaeufigeWirksamkeit125 d = none ∧ verstaendigen126 d ⟨.ja, true, true⟩ = none ∧ kenntnisGeben127 d .ehegatte false = none ∧
-    anhoeren127 d false = none ∧ rekursAngehoerige127 d .elternteil false .personDesVertreters = none := by decide
+    zuLaden121 d .rechtsbeistand = none ∧ zuLaden121 d .sonstige = none ∧ amAufenthaltsort121 d .ja .ja .ja = none ∧ ohnePersonVerhandeln d .ja .ja = none ∧
+    beweisaufnahme121 d .ja = none ∧ vortragPflicht121 d .sachverstaendiger true .ja = none ∧ beiziehungTraeger121 d .ja = none ∧ informationNichtRechtskundiger d false = none ∧
+    einstellungOderBestellung d .ja = none ∧ einstellungBeschluss122 d true true = none ∧ mitteilungEinstellung d true true = none ∧
+    beschlussVollstaendig123 d false ⟨true, true, true, true, true⟩ = none ∧ befristungAnfechtbar d = none ∧ ausspruchVoraussetzungen123 d .nichtUmfasst = none ∧
+    ausspruchVoraussetzungen123 d .vonDerGerichtlichenVertretungUmfasst = none ∧ begruendungErfuellt123 d true .ja = none ∧ verstaendigen126 d .ja = none ∧
+    verstaendigenBeendeterVertreter126 d true = none ∧ kenntnisGeben127 d .ehegatte false .nein .nein = none ∧ anhoeren127 d true = none ∧
+    rekursAngehoerige127 d .elternteil false .personDesVertreters = none := by decide
 
-/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+/-- Am ersten Geltungstag (1. Juli 2018) gibt jede Funktion ein Ergebnis. -/
 theorem ausstr_erstertag120a_127 :
-    (sachverstaendigerBeiziehen ⟨2018, 7, 1⟩ .ja true).isSome = true ∧ (gutachtenOrdnungsgemaess ⟨2018, 7, 1⟩ ⟨true, true, true, true⟩).isSome = true ∧ (verhandlungDurchfuehren ⟨2018, 7, 1⟩ .ja true).isSome = true ∧
-    (zuLaden121 ⟨2018, 7, 1⟩ .rechtsbeistand).isSome = true ∧ (amAufenthaltsort121 ⟨2018, 7, 1⟩ .ja .ja).isSome = true ∧ (ohnePersonVerhandeln ⟨2018, 7, 1⟩ .ja .ja).isSome = true ∧
-    (verlesen121 ⟨2018, 7, 1⟩ true .ja).isSome = true ∧ (beiziehung121 ⟨2018, 7, 1⟩ true .ja).isSome = true ∧ (informationNichtRechtskundiger ⟨2018, 7, 1⟩ false).isSome = true ∧
-    (einstellungOderBestellung ⟨2018, 7, 1⟩ .ja).isSome = true ∧ (einstellungBeschluss122 ⟨2018, 7, 1⟩ true true).isSome = true ∧ (mitteilungEinstellung ⟨2018, 7, 1⟩ true true).isSome = true ∧
-    (beschlussVollstaendig123 ⟨2018, 7, 1⟩ false ⟨true, true, false, false, true, true⟩).isSome = true ∧ (befristungZulaessig123 ⟨2018, 7, 1⟩ ⟨2018, 7, 1⟩ ⟨2020, 1, 1⟩).isSome = true ∧ (begruendungUndDarstellung ⟨2018, 7, 1⟩).isSome = true ∧
-    (befristungAnfechtbar ⟨2018, 7, 1⟩).isSome = true ∧ (vorlaeufigeWirksamkeit125 ⟨2018, 7, 1⟩).isSome = true ∧ (verstaendigen126 ⟨2018, 7, 1⟩ ⟨.ja, true, true⟩).isSome = true ∧
-    (kenntnisGeben127 ⟨2018, 7, 1⟩ .ehegatte false).isSome = true ∧ (anhoeren127 ⟨2018, 7, 1⟩ false).isSome = true ∧ (rekursAngehoerige127 ⟨2018, 7, 1⟩ .elternteil false .personDesVertreters).isSome = true := by decide
+    let d : Datum := ⟨2018, 7, 1⟩
+    (sachverstaendigerBeiziehen d .ja true).isSome = true ∧ (gutachtenOrdnungsgemaess d ⟨true, true, true, true⟩).isSome = true ∧ (verhandlungDurchfuehren d .ja true).isSome = true ∧
+    (zuLaden121 d .rechtsbeistand).isSome = true ∧ (zuLaden121 d .sonstige).isSome = true ∧ (amAufenthaltsort121 d .ja .ja .ja).isSome = true ∧ (ohnePersonVerhandeln d .ja .ja).isSome = true ∧
+    (beweisaufnahme121 d .ja).isSome = true ∧ (vortragPflicht121 d .sachverstaendiger true .ja).isSome = true ∧ (beiziehungTraeger121 d .ja).isSome = true ∧ (informationNichtRechtskundiger d false).isSome = true ∧
+    (einstellungOderBestellung d .ja).isSome = true ∧ (einstellungBeschluss122 d true true).isSome = true ∧ (mitteilungEinstellung d true true).isSome = true ∧
+    (beschlussVollstaendig123 d false ⟨true, true, true, true, true⟩).isSome = true ∧ (befristungAnfechtbar d).isSome = true ∧ (ausspruchVoraussetzungen123 d .nichtUmfasst).isSome = true ∧
+    (ausspruchVoraussetzungen123 d .vonDerGerichtlichenVertretungUmfasst).isSome = true ∧ (begruendungErfuellt123 d true .ja).isSome = true ∧ (verstaendigen126 d .ja).isSome = true ∧
+    (verstaendigenBeendeterVertreter126 d true).isSome = true ∧ (kenntnisGeben127 d .ehegatte false .nein .nein).isSome = true ∧ (anhoeren127 d true).isSome = true ∧
+    (rekursAngehoerige127 d .elternteil false .personDesVertreters).isSome = true := by decide
 
 end AustrianLawLean.AussStrG.ErwachsenenvertreterBeschluss

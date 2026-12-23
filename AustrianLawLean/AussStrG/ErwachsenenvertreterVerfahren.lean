@@ -8,7 +8,7 @@ import AustrianLawLean.AussStrG.Geltung
 # Einleitung, Abklärung, Erstanhörung, Rechtsbeistand und einstweiliger Erwachsenenvertreter (§§ 117 bis 120 AußStrG)
 
 Wie das Verfahren über die Bestellung eines gerichtlichen Erwachsenenvertreters beginnt, wann der Erwachsenenschutzverein abklärt, wie die erste Anhörung abläuft, wer die betroffene Person vertritt und wann es schon vor dem
-Ende einen einstweiligen Vertreter gibt. **Ab wann:** seit 1. Juli 2018 (§ 207m Abs 1), § 118 Abs 4 (Videoanhörung) seit 14. Juli 2023 (§ 207q), § 120 Abs 3 seit 1. August 2018 (§ 207o); für frühere Tage ‚none‘.
+Ende einen einstweiligen Vertreter gibt. **Ab wann:** seit 1. Juli 2018 (§ 207m Abs 1), § 118 Abs 4 (Videoanhörung) seit 14. Juli 2023 (§ 207q), § 120 Abs 3 Satz 1 bis 3 gleichfalls seit 1. Juli 2018 (die Sätze standen schon in der Fassung vom 15. Juli 2018 gleichlautend, `NOR40192612`); für frühere Tage ‚none‘.
 Verfahren, die am 1. Juli 2018 anhängig waren, regelt `AussStrG.Geltung.fortsetzung207m`. Die Voraussetzungen der Erwachsenenvertretung selbst stehen in `ABGB.Erwachsenenschutz`, die Zustellungen in
 `AussStrG.ErwachsenenschutzVerfahrensrechte`, Bestellung und Ende in `AussStrG.ErwachsenenvertreterBeschluss`.
 
@@ -59,7 +59,7 @@ Sachwalterrecht ergangen; das Gesetz verwendet heute den Erwachsenenvertreter.
 * § 119, OGH **RS0133168** (`ECLI:AT:OGH0002:2020:RS0133168`, 3Ob12/20s; 6Ob208/24t; 2025-04-25): »Der Bestellung eines einstweiligen Erwachsenenvertreters kommt gemäß § 120 Abs 1 AußStrG – ebenso wie der Bestellung eines Rechtsbeistands im Verfahren gemäß § 119 AußStrG – (ex lege) sofortige Wirksamkeit zu. Da es sich hiebei um eine lex specialis zu § 44 AußStrG handelt, ist eine Zuerkennung sofortiger Verbindlichkeit der (ursprünglichen) Erwachsenenvertreterbestellung weder zulässig noch erforderlich, um eine vorübergehende Unterbrechung der Vertretung des Betroffenen zu vermeiden; die Stellung des Revisionsrekurswerbers als einstweiliger Erwachsenenvertreter endet daher – analog § 44 Abs 1 AußStrG – ungeachtet der Aufhebung der Beschlüsse der Vorinstanzen erst mit Wirksamkeit der Bestellung einer anderen Person zum Rechtsbeistand im Verfahren und zum einstweiligen Erwachsenenvertreter des Betroffenen, die bereits mit Zustellung des Bestellungsbeschlusses eintritt.« Einordnung: im Modell berücksichtigt: sofortige Wirksamkeit in `rechtsbeistandSofortWirksam` und `einstweiligSofortWirksam`.
 * § 119, OGH **RS0124569** (`ECLI:AT:OGH0002:2008:RS0124569`, 2Ob173/08t; 1Ob3/09m; 2024-12-11): »Die Bestellung eines Verfahrenssachwalters wird (weiterhin) bereits mit der Zustellung des Bestellungsbeschlusses wirksam.« Einordnung: ebenso: mit Zustellung des Bestellungsbeschlusses wirksam.
 * § 119, OGH **RS0128198** (`ECLI:AT:OGH0002:2012:RS0128198`, 1Ob97/12i; 6Ob221/14i; 2015-05-21): »Nach § 119 Satz 3 AußStrG endet die Vertretungsbefugnis des Verfahrenssachwalters nicht bereits mit dem Zeitpunkt, in dem dem Gericht die Bevollmächtigung eines von der betroffenen Person selbst gewählten Vertreters angezeigt wird. Der Beschluss des Gerichts, mit dem der Verfahrenssachwalter enthoben wird, wirkt konstitutiv.« Einordnung: im Modell berücksichtigt in `rechtsbeistandEntheben`: die Enthebung wirkt erst mit dem Beschluss (konstitutiv).
-* § 119, OGH **RS0133906** (`ECLI:AT:OGH0002:2022:RS0133906`, 5Ob224/21h; 2022-01-27): »Wird – als Ausnahme – bereits vor Durchführung einer Erstanhörung ein einstweiliger Erwachsenenvertreter bestellt, weil entweder die Voraussetzungen des § 120 Abs 2 AußStrG vorliegen oder die betroffene Person durch ihr Verhalten eine Erstanhörung verhindert bzw unbekannten Aufenthalts ist, bedarf es zur Wahrnehmung der Interessen des Betroffenen eines Rechtsbeistands nach § 119 AußStrG, der ihn vertritt und in seinem Namen Verfahrenshandlungen vornehmen (Rechtsmittel ergreifen) kann.« Einordnung: im Modell berücksichtigt in `einstweiligVorAbklaerung`: die Verhinderung der Erstanhörung nennt der Wortlaut nicht; deshalb offen.
+* § 119, OGH **RS0133906** (`ECLI:AT:OGH0002:2022:RS0133906`, 5Ob224/21h; 2022-01-27): »Wird – als Ausnahme – bereits vor Durchführung einer Erstanhörung ein einstweiliger Erwachsenenvertreter bestellt, weil entweder die Voraussetzungen des § 120 Abs 2 AußStrG vorliegen oder die betroffene Person durch ihr Verhalten eine Erstanhörung verhindert bzw unbekannten Aufenthalts ist, bedarf es zur Wahrnehmung der Interessen des Betroffenen eines Rechtsbeistands nach § 119 AußStrG, der ihn vertritt und in seinem Namen Verfahrenshandlungen vornehmen (Rechtsmittel ergreifen) kann.« Einordnung: im Modell berücksichtigt in `rechtsbeistand119`: wird der einstweilige Vertreter vor der Erstanhörung bestellt, ist für einen Rechtsbeistand zu sorgen, auch ohne Fortsetzungsbeschluss.
 * § 119, OGH **RS0134418** (`ECLI:AT:OGH0002:2023:RS0134418`, 4Ob238/22m; 2023-04-25): »Der Rechtsbeistand ist hinsichtlich seiner eigenen Bestellung rechtsmittellegitimiert.« Einordnung: gelesen: der Rechtsbeistand kann seine Bestellung anfechten; im Modell nicht nachgebaut (§ 45).
 * § 120, OGH **RS0117006** (`ECLI:AT:OGH0002:2002:RS0117006`, 1Ob208/02y; 4Ob83/04s (4Ob84/04p); 2025-04-25): »Die Frage, ob es das Wohl des Betroffenen im Sinne des §238 Abs2 AußStrG erfordert, ihm zur Besorgung (sonstiger) dringender Angelegenheiten für die Dauer des Verfahrens einen einstweiligen Sachwalter zu bestellen, kann regelmäßig nur anhand der jeweiligen Umstände des konkreten Einzelfalls beurteilt werden.« Einordnung: gelesen: ob das Wohl den einstweiligen Vertreter erfordert, ist Einzelfallfrage (Wertung).
 * § 120, OGH **RS0117005** (`ECLI:AT:OGH0002:2002:RS0117005`, 1Ob208/02y; 8Ob81/12p; 2023-06-27): »Liegen ausreichende Anhaltspunkte dafür vor, dass der Betroffene nicht in ausreichendem Maße in der Lage ist, seine dringenden Angelegenheiten selbst zu besorgen, hat das Gericht für die Dauer des Verfahrens einen einstweiligen Sachwalter zu bestellen.« Einordnung: gelesen (zu § 238 AußStrG 1854): bei Anhaltspunkten ist einer zu bestellen.
@@ -74,14 +74,14 @@ Sachwalterrecht ergangen; das Gesetz verwendet heute den Erwachsenenvertreter.
 
 ## Spannungen
 
-### § 120 Abs 2: Verhindert die Person selbst die Erstanhörung, erlaubt der OGH die einstweilige Bestellung davor
+### § 120 Abs 2: Ob die strengen Voraussetzungen auch gelten, wenn die Erstanhörung an der Person selbst scheitert, ist offen
 **Art:** Gerichte
 
 **Wortlaut:** § 120 Abs 2 „Ein einstweiliger Erwachsenenvertreter kann erst nach Abklärung durch den Erwachsenenschutzverein und Durchführung der Erstanhörung bestellt werden, es sei denn, dass sonst ein erheblicher und unwiederbringlicher Nachteil für die betroffene Person zu befürchten ist.“ (`NOR40204941`)
 
-**Rechtsprechung:** OGH RS0133906: »Wird – als Ausnahme – bereits vor Durchführung einer Erstanhörung ein einstweiliger Erwachsenenvertreter bestellt, weil entweder die Voraussetzungen des § 120 Abs 2 AußStrG vorliegen oder die betroffene Person durch ihr Verhalten eine Erstanhörung verhindert bzw unbekannten Aufenthalts ist«
+**Rechtsprechung:** OGH 5 Ob 224/21h, Rz 3.4.4 (27. 1. 2022): Die Abklärung war erfolgt, die Erstanhörung wurde vergeblich versucht, der Aufenthalt war unbekannt. Ob dafür die strengen Kriterien gelten, »scheint fraglich«; offen gelassen, weil die Voraussetzungen ohnehin vorlagen. RS0133906 (dieselbe Entscheidung) betrifft den Rechtsbeistand nach § 119 bei einer Bestellung vor der Erstanhörung.
 
-**Modell:** `einstweiligVorAbklaerung` gibt bei Verhinderung ohne den drohenden Nachteil ‚offen‘.
+**Modell:** `einstweiligVorAbklaerung` gibt ‚offen‘, wenn abgeklärt ist und die Person die Erstanhörung verhindert, ohne dass der Nachteil feststeht. Ohne Abklärung bleibt es beim Wortlaut.
 
 **Wortlautfragen.**
 * § 117 Abs 2: Wie der Tag ‚drei Monate vor Erreichen der Volljährigkeit‘ bei Geburtstagen am Monatsende zu rechnen ist, sagt das Gesetz nicht (Annahme unten).
@@ -106,7 +106,7 @@ Sachwalterrecht ergangen; das Gesetz verwendet heute den Erwachsenenvertreter.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 117 bis 120 AußStrG, OGH RS0006610, RS0133906, RS0133168 (Einleitung, Erstanhörung, Rechtsbeistand, einstweiliger Erwachsenenvertreter) | `ausstr_einleitung_minderjaehrige`, `ausstr_clearing117a`, `ausstr_einstweilig`
+-- Modultabelle: §§ 117 bis 120 AußStrG, OGH RS0006610, RS0133906, RS0133168, 5Ob224/21h (Einleitung, Erstanhörung, Rechtsbeistand, einstweiliger Erwachsenenvertreter) | `ausstr_einleitung_minderjaehrige`, `ausstr_clearing117a`, `ausstr_einstweilig`
 
 namespace AustrianLawLean.AussStrG.ErwachsenenvertreterVerfahren
 
@@ -148,7 +148,8 @@ def einleitungWegenAlters (tag geb : Datum) : Option Ausgang :=
 
 /-- **§ 117 Abs 2:** Ist die Bestellung an diesem Tag wirksam? Nur mit Rechtskraft (`AussStrG.ErwachsenenvertreterBeschluss`, § 125) und nicht vor Eintritt der Volljährigkeit.
     * @key 20003047/p117/abs2 -/
-def bestellungWirksam117 (tag rechtskraft geb : Datum) : Bool := !tag.lt rechtskraft && !tag.lt (Datum.geburtstag geb 18)
+def bestellungWirksam117 (tag rechtskraft geb : Datum) : Option Bool :=
+  nurGeltend 117 2 tag (!tag.lt rechtskraft && !tag.lt (Datum.geburtstag geb 18))
 
 /-- **§ 117a Abs 1 Satz 1:** Hat das Gericht zunächst den Erwachsenenschutzverein mit der Abklärung zu beauftragen? Ja bei konkreten und begründeten Anhaltspunkten.
     * @key 20003047/p117a/abs1/satz1 -/
@@ -167,9 +168,10 @@ structure Beilagen117a where
 
 /-- **§ 117a Abs 1 Satz 2:** Sind die vom Gericht beizuschaffenden Unterlagen dem Auftrag beigelegt?
     * @key 20003047/p117a/abs1/satz2 -/
-def beilagenVollstaendig117a (b : Beilagen117a) : Wertung :=
-  Wertung.und (Wertung.ofBool (b.grundbuchauszug && b.firmenbuchauszug && b.uebersichtAnhaengigeVerfahren && b.sozialversicherungsstatus))
-    (Wertung.oder (Wertung.nicht b.weitereErforderlich) (Wertung.ofBool b.weitereBeigelegt))
+def beilagenVollstaendig117a (tag : Datum) (b : Beilagen117a) : Option Wertung :=
+  nurAb fassungAb116a tag
+    (Wertung.und (Wertung.ofBool (b.grundbuchauszug && b.firmenbuchauszug && b.uebersichtAnhaengigeVerfahren && b.sozialversicherungsstatus))
+      (Wertung.oder (Wertung.nicht b.weitereErforderlich) (Wertung.ofBool b.weitereBeigelegt)))
 
 /-- **§ 117a Abs 2:** Ist die betroffene Person zu verständigen? Ja, wenn der Verein befasst wird.
     * @key 20003047/p117a/abs2 -/
@@ -233,12 +235,12 @@ inductive Rechtsbeistand where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- **§ 119 Satz 1 und 2:** Wer ist Rechtsbeistand, wenn das Verfahren fortgesetzt wird?
+/-- **§ 119 Satz 1 und 2 (mit RS0133906):** Wer ist Rechtsbeistand, wenn das Verfahren fortgesetzt wird oder schon vor der Erstanhörung ein einstweiliger Vertreter bestellt wurde?
     * @key 20003047/p119/t1/satz1
     * @key 20003047/p119/t1/satz2 -/
-def rechtsbeistand119 (tag : Datum) (fortgesetzt : Bool) (geeigneterVertreterVorhanden : Wertung) : Option Rechtsbeistand :=
+def rechtsbeistand119 (tag : Datum) (fortgesetzt einstweiligVorErstanhoerungBestellt : Bool) (geeigneterVertreterVorhanden : Wertung) : Option Rechtsbeistand :=
   nurGeltend 119 1 tag
-    (if !fortgesetzt then .nichtGeregelt
+    (if !(fortgesetzt || einstweiligVorErstanhoerungBestellt) then .nichtGeregelt
      else match geeigneterVertreterVorhanden with | .ja => .vorhandenerVertreter | .nein => .bestellen | .offen => .offen)
 
 /-- **§ 119 Satz 2 (mit RS0133168, RS0124569):** Ist die Bestellung des Rechtsbeistands sofort wirksam? Ja, die Bestimmung sagt es. -/
@@ -265,7 +267,7 @@ def einstweiligBesteht (tag : Datum) (verfahrenRechtskraeftigBeendet : Bool) : O
   nurGeltend 120 1 tag (if verfahrenRechtskraeftigBeendet then .ausgeschlossen else .nichtGeregelt)
 
 /-- **§ 120 Abs 2 Satz 1:** Darf jetzt ein einstweiliger Vertreter bestellt werden? Nach Abklärung und Erstanhörung; davor nur, wenn sonst ein erheblicher und unwiederbringlicher Nachteil zu befürchten ist. Verhindert die Person die
-    Erstanhörung (RS0133906), ist das Ergebnis ohne diesen Nachteil offen.
+    Erstanhörung und ist abgeklärt, ist das Ergebnis ohne diesen Nachteil offen (5 Ob 224/21h Rz 3.4.4).
     * @key 20003047/p120/abs2/satz1 -/
 def einstweiligVorAbklaerung (tag : Datum) (abgeklaert erstanhoert personVerhindertErstanhoerung : Bool) (erheblicherNachteil unwiederbringlicherNachteil : Wertung) : Option Ausgang :=
   nurGeltend 120 2 tag
@@ -273,7 +275,7 @@ def einstweiligVorAbklaerung (tag : Datum) (abgeklaert erstanhoert personVerhind
      else match Wertung.und erheblicherNachteil unwiederbringlicherNachteil with
        | .ja => .besteht
        | .offen => .offen
-       | .nein => if personVerhindertErstanhoerung then .offen else .ausgeschlossen)
+       | .nein => if personVerhindertErstanhoerung && abgeklaert then .offen else .ausgeschlossen)
 
 /-- **§ 120 Abs 2 Satz 2:** Sind Abklärung und Erstanhörung nachzuholen? Ja, wenn ohne sie bestellt wurde.
     * @key 20003047/p120/abs2/satz2 -/
@@ -283,15 +285,15 @@ def nachholenPflicht (tag : Datum) (ohneAbklaerungOderErstanhoerungBestellt : Bo
 /-- **§ 120 Abs 3 Satz 1:** Kann ein einstweiliger Vertreter für denselben Wirkungsbereich wie ein schon eingesetzter bestellt werden? Ja.
     * @key 20003047/p120/abs3/satz1 -/
 def einstweiligNebenBestehendemVertreter (tag : Datum) (gleicherWirkungsbereich : Bool) : Option Ausgang :=
-  nurGeltend 120 3 tag (if gleicherWirkungsbereich then .besteht else .nichtGeregelt)
+  nurAb fassungAb116a tag (if gleicherWirkungsbereich then .besteht else .nichtGeregelt)
 
 /-- **§ 120 Abs 3 Satz 2:** Gelten die Regelungen über die gerichtliche Erwachsenenvertretung auch für die einstweilige? Ja, im Übrigen.
     * @key 20003047/p120/abs3/satz2 -/
-def einstweiligRegelnGerichtlich (tag : Datum) : Option Ausgang := nurGeltend 120 3 tag .besteht
+def einstweiligRegelnGerichtlich (tag : Datum) : Option Ausgang := nurAb fassungAb116a tag .besteht
 
 /-- **§ 120 Abs 3 Satz 3:** Ist die einstweilige Erwachsenenvertretung im Zentralen Vertretungsverzeichnis einzutragen? Ja.
     * @key 20003047/p120/abs3/satz3 -/
-def einstweiligEinzutragen (tag : Datum) : Option Ausgang := nurGeltend 120 3 tag .besteht
+def einstweiligEinzutragen (tag : Datum) : Option Ausgang := nurAb fassungAb116a tag .besteht
 
 theorem ausstr_einleitung117 :
     einleitung117 ⟨2026, 3, 1⟩ .antragDerPerson .nein = some .besteht ∧ einleitung117 ⟨2026, 3, 1⟩ .vonAmtsWegen .ja = some .besteht ∧
@@ -304,16 +306,17 @@ theorem ausstr_einleitung_minderjaehrige :
     fruehesteEinleitung ⟨2008, 6, 15⟩ = ⟨2026, 3, 15⟩ ∧ fruehesteEinleitung ⟨2008, 2, 29⟩ = ⟨2025, 11, 28⟩ ∧
     fruehesteEinleitung ⟨2008, 3, 31⟩ = ⟨2025, 12, 31⟩ ∧ fruehesteEinleitung ⟨2008, 5, 31⟩ = ⟨2026, 2, 28⟩ ∧ fruehesteEinleitung ⟨2008, 4, 15⟩ = ⟨2026, 1, 15⟩ ∧
     einleitungWegenAlters ⟨2026, 3, 14⟩ ⟨2008, 6, 15⟩ = some .ausgeschlossen ∧ einleitungWegenAlters ⟨2026, 3, 15⟩ ⟨2008, 6, 15⟩ = some .nichtGeregelt ∧
-    bestellungWirksam117 ⟨2026, 6, 14⟩ ⟨2026, 5, 1⟩ ⟨2008, 6, 15⟩ = false ∧ bestellungWirksam117 ⟨2026, 6, 15⟩ ⟨2026, 5, 1⟩ ⟨2008, 6, 15⟩ = true ∧
-    bestellungWirksam117 ⟨2026, 6, 30⟩ ⟨2026, 7, 1⟩ ⟨2008, 6, 15⟩ = false := by decide
+    bestellungWirksam117 ⟨2026, 6, 14⟩ ⟨2026, 5, 1⟩ ⟨2008, 6, 15⟩ = some false ∧ bestellungWirksam117 ⟨2026, 6, 15⟩ ⟨2026, 5, 1⟩ ⟨2008, 6, 15⟩ = some true ∧
+    bestellungWirksam117 ⟨2026, 6, 30⟩ ⟨2026, 7, 1⟩ ⟨2008, 6, 15⟩ = some false ∧ bestellungWirksam117 ⟨2018, 6, 30⟩ ⟨2018, 5, 1⟩ ⟨2000, 1, 1⟩ = none := by decide
 
 theorem ausstr_clearing117a :
     clearingPflicht ⟨2026, 3, 1⟩ .ja = some .besteht ∧ clearingPflicht ⟨2026, 3, 1⟩ .nein = some .nichtGeregelt ∧ clearingPflicht ⟨2026, 3, 1⟩ .offen = some .offen ∧
-    beilagenVollstaendig117a ⟨true, true, true, true, .nein, false⟩ = .ja ∧ beilagenVollstaendig117a ⟨true, true, true, false, .nein, false⟩ = .nein ∧
-    beilagenVollstaendig117a ⟨true, true, true, true, .ja, false⟩ = .nein ∧ beilagenVollstaendig117a ⟨true, true, true, true, .ja, true⟩ = .ja ∧
-    beilagenVollstaendig117a ⟨true, true, true, true, .offen, false⟩ = .offen ∧
-    beilagenVollstaendig117a ⟨false, true, true, true, .nein, false⟩ = .nein ∧ beilagenVollstaendig117a ⟨true, false, true, true, .nein, false⟩ = .nein ∧
-    beilagenVollstaendig117a ⟨true, true, false, true, .nein, false⟩ = .nein ∧
+    beilagenVollstaendig117a ⟨2026, 3, 1⟩ ⟨true, true, true, true, .nein, false⟩ = some .ja ∧ beilagenVollstaendig117a ⟨2026, 3, 1⟩ ⟨true, true, true, false, .nein, false⟩ = some .nein ∧
+    beilagenVollstaendig117a ⟨2026, 3, 1⟩ ⟨true, true, true, true, .ja, false⟩ = some .nein ∧ beilagenVollstaendig117a ⟨2026, 3, 1⟩ ⟨true, true, true, true, .ja, true⟩ = some .ja ∧
+    beilagenVollstaendig117a ⟨2026, 3, 1⟩ ⟨true, true, true, true, .offen, false⟩ = some .offen ∧
+    beilagenVollstaendig117a ⟨2026, 3, 1⟩ ⟨false, true, true, true, .nein, false⟩ = some .nein ∧ beilagenVollstaendig117a ⟨2026, 3, 1⟩ ⟨true, false, true, true, .nein, false⟩ = some .nein ∧
+    beilagenVollstaendig117a ⟨2026, 3, 1⟩ ⟨true, true, false, true, .nein, false⟩ = some .nein ∧
+    beilagenVollstaendig117a ⟨2018, 6, 30⟩ ⟨true, true, true, true, .nein, false⟩ = none ∧
     verstaendigungVonBefassung ⟨2026, 3, 1⟩ true = some .besteht ∧ verstaendigungVonBefassung ⟨2026, 3, 1⟩ false = some .nichtGeregelt := by decide
 
 theorem ausstr_erstanhoerung :
@@ -332,8 +335,9 @@ theorem ausstr_erstanhoerung :
     videoErstanhoerung ⟨2026, 3, 1⟩ .offen .ja .ja = some .offen ∧ videoErstanhoerung ⟨2023, 7, 13⟩ .ja .ja .ja = none := by decide
 
 theorem ausstr_rechtsbeistand119 :
-    rechtsbeistand119 ⟨2026, 3, 1⟩ true .nein = some .bestellen ∧ rechtsbeistand119 ⟨2026, 3, 1⟩ true .ja = some .vorhandenerVertreter ∧
-    rechtsbeistand119 ⟨2026, 3, 1⟩ true .offen = some .offen ∧ rechtsbeistand119 ⟨2026, 3, 1⟩ false .nein = some .nichtGeregelt ∧
+    rechtsbeistand119 ⟨2026, 3, 1⟩ true false .nein = some .bestellen ∧ rechtsbeistand119 ⟨2026, 3, 1⟩ true false .ja = some .vorhandenerVertreter ∧
+    rechtsbeistand119 ⟨2026, 3, 1⟩ true false .offen = some .offen ∧ rechtsbeistand119 ⟨2026, 3, 1⟩ false false .nein = some .nichtGeregelt ∧
+    rechtsbeistand119 ⟨2026, 3, 1⟩ false true .nein = some .bestellen ∧ rechtsbeistand119 ⟨2026, 3, 1⟩ false true .ja = some .vorhandenerVertreter ∧
     rechtsbeistandSofortWirksam ⟨2026, 3, 1⟩ = some .besteht ∧
     rechtsbeistandEntheben ⟨2026, 3, 1⟩ true true .ja = some .besteht ∧ rechtsbeistandEntheben ⟨2026, 3, 1⟩ true false .ja = some .nichtGeregelt ∧
     rechtsbeistandEntheben ⟨2026, 3, 1⟩ false true .ja = some .nichtGeregelt ∧ rechtsbeistandEntheben ⟨2026, 3, 1⟩ true true .nein = some .nichtGeregelt ∧
@@ -349,31 +353,33 @@ theorem ausstr_einstweilig :
     einstweiligVorAbklaerung ⟨2026, 3, 1⟩ false true false .ja .nein = some .ausgeschlossen ∧
     einstweiligVorAbklaerung ⟨2026, 3, 1⟩ false false false .ja .ja = some .besteht ∧
     einstweiligVorAbklaerung ⟨2026, 3, 1⟩ false false false .offen .ja = some .offen ∧
-    einstweiligVorAbklaerung ⟨2026, 3, 1⟩ false false true .nein .nein = some .offen ∧
+    einstweiligVorAbklaerung ⟨2026, 3, 1⟩ true false true .nein .nein = some .offen ∧
+    einstweiligVorAbklaerung ⟨2026, 3, 1⟩ false false true .nein .nein = some .ausgeschlossen ∧
     nachholenPflicht ⟨2026, 3, 1⟩ true = some .besteht ∧ nachholenPflicht ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧
     einstweiligNebenBestehendemVertreter ⟨2026, 3, 1⟩ true = some .besteht ∧ einstweiligNebenBestehendemVertreter ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧
-    einstweiligEinzutragen ⟨2026, 3, 1⟩ = some .besteht ∧ einstweiligEinzutragen ⟨2018, 7, 31⟩ = none ∧ einstweiligRegelnGerichtlich ⟨2026, 3, 1⟩ = some .besteht := by decide
+    einstweiligEinzutragen ⟨2026, 3, 1⟩ = some .besteht ∧ einstweiligEinzutragen ⟨2018, 6, 30⟩ = none ∧ einstweiligRegelnGerichtlich ⟨2026, 3, 1⟩ = some .besteht := by decide
 
-/-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018; § 120 Abs 3 erst ab 1. August 2018). -/
+/-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018). -/
 theorem ausstr_beginn117_120 :
     let d : Datum := ⟨2018, 6, 30⟩
-    let e : Datum := ⟨2018, 7, 31⟩
     einleitung117 d .antragDerPerson .ja = none ∧ einleitungWegenAlters d ⟨2008, 6, 15⟩ = none ∧ clearingPflicht d .ja = none ∧
     verstaendigungVonBefassung d true = none ∧ erstanhoerungVollstaendig d ⟨true, true, true, true⟩ = none ∧ erstanhoerungNachZustaendigkeitswechsel d true = none ∧
-    massnahme118 d .zwangsweiseVorfuehrung .ja .ja .ja = none ∧ rechtshilfe118 d .ja = none ∧ rechtsbeistand119 d true .nein = none ∧
+    massnahme118 d .zwangsweiseVorfuehrung .ja .ja .ja = none ∧ rechtshilfe118 d .ja = none ∧ rechtsbeistand119 d true false .nein = none ∧
     rechtsbeistandSofortWirksam d = none ∧ rechtsbeistandEntheben d true true .ja = none ∧ einstweiligBestellen d .ja .ja = none ∧
     einstweiligSofortWirksam d = none ∧ einstweiligBesteht d true = none ∧ einstweiligVorAbklaerung d true true false .ja .ja = none ∧
-    nachholenPflicht d true = none ∧ einstweiligNebenBestehendemVertreter e true = none ∧ einstweiligRegelnGerichtlich e = none ∧
-    einstweiligEinzutragen e = none := by decide
+    nachholenPflicht d true = none ∧ einstweiligNebenBestehendemVertreter d true = none ∧ einstweiligRegelnGerichtlich d = none ∧
+    einstweiligEinzutragen d = none ∧ bestellungWirksam117 d d ⟨2000, 1, 1⟩ = none ∧
+    beilagenVollstaendig117a d ⟨true, true, true, true, .nein, false⟩ = none := by decide
 
-/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli 2018). -/
 theorem ausstr_erstertag117_120 :
     (einleitung117 ⟨2018, 7, 1⟩ .antragDerPerson .ja).isSome = true ∧ (einleitungWegenAlters ⟨2018, 7, 1⟩ ⟨2008, 6, 15⟩).isSome = true ∧ (clearingPflicht ⟨2018, 7, 1⟩ .ja).isSome = true ∧
     (verstaendigungVonBefassung ⟨2018, 7, 1⟩ true).isSome = true ∧ (erstanhoerungVollstaendig ⟨2018, 7, 1⟩ ⟨true, true, true, true⟩).isSome = true ∧ (erstanhoerungNachZustaendigkeitswechsel ⟨2018, 7, 1⟩ true).isSome = true ∧
-    (massnahme118 ⟨2018, 7, 1⟩ .zwangsweiseVorfuehrung .ja .ja .ja).isSome = true ∧ (rechtshilfe118 ⟨2018, 7, 1⟩ .ja).isSome = true ∧ (rechtsbeistand119 ⟨2018, 7, 1⟩ true .nein).isSome = true ∧
+    (massnahme118 ⟨2018, 7, 1⟩ .zwangsweiseVorfuehrung .ja .ja .ja).isSome = true ∧ (rechtshilfe118 ⟨2018, 7, 1⟩ .ja).isSome = true ∧ (rechtsbeistand119 ⟨2018, 7, 1⟩ true false .nein).isSome = true ∧
     (rechtsbeistandSofortWirksam ⟨2018, 7, 1⟩).isSome = true ∧ (rechtsbeistandEntheben ⟨2018, 7, 1⟩ true true .ja).isSome = true ∧ (einstweiligBestellen ⟨2018, 7, 1⟩ .ja .ja).isSome = true ∧
     (einstweiligSofortWirksam ⟨2018, 7, 1⟩).isSome = true ∧ (einstweiligBesteht ⟨2018, 7, 1⟩ true).isSome = true ∧ (einstweiligVorAbklaerung ⟨2018, 7, 1⟩ true true false .ja .ja).isSome = true ∧
-    (nachholenPflicht ⟨2018, 7, 1⟩ true).isSome = true ∧ (einstweiligNebenBestehendemVertreter ⟨2018, 8, 1⟩ true).isSome = true ∧ (einstweiligRegelnGerichtlich ⟨2018, 8, 1⟩).isSome = true ∧
-    (einstweiligEinzutragen ⟨2018, 8, 1⟩).isSome = true := by decide
+    (nachholenPflicht ⟨2018, 7, 1⟩ true).isSome = true ∧ (einstweiligNebenBestehendemVertreter ⟨2018, 7, 1⟩ true).isSome = true ∧ (einstweiligRegelnGerichtlich ⟨2018, 7, 1⟩).isSome = true ∧
+    (einstweiligEinzutragen ⟨2018, 7, 1⟩).isSome = true ∧ (bestellungWirksam117 ⟨2018, 7, 1⟩ ⟨2018, 7, 1⟩ ⟨2000, 1, 1⟩).isSome = true ∧
+    (beilagenVollstaendig117a ⟨2018, 7, 1⟩ ⟨true, true, true, true, .nein, false⟩).isSome = true := by decide
 
 end AustrianLawLean.AussStrG.ErwachsenenvertreterVerfahren

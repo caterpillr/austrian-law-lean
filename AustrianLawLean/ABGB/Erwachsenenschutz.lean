@@ -505,7 +505,8 @@ structure Befristung where
   deriving DecidableEq, Repr
 
 /-- § 246 Abs 1 Z 6: Die Höchstfrist der gerichtlichen Vertretung bei einem Beschluss ab dem 1. 7. 2018, als frühester und spätester Tag: fünf Jahre ab
-    dem 1. 7. 2025; davor drei Jahre, wenn sie bis 30. 6. 2025 endeten (am 1. 7. 2025 nicht mehr eingerichtet, § 1503 Abs 27), sonst drei oder fünf. -/
+    dem 1. 7. 2025; davor drei Jahre, wenn sie bis 30. 6. 2025 endeten (am 1. 7. 2025 nicht mehr eingerichtet, § 1503 Abs 27), sonst drei oder fünf. Das ist das Ende schon eingerichteter Vertretungen; bis wohin das Gericht beim Beschluss selbst festsetzen darf, rechnet
+    `AussStrG.ErwachsenenvertreterBeschluss.hoechstfristBeimBeschluss123` (Stand am Tag des Beschlusses). -/
 def hoechstfrist (beginn : Datum) : Datum × Datum :=
   if Datum.lt beginn ⟨2025, 7, 1⟩ then
     if Datum.lt (beginn.plusJahre 3) ⟨2025, 7, 1⟩ then (beginn.plusJahre 3, beginn.plusJahre 3) else (beginn.plusJahre 3, beginn.plusJahre 5)

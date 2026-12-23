@@ -13,7 +13,7 @@ import AustrianLawLean.AussStrG.Geltung
 
 Was mit ausländischen Entscheidungen und Maßnahmen zum Schutz Erwachsener in Österreich geschieht. Zwei Wege: eine **Entscheidung** aus einem Staat, der **nicht** Vertragsstaat des Haager Erwachsenenschutzübereinkommens ist
 (§ 131a Z 1), und eine **Maßnahme** nach dem Übereinkommen (§ 131a Z 2); deren Voraussetzungen richten sich nach dem Übereinkommen und sind hier Eingabe mit Fundstelle. **Ab wann:** seit 1. November 2013 (§ 207j; der Abschnitt gilt auch für Entscheidungen
-und anhängige Verfahren von vorher), § 131b Abs 4 in der heutigen Fassung seit 1. September 2022 (§ 207p); für frühere Tage ‚none‘. Die allgemeine Rekursfrist und der Kostenersatz stehen in `AussStrG.Rekurs` und
+und anhängige Verfahren von vorher); für frühere Tage ‚none‘. §§ 131b und 131e lauteten am 15. Jänner 2014 (`NOR40154218`, `NOR40154221`) und am 15. Juli 2018 (`NOR40192629`, `NOR40192631`) der Sache nach wie heute; geändert haben sich die Bezeichnungen (früher ‚Sachwalterschaft für behinderte Personen‘) und in § 131b Abs 4 die Zitate, deshalb rechnet das Modell sie ab 1. November 2013. Die allgemeine Rekursfrist und der Kostenersatz stehen in `AussStrG.Rekurs` und
 `AussStrG.Kostenersatz`, die Zwangsmittel in `AussStrG.Durchsetzung`.
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 131a (`NOR40192628`), § 131b (`NOR40245815`), § 131c (`NOR40192630`), § 131d (`NOR40154220`), § 131e (`NOR40192631`), § 131f (`NOR40154222`), § 131g (`NOR40192632`).
@@ -107,7 +107,7 @@ open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.AussStrG.Fristen (monatsfrist23)
 open AustrianLawLean.AussStrG.Rekurs (Eigenfrist46)
 open AustrianLawLean.AussStrG.Durchsetzung (Zwangsmittel79 Pflichtart79 zwangsmittelZulaessig79)
-open AustrianLawLean.AussStrG.Geltung (nurAb fassungAb131a fassungAb131b4)
+open AustrianLawLean.AussStrG.Geltung (nurAb fassungAb131a)
 
 /-- Die Sache, um die es geht (§ 131a). -/
 inductive Art131a where
@@ -173,7 +173,7 @@ def grundZurVerweigerung131b (g : Gruende131b) : Wertung :=
     * @key 20003047/p131b/abs1
     * @key 20003047/p131b/abs2 -/
 def anerkannt131b (tag : Datum) (art : Art131a) (befund : HesueBefund) (g : Gruende131b) : Option Ausgang :=
-  nurAb fassungAb131b4 tag
+  nurAb fassungAb131a tag
     (match (match art with | .massnahme => befund.anerkennungsfaehig | .entscheidung => Wertung.nicht (grundZurVerweigerung131b g)) with
      | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
 
@@ -230,10 +230,14 @@ def eigenfrist131c (k : Fristkalender) (zustellung : Datum) (l : Rekurslage131c)
 def kostenersatz131c (tag : Datum) : Option Ausgang := nurAb fassungAb131a tag .ausgeschlossen
 
 /-- **§ 131c Abs 5:** Kann das Verfahren bis zur Rechtskraft unterbrochen werden? Auf Antrag einer Partei, solange nach dem Ursprungsstaat nicht rechtskräftig (‚kann‘).
-    * @key 20003047/p131c/abs5/satz1
-    * @key 20003047/p131c/abs5/satz2 -/
+    * @key 20003047/p131c/abs5/satz1 -/
 def unterbrechung131c (tag : Datum) (rechtskraeftigImUrsprungsstaat antragEinerPartei : Bool) : Option Ausgang :=
   nurAb fassungAb131a tag (if !rechtskraeftigImUrsprungsstaat && antragEinerPartei then .besteht else .nichtGeregelt)
+
+/-- **§ 131c Abs 5 Satz 2:** Darf einer Partei eine Frist für die Bekämpfung der ausländischen Entscheidung gesetzt werden? Erforderlichenfalls (‚kann‘).
+    * @key 20003047/p131c/abs5/satz2 -/
+def fristsetzung131c (tag : Datum) (erforderlich : Wertung) : Option Ausgang :=
+  nurAb fassungAb131a tag (match erforderlich with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
 
 /-- Welche Pflicht aus § 131c Abs 6. -/
 inductive Pflicht131c where
@@ -264,7 +268,7 @@ def vollstreckung131e (tag : Datum) (fuerVollstreckbarErklaert : Bool) : Option 
     * @key 20003047/p131e/abs3/satz1
     * @key 20003047/p131e/abs3/satz2 -/
 def vollstreckbarErklaeren131e (tag : Datum) (art : Art131a) (befund : HesueBefund) (imUrsprungsstaatVollstreckbar : Wertung) (g : Gruende131b) : Option Ausgang :=
-  nurAb fassungAb131b4 tag
+  nurAb fassungAb131a tag
     (match (match art with
         | .massnahme => befund.anerkennungsfaehig
         | .entscheidung => Wertung.und imUrsprungsstaatVollstreckbar (Wertung.nicht (grundZurVerweigerung131b g))) with
@@ -275,12 +279,24 @@ def vollstreckbarErklaeren131e (tag : Datum) (art : Art131a) (befund : HesueBefu
 def beilagenVollstreckbarerklaerung (tag : Datum) (b : Beilagen131c) (nachweisVollstreckbarkeit : Bool) : Option Bool :=
   (beilagenVollstaendig131c tag b).map (· && nachweisVollstreckbarkeit)
 
-/-- **§ 131f Abs 3:** Ist zugleich zu entscheiden? Wenn die Vollstreckung (im Außerstreitverfahren) zugleich beantragt wurde.
-    * @key 20003047/p131f/abs2
+/-- Die Absätze des § 131c. -/
+inductive Absatz131c where
+  | abs1 | abs2 | abs3 | abs4 | abs5 | abs6
+  deriving DecidableEq, Repr
+
+/-- **§ 131f Abs 2:** Gilt der Absatz des § 131c im weiteren Verfahren zur Vollstreckbarerklärung sinngemäß? Die Abs 3 bis 6; die Beilagen (Abs 2) verlangt § 131f Abs 1, den Abs 1 nennt Abs 2 nicht.
+    * @key 20003047/p131f/abs2 -/
+def sinngemaess131f (tag : Datum) : Absatz131c → Option Ausgang
+  | .abs1 | .abs2 => nurAb fassungAb131a tag .nichtGeregelt
+  | _ => nurAb fassungAb131a tag .besteht
+
+/-- **§ 131f Abs 3:** Ist über Vollstreckbarerklärung und Vollstreckung zugleich zu entscheiden? Wenn die Vollstreckung im Verfahren außer Streitsachen erfolgt und zugleich beantragt wurde; erfolgt sie anders, kann sie nicht zugleich
+    beantragt werden.
     * @key 20003047/p131f/abs3/satz1
     * @key 20003047/p131f/abs3/satz2 -/
-def zugleichEntscheiden131f (tag : Datum) (vollstreckungZugleichBeantragt : Bool) : Option Ausgang :=
-  nurAb fassungAb131a tag (if vollstreckungZugleichBeantragt then .besteht else .nichtGeregelt)
+def zugleichEntscheiden131f (tag : Datum) (vollstreckungImAusserstreit vollstreckungZugleichBeantragt : Bool) : Option Ausgang :=
+  nurAb fassungAb131a tag
+    (if !vollstreckungImAusserstreit then .ausgeschlossen else if vollstreckungZugleichBeantragt then .besteht else .nichtGeregelt)
 
 /-- **§ 131g Abs 1:** Ist die Exekution nach der EO ausgeschlossen? Ja, soweit eine Maßnahme zum Schutz der Person zwangsweise durchzusetzen ist; für Entscheidungen aus Nichtvertragsstaaten sagt Abs 1 nichts.
     * @key 20003047/p131g/abs1 -/
@@ -319,7 +335,9 @@ theorem ausstr_anerkennung131b :
     anerkannt131b ⟨2026, 3, 1⟩ .entscheidung befundJa { keinGrund with unzustaendig := .offen } = some .offen ∧
     anerkannt131b ⟨2026, 3, 1⟩ .massnahme { befundJa with anerkennungsfaehig := .nein } keinGrund = some .ausgeschlossen ∧
     anerkannt131b ⟨2026, 3, 1⟩ .massnahme befundJa { keinGrund with ordrePublic := .ja } = some .besteht ∧
-    anerkannt131b ⟨2022, 8, 31⟩ .entscheidung befundJa keinGrund = none := by decide
+    anerkannt131b ⟨2022, 8, 31⟩ .entscheidung befundJa keinGrund = some .besteht ∧
+    anerkannt131b ⟨2013, 11, 1⟩ .entscheidung befundJa keinGrund = some .besteht ∧
+    anerkannt131b ⟨2013, 10, 31⟩ .entscheidung befundJa keinGrund = none := by decide
 
 theorem ausstr_antrag131c :
     vorfrage131b ⟨2026, 3, 1⟩ = some .besteht ∧ antragsbefugt131c ⟨2026, 3, 1⟩ .ja = some .besteht ∧ antragsbefugt131c ⟨2026, 3, 1⟩ .nein = some .ausgeschlossen ∧
@@ -330,7 +348,9 @@ theorem ausstr_antrag131c :
     unterbrechung131c ⟨2026, 3, 1⟩ false true = some .besteht ∧ unterbrechung131c ⟨2026, 3, 1⟩ true true = some .nichtGeregelt ∧
     unterbrechung131c ⟨2026, 3, 1⟩ false false = some .nichtGeregelt ∧
     pflichtAnwendbar131c ⟨2026, 3, 1⟩ .verstaendigungNach126 false = some .besteht ∧ pflichtAnwendbar131c ⟨2026, 3, 1⟩ .verstaendigungNach126 true = some .nichtGeregelt ∧
-    pflichtAnwendbar131c ⟨2026, 3, 1⟩ .auskunftNach130 true = some .besteht ∧ entsprechend131d ⟨2026, 3, 1⟩ true = some .besteht ∧
+    pflichtAnwendbar131c ⟨2026, 3, 1⟩ .auskunftNach130 true = some .besteht ∧
+    fristsetzung131c ⟨2026, 3, 1⟩ .ja = some .besteht ∧ fristsetzung131c ⟨2026, 3, 1⟩ .nein = some .ausgeschlossen ∧
+    fristsetzung131c ⟨2026, 3, 1⟩ .offen = some .offen ∧ fristsetzung131c ⟨2013, 10, 31⟩ .ja = none ∧ entsprechend131d ⟨2026, 3, 1⟩ true = some .besteht ∧
     entsprechend131d ⟨2026, 3, 1⟩ false = some .nichtGeregelt := by decide
 
 /-- Zustellung am Montag, 2. März 2026: ein Monat endet am Donnerstag, 2. April; zwei Monate am Samstag, 2. Mai, also am Montag, 4. Mai. -/
@@ -350,7 +370,13 @@ theorem ausstr_vollstreckbar131e :
     vollstreckbarErklaeren131e ⟨2026, 3, 1⟩ .massnahme befundJa .nein keinGrund = some .besteht ∧
     beilagenVollstreckbarerklaerung ⟨2026, 3, 1⟩ ⟨true, true, true, false⟩ true = some true ∧
     beilagenVollstreckbarerklaerung ⟨2026, 3, 1⟩ ⟨true, true, true, false⟩ false = some false ∧
-    zugleichEntscheiden131f ⟨2026, 3, 1⟩ true = some .besteht ∧ zugleichEntscheiden131f ⟨2026, 3, 1⟩ false = some .nichtGeregelt := by decide
+    zugleichEntscheiden131f ⟨2026, 3, 1⟩ true true = some .besteht ∧ zugleichEntscheiden131f ⟨2026, 3, 1⟩ true false = some .nichtGeregelt ∧
+    zugleichEntscheiden131f ⟨2026, 3, 1⟩ false true = some .ausgeschlossen ∧
+    sinngemaess131f ⟨2026, 3, 1⟩ .abs1 = some .nichtGeregelt ∧ sinngemaess131f ⟨2026, 3, 1⟩ .abs2 = some .nichtGeregelt ∧
+    sinngemaess131f ⟨2026, 3, 1⟩ .abs3 = some .besteht ∧ sinngemaess131f ⟨2026, 3, 1⟩ .abs4 = some .besteht ∧
+    sinngemaess131f ⟨2026, 3, 1⟩ .abs5 = some .besteht ∧ sinngemaess131f ⟨2026, 3, 1⟩ .abs6 = some .besteht ∧
+    sinngemaess131f ⟨2013, 10, 31⟩ .abs3 = none ∧ vollstreckbarErklaeren131e ⟨2013, 10, 31⟩ .massnahme befundJa .ja keinGrund = none ∧
+    vollstreckbarErklaeren131e ⟨2013, 11, 1⟩ .massnahme befundJa .ja keinGrund = some .besteht := by decide
 
 theorem ausstr_durchsetzung131g :
     exekutionNachEo ⟨2026, 3, 1⟩ .massnahme true = some .ausgeschlossen ∧ exekutionNachEo ⟨2026, 3, 1⟩ .massnahme false = some .nichtGeregelt ∧
