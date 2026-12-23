@@ -93,7 +93,7 @@ def erwerb : Steuer.Erwerb :=
   { gegenleistung := 30000000, grundstueckswert := 25000000, verhaeltnis := .sonstige }
 
 /-- Grunderwerbsteuer in Cent. -/
-def grest : Nat := Steuer.steuer erwerb
+def grest : Nat := Steuer.betrag erwerb
 
 /-- Eintragungsgebühr für das Eigentum (Cent): vom Kaufpreis (§ 26 Abs 3 Z 1 GGG), ohne Begünstigung. -/
 def gebuehrEigentum : Nat :=
@@ -117,7 +117,7 @@ def nebenkosten : Nat := grest + gebuehrEigentum + gebuehrPfandrecht + provision
     sind 9,4 Prozent (94 Promille) des Kaufpreises. -/
 theorem lena_nebenkosten :
     Steuer.einstufung erwerb = .entgeltlich ∧ Steuer.grundlage erwerb = 30000000 ∧
-    grest = 1050000 ∧ gebuehrEigentum = 330000 ∧ gebuehrPfandrecht = 360000 ∧
+    Steuer.steuer erwerb ⟨2026, 3, 2⟩ = some grest ∧ grest = 1050000 ∧ gebuehrEigentum = 330000 ∧ gebuehrPfandrecht = 360000 ∧
     provision = 1080000 ∧ nebenkosten = 2820000 ∧ nebenkosten * 1000 / 30000000 = 94 := by
   decide
 
@@ -161,8 +161,8 @@ def erwerbVomVater : Steuer.Erwerb := { erwerb with verhaeltnis := .geradeLinie 
     statt 10 500 Euro, und die Eintragungsgebühr für das Eigentum wird vom dreifachen Einheitswert
     (60 000 Euro, weniger als 30 Prozent von 300 000 Euro) berechnet: 660 Euro statt 3 300 Euro. -/
 theorem lena_vom_vater :
-    Steuer.einstufung erwerbVomVater = .unentgeltlich ∧ Steuer.steuer erwerbVomVater = 125000 ∧
-    Steuer.steuer erwerbVomVater ≤ grest ∧
+    Steuer.einstufung erwerbVomVater = .unentgeltlich ∧ Steuer.steuer erwerbVomVater ⟨2026, 3, 2⟩ = some 125000 ∧
+    Steuer.betrag erwerbVomVater ≤ grest ∧
     Eintragungsgebuehr.eigentum
       (Eintragungsgebuehr.bemessung 30000000 6000000 (Eintragungsgebuehr.beguenstigt .geradeLinie))
       = 66000 := by

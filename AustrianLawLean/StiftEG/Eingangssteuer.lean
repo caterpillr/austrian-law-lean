@@ -280,8 +280,8 @@ theorem zuwendung_haus_und_geld :
     betrag { vermoegenCent := 10000000 } = 350000 ∧
     betrag { vermoegenCent := 80000000, grundstuecke := true } = 0 ∧
     PSG.Grunderwerb.steuerStiftung
-      { gegenleistung := 0, grundstueckswert := 80000000, verhaeltnis := .sonstige } false
-      = 4625000 := by
+      { gegenleistung := 0, grundstueckswert := 80000000, verhaeltnis := .sonstige } false ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩
+      = some 4625000 := by
   decide
 
 end AustrianLawLean.StiftEG.Eingangssteuer

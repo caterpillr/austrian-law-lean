@@ -43,7 +43,8 @@ open AustrianLawLean.UmgrStG.Grunderwerbsteuer in
     Angehörigen. Zahle ich nur 0,5 Prozent Grunderwerbsteuer vom Grundstückswert? **Antwort:** Nein, bei einer Immobiliengesellschaft wird vom gemeinen Wert mit 3,5 % gerechnet (§ 4 Abs 4, § 7 Abs 1 Z 2 lit c
     GrEStG, über § 22 Abs 5 UmgrStG): 35 000 Euro statt 2 000 Euro. Gehören alle Gesellschafter zum Personenkreis des § 26a Abs 1 Z 1 GGG (Angehörige), sind es 2 000 Euro. -/
 theorem frage_zinshaus_immobiliengesellschaft :
-    steuer ⟨40000000, 100000000, true, false⟩ = 3500000 ∧ steuer ⟨40000000, 100000000, true, true⟩ = 200000 := by
+    steuer ⟨40000000, 100000000, .ja, false⟩ ⟨2026, 3, 1⟩ = some 3500000 ∧
+    steuer ⟨40000000, 100000000, .ja, true⟩ ⟨2026, 3, 1⟩ = some 200000 := by
   decide
 
 open AustrianLawLean.UmwG.Umwandlung in
