@@ -47,7 +47,7 @@ des Art 5 Abs 5 EMRK. **Das Modell überträgt diese Rechtsprechung auf Art 7 (S
 
 ## Nicht modelliert
 
-* Die Höhe der Genugtuung (Dauer und Intensität, RS0022442), das pflichtgemäße Alternativverhalten (RS0027498), das Verfahren (Amtshaftungsverfahren, Aufforderung, Verjährung: `AHG.Haftung`) und der Anspruch nach dem StEG (nicht modelliert).
+* Die Höhe der Genugtuung (Dauer und Intensität, RS0022442), das pflichtgemäße Alternativverhalten (RS0027498), das Verfahren (Amtshaftungsverfahren, Aufforderung, Verjährung: `AHG.Haftung`) und der Anspruch nach dem StEG (`StEG.Anspruch`, `StEG.Hoehe`, `StEG.Verfahren`; hier nicht mitgerechnet).
 * Die Frage, wer „Rechtsträger“ ist, und der Rückersatz (Regress) gegen das Organ.
 
 ## Spannungen

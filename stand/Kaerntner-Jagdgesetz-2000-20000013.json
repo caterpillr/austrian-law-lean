@@ -1,0 +1,65 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000013",
+  "indizes": [
+    "76 Jagd und Fischerei"
+  ],
+  "normen": [
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LKT40020193",
+      "hash": "sha256:cf48569eacb296c7fcce7daedb47ec3b4a0cf2be139594665fd4ad1ff708b36b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "LKT40020194",
+      "hash": "sha256:73820c7992127a28505ce1bb7783d9c52ef01195eb816b4e4f82115b86849d86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LKT40009356",
+      "hash": "sha256:4c1b30d296875954ae2b9d57d8ec64b99e20a26932879fc68c3d112db931b0dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "LKT40020195",
+      "hash": "sha256:8e4425b715ac462c6bbd475002864552001022b3c0df91548a27a6fe3439fd04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Jagdkarte.lean"
+      ]
+    }
+  ]
+}

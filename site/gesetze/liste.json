@@ -412,5 +412,6 @@
   {"kurz": "GebAG", "gesetzesnummer": "10002337", "titel": "Gebührenanspruchsgesetz"},
   {"kurz": "K-SVFG", "gesetzesnummer": "20001060", "titel": "Künstler-Sozialversicherungsfondsgesetz"},
   {"kurz": "VolksAG", "gesetzesnummer": "10000732", "titel": "Volksanwaltschaftsgesetz 1982"},
-  {"kurz": "NSchG", "gesetzesnummer": "10008502", "titel": "Nachtschwerarbeitsgesetz"}
-]}
+  {"kurz": "NSchG", "gesetzesnummer": "10008502", "titel": "Nachtschwerarbeitsgesetz"},
+  {"kurz": "StEG 2005", "gesetzesnummer": "20003749", "titel": "Strafrechtliches Entschädigungsgesetz 2005"}
+ ]}

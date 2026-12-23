@@ -1,0 +1,146 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001154",
+  "indizes": [
+    "18 Feuerpolizei und Feuerwehr"
+  ],
+  "normen": [
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40020764",
+      "hash": "sha256:cefd19aca8e76c1c6bdd767624f998b55e7e4fcb9e88af156092b2eeb850593f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40020766",
+      "hash": "sha256:186c157437269cb0d35ace61b3fd125f6ca8a4285aaefe4e77901f9eb2424a74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40020768",
+      "hash": "sha256:379ee6a79928d837b4a23ef202a86b8f438099aa8749cc6479fdfdda0a807594",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40020770",
+      "hash": "sha256:a8286e0f0349bf370f690bc862a81dc3b5c80f3f59411ad6c021f28506ef2e9e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40020771",
+      "hash": "sha256:b1d0ce8d69f837c6a1a0d7a4d95388a16529a4c361dc2fcea8e87d9b097903a1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LSB40020795",
+      "hash": "sha256:674a6c65b38debdce348ead8001c1569b13eac4b6ed5931482b8f03b10da94fd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40020798",
+      "hash": "sha256:b07f5bc354aeedd422f7575b4a30592fa76ec3b8849787a3a363d713e4246a12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB40020800",
+      "hash": "sha256:8715e460b86249b9977da1b7ba4059c65776bd8e4edf967394e83394d56474f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "FwG 2018",
+      "land": "Salzburg",
+      "gesetzesnummer": "20001154",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LSB40020804",
+      "hash": "sha256:75030989d24031bf9a899556a41287b477876d13d1ba7eff35715d84e9124b01",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Kosten.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "FwG 2018 §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/SbgFwG/Mitglieder.lean",
+        "AustrianLawLean/SbgFwG/Kosten.lean"
+      ]
+    }
+  ]
+}

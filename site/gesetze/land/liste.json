@@ -34,6 +34,7 @@
 {"land": "Burgenland", "kurz": "LVAV 2012", "gesetzesnummer": "20000888", "titel": "Landes-Verwaltungsabgabenverordnung 2012"},
 {"land": "Burgenland", "kurz": "Verordnung Grundbetrag Kammerumlagen (Bgld)", "gesetzesnummer": "20001548", "titel": "Grundbetrag der Kammerumlagen"},
 {"land": "Burgenland", "kurz": "WFG 2018", "gesetzesnummer": "20001187", "titel": "Burgenländisches Wohnbauförderungsgesetz 2018"},
+{"land": "Burgenland", "kurz": "Bgld. FwG 2019", "gesetzesnummer": "20001250", "titel": "Bgld. Feuerwehrgesetz 2019"},
 {"land": "Kärnten", "kurz": "K-AAG", "gesetzesnummer": "20001046", "titel": "Kärntner Aufenthaltsabgabegesetz – K-AAG"},
 {"land": "Kärnten", "kurz": "K-AGO", "gesetzesnummer": "10000276", "titel": "Kärntner Allgemeine Gemeindeordnung - K-AGO"},
 {"land": "Kärnten", "kurz": "K-AWO", "gesetzesnummer": "20000168", "titel": "Kärntner Abfallwirtschaftsordnung 2004 - K-AWO"},
@@ -80,6 +81,7 @@
 {"land": "Kärnten", "kurz": "KtnBuG", "gesetzesnummer": "10000101", "titel": "Kärntner Buschenschankgesetz - K-BuG"},
 {"land": "Kärnten", "kurz": "KtnFwG", "gesetzesnummer": "20000381", "titel": "Kärntner Feuerwehrgesetz 2021 – K-FWG 2021"},
 {"land": "Kärnten", "kurz": "Landesverwaltungsabgabenverordnung 2026", "gesetzesnummer": "20001019", "titel": "Landesverwaltungsabgabenverordnung 2026"},
+{"land": "Kärnten", "kurz": "Kärntner Jagdgesetz 2000", "gesetzesnummer": "20000013", "titel": "Kärntner Jagdgesetz 2000 - K-JG"},
 {"land": "Niederösterreich", "kurz": "NÖ AWG 1992", "gesetzesnummer": "20000752", "titel": "NÖ Abfallwirtschaftsgesetz 1992"},
 {"land": "Niederösterreich", "kurz": "NÖ BestG 2007", "gesetzesnummer": "20000968", "titel": "NÖ Bestattungsgesetz 2007"},
 {"land": "Niederösterreich", "kurz": "NÖ BO 2014", "gesetzesnummer": "20001079", "titel": "NÖ Bauordnung 2014"},
@@ -198,6 +200,8 @@
 {"land": "Salzburg", "kurz": "Sbg. VStG 1998", "gesetzesnummer": "10001115", "titel": "Vergnügungssteuergesetz 1998"},
 {"land": "Salzburg", "kurz": "Sbg. ZWAG", "gesetzesnummer": "20001389", "titel": "Zweitwohnsitz- und Wohnungsleerstandsabgabengesetz"},
 {"land": "Salzburg", "kurz": "Sbg. ZWAG-Höchstbeträge 2025", "gesetzesnummer": "20001505", "titel": "Maximale Höhe der Beträge für die Kommunalabgaben Zweitwohnsitz und Wohnungsleerstand ab 1. Jänner 2"},
+{"land": "Salzburg", "kurz": "FwG 2018", "gesetzesnummer": "20001154", "titel": "Salzburger Feuerwehrgesetz 2018"},
+{"land": "Salzburg", "kurz": "Sbg. Jagdgesetz 1993", "gesetzesnummer": "10000930", "titel": "Jagdgesetz 1993"},
 {"land": "Steiermark", "kurz": "Festsetzung der Höhe der Landesumlage", "gesetzesnummer": "20000436", "titel": "Festsetzung der Höhe der Landesumlage"},
 {"land": "Steiermark", "kurz": "GVBG", "gesetzesnummer": "20001642", "titel": "Gemeinde-Vertragsbedienstetengesetz 1962"},
 {"land": "Steiermark", "kurz": "GVG Stmk 1993", "gesetzesnummer": "20000924", "titel": "Steiermärkisches Grundverkehrsgesetz"},
@@ -291,6 +295,7 @@
 {"land": "Tirol", "kurz": "TSchischG 1995", "gesetzesnummer": "10000183", "titel": "Schischulgesetz 1995, Tiroler"},
 {"land": "Tirol", "kurz": "TWFG 1991", "gesetzesnummer": "20000205", "titel": "Wohnbauförderungsgesetz 1991, Tiroler"},
 {"land": "Tirol", "kurz": "Verwaltungsabgabengesetz 2019, Tiroler", "gesetzesnummer": "20000775", "titel": "Verwaltungsabgabengesetz 2019, Tiroler"},
+{"land": "Tirol", "kurz": "LFG 2001", "gesetzesnummer": "20000132", "titel": "Landes-Feuerwehrgesetz 2001"},
 {"land": "Vorarlberg", "kurz": "Fischereigesetz", "gesetzesnummer": "20000571", "titel": "Fischereigesetz"},
 {"land": "Vorarlberg", "kurz": "Jagdabgabegesetz", "gesetzesnummer": "20000341", "titel": "Jagdabgabegesetz"},
 {"land": "Vorarlberg", "kurz": "JagdG Vlbg 1988", "gesetzesnummer": "20000567", "titel": "Jagdgesetz"},
@@ -379,5 +384,7 @@
 {"land": "Wien", "kurz": "WWAG", "gesetzesnummer": "20000514", "titel": "Wiener Wettterminalabgabegesetz"},
 {"land": "Wien", "kurz": "WWBG", "gesetzesnummer": "20000697", "titel": "Wiener Wohnbeihilfegesetz"},
 {"land": "Wien", "kurz": "WWFSG", "gesetzesnummer": "20000049", "titel": "Wiener Wohnbauförderungs- und Wohnhaussanierungsgesetz"},
-{"land": "Wien", "kurz": "WWPG", "gesetzesnummer": "20000277", "titel": "Wiener Wohn- und Pflegeheimgesetz"}
+{"land": "Wien", "kurz": "WWPG", "gesetzesnummer": "20000277", "titel": "Wiener Wohn- und Pflegeheimgesetz"},
+{"land": "Wien", "kurz": "W-FWG", "gesetzesnummer": "20000067", "titel": "Wiener Feuerwehrgesetz"},
+{"land": "Wien", "kurz": "Wiener Jagdgesetz", "gesetzesnummer": "20000437", "titel": "Wiener Jagdgesetz"}
 ]}
