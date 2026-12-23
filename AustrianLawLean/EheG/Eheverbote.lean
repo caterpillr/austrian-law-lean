@@ -73,7 +73,7 @@ Abgefragt am 23. Dezember 2026 (Justiz, je Paragraph; VfGH zu §§ 6 bis 10):
 Person“ nichtig.
 **Rechtsprechung:** In den Entscheidungstexten von VfGH und VwGH wurde zu Partnern, die einander heiraten, nichts gefunden
 (gesucht am 23. Dezember 2026); das Gesetz regelt die Umwandlung nicht.
-**Modell:** `eheMitPartnerDerselbenPerson`: verboten, aber nicht nichtig.
+**Modell:** `ehegPartnerschaftSelbePersonNichtNichtig`: verboten, aber nicht nichtig.
 
 ## Annahmen
 

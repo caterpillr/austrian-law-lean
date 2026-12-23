@@ -55,7 +55,7 @@ Abgefragt am 23. Dezember 2026 (Justiz): § 56: 61 (30 gelesen); § 59: 30 Treff
 wegen Unfruchtbarkeit.
 **Rechtsprechung:** Zum toten Verweis wurde nichts gefunden (nur die oben genannten Treffer gelesen). StGBl. Nr. 31/1945, Abschnitt I § 1
 Z 1, hat §§ 53 und 58 aufgehoben (BGBl-PDF gelesen); der RIS-Vermerk „Beachte“ zu § 59 sagt, der Bezug sei „materiell derogiert“.
-**Modell:** `fristenOrientierung` rechnet nur mit § 57; ein Verweis auf § 58 hat keine Wirkung. Siehe Fehlerseite
+**Modell:** `sechsMonateEnde57` rechnet nur die Frist des § 57; ein Verweis auf § 58 hat keine Wirkung. Siehe Fehlerseite
 `eheg-59-abs-1-verweis-58`.
 
 ## Annahmen
