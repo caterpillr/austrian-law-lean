@@ -1391,6 +1391,71 @@
       "dateien": [
         "AustrianLawLean/AussStrG/Geltung.lean"
       ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR40192594",
+      "hash": "sha256:4dca57db70c3c0b38d72bb856829530e70e02e435e827bec11f2d98824f4b03e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40254140",
+      "hash": "sha256:7a7f4764b27a71a6a95018d2c8d12afa6618ca71158398e8f267d580c8310e14",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "111d",
+      "dokumentnummer": "NOR40194084",
+      "hash": "sha256:bb53cea464dbc67890c582a7596cf3a0a86cbd066f37a939cb83839245e70840",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "139",
+      "dokumentnummer": "NOR40192639",
+      "hash": "sha256:80c2d99980ff3a4ea83e213bbfd0755481132045ea0b33ee0d95002513356a6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "180",
+      "dokumentnummer": "NOR40046808",
+      "hash": "sha256:d5c647e31d888b9a4e1faa4f8b985a8761e1e06ed8334272538af7d006790e75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+      ]
     }
   ],
   "judikatur": [

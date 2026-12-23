@@ -159,13 +159,18 @@ def spaetestes : List (Option Tag) → Option Tag
 def nichtAktenkundigBis (enden : List (Option Tag)) : Option Tag := spaetestes enden
 
 /-- **§ 46 Abs 3 in der Fassung bis 30. Juni 2011** (§ 207h: Entscheidungen erster Instanz bis dahin): Darf nach Ablauf der Frist noch angefochten werden? Bei älteren Entscheidungen, wenn die Abänderung niemandem
-    schadet; seit der Aufhebung nicht. Vor 2005 offen (AußStrG 1854).
+    schadet; seit der Aufhebung nicht. Fehlt die Voraussetzung („wenn ihre Abänderung oder Aufhebung mit keinem Nachteil für eine andere Person verbunden ist“), ist der verspätete Rekurs ausgeschlossen und zurückzuweisen
+    (§ 54 Abs 1 Z 1: „verspätet ist“). Vor 2005 offen (AußStrG 1854).
     * @key 20003047/p46/abs2/satz2
     * @key 20003047/p207h/t1/satz4 -/
 def nachFristAnfechtbar46 (entscheidungErsterInstanz : Datum) (ohneNachteilFuerAndere : Wertung) : Ausgang :=
   match standAb (fassungAb 46 3) entscheidungErsterInstanz with
   | .geltendeFassung => .ausgeschlossen
-  | .fruehereFassung => Ausgang.ausWertung ohneNachteilFuerAndere
+  | .fruehereFassung =>
+    match ohneNachteilFuerAndere with
+    | .ja => .besteht
+    | .nein => .ausgeschlossen
+    | .offen => .offen
   | .altesRecht => .offen
 
 /-- **§ 47 Abs 1:** Darf der Rekurs zu gerichtlichem Protokoll erklärt werden? Seit 1. Mai 2011 nicht; bei älteren Entscheidungen durch eine nicht durch Rechtsanwalt oder Notar vertretene Partei. Vor 2005 offen.
@@ -208,12 +213,29 @@ def zweiseitig48 : Gegenstand48 → Ausgang
     * @key 20003047/p48/abs2/satz1 -/
 def beantwortungsfristEnde48 (k : Fristkalender) (zustellungDerGleichschrift : Tag) : Tag := tagesfrist23 k zustellungDerGleichschrift 14
 
-/-- **§ 48 Abs 2 Satz 2:** Darf eine nicht aktenkundige Partei noch eine Rekursbeantwortung anbringen? Solange eine aktenkundige Partei einen Rekurs oder eine Rekursbeantwortung anbringen kann.
+/-- Die Frist einer aktenkundigen Partei für Rekurs oder Rekursbeantwortung. -/
+inductive Fristende48 where
+  /-- Die Frist läuft oder lief; das ist ihr letzter Tag. -/
+  | bis (letzterTag : Tag)
+  /-- Die Frist hat noch nicht begonnen (noch nicht zugestellt). -/
+  | nichtBegonnen
+  /-- Nicht bekannt. -/
+  | unbekannt
+  deriving DecidableEq, Repr
+
+/-- Kann die Partei am Tag `tag` noch etwas anbringen? Nicht begonnen: ja (Lesart: Ein Rechtsmittel ist schon vor der Zustellung zulässig, OGH RS0041679 zum Zivilprozess). -/
+def nochOffen48 (tag : Tag) : Fristende48 → Wertung
+  | .bis e => Wertung.ofBool (decide (tag ≤ e))
+  | .nichtBegonnen => .ja
+  | .unbekannt => .offen
+
+/-- **§ 48 Abs 2 Satz 2:** Darf eine nicht aktenkundige Partei noch eine Rekursbeantwortung anbringen? Solange eine aktenkundige Partei einen Rekurs oder eine Rekursbeantwortung anbringen kann: ja, sobald
+    die Frist irgendeiner Partei noch offen ist; nein, wenn alle abgelaufen sind; sonst offen (auch ohne aktenkundige Partei).
     * @key 20003047/p48/abs2/satz2 -/
-def nichtAktenkundigDarfBeantworten (enden : List (Option Tag)) (tag : Tag) : Wertung :=
-  match spaetestes enden with
-  | some e => Wertung.ofBool (decide (tag ≤ e))
-  | none => .offen
+def nichtAktenkundigDarfBeantworten (fristen : List Fristende48) (tag : Tag) : Wertung :=
+  match fristen with
+  | [] => .offen
+  | f :: rest => rest.foldl (fun w g => Wertung.oder w (nochOffen48 tag g)) (nochOffen48 tag f)
 
 /-- Eine neu vorgebrachte Tatsache oder ein neues Beweismittel im Rekursverfahren (§ 49). -/
 structure Neuerung where
@@ -257,7 +279,8 @@ inductive Ziel50 where
   | sonstiges
 
 /-- **§ 50:** Darf das Erstgericht dem Rekurs selbst stattgeben? Nur, wenn nur ein Rekurs erhoben wurde und er sich gegen einen Beschluss nach Z 1 bis 3 richtet oder gegen einen Sachbeschluss, der nach der Aktenlage
-    ohne weitere Erhebungen aufzuheben oder im Sinne des Begehrens abzuändern ist, und dann nur einmal je Sache (Abs 2).
+    ohne weitere Erhebungen aufzuheben oder im Sinne des Begehrens abzuändern ist, und dann nur einmal je Sache (Abs 2). Die Aufzählung ist abschließend („so kann das Gericht erster Instanz diesem selbst stattgeben, wenn er sich richtet gegen“):
+    sonst ist der Rekurs dem Rekursgericht vorzulegen (§ 51 Abs 1), auch beim Sachbeschluss ohne die Voraussetzung der Z 4.
     * @key 20003047/p50/abs1/satz1
     * @key 20003047/p50/abs1/z1
     * @key 20003047/p50/abs1/z2
@@ -269,7 +292,12 @@ def selbststattgebung50 (anzahlRekurse : Nat) (z : Ziel50) (schonEinmalNachZ4 : 
   else
     match z with
     | .verfahrensleitendSelbstaendig | .strafverfuegung | .zurueckweisungRechtsmittel => .besteht
-    | .sachbeschluss klar => if schonEinmalNachZ4 then .ausgeschlossen else Ausgang.ausWertung klar
+    | .sachbeschluss klar =>
+      if schonEinmalNachZ4 then .ausgeschlossen
+      else match klar with
+        | .ja => .besteht
+        | .nein => .ausgeschlossen
+        | .offen => .offen
     | .sonstiges => .ausgeschlossen
 
 theorem ausstr_anfechtungsweg :
@@ -287,11 +315,13 @@ theorem ausstr_nicht_aktenkundig :
     nichtAktenkundigBis [some 5] = some 5 := by decide
 
 theorem ausstr_nicht_aktenkundig_beantworten :
-    nichtAktenkundigDarfBeantworten [some 10, some 30] 30 = .ja ∧ nichtAktenkundigDarfBeantworten [some 10, some 30] 31 = .nein ∧
-    nichtAktenkundigDarfBeantworten [none] 3 = .offen := by decide
+    nichtAktenkundigDarfBeantworten [.bis 10, .bis 30] 30 = .ja ∧ nichtAktenkundigDarfBeantworten [.bis 10, .bis 30] 31 = .nein ∧
+    nichtAktenkundigDarfBeantworten [.bis 100, .nichtBegonnen] 3 = .ja ∧ nichtAktenkundigDarfBeantworten [.bis 100, .unbekannt] 3 = .ja ∧
+    nichtAktenkundigDarfBeantworten [.bis 2, .unbekannt] 3 = .offen ∧ nichtAktenkundigDarfBeantworten [.bis 2, .nichtBegonnen] 3 = .ja ∧
+    nichtAktenkundigDarfBeantworten [.unbekannt] 3 = .offen ∧ nichtAktenkundigDarfBeantworten [] 3 = .offen := by decide
 
-theorem ausstr_abs3_grenzen :
-    nachFristAnfechtbar46 ⟨2011, 6, 30⟩ .ja = .besteht ∧ nachFristAnfechtbar46 ⟨2011, 6, 30⟩ .nein = .nichtGeregelt ∧
+theorem ausstr_rekurs_abs3_grenzen :
+    nachFristAnfechtbar46 ⟨2011, 6, 30⟩ .ja = .besteht ∧ nachFristAnfechtbar46 ⟨2011, 6, 30⟩ .nein = .ausgeschlossen ∧
     nachFristAnfechtbar46 ⟨2011, 6, 30⟩ .offen = .offen ∧ nachFristAnfechtbar46 ⟨2011, 7, 1⟩ .ja = .ausgeschlossen ∧
     nachFristAnfechtbar46 ⟨2004, 12, 31⟩ .ja = .offen := by decide
 
@@ -324,6 +354,6 @@ theorem ausstr_selbststattgebung :
     selbststattgebung50 1 .strafverfuegung false = .besteht ∧ selbststattgebung50 2 .strafverfuegung false = .ausgeschlossen ∧
     selbststattgebung50 1 .verfahrensleitendSelbstaendig false = .besteht ∧ selbststattgebung50 1 .zurueckweisungRechtsmittel false = .besteht ∧
     selbststattgebung50 1 (.sachbeschluss .ja) false = .besteht ∧ selbststattgebung50 1 (.sachbeschluss .ja) true = .ausgeschlossen ∧
-    selbststattgebung50 1 (.sachbeschluss .offen) false = .offen ∧ selbststattgebung50 1 .sonstiges false = .ausgeschlossen := by decide
+    selbststattgebung50 1 (.sachbeschluss .offen) false = .offen ∧ selbststattgebung50 1 (.sachbeschluss .nein) false = .ausgeschlossen ∧ selbststattgebung50 1 .sonstiges false = .ausgeschlossen := by decide
 
 end AustrianLawLean.AussStrG.Rekurs

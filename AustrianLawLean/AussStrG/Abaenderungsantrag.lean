@@ -12,6 +12,8 @@ Die Abänderung rechtskräftiger Sachbeschlüsse: Subsidiarität, Gründe, Frist
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 72 (`NOR40046700`), § 73 (`NOR40046701`), § 74 (`NOR40046702`), § 75 (`NOR40046703`), § 76 (`NOR40046704`), § 77 (`NOR40046705`).
 
+Ausschlüsse an anderer Stelle (dieselbe Fassung; nur der Ausschluss, die übrigen Sätze gehören zu späteren Paketen): § 90 (`NOR40192594`), § 107 (`NOR40254140`), § 111d (`NOR40194084`), § 139 (`NOR40192639`), § 180 (`NOR40046808`).
+
 Zitate:
 * **§ 72 AußStrG:**
   * § 72: „Können die Wirkungen eines Beschlusses nicht durch die Einleitung eines anderen gerichtlichen Verfahrens beseitigt werden, so kann dessen Abänderung nach den folgenden Bestimmungen begehrt werden.“
@@ -52,6 +54,12 @@ Zitate:
   * § 77 Abs 2 Satz 2: „Zu Ungunsten der Partei, die die Abänderung begehrt, können Beschlüsse nur in Verfahren, die auch von Amts wegen eingeleitet werden können, abgeändert werden.“
   * § 77 Abs 2 Satz 3: „Sonst ist der Abänderungsantrag abzuweisen, wenn keine für den Antragsteller günstigere Entscheidung über die Sache zu fällen wäre.“
   * § 77 Abs 3: „Die Abänderung rechtsgestaltender Beschlüsse wirkt dritten Personen gegenüber nicht zurück.“
+* **Ausschlüsse an anderer Stelle:**
+  * § 90 Abs 2 Satz 1: „Im Verfahren über die Annahme an Kindes statt ist ein Abänderungsantrag nicht zulässig und werden Kosten nicht ersetzt.“
+  * § 107 Abs 1 Z 4: „findet ein Abänderungsverfahren nicht statt.“
+  * § 111d Abs 1 Satz 1: „Im Übrigen sind die Bestimmungen des 7. Abschnitts sinngemäß auch auf Verfahren nach dem HKÜ anzuwenden.“
+  * § 139 Abs 2: „Ein Kostenersatz und ein Abänderungsverfahren finden nicht statt.“
+  * § 180 Abs 2: „Nach Rechtskraft der Einantwortung findet kein Abänderungsverfahren statt.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -78,7 +86,8 @@ Gelesen und ohne Beitrag: Schiedsverfahren und Wiederaufnahme im Zivilprozess (R
 ## Befunde
 
 * **Die Zehnjahresgrenze lässt nur Z 1 und 2 (`ausstr_frist74_zehn_jahre`).**
-* **Die Frist beginnt nie vor der Rechtskraft (`ausstr_frist74_nie_vor_rechtskraft`).**
+* **Die Frist beginnt nie vor der Rechtskraft (`ausstr_frist74_nie_vor_rechtskraft`) und nie vor dem Ereignis nach Abs 2 (`ausstr_frist74_nie_vor_ereignis`).** Die Zurückweisung nach Abs 3 schiebt nur auf („erst mit“); Abs 3 nennt keine Beschränkung auf einzelne Gründe des Abs 2.
+* **Fünf Stellen des Gesetzes schließen die Abänderung für einzelne Verfahren aus (`ausstr_verfahrensart72`).** § 139 Abs 2 steht im Abschnitt über die Vermögensrechte von Personen unter gesetzlicher Vertretung, nicht bei der Bestellung des Erwachsenenvertreters.
 * **Z 1 bis 4 scheiden bei früherer Gelegenheit oder erfolgloser Geltendmachung aus, Z 5 und 6 verlangen Verschuldensfreiheit (`ausstr_grund73`).**
 
 ## Annahmen
@@ -88,6 +97,7 @@ Gelesen und ohne Beitrag: Schiedsverfahren und Wiederaufnahme im Zivilprozess (R
 
 ## Nicht modelliert
 
+* **Ausschlüsse außerhalb des AußStrG** (Sondergesetze).
 * **§ 73 Abs 1 Z 4** im Inhalt: § 530 Abs 1 Z 1 bis 5 ZPO (`ZPO.NichtigkeitWiederaufnahme529` und verwandte Module).
 * **§ 75 Abs 2 Satz 2** (§ 9 Abs 2 und 3, `AussStrG.Einleitung`), **§ 76 Abs 2** (das Gericht erster Instanz entscheidet auch über Beschlüsse höherer Instanz).
 
@@ -97,7 +107,7 @@ Gelesen und ohne Beitrag: Schiedsverfahren und Wiederaufnahme im Zivilprozess (R
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 72 bis 77 AußStrG, § 203 Abs 8 AußStrG, OGH RS0129368, RS0124752, RS0122775 (Abänderungsantrag: Subsidiarität, Gründe, Fristen, Entscheidung) | `ausstr_frist74_zehn_jahre`, `ausstr_grund73`, `ausstr_entscheidung77`
+-- Modultabelle: §§ 72 bis 77 AußStrG, §§ 90, 107, 111d, 139, 180, 203 Abs 8 AußStrG, OGH RS0129368, RS0124752, RS0122775 (Abänderungsantrag: Subsidiarität, Gründe, Fristen, Entscheidung) | `ausstr_frist74_zehn_jahre`, `ausstr_grund73`, `ausstr_entscheidung77`
 
 namespace AustrianLawLean.AussStrG.Abaenderungsantrag
 
@@ -108,10 +118,32 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.AussStrG.Fristen (wochenfrist23 verschoben)
 
-/-- **§ 72 mit § 73 Abs 1:** Ist der Abänderungsantrag überhaupt statthaft? Nur bei Sachbeschlüssen nach Rechtskraft, deren Wirkungen nicht durch ein anderes gerichtliches Verfahren beseitigt werden können (RS0129368).
+/-- Die Verfahrensart, soweit das AußStrG den Abänderungsantrag ausschließt. Spätere Pakete schließen ihre Verfahren hier an. -/
+inductive Verfahrensart72 where
+  /-- Annahme an Kindes statt (§ 90 Abs 2). -/
+  | annahmeAnKindesStatt
+  /-- Obsorge oder persönliche Kontakte (§ 107 Abs 1 Z 4). -/
+  | obsorgeOderKontakte
+  /-- Verfahren nach dem Haager Kindesentführungsübereinkommen (§ 111d Abs 1 mit § 107 Abs 1 Z 4; Lesart: die Bestimmungen des 7. Abschnitts gelten sinngemäß). -/
+  | kindesrueckfuehrung
+  /-- Vermögensrechte von Personen unter gesetzlicher Vertretung (§ 139 Abs 2). -/
+  | vermoegensrechteGesetzlichVertretener
+  /-- Verlassenschaft (§ 180 Abs 2): nach Rechtskraft der Einantwortung ausgeschlossen. -/
+  | verlassenschaft (einantwortungRechtskraeftig : Bool)
+  /-- Keines der genannten Verfahren. -/
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Schließt eine Stelle des AußStrG die Abänderung in diesem Verfahren aus? -/
+def abaenderungAusgeschlossen : Verfahrensart72 → Bool
+  | .annahmeAnKindesStatt | .obsorgeOderKontakte | .kindesrueckfuehrung | .vermoegensrechteGesetzlichVertretener => true
+  | .verlassenschaft rechtskraeftig => rechtskraeftig
+  | .andere => false
+
+/-- **§ 72 mit § 73 Abs 1:** Ist der Abänderungsantrag überhaupt statthaft? Nicht in den Verfahren, in denen das AußStrG ihn ausschließt; sonst nur bei Sachbeschlüssen nach Rechtskraft, deren Wirkungen nicht durch ein anderes gerichtliches Verfahren beseitigt werden können (RS0129368).
     * @key 20003047/p72/t1 -/
-def abaenderungStatthaft72 (sachbeschluss rechtskraeftig : Bool) (durchAnderesVerfahrenBeseitigbar : Wertung) : Ausgang :=
-  if !sachbeschluss || !rechtskraeftig then .ausgeschlossen
+def abaenderungStatthaft72 (art : Verfahrensart72) (sachbeschluss rechtskraeftig : Bool) (durchAnderesVerfahrenBeseitigbar : Wertung) : Ausgang :=
+  if abaenderungAusgeschlossen art || !sachbeschluss || !rechtskraeftig then .ausgeschlossen
   else match durchAnderesVerfahrenBeseitigbar with
     | .ja => .ausgeschlossen
     | .nein => .besteht
@@ -177,7 +209,7 @@ structure Fristlage74 where
   /-- Rechtskraft der Zurückweisung eines vorher gestellten anderen Antrags oder Rekurses (Abs 3). -/
   rechtskraftDerZurueckweisung : Option Tag
 
-/-- **§ 74 Abs 2 bis 4:** Der Beginn der Frist: das Ereignis, bei früherem Antrag erst die Rechtskraft seiner Zurückweisung, nie vor der Rechtskraft des Beschlusses.
+/-- **§ 74 Abs 2 bis 4:** Der Beginn der Frist: das Ereignis; bei früherem Antrag nicht vor der Rechtskraft seiner Zurückweisung; nie vor der Rechtskraft des Beschlusses. Der späteste der Tage zählt.
     * @key 20003047/p74/abs2/satz1
     * @key 20003047/p74/abs2/z1
     * @key 20003047/p74/abs2/z2
@@ -187,7 +219,7 @@ structure Fristlage74 where
     * @key 20003047/p74/abs4 -/
 def fristbeginn74 (l : Fristlage74) : Tag :=
   let e := match l.rechtskraftDerZurueckweisung with
-    | some z => z
+    | some z => max l.ereignis z
     | none => l.ereignis
   max e l.rechtskraft
 
@@ -271,8 +303,13 @@ def entscheidung77 (unzulaessig : Bool) (grund : Wertung) (vonAmtsWegenEinleitba
 def rueckwirkungGegenDritte77 (rechtsgestaltend : Bool) : Ausgang := if rechtsgestaltend then .ausgeschlossen else .nichtGeregelt
 
 theorem ausstr_statthaft72 :
-    abaenderungStatthaft72 true true .nein = .besteht ∧ abaenderungStatthaft72 true true .ja = .ausgeschlossen ∧ abaenderungStatthaft72 true true .offen = .offen ∧
-    abaenderungStatthaft72 false true .nein = .ausgeschlossen ∧ abaenderungStatthaft72 true false .nein = .ausgeschlossen := by decide
+    abaenderungStatthaft72 .andere true true .nein = .besteht ∧ abaenderungStatthaft72 .andere true true .ja = .ausgeschlossen ∧ abaenderungStatthaft72 .andere true true .offen = .offen ∧
+    abaenderungStatthaft72 .andere false true .nein = .ausgeschlossen ∧ abaenderungStatthaft72 .andere true false .nein = .ausgeschlossen := by decide
+
+theorem ausstr_verfahrensart72 :
+    abaenderungStatthaft72 .annahmeAnKindesStatt true true .nein = .ausgeschlossen ∧ abaenderungStatthaft72 .obsorgeOderKontakte true true .nein = .ausgeschlossen ∧
+    abaenderungStatthaft72 .kindesrueckfuehrung true true .nein = .ausgeschlossen ∧ abaenderungStatthaft72 .vermoegensrechteGesetzlichVertretener true true .nein = .ausgeschlossen ∧
+    abaenderungStatthaft72 (.verlassenschaft true) true true .nein = .ausgeschlossen ∧ abaenderungStatthaft72 (.verlassenschaft false) true true .nein = .besteht := by decide
 
 theorem ausstr_grund73 :
     grundLiegtVor73 .nichtVertreten ⟨.ja, .nein, false, .nein⟩ = .ja ∧ grundLiegtVor73 .wiederaufnahme530 ⟨.ja, .ja, false, .ja⟩ = .nein ∧
@@ -285,11 +322,18 @@ theorem ausstr_ziffern73 :
     Grund73.ziffer .wiederaufnahme530 = 4 ∧ Grund73.ziffer .fruehereEntscheidung = 5 ∧ Grund73.ziffer .neueTatsachen = 6 := by decide
 
 theorem ausstr_frist74_beginn :
-    fristbeginn74 ⟨20, 10, none⟩ = 20 ∧ fristbeginn74 ⟨5, 10, none⟩ = 10 ∧ fristbeginn74 ⟨5, 10, some 30⟩ = 30 ∧ fristbeginn74 ⟨50, 10, some 30⟩ = 30 := by decide
+    fristbeginn74 ⟨20, 10, none⟩ = 20 ∧ fristbeginn74 ⟨5, 10, none⟩ = 10 ∧ fristbeginn74 ⟨5, 10, some 30⟩ = 30 ∧ fristbeginn74 ⟨50, 10, some 30⟩ = 50 ∧
+    fristbeginn74 ⟨5, 40, some 30⟩ = 40 := by decide
 
 theorem ausstr_frist74_nie_vor_rechtskraft (l : Fristlage74) : l.rechtskraft ≤ fristbeginn74 l := by
   unfold fristbeginn74
   split <;> exact Nat.le_max_right _ _
+
+theorem ausstr_frist74_nie_vor_ereignis (l : Fristlage74) : l.ereignis ≤ fristbeginn74 l := by
+  unfold fristbeginn74
+  split
+  · exact Nat.le_trans (Nat.le_max_left _ _) (Nat.le_max_left _ _)
+  · exact Nat.le_max_left _ _
 
 theorem ausstr_frist74_vier_wochen :
     fristende74 kalender2026 ⟨tagNr 2026 3 5, tagNr 2026 3 1, none⟩ = tagNr 2026 4 2 ∧

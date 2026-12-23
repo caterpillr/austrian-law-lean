@@ -44,8 +44,11 @@ open AustrianLawLean.AussStrG.Rekurs AustrianLawLean.AussStrG.Revisionsrekurs Au
 /-- **Frage:** Wie lange habe ich Zeit, einen Beschluss des Außerstreitgerichts zu bekämpfen?
     **Antwort:** Für den Rekurs vierzehn Tage ab dem Tag, an dem dir die schriftliche Ausfertigung zugestellt wurde (§ 46 Abs 1 AußStrG); auch der Revisionsrekurs hat vierzehn
     Tage (§ 65 Abs 1). Der Zustelltag zählt nicht mit; fällt das Ende auf Samstag, Sonntag, Feiertag oder Karfreitag, gilt der nächste andere Tag (§ 23 AußStrG mit § 126 ZPO).
-    Die Sommerpause der Zivilprozessordnung verlängert die Frist nicht. Beispiel: Zustellung am Freitag, 11. Dezember 2026, letzter Tag ist Montag, 28. Dezember 2026.
-    Annahme: Es gilt die Grundregel; Sondergesetze (etwa im Mietrecht) bestimmen zum Teil andere Fristen. Praktisch: Notiere den Zustelltag, lies die Rechtsmittelbelehrung
+    Die Sommerpause der Zivilprozessordnung verlängert die Frist nicht. Der Rekurs ist als Schriftsatz beim Erstgericht einzubringen; zu Protokoll erklären kannst du ihn nicht
+    (§ 47 Abs 1, ebenso § 65 Abs 2). Der Revisionsrekurs braucht die Unterschrift eines Rechtsanwalts oder Notars (§ 65 Abs 3). Andere Fristen gelten etwa
+    im Wohnrecht (Sachbeschluss: vier Wochen, § 37 Abs 3 Z 15 MRG), im Grundbuch (30 Tage, § 123 GBG; siehe die Fragen zum Wohnungskauf) und bei Unterbringung
+    und Heimaufenthalt (14 Tage, für die Leitung 7 Tage; § 28 UbG, § 16 HeimAufG). Beispiel: Zustellung am Freitag, 11. Dezember 2026, letzter Tag ist Montag, 28. Dezember 2026.
+    Annahme: Es gilt die Grundregel; weitere Sondergesetze können andere Fristen bestimmen. Praktisch: Notiere den Zustelltag, lies die Rechtsmittelbelehrung
     und gib den Rekurs beim Erstgericht ab; wer die Frist versäumt hat, sollte sofort rechtlichen Rat holen. -/
 theorem frage_rekursfrist_ausserstreit :
     rekursfristEnde46 kalender2026 (tagNr 2026 12 11) = tagNr 2026 12 28 ∧
@@ -54,13 +57,20 @@ theorem frage_rekursfrist_ausserstreit :
 
 open AustrianLawLean.AussStrG.Kostenersatz in
 /-- **Frage:** Muss ich dem Gegner im Außerstreitverfahren die Kosten ersetzen, wenn ich verliere?
-    **Antwort:** Nach der Grundregel hat die andere Seite Anspruch auf ihre notwendigen Kosten, soweit sie gegen dich Erfolg hatte, wenn ihr entgegengesetzte Interessen
-    verfolgt habt (§ 78 Abs 2 AußStrG). Aus Billigkeit kann das Gericht davon abweichen, etwa bei schwierigen Sachen. Ohne Gegner mit entgegengesetztem Interesse trägt
-    jede Partei ihre Kosten selbst. Viele Verfahren haben eigene Regeln, die vorgehen. Praktisch: Prüfe zuerst, ob dein Verfahren eine Sonderregel hat, und bringe
+    **Antwort:** Habt ihr entgegengesetzte Interessen verfolgt, so hat die andere Seite Anspruch auf Ersatz, soweit sie gegen dich Erfolg hatte (§ 78 Abs 2 AußStrG). Bei einem
+    bezifferten Begehren werden die Barauslagen (etwa Gerichtsgebühren) nach der Erfolgsquote ersetzt, die Vertretungskosten nur in Höhe des Unterschieds der Quoten: Wer
+    zu drei Vierteln gewinnt, bekommt die halben Vertretungskosten und drei Viertel der Barauslagen; bei halbem Erfolg gibt es nur halbe Barauslagen (OGH RS0126998).
+    Aus Billigkeit kann das Gericht abweichen. Ohne Gegner mit entgegengesetztem Interesse trägt jede Partei ihre Vertretungskosten selbst. Keinen Kostenersatz
+    gibt es etwa im Adoptionsverfahren (§ 90 Abs 2), beim Unterhalt eines minderjährigen Kindes (§ 101 Abs 2), bei Obsorge und Kontakten (§ 107 Abs 5) und in
+    Verfahren über Vermögensrechte gesetzlich vertretener Personen (§ 139 Abs 2). Praktisch: Prüfe zuerst, ob dein Verfahren eine Sonderregel hat, und bringe
     gegen ein Kostenverzeichnis der anderen Seite rechtzeitig Einwendungen vor. -/
 theorem frage_kosten_ausserstreit :
-    ersatz78 ⟨false, true, 100000, some (1, 1), .nein⟩ = .ersatz 100000 ∧ ersatz78 ⟨false, false, 100000, some (1, 1), .nein⟩ = .selbstTragen ∧
-    ersatz78 ⟨true, true, 100000, some (1, 1), .nein⟩ = .sondervorschrift ∧ ersatz78 ⟨false, true, 100000, some (1, 1), .ja⟩ = .offen := by
+    ersatz78 ⟨false, true, 100000, 8000, some (1, 1), true, .nichtGeringfuegig, .nein⟩ = ⟨.ersatz 100000, .ersatz 8000⟩ ∧
+    ersatz78 ⟨false, true, 100000, 8000, some (3, 4), true, .nichtGeringfuegig, .nein⟩ = ⟨.ersatz 50000, .ersatz 6000⟩ ∧
+    ersatz78 ⟨false, true, 100000, 8000, some (1, 2), true, .nichtGeringfuegig, .nein⟩ = ⟨.selbstTragen, .ersatz 4000⟩ ∧
+    ersatz78 ⟨false, false, 100000, 8000, some (1, 1), true, .nichtGeringfuegig, .nein⟩ = ⟨.selbstTragen, .nachAbs3⟩ ∧
+    ersatz78 ⟨true, true, 100000, 8000, some (1, 1), true, .nichtGeringfuegig, .nein⟩ = ⟨.sondervorschrift, .sondervorschrift⟩ ∧
+    ersatz78 ⟨false, true, 100000, 8000, some (1, 1), true, .nichtGeringfuegig, .ja⟩ = ⟨.offen, .offen⟩ := by
   decide
 
 end AustrianLawLean.Fragen.Ausserstreit

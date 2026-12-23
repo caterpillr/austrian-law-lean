@@ -58,7 +58,7 @@ Abgefragt am 23. Dezember 2026, Justiz, mit Text, bis zu 50 Treffer je Paragraf 
 * § 40, OGH **RS0132714** (`ECLI:AT:OGH0002:2019:RS0132714`, 2Ob220/18v; 2019-05-28): »Eine im Verfahren über das Erbrecht abgegebene Anerkenntniserklärung kann gemäß § 40 AußStrG bis zur Bindung des Gerichts an seine Entscheidung im Verfahren über das Erbrecht widerrufen werden.« Einordnung: Anerkenntnis bis zur Bindung widerruflich; nicht modelliert (Verlassenschaftsverfahren), Schnittstelle zu `AustrianLawLean.AussStrG.Beschluesse.gerichtGebunden`.
 * § 41, OGH **RS0005774** (`ECLI:AT:OGH0002:1961:RS0005774`, 6Ob225/61; 2009-01-13): »Die Bestimmungen der §§ 419, 423, 430 ZPO sind auch im Außerstreitverfahren heranzuziehen. Vgl JBl 1937,457« Einordnung: AußStrG 1854: §§ 419, 423, 430 ZPO; heute ordnet § 41 das an.
 * § 41, OGH **RS0121303** (`ECLI:AT:OGH0002:2006:RS0121303`, 6Ob235/06m; 3Ob125/14z; 9Ob39/15y; 2023-05-11): »Wenn das Erstgericht den Berichtigungsantrag abgewiesen hat und im Verfahren keine weitere anfechtbare Entscheidung mehr ergehen kann, ist der Rekurs dagegen zulässig (hier: Berichtigungsantrag hinsichtlich eines Scheidungsbeschlusses).« Einordnung: nicht modelliert: Rekurs gegen die Abweisung eines Berichtigungsantrags.
-* § 41, OGH **RS0121524** (`ECLI:AT:OGH0002:2006:RS0121524`, 7Ob262/06i; 2020-12-18): »Wenn der Berichtigungsbeschluss des Rekursgerichts „im Rahmen des Rekursverfahrens" erging, unterliegt er den Regeln des § 62 AußStrG. Er ist also (nur) unter den Voraussetzungen des § 62 AußStrG anfechtbar.« Einordnung: nicht modelliert: Anfechtung des Berichtigungsbeschlusses des Rekursgerichts nach § 62.
+* § 41, OGH **RS0121524** (`ECLI:AT:OGH0002:2006:RS0121524`, 7Ob262/06i; 2020-12-18): »Wenn der Berichtigungsbeschluss des Rekursgerichts ‚im Rahmen des Rekursverfahrens‘ erging, unterliegt er den Regeln des § 62 AußStrG. Er ist also (nur) unter den Voraussetzungen des § 62 AußStrG anfechtbar.« Einordnung: nicht modelliert: Anfechtung des Berichtigungsbeschlusses des Rekursgerichts nach § 62.
 
 Gelesen und ohne Beitrag zu den §§ 36 bis 41: zum Zwischenurteil und zu § 405 ZPO (RS0122728, RS0040918, RS0043952, RS0041192, RS0040736, RS0039484, RS0041023, RS0041240), Fälligkeit im Zivilprozess (RS0041226), Berufung vor Zustellung (RS0041748), Versiegelung und Abhandlung (RS0123656, RS0097962, RS0126598, RS0123316, RS0007582, RS0006027), Bindung an Entscheidungsgründe (RS0084935, RS0043259), Beweisbeschluss nach dem WGG (RS0125910), Ergänzung und Rüge im Zivilprozess (RS0041490, RS0039606, RS0041729, RS0041765).
 
@@ -146,13 +146,18 @@ def ueberAntraegeHinaus : Einleitbarkeit → Ausgang
   | .nurAufAntrag => .ausgeschlossen
   | .auchVonAmtsWegen => .besteht
 
-/-- **§ 37 Abs 1:** Darf eine Leistung auferlegt werden? Wenn die Fälligkeit zur Zeit der Beschlussfassung eingetreten ist, sonst nur, wenn die Regelung des Rechtsverhältnisses den Zuspruch nicht fälliger
-    Leistungen erfordert (Wertung). ‚faelligAm = none‘ heißt: kein Fälligkeitstag bekannt.
+/-- **§ 37 Abs 1:** Darf eine Leistung auferlegt werden? „nur zulässig, wenn“ die Fälligkeit zur Zeit der Beschlussfassung eingetreten ist oder die Regelung des Rechtsverhältnisses den Zuspruch nicht fälliger
+    Leistungen erfordert (Wertung); fehlt beides, ausgeschlossen. ‚faelligAm = none‘ heißt: kein Fälligkeitstag bekannt. Besondere Regeln anderer Bestimmungen (etwa § 101 Abs 4 zum Unterhalt) sind als Erfordernis einzugeben.
     * @key 20003047/p37/abs1 -/
 def leistungAuferlegbar (faelligAm : Option Tag) (beschlussTag : Tag) (regelungErfordert : Wertung) : Ausgang :=
   match faelligAm with
-  | none => .offen
-  | some f => if f ≤ beschlussTag then .besteht else Ausgang.ausWertung regelungErfordert
+  | none => if regelungErfordert = .ja then .besteht else .offen
+  | some f =>
+    if f ≤ beschlussTag then .besteht
+    else match regelungErfordert with
+      | .ja => .besteht
+      | .nein => .ausgeschlossen
+      | .offen => .offen
 
 /-- **§ 37 Abs 2 Satz 1:** Hat das Gericht eine angemessene Frist oder einen Termin zu bestimmen? Soweit erforderlich.
     * @key 20003047/p37/abs2/satz1 -/
@@ -288,9 +293,9 @@ theorem ausstr_antragsbindung :
     ueberAntraegeHinaus .nurAufAntrag = .ausgeschlossen ∧ ueberAntraegeHinaus .auchVonAmtsWegen = .besteht := by decide
 
 theorem ausstr_leistung_faelligkeit :
-    leistungAuferlegbar (some 10) 10 .nein = .besteht ∧ leistungAuferlegbar (some 11) 10 .nein = .nichtGeregelt ∧
+    leistungAuferlegbar (some 10) 10 .nein = .besteht ∧ leistungAuferlegbar (some 11) 10 .nein = .ausgeschlossen ∧
     leistungAuferlegbar (some 11) 10 .ja = .besteht ∧ leistungAuferlegbar (some 11) 10 .offen = .offen ∧
-    leistungAuferlegbar none 10 .ja = .offen := by decide
+    leistungAuferlegbar none 10 .ja = .besteht ∧ leistungAuferlegbar none 10 .nein = .offen := by decide
 
 theorem ausstr_frist_erforderlich : fristZuBestimmen .ja = .besteht ∧ fristZuBestimmen .nein = .nichtGeregelt ∧ fristZuBestimmen .offen = .offen := by decide
 

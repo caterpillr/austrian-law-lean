@@ -305,11 +305,11 @@ theorem revisionsfrist_und_rekursfrist_einig (lauf : Fristlauf123) (tag : Datum)
       (revisionsfristVerstrichen129 lauf tag verfahrenshilfe dritterwerb = .offen ↔ rekursRechtzeitig123 lauf tag verfahrenshilfe dritterwerb = .offen) := by
   cases h : rekursRechtzeitig123 lauf tag verfahrenshilfe dritterwerb <;> simp [revisionsfristVerstrichen129, h, Wertung.nicht]
 
-/-- § 126 Abs 2 Satz 2 GBG wiederholt § 67 AußStrG: Beide Funktionen weisen bei einem anderen Grund als § 62 Abs 1 zurück. -/
-theorem gbg_zurueckweisung126_wie_67 (d : Datum) (h : aenderungAnzuwenden125 .artikel41von1989 126 d = .ja) :
-    zurueckweisungDurchVorinstanz126 .andererGrund d = .ja ∧
-    AustrianLawLean.AussStrG.Revisionsrekurs.zurueckweisungDurchVorinstanz67 true false = .besteht := by
-  refine ⟨?_, rfl⟩
-  simp [zurueckweisungDurchVorinstanz126, h]
+/-- § 126 Abs 2 Satz 2 GBG wiederholt § 67 AußStrG: Bei derselben Eingabe (unzulässig, und nur wegen § 62 Abs 1) weisen beide Funktionen in genau denselben Fällen zurück. -/
+theorem gbg_zurueckweisung126_wie_67 (g : Unzulaessigkeit126) (d : Datum) (h : aenderungAnzuwenden125 .artikel41von1989 126 d = .ja) :
+    zurueckweisungDurchVorinstanz126 g d = .ja ↔
+      AustrianLawLean.AussStrG.Revisionsrekurs.zurueckweisungDurchVorinstanz67
+        (match g with | .keine => false | _ => true) (match g with | .fehlendeVoraussetzungen62Abs1 => true | _ => false) = .besteht := by
+  cases g <;> simp [zurueckweisungDurchVorinstanz126, h, AustrianLawLean.AussStrG.Revisionsrekurs.zurueckweisungDurchVorinstanz67]
 
 end AustrianLawLean.GBG.Rekursfolgen

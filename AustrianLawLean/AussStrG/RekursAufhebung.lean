@@ -107,10 +107,20 @@ def entscheidung56 : Mangel56 → Folge56
   | .sachlicheUnzustaendigkeit => .aufhebenUndVerweisen
   | .oertlicheUnzustaendigkeit => .nichtGeregelt
 
+/-- Die drei Mängel der Fassung nach § 57 Z 1. -/
+inductive Fassungsmangel57 where
+  /-- Die Überprüfung kann nicht mit Sicherheit vorgenommen werden. -/
+  | nichtUeberpruefbar
+  /-- Der Beschluss ist mit sich selbst im Widerspruch. -/
+  | widerspruch
+  /-- Keine Begründung; `faelleDesPar39Abs4`: ein Fall, in dem sie unterbleiben darf (`Beschluesse.begruendungEntbehrlich`). -/
+  | ohneBegruendung (faelleDesPar39Abs4 : Bool)
+  deriving DecidableEq, Repr
+
 /-- Die Gründe des § 57. -/
 inductive Grund57 where
   /-- Z 1: mangelhafte, widersprüchliche oder unbegründete Fassung, nicht durch Berichtigung behebbar. -/
-  | fassungMangelhaft (durchBerichtigungBehebbar : Bool)
+  | fassungMangelhaft (mangel : Fassungsmangel57) (durchBerichtigungBehebbar : Bool)
   /-- Z 2: Öffentlichkeit gesetzwidrig ausgeschlossen. -/
   | oeffentlichkeit
   /-- Z 3: Sachanträge nicht vollständig erledigt und kein Teilbeschluss möglich. -/
@@ -130,7 +140,8 @@ inductive Grund57 where
     * @key 20003047/p57/z5
     * @key 20003047/p57/z6 -/
 def grundVorliegt57 : Grund57 → Wertung
-  | .fassungMangelhaft behebbar => Wertung.ofBool (!behebbar)
+  | .fassungMangelhaft (.ohneBegruendung true) _ => .nein
+  | .fassungMangelhaft _ behebbar => Wertung.ofBool (!behebbar)
   | .oeffentlichkeit | .verfahrensmangel | .tatsachenNichtErhoben => .ja
   | .unvollstaendig teil => Wertung.ofBool (!teil)
   | .vergleichbar w => w
@@ -213,14 +224,16 @@ theorem ausstr_entscheidung56 :
     entscheidung56 .sachlicheUnzustaendigkeit = .aufhebenUndVerweisen ∧ entscheidung56 .oertlicheUnzustaendigkeit = .nichtGeregelt := by decide
 
 theorem ausstr_grund57 :
-    grundVorliegt57 (.fassungMangelhaft true) = .nein ∧ grundVorliegt57 (.fassungMangelhaft false) = .ja ∧ grundVorliegt57 .oeffentlichkeit = .ja ∧
+    grundVorliegt57 (.fassungMangelhaft .widerspruch true) = .nein ∧ grundVorliegt57 (.fassungMangelhaft .widerspruch false) = .ja ∧
+    grundVorliegt57 (.fassungMangelhaft .nichtUeberpruefbar false) = .ja ∧ grundVorliegt57 (.fassungMangelhaft (.ohneBegruendung false) false) = .ja ∧
+    grundVorliegt57 (.fassungMangelhaft (.ohneBegruendung false) true) = .nein ∧ grundVorliegt57 (.fassungMangelhaft (.ohneBegruendung true) false) = .nein ∧ grundVorliegt57 .oeffentlichkeit = .ja ∧
     grundVorliegt57 (.unvollstaendig true) = .nein ∧ grundVorliegt57 (.unvollstaendig false) = .ja ∧ grundVorliegt57 .verfahrensmangel = .ja ∧
     grundVorliegt57 .tatsachenNichtErhoben = .ja ∧ grundVorliegt57 (.vergleichbar .offen) = .offen := by decide
 
 theorem ausstr_aufhebung57 :
     aufhebung57 .ja (some .oeffentlichkeit) = .besteht ∧ aufhebung57 .nein (some .oeffentlichkeit) = .ausgeschlossen ∧
     aufhebung57 .offen (some .oeffentlichkeit) = .offen ∧ aufhebung57 .ja none = .ausgeschlossen ∧
-    aufhebung57 .ja (some (.fassungMangelhaft true)) = .ausgeschlossen ∧ aufhebung57 .ja (some (.vergleichbar .offen)) = .offen := by decide
+    aufhebung57 .ja (some (.fassungMangelhaft .widerspruch true)) = .ausgeschlossen ∧ aufhebung57 .ja (some (.vergleichbar .offen)) = .offen := by decide
 
 theorem ausstr_genehmigung58 : nachtraeglichGenehmigt58 true = .ja ∧ nachtraeglichGenehmigt58 false = .offen := by decide
 
