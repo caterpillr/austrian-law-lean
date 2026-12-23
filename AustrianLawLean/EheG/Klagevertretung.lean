@@ -52,6 +52,7 @@ namespace AustrianLawLean.EheG.Klagevertretung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open scoped AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.EheG.Geltung (verfahren2018)
 open AustrianLawLean.EPG.Aufloesung (Begehren)
 
@@ -85,7 +86,9 @@ def wer (schriftsatz : Datum) (entscheidungsfaehig : Bool) (erforderlich : Wertu
   else if entscheidungsfaehig then .selbst
   else match erforderlich with
     | .nein => .niemand
-    | .offen => .offen
+    | .offen =>
+      -- Lehnt er ab und ist sein Wohl nicht erheblich gefährdet, vertritt ihn niemand, wie immer die Erforderlichkeit ausfällt.
+      if lehntAb && erheblichGefaehrdet = .nein then .niemand else .offen
     | .ja =>
       if lehntAb then
         match erheblichGefaehrdet with
@@ -110,5 +113,18 @@ theorem ehegVertretungWieEPG (e f l g : Bool) :
 theorem ehegAblehnungSperrtDenVertreter :
     wer ⟨2020, 1, 1⟩ false .ja true .nein = .niemand ∧ wer ⟨2020, 1, 1⟩ false .ja true .ja = .vertreter ∧
     wer ⟨2020, 1, 1⟩ true .nein true .nein = .selbst ∧ wer ⟨2018, 6, 30⟩ true .ja false .nein = .offen := by decide
+
+/-- `offen` steht nur, wo die offenen Wertungen die Antwort wirklich noch ändern können: Dann gibt es zwei Entscheidungen der
+    Wertungen mit verschiedener Antwort, und umgekehrt. -/
+theorem ehegVertretungOffenNurBeiStreitigerWertung (e l : Bool) (f g : Wertung) :
+    wer ⟨2020, 1, 1⟩ e f l g = .offen ↔
+      ∃ f1 g1 f2 g2 : Bool, f ⊑ .ofBool f1 ∧ g ⊑ .ofBool g1 ∧ f ⊑ .ofBool f2 ∧ g ⊑ .ofBool g2 ∧
+        wer ⟨2020, 1, 1⟩ e (.ofBool f1) l (.ofBool g1) ≠ wer ⟨2020, 1, 1⟩ e (.ofBool f2) l (.ofBool g2) := by
+  cases e <;> cases l <;> cases f <;> cases g <;> decide
+
+/-- Ist die Erforderlichkeit offen, lehnt der Ehegatte aber ab und ist sein Wohl nicht gefährdet, steht „niemand“ fest. -/
+theorem ehegAblehnungSchlaegtOffeneErforderlichkeit :
+    wer ⟨2020, 1, 1⟩ false .offen true .nein = .niemand ∧ wer ⟨2020, 1, 1⟩ false .offen true .ja = .offen ∧
+    wer ⟨2020, 1, 1⟩ false .offen false .nein = .offen := by decide
 
 end AustrianLawLean.EheG.Klagevertretung

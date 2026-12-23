@@ -32,13 +32,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026 (Justiz): § 15: 5, § 17: 5, § 21: 1 Treffer, alle gelesen.
+Abgefragt am 23. Dezember 2026 (Justiz): § 15: 5, § 17: 5, § 20: 4, § 21: 1 Treffer, alle gelesen.
+* § 20, OGH **RS0110985** (`ECLI:AT:OGH0002:1998:RS0110985`, 2Ob267/98y; 1998-10-29): »Eine Konsenserklärung ist das wesentliche Element der Eheschließung. Fehlt sie, liegt eine Eheschließung nicht vor; es besteht dann nicht einmal der äußere Schein einer Ehe, und der Vorgang, wo immer und in welcher Form es sich abgespielt haben mag, ist eine Nichtehe.« Einordnung: in `formfolge` (ohne Erklärung `keineEhe`). Im Entscheidungstext (am 23. Dezember 2026 gelesen) stützt der OGH die Nichtehe auch darauf, dass die Frau weder persönlich anwesend war noch wirksam vertreten wurde.
+* § 20, OGH **RS0056013** (`ECLI:AT:OGH0002:1967:RS0056013`, 6Ob333/67 u. a., zuletzt 8Ob32/25a): »Um eine nichtige, dh "vernichtbare" Ehe handelt es sich, wenn der äußere Schein einer Ehe gegeben ist; um eine Nichtehe, wenn nicht einmal dieser Schein gegeben ist.« 8Ob32/25a (25. April 2025, Entscheidungstext gelesen) stellt darauf ab, ob eine nach außen getretene Erklärung abgegeben wurde; dass jemand nicht heiraten wollte, genügt dafür nicht.
+* § 20, OGH **RS0107654** (`ECLI:AT:OGH0002:1997:RS0107654`, 6Ob65/97w): Ein Auszug aus einem ausländischen Heiratsregister vermittelt den Anschein einer Ehe; 2Ob267/98y wendet das für den Fall ohne Erklärung nicht an. **RS0128946** (`ECLI:AT:OGH0002:2013:RS0128946`): kein Nichtigkeitsgrund; nicht einschlägig.
 * § 15, OGH **RS0055990** (`ECLI:AT:OGH0002:1956:RS0055990`, 3Ob153/56; 1956-03-28): »Wenn der Standesbeamte - obgleich
   gesetzwidrig - von der Annahme ausging, die zur Eheschließung notwendigen Erklärungen der Brautleute seien abgegeben worden, den
   Fall als standesamtlichen ansah und ihn als solchen beurkundete, kann nicht mehr von einer Nichtehe, sondern höchstens von einer
   nichtigen Ehe die Rede sein, die gemäß § 27 EheG nur durch ein gerichtliches Urteil im Ehenichtigkeitsverfahren beseitigt werden
   kann, welche Vorschrift auch nicht im Wege einer Berichtigung nach § 47 PStG umgangen werden kann.« Einordnung: in `formfolge`
-  (mit Standesbeamten ist ein Formfehler Nichtigkeit, nicht Nichtehe).
+  (fehlt die Erklärung, hielt der Standesbeamte sie aber für abgegeben und beurkundete er, ist offen, siehe Spannungen).
 * § 15, OGH **RS0055986** (`ECLI:AT:OGH0002:1962:RS0055986`), **RS0056025** (`ECLI:AT:OGH0002:1972:RS0056025`), **RS0055994**
   (`ECLI:AT:OGH0002:1952:RS0055994`), **RS0105001** (`ECLI:AT:RG00002:1941:RS0105001`): Kriegsfolgen, Konsulate, altes Recht und die
   Trennung von Bestehen und Nichtigkeit: nicht modelliert.
@@ -53,6 +56,26 @@ Abgefragt am 23. Dezember 2026 (Justiz): § 15: 5, § 17: 5, § 21: 1 Treffer, a
   Einordnung: wie RS0056001.
 
 ## Spannungen
+
+### Beurkundete Eheschließung ohne Konsenserklärung
+
+**Art:** Gerichte
+
+**Wortlaut:** § 21 Abs 1: „wenn die Eheschließung nicht in der durch § 17 vorgeschriebenen Form stattgefunden hat“.
+
+**Rechtsprechung:** RS0055990 (3Ob153/56): »kann nicht mehr von einer Nichtehe, sondern höchstens von einer nichtigen Ehe die Rede sein« (wenn der Standesbeamte die Erklärungen für abgegeben hielt und beurkundete). RS0110985 (2Ob267/98y): »Fehlt sie, liegt eine Eheschließung nicht vor«.
+
+**Modell:** Ohne Erklärung `keineEhe`, nie Heilung; wurde die Erklärung als abgegeben beurkundet, `offen` (`ehegOhneErklaerungKeineEhe`).
+
+### Abwesenheit ohne Vertretung: Form oder Nichtehe
+
+**Art:** Einschränkung
+
+**Wortlaut:** § 17 Abs 1 verlangt „persönlich und bei gleichzeitiger Anwesenheit“; § 21 Abs 1 macht den Verstoß zur Nichtigkeit.
+
+**Rechtsprechung:** OGH 2Ob267/98y (Entscheidungstext) nimmt eine Nichtehe an, »weil die Zweitbeklagte bei der Eheschließung weder persönlich anwesend war noch wirksam vertreten wurde« (dort fehlte auch jede Erklärung).
+
+**Modell:** Ist die Erklärung abgegeben, aber nicht persönlich, gilt der Wortlaut (Nichtigkeitsgrund). Ohne ermächtigten Vertreter liegt keine eigene Erklärung vor: `erklaert := false`, Nichtehe.
 
 ### Bei Klageerhebung am Todestag ist die Heilung offen
 
@@ -117,10 +140,13 @@ structure Erklaerung where
   persoenlich : Bool
   /-- Beide waren gleichzeitig anwesend. -/
   gleichzeitig : Bool
-  /-- Beide erklärten, die Ehe miteinander eingehen zu wollen (nach außen, RS0056001). -/
+  /-- Jeder Verlobte erklärte, die Ehe miteinander eingehen zu wollen, selbst oder durch einen von ihm ermächtigten
+      Vertreter (nach außen, RS0056001). -/
   erklaert : Bool
   /-- Eine Erklärung stand unter einer Bedingung oder Zeitbestimmung. -/
   bedingtOderBefristet : Bool
+  /-- Der Standesbeamte hielt die Erklärungen für abgegeben und beurkundete die Eheschließung (RS0055990). -/
+  alsAbgegebenBeurkundet : Bool
   deriving DecidableEq, Repr
 
 /-- § 17: Ist die Form eingehalten?
@@ -169,14 +195,18 @@ inductive Formfolge where
   | offen
   deriving DecidableEq, Repr
 
-/-- §§ 15, 17, 21: Zuerst die Frage des Standesbeamten, dann die Form, dann die Heilung.
+/-- §§ 15, 17, 21: Zuerst die Frage, ob es überhaupt eine Erklärung gibt (RS0110985; ohne sie keine Ehe und keine Heilung,
+    außer der Vorgang wurde als abgegeben beurkundet, RS0055990, dann offen), dann der Standesbeamte, dann die Form, dann die
+    Heilung.
     * @key 10001871/p21/abs1 -/
 def formfolge (geschlossen zusammenBis : Datum) (a : Amtsperson) (e : Erklaerung) (tod klage : Option Datum) : Formfolge :=
-  match vorStandesbeamtem geschlossen a with
+  if !e.erklaert && !e.alsAbgegebenBeurkundet then .keineEhe
+  else match vorStandesbeamtem geschlossen a with
   | .nein => .keineEhe
   | .offen => .offen
   | .ja =>
-    if formEingehalten e then .gueltig
+    if !e.erklaert then .offen
+    else if formEingehalten e then .gueltig
     else match geheilt geschlossen zusammenBis tod klage with
       | .ja => .gueltig
       | .nein => .nichtigkeitsgrund
@@ -188,7 +218,8 @@ def formfolge (geschlossen zusammenBis : Datum) (a : Amtsperson) (e : Erklaerung
     zusammenleben. -/
 theorem ehegOhneStandesbeamtenKeineEhe (zusammenBis : Datum) (e : Erklaerung) (tod klage : Option Datum) :
     formfolge ⟨2020, 5, 2⟩ zusammenBis (.ohneAmt true false false) e tod klage = .keineEhe := by
-  rfl
+  have h : vorStandesbeamtem ⟨2020, 5, 2⟩ (.ohneAmt true false false) = .nein := by decide
+  simp [formfolge, h]
 
 /-- Grenztage der Heilung: Lebten die Ehegatten bis zum fünften Jahrestag zusammen, ist die Ehe geheilt, endet das Zusammenleben
     am Vortag, nicht. -/
@@ -211,8 +242,8 @@ theorem ehegKlageHindertHeilung :
 
 /-- Ein Bedingungsvorbehalt ist Nichtigkeitsgrund, solange nicht geheilt. -/
 theorem ehegBedingungNichtig :
-    formfolge ⟨2020, 5, 2⟩ ⟨2021, 1, 1⟩ .standesbeamter ⟨true, true, true, true⟩ none none = .nichtigkeitsgrund ∧
-    formfolge ⟨2020, 5, 2⟩ ⟨2026, 1, 1⟩ .standesbeamter ⟨true, true, true, true⟩ none none = .gueltig := by decide
+    formfolge ⟨2020, 5, 2⟩ ⟨2021, 1, 1⟩ .standesbeamter ⟨true, true, true, true, true⟩ none none = .nichtigkeitsgrund ∧
+    formfolge ⟨2020, 5, 2⟩ ⟨2026, 1, 1⟩ .standesbeamter ⟨true, true, true, true, true⟩ none none = .gueltig := by decide
 
 /-- § 15 Abs 2: Wer nur auftritt wie ein Standesbeamter, braucht seit 1. Juli 2018 die Eintragung oder ihre Veranlassung, davor
     die eigene Eintragung; ohne öffentliche Amtsausübung nie; vor 1984 ist es offen. -/
@@ -233,11 +264,26 @@ theorem ehegHeilungUndKlageBeimTod :
     geheilt ⟨2020, 5, 2⟩ ⟨2023, 12, 31⟩ (some ⟨2024, 1, 1⟩) none = .nein ∧
     geheilt ⟨2020, 5, 2⟩ ⟨2025, 5, 2⟩ (some ⟨2025, 5, 2⟩) (some ⟨2025, 5, 2⟩) = .nein := by decide
 
-/-- §§ 17, 21: Ist die Form eingehalten, ist die Ehe gültig; nach dem Tod eines Ehegatten ohne Heilung bleibt der Mangel. -/
+/-- §§ 17, 21: Ist die Form eingehalten, ist die Ehe gültig. Fehlt die persönliche Erklärung, heilt das Zusammenleben bis zum Tod
+    (mindestens drei Jahre); ohne Tod und vor Ablauf der fünf Jahre bleibt es beim Nichtigkeitsgrund. -/
 theorem ehegFormEingehaltenGueltig :
-    formfolge ⟨2020, 5, 2⟩ ⟨2021, 1, 1⟩ .standesbeamter ⟨true, true, true, false⟩ none none = .gueltig ∧
-    formfolge ⟨2020, 5, 2⟩ ⟨2024, 1, 1⟩ .standesbeamter ⟨false, true, true, false⟩ (some ⟨2024, 1, 1⟩) none = .gueltig ∧
-    formfolge ⟨2020, 5, 2⟩ ⟨2024, 1, 1⟩ .standesbeamter ⟨false, true, true, false⟩ none (some ⟨2024, 1, 1⟩) = .nichtigkeitsgrund := by
+    formfolge ⟨2020, 5, 2⟩ ⟨2021, 1, 1⟩ .standesbeamter ⟨true, true, true, false, true⟩ none none = .gueltig ∧
+    formfolge ⟨2020, 5, 2⟩ ⟨2024, 1, 1⟩ .standesbeamter ⟨false, true, true, false, true⟩ (some ⟨2024, 1, 1⟩) none = .gueltig ∧
+    formfolge ⟨2020, 5, 2⟩ ⟨2024, 1, 1⟩ .standesbeamter ⟨false, true, true, false, true⟩ none (some ⟨2024, 1, 1⟩) =
+      .nichtigkeitsgrund := by
   decide
+
+/-- Ohne Konsenserklärung gibt es keine Ehe, wie lange die Personen auch zusammenleben und wer auch davor stand; wurde der
+    Vorgang als Erklärung beurkundet, ist es vor dem Standesbeamten offen (RS0110985, RS0055990). -/
+theorem ehegOhneErklaerungKeineEhe (geschlossen zusammenBis : Datum) (a : Amtsperson) (p g b : Bool) (tod klage : Option Datum) :
+    formfolge geschlossen zusammenBis a ⟨p, g, false, b, false⟩ tod klage = .keineEhe ∧
+    formfolge ⟨2020, 5, 2⟩ zusammenBis .standesbeamter ⟨p, g, false, b, true⟩ tod klage = .offen ∧
+    formfolge ⟨2020, 5, 2⟩ zusammenBis (.ohneAmt true false false) ⟨p, g, false, b, true⟩ tod klage = .keineEhe := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp [formfolge]
+  · have h : vorStandesbeamtem ⟨2020, 5, 2⟩ .standesbeamter = .ja := by decide
+    simp [formfolge, h]
+  · have h : vorStandesbeamtem ⟨2020, 5, 2⟩ (.ohneAmt true false false) = .nein := by decide
+    simp [formfolge, h]
 
 end AustrianLawLean.EheG.Eheschliessungsform

@@ -127,8 +127,8 @@ nichts gefunden.
 **Art:** Ergänzung
 **Wortlaut:** „binnen sechs Monaten“.
 **Rechtsprechung:** nichts gefunden.
-**Modell:** Die Erklärung ist eine Handlung, das Ende rückt an freien Tagen (§ 903 ABGB). `EPG.Nichtigkeit` rechnet § 42 Abs 3 EPG
-ohne diese Verschiebung.
+**Modell:** Die Erklärung ist eine Handlung, das Ende rückt an freien Tagen (§ 903 ABGB), ebenso in `EPG.Nichtigkeit`
+(§ 42 Abs 3 EPG, `ehegVermoegenWieEPG`).
 
 ## Annahmen
 
@@ -137,6 +137,10 @@ ohne diese Verschiebung.
 * § 28: Die 2025 geänderte Fassung wird nach dem Tag des Schriftsatzes angewendet (keine Übergangsbestimmung, siehe
   `EheG.Geltung`); die Fassung 2018 für Verfahren ab 1. Juli 2018; die Fassung 2010 ab 1. Jänner 2010, früher `offen`.
 * § 28 Fassung 2018 bei § 22 und aufgelöster Ehe: nicht geregelt, `offen`.
+* § 31 Abs 2 (Lesarten): Die Erklärung geht an den anderen Ehegatten; maßgebend ist der Tag, an dem sie ihm zugeht (der Tag
+  in `erklaerung`). Eine vor der Rechtskraft abgegebene Erklärung wirkt nicht („nachdem die Ehe rechtskräftig für nichtig
+  erklärt ist“).
+* § 32: Ohne Urteil gibt es keine Einwendung, auch bei Kenntnis (§ 27).
 * § 32: Wird die Nichtigerklärung am selben Tag rechtskräftig wie das Geschäft, ist das Ergebnis `offen`.
 * § 45: Gilt für Verfahren, deren Schriftsatz ab 1. Jänner 2005 einlangt (Art 32 § 9 BGBl I 112/2003), auch für ältere Ehen.
 
@@ -286,15 +290,16 @@ def vermoegensfolge (k : Fristkalender) (kenntnis : Partner → Bool) (rechtskra
 
 /-! ## Schutz des gutgläubigen Dritten (§ 32) -/
 
-/-- § 32: Kann aus der Nichtigkeit dem Dritten etwas entgegengehalten werden? `erklaert`: Tag, seit dem die Ehe für nichtig
-    erklärt ist; `massgeblich`: Vornahme des Rechtsgeschäfts oder Eintritt der Rechtshängigkeit; `bekannt`: dem Dritten war die
-    Nichtigkeit bekannt.
+/-- § 32: Kann aus der Nichtigkeit dem Dritten etwas entgegengehalten werden? Ohne Urteil nie (§ 27); die Kenntnis des
+    Dritten ersetzt nur den Zeitpunkt. `erklaert`: Tag, seit dem die Ehe für nichtig erklärt ist; `massgeblich`: Vornahme des
+    Rechtsgeschäfts oder Eintritt der Rechtshängigkeit; `bekannt`: dem Dritten war die Nichtigkeit bekannt.
     * @key 10001871/p32/t1 -/
 def einwendungGegenDritte (erklaert : Option Datum) (massgeblich : Datum) (bekannt : Bool) : Wertung :=
-  if bekannt then .ja
-  else match erklaert with
-    | none => .nein
-    | some e => if Datum.lt e massgeblich then .ja else if e = massgeblich then .offen else .nein
+  match erklaert with
+  | none => .nein
+  | some e =>
+    if bekannt then .ja
+    else if Datum.lt e massgeblich then .ja else if e = massgeblich then .offen else .nein
 
 /-! ## Neue Ehe nach ausländischer Scheidung (§ 45) -/
 
@@ -310,7 +315,29 @@ def nichtig45 (schriftsatz : Datum) (anerkennungsfaehig behoerdlichMitgewirkt be
   else if Datum.lt schriftsatz ⟨2005, 1, 1⟩ then .offen
   else .ofBool beideWussten
 
+/-- Übersetzung der Folge des EPG in die Sprache dieses Moduls. -/
+def ausEPG : EPG.Nichtigkeit.Vermoegensfolge → Vermoegen
+  | .nurNichtigkeitsfolgen => .nichtigkeitsfolgen
+  | .wieAufloesung s => .scheidungsfolgen s
+  | .offen => .offen
+
 /-! ## Sätze -/
+
+/-- § 31 EheG und § 42 Abs 2 und 3 EPG lauten gleich und antworten gleich, auch am freien letzten Tag. -/
+theorem ehegVermoegenWieEPG (k : Fristkalender) (kenntnis : Partner → Bool) (rk : Datum) (e : Option (Partner × Datum)) :
+    vermoegensfolge k kenntnis rk e = ausEPG (EPG.Nichtigkeit.vermoegensfolge k kenntnis rk e) := by
+  unfold vermoegensfolge EPG.Nichtigkeit.vermoegensfolge EPG.Nichtigkeit.erklaerungRechtzeitig
+  by_cases hb : (kenntnis .a && kenntnis .b) = true
+  · simp [hb, ausEPG]
+  · simp only [hb, Bool.false_eq_true, ite_false]
+    cases e with
+    | none => simp [ausEPG]
+    | some pd =>
+      obtain ⟨p, d⟩ := pd
+      by_cases hp : (kenntnis p || Datum.lt d rk) = true
+      · simp [hp, ausEPG]
+      · simp only [hp, Bool.false_eq_true, ite_false]
+        cases inFrist k (rk.plusMonate 6) d <;> simp [ausEPG]
 
 /-- Die Scheinehe zum Zweck des Aufenthalts und die Staatsangehörigkeit des Mannes durch die Frau sind nach dem Wortlaut nicht
     nichtig, mit der Rechtsprechung schon; wer die Lebensgemeinschaft will, ist nach beiden nicht betroffen. -/
@@ -356,12 +383,14 @@ theorem ehegErklaerungNurDurchAhnungslose :
     vermoegensfolge (argKalender) (fun p => p == .a) ⟨2027, 3, 1⟩ (some (.b, ⟨2027, 9, 2⟩)) = .scheidungsfolgen (some .a) := by
   decide +kernel
 
-/-- § 32: Wer nicht wusste, dem schadet nur eine schon vorher ausgesprochene Nichtigkeit. -/
+/-- § 32: Wer nicht wusste, dem schadet nur eine schon vorher ausgesprochene Nichtigkeit; wer wusste, dem auch eine später
+    ausgesprochene, aber keiner ohne Urteil. -/
 theorem ehegDritteGeschuetzt :
     einwendungGegenDritte none ⟨2027, 1, 1⟩ false = .nein ∧
     einwendungGegenDritte (some ⟨2027, 2, 1⟩) ⟨2027, 1, 1⟩ false = .nein ∧
     einwendungGegenDritte (some ⟨2026, 12, 1⟩) ⟨2027, 1, 1⟩ false = .ja ∧
-    einwendungGegenDritte none ⟨2027, 1, 1⟩ true = .ja := by decide
+    einwendungGegenDritte none ⟨2027, 1, 1⟩ true = .nein ∧
+    einwendungGegenDritte (some ⟨2027, 2, 1⟩) ⟨2027, 1, 1⟩ true = .ja := by decide
 
 /-- § 23: Wortlautfälle sind beide Zwecke zugunsten der Frau; der umgekehrte Namenszweck bleibt offen, andere Zwecke machen nicht
     nichtig. -/

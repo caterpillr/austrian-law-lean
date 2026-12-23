@@ -1,3 +1,4 @@
+import AustrianLawLean.EheG.Geltung
 import AustrianLawLean.EheG.Scheidung
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.EPG.Aufloesung
@@ -17,7 +18,7 @@ Zitate:
   wenn die Ehe wegen einer Verfehlung des Beklagten geschieden wird und dieser zur Zeit der Erhebung der Klage oder später auf
   Scheidung wegen Verschuldens hätte klagen können. Hatte der Beklagte bei der Klageerhebung das Recht, die Scheidung wegen
   Verschuldens des Klägers zu begehren, bereits verloren, so ist dem Antrag gleichwohl stattzugeben, wenn dies der Billigkeit
-  entspricht.“
+  entspricht. Abs. 2 Satz 2 gelten entsprechend.“
 * **§ 61 Abs 1 EheG:** „Wird die Ehe auf Klage und Widerklage geschieden und trifft nur einen Ehegatten ein Verschulden, so ist
   dies im Urteil auszusprechen.“
 * **§ 61 Abs 2 EheG:** „Wird die Ehe lediglich auf Grund der §§ 50 und 52 geschieden und hätte der Beklagte zur Zeit der Erhebung
@@ -61,8 +62,9 @@ Abgefragt am 23. Dezember 2026 (Justiz): § 61: 61 Treffer, 30 gelesen; die übr
 
 ## Annahmen
 
-* § 61 Abs 2 in der Fassung 2018 („§§ 50 und 52“) gilt für Verfahren mit Schriftsatz nach dem 30. Juni 2018; die Fassungen
-  davor nannten „§§ 50 bis 53“ und sind hier nicht gerechnet.
+* § 61 Abs 2: Die Fassungen 2000 bis 30. Juni 2018 (`NOR40013417`) nannten „§§ 50 bis 53“; für eine Scheidung allein nach den
+  §§ 50 und 52 ist die Regel dieselbe, die Funktion rechnet sie mit. Vor 2000 (`NOR12024801`) kam „§ 57 Abs. 3 findet
+  entsprechende Anwendung.“ dazu; dafür antwortet sie `offen`. Scheidungen nach §§ 51 und 53 sind nicht gerechnet.
 * „Lediglich auf Grund der §§ 50 und 52“: Scheidung allein aus diesen Gründen (Eingabe).
 * Art XXIII § 3 Abs 4 BGBl 280/1978 (Urteil nach dem alten § 55) ist nicht gerechnet.
 
@@ -78,6 +80,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.EheG.Verschuldensausspruch
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Ob der Beklagte selbst wegen Verschuldens des Klägers hätte klagen können. -/
@@ -123,11 +126,15 @@ def ausspruch61Abs1 (klageUndWiderklage klaegerSchuld beklagterSchuld : Bool) : 
   else none
 
 /-- § 61 Abs 2 (Scheidung lediglich nach §§ 50 und 52): Ist auf Antrag auszusprechen, dass den Kläger ein Verschulden trifft?
-    `rechtsmissbrauch`: RS0057233.
+    `rechtsmissbrauch`: RS0057233. `schriftsatz`: Tag des verfahrenseinleitenden Schriftsatzes; vor dem 1. Jänner 2000 stand im
+    Abs 2 zusätzlich „§ 57 Abs. 3 findet entsprechende Anwendung.“, was das Modell nicht rechnet (dann `offen`, außer es fehlt
+    Antrag oder Scheidungsart).
     * @key 10001871/p61/abs2/satz1
     * @key 10001871/p61/abs2/satz2 -/
-def ausspruch61Abs2 (lediglich50oder52 antrag : Bool) (r : Klagerecht) (billig rechtsmissbrauch : Wertung) : Wertung :=
-  Wertung.und (Wertung.und (.ofBool (lediglich50oder52 && antrag)) (antragBegruendet r billig)) rechtsmissbrauch.nicht
+def ausspruch61Abs2 (schriftsatz : Datum) (lediglich50oder52 antrag : Bool) (r : Klagerecht) (billig rechtsmissbrauch : Wertung) :
+    Wertung :=
+  if Datum.lt schriftsatz ⟨2000, 1, 1⟩ then Wertung.und (.ofBool (lediglich50oder52 && antrag)) .offen
+  else Wertung.und (Wertung.und (.ofBool (lediglich50oder52 && antrag)) (antragBegruendet r billig)) rechtsmissbrauch.nicht
 
 /-- § 61 Abs 3 (Scheidung nach § 55): Ist das Verschulden des Klägers auszusprechen?
     `klaegerAlleinOderUeberwiegend`: hat die Zerrüttung allein oder überwiegend verschuldet.
@@ -138,11 +145,12 @@ def ausspruch61Abs3 (scheidungNach55 antrag : Bool) (klaegerAlleinOderUeberwiege
 /-! ## Sätze -/
 
 /-- Ohne Antrag gibt es weder Mitschuld nach § 60 Abs 3 noch Ausspruch nach § 61 Abs 2 oder 3. -/
-theorem ehegMitschuldOhneAntragNie (v : Bool) (r : Klagerecht) (b m w : Wertung) :
-    mitschuld60 false v r b = .nein ∧ ausspruch61Abs2 v false r b m = .nein ∧ ausspruch61Abs3 v false w = .nein := by
+theorem ehegMitschuldOhneAntragNie (s : Datum) (v : Bool) (r : Klagerecht) (b m w : Wertung) :
+    mitschuld60 false v r b = .nein ∧ ausspruch61Abs2 s v false r b m = .nein ∧ ausspruch61Abs3 v false w = .nein := by
   refine ⟨?_, ?_, ?_⟩
   · cases r <;> cases b <;> rfl
-  · cases v <;> cases r <;> cases b <;> cases m <;> rfl
+  · unfold ausspruch61Abs2
+    split <;> cases v <;> cases r <;> cases b <;> cases m <;> rfl
   · cases v <;> cases w <;> rfl
 
 /-- Bei entschiedenen Werten antwortet § 60 Abs 3 wie § 15 Abs 3 EPG (`EPG.Aufloesung.mitschuld` ohne Widerklage). -/
@@ -158,14 +166,22 @@ theorem ehegAlleinSchuldigBeiWiderklage :
 
 /-- § 61 Abs 2 und 3: Der Antrag setzt die Art der Scheidung voraus. -/
 theorem ehegAusspruchNurInSeinemFall :
-    ausspruch61Abs2 false true .beiKlageOderSpaeter .ja .nein = .nein ∧ ausspruch61Abs2 true true .beiKlageVerloren .ja .nein = .ja ∧
-    ausspruch61Abs2 true true .beiKlageVerloren .nein .nein = .nein ∧ ausspruch61Abs2 true true .nie .ja .nein = .nein ∧
+    ausspruch61Abs2 ⟨2027, 1, 1⟩ false true .beiKlageOderSpaeter .ja .nein = .nein ∧
+    ausspruch61Abs2 ⟨2027, 1, 1⟩ true true .beiKlageVerloren .ja .nein = .ja ∧
+    ausspruch61Abs2 ⟨2027, 1, 1⟩ true true .beiKlageVerloren .nein .nein = .nein ∧
+    ausspruch61Abs2 ⟨2027, 1, 1⟩ true true .nie .ja .nein = .nein ∧
     ausspruch61Abs3 true true .ja = .ja ∧ ausspruch61Abs3 false true .ja = .nein := by decide
 
 /-- Ein festgestellter Rechtsmissbrauch hindert den Ausspruch nach § 61 Abs 2, ohne Wertung bleibt er offen. -/
 theorem ehegRechtsmissbrauchHindertAusspruch :
-    ausspruch61Abs2 true true .beiKlageOderSpaeter .nein .ja = .nein ∧
-    ausspruch61Abs2 true true .beiKlageOderSpaeter .nein .offen = .offen ∧
-    ausspruch61Abs2 true true .beiKlageOderSpaeter .nein .nein = .ja := by decide
+    ausspruch61Abs2 ⟨2027, 1, 1⟩ true true .beiKlageOderSpaeter .nein .ja = .nein ∧
+    ausspruch61Abs2 ⟨2027, 1, 1⟩ true true .beiKlageOderSpaeter .nein .offen = .offen ∧
+    ausspruch61Abs2 ⟨2027, 1, 1⟩ true true .beiKlageOderSpaeter .nein .nein = .ja := by decide
+
+/-- Vor dem 1. Jänner 2000 antwortet die Funktion nicht (§ 57 Abs 3 nicht gerechnet), verneint aber ohne Antrag. -/
+theorem ehegAusspruchVor2000Offen :
+    ausspruch61Abs2 ⟨1999, 12, 31⟩ true true .beiKlageOderSpaeter .ja .nein = .offen ∧
+    ausspruch61Abs2 ⟨2000, 1, 1⟩ true true .beiKlageOderSpaeter .ja .nein = .ja ∧
+    ausspruch61Abs2 ⟨1999, 12, 31⟩ true false .beiKlageOderSpaeter .ja .nein = .nein := by decide
 
 end AustrianLawLean.EheG.Verschuldensausspruch

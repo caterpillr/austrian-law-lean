@@ -73,8 +73,8 @@ treffen würde.“
 
 * Die Fassung des § 50 von 2018 gilt für Verfahren mit Schriftsatz nach dem 30. Juni 2018; davor ist das Ergebnis `offen`.
 * § 52: „ihre Heilung oder die Beseitigung der Ansteckungsgefahr“ ist so gelesen: Weder Heilung noch, bei ansteckenden
-  Krankheiten, die Beseitigung der Ansteckungsgefahr ist in absehbarer Zeit zu erwarten; bei einer nur ekelerregenden Krankheit
-  zählt nur die Heilung. Andere Lesarten sind denkbar.
+  Krankheiten, die Beseitigung der Ansteckungsgefahr ist in absehbarer Zeit zu erwarten; bei einer ekelerregenden Krankheit (auch
+  wenn sie zugleich ansteckend ist) zählt nur die Heilung. Andere Lesarten sind denkbar.
 * Am Tag der Rechtskraft der Scheidung ist offen, ob die Ehe noch besteht.
 
 ## Nicht modelliert
@@ -112,19 +112,19 @@ def grund50 (schriftsatz : Datum) (beruhtAufKrankheit : Bool) (tiefZerruettet : 
   if !verfahren2018 schriftsatz then .offen
   else Wertung.und (.ofBool beruhtAufKrankheit) tiefZerruettet
 
-/-- Art der Krankheit nach § 52. -/
-inductive Krankheit where
+/-- Eigenschaften der Krankheit nach § 52; beide können zugleich vorliegen. -/
+structure Krankheit where
   /-- Ansteckend. -/
-  | ansteckend
-  /-- Nur ekelerregend. -/
-  | ekelerregend
+  ansteckend : Bool
+  /-- Ekelerregend. -/
+  ekelerregend : Bool
   deriving DecidableEq, Repr
 
-/-- § 52. `schwer`: schwere Krankheit dieser Art; `heilungErwartbar`: in absehbarer Zeit; `gefahrBeseitigungErwartbar`: die
-    Beseitigung der Ansteckungsgefahr.
+/-- § 52. `schwer`: schwere Krankheit; `heilungErwartbar`: in absehbarer Zeit; `gefahrBeseitigungErwartbar`: die
+    Beseitigung der Ansteckungsgefahr. Ist die Krankheit ekelerregend, zählt nur die Heilung.
     * @key 10001871/p52/t1 -/
-def grund52 (schwer : Bool) (art : Krankheit) (heilungErwartbar gefahrBeseitigungErwartbar : Bool) : Bool :=
-  schwer && !heilungErwartbar && (art == .ekelerregend || !gefahrBeseitigungErwartbar)
+def grund52 (schwer : Bool) (k : Krankheit) (heilungErwartbar gefahrBeseitigungErwartbar : Bool) : Bool :=
+  schwer && !heilungErwartbar && (k.ekelerregend || (k.ansteckend && !gefahrBeseitigungErwartbar))
 
 /-! ## Härteklausel (§ 54) -/
 
@@ -158,10 +158,14 @@ theorem ehegKrankheitOhneZerruettungKeine :
     grund50 ⟨2020, 1, 1⟩ true .nein = .nein ∧ grund50 ⟨2020, 1, 1⟩ false .ja = .nein ∧
     grund50 ⟨2020, 1, 1⟩ true .ja = .ja := by decide
 
-/-- § 52: Eine heilbare Krankheit genügt nie; bei der ansteckenden auch nicht, wenn die Ansteckungsgefahr absehbar entfällt. -/
-theorem ehegAnsteckendNurOhneAussicht (s g : Bool) (a : Krankheit) :
-    grund52 s a true g = false ∧ grund52 s .ansteckend false true = false ∧ grund52 true .ekelerregend false true = true := by
-  cases s <;> cases g <;> cases a <;> decide
+/-- § 52: Eine heilbare Krankheit genügt nie; bei der bloß ansteckenden auch nicht, wenn die Ansteckungsgefahr absehbar
+    entfällt; eine auch ekelerregende bleibt ein Grund. Wer weder ansteckend noch ekelerregend krank ist, gibt keinen Grund. -/
+theorem ehegAnsteckendNurOhneAussicht (s g h : Bool) (a : Krankheit) :
+    grund52 s a true g = false ∧ grund52 s ⟨true, false⟩ false true = false ∧ grund52 true ⟨true, false⟩ false false = true ∧
+    grund52 true ⟨true, true⟩ false true = true ∧ grund52 true ⟨false, true⟩ false true = true ∧
+    grund52 s ⟨false, false⟩ h g = false ∧ grund52 false a h g = false := by
+  obtain ⟨x, y⟩ := a
+  cases s <;> cases g <;> cases h <;> cases x <;> cases y <;> decide
 
 /-- § 54: Die Härte allein entscheidet nicht; verneint das Gericht die fehlende sittliche Rechtfertigung, wird trotz Härte
     geschieden. -/

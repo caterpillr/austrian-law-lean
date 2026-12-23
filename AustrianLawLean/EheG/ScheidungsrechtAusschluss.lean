@@ -36,7 +36,9 @@ Abgefragt am 23. Dezember 2026 (Justiz): § 56: 61 (30 gelesen); § 59: 30 Treff
   gesondert modelliert. Einordnung: `verschuldensrechtBesteht` mit den Eingaben `verziehen` und `nichtEhezerstoerendEmpfunden`.
 * § 59, OGH **RS0057368** (`ECLI:AT:OGH0002:1954:RS0057368`, 2Ob684/54): »Eine Verfehlung, die der andere Ehegatte nicht als
   ehezerstörend empfunden hat, kann - zum Unterschied von verziehenen Eheverfehlungen - auch nicht hilfsweise im Sinne des § 59
-  Abs 2 EheG herangezogen werden.« Einordnung: in `unterstuetzendVerwertbar`. **RS0057405** (`ECLI:AT:OGH0002:1953:RS0057405`),
+  Abs 2 EheG herangezogen werden.« Einordnung: in `unterstuetzendVerwertbar`.
+* § 59, OGH **RS0041299** (`ECLI:AT:OGH0002:1953:RS0041299`, 3Ob641/53, zuletzt 7Ob112/15v): »Verfehlungen, die in einer rechtskräftig abgewiesenen Scheidungsklage bereits ohne Erfolg geltend gemacht wurden, können auch nicht unterstützungsweise in einem späteren Scheidungsverfahren im Sinne des § 59 Abs 2 EheG herangezogen werden« Einordnung: Eingabe `bereitsAbgewiesen`. Für die Zerrüttungsfrage bei einer Klage ohne Verschulden nennt der Rechtssatz eine Ausnahme, hier nicht gerechnet.
+* § 59, **RS0057405** (`ECLI:AT:OGH0002:1953:RS0057405`),
   **RS0057352** (`ECLI:AT:OGH0002:1955:RS0057352`): auch verziehene und verjährte Verfehlungen zählen unterstützend.
   **RS0057366** (`ECLI:AT:OGH0002:1959:RS0057366`), **RS0057357** (`ECLI:AT:OGH0002:1962:RS0057357`): die neue Verfehlung muss
   nicht schwer, aber erheblich sein. **RS0057283** (`ECLI:AT:OGH0002:1963:RS0057283`): Rechtzeitigkeit bei Wechsel von § 55 auf
@@ -61,7 +63,7 @@ Z 1, hat §§ 53 und 58 aufgehoben (BGBl-PDF gelesen); der RIS-Vermerk „Beacht
 * „Während eines Scheidungsstreites“: Eine Klage ist anhängig; der spätere Grund braucht die Rechtzeitigkeit am Tag der
   Klageerhebung (Eingabe `klageerhebung`).
 * Verzeihung wirkt auf die Verschuldensscheidung, nicht auf den Ausspruch nach § 61 Abs 3 (RS0057121).
-* „Nicht bedeutungslos“ für die unterstützende Verwertung ist die Eingabe `erheblich` der neuen Verfehlung.
+* „Nicht bedeutungslos“ für die unterstützende Verwertung ist die Wertung `erheblich` der neuen Verfehlung.
 
 ## Nicht modelliert
 
@@ -95,20 +97,24 @@ def nachtraeglichGeltend (k : Fristkalender) (streitAnhaengig : Bool) (kenntnis 
 
 /-- § 59 Abs 2: Zählt eine Verfehlung, auf die allein nicht mehr geklagt werden kann, unterstützend? `andereBerechtigt`: die
     Klage stützt sich auf eine andere, rechtzeitige und nicht verziehene Eheverfehlung; `erheblich`: diese ist nicht
-    bedeutungslos; `nichtEhezerstoerendEmpfunden`: dann nie (RS0057368).
+    bedeutungslos (Wertung); `nichtEhezerstoerendEmpfunden`: dann nie (RS0057368); `bereitsAbgewiesen`: sie wurde in einer
+    rechtskräftig abgewiesenen Scheidungsklage ohne Erfolg geltend gemacht, dann nie (RS0041299).
     * @key 10001871/p59/abs2 -/
-def unterstuetzendVerwertbar (andereBerechtigt erheblich nichtEhezerstoerendEmpfunden : Bool) : Bool :=
-  andereBerechtigt && erheblich && !nichtEhezerstoerendEmpfunden
+def unterstuetzendVerwertbar (andereBerechtigt : Bool) (erheblich : Wertung)
+    (nichtEhezerstoerendEmpfunden bereitsAbgewiesen : Bool) : Wertung :=
+  Wertung.und (.ofBool (andereBerechtigt && !nichtEhezerstoerendEmpfunden && !bereitsAbgewiesen)) erheblich
 
 /-- Verzeihen schließt das Scheidungsrecht aus, die unterstützende Verwertung bei einer neuen Verfehlung nicht; was nie als
-    ehezerstörend empfunden wurde, zählt auch nicht unterstützend. -/
+    ehezerstörend empfunden wurde oder schon rechtskräftig abgewiesen ist, zählt auch nicht unterstützend. -/
 theorem ehegVerziehenNurUnterstuetzend :
-    verschuldensrechtBesteht true false = false ∧ unterstuetzendVerwertbar true true false = true ∧
-    verschuldensrechtBesteht false true = false ∧ unterstuetzendVerwertbar true true true = false := by decide
+    verschuldensrechtBesteht true false = false ∧ unterstuetzendVerwertbar true .ja false false = .ja ∧
+    verschuldensrechtBesteht false true = false ∧ unterstuetzendVerwertbar true .ja true false = .nein ∧
+    unterstuetzendVerwertbar true .ja false true = .nein ∧ unterstuetzendVerwertbar true .offen false false = .offen ∧
+    unterstuetzendVerwertbar true .nein false false = .nein := by decide
 
 /-- Für die unterstützende Verwertung braucht es eine andere, erhebliche Verfehlung. -/
-theorem ehegUnterstuetzungBrauchtAnderen (e n : Bool) : unterstuetzendVerwertbar false e n = false := by
-  simp [unterstuetzendVerwertbar]
+theorem ehegUnterstuetzungBrauchtAnderen (e : Wertung) (n a : Bool) : unterstuetzendVerwertbar false e n a = .nein := by
+  cases e <;> cases n <;> cases a <;> rfl
 
 /-- § 59 Abs 1: War die Sechsmonatsfrist bei der Klageerhebung noch offen, bleibt der Grund im anhängigen Streit verwertbar,
     auch wenn die Frist inzwischen abgelaufen ist; ohne Streit nicht. -/

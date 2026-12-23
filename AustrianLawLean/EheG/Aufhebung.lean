@@ -101,6 +101,9 @@ Abgefragt am 23. Dezember 2026 (Justiz): § 33, § 34: 0; § 36: 1; § 37: 31 (3
   Verschuldens die eheliche Verschuldensfähigkeit Voraussetzung ist.« Einordnung: die Eingabe `kenntnis` ist positive Kenntnis.
   **RS0056348** (`ECLI:AT:OGH0002:1959:RS0056348`), **RS0056356**, **RS0038077**, **RS0105180**: Schuldausspruch und
   Rechtsschutzinteresse; nicht gesondert gerechnet.
+* § 42, OGH 7Ob199/04x, 15. Dezember 2004 (Entscheidungstext, am 23. Dezember 2026 gelesen; ein Fall des § 35 alt):
+  (`JJT_20041215_OGH0002_0070OB00199_04X0000_000`): »Entscheidend für die eherechtliche Verschuldensfähigkeit ist also nicht nur die Kenntnis des Aufhebungsgrundes im Zeitpunkt der Eheschließung, die Person muss außerdem in der Lage sein, dieser Einsicht gemäß zu handeln« Einordnung: `verschuldensfaehig` in `alsSchuldig` für die §§ 35 bis 37. Für die §§ 38 und 39 sagt die
+  Entscheidung nichts; dort gilt der Wortlaut.
 
 ## Spannungen
 
@@ -125,6 +128,8 @@ Abgefragt am 23. Dezember 2026 (Justiz): § 33, § 34: 0; § 36: 1; § 37: 31 (3
   freien Tagen (§ 903 ABGB); wie in `EPG.Aufloesung`.
 * `haetteAbgehalten`, `sittlichNichtGerechtfertigt` und `Fortsetzung` sind Wertungen bzw. Tatsachen als Eingaben.
 * Am Tag der Rechtskraft selbst ist offen, ob die Ehe noch besteht.
+* §§ 40, 41: Die Regel zur Entscheidungsunfähigkeit ist die Fassung seit 1. Juli 2018; davor stellt das Gesetz auf die
+  Geschäftsunfähigkeit ab (bei § 40 Abs 4 mit einem weiteren Anfang, dann `offen`).
 
 ## Nicht modelliert
 
@@ -142,7 +147,7 @@ namespace AustrianLawLean.EheG.Aufhebung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
-open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristMitHemmung)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristMitHemmung neinWirdOffen)
 open AustrianLawLean.EheG.Geltung (Ehefassung)
 open AustrianLawLean.EPG.Nichtigkeit (Partner)
 
@@ -228,38 +233,56 @@ def aufhebbar39 (drohung fortsetzungGezeigt : Bool) : Bool := drohung && !fortse
     * @key 10001871/p40/abs2 -/
 def jahresfristEnde (beginn : Datum) : Datum := beginn.plusJahre 1
 
-/-- § 40 Abs 3 und 4: Ist die Klage rechtzeitig? `hemmungBehauptet`: unabwendbarer Zufall in den letzten sechs Monaten;
-    `ohneVertreterSelbstAb`: Der Ehegatte ist nicht entscheidungsfähig und ohne gesetzlichen Vertreter; der Tag, seit dem er
-    selbst klagen kann (dann endet die Frist nicht vor sechs Monaten danach).
+/-- Lage nach § 40 Abs 4: Ist der Ehegatte entscheidungsunfähig und ohne gesetzlichen Vertreter? -/
+inductive OhneVertreter where
+  /-- Kein solcher Fall: Er ist entscheidungsfähig oder hat einen Vertreter. -/
+  | nichtDerFall
+  /-- Er ist es, und er kann noch nicht selbst klagen. -/
+  | dauertAn
+  /-- Er war es; seit diesem Tag kann er die Klage selbst erheben. -/
+  | selbstAb (tag : Datum)
+  deriving DecidableEq, Repr
+
+/-- § 40 Abs 3 und 4: Ist die Klage rechtzeitig? `schriftsatz`: Tag des verfahrenseinleitenden Schriftsatzes;
+    `hemmungBehauptet`: unabwendbarer Zufall in den letzten sechs Monaten; `lage`: Abs 4. Die Frist endet dort nicht vor sechs
+    Monaten, nachdem er selbst klagen kann; solange das nicht möglich ist, ist sie nicht abgelaufen (ob er klagen darf, sagt
+    `Klagevertretung.wer`). In der Fassung bis 30. Juni 2018 (Geschäftsunfähigkeit) kam dort auch das Ende des
+    Vertretungsmangels als Anfang in Betracht; das rechnet das Modell nicht, dann ist ein sonst verspätetes Ergebnis `offen`.
     * @key 10001871/p40/abs3
     * @key 10001871/p40/abs4 -/
-def klageRechtzeitig (k : Fristkalender) (beginn klage : Datum) (hemmungBehauptet : Bool)
-    (ohneVertreterSelbstAb : Option Datum) : Wertung :=
+def klageRechtzeitig (k : Fristkalender) (schriftsatz beginn klage : Datum) (hemmungBehauptet : Bool)
+    (lage : OhneVertreter) : Wertung :=
   let regel := inFristMitHemmung k (jahresfristEnde beginn) klage hemmungBehauptet
-  match ohneVertreterSelbstAb with
-  | none => regel
-  | some s => Wertung.oder regel (inFrist k (s.plusMonate 6) klage)
+  match lage with
+  | .nichtDerFall => regel
+  | .dauertAn => .ja
+  | .selbstAb s =>
+    neinWirdOffen (Wertung.oder regel (inFrist k (s.plusMonate 6) klage)) (!Geltung.verfahren2018 schriftsatz)
 
 /-- § 41: Hat der gesetzliche Vertreter die Frist versäumt, kann der Ehegatte selbst binnen sechs Monaten nach Wegfall der
-    Entscheidungsunfähigkeit klagen. `versaeumt`: der Vertreter eines nicht entscheidungsfähigen Ehegatten hat nicht
-    rechtzeitig geklagt; `wegfall`: `none`, solange die Unfähigkeit andauert.
+    Entscheidungsunfähigkeit klagen; davor kann er es nicht (§ 39a). `versaeumt`: der Vertreter eines nicht
+    entscheidungsfähigen Ehegatten hat nicht rechtzeitig geklagt; `wegfall`: `none`, solange die Unfähigkeit andauert. In der
+    Fassung bis 30. Juni 2018 ist es die Geschäftsunfähigkeit; die Rechnung ist dieselbe.
     * @key 10001871/p41/t1 -/
 def klageNachVersaeumnis (k : Fristkalender) (versaeumt : Bool) (wegfall : Option Datum) (klage : Datum) : Wertung :=
   match wegfall with
   | none => .nein
-  | some w => Wertung.und (.ofBool versaeumt) (inFrist k (w.plusMonate 6) klage)
+  | some w => Wertung.und (.ofBool (versaeumt && !Datum.lt klage w)) (inFrist k (w.plusMonate 6) klage)
 
 /-! ## Folgen (§ 42) -/
 
 /-- § 42 Abs 2: Wird `p` als schuldig angesehen? Bei Irrtum (§§ 36, 37; alt auch § 35) zählt die positive Kenntnis des Grundes
-    bei der Eheschließung, bei Täuschung und Drohung, ob sie von `p` oder mit dessen Wissen verübt wurde. Die Folgen sind die
-    der Scheidung (Abs 1).
+    bei der Eheschließung und die eherechtliche Verschuldensfähigkeit (`verschuldensfaehig`, OGH 7Ob199/04x, RS0119589: die
+    Person muss auch in der Lage sein, dieser Einsicht gemäß zu handeln); bei Täuschung und Drohung, ob sie von `p` oder mit
+    dessen Wissen verübt wurde (der Wortlaut; dazu sagt die Entscheidung nichts). Die Folgen sind die der Scheidung (Abs 1).
     * @key 10001871/p42/abs1
     * @key 10001871/p42/abs2 -/
-def alsSchuldig (g : Grund) (kenntnis veranlasstOderGewusst : Partner → Bool) (p : Partner) : Bool :=
+def alsSchuldig (g : Grund) (kenntnis veranlasstOderGewusst : Partner → Bool) (verschuldensfaehig : Partner → Wertung)
+    (p : Partner) : Wertung :=
   match g with
-  | .irrtumErklaerung | .irrtumUmstaende | .ohneZustimmungVertreter => kenntnis p
-  | .taeuschung | .drohung => veranlasstOderGewusst p
+  | .irrtumErklaerung | .irrtumUmstaende | .ohneZustimmungVertreter =>
+    Wertung.und (.ofBool (kenntnis p)) (verschuldensfaehig p)
+  | .taeuschung | .drohung => .ofBool (veranlasstOderGewusst p)
 
 /-! ## Sätze -/
 
@@ -268,25 +291,36 @@ theorem ehegAufhebungsfristWieEPG (b : Datum) : jahresfristEnde b = EPG.Aufloesu
 
 /-- Am Jahrestag ist die Klage noch rechtzeitig, am Tag danach nicht mehr, außer eine Hemmung wird behauptet (dann offen). -/
 theorem ehegFristGrenze :
-    klageRechtzeitig argKalender ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ false none = .ja ∧
-    klageRechtzeitig argKalender ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ false none = .nein ∧
-    klageRechtzeitig argKalender ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ true none = .offen ∧
-    klageRechtzeitig argKalender ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ false (some ⟨2028, 1, 1⟩) = .ja := by decide +kernel
+    klageRechtzeitig argKalender ⟨2028, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 3, 1⟩ false .nichtDerFall = .ja ∧
+    klageRechtzeitig argKalender ⟨2028, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ false .nichtDerFall = .nein ∧
+    klageRechtzeitig argKalender ⟨2028, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ true .nichtDerFall = .offen ∧
+    klageRechtzeitig argKalender ⟨2028, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 3, 2⟩ false (.selbstAb ⟨2028, 1, 1⟩) = .ja := by decide +kernel
 
-/-- § 41: Nach versäumter Frist hat der Ehegatte sechs Monate ab Wegfall der Unfähigkeit; ohne Versäumnis des Vertreters oder
-    solange die Unfähigkeit andauert, gibt es diese Klage nicht. -/
+/-- § 41: Nach versäumter Frist hat der Ehegatte sechs Monate ab Wegfall der Unfähigkeit; ohne Versäumnis des Vertreters,
+    solange die Unfähigkeit andauert oder vor ihrem Wegfall gibt es diese Klage nicht, am Tag des Wegfalls schon. -/
 theorem ehegVersaeumnisSechsMonate :
     klageNachVersaeumnis argKalender true (some ⟨2027, 3, 1⟩) ⟨2027, 9, 1⟩ = .ja ∧
     klageNachVersaeumnis argKalender true (some ⟨2027, 3, 1⟩) ⟨2027, 9, 2⟩ = .nein ∧
     klageNachVersaeumnis argKalender false (some ⟨2027, 3, 1⟩) ⟨2027, 9, 1⟩ = .nein ∧
-    klageNachVersaeumnis argKalender true none ⟨2027, 9, 1⟩ = .nein := by decide +kernel
+    klageNachVersaeumnis argKalender true none ⟨2027, 9, 1⟩ = .nein ∧
+    klageNachVersaeumnis argKalender true (some ⟨2027, 3, 1⟩) ⟨2027, 2, 28⟩ = .nein ∧
+    klageNachVersaeumnis argKalender true (some ⟨2027, 3, 1⟩) ⟨2027, 3, 1⟩ = .ja := by decide +kernel
 
 /-- § 42 Abs 2: Beim Irrtum zählt, wer den Grund kannte, bei Täuschung und Drohung, wer sie verübte oder davon wusste. -/
 theorem ehegSchuldJeNachGrund :
-    alsSchuldig .irrtumUmstaende (fun p => p == .a) (fun p => p == .b) .a = true ∧
-    alsSchuldig .irrtumUmstaende (fun p => p == .a) (fun p => p == .b) .b = false ∧
-    alsSchuldig .taeuschung (fun p => p == .a) (fun p => p == .b) .b = true ∧
-    alsSchuldig .drohung (fun p => p == .a) (fun p => p == .b) .a = false := by decide
+    alsSchuldig .irrtumUmstaende (fun p => p == .a) (fun p => p == .b) (fun _ => .ja) .a = .ja ∧
+    alsSchuldig .irrtumUmstaende (fun p => p == .a) (fun p => p == .b) (fun _ => .ja) .b = .nein ∧
+    alsSchuldig .taeuschung (fun p => p == .a) (fun p => p == .b) (fun _ => .ja) .b = .ja ∧
+    alsSchuldig .drohung (fun p => p == .a) (fun p => p == .b) (fun _ => .ja) .a = .nein := by decide
+
+/-- § 42 Abs 2: Beim Irrtum (auch § 35 alt) hindert fehlende Verschuldensfähigkeit den Schuldausspruch, offene lässt ihn offen;
+    wer den Grund nicht kannte, ist nie schuldig. -/
+theorem ehegSchuldBrauchtFaehigkeit :
+    alsSchuldig .irrtumErklaerung (fun _ => true) (fun _ => true) (fun _ => .nein) .a = .nein ∧
+    alsSchuldig .irrtumUmstaende (fun _ => true) (fun _ => true) (fun _ => .offen) .a = .offen ∧
+    alsSchuldig .ohneZustimmungVertreter (fun _ => true) (fun _ => true) (fun _ => .nein) .a = .nein ∧
+    alsSchuldig .irrtumUmstaende (fun _ => false) (fun _ => true) (fun _ => .offen) .a = .nein ∧
+    alsSchuldig .taeuschung (fun _ => true) (fun _ => true) (fun _ => .nein) .a = .ja := by decide
 
 /-- § 38 Abs 3: Über Vermögen getäuscht worden zu sein, reicht nie. -/
 theorem ehegTaeuschungUeberVermoegenZaehltNicht (a : Bool) (h : Wertung) (t : Taeuscher) (f : Bool) :
@@ -333,9 +367,14 @@ theorem ehegUmstaendeUndDrohung :
     aufhebbar37 true .ja false .nein = .ja ∧ aufhebbar37 false .ja false .nein = .nein ∧ aufhebbar37 true .ja false .ja = .nein ∧
     aufhebbar39 true false = true ∧ aufhebbar39 false false = false := by decide
 
-/-- § 40 Abs 4: Ohne Vertreter endet die Frist nicht vor sechs Monaten, nachdem der Ehegatte selbst klagen kann. -/
+/-- § 40 Abs 4: Ohne Vertreter endet die Frist nicht vor sechs Monaten, nachdem der Ehegatte selbst klagen kann, und solange er
+    es nicht kann, ist sie nicht abgelaufen. -/
 theorem ehegFristOhneVertreter :
-    klageRechtzeitig argKalender ⟨2027, 3, 1⟩ ⟨2028, 7, 3⟩ false (some ⟨2028, 1, 3⟩) = .ja ∧
-    klageRechtzeitig argKalender ⟨2027, 3, 1⟩ ⟨2028, 7, 4⟩ false (some ⟨2028, 1, 3⟩) = .nein := by decide +kernel
+    klageRechtzeitig argKalender ⟨2028, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 7, 3⟩ false (.selbstAb ⟨2028, 1, 3⟩) = .ja ∧
+    klageRechtzeitig argKalender ⟨2028, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 7, 4⟩ false (.selbstAb ⟨2028, 1, 3⟩) = .nein ∧
+    klageRechtzeitig argKalender ⟨2028, 1, 1⟩ ⟨2027, 3, 1⟩ ⟨2029, 1, 1⟩ false .dauertAn = .ja ∧
+    klageRechtzeitig argKalender ⟨2018, 6, 30⟩ ⟨2027, 3, 1⟩ ⟨2028, 7, 4⟩ false (.selbstAb ⟨2028, 1, 3⟩) = .offen ∧
+    klageRechtzeitig argKalender ⟨2018, 7, 1⟩ ⟨2027, 3, 1⟩ ⟨2028, 7, 4⟩ false (.selbstAb ⟨2028, 1, 3⟩) = .nein := by
+  decide +kernel
 
 end AustrianLawLean.EheG.Aufhebung

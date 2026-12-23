@@ -28,6 +28,8 @@ Abgefragt am 23. Dezember 2026 (Justiz): § 66: 132 Treffer, 30 gelesen; die üb
   Vollzeitarbeit nicht mehr zumutbar. **RS0057391** (`ECLI:AT:OGH0002:1991:RS0057391`), **RS0080396**
   (`ECLI:AT:OGH0002:1995:RS0080396`): Zumutbarkeit nach den Umständen (Alter, Gesundheit, Ausbildung, Kinder, Arbeitsmarkt).
   Einordnung: Eingabe `erwartbareErtraege`.
+* **RS0047108** (`ECLI:AT:OGH0002:1954:RS0047108`): Ruhen bei Lebensgemeinschaft; **RS0120509** (`ECLI:AT:OGH0002:2006:RS0120509`):
+  aus Not erzieltes Einkommen; beide nicht modelliert (siehe unten).
 * Orientierungswerte, **RS0012492** (`ECLI:AT:OGH0002:1991:RS0012492`, 8Ob635/90): »Der von der überwiegenden Rechtsprechung der
   Gerichte zweiter Instanz bei der Unterhaltsbemessung üblicherweise zugrunde gelegte 40 Prozent - Anteil des schlechter
   verdienenden Ehegatten am Familiennettoeinkommen ist als grundsätzliche Orientierungshilfe bei der Unterhaltsbemessung zu
@@ -51,6 +53,9 @@ Keine zwischen Wortlaut und den gelesenen Rechtssätzen gefunden; die Prozentwer
 ## Nicht modelliert
 
 * Die Bemessung in Prozent, Anspannung im Detail, Verwirkung, Unterhaltsvereinbarungen (§ 80).
+* Das Ruhen des Anspruchs, solange die berechtigte Person in einer Lebensgemeinschaft lebt (RS0047108).
+* Eigeneinkommen, das die berechtigte Person nur aus Not wegen Unterhaltsverletzungen erzielen muss, mindert nach RS0120509
+  nicht; `vermoegenseinkuenfte` und `erwartbareErtraege` sind ohne solches Einkommen anzugeben.
 * §§ 67 bis 79: Paket 2.
 
 Keine Rechtsauskunft. Siehe README.
@@ -80,10 +85,12 @@ def neuesRecht (rechtskraft : Datum) (schlussDerVerhandlung : Option Datum) : Bo
 
 /-- § 66: Der Betrag, der nach dieser Bestimmung geschuldet wird: bei allein oder überwiegend Schuldigen der angemessene
     Unterhalt, soweit die Einkünfte aus Vermögen, die erwartbaren Erträge und die Pension (RS0110630) nicht reichen; bei gleich
-    Schuldigen nichts nach § 66. `none`: ein Betrag ist unbekannt. Alle in Cent pro Monat.
+    Schuldigen nichts nach § 66. `none`: ein Betrag ist unbekannt, oder § 66 in dieser Fassung gilt nicht (`neuesRecht` mit
+    `rechtskraft` und `schlussDerVerhandlung`; das alte Recht rechnet das Modell nicht). Alle in Cent pro Monat.
     * @key 10001871/p66/t1 -/
-def unterhaltsrest (s : Schuldausspruch) (angemessen vermoegenseinkuenfte erwartbareErtraege pension : Option Nat) :
-    Option Nat := do
+def unterhaltsrest (rechtskraft : Datum) (schlussDerVerhandlung : Option Datum) (s : Schuldausspruch)
+    (angemessen vermoegenseinkuenfte erwartbareErtraege pension : Option Nat) : Option Nat := do
+  if !neuesRecht rechtskraft schlussDerVerhandlung then none
   if (pflichtiger s).isNone then return 0
   let a ← angemessen
   let v ← vermoegenseinkuenfte
@@ -102,11 +109,18 @@ theorem ehegPflichtigerNachAusspruch :
 
 /-- Der Unterhalt ist subsidiär: eigene Einkünfte mindern ihn, bis nichts bleibt; reichen sie, schuldet der Pflichtige nichts. -/
 theorem ehegUnterhaltSubsidiaer :
-    unterhaltsrest .beklagterSchuldig (some 150000) (some 10000) (some 80000) (some 0) = some 60000 ∧
-    unterhaltsrest .klaegerUeberwiegt (some 150000) (some 0) (some 160000) (some 0) = some 0 ∧
-    unterhaltsrest .beklagterUeberwiegt (some 150000) (some 0) (some 80000) (some 80000) = some 0 ∧
-    unterhaltsrest .beklagterSchuldig (some 150000) none (some 80000) (some 0) = none ∧
-    unterhaltsrest .beideSchuldig (some 150000) (some 0) (some 0) (some 0) = some 0 := by decide
+    unterhaltsrest ⟨2027, 1, 1⟩ none .beklagterSchuldig (some 150000) (some 10000) (some 80000) (some 0) = some 60000 ∧
+    unterhaltsrest ⟨2027, 1, 1⟩ none .klaegerUeberwiegt (some 150000) (some 0) (some 160000) (some 0) = some 0 ∧
+    unterhaltsrest ⟨2027, 1, 1⟩ none .beklagterUeberwiegt (some 150000) (some 0) (some 80000) (some 80000) = some 0 ∧
+    unterhaltsrest ⟨2027, 1, 1⟩ none .beklagterSchuldig (some 150000) none (some 80000) (some 0) = none ∧
+    unterhaltsrest ⟨2027, 1, 1⟩ none .beideSchuldig (some 150000) (some 0) (some 0) (some 0) = some 0 := by decide
+
+/-- Für Urteile nach altem Recht antwortet die Funktion nicht, auch nicht bei gleich Schuldigen. -/
+theorem ehegUnterhaltAltfallOhneAntwort (s : Schuldausspruch) (a v e p : Option Nat) :
+    unterhaltsrest ⟨1978, 6, 30⟩ none s a v e p = none ∧ unterhaltsrest ⟨1978, 7, 1⟩ (some ⟨1978, 6, 30⟩) s a v e p = none := by
+  have h1 : neuesRecht ⟨1978, 6, 30⟩ none = false := by decide
+  have h2 : neuesRecht ⟨1978, 7, 1⟩ (some ⟨1978, 6, 30⟩) = false := by decide
+  constructor <;> simp [unterhaltsrest, h1, h2]
 
 /-- Die Fassung 1978: ein am 30. Juni 1978 rechtskräftiges Urteil folgt dem alten Recht. -/
 theorem ehegUnterhaltNeuesRechtGrenze :
@@ -114,6 +128,7 @@ theorem ehegUnterhaltNeuesRechtGrenze :
     neuesRecht ⟨1979, 1, 1⟩ (some ⟨1978, 6, 30⟩) = false := by decide
 
 /-- Auch eine am 30. Juni 1978 geschlossene Verhandlung führt zum alten Recht, eine am 1. Juli geschlossene nicht. -/
-theorem ehegUnterhaltVerhandlungGrenze : neuesRecht ⟨1978, 7, 1⟩ (some ⟨1978, 7, 1⟩) = true := by decide
+theorem ehegUnterhaltVerhandlungGrenze :
+    neuesRecht ⟨1978, 7, 1⟩ (some ⟨1978, 6, 30⟩) = false ∧ neuesRecht ⟨1978, 7, 1⟩ (some ⟨1978, 7, 1⟩) = true := by decide
 
 end AustrianLawLean.EheG.UnterhaltGrundsatz

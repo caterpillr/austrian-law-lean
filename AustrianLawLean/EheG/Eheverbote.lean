@@ -61,6 +61,9 @@ Abgefragt am 23. Dezember 2026 (Justiz, je Paragraph; VfGH zu §§ 6 bis 10):
 **Art:** Ergänzung
 **Wortlaut:** § 6 (seit 2025): „zwischen Verwandten“; § 25: „zwischen Blutsverwandten“.
 **Rechtsprechung:** Unter „EheG §25“ wurde nichts abgefragt; zu § 6 ist nichts verzeichnet.
+
+**Materialien:** ErläutRV 97 BlgNR XXVIII. GP, zu § 6 EheG (Volltext gelesen): Die ‚Blutsverwandtschaft‘ soll nicht mehr genannt werden, weil es ‚sowohl auf die genetische Verwandtschaft als auch auf die rechtliche Verwandtschaft ankommt‘; ‚Es ist somit von den Vermutungen rechtsrelevanter Blutsverwandtschaft auszugehen, solange sie nicht widerlegt sind oder eine genetisch abweichende Abstammung evident feststeht‘. § 25 wurde nicht geändert, die Materialien sagen zu ihm nichts; offen ist damit auch, was dort ‚blutsverwandt‘ heißt.
+
 **Modell:** Sind zwei Personen verwandt, aber nicht blutsverwandt, und ist die Ehe nach § 6 verboten, ist die Nichtigkeit `offen`.
 
 ### Partnerschaft mit derselben Person

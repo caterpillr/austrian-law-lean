@@ -179,3 +179,44 @@ Bau, Gate, Mutation; Volltexte der meisten Entscheidungen (nur Rechtssätze); §
 15. K4: § 31 Abs 2 Lesarten.
 
 **Urteil: nach kleinem Fix.** Befunde 1 und 2 sind vor dem Merge zu beheben; alle Eingriffe sind örtlich.
+
+## Erledigung
+
+Alle 15 Befunde am Normtext und an der Entscheidung geprüft; alle tragen. Dazu die Punkte 16 (EPG) und 17 (Zitate).
+
+1. §§ 17, 21: Ohne Konsenserklärung `keineEhe`, nie Heilung; als abgegeben beurkundet `offen` (neues Feld
+   `alsAbgegebenBeurkundet`). 2Ob267/98y und 8Ob32/25a im Volltext gelesen; RS0110985, RS0056013, RS0055990, RS0107654
+   eingeordnet, zwei Spannungen. `persoenlich := false` bleibt beim Wortlaut des § 21 Abs 1; die Abwesenheit ohne Vertretung ist
+   `erklaert := false` und als Spannung genannt. Rechtssätze zu §§ 20 und 24 abgefragt (4 und 13 Treffer); § 24: nichts
+   Neues für das Modell.
+2. § 32: ohne Urteil immer `nein`; der Satz hat die Grenzzeilen.
+3. §§ 29, 39a, 47: Erforderlichkeit offen, Ablehnung ohne Gefährdung: `niemand`. Sätze `ehegVertretungOffenNurBeiStreitigerWertung`
+   (offen genau dann, wenn die offenen Wertungen die Antwort noch ändern) und `ehegAblehnungSchlaegtOffeneErforderlichkeit`.
+4. § 40 Abs 4: `OhneVertreter` mit drei Zuständen; solange er nicht selbst klagen kann, ist die Frist nicht abgelaufen.
+5. § 41: Klage vor dem Wegfall `nein` (er ist noch nicht entscheidungsfähig, § 39a), am Tag des Wegfalls `ja`.
+6. § 42 Abs 2: 7Ob199/04x im Volltext gelesen (ein Fall des § 35 alt); `verschuldensfaehig` als Wertung für §§ 35 bis 37. Für
+   §§ 38, 39 sagt die Entscheidung nichts, dort gilt der Wortlaut (Hinweis im Modul).
+7. § 52: zwei Eigenschaften (`ansteckend`, `ekelerregend`).
+8. § 59 Abs 2: `bereitsAbgewiesen` (RS0041299, im Modul zitiert), `erheblich` als Wertung.
+9. § 66: Grenzzeile 30. Juni im Verhandlungssatz.
+10. Doc-Text von `ehegFormEingehaltenGueltig` berichtigt.
+11. § 61 Abs 2 bekommt den Schriftsatztag (vor 2000 `offen`, wegen § 57 Abs 3; 2000 bis 2018 wortgleich für §§ 50, 52); §§ 40, 41:
+    Annahmen nennen die alte Fassung, bei § 40 Abs 4 vor Juli 2018 wird ein sonst verspätetes Ergebnis `offen`; Tabelle im
+    Paketbericht berichtigt.
+12. ErläutRV 97 BlgNR XXVIII. GP (Volltext, zu § 6) in der Spannung zu § 25.
+13. Zitat § 60 Abs 3 ergänzt.
+14. `unterhaltsrest` verlangt Rechtskraft und Verhandlungsschluss, für Altfälle `none` (Satz `ehegUnterhaltAltfallOhneAntwort`);
+    RS0047108 und RS0120509 unter „Nicht modelliert“.
+15. § 31 Abs 2: Zugang als Eingabetag und Erklärung vor Rechtskraft als Lesarten genannt.
+16. § 42 Abs 3 EPG ist wortgleich mit § 31 Abs 2 EheG: Fristende rückt an freien Tagen, Satz `ehegVermoegenWieEPG`, Zeile in
+    `CORRECTIONS.md`.
+17. `Wiederverheiratung.lean`: die Zitate aus dem Entscheidungstext stehen jetzt hinter dessen Dokumentnummer.
+
+Dazu die Frage zur Täuschung: Aufhebung nur über Klage bei Gericht, binnen eines Jahres; die Frage zum Verzeihen nennt die
+abgewiesene Klage.
+
+**Offen:** § 38, § 39 und die Verschuldensfähigkeit (keine Entscheidung dazu gelesen); § 57 Abs 3 in der Fassung vor 2000; die
+alten Fassungen der §§ 40, 41 zur Geschäftsunfähigkeit sind nur mit der heutigen Regel gerechnet.
+
+**Mutation** (nur die geänderten Definitionen, `-j 1`): 120 Mutanten, 104 gültig, 104 getötet, 0 überlebt, 16 ungültig.
+
