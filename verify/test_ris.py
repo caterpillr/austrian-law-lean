@@ -109,6 +109,29 @@ class TestRisTools(unittest.TestCase):
         # das Bundesverwaltungsgericht hat im RIS keine Rechtssätze: kein irreführender Hinweis
         self.assertNotIn("Gesucht", lauf("--suchworte", "Überbot", "--gericht", "Bvwg")[1])
 
+    def test_judikatur_entscheidungstexte_mit_norm_warnt(self):
+        """Norm mit `--entscheidungstexte` warnt nur bei der Justiz; gesucht wird trotzdem."""
+
+        def fehlerausgabe(*argv):
+            gesehen, err = {}, io.StringIO()
+
+            def falsche_abfrage(endpunkt, params):
+                gesehen.update(params)
+                return 0, []
+
+            with (mock.patch.object(ris, "abfrage", falsche_abfrage), contextlib.redirect_stdout(io.StringIO()),
+                  contextlib.redirect_stderr(err)):
+                self.assertEqual(ris.main(["judikatur", *argv]), 0)
+            return gesehen, err.getvalue()
+
+        p, text = fehlerausgabe("ZPO §569", "--entscheidungstexte")
+        self.assertEqual(p["Norm"], "ZPO §569")
+        self.assertIn("Warnung", text)
+        for argv in (["ZPO §569"], ["--suchworte", "Werktag", "--entscheidungstexte"],
+                     ["ABGB §903", "--entscheidungstexte", "--gericht", "Vwgh"]):
+            with self.subTest(argv=argv):
+                self.assertEqual(fehlerausgabe(*argv)[1], "")
+
     def test_norm_nummer(self):
         self.assertEqual(ris.norm_nummer("§ 11a"), "11a")
         self.assertEqual(ris.norm_nummer("Art. 44"), "44")
