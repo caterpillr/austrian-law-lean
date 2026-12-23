@@ -84,7 +84,7 @@ Seite [Befunde](befunde.md) (Abschnitt „Querschnitt und Grundlagen“).
 
 Von Offenes Recht: **Befundarten als Lean-Aussagen** haben wir am 10. 12. 2026 übernommen (`Grundlagen.Befund`, `Befunde.Register`).
 Offen sind noch **ein maschinenlesbarer Schlüssel je Stelle** im RIS an jeder Definition, mit dem sich die Abdeckung je Absatz
-zählen und prüfen lässt (dieselbe Lücke wie unter [Was wir mitnehmen können](verwandte.md#was-wir-mitnehmen-konnen), Punkt 4),
+zählen und prüfen lässt,
 eine **Abfrage für Agenten** („welche Module, Sätze und Fragen gibt es zu § x“) aus dem vorhandenen API-Index, und ein Kennzeichen
 je Modul, wenn sich der Normtext im RIS geändert hat. Ob wir geprüfte Module dort als gekennzeichneter Bot einreichen, ist offen.
 
