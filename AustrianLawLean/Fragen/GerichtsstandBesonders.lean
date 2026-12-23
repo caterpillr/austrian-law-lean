@@ -27,9 +27,9 @@ open JN.Verlassenschaftszustaendigkeit in
 Hatte sie keinen in Österreich oder mehrere, zählt der größte Teil des Vermögens im Inland, sonst das Bezirksgericht Innere Stadt Wien.
 Lebte sie im Ausland, kann EU-Recht dazwischenkommen; das steht hier nicht. -/
 theorem jnFrageVerlassenschaft :
-    abhandlungsgericht ⟨⟨2026, 3, 1⟩, .nein, [1], none⟩ = .sprengel [1] ∧
-      abhandlungsgericht ⟨⟨2026, 3, 1⟩, .nein, [1, 2], some 2⟩ = .sprengel [2] ∧
-      abhandlungsgericht ⟨⟨2026, 3, 1⟩, .nein, [], none⟩ = .innereStadtWien := by decide
+    abhandlungsgericht ⟨⟨2026, 3, 1⟩, false, [1], none⟩ = .sprengel [1] ∧
+      abhandlungsgericht ⟨⟨2026, 3, 1⟩, false, [1, 2], some 2⟩ = .sprengel [2] ∧
+      abhandlungsgericht ⟨⟨2026, 3, 1⟩, false, [], none⟩ = .innereStadtWien := by decide
 
 open JN.Pflegschaftszustaendigkeit JN.Zustaendigkeitsdauer in
 /-- **Frage:** Wir ziehen mit unserem Kind um, während beim Gericht ein Obsorgeverfahren läuft. Wechselt das Gericht automatisch?

@@ -135,15 +135,13 @@ def abstammungNachAbs1 (a : Abstammung) : Ziel :=
 /-- § 108 Abs 1 und 2: dazu das Gericht eines laufenden Verfahrens.
 @key 10001697/p108/abs2 -/
 def abstammungsgerichte (a : Abstammung) : Ziel × Option Nat :=
-  (abstammungNachAbs1 a, if Datum.le a.antragAm ⟨2004, 12, 31⟩ then none else a.laufend)
+  (abstammungNachAbs1 a, if abstammungNachAbs1 a = .nichtInKraft then none else a.laufend)
 
 /-- § 108 Abs 3: inländische Gerichtsbarkeit, mit Vorbehalt für vorrangiges Recht.
 @key 10001697/p108/abs3 -/
-def abstammungGerichtsbarkeit (vorrang : Wertung) (kindAT vaterAT mutterAT kindAufenthalt vaterAufenthalt : Bool) : Gerichtsbarkeit :=
-  match vorrang with
-  | .ja => .nachVorrangigemRecht
-  | .offen => .offen
-  | .nein => if kindAT || vaterAT || mutterAT || kindAufenthalt || vaterAufenthalt then .besteht else .nichtNachDiesemAbsatz
+def abstammungGerichtsbarkeit (vorrang : Bool) (kindAT vaterAT mutterAT kindAufenthalt vaterAufenthalt : Bool) : Gerichtsbarkeit :=
+  if vorrang then .nachVorrangigemRecht
+  else if kindAT || vaterAT || mutterAT || kindAufenthalt || vaterAufenthalt then .besteht else .nichtNachDiesemAbsatz
 
 theorem jnAbstammungKette :
     abstammungNachAbs1 ⟨[1], [2], [3], [4], ⟨2026, 1, 1⟩, none⟩ = .sprengel [1] ∧
@@ -157,14 +155,13 @@ theorem jnAbstammungKette :
       abstammungsgerichte ⟨[1], [], [], [], ⟨2004, 1, 1⟩, some 9⟩ = (.nichtInKraft, none) := by decide
 
 theorem jnAbstammungGerichtsbarkeit :
-    abstammungGerichtsbarkeit .nein false false true false false = .besteht ∧
-      abstammungGerichtsbarkeit .nein false false false true false = .besteht ∧
-      abstammungGerichtsbarkeit .nein false false false false true = .besteht ∧
-      abstammungGerichtsbarkeit .nein false true false false false = .besteht ∧
-      abstammungGerichtsbarkeit .nein true false false false false = .besteht ∧
-      abstammungGerichtsbarkeit .nein false false false false false = .nichtNachDiesemAbsatz ∧
-      abstammungGerichtsbarkeit .ja true true true true true = .nachVorrangigemRecht ∧
-      abstammungGerichtsbarkeit .offen true true true true true = .offen := by decide
+    abstammungGerichtsbarkeit false false false true false false = .besteht ∧
+      abstammungGerichtsbarkeit false false false false true false = .besteht ∧
+      abstammungGerichtsbarkeit false false false false false true = .besteht ∧
+      abstammungGerichtsbarkeit false false true false false false = .besteht ∧
+      abstammungGerichtsbarkeit false true false false false false = .besteht ∧
+      abstammungGerichtsbarkeit false false false false false false = .nichtNachDiesemAbsatz ∧
+      abstammungGerichtsbarkeit true true true true true true = .nachVorrangigemRecht := by decide
 
 /-! ## § 109 Pflegschaft -/
 
@@ -263,6 +260,7 @@ theorem jnHkueGericht :
     rueckfuehrungsgericht ⟨2026, 1, 1⟩ .zrsWien = .innereStadtWien ∧ rueckfuehrungsgericht ⟨2026, 1, 1⟩ .zrsGraz = .grazOst ∧
       rueckfuehrungsgericht ⟨2026, 1, 1⟩ (.sonst 4) = .bezirksgerichtAmSitz 4 ∧
       rueckfuehrungsgericht ⟨2017, 8, 31⟩ .zrsWien = .nichtInKraft ∧ rueckfuehrungsgericht ⟨2017, 9, 1⟩ .zrsWien = .innereStadtWien ∧
+      verkehrsgericht ⟨2017, 9, 1⟩ ⟨[], [], [], [4], [5]⟩ = .sprengel [4] ∧
       verkehrsgericht ⟨2017, 8, 31⟩ beispielLage = .nichtInKraft ∧ verkehrsgericht ⟨2026, 1, 1⟩ beispielLage = .sprengel [1] := by decide
 
 theorem jnAnerkennungsgericht :
@@ -282,7 +280,8 @@ structure Bezug110 where
   dringendeMassnahme : Bool
   vermoegenInland : Bool
   massnahmeBetrifftDiesesVermoegen : Bool
-  vorrang : Wertung
+  /-- Regelt Unionsrecht oder ein Übereinkommen die Frage? -/
+  vorrang : Bool
 
 /-- § 110 Abs 1: inländische Gerichtsbarkeit.
 @key 10001697/p110/abs1/satz1
@@ -290,10 +289,8 @@ structure Bezug110 where
 @key 10001697/p110/abs1/z2
 @key 10001697/p110/abs1/z3 -/
 def pflegschaftGerichtsbarkeit (b : Bezug110) : Gerichtsbarkeit :=
-  match b.vorrang with
-  | .ja => .nachVorrangigemRecht
-  | .offen => .offen
-  | .nein =>
+  if b.vorrang then .nachVorrangigemRecht
+  else
     if b.oesterreicher || b.gewoehnlicherAufenthaltInland || (b.dringendeMassnahme && b.aufenthaltInland) ||
         (b.vermoegenInland && b.massnahmeBetrifftDiesesVermoegen) then .besteht
     else .nichtNachDiesemAbsatz
@@ -320,7 +317,7 @@ def absehen (auslaender aufenthaltOderVermoegenImAusland : Bool) (auslandsmassna
 def bezirksverwaltungsbehoerdeZuHoeren (oesterreichischerMinderjaehriger : Bool) (a : Absehen) : Bool :=
   oesterreichischerMinderjaehriger && a == .darfAbsehen
 
-def ohne110 : Bezug110 := ⟨false, false, false, false, false, false, .nein⟩
+def ohne110 : Bezug110 := ⟨false, false, false, false, false, false, false⟩
 
 theorem jnPflegschaftGerichtsbarkeit :
     pflegschaftGerichtsbarkeit ohne110 = .nichtNachDiesemAbsatz ∧
@@ -330,8 +327,9 @@ theorem jnPflegschaftGerichtsbarkeit :
       pflegschaftGerichtsbarkeit { ohne110 with aufenthaltInland := true, dringendeMassnahme := true } = .besteht ∧
       pflegschaftGerichtsbarkeit { ohne110 with vermoegenInland := true } = .nichtNachDiesemAbsatz ∧
       pflegschaftGerichtsbarkeit { ohne110 with vermoegenInland := true, massnahmeBetrifftDiesesVermoegen := true } = .besteht ∧
-      pflegschaftGerichtsbarkeit { ohne110 with oesterreicher := true, vorrang := .ja } = .nachVorrangigemRecht ∧
-      pflegschaftGerichtsbarkeit { ohne110 with oesterreicher := true, vorrang := .offen } = .offen := by decide
+      pflegschaftGerichtsbarkeit { ohne110 with dringendeMassnahme := true } = .nichtNachDiesemAbsatz ∧
+      pflegschaftGerichtsbarkeit { ohne110 with massnahmeBetrifftDiesesVermoegen := true } = .nichtNachDiesemAbsatz ∧
+      pflegschaftGerichtsbarkeit { ohne110 with oesterreicher := true, vorrang := true } = .nachVorrangigemRecht := by decide
 
 theorem jnAbsehen :
     absehen false false .ja = .keinAbsehen ∧ absehen true false .ja = .darfAbsehen ∧ absehen false true .ja = .darfAbsehen ∧

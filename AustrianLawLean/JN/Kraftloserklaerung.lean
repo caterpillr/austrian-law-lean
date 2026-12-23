@@ -126,6 +126,7 @@ theorem jnKraftlosZustaendigkeit :
       kraftlosGericht (antrag (.wertpapierUnternehmen 3 none) ⟨2018, 12, 31⟩) = ⟨.bezirksgericht, [8], false⟩ ∧
       kraftlosGericht (antrag (.wertpapierUnternehmen 3 none) ⟨2019, 1, 1⟩) = ⟨.gerichtshofErsterInstanz, [3], false⟩ ∧
       kraftlosGericht (antrag (.inhaberpapierSonst [5, 6]) ⟨2026, 1, 1⟩) = ⟨.gerichtshofErsterInstanz, [5], false⟩ ∧
+      kraftlosGericht (antrag (.inhaberpapierSonst [5]) ⟨2019, 1, 1⟩) = ⟨.gerichtshofErsterInstanz, [5], false⟩ ∧
       kraftlosGericht (antrag (.inhaberpapierSonst [5]) ⟨2018, 12, 31⟩) = ⟨.bezirksgericht, [8], false⟩ ∧
       kraftlosGericht (antrag .sonstige ⟨2026, 1, 1⟩) = ⟨.bezirksgericht, [8], false⟩ ∧
       kraftlosGericht { antrag .sonstige ⟨2026, 1, 1⟩ with besondereVorschrift := some (7, .gerichtshofErsterInstanz) } =

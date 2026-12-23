@@ -113,7 +113,8 @@ structure Adoption where
   wahlkind : Beteiligte
   pflegschaftsgerichtsbarkeitWahlkind : Wertung
   keinHeimatstaatGewaehrt : Wertung
-  vorrang : Wertung
+  /-- Regelt Unionsrecht oder ein Übereinkommen die Frage? -/
+  vorrang : Bool
 
 /-- Staatenlos mit gewöhnlichem Aufenthalt, sonst bloßem Aufenthalt im Inland (Abs 1 Z 2). -/
 def staatenlosImInland (b : Beteiligte) : Bool := b.staatenlos && (b.gewoehnlichInland || b.aufenthaltInlandOhneGewoehnlichen)
@@ -127,10 +128,8 @@ def staatenlosImInland (b : Beteiligte) : Bool := b.staatenlos && (b.gewoehnlich
 @key 10001697/p113b/abs2/z2
 @key 10001697/p113b/abs3 -/
 def adoptionsGerichtsbarkeit (a : Adoption) : Gerichtsbarkeit :=
-  match a.vorrang with
-  | .ja => .nachVorrangigemRecht
-  | .offen => .offen
-  | .nein =>
+  if a.vorrang then .nachVorrangigemRecht
+  else
     let abs1 := a.annehmende.oesterreicher || a.wahlkind.oesterreicher || staatenlosImInland a.annehmende || staatenlosImInland a.wahlkind
     let beide := a.annehmende.gewoehnlichInland && a.wahlkind.gewoehnlichInland
     let eine := a.annehmende.gewoehnlichInland != a.wahlkind.gewoehnlichInland
@@ -143,7 +142,7 @@ def adoptionsGerichtsbarkeit (a : Adoption) : Gerichtsbarkeit :=
 
 def fremd : Beteiligte := ⟨false, false, false, false⟩
 
-def grundfall : Adoption := ⟨fremd, fremd, .nein, .nein, .nein⟩
+def grundfall : Adoption := ⟨fremd, fremd, .nein, .nein, false⟩
 
 theorem jnAdoptionGerichtsbarkeit :
     adoptionsGerichtsbarkeit grundfall = .nichtNachDiesemAbsatz ∧
@@ -166,7 +165,6 @@ theorem jnAdoptionEinerImInland :
                                                   keinHeimatstaatGewaehrt := .offen } = .offen ∧
       adoptionsGerichtsbarkeit { grundfall with pflegschaftsgerichtsbarkeitWahlkind := .ja,
                                                   keinHeimatstaatGewaehrt := .ja } = .nichtNachDiesemAbsatz ∧
-      adoptionsGerichtsbarkeit { grundfall with vorrang := .ja } = .nachVorrangigemRecht ∧
-      adoptionsGerichtsbarkeit { grundfall with vorrang := .offen } = .offen := by decide
+      adoptionsGerichtsbarkeit { grundfall with vorrang := true } = .nachVorrangigemRecht := by decide
 
 end AustrianLawLean.JN.Adoptionszustaendigkeit

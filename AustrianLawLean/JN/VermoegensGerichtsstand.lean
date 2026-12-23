@@ -123,7 +123,10 @@ theorem jnFrueherWohnsitzFrist :
       fruehererWohnsitz .ja .ja ⟨2026, 1, 1⟩ ⟨2026, 4, 2⟩ [4] = .keiner ∧
       fruehererWohnsitz .ja .ja ⟨1999, 12, 1⟩ ⟨1999, 12, 5⟩ [4] = .offen ∧
       fruehererWohnsitz .ja .nein ⟨2026, 1, 1⟩ ⟨2026, 1, 2⟩ [4] = .keiner ∧
-      fruehererWohnsitz .nein .ja ⟨2026, 1, 1⟩ ⟨2026, 1, 2⟩ [4] = .keiner := by decide
+      fruehererWohnsitz .nein .ja ⟨2026, 1, 1⟩ ⟨2026, 1, 2⟩ [4] = .keiner ∧
+      fruehererWohnsitz .ja .ja ⟨2000, 1, 1⟩ ⟨2000, 1, 5⟩ [4] = .gerichte [4] ∧
+      fruehererWohnsitz .ja .ja ⟨2026, 1, 11⟩ ⟨2026, 4, 13⟩ [4] = .offen ∧
+      fruehererWohnsitz .ja .ja ⟨2026, 1, 11⟩ ⟨2026, 4, 14⟩ [4] = .keiner := by decide
 
 theorem jnForderungArt :
     forderungDerArt .arbeiter .ja .nein = .ja ∧ forderungDerArt .privatlehrer .ja .nein = .nein ∧
@@ -205,7 +208,9 @@ theorem jnVermoegenVorrangUndAllgemein :
       vermoegensGerichtsstand ⟨2026, 1, 1⟩ { lage [] [3] .nein with vermoegensrechtlich := .nein } = .keiner ∧
       vermoegensGerichtsstand ⟨2026, 1, 1⟩ { lage [] [3] .nein with ausschliesslicher := .ja } = .keiner ∧
       vermoegensGerichtsstand ⟨2026, 1, 1⟩ { lage [] [3] .nein with ausschliesslicher := .offen } = .offen ∧
-      vermoegensGerichtsstand ⟨1983, 4, 30⟩ (lage [] [3] .nein) = .nichtInKraft := by decide
+      vermoegensGerichtsstand ⟨2026, 1, 1⟩ { lage [] [3] .offen with vermoegensrechtlich := .nein } = .keiner ∧
+      vermoegensGerichtsstand ⟨1983, 4, 30⟩ (lage [] [3] .nein) = .nichtInKraft ∧
+      vermoegensGerichtsstand ⟨1983, 5, 1⟩ (lage [] [3] .nein) = .gerichte [3] := by decide
 
 theorem jnOrtDerForderung :
     ortDerForderung [2] [3] (some 9) = [2, 3] ∧ ortDerForderung [] [3] (some 9) = [3] ∧ ortDerForderung [] [] (some 9) = [9] ∧

@@ -143,42 +143,43 @@ def anerkennungsgericht (antragAm : Datum) (antragsteller gegner : List Nat) : Z
   else AustrianLawLean.JN.Pflegschaftszustaendigkeit.kette [antragsteller, gegner]
 
 /-- § 114a Abs 2 und 3: Ist ein solches Verfahren in erster Instanz anhängig, ist dieses Gericht auch für weitere Anträge zuständig
-(Abs 3: auch das Gericht einer Ehestreitigkeit vor Verhandlungsschluss); eine Vereinbarung bleibt zulässig.
+(Abs 3: auch das Gericht einer Ehestreitigkeit vor Verhandlungsschluss); eine Vereinbarung bleibt zulässig. Vor 2010 `none`
+(frühere Fassung nicht berechnet).
 @key 10001697/p114a/abs2
 @key 10001697/p114a/abs3 -/
 def annexGericht (antragAm : Datum) (antragDerGenanntenArt : Bool) (verfahrenNachAbs2Anhaengig : Option Nat)
-    (ehestreitVorVerhandlungsschluss : Option Nat) (vereinbart : Option Nat) : List Nat :=
-  if Datum.lt antragAm zweitausendzehn || !antragDerGenanntenArt then []
-  else (verfahrenNachAbs2Anhaengig.toList ++ ehestreitVorVerhandlungsschluss.toList ++ vereinbart.toList).eraseDups
+    (ehestreitVorVerhandlungsschluss : Option Nat) (vereinbart : Option Nat) : Option (List Nat) :=
+  if Datum.lt antragAm zweitausendzehn then none
+  else if !antragDerGenanntenArt then some []
+  else some (verfahrenNachAbs2Anhaengig.toList ++ ehestreitVorVerhandlungsschluss.toList ++ vereinbart.toList).eraseDups
 
 /-- § 114a Abs 4: inländische Gerichtsbarkeit in Ehe- und Partnerschaftsangelegenheiten.
 @key 10001697/p114a/abs4/satz1
 @key 10001697/p114a/abs4/satz2
 @key 10001697/p114a/abs4/satz3 -/
-def eheGerichtsbarkeit (vorrang : Wertung) (parteiOesterreicher parteiAufenthaltInland anerkennungMitOertlicherZustaendigkeit
+def eheGerichtsbarkeit (vorrang : Bool) (parteiOesterreicher parteiAufenthaltInland anerkennungMitOertlicherZustaendigkeit
     aufloesungOesterreichischeEP : Bool) : Gerichtsbarkeit :=
-  match vorrang with
-  | .ja => .nachVorrangigemRecht
-  | .offen => .offen
-  | .nein =>
+  if vorrang then .nachVorrangigemRecht
+  else
     if parteiOesterreicher || parteiAufenthaltInland || anerkennungMitOertlicherZustaendigkeit || aufloesungOesterreichischeEP then .besteht
     else .nichtNachDiesemAbsatz
 
 theorem jnAnerkennungKette :
     anerkennungsgericht ⟨2026, 1, 1⟩ [1] [2] = .sprengel [1] ∧ anerkennungsgericht ⟨2026, 1, 1⟩ [] [2] = .sprengel [2] ∧
       anerkennungsgericht ⟨2026, 1, 1⟩ [] [] = .innereStadtWien ∧ anerkennungsgericht ⟨2009, 12, 31⟩ [1] [2] = .nichtInKraft ∧
+      anerkennungsgericht ⟨2010, 1, 1⟩ [1] [2] = .sprengel [1] ∧
       angelegenheitenGericht ⟨2009, 12, 31⟩ ⟨false, [3], [3], []⟩ = none ∧
       angelegenheitenGericht ⟨2010, 1, 1⟩ ⟨false, [3], [3], []⟩ = some (.sprengel [3]) := by decide
 
 theorem jnAnnexGericht :
-    annexGericht ⟨2026, 1, 1⟩ true (some 1) none none = [1] ∧ annexGericht ⟨2026, 1, 1⟩ true none (some 2) none = [2] ∧
-      annexGericht ⟨2026, 1, 1⟩ true (some 1) none (some 3) = [1, 3] ∧ annexGericht ⟨2026, 1, 1⟩ false (some 1) (some 2) none = [] ∧
-      annexGericht ⟨2009, 12, 31⟩ true (some 1) none none = [] := by decide
+    annexGericht ⟨2026, 1, 1⟩ true (some 1) none none = some [1] ∧ annexGericht ⟨2026, 1, 1⟩ true none (some 2) none = some [2] ∧
+      annexGericht ⟨2026, 1, 1⟩ true (some 1) none (some 3) = some [1, 3] ∧
+      annexGericht ⟨2026, 1, 1⟩ false (some 1) (some 2) none = some [] ∧ annexGericht ⟨2009, 12, 31⟩ true (some 1) none none = none ∧
+      annexGericht ⟨2010, 1, 1⟩ true (some 1) none none = some [1] := by decide
 
 theorem jnEheGerichtsbarkeit :
-    eheGerichtsbarkeit .nein false false false false = .nichtNachDiesemAbsatz ∧ eheGerichtsbarkeit .nein true false false false = .besteht ∧
-      eheGerichtsbarkeit .nein false true false false = .besteht ∧ eheGerichtsbarkeit .nein false false true false = .besteht ∧
-      eheGerichtsbarkeit .nein false false false true = .besteht ∧ eheGerichtsbarkeit .ja true true true true = .nachVorrangigemRecht ∧
-      eheGerichtsbarkeit .offen true true true true = .offen := by decide
+    eheGerichtsbarkeit false false false false false = .nichtNachDiesemAbsatz ∧ eheGerichtsbarkeit false true false false false = .besteht ∧
+      eheGerichtsbarkeit false false true false false = .besteht ∧ eheGerichtsbarkeit false false false true false = .besteht ∧
+      eheGerichtsbarkeit false false false false true = .besteht ∧ eheGerichtsbarkeit true true true true true = .nachVorrangigemRecht := by decide
 
 end AustrianLawLean.JN.Familienzustaendigkeit

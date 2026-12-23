@@ -113,13 +113,12 @@ structure Beklagter where
 
 /-- Liegen die allgemeinen Gerichtsstände vor verschiedenen Gerichten? Nicht, wenn ein Sprengel bei allen vorkommt. -/
 def verschiedeneGerichte : List Beklagter → Bool
-  | [] => false
-  | [_] => false
-  | b :: rest => !(b.allgemein.any fun s => rest.all fun r => r.allgemein.contains s)
+  | b :: c :: rest => !(b.allgemein.any fun s => (c :: rest).all fun r => r.allgemein.contains s)
+  | _ => false
 
 /-- Die Beklagten, deren Gerichtsstand zählt: bei Haupt- und Nebenverpflichteten nur die Hauptverpflichteten. -/
 def massgebende (bs : List Beklagter) : List Beklagter :=
-  if bs.any (·.hauptverpflichtet) && bs.any (fun b => !b.hauptverpflichtet) then bs.filter (·.hauptverpflichtet) else bs
+  if bs.any (·.hauptverpflichtet) then bs.filter (·.hauptverpflichtet) else bs
 
 /-- § 93 Abs 1: Die Gerichte, bei denen die Streitgenossen gemeinsam geklagt werden können. `materiell`: materielle Streitgenossen
 (§ 11 Z 1 ZPO); `gemeinschaftlicherBesonderer`: für den Rechtsstreit ist ein gemeinschaftlicher besonderer oder vereinbarter

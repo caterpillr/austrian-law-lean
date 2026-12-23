@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.JN.InlaendischeGerichtsbarkeit
 import AustrianLawLean.JN.Zustaendigkeit
+import AustrianLawLean.JN.Verlassenschaftsgerichtsstand
 import AustrianLawLean.JN.WahlgerichtsstandNetzUndReise
 
 /-!
@@ -54,7 +55,7 @@ Die Treffer zu §§ 106 und 107 betreffen frühere Fassungen oder § 28 JN und s
 ## Annahmen
 
 * Die Sprengel sind nur inländische; die Gerichtsstände sind jene in Streitsachen.
-* Ist offen, ob das Verfahren früher hätte eingeleitet werden können, wird gerechnet, wenn beide Fassungen dasselbe Ergebnis haben.
+* Ob das Verfahren vor 2005 hätte eingeleitet werden können, ist Eingabe.
 
 ## Nicht modelliert
 
@@ -87,6 +88,16 @@ theorem jnAusserStreitBezirksgericht :
     sachlichAusserStreit none = .bezirksgericht ∧ sachlichAusserStreit (some .gerichtshofErsterInstanz) = .gerichtshofErsterInstanz := by
   decide
 
+/-! ## Übergang 2005 -/
+
+/-- Art. 32 § 3 Abs 2 AußStr-BegleitG: erstmals nach dem 31. Dezember 2004 anhängig und nicht früher einleitbar. -/
+def verfahrenSeit2005 (ersteAnhaengigkeit : Datum) (vor2005Einleitbar : Bool) : Bool :=
+  Datum.lt ⟨2004, 12, 31⟩ ersteAnhaengigkeit && !vor2005Einleitbar
+
+/-- Dieselbe Frage beantwortet `Verlassenschaftsgerichtsstand.fassungSeit2005` (§ 77) gleich. -/
+theorem jnVerfahrenSeit2005WiePar77 (l : Verlassenschaftsgerichtsstand.Lage) :
+    verfahrenSeit2005 l.anhaengigSeit l.vor2005Einleitbar = Verlassenschaftsgerichtsstand.fassungSeit2005 l := rfl
+
 /-! ## § 105 Abs 1 -/
 
 /-- Das zuständige Verlassenschaftsgericht. -/
@@ -99,7 +110,7 @@ inductive Verlassgericht where
 structure Abhandlung where
   /-- Tag, an dem das Verfahren erstmals bei Gericht oder beim Gerichtskommissär anhängig gemacht wurde. -/
   ersteAnhaengigkeit : Datum
-  haetteFrueherEingeleitetWerdenKoennen : Wertung
+  haetteFrueherEingeleitetWerdenKoennen : Bool
   /-- Sprengel der allgemeinen Gerichtsstände der verstorbenen Person in Streitsachen. -/
   allgemein : List Nat
   /-- Sprengel mit dem größten Teil des inländischen Vermögens. -/
@@ -121,32 +132,26 @@ def altesRecht (a : Abhandlung) : Verlassgericht :=
   | [s] => .sprengel [s]
   | _ => .offen
 
-/-- Welche Fassung des § 105 Abs 1: die neue, wenn erstmals nach dem 31. Dezember 2004 anhängig und nicht früher einleitbar. -/
+/-- § 105 Abs 1 nach der Fassung, die `verfahrenSeit2005` bestimmt. -/
 def abhandlungsgericht (a : Abhandlung) : Verlassgericht :=
-  let neu : Wertung :=
-    if Datum.lt ⟨2004, 12, 31⟩ a.ersteAnhaengigkeit then a.haetteFrueherEingeleitetWerdenKoennen.nicht else .nein
-  match neu with
-  | .ja => neuesRecht a
-  | .nein => altesRecht a
-  | .offen => if neuesRecht a = altesRecht a then neuesRecht a else .offen
+  if verfahrenSeit2005 a.ersteAnhaengigkeit a.haetteFrueherEingeleitetWerdenKoennen then neuesRecht a else altesRecht a
 
-def fall (tag : Datum) (w : Wertung) (allg : List Nat) (g : Option Nat) : Abhandlung := ⟨tag, w, allg, g⟩
+def fall (tag : Datum) (w : Bool) (allg : List Nat) (g : Option Nat) : Abhandlung := ⟨tag, w, allg, g⟩
 
 /-- Die Kette des Abs 1: genau ein Gerichtsstand, sonst größter Vermögensteil, sonst Innere Stadt Wien. -/
 theorem jnAbhandlungKette :
-    abhandlungsgericht (fall ⟨2026, 1, 1⟩ .nein [3] (some 4)) = .sprengel [3] ∧
-      abhandlungsgericht (fall ⟨2026, 1, 1⟩ .nein [3, 5] (some 4)) = .sprengel [4] ∧
-      abhandlungsgericht (fall ⟨2026, 1, 1⟩ .nein [] (some 4)) = .sprengel [4] ∧
-      abhandlungsgericht (fall ⟨2026, 1, 1⟩ .nein [] none) = .innereStadtWien ∧
-      abhandlungsgericht (fall ⟨2026, 1, 1⟩ .nein [3, 3] none) = .sprengel [3] := by decide
+    abhandlungsgericht (fall ⟨2026, 1, 1⟩ false [3] (some 4)) = .sprengel [3] ∧
+      abhandlungsgericht (fall ⟨2026, 1, 1⟩ false [3, 5] (some 4)) = .sprengel [4] ∧
+      abhandlungsgericht (fall ⟨2026, 1, 1⟩ false [] (some 4)) = .sprengel [4] ∧
+      abhandlungsgericht (fall ⟨2026, 1, 1⟩ false [] none) = .innereStadtWien ∧
+      abhandlungsgericht (fall ⟨2026, 1, 1⟩ false [3, 3] none) = .sprengel [3] := by decide
 
 /-- Der Übergang 2004/2005: bis dahin anhängig oder früher einleitbar gilt die alte Fassung. -/
 theorem jnAbhandlungUebergang :
-    abhandlungsgericht (fall ⟨2004, 12, 31⟩ .nein [] (some 4)) = .offen ∧
-      abhandlungsgericht (fall ⟨2005, 1, 1⟩ .nein [] (some 4)) = .sprengel [4] ∧
-      abhandlungsgericht (fall ⟨2005, 1, 1⟩ .ja [] (some 4)) = .offen ∧
-      abhandlungsgericht (fall ⟨2005, 1, 1⟩ .offen [] (some 4)) = .offen ∧
-      abhandlungsgericht (fall ⟨2005, 1, 1⟩ .offen [3] none) = .sprengel [3] := by decide
+    abhandlungsgericht (fall ⟨2004, 12, 31⟩ false [] (some 4)) = .offen ∧
+      abhandlungsgericht (fall ⟨2005, 1, 1⟩ false [] (some 4)) = .sprengel [4] ∧
+      abhandlungsgericht (fall ⟨2005, 1, 1⟩ true [] (some 4)) = .offen ∧
+      abhandlungsgericht (fall ⟨2005, 1, 1⟩ true [3] none) = .sprengel [3] := by decide
 
 /-! ## § 105 Abs 2 bis 4 -/
 
@@ -199,11 +204,11 @@ def alt106 (g : Verlassgegenstand) : Gerichtsbarkeit :=
   neu106 w
 
 /-- § 106 nach dem Todestag (Art. 16 ErbRÄG 2015). Vor dem Stichtag gilt die alte Fassung nur, wenn das Verfahren nach dem
-31. Dezember 2004 anhängig wurde (AußStr-BegleitG); sonst ist offen.
+31. Dezember 2004 anhängig wurde und nicht früher einleitbar war (AußStr-BegleitG); sonst ist offen.
 @key 10001697/p106/t1 -/
-def gerichtsbarkeit106 (todestag ersteAnhaengigkeit : Datum) (erforderlich : Wertung) (g : Verlassgegenstand) : Gerichtsbarkeit :=
+def gerichtsbarkeit106 (todestag ersteAnhaengigkeit : Datum) (vor2005Einleitbar : Bool) (erforderlich : Wertung) (g : Verlassgegenstand) : Gerichtsbarkeit :=
   if Datum.le erbStichtag todestag then neu106 erforderlich
-  else if Datum.lt ⟨2004, 12, 31⟩ ersteAnhaengigkeit then alt106 g
+  else if verfahrenSeit2005 ersteAnhaengigkeit vor2005Einleitbar then alt106 g
   else .offen
 
 /-! ## § 107 -/
@@ -217,21 +222,25 @@ def authentizitaetsgericht (todestag : Datum) (ausstellungsSprengel : List Nat) 
 theorem jnErbStichtag2015 :
     massnahmegericht ⟨2015, 8, 16⟩ (.sicherung [2]) = .nichtInKraft ∧ massnahmegericht ⟨2015, 8, 17⟩ (.sicherung [2]) = .gerichte [2] ∧
       massnahmegericht ⟨2015, 8, 17⟩ (.anpassung [1, 2]) = .gerichte [1, 2] ∧ massnahmegericht ⟨2015, 8, 17⟩ (.erklaerung []) = .keiner ∧
+      massnahmegericht ⟨2015, 8, 17⟩ (.erklaerung [3]) = .gerichte [3] ∧
       authentizitaetsgericht ⟨2015, 8, 16⟩ [6] = .nichtInKraft ∧ authentizitaetsgericht ⟨2015, 8, 17⟩ [6] = .gerichte [6] := by decide
 
 def bewegtAusland : Verlassgegenstand := ⟨true, false, true, false, .nein⟩
 
 theorem jnErbGerichtsbarkeitAlt :
     alt106 ⟨false, true, false, false, .nein⟩ = .besteht ∧ alt106 ⟨false, false, true, true, .ja⟩ = .nichtNachDiesemAbsatz ∧
-      alt106 ⟨true, true, false, false, .ja⟩ = .besteht ∧ alt106 ⟨true, true, false, false, .offen⟩ = .offen ∧
+      alt106 ⟨true, true, false, false, .ja⟩ = .besteht ∧ alt106 ⟨true, true, true, false, .nein⟩ = .besteht ∧
+      alt106 ⟨true, true, false, true, .nein⟩ = .besteht ∧ alt106 ⟨true, true, false, false, .offen⟩ = .offen ∧
       alt106 ⟨true, true, false, false, .nein⟩ = .nichtNachDiesemAbsatz ∧ alt106 bewegtAusland = .nichtNachDiesemAbsatz ∧
       alt106 { bewegtAusland with aufenthaltInland := true } = .besteht ∧
       alt106 { bewegtAusland with oesterreicherZuletzt := false, aufenthaltInland := true } = .nichtNachDiesemAbsatz := by decide
 
 theorem jnErbGerichtsbarkeitUebergang :
-    gerichtsbarkeit106 ⟨2015, 8, 17⟩ ⟨2016, 1, 1⟩ .ja bewegtAusland = .besteht ∧
-      gerichtsbarkeit106 ⟨2015, 8, 17⟩ ⟨2016, 1, 1⟩ .nein bewegtAusland = .nichtNachDiesemAbsatz ∧
-      gerichtsbarkeit106 ⟨2015, 8, 16⟩ ⟨2016, 1, 1⟩ .ja bewegtAusland = .nichtNachDiesemAbsatz ∧
-      gerichtsbarkeit106 ⟨2004, 6, 1⟩ ⟨2004, 12, 31⟩ .ja bewegtAusland = .offen := by decide
+    gerichtsbarkeit106 ⟨2015, 8, 17⟩ ⟨2016, 1, 1⟩ false .ja bewegtAusland = .besteht ∧
+      gerichtsbarkeit106 ⟨2015, 8, 17⟩ ⟨2016, 1, 1⟩ false .nein bewegtAusland = .nichtNachDiesemAbsatz ∧
+      gerichtsbarkeit106 ⟨2015, 8, 16⟩ ⟨2016, 1, 1⟩ false .ja bewegtAusland = .nichtNachDiesemAbsatz ∧
+      gerichtsbarkeit106 ⟨2004, 6, 1⟩ ⟨2004, 12, 31⟩ false .ja bewegtAusland = .offen ∧
+      gerichtsbarkeit106 ⟨2004, 6, 1⟩ ⟨2005, 1, 1⟩ false .ja bewegtAusland = .nichtNachDiesemAbsatz ∧
+      gerichtsbarkeit106 ⟨2004, 6, 1⟩ ⟨2005, 1, 1⟩ true .ja bewegtAusland = .offen := by decide
 
 end AustrianLawLean.JN.Verlassenschaftszustaendigkeit
