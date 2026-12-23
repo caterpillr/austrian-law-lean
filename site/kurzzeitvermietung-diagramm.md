@@ -21,8 +21,5 @@ Mehr dazu, mit den Klauseln für den Vertrag: [Prüfung ‚Wohnungseigentumsvert
 
 ## Was bewiesen ist
 
-Ab der Frage nach dem 10. November 2026 ist der Baum ein Wert in Lean. Aus ihm entstehen das Bild und eine Auswertung. Der Satz `AustrianLawLean.WrBO.DiagrammKurzzeitvermietung.baum_wie_erlaubnis` zeigt: Für jede Vermietung, auch mit unbekannten Angaben, liefert die Auswertung dasselbe wie die Prüffunktion `AustrianLawLean.WrBO.KurzfristigeVermietung.erlaubnis`. Der Satz `AustrianLawLean.WrBO.DiagrammKurzzeitvermietung.jede_antwort_hat_pfeil` zeigt, dass jede Antwort im Bild einen Pfeil zum richtigen nächsten Kasten hat.
-
-Nicht bewiesen sind die ersten beiden Fragen (Wien; Zustimmung im Haus). Sie sind von Hand gesetzt. Nicht bewiesen ist auch, dass die Texte in den Kästen das Gesetz richtig wiedergeben.
-
-Die drei Bedingungen der 90-Tage-Regel stehen in einem Kasten, nicht in drei Fragen nacheinander. Der Grund: Steht eine davon fest als verletzt, ist das entscheidend, auch wenn die anderen unbekannt sind.
+Ab der Frage nach dem 10. November 2026 liefert der Baum für jede denkbare Vermietung dasselbe Ergebnis wie das Modell, auch wenn Angaben fehlen. Die ersten beiden
+Fragen (Wien, Zustimmung im Haus) sind von Hand gesetzt. Nicht bewiesen ist, dass die Texte in den Kästen das Gesetz richtig wiedergeben.

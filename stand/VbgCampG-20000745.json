@@ -1,0 +1,133 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000745",
+  "indizes": [
+    "91 Baurecht"
+  ],
+  "normen": [
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40045786",
+      "hash": "sha256:fccfd23151442e76a7a5fa8d2359fabe5577384c88a20923dd04073adbd98bdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Begriff.lean"
+      ]
+    },
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40045787",
+      "hash": "sha256:0482b92d0bbe894bc5a82203facd4fed1cb24d43c0198029150ee05dfe761936",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "historisch": [
+        "LVB40033084",
+        "LVB40038003",
+        "LVB40041563"
+      ],
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LVB40045788",
+      "hash": "sha256:f4e295bd6dc07f075e7e4b562333db0c22ce47ba4a6efa7101713e8f1ba164bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Begriff.lean"
+      ]
+    },
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40033087",
+      "hash": "sha256:2f7256d6573367f456b6f34ac514bd872e131c4e7b1757ad8ae05a0e7ab94c74",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "historisch": [
+        "LVB40009516"
+      ],
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LVB40041571",
+      "hash": "sha256:96a2a738ca08b856d179229ccc10930676595e4173965e39433b03084fb3bc47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40033097",
+      "hash": "sha256:b118838c58ca3fa0cd7c3d5744484fa3e963b401607d3faee50b1637d3722ac7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40045794",
+      "hash": "sha256:e904a9bd058824618e872820cea33c1715a2b6afd44e2050f5e0ba7e45cde311",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "VbgCampG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VbgCampG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    }
+  ]
+}

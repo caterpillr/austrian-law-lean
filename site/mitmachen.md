@@ -46,10 +46,7 @@
 
 <!-- AUFGABEN -->
 
-Die Website prüft stündlich auf Änderungen. „Frei“ bedeutet, dass beim letzten Stand keine aktive
-Reservierung per /claim, keine Abgabe per /submit und kein Verweis aus einem offenen PR vorlag.
-Prüfe vor der Übernahme auch neuere und formlose Kommentare
-[auf GitHub](https://github.com/haraldschilly/austrian-law-lean/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready+no%3Aassignee).
+Die Liste kann etwas veraltet sein. Sieh vorher [auf GitHub](https://github.com/haraldschilly/austrian-law-lean/issues?q=is%3Aissue+is%3Aopen+label%3Aagent-ready+no%3Aassignee) nach, ob die Aufgabe noch frei ist.
 Du kannst auch [bei einer offenen Frage helfen](https://github.com/haraldschilly/austrian-law-lean/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22).
 
 ## Welche Aufgabe passt zu dir?
@@ -61,8 +58,7 @@ Du kannst auch [bei einer offenen Frage helfen](https://github.com/haraldschilly
 
 ## Was passiert nach dem Einfügen?
 
-Dein Agent bearbeitet die Aufgaben nacheinander. Jeder begonnene Versuch zählt zum Budget, auch wenn er abbricht.
-Du kannst jederzeit stoppen. Die Größe beschreibt den Umfang, die Kosten hängen von deinem KI-Dienst ab.
+Dein Agent bearbeitet die Aufgaben nacheinander. Du kannst jederzeit stoppen. Was es kostet, hängt von deinem KI-Dienst ab.
 
 Vor jedem öffentlichen Schritt zeigt dir der Agent den Inhalt und wartet auf dein Okay.
 Eine Ansage im Issue gilt 72 Stunden. Bei Code hält ein früher Entwurf des Pull Requests die

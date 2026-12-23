@@ -142,7 +142,7 @@ export async function einrichten(karte: HTMLElement): Promise<void> {
   const { alle, gehalt } = D.z;
   info.insertAdjacentHTML('afterend', '<p><b>Anteil am Regelungsgehalt (Ziel): ' + fmt(gehalt.x) + ' von ' + fmt(gehalt.n) + ' Bestimmungen (' + prozent(gehalt)
     + ')</b> ' + D.o + '<br><b>Anteil an allen Bestimmungen: ' + fmt(alle.x) + ' von ' + fmt(alle.n) + ' (' + prozent(alle) + ')</b> in ' + mg + ' von ' + fmt(G.length)
-    + ' Gesetzen (darunter ' + fmt(gv) + ' Bestimmungen in ' + fmt(gn) + ' Vorschriften formal erfasster Gruppen). Stand RIS ' + D.stand
-    + '. Umfang, nicht Qualität. <a href="#kataloge-und-vordrucke">Welche Kataloge nicht zum Regelungsgehalt zählen</a></p>');
+    + ' Gesetzen (darunter ' + fmt(gv) + ' Bestimmungen in ' + fmt(gn) + ' kleinen Vorschriften, die als Gruppe erfasst sind). Stand ' + D.stand
+    + '. <a href="#kataloge-und-vordrucke">Was nicht zum Regelungsgehalt zählt</a></p>');
   neu();
 }
