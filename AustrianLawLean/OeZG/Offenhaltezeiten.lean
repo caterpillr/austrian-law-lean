@@ -92,13 +92,13 @@ Samstag der Bäckereien; sie belegen nur die Strafnorm (siehe Befund). Sonst set
 * **Strafrahmen nach § 11 Satz 1 (`strafrahmenGewO`):** § 376 Z 39 GewO („Wenn Rechtsvorschriften auf die
   Strafbestimmungen der Gewerbeordnung verweisen, sind für Übertretungen dieser Rechtsvorschriften, sofern
   keine Übertretung gemäß §§ 366 bis 368 dieses Bundesgesetzes vorliegt, die im § 368 Z 14 vorgesehenen Strafen
-  zu verhängen.“) macht daraus die Strafe des § 368 GewO: „Geldstrafe bis zu 1 090 Euro“. Die Verweisung auf
-  „§ 368 Z 14“ ist die alte Gliederung; § 368 Z 14 in der Fassung vom 1. 1. 1996 („andere als im § 366, § 367 und
+  zu verhängen.“, NOR40281316) macht daraus die Strafe des § 368 GewO: „Geldstrafe bis zu 1 090 Euro“ (NOR40096375). Die Verweisung auf
+  „§ 368 Z 14“ ist die alte Gliederung; § 368 Z 14 in der Fassung vom 1. 1. 1996 (NOR12082641; „andere als im § 366, § 367 und
   in Z 1 bis 13 genannte Gebote oder Verbote dieses Bundesgesetzes […]“) entspricht dem heutigen Wortlaut des
   ganzen § 368 („andere als in den §§ 366, 367 und 367a genannte Gebote oder Verbote dieses Bundesgesetzes
   […]“). Die Verwaltungsbehörden strafen so: VwGH 5. 10. 2021, Ra 2020/11/0077 (Straferkenntnis wegen § 11
-  ÖZG „gemäß § 368 GewO 1994“, 175 Euro) und VwGH 17. 10. 2013, 2013/11/0189 (UVS-Bescheid: „§ 368 GewO 1994
-  (zu ergänzen: in Verbindung mit § 376 Z. 39 leg. cit.)“, 105 Euro); der VwGH hat den Strafrahmen dort nicht
+  ÖZG „gemäß § 368 GewO 1994“, 175 Euro) und VwGH 17. 10. 2013, 2013/11/0189 (UVS-Bescheid: »§ 368 GewO 1994
+  (zu ergänzen: in Verbindung mit § 376 Z. 39 leg. cit.)«, 105 Euro); der VwGH hat den Strafrahmen dort nicht
   zu prüfen gehabt (Sachverhaltswiedergabe, kein Spruch dazu).
 * **Verordnungszeiten zählen nicht mit (`anrechenbar`, `verordnungszeit_zaehlt_nicht`):** Auf die 72 Stunden
   werden nur Zeiten „gemäß Abs. 1 und 2“ angerechnet (ErläutRV 140, siehe Annahme 5); eine Öffnung ab 5 Uhr oder
@@ -129,7 +129,7 @@ Landesrecht entnommen, auch Tourismuszonen sind nur das Kennzeichen `imTourismus
 § 4a Abs 1 Z 1 gelesen als: Gibt es die Festlegung ab 5 Uhr (die Samstage ausnimmt), entfällt 5.30 Uhr nur an
 Montag bis Freitag; am Samstag bleibt Abs 2. Das stützt der Wortlaut („soweit der Landeshauptmann keine Festlegung […] trifft“;
 die Festlegung nach Z 1 gilt nur „an Werktagen ausgenommen Samstag“); die ErläutRV 140 sagen zu dieser Frage
-nur, die Regelung zu den Bäckereien ab 5.30 Uhr werde „wieder ins Gesetz übernommen (Abs. 2)“. Rechtsprechung
+nur, die Regelung zu den Bäckereien ab 5.30 Uhr werde ‚wieder ins Gesetz übernommen (Abs. 2)‘. Rechtsprechung
 dazu gibt es im RIS nicht; entschieden ist die Frage nicht. **Issue #51 (Teil 2), teilweise:** Der Wortlaut
 spricht für den Samstag klar für 5.30 Uhr (§ 4a Abs 1: „an Werktagen ausgenommen Samstag 1. ab 5
 Uhr“; eine Festlegung nach Z 1 kann den Samstag also nicht erfassen, und „soweit“ in § 4 Abs 2 lässt Abs 2
@@ -149,12 +149,12 @@ die 5.30 Uhr. In den durchgesehenen Verordnungen (NÖ, Wien, Steiermark, Tirol, 
 Kärnten und Oberösterreich nicht durchgesehen) verlegt keine den Samstag für Bäckereien auf 5 Uhr vor. Für Issue
 #51 wurde die Rechtsprechung nicht neu abgefragt (frühere Abfragen VwGH und OGH ohne Treffer, siehe oben); die
 Antwort folgt aus dem Gesetzeswortlaut, nicht aus einer Entscheidung (`beginnSamstag`,
-`baeckerei_samstag_trotz_ab5Uhr`). ErläutRV 140 BlgNR XXIII. GP zu Z 5 (§ 4a): Die Z 1 diene „der Deckung des
-typischen frühmorgendlichen Einkaufsbedarfes von Pendler/innen und Schichtarbeiter/innen“ (zum Samstag nichts).
+`baeckerei_samstag_trotz_ab5Uhr`). ErläutRV 140 BlgNR XXIII. GP zu Z 5 (§ 4a): Die Z 1 diene ‚der Deckung des
+typischen frühmorgendlichen Einkaufsbedarfes von Pendler/innen und Schichtarbeiter/innen‘ (zum Samstag nichts).
 (5) Die Gesamtoffenhaltezeit
 des Abs 3 zählt nur Zeiten „gemäß Abs. 1 und 2“ (`anrechenbar`): Nach den ErläutRV 140 BlgNR XXIII. GP (zu Z 4,
-§ 4) sind „die tatsächlichen Öffnungszeiten gemäß Abs. 1 und 2 einzurechnen. Legt der Landeshauptmann besondere
-Öffnungszeiten gemäß § 4a fest, mindern diese Zeiten den Offenhalterahmen nicht.“ Zeiten, die erst eine
+§ 4) sind ‚die tatsächlichen Öffnungszeiten gemäß Abs. 1 und 2 einzurechnen. Legt der Landeshauptmann besondere
+Öffnungszeiten gemäß § 4a fest, mindern diese Zeiten den Offenhalterahmen nicht.‘ Zeiten, die erst eine
 Verordnung nach § 4a Abs 1 eröffnet (ab 5 Uhr, nach 21 Uhr in Tourismusorten oder bei Festen), zählen daher
 nicht. Für die Samstagszeit nach 18 Uhr nach § 4a Abs 2 (nur die vier Waren) rechnet das Modell sie mit, weil
 diese Verordnung gerade die Gesamtoffenhaltezeit über 72 Stunden anhebt (Vermutung; die Materialien sagen dazu
@@ -168,8 +168,8 @@ nichts). Sonn- und Feiertage zählen im Modell nicht (kein Abs 1 oder 2). (6) De
 **Wortlaut:** § 4 Abs 3 ÖZG: „Die Gesamtoffenhaltezeit gemäß Abs. 1 und 2 darf innerhalb einer Kalenderwoche 72
 Stunden nicht überschreiten.“ (NOR40090392)
 
-**Materialien:** ErläutRV 140 BlgNR XXIII. GP zu Z 4 (§ 4): „Legt der Landeshauptmann besondere Öffnungszeiten
-gemäß § 4a fest, mindern diese Zeiten den Offenhalterahmen nicht.“ Dagegen NÖ Öffnungszeitenverordnung 2003, § 2
+**Materialien:** ErläutRV 140 BlgNR XXIII. GP zu Z 4 (§ 4): ‚Legt der Landeshauptmann besondere Öffnungszeiten
+gemäß § 4a fest, mindern diese Zeiten den Offenhalterahmen nicht.‘ Dagegen NÖ Öffnungszeitenverordnung 2003, § 2
 Abs 6 (LNO40009150): „Offenhaltezeiten gemäß Abs. 1 bis 4 sind in die Gesamtoffenhaltezeit gemäß § 4 des
 Öffnungszeitengesetzes 2003, BGBl. I Nr. 48/2003 in der Fassung BGBl. I Nr. 62/2007, bzw. in die
 Gesamtoffenhaltezeit gemäß Abs. 5 einzurechnen.“ (Abs 1 ist die Festlegung ab 5 Uhr an Montagen bis Freitagen.)
