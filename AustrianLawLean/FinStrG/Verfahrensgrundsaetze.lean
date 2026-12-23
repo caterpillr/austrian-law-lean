@@ -24,7 +24,7 @@ Früher: § 54 `NOR40144878` (bis 14. August 2018; davor `NOR40123236`, `NOR4008
 
 Abfragen am 23. Dezember 2026 nach Norm: § 54 (Justiz 9, VwGH 24), § 56 (VwGH 57, zwanzig gelesen), § 57 (VwGH 24, VfGH 1), § 56b (VwGH 0). Volltext: »§ 54 FinStrG« (Justiz 10), »§ 57 Abs. 6« (VwGH 5), »§ 57 Abs. 8« (VwGH 0). Das Bundesfinanzgericht ist nicht durchsucht.
 
-* **VwGH 2002/13/0222** (Rechtssatz 8): Eine Unzuständigkeitsentscheidung ist nur ein Freispruch, »dessen Urteilssatz den Ausdruck "wegen Unzuständigkeit" oder zumindest den Hinweis auf § 214 FinStrG enthält«; jeder andere Freispruch beendet auch das Verfahren der Behörde. So rechnet `folgeFuerBehoerde`. Der OGH sieht im Hinweis auf § 214 »nur eine besondere Art von Anzeige« (**OGH RS0120367**).
+* **VwGH 2002/13/0222** (Rechtssatz 8): Eine Unzuständigkeitsentscheidung ist nur ein Freispruch, »dessen Urteilssatz den Ausdruck "wegen Unzuständigkeit" oder zumindest den Hinweis auf § 214 FinStrG enthält«; jeder andere Freispruch beendet auch das Verfahren der Behörde, »wenn das ihr zur Ahndung zugewiesene Delikt zu der vom Freispruch erfassten Tat in einem solchen Verhältnis steht, dass einer der beiden Deliktstypen den Unrechts- und Schuldgehalt des Täterverhaltens vollständig erschöpft«. So rechnet `folgeFuerBehoerde`; steht das Delikt nicht in diesem Verhältnis, ist das Ergebnis `offen`. Der OGH sieht im Hinweis auf § 214 »nur eine besondere Art von Anzeige« (**OGH RS0120367**).
 * **VwGH 99/15/0142:** Nach dem Unzuständigkeitsurteil ist die Fortsetzung »Pflicht der Behörde«; Art 4 des 7. Zusatzprotokolls zur EMRK steht nicht entgegen.
 * **VwGH 95/13/0291:** § 54 gilt »für jede Lage dieses Verfahrens«, auch im Rechtsmittelverfahren.
 * **VwGH Ra 2023/16/0016:** »Einer E-Mail kommt die Eigenschaft eines Anbringens oder einer Eingabe nicht zu«; zugelassen sind FinanzOnline (FOnV 2006) und Telefax (TelekopieV). **VwGH 2011/16/0143:** Auf einem nicht zugelassenen Weg eingebracht, »gilt es als nicht eingebracht«.
@@ -68,8 +68,8 @@ inductive Gerichtsende where
   | andereEinstellungStaatsanwaltschaft
   /-- Rechtskräftige Unzuständigkeitsentscheidung: Der Urteilssatz sagt „wegen Unzuständigkeit“ oder nennt § 214. -/
   | unzustaendigkeit
-  /-- Rechtskräftiger Freispruch ohne einen solchen Hinweis im Urteilssatz. -/
-  | freispruch
+  /-- Rechtskräftiger Freispruch ohne einen solchen Hinweis im Urteilssatz. `erschoepfend`: Eines der beiden Delikte (jenes vor Gericht oder jenes der Behörde) erschöpft den Unrechts- und Schuldgehalt vollständig (VwGH 2002/13/0222). -/
+  | freispruch (erschoepfend : Bool)
   /-- Rechtskräftiger Schuldspruch. -/
   | schuldspruch
   deriving DecidableEq, Repr
@@ -90,17 +90,17 @@ inductive Behoerdenverfahren where
 def folgeFuerBehoerde : Gerichtsende → Behoerdenverfahren
   | .laeuft => .vorlaeufigEingestellt
   | .einstellung202 | .unzustaendigkeit => .fortzusetzen
-  | .freispruch | .schuldspruch => .endgueltigEinzustellen
-  | .andereEinstellungStaatsanwaltschaft => .offen
+  | .freispruch true | .schuldspruch => .endgueltigEinzustellen
+  | .freispruch false | .andereEinstellungStaatsanwaltschaft => .offen
 
 /-- Ausgewiesen (alle Fälle der Definition): wann die Behörde weitermacht und wann nicht. -/
 theorem folge_fuer_behoerde_faelle :
     folgeFuerBehoerde .laeuft = .vorlaeufigEingestellt ∧ folgeFuerBehoerde .einstellung202 = .fortzusetzen ∧ folgeFuerBehoerde .unzustaendigkeit = .fortzusetzen ∧
-    folgeFuerBehoerde .freispruch = .endgueltigEinzustellen ∧ folgeFuerBehoerde .schuldspruch = .endgueltigEinzustellen ∧ folgeFuerBehoerde .andereEinstellungStaatsanwaltschaft = .offen := by
+    folgeFuerBehoerde (.freispruch true) = .endgueltigEinzustellen ∧ folgeFuerBehoerde (.freispruch false) = .offen ∧ folgeFuerBehoerde .schuldspruch = .endgueltigEinzustellen ∧ folgeFuerBehoerde .andereEinstellungStaatsanwaltschaft = .offen := by
   decide
 
 /-- § 54 Abs 5 letzter Halbsatz: Der Wertbetrag, der einer Bestrafung nach Rückkehr vom Gericht höchstens zugrunde gelegt werden darf: nie mehr, als „der finanzstrafbehördlichen Zuständigkeit entspricht“. `wertCent` ist der festgestellte
-    Wertbetrag des Finanzvergehens oder die Summe der zusammentreffenden. -/
+    Wertbetrag des Finanzvergehens oder die Summe der zusammentreffenden, alle von derselben Art. Für eine Gruppe aus Zoll- und anderen Vergehen (zwei Grenzen nebeneinander, OGH 13 Os 2/18w) rechnet die Funktion nicht. -/
 def wertbetragNachRueckkehrCent (g : Grenzen) (a : Art) (wertCent : Nat) : Nat := min wertCent (Zustaendigkeit.gerichtsGrenzeCent g a)
 
 /-- **Satz (§ 54 Abs 5):** Mit dem gedeckelten Betrag wäre das Gericht für ein einzelnes Finanzvergehen nie zuständig. -/
@@ -166,13 +166,14 @@ inductive Aufenthalt where
   | ausland (rechtshilfe : Bool)
   deriving DecidableEq, Repr
 
-/-- § 56b in der Fassung seit 2021: Ist die Vernehmung über Ton- oder Ton- und Bildübertragung zulässig? `oekonomisch`: „aus verfahrensökonomischen Gründen“. Vor 2021 waren die Voraussetzungen andere; sie sind nicht modelliert (`none`). -/
+/-- § 56b in der Fassung seit 2021: Ist die Vernehmung über Ton- oder Ton- und Bildübertragung zulässig? `oekonomisch`: „aus verfahrensökonomischen Gründen“ (Abs 1). Abs 2 nennt für das Ausland eine zusätzliche Bedingung („nur zulässig, wenn“), keine Ausnahme davon. In den Fällen des Abs 1a ersetzt das Hindernis
+    der Person die verfahrensökonomischen Gründe; das ist eine Lesart, der Wortlaut sagt es nicht. Vor 2021 waren die Voraussetzungen andere; sie sind nicht modelliert (`none`). -/
 def videovernehmung (tag : Datum) (oekonomisch : Wertung) (a : Aufenthalt) : Option Wertung :=
   if !seit .organisation2021 tag then none
   else some (match a with
     | .amtsraum => oekonomisch
     | .ausserhalb verhindert organ => Wertung.und verhindert (Wertung.ofBool organ)
-    | .ausland hilfe => Wertung.ofBool hilfe)
+    | .ausland hilfe => Wertung.und oekonomisch (Wertung.ofBool hilfe))
 
 /-- § 56b Abs 3: Bis wann kann die in den Fällen des Abs 1a vernommene Person Einwendungen zur Niederschrift erheben? Zwei Wochen ab Zustellung, nach § 108 BAO (§ 56 Abs 2). -/
 def einwendungenBis (k : AVG.Fristen.Kalender) (zustellung : Datum) : Datum := Datum.ofTag (BAO.Fristen.fristEnde k (.wochen 2) zustellung)
@@ -180,7 +181,7 @@ def einwendungenBis (k : AVG.Fristen.Kalender) (zustellung : Datum) : Datum := D
 /-- Beispiele zur Vernehmung über Video: zu Hause nur, wenn die Person verhindert und ein Organ anwesend ist; im Ausland nur mit Rechtshilfe. Zustellung am 2. März 2026: Einwendungen bis 16. März 2026. -/
 theorem finstrg_videovernehmung_beispiele :
     videovernehmung ⟨2026, 3, 2⟩ .ja .amtsraum = some .ja ∧ videovernehmung ⟨2026, 3, 2⟩ .ja (.ausserhalb .ja true) = some .ja ∧ videovernehmung ⟨2026, 3, 2⟩ .ja (.ausserhalb .ja false) = some .nein ∧
-    videovernehmung ⟨2026, 3, 2⟩ .ja (.ausserhalb .nein true) = some .nein ∧ videovernehmung ⟨2026, 3, 2⟩ .ja (.ausland false) = some .nein ∧ videovernehmung ⟨2026, 3, 2⟩ .ja (.ausland true) = some .ja ∧
+    videovernehmung ⟨2026, 3, 2⟩ .ja (.ausserhalb .nein true) = some .nein ∧ videovernehmung ⟨2026, 3, 2⟩ .ja (.ausland false) = some .nein ∧ videovernehmung ⟨2026, 3, 2⟩ .ja (.ausland true) = some .ja ∧ videovernehmung ⟨2026, 3, 2⟩ .nein (.ausland true) = some .nein ∧ videovernehmung ⟨2026, 3, 2⟩ .nein (.ausserhalb .ja true) = some .ja ∧
     videovernehmung ⟨2020, 12, 31⟩ .ja .amtsraum = none ∧ videovernehmung ⟨2021, 1, 1⟩ .offen .amtsraum = some .offen ∧ einwendungenBis AVG.Fristen.kalender2026 ⟨2026, 3, 2⟩ = ⟨2026, 3, 16⟩ := by
   decide +kernel
 
@@ -219,22 +220,24 @@ inductive Hilfe where
   deriving DecidableEq, Repr
 
 /-- § 57 Abs 4 und 4a (seit 1. August 2013): Ist diese Übersetzungshilfe zu leisten? `erforderlich`: Der Beschuldigte kann sich in der Verfahrenssprache nicht hinreichend verständigen und ein faires Verfahren und seine Verteidigung verlangen sie;
-    `eigens`: das weitere Erfordernis bei lit a („im Interesse einer zweckentsprechenden Verteidigung“ und rechtzeitiger Antrag) und lit b („Für die Verteidigung wesentliche Aktenstücke“). `none` vor diesem Tag. -/
+    `eigens`: das weitere Erfordernis bei lit a („im Interesse einer zweckentsprechenden Verteidigung“ und rechtzeitiger Antrag) und lit b („Für die Verteidigung wesentliche Aktenstücke“). Bei Aktenstücken heißt `ja` nicht immer schriftlich: Nach lit b kann ein Auszug, eine mündliche Übersetzung oder, mit Verteidiger, eine mündliche Zusammenfassung genügen. `none` vor diesem Tag. -/
 def uebersetzungshilfe (tag : Datum) (s : Stadium) (h : Hilfe) (erforderlich eigens : Wertung) : Option Wertung :=
   if !seit .uebersetzung2013 tag then none
   else some (match h with
     | .muendlich => erforderlich
     | .verteidigergespraech | .aktenstuecke => if s = .einzelorgan then .nein else Wertung.und erforderlich eigens)
 
-/-- § 57 Abs 4a lit a letzter Satz: Ist der Antrag auf einen Dolmetscher für das Verteidigergespräch rechtzeitig? „spätestens eine Woche vor Beginn der Amtshandlung“; sieben Tage davor genügt. -/
+/-- § 57 Abs 4a lit a letzter Satz: Ist der Antrag auf einen Dolmetscher für das Verteidigergespräch rechtzeitig? „spätestens eine Woche vor Beginn der Amtshandlung“; sieben Tage davor genügt. Die Woche wird zurückgerechnet; fällt der letzte Tag auf einen freien Tag, verschiebt ihn das Modell nicht: § 108 Abs 3 BAO rückt ein Fristende nur nach hinten,
+    das würde die Woche für die Behörde verkürzen. Entschieden ist das nicht. -/
 def dolmetscherantragRechtzeitig (antrag amtshandlung : Datum) : Bool := decide (antrag.toTag + 7 ≤ amtshandlung.toTag)
 
-/-- Beispiele zur Übersetzungshilfe: Ohne Spruchsenat gibt es Hilfe nur bei den Amtshandlungen selbst. -/
+/-- Beispiele zur Übersetzungshilfe: Ohne Spruchsenat gibt es Hilfe nur bei den Amtshandlungen selbst. Amtshandlung am 13. April 2026: letzter Tag für den Antrag ist der Ostermontag, 6. April, nicht der 7. April. -/
 theorem uebersetzungshilfe_beispiele :
     uebersetzungshilfe ⟨2026, 3, 2⟩ .einzelorgan .muendlich .ja .nein = some .ja ∧ uebersetzungshilfe ⟨2026, 3, 2⟩ .einzelorgan .aktenstuecke .ja .ja = some .nein ∧ uebersetzungshilfe ⟨2026, 3, 2⟩ .spruchsenat .aktenstuecke .ja .ja = some .ja ∧
     uebersetzungshilfe ⟨2026, 3, 2⟩ .rechtsmittel .verteidigergespraech .ja .ja = some .ja ∧ uebersetzungshilfe ⟨2026, 3, 2⟩ .spruchsenat .verteidigergespraech .ja .nein = some .nein ∧ uebersetzungshilfe ⟨2026, 3, 2⟩ .spruchsenat .aktenstuecke .nein .ja = some .nein ∧
     uebersetzungshilfe ⟨2013, 7, 31⟩ .spruchsenat .muendlich .ja .ja = none ∧ uebersetzungshilfe ⟨2013, 8, 1⟩ .spruchsenat .muendlich .ja .ja = some .ja ∧
-    dolmetscherantragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = true ∧ dolmetscherantragRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 9⟩ = false := by
+    dolmetscherantragRechtzeitig ⟨2026, 3, 2⟩ ⟨2026, 3, 9⟩ = true ∧ dolmetscherantragRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 9⟩ = false ∧
+    dolmetscherantragRechtzeitig ⟨2026, 4, 6⟩ ⟨2026, 4, 13⟩ = true ∧ dolmetscherantragRechtzeitig ⟨2026, 4, 7⟩ ⟨2026, 4, 13⟩ = false := by
   decide +kernel
 
 /-! ## Säumnis der Behörde (§ 57 Abs 6) -/
@@ -259,10 +262,10 @@ def fristsetzer (tag : Datum) : Option Fristsetzer :=
   if !seit .auslieferung2008 tag then none else if seit .bundesfinanzgericht2014 tag then some .bundesministerium else some .vorsitzenderBerufungssenat
 
 /-- § 57 Abs 6: Hat der Fristsetzungsantrag des Beschuldigten Aussicht? `verpflichtetSeit`: Eintritt der Verpflichtung der Behörde; `saeumig`: Die Behörde ist mit der Verfahrenshandlung säumig (Wertung); `nachgeholt`: Sie hat sie bis zur Entscheidung vorgenommen, dann
-    „gilt der Antrag als zurückgezogen“. Zwei-Jahres-Frist und Ausschluss des Spruchsenates gelten seit 30. Dezember 2014. An einem freien letzten Tag ist die Rechtzeitigkeit `offen` zwischen dem rechnerischen und dem verschobenen Ende. -/
+    „gilt der Antrag als zurückgezogen“. Zwei-Jahres-Frist und Ausschluss des Spruchsenates gelten seit 30. Dezember 2014. Vor dem Tag, an dem die Behörde handeln musste, ist sie nicht säumig. An einem freien letzten Tag ist die Rechtzeitigkeit `offen` zwischen dem rechnerischen und dem verschobenen Ende. -/
 def fristsetzungsantrag (tag verpflichtetSeit : Datum) (wer : Saeumig) (saeumig : Wertung) (nachgeholt : Bool) : Option Wertung :=
   if !seit .auslieferung2008 tag then none
-  else if nachgeholt then some .nein
+  else if nachgeholt || Datum.lt tag verpflichtetSeit then some .nein
   else if !seit .zuschlag2014 tag then some (if wer = .finanzstrafbehoerde then saeumig else .offen)
   else if wer ≠ .finanzstrafbehoerde then some .nein
   else some (Wertung.und saeumig (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (plusJahre verpflichtetSeit 2) tag))
@@ -274,6 +277,7 @@ theorem finstrg_fristsetzungsantrag_beispiele :
     fristsetzungsantrag ⟨2026, 3, 2⟩ ⟨2025, 3, 3⟩ .finanzstrafbehoerde .ja true = some .nein ∧ fristsetzungsantrag ⟨2026, 3, 2⟩ ⟨2025, 3, 3⟩ .spruchsenat .ja false = some .nein ∧ fristsetzungsantrag ⟨2026, 3, 2⟩ ⟨2025, 3, 3⟩ .vorsitzenderSpruchsenat .ja false = some .nein ∧
     fristsetzungsantrag ⟨2014, 12, 29⟩ ⟨2010, 3, 1⟩ .finanzstrafbehoerde .ja false = some .ja ∧ fristsetzungsantrag ⟨2014, 12, 30⟩ ⟨2010, 3, 1⟩ .finanzstrafbehoerde .ja false = some .nein ∧ fristsetzungsantrag ⟨2014, 12, 29⟩ ⟨2014, 3, 3⟩ .spruchsenat .ja false = some .offen ∧
     fristsetzungsantrag ⟨2007, 12, 31⟩ ⟨2007, 3, 1⟩ .finanzstrafbehoerde .ja false = none ∧
+    fristsetzungsantrag ⟨2026, 3, 2⟩ ⟨2026, 3, 3⟩ .finanzstrafbehoerde .ja false = some .nein ∧ fristsetzungsantrag ⟨2026, 3, 3⟩ ⟨2026, 3, 3⟩ .finanzstrafbehoerde .ja false = some .ja ∧
     fristsetzer ⟨2007, 12, 31⟩ = none ∧ fristsetzer ⟨2008, 1, 1⟩ = some .vorsitzenderBerufungssenat ∧ fristsetzer ⟨2013, 12, 31⟩ = some .vorsitzenderBerufungssenat ∧ fristsetzer ⟨2014, 1, 1⟩ = some .bundesministerium := by
   decide +kernel
 
@@ -288,14 +292,15 @@ inductive Durchbrechung where
   | fortfuehrung170
   deriving DecidableEq, Repr
 
-/-- § 57 Abs 8 (seit 2008): Darf derselbe Verdächtige wegen derselben Tat neuerlich verfolgt werden? Nach rechtswirksamer Beendigung nur auf den drei genannten Wegen; ob deren eigene Voraussetzungen erfüllt sind, ist die Eingabe `voraussetzungen`. -/
-def neuerlicheVerfolgung (rechtswirksamBeendet dieselbeTat : Bool) (d : Durchbrechung) (voraussetzungen : Wertung) : Wertung :=
-  if rechtswirksamBeendet && dieselbeTat then (if d = .keine then .nein else voraussetzungen) else .ja
+/-- § 57 Abs 8 (seit 2008): Steht diese Bestimmung einer Verfolgung entgegen? Nach rechtswirksamer Beendigung ja, wenn es derselbe Verdächtige und dieselbe Tat ist und keiner der drei genannten Wege offensteht; ob deren eigene Voraussetzungen erfüllt sind, ist die Eingabe `voraussetzungen`.
+    `nein` heißt nur, dass Abs 8 nicht entgegensteht. Ob die Tat sonst verfolgt werden darf (Verjährung, andere Hindernisse), sagt die Funktion nicht. -/
+def verfolgungsverbotNach57Abs8 (rechtswirksamBeendet derselbeVerdaechtige dieselbeTat : Bool) (d : Durchbrechung) (voraussetzungen : Wertung) : Wertung :=
+  if rechtswirksamBeendet && derselbeVerdaechtige && dieselbeTat then (if d = .keine then .ja else Wertung.nicht voraussetzungen) else .nein
 
 /-- Beispiele zur neuerlichen Verfolgung. -/
 theorem neuerliche_verfolgung_beispiele :
-    neuerlicheVerfolgung true true .keine .ja = .nein ∧ neuerlicheVerfolgung true true .wiederaufnahme .ja = .ja ∧ neuerlicheVerfolgung true true .wiederaufnahme .nein = .nein ∧ neuerlicheVerfolgung true false .keine .nein = .ja ∧
-    neuerlicheVerfolgung false true .keine .nein = .ja ∧ neuerlicheVerfolgung true true .fortfuehrung170 .offen = .offen := by
+    verfolgungsverbotNach57Abs8 true true true .keine .ja = .ja ∧ verfolgungsverbotNach57Abs8 true true true .wiederaufnahme .ja = .nein ∧ verfolgungsverbotNach57Abs8 true true true .wiederaufnahme .nein = .ja ∧ verfolgungsverbotNach57Abs8 true true false .keine .nein = .nein ∧
+    verfolgungsverbotNach57Abs8 false true true .keine .nein = .nein ∧ verfolgungsverbotNach57Abs8 true false true .keine .nein = .nein ∧ verfolgungsverbotNach57Abs8 true true true .fortfuehrung170 .offen = .offen := by
   decide
 
 end AustrianLawLean.FinStrG.Verfahrensgrundsaetze

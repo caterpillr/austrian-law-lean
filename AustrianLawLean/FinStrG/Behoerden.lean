@@ -23,23 +23,28 @@ Abfragen am 23. Dezember 2026 nach Norm: § 58 (VwGH 35, zwanzig gelesen; Justiz
 * **VwGH 92/14/0164:** Über die Grenze zum Gericht entscheidet das Gericht, für die Behörden bindend; der Ausspruch des Spruchsenates ist »nur eine verfahrensleitende Anordnung«.
 * **VwGH 2008/15/0008:** Die Verbindung ist eine Anordnung, »der kein Bescheidcharakter zukommt«; eine gemeinsame Verhandlung genügt.
 * **VwGH Ra 2017/16/0101:** Der Spruchsenat ist »nicht eigene Finanzstrafbehörde«; eine Beschwerde gegen sein Erkenntnis ist bei der Finanzstrafbehörde einzubringen.
-* **VwGH 95/16/0287:** Dem Spruchsenat kommt »Tribunalqualität iSd Art 6 MRK« zu.
+* **VwGH 95/16/0287:** Dem Spruchsenat nach § 58 Abs 2 lit b kommt »Tribunalqualität iSd Art 6 MRK« zu.
 
 ## Befunde
 
 * **Schmuggel und Steuerhinterziehung im Inland werden nicht zusammengerechnet** (`schmuggel_und_inlandssteuer_getrennt`): Seit 2021 ist für das eine das Zollamt Österreich zuständig, für das andere das Amt für Betrugsbekämpfung. § 53 Abs 1 rechnet nur zusammen, was unter dieselbe Behörde fällt. Das betrifft Issue #42; entschieden ist es nicht, die Issue bleibt offen.
-* **Wer nur Einspruch erhebt, verliert den Spruchsenat** (`finstrg_antrag_beispiele`): Der Antrag muss im Einspruch selbst stehen.
+* **Wer nur Einspruch erhebt, verliert den Spruchsenat** (`finstrg_antrag_beispiele`): Nach einer Strafverfügung muss der Antrag im Einspruch selbst stehen.
 * **Ein Mitbeschuldigter genügt** (`spruchsenat_fuer_alle`): Hat einer Anspruch auf den Senat, entscheidet er über alle, die keine Strafverfügung hingenommen haben.
+
+## Auslegung
+
+* **§ 59, „dieser Personen“:** Zählt auch, wer die Strafverfügung hingenommen hat? Das Modell bejaht es, weil die Ausnahme nur sagt, für wen kein Senat berufen ist (`spruchsenatFuer`). Gegenlesart: Die Ausgenommenen gehören gar nicht zu ‚diesen Personen‘ (`spruchsenatFuerNurMitEinspruch`, Beispiel in `spruchsenat_lesarten_59`).
 
 ## Nicht modelliert
 
+* Dass Untersuchungshandlungen einer unzuständigen Behörde nicht deshalb anfechtbar sind (§ 64 Abs 1): Text oben, keine Funktion.
 * Welche Behörde vor 2021 zuständig war (`none`), Amts- und Rechtshilfe (§ 58 Abs 3), Geschäftsverteilung der Behörde.
 * Ob ein Finanzvergehen zum Warenverkehr gehört und ob Taten zusammenhängen: Eingaben.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 58, 59, 61, 62, 64 FinStrG (Zollamt oder Amt für Betrugsbekämpfung, Spruchsenat, Verbindung, Beschwerde), VwGH 95/16/0131, 92/14/0164 | `schmuggel_und_inlandssteuer_getrennt`, `finstrg_antrag_beispiele`, `spruchsenat_fuer_alle`, `finstrg_entscheider_beispiele`
+-- Modultabelle: §§ 58, 59, 61, 62, 64 FinStrG (Zollamt oder Amt für Betrugsbekämpfung, Spruchsenat, Verbindung, Beschwerde), VwGH 95/16/0131, 92/14/0164 | `schmuggel_und_inlandssteuer_getrennt`, `finstrg_antrag_beispiele`, `spruchsenat_fuer_alle`, `spruchsenat_lesarten_59`, `finstrg_entscheider_beispiele`
 
 namespace AustrianLawLean.FinStrG.Behoerden
 
@@ -96,24 +101,37 @@ theorem schmuggel_und_inlandssteuer_getrennt :
 
 /-! ## Der Spruchsenat auf Antrag und für alle Beteiligten (§§ 58 Abs 2 lit b, 59) -/
 
-/-- In welchem Stand der Antrag auf Entscheidung durch einen Spruchsenat gestellt wird. -/
-inductive Antragsstand where
-  /-- Nach einer Strafverfügung; `imEinspruch`: Der Antrag steht im Einspruch selbst. -/
-  | nachStrafverfuegung (imEinspruch : Bool)
-  /-- Ohne Strafverfügung, mit mündlicher Verhandlung; `vorBeginn`: bis zu ihrem Beginn gestellt. -/
-  | mitVerhandlung (vorBeginn : Bool)
-  /-- Ohne Strafverfügung und ohne Verhandlung (§ 125 Abs 3); `vorVerzicht`: bis zur Abgabe der Verzichtserklärung gestellt. -/
-  | ohneVerhandlung (vorVerzicht : Bool)
+/-- Verfahren, in dem der Antrag auf Entscheidung durch einen Spruchsenat gestellt wird. -/
+inductive Verfahrensart where
+  /-- Ihm ist eine Strafverfügung vorausgegangen (§ 143). -/
+  | nachStrafverfuegung
+  /-- Ohne Strafverfügung, mit mündlicher Verhandlung. -/
+  | mitVerhandlung
+  /-- Ohne Strafverfügung und ohne Verhandlung, weil darauf verzichtet wurde (§ 125 Abs 3). -/
+  | ohneVerhandlung
   deriving DecidableEq, Repr
 
-/-- § 58 Abs 2 lit b Satz 2: Ist der Antrag rechtzeitig? -/
-def antragRechtzeitig : Antragsstand → Bool
-  | .nachStrafverfuegung b | .mitVerhandlung b | .ohneVerhandlung b => b
+/-- Wann und wo der Antrag gestellt wurde. -/
+structure Antrag where
+  /-- Er steht im Einspruch gegen die Strafverfügung. -/
+  imEinspruch : Bool
+  /-- Er ist bis zum Beginn der mündlichen Verhandlung gestellt. -/
+  bisVerhandlungsbeginn : Bool
+  /-- Er ist bis zur Abgabe der Verzichtserklärung gestellt. -/
+  bisVerzicht : Bool
+  deriving DecidableEq, Repr
 
-/-- Beispiele zum Antrag: Wer nur Einspruch erhebt und den Senat erst in der Verhandlung verlangt, ist zu spät. -/
+/-- § 58 Abs 2 lit b Satz 2: Ist der Antrag rechtzeitig? Nach einer Strafverfügung zählt nur der Einspruch, in den übrigen Fällen der Beginn der Verhandlung oder, ohne Verhandlung, die Verzichtserklärung. -/
+def antragRechtzeitig (art : Verfahrensart) (a : Antrag) : Bool :=
+  match art with
+  | .nachStrafverfuegung => a.imEinspruch
+  | .mitVerhandlung => a.bisVerhandlungsbeginn
+  | .ohneVerhandlung => a.bisVerzicht
+
+/-- Beispiele zum Antrag: Derselbe Antrag, vor Beginn der Verhandlung, aber nicht im Einspruch gestellt, ist ohne Strafverfügung rechtzeitig und nach einer Strafverfügung zu spät. -/
 theorem finstrg_antrag_beispiele :
-    antragRechtzeitig (.nachStrafverfuegung true) = true ∧ antragRechtzeitig (.nachStrafverfuegung false) = false ∧ antragRechtzeitig (.mitVerhandlung true) = true ∧ antragRechtzeitig (.mitVerhandlung false) = false ∧
-    antragRechtzeitig (.ohneVerhandlung true) = true ∧ antragRechtzeitig (.ohneVerhandlung false) = false := by
+    antragRechtzeitig .mitVerhandlung ⟨false, true, false⟩ = true ∧ antragRechtzeitig .nachStrafverfuegung ⟨false, true, true⟩ = false ∧ antragRechtzeitig .nachStrafverfuegung ⟨true, true, false⟩ = true ∧ antragRechtzeitig .mitVerhandlung ⟨false, false, true⟩ = false ∧
+    antragRechtzeitig .ohneVerhandlung ⟨false, false, true⟩ = true ∧ antragRechtzeitig .ohneVerhandlung ⟨false, true, false⟩ = false := by
   decide
 
 /-- Eine Person, die an derselben Tat beteiligt war oder deren Beute gehehlt hat (§ 59). -/
@@ -129,16 +147,27 @@ def istSpruchsenat : Organ → Bool
   | .spruchsenatWertbetrag | .spruchsenatAufAntrag => true
   | .gericht | .finanzstrafbehoerde => false
 
-/-- § 59: Entscheidet über die Person `p` ein Spruchsenat? Ja, wenn die Voraussetzungen „auch nur hinsichtlich einer dieser Personen zutreffen“, außer sie hat gegen die Strafverfügung keinen Einspruch erhoben. -/
+/-- § 59: Entscheidet über die Person `p` ein Spruchsenat? Ja, wenn die Voraussetzungen „auch nur hinsichtlich einer dieser Personen zutreffen“, außer sie hat gegen die Strafverfügung keinen Einspruch erhoben oder gehört selbst vor das Gericht (§ 58 Abs 2: „soweit nicht gerichtliche Zuständigkeit gemäß § 53 gegeben ist“).
+    „dieser Personen“ umfasst hier alle, auch jene ohne Einspruch; zur engeren Lesart `spruchsenatFuerNurMitEinspruch`. -/
 def spruchsenatFuer (p : Beteiligter) (alle : List Beteiligter) : Bool :=
-  !p.ohneEinspruch && (istSpruchsenat p.organAllein || alle.any fun q => istSpruchsenat q.organAllein)
+  !p.ohneEinspruch && decide (p.organAllein ≠ .gericht) && (istSpruchsenat p.organAllein || alle.any fun q => istSpruchsenat q.organAllein)
 
-/-- Beispiel: Ein Beteiligter mit kleinem Betrag kommt vor den Senat, weil der andere einen großen hat; wer die Strafverfügung hinnimmt, nicht. -/
+/-- Engere Lesart zu § 59: Wer die Strafverfügung hingenommen hat, zählt auch für die anderen nicht mehr mit. -/
+def spruchsenatFuerNurMitEinspruch (p : Beteiligter) (alle : List Beteiligter) : Bool := spruchsenatFuer p (alle.filter fun q => !q.ohneEinspruch)
+
+/-- Wo sich die Lesarten zu § 59 unterscheiden: Der Mitbeschuldigte mit dem großen Betrag hat keinen Einspruch erhoben. Nach der weiten Lesart kommt der andere trotzdem vor den Senat, nach der engeren nicht. Hat auch jener Einspruch erhoben, sagen beide dasselbe. -/
+theorem spruchsenat_lesarten_59 :
+    let klein : Beteiligter := ⟨.finanzstrafbehoerde, false⟩
+    spruchsenatFuer klein [klein, ⟨.spruchsenatWertbetrag, true⟩] = true ∧ spruchsenatFuerNurMitEinspruch klein [klein, ⟨.spruchsenatWertbetrag, true⟩] = false ∧
+    spruchsenatFuer klein [klein, ⟨.spruchsenatWertbetrag, false⟩] = true ∧ spruchsenatFuerNurMitEinspruch klein [klein, ⟨.spruchsenatWertbetrag, false⟩] = true := by
+  decide
+
+/-- Beispiel: Ein Beteiligter mit kleinem Betrag kommt vor den Senat, weil der andere einen großen hat; wer die Strafverfügung hinnimmt, nicht, und wer vor das Gericht gehört, auch nicht. -/
 theorem spruchsenat_fuer_alle :
     let klein : Beteiligter := ⟨.finanzstrafbehoerde, false⟩
     let gross : Beteiligter := ⟨.spruchsenatWertbetrag, false⟩
     spruchsenatFuer klein [klein] = false ∧ spruchsenatFuer klein [klein, gross] = true ∧ spruchsenatFuer klein [klein, ⟨.spruchsenatAufAntrag, false⟩] = true ∧ spruchsenatFuer gross [gross] = true ∧ spruchsenatFuer gross [] = true ∧
-    spruchsenatFuer ⟨.finanzstrafbehoerde, true⟩ [klein, gross] = false ∧ spruchsenatFuer klein [klein, ⟨.gericht, false⟩] = false := by
+    spruchsenatFuer ⟨.finanzstrafbehoerde, true⟩ [klein, gross] = false ∧ spruchsenatFuer klein [klein, ⟨.gericht, false⟩] = false ∧ spruchsenatFuer ⟨.gericht, false⟩ [gross] = false := by
   decide
 
 /-! ## Verbinden und Trennen (§ 61) -/
@@ -174,12 +203,6 @@ inductive Verhandlungsergebnis where
 def senatFuehrtZuEnde : Verhandlungsergebnis → Bool
   | .bleibt | .voraussetzungenFehlen => true
   | .gerichtZustaendig | .andererSenat => false
-
-/-- § 64 Abs 1 Satz 2: Ist eine Untersuchungshandlung anfechtbar, weil sie eine unzuständige Behörde gesetzt hat? Nie; `false`. Andere Mängel sind davon nicht berührt. -/
-def untersuchungshandlungAnfechtbarWegenUnzustaendigkeit : Bool := false
-
-/-- Ausgewiesen (§ 64 Abs 1 Satz 2). -/
-theorem untersuchungshandlung_nicht_anfechtbar : untersuchungshandlungAnfechtbarWegenUnzustaendigkeit = false := rfl
 
 /-- § 64 Abs 3: Zwei Senate streiten über die Zuständigkeit. Es führt weiter, wer „zuerst mit der Sache befasst wurde“ (`true`: der erste). Bei gleichem Tag sagt das Datum nichts aus (`none`). -/
 def ersterFuehrtWeiter (befasstErster befasstZweiter : Datum) : Option Bool :=

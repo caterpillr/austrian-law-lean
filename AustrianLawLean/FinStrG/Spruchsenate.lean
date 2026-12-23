@@ -63,7 +63,7 @@ def bfgSenat : Besetzung := ⟨2, 0, 2⟩
 /-- Zahl der Mitglieder. -/
 def Besetzung.mitglieder (b : Besetzung) : Nat := b.richter + b.behoerdenbeisitzer + b.laien
 
-/-- **Befund:** Im Spruchsenat haben Richter und Laie zusammen die Mehrheit gegen den Behördenbeisitzer; das Bundesfinanzgericht hat keinen, dafür können sich Richter und Laien mit zwei zu zwei gegenüberstehen. -/
+/-- Ausgewiesen (gezählt aus §§ 66 Abs 2 und 71a Abs 2, kein eigener Rechtssatz): Im Spruchsenat haben Richter und Laie zusammen zwei von drei Stimmen, der Behördenbeisitzer eine; im Senat des Bundesfinanzgerichts gibt es keinen Behördenbeisitzer. -/
 theorem mitglieder_und_mehrheit :
     spruchsenat.mitglieder = 3 ∧ bfgSenat.mitglieder = 4 ∧ 2 * spruchsenat.behoerdenbeisitzer < spruchsenat.mitglieder ∧ bfgSenat.behoerdenbeisitzer = 0 ∧ bfgSenat.richter = bfgSenat.laien := by
   decide
