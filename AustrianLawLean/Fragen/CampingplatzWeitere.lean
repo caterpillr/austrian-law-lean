@@ -46,8 +46,9 @@ theorem frage_bgld_standplaetze : campingplatzAb2027 0 6 8 = true ∧ campingpla
 
 open AustrianLawLean.BgldCampG.Bewilligung in
 /-- **Frage:** Meine Bewilligung im Burgenland ist im März 2022 rechtskräftig geworden. Fertig bin ich im September 2027. Erlischt die Bewilligung?
-    **Antwort:** Ja, sie erlischt: Das sind 66 Monate, und die Frist beträgt fünf Jahre (60 Monate). Die Rechnung in Monaten ist eine Annahme des Modells. -/
-theorem frage_bgld_erloeschen : erloeschtNicht 66 = false := by decide
+    **Antwort:** Ja, sie erlischt: Die Frist endet fünf Jahre nach Rechtskraft, am 1. März 2027; die Fertigstellung am 1. September 2027 kommt zu spät. Eine Verschiebung nach § 903 ABGB ist nicht gerechnet. -/
+theorem frage_bgld_erloeschen :
+    AustrianLawLean.BgldCampG.Bewilligung.erloeschtNicht ⟨2022, 3, 1⟩ ⟨2027, 9, 1⟩ = false := by decide
 
 open AustrianLawLean.BgldCampG.Bewilligung in
 /-- **Frage:** Ein Mobilheim steht 50 cm von der Grenze der Pachtparzelle und 300 cm vom nächsten Mobilheim. Ist der Abstand nach dem burgenländischen Gesetz zulässig?

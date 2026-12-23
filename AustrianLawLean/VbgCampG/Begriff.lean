@@ -1,7 +1,7 @@
 /-!
 # Vorarlberger Campingplatzgesetz (VbgCampG): „Campingplatz“, „Dauerstandplatz“ und „Nachbarn“ (§ 1 Abs 2 lit a, lit c, lit g; § 1 Abs 4)
 
-Fassung: RIS, Landesrecht Vorarlberg, Fassung vom 23. Dezember 2026, CC BY 4.0. Campingplatzgesetz (Gesetzesnummer `20000745`, LGBl.Nr. 34/1981, zuletzt geändert durch LGBl.Nr. 34/2026). Durch LGBl.Nr. 34/2026 (in Kraft seit 11. 7. 2026) sind § 1 Abs 2 lit a und lit c unverändert geblieben, lit g (Nachbarn) ist neu und § 1 Abs 4 wurde gekürzt (Änderungsanordnungen und Gesamttext; siehe „Nicht modelliert“). Dokumentnummer des § 1 (Fassung heute, gültig seit 11. 7. 2026): `LVB40045786`; vorige Fassung `LVB40033083`.
+Fassung: RIS, Landesrecht Vorarlberg, Fassung vom 23. Dezember 2026, CC BY 4.0. Campingplatzgesetz (Gesetzesnummer `20000745`, LGBl.Nr. 34/1981, zuletzt geändert durch LGBl.Nr. 34/2026). Durch LGBl.Nr. 34/2026 (in Kraft seit 11. 7. 2026) sind § 1 Abs 2 lit a und lit c unverändert geblieben, lit g (Nachbarn) ist neu und § 1 Abs 4 wurde gekürzt (Änderungsanordnungen und Gesamttext; siehe „Nicht modelliert“). Dokumentnummer des § 1 (Fassung heute, gültig seit 11. 7. 2026): `LVB40045786`.
 
 Zitate (wörtlich, Fassung vom 23. Dezember 2026):
 * **§ 1 Abs 2 lit a:** „Campingplätze: Grundflächen mit einer Größe von über 400 m², die für das Aufstellen von Zelten oder Wohnwagen sowie das allenfalls damit verbundene Abstellen von Kraftfahrzeugen länger als zwei Wochen bereitgestellt und allenfalls für das Aufstellen von Mobilheimen und die Errichtung von Bungalows genutzt werden; Grundflächen, die für Zeltlager von Jugendorganisationen und Zeltlager von Einrichtungen, deren Aufgabenbereich eine ideelle Jugendbetreuung umfasst, bereitgestellt werden, gelten nicht als Campingplätze;“
@@ -23,6 +23,10 @@ VwGH 92/06/0113 vom 25. April 1996 (Vorarlberg, Rechtssatz): »§ 13 Vlbg Campin
 * **Nachbarn sind im Umkreis von 50 m (`nachbar_grenze`):** Lesart des Umkreises als ‚höchstens 50 m‘ (siehe Annahmen). Lit g ist seit LGBl.Nr. 34/2026 im Gesetz.
 
 **Annahmen (Lesarten):** (1) „länger als zwei Wochen bereitgestellt“ wird in Tagen gerechnet: mehr als 14 Tage. (2) „Umkreis von 50 m“ heißt: Entfernung höchstens 50 m (Lesart ‚innerhalb‘). (3) „Zeltlager von Jugendorganisationen“ wird als Eingabe (Tatsache) übergeben; das Modell prüft nicht, wer den Zeltlager veranstaltet.
+
+## Geltungsbeginn
+
+Das Modell rechnet die Fassung vom 23. Dezember 2026. Die Änderung durch LGBl.Nr. 34/2026 gilt seit dem 11. Juli 2026; davor fehlte lit g. Für Sachverhalte vor dem 11. Juli 2026 gibt das Modell für lit g keine Aussage.
 
 ## Nicht modelliert
 

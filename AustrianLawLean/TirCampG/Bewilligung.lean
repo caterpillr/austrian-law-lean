@@ -30,6 +30,10 @@ Zu § 6 Abs 1 wurde keine Entscheidung zu den Flächengrenzen gefunden. VwGH 95/
 
 `beispiel_platz`: Ein Campingplatz mit 200 m² übrigen Standplätzen, 20 m² Kurzzeitstandplatz, 200 m² Gesamtfläche der Standplätze, 40 m² Mobilheimfläche und zehn Standplätzen, davon fünf für wechselnde Gäste, erfüllt alle vier Grenzen genau an der Kante. Ein Campingplatz mit einem Kurzzeitstandplatz von 21 m² bei 200 m² übrigen Standplätzen nicht.
 
+## Geltungsbeginn
+
+Das Modell rechnet die Fassung vom 23. Dezember 2026 (zuletzt geändert durch LGBl. Nr. 76/2024). Das Gesetz ist am 1. Juni 2001 in Kraft getreten (§ 18 Abs 1). Die Übergangsregel des § 17 Abs 4 (Novelle LGBl. Nr. 48/2021) ist nicht gerechnet; für Sachverhalte davor sagt das Modell nichts.
+
 ## Nicht modelliert
 
 Die Freihaltung des Kurzzeitstandplatzes selbst (lit b, erster Teil) und die sichtbare Abgrenzung (lit a, Satz 2) sind nicht gerechnet; `halbFreigehalten` prüft nur die Hälfte. Die Freihaltung des Kurzzeitstandplatzes selbst (lit b, erster Teil) und die sichtbare Abgrenzung (lit a, Satz 2) sind nicht gerechnet; `halbFreigehalten` prüft nur die Hälfte. Die Anzeige nach § 4 (Vorhaben, Unterlagen, vier Monate Frist, Zustimmung, Untersagung, Ersatzhandlungen), die allgemeinen Erfordernisse des § 5 Abs 2 (Stand der Technik, Hygiene, Gefahr für Leben und Gesundheit), die Pflichten nach § 6 Abs 2 (Anzeige des Betriebes, Campingplatzordnung), die Behebung von Mängeln (§ 8), die Untersagung und Schließung (§ 9), die Dinglichkeit (§ 11), die Datenverarbeitung (§ 13) und das Verbot des Kampierens außerhalb (§ 3) sind nicht modelliert. Die Übergangsregel des § 17 Abs 4 (Mobilheime auf Plätzen über 20 v. H. zum Zeitpunkt der Novelle 48/2021, Bestandsfrist 20 Jahre) ist nicht gerechnet; sie setzt das Datum des Inkrafttretens der Novelle voraus, das die Webseite des Lesers nicht nennt.

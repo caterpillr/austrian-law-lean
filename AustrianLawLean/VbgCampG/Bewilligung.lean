@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Vorarlberger Campingplatzgesetz (VbgCampG): Mobilheim- und Dauerstandplatzanteile, Größe der Mobilheime, Gültigkeit der Bewilligung, Bestandsschutz und Strafrahmen (§ 2 Abs 6 und 7, § 5 Abs 1, § 20 Abs 2, § 19 Abs 2)
 
@@ -27,16 +29,20 @@ VwGH 90/04/0122 vom 27. November 1990 (Vorarlberg, Rechtssatz): nach § 4 Abs 3 
 * **Die Hälfte der Standplätze ist die Obergrenze für Mobilheime (`mobilheim_anteil_grenze`):** Bei zehn Standplätzen sind fünf Mobilheime zulässig, sechs nicht. Die Grenze ist eine Kreuzmultiplikation (2 · M ≤ S).
 * **Dauerstandplätze haben eine Grenze von 50 %, die die Gemeindevertretung auf höchstens 80 % anheben kann (`dauer_anteil_grenze`):** Ohne Verordnung gelten 50 %. Eine Verordnung mit 81 % ist nicht zulässig; das Modell gibt dann `none` zurück und keine Grenze (`verordnung_grenze`).
 * **Die Größe der Mobilheime ist zweifach begrenzt (`mobilheim_groesse`):** Höchstens 60 m² überdeckt, höchstens 4 m hoch, nicht unterkellert und eingeschossig. Die Höhe wird in Zentimetern gemessen, damit die Grenze genau bei 400 cm liegt.
-* **Die Bewilligung gilt drei Jahre, jede Verlängerung um drei Jahre ohne Obergrenze (`gueltig_grenze`):** Ein Vorhaben, das 36 Monate nach der Rechtskraft verwirklicht ist, behält die Bewilligung; 37 Monate nicht. Eine Verlängerung macht die Frist 72 Monate. Der Text kennt keine Obergrenze für die Verlängerungen.
+* **Die Bewilligung gilt drei Jahre, jede Verlängerung um drei Jahre ohne Obergrenze (`gueltig_grenze`):** Ein Vorhaben, das am Tag drei Jahre nach Rechtskraft verwirklicht ist, behält die Bewilligung; einen Tag später nicht. Eine Verlängerung macht die Frist sechs Jahre. Der Text kennt keine Obergrenze für die Verlängerungen.
 * **Bestehende Plätze sind geschützt, was die Flächenwidmung angeht (`widmung_bestand`):** „Bestehend“ heißt nach § 20 Abs 1 bei Inkrafttreten des Gesetzes bestehend (Stammfassung 1981). Ein solcher Campingplatz darf nicht nur deshalb keine Bewilligung bekommen, weil die Widmung fehlt. Für neue Plätze gilt das nicht.
 * **Eine Übergangsfrist endet am 31. Dezember 2026 (nicht gerechnet):** Nach § 24 Abs 2 dürfen rechtmäßig bestehende Dauerstandplätze trotz Überschreitung der Grenze nach § 2 Abs 6 weiterhin als Dauerstandplätze betrieben werden, „sofern sie der Behörde bis spätestens 31. Dezember 2026 schriftlich angezeigt werden“. Das Modell rechnet das nicht; die Anzeige ist bis 31. 12. 2026 zu erstatten (Stand der Abfrage 23. 12. 2026).
 * **Die Strafe hängt an drei Kategorien (`strafe_kategorie`):** 14 000 Euro für lit a bis e, 3 000 Euro für lit h, 700 Euro für lit f und g.
 
-**Annahmen (Lesarten):** (1) „Anzahl der Standplätze“ und „Anzahl der Dauerstandplätze“ sind Stückzahlen; der Text nennt keine Fläche. (2) Die Verordnung nach § 2 Abs 6 ist eine Eingabe (Tatsache: ob und welcher Prozentsatz). (3) Monate: die drei Jahre werden als 36 Monate gerechnet, angebrochene Monate aufgerundet; eine genaue Monatsrechnung nach dem ABGB ist nicht geprüft. (4) Der Fristenlauf nach § 5 Abs 1 Satz 2 (Unterbrechung bei VwGH- und VfGH-Beschwerde) ist nicht modelliert; das Modell rechnet ohne Unterbrechung. (5) Die Strafkategorien sind Eingaben.
+**Annahmen (Lesarten):** (1) „Anzahl der Standplätze“ und „Anzahl der Dauerstandplätze“ sind Stückzahlen; der Text nennt keine Fläche. (2) Die Verordnung nach § 2 Abs 6 ist eine Eingabe (Tatsache: ob und welcher Prozentsatz). (3) Frist: drei Jahre als `Datum.plusJahre` (Klemmregel); eine genaue Monatsrechnung nach dem ABGB ist nicht geprüft. (4) Der Fristenlauf nach § 5 Abs 1 Satz 2 (Unterbrechung bei VwGH- und VfGH-Beschwerde) ist nicht modelliert; das Modell rechnet ohne Unterbrechung. (5) Die Strafkategorien sind Eingaben.
 
 ## Beispiel
 
 `beispiel_platz_vbg`: Ein Platz mit zehn Standplätzen, davon fünf Mobilheime (an der Kante), und vier Dauerstandplätze (unter der Kante von fünf) erfüllt beide Anteilsgrenzen. Ein Mobilheim von 60 m² mit 400 cm Höhe erfüllt die Größengrenzen; ein Mobilheim mit 61 m² nicht.
+
+## Geltungsbeginn
+
+Das Modell rechnet die Fassung vom 23. Dezember 2026. Die Änderung durch LGBl.Nr. 34/2026 gilt seit dem 11. Juli 2026; die Grenzen von 50 % und 60 m² gelten erst seit dann, davor 30 % und 50 m². Die Übergangsregel des § 24 Abs 2 (Anzeige bis 31. Dezember 2026) ist nicht gerechnet.
 
 ## Nicht modelliert
 
@@ -107,21 +113,15 @@ theorem mobilheim_groesse :
 
 /-! ## Gültigkeit der Bewilligung (§ 5 Abs 1) -/
 
-/-- § 5 Abs 1: die Bewilligung gilt, wenn das Vorhaben binnen 36 Monaten nach Rechtskraft verwirklicht ist; jede Verlängerung um drei Jahre (36 Monate) verlängert die Frist, ohne Obergrenze. Eingabe sind Monate, angebrochene Monate aufgerundet (Lesart). -/
-def gueltigMonate (verwirklichtNachMonaten verlaengerungen : Nat) : Bool :=
-  decide (verwirklichtNachMonaten ≤ 36 * (1 + verlaengerungen))
+/-- § 5 Abs 1: die Bewilligung gilt, wenn das Vorhaben bis zum gleichen Tag drei Jahre nach Rechtskraft verwirklicht ist (`Datum.plusJahre`, Klemmregel); jede Verlängerung um drei Jahre verlängert die Frist, ohne Obergrenze. Eine Verschiebung nach § 903 ABGB und die Unterbrechung bei VwGH- oder VfGH-Beschwerde sind nicht gerechnet (Lesart offen). -/
+def gueltigFrist (rechtskraft verwirklicht : AustrianLawLean.Grundlagen.Datum) (verlaengerungen : Nat) : Bool :=
+  AustrianLawLean.Grundlagen.Datum.le verwirklicht
+    (AustrianLawLean.Grundlagen.Datum.plusJahre rechtskraft (3 * (1 + verlaengerungen)))
 
 theorem gueltig_grenze :
-    gueltigMonate 36 0 = true ∧ gueltigMonate 37 0 = false ∧
-      gueltigMonate 72 1 = true ∧ gueltigMonate 73 1 = false := by
+    gueltigFrist ⟨2020, 1, 1⟩ ⟨2023, 1, 1⟩ 0 = true ∧ gueltigFrist ⟨2020, 1, 1⟩ ⟨2023, 1, 2⟩ 0 = false ∧
+      gueltigFrist ⟨2020, 1, 1⟩ ⟨2026, 1, 1⟩ 1 = true ∧ gueltigFrist ⟨2020, 1, 1⟩ ⟨2026, 1, 2⟩ 1 = false := by
   decide
-
-/-- Eine Verlängerung nimmt keine Bewilligung zurück, die noch gilt. -/
-theorem gueltig_verlaengert (m v : Nat) (h : gueltigMonate m v = true) :
-    gueltigMonate m (v + 1) = true := by
-  unfold gueltigMonate at *
-  simp at *
-  omega
 
 /-! ## Bestehende Campingplätze (§ 20 Abs 2) -/
 
@@ -153,10 +153,10 @@ theorem strafe_kategorie :
     strafeEuro .abE = 14000 ∧ strafeEuro .h = 3000 ∧ strafeEuro .fG = 700 := by
   decide
 
-/-- Beispiel: Ein Platz mit zehn Standplätzen, fünf davon Mobilheime (an der Kante), vier Dauerstandplätze (unter der Kante), Gültigkeit nach 36 Monaten ohne Verlängerung (an der Kante). -/
+/-- Beispiel: Ein Platz mit zehn Standplätzen, fünf davon Mobilheime (an der Kante), vier Dauerstandplätze (unter der Kante), Gültigkeit am Tag drei Jahre nach Rechtskraft ohne Verlängerung (an der Kante). -/
 theorem beispiel_platz_vbg :
     mobilheimAnteilOk 5 10 = true ∧ dauerAnteilOk 4 10 none = some true ∧
-      gueltigMonate 36 0 = true ∧ strafeEuro .h = 3000 ∧
+      gueltigFrist ⟨2020, 1, 1⟩ ⟨2023, 1, 1⟩ 0 = true ∧ strafeEuro .h = 3000 ∧
       mobilheimGroesseOk 60 400 false false = true ∧ mobilheimGroesseOk 61 400 false false = false := by
   decide
 

@@ -1,3 +1,5 @@
+import AustrianLawLean.Grundlagen.Datum
+
 /-!
 # Burgenländisches Camping- und Mobilheimplatzgesetz (BgldCampG): Erlöschen der Bewilligung, Abstand und Größe der Mobilheime, Strafrahmen (§ 8 Abs 3, § 23 Abs 2, § 24 Abs 1 und 3, § 29 Abs 1 und 2)
 
@@ -19,17 +21,21 @@ Zu § 8 Abs 3, § 23 Abs 2, § 24 und § 29 wurde keine Entscheidung gefunden. D
 
 ## Befunde
 
-* **Die Bewilligung erlischt nach 60 Monaten, wenn das Vorhaben nicht fertig ist (`erloeschen_grenze`):** Fertigstellung nach 60 Monaten ist noch rechtzeitig, nach 61 Monaten nicht mehr.
+* **Die Bewilligung erlischt nach fünf Jahren, wenn das Vorhaben nicht fertig ist (`erloeschen_grenze`):** Fertigstellung am Tag fünf Jahre nach Rechtskraft ist noch rechtzeitig, einen Tag später nicht.
 * **Der Abstand ist nach dem Wortlaut eine Alternative (`abstand_wortlaut`, `abstand_beide`):** „entweder … oder“ lässt es genügen, dass ein Mobilheim eine der beiden Entfernungen einhält. Bei 50 cm zur Grenze und 300 cm zum nächsten Mobilheim ist das nach dem Wortlaut zulässig, nach der Gegenlesart (‚beide‘) nicht. Das Modell gibt beide Lesarten an, eine wird nicht gewählt; die Frage ist offen.
 * **Die Höhe hat zwei Grenzen (`hoehe_grenze`):** Vier Meter über dem verglichenen Niveau und 70 cm für die Fußbodenoberkante. Beide Messungen in Zentimetern.
 * **Die überdachte Fläche (`ueberdacht_grenze`):** Höchstens 60 m², Gerätehütten höchstens 6 m². Die Dachvorsprünge bis 70 cm Tiefe sind herausgerechnet, tiefere voll (Eingabe).
 * **Die Strafe für Benützer ist niedriger (`strafe_grenze`):** Höchstens 2 200 Euro nach Abs 1, höchstens 730 Euro nach Abs 2 für den Benützer eines Mobilheimplatzes, der die dort genannten Vorschriften verletzt, darunter der Abstand des § 23 Abs 2.
 
-**Annahmen (Lesarten):** (1) Welche Lesart des § 23 Abs 2 gilt, ist offen; die Funktion nimmt die Lesart als Eingabe (`AbstandLesart`) ohne Vorgabe. (2) Die Fünf-Jahres-Frist des § 8 Abs 3 wird in Monaten gerechnet; angebrochene Monate werden aufgerundet (Lesart), so dass eine Fertigstellung nach 60 Monaten und 29 Tagen als 61 Monate gilt. (3) Die Höhe wird ab dem verglichenen Niveau gemessen, das die Eingabe ist. (4) Die Zuordnung der Verstöße zu § 29 Abs 1 (Inhaber, Verantwortlicher) und Abs 2 (Benützer) ist nicht vollständig gerechnet; die Strafhöhen sind Konstanten.
+**Annahmen (Lesarten):** (1) Welche Lesart des § 23 Abs 2 gilt, ist offen; die Funktion nimmt die Lesart als Eingabe (`AbstandLesart`) ohne Vorgabe. (2) Die Fünf-Jahres-Frist des § 8 Abs 3 ist `Datum.plusJahre` (Klemmregel); eine Verschiebung nach § 903 ABGB ist nicht gerechnet (Lesart offen). (3) Die Höhe wird ab dem verglichenen Niveau gemessen, das die Eingabe ist. (4) Die Zuordnung der Verstöße zu § 29 Abs 1 (Inhaber, Verantwortlicher) und Abs 2 (Benützer) ist nicht vollständig gerechnet; die Strafhöhen sind Konstanten.
 
 ## Beispiel
 
 `beispiel_mobilheim_bgld`: Ein Mobilheim, 280 cm hoch, mit 60 cm Fußbodenoberkante, 60 m² überdachter Fläche und einer Gerätehütte von 6 m² erfüllt die Höhen- und Flächengrenzen an der Kante. Ein Abstand von 100 cm zur Grenze (Wortlaut) ist zulässig, nach der Gegenlesart ebenso, wenn der nächste Mobilheim mindestens 200 cm entfernt ist.
+
+## Geltungsbeginn
+
+Das Modell rechnet die Fassung bis 31. Dezember 2026 und die Kernsätze der Fassung ab 1. Januar 2027. Die Übergangsregel des § 31 Abs 2 (bereits aufgestellte Mobilheime, Brandschutz) ist nicht gerechnet; für Sachverhalte davor sagt das Modell nichts.
 
 ## Nicht modelliert
 
@@ -44,12 +50,13 @@ namespace AustrianLawLean.BgldCampG.Bewilligung
 
 /-! ## Erlöschen der Bewilligung (§ 8 Abs 3) -/
 
-/-- § 8 Abs 3: die Bewilligung erlischt, wenn das Vorhaben nicht innerhalb von fünf Jahren (60 Monate) nach Rechtskraft fertiggestellt ist. Eingabe: Monate bis zur Fertigstellung, angebrochene Monate aufgerundet. -/
-def erloeschtNicht (fertigMonate : Nat) : Bool :=
-  decide (fertigMonate ≤ 60)
+/-- § 8 Abs 3: die Bewilligung erlischt, wenn das Vorhaben nicht innerhalb von fünf Jahren nach Rechtskraft fertiggestellt ist. Frist: der gleiche Tag fünf Jahre später (`Datum.plusJahre`, Klemmregel für den Monatsletzten). Eine Verschiebung nach § 903 ABGB ist nicht gerechnet (Lesart offen). -/
+def erloeschtNicht (rechtskraft fertigstellung : AustrianLawLean.Grundlagen.Datum) : Bool :=
+  AustrianLawLean.Grundlagen.Datum.le fertigstellung
+    (AustrianLawLean.Grundlagen.Datum.plusJahre rechtskraft 5)
 
 theorem erloeschen_grenze :
-    erloeschtNicht 60 = true ∧ erloeschtNicht 61 = false := by
+    erloeschtNicht ⟨2022, 3, 1⟩ ⟨2027, 3, 1⟩ = true ∧ erloeschtNicht ⟨2022, 3, 1⟩ ⟨2027, 3, 2⟩ = false := by
   decide
 
 /-! ## Abstand zwischen Mobilheimen (§ 23 Abs 2) -/

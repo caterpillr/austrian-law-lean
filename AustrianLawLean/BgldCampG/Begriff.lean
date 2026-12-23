@@ -23,6 +23,10 @@ VwGH 92/06/0180 vom 9. Juni 1994 (Burgenland, Rechtssatz): zur Adressatin eines 
 
 **Annahmen (Lesarten):** (1) „mehr als einer Woche“ wird als mehr als 7 Tage gerechnet. (2) „wenigstens zehn Personen“ ist eine Zahl an Personen, die der Platz für Zelte oder Wohnwagen aufnimmt, nicht die tatsächliche Belegung. (3) „Standplätze“ sind in der Fassung ab 2027 nicht definiert; das Modell nimmt ihre Zahl als Eingabe. (4) Fremdenverkehr und Zweck (Zelte oder Wohnwagen) sind nicht geprüft und gelten als gegeben.
 
+## Geltungsbeginn
+
+Das Modell rechnet die Fassung bis 31. Dezember 2026 und die Fassung ab 1. Januar 2027 (LGBl. Nr. 91/2026) nebeneinander. Welche Fassung für ein Verfahren gilt, ist nicht gerechnet (Übergangsregeln § 31 und § 32 Abs 5 nicht gelesen im Detail).
+
 ## Nicht modelliert
 
 Die übrigen Begriffe der neuen Fassung (Wohnmobilstellplatz, Abs 3; Mikrocampingplatz, Abs 4) und die Verweise auf das KFG 1967 in der Fassung BGBl. I Nr. 79/2026 sind nicht gerechnet. Die Übergangsregeln (§ 31, Fassung bis 2026; § 32 Abs 5 der Fassung 2027) bestimmen, welche Fassung auf bereits bestehende Plätze anzuwenden ist; sie sind nicht gerechnet. Nach § 31 Abs 1 gelten rechtmäßig bestehende Campingplätze als bewilligt. Zeltlager von Jugendorganisationen und die anderen Ausnahmen nach § 18 Abs 1 gelten nicht als Campingplatz; sie sind nicht gerechnet, so dass das Modell für solche Zeltlager zu weit geht. Die Wirkung der Änderung für bestehende Bewilligungen ist deshalb offen.

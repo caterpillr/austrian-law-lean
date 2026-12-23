@@ -27,6 +27,10 @@ Die Suche „Mobilheim“ im VwGH-Rechtssatzbestand (Abfrage vom 23. 12. 2026, 1
 
 **Annahmen (Lesarten):** (1) „Unterbrechungen … bis zu zwei Wochen“ heißt: eine einzelne Unterbrechung von höchstens 14 Tagen wird nicht gezählt; das Modell rechnet mit Tagen und nimmt die Summe der gezählten Tage als Eingabe. (2) Die Zählweise „nicht länger als sechs Wochen“ rechnet 6 × 7 = 42 Tage; die Wortlautfrage, ob ein Teil eines Tages zählt, ist nicht entschieden. (3) Das Modell kennt den Begriff nur über Tage, nicht über Nächte. (4) Die Gegenlesart ist offen und nicht entschieden: Fällt die Unterbrechung nicht heraus, sondern läuft der Aufenthalt durch (Abwesenheitstage zählen mit), so sind 50 Tage mit einer Pause von 14 Tagen nicht wechselnd. Die Quellen entscheiden das nicht; das Beispiel setzt die Lesart mit Abzug voraus.
 
+## Geltungsbeginn
+
+Das Modell rechnet die Fassung vom 23. Dezember 2026 (zuletzt geändert durch LGBl. Nr. 76/2024). Das Gesetz ist am 1. Juni 2001 in Kraft getreten (§ 18 Abs 1). Das Übergangsrecht des § 17 ist nicht gerechnet; für Sachverhalte vor dem Inkrafttreten einer Fassung sagt das Modell nichts.
+
 ## Nicht modelliert
 
 Die Begriffe „Campingplätze“ (lit b, siehe VwGH Ra 2025/06/0226), „Standplätze“ (lit c), „Kurzzeitstandplätze“ (lit d), „wesentliche Änderung“ (lit e) und „Wohnmobile“ (lit h) sowie „Kampieren“ (lit a) sind in diesem Modul nicht als Definition gerechnet. Das Gesetz kennt keine Mindestgröße und keine Mindestgästezahl für Campingplätze (lit b, § 1 Abs 1), anders als Kärnten und Vorarlberg. Die Merkmale „freistehend“, „im Rahmen des Tourismus“ und die Bauweise des § 2 lit g sind nicht geprüft. Die Ausnahmen des § 1 Abs 2 (Aufenthalt aus Anlass, Biwakieren, Einsätze) und der Verordnungsweg nach § 3 Abs 6 sind nicht modelliert.
