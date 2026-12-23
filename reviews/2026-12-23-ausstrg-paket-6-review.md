@@ -134,3 +134,142 @@ Klasse 1: 6 (Befunde 1 bis 6). Klasse 2: 10 (7 bis 16). Klasse 3: 1 (17). Klasse
 20. § 162: falscher `@key`.
 21. Frage ‚kleiner Nachlass‘ für Laien unbrauchbar.
 22. § 153: doppelte Zuordnung, Stütze der Unterbleibens-Voraussetzung fehlt.
+
+## Erledigung
+
+Stand 23. Dezember 2026. Jeden Befund am Normtext und, wo er sich auf Rechtsprechung oder Materialien stützt, an diesen geprüft. Inoffiziell, keine Rechtsauskunft.
+
+### Je Befund
+
+| Nr. | Erledigung |
+|---|---|
+| 1 | Geändert. Eintragung erforderlich: die Abhandlung unterbleibt nicht. Gelesen: ErläutRV 688 zu § 153 (Änderungen nur beim Glied für Rechtsübergang von Gesetzes wegen und beim Betrag) und OGH 2 Ob 83/19y (»000 EUR nicht übersteigen, keine Eintragungen in die öffentlichen Bücher erforderlich sind«). Die Gegenlesart steht im Modulkopf als verworfen mit Begründung; Aufrufer und Sätze nachgezogen. |
+| 2 | Geändert. Z 3 und Z 5 nach dem Wortlaut der §§ 46, 47 IO, Feld `sicherungsfonds` heißt `beendigungsansprueche`. |
+| 3 | Geändert. Jede Bedenkzeit braucht erhebliche Gründe; der Parameter `verlaengert` ist weg. |
+| 4 | Geändert. § 162 gilt in allen Instanzen; `Vertretung` kennt das Erbrechtsverfahren und gibt dieselbe Antwort. Bisherige Ergebnisse in `Vertretung` ändern sich nicht (neuer Konstruktor), daher keine Zeile in CORRECTIONS.md. |
+| 5 | Geändert. Beispiel § 14 WEG gestrichen; „so hat das Gericht“, „nach der Aktenlage bescheinigt“. |
+| 6 | Geändert. Art 59 Abs 3 EuErbVO betrifft die in der öffentlichen Urkunde beurkundeten Rechtsgeschäfte und Rechtsverhältnisse. |
+| 7 | Geändert. Inländische Gerichtsbarkeit ist Eingabe (OGH 2 Nc 27/15s, RS0130664: »kein Anlass für ein Tätigwerden der österreichischen Gerichte«). |
+| 8 | Geändert. Nach Fristende `nein`; an das Gericht bei schriftlicher Abhandlungspflege rechtzeitig (§ 3 Abs 1 GKoärG). |
+| 9 | Geändert. Nichtzuziehung Schutzberechtigter ist `offen`, die Verständigung folgt aus Satz 2. |
+| 10 | Geändert. Beginn und Ende als Datum, Jahresgrenze nach dem Kalender. Ob die erste Frist mitzählt, sagt der Text nicht eindeutig: Lesart nein, mit Gegenlesart; wo die Antworten auseinandergehen, `offen`. |
+| 11 | Geändert. § 156 Abs 1 Satz 1, § 161 Abs 1 Satz 1 (Abweisung), § 163 Abs 2 Satz 1, § 146 Abs 1 Satz 2 werden gerechnet. Bei der Durchsicht aller Marken des Pakets zusätzlich `@key` p145/abs1/satz1 entfernt (nicht modelliert), ebenso p147/abs2 (nicht modelliert). |
+| 12 | Geändert: außerhalb des Vorbringens `nichtGeregelt`. |
+| 13 | Geändert: ohne Bezug zum öffentlichen Dienst `nichtGeregelt`. |
+| 14 | Geändert: `nichtGeregelt`. |
+| 15 | Geändert: ohne Hinweis `offen` beziehungsweise als Lesart benannt. |
+| 16 | Geändert. `verteile` hat den Tag der Anhängigkeit (vor dem 1. 7. 2018 keine Antwort); `geheimnisWahren` antwortet vor 2005 nicht; der Vorbehalt zu § 205 steht je Modul im Kopf (nicht in jeder Funktion gerechnet). |
+| 17 | Geändert, mit einer Ausnahme: `verfuegungZuUnterlassen` bleibt, weil § 147 Abs 3 als einzige Voraussetzung die dritte Person nennt. `zeugenBefragen`, `kostenSicherung`, die Listenlängen sind ersetzt oder entfernt. |
+| 18 | Geändert. |
+| 19 | Geändert: Spannung gestrichen (6 Ob 3/09y verweist selbst auf § 164). |
+| 20 | Geändert: falscher `@key` entfernt. |
+| 21 | Geändert: Antwort neu, mit Grenze ohne Abzug der Schulden, Ausnahme Grundstück, Ermächtigung nach § 153 Abs 2 und Annahmen. |
+| 22 | Geändert: doppelte Zuordnung entfernt, Stütze (ErläutRV 688 zu § 798 ABGB) genannt. |
+
+### Je Funktion
+
+Gelesen gegen den heutigen Wortlaut, verwiesene Bestimmungen (§§ 46, 47 IO, § 3 GKoärG, Art 59 EuErbVO, § 5 AußStrG) gegen deren Text. ‚passt‘ heißt: Parameter, Alternativen, Ausnahmen, Rechtsfolge, Stellenschlüssel und Doc-Text stimmen.
+
+| Funktion | Stelle | tragende Worte | Ergebnis |
+|---|---|---|---|
+| `ausnahmeLage` | § 143 Abs 2 | „ausschließlich im Ausland oder besteht für bewegliches Vermögen im Inland die Abhandlungszuständigkeit“ | passt |
+| `einleitung` | § 143 Abs 1, 2 | „sobald ein Todesfall durch eine öffentliche Urkunde oder sonst auf unzweifelhafte Weise bekannt wird“; „nur auf Antrag einer Partei einzuleiten, die ihre Erbenstellung bescheinigt“ | geändert (Gerichtsbarkeit) |
+| `einstellung143` | § 143 Abs 2 Satz 2 | „keine Erbberechtigung zukommt und ist das Verfahren nicht auf Grund anderer Anträge fortzusetzen“ | passt |
+| `richtigeStelle` | § 144 Abs 1, 2 | „außer bei schriftlicher Abhandlungspflege (§ 3 GKoärG) - an den Gerichtskommissär zu richten“; „sind an das Gericht zu richten“ | geändert |
+| `rechtzeitig144` | § 144 Abs 1, 2 | „gelten sie auch dann als rechtzeitig, wenn sie innerhalb der Frist an das Gericht statt an den Gerichtskommissär gerichtet worden sind“ | geändert |
+| `aktVorlegen` | § 144 Abs 3 | „wenn es dies verlangt oder eine Entscheidung des Gerichtes erforderlich ist“ | passt |
+| `alleAngaben` | § 145 Abs 2 Z 1–6 | „Die Todesfallaufnahme hat zu umfassen“ | passt |
+| `fehlendeAngaben` | § 145 Abs 2 Z 1–6 | „Die Todesfallaufnahme hat zu umfassen“ | passt |
+| `zuErheben` | § 145 Abs 1 Satz 2 | „für die Verlassenschaftsabhandlung und allfällige pflegschaftsgerichtliche Maßnahmen erforderlich sind“ | geändert (Doc, Marke) |
+| `ermittlungsweg` | § 145a Abs 1 | „auf einfache Weise und ohne weitwendige Erhebungen, tunlichst ohne Beiziehung eines Sachverständigen“ | passt |
+| `registerabfrageErledigt` | § 145a Abs 2 | „eine Abfrage des Österreichischen Zentralen Testamentsregisters und des Testamentsregisters der österreichischen Rechtsanwälte durchzuführen und das Ergebnis zu dokumentieren“ | passt |
+| `beendigungRegistrieren` | § 145a Abs 3 | „sei es als Vertretener oder Vertreter“ | passt |
+| `oeffnenBefugt` | § 146 Abs 1 | „zum Zweck der Erhebungen“; „zwei volljährige Personen“ | geändert |
+| `hilfeleistungPflicht` | § 146 Abs 1 Satz 2 | „diese sind zur Hilfeleistung verpflichtet“ | geändert (neu) |
+| `sicherzustellen` | § 146 Abs 2 | „die sich auf die Tätigkeit des Verstorbenen im öffentlichen Dienst beziehen“ | geändert |
+| `todMelden` | § 146 Abs 3 | „wenn diese nicht schon offenkundig Kenntnis davon hat“ | passt |
+| `geheimnisWahren` | § 146 Abs 4 | „einer gesetzlichen Geheimhaltungspflicht“ | geändert (vor 2005 keine Antwort) |
+| `sicherung147` | § 147 Abs 1 | „Gefahr, dass Vermögensbestandteile der Verlassenschaftsabhandlung entzogen werden, oder“ … „zur Verwahrung nicht fähig oder doch nicht bereit“ | passt |
+| `verfuegungZuUnterlassen` | § 147 Abs 3 | „Dritte Personen“ … „jede Verfügung über sie zu unterlassen“ | passt (bewusst schlicht) |
+| `sicherungBeiAuslaendischerZustaendigkeit` | § 147 Abs 4 | „die Abs. 1 und 2 sowie § 146 Abs. 1 entsprechend anzuwenden“ | passt |
+| `freigabeHoechstens` | § 148 Abs 1 | „die zur Berichtigung der Kosten eines einfachen Begräbnisses erforderlichen Beträge“ | passt |
+| `freigabeInBetracht` | § 148 Abs 1 | „kann“ … „ausfolgen oder freigeben“ (Nachrang nach 8 Ob 55/14t) | passt |
+| `rechtDrittenAusuebbar` | § 148 Abs 2 | „unbestritten oder durch unbedenkliche Urkunden erwiesen“ | passt |
+| `sperreFreigeben` | § 149 | „kann der Gerichtskommissär die Freigabe (§ 148) erklären“ | geändert |
+| `genehmigungDesGerichtsNoetig` | § 149 | „bedarf keiner Genehmigung des Gerichtes“ | passt |
+| `ausfolgung150` | § 150 | „auf Antrag einer Person, die auf Grund einer Erklärung der Heimatbehörde“ … „wenn eine Abhandlung unterbleibt“ | passt |
+| `uebermittlungspflicht` | § 151 | „unverzüglich dem Gerichtskommissär zu übermitteln, selbst wenn“ | passt |
+| `protokollVollstaendig` | § 152 Abs 1 | „alle für die Beurteilung der Echtheit und Gültigkeit allenfalls bedeutenden Umstände“ | passt |
+| `abschriftZuzustellen` | § 152 Abs 2 Satz 3 | „Den Parteien und jenen, die nach der Aktenlage auf Grund des Gesetzes zur Erbfolge berufen wären“ | passt |
+| `abschriftZumAkt` | § 152 Abs 2 Satz 1, 2 | „Eine beglaubigte Abschrift“; „Der Tag der Aufnahme in den Akt ist auf der Abschrift zu vermerken“ | passt |
+| `urschriftVerwahren` | § 152 Abs 3 | „soweit sich aus § 111 Abs. 2 NO nichts anderes ergibt“ | passt |
+| `muendlicheErklaerungErledigt` | § 152 Abs 4 | „über den Inhalt der Erklärung und über die Umstände, von denen ihre Gültigkeit abhängt, zu befragen und dies im Übernahmeprotokoll anzuführen“ | geändert |
+| `wertgrenze, wertgrenzeBis2015` | § 153 Abs 1 | „nicht den Wert von 5 000 Euro“ (bis 2015: 4 000 Euro) | passt |
+| `unterbleiben153` | § 153 Abs 1 Satz 1 | „und sind keine Eintragungen in die öffentlichen Bücher erforderlich“; „wenn kein Antrag auf Fortsetzung“ | geändert |
+| `ermaechtigung153` | § 153 Abs 2 | „so hat das Gericht auf Antrag“; „nach der Aktenlage bescheinigt“ | geändert (Doc) |
+| `ueberschuldet` | § 154 Abs 1 | „einer überschuldeten Verlassenschaft“ | passt |
+| `ueberlassung154` | § 154 Abs 1 | „auf Antrag“; „wenn nicht schon eine unbedingte Erbantrittserklärung oder ein Antrag auf Überlassung als erblos vorliegt und kein Verlassenschaftsinsolvenzverfahren eröffnet wurde“ | passt |
+| `erbantrittNachUeberlassung` | § 154 (RS0135437) | »nur bei Fortsetzung des Verfahrens aufgrund des Bekanntwerdens weiterer Vermögenswerte« | passt |
+| `Massekosten.rangfolge, nacheinander` | § 154 Abs 2 Z 1 | „in sinngemäßer Anwendung der §§ 46 und 47 IO“ | geändert (Doc der Felder) |
+| `verteileNeu, verteile` | § 154 Abs 2 | „soweit ihm beschlussmäßig Beträge zuerkannt wurden“; „im Verhältnis der Höhe ihrer unbestrittenen oder durch unbedenkliche Urkunden bescheinigten Forderungen“ | geändert (Datum) |
+| `fassungAbVertreter154` | § 207m Abs 1 | Fassung ab 1. 7. 2018 (‚Anhängigkeit nach dem 30. Juni 2018‘) | geändert (neu) |
+| `Verteilung.gesamt` | § 154 Abs 2 | Rechenhilfe | passt |
+| `verstaendigung155` | § 155 Abs 1, 2 | „Übersteigt der Wert der Aktiven voraussichtlich 5 000 Euro“; „25 000 Euro“; „soweit deren Aufenthalt bekannt ist“ | passt |
+| `beschlussVollstaendig` | § 155 Abs 3 | „die Gegenstände, die übergeben werden“; „allenfalls zur bücherlichen Durchführung erforderliche sonstige Angaben“ | passt |
+| `kuratorEntscheidung156` | § 156 Abs 1 Satz 1 | „in den Fällen des § 5 Abs. 2 Z 1 lit. a und Z 2 lit. a sowie für die Verlassenschaft von Amts wegen oder auf Antrag zu entscheiden“ | geändert (neu) |
+| `kurator156` | § 156 Abs 1 Satz 2 | „Aufenthalt bekannter Erben oder Pflichtteilsberechtigter unbekannt“ | geändert |
+| `benanntePersonBestellen` | § 156 Abs 2 | „so ist diese tunlichst zum Verlassenschaftskurator zu bestellen“ | passt |
+| `vertreterDurchPflegschaftsgericht` | § 156 Abs 3 | „ein Minderjähriger oder eine sonst schutzberechtigte Person“ | passt |
+| `aufforderungWirksam` | § 157 Abs 1 | „nachweislich aufzufordern“; „soweit diese Personen nicht von einem Rechtsanwalt oder Notar vertreten sind“ | geändert |
+| `fristZulaessig` | § 157 Abs 2 Satz 1 | „eine angemessene Frist von mindestens vier Wochen“ | passt |
+| `innerhalbJahr, bedenkzeitZulaessig` | § 157 Abs 2 Satz 2 | „Aus erheblichen Gründen“; „insgesamt ein Jahr nicht überschreiten darf“ | geändert |
+| `saeumnis157` | § 157 Abs 3 | „solange sie die Erklärung nicht nachholt“; „so ist das Pflegschaftsgericht zu verständigen“ | geändert |
+| `kuratorNachFristablauf` | § 157 Abs 4 | „Wird keine Erbantrittserklärung abgegeben“; „sofern dies nicht schon geschehen ist“ | passt |
+| `bekanntmachung158` | § 158 Abs 1 | „Sind keine Erben bekannt oder bestehen nach der Aktenlage Anhaltspunkte“ | passt |
+| `fristEnde158` | § 158 Abs 1 | „binnen sechs Monaten“ | passt |
+| `nachFristUebergebbar` | § 158 Abs 2 | „so kann“; „Auf diese Rechtsfolge ist in der Bekanntmachung hinzuweisen“ | geändert |
+| `erklaerungVollstaendig` | § 159 | „Ist dies im Zeitpunkt der Abgabe der Erklärung möglich, so ist auch die Erbquote anzugeben“; „eigenhändig zu unterschreiben“ | passt |
+| `widerspruch160` | § 160 | „darauf hinzuwirken, dass das Erbrecht zwischen den Parteien anerkannt wird; gelingt dies nicht“ | passt |
+| `verfahren160a` | § 160a | „nach Art. 59 Abs. 3 EuErbVO sowie über Einwände gegen den Erbrechtstitel, wenn das Erbstatut fremdes Recht ist“ | geändert (Doc) |
+| `feststellbar161` | § 161 Abs 1 Satz 1 | „im Rahmen des Vorbringens der Parteien und ihrer Beweisanbote“ | geändert |
+| `erklaerungAbweisen` | § 161 Abs 1 Satz 1 | „die übrigen Erbantrittserklärungen abzuweisen“ | geändert (neu) |
+| `beweislast` | § 161 (Rechtsprechung) | keine Gesetzesworte; Zuordnung aus der im Modulkopf genannten Judikatur, ohne Stellenschlüssel | passt (Marke entfernt) |
+| `massnahmeFortsetzen` | § 161 Abs 2 | „die von der Feststellung des Erbrechts unabhängig sind“ | geändert |
+| `anerkenntnisWiderrufbar` | § 164 (Rechtsprechung) | keine Gesetzesworte; Judikatur im Modulkopf | passt (Marke entfernt) |
+| `vertretungsgrenze` | § 162, Art 16 Abs 5 BGBl. I Nr. 52/2009 | ‚4 000 Euro bei Anträgen bis 30. Juni 2009, danach 5 000‘ | passt |
+| `anwaltspflicht162` | § 162 Satz 2 | „übersteigt der Wert der Aktiven der Verlassenschaft voraussichtlich 5 000 Euro“ | passt (falsche Marke entfernt) |
+| `handelnKann162` | § 162 Satz 2 | „können sich nur durch einen Rechtsanwalt vertreten lassen“ | geändert |
+| `muendlicheVerhandlungNoetig` | § 162 Satz 1 | „ist mündlich zu verhandeln“ | geändert (Lesart für Rechtsmittel) |
+| `nachtraeglicheVertretungspflichtMitteilen` | § 162 Satz 3 | „zur Bevollmächtigung eines Vertreters eine Frist zu setzen“ | passt |
+| `gerichtskommissaerVerstaendigen` | § 163 Abs 1 | „vor dem Gericht Ruhen“; „andere Fälle der §§ 25 bis 29“ | geändert |
+| `aufforderung163` | § 163 Abs 2 Satz 1 | „nach Ablauf der Ruhensfrist nicht fort“ | geändert (neu) |
+| `saeumnis163` | § 163 Abs 2 Satz 2, 3 | „ohne Berücksichtigung seiner Erbantrittserklärung fortzusetzen“; „im Aufforderungsbeschluss hinzuweisen“ | geändert |
+| `spaeteErklaerung` | § 164 | „erst nach Feststellung des Erbrechts, aber bevor das Gericht an den Beschluss über die Einantwortung gebunden ist“ | passt |
+
+### Offen
+
+* Lesarten, nicht durch Rechtsprechung entschieden: Eintragungsbedingung für alle Fälle des § 153 Abs 1; Ermächtigung setzt Unterbleiben voraus; Jahresfrist des § 157 Abs 2 ohne die erste Frist; Folge eines fehlenden Hinweises.
+* § 205 wird nicht in jeder Funktion gerechnet, der Vorbehalt steht je Modul.
+* Literatur nicht gelesen; VwGH und VfGH zu diesen Fragen nicht neu abgefragt.
+
+### Mutation
+
+`tools/mutiere.py`, `-j 1`, nach den Korrekturen (`Vertretung` nur `nurRechtsanwalt` und `vertreterBefugt6`):
+
+| Modul | gültig | getötet | überlebt |
+|---|---|---|---|
+| `Todesfallverfahren` | 86 | 85 | 1 |
+| `Nachlasssicherung` | 62 | 60 | 2 |
+| `AbhandlungUnterbleiben` | 38 | 34 | 4 |
+| `ZahlungsStatt` | 62 | 59 | 3 |
+| `Erbantrittsverfahren` | 75 | 73 | 2 |
+| `Erbrechtsfeststellung` | 56 | 56 | 0 |
+| `Verlassenschaftsverfahren` | 21 | 20 | 1 |
+| `Vertretung` (zwei Definitionen) | 7 | 7 | 0 |
+
+Alle 13 Überlebenden sind gleichwertig:
+
+* 5 mal vertauschte Argumente von `Wertung.oder` oder `Wertung.und` (`zuErheben`, `sicherung147`, `sicherungBeiAuslaendischerZustaendigkeit`, `ermaechtigung153`, `bedenkzeitZulaessig`).
+* 7 mal ein anderer Paragraf oder Absatz in `Geltung.stand`/`nurGeltend` mit demselben Stichtag (`unterbleiben153`, `ermaechtigung153`, `ueberlassung154`, `verstaendigung155`, `vertreterDurchPflegschaftsgericht`).
+* 1 mal `eintragungNoetig` und `fortsetzungsantrag` vertauscht in `ausgang`: `unterbleiben153` behandelt beide gleich.
+`Geltung` ist durch die Korrekturen nicht geändert und nicht neu mutiert.

@@ -9,7 +9,7 @@ import AustrianLawLean.ABGB.TestamentVermaechtnis
 
 Voraussetzungen, Verteilung in drei Rängen und Verständigung der Gläubiger bei Überschuldung.
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 154 (`NOR40214097`), § 155 (`NOR40173155`). Gilt ab: § 154 Abs 1 für Todesfälle ab 17. August 2015 (österreichisches Erbrecht), § 154 Abs 2 seit 23. Mai 2019; davor wurde der Vertreter nur im Wortlaut anders bezeichnet. § 155 für Verfahren, die nach dem 31. Dezember 2016 anhängig wurden, davor mit 4 000 und 20 000 Euro.
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 154 (`NOR40214097`), § 155 (`NOR40173155`). Gilt ab: § 154 Abs 1 für Todesfälle ab 17. August 2015 (österreichisches Erbrecht), § 154 Abs 2 in der Fassung seit dem 1. Juli 2018 (`verteile`; vom 1. Juli 2018 bis 22. Mai 2019 nannte Z 2 den gerichtlichen Erwachsenenvertreter); bis 30. Juni 2018 lautete Z 2 auf den Sachwalter und die Beträge für das letzte Jahr, was nicht modelliert ist. § 155 für Verfahren, die nach dem 31. Dezember 2016 anhängig wurden, davor mit 4 000 und 20 000 Euro.
 
 Vorfassungen, mit denen verglichen wurde: § 154 (`NOR40046782`), § 154 (`NOR40118870`), § 154 (`NOR40120170`), § 154 (`NOR40173154`), § 154 (`NOR40192643`), § 155 (`NOR40046783`).
 
@@ -51,13 +51,15 @@ Nicht übernommen: die übrigen Treffer zu § 154 betreffen den früheren § 73 
 
 ## Annahmen
 
+* § 205 AußStrG (`AussStrG.Geltung.anwendbar205`) prüfen die Funktionen nicht; die Datumsgrenzen setzen voraus, dass er erfüllt ist.
+* Zwischen dem 1. Juli 2018 und dem 22. Mai 2019 nannte Z 2 den gerichtlichen Erwachsenenvertreter; in diesem Zeitraum ist als Betrag des Vertreters nur dessen Betrag einzugeben.
 * Die Beträge der Massekosten, die zuerkannten Beträge des Vertreters und die Forderungen samt Beleg sind Eingaben.
 * Bei Z 3 wird abgerundet; der Rest bleibt unverteilt (Annahme).
 * Überschuldung heißt: die Schulden übersteigen die Aktiven.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20003047/p154/abs2/z1: die Rangordnung innerhalb der IO-Gruppen.
+* Die Aufteilung innerhalb einer Gruppe des § 47 Abs 2 IO auf mehrere Gläubiger (verhältnismäßige Befriedigung).
 * Die Anfechtung, der Eigentumserwerb und der Vollzug der Überlassung.
 * Das Verfahren der Aufforderung nach § 174 (Gläubigerkonvokation).
 
@@ -96,22 +98,22 @@ def erbantrittNachUeberlassung (verfahrenFortgesetztWegenWeiteremVermoegen : Boo
 
 /-- Die Gruppen des § 47 Abs 2 IO (Masseforderungen bei Massearmut): zuerst Z 1, dann Z 2 … Z 6. -/
 structure Massekosten where
-  /-- Z 1: Barauslagen des Verwalters. -/
+  /-- Z 1: die unter § 46 Z 1 fallenden, vom Verwalter vorschussweise bestrittenen Barauslagen. -/
   auslagen : Nat
-  /-- Z 2: übrige Kosten des Verfahrens. -/
+  /-- Z 2: die übrigen Kosten des Verfahrens nach § 46 Z 1. -/
   uebrigeKosten : Nat
-  /-- Z 3: vom Verwalter vorgeschossene Beträge. -/
+  /-- Z 3: der von Dritten erlegte Kostenvorschuss, soweit er zur Deckung der Verfahrenskosten benötigt wurde. -/
   vorschuesse : Nat
-  /-- Z 4: Forderungen der Arbeitnehmer. -/
+  /-- Z 4: Forderungen der Arbeitnehmer auf laufendes Entgelt, soweit sie nicht nach dem IESG gesichert sind. -/
   arbeitnehmer : Nat
-  /-- Z 5: Rückforderungen aus Vorschüssen nach dem Insolvenzrechtsänderungsgesetz. -/
-  sicherungsfonds : Nat
-  /-- Z 6: alle übrigen Masseforderungen (§ 46 IO, etwa Kosten eines einfachen Begräbnisses). -/
+  /-- Z 5: Beendigungsansprüche der Arbeitnehmer, soweit sie nicht nach dem IESG gesichert sind. -/
+  beendigungsansprueche : Nat
+  /-- Z 6: die übrigen Masseforderungen (§ 46 IO, etwa die Kosten einer einfachen Bestattung). -/
   uebrige : Nat
   deriving DecidableEq, Repr
 
 /-- Die Beträge in der Rangfolge. -/
-def Massekosten.rangfolge (m : Massekosten) : List Nat := [m.auslagen, m.uebrigeKosten, m.vorschuesse, m.arbeitnehmer, m.sicherungsfonds, m.uebrige]
+def Massekosten.rangfolge (m : Massekosten) : List Nat := [m.auslagen, m.uebrigeKosten, m.vorschuesse, m.arbeitnehmer, m.beendigungsansprueche, m.uebrige]
 
 /-- Bezahlt die Beträge der Reihe nach aus `masse`; reicht es in einer Gruppe nicht, erhält sie den Rest. Ergebnis: Zahlungen je Gruppe und was übrig bleibt. -/
 def nacheinander : Nat → List Nat → List Nat × Nat
@@ -137,14 +139,11 @@ structure Verteilung where
   glaeubiger : List Nat
   deriving DecidableEq, Repr
 
-/-- **§ 154 Abs 2:** Die Aktiven werden in drei Rängen verteilt: Z 1 die in §§ 46 und 47 IO bezeichneten Forderungen in der dort bestimmten Rangordnung, Z 2 der gesetzliche Vertreter des Verstorbenen mit den ihm beschlussmäßig
-    zuerkannten Beträgen, Z 3 alle anderen Gläubiger nach dem Verhältnis, soweit die Forderungen unbestritten oder bescheinigt sind. Gerundet wird bei Z 3 nach unten
-    (Annahme), sodass nie mehr als die Masse verteilt wird.
-    * @key 20003047/p154/abs2/satz1
-    * @key 20003047/p154/abs2/z1
-    * @key 20003047/p154/abs2/z2
-    * @key 20003047/p154/abs2/z3 -/
-def verteile (masse : Nat) (kosten : Massekosten) (vertreter : Nat) (forderungen : List Forderung) : Verteilung :=
+/-- Ab wann Z 2 die beschlussmäßig zuerkannten Beträge nennt (§ 207m Abs 1). -/
+def fassungAbVertreter154 : Datum := ⟨2018, 7, 1⟩
+
+/-- Die Rechnung des § 154 Abs 2 in der Fassung seit dem 1. Juli 2018. -/
+def verteileNeu (masse : Nat) (kosten : Massekosten) (vertreter : Nat) (forderungen : List Forderung) : Verteilung :=
   let r := nacheinander masse kosten.rangfolge
   let v := min r.2 vertreter
   let rest := r.2 - v
@@ -153,6 +152,17 @@ def verteile (masse : Nat) (kosten : Massekosten) (vertreter : Nat) (forderungen
   { massekosten := r.1
     vertreter := v
     glaeubiger := if summe ≤ rest then belegt else ABGB.TestamentVermaechtnis.anteile rest summe belegt }
+
+/-- **§ 154 Abs 2:** Die Aktiven werden in drei Rängen verteilt: Z 1 die in §§ 46 und 47 IO bezeichneten Forderungen in der dort bestimmten Rangordnung, Z 2 der gesetzliche Vertreter des Verstorbenen mit den ihm beschlussmäßig
+    zuerkannten Beträgen, Z 3 alle anderen Gläubiger nach dem Verhältnis, soweit die Forderungen unbestritten oder bescheinigt sind. Gerundet wird bei Z 3 nach unten
+    (Annahme), sodass nie mehr als die Masse verteilt wird. `anhaengig`: Tag, an dem das Verfahren anhängig wurde. Ohne Ergebnis vor dem 1. Juli 2018 (§ 207m Abs 1; davor lautete Z 2 auf den Sachwalter und die
+    Beträge für das letzte Jahr, nicht modelliert).
+    * @key 20003047/p154/abs2/satz1
+    * @key 20003047/p154/abs2/z1
+    * @key 20003047/p154/abs2/z2
+    * @key 20003047/p154/abs2/z3 -/
+def verteile (anhaengig : Datum) (masse : Nat) (kosten : Massekosten) (vertreter : Nat) (forderungen : List Forderung) : Option Verteilung :=
+  Geltung.nurAb fassungAbVertreter154 anhaengig (verteileNeu masse kosten vertreter forderungen)
 
 /-- Alles, was verteilt wird. -/
 def Verteilung.gesamt (v : Verteilung) : Nat := v.massekosten.sum + v.vertreter + v.glaeubiger.sum
@@ -216,12 +226,13 @@ theorem ausstr_erbantritt_nach_ueberlassung :
 
 /-- **§ 154 Abs 2:** Die höheren Ränge gehen vor, gleichrangige Gläubiger nach dem Verhältnis, unbelegte bekommen nichts. -/
 theorem ausstr_verteilung_beispiel :
-    verteile 1000 ⟨100, 200, 0, 0, 0, 200⟩ 100 [⟨300, true⟩, ⟨500, false⟩, ⟨900, true⟩] =
-      ⟨[100, 200, 0, 0, 0, 200], 100, [100, 300]⟩ ∧
-    verteile 250 ⟨100, 200, 50, 0, 0, 200⟩ 100 [⟨300, true⟩] = ⟨[100, 150, 0, 0, 0, 0], 0, [0]⟩ ∧
-    verteile 2000 ⟨0, 0, 0, 0, 0, 0⟩ 100 [⟨300, true⟩, ⟨200, true⟩] = ⟨[0, 0, 0, 0, 0, 0], 100, [300, 200]⟩ ∧
-    verteile 1000 ⟨0, 0, 0, 0, 0, 0⟩ 0 [⟨1000, true⟩, ⟨1, true⟩, ⟨1, true⟩] = ⟨[0, 0, 0, 0, 0, 0], 0, [998, 0, 0]⟩ ∧
-    (verteile 1000 ⟨100, 200, 0, 0, 0, 200⟩ 100 [⟨300, true⟩, ⟨500, false⟩, ⟨900, true⟩]).gesamt = 1000 := by decide
+    verteile ⟨2018, 7, 1⟩ 1000 ⟨100, 200, 0, 0, 0, 200⟩ 100 [⟨300, true⟩, ⟨500, false⟩, ⟨900, true⟩] =
+      some ⟨[100, 200, 0, 0, 0, 200], 100, [100, 300]⟩ ∧
+    verteile ⟨2018, 6, 30⟩ 1000 ⟨100, 200, 0, 0, 0, 200⟩ 100 [⟨300, true⟩] = none ∧
+    verteileNeu 250 ⟨100, 200, 50, 0, 0, 200⟩ 100 [⟨300, true⟩] = ⟨[100, 150, 0, 0, 0, 0], 0, [0]⟩ ∧
+    verteileNeu 2000 ⟨0, 0, 0, 0, 0, 0⟩ 100 [⟨300, true⟩, ⟨200, true⟩] = ⟨[0, 0, 0, 0, 0, 0], 100, [300, 200]⟩ ∧
+    verteileNeu 1000 ⟨0, 0, 0, 0, 0, 0⟩ 0 [⟨1000, true⟩, ⟨1, true⟩, ⟨1, true⟩] = ⟨[0, 0, 0, 0, 0, 0], 0, [998, 0, 0]⟩ ∧
+    (verteileNeu 1000 ⟨100, 200, 0, 0, 0, 200⟩ 100 [⟨300, true⟩, ⟨500, false⟩, ⟨900, true⟩]).gesamt = 1000 := by decide
 
 theorem ausstr_nacheinander_erhaelt_masse (m : Nat) (bs : List Nat) : (nacheinander m bs).1.sum + (nacheinander m bs).2 = m := by
   induction bs generalizing m with
@@ -233,9 +244,9 @@ theorem ausstr_nacheinander_erhaelt_masse (m : Nat) (bs : List Nat) : (nacheinan
 
 /-- **§ 154 Abs 2:** Es wird nie mehr verteilt als die Aktiven. -/
 theorem ausstr_verteilung_hoechstens_masse (masse : Nat) (kosten : Massekosten) (vertreter : Nat) (fs : List Forderung) :
-    (verteile masse kosten vertreter fs).gesamt ≤ masse := by
+    (verteileNeu masse kosten vertreter fs).gesamt ≤ masse := by
   have h1 := ausstr_nacheinander_erhaelt_masse masse kosten.rangfolge
-  unfold verteile Verteilung.gesamt
+  unfold verteileNeu Verteilung.gesamt
   dsimp only
   split
   · omega

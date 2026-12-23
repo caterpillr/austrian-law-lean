@@ -33,7 +33,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Befunde
 
 * **Bedingt heißt Inventar (`bedingt_braucht_inventar`):** § 165 Abs 1 Z 1; minderjährige Pflichtteilsberechtigte lösen es auch bei unbedingter Erklärung aus (`minderjaehriger_pflichtteil`).
-* **Der Gesamtausgang antwortet offen**, wenn die Klammerung des § 153 Abs 1 offen ist (`AbhandlungUnterbleiben.unterbleiben153`); vorher hatte das Modell dort die Lesart des Wortlauts gewählt.
+* **Eintragungen schließen das Unterbleiben aus** (Lesart von § 153 Abs 1, `AbhandlungUnterbleiben.unterbleiben153`): Dann läuft das Verfahren weiter.
 
 **Annahmen:** Beträge in Cent (5 000 Euro = 500 000 Cent). Die Reihenfolge der Ausgänge in `ausgang` (Unterbleiben vor Überlassung vor Einantwortung) ist eine Modellentscheidung, das Gesetz ordnet die Fälle nicht.
 
@@ -99,8 +99,6 @@ inductive Ausgang where
   | ueberlassungAnZahlungsStatt
   | einantwortung
   | verfahrenLaeuft
-  /-- Offen, weil offen ist, ob die Abhandlung unterbleibt (§ 153 Abs 1). -/
-  | offen
   deriving DecidableEq, Repr
 
 /-- Lage der Verlassenschaft. -/
@@ -127,8 +125,7 @@ def ausgang (l : Lage) : Option Ausgang :=
   match unterbleiben153 l.todestag l.aktiven l.vonGesetzesWegen l.eintragungNoetig l.fortsetzungsantrag with
   | none => none
   | some .ja => some .abhandlungUnterbleibt
-  | some .offen => some .offen
-  | some .nein =>
+  | some _ =>
     some (if ueberlassung154 l.todestag l.glaeubigerantrag l.aktiven l.passiven l.unbedingteErbantritt l.antragErblos l.oesterreichischesRecht l.insolvenz = some .besteht then
         .ueberlassungAnZahlungsStatt
       else if l.einantwortungsreif then .einantwortung
@@ -156,11 +153,11 @@ theorem einantwortung_braucht_alle :
     einzuantworten true false true = false ∧ einzuantworten true true false = false := by
   decide
 
-/-- Alle Ausgänge des Verfahrens kommen vor: kleiner Nachlass (Unterbleiben), mit Liegenschaft unter der Grenze offen, überschuldet auf Gläubigerantrag (Überlassung), werthaltig und reif (Einantwortung),
+/-- Alle Ausgänge des Verfahrens kommen vor: kleiner Nachlass (Unterbleiben), mit Liegenschaft auch unter der Grenze kein Unterbleiben, überschuldet auf Gläubigerantrag (Überlassung), werthaltig und reif (Einantwortung),
     werthaltig und nicht reif (läuft), Todesfall vor 2005 ohne Antwort. -/
 theorem ausgang_alle_ausgaenge :
     ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 480000, eintragungNoetig := false } = some .abhandlungUnterbleibt ∧
-    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 480000, eintragungNoetig := true } = some .offen ∧
+    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 480000, eintragungNoetig := true } = some .verfahrenLaeuft ∧
     ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 2000000, eintragungNoetig := false, passiven := 5000000, glaeubigerantrag := true } = some .ueberlassungAnZahlungsStatt ∧
     ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 2000000, eintragungNoetig := false, einantwortungsreif := true } = some .einantwortung ∧
     ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 2000000, eintragungNoetig := false } = some .verfahrenLaeuft ∧

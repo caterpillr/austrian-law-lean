@@ -82,12 +82,14 @@ theorem frage_bedingt_oder_unbedingt :
 open AussStrG.Verlassenschaftsverfahren in
 /-- **Frage:** Mein Vater hinterlässt nur ein Konto mit 4 000 Euro. Muss ein Verlassenschaftsverfahren
     durchgeführt werden?
-    **Antwort:** In der Regel nicht: Übersteigen die Aktiven 5 000 Euro nicht und ist nichts in ein öffentliches Buch wie das Grundbuch einzutragen, unterbleibt die Abhandlung, wenn
-    niemand die Fortsetzung beantragt (§ 153 Abs 1 AußStrG). Mit einem Fortsetzungsantrag wird das Verfahren durchgeführt. Ist dagegen etwas einzutragen, ist das nach dem Wortlaut offen. -/
+    **Antwort:** Nein, in der Regel nicht. Solange das Guthaben und das übrige Vermögen zusammen nicht über 5 000 Euro liegen (Schulden werden nicht abgezogen) und nichts in ein öffentliches Buch einzutragen ist, unterbleibt die Abhandlung,
+    wenn niemand die Fortsetzung beantragt (§ 153 Abs 1 AußStrG). Gehört ein Grundstück dazu, wird abgehandelt. Damit die Bank auszahlt, beantragen Sie beim Gericht die Ermächtigung, das Vermögen zu übernehmen (§ 153 Abs 2);
+    in OGH 2 Ob 83/19y wurde der Antrag bei der Todesfallaufnahme gestellt. Angenommen sind ein Todesfall ab dem 17. August 2015 und österreichisches Erbrecht. -/
 theorem frage_kleiner_nachlass :
     ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := false } = some .abhandlungUnterbleibt ∧
     ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := false, fortsetzungsantrag := true } = some .verfahrenLaeuft ∧
-    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := true } = some .offen := by
+    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := true } = some .verfahrenLaeuft ∧
+    AussStrG.AbhandlungUnterbleiben.ermaechtigung153 ⟨2026, 1, 1⟩ .ja true true .ja = some .besteht := by
   decide
 
 open AussStrG.Erbantrittsverfahren AussStrG.Erbrechtsfeststellung in
@@ -96,7 +98,7 @@ open AussStrG.Erbantrittsverfahren AussStrG.Erbrechtsfeststellung in
     können Sie sie, bis das Gericht an seinen Einantwortungsbeschluss gebunden ist, also in der Regel bis dieser Beschluss das Gericht verlassen hat (§§ 40, 164). Danach bleibt nur die Klage.
     Warten Sie daher nicht: Geben Sie die Erklärung möglichst bald bei dem Notar ab, der Sie aufgefordert hat. Angenommen ist ein laufendes Verfahren mit ordentlicher Aufforderung. -/
 theorem frage_erbantritt_frist_versaeumt :
-    saeumnis157 true true false false = ⟨true, .nichtGeregelt⟩ ∧ spaeteErklaerung 100 none none = .laufend ∧
+    saeumnis157 .ja true false false = ⟨.ja, .nichtGeregelt⟩ ∧ spaeteErklaerung 100 none none = .laufend ∧
     spaeteErklaerung 100 (some 50) none = .neuerlich161bis163 ∧ spaeteErklaerung 100 (some 50) (some 60) = .nurKlage := by
   decide
 
