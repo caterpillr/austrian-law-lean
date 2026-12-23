@@ -43,7 +43,7 @@ Keine.
 
 ## Nicht modelliert
 
-* Die übrigen Übergangsbestimmungen der §§ 180a bis 182 StVG für die §§ 25 ff (Paket 6).
+* Die Übergangsbestimmungen der §§ 181, 181a und 182 für die übrigen Paragraphen: `StVG.Uebergang`; die Stichtage stehen in den jeweiligen Modulen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
