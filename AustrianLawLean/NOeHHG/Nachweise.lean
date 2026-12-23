@@ -104,7 +104,10 @@ Versicherung selbst schon vorher nötig war, sagt der Text nicht ausdrücklich. 
 (5) § 13 Abs 8: Dass die alte Bestätigung als erweiterte Sachkunde nur für den Hund zählt, für den sie
 ausgestellt wurde, ist eine Lesart (der Satz nennt den Hund nicht). Wer sie für einen anderen Hund vorlegt,
 gibt `erworben := true` für die allgemeine Sachkunde an.
-(6) Liegt der Bescheid vor und die Rechtskraft ab dem 1. Juni 2023, wendet das Modell § 3 in der neuen Fassung an.
+(6) Liegt der Bescheid vor dem 1. Juni 2023 und die Rechtskraft ab dem 1. Juni 2023, wendet das Modell § 3 in der neuen Fassung an.
+(7) Wird ein alter Hund ohne Liste erst später als auffällig festgestellt, zählt § 13 Abs 10 auf, was vorzulegen ist; die
+allgemeine Sachkunde (§ 4 Abs 1 Z 5 lit. a) ist nicht darunter, während § 4 Abs 1 sie bei der Meldung für alle Hunde
+verlangt. Ob sie nachzuholen ist, lässt das Modell offen (`stunden`: `none` bei der allgemeinen Sachkunde).
 
 ## Nicht modelliert
 
@@ -254,15 +257,17 @@ def Nachweislage.allgemein (n : Nachweislage) : Wertung :=
 
 /-- Erforderliche Stunden für die Meldung eines Hundes. -/
 structure Stunden where
-  /-- Allgemeine Sachkunde (§ 4 Abs 4); `none`, wenn die Gleichwertigkeit offen ist. -/
+  /-- Allgemeine Sachkunde (§ 4 Abs 4); `none`, wenn die Gleichwertigkeit offen ist oder (alter Hund, der erst
+      später als auffällig festgestellt wurde) der Text nicht sagt, ob sie nötig ist (Lesart 7). -/
   allgemein : Option Nat
   /-- Erweiterte Sachkunde mit diesem Hund (§ 4 Abs 6), ohne Erleichterungen der §§ 8 und 9 der Verordnung. -/
   erweitert : Nat
   deriving DecidableEq, Repr
 
 /-- § 4 Abs 1 Z 5 und Abs 2, §§ 7, 13 Abs 5 und 8, § 5 der Verordnung: Stunden, die am `tag` für die Meldung
-    noch zu absolvieren sind. `listenOderAuffaellig`: Hund nach § 2 oder § 3. `altOhneListe`: gewöhnlicher Hund,
-    schon vor dem 1. Juni 2023 gehalten. `ausgenommen`: Ausnahme nach § 7. `none`: vor dem 1. Juni 2023, oder der
+    noch zu absolvieren sind. `listenOderAuffaellig`: Hund nach § 2 oder § 3. `altOhneListe`: schon vor dem
+    1. Juni 2023 gehalten und damals weder nach § 2 noch nach § 3 erfasst; zusammen mit `listenOderAuffaellig` der
+    alte Hund, der erst danach als auffällig festgestellt wurde (§ 13 Abs 10, Lesart 7). `ausgenommen`: Ausnahme nach § 7. `none`: vor dem 1. Juni 2023, oder der
     Hund ist nach § 13 Abs 5 nicht zu melden. -/
 def stunden (tag : Datum) (listenOderAuffaellig altOhneListe ausgenommen : Bool) (n : Nachweislage) :
     Option Stunden :=
@@ -272,7 +277,7 @@ def stunden (tag : Datum) (listenOderAuffaellig altOhneListe ausgenommen : Bool)
   else some
     ⟨match n.allgemein with
       | .ja => some 0
-      | .nein => some Fuehren.allgemeineSachkundeStunden
+      | .nein => if altOhneListe then none else some Fuehren.allgemeineSachkundeStunden
       | .offen => none,
      if listenOderAuffaellig && !n.alteBestaetigung then Fuehren.erweiterteSachkundeStunden else 0⟩
 
@@ -303,7 +308,8 @@ theorem erweiterte_je_hund (t : Datum) (l a x : Bool) (n : Nachweislage) :
     · split <;> rfl
 
 /-- Weiterer gewöhnlicher Hund: nichts; weiterer Listenhund: zehn Stunden; BH-Prüfung; alte Bestätigung; offene
-    Gleichwertigkeit; alter gewöhnlicher Hund, Ausnahme und die Zeit vor dem 1. Juni 2023. -/
+    Gleichwertigkeit; alter gewöhnlicher Hund, alter Hund, der erst später auffällig wurde (allgemeine Sachkunde nicht
+    entschieden, außer sie ist schon erworben), Ausnahme und die Zeit vor dem 1. Juni 2023. -/
 example :
     let neu : Nachweislage := ⟨false, false, false, .nein⟩
     stunden ⟨2026, 12, 23⟩ false false false { neu with erworben := true } = some ⟨some 0, 0⟩ ∧
@@ -313,6 +319,8 @@ example :
     stunden ⟨2026, 12, 23⟩ true false false { neu with alteBestaetigung := true } = some ⟨some 0, 0⟩ ∧
     stunden ⟨2026, 12, 23⟩ false false false { neu with gleichwertig := .offen } = some ⟨none, 0⟩ ∧
     stunden ⟨2026, 12, 23⟩ false true false neu = none ∧
+    stunden ⟨2026, 12, 23⟩ true true false neu = some ⟨none, 10⟩ ∧
+    stunden ⟨2026, 12, 23⟩ true true false { neu with erworben := true } = some ⟨some 0, 10⟩ ∧
     stunden ⟨2026, 12, 23⟩ true true true neu = some ⟨some 0, 0⟩ ∧
     stunden ⟨2023, 6, 1⟩ false false false neu = some ⟨some 3, 0⟩ ∧
     stunden ⟨2023, 5, 31⟩ false false false neu = none := by

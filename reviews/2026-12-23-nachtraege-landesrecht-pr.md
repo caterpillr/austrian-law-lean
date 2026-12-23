@@ -63,3 +63,4 @@ aus LVwG-S-1455/001-2026 und die Trefferzahlen sind nicht nachgeprüft.
 | Klasse 4: Wortlaut zur offenen Spanne in `NOeVAG/Anzeige.lean` | behoben |
 | Klasse 4: § 13 Abs 8 nur für diesen Hund | als Lesart im Kopf genannt |
 | Klasse 4: Bescheid vor, Rechtskraft nach dem 1. 6. 2023 | als Lesart im Kopf genannt |
+| Schlussprüfung: `stunden` verlangte für einen alten Hund, der erst später als auffällig festgestellt wurde, drei Stunden allgemeine Sachkunde; § 13 Abs 10 zählt sie nicht auf (Klasse 2) | behoben: `none` (nicht entschieden), Lesart 7 im Kopf, zwei Grenzbeispiele |
