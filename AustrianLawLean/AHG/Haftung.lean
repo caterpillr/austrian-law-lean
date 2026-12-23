@@ -1364,6 +1364,20 @@ theorem aufforderung_und_rueckersatz_grenzen :
     rueckersatzVerjaehrt ⟨2027, 1, 15⟩ .zivilrecht (argKalender .offen) (tagNr 2027 7 16) = some .ja := by
   decide +kernel
 
+/-- Grenztests zum Karfreitag: Enden die drei Monate des § 8 am Karfreitag (3. April 2026), ist bis zum Dienstag nach Ostern offen, ob die Klage vor Fristablauf erhoben wurde; endet die Rückersatzfrist an ihm, ist die Verjährung
+    bis dahin offen. -/
+theorem karfreitag_grenzen :
+    klageVorFristablauf ⟨2026, 1, 3⟩ (tagNr 2026 4 7) = none ∧ klageVorFristablauf ⟨2026, 1, 3⟩ (tagNr 2026 4 8) = some false ∧
+    rueckersatzVerjaehrt ⟨2025, 10, 3⟩ .zivilrecht (argKalender .offen) (tagNr 2026 4 3) = some .nein ∧
+    rueckersatzVerjaehrt ⟨2025, 10, 3⟩ .zivilrecht (argKalender .offen) (tagNr 2026 4 7) = some .offen ∧
+    rueckersatzVerjaehrt ⟨2025, 10, 3⟩ .zivilrecht (argKalender .offen) (tagNr 2026 4 8) = some .ja := by
+  decide +kernel
+
+/-- Rückersatzfrist mit dem rechnerischen Ende am Samstag, 21. März 2020: Ob das COVID-19-Gesetz sie noch erfasst, ist offen. -/
+example : rueckersatzVerjaehrt ⟨2019, 9, 21⟩ .zivilrecht (argKalender .offen) (tagNr 2020 3 23) = some .nein ∧
+    rueckersatzVerjaehrt ⟨2019, 9, 21⟩ .zivilrecht (argKalender .offen) (tagNr 2020 3 24) = some .offen ∧
+    rueckersatzVerjaehrt ⟨2019, 9, 21⟩ .zivilrecht (argKalender .offen) (tagNr 2020 5 1) = some .ja := by decide +kernel
+
 /-- Aufforderung am 31. Jänner 2029 nach den drei Jahren, aber im Jahr nach der Rechtskraft (1. Februar 2028); Kenntnis am 10. Jänner 2026. -/
 def beispielAufforderungImMindestjahr : Verjaehrung :=
   { beispielSeit ⟨2026, 1, 10⟩ with rechtskraft := some ⟨2028, 2, 1⟩, aufforderung := some ⟨2029, 1, 31⟩ }

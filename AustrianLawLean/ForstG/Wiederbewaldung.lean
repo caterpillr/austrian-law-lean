@@ -212,6 +212,9 @@ theorem untergrenze_offen :
 /-- Die Flächenschwelle des § 85 Abs 1 lit a („ab einer Größe von einem halben Hektar“) beginnt bei genau 5 000 m²: 4 999 m² erreichen sie nicht. -/
 theorem schwelle_litA_grenzen : erreichtSchwelleLitA 4999 = false ∧ erreichtSchwelleLitA 5000 = true := by decide
 
+/-- Ein Quadratmeter über einem halben Hektar genügt: Bei 5 001 m² bejaht der Stand den Großkahlhieb. -/
+example : grosskahlhiebStand 8 626 5001 = .ja := by decide
+
 /-- Offen ist bei Rechtecken in ganzen Metern nur ein schmaler Streifen: höchstens 8 m breit und länger als 600 m (für alle Maße). -/
 theorem offen_nur_schmale_streifen (b l : Nat) (h : grosskahlhiebStand b l (b * l) = .offen) : b ≤ 8 ∧ 600 < l := by
   unfold grosskahlhiebStand at h
