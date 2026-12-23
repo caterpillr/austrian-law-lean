@@ -48,10 +48,10 @@ open FinStrG.Selbstanzeige in
     sie. -/
 theorem frage_abgabenerhoehung :
     abgabenerhoehungSumme 4000000 = 600000 ∧
-    ergebnis { einlangen := 100, schuld := .vorsatz, anlassPruefung := true, pruefungAngemeldet := true,
+    ergebnis { einlangen := 100, entdeckung := .keineBekannte, schuld := .vorsatz, anlassPruefung := true, pruefungAngemeldet := true,
                mehrbetragSummeCent := 4000000, geschuldetCent := 4000000, fristgerechtGezahltCent := 4000000 }
       = .nichtStraffrei .abgabenerhoehungNichtEntrichtet ∧
-    ergebnis { einlangen := 100, schuld := .vorsatz, geschuldetCent := 4000000,
+    ergebnis { einlangen := 100, entdeckung := .keineBekannte, schuld := .vorsatz, geschuldetCent := 4000000,
                fristgerechtGezahltCent := 4000000 } = .straffrei := by
   decide
 
@@ -63,7 +63,7 @@ open FinStrG.Selbstanzeige AVG.Fristen in
     Verfolgungshandlung gegen den Anzeiger gesetzt war (§ 29 Abs 3 lit a FinStrG); die Befragung als
     Verdächtiger ist eine. Maßgebend ist das Einlangen bei der Behörde, nicht die Postaufgabe (OGH RS0086250). -/
 theorem frage_selbstanzeige_nach_befragung :
-    ergebnis { einlangen := tagNr 2026 12 17, verfolgungshandlung := some (tagNr 2026 12 14),
+    ergebnis { einlangen := tagNr 2026 12 17, entdeckung := .keineBekannte, verfolgungshandlung := some (tagNr 2026 12 14),
                schuld := .vorsatz } = .nichtStraffrei .verfolgungshandlungGesetzt := by
   decide
 

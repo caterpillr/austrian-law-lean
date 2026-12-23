@@ -29,7 +29,7 @@ theorem frage_verkuerzungszuschlag :
     **Antwort:** Nur, wenn Sie selbst ein Verschulden trifft (§ 28 Finanzstrafgesetz): Sie haben ihn auffallend sorglos ausgewählt oder beaufsichtigt, oder Sie wussten von der Tat (oder wussten es nur aus auffallender Sorglosigkeit nicht) und hätten sie
     verhindern können. Außerdem muss er die Tat im Rahmen seiner dienstlichen Aufgaben begangen haben, und bei ihm selbst darf nichts zu holen sein. Ist gegen Ihr Unternehmen eine Verbandsgeldbuße zu verhängen, haften Sie daneben nicht. Zeigen Sie
     die Tat so früh an, dass auch eine Selbstanzeige noch gewirkt hätte, haften Sie ebenfalls nicht (§ 30 Abs 2). -/
-theorem frage_haftung_arbeitgeber :
+theorem frage_finanzstrafe_des_angestellten :
     Haftung.haftet .ja Haftung.musterSorgfaeltig .nein = .nein ∧ Haftung.haftet .ja { Haftung.musterSorgfaeltig with auswahlAufsicht := .ja } .nein = .ja ∧ Haftung.haftet .ja { Haftung.musterSorgfaeltig with wusste := true } .ja = .nein ∧
     Haftung.inAnspruchZuNehmen ⟨2026, 3, 2⟩ .ja true false .nein = .ja ∧ Haftung.inAnspruchZuNehmen ⟨2026, 3, 2⟩ .ja false false .nein = .nein ∧ Haftung.inAnspruchZuNehmen ⟨2026, 3, 2⟩ .ja true false .ja = .nein := by
   decide +kernel

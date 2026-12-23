@@ -26,7 +26,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 28 (Justiz 19, VwGH 14 Treffer), § 
 
 ## Befunde
 
-* **Vor 2006 haftete die Gesellschaft ohne Verschulden, heute nicht** (`haftung_abs1_grenztage`); dafür gibt es die Verbandsgeldbuße, und die schließt die Haftung aus (`haftung_faelle`).
+* **Vor 2006 haftete die Gesellschaft ohne Verschulden, heute nicht** (`haftung_abs1_grenztage`); dafür gibt es die Verbandsgeldbuße, und die schließt die Haftung aus (`haftung_p28_faelle`).
 
 ## Nicht modelliert
 
@@ -35,7 +35,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 28 (Justiz 19, VwGH 14 Treffer), § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 28, § 30 Abs 2 FinStrG (Haftung des Vertretenen und des Dienstgebers für Geldstrafe und Wertersatz, Mitglieder von Personenvereinigungen), OGH RS0086184, RS0086144, RS0086226, 12 Os 50/95, VwGH Ra 2020/16/0136 | `verschulden_faelle`, `haftung_faelle`, `haftung_abs1_grenztage`, `mitglied_beispiel`
+-- Modultabelle: § 28, § 30 Abs 2 FinStrG (Haftung des Vertretenen und des Dienstgebers für Geldstrafe und Wertersatz, Mitglieder von Personenvereinigungen), OGH RS0086184, RS0086144, RS0086226, 12 Os 50/95, VwGH Ra 2020/16/0136 | `verschulden_faelle`, `haftung_p28_faelle`, `haftung_abs1_grenztage`, `mitglied_beispiel`
 
 namespace AustrianLawLean.FinStrG.Haftung
 
@@ -104,7 +104,7 @@ def inAnspruchZuNehmen (recht : Datum) (haftung : Wertung) (uneinbringlich offen
   if uneinbringlich || offenkundigAussichtslos then Wertung.und haftung (if seit .verbaende2005 recht then Wertung.nicht verbandsgeldbusse else .ja) else .nein
 
 /-- Haftung: Tat außerhalb des Dienstes, kein Verschulden, rechtzeitige Anzeige; Inanspruchnahme: Ausfallshaftung und Vorrang der Verbandsgeldbuße. -/
-theorem haftung_faelle :
+theorem haftung_p28_faelle :
     haftet .ja { musterSorgfaeltig with auswahlAufsicht := .ja } .nein = .ja ∧ haftet .nein { musterSorgfaeltig with auswahlAufsicht := .ja } .nein = .nein ∧ haftet .ja musterSorgfaeltig .nein = .nein ∧ haftet .ja { musterSorgfaeltig with wusste := true } .ja = .nein ∧
     inAnspruchZuNehmen ⟨2024, 3, 1⟩ .ja true false .nein = .ja ∧ inAnspruchZuNehmen ⟨2024, 3, 1⟩ .ja false true .nein = .ja ∧ inAnspruchZuNehmen ⟨2024, 3, 1⟩ .ja false false .nein = .nein ∧ inAnspruchZuNehmen ⟨2024, 3, 1⟩ .nein true false .nein = .nein ∧
     inAnspruchZuNehmen ⟨2005, 12, 31⟩ .ja true false .ja = .nein ∧ inAnspruchZuNehmen ⟨2005, 12, 30⟩ .ja true false .ja = .ja := by

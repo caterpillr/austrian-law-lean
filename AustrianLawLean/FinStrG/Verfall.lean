@@ -240,7 +240,7 @@ def pfandrechtAnerkannt (nachgewiesen : Bool) (vorwurf rechtzeitigAngezeigt : We
   if nachgewiesen then Wertung.nicht (vorwurfNachAnzeige rechtzeitigAngezeigt vorwurf) else .nein
 
 /-- Pfandrecht: nur nachgewiesen und ohne Vorwurf, oder nach rechtzeitiger Anzeige. -/
-theorem pfandrecht_faelle :
+theorem pfandrecht_p17_faelle :
     pfandrechtAnerkannt true .nein .nein = .ja ∧ pfandrechtAnerkannt false .nein .nein = .nein ∧ pfandrechtAnerkannt true .ja .nein = .nein ∧ pfandrechtAnerkannt true .ja .ja = .ja := by
   decide
 

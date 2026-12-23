@@ -164,6 +164,16 @@ theorem monatsfrist_beispiel :
 
 /-! ## Die Selbstanzeige -/
 
+/-- § 29 Abs 3 lit b: Entdeckung der Tat zum Zeitpunkt der Selbstanzeige, soweit sie dem Anzeiger bekannt war. -/
+inductive Entdeckung where
+  /-- Nicht entdeckt, oder der Anzeiger wusste davon nichts. -/
+  | keineBekannte
+  /-- Erster Fall: Die Tat war hinsichtlich ihrer objektiven Merkmale ganz oder zum Teil entdeckt und das war ihm bekannt. -/
+  | bekanntEntdeckt
+  /-- Zweiter Fall: Die Entdeckung der Verletzung einer zollrechtlichen Verpflichtung stand unmittelbar bevor und das war ihm bekannt. -/
+  | bekanntBevorstehendZoll
+  deriving DecidableEq, Repr
+
 /-- Eine Selbstanzeige samt Umfeld. Beträge in Cent, Zeitpunkte als Tageszahlen. -/
 structure Selbstanzeige where
   /-- § 29 Abs 1: Die Verfehlung wird dargelegt, und zwar präzise (OGH RS0086251). -/
@@ -178,11 +188,8 @@ structure Selbstanzeige where
   /-- § 29 Abs 3 lit a: Tag der ersten Verfolgungshandlung (§ 14 Abs 3) gegen den Anzeiger, Mittäter oder
       Hehler, falls es eine gibt. -/
   verfolgungshandlung : Option Tag := none
-  /-- § 29 Abs 3 lit b: Die Tat war ganz oder zum Teil entdeckt und das war dem Anzeiger bekannt. -/
-  entdecktUndBekannt : Bool := false
-  /-- § 29 Abs 3 lit b: Die Entdeckung der Verletzung einer zollrechtlichen Verpflichtung stand unmittelbar bevor
-      und das war dem Anzeiger bekannt. -/
-  zollentdeckungBevorstehend : Bool := false
+  /-- § 29 Abs 3 lit b: War die Tat bei der Selbstanzeige entdeckt, und wusste der Anzeiger das? -/
+  entdeckung : Entdeckung
   /-- § 29 Abs 3 lit c: Die Selbstanzeige erfolgt anlässlich einer Nachschau, Beschau, Abfertigung oder
       Prüfung von Büchern oder Aufzeichnungen. -/
   anlassPruefung : Bool := false
@@ -281,8 +288,8 @@ def ergebnis (s : Selbstanzeige) : Ergebnis :=
   else if !s.richtigeBehoerde then .nichtStraffrei .falscheBehoerde
   else if s.frischeTat then .nichtStraffrei .frischeTat
   else if verfolgungVorher s then .nichtStraffrei .verfolgungshandlungGesetzt
-  else if s.entdecktUndBekannt then .nichtStraffrei .tatEntdeckt
-  else if s.zollentdeckungBevorstehend then .nichtStraffrei .zollentdeckungBevorstehend
+  else if s.entdeckung = .bekanntEntdeckt then .nichtStraffrei .tatEntdeckt
+  else if s.entdeckung = .bekanntBevorstehendZoll then .nichtStraffrei .zollentdeckungBevorstehend
   else if s.schuld.istVorsatz && s.anlassPruefung && s.nichtBeiBeginn then
     .nichtStraffrei .pruefungNichtBeiBeginn
   else if s.fruehereSelbstanzeige && !s.vorauszahlungen then .nichtStraffrei .zweiteSelbstanzeige
@@ -303,11 +310,11 @@ def ergebnisAm (s : Selbstanzeige) : Option Ergebnis :=
     keine Betretung, keine frühere Verfolgungshandlung und keine bekannte Entdeckung voraus. -/
 theorem straffrei_setzt_alles_voraus (s : Selbstanzeige) (h : ergebnis s = .straffrei) :
     s.praezise = true ∧ s.richtigeBehoerde = true ∧ s.frischeTat = false ∧ verfolgungVorher s = false ∧
-    s.entdecktUndBekannt = false ∧ s.zollentdeckungBevorstehend = false := by
+    s.entdeckung = .keineBekannte := by
   revert h
   unfold ergebnis
   cases s.praezise <;> cases s.richtigeBehoerde <;> cases s.frischeTat <;> cases verfolgungVorher s <;>
-    cases s.entdecktUndBekannt <;> cases s.zollentdeckungBevorstehend <;> simp
+    cases s.entdeckung <;> simp
 
 /-- Befund (§ 29 Abs 3 lit c): Bei Vorsatz und einer Selbstanzeige anlässlich einer Prüfung, die nicht schon
     bei Beginn der Amtshandlung erstattet wird, tritt nie Straffreiheit ein (auch nicht teilweise). -/
@@ -316,14 +323,14 @@ theorem pruefung_nie_straffrei_ohne_beginn (s : Selbstanzeige) (hv : s.schuld.is
     ergebnis s ≠ .straffrei ∧ ergebnis s ≠ .teilweiseStraffrei := by
   unfold ergebnis
   cases s.praezise <;> cases s.richtigeBehoerde <;> cases s.frischeTat <;> cases verfolgungVorher s <;>
-    cases s.entdecktUndBekannt <;> cases s.zollentdeckungBevorstehend <;> simp [hv, hp, hb]
+    cases s.entdeckung <;> simp [hv, hp, hb]
 
 /-- Befund (OGH RS0086250): Maßgebend ist das Einlangen: Verfolgungshandlung am 10., Postaufgabe am 9.,
     Einlangen am 11.: zu spät; Einlangen am 9. (vor der Verfolgungshandlung): rechtzeitig. -/
 theorem einlangen_massgeblich :
-    ergebnis { einlangen := 11, verfolgungshandlung := some 10, schuld := .vorsatz }
+    ergebnis { einlangen := 11, entdeckung := .keineBekannte, verfolgungshandlung := some 10, schuld := .vorsatz }
       = .nichtStraffrei .verfolgungshandlungGesetzt ∧
-    ergebnis { einlangen := 9, verfolgungshandlung := some 10, schuld := .vorsatz } = .straffrei := by
+    ergebnis { einlangen := 9, entdeckung := .keineBekannte, verfolgungshandlung := some 10, schuld := .vorsatz } = .straffrei := by
   decide
 
 /-- Hilfssatz: Der Prozentsatz wächst mit der Summe der Mehrbeträge. -/
@@ -372,7 +379,7 @@ theorem wirkt_nur_fuer_genannte (anzeiger : Nat) (fuerWen : List Nat) (person : 
 
 /-- Beispiele für alle Ausgänge: Straffreiheit, teilweise Straffreiheit und jeder Grund der Ablehnung. -/
 theorem beispiele_ergebnis :
-    let b : Selbstanzeige := { einlangen := 100, schuld := .vorsatz, geschuldetCent := 1000000,
+    let b : Selbstanzeige := { einlangen := 100, entdeckung := .keineBekannte, schuld := .vorsatz, geschuldetCent := 1000000,
                                fristgerechtGezahltCent := 1000000 }
     ergebnis b = .straffrei ∧
     ergebnis { b with fristgerechtGezahltCent := 400000 } = .teilweiseStraffrei ∧
@@ -380,8 +387,8 @@ theorem beispiele_ergebnis :
     ergebnis { b with richtigeBehoerde := false } = .nichtStraffrei .falscheBehoerde ∧
     ergebnis { b with frischeTat := true } = .nichtStraffrei .frischeTat ∧
     ergebnis { b with verfolgungshandlung := some 50 } = .nichtStraffrei .verfolgungshandlungGesetzt ∧
-    ergebnis { b with entdecktUndBekannt := true } = .nichtStraffrei .tatEntdeckt ∧
-    ergebnis { b with zollentdeckungBevorstehend := true } = .nichtStraffrei .zollentdeckungBevorstehend ∧
+    ergebnis { b with entdeckung := .bekanntEntdeckt } = .nichtStraffrei .tatEntdeckt ∧
+    ergebnis { b with entdeckung := .bekanntBevorstehendZoll } = .nichtStraffrei .zollentdeckungBevorstehend ∧
     ergebnis { b with anlassPruefung := true, nichtBeiBeginn := true }
       = .nichtStraffrei .pruefungNichtBeiBeginn ∧
     ergebnis { b with fruehereSelbstanzeige := true } = .nichtStraffrei .zweiteSelbstanzeige ∧
@@ -398,13 +405,13 @@ theorem beispiele_ergebnis :
 
 /-- **Befund (§ 29 Abs 2 letzter Satz):** Von 10 000 Euro leben 4 000 wieder auf: nur noch teilweise straffrei; leben alle wieder auf, gar nicht. -/
 theorem wiederaufleben_faelle :
-    let b : Selbstanzeige := { einlangen := 100, schuld := .vorsatz, geschuldetCent := 1000000, fristgerechtGezahltCent := 1000000 }
+    let b : Selbstanzeige := { einlangen := 100, entdeckung := .keineBekannte, schuld := .vorsatz, geschuldetCent := 1000000, fristgerechtGezahltCent := 1000000 }
     ergebnis { b with wiederaufgelebtCent := 400000 } = .teilweiseStraffrei ∧ ergebnis { b with wiederaufgelebtCent := 1000000 } = .nichtStraffrei .zahlungFehlt := by
   decide
 
 /-- Grenztage des § 265 Abs 1w: Eine am 30. September 2014 eingelangte Selbstanzeige beurteilt das Modell nicht. -/
 theorem ergebnis_grenztage :
-    ergebnisAm { einlangen := tagNr 2014 10 1, schuld := .vorsatz } = some .straffrei ∧ ergebnisAm { einlangen := tagNr 2014 9 30, schuld := .vorsatz } = none := by
+    ergebnisAm { einlangen := tagNr 2014 10 1, entdeckung := .keineBekannte, schuld := .vorsatz } = some .straffrei ∧ ergebnisAm { einlangen := tagNr 2014 9 30, entdeckung := .keineBekannte, schuld := .vorsatz } = none := by
   decide +kernel
 
 end AustrianLawLean.FinStrG.Selbstanzeige

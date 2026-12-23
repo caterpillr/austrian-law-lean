@@ -155,7 +155,7 @@ theorem karl_strafrahmen :
 /-- Karls Selbstanzeige am Montag, 7. Dezember 2026, vor Beginn der angemeldeten Prüfung (14. Dezember):
     Vorsatz, alles offengelegt, 160 000 Euro fristgerecht entrichtet, Abgabenerhöhung entrichtet. -/
 def anzeige : Selbstanzeige.Selbstanzeige :=
-  { einlangen := tagNr 2026 12 7, schuld := .vorsatz, anlassPruefung := true, pruefungAngemeldet := true,
+  { einlangen := tagNr 2026 12 7, entdeckung := .keineBekannte, schuld := .vorsatz, anlassPruefung := true, pruefungAngemeldet := true,
     geschuldetCent := 16000000, fristgerechtGezahltCent := 16000000, mehrbetragSummeCent := 16000000,
     erhoehungEntrichtet := true }
 
