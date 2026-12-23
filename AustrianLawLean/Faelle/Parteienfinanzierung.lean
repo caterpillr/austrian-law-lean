@@ -23,7 +23,7 @@ Die „Bürgerliste Altenberg“ ist im Landtag vertreten und tritt im Jahr 2026
 
 ## Was der Fall zeigt
 
-* **Jahressumme je Spender:** 8 000 plus 3 000 Euro ergeben 11 000 Euro, über der Höchstsumme von 9 900 Euro je Spender und Jahr; die zweite Spende überschreitet sie, der Betrag über 9 900 Euro (1 100 Euro) ist unzulässig. Rückerstattung bis 28. Februar 2027, sonst an den Rechnungshof
+* **Jahressumme je Spender:** 8 000 plus 3 000 Euro ergeben 11 000 Euro, über der Höchstsumme von 9 900 Euro je Spender und Jahr; die zweite Spende überschreitet sie, der Betrag über 9 900 Euro (1 100 Euro) ist unzulässig. Die Rückerstattungsfrist endet am Montag, dem 1. März 2027 (das rechnerische Ende, der 28. Februar, ist ein Sonntag; Art 5 EuFrÜb). Sonst an den Rechnungshof
   (`spende_ueber_spendergrenze`, `rueckerstattung_frist`). Nach dem Modell darf die Partei also die ersten 8 000 Euro und 1 900 Euro der zweiten behalten (Lesart: Abs 7 spricht von „unzulässigen Spenden“; siehe „Nicht modelliert“).
 * **Bar und anonym:** Die Barspende von 700 Euro liegt über der Schwelle von 580 Euro und darf nicht angenommen werden (Z 7); die anonyme Spende von 200 Euro liegt über 180 Euro und ebenso nicht (Z 8), die von 150 Euro darf angenommen werden
   (`bar_und_anonym`).
@@ -43,7 +43,7 @@ und `PartG.Sanktionen`.
 * Ob die Spenden Spenden sind (Mitgliedsbeitrag, Sponsoring, Inserat), die Zurechnung zu nahestehenden Organisationen und Komitees, die Höhe der Geldbuße im Einzelfall (der Rahmen ist die Höchstgrenze), die Prüfung durch Wirtschaftsprüfer und Rechnungshof, das
   Verfahren vor dem Unabhängigen Parteien-Transparenz-Senat, Verjährung.
 * Ob die ganze zweite Spende oder nur der Mehrbetrag zurückzuerstatten ist: § 6 Abs 7 sagt „unzulässige Spenden“, der Verfall nach § 12a Abs 2 nennt „die den erlaubten Betrag übersteigende Summe“; das Modell rechnet den Überschuss über die Grenze.
-* Die Verlängerung der Fristen durch den Rechnungshof im Einzelfall und die Berechnung der Fristen ohne Verschiebung auf einen Werktag (siehe `PartG.Meldung`).
+* Die Verlängerung der Fristen durch den Rechnungshof im Einzelfall und, bei Melde- und Berichtsfristen, die Berechnung ohne Verschiebung auf einen Werktag (siehe `PartG.Meldung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -64,9 +64,12 @@ theorem spende_ueber_spendergrenze :
     1100000 - betraege2026.spenderJahr = 110000 := by
   decide
 
-/-- Die am 30. Oktober 2026 erhaltene Spende ist spätestens am 28. Februar 2027 rückzuerstatten (Monatsfrist, Lesart). -/
-theorem rueckerstattung_frist : Spenden.rueckerstattungBis ⟨2026, 10, 30⟩ = ⟨2027, 2, 28⟩ := by
-  decide
+/-- Die am 30. Oktober 2026 erhaltene Spende: rechnerisches Ende der Rückerstattungsfrist ist Sonntag, der 28. Februar 2027 (Monatsfrist, Lesart); nach Art 5 EuFrÜb endet die Frist am
+    Montag, 1. März. Am 1. März ist die Rückerstattung rechtzeitig, am 2. März verspätet. -/
+theorem rueckerstattung_frist : Spenden.rueckerstattungBis ⟨2026, 10, 30⟩ = ⟨2027, 2, 28⟩ ∧
+    Spenden.spendenRueckgabeRechtzeitig ⟨2026, 10, 30⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    Spenden.spendenRueckgabeRechtzeitig ⟨2026, 10, 30⟩ ⟨2027, 3, 2⟩ = some .nein := by
+  decide +kernel
 
 /-- Teil 2: Barspende 700 Euro verboten (Z 7), anonyme Spende 200 Euro verboten (Z 8), anonyme Spende 150 Euro erlaubt. -/
 theorem bar_und_anonym :

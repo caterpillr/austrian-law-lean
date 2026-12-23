@@ -48,7 +48,13 @@
       "land": "Wien",
       "dateien": [
         "AustrianLawLean/Faelle/RottweilerImOrtsbereich.lean",
-        "AustrianLawLean/WrTHG/Hundefuehrschein.lean"
+        "AustrianLawLean/WrTHG/Hundefuehrschein.lean",
+        "AustrianLawLean/WrTHG/HundefuehrscheinFristen.lean",
+        "AustrianLawLean/WrTHG/Pflichthunde.lean"
+      ],
+      "historisch": [
+        "LWI40010416",
+        "LWI40013313"
       ]
     },
     {

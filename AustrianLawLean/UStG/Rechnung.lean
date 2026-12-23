@@ -2,7 +2,12 @@
 # Rechnung (§ 11 UStG 1994)
 
 Fassung: RIS, geltende Fassung am 4. Dezember 2026 (die Fassung vom 1. Juni 2027 hat dieselben
-Beträge). UStG 1994 § 11 (`NOR40273699`).
+Beträge). UStG 1994 (Gesetzesnummer `10004873`) § 11 (`NOR40273699`). Für die Ausschlüsse der vereinfachten Rechnung am 22. Dezember
+2026 abgefragt: Anhang (Binnenmarkt, Gesetzesnummer 10004929) Art. 11 (`NOR40240455`) und Art. 25 (`NOR40246183`).
+
+Geltungsbeginn: Die Grenze von 400 Euro gilt seit 1. März 2014, der Ausschluss für das übrige Gemeinschaftsgebiet in
+Abs 6 seit 1. Jänner 2013, Abs 1 Z 2a seit 1. Juli 2021 (RIS-Fassungen zu den Tagen davor und danach verglichen am
+23. Dezember 2026). Die Antworten gelten für Umsätze ab dem 1. Juli 2021; davor ist nicht modelliert.
 
 Zitate:
 * **§ 11 Abs 1 Z 1 UStG (Auszug):** „Führt der Unternehmer Umsätze im Sinne des § 1 Abs. 1 Z 1 aus, ist
@@ -46,7 +51,22 @@ Zitate:
   Entgelt und der Steuerbetrag für die Lieferung oder sonstige Leistung in einer Summe und 5. der
   Steuersatz.“ „Besteht nach Abs. 1 eine Verpflichtung zur Rechnungsausstellung für im übrigen
   Gemeinschaftsgebiet ausgeführte Lieferungen und sonstige Leistungen, ist eine vereinfachte
-  Rechnungsausstellung ausgeschlossen.“
+  Rechnungsausstellung ausgeschlossen.“ „Das gilt auch in den Fällen des § 19 Abs. 1 zweiter Satz und
+  des § 19 Abs. 1c, wenn sich die Rechnungsausstellung nach den Vorschriften dieses Bundesgesetzes
+  richtet.“
+* **§ 11 Abs 1a Satz 3 UStG:** „Dies gilt auch, wenn der Unternehmer Lieferungen oder sonstige Leistungen
+  im übrigen Gemeinschaftsgebiet ausführt, für die eine Verpflichtung zur Rechnungsausstellung nach Abs. 1
+  besteht.“
+* **§ 11 Abs 1 Z 2a UStG (Einfuhr-Versandhandel nach § 3 Abs 8a), letzter Satz:** „In diesen Fällen kommt
+  Abs. 6 nicht zur Anwendung.“
+* **Art 11 Abs 2 Satz 1 und Abs 5 Anhang (Binnenmarkt):** „Wird in Rechnungen über steuerfreie Lieferungen
+  im Sinne des Art. 7 abgerechnet, so sind die Umsatzsteuer-Identifikationsnummer des Unternehmers und die
+  des Leistungsempfängers anzugeben.“ „§ 11 Abs. 6 gilt nicht für Rechnungen über innergemeinschaftliche
+  Lieferungen, Rechnungen gemäß Abs. 1 Z 4 und für Rechnungen gemäß Art. 25 Abs. 4.“
+* **Art 25 Abs 4 Anhang (Binnenmarkt), Dreiecksgeschäft, Auszug:** „Sind für die Rechnungsausstellung die
+  Vorschriften dieses Bundesgesetzes maßgebend, muss die Rechnung zusätzlich folgende Angaben enthalten:“
+  „einen ausdrücklichen Hinweis auf das Vorliegen eines innergemeinschaftlichen Dreiecksgeschäftes und die
+  Steuerschuldnerschaft des Abnehmers“, „die Umsatzsteuer-Identifikationsnummer des Abnehmers“.
 * **§ 11 Abs 12 Satz 1 UStG:** „Hat der Unternehmer in einer Rechnung für eine Lieferung oder sonstige
   Leistung an einen Unternehmer einen Steuerbetrag gesondert ausgewiesen, den er nach diesem
   Bundesgesetz für den Umsatz nicht schuldet, so schuldet er diesen Betrag auf Grund der Rechnung,
@@ -57,11 +77,13 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Verwaltungspraxis (Richtlinie, kein Gesetz):** **UStR 2000 Rz 1625** (BMF-Findok, Fassung 23 ab 25. 11. 2026, GZ 2026-0.986.140; Abschnitt 11.6, Kapitelfassung ab 9. 12. 2024; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/ustr-2000/rz-1625`; Quelle: Bundesministerium für Finanzen, Findok): „Die Regelung über die Ausstellung einer Kleinbetragsrechnung (§ 11 Abs. 6 UStG 1994) kommt nicht zur Anwendung bei innergemeinschaftlichen Lieferungen, Lieferungen, die gemäß Art. 3 Abs. 3 UStG 1994 im Inland ausgeführt werden (Versandhandel), Dreiecksgeschäften“. Und: „Es bleibt dem Unternehmer unbenommen, auch bei Rechnungen, deren Gesamtbetrag 400 (bis 28.2.2014: 150) Euro nicht übersteigt, Entgelt und Steuerbetrag gesondert auszuweisen.“ Verhältnis zum modellierten Gesetz (§ 11 Abs 6 UStG 1994, `NOR40273699`; Wortlaut mit `--datum 2024-12-09` abgefragt, gleich dem heutigen): **deckt** die Grenze von 400 Euro (`grenze_400`) und den Ausschluss bei Übergang der Steuerschuld nach § 19 Abs 1 zweiter Satz und Abs 1c, den der letzte Satz des Abs 6 anordnet („Das gilt auch in den Fällen des § 19 Abs. 1 zweiter Satz und des § 19 Abs. 1c, wenn sich die Rechnungsausstellung nach den Vorschriften dieses Bundesgesetzes richtet.“; er steht im Zitat oben nicht). Sie **ergänzt** die Ausschlüsse für innergemeinschaftliche Lieferungen, Versandhandel und Dreiecksgeschäfte, die im Wortlaut des Abs 6 nicht genannt sind. Das Modell schließt die Kleinbetragsrechnung nur bei Reverse Charge im übrigen Gemeinschaftsgebiet aus (`kein_klein_bei_reverse_charge_eu`) und lässt sie bei Reverse Charge im Inland zu (`reverse_charge_auch_klein`); den Ausschluss nach § 19 Abs 1 zweiter Satz und Abs 1c, den Gesetz und Richtlinie kennen, bildet es nicht ab (**offen**).
+**Verwaltungspraxis (Richtlinie, kein Gesetz):** **UStR 2000 Rz 1625** (BMF-Findok, Fassung 23 ab 25. 11. 2026, GZ 2026-0.986.140; Abschnitt 11.6, Kapitelfassung ab 9. 12. 2024; abgerufen am 14. 12. 2026; Register-Id `bmf-findok/ustr-2000/rz-1625`; Quelle: Bundesministerium für Finanzen, Findok): „Die Regelung über die Ausstellung einer Kleinbetragsrechnung (§ 11 Abs. 6 UStG 1994) kommt nicht zur Anwendung bei innergemeinschaftlichen Lieferungen, Lieferungen, die gemäß Art. 3 Abs. 3 UStG 1994 im Inland ausgeführt werden (Versandhandel), Dreiecksgeschäften“. Und: „Es bleibt dem Unternehmer unbenommen, auch bei Rechnungen, deren Gesamtbetrag 400 (bis 28.2.2014: 150) Euro nicht übersteigt, Entgelt und Steuerbetrag gesondert auszuweisen.“ Verhältnis zum modellierten Gesetz (§ 11 Abs 6 UStG 1994, `NOR40273699`; Wortlaut mit `--datum 2024-12-09` abgefragt, gleich dem heutigen): **deckt** die Grenze von 400 Euro (`grenze_400`) und den Ausschluss bei Übergang der Steuerschuld nach § 19 Abs 1 zweiter Satz und Abs 1c, den der letzte Satz des Abs 6 anordnet („Das gilt auch in den Fällen des § 19 Abs. 1 zweiter Satz und des § 19 Abs. 1c, wenn sich die Rechnungsausstellung nach den Vorschriften dieses Bundesgesetzes richtet.“). Sie **ergänzt** die Ausschlüsse für innergemeinschaftliche Lieferungen, Versandhandel und Dreiecksgeschäfte, die im Wortlaut des Abs 6 nicht genannt sind. Das Modell schließt die Kleinbetragsrechnung bei Reverse Charge im übrigen Gemeinschaftsgebiet (`kein_klein_bei_reverse_charge_eu`) und in den Fällen von `Umstaende.sonderfall` aus und lässt sie bei Reverse Charge im Inland zu (`reverse_charge_auch_klein`); den Ausschluss nach § 19 Abs 1 zweiter Satz und Abs 1c bildet es über `Umstaende.sonderfall` ab. Die in der Richtlinie zusätzlich genannten Fälle ordnet für innergemeinschaftliche Lieferungen und Dreiecksgeschäfte Art 11 Abs 5 Anhang an, für den Versandhandel gilt dort die Grenze auf Rechnungen nach Art 11 Abs 1 Z 4.
 
 ## Rechtsprechung
 
 Abfrage: `ris.py judikatur "UStG 1994 §11" --gericht Vwgh` (192 Treffer, die ersten zehn gesehen).
+Zu den Ausschlüssen: `ris.py judikatur "UStG 1994 §11 Abs6" --gericht Vwgh --text` am 22. Dezember 2026
+(ein Rechtssatz, eine Vorlage an den EuGH zum falschen Steuersatz; zu den Ausschlüssen sagt er nichts).
 * VwGH 11.6.2026, Ra 2026/13/0071, ECLI:AT:VWGH:2026:RA2026130071.L02: »Der Liefer- oder
   Leistungszeitraum stellt ein Rechnungsmerkmal dar, dessen Fehlen eine formal mangelhafte Rechnung
   begründet (vgl. EuGH 15.9.2016, C-516/14, Barlis 06, Rn 30 ff).« Im Modell fehlt dann `leistungsdatum`
@@ -85,8 +107,26 @@ Abfrage: `ris.py judikatur "UStG 1994 §11" --gericht Vwgh` (192 Treffer, die er
   nicht als Ausnahme, und Abs 1a schreibt UID und Hinweis ohne Betragsgrenze vor.
 * **Eine Kleinbetragsrechnung gibt es nicht für Leistungen im übrigen Gemeinschaftsgebiet mit
   Steuerschuld des Empfängers (`kein_klein_bei_reverse_charge_eu`).**
+* **Auch sonst nicht bei jedem kleinen Betrag (`sonderfall_schliesst_klein_aus`):** bei den Leistungen
+  nach § 19 Abs 1 zweiter Satz und Abs 1c, bei innergemeinschaftlichen Lieferungen, beim
+  innergemeinschaftlichen Versandhandel nach Art 11 Abs 1 Z 4, bei Dreiecksgeschäften und beim
+  Einfuhr-Versandhandel nach Abs 1 Z 2a lit b (bei lit a nur nach der Lesart, dass der Schlussteil auch sie
+  erfasst). Dort gelten auch bei 100 Euro die vollen Pflichtangaben (`sonderfall_volle_rechnung`).
+  Bauleistungen eines inländischen Unternehmers nach § 19 Abs 1a gehören nicht dazu
+  (`reverse_charge_auch_klein`); hat der Leistende im Inland weder Unternehmen noch beteiligte
+  Betriebsstätte, kann zugleich § 19 Abs 1 zweiter Satz mit seinem Ausschluss vorliegen.
+* **Ohne Steuerbetrag (`ohne_steuerbetrag`):** Bei der innergemeinschaftlichen Lieferung (steuerfrei)
+  und beim Dreiecksgeschäft (Steuerschuld des Abnehmers, Art 25 Abs 5) verlangt das Modell keinen
+  Steuerbetrag (Lesart).
 
-**Annahmen:** Die Angaben der Rechnung sind Wahrheitswerte (vorhanden oder nicht); ob die Angabe
+**Annahmen:** Die Rechnung richtet sich nach diesem Bundesgesetz (§ 11 Abs 6 letzter Satz und Art 25
+Abs 4 knüpfen daran an; nach § 11 Abs 1a Satz 4 besteht in den Fällen des § 19 Abs 1 zweiter Satz und
+Abs 1c keine Pflicht nach Abs 1 für Unternehmer aus dem übrigen Gemeinschaftsgebiet, das prüft das Modell
+nicht). Welcher Sonderfall vorliegt, ist Eingabe (`Umstaende.sonderfall`), auch ob seine Voraussetzungen
+(etwa die der Steuerfreiheit) erfüllt sind. Die
+Angabe ist Pflicht; `Umstaende.widerspruechlich` nennt die Verbindungen, die einander ausschließen. **Lesart:** Beim Dreiecksgeschäft ordnet der Text die
+Angaben „zusätzlich“ an und sagt zum Steuerbetrag nichts; das Modell verlangt ihn nicht und verbietet ihn
+nicht. Die Angaben der Rechnung sind Wahrheitswerte (vorhanden oder nicht); ob die Angabe
 inhaltlich ausreicht (§ 11 Abs 3: jede Bezeichnung, die eine eindeutige Feststellung ermöglicht),
 ist nicht geprüft. Gesamtbetrag in Cent einschließlich Umsatzsteuer.
 
@@ -95,8 +135,13 @@ ist nicht geprüft. Gesamtbetrag in Cent einschließlich Umsatzsteuer.
 * Fremdwährung (Abs 1 Z 3 lit f), Schlüsselzahlen (Abs 4), Trennung nach Steuersätzen (Abs 5),
   Anzahlungen und Endrechnungen (Abs 1 Z 4), Gutschriften (Abs 7 und 8), Fahrausweise (Abs 9 bis 11),
   elektronische Rechnung und ihre Echtheit (Abs 2), Berichtigung einer Rechnung und ihre Wirkung auf
-  den Vorsteuerabzug, Fristen für die Rechnungsausstellung im Gemeinschaftsgebiet, Einfuhr-Versandhandel
-  (Abs 1 Z 2a), Verordnungsermächtigung (Abs 15).
+  den Vorsteuerabzug, Fristen für die Rechnungsausstellung im Gemeinschaftsgebiet, die Voraussetzungen des
+  Einfuhr-Versandhandels (Abs 1 Z 2a lit a und b), Verordnungsermächtigung (Abs 15).
+* Aus dem Binnenmarkt-Anhang: der eigene Hinweis auf das Dreiecksgeschäft (Art 25 Abs 4; geprüft ist nur
+  der Hinweis auf die Steuerschuldnerschaft), neue Fahrzeuge (Art 11 Abs 3, Art 1 Abs 7, Art 2), die
+  übrigen Pflichten und Fristen des Art 11.
+* Steuerfreie Umsätze außerhalb der innergemeinschaftlichen Lieferung: Das Modell verlangt dort weiter
+  einen Steuerbetrag.
 * Die Steuerschuld auf Grund der Rechnung (Abs 12, Abs 14) steht nur als Rechenfunktion
   (`schuldetAufGrundRechnung`).
 
@@ -145,6 +190,40 @@ structure Rechnung where
   hinweisSteuerschuldnerschaft : Bool := false
   deriving DecidableEq, Repr
 
+/-- Umsätze, für die das Gesetz die vereinfachte Rechnung unabhängig vom Betrag ausschließt
+    (neben den Leistungen im übrigen Gemeinschaftsgebiet, `Umstaende.reverseChargeEu`). -/
+inductive Sonderfall where
+  /-- Keiner der folgenden Fälle. -/
+  | keiner
+  /-- Sonstige Leistung oder Werklieferung nach § 19 Abs 1 zweiter Satz (Abs 6 letzter Satz). -/
+  | paragraf19Abs1Satz2
+  /-- Lieferung von Gas, Elektrizität, Wärme oder Kälte nach § 19 Abs 1c (Abs 6 letzter Satz). -/
+  | paragraf19Abs1c
+  /-- Steuerfreie innergemeinschaftliche Lieferung (Art 11 Abs 2 und 5 Anhang), auch eines neuen Fahrzeugs
+      an einen in Art 1 Abs 2 Z 2 genannten Erwerber. Der Befreiungshinweis steht im Feld `steuersatz`. -/
+  | innergemeinschaftlicheLieferung
+  /-- Innergemeinschaftliche Lieferung eines neuen Fahrzeugs an einen Erwerber, der nicht in Art 1 Abs 2 Z 2
+      genannt ist (Art 11 Abs 2 Satz 2, Abs 3 und 5 Anhang); an andere gilt `innergemeinschaftlicheLieferung`. -/
+  | neuesFahrzeug
+  /-- Innergemeinschaftlicher Versandhandel nach Art 11 Abs 1 Z 4 Anhang (Art 11 Abs 5). -/
+  | versandhandel
+  /-- Dreiecksgeschäft: Rechnung des Erwerbers nach Art 25 Abs 4 Anhang (Art 11 Abs 5). -/
+  | dreiecksgeschaeft
+  /-- Einfuhr-Versandhandel nach § 11 Abs 1 Z 2a lit a (Sonderregelung § 25b im Inland). Ob der Schlussteil
+      „In diesen Fällen kommt Abs. 6 nicht zur Anwendung“ auch lit a erfasst, sagt der Wortlaut nicht: Die
+      Lesart ist ein Pflichtargument ohne Voreinstellung (offen geführt in `UStG.RechnungUndTarif`,
+      `Kontext.schlussteilAuchLitA`). -/
+  | einfuhrVersandhandelLitA (schlussteilAuchLitA : Bool)
+  /-- Einfuhr-Versandhandel nach § 11 Abs 1 Z 2a lit b. -/
+  | einfuhrVersandhandelLitB
+  deriving DecidableEq, Repr
+
+/-- Ob der Sonderfall § 11 Abs 6 ausschließt (bei Z 2a lit a nach der angegebenen Lesart). -/
+def Sonderfall.schliesstAus : Sonderfall → Bool
+  | .keiner => false
+  | .einfuhrVersandhandelLitA auch => auch
+  | _ => true
+
 /-- Die Umstände des Umsatzes, von denen die Pflichtangaben abhängen. -/
 structure Umstaende where
   /-- lit b: Der leistende Unternehmer hat im Inland Wohnsitz, Sitz, gewöhnlichen Aufenthalt oder
@@ -164,7 +243,19 @@ structure Umstaende where
   /-- Abs 6 letzter Satz: Leistung im übrigen Gemeinschaftsgebiet mit Steuerschuld des Empfängers;
       die vereinfachte Rechnung ist ausgeschlossen. -/
   reverseChargeEu : Bool := false
+  /-- Ein Fall, für den das Gesetz die vereinfachte Rechnung ausschließt. Ohne Voreinstellung: »keiner« ist eine
+      Angabe zum Sachverhalt. -/
+  sonderfall : Sonderfall
   deriving DecidableEq, Repr
+
+/-- Angaben, die einander ausschließen: Reverse Charge im übrigen Gemeinschaftsgebiet zusammen mit einem
+    Sonderfall; Steuerschuld des Empfängers nach § 19 zusammen mit einem Sonderfall außerhalb des § 19 (innergemeinschaftliche
+    Lieferung, neues Fahrzeug, Versandhandel, Dreiecksgeschäft, Einfuhr-Versandhandel). `reverseCharge` und
+    `reverseChargeEu` zugleich sind kein Widerspruch. `UStG.Vorsteuer.abzug` gibt dafür kein Ergebnis. -/
+def Umstaende.widerspruechlich (u : Umstaende) : Bool :=
+  (u.reverseChargeEu && !decide (u.sonderfall = .keiner)) ||
+  (u.reverseCharge && !(decide (u.sonderfall = .keiner) || decide (u.sonderfall = .paragraf19Abs1Satz2) ||
+    decide (u.sonderfall = .paragraf19Abs1c)))
 
 /-- Was an einer Rechnung fehlt oder falsch ist. -/
 inductive Mangel where
@@ -191,28 +282,56 @@ def wenn (b : Bool) (m : Mangel) : List Mangel := if b then [m] else []
 
 /-- § 11 Abs 6: Ob die vereinfachte Rechnung genügt: Gesamtbetrag höchstens 400 Euro oder
     Kleinunternehmer, und kein Fall des Ausschlusses (Abs 6 letzter Satz: Leistung im übrigen
-    Gemeinschaftsgebiet mit Steuerschuld des Empfängers). Die Pflichten des Abs 1a bleiben davon
-    unberührt (`mangelReverseCharge`). -/
+    Gemeinschaftsgebiet mit Steuerschuld des Empfängers, § 19 Abs 1 zweiter Satz und Abs 1c; § 11
+    Abs 1 Z 2a; Art 11 Abs 5 Anhang). Die Pflichten des Abs 1a bleiben davon unberührt
+    (`mangelReverseCharge`). -/
 def kleinbetrag (u : Umstaende) (r : Rechnung) : Bool :=
-  (decide (r.gesamtbetrag ≤ kleinGrenze) || u.kleinunternehmer) && !u.reverseChargeEu
+  (decide (r.gesamtbetrag ≤ kleinGrenze) || u.kleinunternehmer) && !u.reverseChargeEu &&
+    !u.sonderfall.schliesstAus
 
-/-- § 11 Abs 1 Z 3 und Abs 1a: Mängel einer Rechnung nach den vollen Pflichtangaben. -/
+/-- § 11 Abs 1a Satz 1: Steuerschuld des Empfängers im Inland (Reverse Charge, auch als Sonderfall nach § 19
+    Abs 1 zweiter Satz oder Abs 1c angegeben). -/
+def schuldetInland (u : Umstaende) : Bool :=
+  u.reverseCharge || decide (u.sonderfall = .paragraf19Abs1Satz2) ||
+    decide (u.sonderfall = .paragraf19Abs1c)
+
+/-- § 11 Abs 1a Satz 1 bis 3: Ob die Rechnung wie bei Steuerschuld des Empfängers auszustellen ist (UID
+    des Empfängers, Hinweis, kein gesonderter Steuerausweis): Reverse Charge, Leistung im übrigen
+    Gemeinschaftsgebiet mit Rechnungspflicht (Satz 3), § 19 Abs 1 zweiter Satz und Abs 1c. -/
+def schuldetEmpfaenger (u : Umstaende) : Bool :=
+  schuldetInland u || u.reverseChargeEu
+
+/-- Art 11 Abs 2 und Art 25 Abs 4 Anhang: innergemeinschaftliche Lieferung (ohne neue Fahrzeuge) und
+    Dreiecksgeschäft, bei denen die Rechnung beide Umsatzsteuer-Identifikationsnummern nennt. -/
+def binnenmarktMitUid (u : Umstaende) : Bool :=
+  decide (u.sonderfall = .innergemeinschaftlicheLieferung) ||
+    decide (u.sonderfall = .dreiecksgeschaeft)
+
+/-- Innergemeinschaftliche Lieferungen (auch neue Fahrzeuge) und Dreiecksgeschäfte, bei denen das Modell
+    keinen Steuerbetrag verlangt. Ob ein dennoch ausgewiesener Betrag geschuldet wird (§ 11 Abs 12), prüft
+    es nicht als Mangel. -/
+def binnenmarktOhneSteuer (u : Umstaende) : Bool :=
+  binnenmarktMitUid u || decide (u.sonderfall = .neuesFahrzeug)
+
+/-- § 11 Abs 1 Z 3 und Abs 1a, Art 11 Abs 2 und Art 25 Abs 4 Anhang: Mängel einer Rechnung nach den vollen
+    Pflichtangaben. -/
 def mangelVoll (u : Umstaende) (r : Rechnung) : List Mangel :=
   wenn (!r.leistender) .leistenderFehlt ++
   wenn (!r.empfaenger) .empfaengerFehlt ++
   wenn (((decide (uidGrenze < r.gesamtbetrag) && u.leistenderInland && u.anUnternehmer) ||
-      u.reverseCharge) && !r.uidEmpfaenger)
+      schuldetEmpfaenger u || binnenmarktMitUid u) && !r.uidEmpfaenger)
     .uidEmpfaengerFehlt ++
   wenn (!r.leistungsbeschreibung) .leistungsbeschreibungFehlt ++
   wenn (!r.leistungsdatum) .leistungsdatumFehlt ++
   wenn (!r.entgelt) .entgeltFehlt ++
   wenn (!r.steuersatz) .steuersatzFehlt ++
-  wenn (!u.reverseCharge && !r.steuerbetrag) .steuerbetragFehlt ++
+  wenn (!schuldetEmpfaenger u && !binnenmarktOhneSteuer u && !r.steuerbetrag) .steuerbetragFehlt ++
   wenn (!r.ausstellungsdatum) .ausstellungsdatumFehlt ++
   wenn (!r.nummer) .nummerFehlt ++
-  wenn (u.vorsteuerabzugsrecht && !r.uidLeistender) .uidLeistenderFehlt ++
-  wenn (u.reverseCharge && !r.hinweisSteuerschuldnerschaft) .hinweisSteuerschuldnerschaftFehlt ++
-  wenn (u.reverseCharge && r.steuerbetrag) .steuerAusgewiesenTrotzReverseCharge
+  wenn ((u.vorsteuerabzugsrecht || binnenmarktMitUid u) && !r.uidLeistender) .uidLeistenderFehlt ++
+  wenn ((schuldetEmpfaenger u || decide (u.sonderfall = .dreiecksgeschaeft)) &&
+    !r.hinweisSteuerschuldnerschaft) .hinweisSteuerschuldnerschaftFehlt ++
+  wenn (schuldetEmpfaenger u && r.steuerbetrag) .steuerAusgewiesenTrotzReverseCharge
 
 /-- § 11 Abs 1a: Mängel, die bei Reverse Charge zusätzlich zur Kleinbetragsrechnung gelten (UID des
     Empfängers, Hinweis auf die Steuerschuldnerschaft, kein Steuerausweis). Lesart des Modells: Abs 6
@@ -238,7 +357,7 @@ def mangelKlein (r : Rechnung) : List Mangel :=
 def mangel (u : Umstaende) (r : Rechnung) : List Mangel :=
   if kleinbetrag u r then mangelKlein r ++ mangelReverseCharge u r else mangelVoll u r
 
-/-- Die Rechnung erfüllt alle Pflichtangaben. -/
+/-- Die Rechnung erfüllt alle geprüften Pflichtangaben (Grenzen: „Nicht modelliert“ im Dateikopf). -/
 def ordnungsgemaess (u : Umstaende) (r : Rechnung) : Bool := (mangel u r).isEmpty
 
 /-! ## Sätze -/
@@ -253,56 +372,57 @@ theorem voll_genuegt_klein (u : Umstaende) (r : Rechnung) (h : mangelVoll u r = 
 /-- Die Kleinbetragsrechnung braucht keine UID und keine Nummer: Mit nur den fünf Angaben des Abs 6
     (und dem Ausstellungsdatum) ist eine Rechnung über 300 Euro in Ordnung. -/
 theorem klein_ohne_uid_genuegt :
-    ordnungsgemaess {} { gesamtbetrag := 30000, empfaenger := false, nummer := false, steuerbetrag := false } = true := by
+    ordnungsgemaess { sonderfall := .keiner } { gesamtbetrag := 30000, empfaenger := false, nummer := false, steuerbetrag := false } = true := by
   decide
 
-/-- Die Grenze: 400 Euro sind noch Kleinbetrag, 400,01 Euro nicht. -/
-theorem grenze_400 (u : Umstaende) (hr : u.reverseChargeEu = false) :
+/-- Die Grenze: 400 Euro sind noch Kleinbetrag, 400,01 Euro nicht (außerhalb der Ausschlüsse). -/
+theorem grenze_400 (u : Umstaende) (hr : u.reverseChargeEu = false) (hs : u.sonderfall.schliesstAus = false) :
     kleinbetrag u { gesamtbetrag := 40000 } = true ∧
     kleinbetrag u { gesamtbetrag := 40001 } = u.kleinunternehmer := by
-  cases h : u.kleinunternehmer <;> simp [kleinbetrag, kleinGrenze, h, hr]
+  cases h : u.kleinunternehmer <;> simp [kleinbetrag, kleinGrenze, h, hr, hs]
 
 /-- Die UID des Leistungsempfängers ist erst über 10 000 Euro nötig: bei 10 000 Euro nicht, bei
     10 000,01 Euro an einen Unternehmer im Inland schon. -/
 theorem uid_empfaenger_ab_10000 :
-    mangel { anUnternehmer := true } { gesamtbetrag := 1000000 } = [] ∧
-    mangel { anUnternehmer := true } { gesamtbetrag := 1000001 } = [.uidEmpfaengerFehlt] := by decide
+    mangel { sonderfall := .keiner, anUnternehmer := true } { gesamtbetrag := 1000000 } = [] ∧
+    mangel { sonderfall := .keiner, anUnternehmer := true } { gesamtbetrag := 1000001 } = [.uidEmpfaengerFehlt] := by decide
 
 /-- Bei Reverse Charge nennt die Rechnung die UID des Empfängers und den Hinweis, aber keinen
     Steuerbetrag; ein Steuerausweis ist ein Mangel. -/
 theorem reverse_charge_ohne_steuerausweis :
-    mangel { reverseCharge := true }
+    mangel { sonderfall := .keiner, reverseCharge := true }
       { gesamtbetrag := 500000, uidEmpfaenger := true, hinweisSteuerschuldnerschaft := true,
         steuerbetrag := false } = [] ∧
-    mangel { reverseCharge := true }
+    mangel { sonderfall := .keiner, reverseCharge := true }
       { gesamtbetrag := 500000, uidEmpfaenger := true, hinweisSteuerschuldnerschaft := true,
         steuerbetrag := true } = [.steuerAusgewiesenTrotzReverseCharge] := by decide
 
 /-- Keine Kleinbetragsrechnung bei Reverse Charge im übrigen Gemeinschaftsgebiet, auch bei 100
     Euro. -/
 theorem kein_klein_bei_reverse_charge_eu (r : Rechnung) :
-    kleinbetrag { reverseChargeEu := true } r = false := by
+    kleinbetrag { sonderfall := .keiner, reverseChargeEu := true } r = false := by
   simp [kleinbetrag]
 
 /-- Ein Kleinunternehmer (§ 6 Abs 1 Z 27) darf bei jedem Betrag vereinfacht abrechnen, außer bei
-    Reverse Charge im übrigen Gemeinschaftsgebiet (Abs 6 letzter Satz). -/
-example : kleinbetrag { kleinunternehmer := true } { gesamtbetrag := 5000000 } = true ∧
-    kleinbetrag { kleinunternehmer := true, reverseChargeEu := true } { gesamtbetrag := 5000000 } =
+    Reverse Charge im übrigen Gemeinschaftsgebiet (Abs 6 letzter Satz) und in den Sonderfällen
+    (`sonderfall_schliesst_klein_aus`). -/
+example : kleinbetrag { sonderfall := .keiner, kleinunternehmer := true } { gesamtbetrag := 5000000 } = true ∧
+    kleinbetrag { sonderfall := .keiner, kleinunternehmer := true, reverseChargeEu := true } { gesamtbetrag := 5000000 } =
       false := by decide
 
 /-- Reverse Charge im Inland unter 400 Euro (etwa eine Bauleistung über 300 Euro): Auch die
     Kleinbetragsrechnung braucht UID des Empfängers und Hinweis und darf keinen Steuerbetrag
     ausweisen (Abs 1a). Mit diesen Angaben ist sie in Ordnung. -/
 theorem reverse_charge_auch_klein :
-    mangel { reverseCharge := true } { gesamtbetrag := 30000 } =
+    mangel { sonderfall := .keiner, reverseCharge := true } { gesamtbetrag := 30000 } =
       [.uidEmpfaengerFehlt, .hinweisSteuerschuldnerschaftFehlt,
        .steuerAusgewiesenTrotzReverseCharge] ∧
-    mangel { reverseCharge := true }
+    mangel { sonderfall := .keiner, reverseCharge := true }
       { gesamtbetrag := 30000, uidEmpfaenger := true, hinweisSteuerschuldnerschaft := true,
         steuerbetrag := false } = [] := by decide
 
 /-- Bei Reverse Charge über 10 000 Euro erscheint die fehlende UID des Empfängers nur einmal. -/
-example : mangel { reverseCharge := true, anUnternehmer := true }
+example : mangel { sonderfall := .keiner, reverseCharge := true, anUnternehmer := true }
     { gesamtbetrag := 1000001, hinweisSteuerschuldnerschaft := true, steuerbetrag := false } =
       [.uidEmpfaengerFehlt] := by decide
 
@@ -314,6 +434,83 @@ theorem leistungsdatum_pflicht (u : Umstaende) (r : Rechnung) (h : r.leistungsda
   split
   · simp [mangelKlein, wenn, h]
   · simp [mangelVoll, wenn, h]
+
+/-! ## Ausschlüsse der vereinfachten Rechnung -/
+
+/-- § 11 Abs 6 letzter Satz, § 11 Abs 1 Z 2a, Art 11 Abs 5 Anhang: In jedem ausschließenden Sonderfall gibt es
+    keine vereinfachte Rechnung, bei jedem Betrag und auch für Kleinunternehmer. (ausgewiesen: entfaltet die Definition) -/
+theorem sonderfall_schliesst_klein_aus (u : Umstaende) (r : Rechnung) (h : u.sonderfall.schliesstAus = true) :
+    kleinbetrag u r = false := by
+  simp [kleinbetrag, h]
+
+/-- In jedem ausschließenden Sonderfall gelten die vollen Pflichtangaben. (ausgewiesen: entfaltet die Definition) -/
+theorem sonderfall_volle_rechnung (u : Umstaende) (r : Rechnung) (h : u.sonderfall.schliesstAus = true) :
+    mangel u r = mangelVoll u r := by
+  simp [mangel, sonderfall_schliesst_klein_aus u r h]
+
+/-- Art 25 Abs 4 und 5, Art 11 Anhang: Bei innergemeinschaftlicher Lieferung und Dreiecksgeschäft fehlt
+    nie der Steuerbetrag, ebenso beim neuen Fahrzeug. (ausgewiesen: entfaltet die Definition) -/
+theorem ohne_steuerbetrag (u : Umstaende) (r : Rechnung) (h : binnenmarktOhneSteuer u = true) :
+    Mangel.steuerbetragFehlt ∉ mangel u r := by
+  have hs : u.sonderfall.schliesstAus = true := by
+    cases e : u.sonderfall <;> simp_all [binnenmarktOhneSteuer, binnenmarktMitUid, Sonderfall.schliesstAus]
+  rw [sonderfall_volle_rechnung u r hs]
+  simp [mangelVoll, wenn, h]
+
+/-- 100 Euro mit nur den Angaben der Kleinbetragsrechnung: ohne Sonderfall in Ordnung; als Versandhandel
+    oder Einfuhr-Versandhandel fehlen Empfänger und Nummer. -/
+example :
+    let r : Rechnung := { gesamtbetrag := 10000, empfaenger := false, nummer := false }
+    mangel { sonderfall := .keiner } r = [] ∧
+    mangel { sonderfall := .versandhandel } r = [.empfaengerFehlt, .nummerFehlt] ∧
+    mangel { sonderfall := .einfuhrVersandhandelLitB } r = [.empfaengerFehlt, .nummerFehlt] ∧
+    mangel { sonderfall := .einfuhrVersandhandelLitA true } r = [.empfaengerFehlt, .nummerFehlt] ∧
+    mangel { sonderfall := .einfuhrVersandhandelLitA false } r = [] := by decide
+
+/-- Fehlt in einem Sonderfall jede Angabe, meldet die volle Rechnung jede einzeln. -/
+example : mangel { sonderfall := .versandhandel }
+    { gesamtbetrag := 10000, leistender := false, empfaenger := false, leistungsbeschreibung := false,
+      leistungsdatum := false, entgelt := false, steuersatz := false, steuerbetrag := false,
+      ausstellungsdatum := false, nummer := false } =
+    [.leistenderFehlt, .empfaengerFehlt, .leistungsbeschreibungFehlt, .leistungsdatumFehlt, .entgeltFehlt,
+     .steuersatzFehlt, .steuerbetragFehlt, .ausstellungsdatumFehlt, .nummerFehlt] := by decide
+
+/-- § 19 Abs 1 zweiter Satz und Abs 1c, 100 Euro: volle Rechnung mit UID und Hinweis, ohne Steuerausweis. -/
+example :
+    let r : Rechnung :=
+      { gesamtbetrag := 10000, uidEmpfaenger := true, hinweisSteuerschuldnerschaft := true,
+        steuerbetrag := false }
+    mangel { sonderfall := .paragraf19Abs1Satz2 } r = [] ∧
+    mangel { sonderfall := .paragraf19Abs1c } r = [] ∧
+    mangel { sonderfall := .paragraf19Abs1c } { r with nummer := false, steuerbetrag := true } =
+      [.nummerFehlt, .steuerAusgewiesenTrotzReverseCharge] ∧
+    mangel { sonderfall := .paragraf19Abs1Satz2 }
+      { r with uidEmpfaenger := false, hinweisSteuerschuldnerschaft := false } =
+        [.uidEmpfaengerFehlt, .hinweisSteuerschuldnerschaftFehlt] := by decide
+
+/-- Innergemeinschaftliche Lieferung und Dreiecksgeschäft, 100 Euro ohne Steuerbetrag: mit beiden UID in
+    Ordnung (beim Dreiecksgeschäft auch mit Hinweis); ohne die eigene UID nicht. Ein ausgewiesener
+    Steuerbetrag ist hier kein eigener Mangel des Modells. -/
+example :
+    let r : Rechnung :=
+      { gesamtbetrag := 10000, uidEmpfaenger := true, uidLeistender := true, steuerbetrag := false }
+    let d := { r with hinweisSteuerschuldnerschaft := true }
+    mangel { sonderfall := .innergemeinschaftlicheLieferung } r = [] ∧
+    mangel { sonderfall := .innergemeinschaftlicheLieferung }
+      { r with uidLeistender := false, uidEmpfaenger := false } =
+        [.uidEmpfaengerFehlt, .uidLeistenderFehlt] ∧
+    mangel { sonderfall := .dreiecksgeschaeft } d = [] ∧
+    mangel { sonderfall := .dreiecksgeschaeft } r = [.hinweisSteuerschuldnerschaftFehlt] ∧
+    mangel { sonderfall := .dreiecksgeschaeft } { d with uidLeistender := false } =
+      [.uidLeistenderFehlt] ∧
+    mangel { sonderfall := .dreiecksgeschaeft } { d with steuerbetrag := true } = [] ∧
+    mangel { sonderfall := .neuesFahrzeug } { r with uidLeistender := false, uidEmpfaenger := false } = [] ∧
+    kleinbetrag { sonderfall := .neuesFahrzeug } r = false := by decide
+
+/-- § 11 Abs 1a Satz 3: Im übrigen Gemeinschaftsgebiet gelten UID, Hinweis und kein Steuerausweis. -/
+example : mangel { sonderfall := .keiner, reverseChargeEu := true } { gesamtbetrag := 10000 } =
+    [.uidEmpfaengerFehlt, .hinweisSteuerschuldnerschaftFehlt,
+     .steuerAusgewiesenTrotzReverseCharge] := by decide
 
 /-! ## Rechnungsausstellung und Steuerschuld -/
 

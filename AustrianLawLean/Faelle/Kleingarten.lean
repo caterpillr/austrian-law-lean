@@ -123,12 +123,12 @@ def einreichung (ew : Einwendungen) : Einreichung :=
     Einwendung, gilt das Haus als bewilligt. -/
 theorem verfahren :
     untersagungsfristEnde ⟨2027, 3, 15⟩ = ⟨2027, 6, 15⟩ ∧ einwendungsfristEnde ⟨2027, 4, 1⟩ = ⟨2027, 7, 1⟩ ∧
-    einwendungRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ ⟨2027, 6, 20⟩ = true ∧
-    einwendungRechtzeitig ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ ⟨2027, 7, 5⟩ = false ∧
+    einwendungRechtzeitigW ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ ⟨2027, 6, 20⟩ = some .ja ∧
+    einwendungRechtzeitigW ⟨2027, 3, 15⟩ ⟨2027, 4, 1⟩ ⟨2027, 7, 5⟩ = some .nein ∧
     ausgang (einreichung .anhaengig) ⟨2027, 7, 2⟩ = .schwebend ∧
     ausgang (einreichung .abgewiesen) ⟨2027, 7, 2⟩ = .giltAlsBewilligt ∧
     ausgang (einreichung .keine) ⟨2027, 7, 1⟩ = .schwebend ∧
     ausgang (einreichung .keine) ⟨2027, 7, 2⟩ = .giltAlsBewilligt := by
-  decide
+  decide +kernel
 
 end AustrianLawLean.Faelle.Kleingarten

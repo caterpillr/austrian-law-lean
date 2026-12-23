@@ -123,7 +123,8 @@ Für die hier geprüfte Abgrenzung ist kein direkt tragender Rechtssatz belegt. 
 
 ## Nicht modelliert
 
-* Umstellung aller bestehenden Aufrufer (Issue #1045), vollständige Kleinunternehmerprüfung (`Ausgang.kleinunternehmerGesondert`) und automatische Warenklassifikation.
+* Die Ausschlüsse der vereinfachten Rechnung kennt auch `UStG.Rechnung` (`Umstaende.sonderfall`); dieses Modul
+  wählt den Weg weiter über `Kontext.voll`. Ferner: vollständige Kleinunternehmerprüfung (`Ausgang.kleinunternehmerGesondert`) und automatische Warenklassifikation.
 -/
 -- Modultabelle: Rechnungsmerkmale und Steuersatzwechsel | `satz2_braucht_auslandsunternehmer`, `abs1c_braucht_erfassung`, `vereinfachung_ausgeschlossen`, `litA_ohne_lesart_offen`, `litA_nein_vereinfacht`, `litA_ja_vollpruefung`, `keinAbzugAusland`, `betriebsstaette_ohne_inland_unmoeglich`, `schuldner_empfaenger_nur_unter_bedingung`, `vor_stichtag_gilt_alternative`, `nur_ausschliesslich_viereinhalbNeun`, `anlage3_ausschliesslich_viereinhalbNeun`
 
@@ -215,7 +216,7 @@ private def umstaende (k : Kontext) : Umstaende :=
     | _ => true
   { leistenderInland := k.leistenderInland, anUnternehmer := k.anUnternehmer,
     vorsteuerabzugsrecht := k.abzugsrechtLeistender, kleinunternehmer := k.kleinunternehmer,
-    reverseCharge := rc, reverseChargeEu := k.fall == .uebrigeEuRechnungspflicht }
+    reverseCharge := rc, reverseChargeEu := k.fall == .uebrigeEuRechnungspflicht, sonderfall := .keiner }
 
 /-- § 11 Abs 1 Z 2 und Abs 1a: EU-Auslandsfall nur mit Übergang. § 12 Abs 1: Unternehmenseigenschaft des Empfängers für den
     Abzug separat von der Schuldnerschaft prüfen. Die Mängelliste deckt nur die Merkmale des Grundmodells ab.
@@ -379,10 +380,10 @@ private def muster (f : Fall) : Kontext :=
     anUnternehmer := true, abzugsrechtLeistender := !f.auslandErforderlich, kleinunternehmer := false,
     schlussteilAuchLitA := .ja, ausnahmeSatz2 := false, empfaengerErfasst := true }
 private def beispielBeleg : Bezug :=
-  { rechnung := { gesamtbetrag := 30000, nummer := false }, steuer := 5000, umstaende := {} }
+  { rechnung := { gesamtbetrag := 30000, nummer := false }, steuer := 5000, umstaende := { sonderfall := .keiner } }
 /-- Ein Bezug mit vollständiger Rechnung, bei dem allein die Zahlung fehlt. -/
 private def beispielOhneZahlung : Bezug :=
-  { rechnung := { gesamtbetrag := 30000, uidLeistender := true }, steuer := 5000, umstaende := {}, istbesteuerer := true }
+  { rechnung := { gesamtbetrag := 30000, uidLeistender := true }, steuer := 5000, umstaende := { sonderfall := .keiner }, istbesteuerer := true }
 
 example : (match pruefung (muster .uebrigeEuRechnungspflicht) beispielBeleg with | .geprueft _ e => some e | _ => none) =
       some (.nichtAbziehbar .nichtImInland) ∧
