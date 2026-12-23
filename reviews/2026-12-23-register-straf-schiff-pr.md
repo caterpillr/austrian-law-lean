@@ -93,6 +93,8 @@ Docstring sagen.
 
 ## Erledigung
 
+Der Satz `nicht_ausschliessend_erlaubt_nicht` heißt jetzt `ohne_ausschliessende_pflicht`.
+
 | Befund | Erledigung |
 | --- | --- |
 | Klasse 1, `vermerkPflicht` | Eingabe heißt `innerhalbEntscheidbar` und fragt, ob innerhalb von sechs Monaten entschieden werden kann; Docstring, Kopf und Fragen nennen den Wortlaut. |

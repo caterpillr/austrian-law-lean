@@ -38,7 +38,7 @@ innerhalb von sechs Monaten entschieden werden kann, ob es um eine ausländische
 ## Geltungsbeginn
 
 § 2 gilt in der gelesenen Fassung seit dem 1. November 2025 (BGBl. I Nr. 65/2025); § 2 Abs 1 Z 4 war auch Gegenstand von
-BGBl. I Nr. 161/2013 (§ 14 Abs 12, seit 1. Jänner 2014). Die erst mit ECRIS-TCN in Kraft tretenden Teile nennt § 14 Abs 17.
+BGBl. I Nr. 161/2013 (erster Abs 12 des § 14, seit 1. Jänner 2014). Die erst mit ECRIS-TCN in Kraft tretenden Teile nennt § 14 Abs 17.
 Modelliert ist das geltende Recht (Fassung 23. 12. 2026). Die Fassung von § 7 ist mit BGBl. I Nr. 161/2013 am 1. Jänner 2014
 in Kraft getreten (Inkrafttretensbestimmung in § 14 Abs 12 StRegG). § 8 Abs 4 gilt in dieser Fassung seit dem 27. April 2012
 (§ 14 Abs 10, BGBl. I Nr. 29/2012). Die
@@ -116,7 +116,7 @@ open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 inductive Entscheidung where
   /-- lit a: die nachträgliche Festsetzung einer Strafe. -/
   | a
-  /-- lit b: die nachträgliche Bestellung oder Aufhebung eines Bewährungshelfers. -/
+  /-- lit b: die nachträgliche Bestellung eines Bewährungshelfers oder die Aufhebung der Bewährungshilfe. -/
   | b
   /-- lit c: die Begnadigung, Milderung, Umwandlung oder Neubemessung einer Strafe. -/
   | c
@@ -128,7 +128,7 @@ inductive Entscheidung where
   | f
   /-- lit g: das Absehen von der Vollstreckung einer Freiheitsstrafe. -/
   | g
-  /-- lit h: die bedingte Entlassung aus einer Freiheitsstrafe oder darüber, dass die Gefährlichkeit, gegen die sich die Maßnahme richtet, nicht mehr besteht. -/
+  /-- lit h: die bedingte Entlassung aus einer Freiheitsstrafe oder darüber, dass die Gefährlichkeit, gegen die sich die Maßnahme richtet, nicht mehr besteht, oder die bedingte Entlassung aus einer vorbeugenden Maßnahme. -/
   | h
   /-- lit i: den Widerruf der bedingten Entlassung. -/
   | i
@@ -280,5 +280,23 @@ example : benachrichtigungPflicht ⟨2014, 1, 1⟩ true true [] = some true := b
 -- Grenztage zu § 8 Abs 4: am 26. April 2012 offen, ab 27. April 2012 die Regel.
 example : vermerkPflicht ⟨2012, 4, 26⟩ true .ja false true = .offen := by decide
 example : vermerkPflicht ⟨2012, 4, 27⟩ true .ja false true = .ja := by decide
+
+-- Allgemein zu den Stichtagen.
+theorem benachrichtigung_vor_2014 (d : Datum) (b n : Bool) (l : List Entscheidung) (h : Datum.lt d ⟨2014, 1, 1⟩ = true) :
+    benachrichtigungPflicht d b n l = none := by simp [benachrichtigungPflicht, h]
+
+theorem benachrichtigung_ab_2014 (d : Datum) (b n : Bool) (l : List Entscheidung) (h : Datum.lt d ⟨2014, 1, 1⟩ = false) :
+    benachrichtigungPflicht d b n l = some (benachrichtigungNachWortlaut b n l) := by simp [benachrichtigungPflicht, h]
+
+theorem vermerk_vor_april_2012 (d : Datum) (a i anh : Bool) (w : Wertung) (h : Datum.lt d ⟨2012, 4, 27⟩ = true) :
+    vermerkPflicht d a w i anh = .offen := by simp [vermerkPflicht, h]
+
+theorem vermerk_ab_april_2012 (d : Datum) (a i anh : Bool) (w : Wertung) (h : Datum.lt d ⟨2012, 4, 27⟩ = false) :
+    vermerkPflicht d a w i anh = vermerkNachWortlaut a w i anh := by simp [vermerkPflicht, h]
+
+example : benachrichtigungPflicht ⟨2013, 6, 1⟩ true true [] = none := benachrichtigung_vor_2014 _ _ _ _ (by decide)
+example : benachrichtigungPflicht ⟨2026, 12, 23⟩ true true [] = some true := benachrichtigung_ab_2014 _ _ _ _ (by decide)
+example : vermerkPflicht ⟨2011, 1, 1⟩ true .ja false true = .offen := vermerk_vor_april_2012 _ _ _ _ _ (by decide)
+example : vermerkPflicht ⟨2026, 12, 23⟩ true .ja false true = .ja := vermerk_ab_april_2012 _ _ _ _ _ (by decide)
 
 end AustrianLawLean.StRegG.Mitteilungen
