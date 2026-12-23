@@ -1617,6 +1617,7 @@ import AustrianLawLean.Fragen.Miete
 import AustrianLawLean.Fragen.Mietvertragscheck
 import AustrianLawLean.Fragen.Minderheitenrechte
 import AustrianLawLean.Fragen.Monatsfrist
+import AustrianLawLean.Fragen.Musikschulen
 import AustrianLawLean.Fragen.Mutterschutz
 import AustrianLawLean.Fragen.Nachbarn
 import AustrianLawLean.Fragen.Nachtschwerarbeit
@@ -2249,6 +2250,7 @@ import AustrianLawLean.KtnHG.Anwendungsbereich
 import AustrianLawLean.KtnHG.Bewilligung
 import AustrianLawLean.KtnJG.Jagdkarte
 import AustrianLawLean.KtnLWO.Wahlrecht
+import AustrianLawLean.KtnMSchG.Schulgeld
 import AustrianLawLean.KtnOBG.Bewilligung
 import AustrianLawLean.KtnOBG.Strafen
 import AustrianLawLean.KtnPFG.Foerderung
@@ -2435,6 +2437,7 @@ import AustrianLawLean.NOeKGG.Anschluss
 import AustrianLawLean.NOeKGG.Besuch
 import AustrianLawLean.NOeKGG.Pflichtjahr
 import AustrianLawLean.NOeKGG.Strafe
+import AustrianLawLean.NOeMSchG.Schulgeld
 import AustrianLawLean.NOeProstG.Querschnitt
 import AustrianLawLean.NoeRDG.Rettungsdienst
 import AustrianLawLean.NOeSHAG.Ersatz
@@ -2471,6 +2474,7 @@ import AustrianLawLean.OoeKBBG.Betrieb
 import AustrianLawLean.OoeKBBG.Gruppen
 import AustrianLawLean.OoeKBBG.Kindergartenpflicht
 import AustrianLawLean.OoeLBG.Fristen
+import AustrianLawLean.OoeMSchG.Schulgeld
 import AustrianLawLean.OoePolStG.Strafrahmen
 import AustrianLawLean.OoeSHG.Anspruch
 import AustrianLawLean.OoeStrG.Bauabstand
@@ -3063,6 +3067,7 @@ import AustrianLawLean.TirKAG.Kostenbeitrag
 import AustrianLawLean.TirLFG.Kosten
 import AustrianLawLean.TirLFG.Mitglieder
 import AustrianLawLean.TirLTWO.Wahlrecht
+import AustrianLawLean.TirMSchG.Schulgeld
 import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirSG.Sammlung

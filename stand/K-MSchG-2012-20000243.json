@@ -1,0 +1,23 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000243",
+  "indizes": [
+    "55 Kulturförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "K-MSchG 2012",
+      "gesetzesnummer": "20000243",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT40007618",
+      "hash": "sha256:4d464217fac55c3db0e5d66edeb73e3eb1e917a8f47d248444b5b9e1a12a96fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KtnMSchG/Schulgeld.lean"
+      ]
+    }
+  ]
+}
