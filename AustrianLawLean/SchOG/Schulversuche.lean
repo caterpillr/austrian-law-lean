@@ -78,8 +78,10 @@ Fällen mit der Zahl der Zustimmenden.
   ihre Klassen mit), das Verhältnis zu Schulversuchen vor 2024.
 * Der Übergang nach § 130b SchOG (Gesamtfassung gelesen am 23. 12. 2026): Schulversuche auf der Grundlage des § 7 in der Fassung vor
   BGBl. I Nr. 138/2017 enden zu dem in der Bewilligung vorgesehenen Zeitpunkt, spätestens mit Ablauf des 31. August 2027, und § 7 Abs 4
-  ist auf sie anzuwenden. Die hier gerechnete Höchstdauer und die Zustimmung gelten für § 7 in der Fassung seit 1. September 2017
-  (§ 131 Abs 36 Z 2); ob solche alten Versuche in den Anteil nach Abs 8 zählen, sagt § 130b nicht und ist nicht modelliert.
+  ist auf sie anzuwenden. Ob solche alten Versuche in den Anteil nach Abs 8 zählen, sagt § 130b nicht und ist nicht modelliert.
+* Frühere Fassungen des Abs 3: Die hier gerechnete Höchstdauer (das Doppelte der Schulstufen zuzüglich zwei Schuljahre) stammt aus
+  BGBl. I Nr. 121/2024 (§ 131 Abs 51). Nach dem Gesetzestext im Bericht AB 1707 BlgNR XXV. GP (Bildungsreformgesetz 2017) war es
+  zuvor die einfache Zahl der Schulstufen zuzüglich zwei. Was für Versuche aus dieser Zeit gilt, ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 -/
