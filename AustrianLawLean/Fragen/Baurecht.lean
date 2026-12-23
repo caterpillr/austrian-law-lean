@@ -37,8 +37,28 @@ open BauRG.Bestellung in
     und Boden bestimmt werden; Ja, eine Wertsicherung nach einem Index ist zulässig, wenn Ausmaß und Fälligkeit bestimmt
     sind. -/
 theorem frage_bauzins_wertsicherung :
-    bauzinsZulaessig .neu (some ⟨true, true, .wertGrundstueck⟩) = false ∧
-    bauzinsZulaessig .neu (some ⟨true, true, .sonstige⟩) = true := by decide
+    bauzinsZulaessig .neu (some ⟨.ja, .ja, .wertGrundstueck⟩) = .nein ∧
+    bauzinsZulaessig .neu (some ⟨.ja, .ja, .sonstige⟩) = .ja := by decide
+
+open BauRG.Bestellung in
+/-- **Frage:** Wir streiten, ob die Staffelklausel in unserem Baurechtsvertrag das Ausmaß des Bauzinses bestimmt genug regelt. Ist
+    die Bestellung dann zulässig?
+    **Antwort:** Offen, solange nicht entschieden ist, ob das Ausmaß bestimmt ist (§ 3 Abs 2 BauRG; im Modell eine `Wertung`). Hängt
+    das Ausmaß zugleich am Wert von Grund und Boden, ist die Antwort schon jetzt Nein. Angenommen ist ein sonst einwandfreier
+    Vertrag ab dem 1. Juli 1990. -/
+theorem frage_bauzins_bestimmt :
+    zulaessig { muster with bauzins := some ⟨.offen, .ja, .sonstige⟩ } = .offen ∧
+    zulaessig { muster with bauzins := some ⟨.offen, .ja, .wertGrundstueck⟩ } = .nein := by decide
+
+open BauRG.Erloeschen in
+/-- **Frage:** Unser Kredit auf dem Baurecht wird in Annuitäten getilgt, die nur alle zwei Jahre fällig sind. Ist das Pfandrecht
+    trotzdem gesetzmäßig sicher?
+    **Antwort:** Offen: § 7 BauRG nennt die Grenze von höchstens einem Jahr bei den gleichmäßigen Raten, für Annuitäten sagt er
+    dazu nichts. Gleichmäßige Raten alle zwei Jahre erfüllen die Bedingung nicht. Angenommen sind eine Belastung von höchstens der
+    Hälfte des Wertes und eine letzte Zahlung rechtzeitig vor dem Erlöschen. -/
+theorem frage_annuitaeten :
+    pfandsicherheitErfuellt .lax 10000000 20000000 (.annuitaeten 24) ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = .offen ∧
+    pfandsicherheitErfuellt .lax 10000000 20000000 (.gleichmaessigeRaten 24) ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = .nein := by decide
 
 open BauRG.Uebergang1990 in
 /-- **Frage:** In unserem Baurechtsvertrag von 1975 ist der Bauzins an den Verbraucherpreisindex gebunden. Gilt diese Klausel?

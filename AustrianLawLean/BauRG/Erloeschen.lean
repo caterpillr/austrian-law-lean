@@ -36,7 +36,12 @@ Abfragen im RIS (Justiz) am 13. 12. 2026: „BauRG §9“ (1 Treffer), „BauRG 
   Hand entsteht ein Eigentümer-Baurecht.« Nicht modelliert.
 
 Zu § 9 Abs 2 (Entschädigung) und zu § 7 fanden sich keine Rechtssätze (Abfragen „BauRG §9“: nur RS0108048, das den
-Viertelteil nicht berührt; § 7 wurde nicht gesondert abgefragt, die Abfrage „BauRG“ nennt keinen Rechtssatz zu § 7).
+Viertelteil nicht berührt). Zu § 7 am 23. 12. 2026 abgefragt: „BauRG §7“ in den Rechtssätzen (Justiz und VwGH) und in den
+Entscheidungstexten (Justiz, mit Normfilter, auch mit den Suchworten „Baurecht UND Annuitäten“), je 0 Treffer; die Justiz führt die
+Norm bei neueren Entscheidungstexten nicht. Die Suchworte ohne Normfilter geben 6 Treffer (Justiz), überwiegend zum Wohnrecht; keiner
+entscheidet, in welchem Abstand Annuitäten fällig sein müssen. 1 Ob 239/53 (OGH, 1. 4. 1953;
+ECLI:AT:OGH0002:1953:0010OB00239.53.0401.000) gibt § 7 nur im Vorbeigehen wieder (Frage dort: Mündelsicherheit eines
+Liegenschaftsanteils).
 
 ## Befunde
 
@@ -48,6 +53,10 @@ Viertelteil nicht berührt; § 7 wurde nicht gesondert abgefragt, die Abfrage �
 * **Kein Titel unter zwei Jahren Rückstand (`kein_titel_unter_zwei_jahren`):** Für jede Verfallsklausel und jeden Rückstand
   von weniger als zwei vollen Jahren entsteht nie ein Löschungstitel (`verzugsfolge`); bei einer unzulässigen Klausel
   bleibt die Folge ausdrücklich unentschieden (`klauselUnzulaessig`: sie widerspricht § 4 Abs 2, RS0052489).
+* **Annuitäten und Jahresgrenze (`abstand_ueber_jahr`, `annuitaet_ueber_jahr_offen`):** Die Grenze „höchstens einem Jahre“ steht im Wortlaut bei den
+  gleichmäßigen Raten. Für Raten mit größerem Abstand ist die Bedingung nicht erfüllt (`nein`); für Annuitäten mit größerem
+  Abstand antwortet das Modell `offen` (*Lesart* offen gelassen: ob „Annuitäten“ schon jährliche Leistungen voraussetzt oder
+  ohne Grenze gilt, sagt der Wortlaut nicht).
 * **Pfandsicherheit, zwei Lesarten (`lesartStreng_impl_lax`):** „Spätestens im fünften Jahre vor Erlöschen“ lässt sich als
   Ende des fünften Jahres vor dem Erlöschen (`lax`: letzte Rate spätestens vier Jahre vor dem Erlöschen) oder als dessen
   Beginn (`streng`: fünf Jahre vorher) lesen. Für gültige Kalendertage gilt: Ist die Tilgung in der strengen
@@ -56,8 +65,7 @@ Viertelteil nicht berührt; § 7 wurde nicht gesondert abgefragt, die Abfrage �
 
 ## Nicht modelliert
 
-* § 7: Der Wortlaut bindet nur die gleichmäßigen Raten an Zeitabschnitte von höchstens einem Jahr, nicht die Annuitäten; `pfandsicherheitErfuellt` wendet die Zwölf-Monats-Grenze auf beide an (strenger als der Wortlaut bei Annuitäten, *Lesart*).
-* § 7: Ob die Raten „gleichmäßig“ sind oder Annuitäten vereinbart sind, geht als Tatsache ein (`tilgungswieVorgeschrieben`); die
+* § 7: Ob die Raten „gleichmäßig“ sind oder Annuitäten vereinbart sind, geht als Tatsache ein (`Tilgungsart`); die
   Tagesgrenze des Erlöschens (mit Beginn oder Ablauf des Tages) ist nicht festgelegt: Je nach Zählweise ist eine der beiden
   Lesarten an ihrer Grenze um einen Tag verschoben.
 * § 7: Wert des Baurechts (er ist eine Eingabe; die Bewertungsregeln der §§ 16 bis 18 gehören zur Gebühr, nicht hierher),
@@ -68,11 +76,12 @@ Viertelteil nicht berührt; § 7 wurde nicht gesondert abgefragt, die Abfrage �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4 Abs 2, 7, 9 BauRG, § 1374 ABGB, OGH RS0129004 | `entschaedigung_viertel`, `kein_titel_unter_zwei_jahren`, `titel_gdw`, `lesartStreng_impl_lax`
+-- Modultabelle: §§ 4 Abs 2, 7, 9 BauRG, § 1374 ABGB, OGH RS0129004 | `entschaedigung_viertel`, `kein_titel_unter_zwei_jahren`, `titel_gdw`, `lesartStreng_impl_lax`, `annuitaet_ueber_jahr_offen`
 
 namespace AustrianLawLean.BauRG.Erloeschen
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.BauRG.Bestellung
 
 /-! ## § 9 Abs 2: Entschädigung -/
@@ -170,15 +179,44 @@ def tilgungRechtzeitig (l : Lesart) (letzteRate erloschen : Datum) : Bool :=
   | .lax => Datum.le (Datum.plusJahre letzteRate 4) erloschen
   | .streng => Datum.le (Datum.plusJahre letzteRate 5) erloschen
 
+/-- § 7: Wie die Schuld berichtigt wird (Tatsache). Der Abstand zweier Leistungen ist in Monaten angegeben. -/
+inductive Tilgungsart where
+  /-- „durch die vereinbarten Annuitäten“. -/
+  | annuitaeten (abstandMonate : Nat)
+  /-- „durch gleichmäßige in Zeitabschnitten von höchstens einem Jahre fällige Ratenzahlungen“. -/
+  | gleichmaessigeRaten (abstandMonate : Nat)
+  /-- Jede andere Tilgung (etwa endfällig in einem Betrag). -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 7: Ist die Tilgungsart eine der beiden des Wortlauts? Abstände in ganzen Monaten, `0` steht für kürzer als einen Monat. Gleichmäßige Raten bis zu zwölf Monaten Abstand: ja, darüber nein.
+    Annuitäten bis zu zwölf Monaten: ja. Annuitäten mit größerem Abstand: `offen` (die Jahresgrenze steht im Wortlaut nur bei den
+    Raten; ob „Annuitäten“ jährliche Leistungen voraussetzt, ist nicht entschieden). Sonstige: nein. -/
+def tilgungsartPasst : Tilgungsart → Wertung
+  | .annuitaeten n => if n ≤ 12 then .ja else .offen
+  | .gleichmaessigeRaten n => Wertung.ofBool (decide (n ≤ 12))
+  | .sonstige => .nein
+
+/-- **Satz (jeder Abstand über einem Jahr):** Annuitäten sind dann `offen`, gleichmäßige Raten `nein`. -/
+theorem abstand_ueber_jahr (n : Nat) (h : 12 < n) :
+    tilgungsartPasst (.annuitaeten n) = .offen ∧ tilgungsartPasst (.gleichmaessigeRaten n) = .nein := by
+  have h' : ¬ n ≤ 12 := Nat.not_le.2 h
+  simp [tilgungsartPasst, h', Wertung.ofBool]
+
+/-- Beispiel: 24 Monate. -/
+example : tilgungsartPasst (.annuitaeten 24) = .offen ∧ tilgungsartPasst (.gleichmaessigeRaten 24) = .nein :=
+  abstand_ueber_jahr 24 (by decide)
+
 /-- § 7: Das Pfandrecht ist als gesetzmäßig sicher anzusehen, wenn (1) die Belastung nicht die Hälfte des Wertes des
-    Baurechtes übersteigt (`2 · belastung ≤ wert`, Beträge in Cent), (2) die Schuld durch die vereinbarten Annuitäten oder durch gleichmäßige (`tilgungswieVorgeschrieben`, Tatsache) in Zeitabschnitten von höchstens einem
-    Jahr (hier: höchstens 12 Monaten) fällige Raten berichtigt wird und (3) die Schuld spätestens im fünften Jahr vor dem Erlöschen
-    berichtigt sein wird. *Lesart:* Das Gesetz sagt „als gesetzmäßig sicher (§ 1374 a. b. G. B.) anzusehen, wenn“; ob die Bedingungen auch
-    notwendig sind, regelt es nicht, die Funktion beantwortet nur, ob sie erfüllt sind (kein Umkehrschluss).
+    Baurechtes übersteigt (`2 · belastung ≤ wert`, Beträge in Cent), (2) die Schuld durch die vereinbarten Annuitäten oder durch
+    gleichmäßige, höchstens jährlich fällige Raten berichtigt wird (`tilgungsartPasst`) und (3) die Schuld spätestens im fünften
+    Jahr vor dem Erlöschen berichtigt sein wird. *Lesart:* Das Gesetz sagt „als gesetzmäßig sicher (§ 1374 a. b. G. B.) anzusehen,
+    wenn“; ob die Bedingungen auch notwendig sind, regelt es nicht, die Funktion beantwortet nur, ob sie erfüllt sind (`nein`
+    heißt: nicht nach § 7 sicher, kein Umkehrschluss).
     @key 10001732/p7/t1 -/
-def pfandsicherheitErfuellt (l : Lesart) (belastung wert ratenAbstandMonate : Nat) (tilgungswieVorgeschrieben : Bool) (letzteRate erloschen : Datum) : Bool :=
-  decide (2 * belastung ≤ wert) && decide (ratenAbstandMonate ≤ 12) && tilgungswieVorgeschrieben &&
-    tilgungRechtzeitig l letzteRate erloschen
+def pfandsicherheitErfuellt (l : Lesart) (belastung wert : Nat) (art : Tilgungsart) (letzteRate erloschen : Datum) : Wertung :=
+  Wertung.und (Wertung.ofBool (decide (2 * belastung ≤ wert)))
+    (Wertung.und (tilgungsartPasst art) (Wertung.ofBool (tilgungRechtzeitig l letzteRate erloschen)))
 
 /-- Zwischenbehauptung: `plusJahre d 4` liegt nicht nach `plusJahre d 5`. -/
 theorem plusJahre_vier_le_fuenf (d : Datum) (hd : d.gueltig = true) :
@@ -203,38 +241,45 @@ theorem lesartStreng_impl_lax (letzteRate erloschen : Datum) (hl : letzteRate.gu
   have e2 := (Datum.le_iff_schluessel _ _ p5 he).1 h
   exact (Datum.le_iff_schluessel _ _ p4 he).2 (Nat.le_trans e1 e2)
 
-/-- **Satz (die vier Bedingungen, und nur sie):** Das Pfandrecht ist im Modell genau dann gesetzmäßig sicher, wenn die Belastung die
-    Hälfte des Wertes nicht übersteigt, die Raten höchstens zwölf Monate auseinanderliegen, die Tilgung wie vorgeschrieben vereinbart ist und die
-    letzte Rate in der gewählten Lesart rechtzeitig vor dem Erlöschen liegt. -/
-theorem pfandsicherheit_gdw (l : Lesart) (belastung wert ratenAbstandMonate : Nat) (t : Bool) (letzteRate erloschen : Datum) :
-    pfandsicherheitErfuellt l belastung wert ratenAbstandMonate t letzteRate erloschen = true ↔
-      (2 * belastung ≤ wert ∧ ratenAbstandMonate ≤ 12 ∧ t = true ∧ tilgungRechtzeitig l letzteRate erloschen = true) := by
-  simp only [pfandsicherheitErfuellt, Bool.and_eq_true, decide_eq_true_eq]
-  constructor
-  · intro h
-    exact ⟨h.1.1.1, h.1.1.2, h.1.2, h.2⟩
-  · intro h
-    exact ⟨⟨⟨h.1, h.2.1⟩, h.2.2.1⟩, h.2.2.2⟩
+/-- **Satz (die Bedingungen, und nur sie):** Das Pfandrecht ist im Modell genau dann gesetzmäßig sicher, wenn die Belastung die
+    Hälfte des Wertes nicht übersteigt, die Tilgungsart passt und die letzte Rate in der gewählten Lesart rechtzeitig vor dem
+    Erlöschen liegt. -/
+theorem pfandsicherheit_gdw (l : Lesart) (belastung wert : Nat) (art : Tilgungsart) (letzteRate erloschen : Datum) :
+    pfandsicherheitErfuellt l belastung wert art letzteRate erloschen = .ja ↔
+      (2 * belastung ≤ wert ∧ tilgungsartPasst art = .ja ∧ tilgungRechtzeitig l letzteRate erloschen = true) := by
+  unfold pfandsicherheitErfuellt
+  by_cases h : 2 * belastung ≤ wert <;> cases tilgungsartPasst art <;> cases tilgungRechtzeitig l letzteRate erloschen <;>
+    simp [h, Wertung.und, Wertung.ofBool]
 
 /-- **Satz (Pfandsicherheit, Belastungsgrenze beidseitig):** Bei einem Baurecht im Wert von 200 000 € (20 000 000 Cent)
     genügt eine Belastung von 100 000 € (10 000 000 Cent), eine um einen Cent höhere nicht; Raten alle 12 Monate genügen, alle
     13 nicht (letzte Rate 1. 3. 2050, Erlöschen 1. 3. 2100: 50 Jahre). -/
 theorem pfand_grenzen :
-    pfandsicherheitErfuellt .lax 10000000 20000000 12 true ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = true ∧
-    pfandsicherheitErfuellt .lax 10000001 20000000 12 true ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
-    pfandsicherheitErfuellt .lax 10000000 20000000 13 true ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
-    pfandsicherheitErfuellt .lax 10000000 20000000 12 false ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false := by decide
+    pfandsicherheitErfuellt .lax 10000000 20000000 (.gleichmaessigeRaten 12) ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = .ja ∧
+    pfandsicherheitErfuellt .lax 10000001 20000000 (.gleichmaessigeRaten 12) ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = .nein ∧
+    pfandsicherheitErfuellt .lax 10000000 20000000 (.gleichmaessigeRaten 13) ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = .nein ∧
+    pfandsicherheitErfuellt .lax 10000000 20000000 .sonstige ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = .nein := by decide
+
+/-- **Satz (Annuitäten über ein Jahr):** Annuitäten im Abstand von zwölf Monaten genügen, im Abstand von dreizehn Monaten ist das
+    Ergebnis `offen`, während gleichmäßige Raten im selben Abstand nicht genügen; eine zu hohe Belastung oder eine zu späte
+    Tilgung ist auch bei offener Tilgungsart `nein`. -/
+theorem annuitaet_ueber_jahr_offen :
+    pfandsicherheitErfuellt .lax 10000000 20000000 (.annuitaeten 12) ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = .ja ∧
+    pfandsicherheitErfuellt .lax 10000000 20000000 (.annuitaeten 13) ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = .offen ∧
+    pfandsicherheitErfuellt .lax 10000000 20000000 (.gleichmaessigeRaten 13) ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = .nein ∧
+    pfandsicherheitErfuellt .lax 10000001 20000000 (.annuitaeten 13) ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = .nein ∧
+    pfandsicherheitErfuellt .lax 10000000 20000000 (.annuitaeten 13) ⟨2097, 3, 1⟩ ⟨2100, 3, 1⟩ = .nein := by decide
 
 /-- **Satz (Pfandsicherheit, ungerader Wert und späte Tilgung):** Bei einem Baurecht im Wert von 20 000 001 Cent genügt eine Belastung von
     10 000 000 Cent, 10 000 001 Cent (mehr als die Hälfte) nicht; liegt die letzte Rate nur drei Jahre vor dem Erlöschen (1. 3. 2097, Erlöschen
     1. 3. 2100), fehlt die Sicherheit in beiden Lesarten, bei vier Jahren (1. 3. 2096) nur in der strengen. -/
 theorem pfand_ungerade_und_spaet :
-    pfandsicherheitErfuellt .lax 10000000 20000001 12 true ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = true ∧
-    pfandsicherheitErfuellt .lax 10000001 20000001 12 true ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
-    pfandsicherheitErfuellt .lax 10000000 20000000 12 true ⟨2097, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
-    pfandsicherheitErfuellt .streng 10000000 20000000 12 true ⟨2097, 3, 1⟩ ⟨2100, 3, 1⟩ = false ∧
-    pfandsicherheitErfuellt .lax 10000000 20000000 12 true ⟨2096, 3, 1⟩ ⟨2100, 3, 1⟩ = true ∧
-    pfandsicherheitErfuellt .streng 10000000 20000000 12 true ⟨2096, 3, 1⟩ ⟨2100, 3, 1⟩ = false := by decide
+    pfandsicherheitErfuellt .lax 10000000 20000001 (.gleichmaessigeRaten 12) ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = .ja ∧
+    pfandsicherheitErfuellt .lax 10000001 20000001 (.gleichmaessigeRaten 12) ⟨2050, 3, 1⟩ ⟨2100, 3, 1⟩ = .nein ∧
+    pfandsicherheitErfuellt .lax 10000000 20000000 (.gleichmaessigeRaten 12) ⟨2097, 3, 1⟩ ⟨2100, 3, 1⟩ = .nein ∧
+    pfandsicherheitErfuellt .streng 10000000 20000000 (.gleichmaessigeRaten 12) ⟨2097, 3, 1⟩ ⟨2100, 3, 1⟩ = .nein ∧
+    pfandsicherheitErfuellt .lax 10000000 20000000 (.gleichmaessigeRaten 12) ⟨2096, 3, 1⟩ ⟨2100, 3, 1⟩ = .ja ∧
+    pfandsicherheitErfuellt .streng 10000000 20000000 (.gleichmaessigeRaten 12) ⟨2096, 3, 1⟩ ⟨2100, 3, 1⟩ = .nein := by decide
 
 /-- **Satz (Zeitgrenze, beide Lesarten):** Letzte Rate am 1. 3. 2096, Erlöschen am 1. 3. 2100: laxe Lesart erfüllt (vier
     Jahre vorher), strenge nicht (nur vier, nicht fünf Jahre); bei Erlöschen schon am 28. 2. 2100 ist dieselbe Rate auch in
