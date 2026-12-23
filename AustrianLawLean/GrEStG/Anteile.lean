@@ -1,4 +1,5 @@
 import AustrianLawLean.GrEStG.Steuer
+import AustrianLawLean.GrEStG.Uebergang
 
 /-!
 # Grunderwerbsteuer bei Gesellschaften: Gesellschafterwechsel und Anteilsvereinigung (GrEStG § 1 Abs 3 bis 5, § 4 Abs 3 und 4, § 7 Abs 1 Z 2 lit c, § 9 Z 3)
@@ -6,7 +7,7 @@ import AustrianLawLean.GrEStG.Steuer
 Fassung: RIS, geltende Fassung am 4. Dezember 2026, Grunderwerbsteuergesetz 1987 (Gesetzesnummer
 10004531). § 1 (`NOR40269926`, ab 1. Juli 2025), § 4 (`NOR40273537`), § 7 (`NOR40273540`), § 9
 (`NOR40273543`), § 18 (`NOR40273550`, Inkrafttreten). Zum Vergleich die Fassung bis 30. Juni 2025:
-§ 1 (`NOR40205216`).
+§ 1 (`NOR40205216`), und § 9 vom 1. Juli bis 31. Dezember 2025 (`NOR40269932`, am 23. Dezember 2026 gelesen).
 
 Zitate:
 * **§ 1 Abs 3 Satz 1 und Z 1 GrEStG:** „Der Grunderwerbsteuer unterliegen auch folgende Vorgänge,
@@ -123,9 +124,11 @@ Rechtssätze betreffen größtenteils die Fassung bis 30. Juni 2025.
   dem Vorgang dem begünstigten Personenkreis an, wird bei einer Immobiliengesellschaft vom
   Grundstückswert mit 0,5 Prozent besteuert statt vom gemeinen Wert mit 3,5 Prozent. Der Satz gilt
   unter der Annahme, dass der gemeine Wert den Grundstückswert nicht unterschreitet.
-* **Wer schuldet (`schuldner_z1_nur_gesellschaft`, `schuldner_z2_erwerber`):** Erfüllt der Vorgang nur
-  Z 1, schuldet die Gesellschaft; erfüllt er (auch) Z 2, derjenige, in dessen Hand die Anteile
-  vereinigt werden.
+* **Wer schuldet (`schuldner_z1_nur_gesellschaft`, `schuldner_z2_erwerber`, `schuldner_vor_2026`):** Erfüllt der Vorgang nur
+  Z 1, schuldet die Gesellschaft, nur Z 2 derjenige, in dessen Hand die Anteile vereinigt werden. Erfüllt er beide, entscheidet
+  der Tag der Entstehung: ab 1. Jänner 2026 die vereinigende Person (§ 9 Z 3 lit a neu), vom 1. Juli bis 31. Dezember 2025 die
+  Gesellschaft (§ 1 Abs 3 Z 2: „Soweit eine Besteuerung nach Z 1 nicht in Betracht kommt“).
+  Vor dem 1. Juli 2025 nennt das Modul keinen Schuldner.
 * **Vorrang (`z1_geht_vor`):** Wo Z 1 greift, wird nach Z 1 besteuert, Z 2 nur, soweit Z 1 nicht in
   Betracht kommt.
 
@@ -138,6 +141,10 @@ Gesellschafter zum begünstigten Personenkreis gehören und ob eine Immobilienge
 sind Eingaben bzw. (für die Immobiliengesellschaft) die zwei Kriterien des Gesetzes; sie sind dort
 mit „insbesondere“ nicht abschließend. (5) Das Grundstück gehört zum Gesellschaftsvermögen (Z 8) und
 der Gesellschafterbestand vor dem 1. Juli 2025 ist nach § 18 Abs 2w unbeachtlich: beides ist Eingabe.
+
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 23. Dezember 2026, die bei der Review-Behebung geänderten Definitionen (`schuldner`): 16 gültige Mutanten, alle getötet.
 
 ## Nicht modelliert
 
@@ -265,11 +272,16 @@ inductive Schuldner where
   | keinVorgang
   deriving DecidableEq, Repr
 
-/-- § 9 Z 3. -/
-def schuldner (z1erfuellt z2erfuellt : Bool) : Schuldner :=
-  if z2erfuellt then .erwerberDerVereinigung
-  else if z1erfuellt then .gesellschaft
-  else .keinVorgang
+/-- § 9 Z 3 nach dem Tag der Entstehung der Steuerschuld; `none`: vor dem 1. Juli 2025 (die damalige Fassung mit § 1 Abs 2a und 95 Prozent ist nicht
+    gerechnet). Die Neufassung ab 1. Jänner 2026 (§ 18 Abs 2x Satz 2) knüpft als materielle Regel an die Entstehung an (`Uebergang.neu .schuldner2026`). -/
+def schuldner (z1erfuellt z2erfuellt : Bool) (entstanden : AustrianLawLean.Grundlagen.Datum) : Option Schuldner :=
+  if AustrianLawLean.Grundlagen.Datum.lt entstanden (Uebergang.stichtag .budgetbegleitgesetz2025) then none
+  else some (
+    if z1erfuellt && z2erfuellt then
+      if Uebergang.neu .schuldner2026 ⟨none, some entstanden, none, none, none⟩ = some true then .erwerberDerVereinigung else .gesellschaft
+    else if z2erfuellt then .erwerberDerVereinigung
+    else if z1erfuellt then .gesellschaft
+    else .keinVorgang)
 
 /-! ## Bemessung und Steuersatz -/
 
@@ -430,13 +442,21 @@ theorem z1_geht_vor (b : Bool) :
   cases b <;> decide
 
 /-- Befund (§ 9 Z 3 lit b): Erfüllt der Vorgang nur Z 1, schuldet die Gesellschaft. -/
-theorem schuldner_z1_nur_gesellschaft : schuldner true false = .gesellschaft := by decide
+theorem schuldner_z1_nur_gesellschaft :
+    schuldner true false ⟨2026, 1, 1⟩ = some .gesellschaft ∧ schuldner true false ⟨2025, 7, 1⟩ = some .gesellschaft := by decide
 
-/-- Befund (§ 9 Z 3 lit a): Ist Z 2 erfüllt (allein oder mit Z 1), schuldet der Erwerber, in dessen
-    Hand die Anteile vereinigt werden; ist nichts erfüllt, gibt es keinen Schuldner nach § 9 Z 3. -/
+/-- Befund (§ 9 Z 3 lit a): Ab 2026 schuldet bei Z 2 (allein oder mit Z 1) der Erwerber, in dessen Hand die Anteile vereinigt werden; ist nichts
+    erfüllt, gibt es keinen Schuldner nach § 9 Z 3. -/
 theorem schuldner_z2_erwerber :
-    schuldner false true = .erwerberDerVereinigung ∧
-    schuldner true true = .erwerberDerVereinigung ∧ schuldner false false = .keinVorgang := by
+    schuldner false true ⟨2026, 1, 1⟩ = some .erwerberDerVereinigung ∧
+    schuldner true true ⟨2026, 1, 1⟩ = some .erwerberDerVereinigung ∧ schuldner false false ⟨2026, 1, 1⟩ = some .keinVorgang := by
+  decide
+
+/-- Befund (Grenztage 30. Juni / 1. Juli und 31. Dezember 2025 / 1. Jänner 2026): Erfüllt der Vorgang Z 1 und Z 2, schuldete bis Ende 2025 die
+    Gesellschaft; nur Z 2 schon damals die vereinigende Person; davor kein Ergebnis. -/
+theorem schuldner_vor_2026 :
+    schuldner true true ⟨2025, 12, 31⟩ = some .gesellschaft ∧ schuldner true true ⟨2025, 7, 1⟩ = some .gesellschaft ∧
+    schuldner false true ⟨2025, 12, 31⟩ = some .erwerberDerVereinigung ∧ schuldner true true ⟨2025, 6, 30⟩ = none := by
   decide
 
 /-- Befund (§ 4 Abs 4 Satz 2 mit § 7 Abs 1 Z 2 lit c): Gehören alle Gesellschafter vor und nach dem
