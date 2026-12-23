@@ -205,3 +205,8 @@ Danach ergänzt:
 
 * `vorEntlassungUntersuchen` nimmt jetzt die Strafzeit entgegen und beachtet § 156 Abs 2 Satz 2 (`stvgUntersuchungVorEntlassung`).
 * Die Köpfe von `Entlassung` und `Klassifizierung` nennen die Strafzeitgrenzen zu den §§ 134, 135 und 146.
+* § 156 ist vollständig zugeordnet: Entlassung bei Strafzeit bis zwei Wochen und bis zu einem Monat (`stvgEntlassungKurzeStrafe`).
+
+## Gate
+
+Volles Gate am 24. Dezember 2026 auf `a5023513d`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist. Der erste Lauf auf `bb64cca85` war nur bei den Stellen rot: § 156 war erst teilweise zugeordnet; das ist behoben.
