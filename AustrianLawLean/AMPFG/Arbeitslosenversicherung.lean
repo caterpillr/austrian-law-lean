@@ -125,7 +125,10 @@ nennen für bestehende Dienstverhältnisse Z 1 die Jahre 2027 bis 2031, Z 2 die 
 Dienstverhältnisse Z 1 die Jahre 2027 und 2028, Z 2 nur 2027 und Z 3 gar kein Jahr. Das Modell nimmt an: In den nicht genannten
 Jahren und Stufen gilt der Satz nach § 2 Abs 3 (2,95 Prozent, Hälfte von 5,9 Prozent; Lesart, `nicht_genannt_normal`,
 `voller_satz_gdw`). Der Wortlaut ließe auch die Lesart zu, dass § 2a Abs 1 in diesen Jahren ohne Maßgabe weiter gilt (also
-wieder 0, 1 oder 2 Prozent). **Die Materialien zum Budgetbegleitgesetz 2027-2028 (BGBl I Nr 62/2026) stützen die Lesart des
+wieder 0, 1 oder 2 Prozent); dann fiele der Satz etwa in der zweiten Stufe bestehender Dienstverhältnisse von 2,5 Prozent
+(2029) auf 1 Prozent (2030). Alle Sätze über Jahre nach 2027 im Abschnitt „Sprungstellen“ (`anteilDnJahr_monoton`,
+`beitragDn_monoton`, `sprung_weniger_uebrig`, `letzte_sprungstellen`, `keine_sprungstelle_spaet`) gelten unter der Lesart des
+Modells. **Die Materialien zum Budgetbegleitgesetz 2027-2028 (BGBl I Nr 62/2026) stützen die Lesart des
 Modells** (gelesen auf parlament.gv.at am 23. 12. 2026; Auslegungsbehelf, keine Rechtsprechung):
 ErläutRV 523 BlgNR 28. GP, zu Art 66 Z 4 (§ 11 Abs 6 AMPFG): ‚Der gestaffelte Dienstnehmerbeitrag zur
 Arbeitslosenversicherung bei geringem Einkommen gemäß § 2a soll stufenweise abgeschafft werden.‘ und, zu den bestehenden
