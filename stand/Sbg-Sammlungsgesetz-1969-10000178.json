@@ -130,6 +130,20 @@
       "dateien": [
         "AustrianLawLean/SbgSG/Sammlung.lean"
       ]
+    },
+    {
+      "kurz": "Sbg. Sammlungsgesetz 1969",
+      "gesetzesnummer": "10000178",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40002351",
+      "hash": "sha256:6f12d859e6588f848989eae780bfae61945b18e2417611f75f3119058ae722b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgSG/Sammlung.lean"
+      ]
     }
   ]
 }

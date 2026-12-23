@@ -88,6 +88,20 @@
       "dateien": [
         "AustrianLawLean/TirSG/Sammlung.lean"
       ]
+    },
+    {
+      "kurz": "Tir. Sammlungsgesetz 1977",
+      "gesetzesnummer": "20000164",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LTI40004799",
+      "hash": "sha256:d64f51e64a1865a644f5456d2ed2122d96f2e9cb271d5037c0f29de17b86a4cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TirSG/Sammlung.lean"
+      ]
     }
   ]
 }

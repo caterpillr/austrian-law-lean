@@ -1583,6 +1583,17 @@
         "AustrianLawLean/VbgSG/Sammlung.lean"
       ],
       "notiz": "0266/67, drei Rechtssätze zur Fassung 1948, im Kopf"
+    },
+    {
+      "gesichtet": [],
+      "norm": "SammlungsG NÖ 1974 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/KtnSG/Sammlung.lean",
+        "AustrianLawLean/WrSG/Sammlung.lean",
+        "AustrianLawLean/Fragen/Sammlungen.lean"
+      ],
+      "notiz": "90/01/0217 (Förderer-Werbung als bewilligungspflichtige Sammlung), in KtnSG, WrSG und Fragen"
     }
   ]
 }

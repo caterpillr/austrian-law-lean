@@ -1863,6 +1863,7 @@ import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.Grundlagen.Pflichtschablone
 import AustrianLawLean.Grundlagen.Rechtssatz
 import AustrianLawLean.Grundlagen.Richtlinie
+import AustrianLawLean.Grundlagen.Sammlungsrecht
 import AustrianLawLean.Grundlagen.Stufenbau
 import AustrianLawLean.Grundlagen.StufenbauDiagramm
 import AustrianLawLean.Grundlagen.Uhrzeit

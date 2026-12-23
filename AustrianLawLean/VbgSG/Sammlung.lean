@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Sammlungsrecht
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -39,11 +40,17 @@ Zitate (wörtlich, mit […] gekürzt):
 * **§ 9 Abs 4** (ebenda): „Der Ertrag einer nicht bewilligten Sammlung oder ein bestimmungswidrig verwendeter Sammlungsertrag sind für
   verfallen zu erklären.“
 
+## Stichtag
+
+Jede Funktion bekommt den Tag des Sachverhalts und antwortet vor dem 11. 12. 2013 nicht (`none`, `VbgSG.Sammlung.geltungsbeginn`): das späteste
+Inkrafttreten der gebrauchten Paragraphen (§§ 3, 4, 5, 9 laut RIS-Metadaten, § 2 seit 3. 9. 1993, § 1 seit 22. 10. 1969).
+
 ## Rechtsprechung
 
 Suche im RIS am 23. Dezember 2026: Suchwort ‚Sammlungsgesetz‘ in den Entscheidungstexten (Justiz, VfGH, VwGH, Landesverwaltungsgerichte) und
 Norm ‚SammlungsG‘ (VfGH, VwGH, Landesverwaltungsgerichte; auch mit dem Zusatz jedes Landes). Weitere Treffer betreffen das niederösterreichische
-und das oberösterreichische Gesetz, darunter VfGH 4. 10. 1967, G 5, 6/67, und VwGH 28. 11. 1967, 1411/66 (Kompetenz beim Aufruf zum Warenkauf).
+und das oberösterreichische Gesetz, darunter VwGH 28. 11. 1967, 1411/66 (Kompetenz beim Aufruf zum Warenkauf); VfGH 4. 10. 1967, G 5, 6/67,
+ist mit diesen Abfragen kein Treffer und wird nur im Rechtssatz zu 1411/66 zitiert.
 
 * **VwGH 16. 1. 1968, 0266/67** (ECLI:AT:VWGH:1968:1967000266.X02, zu § 2 lit b des Vorarlberger Sammlungsgesetzes 1948, also zu einer früheren Fassung): Zum
   Vertrieb von Waren gehört jede mit dem Absatz zusammenhängende Maßnahme, auch das Ausfüllen eines Bestellscheins. Der geltende § 2 lit b nennt den
@@ -52,15 +59,15 @@ und das oberösterreichische Gesetz, darunter VfGH 4. 10. 1967, G 5, 6/67, und V
 
 ## Befunde
 
-* `ohne_bewilligung_verboten`: Eine öffentliche Sammlung ohne Bewilligung und ohne Ausnahme nach § 3 ist verboten (§ 1 Abs 1, § 9 Abs 1 lit a).
-* `auslandsbezug_bewilligungspflichtig`: Auch eine Sammlung außerhalb des Landes braucht die Bewilligung, wenn sie vom Land aus
+* `vbg_ohne_bewilligung_verboten`: Eine öffentliche Sammlung ohne Bewilligung und ohne Ausnahme nach § 3 ist verboten (§ 1 Abs 1, § 9 Abs 1 lit a).
+* `vbg_auslandsbezug_bewilligungspflichtig`: Auch eine Sammlung außerhalb des Landes braucht die Bewilligung, wenn sie vom Land aus
   veranlasst und geleitet wird (§ 1 Abs 2). Die Tatsache ‚vom Land aus veranlasst und geleitet‘ ist Eingabe.
-* `erteilung_nur_bei_allen_ja`: Die Erteilung ist eine Kann-Vorschrift („kann erteilt werden, wenn“). `ja` im Modell heißt nur, dass
-  alle drei Voraussetzungen bejaht sind; eine Pflicht zur Erteilung entsteht daraus nicht. Die Befugnis, trotz erfüllter
-  Voraussetzungen nicht zu erteilen, ist nicht ausgerechnet.
-* `ankuendigung_vor_bewilligung_verboten`: Vor der Bewilligung ist die öffentliche Ankündigung einer bewilligungspflichtigen
+* `vbg_erteilung_nur_bei_allen_ja`: Die Erteilung ist eine Kann-Vorschrift („kann erteilt werden, wenn“). Liegen alle drei
+  Voraussetzungen vor, heißt der Ausgang `voraussetzungenErfuellt`, nie `zuErteilen`; die Befugnis, trotzdem nicht zu erteilen,
+  ist nicht ausgerechnet.
+* `vbg_ankuendigung_vor_bewilligung_verboten`: Vor der Bewilligung ist die öffentliche Ankündigung einer bewilligungspflichtigen
   Sammlung unzulässig (§ 4 Abs 2).
-* `mindestalter_vierzehn`: Die Bewilligung hat die Vorgabe „mindestens das 14. Lebensjahr vollendet“ zu enthalten (§ 5 Abs 2 lit c).
+* `vbg_mindestalter_vierzehn`: Die Bewilligung hat die Vorgabe „mindestens das 14. Lebensjahr vollendet“ zu enthalten (§ 5 Abs 2 lit c).
   Die Funktion bildet nur den Vergleich der Altersjahre ab; die Regel für die Sammlerin selbst steht in der Bewilligung.
 
 ## Nicht modelliert
@@ -68,6 +75,10 @@ und das oberösterreichische Gesetz, darunter VfGH 4. 10. 1967, G 5, 6/67, und V
 * § 2 lit a und b im Einzelnen (Begriffe „Verpflichtung“, „unmittelbare Einwirkung“): als Tatsache „öffentlich“ zusammengefasst.
 * § 3 Abs 1 lit a bis k im Einzelnen (mit ihren Bedingungen, etwa Schulgebäude in lit c, Eintrittsgeld in lit h, Allgemeinheit des Aufrufs in lit j): als Tatsache
   „ausgenommen“ zusammengefasst.
+* Aufruf im Internet mit Kontonummer: § 3 Abs 1 lit g nimmt Versand, Plakat, Presse, Film und Rundfunk aus, nennt aber weder
+  Internet noch E-Mail; lit j nimmt nur ganz allgemein gehaltene Aufrufe ohne Angabe der Empfangsstelle aus. Ob ein Aufruf im Netz
+  mit Kontonummer bewilligungspflichtig ist, ist offen (`Grundlagen.Sammlungsrecht.netzaufrufBewilligungsfrei`); wer
+  `oeffentlich` und `ausgenommen` setzt, entscheidet diese Auslegungsfrage selbst.
 * § 3 Abs 2 (die Bestimmungen über das Betteln bleiben unberührt): nicht modelliert.
 * § 5 (außer Abs 2 lit c): Zuständigkeit, Inhalt der Bewilligung, Anordnungen und Untersagung nach Abs 3 (`bewilligt` meint eine
   aufrechte Bewilligung), Vorlage nach Abs 4: nicht modelliert.
@@ -76,16 +87,22 @@ und das oberösterreichische Gesetz, darunter VfGH 4. 10. 1967, G 5, 6/67, und V
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 1, 3, 4, 5, 9 VbgSG | `auslandsbezug_bewilligungspflichtig`, `mindestalter_vierzehn`, `erteilung_nur_bei_allen_ja`
+-- Modultabelle: §§ 1, 3, 4, 5, 9 VbgSG | `vbg_auslandsbezug_bewilligungspflichtig`, `vbg_mindestalter_vierzehn`, `vbg_erteilung_nur_bei_allen_ja`
 
 
 namespace AustrianLawLean.VbgSG.Sammlung
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Grundlagen.Sammlungsrecht
+
+/-- Geltungsbeginn: 11. 12. 2013, das späteste Inkrafttreten der gebrauchten Paragraphen (§§ 3, 4, 5, 9; RIS-Metadaten). -/
+def geltungsbeginn : Datum := ⟨2013, 12, 11⟩
 
 /-- Tatsachen über eine Sammlung. Pflichtfelder, ohne Voreinstellung. -/
 structure Sammlung where
-  /-- öffentliche Sammlung nach § 2 lit a oder b -/
+  /-- öffentliche Sammlung nach § 2 lit a oder b. Ob ein Aufruf im Internet mit Kontonummer darunter fällt, ist offen (Kopf). -/
   oeffentlich : Bool
   /-- Ausnahme nach § 3 Abs 1 (kirchlich, Bund, Land, Gemeinde, Schule, Teilnehmer, Vereinsmitglieder, Betrieb, Hausbewohner,
       schriftlich oder über Medien, Spenden bei Veranstaltungen, Anwerbung unterstützender Mitglieder, ganz allgemein gehaltene
@@ -99,27 +116,34 @@ structure Sammlung where
   bewilligt : Bool
 
 /-- Bewilligungspflicht nach § 1 Abs 1 und 2. -/
-def bewilligungspflichtig (s : Sammlung) : Bool :=
+def pflichtRegel (s : Sammlung) : Bool :=
   s.oeffentlich && !s.ausgenommen && (s.imLand || s.vomLandAusVeranlasstUndGeleitet)
 
-/-- Verbotsfreiheit nach § 1 und § 3: `ja`, wenn das Gesetz nicht entgegensteht (nicht öffentlich, ausgenommen, nicht im Land
-    veranlasst, oder bewilligt); `nein`, wenn eine bewilligungspflichtige Sammlung ohne Bewilligung vorliegt. -/
-def verbotFrei (s : Sammlung) : Wertung :=
-  if bewilligungspflichtig s then (if s.bewilligt then .ja else .nein) else .ja
+/-- Die Bewilligungspflicht am Tag `tag`. -/
+def bewilligungspflichtig (tag : Datum) (s : Sammlung) : Option Bool := abGeltung geltungsbeginn tag (pflichtRegel s)
 
-/-- Befund `ohne_bewilligung_verboten`: eine bewilligungspflichtige Sammlung ohne Bewilligung ist verboten. -/
-theorem ohne_bewilligung_verboten (s : Sammlung) (h : bewilligungspflichtig s = true) (hb : s.bewilligt = false) :
-    verbotFrei s = .nein := by
-  simp [verbotFrei, h, hb]
+/-- Die Regel ohne Datum: `ja`, wenn das Gesetz nicht entgegensteht (nicht öffentlich, ausgenommen, nicht im Land veranlasst,
+    oder bewilligt); `nein`, wenn eine bewilligungspflichtige Sammlung ohne Bewilligung vorliegt. -/
+def verbotRegel (s : Sammlung) : Wertung :=
+  if pflichtRegel s then (if s.bewilligt then .ja else .nein) else .ja
 
-/-- Befund `auslandsbezug_bewilligungspflichtig`: eine öffentliche, nicht ausgenommene Sammlung außerhalb des Landes, vom Land aus
-    veranlasst und geleitet, braucht die Bewilligung (die Gegenrichtung zeigt `fremd_nicht_bewilligungspflichtig`). -/
-theorem auslandsbezug_bewilligungspflichtig (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
-    (h3 : s.imLand = false) (h4 : s.vomLandAusVeranlasstUndGeleitet = true) : bewilligungspflichtig s = true := by
-  simp [bewilligungspflichtig, h1, h2, h3, h4]
+/-- Verbotsfreiheit am Tag `tag`; vor dem Geltungsbeginn keine Antwort. -/
+def verbotFrei (tag : Datum) (s : Sammlung) : Option Wertung := abGeltung geltungsbeginn tag (verbotRegel s)
 
-/-- Befund: Eine Sammlung außerhalb des Landes, die nicht vom Land aus veranlasst und geleitet wird, ist nicht bewilligungspflichtig. -/
-theorem fremd_nicht_bewilligungspflichtig : bewilligungspflichtig
+/-- Befund `vbg_ohne_bewilligung_verboten`: eine bewilligungspflichtige Sammlung ohne Bewilligung ist verboten. -/
+theorem vbg_ohne_bewilligung_verboten (s : Sammlung) (h : pflichtRegel s = true) (hb : s.bewilligt = false) :
+    verbotRegel s = .nein := by
+  simp [verbotRegel, h, hb]
+
+/-- Befund `vbg_auslandsbezug_bewilligungspflichtig`: eine öffentliche, nicht ausgenommene Sammlung außerhalb des Landes, vom Land
+    aus veranlasst und geleitet, braucht die Bewilligung (die Gegenrichtung zeigt `vbg_fremd_nicht_bewilligungspflichtig`). -/
+theorem vbg_auslandsbezug_bewilligungspflichtig (s : Sammlung) (h1 : s.oeffentlich = true) (h2 : s.ausgenommen = false)
+    (h3 : s.imLand = false) (h4 : s.vomLandAusVeranlasstUndGeleitet = true) : pflichtRegel s = true := by
+  simp [pflichtRegel, h1, h2, h3, h4]
+
+/-- Befund: Eine Sammlung außerhalb des Landes, die nicht vom Land aus veranlasst und geleitet wird, ist nicht
+    bewilligungspflichtig. -/
+theorem vbg_fremd_nicht_bewilligungspflichtig : pflichtRegel
     { oeffentlich := true, ausgenommen := false, imLand := false, vomLandAusVeranlasstUndGeleitet := false, bewilligt := false } =
     false := by
   decide
@@ -133,46 +157,57 @@ structure Erteilung where
   /-- Rücksichten auf Ansehen, Tourismus, Leistungsfähigkeit stehen nicht entgegen (Wertung) -/
   ruecksichten : Wertung := .offen
 
-/-- Ergebnis der Erteilung: `ja` nur, wenn alle drei Voraussetzungen bejaht sind; ein `nein` bei einer genügt. Die Befugnis, auch
-    bei erfüllten Voraussetzungen nicht zu erteilen, ist nicht ausgerechnet: `ja` heißt „Voraussetzungen erfüllt“, nicht „muss erteilt
-    werden“. -/
-def Erteilung.ergebnis (e : Erteilung) : Wertung :=
-  Wertung.und e.beduerfnis (Wertung.und e.gewaehr e.ruecksichten)
+/-- Fehlt eine Voraussetzung, ist nicht zu erteilen (die Befugnis hängt an ihnen); liegen alle vor, sind sie erfüllt. -/
+def Erteilung.regel (e : Erteilung) : Erteilungsausgang :=
+  Erteilungsausgang.aus .voraussetzungenErfuellt (Wertung.und e.beduerfnis (Wertung.und e.gewaehr e.ruecksichten))
 
-/-- Befund `erteilung_nur_bei_allen_ja`: `ja` genau dann, wenn alle drei Voraussetzungen bejaht sind. -/
-theorem erteilung_nur_bei_allen_ja (e : Erteilung) :
-    e.ergebnis = .ja ↔ e.beduerfnis = .ja ∧ e.gewaehr = .ja ∧ e.ruecksichten = .ja := by
+/-- Der Erteilungsausgang am Tag `tag`. -/
+def Erteilung.ergebnis (tag : Datum) (e : Erteilung) : Option Erteilungsausgang := abGeltung geltungsbeginn tag e.regel
+
+/-- Befund `vbg_erteilung_nur_bei_allen_ja`: Die Voraussetzungen sind genau dann erfüllt, wenn alle drei bejaht sind. -/
+theorem vbg_erteilung_nur_bei_allen_ja (e : Erteilung) :
+    e.regel = .voraussetzungenErfuellt ↔ e.beduerfnis = .ja ∧ e.gewaehr = .ja ∧ e.ruecksichten = .ja := by
   cases e with
   | mk a b c => cases a <;> cases b <;> cases c <;> decide
 
-example : (Erteilung.mk .ja .nein .ja).ergebnis = .nein ∧ (Erteilung.mk .ja .ja .nein).ergebnis = .nein ∧
-    (Erteilung.mk .ja .offen .ja).ergebnis = .offen ∧ (Erteilung.mk .ja .ja .ja).ergebnis = .ja := by
+example : (Erteilung.mk .ja .nein .ja).regel = .zuVersagen ∧ (Erteilung.mk .ja .ja .nein).regel = .zuVersagen ∧
+    (Erteilung.mk .ja .offen .ja).regel = .offen ∧
+    (Erteilung.mk .ja .ja .ja).ergebnis ⟨2013, 12, 11⟩ = some .voraussetzungenErfuellt ∧
+    (Erteilung.mk .ja .ja .ja).ergebnis ⟨2013, 12, 10⟩ = none := by
   decide
 
 /-- § 4 Abs 2: Vor Erteilung der Bewilligung ist die öffentliche Ankündigung unzulässig. Für nicht bewilligungspflichtige
     Sammlungen gilt das nicht. -/
-def ankuendigungZulaessig (s : Sammlung) (angekuendigt : Bool) : Bool :=
-  !angekuendigt || !bewilligungspflichtig s || s.bewilligt
+def ankuendigungRegel (s : Sammlung) (angekuendigt : Bool) : Bool :=
+  !angekuendigt || !pflichtRegel s || s.bewilligt
 
-/-- Befund `ankuendigung_vor_bewilligung_verboten`. -/
-theorem ankuendigung_vor_bewilligung_verboten (s : Sammlung) (h : bewilligungspflichtig s = true) (hb : s.bewilligt = false) :
-    ankuendigungZulaessig s true = false := by
-  simp [ankuendigungZulaessig, h, hb]
+/-- Ist die Ankündigung am Tag `tag` zulässig? -/
+def ankuendigungZulaessig (tag : Datum) (s : Sammlung) (angekuendigt : Bool) : Option Bool :=
+  abGeltung geltungsbeginn tag (ankuendigungRegel s angekuendigt)
 
-example : ankuendigungZulaessig ⟨true, false, true, false, false⟩ true = false ∧
-    ankuendigungZulaessig ⟨true, true, true, false, false⟩ true = true := by
+/-- Befund `vbg_ankuendigung_vor_bewilligung_verboten`. -/
+theorem vbg_ankuendigung_vor_bewilligung_verboten (s : Sammlung) (h : pflichtRegel s = true) (hb : s.bewilligt = false) :
+    ankuendigungRegel s true = false := by
+  simp [ankuendigungRegel, h, hb]
+
+example : ankuendigungZulaessig ⟨2013, 12, 11⟩ ⟨true, false, true, false, false⟩ true = some false ∧
+    ankuendigungZulaessig ⟨2013, 12, 10⟩ ⟨true, false, true, false, false⟩ true = none ∧
+    ankuendigungRegel ⟨true, true, true, false, false⟩ true = true := by
   decide
 
 /-- § 5 Abs 2 lit c: Die Bewilligung muss die Vorgabe „mindestens das 14. Lebensjahr vollendet“ enthalten. Vollendete Jahre
     (Nat). Ausgewiesen: die Funktion vergleicht nur das Alter. -/
-def sammlerAlterVorgabeErfuellt (alter : Nat) : Bool := 14 ≤ alter
+def alterRegel (alter : Nat) : Bool := 14 ≤ alter
 
-/-- Befund `mindestalter_vierzehn`: mit dreizehn Jahren ist die Vorgabe nicht erfüllt, mit vierzehn Jahren ja. -/
-theorem mindestalter_vierzehn : sammlerAlterVorgabeErfuellt 13 = false ∧ sammlerAlterVorgabeErfuellt 14 = true := by
+/-- Erfüllt das Alter die Vorgabe der am Tag `tag` erteilten Bewilligung? -/
+def sammlerAlterVorgabeErfuellt (tag : Datum) (alter : Nat) : Option Bool := abGeltung geltungsbeginn tag (alterRegel alter)
+
+/-- Befund `vbg_mindestalter_vierzehn`: mit dreizehn Jahren ist die Vorgabe nicht erfüllt, mit vierzehn Jahren ja. -/
+theorem vbg_mindestalter_vierzehn : alterRegel 13 = false ∧ alterRegel 14 = true := by
   decide
 
-/-- § 9 Abs 2: Geldstrafe bis zu 700 Euro, in ganzen Cent (Stand RIS 22. Dezember 2026). -/
-def geldstrafeMaxCent : Nat := 70000
+/-- § 9 Abs 2: Geldstrafe bis zu 700 Euro, in ganzen Cent. -/
+def geldstrafeMaxCent (tag : Datum) : Option Nat := abGeltung geltungsbeginn tag 70000
 
 /-- Beispiel: Straßensammlung in Bregenz ohne Bewilligung. -/
 def beispielOhne : Sammlung := ⟨true, false, true, false, false⟩
@@ -180,8 +215,14 @@ def beispielOhne : Sammlung := ⟨true, false, true, false, false⟩
 /-- Beispiel: Sammlung im Land mit Bewilligung. -/
 def beispielBewilligt : Sammlung := ⟨true, false, true, false, true⟩
 
-example : verbotFrei beispielOhne = .nein ∧ verbotFrei beispielBewilligt = .ja := by decide
+example : verbotFrei ⟨2013, 12, 11⟩ beispielOhne = some .nein ∧ verbotFrei ⟨2013, 12, 10⟩ beispielOhne = none ∧
+    verbotRegel beispielBewilligt = .ja ∧ bewilligungspflichtig ⟨2027, 5, 3⟩ beispielOhne = some true ∧
+    sammlerAlterVorgabeErfuellt ⟨2027, 5, 3⟩ 14 = some true ∧
+    geldstrafeMaxCent ⟨2013, 12, 11⟩ = some 70000 ∧ geldstrafeMaxCent ⟨2013, 12, 10⟩ = none := by
+  decide
 
-theorem geldstrafe_cent : geldstrafeMaxCent = 70000 := rfl
+/-- Eine nicht öffentliche Sammlung ist ohne Bewilligung zulässig. -/
+theorem vbg_nicht_oeffentlich_ja : verbotRegel ⟨false, false, true, false, false⟩ = .ja := by
+  decide
 
 end AustrianLawLean.VbgSG.Sammlung

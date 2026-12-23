@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Sammlungsrecht
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -38,11 +39,19 @@ Zitate (wörtlich, mit […] gekürzt):
   Regelung des § 6 Abs 1 nicht Rechnung legt, […] begeht eine Verwaltungsübertretung und ist hiefür von der
   Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 800 Euro zu bestrafen.“
 
+## Stichtag
+
+Jede Funktion bekommt den Tag des Sachverhalts (bei Fristen den Tag der Handlung) und antwortet vor dem 1. 1. 2014 nicht (`none`,
+`KtnSG.Sammlung.geltungsbeginn`). §§ 4 und 6 gelten laut RIS in dieser Fassung seit 1. 1. 2014. Für §§ 1 bis 3 und 9 nennt das RIS den 1. 10. 1983;
+das kann für den heutigen Wortlaut nicht stimmen (§ 2 lit d nennt das Internet, § 9 einen Eurobetrag), und die Änderungsgesetze sind
+nicht gelesen. Darum antwortet das Modell für das ganze Gesetz erst ab dem Inkrafttreten der letzten Novelle (Annahme).
+
 ## Rechtsprechung
 
 Suche im RIS am 23. Dezember 2026: Suchwort ‚Sammlungsgesetz‘ in den Entscheidungstexten (Justiz, VfGH, VwGH, Landesverwaltungsgerichte) und
 Norm ‚SammlungsG‘ (VfGH, VwGH, Landesverwaltungsgerichte; auch mit dem Zusatz jedes Landes). Weitere Treffer betreffen das niederösterreichische
-und das oberösterreichische Gesetz, darunter VfGH 4. 10. 1967, G 5, 6/67, und VwGH 28. 11. 1967, 1411/66 (Kompetenz beim Aufruf zum Warenkauf).
+und das oberösterreichische Gesetz, darunter VwGH 28. 11. 1967, 1411/66 (Kompetenz beim Aufruf zum Warenkauf); VfGH 4. 10. 1967, G 5, 6/67,
+ist mit diesen Abfragen kein Treffer und wird nur im Rechtssatz zu 1411/66 zitiert.
 
 * **VfGH 1. 3. 1982, K II-4/79** (ECLI:AT:VFGH:1982:KII4.1979, VfSlg. 9337, zum Entwurf eines Kärntner Sammlungsgesetzes): Spendensammlungen für
   gemeinnützige und wohltätige Zwecke zu regeln, ist Landessache, soweit nicht besondere Kompetenzen des Bundes bestehen; das Verbot, sie mit
@@ -59,37 +68,47 @@ und das oberösterreichische Gesetz, darunter VfGH 4. 10. 1967, G 5, 6/67, und V
 
 ## Befunde
 
-* `erwerb_nicht_geregelt`: Für Sammlungen mit erwerbswirtschaftlicher Tätigkeit oder mit Bundeszuständigkeit regelt das Gesetz
+* `ktn_erwerb_nicht_geregelt`: Für Sammlungen mit erwerbswirtschaftlicher Tätigkeit oder mit Bundeszuständigkeit regelt das Gesetz
   nichts (§ 1 Abs 2). Das Ergebnis ist deshalb `offen`, nicht `ja`.
 * Die Eigenschaft einer Vereinsaufforderung als Sammlung (§ 1 Abs 4) ist eine Wertung und kein Umkehrschluss aus Abs 3. Im Modell ein
-  Eingabefeld mit Voreinstellung `offen` (`verein_offen_nicht_nein`).
-* `ohne_bewilligung_nein`: Eine Sammlung im Sinne des Abs 3 ohne Ausnahme und ohne Bewilligung ist verboten (§ 1 Abs 1, § 9 Abs 1 lit a).
-* `antrag_vier_wochen_grenze`: „spätestens vier Wochen vor“ Beginn, gezählt als 28 Tage (Lesart). Fällt der 28. Tag auf einen
-  Samstag, Sonntag oder Feiertag, lässt das Modell die Tage bis zum nächsten Werktag offen: für eine zurückgerechnete Frist ordnet
-  der Text keine Verschiebung an.
-* `fehlender_zweck_nein`: Die Bewilligung ist zu erteilen, wenn die Voraussetzungen des § 3 Abs 2 vorliegen (ja); fehlt eine, ist sie
-  nach § 3 Abs 5 zu versagen (nein), sobald die Voraussetzung feststeht. Solange eine Wertung offen ist, bleibt das Ergebnis offen.
-* `rechnung_acht_wochen_grenze`: Die Rechnungslegung ist rechtzeitig bis zum 56. Tag nach Abschluss (Lesart: acht Wochen sind 56 Tage). Endet die
-  Frist an einem Samstag, Sonntag oder Feiertag, genügt der nächste Werktag, gleich ob die Frist verfahrensrechtlich (§ 33 Abs 2 AVG) oder
-  materiell-rechtlich ist (Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen, VwGH 95/18/0786).
-* `foerderbeitritt_ohne_bewilligung_nein`: Steht fest, dass eine Vereinswerbung nur auf Zahlungen zielt, ist sie ohne Ausnahme und ohne Bewilligung verboten.
+  Eingabefeld mit Voreinstellung `offen` (`ktn_verein_offen_nicht_nein`).
+* `ktn_ohne_bewilligung_nein`: Eine Sammlung im Sinne des Abs 3 ohne Ausnahme und ohne Bewilligung ist verboten (§ 1 Abs 1, § 9 Abs 1 lit a).
+* `ktn_antrag_vier_wochen_grenze`: „spätestens vier Wochen vor“ Beginn, gezählt als 28 Tage (Lesart), zurückberechnet: fällt der
+  28. Tag vor Beginn auf einen Sonntag oder Feiertag, ist offen, ob an diesem Tag noch angesucht werden darf; bis zum vorangehenden
+  Werktag ist es sicher rechtzeitig, danach nicht mehr.
+* `ktn_fehlender_zweck_versagen`: Die Bewilligung ist zu erteilen, wenn die Voraussetzungen des § 3 Abs 2 vorliegen; fehlt eine,
+  ist sie nach § 3 Abs 5 zu versagen, sobald die Voraussetzung feststeht. Solange eine Wertung offen ist, bleibt der Ausgang offen.
+* `ktn_rechnung_acht_wochen_grenze`: Die Rechnungslegung ist rechtzeitig bis zum 56. Tag nach Abschluss (Lesart: acht Wochen sind 56
+  Tage). Endet die Frist an einem freien Tag, hängt es an der Fristart: § 33 Abs 2 AVG (verfahrensrechtlich, auch Karfreitag und 24.
+  Dezember) oder Art 5 des Europäischen Übereinkommens über die Berechnung von Fristen (materiellrechtlich, VwGH 95/18/0786). Wo die
+  beiden Regeln verschiedene Ergebnisse geben, ist die Antwort offen.
+* `ktn_vereinswerbung_als_sammlung_ohne_bewilligung_nein`: Steht fest, dass eine Vereinswerbung nur auf Zahlungen zielt, ist sie ohne
+  Ausnahme und ohne Bewilligung verboten.
 
 ## Nicht modelliert
 
-* § 2 lit b, c, e bis m (Schule, Kirche, Vereine, Betriebe, Parteien, Festabzeichen, Feuerwehr, Rotes Kreuz) im Einzelnen: als Tatsache
-  „ausgenommen“ zusammengefasst.
+* § 2 lit a bis m im Einzelnen (Bund, Land, Gemeinde, Schule, Kirche, Vereine, Teilnehmer, Betriebe, Hausbewohner, Festabzeichen,
+  Parteien, Rotes Kreuz, Feuerwehr): als Tatsache `ausgenommen` zusammengefasst. Nach lit d sind Aufrufe im Internet und per
+  elektronischer Post ausgenommen (auch mit Kontonummer: der Text unterscheidet nicht).
 * § 3 Abs 3, 4, 6 und 7 (Auflagen, Festsetzungen im Bescheid, Begriffe gemeinnützig und wohltätig): nicht ausgerechnet.
 * § 4 (Ausweise, Sammellisten, Kennzeichnung vor Beginn) und § 5 (Behörden, Verständigungen): nicht modelliert.
 * § 6 Abs 2 und 3 (Einsicht, Aberkennung der Bewilligung), § 10 (überholt) und § 11 (Inkrafttreten): nicht modelliert.
 * § 7 bis § 8 (Gemeinde, Bundespolizei) und § 9 Abs 1 lit b, c und e und Abs 2 bis 4 (Irreführung, Versuch, Verfall): nicht modelliert.
+
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 1, 2, 3, 6, 9 K-SG | `erwerb_nicht_geregelt`, `antrag_vier_wochen_grenze`, `rechnung_acht_wochen_grenze`
+-- Modultabelle: §§ 1, 2, 3, 6, 9 K-SG | `ktn_erwerb_nicht_geregelt`, `ktn_antrag_vier_wochen_grenze`, `ktn_rechnung_acht_wochen_grenze`
 
 
 namespace AustrianLawLean.KtnSG.Sammlung
 
+open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Grundlagen.Sammlungsrecht
+
+/-- Geltungsbeginn: 1. 1. 2014, das späteste Inkrafttreten der gebrauchten Paragraphen (§ 6); Begründung im Kopf. -/
+def geltungsbeginn : Datum := ⟨2014, 1, 1⟩
 
 /-- Tatsachen über eine Sammlung nach dem K-SG. Pflichtfelder ohne Voreinstellung; die Eigenschaft als Sammlung nach § 1 Abs 4
     (Vereinsaufforderung) ist eine Wertung mit Voreinstellung `offen`. -/
@@ -101,7 +120,8 @@ structure Sammlung where
   vereinsAufforderung : Wertung := .offen
   /-- erwerbswirtschaftliche Tätigkeit oder Bundeszuständigkeit (§ 1 Abs 2) -/
   nichtVomGesetzGeregelt : Bool
-  /-- Ausnahme nach § 2 mit ihren Bedingungen (Bund, Land, Gemeinde, Gemeindeverband, Schule im Schulgebäude, Kirche, Versand und Presse, Vereine, Teilnehmer, Betriebe, Hausbewohner, Festabzeichen,
+  /-- Ausnahme nach § 2 mit ihren Bedingungen (Bund, Land, Gemeinde, Gemeindeverband, Schule im Schulgebäude, Kirche, Versand,
+      elektronische Post, Plakat, Presse, Film, Rundfunk, Internet, Vereine, Teilnehmer, Betriebe, Hausbewohner, Festabzeichen,
       Parteien, Schwarzes Kreuz, Rotes Kreuz, Feuerwehr) -/
   ausgenommen : Bool
   /-- Sammlungsbewilligung liegt vor -/
@@ -111,10 +131,10 @@ structure Sammlung where
 def istSammlung (s : Sammlung) : Wertung :=
   if s.aufforderung then .ja else s.vereinsAufforderung
 
-/-- Verbotsfreiheit nach § 1 Abs 1 und § 2: `ja`, wenn dieses Gesetz nicht entgegensteht (ausgenommen oder bewilligt), `nein`, wenn
-    eine Sammlung ohne Ausnahme und ohne Bewilligung vorliegt, `offen`, wenn das Gesetz nicht gilt (§ 1 Abs 2) oder die Eigenschaft
-    als Sammlung offen ist. -/
-def verbotFrei (s : Sammlung) : Wertung :=
+/-- Die Regel ohne Datum: `ja`, wenn dieses Gesetz nicht entgegensteht (ausgenommen oder bewilligt), `nein`, wenn eine Sammlung
+    ohne Ausnahme und ohne Bewilligung vorliegt, `offen`, wenn das Gesetz nicht gilt (§ 1 Abs 2) oder die Eigenschaft als Sammlung
+    offen ist. -/
+def verbotRegel (s : Sammlung) : Wertung :=
   if s.nichtVomGesetzGeregelt then .offen
   else if s.ausgenommen then .ja
   else
@@ -123,36 +143,39 @@ def verbotFrei (s : Sammlung) : Wertung :=
     | .nein => .ja
     | .offen => if s.bewilligt then .ja else .offen
 
-/-- Befund `erwerb_nicht_geregelt`: Ohne Geltung des Gesetzes (§ 1 Abs 2) ist das Ergebnis `offen`, auch wenn alles andere erfüllt ist. -/
-theorem erwerb_nicht_geregelt (s : Sammlung) (h : s.nichtVomGesetzGeregelt = true) : verbotFrei s = .offen := by
-  simp [verbotFrei, h]
+/-- Verbotsfreiheit am Tag `tag`; vor dem Geltungsbeginn keine Antwort. -/
+def verbotFrei (tag : Datum) (s : Sammlung) : Option Wertung := abGeltung geltungsbeginn tag (verbotRegel s)
 
-/-- Befund `ohne_bewilligung_nein`: Eine Sammlung nach § 1 Abs 3 ohne Ausnahme und ohne Bewilligung ist verboten. -/
-theorem ohne_bewilligung_nein (s : Sammlung) (h1 : s.aufforderung = true)
+/-- Befund `ktn_erwerb_nicht_geregelt`: Ohne Geltung des Gesetzes (§ 1 Abs 2) ist das Ergebnis `offen`, auch wenn alles andere
+    erfüllt ist. -/
+theorem ktn_erwerb_nicht_geregelt (s : Sammlung) (h : s.nichtVomGesetzGeregelt = true) : verbotRegel s = .offen := by
+  simp [verbotRegel, h]
+
+/-- Befund `ktn_ohne_bewilligung_nein`: Eine Sammlung nach § 1 Abs 3 ohne Ausnahme und ohne Bewilligung ist verboten. -/
+theorem ktn_ohne_bewilligung_nein (s : Sammlung) (h1 : s.aufforderung = true)
     (h2 : s.nichtVomGesetzGeregelt = false) (h3 : s.ausgenommen = false) (h4 : s.bewilligt = false) :
-    verbotFrei s = .nein := by
-  simp [verbotFrei, istSammlung, h1, h2, h3, h4]
+    verbotRegel s = .nein := by
+  simp [verbotRegel, istSammlung, h1, h2, h3, h4]
 
 /-- Befund: Ausnahme nach § 2 steht dem Gesetz nicht entgegen. -/
-theorem ausnahme_ja (s : Sammlung) (h1 : s.nichtVomGesetzGeregelt = false) (h2 : s.ausgenommen = true) :
-    verbotFrei s = .ja := by
-  simp [verbotFrei, h1, h2]
+theorem ktn_ausnahme_ja (s : Sammlung) (h1 : s.nichtVomGesetzGeregelt = false) (h2 : s.ausgenommen = true) :
+    verbotRegel s = .ja := by
+  simp [verbotRegel, h1, h2]
 
 /-- Befund: Eine Vereinsaufforderung, deren Eigenschaft als Sammlung offen ist, ergibt ohne Bewilligung `offen`, nicht `nein`. -/
-theorem verein_offen_nicht_nein (s : Sammlung) (h1 : s.aufforderung = false) (h2 : s.vereinsAufforderung = .offen)
+theorem ktn_verein_offen_nicht_nein (s : Sammlung) (h1 : s.aufforderung = false) (h2 : s.vereinsAufforderung = .offen)
     (h3 : s.nichtVomGesetzGeregelt = false) (h4 : s.ausgenommen = false) (h5 : s.bewilligt = false) :
-    verbotFrei s = .offen := by
-  simp [verbotFrei, istSammlung, h1, h2, h3, h4, h5]
+    verbotRegel s = .offen := by
+  simp [verbotRegel, istSammlung, h1, h2, h3, h4, h5]
 
-/-- Befund `foerderbeitritt_ohne_bewilligung_nein`: Eine Vereinsaufforderung, die nur eine finanzielle Zuwendung bezweckt (§ 1 Abs 4 bejaht), ist
-    ohne Ausnahme und ohne Bewilligung verboten. Die Wertung ist so getroffen wie in VwGH 13. 2. 1991, 90/01/0217
-    (ECLI:AT:VWGH:1991:1990010217.X01) zum niederösterreichischen Gesetz (Analogie). -/
-theorem foerderbeitritt_ohne_bewilligung_nein (s : Sammlung) (h1 : s.vereinsAufforderung = .ja)
+/-- Befund `ktn_vereinswerbung_als_sammlung_ohne_bewilligung_nein`: Ist die Wertung des § 1 Abs 4 bejaht (die Aufforderung bezweckt
+    nur eine finanzielle Zuwendung), ist die Werbung ohne Ausnahme und ohne Bewilligung verboten. So hat der VwGH 13. 2. 1991,
+    90/01/0217 (ECLI:AT:VWGH:1991:1990010217.X01) zum niederösterreichischen Gesetz die Werbung von ‚Förderern‘ bewertet (Analogie;
+    die Wertung selbst beweist das Modell nicht). -/
+theorem ktn_vereinswerbung_als_sammlung_ohne_bewilligung_nein (s : Sammlung) (h1 : s.vereinsAufforderung = .ja)
     (h2 : s.nichtVomGesetzGeregelt = false) (h3 : s.ausgenommen = false) (h4 : s.bewilligt = false) :
-    verbotFrei s = .nein := by
-  simp [verbotFrei, istSammlung, h1, h2, h3, h4]
-
-example : verbotFrei ⟨false, .ja, false, false, false⟩ = .nein := foerderbeitritt_ohne_bewilligung_nein _ rfl rfl rfl rfl
+    verbotRegel s = .nein := by
+  simp [verbotRegel, istSammlung, h1, h2, h3, h4]
 
 /-- Beispiel: Straßensammlung ohne Bewilligung. -/
 def beispielOhne : Sammlung := ⟨true, .offen, false, false, false⟩
@@ -160,34 +183,46 @@ def beispielOhne : Sammlung := ⟨true, .offen, false, false, false⟩
 /-- Beispiel: Vereinsaufforderung mit Bewilligung. -/
 def beispielVerein : Sammlung := ⟨false, .ja, false, false, true⟩
 
-example : verbotFrei beispielOhne = .nein ∧ verbotFrei beispielVerein = .ja := by decide
-
-example : verbotFrei ⟨false, .offen, false, false, false⟩ = .offen := by decide
-
-example : verbotFrei ⟨true, .offen, true, false, false⟩ = .offen ∧ verbotFrei ⟨true, .offen, false, true, false⟩ = .ja := by decide
+example : verbotFrei ⟨2014, 1, 1⟩ beispielOhne = some .nein ∧ verbotFrei ⟨2013, 12, 31⟩ beispielOhne = none ∧
+    verbotRegel beispielVerein = .ja ∧ verbotRegel ⟨false, .offen, false, false, false⟩ = .offen ∧
+    verbotRegel ⟨true, .offen, true, false, false⟩ = .offen ∧ verbotRegel ⟨true, .offen, false, true, false⟩ = .ja := by
+  decide
 
 /-! ## Antrag und Rechnungslegung (§ 3 Abs 1, § 6 Abs 1) -/
 
-/-- § 3 Abs 1: Antrag „spätestens vier Wochen vor dem beabsichtigten Beginn“, in Tagen gezählt (Lesart: 28). `verschiebung` ist
-    die Zahl der Tage vom 28. Tag vor Beginn bis zum nächsten Werktag (0 an einem Werktag). -/
-def antragRechtzeitig (tageVorBeginn verschiebung : Nat) : Wertung :=
-  if 28 ≤ tageVorBeginn then .ja
-  else if 28 ≤ tageVorBeginn + verschiebung then .offen
-  else .nein
+/-- § 3 Abs 1: Antrag „spätestens vier Wochen vor dem beabsichtigten Beginn“ eingebracht, in Tagen gezählt (Lesart: 28) und
+    zurückberechnet. `eingang` ist der Tag der Einbringung. -/
+def antragRechtzeitig (beginn eingang : Datum) : Option Wertung :=
+  abGeltung geltungsbeginn eingang
+    ((Fristfunktion.rueckwaerts.ende (argKalender .offen) (beginn.toTag - 28)).rechtzeitig eingang.toTag)
 
-/-- Befund `antrag_vier_wochen_grenze`. -/
-theorem antrag_vier_wochen_grenze : antragRechtzeitig 28 0 = .ja ∧ antragRechtzeitig 27 0 = .nein ∧
-    antragRechtzeitig 27 1 = .offen ∧ antragRechtzeitig 26 1 = .nein := by decide
+/-- Befund `ktn_antrag_vier_wochen_grenze`: Beginn Montag, 28. 6. 2027: 31. 5. rechtzeitig, 1. 6. nicht. Beginn Sonntag, 27. 6.:
+    der 28. Tag davor ist Sonntag, 30. 5.: Samstag sicher, Sonntag offen, Montag zu spät. Karfreitag (26. 3.) und 24. Dezember
+    verschieben rückwärts nicht. -/
+theorem ktn_antrag_vier_wochen_grenze :
+    antragRechtzeitig ⟨2027, 6, 28⟩ ⟨2027, 5, 31⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 6, 28⟩ ⟨2027, 6, 1⟩ = some .nein ∧
+    antragRechtzeitig ⟨2027, 6, 27⟩ ⟨2027, 5, 29⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 6, 27⟩ ⟨2027, 5, 30⟩ = some .offen ∧
+    antragRechtzeitig ⟨2027, 6, 27⟩ ⟨2027, 5, 31⟩ = some .nein ∧
+    antragRechtzeitig ⟨2027, 4, 23⟩ ⟨2027, 3, 26⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 4, 23⟩ ⟨2027, 3, 27⟩ = some .nein ∧
+    antragRechtzeitig ⟨2027, 1, 21⟩ ⟨2026, 12, 24⟩ = some .ja ∧ antragRechtzeitig ⟨2027, 1, 21⟩ ⟨2026, 12, 25⟩ = some .nein ∧
+    antragRechtzeitig ⟨2014, 2, 1⟩ ⟨2013, 12, 31⟩ = none := by
+  decide
 
-/-- § 6 Abs 1: Rechnungslegung „spätestens acht Wochen nach Abschluss“, in Tagen 56. `verschiebung` ist die Zahl der Tage vom
-    56. Tag bis zum nächsten Werktag; um sie verlängert sich die Frist (§ 33 Abs 2 AVG, wenn sie verfahrensrechtlich ist, sonst Art 5 EuFrÜb
-    nach VwGH 95/18/0786; beide Wege führen zum nächsten Werktag). -/
-def rechnungRechtzeitig (tageNachAbschluss verschiebung : Nat) : Wertung :=
-  if tageNachAbschluss ≤ 56 + verschiebung then .ja else .nein
+/-- § 6 Abs 1: Rechnungslegung „spätestens acht Wochen nach Abschluss“ (56 Tage, Lesart). Offen ist, ob § 33 Abs 2 AVG oder Art 5
+    EuFrÜb gilt: nur übereinstimmende Ergebnisse sind `ja` oder `nein`. `rechnung` ist der Tag der Rechnungslegung. -/
+def rechnungRechtzeitig (abschluss rechnung : Datum) : Option Wertung :=
+  abGeltung geltungsbeginn rechnung (rechtzeitigAvgOderArt5 (abschluss.plusTage 56) rechnung)
 
-/-- Befund `rechnung_acht_wochen_grenze`. -/
-theorem rechnung_acht_wochen_grenze : rechnungRechtzeitig 56 0 = .ja ∧ rechnungRechtzeitig 57 0 = .nein ∧
-    rechnungRechtzeitig 57 1 = .ja ∧ rechnungRechtzeitig 58 1 = .nein := by decide
+/-- Befund `ktn_rechnung_acht_wochen_grenze`: Abschluss 29. 10. 2026: der 56. Tag ist Donnerstag, 24. 12.: nach § 33 Abs 2 AVG
+    reicht Montag, 28. 12., nach Art 5 nicht, also offen. Abschluss 29. 1. 2027: der 56. Tag ist Karfreitag, 26. 3.: bis dahin
+    sicher, bis Dienstag, 30. 3. offen. Abschluss 1. 3. 2027: der 56. Tag ist Montag, 26. 4. -/
+theorem ktn_rechnung_acht_wochen_grenze :
+    rechnungRechtzeitig ⟨2026, 10, 29⟩ ⟨2026, 12, 24⟩ = some .ja ∧ rechnungRechtzeitig ⟨2026, 10, 29⟩ ⟨2026, 12, 28⟩ = some .offen ∧
+    rechnungRechtzeitig ⟨2026, 10, 29⟩ ⟨2026, 12, 29⟩ = some .nein ∧
+    rechnungRechtzeitig ⟨2027, 1, 29⟩ ⟨2027, 3, 26⟩ = some .ja ∧ rechnungRechtzeitig ⟨2027, 1, 29⟩ ⟨2027, 3, 30⟩ = some .offen ∧
+    rechnungRechtzeitig ⟨2027, 1, 29⟩ ⟨2027, 3, 31⟩ = some .nein ∧
+    rechnungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 26⟩ = some .ja ∧ rechnungRechtzeitig ⟨2027, 3, 1⟩ ⟨2027, 4, 27⟩ = some .nein := by
+  decide
 
 /-! ## Erteilung (§ 3 Abs 2) -/
 
@@ -203,28 +238,39 @@ structure Erteilung where
   /-- lit c: die vorgesehene Entlohnung ist angemessen (Wertung) -/
   entlohnung : Wertung := .offen
 
-/-- § 3 Abs 2 „ist zu erteilen, wenn“ und Abs 5 „ist zu versagen, wenn eine der Voraussetzungen nach Abs 2 nicht vorliegt“:
-    `ja` nur, wenn alle Voraussetzungen bejaht sind; `nein`, wenn eine feststeht (verneint); sonst `offen`. -/
-def Erteilung.ergebnis (e : Erteilung) : Wertung :=
-  if !e.zweck then .nein
-  else Wertung.und e.verlaesslich (if e.entlohnungVorgesehen then e.entlohnung else .ja)
+/-- § 3 Abs 2 „ist zu erteilen, wenn“ und Abs 5 „ist zu versagen, wenn eine der Voraussetzungen nach Abs 2 nicht vorliegt“. -/
+def Erteilung.regel (e : Erteilung) : Erteilungsausgang :=
+  Erteilungsausgang.aus .zuErteilen
+    (if !e.zweck then .nein else Wertung.und e.verlaesslich (if e.entlohnungVorgesehen then e.entlohnung else .ja))
 
-/-- Befund `fehlender_zweck_nein`: Fehlt die Zweckbestimmung, ist die Bewilligung zu versagen (§ 3 Abs 5). -/
-theorem fehlender_zweck_nein (e : Erteilung) (h : e.zweck = false) : e.ergebnis = .nein := by
-  simp [Erteilung.ergebnis, h]
+/-- Der Erteilungsausgang am Tag `tag`. -/
+def Erteilung.ergebnis (tag : Datum) (e : Erteilung) : Option Erteilungsausgang := abGeltung geltungsbeginn tag e.regel
 
-example : (Erteilung.mk false .ja false .ja).ergebnis = .nein := fehlender_zweck_nein _ rfl
+/-- Befund `ktn_fehlender_zweck_versagen`: Fehlt die Zweckbestimmung, ist die Bewilligung zu versagen (§ 3 Abs 5). -/
+theorem ktn_fehlender_zweck_versagen (e : Erteilung) (h : e.zweck = false) : e.regel = .zuVersagen := by
+  simp [Erteilung.regel, h, Erteilungsausgang.aus]
 
-/-- Befund: alle Voraussetzungen bejaht ergeben `ja`; ohne vorgesehene Entlohnung zählt lit c nicht; eine verneinte Wertung
-    ergibt `nein`, eine offene bleibt offen. -/
-theorem alle_ja_erteilt : (Erteilung.mk true .ja true .ja).ergebnis = .ja ∧ (Erteilung.mk true .ja false .nein).ergebnis = .ja ∧
-    (Erteilung.mk true .ja true .nein).ergebnis = .nein ∧ (Erteilung.mk true .offen false .offen).ergebnis = .offen := by decide
+/-- Befund: alle Voraussetzungen bejaht: zu erteilen; ohne vorgesehene Entlohnung zählt lit c nicht; eine verneinte Wertung
+    führt zur Versagung, eine offene bleibt offen. -/
+theorem ktn_alle_ja_erteilt : (Erteilung.mk true .ja true .ja).regel = .zuErteilen ∧
+    (Erteilung.mk true .ja false .nein).regel = .zuErteilen ∧ (Erteilung.mk true .ja true .nein).regel = .zuVersagen ∧
+    (Erteilung.mk true .offen false .offen).regel = .offen := by
+  decide
+
+example : (Erteilung.mk true .ja true .ja).ergebnis ⟨2014, 1, 1⟩ = some .zuErteilen ∧
+    (Erteilung.mk true .ja true .ja).ergebnis ⟨2013, 12, 31⟩ = none := by
+  decide
 
 /-! ## Strafe (§ 9 Abs 1) -/
 
-/-- § 9 Abs 1: Geldstrafe bis zu 800 Euro, in ganzen Cent (Stand RIS 22. Dezember 2026). -/
-def geldstrafeMaxCent : Nat := 80000
+/-- § 9 Abs 1: Geldstrafe bis zu 800 Euro, in ganzen Cent. -/
+def geldstrafeMaxCent (tag : Datum) : Option Nat := abGeltung geltungsbeginn tag 80000
 
-theorem geldstrafe_cent : geldstrafeMaxCent = 80000 := rfl
+example : geldstrafeMaxCent ⟨2014, 1, 1⟩ = some 80000 ∧ geldstrafeMaxCent ⟨2013, 12, 31⟩ = none := by decide
+
+/-- Was keine Sammlung ist, braucht keine Bewilligung; mit Bewilligung schadet die offene Einordnung nicht. -/
+theorem ktn_grenzfaelle_keine_sammlung_bewilligt :
+    verbotRegel ⟨false, .nein, false, false, false⟩ = .ja ∧ verbotRegel ⟨false, .offen, false, false, true⟩ = .ja := by
+  decide
 
 end AustrianLawLean.KtnSG.Sammlung
