@@ -6,7 +6,7 @@ import AustrianLawLean.StVG.BedingteEntlassung
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, StVG (Gesetzesnummer `10002135`): § 144a (`NOR40235961`), § 146 (`NOR40281238`), seit 1. November 2026, davor `NOR12028308`, § 149 (`NOR40180956`), § 150a (`NOR12037154`).
 
-§ 144a gilt seit 1. Jänner 2022 (§ 181 Abs 30), § 149 Abs 5 seit 1. Juni 2016 (§ 181 Abs 28). § 146 Abs 2 erhielt zum 1. November 2026 den Satz über die Datenübermittlung (§ 181 Abs 34); der ältere Wortlaut ist ab 1. Jänner 2011 gelesen. Davor gibt das Modul zu diesen Regeln keine Antwort. Bei Strafzeit bis 18 Monate gelten die §§ 147 bis 152b dem Sinne nach (§ 153 Abs 1); die §§ 146 und 149 Abs 1 gelten bei Strafzeit über drei Monaten (§ 154, `StVG.Vollzugsformen.vorbereitungPflicht`).
+§ 144a gilt seit 1. Jänner 2022 (§ 181 Abs 30), § 149 Abs 5 seit 1. Juni 2016 (§ 181 Abs 28). § 146 Abs 2 erhielt zum 1. November 2026 den Satz über die Datenübermittlung (§ 181 Abs 34); der ältere Wortlaut ist ab 1. Jänner 2011 gelesen. Davor gibt das Modul zu diesen Regeln keine Antwort. Bei Strafzeit bis 18 Monate gelten die §§ 147 bis 152b dem Sinne nach (§ 153 Abs 1); § 149 Abs 1 gilt nach § 153 Abs 1 also auch bis 18 Monate ohne Untergrenze. § 146 gilt bei Strafzeit über drei Monaten (§ 154, `StVG.Vollzugsformen.vorbereitungPflicht`); die Funktionen dazu nehmen diese Strafzeit nicht entgegen.
 
 Zitate:
 * **§ 144a StVG:**
@@ -105,7 +105,8 @@ def mitwirkungErmoeglichen (tag : Datum) (betraut : Bool) : Option Folge := abSt
     ausgeschlossen (ob der Vorlauf reicht, ist offen nach den Umständen); zwischen Hälfte und zwei Dritteln offen; sind zwei Drittel schon am Vortag erreicht: verfehlt.
 @key p144a/abs2/satz1 -/
 def konferenzRechtzeitig (tag : Datum) (v : Vollzug) (konferenz : Tag) : Option Folge :=
-  abStand standP144a tag (
+  if !tageRechenbar [v.antritt] then none
+  else abStand standP144a tag (
     match stufe v (konferenz - 1) with
     | .zweiDrittel => .ausgeschlossen
     | _ => match stufe v konferenz with
@@ -273,5 +274,10 @@ theorem stvgEntlassungStichtage :
       ∧ datenUebermitteln ⟨2011, 1, 1⟩ false .ja .ja true = some .nichtGeregelt
       ∧ opferVerstaendigen ⟨2016, 6, 1⟩ true true .erfolgteEntlassung = some .besteht
       ∧ konferenzRechtzeitig ⟨2026, 9, 2⟩ { antritt := ⟨2026, 1, 1⟩, strafzeit := ⟨12, 0⟩ } (Datum.toTag ⟨2026, 9, 2⟩) = some .offen := by decide
+
+/-- Strafantritt vor dem 1. Jänner 2000: keine Antwort. -/
+theorem stvgKonferenzVorZweitausend :
+    konferenzRechtzeitig ⟨2026, 3, 1⟩ { antritt := ⟨1999, 12, 31⟩, strafzeit := ⟨360, 0⟩ } 0 = none
+      ∧ konferenzRechtzeitig ⟨2026, 3, 1⟩ { antritt := ⟨2000, 1, 1⟩, strafzeit := ⟨12, 0⟩ } 0 = some .nichtAusgeschlossen := by decide
 
 end AustrianLawLean.StVG.Entlassung

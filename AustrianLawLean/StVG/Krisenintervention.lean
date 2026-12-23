@@ -5,7 +5,7 @@ import AustrianLawLean.StVG.UnterbringungAbsehen
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, StVG (Gesetzesnummer `10002135`): § 157g (`NOR40250242`), § 157h (`NOR40250243`), § 157i (`NOR40250244`), § 157j (`NOR40250245`), § 157k (`NOR40250246`).
 
-Die Bestimmungen gelten seit 1. März 2023 (§ 181 Abs 32); davor geben die Funktionen ‚nicht geregelt‘ bzw. keine Antwort.
+Die Bestimmungen gelten seit 1. März 2023 (§ 181 Abs 32); davor geben alle Funktionen ‚nicht geregelt‘ bzw. keine Antwort.
 
 Zitate:
 * **§ 157g StVG:**
@@ -37,7 +37,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026 (RIS, Justiz): §§ 157g bis 157k je 0 Treffer; VfGH § 157g 2 Rechtssätze (G113/2024, G15/2024, siehe `StVG.UnterbringungAbsehen`); VwGH 0.
+Abgefragt am 23. und 24. Dezember 2026 (RIS). Rechtssätze (Justiz): §§ 157g bis 157k je 0 Treffer; VfGH § 157g 2 Rechtssätze (G113/2024, G15/2024, siehe `StVG.UnterbringungAbsehen`); VwGH 0. Entscheidungstexte (Justiz): ‚§ 157g StVG‘ 6 Treffer, ‚§ 157k StVG‘ 1 Treffer; VwGH und VfGH dazu nicht durchsucht. Gelesen:
+* **OLG Linz 9Bs42/26d (2. März 2026) und 10Bs247/25g (5. November 2025):** Festnahme, Krisenintervention, Verlängerung und Widerruf nach nicht erfolgreicher Krisenintervention; sie geben die §§ 157g und 157h wie hier gerechnet wieder (nicht darüber hinaus ausgewertet).
 
 ## Spannungen
 
@@ -77,7 +78,7 @@ def kriseninterventionAnordnen (tag : Datum) (widerrufsgrundLiegtVor besserungDu
 
 /-- § 157g Abs 1: Höchstdauer der angeordneten Krisenintervention drei Monate.
 @key p157g/abs1 -/
-def anordnungsdauerZulaessig (monate : Nat) : Folge := Folge.nurWenn (Wertung.ofBool (decide (monate ≤ 3)))
+def anordnungsdauerZulaessig (tag : Datum) (monate : Nat) : Folge := seit2023 tag (Folge.nurWenn (Wertung.ofBool (decide (monate ≤ 3))))
 
 /-- Wo die Krisenintervention stattfindet. -/
 inductive Anstalt where
@@ -90,8 +91,9 @@ inductive Anstalt where
 /-- § 157g Abs 2 Satz 1 und 2: In welcher Anstalt?
 @key p157g/abs2/satz1
 @key p157g/abs2/satz2 -/
-def anstaltDerKrisenintervention (bisherStrafrechtlichUntergebracht : Bool) : Anstalt :=
-  if bisherStrafrechtlichUntergebracht then .zuletztUntergebracht else .wieVorlaeufigeUnterbringung
+def anstaltDerKrisenintervention (tag : Datum) (bisherStrafrechtlichUntergebracht : Bool) : Option Anstalt :=
+  if Datum.lt tag massnahmenNovelle then none
+  else some (if bisherStrafrechtlichUntergebracht then .zuletztUntergebracht else .wieVorlaeufigeUnterbringung)
 
 /-- § 157h Abs 1 Satz 1: Verlängerung bis insgesamt sechs Monate nach einem psychiatrischen Gutachten, oder eines klinisch-psychologischen, wenn kein psychiatrischer
     Sachverständiger oder nicht rechtzeitig zur Verfügung steht.
@@ -148,9 +150,10 @@ inductive Anzuhoeren where
 
 /-- § 157j Abs 2: Wer ist zu hören? Vertreter und Bewährungshelfer nur, wenn es einen gibt.
 @key p157j/abs2 -/
-def vorDerEntscheidungHoeren (hatGesetzlichenVertreter hatBewaehrungshelfer : Bool) : List Anzuhoeren :=
-  [Anzuhoeren.staatsanwaltschaft, .betroffener] ++ (if hatGesetzlichenVertreter then [.gesetzlicherVertreter] else [])
-    ++ (if hatBewaehrungshelfer then [.bewaehrungshelfer] else [])
+def vorDerEntscheidungHoeren (tag : Datum) (hatGesetzlichenVertreter hatBewaehrungshelfer : Bool) : Option (List Anzuhoeren) :=
+  if Datum.lt tag massnahmenNovelle then none
+  else some ([Anzuhoeren.staatsanwaltschaft, .betroffener] ++ (if hatGesetzlichenVertreter then [.gesetzlicherVertreter] else [])
+    ++ (if hatBewaehrungshelfer then [.bewaehrungshelfer] else []))
 
 /-- § 157k Abs 1: Festnahme auf Anordnung des erkennenden Gerichts möglich (‚besteht‘: Befugnis), wenn aufgrund bestimmter Tatsachen die Voraussetzungen der
     Krisenintervention oder des Widerrufs anzunehmen sind und Flucht oder Verbergen aus diesem Grund oder eine unmittelbar bevorstehende Tat mit schweren Folgen droht.
@@ -166,12 +169,14 @@ def festnahmeZulaessig (tag : Datum) (voraussetzungenAnzunehmen fluchtOderVerber
 @key p157k/abs1/s1/satz2 -/
 def ueberstellenNachFestnahme (tag : Datum) (festgenommen : Bool) : Folge := seit2023 tag (Folge.angeordnet (Wertung.ofBool festgenommen))
 
-/-- § 157k Abs 2: Anhaltung bis zur Entscheidung über Krisenintervention oder Widerruf, längstens einen Monat, wenn notwendig. Am selben Tag des Folgemonats offen.
+/-- § 157k Abs 2: Anhaltung nur aufgrund einer Anordnung nach Abs 1, in einem der genannten Häuser (forensisch-therapeutisches Zentrum, öffentliche Krankenanstalt für Psychiatrie
+    oder mit Abteilung für Psychiatrie), bis zur Entscheidung über Krisenintervention oder Widerruf, längstens einen Monat, und wenn notwendig, um der Gefahr nach Abs 1 Z 1 oder 2
+    zu begegnen. Am selben Tag des Folgemonats offen.
 @key p157k/abs2 -/
-def anhaltungZulaessig (festnahme tag : Datum) (entschieden : Bool) (notwendig : Wertung) : Folge :=
+def anhaltungZulaessig (festnahme tag : Datum) (anordnungNachAbs1 inGenannterEinrichtung entschieden : Bool) (notwendig : Wertung) : Folge :=
   let frist : Wertung :=
     if Datum.lt tag (festnahme.plusMonate 1) then .ja else if Datum.lt (festnahme.plusMonate 1) tag then .nein else .offen
-  seit2023 tag (Folge.wenn (Wertung.und (Wertung.ofBool (!entschieden)) (Wertung.und frist notwendig)))
+  seit2023 tag (Folge.wenn (Wertung.und (Wertung.ofBool (anordnungNachAbs1 && inGenannterEinrichtung && !entschieden)) (Wertung.und frist notwendig)))
 
 /-- § 157k Abs 2 zweiter Halbsatz: Auf Antrag entscheidet das Gericht unverzüglich über die Zulässigkeit der Anhaltung.
 @key p157k/abs2 -/
@@ -183,8 +188,10 @@ def unverzueglichUeberAnhaltungEntscheiden (tag : Datum) (antrag : Bool) : Folge
 theorem stvgKriseninterventionDauer :
     kriseninterventionAnordnen ⟨2026, 12, 23⟩ .ja .ja = .besteht ∧ kriseninterventionAnordnen ⟨2026, 12, 23⟩ .nein .ja = .nichtGeregelt
       ∧ kriseninterventionAnordnen ⟨2026, 12, 23⟩ .ja .nein = .nichtGeregelt ∧ kriseninterventionAnordnen ⟨2023, 2, 28⟩ .ja .ja = .nichtGeregelt
-      ∧ anordnungsdauerZulaessig 3 = .nichtAusgeschlossen ∧ anordnungsdauerZulaessig 4 = .ausgeschlossen
-      ∧ anstaltDerKrisenintervention true = .zuletztUntergebracht ∧ anstaltDerKrisenintervention false = .wieVorlaeufigeUnterbringung
+      ∧ anordnungsdauerZulaessig ⟨2026, 12, 23⟩ 3 = .nichtAusgeschlossen ∧ anordnungsdauerZulaessig ⟨2026, 12, 23⟩ 4 = .ausgeschlossen
+      ∧ anordnungsdauerZulaessig ⟨2023, 2, 28⟩ 4 = .nichtGeregelt ∧ anordnungsdauerZulaessig ⟨2023, 3, 1⟩ 3 = .nichtAusgeschlossen
+      ∧ anstaltDerKrisenintervention ⟨2026, 12, 23⟩ true = some .zuletztUntergebracht
+      ∧ anstaltDerKrisenintervention ⟨2023, 3, 1⟩ false = some .wieVorlaeufigeUnterbringung ∧ anstaltDerKrisenintervention ⟨2023, 2, 28⟩ true = none
       ∧ verlaengerungZulaessig ⟨2026, 12, 23⟩ 6 true false false = .nichtAusgeschlossen ∧ verlaengerungZulaessig ⟨2026, 12, 23⟩ 7 true false false = .ausgeschlossen
       ∧ verlaengerungZulaessig ⟨2026, 12, 23⟩ 4 false true true = .nichtAusgeschlossen ∧ verlaengerungZulaessig ⟨2026, 12, 23⟩ 4 false false true = .ausgeschlossen
       ∧ verlaengerungZulaessig ⟨2026, 12, 23⟩ 4 false true false = .ausgeschlossen
@@ -201,9 +208,10 @@ theorem stvgKriseninterventionZustaendigkeit :
       ∧ zustaendig ⟨2026, 12, 23⟩ .bedingungenAendernOderAufheben = some .vorsitzenderDesErkennendenGerichts
       ∧ zustaendig ⟨2026, 12, 23⟩ .probezeitVerlaengern = some .vorsitzenderDesErkennendenGerichts
       ∧ zustaendig ⟨2026, 12, 23⟩ .vorlaeufigesAbsehen = some .erkennendesGericht ∧ zustaendig ⟨2023, 2, 28⟩ .widerruf = none
-      ∧ vorDerEntscheidungHoeren false false = [.staatsanwaltschaft, .betroffener]
-      ∧ vorDerEntscheidungHoeren true false = [.staatsanwaltschaft, .betroffener, .gesetzlicherVertreter]
-      ∧ vorDerEntscheidungHoeren false true = [.staatsanwaltschaft, .betroffener, .bewaehrungshelfer] := by decide
+      ∧ vorDerEntscheidungHoeren ⟨2026, 12, 23⟩ false false = some [.staatsanwaltschaft, .betroffener]
+      ∧ vorDerEntscheidungHoeren ⟨2026, 12, 23⟩ true false = some [.staatsanwaltschaft, .betroffener, .gesetzlicherVertreter]
+      ∧ vorDerEntscheidungHoeren ⟨2023, 3, 1⟩ false true = some [.staatsanwaltschaft, .betroffener, .bewaehrungshelfer]
+      ∧ vorDerEntscheidungHoeren ⟨2023, 2, 28⟩ false false = none := by decide
 
 /-- § 157k: Festnahme am 31. Jänner 2027; der 28. Februar ist der Grenztag. -/
 theorem stvgFestnahmeUndAnhaltung :
@@ -211,9 +219,12 @@ theorem stvgFestnahmeUndAnhaltung :
       ∧ festnahmeZulaessig ⟨2026, 12, 23⟩ .ja .nein .nein true = .nichtGeregelt ∧ festnahmeZulaessig ⟨2026, 12, 23⟩ .nein .ja .ja true = .nichtGeregelt
       ∧ festnahmeZulaessig ⟨2026, 12, 23⟩ .ja .ja .ja false = .nichtGeregelt ∧ festnahmeZulaessig ⟨2023, 2, 28⟩ .ja .ja .ja true = .nichtGeregelt
       ∧ ueberstellenNachFestnahme ⟨2026, 12, 23⟩ true = .besteht ∧ ueberstellenNachFestnahme ⟨2026, 12, 23⟩ false = .nichtGeregelt
-      ∧ anhaltungZulaessig ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ false .ja = .besteht ∧ anhaltungZulaessig ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ false .ja = .offen
-      ∧ anhaltungZulaessig ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ false .ja = .ausgeschlossen ∧ anhaltungZulaessig ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ true .ja = .ausgeschlossen
-      ∧ anhaltungZulaessig ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ false .nein = .ausgeschlossen
+      ∧ anhaltungZulaessig ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ true true false .ja = .besteht ∧ anhaltungZulaessig ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ true true false .ja = .offen
+      ∧ anhaltungZulaessig ⟨2027, 1, 31⟩ ⟨2027, 3, 1⟩ true true false .ja = .ausgeschlossen ∧ anhaltungZulaessig ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ true true true .ja = .ausgeschlossen
+      ∧ anhaltungZulaessig ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ true true false .nein = .ausgeschlossen
+      ∧ anhaltungZulaessig ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ false true false .ja = .ausgeschlossen
+      ∧ anhaltungZulaessig ⟨2027, 1, 31⟩ ⟨2027, 2, 27⟩ true false false .ja = .ausgeschlossen
+      ∧ anhaltungZulaessig ⟨2027, 1, 31⟩ ⟨2027, 2, 28⟩ false true false .ja = .ausgeschlossen
       ∧ unverzueglichUeberAnhaltungEntscheiden ⟨2026, 12, 23⟩ true = .besteht
       ∧ unverzueglichUeberAnhaltungEntscheiden ⟨2026, 12, 23⟩ false = .nichtGeregelt := by decide
 

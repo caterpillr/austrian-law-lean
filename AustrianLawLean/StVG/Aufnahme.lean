@@ -1,13 +1,14 @@
 import AustrianLawLean.StVG.PflichtenGefangener
 import AustrianLawLean.StVG.Strafzeit
 import AustrianLawLean.StVG.SchwangerschaftUndKind
+import AustrianLawLean.StVG.Vollzugsformen
 
 /-!
 # Aufnahme in den Strafvollzug (§§ 131, 132 StVG)
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, StVG (Gesetzesnummer `10002135`): § 131 (`NOR40093810`), § 132 (`NOR40139150`).
 
-Die §§ 131 und 132 gelten dem Sinne nach auch bei Freiheitsstrafen bis 18 Monate (§ 153 Abs 1). § 132 Abs 7 in der heutigen Fassung (Landespolizeidirektion) gilt seit 1. September 2012 (§ 181 Abs 24); davor gibt das Modul zu Abs 7 keine Antwort.
+Die §§ 131 und 132 gelten dem Sinne nach auch bei Freiheitsstrafen bis 18 Monate (§ 153 Abs 1, ohne Untergrenze); die §§ 154 und 156 treffen dafür keine abweichende Aufnahmeregel. Die Strafzeit ändert daher kein Ergebnis dieses Moduls, sie entscheidet nur, ob § 131 unmittelbar oder dem Sinne nach gilt (`anwendungDerAufnahmevorschriften`). Die im Wortlaut des § 131 Abs 1 genannte Strafzeit über 18 Monate ist damit keine Voraussetzung der Feststellung und Aufnahme. § 132 Abs 7 in der heutigen Fassung (Landespolizeidirektion) gilt seit 1. September 2012 (§ 181 Abs 24); davor gibt das Modul zu Abs 7 keine Antwort.
 
 Zitate:
 * **§ 131 StVG:**
@@ -69,17 +70,29 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StVG.PflichtenGefangener (Folge)
 open AustrianLawLean.StVG.Geltung
 open AustrianLawLean.StVG.Strafzeit (Strafzeit)
+open AustrianLawLean.StVG.Vollzugsformen (kurzstrafe)
 
-/-- § 131 Abs 1: Die Identität ist festzustellen, wenn die Strafzeit 18 Monate übersteigt und sich jemand während der Amtsstunden im zuständigen Gefangenenhaus einfindet oder
-    dorthin vorgeführt oder überstellt wird.
-@key p131/abs1 -/
-def identitaetFeststellen (strafzeit : Strafzeit) (zustaendigesGefangenenhaus findetSichInAmtsstundenEin vorgefuehrtOderUeberstellt : Bool) : Folge :=
-  Folge.angeordnet (Wertung.ofBool (strafzeit.uebersteigt 18 && zustaendigesGefangenenhaus && (findetSichInAmtsstundenEin || vorgefuehrtOderUeberstellt)))
+/-- Wie gelten die Aufnahmevorschriften für diese Strafzeit? -/
+inductive Anwendung where
+  | unmittelbar
+  /-- Dem Sinne nach (§ 153 Abs 1: Strafzeit bis 18 Monate). -/
+  | demSinneNach
+  deriving DecidableEq, Repr
 
-/-- § 131 Abs 1 letzter Halbsatz: Als Strafgefangener aufzunehmen, wenn festgestellt ist, dass er der Verurteilte ist.
+/-- § 153 Abs 1: Die §§ 131 und 132 gelten bei Strafzeit bis 18 Monate dem Sinne nach, darüber unmittelbar (`StVG.Vollzugsformen.kurzstrafe`).
 @key p131/abs1 -/
-def alsStrafgefangenerAufnehmen (strafzeit : Strafzeit) (zustaendigesGefangenenhaus findetSichInAmtsstundenEin vorgefuehrtOderUeberstellt istDerVerurteilte : Bool) : Folge :=
-  Folge.angeordnet (Wertung.ofBool (strafzeit.uebersteigt 18 && zustaendigesGefangenenhaus && (findetSichInAmtsstundenEin || vorgefuehrtOderUeberstellt) && istDerVerurteilte))
+def anwendungDerAufnahmevorschriften (strafzeit : Strafzeit) : Anwendung := if kurzstrafe strafzeit then .demSinneNach else .unmittelbar
+
+/-- § 131 Abs 1 (mit § 153 Abs 1): Die Identität ist festzustellen, wenn sich jemand während der Amtsstunden im zuständigen Gefangenenhaus einfindet oder dorthin vorgeführt
+    oder überstellt wird; die Strafzeit ändert daran nichts.
+@key p131/abs1 -/
+def identitaetFeststellen (zustaendigesGefangenenhaus findetSichInAmtsstundenEin vorgefuehrtOderUeberstellt : Bool) : Folge :=
+  Folge.angeordnet (Wertung.ofBool (zustaendigesGefangenenhaus && (findetSichInAmtsstundenEin || vorgefuehrtOderUeberstellt)))
+
+/-- § 131 Abs 1 letzter Halbsatz (mit § 153 Abs 1): Als Strafgefangener aufzunehmen, wenn festgestellt ist, dass er der Verurteilte ist.
+@key p131/abs1 -/
+def alsStrafgefangenerAufnehmen (zustaendigesGefangenenhaus findetSichInAmtsstundenEin vorgefuehrtOderUeberstellt istDerVerurteilte : Bool) : Folge :=
+  Folge.angeordnet (Wertung.ofBool (zustaendigesGefangenenhaus && (findetSichInAmtsstundenEin || vorgefuehrtOderUeberstellt) && istDerVerurteilte))
 
 /-- § 131 Abs 2: Die Aufnahmevorschriften gelten auch für die Übernahme eines Verurteilten in den Strafvollzug.
 @key p131/abs2 -/
@@ -101,6 +114,10 @@ def kindUnterhaltBeiAufnahme (kindBeiDerMutter : Bool) : Folge :=
 /-- § 132 Abs 1 Satz 2: Bei der Aufnahme entkleiden und durchsuchen; § 102 Abs 2 gilt dem Sinne nach (`StVG.Durchsuchung`).
 @key p132/abs1/satz2 -/
 def beiAufnahmeDurchsuchen (aufnahme : Bool) : Folge := Folge.angeordnet (Wertung.ofBool aufnahme)
+
+/-- § 132 Abs 1 Satz 3: Nach der Durchsuchung ist ein Bad (§ 42 Abs 3) zu nehmen.
+@key p132/abs1/satz3 -/
+def badNachDurchsuchungNehmen (nachDurchsuchung : Bool) : Folge := Folge.angeordnet (Wertung.ofBool nachDurchsuchung)
 
 /-- § 132 Abs 1 Satz 3: Anstaltskleidung, Leibwäsche und Körperpflegegegenstände erhalten sie, soweit sie darüber nicht verfügen oder dies wünschen.
 @key p132/abs1/satz3 -/
@@ -197,14 +214,15 @@ def landespolizeidirektionVerstaendigen (tag : Datum) (aufnahme : Bool) : Option
 
 /-! ## Grenzfälle -/
 
-/-- § 131 Abs 1 bis 3: 18 Monate genau genügen nicht. -/
+/-- § 131 Abs 1 bis 3 mit § 153 Abs 1: Die Strafzeit ändert nichts an Feststellung und Aufnahme, nur an der Art der Anwendung. -/
 theorem stvgAufnahmeVoraussetzungen :
-    identitaetFeststellen ⟨18, 0⟩ true true false = .nichtGeregelt ∧ identitaetFeststellen ⟨18, 1⟩ true true false = .besteht
-      ∧ identitaetFeststellen ⟨24, 0⟩ true false true = .besteht ∧ identitaetFeststellen ⟨24, 0⟩ true false false = .nichtGeregelt
-      ∧ identitaetFeststellen ⟨24, 0⟩ false true true = .nichtGeregelt
-      ∧ alsStrafgefangenerAufnehmen ⟨24, 0⟩ true true false true = .besteht ∧ alsStrafgefangenerAufnehmen ⟨24, 0⟩ true true false false = .nichtGeregelt
-      ∧ alsStrafgefangenerAufnehmen ⟨18, 0⟩ true true false true = .nichtGeregelt ∧ alsStrafgefangenerAufnehmen ⟨24, 0⟩ true false true true = .besteht
-      ∧ alsStrafgefangenerAufnehmen ⟨24, 0⟩ false true false true = .nichtGeregelt
+    anwendungDerAufnahmevorschriften ⟨18, 0⟩ = .demSinneNach ∧ anwendungDerAufnahmevorschriften ⟨18, 1⟩ = .unmittelbar
+      ∧ anwendungDerAufnahmevorschriften ⟨1, 0⟩ = .demSinneNach
+      ∧ identitaetFeststellen true true false = .besteht ∧ identitaetFeststellen true false true = .besteht
+      ∧ identitaetFeststellen true false false = .nichtGeregelt ∧ identitaetFeststellen false true true = .nichtGeregelt
+      ∧ alsStrafgefangenerAufnehmen true true false true = .besteht ∧ alsStrafgefangenerAufnehmen true true false false = .nichtGeregelt
+      ∧ alsStrafgefangenerAufnehmen true false true true = .besteht ∧ alsStrafgefangenerAufnehmen false true false true = .nichtGeregelt
+      ∧ alsStrafgefangenerAufnehmen true false false true = .nichtGeregelt
       ∧ aufnahmevorschriftenAnwendbar true false = .besteht ∧ aufnahmevorschriftenAnwendbar false true = .besteht
       ∧ aufnahmevorschriftenAnwendbar false false = .nichtGeregelt := by decide
 
@@ -241,6 +259,7 @@ theorem stvgAufnahmeGegenstaende :
 /-- § 132 Abs 1 und 4 bis 7. -/
 theorem stvgAufnahmeUntersuchung :
     beiAufnahmeDurchsuchen true = .besteht ∧ beiAufnahmeDurchsuchen false = .nichtGeregelt
+      ∧ badNachDurchsuchungNehmen true = .besteht ∧ badNachDurchsuchungNehmen false = .nichtGeregelt
       ∧ anstaltskleidungAusgeben true false false = .besteht ∧ anstaltskleidungAusgeben true true true = .besteht
       ∧ anstaltskleidungAusgeben true true false = .nichtGeregelt ∧ anstaltskleidungAusgeben false false true = .nichtGeregelt
       ∧ erkennungsdienstDarf true .nein = .besteht ∧ erkennungsdienstDarf false .ja = .besteht ∧ erkennungsdienstDarf false .nein = .nichtGeregelt
@@ -252,9 +271,7 @@ theorem stvgAufnahmeUntersuchung :
       ∧ landespolizeidirektionVerstaendigen ⟨2012, 9, 1⟩ true = some .besteht ∧ landespolizeidirektionVerstaendigen ⟨2012, 9, 1⟩ false = some .nichtGeregelt
       ∧ landespolizeidirektionVerstaendigen ⟨2012, 8, 31⟩ true = none := by decide
 
-/-- Ein Tag über 18 Monate; Kind über zwei Jahre. -/
-theorem stvgAufnahmeGrenzen :
-    alsStrafgefangenerAufnehmen ⟨18, 1⟩ true true false true = .besteht
-      ∧ kindBeiAufnahmeBehalten true true .nein ⟨2026, 1, 1⟩ ⟨2028, 1, 2⟩ = .ausgeschlossen := by decide
+/-- Kind über zwei Jahre. -/
+theorem stvgAufnahmeGrenzen : kindBeiAufnahmeBehalten true true .nein ⟨2026, 1, 1⟩ ⟨2028, 1, 2⟩ = .ausgeschlossen := by decide
 
 end AustrianLawLean.StVG.Aufnahme

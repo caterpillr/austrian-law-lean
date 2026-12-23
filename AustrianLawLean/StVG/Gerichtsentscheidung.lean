@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, StVG (Gesetzesnummer `10002135`): § 121b (`NOR40281232`), seit 1. November 2026, davor `NOR40203108`, § 121c (`NOR40156040`), § 122 (`NOR12028284`).
 
-Die §§ 121b und 121c gelten in der gelesenen Fassung seit 1. Jänner 2014 (§ 181 Abs 26); davor gibt das Modul keine Antwort. § 121b Abs 4 nannte bis 31. Oktober 2026 das damalige Ministerium für Verfassung, Reformen, Deregulierung und Justiz; die Regel ist gleich. Für § 122 wurde kein älterer Wortlaut gelesen.
+Die §§ 121b und 121c gelten in der gelesenen Fassung seit 1. Jänner 2014 (§ 181 Abs 26); davor gibt das Modul keine Antwort. § 121b Abs 4 nannte in der Fassung vom 1. Jänner 2017 (`NOR40156039`) das Bundesministerium für Justiz, später bis 31. Oktober 2026 (`NOR40203108`) das Bundesministerium für Verfassung, Reformen, Deregulierung und Justiz; die Regel ist gleich. Für § 122 wurde kein älterer Wortlaut gelesen.
 
 Zitate:
 * **§ 121b StVG:**
@@ -34,7 +34,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026 (RIS), nur Rechtssätze: Justiz je Bestimmung 0 Treffer; VwGH zu § 121b und § 121c je 0; VfGH je 1 Treffer (derselbe). Entscheidungstexte nicht durchsucht.
+Abgefragt am 23. Dezember 2026 (RIS), Rechtssätze: Justiz je Bestimmung 0 Treffer; VwGH zu § 121b und § 121c je 0; VfGH je 1 Treffer (derselbe). Am 24. Dezember 2026 Entscheidungstexte (Justiz): ‚§ 121b StVG‘ 10, ‚§ 121c StVG‘ 16 Treffer, überwiegend OLG Wien; VwGH und VfGH nicht durchsucht. Gelesen:
+* **OLG Wien 32Bs243/26h (17. September 2026):** Aufhebung und Zurückverweisung eines Beschlusses nach § 121b Abs 2; nach der dort genannten ständigen Rechtsprechung des OLG Wien ist § 33 VwGG (Wegfall des Rechtsschutzbedürfnisses) nicht analog anzuwenden, und auch die Feststellung der Rechtswidrigkeit kann Entscheidungsinhalt sein (hier nicht gerechnet).
 * **§§ 121b, 121c, VfGH G133/2024 (ECLI:AT:VFGH:2025:G133.2024):** Der VfGH hob mit Erkenntnis vom 25. Juni 2025 eine Regelung zu § 17 Abs 2 Z 1 StVG auf (siehe `StVG.Vollzugsgericht`). Die §§ 121b und 121c sind in den Normen des Rechtssatzes genannt; sein Text wurde hier nicht darauf ausgewertet.
 * **Vergleich mit dem VwGVG (nicht Rechtsprechung):** § 121c Abs 2 und 3 entspricht in den Grundzügen §§ 8 und 16 VwGVG (sechs Monate oder besondere Frist, überwiegendes Verschulden, Nachholung binnen drei Monaten, Einstellung). Rechtsprechung dazu wurde nicht ausgewertet; sie gilt für das StVG nicht unmittelbar.
 
@@ -154,11 +155,13 @@ def entscheidungsfristEnde (einlangen : Datum) (besonderesEnde : Option Datum) :
 @key p121c/abs2/satz2 -/
 def saeumnisbeschwerdeZeitlichMoeglich (tag : Datum) (k : Fristkalender) (einlangen : Datum) (besonderesEnde : Option Datum)
     (behoerdeHatEntschieden : Bool) (erhebung : Datum) : Option Folge :=
-  let ende := Datum.toTag (entscheidungsfristEnde einlangen besonderesEnde)
-  ab2014 tag (if behoerdeHatEntschieden then .ausgeschlossen
-    else if Datum.toTag erhebung ≤ ende then .ausgeschlossen
-    else if Datum.toTag erhebung ≤ Regel.avg33.verschiebe k true ende then .offen
-    else .besteht)
+  if !tageRechenbar [einlangen, entscheidungsfristEnde einlangen besonderesEnde, erhebung] then none
+  else
+    let ende := Datum.toTag (entscheidungsfristEnde einlangen besonderesEnde)
+    ab2014 tag (if behoerdeHatEntschieden then .ausgeschlossen
+      else if Datum.toTag erhebung ≤ ende then .ausgeschlossen
+      else if Datum.toTag erhebung ≤ Regel.avg33.verschiebe k true ende then .offen
+      else .besteht)
 
 /-- § 121c Abs 2 Satz 3: Die Beschwerde ist abzuweisen, wenn die Verzögerung nicht auf ein überwiegendes Verschulden der Vollzugsbehörde zurückgeht.
 @key p121c/abs2/satz3 -/
@@ -169,11 +172,13 @@ def saeumnisbeschwerdeAbzuweisen (tag : Datum) (ueberwiegendesVerschuldenDerBeho
     rechnerischen Ende, nach dem verschobenen Ende verspätet, dazwischen offen.
 @key p121c/abs3/satz1 -/
 def nachholungFristgerecht (tag : Datum) (k : Fristkalender) (beginn bescheid : Datum) : Option Wertung :=
-  let ende := Datum.toTag (beginn.plusMonate 3)
-  (fassungAb standP121b standP121b tag).map fun _ =>
-    if Datum.toTag bescheid ≤ ende then .ja
-    else if Datum.toTag bescheid ≤ Regel.avg33.verschiebe k true ende then .offen
-    else .nein
+  if !tageRechenbar [beginn, bescheid] then none
+  else
+    let ende := Datum.toTag (beginn.plusMonate 3)
+    (fassungAb standP121b standP121b tag).map fun _ =>
+      if Datum.toTag bescheid ≤ ende then .ja
+      else if Datum.toTag bescheid ≤ Regel.avg33.verschiebe k true ende then .offen
+      else .nein
 
 /-- § 121c Abs 3 Satz 2: Wird der Bescheid erlassen oder wurde er vor Einleitung des Verfahrens erlassen, ist das Verfahren einzustellen.
 @key p121c/abs3/satz2 -/
@@ -254,5 +259,15 @@ theorem stvgSaeumnisKarfreitag :
     saeumnisbeschwerdeZeitlichMoeglich ⟨2026, 12, 23⟩ kalender2026 ⟨2025, 10, 3⟩ none false ⟨2026, 4, 7⟩ = some .offen
       ∧ nachholungFristgerecht ⟨2026, 12, 23⟩ kalender2026 ⟨2026, 1, 3⟩ ⟨2026, 4, 7⟩ = some .offen
       ∧ nachholungFristgerecht ⟨2013, 12, 31⟩ kalender2026 ⟨2026, 1, 3⟩ ⟨2026, 4, 7⟩ = none := by decide
+
+/-- Daten vor dem 1. Jänner 2000: keine Antwort. -/
+theorem stvgSaeumnisVorZweitausend :
+    saeumnisbeschwerdeZeitlichMoeglich ⟨2026, 12, 23⟩ kalender2026 ⟨1999, 12, 31⟩ none false ⟨2026, 1, 5⟩ = none
+      ∧ saeumnisbeschwerdeZeitlichMoeglich ⟨2026, 12, 23⟩ kalender2026 ⟨2026, 1, 1⟩ (some ⟨1999, 12, 31⟩) false ⟨2026, 1, 5⟩ = none
+      ∧ saeumnisbeschwerdeZeitlichMoeglich ⟨2026, 12, 23⟩ kalender2026 ⟨2026, 1, 1⟩ none false ⟨1999, 12, 31⟩ = none
+      ∧ saeumnisbeschwerdeZeitlichMoeglich ⟨2026, 12, 23⟩ kalender2026 ⟨2000, 1, 1⟩ none false ⟨2000, 1, 2⟩ = some .ausgeschlossen
+      ∧ nachholungFristgerecht ⟨2026, 12, 23⟩ kalender2026 ⟨1999, 12, 31⟩ ⟨2026, 1, 5⟩ = none
+      ∧ nachholungFristgerecht ⟨2026, 12, 23⟩ kalender2026 ⟨2026, 1, 5⟩ ⟨1999, 12, 31⟩ = none
+      ∧ nachholungFristgerecht ⟨2026, 12, 23⟩ kalender2026 ⟨2000, 1, 1⟩ ⟨2000, 1, 5⟩ = some .ja := by decide
 
 end AustrianLawLean.StVG.Gerichtsentscheidung

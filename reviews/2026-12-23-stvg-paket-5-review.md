@@ -157,3 +157,51 @@ Kein Build, keine Mutation, kein Gate; die Beispielwerte sind von Hand nachgerec
 ## Zahl und Zeilen
 
 Klasse 1: 8. Klasse 2: 8. Klasse 3: 2. Klasse 4: 4. Zusammen 22.
+
+## Erledigung
+
+Stand: 24. Dezember 2026. Alle 22 Befunde am Normtext (RIS) geprüft; alle getragen. §§ 120, 125, 132, 133a, 133b, 134, 149, 151 bis 157k, 156b, 167 wurden dazu gelesen, § 121b auch in den Fassungen 2018 und 2019.
+
+| Befund | Erledigung |
+|---|---|
+| 1 | Frage und Antwort neu: Der Antrag auf **Anhörung** zählt; wie man sie verlangt; Satz um den Fall ‚nur Entlassung beantragt‘ ergänzt (`anhoerungPflicht false .ja .nein = .nichtGeregelt`). |
+| 2 | Frage neu: auch Hausarrest (§ 156b Abs 4) und Maßnahmenvollzug (§ 167 Abs 1); Zirkel und ‚betrifft Strafhaft‘ weg. StPO-Rechte nicht genannt. |
+| 3 | Antwort: ‚gleich, aus welchem Grund man allein untergebracht ist‘; der Satz über ‚eigene Regeln‘ ist weg; Beschwerde nach § 120 als praktischer Weg. |
+| 4 | `identitaetFeststellen`, `alsStrafgefangenerAufnehmen` ohne Strafzeit (Befund: bis 18 Monate dem Sinne nach, § 153 Abs 1; §§ 154, 156 ohne abweichende Aufnahmeregel). Die Art der Anwendung sagt `anwendungDerAufnahmevorschriften` über `Vollzugsformen.kurzstrafe`. |
+| 5 | `anhaltungZulaessig` mit Anordnung nach Abs 1 **und** der Anstalt (die drei genannten Häuser) als Eingaben; ohne sie ‚ausgeschlossen‘. |
+| 6 | `pruefungRechtzeitig` verschiebt vom rechnerisch letzten Tag vorwärts (zwei Lesarten, dazwischen ‚offen‘); Beispiele mit Samstag, Sonntag, Feiertag und Karfreitag. |
+| 7 | `behandlungAuftragen`: `geeignet = .nein` ergibt ‚ausgeschlossen‘. |
+| 8 | `berichtPflicht` mit Eingabe ‚der Sechsmonatsbericht steht noch aus‘; Grenztag und erledigter Bericht geprüft. |
+| 9 | `badNachDurchsuchungNehmen` (§ 132 Abs 1 Satz 3). |
+| 10 | `inZustaendigeAnstaltUeberstellen` (§ 134 Abs 5 Satz 2). |
+| 11 | `fahrlaessigAbsehenImGelockertenVollzug`, `besondereVerwahrungAbsehenImGelockertenVollzug` (§ 127 Abs 2 Satz 2 dem Sinne nach). |
+| 12 | `strafeGiltAlsVollzogen` (§ 133a Abs 6 Satz 2 über § 133b Abs 2); die Verständigungen der Fremdenbehörde stehen unter ‚Nicht modelliert‘. |
+| 13 | `anordnungsdauerZulaessig`, `anstaltDerKrisenintervention`, `vorDerEntscheidungHoeren` haben einen Stichtag (1. März 2023). |
+| 14 | Entscheidungsfähigkeit und schwere Beeinträchtigung sind `Wertung`; offene Werte lassen ein eindeutiges Nein stehen. |
+| 15 | `widerrufPflicht`: Widerrufsgründe und geeignete Krisenintervention ergeben ‚ausgeschlossen‘ (Lesart, im Doc-Text genannt); offene Gründe bleiben offen. |
+| 16 | `aufnahmeVorbestrafterInErstvollzug`: nicht vorbestraft und Einfluss offen ergibt ‚offen‘. |
+| 17 | Gemeinsame Wache `Geltung.tageRechenbar`: vor dem 1. Jänner 2000 keine Antwort, in jeder Funktion des Pakets, die mit Tageszahlen rechnet, auch mittelbar (`vorlaeufigAbsehen` § 133b, `konferenzRechtzeitig` über den Strafantritt). |
+| 18 | Nicht umgebaut; siehe Liste unten. |
+| 19 | Kopf `Entlassung`: § 149 Abs 1 bis 18 Monate ohne Untergrenze, § 146 über drei Monate. |
+| 20 | ‚Spannung‘ gestrichen, Inhalt unter Wortlautfragen. |
+| 21 | Kopf und Übergangstabelle: Fassung 2017 Justiz, später Verfassung, Reformen, Deregulierung und Justiz; `NOR40156039` in `stand/`. |
+| 22 | Doc-Text: ‚besteht‘ ist nur eine Befugnis (‚kann‘). |
+
+### Zu Befund 18
+
+Alle Funktionen des Pakets, die nur eine Eingabe durchreichen, prüfen ein Merkmal des Textes (Anlass, Zeitpunkt, Voraussetzung); keine wurde durch `@nicht-modelliert` ersetzt. Liste: `beiAufnahmeDurchsuchen`, `badNachDurchsuchungNehmen`, `anstaltsarztHoeren`, `aerztlichUntersuchen`, `landespolizeidirektionVerstaendigen`, `erhebungenPflegen`, `gutachtenMitVorschlaegen`, `anstaltsleiterVerstaendigen`, `vollzugsplanFestlegen`, `lebenslaufUndAnhoerung`, `gespraechMitGefangenem`, `mitwirkungErmoeglichen`, `berichtAnVollzugsgericht`, `rechtsbelehrungVorEntlassung`, `abschliessendesGespraech`, `beiEntlassungDurchsuchen`, `vorEntlassungUntersuchen`, `sicherheitsbehoerdeVerstaendigen`, `anstaltsleiterVeranlasst`, `besondereBedachtnahme`, `geldGutschreiben`, `ergehtMitBeschluss`, `saeumnisbeschwerdeBefugnis`, `aufsichtsrechtAnrufen`, `anordnungDurchVollzugsgericht`, `dauerBestimmen`, `gleichBedingterEntlassung`, `bewaehrungshelferBestellen`, `gerichtPruefen`, `ueberstellenNachFestnahme`, `unverzueglichUeberAnhaltungEntscheiden`, `fremdenbehoerdeInformieren`, `ueberAbschiebungInformieren`, `krankengeschichtenFuehren`.
+
+### Geänderte Signaturen (gegenüber dem geprüften Stand)
+
+`identitaetFeststellen`, `alsStrafgefangenerAufnehmen` (ohne Strafzeit); `anhaltungZulaessig` (zwei Eingaben mehr); `anordnungsdauerZulaessig`, `anstaltDerKrisenintervention`, `vorDerEntscheidungHoeren` (Stichtag, die letzten zwei `Option`); `behandlungAuftragen` (zwei `Wertung`); `berichtPflicht` (Eingabe mehr); `klassifizierungRechtzeitig`, `pruefungRechtzeitig`, `einleitungDerUeberstellung`, `ueberVierWochen`, `fortsetzungZulaessig`, `vorlaeufigAbsehen` (§ 133b), `anmeldefristEnde`, `abschriftZustellen`, `ausfuehrungRechtzeitig`, `rechtskraftNachFristablauf` (`Option`).
+
+### Prüfungen und Mutation
+
+Geänderte Module samt Aufrufern mit `--wfail` gebaut; Quellen, Zitate, Hinweise, Stellen (streng), Kernlogik, Hash und die Selbsttests zu RIS und Gesetzen grün. Kein Gate, kein Vollbau, keine Link-Prüfung. Mutation der geänderten und neuen Definitionen: 234 gültige Mutanten, 222 getötet, 12 überlebt, alle gleichwertig: fünf vertauschte ‚und‘/‚oder‘, eine Funktion durch eine gleiche ersetzt, `jeWertung` mit dem jeweils gleichen anderen Fall, fünfmal der Karfreitags-Schalter bei `avg33`/`zpo126`.
+
+### Offen (nicht Teil der Befunde)
+
+* § 156 Abs 2 Satz 2 (Strafzeit bis ein Monat: Untersuchung vor der Entlassung nur bei offenbarer Krankheit, Verletzung oder Schwangerschaft) begrenzt `vorEntlassungUntersuchen`; die Funktion nimmt keine Strafzeit entgegen.
+* §§ 146 (über drei Monate, § 154) und 135 (bis drei Monate nicht, § 153 Abs 2) haben Strafzeitgrenzen, die die Funktionen dazu nicht entgegennehmen.
+* § 134 steht nicht unter den in § 153 Abs 1 genannten Bestimmungen; die Funktionen dazu nehmen keine Strafzeit entgegen.
+

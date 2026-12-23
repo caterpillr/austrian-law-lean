@@ -123,14 +123,16 @@ inductive Anmelder where
   deriving DecidableEq, Repr
 
 /-- Das Ende der dreitägigen Anmeldefrist: drei Tage nach der Verkündung, nach § 84 Abs 1 StPO verschoben (Annahme). -/
-def anmeldefristEnde (k : Fristkalender) (verkuendung : Datum) : Tag :=
-  Regel.zpo126.verschiebe k true (Datum.toTag verkuendung + 3)
+def anmeldefristEnde (k : Fristkalender) (verkuendung : Datum) : Option Tag :=
+  if !tageRechenbar [verkuendung] then none else some (Regel.zpo126.verschiebe k true (Datum.toTag verkuendung + 3))
 
 /-- § 152a Abs 3 Satz 1: Nach rechtzeitiger Anmeldung ist dem Beschwerdeführer (und auf Verlangen des Verurteilten dem Verteidiger) eine Abschrift zuzustellen.
 @key p152a/abs3/satz1 -/
-def abschriftZustellen (k : Fristkalender) (wer : Anmelder) (verkuendung anmeldung : Datum) : Folge :=
-  if wer == .staatsanwaltschaftNichtVertreten then .nichtGeregelt
-  else Folge.angeordnet (Wertung.ofBool (decide (Datum.toTag anmeldung ≤ anmeldefristEnde k verkuendung)))
+def abschriftZustellen (k : Fristkalender) (wer : Anmelder) (verkuendung anmeldung : Datum) : Option Folge :=
+  if !tageRechenbar [anmeldung] then none
+  else (anmeldefristEnde k verkuendung).map fun ende =>
+    if wer == .staatsanwaltschaftNichtVertreten then .nichtGeregelt
+    else Folge.angeordnet (Wertung.ofBool (decide (Datum.toTag anmeldung ≤ ende)))
 
 /-- § 152a Abs 3 Satz 1: An den Verteidiger nur auf Verlangen des Verurteilten.
 @key p152a/abs3/satz1 -/
@@ -138,9 +140,11 @@ def abschriftAnVerteidiger (angemeldet verlangtVomVerurteilten : Bool) : Folge :
 
 /-- § 152a Abs 3 Satz 2: Nach rechtzeitiger Anmeldung kann die Beschwerde binnen 14 Tagen nach Zustellung näher ausgeführt werden.
 @key p152a/abs3/satz2 -/
-def ausfuehrungRechtzeitig (k : Fristkalender) (angemeldet : Bool) (zustellung ausfuehrung : Datum) : Folge :=
-  if !angemeldet then .nichtGeregelt
-  else Folge.wenn (Wertung.ofBool (decide (Datum.toTag ausfuehrung ≤ Regel.zpo126.verschiebe k true (Datum.toTag zustellung + 14))))
+def ausfuehrungRechtzeitig (k : Fristkalender) (angemeldet : Bool) (zustellung ausfuehrung : Datum) : Option Folge :=
+  if !tageRechenbar [zustellung, ausfuehrung] then none
+  else some (
+    if !angemeldet then .nichtGeregelt
+    else Folge.wenn (Wertung.ofBool (decide (Datum.toTag ausfuehrung ≤ Regel.zpo126.verschiebe k true (Datum.toTag zustellung + 14)))))
 
 /-- § 152a Abs 3 Satz 3: Verzichten Staatsanwaltschaft und Verurteilter oder meldet keiner innerhalb der Frist ein Rechtsmittel an, dürfen Protokoll und Ausfertigung durch
     einen Vermerk ersetzt werden.
@@ -150,8 +154,9 @@ def vermerkStattProtokoll (beideVerzichten keineAnmeldungInDerFrist : Bool) : Fo
 
 /-- Rechtskraft nach Fristablauf für die bei der Verkündung Anwesenden (RS0111874, Lesart der Rechtsprechung): ohne rechtzeitige Anmeldung nach Ablauf der drei Tage.
     `anmeldung`: Tag der Anmeldung, falls erfolgt. -/
-def rechtskraftNachFristablauf (k : Fristkalender) (verkuendung tag : Datum) (beiVerkuendungAnwesend : Bool) (anmeldung : Option Datum) : Folge :=
-  let ende := anmeldefristEnde k verkuendung
+def rechtskraftNachFristablauf (k : Fristkalender) (verkuendung tag : Datum) (beiVerkuendungAnwesend : Bool) (anmeldung : Option Datum) : Option Folge :=
+  if !tageRechenbar (tag :: anmeldung.toList) then none
+  else (anmeldefristEnde k verkuendung).map fun ende =>
   let angemeldet := match anmeldung with
     | some a => decide (Datum.toTag a ≤ ende)
     | none => false
@@ -191,22 +196,22 @@ theorem stvgAnhoerungErsterAntrag :
 
 /-- Verkündung am Mittwoch, 2. Dezember 2026: drei Tage enden am Samstag, 5. Dezember; verschoben auf Montag, 7. Dezember. -/
 theorem stvgAnmeldefristGrenzen :
-    abschriftZustellen kalender2026 .verurteilter ⟨2026, 12, 2⟩ ⟨2026, 12, 7⟩ = .besteht
-      ∧ abschriftZustellen kalender2026 .verurteilter ⟨2026, 12, 2⟩ ⟨2026, 12, 9⟩ = .nichtGeregelt
-      ∧ abschriftZustellen kalender2026 .staatsanwaltschaftVertreten ⟨2026, 12, 2⟩ ⟨2026, 12, 3⟩ = .besteht
-      ∧ abschriftZustellen kalender2026 .staatsanwaltschaftNichtVertreten ⟨2026, 12, 2⟩ ⟨2026, 12, 3⟩ = .nichtGeregelt
+    abschriftZustellen kalender2026 .verurteilter ⟨2026, 12, 2⟩ ⟨2026, 12, 7⟩ = some .besteht
+      ∧ abschriftZustellen kalender2026 .verurteilter ⟨2026, 12, 2⟩ ⟨2026, 12, 9⟩ = some .nichtGeregelt
+      ∧ abschriftZustellen kalender2026 .staatsanwaltschaftVertreten ⟨2026, 12, 2⟩ ⟨2026, 12, 3⟩ = some .besteht
+      ∧ abschriftZustellen kalender2026 .staatsanwaltschaftNichtVertreten ⟨2026, 12, 2⟩ ⟨2026, 12, 3⟩ = some .nichtGeregelt
       ∧ abschriftAnVerteidiger true true = .besteht ∧ abschriftAnVerteidiger true false = .nichtGeregelt ∧ abschriftAnVerteidiger false true = .nichtGeregelt
-      ∧ ausfuehrungRechtzeitig kalender2026 true ⟨2026, 12, 9⟩ ⟨2026, 12, 23⟩ = .besteht
-      ∧ ausfuehrungRechtzeitig kalender2026 true ⟨2026, 12, 9⟩ ⟨2026, 12, 24⟩ = .ausgeschlossen
-      ∧ ausfuehrungRechtzeitig kalender2026 false ⟨2026, 12, 9⟩ ⟨2026, 12, 10⟩ = .nichtGeregelt := by decide
+      ∧ ausfuehrungRechtzeitig kalender2026 true ⟨2026, 12, 9⟩ ⟨2026, 12, 23⟩ = some .besteht
+      ∧ ausfuehrungRechtzeitig kalender2026 true ⟨2026, 12, 9⟩ ⟨2026, 12, 24⟩ = some .ausgeschlossen
+      ∧ ausfuehrungRechtzeitig kalender2026 false ⟨2026, 12, 9⟩ ⟨2026, 12, 10⟩ = some .nichtGeregelt := by decide
 
 /-- Rechtskraft nach RS0111874 und Vermerk. -/
 theorem stvgRechtskraftNachVerkuendung :
-    rechtskraftNachFristablauf kalender2026 ⟨2026, 12, 2⟩ ⟨2026, 12, 7⟩ true none = .ausgeschlossen
-      ∧ rechtskraftNachFristablauf kalender2026 ⟨2026, 12, 2⟩ ⟨2026, 12, 9⟩ true none = .besteht
-      ∧ rechtskraftNachFristablauf kalender2026 ⟨2026, 12, 2⟩ ⟨2026, 12, 9⟩ false none = .nichtGeregelt
-      ∧ rechtskraftNachFristablauf kalender2026 ⟨2026, 12, 2⟩ ⟨2026, 12, 9⟩ true (some ⟨2026, 12, 7⟩) = .ausgeschlossen
-      ∧ rechtskraftNachFristablauf kalender2026 ⟨2026, 12, 2⟩ ⟨2026, 12, 11⟩ true (some ⟨2026, 12, 9⟩) = .besteht
+    rechtskraftNachFristablauf kalender2026 ⟨2026, 12, 2⟩ ⟨2026, 12, 7⟩ true none = some .ausgeschlossen
+      ∧ rechtskraftNachFristablauf kalender2026 ⟨2026, 12, 2⟩ ⟨2026, 12, 9⟩ true none = some .besteht
+      ∧ rechtskraftNachFristablauf kalender2026 ⟨2026, 12, 2⟩ ⟨2026, 12, 9⟩ false none = some .nichtGeregelt
+      ∧ rechtskraftNachFristablauf kalender2026 ⟨2026, 12, 2⟩ ⟨2026, 12, 9⟩ true (some ⟨2026, 12, 7⟩) = some .ausgeschlossen
+      ∧ rechtskraftNachFristablauf kalender2026 ⟨2026, 12, 2⟩ ⟨2026, 12, 11⟩ true (some ⟨2026, 12, 9⟩) = some .besteht
       ∧ vermerkStattProtokoll true false = .besteht ∧ vermerkStattProtokoll false true = .besteht
       ∧ vermerkStattProtokoll false false = .nichtGeregelt := by decide
 
@@ -218,9 +223,21 @@ theorem stvgNeufestsetzung :
 
 /-- Drei Tage ohne Verschiebung und ein Fristende am Karfreitag (3. April 2026). -/
 theorem stvgAnmeldefristKarfreitag :
-    abschriftZustellen kalender2026 .verurteilter ⟨2026, 12, 14⟩ ⟨2026, 12, 17⟩ = .besteht
-      ∧ abschriftZustellen kalender2026 .verurteilter ⟨2026, 12, 14⟩ ⟨2026, 12, 18⟩ = .nichtGeregelt
-      ∧ abschriftZustellen kalender2026 .verurteilter ⟨2026, 3, 31⟩ ⟨2026, 4, 7⟩ = .besteht
-      ∧ ausfuehrungRechtzeitig kalender2026 true ⟨2026, 3, 20⟩ ⟨2026, 4, 7⟩ = .besteht := by decide
+    abschriftZustellen kalender2026 .verurteilter ⟨2026, 12, 14⟩ ⟨2026, 12, 17⟩ = some .besteht
+      ∧ abschriftZustellen kalender2026 .verurteilter ⟨2026, 12, 14⟩ ⟨2026, 12, 18⟩ = some .nichtGeregelt
+      ∧ abschriftZustellen kalender2026 .verurteilter ⟨2026, 3, 31⟩ ⟨2026, 4, 7⟩ = some .besteht
+      ∧ ausfuehrungRechtzeitig kalender2026 true ⟨2026, 3, 20⟩ ⟨2026, 4, 7⟩ = some .besteht := by decide
+
+/-- Vor dem 1. Jänner 2000 keine Antwort. -/
+theorem stvgAnmeldefristVorZweitausend :
+    anmeldefristEnde kalender2026 ⟨1999, 12, 31⟩ = none
+      ∧ abschriftZustellen kalender2026 .verurteilter ⟨1999, 12, 31⟩ ⟨2000, 1, 5⟩ = none
+      ∧ abschriftZustellen kalender2026 .verurteilter ⟨2000, 1, 3⟩ ⟨1999, 12, 31⟩ = none
+      ∧ abschriftZustellen kalender2026 .verurteilter ⟨2000, 1, 1⟩ ⟨2000, 1, 3⟩ = some .besteht
+      ∧ ausfuehrungRechtzeitig kalender2026 true ⟨1999, 12, 31⟩ ⟨2000, 1, 5⟩ = none
+      ∧ ausfuehrungRechtzeitig kalender2026 true ⟨2000, 1, 5⟩ ⟨1999, 12, 31⟩ = none
+      ∧ rechtskraftNachFristablauf kalender2026 ⟨1999, 12, 31⟩ ⟨2000, 1, 9⟩ true none = none
+      ∧ rechtskraftNachFristablauf kalender2026 ⟨2000, 1, 1⟩ ⟨1999, 12, 31⟩ true none = none
+      ∧ rechtskraftNachFristablauf kalender2026 ⟨2000, 1, 1⟩ ⟨2000, 1, 9⟩ true (some ⟨1999, 12, 31⟩) = none := by decide
 
 end AustrianLawLean.StVG.Anhoerung

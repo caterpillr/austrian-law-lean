@@ -26,7 +26,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 23. Dezember 2026 (RIS). Justiz: § 133 4 Treffer, § 133b 0. VwGH und VfGH zu § 133b je 0; zu § 133 nicht abgefragt.
+Abgefragt am 23. und 24. Dezember 2026 (RIS). Rechtssätze: Justiz § 133 4 Treffer, § 133b 0; VwGH und VfGH zu § 133b je 0. Entscheidungstexte zu ‚§ 133 StVG‘: Justiz 71 Treffer (nicht einzeln gelesen), VwGH 0; VfGH nicht durchsucht.
 * **§ 133, OGH RS0088473:** »Eine bei Strafantritt vorhanden gewesene Krankheit rechtfertigt eine Beschlußfassung nach § 133 StVG nur dann, wenn sie schon beim Strafantritt Vollzugsuntauglichkeit nach § 5 StVG begründet hat.«
 * **§ 133 Abs 1, OGH RS0087459:** Für den nachträglichen Aufschub ist das Vollzugsgericht erst mit dem Strafantritt zuständig; davor gilt § 7 (siehe `StVG.Aufschub.zustaendig`).
 * **§ 133, OGH RS0087254:** Die Zuständigkeit als Vollzugsgericht beginnt erst mit dem Strafantritt, nicht mit der Anordnung (Begriffe, `StVG.Begriffe`).
@@ -37,7 +37,7 @@ Abgefragt am 23. Dezember 2026 (RIS). Justiz: § 133 4 Treffer, § 133b 0. VwGH 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
 * **Einreiseverbot oder Aufenthaltsverbot (§ 133b Abs 3 Satz 4):** Die Wiederinhaftnahme nennt nur die Rückkehr während des Einreiseverbotes; § 133a Abs 5 nennt auch das Aufenthaltsverbot. Das Modell rechnet bei § 133b eine Rückkehr während eines bloßen Aufenthaltsverbotes als ‚nicht geregelt‘.
-* **§ 133b Abs 2 und § 133a Abs 6:** Verwiesen wird auf § 133a Abs 6 (Strafe als vollzogen mit Ablauf oder Aufhebung des Verbotes); die Fremdenbehörde verständigt davon die Justizanstalt.
+* **§ 133b Abs 2 und § 133a Abs 6:** Verwiesen wird auf § 133a Abs 6 (Strafe als vollzogen mit Ablauf oder Aufhebung des Verbotes, `strafeGiltAlsVollzogen`); die Fremdenbehörde verständigt davon die Justizanstalt. Ob das auch nach einer neuerlichen Inhaftnahme gilt, sagt der Text nicht (offen).
 
 ## Befunde
 
@@ -48,6 +48,7 @@ Abgefragt am 23. Dezember 2026 (RIS). Justiz: § 133 4 Treffer, § 133b 0. VwGH 
 ## Nicht modelliert
 
 * @nicht-modelliert p133b/abs3/satz2: Übernahme und Abschiebung durch die Fremdenbehörde; Zuständigkeitssatz ohne zusätzliche Voraussetzung
+* Die Verständigungen der Fremdenbehörde nach § 133a Abs 3 Satz 1 und Abs 6 Satz 1 (über § 133b Abs 2 anzuwenden; Zuständigkeitssätze ohne eigene Voraussetzung).
 * Die Abschiebung nach dem Fremdenpolizeigesetz 2005 und die Information der Justizanstalt und des Vollzugsgerichts über ihren Vollzug.
 
 Keine Rechtsauskunft. Siehe README.
@@ -89,17 +90,20 @@ def nachtraeglicherAufschubBeimVollzugsgericht (strafeAngetreten : Bool) : Folge
 def p133bAb : Datum := ⟨2026, 11, 1⟩
 
 /-- § 133b Abs 1: Vorläufiges Absehen trotz Ausreisepflicht: die Voraussetzungen des § 133a Abs 1 ohne Z 2 (mit Abs 2), Ausreisepflicht und kein ausgenommener Status.
-    Vor dem 1. November 2026: nicht geregelt.
+    ‚Besteht‘ heißt hier nur: Das Vollzugsgericht darf (‚kann‘) absehen; anders als bei § 133a gibt es keine Pflicht. Vor dem 1. November 2026: nicht geregelt. Keine Antwort,
+    wenn der Strafantritt vor dem 1. Jänner 2000 liegt.
 @key p133b/abs1
 @key p133b/abs2 -/
 def vorlaeufigAbsehen (tag : Datum) (v : Vollzug) (t : Tag) (verbot hindernisfrei listendelikt schwereVerlangtVollzug ausreisepflichtig
-    ausgenommenerStatus : Bool) : Folge :=
-  if Datum.lt tag p133bAb then .nichtGeregelt
-  else if !ausreisepflichtig || ausgenommenerStatus then .nichtGeregelt
-  else match absehen v t verbot true hindernisfrei listendelikt schwereVerlangtVollzug with
-    | .vorlaeufigAbzusehen => .besteht
-    | .ausgeschlossenWegenSchwereDerTat => .ausgeschlossen
-    | _ => .nichtGeregelt
+    ausgenommenerStatus : Bool) : Option Folge :=
+  if !tageRechenbar [v.antritt] then none
+  else some (
+    if Datum.lt tag p133bAb then .nichtGeregelt
+    else if !ausreisepflichtig || ausgenommenerStatus then .nichtGeregelt
+    else match absehen v t verbot true hindernisfrei listendelikt schwereVerlangtVollzug with
+      | .vorlaeufigAbzusehen => .besteht
+      | .ausgeschlossenWegenSchwereDerTat => .ausgeschlossen
+      | _ => .nichtGeregelt)
 
 /-- § 133b Abs 2 mit § 133a Abs 3 Satz 2: Der Anstaltsleiter informiert Gefangene mit Einreise- oder Aufenthaltsverbot, die die Voraussetzungen innerhalb des nächsten
     Vierteljahres erreichen.
@@ -116,6 +120,15 @@ def fremdenbehoerdeInformieren (tag : Datum) (abgesehen : Bool) : Folge :=
 @key p133b/abs3/satz3 -/
 def ueberAbschiebungInformieren (tag : Datum) (abschiebungVollzogen : Bool) : Folge :=
   if Datum.lt tag p133bAb then .nichtGeregelt else Folge.angeordnet (Wertung.ofBool abschiebungVollzogen)
+
+/-- § 133b Abs 2 mit § 133a Abs 6 Satz 2: Mit Ablauf oder Aufhebung des Einreise- oder Aufenthaltsverbotes gilt die Freiheitsstrafe als vollzogen, wenn vom Vollzug
+    vorläufig abgesehen wurde. Lesart: Wurde der Verurteilte vorher wieder in Haft genommen (§ 133b Abs 3 Satz 4), ist offen, ob das noch gilt.
+@key p133b/abs2 -/
+def strafeGiltAlsVollzogen (tag : Datum) (vorlaeufigAbgesehen verbotAbgelaufenOderAufgehoben wiederInHaftGenommen : Bool) : Folge :=
+  if Datum.lt tag p133bAb then .nichtGeregelt
+  else if !(vorlaeufigAbgesehen && verbotAbgelaufenOderAufgehoben) then .nichtGeregelt
+  else if wiederInHaftGenommen then .offen
+  else .besteht
 
 /-- Warum jemand wieder in Haft kommen kann. -/
 inductive Rueckkehr where
@@ -153,17 +166,28 @@ theorem stvgAbsehenAusreiseVoraussetzungen :
     let v : Vollzug := { antritt := ⟨2026, 1, 1⟩, strafzeit := ⟨12, 0⟩ }
     let v2 : Vollzug := { antritt := ⟨2026, 4, 1⟩, strafzeit := ⟨12, 0⟩ }
     let t := Datum.toTag ⟨2026, 11, 2⟩
-    vorlaeufigAbsehen ⟨2026, 11, 2⟩ v t true true false false true false = .besteht
-      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v t true true false false false false = .nichtGeregelt
-      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v t true true false false true true = .nichtGeregelt
-      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v t false true false false true false = .nichtGeregelt
-      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v t true false false false true false = .nichtGeregelt
-      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v t true true true true true false = .besteht
-      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v2 t true true true true true false = .ausgeschlossen
-      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v2 t true true true false true false = .besteht
-      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v2 t true true false true true false = .besteht
-      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v (Datum.toTag ⟨2026, 3, 1⟩) true true false false true false = .nichtGeregelt
-      ∧ vorlaeufigAbsehen ⟨2026, 10, 31⟩ v t true true false false true false = .nichtGeregelt := by decide
+    vorlaeufigAbsehen ⟨2026, 11, 2⟩ v t true true false false true false = some .besteht
+      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v t true true false false false false = some .nichtGeregelt
+      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v t true true false false true true = some .nichtGeregelt
+      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v t false true false false true false = some .nichtGeregelt
+      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v t true false false false true false = some .nichtGeregelt
+      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v t true true true true true false = some .besteht
+      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v2 t true true true true true false = some .ausgeschlossen
+      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v2 t true true true false true false = some .besteht
+      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v2 t true true false true true false = some .besteht
+      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ v (Datum.toTag ⟨2026, 3, 1⟩) true true false false true false = some .nichtGeregelt
+      ∧ vorlaeufigAbsehen ⟨2026, 10, 31⟩ v t true true false false true false = some .nichtGeregelt := by decide
+
+/-- § 133a Abs 6 Satz 2: Mit Ablauf des Verbotes gilt die Strafe als vollzogen. -/
+theorem stvgAbsehenAusreiseVollzogen :
+    strafeGiltAlsVollzogen ⟨2026, 11, 1⟩ true true false = .besteht ∧ strafeGiltAlsVollzogen ⟨2026, 11, 1⟩ false true false = .nichtGeregelt
+      ∧ strafeGiltAlsVollzogen ⟨2026, 11, 1⟩ true false false = .nichtGeregelt ∧ strafeGiltAlsVollzogen ⟨2026, 11, 1⟩ true true true = .offen
+      ∧ strafeGiltAlsVollzogen ⟨2026, 10, 31⟩ true true false = .nichtGeregelt := by decide
+
+/-- Strafantritt vor dem 1. Jänner 2000: keine Antwort. -/
+theorem stvgAbsehenAusreiseVorZweitausend :
+    vorlaeufigAbsehen ⟨2026, 11, 2⟩ { antritt := ⟨1999, 12, 31⟩, strafzeit := ⟨360, 0⟩ } 0 true true false false true false = none
+      ∧ vorlaeufigAbsehen ⟨2026, 11, 2⟩ { antritt := ⟨2000, 1, 1⟩, strafzeit := ⟨12, 0⟩ } 0 true true false false true false = some .nichtGeregelt := by decide
 
 /-- § 133b Abs 2 und 3: Information und Wiederinhaftnahme. -/
 theorem stvgAbsehenAusreiseFolgen :
@@ -179,6 +203,6 @@ theorem stvgAbsehenAusreiseFolgen :
 
 /-- Der erste Tag der Geltung des § 133b. -/
 theorem stvgAbsehenAusreiseStichtag :
-    vorlaeufigAbsehen ⟨2026, 11, 1⟩ { antritt := ⟨2026, 1, 1⟩, strafzeit := ⟨12, 0⟩ } (Datum.toTag ⟨2026, 11, 1⟩) true true false false true false = .besteht := by decide
+    vorlaeufigAbsehen ⟨2026, 11, 1⟩ { antritt := ⟨2026, 1, 1⟩, strafzeit := ⟨12, 0⟩ } (Datum.toTag ⟨2026, 11, 1⟩) true true false false true false = some .besteht := by decide
 
 end AustrianLawLean.StVG.AbsehenAusreise
