@@ -1,0 +1,18 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20000791",
+  "normen": [
+    {
+      "kurz": "NÖ StraßenG 1999",
+      "gesetzesnummer": "20000791",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "13b",
+      "dokumentnummer": "LNO40082854",
+      "dateien": [
+        "AustrianLawLean/Fragen/StrassenRest.lean",
+        "AustrianLawLean/NOeStrG/Bauabstand.lean"
+      ]
+    }
+  ]
+}

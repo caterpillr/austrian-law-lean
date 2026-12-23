@@ -1,0 +1,29 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "10000206",
+  "normen": [
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "LSB40002340",
+      "dateien": [
+        "AustrianLawLean/Fragen/StrassenRest.lean",
+        "AustrianLawLean/SbgStrG/Bauabstand.lean"
+      ]
+    },
+    {
+      "kurz": "LStG Sbg 1972",
+      "gesetzesnummer": "10000206",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LSB40002888",
+      "dateien": [
+        "AustrianLawLean/SbgStrG/Bauabstand.lean"
+      ]
+    }
+  ]
+}
