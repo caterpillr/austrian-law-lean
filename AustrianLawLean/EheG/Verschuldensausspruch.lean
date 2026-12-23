@@ -66,7 +66,8 @@ Abgefragt am 23. Dezember 2026 (Justiz): § 61: 61 Treffer, 30 gelesen; die übr
   §§ 50 und 52 ist die Regel dieselbe, die Funktion rechnet sie mit. Vor 2000 (`NOR12024801`) kam „§ 57 Abs. 3 findet
   entsprechende Anwendung.“ dazu; dafür antwortet sie `offen`. Scheidungen nach §§ 51 und 53 sind nicht gerechnet.
 * „Lediglich auf Grund der §§ 50 und 52“: Scheidung allein aus diesen Gründen (Eingabe).
-* Art XXIII § 3 Abs 4 BGBl 280/1978 (Urteil nach dem alten § 55) ist nicht gerechnet.
+* Art XXIII § 3 Abs 4 BGBl 280/1978 (Urteil nach dem alten § 55): § 61 Abs 3 ist dann `offen`, mit und ohne Antrag (altes Recht
+  nicht gelesen).
 
 ## Nicht modelliert
 
@@ -137,16 +138,21 @@ def ausspruch61Abs2 (schriftsatz : Datum) (lediglich50oder52 antrag : Bool) (r :
   else Wertung.und (Wertung.und (.ofBool (lediglich50oder52 && antrag)) (antragBegruendet r billig)) rechtsmissbrauch.nicht
 
 /-- § 61 Abs 3 (Scheidung nach § 55): Ist das Verschulden des Klägers auszusprechen?
-    `klaegerAlleinOderUeberwiegend`: hat die Zerrüttung allein oder überwiegend verschuldet.
-    * @key 10001871/p61/abs3 -/
-def ausspruch61Abs3 (scheidungNach55 antrag : Bool) (klaegerAlleinOderUeberwiegend : Wertung) : Wertung :=
-  Wertung.und (.ofBool (scheidungNach55 && antrag)) klaegerAlleinOderUeberwiegend
+    `klaegerAlleinOderUeberwiegend`: hat die Zerrüttung allein oder überwiegend verschuldet. `urteilAlt55`: das Urteil beruht auf
+    der früheren Fassung des § 55; dann ist § 61 in der Fassung 1978 nicht anzuwenden (Art XXIII § 3 Abs 4 BGBl 280/1978) und das
+    bisherige Recht maßgeblich (Abs 6), das nicht gelesen ist: `offen`, auch ohne Antrag, denn das Antragserfordernis steht
+    selbst in der nicht anzuwendenden Fassung.
+    * @key 10001871/p61/abs3
+    * @key 10001871/art23p3/abs4 -/
+def ausspruch61Abs3 (urteilAlt55 scheidungNach55 antrag : Bool) (klaegerAlleinOderUeberwiegend : Wertung) : Wertung :=
+  if urteilAlt55 && scheidungNach55 then .offen
+  else Wertung.und (.ofBool (scheidungNach55 && antrag)) klaegerAlleinOderUeberwiegend
 
 /-! ## Sätze -/
 
-/-- Ohne Antrag gibt es weder Mitschuld nach § 60 Abs 3 noch Ausspruch nach § 61 Abs 2 oder 3. -/
+/-- Ohne Antrag gibt es weder Mitschuld nach § 60 Abs 3 noch Ausspruch nach § 61 Abs 2 oder 3 (Abs 3 in der Fassung 1978). -/
 theorem ehegMitschuldOhneAntragNie (s : Datum) (v : Bool) (r : Klagerecht) (b m w : Wertung) :
-    mitschuld60 false v r b = .nein ∧ ausspruch61Abs2 s v false r b m = .nein ∧ ausspruch61Abs3 v false w = .nein := by
+    mitschuld60 false v r b = .nein ∧ ausspruch61Abs2 s v false r b m = .nein ∧ ausspruch61Abs3 false v false w = .nein := by
   refine ⟨?_, ?_, ?_⟩
   · cases r <;> cases b <;> rfl
   · unfold ausspruch61Abs2
@@ -170,7 +176,10 @@ theorem ehegAusspruchNurInSeinemFall :
     ausspruch61Abs2 ⟨2027, 1, 1⟩ true true .beiKlageVerloren .ja .nein = .ja ∧
     ausspruch61Abs2 ⟨2027, 1, 1⟩ true true .beiKlageVerloren .nein .nein = .nein ∧
     ausspruch61Abs2 ⟨2027, 1, 1⟩ true true .nie .ja .nein = .nein ∧
-    ausspruch61Abs3 true true .ja = .ja ∧ ausspruch61Abs3 false true .ja = .nein := by decide
+    ausspruch61Abs3 false true true .ja = .ja ∧ ausspruch61Abs3 false false true .ja = .nein ∧
+    ausspruch61Abs3 true true true .ja = .offen ∧ ausspruch61Abs3 true true true .nein = .offen ∧
+    ausspruch61Abs3 true false true .ja = .nein ∧ ausspruch61Abs3 true true false .ja = .offen ∧
+    ausspruch61Abs3 false true false .ja = .nein := by decide
 
 /-- Ein festgestellter Rechtsmissbrauch hindert den Ausspruch nach § 61 Abs 2, ohne Wertung bleibt er offen. -/
 theorem ehegRechtsmissbrauchHindertAusspruch :

@@ -69,7 +69,7 @@ namespace AustrianLawLean.EheG.UnterhaltUnabhaengig
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.EheG.UnterhaltBemessung (betrag67)
+open AustrianLawLean.EheG.UnterhaltBemessung (betrag67Formel)
 
 /-- § 68a Abs 1 Satz 2: Ist die Selbsterhaltung unzumutbar? Eine Feststellung geht vor; sonst wird sie vermutet, solange das Kind
     das fünfte Lebensjahr nicht vollendet hat.
@@ -160,7 +160,7 @@ def nachUnbilligkeit (anspruch : Option Nat) (u : Wertung) (gemindert : Option N
 /-- § 68a Abs 4: § 67 Abs 1 gilt entsprechend (Kürzung bei Gefährdung des eigenen Unterhalts; nicht Abs 2).
     * @key 10001871/p68a/abs4 -/
 def kuerzung68a4 (anspruch : Nat) (gefaehrdet : Wertung) (billig : Option Nat) : Option Nat :=
-  betrag67 anspruch gefaehrdet billig .nein
+  betrag67Formel anspruch gefaehrdet billig .nein
 
 /-- Die Scheidungsgründe, an die § 69b anknüpft. -/
 inductive Grund69b where

@@ -1,6 +1,7 @@
 import AustrianLawLean.EheG.Scheidung
 import AustrianLawLean.EPG.Unterhalt
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.EheG.Geltung
 
 /-!
 # Höhe des Unterhalts nach der Scheidung: Gefährdung des eigenen Unterhalts und Beitrag bei gleichem Verschulden (§§ 67, 68 EheG)
@@ -29,7 +30,7 @@ Abgefragt am 23. Dezember 2026 (Justiz): § 67: 9 Treffer, § 68: 40 Treffer (30
 * **OGH RS0114253** (`ECLI:AT:OGH0002:2000:RS0114253`, 4Ob235/00p): »§ 68 EheG idF EheRÄG 1999 ist bereits nach der wörtlichen Auslegung der Übergangsbestimmungen jedenfalls auf solche Unterhaltsstreitigkeiten anzuwenden, bei denen die Klage nach dem 31. 12. 1999 eingebracht worden ist und Unterhaltsleistungen nur für die Zukunft begehrt werden.«
 * **OGH RS0047949** (`ECLI:AT:OGH0002:1981:RS0047949`, 3Ob562/81): »Durch die Schaffung des § 143 Abs 2 ABGB idF BGBl 1977/403 wurde an der bisherigen Rangordnung der Unterhaltspflichtigen nach §§ 68, 71 EheG nichts geändert. Ein Unterhaltsbeitrag nach § 68 EheG ist also auch weiterhin erst zuzubilligen, wenn der Unterhalt des bedürftigen Ehegatten nicht durch unterhaltspflichtige Verwandte, zB Kinder, gedeckt werden kann.«
 
-Einordnung: RS0126687 (die Herabsetzung kann bis auf null gehen) ist in `betrag67` durch den Billigkeitsbetrag erfasst. RS0126684
+Einordnung: RS0126687 (die Herabsetzung kann bis auf null gehen) ist in `betrag67Formel` durch den Billigkeitsbetrag erfasst. RS0126684
 (der eigene angemessene Unterhalt des Verpflichteten darf auch bei § 68 nicht gefährdet werden) ist in den Billigkeitsbetrag
 einzurechnen. RS0047949 (§ 68 erst nach den unterhaltspflichtigen Verwandten) ist Rechtsprechung zur alten Fassung (bis 1999,
 `NOR12024808`, die die Verwandten im Text nannte; seit 2000 sind sie gestrichen) und wird nicht angewendet; sie sind keine eigenen
@@ -60,12 +61,14 @@ Keine zwischen Wortlaut und den gelesenen Rechtssätzen gefunden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 67, 68 EheG (Höhe, Befreiung, Beitrag bei gleichem Verschulden) | `ehegStammBefreitNurBeiGefaehrdung`, `ehegEpgBetragGleich`, `ehegBeitragNurBeiGleicherSchuld`
+-- Modultabelle: §§ 67, 68 EheG (Höhe, Befreiung, Beitrag bei gleichem Verschulden) | `ehegStammBefreitNurBeiGefaehrdung`, `ehegEpgBetragGleich`, `ehegBeitragNurBeiGleicherSchuld`, `ehegBetrag67Uebergang`, `ehegBilligBefreit`
 
 namespace AustrianLawLean.EheG.UnterhaltBemessung
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.EheG.Scheidung (Schuldausspruch)
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.EheG.Geltung (neuesRecht)
 
 /-- Personen, denen der Verpflichtete Unterhalt zu gewähren hat (§ 67 Abs 1 Satz 2 und § 68 Satz 3). -/
 inductive Angehoeriger where
@@ -90,13 +93,27 @@ def ausdruecklichZuBeruecksichtigen : Angehoeriger → Bool
     * @key 10001871/p67/abs2 -/
 def befreit (gefaehrdet stamm : Wertung) : Wertung := Wertung.und gefaehrdet stamm
 
-/-- § 67 Abs 1 Satz 1 und Abs 2: Der Monatsbetrag in Cent. `voll`: was ohne Rücksicht auf die Gefährdung geschuldet wäre;
-    `gefaehrdet`: die Zahlung gefährdet den eigenen angemessenen Unterhalt des Verpflichteten; `billig`: was nach Bedürfnissen
-    und Vermögens- und Erwerbsverhältnissen beider billig ist (`none`: nicht festgestellt); `stamm`: der Berechtigte kann den
-    Unterhalt aus dem Vermögensstamm bestreiten. `none`: offen.
-    * @key 10001871/p67/abs1/satz1
-    * @key 10001871/p67/abs2 -/
-def betrag67 (voll : Nat) (gefaehrdet : Wertung) (billig : Option Nat) (stamm : Wertung) : Option Nat :=
+/-- Unterhalt nach Billigkeit mit § 67 Abs 2 (§§ 69 Abs 3, 69a Abs 2, 111 Abs 1 Satz 4 und 5): der billige Betrag, null,
+    wenn die Befreiung feststeht, offen (`none`), wenn sie offen ist und der Betrag nicht ohnehin null ist. -/
+def billigBefreit (billig : Option Nat) (gefaehrdet stamm : Wertung) : Option Nat :=
+  match befreit gefaehrdet stamm with
+  | .ja => some 0
+  | .nein => billig
+  | .offen => if billig = some 0 then some 0 else none
+
+/-- Die Befreiung beim Unterhalt nach Billigkeit: steht sie fest, null; offen bleibt es nur, solange der Betrag nicht
+    ohnehin null ist. -/
+theorem ehegBilligBefreit :
+    billigBefreit (some 40000) .ja .ja = some 0 ∧ billigBefreit (some 40000) .nein .ja = some 40000 ∧
+    billigBefreit none .ja .nein = none ∧ billigBefreit (some 40000) .offen .ja = none ∧
+    billigBefreit (some 0) .offen .ja = some 0 ∧ billigBefreit none .offen .ja = none := by decide
+
+/-- § 67 Abs 1 Satz 1 und Abs 2 als Rechnung (Monatsbetrag in Cent), ohne die zeitliche Weiche; §§ 68a und 69b verwenden
+    sie für das Recht seit 2000. `voll`: was ohne Rücksicht auf die Gefährdung geschuldet wäre; `gefaehrdet`: die Zahlung
+    gefährdet den eigenen angemessenen Unterhalt des Verpflichteten; `billig`: was nach Bedürfnissen und Vermögens- und
+    Erwerbsverhältnissen beider billig ist (`none`: nicht festgestellt); `stamm`: der Berechtigte kann den Unterhalt aus dem
+    Vermögensstamm bestreiten. `none`: offen. -/
+def betrag67Formel (voll : Nat) (gefaehrdet : Wertung) (billig : Option Nat) (stamm : Wertung) : Option Nat :=
   let gekuerzt := match gefaehrdet with
     | .nein => some voll
     | .ja => billig.map (Nat.min voll)
@@ -105,6 +122,15 @@ def betrag67 (voll : Nat) (gefaehrdet : Wertung) (billig : Option Nat) (stamm : 
   | .ja => some 0
   | .nein => gekuerzt
   | .offen => if gekuerzt = some 0 then some 0 else none
+
+/-- § 67 Abs 1 Satz 1 und Abs 2 in der Fassung 1978: `betrag67Formel`, außer Art XXIII § 3 Abs 5 BGBl 280/1978 lässt die
+    Bestimmung nicht gelten (`Geltung.neuesRecht` mit `rechtskraft` und der Verhandlung, auf die das Urteil ergeht): dann
+    `none`, das bisherige Recht ist nicht gerechnet.
+    * @key 10001871/p67/abs1/satz1
+    * @key 10001871/p67/abs2 -/
+def betrag67 (rechtskraft : Datum) (schlussDerVerhandlung : Option Datum) (voll : Nat) (gefaehrdet : Wertung)
+    (billig : Option Nat) (stamm : Wertung) : Option Nat :=
+  if neuesRecht rechtskraft schlussDerVerhandlung then betrag67Formel voll gefaehrdet billig stamm else none
 
 /-- § 68 Satz 1: Beitrag, wenn beide schuld sind und keiner überwiegend, der Berechtigte sich nicht selbst unterhalten kann und
     soweit es billig ist. Sonst nach dieser Bestimmung nichts.
@@ -122,23 +148,30 @@ def befristbar (s : Schuldausspruch) : Bool := s == .beideSchuldig
 
 /-- Ohne Gefährdung bleibt es beim vollen Betrag, auch wenn der Berechtigte vom Vermögensstamm leben könnte. -/
 theorem ehegStammBefreitNurBeiGefaehrdung (v : Nat) (b : Option Nat) :
-    betrag67 v .nein b .ja = some v ∧ betrag67 v .ja b .ja = some 0 := by
-  constructor <;> simp [betrag67, befreit, Wertung.und]
+    betrag67Formel v .nein b .ja = some v ∧ betrag67Formel v .ja b .ja = some 0 := by
+  constructor <;> simp [betrag67Formel, befreit, Wertung.und]
 
 /-- § 67 und § 68: Beispiele. 150 € Gefährdung: billig sind 40 €; ein billiger Betrag über dem vollen erhöht nicht; ohne
     festgestellte Billigkeit ist bei Gefährdung offen. -/
 theorem ehegBetrag67Beispiele :
-    betrag67 60000 .ja (some 40000) .nein = some 40000 ∧ betrag67 60000 .ja (some 70000) .nein = some 60000 ∧
-    betrag67 60000 .ja none .nein = none ∧ betrag67 60000 .nein none .nein = some 60000 ∧
-    betrag67 60000 .offen (some 60000) .nein = some 60000 ∧ betrag67 60000 .offen (some 40000) .nein = none ∧
-    betrag67 60000 .ja (some 40000) .offen = none ∧ betrag67 60000 .ja (some 0) .offen = some 0 ∧
-    betrag67 60000 .ja (some 40000) .ja = some 0 := by decide
+    betrag67Formel 60000 .ja (some 40000) .nein = some 40000 ∧ betrag67Formel 60000 .ja (some 70000) .nein = some 60000 ∧
+    betrag67Formel 60000 .ja none .nein = none ∧ betrag67Formel 60000 .nein none .nein = some 60000 ∧
+    betrag67Formel 60000 .offen (some 60000) .nein = some 60000 ∧ betrag67Formel 60000 .offen (some 40000) .nein = none ∧
+    betrag67Formel 60000 .ja (some 40000) .offen = none ∧ betrag67Formel 60000 .ja (some 0) .offen = some 0 ∧
+    betrag67Formel 60000 .ja (some 40000) .ja = some 0 := by decide
+
+/-- Die Weiche 1978 bei § 67: am 1. Juli 1978 geschlossen und rechtskräftig gilt die Bestimmung, einen Tag davor nicht. -/
+theorem ehegBetrag67Uebergang :
+    betrag67 ⟨1978, 7, 1⟩ (some ⟨1978, 7, 1⟩) 60000 .nein none .nein = some 60000 ∧
+    betrag67 ⟨1978, 7, 1⟩ (some ⟨1978, 6, 30⟩) 60000 .nein none .nein = none ∧
+    betrag67 ⟨1978, 6, 30⟩ none 60000 .nein none .nein = none ∧
+    betrag67 ⟨2027, 1, 1⟩ none 60000 .ja (some 40000) .nein = some 40000 := by decide
 
 /-- § 67 EheG und § 20 Abs 1 und 2 EPG rechnen bei entschiedenen Voraussetzungen denselben Betrag. -/
 theorem ehegEpgBetragGleich (v b : Nat) (g s : Bool) :
-    betrag67 v (.ofBool g) (some b) (.ofBool s) = some (AustrianLawLean.EPG.Unterhalt.unterhaltsbetrag v 0 g b s) := by
+    betrag67Formel v (.ofBool g) (some b) (.ofBool s) = some (AustrianLawLean.EPG.Unterhalt.unterhaltsbetrag v 0 g b s) := by
   cases g <;> cases s <;>
-    simp [betrag67, befreit, Wertung.und, Wertung.ofBool, AustrianLawLean.EPG.Unterhalt.unterhaltsbetrag,
+    simp [betrag67Formel, befreit, Wertung.und, Wertung.ofBool, AustrianLawLean.EPG.Unterhalt.unterhaltsbetrag,
       AustrianLawLean.EPG.Unterhalt.begrenzt]
 
 /-- Die ausdrücklich genannten Personen: Ein verheiratetes Kind oder ein volljähriges zählt nicht dazu. -/

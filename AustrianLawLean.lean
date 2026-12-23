@@ -810,6 +810,10 @@ import AustrianLawLean.EheG.Scheidung
 import AustrianLawLean.EheG.ScheidungAndereGruende
 import AustrianLawLean.EheG.ScheidungsrechtAusschluss
 import AustrianLawLean.EheG.Sondervorschriften
+import AustrianLawLean.EheG.Uebergang1938Dispensehe
+import AustrianLawLean.EheG.Uebergang1938Gueltigkeit
+import AustrianLawLean.EheG.Uebergang1938Trennung
+import AustrianLawLean.EheG.UebergangNovellen
 import AustrianLawLean.EheG.UnterhaltAndereGruende
 import AustrianLawLean.EheG.UnterhaltBemessung
 import AustrianLawLean.EheG.UnterhaltGrundsatz

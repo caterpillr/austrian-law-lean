@@ -246,10 +246,11 @@ def klageberechtigt2025 (g : Grund) (aufgeloest beideVerstorben : Bool) (k : Kla
     | .fruehererEhegatteOderPartner => g == .doppelehe
 
 /-- § 28 nach dem Tag des verfahrenseinleitenden Schriftsatzes. Fassung 2018: Bei § 22 klagen nur die Ehegatten; für die
-    aufgelöste Ehe ist dort nichts geregelt. Fassung 2010: wie heute. -/
+    aufgelöste Ehe ist dort nichts geregelt. Fassung 2010 (Art 79 Abs 1 BGBl I 135/2009: in Kraft seit 1. Jänner 2010): wie heute.
+    * @key 10001871/art79/abs1 -/
 def klageberechtigt (schriftsatz : Datum) (g : Grund) (aufgeloest beideVerstorben : Bool) (k : Klaeger) : Wertung :=
   if Datum.lt schriftsatz ⟨2010, 1, 1⟩ then .offen
-  else if Datum.lt schriftsatz ⟨2025, 8, 1⟩ && !Datum.lt schriftsatz ⟨2018, 7, 1⟩ && g == .ehefaehigkeit then
+  else if !Geltung.inKraft2025 schriftsatz && Geltung.inKraft2018 schriftsatz && g == .ehefaehigkeit then
     if beideVerstorben then .nein
     else if aufgeloest then .offen
     else Wertung.ofBool (k == .ehegatte)
@@ -308,7 +309,8 @@ def einwendungGegenDritte (erklaert : Option Datum) (massgeblich : Datum) (bekan
     keine reine Privatscheidung; `beideWussten`: beide neuen Ehegatten wussten von der fehlenden Anerkennung. `ja` heißt: Die
     Vorehe besteht fort, die neue Ehe ist nach § 24 nichtig.
     * @key 10001871/p45/t1/satz1
-    * @key 10001871/p45/t1/satz2 -/
+    * @key 10001871/p45/t1/satz2
+    * @key 10001871/art32p9/t1 -/
 def nichtig45 (schriftsatz : Datum) (anerkennungsfaehig behoerdlichMitgewirkt beideWussten : Bool) : Wertung :=
   if anerkennungsfaehig then .nein
   else if !behoerdlichMitgewirkt then .ja
