@@ -12,8 +12,9 @@ Salzburg, Tirol, Vorarlberg, Wien) gemeinsam haben: Ob das `n`-te Lebensjahr am 
 der Rechtsprechung siehe `Grundlagen/Lebensalter.lean`). Statt eine Lesart festzulegen, gibt `unterBisVollendet` genau an
 diesem einen Tag `offen`.
 
-Nicht umgestellt sind die Funktionen mit `alter : Nat` und die Grenzen, die weiter nach der Konvention rechnen (Kärnten § 25,
-Salzburg § 16, Wien § 27 Abs 2, Vorarlberg § 12).
+Offen lassen den Tag nur die Höchstgrenzen. Untergrenzen für den Erwerb eines Rechts (Tirol § 16, Salzburg § 16) gelten am
+Geburtstag (§ 903 Satz 1 ABGB). Nicht umgestellt sind die Funktionen mit `alter : Nat` und die Grenzen, die weiter nach der
+Konvention rechnen (Kärnten § 25, Wien § 27 Abs 2, Vorarlberg § 12).
 -/
 
 -- Modultabelle: Altersgrenzen der Fischereigesetze von fünf Ländern, offener Geburtstag | `unterBisVollendet_offen_gdw`, `unterBisVollendet_ja_lebensalter`

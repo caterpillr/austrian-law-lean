@@ -30,15 +30,15 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Wiener Fischer
 
 * **Verweigerung bis 14 (`karteVerweigertLitA_unter_vierzehn`):** Nach § 30 lit a wird keine Fischerkarte an Personen bis
   zum vollendeten 14. Lebensjahr ausgestellt (`karteVerweigertLitA` prüft nur lit a; lit b und c und der Nachweis der Eignung sind nicht
-  geprüft, `false` heißt also nicht, dass die Karte ausgestellt wird). **Lesart („vollendet“):** „bis zum vollendeten 14. Lebensjahr“ setzt das
-  Modell als `alter < 14` an; wer das 14. Lebensjahr vollendet hat, ist nicht mehr erfasst. Der Wortlaut lässt offen, ob der Tag der
-  Vollendung noch mitgemeint ist, und die Rechtsprechung ist dazu gespalten: Das Repo folgt der Konvention aus `Grundlagen/Lebensalter.lean`
-  (das Alter gilt am Geburtstag schon, `Datum.vollendetAmAnfang`; eine Höchstgrenze endet am Geburtstag; VwGH 95/08/0240), während VwGH 84/03/0354 einen an die
-  Vollendung anknüpfenden Rechtsverlust erst mit dem Ende des Geburtstags eintreten lässt (Spannung `vwgh_84_03_0354_ne_95_08_0240`; zum Wiener
-  Fischereigesetz gibt es keine Entscheidung). Mit `alter` gleich `Datum.lebensalter geb stichtag` (`karteVerweigertLitAAm`) endet die
-  Verweigerung am 14. Geburtstag; nach der Ablaufregel gälte sie an diesem Tag noch (`karteVerweigertLitAAm_geburtstag` zeigt den
-  Unterschied am Beispiel). `litAVerweigertW` legt keine der beiden Regeln fest und gibt am
-  14. Geburtstag `offen`.
+  geprüft, `false` heißt also nicht, dass die Karte ausgestellt wird). **Lesart („vollendet“):** „bis zum vollendeten 14. Lebensjahr“ ist eine
+  Höchstgrenze; der Wortlaut lässt offen, ob der Tag der Vollendung noch mitgemeint ist, und die Rechtsprechung ist dazu gespalten:
+  Nach VwGH 95/08/0240 endet das Alter mit Ablauf des Vortags (so auch die Konvention aus `Grundlagen/Lebensalter.lean`), VwGH 84/03/0354
+  lässt einen an die Vollendung anknüpfenden Rechtsverlust erst mit dem Ende des Geburtstags eintreten (Spannung
+  `vwgh_84_03_0354_ne_95_08_0240`; zum Wiener Fischereigesetz gibt es keine Entscheidung). `litAVerweigertW` (mit Geburtsdatum) gibt am
+  14. Geburtstag `offen`; `karteVerweigertLitA` mit ganzen Jahren liest `alter < 14`; an allen anderen Tagen stimmen beide überein
+  (`litAVerweigertW_eq_karteVerweigert`, Unterschied am Beispiel `litAVerweigertW_geburtstag`).
+* **Stand ab 14. Dezember 2021 (`wrVorStand`):** Die gelesene Fassung von § 30 gilt seit diesem Tag; für frühere Tage und für einen
+  Stichtag vor der Geburt ist `litAVerweigertW` `offen`.
 * **Unmündige 6 bis unter 14 mit Aufsicht (`unmuendigFischenGestattet`):** Nach § 27 Abs 2 kann ein
   Fischereiausübungsberechtigter (§ 27 Abs 1: Eigentümer, Pächter oder Bewirtschafter) das Fischen in dieser
   Altersspanne gestatten, und zwar unter Aufsicht einer volljährigen, zur Fischerei berechtigten Person. Ein bloßer
@@ -102,59 +102,62 @@ example : unmuendigFischenGestattet 14 true true = false := by decide
 example : karteVerweigertLitA 10 = true := by decide
 example : karteVerweigertLitA 14 = false := by decide
 
-open AustrianLawLean.Grundlagen in
-/-- § 30 lit a mit Geburtsdatum und Stichtag: Das Alter ist `Datum.lebensalter` (Konvention des Repos, `Grundlagen/Lebensalter.lean`: das
-Lebensjahr gilt mit dem Anfang des Geburtstags als vollendet). „Bis zum vollendeten 14. Lebensjahr“ endet damit am 14. Geburtstag; die Spannung
-VwGH 84/03/0354 gegen VwGH 95/08/0240 ist nicht entschieden (siehe Dateikopf). -/
-def karteVerweigertLitAAm (geb stichtag : Datum) : Bool :=
-  karteVerweigertLitA (Datum.lebensalter geb stichtag)
-
-open AustrianLawLean.Grundlagen in
-/-- Die Obergrenze von § 30 lit a folgt der Konvention: Ist das 14. Lebensjahr nach `Datum.vollendetAmAnfang` vollendet (für gültige Daten mit
-Geburt vor oder am Stichtag), verweigert lit a nicht (ausgewiesen: entfaltet die Definition und die Konvention). -/
-theorem karteVerweigertLitAAm_ab_vierzehn (geb stichtag : Datum) (hg : geb.gueltig = true)
-    (hle : Datum.le geb stichtag = true) (h : Datum.vollendetAmAnfang geb stichtag 14 = true) :
-    karteVerweigertLitAAm geb stichtag = false :=
-  karteVerweigertLitA_ab_vierzehn _ ((Datum.lebensalter_charakterisierung geb stichtag 14 hg hle).mp h)
-
-open AustrianLawLean.Grundlagen in
-/-- Ist das 14. Lebensjahr nach `Datum.vollendetAmAnfang` noch nicht vollendet, verweigert lit a (ausgewiesen: entfaltet die Definition und die
-Konvention). -/
-theorem karteVerweigertLitAAm_unter_vierzehn (geb stichtag : Datum) (hg : geb.gueltig = true)
-    (hle : Datum.le geb stichtag = true) (h : Datum.vollendetAmAnfang geb stichtag 14 = false) :
-    karteVerweigertLitAAm geb stichtag = true := by
-  have h2 : ¬ 14 ≤ Datum.lebensalter geb stichtag := fun h' =>
-    absurd ((Datum.lebensalter_charakterisierung geb stichtag 14 hg hle).mpr h') (by simp [h])
-  exact karteVerweigertLitA_unter_vierzehn _ (by omega)
-
-open AustrianLawLean.Grundlagen in
-/-- Der Unterschied der Lesarten am Beispiel (14. Geburtstag am 15. Mai 2026): Nach der Konvention (`Datum.vollendetAmAnfang`) verweigert
-lit a an diesem Tag nicht mehr; nach der Ablaufregel (`Datum.vollendetNachAblauf`, VwGH 84/03/0354) wäre das 14. Lebensjahr an diesem Tag noch
-nicht vollendet, und lit a würde noch verweigern. Diese Funktion rechnet nur die erste Lesart (`litAVerweigertW` lässt den Tag offen); die zweite ist hier nur als Unterschied der beiden
-Vollendungsregeln gezeigt, nicht als Ergebnis der Prüfung. -/
-theorem karteVerweigertLitAAm_geburtstag :
-    karteVerweigertLitAAm ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = false ∧
-    karteVerweigertLitAAm ⟨2012, 5, 16⟩ ⟨2026, 5, 15⟩ = true ∧
-    Datum.vollendetAmAnfang ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = true ∧
-    Datum.vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = false := by
-  decide
-
 /-! ## Dieselbe Obergrenze mit offenem Geburtstag -/
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Fischerei
 
-/-- § 30 lit a mit Geburtsdatum und Stichtag, ohne die Vollendungsregel festzulegen: Verweigert lit a („bis zum vollendeten
-14. Lebensjahr“)? -/
-def litAVerweigertW (geb stichtag : Datum) : Wertung := unterBisVollendet geb stichtag 14
+/-- Liegt der Tag vor dem gelesenen Stand von § 30 (14. Dezember 2021)? -/
+def wrVorStand (d : Datum) : Bool := Datum.lt d ⟨2021, 12, 14⟩
 
-/-- Offen ist lit a genau am 14. Geburtstag (ausgewiesen: folgt aus `unterBisVollendet_offen_gdw`). -/
-theorem litAVerweigertW_offen_gdw (geb stichtag : Datum) :
-    litAVerweigertW geb stichtag = offen ↔ stichtag = Datum.geburtstag geb 14 :=
-  unterBisVollendet_offen_gdw geb stichtag 14
+/-- § 30 lit a mit Geburtsdatum und Stichtag, ohne die Vollendungsregel festzulegen: Verweigert lit a („bis zum vollendeten
+14. Lebensjahr“)? `offen` vor dem 14. Dezember 2021 und für einen Stichtag vor der Geburt. -/
+def litAVerweigertW (geb stichtag : Datum) : Wertung :=
+  if wrVorStand stichtag || Datum.lt stichtag geb then offen else unterBisVollendet geb stichtag 14
+
+/-- Im gelesenen Stand ist lit a genau am 14. Geburtstag offen (ausgewiesen: folgt aus `unterBisVollendet_offen_gdw`). -/
+theorem litAVerweigertW_offen_gdw (geb stichtag : Datum) (h0 : (wrVorStand stichtag || Datum.lt stichtag geb) = false) :
+    litAVerweigertW geb stichtag = offen ↔ stichtag = Datum.geburtstag geb 14 := by
+  unfold litAVerweigertW
+  rw [h0]
+  exact unterBisVollendet_offen_gdw geb stichtag 14
+
+/-- Außer am 14. Geburtstag stimmt `litAVerweigertW` mit `karteVerweigertLitA` überein (gültige Daten, Geburt vor oder am
+Stichtag, im gelesenen Stand). -/
+theorem litAVerweigertW_eq_karteVerweigert (geb stichtag : Datum) (hg : geb.gueltig = true)
+    (hle : Datum.le geb stichtag = true) (hs : wrVorStand stichtag = false) (h : stichtag ≠ Datum.geburtstag geb 14) :
+    litAVerweigertW geb stichtag = ofBool (karteVerweigertLitA (Datum.lebensalter geb stichtag)) := by
+  unfold litAVerweigertW
+  rw [hs, Datum.lt_eq_false_of_le stichtag geb hle]
+  simp only [Bool.or_self, Bool.false_eq_true, ↓reduceIte]
+  cases hu : unterBisVollendet geb stichtag 14 with
+  | ja =>
+    rw [karteVerweigertLitA_unter_vierzehn _ (unterBisVollendet_ja_lebensalter geb stichtag 14 hg hle hu)]
+    rfl
+  | nein =>
+    rw [karteVerweigertLitA_ab_vierzehn _ (unterBisVollendet_nein_lebensalter geb stichtag 14 hg hle hu)]
+    rfl
+  | offen => exact absurd ((unterBisVollendet_offen_gdw geb stichtag 14).mp hu) h
+
+/-- Am 14. Geburtstag gehen die Lesarten auseinander (15. Mai 2026): `litAVerweigertW` lässt den Tag offen, `karteVerweigertLitA`
+mit dem Alter nach der Konvention verweigert nicht mehr. -/
+theorem litAVerweigertW_geburtstag :
+    litAVerweigertW ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = offen ∧
+    karteVerweigertLitA (Datum.lebensalter ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩) = false ∧
+    Datum.vollendetAmAnfang ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = true ∧
+    Datum.vollendetNachAblauf ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ 14 = false := by
+  decide
 
 example : litAVerweigertW ⟨2012, 5, 15⟩ ⟨2026, 5, 14⟩ = ja := by decide
 example : litAVerweigertW ⟨2012, 5, 15⟩ ⟨2026, 5, 15⟩ = offen := by decide
 example : litAVerweigertW ⟨2012, 5, 15⟩ ⟨2026, 5, 16⟩ = nein := by decide
+-- Stand 14. Dezember 2021, beidseitig, und Stichtag vor der Geburt.
+example : litAVerweigertW ⟨2010, 5, 15⟩ ⟨2021, 12, 13⟩ = offen := by decide
+example : litAVerweigertW ⟨2010, 5, 15⟩ ⟨2021, 12, 14⟩ = ja := by decide
+example : litAVerweigertW ⟨2025, 5, 15⟩ ⟨2025, 5, 14⟩ = offen := by decide
+example : litAVerweigertW ⟨2025, 5, 15⟩ ⟨2025, 5, 15⟩ = ja := by decide
+example : litAVerweigertW ⟨2012, 5, 15⟩ ⟨2025, 1, 1⟩ =
+    ofBool (karteVerweigertLitA (Datum.lebensalter ⟨2012, 5, 15⟩ ⟨2025, 1, 1⟩)) :=
+  litAVerweigertW_eq_karteVerweigert _ _ (by decide) (by decide) (by decide) (by decide)
 
 end AustrianLawLean.WrFischG

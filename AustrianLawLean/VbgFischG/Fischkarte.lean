@@ -48,16 +48,19 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Vorarlberger F
 * **Fachliche Eignung als Tatsache:** Das Modell übernimmt, ob der Ausweis vorliegt, als Parameter; ob er rechtmäßig
   ausgestellt wurde, wird nicht geprüft. Ob eine Verordnung nach § 12 Abs 6 weitere Voraussetzungen stellt, ist nicht
   geprüft; `true` heißt nur, dass § 12 Abs 2 nicht entgegensteht.
-* **Ausweis unter 16 läuft zum Jahresende ab (`ausweisNichtAbgelaufen_bis_jahresende`, `ausweisNichtAbgelaufen_nach_jahresende`):**
+* **Ausweis unter 16 läuft zum Jahresende ab (`satz3LaesstGueltig_bis_jahresende`, `satz3LaesstGueltig_nach_jahresende`):**
   Ein Fischerausweis, der für eine Person unter 16 ausgestellt ist (Zusatz nach § 14 Abs 1 Satz 2), verliert nach Satz 3 seine Gültigkeit mit
   Ablauf des Kalenderjahres, in dem das 16. Lebensjahr vollendet wird. Das Modell rechnet das Jahr des 16. Geburtstags (`Datum.geburtstag`,
-  § 902 Abs 2 ABGB); `ausweisNichtAbgelaufen` sagt nur, dass Satz 3 den Ausweis noch nicht ablaufen lässt, nicht, dass er gültig ist (Entzug nach
-  Abs 4, Antrag und Eignung sind nicht geprüft). **Lesart:** „für eine Person, die das 16. Lebensjahr noch nicht vollendet hat“ ist als der Ausweis
-  mit dem Zusatz gelesen, der bei der Ausstellung unter 16 war (`ausweisFuerUnter16`, Tatsache); der Wortlaut nennt den Zeitpunkt nicht. Das
-  Kalenderjahr der Vollendung ist das des Geburtstags selbst; die Spannung der Rechtsprechung zum Tag der Vollendung
-  (`Grundlagen/Lebensalter.lean`, `vwgh_84_03_0354_ne_95_08_0240`) betrifft den Tag, nicht das Jahr, solange das Lebensjahr am Geburtstag vollendet wird.
-  Dass Satz 3 nicht auf den Zeitpunkt der Prüfung abstellen kann, zeigt `pruefungszeitpunkt_liefe_nie_ab`; `satz3LaesstGueltig`
-  rechnet aus dem Ausstellungstag und gibt für den am 16. Geburtstag ausgestellten Ausweis `offen`.
+  § 902 Abs 2 ABGB); `satz3LaesstGueltig` sagt nur, dass Satz 3 den Ausweis noch nicht ablaufen lässt, nicht, dass er gültig ist (Entzug nach
+  Abs 4, Antrag und Eignung sind nicht geprüft). **Lesart:** „für eine Person, die das 16. Lebensjahr noch nicht vollendet hat“ ist als der
+  Ausweis gelesen, der bei der Ausstellung unter 16 war; der Wortlaut nennt den Zeitpunkt nicht. Dass Satz 3 nicht auf den Zeitpunkt der
+  Prüfung abstellen kann, zeigt `pruefungszeitpunkt_liefe_nie_ab`. Ein am 16. Geburtstag ausgestellter Ausweis ist `offen`.
+  **1. Jänner:** Wer am 1. Jänner geboren ist, vollendet das 16. Lebensjahr nach der Vortagsregel (VwGH 95/08/0240) schon im Jahr davor, nach
+  der Geburtstagsregel erst im Jahr des 16. Geburtstags; im Jahr dazwischen ist das Ergebnis `offen`. Sonst ist das Kalenderjahr das des
+  16. Geburtstags.
+* **Stand ab 1. Jänner 2017 (`vbgVorStand`):** Satz 3 kam mit LGBl Nr 80/2016, in Kraft am 1. Jänner 2017 (§ 32 Abs 7). Für Stichtage davor
+  und für Ausweise, die davor ausgestellt wurden, ist das Ergebnis `offen`: Eine Übergangsregel für ältere Ausweise ist nicht gefunden. Ein
+  Ausstellungstag vor der Geburt oder ein Stichtag vor der Ausstellung ist widersprüchlich und ebenfalls `offen`.
 
 ## Nicht modelliert
 
@@ -66,7 +69,7 @@ Kein Rechtssatz des VwGH oder eines Landesverwaltungsgerichts zum Vorarlberger F
   Entzug; nur Satz 3 ist modelliert); § 15 (Schonzeiten, Mindestfangmaße, Verordnung).
 -/
 
--- Modultabelle: Fischereigesetz §§ 12, 14 (Erlaubnis, Ablauf des Fischerausweises unter 16) | `erlaubnisAbs2Erfuellt`, `ausweisNichtAbgelaufen`
+-- Modultabelle: Fischereigesetz §§ 12, 14 (Erlaubnis, Ablauf des Fischerausweises unter 16) | `erlaubnisAbs2Erfuellt`, `satz3LaesstGueltig`
 
 namespace AustrianLawLean.VbgFischG
 
@@ -74,7 +77,7 @@ namespace AustrianLawLean.VbgFischG
 Verordnung nach § 12 Abs 6 weitere Voraussetzungen stellt, ist nicht geprüft. An Personen unter sieben Jahren darf keine
 Erlaubnis erteilt werden (Satz 3); eine Erlaubnis, die länger als zwei Wochen gilt (`14 < dauerTage`), braucht den
 Fischerausweis (Satz 1; `fischerausweis` meint einen Ausweis, der nach § 14 Abs 1 Satz 3 nicht abgelaufen ist, siehe
-`ausweisNichtAbgelaufen`), außer bei einer Person mit Behinderung, die die fachliche Eignung nicht durch einen Fischerausweis
+`satz3LaesstGueltig`), außer bei einer Person mit Behinderung, die die fachliche Eignung nicht durch einen Fischerausweis
 nachweisen kann und deren Erlaubnis das Fischen nur in Begleitung einer fachlich geeigneten Person zulässt
 (`behinderungMitBegleitung`, Satz 2). `alter` in vollendeten Jahren; `dauerTage`: Geltungsdauer der Erlaubnis in Tagen (zwei Wochen
 sind 14 Tage, Annahme); alle Eingaben sind Tatsachen ohne Voreinstellung. -/
@@ -126,59 +129,21 @@ example : erlaubnisAbs2Erfuellt 7 7 false false = true := by decide
 example : erlaubnisAbs2Erfuellt 6 7 false false = false := by decide
 example : erlaubnisAbs2Erfuellt 6 21 true true = false := by decide
 
-open AustrianLawLean.Grundlagen in
-/-- § 14 Abs 1 Satz 3: Läuft der Fischerausweis nach dieser Regel noch nicht ab? Gilt nur für einen Fischerausweis, der für eine Person
-unter 16 ausgestellt ist (`ausweisFuerUnter16`, Tatsache: Zusatz nach Satz 2); er verliert seine Gültigkeit mit Ablauf des Kalenderjahres, in
-dem das 16. Lebensjahr vollendet wird, also des Jahres des 16. Geburtstags (`Datum.geburtstag`, § 902 Abs 2 ABGB). `true` heißt nur: Satz 3
-lässt den Ausweis (noch) nicht ablaufen; ob er gültig ist, sagt die Funktion nicht (Entzug nach Abs 4, Antrag und Eignung sind nicht
-geprüft). Für einen Ausweis ohne den Zusatz regelt Satz 3 nichts; die Funktion gibt dann `true` zurück, das heißt hier nur „Satz 3 trifft nicht
-zu“. **Lesart:** Satz 3 meint den Ausweis, der bei der Ausstellung für eine Person unter 16 war; der Wortlaut nennt den Zeitpunkt nicht. -/
-def ausweisNichtAbgelaufen (geb stichtag : Datum) (ausweisFuerUnter16 : Bool) : Bool :=
-  !ausweisFuerUnter16 || decide (stichtag.jahr ≤ (Datum.geburtstag geb 16).jahr)
-
-open AustrianLawLean.Grundlagen in
-/-- § 14 Abs 1 Satz 3: bis zum Ende des Kalenderjahres, in dem das 16. Lebensjahr vollendet wird, läuft der Ausweis nach dieser Regel
-nicht ab (ausgewiesen: entfaltet die Definition). -/
-theorem ausweisNichtAbgelaufen_bis_jahresende (geb stichtag : Datum) (h : stichtag.jahr ≤ geb.jahr + 16) :
-    ausweisNichtAbgelaufen geb stichtag true = true := by
-  simp [ausweisNichtAbgelaufen, Datum.geburtstag, h]
-
-open AustrianLawLean.Grundlagen in
-/-- § 14 Abs 1 Satz 3: ab dem folgenden Kalenderjahr ist der für eine Person unter 16 ausgestellte Ausweis abgelaufen (ausgewiesen: entfaltet
-die Definition). -/
-theorem ausweisNichtAbgelaufen_nach_jahresende (geb stichtag : Datum) (h : geb.jahr + 16 < stichtag.jahr) :
-    ausweisNichtAbgelaufen geb stichtag true = false := by
-  have h3 : ¬ stichtag.jahr ≤ geb.jahr + 16 := by omega
-  simp [ausweisNichtAbgelaufen, Datum.geburtstag, h3]
-
-open AustrianLawLean.Grundlagen in
-/-- Zusammenspiel mit § 12 Abs 2: Wer am 15. Mai 2012 geboren ist, vollendet das 16. Lebensjahr 2028. Der für ihn unter 16 ausgestellte Ausweis
-trägt noch am 31. Dezember 2028 (mit 16 Jahren) eine lange Erlaubnis, am 1. Jänner 2029 nicht mehr; ein Ausweis ohne den Zusatz läuft nach
-Satz 3 nicht ab. Die Erlaubnis ist hier 21 Tage lang. -/
-theorem ausweis_unter_sechzehn_laeuft_zum_jahresende :
-    ausweisNichtAbgelaufen ⟨2012, 5, 15⟩ ⟨2028, 12, 31⟩ true = true ∧
-    ausweisNichtAbgelaufen ⟨2012, 5, 15⟩ ⟨2029, 1, 1⟩ true = false ∧
-    ausweisNichtAbgelaufen ⟨2012, 5, 15⟩ ⟨2029, 1, 1⟩ false = true ∧
-    erlaubnisAbs2Erfuellt 16 21 (ausweisNichtAbgelaufen ⟨2012, 5, 15⟩ ⟨2028, 12, 31⟩ true) false = true ∧
-    erlaubnisAbs2Erfuellt 16 21 (ausweisNichtAbgelaufen ⟨2012, 5, 15⟩ ⟨2029, 1, 1⟩ true) false = false := by
-  decide
-
-/-! ## § 14 Abs 1 Satz 3: auf welchen Zeitpunkt „unter 16“ abstellt -/
+/-! ## § 14 Abs 1 Satz 3: Ablauf des Ausweises unter 16 -/
 
 open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Fischerei
 
+/-- Liegt der Tag vor dem Inkrafttreten von § 14 Abs 1 Satz 3 (1. Jänner 2017, § 32 Abs 7)? -/
+def vbgVorStand (d : Datum) : Bool := decide (d.jahr < 2017)
+
 /-- Gegenlesart: Stellte Satz 3 darauf ab, ob die Person **zur Zeit der Prüfung** das 16. Lebensjahr noch nicht vollendet
 hat, liefe nie ein Ausweis ab: Solange sie es nicht vollendet hat, ist das Kalenderjahr des 16. Geburtstags nicht vorbei. Die
 Lesart ließe Satz 3 ohne Anwendungsfall; das Modell stellt daher auf die Ausstellung ab (systematische Lesart). -/
-theorem pruefungszeitpunkt_liefe_nie_ab (geb stichtag : Datum) :
-    ausweisNichtAbgelaufen geb stichtag (!Datum.vollendetAmAnfang geb stichtag 16) = true := by
-  cases h : Datum.vollendetAmAnfang geb stichtag 16
-  · have hj : stichtag.jahr ≤ (Datum.geburtstag geb 16).jahr := by
-      simp only [Datum.vollendetAmAnfang, Datum.le, Bool.or_eq_false_iff, decide_eq_false_iff_not] at h
-      omega
-    simp [ausweisNichtAbgelaufen, hj]
-  · simp [ausweisNichtAbgelaufen]
+theorem pruefungszeitpunkt_liefe_nie_ab (geb stichtag : Datum) (h : Datum.vollendetAmAnfang geb stichtag 16 = false) :
+    stichtag.jahr ≤ (Datum.geburtstag geb 16).jahr := by
+  simp only [Datum.vollendetAmAnfang, Datum.le, Bool.or_eq_false_iff, decide_eq_false_iff_not] at h
+  omega
 
 /-- Das frühere der beiden Kalenderjahre, in denen das 16. Lebensjahr vollendet sein kann: Wer am 1. Jänner geboren ist,
 vollendet es nach der Vortagsregel (VwGH 95/08/0240) schon mit Ablauf des 31. Dezember davor. -/
@@ -192,24 +157,65 @@ def jahrNochOffen (geb stichtag : Datum) : Wertung :=
   else nein
 
 /-- § 14 Abs 1 Satz 3 aus Geburtsdatum, Ausstellungstag und Stichtag: Lässt Satz 3 den Ausweis noch nicht ablaufen? `offen`
-ist er, wo die Vollendungsregeln auseinandergehen (Ausstellung am 16. Geburtstag; Geburtstag am 1. Jänner). `ja` heißt nicht,
-dass der Ausweis gültig ist. -/
+ist er, wo die Vollendungsregeln auseinandergehen (Ausstellung am 16. Geburtstag; Geburtstag am 1. Jänner), für Ausstellung
+oder Stichtag vor dem 1. Jänner 2017 und bei widersprüchlichen Daten (Ausstellung vor der Geburt, Stichtag vor der
+Ausstellung). Ein bei der Ausstellung 16 Jahre alter Mensch bekommt keinen Ausweis, den Satz 3 ablaufen lässt. `ja` heißt
+nicht, dass der Ausweis gültig ist. -/
 def satz3LaesstGueltig (geb ausstellung stichtag : Datum) : Wertung :=
-  oder (jahrNochOffen geb stichtag) (nicht (unterBisVollendet geb ausstellung 16))
+  if vbgVorStand stichtag || vbgVorStand ausstellung || Datum.lt ausstellung geb || Datum.lt stichtag ausstellung then offen
+  else oder (jahrNochOffen geb stichtag) (nicht (unterBisVollendet geb ausstellung 16))
 
-/-- Für alle, die nicht am 1. Jänner geboren sind, ist nur ein am 16. Geburtstag ausgestellter Ausweis nach dem Ende dieses
-Kalenderjahres offen. -/
-theorem satz3LaesstGueltig_offen_gdw (geb ausstellung stichtag : Datum) (h1 : ¬ (geb.monat = 1 ∧ geb.tag = 1)) :
+/-- § 14 Abs 1 Satz 3: bis zum Ende des früheren Kalenderjahres der Vollendung läuft der Ausweis nach dieser Regel nicht ab
+(für Daten im gelesenen Stand; ausgewiesen: entfaltet die Definition). -/
+theorem satz3LaesstGueltig_bis_jahresende (geb ausstellung stichtag : Datum)
+    (h0 : (vbgVorStand stichtag || vbgVorStand ausstellung || Datum.lt ausstellung geb || Datum.lt stichtag ausstellung) = false)
+    (h : stichtag.jahr ≤ fruehestesVollendungsjahr geb) : satz3LaesstGueltig geb ausstellung stichtag = ja := by
+  unfold satz3LaesstGueltig jahrNochOffen
+  rw [h0]
+  simp only [Bool.false_eq_true, ↓reduceIte, ite_eq_left h]
+  cases unterBisVollendet geb ausstellung 16 <;> rfl
+
+/-- § 14 Abs 1 Satz 3: Der sicher unter 16 ausgestellte Ausweis ist ab dem Kalenderjahr nach dem 16. Geburtstag abgelaufen,
+für jeden Ausstellungstag (Daten im gelesenen Stand). -/
+theorem satz3LaesstGueltig_nach_jahresende (geb ausstellung stichtag : Datum)
+    (h0 : (vbgVorStand stichtag || vbgVorStand ausstellung || Datum.lt ausstellung geb || Datum.lt stichtag ausstellung) = false)
+    (hu : unterBisVollendet geb ausstellung 16 = ja) (h : geb.jahr + 16 < stichtag.jahr) :
+    satz3LaesstGueltig geb ausstellung stichtag = nein := by
+  have h1 : ¬ stichtag.jahr ≤ fruehestesVollendungsjahr geb := by
+    unfold fruehestesVollendungsjahr; split <;> omega
+  have h2 : ¬ stichtag.jahr ≤ geb.jahr + 16 := by omega
+  unfold satz3LaesstGueltig jahrNochOffen
+  rw [h0, hu]
+  simp only [Bool.false_eq_true, ↓reduceIte, ite_eq_right h1, ite_eq_right h2]
+  rfl
+
+/-- Für alle, die nicht am 1. Jänner geboren sind, ist im gelesenen Stand nur ein am 16. Geburtstag ausgestellter Ausweis
+nach dem Ende dieses Kalenderjahres offen. -/
+theorem satz3LaesstGueltig_offen_gdw (geb ausstellung stichtag : Datum) (h1 : ¬ (geb.monat = 1 ∧ geb.tag = 1))
+    (h0 : (vbgVorStand stichtag || vbgVorStand ausstellung || Datum.lt ausstellung geb || Datum.lt stichtag ausstellung) = false) :
     satz3LaesstGueltig geb ausstellung stichtag = offen ↔
       geb.jahr + 16 < stichtag.jahr ∧ ausstellung = Datum.geburtstag geb 16 := by
   rw [← unterBisVollendet_offen_gdw]
   unfold satz3LaesstGueltig jahrNochOffen fruehestesVollendungsjahr
-  rw [ite_eq_right h1]
+  rw [h0]
+  simp only [Bool.false_eq_true, ↓reduceIte, ite_eq_right h1]
   by_cases h : stichtag.jahr ≤ geb.jahr + 16
   · have h2 : ¬ geb.jahr + 16 < stichtag.jahr := by omega
     cases unterBisVollendet geb ausstellung 16 <;> simp [h, h2, oder, nicht]
   · have h2 : geb.jahr + 16 < stichtag.jahr := by omega
     cases unterBisVollendet geb ausstellung 16 <;> simp [h, h2, oder, nicht]
+
+/-- Zusammenspiel mit § 12 Abs 2: Wer am 15. Mai 2012 geboren ist, vollendet das 16. Lebensjahr 2028. Der für ihn am 1. Juni
+2027 unter 16 ausgestellte Ausweis trägt noch am 31. Dezember 2028 (mit 16 Jahren) eine lange Erlaubnis, am 1. Jänner 2029
+nicht mehr; ein nach dem 16. Geburtstag ausgestellter Ausweis läuft nach Satz 3 nicht ab. Die Erlaubnis ist hier 21 Tage
+lang. -/
+theorem ausweis_unter_sechzehn_laeuft_zum_jahresende :
+    satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2028, 12, 31⟩ = ja ∧
+    satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2029, 1, 1⟩ = nein ∧
+    satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2028, 6, 1⟩ ⟨2029, 1, 1⟩ = ja ∧
+    erlaubnisAbs2Erfuellt 16 21 (decide (satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2028, 12, 31⟩ = ja)) false = true ∧
+    erlaubnisAbs2Erfuellt 16 21 (decide (satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2029, 1, 1⟩ = ja)) false = false := by
+  decide
 
 example : satz3LaesstGueltig ⟨2012, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨2027, 12, 31⟩ = ja := by decide
 example : satz3LaesstGueltig ⟨2012, 1, 1⟩ ⟨2027, 6, 1⟩ ⟨2028, 6, 1⟩ = offen := by decide
@@ -220,5 +226,20 @@ example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2029, 1, 1⟩
 example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2028, 5, 14⟩ ⟨2029, 1, 1⟩ = nein := by decide
 example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2028, 5, 15⟩ ⟨2029, 1, 1⟩ = offen := by decide
 example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2028, 5, 16⟩ ⟨2029, 1, 1⟩ = ja := by decide
+-- Stand 1. Jänner 2017, beidseitig; ältere Ausweise bleiben offen.
+example : satz3LaesstGueltig ⟨2003, 5, 15⟩ ⟨2017, 1, 1⟩ ⟨2017, 1, 1⟩ = ja := by decide
+example : satz3LaesstGueltig ⟨2003, 5, 15⟩ ⟨2016, 12, 31⟩ ⟨2017, 1, 1⟩ = offen := by decide
+example : satz3LaesstGueltig ⟨1995, 5, 15⟩ ⟨2010, 6, 1⟩ ⟨2015, 1, 1⟩ = offen := by decide
+-- Widersprüchliche Daten; Ausstellung am Geburtstag und am Stichtag selbst sind möglich.
+example : satz3LaesstGueltig ⟨2020, 5, 15⟩ ⟨2020, 5, 14⟩ ⟨2027, 1, 1⟩ = offen := by decide
+example : satz3LaesstGueltig ⟨2020, 5, 15⟩ ⟨2020, 5, 15⟩ ⟨2027, 1, 1⟩ = ja := by decide
+example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2027, 5, 31⟩ = offen := by decide
+example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2027, 6, 1⟩ = ja := by decide
+example : (2027 : Nat) ≤ (Datum.geburtstag ⟨2012, 5, 15⟩ 16).jahr :=
+  pruefungszeitpunkt_liefe_nie_ab ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ (by decide)
+example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2028, 1, 1⟩ = ja :=
+  satz3LaesstGueltig_bis_jahresende _ _ _ (by decide) (by decide)
+example : satz3LaesstGueltig ⟨2012, 5, 15⟩ ⟨2027, 6, 1⟩ ⟨2030, 1, 1⟩ = nein :=
+  satz3LaesstGueltig_nach_jahresende _ _ _ (by decide) (by decide) (by decide)
 
 end AustrianLawLean.VbgFischG
