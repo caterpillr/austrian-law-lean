@@ -1080,7 +1080,7 @@ def sachgebiete_uebersicht_html(sachgebiete_daten: list[dict]) -> str:
             f'<td class="zahl anteil-fb">{prozent(sg["x"], sg["n"])} {fortschritt(sg["x"], sg["n"])}</td></tr>'
         )
     return ('<div class="table-wrap"><table class="gesetze"><thead><tr>'
-            '<th>Sachgebiet</th><th>Index</th><th>Gesetze</th><th>Im Modell</th><th>Anteil</th>'
+            '<th>Sachgebiet</th><th>Index</th><th>Gesetze</th><th>Erfasst</th><th>Anteil</th>'
             '</tr></thead><tbody>' + "".join(reihen) + "</tbody></table></div>")
 
 
@@ -1112,33 +1112,24 @@ def tabelle_rahmen(reihen: list[str], sortierbar: bool = False) -> str:
             "</tr></thead><tbody>" + "".join(reihen) + "</tbody></table></div>")
 
 
-def gruppen_html(gruppen: list[dict]) -> str:
-    """Absatz und Liste der Gruppen kleiner Gesetze auf `gesetze.html` (dasselbe baut `web/src/components/GesetzeUebersicht.astro`)."""
-    punkte = "".join(f'<li><a href="{e(g["href"])}">{e(g["name"])}</a>: {zahl(g["n"])} {e(g["einheit"])}, '
-                     f'{zahl(g["dokumente"])} Bestimmungen'
-                     + (f', davon {zahl(g["modell_x"])} im Modell ({"formal erfasst" if g["formal"] else "Lean-Modul"})' if g["modell_n"] else "")
-                     + '</li>' for g in gruppen)
-    return ('<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in den Sachgebieten, sondern je Gruppe auf einer '
-            'eigenen Seite (<a href="gesetze/gruppen.html">alle Gruppen</a>). Ist eine Gruppe <b>formal erfasst</b> (Schema und Instanzen in '
-            'Lean), zählen die Bestimmungen, die ihre Instanzen nennen, als im Modell; hat ein Eintrag ein Lean-Modul, steht er auch im jeweiligen Sachgebiet:</p>'
-            f'<ul class="gruppen-liste">{punkte}</ul>')
+def gruppen_html() -> str:
+    """Verweis auf die Übersicht der Gruppen kleiner Gesetze auf `gesetze.html` (dasselbe baut `web/src/components/GesetzeUebersicht.astro`)."""
+    return ('<p>Viele kleine Vorschriften derselben Art, etwa die Verordnungen über Notarstellen, stehen gesammelt unter '
+            '<a href="gesetze/gruppen.html">Gruppen kleiner Gesetze und Verordnungen</a>.</p>')
 
 
 def uebersicht_md(zeilen: list[dict], ausserhalb: int, sachgebiete_daten: list[dict], gruppen: list[dict]) -> str:
-    """Der Einstieg auf `gesetze.html`: Sachgebiete mit Zahlen und Fortschrittsbalken, darunter die Gruppen kleiner Gesetze (Markdown-Fassung
+    """Der Einstieg auf `gesetze.html`: Sachgebiete mit Zahlen und Fortschrittsbalken, darunter der Verweis auf die Gruppen (Markdown-Fassung
     für Tests; Astro: `web/src/components/GesetzeUebersicht.astro`)."""
     # Vorschriften, die nur eine formal erfasste Gruppe führt, zählen mit (Instanzen: tools/gruppen_erfasst.py); ihre Dokumente stehen in den
     # Summen, nicht in den Sachgebieten
     zusatz_n = sum(g["zusatz_n"] for g in gruppen)
-    zusatz_satz = f" und {zahl(zusatz_n)} Vorschriften formal erfasster Gruppen" if zusatz_n else ""
+    zusatz_satz = f" und {zahl(zusatz_n)} kleine Vorschriften in Gruppen" if zusatz_n else ""
     gx = sum(sg["x"] for sg in sachgebiete_daten) + sum(g["zusatz_x"] for g in gruppen)
     gn = sum(sg["n"] for sg in sachgebiete_daten) + sum(g["zusatz_dokumente"] for g in gruppen)
-    return (f"{zahl(len(zeilen))} Gesetze{zusatz_satz} ({zahl(gx)} von {zahl(gn)} Bestimmungen erfasst, {prozent(gx, gn)}), nach den neun Sachgebieten der "
-            "amtlichen RIS-Bundesrechts-Systematik geordnet (Landesrecht mit eigener Systematik steht je Bundesland auf einer eigenen Seite, "
-            "„Landesrecht Wien“ usw.). "
-            f"Nicht mitgezählt sind {ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften "
-            "(wie auf der [Karte](karte.html)). " + systematik_satz() + "\n\n"
-            + sachgebiete_uebersicht_html(sachgebiete_daten) + "\n\n" + gruppen_html(gruppen) + "\n")
+    return (f"{zahl(len(zeilen))} Gesetze{zusatz_satz}, {zahl(gx)} von {zahl(gn)} Bestimmungen erfasst ({prozent(gx, gn)}). "
+            f'Die Einteilung folgt dem <a href="{e(SYSTEMATIK_QUELLE)}">Index des Bundesrechts</a> im RIS; das Landesrecht steht je Bundesland.\n\n'
+            + sachgebiete_uebersicht_html(sachgebiete_daten) + "\n\n" + gruppen_html() + "\n")
 
 
 def baue(root: Path = ROOT, ziele: dict[str, dict] | None = None) -> tuple[str, list[dict], dict]:
