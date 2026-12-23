@@ -232,16 +232,16 @@ theorem stiftung_geld_und_haus :
     betragVon .stiftungseingangssteuer (stiftungGeld { vermoegenCent := 100000000, mangel := true })
       = some (some 25000000) ∧
     PSG.Privatstiftung.mindestvermoegen ≤ 100000000 ∧
-    betragVon .stiftungseingangssteuer (stiftungGrundstueck ferienhaus 0) = some (some 0) ∧
-    betragVon .grunderwerbsteuer (stiftungGrundstueck ferienhaus 0) = some (some 1440000) ∧
-    betragVon .eintragungEigentum (stiftungGrundstueck ferienhaus 0) = some (some 495000) ∧
-    summeBekannt (stiftungGrundstueck ferienhaus 0) = 1935000 := by
+    betragVon .stiftungseingangssteuer (stiftungGrundstueck ferienhaus 0 ⟨2026, 12, 1⟩) = some (some 0) ∧
+    betragVon .grunderwerbsteuer (stiftungGrundstueck ferienhaus 0 ⟨2026, 12, 1⟩) = some (some 1440000) ∧
+    betragVon .eintragungEigentum (stiftungGrundstueck ferienhaus 0 ⟨2026, 12, 1⟩) = some (some 495000) ∧
+    summeBekannt (stiftungGrundstueck ferienhaus 0 ⟨2026, 12, 1⟩) = 1935000 := by
   decide
 
 /-- Vergleich: Das Ferienhaus an die Stiftung kostet 19 350 Euro, an die Tochter 3 774 Euro. Der
     allgemeine Satz ist `stiftung_haus_nie_billiger_als_kind`. -/
 theorem stiftung_teurer_als_tochter :
-    summeBekannt schenkungFerienhaus < summeBekannt (stiftungGrundstueck ferienhaus 0) := by
+    summeBekannt schenkungFerienhaus < summeBekannt (stiftungGrundstueck ferienhaus 0 ⟨2026, 12, 1⟩) := by
   decide
 
 /-- Ehrliche Lücken: Ein Grundstück mit Einheitswert 10 Euro hat unter 15 Cent Messbetrag (nicht

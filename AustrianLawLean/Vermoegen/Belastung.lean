@@ -241,7 +241,7 @@ def eintragungEigentum (g : Grundstueck) (a : Erwerbsart) (v : GGG.Eintragungsge
     Tag, an dem die Steuerschuld entstünde. -/
 def haus (g : Grundstueck) (a : Erwerbsart) (v : GGG.Eintragungsgebuehr.Verhaeltnis)
     (vorerwerbe : Nat) (pfand : Option (Nat × Nat)) (schenkungstag : Datum) : List Posten :=
-  [⟨.grunderwerbsteuer, some (GrEStG.Steuer.steuer (erwerb g a v vorerwerbe))⟩,
+  [⟨.grunderwerbsteuer, GrEStG.Steuer.steuer (erwerb g a v vorerwerbe) (match a with | .erbschaft t => t | _ => schenkungstag)⟩,
    ⟨.eintragungEigentum, some (eintragungEigentum g a v)⟩] ++
   (match pfand with
    | none => []
@@ -339,14 +339,14 @@ def stiftungGeld (z : StiftEG.Eingangssteuer.Zuwendung) : List Posten :=
     (§ 1 Abs 6 Z 5 StiftEG), aber Grunderwerbsteuer samt Äquivalent (`PSG/Grunderwerb`) und
     Eintragungsgebühr für das Eigentum ohne Begünstigung (die Stiftung gehört nicht zum Personenkreis
     des § 26a Abs 1 Z 1 GGG). -/
-def stiftungGrundstueck (g : Grundstueck) (vorerwerbe : Nat) : List Posten :=
+def stiftungGrundstueck (g : Grundstueck) (vorerwerbe : Nat) (tag : Datum) : List Posten :=
   [⟨.stiftungseingangssteuer,
     some (StiftEG.Eingangssteuer.betrag
       { vermoegenCent := g.verkehrswertCent, grundstuecke := true })⟩,
    ⟨.grunderwerbsteuer,
-    some (PSG.Grunderwerb.steuerStiftung
+    PSG.Grunderwerb.steuerStiftung
       { gegenleistung := 0, grundstueckswert := g.grundstueckswertCent, verhaeltnis := .sonstige,
-        vorerwerbe := vorerwerbe } false)⟩,
+        vorerwerbe := vorerwerbe } false tag tag⟩,
    ⟨.eintragungEigentum,
     some (eintragungEigentum g .schenkung .sonstige)⟩]
 
@@ -362,9 +362,9 @@ theorem vollstaendig_iff (ps : List Posten) :
     70 Prozent des Grundstückswerts) durch einen Fremden, mit beliebigen Vorerwerben. -/
 theorem erben_nie_mehr_grest_als_kaufen (w g v : Nat) (vh : GGG.Eintragungsgebuehr.Verhaeltnis)
     (h : 70 * w < g * 100) :
-    GrEStG.Steuer.steuer { gegenleistung := 0, grundstueckswert := w, verhaeltnis := vh,
+    GrEStG.Steuer.betrag { gegenleistung := 0, grundstueckswert := w, verhaeltnis := vh,
                            vorerwerbe := v } ≤
-    GrEStG.Steuer.steuer { gegenleistung := g, grundstueckswert := w, verhaeltnis := .sonstige,
+    GrEStG.Steuer.betrag { gegenleistung := g, grundstueckswert := w, verhaeltnis := .sonstige,
                            vorerwerbe := v } := by
   open GrEStG.Steuer in
   have hg : 0 < g := by omega
@@ -379,19 +379,20 @@ theorem erben_nie_mehr_grest_als_kaufen (w g v : Nat) (vh : GGG.Eintragungsgebue
     simp [einstufung, GGG.Eintragungsgebuehr.beguenstigt, entgeltlichkeit, h3, h4]
   have h6 := Nat.le_max_right g w
   have s1 := stufentarif_nie_ueber_regeltarif v w
+  have r0 : runden 0 = 0 := by decide
   by_cases hw : w ≤ 110000
-  · have : steuer { gegenleistung := 0, grundstueckswert := w, verhaeltnis := vh, vorerwerbe := v } = 0 := by
-      simp [steuer, grundlage, e1, hw]
+  · have : betrag { gegenleistung := 0, grundstueckswert := w, verhaeltnis := vh, vorerwerbe := v } = 0 := by
+      simp [betrag, milli, grundlage, e1, hw, r0]
     omega
-  · have e3 : steuer { gegenleistung := 0, grundstueckswert := w, verhaeltnis := vh,
+  · have e3 : betrag { gegenleistung := 0, grundstueckswert := w, verhaeltnis := vh,
                        vorerwerbe := v } = stufenSteuer v w := by
-      simp [steuer, grundlage, e1, hw]
+      simp [betrag, milli, stufenSteuer, grundlage, e1, hw]
     have hm : ¬ max g w ≤ 110000 := by omega
-    have e4 : steuer { gegenleistung := g, grundstueckswert := w, verhaeltnis := .sonstige,
+    have e4 : betrag { gegenleistung := g, grundstueckswert := w, verhaeltnis := .sonstige,
                        vorerwerbe := v } = regelSteuer (max g w) := by
-      simp [steuer, grundlage, e2, hm]
+      simp [betrag, milli, regelSteuer, grundlage, e2, hm]
     rw [e3, e4]
-    simp only [regelSteuer] at s1 ⊢
+    simp only [regelSteuer, runden, EStG.Abzugsteuer.rundeKaufm] at s1 ⊢
     omega
 
 /-- Befund (§ 26a Abs 1 GGG): Die Bemessungsgrundlage der Eintragungsgebühr ist bei begünstigtem Erwerb
@@ -424,18 +425,27 @@ theorem unbebaut_kostet_mehr (g : Grundstueck) (hs : Nat)
 
 /-- Befund (§ 7 Abs 1 GrEStG, § 26a GGG): Dasselbe Haus unentgeltlich an die Stiftung statt an die Tochter
     kostet nie weniger Grunderwerbsteuer und nie weniger Eintragungsgebühr. -/
-theorem stiftung_haus_nie_billiger_als_kind (g : Grundstueck) (v : Nat) :
-    GrEStG.Steuer.steuer (erwerb g .schenkung .geradeLinie v) ≤
-      PSG.Grunderwerb.steuerStiftung (erwerb g .schenkung .sonstige v) false ∧
-    eintragungEigentum g .schenkung .geradeLinie ≤ eintragungEigentum g .schenkung .sonstige := by
+theorem stiftung_haus_nie_billiger_als_kind (g : Grundstueck) (v : Nat) (t : Datum) (x y : Nat)
+    (hx : GrEStG.Steuer.steuer (erwerb g .schenkung .geradeLinie v) t = some x)
+    (hy : PSG.Grunderwerb.steuerStiftung (erwerb g .schenkung .sonstige v) false t t = some y) :
+    x ≤ y ∧ eintragungEigentum g .schenkung .geradeLinie ≤ eintragungEigentum g .schenkung .sonstige := by
   constructor
-  · have e : GrEStG.Steuer.steuer (erwerb g .schenkung .geradeLinie v) =
-        GrEStG.Steuer.steuer (erwerb g .schenkung .sonstige v) := by
-      simp [GrEStG.Steuer.steuer, GrEStG.Steuer.grundlage, GrEStG.Steuer.einstufung,
+  · have e : GrEStG.Steuer.milli (erwerb g .schenkung .geradeLinie v) =
+        GrEStG.Steuer.milli (erwerb g .schenkung .sonstige v) := by
+      simp [GrEStG.Steuer.milli, GrEStG.Steuer.grundlage, GrEStG.Steuer.einstufung,
         GrEStG.Steuer.entgeltlichkeit, erwerb, gegenleistung, GGG.Eintragungsgebuehr.beguenstigt]
-    rw [e]
-    unfold PSG.Grunderwerb.steuerStiftung
-    split <;> omega
+    unfold PSG.Grunderwerb.steuerStiftung at hy
+    unfold GrEStG.Steuer.steuer at hx hy
+    split at hx
+    · simp at hx
+    rename_i hd
+    rw [ite_eq_right hd] at hy
+    simp only [Option.bind_some, Option.map_eq_some_iff] at hy
+    obtain ⟨z, _, hz⟩ := hy
+    simp only [Option.some.injEq, GrEStG.Steuer.betrag] at hx
+    rw [← hx, ← hz, e]
+    simp only [GrEStG.Steuer.runden, EStG.Abzugsteuer.rundeKaufm]
+    omega
   · simp only [eintragungEigentum, eintragungsWert]
     have := familie_nie_mehr_eintragung g.verkehrswertCent (3 * g.einheitswertCent)
     simpa [GGG.Eintragungsgebuehr.beguenstigt] using this
@@ -445,7 +455,7 @@ theorem stiftung_haus_nie_billiger_als_kind (g : Grundstueck) (v : Nat) :
     der Begünstigung des § 26a GGG auch auf den Erbfall (siehe Annahmen). -/
 theorem erbe_wie_schenkung (g : Grundstueck) (t : Datum) (v : GGG.Eintragungsgebuehr.Verhaeltnis)
     (vor : Nat) :
-    GrEStG.Steuer.steuer (erwerb g (.erbschaft t) v vor) = GrEStG.Steuer.steuer (erwerb g .schenkung v vor) ∧
+    GrEStG.Steuer.betrag (erwerb g (.erbschaft t) v vor) = GrEStG.Steuer.betrag (erwerb g .schenkung v vor) ∧
     eintragungEigentum g (.erbschaft t) v = eintragungEigentum g .schenkung v := by
   constructor <;> rfl
 
