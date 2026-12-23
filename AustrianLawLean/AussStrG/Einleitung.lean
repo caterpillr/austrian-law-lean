@@ -52,7 +52,7 @@ Zitate:
 
 Abgefragt am 23. Dezember 2026, Justiz und VfGH, mit Text, je Paragraf die ersten 50 Treffer (Justiz) bzw. 20 (VfGH). Die Trefferlisten sind nicht vollständig gelesen, wo mehr als 50 Treffer bestehen. Rechtssätze im Wortlaut (Anfang):
 * § 8, OGH **RS0127056** (`ECLI:AT:OGH0002:2011:RS0127056`, 8Ob54/11s; 5Ob39/13s; 5Ob206/14a; 2023-09-19): »Aktenkundige Parteien sind neben den vom Antragsteller als weitere Antragsteller oder Antragsgegner bezeichneten Personen alle jene, deren materielle Parteistellung sich aus den im konkreten Gerichtsakt befindlichen Informationen ergibt.« Einordnung: nicht modelliert: wer aktenkundig ist, ist Eingabe `aktenkundigePartei`.
-* § 9, OGH **RS0130167** (`ECLI:AT:OGH0002:2015:RS0130167`, 3Ob63/15h; 2015-05-20): »Die Stellung eines unbestimmten Unterhaltsbegehrens iSd § 9 Abs 1 AußStrG hat aus verfahrenstaktischer Sicht den Nachteil, dass eine „Säumnisentscheidung“ auf Basis des § 17 AußStrG nicht möglich ist. Mangels konkreten Vorbringens kann die Nichteinwendungsfiktion nämlich keine Erhebungserleichterungen schaffen.« Einordnung: im Modell berücksichtigt in `AustrianLawLean.AussStrG.Verfahrensfuehrung.zugestandenerAnteil`.
+* § 9, OGH **RS0130167** (`ECLI:AT:OGH0002:2015:RS0130167`, 3Ob63/15h; 2015-05-20): »Die Stellung eines unbestimmten Unterhaltsbegehrens iSd § 9 Abs 1 AußStrG hat aus verfahrenstaktischer Sicht den Nachteil, dass eine „Säumnisentscheidung“ auf Basis des § 17 AußStrG nicht möglich ist. Mangels konkreten Vorbringens kann die Nichteinwendungsfiktion nämlich keine Erhebungserleichterungen schaffen.« Einordnung: im Modell berücksichtigt in `AustrianLawLean.AussStrG.Verfahrensfuehrung.punktGiltAlsZugestanden`.
 * § 10, OGH **RS0125772** (`ECLI:AT:OGH0002:2010:RS0125772`, 9Ob31/09p; 10Ob9/24g; 2024-04-16): »Telefonischem Anbringen (hier: Einverständniserklärung zur Unterhaltserhöhung) kommt im Außerstreitverfahren keine Wirksamkeit zu.« Einordnung: im Modell berücksichtigt: `Anbringensform.telefonisch` ist ausgeschlossen.
 * § 10, OGH **RS0124824** (`ECLI:AT:OGH0002:2009:RS0124824`, 3Ob106/09y; 4Ob206/12s; 10ObS64/15g; 2025-09-25): »Gemäß § 10 Abs 5 Satz 2 AußStrG kann die für eine Notfrist (hier: Revisionsrekursfrist) eingeräumte Verbesserungsfrist nicht verlängert werden. Erfolgt keine Beschlussfassung über einen dennoch gestellten Fristverlängerungsantrag, tritt mit Ablauf der gesetzten Verbesserungsfrist Rechtskraft der Entscheidung ein.« Einordnung: im Modell berücksichtigt in `AustrianLawLean.AussStrG.Einleitung.verbesserungsfristVerlaengerbar`.
 * § 10, OGH **RS0126392** (`ECLI:AT:OGH0002:2010:RS0126392`, 8Ob113/10s; 4Ob206/12s; 10ObS64/15g; 2025-09-25): »Die an sich nach § 10 Abs 5 AußStrG (§ 85 ZPO) unzulässige Erstreckung einer Verbesserungsfrist ist nur dann (iS RIS-Justiz RS0036251) als wirksam zu behandeln, wenn sie noch vor Ablauf der ersten Verbesserungsfrist bewilligt wurde.« Einordnung: siehe Spannungen.
@@ -78,7 +78,7 @@ Abgefragt am 23. Dezember 2026, Justiz und VfGH, mit Text, je Paragraf die erste
 
 * **Ein unbestimmtes Begehren schadet nicht (`bestimmtesBegehren_unerheblich`).**
 * **Zurücknahme im Rechtsmittelverfahren nur mit Verzicht oder Zustimmung (`zuruecknahme_beispiele`).**
-* **Zurücknehmbarkeit, Beendigung und Wirkungslosigkeit hängen zusammen (`beendet_beispiele`, `wirkungslos_beispiele`).**
+* **Zurücknehmbarkeit, Beendigung und Wirkungslosigkeit hängen zusammen (`beendet_beispiele`, `wirkungslos_ausstrg_beispiele`).**
 
 ## Annahmen
 
@@ -220,11 +220,11 @@ def verbesserungsauftragGenuegt (fristgebunden angemesseneFristGesetzt mangelBez
   if !fristgebunden then .nichtGeregelt
   else if angemesseneFristGesetzt && mangelBezeichnet && nachweislichZugestellt then .besteht else .ausgeschlossen
 
-/-- **§ 10 Abs 5 Satz 1** (Schriftsätze ab 1. Juli 2011, § 207h): War das Anbringen rechtzeitig? Wird die Verbesserungsfrist eingehalten, gilt es als zum ursprünglichen Zeitpunkt
+/-- **§ 10 Abs 5 Satz 1** (seit 2005 wortgleich): War das Anbringen rechtzeitig? Wird die Verbesserungsfrist eingehalten, gilt es als zum ursprünglichen Zeitpunkt
     eingebracht (wie `ZPO.SchriftsatzVerbesserung.rechtzeitigNachVerbesserung`).
     * @key 20003047/p10/abs5/satz1 -/
 def rechtzeitig10 (eingangSchriftsatz : Datum) (erstesEinlangen verbessert verbesserungsfristEnde urspruenglichesFristende : Tag) : Option Ausgang :=
-  Geltung.nurGeltend 10 eingangSchriftsatz (rechtzeitigNachVerbesserung erstesEinlangen verbessert verbesserungsfristEnde urspruenglichesFristende)
+  Geltung.nurGeltend 10 5 eingangSchriftsatz (rechtzeitigNachVerbesserung erstesEinlangen verbessert verbesserungsfristEnde urspruenglichesFristende)
 
 /-- **§ 10 Abs 5 Satz 2:** Kann die für eine Notfrist eingeräumte Verbesserungsfrist verlängert werden? Nein; für andere Verbesserungsfristen sagt der Satz nichts.
     * @key 20003047/p10/abs5/satz2 -/
@@ -276,7 +276,7 @@ structure Zuruecknahme where
     * @key 20003047/p11/abs1/satz3
     * @key 20003047/p11/abs2/satz2 -/
 def zuruecknahmeMoeglich (eingangAntrag : Datum) (z : Zuruecknahme) : Option Ausgang :=
-  Geltung.nurGeltend 11 eingangAntrag
+  Geltung.nurGeltend 11 1 eingangAntrag
     (match z.stadium with
      | .vorEntscheidungErsterInstanz => .besteht
      | .rechtsmittelOffen =>
@@ -293,16 +293,16 @@ def verfahrenBeendet (eingangAntrag : Datum) (z : Zuruecknahme) (fortsetzungVonA
     | .besteht => if !z.nurAufAntrag && fortsetzungVonAmtsWegenAusgesprochen then .ausgeschlossen else .besteht
     | a => a
 
-/-- **§ 11 Abs 1 Satz 3 letzter Halbsatz:** Wird der angefochtene Beschluss im Umfang der Zurücknahme wirkungslos (außer Kostenzusprüche an andere Parteien) und hat das
-    Rechtsmittelgericht das festzustellen? Nur bei Zurücknahme während des Rechtsmittelverfahrens.
+/-- **§ 11 Abs 1 Satz 3 letzter Halbsatz:** Wird **dieser Spruchteil** des angefochtenen Beschlusses im Umfang der Zurücknahme wirkungslos (und hat das
+    Rechtsmittelgericht das festzustellen)? Ja, außer er ist ein Kostenzuspruch an andere Parteien; nur bei Zurücknahme während des Rechtsmittelverfahrens, sonst
+    regelt der Halbsatz nichts.
     * @key 20003047/p11/abs1/satz3 -/
-def beschlussWirkungslos (eingangAntrag : Datum) (z : Zuruecknahme) (kostenzuspruchAnAndere : Bool) : Option Ausgang :=
-  if z.stadium = .rechtsmittelOffen then
-    (zuruecknahmeMoeglich eingangAntrag z).map fun m =>
-      match m with
-      | .besteht => if kostenzuspruchAnAndere then .ausgeschlossen else .besteht
+def beschlussWirkungslos (eingangAntrag : Datum) (z : Zuruecknahme) (spruchteilIstKostenzuspruchAnAndere : Bool) : Option Ausgang :=
+  (zuruecknahmeMoeglich eingangAntrag z).map fun m =>
+    if z.stadium != .rechtsmittelOffen then .nichtGeregelt
+    else match m with
+      | .besteht => if spruchteilIstKostenzuspruchAnAndere then .ausgeschlossen else .besteht
       | a => a
-  else none
 
 /-- **§ 11 Abs 3:** Ist die neuerliche Geltendmachung ausgeschlossen? Soweit wirksam auf den Anspruch verzichtet wurde; sonst regelt Abs 3 nichts.
     * @key 20003047/p11/abs3 -/
@@ -333,7 +333,7 @@ def vorrang (ersteAnhaengigkeit zweiteAnhaengigkeit : Tag) : Vorrang :=
   else if zweiteAnhaengigkeit < ersteAnhaengigkeit then .zweites
   else .offen
 
-theorem einleitung_beispiele :
+theorem einleitung_ausstrg_beispiele :
     amtswegigeEinleitung false = .ausgeschlossen ∧ amtswegigeEinleitung true = .besteht ∧
     zustellungSpaetestensMitErhebungen true false = .besteht ∧ zustellungSpaetestensMitErhebungen true true = .nichtGeregelt ∧
     zustellungSpaetestensMitErhebungen false false = .nichtGeregelt ∧ gegenstandZuBezeichnen true true = .besteht ∧
@@ -361,12 +361,12 @@ theorem anbringen_beispiele :
     kopienVomGericht true false .ja = .nichtGeregelt ∧ kopienVomGericht false false .nein = .nichtGeregelt ∧
     kopienVomGericht false false .offen = .offen := by decide
 
-theorem vollstaendig_beispiele :
+theorem vollstaendig_ausstrg_beispiele :
     vollstaendig ⟨true, true, .ja, false, false⟩ = .ja ∧ vollstaendig ⟨true, true, .ja, true, false⟩ = .nein ∧
     vollstaendig ⟨true, true, .ja, true, true⟩ = .ja ∧ vollstaendig ⟨false, true, .ja, false, true⟩ = .nein ∧
     vollstaendig ⟨true, false, .ja, false, true⟩ = .nein ∧ vollstaendig ⟨true, true, .offen, false, true⟩ = .offen := by decide
 
-theorem verbesserung_beispiele :
+theorem verbesserung_ausstrg_beispiele :
     sofortigeZurueckweisung .ja = .ausgeschlossen ∧ sofortigeZurueckweisung .nein = .nichtGeregelt ∧
     sofortigeZurueckweisung .offen = .offen ∧ verbesserungsauftragGenuegt true true true true = .besteht ∧
     verbesserungsauftragGenuegt true false true true = .ausgeschlossen ∧ verbesserungsauftragGenuegt true true false true = .ausgeschlossen ∧
@@ -375,12 +375,13 @@ theorem verbesserung_beispiele :
 
 theorem rechtzeitig10_beispiele :
     rechtzeitig10 ⟨2026, 3, 1⟩ 90 105 105 100 = some .besteht ∧ rechtzeitig10 ⟨2026, 3, 1⟩ 90 106 105 100 = some .nichtGeregelt ∧
-    rechtzeitig10 ⟨2026, 3, 1⟩ 101 105 105 100 = some .ausgeschlossen ∧ rechtzeitig10 ⟨2011, 6, 30⟩ 90 105 105 100 = none := by decide
+    rechtzeitig10 ⟨2026, 3, 1⟩ 101 105 105 100 = some .ausgeschlossen ∧ rechtzeitig10 ⟨2004, 12, 31⟩ 90 105 105 100 = none ∧
+    rechtzeitig10 ⟨2005, 1, 1⟩ 90 105 105 100 = some .besteht := by decide
 
 theorem beleidigend_beispiele :
     beleidigendZurueckweisen .ja true = .besteht ∧ beleidigendZurueckweisen .ja false = .nichtGeregelt := by decide
 
-theorem wohnort_beispiele :
+theorem wohnort_ausstrg_beispiele :
     wohnortWeglassen ⟨2009, 6, 1⟩ .ja true = some .besteht ∧ wohnortWeglassen ⟨2009, 5, 31⟩ .ja true = none ∧
     wohnortWeglassen ⟨2026, 3, 1⟩ .ja false = some .ausgeschlossen ∧ wohnortWeglassen ⟨2026, 3, 1⟩ .offen true = some .offen := by decide
 
@@ -400,11 +401,12 @@ theorem beendet_beispiele :
     verfahrenBeendet ⟨2026, 3, 1⟩ ⟨false, .vorEntscheidungErsterInstanz, false, false⟩ false = some .besteht ∧
     verfahrenBeendet ⟨2026, 3, 1⟩ ⟨true, .rechtsmittelOffen, false, false⟩ false = some .ausgeschlossen := by decide
 
-theorem wirkungslos_beispiele :
+theorem wirkungslos_ausstrg_beispiele :
     beschlussWirkungslos ⟨2026, 3, 1⟩ ⟨true, .rechtsmittelOffen, true, false⟩ false = some .besteht ∧
     beschlussWirkungslos ⟨2026, 3, 1⟩ ⟨true, .rechtsmittelOffen, true, false⟩ true = some .ausgeschlossen ∧
     beschlussWirkungslos ⟨2026, 3, 1⟩ ⟨true, .rechtsmittelOffen, false, false⟩ false = some .ausgeschlossen ∧
-    beschlussWirkungslos ⟨2026, 3, 1⟩ ⟨true, .vorEntscheidungErsterInstanz, true, false⟩ false = none ∧
+    beschlussWirkungslos ⟨2026, 3, 1⟩ ⟨true, .vorEntscheidungErsterInstanz, true, false⟩ false = some .nichtGeregelt ∧
+    beschlussWirkungslos ⟨2004, 12, 31⟩ ⟨true, .rechtsmittelOffen, true, false⟩ false = none ∧
     neuerlicheGeltendmachung true = .ausgeschlossen ∧ neuerlicheGeltendmachung false = .nichtGeregelt := by decide
 
 theorem anhaengig_beispiele :

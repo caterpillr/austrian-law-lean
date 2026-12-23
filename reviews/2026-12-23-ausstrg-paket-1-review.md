@@ -179,3 +179,41 @@ Nicht gemacht.
 ## Zahl je Klasse
 
 Klasse 1: 5. Klasse 2: 9. Klasse 3: 2. Klasse 4: 6.
+
+## Erledigung
+
+Stand 23. Dezember 2026. Alle 22 Befunde tragen; bei den folgenden weicht die Erledigung vom Vorschlag ab oder ergänzt ihn. Keine Rechtsauskunft.
+
+1. Die Äußerung zählt je Punkt: `Saeumnislage.bestritten` und `punktGiltAlsZugestanden` (statt `zugestandenerAnteil`). Die Folge bleibt eine Befugnis des Gerichts.
+2. Neue Vertreterart `stelleNachAbs3` mit den vier Stellen des Abs 3; Ergebnis `nichtGeregelt`. Abs 3 nennt das Einschreiten »als Partei oder Parteienvertreter«. In `EO.Verfuegungsrekurs402` mitgezogen (§ 402 Abs 3a EO verweist auf das AußStrG).
+3. Frage neu gefasst: ohne grobes Verschulden, jeder Punkt ist zu beantworten.
+4. Die Eingabe fragt, ob der geprüfte Spruchteil ein Kostenzuspruch an andere ist.
+5. `ruhenDurchVereinbarung` verlangt „bereits von Amts wegen fortgesetzt“ und „vom Gericht genehmigt“ (beide `Wertung`).
+6. Lesart A nach 2093 BlgNR 27. GP (selbst gelesen); `videotagsatzung` rechnet über `ZPO.TagsatzungAnberaumung`; Spannung und `offen` gestrichen.
+7. `vergleichInVideotagsatzung` verwendet `ZPO.TagsatzungAnberaumung.vergleichErfordernisse`.
+8. `parteienVernehmungVideo`: in der ersten Tagsatzung möglich, später ausgeschlossen.
+9. Ohne Hinweis `ausgeschlossen`.
+10. RS0130167 und 3 Ob 63/15h gelesen: Das bestimmte Begehren wird nicht mehr verlangt; abgestellt wird auf das konkrete Vorbringen.
+11. `ausgeschlossen`; 5 Ob 185/15i trägt es (kein Rückgriff auf die ZPO ohne Verweisung).
+12. Die Eingabe fragt zusätzlich, ob die Sache vorher im streitigen Verfahren anhängig war.
+13. und 14. `fassungAb` steht je Absatz mit den Fundstellen der Änderungen, `p207c/t1` wird dabei benützt. Vorfassungen je Stichtag gelesen. § 23 Abs 1 rechnet ab 1. Mai 2011: Der Wortlaut ist geändert, auch wenn die Hemmung schon vorher ausgeschlossen war.
+15. `art` entfällt; `fortsetzungsweise` beachtet „Vertretung geboten“.
+16. Außerhalb des offenen Rechtsmittels `nichtGeregelt` statt `none`.
+17. bis 21. Berichtigt. Zu § 6: Das Modell rechnet nach dem Datum der angefochtenen Entscheidung; die Pflicht ist nach Abs 1 und beiden Fassungen des Abs 2 gleich (Annahmen in `Geltung`).
+22. `rechtsmittelfrist_wie_ausstrg`.
+
+Zusatzfrage 2: `UbG.Fristen` nimmt `Grundlagen.Fristende.argKalender` und `ARG.Feiertage`, also Feiertage jedes Jahres (`fristende_2028`). Zusatzfrage 8: Doc-Kommentar zum VfGH-Verfahren ergänzt. RS0128912 ist auf `main` berichtigt. Satznamen der neuen Module, die es anderswo schon gab, tragen jetzt `_ausstrg_`.
+
+### Mutation
+
+`tools/mutiere.py -j 1` über die elf neuen Module, `UbG/Fristen` und `EO/Verfuegungsrekurs402`. Danach zwei Grenzfall-Sätze ergänzt (`stand_erster_tag_der_aenderung`, ein gewöhnlicher Freitag als Werktag); `fassungAb` und `keinWerktag` erneut mutiert: kein Überlebender. Die übrigen Überlebenden sind gleichwertig:
+
+* andere Paragrafen- oder Absatznummer im Zeitregime mit demselben Beginn;
+* vertauschte Argumente von `Wertung.und`, `Wertung.oder` und der Monatssumme in `innehaltenAnfechtbar`; `ausfertigung` ist in beiden Eingaben symmetrisch;
+* `Fristen.verschoben`: die Karfreitags-Wertung wirkt bei `Regel.zpo126` nicht;
+* `EO.Verfuegungsrekurs402`: `.rekurs` gegen `.revisionsrekurs` in `vertreterBefugt402` (§ 6 Abs 1 und 2 behandeln beide gleich). Fünf weitere liegen in `zweiseitig402`, `rekursfristEnde402`, `rekursRechtzeitig402` und `rekursZulaessig402`, die dieser Stand nicht ändert; nicht näher beurteilt.
+
+### Offen
+
+* Kein Gate, kein Vollbau, kein Link-Check der Website.
+* 10 Ob 67/24m (§ 6 Abs 3) nicht im Volltext gelesen.

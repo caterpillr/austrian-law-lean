@@ -4,7 +4,9 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 /-!
 # Zeitliches Regime des AußStrG (§§ 199, 202, 203, 207c bis 207q)
 
-Ob eine Bestimmung der §§ 0 bis 35 an einem Tag in der gelesenen Fassung gilt, entscheidet allein `Geltung.stand`; die anderen Module geben ohne die gelesene Fassung kein Ergebnis. Maßgeblicher Tag ist der in § 203 bzw. § 207h genannte Anknüpfungstag, sonst der Tag der Verfahrenshandlung. Spätere Pakete erweitern `fassungAb` und die Übergangsregeln.
+Ab welchem Tag ein Absatz der §§ 1 bis 35 im heutigen Wortlaut gilt, steht in `fassungAb` (für Teile eines Absatzes in eigenen Konstanten); `Geltung.stand` entscheidet danach. Datiert rechnen die Funktionen, die einen Tag als Eingabe nehmen. Nicht datiert sind unter anderem §§ 1 bis 3, `selbstHandeln`, `vertreterBefugt6`, `vertretungspflicht6`, `auftragBevollmaechtigten`, § 9, § 10 Abs 6, §§ 14 bis 17, § 21, § 23 Abs 2, § 26, `fortsetzungNachRuhen`, § 28 Abs 4 bis 6 und §§ 32 bis 34: Sie gelten für die heutige Rechtslage, und für eine frühere sagen sie nichts. Maßgeblicher Tag ist der in § 203 bzw. § 207h genannte Anknüpfungstag, sonst der Tag der Verfahrenshandlung. Spätere Pakete erweitern `fassungAb` und die Übergangsregeln.
+
+Vorfassungen: am 23. Dezember 2026 über die Fassungen des RIS je Stichtag gelesen und Absatz für Absatz verglichen. Seit 1. Jänner 2005 wortgleich (die Vorfassungen änderten nur andere Absätze): § 4 Abs 2; § 5 Abs 1, 3, 4; § 6 Abs 1, 4; § 7 Abs 2; § 10 Abs 1 bis 5; § 13 Abs 1, 3; § 18 Abs 1; § 19 Abs 1, 3, 4, 5; § 20 Abs 1 Satz 1 und 2, Abs 2; § 23 Abs 2; § 25 Abs 1 Z 1 bis 3 und 5, Abs 2; § 30 Abs 1, Abs 2 Satz 1 und 2, Abs 3; § 31 Abs 1 bis 5. Geändert: § 4 Abs 1 (2018), Abs 3 (2009, BGBl I 30/2009); § 5 Abs 2 (2009 und 2018, nur die ABGB-Verweise; das Modell rechnet ab der heutigen Fassung von 2018); § 6 Abs 2 (2018), Abs 3 (26. April 2017, BGBl I 59/2017); § 7 Abs 1 (2009, BGBl I 40/2009); § 10 Abs 6 neu (2011, BGBl I 111/2010); § 13 Abs 2, § 19 Abs 2, § 20 Abs 1 Satz 3 (2018, BGBl I 59/2017); § 23 Abs 1 (2011, BGBl I 111/2010); § 25 Abs 1 Z 4 (2010, BGBl I 58/2010); §§ 18 Abs 2 und 3, 30 Abs 2 Satz 3, 31 Abs 6 neu (2023, BGBl I 77/2023); § 35 (2009: zuerst Bild und Ton, BGBl I 30/2009, dann abgesonderte und Minderjährigenvernehmung, BGBl I 40/2009).
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 199 (`NOR40079150`), § 202 (`NOR40046830`), § 203 (`NOR40046831`), § 207c (`NOR40105098`), § 207d (`NOR40105200`), § 207g (`NOR40120171`), § 207h (`NOR40124993`), § 207m (`NOR40192644`), § 207o (`NOR40204952`), § 207q (`NOR40254144`).
 
@@ -30,7 +32,6 @@ Zitate:
 @nicht-modelliert p203/abs10: Übergangsrecht der Beschlüsse, Rechtsmittel, Kosten und Vollstreckung (Paket 8).
 @nicht-modelliert p207h/t1/satz4: § 46 (Rekursfrist, Paket 2).
 @nicht-modelliert p207h/t1/satz5: § 47 (Paket 2).
-@nicht-modelliert p207m/abs2: Inkrafttreten anderer Bestimmungen (Pakete 3 bis 6).
 @nicht-modelliert p207m/abs3: Übergang laufender Sachwalterschaftsverfahren (Paket 5).
 @nicht-modelliert p207m/abs4: Übergang laufender Änderungsverfahren (Paket 5).
 
@@ -42,7 +43,8 @@ Zum Übergangsrecht der §§ 199 und 203 (Justiz, § 203: 11 Treffer, alle abgef
 
 ## Annahmen
 
-* Für §§, deren heutige Fassung nach 2005 begann, ist der Zeitraum davor `fruehereFassung`: Die Vorfassungen sind nicht gelesen, auch für Absätze, die die Novelle nicht geändert hat (§ 207q ändert bei § 18 nur Abs 2 und 3, bei § 30 Abs 2, bei § 31 Abs 6): Dann kein Ergebnis.
+* Ein geänderter Wortlaut gilt erst ab dem Tag der Änderung, auch wenn der Inhalt derselbe geblieben ist (§ 5 Abs 2, § 23 Abs 1): Davor kein Ergebnis.
+* **§ 6 und das anhängige Verfahren:** § 207m Abs 1 knüpft § 6 Abs 2 in der Fassung 2018 an das am oder nach dem 1. Juli 2018 anhängige Verfahren, § 203 Abs 1 die Einführung 2005 an das Datum der angefochtenen Entscheidung. Die Pflicht zur Vertretung im Revisionsrekurs ist nach Abs 1 und nach beiden Fassungen des Abs 2 dieselbe; geändert haben sich nur die aufgezählten Verfahren. Das Modell braucht daher für `vertretungspflichtAm` die Anhängigkeit nicht. Abs 3 rechnet ab 26. April 2017 nach dem Datum der angefochtenen Entscheidung; davor kein Ergebnis, auch wenn das Rechtsmittel erst später erhoben wurde.
 * Bei § 18 ist der Anfang 14. Juli 2023 (§ 207q); das RIS führt das heutige Dokument ab 20. Juli 2023, die Fassung davor lautet gleich.
 * Wo § 203 einen anderen Tag nennt als den Tag der Verfahrenshandlung, ist er Eingabe der jeweiligen Funktion.
 
@@ -53,7 +55,7 @@ Zum Übergangsrecht der §§ 199 und 203 (Justiz, § 203: 11 Treffer, alle abgef
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 199, 202, 203, 207c bis 207q AußStrG (Geltungsbeginn, Übergangsrecht, ein gemeinsames Zeitregime für die späteren Pakete) | `stand_grenzen`, `nurGeltend_vor_inkrafttreten`
+-- Modultabelle: §§ 199, 202, 203, 207c bis 207q AußStrG (Geltungsbeginn je Absatz, Übergangsrecht, ein gemeinsames Zeitregime für die späteren Pakete) | `stand_ausstrg_grenzen`, `nurGeltend_vor_inkrafttreten`
 
 namespace AustrianLawLean.AussStrG.Geltung
 
@@ -64,7 +66,7 @@ open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 inductive Stand where
   /-- Die hier gelesene, geltende Fassung der Bestimmung. -/
   | geltendeFassung
-  /-- Das AußStrG gilt, die Bestimmung aber in einer früheren, nicht gelesenen Fassung. -/
+  /-- Das AußStrG gilt, der Absatz aber in einem früheren Wortlaut. -/
   | fruehereFassung
   /-- Vor dem 1. Jänner 2005: das AußStrG 1854, nicht modelliert. -/
   | altesRecht
@@ -74,34 +76,69 @@ inductive Stand where
     * @key 20003047/p199/abs1/satz1 -/
 def inkrafttreten : Datum := ⟨2005, 1, 1⟩
 
-/-- Ab wann die gelesene Fassung der Bestimmung gilt (§ 199, §§ 207c bis 207q; Beginn laut RIS-Dokument). Bei § 18 ist der Tag der des § 207q für Abs 2 und 3
-    (14. Juli 2023); das RIS führt das heute geltende Dokument ab 20. Juli 2023, der Text des Dokuments davor stimmt überein. § 10a: `fassungAb10a`.
+/-- Ab wann der heutige Wortlaut des Absatzes `absatz` des § `paragraph` gilt (§ 199, §§ 207c bis 207q; unnumerierte Paragrafen haben den Absatz 1). Alles nicht Genannte
+    gilt seit dem Inkrafttreten. § 207m Abs 2 setzt § 6 Abs 3 mit dem Tag nach der Kundmachung in Kraft (BGBl I 59/2017, RIS: 26. April 2017). §§ 10a und 35: eigene
+    Funktionen.
     * @key 20003047/p207c/t1
     * @key 20003047/p207d/t1
     * @key 20003047/p207g/t1
     * @key 20003047/p207h/t1/satz1-2
     * @key 20003047/p207m/abs1
+    * @key 20003047/p207m/abs2
     * @key 20003047/p207o/t1
     * @key 20003047/p207q/t1 -/
-def fassungAb (paragraph : Nat) : Datum :=
-  match paragraph with
-  | 4 | 6 | 13 | 19 | 20 => ⟨2018, 7, 1⟩
-  | 5 => ⟨2018, 8, 1⟩
-  | 7 | 35 => ⟨2009, 6, 1⟩
-  | 10 => ⟨2011, 7, 1⟩
-  | 18 | 30 | 31 => ⟨2023, 7, 14⟩
-  | 23 => ⟨2011, 5, 1⟩
-  | 25 => ⟨2010, 8, 1⟩
-  | _ => inkrafttreten
+def fassungAb (paragraph absatz : Nat) : Datum :=
+  match paragraph, absatz with
+  | 4, 1 => ⟨2018, 7, 1⟩
+  | 4, 3 => ⟨2009, 4, 1⟩
+  | 5, 2 => ⟨2018, 8, 1⟩
+  | 6, 2 => ⟨2018, 7, 1⟩
+  | 6, 3 => ⟨2017, 4, 26⟩
+  | 7, 1 => ⟨2009, 6, 1⟩
+  | 10, 6 => ⟨2011, 7, 1⟩
+  | 13, 2 => ⟨2018, 7, 1⟩
+  | 18, 2 => ⟨2023, 7, 14⟩
+  | 18, 3 => ⟨2023, 7, 14⟩
+  | 19, 2 => ⟨2018, 7, 1⟩
+  | 20, 1 => ⟨2018, 7, 1⟩
+  | 23, 1 => ⟨2011, 5, 1⟩
+  | 25, 1 => ⟨2010, 8, 1⟩
+  | 30, 2 => ⟨2023, 7, 14⟩
+  | 31, 6 => ⟨2023, 7, 14⟩
+  | _, _ => inkrafttreten
 
 /-- Ab wann § 10a gilt (§ 207d).
     * @key 20003047/p207d/t1 -/
 def fassungAb10a : Datum := ⟨2009, 6, 1⟩
 
-/-- **Die eine Funktion, die über das zeitliche Regime entscheidet.** `tag` ist der Anknüpfungstag der Bestimmung. Regel (§ 199 Abs 1 Satz 2): Das Gesetz gilt auch
-    für Verfahren, die vorher anhängig waren; maßgeblich ist dann der Tag der Verfahrenshandlung. Abweichend nach § 203: § 6 das Datum der angefochtenen Entscheidung
-    (Abs 1), § 7 Abs 1 das Datum der Entscheidung über den Antrag (Abs 2), § 11 das Einlangen des Antrags (Abs 3), § 24 Abs 3 das Datum der bekannt zu machenden
-    Entscheidung (Abs 4), §§ 25 bis 28 der Eintritt des Umstands, der den Stillstand auslöst (Abs 5); § 10 der Eingang des Schriftsatzes (§ 207h).
+/-- Die Gruppen des § 35, nach dem Tag, ab dem das Gesetz sie nennt. -/
+inductive Teil35 where
+  /-- Ersuchter Richter, Beweisaufnahme im Ausland, einzelne Beweismittel und die drei Ausnahmen (seit 2005). -/
+  | ursprung
+  /-- Bild- und Tonübertragung (§ 207c). -/
+  | bildUndTon
+  /-- Abgesonderte Vernehmung und Vernehmung Minderjähriger (§ 207d). -/
+  | schutzVernehmungen
+  deriving DecidableEq, Repr
+
+/-- Ab wann § 35 die Gruppe nennt.
+    * @key 20003047/p207c/t1
+    * @key 20003047/p207d/t1 -/
+def fassungAb35 : Teil35 → Datum
+  | .ursprung => inkrafttreten
+  | .bildUndTon => ⟨2009, 4, 1⟩
+  | .schutzVernehmungen => ⟨2009, 6, 1⟩
+
+/-- **Die eine Funktion, die über das zeitliche Regime entscheidet.** `beginn` ist der Tag, ab dem der heutige Wortlaut gilt, `tag` der Anknüpfungstag. -/
+def standAb (beginn tag : Datum) : Stand :=
+  if tag.lt inkrafttreten then .altesRecht
+  else if tag.lt beginn then .fruehereFassung
+  else .geltendeFassung
+
+/-- Der Stand eines Absatzes am Anknüpfungstag. Regel (§ 199 Abs 1 Satz 2): Das Gesetz gilt auch für Verfahren, die vorher anhängig waren; maßgeblich ist dann der
+    Tag der Verfahrenshandlung. Abweichend nach § 203: § 6 das Datum der angefochtenen Entscheidung (Abs 1), § 7 Abs 1 das Datum der Entscheidung über den Antrag
+    (Abs 2), § 11 das Einlangen des Antrags (Abs 3), § 24 Abs 3 das Datum der bekannt zu machenden Entscheidung (Abs 4), §§ 25 bis 28 der Eintritt des Umstands, der
+    den Stillstand auslöst (Abs 5); § 10 der Eingang des Schriftsatzes (§ 207h).
     * @key 20003047/p199/abs1/satz2
     * @key 20003047/p203/abs1
     * @key 20003047/p203/abs2
@@ -109,51 +146,67 @@ def fassungAb10a : Datum := ⟨2009, 6, 1⟩
     * @key 20003047/p203/abs4
     * @key 20003047/p203/abs5
     * @key 20003047/p207h/t1/satz3 -/
-def stand (paragraph : Nat) (tag : Datum) : Stand :=
-  if tag.lt inkrafttreten then .altesRecht
-  else if tag.lt (fassungAb paragraph) then .fruehereFassung
-  else .geltendeFassung
+def stand (paragraph absatz : Nat) (tag : Datum) : Stand := standAb (fassungAb paragraph absatz) tag
 
-/-- Ein Ergebnis nur, wenn am Anknüpfungstag die gelesene Fassung gilt; sonst kein Ergebnis (`none`). -/
-def nurGeltend {α : Type} (paragraph : Nat) (tag : Datum) (ergebnis : α) : Option α :=
-  if stand paragraph tag = .geltendeFassung then some ergebnis else none
+/-- Ein Ergebnis nur, wenn am Anknüpfungstag der Wortlaut mit Beginn `beginn` gilt. -/
+def nurAb {α : Type} (beginn tag : Datum) (ergebnis : α) : Option α :=
+  if standAb beginn tag = .geltendeFassung then some ergebnis else none
 
-/-- **§ 202:** Ist das AußStrG auf eine Angelegenheit anzuwenden, die vor seinem Inkrafttreten als Streitigkeit anhängig geworden ist und nun im
-    Außerstreitverfahren durchzusetzen wäre? Dann nicht (`ausgeschlossen`); für andere Fälle regelt § 202 nichts.
+/-- Ein Ergebnis nur, wenn am Anknüpfungstag der heutige Wortlaut des Absatzes gilt; sonst kein Ergebnis (`none`). -/
+def nurGeltend {α : Type} (paragraph absatz : Nat) (tag : Datum) (ergebnis : α) : Option α :=
+  nurAb (fassungAb paragraph absatz) tag ergebnis
+
+/-- **§ 202:** Ist das AußStrG auf eine Angelegenheit anzuwenden, die vor seinem Inkrafttreten im **streitigen** Verfahren anhängig geworden ist und nun im
+    Außerstreitverfahren durchzusetzen wäre? Dann nicht (`ausgeschlossen`); für andere Fälle regelt § 202 nichts (ein vorher anhängiges Außerstreitverfahren
+    fällt unter § 199 Abs 1 Satz 2).
     * @key 20003047/p202/t1 -/
-def aufAlteStreitsacheAnwendbar (nunAusserstreitsache : Bool) (anhaengigSeit : Datum) : Ausgang :=
-  if nunAusserstreitsache && anhaengigSeit.lt inkrafttreten then .ausgeschlossen else .nichtGeregelt
+def aufAlteStreitsacheAnwendbar (nunAusserstreitsache vorherStreitverfahren : Bool) (anhaengigSeit : Datum) : Ausgang :=
+  if nunAusserstreitsache && vorherStreitverfahren && anhaengigSeit.lt inkrafttreten then .ausgeschlossen else .nichtGeregelt
 
-/-- Am 31. Dezember 2004 noch altes Recht, am 1. Jänner 2005 die gelesene Fassung, soweit die Bestimmung seither unverändert ist. -/
+/-- Am 31. Dezember 2004 noch altes Recht, am 1. Jänner 2005 der heutige Wortlaut, soweit der Absatz seither unverändert ist. -/
 theorem stand_inkrafttreten :
-    stand 8 ⟨2004, 12, 31⟩ = .altesRecht ∧ stand 8 ⟨2005, 1, 1⟩ = .geltendeFassung ∧ stand 6 ⟨2005, 1, 1⟩ = .fruehereFassung := by decide
+    stand 8 1 ⟨2004, 12, 31⟩ = .altesRecht ∧ stand 8 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧ stand 6 2 ⟨2005, 1, 1⟩ = .fruehereFassung ∧
+    stand 6 1 ⟨2005, 1, 1⟩ = .geltendeFassung := by decide
 
-/-- Jede spätere Fassung beginnt an ihrem Tag, nicht einen Tag davor. -/
-theorem stand_grenzen :
-    stand 4 ⟨2018, 6, 30⟩ = .fruehereFassung ∧ stand 4 ⟨2018, 7, 1⟩ = .geltendeFassung ∧
-    stand 6 ⟨2018, 7, 1⟩ = .geltendeFassung ∧ stand 13 ⟨2018, 6, 30⟩ = .fruehereFassung ∧ stand 19 ⟨2018, 6, 30⟩ = .fruehereFassung ∧
-    stand 20 ⟨2018, 6, 30⟩ = .fruehereFassung ∧ stand 20 ⟨2018, 7, 1⟩ = .geltendeFassung ∧
-    stand 5 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 5 ⟨2018, 8, 1⟩ = .geltendeFassung ∧
-    stand 7 ⟨2009, 5, 31⟩ = .fruehereFassung ∧ stand 35 ⟨2009, 6, 1⟩ = .geltendeFassung ∧
-    stand 10 ⟨2011, 6, 30⟩ = .fruehereFassung ∧ stand 10 ⟨2011, 7, 1⟩ = .geltendeFassung ∧
-    stand 18 ⟨2023, 7, 13⟩ = .fruehereFassung ∧ stand 18 ⟨2023, 7, 14⟩ = .geltendeFassung ∧
-    stand 30 ⟨2023, 7, 13⟩ = .fruehereFassung ∧ stand 31 ⟨2023, 7, 14⟩ = .geltendeFassung ∧
-    stand 23 ⟨2011, 4, 30⟩ = .fruehereFassung ∧ stand 23 ⟨2011, 5, 1⟩ = .geltendeFassung ∧
-    stand 25 ⟨2010, 7, 31⟩ = .fruehereFassung ∧ stand 25 ⟨2010, 8, 1⟩ = .geltendeFassung ∧
-    fassungAb10a = ⟨2009, 6, 1⟩ := by decide
+/-- Jeder geänderte Absatz beginnt an seinem Tag, nicht einen Tag davor. -/
+theorem stand_ausstrg_grenzen :
+    stand 4 1 ⟨2018, 6, 30⟩ = .fruehereFassung ∧ stand 4 1 ⟨2018, 7, 1⟩ = .geltendeFassung ∧
+    stand 4 3 ⟨2009, 3, 31⟩ = .fruehereFassung ∧ stand 4 3 ⟨2009, 4, 1⟩ = .geltendeFassung ∧ stand 4 2 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 5 2 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 5 2 ⟨2018, 8, 1⟩ = .geltendeFassung ∧ stand 5 4 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 6 2 ⟨2018, 6, 30⟩ = .fruehereFassung ∧ stand 6 2 ⟨2018, 7, 1⟩ = .geltendeFassung ∧
+    stand 6 3 ⟨2017, 4, 25⟩ = .fruehereFassung ∧ stand 6 3 ⟨2017, 4, 26⟩ = .geltendeFassung ∧
+    stand 7 1 ⟨2009, 5, 31⟩ = .fruehereFassung ∧ stand 7 1 ⟨2009, 6, 1⟩ = .geltendeFassung ∧
+    stand 10 6 ⟨2011, 6, 30⟩ = .fruehereFassung ∧ stand 10 6 ⟨2011, 7, 1⟩ = .geltendeFassung ∧
+    stand 13 2 ⟨2018, 6, 30⟩ = .fruehereFassung ∧ stand 13 3 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 18 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧ stand 18 2 ⟨2023, 7, 13⟩ = .fruehereFassung ∧ stand 18 2 ⟨2023, 7, 14⟩ = .geltendeFassung ∧
+    stand 18 3 ⟨2023, 7, 13⟩ = .fruehereFassung ∧
+    stand 19 2 ⟨2018, 6, 30⟩ = .fruehereFassung ∧ stand 19 3 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 20 1 ⟨2018, 6, 30⟩ = .fruehereFassung ∧ stand 20 2 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 23 1 ⟨2011, 4, 30⟩ = .fruehereFassung ∧ stand 23 1 ⟨2011, 5, 1⟩ = .geltendeFassung ∧ stand 23 2 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 25 1 ⟨2010, 7, 31⟩ = .fruehereFassung ∧ stand 25 1 ⟨2010, 8, 1⟩ = .geltendeFassung ∧ stand 25 2 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 30 2 ⟨2023, 7, 13⟩ = .fruehereFassung ∧ stand 30 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 31 6 ⟨2023, 7, 13⟩ = .fruehereFassung ∧ stand 31 6 ⟨2023, 7, 14⟩ = .geltendeFassung ∧ stand 31 5 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    fassungAb10a = ⟨2009, 6, 1⟩ ∧ fassungAb35 .ursprung = ⟨2005, 1, 1⟩ ∧ fassungAb35 .bildUndTon = ⟨2009, 4, 1⟩ ∧
+    fassungAb35 .schutzVernehmungen = ⟨2009, 6, 1⟩ := by decide
 
-/-- Vor dem Inkrafttreten gibt es für keine Bestimmung ein Ergebnis. -/
-theorem nurGeltend_vor_inkrafttreten {α : Type} (p : Nat) (e : α) : nurGeltend p ⟨2004, 12, 31⟩ e = none := by
-  have h : stand p ⟨2004, 12, 31⟩ = .altesRecht := by
+/-- Vor dem Inkrafttreten gibt es für keinen Absatz ein Ergebnis. -/
+theorem nurGeltend_vor_inkrafttreten {α : Type} (p a : Nat) (e : α) : nurGeltend p a ⟨2004, 12, 31⟩ e = none := by
+  have h : standAb (fassungAb p a) ⟨2004, 12, 31⟩ = .altesRecht := by
     have : (⟨2004, 12, 31⟩ : Datum).lt inkrafttreten = true := by decide
-    simp [stand, this]
-  simp [nurGeltend, h]
+    simp [standAb, this]
+  simp [nurGeltend, nurAb, h]
 
 theorem nurGeltend_beispiele :
-    nurGeltend 6 ⟨2026, 3, 1⟩ (1 : Nat) = some 1 ∧ nurGeltend 6 ⟨2018, 6, 30⟩ (1 : Nat) = none := by decide
+    nurGeltend 6 3 ⟨2026, 3, 1⟩ (1 : Nat) = some 1 ∧ nurGeltend 6 3 ⟨2017, 4, 25⟩ (1 : Nat) = none := by decide
 
 theorem alteStreitsache_beispiele :
-    aufAlteStreitsacheAnwendbar true ⟨2004, 12, 31⟩ = .ausgeschlossen ∧ aufAlteStreitsacheAnwendbar true ⟨2005, 1, 1⟩ = .nichtGeregelt ∧
-    aufAlteStreitsacheAnwendbar false ⟨2004, 12, 31⟩ = .nichtGeregelt := by decide
+    aufAlteStreitsacheAnwendbar true true ⟨2004, 12, 31⟩ = .ausgeschlossen ∧ aufAlteStreitsacheAnwendbar true true ⟨2005, 1, 1⟩ = .nichtGeregelt ∧
+    aufAlteStreitsacheAnwendbar true false ⟨2004, 12, 31⟩ = .nichtGeregelt ∧
+    aufAlteStreitsacheAnwendbar false true ⟨2004, 12, 31⟩ = .nichtGeregelt := by decide
+
+/-- Am ersten Tag der Änderung gilt schon die heutige Fassung. -/
+theorem stand_erster_tag_der_aenderung :
+    stand 13 2 ⟨2018, 7, 1⟩ = .geltendeFassung ∧ stand 18 3 ⟨2023, 7, 14⟩ = .geltendeFassung ∧ stand 19 2 ⟨2018, 7, 1⟩ = .geltendeFassung ∧
+    stand 20 1 ⟨2018, 7, 1⟩ = .geltendeFassung ∧ stand 30 2 ⟨2023, 7, 14⟩ = .geltendeFassung := by decide
 
 end AustrianLawLean.AussStrG.Geltung

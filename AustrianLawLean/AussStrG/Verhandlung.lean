@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ZPO.Prozessfaehigkeit
+import AustrianLawLean.ZPO.TagsatzungAnberaumung
 import AustrianLawLean.AussStrG.Geltung
 
 /-!
 # Mündliche Verhandlung, Öffentlichkeit, Beweisaufnahme außerhalb (§§ 18 bis 20 AußStrG)
 
-Tagsatzung, Videoverhandlung (ab 14. Juli 2023), Ausschluss der Öffentlichkeit und Teilnahme an der Beweisaufnahme. Für den Ausschluss gelten ergänzend die §§ 171 Abs 2 und 3, 173, 174 Abs 2, 175 Abs 2 ZPO (`ZPO.Verhandlungsoeffentlichkeit171`); § 174 Abs 1 ZPO (bis zu drei Vertrauenspersonen) gilt nicht: § 19 Abs 5 lässt eine zu.
+Tagsatzung, Videoverhandlung (ab 14. Juli 2023; Voraussetzungen wie § 132a Abs 1 ZPO, `ZPO.TagsatzungAnberaumung.videotagsatzungMoeglich`), Ausschluss der Öffentlichkeit und Teilnahme an der Beweisaufnahme. Für den Ausschluss gelten ergänzend die §§ 171 Abs 2 und 3, 173, 174 Abs 2, 175 Abs 2 ZPO (`ZPO.Verhandlungsoeffentlichkeit171`); § 174 Abs 1 ZPO (bis zu drei Vertrauenspersonen) gilt nicht: § 19 Abs 5 lässt eine zu.
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 18 (`NOR40254208`), § 19 (`NOR40192605`), § 20 (`NOR40192606`).
 
@@ -36,23 +37,14 @@ Zitate:
 
 ## Rechtsprechung
 
+Materialien: 2093 BlgNR 27. GP, Erläuterungen zu Art 2 (§§ 18, 30, 31 AußStrG; parlament.gv.at, gelesen am 23. Dezember 2026): Die Voraussetzungen der Video-Tagsatzung sind ‚deckungsgleich mit jenen in § 132a Abs. 1 ZPO‘.
+
 Abgefragt am 23. Dezember 2026, Justiz und VfGH: § 18 (74 Treffer, 50 geholt), § 19, § 20. Zur Videoverhandlung und zur mündlichen Verhandlung nach Art 6 EMRK ist keine Entscheidung des VfGH zu diesen Bestimmungen gefunden worden (VfGH-Treffer zu §§ 18 bis 20: keine).
-
-## Spannungen
-
-### Zustimmung zur Videoverhandlung (§ 18 Abs 2 Satz 2)
-**Art:** Wortlaut
-
-**Wortlaut:** § 18 Abs 2 Satz 2: „Voraussetzung ist, dass diese Vorgangsweise unter dem Gesichtspunkt der Verfahrensökonomie tunlich ist, die technischen Voraussetzungen vorhanden sind, um die Tagsatzung verfahrenskonform abzuhalten, und nicht eine Partei innerhalb einer vom Gericht festgesetzten angemessenen Frist dem angekündigten Vorgehen widerspricht oder die ausdrückliche Zustimmung der Parteien dazu vorliegt.“
-
-**Rechtsprechung:** keine gefunden.
-
-**Modell:** Zwei Lesarten (`videoLesartA`, `videoLesartB`); `videotagsatzung` gibt nur dann ein Ergebnis, wenn beide übereinstimmen (`video_lesarten_verschieden`).
 
 ## Befunde
 
-* **Bei Zustimmung aller, aber ohne Tunlichkeit, gehen die Lesarten auseinander (`video_lesarten_verschieden`).**
-* **Nur eine Vertrauensperson (`vertrauenspersonen_beispiele`).**
+* **Videotagsatzung wie im Zivilprozess (`video_wie_zpo`):** Tunlichkeit und Technik sind immer nötig, die ausdrückliche Zustimmung ersetzt nur das Fehlen eines Widerspruchs.
+* **Nur eine Vertrauensperson (`vertrauenspersonen_ausstrg_beispiele`).**
 
 ## Annahmen
 
@@ -66,13 +58,15 @@ Abgefragt am 23. Dezember 2026, Justiz und VfGH: § 18 (74 Treffer, 50 geholt), 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 18 bis 20 AußStrG (Tagsatzung, Videoverhandlung, Öffentlichkeit, Beweisaufnahme) | `video_lesarten_verschieden`, `vertrauenspersonen_beispiele`
+-- Modultabelle: §§ 18 bis 20 AußStrG (Tagsatzung, Videoverhandlung, Öffentlichkeit, Beweisaufnahme) | `video_wie_zpo`, `vertrauenspersonen_ausstrg_beispiele`
 
 namespace AustrianLawLean.AussStrG.Verhandlung
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
+open AustrianLawLean.ZPO.TagsatzungAnberaumung (Videotagsatzung videotagsatzungMoeglich)
+open AustrianLawLean.AVG.Fristen (tagNr)
 
 /-- **§ 18 Abs 1 Satz 1:** Muss oder darf das Gericht zur mündlichen Verhandlung laden? -/
 inductive Tagsatzungspflicht where
@@ -99,27 +93,12 @@ def tagsatzung (zwingendVorgeschrieben : Bool) (zweckmaessig : Wertung) : Tagsat
     * @key 20003047/p18/abs1/satz2 -/
 def weiterMuendlichZuVerhandeln : Ausgang := .ausgeschlossen
 
-/-- **§ 18 Abs 2 Satz 2:** Die Voraussetzungen der Bild-Ton-Tagsatzung; Lesart A liest ‚und nicht … widerspricht oder die ausdrückliche Zustimmung vorliegt‘ so, dass
-    die Zustimmung nur das Fehlen eines Widerspruchs ersetzt (ein Widerspruch schadet also nicht, wenn alle zustimmen; Tunlichkeit und Technik bleiben nötig). -/
-def videoLesartA (tunlich technikVorhanden : Wertung) (widerspruch zustimmungDerParteien : Bool) : Wertung :=
-  Wertung.und (Wertung.und tunlich technikVorhanden) (Wertung.ofBool (!widerspruch || zustimmungDerParteien))
-
-/-- Lesart B: Die ausdrückliche Zustimmung der Parteien ersetzt auch Tunlichkeit und Technik (nach dem Wortlaut nicht ausgeschlossen). -/
-def videoLesartB (tunlich technikVorhanden : Wertung) (widerspruch zustimmungDerParteien : Bool) : Wertung :=
-  Wertung.oder (Wertung.und (Wertung.und tunlich technikVorhanden) (Wertung.ofBool (!widerspruch))) (Wertung.ofBool zustimmungDerParteien)
-
-/-- **§ 18 Abs 2 Satz 1 und 2** (ab 14. Juli 2023, § 207q): Darf das Gericht die Tagsatzung mit Bild- und Tonübertragung durchführen? Ergebnis nur, wenn beide Lesarten
-    übereinstimmen, sonst `offen`. `widerspruch`: eine Partei widerspricht innerhalb der angemessenen Frist.
+/-- **§ 18 Abs 2 Satz 1 und 2** (ab 14. Juli 2023, § 207q): Darf das Gericht die Tagsatzung mit Bild- und Tonübertragung durchführen? Die Voraussetzungen sind die
+    des § 132a Abs 1 ZPO (Erläuterungen), gerechnet von `ZPO.TagsatzungAnberaumung.videotagsatzungMoeglich`.
     * @key 20003047/p18/abs2/satz1
     * @key 20003047/p18/abs2/satz2 -/
-def videotagsatzung (tag : Datum) (tunlich technikVorhanden : Wertung) (widerspruch zustimmungDerParteien : Bool) : Option Ausgang :=
-  Geltung.nurGeltend 18 tag
-    (let a := videoLesartA tunlich technikVorhanden widerspruch zustimmungDerParteien
-     let b := videoLesartB tunlich technikVorhanden widerspruch zustimmungDerParteien
-     match a, b with
-     | .ja, .ja => .besteht
-     | .nein, .nein => .ausgeschlossen
-     | _, _ => .offen)
+def videotagsatzung (tag : Datum) (v : Videotagsatzung) : Option Ausgang :=
+  Geltung.nurGeltend 18 2 tag (videotagsatzungMoeglich v)
 
 /-- **§ 18 Abs 2 Satz 3:** Können die Parteien die Video-Tagsatzung verlangen? Sie können sie nur anregen.
     * @key 20003047/p18/abs2/satz3 -/
@@ -129,13 +108,13 @@ def videoVerlangbarDurchPartei : Ausgang := .ausgeschlossen
     (unbeschadet § 6 Abs 3); in anderen Verfahren regelt Abs 3 nichts.
     * @key 20003047/p18/abs3 -/
 def videoTeilnahme (tag : Datum) (eheKindschaftOderVerlassenschaft anwaltlichOderNotariellVertreten nachParagraph6Abs3 : Bool) : Option Ausgang :=
-  Geltung.nurGeltend 18 tag
+  Geltung.nurGeltend 18 3 tag
     (if !eheKindschaftOderVerlassenschaft then .nichtGeregelt
      else if anwaltlichOderNotariellVertreten || nachParagraph6Abs3 then .nichtGeregelt else .ausgeschlossen)
 
-/-- **§ 19 Abs 1:** Ist die mündliche Verhandlung öffentlich? Ja (heutige Fassung ab 1. Juli 2018).
+/-- **§ 19 Abs 1:** Ist die mündliche Verhandlung öffentlich? Ja (seit 2005 wortgleich).
     * @key 20003047/p19/abs1 -/
-def oeffentlich (tag : Datum) : Option Ausgang := Geltung.nurGeltend 19 tag .besteht
+def oeffentlich (tag : Datum) : Option Ausgang := Geltung.nurGeltend 19 1 tag .besteht
 
 /-- **§ 19 Abs 2:** Ist die Öffentlichkeit von Amts wegen auszuschließen? Bei Gefährdung der Sittlichkeit oder öffentlichen Ordnung (Z 1), begründeter Besorgnis der Störung
     oder Erschwerung der Sachverhaltserhebung (Z 2) oder im Interesse einer schutzberechtigten Person (Z 3).
@@ -144,13 +123,13 @@ def oeffentlich (tag : Datum) : Option Ausgang := Geltung.nurGeltend 19 tag .bes
     * @key 20003047/p19/abs2/z2
     * @key 20003047/p19/abs2/z3 -/
 def ausschlussVonAmtsWegen (tag : Datum) (sittlichkeitOderOrdnung stoerungOderErschwerung schutzberechtigtenInteresse : Wertung) : Option Ausgang :=
-  Geltung.nurGeltend 19 tag
+  Geltung.nurGeltend 19 2 tag
     (Ausgang.ausWertung (Wertung.oder sittlichkeitOderOrdnung (Wertung.oder stoerungOderErschwerung schutzberechtigtenInteresse)))
 
 /-- **§ 19 Abs 3:** Ist die Öffentlichkeit auf Antrag auszuschließen? Aus berücksichtigungswürdigen Gründen, insbesondere Tatsachen des Familienlebens.
     * @key 20003047/p19/abs3 -/
 def ausschlussAufAntrag (tag : Datum) (antragEinerPartei : Bool) (beruecksichtigungswuerdigerGrund : Wertung) : Option Ausgang :=
-  Geltung.nurGeltend 19 tag
+  Geltung.nurGeltend 19 3 tag
     (if antragEinerPartei then Ausgang.ausWertung beruecksichtigungswuerdigerGrund else .nichtGeregelt)
 
 /-- **§ 19 Abs 4 Satz 2:** Ist die öffentliche Verlautbarung des Inhalts untersagt? Soweit die Öffentlichkeit ausgeschlossen ist (`ausgeschlosseneTeile` von `teile`).
@@ -162,24 +141,24 @@ def verlautbarungsverbotAnteil (teile ausgeschlosseneTeile : Nat) : Nat := min t
     Die §§ 171 Abs 2 und 3, 173, 174 Abs 2 und 175 Abs 2 ZPO gelten (`ZPO.Verhandlungsoeffentlichkeit171`).
     * @key 20003047/p19/abs5 -/
 def vertrauenspersonen (tag : Datum) (oeffentlichkeitAusgeschlossen : Bool) (anzahl : Nat) : Option Ausgang :=
-  Geltung.nurGeltend 19 tag
+  Geltung.nurGeltend 19 5 tag
     (if !oeffentlichkeitAusgeschlossen then .nichtGeregelt else if anzahl ≤ 1 then .besteht else .ausgeschlossen)
 
 /-- **§ 20 Abs 1 Satz 1:** Dürfen erschienene Parteien und Vertreter an der Beweisaufnahme außerhalb der Verhandlung teilnehmen?
     * @key 20003047/p20/abs1/satz1 -/
 def teilnahmeBeweisaufnahme (tag : Datum) (erschienen : Bool) : Option Ausgang :=
-  Geltung.nurGeltend 20 tag (if erschienen then .besteht else .nichtGeregelt)
+  Geltung.nurAb Geltung.inkrafttreten tag (if erschienen then .besteht else .nichtGeregelt)
 
 /-- **§ 20 Abs 1 Satz 2:** Ist die Partei von der Beweisaufnahme zu verständigen? Nur auf Antrag.
     * @key 20003047/p20/abs1/satz2 -/
 def verstaendigung (tag : Datum) (antragGestellt : Bool) : Option Ausgang :=
-  Geltung.nurGeltend 20 tag (if antragGestellt then .besteht else .ausgeschlossen)
+  Geltung.nurAb Geltung.inkrafttreten tag (if antragGestellt then .besteht else .ausgeschlossen)
 
 /-- **§ 20 Abs 1 Satz 3:** Darf das Gericht ausschließen? Nur wenn das Verfahren eine minderjährige oder schutzberechtigte Person betrifft **und** die Teilnahme deren Wohl
     gefährden oder die Feststellung des Sachverhalts erheblich erschweren würde.
     * @key 20003047/p20/abs1/satz3 -/
 def ausschlussVonBeweisaufnahme (tag : Datum) (betrifftSchutzberechtigte : Bool) (wohlGefaehrdet feststellungErschwert : Wertung) : Option Ausgang :=
-  Geltung.nurGeltend 20 tag
+  Geltung.nurGeltend 20 1 tag
     (if !betrifftSchutzberechtigte then .ausgeschlossen
      else match Wertung.oder wohlGefaehrdet feststellungErschwert with
       | .ja => .besteht
@@ -190,29 +169,34 @@ def ausschlussVonBeweisaufnahme (tag : Datum) (betrifftSchutzberechtigte : Bool)
     * @key 20003047/p20/abs2 -/
 def rechtsmittelGegenAusschluss : Ausgang := .ausgeschlossen
 
-theorem tagsatzung_beispiele :
+theorem tagsatzung_ausstrg_beispiele :
     tagsatzung true .nein = .muss ∧ tagsatzung false .ja = .darf ∧ tagsatzung false .nein = .nicht ∧ tagsatzung false .offen = .offen ∧
     weiterMuendlichZuVerhandeln = .ausgeschlossen := by decide
 
-/-- Die Lesarten trennen sich, wenn alle zustimmen, die Vorgangsweise aber nicht tunlich ist. -/
-theorem video_lesarten_verschieden :
-    videoLesartA .nein .ja false true = .nein ∧ videoLesartB .nein .ja false true = .ja ∧
-    videoLesartA .ja .ja false false = videoLesartB .ja .ja false false ∧ videoLesartA .ja .ja true false = videoLesartB .ja .ja true false ∧
-    videoLesartA .ja .ja true true = videoLesartB .ja .ja true true := by decide
+/-- Muster: tunlich, Technik vorhanden, kein Widerspruch. -/
+def musterVideo : Videotagsatzung :=
+  { tunlich := .ja, technikVorhanden := true, widerspruchAm := none, widerspruchsfristEnde := tagNr 2026 3 20, ausdruecklicheZustimmung := false }
 
-theorem video_beispiele :
-    videotagsatzung ⟨2026, 3, 1⟩ .ja .ja false false = some .besteht ∧ videotagsatzung ⟨2026, 3, 1⟩ .ja .ja true false = some .ausgeschlossen ∧
-    videotagsatzung ⟨2026, 3, 1⟩ .ja .ja true true = some .besteht ∧ videotagsatzung ⟨2026, 3, 1⟩ .nein .ja false true = some .offen ∧
-    videotagsatzung ⟨2026, 3, 1⟩ .nein .ja false false = some .ausgeschlossen ∧ videotagsatzung ⟨2023, 7, 13⟩ .ja .ja false false = none ∧
-    videoVerlangbarDurchPartei = .ausgeschlossen := by decide
+/-- Ab dem 14. Juli 2023 dieselbe Antwort wie im Zivilprozess. -/
+theorem video_wie_zpo (v : Videotagsatzung) : videotagsatzung ⟨2023, 7, 14⟩ v = some (videotagsatzungMoeglich v) := by
+  have h : Geltung.standAb (Geltung.fassungAb 18 2) ⟨2023, 7, 14⟩ = .geltendeFassung := by decide
+  simp [videotagsatzung, Geltung.nurGeltend, Geltung.nurAb, h]
+
+theorem video_ausstrg_beispiele :
+    videotagsatzung ⟨2026, 3, 1⟩ musterVideo = some .besteht ∧
+    videotagsatzung ⟨2026, 3, 1⟩ { musterVideo with widerspruchAm := some (tagNr 2026 3 10) } = some .ausgeschlossen ∧
+    videotagsatzung ⟨2026, 3, 1⟩ { musterVideo with widerspruchAm := some (tagNr 2026 3 10), ausdruecklicheZustimmung := true } = some .besteht ∧
+    videotagsatzung ⟨2026, 3, 1⟩ { musterVideo with tunlich := .nein, ausdruecklicheZustimmung := true } = some .ausgeschlossen ∧
+    videotagsatzung ⟨2026, 3, 1⟩ { musterVideo with technikVorhanden := false, ausdruecklicheZustimmung := true } = some .ausgeschlossen ∧
+    videotagsatzung ⟨2023, 7, 13⟩ musterVideo = none ∧ videoVerlangbarDurchPartei = .ausgeschlossen := by decide
 
 theorem videoTeilnahme_beispiele :
     videoTeilnahme ⟨2026, 3, 1⟩ true false false = some .ausgeschlossen ∧ videoTeilnahme ⟨2026, 3, 1⟩ true true false = some .nichtGeregelt ∧
     videoTeilnahme ⟨2026, 3, 1⟩ true false true = some .nichtGeregelt ∧ videoTeilnahme ⟨2026, 3, 1⟩ false false false = some .nichtGeregelt ∧
     videoTeilnahme ⟨2023, 7, 13⟩ true false false = none := by decide
 
-theorem oeffentlichkeit_beispiele :
-    oeffentlich ⟨2026, 3, 1⟩ = some .besteht ∧ oeffentlich ⟨2018, 6, 30⟩ = none ∧
+theorem oeffentlichkeit_ausstrg_beispiele :
+    oeffentlich ⟨2026, 3, 1⟩ = some .besteht ∧ oeffentlich ⟨2004, 12, 31⟩ = none ∧
     ausschlussVonAmtsWegen ⟨2026, 3, 1⟩ .ja .nein .nein = some .besteht ∧ ausschlussVonAmtsWegen ⟨2026, 3, 1⟩ .nein .ja .nein = some .besteht ∧
     ausschlussVonAmtsWegen ⟨2026, 3, 1⟩ .nein .nein .ja = some .besteht ∧
     ausschlussVonAmtsWegen ⟨2026, 3, 1⟩ .nein .nein .nein = some .nichtGeregelt ∧
@@ -223,9 +207,9 @@ theorem verlautbarung_beispiele :
     verlautbarungsverbotAnteil 4 1 = 1 ∧ verlautbarungsverbotAnteil 4 4 = 4 ∧ verlautbarungsverbotAnteil 4 9 = 4 ∧
     verlautbarungsverbotAnteil 4 0 = 0 := by decide
 
-theorem vertrauenspersonen_beispiele :
+theorem vertrauenspersonen_ausstrg_beispiele :
     vertrauenspersonen ⟨2026, 3, 1⟩ true 1 = some .besteht ∧ vertrauenspersonen ⟨2026, 3, 1⟩ true 2 = some .ausgeschlossen ∧
-    vertrauenspersonen ⟨2026, 3, 1⟩ false 1 = some .nichtGeregelt ∧ vertrauenspersonen ⟨2018, 6, 30⟩ true 1 = none := by decide
+    vertrauenspersonen ⟨2026, 3, 1⟩ false 1 = some .nichtGeregelt ∧ vertrauenspersonen ⟨2004, 12, 31⟩ true 1 = none := by decide
 
 theorem beweisaufnahme_beispiele :
     teilnahmeBeweisaufnahme ⟨2026, 3, 1⟩ true = some .besteht ∧ teilnahmeBeweisaufnahme ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧
@@ -237,13 +221,14 @@ theorem beweisaufnahme_beispiele :
     ausschlussVonBeweisaufnahme ⟨2026, 3, 1⟩ true .offen .nein = some .offen ∧
     ausschlussVonBeweisaufnahme ⟨2018, 6, 30⟩ true .ja .ja = none ∧ rechtsmittelGegenAusschluss = .ausgeschlossen := by decide
 
-/-- Die §§ 19 und 20 gelten in der gelesenen Fassung ab 1. Juli 2018, nicht erst mit § 18 (14. Juli 2023) und nicht schon ab 2005. -/
+/-- § 19 Abs 1, 3, 5 und § 20 Abs 1 Satz 1, 2 sind seit 2005 wortgleich; § 19 Abs 2 und § 20 Abs 1 Satz 3 sprechen seit 1. Juli 2018 von schutzberechtigten Personen. -/
 theorem fassung19_20_grenzen :
-    oeffentlich ⟨2018, 7, 1⟩ = some .besteht ∧ ausschlussVonAmtsWegen ⟨2018, 7, 1⟩ .ja .nein .nein = some .besteht ∧
-    ausschlussVonAmtsWegen ⟨2018, 6, 30⟩ .ja .nein .nein = none ∧ ausschlussAufAntrag ⟨2018, 7, 1⟩ true .ja = some .besteht ∧
-    ausschlussAufAntrag ⟨2018, 6, 30⟩ true .ja = none ∧ vertrauenspersonen ⟨2018, 7, 1⟩ true 1 = some .besteht ∧
-    teilnahmeBeweisaufnahme ⟨2018, 6, 30⟩ true = none ∧ teilnahmeBeweisaufnahme ⟨2018, 7, 1⟩ true = some .besteht ∧
-    verstaendigung ⟨2018, 6, 30⟩ true = none ∧ verstaendigung ⟨2018, 7, 1⟩ true = some .besteht ∧
-    ausschlussVonBeweisaufnahme ⟨2018, 7, 1⟩ true .ja .nein = some .besteht := by decide
+    oeffentlich ⟨2005, 1, 1⟩ = some .besteht ∧ ausschlussVonAmtsWegen ⟨2018, 7, 1⟩ .ja .nein .nein = some .besteht ∧
+    ausschlussVonAmtsWegen ⟨2018, 6, 30⟩ .ja .nein .nein = none ∧ ausschlussAufAntrag ⟨2005, 1, 1⟩ true .ja = some .besteht ∧
+    ausschlussAufAntrag ⟨2004, 12, 31⟩ true .ja = none ∧ vertrauenspersonen ⟨2005, 1, 1⟩ true 1 = some .besteht ∧
+    teilnahmeBeweisaufnahme ⟨2004, 12, 31⟩ true = none ∧ teilnahmeBeweisaufnahme ⟨2005, 1, 1⟩ true = some .besteht ∧
+    verstaendigung ⟨2004, 12, 31⟩ true = none ∧ verstaendigung ⟨2005, 1, 1⟩ true = some .besteht ∧
+    ausschlussVonBeweisaufnahme ⟨2018, 7, 1⟩ true .ja .nein = some .besteht ∧
+    ausschlussVonBeweisaufnahme ⟨2018, 6, 30⟩ true .ja .nein = none := by decide
 
 end AustrianLawLean.AussStrG.Verhandlung

@@ -458,7 +458,7 @@ def rechtsmittelfristEnde (k : Fristkalender) (zustellung : Datum) : Datum :=
   Datum.ofTag (Regel.zpo126.ende k (Datum.toTag (Datum.plusTage zustellung 28))).frueh
 
 /-- Dieselbe Antwort wie die Fristberechnung des § 23 AußStrG (`AussStrG.Fristen.tagesfrist23`), auf die das MRG-Verfahren aufbaut (§ 37 Abs 3 MRG). -/
-theorem rechtsmittelfrist_wie_aussstrg (k : Fristkalender) (z : Datum) (h : Datum.toTag (Datum.plusTage z 28) = Datum.toTag z + 28) :
+theorem rechtsmittelfrist_wie_ausstrg (k : Fristkalender) (z : Datum) (h : Datum.toTag (Datum.plusTage z 28) = Datum.toTag z + 28) :
     rechtsmittelfristEnde k z = Datum.ofTag (AussStrG.Fristen.tagesfrist23 k (Datum.toTag z) 28) := by
   have hf : Regel.zpo126.frei k true = Regel.zpo126.frei k false := by funext x; rfl
   have hv : Regel.zpo126.verschiebe k true = Regel.zpo126.verschiebe k false := by

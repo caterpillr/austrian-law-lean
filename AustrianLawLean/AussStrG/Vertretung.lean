@@ -76,7 +76,7 @@ Abgefragt am 23. Dezember 2026, Justiz und VfGH, mit Text, je Paragraf die erste
 
 ## Annahmen
 
-* Die Ausnahmen des § 6 Abs 3 Satz 1 sind als eine Eingabe zusammengefasst.
+* Für `vertretungspflicht6` sind die Stellen des § 6 Abs 3 Satz 1 eine Eingabe; für die Befugnis (`vertreterBefugt6`) ist es die Art der Stelle. Sie werden wie ein Rechtsanwalt behandelt, weil Satz 2 sie den durch einen Rechtsanwalt vertretenen Parteien gleichhält.
 * § 6 Abs 1 und 2 verlangen die Vertretung im Revisionsrekurs; dass ein Rechtsanwalt bzw. Notar genügt, sagt Abs 1 nicht eigens (`nichtGeregelt`).
 
 ## Nicht modelliert
@@ -129,7 +129,7 @@ structure Vertreterperson where
 /-- **§ 4 Abs 1:** Kann diese Person in erster Instanz vertreten? Jede volljährige, geschäftsfähige Person ohne eigene Vertretung; die Aufzählung ist abschließend („jede Person …, die“).
     * @key 20003047/p4/abs1 -/
 def vertretungErsteInstanz (verfahrenstag : Datum) (v : Vertreterperson) : Option Ausgang :=
-  Geltung.nurGeltend 4 verfahrenstag
+  Geltung.nurGeltend 4 1 verfahrenstag
     (match Wertung.und (Wertung.ofBool (v.volljaehrig && !v.selbstVertreten)) v.geschaeftsfaehig with
      | .ja => .besteht
      | .nein => .ausgeschlossen
@@ -213,7 +213,7 @@ def beispielLage5 : Lage5 :=
     * @key 20003047/p5/abs2/z1/lita
     * @key 20003047/p5/abs2/z1/litb -/
 def kuratorBestellen (verfahrenstag : Datum) (l : Lage5) : Option Ausgang :=
-  Geltung.nurGeltend 5 verfahrenstag
+  Geltung.nurGeltend 5 2 verfahrenstag
     (if !l.verfahrenAnhaengig then .nichtGeregelt
      else Ausgang.ausWertung (Wertung.oder (Wertung.ofBool l.vertretungUntersagt)
        (Wertung.und (Wertung.ofBool l.nurOeffentlicheBekanntmachung) l.verfahrenshandlungNoetig)))
@@ -225,7 +225,7 @@ def kuratorBestellen (verfahrenstag : Datum) (l : Lage5) : Option Ausgang :=
     * @key 20003047/p5/abs2/z2/litc
     * @key 20003047/p5/abs2/z2/litd -/
 def fuerVertreterSorgen (verfahrenstag : Datum) (l : Lage5) : Option Ausgang :=
-  Geltung.nurGeltend 5 verfahrenstag
+  Geltung.nurGeltend 5 2 verfahrenstag
     (if !l.verfahrenAnhaengig then .nichtGeregelt
      else Ausgang.ausWertung (Wertung.oder (Wertung.ofBool l.ungeboren)
        (Wertung.oder (Wertung.und (Wertung.ofBool l.unbekannt) l.beeintraechtigungOhneVertreter)
@@ -290,32 +290,50 @@ def vertretungspflicht6 (i : Instanz) (befreitNachAbs3 : Bool) : Ausgang :=
     | .revisionsrekurs => .besteht
     | _ => .nichtGeregelt
 
+/-- Die in § 6 Abs 3 Satz 1 Genannten. -/
+inductive Stelle6Abs3 where
+  /-- Die Präsidenten der Oberlandesgerichte. -/
+  | praesidentOlg
+  /-- Die Kinder- und Jugendhilfeträger. -/
+  | kinderUndJugendhilfetraeger
+  /-- Staatsanwälte. -/
+  | staatsanwalt
+  /-- Die Finanzprokuratur. -/
+  | finanzprokuratur
+  deriving DecidableEq, Repr
+
 /-- Wer als Vertreter auftritt. -/
 inductive Vertreterart where
   /-- Rechtsanwalt. -/
   | rechtsanwalt
   /-- Notar. -/
   | notar
+  /-- Eine der in § 6 Abs 3 genannten Stellen, als Partei oder Parteienvertreter. -/
+  | stelleNachAbs3 (s : Stelle6Abs3)
   /-- Eine andere Person. -/
   | andere
   deriving DecidableEq, Repr
 
 /-- **§ 6 Abs 1 und 2:** Ist diese Person im Rechtsmittelverfahren als Vertreter befugt? „Nur“ ein Rechtsanwalt (Abs 1) bzw. Rechtsanwalt oder Notar (Abs 2) schließt die
-    anderen aus; dass der Genannte genügt, sagt der Satz nicht eigens (`nichtGeregelt`). Für die erste Instanz gilt § 4 Abs 1.
+    anderen aus; dass der Genannte genügt, sagt der Satz nicht eigens (`nichtGeregelt`). Die Stellen des Abs 3 sind den durch einen Rechtsanwalt vertretenen Parteien
+    gleichzuhalten (Abs 3 Satz 2) und werden hier wie ein Rechtsanwalt behandelt (OGH 5 Ob 86/24v Rz 8: Kinder- und Jugendhilfeträger im Revisionsrekursverfahren).
+    Für die erste Instanz gilt § 4 Abs 1.
     * @key 20003047/p6/abs1
-    * @key 20003047/p6/abs2 -/
+    * @key 20003047/p6/abs2
+    * @key 20003047/p6/abs3/satz1 -/
 def vertreterBefugt6 (i : Instanz) (art : Verfahrensart6) (v : Vertreterart) : Ausgang :=
   if i = .erste then .nichtGeregelt
   else match v with
     | .rechtsanwalt => .nichtGeregelt
     | .notar => if nurRechtsanwalt art then .ausgeschlossen else .nichtGeregelt
+    | .stelleNachAbs3 _ => .nichtGeregelt
     | .andere => .ausgeschlossen
 
-/-- **§ 6 Abs 1 bis 3 mit § 203 Abs 1:** Die Vertretungspflicht, nur wenn die angefochtene Entscheidung nach dem 31. Dezember 2004 erging und die heutige Fassung gilt.
-    `datumAngefochteneEntscheidung` ist auch der Maßstab für die Fassung.
+/-- **§ 6 Abs 1 bis 3 mit § 203 Abs 1:** Die Vertretungspflicht, nur wenn die angefochtene Entscheidung nach dem 31. Dezember 2004 erging. Die Pflicht nach Abs 1
+    und 2 ist seither dieselbe (`Geltung`); die Ausnahme des Abs 3 im heutigen Wortlaut erst ab 26. April 2017, nach demselben Datum.
     * @key 20003047/p6/abs1 -/
 def vertretungspflichtAm (datumAngefochteneEntscheidung : Datum) (i : Instanz) (befreitNachAbs3 : Bool) : Option Ausgang :=
-  Geltung.nurGeltend 6 datumAngefochteneEntscheidung (vertretungspflicht6 i befreitNachAbs3)
+  Geltung.nurGeltend 6 (if befreitNachAbs3 then 3 else 1) datumAngefochteneEntscheidung (vertretungspflicht6 i befreitNachAbs3)
 
 /-- **§ 6 Abs 3 Satz 2:** Sind die in Satz 1 Genannten den durch einen Rechtsanwalt vertretenen Parteien gleichzuhalten? Ja, wenn sie als Partei oder Parteienvertreter einschreiten.
     * @key 20003047/p6/abs3/satz2 -/
@@ -351,7 +369,7 @@ def rekursrecht7 : Person7 → Ausgang
     * @key 20003047/p7/abs2/satz2 -/
 def fristbeginn7 (verfahrenstag : Datum) (notfristOderVerbesserungsfristDafuer antragInnerhalbDerFrist : Bool) (e : Entscheidung)
     (schriftstueckFristausloesend : Bool) (schriftstueckAnAnwalt : Option Tag) : Option Tag :=
-  (Geltung.nurGeltend 7 verfahrenstag
+  (Geltung.nurGeltend 7 2 verfahrenstag
     (if !(notfristOderVerbesserungsfristDafuer && antragInnerhalbDerFrist) then none
      else match e with
       | .ausstehend => none
@@ -374,7 +392,7 @@ theorem vertretungErsteInstanz_beispiele :
     vertretungErsteInstanz ⟨2026, 3, 1⟩ ⟨true, .offen, false⟩ = some .offen ∧
     vertretungErsteInstanz ⟨2018, 6, 30⟩ ⟨true, .ja, false⟩ = none := by decide
 
-theorem auftrag_beispiele :
+theorem auftrag_ausstrg_beispiele :
     auftragBevollmaechtigten .ja .ja .nein = .besteht ∧ auftragBevollmaechtigten .ja .ja .ja = .nichtGeregelt ∧
     auftragBevollmaechtigten .ja .nein .nein = .nichtGeregelt ∧ auftragBevollmaechtigten .nein .ja .nein = .nichtGeregelt ∧
     auftragBevollmaechtigten .offen .ja .nein = .offen := by decide
@@ -387,11 +405,11 @@ theorem vertreterBestellen_grenzen :
 theorem gebaerdendolmetscher_beispiele :
     gebaerdendolmetscher ⟨.ja, .nein, .nein⟩ true = .besteht ∧ gebaerdendolmetscher ⟨.nein, .nein, .nein⟩ true ≠ .besteht := by decide
 
-theorem mangel_beispiele :
+theorem mangel_ausstrg_beispiele :
     mangelWahrzunehmen .ja = .besteht ∧ mangelWahrzunehmen .nein = .nichtGeregelt ∧
     selbstaendigAnfechtbar5 .maengelbehebung = .ausgeschlossen ∧ selbstaendigAnfechtbar5 .bestellungVertreter = .besteht := by decide
 
-theorem kurator_beispiele :
+theorem kurator_ausstrg_beispiele :
     kuratorBestellen ⟨2026, 3, 1⟩ beispielLage5 = some .nichtGeregelt ∧
     kuratorBestellen ⟨2026, 3, 1⟩ { beispielLage5 with vertretungUntersagt := true } = some .besteht ∧
     kuratorBestellen ⟨2026, 3, 1⟩ { beispielLage5 with nurOeffentlicheBekanntmachung := true, verfahrenshandlungNoetig := .ja } = some .besteht ∧
@@ -438,10 +456,16 @@ theorem vertreterBefugt6_beispiele :
     vertreterBefugt6 .revisionsrekurs .register .andere = .ausgeschlossen ∧ vertreterBefugt6 .rekurs (.sonstiges true) .rechtsanwalt = .nichtGeregelt ∧
     vertreterBefugt6 .erste (.sonstiges true) .andere = .nichtGeregelt := by decide
 
-/-- Vor dem 1. Juli 2018 kein Ergebnis; vor 2005 erging die angefochtene Entscheidung nach altem Vertretungsrecht (§ 203 Abs 1). -/
+/-- Die Stellen des § 6 Abs 3 sind im Rechtsmittelverfahren nicht ausgeschlossen, auch nicht in Verfahren, in denen sonst nur ein Rechtsanwalt befugt ist. -/
+theorem stelleNachAbs3_nicht_ausgeschlossen (i : Instanz) (art : Verfahrensart6) (s : Stelle6Abs3) :
+    vertreterBefugt6 i art (.stelleNachAbs3 s) = .nichtGeregelt := by
+  cases i <;> rfl
+
+/-- Seit 2005; vor 2005 erging die angefochtene Entscheidung nach altem Vertretungsrecht (§ 203 Abs 1); die Ausnahme des Abs 3 seit 26. April 2017. -/
 theorem vertretungspflichtAm_beispiele :
-    vertretungspflichtAm ⟨2018, 7, 1⟩ .revisionsrekurs false = some .besteht ∧ vertretungspflichtAm ⟨2018, 6, 30⟩ .revisionsrekurs false = none ∧
-    vertretungspflichtAm ⟨2004, 12, 31⟩ .revisionsrekurs false = none := by decide
+    vertretungspflichtAm ⟨2005, 1, 1⟩ .revisionsrekurs false = some .besteht ∧ vertretungspflichtAm ⟨2004, 12, 31⟩ .revisionsrekurs false = none ∧
+    vertretungspflichtAm ⟨2017, 4, 26⟩ .revisionsrekurs true = some .ausgeschlossen ∧ vertretungspflichtAm ⟨2017, 4, 25⟩ .revisionsrekurs true = none ∧
+    vertretungspflichtAm ⟨2017, 4, 25⟩ .revisionsrekurs false = some .besteht := by decide
 
 theorem gilt_als_vertreten_beispiele :
     giltAlsAnwaltlichVertreten true true = .besteht ∧ giltAlsAnwaltlichVertreten true false = .nichtGeregelt ∧
@@ -461,12 +485,12 @@ theorem fristbeginn7_beispiele :
     fristbeginn7 ⟨2026, 3, 1⟩ true true .ausstehend false none = none ∧
     fristbeginn7 ⟨2026, 3, 1⟩ false true (.bestellt 100) false none = none ∧
     fristbeginn7 ⟨2026, 3, 1⟩ true false (.bestellt 100) false none = none ∧
-    fristbeginn7 ⟨2009, 5, 31⟩ true true (.bestellt 100) false none = none := by decide
+    fristbeginn7 ⟨2004, 12, 31⟩ true true (.bestellt 100) false none = none := by decide
 
-/-- Die Grenzen je Paragraf: § 4 ab 1. Juli 2018, § 5 ab 1. August 2018, § 7 ab 1. Juni 2009. -/
+/-- Die Grenzen je Absatz: § 4 Abs 1 ab 1. Juli 2018, § 5 Abs 2 ab 1. August 2018, § 7 Abs 2 seit 2005. -/
 theorem fassung4_5_7_grenzen :
     vertretungErsteInstanz ⟨2018, 7, 1⟩ ⟨true, .ja, false⟩ = some .besteht ∧
     fuerVertreterSorgen ⟨2018, 7, 31⟩ beispielLage5 = none ∧ fuerVertreterSorgen ⟨2018, 8, 1⟩ beispielLage5 = some .nichtGeregelt ∧
-    fristbeginn7 ⟨2009, 6, 1⟩ true true (.bestellt 100) false none = some 100 := by decide
+    fristbeginn7 ⟨2005, 1, 1⟩ true true (.bestellt 100) false none = some 100 := by decide
 
 end AustrianLawLean.AussStrG.Vertretung

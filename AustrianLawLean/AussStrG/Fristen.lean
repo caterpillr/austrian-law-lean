@@ -77,7 +77,7 @@ def monatsfrist23 (k : Fristkalender) (beginn : Datum) (monate : Nat) : Tag := v
     (null Tage oder Wochen).
     * @key 20003047/p23/abs1 -/
 def frist23 (k : Fristkalender) (verfahrenstag : Datum) (f : Fristbestimmung) : Option Tag :=
-  (Geltung.nurGeltend 23 verfahrenstag (f.letzterTag.map (verschoben k))).join
+  (Geltung.nurGeltend 23 1 verfahrenstag (f.letzterTag.map (verschoben k))).join
 
 /-- Wozu die Frist dient (§ 23 Abs 2). -/
 inductive Fristzweck where

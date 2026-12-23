@@ -146,7 +146,7 @@ def frageZulaessig (weg : Frageweg) (gerichtStimmtZu : Bool) (unangemessenOderUn
     | .nein => .besteht
     | .offen => .offen
 
-theorem anwendung_beispiele :
+theorem anwendung_ausstrg_beispiele :
     verfahrenAnzuwenden true = .besteht ∧ verfahrenAnzuwenden false = .nichtGeregelt ∧
     allgemeineBestimmungenGelten true false = .besteht ∧ allgemeineBestimmungenGelten true true = .ausgeschlossen ∧
     allgemeineBestimmungenGelten false false = .nichtGeregelt := by decide

@@ -42,7 +42,7 @@ Abgefragt am 23. Dezember 2026, Justiz und VfGH, mit Text, je Paragraf die erste
 
 ## Befunde
 
-* **Präklusion nur, wenn alle Voraussetzungen zugleich vorliegen (`absehen_beispiele`).**
+* **Präklusion nur, wenn alle Voraussetzungen zugleich vorliegen (`absehen_ausstrg_beispiele`).**
 * **§ 35 nimmt drei ZPO-Regeln aus (`zpoBeweis_beispiele`).**
 
 ## Annahmen
@@ -57,7 +57,7 @@ Abgefragt am 23. Dezember 2026, Justiz und VfGH, mit Text, je Paragraf die erste
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 31 bis 35 AußStrG, OGH RS0039903, RS0039904, RS0131073 (Beweisrecht) | `absehen_beispiele`, `zpoBeweis_beispiele`
+-- Modultabelle: §§ 31 bis 35 AußStrG, OGH RS0039903, RS0039904, RS0131073 (Beweisrecht) | `absehen_ausstrg_beispiele`, `zpoBeweis_beispiele`
 
 namespace AustrianLawLean.AussStrG.Beweis
 
@@ -99,18 +99,24 @@ def vorbringenAusserhalbZuBeruecksichtigen : Ausgang := .besteht
     folgt und kein berücksichtigungswürdiger Grund vorliegt.
     * @key 20003047/p31/abs5 -/
 def zwangsmittel (tag : Datum) (istPartei geladenOderAufgefordert befolgt : Bool) (unverzichtbar beruecksichtigungswuerdigerGrund : Wertung) : Option Ausgang :=
-  Geltung.nurGeltend 31 tag
+  Geltung.nurGeltend 31 5 tag
     (if !istPartei || !geladenOderAufgefordert || befolgt then .ausgeschlossen
      else match Wertung.und unverzichtbar (Wertung.nicht beruecksichtigungswuerdigerGrund) with
       | .ja => .besteht
       | .nein => .ausgeschlossen
       | .offen => .offen)
 
-/-- **§ 31 Abs 6:** In einer Video-Tagsatzung (§ 18 Abs 2): Sachverständigengutachten mündlich (ohne § 277 ZPO) und Parteienvernehmung in der ersten Tagsatzung möglich.
+/-- **§ 31 Abs 6** (ab 14. Juli 2023): In einer Video-Tagsatzung (§ 18 Abs 2) Sachverständigengutachten mündlich (ohne § 277 ZPO) erstatten lassen oder erörtern.
     Andere Tagsatzungen regelt Abs 6 nicht.
     * @key 20003047/p31/abs6 -/
 def muendlichesGutachtenVideo (tag : Datum) (videotagsatzung : Bool) : Option Ausgang :=
-  Geltung.nurGeltend 31 tag (if videotagsatzung then .besteht else .nichtGeregelt)
+  Geltung.nurGeltend 31 6 tag (if videotagsatzung then .besteht else .nichtGeregelt)
+
+/-- **§ 31 Abs 6, zweiter Teil:** Parteien in der Video-Tagsatzung vernehmen? In der ersten Tagsatzung ja; in einer späteren Video-Tagsatzung nicht (2093 BlgNR 27. GP:
+    ‚beschränkt … die Möglichkeit der Parteienvernehmung auf die erste Tagsatzung‘). Andere Tagsatzungen regelt Abs 6 nicht.
+    * @key 20003047/p31/abs6 -/
+def parteienVernehmungVideo (tag : Datum) (videotagsatzung ersteTagsatzung : Bool) : Option Ausgang :=
+  Geltung.nurGeltend 31 6 tag (if !videotagsatzung then .nichtGeregelt else if ersteTagsatzung then .besteht else .ausgeschlossen)
 
 /-- **§ 32:** Was ist für wahr zu halten? Freie Überzeugung; die Beweislast entscheidet nur, wenn keine Überzeugung besteht (RS0039903, RS0039904). -/
 inductive Beweisergebnis where
@@ -178,10 +184,14 @@ inductive Zpobeweisregel where
   | eidlicheVernehmung
   deriving DecidableEq, Repr
 
-/-- **§ 35:** Ist die ZPO-Regel sinngemäß anzuwenden (soweit nichts anderes angeordnet ist)? Die drei Ausnahmen nicht.
+/-- **§ 35:** Ist die ZPO-Regel sinngemäß anzuwenden (soweit nichts anderes angeordnet ist)? Die drei Ausnahmen nicht. Jede Regel rechnet ab dem Tag, ab dem § 35 sie
+    nennt (`Geltung.fassungAb35`).
     * @key 20003047/p35/t1 -/
 def zpoAnwendbar (tag : Datum) (anderesAngeordnet : Bool) (r : Zpobeweisregel) : Option Ausgang :=
-  Geltung.nurGeltend 35 tag
+  Geltung.nurAb (Geltung.fassungAb35 (match r with
+    | .videoUebertragung => .bildUndTon
+    | .abgesonderteVernehmung | .minderjaehrigenVernehmung => .schutzVernehmungen
+    | _ => .ursprung)) tag
     (if anderesAngeordnet then .nichtGeregelt
      else match r with
       | .gemeinschaftlichkeit | .fortsetzungOhneAusstehendeBeweise | .eidlicheVernehmung => .ausgeschlossen
@@ -193,24 +203,24 @@ theorem beweis_beispiele :
     vorherigeVernehmungZuSachverstaendigem = .ausgeschlossen ∧ ohneSachverstaendigen .ja = .besteht ∧
     ohneSachverstaendigen .nein = .ausgeschlossen ∧ vorbringenAusserhalbZuBeruecksichtigen = .besteht := by decide
 
-theorem zwangsmittel_beispiele :
+theorem zwangsmittel_ausstrg_beispiele :
     zwangsmittel ⟨2026, 3, 1⟩ true true false .ja .nein = some .besteht ∧ zwangsmittel ⟨2026, 3, 1⟩ false true false .ja .nein = some .ausgeschlossen ∧
     zwangsmittel ⟨2026, 3, 1⟩ true false false .ja .nein = some .ausgeschlossen ∧ zwangsmittel ⟨2026, 3, 1⟩ true true true .ja .nein = some .ausgeschlossen ∧
     zwangsmittel ⟨2026, 3, 1⟩ true true false .nein .nein = some .ausgeschlossen ∧ zwangsmittel ⟨2026, 3, 1⟩ true true false .ja .ja = some .ausgeschlossen ∧
-    zwangsmittel ⟨2026, 3, 1⟩ true true false .offen .nein = some .offen ∧ zwangsmittel ⟨2023, 7, 13⟩ true true false .ja .nein = none ∧
+    zwangsmittel ⟨2026, 3, 1⟩ true true false .offen .nein = some .offen ∧
     muendlichesGutachtenVideo ⟨2026, 3, 1⟩ true = some .besteht ∧ muendlichesGutachtenVideo ⟨2026, 3, 1⟩ false = some .nichtGeregelt := by decide
 
-theorem wuerdigung_beispiele :
+theorem wuerdigung_ausstrg_beispiele :
     beweiswuerdigung true false = some .fuerWahr ∧ beweiswuerdigung false true = some .fuerUnwahr ∧
     beweiswuerdigung false false = some .beweislastEntscheidet ∧ beweiswuerdigung true true = none := by decide
 
-theorem absehen_beispiele :
+theorem absehen_ausstrg_beispiele :
     erhebungenEntbehrlich true false true = .besteht ∧ erhebungenEntbehrlich false true true = .besteht ∧
     erhebungenEntbehrlich false false true = .nichtGeregelt ∧ erhebungenEntbehrlich true true false = .nichtGeregelt ∧
     praeklusion false true .ja .ja = .besteht ∧ praeklusion true true .ja .ja = .ausgeschlossen ∧ praeklusion false false .ja .ja = .ausgeschlossen ∧
     praeklusion false true .nein .ja = .ausgeschlossen ∧ praeklusion false true .ja .nein = .ausgeschlossen ∧ praeklusion false true .offen .ja = .offen := by decide
 
-theorem hoehe_beispiele :
+theorem hoehe_ausstrg_beispiele :
     hoeheFestsetzen true .ja .nein = .besteht ∧ hoeheFestsetzen true .nein .ja = .besteht ∧ hoeheFestsetzen true .nein .nein = .ausgeschlossen ∧
     hoeheFestsetzen false .ja .ja = .ausgeschlossen ∧ hoeheFestsetzen true .offen .nein = .offen := by decide
 
@@ -219,9 +229,15 @@ theorem zpoBeweis_beispiele :
     zpoAnwendbar ⟨2026, 3, 1⟩ false .gemeinschaftlichkeit = some .ausgeschlossen ∧
     zpoAnwendbar ⟨2026, 3, 1⟩ false .fortsetzungOhneAusstehendeBeweise = some .ausgeschlossen ∧
     zpoAnwendbar ⟨2026, 3, 1⟩ false .eidlicheVernehmung = some .ausgeschlossen ∧ zpoAnwendbar ⟨2026, 3, 1⟩ true .videoUebertragung = some .nichtGeregelt ∧
-    zpoAnwendbar ⟨2009, 5, 31⟩ false .videoUebertragung = none := by decide
+    zpoAnwendbar ⟨2009, 3, 31⟩ false .videoUebertragung = none ∧ zpoAnwendbar ⟨2009, 4, 1⟩ false .videoUebertragung = some .besteht ∧
+    zpoAnwendbar ⟨2009, 5, 31⟩ false .abgesonderteVernehmung = none ∧ zpoAnwendbar ⟨2009, 6, 1⟩ false .abgesonderteVernehmung = some .besteht ∧
+    zpoAnwendbar ⟨2009, 5, 31⟩ false .minderjaehrigenVernehmung = none ∧ zpoAnwendbar ⟨2005, 1, 1⟩ false .einzelneBeweismittel = some .besteht ∧
+    zpoAnwendbar ⟨2005, 1, 1⟩ false .gemeinschaftlichkeit = some .ausgeschlossen ∧ zpoAnwendbar ⟨2004, 12, 31⟩ false .einzelneBeweismittel = none := by decide
 
 theorem fassung31_grenzen :
-    muendlichesGutachtenVideo ⟨2023, 7, 13⟩ true = none ∧ muendlichesGutachtenVideo ⟨2023, 7, 14⟩ true = some .besteht := by decide
+    muendlichesGutachtenVideo ⟨2023, 7, 13⟩ true = none ∧ muendlichesGutachtenVideo ⟨2023, 7, 14⟩ true = some .besteht ∧
+    parteienVernehmungVideo ⟨2023, 7, 13⟩ true true = none ∧ parteienVernehmungVideo ⟨2023, 7, 14⟩ true true = some .besteht ∧
+    parteienVernehmungVideo ⟨2026, 3, 1⟩ true false = some .ausgeschlossen ∧ parteienVernehmungVideo ⟨2026, 3, 1⟩ false true = some .nichtGeregelt ∧
+    zwangsmittel ⟨2005, 1, 1⟩ true true false .ja .nein = some .besteht ∧ zwangsmittel ⟨2004, 12, 31⟩ true true false .ja .nein = none := by decide
 
 end AustrianLawLean.AussStrG.Beweis

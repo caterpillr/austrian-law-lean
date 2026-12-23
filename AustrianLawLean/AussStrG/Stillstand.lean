@@ -141,7 +141,8 @@ inductive Unterbrechungsfall where
   | gerichtsstillstand
   deriving DecidableEq, Repr
 
-/-- **§ 25 Abs 1** (in heutiger Fassung ab 1. August 2010, für Stillstandsgründe nach dem 31. Dezember 2004, § 203 Abs 5): Tritt die Unterbrechung ein?
+/-- **§ 25 Abs 1** (für Stillstandsgründe nach dem 31. Dezember 2004, § 203 Abs 5; Z 4 im heutigen Wortlaut ab 1. August 2010, die übrigen Ziffern seit 2005
+    wortgleich): Tritt die Unterbrechung ein?
     * @key 20003047/p25/abs1/satz1
     * @key 20003047/p25/abs1/z1
     * @key 20003047/p25/abs1/z2
@@ -149,7 +150,7 @@ inductive Unterbrechungsfall where
     * @key 20003047/p25/abs1/z4
     * @key 20003047/p25/abs1/z5 -/
 def unterbrechungVonSelbst (ereignisTag : Datum) (f : Unterbrechungsfall) : Option Ausgang :=
-  Geltung.nurGeltend 25 ereignisTag
+  Geltung.nurAb (match f with | .insolvenz _ => Geltung.fassungAb 25 1 | _ => Geltung.inkrafttreten) ereignisTag
     (match f with
      | .parteiStirbtOderVerliertFaehigkeit unvertreten => if unvertreten then .besteht else .ausgeschlossen
      | .gesetzlicherVertreterFaellt selbst bevollmaechtigt => if !selbst && !bevollmaechtigt then .besteht else .ausgeschlossen
@@ -158,11 +159,12 @@ def unterbrechungVonSelbst (ereignisTag : Datum) (f : Unterbrechungsfall) : Opti
      | .gerichtsstillstand => .besteht)
 
 /-- **§ 25 Abs 2 Z 1:** Unterbrechung wegen einer Vorfrage: alle drei Voraussetzungen (RS0132126: kumulativ): anderes Verfahren anhängig oder von Amts wegen einzuleiten,
-    erheblicher Aufwand beim Selbstlösen, keine unzumutbare Verzögerung (Wertungen). „kann“: `besteht` heißt, das Gericht darf.
+    erheblicher Aufwand beim Selbstlösen, keine unzumutbare Verzögerung (Wertungen). „kann“: `besteht` heißt, das Gericht darf. Zum Normprüfungsverfahren vor dem
+    VfGH sagt die Funktion nichts: RS0116275 (AußStrG 1854) wendet § 190 ZPO analog an, was hier nicht modelliert ist; ein `ausgeschlossen` ist für diesen Fall keine Aussage.
     * @key 20003047/p25/abs2/satz1
     * @key 20003047/p25/abs2/z1 -/
 def unterbrechungWegenVorfrage (ereignisTag : Datum) (anderesVerfahrenAnhaengigOderEinzuleiten erheblicherAufwand unzumutbareVerzoegerung : Wertung) : Option Ausgang :=
-  Geltung.nurGeltend 25 ereignisTag
+  Geltung.nurGeltend 25 2 ereignisTag
     (match Wertung.und (Wertung.und anderesVerfahrenAnhaengigOderEinzuleiten erheblicherAufwand) (Wertung.nicht unzumutbareVerzoegerung) with
      | .ja => .besteht
      | .nein => .ausgeschlossen
@@ -171,12 +173,12 @@ def unterbrechungWegenVorfrage (ereignisTag : Datum) (anderesVerfahrenAnhaengigO
 /-- **§ 25 Abs 2 Z 2:** Verdacht einer Straftat mit voraussichtlich maßgeblichem Einfluss.
     * @key 20003047/p25/abs2/z2 -/
 def unterbrechungWegenStrafverdacht (ereignisTag : Datum) (verdacht massgeblicherEinfluss : Wertung) : Option Ausgang :=
-  Geltung.nurGeltend 25 ereignisTag (Ausgang.ausWertung (Wertung.und verdacht massgeblicherEinfluss))
+  Geltung.nurGeltend 25 2 ereignisTag (Ausgang.ausWertung (Wertung.und verdacht massgeblicherEinfluss))
 
 /-- **§ 25 Abs 2 Z 3:** Verhinderung infolge Krieges und Besorgnis erheblicher Nachteile.
     * @key 20003047/p25/abs2/z3 -/
 def unterbrechungWegenVerhinderung (ereignisTag : Datum) (verhindert erheblicheNachteileBesorgt : Wertung) : Option Ausgang :=
-  Geltung.nurGeltend 25 ereignisTag (Ausgang.ausWertung (Wertung.und verhindert erheblicheNachteileBesorgt))
+  Geltung.nurGeltend 25 2 ereignisTag (Ausgang.ausWertung (Wertung.und verhindert erheblicheNachteileBesorgt))
 
 /-- Art der Verfahrenshandlung während der Unterbrechung (§ 26 Abs 1). -/
 inductive Handlung26 where
@@ -211,7 +213,7 @@ def wirkungGegenueberAnderen (unterbrochen handlungDringendOderZulaessig : Bool)
 
 /-- **§ 26 Abs 3 Satz 1 und 2:** Ist das unterbrochene Verfahren fortzusetzen? Auf Antrag, wenn die Gründe weggefallen sind; in amtswegig einleitbaren Verfahren auch von
     Amts wegen, wenn sonst schutzwürdige Belange gefährdet werden könnten (Wertung). Ob allein der Wegfall im anderen Fall zur amtswegigen Fortsetzung verpflichtet,
-    sagt die Rechtsprechung widersprüchlich (`Spannungen`): dann `offen`.
+    sagt Abs 3 nicht (Satz 1 nennt den Antrag, Satz 2 die Gefährdung): dann `offen`. RS0128680 betrifft die unzumutbare Verzögerung, nicht den bloßen Wegfall.
     * @key 20003047/p26/abs3/satz1
     * @key 20003047/p26/abs3/satz2 -/
 def fortsetzen (antragEinerPartei gruendeWeggefallen vonAmtsWegenEinleitbar : Bool) (belangeGefaehrdet : Wertung) : Ausgang :=
@@ -258,16 +260,18 @@ inductive Fortsetzungsweise where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- **§ 27 Abs 1:** Fortsetzung nach den Fällen des § 25 Abs 1.
+/-- **§ 27 Abs 1:** Fortsetzung nach den Fällen des § 25 Abs 1. Wo das Verfahren nach § 25 Abs 1 nicht unterbrochen ist (vertretene Partei, keine gebotene Vertretung),
+    regelt § 27 nichts.
     * @key 20003047/p27/abs1/satz1
     * @key 20003047/p27/abs1/satz2
     * @key 20003047/p27/abs1/satz3 -/
 def fortsetzungsweise (f : Unterbrechungsfall) (neuerVertreterBekannt : Bool) (fristEnde : Option Tag) (heute : Tag) : Fortsetzungsweise :=
   match f with
-  | .parteiStirbtOderVerliertFaehigkeit _ => .mitBestelltemVertreter
-  | .gesetzlicherVertreterFaellt _ _ => .mitBestelltemVertreter
-  | .anwaltOderNotarFaellt _ =>
-    if neuerVertreterBekannt then .mitBestelltemVertreter
+  | .parteiStirbtOderVerliertFaehigkeit unvertreten => if unvertreten then .mitBestelltemVertreter else .nichtGeregelt
+  | .gesetzlicherVertreterFaellt selbst bevollmaechtigt => if !selbst && !bevollmaechtigt then .mitBestelltemVertreter else .nichtGeregelt
+  | .anwaltOderNotarFaellt geboten =>
+    if !geboten then .nichtGeregelt
+    else if neuerVertreterBekannt then .mitBestelltemVertreter
     else match fristEnde with
       | none => .aufforderungNeuerVertreter
       | some e => if heute ≤ e then .fristLaeuftNoch else .fortsetzungOhneVertreter
@@ -278,19 +282,29 @@ def fortsetzungsweise (f : Unterbrechungsfall) (neuerVertreterBekannt : Bool) (f
 def einleitungAnzuregen (wegenVorfrageUnterbrochen vorfrageVonAmtsWegenEinzuleiten : Bool) : Ausgang :=
   if wegenVorfrageUnterbrochen && vorfrageVonAmtsWegenEinzuleiten then .besteht else .nichtGeregelt
 
-/-- **§ 28 Abs 1:** Ruhen durch Vereinbarung: mindestens zwei Parteien, alle vereinbaren ausdrücklich und alle zeigen an; wirksam mit der letzten Anzeige.
-    * @key 20003047/p28/abs1 -/
-def ruhenDurchVereinbarung (ereignisTag : Datum) (parteien : Nat) (alleVereinbarenAusdruecklich : Bool) (letzteAnzeigeAm : Option Tag) (heute : Tag) : Option Ausgang :=
-  Geltung.nurGeltend 28 ereignisTag
+/-- **§ 28 Abs 1 und 5:** Ruhen durch Vereinbarung: mindestens zwei Parteien, alle vereinbaren ausdrücklich und alle zeigen an; wirksam mit der letzten Anzeige. Wurde das
+    Verfahren schon einmal von Amts wegen fortgesetzt, braucht jede neuerliche Vereinbarung die Genehmigung des Gerichts (Abs 5); ob das der Fall war oder die
+    Genehmigung vorliegt, ist eine Wertung (offen, wenn unbekannt).
+    * @key 20003047/p28/abs1
+    * @key 20003047/p28/abs5 -/
+def ruhenDurchVereinbarung (ereignisTag : Datum) (parteien : Nat) (alleVereinbarenAusdruecklich : Bool) (letzteAnzeigeAm : Option Tag) (heute : Tag)
+    (bereitsVonAmtsWegenFortgesetzt genehmigtVomGericht : Wertung) : Option Ausgang :=
+  Geltung.nurGeltend 28 1 ereignisTag
     (if parteien < 2 then .ausgeschlossen
      else match letzteAnzeigeAm with
-      | some a => if alleVereinbarenAusdruecklich && a ≤ heute then .besteht else .ausgeschlossen
+      | some a =>
+        if alleVereinbarenAusdruecklich && a ≤ heute then
+          match Wertung.oder (Wertung.nicht bereitsVonAmtsWegenFortgesetzt) genehmigtVomGericht with
+          | .ja => .besteht
+          | .nein => .ausgeschlossen
+          | .offen => .offen
+        else .ausgeschlossen
       | none => .ausgeschlossen)
 
 /-- **§ 28 Abs 2:** Ruhen durch Ausbleiben oder Weigerung in einem reinen Antragsverfahren mit mindestens zwei Parteien, alle mit Hinweis auf die Folge geladen.
     * @key 20003047/p28/abs2 -/
 def ruhenDurchAusbleiben28 (ereignisTag : Datum) (parteien : Nat) (nurAufAntrag alleMitHinweisGeladen keineErschienenOderVerhandlungVerweigert : Bool) : Option Ausgang :=
-  Geltung.nurGeltend 28 ereignisTag
+  Geltung.nurGeltend 28 2 ereignisTag
     (if parteien < 2 || !nurAufAntrag || !alleMitHinweisGeladen then .ausgeschlossen
      else if keineErschienenOderVerhandlungVerweigert then .besteht else .ausgeschlossen)
 
@@ -356,7 +370,7 @@ def handlungWaehrendInnehalten (dringend : Bool) : Ausgang :=
     * @key 20003047/p29/abs3 -/
 def fortsetzungVorAblauf (voraussetzungenWeggefallen : Wertung) : Ausgang := Ausgang.ausWertung voraussetzungenWeggefallen
 
-theorem unterbrechung_beispiele :
+theorem unterbrechung_ausstrg_beispiele :
     unterbrechungVonSelbst ⟨2026, 3, 1⟩ (.parteiStirbtOderVerliertFaehigkeit true) = some .besteht ∧
     unterbrechungVonSelbst ⟨2026, 3, 1⟩ (.parteiStirbtOderVerliertFaehigkeit false) = some .ausgeschlossen ∧
     unterbrechungVonSelbst ⟨2026, 3, 1⟩ (.gesetzlicherVertreterFaellt false false) = some .besteht ∧
@@ -365,9 +379,10 @@ theorem unterbrechung_beispiele :
     unterbrechungVonSelbst ⟨2026, 3, 1⟩ (.anwaltOderNotarFaellt true) = some .besteht ∧
     unterbrechungVonSelbst ⟨2026, 3, 1⟩ (.anwaltOderNotarFaellt false) = some .ausgeschlossen ∧
     unterbrechungVonSelbst ⟨2026, 3, 1⟩ (.insolvenz true) = some .besteht ∧ unterbrechungVonSelbst ⟨2026, 3, 1⟩ (.insolvenz false) = some .ausgeschlossen ∧
-    unterbrechungVonSelbst ⟨2026, 3, 1⟩ .gerichtsstillstand = some .besteht ∧ unterbrechungVonSelbst ⟨2010, 7, 31⟩ .gerichtsstillstand = none := by decide
+    unterbrechungVonSelbst ⟨2026, 3, 1⟩ .gerichtsstillstand = some .besteht ∧ unterbrechungVonSelbst ⟨2005, 1, 1⟩ .gerichtsstillstand = some .besteht ∧ unterbrechungVonSelbst ⟨2004, 12, 31⟩ .gerichtsstillstand = none ∧
+    unterbrechungVonSelbst ⟨2010, 7, 31⟩ (.insolvenz true) = none ∧ unterbrechungVonSelbst ⟨2010, 8, 1⟩ (.insolvenz true) = some .besteht := by decide
 
-theorem vorfrage_beispiele :
+theorem vorfrage_ausstrg_beispiele :
     unterbrechungWegenVorfrage ⟨2026, 3, 1⟩ .ja .ja .nein = some .besteht ∧ unterbrechungWegenVorfrage ⟨2026, 3, 1⟩ .nein .ja .nein = some .ausgeschlossen ∧
     unterbrechungWegenVorfrage ⟨2026, 3, 1⟩ .ja .nein .nein = some .ausgeschlossen ∧ unterbrechungWegenVorfrage ⟨2026, 3, 1⟩ .ja .ja .ja = some .ausgeschlossen ∧
     unterbrechungWegenVorfrage ⟨2026, 3, 1⟩ .ja .offen .nein = some .offen ∧
@@ -399,20 +414,31 @@ theorem fortsetzungsweise_beispiele :
     fortsetzungsweise (.anwaltOderNotarFaellt true) true none 1 = .mitBestelltemVertreter ∧
     fortsetzungsweise (.anwaltOderNotarFaellt true) false (some 10) 10 = .fristLaeuftNoch ∧
     fortsetzungsweise (.anwaltOderNotarFaellt true) false (some 10) 11 = .fortsetzungOhneVertreter ∧
+    fortsetzungsweise (.anwaltOderNotarFaellt false) false none 1 = .nichtGeregelt ∧
+    fortsetzungsweise (.parteiStirbtOderVerliertFaehigkeit false) false none 1 = .nichtGeregelt ∧
+    fortsetzungsweise (.gesetzlicherVertreterFaellt true false) false none 1 = .nichtGeregelt ∧
+    fortsetzungsweise (.gesetzlicherVertreterFaellt false true) false none 1 = .nichtGeregelt ∧
     fortsetzungsweise .gerichtsstillstand false none 1 = .nichtGeregelt ∧ fortsetzungsweise (.insolvenz true) false none 1 = .nichtGeregelt ∧
     einleitungAnzuregen true true = .besteht ∧ einleitungAnzuregen true false = .nichtGeregelt ∧ einleitungAnzuregen false true = .nichtGeregelt := by decide
 
-theorem ruhen_beispiele :
-    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 2 true (some 10) 10 = some .besteht ∧
-    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 2 true (some 11) 10 = some .ausgeschlossen ∧
-    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 1 true (some 10) 10 = some .ausgeschlossen ∧
-    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 2 false (some 10) 10 = some .ausgeschlossen ∧
-    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 2 true none 10 = some .ausgeschlossen ∧
+theorem ruhen_ausstrg_beispiele :
+    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 2 true (some 10) 10 .nein .nein = some .besteht ∧
+    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 2 true (some 11) 10 .nein .nein = some .ausgeschlossen ∧
+    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 1 true (some 10) 10 .nein .nein = some .ausgeschlossen ∧
+    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 2 false (some 10) 10 .nein .nein = some .ausgeschlossen ∧
+    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 2 true none 10 .nein .nein = some .ausgeschlossen ∧
     ruhenDurchAusbleiben28 ⟨2026, 3, 1⟩ 2 true true true = some .besteht ∧
     ruhenDurchAusbleiben28 ⟨2026, 3, 1⟩ 1 true true true = some .ausgeschlossen ∧
     ruhenDurchAusbleiben28 ⟨2026, 3, 1⟩ 2 false true true = some .ausgeschlossen ∧
     ruhenDurchAusbleiben28 ⟨2026, 3, 1⟩ 2 true false true = some .ausgeschlossen ∧
     ruhenDurchAusbleiben28 ⟨2026, 3, 1⟩ 2 true true false = some .ausgeschlossen := by decide
+
+theorem ruhen_nach_amtswegiger_fortsetzung :
+    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 2 true (some 10) 10 .ja .nein = some .ausgeschlossen ∧
+    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 2 true (some 10) 10 .ja .ja = some .besteht ∧
+    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 2 true (some 10) 10 .ja .offen = some .offen ∧
+    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 2 true (some 10) 10 .offen .nein = some .offen ∧
+    ruhenDurchVereinbarung ⟨2026, 3, 1⟩ 2 true (some 10) 10 .nein .nein = some .besteht := by decide
 
 theorem notfrist_laeuft_im_ruhen :
     fristLaeuftWaehrendRuhen28 true true = .besteht ∧ fristLaeuftWaehrendRuhen28 true false = .ausgeschlossen := by decide
@@ -440,11 +466,11 @@ theorem innehaltenZulaessig_beispiele :
     innehaltenZulaessig .ja .nein = .besteht ∧ innehaltenZulaessig .ja .ja = .ausgeschlossen ∧ innehaltenZulaessig .nein .nein = .ausgeschlossen ∧
     innehaltenZulaessig .offen .nein = .offen := by decide
 
-/-- § 25 gilt in der gelesenen Fassung erst ab 1. August 2010. -/
+/-- § 25 Abs 2 ist seit 2005 wortgleich. -/
 theorem fassung25_grenzen :
-    unterbrechungWegenVorfrage ⟨2010, 7, 31⟩ .ja .ja .nein = none ∧ unterbrechungWegenVorfrage ⟨2010, 8, 1⟩ .ja .ja .nein = some .besteht ∧
-    unterbrechungWegenStrafverdacht ⟨2010, 7, 31⟩ .ja .ja = none ∧ unterbrechungWegenStrafverdacht ⟨2010, 8, 1⟩ .ja .ja = some .besteht ∧
-    unterbrechungWegenVerhinderung ⟨2010, 7, 31⟩ .ja .ja = none ∧ unterbrechungWegenVerhinderung ⟨2010, 8, 1⟩ .ja .ja = some .besteht := by decide
+    unterbrechungWegenVorfrage ⟨2004, 12, 31⟩ .ja .ja .nein = none ∧ unterbrechungWegenVorfrage ⟨2005, 1, 1⟩ .ja .ja .nein = some .besteht ∧
+    unterbrechungWegenStrafverdacht ⟨2004, 12, 31⟩ .ja .ja = none ∧ unterbrechungWegenStrafverdacht ⟨2005, 1, 1⟩ .ja .ja = some .besteht ∧
+    unterbrechungWegenVerhinderung ⟨2004, 12, 31⟩ .ja .ja = none ∧ unterbrechungWegenVerhinderung ⟨2005, 1, 1⟩ .ja .ja = some .besteht := by decide
 
 /-- Anzeige 3. Jänner 2026: rechnerisches Ende am Karfreitag, verschoben auf den 7. April. An diesem Tag noch `offen`, ab dem 8. April zulässig. -/
 theorem fortsetzungNachRuhen_am_verschobenen_ende :

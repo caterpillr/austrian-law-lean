@@ -51,15 +51,14 @@ Fristregeln der ZPO im Außerstreitverfahren des UbG und des HeimAufG im Einzeln
   in diesen Zeiten gibt es nach § 23 Abs 1 AußStrG nicht (§ 222 ZPO ist ausgenommen), das Modell hemmt nichts.
 * Die Verschiebung wird auch auf Fristen des Gerichts („binnen vier Tagen“) angewendet; der Wortlaut des § 126 ZPO spricht von „gesetzlichen und
   richterlichen Fristen“. Ohne Verschiebung ist der rechnerische Endtag das Ende (`rohEnde`); `fristende_nie_frueher` zeigt, dass die Verschiebung nie kürzt.
-* Welche Tage Feiertage sind, liefert der Kalender (Beispielkalender für 2026 und 2027, aus dem Beispielkalender des AVG gebildet, nicht aus dem
-  Feiertagsruhegesetz geprüft).
+* Die Feiertage liefert `Grundlagen.Fristende.argKalender` (§ 7 Abs 2 ARG) für jedes Jahr.
 * „Werktag“ in § 10 Abs 3 UbG: Der Wortlaut sagt, dass der Samstag nicht als Werktag gilt. Das Modell nimmt Montag bis Freitag ohne gesetzliche Feiertage
-  (`kalenderWerktag`); Karfreitag gilt als Werktag, denn er ist kein gesetzlicher Feiertag.
+  (`keinWerktag`); Karfreitag gilt als Werktag, denn er ist kein gesetzlicher Feiertag.
 
 ## Nicht modelliert
 
-* Stunden und Uhrzeiten, Postlauf (die Übergabe an einen Zustelldienst), Wiedereinsetzung, Verlängerung richterlicher Fristen, gesetzliche Feiertage außerhalb der Jahre 2026
-  und 2027 (der Karfreitag wird für jedes Jahr berechnet).
+* Stunden und Uhrzeiten, Postlauf (die Übergabe an einen Zustelldienst), Wiedereinsetzung, Verlängerung richterlicher Fristen. Die Feiertage kommen für jedes Jahr aus
+  dem ARG; frühere Änderungen des Feiertagskatalogs sind nicht berücksichtigt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -70,33 +69,31 @@ namespace AustrianLawLean.UbG.Fristen
 
 open AustrianLawLean.AVG.Fristen
 
-/-- Kalender für „Werktag“ im Sinn des § 10 Abs 3 UbG: Montag bis Freitag ohne gesetzliche Feiertage. Der Karfreitag und der 24. Dezember sind
-    keine gesetzlichen Feiertage und bleiben Werktage. -/
-def kalenderWerktag : Kalender where
-  freieTage := kalender2026.freieTage.filter fun t => !kalender2026.keineFeiertage.contains t
-  keineFeiertage := []
+/-- Ist der Tag kein „Werktag“ im Sinn des § 10 Abs 3 UbG? Samstag, Sonntag oder gesetzlicher Feiertag (§ 7 Abs 2 ARG, jedes Jahr). Der Karfreitag und der 24. Dezember
+    sind keine gesetzlichen Feiertage und bleiben Werktage. -/
+def keinWerktag (t : Tag) : Bool := decide (5 ≤ wtNr t) || ARG.Feiertage.istFeiertag (Grundlagen.Datum.ofTag t)
 
 /-- § 125 Abs 1 ZPO: Der rechnerische Endtag einer nach `n` Tagen bestimmten Frist, wenn das Ereignis am Tag `ereignis` liegt (der Ereignistag zählt nicht
     mit): `ereignis + n`. Ohne Verschiebung nach § 126 Abs 2 ZPO. -/
 def rohEnde (ereignis : Tag) (n : Nat) : Tag := ereignis + n
 
-/-- Das Ende einer nach `n` Tagen bestimmten Frist: die Fristberechnung des § 23 AußStrG (`AussStrG.Fristen.tagesfrist23`), im Beispielkalender 2026/2027. -/
+/-- Das Ende einer nach `n` Tagen bestimmten Frist: die Fristberechnung des § 23 AußStrG (`AussStrG.Fristen.tagesfrist23`) mit den Feiertagen jedes Jahres (`Grundlagen.Fristende.argKalender`). -/
 def fristendeTage (ereignis : Tag) (n : Nat) : Tag :=
-  AussStrG.Fristen.tagesfrist23 Grundlagen.Fristende.kalender2026 ereignis n
+  AussStrG.Fristen.tagesfrist23 (Grundlagen.Fristende.argKalender) ereignis n
 
 /-- Das Ende einer nach `n` Wochen bestimmten Frist (`AussStrG.Fristen.wochenfrist23`): derselbe Wochentag `n` Wochen später, bei einem freien Tag der nächste andere Tag. -/
 def fristendeWochen (beginn : Tag) (n : Nat) : Tag :=
-  AussStrG.Fristen.wochenfrist23 Grundlagen.Fristende.kalender2026 beginn n
+  AussStrG.Fristen.wochenfrist23 (Grundlagen.Fristende.argKalender) beginn n
 
 /-- Das Ende einer nach `n` Monaten bestimmten Frist (`AussStrG.Fristen.monatsfrist23`): derselbe Tag im Zielmonat (fehlt er, der letzte Tag des Monats),
     bei einem freien Tag der nächste andere Tag. -/
 def fristendeMonate (beginn : Datum) (n : Nat) : Tag :=
-  AussStrG.Fristen.monatsfrist23 Grundlagen.Fristende.kalender2026 beginn n
+  AussStrG.Fristen.monatsfrist23 (Grundlagen.Fristende.argKalender) beginn n
 
 /-- Der nächste Werktag (Montag bis Freitag, ohne gesetzliche Feiertage) nach dem Tag `t`: Hilfsrechnung für „den auf das Verlangen folgenden Werktag“
     (§ 10 Abs 3 UbG) und für Eingänge nach Ende der Amtsstunden (siehe `UbG.Kontrolle`). -/
 def naechsterWerktag (t : Tag) : Tag :=
-  verschiebe kalenderWerktag maxVerschiebung (t + 1)
+  Grundlagen.Fristende.verschiebeP keinWerktag maxVerschiebung (t + 1)
 
 /-- Das Verschieben macht keine Frist kürzer: das Fristende liegt nie vor dem rechnerischen Endtag (Nichtverkürzung durch § 126 Abs 2 ZPO). -/
 theorem fristende_nie_frueher (ereignis n : Nat) : rohEnde ereignis n ≤ fristendeTage ereignis n :=
@@ -110,8 +107,9 @@ theorem fristende_tage_mono (ereignis : Nat) {m n : Nat} (h : m ≤ n) :
 
 /-- Der nächste Werktag liegt nach dem Ausgangstag. -/
 theorem naechsterWerktag_gt (t : Nat) : t < naechsterWerktag t :=
-  Nat.lt_of_lt_of_le (Nat.lt_succ_self t) (verschiebe_nie_frueher kalenderWerktag maxVerschiebung (t + 1))
+  Nat.lt_of_lt_of_le (Nat.lt_succ_self t) (Grundlagen.Fristende.verschiebeP_nie_frueher keinWerktag maxVerschiebung (t + 1))
 
+set_option maxRecDepth 8000 in
 /-- Beispiele (Kalender 2026 und 2027): 1. 1. 2027 ist ein Freitag und Feiertag. Ereignis Dienstag 12. Jänner 2027, vier Tage: Samstag 16. Jänner, also
     Montag 18. Jänner (Montag 11. Jänner: Freitag 15. Jänner). Ereignis Donnerstag 14. Jänner, 14 Tage: Donnerstag 28. Jänner. Der nächste Werktag nach Freitag 1. Jänner 2027 ist Montag 4. Jänner,
     nach Mittwoch 6. Jänner (Heilige Drei Könige) Donnerstag 7. Jänner. Der 24. Dezember 2026 (Donnerstag) ist kein Feiertag nach der ZPO. -/
@@ -124,6 +122,13 @@ theorem fristende_beispiele :
     naechsterWerktag (tagNr 2027 1 5) = tagNr 2027 1 7 ∧
     fristendeTage (tagNr 2026 12 21) 3 = tagNr 2026 12 24 := by
   decide
+
+set_option maxRecDepth 8000 in
+/-- Auch außerhalb 2026 und 2027: 31. März 2028 plus 14 Tage ist Karfreitag, der 14. April; der 17. April ist Ostermontag, also endet die Frist am 18. April. Der
+    nächste Werktag nach Freitag, 14. April 2028 ist Dienstag, 18. April. Ein gewöhnlicher Freitag (8. Jänner 2027) ist ein Werktag. -/
+theorem fristende_2028 :
+    fristendeTage (tagNr 2028 3 31) 14 = tagNr 2028 4 18 ∧ naechsterWerktag (tagNr 2028 4 14) = tagNr 2028 4 18 ∧
+    naechsterWerktag (tagNr 2027 1 7) = tagNr 2027 1 8 := by decide
 
 /-- Wochenfrist: Freitag 1. Jänner 2027 plus eine Woche ist Freitag 8. Jänner. -/
 theorem fristende_wochen_beispiel : fristendeWochen (tagNr 2027 1 1) 1 = tagNr 2027 1 8 := by decide

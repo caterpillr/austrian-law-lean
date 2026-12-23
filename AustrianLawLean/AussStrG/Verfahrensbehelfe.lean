@@ -36,6 +36,7 @@ Abgefragt am 23. Dezember 2026, Justiz und VfGH, mit Text, je Paragraf die erste
 * § 22, OGH **RS0079198** (`ECLI:AT:OGH0002:1995:RS0079198`, 4Ob553/95; 9Ob237/98p; 7Ob48/03i; 2025-04-29): »Einem Dritten kann Einsichtnahme und Abschriftnahme von Prozessakten gestattet werden, wenn er ein rechtliches Interesse glaubhaft macht, wobei ein allgemeines öffentliches Interesse an Information sowie ein reines Informationsbedürfnis des Einsichtbegehrenden selbst nicht ausreicht.« Einordnung: nicht modelliert: rechtliches Interesse an der Akteneinsicht.
 * § 22, OGH **RS0121603** (`ECLI:AT:OGH0002:2006:RS0121603`, 9Ob136/06z; 6Ob229/07f; 10Ob110/07k; 2026-01-27): »Verhängt das Rekursgericht im Außerstreitverfahren eine Ordnungsstrafe, so ist dagegen der Rekurs an den Obersten Gerichtshof, unabhängig von der Höhe der Ordnungsstrafe oder vom Vorliegen einer erheblichen Rechtsfrage, zulässig. Es besteht keine absolute Anwaltspflicht.« Einordnung: nicht modelliert: Rekurs gegen Ordnungsstrafe.
 * § 22, OGH **RS0124331** (`ECLI:AT:OGH0002:2008:RS0124331`, 3Ob228/08p; 3Ob19/11g (3Ob37/11d); 10Ob74/11x; 2025-12-18): »Der Verweis auf die Bestimmungen der ZPO in § 22 AußStrG erfasst in Ansehung der für Beleidigungen in Schriftsätzen verhängten Strafen auch § 528 Abs 2 Z 2 ZPO.« Einordnung: nicht modelliert: Rechtsmittel gegen Strafen.
+* § 21, OGH 5 Ob 185/15i (`ECLI:AT:OGH0002:2015:0050OB00185.15I.0925.000`): Wo das AußStrG nicht auf die ZPO verweist, ist ein Rückgriff auf sie auch im Weg der Analogie ausgeschlossen. Einordnung: im Modell berücksichtigt in `AustrianLawLean.AussStrG.Verfahrensbehelfe.wiedereinsetzung`.
 * § 24, OGH **RS0006023** (`ECLI:AT:OGH0002:1951:RS0006023`, 1Ob805/51; 3Ob150/59; 1Ob495/50; 2025-05-28): »Auch im Außerstreitverfahren haben Zustellungen, wenn eine Partei eine Bevollmächtigten bestellt hat, an diesen zu erfolgen. Eine daneben auch an die Partei selbst erfolgte Zustellung ist für den Lauf der Rechtsmittelfrist bedeutungslos.« Einordnung: im Modell berücksichtigt in `AustrianLawLean.AussStrG.Verfahrensbehelfe.zustellungsempfaenger`.
 * § 24, OGH **RS0102501** (`ECLI:AT:OGH0002:1996:RS0102501`, 7Ob645/95; 6Ob286/05k; 10Ob5/13b; 2025-05-28): »§ 93 ZPO gilt auch für das Außerstreitverfahren.« Einordnung: nicht anders modelliert: § 93 ZPO wie im Zivilprozess.
 
@@ -46,6 +47,7 @@ Abgefragt am 23. Dezember 2026, Justiz und VfGH, mit Text, je Paragraf die erste
 ## Annahmen
 
 * Ob ein Rechtsmittel oder neuer Antrag den Nachteil abwendet, ist Eingabe.
+* Die Analogie zur ZPO ist mit OGH 5 Ob 185/15i (wohnrechtliche Außerstreitsache) ausgeschlossen; die Entscheidung RS0116275 zu § 190 ZPO und dem VfGH-Verfahren ist zum AußStrG 1854 ergangen.
 
 ## Nicht modelliert
 
@@ -68,16 +70,16 @@ open AustrianLawLean.ZPO.VersaeumungWiedereinsetzung (Wiedereinsetzungsantrag wi
 open AustrianLawLean.ZPO.ZustellungZivilprozess (Vollmachtsstand Empfaenger zustellungAnNachRechtsprechung)
 
 /-- **§ 21:** Kann die Wiedereinsetzung nach der ZPO (ohne § 154) bewilligt werden? Nur wenn der Rechtsnachteil nicht durch ein Rechtsmittel oder einen neuen Antrag
-    abwendbar ist; sonst sagt § 21 nichts. Dann die ZPO (`ZPO.VersaeumungWiedereinsetzung.wiedereinsetzungPflicht`).
+    abwendbar ist; sonst `ausgeschlossen`: Ohne Verweis des AußStrG gilt die ZPO nicht, auch nicht im Weg der Analogie (OGH 5 Ob 185/15i). Sonst die ZPO (`ZPO.VersaeumungWiedereinsetzung.wiedereinsetzungPflicht`).
     * @key 20003047/p21/t1 -/
 def wiedereinsetzung (durchRechtsmittelOderNeuenAntragAbwendbar : Bool) (a : Wiedereinsetzungsantrag) : Ausgang :=
-  if durchRechtsmittelOderNeuenAntragAbwendbar then .nichtGeregelt else wiedereinsetzungPflicht a
+  if durchRechtsmittelOderNeuenAntragAbwendbar then .ausgeschlossen else wiedereinsetzungPflicht a
 
 /-- **§ 21 mit § 148 ZPO:** Ist der Antrag rechtzeitig (14 Tage ab Wegfall des Hindernisses)? Nur im Anwendungsfall des § 21.
     * @key 20003047/p21/t1 -/
 def wiedereinsetzungRechtzeitig (durchRechtsmittelOderNeuenAntragAbwendbar : Bool) (k : Fristkalender) (wegfall : Tag)
     (gesetzBestimmtAndereFrist : Bool) (e : Einlangen) : Ausgang :=
-  if durchRechtsmittelOderNeuenAntragAbwendbar then .nichtGeregelt else antragRechtzeitig k wegfall gesetzBestimmtAndereFrist e
+  if durchRechtsmittelOderNeuenAntragAbwendbar then .ausgeschlossen else antragRechtzeitig k wegfall gesetzBestimmtAndereFrist e
 
 /-- **§ 24 Abs 1:** Gelten die Zustellvorschriften der ZPO und das Zustellgesetz? Ja, soweit nichts anderes angeordnet ist.
     * @key 20003047/p24/abs1 -/
@@ -92,7 +94,7 @@ def zustellungDurchBediensteten (zweckmaessig : Wertung) : Ausgang := Ausgang.au
     die Voraussetzungen für wahrscheinlich erachtet.
     * @key 20003047/p24/abs3/satz1 -/
 def oeffentlicheBekanntmachung (datumEntscheidung : Datum) (voraussetzungenWahrscheinlich : Wertung) : Option Ausgang :=
-  Geltung.nurGeltend 24 datumEntscheidung (Ausgang.ausWertung voraussetzungenWahrscheinlich)
+  Geltung.nurGeltend 24 3 datumEntscheidung (Ausgang.ausWertung voraussetzungenWahrscheinlich)
 
 /-- Die Bekanntmachungsart. -/
 inductive Bekanntmachung where
@@ -114,20 +116,20 @@ def bekanntmachen (angeordnet : Bool) : Bekanntmachung → Ausgang
     * @key 20003047/p24/abs1 -/
 def zustellungsempfaenger (v : Vollmachtsstand) (e : Empfaenger) : Ausgang := zustellungAnNachRechtsprechung v e
 
-theorem wiedereinsetzung_nur_ohne_abwendung (a : Wiedereinsetzungsantrag) : wiedereinsetzung true a = .nichtGeregelt := rfl
+theorem wiedereinsetzung_nur_ohne_abwendung (a : Wiedereinsetzungsantrag) : wiedereinsetzung true a = .ausgeschlossen := rfl
 
 theorem wiedereinsetzung_folgt_zpo (a : Wiedereinsetzungsantrag) : wiedereinsetzung false a = wiedereinsetzungPflicht a := rfl
 
 theorem rechtzeitig_folgt_zpo (k : Fristkalender) (w : Tag) (g : Bool) (e : Einlangen) :
-    wiedereinsetzungRechtzeitig false k w g e = antragRechtzeitig k w g e ∧ wiedereinsetzungRechtzeitig true k w g e = .nichtGeregelt := ⟨rfl, rfl⟩
+    wiedereinsetzungRechtzeitig false k w g e = antragRechtzeitig k w g e ∧ wiedereinsetzungRechtzeitig true k w g e = .ausgeschlossen := ⟨rfl, rfl⟩
 
-theorem zustellung_beispiele :
+theorem zustellung_ausstrg_beispiele :
     zustellrechtAnwendbar false = .besteht ∧ zustellrechtAnwendbar true = .ausgeschlossen ∧
     zustellungDurchBediensteten .ja = .besteht ∧ zustellungDurchBediensteten .nein = .nichtGeregelt ∧
     zustellungDurchBediensteten .offen = .offen ∧ bekanntmachen false .ediktNach117 = .besteht ∧
     bekanntmachen true .ortsueblich = .besteht ∧ bekanntmachen false .ortsueblich = .nichtGeregelt := by decide
 
-theorem bekanntmachung_beispiele :
+theorem bekanntmachung_ausstrg_beispiele :
     oeffentlicheBekanntmachung ⟨2026, 3, 1⟩ .ja = some .besteht ∧ oeffentlicheBekanntmachung ⟨2026, 3, 1⟩ .offen = some .offen ∧
     oeffentlicheBekanntmachung ⟨2004, 12, 31⟩ .ja = none := by decide
 

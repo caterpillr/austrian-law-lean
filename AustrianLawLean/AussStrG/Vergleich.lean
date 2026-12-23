@@ -2,12 +2,13 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.ZPO.Vergleich204
+import AustrianLawLean.ZPO.TagsatzungAnberaumung
 import AustrianLawLean.AussStrG.Geltung
 
 /-!
 # Gerichtlicher Vergleich (§ 30 AußStrG)
 
-Vergleichsfähigkeit, Protokoll, Ausfertigungen (wie `ZPO.Vergleich204`) und Vergleichsversuch vor Antragstellung.
+Vergleichsfähigkeit, Protokoll, Ausfertigungen (wie `ZPO.Vergleich204`), Vergleich in der Video-Tagsatzung (§ 132a Abs 3 ZPO, wie `ZPO.TagsatzungAnberaumung.vergleichErfordernisse`) und Vergleichsversuch vor Antragstellung.
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 30 (`NOR40254136`).
 
@@ -18,8 +19,6 @@ Zitate:
   * § 30 Abs 2 Satz 2: „Den Parteien sind auf ihr Verlangen Ausfertigungen des Vergleichs zu erteilen.“
   * § 30 Abs 2 Satz 3: „§ 132a Abs. 3 ZPO gilt sinngemäß.“
   * § 30 Abs 3: „In Verfahren, die nur auf Antrag eingeleitet werden können, kann vor Antragstellung bei dem zuständigen Gericht die Ladung des Gegners zum Zweck eines Vergleichsversuchs beantragt werden.“
-
-@nicht-modelliert p30/abs2/satz3: Verweis auf § 132a Abs 3 ZPO, dessen Regel hier nicht gelesen ist.
 
 ## Rechtsprechung
 
@@ -32,13 +31,13 @@ Abgefragt am 23. Dezember 2026, Justiz und VfGH, mit Text, je Paragraf die erste
 
 ## Nicht modelliert
 
-* **§ 132a Abs 3 ZPO**.
+* **§ 209 Abs 3 Satz 2 und 3 ZPO** (Unterschriften, nach § 132a Abs 3 nicht anzuwenden).
 * **Genehmigungsvorbehalte** anderer Vorschriften (Pflegschaft).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 30 AußStrG, OGH RS0032581 (Vergleich) | `vergleich_beispiele`
+-- Modultabelle: § 30 AußStrG, OGH RS0032581 (Vergleich) | `vergleich_ausstrg_beispiele`
 
 namespace AustrianLawLean.AussStrG.Vergleich
 
@@ -46,12 +45,13 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.ZPO.Vergleich204 (ausfertigungVergleichsprotokoll)
+open AustrianLawLean.ZPO.TagsatzungAnberaumung (Vergleichstext Erfordernis vergleichErfordernisse)
 
-/-- **§ 30 Abs 1** (heutige Fassung ab 14. Juli 2023): Können die Parteien einen gerichtlichen Vergleich schließen? Soweit sie über die Rechte verfügen können. Ein
+/-- **§ 30 Abs 1** (seit 2005 wortgleich): Können die Parteien einen gerichtlichen Vergleich schließen? Soweit sie über die Rechte verfügen können. Ein
     Genehmigungsvorbehalt steht in § 30 nicht; er kann aus anderen Vorschriften folgen (nicht modelliert).
     * @key 20003047/p30/abs1 -/
 def vergleichMoeglich (tag : Datum) (verfuegungsbefugt : Wertung) : Option Ausgang :=
-  Geltung.nurGeltend 30 tag (match verfuegungsbefugt with
+  Geltung.nurGeltend 30 1 tag (match verfuegungsbefugt with
     | .ja => .besteht
     | .nein => .ausgeschlossen
     | .offen => .offen)
@@ -65,21 +65,32 @@ def protokollieren (vergleichZustande : Bool) : Ausgang :=
     * @key 20003047/p30/abs2/satz2 -/
 def ausfertigung (istPartei verlangt : Bool) : Ausgang := ausfertigungVergleichsprotokoll istPartei verlangt
 
+/-- **§ 30 Abs 2 Satz 3** (ab 14. Juli 2023, § 207q): Welchen Stand haben die Erfordernisse eines Vergleichs in der nach § 18 Abs 2 anberaumten Video-Tagsatzung?
+    § 132a Abs 3 ZPO sinngemäß: Text sichtbar, vorgelesen oder abgespielt, und der Wille der nicht anwesenden Parteien klar und deutlich (`ZPO.TagsatzungAnberaumung.vergleichErfordernisse`).
+    * @key 20003047/p30/abs2/satz3 -/
+def vergleichInVideotagsatzung (tag : Datum) (text : Vergleichstext) (willeKlarUndDeutlich : Wertung) : Option Erfordernis :=
+  Geltung.nurGeltend 30 2 tag (vergleichErfordernisse .gerichtlich text willeKlarUndDeutlich)
+
 /-- **§ 30 Abs 3:** Kann vor Antragstellung die Ladung des Gegners zum Vergleichsversuch beantragt werden? Nur bei Verfahren, die nur auf Antrag eingeleitet werden können,
     beim zuständigen Gericht.
     * @key 20003047/p30/abs3 -/
 def vergleichsversuchVorAntrag (tag : Datum) (nurAufAntrag beimZustaendigenGericht : Bool) : Option Ausgang :=
-  Geltung.nurGeltend 30 tag
+  Geltung.nurGeltend 30 3 tag
     (if !nurAufAntrag then .nichtGeregelt else if beimZustaendigenGericht then .besteht else .ausgeschlossen)
 
-theorem vergleich_beispiele :
+theorem vergleich_ausstrg_beispiele :
     vergleichMoeglich ⟨2026, 3, 1⟩ .ja = some .besteht ∧ vergleichMoeglich ⟨2026, 3, 1⟩ .nein = some .ausgeschlossen ∧
-    vergleichMoeglich ⟨2023, 7, 13⟩ .ja = none ∧ protokollieren true = .besteht ∧ protokollieren false = .nichtGeregelt ∧
+    vergleichMoeglich ⟨2004, 12, 31⟩ .ja = none ∧ vergleichMoeglich ⟨2005, 1, 1⟩ .ja = some .besteht ∧ protokollieren true = .besteht ∧ protokollieren false = .nichtGeregelt ∧
     ausfertigung true true = .besteht ∧ ausfertigung true false = ausfertigungVergleichsprotokoll true false ∧
     vergleichsversuchVorAntrag ⟨2026, 3, 1⟩ true true = some .besteht ∧ vergleichsversuchVorAntrag ⟨2026, 3, 1⟩ true false = some .ausgeschlossen ∧
     vergleichsversuchVorAntrag ⟨2026, 3, 1⟩ false true = some .nichtGeregelt := by decide
 
+theorem videovergleich_beispiele :
+    vergleichInVideotagsatzung ⟨2026, 3, 1⟩ .vorgelesen .ja = some .erfuellt ∧ vergleichInVideotagsatzung ⟨2026, 3, 1⟩ .nicht .ja = some .nichtErfuellt ∧
+    vergleichInVideotagsatzung ⟨2026, 3, 1⟩ .bildschirm .offen = some .offen ∧ vergleichInVideotagsatzung ⟨2023, 7, 13⟩ .bildschirm .ja = none ∧
+    vergleichInVideotagsatzung ⟨2023, 7, 14⟩ .bildschirm .nein = some .nichtErfuellt := by decide
+
 theorem fassung30_grenzen :
-    vergleichsversuchVorAntrag ⟨2023, 7, 13⟩ true true = none ∧ vergleichsversuchVorAntrag ⟨2023, 7, 14⟩ true true = some .besteht := by decide
+    vergleichsversuchVorAntrag ⟨2004, 12, 31⟩ true true = none ∧ vergleichsversuchVorAntrag ⟨2005, 1, 1⟩ true true = some .besteht := by decide
 
 end AustrianLawLean.AussStrG.Vergleich
