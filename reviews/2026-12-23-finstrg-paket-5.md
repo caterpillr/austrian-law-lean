@@ -83,3 +83,7 @@ OGH, VwGH und VfGH nach Norm und im Volltext; Suchworte, Trefferzahlen und geles
 * **Zitate:** Gesetz, Rechtsprechung und Materialien sind maschinell gegen die geladenen Texte abgeglichen, bei der Rechtsprechung auch, ob das Zitat aus der genannten Entscheidung stammt.
 * **Doppelte Satznamen:** keine.
 * **Nicht gelaufen:** das Gate, der volle Build und die Linkprüfung.
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `7d1fe48d`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
