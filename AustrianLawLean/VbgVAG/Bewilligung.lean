@@ -53,7 +53,9 @@ dieses Gesetzes gelesen.
 
 ## Annahmen und Lesarten
 
-1. „ausschließlich oder überwiegend vom Zufall“ und „nur um geringe Beträge“ sind Tatfragen ohne Maß im Gesetz.
+1. **Wertungen:** „erhebliche Gefährdungen“ (§ 5 Abs 1), „im Rahmen“ der fremden Bewilligung (§ 5 Abs 2), „ausschließlich oder überwiegend
+   vom Zufall“, „geringe Beträge“ und die „typische“ Warenausspielung (§ 9) haben im Gesetz kein Maß. Der Aufrufer entscheidet sie
+   (`Wertung`); bleibt eine offen, kann auch die Antwort offen sein.
 2. **Rückwärtsfrist (§ 5 Abs 2):** „vier Wochen vorab“ sind 28 Tage vor dem Beginn. Fällt dieser Tag auf einen Sonntag oder
    Feiertag, ist zwischen ihm und dem vorangehenden Werktag `offen` (`Grundlagen.Fristende.Fristfunktion.rueckwaerts`).
 
@@ -85,7 +87,7 @@ structure Vorhaben where
   /-- Im Umherziehen abgehalten. -/
   umherziehend : Bool
   /-- Mit erheblichen Gefährdungen durch technische Anlagen oder Betriebsmittel ist zu rechnen. -/
-  erheblicheGefaehrdung : Bool
+  erheblicheGefaehrdung : Wertung
   /-- Zirkusveranstaltung, Lichtspielvorführung, Schaustellung, Darbietung oder Belustigung. -/
   artAusListe : Bool
   /-- Vortrags-, Theater- oder Musikveranstaltung (§ 5 Abs 1 Satz 2). -/
@@ -99,9 +101,9 @@ def fassungBewilligung : Datum := { jahr := 2018, monat := 1, tag := 1 }
 def fassungSpiele : Datum := { jahr := 2022, monat := 7, tag := 1 }
 
 /-- § 5 Abs 1: Bewilligungspflicht am Tag der Veranstaltung. -/
-def bewilligungspflichtig (stichtag : Datum) (v : Vorhaben) : Option Bool :=
+def bewilligungspflichtig (stichtag : Datum) (v : Vorhaben) : Option Wertung :=
   if Datum.le fassungBewilligung stichtag then
-    some (v.umherziehend && v.erheblicheGefaehrdung && v.artAusListe && !v.vortragTheaterMusik)
+    some (if v.umherziehend && v.artAusListe && !v.vortragTheaterMusik then v.erheblicheGefaehrdung else .nein)
   else none
 
 /-- § 5 Abs 2: Ist die Anzeige, die am Tag `eingelangt` bei der Bezirkshauptmannschaft ist, für den `beginn` rechtzeitig
@@ -115,28 +117,29 @@ def anzeigeRechtzeitig (beginn eingelangt : Datum) : Wertung :=
 /-- § 5 Abs 2: Braucht es wegen einer aufrechten Bewilligung eines anderen Bundeslandes keine Vorarlberger Bewilligung?
 Voraussetzungen: diese Bewilligung, sie ist der Anzeige angeschlossen, die Anzeige ist rechtzeitig, die Durchführung bleibt im
 Rahmen der Bewilligung. -/
-def ersetztDurchFremde (fremdeBewilligung angeschlossen imRahmen : Bool) (beginn eingelangt : Datum) : Wertung :=
+def ersetztDurchFremde (fremdeBewilligung angeschlossen : Bool) (imRahmen : Wertung) (beginn eingelangt : Datum) : Wertung :=
   if !Datum.le fassungBewilligung beginn then .offen
-  else if fremdeBewilligung && angeschlossen && imRahmen then anzeigeRechtzeitig beginn eingelangt else .nein
+  else if fremdeBewilligung && angeschlossen then Wertung.und imRahmen (anzeigeRechtzeitig beginn eingelangt) else .nein
 
 /-- Die Tatsachen, nach denen § 9 Abs 1 bis 3 fragt. -/
 structure Spiel where
   erwerbsmaessig : Bool
   gewinnInAussicht : Bool
   /-- Gewinn oder Verlust hängen ausschließlich oder überwiegend vom Zufall ab. -/
-  zufallUeberwiegend : Bool
-  nurGeringeBetraege : Bool
+  zufallUeberwiegend : Wertung
+  nurGeringeBetraege : Wertung
   /-- § 9 Abs 2: typische Warenausspielung im Rahmen traditioneller Schaustellergeschäfte oder diesen ähnlicher Spiele. -/
-  warenausspielung : Bool
+  warenausspielung : Wertung
   /-- § 9 Abs 3: durch Verordnung der Landesregierung vom Verbot ausgenommen. -/
   durchVerordnungAusgenommen : Bool
   deriving Repr
 
 /-- § 9 Abs 1 bis 3: verboten nach Abs 1. -/
-def spielVerboten (stichtag : Datum) (s : Spiel) : Option Bool :=
+def spielVerboten (stichtag : Datum) (s : Spiel) : Option Wertung :=
   if Datum.le fassungSpiele stichtag then
-    some (s.erwerbsmaessig && s.gewinnInAussicht && !s.zufallUeberwiegend && !s.nurGeringeBetraege
-      && !s.warenausspielung && !s.durchVerordnungAusgenommen)
+    some (if s.erwerbsmaessig && s.gewinnInAussicht && !s.durchVerordnungAusgenommen then
+      Wertung.nicht (Wertung.oder s.zufallUeberwiegend (Wertung.oder s.nurGeringeBetraege s.warenausspielung))
+    else .nein)
   else none
 
 /-- § 14 Abs 2: Höchststrafe in Cent am Tag der Tat. -/
@@ -145,7 +148,7 @@ def hoechststrafeCent (tattag : Datum) : Option Nat :=
 
 /-- § 5 Abs 1, ausgewiesen (entfaltet nur die Definition): ohne Umherziehen keine Bewilligungspflicht nach dieser Bestimmung. -/
 theorem ortsfest_nie_bewilligungspflichtig (d : Datum) (v : Vorhaben) (hd : Datum.le fassungBewilligung d = true)
-    (h : v.umherziehend = false) : bewilligungspflichtig d v = some false := by
+    (h : v.umherziehend = false) : bewilligungspflichtig d v = some .nein := by
   simp [bewilligungspflichtig, hd, h]
 
 /-- Der Tag der Beispiele. -/
@@ -153,17 +156,18 @@ def beispielTag : Datum := { jahr := 2027, monat := 7, tag := 10 }
 
 /-- Ein Fahrgeschäft im Umherziehen mit erheblicher Gefährdung. -/
 def beispielSchaustellung : Vorhaben :=
-  { umherziehend := true, erheblicheGefaehrdung := true, artAusListe := true, vortragTheaterMusik := false }
+  { umherziehend := true, erheblicheGefaehrdung := .ja, artAusListe := true, vortragTheaterMusik := false }
 
 /-- Dasselbe Geschäft ortsfest: keine Bewilligung nach § 5 Abs 1. -/
-example : bewilligungspflichtig beispielTag { beispielSchaustellung with umherziehend := false } = some false :=
+example : bewilligungspflichtig beispielTag { beispielSchaustellung with umherziehend := false } = some .nein :=
   ortsfest_nie_bewilligungspflichtig _ _ (by decide) rfl
 
 /-- § 5 Abs 1 an Beispielen: die Schaustellung, die Ausnahme für Theater und der Tag vor der Fassung. -/
 theorem bewilligungspflichtig_beispiele :
-    bewilligungspflichtig beispielTag beispielSchaustellung = some true ∧
-    bewilligungspflichtig beispielTag { beispielSchaustellung with vortragTheaterMusik := true } = some false ∧
-    bewilligungspflichtig beispielTag { beispielSchaustellung with erheblicheGefaehrdung := false } = some false ∧
+    bewilligungspflichtig beispielTag beispielSchaustellung = some .ja ∧
+    bewilligungspflichtig beispielTag { beispielSchaustellung with vortragTheaterMusik := true } = some .nein ∧
+    bewilligungspflichtig beispielTag { beispielSchaustellung with erheblicheGefaehrdung := .nein } = some .nein ∧
+    bewilligungspflichtig beispielTag { beispielSchaustellung with erheblicheGefaehrdung := .offen } = some .offen ∧
     bewilligungspflichtig { jahr := 2017, monat := 12, tag := 31 } beispielSchaustellung = none := by
   decide +kernel
 
@@ -178,41 +182,43 @@ theorem anzeige_vier_wochen :
 
 /-- § 5 Abs 2: Steht die Ersetzung fest, dann liegen eine fremde Bewilligung, ihr Anschluss, die Durchführung in ihrem Rahmen und
 eine rechtzeitige Anzeige vor. -/
-theorem ersetzt_nur_mit_allem (f a r : Bool) (beginn eingelangt : Datum)
+theorem ersetzt_nur_mit_allem (f a : Bool) (r : Wertung) (beginn eingelangt : Datum)
     (h : ersetztDurchFremde f a r beginn eingelangt = .ja) :
-    f = true ∧ a = true ∧ r = true ∧ anzeigeRechtzeitig beginn eingelangt = .ja := by
+    f = true ∧ a = true ∧ r = .ja ∧ anzeigeRechtzeitig beginn eingelangt = .ja := by
   unfold ersetztDurchFremde at h
   split at h
   · cases h
   · split at h
     · rename_i hc
       simp only [Bool.and_eq_true] at hc
-      exact ⟨hc.1.1, hc.1.2, hc.2, h⟩
+      cases r <;> cases hz : anzeigeRechtzeitig beginn eingelangt <;> simp_all [Wertung.und]
     · cases h
 
 /-- Beispiele zu § 5 Abs 2. -/
 theorem fremde_bewilligung_nur_mit_anzeige :
-    ersetztDurchFremde true true true beispielTag { jahr := 2027, monat := 6, tag := 12 } = .ja ∧
-    ersetztDurchFremde true true true beispielTag { jahr := 2027, monat := 6, tag := 13 } = .nein ∧
-    ersetztDurchFremde true false true beispielTag { jahr := 2027, monat := 6, tag := 12 } = .nein ∧
-    ersetztDurchFremde false true true beispielTag { jahr := 2027, monat := 6, tag := 12 } = .nein ∧
-    ersetztDurchFremde true true false beispielTag { jahr := 2027, monat := 6, tag := 12 } = .nein ∧
-    ersetztDurchFremde false true true { jahr := 2017, monat := 7, tag := 10 } { jahr := 2017, monat := 6, tag := 1 } = .offen := by
+    ersetztDurchFremde true true .ja beispielTag { jahr := 2027, monat := 6, tag := 12 } = .ja ∧
+    ersetztDurchFremde true true .ja beispielTag { jahr := 2027, monat := 6, tag := 13 } = .nein ∧
+    ersetztDurchFremde true false .ja beispielTag { jahr := 2027, monat := 6, tag := 12 } = .nein ∧
+    ersetztDurchFremde false true .ja beispielTag { jahr := 2027, monat := 6, tag := 12 } = .nein ∧
+    ersetztDurchFremde true true .nein beispielTag { jahr := 2027, monat := 6, tag := 12 } = .nein ∧
+    ersetztDurchFremde true true .offen beispielTag { jahr := 2027, monat := 6, tag := 12 } = .offen ∧
+    ersetztDurchFremde false true .ja { jahr := 2017, monat := 7, tag := 10 } { jahr := 2017, monat := 6, tag := 1 } = .offen := by
   decide +kernel
 
 /-- Ein erwerbsmäßiges Geschicklichkeitsspiel um mehr als geringe Beträge. -/
 def beispielSpiel : Spiel :=
-  { erwerbsmaessig := true, gewinnInAussicht := true, zufallUeberwiegend := false, nurGeringeBetraege := false,
-    warenausspielung := false, durchVerordnungAusgenommen := false }
+  { erwerbsmaessig := true, gewinnInAussicht := true, zufallUeberwiegend := .nein, nurGeringeBetraege := .nein,
+    warenausspielung := .nein, durchVerordnungAusgenommen := false }
 
 /-- § 9 an Beispielen: verboten; nicht nach Abs 1 verboten bei überwiegendem Zufall, geringen Beträgen, Warenausspielung oder
 Verordnung; vor dem 1. Juli 2022 keine Antwort. -/
 theorem spiel_verboten_beispiele :
-    spielVerboten beispielTag beispielSpiel = some true ∧
-    spielVerboten beispielTag { beispielSpiel with zufallUeberwiegend := true } = some false ∧
-    spielVerboten beispielTag { beispielSpiel with nurGeringeBetraege := true } = some false ∧
-    spielVerboten beispielTag { beispielSpiel with warenausspielung := true } = some false ∧
-    spielVerboten beispielTag { beispielSpiel with durchVerordnungAusgenommen := true } = some false ∧
+    spielVerboten beispielTag beispielSpiel = some .ja ∧
+    spielVerboten beispielTag { beispielSpiel with zufallUeberwiegend := .ja } = some .nein ∧
+    spielVerboten beispielTag { beispielSpiel with nurGeringeBetraege := .ja } = some .nein ∧
+    spielVerboten beispielTag { beispielSpiel with nurGeringeBetraege := .offen } = some .offen ∧
+    spielVerboten beispielTag { beispielSpiel with warenausspielung := .ja } = some .nein ∧
+    spielVerboten beispielTag { beispielSpiel with durchVerordnungAusgenommen := true } = some .nein ∧
     spielVerboten { jahr := 2022, monat := 6, tag := 30 } beispielSpiel = none := by
   decide +kernel
 

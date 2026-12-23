@@ -61,3 +61,13 @@ Zweite Prüfung nur der Lean-Aussagen und diese Prüfung zusammen; Funde beider.
 | Texte (§ 5 TVG, „jede Funktion“, Vorarlberg-Frage, Befund 1.001) | behoben. |
 
 Offen: Die meisten Treffer der Rechtsprechungssuchen sind nicht gelesen.
+
+## Schlussprüfung
+
+Eine dritte Prüfung las die Paragraphen noch einmal gegen jede Bedingung im Code. Zahlen, Grenzen, Zitate und Fassungstage stimmen.
+
+| Fund | Erledigung |
+|---|---|
+| Unbestimmte Begriffe (Beeinträchtigung, erhebliche Gefährdung, geringe Beträge, Zufall, typische Warenausspielung, keine Gefährdung, außergewöhnliche Umstände) waren `Bool` | behoben: `Wertung`, mit eigenem Ausgang `offen` und Beispielen (`ausnahme_wertungen` und die Grenzsätze). |
+| S.VAG § 14 Abs 1: Bei Veranstaltungen Anfang Mai 2026 liegt der siebente Werktag vor dem Inkrafttreten; die Funktion fragte nur nach einem unbestimmten Stichtag | behoben: Parameter `siebenterWerktag`, davor `none`. |
+| Kopf TirVAG (§ 32 Abs 2 und 3) und Befundtext zu Vorarlberg ungenau | behoben. |

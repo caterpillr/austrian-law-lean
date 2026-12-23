@@ -57,10 +57,13 @@ gelesen.
 
 ## Annahmen und Lesarten
 
-1. **Werktage (§ 14 Abs 1):** Ihre Zahl ist eine Eingabe; das Modell zählt sie nicht.
+1. **Werktage (§ 14 Abs 1):** Ihre Zahl ist eine Eingabe; das Modell zählt sie nicht. Liegt der siebente Werktag vor der Veranstaltung
+   noch vor dem 1. Mai 2026 (Veranstaltungen in den ersten Tagen der Geltung), gibt das Modell keine Antwort.
 2. **Letzter Satz des § 13 Abs 2** („Dies gilt jedoch nicht für …“): auf alle drei lit bezogen.
 3. **Zeiten:** „nicht vor 7:00 Uhr beginnt“ erlaubt 7:00; „nicht nach 24:00 Uhr endet“ und „nicht nach 22:00 Uhr endet“ erlauben
    das Ende genau dann.
+4. **Wertungen:** Ob bei der Veranstaltung „keine Gefährdung der teilnehmenden Personen zu erwarten ist“ (§ 13 Abs 2) und ob
+   außergewöhnliche oder unvorhersehbare Umstände vorliegen (§ 14 Abs 1), entscheidet der Aufrufer (`Wertung`).
 
 ## Befunde
 
@@ -104,22 +107,23 @@ structure Ausnahme where
   ende : Nat
   /-- Motorsportliche Veranstaltung, Schusswaffen oder Spielapparate (Tatfrage). -/
   verboteneArt : Bool
-  /-- Keine Gefährdung der teilnehmenden Personen zu erwarten (Tatfrage, Voraussetzung des Abs 2). -/
-  keineGefaehrdung : Bool
+  /-- Keine Gefährdung der teilnehmenden Personen zu erwarten (Wertung, Voraussetzung des Abs 2). -/
+  keineGefaehrdung : Wertung
   deriving Repr
 
 /-- Inkrafttreten des S.VAG 2026 (§ 33 Abs 1). -/
 def geltungsbeginn : Datum := { jahr := 2026, monat := 5, tag := 1 }
 
-/-- § 13 Abs 2: von der Anmeldepflicht ausgenommen. `some false` heißt nur: nicht nach Abs 2 (die Gemeinde kann nach Abs 3 durch
+/-- § 13 Abs 2: von der Anmeldepflicht ausgenommen. `some .nein` heißt nur: nicht nach Abs 2 (die Gemeinde kann nach Abs 3 durch
 Verordnung ausnehmen). `none` auch, wenn das Ende vor dem Beginn liegt (Eingabefehler, etwa 2:00 als 120 statt 1560). -/
-def ausgenommen (stichtag : Datum) (a : Ausnahme) : Option Bool :=
+def ausgenommen (stichtag : Datum) (a : Ausnahme) : Option Wertung :=
   if Datum.le geltungsbeginn stichtag && decide (a.beginn ≤ a.ende) then
-    some (a.keineGefaehrdung && !a.verboteneArt &&
+    some (if !a.verboteneArt &&
       (match a.ort with
        | .gastgewerbe => decide (a.zahl ≤ 500)
        | .staette => decide (a.zahl ≤ 500) && decide (420 ≤ a.beginn) && decide (a.ende ≤ 1440)
-       | .freiluft => decide (a.zahl ≤ 600) && decide (420 ≤ a.beginn) && decide (a.ende ≤ 1320)))
+       | .freiluft => decide (a.zahl ≤ 600) && decide (420 ≤ a.beginn) && decide (a.ende ≤ 1320))
+      then a.keineGefaehrdung else .nein)
   else none
 
 /-- § 3 Abs 2: Großveranstaltung bei mehr als 2.000 gleichzeitig erwarteten teilnehmenden Personen (ohne die Personen, die nach
@@ -127,10 +131,12 @@ def ausgenommen (stichtag : Datum) (a : Ausnahme) : Option Bool :=
 def istGrossveranstaltung (stichtag : Datum) (teilnehmer : Nat) : Option Bool :=
   if Datum.le geltungsbeginn stichtag then some (decide (2000 < teilnehmer)) else none
 
-/-- § 14 Abs 1: sieben Werktage, bei außergewöhnlichen oder unvorhersehbaren Umständen bis zu drei. -/
-def rechtzeitig (stichtag : Datum) (werktage : Nat) (ausnahmeUmstaende : Bool) : Option Bool :=
-  if Datum.le geltungsbeginn stichtag then
-    some (decide (7 ≤ werktage) || (ausnahmeUmstaende && decide (3 ≤ werktage)))
+/-- § 14 Abs 1: sieben Werktage, bei außergewöhnlichen oder unvorhersehbaren Umständen bis zu drei. `siebenterWerktag` ist der
+siebente Werktag vor der Veranstaltung (der letzte Tag der Regelfrist), `werktage` die Zahl der Werktage zwischen Anmeldung und
+Veranstaltung. Lag jener Tag vor dem Inkrafttreten, `none`. -/
+def rechtzeitig (siebenterWerktag : Datum) (werktage : Nat) (ausnahmeUmstaende : Wertung) : Option Wertung :=
+  if Datum.le geltungsbeginn siebenterWerktag then
+    some (if 7 ≤ werktage then .ja else if 3 ≤ werktage then ausnahmeUmstaende else .nein)
   else none
 
 /-- Ist der Tag ein Karfreitag oder ein 24. Dezember? -/
@@ -152,7 +158,7 @@ def geldstrafeCent (tattag : Datum) (litFOderJ : Bool) : Option (Option Nat × N
 
 /-- § 13 Abs 2 letzter Satz, ausgewiesen (entfaltet nur die Definition): keine der drei Ausnahmen gilt für Motorsport, Schusswaffen oder Spielapparate. -/
 theorem verbotene_art_nie_ausgenommen (d : Datum) (a : Ausnahme) (hd : Datum.le geltungsbeginn d = true)
-    (hz : a.beginn ≤ a.ende) (h : a.verboteneArt = true) : ausgenommen d a = some false := by
+    (hz : a.beginn ≤ a.ende) (h : a.verboteneArt = true) : ausgenommen d a = some .nein := by
   simp [ausgenommen, hd, hz, h]
 
 /-- Der Tag der Beispiele. -/
@@ -160,28 +166,29 @@ def beispielTag : Datum := { jahr := 2027, monat := 6, tag := 15 }
 
 /-- Eine Veranstaltung in einer genehmigten Stätte von 7:00 bis 22:00 Uhr mit 500 Personen. -/
 def beispielStaette : Ausnahme :=
-  { ort := .staette, zahl := 500, beginn := 420, ende := 1320, verboteneArt := false, keineGefaehrdung := true }
+  { ort := .staette, zahl := 500, beginn := 420, ende := 1320, verboteneArt := false, keineGefaehrdung := .ja }
 
 /-- Dieselbe Veranstaltung mit Schusswaffen. -/
-example : ausgenommen beispielTag { beispielStaette with verboteneArt := true } = some false :=
+example : ausgenommen beispielTag { beispielStaette with verboteneArt := true } = some .nein :=
   verbotene_art_nie_ausgenommen _ _ (by decide) (by decide) rfl
 
 /-- § 13 Abs 2 an den Grenzen: 500 und 501 Personen, 6:59 und 7:00, Ende 24:00 (lit b) und 22:00 (lit c), 600 und 601 im Freien,
 500 und 501 Plätze im Gastgewerbe; vor dem 1. Mai 2026 keine Antwort. -/
 theorem ausnahme_anmeldung_grenze :
-    ausgenommen beispielTag beispielStaette = some true ∧
-    ausgenommen beispielTag { beispielStaette with zahl := 501 } = some false ∧
-    ausgenommen beispielTag { beispielStaette with beginn := 419 } = some false ∧
-    ausgenommen beispielTag { beispielStaette with ende := 1440 } = some true ∧
-    ausgenommen beispielTag { beispielStaette with ende := 1441 } = some false ∧
-    ausgenommen beispielTag { beispielStaette with beginn := 1200, ende := 1560 } = some false ∧
+    ausgenommen beispielTag beispielStaette = some .ja ∧
+    ausgenommen beispielTag { beispielStaette with zahl := 501 } = some .nein ∧
+    ausgenommen beispielTag { beispielStaette with beginn := 419 } = some .nein ∧
+    ausgenommen beispielTag { beispielStaette with ende := 1440 } = some .ja ∧
+    ausgenommen beispielTag { beispielStaette with ende := 1441 } = some .nein ∧
+    ausgenommen beispielTag { beispielStaette with beginn := 1200, ende := 1560 } = some .nein ∧
     ausgenommen beispielTag { beispielStaette with beginn := 1200, ende := 120 } = none ∧
-    ausgenommen beispielTag { beispielStaette with ort := .freiluft, zahl := 600 } = some true ∧
-    ausgenommen beispielTag { beispielStaette with ort := .freiluft, zahl := 601 } = some false ∧
-    ausgenommen beispielTag { beispielStaette with ort := .freiluft, ende := 1321 } = some false ∧
-    ausgenommen beispielTag { beispielStaette with ort := .gastgewerbe } = some true ∧
-    ausgenommen beispielTag { beispielStaette with ort := .gastgewerbe, zahl := 501 } = some false ∧
-    ausgenommen beispielTag { beispielStaette with keineGefaehrdung := false } = some false ∧
+    ausgenommen beispielTag { beispielStaette with ort := .freiluft, zahl := 600 } = some .ja ∧
+    ausgenommen beispielTag { beispielStaette with ort := .freiluft, zahl := 601 } = some .nein ∧
+    ausgenommen beispielTag { beispielStaette with ort := .freiluft, ende := 1321 } = some .nein ∧
+    ausgenommen beispielTag { beispielStaette with ort := .gastgewerbe } = some .ja ∧
+    ausgenommen beispielTag { beispielStaette with ort := .gastgewerbe, zahl := 501 } = some .nein ∧
+    ausgenommen beispielTag { beispielStaette with keineGefaehrdung := .nein } = some .nein ∧
+    ausgenommen beispielTag { beispielStaette with keineGefaehrdung := .offen } = some .offen ∧
     ausgenommen { jahr := 2026, monat := 4, tag := 30 } beispielStaette = none := by
   decide +kernel
 
@@ -191,11 +198,12 @@ theorem kleinveranstaltung_grenze :
     istGrossveranstaltung { jahr := 2026, monat := 4, tag := 30 } 2001 = none := by
   decide +kernel
 
-/-- § 14 Abs 1: 7 und 6 Werktage; mit besonderen Umständen 3 und 2. -/
+/-- § 14 Abs 1: 7 und 6 Werktage; mit besonderen Umständen 3 und 2; sind die Umstände offen, ist es auch die Antwort. -/
 theorem werktage_anmeldung :
-    rechtzeitig beispielTag 7 false = some true ∧ rechtzeitig beispielTag 6 false = some false ∧
-    rechtzeitig beispielTag 3 true = some true ∧ rechtzeitig beispielTag 2 true = some false ∧
-    rechtzeitig { jahr := 2026, monat := 4, tag := 30 } 7 false = none := by
+    rechtzeitig beispielTag 7 .nein = some .ja ∧ rechtzeitig beispielTag 6 .nein = some .nein ∧
+    rechtzeitig beispielTag 3 .ja = some .ja ∧ rechtzeitig beispielTag 2 .ja = some .nein ∧
+    rechtzeitig beispielTag 6 .offen = some .offen ∧
+    rechtzeitig { jahr := 2026, monat := 4, tag := 30 } 7 .nein = none := by
   decide +kernel
 
 /-- § 23 Abs 1: Karfreitag (26. März 2027) und 24. Dezember; jedes der beiden Merkmale genügt. -/

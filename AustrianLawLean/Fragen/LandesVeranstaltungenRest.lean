@@ -36,7 +36,7 @@ rechnen ist. Brauche ich eine Bewilligung?
     dass weder eine Bewilligung eines anderen Bundeslandes (§ 5 Abs 2) noch eine frühere Berechtigung (§ 15) vorliegt. -/
 theorem frage_vorarlberg_schaustellung :
     VbgVAG.Bewilligung.bewilligungspflichtig VbgVAG.Bewilligung.beispielTag VbgVAG.Bewilligung.beispielSchaustellung
-      = some true := by
+      = some .ja := by
   decide +kernel
 
 /-- **Frage:** Ich veranstalte in Vorarlberg erwerbsmäßig ein Geldspiel, dessen Ausgang überwiegend vom Geschick abhängt, um mehr
@@ -44,7 +44,7 @@ als geringe Beträge. Ist das verboten?
     **Antwort:** Ja: nach § 9 Abs 1, sofern weder eine typische Warenausspielung (Abs 2) vorliegt noch eine Verordnung das Spiel
     ausnimmt (Abs 3). -/
 theorem frage_vorarlberg_geschicklichkeitsspiel :
-    VbgVAG.Bewilligung.spielVerboten VbgVAG.Bewilligung.beispielTag VbgVAG.Bewilligung.beispielSpiel = some true := by
+    VbgVAG.Bewilligung.spielVerboten VbgVAG.Bewilligung.beispielTag VbgVAG.Bewilligung.beispielSpiel = some .ja := by
   decide +kernel
 
 /-- **Frage:** Ich organisiere in Salzburg ein Turnier mit 2.001 gleichzeitig erwarteten teilnehmenden Personen; es ist
@@ -58,7 +58,7 @@ theorem frage_salzburg_turnier :
 unvorhersehbare Umstände. Ist das rechtzeitig?
     **Antwort:** Nein: § 14 Abs 1 verlangt sieben Werktage. -/
 theorem frage_salzburg_konzert_werktage :
-    SbgVAG.Anmeldung.rechtzeitig SbgVAG.Anmeldung.beispielTag 6 false = some false := by
+    SbgVAG.Anmeldung.rechtzeitig SbgVAG.Anmeldung.beispielTag 6 .nein = some .nein := by
   decide +kernel
 
 /-- **Frage:** Darf am Karfreitag 2027 in Salzburg eine Veranstaltung stattfinden, die den Charakter des Tages nicht stört, aber

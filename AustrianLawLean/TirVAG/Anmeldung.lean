@@ -30,8 +30,8 @@ bestrafen.“
 
 § 32 Abs 2: Verwaltungsübertretung, wer unter anderem den Verpflichtungen nach den §§ 5 Abs. 5, 10 Abs. 4, 11 Abs. 1 und 2,
 12 Abs. 1 und 4, 13 Abs. 1 und 2, 14, 16 oder 17 nicht nachkommt oder eine Veranstaltung „entgegen dem Verbot nach § 19
-Abs. 1 lit. a, b oder d durchführt“; „mit einer Geldstrafe bis zu 15.000,– Euro zu bestrafen.“ Modelliert ist von
-Abs 2 die lit a (ohne Anmeldung oder trotz Untersagung).
+Abs. 1 lit. a, b oder d durchführt“; „mit einer Geldstrafe bis zu 15.000,– Euro zu bestrafen.“ Modelliert
+ist von Abs 2 der Strafrahmen: die lit a (ohne Anmeldung oder trotz Untersagung) als eigener Fall, die lit b bis e zusammen.
 
 ## Geltungsbeginn
 
@@ -66,6 +66,8 @@ Die übrigen Treffer sind nicht gelesen.
    welche Frist gilt; beide werden gerechnet, gehen sie verschieden aus, ist die Antwort `offen`.
 3. **Rückwärtsfrist:** Vier Wochen sind 28 Tage vor dem Beginn. Fällt dieser Tag auf einen Sonntag oder Feiertag, ist zwischen ihm
    und dem vorangehenden Werktag `offen` (`Grundlagen.Fristende.Fristfunktion.rueckwaerts`).
+4. **Wertungen:** Ob eine Beeinträchtigung „erfahrungsgemäß nicht zu erwarten ist“ und ob eine Litera der Aufzählung zutrifft (etwa
+   „ortsüblich“, „lokalen Charakters“), entscheidet der Aufrufer (`Wertung`); bleibt es offen, kann auch die Antwort offen sein.
 
 ## Befunde
 
@@ -78,7 +80,7 @@ Keine Befunde über den Wortlaut hinaus.
 * § 6 Abs 1 und 3 bis 6 (Arten der Anmeldung, Inhalt, Unterlagen, elektronische Einbringung); §§ 5, 6a, 6b (persönliche
   Voraussetzungen, Sicherheitskonzept ab mehr als 1.500 gleichzeitigen Besuchern, Verhandlung).
 * §§ 7 bis 31 (Verfahren, Auflagen, Pflichten, Verbote, Aufsicht).
-* § 32 Abs 2 Abs 3 lit b, Abs 4 bis 6 (weitere Tatbestände, Verfall, Versuch); Verjährung (§ 31 VStG) und Tilgung.
+* § 32 Abs 3 lit b (Auflagen und Vorschreibungen), Abs 4 bis 6 (Verfall, Versuch, Tatort bei Spielautomaten); Verjährung (§ 31 VStG) und Tilgung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -98,9 +100,9 @@ structure Veranstaltung where
   /-- Gleichzeitig erwartete Personen (§ 6 Abs 2 lit a). -/
   gleichzeitig : Nat
   /-- Beeinträchtigung der Erfordernisse nach § 3 erfahrungsgemäß zu erwarten. -/
-  beeintraechtigung : Bool
+  beeintraechtigung : Wertung
   /-- Fällt unter eine Litera der Aufzählung des § 4 Abs 2. -/
-  ausnahmeListe : Bool
+  ausnahmeListe : Wertung
   /-- Darbietung von Straßenmusik (§ 6 Abs 2 lit b). -/
   strassenmusik : Bool
   deriving Repr
@@ -112,10 +114,11 @@ def fassungAnmeldung : Datum := { jahr := 2025, monat := 5, tag := 24 }
 def fassungStrafe : Datum := { jahr := 2023, monat := 5, tag := 6 }
 
 /-- § 4 Abs 1 und 2: anzumelden, außer höchstens 1.000 Besucher werden erwartet, keine Beeinträchtigung ist zu erwarten und die
-Veranstaltung steht in der Aufzählung. Vor der modellierten Fassung `none`. -/
-def anmeldepflichtig (stichtag : Datum) (v : Veranstaltung) : Option Bool :=
+Veranstaltung steht in der Aufzählung. Bis 1.000 Besucher ist die Antwort `offen`, solange die Wertungen sie nicht entscheiden. Vor der
+modellierten Fassung `none`. -/
+def anmeldepflichtig (stichtag : Datum) (v : Veranstaltung) : Option Wertung :=
   if Datum.le fassungAnmeldung stichtag then
-    some !(decide (v.besucher ≤ 1000) && !v.beeintraechtigung && v.ausnahmeListe)
+    some (if 1000 < v.besucher then .ja else Wertung.oder v.beeintraechtigung (Wertung.nicht v.ausnahmeListe))
   else none
 
 /-- § 6 Abs 2: die in Betracht kommenden Anmeldefristen in Tagen; zwei, wenn lit a und lit b zugleich zutreffen. -/
@@ -164,23 +167,33 @@ def hoechststrafeCent (tattag : Datum) (t : Tatbestand) : Option Nat :=
 
 /-- § 4 Abs 2, ausgewiesen (entfaltet nur die Definition): Über 1.000 erwarteten Besuchern greift diese Ausnahme nicht. -/
 theorem ueber_1000_immer_anmeldepflichtig (d : Datum) (v : Veranstaltung) (hd : Datum.le fassungAnmeldung d = true)
-    (h : 1000 < v.besucher) : anmeldepflichtig d v = some true := by
-  have h' : ¬ v.besucher ≤ 1000 := by omega
-  simp [anmeldepflichtig, hd, h']
+    (h : 1000 < v.besucher) : anmeldepflichtig d v = some .ja := by
+  simp [anmeldepflichtig, hd, h]
 
 /-- Ein Fest in einem Gebäude mit passender Betriebsform (in der Aufzählung). -/
 def beispielFest (besucher : Nat) : Veranstaltung :=
-  { besucher := besucher, gleichzeitig := besucher, beeintraechtigung := false, ausnahmeListe := true, strassenmusik := false }
+  { besucher := besucher, gleichzeitig := besucher, beeintraechtigung := .nein, ausnahmeListe := .ja, strassenmusik := false }
 
 /-- Beispiel für den 1. Juni 2027 mit 1.001 Besuchern. -/
-example : anmeldepflichtig { jahr := 2027, monat := 6, tag := 1 } (beispielFest 1001) = some true :=
+example : anmeldepflichtig { jahr := 2027, monat := 6, tag := 1 } (beispielFest 1001) = some .ja :=
   ueber_1000_immer_anmeldepflichtig _ _ (by decide) (by decide)
 
 /-- Genau 1.000 Besucher: ausgenommen. Vor dem 24. Mai 2025 gibt das Modell keine Antwort. -/
 theorem schwelle_1000 :
-    anmeldepflichtig { jahr := 2027, monat := 6, tag := 1 } (beispielFest 1000) = some false ∧
+    anmeldepflichtig { jahr := 2027, monat := 6, tag := 1 } (beispielFest 1000) = some .nein ∧
     anmeldepflichtig { jahr := 2025, monat := 5, tag := 23 } (beispielFest 1000) = none ∧
-    anmeldepflichtig { jahr := 2025, monat := 5, tag := 24 } (beispielFest 1000) = some false := by
+    anmeldepflichtig { jahr := 2025, monat := 5, tag := 24 } (beispielFest 1000) = some .nein := by
+  decide +kernel
+
+/-- § 4 Abs 2 bei 1.000 Besuchern: Eine zu erwartende Beeinträchtigung oder das Fehlen in der Aufzählung genügt für die Anmeldepflicht,
+auch wenn das andere Merkmal offen ist; sonst bleibt die Antwort offen. -/
+theorem ausnahme_wertungen :
+    anmeldepflichtig { jahr := 2027, monat := 6, tag := 1 } { beispielFest 1000 with beeintraechtigung := .ja, ausnahmeListe := .offen }
+      = some .ja ∧
+    anmeldepflichtig { jahr := 2027, monat := 6, tag := 1 } { beispielFest 1000 with beeintraechtigung := .offen, ausnahmeListe := .nein }
+      = some .ja ∧
+    anmeldepflichtig { jahr := 2027, monat := 6, tag := 1 } { beispielFest 1000 with beeintraechtigung := .offen } = some .offen ∧
+    anmeldepflichtig { jahr := 2027, monat := 6, tag := 1 } { beispielFest 1000 with ausnahmeListe := .offen } = some .offen := by
   decide +kernel
 
 /-- Der Beginn der Beispiele. -/
@@ -208,7 +221,7 @@ theorem frist_sonntag_offen :
 
 /-- Eine Straßenmusik. -/
 def beispielStrassenmusik (gleichzeitig : Nat) : Veranstaltung :=
-  { besucher := gleichzeitig, gleichzeitig := gleichzeitig, beeintraechtigung := false, ausnahmeListe := false,
+  { besucher := gleichzeitig, gleichzeitig := gleichzeitig, beeintraechtigung := .nein, ausnahmeListe := .nein,
     strassenmusik := true }
 
 /-- Straßenmusik: eine Woche. Mit mehr als 1.000 Personen ist offen, was zwischen den beiden Fristen liegt. -/
