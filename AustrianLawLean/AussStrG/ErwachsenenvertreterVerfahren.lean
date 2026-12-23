@@ -302,7 +302,7 @@ theorem ausstr_einleitung117 :
 /-- Geboren am 15. Juni 2008: die Volljährigkeit beginnt am 15. Juni 2026, die Einleitung frühestens am 15. März 2026. -/
 theorem ausstr_einleitung_minderjaehrige :
     fruehesteEinleitung ⟨2008, 6, 15⟩ = ⟨2026, 3, 15⟩ ∧ fruehesteEinleitung ⟨2008, 2, 29⟩ = ⟨2025, 11, 28⟩ ∧
-    fruehesteEinleitung ⟨2008, 3, 31⟩ = ⟨2025, 12, 31⟩ ∧ fruehesteEinleitung ⟨2008, 5, 31⟩ = ⟨2026, 2, 28⟩ ∧
+    fruehesteEinleitung ⟨2008, 3, 31⟩ = ⟨2025, 12, 31⟩ ∧ fruehesteEinleitung ⟨2008, 5, 31⟩ = ⟨2026, 2, 28⟩ ∧ fruehesteEinleitung ⟨2008, 4, 15⟩ = ⟨2026, 1, 15⟩ ∧
     einleitungWegenAlters ⟨2026, 3, 14⟩ ⟨2008, 6, 15⟩ = some .ausgeschlossen ∧ einleitungWegenAlters ⟨2026, 3, 15⟩ ⟨2008, 6, 15⟩ = some .nichtGeregelt ∧
     bestellungWirksam117 ⟨2026, 6, 14⟩ ⟨2026, 5, 1⟩ ⟨2008, 6, 15⟩ = false ∧ bestellungWirksam117 ⟨2026, 6, 15⟩ ⟨2026, 5, 1⟩ ⟨2008, 6, 15⟩ = true ∧
     bestellungWirksam117 ⟨2026, 6, 30⟩ ⟨2026, 7, 1⟩ ⟨2008, 6, 15⟩ = false := by decide
@@ -353,5 +353,27 @@ theorem ausstr_einstweilig :
     nachholenPflicht ⟨2026, 3, 1⟩ true = some .besteht ∧ nachholenPflicht ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧
     einstweiligNebenBestehendemVertreter ⟨2026, 3, 1⟩ true = some .besteht ∧ einstweiligNebenBestehendemVertreter ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧
     einstweiligEinzutragen ⟨2026, 3, 1⟩ = some .besteht ∧ einstweiligEinzutragen ⟨2018, 7, 31⟩ = none ∧ einstweiligRegelnGerichtlich ⟨2026, 3, 1⟩ = some .besteht := by decide
+
+/-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018; § 120 Abs 3 erst ab 1. August 2018). -/
+theorem ausstr_beginn117_120 :
+    let d : Datum := ⟨2018, 6, 30⟩
+    let e : Datum := ⟨2018, 7, 31⟩
+    einleitung117 d .antragDerPerson .ja = none ∧ einleitungWegenAlters d ⟨2008, 6, 15⟩ = none ∧ clearingPflicht d .ja = none ∧
+    verstaendigungVonBefassung d true = none ∧ erstanhoerungVollstaendig d ⟨true, true, true, true⟩ = none ∧ erstanhoerungNachZustaendigkeitswechsel d true = none ∧
+    massnahme118 d .zwangsweiseVorfuehrung .ja .ja .ja = none ∧ rechtshilfe118 d .ja = none ∧ rechtsbeistand119 d true .nein = none ∧
+    rechtsbeistandSofortWirksam d = none ∧ rechtsbeistandEntheben d true true .ja = none ∧ einstweiligBestellen d .ja .ja = none ∧
+    einstweiligSofortWirksam d = none ∧ einstweiligBesteht d true = none ∧ einstweiligVorAbklaerung d true true false .ja .ja = none ∧
+    nachholenPflicht d true = none ∧ einstweiligNebenBestehendemVertreter e true = none ∧ einstweiligRegelnGerichtlich e = none ∧
+    einstweiligEinzutragen e = none := by decide
+
+/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+theorem ausstr_erstertag117_120 :
+    (einleitung117 ⟨2018, 7, 1⟩ .antragDerPerson .ja).isSome = true ∧ (einleitungWegenAlters ⟨2018, 7, 1⟩ ⟨2008, 6, 15⟩).isSome = true ∧ (clearingPflicht ⟨2018, 7, 1⟩ .ja).isSome = true ∧
+    (verstaendigungVonBefassung ⟨2018, 7, 1⟩ true).isSome = true ∧ (erstanhoerungVollstaendig ⟨2018, 7, 1⟩ ⟨true, true, true, true⟩).isSome = true ∧ (erstanhoerungNachZustaendigkeitswechsel ⟨2018, 7, 1⟩ true).isSome = true ∧
+    (massnahme118 ⟨2018, 7, 1⟩ .zwangsweiseVorfuehrung .ja .ja .ja).isSome = true ∧ (rechtshilfe118 ⟨2018, 7, 1⟩ .ja).isSome = true ∧ (rechtsbeistand119 ⟨2018, 7, 1⟩ true .nein).isSome = true ∧
+    (rechtsbeistandSofortWirksam ⟨2018, 7, 1⟩).isSome = true ∧ (rechtsbeistandEntheben ⟨2018, 7, 1⟩ true true .ja).isSome = true ∧ (einstweiligBestellen ⟨2018, 7, 1⟩ .ja .ja).isSome = true ∧
+    (einstweiligSofortWirksam ⟨2018, 7, 1⟩).isSome = true ∧ (einstweiligBesteht ⟨2018, 7, 1⟩ true).isSome = true ∧ (einstweiligVorAbklaerung ⟨2018, 7, 1⟩ true true false .ja .ja).isSome = true ∧
+    (nachholenPflicht ⟨2018, 7, 1⟩ true).isSome = true ∧ (einstweiligNebenBestehendemVertreter ⟨2018, 8, 1⟩ true).isSome = true ∧ (einstweiligRegelnGerichtlich ⟨2018, 8, 1⟩).isSome = true ∧
+    (einstweiligEinzutragen ⟨2018, 8, 1⟩).isSome = true := by decide
 
 end AustrianLawLean.AussStrG.ErwachsenenvertreterVerfahren

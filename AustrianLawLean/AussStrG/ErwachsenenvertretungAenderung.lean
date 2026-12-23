@@ -277,6 +277,8 @@ theorem ausstr_schritte128_beispiele :
 
 theorem ausstr_erneuerung128 :
     informationBis ⟨2026, 3, 1⟩ ⟨2029, 8, 31⟩ = some ⟨2029, 2, 28⟩ ∧ informationBis ⟨2026, 3, 1⟩ ⟨2029, 5, 10⟩ = some ⟨2028, 11, 10⟩ ∧
+    informationBis ⟨2026, 3, 1⟩ ⟨2029, 6, 30⟩ = some ⟨2028, 12, 30⟩ ∧ informationBis ⟨2026, 3, 1⟩ ⟨2029, 7, 31⟩ = some ⟨2029, 1, 31⟩ ∧
+    informationBis ⟨2026, 3, 1⟩ ⟨2028, 8, 31⟩ = some ⟨2028, 2, 29⟩ ∧
     antragRechtzeitig128 kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = .ja ∧ antragRechtzeitig128 kalender2026 ⟨2026, 3, 4⟩ ⟨2026, 3, 3⟩ = .nein ∧
     antragRechtzeitig128 kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = .offen ∧
     erneuerungAnhaengig128 kalender2026 ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ false = .ja ∧ erneuerungAnhaengig128 kalender2026 ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true = .nein ∧
@@ -289,5 +291,20 @@ theorem ausstr_genehmigungsvorbehalt129 :
     eindruck129 ⟨2026, 3, 1⟩ .aufhebung .ja = some .besteht ∧ eindruck129 ⟨2026, 3, 1⟩ .aufhebung .offen = some .offen ∧
     weitererSchritt129 ⟨2026, 3, 1⟩ .sachverstaendiger .ja = some .besteht ∧ weitererSchritt129 ⟨2026, 3, 1⟩ .abklaerung .nein = some .nichtGeregelt ∧
     weitererSchritt129 ⟨2026, 3, 1⟩ .persoenlicherEindruck .ja = some .nichtGeregelt ∧ sinngemaess129 ⟨2026, 3, 1⟩ = some .besteht := by decide
+
+/-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018). -/
+theorem ausstr_beginn128_129 :
+    let d : Datum := ⟨2018, 6, 30⟩
+    bestellungsregelnSinngemaess d .erneuerung = none ∧ kosten128 d .erweiterung = none ∧ vorlaeufigeWirksamkeitAusgeschlossen128 d .erweiterung = none ∧
+    vorlaeufigeWirksamkeitAusgeschlossen128 d .beendigung = none ∧ einleitungAufAntragDesVertreters d true = none ∧ rechtsbeistandDurchVertreter d .erweiterung = none ∧
+    informationBis d ⟨2029, 1, 1⟩ = none ∧ bestaetigungAntrag d true true = none ∧ beendigungFeststellen d false = none ∧
+    eindruck129 d .anordnung .ja = none ∧ sinngemaess129 d = none ∧ weitererSchritt129 d .abklaerung .ja = none := by decide
+
+/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+theorem ausstr_erstertag128_129 :
+    (bestellungsregelnSinngemaess ⟨2018, 7, 1⟩ .erneuerung).isSome = true ∧ (kosten128 ⟨2018, 7, 1⟩ .erweiterung).isSome = true ∧ (vorlaeufigeWirksamkeitAusgeschlossen128 ⟨2018, 7, 1⟩ .erweiterung).isSome = true ∧
+    (vorlaeufigeWirksamkeitAusgeschlossen128 ⟨2018, 7, 1⟩ .beendigung).isSome = true ∧ (einleitungAufAntragDesVertreters ⟨2018, 7, 1⟩ true).isSome = true ∧ (rechtsbeistandDurchVertreter ⟨2018, 7, 1⟩ .erweiterung).isSome = true ∧
+    (informationBis ⟨2018, 7, 1⟩ ⟨2029, 1, 1⟩).isSome = true ∧ (bestaetigungAntrag ⟨2018, 7, 1⟩ true true).isSome = true ∧ (beendigungFeststellen ⟨2018, 7, 1⟩ false).isSome = true ∧
+    (eindruck129 ⟨2018, 7, 1⟩ .anordnung .ja).isSome = true ∧ (sinngemaess129 ⟨2018, 7, 1⟩).isSome = true ∧ (weitererSchritt129 ⟨2018, 7, 1⟩ .abklaerung .ja).isSome = true := by decide
 
 end AustrianLawLean.AussStrG.ErwachsenenvertretungAenderung

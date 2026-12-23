@@ -7,7 +7,7 @@ import AustrianLawLean.AussStrG.Geltung
 # Rechnungslegung, Bestätigung, Entschädigung und Ende der Vermögensverwaltung (§§ 134 bis 138 AußStrG)
 
 Wann der gesetzliche Vertreter dem Gericht Rechnung legen muss, wer davon befreit ist, was die Rechnung enthält, wie sie bestätigt wird und was am Ende zu übergeben ist. **Ab wann:** in der heutigen Fassung
-seit 1. Juli 2018 (§ 207m Abs 1), § 135 Abs 1 und 2 und § 137 Abs 2 seit 1. August 2018 (§ 207o). Für § 135 ist auch die Fassung vom 1. bis 31. Juli 2018 (`NOR40192635`) gerechnet; für frühere Tage ‚none‘.
+seit 1. Juli 2018 (§ 207m Abs 1), § 135 Abs 1 und 2 und § 137 Abs 2 seit 1. August 2018 (§ 207o); § 134, § 136 Abs 2 und 3 und § 137 Abs 1 sind seit 1. Jänner 2005 unverändert. Für § 135 ist auch die Fassung vom 1. bis 31. Juli 2018 (`NOR40192635`) gerechnet; für frühere Tage ‚none‘.
 § 134 gilt für Rechnungszeiträume, die nach dem 31. Dezember 2004 beginnen (§ 204 Abs 7, `AussStrG.Geltung.anwendbar134`). Die Höhe der Entschädigung des Erwachsenenvertreters steht in `ABGB.ErwachsenenvertreterEntschaedigung` (§ 276 ABGB),
 die der mit der Obsorge betrauten Person in `ABGB.ObsorgeEntschaedigung` (§ 229 ABGB); hier wird sie nicht neu gerechnet. Ob die Verwaltung überhaupt überwacht wird, steht in `AussStrG.PflegschaftsAufsicht`.
 
@@ -221,12 +221,12 @@ def rechnungOrdnungsgemaess (tag : Datum) (nurAntrittUndSchluss : Bool) (art : R
 /-- **§ 136 Abs 2 Satz 1:** Ist der Jahresabschluss oder die Abgabenerklärung anzuschließen? Wenn er aufzustellen ist und schon vorliegt (ein Hinweis ist immer nötig).
     * @key 20003047/p136/abs2/satz1 -/
 def abschlussAnschliessen (tag : Datum) (aufzustellen verfuegbar : Bool) : Option Ausgang :=
-  nurGeltend 136 1 tag (if aufzustellen && verfuegbar then .besteht else .nichtGeregelt)
+  nurGeltend 136 2 tag (if aufzustellen && verfuegbar then .besteht else .nichtGeregelt)
 
 /-- **§ 136 Abs 2 Satz 2:** Sind andere Belege vorzulegen? Nur auf Verlangen des Gerichts (sonst ausgeschlossen als Pflicht).
     * @key 20003047/p136/abs2/satz2 -/
 def belegeVorlegen (tag : Datum) (gerichtVerlangt : Bool) : Option Ausgang :=
-  nurGeltend 136 1 tag (if gerichtVerlangt then .besteht else .ausgeschlossen)
+  nurGeltend 136 2 tag (if gerichtVerlangt then .besteht else .ausgeschlossen)
 
 /-- Die Entscheidung über die Rechnung (§ 137 Abs 1). -/
 inductive Rechnungsentscheidung where
@@ -327,7 +327,8 @@ theorem ausstr_befreiung135 :
 theorem ausstr_belege135 :
     sammelpflicht135 ⟨2026, 3, 1⟩ .ja false 1500000 = some ⟨true, false⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .ja false 1500001 = some ⟨true, true⟩ ∧
     sammelpflicht135 ⟨2026, 3, 1⟩ .ja true 0 = some ⟨true, true⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .nein false 0 = some ⟨false, false⟩ ∧
-    sammelpflicht135 ⟨2026, 3, 1⟩ .nein true 0 = some ⟨false, true⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .offen false 0 = none ∧
+    sammelpflicht135 ⟨2026, 3, 1⟩ .nein true 0 = some ⟨false, true⟩ ∧
+    sammelpflicht135 ⟨2026, 3, 1⟩ .nein false 1500000 = some ⟨false, false⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .nein false 1500001 = some ⟨false, true⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .offen false 0 = none ∧
     besondererAuftrag135 ⟨2026, 3, 1⟩ .ja = some .besteht ∧ besondererAuftrag135 ⟨2026, 3, 1⟩ .nein = some .nichtGeregelt := by decide
 
 theorem ausstr_rechnung136 :
@@ -341,6 +342,7 @@ theorem ausstr_rechnung136 :
     rechnungOrdnungsgemaess ⟨2026, 3, 1⟩ true .schlussrechnung ⟨false, false, false, true, .ja⟩ = some .ja ∧
     rechnungOrdnungsgemaess ⟨2026, 3, 1⟩ true .schlussrechnung ⟨true, false, false, false, .ja⟩ = some .nein ∧
     rechnungOrdnungsgemaess ⟨2026, 3, 1⟩ true .laufendeRechnung ⟨true, false, false, true, .ja⟩ = some .nein ∧
+    rechnungOrdnungsgemaess ⟨2026, 3, 1⟩ true .laufendeRechnung ⟨false, false, true, true, .ja⟩ = some .nein ∧
     rechnungOrdnungsgemaess ⟨2026, 3, 1⟩ false .laufendeRechnung { voll with leichtNachvollziehbar := .offen } = some .offen ∧
     abschlussAnschliessen ⟨2026, 3, 1⟩ true true = some .besteht ∧ abschlussAnschliessen ⟨2026, 3, 1⟩ true false = some .nichtGeregelt ∧
     belegeVorlegen ⟨2026, 3, 1⟩ true = some .besteht ∧ belegeVorlegen ⟨2026, 3, 1⟩ false = some .ausgeschlossen := by decide
@@ -364,5 +366,25 @@ theorem ausstr_schluss138 :
     massnahmenAufheben ⟨2026, 3, 1⟩ false .ja = some .besteht ∧ massnahmenAufheben ⟨2026, 3, 1⟩ true .ja = some .ausgeschlossen ∧
     massnahmenAufheben ⟨2026, 3, 1⟩ true .nein = some .besteht ∧ massnahmenAufheben ⟨2026, 3, 1⟩ true .offen = some .offen ∧
     streitwegBeschraenkt ⟨2026, 3, 1⟩ true = some .ausgeschlossen := by decide
+
+/-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018; § 135 Abs 2 und § 137 Abs 2 erst ab 1. August 2018). -/
+theorem ausstr_beginn134_138 :
+    let d : Datum := ⟨2018, 6, 30⟩
+    let e : Datum := ⟨2018, 7, 31⟩
+    auftragMitLetzterEntscheidung ⟨2004, 12, 31⟩ .laufendeRechnung = none ∧ einschraenkungLaufende e .anderer .nein = none ∧
+    sammelpflicht135 d .ja true 0 = none ∧ besondererAuftrag135 d .ja = none ∧ rechnungOrdnungsgemaess d false .laufendeRechnung ⟨true, true, true, true, .ja⟩ = none ∧
+    abschlussAnschliessen ⟨2004, 12, 31⟩ true true = none ∧ belegeVorlegen ⟨2004, 12, 31⟩ true = none ∧ rechnungsentscheidung ⟨2004, 12, 31⟩ .nein false = none ∧
+    massnahmenNachRechnung ⟨2004, 12, 31⟩ .ja = none ∧
+    ueberAnspruecheEntscheiden e true = none ∧ entnahme137 e 500 (some 1) = none ∧ vermoegensbekenntnis137 e false = none ∧ streitwegBeschraenkt d true = none ∧
+    schlussrechnungErlaeutern d .ja = none ∧ uebergabeAuftrag d true .ja = none ∧ massnahmenAufheben d false .ja = none := by decide
+
+/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+theorem ausstr_erstertag134_138 :
+    (auftragMitLetzterEntscheidung ⟨2005, 1, 1⟩ .laufendeRechnung).isSome = true ∧ (auftragMitLetzterEntscheidung ⟨2005, 1, 1⟩ .antrittsrechnung).isSome = true ∧ (einschraenkungLaufende ⟨2018, 8, 1⟩ .anderer .nein).isSome = true ∧ (sammelpflicht135 ⟨2018, 7, 1⟩ .ja true 0).isSome = true ∧
+    (besondererAuftrag135 ⟨2018, 7, 1⟩ .ja).isSome = true ∧ (rechnungOrdnungsgemaess ⟨2018, 7, 1⟩ false .laufendeRechnung ⟨true, true, true, true, .ja⟩).isSome = true ∧ (abschlussAnschliessen ⟨2005, 1, 1⟩ true true).isSome = true ∧
+    (belegeVorlegen ⟨2005, 1, 1⟩ true).isSome = true ∧ (rechnungsentscheidung ⟨2005, 1, 1⟩ .nein false).isSome = true ∧ (massnahmenNachRechnung ⟨2005, 1, 1⟩ .ja).isSome = true ∧
+    (ueberAnspruecheEntscheiden ⟨2018, 8, 1⟩ true).isSome = true ∧ (entnahme137 ⟨2018, 8, 1⟩ 500 (some 1)).isSome = true ∧ (vermoegensbekenntnis137 ⟨2018, 8, 1⟩ false).isSome = true ∧
+    (streitwegBeschraenkt ⟨2018, 7, 1⟩ true).isSome = true ∧ (schlussrechnungErlaeutern ⟨2018, 7, 1⟩ .ja).isSome = true ∧ (uebergabeAuftrag ⟨2018, 7, 1⟩ true .ja).isSome = true ∧
+    (massnahmenAufheben ⟨2018, 7, 1⟩ false .ja).isSome = true := by decide
 
 end AustrianLawLean.AussStrG.Pflegschaftsrechnung

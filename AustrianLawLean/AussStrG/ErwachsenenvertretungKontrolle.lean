@@ -205,4 +205,24 @@ theorem ausstr_genehmigung131 :
     kostenteilung131 ⟨2026, 3, 1⟩ 500 (some 200) = some ⟨200, 300⟩ ∧ kostenteilung131 ⟨2026, 3, 1⟩ 500 none = none ∧
     kostenteilung131 ⟨2023, 7, 13⟩ 500 (some 200) = none ∧ videoNach131 ⟨2026, 3, 1⟩ = some .besteht := by decide
 
+/-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018; § 131 Abs 4 erst ab 14. Juli 2023). -/
+theorem ausstr_beginn130_131 :
+    let d : Datum := ⟨2018, 6, 30⟩
+    let e : Datum := ⟨2023, 7, 13⟩
+    berichtAufAnordnung d true = none ∧ berichtEinschraenkbar d .nein = none ∧ auskunftVertretung d true .ja = none ∧
+    vereinAlsRechtsbeistand d false .behandlung = none ∧ vereinAlsRechtsbeistand d false .fortpflanzungsunfaehigkeit = none ∧
+    vereinAlsRechtsbeistand d false .wohnortaenderung = none ∧ sachverstaendigeAnzahl d .behandlung = none ∧ sachverstaendigeAnzahl d .fortpflanzungsunfaehigkeit = none ∧
+    sachverstaendigeAnzahl d .wohnortaenderung = none ∧ eindruck131 d .wohnortaenderung = none ∧ eindruck131 d .behandlung = none ∧
+    abklaerung131 d .wohnortaenderung .ja = none ∧ ergaenzendeAbklaerung131 d true = none ∧ eindruckInErstanhoerung131 d true = none ∧
+    fortsetzungNachBehandlung d .behandlung true = none ∧ einleitung131 e true true = none ∧ videoNach131 e = none := by decide
+
+/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+theorem ausstr_erstertag130_131 :
+    (berichtAufAnordnung ⟨2018, 7, 1⟩ true).isSome = true ∧ (berichtEinschraenkbar ⟨2018, 7, 1⟩ .nein).isSome = true ∧ (auskunftVertretung ⟨2018, 7, 1⟩ true .ja).isSome = true ∧
+    (vereinAlsRechtsbeistand ⟨2018, 7, 1⟩ false .behandlung).isSome = true ∧ (vereinAlsRechtsbeistand ⟨2018, 7, 1⟩ false .fortpflanzungsunfaehigkeit).isSome = true ∧ (vereinAlsRechtsbeistand ⟨2018, 7, 1⟩ false .wohnortaenderung).isSome = true ∧
+    (sachverstaendigeAnzahl ⟨2018, 7, 1⟩ .behandlung).isSome = true ∧ (sachverstaendigeAnzahl ⟨2018, 7, 1⟩ .fortpflanzungsunfaehigkeit).isSome = true ∧ (sachverstaendigeAnzahl ⟨2018, 7, 1⟩ .wohnortaenderung).isSome = true ∧
+    (eindruck131 ⟨2018, 7, 1⟩ .wohnortaenderung).isSome = true ∧ (eindruck131 ⟨2018, 7, 1⟩ .behandlung).isSome = true ∧ (abklaerung131 ⟨2018, 7, 1⟩ .wohnortaenderung .ja).isSome = true ∧
+    (ergaenzendeAbklaerung131 ⟨2018, 7, 1⟩ true).isSome = true ∧ (eindruckInErstanhoerung131 ⟨2018, 7, 1⟩ true).isSome = true ∧ (fortsetzungNachBehandlung ⟨2018, 7, 1⟩ .behandlung true).isSome = true ∧
+    (einleitung131 ⟨2023, 7, 14⟩ true true).isSome = true ∧ (videoNach131 ⟨2023, 7, 14⟩).isSome = true := by decide
+
 end AustrianLawLean.AussStrG.ErwachsenenvertretungKontrolle

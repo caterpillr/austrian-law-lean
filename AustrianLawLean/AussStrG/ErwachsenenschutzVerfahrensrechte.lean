@@ -162,4 +162,19 @@ theorem ausstr_mindestinhalt116a :
     mindestinhaltGenuegt ⟨2026, 3, 1⟩ true .ja = some .besteht ∧ mindestinhaltGenuegt ⟨2026, 3, 1⟩ true .nein = some .nichtGeregelt ∧
     mindestinhaltGenuegt ⟨2026, 3, 1⟩ true .offen = some .offen ∧ mindestinhaltGenuegt ⟨2026, 3, 1⟩ false .ja = some .nichtGeregelt := by decide
 
+/-- Am Tag vor dem Beginn (30. Juni 2018) gibt keine Funktion ein Ergebnis. -/
+theorem ausstr_beginn116a :
+    let d : Datum := ⟨2018, 6, 30⟩
+    alleAntraegeZuBeruecksichtigen d false = none ∧ beideRekurseZuPruefen d true true = none ∧ eigenesRechtsmittelNebenVertreter d true = none ∧
+    fertigungOghNoetig d true = none ∧ eigenhaendigZuzustellen d .bestellung = none ∧ eigenhaendigZuzustellen d .einstweiligeBestellung = none ∧
+    eigenhaendigZuzustellen d .andererBeschluss = none ∧ erlaeuterungDurchRechtsbeistand d .bestellung = none ∧ zustellungWirksam116a d .ja true .ja = none ∧
+    mindestinhaltGenuegt d true .ja = none := by decide
+
+/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+theorem ausstr_erstertag116a :
+    (alleAntraegeZuBeruecksichtigen ⟨2018, 7, 1⟩ false).isSome = true ∧ (beideRekurseZuPruefen ⟨2018, 7, 1⟩ true true).isSome = true ∧ (eigenesRechtsmittelNebenVertreter ⟨2018, 7, 1⟩ true).isSome = true ∧
+    (fertigungOghNoetig ⟨2018, 7, 1⟩ true).isSome = true ∧ (eigenhaendigZuzustellen ⟨2018, 7, 1⟩ .bestellung).isSome = true ∧ (eigenhaendigZuzustellen ⟨2018, 7, 1⟩ .einstweiligeBestellung).isSome = true ∧
+    (eigenhaendigZuzustellen ⟨2018, 7, 1⟩ .andererBeschluss).isSome = true ∧ (erlaeuterungDurchRechtsbeistand ⟨2018, 7, 1⟩ .bestellung).isSome = true ∧ (zustellungWirksam116a ⟨2018, 7, 1⟩ .ja true .ja).isSome = true ∧
+    (mindestinhaltGenuegt ⟨2018, 7, 1⟩ true .ja).isSome = true := by decide
+
 end AustrianLawLean.AussStrG.ErwachsenenschutzVerfahrensrechte

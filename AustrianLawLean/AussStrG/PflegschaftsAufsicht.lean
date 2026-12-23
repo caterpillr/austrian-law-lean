@@ -7,7 +7,7 @@ import AustrianLawLean.AussStrG.Geltung
 # Genehmigung von Rechtshandlungen und Aufsicht über das Vermögen (§§ 132 und 133 AußStrG)
 
 Wie das Gericht über die Genehmigung einer Rechtshandlung einer vertretenen Person entscheidet und wann es deren Vermögen erforschen und die Verwaltung überwachen muss. Gilt für Kinder unter Obsorge und
-für Menschen mit Erwachsenenvertretung. **Ab wann:** in der heutigen Fassung seit 1. Juli 2018 (§ 207m Abs 1); für frühere Tage ‚none‘. Welche Rechtshandlungen der Genehmigung bedürfen und die Mündelgeldanlage stehen in `ABGB.KindesvermoegenAufsicht`
+für Menschen mit Erwachsenenvertretung. **Ab wann:** in der heutigen Fassung seit 1. Juli 2018 (§ 207m Abs 1), § 133 Abs 4 ist seit 1. Jänner 2005 unverändert; für frühere Tage ‚none‘. Welche Rechtshandlungen der Genehmigung bedürfen und die Mündelgeldanlage stehen in `ABGB.KindesvermoegenAufsicht`
 und `ABGB.MuendelgeldAnlage`, die Rechnungslegung in `AussStrG.Pflegschaftsrechnung`.
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 132 (`NOR40192633`), § 133 (`NOR40192634`).
@@ -171,8 +171,8 @@ inductive Massnahme133 where
 /-- **§ 133 Abs 4:** Kann das Gericht diese Maßnahme setzen? Die genannten ja; andere bleiben offen („insbesondere“).
     * @key 20003047/p133/abs4 -/
 def massnahme133 (tag : Datum) : Massnahme133 → Option Ausgang
-  | .anderes => nurGeltend 133 1 tag .offen
-  | _ => nurGeltend 133 1 tag .besteht
+  | .anderes => nurGeltend 133 4 tag .offen
+  | _ => nurGeltend 133 4 tag .besteht
 
 def v0 : Vermoegen133 := ⟨.ja, false, some 1500000, some 0, .nein⟩
 
@@ -202,8 +202,24 @@ theorem ausstr_ueberwachung_angehoerige :
     ueberwachungPflicht ⟨2026, 3, 1⟩ .traegerOderVerein v0 .nein = some .nichtGeregelt ∧ ueberwachungPflicht ⟨2026, 3, 1⟩ .traegerOderVerein v0 .ja = some .besteht ∧
     erforschungPflicht ⟨2026, 3, 1⟩ .ja = some .besteht ∧ erforschungPflicht ⟨2026, 3, 1⟩ .nein = some .nichtGeregelt := by decide
 
+/-- Bis einschließlich 15 000 Euro kommt es auf ‚wesentlich‘ nicht an. -/
+theorem ausstr_grenze133 :
+    wesentlichUeberGrenze (some 1500000) .ja = .nein ∧ wesentlichUeberGrenze (some 1500001) .ja = .ja ∧ grenze133 = 1500000 := by decide
+
 theorem ausstr_massnahmen133 :
     massnahme133 ⟨2026, 3, 1⟩ .sperreVonGuthaben = some .besteht ∧ massnahme133 ⟨2026, 3, 1⟩ .anderes = some .offen ∧
-    massnahme133 ⟨2018, 6, 30⟩ .auftrag = none := by decide
+    massnahme133 ⟨2018, 6, 30⟩ .auftrag = some .besteht ∧ massnahme133 ⟨2004, 12, 31⟩ .auftrag = none := by decide
+
+/-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018). -/
+theorem ausstr_beginn132_133 :
+    let d : Datum := ⟨2018, 6, 30⟩
+    entscheidungZulaessig132 d .abweichendeFassung = none ∧ begruendungAusreichend132 d true true true = none ∧ bestaetigungAufUrkunde d true true = none ∧
+    sachverstaendiger132 d true = none ∧ erforschungPflicht d .ja = none ∧ ueberwachungPflicht d .naheAngehoerige v0 .nein = none ∧ massnahme133 ⟨2004, 12, 31⟩ .anderes = none := by decide
+
+/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+theorem ausstr_erstertag132_133 :
+    (entscheidungZulaessig132 ⟨2018, 7, 1⟩ .abweichendeFassung).isSome = true ∧ (begruendungAusreichend132 ⟨2018, 7, 1⟩ true true true).isSome = true ∧ (bestaetigungAufUrkunde ⟨2018, 7, 1⟩ true true).isSome = true ∧
+    (sachverstaendiger132 ⟨2018, 7, 1⟩ true).isSome = true ∧ (erforschungPflicht ⟨2018, 7, 1⟩ .ja).isSome = true ∧ (ueberwachungPflicht ⟨2018, 7, 1⟩ .naheAngehoerige v0 .nein).isSome = true ∧
+    (massnahme133 ⟨2005, 1, 1⟩ .anderes).isSome = true := by decide
 
 end AustrianLawLean.AussStrG.PflegschaftsAufsicht

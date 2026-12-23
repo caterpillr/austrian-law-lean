@@ -9,7 +9,7 @@ import AustrianLawLean.AussStrG.Geltung
 # Zustellung, Kosten, Öffentlichkeit, Auskünfte in Pflegschaftssachen (§§ 139 bis 142 AußStrG)
 
 Was in Verfahren über das Vermögen einer vertretenen Person für Zustellung, Kostenersatz und Abänderung gilt, wer an Verhandlungen teilnehmen und davon berichten darf, wem das Gericht Auskunft gibt und wie im gemeinschaftlichen
-Akt zugestellt wird. **Ab wann:** in der heutigen Fassung seit 1. Juli 2018 (§ 207m Abs 1); § 142 ist seit 1. Jänner 2005 unverändert. Für frühere Tage ‚none‘. § 116a selbst steht in `AussStrG.ErwachsenenschutzVerfahrensrechte`,
+Akt zugestellt wird. **Ab wann:** in der heutigen Fassung seit 1. Juli 2018 (§ 207m Abs 1); § 139 Abs 2, § 140 Abs 2 und 3 und § 142 sind seit 1. Jänner 2005 unverändert. Für frühere Tage ‚none‘. § 116a selbst steht in `AussStrG.ErwachsenenschutzVerfahrensrechte`,
 die Öffentlichkeit des allgemeinen Verfahrens in `AussStrG.Verhandlung`, die Akteneinsicht (§ 22 mit § 219 ZPO) in den Modulen zur Verfahrensführung.
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 139 (`NOR40192639`), § 140 (`NOR40192640`), § 141 (`NOR40192641`), § 142 (`NOR40046770`).
@@ -94,12 +94,12 @@ def sinngemaessesVerfahrensrecht (tag geburtstag : Datum) : Option Ausgang :=
   nurGeltend 139 1 tag (if geburtstag.vollendetAmAnfang tag 14 then .besteht else .ausgeschlossen)
 
 /-- **§ 139 Abs 2:** Findet ein Kostenersatz statt? Nein. -/
-def kostenersatz139 (tag : Datum) : Option Ausgang := nurGeltend 139 1 tag .ausgeschlossen
+def kostenersatz139 (tag : Datum) : Option Ausgang := nurGeltend 139 2 tag .ausgeschlossen
 
 /-- **§ 139 Abs 2:** Findet ein Abänderungsverfahren statt? Nein, wie es `Abaenderungsantrag.abaenderungAusgeschlossen` für diese Verfahren sagt.
     * @key 20003047/p139/abs2 -/
 def abaenderung139 (tag : Datum) : Option Ausgang :=
-  nurGeltend 139 1 tag (if abaenderungAusgeschlossen .vermoegensrechteGesetzlichVertretener then .ausgeschlossen else .nichtGeregelt)
+  nurGeltend 139 2 tag (if abaenderungAusgeschlossen .vermoegensrechteGesetzlichVertretener then .ausgeschlossen else .nichtGeregelt)
 
 /-- **§ 140 Abs 1:** Darf die Verhandlung öffentlich sein? Nicht öffentlich ist die Regel; das Gericht kann die Öffentlichkeit herstellen, wenn sich keine Partei dagegen ausspricht, keine Umstände des Privat- und Familienlebens erörtert werden
     und es mit dem Wohl vereinbar ist. Ohne eine der Voraussetzungen ausgeschlossen. Diese Sonderregel geht § 19 Abs 1 (`Verhandlung.oeffentlich`) vor.
@@ -245,5 +245,23 @@ theorem ausstr_amtshilfe141 :
     zustellungAnBevollmaechtigten ⟨2026, 3, 1⟩ false true false = some .nichtGeregelt ∧
     zustellungAnBevollmaechtigten ⟨2026, 3, 1⟩ true false false = some .nichtGeregelt ∧
     zustellungAnBevollmaechtigten ⟨2005, 1, 1⟩ true true false = some .besteht := by decide
+
+/-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018; §§ 139 Abs 2, 140 Abs 2 und 3 und 142 vor dem 1. Jänner 2005). -/
+theorem ausstr_beginn139_142 :
+    let d : Datum := ⟨2018, 6, 30⟩
+    zustellungAnVertretene d = none ∧ sinngemaessesVerfahrensrecht d ⟨1950, 1, 1⟩ = none ∧ kostenersatz139 ⟨2004, 12, 31⟩ = none ∧ abaenderung139 ⟨2004, 12, 31⟩ = none ∧
+    oeffentlichkeitHerstellbar d true true .ja = none ∧ teilnahme140 d .andere = none ∧ teilnahme140 d .jugendhilfetraeger = none ∧
+    veroeffentlichung140 ⟨2004, 12, 31⟩ .ja true = none ∧ geheimhaltungVerpflichten ⟨2004, 12, 31⟩ .ja = none ∧
+    geheimhaltungsbeschlussAnfechtbar ⟨2004, 12, 31⟩ = none ∧
+    auskunftErteilen d .vertretenePerson false false .gesundheit .nein = none ∧ amtshilfeZulaessig d ⟨.ja, .ja, .ja, .ja⟩ = none ∧
+    verstaendigungUnterbleiben d true .ja = none ∧ zustellungAnBevollmaechtigten ⟨2004, 12, 31⟩ true true false = none := by decide
+
+/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+theorem ausstr_erstertag139_142 :
+    (zustellungAnVertretene ⟨2018, 7, 1⟩).isSome = true ∧ (sinngemaessesVerfahrensrecht ⟨2018, 7, 1⟩ ⟨1950, 1, 1⟩).isSome = true ∧ (kostenersatz139 ⟨2005, 1, 1⟩).isSome = true ∧
+    (abaenderung139 ⟨2005, 1, 1⟩).isSome = true ∧ (oeffentlichkeitHerstellbar ⟨2018, 7, 1⟩ true true .ja).isSome = true ∧ (teilnahme140 ⟨2018, 7, 1⟩ .andere).isSome = true ∧
+    (teilnahme140 ⟨2018, 7, 1⟩ .jugendhilfetraeger).isSome = true ∧ (veroeffentlichung140 ⟨2005, 1, 1⟩ .ja true).isSome = true ∧ (geheimhaltungVerpflichten ⟨2005, 1, 1⟩ .ja).isSome = true ∧
+    (geheimhaltungsbeschlussAnfechtbar ⟨2005, 1, 1⟩).isSome = true ∧ (auskunftErteilen ⟨2018, 7, 1⟩ .vertretenePerson false false .gesundheit .nein).isSome = true ∧ (amtshilfeZulaessig ⟨2018, 7, 1⟩ ⟨.ja, .ja, .ja, .ja⟩).isSome = true ∧
+    (verstaendigungUnterbleiben ⟨2018, 7, 1⟩ true .ja).isSome = true ∧ (zustellungAnBevollmaechtigten ⟨2005, 1, 1⟩ true true false).isSome = true := by decide
 
 end AustrianLawLean.AussStrG.PflegschaftsVerfahrensschutz

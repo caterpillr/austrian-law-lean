@@ -407,6 +407,7 @@ theorem ausstr_befristung123 :
     befristungZulaessig123 ⟨2026, 12, 1⟩ ⟨2026, 12, 1⟩ ⟨2031, 12, 2⟩ = some .ausgeschlossen ∧
     befristungZulaessig123 ⟨2024, 1, 10⟩ ⟨2024, 1, 10⟩ ⟨2027, 1, 10⟩ = some .besteht ∧
     befristungZulaessig123 ⟨2024, 1, 10⟩ ⟨2024, 1, 10⟩ ⟨2028, 1, 10⟩ = some .offen ∧
+    befristungZulaessig123 ⟨2024, 1, 10⟩ ⟨2024, 1, 10⟩ ⟨2029, 1, 10⟩ = some .offen ∧
     befristungZulaessig123 ⟨2024, 1, 10⟩ ⟨2024, 1, 10⟩ ⟨2029, 1, 11⟩ = some .ausgeschlossen := by decide +kernel
 
 theorem ausstr_kosten124 :
@@ -434,5 +435,26 @@ theorem ausstr_rekurs_angehoerige :
     kenntnisGeben127 ⟨2026, 3, 1⟩ .sonstige false = some .nichtGeregelt ∧ kenntnisGeben127 ⟨2026, 3, 1⟩ .lebensgefaehrte false = some .besteht ∧
     kenntnisGeben127 ⟨2026, 3, 1⟩ .eingetragenerPartner false = some .besteht ∧ anhoeren127 ⟨2026, 3, 1⟩ false = some .besteht ∧
     anhoeren127 ⟨2026, 3, 1⟩ true = some .nichtGeregelt := by decide
+
+/-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018). -/
+theorem ausstr_beginn120a_127 :
+    let d : Datum := ⟨2018, 6, 30⟩
+    sachverstaendigerBeiziehen d .ja true = none ∧ gutachtenOrdnungsgemaess d ⟨true, true, true, true⟩ = none ∧ verhandlungDurchfuehren d .ja true = none ∧
+    zuLaden121 d .rechtsbeistand = none ∧ amAufenthaltsort121 d .ja .ja = none ∧ ohnePersonVerhandeln d .ja .ja = none ∧ verlesen121 d true .ja = none ∧
+    beiziehung121 d true .ja = none ∧ informationNichtRechtskundiger d false = none ∧ einstellungOderBestellung d .ja = none ∧
+    einstellungBeschluss122 d true true = none ∧ mitteilungEinstellung d true true = none ∧ beschlussVollstaendig123 d false ⟨true, true, false, false, true, true⟩ = none ∧
+    befristungZulaessig123 d d ⟨2020, 1, 1⟩ = none ∧ begruendungUndDarstellung d = none ∧ befristungAnfechtbar d = none ∧
+    vorlaeufigeWirksamkeit125 d = none ∧ verstaendigen126 d ⟨.ja, true, true⟩ = none ∧ kenntnisGeben127 d .ehegatte false = none ∧
+    anhoeren127 d false = none ∧ rekursAngehoerige127 d .elternteil false .personDesVertreters = none := by decide
+
+/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+theorem ausstr_erstertag120a_127 :
+    (sachverstaendigerBeiziehen ⟨2018, 7, 1⟩ .ja true).isSome = true ∧ (gutachtenOrdnungsgemaess ⟨2018, 7, 1⟩ ⟨true, true, true, true⟩).isSome = true ∧ (verhandlungDurchfuehren ⟨2018, 7, 1⟩ .ja true).isSome = true ∧
+    (zuLaden121 ⟨2018, 7, 1⟩ .rechtsbeistand).isSome = true ∧ (amAufenthaltsort121 ⟨2018, 7, 1⟩ .ja .ja).isSome = true ∧ (ohnePersonVerhandeln ⟨2018, 7, 1⟩ .ja .ja).isSome = true ∧
+    (verlesen121 ⟨2018, 7, 1⟩ true .ja).isSome = true ∧ (beiziehung121 ⟨2018, 7, 1⟩ true .ja).isSome = true ∧ (informationNichtRechtskundiger ⟨2018, 7, 1⟩ false).isSome = true ∧
+    (einstellungOderBestellung ⟨2018, 7, 1⟩ .ja).isSome = true ∧ (einstellungBeschluss122 ⟨2018, 7, 1⟩ true true).isSome = true ∧ (mitteilungEinstellung ⟨2018, 7, 1⟩ true true).isSome = true ∧
+    (beschlussVollstaendig123 ⟨2018, 7, 1⟩ false ⟨true, true, false, false, true, true⟩).isSome = true ∧ (befristungZulaessig123 ⟨2018, 7, 1⟩ ⟨2018, 7, 1⟩ ⟨2020, 1, 1⟩).isSome = true ∧ (begruendungUndDarstellung ⟨2018, 7, 1⟩).isSome = true ∧
+    (befristungAnfechtbar ⟨2018, 7, 1⟩).isSome = true ∧ (vorlaeufigeWirksamkeit125 ⟨2018, 7, 1⟩).isSome = true ∧ (verstaendigen126 ⟨2018, 7, 1⟩ ⟨.ja, true, true⟩).isSome = true ∧
+    (kenntnisGeben127 ⟨2018, 7, 1⟩ .ehegatte false).isSome = true ∧ (anhoeren127 ⟨2018, 7, 1⟩ false).isSome = true ∧ (rekursAngehoerige127 ⟨2018, 7, 1⟩ .elternteil false .personDesVertreters).isSome = true := by decide
 
 end AustrianLawLean.AussStrG.ErwachsenenvertreterBeschluss
