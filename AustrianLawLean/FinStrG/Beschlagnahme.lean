@@ -399,6 +399,7 @@ def ohneEinwand : Einwand := ⟨false, false, true, true⟩
 /-- Wo sich die Lesarten trennen: wenn nur der Beschuldigte abwesend ist. Grenztag 15. August 2018. -/
 theorem versiegelung_lesarten :
     zuVersiegeln ⟨2026, 3, 2⟩ false { ohneEinwand with beschuldigterAnwesend := false } = false ∧ zuVersiegelnWeit ⟨2026, 3, 2⟩ false { ohneEinwand with beschuldigterAnwesend := false } = true ∧ zuVersiegelnWeit ⟨2026, 3, 2⟩ false ohneEinwand = false ∧
+    zuVersiegelnWeit ⟨2026, 3, 2⟩ true { ohneEinwand with verschwiegenerAnwesend := false } = true ∧ zuVersiegelnWeit ⟨2026, 3, 2⟩ false { ohneEinwand with verschwiegenerAnwesend := false } = false ∧
     zuVersiegelnWeit ⟨2026, 3, 2⟩ true { ohneEinwand with vomVerschwiegenen := true } = true ∧ zuVersiegelnWeit ⟨2018, 8, 14⟩ false { ohneEinwand with beschuldigterAnwesend := false } = false ∧ zuVersiegelnWeit ⟨2018, 8, 15⟩ false { ohneEinwand with beschuldigterAnwesend := false } = true := by
   decide +kernel
 
