@@ -99,6 +99,9 @@ Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz
   In Punkt 7.3 zählt er bei Störung durch die Sachwalterin auch die Einbeziehung des Sachwalterschaftsgerichts zu den
   zumutbaren Maßnahmen. Im Modell: `alleZumutbarenErgriffen`, `ohnePflegezusage`. Abgefragt am 23. 12. 2026: Norm
   `KSchG §27i` (Justiz) ergibt weiterhin nur die vier hier genannten Rechtssätze, keiner zur Abhilfe.
+* **OGH 24. 2. 2010, 3 Ob 268/09x** (ECLI:AT:OGH0002:2010:0030OB00268.09X.0224.000, Verbandsverfahren zu einer Kündigungsklausel; gefunden
+  mit der Suche in den Entscheidungstexten, `--entscheidungstexte`): »Der Heimträger ist daher verpflichtet, alle zumutbaren Maßnahmen gegen die Störung zu ergreifen, dazu gehört allenfalls auch das Bemühen um eine (psychotherapeutische oder psychologische) Behandlung oder die Durchführung medizinischer Maßnahmen.«
+  Weil die Klausel diese Verpflichtungen nicht nannte, war sie unzulässig; der Satz trägt dort also die Entscheidung. Im Modell: `alleZumutbarenErgriffen`.
 * **RS0124627, RS0124628** (OGH 8 Ob 119/08w; 7 Ob 91/09x, ECLI:AT:OGH0002:2009:RS0124627,
   ECLI:AT:OGH0002:2009:RS0124628): Beide Rechtssätze betreffen je eine bestimmte AGB-Klausel: »Der
   Heimträger ist weiters berechtigt, den Vertrag bei besonders schwerwiegenden Verstößen des
@@ -194,14 +197,14 @@ vereinfacht (`ende = Kündigungsmonat + Frist`). (2) Heimträger und Bewohner we
   `Wertung` (Voreinstellung `offen`): bei einem sonstigen Grund ist der Ausgang `Ergebnis.wichtigerGrundOffen`, bis das Gericht
   gewertet hat.
 * **Die Abhilfe: alle zumutbaren Maßnahmen (Issue #873, `alleZumutbarenErgriffen`,
-  `ohneMassnahmeGenuegt`, `unterlassene_massnahme_kein_grund`, `ohne_zumutbare_massnahme_lesarten`):** Der Wortlaut nennt die
+  `ohneMassnahmeGenuegt`, `unterlassene_massnahme_kein_grund`):** Der Wortlaut nennt die
   „ergriffenen zumutbaren Maßnahmen zur Abhilfe“. Die ErläutRV 202 BlgNR XXII. GP, zu § 27i, verlangen, ‚dass der Träger
   alle ihm zumutbaren Maßnahmen gegen die Störung des Heimbetriebs durch den betreffenden Bewohner ergriffen hat‘
   (`https://www.parlament.gv.at/dokument/XXII/I/202/fname_007567.pdf`). Der Justizausschuss (AB 377 BlgNR XXII. GP,
   Feststellung, dort mit ‚§ 27i Abs. 2 Z 3‘ bezeichnet, dem Inhalt nach Abs 1 Z 3) hält fest, der Träger habe ‚im
   Allgemeinen auch für eine entsprechende medizinische, psychotherapeutische oder psychologische Behandlung‘ des Bewohners
   zu sorgen (`https://www.parlament.gv.at/dokument/XXII/I/377/fname_014419.pdf`; beide Fundstellen abgerufen am 23. 12. 2026).
-  Der OGH hat den Satz der Erläuterungen übernommen (7 Ob 102/16z, siehe Rechtsprechung).
+  Der OGH verlangt dasselbe (3 Ob 268/09x, tragend bei der Prüfung einer Klausel; 7 Ob 102/16z mit dem Satz der Erläuterungen; siehe Rechtsprechung).
   Das Modell führt deshalb die Wertung `alleZumutbarenErgriffen`: Ist eine zumutbare Maßnahme unterblieben, liegt der Grund
   nicht vor, auch wenn andere ergriffen wurden. Ob die Behandlung im Einzelfall zumutbar war, entscheidet der Aufrufer
   (‚im Allgemeinen‘ ist keine ausnahmslose Regel).
@@ -228,11 +231,11 @@ vereinfacht (`ende = Kündigungsmonat + Frist`). (2) Heimträger und Bewohner we
 **Wortlaut:** § 27i Abs 1 Z 3 KSchG: „trotz der von diesem dagegen ergriffenen zumutbaren Maßnahmen zur Abhilfe“ (NOR40050349)
 
 **Rechtsprechung:** OGH 7 Ob 102/16z, 6. 7. 2016, Punkt C.II.6: »Zum zweiten setzt die wirksame Kündigung voraus, dass der Träger alle ihm zumutbaren Maßnahmen gegen die Störung des Heimbetriebs durch den betreffenden Bewohner ergriffen hat.«
-»Zum vierten wird sich der Träger auf diesen Kündigungsgrund nicht berufen können, wenn er sich vertraglich zu besonderen Pflegeleistungen dem betreffenden Bewohner gegenüber verpflichtet hat« (Obersatz in einem Sicherungsverfahren).
+»Zum vierten wird sich der Träger auf diesen Kündigungsgrund nicht berufen können, wenn er sich vertraglich zu besonderen Pflegeleistungen dem betreffenden Bewohner gegenüber verpflichtet hat« (Obersatz in einem Sicherungsverfahren, dort nicht angewendet). Zu den Maßnahmen ebenso OGH 3 Ob 268/09x, 24. 2. 2010, bei der Prüfung einer Klausel.
 
 **Modell:** folgt dem OGH, beides als Wertung mit Voreinstellung `offen` (`alleZumutbarenErgriffen`, `ohnePflegezusage`);
 `unterlassene_massnahme_kein_grund` zeigt, dass eine ergriffene Maßnahme allein nicht genügt. Wo Wortlaut und Rechtsprechung bei
-fehlender Maßnahme auseinandergehen können, bleibt es `offen` (`ohne_zumutbare_massnahme_lesarten`).
+fehlender Maßnahme auseinandergehen können, bleibt es `offen` (`ohneMassnahmeGenuegt`).
 
 ## Nicht modelliert
 
@@ -241,17 +244,19 @@ fehlender Maßnahme auseinandergehen können, bleibt es `offen` (`ohne_zumutbare
   unverbindliche Vereinbarungen), § 27h Abs 1 Satz 2 (Bestätigung der Kündigung), § 27i Abs 2 (das
   Gerichtsverfahren und der Beschluss über die Höhe, nur die 14-Tage-Regel als Eingabe) und Abs 3
   (Verständigung des Sozialhilfeträgers).
+* Störungen durch Angehörige: Sie laufen über `Grund.sonstiger`. Der OGH verlangt dafür hohe Anforderungen (7 Ob 102/16z, Punkt 7.3);
+  Ermahnung und Abhilfe prüft das Modell dort nicht, sie gehören in die Wertung `gleichwertig`.
 * Das Heimaufenthaltsgesetz (Freiheitsbeschränkungen) und die Landesheimgesetze; die Klauselkontrolle
   nach § 6 KSchG; das Verhältnis zum Pflegegeld (Taschengeld bei Heimaufenthalt, § 13 BPGG).
 * Die Zumutbarkeit nach § 27i Abs 1 Z 3 (Wertung, Parameter `unzumutbar`; das Modell entscheidet sie nicht), die Prüfung, ob die Einrichtung die
   Leistungen im Sinn von § 27d Abs 2 erbringt (der Aufrufer meldet nur, ob die Angabe oder der Hinweis
   im Vertrag steht).
-* Der zeitliche Geltungsbereich: Das Modell prüft kein Datum. Nach § 41a Abs 17 KSchG treten die §§ 27b bis 27i ‚mit 1. Juli
-  2004 in Kraft. Sie sind nur auf Sachverhalte anzuwenden, die nach diesem Zeitpunkt verwirklicht werden.‘ Das gilt auch für
-  ältere Verträge; ob der maßgebliche Sachverhalt später liegt, stellt der Aufrufer fest. Wortlaut nach dem vom
-  Justizausschuss beschlossenen Gesetzestext (AB 377 BlgNR XXII. GP,
-  `https://www.parlament.gv.at/dokument/XXII/I/377/fname_014420.pdf`, abgerufen am 23. 12. 2026), nicht nach dem RIS
-  geprüft. Der Ausschussbericht hält dazu fest, dass sonst keine Rückwirkung auf vor dem 1. 7. 2004 geschlossene Verträge
+* Der zeitliche Geltungsbereich: Das Modell prüft kein Datum. § 41a Abs 17 KSchG (`NOR40280301`): „Die §§ 27b bis 27i, 28a und 42 in der Fassung des Bundesgesetzes BGBl. I Nr. 12/2004 treten mit 1. Juli 2004 in Kraft. Sie sind nur auf Sachverhalte anzuwenden, die nach diesem Zeitpunkt verwirklicht werden.“
+  Auf den Tag des Vertrags stellt der Absatz nicht ab; ob der maßgebliche Sachverhalt später liegt, stellt der Aufrufer fest.
+  Für § 27d gelten spätere Übergangsregeln: Abs 1 Z 6 (Offenlegung) und Abs 6 gelten nicht für Verträge, die vor dem 1. Juli
+  2007 geschlossen wurden (§ 41a Abs 19), und § 27d in der Fassung BGBl. I Nr. 58/2018 gilt seit 1. August 2018 (Abs 34);
+  `fehlend` und `genehmigung` antworten nur nach der geltenden Fassung.
+  Der Ausschussbericht (AB 377 BlgNR XXII. GP) hält zu Abs 17 fest, dass sonst keine Rückwirkung auf vor dem 1. 7. 2004 geschlossene Verträge
   stattfindet, und geht von einer Anpassung in angemessener Zeit aus.
 
 Keine Rechtsauskunft. Siehe README.
@@ -536,7 +541,7 @@ structure Kuendigung where
 
 /-- Der Grund liegt nach den Tatbeständen des § 27i Abs 1 vor, als `Wertung`: Bei Z 3 Kleene-„und“ aus der ordnungsgemäßen
     Ermahnung und den Wertungen `alleZumutbarenErgriffen`, `ohnePflegezusage` und `unzumutbar` (Fortsetzung nicht mehr
-    zumutbar) sowie „eine Maßnahme ergriffen oder ohne Maßnahme genügt“ (`abhilfeErgriffen`, `ohneMassnahmeGenuegt`): Steht ein
+    zumutbar) sowie ‚eine Maßnahme ergriffen oder ohne Maßnahme genügt‘ (`abhilfeErgriffen`, `ohneMassnahmeGenuegt`): Steht ein
     Glied auf `nein`, ist das Ergebnis `nein`, auch bei offenen Wertungen; sind alle `ja`, ist es `ja`, sonst `offen`. Bei
     `sonstiger` entscheidet die Wertung `gleichwertig` (RS0130860). Die übrigen Tatbestände sind aus den Tatsachen
     entschieden. -/

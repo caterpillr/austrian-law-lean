@@ -90,10 +90,10 @@ theorem frage_tod_vorauszahlung :
 open KSchG.Heimvertrag in
 /-- **Frage:** Mein Vater stört den Heimbetrieb schwer. Das Heim hat ihn ermahnt und mit ihm gesprochen, aber keine
     zumutbare Behandlung organisiert. Darf es trotzdem kündigen?
-    **Antwort:** Nein, unter der Annahme, dass die Behandlung dem Heim zumutbar war: Der OGH (7 Ob 102/16z, nach
-    ErläutRV 202 BlgNR XXII. GP) verlangt, dass der Träger alle ihm zumutbaren Maßnahmen ergriffen hat. Dass er im Allgemeinen
+    **Antwort:** Nein, nicht wegen der Störung (§ 27i Abs 1 Z 3 KSchG), unter der Annahme, dass die Behandlung dem Heim
+    zumutbar war: Der OGH (3 Ob 268/09x; 7 Ob 102/16z, nach ErläutRV 202 BlgNR XXII. GP) verlangt, dass der Träger alle ihm zumutbaren Maßnahmen ergriffen hat. Dass er im Allgemeinen
     auch für eine entsprechende medizinische, psychotherapeutische oder psychologische Behandlung zu sorgen hat, hält der
-    Justizausschuss fest (AB 377 BlgNR XXII. GP). -/
+    Justizausschuss fest (AB 377 BlgNR XXII. GP). Andere Kündigungsgründe (etwa Z 2 oder Z 4) betrifft die Antwort nicht. -/
 theorem frage_stoerung_massnahme_unterlassen (w : Grundlagen.Wertung.Wertung) :
     grundLiegtVorW
       { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := true, alleZumutbarenErgriffen := .nein,
@@ -103,7 +103,7 @@ theorem frage_stoerung_massnahme_unterlassen (w : Grundlagen.Wertung.Wertung) :
 open KSchG.Heimvertrag in
 /-- **Frage:** Es gab gegen die Störungen gar keine Maßnahme, die dem Heim zumutbar gewesen wäre. Kann es kündigen, obwohl
     es keine ergriffen hat?
-    **Antwort:** Offen. Nach dem OGH (7 Ob 102/16z) und den Materialien kommt es darauf an, dass alle zumutbaren Maßnahmen ergriffen wurden; der Wortlaut spricht
+    **Antwort:** Offen. Nach dem OGH (3 Ob 268/09x, 7 Ob 102/16z) und den Materialien kommt es darauf an, dass alle zumutbaren Maßnahmen ergriffen wurden; der Wortlaut spricht
     von ‚ergriffenen‘ Maßnahmen. Eine Entscheidung dazu fand sich nicht. Die übrigen Voraussetzungen sind im Beispiel
     angenommen. -/
 theorem frage_stoerung_keine_massnahme_moeglich :
@@ -115,7 +115,8 @@ theorem frage_stoerung_keine_massnahme_moeglich :
 open KSchG.Heimvertrag in
 /-- **Frage:** Das Heim hat sich meiner Mutter gegenüber vertraglich zu besonderen Pflegeleistungen verpflichtet. Darf es ihr kündigen, weil sie den Heimbetrieb schwer stört?
     **Antwort:** Nein, unter der Annahme, dass es eine solche Verpflichtung zu besonderen Pflegeleistungen ist: Nach OGH 7 Ob 102/16z (und ErläutRV 202 BlgNR XXII. GP) kann sich der
-    Träger dann nicht auf § 27i Abs 1 Z 3 berufen. Im Wortlaut steht das nicht. Andere Kündigungsgründe (etwa Z 2 oder Z 4)
+    Träger dann nicht auf § 27i Abs 1 Z 3 berufen. Im Wortlaut steht das nicht, und der OGH hat den Satz dort nur
+    wiedergegeben, nicht angewendet. Andere Kündigungsgründe (etwa Z 2 oder Z 4)
     betrifft die Antwort nicht. -/
 theorem frage_stoerung_pflegezusage :
     pruefeKuendigung
