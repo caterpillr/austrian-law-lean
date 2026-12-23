@@ -106,6 +106,12 @@ def Folge.wenn : Wertung → Folge
   | .nein => .ausgeschlossen
   | .offen => .offen
 
+/-- Ein Satz, der etwas nur anordnet oder einräumt (ohne ‚nur‘, ‚erst‘, ‚höchstens‘): bei Ja besteht die Folge, sonst regelt er nichts. -/
+def Folge.angeordnet : Wertung → Folge
+  | .ja => .besteht
+  | .nein => .nichtGeregelt
+  | .offen => .offen
+
 /-- ‚Nur wenn‘: eine verfehlte Bedingung schließt aus, eine erfüllte beweist allein nichts. -/
 def Folge.nurWenn : Wertung → Folge
   | .ja => .nichtAusgeschlossen

@@ -85,6 +85,12 @@ def fassungAb (aeltesterStand wechsel tag : Datum) : Option Fassung :=
 /-- Die Weiche für die Regeln, die mit der Strafvollzugsnovelle 2026 neu gefasst wurden (§ 181 Abs 34). -/
 def fassung (aeltesterStand tag : Datum) : Option Fassung := fassungAb aeltesterStand novelle2026 tag
 
+/-- Die Tageszählung des Projekts (`Datum.toTag`) beginnt am 1. Jänner 2000; davor zählt sie falsch. -/
+def tageszaehlungBeginn : Datum := ⟨2000, 1, 1⟩
+
+/-- Liegen alle Daten nicht vor dem 1. Jänner 2000? Nur dann rechnet eine Funktion mit Tageszahlen; sonst gibt sie keine Antwort. -/
+def tageRechenbar (daten : List Datum) : Bool := daten.all fun d => !Datum.lt d tageszaehlungBeginn
+
 /-- Verfahrenshilfe nach § 17 Abs 2 Z 1 und 2 StVG: Der heutige Wortlaut gilt seit 1. Juli 2026. -/
 def verfahrenshilfeAb : Datum := ⟨2026, 7, 1⟩
 
@@ -109,5 +115,10 @@ theorem stvgStandGrenzen :
       ∧ fassung standP18c ⟨2026, 1, 1⟩ = some .alt
       ∧ fassung standP22 ⟨2009, 6, 17⟩ = none ∧ fassung standP22 ⟨2009, 6, 18⟩ = some .alt := by
   decide
+
+/-- Der erste Tag der Tageszählung ist rechenbar, der Vortag nicht; ein einziges frühes Datum genügt. -/
+theorem stvgTageRechenbar :
+    tageRechenbar [] = true ∧ tageRechenbar [⟨2000, 1, 1⟩] = true ∧ tageRechenbar [⟨1999, 12, 31⟩] = false
+      ∧ tageRechenbar [⟨2026, 1, 1⟩, ⟨1999, 12, 31⟩] = false ∧ tageRechenbar [⟨1999, 12, 31⟩, ⟨2026, 1, 1⟩] = false := by decide
 
 end AustrianLawLean.StVG.Geltung
