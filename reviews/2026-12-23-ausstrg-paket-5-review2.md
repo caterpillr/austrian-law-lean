@@ -84,3 +84,46 @@ Widersprüche zu ErwSchVG, NO, UbG und Fragen/Erwachsenenschutz nicht systematis
 ## Urteil
 
 **Nach kleinem Fix.** Klasse 1: 5 (alle in Einordnungen, kein Rechenergebnis betroffen). Klasse 2: 3. Klasse 3: 6. Klasse 4: 2.
+
+## Erledigung
+
+Alle 16 Befunde am Normtext und an den Rechtssätzen geprüft; alle tragen.
+
+| Befund | Erledigung |
+| --- | --- |
+| 1 | RS0143717 nach Wortlaut und OGH 6 Ob 198/25y (Rz I.4) neu eingeordnet. Bei RS0143716 steht nun, dass ‚am Tag des Beschlusses geltende Höchstfrist‘ eine Lesart des Modells ist. |
+| 2 | RS0128450 (keine Bindungswirkung) und RS0128267 (kein Kostenersatz) neu eingeordnet. |
+| 3 | RS0130297 und RS0120214 neu eingeordnet, auch RS0130296. |
+| 4 | RS0123647, RS0130542 und RS0123511 nach ihrem Wortlaut; ‚im Modell nicht nachgebaut‘. |
+| 5 | RS0120329 nach Wortlaut, mit dem Hinweis, dass er für die Übertragung nach § 128 Abs 1 (2. ErwSchG) überholt ist. |
+| 6 | Die Frage nennt jährlichen Bericht (§ 259 Abs 1 ABGB), ersten Lebenssituationsbericht (§ 130 Abs 1 AußStrG) und Vermögensangabe (§ 259 Abs 2 ABGB); der Satz prüft die drei mit `pflichten259` und `berichtBis`. |
+| 7 | Je Satz datiert: § 135 Abs 2 Satz 2 und § 137 Abs 2 Satz 2 bis 4 ab 1. Juli 2018, § 137 Abs 2 Satz 5 (seit 2005 gleichlautend, `NOR40046765`) ab 1. Jänner 2005, § 128 Abs 5 ab 1. Juli 2018 mit ‚nichtGeregelt‘ für die Einleitung bis 31. Juli 2018. § 137 Abs 2 Satz 1 lautete im Juli 2018 anders und bleibt beim 1. August. Grenztage beidseitig in den Sätzen; Vorfassungen in `stand/`. |
+| 8 | Zeile in `CORRECTIONS.md`. |
+| 9 bis 14 | Beispiele ergänzt, wie vorgeschlagen. |
+| 15 | RS0133409: ‚gelesen, nicht gerechnet‘. |
+| 16 | Doc-Kommentar von `hoechstfrist`: Höchstgrenze; Ende ist der festgesetzte Tag. |
+
+### Alle Rechtssatz-Einordnungen der neun Module
+
+Jede gegen den Text des Rechtssatzes geprüft (63 Einordnungen, 31 geändert). ‚Geändert‘ heißt: ging über den Text hinaus, traf ihn nicht oder sagte nur, worum es ging. Doc-Kommentare mit derselben Zuschreibung sind mitberichtigt (RS0128129, RS0132309, RS0127997); in der Liste ‚nicht übernommen‘ zu § 137 standen zwei übernommene Rechtssätze.
+
+| Modul | passt | geändert |
+| --- | --- | --- |
+| `ErwachsenenschutzVerfahrensrechte` | RS0126515, RS0134631, RS0143746, RS0132628 | – |
+| `ErwachsenenvertreterVerfahren` | RS0013479, RS0126667, RS0122919, RS0124580, RS0131332, RS0124603, RS0133168, RS0124569, RS0128198, RS0134418, RS0117006, RS0124559, RS0113804, RS0132300, RS0133034 | RS0006610, RS0008526, RS0133906, RS0117005 |
+| `ErwachsenenvertreterBeschluss` | RS0115849, RS0143703, RS0142766, RS0133667, RS0132952, RS0124570 | RS0132754, RS0130296, RS0130297, RS0143716, RS0143717, RS0135408, RS0120214 |
+| `ErwachsenenvertretungAenderung` | RS0143748, RS0133034 | RS0126279, RS0120329, RS0132244, RS0132309, RS0132737 |
+| `ErwachsenenvertretungKontrolle` | – | RS0128129 |
+| `SchutzentscheidungenAusland` | – | – |
+| `PflegschaftsAufsicht` | RS0131514 | RS0123647, RS0130542, RS0126331, RS0123510, RS0123511 |
+| `Pflegschaftsrechnung` | RS0122359 | RS0124287, RS0127361, RS0153226, RS0128450, RS0128267 |
+| `PflegschaftsVerfahrensschutz` | RS0153208, RS0118102, RS0121744 | RS0133409, RS0133749, RS0125886, RS0127997 |
+
+### Mutation
+
+`tools/mutiere.py`, `-j 1`, nur die geänderten oder neu geprüften Definitionen (`rechnungPflicht135`, `antrittsrechnungBis`, `abstandLaufendeZulaessig`, `einschraenkungLaufende`, `entnahme137`, `vermoegensbekenntnis137`, `festsetzungFreieUeberzeugung137`, `vorschuss137`, `eintragungAenderung`, `bestellungWirksam117`, `auskunftErteilen`): 66 gültige Mutanten, 61 getötet, 5 überlebt. Alle fünf sind Index-Mutanten von `nurGeltend` oder `fassungAb` auf einen Absatz mit demselben Geltungsbeginn (gleichwertig).
+
+### Offen
+
+* `Geltung.stand` rechnet je Absatz, einzelne Funktionen je Satz.
+* Ob die Höchstfrist von fünf Jahren für einen am 1. Juli 2025 noch nicht rechtskräftigen Beschluss gilt, wird weiter nicht angesprochen (kein Befund).

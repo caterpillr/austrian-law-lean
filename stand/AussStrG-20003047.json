@@ -1884,6 +1884,9 @@
       "dateien": [
         "AustrianLawLean/ABGB/Erwachsenenschutz.lean",
         "AustrianLawLean/AussStrG/ErwachsenenvertretungAenderung.lean"
+      ],
+      "historisch": [
+        "NOR40192620"
       ]
     },
     {
@@ -2641,6 +2644,10 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/AussStrG/Pflegschaftsrechnung.lean"
+      ],
+      "historisch": [
+        "NOR40046765",
+        "NOR40192637"
       ]
     },
     {
