@@ -59,6 +59,9 @@ ist damit nicht geprüft. Nicht abgefragt: VwGH und VfGH (zur Legitimation zur W
 
 ## Nicht modelliert
 
+* **Europawahl:** Das Modul rechnet nur § 67 VfGG. § 80 EuWO nennt als Anfechtenden nur den zustellungsbevollmächtigten
+  Vertreter; `EuWO.Wahlvorschlag.wahlwerberLegitimation` gibt dem Wahlwerber dort höchstens `offen`, weil keine Entscheidung
+  zum Verhältnis beider Vorschriften gefunden wurde.
 * @nicht-modelliert p67/abs3/satz2: Verweis auf § 85 Abs 2 zweiter Satz, Abs 3 und 4 VfGG (Begründungspflicht, Zustellung der Beschlüsse, Vollzug, Entscheidung des Präsidenten bei nicht versammeltem Gerichtshof); der Inhalt steht in § 85 (`AustrianLawLean.VfGG.AufschiebendeWirkungBeschwerdeVfGH`).
 * Die Frist der Wahlanfechtung und das weitere Verfahren (§ 68 ff VfGG): andere Pakete.
 * Die Begründung der Anfechtung und die Entscheidung in der Sache (Rechtswidrigkeit des Wahlverfahrens und ihr Einfluss auf das Ergebnis: `BVG.VfGHWahlen`).

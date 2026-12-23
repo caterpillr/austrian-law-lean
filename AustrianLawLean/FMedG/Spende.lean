@@ -373,7 +373,9 @@ example : spendeZulaessig .samen ⟨1991, 1, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1
     aufbewahrungZulaessig .keimzellenOderGewebe ⟨2017, 2, 1⟩ ⟨2020, 1, 1⟩ true = false :=
   ⟨ohne_zustimmung_nie _ _ _ _, entgeltlich_gdw_anteil _ _, nach_widerruf_nie _ _ _⟩
 
-/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948) -/
+/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948)
+
+Das sind Aussagen über das Modell, nicht über das Recht. -/
 
 /-- Ist die Indikation entschieden, ändert keine Verfeinerung die Lage zur Vorsorgeentnahme
     (`Grundlagen.WertungSchnittstelle.EntschiedenMaximal`). -/

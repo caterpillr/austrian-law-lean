@@ -297,7 +297,9 @@ example :
     verboten .ja (.beschaedigen .ja) = .ja := by
   decide
 
-/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948) -/
+/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948)
+
+Das sind Aussagen über das Modell, nicht über das Recht. -/
 
 /-- Ist bei allen fünf Ausnahmegründen entschieden, ob sie zutreffen, ändert keine Verfeinerung die Lage
     (`Grundlagen.WertungSchnittstelle.EntschiedenMaximal`). -/

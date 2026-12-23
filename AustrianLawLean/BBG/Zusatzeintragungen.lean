@@ -96,8 +96,8 @@ der Verordnung; das ist die Gliederung vor der Novelle BGBl. II Nr. 263/2016, he
 * **Mindestliste:** § 1 Abs 4 der Verordnung beginnt „Auf Antrag des Menschen mit Behinderung ist jedenfalls einzutragen:“;
   die aufgezählten Fälle sind eine Mindestliste, und § 42 Abs 1 Satz 2 BBG lässt „Zusätzliche Eintragungen, die dem Nachweis von
   Rechten und Vergünstigungen dienen“ auf Antrag zu. Die Ausgänge `Hoereintragung.keine`, `none` (`diaet`), `.nein`
-  (`begleitperson`) und `false` (`fahrpreisEintragung`) bedeuten daher „kein Anspruch auf diese Eintragung nach § 1 Abs 4 der
-  Verordnung“, nicht „wird nicht eingetragen“; ob eine zusätzliche Eintragung nach § 42 Abs 1 Satz 2 BBG möglich ist, ist nicht
+  (`begleitperson`) und `false` (`fahrpreisEintragung`) bedeuten daher ‚kein Anspruch auf diese Eintragung nach § 1 Abs 4 der
+  Verordnung‘, nicht ‚wird nicht eingetragen‘; ob eine zusätzliche Eintragung nach § 42 Abs 1 Satz 2 BBG möglich ist, ist nicht
   modelliert.
 * **Die Kinderregel für Hörbehinderte sagt nicht, für welche Eintragung sie gilt (`kinderregel_drei_lesarten`):** Für ein
   achtjähriges Kind mit 80 vH nach Position 12.02.01 ergeben die drei möglichen Lesarten drei verschiedene Ergebnisse:
@@ -429,7 +429,7 @@ inductive Diaeteintragung where
 
 /-- lit g bis i: Eintragung, auf die nach der Mindestliste des § 1 Abs 4 der Verordnung ab einem für diese Erkrankung
     festgestellten Grad von mindestens 20 vH Anspruch besteht. `none` heißt: kein Anspruch auf eine dieser drei Eintragungen nach
-    der Verordnung (nicht: „wird nicht eingetragen“). Die Zuordnung zu `abschnitt07_09_13` ist eine Eingabe. **Nicht modelliert:**
+    der Verordnung (nicht: ‚wird nicht eingetragen‘). Die Zuordnung zu `abschnitt07_09_13` ist eine Eingabe. **Nicht modelliert:**
     Eine Erkrankung kann unter mehrere Buchstaben fallen (etwa Abschnitt 09.03: nach lit g Satz 2 der Zöliakie gleichgehalten und
     zugleich unter Abschnitt 09 der lit i); das Modell liefert eine Eintragung je Gruppe, nicht mehrere. -/
 def diaet (e : Diaeterkrankung) (grad : Nat) : Option Diaeteintragung :=
@@ -479,7 +479,7 @@ structure Begleitlage where
     „bis zum vollendeten 6. Lebensjahr“ (dauernde Überwachung) und „ab dem vollendeten 6. Lebensjahr“ (ständige Hilfe) treffen am Tag
     zusammen, an dem das 6. Lebensjahr vollendet wird; das Modell rechnet `alterJahre < 6` zur Überwachung und `6 ≤ alterJahre` zur
     ständigen Hilfe. Das Ergebnis `.nein` heißt: kein Anspruch auf die Eintragung nach § 1 Abs 4 Z 2 lit a der Verordnung
-    (Mindestliste), nicht „wird nicht eingetragen“. -/
+    (Mindestliste), nicht ‚wird nicht eingetragen‘. -/
 def begleitperson (l : Begleitlage) : Wertung :=
   if l.eintragungRollstuhl || l.eintragungSehenTaubblind then .ja
   else if 6 ≤ l.alterJahre then l.staendigeHilfe
@@ -559,8 +559,8 @@ def kreis48 (l : Fahrpreislage) : Bool :=
     (l.beguenstigt && decide (70 ≤ l.grad))
 
 /-- § 1 Abs 4 Z 2 lit b der Verordnung: Personenkreis des § 48 und mindestens 70 vH oder Pflegegeld bzw. vergleichbare Leistung.
-    `true` heißt Anspruch auf die Eintragung nach der Mindestliste, `false` kein Anspruch nach § 1 Abs 4 (nicht: „wird nicht
-    eingetragen“; zusätzliche Eintragungen nach § 42 Abs 1 Satz 2 BBG sind nicht modelliert). -/
+    `true` heißt Anspruch auf die Eintragung nach der Mindestliste, `false` kein Anspruch nach § 1 Abs 4 (nicht: ‚wird nicht
+    eingetragen‘; zusätzliche Eintragungen nach § 42 Abs 1 Satz 2 BBG sind nicht modelliert). -/
 def fahrpreisEintragung (l : Fahrpreislage) : Bool :=
   kreis48 l && (decide (70 ≤ l.grad) || l.pflegegeld)
 

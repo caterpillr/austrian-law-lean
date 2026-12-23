@@ -7,6 +7,10 @@ Fassung: RIS, geltende Fassung am 9. Dezember 2026 (CC BY 4.0). Schulorganisatio
 § 7 (`NOR40264621`, seit 23. Juli 2024). Eine kundgemachte künftige Fassung gibt es nicht (Abfrage mit `--datum 2030-01-01`
 liefert dieselbe Dokumentnummer).
 
+**Geltung:** § 7 (Abs 8 zum Anteil der Klassen) gilt in dieser Gliederung seit dem 1. September 2017 (§ 131 Abs 36 Z 2 SchOG),
+die Höchstdauer in Abs 3 in der Fassung BGBl. I Nr. 121/2024 seit dem 23. Juli 2024 (§ 131 Abs 51 Z 1). Die Funktionen nehmen
+keinen Zeitpunkt als Eingabe: Sie rechnen nur diese Fassung; für frühere Zeiträume sagen sie nichts.
+
 Zitate:
 * **§ 7 Abs 1 Satz 2 SchOG:** „In Angelegenheiten, die in den schulautonomen Entscheidungsbereich fallen, dürfen keine
   Schulversuche durchgeführt werden.“
@@ -93,7 +97,7 @@ namespace AustrianLawLean.SchOG.Schulversuche
 open AustrianLawLean.SchOG.Mindestzahlen (zweiDrittel)
 
 /-- § 7 Abs 3: Höchstdauer eines Schulversuchs in Schuljahren: das Doppelte der Zahl der Schulstufen zuzüglich zwei, mit der
-    einmaligen Verlängerung um zwei weitere. -/
+    einmaligen Verlängerung um zwei weitere. In dieser Fassung seit dem 23. Juli 2024 (§ 131 Abs 51 Z 1); frühere Zeiträume nicht gerechnet. -/
 def hoechstdauer (schulstufen : Nat) (verlaengert : Bool) : Nat :=
   2 * schulstufen + 2 + (if verlaengert then 2 else 0)
 
@@ -117,7 +121,8 @@ def zustimmung (ebZustimmend schueler lehrerZustimmend lehrer : Nat) : Bool :=
 theorem schulversuch_zustimmung_beide :
     zustimmung 20 30 8 12 = true ∧ zustimmung 19 30 8 12 = false ∧ zustimmung 20 30 7 12 = false := by decide
 
-/-- § 7 Abs 8: Darf der Anteil der Klassen mit Schulversuch 5 vH der Klassen der Bezugsmenge nicht übersteigen? -/
+/-- § 7 Abs 8: Darf der Anteil der Klassen mit Schulversuch 5 vH der Klassen der Bezugsmenge nicht übersteigen? Gilt seit dem
+    1. September 2017 (§ 131 Abs 36 Z 2); frühere Zeiträume nicht gerechnet. -/
 def klassenanteilZulaessig (versuchsklassen klassen : Nat) : Bool := decide (100 * versuchsklassen ≤ 5 * klassen)
 
 /-- Befund (beidseitig): Bei 1000 Klassen sind 50 Versuchsklassen noch zulässig, 51 nicht. -/
@@ -136,7 +141,7 @@ def versuchsklassen (klassen : List Klasse) : Nat := klassen.countP (fun k => !k
 def klassenMitVersuch (v : Nat) (klassen : List Klasse) : Nat := klassen.countP (fun k => k.versuche.contains v)
 
 /-- § 7 Abs 8 auf die Klassen der Bezugsmenge angewendet; öffentliche Schulen und Privatschulen mit Öffentlichkeitsrecht stehen nach
-    den Materialien in derselben Liste. -/
+    den Materialien in derselben Liste. Fassung seit dem 1. September 2017 (§ 131 Abs 36 Z 2); ohne Zeitpunkt als Eingabe. -/
 def anteilZulaessig (klassen : List Klasse) : Bool := klassenanteilZulaessig (versuchsklassen klassen) klassen.length
 
 /-- Kein einzelner Versuch hat mehr Klassen als alle Versuche zusammen. -/

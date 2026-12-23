@@ -4,7 +4,9 @@ import AustrianLawLean.SchOG.SchulversucheAllaussagen
 # Fragen: Schulversuche (§ 7 SchOG)
 
 Beispielfragen zu `SchOG.SchulversucheAllaussagen` (Ausgangsmodul `SchOG.Schulversuche`). Die Antworten gelten im Modell (siehe
-Dateikopf der Module); Rechtsprechung zu diesen Zahlen gibt es nach dem Kopf des Ausgangsmoduls nicht. Keine Rechtsauskunft. Siehe README.
+Dateikopf der Module); Rechtsprechung zu diesen Zahlen gibt es nach dem Kopf des Ausgangsmoduls nicht. Stand: § 7 SchOG in der geltenden Fassung
+(Anteil der Klassen seit 1. September 2017, Höchstdauer seit 23. Juli 2024); für frühere Zeiträume sind die Antworten nicht gemeint.
+Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Schulversuche

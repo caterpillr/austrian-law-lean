@@ -450,7 +450,9 @@ theorem baubeginn_grenze :
     nachBaubeginnsanzeige ⟨2026, 6, 10⟩ ⟨2026, 6, 11⟩ = .ja := by
   decide
 
-/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948) -/
+/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948)
+
+Das sind Aussagen über das Modell, nicht über das Recht. -/
 
 /-- Ist bei allen sechs Gründen des § 4 Abs 1 entschieden, ob sie vorliegen, ändert keine Verfeinerung die Lage
     (`Grundlagen.WertungSchnittstelle.EntschiedenMaximal`). -/

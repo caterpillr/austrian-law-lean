@@ -674,7 +674,9 @@ example : ort .zellenEinbringen .dritte = .nurZugelasseneKrankenanstalt ∧
     ort .vereinigungAusserhalb .desPaares = .nurZugelasseneKrankenanstalt :=
   ⟨dritte_nur_krankenanstalt _, ivf_nur_krankenanstalt _⟩
 
-/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948) -/
+/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948)
+
+Das sind Aussagen über das Modell, nicht über das Recht. -/
 
 /-- Ist keine der vier Wertungen der Lage offen, ändert keine Verfeinerung die Lage
     (`Grundlagen.WertungSchnittstelle.EntschiedenMaximal`). -/

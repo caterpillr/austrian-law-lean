@@ -100,12 +100,15 @@ open EuWO.Wahlvorschlag in
 /-- **Frage:** Ich vertrete eine Partei. Das Ergebnis wurde am Mittwoch, 27. Juni 2029 verlautbart, wir halten die
     Stimmenzählung für falsch, haben am 30. Juni Einspruch bei der Bundeswahlbehörde erhoben, und ihr Bescheid wurde uns
     am 16. Juli zugestellt. Ist unsere Anfechtung noch rechtzeitig, wenn sie am 23. Juli beim VfGH einlangt?
-    **Antwort:** Ja. Bei einer Anfechtung, die auf den Bescheid über den Einspruch gegründet wird, beginnt die Woche des
-    § 80 EuWO mit der Zustellung (VfGH WI2/2014, § 68 Abs 1 VfGG). Andere Rügen wären an diesem Tag verspätet.
-    Angenommen: Ihr Einspruch rügt denselben Punkt wie die Anfechtung, ist hinlänglich begründet und wurde abgewiesen; die
-    Verlautbarung wurde nicht widerrufen. Die Entscheidung WI2/2014 selbst betraf andere Rügen. -/
+    **Antwort:** Offen. Der VfGH schreibt, dass bei einer Anfechtung, die auf den Bescheid gegründet wird, die Woche des § 80
+    EuWO mit der Zustellung beginnt (VfGH WI2/2014, § 68 Abs 1 VfGG); der Satz trug die Entscheidung dort aber nicht. Nach dem
+    Wortlaut des § 80 allein, „Innerhalb einer Woche vom Tag der Verlautbarung“, wäre die Anfechtung verspätet. Sicher gewahrt
+    wäre die Frist nur bei einer Anfechtung binnen einer Woche ab der Verlautbarung; hier kam der Bescheid erst danach, und vor
+    dem Bescheid hält das Modell die Rüge der Stimmenzählung für unzulässig (Analogie zu VfGH WI-1/87). Andere Rügen wären am
+    23. Juli verspätet. Angenommen: Ihr Einspruch rügt denselben Punkt wie die Anfechtung, ist hinlänglich begründet und wurde
+    abgewiesen; die Verlautbarung wurde nicht widerrufen. -/
 theorem frage_anfechtung_nach_einspruch :
-    befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 23) (.ziffernmaessig musterWeg) = .rechtzeitig ∧
+    befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 23) (.ziffernmaessig musterWeg) = .offen ∧
     befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 23) .sonstige = .verspaetet := by
   decide
 
@@ -114,11 +117,11 @@ open EuWO.Wahlvorschlag in
     Verlautbarung am 27. Juni 2029 den VfGH anrufen?
     **Antwort:** Nein, im Modell nicht: Für die ziffernmäßigen Ermittlungen sieht § 79 EuWO den Einspruch vor, den der
     VfGH als Instanzenzug ansieht (WI2/2014). Dass die Anfechtung ohne Einspruch unzulässig ist, ist eine Analogie zu
-    VfGH WI-1/87 (Nationalratswahl). Angenommen: Das Ergebnis wurde auch nicht durch das
-    Rechtsmittel eines anderen verändert; dann wäre es offen. -/
+    VfGH WI-1/87 (Nationalratswahl). Angenommen: Das Ergebnis wurde auch nicht durch das Rechtsmittel eines anderen
+    verändert; dann wäre binnen einer Woche nach der neuen Verlautbarung offen, ob die Anfechtung zulässig ist. -/
 theorem frage_ohne_einspruch :
     befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 4)
-      (.ziffernmaessig { musterWeg with einspruch := none }) = .instanzenzugNichtErschoepft := by
+      (.ziffernmaessig { musterWeg with einspruch := none, zustellung := none }) = .instanzenzugNichtErschoepft := by
   decide
 
 open EuWO.Wahlvorschlag in

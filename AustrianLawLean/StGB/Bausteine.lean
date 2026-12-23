@@ -664,7 +664,9 @@ theorem beispiele_pruefung :
     ({ tatbestand := .offen, rechtswidrig := .nein } : Pruefung).strafbarW = .nein := by
   decide
 
-/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948) -/
+/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948)
+
+Das sind Aussagen über das Modell, nicht über das Recht. -/
 
 /-- Ist keine der vier Stufen offen, ändert keine Verfeinerung die Prüfung
     (`Grundlagen.WertungSchnittstelle.EntschiedenMaximal`). -/
