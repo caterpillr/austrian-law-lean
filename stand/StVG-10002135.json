@@ -896,6 +896,500 @@
         "NOR40203087"
       ],
       "notiz": "Alte Fassung(en) als Vorher-Vergleich zitiert: NOR40203087."
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "25",
+      "dokumentnummer": "NOR40281203",
+      "hash": "sha256:39ada6322bfde304b79e2a1638bb84b2a00a9ef1de92f92be979cd969dea39e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/PflichtenGefangener.lean"
+      ],
+      "historisch": [
+        "NOR40106123",
+        "NOR40167987"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "26",
+      "dokumentnummer": "NOR40281204",
+      "hash": "sha256:497c8e319ea98879ac5e5a72ab1459813be6aa09ce175628c11caf9873091be3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/PflichtenGefangener.lean"
+      ],
+      "historisch": [
+        "NOR12028185"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "27",
+      "dokumentnummer": "NOR12028186",
+      "hash": "sha256:fd26a364112b72de2ec1ec44a1ccd201fa99612f78d198250b0026b0912dacf2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/PflichtenGefangener.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40281205",
+      "hash": "sha256:8d7b01266b1219b85d08c92f37cf860bcc39ee5de2ea10e5442a60e8489219cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/PflichtenGefangener.lean"
+      ],
+      "historisch": [
+        "NOR12037087"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR12028194",
+      "hash": "sha256:dbe8a592a740784e30404732e5ee24580d70e5a6ffb31edb5f74baee814e9cad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/PflichtenGefangener.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR12028195",
+      "hash": "sha256:6327df26e882652cbd042cfe2ada214f387cc309e5a1c99cd9a5565b38205457",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/PflichtenGefangener.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "NOR12028190",
+      "hash": "sha256:004c973f82ffb287ea01fa4194af72f81d9c15cddd11b57dfa635104a181a248",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/BesitzUndBezug.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "NOR12028192",
+      "hash": "sha256:4dd6db9b9353f15343343a95514f02b4ba6f72978ff9c3b315a32e4d6ad932ff",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/BesitzUndBezug.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "NOR12037090",
+      "hash": "sha256:f6945e06a5af6e446aab3fe1b19d399834bf02a3d7a51dc9ca7509fe6f110a47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/BesitzUndBezug.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "32a",
+      "dokumentnummer": "NOR40106126",
+      "hash": "sha256:dc935ab5a213ee03e90753c161cc3f142f1346f6b4bbbaea0a33a5af39b7fd6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/AufwandsersatzVerfall.lean",
+        "AustrianLawLean/StVG/BesitzUndBezug.lean"
+      ],
+      "historisch": [
+        "NOR40023074",
+        "NOR40059308"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40106128",
+      "hash": "sha256:f35c9dda645998d1654b7b54bd29e01ec07d38fdda993383182b7a87139d753b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/AufwandsersatzVerfall.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR40145179",
+      "hash": "sha256:bbbbd1817c7d7f1d965a7894cea16302a873515f60b38f9a9fef03dcbf9af9fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Verwahrnisse.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean"
+      ],
+      "historisch": [
+        "NOR12037094",
+        "NOR40106130",
+        "NOR40114281"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40033871",
+      "hash": "sha256:24adcfc8d6e7c4b59f8beae504c8f8308bd68da97b5620d5fe8d9020ca69fba2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/VerpflegungKleidungHaftraum.lean"
+      ],
+      "historisch": [
+        "NOR12037091"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "NOR40106129",
+      "hash": "sha256:bc5e8838d745bb517ffd22b83f722869e16af1cb29bfabc96720b4eacc916ca9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/VerpflegungKleidungHaftraum.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR12037093",
+      "hash": "sha256:b303a76e00cab12cae45de1bde9fa18dff0b0561a593dae25ccdc5dc0f8b3f5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/VerpflegungKleidungHaftraum.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "NOR40281206",
+      "hash": "sha256:421b2f619e18f6ace8837e6ac1e928df9bffeab7dd206df6cc8d3367482d8763",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/BesitzUndBezug.lean",
+        "AustrianLawLean/StVG/VerpflegungKleidungHaftraum.lean"
+      ],
+      "historisch": [
+        "NOR12037096",
+        "NOR40114282"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40106131",
+      "hash": "sha256:57f187ca4605534112e9f3a2778fac0b350c48793eb1387747173b15d48ca485",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/VerpflegungKleidungHaftraum.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean"
+      ],
+      "historisch": [
+        "NOR12028202"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR12028203",
+      "hash": "sha256:be885a40dce946f9c5af3f51f2d9a0fb7c6d998f1f1fac054b0ef095ab3d1557",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitspflicht.lean",
+        "AustrianLawLean/Fragen/Strafvollzug.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR12028204",
+      "hash": "sha256:73ac3d10865900aa0bd809d4a93a5836504e13950b6bb1f9631223c23c16708e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR12037097",
+      "hash": "sha256:ea3b11d7ebb671de62a7051b6040a27ac322d1df43b104eea746536f88b532c6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR12028206",
+      "hash": "sha256:c24467aab278c18369475db40e86caffb7b6e6ca6836814adea50e3252f10571",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40007683",
+      "hash": "sha256:040b2be0182a66964f8a671ab512df09d4c7654185ddc87b13b1f53dad087022",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitspflicht.lean"
+      ],
+      "historisch": [
+        "NOR12037098"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "49",
+      "dokumentnummer": "NOR12037099",
+      "hash": "sha256:0c27112d365c2c593484bec26508ab90bad39a5c3021855904b7e20974e971ed",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR12028209",
+      "hash": "sha256:893722c096ded74fd427f90aa124ccafc92666a9b350801809573fec03d05824",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Arbeitspflicht.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "NOR12028210",
+      "hash": "sha256:30048ba0059f3d6a2635f29eb1d95171b2d2be970faf9541498d33c408f003b0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/ArbeitsverguetungAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "NOR12037101",
+      "hash": "sha256:d171a32f0c9684aadf3729015a7f2def660bc198888c94236a758240e7cef751",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/ArbeitsverguetungAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "55",
+      "dokumentnummer": "NOR12037104",
+      "hash": "sha256:af79652110189ed2a3cf9f360eea9894bac01fb51d0759d8135a6ab29b15617a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/ArbeitsverguetungAnspruch.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "56",
+      "dokumentnummer": "NOR12028215",
+      "hash": "sha256:6854946863e0428b5959bb517b056823d4129021e934a0d5283e426abb5f630e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Freizeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "57",
+      "dokumentnummer": "NOR12028216",
+      "hash": "sha256:7cdffdb69962993cd629483c3091ea86628397509ed0ae56318d771e0ee42965",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/BesitzUndBezug.lean",
+        "AustrianLawLean/StVG/Freizeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "58",
+      "dokumentnummer": "NOR12037105",
+      "hash": "sha256:e34eb7a679521cb8af4b7b3a0e8f8f37ffac2630327035f467e85668c1087622",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Freizeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "59",
+      "dokumentnummer": "NOR12037106",
+      "hash": "sha256:1addd6915d80d9640498db4c64d2aa056d0eb13804ef8912526ed173d5c6d52b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Freizeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR12028219",
+      "hash": "sha256:27ca2cc439eb5e91cf0b804fbfdbfdbc326fe27404cd8b0948ef7c50c3ce66b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/BesitzUndBezug.lean",
+        "AustrianLawLean/StVG/Freizeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR12028220",
+      "hash": "sha256:d199abcf500fea62dc1c7dec27a25a5bde13a8e2daa5168985d5575b5ed4b2f5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Freizeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR12037107",
+      "hash": "sha256:a95b5a89b11432b8f7a143e5098e34ea27e835a66ec00aca5b6480fde1f3f584",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Freizeit.lean"
+      ]
+    },
+    {
+      "kurz": "StVG",
+      "gesetzesnummer": "10002135",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR12037108",
+      "hash": "sha256:9445d9581a6157938a66de78841be2abc49802f09aa21aad34865952694544e5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StVG/Freizeit.lean"
+      ]
     }
   ],
   "judikatur": [

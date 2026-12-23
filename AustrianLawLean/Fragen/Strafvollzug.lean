@@ -5,11 +5,14 @@ import AustrianLawLean.StVG.Arbeitsverguetung
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.StVG.Aufschub
 import AustrianLawLean.StVG.Anstalten
+import AustrianLawLean.StVG.Arbeitspflicht
+import AustrianLawLean.StVG.VerpflegungKleidungHaftraum
+import AustrianLawLean.StVG.Verwahrnisse
 
 /-!
 # Fragen: Strafvollzug und Bewährungshilfe
 
-Beispielfragen an die Module von AP 154 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
+Beispielfragen an die Module von AP 154 und an das StVG-Paket 2 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
 (Prognose, Missbrauchsgefahr, „geeignete“ Unterkunft) sind in den Fragen als gegeben angenommen. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -119,6 +122,42 @@ open AustrianLawLean.StVG.Anstalten in
 theorem frage_welche_anstalt :
     zulaessigeAnstalten { monate := 12 } = [.gefangenenhaus, .strafvollzugsanstalt]
       ∧ zustaendigesGefangenenhaus none (some .steyr) none none (.anderer "Wels") = .linz := by
+  decide
+
+/-! ## Arbeit in der Haft -/
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.StVG.Arbeitspflicht in
+/-- **Frage:** Ich verbüße in Österreich eine Freiheitsstrafe. Muss ich arbeiten? **Antwort:** Ja, wenn ich arbeitsfähig bin (§ 44 Abs 1 StVG), und die zugewiesene Arbeit habe ich zu verrichten. Zu Arbeiten mit Lebensgefahr oder
+    der Gefahr eines schweren Gesundheitsschadens darf ich nicht herangezogen werden (§ 44 Abs 2). Ob ich arbeitsfähig bin und ob eine Arbeit so gefährlich ist, wird im Einzelfall beurteilt; hier ist es vorgegeben.
+    Wichtig: Ich verweigere die zugewiesene Arbeit nicht, auch wenn ich aus gesundheitlichen Gründen Bedenken habe. Stattdessen stelle ich ein Ansuchen oder erhebe eine Beschwerde (§§ 119, 120 StVG); eine Weigerung kann als
+    Ordnungswidrigkeit bestraft werden. Für Untersuchungshäftlinge gilt anderes, das ist hier nicht beantwortet. Stand: 23. Dezember 2026. -/
+theorem frage_arbeitspflicht :
+    arbeitspflichtig true .ja = .besteht ∧ zugewieseneArbeitZuVerrichten true true .nein .nein = .besteht
+      ∧ zugewieseneArbeitZuVerrichten true true .ja .nein = .ausgeschlossen := by
+  decide
+
+/-! ## Aufenthalt im Freien -/
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.StVG.VerpflegungKleidungHaftraum in
+/-- **Frage:** Ich bin in Österreich in Strafhaft. Wie lange darf ich täglich ins Freie? **Antwort:** Wer nicht im Freien arbeitet, hat täglich ein Recht auf eine Stunde im Freien, wenn es die Witterung nicht ausschließt (§ 43 StVG). Wer im Freien
+    arbeitet, hat dieses Recht an arbeitsfreien Tagen. Länger ist der Aufenthalt, wenn der Dienst und die Ordnung der Anstalt das ohne Beeinträchtigung zulassen. Stand: 23. Dezember 2026. Wird mir die Stunde
+    verweigert, kann ich mich beschweren (§ 120 StVG). -/
+theorem frage_stunde_im_freien :
+    stundeImFreienRecht ⟨2026, 12, 23⟩ .nein false false = some .besteht ∧ aufenthaltMinuten = 60
+      ∧ stundeImFreienRecht ⟨2026, 12, 23⟩ .nein true true = some .besteht := by
+  decide
+
+/-! ## Eigengeld in der Haft -/
+
+open AustrianLawLean.StVG.Verwahrnisse AustrianLawLean.EO.Existenzminimum in
+/-- **Frage:** Bei meiner Aufnahme in eine österreichische Justizanstalt wurden 2 000 Euro als Eigengeld verwahrt. Kann ein Gläubiger alles pfänden? **Antwort:** In der Regel nicht. Geschützt ist der Teil bis zum allgemeinen
+    Grundbetrag des Existenzminimums (§ 41 Abs 3 StVG mit § 291a Abs 1 EO). Mit dem Richtsatz 2026 von 1 308,39 Euro sind 1 308 Euro geschützt und 692 Euro pfändbar (er wird jährlich neu festgesetzt). Anders ist es beim
+    Ersatz für vorsätzlich verursachte Schäden am Anstaltsgut: dafür kann alles gepfändet werden. Daneben kann der Bund das verwahrte Geld zur Sicherung eines Ersatzanspruchs zurückbehalten (§ 32a Abs 3 StVG; über einen
+    Verzicht entscheidet der Anstaltsleiter); das ist hier nicht gerechnet. Bei einer Pfändung hole ich Rechtsberatung ein. Stand: 23. Dezember 2026. -/
+theorem frage_eigengeld_pfaendung :
+    pfaendbarEigengeldCent ⟨2026, 12, 23⟩ richtsatz2026 200000 .anderer = some 69200
+      ∧ geschuetztesEigengeldCent richtsatz2026 200000 = 130800
+      ∧ pfaendbarEigengeldCent ⟨2026, 12, 23⟩ richtsatz2026 200000 .vorsaetzlicherSchadenAnstaltsgut = some 200000 := by
   decide
 
 end AustrianLawLean.Fragen.Strafvollzug
