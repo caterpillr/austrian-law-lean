@@ -185,7 +185,7 @@ Klasse 1: 5. Klasse 2: 9. Klasse 3: 2. Klasse 4: 6.
 Stand 23. Dezember 2026. Alle 22 Befunde tragen; bei den folgenden weicht die Erledigung vom Vorschlag ab oder ergänzt ihn. Keine Rechtsauskunft.
 
 1. Die Äußerung zählt je Punkt: `Saeumnislage.bestritten` und `punktGiltAlsZugestanden` (statt `zugestandenerAnteil`). Die Folge bleibt eine Befugnis des Gerichts.
-2. Neue Vertreterart `stelleNachAbs3` mit den vier Stellen des Abs 3; Ergebnis `nichtGeregelt`. Abs 3 nennt das Einschreiten »als Partei oder Parteienvertreter«. In `EO.Verfuegungsrekurs402` mitgezogen (§ 402 Abs 3a EO verweist auf das AußStrG).
+2. Neue Vertreterart `stelleNachAbs3` mit den vier Stellen des Abs 3; Ergebnis `nichtGeregelt`. Abs 3 nennt das Einschreiten „als Partei oder Parteienvertreter“. In `EO.Verfuegungsrekurs402` mitgezogen (§ 402 Abs 3a EO verweist auf das AußStrG).
 3. Frage neu gefasst: ohne grobes Verschulden, jeder Punkt ist zu beantworten.
 4. Die Eingabe fragt, ob der geprüfte Spruchteil ein Kostenzuspruch an andere ist.
 5. `ruhenDurchVereinbarung` verlangt „bereits von Amts wegen fortgesetzt“ und „vom Gericht genehmigt“ (beide `Wertung`).
