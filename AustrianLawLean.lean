@@ -1502,6 +1502,7 @@ import AustrianLawLean.Fragen.Gemeindewahl
 import AustrianLawLean.Fragen.GemischterZweck
 import AustrianLawLean.Fragen.Genossenschaftswohnung
 import AustrianLawLean.Fragen.Genussmittelsteuern
+import AustrianLawLean.Fragen.Gerichtsstand
 import AustrianLawLean.Fragen.Geschwindigkeit
 import AustrianLawLean.Fragen.Gesellschaften
 import AustrianLawLean.Fragen.Gesundheitsberufe
@@ -2109,12 +2110,19 @@ import AustrianLawLean.IVFFondsG.Anspruch
 import AustrianLawLean.Jagd
 import AustrianLawLean.JGG.Strafmuendigkeit
 import AustrianLawLean.JN.Abstimmung
+import AustrianLawLean.JN.AllgemeinerGerichtsstand
+import AustrianLawLean.JN.AusschliesslicherGerichtsstand
 import AustrianLawLean.JN.Besetzung
+import AustrianLawLean.JN.Ehegerichtsstand
 import AustrianLawLean.JN.Geltung
 import AustrianLawLean.JN.InlaendischeGerichtsbarkeit
 import AustrianLawLean.JN.Instanzenzug
 import AustrianLawLean.JN.Laienrichter
 import AustrianLawLean.JN.RichterAblehnung
+import AustrianLawLean.JN.Senatseinrede
+import AustrianLawLean.JN.StreitwertPruefung
+import AustrianLawLean.JN.Verlassenschaftsgerichtsstand
+import AustrianLawLean.JN.Wahlgerichtsstand
 import AustrianLawLean.JN.Zustaendigkeit
 import AustrianLawLean.JournG.FreieMitarbeiter
 import AustrianLawLean.JournG.Kuendigung
