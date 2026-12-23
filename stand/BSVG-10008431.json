@@ -28,9 +28,17 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/BSVG/Beitrag.lean",
         "AustrianLawLean/BSVG/Beitragsgrundlage.lean"
       ],
-      "notiz": "Beitragsgrundlage; Fassung ab 2027 gleichlautend"
+      "notiz": "Beitragsgrundlage; Fassung ab 2027 gleichlautend",
+      "historisch": [
+        "NOR40055182",
+        "NOR40071165",
+        "NOR40178511",
+        "NOR40178512",
+        "NOR40225039"
+      ]
     },
     {
       "kurz": "BSVG",
@@ -58,7 +66,11 @@
       "dateien": [
         "AustrianLawLean/BSVG/Beitrag.lean"
       ],
-      "notiz": "Unfallversicherungsbeitrag und Zuschlag (in beiden Zeiträumen gleich)"
+      "notiz": "Unfallversicherungsbeitrag und Zuschlag (in beiden Zeiträumen gleich)",
+      "historisch": [
+        "NOR40022053",
+        "NOR40055184"
+      ]
     }
   ],
   "judikatur": [
