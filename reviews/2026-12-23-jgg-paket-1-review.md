@@ -194,3 +194,7 @@ Offen: die früheren Fassungen vor den Stichtagen; § 61 StGB-Günstigkeitsvergl
 * `bereich19` (zwei Mutanten an der Grenze 14): mit 14 greift schon der erste Zweig (Jugendstraftat).
 * `geschworenengericht27` (zwei): die Grenze 18 bildet mit den jungen Erwachsenen (18 bis 20) dieselbe Menge.
 * 12 ändern Felder der Beispieltat `jggMusterTat`, die das Ergebnis nicht bestimmen.
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `636c4b64`: alle Spalten 0, auch die Negativkontrollen.
