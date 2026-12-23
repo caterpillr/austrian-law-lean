@@ -45,6 +45,7 @@ Folgetag); das Gesetz ordnet keine Berechnung an. Die Sätze hier sind Aussagen 
   die Mindestdauer der Prüfungsfahrt gleich (`pruefungsfahrzeug_gleiche_mindestdauer`). **Vorbehalt:** Das ist die Aussage über `pruefungsfahrzeugKlasse`, das nur die
   Klassenfrage prüft. § 12 Abs 2 Satz 1 nimmt die Klassen A1, A2, A und F ausdrücklich aus („ausgenommen für die Klassen A1, A2, A und F“); für sie verlangt das Gesetz
   die angestrebte Klasse nicht, das Modell behandelt sie aber wie alle anderen. Der Satz sagt für diese vier Klassen nichts über das Gesetz.
+  Welche Fahrzeuge dort genügen, regelt § 7 Fahrprüfungsverordnung (`FSGPV/Pruefungsfahrzeug.lean`); `falsche_klasse_nie` verbindet beide Module für B, C1, C, D1 und D.
 
 ## Rechtsprechung
 

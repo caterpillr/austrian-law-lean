@@ -133,15 +133,16 @@ Die Texte beider Gruppen sind nach „Samstag“, „Sonntag“, „Feiertag“ 
   nach Zustellung des Führerscheins erlischt er, und ohne Lichtbildausweis gilt er nie.
 * **Feststellungsantrag binnen zwei Wochen** (`feststellungsantrag_grenzen`): nur, wenn die Lenkberechtigung unter Befristung, Beschränkung oder Auflage erteilt wurde; **Lesart**: 14 Tage ab dem Tag nach der Prüfung (rechnerischer
   letzter Tag `t + 14`). Das Gesetz sagt „binnen zwei Wochen nach Ablegung“; die Zählweise ist nicht ausdrücklich geregelt.
-* **Prüfungsfahrzeug** (`pruefungsfahrzeug_klasse`): Klasse des Fahrzeugs gleich der angestrebten; Ausnahme: C1 auch auf C, D1 auch auf D (§ 12 Abs 2 Satz 2). Die Anforderungen des § 12 Abs 2 Z 1 und 2 (Schulfahrzeug) und der
-  Verordnung nach Abs 4 sind nicht modelliert.
+* **Prüfungsfahrzeug** (`pruefungsfahrzeug_klasse`): Klasse des Fahrzeugs gleich der angestrebten; Ausnahme: C1 auch auf C, D1 auch auf D (§ 12 Abs 2 Satz 2). Für A1, A2, A und F verlangt § 12 Abs 2 die Klasse
+  nicht; was das Fahrzeug können muss, sagt für alle Klassen § 7 Fahrprüfungsverordnung (`FSGPV/Pruefungsfahrzeug.lean`). Dort stehen auch die älteren Fassungen (D1 auf D erst seit 1. Oktober 2015). Die Anforderungen des § 12
+  Abs 2 Z 1 und 2 (Schulfahrzeug) sind nicht modelliert.
 
 ## Nicht modelliert
 
 * § 10 Abs 1 (Fahrprüfung als Nachweis, Gutachten der Sachverständigen), Abs 3 (Entfall der Schulung bei Landwirtschaftsschulen, öffentlichen Dienststellen, Berufskraftfahrerlehrlingen und Inhabern einer Nicht-EWR-Lenkberechtigung),
   Abs 4 Satz 3 (Absehen von der theoretischen Prüfung bei längerem Erlöschen).
 * § 11 Abs 1, 2 (Inhalt der theoretischen Prüfung), Abs 4 Z 1 und 2, Abs 4a Sätze 2 und 4 (Bewertung und Bestätigung), Abs 5 (Mitteilung des Ergebnisses), Abs 6 Sätze 4 ff, Abs 6a, 6b, 7 (Gebühren und Verordnung).
-* § 12 Abs 1 (Beistellung des Fahrzeugs), Abs 2 Z 1 und 2 (Schulfahrzeug, Übungsfahrten), Abs 4 (Verordnung über Prüfungsfahrzeuge), § 13 Abs 3 bis 6, 8 (Eintragung im Register, Herstellung des Führerscheins, Neuausstellung).
+* § 12 Abs 1 (Beistellung des Fahrzeugs), Abs 2 Z 1 und 2 (Schulfahrzeug, Übungsfahrten), § 13 Abs 3 bis 6, 8 (Eintragung im Register, Herstellung des Führerscheins, Neuausstellung).
 * § 41b Abs 1 Satz 1 für den vorläufigen Führerschein: `vorlaeufigGilt` gilt nicht für vorläufige Führerscheine, deren vier Wochen zwischen 14. März und 31. Mai 2020 endeten, und nicht für die Zeit vor dem 1. März 2006 (davor kannte § 13 diese Regel nicht).
 * Dass ein Fahrprüfer das Ergebnis feststellt (Beweisfragen) und ob die Prüfung „bestanden“ ist.
 
@@ -427,8 +428,8 @@ theorem feststellungsantrag_altfassungen :
     feststellungsantragRechtzeitig true ⟨2008, 1, 11⟩ ⟨2008, 1, 12⟩ = .ja ∧ feststellungsantragRechtzeitig true ⟨2008, 1, 11⟩ ⟨2008, 1, 26⟩ = .nein := by
   decide +kernel
 
-/-- § 12 Abs 2 Satz 2: Ist die Klasse des Prüfungsfahrzeugs zulässig? Die angestrebte Klasse; die Prüfung für C1 auch auf C, die für D1 auch auf D. Für A1, A2, A und F verlangt § 12 Abs 2 die Klasse nicht ausdrücklich: Das Modell
-    prüft hier nur die Klassenfrage. -/
+/-- § 12 Abs 2 Satz 2: Ist die Klasse des Prüfungsfahrzeugs zulässig? Die angestrebte Klasse; die Prüfung für C1 auch auf C, die für D1 auch auf D. Geltende Fassung; D1 auf D ist erst seit 1. Oktober 2015 zulässig.
+    Vorbehalt: Für A1, A2, A und F verlangt § 12 Abs 2 die Klasse nicht, das Ergebnis `false` sagt dort nichts über das Gesetz. Diese Klassen beantworten `motorradGenuegt` und `fGenuegt` in `FSGPV/Pruefungsfahrzeug.lean`. -/
 def pruefungsfahrzeugKlasse (angestrebt fahrzeug : Klasse) : Bool :=
   fahrzeug = angestrebt || (angestrebt = .C1 && fahrzeug = .C) || (angestrebt = .D1 && fahrzeug = .D)
 
