@@ -119,3 +119,8 @@ Nur an den neuen Modulen (Review-Bericht, Abschnitt ‚Erledigung‘).
 * Gate, Vollbau, Website, Linkprüfung.
 * Die älteren Fassungen nur so weit, wie die Stichtage sie brauchen.
 * OGH-Entscheidungen nur aus der Vorbereitung eingeordnet, nicht neu abgefragt.
+
+## Gate
+
+Vollständiger Lauf am 23. Dezember 2026 auf Stand ae96798f (main a370d0fe enthalten): alle Prüfungen grün; die Negativkontrollen
+wurden übersprungen, weil sich der Prüfcode nicht geändert hat. Dauer rund 25 Minuten.
