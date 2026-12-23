@@ -22,19 +22,20 @@ Ergänzt: `Geltung` (elf Fassungstage), `Strafrahmen` (alle Delikte der §§ 35 
 | `bewirktAm` | § 33 Abs 3 und 3a | „mit Bekanntgabe des Bescheides oder Erkenntnisses“; „mit Bekanntgabe des den zu Unrecht erklärten Verlust ausweisenden Bescheides oder Erkenntnisses“ |
 | `verlustWertbetragCent` | § 33 Abs 5 Satz 2 | „bei sinngemäßer Anwendung des für das Jahr geltenden Tarifs gemäß § 102 Abs. 3 EStG 1988 oder § 22 Abs. 1 KStG 1988 auf den Absolutbetrag“ |
 | `schmuggelhandlung` | § 35 Abs 1 | „vorsätzlich vorschriftswidrig in das Zollgebiet der Union verbringt oder der zollamtlichen Überwachung entzieht“ |
-| `erklaerungshandlung` | § 35 Abs 2 | „ohne den Tatbestand des Abs. 1 zu erfüllen, vorsätzlich unter Verletzung einer zollrechtlichen Anzeige-, Offenlegungs- oder Wahrheitspflicht“ |
+| `erklaerungshandlung` | § 35 Abs 2, ab 2027 auch letzter Satz | „ohne den Tatbestand des Abs. 1 zu erfüllen, vorsätzlich unter Verletzung einer zollrechtlichen Anzeige-, Offenlegungs- oder Wahrheitspflicht“; „gilt als bewirkt, wenn dem Zollschuldner der festgesetzte Eingangsabgabenbetrag mitgeteilt wird“ |
 | `behandlungshandlung` | § 35 Abs 3 | „vorschriftswidrig im Zollgebiet der Union befördert, veredelt, lagert, vorübergehend verwahrt, verwendet oder verwertet“ |
 | `zollvergehen` | § 36 Abs 1 und 2 | „grob fahrlässig begeht“ |
 | `zollFuerStrafe`, `ueber100k` | § 35 Abs 4 | „an Stelle des Regelzollsatzes der Präferenzzollsatz“; „übersteigt der strafbestimmende Wertbetrag 100 000 Euro“ |
 | `steuernImWertbetrag` | § 35 Abs 5 | „durch einen rechtskräftigen Bescheid des zur Abgabenerhebung zuständigen anderen Mitgliedstaates“; „jedenfalls als im Inland entstanden“ |
 | `hehlerei` | § 37 Abs 1, 3, 5 | „kauft, zum Pfand nimmt oder sonst an sich bringt, verheimlicht oder verhandelt“; „nicht bestraft werden kann“ |
 | `erschwert` | § 38a Abs 1 und 3 | „als Mitglied einer Bande von mindestens drei Personen“; „deren Vorsatz die im Abs. 1 bezeichneten erschwerenden Umstände umfasst“ |
-| `abgabenbetrug` | § 39 Abs 1 und 2 | „ausschließlich durch das Gericht zu ahndende“; „mit Ausnahme unrichtiger nach abgaben-, monopol- oder zollrechtlichen Vorschriften zu erstellenden Abgabenerklärungen“ |
+| `abgabenbetrug` | § 39 Abs 1 und 2 | „ausschließlich durch das Gericht zu ahndende“; „mit Ausnahme unrichtiger nach abgaben-, monopol- oder zollrechtlichen Vorschriften zu erstellenden Abgabenerklärungen“; bis 14. 12. 2012 „um dadurch eine ungerechtfertigte Abgabengutschrift zu erlangen“ |
 | `umsatzsteuerbetrug` | § 40 Abs 1 | „insgesamt mindestens zehn Millionen Euro beträgt“ |
+| `umsatzsteuerImAusfallCent` | § 40 Abs 3 | „mit jenen Beträgen zugrunde zu legen, die bei Entstehung der Steuerschuld im Inland anzusetzen wären“ |
 | `rueckfall`, `rueckfall41` | § 41 Abs 1 | „nach Vollendung des neunzehnten Lebensjahres“; „um die Hälfte überschritten werden“ |
 | `vorstrafeZaehlt` | § 41 Abs 2 | „mehr als fünf Jahre vergangen sind“ |
 | `rueckfall47` | § 47 Abs 1 | „das Höchstmaß der angedrohten Geldstrafe“ |
-| `herstellung`, `vorbereitung` | § 43 Abs 1, 2, 4 | „ohne die nach dem TabStG 2022 erforderliche Bewilligung gewerblich“; „fahrlässig begeht“ |
+| `herstellung`, `vorbereitung` | § 43 Abs 1, 2, 4 | „ohne die nach dem TabStG 2022 erforderliche Bewilligung gewerblich im Steuergebiet“; „fahrlässig begeht“ |
 | `eingriff` | § 44 Abs 1, § 45 Abs 1 | „hievon ausgenommen ist der Handel mit Tabakerzeugnissen, für die Tabaksteuer entrichtet wurde“ |
 | `bemessungsgrundlageCent` | § 44 Abs 2 | „nach dem gemeinen Wert zu berechnen“ |
 | `monopolhehlerei` | § 46 Abs 1, 3, 4 | „ohne Rücksicht darauf strafbar, ob der Eingriff in Monopolrechte geahndet werden kann“ |
@@ -44,22 +45,24 @@ Ergänzt: `Geltung` (elf Fassungstage), `Strafrahmen` (alle Delikte der §§ 35 
 | `selbstanzeigeregel`, `selbstanzeigeMoeglich` | § 49b Abs 3, § 49e Abs 4 | „§ 29 ist nicht anzuwenden.“; „mehr als ein Jahr ab dem Ende der Frist“ |
 | `rauschHoechstCent` | § 52 Abs 2 | „nicht höher bemessen werden, als sie das Gesetz für das im Rausch begangene Finanzvergehen androht“ |
 
-Nicht aus dem Gesetz, sondern aus der Rechtsprechung: dass die Hinterziehung der Vorauszahlung in jener der Jahressteuer aufgeht (`voranmeldungVerdraengt`, OGH RS0086719, VwGH Ro 2015/16/0029), welche Taten beim Abgabenbetrug zusammenzählen (`betrugsbetragCent`, OGH RS0130035), dass der Beteiligte an der Vortat nicht Hehler sein kann (OGH RS0086489) und dass getilgte Vorstrafen und Zusatzstrafen beim Rückfall nicht (eigens) zählen (OGH RS0076118, RS0085984).
+Nicht aus dem Gesetz, sondern aus der Rechtsprechung: dass die Hinterziehung der Vorauszahlung in jener der Jahressteuer aufgeht (`voranmeldungVerdraengt`, OGH RS0086719, VwGH Ro 2015/16/0029), welche Taten beim Abgabenbetrug zusammenzählen (`betrugsbetragCent`, OGH RS0130035), dass der Beteiligte an der Vortat oder am Eingriff nicht Hehler sein kann (OGH RS0086489, RS0120331) und dass getilgte Vorstrafen und Zusatzstrafen beim Rückfall nicht (eigens) zählen (OGH RS0076118, RS0085984).
 
 ## Befunde
 
-* **§§ 51 und 51a bis Ende 2025:** Beide traten nach dem Wortlaut zurück, wenn der andere erfüllt war. Seit 2026 ist das behoben.
-* **§ 43 ab 2027:** Überschrift und Strafsatz nennen tabakverwandte Produkte, die Tathandlung in Abs 1 lautet weiter „Tabakwaren herstellt“. Ergebnis `offen`.
-* **§ 35 Abs 5 seit 20. Juli 2024:** Ob beim Schmuggel der Nachweis durch einen ausländischen Bescheid noch hilft, sagt das Gesetz nicht. Ergebnis `none`.
+* **§§ 51 und 51a bis Ende 2025:** Jede der beiden Bestimmungen sollte nach dem Wortlaut nur gelten, wenn die andere nicht erfüllt ist. Ergebnis für beide `offen`, beide Lesarten im Modul. Seit 2026 geht § 51a vor.
+* **§ 43 ab 2027:** Überschrift und Strafsatz nennen tabakverwandte Produkte, und die Erläuterungen (ErläutRV 523 BlgNR XXVIII. GP) wollen ihre Herstellung erfassen; die Tathandlung in Abs 1 lautet aber weiter „Tabakwaren herstellt“. Ergebnis `offen`.
+* **§ 35 Abs 5 seit 20. Juli 2024:** Ob beim Schmuggel der Nachweis durch einen ausländischen Bescheid noch hilft, ist nicht entschieden; die Erläuterungen (ErläutRV 2598 BlgNR XXVII. GP) sprechen nur vom Entstehen der Abgabe. Ergebnis `none`, beide Lesarten im Modul.
+* **Erfundene Vorsteuer** war bis 14. Dezember 2012 nur dann Abgabenbetrug, wenn sie eine Gutschrift bringen sollte.
+* **Ende der Gewerbsmäßigkeit 2019:** Bei der Hinterziehung ist bis 500 000 Euro das alte Recht milder, beim Schmuggel und bei der Hehlerei bis 100 000 Euro das neue.
 * **Verfall des gewöhnlichen Fahrzeugs** droht nur bei §§ 38a und 39, nicht beim einfachen Schmuggel.
 
 ## Auslegungen, bitte prüfen
 
-* **Schwelle des § 40:** Die zehn Millionen Euro gelten hier für alle drei Wege; der Satzbau lässt auch zu, dass sie nur zu lit c gehören.
 * **§ 49a ist wertabhängig** im Sinn des § 23 Abs 4 (Zehntel) und des § 21 Abs 2 (Summe). Rechtsprechung dazu ist nicht gefunden.
 * **Verfall bei § 38a:** Der Satz über den Verfall ist im RIS Schlusssatz des ganzen Abs 2 und gilt deshalb vor Gericht und Behörde.
-* **Neunzehntes Lebensjahr (§ 41):** vollendet mit Beginn des Geburtstags.
-* **§ 38 alter Fassung oder § 33 neuer Fassung:** Bis 500 000 Euro ist § 38 günstiger (OGH RS0132910); dass § 38 darüber strenger ist (fünf gegen vier Jahre), folgt aus derselben Überlegung, ist aber nicht entschieden.
+* **Beförderungsmittel bei §§ 38a und 39:** verfällt nur, wenn schon die Grundtat den Verfall androht. Gegenlesart im Modul.
+* **Neunzehntes Lebensjahr (§§ 41, 47):** vollendet mit Ablauf des Geburtstags, wie in `Schuld` (OGH RS0103987, zum JGG).
+* **§ 38 alter Fassung oder § 33 neuer Fassung:** Bis 500 000 Euro ist § 38 günstiger (OGH RS0132910). Dass er darüber strenger ist und dass derselbe Maßstab für §§ 35 und 37 gilt, ist eigene Folgerung.
 
 ## Bestehende Definitionen
 
@@ -86,6 +89,7 @@ Keine Antwort ändert sich. Sechs Fragen sind neu.
 
 * **Build:** `lake build --wfail` aller Module, die ein FinStrG-Modul importieren (316 Schritte): ohne Fehler und Warnung.
 * **Mutation**, getötete von gültigen Mutanten: Eingangsabgaben 53 von 59, Qualifikation 66 von 66, Verfallsdrohung 20 von 22, Monopol 48 von 51, Ordnungswidrigkeiten 49 von 50, Hinterziehung 16 von 16, FruehereStrafen 120 von 121, Strafrahmen 162 von 162, Geltung 146 von 147, Tatbestand 33 von 33, Verband 23 von 46. Die Überlebenden sind gleichwertig: In Verband ändern alle 23 nur Text in Kommentaren; in Verfallsdrohung wird die Eingabe ‚Verbrauchsteuer‘ verneint, die bei §§ 35 und 37 keine Rolle spielt; in Ordnungswidrigkeiten ändert sich der Beispielbetrag um einen Cent, was die auf Euro gerundete Tabelle nicht zeigt; sonst sind Seiten von `Wertung.und` oder `Wertung.oder` vertauscht. Keine Definition ist ohne brechenden Mutanten; `verlusteStrafbar`, `bemessungsgrundlageCent` und `rueckfall47` haben keinen gültigen. In Ordnungswidrigkeiten (`beurteile`) und Verjaehrung (`tatbestandAb`) liefen nach der letzten Änderung nur die genannten Definitionen noch einmal.
+* **Mutation nach dem Review**, nur die geänderten Definitionen: Qualifikation 18 von 18, Eingangsabgaben 20 von 22, Monopol 21 von 23, Ordnungswidrigkeiten 15 von 15, Strafrahmen 26 von 26. Die Überlebenden vertauschen nur die Seiten von `Wertung.und` oder `Wertung.oder`. `umsatzsteuerImAusfallCent` hat keinen gültigen Mutanten.
 * **Skripte:** `check_sources.sh --ohne-tests` und alle Python-Tests in `verify/` ohne Fehler; `zitate.py` für alle neuen und geänderten FinStrG-Module ohne Fehlzitat. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`; diese Datei ändert der Zweig nicht.
 * **Tabelle oben:** Alle Zitate wurden maschinell gegen die RIS-Texte abgeglichen.
 * **Doppelte Satznamen:** keine.

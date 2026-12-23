@@ -34,7 +34,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 54 (Justiz 9, VwGH 24), § 56 (VwGH 
 ## Befunde
 
 * **Nach der Rückkehr vom Gericht ist der Betrag gedeckelt** (`nach_rueckkehr_nie_gericht`): Auch wenn die Behörde später mehr feststellt, darf sie höchstens 150 000 Euro (Zoll 75 000 Euro) zugrunde legen.
-* **Gegen den Spruchsenat gibt es seit 30. Dezember 2014 keinen Fristsetzungsantrag** (`fristsetzungsantrag_beispiele`), und nach zwei Jahren auch gegen die Behörde nicht mehr.
+* **Gegen den Spruchsenat gibt es seit 30. Dezember 2014 keinen Fristsetzungsantrag** (`finstrg_fristsetzungsantrag_beispiele`), und nach zwei Jahren auch gegen die Behörde nicht mehr.
 * **Übersetzte Akten und einen Dolmetscher für das Gespräch mit dem Verteidiger gibt es nur vor dem Spruchsenat und im Rechtsmittelverfahren** (`uebersetzungshilfe_beispiele`).
 
 ## Nicht modelliert
@@ -46,7 +46,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 54 (Justiz 9, VwGH 24), § 56 (VwGH 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 54, 56, 56a, 56b, 57 FinStrG (Behörde und Gericht, Anbringen, Videovernehmung, Übersetzung, Säumnis), VwGH 2002/13/0222, Ra 2023/16/0016 | `nach_rueckkehr_nie_gericht`, `wertbetrag_nach_rueckkehr_beispiele`, `eingebracht_beispiele`, `uebersetzungshilfe_beispiele`, `fristsetzungsantrag_beispiele`
+-- Modultabelle: §§ 54, 56, 56a, 56b, 57 FinStrG (Behörde und Gericht, Anbringen, Videovernehmung, Übersetzung, Säumnis), VwGH 2002/13/0222, Ra 2023/16/0016 | `nach_rueckkehr_nie_gericht`, `wertbetrag_nach_rueckkehr_beispiele`, `eingebracht_beispiele`, `uebersetzungshilfe_beispiele`, `finstrg_fristsetzungsantrag_beispiele`
 
 namespace AustrianLawLean.FinStrG.Verfahrensgrundsaetze
 
@@ -150,7 +150,7 @@ def aufnahmeZulaessig (tag : Datum) (ausdruecklichInformiert zurGaenze : Bool) :
 def woertlichWiederzugeben (erforderlich : Wertung) (verlangt : Bool) : Wertung := Wertung.oder erforderlich (Wertung.ofBool verlangt)
 
 /-- Beispiele zur Aufnahme und zur wörtlichen Wiedergabe. -/
-theorem aufnahme_beispiele :
+theorem finstrg_aufnahme_beispiele :
     aufnahmeZulaessig ⟨2026, 3, 2⟩ true true = some true ∧ aufnahmeZulaessig ⟨2026, 3, 2⟩ false true = some false ∧ aufnahmeZulaessig ⟨2026, 3, 2⟩ true false = some false ∧
     aufnahmeZulaessig ⟨2018, 8, 14⟩ true true = none ∧ aufnahmeZulaessig ⟨2018, 8, 15⟩ true true = some true ∧
     woertlichWiederzugeben .nein true = .ja ∧ woertlichWiederzugeben .nein false = .nein ∧ woertlichWiederzugeben .offen false = .offen ∧ woertlichWiederzugeben .ja false = .ja := by
@@ -178,7 +178,7 @@ def videovernehmung (tag : Datum) (oekonomisch : Wertung) (a : Aufenthalt) : Opt
 def einwendungenBis (k : AVG.Fristen.Kalender) (zustellung : Datum) : Datum := Datum.ofTag (BAO.Fristen.fristEnde k (.wochen 2) zustellung)
 
 /-- Beispiele zur Vernehmung über Video: zu Hause nur, wenn die Person verhindert und ein Organ anwesend ist; im Ausland nur mit Rechtshilfe. Zustellung am 2. März 2026: Einwendungen bis 16. März 2026. -/
-theorem videovernehmung_beispiele :
+theorem finstrg_videovernehmung_beispiele :
     videovernehmung ⟨2026, 3, 2⟩ .ja .amtsraum = some .ja ∧ videovernehmung ⟨2026, 3, 2⟩ .ja (.ausserhalb .ja true) = some .ja ∧ videovernehmung ⟨2026, 3, 2⟩ .ja (.ausserhalb .ja false) = some .nein ∧
     videovernehmung ⟨2026, 3, 2⟩ .ja (.ausserhalb .nein true) = some .nein ∧ videovernehmung ⟨2026, 3, 2⟩ .ja (.ausland false) = some .nein ∧ videovernehmung ⟨2026, 3, 2⟩ .ja (.ausland true) = some .ja ∧
     videovernehmung ⟨2020, 12, 31⟩ .ja .amtsraum = none ∧ videovernehmung ⟨2021, 1, 1⟩ .offen .amtsraum = some .offen ∧ einwendungenBis AVG.Fristen.kalender2026 ⟨2026, 3, 2⟩ = ⟨2026, 3, 16⟩ := by
@@ -268,7 +268,7 @@ def fristsetzungsantrag (tag verpflichtetSeit : Datum) (wer : Saeumig) (saeumig 
   else some (Wertung.und saeumig (Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (plusJahre verpflichtetSeit 2) tag))
 
 /-- Beispiele und Grenztage: Verpflichtung am 2. März 2024 (ein Samstag), Antrag bis 2. März 2026 (Montag); gegen den Spruchsenat nie. -/
-theorem fristsetzungsantrag_beispiele :
+theorem finstrg_fristsetzungsantrag_beispiele :
     fristsetzungsantrag ⟨2026, 3, 2⟩ ⟨2024, 3, 2⟩ .finanzstrafbehoerde .ja false = some .ja ∧ fristsetzungsantrag ⟨2026, 3, 3⟩ ⟨2024, 3, 2⟩ .finanzstrafbehoerde .ja false = some .nein ∧
     fristsetzungsantrag ⟨2026, 3, 2⟩ ⟨2024, 2, 29⟩ .finanzstrafbehoerde .ja false = some .offen ∧ fristsetzungsantrag ⟨2026, 3, 2⟩ ⟨2025, 3, 3⟩ .finanzstrafbehoerde .nein false = some .nein ∧
     fristsetzungsantrag ⟨2026, 3, 2⟩ ⟨2025, 3, 3⟩ .finanzstrafbehoerde .ja true = some .nein ∧ fristsetzungsantrag ⟨2026, 3, 2⟩ ⟨2025, 3, 3⟩ .spruchsenat .ja false = some .nein ∧ fristsetzungsantrag ⟨2026, 3, 2⟩ ⟨2025, 3, 3⟩ .vorsitzenderSpruchsenat .ja false = some .nein ∧

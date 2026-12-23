@@ -59,7 +59,7 @@ def bestellbar (kenntnisse : Wertung) (jahre : Nat) (hindernisse : List Hinderni
   if hindernisse.isEmpty then Wertung.und kenntnisse (Wertung.ofBool (decide (5 ≤ jahre))) else .nein
 
 /-- Beispiele zur Bestellbarkeit. -/
-theorem bestellbar_beispiele :
+theorem finstrg_bestellbar_beispiele :
     bestellbar .ja 5 [] = .ja ∧ bestellbar .ja 4 [] = .nein ∧ bestellbar .nein 9 [] = .nein ∧ bestellbar .offen 9 [] = .offen ∧ bestellbar .ja 9 [.finanzverwaltung] = .nein ∧ bestellbar .ja 9 [.eingetragenerRechtsanwalt] = .nein ∧
     bestellbar .ja 9 [.richterOderStaatsanwalt] = .nein ∧ bestellbar .ja 9 [.schoeffenamt] = .nein := by
   decide
@@ -116,7 +116,7 @@ def geheimhaltungEntgegenzuhalten : Bool := false
 def berichtBis (jahr : Nat) : Datum := ⟨jahr + 1, 3, 31⟩
 
 /-- Zahl zum Bericht. -/
-theorem bericht_beispiel : berichtBis 2026 = ⟨2027, 3, 31⟩ := by
+theorem finstrg_bericht_beispiel : berichtBis 2026 = ⟨2027, 3, 31⟩ := by
   decide
 
 end AustrianLawLean.FinStrG.Rechtsschutzbeauftragter

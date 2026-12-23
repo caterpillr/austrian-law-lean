@@ -28,7 +28,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 58 (VwGH 35, zwanzig gelesen; Justiz
 ## Befunde
 
 * **Schmuggel und Steuerhinterziehung im Inland werden nicht zusammengerechnet** (`schmuggel_und_inlandssteuer_getrennt`): Seit 2021 ist für das eine das Zollamt Österreich zuständig, für das andere das Amt für Betrugsbekämpfung. § 53 Abs 1 rechnet nur zusammen, was unter dieselbe Behörde fällt. Das betrifft Issue #42; entschieden ist es nicht, die Issue bleibt offen.
-* **Wer nur Einspruch erhebt, verliert den Spruchsenat** (`antrag_beispiele`): Der Antrag muss im Einspruch selbst stehen.
+* **Wer nur Einspruch erhebt, verliert den Spruchsenat** (`finstrg_antrag_beispiele`): Der Antrag muss im Einspruch selbst stehen.
 * **Ein Mitbeschuldigter genügt** (`spruchsenat_fuer_alle`): Hat einer Anspruch auf den Senat, entscheidet er über alle, die keine Strafverfügung hingenommen haben.
 
 ## Nicht modelliert
@@ -39,7 +39,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 58 (VwGH 35, zwanzig gelesen; Justiz
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 58, 59, 61, 62, 64 FinStrG (Zollamt oder Amt für Betrugsbekämpfung, Spruchsenat, Verbindung, Beschwerde), VwGH 95/16/0131, 92/14/0164 | `schmuggel_und_inlandssteuer_getrennt`, `antrag_beispiele`, `spruchsenat_fuer_alle`, `entscheider_beispiele`
+-- Modultabelle: §§ 58, 59, 61, 62, 64 FinStrG (Zollamt oder Amt für Betrugsbekämpfung, Spruchsenat, Verbindung, Beschwerde), VwGH 95/16/0131, 92/14/0164 | `schmuggel_und_inlandssteuer_getrennt`, `finstrg_antrag_beispiele`, `spruchsenat_fuer_alle`, `finstrg_entscheider_beispiele`
 
 namespace AustrianLawLean.FinStrG.Behoerden
 
@@ -75,13 +75,13 @@ def behoerde (tag : Datum) (b : Bereich) : Option Behoerde :=
     | .warenverkehr | .hehlerei | .andereZollvorschrift => .zollamtOesterreich
     | .uebrige => .amtFuerBetrugsbekaempfung)
 
-/-- § 53 Abs 1 und 3 („in die sachliche Zuständigkeit derselben Finanzstrafbehörde“): Fallen alle diese Finanzvergehen nach heutigem Recht unter dieselbe Behörde? -/
+/-- § 53 Abs 1 und 3 (‚dieselbe Finanzstrafbehörde‘): Fallen alle diese Finanzvergehen nach heutigem Recht unter dieselbe Behörde? -/
 def sachlichDieselbe : List Bereich → Bool
   | [] => true
   | b :: bs => bs.all fun c => decide (behoerde Zustaendigkeit.heute c = behoerde Zustaendigkeit.heute b)
 
 /-- Beispiele und Grenztag: Schmuggel, Hehlerei und Hinterziehung; vor 2021 keine Aussage. -/
-theorem behoerde_beispiele :
+theorem finstrg_behoerde_beispiele :
     behoerde ⟨2026, 3, 2⟩ .warenverkehr = some .zollamtOesterreich ∧ behoerde ⟨2026, 3, 2⟩ .hehlerei = some .zollamtOesterreich ∧ behoerde ⟨2026, 3, 2⟩ .andereZollvorschrift = some .zollamtOesterreich ∧
     behoerde ⟨2026, 3, 2⟩ .uebrige = some .amtFuerBetrugsbekaempfung ∧ behoerde ⟨2020, 12, 31⟩ .uebrige = none ∧ behoerde ⟨2021, 1, 1⟩ .uebrige = some .amtFuerBetrugsbekaempfung := by
   decide +kernel
@@ -111,7 +111,7 @@ def antragRechtzeitig : Antragsstand → Bool
   | .nachStrafverfuegung b | .mitVerhandlung b | .ohneVerhandlung b => b
 
 /-- Beispiele zum Antrag: Wer nur Einspruch erhebt und den Senat erst in der Verhandlung verlangt, ist zu spät. -/
-theorem antrag_beispiele :
+theorem finstrg_antrag_beispiele :
     antragRechtzeitig (.nachStrafverfuegung true) = true ∧ antragRechtzeitig (.nachStrafverfuegung false) = false ∧ antragRechtzeitig (.mitVerhandlung true) = true ∧ antragRechtzeitig (.mitVerhandlung false) = false ∧
     antragRechtzeitig (.ohneVerhandlung true) = true ∧ antragRechtzeitig (.ohneVerhandlung false) = false := by
   decide
@@ -221,7 +221,7 @@ def entscheider (tag : Datum) (a : Anfechtungsgegenstand) (begehrt ohneVerhandlu
     else .einzelrichter)
 
 /-- Beispiele und Grenztage zu § 62. -/
-theorem entscheider_beispiele :
+theorem finstrg_entscheider_beispiele :
     entscheider ⟨2026, 3, 2⟩ .spruchsenat false false = some .senat ∧ entscheider ⟨2026, 3, 2⟩ .spruchsenat false true = some .senatsvorsitzender ∧ entscheider ⟨2026, 3, 2⟩ .erkenntnisEinzelorgan false false = some .einzelrichter ∧
     entscheider ⟨2026, 3, 2⟩ .erkenntnisEinzelorgan true false = some .senat ∧ entscheider ⟨2026, 3, 2⟩ .bescheid149 true false = some .senat ∧ entscheider ⟨2026, 3, 2⟩ .andere true false = some .einzelrichter ∧
     entscheider ⟨2013, 12, 31⟩ .spruchsenat false false = none ∧ entscheider ⟨2014, 1, 1⟩ .spruchsenat false true = some .senat ∧ entscheider ⟨2015, 12, 28⟩ .spruchsenat false true = some .senat ∧ entscheider ⟨2015, 12, 29⟩ .spruchsenat false true = some .senatsvorsitzender := by

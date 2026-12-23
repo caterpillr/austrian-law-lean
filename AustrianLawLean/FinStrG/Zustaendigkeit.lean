@@ -68,10 +68,10 @@ am 23. Dezember 2026; Volltext Justiz »§ 53 Abs 1 FinStrG UND Günstigkeitsver
 * **OGH RS0086786:** Das Gericht muss auch »bei der Urteilsfällung« noch zuständig sein, sonst ist wegen Unzuständigkeit freizusprechen.
 
 * **OGH 13 Os 2/18w vom 9. 5. 2018, RS0132042** (Entscheidungstext `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20180509_OGH0002_0130OS00002_18W0000_000`):
-  „Treffen (wie hier) Finanzvergehen nach § 35 Abs 1 bis 3 FinStrG mit solchen nach § 44 Abs 1 FinStrG zusammen,
+  »Treffen (wie hier) Finanzvergehen nach § 35 Abs 1 bis 3 FinStrG mit solchen nach § 44 Abs 1 FinStrG zusammen,
   ist die originäre gerichtliche Zuständigkeit dann gegeben, wenn entweder die Summe der strafbestimmenden
   Wertbeträge die Zuständigkeitsgrenze des § 53 Abs 1 FinStrG oder der auf die Finanzvergehen nach § 35 Abs 1
-  bis 3 FinStrG entfallende strafbestimmende Wertbetrag jene des § 53 Abs 2 FinStrG übersteigt“ (mit Verweis auf
+  bis 3 FinStrG entfallende strafbestimmende Wertbetrag jene des § 53 Abs 2 FinStrG übersteigt« (mit Verweis auf
   Lässig in WK² FinStrG § 53 Rz 14). Das Modell rechnet das als `summeUeberGrenze`.
 * **OGH 13 Os 58/13y vom 19. 11. 2013, RS0129114** (Entscheidungstext `JJT_20131119_OGH0002_0130OS00058_13Y0000_000`,
   ECLI:AT:OGH0002:2013:0130OS00058.13Y.1119.000). Der Fall betraf acht Hinterziehungen nach § 33 (Umsatzsteuer und Einkommensteuer, je vier Veranlagungsjahre), »deren strafbestimmende Wertbeträge zwar insgesamt, nicht jedoch je für sich die [...] Grenze für die gerichtliche Zuständigkeit [...] übersteigen« (damals 100 000 Euro). Der Rechtssatz (`ECLI:AT:OGH0002:2013:RS0129114`): »Zusammenrechnung der Abgabenbeträge bei
@@ -89,8 +89,8 @@ am 23. Dezember 2026; Volltext Justiz »§ 53 Abs 1 FinStrG UND Günstigkeitsver
   Abgabenbehörde ein Finanzstrafverfahren eingeleitet worden ist« (Schreibweise „Zusammenrechung“ wie im RIS).
 * **Abgefragt (Issue #42, Stand 9. 12. 2026):** `ris.py judikatur "FinStrG §53"` Justiz (alle 70 Rechtssätze
   durchgesehen), Volltextsuche Justiz mit ‚Abgabenhehlerei‘, ‚Zusammenrechnung‘, ‚strafbestimmende Wertbeträge‘,
-  ‚Zoll‘, ‚Umsatzsteuer‘ (auch mit dem Feld Norm § 53 Abs 1 und Abs 2) und Vwgh mit „Zusammenrechnung strafbestimmende
-  Wertbeträge“: keine Entscheidung, die eine Gruppe mit Abgabenhehlerei (§ 37 Abs 1 lit b) oder mit
+  ‚Zoll‘, ‚Umsatzsteuer‘ (auch mit dem Feld Norm § 53 Abs 1 und Abs 2) und Vwgh mit ‚Zusammenrechnung strafbestimmende
+  Wertbeträge‘: keine Entscheidung, die eine Gruppe mit Abgabenhehlerei (§ 37 Abs 1 lit b) oder mit
   Abgabenhinterziehung nach § 33 zusammen mit Eingangsabgabenvergehen zusammenrechnet. Die älteren Rechtssätze
   zu § 53 Abs 1 lit b (etwa RS0086538, RS0086835) betreffen die frühere Fassung des Absatzes.
 
@@ -128,7 +128,7 @@ Fälle: lit a (Schmuggel und Hinterziehung von Eingangs- oder Ausgangsabgaben na
 (Abgabenhehlerei nach § 37 Abs 1 mit Sachen, hinsichtlich derer ein Schmuggel, eine Verzollungsumgehung oder
 eine Verkürzung von Eingangs- oder Ausgangsabgaben begangen wurde). Das Modell behandelt beide gleich; ob die
 Hehlerei im Bedingungsfall (Vortat nach lit b) vorliegt, ist Eingabe (`art`). Die Entscheidung 13 Os 2/18w
-betrifft nur § 35, nicht § 37. „Dieselbe Finanzstrafbehörde“ ist ein Parameter der Gruppe.
+betrifft nur § 35, nicht § 37. ‚Dieselbe Finanzstrafbehörde‘ ist ein Parameter der Gruppe.
 
 ## Nicht modelliert
 

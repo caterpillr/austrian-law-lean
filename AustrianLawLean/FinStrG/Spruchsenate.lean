@@ -34,7 +34,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 65 (VwGH 5), § 66 (VwGH 5, VfGH 1),
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 65 bis 68, 71a FinStrG (Besetzung und Zuteilung der Spruchsenate), VwGH 93/16/0060, 89/16/0067 | `ein_selbstaendiger_zieht_alle`, `mitglieder_und_mehrheit`, `senat_beispiele`, `im_amt_beispiele`
+-- Modultabelle: §§ 65 bis 68, 71a FinStrG (Besetzung und Zuteilung der Spruchsenate), VwGH 93/16/0060, 89/16/0067 | `ein_selbstaendiger_zieht_alle`, `mitglieder_und_mehrheit`, `finstrg_senat_beispiele`, `im_amt_beispiele`
 
 namespace AustrianLawLean.FinStrG.Spruchsenate
 
@@ -110,7 +110,7 @@ def senat (bs : List Beschuldigter) : Senatsart := if !bs.isEmpty && bs.all (fun
 def musterArbeitnehmer : Beschuldigter := ⟨false, true, false⟩
 
 /-- Beispiele zur Zuteilung: Arbeitnehmer, Selbständiger, beides, keines, Geschäftsführer, gemischtes Verfahren. -/
-theorem senat_beispiele :
+theorem finstrg_senat_beispiele :
     senat [musterArbeitnehmer] = .unselbstaendige ∧ senat [⟨true, false, false⟩] = .selbstaendige ∧ senat [⟨true, true, false⟩] = .selbstaendige ∧ senat [⟨false, false, false⟩] = .selbstaendige ∧
     senat [{ musterArbeitnehmer with leitungsfunktion := true }] = .selbstaendige ∧ senat [musterArbeitnehmer, ⟨true, false, false⟩] = .selbstaendige ∧ senat [musterArbeitnehmer, musterArbeitnehmer] = .unselbstaendige := by
   decide
@@ -133,7 +133,7 @@ def aenderungWaehrendDesJahres (erforderlich : Grundlagen.Wertung.Wertung) (stan
   .und erforderlich (.oder (.ofBool standGeaendert) ueberlastung)
 
 /-- Beispiele zur Änderung während des Jahres. -/
-theorem aenderung_beispiele :
+theorem finstrg_aenderung_beispiele :
     aenderungWaehrendDesJahres .ja true .nein = .ja ∧ aenderungWaehrendDesJahres .ja false .ja = .ja ∧ aenderungWaehrendDesJahres .ja false .nein = .nein ∧ aenderungWaehrendDesJahres .nein true .ja = .nein ∧ aenderungWaehrendDesJahres .ja false .offen = .offen := by
   decide
 

@@ -22,7 +22,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 57a (VwGH 0). Das Bundesfinanzgerich
 ## Befunde
 
 * **Zwei Wege für eine Beschwerde** (`beschwerdestelle_beispiele`): gegen die Behörde zur Datenschutzbehörde, gegen richterliche Handlungen des Spruchsenates zum Bundesfinanzgericht.
-* **Ein Beweismittel wird nicht berichtigt** (`berichtigung_beispiele`), auch wenn etwas Falsches darin steht.
+* **Ein Beweismittel wird nicht berichtigt** (`finstrg_berichtigung_beispiele`), auch wenn etwas Falsches darin steht.
 
 ## Nicht modelliert
 
@@ -33,7 +33,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 57a (VwGH 0). Das Bundesfinanzgerich
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 57a bis 57e FinStrG (Zweck, Berichtigung, Löschung, Beschwerde) | `weiterverarbeitung_beispiele`, `beschwerdestelle_beispiele`, `berichtigung_beispiele`, `zu_loeschen_beispiele`
+-- Modultabelle: §§ 57a bis 57e FinStrG (Zweck, Berichtigung, Löschung, Beschwerde) | `weiterverarbeitung_beispiele`, `beschwerdestelle_beispiele`, `finstrg_berichtigung_beispiele`, `zu_loeschen_beispiele`
 
 namespace AustrianLawLean.FinStrG.Datenschutz
 
@@ -83,7 +83,7 @@ def verarbeitungZulaessig (besondereKategorie : Bool) (erforderlich unbedingtErf
   if besondereKategorie then unbedingtErforderlich else erforderlich
 
 /-- Beispiele: Gesundheitsdaten, die nur nützlich sind, dürfen nicht verarbeitet werden. -/
-theorem verarbeitung_beispiele :
+theorem finstrg_verarbeitung_beispiele :
     verarbeitungZulaessig true .ja .nein = .nein ∧ verarbeitungZulaessig false .ja .nein = .ja ∧ verarbeitungZulaessig true .ja .ja = .ja := by
   decide
 
@@ -155,7 +155,7 @@ def berichtigung (o : Fundort) (moeglich mitDokumentationszweckVereinbar : Bool)
   | .sonst => if !moeglich then .unmoeglichVermerken else if mitDokumentationszweckVereinbar then .richtigstellen else .ergaenzenderVermerk
 
 /-- Beispiele zur Berichtigung. -/
-theorem berichtigung_beispiele :
+theorem finstrg_berichtigung_beispiele :
     berichtigung .sonst true true = .richtigstellen ∧ berichtigung .sonst true false = .ergaenzenderVermerk ∧ berichtigung .sonst false true = .unmoeglichVermerken ∧ berichtigung .sonst false false = .unmoeglichVermerken ∧
     berichtigung .beweismittel true true = .keine ∧ berichtigung .erledigungOderNiederschrift true true = .nurNachSonderbestimmung := by
   decide

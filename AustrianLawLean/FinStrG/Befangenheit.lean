@@ -40,7 +40,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 72 (VwGH 20, fünfzehn gelesen), § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 72 bis 74 FinStrG (Befangenheit, Ablehnung, Entscheidung darüber), VwGH 93/15/0096, 89/13/0164 | `befangen_beispiele`, `rechtzeitig_im_senat_beispiele`, `im_spruchsenat_entscheidet_vorsitzender`, `ablehnung_entscheider_beispiele`
+-- Modultabelle: §§ 72 bis 74 FinStrG (Befangenheit, Ablehnung, Entscheidung darüber), VwGH 93/15/0096, 89/13/0164 | `finstrg_befangen_beispiele`, `rechtzeitig_im_senat_beispiele`, `im_spruchsenat_entscheidet_vorsitzender`, `ablehnung_entscheider_beispiele`
 
 namespace AustrianLawLean.FinStrG.Befangenheit
 
@@ -113,7 +113,7 @@ def befangen (tag : Datum) (l : Lage) : Option Wertung :=
 def musterOrgan : Lage := ⟨.andererPerson .fremd, none, false, .sonst, false, false, .nein⟩
 
 /-- Beispiele zu jedem Grund, mit den Grenztagen der fünf Jahre (Vertretung bis 2. März 2021). -/
-theorem befangen_beispiele :
+theorem finstrg_befangen_beispiele :
     let b := fun l => befangen ⟨2026, 3, 2⟩ l
     b musterOrgan = some .nein ∧ b { musterOrgan with sache := .eigene } = some .ja ∧ b { musterOrgan with sache := .andererPerson .ehegatte } = some .ja ∧ b { musterOrgan with sache := .gesetzlichVertretener } = some .ja ∧
     b { musterOrgan with vertretungBis := some ⟨2021, 3, 2⟩ } = some .ja ∧ b { musterOrgan with vertretungBis := some ⟨2021, 3, 1⟩ } = some .nein ∧ b { musterOrgan with zeugeOderAnzeiger := true } = some .ja ∧
