@@ -211,6 +211,9 @@ vereinfacht (`ende = Kündigungsmonat + Frist`). (2) Heimträger und Bewohner we
 * **Zusage besonderer Pflegeleistungen (`ohnePflegezusage`):** Nach denselben Erläuterungen und 7 Ob 102/16z wird sich der Träger auf diesen
   Grund nicht berufen können, ‚wenn er sich vertraglich zu besonderen Pflegeleistungen dem betreffenden Bewohner gegenüber
   verpflichtet hat‘. Der Wortlaut sagt das nicht. Ob eine Zusage eine solche Verpflichtung zu besonderen Pflegeleistungen ist, ist eine Wertung.
+  Wie weit die Ausnahme reicht, sagen die Erläuterungen zu § 27i nicht. Zu § 27d Abs 2 Z 2 verwenden sie ‚besondere
+  Pflegeleistungen‘ für das, was im Heimvertrag für längere Pflegebedürftigkeit zu vereinbaren ist; ob schon jede solche
+  Vereinbarung die Berufung ausschließt, bleibt dem Aufrufer überlassen (Voreinstellung `offen`).
 * **Änderung gegenüber der früheren Fassung des Modells:** Das Feld `abhilfeZumutbar` (die ergriffenen Maßnahmen waren
   zumutbar) ist entfallen. Mit ihm konnte eine unterlassene zumutbare Maßnahme nicht ausgedrückt werden: Eine ergriffene,
   als zumutbar gewertete Maßnahme genügte. Bei einer Störung mit ordnungsgemäßer Ermahnung und ohne Angaben zu den Wertungen ist der Ausgang nun offen, auch wenn keine
@@ -243,6 +246,10 @@ fehlender Maßnahme auseinandergehen können, bleibt es `offen` (`ohne_zumutbare
 * Die Zumutbarkeit nach § 27i Abs 1 Z 3 (Wertung, Parameter `unzumutbar`; das Modell entscheidet sie nicht), die Prüfung, ob die Einrichtung die
   Leistungen im Sinn von § 27d Abs 2 erbringt (der Aufrufer meldet nur, ob die Angabe oder der Hinweis
   im Vertrag steht).
+* Der zeitliche Geltungsbereich: Das Modell prüft kein Datum; § 27i gilt in der gelesenen Fassung seit 1. 7. 2004. Für
+  ältere Verträge enthält § 41a Abs 17 KSchG eine Übergangsbestimmung; nach dem Justizausschuss (AB 377 BlgNR XXII. GP, zu
+  Z 4) sollen die neuen Bestimmungen auf sie anzuwenden sein, wenn sich der maßgebliche Sachverhalt nach dem Inkrafttreten
+  ereignet. Ihr Wortlaut ist hier nicht gelesen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
