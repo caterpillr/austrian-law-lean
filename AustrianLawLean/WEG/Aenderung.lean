@@ -71,11 +71,12 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "WEG §16"` (Justiz) und am 23. Dezember 2026 die Volltextsuche der Justiz im RIS nach
 ‚Langsamladen‘ (3 Treffer), ‚Ladestation‘ (17), ‚Wallbox‘ (6) und ‚Photovoltaikanlage‘ (67; gesichtet nach Wohnungseigentumsrecht,
 nicht alle gelesen). Zur Zustimmungsfiktion fand sich kein Rechtssatz. Zum Anschlussvorbehalt:
-* **OGH 5 Ob 158/23f, 9. 11. 2023 (ECLI:AT:OGH0002:2023:0050OB00158.23F.1109.000), Rn 8, zur Wallbox:** Der Wortlaut der
-  ‚Gegenausnahme einer (zumutbaren) Anschlussmöglichkeit‘ ist eindeutig; »Eine bisher nur von der Mehrheit der Mit- und Wohnungseigentümer beschlossene Errichtung einer Gemeinschaftsanlage ist keine „bestehende Einrichtung“, an die ein Anschluss erfolgen könnte.«
-  Das Modell führt das in `anschlussNichtMoeglich` (`beschlossene_anlage_hindert_nicht`).
+* **OGH 5 Ob 158/23f, 9. 11. 2023, Rn 8, zur Wallbox:** Der Wortlaut der ‚Gegenausnahme einer (zumutbaren)
+  Anschlussmöglichkeit‘ ist eindeutig. ECLI:AT:OGH0002:2023:0050OB00158.23F.1109.000: »Eine bisher nur von der Mehrheit der Mit- und Wohnungseigentümer beschlossene Errichtung einer Gemeinschaftsanlage ist keine „bestehende Einrichtung“, an die ein Anschluss erfolgen könnte.«
+  Ob die beschlossene Anlage nach Z 1 schutzwürdige Interessen der anderen beeinträchtigen kann, hat der OGH nicht geprüft (Rn 10).
+  Das Modell führt die Aussage zum Anschluss in `anschlussNichtMoeglich`.
 * **OGH 5 Ob 152/23y, 19. 10. 2023 (ECLI:AT:OGH0002:2023:0050OB00152.23Y.1019.000), Rn 11:** Eine einphasige Wallbox mit
-  3,68 kW ist ‚Langsamladen‘ im Sinn der Privilegierung. Eine Obergrenze sagt die Entscheidung damit nicht; `langsam` bleibt Eingabe.
+  3,68 kW ist ‚Langsamladen‘ im Sinn der Privilegierung (im Revisionsrekurs nicht bestritten; Zurückweisungsbeschluss). Eine Obergrenze sagt die Entscheidung damit nicht; `langsam` bleibt Eingabe.
 * **RS0083236** (ECLI:AT:OGH0002:1984:RS0083236, zuletzt 2026, zu WEG 1975 § 13 Abs 2 Z 1 und WEG 2002 § 16 Abs 2): »Nicht jede Beeinträchtigung von Interessen der Miteigentümer steht der Änderung entgegen,
   sondern nur eine wesentliche Beeinträchtigung, die die Interessen der anderen Miteigentümer am
   Unterbleiben der Änderung so schutzwürdig erscheinen lässt, dass das Verfügungsrecht des
@@ -94,8 +95,8 @@ Wallbox sagt es auch der OGH (Abschnitt „Rechtsprechung“).
   werden, sofern der Anschluss an eine bestehende Einrichtung nicht möglich oder nicht zumutbar ist.‘ Und unter Punkt 4 nennt sie als
   ‚erforderlichen Anforderungen (Langsamladen, Anschluss an eine bestehende Einrichtung nicht möglich oder nicht zumutbar)‘; Punkt 5: Andere
   Ladestationen können die allgemeinen Voraussetzungen der Z 2 erfüllen, das ist dann im Einzelfall zu prüfen. Sie erwähnt auch,
-  dass OGH 5 Ob 173/19f (zur früheren Fassung) eine Wallbox mit höchstens 3,7 kW als Verlegung einer Stromleitung ohne
-  Anschlussbedingung eingeordnet hat, und nennt das einen ‚Ansatzpunkt‘ für das ‚Langsamladen‘. **Lesart:** Seit der Novelle gilt
+  dass OGH 5 Ob 173/19f (zur früheren Fassung) eine Wallbox mit höchstens 3,7 kW als Verlegung einer Stromleitung eingeordnet hat (dass dafür
+  keine Anschlussbedingung gilt, ist unser Schluss aus dem Wortlaut), und nennt das einen ‚Ansatzpunkt‘ für das ‚Langsamladen‘. **Lesart:** Seit der Novelle gilt
   für Ladevorrichtungen die eigene Regel mit Bedingung; ob daneben eine solche Wallbox noch unter die Stromleitungen
   (`Art.leitungenOderHeizung`) fällt, entscheidet das Modell nicht: Der Aufrufer wählt die Art.
 * **BGBl. I Nr. 92/2024 (Abänderungsantrag zum Ausschussbericht 2623 BlgNR XXVII. GP, Stenographisches Protokoll der 274. Sitzung des
@@ -107,7 +108,8 @@ Wallbox sagt es auch der OGH (Abschnitt „Rechtsprechung“).
 
 Das Modell rechnet mit der geltenden Fassung. § 16 Abs 2 bis 8 in der Fassung der WEG-Novelle 2022 gilt seit 1. Jänner 2022 (§ 58g Abs 1),
 die Photovoltaik am Balkon und die steckerfertige Anlage (§ 16 Abs 2 und 5 in der Fassung BGBl. I Nr. 92/2024) seit 1. September 2024
-(§ 58h). Für frühere Sachverhalte ist das Modell nicht gemacht.
+(§ 58h). Abs 8 (Unterlassung der Einzelladestation) gilt nur für Stationen, die nach dem 31. Dezember 2021 errichtet werden
+(§ 58g Abs 3; `WEG.UebergangNovelle2022.ladestation58g`, `muss_unterlassen` allein prüft das nicht). Für frühere Sachverhalte ist das Modell nicht gemacht.
 
 ## Befunde
 
@@ -122,7 +124,8 @@ die Photovoltaik am Balkon und die steckerfertige Anlage (§ 16 Abs 2 und 5 in d
   wesentliche und dauernde Beeinträchtigung des eigenen Wohnungseigentums- oder Zubehörobjekts muss
   niemand dulden. Das Modell gibt die Fiktion deshalb nur als „Zustimmung gilt“ wieder, aber nicht als
   „darf bauen“ (`ausgang`).
-* **Eine nur beschlossene Gemeinschaftsanlage hindert die Wallbox nicht (`beschlossene_anlage_hindert_nicht`, OGH 5 Ob 158/23f).**
+* **Eine nur beschlossene Gemeinschaftsanlage steht der ‚jedenfalls‘-Regel nicht entgegen (OGH 5 Ob 158/23f):** Sie ist keine
+  bestehende Einrichtung. Ob sie nach Z 1 gegen die Wallbox spricht, ließ der OGH offen (Rn 10).
 * **Kein Vorrang beim Gericht, wenn ein Anschluss möglich und zumutbar ist (`anschluss_vorhanden_kein_jedenfalls`,
   `wallbox_anschluss_moeglich`):** Die Ladevorrichtung zum Langsamladen und die Photovoltaikanlage am Balkon sind nur dann „jedenfalls“
   privilegiert, wenn der Anschluss an eine bestehende Einrichtung nicht möglich oder nicht zumutbar ist. Sonst braucht die
@@ -204,7 +207,7 @@ bleibt `formgerecht` `Bool := true` (konservativ gegen `zustimmungFingiert`).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 16 WEG 2002, OGH RS0083236 | `anschluss_vorhanden_kein_jedenfalls`, `beschlossene_anlage_hindert_nicht`, `wallbox_anschluss_moeglich`, `vorbehalt_grenzen`, `wallbox_fiktion`, `widerspruch_zu_spaet`, `schnellladen_keine_fiktion`, `widerspruch_verhindert_fiktion`, `fiktion_nie_vor_fristablauf`, `einzelladestation_fuenf_jahre`, `ersetzbarW_bestimmt_bleibt`, `zustimmung_bestimmt_bleibt`, `fiktion_bestimmt_bleibt`, `ausgang_bestimmt_bleibt`, `ersetzbarW_exakt`
+-- Modultabelle: § 16 WEG 2002, OGH RS0083236 | `anschluss_vorhanden_kein_jedenfalls`, `wallbox_anschluss_moeglich`, `vorbehalt_grenzen`, `wallbox_fiktion`, `widerspruch_zu_spaet`, `schnellladen_keine_fiktion`, `widerspruch_verhindert_fiktion`, `fiktion_nie_vor_fristablauf`, `einzelladestation_fuenf_jahre`, `ersetzbarW_bestimmt_bleibt`, `zustimmung_bestimmt_bleibt`, `fiktion_bestimmt_bleibt`, `ausgang_bestimmt_bleibt`, `ersetzbarW_exakt`
 
 namespace AustrianLawLean.WEG.Aenderung
 
@@ -377,8 +380,8 @@ private theorem jedenfallsW_mono {a a' : Aenderung} (hart : a.art = a'.art)
     · exact Grundlagen.Wertung.Wertung.verfeinert_refl _
   · exact Grundlagen.Wertung.Wertung.verfeinert_refl _
 
-/-- **Satz (entschiedene Eingaben):** Sind Übung des Verkehrs, wichtiges Interesse, Zumutbarkeit und (außer beim Rundfunk)
-    die Unmöglichkeit des Anschlusses entschieden, ist `z2Wertung` entschieden. -/
+/-- **Satz (entschiedene Eingaben):** Sind Übung des Verkehrs, wichtiges Interesse, Zumutbarkeit und die
+    Unmöglichkeit des Anschlusses entschieden, ist `z2Wertung` entschieden. -/
 theorem z2Wertung_entschieden (a : Aenderung) (h : a.wichtigesInteresse ≠ .offen) (hu : a.uebungDesVerkehrs ≠ .offen)
     (hz : a.anschlussUnzumutbar ≠ .offen) (hm : a.ladePvAnschlussUnmoeglich ≠ .offen) : z2Wertung a ≠ .offen := by
   have hj : a.jedenfallsW ≠ .offen := by
@@ -1555,7 +1558,8 @@ theorem vorbehalt_grenzen :
     zustimmung a = .erforderlichErsetzbar ∧
     zustimmung { a with art := .leitungenOderHeizung } = .erforderlichErsetzbar ∧
     zustimmung { a with art := .pvAnlageBalkon } = .erforderlichVerweigerbar ∧
-    ausgang { a with art := .pvAnlageBalkon } [(zugangJaenner, .still)] ⟨2027, 3, 11⟩ = .zustimmungFehlt := by decide
+    ausgang { a with art := .pvAnlageBalkon } [(zugangJaenner, .still)] ⟨2027, 3, 11⟩ = .zustimmungFehlt ∧
+    ausgang { a with art := .pvSteckerfertig } [(zugangJaenner, .still)] ⟨2027, 3, 11⟩ = .zugestimmt := by decide
 
 /-! ## Bestehende Einrichtung (OGH 5 Ob 158/23f) -/
 
@@ -1564,6 +1568,9 @@ theorem vorbehalt_grenzen :
     beschlossen ist, zählt nicht. Ob ein Anschluss an die errichtete Anlage technisch möglich ist, ist eine Angabe. -/
 def anschlussNichtMoeglich (errichtet technischAnschliessbar _anlageBeschlossen : Bool) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.ofBool (!(errichtet && technischAnschliessbar))
+
+/-- Folgt aus der Definition (ausgewiesen): Ob die Errichtung beschlossen ist, ändert an der Tatsache nichts. -/
+theorem anschluss_beschluss_unerheblich (e t : Bool) : anschlussNichtMoeglich e t true = anschlussNichtMoeglich e t false := rfl
 
 /-- **Rechtsprechungssatz (OGH 5 Ob 158/23f, ECLI:AT:OGH0002:2023:0050OB00158.23F.1109.000):** Solange keine Anlage
     errichtet ist, ist der Anschluss nicht möglich, ob ihre Errichtung beschlossen ist oder nicht; die Wallbox zum

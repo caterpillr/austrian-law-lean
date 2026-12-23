@@ -847,7 +847,7 @@ def balkonBericht (e : Entwurf) (k : BalkonKlausel) : String :=
   "C) Balkonkraftwerk (steckerfertig)\n" ++
   s!"   Ohne Klausel: {if Aenderung.fiktionsfaehig .pvSteckerfertig && ElWG.Eigenerzeugung.istKleinsterzeugung k.leistungWatt then
     "Verständigung aller und Schweigen über zwei Monate können die Zustimmung ersetzen (§ 16 Abs 5 WEG)"
-    else "keine Zustimmungsfiktion; die Zustimmung aller ist einzuholen, das Gericht kann sie ersetzen (§ 16 Abs 2 WEG)"}.\n" ++
+    else "keine Zustimmungsfiktion; die Zustimmung aller ist einzuholen, das Gericht kann sie unter Voraussetzungen ersetzen (§ 16 Abs 2 WEG)"}.\n" ++
   s!"   Mit Klausel: Zustimmung aller vorweg: {wertungText (zustimmungImVertrag e)}, bis {k.leistungWatt} W.\n" ++
   s!"   Steckerfertige Anlage bis 800 W (Kleinsterzeugungsanlage): {if ElWG.Eigenerzeugung.istKleinsterzeugung k.leistungWatt then "ja" else "nein"}.\n" ++
   "   Bleibt nötig: Elektrorecht und Netzanschluss (nicht geprüft); in Schutzzonen auch die Bauordnung.\n"
