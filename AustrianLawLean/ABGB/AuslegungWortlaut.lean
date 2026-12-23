@@ -12,7 +12,8 @@ Rechtssätze gibt.
 
 `ABGB.Auslegung.zulaessige` blendet bei eindeutigem Wortlaut in **jedem** Bereich alle Argumente außerhalb von Wortsinn und
 Zusammenhang aus; das ist dort als Modellentscheidung ausgewiesen und stützt sich auf zwei Rechtssätze des VwGH zu
-Verwaltungsgesetzen. Dieses Modul modelliert daneben, was der OGH sagt. Es ändert `zulaessige` nicht.
+Verwaltungsgesetzen. Dieses Modul stellt daneben Rechtssätze des OGH, die **in beide Richtungen** zeigen. Es ändert `zulaessige` nicht.
+Gesichtet sind dazu auch die Texte der ersten 100 von 202 Treffern zur Norm ‚ABGB §6‘ ohne Suchworte.
 
 ## Rechtsprechung
 
@@ -20,10 +21,12 @@ Verwaltungsgesetzen. Dieses Modul modelliert daneben, was der OGH sagt. Es ände
 * **OGH RS0008765, Beisatz T2** (5 Ob 118/07z, 13. 7. 2007; ebenso 5 Ob 6/11k und 9 ObA 27/24x): »Das gilt dann nicht, wenn die unzweifelhafte ‚Ausdrucksweise‘ des Gesetzes in seinem wörtlichen (nächstliegenden) Verständnis keine offenbaren Wertungswidersprüche in der Rechtsordnung provoziert, mit bestehendem Wertungskonsens innerhalb der Rechtsgemeinschaft nicht unvereinbar ist und auch der ‚Natur der Sache‘ nicht zuwiderläuft.«
 * **OGH RS0008768** (6 Entscheidungen, Stammentscheidung 4 Ob 156/80): »Stimmt bei einem relativ "jungen" Gesetz der klare, jeden Zweifel ausschließende Wortlaut einer Bestimmung mit der sich aus den Materialien ergebenden historisch-subjektiven Zweckdeklaration vollkommen überein, dann ist für eine diesen Gesetzeswortlaut "korrigierende", objektiv-teleologische Auslegung kein Raum.«
   Der Beisatz T4 (7 Ob 204/24m, 29. 1. 2025) schließt für § 27 KHVG auch eine Analogie aus; das ist hier nicht modelliert.
-* **VwGH** ECLI:AT:VWGH:2025:RA2024010068.L01 (2 Entscheidungen): »äußerste Zurückhaltung gegenüber der Anwendung sogenannter "korrigierender Auslegungsmethoden"«; lässt der eindeutige und klare Wortlaut keine Zweifel aufkommen, ist die Untersuchung anderer Methoden »nicht möglich«.
+* **VwGH** ECLI:AT:VWGH:2025:RA2024010068.L01 (mindestens 2 Entscheidungen): »äußerste Zurückhaltung gegenüber der Anwendung sogenannter "korrigierender Auslegungsmethoden"«; lässt der eindeutige und klare Wortlaut keine Zweifel aufkommen, ist die Untersuchung anderer Methoden »nicht möglich«.
 * **OGH RS0010053** (17 Entscheidungen): »Bei der wörtlichen Auslegung darf nicht stehengeblieben werden, wenn sich dadurch für einzelne Bestimmungen kein Anwendungsgebiet ergibt, sie also sinnlos blieben (so schon SZ 44/25).«
 * **OGH RS0008788** (21 Entscheidungen): »erst der äußerste mögliche Wortsinn steckt die Grenze jeglicher Auslegung ab, die auch mit den sonstigen Interpretationsmethoden nicht überschritten werden darf.«
-* **VwGH** ECLI:AT:VWGH:2022:RO2018080001.J03: dann »besteht für eine weitergehende Interpretation nach anderen Methoden grundsätzlich kein Raum mehr«.
+* **OGH auf der Seite des VwGH:** RS0031382: »Eine Gesetzesbestimmung erfordert ihre Auslegung nur dann, wenn sie mehrdeutig, mißverständlich oder unvollständig ist.«
+  (Nur in der Trefferliste gelesen, Entscheidungszahl nicht erhoben.) Ähnlich RS0008800 zu den Materialien (`ABGB.Auslegung.rs0008800`).
+* **VwGH** ECLI:AT:VWGH:2022:RO2018080001.J03: bei klarem und eindeutigem Ergebnis des Wortlauts »besteht für eine weitergehende Interpretation nach anderen Methoden grundsätzlich kein Raum mehr«.
 * **OGH** ECLI:AT:OGH0002:2026:0040OB00072.26F.0915.000 (4 Ob 72/26f, Rz 22): Die Entscheidung nennt den Wortlaut des § 236 Abs 1
   ZPO eindeutig und verneint eine teleologische Reduktion dann aus sachlichen Gründen: »Aber auch für eine teleologische Reduktion des § 236 Abs 1 ZPO besteht kein Raum«.
 
@@ -39,27 +42,34 @@ Verwaltungsgesetzen. Dieses Modul modelliert daneben, was der OGH sagt. Es ände
 
 ## Befunde
 
-* **Der klare Wortlaut allein ergibt beim OGH im Modell keinen Ausschluss der korrigierenden Auslegung** (`korrektur_ja_gdw`,
-  `wortlaut_allein_nie_ja`): Der einzige gelesene Ausschlusssatz, RS0008768, verlangt zusätzlich ein relativ junges Gesetz und die
-  volle Übereinstimmung mit den Materialien. Dass die Korrektur ohne diese zulässig wäre, folgt daraus nicht (`.offen`).
-* **Ein eindeutiger Wortlaut kann beim OGH nach RS0008765 samt T2 die Argumentation begrenzen oder nicht**, je nachdem, ob er
-  Wertungswidersprüche provoziert, mit dem Wertungskonsens unvereinbar ist oder der Natur der Sache zuwiderläuft
-  (`keineGrenze_ja_gdw`, `keineGrenze_nein_gdw`).
-* **`zulaessige` bildet nur die VwGH-Linie ab** (`ogh_und_vwgh_in_spannung`): Im Fall von RS0010053 lässt der OGH das Stehenbleiben
-  beim Wortlaut nicht zu, während `zulaessige` das Zweckargument ausblendet.
+* **RS0008768 schließt die korrigierende Auslegung erst unter drei Voraussetzungen aus** (`korrektur_ja_gdw`,
+  `wortlaut_allein_nie_ja`): klarer Wortlaut, relativ junges Gesetz und volle Übereinstimmung mit den Materialien. Allgemeinere
+  Sätze (RS0031382, VwGH) bildet `korrekturAusgeschlossen` nicht ab; dort bleibt es beim klaren Wortlaut allein `.offen`.
+* **Ob der Satz aus RS0008765 (keine unübersteigbare Grenze) gilt, hängt nach T2 an drei Umständen** (`keineGrenze_ja_gdw`,
+  `keineGrenze_nein_gdw`).
+* **Die Rechtssätze sind nicht einheitlich** (`ogh_und_vwgh_in_spannung`): Bei klarem Wortlaut, nicht übereinstimmenden
+  Materialien und einer Bestimmung, die wörtlich ohne Anwendungsgebiet bliebe, lässt RS0010053 das Stehenbleiben nicht zu,
+  während der Satz des VwGH grundsätzlich keinen Raum für andere Methoden gibt. Die Anwendung von RS0010053 auf einen klaren
+  Wortlaut ist eine Lesart.
 
 ## Spannungen
 
-### Eindeutiger Wortlaut: beim VwGH grundsätzlich kein Raum für andere Methoden, beim OGH keine unübersteigbare Grenze
+### Eindeutiger Wortlaut: ob nach anderen Methoden weitergefragt wird, beantworten die Rechtssätze verschieden
 **Art:** Gerichte
 
 **Wortlaut:** § 6 ABGB „Einem Gesetze darf in der Anwendung kein anderer Verstand beygelegt werden, als welcher aus der eigenthümlichen Bedeutung der Worte in ihrem Zusammenhange und aus der klaren Absicht des Gesetzgebers hervorleuchtet.“ (NOR12017696)
 
 **Rechtsprechung:** VwGH ECLI:AT:VWGH:2022:RO2018080001.J03, 20. 12. 2022: »besteht für eine weitergehende Interpretation nach anderen Methoden grundsätzlich kein Raum mehr«.
-OGH RS0008765: »Daß selbst der eindeutige Gesetzeswortlaut keine unübersteigbare Grenze juristischer Argumentation darstellt, beweist die in § 7 ABGB ausdrücklich angeordnete Analogie«.
-Der VwGH spricht von Verwaltungsgesetzen und sagt ‚grundsätzlich‘; der OGH nimmt den Satz im Beisatz T2 selbst zurück, wo der Wortlaut keine offenbaren Wertungswidersprüche provoziert, mit dem Wertungskonsens nicht unvereinbar ist und der Natur der Sache nicht zuwiderläuft. Die beiden stehen in Spannung, widersprechen sich aber nicht in jedem Fall.
 
-**Modell:** `vwghKeinRaum` und `korrekturAusgeschlossen` nebeneinander; `ogh_und_vwgh_in_spannung` zeigt den Fall, in dem sie verschieden ausgehen. `ABGB.Auslegung.zulaessige` bleibt die VwGH-Lesart für alle Bereiche (Modellentscheidung).
+OGH RS0031382: »Eine Gesetzesbestimmung erfordert ihre Auslegung nur dann, wenn sie mehrdeutig, mißverständlich oder unvollständig ist.«
+
+OGH RS0008788 (10 ObS 313/91, 12. 11. 1991): »Die Gesetzesauslegung darf nicht bei der Wortinterpretation stehen bleiben.«
+
+OGH RS0008765 (10 ObS 126/88, 6. 9. 1988): »Daß selbst der eindeutige Gesetzeswortlaut keine unübersteigbare Grenze juristischer Argumentation darstellt, beweist die in § 7 ABGB ausdrücklich angeordnete Analogie«.
+
+Der VwGH-Satz erging zum ASVG und sagt ‚grundsätzlich‘. Beim OGH steht RS0031382 ihm nahe, RS0008788 und RS0008765 stehen zu ihm in Spannung; RS0008765 betrifft die Analogie, und sein Beisatz T2 schränkt ihn ein.
+
+**Modell:** `vwghKeinRaum` und `korrekturAusgeschlossen` nebeneinander; `ogh_und_vwgh_in_spannung` zeigt einen Fall, in dem sie verschieden ausgehen. `ABGB.Auslegung.zulaessige` bleibt die VwGH-Lesart für alle Bereiche (Modellentscheidung).
 
 ## Nicht modelliert
 
@@ -76,7 +86,6 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ABGB.AuslegungWortlaut
 
-open AustrianLawLean.ABGB.Auslegung (zulaessige streitBeispiel)
 open AustrianLawLean.Grundlagen.Rechtssatz (Gericht Rechtssatz)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder und_mono oder_mono Verfeinert)
@@ -156,7 +165,9 @@ def zusammen : Wertung → Wertung → Wertung
   | .nein, .ja => .nein
   | _, _ => .offen
 
-/-- Ist eine ‚korrigierende‘, objektiv-teleologische Auslegung ausgeschlossen? -/
+/-- Ist eine ‚korrigierende‘, objektiv-teleologische Auslegung ausgeschlossen? Abgebildet sind nur RS0008768 und RS0010053, nicht
+    RS0031382. **Lesart:** RS0010053 spricht nicht von einem klaren Wortlaut und nicht von objektiv-teleologischer Korrektur; das
+    Modell liest ‚nicht stehenbleiben‘ als ‚Korrektur nicht ausgeschlossen‘. -/
 def korrekturAusgeschlossen (l : Lage) : Wertung :=
   zusammen (und l.relativJung (und l.klarerWortlaut l.materialienStimmen)) l.ohneAnwendungsgebiet
 
@@ -203,25 +214,23 @@ example : Verfeinert (korrekturAusgeschlossen ⟨.offen, .ja, .nein, .ja⟩) (ko
 /-! ## VwGH und der Vergleich -/
 
 /-- VwGH ECLI:AT:VWGH:2022:RO2018080001.J03: Bei klarem und eindeutigem Ergebnis des Wortlauts besteht für andere Methoden
-    ‚grundsätzlich kein Raum‘ (`.ja`). Ohne eindeutigen Wortlaut sagt der Satz nichts (`.offen`, nicht `.nein`). -/
+    ‚grundsätzlich kein Raum‘ (`.ja`). Ohne eindeutigen Wortlaut sagt der Satz nichts (`.offen`, nicht `.nein`). Die Funktion gibt nur den Satz wieder (ausgewiesen). -/
 def vwghKeinRaum : Wertung → Wertung
   | .ja => .ja
   | _ => .offen
 
 /-- **Satz (Spannung):** Bei klarem Wortlaut, nicht übereinstimmenden Materialien und einer sonst sinnlosen Bestimmung sagt der Satz
-    des VwGH ‚kein Raum‘ und auch `zulaessige` blendet das Zweckargument aus, während der OGH das Stehenbleiben beim Wortlaut nicht
-    zulässt. -/
+    des VwGH ‚kein Raum‘, während die Lesart von RS0010053 die Korrektur nicht ausschließt. -/
 theorem ogh_und_vwgh_in_spannung (l : Lage) (hk : l.klarerWortlaut = .ja) (hm : l.materialienStimmen = .nein)
     (hs : l.ohneAnwendungsgebiet = .ja) :
-    vwghKeinRaum l.klarerWortlaut = .ja ∧ korrekturAusgeschlossen l = .nein ∧
-      (zulaessige true streitBeispiel).all (fun a => a.methode != .zweck) = true := by
+    vwghKeinRaum l.klarerWortlaut = .ja ∧ korrekturAusgeschlossen l = .nein := by
   obtain ⟨a, b, c, d⟩ := l
   subst hk hm hs
   cases a <;> decide
 
 /-- Beispiel zu `ogh_und_vwgh_in_spannung`. -/
 example : korrekturAusgeschlossen ⟨.ja, .ja, .nein, .ja⟩ = .nein :=
-  (ogh_und_vwgh_in_spannung ⟨.ja, .ja, .nein, .ja⟩ rfl rfl rfl).2.1
+  (ogh_und_vwgh_in_spannung ⟨.ja, .ja, .nein, .ja⟩ rfl rfl rfl).2
 
 /-- Der Satz des VwGH sagt ohne eindeutigen Wortlaut nichts. -/
 example : vwghKeinRaum .ja = .ja ∧ vwghKeinRaum .nein = .offen ∧ vwghKeinRaum .offen = .offen := by decide
