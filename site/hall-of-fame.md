@@ -10,19 +10,9 @@ Die Zahl neben jedem GitHub-Konto führt zu seinen angenommenen Pull Requests.
 
 ## Zählung
 
-Jeder bis zum angegebenen Stand übernommene Pull Request zählt einmal für das GitHub-Konto,
-das ihn eröffnet hat. Bot-Konten und gelöschte Konten bleiben außen vor.
-Bei gleicher Anzahl gilt die alphabetische Reihenfolge. Die verlinkten
-Beispiele zeigen, was sich durch einen Beitrag geändert hat.
+Gezählt wird jeder übernommene Pull Request, für das Konto, das ihn eröffnet hat. Reviews und Hinweise in Issues
+stehen nicht in der Zahl. Dabei kann ein einziger Hinweis einen Fehler in vielen Gesetzen aufdecken: Auch dafür danke!
 
-Die Liste umfasst die gesamte Projektgeschichte, auch Arbeiten vor dem Start des
-[Protokolls](protocol.txt). Direkte Commits, Mitautorenschaft, Reviews und Hinweise in Issues
-sind in diesen Zahlen nicht enthalten. Ein einziger Hinweis kann einen Fehler in vielen
-Modulen aufdecken. Auch dafür danken wir ausdrücklich.
-
-Die Website prüft stündlich, ob sich die Beiträge geändert haben. Die Veröffentlichung kann sich verzögern.
-
-[Daten der Zählung](mitarbeit.json)
-· [Kontakt für Korrekturen](impressum.html)
+Stimmt etwas nicht? [Kontakt](impressum.html)
 
 Inoffiziell, keine Rechtsauskunft. Siehe [README](https://github.com/haraldschilly/austrian-law-lean).

@@ -18,15 +18,6 @@ die dem Land oder der Gemeinde zufließen):
 
 ## Über diese Liste
 
-Wer in Österreich wohnt, arbeitet oder ein Unternehmen führt, zahlt an viele Stellen: Einkommensteuer, Umsatzsteuer,
-Sozialversicherung, Grundsteuer, Gebühren für Rechtsgeschäfte (die Miete einer Wohnung ist davon befreit), die Hundeabgabe der Gemeinde und vieles mehr. Diese Seite
-zählt auf, welche davon es gibt, **auf welchem Gesetz sie beruhen** (mit Paragraph und Link in den Gesetzestext im
-[RIS](https://www.ris.bka.gv.at)) und **ob das Projekt sie im Modell nachrechnet**. Sie ist für alle gedacht, auch ohne
-Jusstudium: Wer wissen will, woher eine Abgabe kommt, findet das Gesetz; wer wissen will, wie sie sich im Modell verhält,
-findet das Modul.
-
-Wie sich Steuern, Gebühren, Beiträge und Umlagen nach Erhebung und Ertragshoheit einteilen (Bund, Länder, Gemeinden; F-VG 1948 und FAG 2024) und welche Gruppe dieser Seite zu welcher Einteilung passt, hält das Modul `Grundlagen/Abgabenarten.lean` fest.
-
 <div class="warnung">
 <b>Inoffiziell, keine Rechtsauskunft.</b> Die Liste ist eine Übersicht, kein Steuerratgeber. Beträge und Sätze stehen nur
 dort, wo sie im Gesetzestext gelesen wurden, mit dem Stand vom 7. Dezember 2026; sie ändern sich laufend. Verbindlich ist
@@ -46,9 +37,7 @@ Gebühren, Beiträge und Umlagen sowie die Abgaben der Länder und Gemeinden. So
   für Linz als Gemeinderecht) gelesen wurde. Reine Gemeindeverordnungen ohne Landesgesetz fehlen ebenso wie Abgaben, zu
   denen kein Landesgesetz gelesen wurde (etwa freiwillige Feilbietungen, § 16 Abs 1 Z 13 FAG 2024, oder
   Vergabe-Eingabengebühren, Z 18).
-* **Einzelne Ausnahmen:** Höhenstraßen-Mauten (Z 8) sind nur für Tirol erfasst (Zillertaler Höhenstraße, Hinterriß-Eng,
-  Kaiserbachtalweg); Jagd- und Fischereiabgaben (Z 7) sowie Wohnbauförderungsbeiträge (Z 3) für jene Länder, deren
-  Landesrecht im RIS sie regelt; Kammerumlagen gibt es in jeder Kammer in eigener Form.
+* **Einzelne Lücken:** Höhenstraßen-Mauten stehen nur für Tirol da, und Kammerumlagen gibt es in jeder Kammer in eigener Form.
 
 ## Wie die Liste aufgebaut ist
 
@@ -64,19 +53,8 @@ Abgaben nach dem Berechtigten ein:
   davon sind Bundesgesetze (Grundsteuer, Kommunalsteuer), die meisten Landesgesetze.
 * **Zuschlagsabgaben** (§ 15 FAG 2024): die Bundesautomaten- und VLT-Abgabe und die Zuschläge der Länder dazu.
 
-Daneben stehen Beiträge der Sozialversicherung, Kammerumlagen und Pflichtbeiträge, die das FAG nicht regelt. Die Zeilen der
-Liste sind in diese **Gruppen** geordnet; die Landesabgaben und die Gemeindeabgaben stehen darin **je Land** in eigener Tabelle:
-
-1. Steuern vom Einkommen und Ertrag
-2. Steuern vom Umsatz, Verkehr und Vermögen
-3. Verbrauchsteuern und Umweltabgaben
-4. Zölle
-5. Gebühren, Verwaltungsabgaben und Beiträge des Bundes
-6. Sozialversicherungsbeiträge und Lohnnebenkosten
-7. Kammerumlagen und Pflichtbeiträge
-8. Landesabgaben
-9. Gemeindeabgaben
-10. Abgeschaffte Abgaben
+Daneben stehen Beiträge zur Sozialversicherung, Kammerumlagen und Pflichtbeiträge, die das FAG nicht regelt, und am Schluss
+abgeschaffte Abgaben.
 
 **Nicht aufgenommen** sind die Nebenansprüche (Säumniszuschläge, Zinsen, Verspätungszuschläge und Ähnliches, § 3 Abs 2 BAO; Ausnahme: der Verwaltungskostenbeitrag nach § 118 BAO, den das FAG 2024 ausdrücklich nennt),
 Strafen, Prämien und Beihilfen sowie Entgelte, die keine Abgaben sind (etwa die Rezeptgebühr). Bei einzelnen
@@ -128,22 +106,13 @@ wurden (Stand 7. Dezember 2026).
 
 ## „Im Modell“: was das heißt
 
-In der Spalte **Im Modell** steht, ob das Projekt die Abgabe in Lean aufgeschrieben hat. Ein Link führt zur Seite des Gesetzes
-unter [Inhalt](inhalt.html) mit allen Modulen und ihren wichtigsten Sätzen. Daneben steht der Name einer Definition oder eines
-Satzes, an dem man das Modul erkennt (er steht in der genannten Datei). **Modelliert** heißt nur: Die Regeln der Abgabe
-(oder ein Teil davon) sind in einem Modul erfasst und Sätze darüber bewiesen. Es heißt nicht, dass jede Bestimmung des Gesetzes
-erfasst ist; was im Einzelnen fehlt, steht im Dateikopf des Moduls. **Nicht modelliert** heißt: Das Projekt hat dazu bisher
-nichts; die Zeile zeigt trotzdem das Gesetz und den Link zum Text.
+Bei diesen Abgaben hat das Projekt Regeln aufgeschrieben, mit denen sich rechnen lässt, oft nur einen Teil des Gesetzes. Der Link
+führt dorthin. Bei allen anderen stehen nur das Gesetz und der Link zum Text.
 
 ## Woher die Liste stammt
 
-Die Liste ist **nicht aus dem Gedächtnis** geschrieben. Jede Zeile hat ein Gesetz mit Paragraph und Link zum Text im RIS,
-das für diese Seite gelesen wurde, und eine Fundstelle dafür, dass die Abgabe in einer amtlichen Übersicht vorkommt: im
-FAG 2024, im Verzeichnis der Abgabenarten und im Abgabenerfolg des Bundesministeriums für Finanzen (BMF) oder im Gesetz selbst.
-Aus Ratgeberseiten und Presse stammt keine Zeile; sie dienten nur als Wegweiser zum Gesetz. Abgeschaffte Abgaben stehen nur
-in der letzten Gruppe, und nur, wenn das RIS das Gesetz als aufgehoben ausweist oder (Erbschafts- und Schenkungssteuer) der
-Verfassungsgerichtshof den Steuertatbestand aufgehoben hat; manche davon nennt das FAG 2024 noch.
-Wo eine Zeile etwas **nicht** weiß (kein Satz, keine Erhebungsstelle), ist das Feld leer, statt zu raten.
+Jede Zeile beruht auf einem Gesetz im RIS, das für diese Seite gelesen wurde, und auf einer amtlichen Übersicht der Abgaben oder dem
+Gesetz selbst. Ist etwas nicht bekannt, bleibt das Feld leer. Abgeschaffte Abgaben stehen nur in der letzten Gruppe.
 
 Quellen im Einzelnen, Stand 7. Dezember 2026:
 

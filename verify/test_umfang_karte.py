@@ -303,7 +303,7 @@ class Ausgabe(unittest.TestCase):
         self.assertIn("Anteil am Regelungsgehalt (Ziel): 4 von 17", svg)
         self.assertIn("(23,53 %)", svg)
         self.assertIn("in 2 von 4 Gesetzen", svg)
-        self.assertIn("Darunter 3 Bestimmungen in 2 Vorschriften formal erfasster Gruppen", svg)
+        self.assertIn("Darunter 3 Bestimmungen in 2 kleinen Vorschriften, die als Gruppe erfasst sind", svg)
         self.assertEqual(svg.count('class="m q"'), 1, "gestrichelt nur, wo alles über die Gruppe zählt (Nr. 2), nicht bei Nr. 1 mit stand/")
         self.assertIn('class="m"', svg)
         ohne = uk.zeichnen(umfang_klein(), stand, [])
