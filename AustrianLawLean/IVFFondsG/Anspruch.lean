@@ -1,4 +1,5 @@
 import AustrianLawLean.FMedG.Zulaessigkeit
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # IVF-Fonds: Anspruch auf Kostentragung (§§ 1, 1a, 2, 4, 5b IVF-Fonds-Gesetz)
@@ -19,6 +20,9 @@ Zitate:
   Fonds mitfinanzierten Versuches ist die erstmalige Verordnung oder Verabreichung von Arzneimitteln an die Frau im
   Zusammenhang mit der In-vitro-Fertilisation durch einen Vertragspartner des Fonds unter Beachtung des mit dem Fonds
   geschlossenen Vertrages.“
+* **§ 1a Abs 4:** „(4) Das Ende eines durch den Fonds mitfinanzierten Versuches ist der Nachweis 1. einer erfolgreich
+  herbeigeführten Schwangerschaft gemäß Abs. 2, 2. des Endes einer Schwangerschaft vor diesem Zeitpunkt, 3. einer
+  dokumentierten Eileiterschwangerschaft oder 4. einer nicht eingetretenen Schwangerschaft.“
 * **§ 2 Abs 2:** „Der Fonds hat bei Vorliegen der Voraussetzungen nach § 4 70% der Kosten der In-vitro-Fertilisation zu
   tragen, wenn diese in Vertragskrankenanstalten nach § 5 durchgeführt wird.“
 * **§ 4 Abs 1:** „Ein Anspruch auf Kostentragung nach § 2 Abs. 2 besteht 1. bei Sterilität der Frau a) tubaren, b) durch
@@ -68,26 +72,74 @@ Zitate:
   E1617/2022, nennt § 4 Abs 4a Z 6 nur beiläufig), Suchworte ‚IVF-Fonds‘ (Justiz: RS0102743,
   RS0111045 zur Krankenbehandlung nach § 133 Abs 2 ASVG, nicht modelliert).
 
+## Materialien
+
+Auslegungsbehelfe, keine Rechtsprechung; am 23. 12. 2026 auf parlament.gv.at gelesen.
+
+* **ErläutRV 445 BlgNR 25. GP**, zu Art IV, zu § 1a Abs 1 (FMedRÄG 2015): ‚In diesem Sinne haben gleichgeschlechtliche Paare
+  die Möglichkeit der Mitfinanzierung ihrer geplanten IVF-Behandlungen, sofern bei der Frau, die beabsichtigt das Kind
+  auszutragen, eine der medizinischen Indikationen gemäß § 4 Abs. 1 Z 1 vorliegt.‘ Ebenso das Vorblatt derselben
+  Regierungsvorlage. Der Ausschussbericht 450 BlgNR 25. GP wiederholt diese Aussage nicht.
+* **ErläutRV 464 BlgNR 24. GP** (IVF-Fonds-Gesetz-Novelle, BGBl. I Nr. 3/2010), Besonderer Teil, zu Z 1 und 2 (§ 1a). Diese
+  Novelle hat § 1a Abs 2 die Wörter ‚der jeweiligen Schwangerschaftsdauer entsprechende, intakte‘ gegeben: ‚Bei einer
+  Eileiterschwangerschaft, die eine gelegentlich auftretende Komplikation auch von IVF-Behandlungen darstellt, ist ebenfalls
+  von einer Schwangerschaft auszugehen, auch wenn diese – um nicht das Leben der Patientin zu gefährden – medikamentös oder
+  operativ beendet werden muss. Bei bloßem klinischen Verdacht auf eine Eileiterschwangerschaft oder einer
+  Eileiterschwangerschaft, die sich ohne weitere therapeutische Maßnahmen spontan rückbildet, ist nicht von einer
+  Schwangerschaft im Sinne des IVF-Fonds-Gesetzes auszugehen.‘ Der Ausschussbericht 551 BlgNR 24. GP begründet nur eine
+  Abänderung des § 7.
+* **ErläutRV 369 BlgNR 22. GP** (Novelle 2004), zu Z 1 (§ 1a), noch zur Fassung ohne ‚intakte‘: Bei dokumentierter
+  Eileiterschwangerschaft habe das Paar ‚wie bei Vorliegen einer erfolgreich herbeigeführten Schwangerschaft im Sinne des
+  § 1a Abs. 2 – wiederum Anspruch auf Mitfinanzierung weiterer vier Versuche gemäß § 4 Abs. 2‘; der Allgemeine Teil nennt
+  das die bisherige Auslegung.
+
+Die Erläuterungen 2004 verlangen für die Dokumentation einer Eileiterschwangerschaft Ultraschall unter Einbeziehung von
+Hormonparametern; das Modell nimmt ‚dokumentiert‘ als Tatsache.
+
+## Spannungen
+
+### Eine Eileiterschwangerschaft zählt nach den Erläuterungen wie eine Schwangerschaft, der Wortlaut verlangt eine intakte Schwangerschaft
+**Art:** Materialien
+
+**Wortlaut:** § 4 Abs 2 „eine Schwangerschaft im Sinne des § 1a Abs. 2“ (`NOR40235176`); § 1a Abs 2 verlangt eine „intakte
+Schwangerschaft“, § 1a Abs 4 nennt als eigenes Ende eines Versuchs den Nachweis „einer
+dokumentierten Eileiterschwangerschaft“ neben der erfolgreich herbeigeführten (`NOR40168411`).
+
+**Materialien:** ErläutRV 464 BlgNR 24. GP, zu § 1a (zur Novelle, die ‚intakte‘ eingefügt hat): ‚ist ebenfalls von einer
+Schwangerschaft auszugehen‘ (Zitat oben); ebenso ErläutRV 369 BlgNR 22. GP zur früheren Fassung.
+
+**Modell:** Keine der Lesarten ist entschieden: `Antrag.eileiterZaehlt` ist eine Wertung mit Voreinstellung `offen`
+(`fuenfter_nach_eileiter`).
+
+## Geltungsbeginn
+
+Das Modell rechnet mit der geltenden Fassung. § 1a gilt in ihr seit 24. 2. 2015 (FMedRÄG 2015, BGBl. I Nr. 35/2015; seit
+damals auch die Paare zweier Frauen), § 4 seit 7. 7. 2021. § 10 Abs 1 setzt das Gesetz mit 1. Jänner 2000 in Kraft. § 9a
+Abs 2 wendet § 4 Abs 4, 4a Z 7 und 6 in der Fassung vor BGBl. I Nr. 37/2018 auf Versuche an, die bis 30. September 2018
+begonnen wurden; solche Altfälle sind nicht modelliert.
+
 ## Befunde
 
 * **Zulässig heißt nicht gefördert** (`zwei_frauen_ohne_sterilitaet`, im Fall `Faelle/Kinderwunsch.lean` mit dem FMedG
   verbunden): Der Fonds zahlt nur bei den in § 4 Abs 1 genannten Formen der Sterilität. Zwei Frauen in eingetragener
   Partnerschaft, bei denen keine davon vorliegt, haben keinen Anspruch, obwohl § 2 Abs 2 Z 3 FMedG die Behandlung ohne
-  weitere Indikation zulässt. Ebenso zahlt der Fonds nie für eine Insemination (§ 1: nur § 1 Abs 2 Z 2 bis 4 FMedG,
+  weitere Indikation zulässt. Bei zwei Frauen zählt nur die Sterilität der Frau, die das Kind austragen will
+  (`nur_partnerin_steril`, nach ErläutRV 445 BlgNR 25. GP). Ebenso zahlt der Fonds nie für eine Insemination (§ 1: nur § 1 Abs 2 Z 2 bis 4 FMedG,
   `insemination_nie_gefoerdert`).
 * **Vier Versuche, dann vier weitere nach einer Schwangerschaft** (`hoechstens_vier_ohne_schwangerschaft`,
   `nach_schwangerschaft_vier_weitere`): Für jede regelgerechte Folge von Versuchen ohne Schwangerschaft im Sinn des § 1a
-  Abs 2 zahlt der Fonds höchstens vier Versuche; der fünfte ist dann nicht gedeckt (allgemein bewiesen in `hoechstens_vier_ohne_schwangerschaft`, Beispiel `fuenfter_versuch_grenze`). Nach einem
+  Abs 2 zahlt der Fonds nach dem Wortlaut höchstens vier Versuche (zur Eileiterschwangerschaft siehe unten); der fünfte ist dann nicht gedeckt (allgemein bewiesen in `hoechstens_vier_ohne_schwangerschaft`, Beispiel `fuenfter_versuch_grenze`). Nach einem
   erfolgreichen Versuch beginnt die Zählung neu (**Lesart** von „ab diesem Versuch […] für vier weitere Versuche“: der
   erfolgreiche Versuch zählt zu den ersten vier, die vier weiteren folgen ihm). Eine Schwangerschaft aus einem selbst
   bezahlten Versuch setzt die Zählung nur zurück, wenn das Paar die IVF-Methode nachweist. Auch ein Erfolg in der zweiten
   Reihe setzt sie im Modell wieder zurück (**Lesart**: „einer dieser Versuche“ meint dann auch die vier weiteren). Die
-  Erläuterungen zur Novelle 2004 (369 BlgNR 22. GP) bestätigen, „dass die Zählung weiterer vier Versuche ab jenem Versuch
-  beginnt, der in der vorangegangenen Reihe erfolgreich war“.
-* **Eileiterschwangerschaft** (nicht modelliert): Nach denselben Erläuterungen hat das Paar bei einer dokumentierten
-  Eileiterschwangerschaft „wie bei Vorliegen einer erfolgreich herbeigeführten Schwangerschaft“ wieder Anspruch auf vier
-  weitere Versuche. Der Wortlaut sagt das nicht: § 1a Abs 2 verlangt eine „intakte Schwangerschaft“, § 1a Abs 4 nennt die
-  Eileiterschwangerschaft daneben als eigenes Ende eines Versuchs. Das Modell folgt dem Wortlaut (**Lesart**).
+  Erläuterungen zur Novelle 2004 (369 BlgNR 22. GP) bestätigen, ‚dass die Zählung weiterer vier Versuche ab jenem Versuch
+  beginnt, der in der vorangegangenen Reihe erfolgreich war‘.
+* **Eileiterschwangerschaft, offen** (`fuenfter_nach_eileiter`, `eileiter_materialien_grenze`): Ob sie vier weitere Versuche
+  eröffnet, hängt an der Lesart (siehe Spannungen); die spontan zurückgebildete zählt auch nach den Erläuterungen nicht
+  (`eileiter_spontan`). Ist schon aus einem anderen Grund kein Anspruch gegeben, bleibt die
+  Antwort Nein (`anspruchW_nein_feststehend`, Beispiel `eileiter_und_zu_alt`); ohne frühere Eileiterschwangerschaft kommt es darauf nicht an
+  (`ohne_eileiterschwangerschaft_wortlaut`).
 * **Altersgrenzen beidseitig** (`alter_frau_grenze`, `alter_partner_grenze`): Beginnt der Versuch am Tag vor dem 40.
   Geburtstag der Frau, ist er gedeckt, am Geburtstag nicht mehr; ebenso der 50. Geburtstag des Mannes oder der Partnerin
   (Konvention `Grundlagen.Datum.vollendetAmAnfang`, **Lesart** für den Geburtstag selbst). Maßgeblich ist der Beginn des
@@ -110,15 +162,14 @@ Zitate:
   Leistungszuständigkeit für beide Partnerinnen (**Analogie**, kein Beleg gefunden). Ebenso § 4 Abs 4 Z 1: Er nennt „der Mann
   bzw. die eingetragene Partnerin oder Lebensgefährtin“, nicht die Ehefrau; das Modell wendet die 50 Jahre auch auf sie an
   (**Analogie**).
-* Bei zwei Frauen: bei welcher von beiden eine Sterilität nach § 4 Abs 1 Z 1 („der Frau“) vorliegen muss. Das Modell lässt jede
-  der beiden genügen (**Lesart**). Die Broschüre des Sozialministeriums zum IVF-Fonds („Wir möchten ein Baby“, Stand
-  25. Juli 2025) sieht es enger: gleichgeschlechtliche Paare sind danach anspruchsberechtigt, „wenn die nachfolgenden
-  Voraussetzungen bei der Frau, die beabsichtigt das Kind auszutragen, bestehen“. Ist nur die andere Partnerin steril, sagt
-  das Modell also `anspruch`, wo der Fonds nach der Broschüre nicht zahlt. Das Modell lässt die Sterilität „des Mannes“ (Z 2) bei zwei Frauen nicht gelten
-  (`Sterilitaet.genanntFuer`).
+* Bei zwei Frauen nimmt das Modell die Ursachen getrennt entgegen (`Antrag.sterilitaet` bei der Frau, die das Kind austragen
+  will; `Antrag.sterilitaetPartnerin` bei der anderen) und folgt den Erläuterungen (**Lesart** nach Materialien: der Wortlaut
+  „der Frau“ sagt nicht, welche). Auch die Broschüre des Sozialministeriums zum IVF-Fonds („Wir möchten ein Baby“, Stand
+  25. Juli 2025) sieht es so. Die Sterilität „des Mannes“ (Z 2) gilt bei zwei Frauen nicht (`Sterilitaet.genanntFuer`).
 * Mehrere Ursachen der Sterilität, von denen nur eine gewünscht war (§ 4 Abs 3): `Antrag.gewuenschteFolge` gilt für den ganzen
   Antrag. Nach derselben Broschüre besteht der Anspruch, „wenn bei der anderen Person eine anspruchsbegründende Indikation
-  vorliegt“; dann ist `false` einzusetzen und nur die andere Ursache anzugeben.
+  vorliegt“; dann ist `false` einzusetzen und nur die andere Ursache anzugeben, soweit sie bei der Frau, die das Kind austragen
+  will, oder beim Mann vorliegt (bei zwei Frauen zählt eine Ursache bei der Partnerin nicht).
 * § 1a Abs 1 (Paar: Ehe, eingetragene Partnerschaft oder eheähnliche Lebensgemeinschaft): `Antrag` hat kein Feld für die
   Beziehungsform; das Modell nimmt das Paar als Tatsache.
 * Die Arten der Leistungszuständigkeit (lit a bis d) einzeln: im Modell eine Tatsache je Partner.
@@ -126,12 +177,13 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 1a, 2, 4, 5b IVF-Fonds-Gesetz, OGH RS0102743, VwGH Ro 2025/13/0034 | `hoechstens_vier_ohne_schwangerschaft`, `nach_schwangerschaft_vier_weitere`, `alter_frau_grenze`, `zwei_frauen_ohne_sterilitaet`, `fassung2003_weicht_ab`, `belastung_ausgeschlossen_wenn_unzulaessig`
+-- Modultabelle: §§ 1, 1a, 2, 4, 5b IVF-Fonds-Gesetz, OGH RS0102743, VwGH Ro 2025/13/0034 | `hoechstens_vier_ohne_schwangerschaft`, `nach_schwangerschaft_vier_weitere`, `alter_frau_grenze`, `zwei_frauen_ohne_sterilitaet`, `nur_partnerin_steril`, `fuenfter_nach_eileiter`, `fassung2003_weicht_ab`, `belastung_ausgeschlossen_wenn_unzulaessig`
 
 namespace AustrianLawLean.IVFFondsG.Anspruch
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton)
 open AustrianLawLean.FMedG.Zulaessigkeit (Methode Paarung)
 
 /-! ## Gegenstand und Kostenanteil (§§ 1, 2 Abs 2) -/
@@ -189,6 +241,11 @@ structure Versuch where
   /-- Bei einem nicht fondsfinanzierten Versuch: Das Paar weist eindeutig nach, dass die Schwangerschaft durch eine
       IVF-Methode zustande kam (§ 4 Abs 2 Satz 3). -/
   ivfNachgewiesen : Bool
+  /-- § 1a Abs 4 Z 3: Der Versuch endete mit dem Nachweis einer dokumentierten Eileiterschwangerschaft. -/
+  eileiterschwangerschaft : Bool
+  /-- Die Eileiterschwangerschaft hat sich ohne weitere therapeutische Maßnahmen spontan zurückgebildet (ErläutRV 464 BlgNR
+      24. GP: dann keine Schwangerschaft; ein bloßer klinischer Verdacht ist keine dokumentierte). Sonst `false`. -/
+  eileiterSpontanRueckgebildet : Bool
   deriving DecidableEq, Repr
 
 /-- § 4 Abs 2 Satz 2 und 3: Der Versuch eröffnet vier weitere Versuche (fondsfinanziert mit Schwangerschaft, oder selbst
@@ -202,8 +259,45 @@ def verbraucht : List Versuch → Nat
   | [] => 0
   | v :: rest => if eroeffnetNeu v then 0 else if v.fondsfinanziert then verbraucht rest + 1 else verbraucht rest
 
-/-- § 4 Abs 2: Der nächste Versuch ist gedeckt, wenn weniger als vier verbraucht sind. -/
+/-- § 4 Abs 2 nach dem Wortlaut (§ 1a Abs 2: „intakte Schwangerschaft“; eine Eileiterschwangerschaft zählt nicht): Der
+    nächste Versuch ist gedeckt, wenn weniger als vier verbraucht sind. -/
 def versuchGedeckt (bisher : List Versuch) : Bool := decide (verbraucht bisher < 4)
+
+/-- Lesart der Erläuterungen (464 BlgNR 24. GP, siehe Kopf „Spannungen“): Eine dokumentierte Eileiterschwangerschaft, die
+    sich nicht ohne Behandlung spontan zurückgebildet hat, zählt für § 4 Abs 2 wie eine erfolgreich herbeigeführte
+    Schwangerschaft. Beim selbst bezahlten Versuch verlangt das Modell auch
+    dann den Nachweis der IVF-Methode (**Anwendung** des § 4 Abs 2 Satz 3). -/
+def Versuch.nachMaterialien (v : Versuch) : Versuch :=
+  { v with schwangerschaft :=
+      v.schwangerschaft || (v.eileiterschwangerschaft && !v.eileiterSpontanRueckgebildet) }
+
+/-- **Satz (alle Folgen):** Nach der Lesart der Erläuterungen sind nie mehr Versuche verbraucht als nach dem Wortlaut. -/
+theorem verbraucht_nachMaterialien_le : ∀ (h : List Versuch),
+    verbraucht (h.map Versuch.nachMaterialien) ≤ verbraucht h
+  | [] => Nat.le_refl _
+  | v :: rest => by
+    have ih := verbraucht_nachMaterialien_le rest
+    have hf : (Versuch.nachMaterialien v).fondsfinanziert = v.fondsfinanziert := rfl
+    have hn : eroeffnetNeu v = true → eroeffnetNeu (Versuch.nachMaterialien v) = true := by
+      intro h
+      simp only [eroeffnetNeu, Versuch.nachMaterialien, Bool.and_eq_true] at h ⊢
+      exact ⟨by simp [h.1], h.2⟩
+    simp only [List.map_cons, verbraucht, hf]
+    cases h1 : eroeffnetNeu (Versuch.nachMaterialien v)
+    · have h2 : eroeffnetNeu v = false := by
+        cases h3 : eroeffnetNeu v
+        · rfl
+        · simp [hn h3] at h1
+      simp only [h2, Bool.false_eq_true, ite_false]
+      split <;> omega
+    · simp
+
+/-- **Satz (alle Folgen):** Was nach dem Wortlaut gedeckt ist, ist es auch nach der Lesart der Erläuterungen. -/
+theorem versuchGedeckt_nachMaterialien (h : List Versuch) (hg : versuchGedeckt h = true) :
+    versuchGedeckt (h.map Versuch.nachMaterialien) = true := by
+  have := verbraucht_nachMaterialien_le h
+  simp only [versuchGedeckt, decide_eq_true_eq] at hg ⊢
+  omega
 
 /-- Eine Folge von Versuchen (neueste zuerst), in der jeder fondsfinanzierte Versuch bei seinem Beginn gedeckt war. -/
 def Regelgerecht : List Versuch → Prop
@@ -247,7 +341,12 @@ theorem hoechstens_vier_ohne_schwangerschaft (h : List Versuch) (hr : Regelgerec
   exact verbraucht_hoechstens_vier h hr
 
 /-- Ein Fondsversuch ohne Schwangerschaft. -/
-def erfolglos : Versuch := { fondsfinanziert := true, schwangerschaft := false, ivfNachgewiesen := false }
+def erfolglos : Versuch :=
+  { fondsfinanziert := true, schwangerschaft := false, ivfNachgewiesen := false, eileiterschwangerschaft := false,
+    eileiterSpontanRueckgebildet := false }
+
+/-- Ein Fondsversuch, der mit einer dokumentierten, behandelten Eileiterschwangerschaft endete. -/
+def eileiter : Versuch := { erfolglos with eileiterschwangerschaft := true }
 
 /-- **Satz (Grenze, beidseitig):** Nach drei erfolglosen Fondsversuchen ist der vierte gedeckt, nach vier der fünfte nicht. -/
 theorem fuenfter_versuch_grenze :
@@ -258,9 +357,9 @@ theorem fuenfter_versuch_grenze :
     erfolglosen noch einer, nach vier nicht mehr. Eine Schwangerschaft aus einem selbst bezahlten Versuch ohne Nachweis der
     IVF-Methode eröffnet nichts. -/
 theorem nach_schwangerschaft_vier_weitere :
-    let erfolg : Versuch := { fondsfinanziert := true, schwangerschaft := true, ivfNachgewiesen := false }
-    let privatOhneNachweis : Versuch := { fondsfinanziert := false, schwangerschaft := true, ivfNachgewiesen := false }
-    let privatMitNachweis : Versuch := { fondsfinanziert := false, schwangerschaft := true, ivfNachgewiesen := true }
+    let erfolg : Versuch := { erfolglos with schwangerschaft := true }
+    let privatOhneNachweis : Versuch := { erfolg with fondsfinanziert := false }
+    let privatMitNachweis : Versuch := { privatOhneNachweis with ivfNachgewiesen := true }
     versuchGedeckt [erfolglos, erfolglos, erfolglos, erfolg, erfolglos, erfolglos] = true ∧
     versuchGedeckt [erfolglos, erfolglos, erfolglos, erfolglos, erfolg, erfolglos, erfolglos] = false ∧
     versuchGedeckt [privatOhneNachweis, erfolglos, erfolglos, erfolglos, erfolglos] = false ∧
@@ -291,8 +390,12 @@ def Sterilitaet.genanntFuer (p : Paarung) : Sterilitaet → Bool
 /-- Die Tatsachen eines Antrags auf Kostentragung für den nächsten Versuch. -/
 structure Antrag where
   paarung : Paarung
-  /-- Festgestellte Ursachen der Sterilität (bei zwei Frauen: bei welcher, siehe Kopf „Nicht modelliert“). -/
+  /-- Festgestellte Ursachen der Sterilität bei der Frau, die beabsichtigt, das Kind auszutragen, oder beim Mann (ErläutRV
+      445 BlgNR 25. GP, siehe Kopf). -/
   sterilitaet : List Sterilitaet
+  /-- Zwei Frauen: festgestellte Ursachen bei der Partnerin, die das Kind nicht austragen will. Sie begründen nach den
+      Erläuterungen keinen Anspruch (`sterilitaet_der_partnerin_unerheblich`). Sonst leer. -/
+  sterilitaetPartnerin : List Sterilitaet
   /-- § 4 Abs 3: Die Sterilität ist die beabsichtigte Folge eines gewünschten Eingriffs (`true` nur, wenn das für jede in
       `sterilitaet` angegebene Ursache gilt, siehe Kopf). -/
   gewuenschteFolge : Bool
@@ -316,6 +419,9 @@ structure Antrag where
   krankenanstaltPasst : Bool
   /-- Frühere Versuche, neueste zuerst. -/
   bisher : List Versuch
+  /-- Offene Lesart zu § 4 Abs 2: Zählt eine dokumentierte Eileiterschwangerschaft wie eine erfolgreich herbeigeführte
+      Schwangerschaft? `nein`: Wortlaut (§ 1a Abs 2), `ja`: Erläuterungen 464 BlgNR 24. GP (siehe Kopf „Spannungen“). -/
+  eileiterZaehlt : Wertung := .offen
   deriving DecidableEq, Repr
 
 /-- Warum kein Anspruch besteht (der erste fehlende Punkt in der Reihenfolge des § 4). -/
@@ -335,7 +441,12 @@ inductive Grund where
 inductive Ergebnis where
   | anspruch
   | keinAnspruch (g : Grund)
+  /-- Die beiden Lesarten zur Eileiterschwangerschaft gehen verschieden aus. Offen kann auch nur der Grund sein; die
+      Antwort dazu gibt `anspruchW`. -/
+  | offen
   deriving DecidableEq, Repr
+
+instance : Verfeinerbar Ergebnis := Verfeinerbar.flach .offen
 
 /-- § 4 Abs 4 Z 1: Die Frau hat bei Beginn das 40. Lebensjahr noch nicht vollendet. -/
 def frauJungGenug (a : Antrag) : Bool := !Datum.vollendetAmAnfang a.geburtFrau a.beginn 40
@@ -351,11 +462,12 @@ def leistungszustaendig (a : Antrag) : Bool := a.leistungFrau && a.leistungPartn
     (historisch). -/
 def leistungszustaendigFassung2003 (a : Antrag) : Bool := a.leistungFrau || a.leistungPartner
 
-/-- § 4 IVF-Fonds-Gesetz: die Voraussetzungen der Abs 1 bis 5 in ihrer Reihenfolge. -/
-def pruefen (a : Antrag) : Ergebnis :=
+/-- § 4 IVF-Fonds-Gesetz: die Voraussetzungen der Abs 1 bis 5 in ihrer Reihenfolge, für eine der beiden Lesarten zur
+    Eileiterschwangerschaft (`materialien`: wie eine erfolgreiche Schwangerschaft, `Versuch.nachMaterialien`). -/
+def pruefenLesart (materialien : Bool) (a : Antrag) : Ergebnis :=
   if !a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) then .keinAnspruch .keineGenannteSterilitaet
   else if a.gewuenschteFolge then .keinAnspruch .gewuenschteSterilitaet
-  else if !versuchGedeckt a.bisher then .keinAnspruch .versucheVerbraucht
+  else if !versuchGedeckt (if materialien then a.bisher.map Versuch.nachMaterialien else a.bisher) then .keinAnspruch .versucheVerbraucht
   else if !frauJungGenug a then .keinAnspruch .frauZuAlt
   else if !partnerJungGenug a then .keinAnspruch .partnerZuAlt
   else if !leistungszustaendig a then .keinAnspruch .keineLeistungszustaendigkeit
@@ -364,11 +476,83 @@ def pruefen (a : Antrag) : Ergebnis :=
   else if !a.krankenanstaltPasst then .keinAnspruch .krankenanstalt
   else .anspruch
 
+/-- § 4 IVF-Fonds-Gesetz mit der offenen Lesart zu § 4 Abs 2 als Eingabe (`Antrag.eileiterZaehlt`). -/
+def pruefen (a : Antrag) : Ergebnis :=
+  match a.eileiterZaehlt with
+  | .nein => pruefenLesart false a
+  | .ja => pruefenLesart true a
+  | .offen => if pruefenLesart false a = pruefenLesart true a then pruefenLesart false a else .offen
+
+/-- Die praktische Antwort auf „Zahlt der Fonds?“: Ein feststehender Mangel geht der offenen Lesart vor. -/
+def anspruchW (a : Antrag) : Wertung :=
+  match pruefen a with
+  | .anspruch => .ja
+  | .keinAnspruch _ => .nein
+  | .offen => if pruefenLesart true a = .anspruch then .offen else .nein
+
+/-- **Satz (alle Anträge):** Ein Anspruch nach dem Wortlaut besteht auch nach der Lesart der Erläuterungen. -/
+theorem lesart_materialien_weiter (a : Antrag) (h : pruefenLesart false a = .anspruch) :
+    pruefenLesart true a = .anspruch := by
+  revert h
+  simp only [pruefenLesart, ite_true, Bool.false_eq_true, ite_false]
+  cases hg : versuchGedeckt a.bisher
+  · intro h
+    split at h <;> (try split at h) <;> simp at h
+  · rw [versuchGedeckt_nachMaterialien a.bisher hg]
+    exact id
+
+/-- **Satz (feststehend schlägt offen, alle Anträge):** Besteht bei offener Lesart auch nach den Erläuterungen kein Anspruch,
+    ist die Antwort Nein. -/
+theorem anspruchW_nein_feststehend (a : Antrag) (h : pruefenLesart true a ≠ .anspruch) :
+    anspruchW { a with eileiterZaehlt := .offen } = .nein := by
+  have e : ∀ m, pruefenLesart m { a with eileiterZaehlt := .offen } = pruefenLesart m a := fun _ => rfl
+  have hf : pruefenLesart false a ≠ .anspruch := fun x => h (lesart_materialien_weiter a x)
+  by_cases hg : pruefenLesart false a = pruefenLesart true a
+  · have hp : pruefen { a with eileiterZaehlt := .offen } = pruefenLesart false a := by simp [pruefen, e, hg]
+    unfold anspruchW
+    rw [hp]
+    split
+    · rename_i x; exact absurd x hf
+    · rfl
+    · simp [e, h]
+  · have hp : pruefen { a with eileiterZaehlt := .offen } = .offen := by simp [pruefen, e, hg]
+    simp [anspruchW, hp, e, h]
+
+/-- **Satz (alle Anträge):** Ohne frühere Eileiterschwangerschaft kommt es auf die offene Lesart nicht an. -/
+theorem ohne_eileiterschwangerschaft_wortlaut (a : Antrag) (h : ∀ v ∈ a.bisher, v.eileiterschwangerschaft = false) :
+    pruefen a = pruefenLesart false a := by
+  have hm : a.bisher.map Versuch.nachMaterialien = a.bisher := by
+    have : ∀ v ∈ a.bisher, Versuch.nachMaterialien v = v := fun v hv => by
+      have hf := h v hv
+      cases v
+      simp_all [Versuch.nachMaterialien]
+    exact (List.map_congr_left this).trans (List.map_id' _)
+  have hl : pruefenLesart true a = pruefenLesart false a := by
+    simp [pruefenLesart, hm]
+  simp only [pruefen, hl]
+  cases a.eileiterZaehlt <;> simp
+
+/-- **Satz (Monotonie):** Wird die offene Lesart entschieden, bleibt ein entschiedenes Ergebnis, wie es ist. -/
+theorem pruefen_monoton (a : Antrag) : Monoton (fun w : Wertung => pruefen { a with eileiterZaehlt := w }) := by
+  intro v w h
+  show pruefen { a with eileiterZaehlt := v } = .offen ∨
+    pruefen { a with eileiterZaehlt := v } = pruefen { a with eileiterZaehlt := w }
+  have h' : Wertung.Verfeinert v w := h
+  rcases h' with h' | h'
+  · subst h'
+    have e : ∀ x m, pruefenLesart m { a with eileiterZaehlt := x } = pruefenLesart m a := fun _ _ => rfl
+    by_cases hg : pruefenLesart false a = pruefenLesart true a
+    · refine Or.inr ?_
+      cases w <;> simp [pruefen, e, hg]
+    · exact Or.inl (by simp [pruefen, e, hg])
+  · exact Or.inr (by rw [h'])
+
 /-- Musterantrag: Ehe aus Frau (geboren 15. 6. 1988) und Mann (geboren 2. 2. 1985), tubare Sterilität, erster Versuch am
     1. 3. 2027, alles andere erfüllt. -/
 def muster : Antrag where
   paarung := .frauUndMann
   sterilitaet := [.tubar]
+  sterilitaetPartnerin := []
   gewuenschteFolge := false
   geburtFrau := ⟨1988, 6, 15⟩
   geburtPartner := ⟨1985, 2, 2⟩
@@ -413,7 +597,9 @@ theorem alter_partner_grenze :
     übrigen Tatsachen liegen. Ausgewiesen. -/
 theorem ohne_genannte_sterilitaet_nie (a : Antrag) (h : a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) = false) :
     pruefen a = .keinAnspruch .keineGenannteSterilitaet := by
-  simp [pruefen, h]
+  have hl : ∀ m, pruefenLesart m a = .keinAnspruch .keineGenannteSterilitaet := fun m => by simp [pruefenLesart, h]
+  simp only [pruefen, hl]
+  cases a.eileiterZaehlt <;> simp
 
 /-- **Satz (zwei Frauen):** Zwei Frauen ohne festgestellte Sterilität (oder nur mit einer nicht genannten oder nicht
     passenden Ursache) haben keinen Anspruch, auch wenn sonst alles erfüllt ist. -/
@@ -430,11 +616,91 @@ theorem zwei_frauen_ohne_sterilitaet :
 theorem anspruch_voraussetzungen (a : Antrag) (h : pruefen a = .anspruch) :
     a.leistungFrau = true ∧ a.leistungPartner = true ∧ a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) = true ∧
     Datum.vollendetAmAnfang a.geburtFrau a.beginn 40 = false := by
-  unfold pruefen at h
+  have hm : ∃ m, pruefenLesart m a = .anspruch := by
+    unfold pruefen at h
+    split at h
+    · exact ⟨false, h⟩
+    · exact ⟨true, h⟩
+    · split at h
+      · exact ⟨false, h⟩
+      · simp at h
+  obtain ⟨m, h⟩ := hm
+  unfold pruefenLesart at h
   cases h1 : a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) <;> cases h2 : a.gewuenschteFolge <;>
-    cases h3 : versuchGedeckt a.bisher <;> cases h4 : frauJungGenug a <;> cases h5 : partnerJungGenug a <;>
+    cases h3 : versuchGedeckt (if m then a.bisher.map Versuch.nachMaterialien else a.bisher) <;>
+    cases h4 : frauJungGenug a <;> cases h5 : partnerJungGenug a <;>
     cases h6 : leistungszustaendig a <;> simp_all [leistungszustaendig, frauJungGenug] <;>
     (split at h <;> simp_all) <;> (split at h <;> simp_all) <;> (split at h <;> simp_all)
+
+/-! ## Sterilität bei zwei Frauen -/
+
+/-- Zum Vergleich die frühere Lesart des Modells: bei zwei Frauen genügt eine genannte Sterilität bei jeder der beiden. -/
+def pruefenJedeGenuegt (a : Antrag) : Ergebnis :=
+  pruefen { a with sterilitaet :=
+    if a.paarung = .zweiFrauen then a.sterilitaet ++ a.sterilitaetPartnerin else a.sterilitaet }
+
+/-- **Satz (alle Anträge):** Ursachen bei der Partnerin, die das Kind nicht austragen will, ändern am Ergebnis nichts
+    (ErläutRV 445 BlgNR 25. GP). Ausgewiesen: folgt daraus, dass die Prüfung das Feld nicht liest. -/
+theorem sterilitaet_der_partnerin_unerheblich (a : Antrag) (x : List Sterilitaet) :
+    pruefen { a with sterilitaetPartnerin := x } = pruefen a := rfl
+
+/-- **Satz (Unterschied der Lesarten):** Ist von zwei Frauen nur die steril, die das Kind nicht austragen will, gibt es nach
+    den Erläuterungen keinen Anspruch, nach der Lesart „jede der beiden genügt“ schon. -/
+theorem nur_partnerin_steril :
+    pruefen { muster with paarung := .zweiFrauen, sterilitaet := [], sterilitaetPartnerin := [.endometriose] } =
+      .keinAnspruch .keineGenannteSterilitaet ∧
+    pruefenJedeGenuegt
+      { muster with paarung := .zweiFrauen, sterilitaet := [], sterilitaetPartnerin := [.endometriose] } = .anspruch := by
+  decide
+
+/-! ## Eileiterschwangerschaft -/
+
+/-- **Satz (Grenze der Lesart):** Nach den Erläuterungen eröffnet die behandelte Eileiterschwangerschaft vier weitere
+    Versuche, die spontan zurückgebildete nicht. -/
+theorem eileiter_spontan :
+    versuchGedeckt ([erfolglos, erfolglos, eileiter, erfolglos].map Versuch.nachMaterialien) = true ∧
+    versuchGedeckt
+      ([erfolglos, erfolglos, { eileiter with eileiterSpontanRueckgebildet := true }, erfolglos].map
+        Versuch.nachMaterialien) = false := by
+  decide
+
+/-- **Satz (Unterschied der Lesarten, Grenze):** Vier Fondsversuche, der zweite mit dokumentierter Eileiterschwangerschaft:
+    nach dem Wortlaut ist der fünfte nicht gedeckt, nach den Erläuterungen schon; ohne Entscheidung zwischen den Lesarten ist
+    das Ergebnis `offen`. Ohne die Eileiterschwangerschaft steht das Nein fest. -/
+theorem fuenfter_nach_eileiter :
+    pruefen { muster with bisher := [erfolglos, erfolglos, eileiter, erfolglos], eileiterZaehlt := .nein } =
+      .keinAnspruch .versucheVerbraucht ∧
+    pruefen { muster with bisher := [erfolglos, erfolglos, eileiter, erfolglos], eileiterZaehlt := .ja } = .anspruch ∧
+    pruefen { muster with bisher := [erfolglos, erfolglos, eileiter, erfolglos] } = .offen ∧
+    anspruchW { muster with bisher := [erfolglos, erfolglos, eileiter, erfolglos] } = .offen ∧
+    anspruchW { muster with bisher := [erfolglos, erfolglos, erfolglos, erfolglos] } = .nein ∧
+    anspruchW muster = .ja := by
+  decide
+
+/-- **Satz (feststehend schlägt offen):** Ist die Frau bei Beginn 40, ist der Grund offen (verbraucht oder Alter), die
+    Antwort aber Nein. -/
+theorem eileiter_und_zu_alt :
+    let a : Antrag := { muster with geburtFrau := ⟨1987, 3, 1⟩, bisher := [erfolglos, erfolglos, eileiter, erfolglos] }
+    pruefen a = .offen ∧ anspruchW a = .nein := by
+  decide
+
+/-- **Satz (nach der Lesart der Erläuterungen vier weitere):** War der zweite Versuch eine Eileiterschwangerschaft, sind nach
+    drei weiteren erfolglosen noch einer, nach vier keiner gedeckt. -/
+theorem eileiter_materialien_grenze :
+    versuchGedeckt ([erfolglos, erfolglos, erfolglos, eileiter, erfolglos].map Versuch.nachMaterialien) = true ∧
+    versuchGedeckt ([erfolglos, erfolglos, erfolglos, erfolglos, eileiter, erfolglos].map Versuch.nachMaterialien) =
+      false := by
+  decide
+
+/-- **Satz (selbst bezahlter Versuch, Anwendung):** Eine Eileiterschwangerschaft aus einem selbst bezahlten Versuch eröffnet
+    auch nach der Lesart der Erläuterungen nur mit Nachweis der IVF-Methode vier weitere. -/
+theorem eileiter_privat :
+    let privat : Versuch := { eileiter with fondsfinanziert := false }
+    versuchGedeckt ([privat, erfolglos, erfolglos, erfolglos, erfolglos].map Versuch.nachMaterialien) = false ∧
+    versuchGedeckt
+      ([{ privat with ivfNachgewiesen := true }, erfolglos, erfolglos, erfolglos, erfolglos].map Versuch.nachMaterialien) =
+      true := by
+  decide
 
 /-- **Satz (Fassung 2003 nach RS0102743 gegen geltenden Wortlaut):** Ist nur die Frau leistungszuständig, genügte das nach dem
     Rechtssatz zur Fassung 2003, nach dem geltenden Wortlaut nicht. -/
@@ -485,6 +751,28 @@ theorem belastung_ausgeschlossen_wenn_unzulaessig :
   decide
 
 /-! ## Anwendungen der allgemeinen Sätze auf Beispieldaten -/
+
+/-- `verbraucht_nachMaterialien_le` und `versuchGedeckt_nachMaterialien`: zwei Versuche, einer mit Eileiterschwangerschaft. -/
+example : verbraucht ([erfolglos, eileiter].map Versuch.nachMaterialien) ≤ verbraucht [erfolglos, eileiter] ∧
+    versuchGedeckt ([erfolglos, eileiter].map Versuch.nachMaterialien) = true :=
+  ⟨verbraucht_nachMaterialien_le _, versuchGedeckt_nachMaterialien _ (by decide)⟩
+
+/-- `lesart_materialien_weiter`, `ohne_eileiterschwangerschaft_wortlaut` und `sterilitaet_der_partnerin_unerheblich` am
+    Musterantrag. -/
+example : pruefenLesart true muster = .anspruch ∧ pruefen muster = pruefenLesart false muster ∧
+    pruefen { muster with sterilitaetPartnerin := [.tubar] } = pruefen muster :=
+  ⟨lesart_materialien_weiter muster (by decide), ohne_eileiterschwangerschaft_wortlaut muster (by simp [muster]),
+    sterilitaet_der_partnerin_unerheblich muster _⟩
+
+/-- `anspruchW_nein_feststehend`: eine Frau, die bei Beginn 40 ist. -/
+example : anspruchW { muster with geburtFrau := ⟨1987, 3, 1⟩, bisher := [eileiter], eileiterZaehlt := .offen } = .nein :=
+  anspruchW_nein_feststehend { muster with geburtFrau := ⟨1987, 3, 1⟩, bisher := [eileiter] } (by decide)
+
+/-- `pruefen_monoton`: von der offenen Lesart zum Wortlaut. -/
+example : Verfeinerbar.Verfeinert
+    (pruefen { muster with bisher := [eileiter], eileiterZaehlt := .offen })
+    (pruefen { muster with bisher := [eileiter], eileiterZaehlt := .nein }) :=
+  pruefen_monoton { muster with bisher := [eileiter] } .offen .nein (Or.inl rfl)
 
 /-- `hoechstens_vier_ohne_schwangerschaft`: drei erfolglose Fondsversuche, regelgerecht. -/
 example : anzahlFonds [erfolglos, erfolglos, erfolglos] ≤ 4 :=
