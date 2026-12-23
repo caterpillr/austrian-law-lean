@@ -17,12 +17,14 @@ open AustrianLawLean.FSG.PruefungAllaussagen
     habe ich nachgewiesen. Darf ich am 10. Dezember 2026 zur praktischen Prüfung antreten?
     **Antwort:** Ja. Die Ausbildung darf nicht länger als 18 Monate zurückliegen (§ 10 Abs 2 FSG; Lesart: Ende der Monatsfrist am 10. Dezember 2026), und auch die Theorie gilt noch
     (§ 11 Abs 6 FSG: 18 Monate nach ihrem Bestehen, im Modell bis 1. August 2027). Am 11. Dezember 2026 wäre es wegen der Ausbildung nicht mehr möglich, auch wenn der Nachweis noch offen wäre.
+    Fällt der letzte Tag der 18 Monate auf ein Wochenende oder einen Feiertag, ist nicht geklärt, ob eine Prüfung am nächsten Werktag noch genügt.
     Je nach Datum sind die 18 Monate 546 bis 550 Tage lang (`frist_18_monate_laenge`). -/
 theorem frage_praxis_frist :
     zulassungPraxis true .ja ⟨2025, 6, 10⟩ ⟨2026, 12, 10⟩ = .ja ∧
-    theorieGiltNoch ⟨2026, 2, 1⟩ ⟨2026, 12, 10⟩ = true ∧
+    theorieGiltNoch ⟨2026, 2, 1⟩ ⟨2026, 12, 10⟩ = .ja ∧
     zulassungPraxis true .ja ⟨2025, 6, 10⟩ ⟨2026, 12, 11⟩ = .nein ∧
-    zulassungPraxis true .offen ⟨2025, 6, 10⟩ ⟨2026, 12, 11⟩ = .nein := by
+    zulassungPraxis true .offen ⟨2025, 6, 10⟩ ⟨2026, 12, 11⟩ = .nein ∧
+    zulassungPraxis true .ja ⟨2025, 6, 12⟩ ⟨2026, 12, 14⟩ = .offen := by
   decide +kernel
 
 /-- **Frage:** Ich bin am Donnerstag, dem 10. Dezember 2026, durch die praktische Prüfung gefallen. Wann darf ich es frühestens wieder versuchen?
@@ -30,8 +32,8 @@ theorem frage_praxis_frist :
     Das ist immer der Wochentag vor dem Prüfungswochentag (`wiederholung_wochentag`). -/
 theorem frage_wiederholung :
     wiederholungFruehestens ⟨2026, 12, 10⟩ = ⟨2026, 12, 23⟩ ∧
-    wiederholungErlaubt ⟨2026, 12, 10⟩ ⟨2026, 12, 22⟩ = false ∧
-    wiederholungErlaubt ⟨2026, 12, 10⟩ ⟨2026, 12, 23⟩ = true := by
+    wiederholungErlaubt ⟨2026, 12, 10⟩ ⟨2026, 12, 22⟩ = .nein ∧
+    wiederholungErlaubt ⟨2026, 12, 10⟩ ⟨2026, 12, 23⟩ = .ja := by
   decide +kernel
 
 /-- **Frage:** Ich habe den vorläufigen Führerschein am 10. Dezember 2026 bekommen. Gilt er auch noch am 7. Jänner 2027?
@@ -41,6 +43,14 @@ theorem frage_vorlaeufiger :
     vorlaeufigGilt ⟨2026, 12, 10⟩ ⟨2027, 1, 7⟩ false true = true ∧
     vorlaeufigGilt ⟨2026, 12, 10⟩ ⟨2027, 1, 8⟩ false true = false ∧
     vorlaeufigGilt ⟨2026, 12, 10⟩ ⟨2027, 1, 7⟩ false false = false := by
+  decide +kernel
+
+/-- **Frage:** Mein Führerschein war befristet und ist am 12. Juli 2023 abgelaufen. Ich habe erst am Montag, dem 13. Jänner 2025, einen neuen beantragt. Muss ich noch einmal zur Fahrprüfung?
+    **Antwort:** Nein, wenn es um dieselbe Klasse geht und anzunehmen ist, dass ich noch fahren kann (§ 10 Abs 4 FSG). Die 18 Monate enden am Sonntag, dem 12. Jänner 2025, und rücken auf den Montag. Für das FSG hat das noch kein Gericht
+    entschieden, es folgt aus den allgemeinen Regeln für Fristen. Am Dienstag wäre es zu spät. -/
+theorem frage_wiedererteilung_wochenende :
+    ohneGutachtenWiedererteilung true ⟨2023, 7, 12⟩ ⟨2025, 1, 13⟩ true .ja = .ja ∧
+    ohneGutachtenWiedererteilung true ⟨2023, 7, 12⟩ ⟨2025, 1, 14⟩ true .ja = .nein := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Fahrpruefung
