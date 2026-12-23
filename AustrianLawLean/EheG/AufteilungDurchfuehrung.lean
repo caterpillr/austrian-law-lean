@@ -42,8 +42,8 @@ Keine zwischen Wortlaut und den gelesenen Rechtssätzen gefunden.
 ## Annahmen
 
 * Beträge sind Cent.
-* `anerkannt` und `geltendGemacht` sind die Teile des Anspruchs, die durch Vertrag oder Vergleich anerkannt oder gerichtlich geltend
-  gemacht sind.
+* `anerkanntOderGeltend` ist der insgesamt durch Vertrag oder Vergleich anerkannte oder gerichtlich geltend gemachte Teil des
+  Anspruchs (ein anerkannter und ein weiterer eingeklagter Teil zählen zusammen).
 
 ## Nicht modelliert
 
@@ -90,7 +90,7 @@ def stundungOderRaten (notwendig zumutbar : Wertung) : Wertung := Wertung.und no
 /-- § 96: Wie viel des Anspruchs ist vererblich, übertragbar und verpfändbar? Soweit er anerkannt oder gerichtlich geltend gemacht
     ist.
     * @key 10001871/p96/t1 -/
-def uebertragbarerBetrag (anspruch anerkannt geltendGemacht : Nat) : Nat := Nat.min anspruch (Nat.max anerkannt geltendGemacht)
+def uebertragbarerBetrag (anspruch anerkanntOderGeltend : Nat) : Nat := Nat.min anspruch anerkanntOderGeltend
 
 /-- Stundung nur, wenn beides zutrifft. -/
 theorem ehegStundungBeideBedingungen :
@@ -101,8 +101,8 @@ theorem ehegStundungBeideBedingungen :
 
 /-- Ohne Anerkennung und Geltendmachung ist nichts übertragbar, sonst nie mehr als der Anspruch. -/
 theorem ehegAnspruchUebertragbarNurSoweit (a : Nat) :
-    uebertragbarerBetrag a 0 0 = 0 ∧ uebertragbarerBetrag a a 0 = a ∧ uebertragbarerBetrag 1000 300 500 = 500 ∧
-    uebertragbarerBetrag 1000 3000 0 = 1000 := by
+    uebertragbarerBetrag a 0 = 0 ∧ uebertragbarerBetrag a a = a ∧ uebertragbarerBetrag 1000 800 = 800 ∧
+    uebertragbarerBetrag 1000 3000 = 1000 := by
   simp [uebertragbarerBetrag]
 
 end AustrianLawLean.EheG.AufteilungDurchfuehrung

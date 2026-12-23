@@ -53,7 +53,8 @@ Keine zwischen Wortlaut und den gelesenen Rechtssätzen gefunden; die Prozentwer
 ## Nicht modelliert
 
 * Die Bemessung in Prozent, Anspannung im Detail, Verwirkung, Unterhaltsvereinbarungen (§ 80).
-* Das Ruhen des Anspruchs, solange die berechtigte Person in einer Lebensgemeinschaft lebt (RS0047108).
+* Das Ruhen des Anspruchs, solange die berechtigte Person in einer Lebensgemeinschaft lebt (RS0047108): `UnterhaltWegfall.ruht`
+  rechnet es, dieses Modul nicht.
 * Eigeneinkommen, das die berechtigte Person nur aus Not wegen Unterhaltsverletzungen erzielen muss, mindert nach RS0120509
   nicht; `vermoegenseinkuenfte` und `erwartbareErtraege` sind ohne solches Einkommen anzugeben.
 * §§ 67 bis 79: Paket 2.

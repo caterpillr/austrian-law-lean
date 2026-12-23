@@ -59,7 +59,7 @@ Offene Wortfragen (Lesarten des Modells):
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 73, 74, 75 EheG (notdürftiger Unterhalt, Verwirkung, neue Ehe oder Partnerschaft, Ruhen) | `ehegVerwirkungNurNachScheidung`, `ehegErloschenAbNeuerEhe`, `ehegRuhtBisEinmahnung`
+-- Modultabelle: §§ 73, 74, 75 EheG (notdürftiger Unterhalt, Verwirkung, neue Ehe oder Partnerschaft, Ruhen) | `ehegVerwirkungNurNachScheidung`, `ehegErloschenAbNeuerEhe`, `ehegRuhtBisEinmahnung`, `ehegVertragUebernimmtLebensgemeinschaft`
 
 namespace AustrianLawLean.EheG.UnterhaltWegfall
 
@@ -98,11 +98,25 @@ def erloschen (neueBindung : Option Datum) (tag : Datum) : Bool :=
   | none => false
 
 /-- **Nur Rechtsprechung** (RS0016547, RS0047086): Der Anspruch ruht während einer Lebensgemeinschaft und bleibt ruhend, bis der
-    Berechtigte nach ihrem Ende gemahnt hat. `ende`: Ende der Lebensgemeinschaft; `einmahnung`: erste Mahnung danach. -/
+    Berechtigte nach ihrem Ende gemahnt hat. `ende`: Ende der Lebensgemeinschaft; `einmahnung`: erste Mahnung danach. `true` ab
+    dem Tag des Beginns; nach RS0001011 ist der Monat, in dem die Lebensgemeinschaft begonnen hat, aber noch zu leisten (hier
+    nicht gerechnet). -/
 def ruht (beginn tag : Datum) (ende einmahnung : Option Datum) : Bool :=
   Datum.le beginn tag && !(match ende, einmahnung with
     | some e, some m => Datum.le e m && Datum.le m tag
     | _, _ => false)
+
+/-- **Nur Rechtsprechung** (RS0016547): Ruht die Zahlung? Der gesetzliche Anspruch ruht (`ruht`); hat ein Vertrag die Zahlung
+    auch für den Fall der Lebensgemeinschaft übernommen (`uebernommen`; das ist nicht sittenwidrig), ruht sie nicht. Was ein
+    Vertrag ohne solche Klausel bewirkt, ist nicht gerechnet. -/
+def zahlungRuht (uebernommen : Bool) (beginn tag : Datum) (ende einmahnung : Option Datum) : Bool :=
+  !uebernommen && ruht beginn tag ende einmahnung
+
+/-- Eine vertragliche Übernahme für die Lebensgemeinschaft lässt nicht ruhen; ohne sie ruht es wie beim gesetzlichen Anspruch. -/
+theorem ehegVertragUebernimmtLebensgemeinschaft :
+    zahlungRuht true ⟨2024, 1, 1⟩ ⟨2025, 6, 1⟩ none none = false ∧
+    zahlungRuht false ⟨2024, 1, 1⟩ ⟨2025, 6, 1⟩ none none = true ∧
+    zahlungRuht false ⟨2024, 1, 1⟩ ⟨2023, 6, 1⟩ none none = false := by decide
 
 /-- Der notdürftige Unterhalt nur bei sittlichem Verschulden, nie mehr als der angemessene. -/
 theorem ehegNurNotduerftig :
