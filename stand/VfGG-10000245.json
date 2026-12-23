@@ -528,6 +528,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean",
         "AustrianLawLean/VfGG/WahlanfechtungVfGH.lean"
       ]
     },
@@ -1426,6 +1427,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-16",
       "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean",
         "AustrianLawLean/VfGG/WahlanfechtungVerfahrenVfGH.lean"
       ]
     },
