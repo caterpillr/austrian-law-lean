@@ -93,10 +93,12 @@ modelliert. Beträge in Cent.
 
 ## Nicht modelliert
 
-* Die übrigen Absätze von § 4 (Inhalt der Meldung, Abs 7 Verordnung, Beendigung und Umzug Abs 9 bis 10),
+* Die übrigen Absätze von § 4 (Inhalt der Meldung, Abs 7 Verordnung, Beendigung und Umzug Abs 9 bis 10;
+  Abs 2, die Versicherungsform nach Abs 8 Satz 2 und die Fristen des § 3 stehen in `NOeHHG.Nachweise`),
   § 8 Abs 1 (Eignung des Führers), die anderen Tatbestände des § 10 Abs 1 (Z 1 bis 13, 16 bis 19),
   Abs 4 (Verständigung), Beschlagnahme und Kosten bei Verfall.
-* Die Übergangsbestimmungen des § 13 (Hunde, die vor dem 1. Juni 2023 gehalten wurden).
+* Die Übergangsbestimmungen des § 13 (Hunde, die vor dem 1. Juni 2023 gehalten wurden) und die Ausnahmen des
+  § 7; beide sind in `NOeHHG.Nachweise` nur für dessen Funktionen berücksichtigt.
 
 Keine Rechtsauskunft. Siehe README.
 -/

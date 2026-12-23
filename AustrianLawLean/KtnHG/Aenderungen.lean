@@ -39,7 +39,7 @@ Abgefragt im RIS (Stichwort ‚Heimgesetz‘, Stand 21. Dezember 2026, Abfrage d
 ## Befunde
 
 * **Acht Wochen vor der Durchführung (`acht_wochen_grenze`):** Acht Wochen sind im Modell 56 Tage; endet die Rückrechnung an einem Sonntag,
-  ist die Anzeige an diesem Sonntag im Beispiel offen (`acht_wochen_sonntag`).
+  ist die Anzeige an diesem Sonntag und am Samstag davor im Beispiel offen (`acht_wochen_sonntag`).
 * **Nach Ablauf der Untersagungsfrist sagt der Text nichts ausdrücklich (`inbetriebnahme_nach_ablauf_nicht_geregelt`):** Der Ausgang ist `nichtGeregelt`, nie „erlaubt“ und nie „verboten“. Das ist ein Unterschied zum Wiener Gesetz, das für die in § 22 Abs 7 WWPG genannten Maßnahmen die Erlaubnis ausdrücklich ausspricht (`WrWWPG/Anzeige`).
 * **Fällt das Ende der Frist auf einen Feiertag, hängt die Antwort am Rahmen (`untersagungsEnde_rahmen_offen`):** Der Text regelt den Rahmen nicht; das Ende bleibt offen.
 * **Zwei Rechenwege am Monatsende (`einstellung_monatsende`):** Für die Einstellung am 28. Februar 2027 ist eine Anzeige am 30. November
@@ -182,10 +182,12 @@ theorem acht_wochen_grenze :
   decide +kernel
 
 /-- **Sonntag am Ende der Rückrechnung:** 56 Tage vor dem 1. März 2026 ist Sonntag, der 4. Jänner. Eine Anzeige an diesem Tag ist
-    offen, eine am Samstag davor rechtzeitig. -/
+    offen, ebenso eine am Samstag davor (gegenüber der Landesregierung ist auch er ein freier Tag, § 33 Abs 2 AVG), eine am
+    Freitag, dem 2. Jänner, rechtzeitig. -/
 theorem acht_wochen_sonntag :
     anzeigeAbs3aRechtzeitig ⟨2026, 1, 4⟩ ⟨2026, 3, 1⟩ = .offen ∧
-      anzeigeAbs3aRechtzeitig ⟨2026, 1, 3⟩ ⟨2026, 3, 1⟩ = .ja := by
+      anzeigeAbs3aRechtzeitig ⟨2026, 1, 3⟩ ⟨2026, 3, 1⟩ = .offen ∧
+      anzeigeAbs3aRechtzeitig ⟨2026, 1, 2⟩ ⟨2026, 3, 1⟩ = .ja := by
   decide +kernel
 
 /-- **Sechs Wochen sind kürzer als zwei Monate (Beispiel):** Dieselbe Anzeige am 4. März 2026 führt nach Abs 3a zum Ende am
@@ -204,9 +206,11 @@ def einstellungAbs4Rechtzeitig (anzeige einstellung : Datum) : Wertung :=
 
 /-- **Monatsende (Beispiel):** Für die Einstellung am 28. Februar 2027 ist eine Anzeige am 30. November 2026 offen (vorwärts gerechnet
     reicht sie, rückwärts wäre der 28. November der letzte Tag), eine am 27. November 2026 rechtzeitig und eine am 1. Dezember 2026
-    verspätet. -/
+    verspätet. Der 28. November 2026 ist ein Samstag, eine
+    Anzeige an diesem Tag ist darum offen. -/
 theorem einstellung_monatsende :
     einstellungAbs4Rechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = .offen ∧
+      einstellungAbs4Rechtzeitig ⟨2026, 11, 28⟩ ⟨2027, 2, 28⟩ = .offen ∧
       einstellungAbs4Rechtzeitig ⟨2026, 11, 27⟩ ⟨2027, 2, 28⟩ = .ja ∧
       einstellungAbs4Rechtzeitig ⟨2026, 12, 1⟩ ⟨2027, 2, 28⟩ = .nein := by
   decide +kernel

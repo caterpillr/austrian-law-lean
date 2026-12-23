@@ -88,9 +88,11 @@ def anzeigeTraegerwechselRechtzeitig (bisher neu massnahme : Datum) : Wertung :=
 
 /-- **Monatsende:** Für eine Maßnahme am 28. Februar 2027 ist eine Anzeige am 30. November 2026 offen (vorwärts reicht sie, rückwärts
     wäre der 28. November der letzte Tag), eine am 27. November 2026 rechtzeitig, eine am 1. Dezember 2026 verspätet. Zeigt nur
-    einer der beiden Heimträger rechtzeitig an, genügt das beim Trägerwechsel nicht. -/
+    einer der beiden Heimträger rechtzeitig an, genügt das beim Trägerwechsel nicht. Der 28. November 2026 ist ein Samstag, eine
+    Anzeige an diesem Tag ist darum offen. -/
 theorem wwpg_anzeige_monatsende :
     anzeigeRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = .offen ∧
+      anzeigeRechtzeitig ⟨2026, 11, 28⟩ ⟨2027, 2, 28⟩ = .offen ∧
       anzeigeRechtzeitig ⟨2026, 11, 27⟩ ⟨2027, 2, 28⟩ = .ja ∧
       anzeigeRechtzeitig ⟨2026, 12, 1⟩ ⟨2027, 2, 28⟩ = .nein ∧
       anzeigeTraegerwechselRechtzeitig ⟨2026, 11, 27⟩ ⟨2026, 12, 1⟩ ⟨2027, 2, 28⟩ = .nein := by
