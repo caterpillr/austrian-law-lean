@@ -51,6 +51,7 @@ Amtshaftungsklage noch drei Jahre Zeit? **Antwort:** Nein, die Frist endet am 1.
 Ablauf der zehn Jahre Kenntnis erlangt, muss noch innerhalb dieser Frist klagen (§ 6 Abs 1 AHG, OGH RS0130160). Angenommen: keine
 rechtsverletzende Entscheidung mit späterer Rechtskraft, keine Aufforderung und keine sonstige Hemmung. -/
 theorem frage_spaete_kenntnis :
+    beispielVerjaehrt { kenntnis := ⟨2026, 3, 1⟩, entstehung := ⟨2017, 3, 1⟩ } (tagNr 2027 3 1) = .nein ∧
     beispielVerjaehrt { kenntnis := ⟨2026, 3, 1⟩, entstehung := ⟨2017, 3, 1⟩ } (tagNr 2027 3 2) = .ja := by
   decide +kernel
 
@@ -65,10 +66,10 @@ theorem frage_zehn_jahre_rechtskraft :
 
 open AHG.Haftung AVG.Fristen in
 /-- **Frage:** Die drei Jahre sind schon um, das Jahr nach der Rechtskraft läuft noch, und erst jetzt fordere ich den Rechtsträger
-auf. Gewinne ich dadurch drei Monate über dieses Jahr hinaus? **Antwort:** Offen: Das Gesetz sagt nur, dass die Verjährung durch die
-Aufforderung gehemmt wird. In OGH 1 Ob 55/04a wurde eine solche Verlängerung zugrunde gelegt, weil die beklagte Partei sie nicht
-bezweifelte; entschieden ist die Frage damit nicht. Bis zum Ende des Jahres ist die Klage jedenfalls rechtzeitig. Beispiel: Kenntnis
-am 10. Jänner 2026, Rechtskraft am 1. Februar 2028, Aufforderung am 31. Jänner 2029. -/
+auf. Gewinne ich dadurch Zeit über dieses Jahr hinaus? **Antwort:** Offen, wenn die drei Monate über das Ende des Jahres
+hinausreichen: In OGH 1 Ob 55/04a wurde eine Verlängerung zugrunde gelegt, die nicht bestritten war. Liegen die drei Monate ganz
+in dem Jahr, gewinne ich nichts (OGH 1 Ob 53/07m). Bis zum Ende des Jahres ist die Klage jedenfalls rechtzeitig. Beispiel:
+Kenntnis am 10. Jänner 2026, Rechtskraft am 1. Februar 2028, Aufforderung am 31. Jänner 2029. -/
 theorem frage_aufforderung_im_mindestjahr :
     beispielVerjaehrt beispielAufforderungImMindestjahr (tagNr 2029 2 1) = .nein ∧
     beispielVerjaehrt beispielAufforderungImMindestjahr (tagNr 2029 3 1) = .offen := by
