@@ -186,9 +186,9 @@ theorem anteile_an_kinder :
     Anteile.z1 true 0 [⟨0, 500, false⟩, ⟨0, 500, false⟩] = true ∧
     Anteile.z2 true 0 [500, 500] false = false ∧
     Anteile.tatbestand true false = .gesellschafterwechsel ∧
-    Anteile.schuldner true false = .gesellschaft ∧
+    Anteile.schuldner true false ⟨2028, 12, 1⟩ = some .gesellschaft ∧
     Anteile.z2 true 0 [500, 500] true = true ∧
-    Anteile.schuldner true true = .erwerberDerVereinigung ∧
+    Anteile.schuldner true true ⟨2028, 12, 1⟩ = some .erwerberDerVereinigung ∧
     Anteile.steuer { vorgangFremde with alleAngehoerige := true } = 400000 ∧
     Anteile.steuer vorgangFremde = 3500000 := by
   decide
@@ -220,7 +220,7 @@ theorem variante_stiftung_haus :
     vom gemeinen Wert, 35 000 Euro (ein möglicher Zuschlag nach § 7 Abs 2 GrEStG ist nicht modelliert). -/
 theorem variante_stiftung_anteile :
     Anteile.z1 true 0 [⟨0, 1000, false⟩] = true ∧ Anteile.z2 true 0 [1000] false = true ∧
-    Anteile.schuldner true true = .erwerberDerVereinigung ∧
+    Anteile.schuldner true true ⟨2028, 12, 1⟩ = some .erwerberDerVereinigung ∧
     Anteile.steuer vorgangFremde = 3500000 ∧
     Anteile.steuer { vorgangFremde with alleAngehoerige := true } < Anteile.steuer vorgangFremde := by
   decide

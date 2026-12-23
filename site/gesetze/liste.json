@@ -408,5 +408,6 @@
   {"kurz": "SeilbG 2003", "gesetzesnummer": "20002994", "titel": "Seilbahngesetz 2003"},
   {"kurz": "GütbefG 1995", "gesetzesnummer": "10007643", "titel": "Güterbeförderungsgesetz 1995"},
   {"kurz": "SchFG", "gesetzesnummer": "10012703", "titel": "Schifffahrtsgesetz"},
-  {"kurz": "StVfG", "gesetzesnummer": "20011782", "titel": "Sterbeverfügungsgesetz"}
-]}
+  {"kurz": "StVfG", "gesetzesnummer": "20011782", "titel": "Sterbeverfügungsgesetz"},
+  {"kurz": "StEG 2005", "gesetzesnummer": "20003749", "titel": "Strafrechtliches Entschädigungsgesetz 2005"}
+ ]}
