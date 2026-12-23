@@ -2552,7 +2552,7 @@
 | [`TirLFG/Kosten.lean`](AustrianLawLean/TirLFG/Kosten.lean) | §§ 23, 26, 28 LFG 2001 | `pflicht_beispiele`, `verdienstentgang_beispiele` |
 | [`TirLFG/Mitglieder.lean`](AustrianLawLean/TirLFG/Mitglieder.lean) | §§ 2, 4, 5, 6, 17 LFG 2001 | `aktivdienst_jahresende`, `aktivdienst_erster_jaenner`, `amtsende_frueher`, `mindeststaerke_monoton` |
 | [`TirLTWO/Wahlrecht.lean`](AustrianLawLean/TirLTWO/Wahlrecht.lean) | §§ 2 bis 4 Tiroler Landtagswahlordnung 2017, Art 17 Landesordnung: Wahlrecht und Wählbarkeit | `tir_ohne_wohnsitz_nicht_waehlbar`, `tir_waehlbar_ja_wahlberechtigt` |
-| [`TirOBG/Bewilligung.lean`](AustrianLawLean/TirOBG/Bewilligung.lean) | §§ 4, 5, 17, 19, 23, 45 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `nie_neben_baubewilligung`, `zone_nimmt_nichts_weg` |
+| [`TirOBG/Bewilligung.lean`](AustrianLawLean/TirOBG/Bewilligung.lean) | §§ 4, 5, 6, 17, 19, 23, 45 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `nie_neben_baubewilligung`, `zone_nimmt_nichts_weg` |
 | [`TirOBG/Strafen.lean`](AustrianLawLean/TirOBG/Strafen.lean) | § 43 Tiroler Stadt- und Ortsbildschutzgesetz 2021 | `bewilligung_heisst_strafbar`, `bauverfahren_nicht_strafbar` |
 | [`TirStrG/Bauabstand.lean`](AustrianLawLean/TirStrG/Bauabstand.lean) | §§ 2, 49 Tiroler Straßengesetz, VwGH Ra 2016/06/0113 | `mindest_tabelle`, `zustimmung_untergrenze_gebaeude`, `zustimmung_ohne_untergrenze_lesart`, `einfriedung_landes_l_einzelfall`, `einfriedung_landes_b_lesart`, `einfriedung_uebrige_lesart`, `pruefe_monoton_exakt` |
 | [`TirWFG/Foerderungswerber.lean`](AustrianLawLean/TirWFG/Foerderungswerber.lean) | §§ 6, 7, 17, 17a, 18 TWFG 1991 | `ergebnis`, `eigenmittel_pflicht`, `baurecht_grenze` |

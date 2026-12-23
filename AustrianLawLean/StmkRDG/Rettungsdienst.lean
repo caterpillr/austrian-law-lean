@@ -284,4 +284,7 @@ def sitzUndGewinnverbot (tag : Datum) (sitzSteiermark nichtAufGewinnBerechnet : 
 theorem sitz_fehlt : sitzUndGewinnverbot ⟨2025, 6, 1⟩ false true = some false ∧
     sitzUndGewinnverbot ⟨2025, 6, 1⟩ true true = some true := by decide
 
+/-- Eine Versagung am Tag der Vorlage ist möglich und verhindert die Fiktion. -/
+example : genehmigungFiktiv ⟨2026, 3, 2⟩ ⟨2026, 9, 3⟩ (some ⟨2026, 3, 2⟩) .ja = some .nein := by decide +kernel
+
 end AustrianLawLean.StmkRDG.Rettungsdienst

@@ -1,4 +1,5 @@
 import AustrianLawLean.Ortsbild.Verjaehrung
+import AustrianLawLean.KtnOBG.Bewilligung
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -24,9 +25,12 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
+**Geltungsbeginn:** wie `KtnOBG.Bewilligung.geltungsbeginn` (1. April 2014). Maßgeblich ist der Tag, an dem das Verhalten
+endet, bei andauerndem Verhalten der Tag des Erkenntnisses; davor `none`.
+
 **Lesart:** Art II Abs 4 LGBl. Nr. 11/2014 zeigt, dass das Aufstellen nicht ortsfester Plakatständer vor der Novelle unter
-lit b fiel (es brauchte eine Bewilligung). Seit der Novelle steht es in lit i (Anzeige). Der Tag des Inkrafttretens (Monatserster
-nach der Kundmachung) ist Eingabe des Aufrufers (`vorNovelle2014`).
+lit b fiel (es brauchte eine Bewilligung). Seit der Novelle steht es in lit i (Anzeige). Die Novelle gilt seit dem 1. April
+2014 (Monatserster nach der Kundmachung am 11. März 2014).
 
 ## Rechtsprechung
 
@@ -64,6 +68,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.KtnOBG.Strafen
 
 open AustrianLawLean.Ortsbild.Verjaehrung
+open AustrianLawLean.KtnOBG.Bewilligung
 open AustrianLawLean.VStG.Verjaehrung
 open AustrianLawLean.AVG.Fristen
 open AustrianLawLean.Grundlagen.Wertung
@@ -81,21 +86,21 @@ inductive Verstoss where
   | plakatstaender
   deriving DecidableEq, Repr
 
-/-- § 15 Abs 2: Höchststrafe in Euro, für jeden Verstoß gleich. -/
-def geldstrafeBis : Nat := 5500
+/-- § 15 Abs 2: Höchststrafe in Euro, für jeden Verstoß gleich. `none`: vor dem Geltungsbeginn. -/
+def geldstrafeBis (tatTag : Datum) : Option Nat := geltend tatTag 5500
 
 /-- § 15 Abs 1 lit b und i mit Art II Abs 4 LGBl. Nr. 11/2014: Unter welchen Buchstaben fällt das Aufstellen eines nicht
-ortsfesten Plakatständers ohne Anzeige bzw. (vor der Novelle) ohne Bewilligung? -/
-def plakatstaenderTatbestand (vorNovelle2014 : Bool) : Verstoss :=
-  if vorNovelle2014 then .ohneBewilligung else .plakatstaender
+ortsfesten Plakatständers ohne Anzeige bzw. (vor der Novelle) ohne Bewilligung? `tatTag`: Tag des Aufstellens. -/
+def plakatstaenderTatbestand (tatTag : Datum) : Verstoss :=
+  if tatTag.toTag < geltungsbeginn.toTag then .ohneBewilligung else .plakatstaender
 
 /-- § 15 Abs 3: Die Entschlagung der Auskunft, um sich nicht selbst zu beschuldigen oder Angehörige nicht zu gefährden, ist
-keine Übertretung des § 14 Abs 3. Für andere Gründe sagt diese Bestimmung nichts: `offen`. -/
-def auskunftVerweigertStrafbar (umSelbstbelastungOderAngehoerige : Bool) : Wertung :=
-  if umSelbstbelastungOderAngehoerige then .nein else .offen
+keine Übertretung des § 14 Abs 3. Für andere Gründe sagt diese Bestimmung nichts: `offen`. `none`: vor dem Geltungsbeginn. -/
+def auskunftVerweigertStrafbar (tatTag : Datum) (umSelbstbelastungOderAngehoerige : Bool) : Option Wertung :=
+  geltend tatTag (if umSelbstbelastungOderAngehoerige then .nein else .offen)
 
 /-- § 15 Abs 4: Der Tag, an dem das strafbare Verhalten endet: der frühere von Beseitigung (Behebung) und Rechtskraft der
-nachträglichen Bewilligung; `none`: weder noch. -/
+nachträglichen Bewilligung; `none`: weder noch. Hilfsdefinition ohne Zeitprüfung. -/
 def verhaltenEnde (beseitigtAm bewilligtRechtskraeftigAm : Option Datum) : Option Datum :=
   match beseitigtAm, bewilligtRechtskraeftigAm with
   | some a, some b => some (if a.toTag ≤ b.toTag then a else b)
@@ -103,59 +108,86 @@ def verhaltenEnde (beseitigtAm bewilligtRechtskraeftigAm : Option Datum) : Optio
   | none, some b => some b
   | none, none => none
 
-/-- § 15 Abs 4 mit § 31 VStG: Verjährung bei unzulässiger Herstellung oder Durchführung. -/
+/-- § 15 Abs 4 mit § 31 VStG: Verjährung bei unzulässiger Herstellung oder Durchführung. `none`: das Verhalten endete (oder,
+wenn es andauert, das Erkenntnis wurde erlassen) vor dem Geltungsbeginn. -/
 def pruefeVerjaehrung (kalender : Option Kalender) (beseitigtAm bewilligtAm : Option Datum) (nichtEingerechnet : Nat)
-    (handlungen : List Tag) (erlassen : Tag) : Ergebnis :=
-  pruefeDauer kalender (verhaltenEnde beseitigtAm bewilligtAm) nichtEingerechnet handlungen erlassen
+    (handlungen : List Tag) (erlassen : Tag) : Option Ergebnis :=
+  let ende := verhaltenEnde beseitigtAm bewilligtAm
+  if (match ende with | some e => e.toTag | none => erlassen) < geltungsbeginn.toTag then none
+  else some (pruefeDauer kalender ende nichtEingerechnet handlungen erlassen)
 
-/-- Ausgewiesen (folgt aus der Definition). **Weder beseitigt noch bewilligt:** Es gibt keine Verjährung, gleich wie viel Zeit vergeht. -/
+/-- Ausgewiesen (folgt aus der Definition). **Weder beseitigt noch bewilligt:** Es gibt keine Verjährung, gleich wie viel Zeit
+vergeht. -/
 theorem ohne_ende_nie_verjaehrt (kal : Option Kalender) (n : Nat) (hs : List Tag) (erlassen : Tag) (a : Ausgang) :
-    pruefeVerjaehrung kal none none n hs erlassen ≠ .geprueft a :=
-  solange_dauert_nie_verjaehrt kal n hs erlassen a
+    pruefeVerjaehrung kal none none n hs erlassen ≠ some (.geprueft a) := by
+  simp only [pruefeVerjaehrung, verhaltenEnde]
+  by_cases hg : erlassen < geltungsbeginn.toTag
+  · simp [hg]
+  · simp only [hg, ↓reduceIte]
+    exact fun h => solange_dauert_nie_verjaehrt kal n hs erlassen a (Option.some.inj h)
 
-/-- Ausgewiesen (folgt aus der Definition). **Was später kommt, ändert nichts:** Ist die Anlage beseitigt und wird sie erst am selben Tag oder später nachträglich
-bewilligt (oder umgekehrt erst bewilligt, dann beseitigt), läuft die Verjährung vom früheren Ereignis an wie ohne das
-spätere. -/
+/-- Ausgewiesen (folgt aus der Definition). **Was später kommt, ändert nichts:** Ist die Anlage beseitigt und wird sie erst am
+selben Tag oder später nachträglich bewilligt (oder umgekehrt erst bewilligt, dann beseitigt), läuft die Verjährung vom
+früheren Ereignis an wie ohne das spätere. -/
 theorem spaeteres_ende_ohne_wirkung (a b : Datum) (hab : a.toTag ≤ b.toTag) (kal : Option Kalender) (n : Nat)
     (hs : List Tag) (erlassen : Tag) :
     pruefeVerjaehrung kal (some a) (some b) n hs erlassen = pruefeVerjaehrung kal (some a) none n hs erlassen ∧
     (b.toTag ≠ a.toTag →
       pruefeVerjaehrung kal (some b) (some a) n hs erlassen = pruefeVerjaehrung kal none (some a) n hs erlassen) := by
   constructor
-  · simp [pruefeVerjaehrung, verhaltenEnde, hab]
+  · simp [pruefeVerjaehrung, verhaltenEnde, hab] <;> rfl
   · intro hne
     have h : ¬ b.toTag ≤ a.toTag := fun h => hne (Nat.le_antisymm h hab)
-    simp [pruefeVerjaehrung, verhaltenEnde, h]
+    simp [pruefeVerjaehrung, verhaltenEnde, h] <;> rfl
+
+/-- LVwG Kärnten KLVwG-2706/4/2015 ohne Zeitprüfung (Hilfsdefinition). -/
+def fahrzeugInhalt (fahrbereit : Bool) (nurNochUnwirtschaftlichOderTeile : Wertung) : Wertung :=
+  if !fahrbereit && decide (nurNochUnwirtschaftlichOderTeile = .ja) then .ja else .offen
 
 /-- LVwG Kärnten KLVwG-2706/4/2015: Ist ein nicht fahrbereites Fahrzeug Abfall im Sinn des § 4 Abs 1 lit a? `fahrbereit`;
 `nurNochUnwirtschaftlichOderTeile`: es kann nur noch mit objektiv unwirtschaftlichem Aufwand fahrbereit gemacht (nicht durch
 Behebung eines möglicherweise nur geringen Defekts) oder in Teilen für andere Fahrzeuge verwendet werden. Die Absicht des
-Inhabers ist keine Eingabe. Der Rechtssatz nennt nur diesen hinreichenden Fall: sonst, und für fahrbereite Fahrzeuge, `offen`. -/
-def fahrzeugAbfall (fahrbereit : Bool) (nurNochUnwirtschaftlichOderTeile : Wertung) : Wertung :=
-  if !fahrbereit && decide (nurNochUnwirtschaftlichOderTeile = .ja) then .ja else .offen
+Inhabers ist keine Eingabe. Der Rechtssatz nennt nur diesen hinreichenden Fall: sonst, und für fahrbereite Fahrzeuge,
+`offen`. `none`: vor dem Geltungsbeginn. -/
+def fahrzeugAbfall (tag : Datum) (fahrbereit : Bool) (nurNochUnwirtschaftlichOderTeile : Wertung) : Option Wertung :=
+  geltend tag (fahrzeugInhalt fahrbereit nurNochUnwirtschaftlichOderTeile)
 
 /-- Ausgewiesen: Aus dem Rechtssatz folgt nie, dass ein Fahrzeug kein Abfall ist. -/
-theorem fahrzeugAbfall_nie_nein (f : Bool) (w : Wertung) : fahrzeugAbfall f w ≠ .nein := by
-  cases f <;> cases w <;> decide
+theorem fahrzeugAbfall_nie_nein (t : Datum) (f : Bool) (w : Wertung) : fahrzeugAbfall t f w ≠ some .nein := by
+  have : fahrzeugInhalt f w ≠ .nein := by cases f <;> cases w <;> decide
+  simp only [fahrzeugAbfall, geltend]
+  split
+  · simp
+  · exact fun h => this (Option.some.inj h)
 
 /-- Beispiele. -/
-example : plakatstaenderTatbestand true = .ohneBewilligung ∧ plakatstaenderTatbestand false = .plakatstaender ∧
-    auskunftVerweigertStrafbar true = .nein ∧ auskunftVerweigertStrafbar false = .offen ∧
-    fahrzeugAbfall false .nein = .offen ∧ fahrzeugAbfall true .ja = .offen ∧ fahrzeugAbfall false .ja = .ja := by
-  decide
+example : let t : Datum := ⟨2027, 1, 4⟩
+    plakatstaenderTatbestand ⟨2014, 3, 31⟩ = .ohneBewilligung ∧ plakatstaenderTatbestand ⟨2014, 4, 1⟩ = .plakatstaender ∧
+    geldstrafeBis t = some 5500 ∧
+    auskunftVerweigertStrafbar t true = some .nein ∧ auskunftVerweigertStrafbar t false = some .offen ∧
+    fahrzeugAbfall t false .nein = some .offen ∧ fahrzeugAbfall t true .ja = some .offen ∧
+    fahrzeugAbfall t false .ja = some .ja := by decide +kernel
 
 /-- Beispiele zu § 15 Abs 4: Bewilligung rechtskräftig am 1. März 2027, nichts beseitigt: ohne Verfolgungshandlung am 1. Juni
 2028 verfolgungsverjährt. Beseitigung am 1. Februar 2027 ist früher als die Bewilligung am 1. März. -/
 example : pruefeVerjaehrung (some kalender2026) none (some ⟨2027, 3, 1⟩) 0 [] (tagNr 2028 6 1)
-      = .geprueft .verfolgungsverjaehrt ∧
-    pruefeVerjaehrung (some kalender2026) none none 0 [] (tagNr 2040 1 1) = .dauert ∧
+      = some (.geprueft .verfolgungsverjaehrt) ∧
+    pruefeVerjaehrung (some kalender2026) none none 0 [] (tagNr 2040 1 1) = some .dauert ∧
     verhaltenEnde (some ⟨2027, 2, 1⟩) (some ⟨2027, 3, 1⟩) = some ⟨2027, 2, 1⟩ ∧
     verhaltenEnde (some ⟨2027, 4, 1⟩) (some ⟨2027, 3, 1⟩) = some ⟨2027, 3, 1⟩ := by decide +kernel
 
-example : pruefeVerjaehrung (some kalender2026) none none 0 [] (tagNr 2040 1 1) ≠ .geprueft .strafbarkeitsverjaehrt :=
+/-- Grenztage zum Geltungsbeginn. -/
+theorem ktn_strafen_geltungsbeginn_grenze :
+    pruefeVerjaehrung none (some ⟨2014, 3, 31⟩) none 0 [] (tagNr 2027 1 4) = none ∧
+    pruefeVerjaehrung none (some ⟨2014, 4, 1⟩) none 0 [] (tagNr 2015 6 1) = some (.geprueft .verfolgungsverjaehrt) ∧
+    pruefeVerjaehrung none none none 0 [] (tagNr 2014 3 31) = none ∧
+    geldstrafeBis ⟨2014, 3, 31⟩ = none ∧ auskunftVerweigertStrafbar ⟨2014, 3, 31⟩ true = none ∧
+    fahrzeugAbfall ⟨2014, 3, 31⟩ false .ja = none := by decide +kernel
+
+example : pruefeVerjaehrung (some kalender2026) none none 0 [] (tagNr 2040 1 1) ≠ some (.geprueft .strafbarkeitsverjaehrt) :=
   ohne_ende_nie_verjaehrt _ _ _ _ _
 
-example : fahrzeugAbfall false .offen ≠ .nein := fahrzeugAbfall_nie_nein _ _
+example : fahrzeugAbfall ⟨2027, 1, 4⟩ false .offen ≠ some .nein := fahrzeugAbfall_nie_nein _ _ _
 
 example : pruefeVerjaehrung (some kalender2026) (some ⟨2027, 2, 1⟩) (some ⟨2027, 3, 1⟩) 0 [] (tagNr 2028 6 1)
     = pruefeVerjaehrung (some kalender2026) (some ⟨2027, 2, 1⟩) none 0 [] (tagNr 2028 6 1) :=

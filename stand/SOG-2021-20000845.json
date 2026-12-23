@@ -116,6 +116,21 @@
       "dateien": [
         "AustrianLawLean/TirOBG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "SOG 2021",
+      "land": "Tirol",
+      "gesetzesnummer": "20000845",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40045058",
+      "hash": "sha256:a9d939d6f040e4d21ebae96ece4d2695d826b04b9607554e55f3be1e4721031e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TirOBG/Bewilligung.lean",
+        "AustrianLawLean/TirOBG/Strafen.lean"
+      ]
     }
   ]
 }

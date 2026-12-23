@@ -144,6 +144,20 @@
       "dateien": [
         "AustrianLawLean/SbgOBG/Strafen.lean"
       ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB40000221",
+      "hash": "sha256:c33122400462f95ec0de53953169178ea500a6ee152c4acbf9bf78e6c834c17d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Strafen.lean"
+      ]
     }
   ]
 }

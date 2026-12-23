@@ -15,13 +15,14 @@ ist von der Bezirksverwaltungsbehörde mit einer Geldstrafe bis zu 40.000,- Euro
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Modell:** `verstoesseOhneBewilligung` gibt an, welche der lit. a bis c erfüllt sind, wenn ohne Bewilligung gehandelt wird;
-`none`: offen, weil schon die Bewilligungspflicht offen
-ist; die Auslöser sind dieselben Tatsachen wie in `TirOBG.Bewilligung`. Geht die Bewilligung im Bauverfahren auf (§ 23), so ist
+`none`: offen, weil schon die Bewilligungspflicht offen ist, oder Tat vor dem Geltungsbeginn; die Auslöser sind dieselben Tatsachen wie in `TirOBG.Bewilligung`. Geht die Bewilligung im Bauverfahren auf (§ 23), so ist
 kein Verstoß nach lit. b oder c gegeben; was das Baurecht daraus macht, ist nicht modelliert.
 
 ## Rechtsprechung
 
-Abgefragt am 22. 12. 2026 (`Vwgh` und `Lvwg`, `SOG Tir 2021`): 0 Treffer. Keine Rechtssätze zu § 43.
+Abgefragt am 23. 12. 2026 (`SOG 2021`, `Lvwg`: 1 Treffer, nicht zu § 43; siehe `TirOBG.Bewilligung`). Keine Rechtssätze zu § 43.
+
+**Geltungsbeginn:** wie `TirOBG.Bewilligung.geltungsbeginn` (7. Juli 2026); davor `none`.
 
 ## Befunde
 
@@ -34,9 +35,7 @@ Abgefragt am 22. 12. 2026 (`Vwgh` und `Lvwg`, `SOG Tir 2021`): 0 Treffer. Keine 
 ## Nicht modelliert
 
 * lit. d bis g (Auflagen, Herstellungs-, Instandsetzungs- und Einstellungsaufträge) als Tatsachen: nur die Drohung.
-* Gebäude unter Mitteilung nach § 6 (lit. a und b) sind nicht modelliert; Bereiche, die erst zur Zone erklärt werden sollen
-  (§ 18, lit. c), nur über die Lage `entwurfAufgelegt`.
-* Taten vor dem 1. Jänner 2021 (SOG 2003, § 48) sind nicht geprüft.
+* Bereiche, die erst zur Zone erklärt werden sollen (§ 18, lit. c), nur über die Lage `entwurfAufgelegt`.
 * Bemessung, Verschulden, Verjährung und Ersatzfreiheitsstrafe (VStG); § 43 sagt nichts darüber, wann das strafbare
   Verhalten endet. § 44 (Mitwirkung der Bundespolizei).
 
@@ -48,6 +47,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.TirOBG.Strafen
 
 open AustrianLawLean.TirOBG.Bewilligung
+open AustrianLawLean.AVG.Fristen (Datum)
 
 /-- Die sieben Verstöße des § 43 lit. a bis g SOG 2021. -/
 inductive Verstoss where
@@ -67,51 +67,70 @@ inductive Verstoss where
   | einstellungsauftrag
   deriving DecidableEq, Repr
 
-/-- Höchststrafe in Euro, für jeden Verstoß gleich: „Geldstrafe bis zu 40.000,- Euro“ (§ 43). -/
-def geldstrafeBis : Nat := 40000
+/-- Höchststrafe in Euro, für jeden Verstoß gleich: „Geldstrafe bis zu 40.000,- Euro“ (§ 43). `none`: vor dem Geltungsbeginn. -/
+def geldstrafeBis (tatTag : Datum) : Option Nat := geltend tatTag 40000
 
-/-- § 43 lit. a bis c: die erfüllten Tatbestände, wenn ohne Bewilligung gehandelt (abgebrochen, ausgeführt) wird. -/
-def verstoesseOhneBewilligung (s : Sachverhalt) : Option (List Verstoss) :=
-  match verfahren s with
+/-- § 43 lit. a bis c ohne Zeitprüfung (Hilfsdefinition); `none`: offen. -/
+def verstoesseInhalt (s : Sachverhalt) : Option (List Verstoss) :=
+  match verfahrenInhalt s with
   | .verboten => some [.abbruch]
   | .bewilligung =>
     some ((if nach5 s then [.vorhabenOhneBewilligung] else []) ++ (if nach17 s then [.zoneOhneBewilligung] else []))
   | .imBauverfahren | .keine => some []
   | .offen => none
 
+/-- § 43 lit. a bis c: die erfüllten Tatbestände, wenn am Tag `tatTag` ohne Bewilligung gehandelt (abgebrochen, ausgeführt)
+wird; `none`: offen oder vor dem Geltungsbeginn. -/
+def verstoesseOhneBewilligung (tatTag : Datum) (s : Sachverhalt) : Option (List Verstoss) :=
+  (geltend tatTag (verstoesseInhalt s)).join
+
 /-- **Jede Bewilligungspflicht hat eine Strafdrohung:** Verlangt das Modell eine Bewilligung nach dem SOG, so erfüllt das Handeln
 ohne sie lit. b oder lit. c. -/
-theorem bewilligung_heisst_strafbar (s : Sachverhalt) (h : verfahren s = .bewilligung) :
-    ∃ l, verstoesseOhneBewilligung s = some l ∧
+theorem bewilligung_heisst_strafbar (tag : Datum) (s : Sachverhalt) (h : verfahren tag s = some .bewilligung) :
+    ∃ l, verstoesseOhneBewilligung tag s = some l ∧
       (Verstoss.vorhabenOhneBewilligung ∈ l ∨ Verstoss.zoneOhneBewilligung ∈ l) := by
+  have ht : ¬ tag.toTag < geltungsbeginn.toTag := fun c => by simp [verfahren, geltend, c] at h
+  have hi : verfahrenInhalt s = .bewilligung := by simpa [verfahren, geltend, ht] using h
   have h' : nach5 s = true ∨ nach17 s = true := by
-    obtain ⟨l, v, c, t, b, bb, se, sz⟩ := s
-    revert h
-    cases l <;> cases v <;> cases c <;> cases t <;> cases b <;> cases bb <;> cases se <;> cases sz <;>
-      simp [verfahren, nach5, nach17, bezeichnungOffen]
-  refine ⟨_, by simp only [verstoesseOhneBewilligung, h]; rfl, ?_⟩
+    cases h5 : nach5 s <;> cases h17 : nach17 s <;> simp
+    simp only [verfahrenInhalt, h5, h17, Bool.or_false, Bool.false_eq_true, ↓reduceIte] at hi
+    split at hi
+    · simp at hi
+    · split at hi <;> (try split at hi) <;> simp at hi
+  refine ⟨_, by simp only [verstoesseOhneBewilligung, geltend, ht, ↓reduceIte, verstoesseInhalt, hi]; rfl, ?_⟩
   rcases h' with h5 | h17
   · simp [h5]
   · simp [h17]
 
 /-- Ausgewiesen (folgt aus der Definition). **Im Bauverfahren:** Geht die Bewilligung in der Baubewilligung auf, greift keiner der lit. a bis c. -/
-theorem bauverfahren_nicht_strafbar (s : Sachverhalt) (h : verfahren s = .imBauverfahren) :
-    verstoesseOhneBewilligung s = some [] := by
-  simp [verstoesseOhneBewilligung, h]
+theorem bauverfahren_nicht_strafbar (tag : Datum) (s : Sachverhalt) (h : verfahren tag s = some .imBauverfahren) :
+    verstoesseOhneBewilligung tag s = some [] := by
+  have ht : ¬ tag.toTag < geltungsbeginn.toTag := fun c => by simp [verfahren, geltend, c] at h
+  have hi : verfahrenInhalt s = .imBauverfahren := by simpa [verfahren, geltend, ht] using h
+  simp [verstoesseOhneBewilligung, geltend, ht, verstoesseInhalt, hi]
 
-/-- Beispiele: ein charakteristisches Gebäude in der Schutzzone, Fenstertausch: lit. b und lit. c; Abbruch: lit. a. -/
-example : verstoesseOhneBewilligung { musterFenster with lage := .schutzzone }
+/-- Beispiele: ein charakteristisches Gebäude in der Schutzzone, Fenstertausch: lit. b und lit. c; Abbruch: lit. a; Gebäude
+unter Mitteilung (§ 6 Abs 1) ebenso. -/
+example : let t : Datum := ⟨2027, 1, 4⟩
+    verstoesseOhneBewilligung t { musterFenster with lage := .schutzzone }
       = some [.vorhabenOhneBewilligung, .zoneOhneBewilligung] ∧
-    verstoesseOhneBewilligung { musterFenster with vorhaben := .abbruch } = some [.abbruch] ∧
-    verstoesseOhneBewilligung { musterFenster with baubewilligungErforderlich := true } = some [] ∧
-    verstoesseOhneBewilligung { musterFenster with vorhaben := .gesetzlicheBezeichnung } = none := by decide
+    verstoesseOhneBewilligung t { musterFenster with vorhaben := .abbruch } = some [.abbruch] ∧
+    verstoesseOhneBewilligung t
+      { musterFenster with charakteristisch := false, mitteilungZugestellt := true, vorhaben := .abbruch } = some [.abbruch] ∧
+    verstoesseOhneBewilligung t { musterFenster with baubewilligungErforderlich := true } = some [] ∧
+    verstoesseOhneBewilligung t { musterFenster with vorhaben := .gesetzlicheBezeichnung } = none := by decide +kernel
+
+/-- Grenztage zum Geltungsbeginn. -/
+example : verstoesseOhneBewilligung ⟨2026, 7, 6⟩ musterFenster = none ∧
+    verstoesseOhneBewilligung ⟨2026, 7, 7⟩ musterFenster = some [.vorhabenOhneBewilligung] ∧
+    geldstrafeBis ⟨2026, 7, 6⟩ = none ∧ geldstrafeBis ⟨2026, 7, 7⟩ = some 40000 := by decide +kernel
 
 /-- Beispiele zu den beiden Sätzen. -/
-example : ∃ l, verstoesseOhneBewilligung musterFenster = some l ∧
+example : ∃ l, verstoesseOhneBewilligung ⟨2027, 1, 4⟩ musterFenster = some l ∧
     (Verstoss.vorhabenOhneBewilligung ∈ l ∨ Verstoss.zoneOhneBewilligung ∈ l) :=
-  bewilligung_heisst_strafbar _ (by decide)
+  bewilligung_heisst_strafbar _ _ (by decide +kernel)
 
-example : verstoesseOhneBewilligung { musterFenster with baubewilligungErforderlich := true } = some [] :=
-  bauverfahren_nicht_strafbar _ (by decide)
+example : verstoesseOhneBewilligung ⟨2027, 1, 4⟩ { musterFenster with baubewilligungErforderlich := true } = some [] :=
+  bauverfahren_nicht_strafbar _ _ (by decide +kernel)
 
 end AustrianLawLean.TirOBG.Strafen
