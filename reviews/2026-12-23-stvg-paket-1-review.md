@@ -199,3 +199,7 @@ Keine der geänderten Definitionen wird außerhalb der Module dieses Pakets verw
 (`ausfertigungVerlangbar` bei der Ordnungsstrafverfügung) war eine Testlücke, ergänzt und nachgeprüft. Stand: 120 getötet, 10 gleichwertig.
 
 **Offen:** RS0087254 Punkt 2 (Vollzugsgericht erst ab Strafantritt) ist nicht ergänzt. Ob für Sachen nach § 179 eine Senatsbesetzung gilt, rechnet das Modell nicht. Die Entscheidungen zum subjektiven Recht ergingen zum Rechtszug vor 2014.
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `d0dd4633`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
