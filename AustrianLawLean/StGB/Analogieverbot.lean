@@ -39,8 +39,10 @@ Zitate:
 * **Eingriffe in Rechte (§ 5 Abs 1 StPO):** OGH 14 Os 85/25v (7. Oktober 2025), Beisatz T3 zu RS0088780: »Abgesehen vom Fall des § 5 Abs 1
   erster Satz StPO.« Die Entscheidung selbst (Absatz 7) schreibt »erster Fall« und hält fest: »strafprozessuale Vorschriften – vom hier nicht
   relevanten Fall des § 5 Abs 1 erster Fall StPO abgesehen – zwar einer Analogie zugänglich sind« (14 Os 85/25v). Der Fall des § 5 war dort nicht
-  zu entscheiden. OLG Wien 32 Bs 135/21v (15. September 2021, zweite Instanz): »Aus dieser Bestimmung ist ein Analogieverbot für (für den
-  Betroffenen nachteilige) Grundrechtseingriffe abzuleiten«. OGH 13 Os 83/08t (27. August 2008) nimmt ein solches Verbot nur an, um zu zeigen, dass
+  zu entscheiden; ‚erster Fall‘ kann sich allein auf die Ausübung von Befugnissen beziehen, nicht auf die Beweisaufnahme. OLG Wien 32 Bs 135/21v (15. September 2021, zweite Instanz): »Aus dieser Bestimmung ist ein Analogieverbot für (für den
+  Betroffenen nachteilige) Grundrechtseingriffe abzuleiten«. Das ist dort der Obersatz: Unter dieser Prämisse hätte das Gericht beim elektronisch
+  überwachten Hausarrest keine Bedenken gegen eine Analogie gehabt und verneinte sie mangels Lücke (den dabei angeführten JAB 406 BlgNR 22. GP
+  haben wir nicht gelesen). OGH 13 Os 83/08t (27. August 2008) nimmt ein solches Verbot nur an, um zu zeigen, dass
   es der Verwertung dort nicht entgegenstand (RS0124162). OGH RS0124164 (13 Os 83/08t): »Das aus Gründen der Beweistauglichkeit geltende
   Verhüllungsverbot des § 162 StPO betrifft nur Zeugen, die Vorschrift des § 5 Abs 1 erster Satz StPO steht seiner Ausdehnung auf Angeklagte
   entgegen.« OGH 12 Os 93/14i (5. März 2015) spricht vom »Analogieverbot des § 5 StPO«, das der dort beurteilten Auslegung nicht entgegenstand.
@@ -104,7 +106,7 @@ Zitate:
 
 **Wortlaut:** § 5 Abs 1 Satz 1 StPO: „Kriminalpolizei, Staatsanwaltschaft und Gericht dürfen bei der Ausübung von Befugnissen und bei der Aufnahme von Beweisen nur soweit in Rechte von Personen eingreifen, als dies gesetzlich ausdrücklich vorgesehen und zur Aufgabenerfüllung erforderlich ist.“ (`NOR40181015`)
 
-**Rechtsprechung:** OGH RS0105930 (15 Os 155/96, 7. November 1996, vor der Geltung des § 5 in dieser Gestalt): »Kein Analogieverbot im Strafverfahrensrecht.« OGH 14 Os 85/25v (7. Oktober 2025), Beisatz T3 zu RS0088780: »Abgesehen vom Fall des § 5 Abs 1 erster Satz StPO.«
+**Rechtsprechung:** OGH RS0105930 (15 Os 155/96, 7. November 1996, vor der Geltung des § 5 in dieser Gestalt): »Kein Analogieverbot im Strafverfahrensrecht.« OGH 14 Os 85/25v (7. Oktober 2025), Beisatz T3 zu RS0088780: »Abgesehen vom Fall des § 5 Abs 1 erster Satz StPO.« Vor § 5 in der heutigen Gestalt ergangen und auf der anderen Seite: Beisatz T1 zu RS0088780 (12 Os 71/91): »Nicht nur zugunsten, sondern auch zum Nachteil des Beschuldigten (Angeklagten).«; die Entscheidung 15 Os 155/96 wies den Einwand des Analogieverbots bei einem Kautionsverfall zurück.
 
 **Modell:** führt Eingriffe als eigenes Gebiet (`Gebiet.strafverfahrenEingriff`); `eingriff_analogie_verboten` und `strafverfahren_analogie_erlaubt` zeigen den Unterschied.
 
@@ -130,7 +132,7 @@ denen nach den Übergangsregeln (§ 516 Abs 1 StPO) noch die früheren Bestimmun
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1 Abs 1 StGB, Art 7 Abs 1 MRK, § 5 Abs 1 StPO, OGH RS0008831, RS0107583, RS0088691, RS0088977, RS0088796, RS0088780, 14 Os 85/25v, VwGH Ra 2024/01/0068 | `analogie_nicht_strafbegruendend`, `analogie_gibt_keine_befugnis`, `analogiefall_nie_strafbar`, `zugunsten_schwelle`, `entlastung_ohne_beleg_wirkungslos`
+-- Modultabelle: § 1 Abs 1 StGB, Art 7 Abs 1 MRK, § 5 Abs 1 StPO, OGH RS0008831, RS0107583, RS0088691, RS0088977, RS0088796, RS0088780, 14 Os 85/25v, VwGH Ra 2024/01/0068 | `analogie_nicht_strafbegruendend`, `analogiefall_eingriff_ausgeschlossen`, `analogiefall_nie_strafbar`, `zugunsten_schwelle`, `entlastung_ohne_beleg_wirkungslos`
 
 namespace AustrianLawLean.StGB.Analogieverbot
 

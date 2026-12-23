@@ -14,8 +14,8 @@ open ABGB.AuslegungWortlaut
 /-- **Frage:** Der Wortlaut eines Gesetzes ist klar. Genügt das allein, damit nach der Rechtsprechung des OGH eine
     ‚korrigierende‘ Auslegung nach dem Zweck ausgeschlossen ist?
     **Antwort:** Offen, soweit es um die gelesenen Rechtssätze geht: RS0008768 schließt die Korrektur nur aus, wenn außerdem das
-    Gesetz relativ jung ist und die Materialien mit dem Wortlaut vollkommen übereinstimmen. Dass der klare Wortlaut allein genügt,
-    sagt keiner von ihnen, dass er nicht genügt, ebenso wenig. -/
+    Gesetz relativ jung ist und die Materialien mit dem Wortlaut vollkommen übereinstimmen. Die allgemeinen Rechtssätze zum klaren
+    Wortlaut zeigen in beide Richtungen (RS0031382, RS0008788; siehe `ABGB.AuslegungWortlaut`) und sind hier nicht abgebildet. -/
 theorem frage_wortlaut_allein :
     korrekturAusgeschlossen ⟨.offen, .ja, .offen, .nein⟩ = .offen ∧
     korrekturAusgeschlossen ⟨.ja, .ja, .ja, .nein⟩ = .ja := by
@@ -23,7 +23,8 @@ theorem frage_wortlaut_allein :
 
 /-- **Frage:** Wörtlich gelesen bliebe eine Bestimmung des Gesetzes ohne jedes Anwendungsgebiet. Die Materialien decken den
     Wortlaut nicht. Bleibt ein Zivilgericht trotzdem beim klaren Wortlaut stehen?
-    **Antwort:** Nein, nach OGH RS0010053 darf bei der wörtlichen Auslegung dann nicht stehengeblieben werden. -/
+    **Antwort:** Nein, in der Lesart des Modells: Nach OGH RS0010053 darf bei der wörtlichen Auslegung dann nicht stehengeblieben werden;
+    von einem klaren Wortlaut und von einer Korrektur spricht der Rechtssatz selbst nicht. -/
 theorem frage_sinnlose_bestimmung :
     korrekturAusgeschlossen ⟨.offen, .ja, .nein, .ja⟩ = .nein := by
   decide

@@ -31,7 +31,7 @@ diesem Stand sagt das Modell nichts. Übergangsbestimmungen wurden nicht gelesen
 * **VwGH** ECLI:AT:VWGH:2025:RA2024010068.L01 (mindestens 2 Entscheidungen): »äußerste Zurückhaltung gegenüber der Anwendung sogenannter "korrigierender Auslegungsmethoden"«; lässt der eindeutige und klare Wortlaut keine Zweifel aufkommen, ist die Untersuchung anderer Methoden »nicht möglich«.
 * **OGH RS0010053** (17 Entscheidungen): »Bei der wörtlichen Auslegung darf nicht stehengeblieben werden, wenn sich dadurch für einzelne Bestimmungen kein Anwendungsgebiet ergibt, sie also sinnlos blieben (so schon SZ 44/25).«
 * **OGH RS0008788** (21 Entscheidungen): »erst der äußerste mögliche Wortsinn steckt die Grenze jeglicher Auslegung ab, die auch mit den sonstigen Interpretationsmethoden nicht überschritten werden darf.«
-* **OGH auf der Seite des VwGH:** RS0031382: »Eine Gesetzesbestimmung erfordert ihre Auslegung nur dann, wenn sie mehrdeutig, mißverständlich oder unvollständig ist.«
+* **OGH auf der Seite des VwGH:** RS0031382: »Eine Gesetzesbestimmung erfordert ihre Auslegung nur dann, wenn sie mehrdeutig, mißverständlich oder unvollständig ist. Dabei begründet der äußerste mögliche Wortsinn die Grenze jeglicher Auslegung.«
   (Nur in der Trefferliste gelesen, Entscheidungszahl nicht erhoben.) Ähnlich RS0008800 zu den Materialien (`ABGB.Auslegung.rs0008800`).
 * **VwGH** ECLI:AT:VWGH:2022:RO2018080001.J03: bei klarem und eindeutigem Ergebnis des Wortlauts »besteht für eine weitergehende Interpretation nach anderen Methoden grundsätzlich kein Raum mehr«.
 * **OGH** ECLI:AT:OGH0002:2026:0040OB00072.26F.0915.000 (4 Ob 72/26f, Rz 22): Die Entscheidung nennt den Wortlaut des § 236 Abs 1
@@ -68,13 +68,13 @@ diesem Stand sagt das Modell nichts. Übergangsbestimmungen wurden nicht gelesen
 
 **Rechtsprechung:** VwGH ECLI:AT:VWGH:2022:RO2018080001.J03, 20. 12. 2022: »besteht für eine weitergehende Interpretation nach anderen Methoden grundsätzlich kein Raum mehr«.
 
-OGH RS0031382: »Eine Gesetzesbestimmung erfordert ihre Auslegung nur dann, wenn sie mehrdeutig, mißverständlich oder unvollständig ist.«
+OGH RS0031382: »Eine Gesetzesbestimmung erfordert ihre Auslegung nur dann, wenn sie mehrdeutig, mißverständlich oder unvollständig ist. Dabei begründet der äußerste mögliche Wortsinn die Grenze jeglicher Auslegung.«
 
 OGH RS0008788 (10 ObS 313/91, 12. 11. 1991): »Die Gesetzesauslegung darf nicht bei der Wortinterpretation stehen bleiben.«
 
 OGH RS0008765 (10 ObS 126/88, 6. 9. 1988): »Daß selbst der eindeutige Gesetzeswortlaut keine unübersteigbare Grenze juristischer Argumentation darstellt, beweist die in § 7 ABGB ausdrücklich angeordnete Analogie«.
 
-Der VwGH-Satz erging zum ASVG und sagt ‚grundsätzlich‘. Beim OGH steht RS0031382 ihm nahe, RS0008788 und RS0008765 stehen zu ihm in Spannung; RS0008765 betrifft die Analogie, und sein Beisatz T2 schränkt ihn ein.
+Der VwGH-Satz erging zum ASVG und sagt ‚grundsätzlich‘. Beim OGH steht RS0031382 ihm nahe (sein zweiter Satz zum äußersten möglichen Wortsinn deckt sich mit RS0008788), RS0008788 und RS0008765 stehen zu ihm in Spannung; RS0008765 betrifft die Analogie, und sein Beisatz T2 schränkt ihn ein.
 
 **Modell:** `vwghKeinRaum` und `korrekturAusgeschlossen` nebeneinander; `ogh_und_vwgh_in_spannung` zeigt einen Fall, in dem sie verschieden ausgehen. `ABGB.Auslegung.zulaessige` bleibt die VwGH-Lesart für alle Bereiche (Modellentscheidung).
 
@@ -89,7 +89,7 @@ Der VwGH-Satz erging zum ASVG und sagt ‚grundsätzlich‘. Beim OGH steht RS00
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 6, 7 ABGB: eindeutiger Wortlaut bei OGH und VwGH (Issue #399) | `korrektur_ja_gdw`, `ogh_und_vwgh_in_spannung`
+-- Modultabelle: §§ 6, 7 ABGB: eindeutiger Wortlaut bei OGH und VwGH (Issue #399) | `wortlaut_allein_nie_ja`, `korrektur_monoton`
 
 namespace AustrianLawLean.ABGB.AuslegungWortlaut
 
@@ -126,13 +126,13 @@ structure Verstaendnis where
 def keineGrenze (v : Verstaendnis) : Wertung :=
   oder v.wertungswiderspruch (oder v.konsensUnvereinbar v.naturWidrig)
 
-/-- **Satz (der Grundsatz gilt):** genau dann, wenn einer der drei Umstände vorliegt. -/
+/-- **Satz (der Grundsatz gilt):** genau dann, wenn einer der drei Umstände vorliegt. Ausgewiesen: folgt aus `keineGrenze`. -/
 theorem keineGrenze_ja_gdw (v : Verstaendnis) :
     keineGrenze v = .ja ↔ v.wertungswiderspruch = .ja ∨ v.konsensUnvereinbar = .ja ∨ v.naturWidrig = .ja := by
   obtain ⟨a, b, c⟩ := v
   cases a <;> cases b <;> cases c <;> decide
 
-/-- **Satz (T2 nimmt den Grundsatz zurück):** genau dann, wenn alle drei Umstände fehlen. -/
+/-- **Satz (T2 nimmt den Grundsatz zurück):** genau dann, wenn alle drei Umstände fehlen. Ausgewiesen: folgt aus `keineGrenze`. -/
 theorem keineGrenze_nein_gdw (v : Verstaendnis) :
     keineGrenze v = .nein ↔ v.wertungswiderspruch = .nein ∧ v.konsensUnvereinbar = .nein ∧ v.naturWidrig = .nein := by
   obtain ⟨a, b, c⟩ := v
@@ -179,7 +179,7 @@ def korrekturAusgeschlossen (l : Lage) : Wertung :=
   zusammen (und l.relativJung (und l.klarerWortlaut l.materialienStimmen)) l.ohneAnwendungsgebiet
 
 /-- **Satz (Ausschluss beim OGH):** ausgeschlossen genau dann, wenn das Gesetz relativ jung, der Wortlaut klar und die Materialien
-    übereinstimmend sind und keine Bestimmung ohne Anwendungsgebiet bliebe. -/
+    übereinstimmend sind und keine Bestimmung ohne Anwendungsgebiet bliebe. Ausgewiesen: folgt aus `korrekturAusgeschlossen`. -/
 theorem korrektur_ja_gdw (l : Lage) :
     korrekturAusgeschlossen l = .ja ↔
       l.relativJung = .ja ∧ l.klarerWortlaut = .ja ∧ l.materialienStimmen = .ja ∧ l.ohneAnwendungsgebiet = .nein := by
@@ -227,7 +227,8 @@ def vwghKeinRaum : Wertung → Wertung
   | _ => .offen
 
 /-- **Satz (Spannung):** Bei klarem Wortlaut, nicht übereinstimmenden Materialien und einer sonst sinnlosen Bestimmung sagt der Satz
-    des VwGH ‚kein Raum‘, während die Lesart von RS0010053 die Korrektur nicht ausschließt. -/
+    des VwGH ‚kein Raum‘, während die Lesart von RS0010053 die Korrektur nicht ausschließt. Ausgewiesen: folgt aus den beiden Definitionen; dass die
+    Rechtssätze uneinheitlich sind, zeigen ihre Wortlaute. -/
 theorem ogh_und_vwgh_in_spannung (l : Lage) (hk : l.klarerWortlaut = .ja) (hm : l.materialienStimmen = .nein)
     (hs : l.ohneAnwendungsgebiet = .ja) :
     vwghKeinRaum l.klarerWortlaut = .ja ∧ korrekturAusgeschlossen l = .nein := by

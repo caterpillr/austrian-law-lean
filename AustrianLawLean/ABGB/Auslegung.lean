@@ -106,8 +106,8 @@ Zitate:
   sagt nur, der Vorrang der Wortauslegung vor der subjektiv-historischen gelte nur, wo die objektiv-teleologischen Kriterien keine oder
   widersprüchliche Ergebnisse liefern (RS0008765, RS0109735), und dass bei der wörtlichen Auslegung nicht stehenzubleiben ist, wenn Bestimmungen
   sinnlos blieben (RS0010053). Der OGH sagt außerdem, selbst der eindeutige Gesetzeswortlaut sei keine unübersteigbare Grenze juristischer
-  Argumentation (RS0008765, mit einer Gegenausnahme im Beisatz T2), andererseits nach RS0031382, Auslegung brauche es nur bei mehrdeutigen
-  Bestimmungen; siehe
+  Argumentation (RS0008765, mit einer Gegenausnahme im Beisatz T2), andererseits nach RS0031382, Auslegung brauche es nur bei mehrdeutigen,
+  mißverständlichen oder unvollständigen Bestimmungen; siehe
   `ABGB.AuslegungWortlaut` (Issue #399). Ob ein Wortlaut eindeutig ist, ist Parameter.
 * **Die Stufenfolge des § 7 ist eine Vorrangfolge** (`stufe1_geht_vor`, `stufe2_nur_nach_stufe1`, `offen_gdw`, `stufenfolge_hat_beleg`): Eine
   spätere Stufe wird nur befragt, wenn die frühere nichts entscheidet; entscheidet keine, ist der Ausgang offen und nicht „kein Anspruch“.
@@ -127,8 +127,8 @@ Zitate:
 * Die Rechtssätze zum Kollektivvertrag, zu Betriebsvereinbarungen, Bescheiden, Vereinsstatuten und Allgemeinen Vertragsbedingungen
   (Auslegung nach §§ 6, 7 ABGB oder nach den Regeln für Gesetze): gelesen, aber hier nicht modelliert; sie betreffen die Frage, **was** nach
   §§ 6, 7 ausgelegt wird, nicht die Methoden.
-* Die Bedingungen, unter denen der Vorrang des Wortlauts weicht (RS0008765: offenbare Wertungswidersprüche; RS0008768: klarer Wortlaut und
-  Materialien stimmen überein), sind nur als Rechtssatzwert (`rs0008765`) und im Docstring da, nicht als Regel des Entscheidungsverfahrens;
+* Die Bedingungen, unter denen der Vorrang des Wortlauts weicht (RS0008765: offenbare Wertungswidersprüche; RS0008768: bei einem relativ jungen Gesetz klarer Wortlaut und
+  Übereinstimmung mit den Materialien), sind nur als Rechtssatzwert (`rs0008765`) und im Docstring da, nicht als Regel des Entscheidungsverfahrens;
   als Regel ist nur der VwGH-Satz zum eindeutigen Wortlaut modelliert (`zulaessige`).
 * Ob die Gerichte des öffentlichen Rechts weitere Methoden (etwa die Auslegung im Lichte von Grundrechten) anwenden: nicht abgefragt.
 * Ob zwei Rechtssätze mit gleicher Aussage ihre Entscheidungszahlen addieren: bewusst nicht (`Grundlagen.Rechtssatz`).

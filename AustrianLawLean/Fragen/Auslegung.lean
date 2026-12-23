@@ -17,7 +17,8 @@ open StGB.Analogieverbot ABGB.Auslegung in
 /-- **Frage:** Ein Gericht möchte eine Strafbestimmung auf einen ähnlichen Fall erweitern, den der mögliche Wortsinn der Bestimmung nicht mehr deckt.
     Darf es den Täter bestrafen?
     **Antwort:** Nein, im Modell begründet eine Analogie keine Strafbarkeit: Der Fall wird von der erweiterten Lesart zwar erfasst, liegt aber außerhalb
-    des äußersten Wortsinns und ist nicht strafbar (§ 1 Abs 1 StGB; OGH RS0107583; RS0008831 sagt es noch allgemeiner, steht aber in Spannung zu RS0088691, siehe `StGB.Analogieverbot`). Im Strafverfahrensrecht gilt das Verbot für Verfahrensvorschriften nicht (RS0088780), für Eingriffe in Rechte von Personen schon (§ 5 Abs 1 StPO; 14 Os 85/25v). -/
+    des äußersten Wortsinns und ist nicht strafbar (§ 1 Abs 1 StGB; OGH RS0107583; RS0008831 sagt es noch allgemeiner, steht aber in Spannung zu RS0088691, siehe `StGB.Analogieverbot`). Im Strafverfahrensrecht gilt das Verbot für Verfahrensvorschriften nicht (RS0088780), im Modell aber für nachteilige Eingriffe in Rechte
+    von Personen schon (§ 5 Abs 1 StPO; OLG Wien 32 Bs 135/21v; 14 Os 85/25v nimmt den Fall von der Analogie aus, ohne ihn zu entscheiden). -/
 theorem frage_analogie_strafrecht :
     (lageStrafrecht.mitAnalogie rahmenBsp.ueblich).erfasst 3 = true ∧
     strafbar rahmenBsp (lageStrafrecht.mitAnalogie rahmenBsp.ueblich) 3 = false ∧
