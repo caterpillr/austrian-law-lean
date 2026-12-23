@@ -3,7 +3,7 @@ import AustrianLawLean.GemeindeAbg.AbfallAllaussagen
 /-!
 # Fragen: Abfallgebühren der Gemeinden
 
-Beispielfragen an die Module `GemeindeAbg.Abfall` und `GemeindeAbg.AbfallAllaussagen`. Die Antworten gelten im Modell (Fassung am 7. Dezember 2026, Beträge in Cent, der Satz der Gemeinde ist Eingabe).
+Beispielfragen an die Module `GemeindeAbg.Abfall` und `GemeindeAbg.AbfallAllaussagen`. Die Antworten gelten im Modell (Fassung am 7. Dezember 2026; Geltungsbeginn je Land im Kopf von `GemeindeAbg.Abfall`; Beträge in Cent, der Satz der Gemeinde ist Eingabe).
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -12,18 +12,19 @@ namespace AustrianLawLean.Fragen.Abfallgebuehren
 open GemeindeAbg.Abfall GemeindeAbg.AbfallAllaussagen Grundlagen.Wertung
 
 /-- **Frage:** Eine Tiroler Gemeinde gehört für die gesamte Müllentsorgung einem Gemeindeverband an; ihr Anteil am Verbandsaufwand ist 8.000 Euro, ihr Jahreserfordernis 10.000 Euro. Darf das Gebührenaufkommen 16.000 Euro betragen?
-    **Antwort:** Nein, nach dem Landesgesetz. Im Gemeindeverband darf der Anteil am Verbandsaufwand nicht überschritten werden (§ 2 Abs 4 Tiroler Abfallgebührengesetz), nicht erst das Doppelte. Angenommen ist, dass der Verband alle Aufgaben besorgt. Nicht geprüft ist, ob sich die Gemeinde daneben unmittelbar auf die Ermächtigung in § 17 Abs 3 Z 4 FAG 2024 (bis zum Doppelten) stützen kann. -/
+    **Antwort:** Offen. Nach dem Tiroler Abfallgebührengesetz (§ 2 Abs 4) darf im Gemeindeverband nur der Anteil am Verbandsaufwand hereinkommen, also nein. Diese Bestimmung gilt, und die Behörden wenden sie an, solange der Verfassungsgerichtshof sie nicht aufhebt. Der Verfassungsgerichtshof hat aber vergleichbare Schranken in der Steiermark und im Burgenland aufgehoben (G229/02, G76/02), weil die Gemeinden nach dem Finanzausgleichsgesetz (§ 17 Abs 3 Z 4 FAG 2024) Benützungsgebühren bis zum doppelten Jahreserfordernis einheben dürfen. Eine Entscheidung zu Tirol haben wir nicht gefunden. Ohne Gemeindeverband wären 16.000 Euro zulässig, wenn es sachliche Gründe für den Betrag über den Kosten gibt. -/
 theorem frage_tirol_verband :
-    tirolPruefen 1000000 1600000 (.alleAufgaben 800000) = .nein ∧ tirolPruefen 1000000 1600000 .keiner = .ja := by
+    tirolPruefen 1000000 1600000 (.alleAufgaben 800000) = .offen ∧ tirolLandesgrenze 1000000 1600000 (.alleAufgaben 800000) = .nein ∧
+    tirolPruefen 1000000 1600000 .keiner = .ja := by
   decide
 
 /-- **Frage:** Eine niederösterreichische Gemeinde hat 100.000 Euro Jahresaufwand und 80.000 Euro Erträgnisse aus der Erfassung und Behandlung von Abfällen und keine Förderungen. Darf die Abfallwirtschaftsgebühr 120.000 Euro einbringen?
-    **Antwort:** Ja, was die Obergrenze des § 24 Abs 3 NÖ AWG 1992 betrifft: Gebühr und Erträgnisse zusammen (200.000 Euro) erreichen den doppelten Jahresaufwand, überschreiten ihn aber nicht. Die eigene Grenze für den Bereitstellungsanteil (§ 24 Abs 2 Z 2) ist nicht geprüft. -/
+    **Antwort:** Ja, was die Obergrenze des § 24 Abs 3 NÖ AWG 1992 betrifft: Gebühr und Erträgnisse zusammen (200.000 Euro) erreichen den doppelten Jahresaufwand, überschreiten ihn aber nicht. Einnahmen über den Kosten brauchen nach der Rechtsprechung sachliche Gründe, die mit der Einrichtung zusammenhängen (VfGH B260/01); das ist angenommen. Die eigene Grenze für den Bereitstellungsanteil (§ 24 Abs 2 Z 2) ist nicht geprüft. -/
 theorem frage_noe_ertraege :
     noeGebuehrPruefen 10000000 8000000 12000000 = .zulaessig ∧ noeGebuehrPruefen 10000000 8000000 12000001 = .unzulaessig := by
   decide
 
-/-- **Frage:** Darf ein burgenländischer Abfallverband mit seinen Tarifen mehr einnehmen, als er an Kosten hat?
+/-- **Frage:** Darf ein burgenländischer Abfallverband seine Tarife so festlegen, dass der zu erwartende Jahresertrag höher ist als sein jährliches Erfordernis?
     **Antwort:** Nein (§ 64 Abs 3 und 7 Bgld. AWG 1993). Maßstab sind die Kosten bei sparsamer, wirtschaftlicher und zweckmäßiger Führung der Aufgaben. Die Kosten sind Eingabe; bei ihrer Ermittlung ist ein zehnjähriger Betrachtungszeitraum zulässig, den das Modell nicht rechnet. Für Gemeindeeinrichtungen gilt § 66, nicht modelliert. -/
 theorem frage_burgenland_einfach :
     aufkommenPruefen .burgenland 1000000 1000000 = .zulaessig ∧ aufkommenPruefen .burgenland 1000000 1000001 = .unzulaessig := by
@@ -42,7 +43,7 @@ theorem frage_salzburg_bereitstellung :
   decide
 
 /-- **Frage:** Zahlen in Wien zwei 120-Liter-Tonnen gleich viel wie ein 240-Liter-Behälter?
-    **Antwort:** Ja, im Umleersystem, bei gleicher Entleerung und gleichem Grundbetrag und soweit die Landesermächtigung anwendbar ist (§ 34 Abs 2 Wiener AWG, nicht geprüft): 110 und 110 Liter sind 220 Liter (§ 36 Abs 1). -/
+    **Antwort:** Ja, im Umleersystem bei gleicher Entleerung und gleichem Grundbetrag: 110 und 110 Liter sind 220 Liter (§ 36 Abs 1). Wien berechnet die Jahresabgabe nach § 36 des Landesgesetzes, obwohl die Höhe der Abgabe auf dem Finanzausgleichsgesetz beruht; das hat der Verfassungsgerichtshof für das Jahr 2012 nicht beanstandet (B462/2013; die heutige Regel zu 110 und 220 Litern ist jünger). -/
 theorem frage_wien_zwei_tonnen :
     wienJahresabgabe 2 52 3000 120 = wienJahresabgabe 1 52 3000 240 ∧ wienJahresabgabe 1 52 3000 240 = 34320 := by
   decide

@@ -12,21 +12,21 @@ Fassung: wie `GemeindeAbg/Abfall.lean` (RIS, Landesrecht in der geltenden Fassun
 
 ## Was bewiesen ist (Aussagen mit `∀`)
 
-* Tirol: `tirol_verband_enger`: Besorgt der Verband alle Aufgaben und ist der Anteil höchstens so hoch wie das Jahreserfordernis der Gemeinde, ist jedes Aufkommen über dem Anteil unzulässig; bis zum Doppelten des Erfordernisses wäre es ohne Verband zulässig. `tirol_teil_offen_gdw`: Bei teilweiser Besorgung ist das Ergebnis genau zwischen den beiden Grenzen offen.
+* Tirol, Grenze des Landesgesetzes (`tirolLandesgrenze`): `tirol_landesgrenze_enger`: Besorgt der Verband alle Aufgaben und ist der Anteil höchstens so hoch wie das Jahreserfordernis der Gemeinde, ist jedes Aufkommen über dem Anteil nach dem Landesgesetz unzulässig; bis zum Doppelten des Erfordernisses wäre es ohne Verband zulässig. `tirol_teil_offen_gdw`: Bei teilweiser Besorgung ist die Grenze des Landesgesetzes genau zwischen den beiden Beträgen offen.
+* Tirol mit § 17 Abs 3 Z 4 FAG 2024 (`tirolPruefen`): `tirol_verband_offen_gdw`: Mit Verband (alle oder ein Teil der Aufgaben) ist das Ergebnis genau dann offen, wenn das Aufkommen über dem Anteil und höchstens beim Doppelten liegt. `tirol_vertraeglich`: Was die Grenze des Landesgesetzes bejaht, bejaht auch die Antwort; was die Antwort verneint, verneint auch die Grenze.
 * Niederösterreich: `noe_gebuehr_gdw`, `noe_abzug_zu_streng`: Die Erträgnisse zählen zur begrenzten Summe. Wer sie stattdessen vom Aufwand abzieht, verliert bei der Höchstgebühr genau ihren Betrag (Erträgnisse größer null und höchstens so hoch wie der Aufwand).
 * Salzburg: `sbg_bereitstellung_groesster`: Der höchste zulässige Betrag der Bereitstellungsgebühren ist `7 e / 10` (abgerundet).
 * Kärnten (Höchstbeträge, Lesart des Moduls `Abfall`: anteilig je Monat, Leerstand ab Jahresbeginn): `ktn_leerstand_zwischen`, `ktn_leerstand_antiton`, `ktn_ganzes_jahr`.
-* Wien, nur Umleersystem (§ 36 Abs 1): `wien_zwei_mal_120_ist_240` (für alle Entleerungen und Grundbeträge), `wien_nicht_monoton_im_volumen` (ein Gegenbeispiel).
+* Wien, nur Umleersystem (§ 36 Abs 1): `wien_zwei_mal_120_ist_240` (für alle Entleerungen und Grundbeträge), `wien_nicht_monoton_im_volumen` (ein Gegenbeispiel an einem 119-Liter-Behälter, den das Gesetz nicht nennt; Eigenschaft der Rechenfunktion, kein Befund).
 
 ## Rechtsprechung
 
-Abfragen im RIS (Rechtssätze) am 23. Dezember 2026: VwGH und VfGH zu „K-AWO §56“ ohne Treffer; VwGH zu „Tir AbfallgebührenG §2“ sechs Rechtssätze (darunter VwGH 17. 12. 2001, 97/17/0027), keiner nennt in seinem Text den Gemeindeverband (Abs 4), VfGH ohne Treffer; VwGH zu „NÖ AWG 1992 §24“ die im Kopf von `Abfall` genannten Entscheidungen. Keine Rechtsprechungssätze. Entscheidungstexte wurden nicht durchsucht.
+Abfragen im RIS (Rechtssätze) am 23. Dezember 2026: VwGH und VfGH zu „K-AWO §56“ ohne Treffer; VwGH zu „Tir AbfallgebührenG §2“ sechs Rechtssätze (darunter VwGH 17. 12. 2001, 97/17/0027), keiner nennt in seinem Text den Gemeindeverband (Abs 4), VfGH ohne Treffer; VwGH zu „NÖ AWG 1992 §24“ die im Kopf von `Abfall` genannten Entscheidungen. Keine Rechtsprechungssätze. Zum Verhältnis von Landesschranken und § 17 Abs 3 Z 4 FAG 2024 siehe `Abfall`, Abschnitt Rechtsprechung (VfGH G229/02 ua, G76/02 ua, B260/01). Zu den Sätzen dieses Moduls wurden keine Entscheidungstexte nach eigenen Auslegungen durchsucht.
 
 ## Befunde
 
-* **Tirol: Im Gemeindeverband gilt nicht das Doppelte (`tirol_verband_enger`).** Annahme: Der Verband besorgt alle Aufgaben; bei einem Teil der Aufgaben bleibt der Bereich zwischen den Grenzen offen. Das ist eine Lesart aus dem Zweck: Nach dem Wortlaut deckelte der Anteil auch dort. Nur nach dem Landesgesetz; das Verhältnis zur Ermächtigung in § 17 Abs 3 Z 4 FAG 2024 ist nicht geprüft (Annahme 5 in `Abfall`).
+* **Tirol: Im Gemeindeverband ist der Bereich zwischen Anteil und Doppeltem offen (`tirol_verband_offen_gdw`).** Das Landesgesetz begrenzt, wenn der Verband alle Aufgaben besorgt, auf den Anteil (`tirol_landesgrenze_enger`); der VfGH hat vergleichbare Schranken anderer Länder aufgehoben, zu Tirol wurde keine Entscheidung gefunden. Bei einem Teil der Aufgaben lässt schon die Grenze des Landesgesetzes den Bereich offen (Lesart aus dem Zweck: nach dem Wortlaut deckelte der Anteil auch dort).
 * **Niederösterreich: Erträgnisse sind kein Abzug vom Aufwand (`noe_abzug_zu_streng`).** Ohne Förderungen (§ 24 Abs 3 Satz 2).
-* **Wien: Die Abgabe ist nicht in jeder Größe monoton (`wien_nicht_monoton_im_volumen`).** Ein fiktives Fassungsvermögen ist nur für 120 und 240 Liter angeordnet; ob es einen 119-Liter-Behälter gibt, sagt das Gesetz nicht.
 
 ## Nicht modelliert
 
@@ -37,7 +37,7 @@ Abfragen im RIS (Rechtssätze) am 23. Dezember 2026: VwGH und VfGH zu „K-AWO �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Allaussagen zu den Abfallgebühren (Tiroler Gemeindeverband, NÖ Erträgnisse, Salzburger 70-vH-Grenze, Kärntner Höchstbetrag bei Leerstand, Wiener Fassungsvermögen) | `tirol_verband_enger`, `tirol_teil_offen_gdw`, `noe_abzug_zu_streng`, `ktn_ganzes_jahr`, `wien_nicht_monoton_im_volumen`
+-- Modultabelle: Allaussagen zu den Abfallgebühren (Tiroler Gemeindeverband, NÖ Erträgnisse, Salzburger 70-vH-Grenze, Kärntner Höchstbetrag bei Leerstand, Wiener Fassungsvermögen) | `tirol_verband_offen_gdw`, `tirol_landesgrenze_enger`, `noe_abzug_zu_streng`, `ktn_ganzes_jahr`, `wien_zwei_mal_120_ist_240`
 
 namespace AustrianLawLean.GemeindeAbg.AbfallAllaussagen
 
@@ -45,32 +45,53 @@ open Kanal Abfall Grundlagen.Wertung
 
 /-! ## Tirol: Gemeindeverband -/
 
-/-- Besorgt der Verband alle Aufgaben und liegt der Anteil `v` nicht über dem Jahreserfordernis `e`, so ist jedes Aufkommen über `v` unzulässig; ohne Verband wäre es bis `2 * e` zulässig. -/
-theorem tirol_verband_enger {e v a : Nat} (hv : v ≤ e) (ha : v < a) (h2 : a ≤ 2 * e) :
-    tirolPruefen e a (.alleAufgaben v) = .nein ∧ tirolPruefen e a .keiner = .ja ∧ v ≤ 2 * e := by
+/-- Grenze des Landesgesetzes: Besorgt der Verband alle Aufgaben und liegt der Anteil `v` nicht über dem Jahreserfordernis `e`, so ist jedes Aufkommen über `v` unzulässig; ohne Verband wäre es bis `2 * e` zulässig. -/
+theorem tirol_landesgrenze_enger {e v a : Nat} (hv : v ≤ e) (ha : v < a) (h2 : a ≤ 2 * e) :
+    tirolLandesgrenze e a (.alleAufgaben v) = .nein ∧ tirolLandesgrenze e a .keiner = .ja ∧ v ≤ 2 * e := by
   refine ⟨?_, ?_, by omega⟩
-  · simp [tirolPruefen, show ¬ a ≤ v by omega]
-  · simp [tirolPruefen, h2]
+  · simp [tirolLandesgrenze, show ¬ e < v by omega, show ¬ a ≤ v by omega]
+  · simp [tirolLandesgrenze, h2]
 
-/-- Aufwand der Gemeinde 10.000 Euro, Verbandsanteil 8.000 Euro: 16.000 Euro wären ohne Verband zulässig, mit Verband nicht. -/
-example : tirolPruefen 1000000 1600000 (.alleAufgaben 800000) = .nein ∧ tirolPruefen 1000000 1600000 .keiner = .ja ∧ 800000 ≤ 2 * 1000000 :=
-  tirol_verband_enger (by omega) (by omega) (by omega)
+/-- Aufwand der Gemeinde 10.000 Euro, Verbandsanteil 8.000 Euro: 16.000 Euro wären ohne Verband zulässig, mit Verband nach dem Landesgesetz nicht. -/
+example : tirolLandesgrenze 1000000 1600000 (.alleAufgaben 800000) = .nein ∧ tirolLandesgrenze 1000000 1600000 .keiner = .ja ∧ 800000 ≤ 2 * 1000000 :=
+  tirol_landesgrenze_enger (by omega) (by omega) (by omega)
 
-/-- Besorgt der Verband nur einen Teil (Anteil höchstens so hoch wie das Erfordernis), ist das Ergebnis genau dann offen, wenn das Aufkommen über dem Anteil und höchstens beim Doppelten liegt. -/
+/-- Besorgt der Verband nur einen Teil (Anteil höchstens so hoch wie das Erfordernis), ist die Grenze des Landesgesetzes genau dann offen, wenn das Aufkommen über dem Anteil und höchstens beim Doppelten liegt. -/
 theorem tirol_teil_offen_gdw {e v : Nat} (hv : v ≤ e) (a : Nat) :
-    tirolPruefen e a (.teilAufgaben v) = .offen ↔ v < a ∧ a ≤ 2 * e := by
-  simp only [tirolPruefen]
+    tirolLandesgrenze e a (.teilAufgaben v) = .offen ↔ v < a ∧ a ≤ 2 * e := by
+  simp only [tirolLandesgrenze, show ¬ e < v by omega, ↓reduceIte]
   split
   · simp; omega
   · split
     · simp; omega
     · simp; omega
 
-/-- Alle drei Ausgänge bei teilweiser Besorgung. -/
-example : tirolPruefen 100 50 (.teilAufgaben 60) = .ja ∧ tirolPruefen 100 201 (.teilAufgaben 60) = .nein ∧
-    tirolPruefen 100 61 (.teilAufgaben 60) = .offen := by decide
+/-- Mit Verband (alle oder ein Teil der Aufgaben): Die Antwort ist genau dann offen, wenn das Aufkommen über dem Anteil und höchstens beim Doppelten liegt. -/
+theorem tirol_verband_offen_gdw {e v : Nat} (hv : v ≤ e) (a : Nat) :
+    (tirolPruefen e a (.alleAufgaben v) = .offen ↔ v < a ∧ a ≤ 2 * e) ∧
+    (tirolPruefen e a (.teilAufgaben v) = .offen ↔ v < a ∧ a ≤ 2 * e) := by
+  have h1 : ¬ e < v := by omega
+  by_cases h2 : a ≤ v <;> by_cases h3 : a ≤ 2 * e <;> simp [tirolPruefen, h1, h2, h3] <;> omega
 
-example : tirolPruefen 100 61 (.teilAufgaben 60) = .offen := (tirol_teil_offen_gdw (by omega) 61).2 (by omega)
+/-- Die beiden Funktionen widersprechen sich nicht: Ein Ja der Grenze des Landesgesetzes ist ein Ja der Antwort, ein Nein der Antwort ist ein Nein der Grenze. -/
+theorem tirol_vertraeglich (e a : Nat) (verband : Verband) :
+    (tirolLandesgrenze e a verband = .ja → tirolPruefen e a verband = .ja) ∧
+    (tirolPruefen e a verband = .nein → tirolLandesgrenze e a verband = .nein) := by
+  cases verband with
+  | keiner => exact ⟨id, id⟩
+  | alleAufgaben v =>
+      by_cases h1 : e < v <;> by_cases h2 : a ≤ v <;> by_cases h3 : a ≤ 2 * e <;> simp [tirolPruefen, tirolLandesgrenze, h1, h2, h3]
+  | teilAufgaben v =>
+      simp only [tirolPruefen, tirolLandesgrenze]
+      exact ⟨id, id⟩
+
+/-- Alle drei Ausgänge bei teilweiser Besorgung. -/
+example : tirolLandesgrenze 100 50 (.teilAufgaben 60) = .ja ∧ tirolLandesgrenze 100 201 (.teilAufgaben 60) = .nein ∧
+    tirolLandesgrenze 100 61 (.teilAufgaben 60) = .offen := by decide
+
+example : tirolLandesgrenze 100 61 (.teilAufgaben 60) = .offen := (tirol_teil_offen_gdw (by omega) 61).2 (by omega)
+
+example : tirolPruefen 100 61 (.alleAufgaben 60) = .offen := ((tirol_verband_offen_gdw (by omega) 61).1).2 (by omega)
 
 /-! ## Niederösterreich: Erträgnisse -/
 
