@@ -209,9 +209,17 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Tatbestand.lean",
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
-        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
+        "AustrianLawLean/FinStrG/Hinterziehung.lean",
+        "AustrianLawLean/FinStrG/Verfallsdrohung.lean",
+        "AustrianLawLean/FinStrG/FruehereStrafen.lean"
       ],
-      "notiz": "Abs 1 bis 5 (ohne Verluste, Abs 3a)"
+      "historisch": [
+        "NOR40123218",
+        "NOR40144876",
+        "NOR40205277",
+        "NOR40216013"
+      ]
     },
     {
       "kurz": "FinStrG",
@@ -226,10 +234,12 @@
         "AustrianLawLean/FinStrG/Tatbestand.lean",
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
         "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
-        "AustrianLawLean/FinStrG/Schuld.lean"
+        "AustrianLawLean/FinStrG/Schuld.lean",
+        "AustrianLawLean/FinStrG/Hinterziehung.lean"
       ],
       "historisch": [
-        "NOR40123219"
+        "NOR40123219",
+        "NOR40173950"
       ]
     },
     {
@@ -244,9 +254,15 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
         "AustrianLawLean/FinStrG/Verband.lean",
-        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
+        "AustrianLawLean/FinStrG/Qualifikation.lean",
+        "AustrianLawLean/FinStrG/Verfallsdrohung.lean",
+        "AustrianLawLean/FinStrG/FruehereStrafen.lean"
       ],
-      "notiz": "nur Abs 3 (Strafrahmen)"
+      "historisch": [
+        "NOR40143683",
+        "NOR40173952"
+      ]
     },
     {
       "kurz": "FinStrG",
@@ -260,7 +276,8 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Tatbestand.lean",
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
-        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
       ],
       "notiz": "Abs 1 lit a und Abs 2"
     },
@@ -275,9 +292,13 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
-        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
       ],
-      "notiz": "nur Abs 2 (Strafrahmen)"
+      "historisch": [
+        "NOR40093326",
+        "NOR40143685"
+      ]
     },
     {
       "kurz": "FinStrG",
@@ -321,7 +342,9 @@
       "notiz": "nur Abs 1 und 2 modelliert",
       "dateien": [
         "AustrianLawLean/FinStrG/Schenkungsmeldung.lean",
-        "AustrianLawLean/Faelle/HertasSchenkungen.lean"
+        "AustrianLawLean/Faelle/HertasSchenkungen.lean",
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
       ]
     },
     {
@@ -348,7 +371,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
       ]
     },
     {
@@ -361,7 +386,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean"
+        "AustrianLawLean/BAO/AufzeichnungenUndKasse.lean",
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
+      ],
+      "historisch": [
+        "NOR40173955"
       ]
     },
     {
@@ -743,6 +773,352 @@
         "NOR40051963",
         "NOR40178603"
       ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "NOR40264217",
+      "hash": "sha256:f41e667592b6f14e6087840f4b54fd85351942712a3578c8fcfc983539fc8a09",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Eingangsabgaben.lean",
+        "AustrianLawLean/FinStrG/Verfallsdrohung.lean",
+        "AustrianLawLean/FinStrG/FruehereStrafen.lean"
+      ],
+      "historisch": [
+        "NOR40123220",
+        "NOR40178604",
+        "NOR40216014"
+      ],
+      "bekannt": [
+        "NOR40279948"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "NOR40173951",
+      "hash": "sha256:97e6e4c5ae9c275c4c42fbcbcc7f13e99e3b90007040c996761eaaad385ff437",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Eingangsabgaben.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "NOR40216015",
+      "hash": "sha256:79157afcf33800fa320892ab28b8fceefab210fbb04e606ca39d6b6afbfd0593",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Eingangsabgaben.lean",
+        "AustrianLawLean/FinStrG/Verfallsdrohung.lean",
+        "AustrianLawLean/FinStrG/FruehereStrafen.lean"
+      ],
+      "historisch": [
+        "NOR40123222"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "38a",
+      "dokumentnummer": "NOR40143682",
+      "hash": "sha256:fc57cc58e663abe9539023bc56b1ecaf8e651640ee62edf705fcb4359150812b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Verband.lean",
+        "AustrianLawLean/FinStrG/Qualifikation.lean",
+        "AustrianLawLean/FinStrG/Verfallsdrohung.lean"
+      ],
+      "historisch": [
+        "NOR40123225"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "40",
+      "dokumentnummer": "NOR40216026",
+      "hash": "sha256:cbd57e7a53276c95bb54dab20006f222f9dd7cbde75e7c68a49501eaca2b0244",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Verband.lean",
+        "AustrianLawLean/FinStrG/Qualifikation.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "NOR40264218",
+      "hash": "sha256:19bca15d75b4ac6a6790c5e22c64f760c2664572d3fcbd7c1a3cc663b87106d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Verfallsdrohung.lean",
+        "AustrianLawLean/FinStrG/Monopol.lean"
+      ],
+      "historisch": [
+        "NOR40123245"
+      ],
+      "bekannt": [
+        "NOR40279949"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40123231",
+      "hash": "sha256:43054799ccd3bc7d894522cc85d7f602d75c78ea4bfc1137c9357be6c42fab92",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Verfallsdrohung.lean",
+        "AustrianLawLean/FinStrG/Monopol.lean"
+      ],
+      "historisch": [
+        "NOR12055228"
+      ],
+      "bekannt": [
+        "NOR40279950"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "NOR40216017",
+      "hash": "sha256:7ca191fe39ad92f644393c6fc0bd4564ca597af6b2fd3eb01415c81cf5856d75",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Monopol.lean"
+      ],
+      "historisch": [
+        "NOR40123232"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "NOR40216018",
+      "hash": "sha256:5609889400d384cdbccd8ca927935c37e3d3fed2aff1bac671776f520ab9cd1f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Verfallsdrohung.lean",
+        "AustrianLawLean/FinStrG/Monopol.lean"
+      ],
+      "historisch": [
+        "NOR40144877"
+      ],
+      "bekannt": [
+        "NOR40279951"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "NOR40093322",
+      "hash": "sha256:a8a1ca4aea38690e5f9e50dd438a5a695efbfb4b815331120b6c7e8a7d71a026",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "48a",
+      "dokumentnummer": "NOR40093323",
+      "hash": "sha256:1eac8408ea74c17e7d5eca477e54186abdc4fd5c1818e35ff24747ba7b6612c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "48b",
+      "dokumentnummer": "NOR40240462",
+      "hash": "sha256:cf81384bb7aca27d11e863e63e6020a5b8c3ec039d834e029bfddbf0b46df877",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean",
+        "AustrianLawLean/FinStrG/FruehereStrafen.lean"
+      ],
+      "historisch": [
+        "NOR40051392",
+        "NOR40093324",
+        "NOR40143684"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "49b",
+      "dokumentnummer": "NOR40185974",
+      "hash": "sha256:662c0041b9ef05529537e19808021543e8e485424bb2da0ed09672836726b3c0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "49c",
+      "dokumentnummer": "NOR40218699",
+      "hash": "sha256:91d19a71f0f92631f84d59cea4c999172a318766763775823894ad9818e5163b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "49e",
+      "dokumentnummer": "NOR40254687",
+      "hash": "sha256:65578f67a5f82d5e56445f06e46a5bd1013a213ed5395ead748278083f564f96",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "NOR40093325",
+      "hash": "sha256:eec69cc272e1a23b926e4097fba84c28ef9cea861bb67bd9319ffe68ae5babd1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "51b",
+      "dokumentnummer": "NOR40264221",
+      "hash": "sha256:99c9a44c4c99c1df46ac5c5c017b7a4dcf5879d6f2ea9679001ce2d99d3a0b8b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "NOR12057368",
+      "hash": "sha256:b8bc71a279c20243a731e7bdac8cb8f6fe7db681d94e0d44696380fa1c14c3fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Qualifikation.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "NOR40178606",
+      "hash": "sha256:b8488c0b040ffd5d1b322382797d57a7cc34876df40a047a98aeac561b1ef2d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Qualifikation.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "38",
+      "dokumentnummer": "NOR40178605",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Qualifikation.lean",
+        "AustrianLawLean/FinStrG/FruehereStrafen.lean"
+      ],
+      "ausser_kraft": "2019-07-22",
+      "historisch": [
+        "NOR40068103",
+        "NOR40123223",
+        "NOR40143681"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "NOR40093327",
+      "hash": "sha256:03c282e12fd05d7d01ab6c4179c5affc4bd7557be70435f91483fc2bd5f97ac4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verfallsdrohung.lean",
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
+      ]
     }
   ],
   "judikatur": [
@@ -752,7 +1128,8 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/FinStrG/Tatbestand.lean",
-        "AustrianLawLean/FinStrG/Strafrahmen.lean"
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Hinterziehung.lean"
       ]
     },
     {
@@ -761,7 +1138,8 @@
       "gericht": "Justiz",
       "dateien": [
         "AustrianLawLean/FinStrG/Tatbestand.lean",
-        "AustrianLawLean/FinStrG/Strafrahmen.lean"
+        "AustrianLawLean/FinStrG/Strafrahmen.lean",
+        "AustrianLawLean/FinStrG/Hinterziehung.lean"
       ]
     },
     {
@@ -818,6 +1196,95 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/FinStrG/Schenkungsmeldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §35",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Eingangsabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §35",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Eingangsabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §37",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Eingangsabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §37",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Eingangsabgaben.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §38",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Qualifikation.lean",
+        "AustrianLawLean/FinStrG/FruehereStrafen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §39",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Qualifikation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §41",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Qualifikation.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §44",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Monopol.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §44",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Monopol.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §49",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "FinStrG §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Ordnungswidrigkeiten.lean"
       ]
     }
   ]
