@@ -53,4 +53,14 @@ theorem frage_klub_redezeit :
     redezeitZulaessig [10, 10, 10] = false ∧ redezeitZulaessig [10, 10, 5] = true := by
   decide
 
+/-- **Frage:** Unser Klub hat in dieser Sitzungswoche schon eine Debatte über eine Anfragebeantwortung verlangt. Ist ein
+    weiteres Verlangen ausgeschlossen, wenn Abgeordnete unseres Klubs nur mitunterzeichnen und zuerst jemand aus einem
+    anderen Klub unterschreibt, der sein Kontingent noch hat?
+    **Antwort:** Nein. Angerechnet wird dem Klub des Erstunterzeichners (§ 92 Abs 1 Satz 3 GOG-NR); die Antwort setzt
+    voraus, dass fünf Abgeordnete unterschreiben und die Beantwortung in den letzten zwei Monaten eingelangt ist. -/
+theorem frage_mitunterzeichnen :
+    debatteMitUnterzeichnern [some 3, some 2, some 2, some 2, some 2] (fun k => if k = 2 then 1 else 0)
+      ⟨2027, 10, 10⟩ ⟨2027, 10, 10⟩ = some true := by
+  decide
+
 end AustrianLawLean.Fragen.NationalratAnfragen

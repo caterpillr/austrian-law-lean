@@ -1682,6 +1682,14 @@
       "dateien": [
         "AustrianLawLean/EuWO/Wahlvorschlag.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "NÖ HundehalteG §4",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/NOeHHG/Nachweise.lean"
+      ]
     }
   ]
 }
