@@ -3415,6 +3415,7 @@ import AustrianLawLean.VwGVG.Vorverfahren
 import AustrianLawLean.VwGVG.Wiederaufnahme
 import AustrianLawLean.VZKG.Basiskonto
 import AustrianLawLean.VZKG.Kontowechsel
+import AustrianLawLean.VZKG.Valorisierung
 import AustrianLawLean.WaffG.Anzahl
 import AustrianLawLean.WaffG.AnzahlStufen
 import AustrianLawLean.WaffG.Dokumente
