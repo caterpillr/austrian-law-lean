@@ -41,12 +41,12 @@ genau dann, wenn die Spalte „Kleinbetrag“ „ja“ sagt. Jede Art von Mangel
 | lit d | Tag der Lieferung bzw. Leistungszeitraum | immer | ja (Z 3) | `leistungsdatumFehlt` | `gegenbeispiel_leistungsdatum` |
 | lit e | Entgelt | immer | ja (Z 4, mit Steuer in einer Summe) | `entgeltFehlt` | `gegenbeispiel_entgelt` |
 | lit e | Steuersatz oder Hinweis auf Befreiung | immer | ja (Z 5) | `steuersatzFehlt` | `gegenbeispiel_steuersatz` |
-| lit f | Steuerbetrag | nicht bei Steuerschuld des Empfängers | nein | `steuerbetragFehlt` | `gegenbeispiel_steuerbetrag` |
+| lit f | Steuerbetrag | nicht bei Steuerschuld des Empfängers, innergemeinschaftlicher Lieferung, neuem Fahrzeug, Dreiecksgeschäft | nein | `steuerbetragFehlt` | `gegenbeispiel_steuerbetrag` |
 | lit g | Ausstellungsdatum | immer | ja | `ausstellungsdatumFehlt` | `gegenbeispiel_ausstellungsdatum` |
 | lit h | fortlaufende Nummer | immer | nein | `nummerFehlt` | `gegenbeispiel_nummer` |
-| lit i | UID des Leistenden | Leistender erbringt im Inland Umsätze mit Vorsteuerabzugsrecht | nein | `uidLeistenderFehlt` | `gegenbeispiel_uid_leistender` |
-| Abs 1a Satz 1 | UID des Empfängers bei Reverse Charge | Empfänger schuldet die Steuer, ohne Betragsgrenze | ja (Lesart) | `uidEmpfaengerFehlt` | `gegenbeispiel_reverse_uid` |
-| Abs 1a Satz 1 | Hinweis auf die Steuerschuldnerschaft | Empfänger schuldet die Steuer | ja (Lesart) | `hinweisSteuerschuldnerschaftFehlt` | `gegenbeispiel_reverse_hinweis` |
+| lit i | UID des Leistenden | Leistender erbringt im Inland Umsätze mit Vorsteuerabzugsrecht; ebenso innergemeinschaftliche Lieferung (ohne neues Fahrzeug) und Dreiecksgeschäft | nein | `uidLeistenderFehlt` | `gegenbeispiel_uid_leistender` |
+| Abs 1a Satz 1 | UID des Empfängers bei Reverse Charge | Empfänger schuldet die Steuer, ohne Betragsgrenze; ebenso innergemeinschaftliche Lieferung (ohne neues Fahrzeug) und Dreiecksgeschäft | ja (Lesart) | `uidEmpfaengerFehlt` | `gegenbeispiel_reverse_uid` |
+| Abs 1a Satz 1 | Hinweis auf die Steuerschuldnerschaft | Empfänger schuldet die Steuer; ebenso beim Dreiecksgeschäft | ja (Lesart) | `hinweisSteuerschuldnerschaftFehlt` | `gegenbeispiel_reverse_hinweis` |
 | Abs 1a Satz 2 | kein gesonderter Steuerausweis | Empfänger schuldet die Steuer | ja (Lesart) | `steuerAusgewiesenTrotzReverseCharge` | `gegenbeispiel_reverse_steuerausweis` |
 
 Die Spalte „Kleinbetrag“: „ja“ heißt, die Angabe bleibt bei einer Rechnung bis 400 Euro Pflicht (Abs 6 Z 1 bis 5
@@ -126,6 +126,7 @@ open UStG.Rechnung UStG.Vorsteuer
 
 /-- Die Umstände der Musterrechnung: Linz, Lieferung an einen Unternehmer, Vorsteuerabzugsrecht. -/
 def umstaende : Umstaende where
+  sonderfall := .keiner
   leistenderInland := true
   anUnternehmer := true
   vorsteuerabzugsrecht := true
@@ -283,18 +284,19 @@ theorem kleinbetrag_genuegt :
 /-- **Frage:** Ein Kleinunternehmer stellt eine Rechnung über 5 000 Euro mit nur den Angaben des
     Abs 6 aus. Genügt das?
     **Antwort:** Ja. Unternehmer, die die Steuerbefreiung des § 6 Abs 1 Z 27 in Anspruch nehmen,
-    dürfen bei jedem Betrag vereinfacht abrechnen (Abs 6 Satz 1), nur nicht bei Leistungen im übrigen
-    Gemeinschaftsgebiet mit Steuerschuld des Empfängers (Abs 6 letzter Satz; dort sind die vollen
-    Angaben nötig). -/
+    dürfen bei jedem Betrag vereinfacht abrechnen (Abs 6 Satz 1), außer bei Leistungen im übrigen
+    Gemeinschaftsgebiet mit Steuerschuld des Empfängers und in den Sonderfällen (§ 19 Abs 1 zweiter Satz und
+    Abs 1c, § 11 Abs 1 Z 2a, Art 11 Abs 5 des Anhangs); dort sind die vollen Angaben nötig. -/
 theorem kleinunternehmer_vereinfacht :
-    mangel { kleinunternehmer := true } { klein with gesamtbetrag := 500000 } = [] ∧
-    kleinbetrag { kleinunternehmer := true, reverseChargeEu := true } { klein with gesamtbetrag := 500000 } =
+    mangel { sonderfall := .keiner, kleinunternehmer := true } { klein with gesamtbetrag := 500000 } = [] ∧
+    kleinbetrag { sonderfall := .keiner, kleinunternehmer := true, reverseChargeEu := true } { klein with gesamtbetrag := 500000 } =
       false := by decide
 
 /-! ## Reverse Charge -/
 
 /-- Eine Bauleistung an einen Bauunternehmer, Steuerschuld beim Empfänger (§ 19 Abs 1a). -/
 def reverseUmstaende : Umstaende where
+  sonderfall := .keiner
   anUnternehmer := true
   reverseCharge := true
 
@@ -426,7 +428,7 @@ def checkliste : List Pflicht :=
       ohne := { muster with steuersatz := false }
       gegenprobe := none },
     { norm := "§ 11 Abs 1 Z 3 lit f", angabe := "auf das Entgelt entfallender Steuerbetrag"
-      bedingung := "nicht bei Steuerschuld des Empfängers (Abs 1a Satz 2)", kleinbetrag := none
+      bedingung := "nicht bei Steuerschuld des Empfängers (Abs 1a Satz 2), innergemeinschaftlicher Lieferung, neuem Fahrzeug oder Dreiecksgeschäft (Lesart)", kleinbetrag := none
       art := .steuerbetragFehlt
       satz := "gegenbeispiel_steuerbetrag", umst := umstaende, voll := muster
       ohne := { muster with steuerbetrag := false }
@@ -443,30 +445,30 @@ def checkliste : List Pflicht :=
       ohne := { muster with nummer := false }
       gegenprobe := none },
     { norm := "§ 11 Abs 1 Z 3 lit i", angabe := "UID des leistenden Unternehmers"
-      bedingung := "Leistender erbringt im Inland Umsätze mit Recht auf Vorsteuerabzug", kleinbetrag := none
+      bedingung := "Leistender erbringt im Inland Umsätze mit Recht auf Vorsteuerabzug; ebenso innergemeinschaftliche Lieferung (ohne neues Fahrzeug) und Dreiecksgeschäft", kleinbetrag := none
       art := .uidLeistenderFehlt
       satz := "gegenbeispiel_uid_leistender", umst := umstaende, voll := muster
       ohne := { muster with uidLeistender := false }
       gegenprobe := some ({ umstaende with vorsteuerabzugsrecht := false }, { muster with uidLeistender := false }) },
     { norm := "§ 11 Abs 1a Satz 1", angabe := "UID des Leistungsempfängers bei Reverse Charge"
-      bedingung := "Leistungsempfänger schuldet die Steuer (§ 19 Abs 1 zweiter Satz, 1a bis 1e); ohne Betragsgrenze"
+      bedingung := "Leistungsempfänger schuldet die Steuer (§ 19 Abs 1 zweiter Satz, 1a bis 1e); ohne Betragsgrenze; ebenso innergemeinschaftliche Lieferung (ohne neues Fahrzeug) und Dreiecksgeschäft"
       kleinbetrag := some "Abs 1a; Lesart des Modells: Abs 6 nimmt Abs 1a nicht aus"
       art := .uidEmpfaengerFehlt
       satz := "gegenbeispiel_reverse_uid", umst := reverseUmstaende, voll := reverseRechnung
       ohne := { reverseRechnung with uidEmpfaenger := false }
-      gegenprobe := some ({ anUnternehmer := true }, { reverseRechnung with uidEmpfaenger := false, steuerbetrag := true }) },
+      gegenprobe := some ({ sonderfall := .keiner, anUnternehmer := true }, { reverseRechnung with uidEmpfaenger := false, steuerbetrag := true }) },
     { norm := "§ 11 Abs 1a Satz 1", angabe := "Hinweis auf die Steuerschuldnerschaft des Leistungsempfängers"
-      bedingung := "Leistungsempfänger schuldet die Steuer", kleinbetrag := some "Abs 1a; Lesart wie oben"
+      bedingung := "Leistungsempfänger schuldet die Steuer; ebenso beim Dreiecksgeschäft", kleinbetrag := some "Abs 1a; Lesart wie oben"
       art := .hinweisSteuerschuldnerschaftFehlt
       satz := "gegenbeispiel_reverse_hinweis", umst := reverseUmstaende, voll := reverseRechnung
       ohne := { reverseRechnung with hinweisSteuerschuldnerschaft := false }
-      gegenprobe := some ({ anUnternehmer := true }, { reverseRechnung with hinweisSteuerschuldnerschaft := false, steuerbetrag := true }) },
+      gegenprobe := some ({ sonderfall := .keiner, anUnternehmer := true }, { reverseRechnung with hinweisSteuerschuldnerschaft := false, steuerbetrag := true }) },
     { norm := "§ 11 Abs 1a Satz 2", angabe := "kein gesonderter Steuerausweis"
       bedingung := "Leistungsempfänger schuldet die Steuer", kleinbetrag := some "Abs 1a; Lesart wie oben"
       art := .steuerAusgewiesenTrotzReverseCharge
       satz := "gegenbeispiel_reverse_steuerausweis", umst := reverseUmstaende, voll := reverseRechnung
       ohne := { reverseRechnung with steuerbetrag := true }
-      gegenprobe := some ({ anUnternehmer := true }, { reverseRechnung with steuerbetrag := true }) } ]
+      gegenprobe := some ({ sonderfall := .keiner, anUnternehmer := true }, { reverseRechnung with steuerbetrag := true }) } ]
 
 /-- Die Rechnung `r` als Kleinbetragsrechnung über 300 Euro (statt ihres Gesamtbetrags). -/
 def alsKlein (r : Rechnung) : Rechnung := { r with gesamtbetrag := 30000 }
@@ -590,6 +592,7 @@ def ustgTeil (b : Bezug) : List String :=
     | .abziehbar x => s!"Der Empfänger kann {euro x} Vorsteuer abziehen."
     | .nichtAbziehbar g => s!"Der Empfänger kann keine Vorsteuer abziehen: {grundText g}."
     | .nichtModelliert => "Aus dieser Rechnung ohne gesondert ausgewiesene Steuer prüft das Modell keinen Vorsteuerabzug."
+    | .eingabeWiderspruechlich => "Die Angaben zum Umsatz schließen einander aus; über den Vorsteuerabzug sagt das Modell nichts."
   ["A. UStG 1994 § 11 (Folge: Vorsteuerabzug des Empfängers, § 12)",
    s!"   Prüfstufe: {stufe}.",
    s!"   Mängel: {if ms.isEmpty then "keine" else toString ms.length}."] ++

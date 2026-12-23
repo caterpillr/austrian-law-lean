@@ -66,9 +66,9 @@ open UStG.Rechnung in
     Leistenden Pflicht, wenn er zum Vorsteuerabzug berechtigende Leistungen erbringt (§ 11 Abs 1 Z 3
     lit i), und über 10 000 Euro die des Empfängers. -/
 theorem frage_uid_300 :
-    mangel { anUnternehmer := true, vorsteuerabzugsrecht := true }
+    mangel { sonderfall := .keiner, anUnternehmer := true, vorsteuerabzugsrecht := true }
       { gesamtbetrag := 30000, nummer := false, empfaenger := false, uidLeistender := false } = [] ∧
-    mangel { anUnternehmer := true, vorsteuerabzugsrecht := true }
+    mangel { sonderfall := .keiner, anUnternehmer := true, vorsteuerabzugsrecht := true }
       { gesamtbetrag := 50000, uidLeistender := false } = [.uidLeistenderFehlt] := by
   decide
 
@@ -82,10 +82,10 @@ open UStG.Vorsteuer UStG.Rechnung in
     abziehbar. -/
 theorem frage_vorsteuer_ohne_leistungsdatum :
     abzug { rechnung := { gesamtbetrag := 120000, uidLeistender := true, leistungsdatum := false },
-            umstaende := { anUnternehmer := true, vorsteuerabzugsrecht := true }, steuer := 20000 } =
+            umstaende := { sonderfall := .keiner, anUnternehmer := true, vorsteuerabzugsrecht := true }, steuer := 20000 } =
       .nichtAbziehbar .rechnungMangelhaft ∧
     abzug { rechnung := { gesamtbetrag := 120000, uidLeistender := true },
-            umstaende := { anUnternehmer := true, vorsteuerabzugsrecht := true }, steuer := 20000 } =
+            umstaende := { sonderfall := .keiner, anUnternehmer := true, vorsteuerabzugsrecht := true }, steuer := 20000 } =
       .abziehbar 20000 := by
   decide
 
@@ -114,7 +114,7 @@ theorem frage_kleinbetrag_bauleistung :
     let r : Rechnung :=
       { gesamtbetrag := 30000, uidEmpfaenger := true, hinweisSteuerschuldnerschaft := true,
         steuerbetrag := false }
-    kleinbetrag { reverseCharge := true } r = true ∧ mangel { reverseCharge := true } r = [] := by
+    kleinbetrag { sonderfall := .keiner, reverseCharge := true } r = true ∧ mangel { sonderfall := .keiner, reverseCharge := true } r = [] := by
   decide
 
 /-! ## Lohnnebenkosten der Geschäftsführerin -/

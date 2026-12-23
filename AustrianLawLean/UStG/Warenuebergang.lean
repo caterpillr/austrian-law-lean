@@ -261,16 +261,16 @@ example : gruppen art199aEnde ⟨2026,12,20⟩ 300000 0 300000 200000 = (some .n
     gruppen art199aEnde ⟨2026,12,20⟩ 500000 0 500000 0 = (some .ja, some .ja) := by decide
 
 -- Zusatzprüfung der Rechnung: Eingaben, die sich widersprechen, offene Steuerschuld und Mängel bei Übergang.
-example : zusatz art199aEnde ⟨2026,12,20⟩ .emissionsrecht false { anUnternehmer := true } 1 { gesamtbetrag := 100 } =
+example : zusatz art199aEnde ⟨2026,12,20⟩ .emissionsrecht false { sonderfall := .keiner, anUnternehmer := true } 1 { gesamtbetrag := 100 } =
       .unmoeglicheEingabe ∧
-    zusatz art199aEnde ⟨2026,12,20⟩ .emissionsrecht true { anUnternehmer := true } 1 { gesamtbetrag := 100 } =
-      .maengel (mangelReverseCharge { anUnternehmer := true, reverseCharge := true } { gesamtbetrag := 100 }) ∧
-    zusatz art199aEnde ⟨2026,12,20⟩ .emissionsrecht true { anUnternehmer := true } 1 { gesamtbetrag := 100 } ≠
+    zusatz art199aEnde ⟨2026,12,20⟩ .emissionsrecht true { sonderfall := .keiner, anUnternehmer := true } 1 { gesamtbetrag := 100 } =
+      .maengel (mangelReverseCharge { sonderfall := .keiner, anUnternehmer := true, reverseCharge := true } { gesamtbetrag := 100 }) ∧
+    zusatz art199aEnde ⟨2026,12,20⟩ .emissionsrecht true { sonderfall := .keiner, anUnternehmer := true } 1 { gesamtbetrag := 100 } ≠
       .maengel [] ∧
-    zusatz art199aEnde ⟨2026,12,20⟩ .emissionsrecht false {} 1 { gesamtbetrag := 100 } = .maengel [] ∧
-    zusatz art199aEnde ⟨2026,12,20⟩ .emissionsrecht true {} 0 { gesamtbetrag := 100 } = .unmoeglicheEingabe ∧
-    zusatz art199aEnde ⟨2026,12,20⟩ .unklar true {} 1 { gesamtbetrag := 100 } = .schuldOffen ∧
-    zusatz art199aEnde ⟨2026,12,20⟩ .emissionsrecht false { reverseCharge := true } 1 { gesamtbetrag := 100 } =
+    zusatz art199aEnde ⟨2026,12,20⟩ .emissionsrecht false { sonderfall := .keiner } 1 { gesamtbetrag := 100 } = .maengel [] ∧
+    zusatz art199aEnde ⟨2026,12,20⟩ .emissionsrecht true { sonderfall := .keiner } 0 { gesamtbetrag := 100 } = .unmoeglicheEingabe ∧
+    zusatz art199aEnde ⟨2026,12,20⟩ .unklar true { sonderfall := .keiner } 1 { gesamtbetrag := 100 } = .schuldOffen ∧
+    zusatz art199aEnde ⟨2026,12,20⟩ .emissionsrecht false { sonderfall := .keiner, reverseCharge := true } 1 { gesamtbetrag := 100 } =
       .unmoeglicheEingabe := by decide
 
 -- Gruppen: Jede Warenart für sich oder zusammengezählt; die Lesarten gehen bei einer einzelnen großen Warenart gleich aus.

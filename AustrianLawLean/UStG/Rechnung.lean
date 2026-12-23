@@ -5,6 +5,10 @@ Fassung: RIS, geltende Fassung am 4. Dezember 2026 (die Fassung vom 1. Juni 2027
 Beträge). UStG 1994 (Gesetzesnummer `10004873`) § 11 (`NOR40273699`). Für die Ausschlüsse der vereinfachten Rechnung am 22. Dezember
 2026 abgefragt: Anhang (Binnenmarkt, Gesetzesnummer 10004929) Art. 11 (`NOR40240455`) und Art. 25 (`NOR40246183`).
 
+Geltungsbeginn: Die Grenze von 400 Euro gilt seit 1. März 2014, der Ausschluss für das übrige Gemeinschaftsgebiet in
+Abs 6 seit 1. Jänner 2013, Abs 1 Z 2a seit 1. Juli 2021 (RIS-Fassungen zu den Tagen davor und danach verglichen am
+23. Dezember 2026). Die Antworten gelten für Umsätze ab dem 1. Juli 2021; davor ist nicht modelliert.
+
 Zitate:
 * **§ 11 Abs 1 Z 1 UStG (Auszug):** „Führt der Unternehmer Umsätze im Sinne des § 1 Abs. 1 Z 1 aus, ist
   er berechtigt, Rechnungen auszustellen. Führt er die Umsätze an einen anderen Unternehmer für dessen
@@ -119,7 +123,8 @@ Zu den Ausschlüssen: `ris.py judikatur "UStG 1994 §11 Abs6" --gericht Vwgh --t
 Abs 4 knüpfen daran an; nach § 11 Abs 1a Satz 4 besteht in den Fällen des § 19 Abs 1 zweiter Satz und
 Abs 1c keine Pflicht nach Abs 1 für Unternehmer aus dem übrigen Gemeinschaftsgebiet, das prüft das Modell
 nicht). Welcher Sonderfall vorliegt, ist Eingabe (`Umstaende.sonderfall`), auch ob seine Voraussetzungen
-(etwa die der Steuerfreiheit) erfüllt sind. **Lesart:** Beim Dreiecksgeschäft ordnet der Text die
+(etwa die der Steuerfreiheit) erfüllt sind. Die
+Angabe ist Pflicht; `Umstaende.widerspruechlich` nennt die Verbindungen, die einander ausschließen. **Lesart:** Beim Dreiecksgeschäft ordnet der Text die
 Angaben „zusätzlich“ an und sagt zum Steuerbetrag nichts; das Modell verlangt ihn nicht und verbietet ihn
 nicht. Die Angaben der Rechnung sind Wahrheitswerte (vorhanden oder nicht); ob die Angabe
 inhaltlich ausreicht (§ 11 Abs 3: jede Bezeichnung, die eine eindeutige Feststellung ermöglicht),
@@ -238,9 +243,19 @@ structure Umstaende where
   /-- Abs 6 letzter Satz: Leistung im übrigen Gemeinschaftsgebiet mit Steuerschuld des Empfängers;
       die vereinfachte Rechnung ist ausgeschlossen. -/
   reverseChargeEu : Bool := false
-  /-- Ein Fall, für den das Gesetz die vereinfachte Rechnung ausschließt. -/
-  sonderfall : Sonderfall := .keiner
+  /-- Ein Fall, für den das Gesetz die vereinfachte Rechnung ausschließt. Ohne Voreinstellung: »keiner« ist eine
+      Angabe zum Sachverhalt. -/
+  sonderfall : Sonderfall
   deriving DecidableEq, Repr
+
+/-- Angaben, die einander ausschließen: Reverse Charge im übrigen Gemeinschaftsgebiet zusammen mit einem
+    Sonderfall; Steuerschuld des Empfängers nach § 19 zusammen mit einem Sonderfall außerhalb des § 19 (innergemeinschaftliche
+    Lieferung, neues Fahrzeug, Versandhandel, Dreiecksgeschäft, Einfuhr-Versandhandel). `reverseCharge` und
+    `reverseChargeEu` zugleich sind kein Widerspruch. `UStG.Vorsteuer.abzug` gibt dafür kein Ergebnis. -/
+def Umstaende.widerspruechlich (u : Umstaende) : Bool :=
+  (u.reverseChargeEu && !decide (u.sonderfall = .keiner)) ||
+  (u.reverseCharge && !(decide (u.sonderfall = .keiner) || decide (u.sonderfall = .paragraf19Abs1Satz2) ||
+    decide (u.sonderfall = .paragraf19Abs1c)))
 
 /-- Was an einer Rechnung fehlt oder falsch ist. -/
 inductive Mangel where
@@ -357,7 +372,7 @@ theorem voll_genuegt_klein (u : Umstaende) (r : Rechnung) (h : mangelVoll u r = 
 /-- Die Kleinbetragsrechnung braucht keine UID und keine Nummer: Mit nur den fünf Angaben des Abs 6
     (und dem Ausstellungsdatum) ist eine Rechnung über 300 Euro in Ordnung. -/
 theorem klein_ohne_uid_genuegt :
-    ordnungsgemaess {} { gesamtbetrag := 30000, empfaenger := false, nummer := false, steuerbetrag := false } = true := by
+    ordnungsgemaess { sonderfall := .keiner } { gesamtbetrag := 30000, empfaenger := false, nummer := false, steuerbetrag := false } = true := by
   decide
 
 /-- Die Grenze: 400 Euro sind noch Kleinbetrag, 400,01 Euro nicht (außerhalb der Ausschlüsse). -/
@@ -369,45 +384,45 @@ theorem grenze_400 (u : Umstaende) (hr : u.reverseChargeEu = false) (hs : u.sond
 /-- Die UID des Leistungsempfängers ist erst über 10 000 Euro nötig: bei 10 000 Euro nicht, bei
     10 000,01 Euro an einen Unternehmer im Inland schon. -/
 theorem uid_empfaenger_ab_10000 :
-    mangel { anUnternehmer := true } { gesamtbetrag := 1000000 } = [] ∧
-    mangel { anUnternehmer := true } { gesamtbetrag := 1000001 } = [.uidEmpfaengerFehlt] := by decide
+    mangel { sonderfall := .keiner, anUnternehmer := true } { gesamtbetrag := 1000000 } = [] ∧
+    mangel { sonderfall := .keiner, anUnternehmer := true } { gesamtbetrag := 1000001 } = [.uidEmpfaengerFehlt] := by decide
 
 /-- Bei Reverse Charge nennt die Rechnung die UID des Empfängers und den Hinweis, aber keinen
     Steuerbetrag; ein Steuerausweis ist ein Mangel. -/
 theorem reverse_charge_ohne_steuerausweis :
-    mangel { reverseCharge := true }
+    mangel { sonderfall := .keiner, reverseCharge := true }
       { gesamtbetrag := 500000, uidEmpfaenger := true, hinweisSteuerschuldnerschaft := true,
         steuerbetrag := false } = [] ∧
-    mangel { reverseCharge := true }
+    mangel { sonderfall := .keiner, reverseCharge := true }
       { gesamtbetrag := 500000, uidEmpfaenger := true, hinweisSteuerschuldnerschaft := true,
         steuerbetrag := true } = [.steuerAusgewiesenTrotzReverseCharge] := by decide
 
 /-- Keine Kleinbetragsrechnung bei Reverse Charge im übrigen Gemeinschaftsgebiet, auch bei 100
     Euro. -/
 theorem kein_klein_bei_reverse_charge_eu (r : Rechnung) :
-    kleinbetrag { reverseChargeEu := true } r = false := by
+    kleinbetrag { sonderfall := .keiner, reverseChargeEu := true } r = false := by
   simp [kleinbetrag]
 
 /-- Ein Kleinunternehmer (§ 6 Abs 1 Z 27) darf bei jedem Betrag vereinfacht abrechnen, außer bei
     Reverse Charge im übrigen Gemeinschaftsgebiet (Abs 6 letzter Satz) und in den Sonderfällen
     (`sonderfall_schliesst_klein_aus`). -/
-example : kleinbetrag { kleinunternehmer := true } { gesamtbetrag := 5000000 } = true ∧
-    kleinbetrag { kleinunternehmer := true, reverseChargeEu := true } { gesamtbetrag := 5000000 } =
+example : kleinbetrag { sonderfall := .keiner, kleinunternehmer := true } { gesamtbetrag := 5000000 } = true ∧
+    kleinbetrag { sonderfall := .keiner, kleinunternehmer := true, reverseChargeEu := true } { gesamtbetrag := 5000000 } =
       false := by decide
 
 /-- Reverse Charge im Inland unter 400 Euro (etwa eine Bauleistung über 300 Euro): Auch die
     Kleinbetragsrechnung braucht UID des Empfängers und Hinweis und darf keinen Steuerbetrag
     ausweisen (Abs 1a). Mit diesen Angaben ist sie in Ordnung. -/
 theorem reverse_charge_auch_klein :
-    mangel { reverseCharge := true } { gesamtbetrag := 30000 } =
+    mangel { sonderfall := .keiner, reverseCharge := true } { gesamtbetrag := 30000 } =
       [.uidEmpfaengerFehlt, .hinweisSteuerschuldnerschaftFehlt,
        .steuerAusgewiesenTrotzReverseCharge] ∧
-    mangel { reverseCharge := true }
+    mangel { sonderfall := .keiner, reverseCharge := true }
       { gesamtbetrag := 30000, uidEmpfaenger := true, hinweisSteuerschuldnerschaft := true,
         steuerbetrag := false } = [] := by decide
 
 /-- Bei Reverse Charge über 10 000 Euro erscheint die fehlende UID des Empfängers nur einmal. -/
-example : mangel { reverseCharge := true, anUnternehmer := true }
+example : mangel { sonderfall := .keiner, reverseCharge := true, anUnternehmer := true }
     { gesamtbetrag := 1000001, hinweisSteuerschuldnerschaft := true, steuerbetrag := false } =
       [.uidEmpfaengerFehlt] := by decide
 
@@ -446,7 +461,7 @@ theorem ohne_steuerbetrag (u : Umstaende) (r : Rechnung) (h : binnenmarktOhneSte
     oder Einfuhr-Versandhandel fehlen Empfänger und Nummer. -/
 example :
     let r : Rechnung := { gesamtbetrag := 10000, empfaenger := false, nummer := false }
-    mangel {} r = [] ∧
+    mangel { sonderfall := .keiner } r = [] ∧
     mangel { sonderfall := .versandhandel } r = [.empfaengerFehlt, .nummerFehlt] ∧
     mangel { sonderfall := .einfuhrVersandhandelLitB } r = [.empfaengerFehlt, .nummerFehlt] ∧
     mangel { sonderfall := .einfuhrVersandhandelLitA true } r = [.empfaengerFehlt, .nummerFehlt] ∧
@@ -493,7 +508,7 @@ example :
     kleinbetrag { sonderfall := .neuesFahrzeug } r = false := by decide
 
 /-- § 11 Abs 1a Satz 3: Im übrigen Gemeinschaftsgebiet gelten UID, Hinweis und kein Steuerausweis. -/
-example : mangel { reverseChargeEu := true } { gesamtbetrag := 10000 } =
+example : mangel { sonderfall := .keiner, reverseChargeEu := true } { gesamtbetrag := 10000 } =
     [.uidEmpfaengerFehlt, .hinweisSteuerschuldnerschaftFehlt,
      .steuerAusgewiesenTrotzReverseCharge] := by decide
 

@@ -23,7 +23,7 @@ Die „Bürgerliste Altenberg“ ist im Landtag vertreten und tritt im Jahr 2026
 
 ## Was der Fall zeigt
 
-* **Jahressumme je Spender:** 8 000 plus 3 000 Euro ergeben 11 000 Euro, über der Höchstsumme von 9 900 Euro je Spender und Jahr; die zweite Spende überschreitet sie, der Betrag über 9 900 Euro (1 100 Euro) ist unzulässig. Rechnerisches Ende der Rückerstattungsfrist ist Sonntag, der 28. Februar 2027; ob sie bis Montag, den 1. März, läuft, ist offen. Sonst an den Rechnungshof
+* **Jahressumme je Spender:** 8 000 plus 3 000 Euro ergeben 11 000 Euro, über der Höchstsumme von 9 900 Euro je Spender und Jahr; die zweite Spende überschreitet sie, der Betrag über 9 900 Euro (1 100 Euro) ist unzulässig. Die Rückerstattungsfrist endet am Montag, dem 1. März 2027 (das rechnerische Ende, der 28. Februar, ist ein Sonntag; Art 5 EuFrÜb). Sonst an den Rechnungshof
   (`spende_ueber_spendergrenze`, `rueckerstattung_frist`). Nach dem Modell darf die Partei also die ersten 8 000 Euro und 1 900 Euro der zweiten behalten (Lesart: Abs 7 spricht von „unzulässigen Spenden“; siehe „Nicht modelliert“).
 * **Bar und anonym:** Die Barspende von 700 Euro liegt über der Schwelle von 580 Euro und darf nicht angenommen werden (Z 7); die anonyme Spende von 200 Euro liegt über 180 Euro und ebenso nicht (Z 8), die von 150 Euro darf angenommen werden
   (`bar_und_anonym`).
@@ -64,12 +64,11 @@ theorem spende_ueber_spendergrenze :
     1100000 - betraege2026.spenderJahr = 110000 := by
   decide
 
-/-- Die am 30. Oktober 2026 erhaltene Spende: rechnerisches Ende der Rückerstattungsfrist ist Sonntag, der 28. Februar 2027 (Monatsfrist, Lesart). Am 28. Februar ist die Rückerstattung
-    rechtzeitig, am 1. März `offen` (ob das Fristende auf den Werktag rückt), am 2. März verspätet. -/
+/-- Die am 30. Oktober 2026 erhaltene Spende: rechnerisches Ende der Rückerstattungsfrist ist Sonntag, der 28. Februar 2027 (Monatsfrist, Lesart); nach Art 5 EuFrÜb endet die Frist am
+    Montag, 1. März. Am 1. März ist die Rückerstattung rechtzeitig, am 2. März verspätet. -/
 theorem rueckerstattung_frist : Spenden.rueckerstattungBis ⟨2026, 10, 30⟩ = ⟨2027, 2, 28⟩ ∧
-    Spenden.spendenRueckgabeRechtzeitig ⟨2026, 10, 30⟩ ⟨2027, 2, 28⟩ = .ja ∧
-    Spenden.spendenRueckgabeRechtzeitig ⟨2026, 10, 30⟩ ⟨2027, 3, 1⟩ = .offen ∧
-    Spenden.spendenRueckgabeRechtzeitig ⟨2026, 10, 30⟩ ⟨2027, 3, 2⟩ = .nein := by
+    Spenden.spendenRueckgabeRechtzeitig ⟨2026, 10, 30⟩ ⟨2027, 3, 1⟩ = some .ja ∧
+    Spenden.spendenRueckgabeRechtzeitig ⟨2026, 10, 30⟩ ⟨2027, 3, 2⟩ = some .nein := by
   decide +kernel
 
 /-- Teil 2: Barspende 700 Euro verboten (Z 7), anonyme Spende 200 Euro verboten (Z 8), anonyme Spende 150 Euro erlaubt. -/

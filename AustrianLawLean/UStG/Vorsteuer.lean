@@ -229,6 +229,8 @@ inductive Ergebnis where
       Gemeinschaftsgebiet, innergemeinschaftliche Lieferung, neues Fahrzeug, Dreiecksgeschäft): Ein Abzug nach
       anderen Vorschriften (Erwerbsteuer, Art 25 Anhang) wird hier nicht geprüft. -/
   | nichtModelliert
+  /-- Die Angaben zum Umsatz schließen einander aus (`Rechnung.Umstaende.widerspruechlich`). -/
+  | eingabeWiderspruechlich
   deriving DecidableEq, Repr
 
 /-- Abs 1 Z 1 lit a Satz 2 bis 4: Die Zahlung ist Voraussetzung, wenn keine Überrechnung stattfindet,
@@ -241,7 +243,8 @@ def zahlungNoetig (b : Bezug) : Bool :=
     Prüfung: Inland, tatsächliche Steuerschuld, Ausmaß (Abs 2 Z 1), Ausschlüsse der Z 2, Rechnung
     und Zahlung. Bei Reverse Charge (Abs 1 Z 3) ist keine Rechnung und keine Zahlung nötig. -/
 def abzug (b : Bezug) : Ergebnis :=
-  if !b.imInland then .nichtAbziehbar .nichtImInland
+  if b.umstaende.widerspruechlich then .eingabeWiderspruechlich
+  else if !b.imInland then .nichtAbziehbar .nichtImInland
   else if !b.steuerTatsaechlichGeschuldet then .nichtAbziehbar .nurAufGrundRechnung
   else if b.unternehmerAnteil < 10 then .nichtAbziehbar .nichtFuerUnternehmen
   else if b.ausgabenNichtAbzugsfaehig then .nichtAbziehbar .keineAbzugsfaehigenAusgaben
@@ -261,6 +264,12 @@ theorem abzug_braucht_rechnung (b : Bezug) (x : Nat) (h : abzug b = .abziehbar x
   repeat' (split at h)
   all_goals simp_all
 
+/-- Steuerschuld des Empfängers und innergemeinschaftliche Lieferung zugleich: kein Ergebnis, auch kein Abzug. -/
+theorem widerspruch_ohne_ergebnis :
+    abzug { rechnung := { gesamtbetrag := 100000 },
+            umstaende := { sonderfall := .innergemeinschaftlicheLieferung, reverseCharge := true },
+            steuer := 20000 } = .eingabeWiderspruechlich := by decide
+
 /-- Aus einer Rechnung, auf der nach dem Modell kein Steuerbetrag stehen muss, ergibt sich nie ein Abzug. -/
 example :
     let r : Rechnung.Rechnung :=
@@ -268,7 +277,7 @@ example :
         hinweisSteuerschuldnerschaft := true }
     abzug { rechnung := r, umstaende := { sonderfall := .innergemeinschaftlicheLieferung }, steuer := 20000 } =
       .nichtModelliert ∧
-    abzug { rechnung := r, umstaende := { reverseChargeEu := true }, steuer := 20000 } = .nichtModelliert := by decide
+    abzug { rechnung := r, umstaende := { sonderfall := .keiner, reverseChargeEu := true }, steuer := 20000 } = .nichtModelliert := by decide
 
 /-- Der abziehbare Betrag ist nie höher als die ausgewiesene Steuer. -/
 theorem abzug_hoechstens_steuer (b : Bezug) (x : Nat) (h : abzug b = .abziehbar x) : x ≤ b.steuer := by
@@ -307,7 +316,7 @@ theorem kein_abzug_ohne_leistungsdatum (b : Bezug) (hd : b.rechnung.leistungsdat
 theorem pkw_kein_abzug (b : Bezug) (hf : b.fahrzeug = .pkw) (x : Nat) : abzug b ≠ .abziehbar x := by
   unfold abzug
   intro h
-  by_cases h1 : b.imInland = true <;> by_cases h2 : b.steuerTatsaechlichGeschuldet = true <;>
+  by_cases h0 : b.umstaende.widerspruechlich = true <;> by_cases h1 : b.imInland = true <;> by_cases h2 : b.steuerTatsaechlichGeschuldet = true <;>
     by_cases h3 : b.unternehmerAnteil < 10 <;> by_cases h4 : b.ausgabenNichtAbzugsfaehig = true <;>
     simp_all
 
@@ -316,15 +325,15 @@ theorem unter_zehn_prozent (b : Bezug) (h : b.unternehmerAnteil < 10) (x : Nat) 
     abzug b ≠ .abziehbar x := by
   unfold abzug
   intro h'
-  by_cases h1 : b.imInland = true <;> by_cases h2 : b.steuerTatsaechlichGeschuldet = true <;>
+  by_cases h0 : b.umstaende.widerspruechlich = true <;> by_cases h1 : b.imInland = true <;> by_cases h2 : b.steuerTatsaechlichGeschuldet = true <;>
     simp_all
 
 /-- Der Reverse Charge ist neutral: Schuldet der Empfänger die Steuer `s` und ist er voll
     abzugsberechtigt (100 % unternehmerisch, kein Pkw), zieht er `s` als Vorsteuer ab. -/
 theorem reverse_charge_neutral (s : Nat) :
-    abzug { rechnung := { gesamtbetrag := 0 }, umstaende := { reverseCharge := true }, steuer := s } =
+    abzug { rechnung := { gesamtbetrag := 0 }, umstaende := { sonderfall := .keiner, reverseCharge := true }, steuer := s } =
       .abziehbar s := by
-  simp [abzug, Rechnung.schuldetInland]
+  simp [abzug, Rechnung.schuldetInland, Rechnung.Umstaende.widerspruechlich]
 
 /-! ## Raten nach ausgeführter Leistung (UStR 2000 Rz 1819)
 
@@ -425,6 +434,7 @@ theorem ratenabzug_hoechstens_voll (rundung : Steuersatz.Rundung) (b : Bezug) (p
         exact ratenAnteil_hoechstens rundung v (p' + 1) _ (by omega) hg
       | nichtAbziehbar g => simp [hv] at hr
       | nichtModelliert => simp [hv] at hr
+      | eingabeWiderspruechlich => simp [hv] at hr
 
 /-! ## Beispiele: jeder Ausgang -/
 
@@ -434,6 +444,7 @@ def musterRechnung : Rechnung where
   uidLeistender := true
 
 def musterUmstaende : Umstaende where
+  sonderfall := .keiner
   anUnternehmer := true
   vorsteuerabzugsrecht := true
 

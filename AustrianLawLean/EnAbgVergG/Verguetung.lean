@@ -372,11 +372,13 @@ theorem dienstleister_ab_2011_ohne_anspruch (z : Zeitpunkt) (h : 2011 * 12 + 2 �
   have : decide (2011 * 12 + 2 ≤ z.jahr * 12 + z.monat) = true := by simp; omega
   simp [this]
 
-/-- Die Frist von fünf Jahren ist länger als die Frist des ElAbgG und ErdgasAbgG (ein Jahr nach der Verwendung): Was dort rechtzeitig
-    ist, ist hier rechtzeitig. (Definitionssatz, ausgewiesen: wertet die Definition aus, die Aussage steckt im Wortlaut und in der Definition.) -/
-theorem frist_laenger_als_gemeinsam (jahr antragsjahr : Nat) :
-    Energieabgaben.Gemeinsam.antragRechtzeitig jahr antragsjahr = true → antragRechtzeitig jahr antragsjahr = true := by
-  unfold Energieabgaben.Gemeinsam.antragRechtzeitig antragRechtzeitig
+/-- Die Frist von fünf Jahren ist länger als die Frist des ElAbgG und ErdgasAbgG: Diese endet mit dem Ablauf des Folgejahrs,
+    an einem freien Tag spätestens Anfang des zweiten Folgejahrs (`Energieabgaben.Gemeinsam.antragEnde`, nach Tagen gerechnet).
+    Hier ist jedes Antragsjahr bis zum zweiten Folgejahr rechtzeitig. (Definitionssatz, ausgewiesen: wertet die Definition aus,
+    die Aussage steckt im Wortlaut und in der Definition.) -/
+theorem frist_laenger_als_gemeinsam (jahr antragsjahr : Nat) (h : antragsjahr ≤ jahr + 2) :
+    antragRechtzeitig jahr antragsjahr = true := by
+  unfold antragRechtzeitig
   simp
   omega
 

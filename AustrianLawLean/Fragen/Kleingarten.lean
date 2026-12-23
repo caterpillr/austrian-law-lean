@@ -50,19 +50,18 @@ theorem frage_pool :
 
 open WKlG.Verfahren in
 /-- **Frage:** Ich habe die vollständigen Unterlagen für mein Kleingartenhaus am 15. März 2027 vorgelegt und am 1. April 2027 mit dem Bau begonnen. Niemand hat Einwendungen erhoben, die Behörde hat nicht untersagt. Gilt das Haus am 1. Juli 2027 schon als bewilligt?
-    **Antwort:** Nein, erst ab 2. Juli 2027. Die Nachbarn können bis drei Monate nach dem Baubeginn Einwendungen erheben, also bis 1. Juli 2027 (§ 8 Abs 8); erst danach gilt der Bau als bewilligt (§ 8 Abs 10). Annahmen: bewilligter Kleingarten, Zustimmung des Grundeigentümers liegt vor, Fristende ohne Verschiebung (Lesart). -/
+    **Antwort:** Nein, erst ab 2. Juli 2027. Die Nachbarn können bis drei Monate nach dem Baubeginn Einwendungen erheben, also bis 1. Juli 2027 (§ 8 Abs 8); erst danach gilt der Bau als bewilligt (§ 8 Abs 10). Annahmen: bewilligter Kleingarten, Zustimmung des Grundeigentümers liegt vor; der 1. Juli 2027 ist ein Werktag, das Fristende rückt nicht. -/
 theorem frage_bewilligt_ab :
     ausgang mustereinreichung ⟨2027, 7, 1⟩ = .schwebend ∧
-    ausgang mustereinreichung ⟨2027, 7, 2⟩ = .giltAlsBewilligt := by decide
+    ausgang mustereinreichung ⟨2027, 7, 2⟩ = .giltAlsBewilligt := by decide +kernel
 
 open WKlG.Verfahren in
 /-- **Frage:** Ich habe die vollständigen Unterlagen am 19. März 2027 vorgelegt. Kann mir die Behörde den Untersagungsbescheid noch am Montag, dem 21. Juni 2027, zustellen?
-    **Antwort:** Offen. Die drei Monate des § 8 Abs 6 enden kalendarisch am Samstag, dem 19. Juni 2027. Ob § 33 Abs 2 AVG diese Frist auf Montag, den 21. Juni, verlängert, ist nicht entschieden (Issue #1059); am
-    19. Juni ist die Zustellung nach beiden Lesarten rechtzeitig, am 22. Juni nach keiner. -/
+    **Antwort:** Ja. Die drei Monate des § 8 Abs 6 enden kalendarisch am Samstag, dem 19. Juni 2027, und rücken auf den nächsten Werktag (§ 33 Abs 2 AVG; VwGH 28. 3. 2019, Ra 2018/14/0286: auch für Fristen der
+    Behörde; Art 5 EuFrÜb gibt hier dasselbe). Am 22. Juni ist die Zustellung verspätet. -/
 theorem frage_untersagung_samstag :
-    untersagungRechtzeitigW ⟨2027, 3, 19⟩ ⟨2027, 6, 19⟩ = .ja ∧
-    untersagungRechtzeitigW ⟨2027, 3, 19⟩ ⟨2027, 6, 21⟩ = .offen ∧
-    untersagungRechtzeitigW ⟨2027, 3, 19⟩ ⟨2027, 6, 22⟩ = .nein := by
+    untersagungRechtzeitigW ⟨2027, 3, 19⟩ ⟨2027, 6, 21⟩ = some .ja ∧
+    untersagungRechtzeitigW ⟨2027, 3, 19⟩ ⟨2027, 6, 22⟩ = some .nein := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Kleingarten
