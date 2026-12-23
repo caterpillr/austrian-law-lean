@@ -67,8 +67,12 @@ Keine. Fünf Fragen sind neu.
 ## Prüfungen
 
 * **Build:** `lake build --wfail` aller Module, die ein FinStrG-Modul importieren: ohne Fehler und Warnung.
-* **Mutation:** 202 Mutanten, 191 gültig, 188 getötet (Geltung 70 von 71, Anwendungsbereich 55 von 56, Schuld 31 von 31, Versuch 32 von 33). Die drei überlebenden vertauschen nur die beiden Seiten von `Wertung.und` und ändern nichts. Ohne brechenden Mutanten bleiben drei Sätze: `unentschuldbarer_irrtum_kein_vorsatz`, `form_unerheblich`, `jeder_nach_seiner_schuld`. Danach wurden nur noch zwei Kopftexte geändert (Fundstellen in Geltung und Tatbestand).
+* **Mutation nach dem Review:** Schuld 72 von 72 gültigen Mutanten getötet, Versuch 67 von 68; der überlebende klammert nur `Wertung.und` um. Von Geltung und Anwendungsbereich lief nur die jeweils geänderte Definition: `fortgeltung` 13 von 13, `auslieferungErlaubt` 2 von 2. Der volle Lauf davor ergab dort 70 von 71 und 55 von 56; auch diese beiden vertauschen nur die Seiten von `Wertung.und`. Ohne brechenden Mutanten bleiben `form_unerheblich` und `jeder_nach_seiner_schuld`: Ihre Definition `ergebnisBeteiligter` hat keinen gültigen Mutanten.
 * **Skripte:** `check_sources.sh --ohne-tests` und alle Python-Tests in `verify/` ohne Fehler; `zitate.py` für die vier neuen Module und Tatbestand ohne Fehlzitat. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`; diese Datei ändert der Zweig nicht.
 * **Tabelle oben:** Alle Zitate wurden maschinell gegen die RIS-Texte abgeglichen.
 * **Doppelte Satznamen:** keine.
 * **Nicht gelaufen:** das Gate, der volle Build und die Linkprüfung.
+
+## Review
+
+Alle 15 Befunde und der Nebenpunkt des Reviews zu PR #1294 sind behoben, keiner ist abgelehnt.
