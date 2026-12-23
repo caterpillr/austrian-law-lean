@@ -1777,6 +1777,7 @@ import AustrianLawLean.Fragen.Teilzeitnutzung
 import AustrianLawLean.Fragen.Telekom
 import AustrianLawLean.Fragen.Testament
 import AustrianLawLean.Fragen.Teuerungszuschuesse
+import AustrianLawLean.Fragen.Tierrecht
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
@@ -3244,6 +3245,8 @@ import AustrianLawLean.TSchischG.Betrieb
 import AustrianLawLean.TSchischG.Bewilligung
 import AustrianLawLean.TSchischG.Lehrkraefte
 import AustrianLawLean.TSchischG.Vorbehalt
+import AustrianLawLean.TTG.Transport
+import AustrianLawLean.TVG.Genehmigung
 import AustrianLawLean.UbG.Aufnahme
 import AustrianLawLean.UbG.Beschraenkung
 import AustrianLawLean.UbG.Entlassung
