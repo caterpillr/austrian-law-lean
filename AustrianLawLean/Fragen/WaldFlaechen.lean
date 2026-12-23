@@ -16,7 +16,7 @@ theorem frage_kahlschlag_bleibt_wald :
     istWald (waldeigenschaft false 8000 0 40 none) (nachAbs2 true true .ja) .nein = .ja := (kahlflaeche_bleibt_wald 8000 0 40).2.1
 
 /-- **Frage:** Ein 4 Meter breiter Rückeweg in meinem Wald ist dauernd unbestockt. Gilt er als Wald? **Antwort:** Ja, insoweit er in unmittelbarem räumlichem und forstbetrieblichem Zusammenhang mit dem Wald steht, unmittelbar dessen
-    Bewirtschaftung dient (§ 1a Abs 3 ForstG) und dafür für den ordnungsgemäßen forstlichen Betrieb erforderlich ist (VwGH 93/10/0227 und 96/10/0071, zur gleichlautenden früheren Bestimmung); alle drei sind hier angenommen. Was darüber hinaus anders genutzt wird,
+    Bewirtschaftung dient (§ 1a Abs 3 ForstG) und für den ordnungsgemäßen forstlichen Betrieb erforderlich ist (VwGH 93/10/0227 und 96/10/0071, zur gleichlautenden früheren Bestimmung); alle drei sind hier angenommen. Was darüber hinaus anders genutzt wird,
     ist nicht erfasst. Das Mindestmaß von 10 m Breite (Abs 1) ist dafür nicht verlangt. Angenommen ist auch, dass keine Ausnahme nach Abs 4 oder 5 vorliegt. Gilt für die seit 1. Juni 2002 geltende Fassung. -/
 theorem frage_rueckeweg :
     istWald (waldeigenschaft false 400 0 4 none) .nein (nachAbs3 true .ja .ja .ja) = .ja := nebenflaeche_ohne_mindestmass 400 0 4
