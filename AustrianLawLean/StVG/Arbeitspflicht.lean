@@ -6,7 +6,7 @@ import AustrianLawLean.StVG.Arbeitsverguetung
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. Strafvollzugsgesetz (StVG), Gesetzesnummer `10002135`: § 44 (`NOR12028203`), § 45 (`NOR12028204`), § 46 (`NOR12037097`), § 47 (`NOR12028206`), § 48 (`NOR40007683`), § 49 (`NOR12037099`), § 50 (`NOR12028209`).
 Als frühere Fassungen gelesen (historisch): § 48 `NOR12037098`.
-**Ab wann:** §§ 44, 45, 47 und 50 im heutigen Wortlaut seit 1970, §§ 46 und 49 seit 1. Jänner 1994, § 48 Abs 3 seit 1. Juni 2000. Die Vergütung für Lehrgänge rechnet mit den Beträgen seit 1. Juli 2026.
+**Ab wann:** §§ 44, 45, 47 und 50 im heutigen Wortlaut seit 1970 (ihre Funktionen haben keinen Stichtag), §§ 46 und 49 und § 48 Abs 1 und 2 seit 1. Jänner 1994 (Stichtag der Funktionen, davor keine Antwort), § 48 Abs 3 seit 1. Juni 2000. Die Vergütung für Lehrgänge rechnet mit den Beträgen seit 1. Juli 2026.
 
 Zitate:
 * **§ 44 StVG:**
@@ -71,7 +71,7 @@ Abgefragt am 23. Dezember 2026 unter der Norm: Justiz (erste 30 Rechtssätze je 
 * **Lebensgefahr oder schwere Gesundheitsgefahr beendet die Pflicht zur Arbeit (`stvgArbeitspflichtGrenzen`).**
 * **Sonn- und Feiertagsarbeit nur aus drei Gründen (`stvgArbeitszeitGrenzen`).**
 
-**Annahmen:** Die Höchstarbeitszeit ist Eingabe (Verweis auf die allgemeinen Vorschriften). Bei § 48 Abs 3 ist der Bezugsbetrag Eingabe und das Ergebnis nur bei eindeutiger Rundung angegeben (wie `StVG.Arbeitsverguetung`, § 54 Abs 3, mit dem Bezugsbetrag als Parameter).
+**Annahmen:** Die Höchstarbeitszeit ist Eingabe (Verweis auf die allgemeinen Vorschriften). Bei § 48 Abs 3 ist der Bezugsbetrag Eingabe und das Ergebnis auf den Cent abgerundet, wie bei § 54 Abs 3 in `StVG.Arbeitsverguetung` (Lesart: das Gesetz regelt die Rundung nicht).
 
 ## Nicht modelliert
 
@@ -90,6 +90,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StVG.PflichtenGefangener (Folge seit)
 open AustrianLawLean.StVG.Arbeitsverguetung (verguetungCent)
 
+/-- Ältester gelesener Stand der §§ 46, 49 und 48 Abs 1 und 2 (1. Jänner 1994). -/
+def standP46 : Datum := ⟨1994, 1, 1⟩
 /-- Ältester gelesener Stand des § 48 Abs 3 und der Vergütungsbeträge. -/
 def standP48Abs3 : Datum := ⟨2000, 6, 1⟩
 def standLehrgang : Datum := ⟨2026, 7, 1⟩
@@ -139,8 +141,9 @@ def artNachP45Abs2Satz2 : Arbeitsart → Bool
 @nicht-modelliert p46/abs2/satz2: Stellungnahmepflicht vor der Errichtung; der Wortlaut nennt noch das ‚Landesarbeitsamt‘
 @nicht-modelliert p46/abs3: Ermächtigung zu Verträgen über Gefangenenarbeit
 @nicht-modelliert p46/abs4: Bemessungsmaßstab für Preise an Justizbedienstete -/
-def betriebEinzurichten (dientVertriebOderGewerblicherArbeit : Bool) (volkswirtschaftlichGerechtfertigt : Wertung) : Folge :=
-  if dientVertriebOderGewerblicherArbeit then Folge.nurWenn volkswirtschaftlichGerechtfertigt else .nichtGeregelt
+def betriebEinzurichten (tag : Datum) (dientVertriebOderGewerblicherArbeit : Bool) (volkswirtschaftlichGerechtfertigt : Wertung) : Option Folge :=
+  if !seit standP46 tag then none
+  else some <| if dientVertriebOderGewerblicherArbeit then Folge.nurWenn volkswirtschaftlichGerechtfertigt else .nichtGeregelt
 
 /-! ## § 47: Zuweisung -/
 
@@ -149,10 +152,13 @@ def betriebEinzurichten (dientVertriebOderGewerblicherArbeit : Bool) (volkswirts
 @nicht-modelliert p47/abs1/satz1: angemessene Rücksicht auf Person und Umstände, Abwägung ohne Schwelle -/
 def artDerBeschaeftigungAendern (zurFuehrungGeboten : Wertung) : Folge := Folge.nurWenn zurFuehrungGeboten
 
-/-- § 47 Abs 2: Zu Hausarbeiten sind Strafgefangene heranzuziehen, die sich gut führen und von denen kein Mißbrauch dieser Stellung zu befürchten ist.
+/-- § 47 Abs 2: Zu Hausarbeiten sind Strafgefangene heranzuziehen, die sich gut führen und von denen kein Mißbrauch dieser Stellung zu befürchten ist. Der Satz enthält kein ‚nur‘: Wo die Merkmale fehlen, sagt er nichts (auch § 44 und § 47 Abs 1 enthalten keine Auffangregel dafür). Ob eine bestimmte Hausarbeit zugewiesen werden darf, hängt außerdem von § 44 Abs 2 und § 47 Abs 3 ab.
 @key p47/abs2 -/
 def hausarbeit (fuehrtSichGut missbrauchZuBefuerchten : Wertung) : Folge :=
-  Folge.nurWenn (Wertung.und fuehrtSichGut (Wertung.nicht missbrauchZuBefuerchten))
+  match Wertung.und fuehrtSichGut (Wertung.nicht missbrauchZuBefuerchten) with
+  | .ja => .besteht
+  | .nein => .nichtGeregelt
+  | .offen => .offen
 
 /-- § 47 Abs 3: Arbeiten mit Einblick in persönliche Verhältnisse anderer oder in Personal-, Gerichts- oder Verwaltungsakten dürfen nicht übertragen werden.
 @key p47/abs3 -/
@@ -169,28 +175,36 @@ def aussenarbeitHeranziehen (missbrauchZuBefuerchten : Wertung) : Folge := Folge
 @key p48/abs1/satz1
 @nicht-modelliert p48/abs1/satz2: Gestaltung der Zeugnisse, Pflicht ohne Voraussetzung
 @nicht-modelliert p48/abs2/satz1: Ermächtigung, Lehrgänge während der Arbeitszeit abzuhalten -/
-def berufsausbildungPflicht (keinBerufErlernt erlerntNichtBeschaeftigbar innerhalbDerStrafzeitMoeglich : Wertung) : Folge :=
-  Folge.wenn (Wertung.und (Wertung.oder keinBerufErlernt erlerntNichtBeschaeftigbar) innerhalbDerStrafzeitMoeglich)
+def berufsausbildungPflicht (tag : Datum) (keinBerufErlernt erlerntNichtBeschaeftigbar innerhalbDerStrafzeitMoeglich : Wertung) : Option Folge :=
+  if !seit standP46 tag then none
+  else some (Folge.wenn (Wertung.und (Wertung.oder keinBerufErlernt erlerntNichtBeschaeftigbar) innerhalbDerStrafzeitMoeglich))
 
 /-- § 48 Abs 2 Satz 2: Teilnahme an Lehrgängen außerhalb der Anstalt nur ohne Mißbrauchsbefürchtung.
 @key p48/abs2/satz2 -/
-def lehrgangAusserhalbGestatten (missbrauchZuBefuerchten : Wertung) : Folge := Folge.nurWenn (Wertung.nicht missbrauchZuBefuerchten)
+def lehrgangAusserhalbGestatten (tag : Datum) (missbrauchZuBefuerchten : Wertung) : Option Folge :=
+  if !seit standP46 tag then none
+  else some (Folge.nurWenn (Wertung.nicht missbrauchZuBefuerchten))
 
-/-- § 48 Abs 2 Satz 3: Vergütung in Cent für die Zeit eines Lehrganges: die mittlere (dritte) Stufe des § 52 (`StVG.Arbeitsverguetung`); nur für von der Anstalt durchgeführte Lehrgänge (VwGH 90/18/0171), ab 1. Juli 2026.
+/-- Ergebnis für die Zeit eines Lehrgangs. -/
+inductive Lehrgangsverguetung where
+  /-- Kein Lehrgang der Anstalt: dieser Satz gibt keine Vergütung (VwGH 90/18/0171; Fernlehrgänge sind Freizeit). -/
+  | nichtNachDiesemSatz
+  /-- Vergütung in Cent. -/
+  | betragCent (cent : Nat)
+  deriving DecidableEq, Repr
+
+/-- § 48 Abs 2 Satz 3: Vergütung für die Zeit eines Lehrganges: die mittlere (dritte) Stufe des § 52 (`StVG.Arbeitsverguetung`); nur für von der Anstalt durchgeführte Lehrgänge (VwGH 90/18/0171). `none`: Tag vor dem 1. Juli 2026, die Beträge sind dafür nicht gelesen.
 @key p48/abs2/satz3 -/
-def lehrgangVerguetungCent (tag : Datum) (vonDerAnstaltDurchgefuehrt : Bool) (minuten : Nat) : Option Nat :=
-  if !seit standLehrgang tag || !vonDerAnstaltDurchgefuehrt then none
-  else some (verguetungCent .handwerksgemaess minuten)
+def lehrgangVerguetungCent (tag : Datum) (vonDerAnstaltDurchgefuehrt : Bool) (minuten : Nat) : Option Lehrgangsverguetung :=
+  if !seit standLehrgang tag then none
+  else if !vonDerAnstaltDurchgefuehrt then some .nichtNachDiesemSatz
+  else some (.betragCent (verguetungCent .handwerksgemaess minuten))
 
-/-- § 48 Abs 3: Monatliches Hausgeld in Cent bei arbeitstherapeutischer Beschäftigung: acht vH der ‚niedrigsten Arbeitsvergütung‘ (Bezugsbetrag als Eingabe, da Stunden oder Monat offen). Rundung: Ergebnis nur,
-wenn Ab- und Aufrunden übereinstimmen.
+/-- § 48 Abs 3: Monatliches Hausgeld in Cent bei arbeitstherapeutischer Beschäftigung: acht vH der ‚niedrigsten Arbeitsvergütung‘ (Bezugsbetrag als Eingabe, da Stunden oder Monat offen), auf den Cent abgerundet wie beim § 54 Abs 3 in `StVG.Arbeitsverguetung`.
 @key p48/abs3 -/
 def arbeitstherapieHausgeldCent (tag : Datum) (niedrigsteArbeitsverguetungCent : Nat) : Option Nat :=
   if !seit standP48Abs3 tag then none
-  else
-    let ab := niedrigsteArbeitsverguetungCent * 8 / 100
-    let auf := (niedrigsteArbeitsverguetungCent * 8 + 99) / 100
-    if ab = auf then some ab else none
+  else some (niedrigsteArbeitsverguetungCent * 8 / 100)
 
 /-! ## § 49: Arbeitseinrichtungen -/
 
@@ -198,10 +212,11 @@ def arbeitstherapieHausgeldCent (tag : Datum) (niedrigsteArbeitsverguetungCent :
 @key p49/abs2
 @nicht-modelliert p49/abs1: Auftrag zur zeitgemäßen Einrichtung der Betriebe
 @nicht-modelliert p49/abs3: sinngemäßer Verweis auf das Arbeitnehmerschutzrecht (RS0049813) -/
-def arbeitImSchlafraum (imSchlafraum staerkereStaubentwicklung : Bool) (gesundheitsgefaehrdungZuBesorgen : Wertung) : Folge :=
-  if !imSchlafraum then .nichtGeregelt
-  else if staerkereStaubentwicklung then .ausgeschlossen
-  else Folge.nurWenn (Wertung.nicht gesundheitsgefaehrdungZuBesorgen)
+def arbeitImSchlafraum (tag : Datum) (imSchlafraum staerkereStaubentwicklung : Bool) (gesundheitsgefaehrdungZuBesorgen : Wertung) : Option Folge :=
+  if !seit standP46 tag then none
+  else some <| if !imSchlafraum then .nichtGeregelt
+    else if staerkereStaubentwicklung then .ausgeschlossen
+    else Folge.nurWenn (Wertung.nicht gesundheitsgefaehrdungZuBesorgen)
 
 /-! ## § 50: Arbeitszeit -/
 
@@ -240,25 +255,27 @@ theorem stvgArbeitspflichtGrenzen :
       ∧ [Arbeitsart.anstaltsbetrieb, .oeffentlicheVerwaltung, .gemeinnuetzig, .erzeugungZumVertrieb, .gewerblicheWirtschaft, .privaterAuftraggeber, .andere].map artNachP45Abs2Satz2
         = [false, true, true, true, true, true, false] := by decide
 
-/-- §§ 46, 47, 49: Nur-Bedingungen und Verbote. -/
+/-- §§ 46, 47, 49: Nur-Bedingungen und Verbote; Hausarbeit ohne Umkehrschluss. -/
 theorem stvgArbeitszuweisungGrenzen :
-    betriebEinzurichten true .nein = .ausgeschlossen ∧ betriebEinzurichten true .ja = .nichtAusgeschlossen ∧ betriebEinzurichten false .ja = .nichtGeregelt
+    betriebEinzurichten ⟨2026, 11, 1⟩ true .nein = some .ausgeschlossen ∧ betriebEinzurichten ⟨2026, 11, 1⟩ true .ja = some .nichtAusgeschlossen
+      ∧ betriebEinzurichten ⟨2026, 11, 1⟩ false .ja = some .nichtGeregelt
       ∧ artDerBeschaeftigungAendern .nein = .ausgeschlossen ∧ artDerBeschaeftigungAendern .ja = .nichtAusgeschlossen
-      ∧ hausarbeit .ja .nein = .nichtAusgeschlossen ∧ hausarbeit .ja .ja = .ausgeschlossen ∧ hausarbeit .nein .nein = .ausgeschlossen
+      ∧ hausarbeit .ja .nein = .besteht ∧ hausarbeit .ja .ja = .nichtGeregelt ∧ hausarbeit .nein .nein = .nichtGeregelt
+      ∧ hausarbeit .offen .nein = .offen
       ∧ vertraulicheArbeitUebertragbar true false = .ausgeschlossen ∧ vertraulicheArbeitUebertragbar false true = .ausgeschlossen
       ∧ vertraulicheArbeitUebertragbar false false = .nichtGeregelt
-      ∧ aussenarbeitHeranziehen .ja = .ausgeschlossen ∧ lehrgangAusserhalbGestatten .nein = .nichtAusgeschlossen
-      ∧ arbeitImSchlafraum true true .nein = .ausgeschlossen ∧ arbeitImSchlafraum true false .nein = .nichtAusgeschlossen
-      ∧ arbeitImSchlafraum true false .ja = .ausgeschlossen ∧ arbeitImSchlafraum false true .nein = .nichtGeregelt := by decide
+      ∧ aussenarbeitHeranziehen .ja = .ausgeschlossen ∧ lehrgangAusserhalbGestatten ⟨2026, 11, 1⟩ .nein = some .nichtAusgeschlossen
+      ∧ arbeitImSchlafraum ⟨2026, 11, 1⟩ true true .nein = some .ausgeschlossen ∧ arbeitImSchlafraum ⟨2026, 11, 1⟩ true false .nein = some .nichtAusgeschlossen
+      ∧ arbeitImSchlafraum ⟨2026, 11, 1⟩ true false .ja = some .ausgeschlossen ∧ arbeitImSchlafraum ⟨2026, 11, 1⟩ false true .nein = some .nichtGeregelt := by decide
 
-/-- § 48: Vergütung nach der dritten Stufe; acht vH nur bei eindeutiger Rundung. -/
+/-- § 48: Vergütung nach der dritten Stufe, nur für Lehrgänge der Anstalt; acht vH abgerundet. -/
 theorem stvgLehrgangUndTherapie :
-    lehrgangVerguetungCent ⟨2026, 11, 1⟩ true 600 = some 9740 ∧ lehrgangVerguetungCent ⟨2026, 6, 30⟩ true 600 = none
-      ∧ lehrgangVerguetungCent ⟨2026, 11, 1⟩ false 600 = none ∧ arbeitstherapieHausgeldCent ⟨2026, 11, 1⟩ 10000 = some 800
-      ∧ arbeitstherapieHausgeldCent ⟨2026, 11, 1⟩ 779 = none ∧ arbeitstherapieHausgeldCent ⟨2000, 5, 31⟩ 10000 = none
+    lehrgangVerguetungCent ⟨2026, 11, 1⟩ true 600 = some (.betragCent 9740) ∧ lehrgangVerguetungCent ⟨2026, 6, 30⟩ true 600 = none
+      ∧ lehrgangVerguetungCent ⟨2026, 11, 1⟩ false 600 = some .nichtNachDiesemSatz ∧ arbeitstherapieHausgeldCent ⟨2026, 11, 1⟩ 10000 = some 800
+      ∧ arbeitstherapieHausgeldCent ⟨2026, 11, 1⟩ 779 = some 62 ∧ arbeitstherapieHausgeldCent ⟨2000, 5, 31⟩ 10000 = none
       ∧ arbeitstherapieHausgeldCent ⟨2000, 6, 1⟩ 10000 = some 800
-      ∧ berufsausbildungPflicht .ja .nein .ja = .besteht ∧ berufsausbildungPflicht .nein .ja .ja = .besteht
-      ∧ berufsausbildungPflicht .nein .nein .ja = .ausgeschlossen ∧ berufsausbildungPflicht .ja .ja .nein = .ausgeschlossen := by decide
+      ∧ berufsausbildungPflicht ⟨2026, 11, 1⟩ .ja .nein .ja = some .besteht ∧ berufsausbildungPflicht ⟨2026, 11, 1⟩ .nein .ja .ja = some .besteht
+      ∧ berufsausbildungPflicht ⟨2026, 11, 1⟩ .nein .nein .ja = some .ausgeschlossen ∧ berufsausbildungPflicht ⟨2026, 11, 1⟩ .ja .ja .nein = some .ausgeschlossen := by decide
 
 /-- § 50: Höchstarbeitszeit beidseitig; Ruhezeiten mit den drei Ausnahmen. -/
 theorem stvgArbeitszeitGrenzen :
@@ -269,9 +286,13 @@ theorem stvgArbeitszeitGrenzen :
       ∧ arbeitAnRuhezeit .religioeseRuhezeit .nein .nein .ja = .nichtAusgeschlossen
       ∧ arbeitAnRuhezeit .sonstige .nein .nein .nein = .nichtGeregelt := by decide
 
-/-- Die Lehrgangsvergütung rechnet ab dem 1. Juli 2026. -/
+/-- Stände: die Lehrgangsvergütung ab 1. Juli 2026, §§ 46, 48 Abs 1 und 2 und 49 ab 1. Jänner 1994. -/
 theorem stvgLehrgangStichtag :
-    (lehrgangVerguetungCent ⟨2026, 7, 1⟩ true 60).isSome = true ∧ lehrgangVerguetungCent ⟨2026, 6, 30⟩ true 60 = none := by
+    (lehrgangVerguetungCent ⟨2026, 7, 1⟩ true 60).isSome = true ∧ lehrgangVerguetungCent ⟨2026, 6, 30⟩ true 60 = none
+      ∧ betriebEinzurichten ⟨1994, 1, 1⟩ true .ja = some .nichtAusgeschlossen ∧ betriebEinzurichten ⟨1993, 12, 31⟩ true .ja = none
+      ∧ berufsausbildungPflicht ⟨1994, 1, 1⟩ .ja .nein .ja = some .besteht ∧ berufsausbildungPflicht ⟨1993, 12, 31⟩ .ja .nein .ja = none
+      ∧ lehrgangAusserhalbGestatten ⟨1994, 1, 1⟩ .nein = some .nichtAusgeschlossen ∧ lehrgangAusserhalbGestatten ⟨1993, 12, 31⟩ .nein = none
+      ∧ arbeitImSchlafraum ⟨1994, 1, 1⟩ true true .nein = some .ausgeschlossen ∧ arbeitImSchlafraum ⟨1993, 12, 31⟩ true true .nein = none := by
   decide
 
 end AustrianLawLean.StVG.Arbeitspflicht

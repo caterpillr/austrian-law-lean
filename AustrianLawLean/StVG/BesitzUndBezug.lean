@@ -5,7 +5,7 @@ import AustrianLawLean.StVG.Arbeitsverguetung
 # Strafvollzug: Unterhalt, Verwendung von Geld, Besitz und Bezug von Bedarfsgegenständen (§§ 31, 33, 34 StVG)
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. Strafvollzugsgesetz (StVG), Gesetzesnummer `10002135`: § 31 (`NOR12028190`), § 33 (`NOR12028192`), § 34 (`NOR12037090`), § 32a (`NOR40106126`), § 42 (`NOR40281206`), § 57 (`NOR12028216`), § 60 (`NOR12028219`).
-**Ab wann:** § 33 und § 31 gelten im heutigen Wortlaut seit 1970, § 34 seit 1. Jänner 1994. `darfAusgeben` rechnet ab 18. Juni 2009 (jüngste gelesene Ausnahme), für Körperpflegemittel aus Eigengeld ab 1. November 2026 (§ 42 Abs 3 Satz 4, § 181 Abs 34);
+**Ab wann:** § 33 und § 31 gelten im heutigen Wortlaut seit 1970 (die Funktionen zu § 33 haben keinen Stichtag), § 34 seit 1. Jänner 1994 (davor keine Antwort). `darfAusgeben` rechnet ab 18. Juni 2009 (jüngste gelesene Ausnahme), für Körperpflegemittel aus Eigengeld ab 1. November 2026 (§ 42 Abs 3 Satz 4, § 181 Abs 34);
 der Vorschuss ab 1. Juli 2026 (Beträge des § 52 in der gelesenen Fassung; siehe `StVG.Arbeitsverguetung`).
 
 Zitate:
@@ -42,17 +42,18 @@ Abgefragt am 23. Dezember 2026 unter der Norm: Justiz (erste 30 Rechtssätze je 
 * **§ 33 Abs 1, VwGH 2010/06/0065:** »§ 33 Abs. 1 StVG ist sinngemäß auch auf elektronische Dateien anzuwenden.«
 * **§ 34, VwGH 2010/06/0047:** »Bei einem PC handelt es sich nicht um einen einfachen Gegenstand des täglichen Bedarfes im Sinne des § 34 Abs. 1 StVG.«
 * **§ 34, OGH RS0088323:** Berauschende Mittel in den Händen von Häftlingen bilden eine Gefahr; Entscheidung zum Amtsdelikt, frühere Rechtslage.
+* **§ 31 Abs 2, VfGH B104/76** (`ECLI:AT:VFGH:1976:B104.1976`): Es ist eine »denkmöglich« (`ECLI:AT:VFGH:1976:B104.1976`) Rechtsauffassung, dass Postgebühren (§ 92) auch aus Eigengeld bezahlt werden dürfen, die Rücklage wegen ihrer Zweckbindung aber nicht darunter fällt; entschieden hat der VfGH das nicht.
 
 ## Spannungen
 
 **Wortlautfragen:**
-* § 31 Abs 2 spricht vom Hausgeld; die Ausnahmen nennen ‚Gelder, die ihnen sonst für die Verschaffung von Leistungen im Strafvollzug nicht zur Verfügung stehen‘. Ob dazu auch die Rücklage gehört, wird in den eingeordneten Rechtssätzen nicht beantwortet.
+* § 31 Abs 2 spricht vom Hausgeld; die Ausnahmen nennen ‚Gelder, die ihnen sonst für die Verschaffung von Leistungen im Strafvollzug nicht zur Verfügung stehen‘, § 42 Abs 3 Satz 4 setzt dazu ‚(Eigengeld)‘ und § 34 Abs 2 nennt nur das Eigengeld. Das Modell liest die gleichlautenden Ausnahmen gleich: Die Rücklage gehört nicht dazu. Für Anschaffungen, die das Fortkommen nach der Entlassung fördern, gibt § 54a Abs 3 StVG (`NOR40124610`) einen eigenen Weg, über den der Anstaltsleiter entscheidet; er wird hier nicht gerechnet.
 * § 34 Abs 1 Satz 2: ‚alkoholhältige Körperpflegemittel nur, soweit‘ steht neben dem Verbot berauschender Mittel; alkoholhältige Körperpflegemittel werden nur an der Missbrauchsfrage gemessen.
 
 ## Befunde
 
 * **Geld nie in Gewahrsam (`stvgGewahrsamGrenzen`).**
-* **Eine Antwort, womit bezahlt werden darf (`stvgGeldverwendungGrenzen`):** Hausgeld stets; Eigengeld nur in den gesetzlichen Ausnahmen.
+* **Eine Antwort, womit bezahlt werden darf (`stvgGeldverwendungGrenzen`):** Hausgeld stets; Eigengeld nur in den gesetzlichen Ausnahmen; die Rücklage nach diesen Sätzen nicht.
 * **Vorschuss höchstens 23,36 Euro (`stvgVorschussGrenzen`):** das Doppelte des höchsten Stundensatzes von 11,68 Euro, und nur um das Fehlende.
 
 **Annahmen:** ‚Soweit … nicht selbst über entsprechende Geldmittel verfügt‘ wird als Differenz aus Bedarf und eigenen Mitteln gerechnet; die angemessenen Teilbeträge des Ausgleichs sind nicht berechnet. Die höchste Stufe ist die des § 52 Abs 1 lit e (`StVG.Arbeitsverguetung.stundensatzCent`).
@@ -109,7 +110,7 @@ inductive Geldquelle where
   deriving DecidableEq, Repr
 
 /-- § 31 Abs 2 mit den Ausnahmen: Darf das Geld für den Zweck verwendet werden? Die einzige Antwort des Pakets auf diese Frage. Kostenersatz für Vergünstigungen regelt `StVG.Verguenstigungen`. Vor dem 18. Juni 2009 keine Antwort.
-Bei der Rücklage in den Ausnahmefällen offen (ob ‚Gelder, die sonst nicht zur Verfügung stehen‘ sie meint).
+Die Rücklage darf nach diesen Sätzen nicht verwendet werden (siehe Dateikopf); der Weg über § 54a Abs 3 StVG (Anschaffungen für das Fortkommen, Entscheidung des Anstaltsleiters) ist nicht gerechnet.
 @key p31/abs2
 @key p32a/abs4/satz2
 @key p42/abs3/satz4
@@ -128,7 +129,7 @@ def darfAusgeben (tag : Datum) (entgeltlicherBezugErlaubt : Bool) (z : Zweck) (q
     else some (match q with
       | .hausgeld => .besteht
       | .eigengeld => if ausnahme then .besteht else .ausgeschlossen
-      | .ruecklage => if ausnahme then .offen else .ausgeschlossen)
+      | .ruecklage => .ausgeschlossen)
 
 /-! ## § 33: Besitz -/
 
@@ -172,9 +173,10 @@ def bezugsrecht (tag : Datum) (w : Ware) (zugelassen aufEigeneKosten durchVermit
 
 /-- § 34 Abs 1 Satz 2: Darf die Ware zugelassen werden? Berauschende Mittel nicht (vgl RS0088323); alkoholhältige Körperpflegemittel nur, soweit kein Mißbrauch zu besorgen ist.
 @key p34/abs1/satz2 -/
-def zulassungsfaehig (berauschendesMittel alkoholhaeltigesKoerperpflegemittel : Bool) (missbrauchZuBesorgen : Wertung) : Folge :=
-  if alkoholhaeltigesKoerperpflegemittel then Folge.nurWenn (Wertung.nicht missbrauchZuBesorgen)
-  else if berauschendesMittel then .ausgeschlossen else .nichtGeregelt
+def zulassungsfaehig (tag : Datum) (berauschendesMittel alkoholhaeltigesKoerperpflegemittel : Bool) (missbrauchZuBesorgen : Wertung) : Option Folge :=
+  if !seit standP34 tag then none
+  else some <| if alkoholhaeltigesKoerperpflegemittel then Folge.nurWenn (Wertung.nicht missbrauchZuBesorgen)
+    else if berauschendesMittel then .ausgeschlossen else .nichtGeregelt
 
 /-- Anlass nach § 34 Abs 2. -/
 inductive Anlass34 where
@@ -207,7 +209,8 @@ theorem stvgGeldverwendungGrenzen :
       ∧ darfAusgeben ⟨2026, 10, 31⟩ true .koerperpflegemittel .eigengeld = some .ausgeschlossen
       ∧ darfAusgeben ⟨2026, 11, 1⟩ true .koerperpflegemittel .eigengeld = some .besteht
       ∧ darfAusgeben ⟨2026, 11, 1⟩ true .fortbildungsbuch .eigengeld = some .besteht
-      ∧ darfAusgeben ⟨2026, 11, 1⟩ true .fernlehrgang .ruecklage = some .offen ∧ darfAusgeben ⟨2026, 11, 1⟩ true .sonstiges .ruecklage = some .ausgeschlossen
+      ∧ darfAusgeben ⟨2026, 11, 1⟩ true .fernlehrgang .ruecklage = some .ausgeschlossen
+      ∧ darfAusgeben ⟨2026, 11, 1⟩ true .koerperpflegemittel .ruecklage = some .ausgeschlossen ∧ darfAusgeben ⟨2026, 11, 1⟩ true .sonstiges .ruecklage = some .ausgeschlossen
       ∧ darfAusgeben ⟨2026, 11, 1⟩ false .erstbezug .hausgeld = some .ausgeschlossen
       ∧ darfAusgeben ⟨2009, 6, 17⟩ true .erstbezug .hausgeld = none ∧ darfAusgeben ⟨2009, 6, 18⟩ true .aufwandsersatzAerztlich .eigengeld = some .besteht := by decide
 
@@ -229,9 +232,9 @@ theorem stvgBezugsrechtGrenzen :
       ∧ bezugsrecht ⟨2026, 11, 1⟩ .andererEinfacherBedarf true true false false false = some .ausgeschlossen
       ∧ bezugsrecht ⟨2026, 11, 1⟩ .andererEinfacherBedarf true true true false true = some .nichtGeregelt
       ∧ bezugsrecht ⟨1993, 12, 31⟩ .nahrungsUndGenussmittel true true true false false = none
-      ∧ zulassungsfaehig true false .nein = .ausgeschlossen ∧ zulassungsfaehig false true .nein = .nichtAusgeschlossen
-      ∧ zulassungsfaehig true true .nein = .nichtAusgeschlossen ∧ zulassungsfaehig true true .ja = .ausgeschlossen
-      ∧ zulassungsfaehig false false .nein = .nichtGeregelt
+      ∧ zulassungsfaehig ⟨2026, 11, 1⟩ true false .nein = some .ausgeschlossen ∧ zulassungsfaehig ⟨2026, 11, 1⟩ false true .nein = some .nichtAusgeschlossen
+      ∧ zulassungsfaehig ⟨2026, 11, 1⟩ true true .nein = some .nichtAusgeschlossen ∧ zulassungsfaehig ⟨2026, 11, 1⟩ true true .ja = some .ausgeschlossen
+      ∧ zulassungsfaehig ⟨2026, 11, 1⟩ false false .nein = some .nichtGeregelt
       ∧ erstbezugZuErmoeglichen ⟨2026, 11, 1⟩ .ortsaenderung = some .besteht ∧ erstbezugZuErmoeglichen ⟨2026, 11, 1⟩ .aufnahme = some .besteht
       ∧ erstbezugZuErmoeglichen ⟨2026, 11, 1⟩ .sonstiger = some .nichtGeregelt ∧ erstbezugZuErmoeglichen ⟨1993, 12, 31⟩ .aufnahme = none := by decide
 
@@ -253,7 +256,8 @@ theorem stvgBezugStichtage :
     bezugsrecht ⟨1994, 1, 1⟩ .koerperpflegemittel true true true false false = some .besteht
       ∧ bezugsrecht ⟨1993, 12, 31⟩ .koerperpflegemittel true true true false false = none
       ∧ erstbezugZuErmoeglichen ⟨1994, 1, 1⟩ .aufnahme = some .besteht
-      ∧ erstbezugZuErmoeglichen ⟨1993, 12, 31⟩ .aufnahme = none := by
+      ∧ erstbezugZuErmoeglichen ⟨1993, 12, 31⟩ .aufnahme = none
+      ∧ zulassungsfaehig ⟨1994, 1, 1⟩ true false .nein = some .ausgeschlossen ∧ zulassungsfaehig ⟨1993, 12, 31⟩ true false .nein = none := by
   decide
 
 end AustrianLawLean.StVG.BesitzUndBezug

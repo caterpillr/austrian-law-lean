@@ -29,7 +29,7 @@ Gelesen am 11. 12. 2026 im RIS (Rechtssatz und, wo genannt, Volltext):
 * **Zeitliche Anwendung (`rechtslage`):** Die neue Rechtslage (§§ 115f bis 115l) gilt, wenn das Verfahren ab dem 1. Jänner 2025 beginnt **oder** die Beschlagnahme ab dem 1. Jänner 2025 angeordnet wurde; sonst gilt die alte (`Rechtslage`). **Lesart:** das „sowie“ in § 516 Abs 13 verbindet zwei einzeln hinreichende Fälle. Die Grenze liegt beidseitig bei 31. Dezember 2024 und 1. Jänner 2025 (`rechtslage_grenze_beidseitig`).
 * **Kontrolle (`kontrolle`):** Nach der neuen Rechtslage braucht die Beschlagnahme eines Datenträgers eine gerichtliche Bewilligung (§ 115f Abs 2); nach der alten genügte die Anordnung der Staatsanwaltschaft (§ 110 Abs 2). Nur die alte Fassung hat der VfGH aufgehoben (siehe oben).
 * **Sicherstellung von Sachen (`pruefeSache`):** § 110: Anordnung der Staatsanwaltschaft oder Befugnis der Kriminalpolizei „von sich aus“ in den geschlossenen Fällen des Abs 3 (`EigeneBefugnis`); Voraussetzung ist, dass die Sicherstellung „erforderlich scheint“ (Wertung `erforderlich`).
-* **Beschlagnahme von Datenträgern und Daten (`pruefeDaten`):** § 115f: Anordnung mit Bewilligung, sonst Gefahr im Verzug in einem der drei Fälle des Abs 4 (`GefahrFall`); Voraussetzung ist die Erforderlichkeit und „bestimmte Tatsachen“ (Wertungen `erforderlich`, `tatsachen`). Der **Zugriff auf und die Einsicht in die Daten** ohne Anordnung ist nach Abs 4 Satz 2 („In diesem Fall“) vorläufig berechtigt; **Lesart:** „In diesem Fall“ meint den Fall der Z 3 (flüchtiger Beschuldigter), nicht Z 1 und Z 2 (`einsichtVorlaeufig`).
+* **Beschlagnahme von Datenträgern und Daten (`pruefeDaten`):** § 115f: Anordnung mit Bewilligung, sonst Gefahr im Verzug in einem der drei Fälle des Abs 4 (`GefahrFall`); Voraussetzung ist die Erforderlichkeit und „bestimmte Tatsachen“ (Wertungen `erforderlich`, `tatsachen`). Der **Zugriff auf und die Einsicht in die Daten** ohne Anordnung ist nach Abs 4 Satz 2 („In diesem Fall“) vorläufig berechtigt; **Lesart:** „In diesem Fall“ meint die Sicherstellung nach Satz 1 in jedem der drei Fälle (`einsichtVorlaeufig`). So der Ausschussbericht (16 BlgNR XXVIII. GP, zu § 115f): Die Kriminalpolizei dürfe ‚bei Gefahr im Verzug vorläufig und ohne vorherige Anordnung oder Bewilligung auch Zugang zu den Daten erhalten‘, beschränkt auf ‚die im Gesetz genannten und klar definierten (engen) Ausnahmefälle‘; als Beispiel nennt er das Betreten auf frischer Tat (§ 110 Abs 3 Z 3, also Z 2). Gegenlesart nach der Einzahl „In diesem Fall“: nur Z 3 (`einsichtVorlaeufigEng`). Ein umfassender Zugang zu allen Daten ist nach dem Ausschussbericht davon nicht gedeckt; den Umfang rechnet das Modell nicht.
 * **Fristen:** Die Bestätigung nach § 111 Abs 4 und § 115f Abs 8 binnen 24 Stunden (`pruefeBestaetigung`, 24 Stunden, Grenze eingeschlossen; Lesart: ab dem Beginn der Sicherstellung); der Bericht an die Staatsanwaltschaft binnen 14 Tagen (`berichtRechtzeitig`, Lesart: der Tag der Sicherstellung zählt nicht mit, der 14. Tag danach ist noch rechtzeitig; die Zählung stützt sich auf § 84 Abs 1 StPO (Z 3: der Tag, von dem ab die Frist zu laufen hat, zählt nicht; Z 4: Stundenfristen von Moment zu Moment; Z 5: Samstage, Sonntage, Feiertage und der Karfreitag sind ohne Einfluss auf Beginn und Lauf, endet eine Frist an einem solchen Tag, gilt der nächste Werktag als letzter Tag); **nicht modelliert** ist Z 5: `berichtRechtzeitig` lässt ein Fristende am Wochenende oder Feiertag nicht auf den nächsten Werktag springen und ist dann strenger als das Gesetz; ob Z 5 auch für die 24-Stunden-Fristen gilt, ist nicht entschieden, die Beispiele liegen daher auf Werktagen).
 
 ## Wertungen und Offen-Ausgang (AGENTS.md 3.2)
@@ -38,7 +38,7 @@ Gelesen am 11. 12. 2026 im RIS (Rechtssatz und, wo genannt, Volltext):
 
 ## Befunde
 
-* **Das Handy: ohne Bewilligung nur bei Gefahr im Verzug in drei geschlossenen Fällen (`daten_ohne_bewilligung_nur_gefahr`):** Nach § 115f Abs 4 darf die Kriminalpolizei einen Datenträger nur bei Gefahr im Verzug und nur in den Fällen der Z 1 bis 3 von sich aus sicherstellen; die Einsicht nur im Fall der Z 3 (Lesart). Fehlt die Bewilligung, steht der Mangel fest (`keineBewilligungKeineGefahr`), auch wenn die Erforderlichkeit offen ist.
+* **Das Handy: ohne Bewilligung nur bei Gefahr im Verzug in drei geschlossenen Fällen (`daten_ohne_bewilligung_nur_gefahr`):** Nach § 115f Abs 4 darf die Kriminalpolizei einen Datenträger nur bei Gefahr im Verzug und nur in den Fällen der Z 1 bis 3 von sich aus sicherstellen; die vorläufige Einsicht setzt eine solche Sicherstellung voraus (`einsicht_setzt_sicherstellung_voraus`). Fehlt die Bewilligung, steht der Mangel fest (`keineBewilligungKeineGefahr`), auch wenn die Erforderlichkeit offen ist.
 * **Die Zeitgrenze entscheidet, welche Fassung gilt (`kontrolle_alt_nur_staatsanwaltschaft`):** Eine am 31. Dezember 2024 angeordnete Sicherstellung eines Datenträgers in einem davor begonnenen Verfahren hatte nur die Anordnung der Staatsanwaltschaft, eine am 1. Jänner 2025 angeordnete die gerichtliche Bewilligung.
 * **Die Bestätigung ist von Amts wegen auszufolgen (§ 111 Abs 4, § 115f Abs 8: „In jedem Fall“), nicht nur auf Verlangen wie nach § 2 HausrechtsG.**
 
@@ -50,7 +50,7 @@ Gelesen am 11. 12. 2026 im RIS (Rechtssatz und, wo genannt, Volltext):
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 110, 111, 115f, 115g, 516 Abs 13 StPO: Sicherstellung von Sachen und Beschlagnahme von Datenträgern und Daten, Rechtslage bis und ab 1. 1. 2025 (Grenze 31. 12. 2024 / 1. 1. 2025), Bericht in 14 Tagen, Gefahr im Verzug | `rechtslage_grenze_beidseitig`, `kontrolle_alt_nur_staatsanwaltschaft`, `daten_ohne_bewilligung_nur_gefahr`, `daten_mangel_schlaegt_offen`, `einsicht_nur_z3`, `bericht_grenze_beidseitig`, `unzulaessig_verletzt`
+-- Modultabelle: §§ 110, 111, 115f, 115g, 516 Abs 13 StPO: Sicherstellung von Sachen und Beschlagnahme von Datenträgern und Daten, Rechtslage bis und ab 1. 1. 2025 (Grenze 31. 12. 2024 / 1. 1. 2025), Bericht in 14 Tagen, Gefahr im Verzug | `rechtslage_grenze_beidseitig`, `kontrolle_alt_nur_staatsanwaltschaft`, `daten_ohne_bewilligung_nur_gefahr`, `daten_mangel_schlaegt_offen`, `einsicht_in_jedem_fall_des_abs4`, `einsicht_setzt_sicherstellung_voraus`, `bericht_grenze_beidseitig`, `unzulaessig_verletzt`
 
 namespace AustrianLawLean.StPO.Sicherstellung
 
@@ -212,10 +212,16 @@ def pruefeDaten (l : DatenLage) : Ergebnis :=
     | none => .unzulaessig .keineBewilligungKeineGefahr
     | some _ => verbinde .vonSichAus (Wertung.und l.gefahrImVerzug l.fallGegeben) voraussetzung
 
-/-- Darf die Kriminalpolizei vorläufig ohne Anordnung auf die Daten zugreifen und Einsicht nehmen? § 115f Abs 4 Satz 2 („In diesem Fall“): **Lesart:** nur im Fall der Z 3. -/
-def einsichtVorlaeufig : Option GefahrFall → Bool
-  | some .fluechtigerBeschuldigter => true
-  | _ => false
+/-- Darf die Kriminalpolizei vorläufig ohne Anordnung und Bewilligung auf die Daten zugreifen und Einsicht nehmen (§ 115f Abs 4 Satz 2)? Nur, wenn sie den Datenträger nach Satz 1 von sich
+    aus sicherstellen darf: einer der drei Fälle, Gefahr im Verzug und die Voraussetzungen des Abs 1. **Lesart:** „In diesem Fall“ meint jeden der drei Fälle (Ausschussbericht, siehe Modulkopf). -/
+def einsichtVorlaeufig (l : DatenLage) : Wertung :=
+  match l.gefahrFall with
+  | none => .nein
+  | some _ => Wertung.und (Wertung.und l.gefahrImVerzug l.fallGegeben) (Wertung.und l.erforderlich l.tatsachen)
+
+/-- Die Gegenlesart zu `einsichtVorlaeufig`: „In diesem Fall“ (Einzahl) meint nur den Fall der Z 3. -/
+def einsichtVorlaeufigEng (l : DatenLage) : Wertung :=
+  if l.gefahrFall = some .fluechtigerBeschuldigter then einsichtVorlaeufig l else .nein
 
 /-! ## Fristen -/
 
@@ -310,11 +316,29 @@ theorem daten_mit_bewilligung_zulaessig (l : DatenLage) (ha : l.angeordnet = tru
     (he : l.erforderlich = .ja) (ht : l.tatsachen = .ja) : pruefeDaten l = .zulaessig .angeordnet := by
   simp [pruefeDaten, ha, hb, he, ht, verbinde, Wertung.und]
 
-/-- **Satz (Einsicht nur im Fall der Z 3):** Die vorläufige Einsicht ohne Anordnung ist nach der Lesart nur im Fall des flüchtigen Beschuldigten erlaubt. -/
-theorem einsicht_nur_z3 (f : Option GefahrFall) : einsichtVorlaeufig f = true ↔ f = some .fluechtigerBeschuldigter := by
-  cases f with
-  | none => simp [einsichtVorlaeufig]
-  | some g => cases g <;> simp [einsichtVorlaeufig]
+/-- **Satz (Einsicht setzt die Sicherstellung voraus):** Ist die vorläufige Einsicht erlaubt, ist ohne Anordnung mit Bewilligung auch die Sicherstellung von sich aus zulässig. -/
+theorem einsicht_setzt_sicherstellung_voraus (l : DatenLage) (hb : l.bewilligt = false) (h : einsichtVorlaeufig l = .ja) :
+    pruefeDaten l = .zulaessig .vonSichAus := by
+  obtain ⟨a, b, f, g, v, e, t⟩ := l
+  simp at hb
+  subst hb
+  cases f <;> cases g <;> cases v <;> cases e <;> cases t <;> simp_all [einsichtVorlaeufig, pruefeDaten, verbinde, Wertung.und]
+
+/-- **Die vorläufige Einsicht in jedem der drei Fälle des Abs 4,** und nach der Gegenlesart nur im dritten; ohne einen dieser Fälle, ohne Gefahr im Verzug oder ohne Erforderlichkeit nicht. -/
+theorem einsicht_in_jedem_fall_des_abs4 :
+    let l : DatenLage := { gefahrImVerzug := .ja, fallGegeben := .ja, erforderlich := .ja, tatsachen := .ja }
+    einsichtVorlaeufig { l with gefahrFall := some .verlustZuBefuerchten } = .ja ∧
+    einsichtVorlaeufig { l with gefahrFall := some .fall110Abs3Oder170 } = .ja ∧
+    einsichtVorlaeufig { l with gefahrFall := some .fluechtigerBeschuldigter } = .ja ∧
+    einsichtVorlaeufigEng { l with gefahrFall := some .verlustZuBefuerchten } = .nein ∧
+    einsichtVorlaeufigEng { l with gefahrFall := some .fall110Abs3Oder170 } = .nein ∧
+    einsichtVorlaeufigEng { l with gefahrFall := some .fluechtigerBeschuldigter } = .ja ∧
+    einsichtVorlaeufig l = .nein ∧
+    einsichtVorlaeufig { l with gefahrFall := some .verlustZuBefuerchten, gefahrImVerzug := .nein } = .nein ∧
+    einsichtVorlaeufig { l with gefahrFall := some .verlustZuBefuerchten, fallGegeben := .offen } = .offen ∧
+    einsichtVorlaeufig { l with gefahrFall := some .verlustZuBefuerchten, erforderlich := .nein } = .nein ∧
+    einsichtVorlaeufig { l with gefahrFall := some .verlustZuBefuerchten, tatsachen := .nein } = .nein := by
+  decide
 
 /-- **Satz (Bericht: Grenze beidseitig):** Der Bericht am 14. Tag nach der Sicherstellung ist rechtzeitig, am 15. Tag nicht (über die Monatsgrenze: Sicherstellung am 25. Dezember 2026, Bericht am 8. Jänner 2027 rechtzeitig, am 9. Jänner nicht). -/
 theorem bericht_grenze_beidseitig :
