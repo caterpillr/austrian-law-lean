@@ -561,7 +561,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ASVG/BemessungUnfall.lean"
+        "AustrianLawLean/ASVG/BemessungUnfall.lean",
+        "AustrianLawLean/StVG/Unfallrente.lean"
       ],
       "notiz": "Abs 1, 2 (Auszug), 5 zitiert; Abs 6 nur in den Beträgen"
     },
