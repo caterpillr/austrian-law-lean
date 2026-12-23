@@ -75,6 +75,21 @@ theorem frage_hoeren_kind :
     hoereintragung .nurGehoerlos .einschaetzungsverordnung 8 80 = .schwerHoerbehindert ∧
     hoereintragung .beide .einschaetzungsverordnung 8 80 = .keine := by decide
 
+open BBG.Zusatzeintragungen in
+/-- **Frage:** Unsere Tochter ist zwölf Jahre alt, für ihr Hörvermögen sind nach Position 12.02.01 der Einschätzungsverordnung 60 vH
+    festgestellt. Hat sie nach der Mindestliste Anspruch auf die Eintragung „schwer hörbehindert“? **Antwort:** Offen. Gilt der
+    Kindersatz der Verordnung nur für „gehörlos“, ja; gilt er für „schwer hörbehindert“ (allein oder für beide), nein, und dann
+    hätte nach der Position 12.02.01 kein Kind unter 14 Jahren bei irgendeinem Grad diesen Anspruch (Lesart: „gehörlos“ geht vor,
+    ein Grad über der Schwelle für „gehörlos“ führt nicht zusätzlich zu „schwer hörbehindert“). Nach der Position 643 der
+    Richtsatzverordnung gilt der Kindersatz nicht. Die Verordnung sagt nicht, welche Lesart gilt; eine zusätzliche Eintragung nach § 42 Abs 1 Satz 2 BBG ist nicht modelliert. -/
+theorem frage_hoeren_zwoelf :
+    hoereintragung .nurGehoerlos .einschaetzungsverordnung 12 60 = .schwerHoerbehindert ∧
+    hoereintragung .nurSchwerHoerbehindert .einschaetzungsverordnung 12 60 = .keine ∧
+    hoereintragung .beide .einschaetzungsverordnung 12 60 = .keine ∧
+    (∀ l, l ≠ .nurGehoerlos → ∀ alter grad, alter < 14 →
+      hoereintragung l .einschaetzungsverordnung alter grad ≠ .schwerHoerbehindert) :=
+  ⟨by decide, by decide, by decide, fun l hl alter grad h => schwer_unter_vierzehn_unerreichbar l hl alter grad h⟩
+
 open BBG.Verfahren in
 /-- **Frage:** Zur Untersuchung beim Sozialministeriumservice fahre ich genau 50 Straßenkilometer. Bekomme ich die Reisekosten
     ersetzt? **Antwort:** Nein. Nach § 45 Abs 6 Satz 2 BBG entfällt der Ersatz, wenn die Fahrtstrecke (Straßenkilometer) 50 km

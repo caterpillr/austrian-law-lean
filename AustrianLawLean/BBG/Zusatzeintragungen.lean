@@ -105,6 +105,13 @@ der Verordnung; das ist die Gliederung vor der Novelle BGBl. II Nr. 263/2016, he
   § 1 Abs 4 (für beide). Ab dem vollendeten 14. Lebensjahr gehen alle Lesarten gleich aus (`ab_vierzehn_gleich`). **Grenzen
   beidseitig, nur für die Lesart `.beide`** (`hoeren_altersgrenzen`, `kinderschwelle_grenzen`): 9 und 10 Jahre, 13 und 14 Jahre;
   89 und 90 vH, 79 und 80 vH; für Erwachsene und nach der Richtsatzverordnung gelten die Zahlen unabhängig von der Lesart.
+* **Jede der drei Lesarten hat eine auffällige Folge (Issue #868):** Gilt der Kindersatz für „schwer hörbehindert“ (allein oder
+  für beide), hat nach Position 12.02.01 kein Kind unter 14 Jahren bei irgendeinem Grad Anspruch auf „schwer hörbehindert“
+  (`schwer_unter_vierzehn_unerreichbar`; im Modell geht „gehörlos“ vor, Lesart). Gilt er nur für „gehörlos“, ändert er von 10 bis
+  13 Jahren nichts (`nurGehoerlos_ab_zehn_wie_erwachsene`). Ab 10 Jahren gehen „nur schwer hörbehindert“ und „beide“ gleich aus
+  (`beide_wie_nurSchwer_ab_zehn`). Wo die Lesarten sonst auseinandergehen, sagen `beide_nurSchwer_unter_zehn_gdw` und
+  `abweichung_von_nurGehoerlos_gdw` genau. Alles betrifft nur den Anspruch nach der Mindestliste; welche Lesart gilt, bleibt
+  offen.
 * **Die Verordnung deckt § 48 BBG bis auf eine Gruppe (`fahrpreis_luecke_genau`, `fahrpreis_luecke_umkehr`):** Wer zum Kreis des
   § 48 gehört, hat Anspruch auf die Eintragung „Fahrpreisermäßigung“ nach § 1 Abs 4 Z 2 lit b der Verordnung, außer genau dann,
   wenn er erhöhte Familienbeihilfe wegen voraussichtlich dauernder Selbsterhaltungsunfähigkeit bezieht, unter 70 vH liegt und kein
@@ -213,11 +220,19 @@ def schwelleSchwer (l : KinderLesart) (g : Hoergrundlage) (alterJahre : Nat) : N
     | .beide, some k => k
     | _, _ => 50
 
-/-- lit c: die Eintragung, auf die nach § 1 Abs 4 der Verordnung (Mindestliste) Anspruch besteht, nach dem Grad `grad` (in vH) der Position für das Hörvermögen. „gehörlos“ geht vor. -/
+/-- lit c: die Eintragung, auf die nach § 1 Abs 4 der Verordnung (Mindestliste) Anspruch besteht, nach dem Grad `grad` (in vH) der Position für das Hörvermögen. „gehörlos“ geht vor (**Lesart**: ein Grad über beiden Schwellen
+    ergibt nur „gehörlos“; die Gegenlesart, beide Eintragungen nebeneinander, bildet der Ergebnistyp nicht ab, siehe
+    `gehoerlos_vorrang_beispiel`). -/
 def hoereintragung (l : KinderLesart) (g : Hoergrundlage) (alterJahre grad : Nat) : Hoereintragung :=
   if schwelleGehoerlos l g alterJahre ≤ grad then .gehoerlos
   else if schwelleSchwer l g alterJahre ≤ grad then .schwerHoerbehindert
   else .keine
+
+/-- Ausgewiesen (folgt aus den Schwellen), zur Lesart „gehörlos geht vor“: Ein Kind mit 9 Jahren und 90 vH liegt in der Lesart
+    `.beide` über beiden Schwellen; die Gegenlesart gäbe auch „schwer hörbehindert“, das Modell nur „gehörlos“. -/
+theorem gehoerlos_vorrang_beispiel :
+    schwelleGehoerlos .beide .einschaetzungsverordnung 9 ≤ 90 ∧ schwelleSchwer .beide .einschaetzungsverordnung 9 ≤ 90 ∧
+    hoereintragung .beide .einschaetzungsverordnung 9 90 = .gehoerlos := by decide
 
 /-- **Befund (drei Lesarten, drei Ergebnisse):** Ein achtjähriges Kind mit 80 vH nach Position 12.02.01 ist „gehörlos“, wenn die
     Kinderregel nur „schwer hörbehindert“ betrifft, „schwer hörbehindert“, wenn sie nur „gehörlos“ betrifft, und hat keinen
@@ -279,6 +294,115 @@ theorem kinderschwelle_grenzen :
     hoereintragung .beide .einschaetzungsverordnung 13 79 = .keine ∧
     hoereintragung .beide .einschaetzungsverordnung 13 80 = .gehoerlos := by
   decide
+
+/-! ### Folgen der drei Lesarten für alle Alter und Grade (Issue #868)
+
+Alle Sätze sprechen über den Anspruch nach der Mindestliste (§ 1 Abs 4 Z 1 lit c): „keine“ und „unerreichbar“ heißen nicht, dass
+nicht eingetragen wird. Keine Lesart wird gewählt. -/
+
+/-- **Satz:** Gilt der Kindersatz für „schwer hörbehindert“ (Lesart `.nurSchwerHoerbehindert` oder `.beide`), so hat nach der
+    Position 12.02.01 kein Kind unter 14 Jahren bei irgendeinem Grad Anspruch auf „schwer hörbehindert“: Die Kinderschwelle (90
+    bzw. 80 vH) liegt nie unter der Schwelle für „gehörlos“, und „gehörlos“ geht im Modell vor (Lesart, `hoereintragung`). -/
+theorem schwer_unter_vierzehn_unerreichbar (l : KinderLesart) (hl : l ≠ .nurGehoerlos) (alterJahre grad : Nat)
+    (h : alterJahre < 14) : hoereintragung l .einschaetzungsverordnung alterJahre grad ≠ .schwerHoerbehindert := by
+  cases l
+  · exact absurd rfl hl
+  all_goals
+    by_cases h10 : alterJahre < 10 <;>
+      simp only [hoereintragung, schwelleGehoerlos, schwelleSchwer, kinderschwelle, h10, h, ite_true, ite_false] <;>
+      (repeat' split) <;> first | omega | simp
+
+/-- Anwendung: ein neunjähriges Kind mit 85 vH, Lesart „nur schwer hörbehindert“. -/
+example : hoereintragung .nurSchwerHoerbehindert .einschaetzungsverordnung 9 85 ≠ .schwerHoerbehindert :=
+  schwer_unter_vierzehn_unerreichbar _ (by decide) 9 85 (by decide)
+
+/-- **Satz (Gegenstück):** Gilt der Kindersatz nur für „gehörlos“, hat ein Kind unter 14 Jahren nach der Position 12.02.01 genau dann
+    Anspruch auf „schwer hörbehindert“, wenn der Grad mindestens 50 vH und kleiner als die Kinderschwelle ist (unter 10 Jahren 90 vH, von 10 bis 13
+    Jahren 80 vH). -/
+theorem nurGehoerlos_schwer_gdw (alterJahre grad : Nat) (h : alterJahre < 14) :
+    hoereintragung .nurGehoerlos .einschaetzungsverordnung alterJahre grad = .schwerHoerbehindert ↔
+      50 ≤ grad ∧ grad < (if alterJahre < 10 then 90 else 80) := by
+  by_cases h10 : alterJahre < 10 <;> by_cases h90 : 90 ≤ grad <;> by_cases h80 : 80 ≤ grad <;> by_cases h50 : 50 ≤ grad <;>
+    simp [hoereintragung, schwelleGehoerlos, schwelleSchwer, kinderschwelle, h10, h, h90, h80, h50] <;> omega
+
+/-- Beide Grenzen bei neun Jahren: 89 vH noch „schwer hörbehindert“, 90 vH nicht mehr. -/
+example : hoereintragung .nurGehoerlos .einschaetzungsverordnung 9 89 = .schwerHoerbehindert ∧
+    hoereintragung .nurGehoerlos .einschaetzungsverordnung 9 90 ≠ .schwerHoerbehindert :=
+  ⟨(nurGehoerlos_schwer_gdw 9 89 (by decide)).2 (by decide),
+   fun h => absurd ((nurGehoerlos_schwer_gdw 9 90 (by decide)).1 h) (by decide)⟩
+
+/-- **Satz:** In der Lesart „nur gehörlos“ ändert der Kindersatz von 10 bis 13 Jahren nichts: Die Kinderschwelle 80 vH ist die
+    Schwelle der Erwachsenen (hier am Alter 14). Der zweite Halbsatz („vom 11. … bis zum vollendeten 14. Lebensjahr“) hat in dieser
+    Lesart keine Wirkung. -/
+theorem nurGehoerlos_ab_zehn_wie_erwachsene (g : Hoergrundlage) (alterJahre grad : Nat) (h : 10 ≤ alterJahre) :
+    hoereintragung .nurGehoerlos g alterJahre grad = hoereintragung .nurGehoerlos g 14 grad := by
+  have h10 : ¬ alterJahre < 10 := by omega
+  cases g <;> by_cases h14 : alterJahre < 14 <;>
+    simp [hoereintragung, schwelleGehoerlos, schwelleSchwer, kinderschwelle, h10, h14] <;> rfl
+
+/-- Gegenseite unter 10 Jahren: Mit 9 Jahren und 85 vH geht es anders aus als beim Erwachsenen. -/
+example : hoereintragung .nurGehoerlos .einschaetzungsverordnung 9 85 ≠
+    hoereintragung .nurGehoerlos .einschaetzungsverordnung 14 85 := by decide
+
+/-- Anwendung: zwölf Jahre und 60 vH wie ein Erwachsener. -/
+example : hoereintragung .nurGehoerlos .einschaetzungsverordnung 12 60 =
+    hoereintragung .nurGehoerlos .einschaetzungsverordnung 14 60 :=
+  nurGehoerlos_ab_zehn_wie_erwachsene _ 12 60 (by decide)
+
+/-- **Satz:** Ab 10 Jahren führen „nur schwer hörbehindert“ und „beide“ bei jedem Grad zum selben Ergebnis; zwischen diesen
+    beiden Lesarten ist die Wahl nur für Kinder unter 10 Jahren erheblich. -/
+theorem beide_wie_nurSchwer_ab_zehn (g : Hoergrundlage) (alterJahre grad : Nat) (h : 10 ≤ alterJahre) :
+    hoereintragung .beide g alterJahre grad = hoereintragung .nurSchwerHoerbehindert g alterJahre grad := by
+  have h10 : ¬ alterJahre < 10 := by omega
+  cases g <;> by_cases h14 : alterJahre < 14 <;>
+    simp [hoereintragung, schwelleGehoerlos, schwelleSchwer, kinderschwelle, h10, h14] <;> rfl
+
+/-- Anwendung: zehn Jahre und 80 vH. -/
+example : hoereintragung .beide .einschaetzungsverordnung 10 80 =
+    hoereintragung .nurSchwerHoerbehindert .einschaetzungsverordnung 10 80 :=
+  beide_wie_nurSchwer_ab_zehn _ 10 80 (by decide)
+
+/-- **Satz:** Nach der Position 12.02.01 weichen unter 10 Jahren „nur schwer hörbehindert“ und „beide“ genau von 80 bis unter 90 vH voneinander ab
+    („gehörlos“ gegen keinen Anspruch nach der Mindestliste). -/
+theorem beide_nurSchwer_unter_zehn_gdw (alterJahre grad : Nat) (h : alterJahre < 10) :
+    hoereintragung .beide .einschaetzungsverordnung alterJahre grad ≠
+        hoereintragung .nurSchwerHoerbehindert .einschaetzungsverordnung alterJahre grad ↔
+      80 ≤ grad ∧ grad < 90 := by
+  by_cases h90 : 90 ≤ grad <;> by_cases h80 : 80 ≤ grad <;> by_cases h50 : 50 ≤ grad <;>
+    simp [hoereintragung, schwelleGehoerlos, schwelleSchwer, kinderschwelle, h, h90, h80] <;> omega
+
+/-- Beide Grenzen bei neun Jahren: bei 80 vH verschieden, bei 90 vH gleich. -/
+example : hoereintragung .beide .einschaetzungsverordnung 9 80 ≠
+      hoereintragung .nurSchwerHoerbehindert .einschaetzungsverordnung 9 80 ∧
+    ¬ hoereintragung .beide .einschaetzungsverordnung 9 90 ≠
+      hoereintragung .nurSchwerHoerbehindert .einschaetzungsverordnung 9 90 :=
+  ⟨(beide_nurSchwer_unter_zehn_gdw 9 80 (by decide)).2 (by decide),
+   fun h => absurd ((beide_nurSchwer_unter_zehn_gdw 9 90 (by decide)).1 h) (by decide)⟩
+
+/-- **Satz:** Nach der Position 12.02.01 weicht unter 14 Jahren jede der beiden anderen Lesarten von „nur gehörlos“ genau von 50 vH bis unter die
+    Kinderschwelle ab (unter 10 Jahren 90 vH, sonst 80 vH). Außerhalb dieses Bereichs ist die Lesartfrage für den Vergleich mit
+    „nur gehörlos“ ohne Folge. -/
+theorem abweichung_von_nurGehoerlos_gdw (l : KinderLesart) (hl : l ≠ .nurGehoerlos) (alterJahre grad : Nat)
+    (h : alterJahre < 14) :
+    hoereintragung l .einschaetzungsverordnung alterJahre grad ≠
+        hoereintragung .nurGehoerlos .einschaetzungsverordnung alterJahre grad ↔
+      50 ≤ grad ∧ grad < (if alterJahre < 10 then 90 else 80) := by
+  cases l
+  · exact absurd rfl hl
+  all_goals
+    by_cases h10 : alterJahre < 10 <;> by_cases h90 : 90 ≤ grad <;> by_cases h80 : 80 ≤ grad <;> by_cases h50 : 50 ≤ grad <;>
+      simp [hoereintragung, schwelleGehoerlos, schwelleSchwer, kinderschwelle, h10, h, h90, h80, h50] <;> omega
+
+/-- Beide Grenzen bei dreizehn Jahren: 50 vH und 79 vH verschieden, 80 vH gleich. -/
+example : hoereintragung .beide .einschaetzungsverordnung 13 50 ≠
+      hoereintragung .nurGehoerlos .einschaetzungsverordnung 13 50 ∧
+    hoereintragung .beide .einschaetzungsverordnung 13 79 ≠
+      hoereintragung .nurGehoerlos .einschaetzungsverordnung 13 79 ∧
+    ¬ hoereintragung .beide .einschaetzungsverordnung 13 80 ≠
+      hoereintragung .nurGehoerlos .einschaetzungsverordnung 13 80 :=
+  ⟨(abweichung_von_nurGehoerlos_gdw .beide (by decide) 13 50 (by decide)).2 (by decide),
+   (abweichung_von_nurGehoerlos_gdw .beide (by decide) 13 79 (by decide)).2 (by decide),
+   fun h => absurd ((abweichung_von_nurGehoerlos_gdw .beide (by decide) 13 80 (by decide)).1 h) (by decide)⟩
 
 /-! ## Diät (§ 1 Abs 4 Z 1 lit g bis i) -/
 
