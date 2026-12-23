@@ -207,6 +207,8 @@ theorem stvgJahresgrenzeRundung :
       ∧ strafTage ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = 1 ∧ jahresTage ⟨2027, 1, 1⟩ = 365 ∧ jahresTage ⟨2028, 1, 1⟩ = 366
       ∧ jahresgrenze ⟨1001, 1009⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = some ⟨0, 169⟩
       ∧ jahresgrenze ⟨1001, 1009⟩ ⟨2027, 1, 15⟩ ⟨2027, 1, 20⟩ = some ⟨0, 169⟩
+      ∧ jahresgrenze ⟨1000, 1000⟩ ⟨2027, 1, 2⟩ ⟨2027, 12, 30⟩ = some ⟨1666, 2000⟩
+      ∧ jahresgrenze ⟨0, 209⟩ ⟨2027, 7, 1⟩ ⟨2027, 8, 31⟩ = some ⟨0, 72⟩
       ∧ jahresgrenze ⟨1001, 1009⟩ ⟨2027, 6, 1⟩ ⟨2027, 5, 1⟩ = none
       ∧ jahresgrenze ⟨1001, 1009⟩ ⟨2027, 6, 1⟩ ⟨2028, 5, 1⟩ = none
       ∧ jahresgrenze ⟨1001, 1009⟩ ⟨2027, 2, 30⟩ ⟨2027, 5, 1⟩ = none

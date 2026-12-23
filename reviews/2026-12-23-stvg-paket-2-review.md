@@ -193,3 +193,40 @@ Klasse 1: 2. Klasse 2: 6. Klasse 3: 1. Klasse 4: 6.
 15. Kl. 4: Haftraum bei § 61 Satz 2.
 
 **Urteil: nach kleinem Fix** (Befunde 1 und 2 vor der Veröffentlichung; 3 ist mehr Fleißarbeit oder eine ehrliche Einschränkung in Kopf und Bericht).
+
+## Erledigung
+
+Alle 15 Befunde tragen und sind behoben. Geprüft wurden die betroffenen Module und ihre Aufrufer (`lake build --wfail`) und die statischen Prüfungen; kein Gate, kein Vollbau.
+
+| Nr. | Erledigung |
+|---|---|
+| 1 | VwGH 2005/06/0345 und 2010/06/0065 im Volltext gelesen; Modulkopf berichtigt: kein genereller Ausschluss, Prüfung im Einzelfall. Keine Funktion verneint ein Recht auf einen bestimmten Film. |
+| 2 | `eigenesLesen` fragt, ob schon eine Zeitung oder Zeitschrift gehalten wird (`haeltBereitsEine`); Bücher bleiben davon unberührt. Mit Satz. |
+| 3 | Funktionen mit datierbarem Wortlaut haben `tag` und geben vor dem ältesten gelesenen Stand keine Antwort, mit Sätzen an den Grenztagen; die übrigen sind in der Tabelle des Paketberichts als solche genannt. |
+| 4 | Rücklage nach diesen Sätzen `ausgeschlossen`, mit Hinweis auf § 54a Abs 3 und VfGH B104/76; die falsche Aussage zur Rechtsprechung ist ersetzt. |
+| 5 | `reichlichereKostRuecksicht` und `aerztlicheKostRuecksicht` ergänzt; die Verpflegung von dritter Seite verlangt ‚insoweit‘ und Art und Maß der Anstaltskost als Wertungen. |
+| 6 | `hausarbeit`: bei erfüllten Merkmalen `besteht`, sonst `nichtGeregelt`. § 47 Abs 1 und § 44 auf denselben Umkehrschluss geprüft: nichts zu ändern. |
+| 7 | Jahressumme als Eingabe; über der Jahresgrenze `offen`. |
+| 8 | `Lehrgangsverguetung` unterscheidet ‚nicht nach diesem Satz‘ vom Betrag; `none` heißt nur noch ungelesener Stichtag. |
+| 9 | `jahresgrenze` rechnet aus Beginn und Ende; Tage, volle und angefangene Monate als Lesarten, widersprüchliche Eingaben sind nicht mehr möglich, ungültige Zeiträume ohne Antwort. |
+| 10 | B104/76 als ‚denkmöglich‘ wiedergegeben, nicht als Entscheidung in der Sache. |
+| 11 | Antwort zur Arbeitspflicht: nicht verweigern, sondern Ansuchen oder Beschwerde; Ordnungswidrigkeit; mit Stand. |
+| 12 | ‚In der Regel nicht‘, Richtsatz 2026 aus dem Projekt (1 308 Euro geschützt, 692 Euro pfändbar), Zurückbehaltung durch den Bund, Verzicht durch den Anstaltsleiter, mit Datum. |
+| 13 | § 42 Abs 2 ab 1. Jänner 1994, Abs 3 ab 1. Jänner 1996. |
+| 14 | Kostenbeitrag und Arbeitstherapie runden ab wie `StVG.Arbeitsverguetung`; kein veröffentlichtes Ergebnis geändert. |
+| 15 | Haftraum bei § 61 Satz 2 als Lesart mit Gegenlesart benannt. |
+
+Ohne eigene Nummer: § 30 Abs 3 ist als Lesart benannt. § 32a Abs 2 über 3 000 Euro bleibt `offen`: ‚bis zu einem Betrag‘ kann den Verzicht oder die erfassten Ansprüche begrenzen; die Spannung nennt jetzt beide Lesarten.
+
+### Mutation
+
+Geänderte und neue Definitionen, `-j 1`: 413 gültige Mutanten, 378 getötet, 35 überlebt. Zehn davon betrafen `jahresgrenze`; zwei Fälle in `stvgJahresgrenzeRundung` töten sie. Die übrigen 25 sind gleichwertig:
+19 vertauschen die Argumente von `Wertung.und` oder `Wertung.oder`, drei setzen statt eines Stichtags einen anderen mit demselben Tag, einer ändert die vorher abgefangene Ausnahmemarke für `andererGesetzlicherFall`,
+einer einen Rundungszuschlag, den gerade Zahlen nie erreichen, und einer den Monat 1 auf 0 in `jahresTage`, was denselben Tag ergibt.
+
+### Offen
+
+* § 32a Abs 2 über 3 000 Euro.
+* Der Weg über § 54a Abs 3 ist nicht gerechnet.
+* Vor den gelesenen Ständen gibt es keine Antwort, auch wo der Wortlaut älter sein mag.
+
