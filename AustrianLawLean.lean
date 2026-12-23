@@ -2108,6 +2108,13 @@ import AustrianLawLean.IO.Schuldenregulierung
 import AustrianLawLean.IVFFondsG.Anspruch
 import AustrianLawLean.Jagd
 import AustrianLawLean.JGG.Strafmuendigkeit
+import AustrianLawLean.JN.Abstimmung
+import AustrianLawLean.JN.Besetzung
+import AustrianLawLean.JN.Geltung
+import AustrianLawLean.JN.InlaendischeGerichtsbarkeit
+import AustrianLawLean.JN.Instanzenzug
+import AustrianLawLean.JN.Laienrichter
+import AustrianLawLean.JN.RichterAblehnung
 import AustrianLawLean.JN.Zustaendigkeit
 import AustrianLawLean.JournG.FreieMitarbeiter
 import AustrianLawLean.JournG.Kuendigung
