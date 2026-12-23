@@ -1,0 +1,158 @@
+import AustrianLawLean.Krankenanstalten.Kostenbeitrag
+
+/-!
+# Oö. Krankenanstaltengesetz 1997: Kostenbeitrag je Pflegetag (§ 52 Oö. KAG 1997)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, geltende Fassung am 23. Dezember 2026 (Gesetzesnummer 10000568): § 52 (`LOO40018298`, seit 1. Jänner
+2017, LGBl. Nr. 97/2017). Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+* **§ 52 Abs 1 Satz 1:** „Von Patienten der allgemeinen Gebührenklasse, für deren Anstaltspflege entweder
+  LKF-Gebührenersätze durch den Oö. Gesundheitsfonds oder Pflegegebühren(ersätze) zur Gänze (ohne Selbstbehalt)
+  durch einen Träger der Sozialversicherung oder durch eine sonstige Körperschaft des öffentlichen Rechts als
+  Krankenfürsorgeeinrichtung getragen werden, ist durch die Träger der öffentlichen Krankenanstalten ein
+  Kostenbeitrag in der Höhe von 7,82 Euro pro Pflegetag einzuheben.“
+* **Satz 2 und 3:** „Dieser Beitrag ist pro Patient für höchstens 25 Kalendertage in jedem Kalenderjahr einzuheben.
+  Er ist auch für den Aufnahme- und Entlassungstag zu leisten; bei Überstellung in eine andere öffentliche
+  Krankenanstalt innerhalb Oberösterreichs hat nur die übernehmende Krankenanstalt Anspruch auf den Kostenbeitrag
+  für diesen Tag.“
+
+**Betrag:** 7,82 Euro ist der Ausgangsbetrag; § 52 Abs 2 valorisiert ihn jährlich. Kundgemacht: LGBl. Nr. 101/2025
+(§ 3 Abs 1: ‚13,42 Euro pro Pflegetag‘ ab 1. Jänner 2026) und LGBl. Nr. 108/2026 (§ 3 Abs 1: ‚13,89 Euro pro
+Pflegetag‘ ab 1. Jänner 2027).
+
+**Lesart (Tage):** Die Höchstdauer zählt in Kalendertagen, der Beitrag je Pflegetag; das Modell zählt beides als
+dieselben Tage. § 52 hat keine Regel für Aufnahme und Entlassung innerhalb von 24 Stunden; nach dem Wortlaut sind
+Aufnahme- und Entlassungstag beide zu leisten.
+
+## Geltungsbeginn
+
+Erfasst sind Pflegetage ab 1. Jänner 2026. Die Verordnung 2026 ist auf Sachverhalte vor dem 1. Jänner 2027 weiter
+anzuwenden (LGBl. Nr. 108/2026, § 4).
+
+## Rechtsprechung
+
+Zu § 52 wurde keine Entscheidung gefunden (RIS am 23. Dezember 2026: VwGH mit ‚Kostenbeitrag Krankenanstalt‘
+(20 Treffer), LVwG ebenso (49 Treffer), VfGH mit ‚Krankenanstalt Pflegegebühr‘ (11 Treffer); keiner zum
+Kostenbeitrag nach § 52). Ein Befund der Suche, kein Beweis, dass es keine gibt.
+
+## Befunde
+
+* **Nur 25 Tage:** Oberösterreich hebt den Beitrag höchstens 25 Tage im Jahr ein, 2026 also höchstens 335,50 Euro
+  (`hoechstens_2026`).
+
+## Nicht modelliert
+
+* § 52 Abs 3 bis 5 und 7: weitere Beiträge (1,45 und 0,73 Euro) und deren Verwendung.
+* § 52 Abs 6 für die Beiträge nach Abs 3 und 4 (nur Abs 1 ist modelliert).
+* §§ 53 bis 58: Sondergebühren, Einbringung und Festsetzung; § 63: ausländische Staatsangehörige.
+* Übrige Bestimmungen des Gesetzes: nicht durchgesehen (die Gesamtfassung war im RIS nicht abrufbar); eine
+  abweichende Regel dort ist nicht ausgeschlossen.
+-/
+
+-- Modultabelle: § 52 Oö. KAG 1997 (Kostenbeitrag je Pflegetag) | `betrag`, `hoechstens_2026`
+
+namespace AustrianLawLean.OoeKAG.Kostenbeitrag
+
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Krankenanstalten.Kostenbeitrag
+
+/-- Der kundgemachte Betrag je Pflegetag in Cent nach Jahr.
+@key 10000568/p52/abs2 -/
+def satzCent : Nat → Option Nat
+  | 2026 => some 1342
+  | 2027 => some 1389
+  | _ => none
+
+/-- § 52 Abs 1 Satz 2: höchstens 25 Kalendertage je Kalenderjahr.
+@key 10000568/p52/abs1/satz2 -/
+def hoechstdauer : Nat := 25
+
+/-- Die Voraussetzungen nach § 52 Abs 1 Satz 1.
+@key 10000568/p52/abs1/satz1 -/
+structure Pflicht where
+  allgemeineKlasse : Bool
+  /-- LKF-Gebührenersätze durch den Oö. Gesundheitsfonds. -/
+  lkfFonds : Bool
+  /-- Pflegegebühren zur Gänze (ohne Selbstbehalt) durch Sozialversicherung oder Krankenfürsorgeeinrichtung. -/
+  gebuehrenZurGaenze : Bool
+
+def Pflicht.pflichtig (p : Pflicht) : Bool := p.allgemeineKlasse && (p.lkfFonds || p.gebuehrenZurGaenze)
+
+/-- Ausnahmen nach § 52 Abs 1 Z 1 bis 5. -/
+structure Ausnahmen where
+  /-- Z 1: nachweislich von der Rezeptgebühr befreit. -/
+  rezeptgebuehrBefreit : Bool
+  /-- Z 2: Anspruch auf Hilfe zur Sicherung des Lebensbedarfes nach sozialhilferechtlichen Bestimmungen. -/
+  lebensbedarfHilfe : Bool
+  /-- Z 3: im Rahmen der Behindertenhilfe ständig in Einrichtungen der Behindertenhilfe untergebracht. -/
+  behindertenhilfeStaendig : Bool
+  /-- Z 4: zum Zweck der Organspende stationär aufgenommen. -/
+  organspende : Bool
+  /-- Z 5: Mutterschaft, damit zusammenhängende Krankheit, Geburt. -/
+  mutterschaft : Bool
+
+/-- Eine der Ausnahmen liegt vor.
+@key 10000568/p52/abs1/z1-5 -/
+def Ausnahmen.befreit (a : Ausnahmen) : Wertung :=
+  Wertung.ofBool (a.rezeptgebuehrBefreit || a.lebensbedarfHilfe || a.behindertenhilfeStaendig || a.organspende
+    || a.mutterschaft)
+
+/-- § 52 Abs 1 Satz 3: Aufnahme- und Entlassungstag zählen beide; `none`, wenn die Entlassung vor der Aufnahme
+liegt. @key 10000568/p52/abs1/satz3 -/
+def pflegetage (auf ab : Nat) : Option Nat := if ab < auf then none else some (kalendertage auf ab)
+
+/-- Der Beitrag für die Tage eines Kalenderjahres. § 52 Abs 6: nicht für unter 18-Jährige.
+@key 10000568/p52/abs6 -/
+def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (minderjaehrig : Bool) (tage vorher : Nat) : Beitrag :=
+  Krankenanstalten.Kostenbeitrag.betrag (satzCent jahr) hoechstdauer
+    { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := minderjaehrig,
+      befreit := a.befreit }
+
+/-- 2026 kostet kein Jahr mehr als 335,50 Euro. -/
+theorem hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorher c : Nat)
+    (h : betrag 2026 p a m tage vorher = .cent c) : c ≤ 33550 := by
+  unfold betrag Krankenanstalten.Kostenbeitrag.betrag at h
+  split at h
+  · cases h; omega
+  · split at h
+    · cases h; omega
+    · cases h
+    · simp [satzCent] at h
+      subst h
+      have := zaehltage_le_hoechst hoechstdauer
+        { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := m, befreit := a.befreit }
+      simp only [hoechstdauer] at this ⊢
+      omega
+
+/-- Musterfälle nur für die Beispiele. -/
+def musterPflicht : Pflicht := ⟨true, true, false⟩
+def musterAusnahmen : Ausnahmen := ⟨false, false, false, false, false⟩
+
+example : betrag 2026 musterPflicht musterAusnahmen false 40 0 = .cent 33550 := by decide
+/-- Anwendung von `hoechstens_2026`. -/
+example : (33550 : Nat) ≤ 33550 :=
+  hoechstens_2026 musterPflicht musterAusnahmen false 40 0 33550 (by decide)
+example : betrag 2027 musterPflicht musterAusnahmen false 40 0 = .cent 34725 := by decide
+example : betrag 2026 musterPflicht musterAusnahmen false 1 24 = .cent 1342 := by decide
+example : betrag 2026 musterPflicht musterAusnahmen false 1 25 = .cent 0 := by decide
+example : betrag 2025 musterPflicht musterAusnahmen false 3 0 = .keinBetragErfasst := by decide
+example : betrag 2026 musterPflicht musterAusnahmen true 3 0 = .cent 0 := by decide
+example : betrag 2026 { musterPflicht with allgemeineKlasse := false } musterAusnahmen false 3 0 = .cent 0 := by decide
+example : betrag 2026 { musterPflicht with lkfFonds := false } musterAusnahmen false 3 0 = .cent 0 := by decide
+example : betrag 2026 { musterPflicht with lkfFonds := false, gebuehrenZurGaenze := true } musterAusnahmen
+    false 3 0 = .cent 4026 := by decide
+example : betrag 2026 musterPflicht { musterAusnahmen with rezeptgebuehrBefreit := true } false 3 0 = .cent 0 := by
+  decide
+example : betrag 2026 musterPflicht { musterAusnahmen with lebensbedarfHilfe := true } false 3 0 = .cent 0 := by
+  decide
+example : betrag 2026 musterPflicht { musterAusnahmen with behindertenhilfeStaendig := true } false 3 0
+    = .cent 0 := by decide
+example : betrag 2026 musterPflicht { musterAusnahmen with organspende := true } false 3 0 = .cent 0 := by decide
+example : betrag 2026 musterPflicht { musterAusnahmen with mutterschaft := true } false 3 0 = .cent 0 := by decide
+example : pflegetage 10 11 = some 2 := by decide
+example : pflegetage 10 10 = some 1 := by decide
+example : pflegetage 10 9 = none := by decide
+
+end AustrianLawLean.OoeKAG.Kostenbeitrag
