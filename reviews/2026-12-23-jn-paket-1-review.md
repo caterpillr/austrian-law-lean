@@ -208,3 +208,7 @@ Doppelte Satznamen aus dem ersten Stand umbenannt (`laienrichter_alter_grenzen`,
 **Mutation** (`tools/mutiere.py -j 1`): InlaendischeGerichtsbarkeit 75 gültig, 6 überlebt (4 Datum `heute`, 2 in `gerichtsbarkeitSchonGegeben`, die danach mit `vorbedingung_je_lage` gebunden wurden: 4 von 4 getötet). RichterAblehnung 203 gültig, 10 überlebt: 4 Datum `stichtagHeute`, 6 in `entscheidet` und `rekursGericht` an Argumenten, die bei Beschlüssen und bei Landes- oder Handelsgerichten das Ergebnis nicht ändern. Abstimmung 45 gültig, 1 überlebt (`hatMehrheit`: `ergebnisBestaetigt` ist dieselbe Rechnung wie `mehrheit`). `Laienrichter.zuEntheben` 5 von 5 getötet. Die übrigen Definitionen sind unverändert.
 
 **Offen:** VwGH, VfGH und die nicht gesichteten Treffer; BGBl. I Nr. 50/2025, 140/1997 und 98/2001 im Volltext; Gate und Vollbau.
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `7c80d39e` (EheG Paket 1, JN Paket 1 und PR #1306 gemeinsam): alle 18 Spalten 0, Negativkontrollen eingeschlossen.
