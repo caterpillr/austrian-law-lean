@@ -1,11 +1,8 @@
 # Befunde
 
-Formalisieren macht Dinge sichtbar, die beim Lesen leicht untergehen: Stichtage, Rundungen, Grenzfälle,
-Lücken zwischen Gesetzen. Hier stehen die Befunde, nach denselben Themen geordnet wie die
-[Fragen](fragen.html) und [Fälle](faelle.html). Jeder Befund nennt die Bestimmung und, wo es ihn gibt, den
-bewiesenen Satz in Lean; seine Unterseite zeigt dazu die betroffenen Normen mit Link ins RIS, den Wortlaut aus dem
-Modul, den Lean-Code der Sätze mit Link auf Doku und Quelltext und, wo es sie gibt, die Meldung bei Offenes Recht und den
-Eintrag im Register der Befunde (`Befunde.Register`). Was „im Modell“ gilt, hängt an den Annahmen der jeweiligen Datei.
+Wer ein Gesetz Wort für Wort in Regeln übersetzt, stolpert über Dinge, die beim Lesen leicht untergehen: Stichtage, Rundungen, Grenzfälle, Lücken zwischen
+Gesetzen. Hier stehen diese Funde, nach Themen geordnet. Jeder hat eine eigene Seite mit den betroffenen Bestimmungen und den Beweisen. Die Aussagen gelten
+im Modell, keine Rechtsauskunft.
 
 ## 1. Familie und Erbe
 
