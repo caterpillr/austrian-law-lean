@@ -1031,13 +1031,13 @@ def befund_bausteine(titel: str, koerper: str, rel_url: str, modul_seiten: dict[
                 seite_modul = next((inhalt_seite(d, modul_seiten) for d in n.get("dateien", [])
                                     if d in norm_dateien and inhalt_seite(d, modul_seiten)), None)
                 if seite_modul:
-                    ziele.append(f"[Module zum Gesetz]({seite_modul})")
+                    ziele.append(f"[Lean-Code zum Gesetz]({seite_modul})")
             notiz = f" ({n['notiz']})" if n.get("notiz") and len(n["notiz"]) <= 120 else ""
             zeilen.append(f"- **{norm_name(n)}**{notiz}: " + " · ".join(ziele))
         teile.append("## Betroffene Bestimmungen\n\n" + "\n".join(zeilen))
     elif normen:
-        seiten_modul = sorted({s for d in norm_dateien if (s := inhalt_seite(d, modul_seiten))})
-        verweis = " und ".join(f"[Module zum Gesetz]({s})" for s in seiten_modul[:2])
+        seiten_modul = sorted({(Path(d).parts[1].removesuffix(".lean"), s) for d in norm_dateien if (s := inhalt_seite(d, modul_seiten))})
+        verweis = " und ".join(f"[Lean-Code zu {g}]({s})" for g, s in seiten_modul[:2])
         teile.append(f"## Betroffene Bestimmungen\n\nDer Befund stützt sich auf {len(normen)} Bestimmungen"
                      + (f" ({verweis})." if verweis else "."))
     wortlaut = befund_wortlaut(norm_dateien, [n for n in normen if "nummer" in n] if aus_text else [], koerper)
@@ -1135,6 +1135,15 @@ def befund_ort(ueberschrift: str, dateien: list[str]) -> tuple[int, str]:
     return nr, Path(passend[0]).with_suffix("").parts[1] if passend else "Übergreifend"
 
 
+def ohne_satznamen(text: str) -> str:
+    """Der Text eines Befunds ohne die Lean-Namen in Klammern (`(`satz_a`, `satz_b`)` oder am Ende einer Klammer): Die Seite
+    zeigt diese Sätze eingeklappt darunter. Namen, die im Satz selbst stehen, bleiben."""
+    name = r"(?:(?:Satz|Sätze|siehe) )?`[A-Za-z][\w.']*`"
+    liste = rf"{name}(?:(?:,| und|;|, und)\s+{name})*"
+    text = re.sub(rf"\s*\({liste}\)", "", text)
+    return re.sub(rf"[,;]\s+{liste}(?=\))", "", text)
+
+
 def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
                    nor_seiten: dict[str, str] | None = None) -> tuple[str, list[dict], list[dict]]:
     """Zerlegt `site/befunde.md`: Jeder Listenpunkt „- **Titel.** Text“ unter einer Überschrift „## …“ wird
@@ -1168,9 +1177,9 @@ def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
             zurueck = (f'<p class="quelle"><a href="../{thema_url}">← {html.escape(thema)}</a> · '
                        '<a href="../befunde.html">Alle Befunde</a></p>\n\n')
             md = (zurueck + f"# {titel}\n\n<div class=\"befund-was\" markdown=\"1\">\n{BEFUND_WAS}\n</div>\n\n*Thema: {thema}*\n\n"
-                  f"{koerper}\n\n{b['md']}\n\n"
+                  f"{ohne_satznamen(koerper)}\n\n{b['md']}\n\n"
                   "Keine Rechtsauskunft.\n\n" + zurueck)
-            klar = re.sub(r"[*`]", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", koerper))
+            klar = re.sub(r"[*`]", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", ohne_satznamen(koerper)))
             klar = re.sub(r"\s+", " ", klar).strip()
             grenze = 140 - (len(b["karte"]) + 3 if b["karte"] else 0)
             kurz = klar if len(klar) <= grenze else klar[:grenze].rsplit(" ", 1)[0] + " …"
