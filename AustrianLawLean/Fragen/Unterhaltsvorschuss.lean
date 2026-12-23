@@ -54,7 +54,9 @@ open UVG.Voraussetzungen in
 /-- **Frage:** Mein Sohn lebt bei mir und dem Vater, der nicht zahlt, obwohl ein Titel besteht. Gibt es
     Unterhaltsvorschuss?
     **Antwort:** Nein, wer mit dem Unterhaltsschuldner im gemeinsamen Haushalt lebt, hat keinen Anspruch
-    (§ 2 Abs 2 Z 1 UVG). -/
+    (§ 2 Abs 2 Z 1 UVG). Auch der Unterstützungsfonds für Alleinerziehende (UFG-AE, seit 1. Juli 2026) hilft nicht
+    weiter, wenn die Eltern als Paar zusammenleben: Dann ist die Mutter oder der Vater dort nicht alleinerziehend
+    (§ 2 Z 1 UFG-AE); Härtefälle nach § 5 Abs 3 sind nicht modelliert. -/
 theorem frage_gemeinsamer_haushalt :
     pruefe { minderjaehrig := true, aufenthaltInland := true, staat := .oesterreichisch,
              imHaushaltMitSchuldner := true }
