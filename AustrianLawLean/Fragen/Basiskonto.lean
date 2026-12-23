@@ -1,4 +1,5 @@
 import AustrianLawLean.VZKG.Basiskonto
+import AustrianLawLean.VZKG.Valorisierung
 import AustrianLawLean.VZKG.Kontowechsel
 
 /-!
@@ -42,11 +43,20 @@ theorem frage_basiskonto_frist : entscheidungRechtzeitig 11 = false := by
 
 open VZKG.Basiskonto in
 /-- **Frage:** Meine Bank verlangt für das Basiskonto 150 Euro im Jahr. Ist das erlaubt, wenn ich nicht
-    zu den besonders schutzbedürftigen Verbrauchern zähle? **Antwort:** Nein, im Gesetzestext liegt die
-    Grenze bei 80 Euro pro Jahr (§ 26 Abs 1 VZKG); die Beträge ändern sich nach § 26 Abs 3 ab 1. 1. 2019 alle
-    zwei Jahre mit dem VPI 2015, eine Kundmachung der neuen Beträge ist im Bundesgesetzblatt nicht auffindbar;
-    die heutige Grenze liegt vermutlich höher und ist im Modell nicht festgestellt (Issue #57). -/
+    zu den besonders schutzbedürftigen Verbrauchern zähle? **Antwort:** Nein, der Gesetzestext nennt 80 Euro pro
+    Jahr (§ 26 Abs 1 VZKG). Die Beträge ändern sich nach § 26 Abs 3 ab 1. 1. 2019 alle zwei Jahre mit dem VPI
+    2015; 150 Euro liegen auch über dem, was die Rechnung aus den veröffentlichten Indexzahlen für 2026 ergibt
+    (106,51 Euro, `VZKG/Valorisierung.lean`), und über den 83,45 Euro der Finanzmarktaufsicht. -/
 theorem frage_basiskonto_entgelt : entgeltZulaessig gesetzlich false 15000 = false := by
+  decide
+
+open VZKG.Valorisierung in
+/-- **Frage:** Meine Bank verlangt 2026 für das Basiskonto 95 Euro im Jahr, ich zähle nicht zu den besonders
+    schutzbedürftigen Verbrauchern. Ist das erlaubt? **Antwort:** Offen. Der Gesetzestext nennt 80 Euro, die
+    Finanzmarktaufsicht 83,45 Euro, die Rechnung nach § 26 Abs 3 aus den Indexzahlen der Statistik Austria
+    ergibt 106,51 Euro. Die vorgeschriebene Kundmachung der neuen Beträge im Bundesgesetzblatt wurde nicht
+    gefunden. -/
+theorem frage_basiskonto_95 : urteil 2026 false 9500 = .offen := by
   decide
 
 open VZKG.Basiskonto in

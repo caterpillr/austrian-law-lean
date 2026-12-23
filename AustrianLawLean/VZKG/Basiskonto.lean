@@ -154,10 +154,9 @@ BGBl. II Nr. 255/2016 (Verordnung nach § 26 Abs 2) und Gesetze, die das VZKG nu
 ZaDiG 2018, FM-GwG, Sanktionengesetz 2024, VKrG 2026); keine Kundmachung der Beträge nach Abs 3. Ob die Änderung
 kraft Gesetzes eintritt oder erst mit der Kundmachung, ist ohne Rechtsprechung nicht entschieden; das Modell
 rechnet daher **keine** Beträge hoch. `valorisiere` bildet nur die Rechenregel des Abs 3 ab (Indexzahlen als
-Parameter). Sekundärquellen nennen Beträge für 2026 und schreiben sie der Finanzmarktaufsicht zu; sie sind nicht an einer
-amtlichen Quelle geprüft (die Seite der Finanzmarktaufsicht war aus dieser Sitzung nicht erreichbar) und stehen
-deshalb weder hier noch im Modell. Was helfen würde: die FMA-Verlautbarung
-selbst oder eine Entscheidung, die einen valorisierten Betrag nennt.
+Parameter). Die Beträge, die Finanzmarktaufsicht und Sozialministerium nennen (83,45 und 41,73 Euro), und die
+Rechnung aus den veröffentlichten Indexzahlen stehen getrennt in `VZKG/Valorisierung.lean` (Stand 23. 12. 2026);
+welche Beträge gelten, bleibt offen.
 
 **Verordnung nach § 26 Abs 2 (Korrektur):** Sie liegt vor, nämlich BGBl. II Nr. 255/2016 (in Kraft seit
 18. 9. 2016, bis 9. 12. 2026 unverändert). `Schutzgruppen.schutzbeduerftig` bildet ihre 13 Gruppen als Bool-Parameter ab; die
