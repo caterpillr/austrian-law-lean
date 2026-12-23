@@ -1610,6 +1610,7 @@ import AustrianLawLean.Fragen.Journalisten
 import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
 import AustrianLawLean.Fragen.JugendschutzGrenzminute
 import AustrianLawLean.Fragen.JugendschutzLaender
+import AustrianLawLean.Fragen.Jugendstrafrecht
 import AustrianLawLean.Fragen.JungeErwachsene
 import AustrianLawLean.Fragen.KaerntnerJugendschutz
 import AustrianLawLean.Fragen.Kammerumlagen
@@ -2171,7 +2172,17 @@ import AustrianLawLean.IO.Sanierung
 import AustrianLawLean.IO.Schuldenregulierung
 import AustrianLawLean.IVFFondsG.Anspruch
 import AustrianLawLean.Jagd
+import AustrianLawLean.JGG.Diversion
+import AustrianLawLean.JGG.Geltung
+import AustrianLawLean.JGG.GesetzlicherVertreter
+import AustrianLawLean.JGG.Haft
+import AustrianLawLean.JGG.Schuldspruch
+import AustrianLawLean.JGG.Strafdrohung
 import AustrianLawLean.JGG.Strafmuendigkeit
+import AustrianLawLean.JGG.Verfahren
+import AustrianLawLean.JGG.Verteidigung
+import AustrianLawLean.JGG.Vollzug
+import AustrianLawLean.JGG.Zustaendigkeit
 import AustrianLawLean.JN.Abstimmung
 import AustrianLawLean.JN.Adoptionszustaendigkeit
 import AustrianLawLean.JN.AllgemeinerGerichtsstand
