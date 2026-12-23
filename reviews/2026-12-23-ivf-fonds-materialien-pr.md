@@ -67,3 +67,11 @@ Die Voraussetzung `altfall a = false` kam in drei allgemeine Sätze, die Docstri
 | Klasse 3 (Reichweite von `altfall`) | Unter „Geltungsbeginn“ ergänzt: die ganze Prüfung ist für Altfälle offen. |
 | Klasse 4 (§ 4 seit 7. 7. 2021, BGBl. I Nr. 129/2021) | Am RIS-Text von § 4 (`NOR40235176`: Inkrafttreten 07.07.2021, zuletzt geändert durch BGBl. I Nr. 129/2021) bestätigt. |
 | Klasse 4 (Ausschussberichte 450 und 551) | Im Modulkopf als auf parlament.gv.at gelesen ausgewiesen; in dieser Prüfung nicht nachgelesen. Unverändert. |
+
+## Nachtrag (Schlussdurchsicht, 23. 12. 2026)
+
+* Ausschussberichte 450 BlgNR 25. GP und 551 BlgNR 24. GP auf parlament.gv.at nachgelesen: Die beiden Aussagen im Modulkopf
+  stimmen. 450 sagt zum IVF-Fonds-Gesetz nur allgemein, dass es an die Rechtsprechung angepasst wird; die Begründung in 551
+  betrifft nur die Abänderung des § 7.
+* Zur Sterilität bei zwei Frauen fehlte der Eintrag unter ‚Spannungen‘ (Vorschlag in Issue #1064). Er ist ergänzt; das
+  Ergebnis des Modells ändert sich nicht.

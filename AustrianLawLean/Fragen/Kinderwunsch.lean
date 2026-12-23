@@ -90,8 +90,8 @@ theorem frage_partnerin_steril :
 
 open IVFFondsG.Anspruch in
 /-- **Frage:** Von unseren vier Versuchen endete einer mit einer dokumentierten Eileiterschwangerschaft. Zahlt der Fonds einen
-    fünften? Die anderen drei waren erfolglos, die übrigen Voraussetzungen sind erfüllt. **Antwort:** Offen, wenn die Eileiterschwangerschaft behandelt werden musste. Nach den Erläuterungen (464 BlgNR 24. GP)
-    ist dann von einer Schwangerschaft auszugehen; § 1a Abs 2 verlangt aber eine „intakte Schwangerschaft“. -/
+    fünften? Die anderen drei waren erfolglos, die übrigen Voraussetzungen sind erfüllt. **Antwort:** Offen, wenn die
+    Eileiterschwangerschaft behandelt werden musste. Nach den Erläuterungen (464 BlgNR 24. GP) ist dann von einer Schwangerschaft auszugehen; § 1a Abs 2 verlangt aber eine „intakte Schwangerschaft“. -/
 theorem frage_nach_eileiterschwangerschaft :
     anspruchW { muster with bisher := [erfolglos, erfolglos, eileiter, erfolglos] } = .offen := by
   decide

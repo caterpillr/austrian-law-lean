@@ -115,6 +115,18 @@ Schwangerschaft auszugehen‘ (Zitat oben); ebenso ErläutRV 369 BlgNR 22. GP zu
 **Modell:** Keine der Lesarten ist entschieden: `Antrag.eileiterZaehlt` ist eine Wertung mit Voreinstellung `offen`
 (`fuenfter_nach_eileiter`). Eine gerichtliche Entscheidung dazu wurde nicht gefunden (Abfrage unter Rechtsprechung).
 
+### Der Wortlaut sagt nicht, bei welcher von zwei Frauen die Sterilität vorliegen muss, die Erläuterungen verlangen sie bei der Frau, die das Kind austragen will
+**Art:** Materialien
+
+**Wortlaut:** § 4 Abs 1 Z 1 „bei Sterilität der Frau“; dagegen nennt § 4 Abs 4 Z 1 für das Alter ausdrücklich „die Frau, die
+beabsichtigt das Kind auszutragen“ (`NOR40235176`).
+
+**Materialien:** ErläutRV 445 BlgNR 25. GP, zu § 1a Abs 1: ‚sofern bei der Frau, die beabsichtigt das Kind auszutragen, eine
+der medizinischen Indikationen gemäß § 4 Abs. 1 Z 1 vorliegt‘ (Zitat oben).
+
+**Modell:** folgt den Erläuterungen (**Lesart**); `nur_partnerin_steril` zeigt den Unterschied zur Lesart, nach der jede der
+beiden genügt. Eine gerichtliche Entscheidung dazu wurde nicht gefunden (Abfrage unter Rechtsprechung).
+
 ## Geltungsbeginn
 
 Das Modell rechnet mit der geltenden Fassung. § 1a gilt in ihr seit 24. 2. 2015 (FMedRÄG 2015, BGBl. I Nr. 35/2015; seit
