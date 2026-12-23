@@ -28,6 +28,12 @@ Lesarten (der Wortlaut entscheidet sie nicht):
 Nicht modelliert: Aufgaben und Lehrpersonen (§§ 3 und 4), Leitung und Organisation der Landesmusikschulen, Statut des O.ö. Landesmusikschulwerkes,
 Förderungsvereinbarungen mit Gemeinden (§ 11), Musikschulbeirat, Musikschulplan (§ 14).
 
+## Geltungsbeginn
+
+§ 2 Abs 5 gilt seit der Stammfassung des Gesetzes vom 28. Juni 1977 (RIS-Fassungsdatum § 2; Änderung LGBl Nr 134/2021 betrifft andere
+Bestimmungen). Gelesen: die Überschrift des Übergangsparagraphen (§ 16) nur dem Namen nach (offen). Vor dem Stichtag der Stammfassung
+gibt `ermaessigungNachStammfassung` `none` aus.
+
 ## Rechtsprechung
 
 Abfrage im RIS am 23. Dezember 2026 (Justiz, Vwgh, Vfgh, Lvwg; Norm „Oö. Musikschulgesetz“ und „Musikschulgesetz“, Land Oberösterreich,
@@ -43,6 +49,7 @@ Lvwg mit Bundesland gesetzt): keine Treffer.
 namespace AustrianLawLean.OoeMSchG.Schulgeld
 
 open AustrianLawLean.Grundlagen.Wertung
+
 
 /-- Ermäßigung oder Erlass nach § 2 Abs 5: nur auf Antrag, und nur in berücksichtigungswürdigen Fällen. Ohne Antrag ist keine
     Ermäßigung nach dieser Norm vorgesehen (Lesart, Dateikopf): `nein`. Mit Antrag entscheidet die Wertung „berücksichtigungswürdig“. -/
@@ -67,5 +74,12 @@ example : ermaessigungNachAntrag true .offen = .offen := rfl
 
 /-- Beispiel: Ohne Antrag: ‚nein‘, auch bei festgestellter Berücksichtigungswürdigkeit. -/
 example : ermaessigungNachAntrag false .ja = .nein := rfl
+
+/-- Ermäßigung zum Stichtag: ab der Stammfassung vom 28. Juni 1977 die Antwort aus `ermaessigungNachAntrag`, davor `none` (nicht geprüft). -/
+def ermaessigungNachStammfassung (stichtagNachStammfassung : Bool) (antrag : Bool) (beruecksichtigungswuerdig : Wertung) : Option Wertung :=
+  if stichtagNachStammfassung then some (ermaessigungNachAntrag antrag beruecksichtigungswuerdig) else none
+
+/-- Vor der Stammfassung gibt das Modell keine Antwort (ausgewiesen: nicht geprüft). -/
+theorem vor_stammfassung_nicht_geregelt (a : Bool) (g : Wertung) : ermaessigungNachStammfassung false a g = none := rfl
 
 end AustrianLawLean.OoeMSchG.Schulgeld
