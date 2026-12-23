@@ -1377,11 +1377,15 @@ import AustrianLawLean.FinStrG.Datentraeger
 import AustrianLawLean.FinStrG.Durchsuchung
 import AustrianLawLean.FinStrG.Eingangsabgaben
 import AustrianLawLean.FinStrG.Einleitung
+import AustrianLawLean.FinStrG.Entschaedigung
 import AustrianLawLean.FinStrG.Erkenntnis
 import AustrianLawLean.FinStrG.FruehereStrafen
+import AustrianLawLean.FinStrG.Geldstrafenvollzug
 import AustrianLawLean.FinStrG.Geltung
 import AustrianLawLean.FinStrG.Haftung
 import AustrianLawLean.FinStrG.Hinterziehung
+import AustrianLawLean.FinStrG.Jugendverfahren
+import AustrianLawLean.FinStrG.Kosten
 import AustrianLawLean.FinStrG.Monopol
 import AustrianLawLean.FinStrG.Ordnungswidrigkeiten
 import AustrianLawLean.FinStrG.Qualifikation
@@ -1394,7 +1398,9 @@ import AustrianLawLean.FinStrG.Spruchsenate
 import AustrianLawLean.FinStrG.Strafarten
 import AustrianLawLean.FinStrG.Strafrahmen
 import AustrianLawLean.FinStrG.Strafverfuegung
+import AustrianLawLean.FinStrG.Strafvollzug
 import AustrianLawLean.FinStrG.Tatbestand
+import AustrianLawLean.FinStrG.Tilgung
 import AustrianLawLean.FinStrG.Untersuchungshaft
 import AustrianLawLean.FinStrG.Untersuchungsverfahren
 import AustrianLawLean.FinStrG.Verband
@@ -1556,6 +1562,7 @@ import AustrianLawLean.Fragen.FinanzstrafrechtFolgen
 import AustrianLawLean.Fragen.FinanzstrafrechtRechte
 import AustrianLawLean.Fragen.FinanzstrafrechtRechtsmittel
 import AustrianLawLean.Fragen.FinanzstrafrechtVerfahren
+import AustrianLawLean.Fragen.FinanzstrafrechtVollzug
 import AustrianLawLean.Fragen.FirmenbuchGericht
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender

@@ -28,7 +28,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StVG/Strafzeit.lean"
+        "AustrianLawLean/StVG/Strafzeit.lean",
+        "AustrianLawLean/FinStrG/Strafvollzug.lean"
       ],
       "notiz": "Anordnung des Vollzugs, Strafantritt und Aufschub (Fassung seit 1.11.2026)"
     },
@@ -42,7 +43,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/StVG/Strafzeit.lean"
+        "AustrianLawLean/StVG/Strafzeit.lean",
+        "AustrianLawLean/FinStrG/Strafvollzug.lean"
       ],
       "notiz": "Aufschub bei gemeinnützigen Leistungen"
     },
