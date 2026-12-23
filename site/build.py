@@ -316,7 +316,7 @@ THEMA_GESETZ = {
        "UFGAE Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG",
     3: "TGVG MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
        "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG TirCampG VbgCampG BgldCampG SbgGVG StmkGVG VGVG "
-       "Bauordnung BglGVG KGVG NoeGVG OoeGVG BgldWFG KtnWBFG OoeWBFG SbgWFG StmkWFG TirWFG VbgWBFG KtnStrG OoeStrG StmkStrG TirStrG NOeStrG VbgStrG SbgStrG BgldStrG StudHG",
+       "Bauordnung WrAufzG KtnAG TirAufzHG OoeAufzG NOeAufzO BglGVG KGVG NoeGVG OoeGVG BgldWFG KtnWBFG OoeWBFG SbgWFG StmkWFG TirWFG VbgWBFG KtnStrG OoeStrG StmkStrG TirStrG NOeStrG VbgStrG SbgStrG BgldStrG StudHG",
     4: "BSpG ABGB FAGG KSchG VGG PRG VKrG TNG AStG ZivMediatG EO PHG ZaDiG VZKG VersVG KHVG VOEG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
        "NOeJagdG OoeJagdG StmkFischG WRG ForstG Naturschutz AWG UVPG IGL LMSVG "
        "BgldJagdG StmkJagdG TirJagdG VbgJagdG KtnFischG SbgFischG TirFischG VbgFischG WrFischG SbgJagdG KtnJG WrJagdG",
@@ -325,7 +325,7 @@ THEMA_GESETZ = {
        "ElAbgG ErdgasAbgG KohleAbgG EnAbgVergG EKBSG EKBFG Energieabgaben TabStG AlkStG BierStG TabMG SchaumwStG KfzStG "
        "WrTanzG OoeTanzG StmkTanzG WKG AKG LWKammer WerbeAbgG KatFG DigiStG StabAbgG MinBestG ZuwAbgG VfGG VwGG BVwAbgV KGG PunzG TAeG ZTG FSchStG TourismusAbg GemeindeAbg AbgEO "
        "BgldBuG KtnBuG NOeBuG StmkBuG WrBuG Tanzschulen TSchischG",
-    6: "AGesVG AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG GSpG BStMG WrParkG WrVG "
+    6: "AGesVG AVG VStG VwGVG ZustG StGB StPO GSchG JGG SMG SPG StVO FSG KFG WaffG TSchG TilgG StRegG GSpG BStMG WrParkG WrVG "
        "NOeVAG StmkVAG KtnVAG NOeHHG WrTHG TNRSG VOG LFG GelverkG KflG GuetbefG SeilbG SchFG StVG BewHG EisbG WLSG StLSG OoePolStG Landespolizeistrafrecht "
        "FSGGV LandesProstitution KtnProstG NOeProstG StmkProstG WrProstG WrWettG StEG",
     7: "BVG EMRK StGG DSG DSGVO NRWO GemeindeWahl SbgGWO BgldGWO StmkGWO KtnLWO LTWO SbgLTWO TirLTWO WEviG BPraesWG EuWO PartG VAbstG VBefrG VoBG MeldeG StbG PassG AsylG IntG NAG FPG BFAVG IFG UIG ORFBeitrG ZDG WG HGG "
@@ -1744,6 +1744,7 @@ FRAGEN_GRUPPE = {
     "Alleinerziehende": 2,  # AustrianLawLean/Fragen/Alleinerziehende.lean
     "Bergfuehrer": 2, "Ortsbild": 2, "Rettungsdienst3": 2, "Krankenanstalten": 1,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst; Spital wie KAKuG
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
+    "Aufzuege": 2,  # AustrianLawLean/Fragen/Aufzuege.lean (Landesrecht: Aufzüge und Hebeanlagen)
     "Haftentschaedigung": 6,
     "OGAnmeldungBeteiligung": 5, "OGGesellschafterpflichtenAllaussagen": 5, "OGGeschaeftsfuehrungAllaussagen": 5, "OGGewinn": 5, "UmlaufvermoegenAllaussagen": 5, "AnhangAngabenAllaussagen": 5, "Konzernabschluss": 5, "AssoziierteAllaussagen": 5,
     # Lohnsteuer (§§ 69 bis 82a, 96, 128, 129 EStG) und Umsatzsteuer: Allaussagen
@@ -1751,6 +1752,7 @@ FRAGEN_GRUPPE = {
     "LohnkontoEinbehaltungAllaussagen": 2, "LohnsteuerBesondereAllaussagen": 2, "KapitalertragsteuerAbfuhr": 5,
     "UStGSonderregelungenAllaussagen": 5, "VeranlagungAllaussagen": 5,
     "Mediation": 4, "Grundstuecksteilung": 3, "Journalisten": 2, "Katastrophenfonds": 5,
+    "Register": 6,  # AustrianLawLean/Fragen/Register.lean (Strafregister, Strafrecht)
     # Fragen.lean (Abschnitte)
     "Wahlrecht": 7, "Eigentum": 4, "Verfassungsgesetze": 7, "Jugendschutz": 2, "Einkommensteuer": 5,
     "Altersgrenzen im Bundesrecht": 2, "Vereinsrecht und Statutenprüfung": 5,

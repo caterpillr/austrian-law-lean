@@ -258,7 +258,7 @@ theorem versuch_wie_stgb_aufbau (s : Schuldform) (nah untauglich : Bool) (r : Ru
 /-- **Befund (§ 14 Abs 2 lit a gegen § 29 Abs 3 lit a):** Eine Verfolgungshandlung am Tag 100, von der auf der Täterseite niemand weiß: Der Rücktritt am Tag 110 befreit noch, die Selbstanzeige am Tag 110 nicht mehr. -/
 theorem verfolgung_unbekannt_ruecktritt_ja_selbstanzeige_nein :
     zurueckgetreten { musterRuecktritt with beendet := true, erfolgAbgewendet := true, verfolgungGesetzt := true } = .ja ∧
-    Selbstanzeige.ergebnis { einlangen := 110, verfolgungshandlung := some 100, schuld := .vorsatz } = .nichtStraffrei .verfolgungshandlungGesetzt := by
+    Selbstanzeige.ergebnis { einlangen := 110, entdeckung := .keineBekannte, verfolgungshandlung := some 100, schuld := .vorsatz } = .nichtStraffrei .verfolgungshandlungGesetzt := by
   decide
 
 end AustrianLawLean.FinStrG.Versuch

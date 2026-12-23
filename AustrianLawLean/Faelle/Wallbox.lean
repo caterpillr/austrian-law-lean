@@ -11,7 +11,8 @@ Lena ist Wohnungseigentümerin einer Wohnung und eines Tiefgaragenstellplatzes i
 20 Wohnungseigentümern. Sie hat ein Elektroauto und will an ihrem Stellplatz eine Wallbox zum Langsamladen
 (Ladeleistung wenige Kilowatt; ob eine Vorrichtung „Langsamladen“ ist, sagt das Gesetz nicht, hier ist
 es unstrittig) anbringen. Das Ladekabel führt über die Garagendecke durch allgemeine Teile der
-Liegenschaft zum Stromkasten, abgerechnet wird über einen eigenen Zähler. Am 10. Jänner 2027 schickt sie allen
+Liegenschaft zum Stromkasten, abgerechnet wird über einen eigenen Zähler. Im Haus gibt es
+keine Ladeanlage. Am 10. Jänner 2027 schickt sie allen
 19 anderen Wohnungseigentümern an ihre Anschrift ein Schreiben, das den Einbau klar und verständlich
 beschreibt und darauf hinweist, dass ein unterbliebener Widerspruch als Zustimmung gilt. 17 Eigentümer
 reagieren nicht, einer stimmt ausdrücklich zu. Der Nachbar von Stellplatz 8 widerspricht am 20. Februar
@@ -32,9 +33,14 @@ und Fristen (`WEG.Minderheit`), Rücklage (`WEG.Verwaltung`) und die Mehrheit na
   ist Lenas Wohnungseigentumsobjekt, die Leitung nimmt allgemeine Teile in Anspruch.
 * **Der Widerspruch des Nachbarn (`widerspruch_nachbar`):** Der E-Mail-Widerspruch vom 20. Februar ist
   rechtzeitig und in dauerhaft speicherbarer Form. Seine Zustimmung gilt damit nicht als erteilt; weil die
-  Änderung zum Langsamladen „jedenfalls“ nicht verweigert werden darf, wenn sie nichts schädigt (§ 16
+  Änderung zum Langsamladen „jedenfalls“ nicht verweigert werden darf, wenn sie nichts schädigt und kein Anschluss an
+  eine bestehende Einrichtung möglich und zumutbar ist (im Haus gibt es keine Ladeanlage; § 16
   Abs 2 Satz 3 Z 2), kann Lena das Gericht anrufen, das die Zustimmung ersetzt. Ein mündlicher Widerspruch
   oder einer nach dem 10. März hätte die Fiktion nicht gehindert (`widerspruch_zu_spaet_oder_muendlich`).
+* **Variante: schon eine Ladeanlage im Haus (`anlage_schon_vorhanden`):** Gibt es bereits eine Anlage, an die ein Anschluss
+  möglich und zumutbar ist, greift die „jedenfalls“-Regel nicht (ErläutRV 1174 BlgNR XXVII. GP, Zitat in
+  `WEG.Aenderung`). Dann muss das Gericht Übung des Verkehrs oder ein wichtiges Interesse prüfen.
+  Wer nicht widerspricht, gilt weiterhin als zustimmend (§ 16 Abs 5 nennt die Bedingung nicht).
 * **Wesentliche Beeinträchtigung (`wesentliche_beeintraechtigung`):** Auch ein Schweigender muss eine
   wesentliche und dauernde Beeinträchtigung seines Objekts nicht dulden (§ 16 Abs 5 letzter Satz). Die
   Fiktion macht die Wallbox in diesem Fall nicht rechtmäßig.
@@ -71,6 +77,8 @@ WEG 2002 § 16 (`NOR40263403`, in Kraft seit 1. September 2024), § 24 (`NOR4024
   die Versorgung „besser nützt“.
 * Das Gerichtsverfahren zur Ersetzung der Zustimmung, die elektrotechnische und behördliche Seite
   (Anschluss, Zähler, Mitwirkung nach § 16 Abs 3), Förderungen, Brandschutzfragen.
+* Ob eine bestehende Einrichtung da ist und ob ihr Anschluss zumutbar ist, sind Angaben (`ladePvAnschlussUnmoeglich`,
+  `anschlussUnzumutbar`).
 * Die Ladeleistung: Das Modell nimmt „Langsamladen“ als Eingabe (`ladestation true`). Der Wortlaut
   enthält keine Grenze in Kilowatt.
 * Die Kostenverteilung der gemeinsamen Ladeanlage (Verbrauchsabhängige Kosten; § 32 Abs 3 und 4), die
@@ -93,10 +101,21 @@ open WEG.Aenderung
     einer Beeinträchtigung schutzwürdiger Interessen versagt, „zur Folge hat“ (OGH RS0083236: nicht jede
     Beeinträchtigung steht entgegen, sondern nur eine wesentliche Beeinträchtigung, die das Verfügungsrecht
     zurücktreten lässt; die Trennung von „möglich“ und „Folge“ ist Auslegung, nicht Rechtssatz). Fremde Objekte sind nicht betroffen; daher bleiben `wesentlichUndDauernd := offen`
-    und `zumutbar := offen` unerheblich. -/
+    und `zumutbar := offen` unerheblich. Angenommen ist außerdem, dass es im Haus keine Ladeeinrichtung gibt, an die sie
+    anschließen könnte (`ladePvAnschlussUnmoeglich := ja`). -/
 def lenasWallbox : Aenderung :=
-  { art := .ladestation true, allgemeineTeile := true,
+  { art := .ladestation true, allgemeineTeile := true, ladePvAnschlussUnmoeglich := .ja,
     beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja }
+
+/-- Variante: Im Haus gibt es schon eine Ladeanlage, an die Lena anschließen kann (`ladePvAnschlussUnmoeglich := nein`) und
+    der Anschluss ist ihr zumutbar (`anschlussUnzumutbar := nein`, Annahme). Ohne Übung des Verkehrs und wichtiges Interesse
+    (Annahmen) ersetzt das Gericht die Zustimmung dann nicht; offen gelassen, hängt es an den Wertungen. -/
+theorem anlage_schon_vorhanden :
+    zustimmung { lenasWallbox with ladePvAnschlussUnmoeglich := .nein, anschlussUnzumutbar := .nein,
+                                   uebungDesVerkehrs := .nein, wichtigesInteresse := .nein } = .erforderlichVerweigerbar ∧
+    zustimmung { lenasWallbox with ladePvAnschlussUnmoeglich := .nein, anschlussUnzumutbar := .nein }
+      = .erforderlichErsetzungOffen := by
+  decide
 
 /-- Die Verständigung vom 10. Jänner 2027: übersandt (`uebersandt := true`), mit Hinweis auf die Rechtsfolge
     (`rechtsfolgenGenannt := true`, Voreinstellungen in Richtung `zustimmungFingiert`); angenommen (Wertung):

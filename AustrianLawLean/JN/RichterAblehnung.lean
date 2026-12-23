@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.JN.Geltung
 import AustrianLawLean.JN.Instanzenzug
+import AustrianLawLean.ZPO.Revisionsrekurs526
 
 /-!
 # Ausschließung und Ablehnung (§§ 19 bis 27 JN)
@@ -56,9 +57,11 @@ Abgefragt am 23. Dezember 2026, Justiz, mit Text, erste 30 Treffer: § 19 (110 T
 nicht abgefragt.
 
 Ausschließung (§ 20):
-* OGH **RS0045963**, **RS0046076**: auch ein Naheverhältnis zum Parteienvertreter schließt aus (Z 2).
+* OGH **RS0045963**, **RS0046076**: auch ein Verwandtschafts- oder Schwägerschaftsverhältnis zum Parteienvertreter schließt aus (Z 2).
 * OGH **RS0129010**: ein Angehöriger, der angestellter Anwalt der bevollmächtigten Rechtsanwalts-Gesellschaft ist, begründet allein keinen Ausschluss.
 * OGH **RS0045942**: auch eine bloße Kanzleigemeinschaft ohne Vollmacht nicht.
+* OGH **RS0045947** (1N508/94): wer nicht mehr Mieter ist und am Verfahren nicht teilgenommen hat, hat keine Parteistellung nach Z 1.
+* OGH **RS0108241**: Parteistellung nach Z 1 hat auch, wer als Partei vernommen werden müsste.
 * OGH **RS0115758**: erfasst ist auch das Verhältnis zum Nebenintervenienten.
 * OGH **RS0115757**: die Schwägerschaft überdauert die Auflösung der Ehe (vor der Einfügung des Abs 2 ergangen).
 * OGH **RS0045952**: was § 20 nicht aufzählt, schließt nicht aus (dort: Dienstnehmer der Republik).
@@ -69,7 +72,8 @@ Ablehnung (§§ 19, 21, 22):
 * OGH **RS0045992**: Kennenmüssen reicht nicht.
 * OGH **RS0045982**: auch verfahrensrechtliche Anträge führen zum Verlust.
 * OGH **RS0045962**: keine Frist zur Nachbringung der Begründung.
-* OGH **RS0111658**: ein unzulässiger Antrag gegen Mitglieder des OGH ist sofort zurückzuweisen, ohne Äußerung.
+* OGH **RS0111658**: wird die Befangenheit von Mitgliedern des OGH ausschließlich darauf gestützt, sie hätten als Spruchkörper in einer anderen, den
+  Ablehnenden betreffenden Sache unrichtig entschieden, ist der Antrag sofort zurückzuweisen, ohne Äußerung.
 
 Entscheidung und Rechtsmittel (§§ 23, 24):
 * OGH **RS0109137**, **RS0045997**: werden alle Richter eines Gerichtshofs abgelehnt, entscheidet der übergeordnete. **RS0046036**: beschlussunfähig erst,
@@ -94,7 +98,9 @@ Art: Ergänzung
 
 **Rechtsprechung:** **RS0045963**, **RS0046076**: auch das Verhältnis zum Bevollmächtigten schließt aus.
 
-**Modell:** folgt der Rechtsprechung (`ausschluss`); die Lesart allein nach dem Wortlaut steht daneben (`ausschlussNachWortlaut`).
+**Modell:** folgt der Rechtsprechung für das Verhältnis des § 20 Z 2 (`ausschluss`); für die anderen Ziffern, die sich auf die Partei beziehen, ist
+das Verhältnis zum Vertreter oder Nebenintervenienten `offen` (die Rechtssätze betreffen nur Z 2). Z 5 und die eigene Parteistellung hängen an
+keiner anderen Person. Die Lesart allein nach dem Wortlaut steht daneben (`ausschlussNachWortlaut`).
 
 ### Nichtigkeit erst ab Eintritt der Befangenheit
 
@@ -120,6 +126,11 @@ Das Recht geht nur wegen Befangenheit verloren; einen Ausschließungsgrund stell
 unanfechtbar, zurückweisende nur einmal. Die Endentscheidung darf der abgelehnte Richter in keinem Fall vor rechtskräftiger Zurückweisung fällen.
 
 ## Annahmen
+
+Der Tag, nach dem sich die Fassung des § 20 richtet, ist der Tag, an dem das Verfahren anhängig wurde (2. ErwSchG, BGBl. I Nr. 59/2017, Art 17 § 1:
+auf Verfahren anzuwenden, die nach dem 30. Juni 2018 anhängig werden). Für die Änderung von 2010 (FamRÄG 2009, BGBl. I Nr. 75/2009, und
+BGBl. I Nr. 135/2009) gibt es keine Übergangsregel für die JN; das Modell verwendet denselben Tag und liefert für die damals neuen Verhältnisse in
+älteren Verfahren `offen`.
 
 Verwandtschaftsgrade werden als Zahlen übergeben; die Grade selbst zählt das ABGB. Ein unmöglicher Grad liefert keine Antwort. Ob Befangenheit vorliegt,
 ist eine Wertung.
@@ -152,6 +163,8 @@ inductive Beziehung where
   | verwandtMitLebensgefaehrtenGerade (grad : Nat)
   | verwandtMitLebensgefaehrtenSeite (grad : Nat)
   | wahlOderPflegeelternKinder
+  /-- Bis 30. Juni 2018 (§ 20 Abs 1 Z 3 aF). -/
+  | pflegebefohlene
   | vertreteneSchutzberechtigtePerson
   | bevollmaechtigterEinerPartei
   | teilgenommenAnAngefochtenerEntscheidung
@@ -174,7 +187,7 @@ inductive Befund where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 20 Abs 1: die Ziffer des Verhältnisses nach heutigem Wortlaut. Eine Seitenlinie beginnt beim zweiten Grad, ein kleinerer ist unmöglich.
+/-- § 20 Abs 1: die Ziffer des Verhältnisses nach dem Wortlaut, der es nennt. Eine Seitenlinie beginnt beim zweiten Grad, ein kleinerer ist unmöglich.
 @key 10001697/p20/abs1/satz1
 @key 10001697/p20/abs1/z1
 @key 10001697/p20/abs1/z2
@@ -194,45 +207,63 @@ def ziffer : Beziehung → Befund
   | .verwandtMitLebensgefaehrtenSeite g => if g < 2 then .offen else if g ≤ 2 then .ausgeschlossen 2 else .keinAusschluss
   | .wahlOderPflegeelternKinder => .ausgeschlossen 3
   | .vertreteneSchutzberechtigtePerson => .ausgeschlossen 3
+  | .pflegebefohlene => .ausgeschlossen 3
   | .bevollmaechtigterEinerPartei => .ausgeschlossen 4
   | .teilgenommenAnAngefochtenerEntscheidung => .ausgeschlossen 5
   | .keineAufgezaehlte => .keinAusschluss
 
-/-- Ob die Beziehung in der jeweiligen Fassung des § 20 vorkommt. Eingetragene Partner und Lebensgefährten erst seit 1. Jänner 2010, die vertretenen
-schutzberechtigten Personen seit 1. Juli 2018 (vorher ‚Pflegebefohlene‘, nicht derselbe Kreis). Vor 1976 nicht gelesen. -/
-def wortlautAm (am : Datum) (b : Beziehung) : Bool :=
-  if Datum.lt am ⟨1976, 1, 1⟩ then false
+/-- Ob die Beziehung in der Fassung des § 20 vorkommt, die für ein an diesem Tag anhängig gewordenes Verfahren gilt. Eingetragene Partner und
+Lebensgefährten erst seit 1. Jänner 2010. ‚Pflegebefohlene‘ standen bis 30. Juni 2018 in Z 3, die vertretenen schutzberechtigten Personen erst
+in Verfahren, die nach dem 30. Juni 2018 anhängig wurden (nicht derselbe Kreis). Vor 1976 nicht gelesen. -/
+def wortlautAm (anhaengigGeworden : Datum) (b : Beziehung) : Bool :=
+  if Datum.lt anhaengigGeworden ⟨1976, 1, 1⟩ then false
   else match b with
     | .eingetragenerPartner | .lebensgefaehrte | .verwandtMitLebensgefaehrtenGerade _ | .verwandtMitLebensgefaehrtenSeite _ =>
-      Datum.le ⟨2010, 1, 1⟩ am
-    | .vertreteneSchutzberechtigtePerson => Datum.le ⟨2018, 7, 1⟩ am
+      Datum.le ⟨2010, 1, 1⟩ anhaengigGeworden
+    | .vertreteneSchutzberechtigtePerson => Datum.le ⟨2018, 7, 1⟩ anhaengigGeworden
+    | .pflegebefohlene => Datum.lt anhaengigGeworden ⟨2018, 7, 1⟩
     | _ => true
 
 /-- Ob ein nicht mehr bestehendes Verhältnis noch ausschließt: § 20 Abs 2 (Z 2 und 3, seit 2010), Z 4 und Z 5 schon nach ihrem Wortlaut. Die
 Schwägerschaft überdauert auch früher (RS0115757). Für Z 1 sagt das Gesetz nichts. -/
-def beendetAusgeschlossen (am : Datum) (b : Beziehung) : Befund :=
+def beendetAusgeschlossen (anhaengigGeworden : Datum) (b : Beziehung) : Befund :=
   match ziffer b with
   | .ausgeschlossen 1 => .offen
   | .ausgeschlossen 2 | .ausgeschlossen 3 =>
-    if Datum.le ⟨2010, 1, 1⟩ am || (match b with | .seitenlinieVerschwaegert _ => true | _ => false) then ziffer b else .offen
+    if Datum.le ⟨2010, 1, 1⟩ anhaengigGeworden || (match b with | .seitenlinieVerschwaegert _ => true | _ => false) then ziffer b else .offen
   | x => x
 
-/-- § 20 Abs 1 und 2 nach dem Wortlaut: nur das Verhältnis zur Partei selbst.
-@key 10001697/p20/abs2 -/
-def ausschlussNachWortlaut (am : Datum) (b : Beziehung) (person : Person) (bestehtNoch : Bool) : Befund :=
-  if person != .partei then .keinAusschluss
-  else if !wortlautAm am b then .offen
-  else if bestehtNoch then ziffer b
-  else beendetAusgeschlossen am b
+/-- Ob der Ausschlussgrund an keiner anderen Person hängt: die eigene Parteistellung des Richters (Z 1) und die Mitwirkung an der angefochtenen
+Entscheidung (Z 5). -/
+def ohneBezugsperson : Beziehung → Bool
+  | .selbstPartei => true
+  | .teilgenommenAnAngefochtenerEntscheidung => true
+  | _ => false
 
-/-- Nach der Rechtsprechung: Nebenintervenient und Parteienvertreter wie die Partei (RS0115758, RS0046076); angestellter Anwalt und Kanzleigenosse ohne
-Vollmacht nicht (RS0129010, RS0045942).
+/-- § 20 Abs 1 und 2 nach dem Wortlaut: nur das Verhältnis zur Partei selbst, außer der Grund hängt an keiner anderen Person.
+@key 10001697/p20/abs2 -/
+def ausschlussNachWortlaut (anhaengigGeworden : Datum) (b : Beziehung) (person : Person) (bestehtNoch : Bool) : Befund :=
+  if person != .partei && !ohneBezugsperson b then .keinAusschluss
+  else if !wortlautAm anhaengigGeworden b then .offen
+  else if bestehtNoch then ziffer b
+  else beendetAusgeschlossen anhaengigGeworden b
+
+/-- Nach der Rechtsprechung: ein Verhältnis des § 20 Z 2 zum Parteienvertreter oder Nebenintervenienten schließt wie zur Partei aus (RS0045963,
+RS0046076, RS0115758); für die anderen Ziffern, die sich auf eine Partei beziehen, ist es `offen`. Angestellter Anwalt und Kanzleigenosse ohne
+Vollmacht nicht (RS0129010, RS0045942). Z 5 und die eigene Parteistellung hängen an keiner anderen Person.
 @key 10001697/p20/abs1/z2
 @key 10001697/p20/abs2 -/
-def ausschluss (am : Datum) (b : Beziehung) (person : Person) (bestehtNoch : Bool) : Befund :=
-  match person with
-  | .partei | .nebenintervenient | .parteienvertreter => ausschlussNachWortlaut am b .partei bestehtNoch
-  | .angestellterAnwaltDerGesellschaft | .kanzleigenosseOhneVollmacht => .keinAusschluss
+def ausschluss (anhaengigGeworden : Datum) (b : Beziehung) (person : Person) (bestehtNoch : Bool) : Befund :=
+  let wiePartei := ausschlussNachWortlaut anhaengigGeworden b .partei bestehtNoch
+  if ohneBezugsperson b then wiePartei
+  else match person with
+    | .partei => wiePartei
+    | .nebenintervenient | .parteienvertreter =>
+      match wiePartei with
+      | .ausgeschlossen 2 => wiePartei
+      | .keinAusschluss => .keinAusschluss
+      | _ => .offen
+    | .angestellterAnwaltDerGesellschaft | .kanzleigenosseOhneVollmacht => .keinAusschluss
 
 def stichtagHeute : Datum := ⟨2026, 12, 23⟩
 
@@ -272,6 +303,28 @@ theorem vertreter_und_wortlaut :
       ausschluss stichtagHeute .ehegatte .nebenintervenient true = .ausgeschlossen 2 ∧
       ausschluss stichtagHeute .ehegatte .angestellterAnwaltDerGesellschaft true = .keinAusschluss ∧
       ausschluss stichtagHeute .ehegatte .kanzleigenosseOhneVollmacht true = .keinAusschluss := by decide
+
+/-- Zum Vertreter oder Nebenintervenienten belegt die Rechtsprechung nur Z 2; Z 5 und die eigene Parteistellung hängen an keiner Person.
+@key 10001697/p20/abs1/z3 -/
+theorem vertreter_nur_z2 :
+    ausschluss stichtagHeute .wahlOderPflegeelternKinder .parteienvertreter true = .offen ∧
+      ausschluss stichtagHeute .mitberechtigtVerpflichtetRegresspflichtig .nebenintervenient true = .offen ∧
+      ausschluss stichtagHeute .bevollmaechtigterEinerPartei .nebenintervenient true = .offen ∧
+      ausschluss stichtagHeute (.seitenlinieVerwandt 4) .nebenintervenient true = .ausgeschlossen 2 ∧
+      ausschluss stichtagHeute (.seitenlinieVerwandt 5) .parteienvertreter true = .keinAusschluss ∧
+      ausschluss stichtagHeute .teilgenommenAnAngefochtenerEntscheidung .parteienvertreter true = .ausgeschlossen 5 ∧
+      ausschluss stichtagHeute .selbstPartei .kanzleigenosseOhneVollmacht true = .ausgeschlossen 1 ∧
+      ausschlussNachWortlaut stichtagHeute .teilgenommenAnAngefochtenerEntscheidung .parteienvertreter true = .ausgeschlossen 5 ∧
+      ausschlussNachWortlaut stichtagHeute .wahlOderPflegeelternKinder .parteienvertreter true = .keinAusschluss := by decide
+
+/-- Der alte Kreis der Z 3 an den Grenztagen des 2. Erwachsenenschutz-Gesetzes.
+@key 10001697/p20/abs1/z3 -/
+theorem pflegebefohlene_stichtag :
+    ausschluss ⟨2018, 6, 30⟩ .pflegebefohlene .partei true = .ausgeschlossen 3 ∧ ausschluss ⟨2018, 7, 1⟩ .pflegebefohlene .partei true = .offen ∧
+      ausschluss ⟨2018, 6, 30⟩ .vertreteneSchutzberechtigtePerson .partei true = .offen ∧
+      ausschluss ⟨2018, 7, 1⟩ .vertreteneSchutzberechtigtePerson .partei true = .ausgeschlossen 3 ∧
+      ausschluss ⟨2009, 12, 31⟩ .pflegebefohlene .partei false = .offen ∧ ausschluss ⟨2010, 1, 1⟩ .pflegebefohlene .partei false = .ausgeschlossen 3 := by
+  decide
 
 /-- § 19: abgelehnt werden kann ein ausgeschlossener Richter (Z 1) oder einer, gegen dessen Unbefangenheit ein zureichender Grund spricht (Z 2).
 @key 10001697/p19/t1/satz1
@@ -336,9 +389,10 @@ theorem erklaerung_form :
       erklaerungOrdnungsgemaess true .andere true = false ∧ erklaerungOrdnungsgemaess false .schriftsatz true = false ∧
       erklaerungOrdnungsgemaess true .schriftsatz false = false := by decide
 
-/-- § 22 Abs 2: Der Richter hat sich zu äußern, außer beim unzulässigen Antrag gegen OGH-Mitglieder (RS0111658).
+/-- § 22 Abs 2: Der Richter hat sich zu äußern. Ausnahme nach RS0111658: der Antrag stützt sich ausschließlich darauf, Mitglieder des OGH hätten als
+Spruchkörper in einer anderen, den Ablehnenden betreffenden Sache unrichtig entschieden.
 @key 10001697/p22/abs2 -/
-def richterHatSichZuAeussern (unzulaessigGegenOghMitglieder : Bool) : Bool := !unzulaessigGegenOghMitglieder
+def richterHatSichZuAeussern (ausschliesslichAndereOghEntscheidungGeruegt : Bool) : Bool := !ausschliesslichAndereOghEntscheidungGeruegt
 
 theorem aeusserung : richterHatSichZuAeussern false = true ∧ richterHatSichZuAeussern true = false := by decide
 
@@ -404,29 +458,71 @@ theorem entscheider_faelle :
       entscheidet .oberlandesgericht false false true = some (.gericht .obersterGerichtshof) ∧
       entscheidet .obersterGerichtshof false false true = none := by decide
 
-/-- Wie über die Ablehnung zuletzt entschieden wurde. -/
+/-- Wie über die Ablehnung zuletzt entschieden wurde. Bei der Zurückweisung des Rekurses aus formellen Gründen durch die zweite Instanz sind die
+beiden Voraussetzungen des § 528 Abs 1 ZPO anzugeben (RS0044509). -/
 inductive Stand where
   | stattgegeben
   | zurueckgewiesen (vomOberstenGerichtshof : Bool)
   | zurueckweisungBestaetigt
-  | rekursAusFormellenGruendenZurueckgewiesen
+  | rekursAusFormellenGruendenZurueckgewiesen (rechtsfrageHaengtAb erheblicheBedeutung : Wertung)
   deriving DecidableEq, Repr
 
-/-- § 24 Abs 2: Gegen die Stattgebung kein Rechtsmittel, gegen die Zurückweisung der Rekurs an das zunächst übergeordnete Gericht; nur dem, der selbst
-abgelehnt hat (RS0045958), und nach der Bestätigung nicht weiter (RS0122963). Weist erst die zweite Instanz aus formellen Gründen zurück, ist die dritte
-offen (RS0046065). `none`: kein Rekurs.
+/-- § 24 Abs 2: Gegen die Stattgebung kein Rechtsmittel, gegen die Zurückweisung der Rekurs; nur dem, der selbst abgelehnt hat (RS0045958), und nach
+der Bestätigung nicht weiter (RS0122963). Weist erst die zweite Instanz aus formellen Gründen zurück, ist die dritte offen (RS0046065); nach
+RS0044509 »allerdings unter der Voraussetzung des § 528 Abs 1 ZPO«, also nur bei einer erheblichen Rechtsfrage.
 @key 10001697/p24/abs2 -/
-def rekurs (stand : Stand) (selbstAbgelehnt : Bool) : Bool :=
-  selbstAbgelehnt && match stand with
-    | .stattgegeben => false
-    | .zurueckgewiesen ogh => !ogh
-    | .zurueckweisungBestaetigt => false
-    | .rekursAusFormellenGruendenZurueckgewiesen => true
+def rekurs (stand : Stand) (selbstAbgelehnt : Bool) : Wertung :=
+  (Wertung.ofBool selbstAbgelehnt).und (match stand with
+    | .stattgegeben => .nein
+    | .zurueckgewiesen ogh => Wertung.ofBool (!ogh)
+    | .zurueckweisungBestaetigt => .nein
+    | .rekursAusFormellenGruendenZurueckgewiesen haengtAb erheblich => haengtAb.und erheblich)
+
+/-- § 24 Abs 2: das Gericht, an das der Rekurs geht (‚das zunächst übergeordnete Gericht‘), nach der Entscheidung über die Ablehnung
+(`entschieden`, § 23) oder, bei der formellen Zurückweisung durch die zweite Instanz, die dritte Instanz. `none`: kein Rekurs oder kein Gericht
+genannt (etwa nach einer Entscheidung des OGH).
+@key 10001697/p24/abs2 -/
+def rekursGericht (am : Datum) (richterGericht : Gericht) (entschieden : Entscheider) (imSprengelHandelsgericht : Bool) (stand : Stand)
+    (selbstAbgelehnt : Bool) : Option Gericht :=
+  if rekurs stand selbstAbgelehnt == .nein then none
+  else match stand with
+    | .rekursAusFormellenGruendenZurueckgewiesen .. => some .obersterGerichtshof
+    | _ =>
+      match entschieden with
+      | .vorsteherDesBezirksgerichts =>
+        if richterGericht == .bezirksgericht || richterGericht == .bezirksgerichtHandelssachen then
+          Instanzenzug.rechtsmittelgericht am richterGericht .zweite imSprengelHandelsgericht .beschluss false
+        else none
+      | .gericht .oberlandesgericht => naechstHoeherer .oberlandesgericht
+      | .gericht g => Instanzenzug.rechtsmittelgericht am g .zweite imSprengelHandelsgericht .beschluss false
 
 theorem rechtsmittel_faelle :
-    rekurs .stattgegeben true = false ∧ rekurs (.zurueckgewiesen false) true = true ∧ rekurs (.zurueckgewiesen true) true = false ∧
-      rekurs (.zurueckgewiesen false) false = false ∧ rekurs .zurueckweisungBestaetigt true = false ∧
-      rekurs .rekursAusFormellenGruendenZurueckgewiesen true = true := by decide
+    rekurs .stattgegeben true = .nein ∧ rekurs (.zurueckgewiesen false) true = .ja ∧ rekurs (.zurueckgewiesen true) true = .nein ∧
+      rekurs (.zurueckgewiesen false) false = .nein ∧ rekurs .zurueckweisungBestaetigt true = .nein ∧
+      rekurs (.rekursAusFormellenGruendenZurueckgewiesen .ja .ja) true = .ja ∧
+      rekurs (.rekursAusFormellenGruendenZurueckgewiesen .ja .nein) true = .nein ∧
+      rekurs (.rekursAusFormellenGruendenZurueckgewiesen .offen .ja) true = .offen := by decide
+
+/-- Die Bedingung bei formeller Zurückweisung ist dieselbe wie in `ZPO.Revisionsrekurs526`: nach § 528 Abs 1 ausgeschlossen heißt kein Rekurs.
+@key 10001697/p24/abs2 -/
+theorem rekurs_folgt_p528_abs1 (haengtAb erheblich : Wertung) :
+    rekurs (.rekursAusFormellenGruendenZurueckgewiesen haengtAb erheblich) true = .nein ↔
+      ZPO.Revisionsrekurs526.revisionsrekursNachAbs1_528 haengtAb erheblich = .ausgeschlossen := by
+  cases haengtAb <;> cases erheblich <;> decide
+
+/-- @key 10001697/p24/abs2 -/
+theorem rekurs_ziel :
+    rekursGericht ⟨2026, 1, 1⟩ .bezirksgericht .vorsteherDesBezirksgerichts false (.zurueckgewiesen false) true = some .landesgericht ∧
+      rekursGericht ⟨2026, 1, 1⟩ .bezirksgerichtHandelssachen .vorsteherDesBezirksgerichts true (.zurueckgewiesen false) true
+        = some .handelsgericht ∧
+      rekursGericht ⟨2026, 1, 1⟩ .bezirksgericht (.gericht .landesgericht) false (.zurueckgewiesen false) true = some .oberlandesgericht ∧
+      rekursGericht ⟨2026, 1, 1⟩ .oberlandesgericht (.gericht .oberlandesgericht) false (.zurueckgewiesen false) true
+        = some .obersterGerichtshof ∧
+      rekursGericht ⟨2026, 1, 1⟩ .obersterGerichtshof (.gericht .obersterGerichtshof) false (.zurueckgewiesen false) true = none ∧
+      rekursGericht ⟨2026, 1, 1⟩ .landesgericht (.gericht .landesgericht) false .stattgegeben true = none ∧
+      rekursGericht ⟨2026, 1, 1⟩ .landesgericht .vorsteherDesBezirksgerichts false (.zurueckgewiesen false) true = none ∧
+      rekursGericht ⟨2026, 1, 1⟩ .bezirksgericht .vorsteherDesBezirksgerichts false
+        (.rekursAusFormellenGruendenZurueckgewiesen .ja .ja) true = some .obersterGerichtshof := by decide
 
 /-! § 24 Abs 1:
 @nicht-modelliert 10001697/p24/abs1: Verfahrensform (ohne mündliche Verhandlung, Erhebungen vorab) ohne berechenbare Rechtsfolge -/
@@ -515,18 +611,25 @@ theorem vorsteher_unanfechtbar :
     anfechtbarNach26 .wieRichterMitVorsteher = some false ∧ anfechtbarNach26 .wieRichter = none ∧
       anfechtbarNach26 .anzeigeAnVorsteher = none := by decide
 
-/-- § 27: Ein Organ, für das die Richterregeln nicht gelten und das in einem ausschließenden Verhältnis steht, zeigt es an; der Vorsteher bestimmt, ob
-es sich zu enthalten hat.
+/-- § 27 Abs 1: Ein Organ, für das die vorstehenden Bestimmungen nicht gelten (`regime`) und das in einem Verhältnis steht, das einen Richter
+ausschließen würde, zeigt es dem Vorsteher an. `none`: § 27 gilt nicht (die Richterregeln gelten) oder das Verhältnis ist offen.
 @key 10001697/p27/abs1
-@key 10001697/p27/abs2 -/
-def anzeigePflichtig (befund : Befund) : Option Bool :=
-  match befund with
-  | .ausgeschlossen _ => some true
-  | .keinAusschluss => some false
-  | .offen => none
+@nicht-modelliert 10001697/p27/abs2: ob sich das Organ zu enthalten hat, bestimmt der Vorsteher in Geschäftsleitung; ohne berechenbaren Tatbestand -/
+def anzeigePflichtig (r : Regime) (befund : Befund) : Option Bool :=
+  match r with
+  | .anzeigeAnVorsteher =>
+    match befund with
+    | .ausgeschlossen _ => some true
+    | .keinAusschluss => some false
+    | .offen => none
+  | .wieRichterMitVorsteher => none
+  | .wieRichter => none
 
 theorem anzeigepflicht :
-    anzeigePflichtig (.ausgeschlossen 1) = some true ∧ anzeigePflichtig .keinAusschluss = some false ∧ anzeigePflichtig .offen = none := by decide
+    anzeigePflichtig .anzeigeAnVorsteher (.ausgeschlossen 1) = some true ∧ anzeigePflichtig .anzeigeAnVorsteher .keinAusschluss = some false ∧
+      anzeigePflichtig .anzeigeAnVorsteher .offen = none ∧ anzeigePflichtig (regime .schriftfuehrer true) (.ausgeschlossen 1) = none ∧
+      anzeigePflichtig (regime .fachkundigerLaienrichter false) (.ausgeschlossen 1) = none ∧
+      anzeigePflichtig (regime .schriftfuehrer false) (.ausgeschlossen 1) = some true := by decide
 
 /-- @key 10001697/p20/abs1/z1
 @key 10001697/p20/abs1/z3 -/
