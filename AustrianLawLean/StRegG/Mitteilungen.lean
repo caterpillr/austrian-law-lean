@@ -35,6 +35,18 @@ Modelliert werden zwei Regeln des Strafregisters, die ohne Kalender auskommen: d
 Eingaben ohne Voreinstellung (ob die Person bedingt verurteilt ist, ob die neue Verurteilung mitgeteilt wurde, ob die
 Frist von sechs Monaten gehalten ist, ob es um eine ausländische Verurteilung geht); Wertungen sind vom Typ `Wertung`.
 
+## Geltungsbeginn
+
+Modelliert ist das geltende Recht (Fassung 23. 12. 2026). Die Fassung von § 7 ist mit BGBl. I Nr. 161/2013 am 1. Jänner 2014
+in Kraft getreten (Inkrafttretensbestimmung in § 14 Abs 12 StRegG). § 8 Abs 4 gilt in dieser Fassung seit dem 27. April 2012
+(§ 14 Abs 10, BGBl. I Nr. 29/2012). Die
+Buchstaben von § 2 Abs 1 Z 4 sind in der geltenden Fassung gelesen; ihre Fassungsgeschichte (BGBl. I Nr. 142/2009 seit
+1. Jänner 2010 für Z 4) ist nicht vollständig nachgezeichnet.
+
+Für Mitteilungen und Verfahren, die vor diesen Daten lagen, ist das Modell nicht geprüft: Die früheren Fassungen von § 7 und
+§ 8 Abs 4 sind nicht gelesen. Für solche Sachverhalte gibt das Modell kein Ergebnis aus. Die Übergangsbestimmungen des § 15
+(Bundespolizeidirektion Wien, Erfassung von Übermittlungen nach § 4 Abs 5) sind gelesen und betreffen die Modellregeln nicht.
+
 Keine Rechtsauskunft. Siehe README.
 
 ## Rechtsprechung
@@ -73,6 +85,7 @@ Keine Rechtsauskunft. Siehe README.
 * **Annahmen zu § 8 Abs 4:** Der Antrag betrifft keinen Eintrag nach § 2 Abs 1 Z 9 (§ 8 Abs 1 Satz 2); das ist Teil der Eingabe
   `auslaendisch`. `anhaengig` ist die Tatsache, dass über den Antrag noch nicht rechtskräftig entschieden ist.
 * **§ 8 Abs 4 Satz 2** (Verständigung des Antragstellers): nicht modelliert.
+* **Frühere Fassungen von § 7 und § 8 Abs 4** (vor 1. 1. 2014 bzw. 27. 4. 2012): nicht gelesen, siehe Geltungsbeginn.
 * **§ 8 Abs 1 bis 3 und 5** (Antragsrecht, Berichtigung, Widerspruchsrecht): nicht modelliert; die Ausnahme für § 2 Abs 1 Z 9
   ist als Annahme oben genannt.
 * **Die Buchstaben b, c, d, g, h, k, m und n** als eigene Entscheidungstatbestände: nur als Aufzählung im Modell. Die
