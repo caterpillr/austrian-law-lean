@@ -1,0 +1,70 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "10000156",
+  "normen": [
+    {
+      "kurz": "BgldCampG",
+      "gesetzesnummer": "10000156",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LBG40019958",
+      "bekannt": [
+        "LBG40029880"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldCampG/Begriff.lean"
+      ]
+    },
+    {
+      "kurz": "BgldCampG",
+      "gesetzesnummer": "10000156",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LBG40015415",
+      "bekannt": [
+        "LBG40029887"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldCampG",
+      "gesetzesnummer": "10000156",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "LBG40019962",
+      "dateien": [
+        "AustrianLawLean/BgldCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldCampG",
+      "gesetzesnummer": "10000156",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40019963",
+      "dateien": [
+        "AustrianLawLean/BgldCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldCampG",
+      "gesetzesnummer": "10000156",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "29",
+      "dokumentnummer": "LBG40019966",
+      "bekannt": [
+        "LBG40029901"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldCampG/Bewilligung.lean"
+      ]
+    }
+  ]
+}

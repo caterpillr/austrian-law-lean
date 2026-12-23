@@ -1,0 +1,90 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000745",
+  "normen": [
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40045786",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Begriff.lean"
+      ]
+    },
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LVB40045787",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40033087",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LVB40041571",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LVB40033097",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "VbgCampG",
+      "gesetzesnummer": "20000745",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LVB40045794",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "VbgCampG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VbgCampG §9",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/VbgCampG/Bewilligung.lean"
+      ]
+    }
+  ]
+}

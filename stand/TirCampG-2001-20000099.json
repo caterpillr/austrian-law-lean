@@ -1,0 +1,49 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000099",
+  "normen": [
+    {
+      "kurz": "TirCampG 2001",
+      "gesetzesnummer": "20000099",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LTI40051519",
+      "dateien": [
+        "AustrianLawLean/TirCampG/Begriff.lean"
+      ]
+    },
+    {
+      "kurz": "TirCampG 2001",
+      "gesetzesnummer": "20000099",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LTI40051521",
+      "dateien": [
+        "AustrianLawLean/TirCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "TirCampG 2001",
+      "gesetzesnummer": "20000099",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LTI40051522",
+      "dateien": [
+        "AustrianLawLean/TirCampG/Bewilligung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "TirCampG 2001 §2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/TirCampG/Begriff.lean"
+      ]
+    }
+  ]
+}
