@@ -71,7 +71,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   und „bis zu 3600 Euro“ ohne Untergrenze; verglichen sind nur diese beiden Tatbestände (`ohne_bewilligung_hoeher_als_sonstige`). Ob lit a die höchsten Strafen des ganzen Gesetzes enthält, sagt das Modell nicht
   (andere Absätze sind nicht geprüft).
 * **Der Bordellinhaber muss die Namen der Ausübenden spätestens einen Tag vorher bekanntgeben (§ 8 Abs 2 lit d Z 1)**: eine zurückgerechnete
-  Frist; wo das rechnerische Ende auf einen freien Tag fällt, ist offen, ob es auf den vorangehenden Werktag rückt (`Grundlagen.Fristende`,
+  Frist gegenüber dem Bürgermeister und der Behörde; wo das rechnerische Ende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder
+  24. Dezember fällt, ist offen, ob § 33 Abs 2 AVG sie auf den vorangehenden nicht freien Tag rückt (`Grundlagen.Fristende`, Annahme 11,
   `meldung_ein_tag_grenze`). Die Frist ist anders gebaut als die Wiener Wochenfrist.
 
 ## Nicht modelliert
@@ -198,17 +199,21 @@ theorem ktn_altbewilligung_grenze :
     (Standort.mk false (some 100) .offen false true false false).modelliertErfuellt = .nein := by decide
 
 /-- § 8 Abs 2 lit d Z 1 K-PRG: „einen Tag vor Ausübung“. Eingaben: der Tag der Ausübung und der Tag der Bekanntgabe. Das ist eine
-zurückgerechnete Frist: das rechnerische Ende ist der Tag vor der Ausübung; fällt es auf einen freien Tag, ist offen, ob es auf den
-vorangehenden Werktag rückt (`Fristfunktion.rueckwaerts`; der vorangehende Werktag zählt den Samstag mit, Lesart nach § 903 ABGB, beide Lesarten sind dort `offen`). Das Gesetz nennt keine Obergrenze, früher ist immer rechtzeitig. -/
+zurückgerechnete Frist gegenüber dem Bürgermeister und der Behörde: das rechnerische Ende ist der Tag vor der Ausübung; fällt es auf
+einen nach § 33 Abs 2 AVG freien Tag, ist offen, ob es auf den vorangehenden nicht freien Tag rückt
+(`Fristfunktion.rueckwaertsBehoerde`; der Samstag zählt hier als freier Tag). Das Gesetz nennt keine Obergrenze, früher ist immer rechtzeitig.
+Lesart: „einen Tag vor“ heißt spätestens am Vortag. Verglichen wird der Tag des Einlangens; § 33 Abs 3 AVG (Postlauf) und § 13 AVG
+(Einbringen außerhalb der Amtsstunden) sind nicht modelliert. -/
 def meldungRechtzeitig (ausuebung bekanntgabe : Datum) : Wertung :=
-  (Fristende.Fristfunktion.rueckwaerts.ende (Fristende.argKalender .offen) (ausuebung.toTag - 1)).rechtzeitig bekanntgabe.toTag
+  (Fristende.Fristfunktion.rueckwaertsBehoerde.ende (Fristende.argKalender .offen) (ausuebung.toTag - 1)).rechtzeitig bekanntgabe.toTag
 
 /-- Grenzen: Ausübung am Mittwoch, 10. 3. 2027: Bekanntgabe am 9. 3. `ja`, am 10. 3. `nein`. Ausübung am Montag, 8. 3. 2027 (der Vortag ist
-Sonntag, 7. 3.; der vorangehende Werktag ist Samstag, 6. 3. nach § 903 ABGB): Bekanntgabe am Samstag, 6. 3. `ja`, am Sonntag, 7. 3. `offen`,
-am Montag, 8. 3. `nein`. -/
+Sonntag, 7. 3.; der vorangehende nicht freie Tag ist Freitag, 5. 3.): Bekanntgabe am 5. 3. `ja`, am Samstag, 6. 3., und am Sonntag,
+7. 3., `offen`, am 8. 3. `nein`. -/
 theorem meldung_ein_tag_grenze :
     meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 9⟩ = .ja ∧ meldungRechtzeitig ⟨2027, 3, 10⟩ ⟨2027, 3, 10⟩ = .nein ∧
-    meldungRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 3, 6⟩ = .ja ∧ meldungRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 3, 7⟩ = .offen ∧
+    meldungRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 3, 5⟩ = .ja ∧ meldungRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 3, 6⟩ = .offen ∧
+    meldungRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 3, 7⟩ = .offen ∧
     meldungRechtzeitig ⟨2027, 3, 8⟩ ⟨2027, 3, 8⟩ = .nein := by decide +kernel
 
 /-- § 5 Abs 4 K-PRG: Die Bordellbewilligung gilt als erteilt, wenn die Behörde nicht binnen einer Entscheidungsfrist von sechs Monaten den
