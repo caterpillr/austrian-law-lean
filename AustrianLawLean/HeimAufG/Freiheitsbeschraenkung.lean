@@ -7,7 +7,7 @@ Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Heimaufenthaltsge
 § 6 (`NOR40050320`), § 7 (`NOR40116529`). Alle sechs lauten auch in der Fassung vom 1. Jänner 2030 gleich (`--datum 2030-01-01`, geprüft für §§ 4, 5, 12, 13, 15, 19); eine kundgemachte künftige Fassung gibt es nicht. Dazu § 1 (`NOR40050315`) und § 22 (`NOR40254169`).
 
 Geltungsbeginn: `anordnungsbefugt` und `aerztlichesDokumentNoetig` gelten für Freiheitsbeschränkungen, die nach dem 30. Juni 2010 vorgenommen wurden (§ 22 Abs 2), bei Minderjährigen in Einrichtungen zu ihrer Pflege und Erziehung für solche, die nach dem 30. Juni 2018 vorgenommen wurden oder am
-1. Juli 2018 noch andauerten (§ 22 Abs 3). Für frühere gibt das Modell keine Auskunft; damals waren auch leitende Ärzte befugt (`NOR40050319`).
+1. Juli 2018 noch andauerten (§ 22 Abs 3). Für frühere gibt das Modell keine Auskunft; damals waren auch leitende Ärzte befugt (§ 5 Abs 1 Z 1 in der Stammfassung BGBl. I Nr. 11/2004).
 
 Zitate:
 * **§ 1 Abs 2 HeimAufG:** „Freiheitsbeschränkungen sind nur dann zulässig, soweit sie im Verfassungsrecht, in diesem Bundesgesetz oder in anderen gesetzlichen Vorschriften ausdrücklich vorgesehen sind.“
