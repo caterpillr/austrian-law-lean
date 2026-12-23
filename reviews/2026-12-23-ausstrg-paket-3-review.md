@@ -247,7 +247,7 @@ Alle 18 Befunde am Normtext und an den genannten Entscheidungen nachgeprüft (2 
 | 17 | Paketbericht: § 92 aufgehoben. |
 | 18 | Unionsrecht geht wegen seines Anwendungsvorrangs auch in Adoptionssachen vor; die Unterscheidung nach der Quelle ist entfallen (`Vorrang` ohne `Quelle`). |
 
-**Geänderte Ergebnisse in Modulen aus Paket 2** (noch nicht veröffentlicht oder kurz davor): `beantwortungsfristEnde48` gibt `Option Tag` und für Verfahren mit eigener Frist nicht mehr vierzehn Tage; `begruendungEntbehrlich` ist `false`, wenn eine besondere Vorschrift die Begründung verlangt.
+**Geänderte Ergebnisse in Modulen aus Paket 2** (seit 23. 12. 2026 veröffentlicht, siehe `CORRECTIONS.md`): `beantwortungsfristEnde48` gibt `Option Tag` und für Verfahren mit eigener Frist nicht mehr vierzehn Tage; `begruendungEntbehrlich` ist `false`, wenn eine besondere Vorschrift die Begründung verlangt.
 
 Zusatzfrage 6: Titel und Geltungsbeginn der Verordnung (EU) 2019/1111 wurden nicht nachgeprüft; die Module nennen deshalb nur die Nummer.
 
