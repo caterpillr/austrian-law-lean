@@ -33,9 +33,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Woche
 
 ## Geltungsbeginn
 
-Die Fassung dieses Moduls gilt seit dem 1. Juli 2025 (§ 22 Abs 1 K-VbegG 2023; RIS: „ab 2025-07-01“ für alle hier zitierten Bestimmungen).
+Die Fassung dieses Moduls gilt seit dem 1. Juli 2025 (§ 22 Abs 1 K-VbegG 2023; RIS: ‚ab 2025-07-01‘ für alle hier zitierten Bestimmungen).
 § 20 (Datenschutz) gilt seit dem 20. Oktober 2026 in der jetzigen Fassung und ist hier nicht modelliert. Für Einleitungsanträge, die vor dem
-1. Juli 2025 eingebracht wurden, gilt das Kärntner Volksbegehrensgesetz LGBl. Nr. 28/1975 in der Fassung LGBl. Nr. 29/2020 (§ 22 Abs 3 und 4;
+1. Juli 2025 eingebracht wurden, gilt das Kärntner Volksbegehrensgesetz LGBl. Nr. 28/1975 in der Fassung LGBl. Nr. 29/2020 (§ 22 Abs 3;
 Anlage 7, Art II Abs 2 und 3). Das Modell rechnet solche Fälle nicht: `eintragungszeitraumAm` gibt für sie `none` aus, und der Kostenbeitrag
 (`kostenbeitrag`) ist nur für Anmeldungen modelliert, die nach dem Geltungsbeginn liegen.
 
@@ -48,37 +48,42 @@ Quorum 7.500) steht in `Landesverfassung.Volksrechte`.
 
 * **Kostenbeitrag: Rückerstattung und Verfall gehen auseinander, und ein Fall ist nicht geregelt (`kostenbeitrag`,
   `anmeldung_zurueck_ungeregelt`).** Wird die Anmeldung vor dem Einleitungsantrag zurückgezogen, sagt das Gesetz nichts zum
-  Kostenbeitrag (§ 4 Abs 6). Das Modell gibt dort `nichtGeregelt` aus, nicht „verfallen“ und nicht „zurückerstattet“.
-* **Verweis auf „Abs. 5“ in § 3 Abs 7 und 8 geht ins Leere.** Der Kostenbeitrag steht nach dem Wortlaut in § 3 Abs 6; Abs 5 betrifft
+  Kostenbeitrag (§ 4 Abs 6). Das Modell gibt dort `nichtGeregelt` aus, nicht ‚verfallen‘ und nicht ‚zurückerstattet‘.
+* **Verweis auf ‚Abs. 5‘ in § 3 Abs 7 und 8 geht ins Leere.** Der Kostenbeitrag steht nach dem Wortlaut in § 3 Abs 6; Abs 5 betrifft
   die Bevollmächtigten und ihre Stellvertreter. Das Modell liest „Abs. 5“ als Verweis auf den Kostenbeitrag (Abs 6). Das ist eine
   Lesart, kein gesicherter Fehler des Textes; ob der Gesetzgeber einen Fehler gemacht hat, bleibt offen.
 * **Mindestzahl und Eintragungszeitraum (`einleitungsAntragGenug`, `eintragungszeitraum_grenzen`).** 1 999 Unterstützungserklärungen
-  reichen nicht, 2 000 reichen (§ 5 Abs 3). Der Abstand zur Verlautbarung ist auf den Tag genau an den 63 Tagen (neun Wochen) geprüft.
+  reichen nicht, 2 000 reichen (§ 5 Abs 3). Der Abstand zur Verlautbarung ist auf den Tag genau geprüft (Lesart: der 64. Tag nach der Verlautbarung ist der früheste erste Tag).
 * **Wochenende am Rand des Zeitraums (`randtag_samstag`).** Ein Zeitraum, der durch einen Feiertag auf neun Tage verlängert wird,
   kann an einem Samstag enden; die Regel gilt dann für das Ende, nicht nur für den Beginn.
 
 **Annahmen (Lesarten):**
-(1) Die Zahl der Tage „neun Wochen“ wird als 63 Tage gerechnet: der erste Tag des Eintragungszeitraums muss mindestens 63 Tage
-nach der Verlautbarung liegen (`Datum.plusTage`). Ob der Gesetzgeber 64 Tage meint, ist aus dem Wortlaut nicht sicher zu lesen.
-(2) „Sechs Monate nach dem Tag der Verlautbarung“ wird mit der Klemmregel gerechnet (`Datum.plusMonate`): fehlt der Tag im Zielmonat,
+(1) „Zwischen“ der Verlautbarung und dem ersten Tag liegen mindestens neun Wochen (63 Tage): der erste Tag ist frühestens der 64. Tag
+nach der Verlautbarung (`Datum.plusTage` mit 64), so dass zwischen beiden genau 63 Tage liegen. Liest man ‚Frist von neun Wochen‘ als
+Abstand von 63 Tagen, wäre der 63. Tag zulässig; der Wortlaut entscheidet das nicht sicher. Das Modell folgt dem Wortlaut („zwischen“).
+(2) ‚Sechs Monate nach dem Tag der Verlautbarung‘ wird mit der Klemmregel gerechnet (`Datum.plusMonate`): fehlt der Tag im Zielmonat,
 gilt der letzte Tag dieses Monats. Das Gesetz enthält dazu keine eigene Regel.
-(3) „Entsprechend“ verlängert: jeder Feiertag im Zeitraum verlängert um einen Tag. Die Zahl der Feiertage ist eine Eingabe; das
+(3) ‚entsprechend‘ verlängert: jeder Feiertag im Zeitraum verlängert um einen Tag. Die Zahl der Feiertage ist eine Eingabe; das
 Modell prüft nicht, ob sie zur gewählten Länge passt (die Länge hängt von der Zahl ab, die Zahl von der Länge).
 (4) Die Ende-Regel gilt für den Tag, an dem der Zeitraum tatsächlich endet (der letzte Tag ist der Tag, der `laenge − 1` Tage nach
 dem ersten liegt).
 
 ## Nicht modelliert
 
+* Die Überschreitung der Abstandsgrenze bei Katastrophe oder Notstand (§ 8 Abs 5) und die Neufestsetzung des Zeitraums.
+* Die Zulassungsvoraussetzungen der Anmeldung (§ 3 Abs 2, 3 und 5; § 4 Abs 2 und 3): sie sind im Modell keine Eingabe; die Zählung nach § 6 Abs 5 (eine Unterstützungserklärung je Person) und die Übergangszahlen des § 22 Abs 4 (vor 2025 gesammelte Unterschriften) ebenso.
 * Die Entscheidungsfristen des § 4 Abs 1 (zwei Wochen) und des § 7 Abs 1 (ein Monat): das Gesetz sagt nicht, wie sie zu rechnen sind
   (kein eigener Fristlauf wie in § 20 Salzburg). Ohne Rahmen gibt es kein Fristende.
 * Das Quorum des Art 31 Abs 2 K-LVG und die Entscheidung der Landeswahlbehörde nach § 15 Abs 2 (`Landesverfassung.Volksrechte`).
 * Die Eintragung selbst (§§ 10 bis 13: Eintragungsrecht, Orte, Online-Verfahren) und die Ermittlung des Ergebnisses (§§ 14 bis 17).
-* Die Löschungsfristen des § 4 Abs 7 und § 6 Abs 3 (31. Dezember des übernächsten Jahres) und die Übergangsbestimmungen des § 22
-  Abs 3 und 4 sowie Anlage 7 (Art II LGBl. Nr. 60/2023) zu Anträgen vor dem 1. Juli 2025.
+* Die Löschungsfristen des § 4 Abs 7 und § 6 Abs 3 (31. Dezember des Jahres, das auf das Jahr der Anmeldung folgt) und die Übergangsbestimmungen des § 22
+  Abs 4 sowie Anlage 7 (Art II LGBl. Nr. 60/2023) zu Anträgen vor dem 1. Juli 2025 (als Geltungsgrenze genutzt wird nur § 22 Abs 3).
 * Die Anlagen (Muster) und die Kosten nach § 19.
 
 Keine Rechtsauskunft. Siehe README.
 -/
+
+-- Modultabelle: §§ 1, 3, 4, 5, 7, 8, 15, 22 K-VbegG 2023 | `einleitung_grenze`, `volksbegehren_grenze`, `kostenbeitrag_betrag`, `anmeldung_zurueck_ungeregelt`, `eintragungszeitraum_grenzen`, `randtag_samstag`, `sechs_monate_grenze`, `geltung_grenze`
 
 namespace AustrianLawLean.KtnVbegG.Volksbegehren
 
@@ -150,9 +155,10 @@ def eintragungsEnde (beginn : Datum) (feiertage : Nat) : Datum :=
 def randtagenZulaessig (beginn : Datum) (feiertage : Nat) : Bool :=
   istWerktag beginn && istWerktag (eintragungsEnde beginn feiertage)
 
-/-- § 8 Abs 3 Satz 1 (Lesart: 63 Tage): der erste Tag liegt mindestens neun Wochen nach der Verlautbarung. -/
+/-- § 8 Abs 3 Satz 1 (Lesart: zwischen beiden Tagen liegen neun Wochen, also 63 Tage; der früheste erste Tag ist der 64. Tag):
+    der erste Tag liegt mindestens 64 Tage nach der Verlautbarung. -/
 def abstandZulaessig (verlautbarung beginn : Datum) : Bool :=
-  Datum.le (Datum.plusTage verlautbarung 63) beginn
+  Datum.le (Datum.plusTage verlautbarung 64) beginn
 
 /-- § 8 Abs 3 Satz 2 (Lesart: Klemmregel): der Zeitraum endet spätestens sechs Monate nach der Verlautbarung. -/
 def endeInSechsMonaten (verlautbarung beginn : Datum) (feiertage : Nat) : Bool :=
@@ -166,17 +172,18 @@ def eintragungszeitraumZulaessig (verlautbarung beginn : Datum) (feiertage : Nat
 /-- Geltungsbeginn der hier modellierten Fassung (§ 22 Abs 1 K-VbegG 2023). -/
 def geltungsbeginn : Datum := ⟨2025, 7, 1⟩
 
-/-- § 8 Abs 2 und 3 am Stichtag der Einbringung des Einleitungsantrags: `none`, wenn der Antrag vor dem Geltungsbeginn eingebracht wurde
+/-- § 8 Abs 2 und 3 am Tag der Einbringung des Einleitungsantrags: `none`, wenn der Antrag vor dem Geltungsbeginn eingebracht wurde
     (dann gilt das Gesetz von 1975, § 22 Abs 3). -/
-def eintragungszeitraumAm (stichtag verlautbarung beginn : Datum) (feiertage : Nat) : Option Bool :=
-  if Datum.le geltungsbeginn stichtag then some (eintragungszeitraumZulaessig verlautbarung beginn feiertage) else none
+def eintragungszeitraumAm (einbringung verlautbarung beginn : Datum) (feiertage : Nat) : Option Bool :=
+  if Datum.le geltungsbeginn einbringung then some (eintragungszeitraumZulaessig verlautbarung beginn feiertage) else none
 
 /-! ## Sätze -/
 
-/-- Geltungsbeginn (Grenze): ein Einleitungsantrag am 30. Juni 2025 fällt noch unter das alte Gesetz, am 1. Juli 2025 nicht mehr. -/
+/-- Geltungsbeginn (Grenze): ein Einleitungsantrag am 30. Juni 2025 fällt noch unter das alte Gesetz (`none`); am 1. Juli 2025 gilt die
+    Fassung. Verlautbarung 1. August 2025 (Freitag), Beginn 6. Oktober 2025 (Montag, 66 Tage später) ist zulässig. -/
 theorem geltung_grenze :
-    eintragungszeitraumAm ⟨2025, 6, 30⟩ ⟨2025, 1, 6⟩ ⟨2025, 3, 10⟩ 0 = none ∧
-    eintragungszeitraumAm ⟨2025, 7, 1⟩ ⟨2025, 1, 6⟩ ⟨2025, 3, 10⟩ 0 = some true := by
+    eintragungszeitraumAm ⟨2025, 6, 30⟩ ⟨2025, 8, 1⟩ ⟨2025, 10, 6⟩ 0 = none ∧
+    eintragungszeitraumAm ⟨2025, 7, 1⟩ ⟨2025, 8, 1⟩ ⟨2025, 10, 6⟩ 0 = some true := by
   decide +kernel
 
 /-- § 5 Abs 3: 1 999 Unterstützungserklärungen reichen nicht, 2 000 reichen. -/
@@ -208,15 +215,15 @@ theorem kostenbeitrag_betrag : kostenbeitragCent = 500 * 100 := by
 theorem wochentag_beispiel : Datum.wochentag ⟨2027, 3, 1⟩ = 0 := by
   decide
 
-/-- § 8 Abs 2 und 3 (Beispiel an der Grenze): Verlautbarung am 5. Januar 2027 (Dienstag), erster Tag am 9. März 2027 (63 Tage
-    später, Dienstag). Am Tag davor (62 Tage) reicht der Abstand nicht, am 9. März schon. -/
+/-- § 8 Abs 3 Satz 1 (Grenze): Verlautbarung am 5. Januar 2027 (Dienstag). Am 9. März 2027 (63 Tage später) reicht der Abstand nicht,
+    am 10. März 2027 (64 Tage später, Mittwoch) schon. -/
 theorem eintragungszeitraum_grenzen :
-    abstandZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 8⟩ = false ∧
-    abstandZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 9⟩ = true := by
+    abstandZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 9⟩ = false ∧
+    abstandZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 10⟩ = true := by
   decide
 
-/-- Ein achttägiger Zeitraum ab Dienstag, 9. März 2027, ohne Feiertag, endet am 16. März 2027 und ist zulässig. -/
-example : eintragungszeitraumZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 9⟩ 0 = true := by
+/-- Ein achttägiger Zeitraum ab Mittwoch, 10. März 2027, ohne Feiertag, endet am 17. März 2027 und ist zulässig. -/
+example : eintragungszeitraumZulaessig ⟨2027, 1, 5⟩ ⟨2027, 3, 10⟩ 0 = true := by
   decide
 
 /-- § 8 Abs 2 Satz 2 (Randtag): Ein Zeitraum ab Freitag, 12. März 2027, mit einem Feiertag (neun Tage) endet am Samstag,
