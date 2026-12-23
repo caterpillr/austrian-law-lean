@@ -2326,6 +2326,9 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/AussStrG/ErwachsenenvertreterVerfahren.lean"
+      ],
+      "historisch": [
+        "NOR40192612"
       ]
     },
     {
@@ -2456,6 +2459,9 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/AussStrG/ErwachsenenvertretungKontrolle.lean"
+      ],
+      "historisch": [
+        "NOR40192623"
       ]
     },
     {
@@ -2482,6 +2488,10 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/AussStrG/SchutzentscheidungenAusland.lean"
+      ],
+      "historisch": [
+        "NOR40154218",
+        "NOR40192629"
       ]
     },
     {
@@ -2521,6 +2531,9 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/AussStrG/SchutzentscheidungenAusland.lean"
+      ],
+      "historisch": [
+        "NOR40154221"
       ]
     },
     {

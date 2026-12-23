@@ -97,10 +97,10 @@ def begruendungAusreichend132 (tag : Datum) (begruendet versagt alleGruendeAngef
 def bestaetigungAufUrkunde (tag : Datum) (antrag genehmigtOderKeineNoetig : Bool) : Option Ausgang :=
   nurGeltend 132 1 tag (if antrag && genehmigtOderKeineNoetig then .besteht else .nichtGeregelt)
 
-/-- **§ 132 Abs 2:** Ist ein Sachverständiger beizuziehen? Für Sicherheit und Wirtschaftlichkeit der Mündelgeldanlage und für den Wechsel der Anlageform.
+/-- **§ 132 Abs 2:** Ist ein Sachverständiger beizuziehen? Für die Sicherheit und Wirtschaftlichkeit der Mündelgeldanlage „sowie“ für das Erfordernis eines Wechsels der Anlageform, jeder Anlass für sich.
     * @key 20003047/p132/abs2 -/
-def sachverstaendiger132 (tag : Datum) (muendelgeldBeurteilung : Bool) : Option Ausgang :=
-  nurGeltend 132 2 tag (if muendelgeldBeurteilung then .besteht else .nichtGeregelt)
+def sachverstaendiger132 (tag : Datum) (muendelgeldBeurteilung wechselDerAnlageform : Bool) : Option Ausgang :=
+  nurGeltend 132 2 tag (if muendelgeldBeurteilung || wechselDerAnlageform then .besteht else .nichtGeregelt)
 
 /-- Wer das Vermögen verwaltet (§ 133 Abs 2). -/
 inductive Verwalter133 where
@@ -182,8 +182,8 @@ theorem ausstr_genehmigung132 :
     begruendungAusreichend132 ⟨2026, 3, 1⟩ true true false = some false ∧ begruendungAusreichend132 ⟨2026, 3, 1⟩ true true true = some true ∧
     begruendungAusreichend132 ⟨2026, 3, 1⟩ false false true = some false ∧ begruendungAusreichend132 ⟨2026, 3, 1⟩ true false false = some true ∧
     bestaetigungAufUrkunde ⟨2026, 3, 1⟩ true true = some .besteht ∧ bestaetigungAufUrkunde ⟨2026, 3, 1⟩ false true = some .nichtGeregelt ∧
-    bestaetigungAufUrkunde ⟨2026, 3, 1⟩ true false = some .nichtGeregelt ∧ sachverstaendiger132 ⟨2026, 3, 1⟩ true = some .besteht ∧
-    sachverstaendiger132 ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧ entscheidungZulaessig132 ⟨2018, 6, 30⟩ .genehmigen = none := by decide
+    bestaetigungAufUrkunde ⟨2026, 3, 1⟩ true false = some .nichtGeregelt ∧ sachverstaendiger132 ⟨2026, 3, 1⟩ true false = some .besteht ∧
+    sachverstaendiger132 ⟨2026, 3, 1⟩ false true = some .besteht ∧ sachverstaendiger132 ⟨2026, 3, 1⟩ false false = some .nichtGeregelt ∧ entscheidungZulaessig132 ⟨2018, 6, 30⟩ .genehmigen = none := by decide
 
 theorem ausstr_ueberwachung_angehoerige :
     ueberwachungPflicht ⟨2026, 3, 1⟩ .naheAngehoerige v0 .nein = some .ausgeschlossen ∧
@@ -214,12 +214,12 @@ theorem ausstr_massnahmen133 :
 theorem ausstr_beginn132_133 :
     let d : Datum := ⟨2018, 6, 30⟩
     entscheidungZulaessig132 d .abweichendeFassung = none ∧ begruendungAusreichend132 d true true true = none ∧ bestaetigungAufUrkunde d true true = none ∧
-    sachverstaendiger132 d true = none ∧ erforschungPflicht d .ja = none ∧ ueberwachungPflicht d .naheAngehoerige v0 .nein = none ∧ massnahme133 ⟨2004, 12, 31⟩ .anderes = none := by decide
+    sachverstaendiger132 d true true = none ∧ erforschungPflicht d .ja = none ∧ ueberwachungPflicht d .naheAngehoerige v0 .nein = none ∧ massnahme133 ⟨2004, 12, 31⟩ .anderes = none := by decide
 
-/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli 2018 bzw., wo unverändert, 1. Jänner 2005). -/
 theorem ausstr_erstertag132_133 :
     (entscheidungZulaessig132 ⟨2018, 7, 1⟩ .abweichendeFassung).isSome = true ∧ (begruendungAusreichend132 ⟨2018, 7, 1⟩ true true true).isSome = true ∧ (bestaetigungAufUrkunde ⟨2018, 7, 1⟩ true true).isSome = true ∧
-    (sachverstaendiger132 ⟨2018, 7, 1⟩ true).isSome = true ∧ (erforschungPflicht ⟨2018, 7, 1⟩ .ja).isSome = true ∧ (ueberwachungPflicht ⟨2018, 7, 1⟩ .naheAngehoerige v0 .nein).isSome = true ∧
+    (sachverstaendiger132 ⟨2018, 7, 1⟩ true true).isSome = true ∧ (erforschungPflicht ⟨2018, 7, 1⟩ .ja).isSome = true ∧ (ueberwachungPflicht ⟨2018, 7, 1⟩ .naheAngehoerige v0 .nein).isSome = true ∧
     (massnahme133 ⟨2005, 1, 1⟩ .anderes).isSome = true := by decide
 
 end AustrianLawLean.AussStrG.PflegschaftsAufsicht

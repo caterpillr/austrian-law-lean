@@ -4,6 +4,7 @@ import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.AussStrG.Geltung
+import AustrianLawLean.AussStrG.ErwachsenenvertreterVerfahren
 
 /-!
 # Erweiterung, Einschränkung, Übertragung, Erneuerung, Beendigung und Genehmigungsvorbehalt (§§ 128 und 129 AußStrG)
@@ -45,7 +46,7 @@ Abgefragt am 23. Dezember 2026, Justiz, mit Text, alle Treffer geholt: § 128: 3
 * § 128, OGH **RS0120329** (`ECLI:AT:OGH0002:2005:RS0120329`, 1Ob182/05d; 2Ob102/08a; 2015-09-22): »Auf das Verfahren zur Bewirkung eines Wechsels in der Person des Sachwalters ist § 128 AußStrG nicht anzuwenden. Unanwendbar sind aber auch die anderen Sonderbestimmungen betreffend das Verfahren über die Sachwalterschaft für behinderte Personen (§§ 117 ff AußStrG), maßgebend sind vielmehr die Allgemeinen Verfahrensbestimmungen des Außerstreitgesetzes.« Einordnung: gelesen (zur Sachwalterschaft): die Person des Sachwalters ist wegen des Wohls zu ändern; im Modell kein eigener Fall neben `Aenderungsart`.
 * § 128, OGH **RS0132244** (`ECLI:AT:OGH0002:2018:RS0132244`, 6Ob145/18v; 6Ob186/18y; 2018-12-19): »Da § 207m Abs 4 AußStrG eine sinngemäße Geltung des Absatz 3 für Altverfahren zur Änderung, Übertragung oder Beendigung einer Sachwalterschaft anordnet, ist in diesen Verfahren außerdem § 128 AußStrG idF 2. Erwachsenenschutz-Gesetz anzuwenden.« Einordnung: im Modell berücksichtigt in `Geltung.fortsetzung207m`: das Verfahren nach dem alten Recht wird nach § 128 neu fortgeführt.
 * § 128, OGH **RS0143748** (`ECLI:AT:OGH0002:2026:RS0143748`, 8Ob142/25b; 2026-01-28): »§ 128 Abs 2 Satz 2 AußStrG gilt auch für den Fall, dass eine betroffene Person mehrere gerichtliche Erwachsenenvertreter hat. Jedem von ihnen kommt dann die Stellung eines Rechtsbeistands im Verfahren zu, ohne Unterschied, ob das Verfahren über die Erweiterung, Einschränkung, Übertragung, Erneuerung und Beendigung der gerichtlichen Erwachsenenvertretung auf Antrag des einen oder anderen von ihnen oder von Amts wegen geführt wird. Im Sinne des § 116a Abs 1 Satz 2 AußStrG sind alle widerstreitende Anträge inhaltlich zu berücksichtigen.« Einordnung: im Modell berücksichtigt in `rechtsbeistandDurchVertreter`: gilt für alle gerichtlichen Erwachsenenvertreter.
-* § 128, OGH **RS0132309** (`ECLI:AT:OGH0002:2018:RS0132309`, 6Ob186/18y; 2Ob127/22y; 2025-09-25): »Im Beendigungsverfahren obliegt es (ausschließlich) dem Gericht zu entscheiden, ob es weitere Erhebungsmaßnahmen für erforderlich hält. Die Beauftragung des Erwachsenenschutzvereins mit einer Abklärung, die Einholung eines Sachverständigengutachtens und die Durchführung einer mündlichen Verhandlung sind nicht zwingend erforderlich.« Einordnung: im Modell berücksichtigt in `schrittErforderlich`: ein Antrag zwingt zu den nicht verpflichtenden Schritten nicht.
+* § 128, OGH **RS0132309** (`ECLI:AT:OGH0002:2018:RS0132309`, 6Ob186/18y; 2Ob127/22y; 2025-09-25): »Im Beendigungsverfahren obliegt es (ausschließlich) dem Gericht zu entscheiden, ob es weitere Erhebungsmaßnahmen für erforderlich hält. Die Beauftragung des Erwachsenenschutzvereins mit einer Abklärung, die Einholung eines Sachverständigengutachtens und die Durchführung einer mündlichen Verhandlung sind nicht zwingend erforderlich.« Einordnung: im Modell berücksichtigt in `schrittErforderlich128`: in den Verfahren der Z 3 zwingt ein Antrag nicht zu den Schritten.
 * § 129, OGH **RS0132737** (`ECLI:AT:OGH0002:2019:RS0132737`, 4Ob115/19v; 6Ob244/19d; 2023-04-18): »Bei der Beurteilung, ob ein Genehmigungsvorbehalt angeordnet werden muss oder nicht, ist ausschließlich auf die Interessen der betroffenen Person Rücksicht zu nehmen, wobei die vom Gesetz ausdrücklich vorgegebene Zielrichtung in der größtmöglichen Wahrung der Autonomie und der Selbstbestimmung der betroffenen Person besteht.« Einordnung: gelesen (§ 242 Abs 2 ABGB): Voraussetzungen des Genehmigungsvorbehalts; materiell in `ABGB`.
 * § 129, OGH **RS0133034** (`ECLI:AT:OGH0002:2020:RS0133034`, 2Ob203/19w; 2020-01-30): »Die im Rahmen eines Erweiterungsverfahrens in einem Beschluss über die Bestellung zum einstweiligen Erwachsenenvertreter angeordneten Genehmigungsvorbehalte wirken nicht über die rechtskräftige Beendigung des Erweiterungsverfahrens hinaus.« Einordnung: gelesen: der Genehmigungsvorbehalt aus dem Erweiterungsverfahren endet mit dessen rechtskräftiger Beendigung.
 * § 128: gelesen und nicht übernommen (Wortlaut der älteren Fassung, anderer Gegenstand oder bloße Wiederholung): RS0132952, RS0124204, RS0143716, RS0143717, RS0007737, RS0112219, RS0133034, RS0130298, RS0130296, RS0130969, RS0007761, RS0008075, RS0120156, RS0007771, RS0120206, RS0006724, RS0115660, RS0115348, RS0113565, RS0008069, RS0008072, RS0052775, RS0008065, RS0006747, RS0007653, RS0008068, RS0008073, RS0008070, RS0008067, RS0007742.
@@ -54,6 +55,8 @@ Abgefragt am 23. Dezember 2026, Justiz, mit Text, alle Treffer geholt: § 128: 3
 ## Spannungen
 
 **Wortlautfragen.**
+* § 128 Abs 1 Satz 1 und Abs 3: Verweist Abs 1 auf die Bestellungsregeln, also auch auf den Antrag auf Sachverständigen (§ 120a) und Verhandlung (§ 121 Abs 1), oder verdrängt Abs 3 das für die Erneuerung und die wichtige Erweiterung, weil er dort beides nicht
+  nennt? Das Modell gibt bei einem solchen Antrag ohne Erforderlichkeit ‚offen‘. Für die übrigen Verfahren (Z 3) entscheidet allein das Gericht (RS0132309).
 * § 128 Abs 4: ‚vor Ablauf der Frist‘. Ob ein Antrag am letzten Tag der Befristung noch ‚vor‘ dem Ablauf gestellt ist, hängt davon ab, ob die Frist mit Beginn oder mit Ende dieses Tages abläuft: hier gilt der Tag als noch davor (§ 902 Abs 2 ABGB); liegt das Ende an
   einem Samstag, Sonntag oder Feiertag und wird erst danach beantragt, ist das Ergebnis offen.
 * § 128 Abs 3 Z 1 lautet seit 4. November 2025 anders als im Budgetbegleitgesetz 2025; die Übergangsregel (§ 207t) erfasst auch schon eingerichtete Vertretungen.
@@ -67,10 +70,12 @@ Abgefragt am 23. Dezember 2026, Justiz, mit Text, alle Treffer geholt: § 128: 3
 ## Annahmen
 
 * ‚Erforderlich‘ und ‚anregt‘ sind Wertungen beziehungsweise Eingaben; das ‚Betreuungsumfeld‘ wird nicht bestimmt.
+* § 128 Abs 4 Satz 1: Der Tag ein halbes Jahr vor dem Ende wird nicht wegen eines freien Tages verschoben (rückwärts gerechnet; die Gegenlesart schöbe ihn auf den vorigen oder folgenden Werktag). Bei fehlendem Monatstag gilt der letzte des Monats.
 
 ## Nicht modelliert
 
 * Die §§ 116a bis 127 ‚sinngemäß‘ im Einzelnen (nur Wirksamkeit und Kosten): die Funktionen der anderen Module sind mit dem Verfahrensgegenstand anzuwenden.
+* § 129 Satz 3, § 126: die Verständigung und Eintragung rechnen `ErwachsenenvertreterBeschluss.verstaendigen126` und die folgenden.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -113,22 +118,28 @@ def kosten128 (tag : Datum) : Aenderungsart → Option Kostentraeger128
   | .einschraenkung | .beendigung => nurGeltend 128 1 tag .bund
   | _ => nurGeltend 128 1 tag .nach124
 
-/-- **§ 128 Abs 1 Satz 3:** Gilt § 125 (keine vorläufige Wirksamkeit)? Bei der Erweiterung; für die anderen Arten regelt Satz 3 nichts.
+/-- **§ 128 Abs 1 Satz 3:** Gilt § 125 (keine vorläufige Wirksamkeit) für den Beschluss? „Nur“ für den über die Erweiterung.
     * @key 20003047/p128/abs1/satz3 -/
-def vorlaeufigeWirksamkeitAusgeschlossen128 (tag : Datum) : Aenderungsart → Option Ausgang
+def gilt125Bei128 (tag : Datum) : Aenderungsart → Option Ausgang
   | .erweiterung => nurGeltend 128 1 tag .besteht
-  | _ => nurGeltend 128 1 tag .nichtGeregelt
+  | _ => nurGeltend 128 1 tag .ausgeschlossen
 
 /-- **§ 128 Abs 2 Satz 1:** Leitet das Gericht auf Antrag des gerichtlichen Erwachsenenvertreters ein Verfahren ein? Ja, zur Erweiterung, Einschränkung, Beendigung, Übertragung oder Erneuerung.
     * @key 20003047/p128/abs2/satz1 -/
 def einleitungAufAntragDesVertreters (tag : Datum) (antragDesVertreters : Bool) : Option Ausgang :=
   nurGeltend 128 2 tag (if antragDesVertreters then .besteht else .nichtGeregelt)
 
-/-- **§ 128 Abs 2 Satz 2 und 3 (RS0143748):** Ist der gerichtliche Erwachsenenvertreter Rechtsbeistand im Änderungsverfahren? Ja; bei der Übertragung kann das Gericht erforderlichenfalls einen anderen bestellen.
-    * @key 20003047/p128/abs2/satz2
+/-- **§ 128 Abs 2 Satz 2 (RS0143748):** Kommen dem gerichtlichen Erwachsenenvertreter die Aufgaben des Rechtsbeistands zu? Ja, außer das Gericht hat bei der Übertragung einen anderen bestellt.
+    * @key 20003047/p128/abs2/satz2 -/
+def rechtsbeistandDurchVertreter (tag : Datum) (art : Aenderungsart) (gerichtBestelltAnderen : Bool) : Option Ausgang :=
+  nurGeltend 128 2 tag (if art = .uebertragung && gerichtBestelltAnderen then .ausgeschlossen else .besteht)
+
+/-- **§ 128 Abs 2 Satz 3:** Darf das Gericht einen vom bisherigen Vertreter verschiedenen Vertreter für das Verfahren bestellen? Im Übertragungsverfahren erforderlichenfalls; sonst sagt Satz 3 nichts.
     * @key 20003047/p128/abs2/satz3 -/
-def rechtsbeistandDurchVertreter (tag : Datum) (art : Aenderungsart) : Option Ausgang :=
-  nurGeltend 128 2 tag (if art = .uebertragung then .nichtGeregelt else .besteht)
+def andererRechtsbeistandBestellbar128 (tag : Datum) (art : Aenderungsart) (erforderlich : Wertung) : Option Ausgang :=
+  nurGeltend 128 2 tag
+    (if art = .uebertragung then match erforderlich with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen
+     else .nichtGeregelt)
 
 /-- Ein Verfahrensschritt nach § 128 Abs 3. -/
 inductive Schritt128 where
@@ -149,6 +160,10 @@ structure Lage128 where
   anregungBetreuungsumfeld : Bool
   /-- Das Gericht hält den Schritt für erforderlich. -/
   erforderlich : Wertung
+  /-- Die betroffene Person beantragt einen Sachverständigen. -/
+  antragSachverstaendiger : Bool
+  /-- Die betroffene Person beantragt eine mündliche Verhandlung. -/
+  antragVerhandlung : Bool
 
 /-- Die Fassungen von § 128 Abs 3 nach dem Entscheidungstag. -/
 inductive Regime128 where
@@ -162,21 +177,25 @@ def regime128 (tag : Datum) : Option Regime128 :=
   nurAb fassungAb116a tag
     (if tag.lt fassungAb128z2 then .bisJuni2025 else if tag.lt fassungAb128z1 then .ab1Juli2025 else .ab4November2025)
 
-/-- Muss der Schritt gesetzt werden? Zwingend nach Abs 3 Z 1 bis 3 (je Fassung), sonst wenn erforderlich; ein Antrag erzwingt die freiwilligen Schritte nicht (RS0132309). Abklärung bei der Übertragung nicht. -/
+/-- Muss der Schritt gesetzt werden? Zwingend nach Abs 3 Z 1 und 2 (je Fassung); sonst, wenn das Gericht es für erforderlich hält; in den Verfahren der Z 3 erzwingt ein Antrag nichts (RS0132309). Abklärung bei der Übertragung
+    nicht („ausgenommen“). Antrag auf Sachverständigen oder Verhandlung bei Erneuerung oder wichtiger Erweiterung ohne Erforderlichkeit: offen (Reichweite des Verweises in Abs 1). -/
 def schrittErforderlichIm (r : Regime128) (l : Lage128) (s : Schritt128) : Ausgang :=
   let kann : Ausgang := match l.erforderlich with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen
   let erweiterungWichtig := l.art = .erweiterung && l.erweiterungUmMedizinWohnortOderAusserordentlich
   let erneuerung := l.art = .erneuerung
+  let aufAntrag (beantragt : Bool) : Ausgang :=
+    if (erweiterungWichtig || erneuerung) && beantragt then match l.erforderlich with | .ja => .besteht | _ => .offen else kann
   match s with
   | .persoenlicherEindruck => if erweiterungWichtig || erneuerung then .besteht else kann
   | .abklaerung =>
-    if l.art = .uebertragung then .nichtGeregelt
+    if l.art = .uebertragung then .ausgeschlossen
     else if erweiterungWichtig then .besteht
     else match r with
       | .bisJuni2025 => if erneuerung then .besteht else kann
       | .ab1Juli2025 => kann
       | .ab4November2025 => if erneuerung && (l.antragDerPerson || l.anregungBetreuungsumfeld) then .besteht else kann
-  | .sachverstaendiger | .muendlicheVerhandlung => kann
+  | .sachverstaendiger => aufAntrag l.antragSachverstaendiger
+  | .muendlicheVerhandlung => aufAntrag l.antragVerhandlung
 
 /-- **§ 128 Abs 3:** Ist der Schritt bei der Änderung am Entscheidungstag zu setzen? Siehe `schrittErforderlichIm`; vor 1. Juli 2018 ‚none‘.
     * @key 20003047/p128/abs3 -/
@@ -199,23 +218,38 @@ def antragRechtzeitig128 (k : Fristkalender) (antrag befristungsende : Datum) : 
     | .nein => .nein
     | _ => .offen
 
-/-- **§ 128 Abs 4 Satz 2:** Die Eingabe (`Befristung.erneuerungAnhaengig`) für `ABGB.Erwachsenenschutz.abgelaufen`: Ist ein rechtzeitig begonnenes Erneuerungsverfahren anhängig und noch nicht rechtskräftig erledigt? -/
+/-- **§ 128 Abs 4 Satz 2:** Ist ein rechtzeitig begonnenes Erneuerungsverfahren anhängig und noch nicht rechtskräftig erledigt? Das Ergebnis ist eine `Wertung`; `Befristung.erneuerungAnhaengig` in `ABGB.Erwachsenenschutz` ist dagegen
+    eine Ja-Nein-Eingabe, und ‚offen‘ lässt sich dort nicht einsetzen. -/
 def erneuerungAnhaengig128 (k : Fristkalender) (antrag befristungsende : Datum) (rechtskraeftigErledigt : Bool) : Wertung :=
   if rechtskraeftigErledigt then .nein else antragRechtzeitig128 k antrag befristungsende
 
-/-- **§ 128 Abs 4 Satz 3:** Ist die rechtzeitige Antragstellung zu bestätigen? Ja, wenn der Vertreter (oder die Person) darum ansucht.
+/-- **§ 128 Abs 4 Satz 3:** Ist über das Einbringen des Antrags auf Erneuerung eine Bestätigung auszustellen? Ja, ohne weitere Bedingung.
     * @key 20003047/p128/abs4/satz3 -/
-def bestaetigungAntrag (tag : Datum) (ersuchen antragRechtzeitig : Bool) : Option Ausgang :=
-  nurGeltend 128 4 tag (if ersuchen && antragRechtzeitig then .besteht else .nichtGeregelt)
+def bestaetigungAntrag (tag : Datum) (antragEingebracht : Bool) : Option Ausgang :=
+  nurGeltend 128 4 tag (if antragEingebracht then .besteht else .nichtGeregelt)
 
 /-- **§ 128 Abs 4 Satz 4:** Ist die Beendigung mit Beschluss festzustellen? Wenn die Vertretung nicht erneuert wird.
     * @key 20003047/p128/abs4/satz4 -/
 def beendigungFeststellen (tag : Datum) (erneuert : Bool) : Option Ausgang :=
   nurGeltend 128 4 tag (if erneuert then .nichtGeregelt else .besteht)
 
-/-- **§ 128 Abs 5:** Sind die Änderungen im Zentralen Vertretungsverzeichnis einzutragen? Ja.
+/-- Was in das Zentrale Vertretungsverzeichnis einzutragen sein kann. -/
+inductive Eintragung128 where
+  | erweiterung
+  | einschraenkung
+  | uebertragung
+  | einleitungErneuerung
+  | erneuerung
+  | beendigung
+  /-- Die Bestellung selbst nennt § 128 Abs 5 nicht (§ 126 Abs 2 Satz 2). -/
+  | bestellung
+  deriving DecidableEq, Repr
+
+/-- **§ 128 Abs 5:** Hat das Gericht dies im Zentralen Vertretungsverzeichnis einzutragen? Änderung (Erweiterung, Einschränkung), Übertragung, Einleitung des Erneuerungsverfahrens, Erneuerung und Beendigung.
     * @key 20003047/p128/abs5 -/
-def eintragungAenderung (tag : Datum) (_ : Aenderungsart) : Option Ausgang := nurGeltend 128 5 tag .besteht
+def eintragungAenderung (tag : Datum) : Eintragung128 → Option Ausgang
+  | .bestellung => nurGeltend 128 5 tag .nichtGeregelt
+  | _ => nurGeltend 128 5 tag .besteht
 
 /-- Anordnung oder Aufhebung des Genehmigungsvorbehalts. -/
 inductive Vorbehaltsschritt where
@@ -229,11 +263,14 @@ def eindruck129 (tag : Datum) (s : Vorbehaltsschritt) (erforderlich : Wertung) :
   nurGeltend 129 1 tag
     (match s with
      | .anordnung => .besteht
-     | .aufhebung => match erforderlich with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
+     | .aufhebung => match erforderlich with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
 
-/-- **§ 129 Satz 3:** Gelten § 120 Abs 2 (einstweilig erst nach Abklärung und Erstanhörung) und § 126 (Verständigung) sinngemäß? Ja.
+/-- **§ 129 Satz 3 mit § 120 Abs 2:** Darf der Genehmigungsvorbehalt jetzt angeordnet werden? Erst nach Abklärung und Erstanhörung, außer bei drohendem erheblichem und unwiederbringlichem Nachteil
+    (`ErwachsenenvertreterVerfahren.einstweiligVorAbklaerung`, ohne den Fall der verhinderten Erstanhörung). Die sinngemäße Geltung des § 126 rechnen die Funktionen in `ErwachsenenvertreterBeschluss`.
     * @key 20003047/p129/t1/satz3 -/
-def sinngemaess129 (tag : Datum) : Option Ausgang := nurGeltend 129 1 tag .besteht
+def vorbehaltVorAbklaerung129 (tag : Datum) (abgeklaert erstanhoert : Bool) (erheblicherNachteil unwiederbringlicherNachteil : Wertung) : Option Ausgang :=
+  (nurGeltend 129 1 tag ()).bind fun _ =>
+    AustrianLawLean.AussStrG.ErwachsenenvertreterVerfahren.einstweiligVorAbklaerung tag abgeklaert erstanhoert false erheblicherNachteil unwiederbringlicherNachteil
 
 /-- **§ 129 Satz 2:** Sind Abklärung, Sachverständiger oder Verhandlung nötig? Wenn erforderlich.
     * @key 20003047/p129/t1/satz2 -/
@@ -244,18 +281,25 @@ def weitererSchritt129 (tag : Datum) (s : Schritt128) (erforderlich : Wertung) :
      | _ => match erforderlich with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
 
 theorem ausstr_aenderung128 :
-    bestellungsregelnSinngemaess ⟨2026, 3, 1⟩ .erneuerung = some .besteht ∧ vorlaeufigeWirksamkeitAusgeschlossen128 ⟨2026, 3, 1⟩ .erweiterung = some .besteht ∧
-    vorlaeufigeWirksamkeitAusgeschlossen128 ⟨2026, 3, 1⟩ .beendigung = some .nichtGeregelt ∧
+    bestellungsregelnSinngemaess ⟨2026, 3, 1⟩ .erneuerung = some .besteht ∧ gilt125Bei128 ⟨2026, 3, 1⟩ .erweiterung = some .besteht ∧
+    gilt125Bei128 ⟨2026, 3, 1⟩ .einschraenkung = some .ausgeschlossen ∧ gilt125Bei128 ⟨2026, 3, 1⟩ .uebertragung = some .ausgeschlossen ∧
+    gilt125Bei128 ⟨2026, 3, 1⟩ .erneuerung = some .ausgeschlossen ∧ gilt125Bei128 ⟨2026, 3, 1⟩ .beendigung = some .ausgeschlossen ∧
     einleitungAufAntragDesVertreters ⟨2026, 3, 1⟩ true = some .besteht ∧ einleitungAufAntragDesVertreters ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧
-    rechtsbeistandDurchVertreter ⟨2026, 3, 1⟩ .erweiterung = some .besteht ∧ rechtsbeistandDurchVertreter ⟨2026, 3, 1⟩ .uebertragung = some .nichtGeregelt ∧
-    eintragungAenderung ⟨2026, 3, 1⟩ .beendigung = some .besteht ∧ eintragungAenderung ⟨2018, 7, 31⟩ .beendigung = none := by decide
+    rechtsbeistandDurchVertreter ⟨2026, 3, 1⟩ .erweiterung false = some .besteht ∧ rechtsbeistandDurchVertreter ⟨2026, 3, 1⟩ .erweiterung true = some .besteht ∧
+    rechtsbeistandDurchVertreter ⟨2026, 3, 1⟩ .uebertragung false = some .besteht ∧ rechtsbeistandDurchVertreter ⟨2026, 3, 1⟩ .uebertragung true = some .ausgeschlossen ∧
+    andererRechtsbeistandBestellbar128 ⟨2026, 3, 1⟩ .uebertragung .ja = some .besteht ∧ andererRechtsbeistandBestellbar128 ⟨2026, 3, 1⟩ .uebertragung .nein = some .ausgeschlossen ∧
+    andererRechtsbeistandBestellbar128 ⟨2026, 3, 1⟩ .uebertragung .offen = some .offen ∧ andererRechtsbeistandBestellbar128 ⟨2026, 3, 1⟩ .beendigung .ja = some .nichtGeregelt ∧
+    eintragungAenderung ⟨2026, 3, 1⟩ .erweiterung = some .besteht ∧ eintragungAenderung ⟨2026, 3, 1⟩ .einschraenkung = some .besteht ∧
+    eintragungAenderung ⟨2026, 3, 1⟩ .uebertragung = some .besteht ∧ eintragungAenderung ⟨2026, 3, 1⟩ .einleitungErneuerung = some .besteht ∧
+    eintragungAenderung ⟨2026, 3, 1⟩ .erneuerung = some .besteht ∧ eintragungAenderung ⟨2026, 3, 1⟩ .beendigung = some .besteht ∧
+    eintragungAenderung ⟨2026, 3, 1⟩ .bestellung = some .nichtGeregelt ∧ eintragungAenderung ⟨2018, 7, 31⟩ .beendigung = none ∧ eintragungAenderung ⟨2018, 7, 31⟩ .bestellung = none := by decide
 
 theorem ausstr_kosten128 :
     kosten128 ⟨2026, 3, 1⟩ .einschraenkung = some .bund ∧ kosten128 ⟨2026, 3, 1⟩ .beendigung = some .bund ∧ kosten128 ⟨2026, 3, 1⟩ .erweiterung = some .nach124 ∧
     kosten128 ⟨2026, 3, 1⟩ .erneuerung = some .nach124 ∧ kosten128 ⟨2026, 3, 1⟩ .uebertragung = some .nach124 ∧ kosten128 ⟨2018, 6, 30⟩ .beendigung = none := by decide
 
 theorem ausstr_clearing128_fassungen :
-    let e : Lage128 := ⟨.erneuerung, false, false, false, .nein⟩
+    let e : Lage128 := ⟨.erneuerung, false, false, false, .nein, false, false⟩
     schrittErforderlich128 ⟨2025, 6, 30⟩ e .abklaerung = some .besteht ∧ schrittErforderlich128 ⟨2025, 7, 1⟩ e .abklaerung = some .nichtGeregelt ∧
     schrittErforderlich128 ⟨2025, 11, 3⟩ { e with antragDerPerson := true } .abklaerung = some .nichtGeregelt ∧
     schrittErforderlich128 ⟨2025, 11, 4⟩ { e with antragDerPerson := true } .abklaerung = some .besteht ∧
@@ -266,14 +310,21 @@ theorem ausstr_clearing128_fassungen :
     schrittErforderlich128 ⟨2018, 6, 30⟩ e .abklaerung = none := by decide
 
 theorem ausstr_schritte128_beispiele :
-    let w : Lage128 := ⟨.erweiterung, true, false, false, .nein⟩
+    let w : Lage128 := ⟨.erweiterung, true, false, false, .nein, false, false⟩
     schrittErforderlich128 ⟨2026, 3, 1⟩ w .abklaerung = some .besteht ∧ schrittErforderlich128 ⟨2026, 3, 1⟩ w .persoenlicherEindruck = some .besteht ∧
     schrittErforderlich128 ⟨2026, 3, 1⟩ { w with erweiterungUmMedizinWohnortOderAusserordentlich := false } .abklaerung = some .nichtGeregelt ∧
     schrittErforderlich128 ⟨2026, 3, 1⟩ { w with erweiterungUmMedizinWohnortOderAusserordentlich := false } .persoenlicherEindruck = some .nichtGeregelt ∧
-    schrittErforderlich128 ⟨2026, 3, 1⟩ ⟨.uebertragung, false, true, true, .ja⟩ .abklaerung = some .nichtGeregelt ∧
-    schrittErforderlich128 ⟨2026, 3, 1⟩ ⟨.einschraenkung, false, true, true, .nein⟩ .abklaerung = some .nichtGeregelt ∧
+    schrittErforderlich128 ⟨2026, 3, 1⟩ ⟨.uebertragung, false, true, true, .ja, false, false⟩ .abklaerung = some .ausgeschlossen ∧
+    schrittErforderlich128 ⟨2026, 3, 1⟩ ⟨.einschraenkung, false, true, true, .nein, true, true⟩ .abklaerung = some .nichtGeregelt ∧
     schrittErforderlich128 ⟨2026, 3, 1⟩ w .sachverstaendiger = some .nichtGeregelt ∧
-    schrittErforderlich128 ⟨2026, 3, 1⟩ { w with erforderlich := .ja } .muendlicheVerhandlung = some .besteht := by decide
+    schrittErforderlich128 ⟨2026, 3, 1⟩ { w with erforderlich := .ja } .muendlicheVerhandlung = some .besteht ∧
+    schrittErforderlich128 ⟨2026, 3, 1⟩ { w with antragSachverstaendiger := true } .sachverstaendiger = some .offen ∧
+    schrittErforderlich128 ⟨2026, 3, 1⟩ { w with antragSachverstaendiger := true } .muendlicheVerhandlung = some .nichtGeregelt ∧
+    schrittErforderlich128 ⟨2026, 3, 1⟩ { w with antragVerhandlung := true } .muendlicheVerhandlung = some .offen ∧
+    schrittErforderlich128 ⟨2026, 3, 1⟩ { w with antragVerhandlung := true, erforderlich := .ja } .muendlicheVerhandlung = some .besteht ∧
+    schrittErforderlich128 ⟨2026, 3, 1⟩ ⟨.erneuerung, false, false, false, .nein, true, false⟩ .sachverstaendiger = some .offen ∧
+    schrittErforderlich128 ⟨2026, 3, 1⟩ ⟨.beendigung, false, false, false, .nein, true, true⟩ .sachverstaendiger = some .nichtGeregelt ∧
+    schrittErforderlich128 ⟨2026, 3, 1⟩ ⟨.beendigung, false, false, false, .nein, true, true⟩ .muendlicheVerhandlung = some .nichtGeregelt := by decide
 
 theorem ausstr_erneuerung128 :
     informationBis ⟨2026, 3, 1⟩ ⟨2029, 8, 31⟩ = some ⟨2029, 2, 28⟩ ∧ informationBis ⟨2026, 3, 1⟩ ⟨2029, 5, 10⟩ = some ⟨2028, 11, 10⟩ ∧
@@ -282,29 +333,32 @@ theorem ausstr_erneuerung128 :
     antragRechtzeitig128 kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ = .ja ∧ antragRechtzeitig128 kalender2026 ⟨2026, 3, 4⟩ ⟨2026, 3, 3⟩ = .nein ∧
     antragRechtzeitig128 kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ = .offen ∧
     erneuerungAnhaengig128 kalender2026 ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ false = .ja ∧ erneuerungAnhaengig128 kalender2026 ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ true = .nein ∧
-    bestaetigungAntrag ⟨2026, 3, 1⟩ true true = some .besteht ∧ bestaetigungAntrag ⟨2026, 3, 1⟩ true false = some .nichtGeregelt ∧
-    bestaetigungAntrag ⟨2026, 3, 1⟩ false true = some .nichtGeregelt ∧
+    bestaetigungAntrag ⟨2026, 3, 1⟩ true = some .besteht ∧ bestaetigungAntrag ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧
     beendigungFeststellen ⟨2026, 3, 1⟩ false = some .besteht ∧ beendigungFeststellen ⟨2026, 3, 1⟩ true = some .nichtGeregelt := by decide +kernel
 
 theorem ausstr_genehmigungsvorbehalt129 :
-    eindruck129 ⟨2026, 3, 1⟩ .anordnung .nein = some .besteht ∧ eindruck129 ⟨2026, 3, 1⟩ .aufhebung .nein = some .nichtGeregelt ∧
+    eindruck129 ⟨2026, 3, 1⟩ .anordnung .nein = some .besteht ∧ eindruck129 ⟨2026, 3, 1⟩ .aufhebung .nein = some .ausgeschlossen ∧
     eindruck129 ⟨2026, 3, 1⟩ .aufhebung .ja = some .besteht ∧ eindruck129 ⟨2026, 3, 1⟩ .aufhebung .offen = some .offen ∧
     weitererSchritt129 ⟨2026, 3, 1⟩ .sachverstaendiger .ja = some .besteht ∧ weitererSchritt129 ⟨2026, 3, 1⟩ .abklaerung .nein = some .nichtGeregelt ∧
-    weitererSchritt129 ⟨2026, 3, 1⟩ .persoenlicherEindruck .ja = some .nichtGeregelt ∧ sinngemaess129 ⟨2026, 3, 1⟩ = some .besteht := by decide
+    weitererSchritt129 ⟨2026, 3, 1⟩ .persoenlicherEindruck .ja = some .nichtGeregelt ∧
+    vorbehaltVorAbklaerung129 ⟨2026, 3, 1⟩ true true .nein .nein = some .besteht ∧ vorbehaltVorAbklaerung129 ⟨2026, 3, 1⟩ true false .nein .ja = some .ausgeschlossen ∧
+    vorbehaltVorAbklaerung129 ⟨2026, 3, 1⟩ false false .ja .ja = some .besteht ∧ vorbehaltVorAbklaerung129 ⟨2026, 3, 1⟩ false false .offen .ja = some .offen := by decide
 
 /-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018). -/
 theorem ausstr_beginn128_129 :
     let d : Datum := ⟨2018, 6, 30⟩
-    bestellungsregelnSinngemaess d .erneuerung = none ∧ kosten128 d .erweiterung = none ∧ vorlaeufigeWirksamkeitAusgeschlossen128 d .erweiterung = none ∧
-    vorlaeufigeWirksamkeitAusgeschlossen128 d .beendigung = none ∧ einleitungAufAntragDesVertreters d true = none ∧ rechtsbeistandDurchVertreter d .erweiterung = none ∧
-    informationBis d ⟨2029, 1, 1⟩ = none ∧ bestaetigungAntrag d true true = none ∧ beendigungFeststellen d false = none ∧
-    eindruck129 d .anordnung .ja = none ∧ sinngemaess129 d = none ∧ weitererSchritt129 d .abklaerung .ja = none := by decide
+    bestellungsregelnSinngemaess d .erneuerung = none ∧ kosten128 d .erweiterung = none ∧ gilt125Bei128 d .erweiterung = none ∧
+    gilt125Bei128 d .beendigung = none ∧ einleitungAufAntragDesVertreters d true = none ∧ rechtsbeistandDurchVertreter d .erweiterung false = none ∧
+    andererRechtsbeistandBestellbar128 d .uebertragung .ja = none ∧ eintragungAenderung d .bestellung = none ∧ eintragungAenderung d .beendigung = none ∧
+    informationBis d ⟨2029, 1, 1⟩ = none ∧ bestaetigungAntrag d true = none ∧ beendigungFeststellen d false = none ∧
+    eindruck129 d .anordnung .ja = none ∧ vorbehaltVorAbklaerung129 d true true .ja .ja = none ∧ weitererSchritt129 d .abklaerung .ja = none := by decide
 
-/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018). -/
 theorem ausstr_erstertag128_129 :
-    (bestellungsregelnSinngemaess ⟨2018, 7, 1⟩ .erneuerung).isSome = true ∧ (kosten128 ⟨2018, 7, 1⟩ .erweiterung).isSome = true ∧ (vorlaeufigeWirksamkeitAusgeschlossen128 ⟨2018, 7, 1⟩ .erweiterung).isSome = true ∧
-    (vorlaeufigeWirksamkeitAusgeschlossen128 ⟨2018, 7, 1⟩ .beendigung).isSome = true ∧ (einleitungAufAntragDesVertreters ⟨2018, 7, 1⟩ true).isSome = true ∧ (rechtsbeistandDurchVertreter ⟨2018, 7, 1⟩ .erweiterung).isSome = true ∧
-    (informationBis ⟨2018, 7, 1⟩ ⟨2029, 1, 1⟩).isSome = true ∧ (bestaetigungAntrag ⟨2018, 7, 1⟩ true true).isSome = true ∧ (beendigungFeststellen ⟨2018, 7, 1⟩ false).isSome = true ∧
-    (eindruck129 ⟨2018, 7, 1⟩ .anordnung .ja).isSome = true ∧ (sinngemaess129 ⟨2018, 7, 1⟩).isSome = true ∧ (weitererSchritt129 ⟨2018, 7, 1⟩ .abklaerung .ja).isSome = true := by decide
+    (bestellungsregelnSinngemaess ⟨2018, 7, 1⟩ .erneuerung).isSome = true ∧ (kosten128 ⟨2018, 7, 1⟩ .erweiterung).isSome = true ∧ (gilt125Bei128 ⟨2018, 7, 1⟩ .erweiterung).isSome = true ∧
+    (gilt125Bei128 ⟨2018, 7, 1⟩ .beendigung).isSome = true ∧ (einleitungAufAntragDesVertreters ⟨2018, 7, 1⟩ true).isSome = true ∧ (rechtsbeistandDurchVertreter ⟨2018, 7, 1⟩ .erweiterung false).isSome = true ∧
+    (informationBis ⟨2018, 7, 1⟩ ⟨2029, 1, 1⟩).isSome = true ∧ (bestaetigungAntrag ⟨2018, 7, 1⟩ true).isSome = true ∧ (beendigungFeststellen ⟨2018, 7, 1⟩ false).isSome = true ∧
+    (eindruck129 ⟨2018, 7, 1⟩ .anordnung .ja).isSome = true ∧ (vorbehaltVorAbklaerung129 ⟨2018, 7, 1⟩ true true .ja .ja).isSome = true ∧ (weitererSchritt129 ⟨2018, 7, 1⟩ .abklaerung .ja).isSome = true ∧
+    (andererRechtsbeistandBestellbar128 ⟨2018, 7, 1⟩ .uebertragung .ja).isSome = true ∧ (eintragungAenderung ⟨2018, 8, 1⟩ .erneuerung).isSome = true := by decide
 
 end AustrianLawLean.AussStrG.ErwachsenenvertretungAenderung

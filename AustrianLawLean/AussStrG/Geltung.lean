@@ -1,6 +1,7 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Zeitliches Regime des AußStrG (§§ 199, 202 bis 204, 207a bis 207r)
@@ -42,7 +43,7 @@ Zitate:
 
 @nicht-modelliert p207i/abs2: Aufhebung des 3. Abschnitts im II. Hauptstück, kein Geltungsbeginn der hier modellierten Bestimmungen.
 
-@nicht-modelliert p199/abs2: Inkrafttreten der Verlassenschaftsbestimmungen 2007 (Paket 8).
+@nicht-modelliert p199/abs2: Inkrafttreten der §§ 122 Abs 3 und 4, 123 Abs 1 Z 6 und 7, 124 Abs 1, 126 Abs 1, 3 und 4, 127 und 130 in der Fassung BGBl I 92/2006 am 1. Juli 2007; das ist Sachwalterrecht vor dem 1. Juli 2018 und wird nicht gerechnet.
 
 ## Rechtsprechung
 
@@ -69,6 +70,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 199, 202 bis 204, 207a bis 207t AußStrG (Geltungsbeginn je Absatz, Übergangsrecht, ein gemeinsames Zeitregime für die späteren Pakete) | `stand_ausstrg_grenzen`, `nurGeltend_vor_inkrafttreten`
 
 namespace AustrianLawLean.AussStrG.Geltung
+
+open AustrianLawLean.Grundlagen.Fristende (argKalender Regel)
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
@@ -460,7 +463,8 @@ theorem stand_ausstrg_grenzen_paket4 :
 
 /-! ## Paket 5: §§ 116a bis 142 -/
 
-/-- Ab wann §§ 116a, 117a, 131a, 131b Abs 1 und 2, 131c Abs 1, 5 und 6, 131e und 131g Abs 1 in der Fassung des 2. Erwachsenenschutz-Gesetzes gelten (§ 207m Abs 1).
+/-- Ab wann §§ 116a und 117a in der Fassung des 2. Erwachsenenschutz-Gesetzes gelten (§ 207m Abs 1); ebenso die Sätze, die seither gleichlauten, obwohl ihr Absatz später geändert wurde (§ 120 Abs 3 Satz 1 bis 3, § 120a Satz 1 bis 4,
+    § 126 Abs 2 Satz 2, § 131 Abs 4 Satz 1, 3 und 4).
     * @key 20003047/p207m/abs1 -/
 def fassungAb116a : Datum := ⟨2018, 7, 1⟩
 
@@ -472,7 +476,7 @@ def fassungAb120a5 : Datum := ⟨2023, 7, 14⟩
     * @key 20003047/p207j/t1 -/
 def fassungAb131a : Datum := ⟨2013, 11, 1⟩
 
-/-- Ab wann § 131b Abs 4 im heutigen Wortlaut gilt (BGBl. I Nr. 147/2022, § 207p).
+/-- Ab wann § 131b Abs 4 im heutigen Wortlaut gilt (BGBl. I Nr. 147/2022, § 207p). Die Module rechnen §§ 131b und 131e schon ab `fassungAb131a`, weil sich nur Bezeichnungen und Zitate geändert haben.
     * @key 20003047/p207p/t1 -/
 def fassungAb131b4 : Datum := ⟨2022, 9, 1⟩
 
@@ -516,10 +520,6 @@ def fortsetzung207m : Altverfahren207m → Fortsetzung207m
   | .hoehereInstanz .nein => .nichtGeregelt
   | .hoehereInstanz .offen => .offen
 
-/-- **§ 207m Abs 3 Satz 2:** Muss das Gericht im Altverfahren den Erwachsenenschutzverein mit der Abklärung beauftragen? Es liegt im Ermessen (`eigenesErmessen`); das Gesetz verpflichtet nicht.
-    * @key 20003047/p207m/abs3/satz2 -/
-def abklaerungPflicht207m (_ermessen : Wertung) : Ausgang := .nichtGeregelt
-
 /-- **§ 207m Abs 3 Satz 3:** Wird ein bestellter einstweiliger Sachwalter zum einstweiligen Erwachsenenvertreter? Ja, mit Inkrafttreten.
     * @key 20003047/p207m/abs3/satz3 -/
 def einstweiligerWirdErwachsenenvertreter (einstweiligerSachwalterBestellt : Bool) (tag : Datum) : Bool :=
@@ -540,12 +540,13 @@ inductive Bericht204 where
   | nichtGeregelt
   deriving DecidableEq, Repr
 
-/-- **§ 204 Abs 8:** Bericht nach der Novelle 2006. Ohne gerichtliche Frist und wenn seit der letzten Berichterstattung am 1. Juli 2007 über ein Jahr verstrichen ist, längstens binnen eines halben Jahres (rechnerisch bis 1. Jänner 2008).
+/-- **§ 204 Abs 8:** Bericht nach der Novelle 2006. Ohne gerichtliche Frist und wenn seit der letzten Berichterstattung am 1. Juli 2007 über ein Jahr verstrichen ist, längstens binnen eines halben Jahres: sechs Monate ab 1. Juli 2007 (§ 23 AußStrG mit §§ 125, 126 ZPO); der rechnerisch letzte Tag, 1. Jänner 2008, ist ein Feiertag, das Ende rückt auf den 2. Jänner 2008.
+    @nicht-modelliert 20003047/p207m/abs3/satz2: Ermessen des Gerichts, den Verein mit der Abklärung zu beauftragen; keine Pflicht und kein gesetzlicher Maßstab.
     * @key 20003047/p204/abs8/satz1
     * @key 20003047/p204/abs8/satz2 -/
 def bericht204Abs8 (gerichtlicheFrist : Bool) (letzterBericht : Datum) : Bericht204 :=
   if gerichtlicheFrist then .gerichtlicheFristBleibt
-  else if letzterBericht.lt ⟨2006, 7, 1⟩ then .berichtenBis ⟨2008, 1, 1⟩
+  else if letzterBericht.lt ⟨2006, 7, 1⟩ then .berichtenBis (Datum.ofTag (Regel.zpo126.verschiebe argKalender false ((⟨2007, 7, 1⟩ : Datum).plusMonate 6).toTag))
   else .nichtGeregelt
 
 /-- Die Stichtage des Pakets 5, je beide Seiten. -/
@@ -569,14 +570,10 @@ theorem uebergang_paket5_beispiele :
     neuesRecht207m true = .besteht ∧ neuesRecht207m false = .nichtGeregelt ∧
     fortsetzung207m .ersteInstanz = .fortsetzenNeu ∧ fortsetzung207m (.hoehereInstanz .ja) = .ueberweisen ∧
     fortsetzung207m (.hoehereInstanz .nein) = .nichtGeregelt ∧ fortsetzung207m (.hoehereInstanz .offen) = .offen ∧
-    abklaerungPflicht207m .ja = .nichtGeregelt ∧
     einstweiligerWirdErwachsenenvertreter true ⟨2018, 7, 1⟩ = true ∧ einstweiligerWirdErwachsenenvertreter true ⟨2018, 6, 30⟩ = false ∧
     einstweiligerWirdErwachsenenvertreter false ⟨2018, 7, 1⟩ = false ∧
     anwendbar134 ⟨2004, 12, 31⟩ = false ∧ anwendbar134 ⟨2005, 1, 1⟩ = true ∧
-    bericht204Abs8 true ⟨2000, 1, 1⟩ = .gerichtlicheFristBleibt ∧ bericht204Abs8 false ⟨2006, 6, 30⟩ = .berichtenBis ⟨2008, 1, 1⟩ ∧
-    bericht204Abs8 false ⟨2006, 7, 1⟩ = .nichtGeregelt := by decide
-
-/-- Die Ermessensentscheidung über die Abklärung im Altverfahren ändert die Antwort nicht. -/
-theorem abklaerung207m_ermessen (a b : Wertung) : abklaerungPflicht207m a = abklaerungPflicht207m b := rfl
+    bericht204Abs8 true ⟨2000, 1, 1⟩ = .gerichtlicheFristBleibt ∧ bericht204Abs8 false ⟨2006, 6, 30⟩ = .berichtenBis ⟨2008, 1, 2⟩ ∧
+    bericht204Abs8 false ⟨2006, 7, 1⟩ = .nichtGeregelt := by decide +kernel
 
 end AustrianLawLean.AussStrG.Geltung

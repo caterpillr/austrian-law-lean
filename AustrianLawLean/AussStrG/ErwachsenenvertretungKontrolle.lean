@@ -6,12 +6,13 @@ import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Geltung
 import AustrianLawLean.AussStrG.ErwachsenenvertreterBeschluss
+import AustrianLawLean.AussStrG.ErwachsenenvertreterVerfahren
 
 /-!
 # Berichte, Auskünfte und Genehmigungsverfahren in Angelegenheiten der Personensorge (§§ 130 und 131 AußStrG)
 
 Wann der gerichtliche Erwachsenenvertreter berichten muss, wem das Gericht Auskunft über die Vertretung gibt und wie Anträge auf Genehmigung bei medizinischen Behandlungen, Wohnortänderung und Fortpflanzung zu behandeln sind. **Ab wann:** seit
-1. Juli 2018 (§ 207m Abs 1), § 131 Abs 4 seit 14. Juli 2023 (§ 207q); für frühere Tage ‚none‘. Die ältere Regel für den Bericht eines Sachwalters (§ 204 Abs 8) steht in `AussStrG.Geltung.bericht204Abs8`. Die materiellen
+1. Juli 2018 (§ 207m Abs 1); § 131 Abs 4 Satz 2 (Videoübertragung) seit 14. Juli 2023 (§ 207q), Abs 4 Satz 1, 3 und 4 standen schon in der Fassung vom 15. Juli 2018 gleichlautend da (`NOR40192623`). Für frühere Tage ‚none‘. Die ältere Regel für den Bericht eines Sachwalters (§ 204 Abs 8) steht in `AussStrG.Geltung.bericht204Abs8`. Die materiellen
 Zustimmungserfordernisse (§§ 253 ff ABGB) stehen in `ABGB.ErwachsenenschutzBehandlung`.
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 130 (`NOR40192622`), § 131 (`NOR40254145`).
@@ -45,7 +46,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 23. Dezember 2026, Justiz, mit Text, alle Treffer geholt: § 130: 14, § 131: 11. VwGH nicht abgefragt; VfGH abgefragt (Rechtssätze je Norm, 23. Dezember 2026): keine Treffer, keine Aufhebung.
-* § 131, OGH **RS0128129** (`ECLI:AT:OGH0002:2012:RS0128129`, 4Ob59/12y; 2012-06-12): »Im nach § 131 AußStrG durchzuführenden Verfahren über die Genehmigung der Zustimmung zu einer medizinischen Maßnahme, die eine dauernde Fortpflanzungsunfähigkeit der behinderten Person zum Ziel hat, ist vom Pflegschaftsgericht ein „besonderer Sachwalter“ zu bestellen, dessen Wirkungskreis die Vertretung der behinderten Person in diesem Verfahren umfasst. Liegt bereits ein verfahrenseinleitender Antrag des bestellten Sachwalters vor, kommt es im Genehmigungsverfahren auf eine weitere (formale) Zustimmung des besonderen Sachwalters zur beantragten Maßnahme nicht an.« Einordnung: im Modell berücksichtigt in `sachverstaendigeAnzahl`: bei Sterilisation zwei voneinander unabhängige Sachverständige.
+* § 131, OGH **RS0128129** (`ECLI:AT:OGH0002:2012:RS0128129`, 4Ob59/12y; 2012-06-12): »Im nach § 131 AußStrG durchzuführenden Verfahren über die Genehmigung der Zustimmung zu einer medizinischen Maßnahme, die eine dauernde Fortpflanzungsunfähigkeit der behinderten Person zum Ziel hat, ist vom Pflegschaftsgericht ein „besonderer Sachwalter“ zu bestellen, dessen Wirkungskreis die Vertretung der behinderten Person in diesem Verfahren umfasst. Liegt bereits ein verfahrenseinleitender Antrag des bestellten Sachwalters vor, kommt es im Genehmigungsverfahren auf eine weitere (formale) Zustimmung des besonderen Sachwalters zur beantragten Maßnahme nicht an.« Einordnung: im Modell berücksichtigt in `sachverstaendigeAnzahl131`: bei Sterilisation zwei voneinander unabhängige Sachverständige.
 * § 130: gelesen und nicht übernommen (Wortlaut der älteren Fassung, anderer Gegenstand oder bloße Wiederholung): RS0007909, RS0008110, RS0006692, RS0008109, RS0008111, RS0006709, RS0006724, RS0006717, RS0006702, RS0111921, RS0006269, RS0006332, RS0006726, RS0006733.
 * § 131: gelesen und nicht übernommen (Wortlaut der älteren Fassung, anderer Gegenstand oder bloße Wiederholung): RS0006519, RS0008117, RS0008113, RS0007717, RS0006747, RS0007721, RS0008119, RS0008115, RS0008116.
 
@@ -62,7 +63,6 @@ Abgefragt am 23. Dezember 2026, Justiz, mit Text, alle Treffer geholt: § 130: 1
 ## Nicht modelliert
 
 * Die Form des Berichts und wie das Gericht ihn verlangt (§ 130 Abs 1 Satz 2) über die Pflicht hinaus.
-* § 131 Abs 4 Satz 2 (Videoeinsatz): dafür gelten §§ 118 Abs 4, 120a und 121 Abs 6 (`ErwachsenenvertreterVerfahren.videoErstanhoerung`, `ErwachsenenvertreterBeschluss.videoVerhandlung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -77,7 +77,7 @@ open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.AussStrG.Fristen (wochenfrist23)
-open AustrianLawLean.AussStrG.Geltung (nurGeltend)
+open AustrianLawLean.AussStrG.Geltung (nurAb nurGeltend fassungAb116a)
 open AustrianLawLean.AussStrG.ErwachsenenvertreterBeschluss (Kostenteilung kostenteilung124)
 
 /-- **§ 130 Abs 1:** Der letzte Tag für den ersten Bericht: vier Wochen ab Beginn der Vertretungsbefugnis (`beginn`, Tag `beginnTag`), mit Verschiebung vom freien Tag.
@@ -111,7 +111,7 @@ inductive Genehmigungsgegenstand where
   | fortpflanzungsunfaehigkeit
   deriving DecidableEq, Repr
 
-/-- **§ 131 Abs 1 und 3:** Ist der Erwachsenenschutzverein als besonderer Rechtsbeistand zu bestellen? Bei Behandlung und Fortpflanzungsunfähigkeit, außer er ist schon Erwachsenenvertreter; bei der Wohnortänderung nicht geregelt.
+/-- **§ 131 Abs 1 und 3:** Ist der Erwachsenenschutzverein als besonderer Rechtsbeistand zu bestellen? Bei Behandlung und Fortpflanzungsunfähigkeit, „soweit er nicht bereits Erwachsenenvertreter“ ist; bei der Wohnortänderung nicht geregelt.
     * @key 20003047/p131/abs1/s1/satz1
     * @key 20003047/p131/abs1/satz1
     * @key 20003047/p131/abs1/z1
@@ -119,17 +119,24 @@ inductive Genehmigungsgegenstand where
     * @key 20003047/p131/abs1/z3
     * @key 20003047/p131/abs3/satz1 -/
 def vereinAlsRechtsbeistand (tag : Datum) (vereinSchonVertreter : Bool) : Genehmigungsgegenstand → Option Ausgang
-  | .behandlung => nurGeltend 131 1 tag (if vereinSchonVertreter then .nichtGeregelt else .besteht)
-  | .fortpflanzungsunfaehigkeit => nurGeltend 131 3 tag (if vereinSchonVertreter then .nichtGeregelt else .besteht)
+  | .behandlung => nurGeltend 131 1 tag (if vereinSchonVertreter then .ausgeschlossen else .besteht)
+  | .fortpflanzungsunfaehigkeit => nurGeltend 131 3 tag (if vereinSchonVertreter then .ausgeschlossen else .besteht)
   | .wohnortaenderung => nurGeltend 131 2 tag .nichtGeregelt
+
+/-- Wie viele Sachverständige beizuziehen sind. -/
+inductive Anzahl131 where
+  | zahl (n : Nat)
+  /-- Der Text verlangt keinen. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
 
 /-- **§ 131 Abs 1 und 3:** Wie viele Sachverständige sind beizuziehen? Bei der Behandlung einer, bei der Fortpflanzungsunfähigkeit zwei voneinander unabhängige (RS0128129); bei der Wohnortänderung verlangt Abs 2 keinen.
     * @key 20003047/p131/abs1/s1/satz2
     * @key 20003047/p131/abs3/satz2 -/
-def sachverstaendigeAnzahl (tag : Datum) : Genehmigungsgegenstand → Option Nat
-  | .behandlung => nurGeltend 131 1 tag 1
-  | .fortpflanzungsunfaehigkeit => nurGeltend 131 3 tag 2
-  | .wohnortaenderung => nurGeltend 131 2 tag 0
+def sachverstaendigeAnzahl131 (tag : Datum) : Genehmigungsgegenstand → Option Anzahl131
+  | .behandlung => nurGeltend 131 1 tag (.zahl 1)
+  | .fortpflanzungsunfaehigkeit => nurGeltend 131 3 tag (.zahl 2)
+  | .wohnortaenderung => nurGeltend 131 2 tag .nichtGeregelt
 
 /-- **§ 131 Abs 2 Satz 1:** Muss sich das Gericht einen persönlichen Eindruck machen? Bei der Wohnortänderung ja; für die anderen Gegenstände sagt Abs 2 nichts.
     * @key 20003047/p131/abs2/satz1 -/
@@ -144,10 +151,16 @@ def abklaerung131 (tag : Datum) (g : Genehmigungsgegenstand) (personWillNichtAen
     (if g != .wohnortaenderung then .nichtGeregelt
      else match personWillNichtAendern with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
 
-/-- **§ 131 Abs 2 Satz 2:** Ist die ergänzende Abklärung sogleich (im Einvernehmen mit dem Gericht) vorzunehmen? Wenn sich schon bei der Abklärung nach §§ 117a oder 128 Abs 3 die ablehnende Haltung zeigt.
+/-- **§ 131 Abs 2 Satz 2:** Ist das Gericht zu verständigen? Wenn sich schon bei der Abklärung nach §§ 117a oder 128 Abs 3 Anhaltspunkte für die ablehnende Haltung ergeben.
     * @key 20003047/p131/abs2/satz2 -/
-def ergaenzendeAbklaerung131 (tag : Datum) (ablehnungSchonBeiAbklaerungErkennbar : Bool) : Option Ausgang :=
-  nurGeltend 131 2 tag (if ablehnungSchonBeiAbklaerungErkennbar then .besteht else .nichtGeregelt)
+def verstaendigungGericht131 (tag : Datum) (anhaltspunkteSchonBeiAbklaerung : Bool) : Option Ausgang :=
+  nurGeltend 131 2 tag (if anhaltspunkteSchonBeiAbklaerung then .besteht else .nichtGeregelt)
+
+/-- **§ 131 Abs 2 Satz 2:** Ist die ergänzende Abklärung sogleich vorzunehmen? Bei solchen Anhaltspunkten, mit dem Einvernehmen des Gerichts.
+    * @key 20003047/p131/abs2/satz2 -/
+def ergaenzendeAbklaerung131 (tag : Datum) (anhaltspunkteSchonBeiAbklaerung einvernehmenDesGerichts : Bool) : Option Ausgang :=
+  nurGeltend 131 2 tag
+    (if !anhaltspunkteSchonBeiAbklaerung then .nichtGeregelt else if einvernehmenDesGerichts then .besteht else .ausgeschlossen)
 
 /-- **§ 131 Abs 2 Satz 3:** Kann der Eindruck bei der Erstanhörung (§ 118) gewonnen werden? Ja, in diesem Fall.
     * @key 20003047/p131/abs2/satz3 -/
@@ -159,20 +172,34 @@ def eindruckInErstanhoerung131 (tag : Datum) (ablehnungSchonBeiAbklaerungErkennb
 def fortsetzungNachBehandlung (tag : Datum) (g : Genehmigungsgegenstand) (behandlungBeendet : Bool) : Option Ausgang :=
   nurGeltend 131 1 tag (if g == .behandlung && behandlungBeendet then .besteht else .nichtGeregelt)
 
-/-- **§ 131 Abs 4 Satz 2:** Wonach richtet sich die Videoübertragung? Nach §§ 118 Abs 4, 120a und 121 Abs 6 (`videoErstanhoerung`, `videoVerhandlung`).
+/-- Ein Schritt, für den § 131 Abs 4 Satz 2 die Bild- und Tonübertragung nach anderen Bestimmungen beurteilt. -/
+inductive Videoschritt131 where
+  /-- § 118 Abs 4. -/
+  | erstanhoerung (krisensituation gesundheitErnstlichGefaehrdet nichtAndersAbwendbar : Wertung)
+  /-- § 120a. -/
+  | gutachten (videotagsatzungNach18Abs2 : Bool) (personBegreiftEroerterung : Wertung)
+  /-- § 121 Abs 6. -/
+  | verhandlung (krisensituation gesundheitErnstlichGefaehrdet nichtAndersAbwendbar : Wertung)
+
+/-- **§ 131 Abs 4 Satz 2:** Ist die Verwendung technischer Kommunikationsmittel zulässig? Nach §§ 118 Abs 4, 120a und 121 Abs 6, je nach Schritt. Seit 14. Juli 2023.
     * @key 20003047/p131/abs4/satz2 -/
-def videoNach131 (tag : Datum) : Option Ausgang := nurGeltend 131 4 tag .besteht
+def videoNach131 (tag : Datum) (s : Videoschritt131) : Option Ausgang :=
+  (nurGeltend 131 4 tag ()).bind fun _ =>
+    match s with
+    | .erstanhoerung k g n => ErwachsenenvertreterVerfahren.videoErstanhoerung tag k g n
+    | .gutachten v b => ErwachsenenvertreterBeschluss.gutachtenInVideotagsatzung120a tag v b
+    | .verhandlung k g n => ErwachsenenvertreterBeschluss.videoVerhandlung tag k g n
 
 /-- **§ 131 Abs 4 Satz 1:** Wird das Verfahren eingeleitet? Auf Antrag der vertretenen Person oder des Vertreters sowie von Amts wegen.
     * @key 20003047/p131/abs4/satz1 -/
 def einleitung131 (tag : Datum) (antragPersonOderVertreter vonAmtsWegen : Bool) : Option Ausgang :=
-  nurGeltend 131 4 tag (if antragPersonOderVertreter || vonAmtsWegen then .besteht else .nichtGeregelt)
+  nurAb fassungAb116a tag (if antragPersonOderVertreter || vonAmtsWegen then .besteht else .nichtGeregelt)
 
 /-- **§ 131 Abs 4 Satz 3 und 4:** Wer trägt die dem Bund erwachsenen Kosten? Die Person, soweit ihr notwendiger Unterhalt und der ihrer Familie nicht gefährdet wird (`tragbar`), sonst der Bund: dieselbe Teilung wie § 124.
     * @key 20003047/p131/abs4/satz3
     * @key 20003047/p131/abs4/satz4 -/
 def kostenteilung131 (tag : Datum) (kosten : Nat) (tragbar : Option Nat) : Option Kostenteilung :=
-  (nurGeltend 131 4 tag ()).bind fun _ => kostenteilung124 tag kosten tragbar
+  (nurAb fassungAb116a tag ()).bind fun _ => kostenteilung124 tag kosten tragbar
 
 /-- Beginn am Montag, 2. März 2026: das Ende ist Montag, 30. März 2026; Beginn am Samstag, 4. April 2026: das rechnerische Ende Samstag, 2. Mai, rückt auf Montag, 4. Mai. -/
 theorem ausstr_bericht130 :
@@ -188,41 +215,48 @@ theorem ausstr_auskunft130 :
     auskunftVertretung ⟨2026, 3, 1⟩ false .ja = some .nichtGeregelt ∧ auskunftVertretung ⟨2026, 3, 1⟩ true .offen = some .offen := by decide
 
 theorem ausstr_genehmigung131 :
-    sachverstaendigeAnzahl ⟨2026, 3, 1⟩ .behandlung = some 1 ∧ sachverstaendigeAnzahl ⟨2026, 3, 1⟩ .fortpflanzungsunfaehigkeit = some 2 ∧
-    sachverstaendigeAnzahl ⟨2026, 3, 1⟩ .wohnortaenderung = some 0 ∧
+    sachverstaendigeAnzahl131 ⟨2026, 3, 1⟩ .behandlung = some (.zahl 1) ∧ sachverstaendigeAnzahl131 ⟨2026, 3, 1⟩ .fortpflanzungsunfaehigkeit = some (.zahl 2) ∧
+    sachverstaendigeAnzahl131 ⟨2026, 3, 1⟩ .wohnortaenderung = some .nichtGeregelt ∧
     vereinAlsRechtsbeistand ⟨2026, 3, 1⟩ false .behandlung = some .besteht ∧ vereinAlsRechtsbeistand ⟨2026, 3, 1⟩ false .fortpflanzungsunfaehigkeit = some .besteht ∧
-    vereinAlsRechtsbeistand ⟨2026, 3, 1⟩ true .behandlung = some .nichtGeregelt ∧ vereinAlsRechtsbeistand ⟨2026, 3, 1⟩ true .fortpflanzungsunfaehigkeit = some .nichtGeregelt ∧
+    vereinAlsRechtsbeistand ⟨2026, 3, 1⟩ true .behandlung = some .ausgeschlossen ∧ vereinAlsRechtsbeistand ⟨2026, 3, 1⟩ true .fortpflanzungsunfaehigkeit = some .ausgeschlossen ∧
     vereinAlsRechtsbeistand ⟨2026, 3, 1⟩ false .wohnortaenderung = some .nichtGeregelt ∧
     eindruck131 ⟨2026, 3, 1⟩ .wohnortaenderung = some .besteht ∧ eindruck131 ⟨2026, 3, 1⟩ .behandlung = some .nichtGeregelt ∧
     abklaerung131 ⟨2026, 3, 1⟩ .wohnortaenderung .ja = some .besteht ∧ abklaerung131 ⟨2026, 3, 1⟩ .wohnortaenderung .nein = some .nichtGeregelt ∧
     abklaerung131 ⟨2026, 3, 1⟩ .wohnortaenderung .offen = some .offen ∧ abklaerung131 ⟨2026, 3, 1⟩ .behandlung .ja = some .nichtGeregelt ∧
-    ergaenzendeAbklaerung131 ⟨2026, 3, 1⟩ true = some .besteht ∧ ergaenzendeAbklaerung131 ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧
+    verstaendigungGericht131 ⟨2026, 3, 1⟩ true = some .besteht ∧ verstaendigungGericht131 ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧
+    ergaenzendeAbklaerung131 ⟨2026, 3, 1⟩ true true = some .besteht ∧ ergaenzendeAbklaerung131 ⟨2026, 3, 1⟩ true false = some .ausgeschlossen ∧
+    ergaenzendeAbklaerung131 ⟨2026, 3, 1⟩ false true = some .nichtGeregelt ∧
     eindruckInErstanhoerung131 ⟨2026, 3, 1⟩ true = some .besteht ∧ eindruckInErstanhoerung131 ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧
     fortsetzungNachBehandlung ⟨2026, 3, 1⟩ .behandlung true = some .besteht ∧ fortsetzungNachBehandlung ⟨2026, 3, 1⟩ .behandlung false = some .nichtGeregelt ∧
     fortsetzungNachBehandlung ⟨2026, 3, 1⟩ .fortpflanzungsunfaehigkeit true = some .nichtGeregelt ∧
     einleitung131 ⟨2026, 3, 1⟩ false true = some .besteht ∧ einleitung131 ⟨2026, 3, 1⟩ true false = some .besteht ∧
-    einleitung131 ⟨2026, 3, 1⟩ false false = some .nichtGeregelt ∧ einleitung131 ⟨2023, 7, 13⟩ true false = none ∧
+    einleitung131 ⟨2026, 3, 1⟩ false false = some .nichtGeregelt ∧ einleitung131 ⟨2023, 7, 13⟩ true false = some .besteht ∧
+    einleitung131 ⟨2018, 6, 30⟩ true false = none ∧
     kostenteilung131 ⟨2026, 3, 1⟩ 500 (some 200) = some ⟨200, 300⟩ ∧ kostenteilung131 ⟨2026, 3, 1⟩ 500 none = none ∧
-    kostenteilung131 ⟨2023, 7, 13⟩ 500 (some 200) = none ∧ videoNach131 ⟨2026, 3, 1⟩ = some .besteht := by decide
+    kostenteilung131 ⟨2023, 7, 13⟩ 500 (some 200) = some ⟨200, 300⟩ ∧ kostenteilung131 ⟨2018, 6, 30⟩ 500 (some 200) = none ∧
+    videoNach131 ⟨2026, 3, 1⟩ (.erstanhoerung .ja .ja .ja) = some .besteht ∧ videoNach131 ⟨2026, 3, 1⟩ (.erstanhoerung .ja .nein .ja) = some .nichtGeregelt ∧
+    videoNach131 ⟨2026, 3, 1⟩ (.gutachten true .nein) = some .ausgeschlossen ∧ videoNach131 ⟨2026, 3, 1⟩ (.gutachten true .ja) = some .besteht ∧
+    videoNach131 ⟨2026, 3, 1⟩ (.verhandlung .ja .ja .nein) = some .ausgeschlossen ∧ videoNach131 ⟨2026, 3, 1⟩ (.verhandlung .ja .ja .ja) = some .besteht ∧
+    videoNach131 ⟨2023, 7, 13⟩ (.verhandlung .ja .ja .ja) = none := by decide
 
-/-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018; § 131 Abs 4 erst ab 14. Juli 2023). -/
+/-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018; § 131 Abs 4 Satz 2 erst ab 14. Juli 2023). -/
 theorem ausstr_beginn130_131 :
     let d : Datum := ⟨2018, 6, 30⟩
     let e : Datum := ⟨2023, 7, 13⟩
     berichtAufAnordnung d true = none ∧ berichtEinschraenkbar d .nein = none ∧ auskunftVertretung d true .ja = none ∧
     vereinAlsRechtsbeistand d false .behandlung = none ∧ vereinAlsRechtsbeistand d false .fortpflanzungsunfaehigkeit = none ∧
-    vereinAlsRechtsbeistand d false .wohnortaenderung = none ∧ sachverstaendigeAnzahl d .behandlung = none ∧ sachverstaendigeAnzahl d .fortpflanzungsunfaehigkeit = none ∧
-    sachverstaendigeAnzahl d .wohnortaenderung = none ∧ eindruck131 d .wohnortaenderung = none ∧ eindruck131 d .behandlung = none ∧
-    abklaerung131 d .wohnortaenderung .ja = none ∧ ergaenzendeAbklaerung131 d true = none ∧ eindruckInErstanhoerung131 d true = none ∧
-    fortsetzungNachBehandlung d .behandlung true = none ∧ einleitung131 e true true = none ∧ videoNach131 e = none := by decide
+    vereinAlsRechtsbeistand d false .wohnortaenderung = none ∧ sachverstaendigeAnzahl131 d .behandlung = none ∧ sachverstaendigeAnzahl131 d .fortpflanzungsunfaehigkeit = none ∧
+    sachverstaendigeAnzahl131 d .wohnortaenderung = none ∧ eindruck131 d .wohnortaenderung = none ∧ eindruck131 d .behandlung = none ∧
+    abklaerung131 d .wohnortaenderung .ja = none ∧ verstaendigungGericht131 d true = none ∧ ergaenzendeAbklaerung131 d true true = none ∧ eindruckInErstanhoerung131 d true = none ∧
+    fortsetzungNachBehandlung d .behandlung true = none ∧ einleitung131 d true true = none ∧ videoNach131 e (.verhandlung .ja .ja .ja) = none := by decide
 
 /-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
 theorem ausstr_erstertag130_131 :
     (berichtAufAnordnung ⟨2018, 7, 1⟩ true).isSome = true ∧ (berichtEinschraenkbar ⟨2018, 7, 1⟩ .nein).isSome = true ∧ (auskunftVertretung ⟨2018, 7, 1⟩ true .ja).isSome = true ∧
     (vereinAlsRechtsbeistand ⟨2018, 7, 1⟩ false .behandlung).isSome = true ∧ (vereinAlsRechtsbeistand ⟨2018, 7, 1⟩ false .fortpflanzungsunfaehigkeit).isSome = true ∧ (vereinAlsRechtsbeistand ⟨2018, 7, 1⟩ false .wohnortaenderung).isSome = true ∧
-    (sachverstaendigeAnzahl ⟨2018, 7, 1⟩ .behandlung).isSome = true ∧ (sachverstaendigeAnzahl ⟨2018, 7, 1⟩ .fortpflanzungsunfaehigkeit).isSome = true ∧ (sachverstaendigeAnzahl ⟨2018, 7, 1⟩ .wohnortaenderung).isSome = true ∧
+    (sachverstaendigeAnzahl131 ⟨2018, 7, 1⟩ .behandlung).isSome = true ∧ (sachverstaendigeAnzahl131 ⟨2018, 7, 1⟩ .fortpflanzungsunfaehigkeit).isSome = true ∧ (sachverstaendigeAnzahl131 ⟨2018, 7, 1⟩ .wohnortaenderung).isSome = true ∧
     (eindruck131 ⟨2018, 7, 1⟩ .wohnortaenderung).isSome = true ∧ (eindruck131 ⟨2018, 7, 1⟩ .behandlung).isSome = true ∧ (abklaerung131 ⟨2018, 7, 1⟩ .wohnortaenderung .ja).isSome = true ∧
-    (ergaenzendeAbklaerung131 ⟨2018, 7, 1⟩ true).isSome = true ∧ (eindruckInErstanhoerung131 ⟨2018, 7, 1⟩ true).isSome = true ∧ (fortsetzungNachBehandlung ⟨2018, 7, 1⟩ .behandlung true).isSome = true ∧
-    (einleitung131 ⟨2023, 7, 14⟩ true true).isSome = true ∧ (videoNach131 ⟨2023, 7, 14⟩).isSome = true := by decide
+    (verstaendigungGericht131 ⟨2018, 7, 1⟩ true).isSome = true ∧ (ergaenzendeAbklaerung131 ⟨2018, 7, 1⟩ true true).isSome = true ∧ (eindruckInErstanhoerung131 ⟨2018, 7, 1⟩ true).isSome = true ∧ (fortsetzungNachBehandlung ⟨2018, 7, 1⟩ .behandlung true).isSome = true ∧
+    (einleitung131 ⟨2018, 7, 1⟩ true true).isSome = true ∧ (videoNach131 ⟨2023, 7, 14⟩ (.verhandlung .ja .ja .ja)).isSome = true := by decide
 
 end AustrianLawLean.AussStrG.ErwachsenenvertretungKontrolle

@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.AussStrG.Geltung
+import AustrianLawLean.AussStrG.PflegschaftsAufsicht
 
 /-!
 # Rechnungslegung, Bestätigung, Entschädigung und Ende der Vermögensverwaltung (§§ 134 bis 138 AußStrG)
@@ -9,7 +10,7 @@ import AustrianLawLean.AussStrG.Geltung
 Wann der gesetzliche Vertreter dem Gericht Rechnung legen muss, wer davon befreit ist, was die Rechnung enthält, wie sie bestätigt wird und was am Ende zu übergeben ist. **Ab wann:** in der heutigen Fassung
 seit 1. Juli 2018 (§ 207m Abs 1), § 135 Abs 1 und 2 und § 137 Abs 2 seit 1. August 2018 (§ 207o); § 134, § 136 Abs 2 und 3 und § 137 Abs 1 sind seit 1. Jänner 2005 unverändert. Für § 135 ist auch die Fassung vom 1. bis 31. Juli 2018 (`NOR40192635`) gerechnet; für frühere Tage ‚none‘.
 § 134 gilt für Rechnungszeiträume, die nach dem 31. Dezember 2004 beginnen (§ 204 Abs 7, `AussStrG.Geltung.anwendbar134`). Die Höhe der Entschädigung des Erwachsenenvertreters steht in `ABGB.ErwachsenenvertreterEntschaedigung` (§ 276 ABGB),
-die der mit der Obsorge betrauten Person in `ABGB.ObsorgeEntschaedigung` (§ 229 ABGB); hier wird sie nicht neu gerechnet. Ob die Verwaltung überhaupt überwacht wird, steht in `AussStrG.PflegschaftsAufsicht`.
+die der mit der Obsorge betrauten Person in `ABGB.ObsorgeEntschaedigung` (§ 229 ABGB); hier wird sie nicht neu gerechnet. Ob die Verwaltung überhaupt überwacht wird, steht in `AussStrG.PflegschaftsAufsicht`; die Rechnungspflicht eines nicht befreiten Vertreters setzt sie voraus (§ 134 Satz 1 „Im Rahmen der Überwachung“).
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 134 (`NOR40046762`), § 135 (`NOR40204944`), § 136 (`NOR40192636`), § 137 (`NOR40204945`), § 138 (`NOR40192638`). Vorfassung: § 135 (`NOR40192635`, 1. bis 31. Juli 2018).
 
@@ -93,7 +94,8 @@ Abgefragt am 23. Dezember 2026, Justiz, mit Text, alle Treffer geholt: § 134: 0
 ## Nicht modelliert
 
 * Die Höhe der Entschädigung, des Entgelts und des Aufwandersatzes (ABGB).
-* Das Vermögensbekenntnis nach § 66 ZPO im Einzelnen und die freie Überzeugung des Gerichts.
+* Das Vermögensbekenntnis nach § 66 ZPO im Einzelnen und die Höhe, die das Gericht nach freier Überzeugung festsetzt.
+* § 138 Abs 1 Satz 1, sinngemäße Geltung des § 137 für die Entscheidung über die Schlussrechnung: die Funktionen zu § 137 sind auf sie anzuwenden.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -154,17 +156,17 @@ inductive Vertreter135 where
   | anderer
   deriving DecidableEq, Repr
 
-/-- **§ 135 Abs 1 und 2:** Muss diese Rechnung gelegt werden? `gerichtVerfuegt`: das Gericht hat es aus besonderen Gründen verfügt. Eltern, Großeltern, Pflegeeltern und Träger sind seit 1. August 2018 von jeder Rechnung befreit
-    (in der Fassung davor nur von der laufenden); Angehörige und Verein von der laufenden; andere sind verpflichtet.
+/-- **§ 134 und § 135 Abs 1 und 2:** Muss diese Rechnung gelegt werden? `ueberwacht`: Ergebnis von `PflegschaftsAufsicht.ueberwachungPflicht` (§ 134 Satz 1 „Im Rahmen der Überwachung“). `gerichtVerfuegt`: das Gericht hat es aus
+    besonderen Gründen verfügt. Eltern, Großeltern, Pflegeeltern und Träger sind seit 1. August 2018 von jeder Rechnung befreit (in der Fassung davor nur von der laufenden); Angehörige und Verein von der laufenden.
     * @key 20003047/p135/abs1
     * @key 20003047/p135/abs2/satz1 -/
-def rechnungPflicht135 (tag : Datum) (v : Vertreter135) (r : Rechnungsart) (gerichtVerfuegt : Bool) : Option Ausgang :=
+def rechnungPflicht135 (tag : Datum) (v : Vertreter135) (r : Rechnungsart) (gerichtVerfuegt : Bool) (ueberwacht : Ausgang) : Option Ausgang :=
   nurAb fassungAb116a tag
     (let befreit : Bool := match v with
        | .elternteil | .jugendhilfetraeger => r == .laufendeRechnung || !tag.lt (AustrianLawLean.AussStrG.Geltung.fassungAb 135 1)
        | .naechsterAngehoeriger | .verein => r == .laufendeRechnung
        | .anderer => false
-     if befreit && !gerichtVerfuegt then .ausgeschlossen else .besteht)
+     if befreit then (if gerichtVerfuegt then .besteht else .ausgeschlossen) else ueberwacht)
 
 /-- **§ 135 Abs 2 Satz 2:** Darf das Gericht die laufende Rechnung eines anderen Vertreters einschränken? Nur, soweit kein Nachteil zu besorgen ist.
     * @key 20003047/p135/abs2/satz2 -/
@@ -176,19 +178,15 @@ def einschraenkungLaufende (tag : Datum) (v : Vertreter135) (nachteilZuBesorgen 
 
 /-- Die Pflichten eines befreiten Vertreters (§ 135 Abs 3). -/
 structure Sammelpflicht where
-  belegeSammeln : Bool
+  belegeSammeln : Wertung
   mitteilen : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 135 Abs 3:** Welche Pflichten bleiben trotz Befreiung? Bei nennenswertem Vermögen sind Belege zu sammeln und aufzubewahren; der Erwerb unbeweglicher Sachen oder das Überschreiten von 15 000 Euro (kein ‚wesentlich‘) ist mitzuteilen.
-    ‚none‘, wenn ‚nennenswert‘ offen ist oder vor 1. Juli 2018.
+/-- **§ 135 Abs 3:** Welche Pflichten bleiben trotz Befreiung? Belege über die Verwaltung nennenswerten Vermögens sind zu sammeln und aufzubewahren; der Erwerb unbeweglicher Sachen oder eine Überschreitung des Wertes von 15 000 Euro (kein
+    ‚wesentlich‘) ist mitzuteilen.
     * @key 20003047/p135/abs3 -/
 def sammelpflicht135 (tag : Datum) (nennenswert : Wertung) (unbeweglicheSacheErworben : Bool) (wertCent : Nat) : Option Sammelpflicht :=
-  (nurGeltend 135 3 tag ()).bind fun _ =>
-    match nennenswert with
-    | .ja => some ⟨true, unbeweglicheSacheErworben || 1500000 < wertCent⟩
-    | .nein => some ⟨false, unbeweglicheSacheErworben || 1500000 < wertCent⟩
-    | .offen => none
+  nurGeltend 135 3 tag ⟨nennenswert, unbeweglicheSacheErworben || 1500000 < wertCent⟩
 
 /-- **§ 135 Abs 4:** Ist ein besonderer Auftrag zur Rechnungslegung zu erteilen? Zur Abwehr einer Gefährdung des Wohles ja.
     * @key 20003047/p135/abs4 -/
@@ -207,7 +205,8 @@ structure Rechnung136 where
     * @key 20003047/p136/abs1/satz1
     * @key 20003047/p136/abs1/satz2
     * @key 20003047/p136/abs1/satz3
-    * @key 20003047/p136/abs3 -/
+    * @key 20003047/p136/abs3
+    * @key 20003047/p138/abs1/satz1 -/
 def rechnungOrdnungsgemaess (tag : Datum) (nurAntrittUndSchluss : Bool) (art : Rechnungsart) (r : Rechnung136) : Option Wertung :=
   nurGeltend 136 1 tag
     (let inhalt : Bool :=
@@ -217,6 +216,11 @@ def rechnungOrdnungsgemaess (tag : Datum) (nurAntrittUndSchluss : Bool) (art : R
          | .laufendeRechnung => r.anfangsvermoegen && r.veraenderungen && r.einkuenfteUndAusgaben && r.endvermoegen)
        else r.anfangsvermoegen && r.veraenderungen && r.einkuenfteUndAusgaben && r.endvermoegen
      Wertung.und (Wertung.ofBool inhalt) r.leichtNachvollziehbar)
+
+/-- **§ 136 Abs 2 Satz 1:** Ist in der Rechnung auf Jahresabschluss oder Abgabenerklärung hinzuweisen? Wenn nach anderen Vorschriften ein Jahresabschluss aufzustellen oder eine Abgabenerklärung abzugeben ist.
+    * @key 20003047/p136/abs2/satz1 -/
+def abschlussHinweis (tag : Datum) (jahresabschlussAufzustellen abgabenerklaerungAbzugeben : Bool) : Option Ausgang :=
+  nurGeltend 136 2 tag (if jahresabschlussAufzustellen || abgabenerklaerungAbzugeben then .besteht else .nichtGeregelt)
 
 /-- **§ 136 Abs 2 Satz 1:** Ist der Jahresabschluss oder die Abgabenerklärung anzuschließen? Wenn er aufzustellen ist und schon vorliegt (ein Hinweis ist immer nötig).
     * @key 20003047/p136/abs2/satz1 -/
@@ -262,10 +266,14 @@ def entnahme137 (tag : Datum) (anspruch : Nat) (tragbar : Option Nat) : Option N
   (nurGeltend 137 2 tag ()).bind fun _ => tragbar.map (min anspruch)
 
 /-- **§ 137 Abs 2 Satz 3:** Ist die vertretene Person zum Vermögensbekenntnis aufzufordern? Wenn der Vertreter Vermögen und Einkommen nicht verwaltet.
-    * @key 20003047/p137/abs2/satz3
-    * @key 20003047/p137/abs2/satz4 -/
+    * @key 20003047/p137/abs2/satz3 -/
 def vermoegensbekenntnis137 (tag : Datum) (vertreterVerwaltet : Bool) : Option Ausgang :=
   nurGeltend 137 2 tag (if vertreterVerwaltet then .nichtGeregelt else .besteht)
+
+/-- **§ 137 Abs 2 Satz 4:** Ist die Höhe nach freier Überzeugung festzusetzen? Wenn die vertretene Person der Aufforderung zum Vermögensbekenntnis nicht nachkommt (auf Antrag oder von Amts wegen).
+    * @key 20003047/p137/abs2/satz4 -/
+def festsetzungFreieUeberzeugung137 (tag : Datum) (aufgefordert nachgekommen : Bool) : Option Ausgang :=
+  nurGeltend 137 2 tag (if aufgefordert && !nachgekommen then .besteht else .nichtGeregelt)
 
 /-- **§ 137 Abs 2 Satz 5:** Wie viel Vorschuss ist zu gewähren? Soweit der Vertreter bescheinigt, dass er die ordnungsgemäße Vermögensverwaltung fördert (`bescheinigt` als Teilbetrag).
     * @key 20003047/p137/abs2/satz5 -/
@@ -275,8 +283,7 @@ def vorschuss137 (tag : Datum) (beantragt bescheinigt : Nat) : Option Nat := nur
     * @key 20003047/p137/abs3 -/
 def streitwegBeschraenkt (tag : Datum) (_bestaetigt : Bool) : Option Ausgang := nurGeltend 137 3 tag .ausgeschlossen
 
-/-- **§ 138 Abs 1 Satz 1 und 2:** Muss die Schlussrechnung der vertretenen Person verständlich gemacht werden? Soweit erforderlich (§§ 136 und 137 gelten sinngemäß).
-    * @key 20003047/p138/abs1/satz1
+/-- **§ 138 Abs 1 Satz 2:** Muss die Schlussrechnung der vertretenen Person verständlich gemacht werden? Soweit erforderlich (Satz 1, Inhalt: `rechnungOrdnungsgemaess`).
     * @key 20003047/p138/abs1/satz2 -/
 def schlussrechnungErlaeutern (tag : Datum) (erforderlich : Wertung) : Option Ausgang :=
   nurGeltend 138 1 tag (match erforderlich with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
@@ -287,14 +294,27 @@ def uebergabeAuftrag (tag : Datum) (verwaltungBeendet : Bool) (erforderlich : We
   nurGeltend 138 2 tag
     (if !verwaltungBeendet then .nichtGeregelt else match erforderlich with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
 
-/-- **§ 138 Abs 3 Satz 3:** Sind die Maßnahmen nach § 133 Abs 4 aufzuheben? Ja, außer die Person verlangt deren befristete Aufrechterhaltung zur Abwehr drohender Gefahren.
-    * @key 20003047/p138/abs3/satz1
-    * @key 20003047/p138/abs3/satz2
-    * @key 20003047/p138/abs3/satz3
-    * @key 20003047/p138/abs3/satz4 -/
-def massnahmenAufheben (tag : Datum) (verlangtAufrechterhaltung : Bool) (gefahrDroht : Wertung) : Option Ausgang :=
+/-- **§ 138 Abs 3 Satz 1:** Ist die zuvor vertretene Person aufzufordern, das Vermögen zu übernehmen? Nach dem Ende der Minderjährigkeit oder Erwachsenenvertretung, wenn es sich in gerichtlicher Verwahrung befindet.
+    * @key 20003047/p138/abs3/satz1 -/
+def uebernahmeAuffordern138 (tag : Datum) (vertretungBeendet inGerichtlicherVerwahrung : Bool) : Option Ausgang :=
+  nurGeltend 138 3 tag (if vertretungBeendet && inGerichtlicherVerwahrung then .besteht else .nichtGeregelt)
+
+/-- **§ 138 Abs 3 Satz 2:** Ist bei der Aufforderung auf die Vorschriften über die Einziehung gerichtlicher Verwahrnisse hinzuweisen? Ja („Dabei“).
+    * @key 20003047/p138/abs3/satz2 -/
+def hinweisEinziehung138 (tag : Datum) (zurUebernahmeAufgefordert : Bool) : Option Ausgang :=
+  nurGeltend 138 3 tag (if zurUebernahmeAufgefordert then .besteht else .nichtGeregelt)
+
+/-- **§ 138 Abs 3 Satz 3:** Sind die Maßnahmen nach § 133 Abs 4 nach dem Ende aufzuheben? Ja, „sofern“ die Person nicht deren befristete Aufrechterhaltung zur Abwehr sonst drohender Gefahren verlangt.
+    * @key 20003047/p138/abs3/satz3 -/
+def massnahmenAufheben (tag : Datum) (vertretungBeendet verlangtAufrechterhaltung : Bool) (gefahrDroht : Wertung) : Option Ausgang :=
   nurGeltend 138 3 tag
-    (if !verlangtAufrechterhaltung then .besteht else match gefahrDroht with | .ja => .ausgeschlossen | .nein => .besteht | .offen => .offen)
+    (if !vertretungBeendet then .nichtGeregelt
+     else if !verlangtAufrechterhaltung then .besteht else match gefahrDroht with | .ja => .ausgeschlossen | .nein => .besteht | .offen => .offen)
+
+/-- **§ 138 Abs 3 Satz 4:** Hat das Gericht für die Löschung zu sorgen? Nach dem Ende, wenn eine Anmerkung der Minderjährigkeit, der Bestellung eines Erwachsenenvertreters oder eines Genehmigungsvorbehalts in Büchern oder Registern steht.
+    * @key 20003047/p138/abs3/satz4 -/
+def anmerkungLoeschen138 (tag : Datum) (vertretungBeendet anmerkungEingetragen : Bool) : Option Ausgang :=
+  nurGeltend 138 3 tag (if vertretungBeendet && anmerkungEingetragen then .besteht else .nichtGeregelt)
 
 theorem ausstr_antrittsrechnung134 :
     antrittsrechnungBis .zwoelfMonate ⟨2026, 3, 1⟩ = some ⟨2027, 3, 1⟩ ∧ antrittsrechnungBis .kalenderjahr ⟨2026, 3, 1⟩ = some ⟨2027, 12, 31⟩ ∧
@@ -309,26 +329,32 @@ theorem antrittsrechnungLesartenWeichenAb :
 
 /-- Befreiung: Eltern im Juli 2018 nur laufende, seit August 2018 alle; Angehörige in beiden Fassungen nur die laufende. -/
 theorem ausstr_befreiung135 :
-    rechnungPflicht135 ⟨2026, 3, 1⟩ .elternteil .antrittsrechnung false = some .ausgeschlossen ∧
-    rechnungPflicht135 ⟨2026, 3, 1⟩ .elternteil .schlussrechnung false = some .ausgeschlossen ∧
-    rechnungPflicht135 ⟨2026, 3, 1⟩ .elternteil .schlussrechnung true = some .besteht ∧
-    rechnungPflicht135 ⟨2018, 7, 31⟩ .elternteil .schlussrechnung false = some .besteht ∧
-    rechnungPflicht135 ⟨2018, 7, 31⟩ .elternteil .laufendeRechnung false = some .ausgeschlossen ∧
-    rechnungPflicht135 ⟨2018, 8, 1⟩ .jugendhilfetraeger .antrittsrechnung false = some .ausgeschlossen ∧
-    rechnungPflicht135 ⟨2026, 3, 1⟩ .naechsterAngehoeriger .antrittsrechnung false = some .besteht ∧
-    rechnungPflicht135 ⟨2026, 3, 1⟩ .naechsterAngehoeriger .schlussrechnung false = some .besteht ∧
-    rechnungPflicht135 ⟨2026, 3, 1⟩ .naechsterAngehoeriger .laufendeRechnung false = some .ausgeschlossen ∧
-    rechnungPflicht135 ⟨2026, 3, 1⟩ .verein .laufendeRechnung false = some .ausgeschlossen ∧
-    rechnungPflicht135 ⟨2026, 3, 1⟩ .anderer .laufendeRechnung false = some .besteht ∧
-    rechnungPflicht135 ⟨2018, 6, 30⟩ .elternteil .laufendeRechnung false = none ∧
+    rechnungPflicht135 ⟨2026, 3, 1⟩ .elternteil .antrittsrechnung false .besteht = some .ausgeschlossen ∧
+    rechnungPflicht135 ⟨2026, 3, 1⟩ .elternteil .schlussrechnung false .besteht = some .ausgeschlossen ∧
+    rechnungPflicht135 ⟨2026, 3, 1⟩ .elternteil .schlussrechnung true .besteht = some .besteht ∧
+    rechnungPflicht135 ⟨2018, 7, 31⟩ .elternteil .schlussrechnung false .besteht = some .besteht ∧
+    rechnungPflicht135 ⟨2018, 7, 31⟩ .elternteil .laufendeRechnung false .besteht = some .ausgeschlossen ∧
+    rechnungPflicht135 ⟨2018, 8, 1⟩ .jugendhilfetraeger .antrittsrechnung false .besteht = some .ausgeschlossen ∧
+    rechnungPflicht135 ⟨2026, 3, 1⟩ .naechsterAngehoeriger .antrittsrechnung false .besteht = some .besteht ∧
+    rechnungPflicht135 ⟨2026, 3, 1⟩ .naechsterAngehoeriger .schlussrechnung false .besteht = some .besteht ∧
+    rechnungPflicht135 ⟨2026, 3, 1⟩ .naechsterAngehoeriger .laufendeRechnung false .besteht = some .ausgeschlossen ∧
+    rechnungPflicht135 ⟨2026, 3, 1⟩ .verein .laufendeRechnung false .besteht = some .ausgeschlossen ∧
+    rechnungPflicht135 ⟨2026, 3, 1⟩ .anderer .laufendeRechnung false .besteht = some .besteht ∧
+    rechnungPflicht135 ⟨2018, 6, 30⟩ .elternteil .laufendeRechnung false .besteht = none ∧
+    rechnungPflicht135 ⟨2026, 3, 1⟩ .anderer .laufendeRechnung false .ausgeschlossen = some .ausgeschlossen ∧
+    rechnungPflicht135 ⟨2026, 3, 1⟩ .anderer .antrittsrechnung false .offen = some .offen ∧
+    rechnungPflicht135 ⟨2026, 3, 1⟩ .anderer .schlussrechnung false .nichtGeregelt = some .nichtGeregelt ∧
+    rechnungPflicht135 ⟨2026, 3, 1⟩ .verein .laufendeRechnung true .ausgeschlossen = some .besteht ∧
+    rechnungPflicht135 ⟨2026, 3, 1⟩ .naechsterAngehoeriger .antrittsrechnung false
+      ((AustrianLawLean.AussStrG.PflegschaftsAufsicht.ueberwachungPflicht ⟨2026, 3, 1⟩ .naheAngehoerige ⟨.ja, false, some 1000000, some 0, .nein⟩ .nein).getD .offen) = some .ausgeschlossen ∧
     einschraenkungLaufende ⟨2026, 3, 1⟩ .anderer .nein = some .besteht ∧ einschraenkungLaufende ⟨2026, 3, 1⟩ .anderer .ja = some .ausgeschlossen ∧
     einschraenkungLaufende ⟨2026, 3, 1⟩ .elternteil .nein = some .nichtGeregelt := by decide
 
 theorem ausstr_belege135 :
-    sammelpflicht135 ⟨2026, 3, 1⟩ .ja false 1500000 = some ⟨true, false⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .ja false 1500001 = some ⟨true, true⟩ ∧
-    sammelpflicht135 ⟨2026, 3, 1⟩ .ja true 0 = some ⟨true, true⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .nein false 0 = some ⟨false, false⟩ ∧
-    sammelpflicht135 ⟨2026, 3, 1⟩ .nein true 0 = some ⟨false, true⟩ ∧
-    sammelpflicht135 ⟨2026, 3, 1⟩ .nein false 1500000 = some ⟨false, false⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .nein false 1500001 = some ⟨false, true⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .offen false 0 = none ∧
+    sammelpflicht135 ⟨2026, 3, 1⟩ .ja false 1500000 = some ⟨.ja, false⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .ja false 1500001 = some ⟨.ja, true⟩ ∧
+    sammelpflicht135 ⟨2026, 3, 1⟩ .ja true 0 = some ⟨.ja, true⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .nein false 0 = some ⟨.nein, false⟩ ∧
+    sammelpflicht135 ⟨2026, 3, 1⟩ .nein true 0 = some ⟨.nein, true⟩ ∧
+    sammelpflicht135 ⟨2026, 3, 1⟩ .nein false 1500000 = some ⟨.nein, false⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .nein false 1500001 = some ⟨.nein, true⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .offen false 0 = some ⟨.offen, false⟩ ∧ sammelpflicht135 ⟨2026, 3, 1⟩ .offen true 0 = some ⟨.offen, true⟩ ∧
     besondererAuftrag135 ⟨2026, 3, 1⟩ .ja = some .besteht ∧ besondererAuftrag135 ⟨2026, 3, 1⟩ .nein = some .nichtGeregelt := by decide
 
 theorem ausstr_rechnung136 :
@@ -345,6 +371,8 @@ theorem ausstr_rechnung136 :
     rechnungOrdnungsgemaess ⟨2026, 3, 1⟩ true .laufendeRechnung ⟨false, false, true, true, .ja⟩ = some .nein ∧
     rechnungOrdnungsgemaess ⟨2026, 3, 1⟩ false .laufendeRechnung { voll with leichtNachvollziehbar := .offen } = some .offen ∧
     abschlussAnschliessen ⟨2026, 3, 1⟩ true true = some .besteht ∧ abschlussAnschliessen ⟨2026, 3, 1⟩ true false = some .nichtGeregelt ∧
+    abschlussHinweis ⟨2026, 3, 1⟩ true false = some .besteht ∧ abschlussHinweis ⟨2026, 3, 1⟩ false true = some .besteht ∧
+    abschlussHinweis ⟨2026, 3, 1⟩ false false = some .nichtGeregelt ∧
     belegeVorlegen ⟨2026, 3, 1⟩ true = some .besteht ∧ belegeVorlegen ⟨2026, 3, 1⟩ false = some .ausgeschlossen := by decide
 
 theorem ausstr_entscheidung137 :
@@ -355,6 +383,8 @@ theorem ausstr_entscheidung137 :
     entnahme137 ⟨2026, 3, 1⟩ 500 (some 200) = some 200 ∧ entnahme137 ⟨2026, 3, 1⟩ 500 (some 800) = some 500 ∧ entnahme137 ⟨2026, 3, 1⟩ 500 none = none ∧
     vorschuss137 ⟨2026, 3, 1⟩ 500 100 = some 100 ∧ vorschuss137 ⟨2026, 3, 1⟩ 500 900 = some 500 ∧
     vermoegensbekenntnis137 ⟨2026, 3, 1⟩ false = some .besteht ∧ vermoegensbekenntnis137 ⟨2026, 3, 1⟩ true = some .nichtGeregelt ∧
+    festsetzungFreieUeberzeugung137 ⟨2026, 3, 1⟩ true false = some .besteht ∧ festsetzungFreieUeberzeugung137 ⟨2026, 3, 1⟩ true true = some .nichtGeregelt ∧
+    festsetzungFreieUeberzeugung137 ⟨2026, 3, 1⟩ false false = some .nichtGeregelt ∧
     vorschuss137 ⟨2018, 7, 31⟩ 500 100 = none := by decide
 
 theorem ausstr_streitweg137 : streitwegBeschraenkt ⟨2026, 3, 1⟩ true = streitwegBeschraenkt ⟨2026, 3, 1⟩ false := rfl
@@ -363,8 +393,14 @@ theorem ausstr_schluss138 :
     schlussrechnungErlaeutern ⟨2026, 3, 1⟩ .ja = some .besteht ∧ schlussrechnungErlaeutern ⟨2026, 3, 1⟩ .nein = some .nichtGeregelt ∧
     uebergabeAuftrag ⟨2026, 3, 1⟩ true .ja = some .besteht ∧ uebergabeAuftrag ⟨2026, 3, 1⟩ false .ja = some .nichtGeregelt ∧
     uebergabeAuftrag ⟨2026, 3, 1⟩ true .nein = some .nichtGeregelt ∧ uebergabeAuftrag ⟨2026, 3, 1⟩ true .offen = some .offen ∧
-    massnahmenAufheben ⟨2026, 3, 1⟩ false .ja = some .besteht ∧ massnahmenAufheben ⟨2026, 3, 1⟩ true .ja = some .ausgeschlossen ∧
-    massnahmenAufheben ⟨2026, 3, 1⟩ true .nein = some .besteht ∧ massnahmenAufheben ⟨2026, 3, 1⟩ true .offen = some .offen ∧
+    massnahmenAufheben ⟨2026, 3, 1⟩ true false .ja = some .besteht ∧ massnahmenAufheben ⟨2026, 3, 1⟩ true true .ja = some .ausgeschlossen ∧
+    massnahmenAufheben ⟨2026, 3, 1⟩ true true .nein = some .besteht ∧ massnahmenAufheben ⟨2026, 3, 1⟩ true true .offen = some .offen ∧
+    massnahmenAufheben ⟨2026, 3, 1⟩ false false .ja = some .nichtGeregelt ∧
+    uebernahmeAuffordern138 ⟨2026, 3, 1⟩ true true = some .besteht ∧ uebernahmeAuffordern138 ⟨2026, 3, 1⟩ false true = some .nichtGeregelt ∧
+    uebernahmeAuffordern138 ⟨2026, 3, 1⟩ true false = some .nichtGeregelt ∧
+    hinweisEinziehung138 ⟨2026, 3, 1⟩ true = some .besteht ∧ hinweisEinziehung138 ⟨2026, 3, 1⟩ false = some .nichtGeregelt ∧
+    anmerkungLoeschen138 ⟨2026, 3, 1⟩ true true = some .besteht ∧ anmerkungLoeschen138 ⟨2026, 3, 1⟩ false true = some .nichtGeregelt ∧
+    anmerkungLoeschen138 ⟨2026, 3, 1⟩ true false = some .nichtGeregelt ∧
     streitwegBeschraenkt ⟨2026, 3, 1⟩ true = some .ausgeschlossen := by decide
 
 /-- Am Tag vor dem Beginn gibt keine Funktion ein Ergebnis (30. Juni 2018; § 135 Abs 2 und § 137 Abs 2 erst ab 1. August 2018). -/
@@ -376,15 +412,20 @@ theorem ausstr_beginn134_138 :
     abschlussAnschliessen ⟨2004, 12, 31⟩ true true = none ∧ belegeVorlegen ⟨2004, 12, 31⟩ true = none ∧ rechnungsentscheidung ⟨2004, 12, 31⟩ .nein false = none ∧
     massnahmenNachRechnung ⟨2004, 12, 31⟩ .ja = none ∧
     ueberAnspruecheEntscheiden e true = none ∧ entnahme137 e 500 (some 1) = none ∧ vermoegensbekenntnis137 e false = none ∧ streitwegBeschraenkt d true = none ∧
-    schlussrechnungErlaeutern d .ja = none ∧ uebergabeAuftrag d true .ja = none ∧ massnahmenAufheben d false .ja = none := by decide
+    schlussrechnungErlaeutern d .ja = none ∧ uebergabeAuftrag d true .ja = none ∧ massnahmenAufheben d true false .ja = none ∧
+    rechnungPflicht135 d .anderer .laufendeRechnung false .besteht = none ∧ abschlussHinweis ⟨2004, 12, 31⟩ true true = none ∧ festsetzungFreieUeberzeugung137 e true false = none ∧
+    uebernahmeAuffordern138 d true true = none ∧ hinweisEinziehung138 d true = none ∧ anmerkungLoeschen138 d true true = none := by decide
 
-/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018 oder, wo unverändert, 1. Jänner 2005). -/
 theorem ausstr_erstertag134_138 :
     (auftragMitLetzterEntscheidung ⟨2005, 1, 1⟩ .laufendeRechnung).isSome = true ∧ (auftragMitLetzterEntscheidung ⟨2005, 1, 1⟩ .antrittsrechnung).isSome = true ∧ (einschraenkungLaufende ⟨2018, 8, 1⟩ .anderer .nein).isSome = true ∧ (sammelpflicht135 ⟨2018, 7, 1⟩ .ja true 0).isSome = true ∧
     (besondererAuftrag135 ⟨2018, 7, 1⟩ .ja).isSome = true ∧ (rechnungOrdnungsgemaess ⟨2018, 7, 1⟩ false .laufendeRechnung ⟨true, true, true, true, .ja⟩).isSome = true ∧ (abschlussAnschliessen ⟨2005, 1, 1⟩ true true).isSome = true ∧
     (belegeVorlegen ⟨2005, 1, 1⟩ true).isSome = true ∧ (rechnungsentscheidung ⟨2005, 1, 1⟩ .nein false).isSome = true ∧ (massnahmenNachRechnung ⟨2005, 1, 1⟩ .ja).isSome = true ∧
     (ueberAnspruecheEntscheiden ⟨2018, 8, 1⟩ true).isSome = true ∧ (entnahme137 ⟨2018, 8, 1⟩ 500 (some 1)).isSome = true ∧ (vermoegensbekenntnis137 ⟨2018, 8, 1⟩ false).isSome = true ∧
     (streitwegBeschraenkt ⟨2018, 7, 1⟩ true).isSome = true ∧ (schlussrechnungErlaeutern ⟨2018, 7, 1⟩ .ja).isSome = true ∧ (uebergabeAuftrag ⟨2018, 7, 1⟩ true .ja).isSome = true ∧
-    (massnahmenAufheben ⟨2018, 7, 1⟩ false .ja).isSome = true := by decide
+    (massnahmenAufheben ⟨2018, 7, 1⟩ true false .ja).isSome = true ∧
+    (rechnungPflicht135 ⟨2018, 7, 1⟩ .anderer .laufendeRechnung false .besteht).isSome = true ∧ (abschlussHinweis ⟨2005, 1, 1⟩ true true).isSome = true ∧
+    (festsetzungFreieUeberzeugung137 ⟨2018, 8, 1⟩ true false).isSome = true ∧ (uebernahmeAuffordern138 ⟨2018, 7, 1⟩ true true).isSome = true ∧
+    (hinweisEinziehung138 ⟨2018, 7, 1⟩ true).isSome = true ∧ (anmerkungLoeschen138 ⟨2018, 7, 1⟩ true true).isSome = true := by decide
 
 end AustrianLawLean.AussStrG.Pflegschaftsrechnung

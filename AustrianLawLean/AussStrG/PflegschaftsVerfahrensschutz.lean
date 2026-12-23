@@ -59,7 +59,7 @@ Abgefragt am 23. Dezember 2026, Justiz, mit Text, alle Treffer geholt: § 139: 8
 
 * **Der vertretenen Person sind alle Beschlüsse zuzustellen; § 116a Abs 1, 3 und 4 gilt sinngemäß, für Minderjährige erst ab dem 14. Lebensjahr (`ausstr_sinngemaess139`).**
 * **Kostenersatz und Abänderung sind ausgeschlossen, übereinstimmend mit dem Abänderungsantrag (`ausstr_kosten_abaenderung139`).**
-* **Auskünfte über Vermögen, Einkommen und Gesundheit bekommen nur die vertretene Person und ihr gesetzlicher Vertreter; nach dem Tod auch Erben (`ausstr_auskunft141`).**
+* **Auskünfte über Vermögen, Einkommen und Gesundheit bekommen nur die vertretene Person und ihr gesetzlicher Vertreter; nach dem Tod nur Erben und erbantrittserklärte Personen (`ausstr_auskunft141`).**
 * **Die Amtshilfe verlangt entweder die Aufklärung einer Straftat oder alle drei Voraussetzungen der Z 2 (`ausstr_amtshilfe141`).**
 
 ## Annahmen
@@ -132,10 +132,12 @@ def veroeffentlichung140 (tag : Datum) (begruendetesInteresse : Wertung) (kenntn
   nurGeltend 140 2 tag
     (if !kenntnisNurDurchVerfahren then .nichtGeregelt else match begruendetesInteresse with | .ja => .ausgeschlossen | .nein => .nichtGeregelt | .offen => .offen)
 
-/-- **§ 140 Abs 3 Satz 1:** Hat das Gericht zur Geheimhaltung zu verpflichten? Soweit es das Wohl eines Minderjährigen verlangt, sonst nicht.
+/-- **§ 140 Abs 3 Satz 1:** Hat das Gericht zur Geheimhaltung zu verpflichten? Soweit es das Wohl eines Minderjährigen verlangt, und nur über Tatsachen, von denen die Person „ausschließlich durch das Verfahren“ Kenntnis erlangt hat.
     * @key 20003047/p140/abs3/satz1 -/
-def geheimhaltungVerpflichten (tag : Datum) (wohlVerlangt : Wertung) : Option Ausgang :=
-  nurGeltend 140 3 tag (match wohlVerlangt with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
+def geheimhaltungVerpflichten (tag : Datum) (wohlVerlangt : Wertung) (kenntnisNurDurchVerfahren : Bool) : Option Ausgang :=
+  nurGeltend 140 3 tag
+    (if !kenntnisNurDurchVerfahren then .ausgeschlossen
+     else match wohlVerlangt with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
 
 /-- **§ 140 Abs 3 Satz 2:** Ist der Geheimhaltungsbeschluss selbständig anfechtbar? Ja.
     * @key 20003047/p140/abs3/satz2 -/
@@ -145,8 +147,9 @@ def geheimhaltungsbeschlussAnfechtbar (tag : Datum) : Option Ausgang := nurGelte
 inductive Anfragender141 where
   | vertretenePerson
   | gesetzlicherVertreter
-  /-- Erbe oder erbantrittserklärte Person (§ 157). -/
   | erbe
+  /-- Erbantrittserklärte Person (§ 157). -/
+  | erbantrittserklaerte
   | sonstige
   deriving DecidableEq, Repr
 
@@ -156,21 +159,24 @@ inductive Auskunftsart where
   | gesundheit
   deriving DecidableEq, Repr
 
-/-- **§ 141 Abs 1:** Darf das Gericht diese Auskunft erteilen (nicht im Weg der Amtshilfe)? Zu Lebzeiten nur an die Person und den gesetzlichen Vertreter; nach dem Tod an Erben: Vermögen und Einkommen, Gesundheit nur, soweit dies dem letzten
-    Willen dient. Das Verlassenschaftsverfahren folgt eigenen Regeln (RS0121744).
+/-- **§ 141 Abs 1:** Darf das Gericht diese Auskunft erteilen (nicht im Weg der Amtshilfe)? Zu Lebzeiten „nur“ an die Person und den gesetzlichen Vertreter. Nach dem Tod nennt Satz 2 Erben und erbantrittserklärte Personen: Vermögen und
+    Einkommen, Gesundheit nur, soweit dies der Durchsetzung des letzten Willens dient. Das Verlassenschaftsverfahren folgt eigenen Regeln (RS0121744).
     * @key 20003047/p141/abs1/satz1
     * @key 20003047/p141/abs1/satz2 -/
 def auskunftErteilen (tag : Datum) (w : Anfragender141) (verstorben verlassenschaftsverfahren : Bool) (a : Auskunftsart) (dientLetztemWillen : Wertung) : Option Ausgang :=
   nurGeltend 141 1 tag
     (if verlassenschaftsverfahren then .nichtGeregelt
-     else match w with
+     else if !verstorben then
+       match w with
        | .vertretenePerson | .gesetzlicherVertreter => .besteht
-       | .erbe =>
-         if !verstorben then .ausgeschlossen
-         else match a with
-           | .einkommenUndVermoegen => .besteht
-           | .gesundheit => (match dientLetztemWillen with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
-       | .sonstige => .ausgeschlossen)
+       | _ => .ausgeschlossen
+     else
+       match w with
+       | .erbe | .erbantrittserklaerte =>
+         match a with
+         | .einkommenUndVermoegen => .besteht
+         | .gesundheit => (match dientLetztemWillen with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
+       | _ => .ausgeschlossen)
 
 /-- Das Ersuchen um Amtshilfe. -/
 structure Amtshilfe141 where
@@ -192,9 +198,32 @@ def amtshilfeZulaessig (tag : Datum) (e : Amtshilfe141) : Option Ausgang :=
     (match Wertung.oder e.straftatErforderlich (Wertung.und e.mitwirkungspflicht (Wertung.und e.zweckErforderlich e.andersNichtZumutbar)) with
      | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
 
-/-- **§ 141 Abs 2 Schlussteil Satz 2 und 3:** Darf die Verständigung der Person über die Auskünfte jetzt unterbleiben? Nur im Fall der Z 1 und solange sonst der Zweck der Ermittlungen gefährdet wäre.
-    * @key 20003047/p141/abs2/s1/satz1
-    * @key 20003047/p141/abs2/s1/satz2
+/-- Die Stellen beim Ersuchen um Amtshilfe. -/
+inductive Stelle141 where
+  | ersuchtesGericht
+  | ersuchendeStelle
+  | andere
+  deriving DecidableEq, Repr
+
+/-- **§ 141 Abs 2 Schlussteil Satz 1:** Hat diese Stelle das Geheimhaltungsinteresse der vertretenen Person zu wahren? Das ersuchte Gericht und die ersuchende Stelle.
+    * @key 20003047/p141/abs2/s1/satz1 -/
+def geheimhaltungsinteresseWahren (tag : Datum) : Stelle141 → Option Ausgang
+  | .andere => nurGeltend 141 2 tag .nichtGeregelt
+  | _ => nurGeltend 141 2 tag .besteht
+
+/-- Wer über erteilte Auskünfte verständigt werden kann. -/
+inductive Empfaenger141 where
+  | vertretenePerson
+  | gesetzlicherVertreter
+  | andere
+  deriving DecidableEq, Repr
+
+/-- **§ 141 Abs 2 Schlussteil Satz 2:** Hat das ersuchte Gericht diese Person über die erteilten Auskünfte zu informieren? Die vertretene Person „und“ ihren gesetzlichen Vertreter.
+    * @key 20003047/p141/abs2/s1/satz2 -/
+def verstaendigungPflicht (tag : Datum) (auskunftErteilt : Bool) (e : Empfaenger141) : Option Ausgang :=
+  nurGeltend 141 2 tag (if !auskunftErteilt || e == .andere then .nichtGeregelt else .besteht)
+
+/-- **§ 141 Abs 2 Schlussteil Satz 3:** Darf die Verständigung jetzt unterbleiben? Nur im Fall der Z 1 und solange sonst der Zweck der Ermittlungen gefährdet wäre.
     * @key 20003047/p141/abs2/s1/satz3 -/
 def verstaendigungUnterbleiben (tag : Datum) (fallZ1 : Bool) (zweckGefaehrdet : Wertung) : Option Ausgang :=
   nurGeltend 141 2 tag
@@ -221,17 +250,24 @@ theorem ausstr_oeffentlich140 :
     teilnahme140 ⟨2026, 3, 1⟩ .familiengerichtshilfe = some .besteht ∧ teilnahme140 ⟨2026, 3, 1⟩ .andere = some .nichtGeregelt ∧
     veroeffentlichung140 ⟨2026, 3, 1⟩ .ja true = some .ausgeschlossen ∧ veroeffentlichung140 ⟨2026, 3, 1⟩ .ja false = some .nichtGeregelt ∧
     veroeffentlichung140 ⟨2026, 3, 1⟩ .nein true = some .nichtGeregelt ∧ veroeffentlichung140 ⟨2026, 3, 1⟩ .offen true = some .offen ∧
-    geheimhaltungVerpflichten ⟨2026, 3, 1⟩ .ja = some .besteht ∧ geheimhaltungVerpflichten ⟨2026, 3, 1⟩ .nein = some .ausgeschlossen ∧
+    geheimhaltungVerpflichten ⟨2026, 3, 1⟩ .ja true = some .besteht ∧ geheimhaltungVerpflichten ⟨2026, 3, 1⟩ .nein true = some .ausgeschlossen ∧
+    geheimhaltungVerpflichten ⟨2026, 3, 1⟩ .offen true = some .offen ∧ geheimhaltungVerpflichten ⟨2026, 3, 1⟩ .ja false = some .ausgeschlossen ∧
     geheimhaltungsbeschlussAnfechtbar ⟨2026, 3, 1⟩ = some .besteht := by decide
 
+/-- Jede Gruppe des § 141 Abs 1, lebend und nach dem Tod. -/
 theorem ausstr_auskunft141 :
     auskunftErteilen ⟨2026, 3, 1⟩ .vertretenePerson false false .gesundheit .nein = some .besteht ∧
     auskunftErteilen ⟨2026, 3, 1⟩ .gesetzlicherVertreter false false .einkommenUndVermoegen .nein = some .besteht ∧
     auskunftErteilen ⟨2026, 3, 1⟩ .erbe false false .einkommenUndVermoegen .nein = some .ausgeschlossen ∧
+    auskunftErteilen ⟨2026, 3, 1⟩ .erbantrittserklaerte false false .einkommenUndVermoegen .nein = some .ausgeschlossen ∧
+    auskunftErteilen ⟨2026, 3, 1⟩ .sonstige false false .gesundheit .ja = some .ausgeschlossen ∧
     auskunftErteilen ⟨2026, 3, 1⟩ .erbe true false .einkommenUndVermoegen .nein = some .besteht ∧
+    auskunftErteilen ⟨2026, 3, 1⟩ .erbantrittserklaerte true false .einkommenUndVermoegen .nein = some .besteht ∧
     auskunftErteilen ⟨2026, 3, 1⟩ .erbe true false .gesundheit .ja = some .besteht ∧
-    auskunftErteilen ⟨2026, 3, 1⟩ .erbe true false .gesundheit .nein = some .ausgeschlossen ∧
+    auskunftErteilen ⟨2026, 3, 1⟩ .erbantrittserklaerte true false .gesundheit .nein = some .ausgeschlossen ∧
     auskunftErteilen ⟨2026, 3, 1⟩ .erbe true false .gesundheit .offen = some .offen ∧
+    auskunftErteilen ⟨2026, 3, 1⟩ .gesetzlicherVertreter true false .einkommenUndVermoegen .ja = some .ausgeschlossen ∧
+    auskunftErteilen ⟨2026, 3, 1⟩ .vertretenePerson true false .einkommenUndVermoegen .ja = some .ausgeschlossen ∧
     auskunftErteilen ⟨2026, 3, 1⟩ .sonstige true false .einkommenUndVermoegen .ja = some .ausgeschlossen ∧
     auskunftErteilen ⟨2026, 3, 1⟩ .sonstige false true .gesundheit .nein = some .nichtGeregelt := by decide
 
@@ -239,6 +275,10 @@ theorem ausstr_amtshilfe141 :
     amtshilfeZulaessig ⟨2026, 3, 1⟩ ⟨.ja, .nein, .nein, .nein⟩ = some .besteht ∧ amtshilfeZulaessig ⟨2026, 3, 1⟩ ⟨.nein, .ja, .ja, .ja⟩ = some .besteht ∧
     amtshilfeZulaessig ⟨2026, 3, 1⟩ ⟨.nein, .nein, .ja, .ja⟩ = some .ausgeschlossen ∧ amtshilfeZulaessig ⟨2026, 3, 1⟩ ⟨.nein, .ja, .nein, .ja⟩ = some .ausgeschlossen ∧
     amtshilfeZulaessig ⟨2026, 3, 1⟩ ⟨.nein, .ja, .ja, .nein⟩ = some .ausgeschlossen ∧ amtshilfeZulaessig ⟨2026, 3, 1⟩ ⟨.offen, .nein, .ja, .ja⟩ = some .offen ∧
+    geheimhaltungsinteresseWahren ⟨2026, 3, 1⟩ .ersuchtesGericht = some .besteht ∧ geheimhaltungsinteresseWahren ⟨2026, 3, 1⟩ .ersuchendeStelle = some .besteht ∧
+    geheimhaltungsinteresseWahren ⟨2026, 3, 1⟩ .andere = some .nichtGeregelt ∧
+    verstaendigungPflicht ⟨2026, 3, 1⟩ true .vertretenePerson = some .besteht ∧ verstaendigungPflicht ⟨2026, 3, 1⟩ true .gesetzlicherVertreter = some .besteht ∧
+    verstaendigungPflicht ⟨2026, 3, 1⟩ true .andere = some .nichtGeregelt ∧ verstaendigungPflicht ⟨2026, 3, 1⟩ false .vertretenePerson = some .nichtGeregelt ∧
     verstaendigungUnterbleiben ⟨2026, 3, 1⟩ true .ja = some .besteht ∧ verstaendigungUnterbleiben ⟨2026, 3, 1⟩ true .nein = some .ausgeschlossen ∧
     verstaendigungUnterbleiben ⟨2026, 3, 1⟩ false .ja = some .ausgeschlossen ∧ verstaendigungUnterbleiben ⟨2026, 3, 1⟩ true .offen = some .offen ∧
     zustellungAnBevollmaechtigten ⟨2026, 3, 1⟩ true true false = some .besteht ∧ zustellungAnBevollmaechtigten ⟨2026, 3, 1⟩ true true true = some .ausgeschlossen ∧
@@ -251,16 +291,18 @@ theorem ausstr_beginn139_142 :
     let d : Datum := ⟨2018, 6, 30⟩
     zustellungAnVertretene d = none ∧ sinngemaessesVerfahrensrecht d ⟨1950, 1, 1⟩ = none ∧ kostenersatz139 ⟨2004, 12, 31⟩ = none ∧ abaenderung139 ⟨2004, 12, 31⟩ = none ∧
     oeffentlichkeitHerstellbar d true true .ja = none ∧ teilnahme140 d .andere = none ∧ teilnahme140 d .jugendhilfetraeger = none ∧
-    veroeffentlichung140 ⟨2004, 12, 31⟩ .ja true = none ∧ geheimhaltungVerpflichten ⟨2004, 12, 31⟩ .ja = none ∧
+    veroeffentlichung140 ⟨2004, 12, 31⟩ .ja true = none ∧ geheimhaltungVerpflichten ⟨2004, 12, 31⟩ .ja true = none ∧
+    geheimhaltungsinteresseWahren d .andere = none ∧ geheimhaltungsinteresseWahren d .ersuchtesGericht = none ∧ verstaendigungPflicht d true .vertretenePerson = none ∧
     geheimhaltungsbeschlussAnfechtbar ⟨2004, 12, 31⟩ = none ∧
     auskunftErteilen d .vertretenePerson false false .gesundheit .nein = none ∧ amtshilfeZulaessig d ⟨.ja, .ja, .ja, .ja⟩ = none ∧
     verstaendigungUnterbleiben d true .ja = none ∧ zustellungAnBevollmaechtigten ⟨2004, 12, 31⟩ true true false = none := by decide
 
-/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli bzw. 1. August 2018, 14. Juli 2023 oder, wo unverändert, 1. Jänner 2005). -/
+/-- Am ersten Geltungstag gibt jede Funktion ein Ergebnis (1. Juli 2018 oder, wo unverändert, 1. Jänner 2005). -/
 theorem ausstr_erstertag139_142 :
     (zustellungAnVertretene ⟨2018, 7, 1⟩).isSome = true ∧ (sinngemaessesVerfahrensrecht ⟨2018, 7, 1⟩ ⟨1950, 1, 1⟩).isSome = true ∧ (kostenersatz139 ⟨2005, 1, 1⟩).isSome = true ∧
     (abaenderung139 ⟨2005, 1, 1⟩).isSome = true ∧ (oeffentlichkeitHerstellbar ⟨2018, 7, 1⟩ true true .ja).isSome = true ∧ (teilnahme140 ⟨2018, 7, 1⟩ .andere).isSome = true ∧
-    (teilnahme140 ⟨2018, 7, 1⟩ .jugendhilfetraeger).isSome = true ∧ (veroeffentlichung140 ⟨2005, 1, 1⟩ .ja true).isSome = true ∧ (geheimhaltungVerpflichten ⟨2005, 1, 1⟩ .ja).isSome = true ∧
+    (teilnahme140 ⟨2018, 7, 1⟩ .jugendhilfetraeger).isSome = true ∧ (veroeffentlichung140 ⟨2005, 1, 1⟩ .ja true).isSome = true ∧ (geheimhaltungVerpflichten ⟨2005, 1, 1⟩ .ja true).isSome = true ∧
+    (geheimhaltungsinteresseWahren ⟨2018, 7, 1⟩ .andere).isSome = true ∧ (geheimhaltungsinteresseWahren ⟨2018, 7, 1⟩ .ersuchtesGericht).isSome = true ∧ (verstaendigungPflicht ⟨2018, 7, 1⟩ true .vertretenePerson).isSome = true ∧
     (geheimhaltungsbeschlussAnfechtbar ⟨2005, 1, 1⟩).isSome = true ∧ (auskunftErteilen ⟨2018, 7, 1⟩ .vertretenePerson false false .gesundheit .nein).isSome = true ∧ (amtshilfeZulaessig ⟨2018, 7, 1⟩ ⟨.ja, .ja, .ja, .ja⟩).isSome = true ∧
     (verstaendigungUnterbleiben ⟨2018, 7, 1⟩ true .ja).isSome = true ∧ (zustellungAnBevollmaechtigten ⟨2005, 1, 1⟩ true true false).isSome = true := by decide
 

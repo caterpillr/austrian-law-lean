@@ -157,22 +157,29 @@ theorem frage_erwachsenenvertreter_wehren :
     rekursfristEnde46 kalender2026 (tagNr 2026 12 11) = tagNr 2026 12 28 := by
   decide
 
-open AustrianLawLean.AussStrG.Pflegschaftsrechnung in
+open AustrianLawLean.AussStrG.Pflegschaftsrechnung AustrianLawLean.AussStrG.PflegschaftsAufsicht in
 /-- **Frage:** Ich bin Erwachsenenvertreterin meiner Mutter. Muss ich dem Gericht jedes Jahr eine Abrechnung schicken?
-    **Antwort:** Als Tochter bist du eine nächste Angehörige: Eine laufende Abrechnung musst du nur legen, wenn das Gericht sie aus besonderen Gründen verlangt (§ 135 Abs 2 AußStrG). Eine Antrittsrechnung und
-    am Ende eine Schlussrechnung musst du legen. Außerdem bewahrst du die Belege auf, wenn das Vermögen nennenswert ist, und meldest dem Gericht, wenn deine Mutter eine Liegenschaft erwirbt oder ihr Vermögen 15 000 Euro
-    übersteigt (§ 135 Abs 3). Annahme: Stand Dezember 2026; bei Gefahr für deine Mutter kann das Gericht eine besondere Abrechnung verlangen (§ 135 Abs 4). Wann das Gericht überhaupt überwacht, hängt vom Vermögen
-    ab (§ 133). Praktisch: Führe von Anfang an ein einfaches Kassenbuch und hebe Kontoauszüge und Rechnungen in einer Mappe auf; frag beim Amtstag, welche Termine für dich gelten. -/
+    **Antwort:** Abrechnen musst du überhaupt nur, wenn das Gericht deine Vermögensverwaltung überwacht (§ 134 AußStrG). Bei dir als nächster Angehöriger tut es das, wenn das Vermögen nennenswert ist und dazu eine Liegenschaft gehört oder Vermögen
+    oder Jahreseinkünfte wesentlich über 15 000 Euro liegen, außerdem bei unmittelbar drohender Gefahr (§ 133 Abs 2 und 3). Auch dann ist eine laufende Abrechnung nur zu legen, wenn das Gericht sie aus besonderen Gründen verlangt
+    (§ 135 Abs 2); die Antrittsrechnung und am Ende die Schlussrechnung musst du legen. Unabhängig davon bewahrst du die Belege auf, wenn das Vermögen nennenswert ist, und meldest dem Gericht, wenn deine Mutter eine Liegenschaft erwirbt
+    oder ihr Vermögen 15 000 Euro übersteigt (§ 135 Abs 3). Beispiel: Deine Mutter hat 8 000 Euro Erspartes, 14 000 Euro Jahreseinkünfte und keine Liegenschaft; ohne Gefahr überwacht das Gericht nicht, du musst keine Rechnung legen.
+    Annahme: Stand Dezember 2026; zur Abwehr einer Gefährdung kann das Gericht eine besondere Abrechnung verlangen (§ 135 Abs 4). Praktisch: Führe von Anfang an ein einfaches Kassenbuch und hebe Kontoauszüge und Rechnungen in einer Mappe auf;
+    frag beim Amtstag, welche Termine für dich gelten. -/
 theorem frage_abrechnung_erwachsenenvertreterin :
-    rechnungPflicht135 ⟨2026, 12, 1⟩ .naechsterAngehoeriger .laufendeRechnung false = some .ausgeschlossen ∧
-    rechnungPflicht135 ⟨2026, 12, 1⟩ .naechsterAngehoeriger .antrittsrechnung false = some .besteht ∧
-    rechnungPflicht135 ⟨2026, 12, 1⟩ .naechsterAngehoeriger .schlussrechnung false = some .besteht ∧
-    sammelpflicht135 ⟨2026, 12, 1⟩ .ja false 1500001 = some ⟨true, true⟩ := by
+    let klein : Vermoegen133 := ⟨.ja, false, some 800000, some 1400000, .nein⟩
+    let gross : Vermoegen133 := ⟨.ja, true, some 800000, some 1400000, .nein⟩
+    ueberwachungPflicht ⟨2026, 12, 1⟩ .naheAngehoerige klein .nein = some .ausgeschlossen ∧
+    ueberwachungPflicht ⟨2026, 12, 1⟩ .naheAngehoerige gross .nein = some .besteht ∧
+    rechnungPflicht135 ⟨2026, 12, 1⟩ .naechsterAngehoeriger .antrittsrechnung false .ausgeschlossen = some .ausgeschlossen ∧
+    rechnungPflicht135 ⟨2026, 12, 1⟩ .naechsterAngehoeriger .laufendeRechnung false .besteht = some .ausgeschlossen ∧
+    rechnungPflicht135 ⟨2026, 12, 1⟩ .naechsterAngehoeriger .antrittsrechnung false .besteht = some .besteht ∧
+    rechnungPflicht135 ⟨2026, 12, 1⟩ .naechsterAngehoeriger .schlussrechnung false .besteht = some .besteht ∧
+    sammelpflicht135 ⟨2026, 12, 1⟩ .ja false 1500001 = some ⟨.ja, true⟩ := by
   decide
 
 open AustrianLawLean.AussStrG.ErwachsenenvertretungAenderung AustrianLawLean.Grundlagen.Fristende in
 /-- **Frage:** Endet die gerichtliche Erwachsenenvertretung meines Vaters von selbst?
-    **Antwort:** Ja, sie ist befristet: Bei Beschlüssen seit 1. Juli 2025 endet sie spätestens nach fünf Jahren (§ 246 Abs 1 Z 6 ABGB). Das Gericht informiert spätestens sechs Monate vor dem Ende
+    **Antwort:** Ja, sie ist befristet. Es gilt der Tag, der im Bestellungsbeschluss steht; eine spätere Verlängerung der gesetzlichen Höchstfrist ändert ihn nicht (OGH 6 Ob 198/25y). Bei Beschlüssen seit 1. Juli 2025 darf das Gericht höchstens fünf Jahre festsetzen, vorher waren es drei (§ 246 Abs 1 Z 6 ABGB). Das Gericht informiert spätestens sechs Monate vor dem Ende
     (§ 128 Abs 4 AußStrG). Wird die Erneuerung vor dem Ende beantragt, bleibt die Vertretung bis zur rechtskräftigen Entscheidung aufrecht. Ohne Erneuerung stellt das Gericht die Beendigung mit Beschluss fest.
     Beispiel: Die Vertretung läuft bis 1. Juli 2030; ein Antrag am 3. Juni 2030 ist rechtzeitig. Annahmen: Stand Dezember 2026; für ältere Vertretungen gelten Übergangsregeln (§ 1503 ABGB). Praktisch:
     Sprich früh mit dem Gericht oder dem Erwachsenenschutzverein, nicht erst kurz vor Ablauf, und lass dir den rechtzeitigen Antrag bestätigen. -/
