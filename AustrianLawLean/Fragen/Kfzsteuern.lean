@@ -123,7 +123,7 @@ theorem frage_oldtimer_zuschlag :
     Zahlung kommen 10 % dazu (§ 6 Abs 3 VersStG). So liest es das Modell (Lesart) und so rechnet die Finanzverwaltung (KfzBStR 2021
     Rz 1695, kein Gesetz); eine Entscheidung des VwGH dazu wurde nicht gefunden.
     Für rein elektrische Lieferwagen gelten andere Werte. -/
-theorem frage_lieferwagen_deckel :
+theorem frage_lieferwagen_deckel_versicherungssteuer :
     (VersStG.Motorbezogen.Uebrige.uebrigeVor2020 190).monatlichMitZuschlag .monatlich = 79200 := by decide
 
 end AustrianLawLean.Fragen.Kfzsteuern

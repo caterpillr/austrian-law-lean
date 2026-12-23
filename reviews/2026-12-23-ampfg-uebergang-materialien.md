@@ -10,7 +10,7 @@ Keine Abweichung (Klasse 1: keine). Teilzeit, bestehend, zweite Stufe, 2030: 2,9
 Lesart). Voller Satz, bestehend: Stufe 1 ab 2032, Stufe 2 ab 2030, Stufe 3 ab 2028; neu: 2029, 2028, 2027. Nach § 3 AlVG Versicherte 2027:
 5,9 vH ohne Minderung, weil § 2a Abs 5 nicht weitergilt. Das entspricht `ersteVollJahr`, `voller_satz_gdw`, `materialien_unterste_stufe`,
 `frage_teilzeit_2030` und `beitragSelbstJahr`. Alle Zitate in ‚…‘ stehen wörtlich (ohne Silbentrennung) in den Materialien, die Fundstellen
-(ErläutRV zu Art 66 Z 4, AB zu Art 66 Z 5) stimmen. Die Stichjahre in `PRUEFBLATT.md` stimmen.
+(ErläutRV zu Art 66 Z 4, AB zu Art 66 Z 5) stimmen. Die Stichjahre in der Arbeitsunterlage (nicht im Repo) stimmen.
 
 ## Funde
 
@@ -31,12 +31,10 @@ Lesart). Voller Satz, bestehend: Stufe 1 ab 2032, Stufe 2 ab 2030, Stufe 3 ab 20
 * Klasse 3, schon vorher so: § 11 Abs 6 spricht vom „zum 31. Dezember 2026 geltende[n] Beitragssatz“. Man kann das auch so lesen, dass die
   Stufe einer Person am Stichtag festgehalten wird. Das Modell bestimmt die Stufe in jedem Jahr aus der Beitragsgrundlage (`beitragDn`); in
   den gelesenen Annahmen steht diese Lesart nicht.
-* `/tmp/ampfg-uebergang-materialien.diff` enthält auch die Löschung von `AustrianLawLean/Fragen/CampingplatzWeitere.lean`. Im Arbeitsbaum ist
-  nichts gelöscht: Der Diff läuft offenbar gegen ein neueres `upstream/main`. Er darf so nicht als Patch angewendet werden.
 
 ## Nicht geprüft
 
-ME 116, AAA 49, AB 563, AA 80, AA 81 und der Beschluss des Nationalrates (nicht im Arbeitsverzeichnis); die Angabe in `PRUEFBLATT.md` zu
+ME 116, AAA 49, AB 563, AA 80, AA 81 und der Beschluss des Nationalrates (nicht im Arbeitsverzeichnis); die Angabe der Arbeitsunterlage zu
 § 10 Abs 87; die VwGH-Abfrage; Lean-Beweise (kein Build).
 
 ## Erledigung

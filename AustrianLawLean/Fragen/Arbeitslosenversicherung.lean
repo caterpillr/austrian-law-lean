@@ -50,7 +50,8 @@ open AMPFG.Arbeitslosenversicherung in
     2,5 Prozent, für 2030 nichts mehr. Zahle ich 2030 wieder nur 1 Prozent wie 2026?
     **Antwort:** Nein, nach der Lesart des Modells: 2030 gilt der normale Anteil von 2,95 Prozent. Die Erläuterungen (ErläutRV
     523 BlgNR 28. GP) sagen, die Staffel solle stufenweise abgeschafft werden; eine Entscheidung dazu fand die Abfrage beim
-    VwGH nicht. Vorausgesetzt ist, dass das Dienstverhältnis schon am 31. Dezember 2026 bestand. -/
+    VwGH nicht. Der Wortlaut allein ließe auch 1 Prozent zu. Vorausgesetzt ist, dass das Dienstverhältnis schon am
+    31. Dezember 2026 bestand, die Beitragsgrundlage auch 2030 in der zweiten Stufe liegt und das Gesetz bis dahin gleich bleibt. -/
 theorem frage_teilzeit_2030 :
     anteilDnJahr .bestehend 2029 .zwei = 250 ∧ anteilDnJahr .bestehend 2030 .zwei = 295 ∧ anteilDnJahr .bestehend 2026 .zwei = 100 := by
   decide

@@ -139,8 +139,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "VersStG 1953 §6" --gericht Vwgh` (11 Treffer, zehn gesichtet). Die
 Rechtssätze betreffen die Lebensversicherung (Altfassung § 6 Abs 1 und 1a, VwGH Ro 2017/16/0016,
-`ECLI:AT:VWGH:2017:RO2017160016.J01`), nicht die motorbezogene Versicherungssteuer. Zu dieser steht
-in den gesichteten Treffern nichts. Das Modell setzt den Wortlaut um. Am 10. Dezember 2026 erneut
+`ECLI:AT:VWGH:2017:RO2017160016.J01`), nicht die motorbezogene Versicherungssteuer. Zu dieser gibt
+es unter den Treffern nur VwGH 22. 2. 2006, 2005/17/0267 (`ECLI:AT:VWGH:2006:2005170267.X01`, nur der Rechtssatz
+gelesen): Eine eingeschränkte Nutzung nach § 34 KFG ist nicht mit der Anmeldung nur während eines Teils des Jahres
+vergleichbar. Zum Zuschlag und zum Höchstbetrag sagt er nichts. Das Modell setzt den Wortlaut um. Am 10. Dezember 2026 erneut
 abgefragt (dieselben 11 Treffer) und zusätzlich `ris.py judikatur "VersStG 1953 §6 Abs4" --gericht
 Vwgh --text`: ein Treffer, VwGH 20. 3. 1970, 583/68 (`ECLI:AT:VWGH:1970:1968000583.X01`), zu einer
 „Herabsetzung der Versicherungssteuer gemäß § 6 Abs 4 erster Satz“ einer alten Fassung; zum

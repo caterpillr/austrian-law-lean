@@ -30,7 +30,7 @@ und KfzBStR 2021 Rz 1695/1697 stehen wörtlich in den gespeicherten Texten bzw. 
 6. **Klasse 4**, `voller_satz_gdw`, `materialien_unterste_stufe`: Beide lesen die von Hand geschriebene Tabelle ab (`ersteVollJahr` stammt aus
    derselben Tabelle). Sie stehen als „Befund“ in der Modultabelle, ohne „ausgewiesen“ (AGENTS.md, Abschnitt 3.2). Vorschlag: so kennzeichnen.
 
-## Prüfblätter, drei als unberührt geführte Punkte
+## Arbeitsunterlagen (nicht im Repo): drei als unberührt geführte Punkte
 
 * VersStG, Abs 4 unverändert: bestätigt, er nennt Z 2 lit b und Z 3 lit b sublit aa, nicht sublit bb.
 * VersStG, keine Fassungs- oder Datumslogik berührt: bestätigt. § 6 in der gelesenen Fassung gilt bis 31. 12. 2026; die Fassung ab 2027
