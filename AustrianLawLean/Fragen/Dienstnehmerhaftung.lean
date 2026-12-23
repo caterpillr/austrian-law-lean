@@ -49,7 +49,7 @@ theorem frage_frist_sechs_monate :
 open AustrianLawLean.DHG.Haftung AustrianLawLean.DHG.Fristen in
 open AustrianLawLean.AVG.Fristen (Datum kalender2026) in
 /-- **Frage:** Ich habe mit Einverständnis meines Chefs einem Dritten einen Schaden aus einer entschuldbaren Fehlleistung bezahlt und kann die Vergütung seit 15. Jänner 2027 verlangen. Muss ich sie binnen sechs Monaten einklagen?
-    **Antwort:** Ja, im Modell: ohne Klage ist der Anspruch am 16. Juli 2027 erloschen. § 6 DHG nennt „§ 3 Abs. 2 bis 4“, und der Justizausschuss wollte alle Ansprüche der §§ 2 bis 4 erfassen (AB 653 BlgNR X. GP). Das ist eine Lesart, weil § 6 zugleich vom minderen Grad des Versehens spricht;
+    **Antwort:** Ja, im Modell: ohne Klage ist der Anspruch am 16. Juli 2027 erloschen. § 6 DHG nennt in der Klammer „§ 3 Abs. 2 bis 4“; diese Klammer hat der Justizausschuss eingefügt (AB 653 BlgNR X. GP). Das ist eine Lesart, weil § 6 zugleich vom minderen Grad des Versehens spricht;
     eine Entscheidung genau dazu wurde nicht gefunden. -/
 theorem frage_verguetung_entschuldbar :
     ausgang kalender2026 .entschuldbareFehlleistung ⟨2027, 1, 15⟩ none none (⟨2027, 7, 16⟩ : Datum).toTag = .erloschen := by
