@@ -50,6 +50,9 @@ Offene Wortfragen (Lesarten des Modells):
 
 * Das Lebensjahr ist mit Beginn des Geburtstags vollendet (§ 903 ABGB, `Datum.vollendetAmAnfang`).
 * `zumutbar`: was die berechtigte Person selbst zumutbar erzielen kann; der Anspruch ist der Lebensbedarf, soweit er darüber liegt.
+* `schluss`: Tag des Schlusses der mündlichen Streitverhandlung erster Instanz (Art VII Z 4 BGBl I 125/1999, `NOR12160385`); bei einer
+  Scheidung im Einvernehmen ist der Schluss der mündlichen Verhandlung gemeint (Lesart). Liegt er vor dem 1. Jänner 2000, sind §§ 68a
+  und 69b nicht anzuwenden: aus diesen Bestimmungen gibt es nichts (RS0116387); andere Ansprüche bleiben außer Betracht.
 
 ## Nicht modelliert
 
@@ -76,11 +79,13 @@ def unzumutbar (geburtKind tag : Datum) (festgestellt : Wertung) : Wertung :=
   | .offen => if Datum.vollendetAmAnfang geburtKind tag 5 then .offen else .ja
   | w => w
 
-/-- § 68a Abs 1 Satz 1: Betreuungsunterhalt in Cent pro Monat, soweit die Selbsterhaltung nicht zumutbar ist. `gemeinsam`: das
-    Kind ist ein gemeinsames. `bedarf`: Lebensbedarf; `zumutbar`: was dennoch zumutbar selbst erzielt werden kann.
+/-- § 68a Abs 1 Satz 1: Betreuungsunterhalt in Cent pro Monat, soweit die Selbsterhaltung nicht zumutbar ist. `schluss`: Schluss
+    der mündlichen Streitverhandlung erster Instanz; vor dem 1. Jänner 2000 gilt § 68a nicht (Art VII Z 4 BGBl I 125/1999).
+    `gemeinsam`: das Kind ist ein gemeinsames. `bedarf`: Lebensbedarf; `zumutbar`: was dennoch zumutbar selbst erzielt werden kann.
     * @key 10001871/p68a/abs1/satz1 -/
-def betreuungsunterhalt (gemeinsam : Bool) (unzumutbarkeit : Wertung) (bedarf zumutbar : Option Nat) : Option Nat :=
-  if !gemeinsam then some 0
+def betreuungsunterhalt (schluss : Datum) (gemeinsam : Bool) (unzumutbarkeit : Wertung) (bedarf zumutbar : Option Nat) :
+    Option Nat :=
+  if !Geltung.unterhalt1999 schluss || !gemeinsam then some 0
   else
     let rest := bedarf.bind (fun b => zumutbar.map (b - ·))
     match unzumutbarkeit with
@@ -105,11 +110,13 @@ def befristungZwingend (gerichtlich : Bool) (nichtAbsehbar : Wertung) : Wertung 
     | _ => .offen
 
 /-- § 68a Abs 2 Satz 1: Unterhalt wegen der in der Ehe gelebten Widmung (Haushalt, gemeinsames Kind, Angehörigenbetreuung), soweit
-    der dadurch bedingte Mangel an Erwerbsmöglichkeiten die Selbsterhaltung unzumutbar macht.
+    der dadurch bedingte Mangel an Erwerbsmöglichkeiten die Selbsterhaltung unzumutbar macht. `schluss` wie bei
+    `betreuungsunterhalt`.
     * @key 10001871/p68a/abs2/satz1 -/
-def gestaltungsunterhalt (gewidmet mangelBedingt : Wertung) (bedarf zumutbar : Option Nat) : Option Nat :=
+def gestaltungsunterhalt (schluss : Datum) (gewidmet mangelBedingt : Wertung) (bedarf zumutbar : Option Nat) : Option Nat :=
   let rest := bedarf.bind (fun b => zumutbar.map (b - ·))
-  match Wertung.und gewidmet mangelBedingt with
+  if !Geltung.unterhalt1999 schluss then some 0
+  else match Wertung.und gewidmet mangelBedingt with
   | .nein => some 0
   | .ja => rest
   | .offen => if rest = some 0 then some 0 else none
@@ -161,10 +168,12 @@ inductive Grund69b where
   deriving DecidableEq, Repr
 
 /-- § 69b: Ist § 68a entsprechend anzuwenden? `vereinbarungWirksam` zählt nur bei Scheidung im Einvernehmen. Nach der geltenden
-    Fassung (Schriftsatz nach dem 30. Juni 2018) nennt § 69b die §§ 50, 52 und 55, davor die §§ 50 bis 52 und 55.
+    Fassung (Schriftsatz nach dem 30. Juni 2018) nennt § 69b die §§ 50, 52 und 55, davor die §§ 50 bis 52 und 55. `schluss` wie
+    bei `betreuungsunterhalt`: vor dem 1. Jänner 2000 ist § 69b nicht anzuwenden.
     * @key 10001871/p69b/t1 -/
-def anwendbar69b (schriftsatz : Datum) (grund : Grund69b) (vereinbarungWirksam : Wertung) : Wertung :=
-  match grund with
+def anwendbar69b (schluss schriftsatz : Datum) (grund : Grund69b) (vereinbarungWirksam : Wertung) : Wertung :=
+  if !Geltung.unterhalt1999 schluss then .nein
+  else match grund with
   | .p50 => .ja
   | .p52 => .ja
   | .p55 => .ja
@@ -179,12 +188,22 @@ theorem ehegVermutungBisFuenftenGeburtstag :
 
 /-- Betreuungsunterhalt: Beispiele, auch der nicht festgestellte Fall und das nicht gemeinsame Kind. -/
 theorem ehegBetreuungBeispiele :
-    betreuungsunterhalt true .ja (some 120000) (some 40000) = some 80000 ∧
-    betreuungsunterhalt false .ja (some 120000) (some 40000) = some 0 ∧
-    betreuungsunterhalt true .nein (some 120000) (some 0) = some 0 ∧
-    betreuungsunterhalt true .offen (some 120000) (some 0) = none ∧
-    betreuungsunterhalt true .offen (some 100) (some 200) = some 0 ∧
-    betreuungsunterhalt true .ja none (some 0) = none := by decide
+    betreuungsunterhalt ⟨2020, 1, 1⟩ true .ja (some 120000) (some 40000) = some 80000 ∧
+    betreuungsunterhalt ⟨2020, 1, 1⟩ false .ja (some 120000) (some 40000) = some 0 ∧
+    betreuungsunterhalt ⟨2020, 1, 1⟩ true .nein (some 120000) (some 0) = some 0 ∧
+    betreuungsunterhalt ⟨2020, 1, 1⟩ true .offen (some 120000) (some 0) = none ∧
+    betreuungsunterhalt ⟨2020, 1, 1⟩ true .offen (some 100) (some 200) = some 0 ∧
+    betreuungsunterhalt ⟨2020, 1, 1⟩ true .ja none (some 0) = none := by decide
+
+/-- Altfälle: Schluss der Verhandlung am 31. Dezember 1999, dann gibt es aus §§ 68a und 69b nichts, am 1. Jänner 2000 schon. -/
+theorem ehegBetreuungAltfallNicht :
+    betreuungsunterhalt ⟨1999, 12, 31⟩ true .ja (some 120000) (some 40000) = some 0 ∧
+    betreuungsunterhalt ⟨2000, 1, 1⟩ true .ja (some 120000) (some 40000) = some 80000 ∧
+    betreuungsunterhalt ⟨1999, 12, 31⟩ true .offen none none = some 0 ∧
+    gestaltungsunterhalt ⟨1999, 12, 31⟩ .ja .ja (some 100000) (some 40000) = some 0 ∧
+    gestaltungsunterhalt ⟨2000, 1, 1⟩ .ja .ja (some 100000) (some 40000) = some 60000 ∧
+    anwendbar69b ⟨1999, 12, 31⟩ ⟨1999, 6, 1⟩ .p55 .nein = .nein ∧
+    anwendbar69b ⟨2000, 1, 1⟩ ⟨1999, 6, 1⟩ .p55 .nein = .ja := by decide
 
 /-- Befristung bis fünftem Geburtstag plus drei Jahre, bei später Festsetzung drei Jahre ab dieser. -/
 theorem ehegBefristungGrenze :
@@ -195,12 +214,12 @@ theorem ehegBefristungGrenze :
 
 /-- Gestaltungsunterhalt und seine Befristung: Beispiele. -/
 theorem ehegGestaltungBeispiele :
-    gestaltungsunterhalt .ja .ja (some 100000) (some 40000) = some 60000 ∧
-    gestaltungsunterhalt .ja .nein (some 100000) (some 40000) = some 0 ∧
-    gestaltungsunterhalt .nein .offen (some 100000) none = some 0 ∧
-    gestaltungsunterhalt .offen .ja (some 100000) (some 0) = none ∧
-    gestaltungsunterhalt .offen .ja (some 100) (some 200) = some 0 ∧ gestaltungsunterhalt .offen .ja (some 101) (some 100) = none ∧
-    gestaltungsunterhalt .offen .ja none (some 0) = none ∧
+    gestaltungsunterhalt ⟨2020, 1, 1⟩ .ja .ja (some 100000) (some 40000) = some 60000 ∧
+    gestaltungsunterhalt ⟨2020, 1, 1⟩ .ja .nein (some 100000) (some 40000) = some 0 ∧
+    gestaltungsunterhalt ⟨2020, 1, 1⟩ .nein .offen (some 100000) none = some 0 ∧
+    gestaltungsunterhalt ⟨2020, 1, 1⟩ .offen .ja (some 100000) (some 0) = none ∧
+    gestaltungsunterhalt ⟨2020, 1, 1⟩ .offen .ja (some 100) (some 200) = some 0 ∧ gestaltungsunterhalt ⟨2020, 1, 1⟩ .offen .ja (some 101) (some 100) = none ∧
+    gestaltungsunterhalt ⟨2020, 1, 1⟩ .offen .ja none (some 0) = none ∧
     befristung68a2 true .ja = .hoechstens 36 ∧ befristung68a2 true .nein = .keinePflicht ∧
     befristung68a2 true .offen = .offen ∧ befristung68a2 false .ja = .keinePflicht := by decide
 
@@ -221,9 +240,9 @@ theorem ehegMinderungBeispiele :
 
 /-- § 69b: Eine wirksame Vereinbarung bei einvernehmlicher Scheidung schließt § 68a aus; § 51 zählt nur vor dem 1. Juli 2018. -/
 theorem ehegVereinbarungSchliesst69bAus :
-    anwendbar69b ⟨2020, 1, 1⟩ .einvernehmen .ja = .nein ∧ anwendbar69b ⟨2020, 1, 1⟩ .einvernehmen .nein = .ja ∧
-    anwendbar69b ⟨2018, 6, 30⟩ .p51 .nein = .ja ∧ anwendbar69b ⟨2018, 7, 1⟩ .p51 .nein = .nein ∧
-    anwendbar69b ⟨2020, 1, 1⟩ .p55 .nein = .ja ∧ anwendbar69b ⟨2020, 1, 1⟩ .p50 .nein = .ja ∧
-    anwendbar69b ⟨2020, 1, 1⟩ .p52 .nein = .ja ∧ anwendbar69b ⟨2020, 1, 1⟩ .verschulden .nein = .nein := by decide
+    anwendbar69b ⟨2020, 6, 1⟩ ⟨2020, 1, 1⟩ .einvernehmen .ja = .nein ∧ anwendbar69b ⟨2020, 6, 1⟩ ⟨2020, 1, 1⟩ .einvernehmen .nein = .ja ∧
+    anwendbar69b ⟨2019, 1, 1⟩ ⟨2018, 6, 30⟩ .p51 .nein = .ja ∧ anwendbar69b ⟨2020, 6, 1⟩ ⟨2018, 7, 1⟩ .p51 .nein = .nein ∧
+    anwendbar69b ⟨2020, 6, 1⟩ ⟨2020, 1, 1⟩ .p55 .nein = .ja ∧ anwendbar69b ⟨2020, 6, 1⟩ ⟨2020, 1, 1⟩ .p50 .nein = .ja ∧
+    anwendbar69b ⟨2020, 6, 1⟩ ⟨2020, 1, 1⟩ .p52 .nein = .ja ∧ anwendbar69b ⟨2020, 6, 1⟩ ⟨2020, 1, 1⟩ .verschulden .nein = .nein := by decide
 
 end AustrianLawLean.EheG.UnterhaltUnabhaengig

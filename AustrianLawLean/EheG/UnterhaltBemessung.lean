@@ -30,8 +30,10 @@ Abgefragt am 23. Dezember 2026 (Justiz): § 67: 9 Treffer, § 68: 40 Treffer (30
 * **OGH RS0047949** (`ECLI:AT:OGH0002:1981:RS0047949`, 3Ob562/81): »Durch die Schaffung des § 143 Abs 2 ABGB idF BGBl 1977/403 wurde an der bisherigen Rangordnung der Unterhaltspflichtigen nach §§ 68, 71 EheG nichts geändert. Ein Unterhaltsbeitrag nach § 68 EheG ist also auch weiterhin erst zuzubilligen, wenn der Unterhalt des bedürftigen Ehegatten nicht durch unterhaltspflichtige Verwandte, zB Kinder, gedeckt werden kann.«
 
 Einordnung: RS0126687 (die Herabsetzung kann bis auf null gehen) ist in `betrag67` durch den Billigkeitsbetrag erfasst. RS0126684
-(der eigene angemessene Unterhalt des Verpflichteten darf auch bei § 68 nicht gefährdet werden) und RS0047949 (§ 68 erst nach den
-unterhaltspflichtigen Verwandten) sind in den Billigkeitsbetrag einzurechnen; sie sind keine eigenen Eingaben. RS0126871 (bei
+(der eigene angemessene Unterhalt des Verpflichteten darf auch bei § 68 nicht gefährdet werden) ist in den Billigkeitsbetrag
+einzurechnen. RS0047949 (§ 68 erst nach den unterhaltspflichtigen Verwandten) ist Rechtsprechung zur alten Fassung (bis 1999,
+`NOR12024808`, die die Verwandten im Text nannte; seit 2000 sind sie gestrichen) und wird nicht angewendet; sie sind keine eigenen
+Eingaben. RS0126871 (bei
 Einkünften in Höhe der Ausgleichszulage kein Anspruch) ist eine Rechtsprechung zur Bedürftigkeit und nicht gerechnet. RS0114253
 betrifft den Übergang zum neuen § 68 (nur Rechtsprechung, kein Wortlaut; siehe unten).
 

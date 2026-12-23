@@ -1,10 +1,11 @@
+import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.EheG.Wiederverheiratung
 
 /-!
 # Österreichische Ergänzungs- und Übergangsvorschriften (§§ 104, 108 bis 110 EheG)
 
 § 104 erstreckt eine Regel zur Todeserklärung auf deren Berichtigung. § 109 stellt frühere Trennungen dem Bande nach einer Scheidung
-gleich. §§ 108 und 110 haben keine eigene Rechtsfolge im Modell.
+gleich. § 110 lässt Tatsachen zu, die ein altes Urteil nicht erledigt. § 108 ist aufgehoben.
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, EheG (Gesetzesnummer `10001871`): § 104 (`NOR40192913`), § 108
 (`NOR12024849`, aufgehoben durch Art II Z 7 BGBl 566/1983), § 109 (`NOR12024850`), § 110 (`NOR12024851`). § 104 hatte vor der Neufassung
@@ -36,16 +37,18 @@ Keine zwischen Wortlaut und den gelesenen Rechtssätzen gefunden.
 ## Nicht modelliert
 
 * § 108 ist aufgehoben.
-* § 110 (ein Urteil nach früherem Recht steht Tatsachen nicht entgegen, die damals keine Trennung rechtfertigten): Verfahrensregel.
+* Ob eine Tatsache nach früherem Recht eine Trennung dem Bande nach gerechtfertigt hat (§ 110, Eingabe), und wie weit ein altes
+  Urteil außerhalb von § 110 sperrt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 104, 109 EheG (Berichtigung der Todeserklärung, Trennung dem Bande nach) | `ehegBerichtigungWieAufhebung`, `ehegTrennungWieScheidung`
+-- Modultabelle: §§ 104, 109, 110 EheG (Berichtigung der Todeserklärung, Trennung dem Bande nach, altes Urteil) | `ehegBerichtigungWieAufhebung`, `ehegTrennungWieScheidung`
 
 namespace AustrianLawLean.EheG.Sondervorschriften
 
 open AustrianLawLean.EheG.Wiederverheiratung
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Was mit dem Beschluss über die Todeserklärung geschehen ist. -/
 inductive Beschluss where
@@ -57,14 +60,13 @@ inductive Beschluss where
 /-- § 104: Gilt § 43 Abs 2 Satz 2 (die frühere Ehe bleibt aufgelöst)? Er gilt nach § 43 bei Aufhebung; § 104 gilt ihn auch für die
     Berichtigung.
     * @key 10001871/p104/t1
-    * @nicht-modelliert 10001871/p108/t1: aufgehoben
-    * @nicht-modelliert 10001871/p110/t1: Verfahrensregel zum früheren Recht -/
+    * @nicht-modelliert 10001871/p108/t1: aufgehoben -/
 def gilt43Abs2Satz2 : Beschluss → Bool
   | .aufgehoben => true
   | .berichtigt => true
   | .unveraendert => false
 
-/-- Die Art der früheren Auflösung, die § 109 nennt. -/
+/-- Frühere Trennungen und Auflösungen. § 109 nennt die ersten drei; die Trennung von Tisch und Bett nennt er nicht. -/
 inductive FruehereAufloesung where
   /-- Trennung der Ehe dem Bande nach nach bisherigen Gesetzen. -/
   | trennungDemBande
@@ -76,7 +78,8 @@ inductive FruehereAufloesung where
   | trennungVonTischUndBett
   deriving DecidableEq, Repr
 
-/-- § 109: Gilt die frühere Auflösung als Scheidung nach diesem Gesetz?
+/-- § 109: Stellt die Bestimmung die frühere Auflösung einer Scheidung gleich? `false` heißt nur, dass § 109 sie nicht
+    gleichstellt; was sonst für sie gilt (bei der Trennung von Tisch und Bett), ist hier nicht geregelt.
     * @key 10001871/p109/t1/satz1
     * @key 10001871/p109/t1/satz2 -/
 def giltAlsScheidung : FruehereAufloesung → Bool
@@ -84,6 +87,18 @@ def giltAlsScheidung : FruehereAufloesung → Bool
   | .burgenlaendischeLoesung => true
   | .kirchlicheNachsicht => true
   | .trennungVonTischUndBett => false
+
+/-- § 110: Steht ein nach früherem Recht ergangenes Urteil der Geltendmachung einer Tatsache in einem Scheidungsverfahren nicht
+    entgegen? `ja`, wenn das Urteil auf früherem Recht beruht und die Tatsache damals keine Trennung dem Bande nach
+    rechtfertigte. `nein` heißt nur, dass § 110 nichts dazu sagt.
+    * @key 10001871/p110/t1 -/
+def tatsacheFreiNach110 (urteilNachAltemRecht : Bool) (rechtfertigteTrennung : Wertung) : Wertung :=
+  Wertung.und (.ofBool urteilNachAltemRecht) rechtfertigteTrennung.nicht
+
+/-- Frei ist nur, was damals keine Trennung rechtfertigte, und nur gegenüber einem Urteil nach altem Recht. -/
+theorem ehegAltesUrteilSperrtNicht :
+    tatsacheFreiNach110 true .nein = .ja ∧ tatsacheFreiNach110 true .ja = .nein ∧ tatsacheFreiNach110 false .nein = .nein ∧
+    tatsacheFreiNach110 true .offen = .offen ∧ tatsacheFreiNach110 false .offen = .nein := by decide
 
 /-- Die Berichtigung wirkt wie die Aufhebung; ohne Änderung stellt sich die Frage nicht. -/
 theorem ehegBerichtigungWieAufhebung :

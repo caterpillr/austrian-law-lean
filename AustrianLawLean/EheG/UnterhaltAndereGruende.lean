@@ -47,7 +47,10 @@ Keine zwischen Wortlaut und den gelesenen Rechtssätzen gefunden.
 ## Annahmen
 
 * Beträge sind Monatsbeträge in Cent.
-* Zu § 69a Abs 2 bei Scheidungen vor dem 1. Jänner 2000 ist nichts geprüft; das Modell rechnet den geltenden Text.
+* § 69a Abs 2 gibt es seit 1. Jänner 2000 (BGBl I 125/1999); die frühere Fassung (`NOR12024810`) enthält nur den heutigen Abs 1.
+  Art VII BGBl I 125/1999 (`NOR12160385`) nennt für Abs 2 keine Übergangsregel (Z 4 nennt nur §§ 68a und 69b). Ob der Absatz für
+  frühere Scheidungen gilt, lässt das Modell offen (`none`), außer das Ergebnis ist so oder so null; `schluss` ist der Schluss der
+  mündlichen Verhandlung erster Instanz.
 
 ## Nicht modelliert
 
@@ -114,17 +117,20 @@ def gesetzlicherTeil (vereinbart angemessen : Nat) : Nat := Nat.min vereinbart a
 def vertraglicherTeil (vereinbart angemessen : Nat) : Nat := vereinbart - angemessen
 
 /-- § 69a Abs 2: Ohne wirksame Vereinbarung bei einvernehmlicher Scheidung Unterhalt nach Billigkeit; § 67 Abs 2 gilt
-    entsprechend.
+    entsprechend. `schluss`: Schluss der mündlichen Verhandlung erster Instanz; vor dem 1. Jänner 2000 gab es den Absatz nicht
+    und eine Übergangsregel fehlt (`none`, außer null).
     * @key 10001871/p69a/abs2 -/
-def unterhaltOhneVereinbarung (vereinbarungWirksam : Wertung) (billig : Option Nat) (gefaehrdet stamm : Wertung) : Option Nat :=
-  let ohne := match befreit gefaehrdet stamm with
+def unterhaltOhneVereinbarung (schluss : Datum) (vereinbarungWirksam : Wertung) (billig : Option Nat)
+    (gefaehrdet stamm : Wertung) : Option Nat :=
+  let ohne : Option Nat := match befreit gefaehrdet stamm with
     | .ja => some 0
     | .nein => billig
     | .offen => if billig = some 0 then some 0 else none
-  match vereinbarungWirksam with
-  | .ja => some 0
-  | .nein => ohne
-  | .offen => if ohne = some 0 then some 0 else none
+  let neu : Option Nat := match vereinbarungWirksam with
+    | .ja => some 0
+    | .nein => ohne
+    | .offen => if ohne = some 0 then some 0 else none
+  if Geltung.unterhalt1999 schluss || neu = some 0 then neu else none
 
 /-- Die Grundsatzregel gilt nur, wenn allein die genannten Gründe zur Scheidung geführt haben und ein Schuldausspruch da ist;
     vor dem 1. Juli 2018 zählt auch § 51. -/
@@ -168,13 +174,17 @@ theorem ehegNurAngemessenesIstGesetzlich (v a : Nat) : gesetzlicherTeil v a + ve
 
 /-- Ohne wirksame Vereinbarung Billigkeit, mit wirksamer nichts aus § 69a Abs 2. -/
 theorem ehegBilligkeitOhneVereinbarung :
-    unterhaltOhneVereinbarung .nein (some 40000) .nein .nein = some 40000 ∧
-    unterhaltOhneVereinbarung .ja (some 40000) .nein .nein = some 0 ∧
-    unterhaltOhneVereinbarung .offen (some 40000) .nein .nein = none ∧
-    unterhaltOhneVereinbarung .nein (some 40000) .ja .ja = some 0 ∧
-    unterhaltOhneVereinbarung .offen (some 0) .nein .nein = some 0 ∧
-    unterhaltOhneVereinbarung .offen (some 1) .nein .nein = none ∧ unterhaltOhneVereinbarung .offen none .nein .nein = none ∧
-    unterhaltOhneVereinbarung .nein (some 0) .ja .offen = some 0 ∧ unterhaltOhneVereinbarung .nein (some 1) .ja .offen = none ∧
-    unterhaltOhneVereinbarung .nein none .ja .offen = none := by decide
+    unterhaltOhneVereinbarung ⟨2020, 1, 1⟩ .nein (some 40000) .nein .nein = some 40000 ∧
+    unterhaltOhneVereinbarung ⟨2020, 1, 1⟩ .ja (some 40000) .nein .nein = some 0 ∧
+    unterhaltOhneVereinbarung ⟨2020, 1, 1⟩ .offen (some 40000) .nein .nein = none ∧
+    unterhaltOhneVereinbarung ⟨2020, 1, 1⟩ .nein (some 40000) .ja .ja = some 0 ∧
+    unterhaltOhneVereinbarung ⟨2020, 1, 1⟩ .offen (some 0) .nein .nein = some 0 ∧
+    unterhaltOhneVereinbarung ⟨2020, 1, 1⟩ .offen (some 1) .nein .nein = none ∧ unterhaltOhneVereinbarung ⟨2020, 1, 1⟩ .offen none .nein .nein = none ∧
+    unterhaltOhneVereinbarung ⟨2020, 1, 1⟩ .nein (some 0) .ja .offen = some 0 ∧ unterhaltOhneVereinbarung ⟨2020, 1, 1⟩ .nein (some 1) .ja .offen = none ∧
+    unterhaltOhneVereinbarung ⟨2020, 1, 1⟩ .nein none .ja .offen = none ∧
+    unterhaltOhneVereinbarung ⟨1999, 12, 31⟩ .nein (some 40000) .nein .nein = none ∧
+    unterhaltOhneVereinbarung ⟨2000, 1, 1⟩ .nein (some 40000) .nein .nein = some 40000 ∧
+    unterhaltOhneVereinbarung ⟨1999, 12, 31⟩ .ja (some 40000) .nein .nein = some 0 ∧
+    unterhaltOhneVereinbarung ⟨1999, 12, 31⟩ .nein (some 0) .nein .nein = some 0 := by decide
 
 end AustrianLawLean.EheG.UnterhaltAndereGruende

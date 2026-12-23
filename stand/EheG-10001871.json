@@ -781,8 +781,12 @@
       "hash": "sha256:7842caba7a34e8f5d5c3992c5c0de3da2b25d0f63cf6e2bc5160bdb0ca0a5f76",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
+      "historisch": [
+        "NOR12024808"
+      ],
       "dateien": [
-        "AustrianLawLean/EheG/UnterhaltBemessung.lean"
+        "AustrianLawLean/EheG/UnterhaltBemessung.lean",
+        "AustrianLawLean/EheG/Unterhaltsleistung.lean"
       ]
     },
     {
@@ -840,6 +844,9 @@
       "hash": "sha256:f19dedad2f865f2557a16a90e24629c0a44b01460cac6108a0737a57fa27c77e",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
+      "historisch": [
+        "NOR12024810"
+      ],
       "dateien": [
         "AustrianLawLean/EheG/UnterhaltAndereGruende.lean"
       ]

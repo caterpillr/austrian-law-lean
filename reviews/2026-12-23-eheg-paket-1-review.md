@@ -220,3 +220,7 @@ alten Fassungen der §§ 40, 41 zur Geschäftsunfähigkeit sind nur mit der heut
 
 **Mutation** (nur die geänderten Definitionen, `-j 1`): 120 Mutanten, 104 gültig, 104 getötet, 0 überlebt, 16 ungültig.
 
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `7c80d39e` (EheG Paket 1, JN Paket 1 und PR #1306 gemeinsam): alle 18 Spalten 0, Negativkontrollen eingeschlossen.

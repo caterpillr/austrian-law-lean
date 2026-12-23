@@ -1,0 +1,54 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "20000603",
+  "indizes": [
+    "93 Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "Oö. AufzV 2010",
+      "gesetzesnummer": "20000603",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO40010366",
+      "hash": "sha256:29be89a7f47bca01d124b0e66da5a64018d0fc5a032a0e3907759961abe6b57f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Pruefung.lean"
+      ],
+      "notiz": "Abstände, Überschreitung, Vorverlegung; Fassung gültig ab 27.03.2010"
+    },
+    {
+      "kurz": "Oö. AufzV 2010",
+      "gesetzesnummer": "20000603",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LOO40017823",
+      "hash": "sha256:71889a8fe23acf8d1798ca9046e4abe83ff478bb27a4b0e5c3988a83fe41f9fb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Pruefung.lean"
+      ],
+      "notiz": "Abs 2 Fahrtreppen und Fahrsteige; Fassung gültig ab 01.07.2017"
+    },
+    {
+      "kurz": "Oö. AufzV 2010",
+      "gesetzesnummer": "20000603",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LOO40010373",
+      "hash": "sha256:e5d597577c2851be0280447589f7210828ab907d3d2ca8ddf972148804a1d663",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Pruefung.lean"
+      ],
+      "notiz": "Abs 1 Inkrafttreten; Fassung gültig ab 27.03.2010"
+    }
+  ]
+}

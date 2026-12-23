@@ -1362,15 +1362,29 @@ import AustrianLawLean.FHG.Beitrag
 import AustrianLawLean.FHG.Pruefungen
 import AustrianLawLean.FHG.Zugang
 import AustrianLawLean.FinStrG.Anwendungsbereich
+import AustrianLawLean.FinStrG.Bemessung
+import AustrianLawLean.FinStrG.Eingangsabgaben
+import AustrianLawLean.FinStrG.FruehereStrafen
 import AustrianLawLean.FinStrG.Geltung
+import AustrianLawLean.FinStrG.Haftung
+import AustrianLawLean.FinStrG.Hinterziehung
+import AustrianLawLean.FinStrG.Monopol
+import AustrianLawLean.FinStrG.Ordnungswidrigkeiten
+import AustrianLawLean.FinStrG.Qualifikation
 import AustrianLawLean.FinStrG.Schenkungsmeldung
 import AustrianLawLean.FinStrG.Schuld
 import AustrianLawLean.FinStrG.Selbstanzeige
+import AustrianLawLean.FinStrG.Strafarten
 import AustrianLawLean.FinStrG.Strafrahmen
 import AustrianLawLean.FinStrG.Tatbestand
 import AustrianLawLean.FinStrG.Verband
+import AustrianLawLean.FinStrG.Verfall
+import AustrianLawLean.FinStrG.Verfallsdrohung
 import AustrianLawLean.FinStrG.Verjaehrung
+import AustrianLawLean.FinStrG.Verkuerzungszuschlag
 import AustrianLawLean.FinStrG.Versuch
+import AustrianLawLean.FinStrG.Vollstreckungsverjaehrung
+import AustrianLawLean.FinStrG.Zusammentreffen
 import AustrianLawLean.FinStrG.Zustaendigkeit
 import AustrianLawLean.Fischerei
 import AustrianLawLean.Fischerei.Altersgrenze
@@ -1429,6 +1443,7 @@ import AustrianLawLean.Fragen.Arzneimittel
 import AustrianLawLean.Fragen.AssoziierteAllaussagen
 import AustrianLawLean.Fragen.Asyl
 import AustrianLawLean.Fragen.Aufenthalt
+import AustrianLawLean.Fragen.Aufzuege
 import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung
 import AustrianLawLean.Fragen.Auslegungsquellen
@@ -1508,6 +1523,8 @@ import AustrianLawLean.Fragen.Feuerwehr
 import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.FinanzstrafrechtAllgemein
+import AustrianLawLean.Fragen.FinanzstrafrechtDelikte
+import AustrianLawLean.Fragen.FinanzstrafrechtFolgen
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender
 import AustrianLawLean.Fragen.FischereiSteiermark
@@ -1693,6 +1710,7 @@ import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.RechnungshofPruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Rechtsberufe
+import AustrianLawLean.Fragen.Register
 import AustrianLawLean.Fragen.Reisepass
 import AustrianLawLean.Fragen.Rettungsdienst
 import AustrianLawLean.Fragen.Rettungsdienst3
@@ -2019,6 +2037,7 @@ import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Lesarten
 import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.Grundlagen.Pflichtschablone
+import AustrianLawLean.Grundlagen.Pruefabstand
 import AustrianLawLean.Grundlagen.Rechtssatz
 import AustrianLawLean.Grundlagen.Richtlinie
 import AustrianLawLean.Grundlagen.Sammlungsrecht
@@ -2138,6 +2157,13 @@ import AustrianLawLean.IO.Schuldenregulierung
 import AustrianLawLean.IVFFondsG.Anspruch
 import AustrianLawLean.Jagd
 import AustrianLawLean.JGG.Strafmuendigkeit
+import AustrianLawLean.JN.Abstimmung
+import AustrianLawLean.JN.Besetzung
+import AustrianLawLean.JN.Geltung
+import AustrianLawLean.JN.InlaendischeGerichtsbarkeit
+import AustrianLawLean.JN.Instanzenzug
+import AustrianLawLean.JN.Laienrichter
+import AustrianLawLean.JN.RichterAblehnung
 import AustrianLawLean.JN.Zustaendigkeit
 import AustrianLawLean.JournG.FreieMitarbeiter
 import AustrianLawLean.JournG.Kuendigung
@@ -2266,6 +2292,7 @@ import AustrianLawLean.KStG.Koerperschaftsteuer
 import AustrianLawLean.KStG.Vergleich
 import AustrianLawLean.KSVFG.Anspruch
 import AustrianLawLean.KSVFG.Zuschuss
+import AustrianLawLean.KtnAG.Pruefung
 import AustrianLawLean.KtnAGO.Gemeinderat
 import AustrianLawLean.KtnBSFG.Bergfuehrer
 import AustrianLawLean.KtnBStG.Angehoerige
@@ -2445,6 +2472,7 @@ import AustrianLawLean.NO.Beurkundung
 import AustrianLawLean.NO.Disziplinar
 import AustrianLawLean.NO.Ernennung
 import AustrianLawLean.NO.Haftpflicht
+import AustrianLawLean.NOeAufzO.Pruefung
 import AustrianLawLean.NOeBestG.Fristen
 import AustrianLawLean.NOeBO.Querschnitt
 import AustrianLawLean.NOeBuG.Ausschank
@@ -2486,6 +2514,7 @@ import AustrianLawLean.OeZG.Geltung
 import AustrianLawLean.OeZG.Offenhaltezeiten
 import AustrianLawLean.OFG.Anspruch
 import AustrianLawLean.OFG.Leistungen
+import AustrianLawLean.OoeAufzG.Pruefung
 import AustrianLawLean.OoeBauO.Querschnitt
 import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.OoeFischG.Schonzeit
@@ -3033,6 +3062,7 @@ import AustrianLawLean.StPO.ZustaendigkeitStaatsanwaltschaft
 import AustrianLawLean.StPO.ZustellungUndVernehmungSoldaten
 import AustrianLawLean.StPO.ZwangsgewaltBeugemittelOrdnungsstrafen
 import AustrianLawLean.StPO.ZwischenfaelleHauptverhandlung
+import AustrianLawLean.StRegG.Mitteilungen
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.Studienwechsel
 import AustrianLawLean.StudHG.Heimbetrieb
@@ -3080,6 +3110,7 @@ import AustrianLawLean.TGVG.Pflichten
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
+import AustrianLawLean.TirAufzHG.Pruefung
 import AustrianLawLean.TirCampG.Begriff
 import AustrianLawLean.TirCampG.Bewilligung
 import AustrianLawLean.TirFischG.Fischkarte
@@ -3599,6 +3630,7 @@ import AustrianLawLean.WMG.Mietbeihilfe
 import AustrianLawLean.WMG.Mindeststandards
 import AustrianLawLean.WMG.MindeststandardsAllaussagen
 import AustrianLawLean.WMG.Zeitreihe
+import AustrianLawLean.WrAufzG.Pruefung
 import AustrianLawLean.WrBaumSchG.Bewilligung
 import AustrianLawLean.WrBaumSchG.Schutz
 import AustrianLawLean.WrBaumSchG.Strafen

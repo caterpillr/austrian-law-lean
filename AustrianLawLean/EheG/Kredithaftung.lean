@@ -45,7 +45,8 @@ wurde.
 
 ## Nicht modelliert
 
-* § 98 Abs 3 (Einwendungen des Bürgen nach Streitverkündung).
+* Ob die Streitverkündung rechtzeitig war (§ 98 Abs 3, Eingabe `rechtzeitigVerkuendet`) und welche Einwendungen in der Person des
+  Bürgen begründet sind (Eingabe `inEigenerPerson`).
 * Die Angemessenheit der Frist, in der hereinzubringen ist.
 
 Keine Rechtsauskunft. Siehe README.
@@ -97,10 +98,24 @@ inductive Schritt where
     * @key 10001871/p98/abs2/z1
     * @key 10001871/p98/abs2/z2
     * @key 10001871/p98/abs2/z3/satz1
-    * @key 10001871/p98/abs2/z3/satz2
-    * @nicht-modelliert 10001871/p98/abs3: Einwendungen im Prozess nach Streitverkündung -/
+    * @key 10001871/p98/abs2/z3/satz2 -/
 def buergeBelangbar (forderung hereingebracht : Nat) (z1 z2 z3 : Schritt) (fall1356 : Bool) : Nat :=
   if fall1356 || (z1 != .offenGeblieben && z2 != .offenGeblieben && z3 != .offenGeblieben) then forderung - hereingebracht else 0
+
+/-- § 98 Abs 3: Sperrt die Bestimmung eine Einwendung des Bürgen gegen den Gläubiger? Nur, wenn dem Bürgen der Streit gegen den
+    Hauptschuldner rechtzeitig verkündet wurde (§ 21 ZPO), die Einwendung nicht in seiner Person begründet ist und der
+    Hauptschuldner sie nicht erheben kann. `nein` heißt: § 98 Abs 3 steht nicht entgegen (ob die Einwendung durchgreift, sagt das
+    nicht).
+    * @key 10001871/p98/abs3 -/
+def einwendungGesperrt983 (rechtzeitigVerkuendet : Wertung) (inEigenerPerson : Bool) (hauptschuldnerKann : Wertung) : Wertung :=
+  Wertung.und rechtzeitigVerkuendet (Wertung.und (.ofBool (!inEigenerPerson)) hauptschuldnerKann.nicht)
+
+/-- Die Sperre braucht rechtzeitige Verkündung, eine Einwendung außerhalb der Person des Bürgen und das Fehlen beim Hauptschuldner. -/
+theorem ehegEinwendungNurWieHauptschuldner :
+    einwendungGesperrt983 .ja false .nein = .ja ∧ einwendungGesperrt983 .ja false .ja = .nein ∧
+    einwendungGesperrt983 .ja true .nein = .nein ∧ einwendungGesperrt983 .nein false .nein = .nein ∧
+    einwendungGesperrt983 .offen false .nein = .offen ∧ einwendungGesperrt983 .offen false .ja = .nein ∧
+    einwendungGesperrt983 .ja false .offen = .offen := by decide
 
 /-- Ohne beiderseitige Haftung, Antrag oder interne Regelung kein Ausspruch. -/
 theorem ehegAusspruchBrauchtBeideHaftung :
@@ -116,11 +131,20 @@ theorem ehegBuergeNurFuerDenAusfall :
     buergeBelangbar 10000 3000 .offenGeblieben .offenGeblieben .offenGeblieben true = 7000 ∧
     buergeBelangbar 10000 20000 .erledigt .erledigt .erledigt false = 0 := by decide
 
-/-- Nach Fristablauf ist bei rechtzeitig eingeleitetem Verfahren offen; in der Frist ja. -/
+/-- Nach Fristablauf ist bei rechtzeitig eingeleitetem Verfahren offen; in der Frist ja. Rechtskraft 2. März 2020: letzter Tag ist
+    der 2. März 2021 (Dienstag), der 3. ist zu spät. Rechtskraft 6. Jänner 2025: Das Jahr endet an Dreikönig 2026 (Feiertag), es
+    rückt auf den 7. Jänner. Rechtskraft 3. April 2025: Das Jahr endet am Karfreitag 2026, deshalb bleibt der Dienstag nach Ostern
+    offen. -/
 theorem ehegAntragNachFrist :
     antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2020, 3, 2⟩ ⟨2021, 3, 2⟩ false false = .ja ∧
-    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2020, 3, 2⟩ ⟨2021, 4, 2⟩ false false = .nein ∧
-    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2020, 3, 2⟩ ⟨2021, 4, 2⟩ true false = .offen := by
+    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2020, 3, 2⟩ ⟨2021, 3, 3⟩ false false = .nein ∧
+    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2020, 3, 2⟩ ⟨2021, 3, 3⟩ true false = .offen ∧
+    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2025, 1, 6⟩ ⟨2026, 1, 6⟩ false false = .ja ∧
+    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2025, 1, 6⟩ ⟨2026, 1, 7⟩ false false = .ja ∧
+    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2025, 1, 6⟩ ⟨2026, 1, 8⟩ false false = .nein ∧
+    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2025, 4, 3⟩ ⟨2026, 4, 3⟩ false false = .ja ∧
+    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2025, 4, 3⟩ ⟨2026, 4, 7⟩ false false = .offen ∧
+    antragRechtzeitig AustrianLawLean.Grundlagen.Fristende.argKalender ⟨2025, 4, 3⟩ ⟨2026, 4, 8⟩ false false = .nein := by
   decide +kernel
 
 end AustrianLawLean.EheG.Kredithaftung

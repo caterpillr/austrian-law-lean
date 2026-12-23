@@ -24,8 +24,9 @@ Abgefragt am 23. Dezember 2026 (Justiz): § 70: 2 Treffer, § 71: 11 Treffer.
 * **OGH RS0057450** (`ECLI:AT:OGH0002:1949:RS0057450`, 1Ob417/49): »Zur Rangordnung der Unterhaltspflichtigen nach dem § 68 EheG im Gegensatz zu § 71 EheG.«
 
 Einordnung: RS0107630 (Analogie für vertragliche Ansprüche) und RS0108788 betreffen Sonderfälle (nicht gerechnet). RS0047949 und
-RS0057450: der Beitrag nach § 68 kommt erst nach den unterhaltspflichtigen Verwandten; das betrifft den Billigkeitsbetrag in
-`UnterhaltBemessung`, die Reihenfolge des § 71 gilt für die anderen Ansprüche.
+RS0057450 sind Rechtsprechung zur alten Fassung des § 68 (bis 1999, `NOR12024808`, die die Verwandten im Text nannte; seit 2000 sind
+sie gestrichen): danach kam der Beitrag erst nach den unterhaltspflichtigen Verwandten (RS0057450 sagt im Wortlaut zur Reihenfolge
+selbst nichts). Ob das heute noch gilt, ist hier nicht entschieden; die Reihenfolge des § 71 gilt für die anderen Ansprüche.
 
 ## Spannungen
 
@@ -33,12 +34,15 @@ Keine zwischen Wortlaut und den gelesenen Rechtssätzen gefunden.
 
 ## Annahmen
 
+* „monatlich im voraus“: fällig am Ersten des Monats; fällt er auf einen freien Tag, rückt er nicht (Lesart; es ist der Tag, an dem
+  gezahlt sein soll, keine Frist).
 * Beträge sind Monatsbeträge in Cent; `ohneGefaehrdung` ist, was der Verpflichtete leisten kann, ohne den eigenen angemessenen
   Unterhalt bei Berücksichtigung seiner sonstigen Verpflichtungen zu gefährden.
 
 ## Nicht modelliert
 
-* Wann die Gefahr besteht, dass sich der Verpflichtete entzieht (§ 70 Abs 1 Satz 3), und die Art der Sicherheit (Satz 4).
+* Wann die Gefahr besteht, dass sich der Verpflichtete entzieht (§ 70 Abs 1 Satz 3, Eingabe `gefahr`), und die Art der Sicherheit
+  (Satz 4).
 * Was die Verwandten nach den allgemeinen Vorschriften schulden (`ABGB.UnterhaltVerwandte`).
 
 Keine Rechtsauskunft. Siehe README.
@@ -56,9 +60,13 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
     * @key 10001871/p70/abs1/satz2 -/
 def faelligAm (monat : Datum) : Datum := ⟨monat.jahr, monat.monat, 1⟩
 
+/-- § 70 Abs 1 Satz 3: Hat Sicherheit zu leisten, wer unterhaltspflichtig ist und bei dem die Gefahr besteht, dass er sich der
+    Pflicht zu entziehen sucht. `verpflichtet`: es besteht eine Unterhaltspflicht; `gefahr`: Wertung des Gerichts.
+    * @key 10001871/p70/abs1/satz3 -/
+def sicherheitZuLeisten (verpflichtet : Bool) (gefahr : Wertung) : Wertung := Wertung.und (.ofBool verpflichtet) gefahr
+
 /-- § 70 Abs 2: Kapitalabfindung statt Rente: wichtiger Grund und keine unbillige Belastung des Verpflichteten.
     * @key 10001871/p70/abs2
-    * @nicht-modelliert 10001871/p70/abs1/satz3: Gefahr des Entziehens ist eine Tatsachenfrage
     * @nicht-modelliert 10001871/p70/abs1/satz4: Art der Sicherheit nach den Umständen -/
 def abfindungVerlangbar (wichtigerGrund nichtUnbilligBelastet : Wertung) : Wertung :=
   Wertung.und wichtigerGrund nichtUnbilligBelastet
@@ -97,6 +105,11 @@ theorem ehegSterbemonatVoll :
     monatsbetrag 70000 ⟨2026, 3, 1⟩ ⟨2026, 3, 2⟩ = 70000 ∧ monatsbetrag 70000 ⟨2026, 4, 1⟩ ⟨2026, 3, 31⟩ = 0 ∧
     monatsbetrag 70000 ⟨2025, 12, 1⟩ ⟨2026, 1, 1⟩ = 70000 ∧ monatsbetrag 70000 ⟨2027, 1, 1⟩ ⟨2026, 12, 31⟩ = 0 ∧
     faelligAm ⟨2026, 3, 17⟩ = ⟨2026, 3, 1⟩ := by decide
+
+/-- Sicherheit nur bei Unterhaltspflicht und Gefahr. -/
+theorem ehegSicherheitNurBeiGefahr :
+    sicherheitZuLeisten true .ja = .ja ∧ sicherheitZuLeisten true .nein = .nein ∧ sicherheitZuLeisten true .offen = .offen ∧
+    sicherheitZuLeisten false .ja = .nein ∧ sicherheitZuLeisten false .offen = .nein := by decide
 
 /-- Die Abfindung braucht beide Voraussetzungen. -/
 theorem ehegAbfindungBeide :

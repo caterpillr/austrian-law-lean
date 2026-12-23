@@ -40,6 +40,14 @@ die übrigen zu § 87 sind nicht gelesen.
 * **OGH RS0057867** (`ECLI:AT:OGH0002:1986:RS0057867`, 7Ob651/86): »Die Bestimmung des § 88 Abs 1 Z 2 EheG versteht unter einem "bloß geringfügigen Entgelt" nicht nur ein solches, das absolut geringfügig ist, also nahezu kein echtes Entgelt darstellt, sondern ein Entgelt, das wesentlich vom ortsüblichen Entgelt, das für Wohnungen vergleichbarer Größe und Qualität bezahlt wird, abweicht.«
 * **OGH RS0057830** (`ECLI:AT:OGH0002:1992:RS0057830`, 3Ob524/91): »Der erste Satz des § 88 Abs 2 EheG ist nicht auf die Fälle einzuschränken, in denen die erforderliche Zustimmung des Dienstgebers vorliegt und bloß keine Einigung über das neue Entgelt zustande kam, sondern ebenso anzuwenden, wenn eine im Zusammenhang mit dem Dienstverhältnis vergebene Ehewohnung dem geschiedenen Ehegatten zugewiesen wird, der nicht Dienstnehmer ist. Auch in diesem Fall soll dem Dienstgeber wenigstens das ortsübliche Entgelt zukommen. Der erkennende Senat folgt daher der neueren Lehre und legt die Vorschrift des § 88 Abs 2 Satz 1 EheG dahin aus, daß die Entgeltfestsetzung auch dann begehrt werden kann, wenn die als Dienstwohnung vergebene Ehewohnung nach der Scheidung vom Gericht an den Ehegatten zugewiesen wird, der nicht der Dienstnehmer ist.«
 
+* **OGH RS0057673** (`ECLI:AT:OGH0002:1992:RS0057673`, 3Ob542/92) fasst § 90 Abs 1 als Bewahrungsgrundsatz so zusammen: »Übertragung oder Begründung von dinglichen Rechten nur, wenn eine billige Regelung in anderer Weise nicht erzielt werden kann«.
+* **OGH RS0057900** (`ECLI:AT:OGH0002:1981:RS0057900`, 5Ob516/81): »Dem Anwartschaftsrecht auf Einräumung von Wohnungseigentum muß der gleiche Bewahrungsschutz wie dem Wohnungseigentum selbst zugebilligt werden: nach der Regel des § 90 Abs 1 EheG soll jedem Ehegatten sein Eigentum an Grund und Boden möglichst erhalten bleiben, weshalb eine Übertragung des Eigentums an einer Eigentumswohnung nur dann angeordnet werden darf, wenn eine billige Regelung in anderer Weise nicht erzielt werden kann (Lückenschließung im Wege der Analogie).«
+
+Einordnung zu § 90 Abs 1: Der Wortlaut nennt die Übertragung des Eigentums und die Begründung dinglicher Rechte, nicht die
+Übertragung anderer Rechte; das Modell legt die Schranke nicht darauf. RS0057673 nennt in einer Zusammenfassung die ‚Übertragung oder
+Begründung von dinglichen Rechten‘ (der Rechtssatz entscheidet über die Rangfolge der Grundsätze, nicht über diese Frage);
+als Analogie ausdrücklich ausgedehnt ist sie nur auf das Anwartschaftsrecht auf Wohnungseigentum (RS0057900).
+
 Einordnung: RS0057652: unter den Voraussetzungen des § 90 Abs 1 kann auch ein dingliches Recht neu angeordnet werden (im Modell
 `zulaessig87` nur Übertragung und schuldrechtliches Verhältnis, wie der Wortlaut von § 87 Abs 1; das dingliche Recht steht unter § 86
 Abs 1). RS0057757: kein Mitmietrecht (Wortlaut „an Stelle“). RS0057770: § 87 Abs 2 eng. RS0057760 und RS0131428 (Zeitpunkt; keine
@@ -85,21 +93,27 @@ def drittesEigentumZulaessig (dritter zustimmung : Bool) : Bool := !dritter || z
 inductive Anordnung86 where
   /-- Eigentum an beweglichen körperlichen Sachen (oder Anwartschaftsrecht) übertragen. -/
   | beweglich
-  /-- Eigentum oder sonstige Rechte an unbeweglichen Sachen übertragen. -/
-  | unbeweglichUebertragen
+  /-- Das Eigentum an unbeweglichen Sachen übertragen. -/
+  | eigentumUnbeweglich
+  /-- Ein Anwartschaftsrecht auf Wohnungseigentum übertragen (RS0057900: wie Eigentum). -/
+  | anwartschaftWohnungseigentum
+  /-- Sonstige Rechte an unbeweglichen Sachen übertragen. -/
+  | sonstigeRechteUnbeweglich
   /-- Dingliche Rechte an einer unbeweglichen Sache des anderen begründen. -/
   | dinglichBegruenden
   /-- Ein schuldrechtliches Rechtsverhältnis daran begründen. -/
   | schuldrechtlich
   deriving DecidableEq, Repr
 
-/-- § 86 Abs 1 mit § 90 Abs 1: Die Anordnung ist unbeschränkt möglich, außer Eigentum an Unbeweglichem zu übertragen oder ein
-    dingliches Recht daran zu begründen: dann nur, wenn eine billige Regelung anders nicht möglich ist.
+/-- § 86 Abs 1 mit § 90 Abs 1: Die Anordnung ist unbeschränkt möglich, außer Eigentum an Unbeweglichem (oder, nach RS0057900, ein
+    Anwartschaftsrecht auf Wohnungseigentum) zu übertragen oder ein dingliches Recht daran zu begründen: dann nur, wenn eine billige
+    Regelung anders nicht möglich ist. Die Übertragung anderer Rechte nennt § 90 Abs 1 nicht.
     * @key 10001871/p86/abs1
     * @key 10001871/p90/abs1 -/
 def zulaessig86 (a : Anordnung86) (andereBilligeRegelung : Wertung) : Wertung :=
   match a with
-  | .unbeweglichUebertragen => andereBilligeRegelung.nicht
+  | .eigentumUnbeweglich => andereBilligeRegelung.nicht
+  | .anwartschaftWohnungseigentum => andereBilligeRegelung.nicht
   | .dinglichBegruenden => andereBilligeRegelung.nicht
   | _ => .ja
 
@@ -119,8 +133,10 @@ def beiGemeinsamemWE : AnordnungWE → Bool
 
 /-- Die Anordnungen zur Ehewohnung (§ 87). -/
 inductive Anordnung87 where
-  /-- Eigentum oder dingliches Recht übertragen (Abs 1). -/
-  | dinglichUebertragen
+  /-- Das Eigentum übertragen (Abs 1). -/
+  | eigentumUebertragen
+  /-- Ein anderes dingliches Recht übertragen (Abs 1). -/
+  | dinglichesRechtUebertragen
   /-- Ein schuldrechtliches Rechtsverhältnis begründen (Abs 1). -/
   | schuldrechtlich
   /-- An Stelle des anderen in das Rechtsverhältnis eintreten oder das gemeinsame allein fortsetzen (Abs 2). -/
@@ -137,11 +153,12 @@ inductive Anordnung87 where
     * @key 10001871/p87/abs2 -/
 def zulaessig87 (antrag : Datum) (dinglich ausschlussVereinbart wohnung82Abs2 : Bool) (a : Anordnung87)
     (andereBilligeRegelung : Wertung) : Wertung :=
+  let ausgeschlossen :=
+    AustrianLawLean.AussStrG.Uebergangsrecht.neu2009Nr75 antrag && ausschlussVereinbart && wohnung82Abs2
   if dinglich then
     match a with
-    | .dinglichUebertragen =>
-      if AustrianLawLean.AussStrG.Uebergangsrecht.neu2009Nr75 antrag && ausschlussVereinbart && wohnung82Abs2 then .nein
-      else andereBilligeRegelung.nicht
+    | .eigentumUebertragen => if ausgeschlossen then .nein else andereBilligeRegelung.nicht
+    | .dinglichesRechtUebertragen => if ausgeschlossen then .nein else .ja
     | .schuldrechtlich => .ja
     | _ => .nein
   else match a with
@@ -190,24 +207,29 @@ def erlaubt89 : Anordnung89 → Bool
   | .wohnbenuetzungSchuldrechtlich => true
   | .dinglichesWohnrecht => false
 
-/-- Eigentum an Unbeweglichem wird nur übertragen, wenn es anders nicht geht; bei einem Ausschluss seit 2010 nie. -/
+/-- Eigentum an Unbeweglichem (samt Anwartschaft auf Wohnungseigentum) wird nur übertragen, wenn es anders nicht geht; andere
+    Rechte sind davon nicht beschränkt; bei einem Ausschluss seit 2010 gibt es weder Eigentum noch dingliches Recht. -/
 theorem ehegEigentumNurAlsLetzterWeg :
-    zulaessig86 .unbeweglichUebertragen .ja = .nein ∧ zulaessig86 .unbeweglichUebertragen .nein = .ja ∧
+    zulaessig86 .eigentumUnbeweglich .ja = .nein ∧ zulaessig86 .eigentumUnbeweglich .nein = .ja ∧
+    zulaessig86 .anwartschaftWohnungseigentum .ja = .nein ∧ zulaessig86 .sonstigeRechteUnbeweglich .ja = .ja ∧
     zulaessig86 .dinglichBegruenden .ja = .nein ∧ zulaessig86 .beweglich .ja = .ja ∧ zulaessig86 .schuldrechtlich .ja = .ja ∧
-    zulaessig87 ⟨2020, 1, 1⟩ true false false .dinglichUebertragen .nein = .ja ∧
-    zulaessig87 ⟨2020, 1, 1⟩ true true true .dinglichUebertragen .nein = .nein ∧
-    zulaessig87 ⟨2009, 12, 31⟩ true true true .dinglichUebertragen .nein = .ja ∧
-    zulaessig87 ⟨2010, 1, 1⟩ true true true .dinglichUebertragen .nein = .nein ∧
-    zulaessig87 ⟨2020, 1, 1⟩ true true false .dinglichUebertragen .nein = .ja ∧
-    zulaessig87 ⟨2020, 1, 1⟩ true false true .dinglichUebertragen .nein = .ja ∧
-    zulaessig87 ⟨2020, 1, 1⟩ true false false .dinglichUebertragen .ja = .nein := by decide
+    zulaessig87 ⟨2020, 1, 1⟩ true false false .eigentumUebertragen .nein = .ja ∧
+    zulaessig87 ⟨2020, 1, 1⟩ true true true .eigentumUebertragen .nein = .nein ∧
+    zulaessig87 ⟨2009, 12, 31⟩ true true true .eigentumUebertragen .nein = .ja ∧
+    zulaessig87 ⟨2010, 1, 1⟩ true true true .eigentumUebertragen .nein = .nein ∧
+    zulaessig87 ⟨2020, 1, 1⟩ true true false .eigentumUebertragen .nein = .ja ∧
+    zulaessig87 ⟨2020, 1, 1⟩ true false true .eigentumUebertragen .nein = .ja ∧
+    zulaessig87 ⟨2020, 1, 1⟩ true false false .eigentumUebertragen .ja = .nein ∧
+    zulaessig87 ⟨2020, 1, 1⟩ true false false .dinglichesRechtUebertragen .ja = .ja ∧
+    zulaessig87 ⟨2020, 1, 1⟩ true true true .dinglichesRechtUebertragen .nein = .nein ∧
+    zulaessig87 ⟨2009, 12, 31⟩ true true true .dinglichesRechtUebertragen .nein = .ja := by decide
 
 /-- Eintritt nur, wo nicht kraft Eigentums benützt wird; ein Beitritt nie. -/
 theorem ehegEintrittNurOhneDinglichesRecht :
     zulaessig87 ⟨2020, 1, 1⟩ false false false .eintritt .ja = .ja ∧
     zulaessig87 ⟨2020, 1, 1⟩ true false false .eintritt .ja = .nein ∧
     zulaessig87 ⟨2020, 1, 1⟩ false false false .beitritt .nein = .nein ∧
-    zulaessig87 ⟨2020, 1, 1⟩ false false false .dinglichUebertragen .nein = .nein ∧
+    zulaessig87 ⟨2020, 1, 1⟩ false false false .eigentumUebertragen .nein = .nein ∧
     zulaessig87 ⟨2020, 1, 1⟩ false false false .schuldrechtlich .nein = .nein ∧
     zulaessig87 ⟨2020, 1, 1⟩ true false false .schuldrechtlich .ja = .ja := by decide
 
