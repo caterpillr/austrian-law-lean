@@ -15,7 +15,10 @@
       ],
       "hash": "sha256:4f10bbc538de1c417336c42e53b64b1caf88feab5d0dc99bbe86ea03197a681d",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-22"
+      "hash_stand": "2026-12-22",
+      "historisch": [
+        "NOR40145285"
+      ]
     },
     {
       "kurz": "Anpassung des Beitragszuschusses nach dem Künstler-Sozialversicherungsfondsgesetz",

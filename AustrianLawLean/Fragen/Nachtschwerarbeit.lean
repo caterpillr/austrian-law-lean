@@ -56,12 +56,12 @@ theorem frage_nachtschwerarbeitsmonat :
   decide
 
 open NSchG.Monat in
-/-- **Frage:** Beträgt der Nachtschwerarbeits-Beitrag für einen Nachtschwerarbeitsmonat mit einer allgemeinen Beitragsgrundlage
-    von 3.000 Euro und einer Sonderzahlung von 1.000 Euro 80 Euro? **Antwort:** Nein, 152 Euro: Die Verordnung BGBl. II
-    Nr. 373/2019 setzt den Satz ab Jänner 2020 mit 3,8 vH fest; die 80 Euro ergäben sich aus den 2 vH im Wortlaut des
-    Art. XI Abs. 3. Stand: 22. 12. 2026, keine spätere Verordnung gefunden. -/
+/-- **Frage:** Beträgt der Nachtschwerarbeits-Beitrag für den Nachtschwerarbeitsmonat Juni 2026 mit einer allgemeinen Beitragsgrundlage
+    von 3.000 Euro und einer Sonderzahlung von 1.000 Euro 80 Euro? **Antwort:** Nein, 152 Euro: Für Beitragszeiträume ab Jänner 2020 gelten 3,8 vH
+    (Verordnung BGBl. II Nr. 373/2019); die 80 Euro ergäben sich aus den 2 vH im Wortlaut des Art. XI Abs. 3. Stand: 23. 12. 2026, keine spätere
+    Verordnung gefunden. -/
 theorem frage_nachtschwerarbeitsbeitrag :
-    beitragMonat true satzVerordnung2020 300000 100000 = some (15200 * 1000) ∧
+    beitragImZeitraum 2026 true 300000 100000 = some (15200 * 1000) ∧
     beitragMonat true satzGesetz 300000 100000 = some (8000 * 1000) := by
   decide
 
@@ -72,8 +72,8 @@ open NSchG.Sonderruhegeld in
     und gehe keiner Erwerbstätigkeit nach. Habe ich Anspruch auf Sonderruhegeld? Und wenn ich 51 bin, oder nur 179 solche
     Monate hätte? **Antwort:** Ja, mit 52 Jahren und 180 Monaten (die Hälfte von 360): Alter und Wartezeit sind erfüllt
     (Art. X Abs. 1). Nein mit 51 Jahren, und nein mit 179 Monaten, wenn auch insgesamt weniger als 240 Beitragsmonate vorliegen.
-    Ein Mann braucht 57 Jahre: mit 56 nein, mit 57 ja. Die Altersgrenzen sind die des Wortlauts von Art. X Abs. 1; ob die
-    Anhebung der Frauen-Altersgrenzen sie betrifft, ist nicht geprüft. -/
+    Ein Mann braucht 57 Jahre: mit 56 nein, mit 57 ja. Die Altersgrenzen sind die des Wortlauts von Art. X Abs. 1; die schrittweise
+    Anhebung der Frauen-Altersgrenzen nennt das Sonderruhegeld nicht. -/
 theorem frage_sonderruhegeld_frau :
     anspruch { geschlecht := .frau, alterJahre := 52, beitragsmonate360 := 180, beitragsmonateGesamt := 180,
                erwerbstaetig := false, einkommenCent := 0, grenzeCent := 55110 } = true ∧

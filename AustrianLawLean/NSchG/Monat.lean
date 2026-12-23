@@ -51,6 +51,24 @@ CC BY 4.0. Art. XI gilt in dieser Fassung seit 1. Jänner 2013 (`NOR40144608`), 
 * **Verordnung BGBl. II Nr. 373/2019** (Gesetzesnummer 20010831, `NOR40219506`, gelesen am 22. 12. 2026), Art. 1:
   „Der Nachtschwerarbeits-Beitrag wird ab Beginn des Beitragszeitraumes Jänner 2020 mit 3,8 % der im Art. XI Abs. 3 NSchG
   genannten Beitragsgrundlagen festgesetzt.“
+* **Verordnung BGBl. II Nr. 348/2012** (Gesetzesnummer 20008031, `NOR40142923`): „Der Nachtschwerarbeits-Beitrag wird ab Beginn des Beitragszeitraumes Jänner 2013 mit
+  3,7 % der im Art. XI Abs. 3 NSchG genannten Beitragsgrundlagen festgesetzt.“
+* **Verordnung BGBl. II Nr. 444/2015** (Gesetzesnummer 20009422, `NOR40177674`): „Der Nachtschwerarbeits-Beitrag wird ab Beginn des Beitragszeitraumes Jänner 2016 mit
+  3,4 % der im Art. XI Abs. 3 NSchG genannten Beitragsgrundlagen festgesetzt.“
+
+## Spannungen
+
+### Die Sätze der Verordnungen gegen die Schwelle von fünf Prozentpunkten
+**Art:** Wortlaut gegen Verordnungspraxis
+
+**Wortlaut:** Art. XI Abs. 5 Satz 2 NSchG: „Änderungen dieses Hundertsatzes um weniger als fünf Prozentpunkte bleiben hiebei außer Betracht.“ (wortgleich
+in der Fassung zum 1. 1. 2000).
+
+**Praxis:** Die Verordnungen setzen 3,7 vH (ab 2013), 3,4 vH (ab 2016) und 3,8 vH (ab 2020). Jeder Schritt (2 auf 3,7, 3,7 auf 3,4, 3,4 auf 3,8) liegt weit unter
+fünf Prozentpunkten.
+
+**Modell:** Das Modell führt die Sätze der Verordnungen als geltend an und entscheidet nichts über ihre Gültigkeit; `aenderungBeachtlich` rechnet nur den
+Wortlaut (in Zehntelpunkten) und zeigt die Spannung (`verordnungen_unter_fuenf_punkten`). Eine Entscheidung dazu wurde nicht gefunden.
 
 ## Rechtsprechung
 
@@ -79,15 +97,14 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
   Kalendermonat und in dem unmittelbar vorangegangenen Kalendermonat“ zusammen wenigstens zwölf Tage Nachtschwerarbeit
   erbracht wurden. Das Modell folgt dem Wortlaut; eine Entscheidung dazu wurde nicht gefunden (Abfrage `NSchG ArtXI`).
 * **Der geltende Satz ist 3,8 vH, nicht die 2 vH des Wortlauts (`beitrag_geltend_beispiel`):** Die Verordnung BGBl. II
-  Nr. 373/2019 setzt ihn ab dem Beitragszeitraum Jänner 2020 fest (`satzVerordnung2020`). Das Modell gibt den Beitrag in
+  Nr. 373/2019 setzt ihn ab dem Beitragszeitraum Jänner 2020 fest (`satzVerordnung2020`); davor galten 3,4 vH (ab 2016) und 3,7 vH (ab 2013) (`regime`). Das Modell gibt den Beitrag in
   Tausendstelcent an (`beitragTausendstelCent`), um keine Rundung zu erfinden; die Rundung eines Beitrags auf Cent steht im Gesetz nicht. Art. XI
   Abs. 3 begründet ihn „für jeden Nachtschwerarbeitsmonat“; zu anderen Monaten sagt Abs 3 nichts (`beitragMonat` liefert dort
   `none`, ausgewiesen).
-* **Jahre ohne Anpassung durch Verordnung (ausgewiesen, `abs5_gesperrt_jahre`):** Art. XIII Abs. 12 schließt Art. XI Abs. 5 in den Jahren 1997
-  bis 2011, 2017 und 2020 bis 2025 aus (Beispiele an den Grenzen). Die Abfrage nach dem Titel der Verordnung am 22. 12. 2026 ergab
-  nur die Verordnung BGBl. II Nr. 373/2019; das Modell nimmt ihren Satz als geltend an (Lesart: keine spätere Verordnung gefunden).
-  Wie die Änderung von 2 vH auf 3,8 vH zu Abs. 5 Satz 2 (weniger als fünf Prozentpunkte bleiben außer Betracht) passt, ist nicht
-  geprüft; `aenderungBeachtlich` rechnet nur den Wortlaut dieses Satzes und entscheidet nichts über die Gültigkeit der Verordnung.
+* **Jahre ohne Anpassung durch Verordnung (`abs5_gesperrt_jahre`, `verordnungen_in_offenen_jahren`):** Art. XIII Abs. 12 schließt Art. XI Abs. 5 in den Jahren 1997
+  bis 2011, 2017 und 2020 bis 2025 aus. Gelesen als das Jahr, in dem die Verordnung erlassen wird (Lesart): Die drei Verordnungen ergingen 2012, 2015 und 2019,
+  nicht gesperrten Jahren. Die andere Lesart (Jahr, für das der Satz gilt) spräche gegen die Verordnung von 2019, denn 2020 ist gesperrt. Die Abfrage nach dem
+  Titel der Verordnung am 23. 12. 2026 ergab keine spätere als BGBl. II Nr. 373/2019; das Modell nimmt ihren Satz als geltend an.
 * **Ersatz des Bundes (`ersatz_voll_gdw`, `ersatz_mindestens_sonderruhegeld`):** Alle Aufwendungen werden genau dann ersetzt, wenn
   sie 110 vH des Aufwands für Sonderruhegeld nicht übersteigen; soweit die Aufwendungen den Sonderruhegeldaufwand enthalten,
   wird dieser immer ganz ersetzt.
@@ -103,13 +120,14 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
   ist und wie Schichten über Mitternacht zählen, bestimmt der Aufrufer (Ergebnis von `Begriffe.nachtschwerarbeit` je Tag).
 * **Pflichtversicherung in der Pensionsversicherung** (Abs 6 Satz 1): Eingabe `pflichtversichert`; ihr Fortbestehen
   bei Arbeitsunterbrechungen (Abs 6 Satz 2) ist nicht geprüft.
-* **Zeitliche Geltung:** Art. XI Abs. 6 in dieser Fassung gilt nach Art. XIV Abs. 7 (RIS, Fassung vom 13. Dezember 2026) seit 1. Jänner 2013; frühere
-  Monate sind nicht modelliert. Die freiwillige Beitragsleistung nach Art. XIII Abs. 11 und die Gleichstellung früherer
+* **Zeitliche Geltung** (`regime`): Art. XI Abs. 6 in dieser Fassung gilt nach Art. XIV Abs. 7 (RIS, Fassung vom 13. Dezember 2026) seit 1. Jänner 2013; frühere
+  Monate und Beiträge sind nicht modelliert (`nachtschwerarbeitsmonatIm` und `beitragImZeitraum` geben `none`; `nachtschwerarbeitsmonat`, `beitragMonat` und
+  `beitragTausendstelCent` sind Bausteine der geltenden Regel). Die freiwillige Beitragsleistung nach Art. XIII Abs. 11 und die Gleichstellung früherer
   Beitragsmonate (Art. XIII Abs. 6, 8, 13) sind nicht modelliert.
 * **Meldungen:** Die Frist der laufenden Meldung (Art. VIII Abs. 2 lit. b, siehe Befunde) und die Erstmeldungen nach Art. XIII
   Abs. 5 und 9 (bis 31. Oktober 1981 bzw. 30. April 1993, erledigt).
-* **Frühere Beitragssätze:** Sätze für Beitragszeiträume vor Jänner 2020 (frühere Verordnungen nach Art. XI Abs. 5) sind nicht
-  gelesen und nicht modelliert.
+* **Beitragssätze vor Jänner 2013:** Eine Verordnung dafür wurde nicht gefunden (Titelsuche im RIS am 23. 12. 2026); das Modell gibt für diese Zeit nichts
+  (`regime`).
 * **Allgemeine Beitragsgrundlage und Höchstbeitragsgrundlage:** Der Beitrag wird von der Grundlage gerechnet, die der Aufrufer
   angibt; ob und wie das Gesetz die Grundlage nach oben begrenzt (ASVG), ist nicht gelesen. Die Verordnung nach Art. XI Abs. 5
   und deren Wirkung (Beginn mit dem ersten Beitragszeitraum des folgenden Geschäftsjahres) sind nicht modelliert.
@@ -118,11 +136,39 @@ Abgefragt (RIS, Justiz und Vwgh, 13. 12. 2026): `NSchG ArtXI`; Treffer nur bei J
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art. XI, XIII Abs 12 NSchG, OGH RS0153231 | `nsm_monoton`, `nsm_grenzen`, `nsm_lesarten_abweichung`, `ersatz_voll_gdw`
+-- Modultabelle: Art. XI, XIII Abs 12 NSchG, VO BGBl. II Nr. 348/2012, 444/2015, 373/2019, BVG BGBl. Nr. 832/1992, OGH RS0153231 | `nsm_monoton`, `nsm_grenzen`, `nsm_lesarten_abweichung`, `ersatz_voll_gdw`, `nschg_regime_grenzen`
 
 namespace AustrianLawLean.NSchG.Monat
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-! ## Geltungsbeginn -/
+
+/-- Die Regeln, die in einem Kalenderjahr gelten (Beitragszeiträume bzw. Stichtag). -/
+structure Regime where
+  /-- Art. XI Abs. 6 in der Fassung seit 1. 1. 2013 (Nachtschwerarbeitsmonat). -/
+  monatsregel : Bool
+  /-- Beitragssatz in Zehntel vH nach den Verordnungen; `none` vor 2013 (keine gefunden). -/
+  satz : Option Nat
+  /-- Die unterschiedlichen Altersgrenzen sind durch § 1 des BVG BGBl. Nr. 832/1992 gedeckt (bis 31. 12. 2033). -/
+  altersgrenzenGedeckt : Bool
+  deriving DecidableEq, Repr
+
+/-- **Welche Regeln gelten im Kalenderjahr `jahr`?** Vor 1993 (Art. X in dieser Fassung) `none`. Sätze: 3,7 vH 2013 bis 2015, 3,4 vH 2016 bis 2019, 3,8 vH ab 2020. -/
+def regime (jahr : Nat) : Option Regime :=
+  if jahr < 1993 then none
+  else some
+    { monatsregel := decide (2013 ≤ jahr)
+      satz := if jahr < 2013 then none else if jahr < 2016 then some 37 else if jahr < 2020 then some 34 else some 38
+      altersgrenzenGedeckt := decide (jahr ≤ 2033) }
+
+/-- Die Grenzjahre beidseitig. -/
+theorem nschg_regime_grenzen :
+    regime 1992 = none ∧ regime 1993 = some ⟨false, none, true⟩ ∧ regime 2012 = some ⟨false, none, true⟩ ∧
+    regime 2013 = some ⟨true, some 37, true⟩ ∧ regime 2015 = some ⟨true, some 37, true⟩ ∧ regime 2016 = some ⟨true, some 34, true⟩ ∧
+    regime 2019 = some ⟨true, some 34, true⟩ ∧ regime 2020 = some ⟨true, some 38, true⟩ ∧ regime 2033 = some ⟨true, some 38, true⟩ ∧
+    regime 2034 = some ⟨true, some 38, false⟩ := by
+  decide
 
 /-! ## Art. XI Abs. 6: Nachtschwerarbeitsmonat -/
 
@@ -216,6 +262,19 @@ def nachtschwerarbeitsmonatW (pflichtversichert durchrechnungUeberDreiMonate ran
     else if pflichtversichert && arbeitsunterbrechung then .offen else .nein
   else .offen
 
+/-- Art. XI Abs. 6 für einen Kalendermonat des Jahres `jahr`: wie `nachtschwerarbeitsmonatW`, vor 2013 keine Antwort (`regime`). -/
+def nachtschwerarbeitsmonatIm (jahr : Nat) (pflichtversichert durchrechnungUeberDreiMonate randausfall arbeitsunterbrechung : Bool)
+    (t : Tage) : Option Wertung :=
+  (regime jahr).bind fun r =>
+    if r.monatsregel then some (nachtschwerarbeitsmonatW pflichtversichert durchrechnungUeberDreiMonate randausfall arbeitsunterbrechung t)
+    else none
+
+/-- Beidseitig: 2013 wird gerechnet, 2012 nicht. -/
+theorem nsm_im_jahr :
+    nachtschwerarbeitsmonatIm 2013 true false false false ⟨6, 0, 0, 0, 0, 0⟩ = some .ja ∧
+    nachtschwerarbeitsmonatIm 2012 true false false false ⟨6, 0, 0, 0, 0, 0⟩ = none := by
+  decide
+
 /-- **Satz (`nsm_lesarten_ohne_durchrechnung_gleich`):** Ohne Durchrechnung über mehr als drei Monate, ohne
     Arbeitsunterbrechung und bei möglichen Tageszahlen ist die Antwort nie offen und gleich der ersten Lesart. -/
 theorem nsm_lesarten_ohne_durchrechnung_gleich (p r : Bool) (t : Tage) (ht : t.moeglich = true) :
@@ -280,12 +339,23 @@ theorem beitrag_linear (satz g s : Nat) :
   unfold beitragTausendstelCent
   rw [Nat.add_zero, Nat.zero_add, Nat.mul_add]
 
-/-- **Satz (monoton in der Grundlage, `beitrag_monoton`):** Eine höhere Beitragsgrundlage ergibt nie einen niedrigeren
+/-- **Satz (monoton in der Grundlage, `beitrag_monoton_nschg`):** Eine höhere Beitragsgrundlage ergibt nie einen niedrigeren
     Beitrag (ausgewiesen). -/
-theorem beitrag_monoton (satz : Nat) {g g' s s' : Nat} (hg : g ≤ g') (hs : s ≤ s') :
+theorem beitrag_monoton_nschg (satz : Nat) {g g' s s' : Nat} (hg : g ≤ g') (hs : s ≤ s') :
     beitragTausendstelCent satz g s ≤ beitragTausendstelCent satz g' s' := by
   unfold beitragTausendstelCent
   exact Nat.mul_le_mul_left _ (Nat.add_le_add hg hs)
+
+/-- **Art. XI Abs. 3 mit den Verordnungen:** Beitrag (Tausendstelcent) eines Beitragszeitraumes im Jahr `jahr` mit dem Satz, der dann gilt; `none` für einen
+    Monat, der kein Nachtschwerarbeitsmonat ist (Abs 3 sagt nichts), und vor 2013 (`regime`). -/
+def beitragImZeitraum (jahr : Nat) (nsm : Bool) (grundlageCent sonderzahlungCent : Nat) : Option Nat :=
+  (regime jahr).bind fun r => r.satz.bind fun satz => beitragMonat nsm satz grundlageCent sonderzahlungCent
+
+/-- Die Sätze der Jahre an derselben Grundlage: 2012 nichts, 2015 3,7 vH, 2016 3,4 vH, 2020 3,8 vH. -/
+theorem beitrag_je_jahr :
+    beitragImZeitraum 2012 true 300000 100000 = none ∧ beitragImZeitraum 2015 true 300000 100000 = some 14800000 ∧
+    beitragImZeitraum 2016 true 300000 100000 = some 13600000 ∧ beitragImZeitraum 2020 true 300000 100000 = some 15200000 ∧
+    beitragImZeitraum 2026 false 300000 100000 = none := by decide
 
 /-- **Beispiel (3,8 vH von 3.000 Euro und 1.000 Euro Sonderzahlung, `beitrag_geltend_beispiel`):** Grundlage 300.000 Cent,
     Sonderzahlung 100.000 Cent: 15.200.000 Tausendstelcent, das sind 15.200 Cent oder 152 Euro (nach den 2 vH des Wortlauts wären
@@ -299,9 +369,8 @@ theorem beitrag_geltend_beispiel :
 /-! ## Art. XI Abs. 5 und Art. XIII Abs. 12: Anpassung des Satzes -/
 
 /-- **Art. XIII Abs. 12:** „Art. XI Abs. 5 ist in den Kalenderjahren 1997 bis 2011 und in den Kalenderjahren 2017 sowie 2020 bis
-    2025 nicht anzuwenden.“ Ist `jahr` ein solches Kalenderjahr? Das Modell liest es als das Jahr, für das der Satz geändert
-    würde (Lesart; Abs 5 knüpft die Wirkung an das folgende Geschäftsjahr). `false` sagt nur, dass Abs 12 das Jahr nicht nennt.
-    Die Funktion wird von keiner Beitragsrechnung gelesen. -/
+    2025 nicht anzuwenden.“ Ist `jahr` ein solches Kalenderjahr? Gelesen als das Jahr, in dem die Verordnung erlassen wird (Lesart; die Verordnungen
+    von 2012, 2015 und 2019 passen dazu). `false` sagt nur, dass Abs 12 das Jahr nicht nennt. Die Funktion wird von keiner Beitragsrechnung gelesen. -/
 def abs5Gesperrt (jahr : Nat) : Bool :=
   (1997 ≤ jahr && jahr ≤ 2011) || jahr == 2017 || (2020 ≤ jahr && jahr ≤ 2025)
 
@@ -312,16 +381,24 @@ theorem abs5_gesperrt_jahre :
     abs5Gesperrt 2016 = false ∧ abs5Gesperrt 2017 = true ∧ abs5Gesperrt 2018 = false ∧ abs5Gesperrt 2019 = false ∧
     abs5Gesperrt 2020 = true ∧ abs5Gesperrt 2025 = true ∧ abs5Gesperrt 2026 = false := by decide
 
-/-- **Art. XI Abs. 5 Satz 2:** „Änderungen dieses Hundertsatzes um weniger als fünf Prozentpunkte bleiben hiebei außer
-    Betracht.“ Ob ein errechneter neuer Satz `neu` gegenüber dem geltenden `alt` beachtet wird (Lesart: Unterschied in
-    beiden Richtungen, `alt` und `neu` in Prozentpunkten). -/
-def aenderungBeachtlich (alt neu : Nat) : Bool := 5 ≤ (if alt ≤ neu then neu - alt else alt - neu)
+/-- Die Verordnungen ergingen in Jahren, die Abs 12 nicht nennt; 2020, das Jahr, für das die dritte gilt, ist genannt (deshalb die Lesart „Jahr der Erlassung“). -/
+theorem verordnungen_in_offenen_jahren :
+    abs5Gesperrt 2012 = false ∧ abs5Gesperrt 2015 = false ∧ abs5Gesperrt 2019 = false ∧ abs5Gesperrt 2020 = true := by decide
 
-/-- **Beispiele (Grenze fünf Prozentpunkte, `aenderung_grenzen`):** Von 2 vH auf 7 vH wird beachtet, auf 6 vH nicht; von 8 auf 3
-    wird beachtet, auf 4 nicht. -/
-theorem aenderung_grenzen :
-    aenderungBeachtlich 2 7 = true ∧ aenderungBeachtlich 2 6 = false ∧
-    aenderungBeachtlich 8 3 = true ∧ aenderungBeachtlich 8 4 = false := by decide
+/-- **Art. XI Abs. 5 Satz 2:** „Änderungen dieses Hundertsatzes um weniger als fünf Prozentpunkte bleiben hiebei außer
+    Betracht.“ Ob der Schritt von `alt` auf `neu` (beide in Zehntel Prozentpunkten) nach dem Wortlaut beachtet würde (Lesart: Unterschied in
+    beiden Richtungen; die Verordnungen der Praxis halten diese Schwelle nicht, siehe `## Spannungen`). -/
+def aenderungBeachtlich (alt neu : Nat) : Bool := 50 ≤ (if alt ≤ neu then neu - alt else alt - neu)
+
+/-- **Beispiele (Grenze fünf Prozentpunkte, `aenderung_grenzen_nschg`):** Von 2 vH auf 7 vH wird beachtet, auf 6,9 vH nicht; von 8 auf 3
+    wird beachtet, auf 3,1 nicht. -/
+theorem aenderung_grenzen_nschg :
+    aenderungBeachtlich 20 70 = true ∧ aenderungBeachtlich 20 69 = false ∧
+    aenderungBeachtlich 80 30 = true ∧ aenderungBeachtlich 80 31 = false := by decide
+
+/-- **Die Spannung:** Keiner der Schritte der Verordnungen erreicht fünf Prozentpunkte. -/
+theorem verordnungen_unter_fuenf_punkten :
+    aenderungBeachtlich satzGesetz 37 = false ∧ aenderungBeachtlich 37 34 = false ∧ aenderungBeachtlich 34 satzVerordnung2020 = false := by decide
 
 /-! ## Art. XI Abs. 2: Ersatz des Bundes -/
 
@@ -350,9 +427,9 @@ theorem ersatz_mindestens_sonderruhegeld (g s : Nat) (h : s ≤ g) : 100 * s ≤
 example : 100 * 1000000 ≤ ersatzHundertstelCent 1500000 1000000 :=
   ersatz_mindestens_sonderruhegeld 1500000 1000000 (by decide)
 
-/-- **Beispiele (Deckel wirkt und wirkt nicht, `ersatz_beispiele`):** Sonderruhegeld 1.000.000 Cent, Gesamtaufwand 1.150.000 Cent:
+/-- **Beispiele (Deckel wirkt und wirkt nicht, `ersatz_beispiele_nschg`):** Sonderruhegeld 1.000.000 Cent, Gesamtaufwand 1.150.000 Cent:
     Ersatz höchstens 1.100.000 Cent (110.000.000 Hundertstelcent); bei Gesamtaufwand 1.050.000 Cent werden alle ersetzt. -/
-theorem ersatz_beispiele :
+theorem ersatz_beispiele_nschg :
     ersatzHundertstelCent 1150000 1000000 = 110000000 ∧ ersatzHundertstelCent 1050000 1000000 = 105000000 := by decide
 
 end AustrianLawLean.NSchG.Monat

@@ -76,7 +76,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Abgefragt am 13. 12. 2026 (`ris.py judikatur "GebAG §18"` beim OGH: ein Rechtssatz des LG St. Pölten, RSP0000012, zu den Kosten eines
+Abgefragt am 13. 12. 2026 (`ris.py judikatur "GebAG §18"` in der Justiz-Datenbank: ein Rechtssatz des LG St. Pölten, RSP0000012, zu den Kosten eines
 Stellvertreters, der nach § 42 ZPO beurteilt; `"GebAG 1975 §19"` beim VwGH, 41 Treffer, die ersten zehn gelesen, darunter die Rechtssätze zu § 18 unten):
 
 * **VwGH Ra 2019/16/0081 (8. 3. 2022, `ECLI:AT:VWGH:2022:RA2019160081.L01`):** »§ 18 GebAG 1975 räumt einem selbständig Erwerbstätigen, der durch
@@ -121,6 +121,8 @@ nicht nur den Fahrpreis; sie ist darum eine eigene Eingabe.
 
 ## Nicht modelliert
 
+* § 20 Abs 1 bis 2 (Bestimmung der Gebühr durch die Verwaltung), §§ 21 und 22 (Bekanntgabe und Beschwerde an das Bundesverwaltungsgericht) und § 23a
+  (Zeugen im Ermittlungsverfahren der Staatsanwaltschaft).
 * § 4 Abs 1 Satz 2 und Abs 2 (Rechtshilfegericht, Zustellort), § 5 (Vorschuss), § 6 (Reisekosten im Einzelnen, Heimreise in der Pause, Nebenkosten
   Ausland), § 8, §§ 10 und 11 (Flugzeug, Schlafwagen), § 12 Abs 1 Z 1 und 2, Abs 2 und 3 (Voraussetzungen des Kilometergeldes: nur Rechnung bei Vorliegen, Viertelstunden,
   Höhenunterschiede), § 13, § 16 (Begründung der Mehrauslagen im Einzelnen), Begleitpersonen (§ 2 Abs 2), Reisegebühr des öffentlich Bediensteten nach den Reisegebührenvorschriften
@@ -193,7 +195,9 @@ def betrag : Stufe → Posten → Nat
 /-- Die Stufe für eine Tätigkeit, die am Tag `t` begonnen hat (Verordnung BGBl. II Nr. 134/2007 § 2 und BGBl. II Nr. 430/2023 § 2 Abs 2: Wortlaut jeweils: Anwendung auf
     Tätigkeiten, die nach dem In-Kraft-Treten (2007) bzw. Inkrafttreten (2023) „begonnen worden sind“; Inkrafttreten 1. 7. 2007 und 1. 1. 2024). Vor dem 1. 1. 2002 (Schilling): `none`,
     nicht modelliert. Die Grenzen sind nach dem Wortlaut „begonnen worden sind“ gerechnet: Beginn am Tag des Inkrafttretens zählt als
-    Beginn an diesem Tag (Lesart, `stufe_grenzen`). -/
+    Beginn an diesem Tag (Lesart, `stufe_grenzen_gebag`). Für die Euro-Beträge des Gesetzes selbst (2002) stellt die Übergangsbestimmung (Art 96 Z 19 BGBl. I Nr. 98/2001)
+    dagegen auf Tätigkeiten ab, die nach dem 31. Dezember 2001 beendet worden sind; die Funktion nimmt auch dort den Beginn (eine 2001 begonnene und 2002 beendete Tätigkeit
+    ergibt `none`). -/
 def stufeAm (t : Tag) : Option Stufe :=
   if t < tagNr 2002 1 1 then none
   else if t < tagNr 2007 7 1 then some .gesetz2002
@@ -209,10 +213,10 @@ def aufgewertet (b p : Nat) : Nat := (b * (100 + p) + 500) / 1000 * 10
 def runde10 (c : Nat) : Nat := (c + 5) / 10 * 10
 
 /-- Die Grenzen der Rundung: 4 Cent ab, 5 Cent auf. -/
-theorem runde10_grenzen : runde10 1804 = 1800 ∧ runde10 1805 = 1810 ∧ runde10 30005 = 30010 := by decide
+theorem runde10_grenzen_gebag : runde10 1804 = 1800 ∧ runde10 1805 = 1810 ∧ runde10 30005 = 30010 := by decide
 
 /-- Die Rundung hält Ordnung und liegt nie mehr als 5 Cent vom Betrag. -/
-theorem runde10_mono (a b : Nat) (h : a ≤ b) : runde10 a ≤ runde10 b := by
+theorem runde10_mono_gebag (a b : Nat) (h : a ≤ b) : runde10 a ≤ runde10 b := by
   unfold runde10; omega
 
 /-- Ein Betrag, der schon auf volle 10 Cent lautet, bleibt. -/
@@ -234,7 +238,7 @@ theorem betrag_wachsend (p : Posten) :
   cases p <;> decide
 
 /-- Grenzen der Stufen: am letzten Tag vor dem Inkrafttreten noch die alte, am Tag des Inkrafttretens die neue Stufe; vor 2002 keine Stufe. -/
-theorem stufe_grenzen :
+theorem stufe_grenzen_gebag :
     stufeAm (tagNr 2001 12 31) = none ∧ stufeAm (tagNr 2002 1 1) = some .gesetz2002 ∧
     stufeAm (tagNr 2007 6 30) = some .gesetz2002 ∧ stufeAm (tagNr 2007 7 1) = some .ab2007 ∧
     stufeAm (tagNr 2023 12 31) = some .ab2007 ∧ stufeAm (tagNr 2024 1 1) = some .ab2024 := by
@@ -322,7 +326,7 @@ def musterZeuge : Lage :=
 
 /-- Alle Ausgänge von `anspruch`: `ja` (Muster; ohne Verschulden nicht vernommen), `nein` (Ankläger; Verweigerung ungerechtfertigt; Sachverständiger),
     `offen` (Wertung offen; mit Verschulden oder ohne Ladung nicht vernommen: § 4 Abs 1 sagt nichts). -/
-theorem anspruch_beispiele :
+theorem anspruch_beispiele_gebag :
     anspruch musterZeuge = .ja ∧
     anspruch { musterZeuge with anklaeger := true } = .nein ∧
     anspruch { musterZeuge with aussageVerweigert := true, verweigerungUngerechtfertigt := .ja } = .nein ∧
@@ -401,7 +405,7 @@ def zeit (s : Stufe) (l : ZeitLage) : Zeitentschaedigung :=
       | none => .pauschale p
 
 /-- Das Produkt aus begonnenen Stunden und Stundensatz wächst mit der Dauer (für jede Stufe). -/
-theorem pauschale_monoton (s : Stufe) (a b : Nat) (h : a ≤ b) :
+theorem pauschale_monoton_gebag (s : Stufe) (a b : Nat) (h : a ≤ b) :
     begonneneStunden a * betrag s .zeit ≤ begonneneStunden b * betrag s .zeit := by
   apply Nat.mul_le_mul_right
   unfold begonneneStunden; omega
@@ -417,7 +421,7 @@ theorem zeit_beispiel_pauschale :
 
 /-- Alle Ausgänge von `zeit`: Pauschale, konkreter Schaden (auch genau in Höhe der Pauschale), offen unter der Pauschale, die Pauschale bei nicht
     bescheinigtem Betrag und beide Gründe, nichts zu erhalten. Zwei Stunden ab 2024 sind 41,20 Euro. -/
-theorem zeit_beispiele :
+theorem zeit_beispiele_gebag :
     zeit .ab2024 ⟨120, true, false, some 9000, .konkret⟩ = .konkret 9000 ∧
     zeit .ab2024 ⟨120, true, false, some 4120, .konkret⟩ = .konkret 4120 ∧
     zeit .ab2024 ⟨120, true, false, some 4110, .konkret⟩ = .offen 4110 4120 ∧
@@ -515,8 +519,8 @@ theorem nachtigung_zwischen (s : Stufe) (k : Option Nat) :
   | none => simp only [nachtBetrag]; omega
   | some k =>
     simp only [nachtBetrag]
-    have a := runde10_mono (betrag s .nacht) (max (betrag s .nacht) (min k (3 * betrag s .nacht))) (by omega)
-    have b := runde10_mono (max (betrag s .nacht) (min k (3 * betrag s .nacht))) (3 * betrag s .nacht) (by omega)
+    have a := runde10_mono_gebag (betrag s .nacht) (max (betrag s .nacht) (min k (3 * betrag s .nacht))) (by omega)
+    have b := runde10_mono_gebag (max (betrag s .nacht) (min k (3 * betrag s .nacht))) (3 * betrag s .nacht) (by omega)
     omega
 
 /-- **Grenzen der Nächtigung (Stufe 2024, Pauschbetrag 18 Euro):** bescheinigt 17,99: 18; 18,01: 18,00 und 18,05: 18,10 (§ 20 Abs 3); 54,00 und 54,01: 54,00
@@ -592,7 +596,7 @@ def fahrpreis (voll ermaessigt : Nat) (freieFahrt ermaessigungsAnspruch : Bool) 
   if freieFahrt then 0 else if ermaessigungsAnspruch then ermaessigt else voll
 
 /-- Beispiele zu § 7 Abs 3: freie Fahrt gibt nichts (auch mit Ermäßigungsanspruch), ermäßigte Fahrt den ermäßigten, sonst den vollen Fahrpreis. -/
-theorem fahrpreis_beispiele :
+theorem fahrpreis_beispiele_gebag :
     fahrpreis 1200 600 true false = 0 ∧ fahrpreis 1200 600 true true = 0 ∧
     fahrpreis 1200 600 false true = 600 ∧ fahrpreis 1200 600 false false = 1200 := by decide
 

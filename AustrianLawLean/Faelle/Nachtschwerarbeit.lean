@@ -13,7 +13,7 @@ an. Sie ist pflichtversichert in der Pensionsversicherung; ihr Dienstgeber hat k
 Monate. In den Monaten Jänner bis April hat sie an 9, 4, 8 und 5 Nachtschwerarbeitstagen im jeweiligen Kalendermonat
 gearbeitet (Jänner 9, Februar 4, März 8, April 5, in dieser zeitlichen Folge). Ihr Entgelt als allgemeine Beitragsgrundlage
 beträgt im April 3.200 Euro. Mit 52 Jahren und 200 Beitragsmonaten mit Nachtschwerarbeits-Beitrag in den letzten 360
-Kalendermonaten fragt sie nach dem Sonderruhegeld. Sie hat ihre Beschäftigung beendet und übt am Stichtag weder eine
+Kalendermonaten fragt sie im Jahr 2026 nach dem Sonderruhegeld. Sie hat ihre Beschäftigung beendet und übt am Stichtag weder eine
 selbständige noch eine unselbständige Erwerbstätigkeit aus.
 
 Ist ihre Schicht Nachtschwerarbeit, welche Monate sind Nachtschwerarbeitsmonate, wie hoch ist der Beitrag, und hat sie
@@ -90,7 +90,7 @@ theorem fall_monate :
 /-- **Satz (Beitrag im April):** Aus den Tagen folgt, dass der April ein Nachtschwerarbeitsmonat ist; 3,8 vH von 3.200 Euro
     sind 121,60 Euro (12.160 Cent, 12.160.000 Tausendstelcent), ohne Sonderzahlung. -/
 theorem fall_beitrag :
-    beitragMonat (nachtschwerarbeitsmonat true false false ⟨5, 8, 4, 9, 0, 0⟩) satzVerordnung2020 320000 0 = some 12160000 ∧
+    beitragImZeitraum 2026 (nachtschwerarbeitsmonat true false false ⟨5, 8, 4, 9, 0, 0⟩) 320000 0 = some 12160000 ∧
     beitragTausendstelCent satzVerordnung2020 320000 0 / 1000 = 12160 := by
   decide
 

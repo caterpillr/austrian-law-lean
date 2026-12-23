@@ -10,6 +10,11 @@ Fassung: RIS, geltende Fassungen am 13. Dezember 2026 (Volksanwaltschaftsgesetz 
 Gesetzesnummer 10000732). Quelle aller Zitate: Rechtsinformationssystem des
 Bundes (RIS), CC BY 4.0. Das Verzeichnis heißt `VolksAG`, weil `VAG` das Versicherungsaufsichtsgesetz belegt.
 
+**Geltungsbeginn** (`regime`): Die Kommissionen und der Menschenrechtsbeirat (§§ 12 bis 16) und der Katalog der Angelegenheiten in § 1 Abs 2 (Z 6: Bestellung
+und Abberufung von Kommissionsmitgliedern) bestehen seit 1. 7. 2012 (`NOR40135045`; davor `NOR12016260` ohne Z 6); die Möglichkeit, für Angelegenheiten
+Einstimmigkeit vorzusehen, steht erst seit 12. 6. 2026 in § 1 Abs 2 (`NOR40278023`, BGBl. I Nr. 41/2026; die Fassung davor nennt nur den Vorbehalt weiterer
+Angelegenheiten). Vor dem 1. 7. 2012 gibt das Modell keine Antwort. § 6 (acht Wochen) gilt seit 1982 unverändert (`NOR12010195`).
+
 Die Regeln des B-VG zu den Mitgliedern (Art 148g: Zahl, Funktionsperiode, Wiederwahl, Vorschlagsrecht, Vorsitz, Eignung) stehen in
 `BVG.VolksanwaltschaftOrganisation`, die Empfehlungen und die Reaktionspflicht (Art 148c) in `BVG.Volksanwaltschaft`. Dieses Modul ergänzt
 das Volksanwaltschaftsgesetz.
@@ -46,7 +51,7 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "VolksanwaltschaftsG §1"` beim VwG
 ## Befunde
 
 * Bei drei Mitgliedern und Anwesenheit aller gibt es nie Stimmengleichheit; zwei Stimmen genügen
-  (`drei_mitglieder_zwei_genuegen`, `kein_patt_bei_drei`). Verlangt die Geschäftsordnung Einstimmigkeit (§ 1 Abs 2 letzter Satz), ist
+  (`drei_mitglieder_zwei_genuegen`, `kein_patt_bei_drei`). Verlangt die Geschäftsordnung Einstimmigkeit (§ 1 Abs 2 letzter Satz, seit 12. 6. 2026), ist
   das strenger (`einstimmig_strenger`).
 * Die Frist von acht Wochen (§ 6 VAG) ist bis zum 56. Tag nach Zugang gewahrt; ob § 33 Abs 2 AVG sie an freien Tagen verlängert, ist offen
   (`empfehlungsfrist_beispiel`).
@@ -100,14 +105,36 @@ inductive Ausgang where
 /-- Zahl der Mitglieder der Volksanwaltschaft (Art 148g Abs 1 Satz 2 B-VG). -/
 def mitgliederzahl : Nat := BVG.VolksanwaltschaftOrganisation.sollMitglieder
 
-/-- § 1 Abs 1 VAG: Beschluss der Volksanwaltschaft. Es müssen alle `mitgliederzahl` Mitglieder (oder ihre zulässigen Vertreter)
+/-- Die Regeln des Volksanwaltschaftsgesetzes, die an einem Tag gelten. -/
+structure Regime where
+  /-- § 1 Abs 2 letzter Satz in der Fassung seit 12. 6. 2026: Die Geschäftsordnung kann Einstimmigkeit vorsehen. -/
+  einstimmigkeitMoeglich : Bool
+  deriving DecidableEq, Repr
+
+/-- **Welche Regeln gelten am Tag `t`?** `none` vor dem 1. 7. 2012 (keine Antwort des Modells), danach ohne und ab 12. 6. 2026 mit der Möglichkeit der Einstimmigkeit. -/
+def regime (t : Tag) : Option Regime :=
+  if t < tagNr 2012 7 1 then none
+  else some ⟨decide (tagNr 2026 6 12 ≤ t)⟩
+
+/-- Grenztage beidseitig. -/
+theorem volksag_regime_grenzen :
+    regime (tagNr 2012 6 30) = none ∧ regime (tagNr 2012 7 1) = some ⟨false⟩ ∧
+    regime (tagNr 2026 6 11) = some ⟨false⟩ ∧ regime (tagNr 2026 6 12) = some ⟨true⟩ := by
+  decide
+
+/-- § 1 Abs 1 VAG: Beschluss der Volksanwaltschaft am Tag `t`. Es müssen alle `mitgliederzahl` Mitglieder (oder ihre zulässigen Vertreter)
     stimmen, sonst `nichtBeschlussfaehig`. Ohne Einstimmigkeitsvorgabe entscheidet die Stimmenmehrheit (Satz 3: mehr Ja als Nein);
-    verlangt die Geschäftsordnung für die Angelegenheit Einstimmigkeit (§ 1 Abs 2 letzter Satz), ist der Beschluss angenommen nur,
-    wenn keine Nein-Stimme vorliegt (Lesart: Einstimmigkeit heißt, dass alle mit Ja stimmen; eine Stimmenthaltung gibt es nicht). -/
-def beschluss (stimmen : List Stimme) (einstimmig : Bool) : Ausgang :=
-  if stimmen.length ≠ mitgliederzahl then .nichtBeschlussfaehig
-  else if einstimmig then (if stimmen.count .nein = 0 then .angenommen else .abgelehnt)
-  else if stimmen.count .nein < stimmen.count .ja then .angenommen else .abgelehnt
+    verlangt die Geschäftsordnung für die Angelegenheit Einstimmigkeit (§ 1 Abs 2 letzter Satz, seit 12. 6. 2026), ist der Beschluss angenommen nur,
+    wenn keine Nein-Stimme vorliegt (Lesart: Einstimmigkeit heißt, dass alle mit Ja stimmen; eine Stimmenthaltung gibt es nicht). `none` vor dem
+    1. 7. 2012 und bei einer Einstimmigkeitsvorgabe vor dem 12. 6. 2026 (das Gesetz sah sie nicht vor; was sie bewirkte, sagt das Modell nicht). -/
+def beschluss (t : Tag) (stimmen : List Stimme) (einstimmig : Bool) : Option Ausgang :=
+  match regime t with
+  | none => none
+  | some r =>
+    if einstimmig && !r.einstimmigkeitMoeglich then none
+    else some (if stimmen.length ≠ mitgliederzahl then .nichtBeschlussfaehig
+      else if einstimmig then (if stimmen.count .nein = 0 then .angenommen else .abgelehnt)
+      else if stimmen.count .nein < stimmen.count .ja then .angenommen else .abgelehnt)
 
 /-- Jede Stimme ist Ja oder Nein: Die Zahlen ergeben die Zahl der Stimmen (Hilfssatz, weil es keine Stimmenthaltung gibt). -/
 theorem ja_plus_nein (s : List Stimme) : s.count .ja + s.count .nein = s.length := by
@@ -115,16 +142,17 @@ theorem ja_plus_nein (s : List Stimme) : s.count .ja + s.count .nein = s.length 
   | nil => rfl
   | cons a t ih => cases a <;> simp <;> omega
 
-/-- Bei Anwesenheit aller drei Mitglieder rechnet `beschluss` wie die beiden Zweige (Hilfssatz zum Auflösen der Bedingungen). -/
+/-- Bei Anwesenheit aller drei Mitglieder rechnet `beschluss` ab dem 12. 6. 2026 wie die beiden Zweige (Hilfssatz zum Auflösen der Bedingungen). -/
 theorem beschluss_voll (s : List Stimme) (h : s.length = 3) (e : Bool) :
-    beschluss s e = if e = true then (if s.count .nein = 0 then .angenommen else .abgelehnt)
-      else (if s.count .nein < s.count .ja then .angenommen else .abgelehnt) := by
-  simp [beschluss, mitgliederzahl, BVG.VolksanwaltschaftOrganisation.sollMitglieder, h]
+    beschluss (tagNr 2026 12 1) s e = some (if e = true then (if s.count .nein = 0 then .angenommen else .abgelehnt)
+      else (if s.count .nein < s.count .ja then .angenommen else .abgelehnt)) := by
+  have hr : regime (tagNr 2026 12 1) = some ⟨true⟩ := by decide
+  simp [beschluss, hr, mitgliederzahl, BVG.VolksanwaltschaftOrganisation.sollMitglieder, h]
 
 /-- § 1 Abs 1 VAG bei drei Mitgliedern: Bei Anwesenheit aller ist ein Beschluss ohne Einstimmigkeitsvorgabe angenommen genau dann,
-    wenn mindestens zwei Ja-Stimmen vorliegen. Gilt für alle Stimmenlisten der Länge drei. -/
+    wenn mindestens zwei Ja-Stimmen vorliegen. Gilt für alle Stimmenlisten der Länge drei (Stand 1. 12. 2026). -/
 theorem drei_mitglieder_zwei_genuegen (s : List Stimme) (h : s.length = 3) :
-    beschluss s false = .angenommen ↔ 2 ≤ s.count .ja := by
+    beschluss (tagNr 2026 12 1) s false = some .angenommen ↔ 2 ≤ s.count .ja := by
   have := ja_plus_nein s
   rw [beschluss_voll s h]
   by_cases hc : s.count .nein < s.count .ja <;> simp [hc] <;> omega
@@ -137,7 +165,7 @@ theorem kein_patt_bei_drei (s : List Stimme) (h : s.length = 3) : s.count .ja �
 /-- § 1 Abs 2 letzter Satz VAG: Was einstimmig angenommen ist, ist auch mit einfacher Mehrheit angenommen (bei Anwesenheit aller);
     die Einstimmigkeitsvorgabe ist nie milder. -/
 theorem einstimmig_strenger (s : List Stimme) (h : s.length = 3)
-    (h1 : beschluss s true = .angenommen) : beschluss s false = .angenommen := by
+    (h1 : beschluss (tagNr 2026 12 1) s true = some .angenommen) : beschluss (tagNr 2026 12 1) s false = some .angenommen := by
   have := ja_plus_nein s
   rw [beschluss_voll s h] at h1 ⊢
   by_cases hn : s.count .nein = 0
@@ -146,13 +174,17 @@ theorem einstimmig_strenger (s : List Stimme) (h : s.length = 3)
   · simp [hn] at h1
 
 /-- Beispiele: zwei Ja und ein Nein genügen; ein Ja und zwei Nein nicht; eine fehlende Stimme ergibt keinen Beschluss; bei
-    Einstimmigkeitsvorgabe genügen zwei Ja nicht. -/
-theorem beschluss_beispiele :
-    beschluss [.ja, .ja, .nein] false = .angenommen ∧
-    beschluss [.ja, .nein, .nein] false = .abgelehnt ∧
-    beschluss [.ja, .ja] false = .nichtBeschlussfaehig ∧
-    beschluss [.ja, .ja, .nein] true = .abgelehnt ∧
-    beschluss [.ja, .ja, .ja] true = .angenommen := by
+    Einstimmigkeitsvorgabe genügen zwei Ja nicht; vor dem 12. 6. 2026 gibt es zur Einstimmigkeit, vor dem 1. 7. 2012 zu keiner Frage eine Antwort. -/
+theorem beschluss_beispiele_volksag :
+    beschluss (tagNr 2026 12 1) [.ja, .ja, .nein] false = some .angenommen ∧
+    beschluss (tagNr 2026 12 1) [.ja, .nein, .nein] false = some .abgelehnt ∧
+    beschluss (tagNr 2026 12 1) [.ja, .ja] false = some .nichtBeschlussfaehig ∧
+    beschluss (tagNr 2026 12 1) [.ja, .ja, .nein] true = some .abgelehnt ∧
+    beschluss (tagNr 2026 12 1) [.ja, .ja, .ja] true = some .angenommen ∧
+    beschluss (tagNr 2026 6 12) [.ja, .ja, .ja] true = some .angenommen ∧
+    beschluss (tagNr 2026 6 11) [.ja, .ja, .ja] true = none ∧
+    beschluss (tagNr 2026 6 11) [.ja, .ja, .nein] false = some .angenommen ∧
+    beschluss (tagNr 2012 6 30) [.ja, .ja, .nein] false = none := by
   decide
 
 /-! ## Empfehlungsfrist (§ 6 VAG) -/

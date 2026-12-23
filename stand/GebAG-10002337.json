@@ -174,6 +174,19 @@
       "hash": "sha256:792ac870ee4310951bfe86adc66c96539e65a74e57f3d21f2b3e6afedf6961b6",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22"
+    },
+    {
+      "kurz": "GebAG",
+      "gesetzesnummer": "10002337",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR12030153",
+      "hash": "sha256:17431319c20115eb9b173e1ba1a914e97a1ed06240650e017b504ea1215de515",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/GebAG/Frist.lean"
+      ]
     }
   ],
   "judikatur": [

@@ -16,7 +16,7 @@ bescheinigt, und die Reise zwingt sie, auswärts zu essen (§ 13 Z 1, Annahme de
 
 Varianten: (B) A bescheinigt, dass ihr durch den Ausfall ein Einkommen von 300 Euro entgangen ist, und wählt diesen Betrag. (C) A bescheinigt nur 150 Euro Einkommensentgang;
 sie wählt die Pauschale. (D) A weigert sich, auszusagen; ob das ungerechtfertigt ist, ist noch nicht entschieden. (E) A ist Privatanklägerin im Strafverfahren. (F) A stellt ihren Antrag
-erst am Dienstag, 29. Dezember 2026.
+erst am Dienstag, 29. Dezember 2026, bei Gericht (persönlich).
 
 ## Was der Fall zeigt
 
@@ -27,11 +27,11 @@ erst am Dienstag, 29. Dezember 2026.
   Schadens voraus. Bescheinigt sie nur 150 Euro (`variante_niedriger`), lässt das Modell offen, ob sie den niedrigeren Betrag verlangen kann; verlangt sie die Pauschale, gebühren 288,40 Euro.
 * **Offene Verweigerung (`variante_verweigerung`):** Ob die Verweigerung „ungerechtfertigt“ ist (§ 2 Abs 3 Z 1), ist eine Wertung; solange sie offen ist, bleibt der Anspruch offen. Ist A Privatanklägerin im Strafverfahren, hat sie ohnehin keinen Anspruch (§ 2 Abs 3 Z 2),
   auch wenn die Wertung offen bleibt (`variante_privatklaegerin`).
-* **Zu spät (`variante_zu_spaet`):** Am 29. Dezember 2026 ist der Antrag nach dem Modell versäumt: Der Anspruch geht „bei sonstigem Verlust“ unter, eine Wiedereinsetzung ist nach VwGH Ro 2024/16/0023 ausgeschlossen.
+* **Zu spät (`variante_zu_spaet`):** Überreicht A den Antrag erst am 29. Dezember 2026, ist er nach dem Modell versäumt (hätte sie ihn spätestens am 28. Dezember zur Post gegeben, wäre er nach § 67 rechtzeitig): Der Anspruch geht „bei sonstigem Verlust“ unter, eine Wiedereinsetzung ist nach VwGH Ro 2024/16/0023 ausgeschlossen.
 
 ## Verwendete Normen
 
-RIS, 13. Dezember 2026, CC BY 4.0. Wortlaut, Dokumentnummern und Rechtsprechung stehen in den Modulen `GebAG/Zeuge.lean` (§§ 2 bis 4, 14, 17, 18 GebAG) und `GebAG/Frist.lean` (§ 19 GebAG).
+RIS, 13. Dezember 2026, CC BY 4.0. Wortlaut, Dokumentnummern und Rechtsprechung stehen in den Modulen `GebAG/Zeuge.lean` (§§ 2 bis 4, 14, 17, 18 GebAG) und `GebAG/Frist.lean` (§§ 19, 67 GebAG).
 
 ## Nicht modelliert
 
@@ -65,7 +65,7 @@ theorem haupt :
     anspruch lageA = .ja ∧
     zeit .ab2024 ⟨minuten, true, false, none, .pauschale⟩ = .pauschale 28840 ∧
     verpflegung .ab2024 (6 * 60 + 30) (20 * 60) = 3040 ∧
-    rechtzeitig kal tagVernehmung false (tagNr 2026 12 28) = .ja := by
+    rechtzeitig kal tagVernehmung false (.ueberreicht (tagNr 2026 12 28)) = some .ja := by
   decide
 
 /-- Variante B: bescheinigter Einkommensentgang von 300 Euro. -/
@@ -90,9 +90,10 @@ theorem variante_privatklaegerin :
     anspruch { lageA with anklaeger := true, aussageVerweigert := true } = .nein := by
   decide
 
-/-- Variante F: Antrag am 29. 12. 2026: versäumt. -/
+/-- Variante F: persönlich überreicht am 29. 12. 2026: versäumt; am 28. 12. zur Post gegeben: rechtzeitig (§ 67). -/
 theorem variante_zu_spaet :
-    rechtzeitig kal tagVernehmung false (tagNr 2026 12 29) = .nein := by
+    rechtzeitig kal tagVernehmung false (.ueberreicht (tagNr 2026 12 29)) = some .nein ∧
+    rechtzeitig kal tagVernehmung false (.post (tagNr 2026 12 28) (tagNr 2026 12 30)) = some .ja := by
   decide
 
 end AustrianLawLean.Faelle.Zeugenladung

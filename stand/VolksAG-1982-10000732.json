@@ -16,7 +16,11 @@
       ],
       "hash": "sha256:38510cdf4d26a0976e026d7e427819f9bfe77da389bdb1462a2088f2984f7cb6",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-22"
+      "hash_stand": "2026-12-22",
+      "historisch": [
+        "NOR40135045",
+        "NOR12016260"
+      ]
     },
     {
       "kurz": "VolksAG 1982",

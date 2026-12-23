@@ -13,13 +13,13 @@ namespace AustrianLawLean.Fragen.Volksanwaltschaft
 
 /-! ## Das Kollegium -/
 
-open VolksAG.Kollegium in
-/-- **Frage:** Zwei der drei Volksanwälte stimmen für einen Beschluss, einer ist dagegen. Gilt er?
+open VolksAG.Kollegium AustrianLawLean.AVG.Fristen in
+/-- **Frage:** Am 1. Dezember 2026 stimmen zwei der drei Volksanwälte für einen Beschluss, einer ist dagegen. Gilt er?
     **Antwort:** Ja, wenn alle drei an der Beschlussfassung teilnehmen und keine Einstimmigkeitsvorgabe der Geschäftsordnung gilt
     (§ 1 Abs 1 VAG: Anwesenheit aller, Stimmenmehrheit, keine Stimmenthaltung). Fehlt eine Stimme, kommt kein Beschluss zustande. -/
 theorem frage_zwei_zu_eins :
-    beschluss [.ja, .ja, .nein] false = .angenommen ∧
-    beschluss [.ja, .ja] false = .nichtBeschlussfaehig := by
+    beschluss (tagNr 2026 12 1) [.ja, .ja, .nein] false = some .angenommen ∧
+    beschluss (tagNr 2026 12 1) [.ja, .ja] false = some .nichtBeschlussfaehig := by
   decide
 
 open VolksAG.Kollegium AustrianLawLean.AVG.Fristen AustrianLawLean.Grundlagen.Fristende in
@@ -32,12 +32,12 @@ theorem frage_empfehlung :
     empfehlungRechtzeitig kalender2026 (tagNr 2026 10 13) (tagNr 2026 12 9) (tagNr 2026 12 9) = .offen := by
   decide
 
-open VolksAG.Kommissionen in
-/-- **Frage:** Der Menschenrechtsbeirat tagt mit dem Vorsitzenden und sechs weiteren Mitgliedern. Kann er Beschlüsse fassen?
+open VolksAG.Kommissionen AustrianLawLean.AVG.Fristen in
+/-- **Frage:** Am 1. Dezember 2026 tagt der Menschenrechtsbeirat mit dem Vorsitzenden und sechs weiteren Mitgliedern. Kann er Beschlüsse fassen?
     **Antwort:** Nein, es braucht neben dem Vorsitz oder dem Stellvertreter mindestens sieben weitere Mitglieder oder Ersatzmitglieder
     (§ 16 Abs 1 VAG); mit sieben weiteren ist er beschlussfähig. -/
 theorem frage_beirat :
-    beirat_beschlussfaehig true 6 = false ∧ beirat_beschlussfaehig true 7 = true := by
+    beirat_beschlussfaehig (tagNr 2026 12 1) true 6 = some false ∧ beirat_beschlussfaehig (tagNr 2026 12 1) true 7 = some true := by
   decide
 
 end AustrianLawLean.Fragen.Volksanwaltschaft

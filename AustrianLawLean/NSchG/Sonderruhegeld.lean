@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.NSchG.Monat
 
 /-!
 # Nachtschwerarbeitsgesetz: Anspruch auf Sonderruhegeld und Feststellung (Art. X, XII NSchG)
@@ -41,10 +42,10 @@ Abgefragt (RIS, Justiz, 13. 12. 2026): `NSchG ArtX` (ein Rechtssatz); Vwgh: kein
 
 ## Befunde
 
-* **Jede Zahl auf beiden Seiten (`anspruch_grenzen`):** Männer mit 57, Frauen mit 52 Jahren haben den Altersanspruch, mit 56
+* **Jede Zahl auf beiden Seiten (`anspruch_grenzen_nschg`):** Männer mit 57, Frauen mit 52 Jahren haben den Altersanspruch, mit 56
   bzw. 51 nicht; 180 Beitragsmonate in den letzten 360 Kalendermonaten genügen, 179 bei insgesamt 200 nicht; insgesamt 240 Beitragsmonate genügen,
   239 nicht; ein Erwerbseinkommen genau in Höhe der Grenze schadet nicht, ein Cent mehr schon.
-* **Mehr Alter, mehr Beitragsmonate, weniger Einkommen: der Anspruch nach Abs 1 bleibt (`anspruch_monoton`):** Für jede Lage gilt:
+* **Mehr Alter, mehr Beitragsmonate, weniger Einkommen: der Anspruch nach Abs 1 bleibt (`anspruch_monoton_nschg`):** Für jede Lage gilt:
   Hat jemand im Modell Anspruch nach Abs 1 (ohne Abs 4), so hat auch jeder mit gleichem Geschlecht, gleicher Einkommensgrenze und
   gleicher Erwerbstätigkeit Anspruch, der älter ist, mindestens so viele Beitragsmonate hat und höchstens so viel verdient.
 * **Frauen nie schlechter (`frau_nie_schlechter`):** Hat ein Mann nach Abs 1 Anspruch, hat bei gleichen Daten eine Frau ihn
@@ -71,16 +72,25 @@ Abgefragt (RIS, Justiz, 13. 12. 2026): `NSchG ArtX` (ein Rechtssatz); Vwgh: kein
 * **Erwerbstätigkeit:** Die Grenze des nach § 5 Abs. 2 lit. c ASVG jeweils in Betracht kommenden Monatseinkommens ist ein Parameter
   (`grenzeCent`; Wert nicht gelesen); die Sonderregel für land(forst)wirtschaftliche Betriebe (§ 292 Abs. 5 und 7 ASVG) ist
   nicht modelliert.
+* **Vor 1993** (`Monat.regime`): frühere Fassungen des Art. X sind nicht modelliert.
 * **Abs 4 Z 1 bis 6 (Gleichstellung mit der vorzeitigen Alterspension und Übergang zur Alterspension mit 60/55 und 65/60
-  Jahren; Abs 2 ist aufgehoben).** Ob die Anhebung der Frauen-Altersgrenzen (Bundesverfassungsgesetz über unterschiedliche Altersgrenzen) die
-  52 Jahre betrifft, ist nicht geprüft; das Modell folgt dem Wortlaut des Art. X Abs. 1.
+  Jahren; Abs 2 ist aufgehoben).**
 
+## Altersgrenze der Frau
+
+Das Bundesverfassungsgesetz über unterschiedliche Altersgrenzen (BGBl. Nr. 832/1992, Gesetzesnummer 10008799): § 1 (`NOR12106192`) „Gesetzliche Regelungen,
+die unterschiedliche Altersgrenzen von männlichen und weiblichen Versicherten der gesetzlichen Sozialversicherung vorsehen, sind zulässig.“; § 2 (`NOR12106193`)
+und § 3 (`NOR12106194`) erhöhen die Altersgrenze der Frau nur für die vorzeitige Alterspension (2019 bis 2028) und die Alterspension (2024 bis 2033). Das Sonderruhegeld
+nennen sie nicht (Lesart: die 52 Jahre bleiben). § 4 (`NOR12106195`) lässt die §§ 1 und 3 mit Ende 2033 außer Kraft treten: Ab 2034 ist offen, ob die niedrigere
+Grenze der Frau noch zulässig ist (`anspruchGeprueft` gibt dann `offen`, wenn es auf sie ankommt).
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art. X, XII NSchG | `Sonderruhegeld.anspruch_monoton`, `Sonderruhegeld.anspruch_grenzen`
+-- Modultabelle: Art. X, XII NSchG, BVG BGBl. Nr. 832/1992 | `Sonderruhegeld.anspruch_monoton_nschg`, `Sonderruhegeld.anspruch_grenzen_nschg`, `anspruchGeprueft_grenzen`
 
 namespace AustrianLawLean.NSchG.Sonderruhegeld
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Das Geschlecht, auf das Art. X Abs. 1 abstellt („der Versicherte“, „die Versicherte“). -/
 inductive Geschlecht where
@@ -148,9 +158,9 @@ theorem anspruch_gdw_keine_maengel (l : Lage) : anspruch l = true ↔ maengel l 
   unfold anspruch maengel
   cases alterErreicht l <;> cases wartezeitErfuellt l <;> cases erwerbsfrei l <;> simp
 
-/-- **Satz (Anspruch als Aussage, `anspruch_iff`):** `anspruch` ist genau dann wahr, wenn das Alter erreicht ist, eine der zwei
+/-- **Satz (Anspruch als Aussage, `anspruch_iff_nschg`):** `anspruch` ist genau dann wahr, wenn das Alter erreicht ist, eine der zwei
     Wartezeiten gilt und keine Erwerbstätigkeit über der Grenze ausgeübt wird (ausgewiesen: entfaltet die Definition). -/
-theorem anspruch_iff (l : Lage) :
+theorem anspruch_iff_nschg (l : Lage) :
     anspruch l = true ↔ (mindestalter l.geschlecht ≤ l.alterJahre ∧
       (360 ≤ 2 * l.beitragsmonate360 ∨ 240 ≤ l.beitragsmonateGesamt) ∧
       (l.erwerbstaetig = false ∨ l.einkommenCent ≤ l.grenzeCent)) := by
@@ -161,8 +171,14 @@ theorem anspruch_iff (l : Lage) :
     enthalten sind. -/
 def Lage.moeglich (l : Lage) : Bool := l.beitragsmonate360 ≤ 360 && l.beitragsmonate360 ≤ l.beitragsmonateGesamt
 
-/-- `anspruch` mit Prüfung der Eingaben: `none` bei einer unmöglichen Lage. -/
-def anspruchGeprueft (l : Lage) : Option Bool := if l.moeglich then some (anspruch l) else none
+/-- **Antwort für das Stichtagsjahr `jahr`:** `none` bei einer unmöglichen Lage und vor 1993 (`Monat.regime`). Kommt es für eine Frau nach Ende der Deckung
+    durch das BVG (ab 2034) allein auf die niedrigere Altersgrenze an (52 bis 56 Jahre, sonst alles erfüllt), `offen`. -/
+def anspruchGeprueft (jahr : Nat) (l : Lage) : Option Wertung :=
+  (Monat.regime jahr).bind fun r =>
+    if l.moeglich then
+      if anspruch l && !r.altersgrenzenGedeckt && l.geschlecht == .frau && l.alterJahre < mindestalter .mann then some .offen
+      else some (Wertung.ofBool (anspruch l))
+    else none
 
 /-- Eine Beispiellage: Mann, 57 Jahre, 180 Beitragsmonate in den letzten 360 Kalendermonaten, 200 insgesamt, nicht
     erwerbstätig, Grenze 551,10 Euro (Beispielwert, nicht aus dem RIS gelesen). -/
@@ -170,11 +186,11 @@ def beispielMann : Lage :=
   { geschlecht := .mann, alterJahre := 57, beitragsmonate360 := 180, beitragsmonateGesamt := 200,
     erwerbstaetig := false, einkommenCent := 0, grenzeCent := 55110 }
 
-/-- **Beispiele (Grenzen auf beiden Seiten, `anspruch_grenzen`):** Der Beispielmann hat Anspruch; mit 56 Jahren nicht; mit 179 statt
+/-- **Beispiele (Grenzen auf beiden Seiten, `anspruch_grenzen_nschg`):** Der Beispielmann hat Anspruch; mit 56 Jahren nicht; mit 179 statt
     180 Beitragsmonaten in den 360 nicht (insgesamt 200); mit 239 statt 240 Beitragsmonaten insgesamt und 100 in den 360 nicht, mit
     240 ja; die Frau mit 52 Jahren ja, mit 51 nicht; ein Einkommen genau in Höhe der Grenze schadet nicht, ein Cent mehr schon,
     wenn erwerbstätig. -/
-theorem anspruch_grenzen :
+theorem anspruch_grenzen_nschg :
     anspruch beispielMann = true ∧
     anspruch { beispielMann with alterJahre := 56 } = false ∧
     anspruch { beispielMann with beitragsmonate360 := 179 } = false ∧
@@ -185,13 +201,20 @@ theorem anspruch_grenzen :
     anspruch { beispielMann with erwerbstaetig := true, einkommenCent := 55110 } = true ∧
     anspruch { beispielMann with erwerbstaetig := true, einkommenCent := 55111 } = false := by decide
 
-/-- **Beispiele (unmögliche Eingaben, `anspruchGeprueft_grenzen`):** 361 Monate in 360 Kalendermonaten oder weniger Monate
-    insgesamt als in den 360 liefern kein Ergebnis; 360 in 360 schon. -/
+/-- **Beispiele (unmögliche Eingaben, Jahre und die Frau nach 2033, `anspruchGeprueft_grenzen`):** 361 Monate in 360 Kalendermonaten oder weniger Monate
+    insgesamt als in den 360 liefern kein Ergebnis, 1992 auch nicht; 360 in 360 schon. 2033 ist die 52-jährige Frau anspruchsberechtigt, 2034 offen; mit 57 bleibt
+    sie es, mit 51 bleibt es beim Nein. -/
 theorem anspruchGeprueft_grenzen :
-    anspruchGeprueft { beispielMann with beitragsmonate360 := 361, beitragsmonateGesamt := 361 } = none ∧
-    anspruchGeprueft { beispielMann with beitragsmonate360 := 201, beitragsmonateGesamt := 200 } = none ∧
-    anspruchGeprueft { beispielMann with beitragsmonate360 := 360, beitragsmonateGesamt := 360 } = some true ∧
-    anspruchGeprueft { beispielMann with alterJahre := 56 } = some false := by decide
+    anspruchGeprueft 2026 { beispielMann with beitragsmonate360 := 361, beitragsmonateGesamt := 361 } = none ∧
+    anspruchGeprueft 2026 { beispielMann with beitragsmonate360 := 201, beitragsmonateGesamt := 200 } = none ∧
+    anspruchGeprueft 2026 { beispielMann with beitragsmonate360 := 360, beitragsmonateGesamt := 360 } = some .ja ∧
+    anspruchGeprueft 2026 { beispielMann with alterJahre := 56 } = some .nein ∧
+    anspruchGeprueft 1992 beispielMann = none ∧
+    anspruchGeprueft 2033 { beispielMann with geschlecht := .frau, alterJahre := 52 } = some .ja ∧
+    anspruchGeprueft 2034 { beispielMann with geschlecht := .frau, alterJahre := 52 } = some .offen ∧
+    anspruchGeprueft 2034 { beispielMann with geschlecht := .frau, alterJahre := 57 } = some .ja ∧
+    anspruchGeprueft 2034 { beispielMann with geschlecht := .frau, alterJahre := 51 } = some .nein ∧
+    anspruchGeprueft 2034 beispielMann = some .ja := by decide
 
 /-- **Beispiel (zwei Wege zur Wartezeit, `wartezeit_zwei_wege`):** 100 Beitragsmonate in den 360, aber 240 insgesamt:
     erfüllt über den zweiten Weg; 180 in den 360 und nur 180 insgesamt: erfüllt über den ersten; 179 und 239 nicht. -/
@@ -216,21 +239,21 @@ theorem maengel_alle_drei :
               erwerbstaetig := true, einkommenCent := 100000, grenzeCent := 55110 } =
       [Mangel.alter, Mangel.wartezeit, Mangel.erwerbstaetigkeit] := by decide
 
-/-- **Satz (Monotonie, `anspruch_monoton`):** Für jede Lage gilt: Hat jemand Anspruch, so hat auch eine Lage mit gleichem
+/-- **Satz (Monotonie, `anspruch_monoton_nschg`):** Für jede Lage gilt: Hat jemand Anspruch, so hat auch eine Lage mit gleichem
     Geschlecht, gleicher Grenze und gleicher Erwerbstätigkeit Anspruch, wenn sie älter ist, mindestens so viele
     Beitragsmonate (in den 360 und insgesamt) hat und höchstens so viel verdient. -/
-theorem anspruch_monoton {l l' : Lage} (hg : l'.geschlecht = l.geschlecht) (hgr : l'.grenzeCent = l.grenzeCent)
+theorem anspruch_monoton_nschg {l l' : Lage} (hg : l'.geschlecht = l.geschlecht) (hgr : l'.grenzeCent = l.grenzeCent)
     (he : l'.erwerbstaetig = l.erwerbstaetig) (ha : l.alterJahre ≤ l'.alterJahre)
     (hb : l.beitragsmonate360 ≤ l'.beitragsmonate360) (hb' : l.beitragsmonateGesamt ≤ l'.beitragsmonateGesamt)
     (hk : l'.einkommenCent ≤ l.einkommenCent) : anspruch l = true → anspruch l' = true := by
-  rw [anspruch_iff, anspruch_iff, hg, hgr, he]
+  rw [anspruch_iff_nschg, anspruch_iff_nschg, hg, hgr, he]
   cases l.erwerbstaetig <;> simp <;> omega
 
 /-- **Satz (Frauen nie schlechter, `frau_nie_schlechter`):** Hat ein Mann mit diesen Daten Anspruch, so hat eine Frau mit
     denselben Daten ihn auch (nach dem Wortlaut von Art. X Abs. 1; die Anhebung der Frauen-Altersgrenzen ist nicht geprüft). -/
 theorem frau_nie_schlechter (l : Lage) (h : l.geschlecht = .mann) (h' : anspruch l = true) :
     anspruch { l with geschlecht := .frau } = true := by
-  rw [anspruch_iff] at h' ⊢
+  rw [anspruch_iff_nschg] at h' ⊢
   revert h'
   simp only [h, mindestalter]
   cases l.erwerbstaetig <;> simp <;> omega

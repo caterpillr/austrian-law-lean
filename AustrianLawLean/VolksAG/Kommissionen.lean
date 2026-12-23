@@ -55,12 +55,13 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "VolksanwaltschaftsG §1"` beim VwG
 `"B-VG Art148a"` beim VwGH (20 Treffer, davon die ersten 20 gelesen).
 
 * **VwGH Ro 2018/03/0009, 26. 6. 2019** (`ECLI:AT:VWGH:2019:RO2018030009.J22`), zur Fassung vor BGBl. I Nr. 56/2021 (Abs 4 und Abs 6 des
-  § 12 trugen schon dieselben Nummern; § 12 Abs 1 Satz 4 und § 1 Abs 2 Z 6 gab es noch nicht in der heutigen Form): »Die Abberufung eines Kommissionsmitgliedes ist nicht nur an einen Beschluss der Volksanwaltschaft geknüpft, wozu
+  § 12 trugen schon dieselben Nummern; § 12 Abs 1 Satz 4 gab es noch nicht, § 1 Abs 2 Z 6 stand schon damals wie heute da): »Die Abberufung eines Kommissionsmitgliedes ist nicht nur an einen Beschluss der Volksanwaltschaft geknüpft, wozu
   eine kollegiale Beschlussfassung (mit Stimmenmehrheit) erforderlich ist (vgl. § 1 Abs. 1 und 2 VolksanwaltschaftsG 1982), sondern auch
   an das Vorliegen gesetzlich normierter Abberufungsgründe«. Der Teil ‚gesetzlich normierte Abberufungsgründe‘ geht über den Wortlaut des
   § 12 Abs 4 hinaus, der nur sagt, die Volksanwaltschaft »kann« aus den drei Gründen abberufen (Rechtsprechungssatz, im Modell
   getrennt vom Wortlaut geführt: `abberufung`; ob er nach der Novelle von 2021 unverändert gilt, ist nicht entschieden);
-  der Kollegialbeschluss steht seit der Novelle ausdrücklich im Gesetz (§ 1 Abs 2 Z 6).
+  der Kollegialbeschluss stand schon damals in § 1 Abs 2 Z 6. Die Entscheidung hob einen Beschluss des Bundesverwaltungsgerichts zum Rechtsschutz
+  auf; die Sätze zur Bindung an die Gründe sind tragende Begründung, keine Entscheidung über die Rechtmäßigkeit einer Abberufung.
   Dieselbe Entscheidung (`…J22`): »Zudem verfügen Kommissionsmitglieder über ein subjektiv-öffentliches Recht, nur bei Vorliegen der in
   § 12 Abs. 4 VolksanwaltschaftsG 1982 gesetzlich normierten Voraussetzungen abberufen zu werden«. Dazu **VwGH Ra 2020/03/0003, 25. 2. 2020**
   (`ECLI:AT:VWGH:2020:RA2020030003.L02`, ebenfalls zur Fassung vor 2021): Wer von einer Abberufung rechtlich betroffen ist, muss »die
@@ -93,6 +94,7 @@ und sind hier nicht übernommen; ob der Rechtssatz, die Abberufung setze das Vor
 
 ## Befunde
 
+* **Geltungsbeginn** (`Kollegium.regime`): Die Regeln dieses Moduls gelten ab 1. 7. 2012, davor gibt es keine Antwort.
 * Die 42 Mitglieder verlangt das Gesetz für alle Kommissionen zusammen, nicht je Kommission; sechs Kommissionen mit je sieben und sieben
   Kommissionen mit je sechs Mitgliedern genügen (`kommissionen_beispiele`; Wortlaut des § 12 Abs 1 Satz 2).
 * Ohne Kollegialbeschluss (§ 1 Abs 2 Z 6) oder ohne schriftliche Begründung ist die Abberufung nicht zulässig; mit beidem und einem der drei Gründe ist sie
@@ -121,8 +123,7 @@ und sind hier nicht übernommen; ob der Rechtssatz, die Abberufung setze das Vor
 * Ob eine Stimmenthaltung in der Kommission oder im Beirat zulässig ist: Das Modell zählt nur Ja und Nein; „Stimmenmehrheit“ ist
   Lesart: mehr Ja als Nein unter den abgegebenen Stimmen (`mehrheit`).
 * Ob bei Abwesenheit der oder des Vorsitzenden des Beirats ihre bzw. seine Stellvertretung bei Gleichstand entscheidet (§ 16 Abs 1 Satz 2
-  nennt nur die oder den Vorsitzenden): Das Modell übernimmt die Stimme der anwesenden Person, die nach Satz 1 den Vorsitz führt
-  (Lesart; Parameter `stichstimmeJa`).
+  nennt nur die oder den Vorsitzenden): bei Gleichstand ohne Vorsitz gibt `beiratAngenommen` `offen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -134,29 +135,31 @@ namespace AustrianLawLean.VolksAG.Kommissionen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.WertungSchnittstelle
 open AustrianLawLean.VolksAG.Kollegium
+open AustrianLawLean.AVG.Fristen (Tag tagNr)
 
 /-! ## Einsetzung der Kommissionen (§ 12 Abs 1 VAG) -/
 
-/-- § 12 Abs 1 VAG: mindestens sechs Kommissionen und insgesamt mindestens 42 Mitglieder. -/
-def mindestzahlErfuellt (kommissionen mitglieder : Nat) : Bool :=
-  decide (6 ≤ kommissionen) && decide (42 ≤ mitglieder)
+/-- § 12 Abs 1 VAG: mindestens sechs Kommissionen und insgesamt mindestens 42 Mitglieder; `none` vor dem 1. 7. 2012 (`Kollegium.regime`). -/
+def mindestzahlErfuellt (t : Tag) (kommissionen mitglieder : Nat) : Option Bool :=
+  (regime t).map fun _ => decide (6 ≤ kommissionen) && decide (42 ≤ mitglieder)
 
 /-- § 12 Abs 1 VAG, beide Seiten jeder Grenze: sechs Kommissionen mit 42 Mitgliedern genügen; fünf Kommissionen oder 41 Mitglieder
     nicht; sieben Kommissionen mit 42 Mitgliedern genügen auch (die 42 gelten für alle Kommissionen zusammen). -/
 theorem kommissionen_beispiele :
-    mindestzahlErfuellt 6 42 = true ∧ mindestzahlErfuellt 5 42 = false ∧ mindestzahlErfuellt 6 41 = false ∧
-    mindestzahlErfuellt 7 42 = true := by
+    mindestzahlErfuellt (tagNr 2026 12 1) 6 42 = some true ∧ mindestzahlErfuellt (tagNr 2026 12 1) 5 42 = some false ∧
+    mindestzahlErfuellt (tagNr 2026 12 1) 6 41 = some false ∧ mindestzahlErfuellt (tagNr 2026 12 1) 7 42 = some true ∧
+    mindestzahlErfuellt (tagNr 2012 7 1) 6 42 = some true ∧ mindestzahlErfuellt (tagNr 2012 6 30) 6 42 = none := by
   decide
 
 /-- Die Mindestzahl der Mitglieder hängt nicht von der Zahl der Kommissionen ab: Wer 42 Mitglieder und mindestens sechs Kommissionen
     hat, erfüllt § 12 Abs 1; mit weniger als 42 Mitgliedern ist die Anforderung bei jeder Zahl von Kommissionen verfehlt. -/
-theorem mindestzahl_unabhaengig_von_kommissionen (k m : Nat) :
-    (mindestzahlErfuellt k m = true ↔ 6 ≤ k ∧ 42 ≤ m) := by
-  simp [mindestzahlErfuellt]
+theorem mindestzahl_unabhaengig_von_kommissionen (t : Tag) (r : Regime) (h : regime t = some r) (k m : Nat) :
+    (mindestzahlErfuellt t k m = some true ↔ 6 ≤ k ∧ 42 ≤ m) := by
+  simp [mindestzahlErfuellt, h]
 
 /-! ## Abberufung eines Kommissionsmitglieds (§ 12 Abs 4 VAG) -/
 
-/-- Die vier Gründe des § 12 Abs 4 als Wertungen: Z 2 gesundheitliche Verfassung, Z 3 grobe Pflichtverletzung, dauernde Vernachlässigung,
+/-- Die Gründe des § 12 Abs 4 (drei Ziffern) als vier Wertungen: Z 2 gesundheitliche Verfassung, Z 3 grobe Pflichtverletzung, dauernde Vernachlässigung,
     Tätigkeit mit Zweifeln an der unabhängigen Ausübung (Z 1, der Wunsch des Mitglieds, ist eine Tatsache). -/
 abbrev Gruende := Wertung × Wertung × Wertung × Wertung
 
@@ -169,47 +172,52 @@ def formalia (kollegialbeschluss : Ausgang) (schriftlichBegruendet : Bool) : Boo
   decide (kollegialbeschluss = .angenommen) && schriftlichBegruendet
 
 /-- Gegenlesart: § 12 Abs 4 VAG nach dem **bloßen Wortlaut** („kann … abberufen, 1. … 2. … 3.“): Fehlen die Formalia, `nein`; liegt ein Grund vor, `ja`; liegt keiner
-    vor, sagt der Wortlaut nicht ausdrücklich „nur dann“: `offen`. -/
-def abberufungNurWortlaut (kollegialbeschluss : Ausgang) (schriftlichBegruendet wunsch : Bool) (g : Gruende) : Wertung :=
-  Wertung.und (Wertung.ofBool (formalia kollegialbeschluss schriftlichBegruendet)) (Wertung.oder (grundVorhanden wunsch g) .offen)
+    vor, sagt der Wortlaut nicht ausdrücklich „nur dann“: `offen`. `none` vor dem 1. 7. 2012. -/
+def abberufungNurWortlaut (t : Tag) (kollegialbeschluss : Ausgang) (schriftlichBegruendet wunsch : Bool) (g : Gruende) : Option Wertung :=
+  (regime t).map fun _ =>
+    Wertung.und (Wertung.ofBool (formalia kollegialbeschluss schriftlichBegruendet)) (Wertung.oder (grundVorhanden wunsch g) .offen)
 
 /-- **Hauptantwort, Rechtsprechungssatz** (VwGH Ro 2018/03/0009, `ECLI:AT:VWGH:2019:RO2018030009.J22`, zur Fassung vor 2021): Die Abberufung setzt neben dem
-    Beschluss auch das Vorliegen der gesetzlich normierten Abberufungsgründe voraus. -/
-def abberufung (kollegialbeschluss : Ausgang) (schriftlichBegruendet wunsch : Bool) (g : Gruende) : Wertung :=
-  Wertung.und (Wertung.ofBool (formalia kollegialbeschluss schriftlichBegruendet)) (grundVorhanden wunsch g)
+    Beschluss auch das Vorliegen der gesetzlich normierten Abberufungsgründe voraus. `none` vor dem 1. 7. 2012. -/
+def abberufung (t : Tag) (kollegialbeschluss : Ausgang) (schriftlichBegruendet wunsch : Bool) (g : Gruende) : Option Wertung :=
+  (regime t).map fun _ => Wertung.und (Wertung.ofBool (formalia kollegialbeschluss schriftlichBegruendet)) (grundVorhanden wunsch g)
 
 /-- Feststehend schlägt offen: Fehlt der Beschluss oder die schriftliche Begründung, ist die Abberufung nach beiden Lesarten `nein`, was auch
-    die Gründe ergeben. -/
-theorem abberufung_mangel_schlaegt_offen (a : Ausgang) (b w : Bool) (g : Gruende) (h : formalia a b = false) :
-    abberufungNurWortlaut a b w g = .nein ∧ abberufung a b w g = .nein := by
+    die Gründe ergeben (ab 1. 7. 2012). -/
+theorem abberufung_mangel_schlaegt_offen (t : Tag) (r : Regime) (hr : regime t = some r) (a : Ausgang) (b w : Bool) (g : Gruende)
+    (h : formalia a b = false) : abberufungNurWortlaut t a b w g = some .nein ∧ abberufung t a b w g = some .nein := by
   constructor
-  · unfold abberufungNurWortlaut; rw [h]; cases Wertung.oder (grundVorhanden w g) .offen <;> rfl
-  · unfold abberufung; rw [h]; cases grundVorhanden w g <;> rfl
+  · simp only [abberufungNurWortlaut, hr, h, Option.map_some]; cases Wertung.oder (grundVorhanden w g) .offen <;> rfl
+  · simp only [abberufung, hr, h, Option.map_some]; cases grundVorhanden w g <;> rfl
 
 /-- Beispiele: Die beiden Lesarten unterscheiden sich dort ohne Grund; Ist ein Grund sicher gegeben, sagen beide `ja`; sind alle verneint, sagt der
-    Wortlaut `offen` und der Rechtssatz `nein`. -/
+    Wortlaut `offen` und der Rechtssatz `nein`. Vor dem 1. 7. 2012 keine Antwort. -/
 theorem wortlaut_und_rechtssatz :
-    abberufungNurWortlaut .angenommen true false (.ja, .nein, .nein, .nein) = .ja ∧
-    abberufung .angenommen true false (.ja, .nein, .nein, .nein) = .ja ∧
-    abberufungNurWortlaut .angenommen true false (.nein, .nein, .nein, .nein) = .offen ∧
-    abberufung .angenommen true false (.nein, .nein, .nein, .nein) = .nein ∧
-    abberufungNurWortlaut .angenommen true true (.nein, .nein, .nein, .nein) = .ja ∧
-    abberufungNurWortlaut .abgelehnt true true (.ja, .ja, .ja, .ja) = .nein ∧
-    abberufungNurWortlaut .angenommen false true (.ja, .ja, .ja, .ja) = .nein := by
+    abberufungNurWortlaut (tagNr 2026 12 1) .angenommen true false (.ja, .nein, .nein, .nein) = some .ja ∧
+    abberufung (tagNr 2026 12 1) .angenommen true false (.ja, .nein, .nein, .nein) = some .ja ∧
+    abberufungNurWortlaut (tagNr 2026 12 1) .angenommen true false (.nein, .nein, .nein, .nein) = some .offen ∧
+    abberufung (tagNr 2026 12 1) .angenommen true false (.nein, .nein, .nein, .nein) = some .nein ∧
+    abberufungNurWortlaut (tagNr 2026 12 1) .angenommen true true (.nein, .nein, .nein, .nein) = some .ja ∧
+    abberufungNurWortlaut (tagNr 2026 12 1) .abgelehnt true true (.ja, .ja, .ja, .ja) = some .nein ∧
+    abberufungNurWortlaut (tagNr 2026 12 1) .angenommen false true (.ja, .ja, .ja, .ja) = some .nein ∧
+    abberufung (tagNr 2012 6 30) .angenommen true true (.ja, .ja, .ja, .ja) = none ∧
+    abberufungNurWortlaut (tagNr 2012 6 30) .angenommen true true (.ja, .ja, .ja, .ja) = none := by
   decide
 
 /-- Monotonie des Rechtssatzes: Wird eine Wertung der Gründe entschieden, entscheidet sich das Ergebnis nur im Sinn der Verfeinerung. -/
-theorem abberufung_monoton (a : Ausgang) (b w : Bool) : Monoton (abberufung a b w) := by
+theorem abberufung_monoton (a : Ausgang) (b w : Bool) :
+    Monoton (fun g => Wertung.und (Wertung.ofBool (formalia a b)) (grundVorhanden w g)) := by
   intro x y h
-  unfold abberufung grundVorhanden
+  unfold grundVorhanden
   exact Wertung.und_mono (Wertung.verfeinert_refl _)
     (Wertung.oder_mono (Wertung.verfeinert_refl _)
       (Wertung.oder_mono h.1 (Wertung.oder_mono h.2.1 (Wertung.oder_mono h.2.2.1 h.2.2.2))))
 
 /-- Monotonie der Wortlaut-Lesart. -/
-theorem abberufungNurWortlaut_monoton (a : Ausgang) (b w : Bool) : Monoton (abberufungNurWortlaut a b w) := by
+theorem abberufungNurWortlaut_monoton (a : Ausgang) (b w : Bool) :
+    Monoton (fun g => Wertung.und (Wertung.ofBool (formalia a b)) (Wertung.oder (grundVorhanden w g) .offen)) := by
   intro x y h
-  unfold abberufungNurWortlaut grundVorhanden
+  unfold grundVorhanden
   exact Wertung.und_mono (Wertung.verfeinert_refl _)
     (Wertung.oder_mono (Wertung.oder_mono (Wertung.verfeinert_refl _)
       (Wertung.oder_mono h.1 (Wertung.oder_mono h.2.1 (Wertung.oder_mono h.2.2.1 h.2.2.2))))
@@ -220,34 +228,50 @@ theorem abberufungNurWortlaut_monoton (a : Ausgang) (b w : Bool) : Monoton (abbe
 /-- § 12 Abs 7 Satz 1 VAG, § 16 Abs 1 VAG: „Stimmenmehrheit“, Lesart: mehr Ja- als Nein-Stimmen unter den abgegebenen Stimmen. -/
 def mehrheit (ja nein : Nat) : Bool := decide (nein < ja)
 
-/-- § 12 Abs 7 Satz 2 VAG (Kommission: die Leiterin oder der Leiter), § 16 Abs 1 Satz 2 VAG (Menschenrechtsbeirat: die oder der
-    Vorsitzende): Ein Antrag ist angenommen, wenn die Ja-Stimmen überwiegen; bei Stimmengleichheit entscheidet die Stimme der
-    Leiterin bzw. des Vorsitzenden (`stichstimmeJa`). -/
-def angenommen (ja nein : Nat) (stichstimmeJa : Bool) : Bool :=
+/-- Die Abstimmungsregel mit Stichentscheid: Ja überwiegen, oder bei Stimmengleichheit entscheidet `stichstimmeJa` (Baustein von `angenommen` und `beiratAngenommen`). -/
+def mitStichentscheid (ja nein : Nat) (stichstimmeJa : Bool) : Bool :=
   if ja = nein then stichstimmeJa else mehrheit ja nein
+
+/-- § 12 Abs 7 Satz 2 VAG (Kommission: bei Stimmengleichheit entscheidet die Leiterin oder der Leiter); `none` vor dem 1. 7. 2012. -/
+def angenommen (t : Tag) (ja nein : Nat) (stichstimmeJa : Bool) : Option Bool :=
+  (regime t).map fun _ => mitStichentscheid ja nein stichstimmeJa
+
+/-- § 16 Abs 1 Satz 2 VAG (Menschenrechtsbeirat): bei Stimmengleichheit entscheidet die oder der Vorsitzende. Ist die oder der Vorsitzende nicht
+    anwesend, sagt der Wortlaut bei Gleichstand nichts (`offen`, `stichstimmeJa` ist dann die Stimme der Stellvertretung und entscheidet nicht). `none` vor dem 1. 7. 2012. -/
+def beiratAngenommen (t : Tag) (ja nein : Nat) (vorsitzAnwesend stichstimmeJa : Bool) : Option Wertung :=
+  (regime t).map fun _ =>
+    if ja = nein ∧ vorsitzAnwesend = false then .offen else Wertung.ofBool (mitStichentscheid ja nein stichstimmeJa)
+
+/-- Beirat beidseitig: Gleichstand mit Vorsitz entscheidet die Stimme, ohne Vorsitz offen; bei Mehrheit gleich; vor dem 1. 7. 2012 keine Antwort. -/
+theorem beirat_gleichstand_ohne_vorsitz :
+    beiratAngenommen (tagNr 2026 12 1) 4 4 true true = some .ja ∧ beiratAngenommen (tagNr 2026 12 1) 4 4 true false = some .nein ∧
+    beiratAngenommen (tagNr 2026 12 1) 4 4 false true = some .offen ∧ beiratAngenommen (tagNr 2026 12 1) 5 3 false false = some .ja ∧
+    beiratAngenommen (tagNr 2026 12 1) 3 5 false true = some .nein ∧ beiratAngenommen (tagNr 2012 6 30) 5 3 true true = none := by
+  decide
 
 /-- § 12 Abs 7 und § 16 Abs 1: mehr Ja: angenommen; mehr Nein: nicht angenommen; Gleichstand: die Stichstimme. -/
 theorem stichentscheid_regel (ja nein : Nat) (st : Bool) :
-    (nein < ja → angenommen ja nein st = true) ∧ (ja < nein → angenommen ja nein st = false) ∧
-    (ja = nein → angenommen ja nein st = st) := by
+    (nein < ja → mitStichentscheid ja nein st = true) ∧ (ja < nein → mitStichentscheid ja nein st = false) ∧
+    (ja = nein → mitStichentscheid ja nein st = st) := by
   refine ⟨fun h => ?_, fun h => ?_, fun h => ?_⟩
-  · simp [angenommen, mehrheit, Nat.ne_of_gt h, h]
-  · simp [angenommen, mehrheit, Nat.ne_of_lt h, Nat.not_lt.mpr (Nat.le_of_lt h)]
-  · simp [angenommen, h]
+  · simp [mitStichentscheid, mehrheit, Nat.ne_of_gt h, h]
+  · simp [mitStichentscheid, mehrheit, Nat.ne_of_lt h, Nat.not_lt.mpr (Nat.le_of_lt h)]
+  · simp [mitStichentscheid, h]
 
 /-- Der Stichentscheid wirkt nur bei Stimmengleichheit: Bei ungleichen Stimmen kommt es auf ihn nicht an. -/
 theorem stichentscheid_wirkt_nur_bei_gleichstand (ja nein : Nat) (h : ja ≠ nein) (a b : Bool) :
-    angenommen ja nein a = angenommen ja nein b := by
-  simp [angenommen, h]
+    mitStichentscheid ja nein a = mitStichentscheid ja nein b := by
+  simp [mitStichentscheid, h]
 
 /-- Bei Gleichstand entscheidet allein die Stichstimme. -/
-theorem gleichstand_entscheidet_stichstimme (n : Nat) (st : Bool) : angenommen n n st = st := by
-  simp [angenommen]
+theorem gleichstand_entscheidet_stichstimme (n : Nat) (st : Bool) : mitStichentscheid n n st = st := by
+  simp [mitStichentscheid]
 
-/-- Beispiele: 3 : 2 angenommen, 2 : 3 abgelehnt, 2 : 2 mit Stichstimme Ja angenommen, mit Stichstimme Nein abgelehnt. -/
+/-- Beispiele: 3 : 2 angenommen, 2 : 3 abgelehnt, 2 : 2 mit Stichstimme Ja angenommen, mit Stichstimme Nein abgelehnt; vor dem 1. 7. 2012 keine Antwort. -/
 theorem stichentscheid_beispiele :
-    angenommen 3 2 false = true ∧ angenommen 2 3 true = false ∧
-    angenommen 2 2 true = true ∧ angenommen 2 2 false = false := by
+    angenommen (tagNr 2026 12 1) 3 2 false = some true ∧ angenommen (tagNr 2026 12 1) 2 3 true = some false ∧
+    angenommen (tagNr 2026 12 1) 2 2 true = some true ∧ angenommen (tagNr 2026 12 1) 2 2 false = some false ∧
+    angenommen (tagNr 2012 6 30) 3 2 false = none := by
   decide
 
 /-! ## Der Menschenrechtsbeirat (§§ 15, 16 VAG) -/
@@ -270,31 +294,39 @@ def weitereMitglieder (landErklaert : Bool) : Nat := 14 + (if landErklaert then 
 /-- § 15 Abs 1 und 4 VAG: Zahl der Ersatzmitglieder: 14, mit der Erklärung eines Landes zwei mehr. -/
 def ersatzmitglieder (landErklaert : Bool) : Nat := 14 + (if landErklaert then 2 else 0)
 
-/-- § 15 Abs 1 und 4 VAG: Zahl der Personen des Menschenrechtsbeirats: Vorsitz, Stellvertretung, weitere Mitglieder und Ersatzmitglieder. -/
-def personen (landErklaert : Bool) : Nat := 2 + weitereMitglieder landErklaert + ersatzmitglieder landErklaert
+/-- § 15 Abs 1 und 4 VAG: Zahl der Personen des Menschenrechtsbeirats: Vorsitz, Stellvertretung, weitere Mitglieder und Ersatzmitglieder; `none` vor dem 1. 7. 2012. -/
+def personen (t : Tag) (landErklaert : Bool) : Option Nat :=
+  (regime t).map fun _ => 2 + weitereMitglieder landErklaert + ersatzmitglieder landErklaert
 
 /-- Konsistenz von § 15 Abs 1, 3 und 4: Die gebundenen Vorschläge der Ministerien und Organisationen (und der Länder) sind genau so
     viele wie die weiteren Mitglieder, mit und ohne Erklärung eines Landes. -/
 theorem vorschlaege_gleich_weitere_mitglieder (l : Bool) : gebundeneVorschlaege l = weitereMitglieder l := by
   cases l <;> decide
 
-/-- Beispiele: 30 Personen im Regelfall, 34 mit der Erklärung eines Landes. -/
-theorem beirat_personen_beispiele : personen false = 30 ∧ personen true = 34 := by decide
+/-- Beispiele: 30 Personen im Regelfall, 34 mit der Erklärung eines Landes; vor dem 1. 7. 2012 keine Antwort. -/
+theorem beirat_personen_beispiele :
+    personen (tagNr 2026 12 1) false = some 30 ∧ personen (tagNr 2026 12 1) true = some 34 ∧ personen (tagNr 2012 6 30) false = none := by
+  decide
 
 /-- § 16 Abs 1 Satz 1 VAG: Beschlussfähig ist der Menschenrechtsbeirat bei Anwesenheit der oder des Vorsitzenden oder ihrer bzw.
     seiner Stellvertretung und mindestens sieben weiterer Mitglieder oder Ersatzmitglieder. -/
-def beirat_beschlussfaehig (vorsitzOderStellvertretung : Bool) (weitere : Nat) : Bool :=
-  vorsitzOderStellvertretung && decide (7 ≤ weitere)
+def beirat_beschlussfaehig (t : Tag) (vorsitzOderStellvertretung : Bool) (weitere : Nat) : Option Bool :=
+  (regime t).map fun _ => vorsitzOderStellvertretung && decide (7 ≤ weitere)
 
 /-- Beide Seiten der Grenze: Mit Vorsitz und sieben weiteren Personen beschlussfähig, mit sechs nicht, ohne Vorsitz und Stellvertretung nie. -/
 theorem beirat_beschlussfaehig_grenze :
-    beirat_beschlussfaehig true 7 = true ∧ beirat_beschlussfaehig true 6 = false ∧
-    beirat_beschlussfaehig false 14 = false := by
+    beirat_beschlussfaehig (tagNr 2026 12 1) true 7 = some true ∧ beirat_beschlussfaehig (tagNr 2026 12 1) true 6 = some false ∧
+    beirat_beschlussfaehig (tagNr 2026 12 1) false 14 = some false ∧ beirat_beschlussfaehig (tagNr 2012 6 30) true 7 = none := by
   decide
 
 /-- Beschlussfähig heißt: mindestens acht Anwesende (die Vorsitzende oder der Vorsitzende bzw. die Stellvertretung und sieben weitere). -/
-theorem beirat_mindestens_acht (v : Bool) (w : Nat) (h : beirat_beschlussfaehig v w = true) : 8 ≤ 1 + w := by
-  simp [beirat_beschlussfaehig] at h
-  omega
+theorem beirat_mindestens_acht (t : Tag) (v : Bool) (w : Nat) (h : beirat_beschlussfaehig t v w = some true) : 8 ≤ 1 + w := by
+  unfold beirat_beschlussfaehig at h
+  cases hr : regime t with
+  | none => rw [hr] at h; cases h
+  | some _ =>
+    rw [hr] at h
+    simp only [Option.map_some, Option.some.injEq, Bool.and_eq_true, decide_eq_true_eq] at h
+    omega
 
 end AustrianLawLean.VolksAG.Kommissionen

@@ -41,7 +41,10 @@
       ],
       "hash": "sha256:05eac7b98ae6a039618fc21b3d4add3f977e9a8ea00b50a2f6b00b2fde9357e8",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-22"
+      "hash_stand": "2026-12-22",
+      "historisch": [
+        "NOR40097165"
+      ]
     },
     {
       "kurz": "K-SVFG",
@@ -106,7 +109,24 @@
       ],
       "hash": "sha256:eae98f983e535500ba7fb816b32bac89350eabc2bad2569eb6b694cba1cdefee",
       "hash_art": "norm-text-v1",
-      "hash_stand": "2026-12-22"
+      "hash_stand": "2026-12-22",
+      "historisch": [
+        "NOR40097169",
+        "NOR40151966"
+      ]
+    },
+    {
+      "kurz": "K-SVFG",
+      "gesetzesnummer": "20001060",
+      "art": "§",
+      "nummer": "30",
+      "dokumentnummer": "NOR40271054",
+      "hash": "sha256:415baaea76c8621d8bd160a1711a8d7de98f079b1a7b4cb1e46e701ec1a3f3bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KSVFG/Anspruch.lean"
+      ]
     }
   ]
 }

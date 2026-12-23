@@ -74,7 +74,7 @@ Abgefragt (RIS, 13. 12. 2026): `NSchG ArtVII`, `NSchG ArtX`, `NSchG ArtXI` bei J
   Dauer unter 360 Minuten liefert `nachtarbeit` `nein`, gleich wie die Wertung der Arbeitsbereitschaft ausfällt. Die
   Nachtminuten einer Schicht sind höchstens so viele wie ihre Dauer (`nachtMinuten_le`) und wiederholen sich mit dem Tag
   (`nachtMinuten_beginn_periodisch`).
-* **Auf die Minute genau (`nachtarbeit_grenzen`):** Ohne erhebliche Arbeitsbereitschaft ist eine Schicht von 0:00 bis 6:00 Uhr (360 Nachtminuten) Nachtarbeit, eine
+* **Auf die Minute genau (`nachtarbeit_grenzen_nschg`):** Ohne erhebliche Arbeitsbereitschaft ist eine Schicht von 0:00 bis 6:00 Uhr (360 Nachtminuten) Nachtarbeit, eine
   von 0:01 bis 6:01 Uhr (359 Nachtminuten) nicht; 20:00 bis 4:00 Uhr (360) ja, 20:00 bis 3:59 Uhr (359) nein.
 * **Feuerwehr: feststehende Mängel schlagen die offene Haupttätigkeit (`feuerwehr_feststehend_nein`, ausgewiesen):** Für jede Minutenzahl
   unter 360 oder ohne Schichtdienst ist das Ergebnis `nein`, auch wenn die Haupttätigkeit offen ist. Minuten der
@@ -197,9 +197,9 @@ theorem nachtarbeit_monoton (beginn dauer : Nat) {w w' : Wertung} (h : Wertung.V
   · exact Wertung.verfeinert_refl _
   · exact Wertung.nicht_mono h
 
-/-- **Beispiele (Grenzen auf die Minute, `nachtarbeit_grenzen`):** 0:00 bis 6:00 Uhr sind 360 Nachtminuten, 0:01 bis 6:01 Uhr
+/-- **Beispiele (Grenzen auf die Minute, `nachtarbeit_grenzen_nschg`):** 0:00 bis 6:00 Uhr sind 360 Nachtminuten, 0:01 bis 6:01 Uhr
     359; 20:00 bis 4:00 Uhr 360, 20:00 bis 3:59 Uhr (479 Minuten) 359. Mit entschiedener Bereitschaft (`nein`) ergibt das `ja` bzw. `nein`. -/
-theorem nachtarbeit_grenzen :
+theorem nachtarbeit_grenzen_nschg :
     nachtMinuten 0 360 = 360 ∧ nachtMinuten 1 360 = 359 ∧
     nachtMinuten (20 * 60) 480 = 360 ∧ nachtMinuten (20 * 60) 479 = 359 ∧
     nachtarbeit 0 360 .nein = .ja ∧ nachtarbeit 1 360 .nein = .nein ∧

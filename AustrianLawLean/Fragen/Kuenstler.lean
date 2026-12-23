@@ -22,9 +22,9 @@ open KSVFG.Anspruch in
     Mindesteinkünfte (§ 17 Abs 1 Z 2 K-SVFG), außer die Durchrechnung über drei Jahre oder der Entfall in den ersten fünf
     Jahren hilft. -/
 theorem frage_mindest :
-    maengel geringfuegigkeit2026 { beispiel with kuenstlerisch := 661320 } = [] ∧
-    maengel geringfuegigkeit2026 { beispiel with kuenstlerisch := 661319 } = [Mangel.mindesteinkuenfteFehlen] :=
-  mindest_genau
+    maengel geringfuegigkeit2026 { beispiel with kuenstlerisch := 661320 } = some [] ∧
+    maengel geringfuegigkeit2026 { beispiel with kuenstlerisch := 661319 } = some [Mangel.mindesteinkuenfteFehlen] :=
+  mindest_genau_ksvfg
 
 open KSVFG.Anspruch in
 /-- **Frage:** Ich habe 2026 gesamte Einkünfte von 36 000 Euro und kein Kind. Bekomme ich noch den Zuschuss?
@@ -70,23 +70,23 @@ open KSVFG.Zuschuss in
 theorem frage_zuschuss_hoehe :
     (verteile jahresbetrag 150000 0 0).summe = 150000 ∧
     verteile jahresbetrag 150000 60000 0 = ⟨150000, 39600, 0⟩ :=
-  ⟨verteilung_beispiel.2.1, verteilung_beispiel.1⟩
+  ⟨verteilung_beispiel_ksvfg.2.1, verteilung_beispiel_ksvfg.1⟩
 
 open KSVFG.Zuschuss in
 /-- **Frage:** Ich habe 2026 neun Monate künstlerisch gearbeitet und für drei volle Kalendermonate das Ruhen gemeldet.
     Bekomme ich für das ganze Jahr den vollen Zuschuss von 1 896 Euro?
     **Antwort:** Nein: Für volle Kalendermonate des Ruhens besteht kein Anspruch (§ 22a Abs 6 K-SVFG); im Modell gebühren neun
     Zwölftel, 1 422 Euro (die aliquote Kürzung nach § 18 Abs 3 ist als ein Zwölftel je Monat gelesen). -/
-theorem frage_ruhen : betrag 12 3 = 142200 := ruhen_beispiel
+theorem frage_ruhen : betrag 2026 12 3 = some 142200 := ruhen_beispiel.1
 
 open KSVFG.Zuschuss in
 /-- **Frage:** Die Obergrenze für 2026 liegt bei 35 821,50 Euro, ich hatte gesamte Einkünfte von 36 321,50 Euro und habe den
     Zuschuss von 1 896 Euro schon erhalten. Muss ich alles zurückzahlen?
     **Antwort:** Nein: Die Rückzahlungsverpflichtung besteht nur in der Höhe des Betrags, in dem die Obergrenze überschritten
     wurde (§ 23 Abs 1 K-SVFG), hier 500 Euro. Wäre ich genau bei 35 821,50 Euro gelegen, müsste ich nichts zurückzahlen. -/
-theorem frage_rueckzahlung :
-    rueckzahlungObergrenze jahresbetrag 3632150 (KSVFG.Anspruch.obergrenze KSVFG.Anspruch.geringfuegigkeit2026 0) = 50000 ∧
-    rueckzahlungObergrenze jahresbetrag 3582150 (KSVFG.Anspruch.obergrenze KSVFG.Anspruch.geringfuegigkeit2026 0) = 0 :=
+theorem frage_rueckzahlung_ksvfg :
+    rueckzahlungObergrenze 2026 jahresbetrag 3632150 (KSVFG.Anspruch.obergrenze KSVFG.Anspruch.geringfuegigkeit2026 0) = some 50000 ∧
+    rueckzahlungObergrenze 2026 jahresbetrag 3582150 (KSVFG.Anspruch.obergrenze KSVFG.Anspruch.geringfuegigkeit2026 0) = some 0 :=
   ⟨rueckzahlung_beispiel.1, rueckzahlung_obergrenze_genau.1⟩
 
 end AustrianLawLean.Fragen.Kuenstler

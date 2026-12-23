@@ -51,12 +51,15 @@ theorem frage_konkreter_schaden :
 
 open AustrianLawLean.AVG.Fristen (tagNr) in
 open AustrianLawLean.GebAG.Frist in
-/-- **Frage:** Ich wurde am Montag, 7. Dezember 2026, vernommen. Genügt es, wenn ich meine Gebühr am 21. Dezember verlange?
-    **Antwort:** Ja: Die Frist läuft bis Montag, 21. Dezember 2026 (14 Tage nach der Vernehmung, § 19 Abs 1 GebAG, bei sonstigem Verlust); am 22. Dezember ist es zu spät. Wer aus dem Ausland geladen wurde und die Beträge des § 16 verlangt, hat vier Wochen, also bis Montag, 4. Jänner 2027. -/
+/-- **Frage:** Ich wurde am Montag, 7. Dezember 2026, vernommen. Genügt es, wenn ich meine Gebühr am 21. Dezember zur Post gebe?
+    **Antwort:** Ja: Die Frist läuft bis Montag, 21. Dezember 2026 (14 Tage nach der Vernehmung, § 19 Abs 1 GebAG, bei sonstigem Verlust), und die Tage des
+    Postlaufs zählen nicht (§ 67), auch wenn der Brief erst später einlangt. Wer den Antrag erst am 22. Dezember aufgibt oder überreicht, ist zu spät. Wer
+    aus dem Ausland geladen wurde und die Beträge des § 16 verlangt, hat vier Wochen, also bis Montag, 4. Jänner 2027. -/
 theorem frage_frist :
-    rechtzeitig kal (tagNr 2026 12 7) false (tagNr 2026 12 21) = .ja ∧
-    rechtzeitig kal (tagNr 2026 12 7) false (tagNr 2026 12 22) = .nein ∧
-    rechtzeitig kal (tagNr 2026 12 7) true (tagNr 2027 1 4) = .ja := by
+    rechtzeitig kal (tagNr 2026 12 7) false (.post (tagNr 2026 12 21) (tagNr 2026 12 23)) = some .ja ∧
+    rechtzeitig kal (tagNr 2026 12 7) false (.post (tagNr 2026 12 22) (tagNr 2026 12 23)) = some .nein ∧
+    rechtzeitig kal (tagNr 2026 12 7) false (.ueberreicht (tagNr 2026 12 22)) = some .nein ∧
+    rechtzeitig kal (tagNr 2026 12 7) true (.ueberreicht (tagNr 2027 1 4)) = some .ja := by
   decide
 
 end AustrianLawLean.Fragen.Zeugengebuehr

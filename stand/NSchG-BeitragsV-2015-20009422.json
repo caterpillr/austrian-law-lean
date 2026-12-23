@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20009422",
+  "indizes": [
+    "60/04 Arbeitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "NSchG-BeitragsV 2015",
+      "gesetzesnummer": "20009422",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40177674",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean"
+      ],
+      "ausser_kraft": "2019-12-31"
+    }
+  ]
+}
