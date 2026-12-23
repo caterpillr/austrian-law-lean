@@ -99,4 +99,15 @@ theorem stvgFassungVorAltemStandOhneAntwort :
     fassung standP6 ⟨2023, 2, 28⟩ = none ∧ fassung standP6 ⟨2023, 3, 1⟩ = some .alt ∧ fassung standP18c ⟨2025, 12, 31⟩ = none := by
   decide
 
+/-- Jeder älteste Stand ist der erste Tag mit Antwort: der Vortag liefert nichts, der Tag selbst den früheren Wortlaut. -/
+theorem stvgStandGrenzen :
+    fassung standP1 ⟨1974, 12, 31⟩ = none ∧ fassung standP1 ⟨1975, 1, 1⟩ = some .alt
+      ∧ fassung standP4 ⟨1988, 2, 29⟩ = none ∧ fassung standP4 ⟨1988, 3, 1⟩ = some .alt
+      ∧ fassung standP7 ⟨2007, 12, 31⟩ = none ∧ fassung standP7 ⟨2008, 1, 1⟩ = some .alt
+      ∧ fassung standP9 ⟨2018, 5, 24⟩ = none ∧ fassung standP9 ⟨2018, 5, 25⟩ = some .alt
+      ∧ fassung standP16 ⟨2013, 12, 31⟩ = none ∧ fassung standP16 ⟨2014, 1, 1⟩ = some .alt
+      ∧ fassung standP18c ⟨2026, 1, 1⟩ = some .alt
+      ∧ fassung standP22 ⟨2009, 6, 17⟩ = none ∧ fassung standP22 ⟨2009, 6, 18⟩ = some .alt := by
+  decide
+
 end AustrianLawLean.StVG.Geltung

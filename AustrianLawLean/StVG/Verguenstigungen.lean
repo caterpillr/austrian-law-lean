@@ -240,4 +240,12 @@ theorem stvgVollzugsalltagBeispiele :
       ∧ beschraenkenOderEntziehen .nein .ja = .ja ∧ verguenstigungZuGewaehren .ja true .ja .nein = .ja
       ∧ verguenstigungZuGewaehren .ja true .ja .ja = .nein := by decide
 
+/-- Die Anordnungsarten mit Bescheid und mit Ausfertigung, vollständig; Ausnahmen vom Aufsichtsgebot. -/
+theorem stvgAnordnungsartenVollstaendig :
+    let alle : List Anordnungsart := [.p116, .ordnungsstrafverfuegung, .p121, .p17, .sonstige]
+    alle.filter bescheidNoetig = [.p116, .p121] ∧ alle.filter ausfertigungVerlangbar = [.p116, .p121, .p17]
+      ∧ aussenarbeitZulaessig false true = none ∧ aussenarbeitZulaessig true true = none
+      ∧ datenAnBeigezogene ⟨2026, 11, 1⟩ false false .ja .ja = some .nein
+      ∧ datenAnBeigezogene ⟨2026, 11, 1⟩ true false .ja .nein = some .ja := by decide
+
 end AustrianLawLean.StVG.Verguenstigungen

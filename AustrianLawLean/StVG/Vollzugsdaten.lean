@@ -317,4 +317,11 @@ theorem stvgDatenwegeBeispiele :
       ∧ verweigerungZulaessig .nein .nein = .nein ∧ betreuungsstelleDarfUebermitteln .nein .ja = .ja
       ∧ gesundheitsdatenZulaessig .nein .ja = .nein := by decide
 
+/-- Betroffenenrechte und die zweiseitigen Bedingungen: jede einzelne reicht oder fehlt wie angegeben. -/
+theorem stvgBetroffeneUndBedingungen :
+    betroffenenrechte false = some .behoerdeErsterInstanz ∧ fluchtdatenPflicht .ja .nein = .nein ∧ fluchtdatenPflicht .nein .ja = .nein
+      ∧ verweigerungZulaessig .ja .nein = .ja ∧ verweigerungZulaessig .nein .ja = .ja
+      ∧ drittdatenErlaubt ⟨2026, 11, 1⟩ .verdaechtige false ⟨.ja, .ja, .ja, .ja⟩ = some .ja
+      ∧ drittdatenErlaubt ⟨2026, 11, 1⟩ .opfer true ⟨.ja, .nein, .ja, .ja⟩ = some .nein := by decide
+
 end AustrianLawLean.StVG.Vollzugsdaten

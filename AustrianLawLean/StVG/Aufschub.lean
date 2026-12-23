@@ -73,6 +73,8 @@ ergingen zu früheren Fassungen.
 * **RS0087459:** Ein nachträglicher Aufschub nach Strafantritt (§ 133) steht dem Vollzugsgericht zu.
 * **RS0087363, RS0143701, RS0087474:** Über die Hemmung nach § 7 Abs 3 ist unverzüglich zu entscheiden; sie ist kein anfechtbarer Beschluss.
 * **RG0000030 (zu § 5):** Gutachterkosten zur Vollzugsuntauglichkeit trägt die verurteilte Person (§ 381 StPO).
+* **OLG Linz 9Bs222/26z (22. September 2026, Entscheidungstext):** § 5 Abs 2 gibt ein subjektives Recht auf Aufschub ohne Ermessen; bis zum Ablauf der sechsten Woche nach der Entbindung unabhängig davon,
+  ob das Kind bei der Verurteilten ist, darüber hinaus nur bei Pflege durch sie (im Modell `aufschubWegenEntbindung`).
 * **RL0000124:** betrifft den Aufschub nach § 39 SMG, ein anderes Gesetz.
 
 ## Spannungen
@@ -495,5 +497,19 @@ theorem stvgZustaendigkeitUndHemmung :
       ∧ zustaendig ⟨2026, 11, 1⟩ .aufschubNachP6 false = some .vorsitzender ∧ zustaendig ⟨2007, 12, 31⟩ .aufschubNachP5 false = none
       ∧ vorlaeufigHemmen false false .nein .nein = .ja ∧ vorlaeufigHemmen true true .nein .nein = .ja ∧ vorlaeufigHemmen true false .nein .nein = .nein
       ∧ vorlaeufigHemmen false false .ja .nein = .nein ∧ vorlaeufigHemmen false false .nein .ja = .nein := by decide
+
+/-- Die Grenzen der früheren Z 2 und des militärdienstlichen Aufschubs: ein Jahr, ein Tag darüber nein. -/
+theorem stvgStrafgrenzenAlt :
+    aufschubNachAbs1 ⟨2026, 10, 31⟩ .nein false ⟨12, 0⟩ .verurteilter (.zweckmaessig .ja) = some .ja
+      ∧ aufschubNachAbs1 ⟨2026, 10, 31⟩ .nein false ⟨12, 1⟩ .verurteilter (.zweckmaessig .ja) = some .nein
+      ∧ aufschubNachAbs1 ⟨2026, 12, 1⟩ .nein false ⟨12, 1⟩ .standeskoerper (.militaerdienst true true) = some .nein
+      ∧ strafgrenzeMonate .alt (.zweckmaessig .ja) = 12 ∧ strafgrenzeMonate .neu (.zweckmaessig .ja) = 24
+      ∧ strafgrenzeMonate .neu (.militaerdienst true true) = 12 ∧ strafgrenzeMonate .neu (.persoenlich .besuch) = 36 := by decide
+
+/-- Ein Ende am Karfreitag (26. März 2027) rückt nach der gerechneten Spanne auf den Dienstag nach Ostern; ohne Kind in Pflege gilt nach sechs Wochen nichts mehr. -/
+theorem stvgAufschubKarfreitagUndPflege :
+    aufschubHoechstBis ⟨2027, 2, 26⟩ (.monate 1) = some (.offen (Datum.toTag ⟨2027, 3, 26⟩) (Datum.toTag ⟨2027, 3, 30⟩))
+      ∧ aufschubNachAbs2 ⟨2027, 6, 1⟩ false (some ⟨2027, 1, 10⟩) false false .nein .ja = .nein
+      ∧ aufschubNachAbs2 ⟨2027, 6, 1⟩ false (some ⟨2027, 1, 10⟩) true false .nein .ja = .ja := by decide +kernel
 
 end AustrianLawLean.StVG.Aufschub

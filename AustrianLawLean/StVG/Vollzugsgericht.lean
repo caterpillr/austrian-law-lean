@@ -320,4 +320,16 @@ theorem stvgBeschwerdeAnOlgBeispiele :
       ∧ beschwerdeZulaessig .nein .rechtsprechungFehlt = .nein ∧ beschwerdeZulaessig .ja (.sonstige .offen) = .offen
       ∧ sachverstaendigeHoeren .ja .nein = (.ja, .nein) ∧ sachverstaendigeHoeren .nein .ja = (.nein, .nein) := by decide
 
+/-- Die Ziffern mit aufschiebender Wirkung, vollständig, für beide Fassungen. -/
+theorem stvgZiffernMitAufschiebenderWirkung :
+    let alle : List Ziffer := [.z1, .z2, .z3, .z3a, .z4, .z5, .z6, .z7, .z8, .z9, .z10, .z12]
+    alle.filter (mitAufschiebenderWirkung .neu) = [.z1, .z2, .z6, .z9, .z10, .z12]
+      ∧ alle.filter (mitAufschiebenderWirkung .alt) = [.z1, .z3, .z3a, .z6, .z9, .z10, .z12] := by decide
+
+/-- Die Aussichtslosigkeit zählt nur bei der Nichteinrechnung (Z 3, 3a, 6). -/
+theorem stvgAussichtslosNurBeiNichteinrechnung :
+    aufschiebendeWirkung ⟨2026, 10, 31⟩ .z3 true false .ja = some .nein ∧ aufschiebendeWirkung ⟨2026, 10, 31⟩ .z3a true false .ja = some .nein
+      ∧ aufschiebendeWirkung ⟨2026, 10, 31⟩ .z6 true false .ja = some .nein ∧ aufschiebendeWirkung ⟨2026, 11, 1⟩ .z1 true false .ja = some .ja
+      ∧ aufschiebendeWirkung ⟨2026, 11, 1⟩ .z12 true false .ja = some .ja := by decide
+
 end AustrianLawLean.StVG.Vollzugsgericht

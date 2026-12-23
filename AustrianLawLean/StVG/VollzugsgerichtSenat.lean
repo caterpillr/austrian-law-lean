@@ -442,4 +442,14 @@ theorem stvgEnthebungUndArten :
       ∧ reisekostenNachGebAG .bewaehrungshilfe = true ∧ reisekostenNachGebAG .strafvollzug = false ∧ bestellbarNachP18d false false false true = false
       ∧ ersteFunktionsperiode = ⟨2026, 1, 1⟩ := by decide
 
+/-- Die Zusammensetzung beider Senate, der Ausschluss und die Bestellung nach § 18d. -/
+theorem stvgSenatsbesetzungUndAusschluss :
+    entlassungssenat = [.laienrichter, .laienrichter, .vorsitzender] ∧ beschwerdesenat = [.laienrichter, .richter, .vorsitzender]
+      ∧ ausgeschlossenNachP18c .laienrichter true false false .nein = .ja ∧ ausgeschlossenNachP18c .laienrichter false true false .nein = .ja
+      ∧ ausgeschlossenNachP18c .laienrichter false false false .nein = .nein ∧ ausgeschlossenNachP18c .laienrichter false false false .ja = .ja
+      ∧ amtEndetNachAblauf ⟨2032, 1, 1⟩ ⟨2032, 1, 1⟩ ⟨2032, 4, 1⟩ = ⟨2032, 1, 1⟩
+      ∧ bestellbarNachP18d true false false true = true ∧ bestellbarNachP18d true true false true = false
+      ∧ bestellbarNachP18d true true true true = true ∧ bestellbarNachP18d true false false false = false
+      ∧ bestellbarNachP18d false false false true = false := by decide
+
 end AustrianLawLean.StVG.VollzugsgerichtSenat

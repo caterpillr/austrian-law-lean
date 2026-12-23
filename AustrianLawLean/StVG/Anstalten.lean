@@ -258,4 +258,7 @@ theorem stvgSonderanstaltenBeispiele :
       ∧ inAllgemeinerAnstalt none true = true ∧ geschlechtertrennungGewahrt false false = false ∧ geschlechtertrennungGewahrt false true = true
       ∧ inAnderenRaeumenZulaessig .absonderung = true ∧ inAnderenRaeumenZulaessig .andere = false := by decide
 
+/-- Genau 18 Monate brauchen keine Bestimmung der Anstalt. -/
+theorem stvgEinleitungGenau18Monate : einleitungImGefangenenhaus ⟨18, 0⟩ false false true .nein = .nein := by decide
+
 end AustrianLawLean.StVG.Anstalten

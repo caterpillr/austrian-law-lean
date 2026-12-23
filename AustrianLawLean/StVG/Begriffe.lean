@@ -279,4 +279,38 @@ theorem stvgJugendlicheNurSoweitJggNichtsAnderes (w : Wertung) :
     anwendung false w = .stvg ∧ anwendung true .ja = .jgg ∧ anwendung true .nein = .stvg ∧ anwendung true .offen = .offen := by
   cases w <;> decide
 
+/-- Strafurteil und Status verlangen jede ihrer Voraussetzungen. -/
+theorem stvgBegriffeVollstaendig :
+    istStrafurteil true true true = true ∧ istStrafurteil false true true = false ∧ istStrafurteil true false true = false
+      ∧ istStrafurteil true true false = false ∧ istStatus .strafgefangener true true false = true
+      ∧ istStatus .strafgefangener true false false = false ∧ istStatus .untergebrachter false false true = true
+      ∧ istStatus .untergebrachter true true false = false := by decide
+
+/-- Strafblock: Monate und Tage werden addiert, solange die Tage höchstens 30 sind. -/
+theorem stvgStrafblockGrenzen :
+    strafblockZeit [⟨6, 20⟩, ⟨4, 10⟩] = some ⟨10, 30⟩ ∧ strafblockZeit [⟨6, 20⟩, ⟨4, 11⟩] = none ∧ strafblockZeit [⟨2, 0⟩, ⟨3, 29⟩] = some ⟨5, 29⟩ := by
+  decide
+
+/-- Die Einheiten der Anrechnung. -/
+theorem stvgAnrechnungseinheiten :
+    anrechnungseinheiten true = [.monate, .tage, .stunden] ∧ anrechnungseinheiten false = [.tage, .stunden] := by decide
+
+/-- Bruchteile: Rest mit 30 Tagen je Monat, Übertrag bei 30 Tagen, keine Antwort ohne ganze Tage oder bei Nenner 0. -/
+theorem stvgBruchteilUebertrag :
+    bruchteil ⟨5, 20⟩ 2 3 = none ∧ bruchteil ⟨2, 9⟩ 2 3 = some ⟨1, 16⟩ ∧ bruchteil ⟨1, 30⟩ 1 1 = some ⟨2, 0⟩ ∧ bruchteil ⟨4, 0⟩ 1 0 = none
+      ∧ bruchteil ⟨3, 0⟩ 1 1 = some ⟨3, 0⟩ ∧ bruchteil ⟨0, 29⟩ 1 1 = some ⟨0, 29⟩ ∧ bruchteil ⟨5, 0⟩ 1 4 = none
+      ∧ bruchteil ⟨4, 0⟩ 3 4 = some ⟨3, 0⟩ ∧ bruchteil ⟨1, 0⟩ 2 3 = some ⟨0, 20⟩ := by decide
+
+/-- Reihenfolge ohne Auslandsregel: erst das frühere Einlangen, dann die frühere Rechtskraft, in beiden Richtungen; Ersatzfreiheitsstrafe auf jeder Seite; vor dem 1. November 2026 nichts zum Unterbrechen. -/
+theorem stvgReihungEinlangenUndRechtskraft :
+    let a : Vollzugsanordnung := ⟨false, ⟨2026, 1, 1⟩, ⟨2025, 1, 1⟩, ⟨6, 0⟩⟩
+    let spaeter : Vollzugsanordnung := { a with einlangen := ⟨2026, 2, 1⟩ }
+    let juenger : Vollzugsanordnung := { a with rechtskraft := ⟨2025, 6, 1⟩ }
+    reihung ⟨2026, 11, 1⟩ .nein a spaeter = .ersteZuerst ∧ reihung ⟨2026, 11, 1⟩ .nein spaeter a = .zweiteZuerst
+      ∧ reihung ⟨2026, 11, 1⟩ .nein a juenger = .ersteZuerst ∧ reihung ⟨2026, 11, 1⟩ .nein juenger a = .zweiteZuerst
+      ∧ reihung ⟨2026, 11, 1⟩ .nein a { a with ersatzfreiheitsstrafe := true } = .ersteZuerst
+      ∧ reihung ⟨2026, 11, 1⟩ .ja { a with dauer := ⟨6, 1⟩ } { a with dauer := ⟨6, 2⟩ } = .ersteZuerst
+      ∧ kuerzer ⟨6, 2⟩ ⟨6, 2⟩ = false ∧ kuerzer ⟨6, 0⟩ ⟨6, 1⟩ = true ∧ kuerzer ⟨6, 5⟩ ⟨7, 0⟩ = true ∧ kuerzer ⟨7, 0⟩ ⟨6, 5⟩ = false
+      ∧ unterbrechenFuerKuerzere ⟨2026, 10, 31⟩ .ja a a = .offen := by decide
+
 end AustrianLawLean.StVG.Begriffe
