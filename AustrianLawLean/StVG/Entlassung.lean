@@ -64,7 +64,7 @@ Abgefragt am 23. Dezember 2026 (RIS, Justiz): §§ 144a, 146, 149, 150a je 0 Tre
 * @nicht-modelliert p149/abs2/satz1: Ort der Entlassung (besonders vorgesehene Räume); Ordnungsvorschrift ohne Voraussetzung
 * @nicht-modelliert p149/abs2/satz3: Bad bei der Entlassung; unbedingte Folge der Entlassung ohne Voraussetzung, nichts zu berechnen
 * @nicht-modelliert p149/abs2/satz4: Abnahme der Anstaltskleidung und Anstaltssachen; unbedingte Folge ohne Voraussetzung
-* Die Durchsuchung nach § 102 Abs 2 (Paket 4) und die Sozialnetzkonferenz nach § 29e BewHG.
+* Die Durchsuchung nach § 102 Abs 2 (`StVG.Durchsuchung`) und die Sozialnetzkonferenz nach § 29e BewHG.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -172,7 +172,7 @@ inductive Merkblattinhalt where
 def merkblattInhalte (bedingteEntlassung : Bool) : List Merkblattinhalt :=
   [Merkblattinhalt.fortdauerndeRechtsnachteile, .verpflichtungen] ++ (if bedingteEntlassung then [.widerrufsgruende] else [])
 
-/-- § 149 Abs 2 Satz 2: Entkleiden und körperlich durchsuchen; § 102 Abs 2 gilt dem Sinne nach (Paket 4).
+/-- § 149 Abs 2 Satz 2: Entkleiden und körperlich durchsuchen; § 102 Abs 2 gilt dem Sinne nach (`StVG.Durchsuchung`).
 @key p149/abs2/satz2 -/
 def beiEntlassungDurchsuchen (entlassung : Bool) : Folge := Folge.angeordnet (Wertung.ofBool entlassung)
 

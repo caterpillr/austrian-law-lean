@@ -74,7 +74,7 @@ Abgefragt am 23. Dezember 2026 (RIS). Justiz: §§ 123 bis 128 je 0 Treffer, § 
 
 * @nicht-modelliert p123/t1: Programmsatz (unterschiedliche Vollzugsformen entwickeln); keine Rechtsfolge im Einzelfall
 * @nicht-modelliert p124/abs2: Abwägungsgebot bei der Gruppenbildung (‚möglichst‘); keine Voraussetzung und keine Rechtsfolge
-* @nicht-modelliert p124/abs5: Vorbehalt zugunsten der §§ 103, 114 und 116 Abs 2, die in anderen Paketen stehen (Paket 4 und 6)
+* @nicht-modelliert p124/abs5: Vorbehalt zugunsten der §§ 103, 114 und 116 Abs 2, die anderswo stehen (`StVG.Sicherheitsmassnahmen`, `StVG.Ordnungsstrafen`)
 
 Keine Rechtsauskunft. Siehe README.
 -/

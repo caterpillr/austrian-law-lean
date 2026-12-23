@@ -50,12 +50,12 @@ Abgefragt am 23. Dezember 2026 (RIS, Justiz): §§ 131 und 132 je 0 Treffer. VwG
 
 * **Was jedenfalls bleibt (`stvgAufnahmeGegenstaende`):** Ehering, Uhr und Lichtbilder nahestehender Personen bleiben auch dann, wenn Missbrauch oder mangelnde Überwachung sonst dagegen sprächen.
 
-**Annahmen:** Tatfragen sind Eingaben. Die Durchsuchung nach § 102 Abs 2 (Paket 4) wird nur verwiesen, nicht neu gerechnet. ‚Ausgeschlossen‘ gibt das Modul nur aus, wo der Text verbietet oder begrenzt; ordnet ein Satz etwas nur an oder räumt er es ein, ist der andere Fall ‚nicht geregelt‘.
+**Annahmen:** Tatfragen sind Eingaben. Die Durchsuchung nach § 102 Abs 2 (`StVG.Durchsuchung`) wird nur verwiesen, nicht neu gerechnet. ‚Ausgeschlossen‘ gibt das Modul nur aus, wo der Text verbietet oder begrenzt; ordnet ein Satz etwas nur an oder räumt er es ein, ist der andere Fall ‚nicht geregelt‘.
 
 ## Nicht modelliert
 
 * @nicht-modelliert p132/abs1/satz1: Ort der Aufnahme (besonders vorgesehene Räume); Ordnungsvorschrift ohne Voraussetzung
-* Die Art und Weise der Durchsuchung (§ 102 Abs 2, Paket 4) und die erkennungsdienstliche Behandlung nach dem Sicherheitspolizeigesetz.
+* Die Art und Weise der Durchsuchung (§ 102 Abs 2, `StVG.Durchsuchung`) und die erkennungsdienstliche Behandlung nach dem Sicherheitspolizeigesetz.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -98,7 +98,7 @@ def kindUnterhaltBeiAufnahme (kindBeiDerMutter : Bool) : Folge :=
 
 /-! ## § 132 Abs 1: Durchsuchung, Bad, Kleidung -/
 
-/-- § 132 Abs 1 Satz 2: Bei der Aufnahme entkleiden und durchsuchen; § 102 Abs 2 gilt dem Sinne nach (Paket 4).
+/-- § 132 Abs 1 Satz 2: Bei der Aufnahme entkleiden und durchsuchen; § 102 Abs 2 gilt dem Sinne nach (`StVG.Durchsuchung`).
 @key p132/abs1/satz2 -/
 def beiAufnahmeDurchsuchen (aufnahme : Bool) : Folge := Folge.angeordnet (Wertung.ofBool aufnahme)
 

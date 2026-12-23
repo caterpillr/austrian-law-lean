@@ -55,7 +55,7 @@ Abgefragt am 23. Dezember 2026 (RIS), nur Rechtssätze: Justiz je Bestimmung 0 T
 
 ## Nicht modelliert
 
-Die Vorschriften, die die säumige Behörde anzuwenden gehabt hätte; das Verfahren vor dem Gericht nach den §§ 16 bis 18 (`StVG.Vollzugsgericht`, `StVG.VollzugsgerichtSenat`); die Beschwerden nach den §§ 120 bis 121a (Paket 4).
+Die Vorschriften, die die säumige Behörde anzuwenden gehabt hätte; das Verfahren vor dem Gericht nach den §§ 16 bis 18 (`StVG.Vollzugsgericht`, `StVG.VollzugsgerichtSenat`); die Beschwerden nach den §§ 120 bis 121a (`StVG.Beschwerde`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
