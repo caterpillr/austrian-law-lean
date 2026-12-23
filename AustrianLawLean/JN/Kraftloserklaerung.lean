@@ -20,8 +20,10 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Seit wann.** § 115 in dieser Fassung seit 1. Jänner 2019 (Art. 5 BGBl. I Nr. 61/2019); die Fassung davor (`NOR12020912`, seit 1. März 1993)
-hatte die Abs 2a und 2b nicht. Hat ein Bezirksgericht vom 1. Jänner 2019 bis zur Kundmachung sich für ein Verfahren nach Abs 2a oder 2b
-für zuständig erachtet, bleibt es zuständig (Übergangsbestimmung; nicht modelliert).
+hatte die Abs 2a und 2b nicht. Die Kundmachung war am 22. Juli 2019, die Fassung gilt rückwirkend ab 1. Jänner 2019. „Hat sich im
+Zeitraum vom 1. Jänner 2019 bis zum Tag der Kundmachung dieses Bundesgesetzes ein Bezirksgericht für ein Amortisierungsverfahren im
+Sinn des § 115 Abs. 2a oder 2b JN für zuständig erachtet, so bleibt dieses Gericht weiter zuständig.“ (Art. 5 BGBl. I Nr. 61/2019;
+gerechnet in `weiterZustaendigesBezirksgericht`).
 
 Die Wörter der Bestimmung sind alt: ‚Amortisierung‘ (Kraftloserklärung), ‚Creditbücher‘.
 
@@ -53,7 +55,7 @@ Die Voraussetzungen und das Verfahren der Kraftloserklärung; das Kraftloserklä
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 115 JN, OGH RS0045955 | `jnKraftlosZustaendigkeit`
+-- Modultabelle: § 115 JN, OGH RS0045955 | `jnKraftlosZustaendigkeit`, `jnKraftlosUebergang2019`
 
 namespace AustrianLawLean.JN.Kraftloserklaerung
 
@@ -81,6 +83,9 @@ structure Antrag where
   besondereVorschrift : Option (Nat × Gerichtsart)
   /-- Sprengel des allgemeinen Gerichtsstands der ansuchenden Partei. -/
   ansuchende : List Nat
+  /-- Tag, an dem sich ein Bezirksgericht für dieses Verfahren für zuständig erachtet hat, und sein Sprengel; `none`: keines
+  (Art. 5 BGBl. I Nr. 61/2019). -/
+  bezirksgericht2019 : Option (Datum × Nat)
 
 /-- Welche Gerichtsart und welche Sprengel. -/
 structure Gericht115 where
@@ -91,6 +96,15 @@ structure Gericht115 where
   deriving DecidableEq, Repr
 
 def neu115 : Datum := ⟨2019, 1, 1⟩
+
+/-- Tag der Kundmachung des BGBl. I Nr. 61/2019. -/
+def kundmachung61von2019 : Datum := ⟨2019, 7, 22⟩
+
+/-- Art. 5 BGBl. I Nr. 61/2019 Satz 2: Sprengel des Bezirksgerichts, das weiter zuständig bleibt, weil es sich vom 1. Jänner 2019 bis
+zum 22. Juli 2019 (beide Tage eingeschlossen) für ein Verfahren nach § 115 Abs 2a oder 2b für zuständig erachtet hat.
+@key 10001697/art5/t1 -/
+def weiterZustaendigesBezirksgericht (befasst : Option (Datum × Nat)) : Option Nat :=
+  befasst.bind fun b => if Datum.le neu115 b.1 && Datum.le b.1 kundmachung61von2019 then some b.2 else none
 
 /-- § 115 Abs 4: Bezirksgericht am allgemeinen Gerichtsstand der ansuchenden Partei, soweit keine andere Vorschrift. -/
 def abs4 (a : Antrag) : Gericht115 :=
@@ -108,16 +122,30 @@ def abs4 (a : Antrag) : Gericht115 :=
 @key 10001697/p115/abs3
 @key 10001697/p115/abs4 -/
 def kraftlosGericht (a : Antrag) : Gericht115 :=
+  let neueRegel (neu : Gericht115) : Gericht115 :=
+    if Datum.lt a.am neu115 then abs4 a
+    else match weiterZustaendigesBezirksgericht a.bezirksgericht2019 with
+      | some s => ⟨.bezirksgericht, [s], false⟩
+      | none => neu
   match a.urkunde with
   | .staatsobligation s => ⟨.gerichtshofErsterInstanz, [s], false⟩
   | .wechsel z => ⟨.gerichtshofErsterInstanz, [z], true⟩
-  | .wertpapierUnternehmen sitz zweig =>
-    if Datum.lt a.am neu115 then abs4 a else ⟨.gerichtshofErsterInstanz, sitz :: zweig.toList, false⟩
-  | .inhaberpapierSonst orte =>
-    if Datum.lt a.am neu115 then abs4 a else ⟨.gerichtshofErsterInstanz, orte.head?.toList, false⟩
+  | .wertpapierUnternehmen sitz zweig => neueRegel ⟨.gerichtshofErsterInstanz, sitz :: zweig.toList, false⟩
+  | .inhaberpapierSonst orte => neueRegel ⟨.gerichtshofErsterInstanz, orte.head?.toList, false⟩
   | .sonstige => abs4 a
 
-def antrag (u : Urkunde) (tag : Datum) : Antrag := ⟨u, tag, none, [8]⟩
+def antrag (u : Urkunde) (tag : Datum) (befasst : Option (Datum × Nat) := none) : Antrag := ⟨u, tag, none, [8], befasst⟩
+
+/-- Art. 5 BGBl. I Nr. 61/2019: die Grenztage der Zuständigkeit schon befasster Bezirksgerichte. -/
+theorem jnKraftlosUebergang2019 :
+    weiterZustaendigesBezirksgericht (some (⟨2018, 12, 31⟩, 6)) = none ∧
+      weiterZustaendigesBezirksgericht (some (⟨2019, 1, 1⟩, 6)) = some 6 ∧
+      weiterZustaendigesBezirksgericht (some (⟨2019, 7, 22⟩, 6)) = some 6 ∧
+      weiterZustaendigesBezirksgericht (some (⟨2019, 7, 23⟩, 6)) = none ∧ weiterZustaendigesBezirksgericht none = none ∧
+      kraftlosGericht (antrag (.wertpapierUnternehmen 3 none) ⟨2019, 7, 22⟩ (some (⟨2019, 3, 1⟩, 6))) = ⟨.bezirksgericht, [6], false⟩ ∧
+      kraftlosGericht (antrag (.inhaberpapierSonst [5]) ⟨2019, 7, 23⟩ (some (⟨2019, 7, 23⟩, 6))) =
+        ⟨.gerichtshofErsterInstanz, [5], false⟩ ∧
+      kraftlosGericht (antrag (.wechsel 2) ⟨2019, 3, 1⟩ (some (⟨2019, 3, 1⟩, 6))) = ⟨.gerichtshofErsterInstanz, [2], true⟩ := by decide
 
 theorem jnKraftlosZustaendigkeit :
     kraftlosGericht (antrag (.staatsobligation 1) ⟨2026, 1, 1⟩) = ⟨.gerichtshofErsterInstanz, [1], false⟩ ∧

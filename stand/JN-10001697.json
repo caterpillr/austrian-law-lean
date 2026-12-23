@@ -1734,6 +1734,9 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/JN/Pflegschaftszustaendigkeit.lean"
+      ],
+      "historisch": [
+        "NOR40013440"
       ]
     },
     {
@@ -1853,7 +1856,8 @@
         "AustrianLawLean/JN/Familienzustaendigkeit.lean"
       ],
       "historisch": [
-        "NOR40013446"
+        "NOR40013446",
+        "NOR12020909"
       ]
     },
     {

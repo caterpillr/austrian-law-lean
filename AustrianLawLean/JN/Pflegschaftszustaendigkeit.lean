@@ -42,8 +42,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 **Seit wann.** § 108 für Anträge nach dem 31. Dezember 2004 (Art. 32 § 3 Abs 1 AußStr-BegleitG, BGBl. I Nr. 112/2003). § 109 rechnet
 nach der geltenden Fassung (Art. 17 § 1 BGBl. I Nr. 59/2017: Verfahren, die nach dem 30. Juni 2018 anhängig werden); die Kette stimmt nach
 dem RIS-Text mit den Fassungen seit 1. Mai 1983 (`NOR12020900`, `NOR40013439`) überein. §§ 109a und 109b in dieser Gestalt seit
-1. September 2017 (Art. 7 BGBl. I Nr. 130/2017; § 109a war bis dahin eine Anerkennungsregel, die nun § 109b ist); § 109b nennt den
-Erwachsenenschutz in den Fassungen seit 1. November 2013 (`NOR40154195`, `NOR40194100`). § 110 entspricht seit 1983 dem Text der früheren
+1. September 2017 (Art. 7 BGBl. I Nr. 130/2017; § 109a war bis dahin eine Anerkennungsregel, die nun § 109b ist). Die Anerkennungsregel
+zur Obsorge gibt es seit 1. März 2001 (`NOR40013440`); den Erwachsenenschutz nennen die Fassungen seit 1. November 2013
+(`NOR40154195`, `NOR40194100`). § 110 entspricht seit 1983 dem Text der früheren
 Fassung (`NOR12020902`), § 111 sachlich seit 1983. § 112 seit 1898.
 
 ## Rechtsprechung
@@ -59,7 +60,12 @@ Nicht abgefragt: VwGH und VfGH.
 * § 110, OGH **RS0133302** (`ECLI:AT:OGH0002:2020:RS0133302`, 6Ob125/20f): »1) Art 1 Abs 2 lit e) Brüssel IIa-VO erfasst die pflegschaftsgerichtliche Genehmigung des zugrundeliegenden Rechtsgeschäfts und die Genehmigung einer Klagsführung des Kindes. 2) Die Regelung der JN ist im Anwendungsbereich der Brüssel IIa-VO lediglich subsidiär anzuwenden.« Einordnung: Neben Brüssel IIa nur subsidiär; Eingabe `vorrang`.
 * § 110, OGH **RS0102769** (`ECLI:AT:OGH0002:1996:RS0102769`, 3Ob2008/96g): »Vermögen im Sinn des § 110 Abs 1 Z 3 JN ist zwar auch eine bei einem österreichischen Gericht geltend gemachte oder geltend zu machende Forderung. § 110 Abs 1 Z 3 JN ist aber teleologisch dahin zu reduzieren, daß für einen prozeßunfähigen Ausländer, für den sein Heimatstaat die erforderlichen Maßnahmen nicht getroffen hat, zwecks Einbringung einer Klage vor einem österreichischen Gericht nur dann ein Sachwalter zu bestellen ist, wenn er fürsorgebedürftig ist, das heißt, wenn es sich um dringende Maßnahmen gerade in bezug auf diese Forderung handelt.« Einordnung: Einschränkende Auslegung der Z 3; nicht modelliert.
 * § 111, OGH **RS0046164** (`ECLI:AT:OGH0002:1971:RS0046164`, 5Ob71/71): »Trotz Rechtskraft des Übertragungsbeschlusses bleibt die Zuständigkeit des bisherigen Pflegschaftsgerichtes und damit seine Verpflichtung, das Verfahren weiterzuführen solange aufrecht, bis das andere Gericht die Pflegschaftssache übernimmt oder die Übertragung vom gemeinsamen Oberlandesgericht bzw dem OGH genehmigt wird.« Einordnung: Bis zur Übernahme oder Genehmigung bleibt das übertragende Gericht zuständig.
-* § 111, OGH **RS0046972** (`ECLI:AT:OGH0002:1973:RS0046972`, 5Ob236/73): »Ein Antrag, über den noch nicht entschieden wurde, ist kein stichhältiger Grund, die Übernahme der Pflegschaftssache zu verweigern. Es würde dem Zweck des § 111 JN weitgehend zunichte machen, wenn die Parteien eine im Interesse der Pflegebefohlenen notwendige Übertragung der Zuständigkeit dadurch verhindern könnten, dass sie laufend unbegründete Anträge stellen.« Einordnung: Offene Anträge hindern die Übertragung nicht; keine Eingabe dafür.
+* § 111, OGH **RS0046972** (`ECLI:AT:OGH0002:1973:RS0046972`, 5Ob236/73): »Ein Antrag, über den noch nicht entschieden wurde, ist kein stichhältiger Grund, die Übernahme der Pflegschaftssache zu verweigern. Es würde dem Zweck des § 111 JN weitgehend zunichte machen, wenn die Parteien eine im Interesse der Pflegebefohlenen notwendige Übertragung der Zuständigkeit dadurch verhindern könnten, dass sie laufend unbegründete Anträge stellen.« Einordnung: Betrifft die Weigerung des übernehmenden Gerichts; keine Aussage, dass offene Anträge nie gegen die Übertragung sprechen.
+* § 111, OGH **RS0047027** (`ECLI:AT:OGH0002:1994:RS0047027`, 4Nd501/94): »Ist über den Antrag eines Elternteils, ihm allein die Obsorge über das Kind zuzuweisen, noch nicht entschieden, dann ist die Übertragung der Zuständigkeit an ein anderes Gericht in aller Regel unzweckmäßig.« Einordnung: Zur Zweckmäßigkeit (Abs 1); gehört zur Eingabe `imInteresse`.
+* § 111, OGH **RS0047032** (`ECLI:AT:OGH0002:1992:RS0047032`, 5Nd512/92): »Offene Anträge (hier: bezüglich Zuteilung der Obsorge beziehungsweise Änderung des Besuchsrechtes) sprechen im Allgemeinen nicht gegen eine Zuständigkeitsübertragung, es sei denn, dem übertragenden Gericht käme zur Entscheidung eine besondere Sachkenntnis zu.« Einordnung: Regel mit Ausnahme zur Zweckmäßigkeit; gehört zur Eingabe `imInteresse`, zusammen mit RS0047027.
+* § 111, OGH **RS0046967** (`ECLI:AT:OGH0002:1987:RS0046967`, 5Nd506/87): »Eine Übertragung der Zuständigkeit von einem inländischen Gericht an ein anderes inländisches kommt bei einem österreichischen Minderjährigen mit gewöhnlichem Aufenthalt im Ausland erst in Betracht, wenn die Fortsetzung des Verfahrens im Sinne des § 110 Abs 2 JN geboten ist.« Einordnung: Vorrang der Frage nach § 110 Abs 2 vor der Übertragung; nicht gesondert modelliert, gehört zur Eingabe `imInteresse`.
+* § 111, OGH **RS0128772** (`ECLI:AT:OGH0002:2013:RS0128772`, 2Nc5/13b): »Gibt das Gericht, dem die Zuständigkeit übertragen wurde, seine Weigerung dem übertragenden Gericht kund, so ist der Übertragungsbeschluss den Parteien zuzustellen und seine Rechtskraft abzuwarten. Danach ist der Akt dem gemeinsam übergeordneten Gericht zur Entscheidung nach § 111 Abs 2 JN vorzulegen.« Einordnung: Nach einer Weigerung zählt die Genehmigung erst nach Rechtskraft; Eingabe `beschlussRechtskraeftig`.
+* § 111, OGH **RS0047067** (`ECLI:AT:OGH0002:1981:RS0047067`, 8Nd503/81): »Ohne rechtskräftigen Übertragungsbeschluss nach § 111 Abs 1 JN kommt eine Entscheidung des OGH (nach § 111 Abs 2 JN) nicht in Betracht (6 Nd 539/78, 6 Nd 542/78).« Einordnung: Ebenso; Eingabe `beschlussRechtskraeftig`.
 * § 111, OGH **RS0107254** (`ECLI:AT:OGH0002:1997:RS0107254`, 7Ob2435/96f): »Die Übertragung der Zuständigkeit gemäß § 111 Abs 1 JN setzt voraus, dass das übertragende Gericht auch bisher nach dem Gesetz zur Besorgung der Sachwalterschaftssache zuständig war. Andernfalls hat es in jeder Lage des Verfahrens seine Unzuständigkeit auszusprechen und die Sache an das zuständige Gericht zu überweisen.« Einordnung: Nur das zuständige Gericht kann übertragen; Eingabe `uebertragendesGerichtZustaendig`.
 * § 111, OGH **RS0047013** (`ECLI:AT:OGH0002:1979:RS0047013`, 1Nd506/79): »Wenn das andere Gericht die Übernahme der Zuständigkeit auf Grund neuer Umstände mit der Begründung verweigert, daß die Voraussetzungen des § 111 Abs 1 JN nicht gegeben sind, kann das bisherige Pflegschaftsgericht die Fortdauer seiner Zuständigkeit anerkennen, indem es den Übertragungsbeschluß widerruft. Die Rechtskraft des Übertragungsbeschlusses steht dem nicht im Wege, wenn sich der maßgebliche Sachverhalt geändert hat.« Einordnung: Die Übertragung kann widerrufen werden; nicht modelliert.
 * § 111, OGH **RS0123194** (`ECLI:AT:OGH0002:2008:RS0123194`, 3Nc1/08i): »§ 111 JN ist auf Unterhaltsverfahren volljähriger Kinder weder unmittelbar noch im Wege der Analogie anwendbar. Der volljährige Antragsteller steht nicht mehr unter dem besonderen pflegschaftsbehördlichen Schutz, den das Gesetz Minderjährigen zukommen lässt.« Einordnung: Die Rechtsprechung zu § 111 betrifft bei Erwachsenen nicht den Unterhalt; nicht modelliert.
@@ -74,7 +80,8 @@ Die Treffer zu § 109a betreffen die frühere Anerkennungsregel.
 
 * § 108 Abs 2 sagt, das Gericht des laufenden Verfahrens sei ‚auch‘ zuständig. Ob es Abs 1 verdrängt, lässt das Modell offen und nennt
   beide.
-* § 111 Abs 2 verlangt bei Weigerung die Genehmigung des höheren Gerichts; ob und wann eine Weigerung vorliegt, ist Eingabe.
+* § 111 Abs 2 verlangt bei Weigerung die Genehmigung des höheren Gerichts; ob und wann eine Weigerung vorliegt, ist Eingabe. Die
+  Rechtskraft des Übertragungsbeschlusses nennt der Text nicht; die Rechtsprechung verlangt sie vor der Vorlage (RS0128772, RS0047067).
 
 ## Befunde
 
@@ -84,6 +91,8 @@ Die Treffer zu § 109a betreffen die frühere Anerkennungsregel.
 ## Annahmen
 
 * Die Sprengel sind nur inländische.
+* Die Übernahme macht die Übertragung nach dem Modell ohne Rücksicht auf die Rechtskraft wirksam; ob sie vor der Rechtskraft wirkt, ist
+  nicht geprüft.
 
 ## Nicht modelliert
 
@@ -245,10 +254,10 @@ inductive Ergebnis109b where
   deriving DecidableEq, Repr
 
 /-- § 109b: Anerkennung und Vollstreckbarerklärung beim Gericht des § 109, soweit nicht Völkerrecht oder Unionsrecht anderes bestimmen.
-Erwachsenenschutz erst ab 1. November 2013.
+Die Regel gibt es erst seit 1. März 2001, den Erwachsenenschutz erst seit 1. November 2013.
 @key 10001697/p109b/t1 -/
 def anerkennungsgericht (antragAm : Datum) (art : Entscheidung109b) (vorrang : Wertung) (p : Schutzperson) (l : Lage109) : Ergebnis109b :=
-  if art == .erwachsenenschutz && Datum.lt antragAm ⟨2013, 11, 1⟩ then .gericht .nichtInKraft
+  if Datum.lt antragAm ⟨2001, 3, 1⟩ || (art == .erwachsenenschutz && Datum.lt antragAm ⟨2013, 11, 1⟩) then .gericht .nichtInKraft
   else match vorrang with
     | .ja => .nachVorrangigemRecht
     | .offen => .offen
@@ -269,7 +278,9 @@ theorem jnAnerkennungsgericht :
       anerkennungsgericht ⟨2026, 1, 1⟩ .obsorgeOderKontakte .offen .minderjaehrig beispielLage = .offen ∧
       anerkennungsgericht ⟨2013, 10, 31⟩ .erwachsenenschutz .nein .sonstigeSchutzberechtigte beispielLage = .gericht .nichtInKraft ∧
       anerkennungsgericht ⟨2013, 11, 1⟩ .erwachsenenschutz .nein .sonstigeSchutzberechtigte beispielLage = .gericht (.sprengel [1]) ∧
-      anerkennungsgericht ⟨2000, 1, 1⟩ .obsorgeOderKontakte .nein .minderjaehrig beispielLage = .gericht (.sprengel [1]) := by decide
+      anerkennungsgericht ⟨2000, 1, 1⟩ .obsorgeOderKontakte .nein .minderjaehrig beispielLage = .gericht .nichtInKraft ∧
+      anerkennungsgericht ⟨2001, 2, 28⟩ .obsorgeOderKontakte .nein .minderjaehrig beispielLage = .gericht .nichtInKraft ∧
+      anerkennungsgericht ⟨2001, 3, 1⟩ .obsorgeOderKontakte .nein .minderjaehrig beispielLage = .gericht (.sprengel [1]) := by decide
 
 /-! ## § 110 -/
 
@@ -277,7 +288,8 @@ structure Bezug110 where
   oesterreicher : Bool
   gewoehnlicherAufenthaltInland : Bool
   aufenthaltInland : Bool
-  dringendeMassnahme : Bool
+  /-- Geht es um dringende Maßnahmen (Wertung)? -/
+  dringendeMassnahme : Wertung
   vermoegenInland : Bool
   massnahmeBetrifftDiesesVermoegen : Bool
   /-- Regelt Unionsrecht oder ein Übereinkommen die Frage? -/
@@ -291,9 +303,11 @@ structure Bezug110 where
 def pflegschaftGerichtsbarkeit (b : Bezug110) : Gerichtsbarkeit :=
   if b.vorrang then .nachVorrangigemRecht
   else
-    if b.oesterreicher || b.gewoehnlicherAufenthaltInland || (b.dringendeMassnahme && b.aufenthaltInland) ||
-        (b.vermoegenInland && b.massnahmeBetrifftDiesesVermoegen) then .besteht
-    else .nichtNachDiesemAbsatz
+    let sicher := b.oesterreicher || b.gewoehnlicherAufenthaltInland || (b.vermoegenInland && b.massnahmeBetrifftDiesesVermoegen)
+    match (Wertung.ofBool sicher).oder (b.dringendeMassnahme.und (Wertung.ofBool b.aufenthaltInland)) with
+    | .ja => .besteht
+    | .nein => .nichtNachDiesemAbsatz
+    | .offen => .offen
 
 inductive Absehen where
   /-- Das Gericht darf vom Verfahren absehen (Ermessen). -/
@@ -312,37 +326,46 @@ def absehen (auslaender aufenthaltOderVermoegenImAusland : Bool) (auslandsmassna
     | .nein => .keinAbsehen
     | .offen => .offen
 
-/-- § 110 Abs 2 Satz 2: Bei einem österreichischen Minderjährigen ist vorher die Bezirksverwaltungsbehörde am Gerichtssitz zu hören.
+/-- § 110 Abs 2 Satz 2: Bei einem österreichischen Minderjährigen ist vor der Entscheidung über das Absehen (Satz 1) die
+Bezirksverwaltungsbehörde am Gerichtssitz zu hören. Die Pflicht hängt nicht davon ab, wie diese Entscheidung ausfällt; sie besteht, sobald
+Satz 1 anwendbar ist, also bei gewöhnlichem Aufenthalt oder Vermögen im Ausland.
 @key 10001697/p110/abs2/satz2 -/
-def bezirksverwaltungsbehoerdeZuHoeren (oesterreichischerMinderjaehriger : Bool) (a : Absehen) : Bool :=
-  oesterreichischerMinderjaehriger && a == .darfAbsehen
+def bezirksverwaltungsbehoerdeZuHoeren (oesterreichischerMinderjaehriger aufenthaltOderVermoegenImAusland : Bool) : Bool :=
+  oesterreichischerMinderjaehriger && aufenthaltOderVermoegenImAusland
 
-def ohne110 : Bezug110 := ⟨false, false, false, false, false, false, false⟩
+def ohne110 : Bezug110 := ⟨false, false, false, .nein, false, false, false⟩
 
 theorem jnPflegschaftGerichtsbarkeit :
     pflegschaftGerichtsbarkeit ohne110 = .nichtNachDiesemAbsatz ∧
       pflegschaftGerichtsbarkeit { ohne110 with oesterreicher := true } = .besteht ∧
       pflegschaftGerichtsbarkeit { ohne110 with gewoehnlicherAufenthaltInland := true } = .besteht ∧
       pflegschaftGerichtsbarkeit { ohne110 with aufenthaltInland := true } = .nichtNachDiesemAbsatz ∧
-      pflegschaftGerichtsbarkeit { ohne110 with aufenthaltInland := true, dringendeMassnahme := true } = .besteht ∧
+      pflegschaftGerichtsbarkeit { ohne110 with aufenthaltInland := true, dringendeMassnahme := .ja } = .besteht ∧
+      pflegschaftGerichtsbarkeit { ohne110 with aufenthaltInland := true, dringendeMassnahme := .offen } = .offen ∧
+      pflegschaftGerichtsbarkeit { ohne110 with oesterreicher := true, dringendeMassnahme := .offen } = .besteht ∧
       pflegschaftGerichtsbarkeit { ohne110 with vermoegenInland := true } = .nichtNachDiesemAbsatz ∧
       pflegschaftGerichtsbarkeit { ohne110 with vermoegenInland := true, massnahmeBetrifftDiesesVermoegen := true } = .besteht ∧
-      pflegschaftGerichtsbarkeit { ohne110 with dringendeMassnahme := true } = .nichtNachDiesemAbsatz ∧
+      pflegschaftGerichtsbarkeit { ohne110 with dringendeMassnahme := .ja } = .nichtNachDiesemAbsatz ∧
+      pflegschaftGerichtsbarkeit { ohne110 with dringendeMassnahme := .offen } = .nichtNachDiesemAbsatz ∧
       pflegschaftGerichtsbarkeit { ohne110 with massnahmeBetrifftDiesesVermoegen := true } = .nichtNachDiesemAbsatz ∧
       pflegschaftGerichtsbarkeit { ohne110 with oesterreicher := true, vorrang := true } = .nachVorrangigemRecht := by decide
 
 theorem jnAbsehen :
     absehen false false .ja = .keinAbsehen ∧ absehen true false .ja = .darfAbsehen ∧ absehen false true .ja = .darfAbsehen ∧
       absehen true true .nein = .keinAbsehen ∧ absehen true true .offen = .offen ∧
-      bezirksverwaltungsbehoerdeZuHoeren true .darfAbsehen = true ∧ bezirksverwaltungsbehoerdeZuHoeren false .darfAbsehen = false ∧
-      bezirksverwaltungsbehoerdeZuHoeren true .keinAbsehen = false := by decide
+      bezirksverwaltungsbehoerdeZuHoeren true true = true ∧ bezirksverwaltungsbehoerdeZuHoeren false true = false ∧
+      bezirksverwaltungsbehoerdeZuHoeren true false = false := by decide
 
 /-! ## § 111 -/
 
-/-- Stand einer Übertragung. -/
+/-- § 111 Abs 1: Darf übertragen werden? Nur das zuständige Gericht (RS0107254) und nur, wenn es im Interesse der schutzberechtigten
+Person gelegen erscheint. Das betrifft den Beschluss, nicht seine Wirksamkeit (Abs 2).
+@key 10001697/p111/abs1 -/
+def uebertragungZulaessig (uebertragendesGerichtZustaendig : Bool) (imInteresse : Wertung) : Wertung :=
+  (Wertung.ofBool uebertragendesGerichtZustaendig).und imInteresse
+
+/-- Stand einer Übertragung nach dem Beschluss. -/
 inductive Uebertragung where
-  /-- Nicht zulässig oder nicht vom zuständigen Gericht. -/
-  | nichtZulaessig
   /-- Noch nicht wirksam; das übertragende Gericht bleibt zuständig (RS0046164). -/
   | nochBeimUebertragenden
   | beimAnderen
@@ -356,31 +379,36 @@ inductive Antwort where
   | weigert (genehmigtDurchHoeheres : Option Bool)
   deriving DecidableEq, Repr
 
-/-- § 111 Abs 1 und 2: Übertragung im Interesse der schutzberechtigten Person, wirksam mit Übernahme oder mit Genehmigung nach
-Weigerung.
-@key 10001697/p111/abs1
+/-- § 111 Abs 2: Wirksam wird die Übertragung mit der Übernahme durch das andere Gericht oder, nach dessen Weigerung, mit der
+Genehmigung des höheren Gerichts. Die Genehmigung setzt den rechtskräftigen Übertragungsbeschluss voraus (RS0128772, RS0047067).
 @key 10001697/p111/abs2/satz1
 @key 10001697/p111/abs2/satz2 -/
-def uebertragung (uebertragendesGerichtZustaendig : Bool) (imInteresse : Wertung) (antwort : Antwort) : Uebertragung :=
-  if !uebertragendesGerichtZustaendig then .nichtZulaessig
-  else match imInteresse with
-    | .nein => .nichtZulaessig
+def uebertragung (beschlussRechtskraeftig : Wertung) (antwort : Antwort) : Uebertragung :=
+  match antwort with
+  | .ausstehend => .nochBeimUebertragenden
+  | .uebernimmt => .beimAnderen
+  | .weigert (some true) =>
+    match beschlussRechtskraeftig with
+    | .ja => .beimAnderen
+    | .nein => .nochBeimUebertragenden
     | .offen => .offen
-    | .ja => match antwort with
-      | .ausstehend => .nochBeimUebertragenden
-      | .uebernimmt => .beimAnderen
-      | .weigert (some true) => .beimAnderen
-      | .weigert _ => .nochBeimUebertragenden
+  | .weigert _ => .nochBeimUebertragenden
 
 theorem jnUebertragungWirksam :
-    uebertragung true .ja .uebernimmt = .beimAnderen ∧ uebertragung true .ja .ausstehend = .nochBeimUebertragenden ∧
-      uebertragung true .ja (.weigert (some true)) = .beimAnderen ∧ uebertragung true .ja (.weigert (some false)) = .nochBeimUebertragenden ∧
-      uebertragung true .ja (.weigert none) = .nochBeimUebertragenden ∧ uebertragung false .ja .uebernimmt = .nichtZulaessig ∧
-      uebertragung true .nein .uebernimmt = .nichtZulaessig ∧ uebertragung true .offen .uebernimmt = .offen := by decide
+    uebertragung .ja .uebernimmt = .beimAnderen ∧ uebertragung .ja .ausstehend = .nochBeimUebertragenden ∧
+      uebertragung .nein .uebernimmt = .beimAnderen ∧ uebertragung .ja (.weigert (some true)) = .beimAnderen ∧
+      uebertragung .nein (.weigert (some true)) = .nochBeimUebertragenden ∧ uebertragung .offen (.weigert (some true)) = .offen ∧
+      uebertragung .ja (.weigert (some false)) = .nochBeimUebertragenden ∧ uebertragung .ja (.weigert none) = .nochBeimUebertragenden := by
+  decide
+
+theorem jnUebertragungZulaessig :
+    uebertragungZulaessig true .ja = .ja ∧ uebertragungZulaessig true .nein = .nein ∧ uebertragungZulaessig true .offen = .offen ∧
+      uebertragungZulaessig false .ja = .nein := by decide
 
 /-! ## § 112 -/
 
 /-- § 112 Abs 1 und 2: besondere Vorschriften gehen vor; sonst das Bezirksgericht am allgemeinen Gerichtsstand der ansuchenden Partei.
+Reiner Verweis: Welches Gericht besondere Vorschriften bestimmen, ist Eingabe.
 @key 10001697/p112/abs1
 @key 10001697/p112/abs2 -/
 def kuratorGericht (besondereVorschrift : Option (List Nat)) (allgemeinAnsuchende : List Nat) : Angebot :=

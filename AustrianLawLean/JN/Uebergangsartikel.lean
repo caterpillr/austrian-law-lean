@@ -59,7 +59,7 @@ Ein Tag der Klage, Entscheidung, Faktura oder Verfügung ist ein Kalendertag; Po
 * @nicht-modelliert 10001697/art32@NOR12160346/z8/satz2: Anmerkung des RIS zu anderen Artikeln der Sammelnovelle.
 * @nicht-modelliert 10001697/art32@NOR12160346/z14/satz2: Anmerkung des RIS zu anderen Artikeln der Sammelnovelle.
 * @nicht-modelliert 10001697/art32@NOR40071238/t1/satz1: Einleitung ‚Soweit … keine besonderen Regelungen getroffen werden‘ mit RIS-Anmerkung zu Abs 1 (ABGB).
-* @nicht-modelliert 10001697/art5/t1: Inkrafttreten des § 115 und weiter zuständige Gerichte (BGBl. I Nr. 61/2019): wird in `JN.Kraftloserklaerung` (Paket 4) gerechnet, dort folgt der Schlüssel.
+* Inkrafttreten des § 115 und weiter zuständige Gerichte (Art. 5 BGBl. I Nr. 61/2019): gerechnet in `JN.Kraftloserklaerung`.
 * @nicht-modelliert 10001697/art96/z1/satz1: Allgemeines Inkrafttreten mit 1. Jänner 2002; für die JN ist Z 13 der Stichtag, gerechnet in `JN.Streitwert`.
 * @nicht-modelliert 10001697/art96/z1/satz2: Anmerkung des RIS zu anderen Rechtsvorschriften.
 * @nicht-modelliert 10001697/art96/z13/satz2: Anmerkung des RIS zu anderen Rechtsvorschriften.

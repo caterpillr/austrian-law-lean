@@ -28,7 +28,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 23. Dezember 2026, Justiz: § 100 (7 Treffer), § 102 (2), § 103 (0). Nicht abgefragt: VwGH und VfGH.
 
 * § 102, OGH **RS0134535** (`ECLI:AT:OGH0002:2023:RS0134535`, 1Nc86/23x): »Wird ein einheitlicher Schaden geltend gemacht und bezieht sich das behauptete schuldhafte Verhalten (eines Organs) auf mehrere Gerichtshofsprengel, ist jedes Landesgericht zuständig, in dessen Sprengel die Rechtsverletzung ebenfalls stattgefunden hat.« Einordnung: Zur Wahl unter mehreren Gerichten; bestätigt die Wahl des Klägers.
-* § 102, OGH **RS0045041** (`ECLI:AT:OGH0002:1990:RS0045041`, 3Ob609/89): »Die Vereinbarung eines Schiedsgerichts begründet im Zweifel keine bloße Wahlzuständigkeit.« Einordnung: Zur Bindung an die getroffene Wahl; nicht gesondert modelliert.
+* § 102, OGH **RS0045041** (`ECLI:AT:OGH0002:1990:RS0045041`, 3Ob609/89): »Die Vereinbarung eines Schiedsgerichts begründet im Zweifel keine bloße Wahlzuständigkeit.« Einordnung: Zur Auslegung einer Schiedsvereinbarung, nicht zur Bindung an die Wahl nach § 102; nicht modelliert.
 
 Die Treffer zu § 100 betreffen überwiegend den früheren § 100 (vor 1983 und 1985) und sind nicht herangezogen.
 

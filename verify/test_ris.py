@@ -52,6 +52,8 @@ UEBERGANGSPARAGRAPHEN = {
     # LiegTeilG §§ 7 und 8: daneben die §§ 7 und 8 aus dRGBl. I S 216/1944
     (None, "10001787", "§", "7"): {"NOR12023813", "NOR12160185"},
     (None, "10001787", "§", "8"): {"NOR12023814", "NOR12160186"},
+    # JN § 16: daneben § 16 aus BGBl. Nr. 20/1949
+    (None, "10001697", "§", "16"): {"NOR40243721", "NOR12160151"},
     # AußStrG § 207s: 2025 zweimal vergeben (BGBl. I Nr. 25/2025 zu § 128 Abs 3, BGBl. I Nr. 50/2025 zu § 146 Abs 4), beide in Geltung
     (None, "20003047", "§", "207s"): {"NOR40270044", "NOR40271291"},
 }
