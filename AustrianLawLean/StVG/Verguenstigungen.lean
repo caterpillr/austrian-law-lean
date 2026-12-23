@@ -269,7 +269,8 @@ theorem stvgSubjektivesRechtOffen :
       ∧ ausfertigungVerlangbar .sonstige .ja = .offen ∧ ausfertigungVerlangbar .sonstige .offen = .offen
       ∧ bescheidNoetig .sonstige .offen .nein = some .offen ∧ bescheidNoetig .p121 .nein .nein = some .ja
       ∧ bescheidNoetig .p17 .ja .ja = some .nein ∧ formlos .p116 .nein .nein = some .nein
-      ∧ formlos .p17 .ja .ja = some .nein ∧ bescheidNoetig .ordnungsstrafverfuegung .ja .ja = none := by decide
+      ∧ formlos .p17 .ja .ja = some .nein ∧ bescheidNoetig .ordnungsstrafverfuegung .ja .ja = none
+      ∧ ausfertigungVerlangbar .ordnungsstrafverfuegung .ja = .nein := by decide
 
 /-- Lockerungen, Betreuung durch Dritte, Verlassen, Anrede, Entzug. -/
 theorem stvgVollzugsalltagBeispiele :

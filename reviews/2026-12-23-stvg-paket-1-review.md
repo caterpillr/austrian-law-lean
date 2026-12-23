@@ -160,3 +160,42 @@ Nicht gemacht.
 Klasse 1: 8 (Befunde 1 bis 8). Klasse 2: 6 (9 bis 14). Klasse 3: 0. Klasse 4: 6 (15 bis 20). Zusammen 20.
 
 **Urteil: nicht reif.**
+
+## Erledigung
+
+Jeder Befund wurde am Normtext (RIS) und an den Entscheidungen nachgeprüft; alle 20 tragen. Gebaut wurden nur die geänderten Module und ihre Aufrufer (`--wfail`), kein Gate, kein Vollbau.
+
+| Befund | Erledigung |
+|---|---|
+| 1 | VwGH 97/20/0076 im Volltext gelesen: Anspruch auf die in § 24 Abs 3 angeführte Vergünstigung; für nicht angeführte offengelassen. Text berichtigt, falsche Spannung gestrichen. Keine Funktion rechnete die falsche Ansicht (`verguenstigungZuGewaehren` kennt keine Wahl der Art). |
+| 2 | Die drei Rechtssätze sowie RS0134296 (keine Stichtage) stehen bei § 4; neue Spannung ‚Halbe und zwei Drittel‘ (Art: Gerichte); die besonderen Gründe bleiben Eingabe. |
+| 3 | `fluchtdatenPflicht`, `drittdatenLoeschfristJahre`, `ersuchenZulaessig`, `betreuungsstelleDarfUebermitteln`, `ersuchenZuBegruenden`, `verweigerungZulaessig`, `gesundheitsdatenZulaessig`, `betreuungDurch` nehmen den Tag über `Geltung.fassung`. §§ 15d, 20a und § 15b Abs 4a gab es vor dem 1. 11. 2026 nicht; die Fristen des § 15c Abs 5 galten ab dem 25. 5. 2018 schon gleich, außer für die Z 5 (Hausarrest), davor ist nichts gelesen. Grenztage in Sätzen. |
+| 4 | `aufschubNachAbs2Verfahren` hat die Eingabe `verfahrenAnhaengig`; ohne Verfahren kein Aufschub nach Abs 2. |
+| 5 | `andererZweckZulaessig` verlangt den in § 36 Abs 1 DSG angeführten Zweck als Wertung. |
+| 6 | `bescheidNoetig` und `formlos` nehmen ‚anderes bestimmt‘ und ‚subjektives Recht verfolgt‘ als Wertungen; die Ordnungsstrafverfügung (§ 116a) gibt `none`; bei subjektivem Recht offen (VwGH 95/20/0750 gegen den Wortlaut, neue Spannung, Art: Höchstgericht). `ausfertigungVerlangbar` ebenso. |
+| 7 | Konstruktor heißt `geflohenBisWiedereinlieferung`; RS0087272, RS0087280, RS0087284 nach ihrem Sachverhalt. Die Aussage zur Wiederfestnahme vor der Überstellung ist gestrichen. |
+| 8 | Vorbehalt nach § 5 Abs 3 in der Antwort, in Sätzen geprüft. |
+| 9 | `Voraussetzungen.zweckStrafvollzug`, gilt für Insassen- und Drittdaten. |
+| 10 | `Adressat` (Aufzählung samt ‚andere Stelle‘ = nach § 15d nein) und rechtmäßige Verarbeitung als Wertung (Lesart: gilt für alle genannten Stellen). |
+| 11 | `gericht` und `besetzung` nehmen `abweichendNachP179`; Ergebnis `nachP179` (nur bei Z 12). |
+| 12 | `hoechstdauer` nimmt `ZweckZ2`; länger als ein Jahr nur für das spätere Fortkommen (`stvgLaengerAlsEinJahrNurFortkommen`). |
+| 13 | `krankenanstaltErforderlichenfalls` nimmt die Erforderlichkeit als Wertung. |
+| 14 | Spannung nennt RS0087418 (1976, ohne Aussage zur Fassung) und OLG Linz 9 Bs 222/26z; ‚Pflicht‘ als strittig gekennzeichnet, Gegenlesart `aufschubErmessensLesart`, `stvgErmessenStreitig`. |
+| 15 | Satz zu § 7 Abs 3 in der Antwort, in Sätzen geprüft. |
+| 16 | Überschrift ‚Schwanger vor dem Haftantritt‘. |
+| 17 | Kopftexte in `Aufschub` und `Strafzeit` berichtigt. |
+| 18 | RS0087422 wörtlich; RS0087363, RS0143701, RS0087474 getrennt. |
+| 19 | Erläuterungen zur Regierungsvorlage 625 BlgNR XXVIII. GP (‚Zu Z 8, 19, 22 und 24‘) gelesen: zum Wegfall der Z 3 und 3a nichts. Übergangstabelle und `Geltung` berichtigt. |
+| 20 | VwGH 2005/06/0072 ohne die Jahresschranke, getrennt geführt. |
+
+Zusatzfrage 16: RS0087424 (Ersatzfreiheitsstrafen) und RS0087426 (teilbedingte Strafen) sind einschlägig und stehen bei § 6.
+
+**Geänderte Signaturen:** `aufschubNachAbs2Verfahren`, `hoechstdauer`, `krankenanstaltErforderlichenfalls`, `betreuungDurch`, `bescheidNoetig`, `formlos`, `ausfertigungVerlangbar`,
+`andererZweckZulaessig`, `fluchtdatenPflicht`, `drittdatenLoeschfristJahre`, `ersuchenZulaessig`, `betreuungsstelleDarfUebermitteln`, `ersuchenZuBegruenden`, `verweigerungZulaessig`, `gesundheitsdatenZulaessig`,
+`gericht`, `besetzung`, Struktur `Voraussetzungen`, Konstruktoren `Gericht.nachP179`, `Besetzung.nachP179`, `Haftlage.geflohenBisWiedereinlieferung`. Neu: `aufschubErmessensLesart`, `ZweckZ2`, `Adressat`.
+Keine der geänderten Definitionen wird außerhalb der Module dieses Pakets verwendet. Die Module sind noch nicht veröffentlicht, deshalb keine Zeile in `CORRECTIONS.md`.
+
+**Mutation** (`tools/mutiere.py`, `-j 1`, nur die geänderten und neuen Definitionen): 130 gültige Mutanten; im ersten Lauf 11 Überlebende. Zehn vertauschen nur die Argumente einer symmetrischen Verknüpfung (gleichwertig); einer
+(`ausfertigungVerlangbar` bei der Ordnungsstrafverfügung) war eine Testlücke, ergänzt und nachgeprüft. Stand: 120 getötet, 10 gleichwertig.
+
+**Offen:** RS0087254 Punkt 2 (Vollzugsgericht erst ab Strafantritt) ist nicht ergänzt. Ob für Sachen nach § 179 eine Senatsbesetzung gilt, rechnet das Modell nicht. Die Entscheidungen zum subjektiven Recht ergingen zum Rechtszug vor 2014.
