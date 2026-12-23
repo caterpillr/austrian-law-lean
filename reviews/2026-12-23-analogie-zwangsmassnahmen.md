@@ -32,3 +32,14 @@ Geprüft: `AustrianLawLean/StGB/Analogieverbot.lean`, `AustrianLawLean/Fragen/Au
 * RS0088780 hat neun Geschäftszahlen, die Angabe ‚(9)‘ stimmt.
 * Antwort der neuen Frage (‚Nein, im Modell‘): im Ergebnis richtig; `analogiefall_eingriff_ausgeschlossen` trägt das allgemein, für beide Werte von `erforderlich`. Zur Begründung siehe Punkt 2.
 * `eingriff_beispiel`: beide Ausgänge erreicht.
+
+## Erledigung
+
+| Fund | Erledigung |
+|---|---|
+| Klasse 2: Docstring von `materiell_und_verwaltungsstraf_verboten` | angepasst, auch `strafverfahren_analogie_erlaubt` („ohne Eingriff in Rechte“). |
+| Richtung ‚nachteilig‘ dem OGH zugeschrieben | Frage, `analogieZuLasten` und `eingriff_analogie_verboten` trennen jetzt: 14 Os 85/25v nimmt § 5 von der Analogie aus, die Richtung nennt das OLG Wien. |
+| RS0124164 ohne Inhalt, 12 Os 93/14i fehlt | beide im Dateikopf von `StGB/Analogieverbot.lean` mit Wortlaut aufgenommen. |
+| `frage_analogie_strafrecht` ohne `strafverfahrenEingriff` | Aussage um `analogieZuLasten .strafverfahrenEingriff = .verboten` ergänzt. |
+| `site/module.md` veraltet | mit `tools/module_erzeugen.py` im Integrationsschritt neu erzeugt. |
+| Klasse 4 | `analogie_gibt_keine_befugnis` als ausgewiesen gekennzeichnet; Vorbehalt zur weitesten Lesart bei `befugnisVorgesehen`; „Nicht modelliert“ präzisiert; Spannung RS0105930 gegen § 5 Abs 1 StPO eingetragen. |
