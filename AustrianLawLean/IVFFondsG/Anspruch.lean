@@ -121,7 +121,8 @@ Das Modell rechnet mit der geltenden Fassung. § 1a gilt in ihr seit 24. 2. 2015
 damals auch die Paare zweier Frauen), § 4 seit 7. 7. 2021. § 10 Abs 1 setzt das Gesetz mit 1. Jänner 2000 in Kraft. § 9a
 Abs 2 wendet § 4 Abs 4, 4a Z 7 und 6 in der Fassung vor BGBl. I Nr. 37/2018 auf Versuche an, die bis 30. September 2018
 begonnen wurden. Für Versuche vor dem 1. Oktober 2018 antworten `pruefen` und `anspruchW` deshalb mit `offen`
-(`altfall_grenze`). BGBl. I Nr. 129/2021 hat § 4 Abs 4a geändert; die Gruppen dieses Absatzes nimmt das Modell als Tatsache
+(`altfall_grenze`), und zwar als Ganzes: Auch die Voraussetzungen, die § 9a Abs 2 nicht nennt, werden für solche
+Versuche nicht beurteilt. BGBl. I Nr. 129/2021 hat § 4 Abs 4a geändert; die Gruppen dieses Absatzes nimmt das Modell als Tatsache
 je Partner, maßgeblich ist die am Versuchsbeginn geltende Liste.
 
 Frühere Fassungen der modellierten Bestimmungen: § 1a (2004: ‚eine bildlich dokumentierte Schwangerschaft‘ ohne ‚intakte‘,
@@ -522,8 +523,8 @@ theorem lesart_materialien_weiter (a : Antrag) (h : pruefenLesart false a = .ans
   · rw [versuchGedeckt_nachMaterialien a.bisher hg]
     exact id
 
-/-- **Satz (feststehend schlägt offen, alle Anträge):** Besteht bei offener Lesart auch nach den Erläuterungen kein Anspruch,
-    ist die Antwort Nein. -/
+/-- **Satz (feststehend schlägt offen, alle Anträge ab 1. Oktober 2018):** Besteht bei offener Lesart auch nach den
+    Erläuterungen kein Anspruch, ist die Antwort Nein. -/
 theorem anspruchW_nein_feststehend (a : Antrag) (hz : altfall a = false) (h : pruefenLesart true a ≠ .anspruch) :
     anspruchW { a with eileiterZaehlt := .offen } = .nein := by
   have e : ∀ m, pruefenLesart m { a with eileiterZaehlt := .offen } = pruefenLesart m a := fun _ => rfl
@@ -541,7 +542,8 @@ theorem anspruchW_nein_feststehend (a : Antrag) (hz : altfall a = false) (h : pr
   · have hp : pruefen { a with eileiterZaehlt := .offen } = .offen := by simp [pruefen, ez, e, hg]
     simp [anspruchW, ez, hp, e, h]
 
-/-- **Satz (alle Anträge):** Ohne frühere Eileiterschwangerschaft kommt es auf die offene Lesart nicht an. -/
+/-- **Satz (alle Anträge ab 1. Oktober 2018):** Ohne frühere Eileiterschwangerschaft kommt es auf die offene Lesart nicht
+    an. -/
 theorem ohne_eileiterschwangerschaft_wortlaut (a : Antrag) (hz : altfall a = false) (h : ∀ v ∈ a.bisher, v.eileiterschwangerschaft = false) :
     pruefen a = pruefenLesart false a := by
   have hm : a.bisher.map Versuch.nachMaterialien = a.bisher := by
@@ -619,8 +621,8 @@ theorem alter_partner_grenze :
     pruefen { muster with geburtPartner := ⟨1977, 3, 1⟩, beginn := ⟨2027, 3, 1⟩ } = .keinAnspruch .partnerZuAlt := by
   decide
 
-/-- **Satz (Indikation, alle Anträge):** Ohne eine in § 4 Abs 1 genannte Sterilität gibt es keinen Anspruch, wie immer die
-    übrigen Tatsachen liegen. Ausgewiesen. -/
+/-- **Satz (Indikation, alle Anträge ab 1. Oktober 2018):** Ohne eine in § 4 Abs 1 genannte Sterilität gibt es keinen
+    Anspruch, wie immer die übrigen Tatsachen liegen. Ausgewiesen. -/
 theorem ohne_genannte_sterilitaet_nie (a : Antrag) (hz : altfall a = false) (h : a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) = false) :
     pruefen a = .keinAnspruch .keineGenannteSterilitaet := by
   have hl : ∀ m, pruefenLesart m a = .keinAnspruch .keineGenannteSterilitaet := fun m => by simp [pruefenLesart, h]
