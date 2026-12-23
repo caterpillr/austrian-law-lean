@@ -148,7 +148,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+        "AustrianLawLean/AussStrG/Inventar.lean"
+      ],
+      "historisch": [
+        "NOR40046793",
+        "NOR40173158"
       ]
     },
     {
@@ -161,6 +165,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AussStrG/Einantwortung.lean",
         "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
       ]
     },
@@ -174,7 +179,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/AussStrG/Verlassenschaftsverfahren.lean"
+        "AustrianLawLean/AussStrG/Einantwortung.lean"
+      ],
+      "historisch": [
+        "NOR40046806",
+        "NOR40173162",
+        "NOR40204950"
       ]
     },
     {
@@ -202,7 +212,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/AussStrG/Inventar.lean",
         "AustrianLawLean/GKTG/Amtshandlungen.lean"
+      ],
+      "historisch": [
+        "NOR40046795"
       ]
     },
     {
@@ -1867,7 +1881,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
+        "AustrianLawLean/AussStrG/Abaenderungsantrag.lean",
+        "AustrianLawLean/AussStrG/Einantwortung.lean"
       ]
     },
     {
@@ -2538,6 +2553,301 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/AussStrG/Geltung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "166",
+      "dokumentnummer": "NOR40173159",
+      "hash": "sha256:bdaf7c03408f495128339bcdf20cc725eb33953400b147fc2cefbf1693d6702a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Inventar.lean"
+      ],
+      "historisch": [
+        "NOR40046794"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "168",
+      "dokumentnummer": "NOR40173160",
+      "hash": "sha256:43535c597745552b22e21de81ea306a5d595d462c04a61ade69f3c29e31be641",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Inventar.lean"
+      ],
+      "historisch": [
+        "NOR40046796"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "169",
+      "dokumentnummer": "NOR40046797",
+      "hash": "sha256:2220b6b4a4b21c4b3d92869ade859260a78e5a90e1aa4519e9d7fd9e1ba7c39c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Inventar.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "170",
+      "dokumentnummer": "NOR40046798",
+      "hash": "sha256:2bda94d3a60b39f4083a429043f60e1a8404024b8a68f05b0d07f8a8d0fc796f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Inventar.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "171",
+      "dokumentnummer": "NOR40046799",
+      "hash": "sha256:4a9ef7c73ccd72b0b54bc2ef7c939a656a1e03d36b26c2ff5d7d42ce158aaac7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/VertretungVerlassenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "172",
+      "dokumentnummer": "NOR40046800",
+      "hash": "sha256:28e5da442e07e767e487e47bad74c9cd725669d7dd0005b819a0f9ccb3f57b0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/VertretungVerlassenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "173",
+      "dokumentnummer": "NOR40046801",
+      "hash": "sha256:144405e6fc19515c033d9bae762120b4824cd3bd23bb712f63971671c9a04778",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/VertretungVerlassenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "174",
+      "dokumentnummer": "NOR40173161",
+      "hash": "sha256:619ffad7390c513b24eaaf69de134a41be9b70ca5fb75d62285b590b4cad3e85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/VertretungVerlassenschaft.lean"
+      ],
+      "historisch": [
+        "NOR40046802"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "174a",
+      "dokumentnummer": "NOR40173169",
+      "hash": "sha256:744b098860c3fc4cab51d48e0acf4269c7a03280958c742905a679537d027623",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/VertretungVerlassenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "175",
+      "dokumentnummer": "NOR40046803",
+      "hash": "sha256:2b8a3acba2aca517e1a4d88347b7a0dd9ce3a8b4aba28ce1026356db78195124",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/VertretungVerlassenschaft.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "176",
+      "dokumentnummer": "NOR40204949",
+      "hash": "sha256:927d0250c49ea4b521cd21d2966c573c7475c3ad859b573f3ff578d52096ae46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Einantwortung.lean"
+      ],
+      "historisch": [
+        "NOR40046804"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "179",
+      "dokumentnummer": "NOR40046807",
+      "hash": "sha256:b829971a6e2724d27d1698b0c007c76db32e9c8a1a0717ecf64171d4a3fcbf27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Einantwortung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "181",
+      "dokumentnummer": "NOR40204951",
+      "hash": "sha256:a847beaca39005e8a160dd6661b4d868616f12d5a58fa75bd05433c279492a85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Erbteilungsuebereinkommen.lean"
+      ],
+      "historisch": [
+        "NOR40046809",
+        "NOR40173163"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "181a",
+      "dokumentnummer": "NOR40173170",
+      "hash": "sha256:18430d6084788a32e10832715b51cb060b7b450cb2f6c0ff51af290aa79cfff1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Erbteilungsuebereinkommen.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "181b",
+      "dokumentnummer": "NOR40173171",
+      "hash": "sha256:126f72fce863771d9d709d738567d530aa0640822221311a824145c52695e0b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Erbteilungsuebereinkommen.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "182",
+      "dokumentnummer": "NOR40173164",
+      "hash": "sha256:0f217e1022dfefa951b39edc604d58d6c775cfe167e54185196d9acd4edb0dbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/NachEinantwortung.lean"
+      ],
+      "historisch": [
+        "NOR40046810"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "182a",
+      "dokumentnummer": "NOR40173172",
+      "hash": "sha256:f3591a8cb03a87b5a429a5f16cc33fc83a2306f3d47cea2f1e00e0c276aa161d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/NachEinantwortung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "183",
+      "dokumentnummer": "NOR40046811",
+      "hash": "sha256:ae79743fa8989fdb23d0b9a7e6de658d1ebef7e0346637ec40e18f97ef8129e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/NachEinantwortung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "184",
+      "dokumentnummer": "NOR40173165",
+      "hash": "sha256:f088d45dad7de9b3997caffe0e1ec4837d7a72d673a48322ae94cc6620581a44",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/NachEinantwortung.lean"
+      ],
+      "historisch": [
+        "NOR40046812"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "184a",
+      "dokumentnummer": "NOR40173173",
+      "hash": "sha256:771e810aea08ee4d2c50414e0cc1ad6808d80f541fada3536bb754a26204dfbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/NachEinantwortung.lean"
+      ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "185",
+      "dokumentnummer": "NOR40046813",
+      "hash": "sha256:29f1a2793841daff1c32292c78c01ba2f639d27fa856f1216ff847be497327ec",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/NachEinantwortung.lean"
       ]
     }
   ],

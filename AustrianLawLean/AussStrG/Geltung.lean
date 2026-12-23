@@ -427,6 +427,34 @@ def fassungAb160a : Datum := ⟨2015, 8, 17⟩
 def anwendbar205 (erstmalsAnhaengig : Datum) (haetteFrueherEingeleitetWerdenKoennen : Bool) : Ausgang :=
   if (⟨2004, 12, 31⟩ : Datum).lt erstmalsAnhaengig && !haetteFrueherEingeleitetWerdenKoennen then .besteht else .ausgeschlossen
 
+/-- Ab wann § 165 Abs 1 Z 7 gilt (ErbRÄG 2015, § 207k Abs 3: Todesfälle ab diesem Tag). -/
+def fassungAb165z7 : Datum := ⟨2015, 8, 17⟩
+
+/-- Ab wann § 168 Abs 1 Satz 2 gilt (§ 207k Abs 1 und 2: Verfahren, die nach dem 31. Dezember 2016 anhängig werden). -/
+def fassungAb168Aeusserung : Datum := ⟨2017, 1, 1⟩
+
+/-- Ab wann § 174a gilt (§ 207k Abs 1 und 2). -/
+def fassungAb174a : Datum := ⟨2017, 1, 1⟩
+
+/-- Ab wann § 178 Abs 4 Satz 2 gilt (§ 207r). -/
+def fassungAb178Amtswegig : Datum := ⟨2024, 9, 1⟩
+
+/-- Ab wann § 181 Abs 1 Satz 2 gilt (Vereinbarungen über Pflegeleistungen und Pflichtteilsstundung; §§ 207k Abs 1 und 2). -/
+def fassungAb181Pflege : Datum := ⟨2017, 1, 1⟩
+
+/-- Ab wann §§ 181a, 181b, 182 Abs 4, 182a, 184 Abs 1 Satz 1 und 184a gelten (§ 207k Abs 3: Todesfälle ab diesem Tag). -/
+def fassungAbEuErbVO : Datum := ⟨2015, 8, 17⟩
+
+/-- Die Anfangstage der §§ 165 bis 184a: beide Seiten.
+    * @key 20003047/p207r/t1 -/
+theorem ausstr_stand_einantwortung_grenzen :
+    standAb fassungAb165z7 ⟨2015, 8, 16⟩ = .fruehereFassung ∧ standAb fassungAb165z7 ⟨2015, 8, 17⟩ = .geltendeFassung ∧
+    standAb fassungAb168Aeusserung ⟨2016, 12, 31⟩ = .fruehereFassung ∧ standAb fassungAb168Aeusserung ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    standAb fassungAb174a ⟨2016, 12, 31⟩ = .fruehereFassung ∧ standAb fassungAb174a ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    standAb fassungAb178Amtswegig ⟨2024, 8, 31⟩ = .fruehereFassung ∧ standAb fassungAb178Amtswegig ⟨2024, 9, 1⟩ = .geltendeFassung ∧
+    standAb fassungAb181Pflege ⟨2016, 12, 31⟩ = .fruehereFassung ∧ standAb fassungAb181Pflege ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    standAb fassungAbEuErbVO ⟨2015, 8, 16⟩ = .fruehereFassung ∧ standAb fassungAbEuErbVO ⟨2015, 8, 17⟩ = .geltendeFassung := by decide
+
 /-- Die Übergangsbestimmung zum Informationsfreiheits-Anpassungsgesetz (§ 207s, BGBl. I Nr. 50/2025) und die Stichtage des § 207k: beide Seiten.
     * @key 20003047/p207k/abs2
     * @key 20003047/p207k/abs3

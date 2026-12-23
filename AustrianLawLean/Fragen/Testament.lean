@@ -5,6 +5,7 @@ import AustrianLawLean.AussStrG.Verlassenschaftsverfahren
 import AustrianLawLean.AussStrG.Erbantrittsverfahren
 import AustrianLawLean.AussStrG.Erbrechtsfeststellung
 import AustrianLawLean.AussStrG.Nachlasssicherung
+import AustrianLawLean.AussStrG.NachEinantwortung
 
 /-!
 # Fragen: Testament und Verlassenschaftsverfahren
@@ -85,9 +86,9 @@ open AussStrG.Verlassenschaftsverfahren in
     **Antwort:** In der Regel nicht: Übersteigen die Aktiven 5 000 Euro nicht und ist nichts in ein öffentliches Buch wie das Grundbuch einzutragen, unterbleibt die Abhandlung, wenn
     niemand die Fortsetzung beantragt (§ 153 Abs 1 AußStrG). Mit einem Fortsetzungsantrag wird das Verfahren durchgeführt. Ist dagegen etwas einzutragen, ist das nach dem Wortlaut offen. -/
 theorem frage_kleiner_nachlass :
-    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := false } = some .abhandlungUnterbleibt ∧
-    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := false, fortsetzungsantrag := true } = some .verfahrenLaeuft ∧
-    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := true } = some .offen := by
+    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := false, einantwortung := none } = some .abhandlungUnterbleibt ∧
+    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := false, fortsetzungsantrag := true, einantwortung := none } = some .verfahrenLaeuft ∧
+    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := true, einantwortung := none } = some .offen := by
   decide
 
 open AussStrG.Erbantrittsverfahren AussStrG.Erbrechtsfeststellung in
@@ -144,6 +145,33 @@ theorem frage_zweites_testament_zerrissen :
     widerruft true (.zerstoerung { durchVerfuegenden := true }) = true ∧
     fruehereLebtAuf true false false = true ∧
     fruehereLebtAuf true true false = false := by
+  decide
+
+open AussStrG.NachEinantwortung in
+/-- **Frage:** Das Verfahren nach dem Tod meiner Mutter ist längst abgeschlossen. Jetzt habe ich ein Sparbuch von ihr gefunden. Was nun?
+    **Antwort:** Melden Sie es dem Notar, der als Gerichtskommissär zuständig war. Hat das Verfahren mit der Einantwortung geendet, ergänzt er das Inventar oder fordert die Erben auf, die
+    Vermögenserklärung zu ergänzen; ein neuer Beschluss ist in der Regel nicht nötig (§ 183 Abs 2 AußStrG). War die Abhandlung unterblieben, wird über die neue Gesamtsumme
+    neu entschieden (§ 183 Abs 3). Angenommen ist ein Verfahren nach österreichischem Recht. -/
+theorem frage_sparbuch_nachtraeglich :
+    folgen183 .einantwortung false = some [.erbenZurErgaenzungDerVermoegenserklaerungAuffordern, .paragraph178Abs2Anwenden] ∧
+    folgen183 .abhandlungUnterblieben false = some [.neuEntscheidenNachParagraph153ff] := by
+  decide
+
+open AussStrG.NachEinantwortung in
+/-- **Frage:** Ich habe mir für das Verlassenschaftsverfahren eine Anwältin genommen. Bekomme ich die Kosten ersetzt?
+    **Antwort:** In der Regel nicht: Im Verlassenschaftsverfahren werden Vertretungskosten nicht ersetzt (§ 185 AußStrG), außer im Verfahren über das Erbrecht, also wenn gestritten wird, wer erbt.
+    Ob Sie dort etwas ersetzt bekommen, richtet sich nach den allgemeinen Regeln und dem Ausgang. -/
+theorem frage_anwaltskosten_verlassenschaft :
+    vertretungskostenErsatz185 false = .ausgeschlossen ∧ vertretungskostenErsatz185 true = .nichtGeregelt := by
+  decide
+
+open AussStrG.NachEinantwortung in
+/-- **Frage:** Die Einantwortung ist rechtskräftig, und zum Erbe gehört eine Wohnung. Wer trägt mich ins Grundbuch ein?
+    **Antwort:** Sie beantragen die Eintragung beim Grundbuchsgericht (§ 182 Abs 1 AußStrG). Stellen die Berechtigten innerhalb angemessener Zeit, die ein Jahr nicht wesentlich überschreiten soll, keinen
+    Antrag, muss das der Gerichtskommissär an ihrer Stelle tun (§ 182 Abs 2). Angenommen ist, dass das Grundbuch erst auf Grund der Einantwortung zu ändern ist. -/
+theorem frage_grundbuch_nach_einantwortung :
+    entscheidet182 true true = some .grundbuchsgericht ∧
+    gerichtskommissaerStelltAntrag182 (some ⟨2026, 1, 10⟩) ⟨2027, 6, 1⟩ false .ja = .besteht := by
   decide
 
 end AustrianLawLean.Fragen.Testament

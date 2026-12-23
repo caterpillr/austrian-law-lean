@@ -63,7 +63,7 @@ Fünf Module greifen ineinander: Form (`TestamentForm`), Widerruf (`TestamentWid
 RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 ABGB §§ 578 bis 580, 583, 584, 587 bis 591 (`TestamentForm`), §§ 713, 714, 717 bis 719, 721 bis 724
 (`TestamentWiderruf`), §§ 647 bis 651, 653 (`TestamentVermaechtnis`), §§ 797 bis 805
-(`Erbantritt`); AußStrG §§ 153, 154 (`AbhandlungUnterbleiben`, `ZahlungsStatt`) und §§ 165, 177, 178 (`Verlassenschaftsverfahren`).
+(`Erbantritt`); AußStrG §§ 153, 154 (`AbhandlungUnterbleiben`, `ZahlungsStatt`) §§ 165 bis 170 (`AussStrG.Inventar`) und § 177 (`AussStrG.Einantwortung`), Gesamtausgang `Verlassenschaftsverfahren`.
 
 ## Nicht modelliert
 
@@ -147,23 +147,23 @@ theorem lena_voraus_oder_hinein :
 theorem ueberschuldete_verlassenschaft :
     Erbantritt.eigenesVermoegen .unbedingt 20000000 26000000 = 6000000 ∧
     Erbantritt.eigenesVermoegen .bedingt 20000000 26000000 = 0 ∧
-    Verlassenschaftsverfahren.inventarErforderlich
-      { bedingteErklaerung := Verlassenschaftsverfahren.istBedingt .bedingt } = true ∧
+    (AussStrG.Inventar.umfang165 ⟨2026, 12, 1⟩
+      { AussStrG.Inventar.musterAnlass with bedingteErklaerung := AussStrG.Inventar.istBedingt .bedingt }).map AussStrG.Inventar.inventarErforderlich = some .ja ∧
     Verlassenschaftsverfahren.ausgang
-      { todestag := ⟨2026, 12, 1⟩, aktiven := 20000000, eintragungNoetig := false, passiven := 26000000, glaeubigerantrag := true }
+      { todestag := ⟨2026, 12, 1⟩, aktiven := 20000000, eintragungNoetig := false, passiven := 26000000, glaeubigerantrag := true, einantwortung := none }
       = some .ueberlassungAnZahlungsStatt ∧
     Verlassenschaftsverfahren.ausgang
       { todestag := ⟨2026, 12, 1⟩, aktiven := 20000000, eintragungNoetig := false, passiven := 26000000, glaeubigerantrag := true,
-        unbedingteErbantritt := true } = some .verfahrenLaeuft ∧
+        unbedingteErbantritt := true, einantwortung := none } = some .verfahrenLaeuft ∧
     Verlassenschaftsverfahren.ausgang
-      { todestag := ⟨2026, 12, 1⟩, aktiven := 20000000, eintragungNoetig := false, passiven := 3000000, einantwortungsreif := true } = some .einantwortung := by
+      { todestag := ⟨2026, 12, 1⟩, aktiven := 20000000, eintragungNoetig := false, passiven := 3000000, einantwortung := some AussStrG.Einantwortung.musterLage } = some .einantwortung := by
   decide
 
 /-- Teil 6: Nur ein Konto mit 4 800 Euro, nichts im Grundbuch: Die Abhandlung unterbleibt ohne Fortsetzungsantrag, mit Antrag nicht; wer nach der Aktenlage berufen ist, kann sich ermächtigen lassen
     (§ 153 Abs 2 AußStrG). -/
 theorem kleiner_nachlass :
-    Verlassenschaftsverfahren.ausgang { todestag := ⟨2026, 12, 1⟩, aktiven := 480000, eintragungNoetig := false } = some .abhandlungUnterbleibt ∧
-    Verlassenschaftsverfahren.ausgang { todestag := ⟨2026, 12, 1⟩, aktiven := 480000, eintragungNoetig := false, fortsetzungsantrag := true }
+    Verlassenschaftsverfahren.ausgang { todestag := ⟨2026, 12, 1⟩, aktiven := 480000, eintragungNoetig := false, einantwortung := none } = some .abhandlungUnterbleibt ∧
+    Verlassenschaftsverfahren.ausgang { todestag := ⟨2026, 12, 1⟩, aktiven := 480000, eintragungNoetig := false, fortsetzungsantrag := true, einantwortung := none }
       = some .verfahrenLaeuft ∧
     AussStrG.AbhandlungUnterbleiben.ermaechtigung153 ⟨2026, 12, 1⟩ .ja true true .ja = some .besteht := by
   decide
