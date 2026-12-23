@@ -223,7 +223,7 @@ theorem hoechststrafen_je_verstoss :
     alle [.programmverfaelschung] [some 25000, none, none] = true ∧ alle [.falscheBelege] [some 100000, none, none] = true := by
   decide +kernel
 
-/-- Grenztage: Vor dem Beginn ist die Tat straflos nach §§ 48 bis 51b oder die Fassung nicht hinterlegt. -/
+/-- Grenztage: Vor dem Beginn ist die Tat straflos nach §§ 48 bis 51b oder die Fassung nicht hinterlegt. Zuletzt: Leichte Fahrlässigkeit genügt bei § 49 nicht. -/
 theorem ordnungswidrigkeiten_grenztage :
     let b := fun r v => beurteile r v .vorsatz .keines
     b ⟨2007, 12, 28⟩ .geheimesVersteck = .offen ∧ b ⟨2007, 12, 29⟩ .geheimesVersteck = .vergehen (.verschlusssicherheit true) ∧ b ⟨2021, 12, 30⟩ .barmittelAnmeldung = .offen ∧ b ⟨2021, 12, 31⟩ .barmittelAnmeldung = .vergehen (.barmittel true) ∧
@@ -232,7 +232,8 @@ theorem ordnungswidrigkeiten_grenztage :
     b ⟨2020, 6, 30⟩ .gestaltungVerspaetet = .keines ∧ b ⟨2020, 7, 1⟩ .gestaltungVerspaetet = .vergehen (.meldepflicht true) ∧ b ⟨2019, 12, 31⟩ .plattformaufzeichnung = .keines ∧ b ⟨2020, 1, 1⟩ .plattformaufzeichnung = .vergehen (.meldepflicht true) ∧
     b ⟨2023, 12, 31⟩ .zahlungsuebermittlung = .keines ∧ b ⟨2024, 1, 1⟩ .zahlungsuebermittlung = .vergehen (.meldepflicht true) ∧ b ⟨2007, 12, 28⟩ .belege = .offen ∧ b ⟨2007, 12, 29⟩ .belege = .vergehen .finanzordnungswidrigkeit51 ∧
     b ⟨2012, 12, 14⟩ .aufsicht = .offen ∧ b ⟨2012, 12, 15⟩ .aufsicht = .vergehen .finanzordnungswidrigkeit51 ∧ b ⟨2015, 12, 31⟩ .barzahlung = .keines ∧ b ⟨2016, 1, 1⟩ .barzahlung = .vergehen .finanzordnungswidrigkeit51 ∧
-    b ⟨2024, 7, 19⟩ .falscheBelege = .keines ∧ b ⟨2024, 7, 20⟩ .falscheBelege = .vergehen .falscheBelege := by
+    b ⟨2024, 7, 19⟩ .falscheBelege = .keines ∧ b ⟨2024, 7, 20⟩ .falscheBelege = .vergehen .falscheBelege ∧
+    beurteile ⟨2026, 6, 1⟩ .nichtEntrichtet .leichtFahrlaessig .keines = .keines := by
   decide +kernel
 
 /-- Der Nachrang in allen Kombinationen, heute. -/

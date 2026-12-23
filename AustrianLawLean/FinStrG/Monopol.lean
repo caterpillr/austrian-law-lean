@@ -17,7 +17,7 @@ Früher: Bis 22. Juli 2019 war bei §§ 45 und 46 Abs 3 jede Fahrlässigkeit str
 
 Abfragen am 23. Dezember 2026 nach Norm: § 43 (VwGH 0 Treffer), § 44 (Justiz 16, VwGH 7), § 45 (VwGH 0), § 46 (Justiz 4, VwGH 3). Das Bundesfinanzgericht ist nicht durchsucht.
 
-* **OGH RS0119558:** Seit 2002 enthält das Tabakmonopolgesetz weder ein Ausfuhrverbot noch das Verbot, Tabakerzeugnisse zu gewerblichen Zwecken in den freien Verkehr überzuführen. Ob die Einfuhr allein § 44 erfüllt, richtet sich danach.
+* **OGH RS0119558:** Seit 2002 enthält das Tabakmonopolgesetz weder ein Ausfuhrverbot noch das Verbot, Tabakerzeugnisse zu gewerblichen Zwecken in den zollrechtlich freien Verkehr überzuführen.
 * **OGH RS0120331:** Übergibt der Schmuggler die Ware einem Dritten zum Verkauf, kann das Handel nach § 44 sein. Der erste Übernehmer ist dann nicht Hehler, sondern kommt als Beteiligter am Eingriff in Betracht; Folgeübernehmer können Hehler sein.
 * **OGH RS0086515:** Abgabenhehlerei und Monopolhehlerei können zugleich vorliegen.
 
