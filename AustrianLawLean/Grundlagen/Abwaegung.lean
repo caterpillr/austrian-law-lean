@@ -29,6 +29,7 @@ Zitat: **§ 879 Abs 1 ABGB:** „Ein Vertrag, der gegen ein gesetzliches Verbot 
   (ein stärkeres Moment gleicht ein schwächeres aus; je weniger des einen, umso weniger des anderen). **Das Modell bildet das nicht ab:** Es kennt
   nur den Vergleich, bei dem ein Fall in keinem Punkt schwächer ist (`staerkerFuer`, Dominanz). Ein Fall, der in einem Punkt stärker und in einem
   anderen schwächer ist, bleibt `offen`; das heißt nicht „das Recht entscheidet nicht“, sondern „das Modell rechnet nicht aus“.
+  Was bei zusätzlich angenommener Additivität (Lesart) aus Präjudizien folgt, steht in `Grundlagen.AbwaegungAusgleich`.
 * **Grobe Fahrlässigkeit (gelesen, nicht instanziiert):** OGH RS0030331 nennt als »brauchbare Anhaltspunkte« die Gefährlichkeit der Situation,
   den Wert der gefährdeten Interessen, das Interesse des Handelnden an seiner Vorgangsweise und die persönlichen Fähigkeiten des Handelnden,
   sagt aber nicht, in welche Richtung jedes Kriterium wirkt. Das Modell instanziiert sie nicht (siehe „Nicht modelliert“).

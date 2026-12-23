@@ -24,20 +24,32 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Die Tabelle gibt nur die Zahlen der Gesetzestexte wieder. Zu Issue #139 (Lesart „außerhalb“ in § 10 Abs 2 Oö. NSchG 2001; Issue #139, teilweise, nicht entschieden):
+Die Tabelle gibt nur die Zahlen der Gesetzestexte wieder. Zur Lesart der Ortslage in § 10 Abs 2 Oö. NSchG 2001 (Issue #139): Die Materialien beantworten sie (siehe `## Spannungen`); ein Gericht hat sie nach dieser Suche nicht entschieden.
 
-* Normgeschichte: Die Fassung des § 10 Abs 2 vom 1. 1. 2010 (RIS LOO40002248) sagte noch: „Ausgenommen von diesem Verbot sind Eingriffe in geschlossenen Ortschaften oder in Gebieten, für die ein rechtswirksamer Bebauungsplan (§ 31 Oö. Raumordnungsgesetz 1994) vorhanden ist.“ Die Altfassung (bis 31. 7. 2019, RIS LOO40002248, LOO40015160) war ein Verbot mit bescheidmäßiger Feststellung und dieser Ausnahme; LGBl. Nr. 54/2019 (Inkrafttreten 1. 8. 2019, RIS LOO40019958) stellte auf die Bewilligungspflicht mit der Wendung „außerhalb … oder außerhalb“ um. Danach genügt nach der Altfassung eines von beiden für die Ausnahme, das Verbot gilt nur außerhalb beider. Das stützt die Lesart „weder noch“; ob die Neufassung („außerhalb von geschlossenen Ortschaften oder außerhalb von Gebieten“) sachlich etwas ändern wollte, ist nicht belegt (Materialien nicht gefunden).
-* LVwG Oberösterreich, LVwG-552484/16/Kue/GSc, 29. 11. 2023 (ECLI:AT:LVWGOB:2023:LVwG.552484.16.Kue.GSc, RIS LVWGT_OB_20231129_LVwG_552484_16_Kue_GSc_00): „Die für die jeweiligen Bewilligungspflichten geforderte Lage des Vorhabens im Grünland außerhalb von geschlossenen Ortschaften und außerhalb von Gebieten, für die ein rechtswirksamer Bebauungsplan vorhanden ist (§ 5 erster Satz, § 10 Abs. 2 Z 2 leg. cit.), ist unstrittig.“ Das Landesverwaltungsgericht gibt die Voraussetzung mit „und“ wieder; die Frage war dort unstrittig und wurde nicht entschieden. Kein Höchstgericht, kein Beleg für die Auslegung.
-* LVwG Oberösterreich, LVwG-550455/10/Kü/BBa, 24. 9. 2015 (RIS LVWGT_OB_20150924_LVwG_550455_10_Kü_BBa_00) liest die Altfassung entsprechend: „Keiner bescheidmäßigen Feststellung bedürften lediglich Eingriffe in geschlossenen Ortschaften bzw. in Gebieten, für die ein rechtswirksamer Bebauungsplan vorhanden ist.“ Altfassung, daher für die geltende Fassung nur mittelbar.
-* Gleichlautend ist § 5 erster Satz (gleiche Wendung); in § 9 Abs 4 Satz 2 steht für geschlossene Ortschaften eine eigene Ausnahme über Verordnung. Beides entscheidet die Lesart nicht.
+* Normgeschichte: Die Fassung des § 10 Abs 2 in Kraft vom 1. 1. 2002 bis 31. 5. 2014 (RIS LOO40002248) sagte noch: „Ausgenommen von diesem Verbot sind Eingriffe in geschlossenen Ortschaften oder in Gebieten, für die ein rechtswirksamer Bebauungsplan (§ 31 Oö. Raumordnungsgesetz 1994) vorhanden ist.“ Die Altfassung (bis 31. 7. 2019, RIS LOO40002248, LOO40015160) war ein Verbot mit bescheidmäßiger Feststellung und dieser Ausnahme; LGBl. Nr. 54/2019 (Inkrafttreten 1. 8. 2019, RIS LOO40019958) stellte auf die Bewilligungspflicht mit der Wendung „außerhalb … oder außerhalb“ um. Danach genügt nach der Altfassung eines von beiden für die Ausnahme, das Verbot gilt nur außerhalb beider. Das stützt die Lesart „weder noch“; nach dem Ausschussbericht zur Novelle sollte die Freistellung im Fließgewässeruferschutzbereich in Ortschaften und Plangebieten bestehen (siehe `## Spannungen`).
+* LVwG Oberösterreich, LVwG-552484/16/Kue/GSc, 29. 11. 2023 (ECLI:AT:LVWGOB:2023:LVwG.552484.16.Kue.GSc, RIS LVWGT_OB_20231129_LVwG_552484_16_Kue_GSc_00): »Die für die jeweiligen Bewilligungspflichten geforderte Lage des Vorhabens im Grünland außerhalb von geschlossenen Ortschaften und außerhalb von Gebieten, für die ein rechtswirksamer Bebauungsplan vorhanden ist (§ 5 erster Satz, § 10 Abs. 2 Z 2 leg. cit.), ist unstrittig.« Das Landesverwaltungsgericht gibt die Voraussetzung mit „und“ wieder; die Frage war dort unstrittig und wurde nicht entschieden. Kein Höchstgericht, kein Beleg für die Auslegung.
+* LVwG Oberösterreich, LVwG-550455/10/Kü/BBa, 24. 9. 2015 (RIS LVWGT_OB_20150924_LVwG_550455_10_Kü_BBa_00) liest die Altfassung entsprechend: »Keiner bescheidmäßigen Feststellung bedürften lediglich Eingriffe in geschlossenen Ortschaften bzw. in Gebieten, für die ein rechtswirksamer Bebauungsplan vorhanden ist.« Altfassung, daher für die geltende Fassung nur mittelbar.
+* Gleichlautend ist § 5 erster Satz (gleiche Wendung). Im Seeuferschutzbereich nennt § 9 Abs 2 keine Ortslage; dort entfällt die Pflicht in geschlossenen Ortschaften nach § 9 Abs 4 nur für Vorhaben, die die Verordnung angibt.
+* Weitere Suche (RIS, 23. Dezember 2026, Rechtssätze und Text): VwGH mit „Fließgewässeruferschutzbereich“ ein Treffer (Ra 2025/10/0095, ohne Ortslage); LVwG mit demselben Wort zwei Treffer (LVwG-500831/9/Kue/ZeM, 29. 4. 2024, und LVwG-552168/21/SE, 13. 6. 2022, beide Oö.) und mit ‚außerhalb geschlossenen Ortschaften Bebauungsplan Naturschutzgesetz‘ zehn Treffer, davon zwei Oö. (die oben genannten Entscheidungen 552484 und 550455). Keine der vier Oö. Entscheidungen aus beiden Suchen entscheidet, wie das „oder“ zu lesen ist.
+
+## Spannungen
+
+### In der Ortslage genügt nach den Materialien eines der beiden Merkmale, obwohl der Wortlaut „außerhalb … oder außerhalb“ sagt
+**Art:** Materialien
+
+**Wortlaut:** § 10 Abs 2 Oö. NSchG 2001 (`LOO40027015`): „Im Fließgewässeruferschutzbereich bedürfen überdies folgende Vorhaben außerhalb von geschlossenen Ortschaften oder außerhalb von Gebieten, für die ein rechtswirksamer Bebauungsplan (§ 31 Oö. Raumordnungsgesetz 1994) vorhanden ist, wenn nicht § 9 anzuwenden ist, vor ihrer Ausführung einer Bewilligung der Behörde:“
+
+**Materialien:** Ausschussbericht, Beilage 1103/2019, Oö. Landtag, XXVIII. Gesetzgebungsperiode (Oö. Natur- und Landschaftsschutzrechtsnovelle 2019, LGBl. Nr. 54/2019; Vorlage: Beilage 1031/2019), zu Art. I Z 18, S. 14: ‚Im Uferschutzbereich von Fließgewässern gilt eine generelle Freistellung von den besonderen Bewilligungspflichten des § 10 Abs. 2 in geschlossenen Ortschaften und darüber hinaus auch in Gebieten, für die ein rechtswirksamer Bebauungsplan vorhanden ist bereits ex lege (§ 10 Abs. 2).‘ Zu Art. I Z 10 und 14 (§§ 5 und 6), S. 8 f.: ‚Umgekehrt soll eine behördliche Vorabprüfung für Maßnahmen in geschlossenen Ortschaften und in Gebieten, für die ein rechtswirksamer Bebauungsplan vorhanden ist, nicht nur - so wie schon bisher - im Fließgewässeruferschutzbereich entbehrlich sein, sondern auch im Rahmen der allgemeinen Bewilligungstatbestände des § 5 und der allgemeinen Anzeigetatbestände des § 6‘.
+
+**Modell:** folgt den Materialien (`ooeFliessAusnahmeMaterialien`): Eines der beiden Merkmale genügt. Die streng nach dem „oder“ gelesene Gegenlesart (`ooeFliessAusnahmeStrikt`) verlangt beide; `ooe_versiegelung_lesarten_verschieden_gdw` sagt, wann die beiden für die Versiegelung auseinandergehen. Materialien sind ein Auslegungsbehelf, keine Rechtsprechung.
 
 ## Modellannahmen
 
 * Nur Tabelle: Pro Land eine Auswahl der Zahlen aus dem Wortlaut. Es sind keine vollständigen Genehmigungsregeln. Die Entscheidungen über die Bewilligung selbst (Interessenabwägung, Ausnahmen, Verordnungen der Landesregierung) fehlen.
 * Entfernungen sind Eingaben in ganzen Metern, Flächen in ganzen Quadratmetern; „bis zu 500 m“ wird als `≤ 500` gelesen, „mehr als 2.000 m²“ als `2000 <`. Wo die Messung in der Natur strittig ist (ab Uferlinie oder Böschungskrone), gilt die Eingabe, die der Wortlaut nennt.
 * Oö.: Die Regeln des § 9 und § 10 gelten „im Grünland“ (Eingabe); Fließgewässer außer Donau, Inn und Salzach gehören nur dazu, wenn sie in der Verordnung der Landesregierung stehen (Eingabe). Die Bewilligungspflicht für die Versiegelung entfällt nach
-  § 10 Abs 2 „außerhalb von geschlossenen Ortschaften oder außerhalb von Gebieten, für die ein rechtswirksamer Bebauungsplan (§ 31 Oö. Raumordnungsgesetz 1994) vorhanden ist“ (die Verbindung mit „oder“ ist wörtlich nicht eindeutig; Issue #139, teilweise: siehe `## Rechtsprechung`) und nach § 9 Abs 4 für Vorhaben, die die Verordnung für geschlossene Ortschaften
-  angibt; das Modell nimmt die Eingabe `ortslageAusnahme` (die Ausnahme der Ortslage greift) und liest „außerhalb“ als weder in einer geschlossenen Ortschaft noch in einem Gebiet mit Bebauungsplan (Lesart).
+  § 10 Abs 2 „außerhalb von geschlossenen Ortschaften oder außerhalb von Gebieten, für die ein rechtswirksamer Bebauungsplan (§ 31 Oö. Raumordnungsgesetz 1994) vorhanden ist“ (Lesart der Ortslage nach den Materialien: siehe `## Spannungen`) und nach § 9 Abs 4 für Vorhaben, die die Verordnung für geschlossene Ortschaften
+  angibt; das Modell nimmt die Eingabe `ortslageAusnahme` (die Ausnahme der Ortslage greift). Für Fließgewässer liefert sie `ooeFliessAusnahmeMaterialien`; die Fassung mit dieser Wendung gilt seit 1. August 2019 (LGBl. Nr. 54/2019).
 * Salzburg: Geschützt sind nur „natürliche oder naturnahe“ stehende Gewässer; die Ausnahmen (Landschaftsschutzgebiete, Bade- und Zierteiche, Löschwasser-, Klär-, Garten-, Schwimm- und Fischteiche, Schneespeicher oder ähnliche künstlich angelegte Gewässer) und § 24a sind eine
   Eingabe (`naturnahOhneAusnahme`). Bei Feuchtwiesen zählen Teilflächen, die nur durch schmale lineare Strukturen (Gräben, Wege, Bäche) geteilt sind, als ein Lebensraum (Flächenberechnung des Aufrufers).
 * Strafrahmen in Cent: 600 bis 10 000 Euro sind 60 000 bis 1 000 000 Cent, 1 000 bis 35 000 Euro sind 100 000 bis 3 500 000 Cent.
@@ -46,6 +58,7 @@ Die Tabelle gibt nur die Zahlen der Gesetzestexte wieder. Zu Issue #139 (Lesart 
 
 * **Strengere Strafe am Ufer (`ufer_strenger`):** Wer in Oberösterreich am Seeufer oder an der Donau ein bewilligungspflichtiges Vorhaben ohne Bewilligung ausführt, kann mit 1 000 bis 35 000 Euro bestraft werden; dieselbe Tat abseits der Ufer ist mit 600 bis 10 000 Euro bedroht. Die Mindeststrafe steigt um 400 Euro, die Höchststrafe auf das Dreieinhalbfache.
 * **500 Meter und 501 Meter (`ooe_see_grenzen`):** Am See endet der Schutzbereich nach Wortlaut bei 500 m; 501 m landeinwärts ist nicht mehr erfasst.
+* **An der Donau reicht Ortschaft oder Bebauungsplan (`ooe_versiegelung_lesarten_verschieden_gdw`):** Liest man § 10 Abs 2 mit dem Ausschussbericht, ist eine Versiegelung in einer geschlossenen Ortschaft ohne Bebauungsplan oder in einem Plangebiet außerhalb einer Ortschaft frei von der besonderen Bewilligungspflicht; die strenge Lesart des „oder“ verlangte in beiden Fällen eine Bewilligung. Im Übrigen (beide Merkmale oder keines) stimmen die Lesarten überein.
 * **Tirol: Seen erst ab mehr als 2 000 m² (`tirol_grenzen`):** Ein Teich mit genau 2 000 m² Wasserfläche hat keinen 500-m-Streifen nach Abs 2 lit b; bei Fließgewässern nennt Abs 2 lit a den 5-m-Streifen ab der Böschungskrone. Abs 1 verlangt für Ausbaggern, Anlagen und die
   Wasserentnahme für Stromerzeugung eine Bewilligung „im Bereich“ der Gewässer, ohne Breite (nicht modelliert).
 * **Salzburg: natürliche stehende Gewässer ab 20 m², Feuchtwiesen erst über 2 000 m² (`sbg_grenzen`):** Die Untergrenzen sind unterschiedlich geschnitten: „mindestens 20 m² groß“ schließt 20 m² ein, „2.000 m² übersteigt“ schließt 2 000 m² aus. Ein künstlich angelegter
@@ -54,6 +67,8 @@ Die Tabelle gibt nur die Zahlen der Gesetzestexte wieder. Zu Issue #139 (Lesart 
 ## Nicht modelliert
 
 * Alle weiteren Absätze und Paragraphen der drei Gesetze, die Naturschutzgesetze von Burgenland, Kärnten, Niederösterreich, Steiermark, Vorarlberg und Wien, Verordnungen der Landesregierungen (Verkleinerung, Vergrößerung, Ausnahmen für geschlossene Ortschaften), die Bewilligungsvoraussetzungen, die Anzeigepflichten (Oö. § 6) und die Strafen der Abs 1, 4 und 5 des § 56 Oö. NSchG 2001.
+* Verordnungen nach § 10 Abs 4 Oö. NSchG 2001, die für einzelne örtliche Bereiche Vorhaben von der Bewilligungspflicht ausnehmen (nach dem Ausschussbericht 1103/2019 gilt die Donauuferschutz-Ausnahmeverordnung insoweit weiter; ihr Inhalt wurde nicht gelesen).
+* Das Übergangsrecht der Novelle 2019: Am 1. August 2019 anhängige Feststellungsverfahren nach §§ 9 und 10 waren nach der alten Fassung weiterzuführen (Art. IV Abs 2 LGBl. Nr. 54/2019).
 * Das Zusammenspiel mit dem Wasserrecht (`AustrianLawLean.WRG.Anlagen`), dem Forstrecht (`AustrianLawLean.ForstG.Wald`) und der Bauordnung: ein Vorhaben kann mehrere Bewilligungen brauchen (§ 24 Abs 5 Salzburger NSchG 1999 nennt die Ersetzungswirkung für andere naturschutzbehördliche Bewilligungen).
 
 Keine Rechtsauskunft. Siehe README.
@@ -110,6 +125,42 @@ def ooeImSchutzbereich (g : OoeGewaesser) (inVerordnung : Bool) (abstandMeter : 
     (`ortslageAusnahme`: geschlossene Ortschaft oder Gebiet mit rechtswirksamem Bebauungsplan nach § 10 Abs 2, Verordnung nach § 9 Abs 4; siehe Modellannahmen). -/
 def ooeVersiegelungBewilligungspflichtig (gruenland imSchutzbereich ortslageAusnahme : Bool) (quadratmeter : Nat) : Bool :=
   gruenland && imSchutzbereich && !ortslageAusnahme && decide (5 < quadratmeter)
+
+/-! ## § 10 Abs 2 Oö. NSchG 2001: die Ortslage (Fließgewässer) -/
+
+/-- § 10 Abs 2 Oö. NSchG 2001, Einleitungssatz, gelesen nach dem Ausschussbericht 1103/2019 (S. 14): Im Fließgewässeruferschutzbereich greift die Ausnahme in einer geschlossenen Ortschaft und auch in einem
+    Gebiet mit rechtswirksamem Bebauungsplan; eines von beiden genügt. Der Wert ist die Eingabe `ortslageAusnahme` von `ooeVersiegelungBewilligungspflichtig`. Nicht für den See: dort verweisen
+    die Materialien auf Verordnungen nach § 9 Abs 4. -/
+def ooeFliessAusnahmeMaterialien (geschlosseneOrtschaft bebauungsplan : Bool) : Bool :=
+  geschlosseneOrtschaft || bebauungsplan
+
+/-- Die Gegenlesart zum selben Einleitungssatz, streng nach der Verbindung mit „oder“: Die Pflicht trifft, was außerhalb der Ortschaften liegt, und auch, was außerhalb der Plangebiete liegt;
+    die Ausnahme braucht dann beides. Das Modell folgt ihr nicht (siehe `## Spannungen`). -/
+def ooeFliessAusnahmeStrikt (geschlosseneOrtschaft bebauungsplan : Bool) : Bool :=
+  geschlosseneOrtschaft && bebauungsplan
+
+/-- Die beiden Lesarten der Ortslage gehen für die Versiegelung genau dann auseinander, wenn im Grünland und Schutzbereich mehr als 5 m² versiegelt werden und genau eines der beiden Merkmale vorliegt
+    (geschlossene Ortschaft ohne Bebauungsplan oder Bebauungsplan außerhalb einer geschlossenen Ortschaft). -/
+theorem ooe_versiegelung_lesarten_verschieden_gdw (gruenland imSchutzbereich ortschaft plan : Bool) (quadratmeter : Nat) :
+    ooeVersiegelungBewilligungspflichtig gruenland imSchutzbereich (ooeFliessAusnahmeMaterialien ortschaft plan) quadratmeter ≠
+      ooeVersiegelungBewilligungspflichtig gruenland imSchutzbereich (ooeFliessAusnahmeStrikt ortschaft plan) quadratmeter ↔
+    gruenland = true ∧ imSchutzbereich = true ∧ ortschaft ≠ plan ∧ 5 < quadratmeter := by
+  cases gruenland <;> cases imSchutzbereich <;> cases ortschaft <;> cases plan <;>
+    simp [ooeVersiegelungBewilligungspflichtig, ooeFliessAusnahmeMaterialien, ooeFliessAusnahmeStrikt]
+
+/-- Wer nach der Lesart der Materialien eine Bewilligung braucht, braucht sie auch nach der strengen Lesart; umgekehrt nicht (Beispiel darunter). -/
+theorem ooe_versiegelung_materialien_nie_strenger (gruenland imSchutzbereich ortschaft plan : Bool) (quadratmeter : Nat)
+    (h : ooeVersiegelungBewilligungspflichtig gruenland imSchutzbereich (ooeFliessAusnahmeMaterialien ortschaft plan) quadratmeter = true) :
+    ooeVersiegelungBewilligungspflichtig gruenland imSchutzbereich (ooeFliessAusnahmeStrikt ortschaft plan) quadratmeter = true := by
+  cases ortschaft <;> cases plan <;>
+    simp_all [ooeVersiegelungBewilligungspflichtig, ooeFliessAusnahmeMaterialien, ooeFliessAusnahmeStrikt]
+
+/-- 12 m² in einer geschlossenen Ortschaft ohne Bebauungsplan (Fall aus Issue #139): nach den Materialien frei, nach der strengen Lesart bewilligungspflichtig; außerhalb beider nach beiden pflichtig. -/
+example :
+    ooeVersiegelungBewilligungspflichtig true true (ooeFliessAusnahmeMaterialien true false) 12 = false ∧
+    ooeVersiegelungBewilligungspflichtig true true (ooeFliessAusnahmeStrikt true false) 12 = true ∧
+    ooeVersiegelungBewilligungspflichtig true true (ooeFliessAusnahmeMaterialien false false) 12 = true ∧
+    ooeVersiegelungBewilligungspflichtig true true (ooeFliessAusnahmeStrikt false false) 12 = true := by decide
 
 /-- Wo ein bewilligungspflichtiges Vorhaben ohne Bewilligung ausgeführt wird (§ 56 Abs 2 und 3 Oö. NSchG 2001). -/
 inductive OoeOrt where
