@@ -1656,6 +1656,7 @@ import AustrianLawLean.Fragen.Kuendigungsverfahren
 import AustrianLawLean.Fragen.Kuenstler
 import AustrianLawLean.Fragen.Kundgebung
 import AustrianLawLean.Fragen.LandarbeitsG
+import AustrianLawLean.Fragen.LandesAbfall
 import AustrianLawLean.Fragen.Landesabgaben1
 import AustrianLawLean.Fragen.Landesabgaben2
 import AustrianLawLean.Fragen.LandesParteienfoerderung
@@ -2570,6 +2571,9 @@ import AustrianLawLean.OeZG.Offenhaltezeiten
 import AustrianLawLean.OFG.Anspruch
 import AustrianLawLean.OFG.Leistungen
 import AustrianLawLean.OoeAufzG.Pruefung
+import AustrianLawLean.OoeAWG.Anzeige
+import AustrianLawLean.OoeAWG.Sammlung
+import AustrianLawLean.OoeAWG.Strafen
 import AustrianLawLean.OoeBauO.Querschnitt
 import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.OoeFischG.Schonzeit
@@ -2922,6 +2926,7 @@ import AustrianLawLean.StiftEG.Fassungen
 import AustrianLawLean.StJG.Querschnitt
 import AustrianLawLean.StKAG.Kostenbeitrag
 import AustrianLawLean.StLSG.Strafrahmen
+import AustrianLawLean.StmkAWG.Strafen
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBuG.Ausschank
 import AustrianLawLean.StmkFischG.Fangregeln
@@ -3194,6 +3199,8 @@ import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
 import AustrianLawLean.TirAufzHG.Pruefung
+import AustrianLawLean.TirAWG.Feststellung
+import AustrianLawLean.TirAWG.Strafen
 import AustrianLawLean.TirCampG.Begriff
 import AustrianLawLean.TirCampG.Bewilligung
 import AustrianLawLean.TirFischG.Fischkarte
