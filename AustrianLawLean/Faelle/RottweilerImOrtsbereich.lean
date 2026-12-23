@@ -136,8 +136,8 @@ theorem clemens_haftung :
     die Pflicht. -/
 theorem clemens_wien :
     Hundefuehrschein.pflichtig true 8 false = true ∧
-    Hundefuehrschein.halterFristEingehalten 8 12 none = false ∧
-    Hundefuehrschein.halterFristEingehalten 8 11 none = true ∧
+    Hundefuehrschein.halterFristEingehalten 8 8 12 none = some false ∧
+    Hundefuehrschein.halterFristEingehalten 8 8 11 none = some true ∧
     Hundefuehrschein.pflicht .oeffentlich 8 .keine = (true, true) ∧
     Strafen.mindest .maulkorbFuehrscheinhund = 10000 ∧ Strafen.mindest .ohneHundefuehrschein = 100000 ∧
     Strafen.hoechst .ohneHundefuehrschein = 2000000 ∧
@@ -153,8 +153,8 @@ theorem clemens_wien :
 example :
     WrTHG.Pflichthunde.nachVerordnung (.rein .rottweiler) = .ja ∧
     HundefuehrscheinFristen.halterFristEnde ⟨2025, 12, 15⟩ ⟨2026, 8, 15⟩ = ⟨2026, 11, 15⟩ ∧
-    HundefuehrscheinFristen.erforderlichAm ⟨2025, 12, 15⟩ ⟨2026, 8, 15⟩ ⟨2026, 12, 4⟩ = true := by
-  decide
+    HundefuehrscheinFristen.erforderlichAm ⟨2025, 12, 15⟩ ⟨2026, 8, 15⟩ ⟨2026, 12, 4⟩ = some .ja := by
+  decide +kernel
 
 /-- Teil 6 (Variante Stachelhalsband): Ohne Verletzung verstößt Clemens nach § 5 Abs 2 Z 3 lit a TSchG und
     wird nach § 38 Abs 3 gestraft (bis 3 750 Euro). Verletzt das Halsband Rocco, gilt Abs 1 (bis 7 500 Euro, bei

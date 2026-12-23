@@ -9,6 +9,9 @@ Fassung: RIS, geltende Fassung am 11. Dezember 2026 (Landesrecht Wien), CC BY 4.
 die Festlegung von hundeführscheinpflichtigen Hunden, LGBl. Nr. 33/2010, Promulgationsklausel (`LWI40004144`) und § 1
 (`LWI40004142`).
 
+**Geltungsbeginn:** § 5a in dieser Fassung (LGBl. Nr. 6/2024) seit 8. Februar 2024, die Verordnung LGBl. Nr. 33/2010 seit 1. Juli
+2010; für Sachverhalte davor ist nicht modelliert.
+
 ## Zitate
 
 * **§ 5a Abs 2:** „Der Magistrat hat durch Verordnung festzulegen, welche Hunde und Kreuzungen dieser Hunde untereinander bzw. mit
@@ -344,12 +347,24 @@ def einstufungGegenlesart (abstammung anhaltspunkte : Wertung) (gutachtenGegente
   if gutachtenGegenteil then .nein
   else match anhaltspunkte with
     | .nein => if abstammung = .nein then .nein else .offen
-    | _ => einstufung abstammung anhaltspunkte false
+    | .offen => .offen
+    | .ja => einstufung abstammung .ja false
 
 /-- Der Unterschied der Lesarten: gelistete Abstammung, Anhaltspunkte verneint, kein Gutachten. -/
 theorem einstufung_lesarten :
     einstufung .ja .nein false = .ja ∧ einstufungGegenlesart .ja .nein false = .offen := by
   decide
+
+/-- Auch die Gegenlesart ist monoton: Wer eine offene Wertung entscheidet, ändert kein feststehendes Ergebnis. -/
+theorem einstufungGegenlesart_monoton (g : Bool) :
+    Grundlagen.WertungSchnittstelle.Monoton (fun p : Wertung × Wertung => einstufungGegenlesart p.1 p.2 g) := by
+  have key : ∀ x y x' y' : Wertung, (x = .offen ∨ x = x') → (y = .offen ∨ y = y') →
+      einstufungGegenlesart x y g = .offen ∨ einstufungGegenlesart x y g = einstufungGegenlesart x' y' g := by
+    intro x y x' y' hx hy
+    cases g <;> cases x <;> cases y <;> cases x' <;> cases y' <;>
+      simp_all [einstufungGegenlesart, einstufung, Wertung.oder]
+  intro a a' h
+  exact key a.1 a.2 a'.1 a'.2 h.1 h.2
 
 /-- **Satz (Monotonie):** Bei festem Gutachten ist die Einstufung monoton in den beiden Wertungen (Abstammung, Anhaltspunkte):
     Wer eine offene Wertung entscheidet, ändert kein schon feststehendes Ergebnis. -/

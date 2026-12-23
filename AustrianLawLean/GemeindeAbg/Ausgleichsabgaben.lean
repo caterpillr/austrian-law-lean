@@ -38,7 +38,7 @@ Zitate (Wortlaut RIS):
 
 * **Burgenland, Kärnten, Steiermark, Oberösterreich: keine Ausgleichsabgabe für Stellplätze oder Spielplätze gefunden.** Die Volltextsuche im Burgenländischen Baugesetz 1997, in der Kärntner Bauordnung 1996 und im Steiermärkischen Baugesetz nach „Ausgleichsabgabe“, „Stellplatzabgabe“, „Aufschließungsabgabe“ ergab keinen Treffer; für Oberösterreich ergab die Volltextsuche im gesamten konsolidierten Landesrecht (7. 12. 2026) nach „Ausgleichsabgabe“, „Stellplatzabgabe“ und „Spielplatzabgabe“ 0 Treffer. Das heißt: **nicht gefunden, nicht „gibt es nicht“** (andere Gesetze, etwa Garagen- oder Raumordnungsgesetze, sind für die ersten drei Länder nicht durchsucht).
 * **Steiermark: Das Baumschutzgesetz 1989 kennt eine Ausgleichszahlung** (§ 2a Abs 3 und 4, `LST40027989`): Kann die Ersatzpflanzung nicht erfüllt werden, ist im Bescheid eine Ausgleichszahlung vorzuschreiben, die sich „an den jeweiligen durchschnittlichen Anschaffungs- und Pflanzungskosten für einen Baum“ orientiert und der Gemeinde zufließt. Der Wortlaut nennt keine Zahl; nicht modelliert.
-* **Wien: Stellplatzverpflichtung abgerundet nach § 50 Abs 3, danach der Zonenprozentsatz** (70, 80 oder 100 vH). Dass auch das Ergebnis der Prozentrechnung abgerundet wird, steht nicht im Wortlaut (Lesart, `wien_stellplaetze`). Der Einheitssatz 16.320 Euro liegt unter dem Gesetzesmaximum von 25.000 Euro (`wien_einheitssatz`).
+* **Wien: Stellplatzverpflichtung abgerundet nach § 50 Abs 3, danach der Zonenprozentsatz** (70, 80 oder 100 vH). Wie ein Bruchteil der Prozentrechnung zu runden ist, steht nicht im Wortlaut; eine Rundungsregel wurde in Rechtsprechung (LVwG, VwGH, Stichwortsuchen am 23. 12. 2026) nicht gefunden, die Materialien sind nicht gelesen. Dann gibt `wienStellplaetze` keine Antwort (`wien_stellplaetze`). Der Einheitssatz 16.320 Euro liegt unter dem Gesetzesmaximum von 25.000 Euro (`wien_einheitssatz`).
 * **Wien, Baumschutz: Der Betrag von 5.000 Euro je Baum wird nach VPI 2020 valorisiert** (§ 9 Abs 3a und 3b: ab 3 vH Änderung seit 1. 1. 2025, Stichtag 30. Juni, Anpassung zum folgenden 1. Jänner); der Betrag des Jahres 2026 steht nicht im Gesetzestext, eine Kundmachung wurde nicht gefunden (`wienBaumAusgleich` nimmt den Einheitssatz als Eingabe, `wienBaumEinheitssatzWortlaut` ist der Wortlaut).
 * **Salzburg: Die Grundlage der Stellplatzabgabe ist 25 m² mal (Grundpreis plus 200 Euro), höchstens 20.000 Euro je Stellplatz** (`sbg_stellplatz`). Das Landesgesetz nennt den Satz als Grundlage der Festsetzung, nur die 20.000 Euro sind eine ausdrückliche Grenze (hier geprüft).
 * **Niederösterreich: Tarif nach Kosten für 30 m² (Auto) oder 3 m² (Fahrrad), keine Zahlengrenze im Wortlaut** (`noe_stellplatz`). Die Spielplatzabgabe ist Fläche mal Richtwert.
@@ -76,8 +76,9 @@ def fehlend (gefordert vorgesehen : Nat) : Nat := gefordert - vorgesehen
 
 /-! ## Wien: Stellplätze -/
 
-/-- Wien, § 50 Abs 1 Z 1 und Abs 3 sowie § 50a: Zahl der Pflichtstellplätze eines Wohngebäudes: für je 100 m² Wohnnutzfläche einer (nur volle Verhältniszahl), davon der Zonenprozentsatz (70, 80 oder 100; die zweite Abrundung ist Lesart). -/
-def wienStellplaetze (wohnNutzM2 zonenProzent : Nat) : Nat := wohnNutzM2 / 100 * zonenProzent / 100
+/-- Wien, § 50 Abs 1 Z 1 und Abs 3 sowie § 50a: Zahl der Pflichtstellplätze eines Wohngebäudes: für je 100 m² Wohnnutzfläche einer (nur volle Verhältniszahl), davon der Zonenprozentsatz (70, 80 oder 100; der Text sagt nicht, wie ein Bruchteil nach dem Prozentsatz zu runden ist: dann `none`. -/
+def wienStellplaetze (wohnNutzM2 zonenProzent : Nat) : Option Nat :=
+  if wohnNutzM2 / 100 * zonenProzent % 100 = 0 then some (wohnNutzM2 / 100 * zonenProzent / 100) else none
 
 /-- Wien, § 54: Ausgleichsabgabe in Cent aus Einheitssatz und der Zahl der fehlenden Stellplätze; der Einheitssatz darf höchstens 25.000 Euro je Stellplatz betragen. -/
 def wienAusgleich (einheitssatz gefordert vorgesehen : Nat) : Ergebnis :=
@@ -153,9 +154,10 @@ def stellplatzAbgabe (l : Land) (satz zahl : Nat) : Ergebnis :=
 
 /-! ## Beispiele und Grenzfälle -/
 
-/-- Wien: Ein Wohngebäude mit 450 m² Wohnnutzfläche hat 4 Verhältniszahlen (nur volle zählen); in Zone 1 (70 vH) bleiben 2 Stellplätze (2,8 abgerundet), in Zone 2 (80 vH) 3, in Zone 3 4. Mit 99 m² keiner. -/
+/-- Wien: Ein Wohngebäude mit 450 m² Wohnnutzfläche hat 4 Verhältniszahlen (nur volle zählen); in Zone 1 (70 vH, 2,8) und Zone 2 (80 vH, 3,2) entsteht ein Bruchteil, dort gibt es keine Antwort; in Zone 3 sind es 4, bei 1 000 m² in Zone 1 sieben. Mit 99 m² keiner. -/
 theorem wien_stellplaetze :
-    wienStellplaetze 450 70 = 2 ∧ wienStellplaetze 450 80 = 3 ∧ wienStellplaetze 450 100 = 4 ∧ wienStellplaetze 99 100 = 0 ∧ wienStellplaetze 100 100 = 1 := by decide
+    wienStellplaetze 450 70 = none ∧ wienStellplaetze 450 80 = none ∧ wienStellplaetze 450 100 = some 4 ∧ wienStellplaetze 1000 70 = some 7 ∧
+    wienStellplaetze 99 100 = some 0 ∧ wienStellplaetze 100 100 = some 1 := by decide
 
 /-- Wien: Bei Einheitssatz 16.320 Euro und zwei fehlenden Stellplätzen (4 gefordert, 2 vorgesehen) 32.640 Euro; der Einheitssatz darf 25.000 Euro nicht überschreiten (Grenze zulässig, ein Cent mehr nicht); sind alle Stellplätze vorgesehen, ist die Abgabe null. -/
 theorem wien_einheitssatz :

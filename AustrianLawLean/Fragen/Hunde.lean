@@ -61,16 +61,17 @@ open WrTHG.HundefuehrscheinFristen in
 /-- **Frage:** Ich habe am 15. Mai 2026 in Wien einen Staffordshire-Bullterrier-Welpen aufgenommen, geboren am 1. März 2026. Muss ich die
     Hundeführscheinprüfung bis 15. August 2026 bestanden haben?
     **Antwort:** Nein. Die Pflicht trifft nur einen „mindestens 6 Monate alten Hund“ (§ 5a Abs 1); am 15. August 2026 ist der Welpe das
-    noch nicht. Wann die Frist von drei Monaten endet, ist eine Lesart: Das Modell lässt sie ab dem Tag laufen, an dem der Hund sechs
-    Monate alt ist (hier 1. September 2026), wie es das Verwaltungsgericht Wien in einer Nebenbemerkung zu einem erwachsenen Hund sagt
-    (VGW-001/042/9497/2025). Mit der Monatsrechnung des Modells (Tag gleicher Benennung) endet sie dann am 1. Dezember 2026: Eine Prüfung
-    an diesem Tag ist rechtzeitig, am 2. Dezember 2026 nicht mehr. -/
+    noch nicht. Wann die Frist von drei Monaten endet, sagt das Gesetz nicht eindeutig. Sicher rechtzeitig ist eine Prüfung bis
+    1. September 2026, dem Tag, an dem der Hund sechs Monate alt ist. Das Verwaltungsgericht Wien lässt die Frist in einer Nebenbemerkung
+    zu einem erwachsenen Hund erst ab diesem Alter laufen (VGW-001/042/9497/2025); danach wäre noch der 1. Dezember 2026 rechtzeitig.
+    Zwischen diesen Tagen antwortet das Modell ‚offen‘, ab dem 2. Dezember 2026 ist die Prüfung verspätet. -/
 theorem frage_wien_welpe_frist :
     halterFristEnde ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ = ⟨2026, 12, 1⟩ ∧
-    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 8, 16⟩ = true ∧
-    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 1⟩ = true ∧
-    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 2⟩ = false := by
-  decide
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 8, 16⟩ = some .ja ∧
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 9, 1⟩ = some .ja ∧
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 1⟩ = some .offen ∧
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 2⟩ = some .nein := by
+  decide +kernel
 
 open WrTHG.HundefuehrscheinFristen in
 /-- **Frage:** Ich habe die Hundeführscheinprüfung mit meinem Rottweiler am 31. Mai 2026 zum ersten Mal bestanden. Zählt eine
@@ -80,16 +81,16 @@ open WrTHG.HundefuehrscheinFristen in
     29. Februar 2028 bis 31. Mai 2028.
     Das gilt ohne Auflage der Prüferin, die die 21 Monate verkürzen oder verlängern kann. -/
 theorem frage_wien_wiederholung_fenster :
-    imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 2, 28⟩ = false ∧ imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 2, 29⟩ = true ∧
-    imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 5, 31⟩ = true ∧ imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 6, 1⟩ = false := by
-  decide
+    imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 2, 28⟩ = some .nein ∧ imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 2, 29⟩ = some .ja ∧
+    imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 5, 31⟩ = some .ja ∧ imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 6, 1⟩ = some .nein := by
+  decide +kernel
 
 open WrTHG.Pruefung in
 /-- **Frage:** Bei der Theorieprüfung für den Wiener Hundeführschein bekomme ich 30 Fragen und beantworte 7 falsch. Habe ich bestanden?
     **Antwort:** Nein. Bestanden ist, wer „mindestens 80% der gestellten Fragen richtig“ beantwortet (§ 2 Abs 3 Wiener
     Hundeführscheinverordnung): Bei 30 Fragen sind das 24 richtige, also höchstens 6 Fehler. Mit 6 Fehlern wäre die Prüfung bestanden. -/
 theorem frage_wien_theorie_fehler :
-    theorieBestanden 30 23 = false ∧ theorieBestanden 30 24 = true := by
+    theorieBestanden 30 23 = some false ∧ theorieBestanden 30 24 = some true := by
   decide
 
 /-! ## Rottweiler in Niederösterreich -/

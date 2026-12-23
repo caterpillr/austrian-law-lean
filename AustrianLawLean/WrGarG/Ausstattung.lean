@@ -20,7 +20,12 @@ Modelliert sind die Zahlen- und Grenzregeln, die sich aus dem Wortlaut ohne Ausl
 Anlage Stellplätze, wird die Anzahl als Eingabe in ganzen Stück übergeben. Ob eine Anlage eine Garage,
 ein Nicht-Wohngebäude oder ein Bürogebäude ist, ist eine Eingabe (Tatsache); das Modell entscheidet es nicht.
 
-**Zeit:** § 6 gilt in dieser Fassung seit 15. Juli 2026; Übergangsrecht und frühere Fassungen sind nicht modelliert.
+**Geltungsbeginn:** §§ 2, 3 und 6 in der Fassung LGBl. Nr. 25/2026 seit 15. Juli 2026, § 4 seit 14. Dezember 2023, § 7 seit
+1. Jänner 2014, § 8 seit 14. Oktober 2020; für Sachverhalte davor ist nicht modelliert.
+
+**Übergang 2026:** Art. V LGBl. Nr. 25/2026: ‚Für alle zur Zeit des Inkrafttretens dieses Gesetzes anhängigen Verfahren gelten die
+bisherigen Bestimmungen.‘ Die Funktionen zu §§ 3 und 6 verlangen die Angabe `anhaengig` (Verfahren am 15. Juli 2026 anhängig) und
+geben dann `none`; das frühere Recht ist nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -86,35 +91,37 @@ def aufstiegshilfeErfuellt (garage : Bool) (n : Nat) (vorhanden : Bool) : Bool :
 
 /-- § 6 Abs 3a: beim Neubau eines Nicht-Wohngebäudes mit mehr als fünf Stellplätzen je fünfter Stellplatz ein Ladepunkt.
 **Lesart:** Die Mindestzahl ist die volle Zahl der fünften Stellplätze (`rundung_lesart`). -/
-def ladepunkteNichtWohn (n : Nat) : Nat :=
-  if 5 < n then n / 5 else 0
+def ladepunkteNichtWohn (anhaengig : Bool) (n : Nat) : Option Nat :=
+  if anhaengig then none else some (if 5 < n then n / 5 else 0)
 
 /-- § 6 Abs 3d: beim Neubau eines Bürogebäudes mit mehr als fünf Stellplätzen, „abweichend von Abs. 3a erster Satz“:
 je zwei Stellplätze ein Ladepunkt. **Lesart:** nur volle Zweiergruppen, wie bei Abs 3a (`rundung_lesart`). -/
-def ladepunkteBuero (n : Nat) : Nat :=
-  if 5 < n then n / 2 else 0
+def ladepunkteBuero (anhaengig : Bool) (n : Nat) : Option Nat :=
+  if anhaengig then none else some (if 5 < n then n / 2 else 0)
 
 /-- § 4 Abs 7: Freianlagen, je fünfter Stellplatz ein großkroniger Baum. **Lesart:** nur volle Fünfergruppen
 (`rundung_lesart`). -/
 def baeumePflanzen (n : Nat) : Nat := n / 5
 
 /-- § 6 Abs 2: Abstand zu Fenstern mindestens 2,0 m, in ganzen Zentimetern gerechnet. -/
-def abstandFensterErfuellt (cm : Nat) : Bool := decide (200 ≤ cm)
+def abstandFensterErfuellt (anhaengig : Bool) (cm : Nat) : Option Bool :=
+  if anhaengig then none else some (decide (200 ≤ cm))
 
 /-- § 3 Abs 5: Darlegung der Benützbarkeit bei mehr als 1600 m² Nutzfläche. **Annahme:** Die Fläche wird in ganzen m²
 eingegeben, Bruchteile aufgerundet (1600,4 m² sind mehr als 1600 m²). -/
-def darlegungPflicht (nutzflaecheM2 : Nat) : Bool := decide (1600 < nutzflaecheM2)
+def darlegungPflicht (anhaengig : Bool) (nutzflaecheM2 : Nat) : Option Bool :=
+  if anhaengig then none else some (decide (1600 < nutzflaecheM2))
 
 /-- § 7 Abs 1: Abnahmeprüfung kraftbetriebener Türen und Tore bei mehr als 250 m² Nutzfläche (ganze m², Bruchteile
-aufgerundet, wie bei `darlegungPflicht`). -/
-def tuerPruefpflicht (nutzflaecheM2 : Nat) : Bool := decide (250 < nutzflaecheM2)
+aufgerundet, wie bei `darlegungPflicht`). Nur kraftbetriebene Türen und Tore. -/
+def tuerPruefpflicht (kraftbetrieben : Bool) (nutzflaecheM2 : Nat) : Bool := kraftbetrieben && decide (250 < nutzflaecheM2)
 
 /-! ## Sätze -/
 
 /-- Die Lesart „volle Gruppen“ gegen die Gegenlesart „angefangene Gruppen“: Bei sieben Stellplätzen sind es drei statt
 vier Ladepunkte im Büro, einer statt zwei im anderen Nicht-Wohngebäude und ein Baum statt zwei. -/
 theorem rundung_lesart :
-    ladepunkteBuero 7 = 3 ∧ (7 + 1) / 2 = 4 ∧ ladepunkteNichtWohn 7 = 1 ∧ baeumePflanzen 7 = 1 ∧ (7 + 4) / 5 = 2 := by
+    ladepunkteBuero false 7 = some 3 ∧ (7 + 1) / 2 = 4 ∧ ladepunkteNichtWohn false 7 = some 1 ∧ baeumePflanzen 7 = 1 ∧ (7 + 4) / 5 = 2 := by
   decide
 
 /-- Der Behindertenstellplatz sinkt mit der Zahl der Stellplätze nie. -/
@@ -144,22 +151,26 @@ theorem aufstiegshilfe_grenze :
 
 /-- Der Ladepunkt nach § 6 Abs 3a: sechs Stellplätze verlangen einen, fünf keinen. -/
 theorem ladepunkte_grenze :
-    ladepunkteBuero 5 = 0 ∧ ladepunkteNichtWohn 5 = 0 ∧ ladepunkteNichtWohn 6 = 1 ∧
-      ladepunkteNichtWohn 9 = 1 ∧ ladepunkteNichtWohn 10 = 2 := by
+    ladepunkteBuero false 5 = some 0 ∧ ladepunkteNichtWohn false 5 = some 0 ∧ ladepunkteNichtWohn false 6 = some 1 ∧
+      ladepunkteNichtWohn false 9 = some 1 ∧ ladepunkteNichtWohn false 10 = some 2 := by
   decide
 
 /-- Die Büroregel des § 6 Abs 3d ist nie kleiner als die allgemeine des Abs 3a, sobald sie gilt. -/
-theorem buero_mindestens_wie_allgemein (n : Nat) :
-    ladepunkteNichtWohn n ≤ ladepunkteBuero n := by
-  unfold ladepunkteNichtWohn ladepunkteBuero
-  by_cases h : 5 < n
-  · simp only [h, ↓reduceIte]
-    omega
-  · simp only [h, ↓reduceIte, Nat.le_refl]
+theorem buero_mindestens_wie_allgemein (n a b : Nat) (ha : ladepunkteNichtWohn false n = some a)
+    (hb : ladepunkteBuero false n = some b) : a ≤ b := by
+  simp only [ladepunkteNichtWohn, ladepunkteBuero, Bool.false_eq_true, ↓reduceIte, Option.some.injEq] at ha hb
+  subst ha hb
+  split <;> omega
+
+/-- Bei einem am 15. Juli 2026 anhängigen Verfahren gibt es zu §§ 3 und 6 keine Antwort. -/
+theorem anhaengig_ohne_antwort :
+    ladepunkteBuero true 6 = none ∧ ladepunkteNichtWohn true 6 = none ∧ abstandFensterErfuellt true 200 = none ∧
+      darlegungPflicht true 1601 = none := by
+  decide
 
 /-- Ein Bürogebäude mit sechs Stellplätzen braucht drei Ladepunkte, ein anderes Nicht-Wohngebäude mit sechs einen. -/
 theorem buero_sechs_stellplaetze :
-    ladepunkteBuero 6 = 3 ∧ ladepunkteNichtWohn 6 = 1 := by
+    ladepunkteBuero false 6 = some 3 ∧ ladepunkteNichtWohn false 6 = some 1 := by
   decide
 
 /-- Vier Stellplätze verlangen keinen Baum, fünf einen (§ 4 Abs 7). -/
@@ -168,17 +179,17 @@ theorem baeume_jeder_fuenfte : baeumePflanzen 4 = 0 ∧ baeumePflanzen 5 = 1 := 
 
 /-- Grenze des Fensterabstands: 200 cm erfüllen, 199 cm nicht. (ausgewiesen: entfaltet die Definition) -/
 theorem abstand_fenster_grenze :
-    abstandFensterErfuellt 200 = true ∧ abstandFensterErfuellt 199 = false := by
+    abstandFensterErfuellt false 200 = some true ∧ abstandFensterErfuellt false 199 = some false := by
   decide
 
 /-- Grenze der Darlegung (§ 3 Abs 5): 1600 m² genügen ohne Darlegung, 1601 m² nicht. -/
 theorem darlegung_grenze :
-    darlegungPflicht 1600 = false ∧ darlegungPflicht 1601 = true := by
+    darlegungPflicht false 1600 = some false ∧ darlegungPflicht false 1601 = some true := by
   decide
 
 /-- Grenze der Abnahmeprüfung (§ 7 Abs 1): 250 m² nicht, 251 m² ja. -/
 theorem tuer_grenze :
-    tuerPruefpflicht 250 = false ∧ tuerPruefpflicht 251 = true := by
+    tuerPruefpflicht true 250 = false ∧ tuerPruefpflicht true 251 = true ∧ tuerPruefpflicht false 251 = false := by
   decide
 
 end AustrianLawLean.WrGarG.Ausstattung

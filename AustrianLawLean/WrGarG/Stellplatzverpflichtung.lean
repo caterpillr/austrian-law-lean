@@ -24,8 +24,11 @@ Stellplatzes nach dem Prozentsatz des § 50a Abs 2 zu runden ist. Das Modell fü
 (abgerundet und aufgerundet) und entscheidet nicht zwischen ihnen. Der Deckel des § 50b ist dagegen
 ganzzahlig exakt (siehe `kompensationsDeckel`).
 
-Dieselbe Zahl rechnet `GemeindeAbg.Ausgleichsabgaben.wienStellplaetze` für die Ausgleichsabgabe und rundet dort ab (eigene
-Lesart); das ist das untere Ende der Spanne (`unten_eq_wienStellplaetze`).
+`GemeindeAbg.Ausgleichsabgaben.wienStellplaetze` rechnet für die Ausgleichsabgabe dieselbe Zahl und gibt bei einem Bruchteil
+keine Antwort (`wienStellplaetze_gdw_exakt`).
+
+**Geltungsbeginn:** §§ 50, 50a und 50b in der Fassung LGBl. Nr. 37/2023 gelten seit 14. Dezember 2023; für Verfahren davor ist
+nicht modelliert.
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -75,8 +78,9 @@ nicht angewandt.
 * **§ 48** (Stellplatzregulativ, Reduktion auf unter 50 vH, Ausgleichsabgabe) und **§ 51** (Stellplätze außerhalb des
   Bauplatzes, Umkreis zirka 500 m) sowie **§ 52** (Nichterfüllung, Ausgleichsabgabe): nicht modelliert.
 * **Fassung und Übergang:** Gerechnet wird nur das geltende Recht. Art. V Abs 1 der Bauordnungsnovelle 2023 (LGBl. Nr.
-  37/2023): „Für alle zur Zeit des Inkrafttretens dieses Gesetzes anhängigen Verfahren gelten die bisherigen Bestimmungen.“
-  (wiedergegeben in LVwG Wien VGW-111/107/11567/2024); für solche Verfahren gilt das Modell nicht. § 62 Abs 1 bis 5
+  37/2023): ‚Für alle zur Zeit des Inkrafttretens dieses Gesetzes anhängigen Verfahren gelten die bisherigen Bestimmungen.‘
+  (nicht in der konsolidierten Fassung im RIS; Wortlaut nach dem Landesgesetzblatt, auch wiedergegeben in LVwG Wien
+  VGW-111/107/11567/2024); für solche Verfahren gilt das Modell nicht. § 62 Abs 1 bis 5
   Wiener Garagengesetz (ältere Übergänge, bestehende Bewilligungen) sind gelesen, nicht modelliert.
 * **§ 49 und §§ 53 bis 55**: nicht modelliert.
 -/
@@ -142,17 +146,24 @@ structure Wohnbau where
   zusaetzlicheLadepunkte : Nat
   /-- Stellplätze mit Car-Sharing-Angebot, nachgewiesen nach § 50b Abs 2. -/
   carSharingStellplaetze : Nat
+  /-- Neubau. Beim Zu- und Umbau gilt die Gegenüberstellung nach § 50 Abs 1 Z 1 Satz 2 (nicht modelliert). -/
+  neubau : Bool
 
 /-- Der Umfang der Stellplatzverpflichtung eines Wohnbaus. Der Befreiung des § 50 Abs 4 Z 1
 folgt ein Umfang von null; sonst § 50 Abs 1 Z 1, § 50a Abs 2, dann § 50b Abs 1 auf jedes Ende
-(der Deckel bezieht sich auf die Zahl nach § 50a, also auf das jeweilige Ende). -/
-def Wohnbau.bedarf (w : Wohnbau) : Spanne :=
+(der Deckel bezieht sich auf die Zahl nach § 50a, also auf das jeweilige Ende). Rechnet nur die Neubauregel; die Antwort für einen
+Sachverhalt gibt `Wohnbau.bedarf`. -/
+def Wohnbau.umfang (w : Wohnbau) : Spanne :=
   if w.befreitAbs4Z1 then
     { unten := 0, oben := 0 }
   else
     let u := zonenUmfang w.zone (regelbedarf w.wohnflaecheM2)
     { unten := u.unten - verringerung u.unten w.zusaetzlicheLadepunkte w.carSharingStellplaetze,
       oben := u.oben - verringerung u.oben w.zusaetzlicheLadepunkte w.carSharingStellplaetze }
+
+/-- Die Stellplatzverpflichtung eines Wohnbaus ohne Stellplatzregulativ (§ 50a Abs 3, nicht modelliert). `none` beim Zu- und
+Umbau. -/
+def Wohnbau.bedarf (w : Wohnbau) : Option Spanne := if w.neubau then some w.umfang else none
 
 /-! ## Sätze zu den Zonen -/
 
@@ -189,9 +200,13 @@ theorem zonen_reihenfolge (n : Nat) :
   simp only [zonenUmfang, Zone.prozent]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> omega
 
-/-- Das untere Ende ist die Zahl, die `wienStellplaetze` (mit Abrundung) für die Ausgleichsabgabe rechnet. -/
-theorem unten_eq_wienStellplaetze (z : Zone) (m2 : Nat) :
-    (zonenUmfang z (regelbedarf m2)).unten = GemeindeAbg.Ausgleichsabgaben.wienStellplaetze m2 z.prozent := rfl
+/-- `wienStellplaetze` (Ausgleichsabgabe) antwortet genau dann, wenn die Spanne hier zusammenfällt, und mit derselben Zahl. -/
+theorem wienStellplaetze_gdw_exakt (z : Zone) (m2 : Nat) :
+    GemeindeAbg.Ausgleichsabgaben.wienStellplaetze m2 z.prozent =
+      if (zonenUmfang z (regelbedarf m2)).unten = (zonenUmfang z (regelbedarf m2)).oben
+      then some (zonenUmfang z (regelbedarf m2)).unten else none := by
+  simp only [GemeindeAbg.Ausgleichsabgaben.wienStellplaetze, regelbedarf, spanne_exakt_gdw]
+  rfl
 
 /-! ## Sätze zur Kompensation (§ 50b) -/
 
@@ -216,19 +231,19 @@ theorem vier_ladepunkte_ein_stellplatz : ladepunktGutschrift 4 = 1 ∧ ladepunkt
 /-- Kleinhaus mit nur einer Wohneinheit, Kleingartenwohnhaus und Kleingartenhaus haben keinen Umfang (§ 50 Abs 4 Z 1).
 (ausgewiesen: entfaltet die Definition) -/
 theorem kleinhaus_befreit (w : Wohnbau) (h : w.befreitAbs4Z1 = true) :
-    w.bedarf = { unten := 0, oben := 0 } := by
-  unfold Wohnbau.bedarf
+    w.umfang = { unten := 0, oben := 0 } := by
+  unfold Wohnbau.umfang
   simp [h]
 
 /-- Mehr Wohnnutzfläche verlangt nie weniger Stellplätze, an beiden Enden der Spanne. -/
 theorem bedarf_monoton (w : Wohnbau) (m2 : Nat) (h : w.wohnflaecheM2 ≤ m2) :
-    (Wohnbau.bedarf w).unten ≤ (Wohnbau.bedarf { w with wohnflaecheM2 := m2 }).unten
-      ∧ (Wohnbau.bedarf w).oben ≤ (Wohnbau.bedarf { w with wohnflaecheM2 := m2 }).oben := by
+    w.umfang.unten ≤ (Wohnbau.umfang { w with wohnflaecheM2 := m2 }).unten
+      ∧ w.umfang.oben ≤ (Wohnbau.umfang { w with wohnflaecheM2 := m2 }).oben := by
   have hn : regelbedarf w.wohnflaecheM2 ≤ regelbedarf m2 := by
     unfold regelbedarf
     omega
   have hu := zonenUmfang_monoton w.zone _ _ hn
-  unfold Wohnbau.bedarf verringerung kompensationsDeckel gutschrift ladepunktGutschrift carSharingGutschrift
+  unfold Wohnbau.umfang verringerung kompensationsDeckel gutschrift ladepunktGutschrift carSharingGutschrift
   cases hk : w.befreitAbs4Z1
   · simp only [Bool.false_eq_true, ite_false]
     constructor <;> omega
@@ -236,9 +251,9 @@ theorem bedarf_monoton (w : Wohnbau) (m2 : Nat) (h : w.wohnflaecheM2 ≤ m2) :
     constructor <;> omega
 
 /-- Auch nach der Kompensation ist das untere Ende nie größer als das obere. -/
-theorem bedarf_unten_le_oben (w : Wohnbau) : (Wohnbau.bedarf w).unten ≤ (Wohnbau.bedarf w).oben := by
+theorem bedarf_unten_le_oben (w : Wohnbau) : w.umfang.unten ≤ w.umfang.oben := by
   have h := zonenUmfang_unten_le_oben w.zone (regelbedarf w.wohnflaecheM2)
-  unfold Wohnbau.bedarf verringerung kompensationsDeckel
+  unfold Wohnbau.umfang verringerung kompensationsDeckel
   split
   · exact Nat.le_refl _
   · dsimp only
@@ -252,35 +267,40 @@ example : verringerung 9 4 0 = 0 ∧ verringerung 10 4 0 = 1 := by decide
 /-- Hier entscheidet die Gutschrift und nicht der Deckel: 5000 m², Zone 3: drei zusätzliche Ladepunkte ändern nichts
 (50), vier ergeben 49; 10000 m² mit einem Car-Sharing-Stellplatz: 95. -/
 example :
-    (Wohnbau.bedarf ⟨5000, .drei, false, 3, 0⟩).unten = 50 ∧ (Wohnbau.bedarf ⟨5000, .drei, false, 4, 0⟩).unten = 49 ∧
-      (Wohnbau.bedarf ⟨10000, .drei, false, 0, 1⟩).unten = 95 := by decide
+    (Wohnbau.umfang ⟨5000, .drei, false, 3, 0, true⟩).unten = 50 ∧ (Wohnbau.umfang ⟨5000, .drei, false, 4, 0, true⟩).unten = 49 ∧
+      (Wohnbau.umfang ⟨10000, .drei, false, 0, 1, true⟩).unten = 95 := by decide
 
 /-- 300 m² in Zone 2: drei Stellplätze nach § 50, zu 80 vH sind 2,4: Spanne `2` bis `3`. -/
-example : (Wohnbau.bedarf
+example : (Wohnbau.umfang
     { wohnflaecheM2 := 300, zone := .zwei, befreitAbs4Z1 := false,
-      zusaetzlicheLadepunkte := 0, carSharingStellplaetze := 0 }) = { unten := 2, oben := 3 } := by
+      zusaetzlicheLadepunkte := 0, carSharingStellplaetze := 0, neubau := true }) = { unten := 2, oben := 3 } := by
   decide
 
 /-- 500 m² Wohnfläche in Zone 3 mit acht zusätzlichen Ladepunkten: fünf Stellplätze, Deckel 0, also fünf. -/
-example : (Wohnbau.bedarf
+example : (Wohnbau.umfang
     { wohnflaecheM2 := 500, zone := .drei, befreitAbs4Z1 := false,
-      zusaetzlicheLadepunkte := 8, carSharingStellplaetze := 0 }) = { unten := 5, oben := 5 } := by
+      zusaetzlicheLadepunkte := 8, carSharingStellplaetze := 0, neubau := true }) = { unten := 5, oben := 5 } := by
   decide
 
 /-- 1000 m² Wohnfläche in Zone 3 mit acht Ladepunkten und einem Car-Sharing-Stellplatz: zehn Stellplätze,
 Deckel eins, Gutschrift 2 + 5 = 7, also neun. -/
-example : (Wohnbau.bedarf
+example : (Wohnbau.umfang
     { wohnflaecheM2 := 1000, zone := .drei, befreitAbs4Z1 := false,
-      zusaetzlicheLadepunkte := 8, carSharingStellplaetze := 1 }) = { unten := 9, oben := 9 } := by
+      zusaetzlicheLadepunkte := 8, carSharingStellplaetze := 1, neubau := true }) = { unten := 9, oben := 9 } := by
   decide
 
 /-- Grenze der Fläche: 99 m² verlangt keinen Stellplatz, 100 m² genau einen (Zone 3). -/
-example : (Wohnbau.bedarf
+example : (Wohnbau.umfang
     { wohnflaecheM2 := 99, zone := .drei, befreitAbs4Z1 := false,
-      zusaetzlicheLadepunkte := 0, carSharingStellplaetze := 0 }) = { unten := 0, oben := 0 } ∧
-    (Wohnbau.bedarf
+      zusaetzlicheLadepunkte := 0, carSharingStellplaetze := 0, neubau := true }) = { unten := 0, oben := 0 } ∧
+    (Wohnbau.umfang
     { wohnflaecheM2 := 100, zone := .drei, befreitAbs4Z1 := false,
-      zusaetzlicheLadepunkte := 0, carSharingStellplaetze := 0 }) = { unten := 1, oben := 1 } := by
+      zusaetzlicheLadepunkte := 0, carSharingStellplaetze := 0, neubau := true }) = { unten := 1, oben := 1 } := by
+  decide
+
+/-- Beim Zu- und Umbau gibt es keine Antwort, beim Neubau die Spanne. -/
+example : Wohnbau.bedarf ⟨300, .zwei, false, 0, 0, false⟩ = none ∧
+    Wohnbau.bedarf ⟨300, .zwei, false, 0, 0, true⟩ = some { unten := 2, oben := 3 } := by
   decide
 
 end AustrianLawLean.WrGarG.Stellplatzverpflichtung

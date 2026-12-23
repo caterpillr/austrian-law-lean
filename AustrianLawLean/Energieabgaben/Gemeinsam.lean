@@ -107,8 +107,7 @@ def antragKalender (verwendungsjahr : Nat) : AVG.Fristen.Kalender := { freieTage
 /-- § 5 Abs 8 ElAbgG und § 6 Abs 6 ErdgasAbgG: Anträge auf Vergütung sind „bei sonstigem Verlust des Anspruchs bis zum Ablauf des auf die Verwendung folgenden
     Kalenderjahrs“ zu stellen. Der letzte Tag ist der 31. Dezember des Folgejahres, nach § 108 Abs 3 BAO verschoben auf den nächsten Werktag, wenn er auf einen
     Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember fällt (`BAO.Fristen.fristEnde`, Frist von null Tagen ab dem 31. Dezember).
-    `none`: nicht modelliert (Verwendungsjahr vor 2024; § 5 Abs 8 ElAbgG steht erst seit 20. Juli 2022, § 6 Abs 6 ErdgasAbgG erst seit 22. Juli 2023 im Gesetz).
-    @key 10003940/p108/abs3 -/
+    `none`: nicht modelliert (Verwendungsjahr vor 2024; § 5 Abs 8 ElAbgG steht erst seit 20. Juli 2022, § 6 Abs 6 ErdgasAbgG erst seit 22. Juli 2023 im Gesetz). -/
 def antragEnde (verwendungsjahr : Nat) : Option Grundlagen.Datum :=
   if verwendungsjahr < 2024 then none
   else some (Grundlagen.Datum.ofTag (BAO.Fristen.fristEnde (antragKalender verwendungsjahr) (.tage 0) ⟨verwendungsjahr + 1, 12, 31⟩))

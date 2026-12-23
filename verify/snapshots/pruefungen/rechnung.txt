@@ -64,7 +64,7 @@ PRÜFBERICHT: Die Checkliste: alle Pflichtangaben auf einen Blick
 
 [8] auf das Entgelt entfallender Steuerbetrag
     Norm:           § 11 Abs 1 Z 3 lit f
-    Pflicht, wenn:  nicht bei Steuerschuld des Empfängers (Abs 1a Satz 2)
+    Pflicht, wenn:  nicht bei Steuerschuld des Empfängers (Abs 1a Satz 2), innergemeinschaftlicher Lieferung, neuem Fahrzeug oder Dreiecksgeschäft (Lesart)
     Kleinbetrag:    nicht verlangt (Abs 6)
     Mangel:         Mangel.steuerbetragFehlt
     Gegenbeispiel:  gegenbeispiel_steuerbetrag
@@ -85,21 +85,21 @@ PRÜFBERICHT: Die Checkliste: alle Pflichtangaben auf einen Blick
 
 [11] UID des leistenden Unternehmers
     Norm:           § 11 Abs 1 Z 3 lit i
-    Pflicht, wenn:  Leistender erbringt im Inland Umsätze mit Recht auf Vorsteuerabzug
+    Pflicht, wenn:  Leistender erbringt im Inland Umsätze mit Recht auf Vorsteuerabzug; ebenso innergemeinschaftliche Lieferung (ohne neues Fahrzeug) und Dreiecksgeschäft
     Kleinbetrag:    nicht verlangt (Abs 6)
     Mangel:         Mangel.uidLeistenderFehlt
     Gegenbeispiel:  gegenbeispiel_uid_leistender
 
 [12] UID des Leistungsempfängers bei Reverse Charge
     Norm:           § 11 Abs 1a Satz 1
-    Pflicht, wenn:  Leistungsempfänger schuldet die Steuer (§ 19 Abs 1 zweiter Satz, 1a bis 1e); ohne Betragsgrenze
+    Pflicht, wenn:  Leistungsempfänger schuldet die Steuer (§ 19 Abs 1 zweiter Satz, 1a bis 1e); ohne Betragsgrenze; ebenso innergemeinschaftliche Lieferung (ohne neues Fahrzeug) und Dreiecksgeschäft
     Kleinbetrag:    verlangt (Abs 1a; Lesart des Modells: Abs 6 nimmt Abs 1a nicht aus)
     Mangel:         Mangel.uidEmpfaengerFehlt
     Gegenbeispiel:  gegenbeispiel_reverse_uid
 
 [13] Hinweis auf die Steuerschuldnerschaft des Leistungsempfängers
     Norm:           § 11 Abs 1a Satz 1
-    Pflicht, wenn:  Leistungsempfänger schuldet die Steuer
+    Pflicht, wenn:  Leistungsempfänger schuldet die Steuer; ebenso beim Dreiecksgeschäft
     Kleinbetrag:    verlangt (Abs 1a; Lesart wie oben)
     Mangel:         Mangel.hinweisSteuerschuldnerschaftFehlt
     Gegenbeispiel:  gegenbeispiel_reverse_hinweis

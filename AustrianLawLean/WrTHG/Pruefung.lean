@@ -8,6 +8,9 @@ Inhalt und Absolvierung eines Hundeführscheins (Wiener Hundeführscheinverordnu
 ABl. Nr. 25/2023, auf Grund des § 8 Abs 8 Wiener Tierhaltegesetz: § 1 (`LWI40003947`), § 2 (`LWI40016052`), § 5 (`LWI40003951`),
 § 6a (`LWI40003953`).
 
+**Geltungsbeginn:** §§ 2 und 6 in dieser Fassung seit 23. Juni 2023, §§ 1, 5 und 6a seit 1. Juli 2010; für Prüfungen davor ist nicht
+modelliert.
+
 ## Zitate
 
 * **§ 1:** „(1) Die Hundeführscheinprüfung besteht aus einem Theorieteil (§ 2) und einem Praxisteil (§§ 3 bis 5). Der Praxisteil
@@ -38,11 +41,11 @@ Strafe für mehrere Hunde. Keine Rechtsprechung zitiert.
 ## Befunde
 
 * **80 % heißt: höchstens jede fünfte Frage falsch (`theorie_gdw_fehler`, `theorie_mindestens_richtig`):** Für jede Zahl gestellter
-  Fragen ist der Theorieteil genau dann bestanden, wenn die Zahl der falschen Antworten höchstens ein Fünftel der Fragen (abgerundet)
-  ist; nötig sind mindestens vier Fünftel (aufgerundet) richtige. Bei den mindestens 30 Fragen sind das 24 richtige, höchstens 6
+  Fragen ab 30 ist der Theorieteil genau dann bestanden, wenn die Zahl der falschen Antworten höchstens ein Fünftel der Fragen
+  (abgerundet) ist; bei weniger als 30 Fragen oder mehr richtigen Antworten als Fragen gibt es kein Ergebnis (`theorie_ohne_ergebnis`); nötig sind mindestens vier Fünftel (aufgerundet) richtige. Bei den mindestens 30 Fragen sind das 24 richtige, höchstens 6
   falsche (`theorie_grenze_30`); bei 31 Fragen 25 richtige, ebenfalls höchstens 6 falsche: Eine Frage mehr kann die erlaubten Fehler
   gleich lassen (`theorie_grenze_31`).
-* **Ohne Theorie kein Praxisteil, ohne alle drei Module kein Hundeführschein (`bestanden_gdw`, `praxis_nur_nach_theorie`).**
+* **Ohne Theorie und alle drei Module kein Hundeführschein (`hundefuehrschein_bestanden_gdw`).**
 * **Modul III beim verpflichtenden Hundeführschein (`modul3_beispiele`, `wiederholung_zaehlt_nicht`):** Mindestens vier verschiedene
   Situationen des § 5 Abs 4, darunter die Begegnung mit anderen Hunden und mit sich schnell bewegenden Menschen; dieselbe Situation
   viermal genügt nie (Lesart: verschiedene Situationen). Die Begegnung mit Joggern erfüllt das (als Beispiel genannt); ob die Begegnung mit Radfahrern oder Inlineskatern
@@ -58,6 +61,7 @@ zusätzliche Situationen kommen nach § 5 Abs 3 Satz 2 darüber hinaus (Lesart).
 
 * Die Inhalte der Bereiche des Theorieteils (§ 2 Abs 1 Z 1 bis 3), die angemessene Zeit (§ 2 Abs 4), die Aufgaben der Module I und II
   (§§ 3, 4), die Bewertung der einzelnen Praxisaufgaben.
+* Die Reihenfolge (§ 1 Abs 1 Satz 3: Praxisteil erst nach positiver Theorie): Das Modell nimmt die Ergebnisse, wie sie sind.
 * Die Prüferinnen und Prüfer (§ 6 Abs 1, § 6a Z 2), die Bestätigung und die Zusatzkarte (§ 6 Abs 2, § 6a Z 3 und 4).
 
 Keine Rechtsauskunft. Siehe README.
@@ -77,70 +81,70 @@ def fragenzahlZulaessig (gestellt : Nat) : Bool := decide (30 ≤ gestellt)
 /-- § 2 Abs 2: Der Fragenkatalog des Magistrats umfasst zumindest 150 Fragen. -/
 def katalogZulaessig (katalog : Nat) : Bool := decide (150 ≤ katalog)
 
-/-- § 2 Abs 3: Bestanden, wenn mindestens 80 % der gestellten Fragen richtig beantwortet wurden (Annahme 1: `5 × richtig ≥ 4 ×
-    gestellt`). Die Mindestzahl von 30 Fragen prüft gesondert `fragenzahlZulaessig`. -/
-def theorieBestanden (gestellt richtig : Nat) : Bool := decide (4 * gestellt ≤ 5 * richtig)
+/-- § 2 Abs 1 und 3: Bestanden, wenn mindestens 80 % der gestellten Fragen richtig beantwortet wurden (Annahme 1: `5 × richtig ≥ 4 ×
+    gestellt`). `none`: weniger als 30 Fragen (keine Prüfung nach Abs 1) oder mehr richtige Antworten als Fragen. -/
+def theorieBestanden (gestellt richtig : Nat) : Option Bool :=
+  if fragenzahlZulaessig gestellt && decide (richtig ≤ gestellt) then some (decide (4 * gestellt ≤ 5 * richtig)) else none
 
 /-- Mindestzahl richtiger Antworten: vier Fünftel der gestellten Fragen, aufgerundet. -/
 def mindestensRichtig (gestellt : Nat) : Nat := (4 * gestellt + 4) / 5
 
-/-- **Satz:** Für jede Zahl gestellter Fragen ist der Theorieteil genau dann bestanden, wenn mindestens `mindestensRichtig` Fragen
-    richtig sind (vier Fünftel, aufgerundet). -/
-theorem theorie_mindestens_richtig (gestellt richtig : Nat) :
-    theorieBestanden gestellt richtig = true ↔ mindestensRichtig gestellt ≤ richtig := by
-  simp only [theorieBestanden, mindestensRichtig, decide_eq_true_eq]
+/-- **Satz:** Für jede Zahl gestellter Fragen ab 30 und jede mögliche Zahl richtiger Antworten ist der Theorieteil genau dann
+    bestanden, wenn mindestens `mindestensRichtig` Fragen richtig sind (vier Fünftel, aufgerundet). -/
+theorem theorie_mindestens_richtig (gestellt richtig : Nat) (hg : 30 ≤ gestellt) (h : richtig ≤ gestellt) :
+    theorieBestanden gestellt richtig = some true ↔ mindestensRichtig gestellt ≤ richtig := by
+  simp [theorieBestanden, fragenzahlZulaessig, hg, h, mindestensRichtig]
   omega
 
-/-- **Befund (§ 2 Abs 3): Höchstens jede fünfte Antwort darf falsch sein.** Für jede Zahl gestellter Fragen und jede Zahl richtiger
-    Antworten (höchstens so viele wie Fragen): bestanden genau dann, wenn die falschen Antworten höchstens ein Fünftel der Fragen
-    (abgerundet) sind. -/
-theorem theorie_gdw_fehler (gestellt richtig : Nat) (h : richtig ≤ gestellt) :
-    theorieBestanden gestellt richtig = true ↔ gestellt - richtig ≤ gestellt / 5 := by
-  simp only [theorieBestanden, decide_eq_true_eq]
+/-- **Befund (§ 2 Abs 3): Höchstens jede fünfte Antwort darf falsch sein.** Für jede Zahl gestellter Fragen ab 30 und jede Zahl
+    richtiger Antworten (höchstens so viele wie Fragen): bestanden genau dann, wenn die falschen Antworten höchstens ein Fünftel der
+    Fragen (abgerundet) sind. -/
+theorem theorie_gdw_fehler (gestellt richtig : Nat) (hg : 30 ≤ gestellt) (h : richtig ≤ gestellt) :
+    theorieBestanden gestellt richtig = some true ↔ gestellt - richtig ≤ gestellt / 5 := by
+  simp [theorieBestanden, fragenzahlZulaessig, hg, h]
   omega
 
 /-- Grenze bei 30 Fragen (Mindestzahl nach § 2 Abs 1): 24 richtige (6 falsche) bestehen, 23 richtige nicht. -/
 theorem theorie_grenze_30 :
     fragenzahlZulaessig 30 = true ∧ fragenzahlZulaessig 29 = false ∧
-    theorieBestanden 30 24 = true ∧ theorieBestanden 30 23 = false ∧ mindestensRichtig 30 = 24 := by
+    theorieBestanden 30 24 = some true ∧ theorieBestanden 30 23 = some false ∧ mindestensRichtig 30 = 24 := by
+  decide
+
+/-- Kein Ergebnis bei 29 Fragen, ohne Fragen oder mit mehr richtigen Antworten als Fragen. -/
+theorem theorie_ohne_ergebnis :
+    theorieBestanden 29 29 = none ∧ theorieBestanden 0 0 = none ∧ theorieBestanden 30 31 = none ∧
+    theorieBestanden 30 30 = some true := by
   decide
 
 /-- Grenze bei 31 Fragen: 25 richtige bestehen, 24 nicht (24 von 31 sind 77,4 %); erlaubt sind wie bei 30 Fragen 6 falsche. -/
 theorem theorie_grenze_31 :
-    theorieBestanden 31 25 = true ∧ theorieBestanden 31 24 = false ∧ mindestensRichtig 31 = 25 ∧ 31 / 5 = 30 / 5 := by
+    theorieBestanden 31 25 = some true ∧ theorieBestanden 31 24 = some false ∧ mindestensRichtig 31 = 25 ∧ 31 / 5 = 30 / 5 := by
   decide
 
 /-- Beispiel zu `theorie_gdw_fehler`: 40 Fragen, 32 richtig, 8 falsch: bestanden (8 sind ein Fünftel von 40). -/
-example : theorieBestanden 40 32 = true := (theorie_gdw_fehler 40 32 (by decide)).2 (by decide)
+example : theorieBestanden 40 32 = some true := (theorie_gdw_fehler 40 32 (by decide) (by decide)).2 (by decide)
 
 /-- Beispiel zu `theorie_mindestens_richtig`: Bei 35 Fragen braucht es 28 richtige; 27 genügen nicht. -/
-example : mindestensRichtig 35 = 28 ∧ theorieBestanden 35 28 = true ∧ theorieBestanden 35 27 = false :=
-  ⟨rfl, (theorie_mindestens_richtig 35 28).2 (by decide), by decide⟩
+example : mindestensRichtig 35 = 28 ∧ theorieBestanden 35 28 = some true ∧ theorieBestanden 35 27 = some false :=
+  ⟨rfl, (theorie_mindestens_richtig 35 28 (by decide) (by decide)).2 (by decide), by decide⟩
 
 /-- § 2 Abs 2: Grenze des Fragenkatalogs, 150 Fragen genügen, 149 nicht. -/
 theorem katalog_grenze : katalogZulaessig 150 = true ∧ katalogZulaessig 149 = false := by decide
 
 /-! ## Aufbau der Prüfung (§ 1) -/
 
-/-- § 1 Abs 1 Satz 3: Der Praxisteil kann nur abgelegt werden, wenn der Theorieteil positiv absolviert ist. (Reicht die Tatsache durch.) -/
-def praxisZulaessig (theorie : Bool) : Bool := theorie
-
 /-- § 1 Abs 2: bestanden, wenn der Theorieteil und alle drei Module des Praxisteils positiv absolviert wurden. -/
 def bestanden (theorie modul1 modul2 modul3 : Bool) : Bool := theorie && modul1 && modul2 && modul3
 
 /-- § 1 Abs 2: Die Prüfung ist genau dann bestanden, wenn Theorie und jedes der drei Module bestanden sind (ausgewiesen: entfaltet
     die Definition). -/
-theorem bestanden_gdw (t m1 m2 m3 : Bool) :
+theorem hundefuehrschein_bestanden_gdw (t m1 m2 m3 : Bool) :
     bestanden t m1 m2 m3 = true ↔ t = true ∧ m1 = true ∧ m2 = true ∧ m3 = true := by
   cases t <;> cases m1 <;> cases m2 <;> cases m3 <;> decide
 
-/-- (ausgewiesen: entfaltet die Definition) § 1 Abs 2: Wer die Prüfung bestanden hat, war zum Praxisteil zugelassen (für alle Eingaben). -/
-theorem praxis_nur_nach_theorie (t m1 m2 m3 : Bool) (h : bestanden t m1 m2 m3 = true) : praxisZulaessig t = true :=
-  ((bestanden_gdw t m1 m2 m3).1 h).1
-
 /-- Beispiele: bestanden; ein Modul nicht bestanden; Theorie nicht bestanden. -/
 example : bestanden true true true true = true ∧ bestanden true true false true = false ∧
-    bestanden false true true true = false ∧ praxisZulaessig false = false := by
+    bestanden false true true true = false := by
   decide
 
 /-! ## Modul III (§ 5, § 6a Z 1) -/

@@ -64,10 +64,12 @@ Klammer, der Fall betraf einen erwachsenen Hund): »mit Ablauf der Dreimonatsfri
 Zeitpunkt, in welchem kumulativ die Voraussetzung der Vollendung des sechsten Lebensmonats und zudem der Beginn der Haltung dieses
 mindestens sechsmonatigen Hundes in Wien erfüllt sind«.
 
-**Modell:** folgt als Lesart dieser Bemerkung (`halterFristEnde`, Beginn am späteren der beiden Tage); die Gegenlesart, die nur auf den
-Tag der Aufnahme schaut, ist `halterFristEndeAbAufnahme`. Für einen Welpen, der am 1. März 2026 geboren und am 15. Mai 2026 aufgenommen
-wird, endet die Frist nach der Lesart des Modells am 1. Dezember 2026, nach der Gegenlesart schon am 15. August 2026, also bevor der Hund sechs Monate alt
-ist (`welpe_lesarten`). Eine frühere Fassung des Abs 4 (`LWI40010416`) sagte ‚frühestens jedoch ab dem sechsten Lebensmonat des
+**Modell:** Drei Lesarten. Nach der Bemerkung läuft die Frist ab dem späteren der beiden Tage (`halterFristEnde`). Nach dem Wortlaut
+allein kann sie auch drei Monate ab Aufnahme laufen, frühestens aber mit dem sechsten Lebensmonat enden, weil erst dann Abs 1 gilt
+(`halterFristFrueh`). Die Rechnung nur ab Aufnahme ohne Rücksicht auf das Alter (`halterFristEndeAbAufnahme`) endet beim Welpen, bevor
+die Pflicht entsteht; sie steht nur zum Vergleich. `rechtzeitig` antwortet `ja` bis `halterFristFrueh`, `nein` nach `halterFristEnde`
+(samt Verschiebung) und dazwischen `offen`. Für einen Welpen, der am 1. März 2026 geboren und am 15. Mai 2026 aufgenommen wird, sind das
+der 1. September und der 1. Dezember 2026 (`welpe_lesarten`). Eine frühere Fassung des Abs 4 (`LWI40010416`) sagte ‚frühestens jedoch ab dem sechsten Lebensmonat des
 Hundes‘; sie gilt nicht mehr.
 
 ## Befunde
@@ -89,6 +91,13 @@ Hundes‘; sie gilt nicht mehr.
   730. Tag nach dem ersten ist immer „binnen 2 Jahren“, ab dem 732. Tag nie; am 731. Tag hängt es an einem 29. Februar dazwischen. Die
   Folge (Training oder Wiederholung des Hundeführscheins) rechnet `maulkorbFolgeAm` aus Kalenderdaten (`maulkorb_kalender_beispiele`).
 
+## Geltungsbeginn
+
+§ 5a in dieser Fassung (LGBl. Nr. 6/2024) gilt seit dem 8. Februar 2024 (`geltungsbeginn`). Frühere Fassungen sagten teils anderes, etwa
+‚eine einmalige Wiederholung innerhalb von drei Monaten‘ (`LWI40010416` Abs 8, bis 2. März 2018); ihr Übergang ist nicht gelesen. Beginnt
+eine Frist vor dem 8. Februar 2024, oder sind die Angaben unmöglich (ungültiges Datum, Aufnahme vor der Geburt, weiterer Verstoß vor dem
+ersten), geben die Fristfunktionen `none`.
+
 **Annahmen (Lesarten):** (1) Fristen nach Monaten und Jahren enden am Tag gleicher Benennung, mit der Klemmregel am Monatsende
 (`Grundlagen.Datum.plusMonate`); das Gesetz regelt die Berechnung nicht, das Modell überträgt §§ 902, 903 ABGB (materiell-rechtliche Frist
 des Verwaltungsrechts, analog nach OGH RS0117587, siehe `Grundlagen/Lebensalter.lean`). (2) Der Hund ist „mindestens 6 Monate alt“ ab
@@ -96,7 +105,8 @@ dem Tag gleicher Benennung sechs Monate nach der Geburt (Konvention `vollendetAm
 nach Abs 8a läuft ab dem Tag des Nichtbestehens, die Frist für den Nachweis nach Abs 12 Satz 5 ab dem ersten Verstoß, „binnen 2 Jahren“
 ab dem ersten Verstoß. (4) Der Zeitraum „von 21 bis 24 Monaten“ umfasst beide Enden: Er beginnt am Tag gleicher Benennung 21 Monate
 nach der ersten positiven Prüfung und endet am Tag gleicher Benennung 24 Monate danach (Lesart). (5) Die Frist des Halters beginnt am
-späteren der beiden Tage Aufnahme und Vollendung des sechsten Lebensmonats (Lesart, siehe Spannung). (6) Eine Auflage, die die 21 Monate über 24 Monate hinaus verlängert, ist nicht modelliert (das Fenster wäre im
+späteren der beiden Tage Aufnahme und Vollendung des sechsten Lebensmonats oder endet jedenfalls nicht vor dieser (Lesarten, siehe
+Spannung). `aufnahme` ist der Beginn der Haltung dieses Hundes in Wien (so VGW-001/042/9497/2025), bei Zuzug also nicht der Tag des Erwerbs. (6) Eine Auflage, die die 21 Monate über 24 Monate hinaus verlängert, ist nicht modelliert (das Fenster wäre im
 Modell leer).
 
 ## Nicht modelliert
@@ -107,10 +117,10 @@ Modell leer).
   Prüferin anordnet (Abs 8 Satz 3); die zehn Trainingsstunden vor der Anmeldung (Abs 8 Satz 2, Abs 8a Satz 1).
 * Was gilt, wenn die Wiederholung im Fenster nach Abs 8 nicht bestanden wird und die sechs Monate des Abs 8a über das Ende des Fensters
   hinausreichen.
-* Eine Verschiebung des Fristendes an freien Tagen ist eine Lesart: `rechtzeitig`, `erforderlichAm`, `imFenster`, `wiederholungBis` und
-  `maulkorbFolgeAm` rechnen das rechnerische Ende; `rechtzeitigW` und `maulkorbFolgeW` führen beide Enden.
-* Der zeitliche Geltungsbereich der Fassungen und Übergangsrecht (§ 15): Das Modell rechnet die geltende Fassung auch für frühere
-  Prüfungstage.
+* Ob das Fristende an einem freien Tag auf den nächsten Werktag rückt, sagt das Gesetz nicht: `rechtzeitig`, `erforderlichAm`,
+  `imFenster`, `wiederholungRechtzeitig` und `maulkorbFolgeAm` führen beide Enden und antworten dazwischen `offen` bzw. nicht. Die
+  Funktionen, die ein Datum liefern, rechnen ohne Verschiebung.
+* Frühere Fassungen und das Übergangsrecht (§ 15).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -139,29 +149,53 @@ def halterFristEnde (geb aufnahme : Datum) : Datum := (beginn geb aufnahme).plus
 /-- Gegenlesart zu § 5a Abs 4 Satz 1: drei Monate ab dem Tag der Aufnahme, ohne Rücksicht auf das Alter des Hundes. -/
 def halterFristEndeAbAufnahme (aufnahme : Datum) : Datum := aufnahme.plusMonate 3
 
-/-- § 5a Abs 4 Satz 1: Prüfung am Tag `bestanden` rechtzeitig, also spätestens am letzten Tag der Frist. -/
-def rechtzeitig (geb aufnahme bestanden : Datum) : Bool := Datum.le bestanden (halterFristEnde geb aufnahme)
+/-- Seit diesem Tag gilt § 5a in der modellierten Fassung (LGBl. Nr. 6/2024). -/
+def geltungsbeginn : Datum := ⟨2024, 2, 8⟩
 
-/-- Rechtzeitigkeit mit offener Verschiebung: `ja` bis zum rechnerischen Ende `ende`, `nein` nach dem spätesten Ende (nächster Werktag,
-    Tage wie § 33 Abs 2 AVG), dazwischen `offen`. **Lesart:** Ob §§ 902, 903 ABGB oder § 33 AVG diese Fristen verlängern, sagt das
-    Gesetz nicht. -/
-def rechtzeitigW (ende tag : Datum) : Grundlagen.Wertung.Wertung :=
-  (Grundlagen.Fristende.Ende.aus ende.toTag
-    ((Grundlagen.Fristende.Fristfunktion.handlung .avg33).ende (Grundlagen.Fristende.argKalender .offen) ende.toTag).spaet).rechtzeitig tag.toTag
+/-- Ein gültiges Datum, an dem oder nach dem die Fassung gilt. -/
+def zulaessig (d : Datum) : Bool := d.gueltig && Datum.le geltungsbeginn d
+
+/-- Lesart zu § 5a Abs 4 Satz 1 (siehe Spannung): drei Monate ab Aufnahme, frühestens aber der Tag, an dem der Hund sechs Monate alt ist. -/
+def halterFristFrueh (geb aufnahme : Datum) : Datum := spaeteres (halterFristEndeAbAufnahme aufnahme) (sechsMonateAlt geb)
+
+/-- Eine Handlung am Tag `tag`, wenn die Frist nach den Lesarten zwischen den Tagen `frueh` und `spaet` endet: `ja` bis `frueh`, `nein`
+    nach `spaet` samt Verschiebung auf den nächsten Werktag (Tage wie § 33 Abs 2 AVG), dazwischen `offen`. **Lesart:** Ob §§ 902, 903 ABGB
+    oder § 33 AVG diese Fristen verlängern, sagt das Gesetz nicht. Nur für Tage ab 2000. -/
+def urteil (frueh spaet tag : Datum) : Grundlagen.Wertung.Wertung :=
+  (Grundlagen.Fristende.Ende.aus frueh.toTag
+    ((Grundlagen.Fristende.Fristfunktion.handlung .avg33).ende (Grundlagen.Fristende.argKalender .offen) spaet.toTag).spaet).rechtzeitig tag.toTag
+
+/-- § 5a Abs 4 Satz 1: Ist eine Prüfung am Tag `bestanden` rechtzeitig? `none` bei unmöglichen Angaben, wenn die Frist vor dem
+    `geltungsbeginn` begann oder die Prüfung vor 2000 lag. `aufnahme`: Beginn der Haltung in Wien. -/
+def rechtzeitig (geb aufnahme bestanden : Datum) : Option Grundlagen.Wertung.Wertung :=
+  if geb.gueltig && zulaessig (beginn geb aufnahme) && aufnahme.gueltig && Datum.le geb aufnahme && bestanden.gueltig &&
+      decide (2000 ≤ bestanden.jahr) then
+    some (urteil (halterFristFrueh geb aufnahme) (halterFristEnde geb aufnahme) bestanden)
+  else none
+
+/-- § 5a Abs 4 Satz 1, nach VGW-001/042/9497/2025: Ist der Hundeführschein am `stichtag` „erforderlich“, also die Dreimonatsfrist
+    abgelaufen? `ja`, wenn eine Prüfung an diesem Tag jedenfalls zu spät wäre; `offen` zwischen den Lesarten. -/
+def erforderlichAm (geb aufnahme stichtag : Datum) : Option Grundlagen.Wertung.Wertung :=
+  (rechtzeitig geb aufnahme stichtag).map Grundlagen.Wertung.Wertung.nicht
 
 /-- Die Halterfrist eines am 15. Dezember 2025 geborenen, am 15. August 2026 aufgenommenen Hundes endet am Sonntag, 15. November
-    2026: Am Montag, 16. November, ist offen, ob die Prüfung noch rechtzeitig ist; die Rechnung ohne Verschiebung sagt nein. -/
+    2026: Am Montag, 16. November, ist offen, ob die Prüfung noch rechtzeitig ist. -/
 theorem halterfrist_sonntag :
     halterFristEnde ⟨2025, 12, 15⟩ ⟨2026, 8, 15⟩ = ⟨2026, 11, 15⟩ ∧
-    rechtzeitig ⟨2025, 12, 15⟩ ⟨2026, 8, 15⟩ ⟨2026, 11, 16⟩ = false ∧
-    rechtzeitigW ⟨2026, 11, 15⟩ ⟨2026, 11, 15⟩ = .ja ∧
-    rechtzeitigW ⟨2026, 11, 15⟩ ⟨2026, 11, 16⟩ = .offen ∧
-    rechtzeitigW ⟨2026, 11, 15⟩ ⟨2026, 11, 17⟩ = .nein := by
+    halterFristFrueh ⟨2025, 12, 15⟩ ⟨2026, 8, 15⟩ = ⟨2026, 11, 15⟩ ∧
+    rechtzeitig ⟨2025, 12, 15⟩ ⟨2026, 8, 15⟩ ⟨2026, 11, 15⟩ = some .ja ∧
+    rechtzeitig ⟨2025, 12, 15⟩ ⟨2026, 8, 15⟩ ⟨2026, 11, 16⟩ = some .offen ∧
+    rechtzeitig ⟨2025, 12, 15⟩ ⟨2026, 8, 15⟩ ⟨2026, 11, 17⟩ = some .nein := by
   decide +kernel
 
-/-- § 5a Abs 4 Satz 1, nach VGW-001/042/9497/2025: Am `stichtag` ist der Hundeführschein „erforderlich“, wenn die Dreimonatsfrist
-    abgelaufen ist, also der Stichtag nach ihrem letzten Tag liegt. -/
-def erforderlichAm (geb aufnahme stichtag : Datum) : Bool := Datum.lt (halterFristEnde geb aufnahme) stichtag
+/-- Keine Antwort bei unmöglichen Angaben oder vor der Geltung: Aufnahme vor der Geburt; Frist, die am 7. Februar 2024 begann (am
+    8. Februar 2024 schon eine Antwort). -/
+theorem halterfrist_ohne_antwort :
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 2, 1⟩ ⟨2026, 9, 1⟩ = none ∧
+    rechtzeitig ⟨2023, 1, 1⟩ ⟨2024, 2, 7⟩ ⟨2024, 3, 1⟩ = none ∧
+    rechtzeitig ⟨2023, 1, 1⟩ ⟨2024, 2, 8⟩ ⟨2024, 3, 1⟩ = some .ja ∧
+    rechtzeitig ⟨2025, 1, 1⟩ ⟨2026, 2, 30⟩ ⟨2026, 9, 1⟩ = none := by
+  decide +kernel
 
 /-- Das Datum sechs Monate nach einem gültigen Datum ist gültig und liegt nicht vor 2000, wenn das Ausgangsdatum es nicht tut
     (Hilfssatz). -/
@@ -236,13 +270,14 @@ example : halterFristEnde ⟨2025, 1, 10⟩ ⟨2026, 11, 30⟩ = ⟨2027, 2, 28�
     Datum.toTag ⟨2027, 2, 28⟩ = Datum.toTag ⟨2026, 11, 30⟩ + 90 := by
   decide
 
-/-- **Befund (Spannung, siehe Kopf): die beiden Lesarten beim Welpen.** Geboren am 1. März 2026, aufgenommen am 15. Mai 2026: Der Hund ist ab
+/-- **Befund (Spannung, siehe Kopf): die Lesarten beim Welpen.** Geboren am 1. März 2026, aufgenommen am 15. Mai 2026: Der Hund ist ab
     dem 1. September 2026 sechs Monate alt. Nach dem Verwaltungsgericht endet die Frist am 1. Dezember 2026; nach der Gegenlesart am
     15. August 2026, also vor dem Tag, an dem der Hund überhaupt unter Abs 1 fällt. -/
 theorem welpe_lesarten :
     sechsMonateAlt ⟨2026, 3, 1⟩ = ⟨2026, 9, 1⟩ ∧
     halterFristEnde ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ = ⟨2026, 12, 1⟩ ∧
     halterFristEndeAbAufnahme ⟨2026, 5, 15⟩ = ⟨2026, 8, 15⟩ ∧
+    halterFristFrueh ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ = ⟨2026, 9, 1⟩ ∧
     Datum.lt (halterFristEndeAbAufnahme ⟨2026, 5, 15⟩) (sechsMonateAlt ⟨2026, 3, 1⟩) = true := by
   decide
 
@@ -256,29 +291,27 @@ example : Datum.toTag (halterFristEndeAbAufnahme ⟨2026, 5, 15⟩) ≤ Datum.to
 example : halterFristEnde ⟨2025, 1, 10⟩ ⟨2026, 11, 30⟩ = halterFristEndeAbAufnahme ⟨2026, 11, 30⟩ :=
   gleich_wenn_schon_sechs_monate _ _ (by decide)
 
-/-- **Grenze (§ 5a Abs 4 Satz 1, VGW-001/042/9497/2025):** Welpe aus `welpe_lesarten`: Prüfung am 1. Dezember 2026 rechtzeitig, am
-    2. Dezember 2026 nicht mehr; am 1. Dezember 2026 ist der Hundeführschein noch nicht „erforderlich“, am 2. Dezember 2026 schon. -/
+/-- **Grenzen (§ 5a Abs 4 Satz 1):** Welpe aus `welpe_lesarten`: Prüfung am 1. September 2026 rechtzeitig, vom 2. September bis
+    1. Dezember 2026 offen, ab dem 2. Dezember 2026 nicht mehr; ebenso, ob der Hundeführschein „erforderlich“ ist. -/
 theorem halter_frist_grenze :
-    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 1⟩ = true ∧
-    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 2⟩ = false ∧
-    erforderlichAm ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 1⟩ = false ∧
-    erforderlichAm ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 2⟩ = true := by
-  decide
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 9, 1⟩ = some .ja ∧
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 9, 2⟩ = some .offen ∧
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 1⟩ = some .offen ∧
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 2⟩ = some .nein ∧
+    erforderlichAm ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 9, 1⟩ = some .nein ∧
+    erforderlichAm ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 1⟩ = some .offen ∧
+    erforderlichAm ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2026, 12, 2⟩ = some .ja := by
+  decide +kernel
 
 /-- **Befund (VGW-001/042/9497/2025): Erforderlich erst nach Ablauf.** Für beliebige Daten: Ist der Hundeführschein an einem Tag
-    „erforderlich“, dann ist eine Prüfung an diesem Tag nicht mehr rechtzeitig; solange er nicht erforderlich ist, ist eine Prüfung an
-    diesem Tag noch rechtzeitig (die beiden Begriffe schließen sich am selben Tag aus und ergänzen sich). -/
-theorem erforderlich_erst_nach_ablauf (geb aufnahme tag : Datum) :
-    erforderlichAm geb aufnahme tag = !rechtzeitig geb aufnahme tag := by
-  simp only [erforderlichAm, rechtzeitig, Datum.lt, Datum.le]
-  cases (halterFristEnde geb aufnahme) with
-  | mk j m t =>
-    cases tag with
-    | mk j' m' t' =>
-      simp only
-      by_cases h1 : j < j' <;> by_cases h2 : j' < j <;> by_cases h3 : m < m' <;> by_cases h4 : m' < m <;>
-        by_cases h5 : t < t' <;> by_cases h6 : j = j' <;> by_cases h7 : m = m' <;>
-        simp_all <;> omega
+    sicher „erforderlich“, ist eine Prüfung an diesem Tag sicher nicht mehr rechtzeitig. (Definitionssatz, ausgewiesen: wertet die
+    Definition aus.) -/
+theorem erforderlich_erst_nach_ablauf (geb aufnahme tag : Datum) (h : erforderlichAm geb aufnahme tag = some .ja) :
+    rechtzeitig geb aufnahme tag = some .nein := by
+  unfold erforderlichAm at h
+  cases hr : rechtzeitig geb aufnahme tag with
+  | none => rw [hr] at h; exact absurd h (by simp)
+  | some w => rw [hr] at h; cases w <;> simp_all [Grundlagen.Wertung.Wertung.nicht]
 
 /-! ## Wiederholungsfenster (§ 5a Abs 8) -/
 
@@ -289,9 +322,13 @@ def fensterBeginn (erste : Datum) (beginnMonate : Nat) : Datum := erste.plusMona
 /-- § 5a Abs 8 Satz 1: letzter Tag des Fensters, 24 Monate nach der ersten positiven Prüfung. -/
 def fensterEnde (erste : Datum) : Datum := erste.plusMonate 24
 
-/-- § 5a Abs 8 Satz 1: Liegt die Wiederholung am Tag `w` im Fenster? Beide Enden zählen mit (Annahme 4, Lesart). -/
-def imFenster (erste : Datum) (beginnMonate : Nat) (w : Datum) : Bool :=
-  Datum.le (fensterBeginn erste beginnMonate) w && Datum.le w (fensterEnde erste)
+/-- § 5a Abs 8 Satz 1: Liegt die Wiederholung am Tag `w` im Fenster? Beide Enden zählen mit (Annahme 4, Lesart); nach dem rechnerischen
+    Ende an einem freien Tag `offen`. `none` bei unmöglichen Angaben, einer ersten Prüfung vor dem `geltungsbeginn` oder einer Auflage
+    über 24 Monate (Annahme 6). -/
+def imFenster (erste : Datum) (beginnMonate : Nat) (w : Datum) : Option Grundlagen.Wertung.Wertung :=
+  if zulaessig erste && w.gueltig && decide (2000 ≤ w.jahr) && decide (beginnMonate ≤ 24) then
+    some (if Datum.lt w (fensterBeginn erste beginnMonate) then .nein else urteil (fensterEnde erste) (fensterEnde erste) w)
+  else none
 
 /-- **Satz: Das Fenster ist nie leer**, solange die Auflage nicht über 24 Monate hinausgeht: Für jeden gültigen Tag der ersten Prüfung ab
     2000 und jede Zahl `beginnMonate ≤ 24` liegt der Beginn nicht nach dem Ende (aus `Grundlagen.Datum.plusMonate_mono_monate`). -/
@@ -354,9 +391,22 @@ theorem fenster_laenge_scharf :
     1. Juni 2028 zu spät. -/
 theorem fenster_31_mai :
     fensterBeginn ⟨2026, 5, 31⟩ 21 = ⟨2028, 2, 29⟩ ∧ fensterEnde ⟨2026, 5, 31⟩ = ⟨2028, 5, 31⟩ ∧
-    imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 2, 28⟩ = false ∧ imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 2, 29⟩ = true ∧
-    imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 5, 31⟩ = true ∧ imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 6, 1⟩ = false := by
-  decide
+    imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 2, 28⟩ = some .nein ∧ imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 2, 29⟩ = some .ja ∧
+    imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 5, 31⟩ = some .ja ∧ imFenster ⟨2026, 5, 31⟩ 21 ⟨2028, 6, 1⟩ = some .nein := by
+  decide +kernel
+
+/-- **Grenzfall Sonntag (§ 5a Abs 8 Satz 1):** Erste Prüfung am 4. Juni 2026: Das Fenster endet am Sonntag, 4. Juni 2028; der Montag ist
+    Pfingstmontag. Am 4. Juni rechtzeitig, am 5. und 6. Juni offen, am 7. Juni 2028 nicht mehr. -/
+theorem fenster_sonntag :
+    imFenster ⟨2026, 6, 4⟩ 21 ⟨2028, 6, 4⟩ = some .ja ∧ imFenster ⟨2026, 6, 4⟩ 21 ⟨2028, 6, 5⟩ = some .offen ∧
+    imFenster ⟨2026, 6, 4⟩ 21 ⟨2028, 6, 6⟩ = some .offen ∧ imFenster ⟨2026, 6, 4⟩ 21 ⟨2028, 6, 7⟩ = some .nein := by
+  decide +kernel
+
+/-- Keine Antwort für eine erste Prüfung vor der Geltung oder eine Auflage über 24 Monate. -/
+theorem fenster_ohne_antwort :
+    imFenster ⟨2024, 2, 7⟩ 21 ⟨2025, 12, 1⟩ = none ∧ imFenster ⟨2024, 2, 8⟩ 21 ⟨2025, 12, 1⟩ = some .ja ∧
+    imFenster ⟨2026, 5, 31⟩ 25 ⟨2028, 5, 1⟩ = none := by
+  decide +kernel
 
 /-- Beispiel zu `fenster_laenge`: Für die erste Prüfung am 31. Mai 2026 liegen zwischen Beginn und Ende des Fensters 92 Tage. -/
 example : Datum.toTag (fensterBeginn ⟨2026, 5, 31⟩ 21) + 89 ≤ Datum.toTag (fensterEnde ⟨2026, 5, 31⟩) ∧
@@ -368,6 +418,22 @@ example : Datum.toTag (fensterBeginn ⟨2026, 5, 31⟩ 21) + 89 ≤ Datum.toTag 
 /-- § 5a Abs 8a Satz 2 und 5: letzter Tag für die Wiederholungen nach einem Nichtbestehen am Tag `d`: Halter sechs Monate, Verwahrer drei
     Monate (Annahme 3). -/
 def wiederholungBis (halter : Bool) (d : Datum) : Datum := d.plusMonate (if halter then 6 else 3)
+
+/-- § 5a Abs 8a: Ist eine Wiederholung am Tag `w` nach einem Nichtbestehen am Tag `d` noch in der Frist? `none` bei unmöglichen
+    Angaben (auch `w` vor `d`) oder einem Nichtbestehen vor dem `geltungsbeginn`. -/
+def wiederholungRechtzeitig (halter : Bool) (d w : Datum) : Option Grundlagen.Wertung.Wertung :=
+  if zulaessig d && w.gueltig && Datum.le d w then some (urteil (wiederholungBis halter d) (wiederholungBis halter d) w) else none
+
+/-- **Grenzfall Sonntag (§ 5a Abs 8a):** Nichtbestehen am 15. Mai 2026: Die sechs Monate des Halters enden am Sonntag, 15. November 2026.
+    Am 16. November offen, am 17. November nicht mehr; eine Wiederholung vor dem Nichtbestehen ist keine Eingabe. -/
+theorem wiederholung_sonntag :
+    wiederholungRechtzeitig true ⟨2026, 5, 15⟩ ⟨2026, 11, 15⟩ = some .ja ∧
+    wiederholungRechtzeitig true ⟨2026, 5, 15⟩ ⟨2026, 11, 16⟩ = some .offen ∧
+    wiederholungRechtzeitig true ⟨2026, 5, 15⟩ ⟨2026, 11, 17⟩ = some .nein ∧
+    wiederholungRechtzeitig false ⟨2026, 5, 15⟩ ⟨2026, 11, 16⟩ = some .nein ∧
+    wiederholungRechtzeitig true ⟨2026, 5, 15⟩ ⟨2026, 5, 14⟩ = none ∧
+    wiederholungRechtzeitig true ⟨2024, 2, 7⟩ ⟨2024, 3, 1⟩ = none := by
+  decide +kernel
 
 /-- **Befund (§ 5a Abs 8a): Der Verwahrer hat nie mehr Zeit als der Halter**, für jeden gültigen Tag des Nichtbestehens ab 2000. -/
 theorem verwahrer_nie_laenger (d : Datum) (hd : d.gueltig = true) (hd2 : 2000 ≤ d.jahr) :
@@ -389,32 +455,39 @@ def nachweisBis (erster : Datum) : Datum := erster.plusMonate 3
 def binnenZweiJahren (erster zweiter : Datum) : Bool :=
   Datum.lt erster zweiter && !Datum.lt (erster.plusMonate 24) zweiter
 
-/-- § 5a Abs 12 Satz 5 und 6 im Kalender, als Eingabe für `Hundefuehrschein.maulkorbFolge`: erster Verstoß am Tag `erster`, ein weiterer
-    Verstoß (`zweiter`, `none`: keiner), der Nachweis der Trainingsstunden (`nachweis`, `none`: noch keiner) und der Tag der Beurteilung
-    (`stichtag`). Ein weiterer Verstoß zählt nur, wenn er „binnen 2 Jahren“ und nicht nach dem Stichtag liegt. Ein Nachweis zählt nur,
-    wenn er nicht vor dem ersten Verstoß und nicht nach dem Stichtag liegt; zählt keiner, ist der Nachweis erst nach dem letzten Tag der
-    Frist „nicht rechtzeitig“. Ein weiterer Verstoß nach mehr als zwei Jahren löst keine Wiederholung nach Satz 6 aus; ob er als neuer
-    „erster“ Verstoß wieder Trainingsstunden verlangt, sagt das Modell nicht. -/
-def maulkorbFolgeAm (erster : Datum) (zweiter nachweis : Option Datum) (stichtag : Datum) : Hundefuehrschein.MaulkorbFolge :=
-  let weitere := match zweiter with
-    | some z => if binnenZweiJahren erster z && Datum.le z stichtag then 1 else 0
-    | none => 0
-  let rechtzeitigBisher := match nachweis with
-    | some n =>
-      if Datum.le erster n && Datum.le n stichtag then Datum.le n (nachweisBis erster)
-      else Datum.le stichtag (nachweisBis erster)
-    | none => Datum.le stichtag (nachweisBis erster)
-  Hundefuehrschein.maulkorbFolge weitere rechtzeitigBisher
+/-- § 5a Abs 12 Satz 5 und 6 im Kalender: erster Verstoß am Tag `erster`, ein weiterer Verstoß (`zweiter`, `none`: keiner), der Nachweis
+    der Trainingsstunden (`nachweis`, `none`: noch keiner) und der Tag der Beurteilung (`stichtag`). Ein weiterer Verstoß zählt nur, wenn
+    er „binnen 2 Jahren“ und nicht nach dem Stichtag liegt; dann steht die Wiederholung fest. Ein Nachweis zählt nur, wenn er nicht vor
+    dem ersten Verstoß und nicht nach dem Stichtag liegt. Ein weiterer Verstoß nach mehr als zwei Jahren löst keine Wiederholung nach
+    Satz 6 aus; ob er als neuer „erster“ Verstoß wieder Trainingsstunden verlangt, sagt das Modell nicht.
 
-/-- § 5a Abs 12 Satz 5 mit offener Verschiebung: `none`, wenn der Nachweis (oder ohne Nachweis der Stichtag) nach dem rechnerischen
-    Ende liegt, aber nicht nach dem verschobenen; sonst das Ergebnis von `maulkorbFolgeAm`. -/
-def maulkorbFolgeW (erster : Datum) (zweiter nachweis : Option Datum) (stichtag : Datum) :
+    `none`: unmögliche Angaben, erster Verstoß vor dem `geltungsbeginn`, offen, ob der Nachweis noch rechtzeitig ist (freier letzter
+    Tag), oder ein weiterer Verstoß am selben Tag, bei dem offen ist, ob es ein „weiteres Mal“ ist. -/
+def maulkorbFolgeAm (erster : Datum) (zweiter nachweis : Option Datum) (stichtag : Datum) :
     Option Hundefuehrschein.MaulkorbFolge :=
-  if rechtzeitigW (nachweisBis erster) (nachweis.getD stichtag) = .offen then none
-  else some (maulkorbFolgeAm erster zweiter nachweis stichtag)
+  if !(zulaessig erster && stichtag.gueltig && Datum.le erster stichtag &&
+      zweiter.all (fun z => z.gueltig && Datum.le erster z) && nachweis.all Datum.gueltig) then none
+  else if zweiter.any (fun z => binnenZweiJahren erster z && Datum.le z stichtag) then
+    some (Hundefuehrschein.maulkorbFolge 1 true)
+  else
+    let gezaehlt := (nachweis.filter (fun n => Datum.le erster n && Datum.le n stichtag)).getD stichtag
+    match urteil (nachweisBis erster) (nachweisBis erster) gezaehlt with
+    | .ja => if zweiter == some erster then none else some (Hundefuehrschein.maulkorbFolge 0 true)
+    | .nein => some (Hundefuehrschein.maulkorbFolge 0 false)
+    | .offen => none
 
-/-- Erster Verstoß am 14. März 2026: Das Ende, 14. Juni, ist ein Sonntag; ein Nachweis am Montag ist nicht sicher verspätet. -/
-example : maulkorbFolgeW ⟨2026, 3, 14⟩ none (some ⟨2026, 6, 15⟩) ⟨2026, 7, 1⟩ = none := by decide +kernel
+/-- Erster Verstoß am 14. März 2026: Das Ende, 14. Juni, ist ein Sonntag; ein Nachweis am Montag ist nicht sicher verspätet. Ein
+    weiterer Verstoß am 1. April entscheidet trotzdem; ein Nachweis nach dem Stichtag wird nicht herangezogen. -/
+theorem maulkorb_offen_und_weiterer :
+    maulkorbFolgeAm ⟨2026, 3, 14⟩ none (some ⟨2026, 6, 15⟩) ⟨2026, 7, 1⟩ = none ∧
+    maulkorbFolgeAm ⟨2026, 3, 14⟩ (some ⟨2026, 4, 1⟩) none ⟨2026, 6, 15⟩ = some .fuehrscheinWiederholen ∧
+    maulkorbFolgeAm ⟨2026, 3, 14⟩ none (some ⟨2026, 6, 15⟩) ⟨2026, 6, 1⟩ = some .sechsTrainingsstunden ∧
+    maulkorbFolgeAm ⟨2026, 3, 14⟩ (some ⟨2026, 3, 14⟩) none ⟨2026, 6, 1⟩ = none ∧
+    maulkorbFolgeAm ⟨2026, 3, 14⟩ (some ⟨2026, 3, 14⟩) none ⟨2026, 6, 17⟩ = some .fuehrscheinWiederholen ∧
+    maulkorbFolgeAm ⟨2026, 3, 14⟩ none none ⟨2026, 3, 13⟩ = none ∧
+    maulkorbFolgeAm ⟨2026, 3, 14⟩ (some ⟨2026, 3, 13⟩) none ⟨2026, 6, 1⟩ = none ∧
+    maulkorbFolgeAm ⟨2024, 2, 7⟩ none none ⟨2024, 3, 1⟩ = none := by
+  decide +kernel
 
 /-- **Befund (§ 5a Abs 12 Satz 6): „binnen 2 Jahren“ in Tagen.** Für jeden gültigen ersten und zweiten Verstoß ab 2000: Liegt der zweite
     nach dem ersten und höchstens 730 Tage danach, ist er „binnen 2 Jahren“; liegt er 732 Tage oder mehr danach, nicht (aus
@@ -440,7 +513,8 @@ theorem zweiter_verstoss_tage (erster zweiter : Datum) (he : erster.gueltig = tr
     simp [binnenZweiJahren, hlt]
 
 /-- Grenzen (§ 5a Abs 12 Satz 6): Erster Verstoß am 15. März 2026: ein weiterer am 15. März 2028 ist „binnen 2 Jahren“, am 16. März 2028
-    nicht mehr; am selben Tag wie der erste zählt er nicht als weiterer. Erster Verstoß am 29. Februar 2028: am 28. Februar 2030 noch, am
+    nicht mehr; am selben Tag wie der erste liefert `binnenZweiJahren`
+    `false`; was dann gilt, entscheidet `maulkorbFolgeAm` (offen). Erster Verstoß am 29. Februar 2028: am 28. Februar 2030 noch, am
     1. März 2030 nicht mehr (Klemmregel). -/
 theorem zweiter_verstoss_grenze :
     binnenZweiJahren ⟨2026, 3, 15⟩ ⟨2028, 3, 15⟩ = true ∧ binnenZweiJahren ⟨2026, 3, 15⟩ ⟨2028, 3, 16⟩ = false ∧
@@ -469,15 +543,15 @@ theorem zweiter_verstoss_tag_731 :
     1. April 2028: keine Wiederholung nach Satz 6. Grenzen des Stichtags: Am 1. Juni 2026 zählt ein weiterer Verstoß vom 1. Jänner 2027
     noch nicht; ein „Nachweis“ vom 1. Jänner 2025, vor dem ersten Verstoß, zählt nicht, am 1. Juli 2026 ist die Frist daher versäumt. -/
 theorem maulkorb_kalender_beispiele :
-    maulkorbFolgeAm ⟨2026, 3, 15⟩ none (some ⟨2026, 6, 15⟩) ⟨2026, 7, 1⟩ = .sechsTrainingsstunden ∧
-    maulkorbFolgeAm ⟨2026, 3, 15⟩ none (some ⟨2026, 6, 16⟩) ⟨2026, 7, 1⟩ = .fuehrscheinWiederholen ∧
-    maulkorbFolgeAm ⟨2026, 3, 15⟩ none none ⟨2026, 6, 15⟩ = .sechsTrainingsstunden ∧
-    maulkorbFolgeAm ⟨2026, 3, 15⟩ none none ⟨2026, 6, 16⟩ = .fuehrscheinWiederholen ∧
-    maulkorbFolgeAm ⟨2026, 3, 15⟩ (some ⟨2028, 2, 1⟩) (some ⟨2026, 5, 1⟩) ⟨2028, 2, 1⟩ = .fuehrscheinWiederholen ∧
-    maulkorbFolgeAm ⟨2026, 3, 15⟩ (some ⟨2028, 4, 1⟩) (some ⟨2026, 5, 1⟩) ⟨2028, 4, 1⟩ = .sechsTrainingsstunden ∧
-    maulkorbFolgeAm ⟨2026, 3, 15⟩ (some ⟨2027, 1, 1⟩) (some ⟨2026, 5, 1⟩) ⟨2026, 6, 1⟩ = .sechsTrainingsstunden ∧
-    maulkorbFolgeAm ⟨2026, 3, 15⟩ (some ⟨2027, 1, 1⟩) (some ⟨2026, 5, 1⟩) ⟨2027, 1, 1⟩ = .fuehrscheinWiederholen ∧
-    maulkorbFolgeAm ⟨2026, 3, 15⟩ none (some ⟨2025, 1, 1⟩) ⟨2026, 7, 1⟩ = .fuehrscheinWiederholen := by
-  decide
+    maulkorbFolgeAm ⟨2026, 3, 15⟩ none (some ⟨2026, 6, 15⟩) ⟨2026, 7, 1⟩ = some .sechsTrainingsstunden ∧
+    maulkorbFolgeAm ⟨2026, 3, 15⟩ none (some ⟨2026, 6, 16⟩) ⟨2026, 7, 1⟩ = some .fuehrscheinWiederholen ∧
+    maulkorbFolgeAm ⟨2026, 3, 15⟩ none none ⟨2026, 6, 15⟩ = some .sechsTrainingsstunden ∧
+    maulkorbFolgeAm ⟨2026, 3, 15⟩ none none ⟨2026, 6, 16⟩ = some .fuehrscheinWiederholen ∧
+    maulkorbFolgeAm ⟨2026, 3, 15⟩ (some ⟨2028, 2, 1⟩) (some ⟨2026, 5, 1⟩) ⟨2028, 2, 1⟩ = some .fuehrscheinWiederholen ∧
+    maulkorbFolgeAm ⟨2026, 3, 15⟩ (some ⟨2028, 4, 1⟩) (some ⟨2026, 5, 1⟩) ⟨2028, 4, 1⟩ = some .sechsTrainingsstunden ∧
+    maulkorbFolgeAm ⟨2026, 3, 15⟩ (some ⟨2027, 1, 1⟩) (some ⟨2026, 5, 1⟩) ⟨2026, 6, 1⟩ = some .sechsTrainingsstunden ∧
+    maulkorbFolgeAm ⟨2026, 3, 15⟩ (some ⟨2027, 1, 1⟩) (some ⟨2026, 5, 1⟩) ⟨2027, 1, 1⟩ = some .fuehrscheinWiederholen ∧
+    maulkorbFolgeAm ⟨2026, 3, 15⟩ none (some ⟨2025, 1, 1⟩) ⟨2026, 7, 1⟩ = some .fuehrscheinWiederholen := by
+  decide +kernel
 
 end AustrianLawLean.WrTHG.HundefuehrscheinFristen
