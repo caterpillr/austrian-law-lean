@@ -92,7 +92,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 299 (23 T
 
 ## Befunde
 
-* **§ 299 Abs 1 Satz 2 und § 68 AbgEO (`unterbrechung299_abgeo`):** Für jedes Ende ab dem 1. Jänner 2006 und jeden Neubeginn nicht davor gibt `unterbrechungNach299` nach dem Wortlaut dasselbe wie `AbgEO.Forderungen.erstreckung`: Erstreckung, offen oder ‚nicht geregelt‘. Die Lesart der Jahresfrist ist eine gemeinsame.
+* **§ 299 Abs 1 Satz 2 und § 68 AbgEO (`unterbrechung299_abgeo`):** Bei aufrechtem Verhältnis, Karenz und Unterbrechung (`.unterbrochen`, Ende ab dem 1. Jänner 2006, Neubeginn nicht davor) gibt `unterbrechungNach299` nach dem Wortlaut dasselbe wie `AbgEO.Forderungen.erstreckung`: Erstreckung, offen oder ‚nicht geregelt‘. Die Lesart der Jahresfrist ist eine gemeinsame. Beim neuerlich geltend zu machenden Anspruch weicht der Wortlaut ab: Nur § 68 Abs 1 Satz 3 AbgEO nimmt das aufrechte Rechtsverhältnis aus; dafür gilt der Satz nicht.
 * **§ 300 Abs 3 Satz 2 (`zuteilung300_hoechstens`):** Für alle Eingaben und jede Rundung ist die Summe der Zuteilungen höchstens der verfügbare Betrag und keine Zuteilung höher als die Forderung.
 * **§ 300 und § 69 AbgEO (`zuteilung300_abgeo`):** Für zwei Pfandrechte am selben Tag und alle Beträge teilt `zuteilung300` mit Abrundung wie `AbgEO.Forderungen.zuteilung`.
 * **§ 299a Abs 4 (`buag299a_ausnahme`):** Für die genannten Leistungen nach dem BUAG gilt keine Erstreckung, keine Pflicht und keine Sperre nach Abs 1 bis 3, bei jedem Wert der anderen Eingaben.

@@ -85,7 +85,7 @@ theorem frage_unterbrechung :
 
 open AbgEO.Forderungen in
 /-- **Frage:** Nach der Pfändung wechselt die Person den Dienstgeber. Erfasst die Pfändung den Lohn beim neuen Dienstgeber? **Antwort:** Nein, nach der
-    Rechtsprechung zum gleichlautenden § 299 EO (Analogie; OGH 9 Ob 9/18s: Identität des Drittschuldners): § 68 Abs 1 AbgEO ordnet die Erstreckung nur
+    Rechtsprechung zu § 299 EO, dessen Satz 2 gleich lautet (Analogie; OGH 9 Ob 9/18s: Identität des Drittschuldners): § 68 Abs 1 AbgEO ordnet die Erstreckung nur
     gegen denselben Drittschuldner an. Ob ein Rechtsnachfolger derselbe Drittschuldner ist, beantwortet das Modell nicht. -/
 theorem frage_dienstgeberwechsel :
     erstreckung false (.unterbrochen ⟨2027, 2, 28⟩ ⟨2027, 4, 1⟩) = some .nichtGeregelt ∧

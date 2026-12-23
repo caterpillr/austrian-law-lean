@@ -68,13 +68,16 @@ Treffer). Verwaltungsrecht, daher VwGH.
   ist bei deren Pfändung insofern kein Hindernis, als gemäß § 68 Abs. 3 AbgEO ein Pfandrecht auch dann begründet wird«. § 68 Abs 3 ist nicht modelliert.
 
 Zu § 68 Abs 1 und § 69 Abs 3 (Jahresfrist, Rundung) wurde in VwGH und Justiz nichts gefunden (abgefragt am 23. Dezember 2026: Norm ‚AbgEO §68‘ und
-‚AbgEO §69‘). Zum gleichlautenden § 299 Abs 1 EO (**Analogie**):
+‚AbgEO §69‘). Zu § 299 Abs 1 EO, dessen Satz 2 gleich lautet (**Analogie**):
 * **OGH RS0003941** (9 ObA 89/88, 13. April 1988; ECLI:AT:OGH0002:1988:RS0003941): »Ein durch Lohnpfändung erworbenes Pfandrecht erlischt, wenn der Verpflichtete das
   Arbeitsverhältnis auflöst, selbst wenn er später mit demselben AG einen neuen Arbeitsvertrag schließt.« Zur früheren Rechtslage ergangen. Im selben
   Rechtssatz ist 9 ObA 107/01b (2001) als gegenteilig geführt: Die Erstreckung gelte auch bei einem neuen Arbeitsverhältnis mit demselben Arbeitgeber
   innerhalb der damaligen Sechsmonatsfrist, sofern sich beide im Wesenskern nicht unterscheiden. Für die Zeit nach der Frist führt das Modell das
   Erlöschen als eigene Folgerung (`erstreckungNachRsp`).
-* **OGH 9 Ob 9/18s** (28. Juni 2018; ECLI:AT:OGH0002:2018:0090OB00009.18S.0628.000; zu einer vertraglichen Verpfändung): Die Unterbrechung setze die Identität des Drittschuldners voraus.
+* **OGH 9 Ob 9/18s** (28. Juni 2018; ECLI:AT:OGH0002:2018:0090OB00009.18S.0628.000; zu einer vertraglichen Verpfändung): Die Unterbrechung setze die Identität des Drittschuldners voraus (dort
+  eine Hilfsbegründung).
+* **OGH RS0003989** (9 ObA 22/87, 2. September 1987; ECLI:AT:OGH0002:1987:RS0003989; zu § 69 Abs 2): Der Drittschuldner hat trotz eines außergerichtlichen Pfandrangtausches an den
+  vorgehenden Gläubiger zu leisten, solange dessen Überweisung nicht aufgehoben ist. Nicht modelliert.
 
 ## Befunde
 
@@ -105,7 +108,7 @@ Zu § 68 Abs 1 und § 69 Abs 3 (Jahresfrist, Rundung) wurde in VwGH und Justiz n
 * **Rang:** Das Modell vergleicht den Tag der Zustellung (ganze Tage; mehrere Zahlungsverbote am selben Tag gelten nach § 69 Abs 3 als
   gleichzeitig, auch wenn sie zu verschiedenen Uhrzeiten eintrafen). Beträge in Cent. `zuteilung` rundet bei der Verhältnisrechnung ab (eine Lesart), `zuteilungOben` auf; `zuteilungW` wählt keine.
 * **Ein Jahr:** Wie die Jahresfrist gerechnet wird, sagt das Gesetz nicht. Zählt man den Abstand vom Ende zum Neubeginn, reicht sie bis zum Jahrestag
-  des Endes; zählt man die Tage dazwischen, bis zum Jahrestag des ersten Tages der Unterbrechung oder zum Tag nach dem Jahrestag des Endes. Wo die
+  des Endes; zählt man die Tage dazwischen, bis zum Jahrestag des ersten Tages der Unterbrechung oder zum Tag nach dem Jahrestag des Endes (das Modell nimmt den späteren). Wo die
   Zählweisen auseinandergehen, `offen` (Lesart, keine Rechtsprechung gefunden).
 * **Übergangsrecht:** § 68 Abs 1 in der Fassung BGBl. I Nr. 161/2005 gilt für Rechtsverhältnisse, die nach deren Inkrafttreten (31. Dezember
   2005) beendet werden oder deren Karenz danach beginnt (§ 90a Abs 5 AbgEO). Für ein früheres Ende antwortet das Modell nicht. Den Beginn einer
@@ -342,8 +345,8 @@ def erstreckung (selberDrittschuldner : Bool) : Verlauf → Option Erstreckung
   | .neuerlichGeltend true _ _ => some .besteht
   | .neuerlichGeltend false e n => nachUnterbrechung selberDrittschuldner e n
 
-/-- Wie `erstreckung`, wo der Wortlaut schweigt jedoch `erlischt` (Lesart). Anderer Drittschuldner: OGH 9 Ob 9/18s zum gleichlautenden § 299 Abs 1
-    EO (Identität des Drittschuldners; **Analogie**). Mehr als ein Jahr beim selben Drittschuldner: eigene Folgerung aus OGH RS0003941 (Auflösung des
+/-- Wie `erstreckung`, wo der Wortlaut schweigt jedoch `erlischt` (Lesart). Anderer Drittschuldner: OGH 9 Ob 9/18s zu § 299 Abs 1
+    EO, dessen Satz 2 gleich lautet (Identität des Drittschuldners; **Analogie**). Mehr als ein Jahr beim selben Drittschuldner: eigene Folgerung aus OGH RS0003941 (Auflösung des
     Arbeitsverhältnisses durch den Verpflichteten, frühere Rechtslage); zur Dauer gibt es keine Entscheidung. -/
 def erstreckungNachRsp (selberDrittschuldner : Bool) (v : Verlauf) : Option Erstreckung :=
   (erstreckung selberDrittschuldner v).map fun
@@ -377,6 +380,12 @@ theorem unterbrechung_schalttag :
     plusJahre ⟨2027, 2, 28⟩ 1 = ⟨2028, 2, 28⟩ ∧
     erstreckung true (.unterbrochen ⟨2027, 2, 28⟩ ⟨2028, 3, 1⟩) = some .offen ∧
     erstreckung true (.unterbrochen ⟨2027, 2, 28⟩ ⟨2028, 3, 2⟩) = some .nichtGeregelt := by
+  decide
+
+/-- Ende am Schalttag, 29. Februar 2028: bis 28. Februar 2029 sicher, am 1. März offen, am 2. März nicht geregelt. -/
+example : erstreckung true (.unterbrochen ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩) = some .besteht ∧
+    erstreckung true (.unterbrochen ⟨2028, 2, 29⟩ ⟨2029, 3, 1⟩) = some .offen ∧
+    erstreckung true (.unterbrochen ⟨2028, 2, 29⟩ ⟨2029, 3, 2⟩) = some .nichtGeregelt := by
   decide
 
 /-- Befund (§ 90a Abs 5): Für ein Ende bis zum 31. Dezember 2005 gilt die frühere Fassung; das Modell antwortet nicht. Ebenso nicht bei einem
