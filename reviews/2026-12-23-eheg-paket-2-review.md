@@ -157,3 +157,47 @@ Klasse 1: 5 · Klasse 2: 5 · Klasse 3: 1 · Klasse 4: 7.
 18. K4: ‚Nicht modelliert‘ in `Aufteilung` veraltet.
 
 **Urteil: nicht reif.** Die Fixes sind klein und klar umrissen, ändern aber Signaturen (`abweichung97`, die Funktionen zu § 68a, § 69b und § 69a Abs 2); danach kurz nachprüfen.
+
+## Erledigung
+
+Alle 18 Befunde am Normtext und an den Entscheidungen geprüft; alle tragen. Stand: 23. Dezember 2026.
+
+| Nr | Erledigung |
+|---|---|
+| 1 | `betreuungsunterhalt`, `gestaltungsunterhalt` und `anwendbar69b` haben den Tag des Verhandlungsschlusses als Eingabe (`Geltung.unterhalt1999`). Art VII Z 4 sagt, §§ 68a und 69b sind nur auf Scheidungen ohne geschlossene Verhandlung anzuwenden; für Altfälle gibt es daraus nichts (`some 0`, `.nein`), so auch RS0116387. |
+| 2 | `abweichung97` hat `imVerfahren`: bei Vereinbarungen nach Abs 5 `keinAbweichen` (kein Verbot aus anderen Gründen). |
+| 3 | `abweichung97` hat den Antragstag; vor 2010 `nichtGeregelt` (die alte Fassung `NOR12024838` kennt keine Abs 2 bis 4). |
+| 4 | Eingabe `errungenschaft`, eigener Ausgang `ausgleichszahlung` (1 Ob 95/24p, Volltext gelesen, Punkt 8.2). Ergebnis als Typ `Abweichung` mit `Verfeinerbar` und `abweichung97_monoton`. |
+| 5 | Die Antwort nennt § 82 Abs 2; der Beweis zeigt `Aufteilung.aufteilbar` mit und ohne die drei Ausnahmen. |
+| 6 | `unterhaltOhneVereinbarung` hat den Tag; § 69a Abs 2 gab es vor 2000 nicht (`NOR12024810`), Art VII regelt ihn nicht: für Altfälle `none`, außer das Ergebnis ist in beiden Lesarten null. |
+| 7 | `sicherheitZuLeisten` (§ 70 Abs 1 Satz 3). |
+| 8 | `einwendungGesperrt983` (§ 98 Abs 3) und `tatsacheFreiNach110` (§ 110). |
+| 9 | § 90 Abs 1 nach Wortlaut: die Übertragung anderer Rechte ist ein eigener Fall ohne die Schranke (§§ 86, 87). Das Anwartschaftsrecht auf Wohnungseigentum behält sie (Analogie, RS0057900). RS0057673 fasst § 90 Abs 1 als ‚Übertragung oder Begründung von dinglichen Rechten‘ zusammen; er entscheidet die Frage nicht und steht mit diesem Vorbehalt im Kopf. |
+| 10 | `uebertragbarerBetrag` hat eine Eingabe für den insgesamt anerkannten oder geltend gemachten Teil. |
+| 11 | `ehegAntragNachFrist` mit letztem Tag, Tag danach, Feiertag (6. Jänner 2026) und Karfreitag 2026. |
+| 12 | RS0047949 und RS0057450 als Judikatur zur alten Fassung (`NOR12024808`) gekennzeichnet. |
+| 13 | Die Frage nennt den Vertrag; `zahlungRuht` mit Satz (RS0016547). |
+| 14 | Antwort: rasch beraten lassen, wenn die andere Person kündigen will. |
+| 15 | Antwort mit §§ 50, 52, Absehen von der Befristung und § 72. |
+| 16 | Doc-Text von `ruht` nennt den Beginnmonat (RS0001011). |
+| 17 | Paketbericht zum Übergang, zu den Lesarten und zum Wortvergleich berichtigt. |
+| 18 | ‚Nicht modelliert‘ in `Aufteilung` nachgezogen. |
+
+Dazu: der Erste als Fälligkeitstag rückt nicht (als Lesart in `Unterhaltsleistung`); zu § 109 und der Trennung von Tisch und Bett heißt
+`false` nur, dass § 109 nicht gleichstellt; `UnterhaltGrundsatz` verweist zum Ruhen auf `UnterhaltWegfall.ruht`.
+
+**Geänderte Signaturen:** `betreuungsunterhalt`, `gestaltungsunterhalt`, `anwendbar69b`, `unterhaltOhneVereinbarung` (je `schluss` zuerst);
+`abweichung97` (`antrag`, `imVerfahren`, `errungenschaft`, Ergebnis `Abweichung`); `uebertragbarerBetrag` (zwei statt drei Argumente);
+`Anordnung86` (`eigentumUnbeweglich`, `anwartschaftWohnungseigentum`, `sonstigeRechteUnbeweglich` statt `unbeweglichUebertragen`);
+`Anordnung87` (`eigentumUebertragen`, `dinglichesRechtUebertragen` statt `dinglichUebertragen`). `Geltung`, `neu2009Nr75` und
+`forderbar` sind unverändert. Kein veröffentlichtes Ergebnis ist geändert, daher kein Eintrag in CORRECTIONS.md.
+
+**Mutation** (`tools/mutiere.py -j 1` über die neun geänderten Module mit Definitionen): keine Definition ohne Killer. Überlebende:
+vertauschte Argumente von `Wertung.und`/`Wertung.oder` (auch über `befreit`) und `befristungHoechstens` mit `<` statt `<=` (gleiches
+Ergebnis). Eine Lücke bei `zahlungRuht` (Ende und Mahnung vertauscht) ist durch ein Beispiel geschlossen. Ohne brechenden Mutanten
+bleibt nur der Hilfssatz `ehegAusWertung_monoton`.
+
+**Offen:** Ob § 69a Abs 2 für Scheidungen vor 2000 gilt; ob vor 2010 nach früherer Rechtsprechung von Vereinbarungen abgewichen werden
+konnte (nicht geprüft); ob eine vor der Ehe gemietete Wohnung ‚eingebracht‘ ist, ist nicht an einem Rechtssatz geprüft (4 Ob 194/11z
+nennt sie nur im Sachverhalt so). Kein Gate, kein Vollbau.
+

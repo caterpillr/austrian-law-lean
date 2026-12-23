@@ -116,7 +116,8 @@ def zahlungRuht (uebernommen : Bool) (beginn tag : Datum) (ende einmahnung : Opt
 theorem ehegVertragUebernimmtLebensgemeinschaft :
     zahlungRuht true ⟨2024, 1, 1⟩ ⟨2025, 6, 1⟩ none none = false ∧
     zahlungRuht false ⟨2024, 1, 1⟩ ⟨2025, 6, 1⟩ none none = true ∧
-    zahlungRuht false ⟨2024, 1, 1⟩ ⟨2023, 6, 1⟩ none none = false := by decide
+    zahlungRuht false ⟨2024, 1, 1⟩ ⟨2023, 6, 1⟩ none none = false ∧
+    zahlungRuht false ⟨2024, 1, 1⟩ ⟨2025, 6, 1⟩ (some ⟨2025, 1, 1⟩) (some ⟨2025, 5, 1⟩) = false := by decide
 
 /-- Der notdürftige Unterhalt nur bei sittlichem Verschulden, nie mehr als der angemessene. -/
 theorem ehegNurNotduerftig :
