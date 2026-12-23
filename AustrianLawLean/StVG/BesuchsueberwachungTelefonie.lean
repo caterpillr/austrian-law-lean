@@ -34,7 +34,8 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter der Norm § 95, § 96 und § 96
 
 ## Spannungen
 
-Keine.
+### Besuche der geschützten Stellen außerhalb der Besuchszeiten
+§ 96 Abs 1 lässt diese Besuche ‚auch außerhalb der im § 93 Abs. 1 genannten Zeitabstände während der Amtsstunden‘ zu. § 94 Abs 1 Satz 1 erlaubt Besuche außerhalb der Besuchszeiten nur in den Fällen des § 93 Abs 2 (Modul zu den §§ 93 und 94). Lesart A: § 96 Abs 1 ist die besondere Regel, die ganze Amtszeit steht offen. Lesart B: § 96 Abs 1 befreit nur von den Zeitabständen, nicht von den Besuchszeiten. Liegen die Amtsstunden außerhalb der Besuchszeiten, gibt das Modell ‚offen‘ aus.
 
 ## Befunde
 
@@ -55,7 +56,7 @@ Keine.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 95 bis 96a StVG (Überwachung der Besuche, Telefonie: Inhalt, Abmahnung, Abbruch) | `stvgBesuchInhaltSchutz`, `stvgTelefonInhaltSchutz`, `stvgBesuchAbmahnungAbbruch`
+-- Modultabelle: §§ 95 bis 96a StVG (Überwachung der Besuche, Telefonie: Inhalt, Abmahnung, Abbruch) | `stvgBesuchInhaltSchutz`, `stvgTelefonInhaltSchutz`, `stvgBesuchAbmahnungAbbruch`, `stvgBesuchAmtsstundenUndBesuchszeiten`
 
 namespace AustrianLawLean.StVG.BesuchsueberwachungTelefonie
 
@@ -112,6 +113,13 @@ def besuchAusserhalbAbstaende (gegenueber : Gruppe) (waehrendAmtsstunden : Bool)
 def schriftstueckePruefbar (gegenueber : Gruppe) (gefahrFuerSicherheit straftatOderVorbereitung : Wertung) : Folge :=
   if istGeschuetzt gegenueber then Folge.nurWenn (Wertung.oder gefahrFuerSicherheit straftatOderVorbereitung) else .nichtGeregelt
 
+/-- § 96 Abs 1 und § 94 Abs 1 Satz 1: Findet der Besuch einer geschützten Stelle in den Amtsstunden statt, aber außerhalb der Besuchszeiten, hängt es an der Lesart (siehe Spannungen).
+@key p96/abs1 -/
+def besuchGeschuetzterStelleZurZeit (gegenueber : Gruppe) (waehrendAmtsstunden waehrendBesuchszeit : Bool) : Folge :=
+  if !istGeschuetzt gegenueber then .nichtGeregelt
+  else if !waehrendAmtsstunden then .ausgeschlossen
+  else if waehrendBesuchszeit then .besteht else .offen
+
 /-! ## § 96a: Sprach- und Videotelefonie -/
 
 /-- § 96a Satz 1: Sind Telefonie zu ermöglichen? Seit 1. November 2026 Sprach- und Videotelefonie ohne weitere Bedingung; davor nur Telefongespräche aus berücksichtigungswürdigen Gründen (Videotelefonie: nichts geregelt).
@@ -158,6 +166,12 @@ theorem stvgTelefonieGrenzen :
     telefonieZuErmoeglichen ⟨2026, 10, 31⟩ false .nein = some .ausgeschlossen ∧ telefonieZuErmoeglichen ⟨2026, 11, 1⟩ false .nein = some .besteht
       ∧ telefonieZuErmoeglichen ⟨2026, 10, 31⟩ false .ja = some .besteht ∧ telefonieZuErmoeglichen ⟨2026, 10, 31⟩ true .ja = some .nichtGeregelt
       ∧ telefonieZuErmoeglichen ⟨2026, 11, 1⟩ true .nein = some .besteht ∧ telefonieZuErmoeglichen ⟨1993, 12, 31⟩ false .ja = none := by
+  decide
+
+/-- § 96 Abs 1: Amtsstunden innerhalb der Besuchszeiten: ja; außerhalb der Besuchszeiten offen; außerhalb der Amtsstunden nicht aus dieser Bestimmung. -/
+theorem stvgBesuchAmtsstundenUndBesuchszeiten :
+    besuchGeschuetzterStelleZurZeit .rechtsbeistand true true = .besteht ∧ besuchGeschuetzterStelleZurZeit .rechtsbeistand true false = .offen
+      ∧ besuchGeschuetzterStelleZurZeit .betreuungsstelle false true = .ausgeschlossen ∧ besuchGeschuetzterStelleZurZeit .sonstige true true = .nichtGeregelt := by
   decide
 
 /-- § 95 Sätze 3 bis 6: Beiziehung, Absehen vom Dolmetscher, Abmahnung und Abbruch. -/

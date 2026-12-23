@@ -78,7 +78,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 119, § 121 und �
 * **Ärztliche Behandlung nur auf anderem Weg (`stvgBeschwerdeberechtigung`):** Die Art der ärztlichen Behandlung kann nur nach § 122 gerügt werden.
 * **Falsches Gericht (`stvgEinbringung`):** Eine innerhalb der Frist beim zuständigen Gericht eingebrachte Beschwerde gilt als rechtzeitig.
 
-**Annahmen:** Tage werden als Zählwerte seit dem 1. Jänner 2000 gerechnet; der Kalender ist der der Feiertage nach ARG, die Notifikation des Karfreitags wird als Wertung mitgeführt. Gefahr im Verzug und die Unverhältnismäßigkeit eines Nachteils sind Wertungen.
+**Annahmen:** Eine Beschwerde, die nach der Verkündung, aber vor Zustellung der verlangten Ausfertigung eingebracht wird, gilt als rechtzeitig (die Frist hat noch nicht begonnen; Lesart). Tage werden als Zählwerte seit dem 1. Jänner 2000 gerechnet; der Kalender ist der der Feiertage nach ARG, die Notifikation des Karfreitags wird als Wertung mitgeführt. Gefahr im Verzug und die Unverhältnismäßigkeit eines Nachteils sind Wertungen.
 
 ## Nicht modelliert
 
@@ -155,34 +155,29 @@ def fristendeAus (k : Fristende.Fristkalender) (ende : Nat) : Fristende :=
   if fruehMit = ende ∧ mit = ende then .letzterTag ende else .offen ende mit
 
 /-- Wann die Entscheidung bekannt wurde (Tage als Zählwerte seit 2000). -/
-structure Bekanntgabe where
-  /-- Tag der Verkündung, wenn verkündet. -/
-  verkuendetAm : Option Nat := none
-  /-- Tag der Zustellung der Entscheidung, wenn zugestellt statt verkündet. -/
-  zugestelltAm : Option Nat := none
-  /-- Tag, an dem eine schriftliche Ausfertigung verlangt wurde. -/
-  ausfertigungVerlangtAm : Option Nat := none
-  /-- Tag der Zustellung der verlangten Ausfertigung. -/
-  ausfertigungZugestelltAm : Option Nat := none
+inductive Bekanntgabe where
+  /-- Verkündet; mit dem Tag, an dem eine schriftliche Ausfertigung verlangt (wenn verlangt), und dem Tag ihrer Zustellung (wenn schon zugestellt). -/
+  | verkuendet (am : Nat) (ausfertigungVerlangtAm ausfertigungZugestelltAm : Option Nat)
+  /-- Zugestellt statt verkündet. -/
+  | zugestellt (am : Nat)
 
 /-- § 120 Abs 2 Satz 1 und 2: Die Beschwerde gegen eine Entscheidung spätestens am vierzehnten Tag nach Verkündung oder Zustellung;
 wurde spätestens am dritten Tag nach der Verkündung eine Ausfertigung verlangt, zählt deren Zustellung.
-`none`, wenn weder Verkündung noch Zustellung angegeben ist.
+`none`, wenn die Verkündung oder Zustellung vor dem 1. Jänner 2014 liegt.
 @key p120/abs2/satz1
 @key p120/abs2/satz2 -/
-def beschwerdefristEnde (k : Fristende.Fristkalender) (b : Bekanntgabe) : Option Fristende :=
-  match b.verkuendetAm, b.zugestelltAm with
-  | some v, _ =>
-    match b.ausfertigungVerlangtAm with
+def beschwerdefristEnde (k : Fristende.Fristkalender) : Bekanntgabe → Option Fristende
+  | .verkuendet v verlangt ausfertigung =>
+    if v < Datum.toTag standP120 then none else
+    match verlangt with
     | some a =>
       if a ≤ v + 3 then
-        match b.ausfertigungZugestelltAm with
+        match ausfertigung with
         | some z => some (fristendeAus k (z + 14))
         | none => some .laeuftNichtNochKeineAusfertigung
       else some (fristendeAus k (v + 14))
     | none => some (fristendeAus k (v + 14))
-  | none, some z => some (fristendeAus k (z + 14))
-  | none, none => none
+  | .zugestellt z => if z < Datum.toTag standP120 then none else some (fristendeAus k (z + 14))
 
 /-- Ist die Einbringung am Tag `tag` rechtzeitig? -/
 def rechtzeitig : Fristende → Nat → Wertung
@@ -192,11 +187,12 @@ def rechtzeitig : Fristende → Nat → Wertung
 
 /-- § 120 Abs 2 Satz 3: In allen übrigen Fällen frühestens am ersten Tag nach Kenntnis des Beschwerdegrundes (außer bei Gefahr im Verzug), spätestens am vierzehnten.
 @key p120/abs2/satz3 -/
-def beschwerdeOhneEntscheidungRechtzeitig (k : Fristende.Fristkalender) (kenntnisTag einbringungsTag : Nat) (gefahrImVerzug : Wertung) : Wertung :=
+def beschwerdeOhneEntscheidungRechtzeitig (k : Fristende.Fristkalender) (kenntnisTag einbringungsTag : Nat) (gefahrImVerzug : Wertung) : Option Wertung :=
+  if kenntnisTag < Datum.toTag standP120 then none else
   let nichtZuFrueh :=
     if kenntnisTag < einbringungsTag then Wertung.ja
     else if einbringungsTag < kenntnisTag then Wertung.nein else gefahrImVerzug
-  Wertung.und nichtZuFrueh (rechtzeitig (fristendeAus k (kenntnisTag + 14)) einbringungsTag)
+  some (Wertung.und nichtZuFrueh (rechtzeitig (fristendeAus k (kenntnisTag + 14)) einbringungsTag))
 
 /-- § 120 Abs 2 Satz 4: Nach ausdrücklichem Verzicht nach Zustellung oder Verkündung ist die Beschwerde nicht mehr zulässig.
 @key p120/abs2/satz4 -/
@@ -329,8 +325,8 @@ def t (j m d : Nat) : Nat := Datum.toTag ⟨j, m, d⟩
 /-- § 120 Abs 2: Verkündet am Freitag, 4. Dezember 2026, endet die Frist am Freitag, 18. Dezember; verkündet am Samstag, 5. Dezember, ist der Samstag, 19. Dezember, der vierzehnte Tag.
 Am Montag, 21. Dezember, hängt die Rechtzeitigkeit an der Lesart. -/
 theorem stvgBeschwerdefristWochenende :
-    beschwerdefristEnde kalender { verkuendetAm := some (t 2026 12 4) } = some (.letzterTag (t 2026 12 18))
-      ∧ beschwerdefristEnde kalender { verkuendetAm := some (t 2026 12 5) } = some (.offen (t 2026 12 19) (t 2026 12 21))
+    beschwerdefristEnde kalender (.verkuendet (t 2026 12 4) none none) = some (.letzterTag (t 2026 12 18))
+      ∧ beschwerdefristEnde kalender (.verkuendet (t 2026 12 5) none none) = some (.offen (t 2026 12 19) (t 2026 12 21))
       ∧ rechtzeitig (.offen (t 2026 12 19) (t 2026 12 21)) (t 2026 12 19) = .ja
       ∧ rechtzeitig (.offen (t 2026 12 19) (t 2026 12 21)) (t 2026 12 21) = .offen
       ∧ rechtzeitig (.offen (t 2026 12 19) (t 2026 12 21)) (t 2026 12 22) = .nein
@@ -339,17 +335,19 @@ theorem stvgBeschwerdefristWochenende :
 
 /-- § 120 Abs 2 Satz 2 und 3: Am dritten Tag verlangt, zählt die Zustellung der Ausfertigung; am vierten Tag nicht. Ohne Entscheidung: nicht am Tag der Kenntnis. -/
 theorem stvgBeschwerdefristAusfertigung :
-    beschwerdefristEnde kalender { verkuendetAm := some (t 2027 1 11), ausfertigungVerlangtAm := some (t 2027 1 14) }
+    beschwerdefristEnde kalender (.verkuendet (t 2027 1 11) (some (t 2027 1 14)) none)
         = some .laeuftNichtNochKeineAusfertigung
-      ∧ beschwerdefristEnde kalender { verkuendetAm := some (t 2027 1 11), ausfertigungVerlangtAm := some (t 2027 1 15) }
+      ∧ beschwerdefristEnde kalender (.verkuendet (t 2027 1 11) (some (t 2027 1 15)) none)
         = some (.letzterTag (t 2027 1 25))
-      ∧ beschwerdefristEnde kalender { verkuendetAm := some (t 2027 1 11), ausfertigungVerlangtAm := some (t 2027 1 14), ausfertigungZugestelltAm := some (t 2027 1 20) }
+      ∧ beschwerdefristEnde kalender (.verkuendet (t 2027 1 11) (some (t 2027 1 14)) (some (t 2027 1 20)))
         = some (.letzterTag (t 2027 2 3))
-      ∧ beschwerdeOhneEntscheidungRechtzeitig kalender (t 2027 1 11) (t 2027 1 11) .nein = .nein
-      ∧ beschwerdeOhneEntscheidungRechtzeitig kalender (t 2027 1 11) (t 2027 1 11) .ja = .ja
-      ∧ beschwerdeOhneEntscheidungRechtzeitig kalender (t 2027 1 11) (t 2027 1 12) .nein = .ja
-      ∧ beschwerdeOhneEntscheidungRechtzeitig kalender (t 2027 1 11) (t 2027 1 26) .ja = .nein
-      ∧ beschwerdefristEnde kalender {} = none := by
+      ∧ beschwerdeOhneEntscheidungRechtzeitig kalender (t 2027 1 11) (t 2027 1 11) .nein = some .nein
+      ∧ beschwerdeOhneEntscheidungRechtzeitig kalender (t 2027 1 11) (t 2027 1 11) .ja = some .ja
+      ∧ beschwerdeOhneEntscheidungRechtzeitig kalender (t 2027 1 11) (t 2027 1 12) .nein = some .ja
+      ∧ beschwerdeOhneEntscheidungRechtzeitig kalender (t 2027 1 11) (t 2027 1 26) .ja = some .nein
+      ∧ beschwerdefristEnde kalender (.verkuendet (t 2013 12 31) none none) = none
+      ∧ beschwerdefristEnde kalender (.zugestellt (t 2013 12 31)) = none
+      ∧ beschwerdeOhneEntscheidungRechtzeitig kalender (t 2013 12 31) (t 2014 1 2) .nein = none := by
   decide +kernel
 
 /-- § 119, § 120 Abs 1 und Abs 3, § 121 Abs 1: Berechtigung, Inhalt, Zuständigkeit. -/

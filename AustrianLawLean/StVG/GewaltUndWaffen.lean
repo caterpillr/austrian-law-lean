@@ -139,6 +139,7 @@ inductive Waffe where
 
 /-- § 105 Abs 2: Dienstwaffe ist eine der Waffen der Z 1 bis 3, wenn sie dem Organ von der vorgesetzten Stelle zugewiesen ist.
 @key p105/abs2/satz1
+@key p105/abs2/s1
 @key p105/abs2/z1
 @key p105/abs2/z2
 @key p105/abs2/z3 -/

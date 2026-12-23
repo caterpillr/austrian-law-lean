@@ -136,11 +136,11 @@ inductive Strafart where
 
 /-- § 109: Nur die genannten Strafen, eine oder mehrere. `tag` ist der Tag der Tat; die Videotelefonie ist erst seit 1. November 2026 genannt.
 @key p109/t1/satz1
-@key p109/t1/z1
-@key p109/t1/z2
-@key p109/t1/z3
-@key p109/t1/z4
-@key p109/t1/z5 -/
+@key p109/z1
+@key p109/z2
+@key p109/z3
+@key p109/z4
+@key p109/z5 -/
 def strafeImKatalog (tag : Datum) (s : Strafart) : Option Folge :=
   (fassungAb standP109 novelle2026 tag).map fun f =>
     match s, f with

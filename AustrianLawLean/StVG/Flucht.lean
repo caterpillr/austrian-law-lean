@@ -78,6 +78,8 @@ Die Anmerkung des RIS zeigt, dass die Novelle 2026 den Verweis auf ‚§§ 122 A
 
 * @nicht-modelliert p106/abs1/satz3: Verweis auf StPO-Bestimmungen über die Durchsuchung (siehe Spannungen).
 * @nicht-modelliert p106/abs1/satz4: Schonung von Betroffenen beim Betreten.
+* @nicht-modelliert p106/abs1/satz5: Anmerkungszeichen des RIS zur Novellierungsanordnung, kein Gesetzestext.
+* @nicht-modelliert p106/abs2a/s1/satz5: Sinngemäße Anwendung der genannten StPO-Bestimmungen und des § 210 Abs 3 StPO auf das Verfahren; Verfahrensrecht des Gerichts, nicht gerechnet.
 * @nicht-modelliert p106/abs3/satz1: unverzügliche Meldung an den Anstaltsleiter.
 * @nicht-modelliert p106/abs3/satz2: Untersuchung des Falles.
 * @nicht-modelliert p106/abs3/satz3: Gegenstand der Untersuchung.
@@ -163,6 +165,13 @@ def brauchtSchwereVerurteilung : Massnahme → Bool
 
 /-- § 106 Abs 2a (seit 1. November 2026): Die Sicherheitsbehörden sind zu den Maßnahmen ermächtigt, wenn bestimmte Tatsachen erwarten lassen, dass der Aufenthalt ermittelt werden kann;
 die eingriffsstärkeren zusätzlich nur bei Verurteilung wegen einer vorsätzlichen Straftat mit mehr als einjähriger Strafdrohung; die optische und akustische Überwachung nach § 136 Abs 1 Z 3 StPO nur bei Verurteilung wegen einer dort angeführten Straftat.
+@key p106/abs2a/satz1
+@key p106/abs2a/z1
+@key p106/abs2a/z2
+@key p106/abs2a/z3
+@key p106/abs2a/z4
+@key p106/abs2a/z5
+@key p106/abs2a/z6
 @key p106/abs2a/s1/satz1
 @key p106/abs2a/s1/satz2
 @key p106/abs2a/s1/satz3
