@@ -65,13 +65,15 @@ def lenaTobiasLage : Lage :=
 
 /-- Lena und Tobias: Antrag auf Kostentragung für den ersten Versuch (Beginn 1. 3. 2027). -/
 def lenaTobiasAntrag : Antrag :=
-  { paarung := .frauUndMann, sterilitaet := [.tubar], gewuenschteFolge := false, geburtFrau := ⟨1987, 4, 12⟩,
+  { paarung := .frauUndMann, sterilitaet := [.tubar], sterilitaetPartnerin := [], gewuenschteFolge := false, geburtFrau := ⟨1987, 4, 12⟩,
     geburtPartner := ⟨1984, 8, 20⟩, beginn := ⟨2027, 3, 1⟩, leistungFrau := true, leistungPartner := true,
     hauptwohnsitzInOesterreich := true, statusFrau := true, statusPartner := true, krankenanstaltPasst := true,
     bisher := [] }
 
 /-- Der erste Versuch, erfolglos. -/
-def ersterVersuch : Versuch := { fondsfinanziert := true, schwangerschaft := false, ivfNachgewiesen := false }
+def ersterVersuch : Versuch :=
+  { fondsfinanziert := true, schwangerschaft := false, ivfNachgewiesen := false, eileiterschwangerschaft := false,
+    eileiterSpontanRueckgebildet := false }
 
 /-- **Lena und Tobias:** Die Behandlung ist zulässig; der erste Versuch ist gedeckt (bei Kosten von 3 400 € trägt der Fonds
     2 380 €), der zweite (Beginn 15. 5. 2027) wegen Lenas 40. Geburtstag am 12. 4. 2027 nicht mehr, obwohl erst ein Versuch

@@ -28,7 +28,8 @@ theorem frage_vierzigster_geburtstag :
 open IVFFondsG.Anspruch in
 /-- **Frage:** Wir hatten vier vom Fonds mitfinanzierte Versuche ohne Schwangerschaft. Zahlt der Fonds einen fünften?
     **Antwort:** Nein. § 4 Abs 2 IVF-Fonds-Gesetz begrenzt auf vier Versuche pro Paar; vier weitere gibt es erst nach einer
-    Schwangerschaft im Sinn des § 1a Abs 2. -/
+    Schwangerschaft im Sinn des § 1a Abs 2. Keiner der vier endete mit einer Eileiterschwangerschaft (dazu
+    `frage_nach_eileiterschwangerschaft`). -/
 theorem frage_fuenfter_versuch :
     versuchGedeckt [erfolglos, erfolglos, erfolglos, erfolglos] = false := by
   decide
@@ -75,6 +76,24 @@ open FMedG.Verfahren in
     Jahre sein (§ 8 Abs 5 FMedG); am 15. März 2027 wäre es im Modell noch gegangen. -/
 theorem frage_zustimmung_zwei_jahre :
     zustimmungAktuell ⟨2025, 3, 15⟩ ⟨2027, 3, 16⟩ = false ∧ zustimmungAktuell ⟨2025, 3, 15⟩ ⟨2027, 3, 15⟩ = true := by
+  decide
+
+open IVFFondsG.Anspruch in
+/-- **Frage:** Wir sind zwei Frauen. Ich will das Kind austragen und bin gesund, meine Partnerin hat eine Endometriose. Zahlt
+    der IVF-Fonds? **Antwort:** Nein, im Modell. Nach den Erläuterungen (445 BlgNR 25. GP) muss die Indikation nach § 4 Abs 1
+    Z 1 IVF-Fonds-Gesetz bei der Frau vorliegen, die das Kind austragen will; der Wortlaut („Sterilität der Frau“) sagt nicht,
+    bei welcher. -/
+theorem frage_partnerin_steril :
+    pruefen { muster with paarung := .zweiFrauen, sterilitaet := [], sterilitaetPartnerin := [.endometriose] } =
+      .keinAnspruch .keineGenannteSterilitaet := by
+  decide
+
+open IVFFondsG.Anspruch in
+/-- **Frage:** Von unseren vier Versuchen endete einer mit einer dokumentierten Eileiterschwangerschaft. Zahlt der Fonds einen
+    fünften? Die anderen drei waren erfolglos, die übrigen Voraussetzungen sind erfüllt. **Antwort:** Offen, wenn die Eileiterschwangerschaft behandelt werden musste. Nach den Erläuterungen (464 BlgNR 24. GP)
+    ist dann von einer Schwangerschaft auszugehen; § 1a Abs 2 verlangt aber eine „intakte Schwangerschaft“. -/
+theorem frage_nach_eileiterschwangerschaft :
+    anspruchW { muster with bisher := [erfolglos, erfolglos, eileiter, erfolglos] } = .offen := by
   decide
 
 end AustrianLawLean.Fragen.Kinderwunsch
