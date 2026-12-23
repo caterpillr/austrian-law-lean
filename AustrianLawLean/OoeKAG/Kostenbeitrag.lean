@@ -72,8 +72,8 @@ ECLI:AT:VWGH:2008:2007080308.X00 »hier nur subsidiär eingreifenden«. Über di
 
 * **Nur 25 Tage:** Oberösterreich hebt den Beitrag höchstens 25 Tage im Jahr ein, 2026 also höchstens 335,50 Euro
   (`ooe_hoechstens_2026` für einen Aufruf, `zwei_aufenthalte` für zwei Aufenthalte).
-* **Vorbehalt:** Wer wenig Geld hat oder über ein Bundesgesetz bereits einen Kostenbeitrag zahlt, muss nach dem Oö. Gesetz
-  trotzdem zahlen; das Bundesgesetz, nach dem sich die Länder richten sollen, sieht eine Befreiung vor (siehe ‚Spannungen‘).
+* **Vorbehalt:** Wer über ein Bundesgesetz bereits einen Kostenbeitrag zahlt oder besonders schutzbedürftig ist, ohne zu einer
+  Gruppe der Z 1 bis 5 zu gehören (etwa Befreiung von der Rezeptgebühr), muss nach dem Oö. Gesetz trotzdem zahlen; das Bundesgesetz, nach dem sich die Länder richten sollen, sieht eine Befreiung vor (siehe ‚Spannungen‘).
 
 ## Nicht modelliert
 
