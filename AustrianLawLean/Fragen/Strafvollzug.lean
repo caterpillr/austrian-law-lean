@@ -11,6 +11,9 @@ import AustrianLawLean.StVG.Verwahrnisse
 import AustrianLawLean.StVG.Briefverkehr
 import AustrianLawLean.StVG.SchwangerschaftUndKind
 import AustrianLawLean.StVG.Unfallrente
+import AustrianLawLean.StVG.Unterbringungsformen
+import AustrianLawLean.StVG.Anhoerung
+import AustrianLawLean.StVG.Entlassung
 import AustrianLawLean.StVG.Beschwerde
 import AustrianLawLean.StVG.BesuchsueberwachungTelefonie
 import AustrianLawLean.StVG.Ordnungsstrafen
@@ -19,7 +22,7 @@ import AustrianLawLean.StVG.Sicherheitsmassnahmen
 /-!
 # Fragen: Strafvollzug und Bewährungshilfe
 
-Beispielfragen an die Module von AP 154 und an die StVG-Pakete 2 bis 4 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
+Beispielfragen an die Module von AP 154 und an die StVG-Pakete 2 bis 5 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
 (Prognose, Missbrauchsgefahr, „geeignete“ Unterkunft) sind in den Fragen als gegeben angenommen. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -256,6 +259,40 @@ theorem frage_ordnungsstrafen :
       ∧ StVG.Beschwerde.beschwerdefristEnde Grundlagen.Fristende.argKalender (.zugestellt (Grundlagen.Datum.toTag ⟨2027, 1, 4⟩)) = some (.letzterTag (Grundlagen.Datum.toTag ⟨2027, 1, 18⟩))
       ∧ StVG.Beschwerde.einspruchNachFrist Grundlagen.Fristende.argKalender ⟨2027, 1, 18⟩ .ja (Grundlagen.Datum.toTag ⟨2027, 1, 4⟩) (Grundlagen.Datum.toTag ⟨2027, 1, 18⟩) false = some .ordnungsstrafverfahrenEinleiten
       ∧ StVG.Beschwerde.einspruchNachFrist Grundlagen.Fristende.argKalender ⟨2027, 1, 19⟩ .ja (Grundlagen.Datum.toTag ⟨2027, 1, 4⟩) (Grundlagen.Datum.toTag ⟨2027, 1, 19⟩) false = some .verfuegungVollziehen := by
+  decide +kernel
+
+/-! ## Einzelhaft -/
+
+open AustrianLawLean.StVG.Unterbringungsformen in
+/-- **Frage:** Ich bin in Strafhaft und seit 1. September 2026 allein, bei Tag und in der Nacht. Wie lange darf man mich gegen meinen Willen so halten? **Antwort:** Ohne Gericht höchstens vier Wochen, gleich, aus welchem Grund man allein untergebracht ist.
+    Länger nur, wenn das Vollzugsgericht es auf Antrag der Anstaltsleitung anordnet und dabei auch die Dauer festlegt (§ 125 Abs 2 StVG). Mehr als sechs Monate gehen nur, wenn ich es selbst verlange und der Anstaltsarzt zustimmt.
+    Besucht mich niemand, muss mindestens einmal am Tag jemand nach mir sehen. Praktisch: Den Beginn aufschreiben. Gegen die Anhaltung kann ich mich beschweren (§ 120 StVG), schriftlich oder zur festgesetzten Zeit mündlich bei dem zuständigen Vollzugsbediensteten; dabei kann eine Rechtsberatung helfen. -/
+theorem frage_einzelhaft_dauer :
+    fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 9, 21⟩ true false false none = some .nichtAusgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 5⟩ true false false none = some .ausgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 5⟩ true false false (some ⟨2026, 11, 1⟩) = some .nichtAusgeschlossen := by
+  decide
+
+/-! ## Anhörung vor der bedingten Entlassung -/
+
+open AustrianLawLean.StVG.Anhoerung in
+/-- **Frage:** Ich habe zum ersten Mal selbst verlangt, angehört zu werden, bevor über meine bedingte Entlassung entschieden wird. Darf das Gericht ohne Anhörung ablehnen? **Antwort:** Nein. Ohne Anhörung darf es dann nur entscheiden, wenn es mich entlässt (§ 152a Abs 1 StVG).
+    Wer nur die Entlassung beantragt und keine Anhörung verlangt, hat diesen Schutz nicht: Dann darf sie auch bei einer Ablehnung unterbleiben, wenn sie nach den Umständen nicht nötig erscheint. Praktisch: Die Anhörung ausdrücklich verlangen, am besten schriftlich gemeinsam mit dem Antrag auf bedingte Entlassung; entschieden wird vom Vollzugsgericht (§ 152 Abs 1 StVG).
+    Bei einer Strafe bis 18 Monate gilt das seit 1. Jänner 2026 sinngemäß auch (§ 153 StVG). Wird die Entscheidung mündlich verkündet und will ich mich wehren, muss ich die Beschwerde **innerhalb von drei Tagen** anmelden. -/
+theorem frage_anhoerung_bedingte_entlassung :
+    anhoerungPflicht true .ja .nein = .besteht ∧ anhoerungPflicht true .ja .ja = .nichtGeregelt ∧ anhoerungPflicht true .nein .ja = .besteht
+      ∧ anhoerungPflicht false .ja .nein = .nichtGeregelt := by
+  decide
+
+/-! ## Opfer: Entlassung erfahren -/
+
+open AustrianLawLean.StVG.Entlassung in
+/-- **Frage:** Ich bin Opfer einer Straftat. Erfahre ich, wann der Täter entlassen wird oder die Anstalt unbewacht verlassen darf? **Antwort:** Ja, wenn ich es beantragt habe (§ 149 Abs 5 StVG); das gilt auch bei Hausarrest (§ 156b Abs 4) und im Maßnahmenvollzug (§ 167 Abs 1).
+    Dann muss man mich sofort verständigen, wenn der Täter die Anstalt erstmals unbewacht verlassen darf oder verlässt und wenn er entlassen wird oder die Entlassung bevorsteht, samt Weisungen zu meinem Schutz. Praktisch: Früh und schriftlich beantragen, mit aktueller Adresse.
+    Bei wem man den Antrag stellt, sagt diese Regel nicht; die Verständigung veranlasst die Anstaltsleitung, daher liegt das Schreiben an sie nahe. Eine Opferschutzeinrichtung kann dabei helfen. -/
+theorem frage_opfer_verstaendigung :
+    opferVerstaendigen ⟨2026, 12, 23⟩ true true .erfolgteEntlassung = some .besteht
+      ∧ opferVerstaendigen ⟨2026, 12, 23⟩ true false .erfolgteEntlassung = some .nichtGeregelt := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Strafvollzug
