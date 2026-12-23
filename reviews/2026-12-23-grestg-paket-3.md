@@ -120,3 +120,7 @@ Aus Paket 3 unverändert: `GrEStG/Grundstueckswert` 10 von 11 (vertauschte Argum
 
 * Gate, Vollbau, Website, Linkprüfung (nicht Teil des Auftrags).
 * Alte Fassungen nur so weit, wie die Stichtage sie brauchen.
+
+## Gate
+
+23. Dezember 2026, Stand `711a9eb4`: `verify/gate.sh` mit allen Spalten grün; die Negativkontrollen sind übersprungen (kein Prüfcode geändert).
