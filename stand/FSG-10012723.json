@@ -275,6 +275,11 @@
       "dateien": [
         "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/PruefungAllaussagen.lean"
+      ],
+      "historisch": [
+        "NOR12157930",
+        "NOR40030444",
+        "NOR40071516"
       ]
     },
     {
@@ -289,6 +294,15 @@
       "dateien": [
         "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/PruefungAllaussagen.lean"
+      ],
+      "historisch": [
+        "NOR12157931",
+        "NOR40030445",
+        "NOR40071517",
+        "NOR40071518",
+        "NOR40129851",
+        "NOR40216161",
+        "NOR40277337"
       ]
     },
     {
@@ -304,6 +318,10 @@
         "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/PruefungAllaussagen.lean",
         "AustrianLawLean/FSGPV/Pruefungsfahrzeug.lean"
+      ],
+      "historisch": [
+        "NOR40147655",
+        "NOR40172240"
       ]
     },
     {
@@ -318,6 +336,12 @@
       "dateien": [
         "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/PruefungAllaussagen.lean"
+      ],
+      "historisch": [
+        "NOR40030449",
+        "NOR40071521",
+        "NOR40071522",
+        "NOR40096157"
       ]
     },
     {
@@ -343,8 +367,21 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/Vormerksystem.lean"
       ]
+    },
+    {
+      "kurz": "FSG",
+      "gesetzesnummer": "10012723",
+      "art": "§",
+      "nummer": "41b",
+      "dokumentnummer": "NOR40222674",
+      "dateien": [
+        "AustrianLawLean/FSG/Pruefung.lean"
+      ],
+      "notiz": "Außer Kraft (14. 3. bis 31. 12. 2020, BGBl. I Nr. 24/2020; die spätere Fassung NOR40231654 betrifft nur § 19). Zitiert für die Hemmung materiellrechtlicher Fristen im Frühjahr 2020.",
+      "ausser_kraft": "2020-12-31"
     }
   ],
   "judikatur": [

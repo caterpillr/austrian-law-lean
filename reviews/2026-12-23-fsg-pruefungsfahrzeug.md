@@ -2,6 +2,8 @@
 
 Branch `fsg-pruefungsfahrzeug`, zweiter Teil von Issue #986. Kein Mensch hat die rechtliche Richtigkeit geprüft.
 
+**Überholt durch `2026-12-23-pr1293-fix.md`:** Automatik (geregelt ab 19. 1. 2013, nicht erst ab 1. 1. 2014), Klasse C im Jahr 2013, Übergangsbestimmung § 17 Abs 3, D1 auf D erst seit 1. 10. 2015, Köpfe in `FSG/`, Mutationszahlen.
+
 ## Was dazukommt
 
 * `FSGPV/Pruefungsfahrzeug.lean`: Mindestwerte für A1, A2 und A, für B, C1, C, D1 und D sowie für F; Funk; Einschränkung auf Automatik.
