@@ -33,6 +33,20 @@ Abgefragt am 9. 12. 2026: VwGH zu `SchOG §7` (fünf Rechtssätze zu VwGH 2001/1
 Fassung 1996: Feststellungsbescheid, Kundmachung des Schulversuchsplans, Art 6 EMRK; sie betreffen die Dauer, die Zustimmung und die
 Fünf-Prozent-Grenze nicht) und VfGH zu `SchOG §7` (null Treffer). Zu den hier gerechneten Zahlen gibt es keine Entscheidung.
 
+## Materialien: was zählt zu den »5 vH«? (Issue #985)
+
+Die Regel zum Klassenanteil (Abs 8) stammt in der geltenden Gliederung aus dem Bildungsreformgesetz 2017 (BGBl. I Nr. 138/2017). Die
+Begründung des Initiativantrags 2254/A XXV. GP, abgedruckt im Bericht des Unterrichtsausschusses AB 1707 BlgNR XXV. GP, Besonderer
+Teil, ‚Zu Z 4, 51 (§ 7, § 130b – Schulversuche)‘ (parlament.gv.at, gelesen am 23. 12. 2026), sagt: ‚Die Abs. 7 und 8 entsprechen der
+derzeitigen Regelung betreffend Mitbefassung der Schulpartner und der prozentmäßigen Begrenzung. Dabei ist auf Klassen
+(schulartübergreifend) abzustellen, an denen Schulversuche (welchen Inhalts auch immer) durchgeführt werden und nicht auf die Zahl der
+Klassen, an denen ein bestimmter Schulversuch durchgeführt wird. Bei der Zählung der Klassen sind die öffentlicher Schulen und die von
+Privatschulen mit Öffentlichkeitsrecht zusammen zu zählen.‘ (Wortlaut samt Schreibfehler.) Daraus folgt im Modell (`versuchsklassen`):
+gezählt werden Klassen mit Schulversuch, nicht alle Klassen der Schulen mit Schulversuch; jede Klasse einmal, gleich welche und wie
+viele Versuche in ihr laufen; öffentliche Schulen und Privatschulen mit Öffentlichkeitsrecht in einer Summe. Das ist eine **Lesart nach
+den Materialien**, keine Rechtsprechung; die Materialien binden nicht wie der Wortlaut. Nichts sagt die Stelle dazu, wie der gesonderte
+Anteil je Bundesland an Pflichtschulen mit dem bundesweiten Anteil zusammenwirkt; die Bezugsmenge bleibt Eingabe.
+
 ## Befunde
 
 * **Dauer 2n + 2, verlängert 2n + 4 (`hoechstdauer_formel`):** Eine Schule mit vier Schulstufen (Mittelschule) darf höchstens
@@ -42,10 +56,16 @@ Fünf-Prozent-Grenze nicht) und VfGH zu `SchOG §7` (null Treffer). Zu den hier 
   zwei Dritteln der Schüler und mindestens zwei Drittel der Lehrer zustimmen; mit nur einer der beiden Mehrheiten gibt es
   keinen Schulversuch.
 * **Fünf von hundert (`klassenanteil_grenze`):** Bei 1000 Klassen sind 50 Versuchsklassen noch zulässig, 51 nicht.
+* **Alle Versuche zählen zusammen (`anteil_je_versuch_von_gesamt`, `je_versuch_genuegt_nicht`):** Ist der Anteil aller
+  Versuchsklassen zulässig, so auch der jedes einzelnen Versuchs. Umgekehrt nicht: Bei 100 Klassen und zwei Versuchen in je drei
+  verschiedenen Klassen bleibt jeder für sich unter 5 vH, zusammen sind es 6 vH.
+* **Öffentliche und private Schulen in einer Summe (`anteil_gemeinsam_von_getrennt`, `anteil_getrennt_nicht_von_gemeinsam`):** Hält
+  jede der beiden Gruppen für sich die Grenze ein, so auch die Summe. Umgekehrt nicht: 6 von 100 Klassen hier und 0 von 100 dort sind
+  zusammen 3 vH.
 
 **Annahmen:** (1) Die Zahl der Schulstufen ist eine Eingabe (siehe `SchOG.Schulstufen`). (2) Ein Schulversuch hat nach dem Wortlaut „nur“
 bei Zustimmung beider Gruppen zu laufen; ob eine spätere Zustimmung nachträglich heilt, ist nicht modelliert. (3) „5 vH der Klassen“
-heißt `100 · Versuchsklassen ≤ 5 · Klassen`; die Bezugsmenge (Bundesgebiet oder Bundesland) ist eine Eingabe. (4) An Berufsschulen tritt
+heißt `100 · Versuchsklassen ≤ 5 · Klassen`; was eine Versuchsklasse ist, folgt den Materialien (Abschnitt oben); die Bezugsmenge (Bundesgebiet oder Bundesland) ist eine Eingabe. (4) An Berufsschulen tritt
 an die Stelle der Zustimmung der Erziehungsberechtigten die der Schülerinnen und Schüler (Abs 7 Satz 3); das Modell rechnet in beiden
 Fällen mit der Zahl der Zustimmenden.
 
@@ -57,7 +77,7 @@ Fällen mit der Zahl der Zustimmenden.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 7 SchOG (Dauer, Zustimmung, Anteil der Klassen) | `hoechstdauer_formel`, `dauer_grenze`, `schulversuch_zustimmung_beide`, `klassenanteil_grenze`, `hindernisse_beispiele`
+-- Modultabelle: § 7 SchOG (Dauer, Zustimmung, Anteil der Klassen) | `hoechstdauer_formel`, `dauer_grenze`, `schulversuch_zustimmung_beide`, `klassenanteil_grenze`, `je_versuch_genuegt_nicht`, `anteil_gemeinsam_von_getrennt`, `hindernisse_beispiele`
 
 namespace AustrianLawLean.SchOG.Schulversuche
 
@@ -94,6 +114,79 @@ def klassenanteilZulaessig (versuchsklassen klassen : Nat) : Bool := decide (100
 /-- Befund (beidseitig): Bei 1000 Klassen sind 50 Versuchsklassen noch zulässig, 51 nicht. -/
 theorem klassenanteil_grenze :
     klassenanteilZulaessig 50 1000 = true ∧ klassenanteilZulaessig 51 1000 = false := by decide
+
+/-- Eine Klasse der Bezugsmenge mit den Schulversuchen, die in ihr laufen (Kennzahlen; leer heißt: keiner). -/
+structure Klasse where
+  versuche : List Nat
+  deriving DecidableEq, Repr
+
+/-- § 7 Abs 8, Lesart nach AB 1707 BlgNR XXV. GP: Zahl der Klassen, an denen irgendein Schulversuch läuft. -/
+def versuchsklassen (klassen : List Klasse) : Nat := klassen.countP (fun k => !k.versuche.isEmpty)
+
+/-- Zahl der Klassen, an denen der Schulversuch `v` läuft (die Zählung, die nach den Materialien nicht maßgeblich ist). -/
+def klassenMitVersuch (v : Nat) (klassen : List Klasse) : Nat := klassen.countP (fun k => k.versuche.contains v)
+
+/-- § 7 Abs 8 auf die Klassen der Bezugsmenge angewendet; öffentliche Schulen und Privatschulen mit Öffentlichkeitsrecht stehen nach
+    den Materialien in derselben Liste. -/
+def anteilZulaessig (klassen : List Klasse) : Bool := klassenanteilZulaessig (versuchsklassen klassen) klassen.length
+
+/-- Kein einzelner Versuch hat mehr Klassen als alle Versuche zusammen. -/
+theorem klassenMitVersuch_le (v : Nat) (klassen : List Klasse) :
+    klassenMitVersuch v klassen ≤ versuchsklassen klassen := by
+  apply List.countP_mono_left
+  intro k _ h
+  cases hv : k.versuche <;> simp_all
+
+/-- Befund: Ist der Anteil aller Versuchsklassen zulässig, so auch der jedes einzelnen Versuchs. -/
+theorem anteil_je_versuch_von_gesamt (v : Nat) (klassen : List Klasse) (h : anteilZulaessig klassen = true) :
+    klassenanteilZulaessig (klassenMitVersuch v klassen) klassen.length = true := by
+  have := klassenMitVersuch_le v klassen
+  simp only [anteilZulaessig, klassenanteilZulaessig, decide_eq_true_eq] at h ⊢
+  omega
+
+/-- Hundert Klassen: Versuch 1 in dreien, Versuch 2 in drei anderen. -/
+def zweiVersuche : List Klasse :=
+  List.replicate 3 ⟨[1]⟩ ++ List.replicate 3 ⟨[2]⟩ ++ List.replicate 94 ⟨[]⟩
+
+/-- Hundert Klassen, in fünf läuft Versuch 1. -/
+def fuenfVonHundert : List Klasse := List.replicate 5 ⟨[1]⟩ ++ List.replicate 95 ⟨[]⟩
+
+/-- Beispiel zum allgemeinen Satz: Die fünf Klassen sind insgesamt zulässig, also auch für Versuch 1 allein. -/
+example : klassenanteilZulaessig (klassenMitVersuch 1 fuenfVonHundert) fuenfVonHundert.length = true :=
+  anteil_je_versuch_von_gesamt 1 fuenfVonHundert (by decide +kernel)
+
+/-- Befund (Umkehrung falsch): Jeder der beiden Versuche bleibt für sich unter der Grenze, zusammen überschreiten sie sie. -/
+theorem je_versuch_genuegt_nicht :
+    klassenanteilZulaessig (klassenMitVersuch 1 zweiVersuche) zweiVersuche.length = true ∧
+    klassenanteilZulaessig (klassenMitVersuch 2 zweiVersuche) zweiVersuche.length = true ∧
+    anteilZulaessig zweiVersuche = false := by decide +kernel
+
+/-- Eine Klasse mit zwei Versuchen zählt einmal: fünf solche unter hundert Klassen sind zulässig, sechs nicht. -/
+theorem klasse_zaehlt_einmal :
+    anteilZulaessig (List.replicate 5 ⟨[1, 2]⟩ ++ List.replicate 95 ⟨[]⟩) = true ∧
+    anteilZulaessig (List.replicate 6 ⟨[1, 2]⟩ ++ List.replicate 94 ⟨[]⟩) = false := by decide +kernel
+
+/-- Befund: Halten öffentliche und private Schulen die Grenze je für sich ein, so auch die gemeinsame Zählung. -/
+theorem anteil_gemeinsam_von_getrennt (oeffentlich privat : List Klasse) (h₁ : anteilZulaessig oeffentlich = true)
+    (h₂ : anteilZulaessig privat = true) : anteilZulaessig (oeffentlich ++ privat) = true := by
+  have a : 100 * versuchsklassen oeffentlich ≤ 5 * oeffentlich.length := of_decide_eq_true h₁
+  have b : 100 * versuchsklassen privat ≤ 5 * privat.length := of_decide_eq_true h₂
+  have c : versuchsklassen (oeffentlich ++ privat) = versuchsklassen oeffentlich + versuchsklassen privat :=
+    List.countP_append
+  apply decide_eq_true
+  rw [c, List.length_append]
+  omega
+
+/-- Beispiel zum allgemeinen Satz: 5 von 100 und 1 von 20 Klassen. -/
+example : anteilZulaessig ((List.replicate 5 ⟨[1]⟩ ++ List.replicate 95 ⟨[]⟩) ++
+    (⟨[2]⟩ :: List.replicate 19 ⟨[]⟩)) = true :=
+  anteil_gemeinsam_von_getrennt _ _ (by decide +kernel) (by decide +kernel)
+
+/-- Befund (Umkehrung falsch): 6 von 100 Klassen an öffentlichen Schulen sind allein zu viel, mit 100 Privatschulklassen ohne Versuch
+    gemeinsam gezählt aber zulässig. -/
+theorem anteil_getrennt_nicht_von_gemeinsam :
+    anteilZulaessig (List.replicate 6 ⟨[1]⟩ ++ List.replicate 94 ⟨[]⟩) = false ∧
+    anteilZulaessig ((List.replicate 6 ⟨[1]⟩ ++ List.replicate 94 ⟨[]⟩) ++ List.replicate 100 ⟨[]⟩) = true := by decide +kernel
 
 /-- Hindernisse für einen Schulversuch. -/
 inductive Hindernis where
