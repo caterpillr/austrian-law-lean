@@ -111,7 +111,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/Landesverfassung/Volksrechte.lean"
+        "AustrianLawLean/Landesverfassung/Volksrechte.lean",
+        "AustrianLawLean/WrVbegG/Volksbegehren.lean"
       ],
       "land": "Wien",
       "notiz": "Volksbegehren, Volksabstimmung, Volksbefragung (geltend seit 1. 1. 2014)"
