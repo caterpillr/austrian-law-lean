@@ -1,4 +1,5 @@
 import AustrianLawLean.JGG.Vollzug
+import AustrianLawLean.StPO.ZeugenvernehmungDurchfuehrung
 
 /-!
 # Vernehmung, Vertrauensperson, medizinische Untersuchung und notwendige Verteidigung (§§ 36a, 37, 37a, 39 JGG 1988)
@@ -43,6 +44,8 @@ Zitate:
   * § 39 Abs 4 Satz 2: „Wird kein Verteidiger bevollmächtigt, so hat die Kriminalpolizei der Staatsanwaltschaft darüber zu berichten (§ 100 StPO).“
   * § 39 Abs 4 Satz 3: „Die Staatsanwaltschaft hat die Akten dem Gericht zu übermitteln, das nach Abs. 2 vorzugehen hat.“
   * § 39 Abs 5: „Überschreitet der Jugendliche im Laufe des Verfahrens das achtzehnte Lebensjahr, bleibt die Beigebung eines Verteidigers aufrecht.“
+* **§ 160 StPO** (`NOR40221673`, siehe `StPO.ZeugenvernehmungDurchfuehrung`):
+  * § 160 Abs 2 Satz 3: „Als Vertrauensperson kann ausgeschlossen werden, wer der Mitwirkung an der Straftat verdächtig ist, wer als Zeuge vernommen wurde oder werden soll und wer sonst am Verfahren beteiligt ist oder besorgen lässt, dass seine Anwesenheit den Zeugen an einer freien und vollständigen Aussage beeinflussen könnte.“
 
 Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -54,11 +57,12 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Spannungen
 
 * § 39 Abs 1 Z 4 nennt als einzige Ziffer die Nichtigkeit. Für die übrigen Ziffern sagt der Text keine Folge.
-* § 37 Abs 2 zählt auf, wer als Vertrauensperson »in Betracht« kommt, ohne die Aufzählung abzuschließen: für andere Personen ist das Ergebnis offen.
+* § 37 Abs 2 zählt auf, wer als Vertrauensperson „in Betracht“ kommt, ohne die Aufzählung abzuschließen: für andere Personen ist das Ergebnis offen.
 
 ## Annahmen
 
-* `alterBeiHandlung` in vollendeten Jahren; bei Zweifel über das Alter `none` (§ 1 Abs 2 JGG).
+* `alterBeiHandlung` in vollendeten Jahren; bei Zweifel über das Alter `none` (§ 1 Abs 2 JGG). Die Funktionen antworten ab 1. Juni 2020; für Personen, die die Bestimmung nicht erfasst, `nichtGeregelt` (dann die StPO).
+* § 39 verlangt, dass die Person ‚vertreten‘ ist, nicht dass der Verteidiger bei jeder Vernehmung anwesend ist; die Anwesenheit verlangt § 37 Abs 1 Satz 1 bei Festnahme oder Vorführung, Tatrekonstruktion und Gegenüberstellung.
 
 ## Nicht modelliert
 
@@ -87,17 +91,18 @@ inductive Lage39 where
 
 /-- § 39 Abs 1 und 5: Muss eine Verteidigung vertreten sein? Jugendliche (bei Zweifel ebenfalls) oder wer als Jugendliche oder Jugendlicher schon eine Beigebung hat (Abs 5); Z 1: Verbrechen ab der Informationspflicht nach § 50 Abs 1 StPO; Z 2: Vergehen, wenn nach einem Bericht weitere Ermittlungen laufen; Z 3 bis 5. `none`: vor dem 1. Juni 2020.
     @key p39/abs1/satz1, p39/abs1/z1, p39/abs1/z2, p39/abs1/z3, p39/abs1/z4, p39/abs1/z5, p39/abs5 -/
-def notwendig39 (alterBeiHandlung : Option Nat) (tag : Datum) (schonBeigegeben verbrechen abInformationNach50 vergehenMitWeiterenErmittlungen : Bool) (lage : Lage39) : Option Bool :=
+def notwendig39 (alterBeiHandlung : Option Nat) (tag : Datum) (schonBeigegeben verbrechen abInformationNach50 vergehenMitWeiterenErmittlungen : Bool) (lage : Lage39) : Option (Jgg Bool) :=
   if !gilt .bgbl20_2020 tag then none
-  else if schonBeigegeben && !jugendlicherBeschuldigter alterBeiHandlung then some true
-  else some (jugendlicherBeschuldigter alterBeiHandlung &&
-    ((verbrechen && abInformationNach50) || (!verbrechen && vergehenMitWeiterenErmittlungen) ||
+  else some (match jugendBeiHandlung tag alterBeiHandlung with
+    | .nein => if schonBeigegeben then .geregelt true else .nichtGeregelt
+    | w => Jgg.aus w ((verbrechen && abInformationNach50) || (!verbrechen && vergehenMitWeiterenErmittlungen) ||
       lage == .gegenueberstellung || lage == .hauptverhandlung || lage == .rechtsmittelverfahrenNachAnmeldung))
 
-/-- § 39 Abs 1 Z 4: Nichtigkeit droht nur in der Hauptverhandlung.
+/-- § 39 Abs 1 Z 4: Nichtigkeit droht nur in der Hauptverhandlung. `none`: vor dem 1. Juni 2020.
     @key p39/abs1/z4 -/
-def nichtigkeit39 (alterBeiHandlung : Option Nat) (lage : Lage39) (vertreten : Bool) : Bool :=
-  jugendlicherBeschuldigter alterBeiHandlung && lage == .hauptverhandlung && !vertreten
+def nichtigkeit39 (alterBeiHandlung : Option Nat) (tag : Datum) (lage : Lage39) (vertreten : Bool) : Option (Jgg Bool) :=
+  if !gilt .bgbl20_2020 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung) (lage == .hauptverhandlung && !vertreten))
 
 /-- Art der von Amts wegen beigegebenen Verteidigung. -/
 inductive Beigebung39 where
@@ -109,32 +114,40 @@ inductive Beigebung39 where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 39 Abs 2: Wer wird beigegeben? Verfahrenshilfe, wenn die Kosten das Fortkommen erschweren oder § 61 Abs 2 Satz 1 StPO erfüllt ist; sonst Amtsverteidiger.
+/-- § 39 Abs 2: Wer wird beigegeben? Verfahrenshilfe, wenn die Kosten das Fortkommen erschweren oder § 61 Abs 2 Satz 1 StPO erfüllt ist; sonst Amtsverteidiger. `none`: vor dem 1. Juni 2020.
     @key p39/abs2 -/
-def beigebung39 (anderweitigGesorgt : Bool) (kostenErschwerenFortkommen voraussetzungenNach61Abs2 : Wertung) : Beigebung39 :=
-  if anderweitigGesorgt then .keine
-  else match Wertung.oder kostenErschwerenFortkommen voraussetzungenNach61Abs2 with
-    | .ja => .verfahrenshilfe
-    | .nein => .amtsverteidiger
-    | .offen => .offen
+def beigebung39 (alterBeiHandlung : Option Nat) (tag : Datum) (anderweitigGesorgt : Bool) (kostenErschwerenFortkommen voraussetzungenNach61Abs2 : Wertung) : Option (Jgg Beigebung39) :=
+  if !gilt .bgbl20_2020 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung) (if anderweitigGesorgt then .keine
+    else match Wertung.oder kostenErschwerenFortkommen voraussetzungenNach61Abs2 with
+      | .ja => .verfahrenshilfe
+      | .nein => .amtsverteidiger
+      | .offen => .offen))
 
-/-- § 39 Abs 3 Satz 1 und 2: Ist nach Festnahme oder Vorführung ein Bereitschaftsverteidiger beizuziehen? Ja, wenn kein frei gewählter; Verzicht ist nicht möglich und eine Weigerung ändert nichts, beides ist darum keine Eingabe.
+/-- § 39 Abs 3 Satz 1 und 2: Ist nach Festnahme oder Vorführung ein Bereitschaftsverteidiger beizuziehen? Ja, wenn kein frei gewählter; Verzicht ist nicht möglich und eine Weigerung ändert nichts, beides ist darum keine Eingabe. `none`: vor dem 1. Juni 2020.
     @key p39/abs3/satz1, p39/abs3/satz2 -/
-def bereitschaftsverteidiger39 (alterBeiHandlung : Option Nat) (festgenommenOderVorgefuehrt gewaehlterVerteidiger : Bool) : Bool :=
-  jugendlicherBeschuldigter alterBeiHandlung && festgenommenOderVorgefuehrt && !gewaehlterVerteidiger
+def bereitschaftsverteidiger39 (alterBeiHandlung : Option Nat) (tag : Datum) (festgenommenOderVorgefuehrt gewaehlterVerteidiger : Bool) : Option (Jgg Bool) :=
+  if !gilt .bgbl20_2020 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung) (festgenommenOderVorgefuehrt && !gewaehlterVerteidiger))
 
-/-- § 39 Abs 3 Satz 3: Kosten trägt der Jugendliche nicht unter den Voraussetzungen des Abs 2 (Verfahrenshilfe).
+/-- § 39 Abs 3 Satz 3: Kosten trägt der Jugendliche nicht unter den Voraussetzungen des Abs 2 (Verfahrenshilfe). `none`: vor dem 1. Juni 2020.
     @key p39/abs3/satz3 -/
-def bereitschaftskostenTraegtJugendlicher39 (kostenErschwerenFortkommen voraussetzungenNach61Abs2 : Wertung) : Wertung :=
-  Wertung.nicht (Wertung.oder kostenErschwerenFortkommen voraussetzungenNach61Abs2)
+def bereitschaftskostenTraegtJugendlicher39 (alterBeiHandlung : Option Nat) (tag : Datum) (kostenErschwerenFortkommen voraussetzungenNach61Abs2 : Wertung) : Option (Jgg Wertung) :=
+  if !gilt .bgbl20_2020 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung) (Wertung.nicht (Wertung.oder kostenErschwerenFortkommen voraussetzungenNach61Abs2)))
 
-/-- § 39 Abs 4 Satz 1: Bei notwendiger Verteidigung im Ermittlungsverfahren ist mit der Aufforderung, eine Verteidigung zu bevollmächtigen, zu laden.
+/-- § 39 Abs 4 Satz 1: Bei notwendiger Verteidigung (`notwendig39`) im Ermittlungsverfahren ist mit der Aufforderung, eine Verteidigung zu bevollmächtigen, zu laden.
     @key p39/abs4/satz1 -/
-def ladungMitAufforderung39 (ermittlungsverfahren notwendig : Bool) : Bool := ermittlungsverfahren && notwendig
+def ladungMitAufforderung39 (ermittlungsverfahren : Bool) : Jgg Bool → Jgg Bool
+  | .geregelt n => .geregelt (ermittlungsverfahren && n)
+  | x => x
 
 /-- § 39 Abs 4 Satz 2: Wird niemand bevollmächtigt, berichtet die Kriminalpolizei der Staatsanwaltschaft.
     @key p39/abs4/satz2 -/
-def berichtNach39 (ladungMitAufforderung verteidigerBevollmaechtigt : Bool) : Bool := ladungMitAufforderung && !verteidigerBevollmaechtigt
+def berichtNach39 (ladungMitAufforderung : Jgg Bool) (verteidigerBevollmaechtigt : Bool) : Jgg Bool :=
+  match ladungMitAufforderung with
+  | .geregelt l => .geregelt (l && !verteidigerBevollmaechtigt)
+  | x => x
 
 /- @nicht-modelliert p39/abs4/satz3: Übermittlung der Akten an das Gericht, das nach Abs 2 vorgeht; Verfahrensschritt. -/
 
@@ -153,13 +166,13 @@ inductive Beiziehung37 where
   | bildUndTonAufzeichnung
   deriving DecidableEq, Repr
 
-/-- § 37 Abs 1 Satz 1 und 2: Verteidiger bei Festnahme oder Vorführung, Tatrekonstruktion und Gegenüberstellung (auch wenn § 39 ihn verlangt, `notwendigNach39`); sonst Vertrauensperson, wenn kein Verteidiger vertritt, oder, ist keine geeignete Person in angemessener Frist verfügbar, Aufzeichnung. `none`: vor dem 1. Juni 2020 oder nicht jugendlich.
+/-- § 37 Abs 1 Satz 1 und 2: Verteidiger bei Festnahme oder Vorführung, Tatrekonstruktion und Gegenüberstellung; bei anderen Vernehmungen, wenn kein Verteidiger vertritt, eine Vertrauensperson oder, ist keine geeignete Person in angemessener Frist verfügbar, die Aufzeichnung. Dass beim Verbrechen eine Verteidigung bestellt sein muss (§ 39 Abs 1 Z 1), ändert an der Beiziehung nichts: § 39 verlangt ‚vertreten‘, nicht anwesend. Jugendliche und nach § 46a Abs 2 (bis 31. Dezember 2022 auch für Satz 1) junge Erwachsene. `none`: vor dem 1. Juni 2020.
     @key p37/abs1/satz1, p37/abs1/satz2 -/
-def beiziehung37 (alterBeiHandlung : Option Nat) (tag : Datum) (art : Vernehmungsart) (notwendigNach39 verteidigtBereits vertrauenspersonRechtzeitigVerfuegbar : Bool) : Option Beiziehung37 :=
-  if !gilt .bgbl20_2020 tag || !jugendlicherBeschuldigter alterBeiHandlung then none
-  else some (if verteidigtBereits then .verteidigerVorhanden
-    else if art != .sonstige || notwendigNach39 then .verteidiger
-    else if vertrauenspersonRechtzeitigVerfuegbar then .vertrauensperson else .bildUndTonAufzeichnung)
+def beiziehung37 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) (art : Vernehmungsart) (verteidigtBereits vertrauenspersonRechtzeitigVerfuegbar : Bool) : Option (Jgg Beiziehung37) :=
+  if !gilt .bgbl20_2020 tag then none
+  else some (Jgg.aus (jugendOderJunge .p37abs1 alterBeiTat alterBeiHandlung tag) (if verteidigtBereits then .verteidigerVorhanden
+    else if art != .sonstige then .verteidiger
+    else if vertrauenspersonRechtzeitigVerfuegbar then .vertrauensperson else .bildUndTonAufzeichnung))
 
 /- @nicht-modelliert p37/abs1/satz3: Informationspflicht über die Rechte; Belehrung und Ladung. -/
 /- @nicht-modelliert p37/abs1/satz4: Verweis, dass ein Satz des § 164 Abs 2 StPO nicht gilt. -/
@@ -170,23 +183,35 @@ inductive Person37 where
   | kinderUndJugendhilfe | jugendgerichtshilfe | bewaehrungshilfe | andere
   deriving DecidableEq, Repr
 
-/-- § 37 Abs 2: Kommt die Person als Vertrauensperson in Betracht? Die genannten ja, für andere offen.
-    @key p37/abs2 -/
-def vertrauenspersonInBetracht37 : Person37 → Wertung
-  | .andere => .offen
-  | _ => .ja
+/-- Ergebnis zur Vertrauensperson. -/
+inductive Vertrauensperson37 where
+  | inBetracht
+  /-- § 160 Abs 2 Satz 3 StPO (mit § 37 Abs 3 JGG): Ermessen, die Person auszuschließen. -/
+  | kannAusgeschlossenWerden
+  | offen
+  deriving DecidableEq, Repr
 
-/- @nicht-modelliert p37/abs3: Sinngemäße Anwendung zweier Sätze des § 160 Abs 2 StPO. -/
+/-- § 37 Abs 2 und 3: Kommt die Person als Vertrauensperson in Betracht? Die genannten Personen ja, andere offen (die Aufzählung ist nicht abschließend). Wer der Mitwirkung verdächtig, als Zeuge vernommen oder vorgesehen, sonst am Verfahren beteiligt ist oder eine Beeinflussung besorgen lässt, kann ausgeschlossen werden (`StPO.ZeugenvernehmungDurchfuehrung.ausschlussDerVertrauensperson`, sinngemäß auf die Vernehmung der oder des Jugendlichen; RS0109957). Jugendliche und nach § 46a Abs 2 junge Erwachsene. `none`: vor dem 1. Jänner 2016.
+    @key p37/abs2, p37/abs3 -/
+def vertrauenspersonInBetracht37 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) (person : Person37)
+    (verdaechtigDerMitwirkung zeugeOderWirdZeuge sonstBeteiligt beeinflussungZuBesorgen : Wertung) : Option (Jgg Vertrauensperson37) :=
+  if !gilt .bgbl154_2015 tag then none
+  else some (Jgg.aus (jugendOderJunge .p37abs2und3 alterBeiTat alterBeiHandlung tag)
+    (match StPO.ZeugenvernehmungDurchfuehrung.ausschlussDerVertrauensperson verdaechtigDerMitwirkung zeugeOderWirdZeuge sonstBeteiligt beeinflussungZuBesorgen with
+     | .besteht => .kannAusgeschlossenWerden
+     | .offen => .offen
+     | _ => if person = .andere then .offen else .inBetracht))
 
 /-! ## § 36a: Ton- und Bildaufnahme -/
 
 /- @nicht-modelliert p36a/abs1: Gebot altersgerechter Vernehmung ohne Bedingung. -/
 
-/-- § 36a Abs 2 und 3: Muss Kriminalpolizei oder Staatsanwaltschaft bei der Vernehmung eines Jugendlichen auch in Bild und Ton aufnehmen? Nur ohne Verteidiger, gesetzlichen Vertreter und Vertrauensperson; bei unüberwindbarem technischem Problem genügt das Protokoll, wenn angemessene Anstrengungen unternommen wurden und ein Aufschub untunlich wäre. `none`: vor dem 1. Juni 2020 oder nicht jugendlich.
+/-- § 36a Abs 2 und 3: Muss Kriminalpolizei oder Staatsanwaltschaft bei der Vernehmung eines Jugendlichen auch in Bild und Ton aufnehmen? Nur ohne Verteidiger, gesetzlichen Vertreter und Vertrauensperson; bei unüberwindbarem technischem Problem genügt das Protokoll, wenn angemessene Anstrengungen unternommen wurden und ein Aufschub untunlich wäre. `none`: vor dem 1. Juni 2020.
     @key p36a/abs2, p36a/abs3 -/
-def aufzeichnung36a (alterBeiHandlung : Option Nat) (tag : Datum) (verteidiger vertreterOderVertrauensperson technischesProblemUnueberwindbar anstrengungenUnternommen aufschubUntunlich : Bool) : Option Bool :=
-  if !gilt .bgbl20_2020 tag || !jugendlicherBeschuldigter alterBeiHandlung then none
-  else some (!verteidiger && !vertreterOderVertrauensperson && !(technischesProblemUnueberwindbar && anstrengungenUnternommen && aufschubUntunlich))
+def aufzeichnung36a (alterBeiHandlung : Option Nat) (tag : Datum) (verteidiger vertreterOderVertrauensperson technischesProblemUnueberwindbar anstrengungenUnternommen aufschubUntunlich : Bool) : Option (Jgg Bool) :=
+  if !gilt .bgbl20_2020 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung)
+    (!verteidiger && !vertreterOderVertrauensperson && !(technischesProblemUnueberwindbar && anstrengungenUnternommen && aufschubUntunlich)))
 
 /-- § 36a Abs 4 Satz 2: Spätester Löschtag: nach endgültiger Einstellung oder Rechtskraft (`verfahrensende`), jedenfalls aber fünf Jahre nach dem Tag der Aufnahme.
     @key p36a/abs4/satz2 -/
@@ -208,15 +233,17 @@ theorem jggLoeschung_fuenf_jahre :
 
 /-! ## § 37a: Körperliche und medizinische Untersuchung -/
 
-/-- § 37a Abs 1: Körperliche Untersuchung zur Altersbestimmung: nur wenn andere Wege erheblich weniger Erfolg versprechen oder wesentlich aufwändiger sind, und nicht außer Verhältnis. Gilt für Beschuldigte.
+/-- § 37a Abs 1: Körperliche Untersuchung zur Altersbestimmung: nur wenn andere Wege erheblich weniger Erfolg versprechen oder wesentlich aufwändiger sind, und nicht außer Verhältnis. Gilt für Beschuldigte. `none`: vor dem 1. Juni 2020.
     @key p37a/abs1/satz1, p37a/abs1/satz2 -/
-def altersUntersuchung37a (andereWegeErheblichWenigerErfolgversprechend wesentlichAufwaendiger ausserVerhaeltnis : Wertung) : Wertung :=
-  Wertung.und (Wertung.oder andereWegeErheblichWenigerErfolgversprechend wesentlichAufwaendiger) (Wertung.nicht ausserVerhaeltnis)
+def altersUntersuchung37a (tag : Datum) (andereWegeErheblichWenigerErfolgversprechend wesentlichAufwaendiger ausserVerhaeltnis : Wertung) : Option Wertung :=
+  if !gilt .bgbl20_2020 tag then none
+  else some (Wertung.und (Wertung.oder andereWegeErheblichWenigerErfolgversprechend wesentlichAufwaendiger) (Wertung.nicht ausserVerhaeltnis))
 
-/-- § 37a Abs 2: Festgenommene oder in Untersuchungshaft genommene Jugendliche sind auf ihr Verlangen oder das des gesetzlichen Vertreters oder der Verteidigung unverzüglich ärztlich zu untersuchen.
+/-- § 37a Abs 2: Festgenommene oder in Untersuchungshaft genommene Jugendliche sind auf ihr Verlangen oder das des gesetzlichen Vertreters oder der Verteidigung unverzüglich ärztlich zu untersuchen. `none`: vor dem 1. Juni 2020.
     @key p37a/abs2 -/
-def aerztlicheUntersuchung37a (alterBeiHandlung : Option Nat) (inHaft verlangenJugendlich verlangenVertreter verlangenVerteidiger : Bool) : Bool :=
-  jugendlicherBeschuldigter alterBeiHandlung && inHaft && (verlangenJugendlich || verlangenVertreter || verlangenVerteidiger)
+def aerztlicheUntersuchung37a (alterBeiHandlung : Option Nat) (tag : Datum) (inHaft verlangenJugendlich verlangenVertreter verlangenVerteidiger : Bool) : Option (Jgg Bool) :=
+  if !gilt .bgbl20_2020 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung) (inHaft && (verlangenJugendlich || verlangenVertreter || verlangenVerteidiger)))
 
 /- @nicht-modelliert p37a/abs3/satz1: Verweis auf § 123 Abs 3 und 5 bis 7 StPO. -/
 /- @nicht-modelliert p37a/abs3/satz2: Schriftliche Festhaltung der Ergebnisse. -/
@@ -225,60 +252,83 @@ def aerztlicheUntersuchung37a (alterBeiHandlung : Option Nat) (inHaft verlangenJ
 
 /-- **Satz (§ 39):** Beim Verbrechen ist ab der Information immer zu verteidigen; beim Vergehen ohne weitere Ermittlungen erst in Hauptverhandlung, Gegenüberstellung und Rechtsmittelverfahren; nach dem 18. Geburtstag bleibt eine Beigebung aufrecht. -/
 theorem jggVerteidigung_verbrechen :
-    notwendig39 (some 15) ⟨2024, 1, 1⟩ false true true false .sonst = some true ∧
-    notwendig39 (some 15) ⟨2024, 1, 1⟩ false true false false .sonst = some false ∧
-    notwendig39 (some 15) ⟨2024, 1, 1⟩ false false true false .sonst = some false ∧
-    notwendig39 (some 15) ⟨2024, 1, 1⟩ false false true true .sonst = some true ∧
-    notwendig39 (some 15) ⟨2024, 1, 1⟩ false false false false .hauptverhandlung = some true ∧
-    notwendig39 (some 19) ⟨2024, 1, 1⟩ true false false false .sonst = some true ∧
-    notwendig39 (some 19) ⟨2024, 1, 1⟩ false true true true .hauptverhandlung = some false ∧
-    notwendig39 (some 15) ⟨2020, 5, 31⟩ false true true false .sonst = none := by
+    notwendig39 (some 15) ⟨2024, 1, 1⟩ false true true false .sonst = some (.geregelt true) ∧
+    notwendig39 (some 15) ⟨2024, 1, 1⟩ false true false false .sonst = some (.geregelt false) ∧
+    notwendig39 (some 15) ⟨2024, 1, 1⟩ false false true false .sonst = some (.geregelt false) ∧
+    notwendig39 (some 15) ⟨2024, 1, 1⟩ false false true true .sonst = some (.geregelt true) ∧
+    notwendig39 (some 15) ⟨2024, 1, 1⟩ false false false false .hauptverhandlung = some (.geregelt true) ∧
+    notwendig39 (some 19) ⟨2024, 1, 1⟩ true false false false .sonst = some (.geregelt true) ∧
+    notwendig39 (some 19) ⟨2024, 1, 1⟩ false true true true .hauptverhandlung = some .nichtGeregelt ∧
+    notwendig39 (some 15) ⟨2020, 5, 31⟩ false true true false .sonst = none ∧
+    notwendig39 (some 15) ⟨2020, 6, 1⟩ false true true false .sonst = some (.geregelt true) := by
   decide
 
 /-- **Beispiele (§§ 37, 36a):** -/
 theorem jggVernehmung_beispiele :
-    beiziehung37 (some 15) ⟨2024, 1, 1⟩ .sonstige false false true = some .vertrauensperson ∧
-    beiziehung37 (some 15) ⟨2024, 1, 1⟩ .sonstige false false false = some .bildUndTonAufzeichnung ∧
-    beiziehung37 (some 15) ⟨2024, 1, 1⟩ .festnahmeOderVorfuehrung false false true = some .verteidiger ∧
-    beiziehung37 (some 15) ⟨2024, 1, 1⟩ .sonstige true false true = some .verteidiger ∧
-    beiziehung37 (some 19) ⟨2024, 1, 1⟩ .sonstige false false true = none ∧
-    aufzeichnung36a (some 15) ⟨2024, 1, 1⟩ false false false false false = some true ∧
-    aufzeichnung36a (some 15) ⟨2024, 1, 1⟩ false true false false false = some false ∧
-    aufzeichnung36a (some 15) ⟨2024, 1, 1⟩ false false true true false = some true := by
+    beiziehung37 15 (some 15) ⟨2024, 1, 1⟩ .sonstige false true = some (.geregelt .vertrauensperson) ∧
+    beiziehung37 15 (some 15) ⟨2024, 1, 1⟩ .sonstige false false = some (.geregelt .bildUndTonAufzeichnung) ∧
+    beiziehung37 15 (some 15) ⟨2024, 1, 1⟩ .festnahmeOderVorfuehrung false true = some (.geregelt .verteidiger) ∧
+    beiziehung37 19 (some 19) ⟨2022, 12, 31⟩ .festnahmeOderVorfuehrung false true = some (.geregelt .verteidiger) ∧
+    beiziehung37 19 (some 19) ⟨2023, 1, 1⟩ .festnahmeOderVorfuehrung false true = some .nichtGeregelt ∧
+    beiziehung37 30 (some 30) ⟨2024, 1, 1⟩ .sonstige false true = some .nichtGeregelt ∧
+    aufzeichnung36a (some 15) ⟨2024, 1, 1⟩ false false false false false = some (.geregelt true) ∧
+    aufzeichnung36a (some 15) ⟨2024, 1, 1⟩ false true false false false = some (.geregelt false) ∧
+    aufzeichnung36a (some 15) ⟨2024, 1, 1⟩ false false true true false = some (.geregelt true) := by
   decide
 
 /-! ## Weitere Randfälle -/
 
 /-- **Sätze (§ 39 Abs 1 bis 4):** -/
 theorem jggNotwendig_tabelle :
-    notwendig39 (some 15) ⟨2024, 1, 1⟩ false false false false .gegenueberstellung = some true ∧
-    notwendig39 (some 15) ⟨2024, 1, 1⟩ false false false false .rechtsmittelverfahrenNachAnmeldung = some true ∧
-    nichtigkeit39 (some 15) .hauptverhandlung false = true ∧ nichtigkeit39 (some 15) .hauptverhandlung true = false ∧
-    nichtigkeit39 (some 15) .sonst false = false ∧ nichtigkeit39 (some 19) .hauptverhandlung false = false ∧
-    beigebung39 true .ja .ja = .keine ∧ beigebung39 false .ja .nein = .verfahrenshilfe ∧ beigebung39 false .nein .ja = .verfahrenshilfe ∧
-    beigebung39 false .nein .nein = .amtsverteidiger ∧ beigebung39 false .offen .nein = .offen ∧
-    bereitschaftsverteidiger39 (some 15) true false = true ∧ bereitschaftsverteidiger39 (some 15) true true = false ∧
-    bereitschaftsverteidiger39 (some 15) false false = false ∧ bereitschaftsverteidiger39 (some 19) true false = false ∧
-    bereitschaftskostenTraegtJugendlicher39 .ja .nein = .nein ∧ bereitschaftskostenTraegtJugendlicher39 .nein .ja = .nein ∧
-    bereitschaftskostenTraegtJugendlicher39 .nein .nein = .ja ∧
-    ladungMitAufforderung39 true true = true ∧ ladungMitAufforderung39 true false = false ∧ ladungMitAufforderung39 false true = false ∧
-    berichtNach39 true false = true ∧ berichtNach39 true true = false ∧ berichtNach39 false false = false := by
+    notwendig39 (some 15) ⟨2024, 1, 1⟩ false false false false .gegenueberstellung = some (.geregelt true) ∧
+    notwendig39 (some 15) ⟨2024, 1, 1⟩ false false false false .rechtsmittelverfahrenNachAnmeldung = some (.geregelt true) ∧
+    nichtigkeit39 (some 15) ⟨2024, 1, 1⟩ .hauptverhandlung false = some (.geregelt true) ∧
+    nichtigkeit39 (some 15) ⟨2024, 1, 1⟩ .hauptverhandlung true = some (.geregelt false) ∧
+    nichtigkeit39 (some 15) ⟨2024, 1, 1⟩ .sonst false = some (.geregelt false) ∧
+    nichtigkeit39 (some 19) ⟨2024, 1, 1⟩ .hauptverhandlung false = some .nichtGeregelt ∧
+    beigebung39 (some 15) ⟨2024, 1, 1⟩ true .ja .ja = some (.geregelt .keine) ∧
+    beigebung39 (some 15) ⟨2024, 1, 1⟩ false .ja .nein = some (.geregelt .verfahrenshilfe) ∧
+    beigebung39 (some 15) ⟨2024, 1, 1⟩ false .nein .ja = some (.geregelt .verfahrenshilfe) ∧
+    beigebung39 (some 15) ⟨2024, 1, 1⟩ false .nein .nein = some (.geregelt .amtsverteidiger) ∧
+    beigebung39 (some 15) ⟨2024, 1, 1⟩ false .offen .nein = some (.geregelt .offen) ∧
+    beigebung39 (some 19) ⟨2024, 1, 1⟩ false .ja .nein = some .nichtGeregelt ∧
+    bereitschaftsverteidiger39 (some 15) ⟨2024, 1, 1⟩ true false = some (.geregelt true) ∧
+    bereitschaftsverteidiger39 (some 15) ⟨2024, 1, 1⟩ true true = some (.geregelt false) ∧
+    bereitschaftsverteidiger39 (some 15) ⟨2024, 1, 1⟩ false false = some (.geregelt false) ∧
+    bereitschaftsverteidiger39 (some 19) ⟨2024, 1, 1⟩ true false = some .nichtGeregelt ∧
+    bereitschaftskostenTraegtJugendlicher39 (some 15) ⟨2024, 1, 1⟩ .ja .nein = some (.geregelt .nein) ∧
+    bereitschaftskostenTraegtJugendlicher39 (some 15) ⟨2024, 1, 1⟩ .nein .ja = some (.geregelt .nein) ∧
+    bereitschaftskostenTraegtJugendlicher39 (some 15) ⟨2024, 1, 1⟩ .nein .nein = some (.geregelt .ja) ∧
+    ladungMitAufforderung39 true (.geregelt true) = .geregelt true ∧ ladungMitAufforderung39 true (.geregelt false) = .geregelt false ∧
+    ladungMitAufforderung39 false (.geregelt true) = .geregelt false ∧ ladungMitAufforderung39 true .nichtGeregelt = .nichtGeregelt ∧
+    berichtNach39 (.geregelt true) false = .geregelt true ∧ berichtNach39 (.geregelt true) true = .geregelt false ∧
+    berichtNach39 (.geregelt false) false = .geregelt false := by
   decide
 
-/-- **Sätze (§§ 36a, 37 Abs 2, 37a):** -/
+/-- **Sätze (§§ 36a, 37 Abs 2 und 3, 37a):** -/
 theorem jggUntersuchung_tabelle :
-    beiziehung37 (some 15) ⟨2024, 1, 1⟩ .sonstige false true true = some .verteidigerVorhanden ∧
-    vertrauenspersonInBetracht37 .lehrer = .ja ∧ vertrauenspersonInBetracht37 .andere = .offen ∧
-    aufzeichnung36a (some 19) ⟨2024, 1, 1⟩ false false false false false = none ∧
+    beiziehung37 15 (some 15) ⟨2024, 1, 1⟩ .sonstige true true = some (.geregelt .verteidigerVorhanden) ∧
+    vertrauenspersonInBetracht37 15 (some 15) ⟨2024, 1, 1⟩ .lehrer .nein .nein .nein .nein = some (.geregelt .inBetracht) ∧
+    vertrauenspersonInBetracht37 15 (some 15) ⟨2024, 1, 1⟩ .andere .nein .nein .nein .nein = some (.geregelt .offen) ∧
+    vertrauenspersonInBetracht37 15 (some 15) ⟨2024, 1, 1⟩ .gesetzlicherVertreter .ja .nein .nein .nein = some (.geregelt .kannAusgeschlossenWerden) ∧
+    vertrauenspersonInBetracht37 15 (some 15) ⟨2024, 1, 1⟩ .gesetzlicherVertreter .nein .ja .nein .nein = some (.geregelt .kannAusgeschlossenWerden) ∧
+    vertrauenspersonInBetracht37 15 (some 15) ⟨2024, 1, 1⟩ .erzieher .nein .nein .offen .nein = some (.geregelt .offen) ∧
+    vertrauenspersonInBetracht37 30 (some 30) ⟨2024, 1, 1⟩ .lehrer .nein .nein .nein .nein = some .nichtGeregelt ∧
+    vertrauenspersonInBetracht37 15 (some 15) ⟨2015, 12, 31⟩ .lehrer .nein .nein .nein .nein = none ∧
+    aufzeichnung36a (some 19) ⟨2024, 1, 1⟩ false false false false false = some .nichtGeregelt ∧
     aufzeichnung36a (some 15) ⟨2020, 5, 31⟩ false false false false false = none ∧
-    aufzeichnung36a (some 15) ⟨2024, 1, 1⟩ true false false false false = some false ∧
-    aufzeichnung36a (some 15) ⟨2024, 1, 1⟩ false false true true true = some false ∧
-    aufzeichnung36a (some 15) ⟨2024, 1, 1⟩ false false true false true = some true ∧
-    altersUntersuchung37a .ja .nein .nein = .ja ∧ altersUntersuchung37a .nein .ja .nein = .ja ∧
-    altersUntersuchung37a .nein .nein .nein = .nein ∧ altersUntersuchung37a .ja .ja .ja = .nein ∧
-    aerztlicheUntersuchung37a (some 15) true true false false = true ∧ aerztlicheUntersuchung37a (some 15) true false true false = true ∧
-    aerztlicheUntersuchung37a (some 15) true false false true = true ∧ aerztlicheUntersuchung37a (some 15) true false false false = false ∧
-    aerztlicheUntersuchung37a (some 15) false true true true = false ∧ aerztlicheUntersuchung37a (some 19) true true true true = false := by
+    aufzeichnung36a (some 15) ⟨2024, 1, 1⟩ true false false false false = some (.geregelt false) ∧
+    aufzeichnung36a (some 15) ⟨2024, 1, 1⟩ false false true true true = some (.geregelt false) ∧
+    aufzeichnung36a (some 15) ⟨2024, 1, 1⟩ false false true false true = some (.geregelt true) ∧
+    altersUntersuchung37a ⟨2024, 1, 1⟩ .ja .nein .nein = some .ja ∧ altersUntersuchung37a ⟨2024, 1, 1⟩ .nein .ja .nein = some .ja ∧
+    altersUntersuchung37a ⟨2024, 1, 1⟩ .nein .nein .nein = some .nein ∧ altersUntersuchung37a ⟨2024, 1, 1⟩ .ja .ja .ja = some .nein ∧
+    altersUntersuchung37a ⟨2020, 5, 31⟩ .ja .ja .nein = none ∧
+    aerztlicheUntersuchung37a (some 15) ⟨2024, 1, 1⟩ true true false false = some (.geregelt true) ∧
+    aerztlicheUntersuchung37a (some 15) ⟨2024, 1, 1⟩ true false true false = some (.geregelt true) ∧
+    aerztlicheUntersuchung37a (some 15) ⟨2024, 1, 1⟩ true false false true = some (.geregelt true) ∧
+    aerztlicheUntersuchung37a (some 15) ⟨2024, 1, 1⟩ true false false false = some (.geregelt false) ∧
+    aerztlicheUntersuchung37a (some 15) ⟨2024, 1, 1⟩ false true true true = some (.geregelt false) ∧
+    aerztlicheUntersuchung37a (some 19) ⟨2024, 1, 1⟩ true true true true = some .nichtGeregelt := by
   decide
 
 end AustrianLawLean.JGG.Verteidigung

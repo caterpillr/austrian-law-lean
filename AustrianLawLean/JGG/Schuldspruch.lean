@@ -49,17 +49,18 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Spannungen
 
-* § 15 Abs 3 Satz 1 nennt eine Frist »nach Ablauf der Probezeit oder nach Beendigung eines bei deren Ablauf anhängigen Strafverfahrens«. Bei anhängigem Verfahren nimmt das Modell dessen Ende als Anker.
+* § 15 Abs 3 Satz 1 nennt eine Frist „nach Ablauf der Probezeit oder nach Beendigung eines bei deren Ablauf gegen den Rechtsbrecher anhängigen Strafverfahrens“. Bei anhängigem Verfahren nimmt das Modell dessen Ende als Anker.
 * Ob die Frist des § 15 Abs 3 auf den nächsten Werktag verschoben wird (§ 84 Abs 1 Z 5 StPO), sagt § 15 nicht: `strafausspruchRechtzeitig` antwortet dazwischen `offen`.
-* § 15 Abs 1 Satz 2 sagt »auch«, ohne eine neuerliche Verurteilung zu verlangen. Das Modell führt Satz 2 daher als eigene Funktion.
+* § 15 Abs 1 Satz 2 sagt „auch“, ohne eine neuerliche Verurteilung zu verlangen. Das Modell führt Satz 2 daher als eigene Funktion.
 
 ## Annahmen
 
-* Alter in vollendeten Jahren; die richterlichen Prognosen sind Eingaben. Die Funktionen für §§ 12 und 13 gelten ab 1. Juli 2001 (vorher andere Altersgrenze) und für junge Erwachsene ab 1. Jänner 2016 (§ 19 Abs 2).
+* Alter in vollendeten Jahren; die richterlichen Prognosen sind Eingaben. Persönlicher Bereich: Jugendstraftat (§ 1 Z 2 am Tag der Entscheidung, also bis 30. Juni 2001 bis 18 Jahre) oder, seit 1. Jänner 2016, Tat vor dem 21. Geburtstag (§ 19 Abs 2); sonst `nichtGeregelt`, dann gelten die allgemeinen Bestimmungen.
+* §§ 12, 13, 16 und 18 sind seit der Stammfassung gleichlautend; § 15 Abs 1 Satz 1, Abs 2 und 3 ebenso. Die Funktionen antworten ab 1. Jänner 1989. § 15 Abs 1 Satz 2 verlangt das Gebotensein erst seit 1. Jänner 2016.
 
 ## Nicht modelliert
 
-* Die Belehrungs-, Begründungs- und Urkundenvorschriften als Verfahrensschritte; § 494a StPO; die Fassungen vor den genannten Tagen.
+* Die Belehrungs-, Begründungs- und Urkundenvorschriften als Verfahrensschritte; § 494a StPO; die Fassungen vor dem 1. Jänner 1989.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -69,39 +70,38 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.JGG.Schuldspruch
 
 open Grundlagen Grundlagen.Wertung Grundlagen.Fristende StPO.AntragEinstellung
-open AustrianLawLean.JGG.Geltung AustrianLawLean.JGG.Diversion
-
-/-- Gilt die materielle Sonderregel (§§ 12, 13, 18) persönlich: Jugendstraftat ab 1. Juli 2001, über § 19 Abs 2 Tat vor dem 21. Geburtstag ab 1. Jänner 2016. -/
-def persoenlich (alterBeiTat : Nat) (entscheidung : Datum) : Bool :=
-  istJugendlich alterBeiTat || (istJungerErwachsener alterBeiTat && gilt .bgbl154_2015 entscheidung)
+open AustrianLawLean.JGG.Geltung AustrianLawLean.JGG.Diversion AustrianLawLean.JGG.Strafdrohung
 
 /-! ## § 12: Schuldspruch ohne Strafe -/
 
-/-- § 12 Abs 1: Muss das Gericht vom Strafausspruch absehen? Nur eine geringe Strafe zu verhängen, Schuldspruch allein genügt, mit § 14. `none`: Entscheidung vor dem 1. Juli 2001.
+/-- § 12 Abs 1: Muss das Gericht vom Strafausspruch absehen? Nur eine geringe Strafe zu verhängen, Schuldspruch allein genügt, mit § 14. `none`: Entscheidung vor dem 1. Jänner 1989.
     @key p12/abs1 -/
-def schuldspruchOhneStrafe12 (alterBeiTat : Nat) (entscheidung : Datum) (nurGeringeStrafe schuldspruchGenuegt unerlaesslichFuerAndere : Wertung) : Option Wertung :=
-  if !gilt .bgbl19_2001 entscheidung then none
-  else some (if !persoenlich alterBeiTat entscheidung then .nein
-    else beruecksichtigen14 unerlaesslichFuerAndere (Wertung.und nurGeringeStrafe schuldspruchGenuegt))
+def schuldspruchOhneStrafe12 (alterBeiTat : Nat) (entscheidung : Datum) (nurGeringeStrafe schuldspruchGenuegt unerlaesslichFuerAndere : Wertung) : Option (Jgg Wertung) :=
+  if !gilt .stammfassung entscheidung then none
+  else some (Jgg.aus (bereich19 .p12 alterBeiTat entscheidung)
+    (beruecksichtigen14 unerlaesslichFuerAndere (Wertung.und nurGeringeStrafe schuldspruchGenuegt)))
 
 /- @nicht-modelliert p12/abs2: Begründungs- und Formvorschrift für das Urteil. -/
 
 /-! ## § 13: Schuldspruch unter Vorbehalt der Strafe -/
 
-/-- § 13 Abs 1 Satz 1: Muss der Strafausspruch vorbehalten werden? Schuldspruch und Androhung (allein oder mit Maßnahmen) genügen, mit § 14. `none`: Entscheidung vor dem 1. Juli 2001.
+/-- § 13 Abs 1 Satz 1: Muss der Strafausspruch vorbehalten werden? Schuldspruch und Androhung (allein oder mit Maßnahmen) genügen, mit § 14. `none`: Entscheidung vor dem 1. Jänner 1989.
     @key p13/abs1/satz1 -/
-def vorbehalt13 (alterBeiTat : Nat) (entscheidung : Datum) (androhungGenuegt unerlaesslichFuerAndere : Wertung) : Option Wertung :=
-  if !gilt .bgbl19_2001 entscheidung then none
-  else some (if !persoenlich alterBeiTat entscheidung then .nein
-    else beruecksichtigen14 unerlaesslichFuerAndere androhungGenuegt)
+def vorbehalt13 (alterBeiTat : Nat) (entscheidung : Datum) (androhungGenuegt unerlaesslichFuerAndere : Wertung) : Option (Jgg Wertung) :=
+  if !gilt .stammfassung entscheidung then none
+  else some (Jgg.aus (bereich19 .p13 alterBeiTat entscheidung) (beruecksichtigen14 unerlaesslichFuerAndere androhungGenuegt))
 
-/-- § 13 Abs 1 Satz 1: Zulässige Probezeit von ein bis drei Jahren (in Monaten).
+/-- § 13 Abs 1 Satz 1: Zulässige Probezeit von ein bis drei Jahren (in Monaten). `none`: Entscheidung vor dem 1. Jänner 1989.
     @key p13/abs1/satz1 -/
-def probezeit13Zulaessig (monate : Nat) : Bool := decide (12 ≤ monate) && decide (monate ≤ 36)
+def probezeit13Zulaessig (alterBeiTat : Nat) (entscheidung : Datum) (monate : Nat) : Option (Jgg Bool) :=
+  if !gilt .stammfassung entscheidung then none
+  else some (Jgg.aus (bereich19 .p13 alterBeiTat entscheidung) (decide (12 ≤ monate) && decide (monate ≤ 36)))
 
 /-- **Satz (§ 13 Abs 1):** Grenzen an beiden Seiten. -/
 theorem jggProbezeit13_grenzen :
-    probezeit13Zulaessig 11 = false ∧ probezeit13Zulaessig 12 = true ∧ probezeit13Zulaessig 36 = true ∧ probezeit13Zulaessig 37 = false := by
+    probezeit13Zulaessig 17 ⟨2024, 1, 1⟩ 11 = some (.geregelt false) ∧ probezeit13Zulaessig 17 ⟨2024, 1, 1⟩ 12 = some (.geregelt true) ∧
+    probezeit13Zulaessig 17 ⟨2024, 1, 1⟩ 36 = some (.geregelt true) ∧ probezeit13Zulaessig 17 ⟨2024, 1, 1⟩ 37 = some (.geregelt false) ∧
+    probezeit13Zulaessig 30 ⟨2024, 1, 1⟩ 24 = some .nichtGeregelt ∧ probezeit13Zulaessig 17 ⟨1988, 12, 31⟩ 24 = none := by
   decide
 
 /-- § 13 Abs 1 Satz 2: Die Probezeit beginnt mit der Rechtskraft; ihr Ende nach `monate` Monaten.
@@ -134,23 +134,28 @@ theorem jggStufe_reihenfolge (o v : Wertung) :
 
 /-! ## § 15: Nachträglicher Strafausspruch -/
 
-/-- § 15 Abs 1 Satz 1: Muss die vorbehaltene Strafe ausgesprochen werden? Neuerliche Verurteilung wegen einer vor Ablauf der Probezeit begangenen Tat und zusätzlich geboten. Schon nachträglich ausgesprochen (RS0075175): nein.
+/-- § 15 Abs 1 Satz 1: Muss die vorbehaltene Strafe ausgesprochen werden? Neuerliche Verurteilung wegen einer vor Ablauf der Probezeit begangenen Tat und zusätzlich geboten. Schon nachträglich ausgesprochen (RS0075175): nein. `none`: Entscheidung vor dem 1. Jänner 1989.
     @key p15/abs1/satz1 -/
-def strafausspruchPflicht15 (schonAusgesprochen neuerlichVerurteilt tatVorAblaufDerProbezeit : Bool) (zusaetzlichGeboten : Wertung) : Wertung :=
-  if schonAusgesprochen || !(neuerlichVerurteilt && tatVorAblaufDerProbezeit) then .nein else zusaetzlichGeboten
+def strafausspruchPflicht15 (alterBeiTat : Nat) (entscheidung : Datum) (schonAusgesprochen neuerlichVerurteilt tatVorAblaufDerProbezeit : Bool) (zusaetzlichGeboten : Wertung) : Option (Jgg Wertung) :=
+  if !gilt .stammfassung entscheidung then none
+  else some (Jgg.aus (bereich19 .p15 alterBeiTat entscheidung)
+    (if schonAusgesprochen || !(neuerlichVerurteilt && tatVorAblaufDerProbezeit) then .nein else zusaetzlichGeboten))
 
-/-- § 15 Abs 1 Satz 2: Darf die Strafe ausgesprochen werden? Weisung trotz förmlicher Mahnung aus bösem Willen nicht befolgt oder beharrliches Entziehen vom Bewährungshelfer; ab 1. Jänner 2016 nur, wenn nach den Umständen geboten.
+/-- § 15 Abs 1 Satz 2: Darf die Strafe ausgesprochen werden? Weisung trotz förmlicher Mahnung aus bösem Willen nicht befolgt oder beharrliches Entziehen vom Bewährungshelfer; ab 1. Jänner 2016 nur, wenn nach den Umständen geboten. `none`: Entscheidung vor dem 1. Jänner 1989.
     @key p15/abs1/satz2 -/
-def strafausspruchZulaessigWeisung (entscheidung : Datum) (schonAusgesprochen : Bool) (weisungNichtBefolgt entziehtSichBeharrlich geboten : Wertung) : Wertung :=
-  if schonAusgesprochen then .nein
-  else
-    let grund := Wertung.oder weisungNichtBefolgt entziehtSichBeharrlich
-    if gilt .bgbl154_2015 entscheidung then Wertung.und grund geboten else grund
+def strafausspruchZulaessigWeisung (alterBeiTat : Nat) (entscheidung : Datum) (schonAusgesprochen : Bool) (weisungNichtBefolgt entziehtSichBeharrlich geboten : Wertung) : Option (Jgg Wertung) :=
+  if !gilt .stammfassung entscheidung then none
+  else some (Jgg.aus (bereich19 .p15 alterBeiTat entscheidung)
+    (if schonAusgesprochen then .nein
+     else
+       let grund := Wertung.oder weisungNichtBefolgt entziehtSichBeharrlich
+       if gilt .bgbl154_2015 entscheidung then Wertung.und grund geboten else grund))
 
-/-- § 15 Abs 2: Wird im Fall des Abs 1 keine Strafe ausgesprochen, sind verfügte Maßnahmen zu überprüfen.
+/-- § 15 Abs 2: Wird im Fall des Abs 1 keine Strafe ausgesprochen, sind verfügte Maßnahmen zu überprüfen. `none`: Entscheidung vor dem 1. Jänner 1989.
     @key p15/abs2 -/
-def massnahmenPruefen15 (neuerlichVerurteilt tatVorAblaufDerProbezeit strafeAusgesprochen : Bool) : Bool :=
-  neuerlichVerurteilt && tatVorAblaufDerProbezeit && !strafeAusgesprochen
+def massnahmenPruefen15 (alterBeiTat : Nat) (entscheidung : Datum) (neuerlichVerurteilt tatVorAblaufDerProbezeit strafeAusgesprochen : Bool) : Option (Jgg Bool) :=
+  if !gilt .stammfassung entscheidung then none
+  else some (Jgg.aus (bereich19 .p15 alterBeiTat entscheidung) (neuerlichVerurteilt && tatVorAblaufDerProbezeit && !strafeAusgesprochen))
 
 /-- Stand eines bei Ablauf der Probezeit anhängigen Strafverfahrens. -/
 inductive Anhaengig where
@@ -166,19 +171,22 @@ def strafausspruchFrist15 (k : Fristkalender) (probezeitEnde : Datum) : Anhaengi
   | .laeuftNoch => none
   | .beendet am => some (endeMitOderOhneVerschiebung k (am.plusMonate 6).toTag)
 
-/-- § 15 Abs 3 Satz 1: Ist der Strafausspruch am `tag` noch rechtzeitig? Läuft das Verfahren noch, ja.
+/-- § 15 Abs 3 Satz 1: Ist der Strafausspruch am `tag` noch rechtzeitig? Läuft das Verfahren noch, ja. `none`: Tag vor dem 1. Jänner 1989.
     @key p15/abs3/satz1 -/
-def strafausspruchRechtzeitig (k : Fristkalender) (probezeitEnde : Datum) (v : Anhaengig) (tag : Datum) : Wertung :=
-  match strafausspruchFrist15 k probezeitEnde v with
-  | none => .ja
-  | some e => e.rechtzeitig tag.toTag
+def strafausspruchRechtzeitig (alterBeiTat : Nat) (k : Fristkalender) (probezeitEnde : Datum) (v : Anhaengig) (tag : Datum) : Option (Jgg Wertung) :=
+  if !gilt .stammfassung tag then none
+  else some (Jgg.aus (bereich19 .p15 alterBeiTat tag)
+    (match strafausspruchFrist15 k probezeitEnde v with
+     | none => .ja
+     | some e => e.rechtzeitig tag.toTag))
 
+set_option maxRecDepth 20000 in
 /-- **Beispiel (§ 15 Abs 3):** Probezeit bis 10. März 2026: Frist bis 10. September 2026 (Donnerstag), am 11. nicht mehr; endet ein bei Ablauf anhängiges Verfahren am 2. Juni, läuft sie bis 2. Dezember 2026; solange es läuft, immer rechtzeitig. -/
 theorem jggFrist15_beispiel :
-    strafausspruchRechtzeitig kalender2026 ⟨2026, 3, 10⟩ .keines ⟨2026, 9, 10⟩ = .ja ∧
-    strafausspruchRechtzeitig kalender2026 ⟨2026, 3, 10⟩ .keines ⟨2026, 9, 11⟩ = .nein ∧
-    strafausspruchRechtzeitig kalender2026 ⟨2026, 3, 10⟩ (.beendet ⟨2026, 6, 2⟩) ⟨2026, 12, 2⟩ = .ja ∧
-    strafausspruchRechtzeitig kalender2026 ⟨2026, 3, 10⟩ .laeuftNoch ⟨2027, 1, 1⟩ = .ja := by
+    strafausspruchRechtzeitig 17 kalender2026 ⟨2026, 3, 10⟩ .keines ⟨2026, 9, 10⟩ = some (.geregelt .ja) ∧
+    strafausspruchRechtzeitig 17 kalender2026 ⟨2026, 3, 10⟩ .keines ⟨2026, 9, 11⟩ = some (.geregelt .nein) ∧
+    strafausspruchRechtzeitig 17 kalender2026 ⟨2026, 3, 10⟩ (.beendet ⟨2026, 6, 2⟩) ⟨2026, 12, 2⟩ = some (.geregelt .ja) ∧
+    strafausspruchRechtzeitig 17 kalender2026 ⟨2026, 3, 10⟩ .laeuftNoch ⟨2027, 1, 1⟩ = some (.geregelt .ja) := by
   decide
 
 /- @nicht-modelliert p15/abs3/satz2: Form der Entscheidung (Beschluss), wenn endgültig von der Strafe abgesehen wird. -/
@@ -195,62 +203,74 @@ inductive Zustaendig16 where
   | erstgerichtNachVerhandlung
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 1: Antrag der Staatsanwaltschaft und Zuständigkeit.
+/-- § 16 Abs 1: Antrag der Staatsanwaltschaft und Zuständigkeit. `none`: Entscheidung vor dem 1. Jänner 1989.
     @key p16/abs1/satz1, p16/abs1/satz2 -/
-def zustaendig16 (antrag neuerlicheVerurteilung : Bool) : Zustaendig16 :=
-  if !antrag then .keinAusspruch
-  else if neuerlicheVerurteilung then .gerichtDerNeuerlichenVerurteilung else .erstgerichtNachVerhandlung
+def zustaendig16 (alterBeiTat : Nat) (entscheidung : Datum) (antrag neuerlicheVerurteilung : Bool) : Option (Jgg Zustaendig16) :=
+  if !gilt .stammfassung entscheidung then none
+  else some (Jgg.aus (bereich19 .p16 alterBeiTat entscheidung)
+    (if !antrag then .keinAusspruch
+     else if neuerlicheVerurteilung then .gerichtDerNeuerlichenVerurteilung else .erstgerichtNachVerhandlung))
 
 /- @nicht-modelliert p16/abs1/satz3: Beschränkung des Verhandlungsgegenstands auf die Strafe; Verfahrensvorgabe. -/
 /- @nicht-modelliert p16/abs2: Verweis auf die Rechtsmittel gegen den Ausspruch der Strafe, keine eigene Regel. -/
 
 /-! ## § 18: Vorzeitige Beendigung der Probezeit -/
 
-/-- § 18 Satz 1: Darf das Gericht die Probezeit vorzeitig beenden und endgültig machen? Jugendstraftat (oder Tat vor dem 21. Geburtstag), mindestens ein Jahr abgelaufen, neue Tatsachen bekräftigen die Prognose. Gilt gleich nach Schuldspruch unter Vorbehalt, bedingter Nachsicht und bedingter Entlassung.
+/-- § 18 Satz 1: Darf das Gericht die Probezeit vorzeitig beenden und endgültig machen? Jugendstraftat (oder Tat vor dem 21. Geburtstag), mindestens ein Jahr abgelaufen, neue Tatsachen bekräftigen die Prognose. Gilt gleich nach Schuldspruch unter Vorbehalt, bedingter Nachsicht und bedingter Entlassung. `none`: Entscheidung vor dem 1. Jänner 1989.
     @key p18/t1/satz1 -/
-def beendigungZulaessig18 (alterBeiTat : Nat) (entscheidung : Datum) (abgelaufeneMonate : Nat) (neueTatsachenBekraeftigen : Wertung) : Option Wertung :=
-  if !gilt .bgbl19_2001 entscheidung then none
-  else some (if !persoenlich alterBeiTat entscheidung || decide (abgelaufeneMonate < 12) then .nein else neueTatsachenBekraeftigen)
+def beendigungZulaessig18 (alterBeiTat : Nat) (entscheidung : Datum) (abgelaufeneMonate : Nat) (neueTatsachenBekraeftigen : Wertung) : Option (Jgg Wertung) :=
+  if !gilt .stammfassung entscheidung then none
+  else some (Jgg.aus (bereich19 .p18 alterBeiTat entscheidung)
+    (if abgelaufeneMonate < 12 then .nein else neueTatsachenBekraeftigen))
 
-/-- § 18 Satz 2: Vor dem Beschluss ist der Bewährungshelfer zu hören, wenn einer bestellt ist, auch wenn das Ergebnis noch offen ist.
-    @key p18/t1/satz2 -/
-def bewaehrungshelferHoeren18 (bewaehrungshelferBestellt : Bool) : Bool := bewaehrungshelferBestellt
+/- @nicht-modelliert p18/t1/satz2: Anhörung eines bestellten Bewährungshelfers vor der Beschlussfassung; Verfahrensschritt ohne eigene Entscheidung. -/
 
-/-- **Beispiele (§§ 12, 13, 18):** -/
+/-- **Beispiele (§§ 12, 13, 18):** Junge Erwachsene erst seit 2016; 18-Jährige waren bis 30. Juni 2001 Jugendliche. -/
 theorem jggSchuldspruch_beispiele :
-    schuldspruchOhneStrafe12 17 ⟨2024, 1, 1⟩ .ja .ja .nein = some .ja ∧
-    schuldspruchOhneStrafe12 17 ⟨2024, 1, 1⟩ .ja .ja .ja = some .offen ∧
-    schuldspruchOhneStrafe12 20 ⟨2015, 1, 1⟩ .ja .ja .nein = some .nein ∧
-    schuldspruchOhneStrafe12 20 ⟨2016, 1, 1⟩ .ja .ja .nein = some .ja ∧
-    vorbehalt13 17 ⟨2024, 1, 1⟩ .ja .nein = some .ja ∧
-    beendigungZulaessig18 17 ⟨2024, 1, 1⟩ 11 .ja = some .nein ∧
-    beendigungZulaessig18 17 ⟨2024, 1, 1⟩ 12 .ja = some .ja := by
+    schuldspruchOhneStrafe12 17 ⟨2024, 1, 1⟩ .ja .ja .nein = some (.geregelt .ja) ∧
+    schuldspruchOhneStrafe12 17 ⟨2024, 1, 1⟩ .ja .ja .ja = some (.geregelt .offen) ∧
+    schuldspruchOhneStrafe12 20 ⟨2015, 12, 31⟩ .ja .ja .nein = some .nichtGeregelt ∧
+    schuldspruchOhneStrafe12 20 ⟨2016, 1, 1⟩ .ja .ja .nein = some (.geregelt .ja) ∧
+    schuldspruchOhneStrafe12 18 ⟨2001, 6, 30⟩ .ja .ja .nein = some (.geregelt .ja) ∧
+    schuldspruchOhneStrafe12 18 ⟨2001, 7, 1⟩ .ja .ja .nein = some .nichtGeregelt ∧
+    schuldspruchOhneStrafe12 17 ⟨1988, 12, 31⟩ .ja .ja .nein = none ∧
+    vorbehalt13 17 ⟨2024, 1, 1⟩ .ja .nein = some (.geregelt .ja) ∧
+    beendigungZulaessig18 17 ⟨2024, 1, 1⟩ 11 .ja = some (.geregelt .nein) ∧
+    beendigungZulaessig18 17 ⟨2024, 1, 1⟩ 12 .ja = some (.geregelt .ja) := by
   decide
 
 /-! ## Weitere Randfälle -/
 
-/-- **Sätze (§§ 12, 13, 15 Abs 1):** -/
+/-- **Sätze (§§ 12, 13, 15 Abs 1):** Außerhalb des Bereichs nie ja oder nein. -/
 theorem jggNachtraeglich_tabelle :
-    schuldspruchOhneStrafe12 17 ⟨2024, 1, 1⟩ .ja .nein .nein = some .nein ∧
-    vorbehalt13 25 ⟨2024, 1, 1⟩ .ja .nein = some .nein ∧
-    strafausspruchPflicht15 false true true .ja = .ja ∧ strafausspruchPflicht15 true true true .ja = .nein ∧
-    strafausspruchPflicht15 false false true .ja = .nein ∧ strafausspruchPflicht15 false true false .ja = .nein ∧
-    strafausspruchZulaessigWeisung ⟨2024, 1, 1⟩ false .ja .nein .ja = .ja ∧
-    strafausspruchZulaessigWeisung ⟨2024, 1, 1⟩ false .nein .ja .ja = .ja ∧
-    strafausspruchZulaessigWeisung ⟨2024, 1, 1⟩ false .ja .ja .nein = .nein ∧
-    strafausspruchZulaessigWeisung ⟨2024, 1, 1⟩ false .nein .nein .ja = .nein ∧
-    strafausspruchZulaessigWeisung ⟨2015, 12, 31⟩ false .ja .nein .nein = .ja ∧
-    strafausspruchZulaessigWeisung ⟨2024, 1, 1⟩ true .ja .nein .ja = .nein := by
+    schuldspruchOhneStrafe12 17 ⟨2024, 1, 1⟩ .ja .nein .nein = some (.geregelt .nein) ∧
+    vorbehalt13 25 ⟨2024, 1, 1⟩ .ja .nein = some .nichtGeregelt ∧
+    strafausspruchPflicht15 17 ⟨2024, 1, 1⟩ false true true .ja = some (.geregelt .ja) ∧
+    strafausspruchPflicht15 17 ⟨2024, 1, 1⟩ true true true .ja = some (.geregelt .nein) ∧
+    strafausspruchPflicht15 17 ⟨2024, 1, 1⟩ false false true .ja = some (.geregelt .nein) ∧
+    strafausspruchPflicht15 17 ⟨2024, 1, 1⟩ false true false .ja = some (.geregelt .nein) ∧
+    strafausspruchPflicht15 30 ⟨2024, 1, 1⟩ false true true .ja = some .nichtGeregelt ∧
+    strafausspruchZulaessigWeisung 17 ⟨2024, 1, 1⟩ false .ja .nein .ja = some (.geregelt .ja) ∧
+    strafausspruchZulaessigWeisung 17 ⟨2024, 1, 1⟩ false .nein .ja .ja = some (.geregelt .ja) ∧
+    strafausspruchZulaessigWeisung 17 ⟨2024, 1, 1⟩ false .ja .ja .nein = some (.geregelt .nein) ∧
+    strafausspruchZulaessigWeisung 17 ⟨2024, 1, 1⟩ false .nein .nein .ja = some (.geregelt .nein) ∧
+    strafausspruchZulaessigWeisung 17 ⟨2015, 12, 31⟩ false .ja .nein .nein = some (.geregelt .ja) ∧
+    strafausspruchZulaessigWeisung 17 ⟨2016, 1, 1⟩ false .ja .nein .nein = some (.geregelt .nein) ∧
+    strafausspruchZulaessigWeisung 17 ⟨2024, 1, 1⟩ true .ja .nein .ja = some (.geregelt .nein) := by
   decide
 
-/-- **Sätze (§§ 15 Abs 2 und 3, 16, 18 Satz 2):** -/
+set_option maxRecDepth 20000 in
+/-- **Sätze (§§ 15 Abs 2 und 3, 16):** -/
 theorem jggMassnahmen_tabelle :
-    massnahmenPruefen15 true true false = true ∧ massnahmenPruefen15 true true true = false ∧
-    massnahmenPruefen15 false true false = false ∧ massnahmenPruefen15 true false false = false ∧
-    strafausspruchRechtzeitig kalender2026 ⟨2026, 3, 10⟩ (.beendet ⟨2026, 6, 2⟩) ⟨2026, 12, 3⟩ = .nein ∧
-    zustaendig16 false true = .keinAusspruch ∧ zustaendig16 true true = .gerichtDerNeuerlichenVerurteilung ∧
-    zustaendig16 true false = .erstgerichtNachVerhandlung ∧
-    bewaehrungshelferHoeren18 true = true ∧ bewaehrungshelferHoeren18 false = false := by
+    massnahmenPruefen15 17 ⟨2024, 1, 1⟩ true true false = some (.geregelt true) ∧
+    massnahmenPruefen15 17 ⟨2024, 1, 1⟩ true true true = some (.geregelt false) ∧
+    massnahmenPruefen15 17 ⟨2024, 1, 1⟩ false true false = some (.geregelt false) ∧
+    massnahmenPruefen15 17 ⟨2024, 1, 1⟩ true false false = some (.geregelt false) ∧
+    strafausspruchRechtzeitig 17 kalender2026 ⟨2026, 3, 10⟩ (.beendet ⟨2026, 6, 2⟩) ⟨2026, 12, 3⟩ = some (.geregelt .nein) ∧
+    zustaendig16 17 ⟨2024, 1, 1⟩ false true = some (.geregelt .keinAusspruch) ∧
+    zustaendig16 17 ⟨2024, 1, 1⟩ true true = some (.geregelt .gerichtDerNeuerlichenVerurteilung) ∧
+    zustaendig16 17 ⟨2024, 1, 1⟩ true false = some (.geregelt .erstgerichtNachVerhandlung) ∧
+    zustaendig16 17 ⟨1988, 12, 31⟩ true false = none := by
   decide
 
 end AustrianLawLean.JGG.Schuldspruch

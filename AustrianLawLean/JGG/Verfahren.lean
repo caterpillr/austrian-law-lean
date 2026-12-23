@@ -62,16 +62,17 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Spannungen
 
-* § 33 Abs 5: Die drei Ziffern sind durch »oder« nur am Ende der Z 2 verbunden. Das Modell liest sie als Alternativen.
-* § 32 Abs 1 bis 4 gelten nach § 46a Abs 2 für Taten vor 21, »beziehungsweise« wenn die Person bei der Verfahrenshandlung noch nicht 21 ist: Für Ältere mit früherer Tat ist das Ergebnis offen.
+* § 33 Abs 5: Die drei Ziffern sind durch „oder“ nur am Ende der Z 2 verbunden. Das Modell liest sie als Alternativen.
+* § 32 Abs 1 bis 4 gelten nach § 46a Abs 2 für Taten vor 21, „beziehungsweise“ wenn die Person bei der Verfahrenshandlung noch nicht 21 ist: Für Ältere mit früherer Tat ist das Ergebnis offen.
 
 ## Annahmen
 
-* Alter in vollendeten Jahren (`alterBeiTat`, `alterBeiHandlung`).
+* Alter in vollendeten Jahren (`alterBeiTat`, `alterBeiHandlung`; `none` bei der Handlung heißt Zweifel, dann jugendlich, § 1 Abs 2).
+* `nichtGeregelt` heißt, dass die Bestimmung für diese Person nichts anordnet; dann gelten die allgemeinen Regeln der StPO. Vorschriften, die nur ein Verbot enthalten (§ 32 Abs 2 und 4), antworten nie ‚zulässig‘.
 
 ## Nicht modelliert
 
-* §§ 429 bis 434g StPO selbst; die Verständigungswege; die Fassungen vor dem 1. Jänner 2008 (§ 33), 1. Juni 2020 (§ 32a) und 1. September 2023 (§ 32 Abs 5).
+* §§ 429 bis 434g StPO selbst; die Verständigungswege; die Fassungen vor den bei den Funktionen genannten Tagen (§ 32 Abs 1 bis 3 und § 33 Abs 4 und 5 ab 1. Jänner 2008, § 32 Abs 4 ab 1. Jänner 2015, § 33 Abs 1 und 2 ab 1. Jänner 2016, § 32a ab 1. Juni 2020, § 32 Abs 5 ab 1. September 2023).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -90,8 +91,9 @@ open AustrianLawLean.JGG.Geltung AustrianLawLean.JGG.Vollzug
 
 /-! ## § 32: Besonderheiten des Verfahrens -/
 
-/-- Die Fassungen des § 32 Abs 1 bis 4 gelten für Jugendliche und, nach § 46a Abs 2, für Taten vor dem 21. Geburtstag (bei Älteren zur Verfahrenszeit offen). -/
-def gilt32 (alterBeiTat alterBeiHandlung : Nat) : Wertung := verfahrensbestimmungFuerJunge alterBeiTat alterBeiHandlung
+/-- § 32 Abs 1 bis 4 gelten für Jugendliche zur Zeit der Verfahrenshandlung und, nach § 46a Abs 2, für Taten vor dem 21. Geburtstag (bei Älteren zur Verfahrenszeit offen). -/
+def gilt32 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) : Wertung :=
+  jugendOderJunge .p32abs1bis4 alterBeiTat alterBeiHandlung tag
 
 /-- Was zu geschehen hat, wenn die angeklagte Person zur Hauptverhandlung nicht erscheint. -/
 inductive Abwesenheit32 where
@@ -104,38 +106,56 @@ inductive Abwesenheit32 where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 32 Abs 1: Nichterscheinen der angeklagten Person.
+/-- § 32 Abs 1: Nichterscheinen der angeklagten Person. `none`: Tag vor dem 1. Jänner 2008.
     @key p32/abs1/satz1, p32/abs1/satz2, p32/abs1/satz3 -/
-def nichterscheinen32 (alterBeiTat alterBeiHandlung : Nat) (fluechtigOderUnbekannt : Bool) : Abwesenheit32 :=
-  match gilt32 alterBeiTat alterBeiHandlung with
-  | .nein => .allgemein
-  | .offen => .offen
-  | .ja => if fluechtigOderUnbekannt then .vorgehenNach197 else .vertagen
+def nichterscheinen32 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) (fluechtigOderUnbekannt : Bool) : Option Abwesenheit32 :=
+  if !gilt .bgbl93_2007 tag then none
+  else some (match gilt32 alterBeiTat alterBeiHandlung tag with
+    | .nein => .allgemein
+    | .offen => .offen
+    | .ja => if fluechtigOderUnbekannt then .vorgehenNach197 else .vertagen)
 
 /-- **Satz (§ 32 Abs 1):** Jugendliche werden nie in Abwesenheit abgeurteilt; ein 30-Jähriger mit Tat mit 17 ist nicht sicher erfasst. -/
 theorem jggAbwesenheit_jugendlich :
-    nichterscheinen32 17 17 false = .vertagen ∧ nichterscheinen32 17 17 true = .vorgehenNach197 ∧
-    nichterscheinen32 20 20 false = .vertagen ∧ nichterscheinen32 17 30 false = .offen ∧ nichterscheinen32 25 25 false = .allgemein := by
+    nichterscheinen32 17 (some 17) ⟨2024, 1, 1⟩ false = some .vertagen ∧
+    nichterscheinen32 17 (some 17) ⟨2024, 1, 1⟩ true = some .vorgehenNach197 ∧
+    nichterscheinen32 20 (some 20) ⟨2024, 1, 1⟩ false = some .vertagen ∧
+    nichterscheinen32 17 (some 30) ⟨2024, 1, 1⟩ false = some .offen ∧
+    nichterscheinen32 25 (some 25) ⟨2024, 1, 1⟩ false = some .allgemein ∧
+    nichterscheinen32 17 (some 17) ⟨2007, 12, 31⟩ false = none ∧
+    nichterscheinen32 17 (some 17) ⟨2008, 1, 1⟩ false = some .vertagen := by
   decide
 
-/-- § 32 Abs 2: Protokollsvermerk ist bei Schuldspruch unter Vorbehalt der Strafe unzulässig (`ausgeschlossen`), soweit § 32 gilt.
+/-- Ein Verbot für den erfassten Personenkreis: sonst sagt das JGG nichts. -/
+def verbot (bereich : Wertung) : ZPO.Prozessfaehigkeit.Ausgang :=
+  match bereich with
+  | .ja => .ausgeschlossen
+  | .nein => .nichtGeregelt
+  | .offen => .offen
+
+/-- § 32 Abs 2: Protokollsvermerk ist bei Schuldspruch unter Vorbehalt der Strafe unzulässig, soweit § 32 gilt. Ohne solchen Schuldspruch `nichtGeregelt`. `none`: Tag vor dem 1. Jänner 2008.
     @key p32/abs2 -/
-def protokollsvermerkZulaessig32 (alterBeiTat alterBeiHandlung : Nat) (schuldspruchUnterVorbehalt : Bool) : Wertung :=
-  if schuldspruchUnterVorbehalt then Wertung.nicht (gilt32 alterBeiTat alterBeiHandlung) else .ja
+def protokollsvermerkZulaessig32 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) (schuldspruchUnterVorbehalt : Bool) : Option ZPO.Prozessfaehigkeit.Ausgang :=
+  if !gilt .bgbl93_2007 tag then none
+  else some (if schuldspruchUnterVorbehalt then verbot (gilt32 alterBeiTat alterBeiHandlung tag) else .nichtGeregelt)
 
-/-- § 32 Abs 3: Die Kriminalpolizei berichtet auch bei Verdacht gegen Unmündige.
+/-- § 32 Abs 3: Die Kriminalpolizei berichtet auch bei Verdacht gegen Unmündige (`besteht`). `none`: Tag vor dem 1. Jänner 2008.
     @key p32/abs3 -/
-def berichtspflichtUnmuendige32 (alterBeiTat : Nat) (verdacht : Bool) : Bool := verdacht && decide (alterBeiTat < 14)
+def berichtspflichtUnmuendige32 (alterBeiTat : Nat) (tag : Datum) (verdacht : Bool) : Option ZPO.Prozessfaehigkeit.Ausgang :=
+  if !gilt .bgbl93_2007 tag then none
+  else some (if verdacht && decide (alterBeiTat < 14) then .besteht else .nichtGeregelt)
 
-/-- § 32 Abs 4: Darf im Mandatsverfahren (§ 491 StPO) vorgegangen werden? Nein, wenn § 32 gilt.
+/-- § 32 Abs 4: Das Mandatsverfahren (§ 491 StPO) ist ausgeschlossen, wenn § 32 gilt; sonst sagt das JGG nichts dazu. `none`: Tag vor dem 1. Jänner 2015.
     @key p32/abs4 -/
-def mandatsverfahrenZulaessig32 (alterBeiTat alterBeiHandlung : Nat) : Wertung :=
-  Wertung.nicht (gilt32 alterBeiTat alterBeiHandlung)
+def mandatsverfahrenZulaessig32 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) : Option ZPO.Prozessfaehigkeit.Ausgang :=
+  if !gilt .bgbl71_2014 tag then none
+  else some (verbot (gilt32 alterBeiTat alterBeiHandlung tag))
 
-/-- § 32 Abs 5: Welches Gutachten genügt im Verfahren nach §§ 429 bis 434g StPO? Kinder- und Jugendpsychiatrie, klinische Psychologie des Kindes- und Jugendalters nur ersatzweise (wie § 17b). `none`: vor dem 1. September 2023.
+/-- § 32 Abs 5: Welches Gutachten genügt im Verfahren nach §§ 429 bis 434g StPO? Kinder- und Jugendpsychiatrie, klinische Psychologie des Kindes- und Jugendalters nur ersatzweise (wie § 17b). § 32 Abs 5 steht nicht in § 46a Abs 2: für Ältere mit Jugendstraftat offen. `none`: vor dem 1. September 2023.
     @key p32/abs5/satz1, p32/abs5/z1, p32/abs5/z2, p32/abs5/s1 -/
-def sachverstaendigerGenuegt32 (tag : Datum) (s : Sachverstaendiger) (psychiaterNichtRechtzeitigVerfuegbar : Wertung) : Option Wertung :=
-  gutachtenGenuegt17b tag s psychiaterNichtRechtzeitigVerfuegbar
+def sachverstaendigerGenuegt32 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) (s : Sachverstaendiger) (psychiaterNichtRechtzeitigVerfuegbar : Wertung) : Option (Jgg Wertung) :=
+  if !gilt .massnahmen2023 tag then none
+  else some (Jgg.aus (jugendVerfahrenOderOffen alterBeiTat alterBeiHandlung tag) (sachverstaendigerWert s psychiaterNichtRechtzeitigVerfuegbar))
 
 /-! ## § 32a: Information jugendlicher Beschuldigter -/
 
@@ -153,18 +173,27 @@ inductive Zeitpunkt32a where
   | sobaldInBetracht
   deriving DecidableEq, Repr
 
-/-- § 32a Abs 1 und 2: Ist über das Recht zu informieren und wann? Nur Jugendliche. `none`: vor dem 1. Juni 2020 oder nicht jugendlich.
+/-- § 32a Abs 1 und 2: Ist über das Recht zu informieren und wann? Nur Jugendliche (sonst `nichtGeregelt`; dann gilt § 49 StPO). `none`: vor dem 1. Juni 2020.
     @key p32a/abs1/satz1, p32a/abs1/z1, p32a/abs1/z2, p32a/abs1/z3, p32a/abs1/z4, p32a/abs1/z5, p32a/abs1/z6, p32a/abs1/z7, p32a/abs1/z8, p32a/abs2 -/
-def information32a (alterBeiHandlung : Option Nat) (tag : Datum) (r : Recht32a) : Option Zeitpunkt32a :=
-  if !gilt .bgbl20_2020 tag || !jugendlicherBeschuldigter alterBeiHandlung then none
-  else some (match r with
+def information32a (alterBeiHandlung : Option Nat) (tag : Datum) (r : Recht32a) : Option (Jgg Zeitpunkt32a) :=
+  if !gilt .bgbl20_2020 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung) (match r with
     | .gesetzlicherVertreter | .verteidigung | .oeffentlichkeitAusschluss => .beiKenntnisVomVerfahren
-    | _ => .sobaldInBetracht)
+    | _ => .sobaldInBetracht))
 
-/-- § 32a Abs 3: Das Gericht prüft ab der ersten Amtshandlung, ob informiert wurde, und ergänzt.
+/-- Was das Gericht nach § 32a Abs 3 zu tun hat. -/
+inductive Pflicht32a where
+  /-- Prüfen; die Informationen sind erteilt. -/
+  | nurPruefen
+  /-- Prüfen und Ergänzungen vornehmen. -/
+  | pruefenUndErgaenzen
+  deriving DecidableEq, Repr
+
+/-- § 32a Abs 3: Das Gericht prüft ab der ersten Amtshandlung immer, ob informiert wurde; ergänzt wird nur, wenn die Informationen nicht erteilt sind. `none`: vor dem 1. Juni 2020.
     @key p32a/abs3 -/
-def gerichtPruefPflicht32a (alterBeiHandlung : Option Nat) (tag : Datum) (informiertIst : Bool) : Bool :=
-  gilt .bgbl20_2020 tag && jugendlicherBeschuldigter alterBeiHandlung && !informiertIst
+def gerichtPruefPflicht32a (alterBeiHandlung : Option Nat) (tag : Datum) (informiertIst : Bool) : Option (Jgg Pflicht32a) :=
+  if !gilt .bgbl20_2020 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung) (if informiertIst then .nurPruefen else .pruefenUndErgaenzen))
 
 /-! ## § 33: Verständigungen -/
 
@@ -173,73 +202,100 @@ inductive Verstaendigt where
   | staatsanwaltschaft | gericht
   deriving DecidableEq, Repr
 
-/-- § 33 Abs 1: Von der Einleitung eines Verfahrens gegen einen Jugendlichen verständigt die Staatsanwaltschaft Kinder- und Jugendhilfeträger und Pflegschaftsgericht. `none`: kein Jugendlicher.
+/-- § 33 Abs 1: Von der Einleitung eines Verfahrens gegen einen Jugendlichen verständigt die Staatsanwaltschaft Kinder- und Jugendhilfeträger und Pflegschaftsgericht. `none`: Tag vor dem 1. Jänner 2016.
     @key p33/abs1 -/
-def verstaendigungEinleitung33 (alterBeiHandlung : Option Nat) : Option Verstaendigt :=
-  if jugendlicherBeschuldigter alterBeiHandlung then some .staatsanwaltschaft else none
+def verstaendigungEinleitung33 (alterBeiHandlung : Option Nat) (tag : Datum) : Option (Jgg Verstaendigt) :=
+  if !gilt .bgbl154_2015 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung) .staatsanwaltschaft)
 
-/-- § 33 Abs 2 Satz 1: Von der Beendigung gegen Jugendliche oder Unmündige verständigt bei Einstellung oder Rücktritt die Staatsanwaltschaft, sonst das Gericht. `none`: weder noch (ab 18).
+/-- § 33 Abs 2 Satz 1: Von der Beendigung gegen Jugendliche oder Unmündige verständigt bei Einstellung oder Rücktritt die Staatsanwaltschaft, sonst das Gericht. Ab 18 `nichtGeregelt`. `none`: Tag vor dem 1. Jänner 2016.
     @key p33/abs2/satz1 -/
-def verstaendigungBeendigung33 (alterBeiHandlung : Nat) (einstellungOderRuecktritt : Bool) : Option Verstaendigt :=
-  if 18 ≤ alterBeiHandlung then none
-  else some (if einstellungOderRuecktritt then .staatsanwaltschaft else .gericht)
+def verstaendigungBeendigung33 (alterBeiHandlung : Option Nat) (tag : Datum) (einstellungOderRuecktritt : Bool) : Option (Jgg Verstaendigt) :=
+  if !gilt .bgbl154_2015 tag then none
+  else some (Jgg.aus (match alterBeiHandlung with | none => .ja | some a => Wertung.ofBool (decide (a < 18)))
+    (if einstellungOderRuecktritt then .staatsanwaltschaft else .gericht))
 
 /- @nicht-modelliert p33/abs2/satz2: Datenübermittlung oder Einsicht für das Pflegschaftsgericht; datenschutzrechtliche Ermächtigung. -/
 /- @nicht-modelliert p33/abs3: Verständigungspflicht des Trägers und des Pflegschaftsgerichts bei mehreren anhängigen Verfahren; reine Mitteilung. -/
 
-/-- § 33 Abs 4: Ist die Schulbehörde zu verständigen? Schülerinnen und Schüler öffentlicher oder mit Öffentlichkeitsrecht ausgestatteter Schulen bei mehr als sechs Monaten Freiheitsstrafe oder einer freiheitsentziehenden Maßnahme.
+/-- § 33 Abs 4: Ist die Schulbehörde zu verständigen? Schülerinnen und Schüler öffentlicher oder mit Öffentlichkeitsrecht ausgestatteter Schulen bei mehr als sechs Monaten Freiheitsstrafe oder einer freiheitsentziehenden Maßnahme. Die Bestimmung nennt keinen Personenkreis: Erwachsene mit Jugendstraftat offen. `none`: Tag vor dem 1. Jänner 2008.
     @key p33/abs4 -/
-def schulbehoerdeVerstaendigen33 (schuelerEinerSolchenSchule : Bool) (freiheitsstrafeMonate : Nat) (massnahmeAngeordnet : Bool) : Bool :=
-  schuelerEinerSolchenSchule && (decide (6 < freiheitsstrafeMonate) || massnahmeAngeordnet)
+def schulbehoerdeVerstaendigen33 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) (schuelerEinerSolchenSchule : Bool) (freiheitsstrafeMonate : Nat) (massnahmeAngeordnet : Bool) : Option (Jgg Bool) :=
+  if !gilt .bgbl93_2007 tag then none
+  else some (Jgg.aus (jugendVerfahrenOderOffen alterBeiTat alterBeiHandlung tag)
+    (schuelerEinerSolchenSchule && (decide (6 < freiheitsstrafeMonate) || massnahmeAngeordnet)))
 
 /-- **Satz (§ 33 Abs 4):** Genau sechs Monate genügen nicht. -/
 theorem jggSchulbehoerde_grenze :
-    schulbehoerdeVerstaendigen33 true 6 false = false ∧ schulbehoerdeVerstaendigen33 true 7 false = true ∧
-    schulbehoerdeVerstaendigen33 true 0 true = true ∧ schulbehoerdeVerstaendigen33 false 24 true = false := by
+    schulbehoerdeVerstaendigen33 17 (some 17) ⟨2024, 1, 1⟩ true 6 false = some (.geregelt false) ∧
+    schulbehoerdeVerstaendigen33 17 (some 17) ⟨2024, 1, 1⟩ true 7 false = some (.geregelt true) ∧
+    schulbehoerdeVerstaendigen33 17 (some 17) ⟨2024, 1, 1⟩ true 0 true = some (.geregelt true) ∧
+    schulbehoerdeVerstaendigen33 17 (some 17) ⟨2024, 1, 1⟩ false 24 true = some (.geregelt false) ∧
+    schulbehoerdeVerstaendigen33 17 (some 19) ⟨2024, 1, 1⟩ true 7 false = some .bereichOffen ∧
+    schulbehoerdeVerstaendigen33 30 (some 30) ⟨2024, 1, 1⟩ true 7 false = some .nichtGeregelt ∧
+    schulbehoerdeVerstaendigen33 17 (some 17) ⟨2007, 12, 31⟩ true 7 false = none := by
   decide
 
-/-- § 33 Abs 5: Sind weitere Verständigungen zulässig? Nur wenn sie der Strafrechtspflege dienen (Z 1), oder Einstellung oder Freispruch gegenüber einer Stelle, die vom Verfahren weiß (Z 2), oder Verurteilung und entweder nicht beschränkte Strafregisterauskunft (lit a) oder Wachkörperangehörigkeit (lit b).
+/-- § 33 Abs 5: Sind weitere Verständigungen zulässig? Nur wenn sie der Strafrechtspflege dienen (Z 1), oder Einstellung oder Freispruch gegenüber einer Stelle, die vom Verfahren weiß (Z 2), oder Verurteilung und entweder nicht beschränkte Strafregisterauskunft (lit a) oder Wachkörperangehörigkeit (lit b). `none`: Tag vor dem 1. Jänner 2008.
     @key p33/abs5/satz1, p33/abs5/z1, p33/abs5/z2, p33/abs5/z3/satz1, p33/abs5/z3/lita, p33/abs5/z3/litb -/
-def weitereVerstaendigungZulaessig33 (dientStrafrechtspflege eingestelltOderFreigesprochenUndStelleKennt verurteilt nichtBeschraenkteAuskunft wachkoerper : Bool) : Bool :=
-  dientStrafrechtspflege || eingestelltOderFreigesprochenUndStelleKennt || (verurteilt && (nichtBeschraenkteAuskunft || wachkoerper))
+def weitereVerstaendigungZulaessig33 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) (dientStrafrechtspflege eingestelltOderFreigesprochenUndStelleKennt verurteilt nichtBeschraenkteAuskunft wachkoerper : Bool) : Option (Jgg Bool) :=
+  if !gilt .bgbl93_2007 tag then none
+  else some (Jgg.aus (jugendVerfahrenOderOffen alterBeiTat alterBeiHandlung tag)
+    (dientStrafrechtspflege || eingestelltOderFreigesprochenUndStelleKennt || (verurteilt && (nichtBeschraenkteAuskunft || wachkoerper))))
 
 /- @nicht-modelliert p33/abs6: Unberührt bleibende Verständigungs- und Registervorschriften anderer Gesetze. -/
 
-/-- **Beispiele (§ 33):** -/
+/-- **Beispiele (§ 33):** Ab 18 bei der Handlung nicht geregelt. -/
 theorem jggVerstaendigung_beispiele :
-    verstaendigungEinleitung33 (some 17) = some .staatsanwaltschaft ∧ verstaendigungEinleitung33 (some 18) = none ∧
-    verstaendigungBeendigung33 13 true = some .staatsanwaltschaft ∧ verstaendigungBeendigung33 17 false = some .gericht ∧
-    verstaendigungBeendigung33 18 false = none ∧
-    weitereVerstaendigungZulaessig33 false false true false false = false ∧
-    weitereVerstaendigungZulaessig33 false false true false true = true := by
+    verstaendigungEinleitung33 (some 17) ⟨2024, 1, 1⟩ = some (.geregelt .staatsanwaltschaft) ∧
+    verstaendigungEinleitung33 (some 18) ⟨2024, 1, 1⟩ = some .nichtGeregelt ∧
+    verstaendigungEinleitung33 (some 17) ⟨2015, 12, 31⟩ = none ∧
+    verstaendigungBeendigung33 (some 13) ⟨2024, 1, 1⟩ true = some (.geregelt .staatsanwaltschaft) ∧
+    verstaendigungBeendigung33 (some 17) ⟨2016, 1, 1⟩ false = some (.geregelt .gericht) ∧
+    verstaendigungBeendigung33 (some 18) ⟨2024, 1, 1⟩ false = some .nichtGeregelt ∧
+    verstaendigungBeendigung33 (some 17) ⟨2015, 12, 31⟩ false = none ∧
+    weitereVerstaendigungZulaessig33 17 (some 17) ⟨2024, 1, 1⟩ false false true false false = some (.geregelt false) ∧
+    weitereVerstaendigungZulaessig33 17 (some 17) ⟨2024, 1, 1⟩ false false true false true = some (.geregelt true) ∧
+    weitereVerstaendigungZulaessig33 30 (some 30) ⟨2024, 1, 1⟩ false false true false true = some .nichtGeregelt ∧
+    weitereVerstaendigungZulaessig33 17 (some 17) ⟨2007, 12, 31⟩ true false false false false = none := by
   decide
 
 /-! ## Weitere Randfälle -/
 
-/-- **Sätze (§ 32):** -/
+/-- **Sätze (§ 32 Abs 2 bis 4):** Nie ‚zulässig‘; Datumsgrenzen. -/
 theorem jggVerfahren32_tabelle :
-    protokollsvermerkZulaessig32 17 17 true = .nein ∧ protokollsvermerkZulaessig32 17 17 false = .ja ∧
-    protokollsvermerkZulaessig32 25 25 true = .ja ∧
-    berichtspflichtUnmuendige32 13 true = true ∧ berichtspflichtUnmuendige32 14 true = false ∧ berichtspflichtUnmuendige32 13 false = false ∧
-    mandatsverfahrenZulaessig32 17 17 = .nein ∧ mandatsverfahrenZulaessig32 25 25 = .ja ∧ mandatsverfahrenZulaessig32 17 30 = .offen ∧
-    mandatsverfahrenZulaessig32 30 17 = .ja := by
+    protokollsvermerkZulaessig32 17 (some 17) ⟨2024, 1, 1⟩ true = some .ausgeschlossen ∧
+    protokollsvermerkZulaessig32 17 (some 17) ⟨2024, 1, 1⟩ false = some .nichtGeregelt ∧
+    protokollsvermerkZulaessig32 25 (some 25) ⟨2024, 1, 1⟩ true = some .nichtGeregelt ∧
+    protokollsvermerkZulaessig32 17 (some 17) ⟨2007, 12, 31⟩ true = none ∧
+    berichtspflichtUnmuendige32 13 ⟨2024, 1, 1⟩ true = some .besteht ∧ berichtspflichtUnmuendige32 14 ⟨2024, 1, 1⟩ true = some .nichtGeregelt ∧
+    berichtspflichtUnmuendige32 13 ⟨2024, 1, 1⟩ false = some .nichtGeregelt ∧ berichtspflichtUnmuendige32 13 ⟨2007, 12, 31⟩ true = none ∧
+    mandatsverfahrenZulaessig32 17 (some 17) ⟨2024, 1, 1⟩ = some .ausgeschlossen ∧
+    mandatsverfahrenZulaessig32 25 (some 25) ⟨2024, 1, 1⟩ = some .nichtGeregelt ∧
+    mandatsverfahrenZulaessig32 17 (some 30) ⟨2024, 1, 1⟩ = some .offen ∧
+    mandatsverfahrenZulaessig32 30 (some 17) ⟨2024, 1, 1⟩ = some .ausgeschlossen ∧
+    mandatsverfahrenZulaessig32 17 (some 17) ⟨2014, 12, 31⟩ = none ∧
+    mandatsverfahrenZulaessig32 17 (some 17) ⟨2015, 1, 1⟩ = some .ausgeschlossen := by
   decide
 
-/-- **Sätze (§ 32a):** Informationszeitpunkte, Personenkreis und Datum. -/
+/-- **Sätze (§ 32a):** Informationszeitpunkte, Personenkreis und Datum; die Prüfpflicht besteht auch bei erteilter Information. -/
 theorem jggInformation32a_tabelle :
-    information32a (some 16) ⟨2024, 1, 1⟩ .gesetzlicherVertreter = some .beiKenntnisVomVerfahren ∧
-    information32a (some 16) ⟨2024, 1, 1⟩ .verteidigung = some .beiKenntnisVomVerfahren ∧
-    information32a (some 16) ⟨2024, 1, 1⟩ .anwesenheit = some .sobaldInBetracht ∧
-    information32a none ⟨2024, 1, 1⟩ .verteidigung = some .beiKenntnisVomVerfahren ∧
-    information32a (some 19) ⟨2024, 1, 1⟩ .verteidigung = none ∧ information32a (some 16) ⟨2020, 5, 31⟩ .verteidigung = none ∧
-    gerichtPruefPflicht32a (some 16) ⟨2024, 1, 1⟩ false = true ∧ gerichtPruefPflicht32a (some 16) ⟨2024, 1, 1⟩ true = false ∧
-    gerichtPruefPflicht32a (some 19) ⟨2024, 1, 1⟩ false = false ∧ gerichtPruefPflicht32a (some 16) ⟨2020, 5, 31⟩ false = false := by
+    information32a (some 16) ⟨2024, 1, 1⟩ .gesetzlicherVertreter = some (.geregelt .beiKenntnisVomVerfahren) ∧
+    information32a (some 16) ⟨2024, 1, 1⟩ .verteidigung = some (.geregelt .beiKenntnisVomVerfahren) ∧
+    information32a (some 16) ⟨2024, 1, 1⟩ .anwesenheit = some (.geregelt .sobaldInBetracht) ∧
+    information32a none ⟨2024, 1, 1⟩ .verteidigung = some (.geregelt .beiKenntnisVomVerfahren) ∧
+    information32a (some 19) ⟨2024, 1, 1⟩ .verteidigung = some .nichtGeregelt ∧ information32a (some 16) ⟨2020, 5, 31⟩ .verteidigung = none ∧
+    gerichtPruefPflicht32a (some 16) ⟨2024, 1, 1⟩ false = some (.geregelt .pruefenUndErgaenzen) ∧
+    gerichtPruefPflicht32a (some 16) ⟨2024, 1, 1⟩ true = some (.geregelt .nurPruefen) ∧
+    gerichtPruefPflicht32a (some 19) ⟨2024, 1, 1⟩ false = some .nichtGeregelt ∧ gerichtPruefPflicht32a (some 16) ⟨2020, 5, 31⟩ false = none := by
   decide
 
-/-- **Sätze (§ 33 Abs 5):** Jede Alternative genügt für sich. -/
-theorem jggVerstaendigung33_tabelle :
-    weitereVerstaendigungZulaessig33 true false false false false = true ∧ weitereVerstaendigungZulaessig33 false true false false false = true ∧
-    weitereVerstaendigungZulaessig33 false false true true false = true := by
+/-- **Sätze (§ 32 Abs 5):** Gutachten. -/
+theorem jggSachverstaendiger32 :
+    sachverstaendigerGenuegt32 17 (some 17) ⟨2023, 8, 31⟩ .andere .ja = none ∧
+    sachverstaendigerGenuegt32 17 (some 17) ⟨2023, 9, 1⟩ .klinischePsychologieKindesUndJugendalter .offen = some (.geregelt .offen) ∧
+    sachverstaendigerGenuegt32 17 (some 19) ⟨2024, 1, 1⟩ .andere .ja = some .bereichOffen ∧
+    sachverstaendigerGenuegt32 25 (some 25) ⟨2024, 1, 1⟩ .andere .ja = some .nichtGeregelt := by
   decide
 
 end AustrianLawLean.JGG.Verfahren

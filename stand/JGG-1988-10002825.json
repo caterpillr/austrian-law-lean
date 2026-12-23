@@ -17,6 +17,9 @@
         "AustrianLawLean/Faelle/Lehrling.lean",
         "AustrianLawLean/JGG/Geltung.lean",
         "AustrianLawLean/JGG/Strafmuendigkeit.lean"
+      ],
+      "historisch": [
+        "NOR12034426"
       ]
     },
     {

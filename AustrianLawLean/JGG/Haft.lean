@@ -46,14 +46,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Spannungen
 
-* § 35 Abs 3 nennt »des des Landesgerichts« (Schreibfehler im RIS-Text).
+* § 35 Abs 3 nennt „des des Landesgerichts“ (Schreibfehler im RIS-Text).
 * Am Tag, an dem die drei Monate oder das Jahr genau ablaufen, antwortet `enthaftungZwingend35` `offen`.
 * § 35 Abs 3a Satz 2 verlängert die Haftfrist um eine Woche; ob das Ende nach § 84 Abs 1 Z 5 StPO verschoben wird, sagt er nicht: `haftfristEnde35` führt beide Enden.
 * §§ 35 Abs 1 Satz 2 und 1b, 35a, 36 gelten nach § 46a Abs 2 auch für Taten vor dem 21. Geburtstag; für ältere Personen mit früherer Tat ist das Ergebnis offen. § 35 Abs 1a, 3 und 3a nennt § 46a Abs 2 nicht.
 
 ## Annahmen
 
-* Alter in vollendeten Jahren. Die Zuständigkeit (Bezirksgericht, Schöffen- oder Geschworenengericht) ist Eingabe.
+* Alter in vollendeten Jahren (`none` bei der Handlung heißt Zweifel, dann jugendlich, § 1 Abs 2). Die Zuständigkeit (Bezirksgericht, Schöffen- oder Geschworenengericht) ist Eingabe.
+* Antworten ab: § 35 Abs 1 Satz 2 und § 36 Abs 3 seit 1. Jänner 1989, § 35 Abs 3 seit 1. Jänner 1994, § 35 Abs 1 Satz 1 seit 1. Jänner 2008, § 35 Abs 1a, 1b, 3a, 4 und § 35a seit 1. Jänner 2016. `none` davor. `nichtGeregelt` heißt, dass die Bestimmung für die Person nichts anordnet (dann gilt die StPO).
 
 ## Nicht modelliert
 
@@ -74,51 +75,68 @@ open AustrianLawLean.JGG.Geltung AustrianLawLean.JGG.Vollzug
 
 /-! ## § 35: Festnahme und Untersuchungshaft -/
 
-/-- § 35 Abs 1 Satz 1: Ist der Jugendliche freizulassen, weil der Haftzweck durch familienrechtliche Verfügungen (allenfalls mit gelinderem Mittel) erreicht werden kann oder ist?
+/-- § 35 Abs 1 Satz 1: Ist der Jugendliche freizulassen, weil der Haftzweck durch familienrechtliche Verfügungen (allenfalls mit gelinderem Mittel) erreicht werden kann oder ist? § 46a Abs 2 nennt Satz 1 nicht. `none`: vor dem 1. Jänner 2008.
     @key p35/abs1/satz1 -/
-def freizulassen35 (alterBeiHandlung : Option Nat) (zweckFamilienrechtlichErreichbar : Wertung) : Wertung :=
-  if jugendlicherBeschuldigter alterBeiHandlung then zweckFamilienrechtlichErreichbar else .nein
+def freizulassen35 (alterBeiHandlung : Option Nat) (tag : Datum) (zweckFamilienrechtlichErreichbar : Wertung) : Option (Jgg Wertung) :=
+  if !gilt .bgbl93_2007 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung) zweckFamilienrechtlichErreichbar)
 
-/-- § 35 Abs 1 Satz 2 (mit § 46a Abs 2): Untersuchungshaft nur, wenn die Nachteile für Entwicklung und Fortkommen nicht außer Verhältnis zur Tat und zur zu erwartenden Strafe stehen. `ausgeschlossen` bei Missverhältnis, sonst hat diese Voraussetzung keine weitere Folge.
+/-- § 35 Abs 1 Satz 2 (mit § 46a Abs 2): Untersuchungshaft nur, wenn die Nachteile für Entwicklung und Fortkommen nicht außer Verhältnis zur Tat und zur zu erwartenden Strafe stehen. `ausgeschlossen` bei Missverhältnis; sonst sagt diese Voraussetzung nichts (`nichtGeregelt`). `none`: vor dem 1. Jänner 1989.
     @key p35/abs1/satz2 -/
-def uHaftNachVerhaeltnis35 (alterBeiTat alterBeiHandlung : Nat) (nachteileAusserVerhaeltnis : Wertung) : Wertung :=
-  match verfahrensbestimmungFuerJunge alterBeiTat alterBeiHandlung with
-  | .nein => .ja
-  | .offen => Wertung.oder (Wertung.nicht nachteileAusserVerhaeltnis) .offen
-  | .ja => Wertung.nicht nachteileAusserVerhaeltnis
+def uHaftNachVerhaeltnis35 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) (nachteileAusserVerhaeltnis : Wertung) : Option Ausgang :=
+  if !gilt .stammfassung tag then none
+  else some (match jugendOderJunge .p35abs1satz2 alterBeiTat alterBeiHandlung tag, nachteileAusserVerhaeltnis with
+    | .nein, _ => .nichtGeregelt
+    | _, .nein => .nichtGeregelt
+    | .ja, .ja => .ausgeschlossen
+    | _, _ => .offen)
 
 /-- § 35 Abs 1a mit RS0134882: Über einen Jugendlichen keine Untersuchungshaft (und keine Fortsetzung), wenn für das Hauptverfahren das Bezirksgericht zuständig wäre. `none`: vor dem 1. Jänner 2016.
     @key p35/abs1a -/
-def uHaftUnzulaessigBg35 (alterBeiHandlung : Option Nat) (tag : Datum) (bezirksgerichtZustaendig : Bool) : Option Bool :=
+def uHaftUnzulaessigBg35 (alterBeiHandlung : Option Nat) (tag : Datum) (bezirksgerichtZustaendig : Bool) : Option Ausgang :=
   if !gilt .bgbl154_2015 tag then none
-  else some (jugendlicherBeschuldigter alterBeiHandlung && bezirksgerichtZustaendig)
+  else some (match jugendBeiHandlung tag alterBeiHandlung, bezirksgerichtZustaendig with
+    | _, false => .nichtGeregelt
+    | .ja, true => .ausgeschlossen
+    | .nein, true => .nichtGeregelt
+    | .offen, true => .offen)
 
-/-- § 35 Abs 1b: Ist § 170 Abs 2 StPO (Pflicht zur Festnahme) anzuwenden? Nicht bei Verdacht einer Jugendstraftat (mit § 46a Abs 2 auch Tat vor 21).
+/-- § 35 Abs 1b: Ist § 170 Abs 2 StPO (Pflicht zur Festnahme) ausgeschlossen? Bei Verdacht einer Jugendstraftat stets (Wortlaut ‚Ist der Beschuldigte einer Jugendstraftat verdächtig‘), auch wenn die Person inzwischen älter ist; bei Taten vor dem 21. Geburtstag nach § 46a Abs 2. `none`: vor dem 1. Jänner 2016.
     @key p35/abs1b -/
-def p170Abs2Anwendbar35 (alterBeiTat alterBeiHandlung : Nat) : Wertung :=
-  Wertung.nicht (verfahrensbestimmungFuerJunge alterBeiTat alterBeiHandlung)
+def p170Abs2Anwendbar35 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) : Option Ausgang :=
+  if !gilt .bgbl154_2015 tag then none
+  else some (if istJugendlichAm tag alterBeiTat then .ausgeschlossen
+    else match jugendOderJunge .p35abs1b alterBeiTat alterBeiHandlung tag with
+      | .ja => .ausgeschlossen
+      | .offen => .offen
+      | .nein => .nichtGeregelt)
 
 /- @nicht-modelliert p35/abs2: Ermittlung durch die Jugendgerichtshilfe und deren Beiziehung nach Möglichkeit; keine prüfbare Voraussetzung. -/
 
-/-- § 35 Abs 3 Satz 1: Ist ein jugendlicher Beschuldigter zu enthaften, weil die Untersuchungshaft ohne Beginn der Hauptverhandlung schon drei Monate, bei einem Verbrechen vor Schöffen oder Geschworenen ein Jahr dauert? Keine Verschiebung des Ablaufs (RS0087040); ab Beginn der Hauptverhandlung keine zeitliche Grenze (RS0107397).
+/-- § 35 Abs 3 Satz 1: Ist ein jugendlicher Beschuldigter zu enthaften, weil die Untersuchungshaft ohne Beginn der Hauptverhandlung schon drei Monate, bei einem Verbrechen vor Schöffen oder Geschworenen ein Jahr dauert? Keine Verschiebung des Ablaufs (RS0087040); ab Beginn der Hauptverhandlung keine zeitliche Grenze (RS0107397). `none`: vor dem 1. Jänner 1994.
     @key p35/abs3/satz1 -/
-def enthaftungZwingend35 (alterBeiHandlung : Option Nat) (hauptverhandlungBegonnen verbrechenVorSchoeffenOderGeschworenen : Bool) (haftbeginn heute : Datum) : Wertung :=
-  if !jugendlicherBeschuldigter alterBeiHandlung || hauptverhandlungBegonnen then .nein
-  else nachJahrestag (haftbeginn.plusMonate (if verbrechenVorSchoeffenOderGeschworenen then 12 else 3)) heute
+def enthaftungZwingend35 (alterBeiHandlung : Option Nat) (hauptverhandlungBegonnen verbrechenVorSchoeffenOderGeschworenen : Bool) (haftbeginn heute : Datum) : Option (Jgg Wertung) :=
+  if !gilt .bgbl526_1993 heute then none
+  else some (Jgg.aus (jugendBeiHandlung heute alterBeiHandlung) (if hauptverhandlungBegonnen then .nein
+    else nachJahrestag (haftbeginn.plusMonate (if verbrechenVorSchoeffenOderGeschworenen then 12 else 3)) heute))
 
-/-- § 35 Abs 3 Satz 2: Über sechs Monate hinaus (Verbrechen vor Schöffen oder Geschworenen) nur, wenn wegen besonderer Schwierigkeiten oder besonderen Umfangs unvermeidbar.
+/-- § 35 Abs 3 Satz 2: Über sechs Monate hinaus (Verbrechen vor Schöffen oder Geschworenen) nur, wenn wegen besonderer Schwierigkeiten oder besonderen Umfangs unvermeidbar. `none`: vor dem 1. Jänner 1994.
     @key p35/abs3/satz2 -/
-def aufrechtUeberSechsMonate35 (schwierigkeitOderUmfang unvermeidbar : Wertung) : Wertung :=
-  Wertung.und schwierigkeitOderUmfang unvermeidbar
+def aufrechtUeberSechsMonate35 (alterBeiHandlung : Option Nat) (tag : Datum) (schwierigkeitOderUmfang unvermeidbar : Wertung) : Option (Jgg Wertung) :=
+  if !gilt .bgbl526_1993 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung) (Wertung.und schwierigkeitOderUmfang unvermeidbar))
 
-/-- **Satz (§ 35 Abs 3):** Grenzen beider Fristen. -/
+/-- **Satz (§ 35 Abs 3):** Grenzen beider Fristen und Stichtag 1994. -/
 theorem jggEnthaftung35_grenzen :
-    enthaftungZwingend35 (some 17) false false ⟨2026, 1, 15⟩ ⟨2026, 4, 14⟩ = .nein ∧
-    enthaftungZwingend35 (some 17) false false ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = .offen ∧
-    enthaftungZwingend35 (some 17) false false ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = .ja ∧
-    enthaftungZwingend35 (some 17) false true ⟨2026, 1, 15⟩ ⟨2027, 1, 14⟩ = .nein ∧
-    enthaftungZwingend35 (some 17) false true ⟨2026, 1, 15⟩ ⟨2027, 1, 16⟩ = .ja ∧
-    enthaftungZwingend35 (some 17) true false ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ = .nein := by
+    enthaftungZwingend35 (some 17) false false ⟨2026, 1, 15⟩ ⟨2026, 4, 14⟩ = some (.geregelt .nein) ∧
+    enthaftungZwingend35 (some 17) false false ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = some (.geregelt .offen) ∧
+    enthaftungZwingend35 (some 17) false false ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = some (.geregelt .ja) ∧
+    enthaftungZwingend35 (some 17) false true ⟨2026, 1, 15⟩ ⟨2027, 1, 14⟩ = some (.geregelt .nein) ∧
+    enthaftungZwingend35 (some 17) false true ⟨2026, 1, 15⟩ ⟨2027, 1, 16⟩ = some (.geregelt .ja) ∧
+    enthaftungZwingend35 (some 17) true false ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ = some (.geregelt .nein) ∧
+    enthaftungZwingend35 (some 19) false false ⟨2026, 1, 15⟩ ⟨2026, 8, 1⟩ = some .nichtGeregelt ∧
+    enthaftungZwingend35 (some 17) false false ⟨1993, 1, 15⟩ ⟨1993, 12, 31⟩ = none ∧
+    enthaftungZwingend35 (some 17) false false ⟨1993, 1, 15⟩ ⟨1994, 1, 1⟩ = some (.geregelt .ja) := by
   decide
 
 /-- Stand des Verfahrens für die Haftfrist des § 35 Abs 3a. -/
@@ -139,21 +157,22 @@ inductive Wirkung35 where
   | unbegrenzt
   deriving DecidableEq, Repr
 
-/-- § 35 Abs 3a: Haftfrist bei jugendlichen Angeklagten; §§ 174 Abs 4 und 175 Abs 5 StPO gelten nicht. `none`: vor dem 1. Jänner 2016 oder nicht jugendlich (dann § 175 StPO).
+/-- § 35 Abs 3a: Haftfrist bei jugendlichen Angeklagten; §§ 174 Abs 4 und 175 Abs 5 StPO gelten nicht. Ab 18 `nichtGeregelt` (dann § 175 StPO). `none`: vor dem 1. Jänner 2016.
     @key p35/abs3a/satz1, p35/abs3a/satz2, p35/abs3a/satz3, p35/abs3a/satz6 -/
-def haftfrist35 (alterBeiHandlung : Option Nat) (tag : Datum) : Phase35 → Option Wirkung35
-  | p =>
-    if !gilt .bgbl154_2015 tag || !jugendlicherBeschuldigter alterBeiHandlung then none
-    else some (match p with
-      | .vorAnklage n => .frist (haftfrist n) 0
-      | .anklageEingebracht n => .frist (haftfrist n) 7
-      | .rechtswirksam w => .frist (.monate (if w then 2 else 1)) 0
-      | .urteilZugestellt => .unbegrenzt)
+def haftfrist35 (alterBeiHandlung : Option Nat) (tag : Datum) (p : Phase35) : Option (Jgg Wirkung35) :=
+  if !gilt .bgbl154_2015 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung) (match p with
+    | .vorAnklage n => .frist (haftfrist n) 0
+    | .anklageEingebracht n => .frist (haftfrist n) 7
+    | .rechtswirksam w => .frist (.monate (if w then 2 else 1)) 0
+    | .urteilZugestellt => .unbegrenzt))
 
-/-- § 35 Abs 3a Satz 4 und 5: Ist eine Haftverhandlung durchzuführen? Frist liefe vor Beginn der Hauptverhandlung ab und keine Enthaftung möglich, oder Enthaftungsantrag, über den nicht ohne Verzug in einer Hauptverhandlung entschieden werden kann.
+/-- § 35 Abs 3a Satz 4 und 5: Ist eine Haftverhandlung durchzuführen? Frist liefe vor Beginn der Hauptverhandlung ab und keine Enthaftung möglich, oder Enthaftungsantrag, über den nicht ohne Verzug in einer Hauptverhandlung entschieden werden kann. `none`: vor dem 1. Jänner 2016.
     @key p35/abs3a/satz4, p35/abs3a/satz5 -/
-def haftverhandlung35 (fristLaeuftVorHauptverhandlungAb enthaftungUnmoeglich enthaftungBeantragt entscheidungOhneVerzugMoeglich : Bool) : Bool :=
-  (fristLaeuftVorHauptverhandlungAb && enthaftungUnmoeglich) || (enthaftungBeantragt && !entscheidungOhneVerzugMoeglich)
+def haftverhandlung35 (alterBeiHandlung : Option Nat) (tag : Datum) (fristLaeuftVorHauptverhandlungAb enthaftungUnmoeglich enthaftungBeantragt entscheidungOhneVerzugMoeglich : Bool) : Option (Jgg Bool) :=
+  if !gilt .bgbl154_2015 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung)
+    ((fristLaeuftVorHauptverhandlungAb && enthaftungUnmoeglich) || (enthaftungBeantragt && !entscheidungOhneVerzugMoeglich)))
 
 /-- § 35 Abs 3a Satz 2: Ende der Haftfrist ab `beginn`, ohne und mit Verschiebung nach § 84 Abs 1 Z 5 StPO; Tage zählen ab dem Beginn, Monate als Tag gleicher Zahl.
     @key p35/abs3a/satz2 -/
@@ -165,20 +184,20 @@ def haftfristEnde35 (k : Fristkalender) (beginn : Datum) (dauer : Dauer) (zusatz
 
 /-- **Beispiel (§ 35 Abs 3a):** Haftbeschluss mit Anklage am 2. März 2026 nach einer weiteren Fortsetzung: zwei Monate und eine Woche, bis 9. Mai 2026 (Samstag, also auch bis Montag, den 11. Mai, offen); nach § 175 Abs 5 StPO wäre sie bei Erwachsenen unbegrenzt. -/
 theorem jggHaftfrist35_beispiel :
-    haftfrist35 (some 17) ⟨2026, 3, 2⟩ (.anklageEingebracht 2) = some (.frist (.monate 2) 7) ∧
+    haftfrist35 (some 17) ⟨2026, 3, 2⟩ (.anklageEingebracht 2) = some (.geregelt (.frist (.monate 2) 7)) ∧
     StPO.Haft.wirksamkeit true 2 = .unbegrenztNachAnklage ∧
     (haftfristEnde35 kalender2026 ⟨2026, 3, 2⟩ (.monate 2) 7).rechtzeitig (⟨2026, 5, 9⟩ : Datum).toTag = .ja ∧
     (haftfristEnde35 kalender2026 ⟨2026, 3, 2⟩ (.monate 2) 7).rechtzeitig (⟨2026, 5, 10⟩ : Datum).toTag = .offen ∧
     (haftfristEnde35 kalender2026 ⟨2026, 3, 2⟩ (.monate 2) 7).rechtzeitig (⟨2026, 5, 12⟩ : Datum).toTag = .nein := by
   decide
 
-/-- § 35 Abs 4: Sind nach der Festnahme Erziehungsberechtigte oder Angehörige, Jugendgerichtshilfe, Bewährungshelfer und Träger zu verständigen? Nur bei Jugendlichen, die nicht sogleich freikommen; nicht, wenn sie aus triftigem Grund widersprechen oder (seit 18. April 2024) die Verständigung dem Kindeswohl widerspricht. `none`: vor dem 1. Jänner 2008.
+/-- § 35 Abs 4: Sind nach der Festnahme Erziehungsberechtigte oder Angehörige, Jugendgerichtshilfe, Bewährungshelfer und Träger zu verständigen? Nur bei Jugendlichen, die nicht sogleich freikommen; nicht, wenn sie aus triftigem Grund widersprechen oder (seit 18. April 2024) die Verständigung dem Kindeswohl widerspricht. `none`: vor dem 1. Jänner 2016 (die frühere Fassung nennt die Jugendgerichtshilfe nicht).
     @key p35/abs4 -/
-def festnahmeVerstaendigen35 (alterBeiHandlung : Option Nat) (tag : Datum) (nichtSogleichFrei : Bool) (widersprichtTriftig widersprichtKindeswohl : Wertung) : Option Wertung :=
-  if !gilt .bgbl93_2007 tag then none
-  else some (if !jugendlicherBeschuldigter alterBeiHandlung || !nichtSogleichFrei then .nein
+def festnahmeVerstaendigen35 (alterBeiHandlung : Option Nat) (tag : Datum) (nichtSogleichFrei : Bool) (widersprichtTriftig widersprichtKindeswohl : Wertung) : Option (Jgg Wertung) :=
+  if !gilt .bgbl154_2015 tag then none
+  else some (Jgg.aus (jugendBeiHandlung tag alterBeiHandlung) (if !nichtSogleichFrei then .nein
     else if gilt .bgbl34_2024 tag then Wertung.und (Wertung.nicht widersprichtTriftig) (Wertung.nicht widersprichtKindeswohl)
-    else Wertung.nicht widersprichtTriftig)
+    else Wertung.nicht widersprichtTriftig))
 
 /-! ## § 35a: Untersuchungshaftkonferenz -/
 
@@ -190,29 +209,32 @@ inductive Konferenz35a where
   | aeusserungDerJugendgerichtshilfe
   deriving DecidableEq, Repr
 
-/-- § 35a Abs 1 und 3: Das Gericht kann den Auftrag erteilen (nur mit Zustimmung), andernfalls ist die Äußerung einzuholen. `none`: vor dem 1. Jänner 2016 oder keine Untersuchungshaft in einer Jugendstrafsache.
+/-- § 35a Abs 1 und 3: Das Gericht kann den Auftrag erteilen (nur mit Zustimmung), andernfalls ist die Äußerung einzuholen. Jugendliche und nach § 46a Abs 2 Personen mit Tat vor dem 21. Geburtstag; ohne verhängte Untersuchungshaft `nichtGeregelt`. `none`: vor dem 1. Jänner 2016.
     @key p35a/abs1/satz1, p35a/abs1/satz2, p35a/abs3 -/
-def konferenz35a (tag : Datum) (uHaftInJugendsache gerichtBeauftragt zustimmung : Bool) : Option Konferenz35a :=
-  if !gilt .bgbl154_2015 tag || !uHaftInJugendsache then none
-  else some (if gerichtBeauftragt && zustimmung then .auftrag else .aeusserungDerJugendgerichtshilfe)
+def konferenz35a (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) (uHaftVerhaengt gerichtBeauftragt zustimmung : Bool) : Option (Jgg Konferenz35a) :=
+  if !gilt .bgbl154_2015 tag then none
+  else some (Jgg.aus (if uHaftVerhaengt then jugendOderJunge .p35a alterBeiTat alterBeiHandlung tag else .nein)
+    (if gerichtBeauftragt && zustimmung then .auftrag else .aeusserungDerJugendgerichtshilfe))
 
 /- @nicht-modelliert p35a/abs2/satz1: Aufgabe des Leiters der Geschäftsstelle; keine Entscheidungsregel. -/
 /- @nicht-modelliert p35a/abs2/satz2: Gelegenheit zur Mitwirkung des Trägers. -/
 
 /-! ## § 36: Vollzug der Untersuchungshaft -/
 
-/-- § 36 Abs 2: Eine Änderung des Haftortes nach § 183 Abs 3 StPO nur, soweit die Zuständigkeit einer Sonderanstalt für Jugendliche angeordnet wird.
-    @key p36/abs2 -/
-def haftortAenderungZulaessig36 (ordnetSonderanstaltFuerJugendlicheAn : Bool) : Bool := ordnetSonderanstaltFuerJugendlicheAn
+/- @nicht-modelliert p36/abs2: Eine Änderung des Haftortes (§ 183 Abs 3 StPO) ist nur insofern zulässig, als die Zuständigkeit einer Sonderanstalt für Jugendliche angeordnet wird; eine Regel dazu gäbe nur diese Anordnung zurück. -/
 
-/-- § 36 Abs 3 Satz 1: Von Erwachsenen abzusondern, außer der Zustand gebietet eine Ausnahme; von Gefangenen mit schädlichem Einfluss jedenfalls.
+/-- § 36 Abs 3 Satz 1: Von Erwachsenen abzusondern, außer der Zustand gebietet eine Ausnahme; von Gefangenen mit schädlichem Einfluss jedenfalls. `none`: vor dem 1. Jänner 1989.
     @key p36/abs3/satz1 -/
-def zuTrennen36 (ausnahmeWegenZustand : Wertung) (schaedlicherEinfluss : Bool) : Wertung :=
-  if schaedlicherEinfluss then .ja else Wertung.nicht ausnahmeWegenZustand
+def zuTrennen36 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) (ausnahmeWegenZustand : Wertung) (schaedlicherEinfluss : Bool) : Option (Jgg Wertung) :=
+  if !gilt .stammfassung tag then none
+  else some (Jgg.aus (jugendOderJunge .p36 alterBeiTat alterBeiHandlung tag)
+    (if schaedlicherEinfluss then .ja else Wertung.nicht ausnahmeWegenZustand))
 
-/-- § 36 Abs 3 Satz 2: Von Einzelhaft ist abzusehen, wenn Nachteil zu besorgen und gemeinsame Verwahrung gefahrlos ist.
+/-- § 36 Abs 3 Satz 2: Von Einzelhaft ist abzusehen, wenn Nachteil zu besorgen und gemeinsame Verwahrung gefahrlos ist. `none`: vor dem 1. Jänner 1989.
     @key p36/abs3/satz2 -/
-def einzelhaftAbsehen36 (nachteilZuBesorgen gefahrlosGemeinsam : Wertung) : Wertung := Wertung.und nachteilZuBesorgen gefahrlosGemeinsam
+def einzelhaftAbsehen36 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) (nachteilZuBesorgen gefahrlosGemeinsam : Wertung) : Option (Jgg Wertung) :=
+  if !gilt .stammfassung tag then none
+  else some (Jgg.aus (jugendOderJunge .p36 alterBeiTat alterBeiHandlung tag) (Wertung.und nachteilZuBesorgen gefahrlosGemeinsam))
 
 /- @nicht-modelliert p36/abs1/satz1: Vollzug womöglich in besonderer Abteilung; keine Bedingung, die das Modell prüfen könnte. -/
 /- @nicht-modelliert p36/abs1/satz2: Verweis auf die allgemeinen Vorschriften zur Festnahme. -/
@@ -220,54 +242,79 @@ def einzelhaftAbsehen36 (nachteilZuBesorgen gefahrlosGemeinsam : Wertung) : Wert
 
 /-- **Beispiele (§§ 35, 36):** -/
 theorem jggHaft_beispiele :
-    uHaftUnzulaessigBg35 (some 17) ⟨2026, 1, 1⟩ true = some true ∧ uHaftUnzulaessigBg35 (some 18) ⟨2026, 1, 1⟩ true = some false ∧
-    uHaftNachVerhaeltnis35 20 20 .ja = .nein ∧ p170Abs2Anwendbar35 20 20 = .nein ∧ p170Abs2Anwendbar35 25 25 = .ja ∧
-    festnahmeVerstaendigen35 (some 16) ⟨2026, 1, 1⟩ true .nein .ja = some .nein ∧
-    festnahmeVerstaendigen35 (some 16) ⟨2024, 4, 17⟩ true .nein .ja = some .ja ∧
-    zuTrennen36 .ja false = .nein ∧ zuTrennen36 .ja true = .ja := by
+    uHaftUnzulaessigBg35 (some 17) ⟨2026, 1, 1⟩ true = some .ausgeschlossen ∧
+    uHaftUnzulaessigBg35 (some 18) ⟨2026, 1, 1⟩ true = some .nichtGeregelt ∧
+    uHaftNachVerhaeltnis35 20 (some 20) ⟨2026, 1, 1⟩ .ja = some .ausgeschlossen ∧
+    p170Abs2Anwendbar35 20 (some 20) ⟨2026, 1, 1⟩ = some .ausgeschlossen ∧
+    p170Abs2Anwendbar35 25 (some 25) ⟨2026, 1, 1⟩ = some .nichtGeregelt ∧
+    festnahmeVerstaendigen35 (some 16) ⟨2026, 1, 1⟩ true .nein .ja = some (.geregelt .nein) ∧
+    festnahmeVerstaendigen35 (some 16) ⟨2024, 4, 17⟩ true .nein .ja = some (.geregelt .ja) ∧
+    zuTrennen36 17 (some 17) ⟨2026, 1, 1⟩ .ja false = some (.geregelt .nein) ∧
+    zuTrennen36 17 (some 17) ⟨2026, 1, 1⟩ .ja true = some (.geregelt .ja) := by
   decide
 
 /-! ## Weitere Randfälle -/
 
-/-- **Sätze (§§ 35 Abs 1, 1a, 1b):** -/
+/-- **Sätze (§§ 35 Abs 1, 1a, 1b):** Erwachsene nie ja oder nein; Datumsgrenzen. -/
 theorem jggHaft_tabelle :
-    freizulassen35 (some 16) .ja = .ja ∧ freizulassen35 (some 19) .ja = .nein ∧
-    uHaftNachVerhaeltnis35 25 25 .ja = .ja ∧ uHaftNachVerhaeltnis35 17 30 .ja = .offen ∧ uHaftNachVerhaeltnis35 17 30 .nein = .ja ∧
-    uHaftNachVerhaeltnis35 30 17 .ja = .ja ∧
-    uHaftUnzulaessigBg35 (some 16) ⟨2015, 12, 31⟩ true = none ∧ uHaftUnzulaessigBg35 (some 16) ⟨2024, 1, 1⟩ false = some false ∧
-    p170Abs2Anwendbar35 30 17 = .ja ∧
-    aufrechtUeberSechsMonate35 .ja .ja = .ja ∧ aufrechtUeberSechsMonate35 .nein .ja = .nein ∧ aufrechtUeberSechsMonate35 .ja .nein = .nein := by
+    freizulassen35 (some 16) ⟨2024, 1, 1⟩ .ja = some (.geregelt .ja) ∧ freizulassen35 (some 19) ⟨2024, 1, 1⟩ .ja = some .nichtGeregelt ∧
+    freizulassen35 (some 16) ⟨2007, 12, 31⟩ .ja = none ∧
+    uHaftNachVerhaeltnis35 25 (some 25) ⟨2024, 1, 1⟩ .ja = some .nichtGeregelt ∧
+    uHaftNachVerhaeltnis35 17 (some 30) ⟨2024, 1, 1⟩ .ja = some .offen ∧
+    uHaftNachVerhaeltnis35 17 (some 30) ⟨2024, 1, 1⟩ .nein = some .nichtGeregelt ∧
+    uHaftNachVerhaeltnis35 30 (some 17) ⟨2024, 1, 1⟩ .ja = some .ausgeschlossen ∧
+    uHaftNachVerhaeltnis35 17 (some 17) ⟨1988, 12, 31⟩ .ja = none ∧
+    uHaftUnzulaessigBg35 (some 16) ⟨2015, 12, 31⟩ true = none ∧
+    uHaftUnzulaessigBg35 (some 16) ⟨2024, 1, 1⟩ false = some .nichtGeregelt ∧
+    p170Abs2Anwendbar35 17 (some 30) ⟨2024, 1, 1⟩ = some .ausgeschlossen ∧
+    p170Abs2Anwendbar35 19 (some 30) ⟨2024, 1, 1⟩ = some .offen ∧
+    p170Abs2Anwendbar35 17 (some 17) ⟨2015, 12, 31⟩ = none ∧
+    aufrechtUeberSechsMonate35 (some 17) ⟨2024, 1, 1⟩ .ja .ja = some (.geregelt .ja) ∧
+    aufrechtUeberSechsMonate35 (some 17) ⟨2024, 1, 1⟩ .nein .ja = some (.geregelt .nein) ∧
+    aufrechtUeberSechsMonate35 (some 30) ⟨2024, 1, 1⟩ .ja .ja = some .nichtGeregelt := by
   decide
 
 /-- **Sätze (§ 35 Abs 3a):** Alle Phasen, Datum und Personenkreis. -/
 theorem jggHaftfrist35_tabelle :
-    haftfrist35 (some 17) ⟨2016, 1, 1⟩ (.vorAnklage 0) = some (.frist (.tage 14) 0) ∧
-    haftfrist35 (some 17) ⟨2016, 1, 1⟩ (.anklageEingebracht 1) = some (.frist (.monate 1) 7) ∧
-    haftfrist35 (some 17) ⟨2016, 1, 1⟩ (.rechtswirksam false) = some (.frist (.monate 1) 0) ∧
-    haftfrist35 (some 17) ⟨2016, 1, 1⟩ (.rechtswirksam true) = some (.frist (.monate 2) 0) ∧
-    haftfrist35 (some 17) ⟨2016, 1, 1⟩ .urteilZugestellt = some .unbegrenzt ∧
-    haftfrist35 (some 17) ⟨2015, 12, 31⟩ (.vorAnklage 0) = none ∧ haftfrist35 (some 19) ⟨2024, 1, 1⟩ (.vorAnklage 0) = none ∧
+    haftfrist35 (some 17) ⟨2016, 1, 1⟩ (.vorAnklage 0) = some (.geregelt (.frist (.tage 14) 0)) ∧
+    haftfrist35 (some 17) ⟨2016, 1, 1⟩ (.anklageEingebracht 1) = some (.geregelt (.frist (.monate 1) 7)) ∧
+    haftfrist35 (some 17) ⟨2016, 1, 1⟩ (.rechtswirksam false) = some (.geregelt (.frist (.monate 1) 0)) ∧
+    haftfrist35 (some 17) ⟨2016, 1, 1⟩ (.rechtswirksam true) = some (.geregelt (.frist (.monate 2) 0)) ∧
+    haftfrist35 (some 17) ⟨2016, 1, 1⟩ .urteilZugestellt = some (.geregelt .unbegrenzt) ∧
+    haftfrist35 (some 17) ⟨2015, 12, 31⟩ (.vorAnklage 0) = none ∧
+    haftfrist35 (some 19) ⟨2024, 1, 1⟩ (.vorAnklage 0) = some .nichtGeregelt ∧
     (haftfristEnde35 kalender2026 ⟨2026, 3, 2⟩ (.tage 14) 0).rechtzeitig (⟨2026, 3, 16⟩ : Datum).toTag = .ja ∧
     (haftfristEnde35 kalender2026 ⟨2026, 3, 2⟩ (.tage 14) 0).rechtzeitig (⟨2026, 3, 17⟩ : Datum).toTag = .nein := by
   decide
 
-/-- **Sätze (§ 35 Abs 3a Satz 4 und 5, Abs 4, §§ 35a, 36):** -/
-theorem jggHaftverhandlung_tabelle (a b : Bool) :
-    haftverhandlung35 true true a true = true ∧ haftverhandlung35 true false false b = false ∧
-    haftverhandlung35 false true false a = false ∧ haftverhandlung35 false false true false = true ∧
-    haftverhandlung35 false false true true = false := by
-  cases a <;> cases b <;> decide
+/-- **Sätze (§ 35 Abs 3a Satz 4 und 5):** -/
+theorem jggHaftverhandlung_tabelle :
+    haftverhandlung35 (some 17) ⟨2024, 1, 1⟩ true true false true = some (.geregelt true) ∧
+    haftverhandlung35 (some 17) ⟨2024, 1, 1⟩ true false false false = some (.geregelt false) ∧
+    haftverhandlung35 (some 17) ⟨2024, 1, 1⟩ false true false true = some (.geregelt false) ∧
+    haftverhandlung35 (some 17) ⟨2024, 1, 1⟩ false false true false = some (.geregelt true) ∧
+    haftverhandlung35 (some 17) ⟨2024, 1, 1⟩ false false true true = some (.geregelt false) ∧
+    haftverhandlung35 (some 25) ⟨2024, 1, 1⟩ true true true false = some .nichtGeregelt ∧
+    haftverhandlung35 (some 17) ⟨2015, 12, 31⟩ true true true false = none := by
+  decide
 
+/-- **Sätze (§ 35 Abs 4, §§ 35a, 36):** -/
 theorem jggHaftUeberige_tabelle :
-    festnahmeVerstaendigen35 (some 16) ⟨2024, 1, 1⟩ false .nein .nein = some .nein ∧
-    festnahmeVerstaendigen35 (some 19) ⟨2024, 1, 1⟩ true .nein .nein = some .nein ∧
-    festnahmeVerstaendigen35 (some 16) ⟨2024, 5, 1⟩ true .ja .nein = some .nein ∧
-    festnahmeVerstaendigen35 (some 16) ⟨2024, 5, 1⟩ true .nein .nein = some .ja ∧
-    konferenz35a ⟨2015, 12, 31⟩ true true true = none ∧ konferenz35a ⟨2016, 1, 1⟩ false true true = none ∧
-    konferenz35a ⟨2024, 1, 1⟩ true true true = some .auftrag ∧ konferenz35a ⟨2024, 1, 1⟩ true false true = some .aeusserungDerJugendgerichtshilfe ∧
-    konferenz35a ⟨2024, 1, 1⟩ true true false = some .aeusserungDerJugendgerichtshilfe ∧
-    haftortAenderungZulaessig36 true = true ∧ haftortAenderungZulaessig36 false = false ∧
-    einzelhaftAbsehen36 .ja .ja = .ja ∧ einzelhaftAbsehen36 .ja .nein = .nein ∧ einzelhaftAbsehen36 .nein .ja = .nein := by
+    festnahmeVerstaendigen35 (some 16) ⟨2024, 1, 1⟩ false .nein .nein = some (.geregelt .nein) ∧
+    festnahmeVerstaendigen35 (some 19) ⟨2024, 1, 1⟩ true .nein .nein = some .nichtGeregelt ∧
+    festnahmeVerstaendigen35 (some 16) ⟨2024, 5, 1⟩ true .ja .nein = some (.geregelt .nein) ∧
+    festnahmeVerstaendigen35 (some 16) ⟨2024, 5, 1⟩ true .nein .nein = some (.geregelt .ja) ∧
+    festnahmeVerstaendigen35 (some 16) ⟨2015, 12, 31⟩ true .nein .nein = none ∧
+    konferenz35a 17 (some 17) ⟨2015, 12, 31⟩ true true true = none ∧
+    konferenz35a 17 (some 17) ⟨2016, 1, 1⟩ false true true = some .nichtGeregelt ∧
+    konferenz35a 17 (some 17) ⟨2024, 1, 1⟩ true true true = some (.geregelt .auftrag) ∧
+    konferenz35a 20 (some 20) ⟨2024, 1, 1⟩ true false true = some (.geregelt .aeusserungDerJugendgerichtshilfe) ∧
+    konferenz35a 30 (some 30) ⟨2024, 1, 1⟩ true true true = some .nichtGeregelt ∧
+    einzelhaftAbsehen36 17 (some 17) ⟨2024, 1, 1⟩ .ja .ja = some (.geregelt .ja) ∧
+    einzelhaftAbsehen36 17 (some 17) ⟨2024, 1, 1⟩ .ja .nein = some (.geregelt .nein) ∧
+    einzelhaftAbsehen36 20 (some 20) ⟨2001, 6, 30⟩ .ja .ja = some .nichtGeregelt ∧
+    einzelhaftAbsehen36 20 (some 20) ⟨2001, 7, 1⟩ .ja .ja = some (.geregelt .ja) ∧
+    einzelhaftAbsehen36 17 (some 17) ⟨1988, 12, 31⟩ .ja .ja = none := by
   decide
 
 end AustrianLawLean.JGG.Haft

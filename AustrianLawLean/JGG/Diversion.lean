@@ -36,7 +36,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 * **OGH RS0086923**: Die materiellrechtlichen §§ 4 bis 13 JGG knüpfen an die Jugendstraftat an, nicht an das Alter bei der Verfahrenshandlung.
-* **OGH RS0086961**: Die Nichtanwendung der §§ 8 und 12 JGG ist eine nur mit Berufung bekämpfbare Ermessensentscheidung (nicht modelliert).
+* **OGH RS0086961**: Die Nichtanwendung der §§ 8 und 12 JGG ist eine nur mit Berufung bekämpfbare Ermessensentscheidung (Rechtssatz zur Rechtslage vor 2000; nicht modelliert).
 * **OGH RS0086964**: Zur Anfechtung eines unterbliebenen Tatausgleichs nach alter Rechtslage (nicht modelliert).
 
 ## Spannungen
@@ -46,12 +46,13 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Annahmen
 
 * `alterBeiTat` in vollendeten Jahren (`JGG.Geltung.alterJGG`). Maßgebend für die Fassung ist der Tag der Entscheidung (`entscheidung`).
+* Persönlicher Bereich: Jugendstraftat oder, soweit § 19 Abs 2 die Bestimmung nennt, Tat vor dem 21. Geburtstag (`JGG.Strafdrohung.bereich19`). `nichtGeregelt` heißt, dass das JGG dafür nichts anordnet; es gilt dann die StPO (`StPO.Diversion`).
 * Die richterlichen Wertungen (Einstellung nach §§ 190 bis 192 StPO in Betracht, weitere Maßnahmen oder Bestrafung geboten, schwere Schuld, psychische Belastung) sind Eingaben.
 
 ## Nicht modelliert
 
 * Vorschlag und Durchführung der Diversionsform (§§ 198 bis 209 StPO, siehe `StPO.Diversion`).
-* Die Fassungen vor dem 1. Jänner 2008 (§ 6, § 7 Abs 1 und 2) beziehungsweise 1. Jänner 2016 (§ 7 Abs 3, § 8).
+* Die Fassungen vor dem 1. Jänner 2008 (§ 6, § 7 Abs 1 und 2, § 8 Abs 3) beziehungsweise 1. Jänner 2016 (§ 7 Abs 3, § 8 Abs 1 und 2): `none`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -65,7 +66,7 @@ open AustrianLawLean.JGG.Geltung AustrianLawLean.JGG.Strafdrohung
 
 /-! ## § 14: Gesichtspunkt der Generalprävention (§§ 6, 12, 13) -/
 
-/-- § 14: Bei §§ 6, 12 und 13 ist auch zu berücksichtigen, ob das Verfahren oder ein Strafausspruch unerlässlich ist, um anderen entgegenzuwirken. Ist das verneint, ändert sich nichts; sonst (`ja` oder `offen`) bleibt das Ergebnis höchstens `offen`, denn »berücksichtigen« ist kein Ausschluss.
+/-- § 14: Bei §§ 6, 12 und 13 ist auch zu berücksichtigen, ob das Verfahren oder ein Strafausspruch unerlässlich ist, um anderen entgegenzuwirken. Ist das verneint, ändert sich nichts; sonst (`ja` oder `offen`) bleibt das Ergebnis höchstens `offen`, denn „berücksichtigen“ ist kein Ausschluss.
     @key p14 -/
 def beruecksichtigen14 (unerlaesslichFuerAndere w : Wertung) : Wertung :=
   match unerlaesslichFuerAndere with
@@ -80,25 +81,29 @@ def drohungPasst6 (s : Spanne) : Wertung :=
   else if 60 < hoechstZahl s.unten.freiheitsstrafeBis then .nein
   else .offen
 
-/-- § 6 Abs 1: Muss die Staatsanwaltschaft absehen? Nur Jugendstraftat (`alterBeiTat` 14 bis 17), Drohung nach `drohungPasst6`, §§ 190 bis 192 StPO nicht in Betracht, weitere Maßnahmen nicht geboten; bei Todesfolge jedenfalls nicht. `none`: Entscheidung oder Tat vor dem 1. Jänner 2008. Für junge Erwachsene gilt § 6 nicht (§ 19 Abs 2).
+/-- § 6 Abs 1: Muss die Staatsanwaltschaft absehen? Nur Jugendstraftat (sonst `nichtGeregelt`), Drohung nach `drohungPasst6`, §§ 190 bis 192 StPO nicht in Betracht, weitere Maßnahmen nicht geboten; bei Todesfolge jedenfalls nicht. Für junge Erwachsene gilt § 6 nicht (§ 19 Abs 2). `none`: Entscheidung vor dem 1. Jänner 2008.
     @key p6/abs1/satz1, p6/abs1/satz2 -/
-def absehen6 (alterBeiTat : Nat) (tat entscheidung : Datum) (allgemein : Strafrahmen) (einstellungNach190Bis192 weitereMassnahmenGeboten : Wertung) (todVerursacht : Bool) (unerlaesslichFuerAndere : Wertung) : Option Wertung :=
+def absehen6 (alterBeiTat : Nat) (entscheidung : Datum) (allgemein : Strafrahmen) (einstellungNach190Bis192 weitereMassnahmenGeboten : Wertung) (todVerursacht : Bool) (unerlaesslichFuerAndere : Wertung) : Option (Jgg Wertung) :=
   if !gilt .bgbl93_2007 entscheidung then none
-  else match jugendDrohung alterBeiTat tat allgemein with
+  else match jugendDrohung alterBeiTat entscheidung allgemein with
     | none => none
-    | some s =>
-      some (if !istJugendlich alterBeiTat || todVerursacht then .nein
-        else beruecksichtigen14 unerlaesslichFuerAndere (Wertung.und (drohungPasst6 s) (Wertung.und (Wertung.nicht einstellungNach190Bis192) (Wertung.nicht weitereMassnahmenGeboten))))
+    | some .nichtStrafbar => some .nichtGeregelt
+    | some (.drohung s) =>
+      some (Jgg.aus (Wertung.ofBool (istJugendlichAm entscheidung alterBeiTat)) (if todVerursacht then .nein
+        else beruecksichtigen14 unerlaesslichFuerAndere (Wertung.und (drohungPasst6 s) (Wertung.und (Wertung.nicht einstellungNach190Bis192) (Wertung.nicht weitereMassnahmenGeboten)))))
 
 /-- **Satz (§ 6 Abs 1 Satz 2):** Bei Todesfolge wird nie abgesehen, gleich wie die übrigen Voraussetzungen liegen. -/
-theorem jggAbsehen_tod_nie (alter : Nat) (tat e : Datum) (r : Strafrahmen) (a b g w : Wertung)
-    (h : absehen6 alter tat e r a b true g = some w) : w = .nein := by
+theorem jggAbsehen_tod_nie (alter : Nat) (e : Datum) (r : Strafrahmen) (a b g w : Wertung)
+    (h : absehen6 alter e r a b true g = some (.geregelt w)) : w = .nein := by
   unfold absehen6 at h
   split at h
   · cases h
   · split at h
     · cases h
-    · simpa using h.symm
+    · cases h
+    · simp only [Jgg.aus, ite_true] at h
+      split at h <;> simp at h
+      exact h.symm
 
 /-- Wer den Beschuldigten verständigt. -/
 inductive Verstaendigung6 where
@@ -108,15 +113,18 @@ inductive Verstaendigung6 where
   | staatsanwaltschaft
   deriving DecidableEq, Repr
 
-/-- § 6 Abs 2: Verständigung nach dem Absehen.
+/-- § 6 Abs 2: Verständigung nach dem Absehen von der Verfolgung einer Jugendstraftat. `none`: Entscheidung vor dem 1. Jänner 2008.
     @key p6/abs2/satz1, p6/abs2/satz2 -/
-def verstaendigung6 (antragDerStaatsanwaltschaft : Bool) : Verstaendigung6 :=
-  if antragDerStaatsanwaltschaft then .pflegschaftsgerichtBelehrtUndVerstaendigt else .staatsanwaltschaft
+def verstaendigung6 (alterBeiTat : Nat) (entscheidung : Datum) (antragDerStaatsanwaltschaft : Bool) : Option (Jgg Verstaendigung6) :=
+  if !gilt .bgbl93_2007 entscheidung then none
+  else some (Jgg.aus (Wertung.ofBool (istJugendlichAm entscheidung alterBeiTat))
+    (if antragDerStaatsanwaltschaft then .pflegschaftsgerichtBelehrtUndVerstaendigt else .staatsanwaltschaft))
 
-/-- § 6 Abs 3 Satz 1: Das Gericht stellt unter denselben Voraussetzungen (`absehen6`) ein: nur nach Erhebung der Anklage, bis zum Schluss der Hauptverhandlung und wegen einer von Amts wegen zu verfolgenden strafbaren Handlung.
+/-- § 6 Abs 3 Satz 1: Das Gericht stellt unter denselben Voraussetzungen (Ergebnis von `absehen6`) ein: nur nach Erhebung der Anklage, bis zum Schluss der Hauptverhandlung und wegen einer von Amts wegen zu verfolgenden strafbaren Handlung.
     @key p6/abs3/satz1 -/
-def gerichtStellt6Ein (angeklagt vorSchlussDerHauptverhandlung offizialdelikt : Bool) (voraussetzungen : Wertung) : Wertung :=
-  if angeklagt && vorSchlussDerHauptverhandlung && offizialdelikt then voraussetzungen else .nein
+def gerichtStellt6Ein (angeklagt vorSchlussDerHauptverhandlung offizialdelikt : Bool) : Jgg Wertung → Jgg Wertung
+  | .geregelt w => .geregelt (if angeklagt && vorSchlussDerHauptverhandlung && offizialdelikt then w else .nein)
+  | x => x
 
 /- @nicht-modelliert p6/abs3/satz2: Verweis, dass § 108 StPO (Einstellung auf Antrag) unberührt bleibt; kein eigener Tatbestand. -/
 
@@ -137,15 +145,13 @@ def todZulaesst : Todesfolge → Wertung
   | .angehoerigerFahrlaessig w => w
   | .anderer => .nein
 
-/-- § 7 Abs 1 und 2: Ist (die Staatsanwaltschaft) zum Rücktritt verpflichtet? Jugendstraftat oder (über § 19 Abs 2) Tat vor dem 21. Geburtstag; Sachverhalt hinreichend geklärt; §§ 190 bis 192 StPO nicht in Betracht; eine Bestrafung im Hinblick auf Z 1 bis 4 nicht geboten; Schuld nicht schwer; Todesfolge nach Z 2. `none`: Entscheidung vor dem 1. Jänner 2008.
+/-- § 7 Abs 1 und 2: Ist (die Staatsanwaltschaft) zum Rücktritt verpflichtet? Jugendstraftat oder (über § 19 Abs 2, seit 2016) Tat vor dem 21. Geburtstag, sonst `nichtGeregelt`; Sachverhalt hinreichend geklärt; §§ 190 bis 192 StPO nicht in Betracht; eine Bestrafung im Hinblick auf Z 1 bis 4 nicht geboten; Schuld nicht schwer; Todesfolge nach Z 2. `none`: Entscheidung vor dem 1. Jänner 2008.
     @key p7/abs1/satz1, p7/abs1/s1, p7/abs2/satz1, p7/abs2/z1 -/
-def ruecktritt7 (alterBeiTat : Nat) (entscheidung : Datum) (sachverhaltGeklaert einstellungNach190Bis192 bestrafungGeboten schuldSchwer : Wertung) (tod : Todesfolge) : Option Wertung :=
+def ruecktritt7 (alterBeiTat : Nat) (entscheidung : Datum) (sachverhaltGeklaert einstellungNach190Bis192 bestrafungGeboten schuldSchwer : Wertung) (tod : Todesfolge) : Option (Jgg Wertung) :=
   if !gilt .bgbl93_2007 entscheidung then none
-  else
-    let persoenlich : Bool := istJugendlich alterBeiTat || (istJungerErwachsener alterBeiTat && gilt .bgbl154_2015 entscheidung)
-    some (if !persoenlich then .nein
-      else Wertung.und sachverhaltGeklaert (Wertung.und (Wertung.nicht einstellungNach190Bis192)
-        (Wertung.und (Wertung.nicht bestrafungGeboten) (Wertung.und (Wertung.nicht schuldSchwer) (todZulaesst tod)))))
+  else some (Jgg.aus (bereich19 .p7 alterBeiTat entscheidung)
+    (Wertung.und sachverhaltGeklaert (Wertung.und (Wertung.nicht einstellungNach190Bis192)
+      (Wertung.und (Wertung.nicht bestrafungGeboten) (Wertung.und (Wertung.nicht schuldSchwer) (todZulaesst tod))))))
 
 /-- Die vier Formen nach § 7 Abs 1 Z 1 bis 4. -/
 inductive Diversionsform where
@@ -160,66 +166,77 @@ def stpoParagraph : Diversionsform → Nat
   | .probezeit => 203
   | .tatausgleich => 204
 
-/-- § 7 Abs 3: Nach Einbringung der Anklage (Offizialdelikt) wendet das Gericht die Abs 1 und 2, § 8 und §§ 198, 200 bis 209 StPO sinngemäß an und stellt bis zum Schluss der Hauptverhandlung ein. `none`: vor dem 1. Jänner 2016.
+/-- § 7 Abs 3: Nach Einbringung der Anklage (Offizialdelikt) wendet das Gericht die Abs 1 und 2, § 8 und §§ 198, 200 bis 209 StPO sinngemäß an und stellt bis zum Schluss der Hauptverhandlung ein (`voraussetzungen`: Ergebnis von `ruecktritt7`). `none`: vor dem 1. Jänner 2016.
     @key p7/abs3 -/
-def gerichtStellt7Ein (entscheidung : Datum) (angeklagt vorSchlussDerHauptverhandlung offizialdelikt : Bool) (voraussetzungen : Wertung) : Option Wertung :=
+def gerichtStellt7Ein (entscheidung : Datum) (angeklagt vorSchlussDerHauptverhandlung offizialdelikt : Bool) (voraussetzungen : Jgg Wertung) : Option (Jgg Wertung) :=
   if !gilt .bgbl154_2015 entscheidung then none
-  else some (if angeklagt && vorSchlussDerHauptverhandlung && offizialdelikt then voraussetzungen else .nein)
+  else some (gerichtStellt6Ein angeklagt vorSchlussDerHauptverhandlung offizialdelikt voraussetzungen)
 
 /-! ## § 8: Besonderheiten der Anwendung -/
 
-/-- § 8 Abs 1: Die Geldzahlung *soll* nur vorgeschlagen werden, wenn anzunehmen ist, dass der Jugendliche aus Mitteln zahlt, über die er selbständig verfügen darf, und ohne Beeinträchtigung seines Fortkommens.
+/-- § 8 Abs 1: Die Geldzahlung *soll* nur vorgeschlagen werden, wenn anzunehmen ist, dass der Jugendliche aus Mitteln zahlt, über die er selbständig verfügen darf, und ohne Beeinträchtigung seines Fortkommens. Auch für Taten vor dem 21. Geburtstag (§ 19 Abs 2). `none`: Entscheidung vor dem 1. Jänner 2016.
     @key p8/abs1 -/
-def geldzahlungVorschlagen8 (ausEigenenMitteln ohneBeeintraechtigung : Wertung) : Wertung :=
-  Wertung.und ausEigenenMitteln ohneBeeintraechtigung
+def geldzahlungVorschlagen8 (alterBeiTat : Nat) (entscheidung : Datum) (ausEigenenMitteln ohneBeeintraechtigung : Wertung) : Option (Jgg Wertung) :=
+  if !gilt .bgbl154_2015 entscheidung then none
+  else some (Jgg.aus (bereich19 .p8abs1 alterBeiTat entscheidung) (Wertung.und ausEigenenMitteln ohneBeeintraechtigung))
 
-/-- § 8 Abs 2: Zulässige Stunden gemeinnütziger Leistungen. Jugendlicher bei der Zustimmung: täglich 6, wöchentlich 20, insgesamt 120; sonst nach § 202 StPO (8, 40, 240). § 8 Abs 2 ist in § 19 Abs 2 nicht genannt.
+/-- § 8 Abs 2: Zulässige Stunden gemeinnütziger Leistungen, zu denen sich ein Jugendlicher bereit erklärt hat: täglich 6, wöchentlich 20, insgesamt 120. § 8 Abs 2 ist in § 19 Abs 2 nicht genannt; für Ältere `nichtGeregelt` (dort gilt `StPO.Diversion.gemeinnuetzigZulaessig` nach § 202 StPO). `none`: Zustimmung vor dem 1. Jänner 2016.
     @key p8/abs2 -/
-def stundenZulaessig (alterBeiZustimmung taeglich woechentlich gesamt : Nat) : Bool :=
-  if istJugendlich alterBeiZustimmung then decide (taeglich ≤ 6) && decide (woechentlich ≤ 20) && decide (gesamt ≤ 120)
-  else StPO.Diversion.gemeinnuetzigZulaessig taeglich woechentlich gesamt
+def stundenZulaessig (alterBeiZustimmung : Nat) (tag : Datum) (taeglich woechentlich gesamt : Nat) : Option (Jgg Bool) :=
+  if !gilt .bgbl154_2015 tag then none
+  else some (Jgg.aus (Wertung.ofBool (istJugendlichAm tag alterBeiZustimmung))
+    (decide (taeglich ≤ 6) && decide (woechentlich ≤ 20) && decide (gesamt ≤ 120)))
 
 /-- **Satz (§ 8 Abs 2):** Was für Jugendliche zulässig ist, ist auch nach § 202 StPO zulässig. -/
-theorem jggStunden_enger_als_stpo (alter t w g : Nat) (h : istJugendlich alter = true)
-    (hz : stundenZulaessig alter t w g = true) : StPO.Diversion.gemeinnuetzigZulaessig t w g = true := by
-  simp only [stundenZulaessig, h, ite_true, Bool.and_eq_true, decide_eq_true_eq] at hz
-  simp only [StPO.Diversion.gemeinnuetzigZulaessig, Bool.and_eq_true, decide_eq_true_eq]
-  omega
+theorem jggStunden_enger_als_stpo (alter : Nat) (tag : Datum) (t w g : Nat)
+    (hz : stundenZulaessig alter tag t w g = some (.geregelt true)) : StPO.Diversion.gemeinnuetzigZulaessig t w g = true := by
+  unfold stundenZulaessig at hz
+  split at hz
+  · cases hz
+  · unfold Jgg.aus at hz
+    split at hz <;> simp at hz
+    simp only [StPO.Diversion.gemeinnuetzigZulaessig, Bool.and_eq_true, decide_eq_true_eq]
+    omega
 
-/-- § 8 Abs 3: Der Tatausgleich braucht bei Jugendlichen keine Zustimmung des Opfers; sonst gilt `StPO.Diversion.tatausgleichMoeglich`. Für junge Erwachsene gilt Abs 3 nach § 19 Abs 2 mit.
+/-- § 8 Abs 3: Der Tatausgleich setzt die Zustimmung des Opfers nicht voraus (`besteht`), auch bei Taten vor dem 21. Geburtstag (§ 19 Abs 2). Sonst `nichtGeregelt`: dort gilt `StPO.Diversion.tatausgleichMoeglich`. `none`: Entscheidung vor dem 1. Jänner 2008.
     @key p8/abs3 -/
-def tatausgleichOhneZustimmung (alterBeiTat : Nat) (opferStimmtZu verweigerungNichtBeruecksichtigungswuerdig : Bool) : Bool :=
-  if decide (alterBeiTat < 21) then true
-  else StPO.Diversion.tatausgleichMoeglich opferStimmtZu verweigerungNichtBeruecksichtigungswuerdig
+def tatausgleichOhneZustimmung (alterBeiTat : Nat) (entscheidung : Datum) : Option ZPO.Prozessfaehigkeit.Ausgang :=
+  if !gilt .bgbl93_2007 entscheidung then none
+  else some (if bereich19 .p8abs3 alterBeiTat entscheidung = .ja then .besteht else .nichtGeregelt)
 
 /- @nicht-modelliert p8/abs4: Gebot, bei Schadensgutmachung und Tatfolgenausgleich angemessen auf Leistungsfähigkeit und Fortkommen zu achten; reine Ermessensvorgabe ohne Schwelle. -/
 
 /-! ## Beispiele -/
 
-/-- **Beispiele (§ 6):** Diebstahl mit 17 (bis 6 Monate oder Geldstrafe, geändert bis 3): Absehen; lebenslang: nein; mit 19: nein; vor 2008 nicht modelliert. -/
+/-- **Beispiele (§ 6):** Diebstahl mit 17 (bis 6 Monate oder Geldstrafe, geändert bis 3): Absehen; lebenslang: nein; mit 19 nicht nach § 6; vor 2008 nicht modelliert. -/
 theorem jggAbsehen_beispiele :
-    absehen6 17 ⟨2024, 1, 1⟩ ⟨2024, 2, 1⟩ (Strafrahmen.bisOderGeld 6 360) .nein .nein false .nein = some .ja ∧
-    absehen6 17 ⟨2024, 1, 1⟩ ⟨2024, 2, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .nein .nein false .nein = some .nein ∧
-    absehen6 19 ⟨2024, 1, 1⟩ ⟨2024, 2, 1⟩ (Strafrahmen.bis 6) .nein .nein false .nein = some .nein ∧
-    absehen6 17 ⟨2024, 1, 1⟩ ⟨2024, 2, 1⟩ (Strafrahmen.vonBis 12 120) .nein .nein false .nein = some .ja ∧
-    absehen6 17 ⟨2024, 1, 1⟩ ⟨2024, 2, 1⟩ (Strafrahmen.bis 121) .nein .nein false .nein = some .offen ∧
-    absehen6 17 ⟨2007, 1, 1⟩ ⟨2007, 2, 1⟩ (Strafrahmen.bis 6) .nein .nein false .nein = none := by
+    absehen6 17 ⟨2024, 2, 1⟩ (Strafrahmen.bisOderGeld 6 360) .nein .nein false .nein = some (.geregelt .ja) ∧
+    absehen6 17 ⟨2024, 2, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .nein .nein false .nein = some (.geregelt .nein) ∧
+    absehen6 19 ⟨2024, 2, 1⟩ (Strafrahmen.bis 6) .nein .nein false .nein = some .nichtGeregelt ∧
+    absehen6 13 ⟨2024, 2, 1⟩ (Strafrahmen.bis 6) .nein .nein false .nein = some .nichtGeregelt ∧
+    absehen6 17 ⟨2024, 2, 1⟩ (Strafrahmen.vonBis 12 120) .nein .nein false .nein = some (.geregelt .ja) ∧
+    absehen6 17 ⟨2024, 2, 1⟩ (Strafrahmen.bis 121) .nein .nein false .nein = some (.geregelt .offen) ∧
+    absehen6 17 ⟨2007, 12, 31⟩ (Strafrahmen.bis 6) .nein .nein false .nein = none ∧
+    absehen6 17 ⟨2008, 1, 1⟩ (Strafrahmen.bis 6) .nein .nein false .nein = some (.geregelt .ja) := by
   decide
 
 /-- **Beispiele (§ 7):** Ladendiebstahl mit 15: Rücktritt; fremder Tod schließt aus; mit 20 erst ab 2016. -/
 theorem jggRuecktritt_beispiele :
-    ruecktritt7 15 ⟨2024, 1, 1⟩ .ja .nein .nein .nein .keine = some .ja ∧
-    ruecktritt7 15 ⟨2024, 1, 1⟩ .ja .nein .nein .nein .anderer = some .nein ∧
-    ruecktritt7 15 ⟨2024, 1, 1⟩ .ja .nein .nein .nein (.angehoerigerFahrlaessig .offen) = some .offen ∧
-    ruecktritt7 20 ⟨2015, 6, 1⟩ .ja .nein .nein .nein .keine = some .nein ∧
-    ruecktritt7 20 ⟨2016, 1, 1⟩ .ja .nein .nein .nein .keine = some .ja ∧
-    ruecktritt7 21 ⟨2016, 1, 1⟩ .ja .nein .nein .nein .keine = some .nein := by
+    ruecktritt7 15 ⟨2024, 1, 1⟩ .ja .nein .nein .nein .keine = some (.geregelt .ja) ∧
+    ruecktritt7 15 ⟨2024, 1, 1⟩ .ja .nein .nein .nein .anderer = some (.geregelt .nein) ∧
+    ruecktritt7 15 ⟨2024, 1, 1⟩ .ja .nein .nein .nein (.angehoerigerFahrlaessig .offen) = some (.geregelt .offen) ∧
+    ruecktritt7 20 ⟨2015, 12, 31⟩ .ja .nein .nein .nein .keine = some .nichtGeregelt ∧
+    ruecktritt7 20 ⟨2016, 1, 1⟩ .ja .nein .nein .nein .keine = some (.geregelt .ja) ∧
+    ruecktritt7 21 ⟨2016, 1, 1⟩ .ja .nein .nein .nein .keine = some .nichtGeregelt ∧
+    ruecktritt7 15 ⟨2007, 12, 31⟩ .ja .nein .nein .nein .keine = none := by
   decide
 
-/-- **Beispiele (§ 8 Abs 2):** 16-Jährige: 6 Stunden am Tag, nicht 7; 19-Jährige: 8. -/
+/-- **Beispiele (§ 8 Abs 2):** 16-Jährige: 6 Stunden am Tag, nicht 7; für 19-Jährige nicht nach dem JGG. -/
 theorem jggStunden_beispiele :
-    stundenZulaessig 16 6 20 120 = true ∧ stundenZulaessig 16 7 20 120 = false ∧ stundenZulaessig 16 6 21 120 = false ∧
-    stundenZulaessig 16 6 20 121 = false ∧ stundenZulaessig 19 8 40 240 = true ∧ stundenZulaessig 19 9 40 240 = false := by
+    stundenZulaessig 16 ⟨2024, 1, 1⟩ 6 20 120 = some (.geregelt true) ∧ stundenZulaessig 16 ⟨2024, 1, 1⟩ 7 20 120 = some (.geregelt false) ∧
+    stundenZulaessig 16 ⟨2024, 1, 1⟩ 6 21 120 = some (.geregelt false) ∧ stundenZulaessig 16 ⟨2024, 1, 1⟩ 6 20 121 = some (.geregelt false) ∧
+    stundenZulaessig 19 ⟨2024, 1, 1⟩ 8 40 240 = some .nichtGeregelt ∧ stundenZulaessig 16 ⟨2015, 12, 31⟩ 6 20 120 = none ∧
+    stundenZulaessig 16 ⟨2016, 1, 1⟩ 6 20 120 = some (.geregelt true) := by
   decide
 
 /-! ## Weitere Randfälle -/
@@ -228,30 +245,32 @@ theorem jggStunden_beispiele :
 theorem jggRand_absehen :
     beruecksichtigen14 .nein .ja = .ja ∧ beruecksichtigen14 .ja .ja = .offen ∧ beruecksichtigen14 .ja .nein = .nein ∧
     drohungPasst6 (.fest (Strafrahmen.bis 60)) = .ja ∧ drohungPasst6 (.fest (Strafrahmen.bis 61)) = .nein ∧
-    absehen6 17 ⟨2024, 1, 1⟩ ⟨2024, 2, 1⟩ (Strafrahmen.bis 6) .ja .nein false .nein = some .nein ∧
-    absehen6 17 ⟨2024, 1, 1⟩ ⟨2024, 2, 1⟩ (Strafrahmen.bis 6) .nein .ja false .nein = some .nein := by
+    absehen6 17 ⟨2024, 2, 1⟩ (Strafrahmen.bis 6) .ja .nein false .nein = some (.geregelt .nein) ∧
+    absehen6 17 ⟨2024, 2, 1⟩ (Strafrahmen.bis 6) .nein .ja false .nein = some (.geregelt .nein) := by
   decide
 
-/-- **Verständigung und gerichtliche Einstellung (§ 6 Abs 2 und 3, § 7 Abs 3):** Jede der drei Voraussetzungen ist nötig. -/
+/-- **Verständigung und gerichtliche Einstellung (§ 6 Abs 2 und 3, § 7 Abs 3):** Jede der drei Voraussetzungen ist nötig; außerhalb des Bereichs bleibt es `nichtGeregelt`. -/
 theorem jggRand_gericht :
-    verstaendigung6 true = .pflegschaftsgerichtBelehrtUndVerstaendigt ∧ verstaendigung6 false = .staatsanwaltschaft ∧
-    gerichtStellt6Ein true true true .ja = .ja ∧ gerichtStellt6Ein false true true .ja = .nein ∧
-    gerichtStellt6Ein true false true .ja = .nein ∧ gerichtStellt6Ein true true false .ja = .nein ∧
-    gerichtStellt7Ein ⟨2015, 12, 31⟩ true true true .ja = none ∧
-    gerichtStellt7Ein ⟨2016, 1, 1⟩ true true true .ja = some .ja ∧
-    gerichtStellt7Ein ⟨2016, 1, 1⟩ false true true .ja = some .nein ∧
-    gerichtStellt7Ein ⟨2016, 1, 1⟩ true false true .ja = some .nein ∧
-    gerichtStellt7Ein ⟨2016, 1, 1⟩ true true false .ja = some .nein := by
+    verstaendigung6 17 ⟨2024, 1, 1⟩ true = some (.geregelt .pflegschaftsgerichtBelehrtUndVerstaendigt) ∧
+    verstaendigung6 17 ⟨2024, 1, 1⟩ false = some (.geregelt .staatsanwaltschaft) ∧
+    verstaendigung6 19 ⟨2024, 1, 1⟩ false = some .nichtGeregelt ∧ verstaendigung6 17 ⟨2007, 12, 31⟩ false = none ∧
+    gerichtStellt6Ein true true true (.geregelt .ja) = .geregelt .ja ∧ gerichtStellt6Ein false true true (.geregelt .ja) = .geregelt .nein ∧
+    gerichtStellt6Ein true false true (.geregelt .ja) = .geregelt .nein ∧ gerichtStellt6Ein true true false (.geregelt .ja) = .geregelt .nein ∧
+    gerichtStellt6Ein false true true .nichtGeregelt = .nichtGeregelt ∧
+    gerichtStellt7Ein ⟨2015, 12, 31⟩ true true true (.geregelt .ja) = none ∧
+    gerichtStellt7Ein ⟨2016, 1, 1⟩ true true true (.geregelt .ja) = some (.geregelt .ja) ∧
+    gerichtStellt7Ein ⟨2016, 1, 1⟩ false true true (.geregelt .ja) = some (.geregelt .nein) := by
   decide
 
-/-- **Die Formen nach § 7 Abs 1 und § 8 Abs 1 und 3:** Verweise auf die StPO, beide Bedingungen der Geldzahlung, ab 21 gilt für den Tatausgleich die StPO. -/
-theorem jggRand_formen (o v : Bool) :
+/-- **Die Formen nach § 7 Abs 1 und § 8 Abs 1 und 3:** Verweise auf die StPO, beide Bedingungen der Geldzahlung, Tatausgleich ohne Zustimmung nur bis zum 21. Geburtstag. -/
+theorem jggRand_formen :
     stpoParagraph .geldbetrag = 200 ∧ stpoParagraph .gemeinnuetzigeLeistungen = 201 ∧
     stpoParagraph .probezeit = 203 ∧ stpoParagraph .tatausgleich = 204 ∧
-    geldzahlungVorschlagen8 .ja .ja = .ja ∧ geldzahlungVorschlagen8 .ja .nein = .nein ∧ geldzahlungVorschlagen8 .nein .ja = .nein ∧
-    tatausgleichOhneZustimmung 20 false false = true ∧
-    tatausgleichOhneZustimmung 21 o v = StPO.Diversion.tatausgleichMoeglich o v ∧
-    StPO.Diversion.tatausgleichMoeglich false false = false := by
-  cases o <;> cases v <;> decide
+    geldzahlungVorschlagen8 17 ⟨2024, 1, 1⟩ .ja .ja = some (.geregelt .ja) ∧ geldzahlungVorschlagen8 17 ⟨2024, 1, 1⟩ .ja .nein = some (.geregelt .nein) ∧
+    geldzahlungVorschlagen8 17 ⟨2024, 1, 1⟩ .nein .ja = some (.geregelt .nein) ∧ geldzahlungVorschlagen8 21 ⟨2024, 1, 1⟩ .ja .ja = some .nichtGeregelt ∧
+    geldzahlungVorschlagen8 17 ⟨2015, 12, 31⟩ .ja .ja = none ∧
+    tatausgleichOhneZustimmung 20 ⟨2024, 1, 1⟩ = some .besteht ∧ tatausgleichOhneZustimmung 21 ⟨2024, 1, 1⟩ = some .nichtGeregelt ∧
+    tatausgleichOhneZustimmung 17 ⟨2007, 12, 31⟩ = none ∧ tatausgleichOhneZustimmung 17 ⟨2008, 1, 1⟩ = some .besteht := by
+  decide
 
 end AustrianLawLean.JGG.Diversion

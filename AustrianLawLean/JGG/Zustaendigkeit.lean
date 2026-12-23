@@ -47,7 +47,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Annahmen
 
 * `alterBeiTat` in vollendeten Jahren. Die §§ 28 und 30 gelten auch für Taten vor dem 21. Geburtstag (§ 46a Abs 1).
-* Die Fassung richtet sich nach dem Tag der Anklage (§ 63 und § 64 Abs 1 bis 4: anhängige Verfahren nach dem bisherigen Recht).
+* Die Funktionen der §§ 27 und 28 antworten ab 1. Jänner 2016 (maßgebend der Tag der Anklage beziehungsweise der Verhandlung), § 29 und § 34 ab 1. Jänner 2008; die früheren Fassungen sind nicht modelliert.
+* Ab dem 21. Geburtstag bei der Tat `nichtGeregelt`: die Zuständigkeit richtet sich dann allein nach der StPO (`StPO.SachlicheZustaendigkeit`).
 
 ## Nicht modelliert
 
@@ -77,48 +78,53 @@ def katalog2bis12 (t : Anklagetat) : Wertung :=
 /-- Ist die allgemeine Drohung lebenslang (auch zehn bis zwanzig Jahre oder lebenslang), also nach § 5 Z 2 lit a (oder § 19 Abs 1) die Drohung von einem bis zu fünfzehn Jahren? -/
 def lebenslangDrohung (r : Strafrahmen) : Bool := decide (r.freiheitsstrafeBis = some .lebenslang)
 
-/-- § 27 Abs 1: Ist das Landesgericht als Geschworenengericht nach dieser Bestimmung zuständig? Z 1: Tat vor dem 21. Geburtstag und Delikt des § 31 Abs 2 Z 2 bis 12 StPO (`katalog`). Z 2: Jugendliche Tat nach dem 16. Geburtstag mit lebenslanger Drohung (§ 5 Z 2 lit a). Z 3: Tat vor dem 21. Geburtstag mit solcher Drohung nach § 19 Abs 1 (hier von 18 bis 20). `nein`: nach § 27 nicht (ab 21 gilt die StPO). `none`: Anklage vor dem 1. Jänner 2016.
+/-- Tat zwischen dem 14. und dem 21. Geburtstag: der persönliche Bereich der §§ 27 und 28. -/
+def vor21 (alterBeiTat : Nat) : Wertung := Wertung.ofBool (decide (14 ≤ alterBeiTat ∧ alterBeiTat < 21))
+
+/-- § 27 Abs 1: Ist das Landesgericht als Geschworenengericht nach dieser Bestimmung zuständig? Z 1: Tat vor dem 21. Geburtstag und Delikt des § 31 Abs 2 Z 2 bis 12 StPO (`katalog`). Z 2: Jugendliche Tat nach dem 16. Geburtstag mit lebenslanger Drohung (§ 5 Z 2 lit a). Z 3: Tat vor dem 21. Geburtstag mit solcher Drohung nach § 19 Abs 1 (hier von 18 bis 20). Ab 21 `nichtGeregelt`. `none`: Anklage vor dem 1. Jänner 2016.
     @key p27/abs1/satz1, p27/abs1/z1, p27/abs1/z2, p27/abs1/z3 -/
-def geschworenengericht27 (alterBeiTat : Nat) (anklageTag : Datum) (allgemein : Strafrahmen) (katalog : Wertung) : Option Wertung :=
+def geschworenengericht27 (alterBeiTat : Nat) (anklageTag : Datum) (allgemein : Strafrahmen) (katalog : Wertung) : Option (Jgg Wertung) :=
   if !gilt .bgbl154_2015 anklageTag then none
-  else some (if 21 ≤ alterBeiTat then .nein
-    else if lebenslangDrohung allgemein && (decide (16 ≤ alterBeiTat ∧ alterBeiTat < 18) || istJungerErwachsener alterBeiTat) then .ja
-    else katalog)
+  else some (Jgg.aus (vor21 alterBeiTat)
+    (if lebenslangDrohung allgemein && (decide (16 ≤ alterBeiTat ∧ alterBeiTat < 18) || istJungerErwachsener alterBeiTat) then .ja
+     else katalog))
 
-/-- § 27 Abs 2: Die Strafdrohung für die Abgrenzung Einzelrichter/Schöffengericht und Bezirksgericht/Landesgericht: ohne die Herabsetzung nach § 5 Z 4 (wie § 5 Z 7).
+/-- § 27 Abs 2: Die Strafdrohung für die Abgrenzung Einzelrichter/Schöffengericht und Bezirksgericht/Landesgericht: ohne die Herabsetzung nach § 5 Z 4 (wie § 5 Z 7). `none`: Anklage vor dem 1. Jänner 2016.
     @key p27/abs2 -/
-def abgrenzungsRahmen27 (alterBeiTat : Nat) (allgemein : Strafrahmen) : Strafrahmen :=
-  einteilungsRahmen alterBeiTat allgemein
+def abgrenzungsRahmen27 (alterBeiTat : Nat) (anklageTag : Datum) (allgemein : Strafrahmen) : Option Spanne :=
+  if !gilt .bgbl154_2015 anklageTag then none else einteilungsRahmen alterBeiTat anklageTag allgemein
 
-/-- **Satz (§ 27):** Mit 16 und lebenslang: Geschworenengericht; mit 15 nur bei Katalogdelikt; mit 20 bei lebenslang; mit 21 nicht nach § 27. Ein bis zehn Jahre bleiben für die Abgrenzung erhalten. -/
+/-- **Satz (§ 27):** Mit 16 und lebenslang: Geschworenengericht; mit 15 nur bei Katalogdelikt; mit 20 bei lebenslang; mit 21 nicht geregelt. Ein bis zehn Jahre bleiben für die Abgrenzung erhalten. -/
 theorem jggGeschworene_grenzen :
-    geschworenengericht27 16 ⟨2024, 1, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .nein = some .ja ∧
-    geschworenengericht27 15 ⟨2024, 1, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .nein = some .nein ∧
-    geschworenengericht27 15 ⟨2024, 1, 1⟩ (Strafrahmen.bis 24) .ja = some .ja ∧
-    geschworenengericht27 20 ⟨2024, 1, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .nein = some .ja ∧
-    geschworenengericht27 21 ⟨2024, 1, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .ja = some .nein ∧
-    abgrenzungsRahmen27 17 (Strafrahmen.vonBis 12 120) = Strafrahmen.vonBis 12 120 := by
+    geschworenengericht27 16 ⟨2024, 1, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .nein = some (.geregelt .ja) ∧
+    geschworenengericht27 15 ⟨2024, 1, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .nein = some (.geregelt .nein) ∧
+    geschworenengericht27 15 ⟨2024, 1, 1⟩ (Strafrahmen.bis 24) .ja = some (.geregelt .ja) ∧
+    geschworenengericht27 20 ⟨2024, 1, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .nein = some (.geregelt .ja) ∧
+    geschworenengericht27 21 ⟨2024, 1, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .ja = some .nichtGeregelt ∧
+    abgrenzungsRahmen27 17 ⟨2024, 1, 1⟩ (Strafrahmen.vonBis 12 120) = some (.fest (Strafrahmen.vonBis 12 120)) ∧
+    abgrenzungsRahmen27 17 ⟨2015, 12, 31⟩ (Strafrahmen.vonBis 12 120) = none := by
   decide
 
 /-! ## § 28: Besetzung -/
 
-/-- § 28 Abs 1 Satz 1 und Abs 2: Geschworenengericht mit mindestens vier fachlich tätigen Personen und mindestens zwei Geschworenen des Geschlechts der angeklagten Person. `none`: vor dem 1. Jänner 2016.
+/-- § 28 Abs 1 Satz 1 und Abs 2: Geschworenengericht mit mindestens vier fachlich tätigen Personen und mindestens zwei Geschworenen des Geschlechts der angeklagten Person, auch bei Taten vor dem 21. Geburtstag (§ 46a Abs 1). `none`: vor dem 1. Jänner 2016.
     @key p28/abs1/satz1, p28/abs2 -/
-def geschworeneBesetzung28 (tag : Datum) (fachlichTaetige gleichenGeschlechts : Nat) : Option Bool :=
+def geschworeneBesetzung28 (alterBeiTat : Nat) (tag : Datum) (fachlichTaetige gleichenGeschlechts : Nat) : Option (Jgg Bool) :=
   if !gilt .bgbl154_2015 tag then none
-  else some (decide (4 ≤ fachlichTaetige) && decide (2 ≤ gleichenGeschlechts))
+  else some (Jgg.aus (vor21 alterBeiTat) (decide (4 ≤ fachlichTaetige) && decide (2 ≤ gleichenGeschlechts)))
 
 /-- § 28 Abs 1 Satz 2 und Abs 2: Schöffengericht mit mindestens einer solchen Person und mindestens einer Schöffin oder einem Schöffen gleichen Geschlechts.
     @key p28/abs1/satz2, p28/abs2 -/
-def schoeffenBesetzung28 (tag : Datum) (fachlichTaetige gleichenGeschlechts : Nat) : Option Bool :=
+def schoeffenBesetzung28 (alterBeiTat : Nat) (tag : Datum) (fachlichTaetige gleichenGeschlechts : Nat) : Option (Jgg Bool) :=
   if !gilt .bgbl154_2015 tag then none
-  else some (decide (1 ≤ fachlichTaetige) && decide (1 ≤ gleichenGeschlechts))
+  else some (Jgg.aus (vor21 alterBeiTat) (decide (1 ≤ fachlichTaetige) && decide (1 ≤ gleichenGeschlechts)))
 
 /-- **Satz (§ 28):** Grenzen an beiden Seiten. -/
 theorem jggBesetzung28_grenzen :
-    geschworeneBesetzung28 ⟨2024, 1, 1⟩ 4 2 = some true ∧ geschworeneBesetzung28 ⟨2024, 1, 1⟩ 3 2 = some false ∧
-    geschworeneBesetzung28 ⟨2024, 1, 1⟩ 4 1 = some false ∧ schoeffenBesetzung28 ⟨2024, 1, 1⟩ 1 1 = some true ∧
-    schoeffenBesetzung28 ⟨2024, 1, 1⟩ 0 1 = some false ∧ schoeffenBesetzung28 ⟨2024, 1, 1⟩ 1 0 = some false := by
+    geschworeneBesetzung28 17 ⟨2024, 1, 1⟩ 4 2 = some (.geregelt true) ∧ geschworeneBesetzung28 17 ⟨2024, 1, 1⟩ 3 2 = some (.geregelt false) ∧
+    geschworeneBesetzung28 20 ⟨2024, 1, 1⟩ 4 1 = some (.geregelt false) ∧ schoeffenBesetzung28 17 ⟨2024, 1, 1⟩ 1 1 = some (.geregelt true) ∧
+    schoeffenBesetzung28 17 ⟨2024, 1, 1⟩ 0 1 = some (.geregelt false) ∧ schoeffenBesetzung28 17 ⟨2024, 1, 1⟩ 1 0 = some (.geregelt false) ∧
+    geschworeneBesetzung28 21 ⟨2024, 1, 1⟩ 4 2 = some .nichtGeregelt ∧ schoeffenBesetzung28 30 ⟨2024, 1, 1⟩ 1 1 = some .nichtGeregelt := by
   decide
 
 /-! ## § 29: Örtliche Zuständigkeit -/
@@ -139,20 +145,19 @@ def oertlich29 (alterBeiTat : Nat) (beginn : Datum) (gewoehnlicherAufenthaltBest
 
 /-! ## § 34: Verbindung mit einer Strafsache gegen Erwachsene -/
 
-/-- § 34 Abs 2: Darf die Sache gegen den Erwachsenen abgesondert geführt werden? Wenn nicht ausschließlich oder überwiegend dieselbe Tat betroffen ist oder die Erwachsenensache vor ein höheres Gericht gehört.
+/-- § 34 Abs 2: Darf die Sache gegen den Erwachsenen abgesondert geführt werden? Wenn nicht ausschließlich oder überwiegend dieselbe Tat betroffen ist oder die Erwachsenensache vor ein höheres Gericht gehört. `none`: Tag vor dem 1. Jänner 2008.
     @key p34/abs2/satz1, p34/abs2/z1, p34/abs2/z2, p34/abs2/s1 -/
-def abtrennenZulaessig34 (nichtUeberwiegendDieselbeTat : Wertung) (erwachsenensacheHoehererOrdnung : Bool) : Wertung :=
-  Wertung.oder nichtUeberwiegendDieselbeTat (Wertung.ofBool erwachsenensacheHoehererOrdnung)
+def abtrennenZulaessig34 (tag : Datum) (nichtUeberwiegendDieselbeTat : Wertung) (erwachsenensacheHoehererOrdnung : Bool) : Option Wertung :=
+  if !gilt .bgbl93_2007 tag then none
+  else some (Wertung.oder nichtUeberwiegendDieselbeTat (Wertung.ofBool erwachsenensacheHoehererOrdnung))
 
-/-- § 34 Abs 1: Sind die Verfahren gemeinsam von den Jugendstellen zu führen? Bei Beteiligung an derselben Tat ja, soweit nicht abgetrennt wird (`abgetrennt`). Ohne gemeinsame Tat: nicht geregelt.
-    @key p34/abs1 -/
-def gemeinsamZuFuehren34 (beteiligungAnDerselbenTat abgetrennt : Bool) : Option Bool :=
-  if !beteiligungAnDerselbenTat then none else some (!abgetrennt)
+/- @nicht-modelliert p34/abs1: Grundsatz der gemeinsamen Verfahrensführung bei Beteiligung an derselben Tat; eine Regel dazu gäbe nur das Fehlen der Abtrennung wieder (`abtrennenZulaessig34`). -/
 
 /-- **Beispiele (§ 34):** -/
 theorem jggVerbindung34 :
-    abtrennenZulaessig34 .nein false = .nein ∧ abtrennenZulaessig34 .nein true = .ja ∧ abtrennenZulaessig34 .offen false = .offen ∧
-    gemeinsamZuFuehren34 true false = some true ∧ gemeinsamZuFuehren34 false false = none := by
+    abtrennenZulaessig34 ⟨2024, 1, 1⟩ .nein false = some .nein ∧ abtrennenZulaessig34 ⟨2024, 1, 1⟩ .nein true = some .ja ∧
+    abtrennenZulaessig34 ⟨2024, 1, 1⟩ .offen false = some .offen ∧ abtrennenZulaessig34 ⟨2007, 12, 31⟩ .nein false = none ∧
+    abtrennenZulaessig34 ⟨2008, 1, 1⟩ .nein true = some .ja := by
   decide
 
 /-! ## Weitere Randfälle -/
@@ -163,7 +168,7 @@ private def jggMusterTat : Anklagetat :=
     betragCent := 0, vorsatzBetragCent := 0, bezugAufStaatsschutz := .nein, besondereBestimmung := none,
     finanzvergehen := false, wertabhaengigesVermoegensdelikt := .nein }
 
-/-- **Sätze (§ 27 Abs 1 Z 1):** Katalogtat (Raub mit Todesfolge ist keine; Mord § 75), Beziehungsdelikt und besondere Bestimmung. -/
+/-- **Sätze (§ 27 Abs 1 Z 1):** Katalogtat (§ 250 StGB), Beziehungsdelikte (§§ 282, 286 mit Staatsschutzbezug) und besondere Bestimmung; die Körperverletzung (§ 83) ist keine. -/
 theorem jggKatalog_tabelle :
     katalog2bis12 jggMusterTat = .nein ∧
     katalog2bis12 { jggMusterTat with tatbestand := ⟨250, 0, none, none, none⟩ } = .ja ∧
@@ -179,10 +184,10 @@ theorem jggKatalog_tabelle :
 
 /-- **Sätze (§§ 27, 28, 29):** Altersgrenze 18 bei lebenslang, Datumsgrenzen und Voraussetzungen. -/
 theorem jggZustaendigkeit_tabelle :
-    geschworenengericht27 18 ⟨2024, 1, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .nein = some .ja ∧
-    geschworenengericht27 17 ⟨2024, 1, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .nein = some .ja ∧
+    geschworenengericht27 18 ⟨2024, 1, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .nein = some (.geregelt .ja) ∧
+    geschworenengericht27 17 ⟨2024, 1, 1⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .nein = some (.geregelt .ja) ∧
     geschworenengericht27 16 ⟨2015, 12, 31⟩ Strafrahmen.zehnBisZwanzigOderLebenslang .nein = none ∧
-    geschworeneBesetzung28 ⟨2015, 12, 31⟩ 4 2 = none ∧ schoeffenBesetzung28 ⟨2015, 12, 31⟩ 1 1 = none ∧
+    geschworeneBesetzung28 17 ⟨2015, 12, 31⟩ 4 2 = none ∧ schoeffenBesetzung28 17 ⟨2015, 12, 31⟩ 1 1 = none ∧
     oertlich29 16 ⟨2007, 12, 31⟩ true = none ∧ oertlich29 16 ⟨2008, 1, 1⟩ true = some .gewoehnlicherAufenthalt ∧
     oertlich29 16 ⟨2024, 1, 1⟩ false = some .nichtNach29 ∧ oertlich29 19 ⟨2024, 1, 1⟩ true = some .nichtNach29 := by
   decide

@@ -36,13 +36,13 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Spannungen
 
-* § 17 spricht von § 46 Abs 1 bis 5 StGB. Die Mindestzeit von drei Monaten in Abs 1 wird durch einen Monat ersetzt; welcher Tag »einen Monat« verbüßt ist, rechnet das Modell wie `StVG.BedingteEntlassung.dreiMonateTage` mit `Datum.plusMonate`.
+* § 17 spricht von § 46 Abs 1 bis 5 StGB. Die Mindestzeit von drei Monaten in Abs 1 wird durch einen Monat ersetzt; welcher Tag „einen Monat“ verbüßt ist, rechnet das Modell wie `StVG.BedingteEntlassung.dreiMonateTage` mit `Datum.plusMonate`.
 * § 17c nennt eine Dauer von zehn Jahren und dann alle drei Jahre. Am Jahrestag selbst antwortet `fallkonferenzFaellig17c` `offen`.
 * § 17b ist vom Wortlaut nicht auf Jugendstraftaten beschränkt; das Modell bezieht ihn nach der Überschrift und dem Zusammenhang darauf.
 
 ## Annahmen
 
-* `alterBeiTat` in vollendeten Jahren. Für junge Erwachsene gelten §§ 17 und 17a ab 1. Jänner 2016, § 17b nur vom 1. September 2023 bis 17. April 2024, § 17c ab 1. September 2023 (§ 19 Abs 2).
+* `alterBeiTat` in vollendeten Jahren. Für junge Erwachsene gelten §§ 17 und 17a ab 1. Jänner 2016, § 17b nur vom 1. September 2023 bis 17. April 2024, § 17c ab 1. September 2023 (§ 19 Abs 2). Außerhalb des persönlichen Bereichs `nichtGeregelt`: dann gelten die allgemeinen Bestimmungen (§ 46 StGB: `StVG.BedingteEntlassung.pruefe`).
 
 ## Nicht modelliert
 
@@ -61,10 +61,6 @@ open AustrianLawLean.JGG.Geltung AustrianLawLean.JGG.Strafdrohung
 
 /-! ## § 17: Bedingte Entlassung -/
 
-/-- Gilt die Sonderregel persönlich: Jugendstraftat, über § 19 Abs 2 auch Tat vor dem 21. Geburtstag (`n` sagt, welche Bestimmung). -/
-def gilt19 (n : Abs2Norm) (alterBeiTat : Nat) (tag : Datum) : Bool :=
-  istJugendlich alterBeiTat || (istJungerErwachsener alterBeiTat && (giltFuerJunge n tag == some true))
-
 /-- § 17: Die Mindestzeit von einem Monat in Tagen ab Antritt. -/
 def einMonatTage (antritt : Datum) : Nat := Datum.toTag (antritt.plusMonate 1) - Datum.toTag antritt
 
@@ -72,13 +68,12 @@ def einMonatTage (antritt : Datum) : Nat := Datum.toTag (antritt.plusMonate 1) -
 def zeitErreicht17 (v : Vollzug) (t : Tag) : Bool :=
   haelfteErreicht v.zuVerbuessen (v.verbuesst t) && decide (einMonatTage v.antritt ≤ v.verbuesst t)
 
-/-- § 17 mit § 46 Abs 1 StGB: Prüfung der bedingten Entlassung für eine Jugendstraftat (oder Tat vor 21). Es zählt nur, ob die Entlassung spezialpräventiv nicht schlechter ist; Generalprävention bleibt außer Betracht (RS0134413) und ist darum keine Eingabe. `none`: Entscheidung vor dem 1. Jänner 2008, oder die Sonderregel gilt persönlich nicht (dann `StVG.BedingteEntlassung.pruefe`).
+/-- § 17 mit § 46 Abs 1 StGB: Prüfung der bedingten Entlassung für eine Jugendstraftat (oder Tat vor 21). Es zählt nur, ob die Entlassung spezialpräventiv nicht schlechter ist; Generalprävention bleibt außer Betracht (RS0134413) und ist darum keine Eingabe. `none`: Entscheidung vor dem 1. Jänner 2008.
     @key p17 -/
-def pruefe17 (alterBeiTat : Nat) (entscheidung : Datum) (v : Vollzug) (t : Tag) (spezialpraevention : Bool) : Option Ergebnis :=
+def pruefe17 (alterBeiTat : Nat) (entscheidung : Datum) (v : Vollzug) (t : Tag) (spezialpraevention : Bool) : Option (Jgg Ergebnis) :=
   if !gilt .bgbl93_2007 entscheidung then none
-  else if !gilt19 .p17 alterBeiTat entscheidung then none
-  else some (if !zeitErreicht17 v t then .zeitNichtErreicht
-    else if spezialpraevention then .bedingtNachzusehen else .prognoseNichtGuenstig)
+  else some (Jgg.aus (bereich19 .p17 alterBeiTat entscheidung) (if !zeitErreicht17 v t then .zeitNichtErreicht
+    else if spezialpraevention then .bedingtNachzusehen else .prognoseNichtGuenstig))
 
 /-- Beispiel: sechs Monate, Antritt 1. März 2024: nach der Hälfte (drei Monate) und schon darum nach zwei Monaten noch nicht; vier Monate Strafe: nach zwei Monaten erreicht. -/
 theorem jggEntlassung_ein_monat :
@@ -91,9 +86,9 @@ theorem jggEntlassung_ein_monat :
 
 /-- § 17a Abs 1 und 3: Darf eine Sozialnetzkonferenz zur Vorbereitung der Entlassung ausgerichtet werden? Nur mit Zustimmung des Verurteilten. `none`: vor dem 1. Jänner 2016.
     @key p17a/abs1/satz1, p17a/abs3 -/
-def entlassungskonferenz17a (alterBeiTat : Nat) (tag : Datum) (zustimmungDesVerurteilten : Bool) : Option Bool :=
+def entlassungskonferenz17a (alterBeiTat : Nat) (tag : Datum) (zustimmungDesVerurteilten : Bool) : Option (Jgg Bool) :=
   if !gilt .bgbl154_2015 tag then none
-  else some (gilt19 .p17a alterBeiTat tag && zustimmungDesVerurteilten)
+  else some (Jgg.aus (bereich19 .p17a alterBeiTat tag) zustimmungDesVerurteilten)
 
 /- @nicht-modelliert p17a/abs1/satz2: Gelegenheit zur Mitwirkung des Kinder- und Jugendhilfeträgers; Verfahrensrecht ohne eigene Entscheidung. -/
 /- @nicht-modelliert p17a/abs2: Zielvorgabe zum Zeitpunkt der Anregung (Entlassung nach der Hälfte, spätestens zwei Dritteln); keine prüfbare Frist. -/
@@ -107,14 +102,18 @@ inductive Sachverstaendiger where
   | andere
   deriving DecidableEq, Repr
 
-/-- § 17b: Trägt das Gutachten die Prüfung der Aufrechterhaltung der Unterbringung? Kinder- und Jugendpsychiatrie ja; klinische Psychologie nur, wenn ein Psychiater nicht oder nicht rechtzeitig verfügbar ist. `none`: Prüfung vor dem 1. September 2023.
+/-- Trägt das Gutachten? Kinder- und Jugendpsychiatrie ja; klinische Psychologie nur, wenn ein Psychiater nicht oder nicht rechtzeitig verfügbar ist (§ 17b und § 32 Abs 5). -/
+def sachverstaendigerWert (s : Sachverstaendiger) (psychiaterNichtRechtzeitigVerfuegbar : Wertung) : Wertung :=
+  match s with
+  | .kinderUndJugendpsychiatrie => .ja
+  | .klinischePsychologieKindesUndJugendalter => psychiaterNichtRechtzeitigVerfuegbar
+  | .andere => .nein
+
+/-- § 17b: Trägt das Gutachten die Prüfung der Aufrechterhaltung der Unterbringung? `none`: Prüfung vor dem 1. September 2023.
     @key p17b/t1/satz1, p17b/t1/satz2 -/
-def gutachtenGenuegt17b (tag : Datum) (s : Sachverstaendiger) (psychiaterNichtRechtzeitigVerfuegbar : Wertung) : Option Wertung :=
+def gutachtenGenuegt17b (alterBeiTat : Nat) (tag : Datum) (s : Sachverstaendiger) (psychiaterNichtRechtzeitigVerfuegbar : Wertung) : Option (Jgg Wertung) :=
   if !gilt .massnahmen2023 tag then none
-  else some (match s with
-    | .kinderUndJugendpsychiatrie => .ja
-    | .klinischePsychologieKindesUndJugendalter => psychiaterNichtRechtzeitigVerfuegbar
-    | .andere => .nein)
+  else some (Jgg.aus (bereich19 .p17b alterBeiTat tag) (sachverstaendigerWert s psychiaterNichtRechtzeitigVerfuegbar))
 
 /-! ## § 17c: Fallkonferenz -/
 
@@ -124,20 +123,21 @@ def nachJahrestag (ab heute : Datum) : Wertung :=
 
 /-- § 17c Abs 1 Satz 1 und Abs 2: Ist (bei nicht entlassenem Untergebrachten) eine Fallkonferenz fällig? Zehn Jahre Unterbringung wegen einer Jugendstraftat (oder Tat vor 21, § 19 Abs 2), dann jedenfalls alle drei Jahre nach der letzten. `none`: vor dem 1. September 2023.
     @key p17c/abs1/satz1, p17c/abs2 -/
-def fallkonferenzFaellig17c (alterBeiTat : Nat) (unterbringungSeit : Datum) (letzte : Option Datum) (entlassen : Bool) (heute : Datum) : Option Wertung :=
+def fallkonferenzFaellig17c (alterBeiTat : Nat) (unterbringungSeit : Datum) (letzte : Option Datum) (entlassen : Bool) (heute : Datum) : Option (Jgg Wertung) :=
   if !gilt .massnahmen2023 heute then none
-  else some (if entlassen || !gilt19 .p17c alterBeiTat heute then .nein
+  else some (Jgg.aus (bereich19 .p17c alterBeiTat heute) (if entlassen then .nein
     else Wertung.und (nachJahrestag (unterbringungSeit.plusJahre 10) heute)
-      (match letzte with | none => .ja | some l => nachJahrestag (l.plusJahre 3) heute))
+      (match letzte with | none => .ja | some l => nachJahrestag (l.plusJahre 3) heute)))
 
 /-- **Satz (§ 17c):** Grenze bei zehn Jahren; die Wiederholung nach drei Jahren. -/
 theorem jggFallkonferenz_grenze :
-    fallkonferenzFaellig17c 17 ⟨2015, 3, 1⟩ none false ⟨2025, 2, 28⟩ = some .nein ∧
-    fallkonferenzFaellig17c 17 ⟨2015, 3, 1⟩ none false ⟨2025, 3, 1⟩ = some .offen ∧
-    fallkonferenzFaellig17c 17 ⟨2015, 3, 1⟩ none false ⟨2025, 3, 2⟩ = some .ja ∧
-    fallkonferenzFaellig17c 17 ⟨2015, 3, 1⟩ (some ⟨2025, 4, 1⟩) false ⟨2028, 3, 31⟩ = some .nein ∧
-    fallkonferenzFaellig17c 17 ⟨2015, 3, 1⟩ (some ⟨2025, 4, 1⟩) false ⟨2028, 4, 2⟩ = some .ja ∧
-    fallkonferenzFaellig17c 17 ⟨2015, 3, 1⟩ none true ⟨2027, 1, 1⟩ = some .nein := by
+    fallkonferenzFaellig17c 17 ⟨2015, 3, 1⟩ none false ⟨2025, 2, 28⟩ = some (.geregelt .nein) ∧
+    fallkonferenzFaellig17c 17 ⟨2015, 3, 1⟩ none false ⟨2025, 3, 1⟩ = some (.geregelt .offen) ∧
+    fallkonferenzFaellig17c 17 ⟨2015, 3, 1⟩ none false ⟨2025, 3, 2⟩ = some (.geregelt .ja) ∧
+    fallkonferenzFaellig17c 17 ⟨2015, 3, 1⟩ (some ⟨2025, 4, 1⟩) false ⟨2028, 3, 31⟩ = some (.geregelt .nein) ∧
+    fallkonferenzFaellig17c 17 ⟨2015, 3, 1⟩ (some ⟨2025, 4, 1⟩) false ⟨2028, 4, 2⟩ = some (.geregelt .ja) ∧
+    fallkonferenzFaellig17c 17 ⟨2015, 3, 1⟩ none true ⟨2027, 1, 1⟩ = some (.geregelt .nein) ∧
+    fallkonferenzFaellig17c 30 ⟨2015, 3, 1⟩ none false ⟨2027, 1, 1⟩ = some .nichtGeregelt := by
   decide
 
 /-- Wer die Fallkonferenz einberuft. -/
@@ -149,10 +149,7 @@ inductive Einberufer where
 def einberufer17c (inOeffentlicherKrankenanstalt : Bool) : Einberufer :=
   if inOeffentlicherKrankenanstalt then .leiterDerKrankenanstalt else .anstaltsleiter
 
-/-- § 17c Abs 1 Satz 2: Angehörige (§ 72 StGB) dürfen mit Zustimmung des Untergebrachten beigezogen werden.
-    @key p17c/abs1/satz2 -/
-def angehoerigeBeiziehbar17c (zustimmungDesUntergebrachten : Bool) : Bool := zustimmungDesUntergebrachten
-
+/- @nicht-modelliert p17c/abs1/satz2: Angehörige (§ 72 StGB) können mit Zustimmung des Untergebrachten beigezogen werden; die Regel gäbe nur diese Zustimmung zurück. -/
 /- @nicht-modelliert p17c/abs1/satz3: Zweck der Fallkonferenz (Maßnahmen zur Verringerung der Gefahr); keine Entscheidungsregel. -/
 /- @nicht-modelliert p17c/abs1/satz4: Ermächtigung zur Datenübermittlung, datenschutzrechtliche Befugnis. -/
 /- @nicht-modelliert p17c/abs1/satz5: Vertraulichkeits- und Informationspflicht zu den Daten. -/
@@ -169,24 +166,23 @@ theorem jggMonat17 :
 
 /-- **Sätze (§§ 17, 19 Abs 2):** Persönliche Geltung und Ergebnisse der Entlassungsprüfung. -/
 theorem jggEntlassung_tabelle :
-    gilt19 .p17 17 ⟨2024, 1, 1⟩ = true ∧ gilt19 .p17 19 ⟨2024, 1, 1⟩ = true ∧ gilt19 .p17 19 ⟨2015, 1, 1⟩ = false ∧
-    gilt19 .p17 21 ⟨2024, 1, 1⟩ = false ∧ gilt19 .p5z10 19 ⟨2024, 1, 1⟩ = false ∧
     pruefe17 17 ⟨2007, 12, 31⟩ { antritt := ⟨2024, 3, 1⟩, strafzeit := { monate := 4 } } 0 true = none ∧
-    pruefe17 25 ⟨2024, 6, 1⟩ { antritt := ⟨2024, 3, 1⟩, strafzeit := { monate := 4 } } 0 true = none ∧
-    pruefe17 17 ⟨2024, 6, 1⟩ { antritt := ⟨2024, 3, 1⟩, strafzeit := { monate := 4 } } (Datum.toTag ⟨2024, 4, 1⟩) true = some .zeitNichtErreicht ∧
-    pruefe17 17 ⟨2024, 6, 1⟩ { antritt := ⟨2024, 3, 1⟩, strafzeit := { monate := 4 } } (Datum.toTag ⟨2024, 5, 1⟩) true = some .bedingtNachzusehen ∧
-    pruefe17 17 ⟨2024, 6, 1⟩ { antritt := ⟨2024, 3, 1⟩, strafzeit := { monate := 4 } } (Datum.toTag ⟨2024, 5, 1⟩) false = some .prognoseNichtGuenstig := by
+    pruefe17 25 ⟨2024, 6, 1⟩ { antritt := ⟨2024, 3, 1⟩, strafzeit := { monate := 4 } } 0 true = some .nichtGeregelt ∧
+    pruefe17 17 ⟨2024, 6, 1⟩ { antritt := ⟨2024, 3, 1⟩, strafzeit := { monate := 4 } } (Datum.toTag ⟨2024, 4, 1⟩) true = some (.geregelt .zeitNichtErreicht) ∧
+    pruefe17 17 ⟨2024, 6, 1⟩ { antritt := ⟨2024, 3, 1⟩, strafzeit := { monate := 4 } } (Datum.toTag ⟨2024, 5, 1⟩) true = some (.geregelt .bedingtNachzusehen) ∧
+    pruefe17 19 ⟨2024, 6, 1⟩ { antritt := ⟨2024, 3, 1⟩, strafzeit := { monate := 4 } } (Datum.toTag ⟨2024, 5, 1⟩) false = some (.geregelt .prognoseNichtGuenstig) := by
   decide
 
 /-- **Sätze (§§ 17a, 17b, 17c):** -/
 theorem jggKonferenz_tabelle :
-    entlassungskonferenz17a 17 ⟨2015, 12, 31⟩ true = none ∧ entlassungskonferenz17a 17 ⟨2016, 1, 1⟩ true = some true ∧
-    entlassungskonferenz17a 17 ⟨2024, 1, 1⟩ false = some false ∧ entlassungskonferenz17a 25 ⟨2024, 1, 1⟩ true = some false ∧
-    gutachtenGenuegt17b ⟨2023, 8, 31⟩ .kinderUndJugendpsychiatrie .nein = none ∧
-    gutachtenGenuegt17b ⟨2023, 9, 1⟩ .kinderUndJugendpsychiatrie .nein = some .ja ∧
-    gutachtenGenuegt17b ⟨2024, 1, 1⟩ .andere .ja = some .nein ∧
-    einberufer17c true = .leiterDerKrankenanstalt ∧ einberufer17c false = .anstaltsleiter ∧
-    angehoerigeBeiziehbar17c true = true ∧ angehoerigeBeiziehbar17c false = false := by
+    entlassungskonferenz17a 17 ⟨2015, 12, 31⟩ true = none ∧ entlassungskonferenz17a 17 ⟨2016, 1, 1⟩ true = some (.geregelt true) ∧
+    entlassungskonferenz17a 17 ⟨2024, 1, 1⟩ false = some (.geregelt false) ∧ entlassungskonferenz17a 25 ⟨2024, 1, 1⟩ true = some .nichtGeregelt ∧
+    gutachtenGenuegt17b 17 ⟨2023, 8, 31⟩ .kinderUndJugendpsychiatrie .nein = none ∧
+    gutachtenGenuegt17b 17 ⟨2023, 9, 1⟩ .kinderUndJugendpsychiatrie .nein = some (.geregelt .ja) ∧
+    gutachtenGenuegt17b 17 ⟨2024, 1, 1⟩ .andere .ja = some (.geregelt .nein) ∧
+    gutachtenGenuegt17b 19 ⟨2024, 4, 17⟩ .andere .ja = some (.geregelt .nein) ∧
+    gutachtenGenuegt17b 19 ⟨2024, 4, 18⟩ .andere .ja = some .nichtGeregelt ∧
+    einberufer17c true = .leiterDerKrankenanstalt ∧ einberufer17c false = .anstaltsleiter := by
   decide
 
 end AustrianLawLean.JGG.Vollzug
