@@ -27,8 +27,7 @@ Zitate:
   Probezeit, Absehen von der Vollstreckung, bedingte Entlassung, Aufhebung einer Verurteilung, Tilgung, vorläufiges Absehen
   vom Strafvollzug); sie werden im Modell nur als Entscheidungen gezählt, die § 7 nicht ausschließen.
 
-Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Die Prüfung der Zitate mit `zitate.py` steht aus
-(RIS-Fenster).
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Zitate mit `zitate.py` geprüft (23. 12. 2026).
 
 Modelliert werden zwei Regeln des Strafregisters, die ohne Kalender auskommen: die Benachrichtigung des Gerichts nach § 7
 (`benachrichtigungPflicht`) und der Vermerk eines anhängigen Verfahrens nach § 8 Abs 4 (`vermerkPflicht`). Tatsachen sind
@@ -44,7 +43,7 @@ Buchstaben von § 2 Abs 1 Z 4 sind in der geltenden Fassung gelesen; ihre Fassun
 1. Jänner 2010 für Z 4) ist nicht vollständig nachgezeichnet.
 
 Für Mitteilungen und Verfahren, die vor diesen Daten lagen, ist das Modell nicht geprüft: Die früheren Fassungen von § 7 und
-§ 8 Abs 4 sind nicht gelesen. Für solche Sachverhalte gibt das Modell kein Ergebnis aus. Die Übergangsbestimmungen des § 15
+§ 8 Abs 4 sind nicht gelesen. Auf solche Sachverhalte ist das Modell nicht anzuwenden; die Funktionen haben kein Datum als Eingabe. Die Übergangsbestimmungen des § 15
 (Bundespolizeidirektion Wien, Erfassung von Übermittlungen nach § 4 Abs 5) sind gelesen und betreffen die Modellregeln nicht.
 
 Keine Rechtsauskunft. Siehe README.
@@ -93,6 +92,7 @@ Keine Rechtsauskunft. Siehe README.
 * **Fassung:** Gerechnet wird das geltende Recht. Die Novelle BGBl. I Nr. 65/2025 nennt in § 3a, § 9 Abs 3, § 10b Abs 1 und § 10c
   einen Tag, der noch bekanntzumachen ist (ECRIS-TCN); §§ 2, 7 und 8 sind davon nach dem RIS-Text nicht betroffen.
 -/
+-- Modultabelle: §§ 2, 7, 8 StRegG (Benachrichtigung des Gerichts, Vermerk eines anhängigen Verfahrens) | `ausschliessend_beendet_allgemein`, `vermerk_feststehend_nein`
 
 namespace AustrianLawLean.StRegG.Mitteilungen
 
