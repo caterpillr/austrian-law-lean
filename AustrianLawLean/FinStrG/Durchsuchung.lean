@@ -12,7 +12,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 93 `NOR402735
 * **§ 93 Abs 4:** Ohne Anordnung „ausnahmsweise“, wenn wegen Gefahr im Verzug weder eine schriftliche noch eine mündliche einzuholen ist.
 * **§ 93 Abs 5:** „bis zu zwei“ Vertrauenspersonen, „die nicht der gleichen oder einer damit im Zusammenhang stehenden Straftat verdächtigt sind“; auf sie ist zu warten, „sofern hiedurch nicht die Amtshandlung unangemessen verzögert oder ihr Erfolg gefährdet wird“.
 * **§ 93 Abs 6:** Bescheinigung auf Verlangen „sogleich oder doch binnen der nächsten 24 Stunden“.
-* **§ 93 Abs 7:** Wer „in seinem Hausrecht betroffen ist“, kann gegen Anordnung und Durchführung Beschwerde an das Bundesfinanzgericht erheben. Von 2011 bis 2013 (`NOR40123243`) ging sie an die Finanzstrafbehörde zweiter Instanz; bis Ende 2010 (`NOR12043123`) sprach das Gesetz vom „Befehl“ und nannte dieses Recht nicht ausdrücklich.
+* **§ 93 Abs 7:** Wer „in seinem Hausrecht betroffen ist“, kann gegen Anordnung und Durchführung Beschwerde an das Bundesfinanzgericht erheben. Von 2011 bis 2013 (`NOR40123243`) ging sie an die Finanzstrafbehörde zweiter Instanz, für die der Vorsitzende des Berufungssenates entschied. Bis Ende 2010 (`NOR12043123`) hieß es nur: „Über Beschwerden gegen Bescheide nach Abs. 1 entscheidet der Vorsitzende des Berufungssenates“; von der Durchführung und vom Hausrecht sprach Abs 7 nicht. Ende 2013 offene Rechtsmittel hat das Bundesfinanzgericht zu erledigen (§ 265 Abs 1s lit a, `NOR40279952`).
 * **§ 94 Abs 2:** Vorher ist „Gelegenheit zu geben, das Gesuchte herauszugeben“, außer „wenn Gefahr im Verzug ist“.
 * **§ 95:** Auf Verlangen Vorführung in die nächste Amtsräumlichkeit; „nur von Personen desselben Geschlechts und nicht im Beisein von Personen des anderen Geschlechts“.
 * **§ 97:** Befugnisse der Zollorgane nach den Zollvorschriften „bleiben unberührt“.
@@ -21,7 +21,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 93 `NOR402735
 
 Abfragen am 23. Dezember 2026 nach Norm: § 93 (VwGH 82, die jüngsten 25 Dokumente gelesen, dazu nach Absätzen Abs 2 (40), Abs 4 (2), Abs 5 (0), Abs 7 (2); VfGH 20, Justiz 3), § 94 (VfGH 2), § 95 (0), § 97 (VfGH 2). Volltext beim VwGH: »FinStrG UND Hausdurchsuchung UND Finanzordnungswidrigkeit« (9), »FinStrG UND „§ 93“ UND Vertrauensperson« (2), »FinStrG UND Personendurchsuchung« (3). Das Bundesfinanzgericht ist nicht durchsucht.
 
-* **VwGH 97/14/0111** (16. September 2003): Mit dem Verdacht einer Finanzordnungswidrigkeit »kann die Erlassung des Hausdurchsuchungsbefehls« »nicht begründet werden«. **VwGH 97/14/0153:** Beweismittel zählen nur in einem »wegen eines Finanzvergehens mit Ausnahme einer Finanzordnungswidrigkeit durchzuführenden Finanzstrafverfahren«. Der Wortlaut stellt die Ausnahme nur zur Suche nach Personen; `hausdurchsuchung` folgt dem VwGH.
+* **VwGH 97/14/0153** (25. September 2001): Beweismittel zählen nur in einem »wegen eines Finanzvergehens mit Ausnahme einer Finanzordnungswidrigkeit durchzuführenden Finanzstrafverfahren«. **VwGH 97/14/0111** (16. September 2003) hob den Befehl auf, weil kein begründeter Verdacht bestand; als Nebenbemerkung zur Gegenschrift sagt er, mit dem Verdacht einer Finanzordnungswidrigkeit »kann die Erlassung des Hausdurchsuchungsbefehls« »nicht begründet werden«. Der Wortlaut stellt die Ausnahme nur zur Suche nach Personen; `hausdurchsuchung` folgt dem VwGH, `hausdurchsuchungWortlaut` ist die Gegenlesart.
 * **VwGH 2012/16/0005** (ECLI:AT:VWGH:2012:2012160005.X02): Der Verdacht »muss bereits im Zeitpunkt der Anordnung der Hausdurchsuchung vorhanden sein«; auf das erst Gefundene »kommt es für die Beurteilung der Rechtmäßigkeit ihrer Anordnung nicht an«.
 * **VwGH 97/14/0154** (ECLI:AT:VWGH:2001:1997140154.X01): Es gilt »der Grundsatz der Verhältnismäßigkeit«. Wer vorher anbietet, den Ort sofort besichtigen zu lassen, kann die Berechtigung zur Durchsuchung damit berühren (`Hauslage.verhaeltnismaessig`).
 * **VwGH 2010/16/0004** (ECLI:AT:VWGH:2010:2010160004.X01): Dem Wohnungsinhaber müssen die Verdachtsgründe »mitgeteilt werden«.
@@ -39,16 +39,17 @@ Abfragen am 23. Dezember 2026 nach Norm: § 93 (VwGH 82, die jüngsten 25 Dokume
 
 * **Personendurchsuchung bei Finanzordnungswidrigkeiten:** Abs 3 verlangt nur, dass die Person „eines Finanzvergehens verdächtig ist“; Finanzordnungswidrigkeiten sind Finanzvergehen (Lesart 1, `personendurchsuchung`). Lesart 2 (`personendurchsuchungEng`): Die Ausnahme des Abs 2 gilt nach dem Zweck auch hier. Beispiel: Verdacht einer verspäteten Anmeldung. Eine Entscheidung ist mit den oben genannten Abfragen nicht gefunden.
 * **Durchsuchung eines Autos oder Gartens:** § 93 Abs 2 nennt sie nicht; ob sie als Hausdurchsuchung gilt, ist `offen`.
-* **24 Stunden für die Kopie:** gerechnet ab dem Beginn der Durchsuchung. Gegenlesart: ab der mündlichen Anordnung; dann endet die Frist früher.
+* **Suche nach Beweismitteln für eine Finanzordnungswidrigkeit:** Lesart 1 (`hausdurchsuchung`, VwGH): unzulässig. Lesart 2 (`hausdurchsuchungWortlaut`): „mit Ausnahme einer Finanzordnungswidrigkeit“ steht nur bei der Suche nach Personen, für Gegenstände gilt sie nicht. Beispiel: Suche nach Aufzeichnungen zu einer verspäteten Voranmeldung (`hausdurchsuchung_lesarten`).
+* **24 Stunden für die Kopie:** „innerhalb der nächsten 24 Stunden“ zählt ab der mündlichen Anordnung (Lesart 1) oder ab dem Beginn der Durchsuchung (Lesart 2). Beispiel: Anordnung um 8 Uhr, Beginn um 14 Uhr, Zustellung am nächsten Tag um 10 Uhr. Nach Lesart 1 ist das zu spät, nach Lesart 2 rechtzeitig; `kopieNachMuendlicherRechtzeitig` antwortet dann `offen`.
 
 ## Zeitlicher Bereich
 
-* `anordnender` und `beschwerdestelle` nennen ihre Grenztage; davor gilt `anordnender` für Tage ab 1. Jänner 1986. Funktionen ohne Tag geben die heutige Fassung wieder.
+* `anordnender` und `beschwerdestelle` nennen ihre Grenztage; davor gelten sie für Tage ab 1. Jänner 1986. Bei `beschwerdestelle` ist der Tag der Entscheidung über die Beschwerde gemeint. Funktionen ohne Tag geben die heutige Fassung wieder.
 
 ## Nicht modelliert
 
 * Beschwerde gegen eine Personendurchsuchung: Abs 7 nennt nur, wer in seinem Hausrecht betroffen ist.
-
+* Die Frist der Beschwerde: ein Monat (§ 150 Abs 2).
 * Schonende Durchführung (§ 94 Abs 1), Beiziehung des Inhabers oder anderer Erwachsener (Abs 3 und 4), Öffnen von Räumen (Abs 5), Ausschluss störender Vertrauenspersonen, die Niederschrift, Hinterlegung bei Abwesenheit.
 * Durchsuchungen nach Zollrecht (§ 97). Was mit Funden geschieht: `Beschlagnahme.Grundlage`.
 * Ob ein Verdacht begründet und der Eingriff verhältnismäßig ist: Eingaben.
@@ -56,7 +57,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 93 (VwGH 82, die jüngsten 25 Dokume
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 93 bis 95, 97 FinStrG (Hausdurchsuchung, Personendurchsuchung, Vertrauenspersonen, Beschwerde), VwGH 97/14/0111, 97/14/0153, 2012/16/0005, 97/14/0154 | `finstrg_hausdurchsuchung_beispiele`, `geschaeftsraum_wie_wohnung`, `finstrg_personendurchsuchung_beispiele`, `finstrg_vertrauensperson_beispiele`
+-- Modultabelle: §§ 93 bis 95, 97 FinStrG (Hausdurchsuchung, Personendurchsuchung, Vertrauenspersonen, Beschwerde), VwGH 97/14/0111, 97/14/0153, 2012/16/0005, 97/14/0154 | `finstrg_hausdurchsuchung_beispiele`, `geschaeftsraum_wie_wohnung`, `finstrg_personendurchsuchung_beispiele`, `finstrg_vertrauensperson_beispiele`, `hausdurchsuchung_lesarten`
 
 namespace AustrianLawLean.FinStrG.Durchsuchung
 
@@ -115,9 +116,13 @@ structure Hauslage where
   anordnung : Anordnung
   deriving DecidableEq, Repr
 
-/-- § 93 Abs 1, 2 und 4: Ist die Hausdurchsuchung zulässig? Der Verdacht muss schon bei der Anordnung bestehen; was erst gefunden wird, zählt nicht. Bei einer bloßen Finanzordnungswidrigkeit ist sie auch zur Suche nach Beweismitteln unzulässig (VwGH 97/14/0111). -/
+/-- § 93 Abs 1, 2 und 4: Ist die Hausdurchsuchung zulässig? Der Verdacht muss schon bei der Anordnung bestehen; was erst gefunden wird, zählt nicht. Bei einer bloßen Finanzordnungswidrigkeit ist sie auch zur Suche nach Beweismitteln unzulässig (so der VwGH, 97/14/0153; Gegenlesart `hausdurchsuchungWortlaut`). -/
 def hausdurchsuchung (l : Hauslage) : Wertung :=
   Wertung.und (Wertung.ofBool !l.nurOrdnungswidrigkeit) <| Wertung.und (Wertung.oder l.personDarin (Wertung.oder l.verfallsgegenstaende l.beweismittel)) (Wertung.und l.verhaeltnismaessig (anordnungGedeckt l.anordnung))
+
+/-- Gegenlesart nach dem Wortlaut: Die Ausnahme für Finanzordnungswidrigkeiten gilt nur für die Suche nach einer verdächtigen Person, nicht für die Suche nach Gegenständen. -/
+def hausdurchsuchungWortlaut (l : Hauslage) : Wertung :=
+  Wertung.und (Wertung.oder (Wertung.und (Wertung.ofBool !l.nurOrdnungswidrigkeit) l.personDarin) (Wertung.oder l.verfallsgegenstaende l.beweismittel)) (Wertung.und l.verhaeltnismaessig (anordnungGedeckt l.anordnung))
 
 /-- Musterfall: schriftlich angeordnete Suche nach einer zweiten Buchhaltung. -/
 def musterHaus : Hauslage := ⟨false, .nein, .nein, .ja, .ja, .schriftlich⟩
@@ -127,6 +132,13 @@ theorem finstrg_hausdurchsuchung_beispiele :
     hausdurchsuchung musterHaus = .ja ∧ hausdurchsuchung { musterHaus with beweismittel := .nein } = .nein ∧ hausdurchsuchung { musterHaus with beweismittel := .nein, personDarin := .ja } = .ja ∧ hausdurchsuchung { musterHaus with beweismittel := .nein, verfallsgegenstaende := .ja } = .ja ∧
     hausdurchsuchung { musterHaus with nurOrdnungswidrigkeit := true } = .nein ∧ hausdurchsuchung { musterHaus with verhaeltnismaessig := .nein } = .nein ∧ hausdurchsuchung { musterHaus with anordnung := .muendlich .ja } = .ja ∧ hausdurchsuchung { musterHaus with anordnung := .muendlich .nein } = .nein ∧
     hausdurchsuchung { musterHaus with anordnung := .keine .ja } = .ja ∧ hausdurchsuchung { musterHaus with anordnung := .keine .nein } = .nein ∧ hausdurchsuchung { musterHaus with anordnung := .keine .offen } = .offen := by
+  decide
+
+/-- Wo sich die Lesarten trennen: bei der Suche nach Beweismitteln für eine bloße Finanzordnungswidrigkeit. Bei der Suche nach der Person stimmen sie überein. -/
+theorem hausdurchsuchung_lesarten :
+    hausdurchsuchung { musterHaus with nurOrdnungswidrigkeit := true } = .nein ∧ hausdurchsuchungWortlaut { musterHaus with nurOrdnungswidrigkeit := true } = .ja ∧ hausdurchsuchungWortlaut musterHaus = .ja ∧
+    hausdurchsuchungWortlaut { musterHaus with nurOrdnungswidrigkeit := true, beweismittel := .nein, personDarin := .ja } = .nein ∧ hausdurchsuchungWortlaut { musterHaus with beweismittel := .nein, personDarin := .ja } = .ja ∧
+    hausdurchsuchungWortlaut { musterHaus with beweismittel := .nein } = .nein ∧ hausdurchsuchungWortlaut { musterHaus with beweismittel := .nein, verfallsgegenstaende := .ja } = .ja ∧ hausdurchsuchungWortlaut { musterHaus with verhaeltnismaessig := .nein } = .nein ∧ hausdurchsuchungWortlaut { musterHaus with anordnung := .keine .nein } = .nein := by
   decide
 
 /-- § 93 Abs 2: Ist die Durchsuchung dieses Raums eine Hausdurchsuchung nach dem FinStrG? Auch „Wirtschafts-, Gewerbe- oder Betriebsräume“ zählen. Andere Orte (Auto, Garten) nennt Abs 2 nicht. -/
@@ -186,15 +198,21 @@ theorem finstrg_personendurchsuchung_beispiele :
 
 /-! ## Rechte während der Durchsuchung (§§ 93 Abs 1, 5 und 6, 94) -/
 
-/-- § 93 Abs 1: Ist die Kopie der Anordnung nach einer mündlichen Anordnung rechtzeitig zugestellt („innerhalb der nächsten 24 Stunden“, gerechnet ab dem Beginn der Durchsuchung)? Eine schriftliche ist einem anwesenden Betroffenen schon „bei Beginn der Durchsuchung auszuhändigen“. -/
-def kopieNachMuendlicherRechtzeitig (beginn zustellung : Zeitpunkt) : Bool := StGG.Hausrecht.zustellfrist.haelt beginn zustellung
+/-- § 93 Abs 1: Ist die Kopie nach einer mündlichen Anordnung rechtzeitig zugestellt („innerhalb der nächsten 24 Stunden“)? Das Gesetz sagt nicht, ob ab der mündlichen Anordnung oder ab dem Beginn der Durchsuchung zu rechnen ist. Führt beides zum selben Ergebnis, gilt es, sonst `offen`. Eine
+    schriftliche ist einem anwesenden Betroffenen schon „bei Beginn der Durchsuchung auszuhändigen“. -/
+def kopieNachMuendlicherRechtzeitig (anordnung beginn zustellung : Zeitpunkt) : Wertung :=
+  match StGG.Hausrecht.zustellfrist.haelt anordnung zustellung, StGG.Hausrecht.zustellfrist.haelt beginn zustellung with
+  | true, true => .ja
+  | false, false => .nein
+  | _, _ => .offen
 
 /-- § 93 Abs 6: Ist die Bescheinigung über Vornahme, Gründe und Ergebnis rechtzeitig ausgefolgt („sogleich oder doch binnen der nächsten 24 Stunden“ nach dem Verlangen)? -/
 def bescheinigungRechtzeitig (verlangen ausfolgung : Zeitpunkt) : Bool := StGG.Hausrecht.zustellfrist.haelt verlangen ausfolgung
 
-/-- Beispiele: Beginn oder Verlangen am 2. März 2026 um 8 Uhr. -/
+/-- Beispiele: mündliche Anordnung und Verlangen am 2. März 2026 um 8 Uhr, Beginn der Durchsuchung um 14 Uhr. -/
 theorem finstrg_durchsuchung_fristen :
-    kopieNachMuendlicherRechtzeitig (.um ⟨2026, 3, 2⟩ 8 0) (.um ⟨2026, 3, 3⟩ 8 0) = true ∧ kopieNachMuendlicherRechtzeitig (.um ⟨2026, 3, 2⟩ 8 0) (.um ⟨2026, 3, 3⟩ 8 1) = false ∧
+    kopieNachMuendlicherRechtzeitig (.um ⟨2026, 3, 2⟩ 8 0) (.um ⟨2026, 3, 2⟩ 14 0) (.um ⟨2026, 3, 3⟩ 8 0) = .ja ∧ kopieNachMuendlicherRechtzeitig (.um ⟨2026, 3, 2⟩ 8 0) (.um ⟨2026, 3, 2⟩ 14 0) (.um ⟨2026, 3, 3⟩ 8 1) = .offen ∧
+    kopieNachMuendlicherRechtzeitig (.um ⟨2026, 3, 2⟩ 8 0) (.um ⟨2026, 3, 2⟩ 14 0) (.um ⟨2026, 3, 3⟩ 14 0) = .offen ∧ kopieNachMuendlicherRechtzeitig (.um ⟨2026, 3, 2⟩ 8 0) (.um ⟨2026, 3, 2⟩ 14 0) (.um ⟨2026, 3, 3⟩ 14 1) = .nein ∧
     bescheinigungRechtzeitig (.um ⟨2026, 3, 2⟩ 8 0) (.um ⟨2026, 3, 3⟩ 8 0) = true ∧ bescheinigungRechtzeitig (.um ⟨2026, 3, 2⟩ 8 0) (.um ⟨2026, 3, 3⟩ 8 1) = false := by
   decide +kernel
 
@@ -228,16 +246,20 @@ theorem finstrg_vertrauensperson_beispiele :
 /-- Wer über die Beschwerde entscheidet. -/
 inductive Beschwerdestelle where
   | bundesfinanzgericht
+  /-- Finanzstrafbehörde zweiter Instanz; für sie entscheidet der Vorsitzende des Berufungssenates. -/
   | finanzstrafbehoerdeZweiterInstanz
+  /-- Vorsitzender des Berufungssenates, der über Rechtsmittel gegen Erkenntnisse des zuständigen Spruchsenates zu entscheiden hätte. -/
+  | vorsitzenderDesBerufungssenates
   deriving DecidableEq, Repr
 
-/-- § 93 Abs 7: Wohin geht die Beschwerde dessen, der in seinem Hausrecht betroffen ist? Seit 1. Jänner 2014 an das Bundesfinanzgericht, ab 2011 an die Finanzstrafbehörde zweiter Instanz. `none`: Vor 2011 nannte Abs 7 dieses Recht nicht ausdrücklich, das Modell sagt dazu nichts. -/
-def beschwerdestelle (tag : Datum) : Option Beschwerdestelle :=
-  if seit .bundesfinanzgericht2014 tag then some .bundesfinanzgericht else if seit .novelle2011 tag then some .finanzstrafbehoerdeZweiterInstanz else none
+/-- § 93 Abs 7, § 265 Abs 1s lit a: Wer entscheidet über die Beschwerde gegen eine Hausdurchsuchung, wenn die Entscheidung am Tag `tag` fällt? Seit 1. Jänner 2014 das Bundesfinanzgericht, auch über Rechtsmittel, die am 31. Dezember 2013 offen waren (ausgenommen Entscheidungen, die davor
+    schon verkündet waren). Von 2011 bis 2013 die Finanzstrafbehörde zweiter Instanz. Davor der Vorsitzende des Berufungssenates; damals sprach Abs 7 nur von Beschwerden gegen den Bescheid, nicht gegen die Durchführung. -/
+def beschwerdestelle (tag : Datum) : Beschwerdestelle :=
+  if seit .bundesfinanzgericht2014 tag then .bundesfinanzgericht else if seit .novelle2011 tag then .finanzstrafbehoerdeZweiterInstanz else .vorsitzenderDesBerufungssenates
 
 /-- Grenztage 2011 und 2014. -/
 theorem durchsuchung_beschwerde_grenztage :
-    beschwerdestelle ⟨2010, 12, 31⟩ = none ∧ beschwerdestelle ⟨2011, 1, 1⟩ = some .finanzstrafbehoerdeZweiterInstanz ∧ beschwerdestelle ⟨2013, 12, 31⟩ = some .finanzstrafbehoerdeZweiterInstanz ∧ beschwerdestelle ⟨2014, 1, 1⟩ = some .bundesfinanzgericht := by
+    beschwerdestelle ⟨2010, 12, 31⟩ = .vorsitzenderDesBerufungssenates ∧ beschwerdestelle ⟨2011, 1, 1⟩ = .finanzstrafbehoerdeZweiterInstanz ∧ beschwerdestelle ⟨2013, 12, 31⟩ = .finanzstrafbehoerdeZweiterInstanz ∧ beschwerdestelle ⟨2014, 1, 1⟩ = .bundesfinanzgericht := by
   decide +kernel
 
 end AustrianLawLean.FinStrG.Durchsuchung

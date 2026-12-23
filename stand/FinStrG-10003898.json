@@ -594,7 +594,8 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/FinStrG/Geltung.lean",
-        "AustrianLawLean/FinStrG/Datentraeger.lean"
+        "AustrianLawLean/FinStrG/Datentraeger.lean",
+        "AustrianLawLean/FinStrG/Durchsuchung.lean"
       ],
       "notiz": "Abs 1h, 1p, 1w; Tage des Inkrafttretens"
     },

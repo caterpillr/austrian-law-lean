@@ -8,8 +8,9 @@ Branch `finstrg-paket-6`. Kein Mensch hat die rechtliche Richtigkeit geprüft.
 * `FinStrG/Datentraeger.lean`: §§ 92a bis 92h, § 265 Abs 10 lit b (Handy und Computer, seit 2026).
 * `FinStrG/Durchsuchung.lean`: §§ 93 bis 95, 97 (Hausdurchsuchung, Personendurchsuchung, Vertrauenspersonen, Beschwerde).
 * `Fragen/FinanzstrafrechtErmittlung.lean`: sieben Fragen.
+* `site/fehler/finstrg-92a-92b-92d-92g-verweise-datentraeger.md`: vier Verweise auf die falsche Stelle.
 
-Wiederverwendet: `StPO.Sicherstellung` (Vergleich zum Handy), `StGG.Hausrecht` (24 Stunden, Raumarten), `BAO.Fristen` (14 Tage), das Bankgeheimnis nach § 38 BWG (Brücke `bankgeheimnis_wie_38_bwg`), `Geltung`.
+Wiederverwendet: `StGG.Hausrecht` (24 Stunden, Raumarten), `BAO.Fristen` (14 Tage), das Bankgeheimnis nach § 38 BWG (Brücke `bankgeheimnis_wie_38_bwg`), `Geltung`.
 
 ## Wort für Wort mit dem Text verglichen
 
@@ -37,12 +38,15 @@ Wiederverwendet: `StPO.Sicherstellung` (Vergleich zum Handy), `StGG.Hausrecht` (
 | `zuzuziehen`, `aufVertrauenspersonWarten` | § 93 Abs 5 | „bis zu zwei“; „sofern hiedurch nicht die Amtshandlung unangemessen verzögert oder ihr Erfolg gefährdet wird“ |
 | `beschwerdestelle` | § 93 Abs 7 | „in seinem Hausrecht betroffen ist“ |
 
-Nicht aus dem Gesetz, sondern aus der Rechtsprechung: wer den Bescheid bekämpfen darf (`darfBeschlagnahmeAnfechten`, VwGH Ra 2026/16/0048, VfGH E 555/2020), an wen zurückzugeben ist (VwGH 2003/16/0119), dass eine Finanzordnungswidrigkeit auch für die Suche nach Beweismitteln nicht reicht (VwGH 97/14/0111, 97/14/0153), dass die Hausdurchsuchung verhältnismäßig sein muss (VwGH 97/14/0154) und dass die Bankschranke nicht gilt, wenn die Bank selbst verdächtig ist (VwGH 96/15/0267).
+Nach dem Review kamen dazu: `bankschranke` (§ 89 Abs 4 Satz 2), `ohneAnordnungMoeglich` (§ 92b Abs 5 Satz 1), `abgesondertAnfechtbar` (§ 92 Satz 3, § 92b Abs 9, § 92e Abs 6), `nachVernichtungsantrag` (§ 92h Abs 5 Satz 2) und die Gegenlesarten unten.
+
+Nicht aus dem Gesetz, sondern aus der Rechtsprechung: wer den Bescheid bekämpfen darf (`darfBeschlagnahmeAnfechten`, VwGH Ra 2026/16/0048, VfGH E 555/2020), an wen zurückzugeben ist (VwGH 2003/16/0119), dass eine Finanzordnungswidrigkeit auch für die Suche nach Beweismitteln nicht reicht (VwGH 97/14/0153, als Nebenbemerkung 97/14/0111), dass die Hausdurchsuchung (VwGH 97/14/0154) und die Beschlagnahme zur Sicherung des Verfalls (VwGH 88/16/0075) verhältnismäßig sein müssen.
 
 ## Befunde
 
 * **Handy seit 2026 nur mit Anordnung des Vorsitzenden eines Spruchsenates.** In laufenden Verfahren gilt das für jede Beschlagnahme, die ab 1. Jänner 2026 angeordnet wird.
-* **Bei drohendem Verlust darf die Finanzstrafbehörde auch hineinschauen;** die Kriminalpolizei darf im selben Fall nach der Lesart in `StPO.Sicherstellung` nur sicherstellen.
+* **Kein sofortiger Zugriff auf Daten ohne zulässige Beschlagnahme.** Bei Gefahr im Verzug und drohendem Verlust darf die Finanzstrafbehörde vorläufig hineinschauen.
+* **Unterlagen zur Information der Steuerberaterin waren bis 1. August 2016 auch ohne Bezug zur Verteidigung geschützt,** seither nicht mehr.
 * **Verweise im Gesetz, die nicht passen:** § 92g verweist auf § 92b Abs 5; das Vorbild § 115k StPO meint die neuerliche Anordnung, und die steht im FinStrG in Abs 6. Drei weitere falsche Verweise (§ 92a Abs 2 Z 1, § 92b Abs 5, § 92d Abs 1) ändern am Ergebnis nichts.
 * **Geschäftsräume sind bei der Hausdurchsuchung wie Wohnungen geschützt.**
 * **Der Eigentümer darf den Bescheid bekämpfen, der Leasingnehmer nicht;** zurückgegeben wird die Sache dem, dem sie abgenommen wurde.
@@ -53,10 +57,14 @@ Nicht aus dem Gesetz, sondern aus der Rechtsprechung: wer den Bescheid bekämpfe
 * **Zugriff nach § 92g:** Abs 6 mitgelesen. Gegenlesart `zugriffErlaubtWortlaut`.
 * **Beweis nach späterer Aufhebung (§ 92f):** `offen`.
 * **Personendurchsuchung bei bloßer Finanzordnungswidrigkeit:** zulässig, weil § 93 Abs 3 sie nicht ausnimmt. Gegenlesart `personendurchsuchungEng`.
-* **Abwesenheit bei der Beschlagnahme (§ 89 Abs 5):** zählt nur beim Verschwiegenen.
-* **Verschlossener Brief bei der Post:** § 89 Abs 9 geht Abs 8 vor.
-* **24 Stunden** laufen ab der Beschlagnahme oder dem Beginn der Durchsuchung, nicht schon ab der mündlichen Anordnung.
-* **Gefahr im Verzug:** Der VwGH verwendet zwei Maßstäbe (96/16/0227 und 90/16/0008); das Modell nimmt das Ergebnis als Eingabe.
+* **Bank selbst verdächtig (§ 89 Abs 4 Satz 2):** seit August 2016 `offen`, wo sich die Lesarten trennen (`bankschranke`).
+* **Abwesenheit bei der Beschlagnahme (§ 89 Abs 5):** zählt nur beim Verschwiegenen. Gegenlesart `zuVersiegelnWeit`.
+* **Verschlossener Brief bei der Post:** § 89 Abs 9 geht Abs 8 vor. Gegenlesart `sendungLaesstZuNebeneinander`.
+* **Abschrift aus den Büchern (§ 92 Satz 2):** nur Verdunkelungs- und Verabredungsgefahr zählen. Gegenlesart `abschriftMitEinsicht`.
+* **24 Stunden** ab der mündlichen Anordnung oder ab der Beschlagnahme oder Durchsuchung: `offen`, wo es darauf ankommt.
+* **Suche nach Beweismitteln für eine Finanzordnungswidrigkeit:** nach dem VwGH unzulässig. Gegenlesart `hausdurchsuchungWortlaut`.
+* **Unvollständige schriftliche Anordnung (§ 92b Abs 4), Daten in der Cloud ohne Anordnung (§ 92b Abs 5), Rechtsmittel Nichtbeschuldigter gegen Entscheidungen zur Auswertung:** `offen`.
+* **Gefahr im Verzug:** Der VwGH verwendet zwei Formeln, in 96/16/0227 beide im selben Absatz; das Modell nimmt das Ergebnis als Eingabe.
 
 ## Gesucht
 
