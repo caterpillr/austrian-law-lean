@@ -53,6 +53,13 @@ def rechtzeitigNachVerordnung (verordnungsMonate : Option Nat) (faelligkeit tag 
   | none => none
   | some n => some (tag.le (faelligkeit.plusMonate n))
 
+/-- Inkrafttreten des Gesetzes (Oö. Aufzugsgesetz 1998 (Inkrafttreten 1. Jänner 1999), Schlussbestimmung im Geltungsbeginn). Für Fälligkeiten davor gibt das Gesetz kein Urteil. -/
+def inkrafttreten : Grundlagen.Datum := ⟨1999, 1, 1⟩
+
+/-- Wie `rechtzeitigNachVerordnung`, aber nur für Fälligkeiten ab dem Inkrafttreten; davor `none` (nicht geregelt). -/
+def rechtzeitigAbInkraft (verordnungsMonate : Option Nat) (faelligkeit tag : Grundlagen.Datum) : Option Bool :=
+  if faelligkeit.lt inkrafttreten then none else rechtzeitigNachVerordnung verordnungsMonate faelligkeit tag
+
 /-! ## Beispiele und Sätze -/
 
 /-- Ohne Verordnungsfrist ergibt sich kein Urteil („nicht geregelt“ ist nicht „rechtzeitig“). -/
@@ -66,5 +73,11 @@ example : rechtzeitigNachVerordnung (some 12) ⟨2026, 1, 15⟩ ⟨2027, 1, 16�
 theorem ohne_eingabe_kein_ja (f t : Grundlagen.Datum) : rechtzeitigNachVerordnung none f t ≠ some true := by
   intro h
   cases h
+
+/-- Vor dem Inkrafttreten kein Urteil, auch bei einer Eingabe. -/
+example : rechtzeitigAbInkraft (some 12) ⟨1998, 12, 31⟩ ⟨1999, 12, 31⟩ = none := by decide
+
+/-- Ab dem Inkrafttreten gilt die Eingabe (am gleichen Tag des Folgejahres noch rechtzeitig). -/
+example : rechtzeitigAbInkraft (some 12) inkrafttreten ⟨2000, 1, 1⟩ = some true := by decide
 
 end AustrianLawLean.OoeAufzG.Pruefung
