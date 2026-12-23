@@ -88,6 +88,30 @@ siehe unten).
   Universitätsgesetz, übertragen auf die Berufsreifeprüfung: **Analogie** des Gerichts). Im Modell ist die
   Gleichwertigkeit nach § 8b Abs 2 eine `Wertung` (Eingabe).
 
+## Materialien
+
+Gelesen am 23. Dezember 2026; Ausschussberichte nicht gelesen.
+
+* **§ 3 Abs 2, Verweis ‚Abs. 3 Z 2‘** (Issue #1052, zweite Stelle): In der Fassung vom 1. April 2017 (`NOR40173182`)
+  stand dort „Abs. 1 Z 3 bzw. Z 4“. Der Initiativantrag 2017/A XXV. GP, Begründung ‚Zu Z 2 (§ 3 Abs. 2)‘
+  (https://www.parlament.gv.at/dokument/XXV/A/2017/fnameorig_619243.html), beschreibt § 3 Abs 3 Z 2 (Projektarbeit
+  statt Klausurarbeit im Fachbereich) und sagt, eine Anrechnung gleichwertiger Projektarbeiten sei bisher nicht
+  vorgesehen ‚und soll durch eine Ausweitung des Zitats in § 3 Abs. 2 auch auf die Bestimmung des Abs. 3 Z 2
+  ermöglicht werden.‘ Danach ist der Verweis gewollt, kein Redaktionsfehler. Im Modell ohne Folge: Der Fachbereich ist
+  eine Teilprüfung, gleich in welcher Form (`entfallBerechtigt`).
+* **§ 7 Abs 4, zwei Monate und drei Wiederholungen** (Issue #1053): ErläutRV 682 BlgNR XXV. GP, ‚Zu Z 6 und 7 (§ 7
+  Abs. 4 und § 8a Abs. 5)‘ (https://www.parlament.gv.at/dokument/XXV/I/682/fnameorig_423801.html): ‚Im
+  Wiederholungsfall kann bereits nach zwei Monaten angetreten werden (vgl. die analoge Bestimmung des § 16 Abs. 1 der
+  Externistenprüfungsverordnung). Es bestehen drei Wiederholungsmöglichkeiten (vgl. § 16 Abs. 1 und 2 der
+  Externistenprüfungsverordnung und § 40 Abs. 1 SchUG).‘ § 16 der Externistenprüfungsverordnung (`NOR40253240`,
+  Fassung vom 23. Dezember 2026, nicht die damalige) nennt für die Wiederholung einen Termin, der „nicht weniger als
+  zwei Monate und nicht mehr als vier Monate später liegt“, und nach nicht bestandener Wiederholung „höchstens zwei
+  weiteren Wiederholungen“. Das stützt die Zahl drei (vier Antritte). Ob je Teilprüfung gezählt wird, sagen die
+  Erläuterungen nicht ausdrücklich (Annahme 2 stützt sich auf „jeweils“); ab welchem Tag die zwei Monate laufen,
+  sagen weder sie noch § 16 (Annahme 1 bleibt Lesart). § 40 Abs 1 SchUG nicht gelesen.
+* **Frühere Fassung des § 7 Abs 4** (am 1. Jänner 2012, `NOR40100905`): „nach Ablauf von drei Monaten höchstens
+  zweimal“. Das Modell rechnet nur die geltende Fassung; für frühere Antritte gelten seine Zahlen nicht.
+
 ## Befunde
 
 * **Entfall nur über die Verordnung, nur Fremdsprache und Fachbereich (`entfall_nur_nach_verordnung`,
@@ -154,9 +178,11 @@ legt nach dem Wortlaut nur fest, welche Prüfungen das sind.
 ## Nicht modelliert
 
 * Inhalt, Dauer und Form der Teilprüfungen (fünf Stunden, viereinhalb Stunden, mündlich und schriftlich), die Wahlfreiheit
-  der Fremdsprache, Projektarbeit (§ 3 Abs 3), die Verordnung über den Ersatz von Prüfungsgebieten (BGBl. II Nr. 268/2000;
-  nicht geprüft), Verweis „Abs. 3 Z 2“ in § 3 Abs 2 (§ 3 Abs 3 Z 2 beschreibt nur die Projektarbeit als Form der Fachbereichsprüfung und ist
-  keine eigene Teilprüfung: mutmaßlicher Verweisfehler im Gesetzestext, im Modell ohne Folge).
+  der Fremdsprache, Projektarbeit (§ 3 Abs 3; der Entfall nach § 3 Abs 2 erfasst sie mit dem Fachbereich, siehe
+  „Materialien“), die Verordnung über den Ersatz von Prüfungsgebieten (BGBl. II Nr. 268/2000; nicht geprüft).
+* Ob neben § 7 Abs 4 über § 1 Abs 3 weitere Regeln des § 16 der Externistenprüfungsverordnung gelten (etwa die
+  Höchstfrist von vier Monaten oder der Termin nach den Hauptferien), und die frühere Fassung des § 7 Abs 4 (siehe
+  „Materialien“).
 * Prüfungskommission, Vorsitz, Termine (§§ 5, 6 Abs 1 bis 4), Lehrgänge und ihre Anerkennung (§§ 8, 8a), Zeugnisse
   (§ 9a), Prüfungsgebühren und Abgeltung (§ 11), Übergangsbestimmungen (§§ 11b, 11c).
 * Widerspruch (§ 10 mit §§ 70, 71 SchUG; zwei Wochen, begründeter Antrag beim Vorsitzenden; nicht gegen die
