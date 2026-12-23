@@ -126,7 +126,7 @@ je Partner, maßgeblich ist die am Versuchsbeginn geltende Liste.
 
 Frühere Fassungen der modellierten Bestimmungen: § 1a (2004: ‚eine bildlich dokumentierte Schwangerschaft‘ ohne ‚intakte‘,
 ohne eingetragene Partnerschaft; BGBl. I Nr. 3/2010 und 35/2015 haben ihn geändert), § 4 (bis 2015 eine Altersgrenze
-ohne die Partnerin, `NOR40115347`; davor `NOR40051549`, `NOR12057332`), § 5b (seit 2010). `meldungRechtzeitig` und
+ohne die Partnerin; davor `NOR40051549`, `NOR12057332`), § 5b (seit 2010). `meldungRechtzeitig` und
 `rueckforderung` rechnen nur das geltende Recht; für Versuche vor 2010 gab es keine Meldepflicht in dieser Form.
 
 ## Befunde
