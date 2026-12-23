@@ -41,3 +41,31 @@ Blind (e): § 9 kennt keine Ermäßigung im Einzelfall; Abs 2 verlangt aber „a
 19. **Klasse 3** Tabelle 4 nennt ein Beispiel „1 001 Cent“, das es nicht gibt. „Im Befund genannt“ (NÖ § 5, OÖ § 9): `site/befunde.md` hat keinen Eintrag.
 20. **Klasse 3** `ja_nur_mit_anhoerung` entfaltet nur die Definition und ist nicht als „ausgewiesen“ markiert. K, OÖ und Tirol haben keinen nicht-trivialen Satz (AGENTS 2, Quelle B).
 21. **Klasse 4** Eigene Wörter in „…“ („nein“, „nicht geregelt“; Hausstil ‚…‘); Abschnitte `## Rechtsprechung`/`## Befunde`/`## Nicht modelliert`, Zeile `-- Modultabelle:` und Import in `AustrianLawLean.lean` fehlen; Frage „Wie viel …“ antwortet mit „Ja“.
+
+## Erledigung
+
+| Nr | Befund | Erledigung |
+|---|---|---|
+| 1 | K: vollständig geleistet fehlt | `rueckerstattungPflicht` hat die Eingabe `vollstaendigGeleistet`; Teilzahlung nach Satz 2 ‚nein‘ (Lesart im Kopf) |
+| 2 | K: „keine frühere Fassung“ falsch | Kopf korrigiert: § 12 seit 1.9.2012 unverändert, andere §§ 2, 3, 5 bis 9, 15 mit Fassungsdaten aus L7 |
+| 3 | K: Befreiung mit eigenem Einkommen falsch zugeordnet | Kopf und PRUEFBLATT: § 9 Abs 6 befreit die Gemeinde, Abs 7 sieht den Beitrag |
+| 4 | K: § 9 Abs 7 verweist auf § 12 Abs 3 | im Kopf unter „Nicht modelliert“ genannt |
+| 5 | K: Erlass-Frage und Funktion | Frage umformuliert (Befugnis); Antwort mit Anhörung und Grund |
+| 6 | K: `rueckerstattungBetrag := none` als Konstante | Konstante gestrichen, nur im Kopf erwähnt |
+| 7 | NÖ: `nein` aus Schweigen | Zwei Wertungen (sozial, förderungswürdig), Oder; über der Hälfte ‚nein‘ nur als ‚nach Abs 4 nicht gedeckt‘ |
+| 8 | NÖ: voller Erlass | voller Erlass jetzt ‚offen‘ (Lesart, Gegenindiz § 13 Abs 3 Z 4 im Kopf) |
+| 9 | NÖ: Fassung vor 2020 | `NOeFassung` mit drei Ständen; vor 2015 `none`, 2015 bis 2020 wie heute (Lesart) |
+| 10 | NÖ: „oder“ im Wortlaut | Kopf: Zwei Gruppen als Alternativen, ausdrücklich Lesart |
+| 11 | NÖ: Abschnitt III und Musikschulplan | §§ 12 ff. und § 10 korrigiert |
+| 12 | OÖ: § 9 Z 5 „Sitzgemeinde“ | Paraphrase ohne Anführungszeichen, Gemeinde-eigene geförderte Musikschule |
+| 13 | OÖ: § 3a gibt es nicht | ersetzt durch §§ 3 und 4; Fassungsdatum § 13 (24.12.2021) in PRUEFBLATT |
+| 14 | TMG: Land bekommt Einnahmen | Frage: Gemeinde-Anteil; Land behält nichts (§ 9 Abs 4) |
+| 15 | TMG: § 11 regelt kein Schulgeld | PRUEFBLATT berichtigt, Schulgeld für Gemeindemusikschulen in § 13 |
+| 16 | TMG: Rest und Null | `anteilCent` liefert `Option`, Gesamtleistung null: `none`; Rest im Kopf genannt |
+| 17 | TMG: familiäre Gesichtspunkte | im Kopf als Lesart |
+| 18 | PRUEFBLATT Überschriften | Überschriften aus dem Text übernommen; nicht eindeutige als „erschlossen“ gekennzeichnet |
+| 19 | Tabelle 4 „1 001 Cent“, Befund-Hinweis | Beispiel gestrichen; Befundhinweis nur, wo `site/befunde.md` einen Eintrag hat |
+| 20 | `ja_nur_mit_anhoerung` ohne Ausweisung | als ausgewiesen gekennzeichnet; keine weitere Behauptung |
+| 21 | Stil, Fehlendes | Wörter ‚…‘, Abschnitte Rechtsprechung und Befunde, Modultabelle, Import, Fragen mit Ja/Nein |
+
+Zusätzlich aus dem Gate: `zeit` verlangt einen Abschnitt „Geltungsbeginn“ und eine Funktion mit `stichtag` (je Gesetz ergänzt).
