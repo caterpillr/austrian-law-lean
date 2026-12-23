@@ -7,7 +7,8 @@ Der OGH sprach in einer Unfallversicherungssache ab 2002 für zwei Kinder Kinder
 121,54 Euro: mehr als der Höchstbetrag von 76,31 Euro, den § 207 Abs 1 ASVG damals wie heute nennt. Mit einem
 Höchstbetrag für alle Kinder zusammen ist das nicht möglich. Eine zweite Entscheidung zeigt dasselbe für die
 Schillingbeträge, wenn sich beim Wegfall eines Kindes die Rente nicht ändert: Dann sinkt der zugesprochene Monatsbetrag um genau 1 050 S. Begründet hat der OGH die
-Obergrenze in keiner der beiden; strittig war anderes. **Modell stimmt** mit den zugesprochenen Beträgen.
+Obergrenze in keiner der beiden; strittig war anderes. **Modell stimmt** in der
+Frage je Kind oder insgesamt; die Rundung lässt sich nicht prüfen.
 
 ## Entscheidung
 
@@ -36,15 +37,16 @@ nicht wiedergegeben.
 
 ## Sachverhalt
 
-**A.** Ein Versicherter (Kläger) bezog nach mehreren Arbeitsunfällen neben einer Gesamtrente eine Zusatzrente samt
-Kinderzuschuss für zwei Kinder; die Beträge stehen unter „Entscheidung“.
+**A.** Ein Versicherter (Kläger) bezog nach mehreren Arbeitsunfällen neben einer Gesamtrente von 40 v. H. der Vollrente
+eine Zusatzrente samt Kinderzuschuss für zwei Kinder (die Schwerversehrtheit stand durch ein früheres Urteil fest und wird
+vorausgesetzt); die Beträge stehen unter „Entscheidung“.
 
 **B.** Ein anderer Versicherter (Kläger) erlitt am 7. 3. 1985 einen Arbeitsunfall. Er bezog als Dauerrente Versehrtenrente,
 Zusatzrente und Kinderzuschüsse, zunächst für drei Kinder. Die hier verwendeten Monatsbeträge aus dem Spruch:
 
 | Zeitraum | Rente im Ausmaß | Kinderzuschüsse | Monatsbetrag |
 |---|---|---|---|
-| 28. 9. 1985 bis 16. 12. 1985 | Vollrente | drei | S 22.470,00 |
+| 28. 9. 1985 bis 16. 12. 1985 | nicht genannt (Annahme: Vollrente) | drei | S 22.470,00 |
 | 1. 3. 1987 bis 31. 5. 1988 | 80 v. H. | drei | S 19.193,30 |
 | 1. 6. 1988 bis 30. 6. 1988 | 80 v. H. | zwei | S 18.143,30 |
 | 1. 1. 1994 bis 31. 10. 1994 | 80 v. H. | zwei | S 22.392,10 |
@@ -74,13 +76,14 @@ Fassung: RIS, CC BY 4.0, abgefragt am 23. 12. 2026. Allgemeines Sozialversicheru
 
 ## Ergebnis
 
-**Modell stimmt.**
+**Modell stimmt** (in der Frage je Kind oder insgesamt).
 
 **A:** Zwei Zuschüsse von je 60,77 Euro (ab 2003 je 61,07 Euro) liegen einzeln unter 76,31 Euro und zusammen darüber. Ein
 gemeinsamer Höchstbetrag kann diese Summe bei keiner Rente ergeben, ein Höchstbetrag je Kind schon
 (`zwei_kinder_2002`). Diese Rechnung braucht keine Annahme über die Rente.
 
-**B:** Mit dem Höchstbetrag je Kind ergibt die Rechnung für den ersten Zeitraum genau S 22.470 (`spruch_erste_periode`):
+**B** (gerechnet mit eigenen Definitionen dieses Moduls, nicht mit einem Modul der Bibliothek): Mit dem Höchstbetrag je
+Kind ergibt die Rechnung für den ersten Zeitraum genau S 22.470 (`spruch_erste_periode`):
 Vollrente S 16.100, Zusatzrente S 3.220, drei Kinderzuschüsse zu je S 1.050. Mit einem Höchstbetrag für alle Kinder
 zusammen wären es S 20.370. Für die Sprünge von drei auf zwei Kinder (1. 6. 1988) und von zwei auf eines (1. 11. 1994)
 gibt es bei einem Höchstbetrag je Kind eine Summe aus Rente und Zusatzrente, die beide Beträge ergibt, bei einem
@@ -102,12 +105,19 @@ Schillingbeträge der Entscheidung B stehen hier als eigene Definitionen in Gros
 
 * **A:** Die Renten, aus denen sich 60,77 und 61,07 Euro ergeben, nennt der Spruch nicht; die Rundung auf den Cent
   lässt sich daraus nicht prüfen. Das B-KUVG-Modul rundet den Zuschuss ab (Lesart); auf 60,77 Euro kommt es nur bei
-  einer passenden Rente (506,42 bis 506,44 Euro), bei 506,40 Euro ergäbe es 60,76 Euro. „Modell stimmt“ heißt für A:
+  einer passenden Rente (506,42 bis 506,44 Euro; zur Zusatzrente von 101,28 Euro als 20 v. H. passen 506,40 bis
+  506,44 Euro), bei glatt 506,40 Euro ergäbe es 60,76 Euro. „Modell stimmt“ heißt für A:
   es stimmt in der Frage je Kind oder insgesamt, nicht in der Rundung.
 * **B:** Die übrigen Zeiträume des Spruchs und die Rentenanpassungen (die Anpassungsfaktoren sind nicht modelliert).
 * Familiengeld, Kosten und die Höhe der Bemessungsgrundlage (dazu `ASVG.BemessungUnfall`).
 
+**Annahme (A und B):**
+* Die 10 v. H. rechnet die Definition wie das B-KUVG-Modul von der Summe aus Rente und Zusatzrente. Im ersten Zeitraum
+  von B erreichen auch 10 v. H. der Versehrtenrente allein (S 1.610) den Höchstbetrag.
+
 **Annahmen (nur B):**
+* Im ersten Zeitraum ist die Versehrtenrente die Vollrente; der Spruch nennt dort kein Ausmaß (dazu passt: S 19.320 sind
+  eine Vollrente von S 16.100 und 20 v. H. Zusatzrente).
 * Der Höchstbetrag von 1 050 S galt schon 1985 bis 1995. Eine konsolidierte Fassung des § 207 für diese Jahre führt das
   RIS nicht (abgefragt zum 1. 1. 1986, 1. 8. 1995 und 1. 6. 1996). Für 1985 bis 1987 nennen die Feststellungen in
   OGH 2 Ob 64/88 (20. 12. 1988) einen Kinderzuschuss von S 1.050.
@@ -116,15 +126,13 @@ Schillingbeträge der Entscheidung B stehen hier als eigene Definitionen in Gros
   zitierten Text).
 * An den Tagen 1. 6. 1988 und 1. 11. 1994, an denen ein Kind wegfällt, ändern sich Versehrtenrente und Zusatzrente nicht
   (keine Anpassung an diesem Tag); der Spruch nennt nur die Summe.
-* Die 10 v. H. rechnet die Definition wie das B-KUVG-Modul von der Summe aus Rente und Zusatzrente. Im ersten Zeitraum
-  erreichen auch 10 v. H. der Versehrtenrente allein (S 1.610) den Höchstbetrag.
 * Kürzung nach § 207 Abs 1 Satz 3 (Rente und Kinderzuschüsse höchstens die Bemessungsgrundlage): im ersten Zeitraum
   greift sie nicht (S 22.470 gegen ein Vierzehntel von S 338.100, das sind S 24.150).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Praxisfall 34: OGH 10 Ob S 113/06z und 10 Ob S 314/01a, Höchstbetrag des Kinderzuschusses zur Versehrtenrente (§ 207 Abs 1 ASVG, Analogie § 105 Abs 1 B-KUVG); Modell stimmt | `zwei_kinder_2002`, `spruch_erste_periode`, `insgesamt_kein_sprung`, `jeKind_sprung_gdw`, `sprung_drei_auf_zwei`
+-- Modultabelle: Praxisfall 34: OGH 10 Ob S 113/06z und 10 Ob S 314/01a, Höchstbetrag des Kinderzuschusses zur Versehrtenrente (§ 207 Abs 1 ASVG, Analogie § 105 Abs 1 B-KUVG); Modell stimmt in der Frage je Kind | `zwei_kinder_2002`, `spruch_erste_periode`, `insgesamt_kein_sprung`, `jeKind_sprung_gdw`, `sprung_drei_auf_zwei`
 
 namespace AustrianLawLean.Praxisfaelle.ASVGKinderzuschuss
 
@@ -218,11 +226,11 @@ def jeKindEuro (basis kinder : Nat) : Nat := kinder * min (basis / 10) 7631
 def insgesamtEuro (basis kinder : Nat) : Nat := min (kinder * (basis / 10)) 7631
 
 /-- OGH 10 Ob S 113/06z, Spruch: zwei Kinder, je 60,77 Euro (2002) und je 61,07 Euro (ab 2003). Ein gemeinsamer
-Höchstbetrag ergibt diese Summen bei keiner Rente; der Höchstbetrag je Kind ergibt sie (die Werte 607,70 und 610,70 Euro
+Höchstbetrag ergibt diese Summen bei keiner Rente; der Höchstbetrag je Kind ergibt sie (die Werte 607,70 und 610,74 Euro
 für Rente und Zusatzrente sind gewählt, der Spruch nennt die Rente nicht). -/
 theorem zwei_kinder_2002 :
     (∀ basis, insgesamtEuro basis 2 ≠ 2 * 6077 ∧ insgesamtEuro basis 2 ≠ 2 * 6107) ∧
-    jeKindEuro 60770 2 = 2 * 6077 ∧ jeKindEuro 61070 2 = 2 * 6107 := by
+    jeKindEuro 60770 2 = 2 * 6077 ∧ jeKindEuro 61074 2 = 2 * 6107 := by
   refine ⟨fun basis => ?_, by decide, by decide⟩
   unfold insgesamtEuro
   omega

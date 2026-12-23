@@ -59,3 +59,17 @@ Nachgeprüft an den geänderten Stellen: Bau beider Module (`--wfail`), `tools/z
 13. Ebenda, Kopf: „Eine zweite Entscheidung zeigt dasselbe“ steht ohne die Bedingung, dass sich die Rente am Wegfalltag nicht ändert (unter „Ergebnis“ B steht sie). Richtig: auch im Kopf nennen.
 
 Befunde 10 bis 13 sind in `Praxisfaelle/ASVGKinderzuschuss.lean` umgesetzt: die Wörter „bei einem Kind“ gestrichen, die Rundungsbedingung unter „Nicht nachgerechnet“, die gewählte Minderung im Beispiel genannt, die Bedingung zur unveränderten Rente im Kopf.
+
+## Zweite Prüfung (unabhängiger Prüfer, vor dem PR)
+
+Klasse 1: 0, Klasse 2: 2, Klasse 3: 2, Klasse 4: 3. Zum Absatz in `BKUVG/Versehrtenrente.lean` kein Fund.
+
+## Erledigung
+
+| Befund | Was geschah |
+|---|---|
+| K2: Vollrente im ersten Zeitraum steht nicht im Spruch | Tabelle geändert, als Annahme (nur B) geführt |
+| K2: gewählter Wert 610,70 Euro passt nicht zur Zusatzrente 101,79 | `zwei_kinder_2002` rechnet mit 610,74 Euro |
+| K3: Rundung in A, „Modell stimmt“ zu weit | auf die Frage je Kind begrenzt (Kopf, Ergebnis, Modultabelle), 506,40 genannt |
+| K3: Gesamtrente von 40 v. H. fehlt | im Sachverhalt A ergänzt, Schwerversehrtheit als vorausgesetzt genannt |
+| K4: Spanne der Rente, Annahme „von der Summe“, eigene Definitionen für B | im Kopf nachgetragen |
