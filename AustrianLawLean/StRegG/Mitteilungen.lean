@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
@@ -45,7 +46,10 @@ Buchstaben von § 2 Abs 1 Z 4 sind in der geltenden Fassung gelesen; ihre Fassun
 1. Jänner 2010 für Z 4) ist nicht vollständig nachgezeichnet.
 
 Für Mitteilungen und Verfahren, die vor diesen Daten lagen, ist das Modell nicht geprüft: Die früheren Fassungen von § 7 und
-§ 8 Abs 4 sind nicht gelesen. Auf solche Sachverhalte ist das Modell nicht anzuwenden; die Funktionen haben kein Datum als Eingabe. Die Übergangsbestimmungen des § 15
+§ 8 Abs 4 sind nicht gelesen.
+`benachrichtigungPflicht` gibt für Mitteilungen vor dem 1. Jänner 2014 `none`, `vermerkPflicht` für Stichtage vor dem
+27. April 2012 `offen`. An welchen Tag die Fassung anknüpft (Tag der Mitteilung bei § 7, Stichtag der Frage bei § 8 Abs 4),
+ist eine Lesart. Die Sätze unten gelten für den Wortlaut ohne Datum (`benachrichtigungNachWortlaut`, `vermerkNachWortlaut`). Die Übergangsbestimmungen des § 15
 (Bundespolizeidirektion Wien, Erfassung von Übermittlungen nach § 4 Abs 5) sind gelesen und betreffen die Modellregeln nicht.
 
 Keine Rechtsauskunft. Siehe README.
@@ -106,7 +110,7 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.StRegG.Mitteilungen
 
-open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen AustrianLawLean.Grundlagen.Wertung
 
 /-- Entscheidungen nach § 2 Abs 1 Z 4 StRegG, Buchstaben a bis n (Nummern wie im Gesetz). -/
 inductive Entscheidung where
@@ -148,7 +152,7 @@ def ausschliessend : Entscheidung → Bool
 /-- § 7 Satz 1 StRegG. `bedingt`: die Person ist bedingt verurteilt, bedingt nachgesehen oder bedingt entlassen (Tatsache).
     `neueVerurteilung`: die neuerliche Verurteilung ist der Landespolizeidirektion mitgeteilt (Tatsache).
     `bereitsMitgeteilt`: die schon mitgeteilten Entscheidungen. Ergebnis `true`: die Landespolizeidirektion benachrichtigt das Gericht. -/
-def benachrichtigungPflicht (bedingt neueVerurteilung : Bool) (bereitsMitgeteilt : List Entscheidung) : Bool :=
+def benachrichtigungNachWortlaut (bedingt neueVerurteilung : Bool) (bereitsMitgeteilt : List Entscheidung) : Bool :=
   bedingt && neueVerurteilung && !(bereitsMitgeteilt.any ausschliessend)
 
 /-- § 8 Abs 4 StRegG. `auslaendisch`: der Antrag betrifft eine Verurteilung durch ein ausländisches Strafgericht oder eine
@@ -158,7 +162,7 @@ def benachrichtigungPflicht (bedingt neueVerurteilung : Bool) (bereitsMitgeteilt
     Frist rechnet das Modell nicht). Ein frisch eingelangter Antrag, über den noch rechtzeitig entschieden werden kann, ist also
     `true`, auch wenn noch keine Entscheidung ergangen ist. `anhaengig`: über den Antrag ist noch nicht rechtskräftig entschieden
     (Tatsache). Ergebnis: Vermerk des anhängigen Verfahrens im Strafregister. Feststehende Ausschlüsse gehen vor der Wertung. -/
-def vermerkPflicht (auslaendisch : Bool) (nichtVomAntragstellerZuVertreten : Wertung) (innerhalbEntscheidbar anhaengig : Bool) :
+def vermerkNachWortlaut (auslaendisch : Bool) (nichtVomAntragstellerZuVertreten : Wertung) (innerhalbEntscheidbar anhaengig : Bool) :
     Wertung :=
   if !auslaendisch then .nein
   else if innerhalbEntscheidbar then .nein
@@ -168,88 +172,113 @@ def vermerkPflicht (auslaendisch : Bool) (nichtVomAntragstellerZuVertreten : Wer
 /-! ## Beispiele und Sätze zu § 7 -/
 
 -- Grundfall: bedingt verurteilt, neue Verurteilung mitgeteilt, noch keine Entscheidung mitgeteilt: Benachrichtigung.
-example : benachrichtigungPflicht true true [] = true := rfl
+example : benachrichtigungNachWortlaut true true [] = true := rfl
 
 -- Grenzfall: die Entscheidung a (nachträgliche Festsetzung einer Strafe) ist schon mitgeteilt: keine Benachrichtigung.
-example : benachrichtigungPflicht true true [.a] = false := rfl
+example : benachrichtigungNachWortlaut true true [.a] = false := rfl
 
 /-- Grenzfall: die Entscheidung b (Bewährungshelfer) ist nicht ausschließend: Benachrichtigung trotz Mitteilung. -/
-theorem bewaehrungshelfer_schliesst_nicht_aus : benachrichtigungPflicht true true [.b] = true := rfl
+theorem bewaehrungshelfer_schliesst_nicht_aus : benachrichtigungNachWortlaut true true [.b] = true := rfl
 
 -- Beispiel: lit l an zweiter Stelle der Liste.
-example : benachrichtigungPflicht true true [.d, .l, .m] = false := rfl
+example : benachrichtigungNachWortlaut true true [.d, .l, .m] = false := rfl
 
 /-- Die ausschließenden Entscheidungen sind genau a, e, f, i, j und l (ausgewiesen). -/
 theorem ausschliessend_gdw (x : Entscheidung) : ausschliessend x = true ↔ x ∈ [.a, .e, .f, .i, .j, .l] := by
   cases x <;> decide
 
 /-- Ohne Bedingung entfällt die Benachrichtigung für jede Liste und jede Mitteilung (ausgewiesen). -/
-theorem ohne_bedingung (n : Bool) (l : List Entscheidung) : benachrichtigungPflicht false n l = false := by
-  simp [benachrichtigungPflicht]
+theorem ohne_bedingung (n : Bool) (l : List Entscheidung) : benachrichtigungNachWortlaut false n l = false := by
+  simp [benachrichtigungNachWortlaut]
 
 /-- Ohne neue Verurteilung entfällt die Benachrichtigung (ausgewiesen). -/
-theorem ohne_neue_verurteilung (b : Bool) (l : List Entscheidung) : benachrichtigungPflicht b false l = false := by
-  simp [benachrichtigungPflicht]
+theorem ohne_neue_verurteilung (b : Bool) (l : List Entscheidung) : benachrichtigungNachWortlaut b false l = false := by
+  simp [benachrichtigungNachWortlaut]
 
 /-- Gleich an welcher Stelle der Liste eine der Entscheidungen a, e, f, i, j, l steht, entfällt die Benachrichtigung. -/
 theorem ausschliessend_beendet_allgemein (b n : Bool) (l : List Entscheidung) (x : Entscheidung) (hx : x ∈ l)
-    (h : ausschliessend x = true) : benachrichtigungPflicht b n l = false := by
+    (h : ausschliessend x = true) : benachrichtigungNachWortlaut b n l = false := by
   have hany : l.any ausschliessend = true := List.any_eq_true.mpr ⟨x, hx, h⟩
-  simp [benachrichtigungPflicht, hany]
+  simp [benachrichtigungNachWortlaut, hany]
 
 /-- Ist keine mitgeteilte Entscheidung ausschließend, besteht die Pflicht (bei Bedingung und neuer Verurteilung). -/
 theorem ohne_ausschliessende_pflicht (l : List Entscheidung) (h : ∀ x ∈ l, ausschliessend x = false) :
-    benachrichtigungPflicht true true l = true := by
+    benachrichtigungNachWortlaut true true l = true := by
   have hany : l.any ausschliessend = false := List.any_eq_false.mpr (fun x hx => by simp [h x hx])
-  simp [benachrichtigungPflicht, hany]
+  simp [benachrichtigungNachWortlaut, hany]
 
-example : benachrichtigungPflicht true true [.b, .d] = true := ohne_ausschliessende_pflicht _ (by decide)
+example : benachrichtigungNachWortlaut true true [.b, .d] = true := ohne_ausschliessende_pflicht _ (by decide)
 
 /-- Weitere mitgeteilte Entscheidungen können die Pflicht nur beenden, nie begründen: Besteht sie bei der größeren Liste,
     bestand sie auch bei der kleineren. -/
 theorem mehr_mitteilung_nie_mehr_pflicht (b n : Bool) (l l' : List Entscheidung) (hl : ∀ x ∈ l, x ∈ l')
-    (h : benachrichtigungPflicht b n l' = true) : benachrichtigungPflicht b n l = true := by
-  simp only [benachrichtigungPflicht, Bool.and_eq_true, Bool.not_eq_true', List.any_eq_false] at h ⊢
+    (h : benachrichtigungNachWortlaut b n l' = true) : benachrichtigungNachWortlaut b n l = true := by
+  simp only [benachrichtigungNachWortlaut, Bool.and_eq_true, Bool.not_eq_true', List.any_eq_false] at h ⊢
   exact ⟨h.1, fun x hx => h.2 x (hl x hx)⟩
 
-example : benachrichtigungPflicht true true [.b] = true :=
+example : benachrichtigungNachWortlaut true true [.b] = true :=
   mehr_mitteilung_nie_mehr_pflicht true true [.b] [.b, .d] (by decide) (by decide)
 
 /-! ## Beispiele und Sätze zu § 8 Abs 4 -/
 
 -- Ausländische Verurteilung, Verzögerung nicht vom Antragsteller zu vertreten, nicht innerhalb von sechs Monaten entscheidbar, noch anhängig: Vermerk.
-example : vermerkPflicht true .ja false true = .ja := rfl
+example : vermerkNachWortlaut true .ja false true = .ja := rfl
 
 -- Dieselbe Lage, aber der Antragsteller hat die Verzögerung selbst zu vertreten: kein Vermerk.
-example : vermerkPflicht true .nein false true = .nein := rfl
+example : vermerkNachWortlaut true .nein false true = .nein := rfl
 
 -- Dieselbe Lage ohne Entscheidung über die Wertung: offen, nicht Vermerk.
-example : vermerkPflicht true .offen false true = .offen := rfl
+example : vermerkNachWortlaut true .offen false true = .offen := rfl
 
 -- Gleiche Lage, aber rechtskräftig entschieden: kein Vermerk mehr, auch bei Wertung ja.
-example : vermerkPflicht true .ja false false = .nein := rfl
+example : vermerkNachWortlaut true .ja false false = .nein := rfl
 
 /-- Inländische Verurteilung: kein Vermerk, auch wenn die Wertung offen ist. (Ausgewiesen.) -/
-theorem vermerk_inland_nein (w : Wertung) (i a : Bool) : vermerkPflicht false w i a = .nein := by
-  simp [vermerkPflicht]
+theorem vermerk_inland_nein (w : Wertung) (i a : Bool) : vermerkNachWortlaut false w i a = .nein := by
+  simp [vermerkNachWortlaut]
 
 /-- Kann innerhalb von sechs Monaten entschieden werden: kein Vermerk, auch wenn die Wertung ja ist. (Ausgewiesen.) -/
-theorem vermerk_innerhalb_nein (w : Wertung) (a anh : Bool) : vermerkPflicht a w true anh = .nein := by
-  cases a <;> cases anh <;> simp [vermerkPflicht]
+theorem vermerk_innerhalb_nein (w : Wertung) (a anh : Bool) : vermerkNachWortlaut a w true anh = .nein := by
+  cases a <;> cases anh <;> simp [vermerkNachWortlaut]
 
 /-- Ist das Verfahren nicht mehr anhängig, entfällt der Vermerk, auch bei Wertung ja. (Ausgewiesen.) -/
-theorem vermerk_nicht_anhaengig_nein (w : Wertung) (a i : Bool) : vermerkPflicht a w i false = .nein := by
-  cases a <;> cases i <;> simp [vermerkPflicht]
+theorem vermerk_nicht_anhaengig_nein (w : Wertung) (a i : Bool) : vermerkNachWortlaut a w i false = .nein := by
+  cases a <;> cases i <;> simp [vermerkNachWortlaut]
 
 /-- Feststehende Ausschlüsse schlagen offen: ist einer der drei Ausschlüsse erfüllt, ist das Ergebnis `nein`, nie offen. (Ausgewiesen.) -/
 theorem vermerk_feststehend_nein (w : Wertung) (a i anh : Bool) (h : a = false ∨ i = true ∨ anh = false) :
-    vermerkPflicht a w i anh = .nein := by
+    vermerkNachWortlaut a w i anh = .nein := by
   rcases h with h | h | h
-  · simp [vermerkPflicht, h]
-  · simp [vermerkPflicht, h]
-  · simp [vermerkPflicht, h]
+  · simp [vermerkNachWortlaut, h]
+  · simp [vermerkNachWortlaut, h]
+  · simp [vermerkNachWortlaut, h]
 
 /-- Sonst entscheidet allein die Wertung (ausgewiesen). -/
-theorem vermerk_sonst_wertung (w : Wertung) : vermerkPflicht true w false true = w := rfl
+theorem vermerk_sonst_wertung (w : Wertung) : vermerkNachWortlaut true w false true = w := rfl
+
+/-! ## Mit Stichtag -/
+
+/-- § 7 Satz 1 mit § 14 Abs 12 StRegG (Inkrafttreten am 1. Jänner 2014). `mitgeteiltAm`: der Tag, an dem die neuerliche
+    Verurteilung mitgeteilt wird. **Lesart:** An diesen Tag knüpft das Modell die Fassung; eine Übergangsregel zu § 7 nennt
+    § 14 Abs 12 nicht. Vor dem 1. Jänner 2014 ist das Ergebnis `none`, weil die frühere Fassung nicht gelesen ist. -/
+def benachrichtigungPflicht (mitgeteiltAm : Datum) (bedingt neueVerurteilung : Bool)
+    (bereitsMitgeteilt : List Entscheidung) : Option Bool :=
+  if Datum.lt mitgeteiltAm ⟨2014, 1, 1⟩ then none
+  else some (benachrichtigungNachWortlaut bedingt neueVerurteilung bereitsMitgeteilt)
+
+/-- § 8 Abs 4 mit § 14 Abs 10 StRegG (Inkrafttreten am 27. April 2012). `stichtag`: der Tag, für den nach dem Vermerk gefragt
+    wird (**Lesart**). Vor dem 27. April 2012 ist das Ergebnis `offen`, weil die frühere Fassung nicht gelesen ist. -/
+def vermerkPflicht (stichtag : Datum) (auslaendisch : Bool) (nichtVomAntragstellerZuVertreten : Wertung)
+    (innerhalbEntscheidbar anhaengig : Bool) : Wertung :=
+  if Datum.lt stichtag ⟨2012, 4, 27⟩ then .offen
+  else vermerkNachWortlaut auslaendisch nichtVomAntragstellerZuVertreten innerhalbEntscheidbar anhaengig
+
+-- Grenztage zu § 7: am 31. Dezember 2013 keine Antwort, ab 1. Jänner 2014 die Regel.
+example : benachrichtigungPflicht ⟨2013, 12, 31⟩ true true [] = none := by decide
+example : benachrichtigungPflicht ⟨2014, 1, 1⟩ true true [] = some true := by decide
+
+-- Grenztage zu § 8 Abs 4: am 26. April 2012 offen, ab 27. April 2012 die Regel.
+example : vermerkPflicht ⟨2012, 4, 26⟩ true .ja false true = .offen := by decide
+example : vermerkPflicht ⟨2012, 4, 27⟩ true .ja false true = .ja := by decide
 
 end AustrianLawLean.StRegG.Mitteilungen
