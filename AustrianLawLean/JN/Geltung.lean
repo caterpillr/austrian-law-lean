@@ -49,7 +49,8 @@ def standParagraphEinsBisVier : Datum := ⟨1993, 3, 1⟩
 def wgn1997 : Datum := ⟨1998, 1, 1⟩
 
 /-- Art. XXXII Z 8 BGBl. I Nr. 140/1997 (`NOR12160346`): Die §§ 29, 32, 42 bis 44, 49, 51, 52, 56 und 104 JN in der Fassung der WGN 1997
-    gelten für Verfahren, in denen die Klage oder der verfahrenseinleitende Antrag nach dem 31. Dezember 1997 angebracht wird. -/
+    gelten für Verfahren, in denen die Klage oder der verfahrenseinleitende Antrag nach dem 31. Dezember 1997 angebracht wird.
+@key 10001697/art32@NOR12160346/z8/satz1 -/
 def angebrachtNachWgn1997 (klageAm : Datum) : Bool := Datum.le wgn1997 klageAm
 
 /-- Ab diesem Tag zu bestellende fachkundige Laienrichter fallen unter die §§ 15 bis 18 in der Fassung der ZVN 2022. -/

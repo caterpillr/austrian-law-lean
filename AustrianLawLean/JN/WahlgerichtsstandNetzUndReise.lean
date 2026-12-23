@@ -111,7 +111,8 @@ def zvn2022Klage : Datum := ⟨2022, 5, 1⟩
 
 /-- § 92b: Persönlichkeitsrechtsverletzung in einem elektronischen Kommunikationsnetz. `eingetreten`: Sprengel des eingetretenen,
 `droht`: des drohenden schädigenden Ereignisses; beide sind Alternativen.
-@key 10001697/p92b/t1 -/
+@key 10001697/p92b/t1
+@key 10001697/p123/abs2/z1/satz3 -/
 def netzGerichtsstand (klageAm : Datum) (persoenlichkeitsrechtVerletzt imElektronischenNetz : Wertung)
     (eingetreten droht : List Nat) : Angebot :=
   if Datum.lt klageAm zvn2022Klage then .nichtInKraft
@@ -120,7 +121,8 @@ def netzGerichtsstand (klageAm : Datum) (persoenlichkeitsrechtVerletzt imElektro
 /-- Ab diesem Tag (Art XVII § 2 Abs 1 Z 12 ZVN 1983: Klagen nach dem 31. Dezember 1985) die Regel des heutigen § 92c, damals als § 92b. -/
 def par92cKlage : Datum := ⟨1986, 1, 1⟩
 
-/-- § 92c: die Streitigkeiten des § 51 Abs 1 Z 6 ohne Klagen gegen Dritte, am Sitz der Gesellschaft.
+/-- § 92c: die Streitigkeiten des § 51 Abs 1 Z 6 ohne Klagen gegen Dritte, am Sitz der Gesellschaft. `nichtInKraft` vor dem 1. Jänner 1986 heißt
+nur: Die Bestimmung war schon eingefügt (BGBl. Nr. 135/1983), ist aber auf ältere Klagen nicht anzuwenden.
 @key 10001697/p92c/t1 -/
 def gesellschaftsGerichtsstand (klageAm : Datum) (arbeitsrechtssache : Bool) (streitNachZ6 klageGegenDritte : Wertung)
     (sitz : Option Nat) : Angebot :=

@@ -152,7 +152,8 @@ def wertBeiTeilforderung (zweck : Zweck) (begehrt offeneGesamtforderung : Nat) :
 
 /-- § 55 Abs 4 in den Fassungen 1989 bis 2004: Die abgetretene Forderung in der Verbandsklage zählt mit mindestens 60 000 Schilling (bis 2001)
     oder 4 500 Euro (2002 bis 2004), wenn die Bewertung darunter liegt. Ab 2005 gilt der Wert selbst. `none`: Klage vor dem 1. August 1989
-    (nicht gelesen) oder Betrag in der falschen Währung. -/
+    (nicht gelesen) oder Betrag in der falschen Währung.
+@key 10001697/art16@NOR40057871/abs2/satz1 -/
 def verbandsklageUntergrenze (klageAm : Datum) (wert : Besetzung.Betrag) : Option Besetzung.Betrag :=
   if Datum.lt klageAm ⟨1989, 8, 1⟩ then none
   else if Datum.lt klageAm ⟨2002, 1, 1⟩ then
@@ -167,7 +168,9 @@ def verbandsklageUntergrenze (klageAm : Datum) (wert : Besetzung.Betrag) : Optio
 
 /-! ## § 56: Sachen ohne Geldbetrag -/
 
-/-- Der Zweifelsstreitwert nach dem Tag der Klage in Cent; vor 2002 nicht gerechnet. -/
+/-- Der Zweifelsstreitwert nach dem Tag der Klage in Cent; vor 2002 nicht gerechnet.
+@key 10001697/art16@NOR40106052/abs5/satz1
+@key 10001697/art96/z13/satz1 -/
 def zweifelswert (klageAm : Datum) : Option Nat :=
   if Datum.lt klageAm ⟨2002, 1, 1⟩ then none
   else if Datum.lt klageAm ⟨2009, 7, 1⟩ then some 400000 else some 500000

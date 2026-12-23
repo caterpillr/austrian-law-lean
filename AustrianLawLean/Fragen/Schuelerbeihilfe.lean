@@ -21,7 +21,7 @@ theorem frage_neunte_schulstufe : grund (hakSchuelerin 9) = ⟨.nein, .ja, .ja�
 
 open SchBG.Hoehe in
 /-- **Frage:** Wir haben den Antrag auf Schulbeihilfe für unseren Sohn (10. Schulstufe, 1 895 Euro im Jahr) erst im Jänner gestellt. Bekommt er trotzdem die ganze Schulbeihilfe?
-    **Antwort:** Nein, nur sechs Zehntel, also 1 137 Euro: Voll gebührt die Beihilfe nur bei einem Antrag bis Ende Dezember; sonst entfallen die Monate vor dem Antrag (§ 18 Abs 3 SchBG). Annahme (Lesart): Der Antragsmonat zählt mit, das Unterrichtsjahr hat die zehn Monate September bis Juni. -/
+    **Antwort:** Nein, nur sechs Zehntel, also 1 137 Euro: Voll gebührt die Beihilfe nur bei einem Antrag bis Ende Dezember; sonst entfallen die Monate vor dem Antrag (§ 18 Abs 3 SchBG). Der Antragsmonat zählt mit (so der Zweck des Satzes nach den Erläuterungen zur Fassung 1972, ErläutRV 350 BlgNR XIII. GP); Annahme: Das Unterrichtsjahr hat die zehn Monate September bis Juni. -/
 theorem frage_antrag_jaenner :
     gebuehrendeZehntel (.imMonat 5) = 6 ∧ gebuehrendCent 1895 (.imMonat 5) = 113700 := by decide
 

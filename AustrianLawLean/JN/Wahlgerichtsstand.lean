@@ -72,7 +72,7 @@ angezeigte gesichtet. Nicht abgefragt: VwGH und VfGH.
 
 ## Nicht modelliert
 
-* § 88 Abs 2 (Faktura-Klausel); § 88 Abs 1 und § 104 stehen in `JN.Zustaendigkeit`. Die §§ 93 bis 103.
+* § 88 Abs 1 und § 104 stehen in `JN.Zustaendigkeit`, § 88 Abs 2 in `JN.ZustaendigkeitErgaenzung`. Die §§ 93 bis 103.
 * Ob ein Wechsel formgültig ist (WG) und ob die Klage eine Vertragsklage ist.
 
 Keine Rechtsauskunft. Siehe README.

@@ -115,7 +115,8 @@ def erstes : List (List Nat) → Ergebnis114
 /-- § 114 Abs 1 bis 3. `vorrang`: Unionsrecht oder ein Übereinkommen regelt die Frage.
 @key 10001697/p114/abs1
 @key 10001697/p114/abs2
-@key 10001697/p114/abs3 -/
+@key 10001697/p114/abs3
+@key 10001697/art32p3/abs1 -/
 def unterhaltsgericht (antragAm : Datum) (art : Anspruch114) (l : Lage114) (vorrang : Bool) : Ergebnis114 :=
   if vorrang then .nachVorrangigemRecht
   else if Datum.le antragAm ⟨2004, 12, 31⟩ then .offen
@@ -144,7 +145,8 @@ def zweitausendzehn : Datum := ⟨2010, 1, 1⟩
 def anerkennungsregelSeit : Datum := ⟨2001, 3, 1⟩
 
 /-- § 114a Abs 1 Satz 1: § 76 Abs 1 sinngemäß (Vereinbarungen nach § 104 bleiben zulässig; hier nicht berechnet).
-@key 10001697/p114a/abs1/satz1 -/
+@key 10001697/p114a/abs1/satz1
+@key 10001697/art79/abs1 -/
 def angelegenheitenGericht (antragAm : Datum) (l : Ehelage) : Option Zustaendiges :=
   if Datum.lt antragAm zweitausendzehn then none else some (gerichtsstand76 l)
 

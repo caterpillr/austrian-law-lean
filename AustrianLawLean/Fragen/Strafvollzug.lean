@@ -5,11 +5,17 @@ import AustrianLawLean.StVG.Arbeitsverguetung
 import AustrianLawLean.BewHG.Anordnung
 import AustrianLawLean.StVG.Aufschub
 import AustrianLawLean.StVG.Anstalten
+import AustrianLawLean.StVG.Arbeitspflicht
+import AustrianLawLean.StVG.VerpflegungKleidungHaftraum
+import AustrianLawLean.StVG.Verwahrnisse
+import AustrianLawLean.StVG.Briefverkehr
+import AustrianLawLean.StVG.SchwangerschaftUndKind
+import AustrianLawLean.StVG.Unfallrente
 
 /-!
 # Fragen: Strafvollzug und Bewährungshilfe
 
-Beispielfragen an die Module von AP 154 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
+Beispielfragen an die Module von AP 154 und an die StVG-Pakete 2 und 3 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
 (Prognose, Missbrauchsgefahr, „geeignete“ Unterkunft) sind in den Fragen als gegeben angenommen. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -120,5 +126,82 @@ theorem frage_welche_anstalt :
     zulaessigeAnstalten { monate := 12 } = [.gefangenenhaus, .strafvollzugsanstalt]
       ∧ zustaendigesGefangenenhaus none (some .steyr) none none (.anderer "Wels") = .linz := by
   decide
+
+/-! ## Arbeit in der Haft -/
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.StVG.Arbeitspflicht in
+/-- **Frage:** Ich verbüße in Österreich eine Freiheitsstrafe. Muss ich arbeiten? **Antwort:** Ja, wenn ich arbeitsfähig bin (§ 44 Abs 1 StVG), und die zugewiesene Arbeit habe ich zu verrichten. Zu Arbeiten mit Lebensgefahr oder
+    der Gefahr eines schweren Gesundheitsschadens darf ich nicht herangezogen werden (§ 44 Abs 2). Ob ich arbeitsfähig bin und ob eine Arbeit so gefährlich ist, wird im Einzelfall beurteilt; hier ist es vorgegeben.
+    Wichtig: Ich verweigere die zugewiesene Arbeit nicht, auch wenn ich aus gesundheitlichen Gründen Bedenken habe. Stattdessen stelle ich ein Ansuchen oder erhebe eine Beschwerde (§§ 119, 120 StVG); eine Weigerung kann als
+    Ordnungswidrigkeit bestraft werden. Für Untersuchungshäftlinge gilt anderes, das ist hier nicht beantwortet. Stand: 23. Dezember 2026. -/
+theorem frage_arbeitspflicht :
+    arbeitspflichtig true .ja = .besteht ∧ zugewieseneArbeitZuVerrichten true true .nein .nein = .besteht
+      ∧ zugewieseneArbeitZuVerrichten true true .ja .nein = .ausgeschlossen := by
+  decide
+
+/-! ## Aufenthalt im Freien -/
+
+open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.StVG.VerpflegungKleidungHaftraum in
+/-- **Frage:** Ich bin in Österreich in Strafhaft. Wie lange darf ich täglich ins Freie? **Antwort:** Wer nicht im Freien arbeitet, hat täglich ein Recht auf eine Stunde im Freien, wenn es die Witterung nicht ausschließt (§ 43 StVG). Wer im Freien
+    arbeitet, hat dieses Recht an arbeitsfreien Tagen. Länger ist der Aufenthalt, wenn der Dienst und die Ordnung der Anstalt das ohne Beeinträchtigung zulassen. Stand: 23. Dezember 2026. Wird mir die Stunde
+    verweigert, kann ich mich beschweren (§ 120 StVG). -/
+theorem frage_stunde_im_freien :
+    stundeImFreienRecht ⟨2026, 12, 23⟩ .nein false false = some .besteht ∧ aufenthaltMinuten = 60
+      ∧ stundeImFreienRecht ⟨2026, 12, 23⟩ .nein true true = some .besteht := by
+  decide
+
+/-! ## Eigengeld in der Haft -/
+
+open AustrianLawLean.StVG.Verwahrnisse AustrianLawLean.EO.Existenzminimum in
+/-- **Frage:** Bei meiner Aufnahme in eine österreichische Justizanstalt wurden 2 000 Euro als Eigengeld verwahrt. Kann ein Gläubiger alles pfänden? **Antwort:** In der Regel nicht. Geschützt ist der Teil bis zum allgemeinen
+    Grundbetrag des Existenzminimums (§ 41 Abs 3 StVG mit § 291a Abs 1 EO). Mit dem Richtsatz 2026 von 1 308,39 Euro sind 1 308 Euro geschützt und 692 Euro pfändbar (er wird jährlich neu festgesetzt). Anders ist es beim
+    Ersatz für vorsätzlich verursachte Schäden am Anstaltsgut: dafür kann alles gepfändet werden. Daneben kann der Bund das verwahrte Geld zur Sicherung eines Ersatzanspruchs zurückbehalten (§ 32a Abs 3 StVG; über einen
+    Verzicht entscheidet der Anstaltsleiter); das ist hier nicht gerechnet. Bei einer Pfändung hole ich Rechtsberatung ein. Stand: 23. Dezember 2026. -/
+theorem frage_eigengeld_pfaendung :
+    pfaendbarEigengeldCent ⟨2026, 12, 23⟩ richtsatz2026 200000 .anderer = some 69200
+      ∧ geschuetztesEigengeldCent richtsatz2026 200000 = 130800
+      ∧ pfaendbarEigengeldCent ⟨2026, 12, 23⟩ richtsatz2026 200000 .vorsaetzlicherSchadenAnstaltsgut = some 200000 := by
+  decide
+
+/-! ## Briefe in der Haft -/
+
+open AustrianLawLean.StVG.Briefverkehr in
+/-- **Frage:** Ich bin in Österreich in Strafhaft. Darf die Anstalt meine Briefe lesen? **Antwort:** Das hängt davon ab, an wen oder von wem. Gewöhnliche Briefe dürfen stichprobenweise gelesen werden (§ 90 Abs 1 StVG). Briefe von meinem Anwalt
+    darf die Anstalt nur in meiner Gegenwart und nur bei einem begründeten Verdacht öffnen und nur dann lesen, wenn der Inhalt eine Gefahr für die Sicherheit oder eine Straftat befürchten lässt (§ 90b Abs 3). Ohne Verdacht also nicht.
+    Praktisch: Briefe an Gericht, Behörde, Volksanwaltschaft oder Rechtsbeistand kann ich verschlossen und mit meinem richtigen Absender zur Absendung geben (§ 90b Abs 1). Was diese öffentlichen Stellen mir schreiben, darf nur in meiner Gegenwart und nur bei einem Verdacht geöffnet werden.
+    Ob meine eigenen Briefe an eine öffentliche Stelle nach dem Öffnen gelesen werden dürfen, ist nicht klar geregelt. -/
+theorem frage_briefe_lesen :
+    lesenNachParagraph90 .sonstige .eingehend true ⟨.nein, .nein, .nein, .nein⟩ true true .nein .nein = .besteht
+      ∧ oeffnen .rechtsbeistand .eingehend true true ⟨.nein, .nein, .nein, .nein⟩ = .ausgeschlossen
+      ∧ lesenNachParagraph90 .rechtsbeistand .eingehend true ⟨.nein, .nein, .nein, .nein⟩ true true .nein .nein = .ausgeschlossen
+      ∧ verschlossenAbsenden .oeffentlicheStelle true = .besteht ∧ verschlossenAbsenden .rechtsbeistand true = .besteht
+      ∧ oeffnen .oeffentlicheStelle .eingehend true true ⟨.nein, .nein, .nein, .nein⟩ = .ausgeschlossen
+      ∧ lesenNachParagraph90 .oeffentlicheStelle .ausgehend true ⟨.nein, .nein, .nein, .nein⟩ true true .nein .nein = .offen := by
+  decide
+
+/-! ## Kind in der Haft -/
+
+open AustrianLawLean.StVG.SchwangerschaftUndKind in
+/-- **Frage:** Ich verbüße in Österreich eine Strafe und habe ein Baby (geboren am 10. März 2027). Darf es bei mir bleiben? **Antwort:** Als Mutter: Wenn ich das Recht auf Pflege und Erziehung habe und kein Nachteil für das Kind zu befürchten ist, darf ich es
+    bis zu seinem zweiten Geburtstag bei mir behalten (§ 74 Abs 2 StVG). Als Vater: § 74 gibt mir kein solches Recht, die Regel nennt nur ‚Weibliche Strafgefangene‘. Danach nur, wenn der Anstaltsleiter es erlaubt, die Anstalt dafür eingerichtet ist und am zweiten Geburtstag höchstens noch ein Jahr Strafe offen ist, längstens bis zum dritten
+    Geburtstag; einen Anspruch darauf habe ich nicht. -/
+theorem frage_kind_bei_der_mutter :
+    kindBeiSichBehalten true true .nein ⟨2027, 3, 10⟩ ⟨2028, 6, 1⟩ = .besteht
+      ∧ kindBeiSichBehalten true true .nein ⟨2027, 3, 10⟩ ⟨2029, 3, 10⟩ = .ausgeschlossen
+      ∧ kindBeiSichBehalten false true .nein ⟨2027, 3, 10⟩ ⟨2028, 6, 1⟩ = .ausgeschlossen := by
+  decide +kernel
+
+/-! ## Arbeitsunfall in der Haft -/
+
+open AustrianLawLean.StVG.Unfallrente AustrianLawLean.StVG.Unfallfuersorge in
+/-- **Frage:** Ich hatte bei der Arbeit in einer österreichischen Justizanstalt einen Unfall und kann seither schlechter arbeiten. Bekomme ich eine Rente? **Antwort:** Ab der Entlassung ja, wenn ich den Unfall nicht selbst vorsätzlich
+    herbeigeführt habe, die Erwerbsfähigkeit um mindestens 20 Prozent und länger als drei Monate gemindert ist und das nach der Entlassung noch andauert (§ 79 Abs 1 StVG). Praktisch: Über die Leistungen entscheidet das Justizministerium (§ 84 Abs 1) mit Bescheid. Für das Verfahren gelten dem Sinne nach die Regeln des ASVG für die Unfallversicherung (§ 84 Abs 2);
+    gegen den Bescheid führt der Weg daher zur Klage beim Arbeits- und Sozialgericht (vgl. OGH 10ObS62/16i). Die Frist dafür steht im Bescheid. -/
+theorem frage_unfallrente_nach_haft :
+    anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .nein) 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .besteht
+      ∧ anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .ja) 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .ausgeschlossen
+      ∧ anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .nein) 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ false true = .ausgeschlossen
+      ∧ anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .nein) 15 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .ausgeschlossen := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Strafvollzug
