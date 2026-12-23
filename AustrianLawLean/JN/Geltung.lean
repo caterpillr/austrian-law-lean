@@ -58,7 +58,7 @@ def gelöbnis2025 : Datum := ⟨2025, 9, 1⟩
 def gebuehrenRechtsmittel : Datum := ⟨2011, 5, 1⟩
 
 /-- Die Stichtage an ihren Grenzen: der Vortag liegt davor, der Tag selbst nicht. -/
-theorem stichtage_grenzen :
+theorem jn_stichtage_grenzen :
     Datum.lt ⟨1993, 2, 28⟩ standParagraphEinsBisVier = true ∧ Datum.le standParagraphEinsBisVier ⟨1993, 3, 1⟩ = true ∧
       Datum.lt ⟨1997, 12, 31⟩ wgn1997 = true ∧ Datum.le wgn1997 ⟨1998, 1, 1⟩ = true ∧
       Datum.lt ⟨2022, 4, 30⟩ zvn2022Bestellung = true ∧ Datum.le zvn2022Bestellung ⟨2022, 5, 1⟩ = true ∧

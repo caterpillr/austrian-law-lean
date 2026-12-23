@@ -43,7 +43,8 @@ Keine gefunden.
 
 ## Befunde
 
-Bei ungerader Zahl von Summen ist das Ergebnis nach § 12 Abs 3 der mittlere Wert (Median), und die Reihenfolge der Stimmen spielt keine Rolle. Bei zwei
+Die Reihenfolge der Stimmabgabe ist für jede Besetzung geordnet (`reihenfolge_sortiert`): ist ein Berichterstatter bestellt, stimmt er zuerst, der
+Vorsitzende zuletzt. Bei ungerader Zahl von Summen ist das Ergebnis nach § 12 Abs 3 der mittlere Wert (Median), und die Reihenfolge der Stimmen spielt keine Rolle. Bei zwei
 Meinungen mit gleich vielen Stimmen regelt § 12 Abs 3 nichts, weil er ‚mehr als zwei Meinungen‘ voraussetzt.
 
 ## Annahmen
@@ -58,7 +59,7 @@ Die Leitung der Beratung, die Teilung und Wiederholung der Umfrage (§ 12 Abs 2)
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 9 bis 14 JN, OGH RS0042086 | `summe_ungerade_median`, `summe_reihenfolge_egal`
+-- Modultabelle: §§ 9 bis 14 JN, OGH RS0042086 | `summe_ungerade_median`, `reihenfolge_sortiert`
 
 namespace AustrianLawLean.JN.Abstimmung
 
@@ -134,6 +135,88 @@ theorem reihenfolge_perm (l : List Mitglied) : (reihenfolge l).Perm l := by
   | nil => exact List.Perm.refl _
   | cons m rest ih => exact (einfuegen_perm m _).trans (ih.cons m)
 
+theorem vor_total (a b : Mitglied) : vor a b = true ∨ vor b a = true := by
+  simp only [vor, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
+  omega
+
+theorem vor_trans {a b c : Mitglied} (h1 : vor a b = true) (h2 : vor b c = true) : vor a c = true := by
+  simp only [vor, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h1 h2 ⊢
+  omega
+
+theorem einfuegen_sortiert (m : Mitglied) {l : List Mitglied} (h : l.Pairwise (fun a b => vor a b = true)) :
+    (einfuegen m l).Pairwise (fun a b => vor a b = true) := by
+  induction l with
+  | nil => simp [einfuegen]
+  | cons x rest ih =>
+    rw [List.pairwise_cons] at h
+    unfold einfuegen
+    split
+    next hm =>
+      refine List.pairwise_cons.2 ⟨fun y hy => ?_, List.pairwise_cons.2 h⟩
+      rcases List.mem_cons.1 hy with rfl | hy
+      · exact hm
+      · exact vor_trans hm (h.1 y hy)
+    next hm =>
+      refine List.pairwise_cons.2 ⟨fun y hy => ?_, ih h.2⟩
+      rcases List.mem_cons.1 ((einfuegen_perm m rest).mem_iff.1 hy) with rfl | hy
+      · exact (vor_total y x).resolve_left hm
+      · exact h.1 y hy
+
+/-- § 10 Abs 2: Die Reihenfolge der Stimmabgabe ist bezüglich `vor` geordnet, für jede Besetzung.
+@key 10001697/p10/abs2/satz1
+@key 10001697/p10/abs2/satz2
+@key 10001697/p10/abs2/satz3 -/
+theorem reihenfolge_sortiert (l : List Mitglied) : (reihenfolge l).Pairwise (fun a b => vor a b = true) := by
+  induction l with
+  | nil => exact List.Pairwise.nil
+  | cons m rest ih => exact einfuegen_sortiert m ih
+
+theorem platz_le_of_vor {a b : Mitglied} (h : vor a b = true) : platz a.rolle ≤ platz b.rolle := by
+  simp only [vor, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at h
+  omega
+
+theorem rolle_eq_berichterstatter {r : Rolle} (h : platz r ≤ 0) : r = .berichterstatter := by
+  cases r <;> simp [platz] at h ⊢
+
+theorem rolle_eq_vorsitzender {r : Rolle} (h : 3 ≤ platz r) : r = .vorsitzender := by
+  cases r <;> simp [platz] at h ⊢
+
+/-- § 10 Abs 2 Satz 1: Ist ein Berichterstatter im Senat, stimmt einer zuerst.
+@key 10001697/p10/abs2/satz1 -/
+theorem berichterstatter_zuerst (l : List Mitglied) (h : ∃ m ∈ l, m.rolle = .berichterstatter) :
+    ∃ erster rest, reihenfolge l = erster :: rest ∧ erster.rolle = .berichterstatter := by
+  obtain ⟨b, hb, hr⟩ := h
+  have hb' : b ∈ reihenfolge l := (reihenfolge_perm l).mem_iff.2 hb
+  have hs := reihenfolge_sortiert l
+  cases hl : reihenfolge l with
+  | nil => rw [hl] at hb'; cases hb'
+  | cons x rest =>
+    refine ⟨x, rest, rfl, ?_⟩
+    rw [hl] at hb' hs
+    rcases List.mem_cons.1 hb' with rfl | hmem
+    · exact hr
+    · have := platz_le_of_vor ((List.pairwise_cons.1 hs).1 b hmem)
+      rw [hr] at this
+      exact rolle_eq_berichterstatter this
+
+/-- § 10 Abs 2 Satz 1: Der Vorsitzende stimmt zuletzt.
+@key 10001697/p10/abs2/satz1 -/
+theorem vorsitzender_stimmt_zuletzt (l : List Mitglied) (h : ∃ m ∈ l, m.rolle = .vorsitzender) :
+    ∃ vorher letzter, reihenfolge l = vorher ++ [letzter] ∧ letzter.rolle = .vorsitzender := by
+  obtain ⟨v, hv, hr⟩ := h
+  have hv' : v ∈ reihenfolge l := (reihenfolge_perm l).mem_iff.2 hv
+  have hne : reihenfolge l ≠ [] := fun h => by rw [h] at hv'; cases hv'
+  have hzer := (List.dropLast_concat_getLast hne).symm
+  refine ⟨(reihenfolge l).dropLast, (reihenfolge l).getLast hne, hzer, ?_⟩
+  have hs := reihenfolge_sortiert l
+  rw [hzer] at hs hv'
+  rcases List.mem_append.1 hv' with hmem | hmem
+  · have := platz_le_of_vor ((List.pairwise_append.1 hs).2.2 v hmem _ (List.mem_singleton.2 rfl))
+    rw [hr] at this
+    exact rolle_eq_vorsitzender this
+  · rw [List.mem_singleton.1 hmem] at hr
+    exact hr
+
 theorem reihenfolge_mit_berichterstatter :
     reihenfolge [⟨.vorsitzender, 30⟩, ⟨.richter, 5⟩, ⟨.fachkundigerLaienrichter, 0⟩, ⟨.richter, 9⟩, ⟨.berichterstatter, 2⟩] =
       [⟨.berichterstatter, 2⟩, ⟨.fachkundigerLaienrichter, 0⟩, ⟨.richter, 9⟩, ⟨.richter, 5⟩, ⟨.vorsitzender, 30⟩] := by decide
@@ -203,7 +286,7 @@ erreichte. `none`: keine Stimmen, oder zwei Meinungen mit gleich vielen Stimmen 
 def summe (stimmen : List Nat) : Option Nat :=
   if hatMehrheit stimmen || mehrAlsZweiMeinungen stimmen then some (groessteMitMehrheit stimmen) else none
 
-theorem summe_beispiele :
+theorem abstimmung_summe_beispiele :
     summe [1000, 800, 500] = some 800 ∧ summe [1000, 1000, 500] = some 1000 ∧ summe [1000, 500] = none ∧ summe [] = none ∧
       summe [900, 800, 700, 600, 500] = some 700 ∧ summe [900, 900, 700, 600, 500] = some 700 ∧ summe [900, 800, 600, 500] = some 600 := by decide
 
@@ -237,7 +320,7 @@ theorem summe_reihenfolge_egal {a b : List Nat} (p : a.Perm b) : summe a = summe
   unfold summe
   rw [h1, h2, h3]
 
-theorem le_foldl_max (l : List Nat) : ∀ start : Nat, start ≤ l.foldl max start ∧ ∀ x ∈ l, x ≤ l.foldl max start := by
+theorem le_summenmax (l : List Nat) : ∀ start : Nat, start ≤ l.foldl max start ∧ ∀ x ∈ l, x ≤ l.foldl max start := by
   induction l with
   | nil => intro start; exact ⟨Nat.le_refl _, fun x hx => by cases hx⟩
   | cons y rest ih =>
@@ -248,7 +331,7 @@ theorem le_foldl_max (l : List Nat) : ∀ start : Nat, start ≤ l.foldl max sta
     · exact Nat.le_trans (Nat.le_max_right _ _) h.1
     · exact h.2 x hx
 
-theorem foldl_max_mem (l : List Nat) : ∀ start : Nat, l.foldl max start = start ∨ l.foldl max start ∈ l := by
+theorem summenmax_mem (l : List Nat) : ∀ start : Nat, l.foldl max start = start ∨ l.foldl max start ∈ l := by
   induction l with
   | nil => intro _; exact Or.inl rfl
   | cons y rest ih =>
@@ -302,8 +385,8 @@ theorem summe_ungerade_median (l : List Nat) (hu : l.length % 2 = 1) (r : Nat) (
   have hrf : r ∈ l.filter fun s => mehrheit (mindestens l s) l.length := by
     rw [hr']
     unfold groessteMitMehrheit
-    rcases foldl_max_mem (l.filter fun s => mehrheit (mindestens l s) l.length) 0 with h | h
-    · have hm0 : m = 0 := Nat.le_zero.1 (h ▸ (le_foldl_max _ 0).2 m hmf)
+    rcases summenmax_mem (l.filter fun s => mehrheit (mindestens l s) l.length) 0 with h | h
+    · have hm0 : m = 0 := Nat.le_zero.1 (h ▸ (le_summenmax _ 0).2 m hmf)
       rw [h, ← hm0]; exact hmf
     · exact h
   have h1 : l.length < 2 * mindestens l r := of_decide_eq_true (List.mem_filter.1 hrf).2
@@ -341,7 +424,7 @@ theorem summe_ungerade_median (l : List Nat) (hu : l.length % 2 = 1) (r : Nat) (
     omega
   have : s ≤ r := by
     rw [hr']
-    exact (le_foldl_max _ 0).2 s hsf
+    exact (le_summenmax _ 0).2 s hsf
   omega
 
 theorem einzelrichter_genuegt_einer : genugStimmfuehrer .einzelrichter 1 = true := by decide

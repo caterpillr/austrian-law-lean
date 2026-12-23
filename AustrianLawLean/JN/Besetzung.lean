@@ -44,13 +44,22 @@ Nicht abgefragt: VwGH und VfGH.
 * OGH **RS0039856**: ohne Beisatz nach § 446 ZPO und ohne Antrag entscheidet das Berufungsgericht mit drei Berufsrichtern.
 * OGH **RS0042247**: ohne Beisatz über die Art der Gerichtsbarkeit entscheidet das Oberlandesgericht ohne Laienrichter.
 * OGH **RS0045879**: ein nicht vermögensrechtlicher Anspruch gehört vor den Senat (§ 7 Abs 1); die Bewertung des Klägers ändert daran nichts.
-* OGH **RS0042210**: in Amtshaftungssachen ist der Einzelrichter ausgeschlossen (besondere Vorschrift, § 7a Abs 4).
-* OGH **RS0045906**, **RS0037693**: für die Besetzung zählt der tatsächlich eingeklagte Betrag, § 55 wird nicht angewendet. Beide ergingen zu alten Schilling-
-  Fassungen; der heutige Text verweist auf die §§ 54 bis 60.
+* OGH **RS0042210**: **aufgehobenes Recht**. Der Rechtssatz betrifft § 9 Abs 3 AHG in der Fassung bis 31. Juli 1989 (Senate ohne Rücksicht auf den
+  Streitwert), aufgehoben durch Art XXII Z 4 lit a WGN 1989, BGBl. Nr. 343/1989, für Klagen nach dem 31. Juli 1989 (OGH 1Ob33/89). Heute enthält
+  § 9 AHG keine Senatsvorschrift; das Modell zieht daraus nichts.
+* OGH **RS0045906**, **RS0037693**: für die Besetzung werden mehrere eingeklagte Ansprüche nicht nach § 55 zusammengerechnet; RS0045906 nennt den
+  Streitwert des tatsächlich eingeklagten Betrags.
+* OGH **RS0045907** (8Ob154/63): bei Teileinklagung ist für die Besetzung der Gesamtbetrag der noch unberichtigten Kapitalforderung maßgebend.
+  Alle drei ergingen zu alten Schilling-Fassungen; der heutige Text verweist auf die §§ 54 bis 60.
 * OGH **RS0045911**: über die Widerklage entscheidet der Einzelrichter auch dann, wenn die Vorklage vor dem Senat verhandelt wurde.
-* OLG Linz **RL0000125**: § 8a gilt nur, wenn ausschließlich die Gebühren bekämpft sind. OLG Wien **RW0000879**: enthält die angefochtene Entscheidung
-  auch anderes, ist ein Senat berufen. **RKR0000201** (LG) und **RW0000721** (OLG Wien): Senat, auch für den Ausspruch nach § 2 GEG. **RL0000138** (OLG
-  Linz) und **RIN0100000** (LG): Einzelrichter für die Gebühren.
+* OLG Linz **RL0000125** (3R90/12v): § 8a gilt nur, wenn ausschließlich die Gebühren bekämpft sind; sonst Senat.
+* OLG Linz **RL0000138** (4R155/13m, abweichend von 3R90/12v): Einzelrichter auch für den Rekurs gegen den Ausspruch nach § 2 Abs 2 GEG, allein oder
+  zusammen mit den Gebühren.
+* LG Innsbruck **RIN0100000**: Gebühren beim Einzelrichter, der Ausspruch nach § 2 Abs 2 GEG beim Senat.
+* LG Krems **RKR0000201**: Senat über beides. OLG Wien **RW0000721**: Senat auch, wenn nur der Ausspruch nach § 2 GEG bekämpft ist. OLG Wien
+  **RW0000879**: enthält die angefochtene Entscheidung auch anderes, ist ein Senat berufen.
+* Die jüngeren gelesenen Entscheidungen sehen den Senat: OLG Linz 6R9/26z (Gebühren und Ausspruch nach § 2 Abs 2 GEG) und OLG Innsbruck 4R23/26b
+  (Entscheidung, die keine Gebühren bestimmt).
 * OGH **RS0045889**: über die Ablehnung eines fachkundigen Laienrichters beim Berufungsgericht entscheidet der Senat ohne fachkundige Laienrichter
   (Arbeits- und Sozialrechtssachen).
 
@@ -62,13 +71,17 @@ Art: Gerichte
 **Wortlaut:** § 8a: der Einzelrichter entscheidet ‚über Rechtsmittel gegen Entscheidungen über die Gebühren der Sachverständigen und Dolmetscher‘; ein
 Rechtsmittel, das außerdem den Ausspruch nach § 2 GEG bekämpft, nennt er nicht.
 
-**Rechtsprechung:** **RL0000138**, **RIN0100000** lassen die Gebühren beim Einzelrichter; **RKR0000201**, **RW0000721**, **RW0000879** sehen den Senat.
+**Rechtsprechung:** **RL0000138**: Einzelrichter auch für den Ausspruch nach § 2 Abs 2 GEG. **RL0000125**, **RKR0000201**, **RW0000879**: Senat;
+**RIN0100000**: geteilt.
 
 **Modell:** ein gemischtes Rechtsmittel liefert keine Besetzung (`gebuehrenRechtsmittel`).
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
+* § 7a Abs 3 sagt ‚jedenfalls der Einzelrichter‘; Abs 4 schützt besondere Senatsvorschriften nur gegen ‚die in den Abs. 1 und 2 getroffene
+  Regelung‘, nicht gegen Abs 3. Das spricht dafür, dass Abs 3 vorgeht. Das Modell entscheidet den Fall vorsichtshalber nicht (`none`).
 * § 7a Abs 2 verweist auf die §§ 54 bis 60 und damit auch auf die Zusammenrechnung des § 55; die älteren Entscheidungen RS0045906 und RS0037693 wenden
-  sie für die Besetzung nicht an. Das Modell nimmt den Wert des Streitgegenstands als Eingabe und rechnet nicht zusammen.
+  sie für die Besetzung nicht an, RS0045907 rechnet bei Teileinklagung mit der ganzen offenen Forderung. Das Modell nimmt den für die Besetzung
+  maßgebenden Wert als Eingabe und rechnet weder zusammen noch auf die Gesamtforderung um.
 
 ## Befunde
 

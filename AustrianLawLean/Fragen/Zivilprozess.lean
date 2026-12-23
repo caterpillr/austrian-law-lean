@@ -112,13 +112,15 @@ theorem richter_voreingenommen :
     ablehnbar .keinAusschluss .ja = .ja ∧
     ablehnungVerloren .befangenheit true true false = true ∧
     ablehnungVerloren .befangenheit true false false = false ∧
-    rekurs (.zurueckgewiesen false) true = true ∧ rekurs .stattgegeben true = false := by
+    rekurs (.zurueckgewiesen false) true = .ja ∧ rekurs .stattgegeben true = .nein := by
   decide
 
 open JN.Besetzung in
 /-- **Frage:** Ich klage beim Landesgericht 200 000 Euro ein. Entscheidet ein Richter allein oder ein Senat?
-    **Antwort:** Ein Richter allein. Ein Senat entscheidet nur, wenn der Wert über 100 000 Euro liegt und eine Partei das verlangt:
-    die klagende schon in der Klage, die beklagte in der Klagebeantwortung (§ 7a Abs 1 und 2 JN). -/
+    **Antwort:** In der Regel ein Richter allein. Ein Senat entscheidet, wenn der Wert über 100 000 Euro liegt und eine Partei das verlangt:
+    die klagende schon in der Klage, die beklagte in der Klagebeantwortung (§ 7a Abs 1 und 2 JN). Außerdem gibt es Sachen, für die ein anderes
+    Gesetz den Senat vorschreibt; dort entscheidet er auch ohne Antrag (§ 7a Abs 4 JN). Ob Ihre Klage so eine Sache ist, ist hier nicht
+    geprüft. -/
 theorem einzelrichter_oder_senat :
     besetzungGerichtshof { beispielSache with antrag := none } nichtsSpaeter false = some .einzelrichter ∧
     besetzungGerichtshof beispielSache nichtsSpaeter false = some (.senat 3 0) := by

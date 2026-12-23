@@ -186,7 +186,7 @@ structure Bewerber where
 @key 10001697/p16@NOR40243721/abs1/z1 -/
 def imAlter (geburt am : Datum) : Bool := Datum.le (Datum.plusJahre geburt 24) am && Datum.lt am (Datum.plusJahre geburt 65)
 
-theorem alter_grenzen :
+theorem laienrichter_alter_grenzen :
     imAlter ⟨2000, 6, 1⟩ ⟨2024, 5, 31⟩ = false ∧ imAlter ⟨2000, 6, 1⟩ ⟨2024, 6, 1⟩ = true ∧ imAlter ⟨1960, 6, 1⟩ ⟨2025, 5, 31⟩ = true ∧
       imAlter ⟨1960, 6, 1⟩ ⟨2025, 6, 1⟩ = false := by decide
 
@@ -287,12 +287,13 @@ inductive Voraussetzung where
 inductive Grund where
   | verlustEinerVoraussetzung (v : Voraussetzung)
   | gesundheit
-  | pflichtvernachlaessigung (wiederholt : Wertung) (entschuldigt : Bool)
+  | pflichtvernachlaessigung (wiederholt genuegendEntschuldigt : Wertung)
   | ansehenswidrigesVerhalten (verhalten : Wertung)
   | eigenesErsuchen
   deriving DecidableEq, Repr
 
-/-- § 17 Abs 2: Ob ein Laienrichter zu entheben ist. Die Altersgrenze ist nach Abs 3 kein Grund.
+/-- § 17 Abs 2: Ob ein Laienrichter zu entheben ist. Die Altersgrenze ist nach Abs 3 kein Grund. Ob eine Entschuldigung genügt (Z 3), ist eine
+Wertung.
 @key 10001697/p17/abs2/satz1
 @key 10001697/p17/abs2/z1
 @key 10001697/p17/abs2/z2
@@ -303,14 +304,15 @@ def zuEntheben : Grund → Wertung
   | .verlustEinerVoraussetzung .altersgrenze => .nein
   | .verlustEinerVoraussetzung _ => .ja
   | .gesundheit => .ja
-  | .pflichtvernachlaessigung wiederholt entschuldigt => wiederholt.und (Wertung.ofBool (!entschuldigt))
+  | .pflichtvernachlaessigung wiederholt genuegendEntschuldigt => wiederholt.und genuegendEntschuldigt.nicht
   | .ansehenswidrigesVerhalten v => v
   | .eigenesErsuchen => .ja
 
 theorem enthebungsgruende :
     zuEntheben (.verlustEinerVoraussetzung .wahlrecht) = .ja ∧ zuEntheben (.verlustEinerVoraussetzung .altersgrenze) = .nein ∧
-      zuEntheben .gesundheit = .ja ∧ zuEntheben (.pflichtvernachlaessigung .ja false) = .ja ∧
-      zuEntheben (.pflichtvernachlaessigung .ja true) = .nein ∧ zuEntheben (.pflichtvernachlaessigung .offen false) = .offen ∧
+      zuEntheben .gesundheit = .ja ∧ zuEntheben (.pflichtvernachlaessigung .ja .nein) = .ja ∧
+      zuEntheben (.pflichtvernachlaessigung .ja .ja) = .nein ∧ zuEntheben (.pflichtvernachlaessigung .offen .nein) = .offen ∧
+      zuEntheben (.pflichtvernachlaessigung .ja .offen) = .offen ∧
       zuEntheben (.ansehenswidrigesVerhalten .nein) = .nein ∧ zuEntheben .eigenesErsuchen = .ja := by decide
 
 /-- Wer über die Enthebung entscheidet. -/

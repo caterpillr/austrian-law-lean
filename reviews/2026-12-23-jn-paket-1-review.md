@@ -173,3 +173,38 @@ Nicht gemacht.
 * VwGH, VfGH; § 1 jenseits der gespeicherten Treffer inhaltlich; § 28 die letzten 37 Treffer.
 * BGBl. I Nr. 50/2025, BGBl. I Nr. 140/1997 und 98/2001 im Volltext.
 * Fassung der §§ 1 bis 4 vor 1993.
+
+## Erledigung
+
+Stand 23. Dezember 2026. Jeder Befund wurde am Normtext oder an der Entscheidung nachgeprüft; alle 19 tragen. Keine Rechtsauskunft.
+
+| Nr. | Erledigung |
+|---|---|
+| 1 | § 9 AHG gelesen (geltend; Fassung bis 31. Juli 1989 mit Senaten ‚ohne Rücksicht auf den Wert‘ in Abs 3; dazu OGH 1Ob33/89). RS0042210 steht in `Besetzung` als aufgehobenes Recht; `AHG/` hat keine Senatsregel, kein Widerspruch. |
+| 2 | Alter § 28 (`NOR12020804`) hat keine Sperre; Abs 3 sperrt erst ab 1998, Grenztest `abs3_erst_seit_1998`. |
+| 3 | RS0046076, RS0045963, RS0115758 betreffen nur Z 2: Vertreter und Nebenintervenient dort wie die Partei, sonst `offen`. Z 5 und die eigene Parteistellung (Z 1) hängen an keiner Person und gelten auch nach dem Wortlaut für alle. |
+| 4 | Die Eingaben `inlaendischeGerichtsbarkeitGegeben` und `verneintNachAbs3` sind zu `Lage.inland` zusammengelegt, Widersprüche sind nicht mehr möglich. Bei Z 2 keine Vorbedingung; Z 1 und 3 enthalten die Gerichtsbarkeit selbst. Spannung mit `ordinationNachRS0118239`. Abweichend vom Befund: 7Nc21/10p wiederholt die Formel von RS0118239 auch in einer Z-2-Sache; und das Rekursgericht hatte dort nur die örtliche Unzuständigkeit ausgesprochen. |
+| 5 | `klaegerErfuellt` folgt RS0114392 (auch Z 1); `klaegerErfuelltNachWortlaut` daneben. |
+| 6 | Vor der rechtskräftigen Verneinung `nein` (derzeit nicht). |
+| 7 | `Stand.rekursAusFormellenGruendenZurueckgewiesen` trägt die Voraussetzungen des § 528 Abs 1 ZPO (Gleichlauf mit `ZPO.Revisionsrekurs526` bewiesen); `rekurs` liefert eine Wertung; `rekursGericht` nennt das Zielgericht. |
+| 8 | Art 17 § 1 2. ErwSchG nachgelesen. Parameter heißt `anhaengigGeworden`; neuer Fall `pflegebefohlene`, Grenztage 30. Juni und 1. Juli 2018. |
+| 9 | ‚Genügende Entschuldigung‘ ist eine Wertung. |
+| 10 | Parameter und Text auf den Fall des RS0111658 eingeengt. |
+| 11 | `anzeigePflichtig` nimmt das `Regime`; wo die Richterregeln gelten, `none`. § 27 Abs 2 ist `@nicht-modelliert`. |
+| 12 | `reihenfolge_sortiert` (für jede Liste), daraus `berichterstatter_zuerst` und `vorsitzender_stimmt_zuletzt`. |
+| 13 | Antwort nennt die besonderen Senatsvorschriften. |
+| 14 | OLG Linz 4R155/13m und 3R90/12v gelesen und getrennt wiedergegeben; RIN0100000 ist geteilt, nicht ‚Einzelrichter‘. Jüngere Linie (6R9/26z, 4R23/26b) genannt. |
+| 15, 16 | Text zu RS0106679/RS0106680 und zum Vorrang berichtigt. |
+| 17 | RS0045907 ergänzt. |
+| 18 | RS0045947 und RS0108241 ergänzt. |
+| 19 | Paketbericht berichtigt (FamRÄG 2009 ist BGBl. I Nr. 75/2009; Reichweite von ‚davor keine Antwort‘; Übergangsbestimmungen gelesen). |
+
+Zu den Zusatzfragen: Das Argument aus § 7a Abs 4 steht in Lesart 5. Von den beiden Fehlerseiten zu § 17 Abs 4 bleibt die ältere (`jn-17-abs-4-verweis-abs-2-z-6`, Issue #1011) mit dem neuen Text samt Materialien und dem Hinweis auf § 30 ASGG.
+
+Geänderte Ergebnisse gegenüber dem veröffentlichten Stand: keine (alle geänderten Module und Fragen sind neu); deshalb keine Zeile in `CORRECTIONS.md`.
+
+Doppelte Satznamen aus dem ersten Stand umbenannt (`laienrichter_alter_grenzen`, `summenmax_mem`, `le_summenmax`, `abstimmung_summe_beispiele`, `jn_stichtage_grenzen`).
+
+**Mutation** (`tools/mutiere.py -j 1`): InlaendischeGerichtsbarkeit 75 gültig, 6 überlebt (4 Datum `heute`, 2 in `gerichtsbarkeitSchonGegeben`, die danach mit `vorbedingung_je_lage` gebunden wurden: 4 von 4 getötet). RichterAblehnung 203 gültig, 10 überlebt: 4 Datum `stichtagHeute`, 6 in `entscheidet` und `rekursGericht` an Argumenten, die bei Beschlüssen und bei Landes- oder Handelsgerichten das Ergebnis nicht ändern. Abstimmung 45 gültig, 1 überlebt (`hatMehrheit`: `ergebnisBestaetigt` ist dieselbe Rechnung wie `mehrheit`). `Laienrichter.zuEntheben` 5 von 5 getötet. Die übrigen Definitionen sind unverändert.
+
+**Offen:** VwGH, VfGH und die nicht gesichteten Treffer; BGBl. I Nr. 50/2025, 140/1997 und 98/2001 im Volltext; Gate und Vollbau.
