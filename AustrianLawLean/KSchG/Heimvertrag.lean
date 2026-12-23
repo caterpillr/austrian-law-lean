@@ -93,7 +93,8 @@ Abgefragt: `ris.py judikatur "KSchG §27i"` und `"KSchG §27f"`, Gericht `Justiz
   starken Schmerzen leidenden Bewohnern den Platz zu erhalten). Im Modell: `unzumutbar` ist Parameter (seit AP 209c eine
   `Grundlagen.Wertung.Wertung` mit Voreinstellung `offen`).
 * **OGH 6. 7. 2016, 7 Ob 102/16z, Punkt C.II.6 und 7.3** (ECLI:AT:OGH0002:2019:E115339, so im RIS; Sicherungsverfahren, der
-  Fall betraf die Störung durch eine Angehörige, die Aussagen zu Z 3 sind Obersätze). Der OGH übernimmt die Erläuterungen
+  Fall betraf die Störung durch eine Angehörige, Punkt C.II.6 ist ein Obersatz, Punkt 7.3 wendet ihn unter der Voraussetzung an, dass man die Störung durch die Angehörige
+  einem Grund der Z 3 gleichhält). Der OGH übernimmt die Erläuterungen
   (ErläutRV 202 BlgNR 22. GP 12): »Zum zweiten setzt die wirksame Kündigung voraus, dass der Träger alle ihm zumutbaren Maßnahmen gegen die Störung des Heimbetriebs durch den betreffenden Bewohner ergriffen hat.« »Zum vierten wird sich der Träger auf diesen Kündigungsgrund nicht berufen können, wenn er sich vertraglich zu besonderen Pflegeleistungen dem betreffenden Bewohner gegenüber verpflichtet hat«.
   In Punkt 7.3 zählt er bei Störung durch die Sachwalterin auch die Einbeziehung des Sachwalterschaftsgerichts zu den
   zumutbaren Maßnahmen. Im Modell: `alleZumutbarenErgriffen`, `ohnePflegezusage`. Abgefragt am 23. 12. 2026: Norm
@@ -204,26 +205,27 @@ vereinfacht (`ende = Kündigungsmonat + Frist`). (2) Heimträger und Bewohner we
   Das Modell führt deshalb die Wertung `alleZumutbarenErgriffen`: Ist eine zumutbare Maßnahme unterblieben, liegt der Grund
   nicht vor, auch wenn andere ergriffen wurden. Ob die Behandlung im Einzelfall zumutbar war, entscheidet der Aufrufer
   (‚im Allgemeinen‘ ist keine ausnahmslose Regel).
-* **Keine zumutbare Maßnahme vorhanden (`ohneMassnahmeGenuegt`):** War keine Maßnahme zumutbar und wurde deshalb keine
-  ergriffen, sind nach den Materialien alle zumutbaren ergriffen; der Wortlaut spricht dagegen von ‚ergriffenen‘ Maßnahmen.
+* **Keine zumutbare Maßnahme vorhanden (`ohneMassnahmeGenuegt`):** War keine Maßnahme zumutbar und wurde deshalb keine ergriffen, folgt aus ‚alle zumutbaren‘ (Materialien, OGH) als
+  eigener Schluss, dass nichts fehlt; den Fall behandeln sie nicht, der Wortlaut spricht dagegen von ‚ergriffenen‘ Maßnahmen.
   Eine Entscheidung dazu fand sich nicht; die Lesart ist eine Eingabe mit Voreinstellung `offen`.
 * **Zusage besonderer Pflegeleistungen (`ohnePflegezusage`):** Nach denselben Erläuterungen und 7 Ob 102/16z wird sich der Träger auf diesen
   Grund nicht berufen können, ‚wenn er sich vertraglich zu besonderen Pflegeleistungen dem betreffenden Bewohner gegenüber
-  verpflichtet hat‘. Der Wortlaut sagt das nicht. Ob eine Zusage so weit reicht, ist eine Wertung.
+  verpflichtet hat‘. Der Wortlaut sagt das nicht. Ob eine Zusage eine solche Verpflichtung zu besonderen Pflegeleistungen ist, ist eine Wertung.
 * **Änderung gegenüber der früheren Fassung des Modells:** Das Feld `abhilfeZumutbar` (die ergriffenen Maßnahmen waren
   zumutbar) ist entfallen. Mit ihm konnte eine unterlassene zumutbare Maßnahme nicht ausgedrückt werden: Eine ergriffene,
-  als zumutbar gewertete Maßnahme genügte. Ohne Angaben ist der Ausgang bei einer Störung nun offen, auch wenn keine Maßnahme
-  ergriffen wurde (früher „kein wichtiger Grund“). Die Zumutbarkeit der Fortsetzung bleibt die eigene Wertung `unzumutbar`;
+  als zumutbar gewertete Maßnahme genügte. Bei einer Störung mit ordnungsgemäßer Ermahnung und ohne Angaben zu den Wertungen ist der Ausgang nun offen, auch wenn keine
+  Maßnahme ergriffen wurde (früher „kein wichtiger Grund“). Die Zumutbarkeit der Fortsetzung bleibt die eigene Wertung `unzumutbar`;
   `grundLiegtVorW` verknüpft alle nach Kleene, jede genau einmal.
 
 ## Spannungen
 
-### Alle zumutbaren Maßnahmen und keine zugesagte Sonderpflege: der OGH verlangt mehr, als der Wortlaut sagt
+### Alle zumutbaren Maßnahmen und keine Verpflichtung zu besonderer Pflege: der OGH verlangt mehr, als der Wortlaut sagt
 **Art:** Ergänzung
 
 **Wortlaut:** § 27i Abs 1 Z 3 KSchG: „trotz der von diesem dagegen ergriffenen zumutbaren Maßnahmen zur Abhilfe“ (NOR40050349)
 
 **Rechtsprechung:** OGH 7 Ob 102/16z, 6. 7. 2016, Punkt C.II.6: »Zum zweiten setzt die wirksame Kündigung voraus, dass der Träger alle ihm zumutbaren Maßnahmen gegen die Störung des Heimbetriebs durch den betreffenden Bewohner ergriffen hat.«
+»Zum vierten wird sich der Träger auf diesen Kündigungsgrund nicht berufen können, wenn er sich vertraglich zu besonderen Pflegeleistungen dem betreffenden Bewohner gegenüber verpflichtet hat« (Obersatz in einem Sicherungsverfahren).
 
 **Modell:** folgt dem OGH, beides als Wertung mit Voreinstellung `offen` (`alleZumutbarenErgriffen`, `ohnePflegezusage`);
 `unterlassene_massnahme_kein_grund` zeigt, dass eine ergriffene Maßnahme allein nicht genügt. Wo Wortlaut und Rechtsprechung bei
@@ -503,7 +505,7 @@ structure Kuendigung where
       Zählt nur bei einer Störung (`Grund.stoerung`). -/
   alleZumutbarenErgriffen : Grundlagen.Wertung.Wertung := .offen
   /-- Z 3 (offene Lesart, Voreinstellung `offen`): Ohne eine einzige ergriffene Maßnahme kann der Grund vorliegen, wenn keine
-      zumutbar war (`ja`, Lesart der Materialien), oder nicht (`nein`, Wortlaut ‚ergriffenen‘). Ohne Wirkung, wenn
+      zumutbar war (`ja`, eigener Schluss aus ‚alle zumutbaren‘), oder nicht (`nein`, Wortlaut ‚ergriffenen‘). Ohne Wirkung, wenn
       `abhilfeErgriffen = true`. -/
   ohneMassnahmeGenuegt : Grundlagen.Wertung.Wertung := .offen
   /-- Z 3 (Wertung, Voreinstellung `offen`): Keine vertragliche Zusage besonderer Pflegeleistungen an den Bewohner steht der
@@ -1145,8 +1147,7 @@ example : pruefeKuendigung
       ohnePflegezusage := .ja, unzumutbar := .ja, kuendigungsMonat := 5 } = .keinWichtigerGrund := by decide
 
 /-- **Satz (Lesarten ohne ergriffene Maßnahme):** War keine Maßnahme zumutbar (`alleZumutbarenErgriffen = ja` ohne
-    ergriffene Maßnahme) und steht alles andere fest, hängt der Ausgang allein an `ohneMassnahmeGenuegt`: offen, nach der
-    Lesart der Materialien zulässig, nach der Lesart des Wortlauts kein Grund. -/
+    ergriffene Maßnahme) und steht alles andere fest, hängt der Ausgang allein an `ohneMassnahmeGenuegt`: offen, nach dem Schluss aus ‚alle zumutbaren‘ zulässig, nach der Lesart des Wortlauts kein Grund. -/
 theorem ohne_zumutbare_massnahme_lesarten (m : Nat) :
     let k : Kuendigung :=
       { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := false, alleZumutbarenErgriffen := .ja,
