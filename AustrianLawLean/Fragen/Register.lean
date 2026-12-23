@@ -26,17 +26,17 @@ theorem frage_nachsicht_schon_mitgeteilt :
     benachrichtigungPflicht true true [.f] = false := by decide
 
 open AustrianLawLean.StRegG.Mitteilungen in
-/-- **Frage:** Ein Antrag betrifft eine ausländische Verurteilung. Die Entscheidung dauert länger als sechs Monate. Der Antragsteller
-    hat die Verzögerung nicht verursacht (Annahme). Wird der Umstand des anhängigen Verfahrens im Strafregister vermerkt? **Antwort:**
+/-- **Frage:** Ein Antrag betrifft eine ausländische Verurteilung, kein Eintrag nach § 2 Abs 1 Z 9 (Annahme). Die Entscheidung dauert länger als
+    sechs Monate, ist noch nicht rechtskräftig und der Antragsteller hat die Verzögerung nicht verursacht (Annahme). Wird der Umstand des anhängigen Verfahrens im Strafregister vermerkt? **Antwort:**
     Ja, bis zur rechtskräftigen Entscheidung über den Antrag (§ 8 Abs 4). -/
 theorem frage_vermerk_ausland_verzoegert :
-    vermerkPflicht true .ja false = .ja := by decide
+    vermerkPflicht true .ja false true = .ja := by decide
 
 open AustrianLawLean.StRegG.Mitteilungen in
 /-- **Frage:** Ein Antrag betrifft eine inländische Verurteilung, die Entscheidung dauert länger als sechs Monate, und die Verzögerung ist
     nicht vom Antragsteller zu vertreten (Annahme). Gibt es einen Vermerk des anhängigen Verfahrens? **Antwort:** Nein, § 8 Abs 4 gilt
     nur für ausländische Verurteilungen und die sich darauf beziehenden Entscheidungen. -/
 theorem frage_vermerk_inland_nein :
-    vermerkPflicht false .ja false = .nein := by decide
+    vermerkPflicht false .ja false true = .nein := by decide
 
 end AustrianLawLean.Fragen.Register
