@@ -45,13 +45,13 @@ Kein Rechtssatz des VwGH zu §§ 16, 18 Tiroler Fischereigesetz 2020 gefunden. D
 * **Versagung trotz Voraussetzungen (§ 18 Abs 1, `tirolKarteVoraussetzungen_aberkannt`, `tirolKarteVoraussetzungen_grund`):**
   Die Ausstellung ist trotz Vorliegens der Voraussetzungen nach § 16 Personen zu versagen, auf die einer der Versagungsgründe
   des § 18 Abs 1 lit a bis e zutrifft. Lit b (Aberkennung nach § 62 Abs 5) versagt, solange der Verlust besteht, ohne die
-  Ausnahme des letzten Satzes; ob ein abgelaufener zeitlicher Verlust (§ 62 Abs 5: „zeitlichen oder dauernden Verlust“) noch lit b
-  trägt, sagt die Tatsache `aberkannt` nicht und bleibt offen. Für lit a, c, d und e ist die Dauer zu bemessen (mindestens ein Jahr;
+  Ausnahme des letzten Satzes. Wann ein zeitlicher Verlust (§ 62 Abs 5: „zeitlichen oder dauernden Verlust“) endet, rechnet
+  `litB` in `TirFischG/Versagung.lean`: mit seinem letzten Tag (Lesart, dort mit Gegenlesart). Für lit a, c, d und e ist die Dauer zu bemessen (mindestens ein Jahr;
   höchstens drei Jahre bei lit a und e, höchstens sechs Jahre bei lit c und d), und der letzte Satz nimmt die Versagung aus, wenn sie
   außer Verhältnis stünde; beides führt das Modell als Wertung (`versagungACDE`). Das Modell bündelt die vier Gründe in einem
   `grund` und einer Wertung `dauerLaeuft`; bei einem einzigen Grund ist das eine Wertung je Merkmal, beim Zusammentreffen von
-  Gründen mit verschiedener Höchstdauer fasst sie diese zusammen, was das Modell nicht trennt. Mindest- und Höchstdauer sind nicht
-  gerechnet, sondern stecken in der Wertung. Liegt kein Grund vor, kommt es auf diese Wertungen nicht an
+  Gründen mit verschiedener Höchstdauer fasst sie diese zusammen, was das Modell nicht trennt. In `versagungACDE` stecken Mindest- und
+  Höchstdauer in der Wertung; `TirFischG/Versagung.lean` rechnet sie je Grund. Liegt kein Grund vor, kommt es auf diese Wertungen nicht an
   (`tirolKarteVoraussetzungen_ohne_grund`).
 * **Gastfischerkarte (§ 31 Abs 2 lit a):** Auch die Gastfischerkarte darf nur an Personen ausgegeben werden, die „das 14. Lebensjahr vollendet haben“;
   das Modell bildet sie nicht ab.
@@ -67,9 +67,10 @@ Kein Rechtssatz des VwGH zu §§ 16, 18 Tiroler Fischereigesetz 2020 gefunden. D
 
 * § 16 Abs 1, 3 und 4 (Zuständigkeit, Nachweis der Eignung, JAFAT); § 17 (Fischerprüfung, Zulassung ab 14 im Jahr der
   Prüfung); § 18 Abs 1 lit a, c, d und e im Einzelnen (nur als Tatsache `grund`; die Gründe sind gebündelt) und die Bemessung der Dauer
-  (nur als Wertung; weder Mindestdauer von einem Jahr noch Höchstdauer von drei oder sechs Jahren sind gerechnet), § 18 Abs 2 und 3
-  (Einziehung, Verständigung); § 28 (Begleitfischen); § 31 (Gastfischerkarte, ab 14); § 32 (Schonzeiten und Brittelmaße, Verordnung);
-  § 62 Abs 5 nur als Grundlage der Tatsache `aberkannt` (Straferkenntnis, Verlust der Fähigkeit), nicht als eigene Prüfung.
+  (die Rahmen von einem Jahr bis drei oder sechs Jahren rechnet `TirFischG/Versagung.lean`), § 18 Abs 2 und 3
+  (Einziehung, Verständigung; den Neubeginn der Dauer nach Abs 2 Satz 2 rechnet `TirFischG/Versagung.lean`); § 28 (Begleitfischen); § 31 (Gastfischerkarte, ab 14); § 32 (Schonzeiten und Brittelmaße, Verordnung);
+  § 62 Abs 5 nur als Grundlage der Tatsache `aberkannt` (Straferkenntnis, Verlust der Fähigkeit), nicht als eigene Prüfung (Beginn und Ende
+  eines zeitlichen Verlusts: `TirFischG/Versagung.lean`).
 -/
 
 -- Modultabelle: Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteVoraussetzungen`, `versagungACDE`
@@ -93,7 +94,7 @@ def versagungACDE (grund : Bool) (dauerLaeuft ausserVerhaeltnis : Wertung) : Wer
 `ja` heißt nur das (nicht: dass die Karte ausgestellt wird; Zuständigkeit nach § 16 Abs 1, Nachweis nach § 16 Abs 3 und
 Antrag sind nicht geprüft). § 16 Abs 2 verlangt das vollendete 14. Lebensjahr und fachliche Eignung (`geeignet`, Tatsache;
 `alter` in vollendeten Jahren). § 18 Abs 1 lit b (`aberkannt`, Tatsache: der Verlust der Fähigkeit, eine Karte zu erlangen, nach
-§ 62 Abs 5 besteht noch; ob ein abgelaufener zeitlicher Verlust noch lit b trägt, sagt das Modell nicht) versagt ohne die Ausnahme des
+§ 62 Abs 5 besteht noch; wann ein zeitlicher Verlust endet, rechnet `TirFischG.litB`) versagt ohne die Ausnahme des
 letzten Satzes; die übrigen Gründe gehen über `versagungACDE` ein. Feststehend schlägt offen:
 Fehlt Alter oder Eignung oder ist lit b erfüllt, ist das Ergebnis `nein`, auch wenn eine Wertung offen ist. -/
 def tirolKarteVoraussetzungen (alter : Nat) (geeignet aberkannt grund : Bool) (dauerLaeuft ausserVerhaeltnis : Wertung) :
