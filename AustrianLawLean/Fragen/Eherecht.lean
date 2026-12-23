@@ -1,9 +1,12 @@
 import AustrianLawLean.EheG.Eheverbote
 import AustrianLawLean.EheG.Aufhebung
 import AustrianLawLean.EheG.ScheidungsrechtAusschluss
+import AustrianLawLean.EheG.UnterhaltUnabhaengig
+import AustrianLawLean.EheG.UnterhaltWegfall
+import AustrianLawLean.EheG.AufteilungAnordnungen
 
 /-!
-# Fragen: Ehe schließen, anfechten, verzeihen
+# Fragen: Ehe schließen, anfechten, verzeihen, nach der Scheidung
 
 Fragen an die Module zum Ehegesetz. Die Antworten gelten im Modell (siehe Dateikopf der Module). Stand: 23. Dezember 2026.
 Keine Rechtsauskunft. Siehe README.
@@ -47,6 +50,43 @@ open EheG.ScheidungsrechtAusschluss in
 theorem frage_verziehen :
     verschuldensrechtBesteht true false = false ∧ unterstuetzendVerwertbar true true false = true ∧
     EheG.Scheidung.zerruettung 80 false false false false = .stattgeben := by
+  decide
+
+open EheG.UnterhaltUnabhaengig in
+/-- **Frage:** Niemand ist schuld an der Scheidung, und ich betreue unser kleines Kind. Bekomme ich Unterhalt? **Antwort:** Im
+    Modell ja, wenn das Kind gemeinsam ist und Sie wegen der Betreuung nicht selbst für sich sorgen können (§ 68a EheG, bei
+    einvernehmlicher Scheidung ohne Vereinbarung oder Scheidung wegen Trennung über § 69b EheG). Bis das Kind fünf ist, wird das
+    vermutet. Das Gericht legt die Höhe fest und befristet den Unterhalt, danach jeweils um höchstens drei Jahre. Haben Sie bei
+    einer einvernehmlichen Scheidung eine wirksame Unterhaltsvereinbarung getroffen, gilt diese. Lassen Sie sich vor der
+    Scheidung beraten (Anwältin, Anwalt oder Familienberatungsstelle), bevor Sie auf Unterhalt verzichten. -/
+theorem frage_betreuungsunterhalt :
+    anwendbar69b ⟨2026, 1, 1⟩ .p55 .offen = .ja ∧ anwendbar69b ⟨2026, 1, 1⟩ .einvernehmen .nein = .ja ∧
+    unzumutbar ⟨2024, 3, 1⟩ ⟨2026, 12, 23⟩ .offen = .ja ∧
+    betreuungsunterhalt true .ja (some 130000) (some 50000) = some 80000 := by
+  decide
+
+open EheG.UnterhaltWegfall in
+/-- **Frage:** Ich bekomme nach der Scheidung Unterhalt. Endet er, wenn ich wieder heirate oder mit jemandem zusammenziehe?
+    **Antwort:** Heiraten Sie oder gehen eine eingetragene Partnerschaft ein, erlischt er (§ 75 EheG) und lebt nicht wieder auf.
+    Ziehen Sie ohne Heirat mit jemandem zusammen, ruht er nach der Rechtsprechung; endet die Lebensgemeinschaft, gibt es ihn erst
+    wieder, wenn Sie ihn neu verlangen. Melden Sie sich in diesem Fall also schriftlich bei Ihrem früheren Ehemann oder Ihrer
+    früheren Ehefrau. Ob eine Lebensgemeinschaft vorliegt, entscheidet im Streit das Gericht. -/
+theorem frage_unterhalt_neue_beziehung :
+    erloschen (some ⟨2026, 5, 2⟩) ⟨2026, 5, 2⟩ = true ∧ ruht ⟨2024, 1, 1⟩ ⟨2025, 6, 1⟩ none none = true ∧
+    ruht ⟨2024, 1, 1⟩ ⟨2025, 6, 1⟩ (some ⟨2025, 1, 1⟩) none = true ∧
+    ruht ⟨2024, 1, 1⟩ ⟨2025, 6, 1⟩ (some ⟨2025, 1, 1⟩) (some ⟨2025, 5, 1⟩) = false := by
+  decide
+
+open EheG.AufteilungAnordnungen in
+/-- **Frage:** Unsere Mietwohnung läuft nur auf den Namen meines Ehemanns oder meiner Ehefrau. Kann ich nach der Scheidung dort
+    bleiben? **Antwort:** Möglich: Das Gericht kann anordnen, dass Sie an seiner oder ihrer Stelle in den Mietvertrag eintreten
+    (§ 87 Abs 2 EheG), auch ohne Zustimmung des Vermieters. Zusätzlich neben ihm oder ihr aufgenommen werden können Sie nicht.
+    Das hängt davon ab, wem die Wohnung bei der Aufteilung nach Billigkeit zukommen soll. Den Antrag auf Aufteilung müssen Sie
+    innerhalb eines Jahres ab Rechtskraft der Scheidung stellen (§ 95 EheG); kündigen Sie bis dahin nichts. Sprechen Sie früh
+    mit einer Anwältin, einem Anwalt oder der Mietervereinigung. -/
+theorem frage_mietwohnung :
+    zulaessig87 ⟨2026, 1, 1⟩ false false false .eintritt .offen = .ja ∧
+    zulaessig87 ⟨2026, 1, 1⟩ false false false .beitritt .offen = .nein := by
   decide
 
 end AustrianLawLean.Fragen.Eherecht
