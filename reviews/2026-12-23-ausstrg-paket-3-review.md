@@ -254,3 +254,8 @@ Zusatzfrage 6: Titel und Geltungsbeginn der Verordnung (EU) 2019/1111 wurden nic
 **Mutation** (`tools/mutiere.py`, `-j 1`, nur die geänderten und neuen Definitionen): 139 Mutanten, 108 gültig, 97 getötet, 11 überlebt, 31 ungültig. Zehn Überlebende sind gleichwertig: vertauschte Operanden von `Wertung.und`/`Wertung.oder` (`anhoerung90`, `anhoerungDurchAndere105`, `grundLiegtVor` dreimal, `verweigern`, `ergebnis`), vertauschte Summanden in `beantwortungsfristEnde48` und die bei ausgeschlossener Verfahrensart wirkungslosen Argumente von `abaenderungZulaessig90` (zweimal). Der elfte (Adressierung in `rechtzeitigAnerkennung`) hat einen Testfall bekommen; im Nachlauf sind alle gültigen Mutanten dieser Definition getötet.
 
 **Offen:** § 104 (späteres Paket); kein Gate und kein Vollbau (nur die AußStrG-Module und die Fragen mit `--wfail`).
+
+## Gate
+
+Gemeinsames Gate am 23. 12. 2026 auf Stand 4b703f1b (PR #1285, PR #1286, Außerstreitgesetz Paket 3 und kürzere Webseitentexte): alle 18
+Prüfungen grün, auch die Negativkontrollen.
