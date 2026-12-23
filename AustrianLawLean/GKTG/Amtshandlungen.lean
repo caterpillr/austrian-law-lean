@@ -151,8 +151,7 @@ Zitate:
   (der Sprung bei 5 090 Euro, `GKTG.Tarif.sprung_5090`).
 * **Kleine Verlassenschaft** (`kleine_verlassenschaft`): Bei Aktiven bis 5 000 Euro unterbleibt die Abhandlung, wenn niemand
   die Fortsetzung beantragt (§ 153 Abs 1 AußStrG, `AustrianLawLean.AussStrG.AbhandlungUnterbleiben.unterbleiben153`);
-  ob dafür bei der Wertgrenze auch keine Eintragung in öffentliche Bücher nötig sein darf, ist offen (die Klammerung des
-  Gesetzestextes; das Modell antwortet dort offen); im Beispiel sind keine Eintragungen nötig; der Gerichtskommissär bekommt dann 30 vH der Gebühr nach § 13,
+  Voraussetzung ist auch, dass keine Eintragung in öffentliche Bücher nötig ist (Lesart von § 153 Abs 1; das Modell antwortet sonst nein); im Beispiel sind keine Eintragungen nötig; der Gerichtskommissär bekommt dann 30 vH der Gebühr nach § 13,
   bei 4 800 Euro 175,70 statt 585,50 Euro, dazu 16,30 Euro für die Todesfallaufnahme, wenn der Beschluss nicht schon in
   ihrem Zuge vorbereitet werden kann.
 
@@ -871,13 +870,12 @@ def gebuehrUnterbleiben (st : Stand) (hof : Bool) (b : Nat) (imZugeDerTodesfalla
   einzelgebuehr st hof b .unterbleiben + (if imZugeDerTodesfallaufnahme then 0 else tarif14 st hof b)
 
 /-- **Kleine Verlassenschaft (§ 153 Abs 1 AußStrG mit § 18 GKTG, 2023, kein Hof):** Bei 4 800 Euro Aktiven unterbleibt die
-    Abhandlung, wenn niemand die Fortsetzung beantragt (im Modell von § 153 Abs 1, dessen Klammerung offen ist; hier trifft
-    die Wertgrenze nach jeder Lesart zu, Erbfolge aus Testament, keine Eintragung nötig). Der Gerichtskommissär bekommt
+    Abhandlung, wenn niemand die Fortsetzung beantragt und keine Eintragung in öffentliche Bücher nötig ist (§ 153 Abs 1; Erbfolge aus Testament). Der Gerichtskommissär bekommt
     175,70 Euro (30 vH von 585,50 Euro, aufgerundet), mit gesonderter Todesfallaufnahme 192 Euro. Bei 5 000,01 Euro
     unterbleibt sie nach der Wertgrenze nicht mehr; mit Fortsetzungsantrag auch bei 4 800 Euro nicht. -/
 theorem kleine_verlassenschaft :
     AussStrG.AbhandlungUnterbleiben.unterbleiben153 ⟨2026, 1, 1⟩ 480000 false false false = some .ja ∧
-    AussStrG.AbhandlungUnterbleiben.unterbleiben153 ⟨2026, 1, 1⟩ 480000 false true false = some .offen ∧
+    AussStrG.AbhandlungUnterbleiben.unterbleiben153 ⟨2026, 1, 1⟩ 480000 false true false = some .nein ∧
     AussStrG.AbhandlungUnterbleiben.unterbleiben153 ⟨2026, 1, 1⟩ 500001 false false false = some .nein ∧
     AussStrG.AbhandlungUnterbleiben.unterbleiben153 ⟨2026, 1, 1⟩ 480000 false false true = some .nein ∧
     gebuehrUnterbleiben .vo2023 false 480000 true = 17570 ∧ gebuehrUnterbleiben .vo2023 false 480000 false = 19200 ∧

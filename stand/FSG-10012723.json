@@ -316,7 +316,12 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FSG/Pruefung.lean",
-        "AustrianLawLean/FSG/PruefungAllaussagen.lean"
+        "AustrianLawLean/FSG/PruefungAllaussagen.lean",
+        "AustrianLawLean/FSGPV/Pruefungsfahrzeug.lean"
+      ],
+      "historisch": [
+        "NOR40147655",
+        "NOR40172240"
       ]
     },
     {

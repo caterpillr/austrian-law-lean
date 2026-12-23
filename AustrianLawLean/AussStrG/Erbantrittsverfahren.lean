@@ -11,7 +11,7 @@ import AustrianLawLean.ABGB.Erbantritt
 
 Kurator, Aufforderung mit Bedenkzeit, unbekannte Erben, Inhalt der Erbantrittserklärung und widersprechende Erklärungen.
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 156 (`NOR40204946`), § 157 (`NOR40204947`), § 158 (`NOR40173157`), § 159 (`NOR40046787`), § 160 (`NOR40046788`), § 160a (`NOR40173167`). Gilt ab: § 156 Abs 3 und § 157 Abs 3 seit 1. August 2018 (vertreterDurchPflegschaftsgericht und saeumnis157 ohne frühere Fassung), die übrigen Absätze je nach `AussStrG.Geltung`; § 160a für Todesfälle ab 17. August 2015; § 158 Abs 1 und 2 für Verfahren, die nach dem 31. Dezember 2016 anhängig wurden (davor nur andere Bezeichnungen).
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 156 (`NOR40204946`), § 157 (`NOR40204947`), § 158 (`NOR40173157`), § 159 (`NOR40046787`), § 160 (`NOR40046788`), § 160a (`NOR40173167`). Gilt ab: § 156 Abs 3 und § 157 Abs 3 im heutigen Wortlaut seit 1. August 2018. `vertreterDurchPflegschaftsgericht` antwortet davor nicht, obwohl die Vorfassung nur anders formuliert war (‚sonst Pflegebefohlener‘ statt ‚sonst schutzberechtigte Person‘); `saeumnis157` führt kein Datum und rechnet die heutige Rechtslage; die übrigen Absätze je nach `AussStrG.Geltung`; § 160a für Todesfälle ab 17. August 2015; § 158 Abs 1 und 2 für Verfahren, die nach dem 31. Dezember 2016 anhängig wurden (davor nur andere Bezeichnungen).
 
 Vorfassungen, mit denen verglichen wurde: § 156 (`NOR40046784`), § 156 (`NOR40173156`), § 157 (`NOR40046785`), § 158 (`NOR40046786`).
 
@@ -70,18 +70,21 @@ Nicht übernommen: die Treffer zum früheren Recht (Testamentsvollstreckung, Leg
 
 ## Spannungen
 
-* RS0125147 lässt die Nachholung der Erklärung zu, »solange keine Endentscheidung über das Erbrecht erfolgt ist«; § 164 lässt eine Erklärung auch nach der Feststellung bis zur Bindung an den Einantwortungsbeschluss zu. Das Modell folgt § 164.
 * RS0153197 (2026: abstrakt ungeeignete Erklärungen werden ohne Verfahren abgewiesen) und RS0122476 (2007: auch bei unschlüssigen Erklärungen ist ein Verfahren durchzuführen) stehen nebeneinander. Modelliert ist keine Seite.
 
 ## Befunde
 
-* § 157 Abs 3 ist keine Präklusion: Die Person wird nur so lange nicht beigezogen, als sie die Erklärung nicht nachholt (RS0125147); § 164 erlaubt die Nachholung bis zur Bindung an die Einantwortung.
+* § 157 Abs 3 ist keine Präklusion: Die Person wird nur so lange nicht beigezogen, als sie die Erklärung nicht nachholt (RS0125147). Die dort genannte Endentscheidung über das Erbrecht ist nach der Entscheidung dahinter (6 Ob 3/09y, Verweis auf die Ausführungen zu § 164) erst die Bindung an den Einantwortungsbeschluss.
+* **Lesart:** Die Jahresgrenze des § 157 Abs 2 Satz 2 gilt für die Bedenkzeit (‚die insgesamt ein Jahr nicht überschreiten darf‘), die Frist nach Satz 1 zählt dann nicht mit. Gegenlesart: ‚insgesamt‘ rechnet die erste Frist ein. Wo beide auseinandergehen, ist das Ergebnis offen.
+* **Lesart:** Fehlt der Hinweis (§ 157 Abs 1, § 158 Abs 2) oder die Belehrung, ordnet das Gesetz keine Folge an; ob die Säumnisfolge dennoch eintritt, ist offen.
+* **§ 157 Abs 3 Satz 2:** Ob Satz 1 neben der Verständigung des Pflegschaftsgerichtes auch für schutzberechtigte Personen gilt, sagt der Text nicht; ihre Nichtzuziehung ist offen.
 * § 159 verlangt „ausdrücklich unbedingt oder bedingt“; welche Art eine Erklärung ohne Angabe hat, regelt das Modell nicht (auch `ABGB.Erbantritt` enthält keine Zweifelsregel).
 
 ## Annahmen
 
 * Ob eine Frist angemessen und ein Grund erheblich ist, sind Wertungen.
-* Bei 366 Tagen Bedenkzeit ist offen, ob ein Jahr überschritten ist (Schaltjahr).
+* Ein Jahr wird nach dem Kalender gerechnet (§ 902 ABGB, § 125 Abs 2 ZPO); endet es an einem freien Tag, ist ein Ende bis zum nächsten Werktag offen.
+* § 205 AußStrG (`AussStrG.Geltung.anwendbar205`) prüfen die Funktionen nicht; die Datumsgrenzen setzen voraus, dass er erfüllt ist.
 
 ## Nicht modelliert
 
@@ -105,11 +108,29 @@ open AustrianLawLean.ABGB.Erbantritt (Art)
 
 /-! ## Verlassenschaftskurator (§ 156) -/
 
-/-- **§ 156 Abs 1 Satz 2:** Hat das Verlassenschaftsgericht einen Kurator zu bestellen, weil der Aufenthalt bekannter Erben oder Pflichtteilsberechtigter unbekannt ist? Ja. Über die übrigen Bestellungen
-    (Satz 1: die Fälle des § 5 Abs 2 und die Verlassenschaft) entscheidet das Gericht; welche Voraussetzungen sie haben, sagt Satz 1 nicht.
-    * @key 20003047/p156/abs1/satz1
+/-- Wofür nach § 156 Abs 1 Satz 1 ein Kurator in Betracht kommt. -/
+inductive Kuratorfall where
+  /-- § 5 Abs 2 Z 1 lit a: Dem gesetzlichen Vertreter ist die Vertretung wegen eines Interessenwiderspruchs untersagt. -/
+  | interessenwiderspruch
+  /-- § 5 Abs 2 Z 2 lit a: Eine Partei ist noch nicht geboren. -/
+  | nochNichtGeboren
+  /-- Die Verlassenschaft selbst. -/
+  | verlassenschaft
+  /-- Ein anderer Fall. -/
+  | anderer
+  deriving DecidableEq, Repr
+
+/-- **§ 156 Abs 1 Satz 1:** Hat das Verlassenschaftsgericht über die Bestellung eines Kurators zu entscheiden? In den drei Fällen ja, „von Amts wegen oder auf Antrag“, ein Antrag ist also nicht nötig. Ob der Kurator
+    bestellt wird, sagt der Satz nicht.
+    * @key 20003047/p156/abs1/satz1 -/
+def kuratorEntscheidung156 : Kuratorfall → Ausgang
+  | .anderer => .nichtGeregelt
+  | _ => .besteht
+
+/-- **§ 156 Abs 1 Satz 2:** Hat das Gericht einen Kurator (§ 5 Abs 2 Z 2 lit b) zu bestellen? Wenn Erben oder Pflichtteilsberechtigte bekannt sind, ihr Aufenthalt aber unbekannt ist. Unbekannte Erben fallen unter § 158 (OGH RS0122820).
     * @key 20003047/p156/abs1/satz2 -/
-def kurator156 (aufenthaltBekannterErbenUnbekannt : Bool) : Ausgang := if aufenthaltBekannterErbenUnbekannt then .besteht else .nichtGeregelt
+def kurator156 (alsErbeOderPflichtteilsberechtigterBekannt aufenthaltUnbekannt : Bool) : Ausgang :=
+  if alsErbeOderPflichtteilsberechtigterBekannt && aufenthaltUnbekannt then .besteht else .nichtGeregelt
 
 /-- **§ 156 Abs 2:** Ist die im letzten Willen zur Vertretung der Verlassenschaft bestimmte Person zum Verlassenschaftskurator zu bestellen? Wenn die Bestellung erforderlich ist und der Verstorbene
     eine Person bestimmt hat, „tunlichst“ sie (`tunlich`: Wertung, ob nichts dagegen spricht). Sonst trifft Abs 2 keine Vorgabe.
@@ -131,47 +152,56 @@ def vertreterDurchPflegschaftsgericht (tag : Datum) (schutzberechtigtePersonBrau
 structure Aufforderung where
   /-- Die Aufforderung ergeht nachweislich (RS0125388: Zustellnachweis). -/
   nachweislich : Bool
-  /-- Hinweis, dass sonst die Erklärung nicht berücksichtigt wird und die Rechte dem Vorbehalt erhalten bleiben. -/
+  /-- Hinweis auf die Rechtsfolgen des Abs 3 (die Person wird nicht beigezogen, solange sie die Erklärung nicht nachholt). -/
   hinweisFolgen : Bool
   /-- Die nötige Belehrung über die Rechtsfolgen. -/
   belehrt : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 157 Abs 1:** Ist die Aufforderung wirksam ergangen? Nachweislich und mit Hinweis. Die Belehrung ist nur nötig, wenn der Aufgeforderte nicht durch einen Rechtsanwalt oder Notar vertreten ist.
+/-- **§ 157 Abs 1:** Ist die Aufforderung wirksam ergangen? Ohne Nachweis nein (RS0125388: Zustellnachweis). Die Belehrung ist nur nötig, wenn der Aufgeforderte nicht durch einen Rechtsanwalt oder Notar vertreten ist.
+    Fehlt der Hinweis oder die nötige Belehrung, ist offen, ob die Folgen dennoch eintreten: Abs 1 nennt dafür keine Rechtsfolge.
     * @key 20003047/p157/abs1/satz1
     * @key 20003047/p157/abs1/satz2 -/
-def aufforderungWirksam (a : Aufforderung) (durchRechtsanwaltOderNotarVertreten : Bool) : Bool :=
-  a.nachweislich && a.hinweisFolgen && (a.belehrt || durchRechtsanwaltOderNotarVertreten)
+def aufforderungWirksam (a : Aufforderung) (durchRechtsanwaltOderNotarVertreten : Bool) : Wertung :=
+  if !a.nachweislich then .nein
+  else if a.hinweisFolgen && (a.belehrt || durchRechtsanwaltOderNotarVertreten) then .ja
+  else .offen
 
 /-- **§ 157 Abs 2 Satz 1:** Ist die gesetzte Frist zulässig? Mindestens vier Wochen (28 Tage) und angemessen (Wertung).
     * @key 20003047/p157/abs2/satz1 -/
 def fristZulaessig (tage : Nat) (angemessen : Wertung) : Wertung := Wertung.und (Wertung.ofBool (decide (28 ≤ tage))) angemessen
 
-/-- **§ 157 Abs 2 Satz 2:** Ist eine gesamte Bedenkzeit von `tageGesamt` Tagen zulässig? Sie darf wegen erheblicher Gründe verlängert werden, insgesamt aber höchstens ein Jahr.
-    Bei 366 Tagen ist es eine Frage der Kalenderlage, daher offen. `verlaengert`: die Frist geht über die ursprüngliche hinaus.
+/-- Überschreitet ein Zeitraum vom Tag `beginn` bis zum letzten Tag `ende` ein Jahr? Das Jahr endet am Tag mit gleicher Zahl im Folgejahr (§ 902 ABGB, § 125 Abs 2 ZPO); ist das ein freier Tag, ist ein Ende bis zum
+    nächsten Werktag offen. -/
+def innerhalbJahr (k : Fristkalender) (beginn ende : Datum) : Wertung :=
+  if ende.toTag ≤ (beginn.plusJahre 1).toTag then .ja else if ende.toTag ≤ Fristen.monatsfrist23 k beginn 12 then .offen else .nein
+
+/-- **§ 157 Abs 2 Satz 2:** Ist eine Bedenkzeit von `bedenkzeitBeginn` bis `ende` (bei mehreren Verlängerungen: alle zusammen) zulässig? Nur aus erheblichen Gründen und insgesamt höchstens ein Jahr. `fristBeginn` ist der
+    Beginn der ersten Frist nach Satz 1: Rechnet man sie ein (Gegenlesart) und geht das Ergebnis auseinander, ist es offen.
     * @key 20003047/p157/abs2/satz2 -/
-def bedenkzeitZulaessig (tageGesamt : Nat) (verlaengert : Bool) (erheblicheGruende : Wertung) : Wertung :=
-  let dauer : Wertung := if tageGesamt ≤ 365 then .ja else if tageGesamt = 366 then .offen else .nein
-  if verlaengert then Wertung.und dauer erheblicheGruende else dauer
+def bedenkzeitZulaessig (k : Fristkalender) (fristBeginn bedenkzeitBeginn ende : Datum) (erheblicheGruende : Wertung) : Wertung :=
+  let ohne := innerhalbJahr k bedenkzeitBeginn ende
+  let mit' := innerhalbJahr k fristBeginn ende
+  Wertung.und (if ohne = mit' then ohne else .offen) erheblicheGruende
 
 /-- Was die Säumnis nach § 157 Abs 3 auslöst. -/
 structure Saeumnisfolge where
   /-- Die Person ist dem weiteren Verfahren nicht beizuziehen, solange sie die Erklärung nicht nachholt. -/
-  nichtZugezogen : Bool
+  nichtZugezogen : Wertung
   /-- Das Pflegschaftsgericht ist zu verständigen. -/
   pflegschaftsgerichtVerstaendigen : Ausgang
   deriving DecidableEq, Repr
 
-/-- **§ 157 Abs 3:** Folge, wenn sich die aufgeforderte Person nicht erklärt. `wirksam`: Aufforderung nach Abs 1; `fristAbgelaufen`: die Frist samt Verlängerung ist abgelaufen (Ende nach § 23 AußStrG
-    mit §§ 125, 126 ZPO, `AussStrG.Fristen`); `schutzberechtigt`: es handelt sich um die Säumnis des gesetzlichen Vertreters einer schutzberechtigten Person. Dann ist außerdem das Pflegschaftsgericht zu
-    verständigen. Die Erklärung kann nachgeholt werden (§ 164).
+/-- **§ 157 Abs 3:** Folge, wenn sich die aufgeforderte Person nicht erklärt. `wirksam`: Aufforderung nach Abs 1 (`aufforderungWirksam`); `fristAbgelaufen`: die Frist samt Verlängerung ist abgelaufen (Ende nach § 23 AußStrG
+    mit §§ 125, 126 ZPO, `AussStrG.Fristen`); `schutzberechtigt`: es handelt sich um die Säumnis des gesetzlichen Vertreters einer schutzberechtigten Person. Dann ist das Pflegschaftsgericht zu
+    verständigen; ob die Person auch nicht beigezogen wird, ist offen. Die Erklärung kann nachgeholt werden (§ 164).
     * @key 20003047/p157/abs3/satz1
     * @key 20003047/p157/abs3/satz2 -/
-def saeumnis157 (wirksam fristAbgelaufen erklaert schutzberechtigt : Bool) : Saeumnisfolge :=
-  if wirksam && fristAbgelaufen && !erklaert then
-    { nichtZugezogen := true
-      pflegschaftsgerichtVerstaendigen := if schutzberechtigt then .besteht else .nichtGeregelt }
-  else { nichtZugezogen := false, pflegschaftsgerichtVerstaendigen := .nichtGeregelt }
+def saeumnis157 (wirksam : Wertung) (fristAbgelaufen erklaert schutzberechtigt : Bool) : Saeumnisfolge :=
+  if fristAbgelaufen && !erklaert && wirksam != .nein then
+    { nichtZugezogen := if schutzberechtigt then .offen else wirksam
+      pflegschaftsgerichtVerstaendigen := if schutzberechtigt then Ausgang.ausWertung wirksam else .nichtGeregelt }
+  else { nichtZugezogen := .nein, pflegschaftsgerichtVerstaendigen := .nichtGeregelt }
 
 /-- **§ 157 Abs 4:** Ist ein Verlassenschaftskurator zu bestellen? Wenn keine Erbantrittserklärung vorliegt, die Fristen aller Aufgeforderten abgelaufen sind und noch keiner bestellt ist.
     * @key 20003047/p157/abs4 -/
@@ -193,10 +223,11 @@ def bekanntmachung158 (erbenBekannt : Bool) (anhaltspunkteFuerWeitere : Wertung)
     * @key 20003047/p158/abs1 -/
 def fristEnde158 (k : Fristkalender) (bekanntgemacht : Datum) : Nat := Fristen.monatsfrist23 k bekanntgemacht 6
 
-/-- **§ 158 Abs 2:** Darf die Verlassenschaft nach Ablauf der Frist übergeben oder für erblos erklärt werden („kann“)? Nur, wenn die Bekanntmachung auf diese Folge hingewiesen hat und die Frist abgelaufen ist.
+/-- **§ 158 Abs 2:** Darf die Verlassenschaft ohne Rücksicht auf die Ansprüche unbekannter Erben oder Pflichtteilsberechtigter den bekannten Erben eingeantwortet oder für erblos erklärt werden („kann“)? Wenn die Frist
+    versäumt wurde (`fristVersaeumt`: abgelaufen, ohne dass ein Anspruch geltend gemacht wurde). Fehlt in der Bekanntmachung der Hinweis, ist es offen: Satz 2 ordnet ihn an, nennt aber keine Folge seines Fehlens.
     * @key 20003047/p158/abs2 -/
-def nachFristUebergebbar (hinweisInBekanntmachung fristAbgelaufen : Bool) : Ausgang :=
-  if hinweisInBekanntmachung && fristAbgelaufen then .besteht else .ausgeschlossen
+def nachFristUebergebbar (hinweisInBekanntmachung fristVersaeumt : Bool) : Ausgang :=
+  if !fristVersaeumt then .ausgeschlossen else if hinweisInBekanntmachung then .besteht else .offen
 
 /-! ## Erbantrittserklärung (§ 159) -/
 
@@ -248,47 +279,57 @@ inductive Widerspruchsstand where
 def widerspruch160 (widersprechend einigungGescheitert : Bool) : Widerspruchsstand :=
   if !widersprechend then .keinWiderspruch else if einigungGescheitert then .aktAnGericht else .hinwirken
 
-/-- **§ 160a:** Sind die §§ 161 bis 163 anzuwenden? Bei Einwänden gegen die Erbberechtigung bei ausländischem Erbrecht oder gegen den Berufungsgrund bei Ausstellung eines Europäischen Nachlasszeugnisses
-    (Art. 59 Abs. 3 EuErbVO). Todesfälle ab dem 17. August 2015; nach OGH RS0133963 auch, wenn bei ausländischem Recht Streit daraus entsteht, dass einem Verwalter weitgehende Befugnisse übertragen wurden (diese Fallgruppe ist keine eigene Eingabe).
+/-- **§ 160a:** Sind die §§ 161 bis 163 entsprechend anzuwenden? Bei Einwänden mit Bezug auf die in einer öffentlichen Urkunde beurkundeten Rechtsgeschäfte oder Rechtsverhältnisse nach Art. 59 Abs. 3 EuErbVO
+    und bei Einwänden gegen den Erbrechtstitel, wenn das Erbstatut fremdes Recht ist. Todesfälle ab dem 17. August 2015; nach OGH RS0133963 auch, wenn bei ausländischem Recht Streit daraus entsteht, dass einem Verwalter weitgehende Befugnisse übertragen wurden (diese Fallgruppe ist keine eigene Eingabe).
     * @key 20003047/p160a/t1 -/
 def verfahren160a (todestag : Datum) (einwandNachArt59Abs3 einwandTitelBeiFremdemStatut : Bool) : Option Ausgang :=
   Geltung.nurAb Geltung.fassungAb160a todestag (if einwandNachArt59Abs3 || einwandTitelBeiFremdemStatut then .besteht else .nichtGeregelt)
 
 /-! ## Sätze -/
 
-/-- **§ 156:** Kurator bei unbekanntem Aufenthalt; die im letzten Willen bestimmte Person „tunlichst“, sonst keine Vorgabe; Vertreter durch das Pflegschaftsgericht. -/
+/-- **§ 156:** Entscheidung über Kuratoren, Kurator bei unbekanntem Aufenthalt bekannter Erben; die im letzten Willen bestimmte Person „tunlichst“, sonst keine Vorgabe; Vertreter durch das Pflegschaftsgericht. -/
 theorem ausstr_kurator156 :
-    kurator156 true = .besteht ∧ kurator156 false = .nichtGeregelt ∧ benanntePersonBestellen true true .ja = .besteht ∧ benanntePersonBestellen true true .offen = .offen ∧
+    kurator156 true true = .besteht ∧ kurator156 false true = .nichtGeregelt ∧ kurator156 true false = .nichtGeregelt ∧
+    kuratorEntscheidung156 .interessenwiderspruch = .besteht ∧ kuratorEntscheidung156 .nochNichtGeboren = .besteht ∧ kuratorEntscheidung156 .verlassenschaft = .besteht ∧
+    kuratorEntscheidung156 .anderer = .nichtGeregelt ∧ benanntePersonBestellen true true .ja = .besteht ∧ benanntePersonBestellen true true .offen = .offen ∧
     benanntePersonBestellen true true .nein = .nichtGeregelt ∧ benanntePersonBestellen false true .ja = .nichtGeregelt ∧ benanntePersonBestellen true false .ja = .nichtGeregelt ∧
     vertreterDurchPflegschaftsgericht ⟨2018, 8, 1⟩ true = some .besteht ∧ vertreterDurchPflegschaftsgericht ⟨2018, 8, 1⟩ false = some .nichtGeregelt ∧
     vertreterDurchPflegschaftsgericht ⟨2018, 7, 31⟩ true = none := by decide
 
-/-- **§ 157 Abs 1:** Zustellnachweis und Hinweis sind Voraussetzung; die Belehrung ersetzt ein Rechtsanwalt oder Notar. -/
+/-- **§ 157 Abs 1:** Ohne Zustellnachweis nein; ohne Hinweis oder nötige Belehrung offen; die Belehrung ersetzt ein Rechtsanwalt oder Notar. -/
 theorem ausstr_aufforderung :
-    aufforderungWirksam ⟨true, true, true⟩ false = true ∧ aufforderungWirksam ⟨true, true, false⟩ false = false ∧ aufforderungWirksam ⟨true, true, false⟩ true = true ∧
-    aufforderungWirksam ⟨false, true, true⟩ true = false ∧ aufforderungWirksam ⟨true, false, true⟩ true = false := by decide
+    aufforderungWirksam ⟨true, true, true⟩ false = .ja ∧ aufforderungWirksam ⟨true, true, false⟩ false = .offen ∧ aufforderungWirksam ⟨true, true, false⟩ true = .ja ∧
+    aufforderungWirksam ⟨false, true, true⟩ true = .nein ∧ aufforderungWirksam ⟨true, false, true⟩ true = .offen := by decide
 
-/-- **§ 157 Abs 2:** vier Wochen Untergrenze, ein Jahr Obergrenze; Verlängerung nur mit erheblichen Gründen. -/
+/-- **§ 157 Abs 2:** vier Wochen Untergrenze; Bedenkzeit nur aus erheblichen Gründen und höchstens ein Jahr nach dem Kalender (1. März 2026 bis 1. März 2027, ein Tag mehr nicht; 29. Februar 2028 bis 28. Februar 2029);
+    zählt die erste Frist mit, geht es auseinander und ist offen; ein Jahresende am Sonntag, 1. März 2026, lässt bis Montag, 2. März, offen. -/
 theorem ausstr_frist_und_bedenkzeit :
     fristZulaessig 28 .ja = .ja ∧ fristZulaessig 27 .ja = .nein ∧ fristZulaessig 60 .nein = .nein ∧ fristZulaessig 28 .offen = .offen ∧
-    bedenkzeitZulaessig 365 false .nein = .ja ∧ bedenkzeitZulaessig 366 false .ja = .offen ∧ bedenkzeitZulaessig 367 false .ja = .nein ∧
-    bedenkzeitZulaessig 100 true .ja = .ja ∧ bedenkzeitZulaessig 100 true .nein = .nein ∧ bedenkzeitZulaessig 100 true .offen = .offen ∧
-    bedenkzeitZulaessig 367 true .ja = .nein := by decide
+    bedenkzeitZulaessig Grundlagen.Fristende.kalender2026 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ .ja = .ja ∧
+    bedenkzeitZulaessig Grundlagen.Fristende.kalender2026 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 3, 2⟩ .ja = .nein ∧
+    bedenkzeitZulaessig Grundlagen.Fristende.kalender2026 ⟨2026, 1, 1⟩ ⟨2026, 3, 1⟩ ⟨2027, 3, 1⟩ .ja = .offen ∧
+    bedenkzeitZulaessig Grundlagen.Fristende.kalender2026 ⟨2025, 3, 1⟩ ⟨2025, 3, 1⟩ ⟨2026, 3, 2⟩ .ja = .offen ∧
+    bedenkzeitZulaessig Grundlagen.Fristende.kalender2026 ⟨2025, 3, 1⟩ ⟨2025, 3, 1⟩ ⟨2026, 3, 3⟩ .ja = .nein ∧
+    bedenkzeitZulaessig Grundlagen.Fristende.kalender2026 ⟨2028, 2, 29⟩ ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩ .ja = .ja ∧
+    bedenkzeitZulaessig Grundlagen.Fristende.kalender2026 ⟨2028, 2, 29⟩ ⟨2028, 2, 29⟩ ⟨2029, 3, 3⟩ .ja = .nein ∧
+    bedenkzeitZulaessig Grundlagen.Fristende.kalender2026 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .nein = .nein ∧
+    bedenkzeitZulaessig Grundlagen.Fristende.kalender2026 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 6, 1⟩ .offen = .offen := by decide
 
-/-- **§ 157 Abs 3:** Die Folge erst bei wirksamer Aufforderung, Fristablauf und ohne Erklärung; bei Schutzberechtigten zusätzlich Verständigung des Pflegschaftsgerichtes. -/
+/-- **§ 157 Abs 3:** Die Folge erst bei wirksamer Aufforderung, Fristablauf und ohne Erklärung; bei Schutzberechtigten Verständigung des Pflegschaftsgerichtes, die Nichtzuziehung offen; bei offener Wirksamkeit offen. -/
 theorem ausstr_saeumnis157 :
-    saeumnis157 true true false false = ⟨true, .nichtGeregelt⟩ ∧ saeumnis157 true true false true = ⟨true, .besteht⟩ ∧ saeumnis157 false true false false = ⟨false, .nichtGeregelt⟩ ∧
-    saeumnis157 true false false false = ⟨false, .nichtGeregelt⟩ ∧ saeumnis157 true true true true = ⟨false, .nichtGeregelt⟩ := by decide
+    saeumnis157 .ja true false false = ⟨.ja, .nichtGeregelt⟩ ∧ saeumnis157 .ja true false true = ⟨.offen, .besteht⟩ ∧ saeumnis157 .nein true false false = ⟨.nein, .nichtGeregelt⟩ ∧
+    saeumnis157 .nein true false true = ⟨.nein, .nichtGeregelt⟩ ∧ saeumnis157 .offen true false false = ⟨.offen, .nichtGeregelt⟩ ∧ saeumnis157 .offen true false true = ⟨.offen, .offen⟩ ∧
+    saeumnis157 .ja false false false = ⟨.nein, .nichtGeregelt⟩ ∧ saeumnis157 .ja true true true = ⟨.nein, .nichtGeregelt⟩ := by decide
 
 /-- **§ 157 Abs 4:** alle drei Voraussetzungen. -/
 theorem ausstr_kurator_nach_fristablauf :
     kuratorNachFristablauf false true false = .besteht ∧ kuratorNachFristablauf true true false = .nichtGeregelt ∧
     kuratorNachFristablauf false false false = .nichtGeregelt ∧ kuratorNachFristablauf false true true = .nichtGeregelt := by decide
 
-/-- **§ 158:** unbekannte Erben oder Anhaltspunkte; „kann“ nur mit Hinweis und nach der Frist. -/
+/-- **§ 158:** unbekannte Erben oder Anhaltspunkte; „kann“ erst nach versäumter Frist, ohne Hinweis offen. -/
 theorem ausstr_unbekannte_erben :
     bekanntmachung158 false .nein = .besteht ∧ bekanntmachung158 true .ja = .besteht ∧ bekanntmachung158 true .nein = .nichtGeregelt ∧ bekanntmachung158 true .offen = .offen ∧
-    nachFristUebergebbar true true = .besteht ∧ nachFristUebergebbar false true = .ausgeschlossen ∧ nachFristUebergebbar true false = .ausgeschlossen := by decide
+    nachFristUebergebbar true true = .besteht ∧ nachFristUebergebbar false true = .offen ∧ nachFristUebergebbar true false = .ausgeschlossen ∧ nachFristUebergebbar false false = .ausgeschlossen := by decide
 
 /-- **§ 158 Abs 1:** Die Sechsmonatsfrist: Bekanntmachung am 1. Jänner 2026 endet am 1. Juli 2026; am 4. April 2026 fällt das Ende auf Sonntag, den 4. Oktober, und rückt auf Montag, den 5. Oktober. -/
 theorem ausstr_frist158_beispiel :

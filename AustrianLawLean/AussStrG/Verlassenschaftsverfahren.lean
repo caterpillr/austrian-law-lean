@@ -23,7 +23,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Befunde
 
-* **Der Gesamtausgang antwortet offen**, wenn eine der Vorfragen offen ist (§ 153 Abs 1 nach `unterbleiben153` oder § 177 nach `einantwortung177`).
+* **Der Gesamtausgang antwortet offen**, wenn eine Voraussetzung der Einantwortung offen ist (§ 177 nach `einantwortung177`).
+* **Eintragungen schließen das Unterbleiben aus** (Lesart von § 153 Abs 1, `AbhandlungUnterbleiben.unterbleiben153`): Dann läuft das Verfahren weiter.
 
 **Annahmen:** Beträge in Cent (5 000 Euro = 500 000 Cent). Die Reihenfolge der Ausgänge in `ausgang` (Unterbleiben vor Überlassung vor Einantwortung) ist eine Modellentscheidung, das Gesetz ordnet die Fälle nicht.
 Ohne Angaben zur Einantwortung läuft das Verfahren.
@@ -54,7 +55,7 @@ inductive Ausgang where
   | ueberlassungAnZahlungsStatt
   | einantwortung
   | verfahrenLaeuft
-  /-- Offen, weil eine Vorfrage offen ist (§ 153 Abs 1 oder § 177). -/
+  /-- Offen, weil eine Voraussetzung der Einantwortung offen ist (§ 177). -/
   | offen
   deriving DecidableEq, Repr
 
@@ -68,6 +69,7 @@ structure Lage where
   passiven : Nat := 0
   oesterreichischesRecht : Bool := true
   vonGesetzesWegen : Bool := false
+  /-- Antrag auf Fortsetzung von jemandem, der dazu berechtigt ist (OGH 2 Ob 21/26s, `unterbleiben153`). -/
   fortsetzungsantrag : Bool := false
   glaeubigerantrag : Bool := false
   unbedingteErbantritt : Bool := false
@@ -83,8 +85,7 @@ def ausgang (l : Lage) : Option Ausgang :=
   match unterbleiben153 l.todestag l.aktiven l.vonGesetzesWegen l.eintragungNoetig l.fortsetzungsantrag with
   | none => none
   | some .ja => some .abhandlungUnterbleibt
-  | some .offen => some .offen
-  | some .nein =>
+  | some _ =>
     some (if ueberlassung154 l.todestag l.glaeubigerantrag l.aktiven l.passiven l.unbedingteErbantritt l.antragErblos l.oesterreichischesRecht l.insolvenz = some .besteht then
         .ueberlassungAnZahlungsStatt
       else match l.einantwortung with
@@ -96,10 +97,11 @@ def ausgang (l : Lage) : Option Ausgang :=
 
 /-! ## Sätze -/
 
-/-- Alle Ausgänge des Verfahrens kommen vor: kleiner Nachlass (Unterbleiben), überschuldet auf Gläubigerantrag (Überlassung), werthaltig und reif (Einantwortung),
-    werthaltig und nicht reif oder ohne Angaben (läuft), Vorfrage offen, Todesfall vor 2005 ohne Antwort. -/
+/-- Alle Ausgänge des Verfahrens kommen vor: kleiner Nachlass (Unterbleiben), mit Liegenschaft auch unter der Grenze kein Unterbleiben, überschuldet auf Gläubigerantrag (Überlassung), werthaltig und reif (Einantwortung),
+    werthaltig und nicht reif oder ohne Angaben (läuft), Voraussetzung der Einantwortung offen, Todesfall vor 2005 ohne Antwort. -/
 theorem ausgang_alle_ausgaenge :
     ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 480000, eintragungNoetig := false, einantwortung := none } = some .abhandlungUnterbleibt ∧
+    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 480000, eintragungNoetig := true, einantwortung := none } = some .verfahrenLaeuft ∧
     ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 2000000, eintragungNoetig := false, passiven := 5000000, glaeubigerantrag := true, einantwortung := none } = some .ueberlassungAnZahlungsStatt ∧
     ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 2000000, eintragungNoetig := false, einantwortung := some musterLage } = some .einantwortung ∧
     ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 2000000, eintragungNoetig := false, einantwortung := none } = some .verfahrenLaeuft ∧

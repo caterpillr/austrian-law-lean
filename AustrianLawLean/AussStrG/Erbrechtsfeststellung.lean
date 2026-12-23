@@ -55,18 +55,22 @@ Nicht übernommen: die Treffer zum früheren Recht (§§ 161, 162 AußStrG 1854:
 
 ## Befunde
 
-* § 162 verweist nur für die erste Instanz auf den Rechtsanwalt; die Rechtsmittelinstanzen richten sich nach § 6.
+* § 162 Satz 2 gilt im Verfahren über das Erbrecht in jeder Instanz: § 6 Abs 2 verlangt für Rekurs und Revisionsrekurs im Verlassenschaftsverfahren Rechtsanwalt oder Notar nur ‚vorbehaltlich des § 162‘, Notare sind also ausgeschlossen. Im Revisionsrekurs besteht die Vertretungspflicht nach § 6 Abs 2 unabhängig vom Wert.
+* **Lesart:** § 162 Satz 1 (mündliche Verhandlung) ist für die erste Instanz gerechnet; ob er auch das Rechtsmittelverfahren bindet (§ 52 AußStrG), bleibt offen.
 * § 164 Satz 2 („bis zur Bindung an den Einantwortungsbeschluss“) und § 40 ergeben zusammen die Grenze; am selben Tag bleibt die Antwort offen.
 
 ## Annahmen
 
 * Die Aktiven „voraussichtlich“ sind eine Schätzung; Eingabe in Cent.
+* Welcher Antrag im amtswegig eingeleiteten Verlassenschaftsverfahren der verfahrenseinleitende nach Art. 16 Abs. 5 BGBl. I Nr. 52/2009 ist, sagt der Text nicht; das Datum ist Eingabe.
+* § 205 AußStrG (`AussStrG.Geltung.anwendbar205`) prüfen die Funktionen nicht; die Datumsgrenzen setzen voraus, dass er erfüllt ist.
 * „Erwiesen“ ist eine Feststellung des Gerichts und Eingabe.
 * Der Tag der Bindung ergibt sich aus `AussStrG.Beschluesse.gerichtGebunden`; hier Eingabe als Tag.
 
 ## Nicht modelliert
 
-* @nicht-modelliert 20003047/p161/abs1/satz2: nur die beiden Formen, nicht das Ermessen.
+* @nicht-modelliert 20003047/p161/abs1/satz2: Wahl zwischen gesondertem Beschluss und Einantwortungsbeschluss ohne Voraussetzung (RS0125590).
+* Der Halbsatz des § 164 Satz 1, dass auch die Erklärung abgewiesen werden kann, auf der die frühere Entscheidung beruhte (Folge des neuerlichen Verfahrens nach §§ 160 bis 163).
 * Die Verständigung des Gerichtskommissärs über die Aussagen und Beweise.
 * Die Erbschaftsklage (§ 823 ABGB, `ABGB.ErbenHaftungErbschaftsklage`).
 
@@ -84,11 +88,16 @@ open AustrianLawLean.AussStrG.Vertretung (Instanz Vertreterart)
 
 /-! ## Entscheidung über das Erbrecht (§ 161) -/
 
-/-- **§ 161 Abs 1 Satz 1:** Darf das Gericht diesen Berechtigten als Erben feststellen? Bei widersprechenden Erklärungen nur, wer sich im Rahmen seines Vorbringens und der Beweisanbote als berechtigt erweist
-    (`erwiesen`). Die Feststellung kommt „im Rahmen des Vorbringens“ zustande; ob etwas außerhalb berücksichtigt werden darf, sagt der Satz nicht.
+/-- **§ 161 Abs 1 Satz 1:** Darf das Gericht diesen Berechtigten als Erben feststellen? „im Rahmen des Vorbringens der Parteien und ihrer Beweisanbote“: Ist der Berechtigte in diesem Rahmen erwiesen (`erwiesen`), ja; nicht erwiesen, nein.
+    Ob außerhalb des Vorbringens etwas berücksichtigt werden darf, sagt der Satz nicht.
     * @key 20003047/p161/abs1/satz1 -/
 def feststellbar161 (imRahmenDesVorbringens erwiesen : Bool) : Ausgang :=
-  if imRahmenDesVorbringens && erwiesen then .besteht else .ausgeschlossen
+  if !imRahmenDesVorbringens then .nichtGeregelt else if erwiesen then .besteht else .ausgeschlossen
+
+/-- **§ 161 Abs 1 Satz 1:** Ist eine Erbantrittserklärung abzuweisen? Mit der Feststellung des Erbrechts der Berechtigten sind „die übrigen Erbantrittserklärungen abzuweisen“. Ohne Feststellung sagt der Satz nichts.
+    * @key 20003047/p161/abs1/satz1 -/
+def erklaerungAbweisen (erbrechtFestgestellt dieseErklaerungBerechtigt : Bool) : Ausgang :=
+  if !erbrechtFestgestellt then .nichtGeregelt else if dieseErklaerungBerechtigt then .ausgeschlossen else .besteht
 
 /-- Ein Beweisgegenstand im Erbrechtsstreit. -/
 inductive Beweisfrage where
@@ -103,30 +112,17 @@ inductive Beweislast where
   | testamentserbe
   deriving DecidableEq, Repr
 
-/-- **§ 161 nach OGH RS0131725:** Für die Echtheit eines eigenhändigen Testaments trägt der Testamentserbe die Beweislast. Für andere Fragen ist die Verteilung hier nicht modelliert (`none`).
-    * @key 20003047/p161/abs1/satz1 -/
+/-- **§ 161 nach OGH RS0131725:** Für die bestrittene Echtheit eines eigenhändigen Testaments trägt der Testamentserbe die Beweislast. Für andere Fragen ist die Verteilung hier nicht modelliert (`none`). -/
 def beweislast : Beweisfrage → Option Beweislast
   | .echtheitEigenhaendigesTestament => some .testamentserbe
   | .andere => none
 
-/-- Wie über das Erbrecht entschieden wird. -/
-inductive Entscheidungsform where
-  /-- Gesondert. -/
-  | gesondert
-  /-- Gemeinsam mit der Einantwortung. -/
-  | mitEinantwortung
-  deriving DecidableEq, Repr
-
-/-- **§ 161 Abs 1 Satz 2:** Beide Formen sind möglich (RS0125590); welche gewählt wird, liegt beim Gericht.
-    * @key 20003047/p161/abs1/satz2 -/
-def entscheidungsformen : List Entscheidungsform := [.gesondert, .mitEinantwortung]
-
-/-- **§ 161 Abs 2:** Sind Maßnahmen, die vom Verfahren über das Erbrecht unabhängig sind (etwa eine Inventarisierung), fortzusetzen? Ja.
+/-- **§ 161 Abs 2:** Ist eine Abhandlungsmaßnahme während des Verfahrens über das Erbrecht weiterzuführen? Wenn sie von der Feststellung des Erbrechts unabhängig ist. Für andere Maßnahmen und außerhalb dieses Verfahrens sagt Abs 2 nichts.
     * @key 20003047/p161/abs2 -/
-def massnahmeFortsetzen (unabhaengigVomErbrechtsverfahren : Bool) : Ausgang := if unabhaengigVomErbrechtsverfahren then .besteht else .nichtGeregelt
+def massnahmeFortsetzen (erbrechtsverfahrenAnhaengig unabhaengigVonDerFeststellung : Bool) : Ausgang :=
+  if erbrechtsverfahrenAnhaengig && unabhaengigVonDerFeststellung then .besteht else .nichtGeregelt
 
-/-- **§ 161 nach OGH RS0132714:** Kann ein Anerkenntnis des Erbrechts noch zurückgenommen werden? Nach der Rechtsprechung bis zur Bindung des Gerichtes an seine Entscheidung im Verfahren über das Erbrecht.
-    * @key 20003047/p161/abs1/satz1 -/
+/-- **§ 161 nach OGH RS0132714:** Kann ein Anerkenntnis des Erbrechts noch zurückgenommen werden? Nach der Rechtsprechung bis zur Bindung des Gerichtes an seine Entscheidung im Verfahren über das Erbrecht. -/
 def anerkenntnisWiderrufbar (gebunden : Bool) : Bool := !gebunden
 
 /-! ## Verfahren über das Erbrecht (§ 162) -/
@@ -135,39 +131,55 @@ def anerkenntnisWiderrufbar (gebunden : Bool) : Bool := !gebunden
 def vertretungsgrenze (antrag : Datum) : Nat :=
   if Geltung.stand 162 1 antrag = .geltendeFassung then 500000 else 400000
 
-/-- **§ 162 Satz 2:** Besteht Vertretungspflicht im Verfahren über das Erbrecht erster Instanz? Wenn die Aktiven voraussichtlich die Grenze übersteigen; `antrag` ist der Tag des verfahrenseinleitenden Antrags
+/-- **§ 162 Satz 2:** Besteht wegen des Werts Vertretungspflicht im Verfahren über das Erbrecht? Wenn die Aktiven voraussichtlich die Grenze übersteigen; `antrag` ist der Tag des verfahrenseinleitenden Antrags
     (Art. 16 Abs. 5 BGBl. I Nr. 52/2009). Ohne Ergebnis vor 2005.
-    * @key 20003047/p162/t1/satz2
-    * @key 20003047/p207k/abs2 -/
+    * @key 20003047/p162/t1/satz2 -/
 def anwaltspflicht162 (antrag : Datum) (aktivenVoraussichtlichCent : Nat) : Option Bool :=
   if antrag.lt Geltung.inkrafttreten then none else some (decide (vertretungsgrenze antrag < aktivenVoraussichtlichCent))
 
-/-- **§ 162 Satz 2:** Kann die Partei mit dieser Vertretung im Verfahren über das Erbrecht erster Instanz handeln? Vertreten lassen kann sie sich nur durch einen Rechtsanwalt (auch unter der Grenze); über der Grenze
-    muss sie es. Ohne Vertretung (`none`) kann sie nur ohne Vertretungspflicht handeln. Für die Rechtsmittelinstanzen gilt § 6 (`AussStrG.Vertretung`), § 162 regelt sie nicht.
+/-- **§ 162 Satz 2 mit § 6 Abs 2 und 3:** Kann die Partei mit dieser Vertretung im Verfahren über das Erbrecht handeln, in jeder Instanz? Vertreten lassen kann sie sich nur durch einen Rechtsanwalt (auch unter der Grenze), über der Grenze
+    (`pflicht`) muss sie es. Ohne Vertretung (`none`) kann sie nur ohne Vertretungspflicht handeln, im Revisionsrekurs nach § 6 Abs 2 nie. Die in § 6 Abs 3 Genannten sind den anwaltlich Vertretenen gleichzuhalten.
     * @key 20003047/p162/t1/satz2 -/
 def handelnKann162 (instanz : Instanz) (pflicht : Bool) (vertreter : Option Vertreterart) : Ausgang :=
-  if instanz != .erste then .nichtGeregelt
-  else match vertreter with
-    | some .rechtsanwalt => .besteht
-    | some _ => .ausgeschlossen
-    | none => if pflicht then .ausgeschlossen else .besteht
+  match vertreter with
+  | some .rechtsanwalt => .besteht
+  | some (.stelleNachAbs3 _) => .besteht
+  | some _ => .ausgeschlossen
+  | none => if pflicht || instanz = .revisionsrekurs then .ausgeschlossen else .besteht
 
-/-- **§ 162 Satz 1:** Das Gericht entscheidet über das Erbrecht nur auf Grund mündlicher Verhandlung (RS-Anwendung: erste Instanz; für die Rechtsmittelinstanz sagt der Satz nichts).
+/-- **§ 162 Satz 1:** Im Verfahren über das Erbrecht ist mündlich zu verhandeln. **Lesart:** für die erste Instanz; ob der Satz auch das Rechtsmittelverfahren bindet, ist offen.
     * @key 20003047/p162/t1/satz1 -/
 def muendlicheVerhandlungNoetig : Instanz → Ausgang
   | .erste => .besteht
-  | _ => .nichtGeregelt
+  | _ => .offen
 
-/-- **§ 162 Satz 3:** Ergibt sich erst später, dass die Grenze überschritten wird, muss das Gericht die Parteien ohne Anwalt informieren und eine Frist setzen.
+/-- Was das Gericht nach § 162 Satz 3 tun muss. -/
+structure Mitteilung162 where
+  /-- Den Parteien bekannt geben, dass der Wert die Grenze übersteigt. -/
+  bekanntgeben : Ausgang
+  /-- Zur Bevollmächtigung eines Vertreters eine Frist setzen. -/
+  fristSetzen : Ausgang
+  deriving DecidableEq, Repr
+
+/-- **§ 162 Satz 3:** Ergibt sich erst später, dass die Grenze überschritten wird, gibt das Gericht dies den Parteien bekannt und setzt ihnen zur Bevollmächtigung eines Vertreters eine Frist.
+    Die Bekanntgabe geschieht immer. **Lesart:** Die Frist ist nur zu setzen, soweit ein Vertreter fehlt; wer schon anwaltlich vertreten ist, braucht keine Frist (der Wortlaut nennt diese Ausnahme nicht).
+    Ohne späteres Erkennen sagt Satz 3 nichts.
     * @key 20003047/p162/t1/satz3 -/
-def nachtraeglicheVertretungspflichtMitteilen (spaeterErkannt anwaltlichVertreten : Bool) : Ausgang :=
-  if spaeterErkannt && !anwaltlichVertreten then .besteht else .nichtGeregelt
+def nachtraeglicheVertretungspflichtMitteilen (spaeterErkannt anwaltlichVertreten : Bool) : Mitteilung162 :=
+  { bekanntgeben := if spaeterErkannt then .besteht else .nichtGeregelt
+    fristSetzen := if spaeterErkannt && !anwaltlichVertreten then .besteht else .nichtGeregelt }
 
 /-! ## Ruhen (§ 163) -/
 
-/-- **§ 163:** Ist der Gerichtskommissär zu verständigen? Bei Ruhen oder einem Stillstand nach §§ 25 bis 29.
+/-- **§ 163 Abs 1:** Hat das Gericht den Gerichtskommissär zu verständigen? Wenn die Parteien vor dem Gericht Ruhen des Verfahrens über das Erbrecht vereinbaren oder andere Fälle der §§ 25 bis 29 eintreten.
     * @key 20003047/p163/abs1 -/
-def gerichtskommissaerVerstaendigen (ruhtOderStillstand : Bool) : Ausgang := if ruhtOderStillstand then .besteht else .nichtGeregelt
+def gerichtskommissaerVerstaendigen (ruhenVorGerichtVereinbart andererFall25bis29 : Bool) : Ausgang :=
+  if ruhenVorGerichtVereinbart || andererFall25bis29 then .besteht else .nichtGeregelt
+
+/-- **§ 163 Abs 2 Satz 1:** Hat das Gericht die Parteien zur Stellung geeigneter Anträge innerhalb einer Frist aufzufordern? Wenn die Ruhensfrist abgelaufen ist und sie das Verfahren über das Erbrecht nicht fortsetzen.
+    * @key 20003047/p163/abs2/satz1 -/
+def aufforderung163 (ruhensfristAbgelaufen fortgesetzt : Bool) : Ausgang :=
+  if ruhensfristAbgelaufen && !fortgesetzt then .besteht else .nichtGeregelt
 
 /-- Was nach versäumter Aufforderung geschieht. -/
 inductive NachRuhen where
@@ -175,15 +187,16 @@ inductive NachRuhen where
   | fortsetzenOhneErklaerung
   /-- Diese Folge tritt nicht ein. -/
   | folgeTrittNichtEin
+  /-- Ob die Folge eintritt, ist offen (Hinweis fehlt). -/
+  | offen
   deriving DecidableEq, Repr
 
-/-- **§ 163 Abs 2:** Setzen die Parteien nach Ablauf der Ruhensfrist nicht fort, fordert das Gericht sie mit Fristsetzung zu Anträgen auf. Versäumt ein Erbansprecher die Frist und wurde er auf die Folge
-    hingewiesen, ist das Verfahren ohne seine Erbantrittserklärung fortzusetzen; ohne Hinweis tritt die Folge nicht ein.
-    * @key 20003047/p163/abs2/satz1
+/-- **§ 163 Abs 2 Satz 2 und 3:** Versäumt ein Erbansprecher die Frist der Aufforderung (`aufgefordert`, `aufforderung163`), ist das Verfahren ohne seine Erbantrittserklärung fortzusetzen. Fehlt der Hinweis auf diese Folge im
+    Aufforderungsbeschluss, ist es offen: Satz 3 ordnet ihn an, nennt aber keine Folge seines Fehlens.
     * @key 20003047/p163/abs2/satz2
     * @key 20003047/p163/abs2/satz3 -/
-def saeumnis163 (hinweis fristAbgelaufen fortgesetzt : Bool) : NachRuhen :=
-  if hinweis && fristAbgelaufen && !fortgesetzt then .fortsetzenOhneErklaerung else .folgeTrittNichtEin
+def saeumnis163 (aufgefordert hinweis fristAbgelaufen antragGestellt : Bool) : NachRuhen :=
+  if aufgefordert && fristAbgelaufen && !antragGestellt then (if hinweis then .fortsetzenOhneErklaerung else .offen) else .folgeTrittNichtEin
 
 /-! ## Spätere Erbantrittserklärungen (§ 164) -/
 
@@ -218,11 +231,13 @@ def spaeteErklaerung (erklaerung : Nat) (feststellung bindung : Option Nat) : Be
 
 /-! ## Sätze -/
 
-/-- **§ 161 Abs 1:** Feststellung nur bei Vorbringen und Erweis; Beweislast beim eigenhändigen Testament; Anerkenntnis bis zur Bindung. -/
+/-- **§ 161 Abs 1:** Feststellung im Rahmen des Vorbringens nach Erweis, die übrigen Erklärungen abzuweisen; Beweislast beim eigenhändigen Testament; Anerkenntnis bis zur Bindung; unabhängige Maßnahmen laufen weiter. -/
 theorem ausstr_erbrecht161 :
-    feststellbar161 true true = .besteht ∧ feststellbar161 true false = .ausgeschlossen ∧ feststellbar161 false true = .ausgeschlossen ∧
-    beweislast .echtheitEigenhaendigesTestament = some .testamentserbe ∧ beweislast .andere = none ∧ entscheidungsformen.length = 2 ∧
-    massnahmeFortsetzen true = .besteht ∧ massnahmeFortsetzen false = .nichtGeregelt ∧ anerkenntnisWiderrufbar false = true ∧ anerkenntnisWiderrufbar true = false := by decide
+    feststellbar161 true true = .besteht ∧ feststellbar161 true false = .ausgeschlossen ∧ feststellbar161 false true = .nichtGeregelt ∧ feststellbar161 false false = .nichtGeregelt ∧
+    erklaerungAbweisen true false = .besteht ∧ erklaerungAbweisen true true = .ausgeschlossen ∧ erklaerungAbweisen false false = .nichtGeregelt ∧
+    beweislast .echtheitEigenhaendigesTestament = some .testamentserbe ∧ beweislast .andere = none ∧
+    massnahmeFortsetzen true true = .besteht ∧ massnahmeFortsetzen true false = .nichtGeregelt ∧ massnahmeFortsetzen false true = .nichtGeregelt ∧
+    anerkenntnisWiderrufbar false = true ∧ anerkenntnisWiderrufbar true = false := by decide
 
 /-- **§ 162:** Genau 5 000 € übersteigt nicht; Stichtag 1. Juli 2009 beidseitig. -/
 theorem ausstr_anwaltspflicht162 :
@@ -236,19 +251,23 @@ theorem ausstr_grenze_nach_uebergang2009 :
     vertretungsgrenze ⟨2009, 6, 30⟩ = 400000 ∧
     ZPO.Uebergang2009Bis2018.art16Abs5Satz1.geltung (.stelle "AußStrG" "§§ 101 und 162") .klageAngebracht (ZPO.UebergangRegel.kt 2009 6 30) .nein = .nichtGeregelt := by decide
 
-/-- **§ 162:** Vertreter nur der Rechtsanwalt; ohne Vertretung nur unter der Grenze. -/
+/-- **§ 162:** Vertreter nur der Rechtsanwalt, in jeder Instanz; ohne Vertretung nur unter der Grenze und nicht im Revisionsrekurs. -/
 theorem ausstr_nur_rechtsanwalt :
     handelnKann162 .erste true (some .rechtsanwalt) = .besteht ∧ handelnKann162 .erste true (some .notar) = .ausgeschlossen ∧ handelnKann162 .erste true none = .ausgeschlossen ∧
-    handelnKann162 .erste false none = .besteht ∧ handelnKann162 .erste false (some .notar) = .ausgeschlossen ∧ handelnKann162 .rekurs true (some .rechtsanwalt) = .nichtGeregelt ∧
-    muendlicheVerhandlungNoetig .erste = .besteht ∧ muendlicheVerhandlungNoetig .rekurs = .nichtGeregelt ∧
-    nachtraeglicheVertretungspflichtMitteilen true false = .besteht ∧ nachtraeglicheVertretungspflichtMitteilen true true = .nichtGeregelt ∧
-    nachtraeglicheVertretungspflichtMitteilen false false = .nichtGeregelt := by decide
+    handelnKann162 .erste false none = .besteht ∧ handelnKann162 .erste false (some .notar) = .ausgeschlossen ∧ handelnKann162 .rekurs true (some .rechtsanwalt) = .besteht ∧
+    handelnKann162 .rekurs false (some .notar) = .ausgeschlossen ∧ handelnKann162 .rekurs false none = .besteht ∧ handelnKann162 .rekurs true none = .ausgeschlossen ∧
+    handelnKann162 .revisionsrekurs false none = .ausgeschlossen ∧ handelnKann162 .revisionsrekurs false (some .notar) = .ausgeschlossen ∧
+    handelnKann162 .rekurs true (some (.stelleNachAbs3 .finanzprokuratur)) = .besteht ∧ handelnKann162 .rekurs true (some .andere) = .ausgeschlossen ∧
+    muendlicheVerhandlungNoetig .erste = .besteht ∧ muendlicheVerhandlungNoetig .rekurs = .offen ∧
+    nachtraeglicheVertretungspflichtMitteilen true false = ⟨.besteht, .besteht⟩ ∧ nachtraeglicheVertretungspflichtMitteilen true true = ⟨.besteht, .nichtGeregelt⟩ ∧
+    nachtraeglicheVertretungspflichtMitteilen false false = ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧ nachtraeglicheVertretungspflichtMitteilen false true = ⟨.nichtGeregelt, .nichtGeregelt⟩ := by decide
 
-/-- **§ 163:** Verständigung bei Ruhen; die Folge braucht Hinweis und Fristablauf. -/
+/-- **§ 163:** Verständigung bei Ruhen oder anderem Stillstand; Aufforderung nach Ablauf der Ruhensfrist; die Folge braucht Aufforderung und Fristversäumung, ohne Hinweis offen. -/
 theorem ausstr_ruhen163 :
-    gerichtskommissaerVerstaendigen true = .besteht ∧ gerichtskommissaerVerstaendigen false = .nichtGeregelt ∧
-    saeumnis163 true true false = .fortsetzenOhneErklaerung ∧ saeumnis163 false true false = .folgeTrittNichtEin ∧
-    saeumnis163 true false false = .folgeTrittNichtEin ∧ saeumnis163 true true true = .folgeTrittNichtEin := by decide
+    gerichtskommissaerVerstaendigen true false = .besteht ∧ gerichtskommissaerVerstaendigen false true = .besteht ∧ gerichtskommissaerVerstaendigen false false = .nichtGeregelt ∧
+    aufforderung163 true false = .besteht ∧ aufforderung163 false false = .nichtGeregelt ∧ aufforderung163 true true = .nichtGeregelt ∧
+    saeumnis163 true true true false = .fortsetzenOhneErklaerung ∧ saeumnis163 true false true false = .offen ∧ saeumnis163 false true true false = .folgeTrittNichtEin ∧
+    saeumnis163 true true false false = .folgeTrittNichtEin ∧ saeumnis163 true true true true = .folgeTrittNichtEin := by decide
 
 /-- **§ 164:** vor der Feststellung laufend, danach neuerlich, nach der Bindung nur Klage; Gleichtage offen. -/
 theorem ausstr_spaete_erklaerung :
@@ -267,8 +286,8 @@ theorem ausstr_bindung_nach40 :
     Beschluesse.gerichtGebunden (some 12) none false false 13 = .besteht ∧ spaeteErklaerung 13 (some 10) (some 12) = .nurKlage ∧
     Beschluesse.gerichtGebunden (some 12) none false false 11 = .nichtGeregelt ∧ spaeteErklaerung 11 (some 10) (some 12) = .neuerlich161bis163 := by decide
 
-/-- Beide Entscheidungsformen; eine Erklärung am Tag der Feststellung ist offen. -/
+/-- Eine Erklärung am Tag der Feststellung ist offen. -/
 theorem ausstr_feststellung_gleichtag :
-    entscheidungsformen.Nodup ∧ spaeteErklaerung 10 (some 10) none = .offen ∧ spaeteErklaerung 10 (some 10) (some 12) = .offen := by decide
+    spaeteErklaerung 10 (some 10) none = .offen ∧ spaeteErklaerung 10 (some 10) (some 12) = .offen := by decide
 
 end AustrianLawLean.AussStrG.Erbrechtsfeststellung

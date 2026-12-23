@@ -1,6 +1,6 @@
 # AußStrG Paket 6: §§ 143 bis 164 (Verlassenschaftsverfahren, erster Teil)
 
-Stand: 23. Dezember 2026, Branch `ausstr-6`. Ohne Gate, ohne Vollbau, nicht gepusht.
+Stand: 23. Dezember 2026, Branch `ausstr-6`, nach den Korrekturen aus dem [Review](2026-12-23-ausstrg-paket-6-review.md). Ohne Gate, ohne Vollbau, nicht gepusht.
 
 ## Umfang
 
@@ -21,21 +21,21 @@ Dazu:
 * `Geltung`: Anfangstage je Absatz für §§ 143 bis 162, § 205 (`anwendbar205`), die Stichtage des § 207k und § 207s (`NOR40271291`). Der Vermerk „nicht modelliert § 207k Abs 3“ ist entfallen.
 * Drei Fragen auf der Webseite (`Fragen/Testament`): Frist zum Erbantritt versäumt; Testament gefunden; Konto gesperrt und Begräbnis zu bezahlen. Die Frage, ob es immer eine Abhandlung gibt, war schon beantwortet; die Antwort ist angepasst.
 
-`stellen.py --streng` auf den acht Modulen und `Beschluesse`: 113/113 Absätze, 192/192 Sätze zugeordnet.
+Alle Sätze der Module sind in `stellen.py --streng` zugeordnet oder als nicht modelliert vermerkt.
 
 ## Lesarten
 
-* **§ 153 Abs 1 Satz 1, Klammerung:** offen. Ob die Bedingung zu den Eintragungen nur zum letzten Glied gehört oder alle erfasst, ist in keiner der durchsuchten Entscheidungen entschieden (2 Ob 83/19y, 4 Ob 73/08a und 8 Ob 15/14k geben sie beim Wert wieder, 2 Ob 21/26s ohne sie). Das frühere Modell folgte dem Wortlaut in eine Richtung.
-* **§ 146 Abs 2:** Ob Fremdgelder und Kassenschlüssel auch ohne Bezug zum öffentlichen Dienst erfasst sind, bleibt offen.
-* **§ 157 Abs 3:** Keine Präklusion; die Person wird nur nicht beigezogen, solange sie nicht nachholt. Bei Schutzberechtigten zusätzlich Verständigung des Pflegschaftsgerichtes.
-* **§ 157 Abs 2:** 366 Tage Bedenkzeit sind offen (Schaltjahr).
+* **§ 153 Abs 1 Satz 1:** Ist eine Eintragung erforderlich, unterbleibt die Abhandlung nicht. Die Gegenlesart (Bedingung nur beim letzten Glied) ist verworfen; Begründung im Modulkopf (ErläutRV 688, OGH 2 Ob 83/19y).
+* **§ 157 Abs 3:** Keine Präklusion. Bei Schutzberechtigten ist offen, ob sie zusätzlich nicht beigezogen werden; das Pflegschaftsgericht ist zu verständigen.
+* **§ 157 Abs 2:** Das Jahr läuft nach dem Kalender ohne die erste Frist; wo das Einrechnen die Antwort ändert, `offen`.
 * **§ 162 Satz 2:** Vertreten kann nur ein Rechtsanwalt, auch unter der Grenze; über der Grenze besteht Vertretungspflicht.
+* **§ 162 Satz 3:** Bekanntgabe immer, Fristsetzung nur, soweit ein Vertreter fehlt (Lesart).
+* **§ 153 Abs 1:** Fortsetzungsantrag nur eines dazu Berechtigten (OGH 2 Ob 21/26s); wer berechtigt ist, ist nicht modelliert.
 * **§ 164:** Gleichtag von Erklärung und Feststellung oder Bindung bleibt offen.
 * **§ 154 Abs 2 Z 3:** Abrundung (Annahme); es wird nie mehr verteilt als die Aktiven (bewiesen).
 
 ## Spannungen
 
-* RS0125147 (Nachholung, solange keine Endentscheidung über das Erbrecht erfolgt ist) und § 164 (bis zur Bindung an den Einantwortungsbeschluss). Das Modell folgt § 164.
 * RS0153197 (2026) und RS0122476 (2007) zum Umgang mit unschlüssigen Erbantrittserklärungen. Nicht modelliert.
 * § 151 und § 152 Abs 1 zählen die Urkunden nicht gleich auf.
 
@@ -47,7 +47,7 @@ Dazu:
 | § 143 Abs 2, § 147 Abs 4, § 150, § 153, § 154 Abs 1, § 160a | Todesfälle ab 17. August 2015 | Todestag | § 207k Abs 3 |
 | §§ 145, 145a, 155, 156, 158 | Verfahren anhängig ab 1. Jänner 2017 | Anhängigkeit | § 207k Abs 1 und 2 |
 | §§ 151, 152 | ab 1. Jänner 2017 | Tag der Handlung | § 207k Abs 1 |
-| § 145a Abs 3, § 154 (2. ErwSchG) | ab 1. Juli 2018, Verfahren anhängig nach dem 30. Juni 2018 (§ 154 Abs 2 in `Geltung` erst ab 23. Mai 2019, gelesene Fassung) | Anhängigkeit | § 207m Abs 1 |
+| § 145a Abs 3, § 154 (2. ErwSchG) | ab 1. Juli 2018 in Verfahren, die nach dem 30. Juni 2018 anhängig sind oder werden, auch früher begonnenen (§ 154 Abs 2 in `Geltung` erst ab 23. Mai 2019, gelesene Fassung) | Tag der Handlung oder Verteilung | § 207m Abs 1 |
 | §§ 156, 157 Abs 3 | ab 1. August 2018 | Tag der Handlung | § 207o |
 | § 146 Abs 4 | ab 1. September 2025 | Tag der Handlung | § 207s (`NOR40271291`) |
 | § 162 | verfahrenseinleitender Antrag nach dem 30. Juni 2009 (5 000 statt 4 000 Euro) | Antragstag | BGBl. I Nr. 52/2009 Art 16 Abs 5 |
@@ -63,23 +63,23 @@ Dazu:
 
 | Modul/Norm | Vorher | Nachher | Bestimmung |
 |---|---|---|---|
-| `abhandlungUnterbleibt`, Aktiven bis 5 000 Euro, Eintragung nötig | unterbleibt | offen | § 153 Abs 1 |
-| `abhandlungUnterbleibt`, von Gesetzes wegen, Eintragung nötig, Aktiven darüber | unterbleibt nicht | offen | § 153 Abs 1 |
-| Todesfälle bis 16. August 2015 | Grenze 5 000 Euro (Kopf: alter Text bis 31. Dezember 2016, falsch) | 4 000 Euro, Eintragungen schließen aus | § 207k Abs 3 |
-| `abhandlungUnterbleibtStreng` | Gegenlesart als eigene Funktion | entfallen (offen statt zwei Antworten) | § 153 Abs 1 |
-| `Verlassenschaftsverfahren.ausgang` mit kleinen Aktiven ohne Angabe zu Eintragungen | unterbleibt | Angabe verpflichtend; mit Eintragung offen | § 153 Abs 1 |
-| `ausgang`, Todesfall vor 2005 | Antwort | keine Antwort | § 205 |
-| `ermaechtigung` | ja/nein, unabhängig vom Unterbleiben | `ermaechtigung153` setzt das Unterbleiben voraus; österreichisches Recht erst ab 17. August 2015 verlangt | § 153 Abs 2 |
+| `abhandlungUnterbleibt`, Aktiven bis 5 000 Euro, Eintragung nötig | unterbleibt | unterbleibt nicht | § 153 Abs 1 |
+| Todesfälle bis 16. August 2015 | Grenze 5 000 Euro | 4 000 Euro, Eintragungen schließen aus | § 207k Abs 3 |
+| `abhandlungUnterbleibtStreng` | Gegenlesart als eigene Funktion | entfallen | § 153 Abs 1 |
+| `ausgang` | kleine Aktiven unterblieben ohne Angabe zu Eintragungen | Angabe verpflichtend; mit Eintragung wird abgehandelt; vor 2005 keine Antwort | §§ 153, 205 |
+| `ermaechtigung` | unabhängig vom Unterbleiben | `ermaechtigung153` setzt das Unterbleiben voraus | § 153 Abs 2 |
 | `ueberlassungAnZahlungsStatt` | ohne Datum | vor 17. August 2015 ohne Voraussetzung des österreichischen Rechts; vor 2005 keine Antwort | § 154 Abs 1 |
-| `verteile` | Kosten als ein Betrag, alle Forderungen | sechs Ränge des § 47 Abs 2 IO, nur unbestrittene oder bescheinigte Forderungen | § 154 Abs 2 |
-| `bedenkzeitZulaessig`, 366 Tage | unzulässig | offen | § 157 Abs 2 |
-| `folgeSaeumnis`, schutzberechtigte Person | nur Pflegschaftsgericht verständigen | zusätzlich nicht beigezogen | § 157 Abs 3 |
-| `ohneRuecksichtMoeglich` | nach mehr als sechs Monaten | Frist nach § 23 (`fristEnde158`), Folge nur mit Hinweis in der Bekanntmachung | § 158 |
+| `verteile` | Kosten als ein Betrag, alle Forderungen | sechs Ränge des § 47 Abs 2 IO, nur unbestrittene oder bescheinigte Forderungen, Verteilung vor 1. Juli 2018 keine Antwort | § 154 Abs 2 |
+| `fristZulaessig` | ab 28 Tagen | auch angemessen | § 157 Abs 2 |
+| `bedenkzeitZulaessig` | Tageszahl bis 365 | Daten, Kalenderjahr, Grenzfälle offen | § 157 Abs 2 |
+| `folgeSaeumnis` | nur nach versäumter Frist | hängt an wirksamer Aufforderung; bei Schutzberechtigten Nichtzuziehung offen | § 157 Abs 3 |
+| `kuratorNoetig` | keine Erklärung | zusätzlich Fristen abgelaufen, noch nicht bestellt | § 157 Abs 4 |
+| `ohneRuecksichtMoeglich` | nach mehr als sechs Monaten | Frist nach § 23, ohne Hinweis offen | § 158 |
 | `spaeteErklaerung` | drei Stände | Tage der Erklärung, Feststellung und Bindung, Gleichtag offen | § 164 |
-| `einleitung`, Auslandslage, Todesfall vor 17. August 2015 | Antwort nach neuem Recht | keine Antwort | § 143 Abs 2 |
-| Frage `frage_kleiner_nachlass` | unterbleibt ohne Weiteres | unterbleibt, wenn nichts einzutragen ist; sonst offen | § 153 Abs 1 |
+| `einleitung` | ohne Gerichtsbarkeit; Auslandslage für jeden Todestag | Gerichtsbarkeit als Eingabe; Auslandsfall vor 17. August 2015 keine Antwort, Todesfälle vor 2005 gar keine | § 143 |
+| Frage `frage_kleiner_nachlass` | unterbleibt ohne Weiteres | nur wenn nichts einzutragen ist | § 153 Abs 1 |
 
-Geänderte Signaturen: Die Funktionen zu §§ 143 bis 164 sind aus `Verlassenschaftsverfahren` in die neuen Module gewandert. `Lage` verlangt `todestag` und `eintragungNoetig`; `ausgang` liefert `Option Ausgang` mit dem Fall `offen`. Angepasst: `Faelle/HermannsTestament`, `Fragen/Testament`, `Fragen/Notargebuehren`, `GKTG/Amtshandlungen`.
+Geänderte Signaturen: Die Funktionen zu §§ 143 bis 164 sind aus `Verlassenschaftsverfahren` in die neuen Module gewandert. `Lage` verlangt `todestag` und `eintragungNoetig`; `ausgang` liefert `Option Ausgang`. Angepasst: `Faelle/HermannsTestament`, `Fragen/Testament`, `Fragen/Notargebuehren`, `GKTG/Amtshandlungen`. Nach dem zweiten Review: `verteile` und `beendigungRegistrieren` nehmen den Tag der Verteilung bzw. Handlung (Typ unverändert); `nachtraeglicheVertretungspflichtMitteilen` liefert `Mitteilung162`; `urschriftVerwahren` hat keine Eingabe mehr, `Verwahrort` ist entfallen.
 
 ## Rechtsprechung
 
@@ -91,33 +91,33 @@ Je Modul im Kopf. Wesentlich: Zuständigkeit nach der EuErbVO (Eingabe), alte Fa
 
 ## Mutationstest
 
-`tools/mutiere.py`, `-j 1`, über die sieben Module des Pakets und `Geltung`.
+`tools/mutiere.py`, `-j 1`, nach den Korrekturen (`Vertretung` nur `nurRechtsanwalt` und `vertreterBefugt6`):
 
 | Modul | gültig | getötet | überlebt |
 |---|---|---|---|
-| `Todesfallverfahren` | 72 | 71 | 1 |
-| `Nachlasssicherung` | 61 | 59 | 2 |
-| `AbhandlungUnterbleiben` | 40 | 36 | 4 |
-| `ZahlungsStatt` | 58 | 55 | 3 |
-| `Erbantrittsverfahren` | 67 | 65 | 2 |
-| `Erbrechtsfeststellung` | 52 | 52 | 0 |
-| `Verlassenschaftsverfahren` | 22 | 22 | 0 |
-| `Geltung` | 452 | 390 | 62 |
+| `Todesfallverfahren` | 86 | 85 | 1 |
+| `Nachlasssicherung` | 62 | 60 | 2 |
+| `AbhandlungUnterbleiben` | 38 | 34 | 4 |
+| `ZahlungsStatt` | 62 | 59 | 3 |
+| `Erbantrittsverfahren` | 75 | 73 | 2 |
+| `Erbrechtsfeststellung` | 56 | 56 | 0 |
+| `Verlassenschaftsverfahren` | 21 | 20 | 1 |
+| `Vertretung` (zwei Definitionen) | 7 | 7 | 0 |
 
-Die 12 Überlebenden der sieben Module sind gleichwertig:
+Alle 13 Überlebenden sind gleichwertig:
 
-* 5 mal vertauschte Argumente von `Wertung.oder` oder `Wertung.and` (`zuErheben`, `sicherung147` zweimal, `ermaechtigung153`, `bedenkzeitZulaessig`).
-* 7 mal ein anderer Paragraf oder Absatz in `Geltung.stand`/`nurGeltend` mit demselben Stichtag (§§ 153/154 und 155/156: 17. August 2015 und 1. Jänner 2017; § 156 Abs 3 und § 157 Abs 3: 1. August 2018).
+* 5 mal vertauschte Argumente von `Wertung.oder` oder `Wertung.und` (`zuErheben`, `sicherung147`, `sicherungBeiAuslaendischerZustaendigkeit`, `ermaechtigung153`, `bedenkzeitZulaessig`).
+* 7 mal ein anderer Paragraf oder Absatz in `Geltung.stand`/`nurGeltend` mit demselben Stichtag (`unterbleiben153`, `ermaechtigung153`, `ueberlassung154`, `verstaendigung155`, `vertreterDurchPflegschaftsgericht`).
+* 1 mal `eintragungNoetig` und `fortsetzungsantrag` vertauscht in `ausgang`: `unterbleiben153` behandelt beide gleich.
 
-In `Geltung` überlebt kein Mutant auf den Zeilen dieses Pakets (die neuen Anfangstage sind je an beiden Randtagen belegt). Die 62 Überlebenden liegen in Zeilen aus früheren Paketen (`fassungAb` zu §§ 101 bis 115 und die Stichtage zu §§ 104a bis 107b) und sind nicht behandelt.
-
-Der erste Lauf fand fehlende Tests (Inventaranlässe, `istBedingt`, Listen, Gleichtag in `spaeteErklaerung`, `Verteilung.gesamt`, Fortsetzungsantrag im alten Recht, Randtage); diese sind ergänzt.
+In `Geltung` (hier nicht neu mutiert) überlebte beim ersten Lauf kein Mutant auf den Zeilen dieses Pakets; die 62 Überlebenden dort liegen in Zeilen früherer Pakete und sind nicht behandelt.
 
 ## Nicht geprüft
 
 * Kein Gate, kein Vollbau, keine Linkprüfung der API (`verify/ApiIndex.lean`).
-* `verify/kernlogik.py` meldet, dass der Bestand der Bool-Voreinstellungen gesenkt werden kann (`Verlassenschaftsverfahren` 16 auf 15); die Bestandsdatei ist nicht geändert.
 
 ## Prüfungen
 
-Grün: `check_sources.sh --ohne-tests`, `zitate_gate.py` (kein Fehlzitat aus diesem Paket), `test_ris.py`, `test_gesetze.py`, `test_rechtsprechung.py`, `hash_gate.py`, `kernlogik.py` (0 harte Verstöße), `stellen.py --streng`, `hinweise.py` (0 Fehler), keine doppelten Satznamen, `module_erzeugen.py --pruefen`, die geänderten Module samt direkten Aufrufern mit `--wfail`.
+Grün: `check_sources.sh --ohne-tests`, `test_ris.py`, `test_gesetze.py`, `test_rechtsprechung.py`, `hash_gate.py`, `kernlogik.py` (0 harte Verstöße), `stellen.py --streng` (sieben Module, `Geltung`, `Beschluesse`: 113/113 Absätze, 192/192 Sätze), `hinweise.py --nur-fehler` (0 Fehler), keine doppelten Satznamen, `module_erzeugen.py --pruefen`, die geänderten Module samt Aufrufern mit `--wfail`.
+
+Nicht grün: `zitate_gate.py` meldet zwei Zitate in `FinStrG/Tatbestand.lean`; die Datei ist in diesem Zweig nicht geändert. Aus diesem Paket kein Fehlzitat.

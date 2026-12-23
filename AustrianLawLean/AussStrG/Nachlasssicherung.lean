@@ -10,6 +10,8 @@ Wann die Verlassenschaft gesichert wird, was zum Begräbnis und an Dritte freige
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 147 (`NOR40173149`), § 148 (`NOR40046776`), § 149 (`NOR40046777`), § 150 (`NOR40173150`), § 151 (`NOR40173151`), § 152 (`NOR40173152`). Gilt ab: § 147 Abs 4 und § 150 für Todesfälle ab 17. August 2015; §§ 151 und 152 für Handlungen ab 1. Jänner 2017; §§ 147 Abs 1 bis 3, 148 und 149 seit 2005.
 
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, Notariatsordnung (Gesetzesnummer `10001677`): § 111 (`NOR40279845`). Die Vorbehaltsnorm des § 152 Abs 3 AußStrG, siehe Befunde.
+
 Vorfassungen, mit denen verglichen wurde: § 147 (`NOR40046775`), § 150 (`NOR40046778`), § 151 (`NOR40046779`), § 152 (`NOR40046780`).
 
 Zitate:
@@ -62,14 +64,18 @@ Nicht übernommen: RS0008136 und RS0008137 (frühere Fassung des § 147, Verstei
 ## Befunde
 
 * § 151 macht die Meinung über die Wirksamkeit für die Pflicht unerheblich; sie ist daher keine Eingabe.
+* § 152 Abs 3 verweist auf § 111 Abs 2 NO. Dort stand bis 31. Dezember 2005 (`NOR40046866`), dass die Urschriften nach der Entsiegelung dem Notar zurückzustellen sind; vom 1. Jänner 2006 (BGBl I 164/2005) bis 31. Juli 2026 (`NOR40072210`, `NOR40072211`) stand dort eine Ausnahme von der Pflicht zur Übermittlung nach Abs 1, nichts zur Verwahrung; seit 1. August 2026 ist der Absatz aufgehoben (BGBl I 62/2026, `NOR40279845`). § 111 Abs 1 NO verpflichtet den Notar weiter zur Übermittlung, Abs 3 bestimmt, dass nur verwahrte Urkunden dem Notar nicht zurückzustellen sind. Die Funktion rechnet für die heutige Rechtslage.
 
 ## Annahmen
 
+* § 205 AußStrG (`AussStrG.Geltung.anwendbar205`) prüfen die Funktionen dieses Moduls nicht; die Datumsgrenzen setzen voraus, dass er erfüllt ist.
 * Ob jemand die Kosten eines einfachen Begräbnisses trägt, ob Urkunden unbedenklich sind und ob eine Gefahr der Entziehung besteht, sind Wertungen.
 * Die Berechtigung zur Ausfolgung nach der ausländischen Erklärung ist Eingabe.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20003047/p147/abs2/satz1: beispielhafte Aufzählung der Sicherungsmaßnahmen („insbesondere“), ohne Rechtsfolge.
+* @nicht-modelliert 20003047/p147/abs2/satz2: Die Verlassenschaft trägt die Kosten jeder Sicherung; keine Voraussetzung, die zu prüfen wäre.
 * **§ 149** nur die Freigabe des Gerichtskommissärs; der Vertrag mit dem Kreditinstitut ist Eingabe.
 * **§ 584 ABGB** (Nottestament) steht in `ABGB.TestamentForm`, hier nur die Befragung der Zeugen.
 * Die frühere Fassung des § 150 (vor dem 17. August 2015): ohne Ergebnis.
@@ -96,32 +102,11 @@ def sicherung147 (gefahrDerEntziehung niemandFaehigUndBereit : Wertung) : Ausgan
   | .nein => .nichtGeregelt
   | .offen => .offen
 
-/-- Sicherungsmaßnahmen (§ 147 Abs 2 Satz 1, beispielhaft). -/
-inductive Massnahme where
-  | versperren
-  | versiegeln
-  | verwahrungGerichtskommissaer
-  | verwahrungVerwahrer
-  deriving DecidableEq, Repr
-
-/-- **§ 147 Abs 2 Satz 1:** Alle vier genannten Maßnahmen kommen in Betracht („insbesondere“, die Liste ist nicht abschließend).
-    * @key 20003047/p147/abs2/satz1 -/
-def massnahmenBeispiele : List Massnahme := [.versperren, .versiegeln, .verwahrungGerichtskommissaer, .verwahrungVerwahrer]
-
-/-- Wer die Kosten trägt. -/
-inductive Kostentraeger where
-  | verlassenschaft
-  deriving DecidableEq, Repr
-
-/-- **§ 147 Abs 2 Satz 2 und Abs 3:** Verbot von Verfügungen: Dritte, insbesondere Angehörige und Mitbewohner, haben jede Verfügung über die Verlassenschaft zu unterlassen, auch wenn sie sie verwahren.
+/-- **§ 147 Abs 3:** Verbot von Verfügungen: Dritte, insbesondere Angehörige und Mitbewohner, haben jede Verfügung über die Verlassenschaft zu unterlassen, auch wenn sie sie verwahren.
     Für die Erben selbst sagt Abs 3 nichts.
     * @key 20003047/p147/abs3 -/
 def verfuegungZuUnterlassen (dritterTeil : Bool) : Ausgang :=
   if dritterTeil then .besteht else .nichtGeregelt
-
-/-- **§ 147 Abs 2 Satz 2:** Die Verlassenschaft trägt die Kosten der Sicherung.
-    * @key 20003047/p147/abs2/satz2 -/
-def kostenSicherung (massnahmeNach147 : Bool) : Option Kostentraeger := if massnahmeNach147 then some .verlassenschaft else none
 
 /-- **§ 147 Abs 4:** Ist nach Art. 3 Abs. 2 EuErbVO ein ausländisches Gericht zuständig, sind Abs 1 und 2 und § 146 Abs 1 auf Vermögen in Österreich entsprechend anzuwenden. Nach
     OGH RS0130664 besteht die Zuständigkeit dafür nur auf einen Antrag (Art. 19 EuErbVO). Todesfälle ab dem 17. August 2015 (§ 207k Abs 3).
@@ -160,10 +145,10 @@ def rechtDrittenAusuebbar (unbestritten : Bool) (durchUnbedenklicheUrkunden : We
     | .offen => .offen
 
 /-- **§ 149:** Darf der Gerichtskommissär die Kontosperre freigeben? Wenn der Vertrag mit dem Kreditinstitut eine Sperre nach dem Tod vorsieht und ein Fall des § 148 vorliegt (Begräbniskosten oder
-    Recht eines Dritten); diese Erklärung braucht keine Genehmigung des Gerichtes. Außerhalb dieser Fälle ermächtigt § 149 nicht.
+    Recht eines Dritten); diese Erklärung braucht keine Genehmigung des Gerichtes. Außerhalb dieser Fälle ermächtigt § 149 nicht und schließt andere Grundlagen nicht aus (`nichtGeregelt`).
     * @key 20003047/p149/t1 -/
 def sperreFreigeben (vertraglicheSperre fallDes148 : Bool) : Ausgang :=
-  if !vertraglicheSperre then .nichtGeregelt else if fallDes148 then .besteht else .ausgeschlossen
+  if vertraglicheSperre && fallDes148 then .besteht else .nichtGeregelt
 
 /-- **§ 149:** Braucht die Freigabe des Gerichtskommissärs eine Genehmigung des Gerichtes? Nein.
     * @key 20003047/p149/t1 -/
@@ -239,23 +224,16 @@ def abschriftZuzustellen : Empfaenger → Ausgang
     * @key 20003047/p152/abs2/satz2 -/
 def abschriftZumAkt (beglaubigteAbschrift tagVermerkt : Bool) : Bool := beglaubigteAbschrift && tagVermerkt
 
-/-- Wo die Urschrift bleibt. -/
-inductive Verwahrort where
-  /-- Bei Gericht. -/
-  | gericht
-  /-- Die Sache richtet sich nach § 111 Abs 2 NO. -/
-  | nachNotariatsordnung
-  deriving DecidableEq, Repr
-
-/-- **§ 152 Abs 3:** Die Urschrift ist bei Gericht zu verwahren, soweit sich aus § 111 Abs 2 NO nichts anderes ergibt. Ob das der Fall ist, ist Eingabe.
-    Nach OGH RS0128313 wird die Urschrift nicht ausgefolgt.
+/-- **§ 152 Abs 3:** Ist die Urschrift bei Gericht zu verwahren? Ja. Der Vorbehalt „soweit sich aus § 111 Abs. 2 NO nichts anderes ergibt“ hat heute keinen Fall (Abs 2 ist seit 1. August 2026
+    aufgehoben, siehe Kopf) und ist deshalb keine Eingabe. Nach OGH RS0128313 wird die Urschrift nicht ausgefolgt.
     * @key 20003047/p152/abs3 -/
-def urschriftVerwahren (andersNach111NO : Bool) : Verwahrort := if andersNach111NO then .nachNotariatsordnung else .gericht
+def urschriftVerwahren : Ausgang := .besteht
 
-/-- **§ 152 Abs 4:** Behauptet jemand eine mündliche Erklärung des letzten Willens, hat der Gerichtskommissär die Zeugen zu befragen und das anzuführen. Ob die Erklärung gilt, entscheidet § 584 ABGB
-    (Nottestament, `ABGB.TestamentForm`), nicht diese Pflicht.
+/-- **§ 152 Abs 4:** Ist die Behauptung einer mündlichen Erklärung des letzten Willens erledigt? Die Zeugen sind über den Inhalt und über die Umstände, von denen die Gültigkeit abhängt, zu befragen, und
+    dies ist im Übernahmeprotokoll anzuführen. Ohne Behauptung sagt Abs 4 nichts (`none`). Ob die Erklärung gilt, entscheidet § 584 ABGB (Nottestament, `ABGB.TestamentForm`), nicht diese Pflicht.
     * @key 20003047/p152/abs4 -/
-def zeugenBefragen (muendlicheErklaerungBehauptet : Bool) : Ausgang := if muendlicheErklaerungBehauptet then .besteht else .nichtGeregelt
+def muendlicheErklaerungErledigt (behauptet zumInhaltBefragt zuGueltigkeitsumstaendenBefragt imProtokollAngefuehrt : Bool) : Option Bool :=
+  if behauptet then some (zumInhaltBefragt && zuGueltigkeitsumstaendenBefragt && imProtokollAngefuehrt) else none
 
 /-! ## Sätze -/
 
@@ -264,10 +242,9 @@ theorem ausstr_sicherung_je_anlass :
     sicherung147 .ja .nein = .besteht ∧ sicherung147 .nein .ja = .besteht ∧ sicherung147 .nein .nein = .nichtGeregelt ∧
     sicherung147 .offen .nein = .offen ∧ sicherung147 .offen .ja = .besteht := by decide
 
-/-- **§ 147 Abs 2 und 3:** Die Verlassenschaft trägt die Kosten; Dritte dürfen nicht verfügen, auch wenn sie verwahren. -/
+/-- **§ 147 Abs 3:** Dritte dürfen nicht verfügen; für andere sagt Abs 3 nichts. -/
 theorem ausstr_dritte_verfuegen_nie :
-    verfuegungZuUnterlassen true = .besteht ∧ verfuegungZuUnterlassen false = .nichtGeregelt ∧ kostenSicherung true = some .verlassenschaft ∧
-    kostenSicherung false = none ∧ massnahmenBeispiele.length = 4 := by decide
+    verfuegungZuUnterlassen true = .besteht ∧ verfuegungZuUnterlassen false = .nichtGeregelt := by decide
 
 /-- **§ 147 Abs 4:** ohne Antrag keine Zuständigkeit (RS0130664); Stichtag beidseitig. -/
 theorem ausstr_sicherung_auslandsgericht :
@@ -288,9 +265,9 @@ theorem ausstr_recht_dritter :
     rechtDrittenAusuebbar true .nein = .besteht ∧ rechtDrittenAusuebbar false .ja = .besteht ∧ rechtDrittenAusuebbar false .nein = .nichtGeregelt ∧
     rechtDrittenAusuebbar false .offen = .offen := by decide
 
-/-- **§ 149:** Freigabe nur für § 148, dann ohne Genehmigung des Gerichtes. -/
+/-- **§ 149:** Freigabe im Fall des § 148, dann ohne Genehmigung des Gerichtes; sonst sagt § 149 nichts. -/
 theorem ausstr_kontosperre :
-    sperreFreigeben true true = .besteht ∧ sperreFreigeben true false = .ausgeschlossen ∧ sperreFreigeben false true = .nichtGeregelt ∧
+    sperreFreigeben true true = .besteht ∧ sperreFreigeben true false = .nichtGeregelt ∧ sperreFreigeben false true = .nichtGeregelt ∧
     genehmigungDesGerichtsNoetig (sperreFreigeben true true) = .ausgeschlossen ∧ genehmigungDesGerichtsNoetig (sperreFreigeben true false) = .nichtGeregelt := by decide
 
 /-- **§ 150:** alle Voraussetzungen; ein Abhandlungsantrag des Erbansprechers schließt die Ausfolgung aus (RS0133877); Stichtag beidseitig. -/
@@ -312,10 +289,8 @@ theorem ausstr_uebernahme :
     protokollVollstaendig ⟨true, true⟩ .ja = .ja ∧ protokollVollstaendig ⟨false, true⟩ .ja = .nein ∧ protokollVollstaendig ⟨true, false⟩ .offen = .nein ∧
     protokollVollstaendig ⟨true, true⟩ .offen = .offen ∧ abschriftZuzustellen .partei = .besteht ∧ abschriftZuzustellen .gesetzlicherErbeNachAktenlage = .besteht ∧
     abschriftZuzustellen .andere = .nichtGeregelt ∧ abschriftZumAkt true true = true ∧ abschriftZumAkt true false = false ∧ abschriftZumAkt false true = false ∧
-    urschriftVerwahren false = .gericht ∧ urschriftVerwahren true = .nachNotariatsordnung ∧ zeugenBefragen true = .besteht ∧
-    zeugenBefragen false = .nichtGeregelt := by decide
-
-/-- Jede beispielhafte Maßnahme steht einmal in der Liste. -/
-theorem ausstr_massnahmen_verschieden : massnahmenBeispiele.Nodup := by decide
+    urschriftVerwahren = .besteht ∧ muendlicheErklaerungErledigt true true true true = some true ∧
+    muendlicheErklaerungErledigt true false true true = some false ∧ muendlicheErklaerungErledigt true true false true = some false ∧
+    muendlicheErklaerungErledigt true true true false = some false ∧ muendlicheErklaerungErledigt false true true true = none := by decide
 
 end AustrianLawLean.AussStrG.Nachlasssicherung

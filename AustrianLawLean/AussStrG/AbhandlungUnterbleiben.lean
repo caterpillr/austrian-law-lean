@@ -29,21 +29,26 @@ Abgefragt am 23. Dezember 2026, Justiz: Rechtssätze zu § 153 (11 Treffer, alle
 * § 153, OGH **RS0133187** (`ECLI:AT:OGH0002:2020:RS0133187`, 2Ob83/19y; 2020-06-29): »Ist ein geringfügiger Nachlass nicht überschuldet, ist die Bekanntgabe einer Geldforderung im Verlassenschaftsverfahren als Antrag auf Erteilung der Ermächtigung zur Übernahme von Bargeld oder Bankguthaben nach § 153 Abs 2 AußStrG zu verstehen.« Einordnung: Bekanntgabe der Forderung als Antrag (bei nicht überschuldetem geringfügigen Nachlass); nicht modelliert.
 * § 153, OGH **RS0133186** (`ECLI:AT:OGH0002:2020:RS0133186`, 2Ob83/19y; 2020-06-29): »Einem Gläubiger der Verlassenschaft kommt im Verfahren zur Erteilung einer Ermächtigung nach § 153 Abs 2 AußStrG sowohl Antrags- als auch Rekurslegitimation zu.« Einordnung: Antragsrecht des Gläubigers; nicht modelliert.
 
+* § 153 Abs 1, OGH 2 Ob 21/26s (`ECLI:AT:OGH0002:2026:0020OB00021.26S.0326.000`, 26. März 2026, Rz 9 bis 11): Wer auf sein gesetzliches Erbrecht und seinen Pflichtteil wirksam verzichtet hat und in keinem Testament zum Erben eingesetzt ist, ist nicht zum Fortsetzungsantrag berechtigt. Ob ein Vermächtnisnehmer oder Gläubiger berechtigt ist, entscheidet der OGH dort nicht (Rz 12; das Rekursgericht hatte es verneint). Einordnung: Die Eingabe ist der Antrag eines dazu Berechtigten; wer berechtigt ist, prüft das Modul nicht.
+
 Nicht übernommen: RS0000260 (Vergleiche vor dem Notar), RS0135437 (in `ZahlungsStatt`), RS0006604, RS0115929 (Einleitung bei später bekanntem Vermögen, § 179), RS0006208 (frühere Fassung), RS0131901 und RRI0000051 (§ 154, dort).
 
-## Spannungen
+## Lesart
 
-* Die Klammerung des § 153 Abs 1 Satz 1: In 2 Ob 83/19y, 4 Ob 73/08a und 8 Ob 15/14k steht die Bedingung zu den Eintragungen beim Wert, in 2 Ob 21/26s fehlt sie in der Wiedergabe. Keine der durchsuchten Entscheidungen entscheidet, ob sie auch die anderen Glieder erfasst.
+* Die Bedingung ‚und sind keine Eintragungen in die öffentlichen Bücher erforderlich‘ gilt für alle drei Glieder: Sind Eintragungen erforderlich, unterbleibt die Abhandlung nicht. OGH 2 Ob 83/19y gibt den Satz für die geltende Fassung so wieder, dass die Bedingung beim Wert steht; die ErläutRV 688 BlgNR 25. GP (‚Zu § 153 AußStrG‘) begründen nur das neue Glied für fremdes Recht mit Rechtsübergang ex lege und die Valorisierung des Betrags, und die Vorfassung verlangte beim Wert beides.
+* Verworfene Gegenlesart: Die Bedingung gehört nur zum Glied ‚von Gesetzes wegen‘. Dann würde der Wert allein genügen, was die Vorfassung ausschloss und wofür die Materialien keine Änderung nennen. 2 Ob 21/26s gibt den Satz ohne die Bedingung wieder, entscheidet aber nicht darüber.
 
 ## Befunde
 
 * Bisher stand im Modul `Verlassenschaftsverfahren`, die Grenze von 4 000 Euro gelte bis 31. Dezember 2016. Das war falsch: Nach § 207k Abs 3 gelten die 5 000 Euro für Todesfälle ab dem 17. August 2015.
+* Dass die Ermächtigung nach Abs 2 das Unterbleiben voraussetzt, steht nicht in Abs 2. Gestützt ist es auf die ErläutRV 688 zu § 798 ABGB, die von der Ermächtigung ‚im Rahmen des Verfahrens bei Unterbleiben der Abhandlung‘ sprechen.
 * 2 Ob 83/19y sieht in der Ermächtigung einen Erwerbstitel; ob sie einem Einantwortungsbeschluss gleichsteht, sagt weder das Gesetz noch eine der durchsuchten Entscheidungen.
 
 ## Annahmen
 
 * Ob jemand nach der Aktenlage bescheinigt ist, ist eine Wertung.
-* „Von Gesetzes wegen“ und „Eintragungen erforderlich“ sind Eingaben.
+* „Von Gesetzes wegen“ (fremdes Recht, nach dem der Rechtsübergang ex lege eintritt) und „Eintragungen erforderlich“ sind Eingaben.
+* „Todestag vor 2005: keine Antwort“; ob § 205 AußStrG sonst erfüllt ist (`AussStrG.Geltung.anwendbar205`), prüft das Modul nicht.
 
 ## Nicht modelliert
 
@@ -54,7 +59,7 @@ Nicht übernommen: RS0000260 (Vergleiche vor dem Notar), RS0135437 (in `Zahlungs
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 153 AußStrG, OGH RS0133187 (Unterbleiben der Abhandlung) | `ausstr_unterbleiben_wertgrenze`, `ausstr_klammerung_offen`
+-- Modultabelle: § 153 AußStrG, OGH RS0133187 (Unterbleiben der Abhandlung) | `ausstr_unterbleiben_wertgrenze`, `ausstr_eintragung_schliesst_aus`
 
 namespace AustrianLawLean.AussStrG.AbhandlungUnterbleiben
 
@@ -69,52 +74,49 @@ def wertgrenze : Nat := 500000
 def wertgrenzeBis2015 : Nat := 400000
 
 /-- **§ 153 Abs 1:** Unterbleibt die Abhandlung? `todestag` bestimmt die Fassung (§ 207k Abs 3: die neue gilt, wenn der Verstorbene am 17. August 2015 oder danach gestorben ist; davor 4 000 €).
-    `aktivenCent`: Wert der Aktiven ohne Abzug der Schulden (nicht über der Grenze heißt: höchstens die Grenze). `vonGesetzesWegen`: Liegt das Vermögen ohne Abhandlung von Gesetzes wegen
-    (etwa Eintritt nach § 14 WEG)? `eintragungNoetig`: Sind Eintragungen in öffentliche Bücher erforderlich? `fortsetzungsantrag`: Liegt ein Antrag auf Fortsetzung vor?
+    `aktivenCent`: Wert der Aktiven ohne Abzug der Schulden (nicht über der Grenze heißt: höchstens die Grenze; nicht vorhandene Aktiven sind 0). `vonGesetzesWegen`: Tritt die Rechtsnachfolge nach dem maßgebenden Recht
+    von Gesetzes wegen ein (ErläutRV 688: fremdes Recht mit Rechtsübergang ex lege)? `eintragungNoetig`: Sind Eintragungen in öffentliche Bücher erforderlich? `berechtigterFortsetzungsantrag`: Liegt ein Antrag auf Fortsetzung von jemandem vor, der dazu berechtigt ist (OGH 2 Ob 21/26s; wer das ist, prüft das Modul nicht)?
+    Der Antrag eines nicht Berechtigten ist `false`.
 
-    Die Klammerung des ersten Satzes ist offen: Nach dem Wortlaut kann die Bedingung „und … nicht erforderlich“ nur zum Wert-Glied gehören oder alle Glieder erfassen. Unterschieden
-    wird das nur bei den Gliedern unter beiden Bedingungen. Sind Eintragungen erforderlich und der Wert unter der Grenze, ist die Antwort daher offen; ebenso, wenn das Vermögen von Gesetzes
-    wegen zukommt und Eintragungen erforderlich sind. Ohne Ergebnis vor 2005 (§ 205).
+    **Lesart** (siehe Kopf): Sind Eintragungen erforderlich, unterbleibt die Abhandlung in keinem der drei Fälle. Ohne Ergebnis für Todesfälle vor 2005.
     * @key 20003047/p153/abs1/satz1
-    * @key 20003047/p153/abs1/satz2
     * @key 20003047/p207k/abs3 -/
-def unterbleiben153 (todestag : Datum) (aktivenCent : Nat) (vonGesetzesWegen eintragungNoetig fortsetzungsantrag : Bool) : Option Wertung :=
+def unterbleiben153 (todestag : Datum) (aktivenCent : Nat) (vonGesetzesWegen eintragungNoetig berechtigterFortsetzungsantrag : Bool) : Option Wertung :=
   if todestag.lt Geltung.inkrafttreten then none
   else if Geltung.stand 153 1 todestag = .geltendeFassung then
-    some (if fortsetzungsantrag then .nein
-      else if vonGesetzesWegen then (if eintragungNoetig then .offen else .ja)
-      else if aktivenCent ≤ wertgrenze then (if eintragungNoetig then .offen else .ja)
+    some (if berechtigterFortsetzungsantrag || eintragungNoetig then .nein
+      else if vonGesetzesWegen || decide (aktivenCent ≤ wertgrenze) then .ja
       else .nein)
   else
-    some (if fortsetzungsantrag then .nein
+    some (if berechtigterFortsetzungsantrag then .nein
       else if aktivenCent ≤ wertgrenzeBis2015 && !eintragungNoetig then .ja else .nein)
 
-/-- **§ 153 Abs 2:** Hat der Gerichtskommissär mit Bestätigung zu ermächtigen? Nur auf Antrag, wenn österreichisches Erbrecht anzuwenden ist (seit dem 17. August 2015) und der
-    Antragsteller zur Übernahme nach der Aktenlage offenkundig berufen ist (`berufen`: Wertung). Die Ermächtigung ist davon abhängig, dass die Abhandlung nach Abs 1 unterbleibt.
+/-- **§ 153 Abs 2:** „so hat das Gericht“ die Ermächtigung zu erteilen, auf Antrag, wenn österreichisches Erbrecht anzuwenden ist (seit dem 17. August 2015) und der Anspruch des Antragstellers
+    „nach der Aktenlage bescheinigt ist“ (`bescheinigt`: Wertung). Die Ermächtigung setzt voraus, dass die Abhandlung nach Abs 1 unterbleibt (**Lesart**, gestützt auf die ErläutRV 688 zu § 798 ABGB).
     Ob sie einem Einantwortungsbeschluss gleichsteht, sagt das Gesetz nicht.
     * @key 20003047/p153/abs2 -/
-def ermaechtigung153 (todestag : Datum) (unterbleibt : Wertung) (oesterreichischesRecht antrag : Bool) (berufen : Wertung) : Option Ausgang :=
+def ermaechtigung153 (todestag : Datum) (unterbleibt : Wertung) (oesterreichischesRecht antrag : Bool) (bescheinigt : Wertung) : Option Ausgang :=
   if todestag.lt Geltung.inkrafttreten then none
   else
     let rechtOk := if Geltung.stand 153 2 todestag = .geltendeFassung then oesterreichischesRecht else true
     some (if !rechtOk || !antrag then .ausgeschlossen
-      else match Wertung.und unterbleibt berufen with
+      else match Wertung.und unterbleibt bescheinigt with
         | .ja => .besteht
         | .nein => .ausgeschlossen
         | .offen => .offen)
 
 /-! ## Sätze -/
 
-/-- **§ 153 Abs 1:** 5 000 Euro genügen noch (nicht „übersteigt“), ein Cent mehr nicht. Ein Fortsetzungsantrag beendet das Unterbleiben. -/
+/-- **§ 153 Abs 1:** 5 000 Euro genügen noch (nicht „übersteigt“), ein Cent mehr nicht. Der Fortsetzungsantrag eines Berechtigten beendet das Unterbleiben. -/
 theorem ausstr_unterbleiben_wertgrenze :
     unterbleiben153 ⟨2026, 1, 1⟩ 500000 false false false = some .ja ∧ unterbleiben153 ⟨2026, 1, 1⟩ 500001 false false false = some .nein ∧
     unterbleiben153 ⟨2026, 1, 1⟩ 500000 false false true = some .nein ∧ unterbleiben153 ⟨2026, 1, 1⟩ 900000 true false false = some .ja ∧
     unterbleiben153 ⟨2026, 1, 1⟩ 900000 true false true = some .nein := by decide
 
-/-- **§ 153 Abs 1 Satz 1:** Die Klammerung bleibt offen, sobald Eintragungen erforderlich sind und eines der beiden Glieder erfüllt ist. -/
-theorem ausstr_klammerung_offen :
-    unterbleiben153 ⟨2026, 1, 1⟩ 500000 false true false = some .offen ∧ unterbleiben153 ⟨2026, 1, 1⟩ 900000 true true false = some .offen ∧
-    unterbleiben153 ⟨2026, 1, 1⟩ 900000 false true false = some .nein := by decide
+/-- **§ 153 Abs 1 Satz 1 (Lesart):** Sind Eintragungen erforderlich, unterbleibt die Abhandlung nicht, auch nicht unter der Wertgrenze oder beim Übergang von Gesetzes wegen. -/
+theorem ausstr_eintragung_schliesst_aus :
+    unterbleiben153 ⟨2026, 1, 1⟩ 500000 false true false = some .nein ∧ unterbleiben153 ⟨2026, 1, 1⟩ 0 false true false = some .nein ∧
+    unterbleiben153 ⟨2026, 1, 1⟩ 900000 true true false = some .nein ∧ unterbleiben153 ⟨2026, 1, 1⟩ 900000 false true false = some .nein := by decide
 
 /-- **§ 207k Abs 3:** Die neue Grenze gilt für Todesfälle ab dem 17. August 2015; davor 4 000 Euro und Eintragungen schließen immer aus. -/
 theorem ausstr_unterbleiben_altrecht :

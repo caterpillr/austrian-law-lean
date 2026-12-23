@@ -414,7 +414,7 @@ Der Anknüpfungstag von `stand` ist hier je Bestimmung verschieden: Für §§ 14
 /-- Ab wann § 145a in der Fassung des ErbRÄG 2015 gilt (§ 207k Abs 1 und 2); seine Abs 1 und 2 sind seither unverändert. -/
 def fassungAb145a : Datum := ⟨2017, 1, 1⟩
 
-/-- Ab wann § 145a Abs 3 gilt (2. ErwSchG, § 207m Abs 1: Verfahren, die nach dem 30. Juni 2018 anhängig sind oder werden). -/
+/-- Ab wann § 145a Abs 3 gilt (2. ErwSchG, § 207m Abs 1: Verfahren, die nach dem 30. Juni 2018 anhängig sind oder werden). Verglichen wird mit dem Tag der Handlung im anhängigen Verfahren, nicht mit seinem Beginn. -/
 def fassungAb145a3 : Datum := ⟨2018, 7, 1⟩
 
 /-- Ab wann § 160a gilt (§ 207k Abs 3: Todesfälle ab diesem Tag). -/

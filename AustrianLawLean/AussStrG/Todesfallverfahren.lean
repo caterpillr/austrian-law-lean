@@ -9,7 +9,7 @@ import AustrianLawLean.AussStrG.Geltung
 
 Einleitung von Amts wegen und auf Antrag, die richtige Stelle für Eingaben, die Todesfallaufnahme, die Erhebungen und die Sicherheit dabei.
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 143 (`NOR40173146`), § 144 (`NOR40046772`), § 145 (`NOR40173147`), § 145a (`NOR40192642`), § 146 (`NOR40271290`). Gilt ab: § 143 Abs 2, § 145, § 145a, § 146 Abs 4 je nach Übergangsregel (`AussStrG.Geltung`): § 143 Abs 2 Todesfälle ab 17. August 2015; § 145a Abs 1 und 2 für Verfahren, die nach dem 31. Dezember 2016 anhängig wurden, Abs 3 seit 1. Juli 2018; § 146 Abs 4 seit 1. September 2025 (davor die frühere Fassung).
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 143 (`NOR40173146`), § 144 (`NOR40046772`), § 145 (`NOR40173147`), § 145a (`NOR40192642`), § 146 (`NOR40271290`). Gilt ab: § 143 Abs 2, § 145, § 145a, § 146 Abs 4 je nach Übergangsregel (`AussStrG.Geltung`): § 143 Abs 2 Todesfälle ab 17. August 2015; § 145a Abs 1 und 2 für Verfahren, die nach dem 31. Dezember 2016 anhängig wurden, Abs 3 für Handlungen ab dem 1. Juli 2018 in einem dann anhängigen Verfahren, auch einem früher begonnenen (§ 207m Abs 1); § 146 Abs 4 seit 1. September 2025 (davor die frühere Fassung).
 
 Vorfassungen, mit denen verglichen wurde: § 143 (`NOR40046771`), § 145 (`NOR40046773`), § 145a (`NOR40173166`), § 146 (`NOR40046774`), § 146 (`NOR40173148`).
 
@@ -54,6 +54,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 23. Dezember 2026, Justiz (Rechtssätze, alle Treffer): § 143 (2), § 144 (2), § 145 (142), § 145a (0), § 146 (1). VfGH zu § 143 und § 145: keine Treffer. VwGH nicht abgefragt.
 
 * § 143, OGH **RS0121471** (`ECLI:AT:OGH0002:2006:RS0121471`, 1Ob202/06x; 2018-03-22): »Die Übergangsbestimmung des § 205 AußStrG betrifft trotz ihrer uneingeschränkten Formulierung nur die besonderen Regeln der §§ 143 bis 185 AußStrG zum Verlassenschaftsverfahren im III. Hauptstück des Gesetzes; demnach bleiben die Übergangsbestimmungen zum I. Hauptstück des Gesetzes unberührt und sind gemäß § 203 Abs 7 AußStrG die neuen Regeln über den Rekurs und den Revisionsrekurs anzuwenden, wenn das Datum der Entscheidung erster Instanz nach dem 31. 12. 2004 liegt; dies bezieht sich auch auf die Anfechtbarkeitsregeln (so schon: 6 Ob 76/06d, 6 Ob 55/06s und 8 Ob 6/06z).« Einordnung: Übergangsrecht, in `AussStrG.Geltung` (§ 205).
+* § 143, OGH **RS0130664** (`ECLI:AT:OGH0002:2016:RS0130664`, 2Nc27/15s; 2016-03-17): Eine Todesfallmitteilung mit Wohnort in einem anderen Mitgliedstaat »kein Anlass für ein Tätigwerden der österreichischen Gerichte«; nach der Entscheidung setzt die amtswegige Einleitung (dort als § 142 Abs 1 bezeichnet) inländische Gerichtsbarkeit voraus. Einordnung: die Gerichtsbarkeit ist Eingabe von `einleitung`.
 * § 144, OGH **RS0126973** (`ECLI:AT:OGH0002:2011:RS0126973`, 10Ob28/11g; 2011-05-31): »Wird ein Schriftsatz im Original mit der Unterschrift des den Einschreiter vertretenden Rechtsanwalts an das Verlassenschaftsgericht nachgereicht, erfolgt die notwendige Verbesserung, des zunächst nur an den Gerichtskommissär gerichteten, nicht unterfertigten Schriftsatzes. Somit gilt der Separationsantrag iSd § 144 Abs 2 AußStrG als rechtzeitig „vor der Einantwortung“ gestellt.« Einordnung: Verbesserung eines nur an den Gerichtskommissär gerichteten Schriftsatzes; die Wahrung der Frist durch beide Stellen ist modelliert, die Verbesserung nicht.
 * § 146, OGH **RS0124148** (`ECLI:AT:OGH0002:2008:RS0124148`, 5Nc22/08t; 2008-11-04): »Zur Errichtung der Todfallsaufnahme ist das persönliche Erscheinen möglicher Erben oder naher Verwandter nicht notwendig. Auch andere Personen sind als Auskunftspersonen geeignet, wenn sie die Verhältnisse des Verstorbenen gut gekannt haben. Will also die Errichtung einer Todfallsaufnahme geladene Person den Weg zu dem nach § 105 JN zuständigen Bezirksgericht nicht zurücklegen, kann sie dem Gerichtskommissär auch andere geeignete Auskunftspersonen zur Errichtung der Todfallsaufnahme bekannt geben.« Einordnung: Ablauf der Aufnahme, nicht modelliert.
 
@@ -61,18 +62,23 @@ RS0107896 (Trefferliste zu § 144) betrifft den Unterhaltsvorschuss und ist nich
 
 ## Befunde
 
-* § 146 Abs 2: Der Relativsatz „die sich auf seine Tätigkeit im öffentlichen Dienst beziehen“ kann alle vier Gegenstände oder nur Schriftstücke und Akten erfassen; für Fremdgelder und Kassenschlüssel ohne diesen Bezug bleibt die Antwort offen.
+* § 146 Abs 2: Der Relativsatz ‚die sich auf die Tätigkeit des Verstorbenen im öffentlichen Dienst beziehen‘ wird auf alle vier Gegenstände bezogen (Lesart). Gegenlesart: nur auf Schriftstücke und Akten. Gegen sie spricht, dass ohne diesen Bezug keine Dienstbehörde bestimmt ist, der zu übergeben wäre.
 * § 144 Abs 1 und Abs 2 Satz 2: Beide Sätze machen beide Stellen fristwahrend. Die richtige Stelle ändert daher nur, an wen man sich wenden soll, nicht die Rechtzeitigkeit.
+* Bei schriftlicher Abhandlungspflege können die Parteien nach § 3 Abs 1 GKoärG unmittelbar dem Gericht vorlegen; dorthin eingebracht ist die Eingabe rechtzeitig, beim Gerichtskommissär sagt § 144 nichts.
 
 ## Annahmen
 
+* Die inländische (internationale) Gerichtsbarkeit ist Eingabe; sie wird nicht geprüft.
+* § 205 AußStrG (Anwendung auf Verfahren, die nach dem 31. Dezember 2004 anhängig wurden und nicht früher einleitbar waren, `AussStrG.Geltung.anwendbar205`) prüfen die Funktionen dieses Moduls nicht; die Datumsgrenzen setzen voraus, dass er erfüllt ist.
 * Die Zuständigkeit nach der EuErbVO (Art 10 Abs 2, Art 11) ist Eingabe; sie wird nicht geprüft.
 * Ob eine Erbenstellung bescheinigt ist, ist Eingabe.
 
 ## Nicht modelliert
 
+* @nicht-modelliert 20003047/p145/abs1/satz1: Zuweisung an den Gerichtskommissär ohne Fallunterscheidung.
 * Die Todesfallmitteilung des Standesamts und der Ablauf der Aufnahme (§ 145 im Übrigen).
 * Die Prüfung der Zuständigkeit nach der EuErbVO.
+* Todesfälle vor 2005: `einleitung` ohne Ergebnis (§ 205 Verfahren, die schon vorher anhängig waren oder hätten eingeleitet werden können, sind nicht modelliert).
 * Todesfälle vor dem 17. August 2015 im Fall des § 143 Abs 2 (alte Regel zu § 106 JN): ohne Ergebnis.
 
 Keine Rechtsauskunft. Siehe README.
@@ -97,6 +103,10 @@ inductive Einleitung where
   | aufAntrag
   /-- (Noch) nicht: Todesfall nicht bekannt oder im Fall des Abs 2 kein solcher Antrag. -/
   | nochNicht
+  /-- Ohne inländische Gerichtsbarkeit ist kein Verfahren einzuleiten (§ 143 Abs 1, OGH RS0130664). -/
+  | keineGerichtsbarkeit
+  /-- Die inländische Gerichtsbarkeit ist offen. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Woraus sich die Ausnahme des § 143 Abs 2 ergeben kann. Die Zuständigkeit nach der EuErbVO ist eine Rechtsfrage mit eigener Fundstelle und hier Eingabe. -/
@@ -116,14 +126,19 @@ def ausnahmeLage : Auslandslage → Bool
   | .sonst => false
   | _ => true
 
-/-- **§ 143:** Einleitung am Todesfall `todestag`. `bekannt`: durch öffentliche Urkunde oder sonst auf unzweifelhafte Weise. Ohne Ergebnis für Todesfälle vor dem
-    17. August 2015 im Fall des Abs 2 (§ 207k Abs 3: der alte Abs 2 betraf im Ausland gelegenes bewegliches Vermögen, § 106 JN).
+/-- **§ 143:** Einleitung am Todesfall `todestag`. `bekannt`: durch öffentliche Urkunde oder sonst auf unzweifelhafte Weise. `gerichtsbarkeit`: besteht inländische Gerichtsbarkeit? Ohne Ergebnis für Todesfälle vor 2005 und, im Fall des Abs 2, vor dem
+    17. August 2015 (§ 207k Abs 3: der alte Abs 2 betraf im Ausland gelegenes bewegliches Vermögen, § 106 JN).
     * @key 20003047/p143/abs1
     * @key 20003047/p143/abs2/satz1 -/
-def einleitung (todestag : Datum) (bekannt : Bool) (lage : Auslandslage) (antragMitBescheinigterErbenstellung : Bool) : Option Einleitung :=
-  if !bekannt then some .nochNicht
-  else if !ausnahmeLage lage then some .vonAmtsWegen
-  else Geltung.nurGeltend 143 2 todestag (if antragMitBescheinigterErbenstellung then .aufAntrag else .nochNicht)
+def einleitung (todestag : Datum) (bekannt : Bool) (gerichtsbarkeit : Wertung) (lage : Auslandslage) (antragMitBescheinigterErbenstellung : Bool) : Option Einleitung :=
+  if todestag.lt Geltung.inkrafttreten then none
+  else if !bekannt then some .nochNicht
+  else match gerichtsbarkeit with
+    | .nein => some .keineGerichtsbarkeit
+    | .offen => some .offen
+    | .ja =>
+      if !ausnahmeLage lage then some .vonAmtsWegen
+      else Geltung.nurGeltend 143 2 todestag (if antragMitBescheinigterErbenstellung then .aufAntrag else .nochNicht)
 
 /-- **§ 143 Abs 2 Satz 2:** Ist die auf Antrag eingeleitete Abhandlung mit Beschluss einzustellen? Nur wenn sich ergibt, dass dem Antragsteller keine Erbberechtigung
     zukommt, **und** das Verfahren nicht auf Grund anderer Anträge fortzusetzen ist. Fehlt eine Voraussetzung, ordnet der Satz nichts an.
@@ -149,23 +164,23 @@ inductive Stelle where
   | andere
   deriving DecidableEq, Repr
 
-/-- **§ 144 Abs 1 und Abs 2 Satz 1:** An welche Stelle ist das Anbringen zu richten? Bei schriftlicher Abhandlungspflege (§ 3 GKoärG) trifft Abs 1 keine Anordnung (`none`).
+/-- **§ 144 Abs 1 und Abs 2 Satz 1:** An welche Stelle ist das Anbringen zu richten? Bei schriftlicher Abhandlungspflege nimmt Abs 1 die Eingabe aus; nach § 3 Abs 1 GKoärG können die Parteien sie dann unmittelbar dem Gericht vorlegen; `.gericht` ist die Antwort für diesen gewählten schriftlichen Weg.
     * @key 20003047/p144/abs1
     * @key 20003047/p144/abs2/satz1 -/
-def richtigeStelle (schriftlicheAbhandlungspflege : Bool) : Anbringen → Option Stelle
-  | .eingabe => if schriftlicheAbhandlungspflege then none else some .gerichtskommissaer
-  | .aufGerichtsentscheidung => some .gericht
+def richtigeStelle (schriftlicheAbhandlungspflege : Bool) : Anbringen → Stelle
+  | .eingabe => if schriftlicheAbhandlungspflege then .gericht else .gerichtskommissaer
+  | .aufGerichtsentscheidung => .gericht
 
 /-- **§ 144 Abs 1 Halbsatz 2 und Abs 2 Satz 2:** Ist das Anbringen rechtzeitig, das am Tag `eingebracht` an `an` gerichtet wurde? Gerichtskommissär und Gericht wahren die Frist, auch wenn die jeweils
     andere Stelle richtig gewesen wäre; nach dem Fristende (`fristEnde`, § 23 AußStrG mit §§ 125, 126 ZPO) ist es an keiner Stelle rechtzeitig. Für eine dritte Stelle und, bei schriftlicher
-    Abhandlungspflege, für die gewöhnliche Eingabe sagt § 144 nichts (`offen`).
+    Abhandlungspflege, für eine an den Gerichtskommissär gerichtete Eingabe sagt § 144 innerhalb der Frist nichts (`offen`).
     * @key 20003047/p144/abs1
     * @key 20003047/p144/abs2/satz2 -/
 def rechtzeitig144 (schriftlicheAbhandlungspflege : Bool) (a : Anbringen) (an : Stelle) (fristEnde : Ende) (eingebracht : Nat) : Wertung :=
-  match richtigeStelle schriftlicheAbhandlungspflege a, an with
-  | none, _ => .offen
-  | some _, .andere => .offen
-  | some _, _ => fristEnde.rechtzeitig eingebracht
+  match fristEnde.rechtzeitig eingebracht with
+  | .nein => .nein
+  | r =>
+    if an = .andere || (schriftlicheAbhandlungspflege && a = .eingabe && an = .gerichtskommissaer) then .offen else r
 
 /-- **§ 144 Abs 3:** Muss der Gerichtskommissär den Akt unverzüglich vorlegen? Wenn das Gericht es verlangt oder eine Entscheidung des Gerichtes erforderlich ist (Wertung).
     Sonst sagt Abs 3 nichts.
@@ -209,9 +224,7 @@ def alleAngaben : List Angabe :=
     * @key 20003047/p145/abs2/z6 -/
 def fehlendeAngaben (angaben : List Angabe) : List Angabe := alleAngaben.filter fun a => !angaben.contains a
 
-/-- **§ 145 Abs 1:** Wer errichtet die Todesfallaufnahme, und welche Umstände sind zu erheben? Der Gerichtskommissär (§ 2 GKoärG); zu erheben ist, was für die
-    Abhandlung oder für pflegschaftsgerichtliche Maßnahmen erforderlich ist (Wertungen je Zweck).
-    * @key 20003047/p145/abs1/satz1
+/-- **§ 145 Abs 1 Satz 2:** Ist ein Umstand zu erheben? Zu erheben hat der Gerichtskommissär (§ 2 GKoärG, Satz 1) alles, was für die Abhandlung oder für pflegschaftsgerichtliche Maßnahmen erforderlich ist (Wertungen je Zweck).
     * @key 20003047/p145/abs1/satz2 -/
 def zuErheben (fuerAbhandlung fuerPflegschaft : Wertung) : Ausgang := Ausgang.ausWertung (Wertung.oder fuerAbhandlung fuerPflegschaft)
 
@@ -246,10 +259,11 @@ def registerabfrageErledigt (anhaengig : Datum) (zentralesTestamentsregister rec
   Geltung.nurAb Geltung.fassungAb145a anhaengig (zentralesTestamentsregister && rechtsanwaltsregister && dokumentiert)
 
 /-- **§ 145a Abs 3:** Ist die Beendigung zu registrieren? Wenn im Zentralen Vertretungsverzeichnis für den Verstorbenen eine Vorsorgevollmacht oder
-    Erwachsenenvertretung eingetragen ist, ob als vertretene Person oder als Vertreter. Seit dem 1. Juli 2018 (§ 207m Abs 1).
+    Erwachsenenvertretung eingetragen ist, ob als vertretene Person oder als Vertreter. `tag`: Tag der Handlung des Gerichtskommissärs im anhängigen Verfahren, nicht der Tag, an dem das Verfahren begann.
+    Nach § 207m Abs 1 gilt die Bestimmung „auf Verfahren anzuwenden, die nach dem 30. Juni 2018 anhängig sind oder anhängig werden“; ohne Ergebnis für Handlungen vor dem 1. Juli 2018.
     * @key 20003047/p145a/abs3 -/
-def beendigungRegistrieren (anhaengig : Datum) (eingetragenAlsVertretener eingetragenAlsVertreter : Bool) : Option Ausgang :=
-  Geltung.nurAb Geltung.fassungAb145a3 anhaengig (if eingetragenAlsVertretener || eingetragenAlsVertreter then .besteht else .nichtGeregelt)
+def beendigungRegistrieren (tag : Datum) (eingetragenAlsVertretener eingetragenAlsVertreter : Bool) : Option Ausgang :=
+  Geltung.nurAb Geltung.fassungAb145a3 tag (if eingetragenAlsVertretener || eingetragenAlsVertreter then .besteht else .nichtGeregelt)
 
 /-- Eine Vertrauensperson beim Öffnen. -/
 structure Vertrauensperson where
@@ -259,30 +273,25 @@ structure Vertrauensperson where
   angehoerigeMitbewohnerNachbar : Bool
   deriving DecidableEq, Repr
 
-/-- **§ 146 Abs 1:** Darf der Gerichtskommissär Wohnung, Geschäftslokal, Schrankfächer oder Behältnisse öffnen? „Kann zum Zweck der Erhebungen“, und nur unter Beiziehung von
-    mindestens zwei volljährigen Vertrauenspersonen. Ohne den Zweck oder die Personen ist er nach dem Wortlaut nicht befugt.
+/-- **§ 146 Abs 1:** Darf der Gerichtskommissär Wohnung, Geschäftslokal, Schrankfächer oder Behältnisse öffnen? „kann zum Zweck der Erhebungen“, und unter Beiziehung von mindestens zwei volljährigen Vertrauenspersonen.
+    Ohne den Zweck gibt Abs 1 keine Befugnis, schließt andere Grundlagen (etwa die Sicherung nach § 147) aber nicht aus (`nichtGeregelt`). Ohne die beiden Personen ist die Öffnung ausgeschlossen (**Lesart**: „Dazu sind … beizuziehen“ ist
+    Voraussetzung; Gegenlesart: bloße Ordnungsvorschrift).
     * @key 20003047/p146/abs1/satz1
     * @key 20003047/p146/abs1/satz2 -/
 def oeffnenBefugt (zurErhebung : Bool) (beigezogen : List Vertrauensperson) : Ausgang :=
-  if zurErhebung && decide (2 ≤ (beigezogen.filter (·.volljaehrig)).length) then .besteht else .ausgeschlossen
+  if !zurErhebung then .nichtGeregelt
+  else if decide (2 ≤ (beigezogen.filter (·.volljaehrig)).length) then .besteht else .ausgeschlossen
 
-/-- Ein Fund beim Erheben. -/
-inductive Fund where
-  /-- Fremdgelder oder Kassenschlüssel. -/
-  | geldOderSchluessel
-  /-- Schriftstücke oder Akten. -/
-  | schriftstueckOderAkt
-  deriving DecidableEq, Repr
+/-- **§ 146 Abs 1 Satz 2 Halbsatz 2:** Ist eine beigezogene Person zur Hilfeleistung verpflichtet? „diese sind zur Hilfeleistung verpflichtet“: die als Vertrauenspersonen beigezogenen volljährigen Personen.
+    * @key 20003047/p146/abs1/satz2 -/
+def hilfeleistungPflicht (alsVertrauenspersonBeigezogen : Bool) (p : Vertrauensperson) : Ausgang :=
+  if alsVertrauenspersonBeigezogen && p.volljaehrig then .besteht else .nichtGeregelt
 
-/-- **§ 146 Abs 2:** Ist der Fund ohne nähere Einsicht sicherzustellen und der Dienstbehörde zu übergeben? Für Schriftstücke und Akten, die sich auf die Tätigkeit im
-    öffentlichen Dienst beziehen, ja. Für Fremdgelder und Kassenschlüssel ist offen, ob sie auch ohne diesen Bezug darunter fallen (der Relativsatz kann sich auf alle vier
-    Glieder beziehen oder nur auf Schriftstücke und Akten).
+/-- **§ 146 Abs 2:** Sind Fremdgelder, Kassenschlüssel, Schriftstücke oder Akten ohne nähere Einsicht sicherzustellen und der Dienstbehörde zu übergeben? Wenn sie sich auf die Tätigkeit im öffentlichen Dienst beziehen.
+    **Lesart:** Der Relativsatz erfasst alle vier Gegenstände (Gegenlesart: nur Schriftstücke und Akten); ohne Bezug ordnet Abs 2 nichts an.
     * @key 20003047/p146/abs2 -/
-def sicherzustellen (f : Fund) (bezugOeffentlicherDienst : Bool) : Ausgang :=
-  if bezugOeffentlicherDienst then .besteht
-  else match f with
-    | .geldOderSchluessel => .offen
-    | .schriftstueckOderAkt => .nichtGeregelt
+def sicherzustellen (bezugOeffentlicherDienst : Bool) : Ausgang :=
+  if bezugOeffentlicherDienst then .besteht else .nichtGeregelt
 
 /-- **§ 146 Abs 3:** Ist der Tod der auszahlenden Stelle zu melden? Bei fortlaufenden Zahlungen aus öffentlichen Kassen, wenn die Stelle nicht schon offenkundig Kenntnis hat.
     * @key 20003047/p146/abs3 -/
@@ -291,46 +300,55 @@ def todMelden (fortlaufendeZahlungenOeffentlich offenkundigBekannt : Bool) : Aus
 
 /-- **§ 146 Abs 4:** Trifft den Gerichtskommissär die Pflicht, alles zu unterlassen, was Geheimhaltungsinteressen beeinträchtigen könnte? Seit dem 1. September 2025
     (§ 207s, BGBl. I Nr. 50/2025) bei jeder gesetzlichen Geheimhaltungspflicht des Verstorbenen; davor bei „Amts- oder Berufsgeheimnis“. Das Fassungsdatum
-    ist der Tag der Handlung.
+    ist der Tag der Handlung. Ohne Ergebnis vor 2005.
     * @key 20003047/p146/abs4 -/
-def geheimnisWahren (tag : Datum) (gesetzlicheGeheimhaltungspflicht amtsOderBerufsgeheimnis : Bool) : Ausgang :=
+def geheimnisWahren (tag : Datum) (gesetzlicheGeheimhaltungspflicht amtsOderBerufsgeheimnis : Bool) : Option Ausgang :=
   if Geltung.stand 146 4 tag = .geltendeFassung then
-    (if gesetzlicheGeheimhaltungspflicht then .besteht else .nichtGeregelt)
+    some (if gesetzlicheGeheimhaltungspflicht then .besteht else .nichtGeregelt)
   else if Geltung.stand 146 4 tag = .fruehereFassung then
-    (if amtsOderBerufsgeheimnis then .besteht else .nichtGeregelt)
-  else .nichtGeregelt
+    some (if amtsOderBerufsgeheimnis then .besteht else .nichtGeregelt)
+  else none
 
 /-! ## Sätze -/
 
-/-- **§ 143:** alle Ausgänge; die Ausnahme braucht Antrag und bescheinigte Erbenstellung, für Todesfälle vor dem 17. August 2015 gibt es dazu keine Antwort. -/
+/-- **§ 143:** alle Ausgänge; ohne inländische Gerichtsbarkeit wird nicht eingeleitet, die Ausnahme braucht Antrag und bescheinigte Erbenstellung, für Todesfälle vor dem 17. August 2015 gibt es dazu und für Todesfälle vor 2005 überhaupt keine Antwort. -/
 theorem ausstr_einleitung_ausgaenge :
-    einleitung ⟨2026, 1, 1⟩ true .sonst false = some .vonAmtsWegen ∧
-    einleitung ⟨2026, 1, 1⟩ false .sonst true = some .nochNicht ∧
-    einleitung ⟨2026, 1, 1⟩ true .ausschliesslichAusland false = some .nochNicht ∧
-    einleitung ⟨2026, 1, 1⟩ true .ausschliesslichAusland true = some .aufAntrag ∧
-    einleitung ⟨2026, 1, 1⟩ true .inlandBeweglichArt10Abs2 false = some .nochNicht ∧
-    einleitung ⟨2026, 1, 1⟩ true .inlandBeweglichArt11 true = some .aufAntrag ∧
-    einleitung ⟨2015, 8, 17⟩ true .ausschliesslichAusland true = some .aufAntrag ∧
-    einleitung ⟨2015, 8, 16⟩ true .ausschliesslichAusland true = none ∧
-    einleitung ⟨2015, 8, 16⟩ true .sonst false = some .vonAmtsWegen := by decide
+    einleitung ⟨2026, 1, 1⟩ true .ja .sonst false = some .vonAmtsWegen ∧
+    einleitung ⟨2026, 1, 1⟩ false .ja .sonst true = some .nochNicht ∧
+    einleitung ⟨2026, 1, 1⟩ false .nein .sonst true = some .nochNicht ∧
+    einleitung ⟨2026, 1, 1⟩ true .nein .sonst true = some .keineGerichtsbarkeit ∧
+    einleitung ⟨2026, 1, 1⟩ true .offen .sonst true = some .offen ∧
+    einleitung ⟨2026, 1, 1⟩ true .ja .ausschliesslichAusland false = some .nochNicht ∧
+    einleitung ⟨2026, 1, 1⟩ true .ja .ausschliesslichAusland true = some .aufAntrag ∧
+    einleitung ⟨2026, 1, 1⟩ true .ja .inlandBeweglichArt10Abs2 false = some .nochNicht ∧
+    einleitung ⟨2026, 1, 1⟩ true .ja .inlandBeweglichArt11 true = some .aufAntrag ∧
+    einleitung ⟨2015, 8, 17⟩ true .ja .ausschliesslichAusland true = some .aufAntrag ∧
+    einleitung ⟨2015, 8, 16⟩ true .ja .ausschliesslichAusland true = none ∧
+    einleitung ⟨2015, 8, 16⟩ true .ja .sonst false = some .vonAmtsWegen ∧
+    einleitung ⟨2005, 1, 1⟩ true .ja .sonst false = some .vonAmtsWegen ∧
+    einleitung ⟨2004, 12, 31⟩ true .ja .sonst false = none ∧
+    einleitung ⟨2004, 12, 31⟩ false .ja .sonst false = none := by decide
 
 /-- **§ 143 Abs 2 Satz 2:** eingestellt nur, wenn beide Voraussetzungen vorliegen. -/
 theorem ausstr_einstellung_beide :
     einstellung143 ⟨2026, 1, 1⟩ true false = some .besteht ∧ einstellung143 ⟨2026, 1, 1⟩ true true = some .nichtGeregelt ∧
     einstellung143 ⟨2026, 1, 1⟩ false false = some .nichtGeregelt ∧ einstellung143 ⟨2015, 8, 16⟩ true false = none := by decide
 
-/-- **§ 144:** richtige Stelle je Art; bei schriftlicher Abhandlungspflege sagt Abs 1 nichts. -/
+/-- **§ 144:** richtige Stelle je Art; bei schriftlicher Abhandlungspflege das Gericht (§ 3 Abs 1 GKoärG). -/
 theorem ausstr_richtige_stelle :
-    richtigeStelle false .eingabe = some .gerichtskommissaer ∧ richtigeStelle true .eingabe = none ∧
-    richtigeStelle false .aufGerichtsentscheidung = some .gericht ∧ richtigeStelle true .aufGerichtsentscheidung = some .gericht := by decide
+    richtigeStelle false .eingabe = .gerichtskommissaer ∧ richtigeStelle true .eingabe = .gericht ∧
+    richtigeStelle false .aufGerichtsentscheidung = .gericht ∧ richtigeStelle true .aufGerichtsentscheidung = .gericht := by decide
 
-/-- **§ 144 Abs 1 und 2:** Die jeweils andere Stelle wahrt die Frist, aber nur innerhalb der Frist; bei schriftlicher Abhandlungspflege bleibt die gewöhnliche Eingabe offen. -/
+/-- **§ 144 Abs 1 und 2:** Die jeweils andere Stelle wahrt die Frist, aber nur innerhalb der Frist; verspätet ist überall verspätet; bei schriftlicher Abhandlungspflege bleibt die Eingabe an den Gerichtskommissär offen. -/
 theorem ausstr_andere_stelle_wahrt_frist :
     rechtzeitig144 false .eingabe .gericht (.am 100) 100 = .ja ∧ rechtzeitig144 false .eingabe .gericht (.am 100) 101 = .nein ∧
     rechtzeitig144 false .aufGerichtsentscheidung .gerichtskommissaer (.am 100) 100 = .ja ∧
     rechtzeitig144 false .aufGerichtsentscheidung .gerichtskommissaer (.am 100) 101 = .nein ∧
-    rechtzeitig144 true .eingabe .gericht (.am 100) 99 = .offen ∧
-    rechtzeitig144 false .eingabe .gerichtskommissaer (.offen 99 101) 100 = .offen ∧ rechtzeitig144 false .eingabe .andere (.am 100) 99 = .offen := by decide
+    rechtzeitig144 true .eingabe .gericht (.am 100) 99 = .ja ∧ rechtzeitig144 true .eingabe .gericht (.am 100) 101 = .nein ∧
+    rechtzeitig144 true .eingabe .gerichtskommissaer (.am 100) 99 = .offen ∧ rechtzeitig144 true .eingabe .gerichtskommissaer (.am 100) 101 = .nein ∧
+    rechtzeitig144 true .aufGerichtsentscheidung .gerichtskommissaer (.am 100) 100 = .ja ∧
+    rechtzeitig144 false .eingabe .gerichtskommissaer (.offen 99 101) 100 = .offen ∧ rechtzeitig144 false .eingabe .andere (.am 100) 99 = .offen ∧
+    rechtzeitig144 false .eingabe .andere (.am 100) 101 = .nein := by decide
 
 /-- **§ 144 Abs 3:** Verlangen genügt; sonst zählt die Erforderlichkeit. -/
 theorem ausstr_akt_vorlegen :
@@ -355,10 +373,11 @@ theorem ausstr_register :
     beendigungRegistrieren ⟨2018, 7, 1⟩ true false = some .besteht ∧ beendigungRegistrieren ⟨2018, 7, 1⟩ false true = some .besteht ∧
     beendigungRegistrieren ⟨2018, 7, 1⟩ false false = some .nichtGeregelt ∧ beendigungRegistrieren ⟨2018, 6, 30⟩ true true = none := by decide
 
-/-- **§ 146 Abs 1:** Zwei volljährige Vertrauenspersonen; ein Minderjähriger zählt nicht. -/
+/-- **§ 146 Abs 1:** Zwei volljährige Vertrauenspersonen; ein Minderjähriger zählt nicht; die Beigezogenen müssen helfen. -/
 theorem ausstr_zwei_vertrauenspersonen :
     oeffnenBefugt true [⟨true, true⟩, ⟨true, false⟩] = .besteht ∧ oeffnenBefugt true [⟨true, true⟩] = .ausgeschlossen ∧
-    oeffnenBefugt true [⟨true, true⟩, ⟨false, true⟩] = .ausgeschlossen ∧ oeffnenBefugt false [⟨true, true⟩, ⟨true, true⟩] = .ausgeschlossen := by decide
+    oeffnenBefugt true [⟨true, true⟩, ⟨false, true⟩] = .ausgeschlossen ∧ oeffnenBefugt false [⟨true, true⟩, ⟨true, true⟩] = .nichtGeregelt ∧
+    hilfeleistungPflicht true ⟨true, false⟩ = .besteht ∧ hilfeleistungPflicht false ⟨true, false⟩ = .nichtGeregelt ∧ hilfeleistungPflicht true ⟨false, true⟩ = .nichtGeregelt := by decide
 
 /-- **§ 146 Abs 1 „vorzugsweise“:** Ob die Vertrauensperson angehörig, Mitbewohnerin oder Nachbarin ist, ändert die Befugnis nicht. -/
 theorem ausstr_vorzugsweise_unerheblich (z a b c d : Bool) :
@@ -367,12 +386,11 @@ theorem ausstr_vorzugsweise_unerheblich (z a b c d : Bool) :
 
 /-- **§ 146 Abs 2 bis 4:** Fund, Meldung, Geheimnis. -/
 theorem ausstr_fund_meldung_geheimnis :
-    sicherzustellen .schriftstueckOderAkt true = .besteht ∧ sicherzustellen .schriftstueckOderAkt false = .nichtGeregelt ∧
-    sicherzustellen .geldOderSchluessel false = .offen ∧ sicherzustellen .geldOderSchluessel true = .besteht ∧
+    sicherzustellen true = .besteht ∧ sicherzustellen false = .nichtGeregelt ∧
     todMelden true false = .besteht ∧ todMelden true true = .nichtGeregelt ∧ todMelden false false = .nichtGeregelt ∧
-    geheimnisWahren ⟨2025, 9, 1⟩ true false = .besteht ∧ geheimnisWahren ⟨2025, 9, 1⟩ false true = .nichtGeregelt ∧
-    geheimnisWahren ⟨2025, 8, 31⟩ true false = .nichtGeregelt ∧ geheimnisWahren ⟨2025, 8, 31⟩ false true = .besteht ∧
-    geheimnisWahren ⟨2004, 12, 31⟩ true true = .nichtGeregelt := by decide
+    geheimnisWahren ⟨2025, 9, 1⟩ true false = some .besteht ∧ geheimnisWahren ⟨2025, 9, 1⟩ false true = some .nichtGeregelt ∧
+    geheimnisWahren ⟨2025, 8, 31⟩ true false = some .nichtGeregelt ∧ geheimnisWahren ⟨2025, 8, 31⟩ false true = some .besteht ∧
+    geheimnisWahren ⟨2004, 12, 31⟩ true true = none := by decide
 
 /-- Jede Angabe steht einmal in der Liste. -/
 theorem ausstr_angaben_verschieden : alleAngaben.Nodup := by decide
