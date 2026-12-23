@@ -792,9 +792,21 @@ import AustrianLawLean.EFZG.Krankenstand
 import AustrianLawLean.EGovG.Identifikation
 import AustrianLawLean.EGovG.Stammzahl
 import AustrianLawLean.EGovG.Verkehr
+import AustrianLawLean.EheG.Aufhebung
 import AustrianLawLean.EheG.Aufteilung
 import AustrianLawLean.EheG.Ehefaehigkeit
+import AustrianLawLean.EheG.Eheschliessungsform
+import AustrianLawLean.EheG.Eheverbote
+import AustrianLawLean.EheG.Geltung
+import AustrianLawLean.EheG.Gesetzeskopf
+import AustrianLawLean.EheG.Klagevertretung
+import AustrianLawLean.EheG.Namensfolge
+import AustrianLawLean.EheG.Nichtigkeitsklage
 import AustrianLawLean.EheG.Scheidung
+import AustrianLawLean.EheG.ScheidungAndereGruende
+import AustrianLawLean.EheG.ScheidungsrechtAusschluss
+import AustrianLawLean.EheG.UnterhaltGrundsatz
+import AustrianLawLean.EheG.Verschuldensausspruch
 import AustrianLawLean.EheG.Wiederverheiratung
 import AustrianLawLean.Einfuhr.Befreiungen
 import AustrianLawLean.Einfuhr.Einfuhrabgaben
@@ -1420,6 +1432,7 @@ import AustrianLawLean.Fragen.Arzneimittel
 import AustrianLawLean.Fragen.AssoziierteAllaussagen
 import AustrianLawLean.Fragen.Asyl
 import AustrianLawLean.Fragen.Aufenthalt
+import AustrianLawLean.Fragen.Aufzuege
 import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung
 import AustrianLawLean.Fragen.Auslegungsquellen
@@ -1470,6 +1483,7 @@ import AustrianLawLean.Fragen.Dienstnehmerhaftung
 import AustrianLawLean.Fragen.Dienstrecht
 import AustrianLawLean.Fragen.Digitales
 import AustrianLawLean.Fragen.Drohnen
+import AustrianLawLean.Fragen.Eherecht
 import AustrianLawLean.Fragen.EigentumErwerbFreizuegigkeit
 import AustrianLawLean.Fragen.Einfuhrabgaben
 import AustrianLawLean.Fragen.EingetragenePartnerschaft
@@ -2013,6 +2027,7 @@ import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Lesarten
 import AustrianLawLean.Grundlagen.MaterielleFrist
 import AustrianLawLean.Grundlagen.Pflichtschablone
+import AustrianLawLean.Grundlagen.Pruefabstand
 import AustrianLawLean.Grundlagen.Rechtssatz
 import AustrianLawLean.Grundlagen.Richtlinie
 import AustrianLawLean.Grundlagen.Sammlungsrecht
@@ -2132,6 +2147,13 @@ import AustrianLawLean.IO.Schuldenregulierung
 import AustrianLawLean.IVFFondsG.Anspruch
 import AustrianLawLean.Jagd
 import AustrianLawLean.JGG.Strafmuendigkeit
+import AustrianLawLean.JN.Abstimmung
+import AustrianLawLean.JN.Besetzung
+import AustrianLawLean.JN.Geltung
+import AustrianLawLean.JN.InlaendischeGerichtsbarkeit
+import AustrianLawLean.JN.Instanzenzug
+import AustrianLawLean.JN.Laienrichter
+import AustrianLawLean.JN.RichterAblehnung
 import AustrianLawLean.JN.Zustaendigkeit
 import AustrianLawLean.JournG.FreieMitarbeiter
 import AustrianLawLean.JournG.Kuendigung
@@ -2260,6 +2282,7 @@ import AustrianLawLean.KStG.Koerperschaftsteuer
 import AustrianLawLean.KStG.Vergleich
 import AustrianLawLean.KSVFG.Anspruch
 import AustrianLawLean.KSVFG.Zuschuss
+import AustrianLawLean.KtnAG.Pruefung
 import AustrianLawLean.KtnAGO.Gemeinderat
 import AustrianLawLean.KtnBSFG.Bergfuehrer
 import AustrianLawLean.KtnBStG.Angehoerige
@@ -2439,6 +2462,7 @@ import AustrianLawLean.NO.Beurkundung
 import AustrianLawLean.NO.Disziplinar
 import AustrianLawLean.NO.Ernennung
 import AustrianLawLean.NO.Haftpflicht
+import AustrianLawLean.NOeAufzO.Pruefung
 import AustrianLawLean.NOeBestG.Fristen
 import AustrianLawLean.NOeBO.Querschnitt
 import AustrianLawLean.NOeBuG.Ausschank
@@ -2480,6 +2504,7 @@ import AustrianLawLean.OeZG.Geltung
 import AustrianLawLean.OeZG.Offenhaltezeiten
 import AustrianLawLean.OFG.Anspruch
 import AustrianLawLean.OFG.Leistungen
+import AustrianLawLean.OoeAufzG.Pruefung
 import AustrianLawLean.OoeBauO.Querschnitt
 import AustrianLawLean.OoeFischG.Legitimation
 import AustrianLawLean.OoeFischG.Schonzeit
@@ -3075,6 +3100,7 @@ import AustrianLawLean.TGVG.Pflichten
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
+import AustrianLawLean.TirAufzHG.Pruefung
 import AustrianLawLean.TirCampG.Begriff
 import AustrianLawLean.TirCampG.Bewilligung
 import AustrianLawLean.TirFischG.Fischkarte
@@ -3594,6 +3620,7 @@ import AustrianLawLean.WMG.Mietbeihilfe
 import AustrianLawLean.WMG.Mindeststandards
 import AustrianLawLean.WMG.MindeststandardsAllaussagen
 import AustrianLawLean.WMG.Zeitreihe
+import AustrianLawLean.WrAufzG.Pruefung
 import AustrianLawLean.WrBaumSchG.Bewilligung
 import AustrianLawLean.WrBaumSchG.Schutz
 import AustrianLawLean.WrBaumSchG.Strafen
