@@ -31,6 +31,49 @@
         "AustrianLawLean/TilgG/Auskunft.lean",
         "AustrianLawLean/Faelle/AltesUrteil.lean"
       ]
+    },
+    {
+      "kurz": "StRegG",
+      "gesetzesnummer": "10002116",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40270695",
+      "dateien": [
+        "AustrianLawLean/StRegG/Mitteilungen.lean"
+      ],
+      "notiz": "Nur Abs 1 Z 4 lit a bis n als Aufzählung der Entscheidungen"
+    },
+    {
+      "kurz": "StRegG",
+      "gesetzesnummer": "10002116",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40154811",
+      "dateien": [
+        "AustrianLawLean/StRegG/Mitteilungen.lean",
+        "AustrianLawLean/Fragen/Register.lean"
+      ]
+    },
+    {
+      "kurz": "StRegG",
+      "gesetzesnummer": "10002116",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40203064",
+      "dateien": [
+        "AustrianLawLean/StRegG/Mitteilungen.lean",
+        "AustrianLawLean/Fragen/Register.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "StRegG 1968 §8",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/StRegG/Mitteilungen.lean"
+      ]
     }
   ]
 }

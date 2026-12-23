@@ -1588,6 +1588,7 @@ import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.RechnungshofPruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Rechtsberufe
+import AustrianLawLean.Fragen.Register
 import AustrianLawLean.Fragen.Reisepass
 import AustrianLawLean.Fragen.Rettungsdienst
 import AustrianLawLean.Fragen.Rettungsdienst3
@@ -2917,6 +2918,7 @@ import AustrianLawLean.StPO.ZustaendigkeitStaatsanwaltschaft
 import AustrianLawLean.StPO.ZustellungUndVernehmungSoldaten
 import AustrianLawLean.StPO.ZwangsgewaltBeugemittelOrdnungsstrafen
 import AustrianLawLean.StPO.ZwischenfaelleHauptverhandlung
+import AustrianLawLean.StRegG.Mitteilungen
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.Studienwechsel
 import AustrianLawLean.StudHG.Heimbetrieb
