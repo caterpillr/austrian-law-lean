@@ -7,6 +7,19 @@
     {
       "kurz": "UStG 1994",
       "gesetzesnummer": "10004929",
+      "art": "Art.",
+      "nummer": "11",
+      "dokumentnummer": "NOR40240455",
+      "hash": "sha256:a3e49d6d90bbc1eaa08f5a76f4c19403e569a20719428b0ce7a1615d4a963c69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/UStG/Rechnung.lean"
+      ]
+    },
+    {
+      "kurz": "UStG 1994",
+      "gesetzesnummer": "10004929",
       "art": "Art",
       "nummer": "6",
       "dokumentnummer": "NOR40263812",
@@ -123,7 +136,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-20",
       "dateien": [
-        "AustrianLawLean/UStG/Handelsfaelle.lean"
+        "AustrianLawLean/UStG/Handelsfaelle.lean",
+        "AustrianLawLean/UStG/Rechnung.lean"
       ]
     }
   ]

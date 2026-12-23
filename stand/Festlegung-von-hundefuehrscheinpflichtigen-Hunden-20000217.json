@@ -1,0 +1,36 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000217",
+  "indizes": [
+    "50/20 Veterinärrecht, Tierhaltung, Tierzuchtförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Festlegung von hundeführscheinpflichtigen Hunden",
+      "gesetzesnummer": "20000217",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LWI40004144",
+      "ohne_normtext": "2026-12-22",
+      "land": "Wien",
+      "notiz": "Promulgationsklausel: Verordnung der Wiener Landesregierung, LGBl. Nr. 33/2010",
+      "dateien": [
+        "AustrianLawLean/WrTHG/Pflichthunde.lean"
+      ]
+    },
+    {
+      "kurz": "Festlegung von hundeführscheinpflichtigen Hunden",
+      "gesetzesnummer": "20000217",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40004142",
+      "hash": "sha256:81566abe1ed1153f9261e070376026d5e4b5549367069e48f6df4c0a6576246c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrTHG/Pflichthunde.lean"
+      ]
+    }
+  ]
+}

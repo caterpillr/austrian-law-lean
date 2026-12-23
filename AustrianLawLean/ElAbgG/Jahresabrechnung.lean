@@ -18,7 +18,7 @@ Fassung: RIS 20.12.2026, ElAbgG § 4 (NOR40246253), § 5 (NOR40258734), § 7 (NO
 
 * **Die Jahresabrechnung (`abrechnung`):** Aus den zwölf Monatsmengen eines Kalenderjahres rechnet es die Abgabe mit den Sätzen aus `ElAbgG.Abgabe.satz` und `ElAbgG.Abgabe.bahnstromSatz` (je Monat; die Sätze stehen nur dort), rundet die Jahressumme einmal nach § 204 BAO (`Energieabgaben.Gemeinsam.inCentGerundet`) und wendet § 5 Abs 6 und 7 an (`ElAbgG.Abgabe.jahresabgabeErhoben`, `ElAbgG.Abgabe.nurJaehrlichZuEntrichten`).
 * **Der Abzug des Netzbetreibers (§ 5 Abs 2 Satz 3):** Er ist eine Befugnis („kann“). Das Modul nimmt den Betrag, den der Netzbetreiber tatsächlich abzieht, als Eingabe. Fehlt die Eigenschaft Netzbetreiber, nennt der Satz den Abzug nicht für andere Abgabenschuldner: Das Ergebnis ist ‚nicht geregelt‘ (`Ausgang.abzugNichtGeregelt`), nicht ‚unzulässig‘.
-* **Die Vergütung für Bahnstrom (§ 4 Abs 3 Satz 2):** Sie und der Satz kommen aus `ElAbgG.Abgabe.bahnstromVerguetung`; das Ende der Antragsfrist (§ 5 Abs 8) rechnet `bahnAntragsende`, mit Kalender nach § 108 BAO (`bahnAntragsendeEffektiv`).
+* **Die Vergütung für Bahnstrom (§ 4 Abs 3 Satz 2):** Sie und der Satz kommen aus `ElAbgG.Abgabe.bahnstromVerguetung`; das Ende der Antragsfrist (§ 5 Abs 8) rechnet `bahnAntragsende`, nach § 108 Abs 3 BAO verschoben `bahnAntragsendeEffektiv` (dieselbe Rechnung wie `Energieabgaben.Gemeinsam.antragEnde`).
 
 ## Spannungen
 
@@ -37,7 +37,7 @@ Für die hier geprüfte Abgrenzung ist kein direkt tragender Rechtssatz belegt. 
 
 ## Annahmen
 
-* **Annahme (Kalender):** Das rechnerische Ende ist der 31. Dezember des Folgejahres. Dass § 108 Abs 3 BAO diese Antragsfrist des ElAbgG auf den nächsten Werktag rückt, ist eine Annahme (die BAO gilt nach ihrem § 2 für die Abgaben des Bundes; eine Entscheidung zu dieser Frist gibt es nicht). Der Kalender ist Parameter (`AVG.Fristen.Kalender`), kein fester Rahmen.
+* **Verschiebung:** Das rechnerische Ende ist der 31. Dezember des Folgejahres. § 108 Abs 3 BAO rückt ein Ende auf einem freien Tag auf den nächsten Werktag (die BAO gilt nach ihrem § 2 für die Abgaben des Bundes). Eine Entscheidung gerade zu dieser Frist wurde nicht gefunden (Suche: siehe `Energieabgaben.Gemeinsam`, „Rechtsprechung“).
 * **Annahme (normaler Satz):** Die Normalmenge einer Lieferung rechnet mit dem Satz für Lieferungen an Personen ohne die Voraussetzungen des SKZG, die Haushaltsmenge mit dem Satz für solche mit ihnen (`Annahme 1` in `ElAbgG.Abgabe`); Verbrauch nach § 1 Abs 1 Z 2 hat in jedem Monat denselben Satz wie die normale Lieferung.
 
 ## Mutationstest
@@ -70,7 +70,6 @@ Für die hier geprüfte Abgrenzung ist kein direkt tragender Rechtssatz belegt. 
 
 namespace AustrianLawLean.Stromabrechnung
 open AustrianLawLean AustrianLawLean.ElAbgG.Abgabe AustrianLawLean.Grundlagen AustrianLawLean.Energieabgaben.Gemeinsam
-open AustrianLawLean.AVG.Fristen (Kalender)
 
 /-- Wie die Jahresabgabe eingehoben wird: gar nicht (§ 5 Abs 7), nur einmal für das Jahr (§ 5 Abs 6: alle Monate bis 50 Euro),
     nur monatlich oder gemischt. -/
@@ -276,13 +275,14 @@ theorem bahnTerminBrauchtVerguetung (j m : Nat) (d : Datum)
       intro hz
       simp [hv, hz] at h
 
-/-- Das Ende der Antragsfrist nach § 108 Abs 3 BAO: fällt der 31. Dezember auf einen Samstag, Sonntag, Feiertag, Karfreitag oder den
-    24. Dezember, ist der nächste andere Tag der letzte (`BAO.Fristen.fristEnde`, Frist von null Tagen ab dem rechnerischen Ende).
-    Der Kalender ist Eingabe. Annahme, dass § 108 BAO diese Antragsfrist verschiebt: siehe „Annahmen“.
+/-- Das Ende der Antragsfrist nach § 108 Abs 3 BAO (`Energieabgaben.Gemeinsam.antragEnde`, dieselbe Rechnung für beide Module): Fällt der 31. Dezember auf einen
+    freien Tag, ist der nächste Werktag der letzte.
     @key 10005027/p5/abs8, 10003940/p108/abs3 -/
-def bahnAntragsendeEffektiv (k : Kalender) (jahr monat : Nat) (voll : Bool) : Antrag :=
+def bahnAntragsendeEffektiv (jahr monat : Nat) (voll : Bool) : Antrag :=
   match bahnAntragsende jahr monat voll with
-  | .endeAm d => .endeAm (Datum.ofTag (BAO.Fristen.fristEnde k (.tage 0) d))
+  | .endeAm _ => match antragEnde jahr with
+    | some d => .endeAm d
+    | none => .nichtModelliert
   | a => a
 
 /-- Beispiele: Für Juni 2026 sind es 6,40 Euro Vergütung je 100 kWh mal 100; Juni 2023 hat keinen Anspruch (Betrag 0, kein Antragsende);
@@ -300,13 +300,10 @@ example : bahnAntragsende 2025 1 true = .endeAm ⟨2026, 12, 31⟩ ∧ bahnAntra
     bahnAntragsende 2025 13 true = .ungueltigerMonat ∧
     bahnAntragsende 2022 4 true = .nichtModelliert := by decide
 
-/-- Ein Kalender mit dem Neujahrstag 2029 (der 31. Dezember 2028 ist ein Sonntag, der 1. Jänner 2029 ein Montag und Feiertag). -/
-private def kalenderNeujahr2029 : Kalender := { freieTage := [AVG.Fristen.tagNr 2029 1 1] }
-
 /-- Grenzfall zum Fristende: Verwendung im Juni 2027, rechnerisches Ende Sonntag 31. Dezember 2028, wegen des Neujahrstags erst
     Dienstag 2. Jänner 2029. -/
 example : bahnAntragsende 2027 6 true = .endeAm ⟨2028, 12, 31⟩ ∧
-    bahnAntragsendeEffektiv kalenderNeujahr2029 2027 6 true = .endeAm ⟨2029, 1, 2⟩ ∧
-    bahnAntragsendeEffektiv kalenderNeujahr2029 2025 6 true = .endeAm ⟨2026, 12, 31⟩ := by decide +kernel
+    bahnAntragsendeEffektiv 2027 6 true = .endeAm ⟨2029, 1, 2⟩ ∧
+    bahnAntragsendeEffektiv 2025 6 true = .endeAm ⟨2026, 12, 31⟩ := by decide +kernel
 
 end AustrianLawLean.Stromabrechnung
