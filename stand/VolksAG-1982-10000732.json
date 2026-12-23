@@ -1,0 +1,92 @@
+{
+  "gesetzesnummer": "10000732",
+  "indizes": [
+    "10/08 Volksanwaltschaft, Rechnungshof"
+  ],
+  "normen": [
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40278023",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kollegium.lean",
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ],
+      "hash": "sha256:38510cdf4d26a0976e026d7e427819f9bfe77da389bdb1462a2088f2984f7cb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "historisch": [
+        "NOR40135045",
+        "NOR12016260"
+      ]
+    },
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40278017",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kollegium.lean"
+      ],
+      "notiz": "nur Abs 1 erwähnt (Verweis auf §§ 32, 33 AVG)",
+      "hash": "sha256:6573c82de2ef8712e8b2c0325c3114c3fdbfe5dfb2a28dc00c48cb5d4290de37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22"
+    },
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR12010195",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kollegium.lean"
+      ],
+      "hash": "sha256:a921d677076763d7f776055d798f6ed00dd3848a492321ae24d8b83b87fa1b1b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22"
+    },
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "NOR40231531",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ],
+      "hash": "sha256:187c8ae5e261ace13d23c626cb665aff2eaaf2ae28c35e7a97b29a78fd8852e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22"
+    },
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40135059",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ],
+      "hash": "sha256:7fe0f36b04a7277ac6f48ceb81f9c61562ef6d00fee100081b5bbef931bcd878",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22"
+    },
+    {
+      "kurz": "VolksAG 1982",
+      "gesetzesnummer": "10000732",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40135060",
+      "dateien": [
+        "AustrianLawLean/VolksAG/Kommissionen.lean"
+      ],
+      "hash": "sha256:a4fd21f56f505387941fdaa3873823cafdca6ca0cf86393fb6a559c7018cd0ab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22"
+    }
+  ]
+}

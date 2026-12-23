@@ -1,0 +1,19 @@
+{
+  "gesetzesnummer": "20008031",
+  "indizes": [
+    "60/04 Arbeitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "NSchG-BeitragsV 2012",
+      "gesetzesnummer": "20008031",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40142923",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean"
+      ],
+      "ausser_kraft": "2015-12-31"
+    }
+  ]
+}
