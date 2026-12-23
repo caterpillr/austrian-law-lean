@@ -19,6 +19,20 @@
         "AustrianLawLean/VbgBergfG/Bergfuehrer.lean",
         "AustrianLawLean/Fragen/Bergfuehrer.lean"
       ]
+    },
+    {
+      "kurz": "Vbg. BergfG",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000436",
+      "art": "§",
+      "nummer": "48",
+      "dokumentnummer": "LVB40039739",
+      "hash": "sha256:ef43d711740939c572e642ee800c5d62f3bdd1e42468e16eab34ea33eed0f544",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgBergfG/Bergfuehrer.lean"
+      ]
     }
   ]
 }

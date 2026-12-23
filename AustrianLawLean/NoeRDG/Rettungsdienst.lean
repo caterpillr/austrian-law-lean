@@ -1,9 +1,14 @@
+import AustrianLawLean.Grundlagen.Datum
 /-!
 # NÖ Rettungsdienstgesetz 2017: Pflichtinhalte des Sprengelvertrags, Anerkennung, Kostenersatz, Strafrahmen (§ 3, § 7, § 11, § 12 NÖ RDG)
 
 Fassung: RIS, Landesrecht Niederösterreich, Fassung vom 22. Dezember 2026 (abgefragt am 22. Dezember 2026), CC BY 4.0.
 NÖ Rettungsdienstgesetz 2017 – NÖ RDG, LGBl. Nr. 101/2016, zuletzt geändert durch LGBl. Nr. 64/2020 (Gesetzesnummer `20001142`).
 Dokumentnummern (Landesnummern, NOR): § 3 `LNO40049792`, § 7 `LNO40021528`, § 11 `LNO40049800`, § 12 `LNO40021533`, § 14 `LNO40049803`.
+
+**Geltung:** Die Antworten gelten für Sachverhalte ab dem 1. Jänner 2021; davor nicht erfasst. Das Gesetz trat am 1. Jänner 2017 in Kraft
+(§ 14 Abs 1); §§ 3 und 11 in der verwendeten Fassung LGBl. Nr. 64/2020 (kundgemacht am 17. August 2020) „treten am 1. Jänner 2021 in
+Kraft“ (§ 14 Abs 9).
 
 Zitate:
 * **§ 3 Abs 3 NÖ RDG (Auszug):** „Der Vertrag gemäß Abs. 1 hat jedenfalls zu enthalten: 1. die zu erbringende Leistung des regionalen
@@ -66,7 +71,8 @@ keine Entdeckung.
 ## Nicht modelliert
 
 * **§ 1 (Anwendungsbereich) und § 2 (Begriffsbestimmungen).**
-* Die außerordentliche Milderung nach § 20 VStG (Unterschreiten der Mindeststrafe) und die übrigen allgemeinen Regeln des VStG.
+* Das Verschulden (§ 5 Abs 1 VStG) und die übrigen allgemeinen Regeln des VStG, darunter die außerordentliche Milderung nach § 20 VStG
+  (Unterschreiten der Mindeststrafe): `objektiverTatbestand` prüft nur den objektiven Tatbestand des § 12 Abs 1, nicht die Strafbarkeit.
 * **§ 3 Abs 1, 2, 4 NÖ RDG:** Sicherstellung durch den Krankenanstaltensprengel und Vertragsabschluss als Aufgabe; die Genehmigung nach
   Abs 4 (Gültigkeit des Vertrags) ist nur insoweit modelliert, als Abs 5 die Versagung vorschreibt.
 * **§ 3 Abs 3 Z 1 bis 6 (Inhalt):** Nur das Vorhandensein der Regelung ist Eingabe; ob die Regelung sachgerecht ist, bleibt offen.
@@ -77,7 +83,8 @@ keine Entdeckung.
 * **§ 11 Abs 2 und 3:** Höhe des Kostenersatzes (Verordnung nach Kilometern und Fahrzeugkategorie) und die Bescheidvorschreibung nach
   „vier Wochen“. Ob das Fristende auf einen Samstag, Sonntag oder Feiertag fällt und wie es sich dann verschiebt (§ 903 ABGB),
   steht im Text nicht; deshalb ist die Frist hier nicht als Tageszahl modelliert.
-* **§ 12 Abs 1 Z 4 („ohne Notwendigkeit vorsätzlich“) und Z 5:** Die Tatbestandsmerkmale sind als Tatsachen Eingaben, nicht Wertungen.
+* **§ 12 Abs 1:** Die Tatbestandsmerkmale sind als Tatsachen Eingaben, nicht Wertungen. Für die fünf Tatbestände gibt es mehr Felder als
+  Ziffern: Z 5 nennt zwei Begehungsweisen (vereitelt, ernstlich behindert), andere Ziffern mehrere Merkmale.
 * **§ 13 (Aufgaben des Sprengels, Vorsitz):** Organisationsnorm ohne eigene Zahl oder Frist.
 * **§ 14 (Übergangs- und Schlussbestimmungen):** Nicht modelliert sind die Anerkennungsfiktion für Bestandsorganisationen (Abs 3), die
   Eintrittsregel des Sprengels in bestehende Verträge zum 1. Jänner 2021 (Abs 10) und die Übergangsfrist für die Anerkennung (Abs 4, bis
@@ -86,6 +93,16 @@ keine Entdeckung.
 -- Modultabelle: §§ 3, 7, 11, 12 NÖ RDG | `genehmigungZuVersagen`, `noe_laufzeit_grenze`, `ersatzBetrag`, `keine_uebertretung_bei_gericht`
 
 namespace AustrianLawLean.NoeRDG.Rettungsdienst
+
+open AustrianLawLean.Grundlagen
+
+/-- Ab diesem Tag gelten §§ 3 und 11 in der verwendeten Fassung LGBl. Nr. 64/2020 (§ 14 Abs 9). -/
+def geltungsbeginn : Datum := ⟨2021, 1, 1⟩
+
+/-- Die einzige Stelle, an der der Geltungsbeginn wirkt: Für einen Sachverhalt vor `geltungsbeginn` gibt es keine Antwort. -/
+def geltend {α : Type} (tag : Datum) (antwort : α) : Option α :=
+  if Datum.le geltungsbeginn tag then some antwort else none
+
 
 /-- § 3 Abs 3 NÖ RDG: die Pflichtinhalte des Vertrags zwischen dem Sprengel und den Rettungsorganisationen.
 Jedes Feld ist eine Tatsache, die aus dem Vertrag abzulesen ist; es gibt bewusst keine Voreinstellung.
@@ -110,9 +127,9 @@ def pflichtinhaltVollstaendig (v : Vertrag) : Bool :=
     && 5 ≤ v.laufzeitJahre && v.kuendigungJahre = 1 && v.kuendigungZumJahresende
 
 /-- § 3 Abs 5 NÖ RDG: „Die Genehmigung ist zu versagen, wenn eine oder mehrere der Voraussetzungen des Abs. 3 nicht vorliegen.“
-`genehmigungZuVersagen` heißt, dass die Versagung vorgeschrieben ist. -/
-def genehmigungZuVersagen (v : Vertrag) : Bool :=
-  !pflichtinhaltVollstaendig v
+`genehmigungZuVersagen` heißt, dass die Versagung vorgeschrieben ist. `tag` ist der Tag der Entscheidung über die Genehmigung. -/
+def genehmigungZuVersagen (tag : Datum) (v : Vertrag) : Option Bool :=
+  geltend tag (!pflichtinhaltVollstaendig v)
 
 /-- Beispielvertrag, der alle Pflichtinhalte erfüllt (Mindestlaufzeit genau fünf Jahre, Kündigung ein Jahr zum Jahresende). -/
 def mustervertrag : Vertrag :=
@@ -122,29 +139,35 @@ def mustervertrag : Vertrag :=
 
 /-- Die Versagung hängt an einer Pflichtangabe: fehlt die Regelung zum Beitritt, ist zu versagen. -/
 theorem fehlender_beitritt_versagt :
-    genehmigungZuVersagen { mustervertrag with beitritt := false } = true := by decide
+    genehmigungZuVersagen ⟨2026, 6, 1⟩ { mustervertrag with beitritt := false } = some true := by decide
 
 /-- Nicht-Leerheit: der Mustervertrag ist vollständig und wird nicht versagt. -/
-theorem muster_nicht_versagt : genehmigungZuVersagen mustervertrag = false := by decide
+theorem muster_nicht_versagt : genehmigungZuVersagen ⟨2026, 6, 1⟩ mustervertrag = some false := by decide
 
 /-- Lesart zu Z 7: auch eine Kündigungsfrist von zwei Jahren erfüllt im Modell den Pflichtinhalt nicht, ebenso wenig eine Kündigung nicht
 zum Jahresende. -/
 theorem andere_frist_als_lesart :
-    genehmigungZuVersagen { mustervertrag with kuendigungJahre := 2 } = true ∧
-      genehmigungZuVersagen { mustervertrag with kuendigungZumJahresende := false } = true := by decide
+    genehmigungZuVersagen ⟨2026, 6, 1⟩ { mustervertrag with kuendigungJahre := 2 } = some true ∧
+      genehmigungZuVersagen ⟨2026, 6, 1⟩ { mustervertrag with kuendigungZumJahresende := false } = some true := by decide
 
 /-- Grenze der Mindestlaufzeit: vier Jahre werden versagt, fünf Jahre (der erste zulässige Wert) nicht. -/
 theorem noe_laufzeit_grenze :
-    genehmigungZuVersagen { mustervertrag with laufzeitJahre := 4 } = true ∧
-      genehmigungZuVersagen { mustervertrag with laufzeitJahre := 5 } = false := by decide
+    genehmigungZuVersagen ⟨2026, 6, 1⟩ { mustervertrag with laufzeitJahre := 4 } = some true ∧
+      genehmigungZuVersagen ⟨2026, 6, 1⟩ { mustervertrag with laufzeitJahre := 5 } = some false := by decide
 
-/-- Ausgewiesen (Entfaltung der Definition): nach § 3 Abs 5 zu versagen genau dann, wenn nicht alle Pflichtinhalte nach Abs 3 vorliegen. -/
-theorem genehmigungZuVersagen_gdw (v : Vertrag) :
-    genehmigungZuVersagen v = true ↔ pflichtinhaltVollstaendig v = false := by
-  simp [genehmigungZuVersagen]
+/-- Geltungsbeginn, beide Seiten: am 31. Dezember 2020 keine Antwort, am 1. Jänner 2021 die Antwort. -/
+theorem noe_geltungsbeginn_grenze :
+    genehmigungZuVersagen ⟨2020, 12, 31⟩ mustervertrag = none ∧
+      genehmigungZuVersagen ⟨2021, 1, 1⟩ mustervertrag = some false := by decide
 
-example : genehmigungZuVersagen { mustervertrag with leistung := false } = true :=
-  (genehmigungZuVersagen_gdw _).mpr (by decide)
+/-- Ausgewiesen (Entfaltung der Definition): ab dem Geltungsbeginn nach § 3 Abs 5 zu versagen genau dann, wenn nicht alle
+Pflichtinhalte nach Abs 3 vorliegen. -/
+theorem genehmigungZuVersagen_gdw (tag : Datum) (hg : Datum.le geltungsbeginn tag = true) (v : Vertrag) :
+    genehmigungZuVersagen tag v = some true ↔ pflichtinhaltVollstaendig v = false := by
+  simp [genehmigungZuVersagen, geltend, hg]
+
+example : genehmigungZuVersagen ⟨2026, 6, 1⟩ { mustervertrag with leistung := false } = some true :=
+  (genehmigungZuVersagen_gdw _ (by decide) _).mpr (by decide)
 
 /-- § 7 Abs 2 NÖ RDG: die vier Voraussetzungen der Anerkennung (Tatsachen). `leistungsfaehig` ist Z 1: „statutengemäß“ Leistungen
 bereitstellen und dazu personell und technisch in der Lage sein. -/
@@ -155,12 +178,12 @@ structure Anerkennung where
   finanzielleMittel : Bool
 
 /-- § 7 Abs 2 NÖ RDG: alle vier Voraussetzungen zusammen. -/
-def anerkennungsvoraussetzungenErfuellt (a : Anerkennung) : Bool :=
-  a.leistungsfaehig && a.mindesterfordernisseErfuellt && a.vertreterUnbescholten && a.finanzielleMittel
+def anerkennungsvoraussetzungenErfuellt (tag : Datum) (a : Anerkennung) : Option Bool :=
+  geltend tag (a.leistungsfaehig && a.mindesterfordernisseErfuellt && a.vertreterUnbescholten && a.finanzielleMittel)
 
 /-- Nicht-Leerheit: alle vier Voraussetzungen erfüllt; fehlt die finanzielle Deckung (Z 4), ist die Anerkennung nicht möglich. -/
-theorem anerkennung_muster : anerkennungsvoraussetzungenErfuellt ⟨true, true, true, true⟩ = true ∧
-    anerkennungsvoraussetzungenErfuellt ⟨true, true, true, false⟩ = false := by decide
+theorem anerkennung_muster : anerkennungsvoraussetzungenErfuellt ⟨2026, 6, 1⟩ ⟨true, true, true, true⟩ = some true ∧
+    anerkennungsvoraussetzungenErfuellt ⟨2026, 6, 1⟩ ⟨true, true, true, false⟩ = some false := by decide
 
 /-- § 7 Abs 4 NÖ RDG: die vier Gründe, bei denen die Anerkennung zu entziehen ist. Jeder Grund reicht allein (`wenn`). -/
 structure Entzugsgrund where
@@ -170,89 +193,178 @@ structure Entzugsgrund where
   anordnungenWiederholtNichtBefolgt : Bool
 
 /-- § 7 Abs 4 NÖ RDG: Entzug, sobald einer der vier Gründe vorliegt. -/
-def entzugZuVerfuegen (g : Entzugsgrund) : Bool :=
-  g.vonAnfangNichtBestanden || g.nachtraeglichWeggefallen || g.maengelFristUngenutzt || g.anordnungenWiederholtNichtBefolgt
+def entzugZuVerfuegen (tag : Datum) (g : Entzugsgrund) : Option Bool :=
+  geltend tag (g.vonAnfangNichtBestanden || g.nachtraeglichWeggefallen || g.maengelFristUngenutzt || g.anordnungenWiederholtNichtBefolgt)
 
-example : entzugZuVerfuegen ⟨true, false, false, false⟩ = true ∧ entzugZuVerfuegen ⟨false, true, false, false⟩ = true ∧
-    entzugZuVerfuegen ⟨false, false, true, false⟩ = true := by decide
+example : entzugZuVerfuegen ⟨2026, 6, 1⟩ ⟨true, false, false, false⟩ = some true ∧
+    entzugZuVerfuegen ⟨2026, 6, 1⟩ ⟨false, true, false, false⟩ = some true ∧
+    entzugZuVerfuegen ⟨2026, 6, 1⟩ ⟨false, false, true, false⟩ = some true := by decide
 
 /-- Nicht-Leerheit: ein Grund allein genügt (hier Z 4), und ohne jeden Grund wird nicht entzogen. -/
-theorem entzug_z4_allein : entzugZuVerfuegen ⟨false, false, false, true⟩ = true := by decide
+theorem entzug_z4_allein : entzugZuVerfuegen ⟨2026, 6, 1⟩ ⟨false, false, false, true⟩ = some true := by decide
 
-theorem entzug_ohne_grund : entzugZuVerfuegen ⟨false, false, false, false⟩ = false := by decide
+theorem entzug_ohne_grund : entzugZuVerfuegen ⟨2026, 6, 1⟩ ⟨false, false, false, false⟩ = some false := by decide
 
 /-- § 11 Abs 4 NÖ RDG: der Kostenersatz deckt nur den Rest, den Dritte nicht zahlen (`insoweit`). Beträge in Cent. Der Betrag ist
 abgeschnitten bei null, weil ein Rest nicht negativ sein kann. Kein Kostenersatz, wenn die Person auf dem Weg zum Krankenhaus verstorben
-ist (letzter Satz des Abs 4). Die Höhe der Kosten nach der Verordnung des Sprengels (Abs 2) ist Eingabe. -/
-def ersatzBetrag (kostenCent drittzahlungCent : Nat) (aufDemWegVerstorben : Bool) : Nat :=
-  if aufDemWegVerstorben then 0 else kostenCent - drittzahlungCent
+ist (letzter Satz des Abs 4). Die Höhe der Kosten nach der Verordnung des Sprengels (Abs 2) ist Eingabe. `tag` ist der Tag der Inanspruchnahme. -/
+def ersatzBetrag (tag : Datum) (kostenCent drittzahlungCent : Nat) (aufDemWegVerstorben : Bool) : Option Nat :=
+  geltend tag (if aufDemWegVerstorben then 0 else kostenCent - drittzahlungCent)
 
-/-- Der Ersatz übersteigt nie die Kosten (Satz über alle Beträge und Fälle). -/
-theorem noe_ersatz_le_kosten (k d : Nat) (v : Bool) : ersatzBetrag k d v ≤ k := by
-  unfold ersatzBetrag
-  split <;> omega
+/-- Der Ersatz übersteigt nie die Kosten (Satz über alle Beträge, Fälle und Tage). -/
+theorem noe_ersatz_le_kosten (tag : Datum) (k d : Nat) (v : Bool) (b : Nat) (h : ersatzBetrag tag k d v = some b) : b ≤ k := by
+  unfold ersatzBetrag geltend at h
+  split at h
+  · injection h with h
+    split at h <;> omega
+  · cases h
 
-/-- Wird ein Betrag gleich oder höher von Dritten bezahlt, entfällt der Ersatz. -/
-theorem ersatz_drittzahlung_voll (k d : Nat) (h : k ≤ d) : ersatzBetrag k d false = 0 := by
-  unfold ersatzBetrag
-  simp
+/-- Wird ein Betrag gleich oder höher von Dritten bezahlt, entfällt ab dem Geltungsbeginn der Ersatz. -/
+theorem ersatz_drittzahlung_voll (tag : Datum) (hg : Datum.le geltungsbeginn tag = true) (k d : Nat) (h : k ≤ d) :
+    ersatzBetrag tag k d false = some 0 := by
+  unfold ersatzBetrag geltend
+  simp [hg]
   omega
 
-example : ersatzBetrag 500 900 false = 0 := ersatz_drittzahlung_voll _ _ (by decide)
-example : ersatzBetrag 500 100 false ≤ 500 := noe_ersatz_le_kosten _ _ _
+example : ersatzBetrag ⟨2026, 6, 1⟩ 500 900 false = some 0 := ersatz_drittzahlung_voll _ (by decide) _ _ (by decide)
+example : (400 : Nat) ≤ 500 := noe_ersatz_le_kosten ⟨2026, 6, 1⟩ 500 100 false 400 (by decide)
 
 /-- Beispiel: 100,00 Euro Kosten, 40,00 Euro von der Sozialversicherung, Rest 60,00 Euro. -/
-example : ersatzBetrag 10000 4000 false = 6000 := by decide
+example : ersatzBetrag ⟨2026, 6, 1⟩ 10000 4000 false = some 6000 := by decide
 
 /-- Grenze: 100,00 Euro Kosten mit 99,99 Euro Drittzahlung ergeben 1 Cent; bei voller Drittzahlung 0. -/
-theorem noe_ersatz_grenze : ersatzBetrag 10000 9999 false = 1 ∧ ersatzBetrag 10000 10000 false = 0 := by decide
+theorem noe_ersatz_grenze : ersatzBetrag ⟨2026, 6, 1⟩ 10000 9999 false = some 1 ∧
+    ersatzBetrag ⟨2026, 6, 1⟩ 10000 10000 false = some 0 := by decide
 
 /-- Der Tod auf dem Weg zum Krankenhaus schließt den Ersatz aus, auch ohne Drittzahlung. -/
-theorem verstorben_kein_ersatz : ersatzBetrag 10000 0 true = 0 := by decide
+theorem verstorben_kein_ersatz : ersatzBetrag ⟨2026, 6, 1⟩ 10000 0 true = some 0 := by decide
 
-/-- § 12 Abs 2 NÖ RDG: Geldstrafe von 500 Euro bis 20 000 Euro, in Cent 50 000 bis 2 000 000 (beide Grenzen eingeschlossen). -/
-def geldstrafeImRahmen (cent : Nat) : Bool :=
-  50000 ≤ cent && cent ≤ 2000000
+/-- § 12 Abs 2 NÖ RDG: Geldstrafe von 500 Euro bis 20 000 Euro, in Cent 50 000 bis 2 000 000 (beide Grenzen eingeschlossen). `tag` ist der
+Tag der Tat. -/
+def geldstrafeImRahmen (tag : Datum) (cent : Nat) : Option Bool :=
+  geltend tag (50000 ≤ cent && cent ≤ 2000000)
 
 /-- § 12 Abs 2 NÖ RDG: Ersatzfreiheitsstrafe von zwei Tagen bis zu vier Wochen. Vier Wochen als 28 Tage gezählt (Lesart der Zählweise). -/
-def ersatzfreiheitImRahmen (tage : Nat) : Bool :=
-  2 ≤ tage && tage ≤ 28
+def ersatzfreiheitImRahmen (tag : Datum) (tage : Nat) : Option Bool :=
+  geltend tag (2 ≤ tage && tage ≤ 28)
 
 /-- Grenzen der Geldstrafe: 49 999 Cent sind zu wenig, 50 000 Cent gerade noch zulässig; 2 000 000 Cent zulässig, 2 000 001 nicht. -/
 theorem noe_geldstrafe_grenzen :
-    geldstrafeImRahmen 49999 = false ∧ geldstrafeImRahmen 50000 = true ∧
-      geldstrafeImRahmen 2000000 = true ∧ geldstrafeImRahmen 2000001 = false := by decide
+    geldstrafeImRahmen ⟨2026, 6, 1⟩ 49999 = some false ∧ geldstrafeImRahmen ⟨2026, 6, 1⟩ 50000 = some true ∧
+      geldstrafeImRahmen ⟨2026, 6, 1⟩ 2000000 = some true ∧ geldstrafeImRahmen ⟨2026, 6, 1⟩ 2000001 = some false := by decide
 
 /-- Grenzen der Ersatzfreiheitsstrafe: ein Tag ist zu wenig, zwei Tage und 28 Tage gerade zulässig, 29 Tage nicht. -/
 theorem ersatzfreiheit_grenzen :
-    ersatzfreiheitImRahmen 1 = false ∧ ersatzfreiheitImRahmen 2 = true ∧
-      ersatzfreiheitImRahmen 28 = true ∧ ersatzfreiheitImRahmen 29 = false := by decide
+    ersatzfreiheitImRahmen ⟨2026, 6, 1⟩ 1 = some false ∧ ersatzfreiheitImRahmen ⟨2026, 6, 1⟩ 2 = some true ∧
+      ersatzfreiheitImRahmen ⟨2026, 6, 1⟩ 28 = some true ∧ ersatzfreiheitImRahmen ⟨2026, 6, 1⟩ 29 = some false := by decide
 
-/-- § 12 Abs 1 NÖ RDG: die fünf Tatbestände der Verwaltungsübertretung (Z 1 bis 5). -/
+/-- Die Stellung der handelnden Stelle zur Anerkennung nach § 7 (Tatsache). Ein Feld statt zweier Bool, damit ‚anerkannte
+Rettungsorganisation, aber keine Rettungsorganisation‘ nicht eingegeben werden kann. -/
+inductive Stellung where
+  | anerkannteRettungsorganisation
+  | rettungsorganisationOhneAnerkennung
+  | keineRettungsorganisation
+  deriving DecidableEq
+
+/-- § 12 Abs 1 NÖ RDG: die Tatbestandsmerkmale der fünf Ziffern. Jedes Feld ist eine Tatsache, ohne Voreinstellung. -/
 structure Verstoss where
-  sichAlsOrganisationAusgegeben : Bool
-  nichtEntsprechendeOrganisation : Bool
-  mangelNichtBehoben : Bool
-  vorsaetzlichUnnoetigesRettungsereignis : Bool
+  /-- Z 1 bis 3: Stellung zur Anerkennung. -/
+  stellung : Stellung
+  /-- Z 1: „sich als anerkannte Rettungsorganisation gemäß § 7 ausgibt“. -/
+  gibtSichAlsAnerkannteAus : Bool
+  /-- Z 2: „den Anforderungen einer Verordnung gemäß § 8 nicht entspricht“. -/
+  verordnungNichtEntsprochen : Bool
+  /-- Z 3: „bescheidmäßig aufgetragene Mängelbehebungen gemäß § 9“. -/
+  maengelbehebungBescheidmaessigAufgetragen : Bool
+  /-- Z 3: „trotz Setzung einer Nachfrist“. -/
+  nachfristGesetzt : Bool
+  /-- Z 3: die Mängelbehebung ist „nicht erfüllt“. -/
+  maengelbehebungNichtErfuellt : Bool
+  /-- Z 4: „ein Rettungsereignis veranlasst“. -/
+  rettungsereignisVeranlasst : Bool
+  /-- Z 4: „vorsätzlich“. -/
+  vorsaetzlich : Bool
+  /-- Z 4: „ohne Notwendigkeit“. -/
+  ohneNotwendigkeit : Bool
+  /-- Z 5: „ein Rettungsereignis vereitelt“. -/
   rettungsereignisVereitelt : Bool
-  rettungsereignisBehindert : Bool
+  /-- Z 5: ein Rettungsereignis „ernstlich behindert“; nicht jede Behinderung. -/
+  rettungsereignisErnstlichBehindert : Bool
 
-/-- § 12 Abs 1 NÖ RDG: eine Verwaltungsübertretung liegt vor, wenn einer der fünf Tatbestände erfüllt ist und keine Zuständigkeit der
-Gerichte besteht („sofern keine Zuständigkeit der Gerichte vorliegt“). -/
-def verwaltungsuebertretung (v : Verstoss) (gerichtszustaendig : Bool) : Bool :=
-  !gerichtszustaendig &&
-    (v.sichAlsOrganisationAusgegeben || v.nichtEntsprechendeOrganisation || v.mangelNichtBehoben ||
-      v.vorsaetzlichUnnoetigesRettungsereignis || v.rettungsereignisVereitelt || v.rettungsereignisBehindert)
+/-- § 12 Abs 1 NÖ RDG, **objektiver Tatbestand**: eine der fünf Ziffern ist mit ihren Merkmalen erfüllt und es besteht keine
+Zuständigkeit der Gerichte („sofern keine Zuständigkeit der Gerichte vorliegt“). Das Verschulden (§ 5 VStG) ist nicht geprüft; `true`
+heißt nicht, dass bestraft werden darf. `tag` ist der Tag der Tat. -/
+def objektiverTatbestand (tag : Datum) (v : Verstoss) (gerichtszustaendig : Bool) : Option Bool :=
+  geltend tag <|
+    !gerichtszustaendig &&
+      ((v.gibtSichAlsAnerkannteAus && v.stellung != .anerkannteRettungsorganisation) ||
+        (v.stellung == .anerkannteRettungsorganisation && v.verordnungNichtEntsprochen) ||
+        (v.stellung != .keineRettungsorganisation && v.maengelbehebungBescheidmaessigAufgetragen && v.nachfristGesetzt &&
+          v.maengelbehebungNichtErfuellt) ||
+        (v.rettungsereignisVeranlasst && v.vorsaetzlich && v.ohneNotwendigkeit) ||
+        v.rettungsereignisVereitelt || v.rettungsereignisErnstlichBehindert)
 
-/-- Satz: Liegt eine Zuständigkeit der Gerichte vor, ist die Tat nie Verwaltungsübertretung nach § 12 NÖ RDG (strafbar bleibt sie dann
-nach dem Gerichtsrecht; das Modell sagt dazu nichts). -/
-theorem keine_uebertretung_bei_gericht (v : Verstoss) : verwaltungsuebertretung v true = false := by
-  simp [verwaltungsuebertretung]
+/-- Beispiel ohne jedes Merkmal: eine anerkannte Rettungsorganisation, die nichts falsch macht. -/
+def musterverstoss : Verstoss :=
+  { stellung := .anerkannteRettungsorganisation, gibtSichAlsAnerkannteAus := false, verordnungNichtEntsprochen := false,
+    maengelbehebungBescheidmaessigAufgetragen := false, nachfristGesetzt := false, maengelbehebungNichtErfuellt := false,
+    rettungsereignisVeranlasst := false, vorsaetzlich := false, ohneNotwendigkeit := false, rettungsereignisVereitelt := false,
+    rettungsereignisErnstlichBehindert := false }
 
-example : verwaltungsuebertretung ⟨true, false, false, false, false, false⟩ true = false := keine_uebertretung_bei_gericht _
+/-- Satz: Liegt eine Zuständigkeit der Gerichte vor, ist der Tatbestand der Verwaltungsübertretung nie erfüllt (strafbar bleibt die Tat
+dann nach dem Gerichtsrecht; das Modell sagt dazu nichts). -/
+theorem keine_uebertretung_bei_gericht (tag : Datum) (v : Verstoss) :
+    objektiverTatbestand tag v true ≠ some true := by
+  unfold objektiverTatbestand geltend
+  split <;> simp
 
-/-- Nicht-Leerheit: der Tatbestand der Z 5 (Vereiteln) allein reicht, ohne Gerichtszuständigkeit. -/
-theorem z5_allein_strafbar :
-    verwaltungsuebertretung ⟨false, false, false, false, true, false⟩ false = true := by decide
+example : objektiverTatbestand ⟨2026, 6, 1⟩ { musterverstoss with rettungsereignisVereitelt := true } true ≠ some true :=
+  keine_uebertretung_bei_gericht _ _
+
+/-- Nicht-Leerheit: Z 5 (Vereiteln oder ernstlich behindern) allein reicht, ohne Gerichtszuständigkeit; ohne jedes Merkmal nicht. -/
+theorem z5_allein_tatbestand :
+    objektiverTatbestand ⟨2026, 6, 1⟩ { musterverstoss with rettungsereignisVereitelt := true } false = some true ∧
+      objektiverTatbestand ⟨2026, 6, 1⟩ { musterverstoss with rettungsereignisErnstlichBehindert := true } false = some true ∧
+      objektiverTatbestand ⟨2026, 6, 1⟩ musterverstoss false = some false := by decide
+
+/-- Z 1: Sich als anerkannt ausgeben ist nur ohne Anerkennung ein Tatbestand. -/
+theorem z1_nur_ohne_anerkennung :
+    objektiverTatbestand ⟨2026, 6, 1⟩ { musterverstoss with stellung := .keineRettungsorganisation, gibtSichAlsAnerkannteAus := true } false
+      = some true ∧
+    objektiverTatbestand ⟨2026, 6, 1⟩ { musterverstoss with gibtSichAlsAnerkannteAus := true } false = some false := by decide
+
+/-- Z 2 trifft nur die anerkannte Rettungsorganisation. -/
+theorem z2_nur_anerkannte :
+    objektiverTatbestand ⟨2026, 6, 1⟩ { musterverstoss with verordnungNichtEntsprochen := true } false = some true ∧
+    objektiverTatbestand ⟨2026, 6, 1⟩
+      { musterverstoss with stellung := .rettungsorganisationOhneAnerkennung, verordnungNichtEntsprochen := true } false = some false := by
+  decide
+
+/-- Beispiel zu Z 3: eine anerkannte Rettungsorganisation erfüllt einen bescheidmäßigen Auftrag trotz Nachfrist nicht. -/
+def beispielZ3 : Verstoss :=
+  { musterverstoss with
+    maengelbehebungBescheidmaessigAufgetragen := true
+    nachfristGesetzt := true
+    maengelbehebungNichtErfuellt := true }
+
+/-- Beispiel zu Z 4: ein Rettungsereignis wird vorsätzlich ohne Notwendigkeit veranlasst. -/
+def beispielZ4 : Verstoss :=
+  { musterverstoss with
+    rettungsereignisVeranlasst := true
+    vorsaetzlich := true
+    ohneNotwendigkeit := true }
+
+/-- Z 3 und Z 4: jedes Merkmal ist nötig. -/
+theorem z3_z4_alle_merkmale :
+    objektiverTatbestand ⟨2026, 6, 1⟩ beispielZ3 false = some true ∧
+    objektiverTatbestand ⟨2026, 6, 1⟩ { beispielZ3 with nachfristGesetzt := false } false = some false ∧
+    objektiverTatbestand ⟨2026, 6, 1⟩ { beispielZ3 with maengelbehebungBescheidmaessigAufgetragen := false } false = some false ∧
+    objektiverTatbestand ⟨2026, 6, 1⟩ { beispielZ3 with maengelbehebungNichtErfuellt := false } false = some false ∧
+    objektiverTatbestand ⟨2026, 6, 1⟩ { beispielZ3 with stellung := .keineRettungsorganisation } false = some false ∧
+    objektiverTatbestand ⟨2026, 6, 1⟩ beispielZ4 false = some true ∧
+    objektiverTatbestand ⟨2026, 6, 1⟩ { beispielZ4 with vorsaetzlich := false } false = some false ∧
+    objektiverTatbestand ⟨2026, 6, 1⟩ { beispielZ4 with ohneNotwendigkeit := false } false = some false ∧
+    objektiverTatbestand ⟨2026, 6, 1⟩ { beispielZ4 with rettungsereignisVeranlasst := false } false = some false := by
+  decide
 
 end AustrianLawLean.NoeRDG.Rettungsdienst

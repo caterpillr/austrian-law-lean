@@ -1,9 +1,13 @@
+import AustrianLawLean.Grundlagen.Datum
 /-!
 # Kärntner Rettungsdienstgesetz (K-RDG): Verlässlichkeit der Vertreter, Rettungsbeitrag, Kostenanteil, Strafrahmen (§ 5, § 9, § 9a, § 9b, § 12 K-RDG)
 
 Fassung: RIS, Landesrecht Kärnten, Fassung vom 22. Dezember 2026 (abgefragt am 22. Dezember 2026), CC BY 4.0.
 Kärntner Rettungsdienstgesetz – K-RDG, LGBl. Nr. 96/1992, zuletzt geändert durch LGBl. Nr. 63/2024 (Gesetzesnummer `10000150`).
 Dokumentnummern (Landesnummern, NOR): § 5 `LKT40010106`, § 9 `LKT40019796`, § 9a `LKT40019797`, § 9b `LKT40019795`, § 12 `LKT12002250`.
+
+**Geltung:** Die Antworten gelten für Sachverhalte ab dem 7. August 2024; davor nicht erfasst. §§ 9 und 9a in der verwendeten Fassung
+(LGBl. Nr. 63/2024, kundgemacht am 6. August 2024) gelten ab diesem Tag, § 9b ab dem 1. Juli 2024; § 5 und § 12 sind älter.
 
 Zitate:
 * **§ 5 Abs 2 lit c K-RDG (Auszug):** „[…] gegen die Verläßlichkeit ihrer Vertreter keine Bedenken bestehen; Verläßlichkeit ist
@@ -83,13 +87,21 @@ keine Entdeckung.
 * **§ 11 (Zurechnung als Hilfsorgan der Gemeinde) und § 8 (Verständigungspflicht):** Keine Zahl oder Frist.
 * **§ 12 Abs 1 (Tatbestände) und Abs 3 (Zufluss an die Gemeinde):** Die Tatbestände sind nicht als Rechenregel modelliert; ob ein
   Verhalten „mutwillig“ oder „mißbräuchlich“ ist, ist eine Wertung.
-* **Anlage 1 (Übergangsrecht 2008, 2012, 2015, 2019, 2022):** Die Inkrafttretens- und Übergangsbestimmungen sind abgelaufen; nicht modelliert,
-  außer als Hinweis, dass der Rettungsbeitrag seit 1. Jänner 2020 für nach diesem Zeitpunkt entstehende Kostenanteile gilt (Art XIII Abs 1 LGBl.
-  Nr. 74/2019).
+* **Anlage 1 (Übergangsrecht 2008, 2012, 2015, 2019, 2022):** Die Inkrafttretens- und Übergangsbestimmungen sind abgelaufen; nicht modelliert.
 -/
 -- Modultabelle: §§ 5, 9, 9a, 9b, 12 K-RDG | `verlaesslichkeitJedenfallsAusgeschlossen`, `ktnrdg_verteilung_summe`, `gemeindeanteilCent`, `geldstrafeHoechstens`
 
 namespace AustrianLawLean.KtnRDG.Rettungsdienst
+
+open AustrianLawLean.Grundlagen
+
+/-- Ab diesem Tag gelten §§ 9 und 9a in der verwendeten Fassung LGBl. Nr. 63/2024 (kundgemacht am 6. August 2024). -/
+def geltungsbeginn : Datum := ⟨2024, 8, 7⟩
+
+/-- Die einzige Stelle, an der der Geltungsbeginn wirkt: Für einen Sachverhalt vor `geltungsbeginn` gibt es keine Antwort. -/
+def geltend {α : Type} (tag : Datum) (antwort : α) : Option α :=
+  if Datum.le geltungsbeginn tag then some antwort else none
+
 
 /-- Eine gerichtliche Verurteilung (§ 5 Abs 2 lit c K-RDG). Die Felder sind Tatsachen ohne Voreinstellung: Vorsatz, Dauer der
 Freiheitsstrafe in Monaten (Lesart: ‚mehr als einjährig‘ = mehr als zwölf Monate), Verurteilung durch ein inländisches Gericht und
@@ -112,44 +124,55 @@ mehrerer mit Vorsatz begangener strafbarer Handlungen zu einer mehr als einjähr
 Die Regel nennt einen hinreichenden Grund: Sie sagt, wann die Verlässlichkeit jedenfalls ausgeschlossen ist, nicht, wann sie gegeben
 ist; ist sie nicht erfüllt, bleibt die Verlässlichkeit nach dem Wortlaut offen (Wertung, nicht modelliert). Jede einzelne Verurteilung wird
 für sich betrachtet; mehrere werden nicht zusammengerechnet (Lesart). -/
-def verlaesslichkeitJedenfallsAusgeschlossen (vs : List Verurteilung) : Bool :=
-  vs.any (fun v => (v.vertretungsberechtigt || v.bereichsbeauftragter) && v.inlaendischesGericht && v.vorsatz && 12 < v.freiheitsstrafeMonate)
+def verlaesslichkeitJedenfallsAusgeschlossen (tag : Datum) (vs : List Verurteilung) : Option Bool :=
+  geltend tag
+    (vs.any (fun v => (v.vertretungsberechtigt || v.bereichsbeauftragter) && v.inlaendischesGericht && v.vorsatz && 12 < v.freiheitsstrafeMonate))
 
 /-- Grenze: zwölf Monate mit Vorsatz erfüllen die Regel nicht, dreizehn schon. -/
 theorem ktnrdg_verlaesslichkeit_grenze :
-    verlaesslichkeitJedenfallsAusgeschlossen [beispielVerurteilung true 12] = false ∧
-      verlaesslichkeitJedenfallsAusgeschlossen [beispielVerurteilung true 13] = true := by decide
+    verlaesslichkeitJedenfallsAusgeschlossen ⟨2026, 6, 1⟩ [beispielVerurteilung true 12] = some false ∧
+      verlaesslichkeitJedenfallsAusgeschlossen ⟨2026, 6, 1⟩ [beispielVerurteilung true 13] = some true := by decide
+
+/-- Geltungsbeginn, beide Seiten. -/
+theorem ktnrdg_geltungsbeginn_grenze :
+    verlaesslichkeitJedenfallsAusgeschlossen ⟨2024, 8, 6⟩ [beispielVerurteilung true 13] = none ∧
+      verlaesslichkeitJedenfallsAusgeschlossen ⟨2024, 8, 7⟩ [beispielVerurteilung true 13] = some true := by decide
 
 /-- Ohne Vorsatz greift die Regel nicht (sie verlangt Vorsatz). -/
 theorem fahrlaessig_nicht_jedenfalls_ausgeschlossen :
-    verlaesslichkeitJedenfallsAusgeschlossen [beispielVerurteilung false 24] = false := by decide
+    verlaesslichkeitJedenfallsAusgeschlossen ⟨2026, 6, 1⟩ [beispielVerurteilung false 24] = some false := by decide
 
 /-- Zwei Verurteilungen zu je sieben Monaten erfüllen die Regel nach dem Modell nicht (keine Zusammenrechnung, Lesart). -/
 theorem zwei_kurze_nicht_ausgeschlossen :
-    verlaesslichkeitJedenfallsAusgeschlossen [beispielVerurteilung true 7, beispielVerurteilung true 7] = false := by decide
+    verlaesslichkeitJedenfallsAusgeschlossen ⟨2026, 6, 1⟩ [beispielVerurteilung true 7, beispielVerurteilung true 7] = some false := by decide
 
-/-- Satz: Der Ausschluss gilt, sobald eine einzelne Verurteilung die Bedingung erfüllt, egal wo sie in der Liste steht. -/
-theorem ausschluss_durch_eine_verurteilung (vs : List Verurteilung) (v : Verurteilung)
-    (hmem : v ∈ vs) (hv : v.vertretungsberechtigt = true) (hi : v.inlaendischesGericht = true) (h : v.vorsatz = true)
-    (hm : 12 < v.freiheitsstrafeMonate) :
-    verlaesslichkeitJedenfallsAusgeschlossen vs = true := by
-  unfold verlaesslichkeitJedenfallsAusgeschlossen
-  exact List.any_eq_true.mpr ⟨v, hmem, by simp [hv, hi, h, hm]⟩
+/-- Satz: Ab dem Geltungsbeginn gilt der Ausschluss, sobald eine einzelne Verurteilung die Bedingung erfüllt, egal wo sie in der Liste
+steht. -/
+theorem ausschluss_durch_eine_verurteilung (tag : Datum) (hg : Datum.le geltungsbeginn tag = true) (vs : List Verurteilung)
+    (v : Verurteilung) (hmem : v ∈ vs) (hv : v.vertretungsberechtigt = true) (hi : v.inlaendischesGericht = true)
+    (h : v.vorsatz = true) (hm : 12 < v.freiheitsstrafeMonate) :
+    verlaesslichkeitJedenfallsAusgeschlossen tag vs = some true := by
+  unfold verlaesslichkeitJedenfallsAusgeschlossen geltend
+  have : vs.any (fun v => (v.vertretungsberechtigt || v.bereichsbeauftragter) && v.inlaendischesGericht && v.vorsatz &&
+      12 < v.freiheitsstrafeMonate) = true := List.any_eq_true.mpr ⟨v, hmem, by simp [hv, hi, h, hm]⟩
+  simp [hg, this]
 
-example : verlaesslichkeitJedenfallsAusgeschlossen [beispielVerurteilung false 3, beispielVerurteilung true 13] = true :=
-  ausschluss_durch_eine_verurteilung _ (beispielVerurteilung true 13) (List.mem_cons_of_mem _ (List.mem_cons_self ..)) rfl rfl rfl
-    (by decide)
+example : verlaesslichkeitJedenfallsAusgeschlossen ⟨2026, 6, 1⟩ [beispielVerurteilung false 3, beispielVerurteilung true 13] = some true :=
+  ausschluss_durch_eine_verurteilung _ (by decide) _ (beispielVerurteilung true 13) (List.mem_cons_of_mem _ (List.mem_cons_self ..))
+    rfl rfl rfl (by decide)
 
 /-- Der Bereichsbeauftragte zählt auch ohne Vertretungsberechtigung; wer weder das eine noch das andere ist, zählt nicht. -/
-example : verlaesslichkeitJedenfallsAusgeschlossen
-      [{ beispielVerurteilung true 13 with vertretungsberechtigt := false, bereichsbeauftragter := true }] = true ∧
-    verlaesslichkeitJedenfallsAusgeschlossen [{ beispielVerurteilung true 13 with vertretungsberechtigt := false }] = false := by
+example : verlaesslichkeitJedenfallsAusgeschlossen ⟨2026, 6, 1⟩
+      [{ beispielVerurteilung true 13 with vertretungsberechtigt := false, bereichsbeauftragter := true }] = some true ∧
+    verlaesslichkeitJedenfallsAusgeschlossen ⟨2026, 6, 1⟩ [{ beispielVerurteilung true 13 with vertretungsberechtigt := false }]
+      = some false := by
   decide
 
 /-- Nicht-Leerheit: eine Verurteilung durch ein ausländisches Gericht schließt nach der Regel nicht aus (der Text verlangt ein
 inländisches Gericht). -/
 theorem auslaendisches_gericht_nicht_ausgeschlossen :
-    verlaesslichkeitJedenfallsAusgeschlossen [{ beispielVerurteilung true 24 with inlaendischesGericht := false }] = false := by decide
+    verlaesslichkeitJedenfallsAusgeschlossen ⟨2026, 6, 1⟩ [{ beispielVerurteilung true 24 with inlaendischesGericht := false }]
+      = some false := by decide
 
 /-- § 9 Abs 1 K-RDG: Stammbetrag je Einwohner in Cent, Vorhaltungsbeitrag 3,60 Euro (360 Cent) und Verteilungsbeitrag 7,86 Euro (786 Cent).
 Die jährlich gültigen Beträge nach § 9 Abs 4 stehen in einer Verordnung und sind nicht gemodelt. -/
@@ -158,10 +181,10 @@ def vorhaltungsbeitragCent : Nat := 360
 def verteilungsbeitragCent : Nat := 786
 
 /-- Rettungsbeitrag je Einwohner nach dem Wortlaut des § 9 Abs 1 K-RDG (Summe der beiden Stammbeträge, in Cent). -/
-def stammbetragJeEinwohner : Nat := vorhaltungsbeitragCent + verteilungsbeitragCent
+def stammbetragJeEinwohner (tag : Datum) : Option Nat := geltend tag (vorhaltungsbeitragCent + verteilungsbeitragCent)
 
 /-- Satz: Die beiden Stammbeträge ergeben 11,46 Euro je Einwohner (1 146 Cent). Ausgewiesen: Summe von Konstanten. -/
-theorem stammbetrag_summe : stammbetragJeEinwohner = 1146 := by decide
+theorem stammbetrag_summe : stammbetragJeEinwohner ⟨2026, 6, 1⟩ = some 1146 := by decide
 
 /-- § 9 Abs 5 Z 2 K-RDG: Verteilung des Verteilungsbeitrags, in Promille des Verteilungsbeitrags. Allgemeiner Dienst 87 v.H. (870 ‰),
 besondere Dienste 13 v.H. (130 ‰). -/
@@ -182,35 +205,38 @@ theorem besondere_summe : besondereAufteilung.foldl (· + ·) 0 = 1000 := by dec
 /-- § 9a Abs 1 und § 9b Abs 1 K-RDG: Die Gemeinden erstatten zusammen 50 v.H. der Kosten (in Cent); den Anteil jeder einzelnen Gemeinde
 bestimmt die gewichtete Volkszahl (§ 9a Abs 2, nicht modelliert). Bei ungeradem Betrag wird abgerundet; die Rundung ist nicht im Gesetz
 geregelt (Lesart). -/
-def gemeindeanteilCent (kostenCent : Nat) : Nat :=
-  kostenCent / 2
+def gemeindeanteilCent (tag : Datum) (kostenCent : Nat) : Option Nat :=
+  geltend tag (kostenCent / 2)
 
 /-- Der Gemeindeanteil ist nie größer als der Restanteil des Landes (beide Teile ergeben die Kosten). -/
-theorem gemeindeanteil_nicht_mehr_als_land (k : Nat) :
-    gemeindeanteilCent k ≤ k - gemeindeanteilCent k := by
-  unfold gemeindeanteilCent
-  omega
+theorem gemeindeanteil_nicht_mehr_als_land (tag : Datum) (k g : Nat) (h : gemeindeanteilCent tag k = some g) : g ≤ k - g := by
+  unfold gemeindeanteilCent geltend at h
+  split at h
+  · injection h with h
+    omega
+  · cases h
 
-/-- Bei geradem Betrag ist der Gemeindeanteil genau die Hälfte der Kosten. -/
-theorem gemeindeanteil_gerade (k : Nat) (h : k % 2 = 0) : 2 * gemeindeanteilCent k = k := by
-  unfold gemeindeanteilCent
-  omega
+/-- Bei geradem Betrag ist der Gemeindeanteil ab dem Geltungsbeginn genau die Hälfte der Kosten. -/
+theorem gemeindeanteil_gerade (tag : Datum) (hg : Datum.le geltungsbeginn tag = true) (k : Nat) (h : k % 2 = 0) :
+    ∃ g, gemeindeanteilCent tag k = some g ∧ 2 * g = k := by
+  refine ⟨k / 2, ?_, by omega⟩
+  simp [gemeindeanteilCent, geltend, hg]
 
-example : gemeindeanteilCent 100001 ≤ 100001 - gemeindeanteilCent 100001 := gemeindeanteil_nicht_mehr_als_land _
-example : 2 * gemeindeanteilCent 100000 = 100000 := gemeindeanteil_gerade _ rfl
+example : (50000 : Nat) ≤ 100001 - 50000 := gemeindeanteil_nicht_mehr_als_land ⟨2026, 6, 1⟩ 100001 50000 (by decide)
+example : ∃ g, gemeindeanteilCent ⟨2026, 6, 1⟩ 100000 = some g ∧ 2 * g = 100000 := gemeindeanteil_gerade _ (by decide) _ rfl
 
 /-- Beispiel: 1 000,00 Euro Kosten ergeben 500,00 Euro für die Gemeinde. -/
-example : gemeindeanteilCent 100000 = 50000 := by decide
+example : gemeindeanteilCent ⟨2026, 6, 1⟩ 100000 = some 50000 := by decide
 
 /-- § 12 Abs 2 K-RDG: Geldstrafe bis 2 180 Euro, in Cent 218 000 (nur eine Obergrenze; eine Untergrenze nennt die Vorschrift nicht). -/
 def geldstrafeMaxCent : Nat := 218000
 
 /-- Die Geldstrafe ist nach oben begrenzt. -/
-def geldstrafeHoechstens (cent : Nat) : Bool :=
-  cent ≤ geldstrafeMaxCent
+def geldstrafeHoechstens (tag : Datum) (cent : Nat) : Option Bool :=
+  geltend tag (cent ≤ geldstrafeMaxCent)
 
 /-- Grenze der Obergrenze: 218 000 Cent zulässig, 218 001 nicht. -/
 theorem geldstrafe_hoechstens :
-    geldstrafeHoechstens 218000 = true ∧ geldstrafeHoechstens 218001 = false := by decide
+    geldstrafeHoechstens ⟨2026, 6, 1⟩ 218000 = some true ∧ geldstrafeHoechstens ⟨2026, 6, 1⟩ 218001 = some false := by decide
 
 end AustrianLawLean.KtnRDG.Rettungsdienst

@@ -75,6 +75,20 @@
       "dateien": [
         "AustrianLawLean/StmkRDG/Rettungsdienst.lean"
       ]
+    },
+    {
+      "kurz": "StRDG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000433",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40035701",
+      "hash": "sha256:09e7e391469bcdd89d26edd50bdbd15863fb75575a5aa1ea6e695433ef0afeb5",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StmkRDG/Rettungsdienst.lean"
+      ]
     }
   ]
 }
