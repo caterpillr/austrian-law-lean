@@ -87,4 +87,39 @@ theorem frage_tod_vorauszahlung :
     erstattungBeiTod 300000 30 10 = 200000 := by
   decide
 
+open KSchG.Heimvertrag in
+/-- **Frage:** Mein Vater stört den Heimbetrieb schwer. Das Heim hat ihn ermahnt und mit ihm gesprochen, aber keine
+    zumutbare Behandlung organisiert. Darf es trotzdem kündigen?
+    **Antwort:** Nein, unter der Annahme, dass die Behandlung dem Heim zumutbar war: Der OGH (7 Ob 102/16z, nach
+    ErläutRV 202 BlgNR XXII. GP) verlangt, dass der Träger alle ihm zumutbaren Maßnahmen ergriffen hat, im Allgemeinen auch eine
+    medizinische, psychotherapeutische oder psychologische Behandlung. -/
+theorem frage_stoerung_massnahme_unterlassen (w : Grundlagen.Wertung.Wertung) :
+    grundLiegtVorW
+      { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := true, alleZumutbarenErgriffen := .nein,
+        unzumutbar := w, kuendigungsMonat := 5 } = .nein :=
+  unterlassene_massnahme_kein_grund _ rfl rfl
+
+open KSchG.Heimvertrag in
+/-- **Frage:** Es gab gegen die Störungen gar keine Maßnahme, die dem Heim zumutbar gewesen wäre. Kann es kündigen, obwohl
+    es keine ergriffen hat?
+    **Antwort:** Offen. Nach dem OGH (7 Ob 102/16z) und den Materialien kommt es darauf an, dass alle zumutbaren Maßnahmen ergriffen wurden; der Wortlaut spricht
+    von ‚ergriffenen‘ Maßnahmen. Eine Entscheidung dazu fand sich nicht. Die übrigen Voraussetzungen sind im Beispiel
+    angenommen. -/
+theorem frage_stoerung_keine_massnahme_moeglich :
+    pruefeKuendigung
+      { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := false, alleZumutbarenErgriffen := .ja,
+        ohnePflegezusage := .ja, unzumutbar := .ja, kuendigungsMonat := 5 } = .wichtigerGrundOffen := by
+  decide
+
+open KSchG.Heimvertrag in
+/-- **Frage:** Das Heim hat meiner Mutter vertraglich besondere Pflege zugesagt, die auch ihr störendes Verhalten auffangen
+    soll. Darf es ihr wegen dieses Verhaltens kündigen?
+    **Antwort:** Nein, unter der Annahme, dass die Zusage so weit reicht: Nach OGH 7 Ob 102/16z (und ErläutRV 202 BlgNR XXII. GP) kann sich der
+    Träger dann nicht auf § 27i Abs 1 Z 3 berufen. Im Wortlaut steht das nicht. -/
+theorem frage_stoerung_pflegezusage :
+    pruefeKuendigung
+      { grund := .stoerung, ermahnung := some ermahnungOk, abhilfeErgriffen := true, alleZumutbarenErgriffen := .ja,
+        ohnePflegezusage := .nein, unzumutbar := .ja, kuendigungsMonat := 5 } = .keinWichtigerGrund := by
+  decide
+
 end AustrianLawLean.Fragen.Pflege
