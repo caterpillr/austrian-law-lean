@@ -37,7 +37,8 @@ die Verfahrensbestimmungen der §§ 10 bis 16 (Abs 2x Satz 3) an den Tag der Han
 ## Spannungen
 
 **Wortlautfragen:**
-* Abs 2x nennt nur ein Inkrafttreten (1. April 2026, verschoben auf 1. Jänner 2027), keine Anwendungsregel für §§ 10 bis 16. `verfahrensfassung` folgt der Rechtsprechung zum Verfahrensrecht (Tag der Handlung).
+* Abs 2x Satz 3 nennt für § 7 Abs 3 und §§ 10 bis 16 den 1. April 2026; verschoben (BGBl. II Nr. 75/2026 § 1) sind nur §§ 10 bis 13, 15 und 16,
+  die Aufhebung des § 7 Abs 3 wirkt seit 1. April 2026 (`Regel.jahresbetraege2026`). Abs 2x nennt für §§ 10 bis 16 nur ein Inkrafttreten, keine Anwendungsregel. `verfahrensfassung` folgt der Rechtsprechung zum Verfahrensrecht (Tag der Handlung).
 * § 15 Abs 1 in der Fassung ab 2027 verweist weiter auf die Bestätigung »gemäß § 11 Abs. 3«; in der neuen Fassung steht die Bestätigung in § 11 Abs 4 (Befund in
   `GrEStG/Selbstberechnung`).
 
@@ -148,6 +149,12 @@ inductive Regel where
   | stiftungen2026
   /-- Abs 2x Satz 2: § 9 Z 3 idF BGBl. I Nr. 97/2025 (materiell, keine Anwendungsregel: Entstehung). -/
   | schuldner2026
+  /-- Abs 2x Satz 1: § 4 Abs 4 und § 7 Abs 2 idF BGBl. I Nr. 97/2025, „mit dem der Kundmachung folgenden Tag“; das Datum steht nicht im Text,
+      sondern als Inkrafttreten am Dokument `NOR40273537` (§ 4) im RIS. -/
+  | novelle2025
+  /-- Abs 2x Satz 3: § 7 Abs 3 idF BGBl. I Nr. 97/2025 (aufgehoben) ab 1. April 2026. Die GV-Verfahrensverordnung (BGBl. II Nr. 75/2026 § 1)
+      verschiebt nur §§ 10 bis 13, 15 und 16, nicht § 7 Abs 3. -/
+  | jahresbetraege2026
   /-- Abs 2x Satz 3 und Anm. 1: §§ 10 bis 16 idF BGBl. I Nr. 97/2025, verschoben (nur Inkrafttreten). -/
   | verfahren2027
   deriving DecidableEq, Repr
@@ -179,6 +186,8 @@ def stichtag : Regel → Datum
   | .budgetbegleitgesetz2025 => ⟨2025, 7, 1⟩
   | .stiftungen2026 => ⟨2026, 1, 1⟩
   | .schuldner2026 => ⟨2026, 1, 1⟩
+  | .novelle2025 => ⟨2025, 12, 24⟩
+  | .jahresbetraege2026 => ⟨2026, 4, 1⟩
   | .verfahren2027 => ⟨2027, 1, 1⟩
 
 /-- Woran die Regel anknüpft. -/
@@ -186,11 +195,11 @@ def anknuepfung : Regel → Anknuepfung
   | .stammfassung | .selbstberechnungsbefugnis2000 | .grundstueckswert2001 | .freigrenze2002 => .verwirklichung
   | .selbstberechnung1999 | .selbstberechnungsverfahren2013 | .selbstberechnungsverfahren2015 => .selbstberechnung
   | .verfahren2002 | .schenkungsmeldegesetz2008 | .stiftungen2012 | .erklaerung2013 | .gemeinnuetzigkeit2016
-  | .abgabenaenderung2024 | .budgetbegleitgesetz2025 | .stiftungen2026 | .befreiungZ4ab2020 | .schuldner2026 | .jahressteuergesetz2018 => .steuerschuld
+  | .abgabenaenderung2024 | .budgetbegleitgesetz2025 | .stiftungen2026 | .befreiungZ4ab2020 | .schuldner2026 | .novelle2025 | .jahressteuergesetz2018 => .steuerschuld
   | .reform2014 | .landwirtschaft2015 => .verwirklichungOderSteuerschuld
   | .reform2016 => .verwirklichungOderTod
   | .erbschaft2008 | .befreiungZ7a2016 => .tod
-  | .verfahrensaenderung2011 | .organisationsreform2020 | .verfahren2027 => .inkrafttreten
+  | .verfahrensaenderung2011 | .organisationsreform2020 | .jahresbetraege2026 | .verfahren2027 => .inkrafttreten
 
 /-- Die Ereignistage eines Falls; `none`: nicht angegeben oder nicht eingetreten. -/
 structure Fall where
@@ -213,7 +222,7 @@ private def oder (a b : Option Bool) : Option Bool :=
 /-- Gilt die neue Regel für diesen Fall? `none`: der maßgebliche Tag fehlt. Die Übergangsregeln des § 18; weitere Stichtage
     stehen an ihrem Tatbestand (`Steuerschuld.entstehung`, `Erklaerung.erklaerungsFrist`, `Rueckabwicklung.nichtfestsetzung`). §§ 10 bis 16 über
     `verfahrensfassung`.
-    @key 10004531/p18/abs1/satz1, 10004531/p18/abs2/satz1, 10004531/p18/abs2a, 10004531/p18/abs2b, 10004531/p18/abs2c, 10004531/p18/abs2d, 10004531/p18/abs2e/satz1, 10004531/p18/abs2f/satz1, 10004531/p18/abs2f/satz3, 10004531/p18/abs2h/satz1, 10004531/p18/abs2r, 10004531/p18/abs2i/satz1, 10004531/p18/abs2i/satz2, 10004531/p18/abs2l/satz2, 10004531/p18/abs2p/satz2, 10004531/p18/abs2s, 10004531/p18/abs2t/satz1, 10004531/p18/abs2t/z2, 10004531/p18/abs2j, 10004531/p18/abs2k, 10004531/p18/abs2l/satz1, 10004531/p18/abs2m/satz1, 10004531/p18/abs2n/satz1, 10004531/p18/abs2o, 10004531/p18/abs2p/satz1, 10004531/p18/abs2q, 10004531/p18/abs2u/satz1, 10004531/p18/abs2v, 10004531/p18/abs2w/satz1, 10004531/p18/abs2x/satz2, 10004531/p18/abs2x/satz3, 10004531/p18/abs2e/satz3, 10004531/p18/abs2f/satz2, 10004531/p18/abs2h/satz2, 10004531/p18/abs2w/satz2 -/
+    @key 10004531/p18/abs1/satz1, 10004531/p18/abs2/satz1, 10004531/p18/abs2a, 10004531/p18/abs2b, 10004531/p18/abs2c, 10004531/p18/abs2d, 10004531/p18/abs2e/satz1, 10004531/p18/abs2f/satz1, 10004531/p18/abs2f/satz3, 10004531/p18/abs2h/satz1, 10004531/p18/abs2r, 10004531/p18/abs2i/satz1, 10004531/p18/abs2i/satz2, 10004531/p18/abs2l/satz2, 10004531/p18/abs2p/satz2, 10004531/p18/abs2s, 10004531/p18/abs2t/satz1, 10004531/p18/abs2t/z2, 10004531/p18/abs2j, 10004531/p18/abs2k, 10004531/p18/abs2l/satz1, 10004531/p18/abs2m/satz1, 10004531/p18/abs2n/satz1, 10004531/p18/abs2o, 10004531/p18/abs2p/satz1, 10004531/p18/abs2q, 10004531/p18/abs2u/satz1, 10004531/p18/abs2v, 10004531/p18/abs2w/satz1, 10004531/p18/abs2x/satz1, 10004531/p18/abs2x/satz2, 10004531/p18/abs2x/satz3, 10004531/p18/abs2e/satz3, 10004531/p18/abs2f/satz2, 10004531/p18/abs2h/satz2, 10004531/p18/abs2w/satz2 -/
 def neu (r : Regel) (f : Fall) : Option Bool :=
   match anknuepfung r with
   | .verwirklichung => ab (stichtag r) f.verwirklicht
@@ -271,6 +280,9 @@ theorem grestg_uebergang_grenztage :
     neu .reform2016 ⟨some ⟨2015, 12, 31⟩, none, none, some ⟨2016, 1, 1⟩, none⟩ = some true ∧
     neu .verfahren2027 ⟨none, none, none, none, some ⟨2026, 12, 31⟩⟩ = some false ∧
     neu .verfahren2027 ⟨none, none, none, none, some ⟨2027, 1, 1⟩⟩ = some true ∧
+    neu .novelle2025 (nurSchuld ⟨2025, 12, 23⟩) = some false ∧ neu .novelle2025 (nurSchuld ⟨2025, 12, 24⟩) = some true ∧
+    neu .jahresbetraege2026 ⟨none, none, none, none, some ⟨2026, 3, 31⟩⟩ = some false ∧
+    neu .jahresbetraege2026 ⟨none, none, none, none, some ⟨2026, 4, 1⟩⟩ = some true ∧
     neu .stammfassung (nurSchuld ⟨2026, 1, 1⟩) = none := by
   decide
 
@@ -482,7 +494,7 @@ theorem stichtage_laut_text :
     stichtag .reform2016 = ⟨2016, 1, 1⟩ ∧ stichtag .befreiungZ7a2016 = ⟨2016, 1, 1⟩ ∧ stichtag .gemeinnuetzigkeit2016 = ⟨2016, 1, 1⟩ ∧
     stichtag .befreiungZ4ab2020 = ⟨2020, 1, 1⟩ ∧ stichtag .jahressteuergesetz2018 = ⟨2018, 8, 15⟩ ∧ stichtag .organisationsreform2020 = ⟨2020, 7, 1⟩ ∧
     stichtag .abgabenaenderung2024 = ⟨2024, 1, 1⟩ ∧ stichtag .stiftungen2026 = ⟨2026, 1, 1⟩ ∧ stichtag .schuldner2026 = ⟨2026, 1, 1⟩ ∧
-    stichtag .verfahren2027 = ⟨2027, 1, 1⟩ := by
+    stichtag .novelle2025 = ⟨2025, 12, 24⟩ ∧ stichtag .jahresbetraege2026 = ⟨2026, 4, 1⟩ ∧ stichtag .verfahren2027 = ⟨2027, 1, 1⟩ := by
   decide
 
 /-- Grenzen der Wahlrechte und des offenen Falls: ein fehlender Tag entscheidet nicht, der Stichtag selbst ist kein alter Vorfall. -/
@@ -565,7 +577,6 @@ theorem strafbestimmung_beispiele :
     @nicht-modelliert 10004531/p18/abs2u/satz2: Inkrafttreten am Tag nach der Kundmachung, der im Text nicht steht.
     @nicht-modelliert 10004531/p18/abs2w/satz3: Klarstellung: das Inkrafttreten verwirklicht keinen Erwerbsvorgang.
     @nicht-modelliert 10004531/p18/abs2w/satz9: Ende der Fundstellenangabe des Satzes davor.
-    @nicht-modelliert 10004531/p18/abs2x/satz1: Inkrafttreten am Tag nach der Kundmachung, der im Text nicht steht.
     @nicht-modelliert 10004531/p18/abs2x/satz4: Verordnungen dürfen ab der Kundmachung erlassen werden; Verordnungsrecht.
     @nicht-modelliert 10004531/p18/abs2x/satz5: Frühester Anwendungstag der Verordnungen; Verordnungsrecht.
     @nicht-modelliert 10004531/p18/abs3: Verweisungen anderer Gesetze auf das GrEStG 1955 und dynamische Verweisung auf das GGG.

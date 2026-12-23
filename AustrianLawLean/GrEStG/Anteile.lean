@@ -1,5 +1,6 @@
 import AustrianLawLean.GrEStG.Steuer
 import AustrianLawLean.GrEStG.Uebergang
+import AustrianLawLean.Grundlagen.Wertung
 
 /-!
 # Grunderwerbsteuer bei Gesellschaften: Gesellschafterwechsel und Anteilsvereinigung (GrEStG § 1 Abs 3 bis 5, § 4 Abs 3 und 4, § 7 Abs 1 Z 2 lit c, § 9 Z 3)
@@ -133,13 +134,14 @@ Rechtssätze betreffen größtenteils die Fassung bis 30. Juni 2025.
   Betracht kommt.
 
 **Annahmen:** (1) Anteile in Promille aller Anteile (75 Prozent = 750), Beträge in Cent, die Steuer
-wird abgerundet. (2) Zeitpunkte sind ganze Monate; „innerhalb von sieben Jahren“ heißt im Modell „höchstens
+wird einmal am Ende nach § 204 Abs 1 BAO gerundet (`Steuer.runden`). `steuer` rechnet die Fassung ab 1. Juli 2025 nach dem Tag der Steuerschuld;
+davor kein Ergebnis (die frühere Rechnung hat `GrEStG/Tarif`). `bemessung` und `satzPromille` sind die Größen dieser Fassung. (2) Zeitpunkte sind ganze Monate; „innerhalb von sieben Jahren“ heißt im Modell „höchstens
 84 Monate nach dem Beginn des Fensters“; die tagesgenaue Rechnung ist nicht modelliert. (3) Der
 Aufrufer zählt jeden Anteil nur einmal (geht derselbe Anteil mehrfach über, ist das nicht erkennbar).
 (4) Ob eine Erwerbergruppe vorliegt (einheitliche Leitung, beherrschender Einfluss), ob alle
 Gesellschafter zum begünstigten Personenkreis gehören und ob eine Immobiliengesellschaft vorliegt,
 sind Eingaben bzw. (für die Immobiliengesellschaft) die zwei Kriterien des Gesetzes; sie sind dort
-mit „insbesondere“ nicht abschließend. (5) Das Grundstück gehört zum Gesellschaftsvermögen (Z 8) und
+mit „insbesondere“ nicht abschließend: ist keines erfüllt, entscheidet die Wertung `sonstigerSchwerpunkt` (Standard offen). (5) Das Grundstück gehört zum Gesellschaftsvermögen (Z 8) und
 der Gesellschafterbestand vor dem 1. Juli 2025 ist nach § 18 Abs 2w unbeachtlich: beides ist Eingabe.
 
 ## Mutationstest
@@ -151,6 +153,8 @@ der Gesellschafterbestand vor dem 1. Juli 2025 ist nach § 18 Abs 2w unbeachtlic
 * Rechtsvorgänge nach Umgründungssteuergesetz (§ 4 Abs 3 Z 2, Abs 4 und § 7 Abs 1 Z 2 lit c nennen
   sie, hier nur § 1 Abs 3), das Außerachtlassen von Umgründungen innerhalb einer Erwerbergruppe
   (Z 5), Genossenschaften (Z 9) und die gesonderte Beurteilung jedes Grundstücks (Z 8 Satz 1).
+* Die Berechnung der beiden Anteile selbst: was keine betrieblichen Zwecke sind (§ 4 Abs 4 Z 1 Satz 2) und die anteilige Berücksichtigung
+  gemischt genutzter Grundstücke (Schlussteil); die Anteile sind Eingaben, die das schon berücksichtigen.
 * Die Wertermittlung: Grundstückswert (§ 6 Abs 4) und gemeiner Wert (§ 10 BewG 1955) sind Eingaben.
   Land- und forstwirtschaftliche Grundstücke, die Freigrenze des § 3 Abs 1 Z 1 lit a, Befreiungen
   des § 3, Selbstberechnung, Fälligkeit und Anzeigepflichten.
@@ -165,7 +169,12 @@ Keine Rechtsauskunft. Siehe README.
 
 -- Modultabelle: § 1 Abs 3 bis 5, § 4 Abs 3 und 4, § 7 Abs 1 Z 2 lit c, § 9 Z 3 GrEStG (Share Deal, 75 Prozent seit 1. 7. 2025), VwGH Ra 2021/16/0082, Ro 2022/16/0023 | `schwelle_gesenkt`, `achtzig_prozent_loest_aus`, `stueckweise_innerhalb_sieben_jahre`, `kette_multipliziert`, `familienausnahme_nie_teurer`
 
+/-! @nicht-modelliert 10004531/p4/abs4/z1/satz2: Was keine betrieblichen Zwecke sind, rechnet das Modell nicht nach; der Anteil ist Eingabe.
+    @nicht-modelliert 10004531/p4/abs4/s1: Anteilige Berücksichtigung gemischt genutzter Grundstücke; der Anteil ist Eingabe. -/
+
 namespace AustrianLawLean.GrEStG.Anteile
+
+open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## Schwellen und Fristen -/
 
@@ -293,14 +302,16 @@ structure Gesellschaft where
   vermoegenGrundstuecke : Nat
   /-- Anteil der Einkünfte aus Veräußerung, Vermietung oder Verwaltung von Grundstücken (Promille). -/
   einkuenfteGrundstuecke : Nat
+  /-- § 4 Abs 4 Satz 3: liegt der Schwerpunkt aus anderen Umständen bei Veräußerung, Vermietung oder Verwaltung von Grundstücken? Nur
+      entscheidend, wenn keines der beiden Kriterien erfüllt ist. -/
+  sonstigerSchwerpunkt : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 4 Satz 3 und 4: Erfüllt die Gesellschaft eines der beiden Kriterien („überwiegend“, also
-    mehr als die Hälfte)? Die Kriterien sind im Gesetz nur Beispiele („insbesondere“); das Modell
-    prüft nur diese.
-    @key 10004531/p4/abs4/satz3, 10004531/p4/abs4/satz4, 10004531/p4/abs4/z1/satz1, 10004531/p4/abs4/z1/satz2, 10004531/p4/abs4/z2, 10004531/p4/abs4/s1 -/
-def immobiliengesellschaft (g : Gesellschaft) : Bool :=
-  decide (500 < g.vermoegenGrundstuecke) || decide (500 < g.einkuenfteGrundstuecke)
+/-- § 4 Abs 4 Satz 3 und 4: liegt eine Immobiliengesellschaft vor? Ja, wenn eines der beiden Kriterien erfüllt ist („überwiegend“, also mehr
+    als die Hälfte); sonst entscheidet der übrige Schwerpunkt, denn die Kriterien gelten nur „insbesondere“.
+    @key 10004531/p4/abs4/satz3, 10004531/p4/abs4/satz4, 10004531/p4/abs4/z1/satz1, 10004531/p4/abs4/z2 -/
+def immobiliengesellschaft (g : Gesellschaft) : Wertung :=
+  if decide (500 < g.vermoegenGrundstuecke) || decide (500 < g.einkuenfteGrundstuecke) then .ja else g.sonstigerSchwerpunkt
 
 /-- Ein Vorgang nach § 1 Abs 3 mit den für die Steuer nötigen Werten (Cent). -/
 structure Vorgang where
@@ -317,23 +328,31 @@ structure Vorgang where
 
 /-- § 4 Abs 4 Satz 1 und 2: Wird vom gemeinen Wert besteuert? Bei einer Immobiliengesellschaft, außer
     wenn alle Gesellschafter dem begünstigten Personenkreis angehören. -/
-def vomGemeinenWert (v : Vorgang) : Bool :=
-  immobiliengesellschaft v.gesellschaft && !v.alleAngehoerige
+def vomGemeinenWert (v : Vorgang) : Wertung :=
+  if v.alleAngehoerige then .nein else immobiliengesellschaft v.gesellschaft
 
-/-- § 4 Abs 3 Z 2 und Abs 4: Bemessungsgrundlage, der Grundstückswert oder der gemeine Wert.
+/-- § 4 Abs 3 Z 2 und Abs 4: Bemessungsgrundlage, der Grundstückswert oder der gemeine Wert; `none`: offen.
     @key 10004531/p4/abs3/z2, 10004531/p4/abs4/satz1 -/
-def bemessung (v : Vorgang) : Nat :=
-  if vomGemeinenWert v then v.gemeinerWert else v.grundstueckswert
+def bemessung (v : Vorgang) : Option Nat :=
+  match vomGemeinenWert v with
+  | .ja => some v.gemeinerWert
+  | .nein => some v.grundstueckswert
+  | .offen => none
 
 /-- § 7 Abs 1 Z 2 lit c: Steuersatz in Promille, 35 (3,5 Prozent) bei einer Immobiliengesellschaft,
-    deren Steuer vom gemeinen Wert zu berechnen ist, sonst 5 (0,5 Prozent).
+    deren Steuer vom gemeinen Wert zu berechnen ist, sonst 5 (0,5 Prozent); `none`: offen.
     @key 10004531/p7/abs1/z2/litc/satz1 -/
-def satzPromille (v : Vorgang) : Nat :=
-  if vomGemeinenWert v then 35 else 5
+def satzPromille (v : Vorgang) : Option Nat :=
+  match vomGemeinenWert v with
+  | .ja => some 35
+  | .nein => some 5
+  | .offen => none
 
-/-- Die Grunderwerbsteuer (Cent) für einen Vorgang nach § 1 Abs 3 (der Tatbestand wird vorausgesetzt):
-    Bemessungsgrundlage mal Satz. -/
-def steuer (v : Vorgang) : Nat := bemessung v * satzPromille v / 1000
+/-- Die Grunderwerbsteuer (Cent) für einen Vorgang nach § 1 Abs 3 (der Tatbestand wird vorausgesetzt), Fassung ab 1. Juli 2025: Bemessungsgrundlage
+    mal Satz, einmal gerundet. `steuerschuld`: Tag ihrer Entstehung. `none`: davor, oder die Immobiliengesellschaft ist offen. -/
+def steuer (v : Vorgang) (steuerschuld : AustrianLawLean.Grundlagen.Datum) : Option Nat :=
+  if AustrianLawLean.Grundlagen.Datum.lt steuerschuld (Uebergang.stichtag .budgetbegleitgesetz2025) then none
+  else (bemessung v).bind fun b => (satzPromille v).map fun s => AustrianLawLean.GrEStG.Steuer.runden (b * s)
 
 /-- § 1 Abs 5 Satz 2: Verwirklicht derselbe Erwerber (dieselbe Erwerbergruppe) nacheinander mehrere
     Vorgänge, wird nur der Teil der Bemessungsgrundlage des späteren Vorgangs besteuert, der die
@@ -466,18 +485,25 @@ theorem schuldner_vor_2026 :
     Vorgang dem begünstigten Personenkreis an, ist die Steuer bei einer Immobiliengesellschaft nie
     höher als ohne diese Ausnahme, sofern der gemeine Wert den Grundstückswert nicht unterschreitet.
     Ohne diese Annahme wäre das nicht gesichert, denn der gemeine Wert kann kleiner sein. -/
-theorem familienausnahme_nie_teurer (v : Vorgang) (h : v.grundstueckswert ≤ v.gemeinerWert) :
-    steuer { v with alleAngehoerige := true } ≤ steuer { v with alleAngehoerige := false } := by
+theorem familienausnahme_nie_teurer (v : Vorgang) (d : AustrianLawLean.Grundlagen.Datum) (h : v.grundstueckswert ≤ v.gemeinerWert)
+    (x y : Nat) (hx : steuer { v with alleAngehoerige := true } d = some x) (hy : steuer { v with alleAngehoerige := false } d = some y) :
+    x ≤ y := by
+  unfold steuer at hx hy
+  split at hx
+  · simp at hx
+  rename_i hd
+  rw [ite_eq_right hd] at hy
   cases hg : immobiliengesellschaft v.gesellschaft <;>
-    simp [steuer, bemessung, satzPromille, vomGemeinenWert, hg]
-  exact Nat.div_le_div_right (by omega)
+    simp [bemessung, satzPromille, vomGemeinenWert, hg, AustrianLawLean.GrEStG.Steuer.runden,
+      AustrianLawLean.EStG.Abzugsteuer.rundeKaufm] at hx hy <;> omega
 
 /-- Familie und Immobiliengesellschaft: Mit der Ausnahme steuert genau 0,5 Prozent des
     Grundstückswerts, ohne sie 3,5 Prozent des gemeinen Werts. -/
-theorem familienausnahme_saetze (v : Vorgang) (hi : immobiliengesellschaft v.gesellschaft = true) :
-    steuer { v with alleAngehoerige := true } = v.grundstueckswert * 5 / 1000 ∧
-    steuer { v with alleAngehoerige := false } = v.gemeinerWert * 35 / 1000 := by
-  simp [steuer, bemessung, satzPromille, vomGemeinenWert, hi]
+theorem familienausnahme_saetze (v : Vorgang) (hi : immobiliengesellschaft v.gesellschaft = .ja) :
+    steuer { v with alleAngehoerige := true } ⟨2026, 3, 1⟩ = some (AustrianLawLean.GrEStG.Steuer.runden (v.grundstueckswert * 5)) ∧
+    steuer { v with alleAngehoerige := false } ⟨2026, 3, 1⟩ = some (AustrianLawLean.GrEStG.Steuer.runden (v.gemeinerWert * 35)) := by
+  have hd : AustrianLawLean.Grundlagen.Datum.lt ⟨2026, 3, 1⟩ (Uebergang.stichtag .budgetbegleitgesetz2025) = false := by decide
+  simp [steuer, hd, bemessung, satzPromille, vomGemeinenWert, hi]
 
 /-- Befund (§ 1 Abs 5 Satz 2): Der spätere Vorgang derselben Erwerber wird nur insoweit besteuert,
     als seine Bemessungsgrundlage die frühere übersteigt; nie mehr als der spätere Betrag. -/
@@ -491,12 +517,18 @@ theorem nachtrag_hoechstens_spaeter (a b : Nat) : nachtrag a b ≤ b ∧ (b ≤ 
     Grundstückswert, 4 000 Euro. Ist die Gesellschaft keine Immobiliengesellschaft (Vermögen
     überwiegend betrieblich genutzt), 0,5 Prozent vom Grundstückswert auch bei Fremden. -/
 theorem beispiel_zinshaus :
-    let g : Gesellschaft := ⟨1000, 1000⟩
+    let g : Gesellschaft := ⟨1000, 1000, .offen⟩
     let v : Vorgang := ⟨80000000, 100000000, g, false⟩
-    immobiliengesellschaft g = true ∧
-    steuer v = 3500000 ∧ steuer { v with alleAngehoerige := true } = 400000 ∧
-    steuer { v with gesellschaft := ⟨200, 300⟩ } = 400000 ∧
-    immobiliengesellschaft ⟨200, 300⟩ = false := by
+    let t : AustrianLawLean.Grundlagen.Datum := ⟨2026, 3, 1⟩
+    immobiliengesellschaft g = .ja ∧
+    steuer v t = some 3500000 ∧ steuer { v with alleAngehoerige := true } t = some 400000 ∧
+    steuer { v with gesellschaft := ⟨200, 300, .nein⟩ } t = some 400000 ∧
+    immobiliengesellschaft ⟨200, 300, .nein⟩ = .nein ∧ immobiliengesellschaft ⟨200, 300, .ja⟩ = .ja ∧
+    immobiliengesellschaft ⟨501, 0, .nein⟩ = .ja ∧ immobiliengesellschaft ⟨500, 501, .nein⟩ = .ja ∧
+    immobiliengesellschaft ⟨500, 500, .nein⟩ = .nein ∧
+    steuer { v with gesellschaft := ⟨200, 300, .offen⟩ } t = none ∧
+    steuer { v with gesellschaft := ⟨200, 300, .offen⟩, alleAngehoerige := true } t = some 400000 ∧
+    steuer v ⟨2025, 6, 30⟩ = none ∧ steuer v ⟨2025, 7, 1⟩ = some 3500000 := by
   decide
 
 end AustrianLawLean.GrEStG.Anteile

@@ -193,8 +193,8 @@ theorem herabsetzung_beispiele :
 /-- Nicht-Leerheit: Sinkt der Kaufpreis (Gegenleistung) unter Fremden von 300 000 auf 280 000 Euro, sinkt die Steuer von 10 500 auf 9 800 Euro
     (`GrEStG/Steuer`). -/
 theorem herabgesetzte_steuer :
-    Steuer.steuer { gegenleistung := 30000000, grundstueckswert := 25000000, verhaeltnis := .sonstige } = 1050000 ∧
-    Steuer.steuer { gegenleistung := 28000000, grundstueckswert := 25000000, verhaeltnis := .sonstige } = 980000 := by
+    Steuer.betrag { gegenleistung := 30000000, grundstueckswert := 25000000, verhaeltnis := .sonstige } = 1050000 ∧
+    Steuer.betrag { gegenleistung := 28000000, grundstueckswert := 25000000, verhaeltnis := .sonstige } = 980000 := by
   decide
 
 /-- Jede Voraussetzung der Z 2 und Z 3 ist nötig; der vorbehaltene Rücktritt genügt wie die Vereinbarung; eine offene Entstehung lässt offen. -/
