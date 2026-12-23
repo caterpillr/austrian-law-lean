@@ -7,17 +7,18 @@ Fassung: RIS, Rechtsprechung wie in `Grundlagen.Abwaegung` (Stand 10. Dezember 2
 Dokumentnummer: § 879 ABGB `NOR12018602`.
 
 `Grundlagen.Abwaegung` entscheidet nur nach Dominanz (`staerkerFuer`) und bildet den Ausgleich nicht ab, den OGH RS0023237 so beschreibt:
-»dass das größere Gewicht des einen Moments das des anderen ausgleicht«. Hier steht, was man darüber **ohne erfundene Gewichte** sagen kann.
+»dass das größere Gewicht des einen Moments das des anderen ausgleicht« (zur Pistensicherungspflicht; die Übertragung auf die
+Familienbürgschaft der Beispiele ist **Analogie**, für sie nennt RS0113490 ein bewegliches System). Hier steht, was man darüber **ohne erfundene Gewichte** sagen kann.
 
 ## Zwei Annahmen, zwei Antworten
 
 * **Nur Monotonie** (`Monoton`, die Annahme von `Grundlagen.Abwaegung`): Eine Entscheidungsregel ist jede Funktion auf den Fällen, die bei
-  einem Fall, der mindestens so stark für „ja“ spricht, nicht von „ja“ auf „nein“ wechselt, und die die Präjudizien richtig wiedergibt
+  einem Fall, der mindestens so stark für ‚ja‘ spricht, nicht von ‚ja‘ auf ‚nein‘ wechselt, und die die Präjudizien richtig wiedergibt
   (`Vertraeglich`). Gibt es eine solche Regel, so stimmen **alle** im neuen Fall genau dann in `e` überein, wenn ein Präjudiz den Fall für `e`
-  deckt (`monoton_einig_gdw`), und `abwaegung` ist genau dann `ja` oder `nein` (`abwaegung_exakt`). Dominanz ist also nicht bloß vorsichtig:
-  Mehr folgt aus der Monotonie allein nicht. Wer mehr entscheiden will, braucht eine weitere Annahme.
+  deckt (`monoton_einig_gdw`), und `abwaegung` ist genau dann `ja` bzw. `nein`, wenn alle diese Regeln so entscheiden (`abwaegung_exakt`). Dominanz ist also nicht bloß vorsichtig:
+  Mehr folgt aus der Monotonie allein nicht. (Beides setzt voraus, dass es überhaupt eine monotone, verträgliche Regel gibt.) Wer mehr entscheiden will, braucht eine weitere Annahme.
 * **Zusätzlich Additivität** (`additiv`, **Lesart**, steht in keinem gelesenen Rechtssatz): Jeder Faktor hat ein unbekanntes Gewicht (`Nat`),
-  „ja“ gilt, wenn die Summe der Pro-Gewichte minus die der Contra-Gewichte eine unbekannte Schwelle (`Int`) übersteigt. Kein Gewicht und keine
+  ‚ja‘ gilt, wenn die Summe der Pro-Gewichte minus die der Contra-Gewichte eine unbekannte Schwelle (`Int`) übersteigt. Kein Gewicht und keine
   Schwelle wird gewählt: Ein Schluss gilt nur, wenn er für **alle** mit den Präjudizien verträglichen Gewichte und Schwellen gilt. Dafür
   genügt ein **Zertifikat** aus Präjudizien (`AusgleichJa`, `AusgleichNein`): Man zählt Ja-Fälle zusammen, zieht Nein-Fälle ab und findet den
   neuen Fall darin wieder (`ausgleich_ja`, `ausgleich_nein`).
@@ -26,10 +27,13 @@ Dokumentnummer: § 879 ABGB `NOR12018602`.
 
 Alle im Modell, unter den genannten Annahmen; die Fälle sind **erfunden**.
 
-* **Dominanz ist vollständig für die Monotonie** (`monoton_einig_gdw`, `abwaegung_exakt`, `abwaegung_offen_gdw`).
-* **Additivität entscheidet mehr** (`beispiel_ausgleich`): Reichen „keine Haftungsgrenze mit Überrumpelung“ und „Verharmlosung mit
-  Zwangslage“ für „sittenwidrig“, „keine Haftungsgrenze mit Verharmlosung“ aber nicht, so folgt für „Überrumpelung mit Zwangslage“ bei
-  Additivität „ja“, obwohl kein Präjudiz den Fall deckt. Ohne Additivität gibt es eine monotone, verträgliche Regel mit „nein“
+* **Dominanz ist vollständig für die Monotonie**, sofern es eine monotone, verträgliche Regel gibt (`monoton_einig_gdw`, `abwaegung_exakt`,
+  `abwaegung_offen_gdw`).
+* **Präjudizien können monoton erklärbar, additiv aber unerklärbar sein** (`vierter_nicht_additiv`). Dann gelten die Sätze über Zertifikate
+  nur leer: Sie setzen eine verträgliche additive Regel voraus, und ein Zertifikat für ‚ja‘ prüft nicht, ob es eine gibt.
+* **Additivität entscheidet mehr** (`beispiel_ausgleich`): Reichen ‚keine Haftungsgrenze mit Überrumpelung‘ und ‚Verharmlosung mit
+  Zwangslage‘ für ‚sittenwidrig‘, ‚keine Haftungsgrenze mit Verharmlosung‘ aber nicht, so folgt für ‚Überrumpelung mit Zwangslage‘ bei
+  Additivität ‚ja‘, obwohl kein Präjudiz den Fall deckt. Ohne Additivität gibt es eine monotone, verträgliche Regel mit ‚nein‘
   (`ohne_additivitaet_offen`).
 * **Dominanz ist ein Sonderfall des Zertifikats** (`ausgleichJa_von_deckt`, `ausgleichNein_von_deckt`).
 * **Auch Additivität löst nicht jeden Fall** (`n3_bleibt_offen`): Für `Sittenwidrigkeit.fallN3` (Überrumpelung gegen Eigeninteresse) gibt es zu
@@ -37,16 +41,18 @@ Alle im Modell, unter den genannten Annahmen; die Fälle sind **erfunden**.
 
 ## Nicht modelliert
 
+* Faktoren außerhalb der Liste `U` zählen in `additiv` nicht, und ein Zertifikat prüft sie nicht. Alle Aussagen über additive Regeln gelten
+  für die Faktoren in `U`; die Anwendung verwendet den ganzen Katalog (`Sittenwidrigkeit.alleFaktoren`).
 * Die **Vollständigkeit** des Zertifikats: Ob es immer eines gibt, wenn alle verträglichen Gewichtungen übereinstimmen (Dualität der linearen
   Ungleichungen, Farkas), ist hier nicht bewiesen. Fehlt ein Zertifikat, folgt daraus nichts.
 * Reellwertige Gewichte: Die Sätze quantifizieren über natürliche Gewichte und ganzzahlige Schwellen.
-* Abstufungen eines Kriteriums („je weniger … umso geringer“, RS0107723): Ein Faktor liegt vor oder nicht.
+* Abstufungen eines Kriteriums (»Je weniger« … »umso geringer«, RS0107723): Ein Faktor liegt vor oder nicht.
 * Ob das Recht additiv abwägt. Das bleibt die offene Frage aus Issue #396; dafür braucht es Entscheidungstexte, die einen Ausgleich vornehmen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Ausgleich im beweglichen System (OGH RS0023237): was aus Präjudizien bei Monotonie und bei Additivität folgt | `monoton_einig_gdw`, `abwaegung_exakt`, `ausgleich_ja`, `ausgleich_nein`, `beispiel_ausgleich`
+-- Modultabelle: Ausgleich im beweglichen System (OGH RS0023237): was aus Präjudizien bei Monotonie und bei Additivität (Lesart) folgt | `monoton_einig_gdw`, `abwaegung_exakt`, `ausgleich_ja`, `ausgleich_nein`, `beispiel_ausgleich`
 
 namespace AustrianLawLean.Grundlagen.Abwaegung
 
@@ -57,13 +63,13 @@ variable {K : Type}
 
 /-! ## Nur Monotonie: Dominanz ist genau richtig -/
 
-/-- Annahme Monotonie: Sagt die Regel `f` bei `alt` „ja“, dann auch bei jedem Fall, der mindestens so stark für „ja“ spricht. -/
+/-- Annahme Monotonie: Sagt die Regel `f` bei `alt` ‚ja‘, dann auch bei jedem Fall, der mindestens so stark für ‚ja‘ spricht. -/
 def Monoton (f : Fall K → Bool) : Prop := ∀ alt neu, staerkerFuer true neu alt → f alt = true → f neu = true
 
 /-- Die Regel `f` gibt jedes Präjudiz richtig wieder. -/
 def Vertraeglich (ps : List (Praejudiz K)) (f : Fall K → Bool) : Prop := ∀ p ∈ ps, f p.fall = p.ergebnis
 
-/-- **Satz:** Eine monotone Regel entscheidet jeden gedeckten Fall wie das Präjudiz, für „ja“ und für „nein“. -/
+/-- **Satz:** Eine monotone Regel entscheidet jeden gedeckten Fall wie das Präjudiz, für ‚ja‘ und für ‚nein‘. -/
 theorem deckt_bindet {ps : List (Praejudiz K)} {f : Fall K → Bool} (hm : Monoton f) (hv : Vertraeglich ps f)
     {p : Praejudiz K} (hp : p ∈ ps) {neu : Fall K} {e : Bool} (hd : p.deckt neu e) : f neu = e := by
   obtain ⟨he, hs⟩ := hd
@@ -195,12 +201,13 @@ theorem abwaegung_offen_gdw (ps : List (Praejudiz K)) (neu : Fall K) (hex : ∃ 
 def beitrag (w : Faktor K → Nat) (x : Faktor K) (f : Fall K) : Int :=
   if x ∈ f then (match x.richtung with | .pro => (w x : Int) | .contra => -(w x : Int)) else 0
 
-/-- Summe der Beiträge über die Faktoren `U`. Ein doppelt genannter Faktor im Fall zählt einmal; Faktoren außerhalb von `U` zählen nicht. -/
+/-- Summe der Beiträge über die Faktoren `U`. Ein im Fall doppelt genannter Faktor zählt einmal, ein in `U`
+    doppelt genannter zweimal (`U` ist ohne Wiederholungen gedacht); Faktoren außerhalb von `U` zählen nicht. -/
 def punkte (w : Faktor K → Nat) : List (Faktor K) → Fall K → Int
   | [], _ => 0
   | x :: U, f => beitrag w x f + punkte w U f
 
-/-- **Lesart Additivität:** „ja“ genau dann, wenn die Punkte die Schwelle `t` übersteigen. -/
+/-- **Lesart Additivität:** ‚ja‘ genau dann, wenn die Punkte die Schwelle `t` übersteigen. -/
 def additiv (w : Faktor K → Nat) (U : List (Faktor K)) (t : Int) : Fall K → Bool := fun f => decide (t < punkte w U f)
 
 /-- **Satz:** Jede additive Regel ist monoton. Additivität ist also eine Verschärfung der Monotonie. -/
@@ -228,14 +235,14 @@ theorem additiv_monoton (w : Faktor K → Nat) (U : List (Faktor K)) (t : Int) :
 /-- In wie vielen Fällen der Liste der Faktor vorliegt. -/
 def zaehl (x : Faktor K) (L : List (Fall K)) : Nat := L.countP fun f => decide (x ∈ f)
 
-/-- **Zertifikat für „ja“:** `k`-mal der neue Fall spricht mindestens so stark für „ja“ wie die Fälle `ja` abzüglich der Fälle `nein`,
+/-- **Zertifikat für ‚ja‘:** `k`-mal der neue Fall spricht mindestens so stark für ‚ja‘ wie die Fälle `ja` abzüglich der Fälle `nein`,
     Faktor für Faktor gezählt. -/
 def AusgleichJa (U : List (Faktor K)) (neu : Fall K) (ja nein : List (Fall K)) (k : Nat) : Prop :=
   ∀ x ∈ U, match x.richtung with
     | .pro => zaehl x ja ≤ zaehl x nein + k * (if x ∈ neu then 1 else 0)
     | .contra => zaehl x nein + k * (if x ∈ neu then 1 else 0) ≤ zaehl x ja
 
-/-- **Zertifikat für „nein“:** `k`-mal der neue Fall spricht höchstens so stark für „ja“ wie die Fälle `nein` abzüglich der Fälle `ja`. -/
+/-- **Zertifikat für ‚nein‘:** `k`-mal der neue Fall spricht höchstens so stark für ‚ja‘ wie die Fälle `nein` abzüglich der Fälle `ja`. -/
 def AusgleichNein (U : List (Faktor K)) (neu : Fall K) (ja nein : List (Fall K)) (k : Nat) : Prop :=
   ∀ x ∈ U, match x.richtung with
     | .pro => zaehl x ja + k * (if x ∈ neu then 1 else 0) ≤ zaehl x nein
@@ -345,8 +352,8 @@ private theorem vertraeglich_additiv {ps : List (Praejudiz K)} {w : Faktor K →
   obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hf
   exact (hv p (hL p hp).1).trans (hL p hp).2
 
-/-- **Hauptsatz (Ausgleich, „ja“):** Gibt es zu `neu` ein Zertifikat aus `k` Ja-Präjudizien mehr als Nein-Präjudizien (`k` positiv; ein
-    Präjudiz darf mehrfach vorkommen), so sagt **jede** verträgliche additive Regel „ja“, gleich welche Gewichte und welche Schwelle. -/
+/-- **Hauptsatz (Ausgleich, ‚ja‘):** Gibt es zu `neu` ein Zertifikat aus `k` Ja-Präjudizien mehr als Nein-Präjudizien (`k` positiv; ein
+    Präjudiz darf mehrfach vorkommen), so sagt **jede** verträgliche additive Regel ‚ja‘, gleich welche Gewichte und welche Schwelle. -/
 theorem ausgleich_ja {ps : List (Praejudiz K)} {w : Faktor K → Nat} {U : List (Faktor K)} {t : Int}
     (hv : Vertraeglich ps (additiv w U t)) {neu : Fall K} {ja nein : List (Praejudiz K)} {k : Nat}
     (hja : ∀ p ∈ ja, p ∈ ps ∧ p.ergebnis = true) (hnein : ∀ p ∈ nein, p ∈ ps ∧ p.ergebnis = false)
@@ -364,7 +371,7 @@ theorem ausgleich_ja {ps : List (Praejudiz K)} {w : Faktor K → Nat} {U : List 
   have := Int.mul_le_mul_of_nonneg_left (Int.not_lt.1 hn) (Int.natCast_nonneg k)
   omega
 
-/-- **Hauptsatz (Ausgleich, „nein“):** Das Gegenstück mit `k` Nein-Präjudizien mehr als Ja-Präjudizien. -/
+/-- **Hauptsatz (Ausgleich, ‚nein‘):** Das Gegenstück mit `k` Nein-Präjudizien mehr als Ja-Präjudizien. -/
 theorem ausgleich_nein {ps : List (Praejudiz K)} {w : Faktor K → Nat} {U : List (Faktor K)} {t : Int}
     (hv : Vertraeglich ps (additiv w U t)) {neu : Fall K} {ja nein : List (Praejudiz K)} {k : Nat}
     (hja : ∀ p ∈ ja, p ∈ ps ∧ p.ergebnis = true) (hnein : ∀ p ∈ nein, p ∈ ps ∧ p.ergebnis = false)
@@ -384,7 +391,7 @@ theorem ausgleich_nein {ps : List (Praejudiz K)} {w : Faktor K → Nat} {U : Lis
   rw [Int.mul_add, Int.mul_one] at this
   omega
 
-/-- **Satz (Sonderfall Dominanz, „ja“):** Deckt ein Präjudiz den Fall für „ja“, so ist es allein schon ein Zertifikat. -/
+/-- **Satz (Sonderfall Dominanz, ‚ja‘):** Deckt ein Präjudiz den Fall für ‚ja‘, so ist es allein schon ein Zertifikat. -/
 theorem ausgleichJa_von_deckt (U : List (Faktor K)) {p : Praejudiz K} {neu : Fall K} (h : p.deckt neu true) :
     AusgleichJa U neu [p.fall] [] 1 := by
   intro x _
@@ -398,7 +405,7 @@ theorem ausgleichJa_von_deckt (U : List (Faktor K)) {p : Praejudiz K} {neu : Fal
     · simp [zaehl, hn, h2 hn (by simp [hr, Richtung.fuer, Richtung.gegenteil])]
     · simp [zaehl, hn]
 
-/-- **Satz (Sonderfall Dominanz, „nein“).** -/
+/-- **Satz (Sonderfall Dominanz, ‚nein‘).** -/
 theorem ausgleichNein_von_deckt (U : List (Faktor K)) {p : Praejudiz K} {neu : Fall K} (h : p.deckt neu false) :
     AusgleichNein U neu [] [p.fall] 1 := by
   intro x _
@@ -449,7 +456,7 @@ theorem tausch_vertraeglich : Vertraeglich tausch (additiv tauschGewicht alleFak
   decide
 
 /-- **Satz (Ausgleich am Beispiel):** Kein Präjudiz deckt den neuen Fall (`abwaegung` ist `offen`), aber jede verträgliche additive Regel
-    über den Katalog sagt „sittenwidrig“: (Ja 1) + (Ja 2) − (Nein) ergibt genau den neuen Fall. -/
+    über den Katalog sagt ‚sittenwidrig‘: (Ja 1) + (Ja 2) − (Nein) ergibt genau den neuen Fall. -/
 theorem beispiel_ausgleich :
     abwaegung tausch tauschNeu = .offen ∧
     ∀ w t, Vertraeglich tausch (additiv w alleFaktoren t) → additiv w alleFaktoren t tauschNeu = true := by
@@ -474,12 +481,12 @@ theorem ohne_additivitaet_offen :
         unfold Praejudiz.deckt; decide
       exact this p hp hd)
 
-/-- **Erfunden:** Spiegelbild für „nein“: Die Ja-Entscheidung betrifft die Mischung, die beiden Nein-Entscheidungen die Teile. -/
+/-- **Erfunden:** Spiegelbild für ‚nein‘: Die Ja-Entscheidung betrifft die Mischung, die beiden Nein-Entscheidungen die Teile. -/
 def spiegel : List (Praejudiz Kriterium) :=
   [⟨tauschNein.fall, true⟩, ⟨tauschJa1.fall, false⟩, ⟨tauschJa2.fall, false⟩]
 
-/-- Nicht-Leerheit von `ausgleich_nein`: Sind die beiden Paare aus `tausch` nicht sittenwidrig, „keine Haftungsgrenze mit Verharmlosung“ aber
-    schon, so sagt jede verträgliche additive Regel zu „Überrumpelung mit Zwangslage“ nein. -/
+/-- Nicht-Leerheit von `ausgleich_nein`: Sind die beiden Paare aus `tausch` nicht sittenwidrig, ‚keine Haftungsgrenze mit Verharmlosung‘ aber
+    schon, so sagt jede verträgliche additive Regel zu ‚Überrumpelung mit Zwangslage‘ nein. -/
 example (w : Faktor Kriterium → Nat) (t : Int) (hv : Vertraeglich spiegel (additiv w alleFaktoren t)) :
     additiv w alleFaktoren t tauschNeu = false := by
   refine ausgleich_nein hv (ja := [⟨tauschNein.fall, true⟩]) (nein := [⟨tauschJa1.fall, false⟩, ⟨tauschJa2.fall, false⟩]) (k := 1)
@@ -498,13 +505,27 @@ example : Vertraeglich spiegel
 theorem n3_bleibt_offen :
     (∃ w t, Vertraeglich praejudizien (additiv w alleFaktoren t) ∧ additiv w alleFaktoren t fallN3 = true) ∧
     (∃ w t, Vertraeglich praejudizien (additiv w alleFaktoren t) ∧ additiv w alleFaktoren t fallN3 = false) := by
+  have h : ∀ u : Nat, u = 1 ∨ u = 5 →
+      Vertraeglich praejudizien (additiv (fun x => if x.kriterium = .ueberrumpelung then u
+        else if x.kriterium = .eigeninteresse then 3 else 1) alleFaktoren 0) := by
+    intro u hu
+    simp only [Vertraeglich, praejudizien, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
+    rcases hu with rfl | rfl <;> decide
+  exact ⟨⟨_, _, h 5 (Or.inr rfl), by decide⟩, ⟨_, _, h 1 (Or.inl rfl), by decide⟩⟩
+
+/-- **Erfunden:** Die drei Präjudizien aus `tausch` und dazu: Überrumpelung mit Zwangslage war nicht sittenwidrig. -/
+def tauschVier : List (Praejudiz Kriterium) := ⟨tauschNeu, false⟩ :: tausch
+
+/-- **Satz (nicht additiv erklärbar):** Zu `tauschVier` gibt es eine monotone, verträgliche Regel, aber keine additive über dem Katalog. -/
+theorem vierter_nicht_additiv :
+    (∃ f, Monoton f ∧ Vertraeglich tauschVier f) ∧ ¬ ∃ w t, Vertraeglich tauschVier (additiv w alleFaktoren t) := by
   constructor
-  · refine ⟨fun x => if x.kriterium = .keineHaftungsgrenze ∨ x.kriterium = .ueberrumpelung then 1 else 0, 0, ?_, by decide⟩
-    simp only [Vertraeglich, praejudizien, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
-    decide
-  · refine ⟨fun x => if x.kriterium = .keineHaftungsgrenze then 1 else 0, 0, ?_, by decide⟩
-    simp only [Vertraeglich, praejudizien, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
-    decide
+  · obtain ⟨f, hm, hv, hf⟩ := ohne_additivitaet_offen
+    exact ⟨f, hm, List.forall_mem_cons.2 ⟨hf, hv⟩⟩
+  · rintro ⟨w, t, hv⟩
+    have h := List.forall_mem_cons.1 hv
+    have := beispiel_ausgleich.2 w t h.2
+    rw [h.1] at this; cases this
 
 end Sittenwidrigkeit
 

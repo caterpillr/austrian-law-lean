@@ -60,10 +60,11 @@ theorem frage_mehr_als_dominanz (ps : List (Praejudiz Kriterium)) (neu : Fall Kr
   monoton_einig_gdw ps neu e hex
 
 open Grundlagen.Abwaegung Grundlagen.Abwaegung.Sittenwidrigkeit Grundlagen.Wertung in
-/-- **Frage:** Erfundene Urteile: „Keine Haftungsgrenze und Überrumpelung“ war sittenwidrig, „Verharmlosung und Zwangslage“ auch, „keine
-    Haftungsgrenze und Verharmlosung“ nicht. Ist „Überrumpelung und Zwangslage“ sittenwidrig?
-    **Antwort:** Offen: Keines der Urteile deckt den Fall, und es gibt eine Regel, die zu allen drei passt und ihn verneint. Nur wenn man zusätzlich
-    annimmt, dass sich die Umstände wie Gewichte zusammenzählen (Annahme des Modells, kein Rechtssatz), sagt jede passende Regel „sittenwidrig“. -/
+/-- **Frage:** Erfundene Urteile: ‚Keine Haftungsgrenze und Überrumpelung‘ war sittenwidrig, ‚Verharmlosung und Zwangslage‘ auch, ‚keine
+    Haftungsgrenze und Verharmlosung‘ nicht. Ist ‚Überrumpelung und Zwangslage‘ sittenwidrig?
+    **Antwort:** Offen: Keines der Urteile deckt den Fall, und eine Regel, bei der ein zusätzlicher Umstand nie schadet, kann zu allen drei passen
+    und ihn verneinen. Nimmt man zusätzlich an, dass sich die Umstände wie Gewichte zusammenzählen (Annahme des Modells, kein Rechtssatz),
+    scheiden solche Regeln aus: Jede passende zusammenzählende Regel sagt dann ‚sittenwidrig‘. -/
 theorem frage_tausch_der_umstaende :
     abwaegung tausch tauschNeu = Grundlagen.Wertung.Wertung.offen ∧
     (∃ f, Monoton f ∧ Vertraeglich tausch f ∧ f tauschNeu = false) ∧
