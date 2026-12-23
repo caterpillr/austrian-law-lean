@@ -147,21 +147,19 @@ def seite(z: dict, katalog: dict, gesetze: list[dict]) -> str:
     ]
     tafeln = [e for e in abgezogen if e.get("rahmen_offen") == "Stundentafel"]
     if tafeln:
-        teile.append("In den abgezogenen Lehrplan-Anlagen stehen neben dem Lehrstoff auch Stundentafeln (bisher nur in Stichproben "
-                     "gesehen). Gezählt wird je Bestimmung im RIS: Eine Anlage mit Stundentafel und Lehrstoff ist eine Bestimmung und "
-                     "bleibt Katalog. Die Stundentafeln sind trotzdem zu formalisieren; das ist noch offen.")
-    for grundlage, titel in (("dokumentliste", "Lehrpläne und andere Kataloge (Zahl im RIS gezählt)"),
-                             ("schaetzung", "Ausbildungsordnungen der Lehrberufe (Zahl geschätzt: zwei Bestimmungen je Verordnung)")):
+        teile.append("Manche Lehrplan-Anlagen enthalten neben dem Lehrstoff auch Stundentafeln. Die sollen noch erfasst werden, "
+                     "auch wenn die Anlage hier als Katalog zählt.")
+    for grundlage, titel in (("dokumentliste", "Lehrpläne und andere Kataloge"),
+                             ("schaetzung", "Ausbildungsordnungen der Lehrberufe (Zahl geschätzt)")):
         zeilen = [e for e in abgezogen if e["grundlage"] == grundlage]
         if zeilen:
             teile.append(tabelle(zeilen, titel))
     if offen:
-        teile.append("Anlagen mit gemischtem Inhalt und Vordrucke zählen voll zum Regelungsgehalt, bis sie einzeln geprüft sind; "
-                     "die Zahl in der Tabelle ist die Höchstzahl, die abgezogen werden könnte.")
+        teile.append("Gemischte Anlagen und Vordrucke, die noch einzeln zu prüfen sind; abgezogen würde höchstens die Zahl in der Tabelle:")
         teile.append(tabelle(offen, "Noch nicht aufgeteilt"))
     if katalog.get("bekannte_luecken"):
         liste = ", ".join(f'<a href="{escape(ris_link(e))}">{escape(e["titel"])}</a>' for e in katalog["bekannte_luecken"])
-        teile.append(f"Noch ohne Zahl, weil nicht geprüft (sie zählen voll): {liste}.")
+        teile.append(f"Noch nicht geprüft: {liste}.")
     return "\n\n".join(teile)
 
 

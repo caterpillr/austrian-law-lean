@@ -27,9 +27,9 @@ const legende = stufen.map((s) => `<span class="lg" style="background:${farbe(s)
 <div class="leiste"><button id="uk-zurueck" hidden>← Gesamtbild</button><span id="uk-pfad"></span>
 <input id="uk-suche" type="search" placeholder="Gesetz suchen (Titel, Kürzel)" size="28"><span id="uk-treffer" class="sub"></span></div>
 <svg id="uk-svg" viewBox="0 0 1200 720"></svg>
-<p class="uk-legende" style="margin:.4rem 0;font-size:.9rem"><b>Farbe = Anteil der Bestimmungen des Gesetzes im Modell:</b>
-<Fragment set:html={legende} /> (grau: nicht im Modell; die Skala wächst wie die Wurzel, damit auch kleine Anteile sichtbar sind).
-<b>Gestrichelter Rand</b> = als Gruppe erfasst: eine Verordnung oder ein Gesetz, das eine <a href={ziel('gesetze/gruppen.html')}>formal erfasste Gruppe kleiner Vorschriften</a> als Instanz führt; der Farbton zählt wie sonst den Anteil der Bestimmungen.</p>
-<div id="uk-info" class="info">Klick auf die Überschrift eines Landes (oder des Bundes) zoomt hinein, Klick auf ein Gesetz zeigt Einzelheiten, Fahren über einen Kasten den Titel.</div>
+<p class="uk-legende" style="margin:.4rem 0;font-size:.9rem"><b>Erfasster Anteil:</b>
+<Fragment set:html={legende} />.
+<b>Gestrichelter Rand</b> = gehört zu einer <a href={ziel('gesetze/gruppen.html')}>Gruppe kleiner Vorschriften</a>.</p>
+<div id="uk-info" class="info">Ein Klick auf ein Land vergrößert es, ein Klick auf einen Kasten zeigt das Gesetz.</div>
 <div class="tip" id="uk-tip"></div>
 </div>

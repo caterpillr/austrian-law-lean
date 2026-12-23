@@ -77,9 +77,12 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/GemeindeAbg/Abfall.lean",
         "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean",
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
         "AustrianLawLean/GemeindeAbg/Parkabgabe.lean",
         "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean",
+        "AustrianLawLean/GemeindeAbg/Wasser.lean",
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
       ],
       "notiz": "Abs 1 und Abs 3 Z 1 bis 5 im Auszug; FAG 2024 tritt mit Ablauf des 31. 12. 2028 außer Kraft (§ 33 Abs 1 Z 1, im Kopf vermerkt)",
@@ -122,8 +125,24 @@
       "norm": "FAG 1997 §15",
       "gericht": "Vfgh",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean"
-      ]
+        "AustrianLawLean/GemeindeAbg/Abfall.lean",
+        "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean",
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
+        "AustrianLawLean/GemeindeAbg/Wasser.lean",
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "VfGH B260/01 (JFT_09988990_01B00260_00; FAG 1993 und 1997), G229/02 ua (JFT_09978990_02G00229_00), G76/02 (JFT_09949698_02G00076_00)"
+    },
+    {
+      "gesichtet": [],
+      "norm": "FAG 2017 §17",
+      "gericht": "Vfgh",
+      "dateien": [
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
+        "AustrianLawLean/GemeindeAbg/Wasser.lean",
+        "AustrianLawLean/Grundlagen/Abgabenarten.lean"
+      ],
+      "notiz": "VfGH V76/2023 ua (JFT_20231207_23V00076_00)"
     }
   ]
 }

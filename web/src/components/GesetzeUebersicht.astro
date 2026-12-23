@@ -1,7 +1,7 @@
 ---
 // Block `<!-- GESETZE_TABELLE -->` auf gesetze.html (`uebersicht_md` in tools/gesetze_seite.py): der Einstieg in die Gesetze. Die Sachgebiete
-// des RIS-Bundesrechts-Index mit Zahlen und schmalem Fortschrittsbalken (Stil wie in der Gliederung eines Gesetzes), darunter die Gruppen
-// kleiner Gesetze. Von hier geht es in die Sachgebietsseiten und weiter auf die Seiten der Gesetze. (Früher stand das auf gesetze/alle.html.)
+// des RIS-Bundesrechts-Index mit Zahlen und schmalem Fortschrittsbalken (Stil wie in der Gliederung eines Gesetzes), darunter der Verweis
+// auf die Gruppen kleiner Gesetze. Von hier geht es in die Sachgebietsseiten und weiter auf die Seiten der Gesetze. (Früher stand das auf gesetze/alle.html.)
 import { getEntry } from 'astro:content';
 import Fortschritt from './Fortschritt.astro';
 import { prozent, zahl } from '../lib/zahlen';
@@ -13,8 +13,8 @@ const zusatzN = alle.gruppen.reduce((s, g) => s + g.zusatz_n, 0);
 const gesamtX = alle.sachgebiete.reduce((s, sg) => s + sg.x, 0) + alle.gruppen.reduce((s, g) => s + g.zusatz_x, 0);
 const gesamtN = alle.sachgebiete.reduce((s, sg) => s + sg.n, 0) + alle.gruppen.reduce((s, g) => s + g.zusatz_dokumente, 0);
 ---
-<p>{zahl(alle.anzahl)} Gesetze{zusatzN > 0 && <> und {zahl(zusatzN)} Vorschriften formal erfasster Gruppen</>} ({zahl(gesamtX)} von {zahl(gesamtN)} Bestimmungen erfasst, {prozent(gesamtX, gesamtN)}), nach den neun Sachgebieten der amtlichen RIS-Bundesrechts-Systematik geordnet (Landesrecht mit eigener Systematik steht je Bundesland auf einer eigenen Seite, „Landesrecht Wien“ usw.). Nicht mitgezählt sind {alle.ausserhalb} Bestimmungen aufgehobener oder nicht mehr geltender Vorschriften (wie auf der <a href={ziel('karte.html')}>Karte</a>). Die Bezeichnungen der Sachgebiete und Gruppen stehen so im <a href={alle.systematik.quelle}>Index des Bundesrechts</a> des RIS (abgerufen am {alle.systematik.abgerufen}); jedes Gesetz steht dort, wo sein RIS-Index es einordnet.</p>
-<div class="table-wrap"><table class="gesetze"><thead><tr><th>Sachgebiet</th><th>Index</th><th>Gesetze</th><th>Im Modell</th><th>Anteil</th></tr></thead><tbody>{alle.sachgebiete.map((sg) => (
+<p>{zahl(alle.anzahl)} Gesetze{zusatzN > 0 && <> und {zahl(zusatzN)} kleine Vorschriften in Gruppen</>}, {zahl(gesamtX)} von {zahl(gesamtN)} Bestimmungen erfasst ({prozent(gesamtX, gesamtN)}). Eingeteilt nach dem <a href={alle.systematik.quelle}>Index des Bundesrechts</a>, das Landesrecht je Bundesland.</p>
+<div class="table-wrap"><table class="gesetze"><thead><tr><th>Sachgebiet</th><th>Index</th><th>Gesetze</th><th>Erfasst</th><th>Anteil</th></tr></thead><tbody>{alle.sachgebiete.map((sg) => (
   <tr>
     <td><a href={ziel(sg.pfad)}>{sg.name}</a></td>
     <td>{sg.code}</td>
@@ -23,5 +23,4 @@ const gesamtN = alle.sachgebiete.reduce((s, sg) => s + sg.n, 0) + alle.gruppen.r
     <td class="zahl anteil-fb">{prozent(sg.x, sg.n)} <Fortschritt x={sg.x} n={sg.n} /></td>
   </tr>
 ))}</tbody></table></div>
-<p>Gleichartige kleine Gesetze und Verordnungen stehen nicht einzeln in den Sachgebieten, sondern je Gruppe auf einer eigenen Seite (<a href={ziel('gesetze/gruppen.html')}>alle Gruppen</a>). Ist eine Gruppe <b>formal erfasst</b> (Schema und Instanzen in Lean), zählen die Bestimmungen, die ihre Instanzen nennen, als im Modell; hat ein Eintrag ein Lean-Modul, steht er auch im jeweiligen Sachgebiet:</p>
-<ul class="gruppen-liste">{alle.gruppen.map((g) => <li><a href={ziel(g.href)}>{g.name}</a>: {zahl(g.n)} {g.einheit}, {zahl(g.dokumente)} Bestimmungen{g.modell_n > 0 ? <>, davon {zahl(g.modell_x)} im Modell ({g.formal ? 'formal erfasst' : 'Lean-Modul'})</> : ''}</li>)}</ul>
+<p>Viele kleine Vorschriften derselben Art, etwa die Verordnungen über Notarstellen, stehen gesammelt unter <a href={ziel('gesetze/gruppen.html')}>Gruppen kleiner Gesetze und Verordnungen</a>.</p>

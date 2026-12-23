@@ -8,7 +8,7 @@ import AustrianLawLean.AussStrG.Geltung
 /-!
 # Rekurs (§§ 45 bis 50 AußStrG)
 
-Zulässigkeit, Frist, Form, Beantwortung, Neuerungen und die Stattgebung durch das Erstgericht. **Ab wann:** nur, wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2004 liegt (§ 203 Abs 7). Die vierzehn Tage des § 46 Abs 1 gelten nur für Verfahren ohne eigene Rekursfrist: Bei der Anerkennung ausländischer Entscheidungen über die Annahme an Kindes statt und in Eheangelegenheiten beträgt sie einen Monat, unter Umständen zwei (§ 91b Abs 4, § 98 Abs 4; spätere Pakete), auch andere Gesetze bestimmen eigene Fristen. § 46 Abs 3 ist mit 1. Juli 2011 aufgehoben (§ 207h: Entscheidungen erster Instanz nach dem 30. Juni 2011); § 47 Abs 1 lautet seit 1. Mai 2011 neu (Entscheidungen erster Instanz nach dem 30. April 2011).
+Zulässigkeit, Frist, Form, Beantwortung, Neuerungen und die Stattgebung durch das Erstgericht. **Ab wann:** nur, wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2004 liegt (§ 203 Abs 7). Die vierzehn Tage des § 46 Abs 1 gelten nur für Verfahren ohne eigene Rekursfrist: Bei der Anerkennung ausländischer Entscheidungen über die Annahme an Kindes statt und in Eheangelegenheiten beträgt sie einen Monat, unter Umständen zwei (§ 91b Abs 4, § 98 Abs 4, `AussStrG.AuslandsAnerkennung.rekursfristAnerkennung`; über `Eigenfrist46` in `rekursRechtzeitig46` und `beantwortungsfristEnde48`), auch andere Gesetze bestimmen eigene Fristen. § 46 Abs 3 ist mit 1. Juli 2011 aufgehoben (§ 207h: Entscheidungen erster Instanz nach dem 30. Juni 2011); § 47 Abs 1 lautet seit 1. Mai 2011 neu (Entscheidungen erster Instanz nach dem 30. April 2011).
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 45 (`NOR40046673`), § 46 (`NOR40124991`), § 47 (`NOR40124992`), § 48 (`NOR40046676`), § 49 (`NOR40046677`), § 50 (`NOR40046678`). Vorfassungen, Absatz für Absatz verglichen: § 46 (`NOR40046674`, bis 30. Juni 2011, mit Abs 3), § 47 (`NOR40046675`, bis 30. April 2011).
 
@@ -223,9 +223,14 @@ def zweiseitig48 : Gegenstand48 → Ausgang
   | .zurueckweisungEinesRekurses => .ausgeschlossen
   | .sonstiges => .nichtGeregelt
 
-/-- **§ 48 Abs 2 Satz 1:** Letzter Tag der Rekursbeantwortung: vierzehn Tage ab Zustellung der Gleichschrift an die Partei.
+/-- **§ 48 Abs 2 Satz 1:** Letzter Tag der Rekursbeantwortung: vierzehn Tage ab Zustellung der Gleichschrift an die Partei. Hat das Verfahren eine eigene Frist (§ 91b Abs 4, § 98 Abs 4: ein oder zwei
+    Monate), geht sie vor (`eigen`); ist sie unbekannt, ‚none‘.
     * @key 20003047/p48/abs2/satz1 -/
-def beantwortungsfristEnde48 (k : Fristkalender) (zustellungDerGleichschrift : Tag) : Tag := tagesfrist23 k zustellungDerGleichschrift 14
+def beantwortungsfristEnde48 (k : Fristkalender) (eigen : Eigenfrist46) (zustellungDerGleichschrift : Tag) : Option Tag :=
+  match eigen with
+  | .keine => some (tagesfrist23 k zustellungDerGleichschrift 14)
+  | .endet letzterTag => some letzterTag
+  | .unbekannt => none
 
 /-- Die Frist einer aktenkundigen Partei für Rekurs oder Rekursbeantwortung. -/
 inductive Fristende48 where
@@ -353,7 +358,9 @@ theorem ausstr_inhalt47 :
 
 theorem ausstr_zweiseitig48 :
     zweiseitig48 .sache = .besteht ∧ zweiseitig48 .kosten = .besteht ∧ zweiseitig48 .zurueckweisungEinesRekurses = .ausgeschlossen ∧
-    zweiseitig48 .sonstiges = .nichtGeregelt ∧ beantwortungsfristEnde48 kalender2026 (tagNr 2026 12 10) = tagNr 2026 12 24 := by decide
+    zweiseitig48 .sonstiges = .nichtGeregelt ∧ beantwortungsfristEnde48 kalender2026 .keine (tagNr 2026 12 10) = some (tagNr 2026 12 24) ∧
+    beantwortungsfristEnde48 kalender2026 (.endet (tagNr 2027 1 11)) (tagNr 2026 12 10) = some (tagNr 2027 1 11) ∧
+    beantwortungsfristEnde48 kalender2026 .unbekannt (tagNr 2026 12 10) = none := by decide
 
 theorem ausstr_neuerung_unangefochten :
     neuerungBeachtlich ⟨true, false, false, .nein, .nein, .nein⟩ = .nein ∧ neuerungBeachtlich ⟨true, true, false, .nein, .nein, .nein⟩ = .offen ∧

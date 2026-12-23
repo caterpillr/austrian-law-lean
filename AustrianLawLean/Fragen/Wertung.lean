@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Abwaegung
+import AustrianLawLean.Grundlagen.AbwaegungAusgleich
 
 /-!
 # Fragen: Wertungen und Abwägung
@@ -7,7 +8,8 @@ import AustrianLawLean.Grundlagen.Abwaegung
 Beispielfragen an die Module von AP 174. Die Antworten gelten im Modell (siehe Dateikopf der Module). Die Fälle sind erfunden und stützen
 sich auf keine bestimmte Entscheidung; die Kriterien stammen aus OGH RS0048309 und RS0048300, ihre Richtung („für“ oder „gegen“ die Sittenwidrigkeit) ist
 Lesart des Modells (siehe `Grundlagen.Abwaegung`, „Nicht modelliert“). Das Modell vergleicht nur, ob ein Fall in keinem Punkt schwächer ist (Dominanz); den
-Ausgleich eines Umstands durch einen anderen, das Wesen des beweglichen Systems (RS0023237), rechnet es nicht. Keine Rechtsauskunft. Siehe README.
+Ausgleich eines Umstands durch einen anderen, das Wesen des beweglichen Systems (RS0023237), rechnet `abwaegung` nicht. Was bei zusätzlich
+angenommener Additivität folgt, steht in `Grundlagen.AbwaegungAusgleich`. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Wertung
@@ -46,6 +48,29 @@ open Grundlagen.Abwaegung Grundlagen.Abwaegung.Sittenwidrigkeit Grundlagen.Wertu
 theorem frage_widerspruch :
     praejudizA.Widerspruch praejudizC ∧ abwaegung [praejudizA, praejudizC] praejudizC.fall = Grundlagen.Wertung.Wertung.offen :=
   beispiel_widerspruch
+
+open Grundlagen.Abwaegung Grundlagen.Abwaegung.Sittenwidrigkeit in
+/-- **Frage:** Wenn man nur annimmt, dass ein zusätzlicher Umstand in seiner Richtung nie schadet: Folgt aus früheren Urteilen mehr, als der
+    Vergleich Umstand für Umstand hergibt?
+    **Antwort:** Nein, im Modell, solange es zu den Urteilen überhaupt eine solche Regel gibt: Alle mit ihnen verträglichen Regeln dieser Art
+    sind sich genau dort einig, wo ein früheres Urteil den neuen Fall deckt. -/
+theorem frage_mehr_als_dominanz (ps : List (Praejudiz Kriterium)) (neu : Fall Kriterium) (e : Bool)
+    (hex : ∃ f, Monoton f ∧ Vertraeglich ps f) :
+    (∀ f, Monoton f → Vertraeglich ps f → f neu = e) ↔ ∃ p ∈ ps, p.deckt neu e :=
+  monoton_einig_gdw ps neu e hex
+
+open Grundlagen.Abwaegung Grundlagen.Abwaegung.Sittenwidrigkeit Grundlagen.Wertung in
+/-- **Frage:** Bürgschaft eines Angehörigen, bei der Schuld und Leistungsfähigkeit krass auseinanderklaffen (Auslöser der Prüfung nach OGH RS0113490). Erfundene Urteile dazu: ‚Keine Haftungsgrenze und Überrumpelung‘ war sittenwidrig, ‚Verharmlosung und Zwangslage‘ auch, ‚keine
+    Haftungsgrenze und Verharmlosung‘ nicht. Ist ‚Überrumpelung und Zwangslage‘ sittenwidrig?
+    **Antwort:** Offen: Keines der Urteile deckt den Fall, und eine Regel, bei der ein zusätzlicher Umstand nie schadet, kann zu allen drei passen
+    und ihn verneinen. Nimmt man zusätzlich an, dass sich die Umstände wie Gewichte zusammenzählen (Annahme des Modells, kein Rechtssatz),
+    scheiden solche Regeln aus: Jede passende zusammenzählende Regel sagt dann ‚sittenwidrig‘. Ohne das krasse Missverhältnis sagt das Modell nichts (`offen`). -/
+theorem frage_tausch_der_umstaende :
+    pruefung true tausch tauschNeu = Grundlagen.Wertung.Wertung.offen ∧
+    pruefung false tausch tauschNeu = Grundlagen.Wertung.Wertung.offen ∧
+    (∃ f, Monoton f ∧ Vertraeglich tausch f ∧ f tauschNeu = false) ∧
+    (∀ w t, Vertraeglich tausch (additiv w alleFaktoren t) → additiv w alleFaktoren t tauschNeu = true) :=
+  ⟨beispiel_ausgleich.1, rfl, ohne_additivitaet_offen, beispiel_ausgleich.2⟩
 
 /-! ## Offene Wertung in einer Rechnung -/
 

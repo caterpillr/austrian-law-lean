@@ -44,7 +44,7 @@ Zitate (Wortlaut RIS):
 
 **Landesschranke und freies Beschlussrecht der Gemeinden** (Abfragen und Lektüre am 23. Dezember 2026):
 * VfGH 10. 10. 2002, G229/02 ua, V55/02 ua (Entscheidungstext gelesen): aufgehoben wurden § 6 Abs 2 Stmk KanalabgabenG 1955 und § 16 Abs 5 und 6 Stmk AbfallwirtschaftsG 1990, die die Benützungsgebühren, auch die Müllabfuhrgebühr, auf das einfache Jahreserfordernis begrenzten. ECLI:AT:VFGH:2002:G229.2002: »Zwar ist eine landesgesetzliche Ermächtigung zur Einhebung von Benützungsgebühren zusätzlich zur bundesgesetzlichen Ermächtigung zulässig, jedoch darf sie die bundesgesetzliche Ermächtigung nur konkretisieren und nicht einschränken.« Maßstab war § 15 Abs 3 Z 5 FAG 1997 (gleicher Vorbehalt und doppeltes Jahreserfordernis wie heute § 17 Abs 3 Z 4 FAG 2024); die weitergehende bundesgesetzliche Ermächtigung geht nicht von selbst vor, das Landesgesetz ist verfassungswidrig und vom VfGH aufzuheben.
-* VfGH 2. 3. 2005, G76/02 ua, V22/02 ua (Entscheidungstext gelesen): ebenso § 11 Abs 1 Bgld KanalabgabeG.
+* VfGH 2. 3. 2005, G76/02 ua, V22/02 ua (Entscheidungstext gelesen): ebenso § 11 Abs 1 Bgld KanalabgabeG in der früheren Fassung.
 * VfGH 10. 10. 2001, B260/01 (Entscheidungstext gelesen): Die Ermächtigung zum doppelten Jahreserfordernis ist verfassungskonform; über das einfache darf die Gemeinde nur aus Gründen gehen, die mit der Einrichtung in einem inneren Zusammenhang stehen (etwa Folgekosten, Lenkung, Rücklagen). Ebenso VfGH 7. 12. 2023, V76/2023 ua (Entscheidungstext in Teilen gelesen).
 * Eine Abkehr von G229/02 wurde nicht gefunden (Stichwortsuche in VfGH-Rechtssätzen und -Entscheidungstexten; V95/07, V435/2020, V113/2017, V96/2017 nur in Fundstellen durchgesehen), zu § 2 Abs 4 Tiroler Abfallgebührengesetz keine Entscheidung (VfGH; VwGH 97/17/0027 und 97/17/0466 nur als Treffer, nicht gelesen).
 
@@ -61,7 +61,7 @@ Zitate (Wortlaut RIS):
 * **Niederösterreich und Kärnten, dieselbe Prüfung gegen § 17 Abs 3 Z 4 FAG 2024:** Nach dem FAG darf „der mutmaßliche Jahresertrag der Gebühren“ höchstens das doppelte Jahreserfordernis erreichen; über Erträgnisse sagt es nichts. NÖ § 24 Abs 3 zählt die Erträgnisse in die Schranke ein: Ist das Jahreserfordernis des FAG ungekürzt zu lesen, ist die niederösterreichische Schranke enger (Gebühr höchstens doppelter Aufwand minus Erträgnisse) und nach G229/02 zweifelhaft; ist es um die Erträgnisse gekürzt, ist sie nicht enger. Keine Entscheidung dazu gelesen; `noeGebuehrPruefen` prüft nur § 24 Abs 3. Kärnten § 56 Abs 1 nennt keinen Faktor; liest man „umfassen den … Aufwand“ als Obergrenze, gälte dieselbe Frage, das Modell gibt dort kein Urteil über die Höhe (`keineRegelGelesen`). Burgenland: Der Verband ist keine Gemeinde, § 17 Abs 3 FAG 2024 ermächtigt nur Gemeinden.
 * **Wien: fiktives Fassungsvermögen 110 und 220 Liter** für 120- und 240-Liter-Behälter (`wien_fiktiv`); der Grundbetrag steht in einer Verordnung des Gemeinderates, die im RIS nicht gefunden wurde.
 
-**Annahmen:** (1) Beträge in Cent, Mengen in Litern und Stück, abgerundet (keine Rundung im Wortlaut). (2) `Gebuehr` fasst die Gebühr in einen Grundteil und einen mengenabhängigen Teil; Oberösterreich (drei Beiträge) und Burgenland (Verbandsbeiträge) sind nicht in diese Teile zerlegt. (3) Die Zeit der Gebührenpflicht und Aliquotierung im Jahr ist nicht modelliert. (4) Das Jahreserfordernis wird als Eingabe nach Abzug von Erlösen und Beiträgen Dritter geführt (Tirol § 2 Abs 3; Kärnten § 56 Abs 2; Vorarlberg § 17 Abs 2 verlangt, sie zu berücksichtigen, Abzug als Lesart). Nicht in Niederösterreich: Dort zählen die Erträgnisse zur begrenzten Summe, der Aufwand wird nicht gekürzt (§ 24 Abs 3, `noeGebuehrPruefen`). Das Erfordernis des FAG wird dabei mit dem des Landesgesetzes gleichgesetzt (Tirol). (5) `aufkommenPruefen`, `noeGebuehrPruefen` und `tirolLandesgrenze` prüfen nur die Grenze des Landesgesetzes, `tirolPruefen` auch das Verhältnis zu § 17 Abs 3 Z 4 FAG 2024. (6) Wo ein Aufkommen über dem einfachen Jahreserfordernis als zulässig gilt, ist angenommen, dass es dafür Gründe mit innerem Zusammenhang gibt (VfGH B260/01); das wird nicht geprüft. (7) Kärnten, `ktnMitLeerstand`: Die Entsorgungsgebühr wird nicht nach der Masse bemessen (Voraussetzung des § 56 Abs 4).
+**Annahmen:** (1) Beträge in Cent, Mengen in Litern und Stück, abgerundet (keine Rundung im Wortlaut). (2) `Gebuehr` fasst die Gebühr in einen Grundteil und einen mengenabhängigen Teil; Oberösterreich (drei Beiträge) und Burgenland (Verbandsbeiträge) sind nicht in diese Teile zerlegt. (3) Die Zeit der Gebührenpflicht und Aliquotierung im Jahr ist nicht modelliert. (4) Das Jahreserfordernis wird als Eingabe nach Abzug von Erlösen und Beiträgen Dritter geführt (Tirol § 2 Abs 3; Kärnten § 56 Abs 2; Vorarlberg § 17 Abs 2 verlangt, sie zu berücksichtigen, Abzug als Lesart). Nicht in Niederösterreich: Dort zählen die Erträgnisse zur begrenzten Summe, der Aufwand wird nicht gekürzt (§ 24 Abs 3, `noeGebuehrPruefen`). Das Erfordernis des FAG wird dabei mit dem des Landesgesetzes gleichgesetzt (Tirol). (5) `aufkommenPruefen`, `noeGebuehrPruefen` und `tirolLandesgrenze` prüfen nur die Grenze des Landesgesetzes, `tirolPruefen` auch das Verhältnis zu § 17 Abs 3 Z 4 FAG 2024. (8) Engere Schranken als diese Ermächtigung (G229/02 ua lässt eine Landesregel nur konkretisieren, nicht einschränken; ob eine der folgenden deshalb nicht hält, ist offen, soweit nicht oben gesagt): Niederösterreich § 24 Abs 3 (Erträgnisse zählen mit), Tirol § 2 Abs 4 (Verbandsanteil) und § 2 Abs 3, Vorarlberg § 17 Abs 2 (Erlöse und Beiträge Dritter sind zu berücksichtigen; ob das FAG-Jahreserfordernis sie mitrechnet, ist nicht gelesen), Salzburg § 19 Abs 4 (nur die Bereitstellungsgebühren, ein Teilbereich). Steiermark § 13 Abs 5 zählt die Erfordernisse mit „insbesondere“ auf, Wien nennt das Doppelte wie das FAG, Kärnten nennt keinen Faktor. Burgenland: Verband, keine Gemeinde. (6) `aufkommenPruefen` und `noeGebuehrPruefen` sagen beim Doppelten nur `.bisZumDoppelten`: Über dem einfachen Jahreserfordernis braucht es Gründe mit innerem Zusammenhang (VfGH B260/01, V76/2023 ua), die diese Funktionen nicht prüfen (`Kanal.fagHoehe`; `tirolPruefen` führt sie als Wertung). (7) Kärnten, `ktnMitLeerstand`: Die Entsorgungsgebühr wird nicht nach der Masse bemessen (Voraussetzung des § 56 Abs 4).
 
 ## Nicht modelliert
 
@@ -73,7 +73,7 @@ Zitate (Wortlaut RIS):
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Abfallgebühren der Gemeinden (Deckel des Aufkommens mit Faktor 2 nur in einem Teil der Länder, Kärntner Entsorgungsanteil und Leerstand, Salzburger Befreite und 70-vH-Grenze der Bereitstellungsgebühren, Burgenländer Verbandsbeiträge höchstens kostendeckend, NÖ Tonnen und Säcke, Wiener fiktive Abgabe nachrangig zur bundesgesetzlichen Ermächtigung); VwGH 2004/07/0110, 95/17/0425 | `faktor_nicht_ueberall`, `aufkommen_monoton`, `erfordernis_netto`, `ktn_entsorgungsanteil`, `ktn_unbewohnt`, `sbg_befreite`, `sbg_bereitstellung`, `noe_behandlungsanteil`, `wien_fiktiv`, `wien_abgabe_monoton`, `fuenf_laender_ohne_tirol_zulaessig`
+-- Modultabelle: Abfallgebühren der Gemeinden (Deckel des Aufkommens mit Faktor 2 nur in einem Teil der Länder, Kärntner Entsorgungsanteil und Leerstand, Salzburger Befreite und 70-vH-Grenze der Bereitstellungsgebühren, Burgenländer Verbandsbeiträge höchstens kostendeckend, NÖ Tonnen und Säcke, Wiener fiktive Abgabe nachrangig zur bundesgesetzlichen Ermächtigung); VwGH 2004/07/0110, 95/17/0425 | `faktor_nicht_ueberall`, `aufkommen_monoton`, `erfordernis_netto`, `ktn_entsorgungsanteil`, `ktn_unbewohnt`, `sbg_befreite`, `sbg_bereitstellung`, `noe_behandlungsanteil`, `wien_fiktiv`, `wien_abgabe_monoton`, `fuenf_laender_ohne_tirol_bis_zum_doppelten`
 
 namespace AustrianLawLean.GemeindeAbg.Abfall
 
@@ -105,10 +105,10 @@ def deckel (l : Land) : Deckel :=
   | .oberoesterreich => .verweisFag2017
   | .burgenland => .verbandKostendeckung
 
-/-- Prüfung des Gebührenaufkommens (Cent) gegen das Jahreserfordernis (Cent, nach Abzug von Erlösen und Beiträgen Dritter; Niederösterreich ohne Abzug der Erträgnisse): nur die Grenze des Landesgesetzes; für Tirol nicht aufrufbar (`h`), weil dort der Gemeindeverband zählt (`tirolPruefen`, `tirolLandesgrenze`). Doppelt, wo das Landesgesetz oder die Ermächtigung es nennt; Burgenland: das Aufkommen der Verbandsbeiträge höchstens das einfache Erfordernis des Verbandes. Niederösterreich: `aufkommen` ist die Summe aus Abfallwirtschaftsgebühr und Erträgnissen aus Erfassung und Behandlung (§ 24). -/
+/-- Prüfung des Gebührenaufkommens (Cent) gegen das Jahreserfordernis (Cent, nach Abzug von Erlösen und Beiträgen Dritter; Niederösterreich ohne Abzug der Erträgnisse): nur die Grenze des Landesgesetzes, beim Doppelten als `.bisZumDoppelten` (keine Aussage, ob das Aufkommen zulässig ist: siehe `Kanal.fagHoehe`); für Tirol nicht aufrufbar (`h`), weil dort der Gemeindeverband zählt (`tirolPruefen`, `tirolLandesgrenze`). Doppelt, wo das Landesgesetz oder die Ermächtigung es nennt; Burgenland: das Aufkommen der Verbandsbeiträge höchstens das einfache Erfordernis des Verbandes. Niederösterreich: `aufkommen` ist die Summe aus Abfallwirtschaftsgebühr und Erträgnissen aus Erfassung und Behandlung (§ 24). -/
 def aufkommenPruefen (l : Land) (erfordernis aufkommen : Nat) (_h : l ≠ .tirol := by decide) : Pruefung :=
   match deckel l with
-  | .doppeltAusdruecklich | .doppeltNachrangig | .doppeltVerweisFag => if aufkommen ≤ 2 * erfordernis then .zulaessig else .unzulaessig
+  | .doppeltAusdruecklich | .doppeltNachrangig | .doppeltVerweisFag => if aufkommen ≤ 2 * erfordernis then .bisZumDoppelten else .unzulaessig
   | .verbandKostendeckung => if aufkommen ≤ erfordernis then .zulaessig else .unzulaessig
   | _ => .keineRegelGelesen
 
@@ -133,7 +133,7 @@ inductive Verband where
   | teilAufgaben (anteil : Nat)
   deriving DecidableEq, Repr
 
-/-- Tirol, § 2 Abs 2 und 4, **nur die Grenze des Landesgesetzes**: Ist ein Gebührenaufkommen (Cent) danach zulässig? Ohne Verband höchstens das doppelte Jahreserfordernis (Abs 2). Besorgt der Verband alle Aufgaben, höchstens der Anteil am Verbandsaufwand (Abs 4, Wortlaut).
+/-- Tirol, § 2 Abs 2 und 4, **nur die Grenze des Landesgesetzes**: Hält ein Gebührenaufkommen (Cent) diese Grenze ein? Ohne Verband höchstens das doppelte Jahreserfordernis (Abs 2). Besorgt der Verband alle Aufgaben, höchstens der Anteil am Verbandsaufwand (Abs 4, Wortlaut).
     Der Wortlaut von Abs 4 erfasst auch den Zusammenschluss nur für einen Teil (er deckelte dann die ganze Gebühr mit dem Anteil). Weil dann die übrigen Kosten der Gemeinde nicht gedeckt wären, lässt das Modell diese Frage offen (Lesart aus dem Zweck):
     bis zum Anteil ja, über dem Doppelten nein, dazwischen offen. `erfordernis` ist das gesamte Jahreserfordernis der Gemeinde einschließlich des Verbandsanteils; ein Anteil darüber ist unmöglich und ergibt `offen`.
     Ob Abs 4 neben § 17 Abs 3 Z 4 FAG 2024 standhält, entscheidet diese Funktion nicht (siehe `tirolPruefen`). -/
@@ -146,16 +146,17 @@ def tirolLandesgrenze (erfordernis aufkommen : Nat) : Verband → Grundlagen.Wer
       else if aufkommen ≤ 2 * erfordernis then .offen
       else .nein
 
-/-- Tirol: Darf das Gebührenaufkommen (Cent) so hoch sein (Landesgesetz und § 17 Abs 3 Z 4 FAG 2024)? Ohne Verband wie § 2 Abs 2. Mit Verband, gleich ob für alle oder nur für einen Teil der Aufgaben: bis zum Anteil am Verbandsaufwand ja (Abs 4 gilt und verengt nichts),
-    über dem Doppelten des Jahreserfordernisses nein (auch die bundesgesetzliche Ermächtigung trägt nur „bis zu“ diesem Ausmaß Benützungsgebühren, gemessen am mutmaßlichen Jahresertrag), dazwischen **offen**: § 2 Abs 4 gilt und wird angewandt, bis ihn der VfGH aufhebt; der VfGH hat vergleichbare Schranken anderer Länder aufgehoben (G229/02, G76/02), zu Tirol wurde keine Entscheidung gefunden.
+/-- Tirol: Darf das Gebührenaufkommen (Cent) so hoch sein (Landesgesetz und § 17 Abs 3 Z 4 FAG 2024 in der Auslegung des VfGH)? Ohne Verband wie § 2 Abs 2 in Verbindung mit `Kanal.fagHoehe`: bis zum einfachen Jahreserfordernis ja, bis zum Doppelten die Wertung `zusammenhang` (innerer Zusammenhang der Gründe für den Überschuss, B260/01; Anwendung auf Tirol), darüber nein. Mit Verband, gleich ob für alle oder nur für einen Teil der Aufgaben: bis zum Anteil am Verbandsaufwand ja (Abs 4 gilt und verengt nichts),
+    über dem Doppelten des Jahreserfordernisses nein (auch die bundesgesetzliche Ermächtigung trägt nur „bis zu“ diesem Ausmaß Benützungsgebühren, gemessen am mutmaßlichen Jahresertrag), dazwischen **offen** (§ 2 Abs 4 gilt und wird angewandt, bis ihn der VfGH aufhebt; der VfGH hat vergleichbare Schranken anderer Länder aufgehoben (G229/02, G76/02), zu Tirol wurde keine Entscheidung gefunden), außer über dem einfachen Jahreserfordernis fehlt der innere Zusammenhang: dann nein.
     Ein Anteil über dem Erfordernis ist unmöglich und ergibt `offen`. -/
-def tirolPruefen (erfordernis aufkommen : Nat) : Verband → Grundlagen.Wertung.Wertung
-  | .keiner => tirolLandesgrenze erfordernis aufkommen .keiner
+def tirolPruefen (erfordernis aufkommen : Nat) (verband : Verband) (zusammenhang : Grundlagen.Wertung.Wertung := .offen) :
+    Grundlagen.Wertung.Wertung :=
+  match verband with
+  | .keiner => fagHoehe erfordernis aufkommen zusammenhang
   | .alleAufgaben v | .teilAufgaben v =>
       if erfordernis < v then .offen
       else if aufkommen ≤ v then .ja
-      else if aufkommen ≤ 2 * erfordernis then .offen
-      else .nein
+      else .und .offen (fagHoehe erfordernis aufkommen zusammenhang)
 
 /-- Die Abfallgebühr eines Grundstücks: Grundgebühr und mengenabhängige Gebühr in Cent. -/
 structure Gebuehr where
@@ -196,9 +197,9 @@ def wienJahresabgabe (behaelter entleerungen grundbetragJeM3 liter : Nat) : Nat 
 
 /-! ## Der Rahmen der Länder: Beispiele und Grenzfälle -/
 
-/-- Der Faktor 2 steht ausdrücklich in fünf Ländern (Tirol siehe `tirolPruefen`; Wien nachrangig zur bundesgesetzlichen Ermächtigung); Salzburg verweist auf das FAG, Kärnten und Oberösterreich nennen keinen Faktor im Landesgesetz; Burgenland deckelt die Verbandsbeiträge mit dem einfachen Erfordernis. Das Aufkommen bis zur Grenze ist zulässig, ein Cent mehr nicht. -/
+/-- Der Faktor 2 steht ausdrücklich in fünf Ländern (Tirol siehe `tirolPruefen`; Wien nachrangig zur bundesgesetzlichen Ermächtigung); Salzburg verweist auf das FAG, Kärnten und Oberösterreich nennen keinen Faktor im Landesgesetz; Burgenland deckelt die Verbandsbeiträge mit dem einfachen Erfordernis. Das Aufkommen bis zur Grenze hält sie ein, ein Cent mehr nicht; beim Doppelten heißt das Ergebnis `.bisZumDoppelten`. -/
 theorem faktor_nicht_ueberall :
-    aufkommenPruefen .wien 1000000 2000000 = .zulaessig ∧ aufkommenPruefen .wien 1000000 2000001 = .unzulaessig ∧
+    aufkommenPruefen .wien 1000000 2000000 = .bisZumDoppelten ∧ aufkommenPruefen .wien 1000000 2000001 = .unzulaessig ∧
     aufkommenPruefen .niederoesterreich 1000000 2000001 = .unzulaessig ∧ aufkommenPruefen .steiermark 1000000 2000001 = .unzulaessig ∧
     aufkommenPruefen .vorarlberg 1000000 2000001 = .unzulaessig ∧
     aufkommenPruefen .salzburg 1000000 2000001 = .unzulaessig ∧
@@ -209,14 +210,15 @@ theorem faktor_nicht_ueberall :
 theorem sbg_bereitstellung :
     sbgBereitstellung 70 100 = .zulaessig ∧ sbgBereitstellung 71 100 = .unzulaessig := by decide
 
-/-- Die Obergrenze wächst mit dem Jahreserfordernis: Was bei einem Erfordernis zulässig ist, bleibt bei einem höheren zulässig (Monotonie, alle Länder außer Tirol). -/
-theorem aufkommen_monoton (l : Land) (hl : l ≠ .tirol) {e e' a : Nat} (h : e ≤ e') (hz : aufkommenPruefen l e a hl = .zulaessig) :
-    aufkommenPruefen l e' a hl = .zulaessig := by
+/-- Die Obergrenze wächst mit dem Jahreserfordernis: Was bei einem Erfordernis die Grenze einhält (oder keine gelesene Regel hat), hat bei einem höheren dasselbe Ergebnis (Monotonie, alle Länder außer Tirol). -/
+theorem aufkommen_monoton (l : Land) (hl : l ≠ .tirol) {e e' a : Nat} (h : e ≤ e') (hz : aufkommenPruefen l e a hl ≠ .unzulaessig) :
+    aufkommenPruefen l e' a hl = aufkommenPruefen l e a hl := by
   unfold aufkommenPruefen at *
   cases hd : deckel l <;> simp only [hd] at hz ⊢
-  all_goals first
-    | exact hz
-    | (by_cases h1 : a ≤ 2 * e' <;> simp_all <;> omega)
+  all_goals
+    split at hz
+    · rw [ite_eq_left (by omega), ite_eq_left (by omega)]
+    · exact absurd rfl hz
 
 /-- Das Jahreserfordernis sinkt nicht unter null, auch wenn die Erlöse den Aufwand übersteigen, und wächst nicht mit den Erlösen (Vorarlberg § 17 Abs 2, Kärnten § 56 Abs 2). -/
 theorem erfordernis_netto (aufwand erloese : Nat) :
@@ -270,7 +272,12 @@ example : tirolLandesgrenze 100 80 (.alleAufgaben 80) = .ja ∧ tirolLandesgrenz
 example : tirolPruefen 100 80 (.alleAufgaben 80) = .ja ∧ tirolPruefen 100 81 (.alleAufgaben 80) = .offen ∧
     tirolPruefen 100 200 (.alleAufgaben 80) = .offen ∧ tirolPruefen 100 201 (.alleAufgaben 80) = .nein ∧
     tirolPruefen 100 80 (.teilAufgaben 80) = .ja ∧ tirolPruefen 100 81 (.teilAufgaben 80) = .offen ∧
-    tirolPruefen 100 201 (.teilAufgaben 80) = .nein ∧ tirolPruefen 100 200 .keiner = .ja ∧ tirolPruefen 100 201 .keiner = .nein := by decide
+    tirolPruefen 100 201 (.teilAufgaben 80) = .nein ∧ tirolPruefen 100 100 .keiner = .ja ∧ tirolPruefen 100 101 .keiner = .offen ∧
+    tirolPruefen 100 200 .keiner .ja = .ja ∧ tirolPruefen 100 200 .keiner .nein = .nein ∧ tirolPruefen 100 201 .keiner .ja = .nein := by decide
+
+/-- Fehlt der innere Zusammenhang, ist auch im Verband über dem einfachen Erfordernis „nein“ (feststehend schlägt offen); darunter bleibt es offen, solange Abs 4 nicht entschieden ist. -/
+example : tirolPruefen 100 101 (.alleAufgaben 80) .nein = .nein ∧ tirolPruefen 100 100 (.alleAufgaben 80) .nein = .offen ∧
+    tirolPruefen 100 101 (.teilAufgaben 80) .nein = .nein ∧ tirolPruefen 100 101 (.alleAufgaben 80) .ja = .offen := by decide
 
 /-- Anteil genau gleich dem Erfordernis (möglich): wie oben; ein Cent darüber (unmöglich) ist offen. -/
 example : tirolPruefen 100 100 (.alleAufgaben 100) = .ja ∧ tirolPruefen 100 101 (.alleAufgaben 100) = .offen ∧
@@ -281,10 +288,10 @@ example : tirolPruefen 100 100 (.alleAufgaben 100) = .ja ∧ tirolPruefen 100 10
 
 /-! ## Nicht leer, ausgewiesen -/
 
-/-- Nicht leer: In fünf Ländern (ohne Tirol, dort `tirolPruefen`) ist ein Aufkommen im Rahmen zulässig; es gibt also in jedem dieser Länder zulässige Gebühren (Zahlenbeispiel, ausgewiesen: Definitionssatz). Kärnten und Oberösterreich: keine Regel im Landesgesetz gelesen. -/
-theorem fuenf_laender_ohne_tirol_zulaessig :
-    aufkommenPruefen .niederoesterreich 100 150 = .zulaessig ∧ aufkommenPruefen .steiermark 100 150 = .zulaessig ∧
-    aufkommenPruefen .vorarlberg 100 150 = .zulaessig ∧
-    aufkommenPruefen .wien 100 150 = .zulaessig ∧ aufkommenPruefen .salzburg 100 150 = .zulaessig := by decide
+/-- Nicht leer: In fünf Ländern (ohne Tirol, dort `tirolPruefen`) hält ein Aufkommen die Grenze ein; es gibt also in jedem dieser Länder Gebühren innerhalb der Grenze (Zahlenbeispiel, ausgewiesen: Definitionssatz). Kärnten und Oberösterreich: keine Regel im Landesgesetz gelesen. -/
+theorem fuenf_laender_ohne_tirol_bis_zum_doppelten :
+    aufkommenPruefen .niederoesterreich 100 150 = .bisZumDoppelten ∧ aufkommenPruefen .steiermark 100 150 = .bisZumDoppelten ∧
+    aufkommenPruefen .vorarlberg 100 150 = .bisZumDoppelten ∧
+    aufkommenPruefen .wien 100 150 = .bisZumDoppelten ∧ aufkommenPruefen .salzburg 100 150 = .bisZumDoppelten := by decide
 
 end AustrianLawLean.GemeindeAbg.Abfall

@@ -193,8 +193,7 @@ class Zaehlung(unittest.TestCase):
         _, weg = gg.uebersicht()
         self.assertFalse({(z["kreis"], z["nr"]) for z in zahlen["alle"]} & weg, "gruppierte Einträge nicht einzeln")
         self.assertEqual([g["id"] for g in zahlen["alle_daten"]["gruppen"]], [g["id"] for g in gg.laden()])
-        for g in gg.laden():
-            self.assertIn(f'href="gesetze/gruppen/{g["id"]}.html"', alle)
+        self.assertIn('href="gesetze/gruppen.html"', alle)   # die Gruppen selbst stehen nur auf ihrer Übersicht
 
 
 class Orte(unittest.TestCase):

@@ -13,19 +13,15 @@ export const getStaticPaths = (async () =>
 
 const { sg } = Astro.props;
 const titel = sg.code === '–' ? sg.name : `${sg.code} ${sg.name}`;   // Landesrecht und Ohne Zuordnung haben keinen Index
-const landesrecht = sg.id.startsWith('landesrecht-');
 const ohneZuordnung = sg.id === 'ohne-zuordnung';
 ---
 <Seite titel={`Gesetze: ${sg.name}`} aktuell="gesetze.html">
 <p class="quelle"><a href={ziel('gesetze.html')}>← Gesetze</a> · <a href={ziel('gesetze.html#sachgebiete')}>Alle Sachgebiete</a></p>
 <h1 id={anker(titel)}>{titel}</h1>
 <p><em>Inoffiziell, keine Rechtsauskunft (siehe <a href={ziel('index.html#haftungsausschluss')}>Haftungsausschluss</a>).</em></p>
-<p class="kennzahl"><b>{zahl(sg.anzahl)} Gesetze</b>, {zahl(sg.x)} von {zahl(sg.n)} Bestimmungen im Modell ({prozent(sg.x, sg.n)}). Ein Klick auf den Kopf einer Spalte ordnet anders, der Trichter daneben filtert. Das Kürzel führt auf die Seite des Gesetzes, wo es eine gibt, der Titel zum Gesetz im RIS. Die Bezeichnungen der Sachgebiete und Gruppen stehen so im <a href={sg.systematik.quelle}>Index des Bundesrechts</a> des RIS (abgerufen am {sg.systematik.abgerufen}); jedes Gesetz steht dort, wo sein RIS-Index es einordnet.</p>
-{landesrecht && (
-  <p>Jedes der neun Bundesländer verwendet im RIS eine eigene Index-Systematik, die sich nicht 1:1 auf die Bundesrechts-Systematik (1x–9x) abbilden lässt. Um nichts zu raten, steht das Landesrecht je Bundesland auf einer eigenen Seite, samt dem RIS-Index jedes Gesetzes.</p>
-)}
+<p class="kennzahl"><b>{zahl(sg.anzahl)} Gesetze</b>, {zahl(sg.x)} von {zahl(sg.n)} Bestimmungen erfasst ({prozent(sg.x, sg.n)}).</p>
 {ohneZuordnung && (
-  <p>Hier stehen Bundesnormen ohne Index der Bundesrechts-Systematik (1x–9x), etwa Gesetze, deren RIS-Index im Stand noch nicht nachgetragen ist (<code>python3 tools/ris.py indizes --speichern</code>). Um nichts zu raten, werden sie keinem Sachgebiet zugeordnet.</p>
+  <p>Gesetze, die im Index des RIS noch keinem Sachgebiet zugeordnet sind.</p>
 )}
 {sg.gruppen.length > 1 && (
   <ul class="gruppen-liste">{sg.gruppen.map((g) => (
@@ -35,7 +31,7 @@ const ohneZuordnung = sg.id === 'ohne-zuordnung';
 {sg.gruppen.map((g) => (
   <section>
     <h2 id={anker(g.titel)}>{g.titel}</h2>
-    <p>{zahl(g.anzahl)} {g.anzahl === 1 ? 'Gesetz' : 'Gesetze'}, {zahl(g.x)} von {zahl(g.n)} Bestimmungen im Modell ({prozent(g.x, g.n)}).</p>
+    <p>{zahl(g.anzahl)} {g.anzahl === 1 ? 'Gesetz' : 'Gesetze'}, {zahl(g.x)} von {zahl(g.n)} Bestimmungen erfasst ({prozent(g.x, g.n)}).</p>
     <GesetzeTabelle zeilen={g.zeilen} sortierbar mitIndex />
   </section>
 ))}
