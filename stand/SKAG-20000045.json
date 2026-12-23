@@ -1,0 +1,38 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000045",
+  "indizes": [
+    "11 Krankenanstalten"
+  ],
+  "normen": [
+    {
+      "kurz": "SKAG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LSB40023655",
+      "hash": "sha256:43e4efcb4b9775f2110ae3a27aff6f78f7cc8f6aaad723b5ab982a8b93cc9662",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SKAG/Kostenbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "SKAG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "LSB40019645",
+      "hash": "sha256:54cf3b01d791f37cda2467a88b8438935c4ceaaefdfad01ee866402a53c17669",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/Fragen/Krankenanstalten.lean"
+      ],
+      "notiz": "Hereinbringung, Bestreiten",
+      "land": "Salzburg"
+    }
+  ]
+}
