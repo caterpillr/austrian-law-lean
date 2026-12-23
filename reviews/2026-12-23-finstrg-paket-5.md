@@ -72,3 +72,11 @@ OGH, VwGH und VfGH nach Norm und im Volltext; Suchworte, Trefferzahlen und geles
 
 * Keine. Sieben Fragen sind neu.
 
+## Prüfungen
+
+* **Build:** `lake build --wfail` aller Module, die ein FinStrG-Modul importieren (398 Schritte): ohne Fehler und Warnung.
+* **Mutation**, getötete von gültigen Mutanten: Beteiligte 32 von 33, Verteidigung 48 von 51, Einleitung 47 von 50, Untersuchungshaft 78 von 84. Danach kam ein Beispiel für `ausSelbstanzeige` dazu, `verweigerungGesondertAnfechtbar` bekam einen eigenen Typ, und zwei Hilfsfunktionen ohne Gehalt fielen weg; die beiden geänderten Definitionen liefen noch einmal (je 2 von 2). Die übrigen Überlebenden sind gleichwertig: Sie vertauschen Seiten von `Wertung.und` oder `Wertung.oder`; in `untersuchungshaft` steht `haftgrund` statt `fluchtgefahr`, obwohl die anderen Haftgründe dort ohnehin dazukommen.
+* **Skripte:** `check_sources.sh --ohne-tests` und die Python-Tests in `verify/` ohne Fehler; `zitate.py` für die neuen Module ohne Fehlzitat; `hinweise.py --nur-fehler` ohne Treffer in FinStrG. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`; diese Datei ändert der Zweig nicht.
+* **Zitate:** Gesetz, Rechtsprechung und Materialien sind maschinell gegen die geladenen Texte abgeglichen, bei der Rechtsprechung auch, ob das Zitat aus der genannten Entscheidung stammt.
+* **Doppelte Satznamen:** keine.
+* **Nicht gelaufen:** das Gate, der volle Build und die Linkprüfung.
