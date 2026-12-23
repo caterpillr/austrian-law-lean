@@ -275,6 +275,11 @@
       "dateien": [
         "AustrianLawLean/FSG/Pruefung.lean",
         "AustrianLawLean/FSG/PruefungAllaussagen.lean"
+      ],
+      "historisch": [
+        "NOR12157930",
+        "NOR40030444",
+        "NOR40071516"
       ]
     },
     {
@@ -291,9 +296,11 @@
         "AustrianLawLean/FSG/PruefungAllaussagen.lean"
       ],
       "historisch": [
+        "NOR12157931",
         "NOR40030445",
         "NOR40071517",
         "NOR40071518",
+        "NOR40129851",
         "NOR40216161",
         "NOR40277337"
       ]
@@ -326,6 +333,8 @@
         "AustrianLawLean/FSG/PruefungAllaussagen.lean"
       ],
       "historisch": [
+        "NOR40030449",
+        "NOR40071521",
         "NOR40071522",
         "NOR40096157"
       ]

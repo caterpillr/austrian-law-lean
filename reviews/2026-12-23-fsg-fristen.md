@@ -2,6 +2,8 @@
 
 Branch `fsg-fristen`, erster Teil von Issue #986. Kein Mensch hat die rechtliche Richtigkeit geprüft. Der zweite Teil (Prüfungsfahrzeug nach § 7 FSG-PV) folgt in einem eigenen PR.
 
+**Hinweis:** § 41b (dort 297 Tage), die Altfassungen und der Feststellungsantrag sind durch `reviews/2026-12-23-pr1292-maintainer.md` überholt.
+
 ## Die Fristen
 
 | Norm | Definition | Art | Freier letzter Tag |

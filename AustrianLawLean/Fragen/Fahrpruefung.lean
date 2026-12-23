@@ -29,7 +29,7 @@ theorem frage_praxis_frist :
 
 /-- **Frage:** Ich bin am Donnerstag, dem 10. Dezember 2026, durch die praktische Prüfung gefallen. Wann darf ich es frühestens wieder versuchen?
     **Antwort:** Am Mittwoch, dem 23. Dezember 2026 (§ 11 Abs 6 FSG: nicht vor Ablauf von zwölf Tagen; Lesart: gezählt ab dem Tag nach der Prüfung, also 13 Tage danach).
-    Das ist immer der Wochentag vor dem Prüfungswochentag (`wiederholung_wochentag`). -/
+    Seit 1. September 2026 ist das der Wochentag vor dem Prüfungswochentag (`wiederholung_wochentag`). -/
 theorem frage_wiederholung :
     wiederholungFruehestens ⟨2026, 12, 10⟩ = ⟨2026, 12, 23⟩ ∧
     wiederholungErlaubt ⟨2026, 12, 10⟩ ⟨2026, 12, 22⟩ = .nein ∧
@@ -51,6 +51,13 @@ theorem frage_vorlaeufiger :
 theorem frage_wiedererteilung_wochenende :
     ohneGutachtenWiedererteilung true ⟨2023, 7, 12⟩ ⟨2025, 1, 13⟩ true .ja = .ja ∧
     ohneGutachtenWiedererteilung true ⟨2023, 7, 12⟩ ⟨2025, 1, 14⟩ true .ja = .nein := by
+  decide +kernel
+
+/-- **Frage:** Bei meiner Theorieprüfung wurde im Juni 2025 wegen eines Funkknopfs mit Helfern außerhalb des Raums abgebrochen. Darf ich im Oktober 2026 wieder antreten?
+    **Antwort:** Ja. Die damals geltenden neun Monate sind im März 2026 abgelaufen; die seit 1. September 2026 geltenden 18 Monate leben das nicht wieder auf. Das ist eine Auslegung (§ 5 ABGB), nicht von einem Gericht entschieden.
+    Nächster Schritt: über die Fahrschule zur Prüfung anmelden; wird das abgelehnt, nach der Begründung fragen und sich beraten lassen. -/
+theorem frage_taeuschung_alt :
+    taeuschungWiederholungErlaubt ⟨2025, 6, 10⟩ ⟨2026, 10, 1⟩ = .ja := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Fahrpruefung

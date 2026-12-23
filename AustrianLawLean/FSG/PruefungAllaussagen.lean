@@ -24,15 +24,16 @@ Folgetag); das Gesetz ordnet keine Berechnung an. Die Sätze hier sind Aussagen 
   der Klasse plus 45 (`grundqualifikation_ist_45_plus_45`); sie gibt es genau für C1, C, D1 und D (`grundqualifikation_klassen`).
 * **Zulassung zur Theorie:** Ein einziges „nein“ entscheidet (`zulassungTheorie_nein`), auch wenn die anderen Voraussetzungen offen sind; „ja“ nur, wenn alle drei
   „ja“ sind (`zulassungTheorie_ja_gdw`).
-* **Zulassung zur Praxis:** Ohne bestandene Theorie nie (auch wenn der Nachweis offen ist, `zulassungPraxis_ohne_theorie`); nach dem 18-Monate-Ende nie
-  (`zulassungPraxis_nach_frist`); das rechnerische Ende liegt 546 bis 550 Tage nach Abschluss der Ausbildung (`frist_18_monate_laenge`, Schranken
+* **Zulassung zur Praxis:** Ohne bestandene Theorie nie (auch wenn der Nachweis offen ist, `zulassungPraxis_ohne_theorie`); nach dem 18-Monate-Ende und dem spätesten freien Tag nie, wenn die Ausbildung nach dem
+  31. 5. 2020 abgeschlossen wurde (`zulassungPraxis_nach_frist`; für frühere Abschlüsse kann es wegen § 41b oder der alten Ausnahme `offen` sein); das rechnerische Ende liegt 546 bis 550 Tage nach Abschluss der Ausbildung (`frist_18_monate_laenge`, Schranken
   erreicht: `frist_18_monate_beispiele`). **Grenze des Modells (Beispiel, kein ∀):** Vor dem Abschluss der Ausbildung ist die Frist erfüllt
   (`zulassungPraxis_vor_abschluss`; allgemein folgt es daraus, dass `zulassungPraxis_ja_gdw` keine Untergrenze verlangt).
-* **Wiederholung und Verfall der Theorie:** Der frühestens zulässige Tag liegt genau 13 Tage nach der Prüfung (`wiederholung_gdw`), der Wochentag ist der eine
-  Tag vor dem Prüfungswochentag (`wiederholung_wochentag`); die Geltung der Theorie ist dieselbe 18-Monate-Rechnung wie die Zulassung zur Praxis
+* **Wiederholung und Verfall der Theorie:** Für eine nicht bestandene Prüfung ab 1. 9. 2026 liegt der frühestens zulässige Tag genau 13 Tage nach ihr (`wiederholung_gdw`), der Wochentag ist der eine
+  Tag vor dem Prüfungswochentag (`wiederholung_wochentag`); ist die Theorie ab 11. 1. 2008 bestanden bzw. die Ausbildung ab dann abgeschlossen, ist die Geltung der Theorie dieselbe 18-Monate-Rechnung wie die Zulassung zur Praxis
   (`theorie_gilt_noch_wie_zulassung`); der früheste wieder zulässige Prüfungstag nach einer Täuschung (Folgetag des Sperrendes) liegt 547 bis 551 Tage nach dem Abbruch (`taeuschung_laenge`).
-* **Wiedererteilung ohne Gutachten:** Fehlt eine feststehende Voraussetzung, gilt „nein“ ohne Rücksicht auf die offene Befähigung (`wiedererteilung_nein`); die Antragsfrist
-  deckt höchstens 550 und mindestens 546 Tage nach dem Erlöschen (`wiedererteilung_frist`). **Grenze des Modells (Beispiel, kein ∀):** Ein Antrag vor dem Erlöschen gilt als rechtzeitig
+* **§ 41b (Frühjahr 2020):** Die Hemmung kann ein Ende höchstens um 83 Tage hinausschieben (`hemmung41b_hoechstens`) und nie eine Frist, die nach dem 31. 5. 2020 begann (`hemmung41b_nie_nach_mai_2020`).
+* **Wiedererteilung ohne Gutachten:** Fehlt eine feststehende Voraussetzung, gilt „nein“ ohne Rücksicht auf die offene Befähigung (`wiedererteilung_nein`); das rechnerische Ende der Antragsfrist
+  liegt höchstens 550 und mindestens 546 Tage nach dem Erlöschen (`wiedererteilung_frist`). **Grenze des Modells (Beispiel, kein ∀):** Ein Antrag vor dem Erlöschen gilt als rechtzeitig
   (`wiedererteilung_vor_erloeschen`; allgemein folgt es aus `wiedererteilung_in_frist`). Dasselbe gilt für die Geltung der Theorie vor ihrem Bestehen
   (`theorie_gilt_vor_bestehen`).
 * **Als erteilt:** Außerhalb der Klasse C spielen Alter und Lehrlingseigenschaft keine Rolle (`gilt_als_erteilt_nur_klasse_c`), und auch in Klasse C nicht ohne Lehrling
@@ -57,7 +58,7 @@ Alle Befunde gelten für gültige Daten ab dem Jahr 2000 und unter den Lesarten 
 
 * **Die 18 Monate sind je nach Datum 546 bis 550 Tage lang** (`frist_18_monate_laenge`): Wer am 31. Jänner 2026 abschließt, hat bis zum 31. Juli 2027 (546 Tage), wer am 1. März 2027 abschließt,
   bis zum 1. September 2028 (550 Tage). Das Gesetz sagt „18 Monate“ und nicht, wie sie gezählt werden (Lesart).
-* **Ein „nein“ schlägt ein offenes Merkmal:** Ist die Theorie nicht bestanden oder die Frist abgelaufen, ist die Zulassung „nein“, auch wenn der Nachweis der Unterweisung noch
+* **Ein „nein“ schlägt ein offenes Merkmal:** Ist die Theorie nicht bestanden oder die Frist (bei Abschluss nach dem 31. 5. 2020, mit dem spätesten freien Tag) abgelaufen, ist die Zulassung „nein“, auch wenn der Nachweis der Unterweisung noch
   offen ist (`zulassungPraxis_ohne_theorie`, `zulassungPraxis_nach_frist`); dort würde „offen“ eine Prüfung vortäuschen, die nicht mehr möglich ist.
 * **Die zwölf Tage (seit 1. September 2026):** Wer am Montag nicht besteht, darf frühestens am Sonntag der nächsten Woche wiederholen (`wiederholung_wochentag`: 13 Tage später ist der Vortag des Prüfungswochentags);
   ob der Tag ein Samstag, Sonn- oder Feiertag ist, ändert daran nichts (Sperre, siehe Kopf von `FSG/Pruefung.lean`).
@@ -132,10 +133,21 @@ theorem inFrist_nein (ende tag : Datum) (he : Brauchbar ende) (ht : Brauchbar ta
   have hlt : Datum.lt ende tag = true := (lt_iff_toTag _ _ he ht).2 (Nat.lt_of_le_of_lt (Nat.le_trans h1 h2) h)
   exact Grundlagen.MaterielleFrist.nach_verschiebung_abgelaufen _ _ _ he.2 hlt h
 
-/-- Für Fristen, die nach 2020 beginnen, spielt § 41b keine Rolle (Hilfssatz). -/
-theorem hemmung41b_nie_nach_2020 (beginn ende tag : Datum) (h : Datum.le beginn ⟨2020, 12, 31⟩ = false) :
+/-- Für Fristen, die nach dem 31. 5. 2020 beginnen, spielt § 41b keine Rolle (für alle Daten). -/
+theorem hemmung41b_nie_nach_mai_2020 (beginn ende tag : Datum) (h : Datum.le beginn ⟨2020, 5, 31⟩ = false) :
     hemmung41bMoeglich beginn ende tag = false := by
   simp [hemmung41bMoeglich, h]
+
+/-- Obergrenze der Hemmung: Kann eine Frist wegen § 41b am Tag `tag` noch offen sein, liegt `tag` höchstens 83 Tage nach dem rechnerischen Ende (gültiger Tag ab 2000): die 79 Tage vom 14. 3. bis 31. 5. 2020 und vier für einen freien letzten Tag. -/
+theorem hemmung41b_hoechstens (beginn ende tag : Datum) (ht : Brauchbar tag) (h : hemmung41bMoeglich beginn ende tag = true) :
+    Datum.toTag tag ≤ Datum.toTag ende + 83 := by
+  simp only [hemmung41bMoeglich, Bool.and_eq_true] at h
+  have := (le_iff_toTag _ _ ht (brauchbar_plusTage ende 83)).1 h.2
+  rwa [Datum.toTag_plusTage] at this
+
+/-- Die Zahl 79: Vom 13. 3. bis 31. 5. 2020 sind es 79 Tage. -/
+example : Datum.toTag ⟨2020, 5, 31⟩ = Datum.toTag ⟨2020, 3, 13⟩ + 79 := by
+  decide +kernel
 
 /-- Ist nicht geklärt, ob das Ende rückt, ist die Frist genau bis zum rechnerischen Ende sicher gewahrt (Hilfssatz, für alle Daten). -/
 theorem fristVerschiebungOffen_ja_gdw (beginn ende tag : Datum) :
@@ -221,11 +233,19 @@ theorem zulassungPraxis_ohne_theorie (u : Wertung) (abschluss heute : Datum) :
   cases u <;> simp [Wertung.und, Wertung.ofBool]
 
 /-- § 10 Abs 2 Satz 3: Nach dem Ende der 18 Monate, auch wenn es wegen eines freien Tages noch rücken könnte (`spaetestesEnde`), ist die Zulassung „nein“, auch wenn der Nachweis der Unterweisung offen ist
-    (gültige Daten; Ausbildung nach 2020 abgeschlossen, damit § 41b keine Rolle spielt). -/
+    (gültige Daten; Ausbildung nach dem 31. 5. 2020 abgeschlossen, damit weder § 41b noch die alte Ausnahme eine Rolle spielt). -/
 theorem zulassungPraxis_nach_frist (th : Bool) (u : Wertung) (abschluss heute : Datum) (ha : Brauchbar abschluss) (hh : Brauchbar heute)
-    (h41b : Datum.le abschluss ⟨2020, 12, 31⟩ = false)
+    (h41b : Datum.le abschluss ⟨2020, 5, 31⟩ = false)
     (h : spaetestesEnde (Datum.plusMonate abschluss 18) < Datum.toTag heute) :
     zulassungPraxis th u abschluss heute = .nein := by
+  have h08 : Datum.lt abschluss ⟨2008, 1, 11⟩ = false := by
+    cases hc : Datum.lt abschluss ⟨2008, 1, 11⟩
+    · rfl
+    · have h1 := (lt_iff_toTag _ _ ha ⟨by decide, by decide⟩).1 hc
+      have h2 : ¬ Datum.toTag abschluss ≤ Datum.toTag ⟨2020, 5, 31⟩ := fun hle =>
+        by rw [(le_iff_toTag _ _ ha ⟨by decide, by decide⟩).2 hle] at h41b; cases h41b
+      have h3 : Datum.toTag ⟨2008, 1, 11⟩ ≤ Datum.toTag ⟨2020, 5, 31⟩ := by decide
+      omega
   have hm := brauchbar_plusMonate abschluss 18 ha
   have hn := inFrist_nein _ _ hm hh h
   have hle : Datum.le heute (Datum.plusMonate abschluss 18) = false := by
@@ -234,7 +254,7 @@ theorem zulassungPraxis_nach_frist (th : Bool) (u : Wertung) (abschluss heute : 
     · rw [Grundlagen.MaterielleFrist.bis_zum_ende_in_frist _ _ _ hc] at hn
       cases hn
   unfold zulassungPraxis fristVerschiebungOffen inFristVerschiebungOffen
-  rw [hemmung41b_nie_nach_2020 _ _ _ h41b]
+  rw [hemmung41b_nie_nach_mai_2020 _ _ _ h41b, h08]
   simp only [hle, hn, neinWirdOffen]
   cases th <;> cases u <;> simp [Wertung.und, Wertung.ofBool]
 
@@ -246,7 +266,7 @@ theorem zulassungPraxis_ja_gdw (th : Bool) (u : Wertung) (abschluss heute : Datu
   have hle : Datum.le heute (Datum.plusMonate abschluss 18) = true := (le_iff_toTag _ _ hh hm).2 h
   unfold zulassungPraxis
   rw [(fristVerschiebungOffen_ja_gdw _ _ _).2 hle]
-  cases th <;> cases u <;> decide
+  cases th <;> cases u <;> cases Datum.lt abschluss ⟨2008, 1, 11⟩ <;> decide
 
 /-- § 10 Abs 2 Satz 3: Das Ende der 18 Monate liegt für jedes gültige Datum ab 2000 546 bis 550 Tage nach dem Abschluss der Ausbildung
     (Lesart: Monatsfrist nach `Datum.plusMonate`; Folge von `Datum.monate_laenge`). -/
@@ -323,24 +343,82 @@ example : Datum.wochentag ⟨2026, 12, 10⟩ = 3 ∧ Datum.wochentag (wiederholu
     wiederholungFruehestens ⟨2026, 12, 10⟩ = ⟨2026, 12, 23⟩ := by
   decide +kernel
 
+/-- § 11 Abs 6 Satz 2: Für eine Theorie ab dem 1. 10. 2006 ist „gilt noch“ genau dann „ja“, wenn der Prüfungstag höchstens am rechnerischen Ende der 18 Monate liegt (gültige Daten). -/
+theorem theorieGiltNoch_ja_gdw (t h : Datum) (ht : Brauchbar t) (hh : Brauchbar h) (h06 : Datum.lt t ⟨2006, 10, 1⟩ = false) :
+    theorieGiltNoch t h = .ja ↔ Datum.toTag h ≤ Datum.toTag (Datum.plusMonate t 18) := by
+  have hm18 := brauchbar_plusMonate t 18 ht
+  have hm12 := brauchbar_plusMonate t 12 ht
+  have h12 := Datum.monate_laenge t 12 ht.1 ht.2
+  have h18 := tage_18_monate t ht
+  have e1 : Datum.monateUntergrenze 12 = 365 := by decide
+  have e2 : Datum.monateObergrenze 12 = 366 := by decide
+  have h0 := (not_congr (lt_iff_toTag t ⟨2006, 10, 1⟩ ht ⟨by decide, by decide⟩)).1 (by simp [h06])
+  have h1 : Datum.toTag ⟨2006, 10, 1⟩ ≥ Datum.toTag ⟨2002, 10, 1⟩ := by decide
+  rw [← le_iff_toTag _ _ hh hm18, ← fristVerschiebungOffen_ja_gdw t]
+  unfold theorieGiltNoch
+  cases hc : Datum.le h (Datum.plusMonate t 12)
+  · have hgt : ¬ Datum.toTag h ≤ Datum.toTag (Datum.plusMonate t 12) := fun hle => by
+      rw [(le_iff_toTag _ _ hh hm12).2 hle] at hc; cases hc
+    have a02 : Datum.lt h ⟨2002, 10, 1⟩ = false := by
+      cases hx : Datum.lt h ⟨2002, 10, 1⟩
+      · rfl
+      · have := (lt_iff_toTag _ _ hh ⟨by decide, by decide⟩).1 hx
+        omega
+    have a06 : Datum.lt h ⟨2006, 10, 1⟩ = false := by
+      cases hx : Datum.lt h ⟨2006, 10, 1⟩
+      · rfl
+      · have := (lt_iff_toTag _ _ hh ⟨by decide, by decide⟩).1 hx
+        omega
+    simp only [Bool.false_eq_true, ite_false, a02, a06, h06]
+  · have hle := (le_iff_toTag _ _ hh hm12).1 hc
+    have : Datum.le h (Datum.plusMonate t 18) = true := (le_iff_toTag _ _ hh hm18).2 (by omega)
+    simp only [ite_true, (fristVerschiebungOffen_ja_gdw _ _ _).2 this]
+
 /-- § 11 Abs 6 Satz 2 mit § 10 Abs 2 Satz 3: Die beiden 18-Monate-Fristen sind im Modell dieselbe Rechnung. Ist der Nachweis „ja“ und die Theorie bestanden, ist die Zulassung zur Praxis dieselbe Wertung wie die
-    Geltung der Theorie (gleicher Anfangstag, ab 1. Oktober 2006; ausgewiesen: entfaltet beide Definitionen). -/
-theorem theorie_gilt_noch_wie_zulassung (d heute : Datum) (h02 : Datum.lt d ⟨2002, 10, 1⟩ = false) (h06 : Datum.lt d ⟨2006, 10, 1⟩ = false) :
+    Geltung der Theorie (gleicher Anfangstag ab 11. Jänner 2008, gültige Daten). -/
+theorem theorie_gilt_noch_wie_zulassung (d heute : Datum) (hd : Brauchbar d) (hh : Brauchbar heute) (h08 : Datum.lt d ⟨2008, 1, 11⟩ = false) :
     zulassungPraxis true .ja d heute = theorieGiltNoch d heute := by
+  have h0 := (not_congr (lt_iff_toTag d ⟨2008, 1, 11⟩ hd ⟨by decide, by decide⟩)).1 (by simp [h08])
+  have k1 : Datum.toTag ⟨2008, 1, 11⟩ ≥ Datum.toTag ⟨2006, 10, 1⟩ := by decide
+  have k2 : Datum.toTag ⟨2006, 10, 1⟩ ≥ Datum.toTag ⟨2002, 10, 1⟩ := by decide
+  have hm12 := brauchbar_plusMonate d 12 hd
+  have h12 := Datum.monate_laenge d 12 hd.1 hd.2
+  have h18 := tage_18_monate d hd
+  have e1 : Datum.monateUntergrenze 12 = 365 := by decide
+  have e2 : Datum.monateObergrenze 12 = 366 := by decide
+  have h06 : Datum.lt d ⟨2006, 10, 1⟩ = false := by
+    cases hx : Datum.lt d ⟨2006, 10, 1⟩
+    · rfl
+    · have := (lt_iff_toTag _ _ hd ⟨by decide, by decide⟩).1 hx
+      omega
   unfold zulassungPraxis theorieGiltNoch
-  simp only [h02, h06, Bool.false_eq_true, ite_false]
-  cases fristVerschiebungOffen d (Datum.plusMonate d 18) heute <;> decide
+  rw [h08]
+  cases hc : Datum.le heute (Datum.plusMonate d 12)
+  · have hgt : ¬ Datum.toTag heute ≤ Datum.toTag (Datum.plusMonate d 12) := fun hle => by
+      rw [(le_iff_toTag _ _ hh hm12).2 hle] at hc; cases hc
+    have a02 : Datum.lt heute ⟨2002, 10, 1⟩ = false := by
+      cases hx : Datum.lt heute ⟨2002, 10, 1⟩
+      · rfl
+      · have := (lt_iff_toTag _ _ hh ⟨by decide, by decide⟩).1 hx
+        omega
+    have a06 : Datum.lt heute ⟨2006, 10, 1⟩ = false := by
+      cases hx : Datum.lt heute ⟨2006, 10, 1⟩
+      · rfl
+      · have := (lt_iff_toTag _ _ hh ⟨by decide, by decide⟩).1 hx
+        omega
+    simp only [Bool.false_eq_true, ite_false, a02, a06, h06, neinWirdOffen]
+    cases fristVerschiebungOffen d (Datum.plusMonate d 18) heute <;> decide
+  · have hle := (le_iff_toTag _ _ hh hm12).1 hc
+    have : Datum.le heute (Datum.plusMonate d 18) = true := (le_iff_toTag _ _ hh (brauchbar_plusMonate d 18 hd)).2 (by omega)
+    simp only [ite_true, (fristVerschiebungOffen_ja_gdw _ _ _).2 this]
+    decide
 
 /-- § 11 Abs 6 Satz 2: Die Theorie gilt an jedem früheren Tag auch (Theorie ab 1. Oktober 2006, gültige Daten): wer die Praxis am Tag `h'` ablegen darf, durfte es an jedem Tag `h` davor
-    (die Eingabe setzt voraus, dass die Theorie schon bestanden war: `theorieGiltNoch` prüft nur das Ende der 18 Monate, siehe `theorie_gilt_vor_bestehen`). -/
+    (die Eingabe setzt voraus, dass die Theorie schon bestanden war: `theorieGiltNoch` prüft nur das Ende, siehe `theorie_gilt_vor_bestehen`). -/
 theorem theorie_gilt_frueher (t h h' : Datum) (ht : Brauchbar t) (hh : Brauchbar h) (hh' : Brauchbar h')
-    (h02 : Datum.lt t ⟨2002, 10, 1⟩ = false) (h06 : Datum.lt t ⟨2006, 10, 1⟩ = false)
-    (hle : Datum.toTag h ≤ Datum.toTag h') (g : theorieGiltNoch t h' = .ja) : theorieGiltNoch t h = .ja := by
-  have hm := brauchbar_plusMonate t 18 ht
-  unfold theorieGiltNoch at *
-  simp only [h02, h06, Bool.false_eq_true, ite_false] at *
-  rw [fristVerschiebungOffen_ja_gdw, le_iff_toTag _ _ hh' hm] at g
-  rw [fristVerschiebungOffen_ja_gdw, le_iff_toTag _ _ hh hm]
+    (h06 : Datum.lt t ⟨2006, 10, 1⟩ = false) (hle : Datum.toTag h ≤ Datum.toTag h') (g : theorieGiltNoch t h' = .ja) : theorieGiltNoch t h = .ja := by
+  rw [theorieGiltNoch_ja_gdw t h' ht hh' h06] at g
+  rw [theorieGiltNoch_ja_gdw t h ht hh h06]
   omega
 
 /-- **Grenze des Modells:** `theorieGiltNoch` prüft nur das Ende: Für einen Praxistag vor dem Bestehen der Theorie ist es „ja“ (Beispiel; die Eingabe setzt voraus, dass die Theorie bestanden ist). -/
@@ -376,14 +454,14 @@ theorem wiedererteilung_nein (f : Bool) (erloschen antrag : Datum) (k : Bool) (b
   rcases h with h | h <;> subst h <;> cases handlungsfrist erloschen (Datum.plusMonate erloschen 18) antrag <;> cases b <;>
     simp [Wertung.und, Wertung.ofBool]
 
-/-- § 10 Abs 4 Z 1: Nach Ablauf der 18 Monate, einen freien letzten Tag eingerechnet (`spaetestesEnde`), ist das Ergebnis „nein“, bei offener Befähigung ebenso (gültige Daten; erloschen nach 2020, damit § 41b keine Rolle spielt). -/
+/-- § 10 Abs 4 Z 1: Nach Ablauf der 18 Monate, einen freien letzten Tag eingerechnet (`spaetestesEnde`), ist das Ergebnis „nein“, bei offener Befähigung ebenso (gültige Daten; erloschen nach dem 31. 5. 2020, damit § 41b keine Rolle spielt). -/
 theorem wiedererteilung_zu_spaet (f k : Bool) (erloschen antrag : Datum) (b : Wertung) (he : Brauchbar erloschen) (ha : Brauchbar antrag)
-    (h41b : Datum.le erloschen ⟨2020, 12, 31⟩ = false)
+    (h41b : Datum.le erloschen ⟨2020, 5, 31⟩ = false)
     (h : spaetestesEnde (Datum.plusMonate erloschen 18) < Datum.toTag antrag) :
     ohneGutachtenWiedererteilung f erloschen antrag k b = .nein := by
   have hn := inFrist_nein _ _ (brauchbar_plusMonate erloschen 18 he) ha h
   unfold ohneGutachtenWiedererteilung handlungsfrist
-  rw [hemmung41b_nie_nach_2020 _ _ _ h41b, hn]
+  rw [hemmung41b_nie_nach_mai_2020 _ _ _ h41b, hn]
   cases f <;> cases k <;> cases b <;> simp [Wertung.und, Wertung.ofBool, neinWirdOffen]
 
 /-- § 10 Abs 4: Innerhalb der Frist ist das Ergebnis genau die Befähigungsannahme (bei Fristablauf oder Verzicht und gleicher Klasse; gültige Daten ab 2000). -/
@@ -472,8 +550,21 @@ theorem feststellungsantrag_tage (pruefung antrag : Datum) (hp : Brauchbar pruef
     have a1 := Grundlagen.Fristende.ende_frueh_nie_frueher Regel.avg33 (argKalender .offen) (pruefung.toTag + 14)
     have a2 := Grundlagen.Fristende.ende_frueh_nie_frueher Regel.art5 (argKalender .offen) (pruefung.toTag + 14)
     exact Nat.le_trans h2 (Nat.le_min.2 ⟨a1, a2⟩)
+  have h06 : Datum.lt pruefung ⟨2006, 3, 1⟩ = false := by
+    cases hc : Datum.lt pruefung ⟨2006, 3, 1⟩
+    · rfl
+    · have h3 := (lt_iff_toTag _ _ hp ⟨by decide, by decide⟩).1 hc
+      have h4 := (not_congr (lt_iff_toTag pruefung ⟨2008, 1, 11⟩ hp ⟨by decide, by decide⟩)).1 (by simp [h08])
+      have h5 : Datum.toTag ⟨2006, 3, 1⟩ ≤ Datum.toTag ⟨2008, 1, 11⟩ := by decide
+      omega
+  have ha08 : Datum.lt antrag ⟨2008, 1, 11⟩ = false := by
+    cases hc : Datum.lt antrag ⟨2008, 1, 11⟩
+    · rfl
+    · have h3 := (lt_iff_toTag _ _ ha ⟨by decide, by decide⟩).1 hc
+      have h4 := (not_congr (lt_iff_toTag pruefung ⟨2008, 1, 11⟩ hp ⟨by decide, by decide⟩)).1 (by simp [h08])
+      omega
   unfold feststellungsantragRechtzeitig
-  simp [hlt, h08, hr, neinWirdOffen]
+  simp [hlt, h06, ha08, h08, hr, neinWirdOffen]
 
 /-- § 13 Abs 1 Satz 4: Ohne Befristung, Beschränkung oder Auflage gibt es den Antrag nie. -/
 theorem feststellungsantrag_ohne_einschraenkung (pruefung antrag : Datum) :
@@ -536,7 +627,7 @@ example : wiederholungErlaubt ⟨2026, 12, 10⟩ ⟨2027, 1, 15⟩ = .ja :=
 /-- Anwendung von `theorie_gilt_frueher`: Theorie am 1. Februar 2026 bestanden, gilt am 1. August 2027 noch, also auch am 10. Dezember 2026. -/
 example : theorieGiltNoch ⟨2026, 2, 1⟩ ⟨2026, 12, 10⟩ = .ja :=
   theorie_gilt_frueher ⟨2026, 2, 1⟩ ⟨2026, 12, 10⟩ ⟨2027, 8, 1⟩ ⟨by decide, by decide⟩ ⟨by decide, by decide⟩
-    ⟨by decide, by decide⟩ (by decide) (by decide) (by decide +kernel) (by decide +kernel)
+    ⟨by decide, by decide⟩ (by decide) (by decide +kernel) (by decide +kernel)
 
 /-- Anwendung von `wiedererteilung_zu_spaet`: Lenkberechtigung am 12. Juli 2023 erloschen, Antrag am 14. Jänner 2025 (die 18 Monate enden am
     Sonntag, dem 12., und rücken auf Montag): „nein“, auch bei offener Befähigung. -/
