@@ -21,7 +21,7 @@ Kategorie 2 für das Jahr 2024 mehr als 190 Euro Klimabonus?
     **Antwort:** Ja, 192,85 Euro (145 Euro Sockelbetrag und 33 Prozent davon als Regionalausgleich), wenn
     die Anspruchsvoraussetzungen vorliegen. -/
 theorem frage_klimabonus_kategorie2 :
-    auszahlung2024 (erwachsen .kat2) > euro 190 := by decide
+    auszahlung2024 (erwachsen .kat2) > euro 190 ∧ auszahlung2024 (erwachsen .kat2) = 1928500 := by decide
 
 open AustrianLawLean.KliBG.Hoehe in
 /-- **Frage:** Bekommt eine 17-jährige, nicht mobilitätseingeschränkte Person in Kategorie 4 für das Jahr
@@ -52,15 +52,16 @@ theorem frage_klimabonus_2028 :
 
 open AustrianLawLean.WHKZG.Zuschuss in
 /-- **Frage:** Erhält Wien vom Zweckzuschuss des Bundes von 450 Millionen Euro (2023) mehr als 96 Millionen Euro?
-    **Antwort:** Ja, 96 588 000 Euro (21,464 Prozent nach § 2). -/
+    **Antwort:** Ja, 96 588 000 Euro (21,464 Prozent nach § 2), sofern die Voraussetzungen des § 1 Abs 3 erfüllt
+    sind. -/
 theorem frage_heizkostenzuschuss_wien :
-    zuschuss 450000000 .wien > 96000000 := by decide
+    zuschuss 450000000 .wien > 96000000 ∧ zuschuss 450000000 .wien = 96588000 := by decide
 
 open AustrianLawLean.WHKZG.Zuschuss in
 /-- **Frage:** Bekommt ein Land die Mittel auch dann, wenn es Mindestsicherungsbezieher vom Zuschuss
 ausschließt?
-    **Antwort:** Nein, nach § 1 Abs 3 gilt der Zweckzuschuss nur unter beiden Voraussetzungen, und der
-    Ausschluss der Bezieher ist eine davon. -/
+    **Antwort:** Nein, nach § 1 Abs 3 wird der Zweckzuschuss nur unter der Voraussetzung gewährt, dass diese
+    Bezieher nicht ausgeschlossen sind und die Zuschüsse nicht als Einkommen berücksichtigt werden. -/
 theorem frage_heizkostenzuschuss_ausschluss :
     zweckzuschussZulaessig ⟨false, true⟩ = false := by decide
 

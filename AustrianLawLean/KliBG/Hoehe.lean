@@ -48,12 +48,12 @@ Zu §§ 3 und 4 wurde keine Entscheidung gefunden (Abfragen im Kopf von `KliBG.A
 
 ## Befunde
 
-* **Erwachsene ohne Mobilitätseinschränkung erhalten ganze Centbeträge (`erwachsen_ganze_cent`):** Kategorie 1
+* **Erwachsene ohne Mobilitätseinschränkung erhalten ganze Centbeträge (`erwachsen_ganze_cent`, `kat3_erwachsen`):** Kategorie 1
   145 Euro, Kategorie 2 192,85 Euro, Kategorie 3 240,70 Euro, Kategorie 4 290 Euro.
 * **Eine höhere Kategorie bringt einem Erwachsenen ohne Mobilitätseinschränkung nie weniger
-  (`kategorie_monoton`).** Bei Mobilitätseinschränkung wirkt die Kategorie nicht (§ 3 Abs 3).
-* **Minderjährige erhalten die Hälfte (`minder_grenze`):** Kategorie 4 mit Geburtsjahr 2006 290 Euro, mit
-  2007 145 Euro (für 2024).
+  (`kategorie_monoton`).** Bei Mobilitätseinschränkung wirkt die Kategorie nicht (§ 3 Abs 3, `mobil_kategorie_egal`).
+* **Minderjährige ohne Mobilitätseinschränkung erhalten die Hälfte (`minder_haelfte`):** Kategorie 4 mit
+  Geburtsjahr 2006 290 Euro, mit 2007 145 Euro (für 2024, `minder_grenze`).
 * **Ein halber Cent entsteht ohne Mobilitätseinschränkung nur bei Minderjährigen in Kategorie 2
   (`halbcent_nur_minderjaehrig_kategorie2`):** 96,425 Euro.
 * **Bei Mobilitätseinschränkung und Minderjährigkeit hängt der Betrag an der Lesart
@@ -162,6 +162,20 @@ theorem kategorie_monoton :
     auszahlung2024 (erwachsen .kat1) ≤ auszahlung2024 (erwachsen .kat2) ∧
     auszahlung2024 (erwachsen .kat2) ≤ auszahlung2024 (erwachsen .kat3) ∧
     auszahlung2024 (erwachsen .kat3) ≤ auszahlung2024 (erwachsen .kat4) := by decide
+
+/-- § 4 Abs 1 Z 3: Kategorie 3 ergibt 240,70 Euro. -/
+theorem kat3_erwachsen : auszahlung2024 (erwachsen .kat3) = 2407000 := by decide
+
+/-- § 3 Abs 2: Minderjährige ohne Mobilitätseinschränkung erhalten in jeder Kategorie die Hälfte. -/
+theorem minder_haelfte (k : Kategorie) :
+    auszahlung2024 (minderjaehrig17 k) * 2 = auszahlung2024 (erwachsen k) := by
+  cases k <;> decide
+
+/-- § 3 Abs 3: Bei Mobilitätseinschränkung kommt es auf die Kategorie nicht an. -/
+theorem mobil_kategorie_egal (k l : Kategorie) (jahr : Nat) :
+    auszahlung2024 { kategorie := k, geburtsjahr := jahr, mobilitaetseingeschraenkt := true } =
+      auszahlung2024 { kategorie := l, geburtsjahr := jahr, mobilitaetseingeschraenkt := true } := by
+  simp [auszahlung2024, ausgleichProzent, halbiert, minderjaehrig]
 
 /-- § 3 Abs 2: Grenze beidseitig. Geboren 2006 ist im Jahr 2024 nicht minderjährig (volle 290 Euro in
 Kategorie 4), geboren 2007 schon (halbiert, 145 Euro). -/

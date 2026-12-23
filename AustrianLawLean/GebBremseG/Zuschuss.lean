@@ -38,9 +38,8 @@ Verfassungsgerichtshofs mit dem Suchwort ‚Gebührenbremse‘ (keine Treffer).
 ## Befunde
 
 * **Das Gesetz nennt keine Anteile in Zahlen:** Sie folgen erst aus der Volkszahl (§ 2 Satz 1).
-* **Die Anteile ergeben zusammen den ganzen Zuschuss (`anteile_summe_ganz`)**, für jede Verteilung der
-  Volkszahlen, ohne Rundung.
-* **Ein Land mit größerer Volkszahl erhält nie weniger (`anteil_monoton`).**
+* **Nach der Lesart als Verhältnis ergeben die Anteile zusammen den ganzen Zuschuss (`anteile_summe_ganz`)**,
+  ohne Rundung. Sind alle Volkszahlen null, sagt das nichts.
 
 **Annahmen:** (1) Die Volkszahlen sind eine Eingabe. (2) Die Gemeindeanteile (§ 2 Satz 2) sind Richtlinien
 der Länder.
@@ -55,7 +54,7 @@ der Länder.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 3 des Gebührenbremse-Gesetzes (Zuschuss 2023) | `anteile_summe_ganz`, `anteil_monoton`
+-- Modultabelle: §§ 1 bis 3 des Gebührenbremse-Gesetzes (Zuschuss 2023) | `anteile_summe_ganz`
 
 namespace AustrianLawLean.GebBremseG.Zuschuss
 
@@ -84,7 +83,7 @@ theorem anteile_summe_ganz (v : Land → Nat) : summe (anteilZaehler v) = zweckz
 example (l : Land) : anteilZaehler (fun _ => 1) l * 9 = zweckzuschuss * summe (fun _ => 1) := by
   cases l <;> decide
 
-/-- § 2 Satz 1 (Lesart): Ein Land mit größerer Volkszahl erhält nie weniger als ein Land mit kleinerer. -/
+/-- Ausgewiesen (folgt unmittelbar aus der Definition), § 2 Satz 1 (Lesart): Ein Land mit größerer Volkszahl erhält nie weniger als ein Land mit kleinerer. -/
 theorem anteil_monoton (v : Land → Nat) (l1 l2 : Land) (h : v l1 ≤ v l2) :
     anteilZaehler v l1 ≤ anteilZaehler v l2 :=
   Nat.mul_le_mul_left _ h

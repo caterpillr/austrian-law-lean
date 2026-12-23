@@ -14,16 +14,16 @@ namespace AustrianLawLean.Fragen.Notariatstarif
 
 open AustrianLawLean.NotTarif.Tarif in
 /-- **Frage:** Ein Kaufvertrag über eine Wohnung (zweiseitiges Rechtsgeschäft, nicht land- oder forstwirtschaftlich, Bemessungsgrundlage
-1 500 Euro, ohne Erhöhung nach § 3 und ohne Fall des § 4) wird beim Notar errichtet. Beträgt die Wertgebühr 181,20 Euro?
-**Antwort:** Ja, die Wertgebühr nach § 18 Abs 1 beträgt bei 1 500 Euro 181,20 Euro. -/
-theorem frage_kaufvertrag_wertgebuehr : wertgebuehr 150000 = 18120 := by decide
+1 500 Euro, ohne Erhöhung nach § 3 und ohne Fall des § 4) wird beim Notar errichtet. Beträgt die Wertgebühr 174,30 Euro?
+**Antwort:** Ja, die Wertgebühr nach § 18 Abs 1 beträgt bei 1 500 Euro 174,30 Euro. -/
+theorem frage_kaufvertrag_wertgebuehr : wertgebuehr 150000 = 17430 := by decide
 
 open AustrianLawLean.NotTarif.Tarif in
 /-- **Frage:** Die Partei bringt für die Errichtung eines Notariatsaktes zum Kaufvertrag über 1 500 Euro einen endgültigen schriftlichen
 Entwurf mit, der abgesehen von den Zusätzen der Notariatsform nichts mehr zu ändern braucht. Halbiert sich die Wertgebühr
-dann auf 90,60 Euro?
-**Antwort:** Ja, nach § 4 Z 1 ermäßigt sich die Wertgebühr auf die Hälfte, also auf 90,60 Euro. -/
-theorem frage_entwurf_halbiert : gebuehrNachErmaessigung mitEntwurf 150000 = 9060 := by decide
+dann auf 87,20 Euro?
+**Antwort:** Ja, nach § 4 Z 1 ermäßigt sich die Wertgebühr auf die Hälfte, also auf 87,20 Euro. -/
+theorem frage_entwurf_halbiert : gebuehrNachErmaessigung mitEntwurf 150000 = 8720 := by decide
 
 open AustrianLawLean.NotTarif.Tarif in
 /-- **Frage:** Ein zweiseitiges Rechtsgeschäft (kein Fall der §§ 19, 20 und 22) hat eine Bemessungsgrundlage von 70,01 Euro,

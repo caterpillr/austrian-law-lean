@@ -41,6 +41,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   Hauptwohnsitzbestätigung für Obdachlose. Der Wortlaut lässt offen, ob sie nur die Meldung ersetzt (die
   183 Tage bleiben nötig) oder auch die Tage. Das Modell entscheidet das nicht: Mit Nachweis, aber weniger
   als 183 gemeldeten Tagen ist das Ergebnis `.offen`.
+* **Anspruchsjahre 2022 und 2023:** § 9a Abs 1 stellt auf die Voraussetzungen im jeweiligen Anspruchsjahr ab.
+  § 2 lautete am 31. Dezember 2022 und am 1. März 2023 (`NOR40245073`) anders: ohne Ausschluss bei Haft, ohne
+  den Nachweis nach § 19a und mit einer anderen Regel für Personen ohne österreichische Staatsbürgerschaft.
+  Modelliert sind nur die Voraussetzungen für 2024; für 2022 und 2023 ist das Ergebnis `.offen`.
 * **§ 2 Abs 4 als Voraussetzung des Anspruchs:** Der Text knüpft die Auszahlung („wird … nur dann
   ausbezahlt“) an den Aufenthalt. Das Modell behandelt ihn wie eine Voraussetzung. Ob eine der im Absatz
   genannten Alternativen erfüllt ist, ist eine Eingabe.
@@ -66,7 +70,7 @@ nicht im Volltext gelesen.
 * **Zwei Zeitschwellen in verschiedene Richtungen (`hauptwohnsitz_grenze`, `haft_grenze`):** 183 Tage
   Hauptwohnsitz genügen, 182 ohne Nachweis nicht; 183 Tage Haft schließen nicht aus, 184 schon.
 * **Der Nachweis allein entscheidet im Modell nicht (`nachweis_offen`).**
-* **Der Anspruch endet mit dem Jahr 2024 (`letztes_jahr_2024`), die Geltendmachung mit dem 31. Dezember
+* **Der Anspruch endet mit dem Jahr 2024 (`nach_2024_keiner`), die Geltendmachung mit dem 31. Dezember
   2027 (`geltendmachung_bis_2027`):** Für jedes Anspruchsjahr 2022 bis 2024 ist eine Geltendmachung im Jahr
   2027 noch rechtzeitig, eine im Jahr 2028 nicht mehr.
 
@@ -79,7 +83,7 @@ nicht im Volltext gelesen.
   (Inkrafttreten, außer im Kopf genannt).
 * Die Voraussetzung „nicht ausgezahlt“ (§ 9a Abs 3) und das Vorliegen der Voraussetzungen im
   Anspruchsjahr (§ 9a Abs 1) bei der Fristprüfung; der Aufenthaltstitel selbst.
-* Frühere Fassungen.
+* Die Voraussetzungen für die Anspruchsjahre 2022 und 2023 (frühere Fassungen des § 2).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -125,10 +129,14 @@ def aufenthaltErfuellt (p : Person) : Bool :=
 def anspruchsjahr (j : Nat) : Bool :=
   decide (2022 ≤ j) && decide (j ≤ 2024)
 
-/-- Anspruch auf den Klimabonus für das Jahr `j` (§ 2 Abs 1, 2 und 4). Feststehende Ausschlüsse gehen der
-offenen Frage des Nachweises vor. -/
+/-- Anspruch auf den Klimabonus für das Jahr `j` (§ 2 Abs 1, 2 und 4). Außerhalb von 2022 bis 2024 keiner; für
+2022 und 2023 offen (frühere Fassung, siehe Kopf); für 2024 gehen feststehende Ausschlüsse der offenen Frage des
+Nachweises vor. -/
 def anspruch (j : Nat) (p : Person) : Wertung :=
-  if anspruchsjahr j && !haftschluss p && aufenthaltErfuellt p then hauptwohnsitz p else .nein
+  if anspruchsjahr j then
+    if j < 2024 then .offen
+    else if !haftschluss p && aufenthaltErfuellt p then hauptwohnsitz p else .nein
+  else .nein
 
 /-- § 9a Abs 3 und Abs 1: Reine Fristprüfung. Ein Anspruch für ein Anspruchsjahr (2022 bis 2024) wird im
 Kalenderjahr `geltendJahr` noch rechtzeitig geltend gemacht („bis zum 31. Dezember 2027“). Ob die
@@ -167,12 +175,21 @@ theorem nicht_staatsbuerger :
     anspruch 2024 { muster with oesterreicher := false } = .nein ∧
     anspruch 2024 { muster with oesterreicher := false, aufenthaltNachAbs4 := true } = .ja := by decide
 
-/-- § 2 Abs 2: Der letzte Anspruch besteht für 2024, der erste für 2022. -/
+/-- § 2 Abs 2: Der letzte Anspruch besteht für 2024; 2021 keiner; 2022 und 2023 nicht modelliert. -/
 theorem letztes_jahr_2024 :
     anspruch 2024 muster = .ja ∧ anspruch 2025 muster = .nein ∧
-    anspruch 2022 muster = .ja ∧ anspruch 2021 muster = .nein := by decide
+    anspruch 2022 muster = .offen ∧ anspruch 2023 muster = .offen ∧ anspruch 2021 muster = .nein := by decide
 
-/-- § 9a Abs 3: Für jedes Anspruchsjahr 2022 bis 2024 ist 2027 rechtzeitig und 2028 zu spät. -/
+/-- § 2 Abs 2: Für kein Jahr nach 2024 entsteht ein Anspruch. -/
+theorem nach_2024_keiner (j : Nat) (h : 2024 < j) (p : Person) : anspruch j p = .nein := by
+  have hj : anspruchsjahr j = false := by
+    simp [anspruchsjahr]; omega
+  simp [anspruch, hj]
+
+/-- Anwendung auf 2025. -/
+example : anspruch 2025 muster = .nein := nach_2024_keiner 2025 (by omega) muster
+
+/-- Ausgewiesen (folgt unmittelbar aus der Definition), § 9a Abs 3: Für jedes Anspruchsjahr 2022 bis 2024 ist 2027 rechtzeitig und 2028 zu spät. -/
 theorem geltendmachung_bis_2027 (j : Nat) (h1 : 2022 ≤ j) (h2 : j ≤ 2024) :
     geltendmachungFristgerecht j 2027 = true ∧ geltendmachungFristgerecht j 2028 = false := by
   simp [geltendmachungFristgerecht, anspruchsjahr, h1, h2]

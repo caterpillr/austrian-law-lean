@@ -1,15 +1,20 @@
 /-!
-# Notariatstarifgesetz (NTG): Wertgebühr des § 18 Abs 1, Ermäßigung (§ 4), Aufrundung (§ 11), Zeitgebühr (§ 26)
+# Notariatstarifgesetz (NTG): Wertgebühr (§§ 17a, 18 Abs 1), Ermäßigung (§ 4), Aufrundung (§ 11), Zeitgebühr (§ 26)
 
 Fassung: RIS, Gesamte Rechtsvorschrift für Notariatstarifgesetz (Gesetzesnummer 10002267, BGBl. Nr. 576/1973),
 Fassung vom 22. Dezember 2026, CC BY 4.0. Dokumentnummern (NOR): § 4 NOR40220772; § 11 NOR40022019;
-§ 18 NOR40022020; § 26 NOR40022038.
+§ 17a NOR40023533; § 18 NOR40022020; § 26 NOR40022038.
 
 Zitate (Wortlaut der Norm, Anmerkungen des RIS nicht mitgezitiert):
 * **§ 4 Z 1 NTG:** „Die tarifmäßige Wertgebühr ermäßigt sich auf die Hälfte, wenn der Notar 1. zur Errichtung eines
   Notariatsaktes einen ihm von der Partei beigestellten endgültigen schriftlichen Entwurf verwenden kann, der,
   abgesehen von den durch die Notariatsform bedingten Zusätzen, keine Änderung oder Ergänzung erfordert“
 * **§ 11 NTG:** „Gebührenbeträge sind auf volle 10 Cent aufzurunden.“
+* **§ 17a NTG:** „Soweit in diesem Abschnitt innerhalb eines betragsmäßig umgrenzten Bemessungsgrundlagenrahmens
+  eine Steigerung der Entlohnung in Abhängigkeit von einem angefangenen weiteren Eurobetrag angeordnet wird, tritt
+  eine weitere Steigerung dann nicht mehr ein, wenn die sich rechnerisch ergebende letzte Steigerungsstufe dieses
+  Rahmens weniger als 50 vH des Steigerungsbetrags ausmacht. In diesem Fall erhöht sich die letzte
+  Bemessungsgrundlagenstufe um den jeweiligen Restbetrag.“
 * **§ 18 Abs 1 NTG:** „Für zweiseitige Rechtsgeschäfte, soweit sie nicht unter die §§ 19, 20 oder 22 fallen, beträgt
   die Wertgebühr bei einer Bemessungsgrundlage“ … „für je angefangene weitere 70 Euro“ (Z 3; die übrigen Stufen nach
   demselben Muster) … „jedoch nie mehr, als einer Bemessungsgrundlage von 3 633 640 Euro entspräche.“
@@ -37,14 +42,11 @@ damit nicht bekannt; die Befunde unten stützen sich allein auf den Wortlaut.
 * **Der Grundbetrag im Wortlaut ist nicht der geltende Betrag.** Die Wertgebühr für eine Bemessungsgrundlage bis
   70 Euro ist im Text „7,60 Euro“, die Anmerkung nennt seit 1. Mai 2023 12 Euro. Das Modell nimmt die Anmerkungen
   (`wertgebuehr`); wer nur den Grundtext liest, rechnet falsch.
-* **Die Stufen zählen ab der Untergrenze der Stufe.** Von 150,01 bis 1 090 Euro kostet jede angefangene weitere 70 Euro 6,90 Euro
-  mehr (`wertgebuehr_grenzen`: 15 000 Cent ergibt 2 370, 15 001 ergibt 3 060). Der Betrag an einer Stufengrenze ist
-  der Ausgangswert der nächsten Stufe; direkt darüber springt die Gebühr um einen Schritt (109 000 ergibt 12 030,
-  109 001 ergibt 14 060).
-* **Die Deckelung wirkt erst am Ende.** Oberhalb von 3 633 640 Euro bleibt die Gebühr gleich, 16 060,60 Euro
-  (`wertgebuehr_deckel`: 363 364 000 und 363 364 001 Cent ergeben denselben Betrag). Die Deckelung liegt nicht auf einer
-  Stufengrenze: 3 633 640 Euro sind 2 906 910 Euro über 726 730 Euro, also 40 volle Schritte zu je 72 670 Euro und ein
-  angefangener weiterer Schritt (41 Schritte insgesamt).
+* **§ 17a streicht in vier Rahmen die letzte Stufe (`restbetrag_ohne_steigerung`).** Von 150 bis 1 090 Euro
+  bleiben nach 13 vollen Schritten zu 70 Euro nur 30 Euro, weniger als die Hälfte: Die Gebühr steigt über
+  1 060 Euro nicht mehr. Dasselbe gilt für die Rahmen bis 2 180, bis 4 360 und von 21 800 bis 72 670 Euro. Wer nur
+  § 18 liest, rechnet für eine Bemessungsgrundlage von 1 500 Euro 181,20 statt 174,30 Euro.
+* **Die Deckelung liegt bei 15 927,90 Euro, nach der Gegenlesart bei 15 776,80 Euro (`wertgebuehr_deckel_allgemein`, `lesarten_deckelung`).**
 * **Die Ermäßigung mit Aufrundung zeigt den Unterschied von Halbieren und Aufrunden.** Die Wertgebühr von 23,70 Euro
   wird bei § 4 Z 1 zu 11,85 Euro; § 11 rundet auf 11,90 Euro auf (`ermaessigung_rundet_auf`). Die Lesart ‚Aufrundung
   erst auf den ermäßigten Betrag‘ ist unten als Annahme genannt.
@@ -55,6 +57,12 @@ damit nicht bekannt; die Befunde unten stützen sich allein auf den Wortlaut.
 
 * **Lesart: Aufrundung nach § 11 auf den ermäßigten Betrag.** Der Wortlaut sagt „ermäßigt sich auf die Hälfte“ und § 11
   rundet „Gebührenbeträge“. Das Modell rundet den halbierten Betrag, nicht die volle Gebühr vor der Halbierung.
+* **Lesart: ‚Steigerungsbetrag‘ in § 17a ist der angefangene weitere Eurobetrag** (die Breite der Stufe): Die
+  letzte Stufe entfällt, wenn der Rest des Rahmens kleiner ist als die Hälfte dieser Breite. § 17a gilt für
+  ‚diesen Abschnitt‘; er wird auf die Rahmen des § 18 Abs 1 Z 3 bis Z 10 angewandt.
+* **Lesart: Z 11 ist kein umgrenzter Rahmen.** Z 11 nennt keine Obergrenze; die 3 633 640 Euro begrenzen die
+  Gebühr. Wer den Bereich bis dahin als Rahmen nach § 17a liest, streicht den letzten Schritt
+  (`wertgebuehrDeckelEng`).
 * **Lesart: die Fälle des § 4 sind abschließend.** Der Text nennt die drei Fälle als Bedingungen der Ermäßigung. Ohne
   einen davon bleibt es bei der vollen Gebühr. Das ist der Umkehrschluss zum Wortlaut „ermäßigt sich … wenn“ und
   keine Aussage über andere Fälle, die der Text nicht nennt.
@@ -68,28 +76,30 @@ damit nicht bekannt; die Befunde unten stützen sich allein auf den Wortlaut.
 
 ## Nicht modelliert
 
-* § 3 (Erhöhung der tarifmäßigen Gebühr um bis zum Doppelten und der Zuschlag um die Hälfte für Zeiten zwischen 18 und
+* § 3 (Erhöhung der Wertgebühr bis höchstens auf das Doppelte und der Zuschlag um die Hälfte für Zeiten zwischen 18 und
   8 Uhr, an Samstagen, Sonntagen und Feiertagen) und § 4a (Behinderung einer Partei).
 * § 5 (Bemessung der Wertgebühr, Abs 1 bis 10 einschließlich Gesellschaftsgründung und Wertpapiere) und § 6 (Zeitgebühr
   und Gang zur Partei); § 7 bis § 9 (mehrere Rechtsgeschäfte, unvollendete Tätigkeiten, unwirksame Urkunden).
 * § 18 Abs 2 (Liegenschaften der Land- und Forstwirtschaft) und die Tarife der §§ 19, 20, 20a, 21, 22, 23, 24, 25 (Darlehen,
   Vollmachten, Feilbietung, Protest, Verwahrung, Beglaubigung).
 * § 28 (Vervielfachung der Zeitgebühr für bestimmte Tätigkeiten, etwa das Dreifache bei letztwilligen Anordnungen, das Vierfache
-  bei Schenkungs- und Erbverträgen, das Sechsfache bei sonstigen Verträgen); die Zeitgebühr nach § 26 gilt dort nur als Grundbetrag.
+  bei Schenkungs- und Erbverträgen und Ehepakten, das Sechsfache bei sonstigen Verträgen, das Achtfache bei
+  Beurkundungen nach §§ 87 und 88 Notariatsordnung); die Zeitgebühr nach § 26 gilt dort nur als Grundbetrag.
 * § 10 (Ersatz der Barauslagen und der Umsatzsteuer), §§ 12 bis 17 (Zahlungspflicht, Verzeichnis, Gütliche Vermittlung),
   §§ 27, 29 bis 35 (Gebühren für mehrere Notare, Entfernung, Schreib- und Abschriftengebühren, Zuschläge durch Verordnung).
-* Die Anmerkungen vor 1. Mai 2023 und das Übergangsrecht der Art. XII und § 36a.
+* Die Anmerkungen vor 1. Mai 2023 und das Übergangsrecht (Art. IV aus BGBl. I Nr. 132/2001: anzuwenden auf
+  Leistungen nach dem 31. Dezember 2001; Art. XII und § 36a).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 4 Z 1 bis 3, § 11, § 18 Abs 1 Z 1 bis 11 und Deckel, § 26 NTG (Stufen der Wertgebühr, Zeitgebühr) | `wertgebuehr_grenzen`, `wertgebuehr_deckel`, `ermaessigung_rundet_auf`, `zeitgebuehr_monoton`
+-- Modultabelle: § 4 Z 1 bis 3, § 11, § 17a, § 18 Abs 1 Z 1 bis 11 und Deckel, § 26 NTG (Stufen der Wertgebühr, Zeitgebühr) | `restbetrag_ohne_steigerung`, `lesarten_deckelung`, `ermaessigung_rundet_auf`, `zeitgebuehr_monoton`
 
 namespace AustrianLawLean.NotTarif.Tarif
 
 /-! ## Wertgebühr (§ 18 Abs 1 Z 1 bis 11) -/
 
-/-- Stufen der Wertgebühr ab 150,01 Euro nach § 18 Abs 1 Z 3 bis Z 11, in Cent:
+/-- Die umgrenzten Rahmen des § 18 Abs 1 Z 3 bis Z 10, in Cent:
 (über, bis einschließlich, je angefangene weitere Bemessungsgrundlage, um so viel mehr).
 Beträge nach den Anmerkungen zu § 18 ab 1. Mai 2023 (BGBl. II Nr. 132/2023). -/
 def stufen : List (Nat × Nat × Nat × Nat) :=
@@ -100,53 +110,74 @@ def stufen : List (Nat × Nat × Nat × Nat) :=
     (727000, 2180000, 182000, 6300),
     (2180000, 7267000, 363000, 7560),
     (7267000, 36336000, 727000, 15110),
-    (36336000, 72673000, 3634000, 15110),
-    (72673000, 363364000, 7267000, 15110) ]
+    (36336000, 72673000, 3634000, 15110) ]
 
 /-- Deckelung: „jedoch nie mehr, als einer Bemessungsgrundlage von 3 633 640 Euro entspräche“ (§ 18 Abs 1), in Cent. -/
 def deckelung : Nat := 363364000
 
-/-- Ein Stufenanteil: die angefangenen Schritte zwischen Untergrenze und Obergrenze, mal Betrag je Schritt.
-Die Obergrenze der Stufe ist die Untergrenze der nächsten; eine volle Stufe zählt ganz, die laufende nur bis b. -/
+/-- Angefangene Schritte eines Rahmens bis zur Bemessungsgrundlage `b` (ohne § 17a). -/
+def schritte (b unten oben schritt : Nat) : Nat :=
+  (min b oben - unten + schritt - 1) / schritt
+
+/-- § 17a: Höchstzahl der Schritte eines umgrenzten Rahmens. Ein Rest von mindestens der halben Stufenbreite
+zählt als Schritt, ein kleinerer nicht (Lesart, siehe Kopf; alle Breiten sind in Cent gerade). -/
+def hoechstSchritte (unten oben schritt : Nat) : Nat :=
+  (oben - unten + schritt / 2) / schritt
+
+/-- Zuschlag eines umgrenzten Rahmens nach § 18 Abs 1 mit § 17a. -/
 def zuschlag (b : Nat) (stufe : Nat × Nat × Nat × Nat) : Nat :=
   match stufe with
-  | (unten, oben, schritt, betrag) => ((min b oben - unten) + schritt - 1) / schritt * betrag
+  | (unten, oben, schritt, betrag) => min (schritte b unten oben schritt) (hoechstSchritte unten oben schritt) * betrag
 
-/-- § 18 Abs 1 Z 1 bis Z 11: Wertgebühr für zweiseitige Rechtsgeschäfte in Cent.
-Bis einschließlich 70 Euro 12 Euro (Z 1), über 70 bis einschließlich 150 Euro 23,70 Euro (Z 2), danach die Stufen. -/
+/-- § 18 Abs 1 mit § 17a: Wertgebühr für zweiseitige Rechtsgeschäfte in Cent.
+Bis einschließlich 70 Euro 12 Euro (Z 1), über 70 bis einschließlich 150 Euro 23,70 Euro (Z 2), dann die Rahmen der
+Z 3 bis Z 10 und ab 726 730 Euro die Z 11 ohne § 17a (Lesart). -/
 def wertgebuehr (b : Nat) : Nat :=
   let b' := min b deckelung
   if b' ≤ 7000 then 1200
   else if b' ≤ 15000 then 2370
-  else 2370 + (stufen.map (zuschlag b')).foldr (· + ·) 0
+  else 2370 + (stufen.map (zuschlag b')).foldr (· + ·) 0 + schritte b' 72673000 deckelung 7267000 * 15110
+
+/-- Gegenlesart an der Deckelung: auch der Bereich der Z 11 bis 3 633 640 Euro ist ein Rahmen nach § 17a. -/
+def wertgebuehrDeckelEng (b : Nat) : Nat :=
+  let b' := min b deckelung
+  if b' ≤ 72673000 then wertgebuehr b
+  else wertgebuehr 72673000 + min (schritte b' 72673000 deckelung 7267000) (hoechstSchritte 72673000 deckelung 7267000) * 15110
 
 /-- Grenzen beidseitig: 70 Euro und 70,01 Euro, 150 Euro und 150,01 Euro, 1 090 Euro und 1 090,01 Euro. -/
 theorem wertgebuehr_grenzen :
     wertgebuehr 7000 = 1200 ∧ wertgebuehr 7001 = 2370 ∧
     wertgebuehr 15000 = 2370 ∧ wertgebuehr 15001 = 3060 ∧
-    wertgebuehr 109000 = 12030 ∧ wertgebuehr 109001 = 14060 := by
+    wertgebuehr 109000 = 11340 ∧ wertgebuehr 109001 = 13370 := by
   decide
 
 /-- Dieselbe Grenzprüfung an den weiteren Stufengrenzen: 2 180 Euro, 72 670 Euro und 726 730 Euro. -/
 theorem wertgebuehr_grenzen_hoch :
-    wertgebuehr 218000 = 26240 ∧ wertgebuehr 218001 = 29230 ∧
-    wertgebuehr 7267000 = 231050 ∧ wertgebuehr 7267001 = 246160 ∧
-    wertgebuehr 72673000 = 986550 ∧ wertgebuehr 72673001 = 1001660 := by
+    wertgebuehr 218000 = 23520 ∧ wertgebuehr 218001 = 26510 ∧
+    wertgebuehr 7267000 = 217780 ∧ wertgebuehr 7267001 = 232890 ∧
+    wertgebuehr 72673000 = 973280 ∧ wertgebuehr 72673001 = 988390 := by
   decide
 
-/-- Die Deckelung: ab 3 633 640 Euro bleibt die Gebühr gleich (an zwei Stellen geprüft). -/
-theorem wertgebuehr_deckel :
-    wertgebuehr 363364000 = 1606060 ∧ wertgebuehr 363364001 = 1606060 := by
+/-- § 17a an beiden Fällen: Im Rahmen bis 1 090 Euro (Rest 30 von 70 Euro) bringt der Betrag über 1 060 Euro
+keine weitere Steigerung; im Rahmen bis 7 270 Euro (Rest 720 von 730 Euro) bringt der angefangene Rest eine. -/
+theorem restbetrag_ohne_steigerung :
+    wertgebuehr 106000 = 11340 ∧ wertgebuehr 106001 = 11340 ∧
+    wertgebuehr 655000 = 56520 ∧ wertgebuehr 655001 = 61540 := by
   decide
 
-/-- Die Deckelung für jede Bemessungsgrundlage ab 3 633 640 Euro (363 364 000 Cent): die Gebühr bleibt 16 060,60 Euro. -/
-theorem wertgebuehr_deckel_allgemein (b : Nat) (h : deckelung ≤ b) : wertgebuehr b = 1606060 := by
+/-- Die Deckelung für jede Bemessungsgrundlage ab 3 633 640 Euro (363 364 000 Cent): die Gebühr bleibt 15 927,90 Euro. -/
+theorem wertgebuehr_deckel_allgemein (b : Nat) (h : deckelung ≤ b) : wertgebuehr b = 1592790 := by
   have hm : min b deckelung = deckelung := Nat.min_eq_right h
   simp only [wertgebuehr, hm]
   decide
 
-/-- Beispiel: Bemessungsgrundlage 1 500 Euro (150 000 Cent) ergibt 181,20 Euro. -/
-example : wertgebuehr 150000 = 18120 := by decide
+/-- Die beiden Lesarten an der Deckelung: 15 927,90 Euro (Z 11 kein Rahmen) oder 15 776,80 Euro. -/
+theorem lesarten_deckelung :
+    wertgebuehr deckelung = 1592790 ∧ wertgebuehrDeckelEng deckelung = 1577680 := by
+  decide
+
+/-- Beispiel: Bemessungsgrundlage 1 500 Euro (150 000 Cent) ergibt 174,30 Euro. -/
+example : wertgebuehr 150000 = 17430 := by decide
 
 /-! ## Ermäßigung (§ 4) und Aufrundung (§ 11) -/
 
@@ -181,15 +212,19 @@ def mitEntwurf : Ermaessigung := ⟨true, false, false⟩
 theorem ermaessigung_rundet_auf : gebuehrNachErmaessigung mitEntwurf 7001 = 1190 := by
   decide
 
-/-- Beispiel: 1 500 Euro mit Entwurf der Partei: 181,20 Euro halbiert sind 90,60 Euro. -/
-example : gebuehrNachErmaessigung mitEntwurf 150000 = 9060 := by decide
+/-- Beispiel: 1 500 Euro mit Entwurf der Partei: 174,30 Euro halbiert sind 87,15, aufgerundet 87,20 Euro. -/
+example : gebuehrNachErmaessigung mitEntwurf 150000 = 8720 := by decide
 
 /-- Beispiel: 1 500 Euro ohne Fall des § 4: die volle Gebühr. -/
-example : gebuehrNachErmaessigung keinFall 150000 = 18120 := by decide
+example : gebuehrNachErmaessigung keinFall 150000 = 17430 := by decide
 
-/-- Eine Ermäßigung trifft nur, wenn einer der drei Fälle vorliegt; ohne Fall bleibt die volle Gebühr. -/
+/-- Ausgewiesen (entfaltet die Definition): Eine Ermäßigung trifft nur, wenn einer der drei Fälle vorliegt; ohne Fall bleibt die volle Gebühr. -/
 theorem ohne_fall_volle_gebuehr (b : Nat) : gebuehrNachErmaessigung keinFall b = wertgebuehr b := by
   simp [gebuehrNachErmaessigung, Ermaessigung.trifft, keinFall]
+
+/-- § 4 Z 2 und Z 3 ermäßigen ebenso wie Z 1: 1 500 Euro ergeben 87,20 Euro. -/
+example : gebuehrNachErmaessigung ⟨false, true, false⟩ 150000 = 8720 ∧
+    gebuehrNachErmaessigung ⟨false, false, true⟩ 150000 = 8720 := by decide
 
 /-! ## Zeitgebühr (§ 26) -/
 
@@ -203,7 +238,7 @@ theorem zeitgebuehr_grenzen :
     zeitgebuehr 31 = 2580 ∧ zeitgebuehr 60 = 2580 ∧ zeitgebuehr 61 = 3870 := by
   decide
 
-/-- Die Zeitgebühr steigt nie, wenn die Dauer wächst (für jede Dauer, nicht nur an Beispielen). -/
+/-- Die Zeitgebühr sinkt nie, wenn die Dauer wächst (für jede Dauer, nicht nur an Beispielen). -/
 theorem zeitgebuehr_monoton (a b : Nat) (h : a ≤ b) : zeitgebuehr a ≤ zeitgebuehr b := by
   unfold zeitgebuehr
   exact Nat.mul_le_mul_right _ (Nat.div_le_div_right (by omega))
