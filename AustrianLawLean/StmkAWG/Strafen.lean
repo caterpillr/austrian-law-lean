@@ -14,7 +14,11 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 18 Steiermärkisches AWG 2004 gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei enthalten die ausgewiesenen Lesarten (siehe Annahmen).
+Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚StAWG‘ (Landesverwaltungsgerichte 12 Treffer) und ‚Stmk AWG 2004‘ (VwGH 25 Treffer).
+Das LVwG Steiermark gibt § 18 Abs 1 mit dem Vorbehalt für gerichtlich strafbare Taten wieder (LVwG 61.37-1831/2023 vom 2. Februar 2024,
+ECLI:AT:LVWGST:2024:LVwG.61.37.1831.2023). Eine Entscheidung, die den modellierten Lesarten entgegensteht, wurde in den Trefferstellen nicht
+gefunden; die Entscheidungen sind nicht ganz gelesen.
+
 
 ## Geltungsbeginn
 

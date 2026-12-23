@@ -16,7 +16,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 3 Abs 3 Tiroler AWG gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei enthalten die ausgewiesenen Lesarten (siehe Annahmen).
+Abgefragt am 24. Dezember 2026 im RIS mit den Suchworten ‚Tiroler Abfallwirtschaftsgesetz‘ (38 Treffer der Landesverwaltungsgerichte, vier des
+VwGH, einer des VfGH): Eine Stelle zur Frist des § 3 Abs 3 wurde in den Texten nicht gefunden. Die Entscheidungen sind nur danach durchsucht,
+nicht ganz gelesen.
+
 
 ## Geltungsbeginn
 
