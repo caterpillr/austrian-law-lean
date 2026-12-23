@@ -104,8 +104,8 @@ auch bei der Ermittlung der Beiträge zur Unfallversicherung anzuwenden ist), da
 wenn sich aus dem Versicherungswert (bzw. - insbesondere im Fall einer Beitragsgrundlagenoption nach § 23 Abs. 1a BSVG -
 den Einkünften) eine niedrigere Beitragsgrundlage ergeben würde.« Der Rechtssatz gibt den Wortlaut des § 23 Abs 10 wieder (Quelle, kein
 Rechtsprechungssatz); `bgl` (Maximum aus Mindestgrundlage und Versicherungswert) rechnet so, und `mindest_genau` und
-`uv_mindest_genau` nennen die Einheitswerte, bei denen der Versicherungswert 2026 unter der Mindestgrundlage liegt. Welche Mindestgrundlage bei Option für die Unfallversicherung
-gilt (`BSVG.Beitrag`, Annahme 4), sagt der Rechtssatz nicht. Zur Rechnung der Stufen des Hundertsatzes (Annahme 2)
+`uv_mindest_genau` nennen die Einheitswerte, bei denen der Versicherungswert 2026 unter der Mindestgrundlage liegt. Der Entscheidungstext (`JWT_2014080036_20140226J00`, gelesen am 23. Dezember 2026) betrifft die Jahre 2010 und 2011. Welche Mindestgrundlage bei Option für die Unfallversicherung
+gilt (`BSVG.Beitrag`, Annahme 4 und `## Spannungen`), sagt weder der Rechtssatz noch der Entscheidungstext. Zur Rechnung der Stufen des Hundertsatzes (Annahme 2)
 wurde keine Entscheidung gefunden.
 
 ## Spannungen
