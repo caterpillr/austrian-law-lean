@@ -38,6 +38,12 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 ## Rechtsprechung
 
 Abgefragt am 13. 12. 2026 (`ris.py judikatur "GVG Tir 1996 §12" --gericht Vwgh --text`, 12 Treffer, davon die ersten zehn gelesen; `--gericht Vfgh --text`, 2 Treffer, beide gelesen).
+Am 23. 12. 2026: `"GVG Tir 1996 §2"` beim VwGH (14 Treffer, alle gelesen; zu § 2 Abs 7 nur Ra 2024/11/0163, sonst zum Freizeitwohnsitz,
+zu Grundstücksarten und zum Verfahren), `"GVG Tir 1996 §3"` (8 Treffer, alle gelesen): außer Ra 2024/11/0163 (L01, L02, L04) die älteren
+zum Unionsrecht und zur Niederlassungsfreiheit: VwGH 98/02/0075 (23. 7. 1999, ECLI:AT:VWGH:1999:1998020075.X01: nach EuGH C-302/97, Konle,
+verstößt das damals für Zweitwohnsitze geltende Genehmigungsverfahren gegen die Kapitalverkehrsfreiheit), 97/02/0081 (Vorlage an den
+EuGH, zurückgezogen) und 97/02/0209 (23. 3. 1999, X01 bis X03: Abgrenzung Niederlassung und Dienstleistung; Erwerb zur Niederlassung).
+Keiner betrifft die hier gelesene Fassung des § 3 oder kippt die Lesart.
 
 * **VwGH 29. 1. 2026, Ra 2024/11/0163** (ECLI:AT:VWGH:2026:RA2024110163.L02, Normen § 12 Abs 1 lit a Z 1, § 2 Abs 7 lit a und § 3
   Abs 3 TGVG): »Nach der Rechtsprechung des EuGH gewährt die Richtlinie 2004/38/EG drittstaatsangehörigen Familienangehörigen eines
@@ -67,7 +73,7 @@ Abgefragt am 13. 12. 2026 (`ris.py judikatur "GVG Tir 1996 §12" --gericht Vwgh 
 * **Wer nicht Österreicher ist, ist Ausländer, auch der EU-Bürger (`eu_buerger_ist_auslaender_aber_gleichgestellt`):** § 2 Abs 7
   lit a knüpft allein an die österreichische Staatsbürgerschaft; die Gleichstellung nach § 3 Abs 1 nimmt dem EU- oder EWR-Bürger
   erst im zweiten Schritt die Wirkung. Das Modell führt beide Schritte getrennt (`istAuslaender`, `unterliegtAuslaenderrecht`).
-* **Die Hälfte ist erreicht, nicht überschritten (`haelfte_grenze`):** „mindestens zur Hälfte“: 2 von 4 genügen, 1 von 4 nicht, 3 von 5
+* **Die Hälfte ist erreicht, nicht überschritten (`haelfte_grenze_tgvg`):** „mindestens zur Hälfte“: 2 von 4 genügen, 1 von 4 nicht, 3 von 5
   genügen, 2 von 5 nicht. Ohne Gesamtzahl (0 von 0) ist offen, ob die Schwelle erreicht ist, nicht „nein“.
 * **Gleichstellung nach Abs 1 schlägt offene Wertungen (`artikel50_unabhaengig_von_wertung`):** Wer
   Staatsangehöriger eines EU- oder EWR-Staats ist oder den Titel „Artikel 50 EUV“ hat, ist gleichgestellt, wie auch immer die
@@ -94,6 +100,11 @@ Rechtssatz zu G 216/2018 auf Drittstaatsangehörige ab). Die Gegenlesart, nach d
 * Verbände mit mehrstufiger Beteiligung (Durchrechnung über Zwischengesellschaften); das Modell nimmt die fertigen Zahlen als Eingabe.
 * Wie sich der Anteil bei Vermögen und Erträgnissen von Stiftungen im Einzelnen berechnet („nach dem Stiftungs- bzw. Fondszweck“).
 * Verweisungen auf das NAG (Aufenthaltstitel „Artikel 50 EUV“): als Tatsache übernommen.
+
+Die Einordnung dieses Moduls hat keinen Stichtag (§ 2 Abs 7 und § 3 knüpfen an die Person an); die Pflichten, die darauf aufbauen
+(`TGVG/Pflichten.lean`), antworten erst ab dem 2. Juli 2024. Schweizer Staatsangehörige stehen weder in § 3 Abs 1 noch sonst im Gesetz
+genannt: Eine Gleichstellung kann sich aus dem Freizügigkeitsabkommen EU-Schweiz ergeben, also über § 3 Abs 3 („staatsvertraglichen
+Verpflichtungen“), die Eingabe `gleichstellungSonst`; das Modell setzt sie nicht selbst.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -196,7 +207,7 @@ def unterliegtAuslaenderrecht (e : Erwerber) : Wertung :=
 /-! ## Sätze -/
 
 /-- § 2 Abs 7: Grenze „mindestens zur Hälfte“ beidseitig: 2 von 4 und 3 von 5 genügen, 1 von 4 und 2 von 5 nicht; 0 von 0 ist offen. -/
-theorem haelfte_grenze :
+theorem haelfte_grenze_tgvg :
     mindestensHaelfte 2 4 = .ja ∧ mindestensHaelfte 1 4 = .nein ∧ mindestensHaelfte 3 5 = .ja ∧
     mindestensHaelfte 2 5 = .nein ∧ mindestensHaelfte 0 0 = .offen ∧ mindestensHaelfte 5 4 = .offen := by decide
 
@@ -307,7 +318,7 @@ theorem verbaende_beispiele :
     unterliegtAuslaenderrecht (.juristischePerson true 0 100 { g with gleichstellungSonst := .offen }) = .offen := by decide
 
 /-- Nicht-Leerheit: Jeder Ausgang von `unterliegtAuslaenderrecht` kommt vor (`ja`, `nein`, `offen`). -/
-theorem ausgaenge_erreichbar :
+theorem ausgaenge_erreichbar_tgvg_erwerber :
     unterliegtAuslaenderrecht (.natuerlichePerson (.sonstige false .nein)) = .ja ∧
     unterliegtAuslaenderrecht (.natuerlichePerson .oesterreich) = .nein ∧
     unterliegtAuslaenderrecht (.natuerlichePerson (.sonstige false .offen)) = .offen := by decide

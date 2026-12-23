@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Fristende
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.TGVG.Geltung
 
 /-!
 # Tiroler Grundverkehr: Fristen (§ 11 Abs 2, § 14, § 16, § 23 Abs 1 TGVG 1996)
@@ -73,10 +74,10 @@ mit § 11; der Rechtssatz …L11 ist nicht gelesen), zur Frist des § 23 Abs 1 s
 * **Beginn mit der Anzeige, im Entwicklungsbereich erst mit der Widmung (`beginn_entwicklungsbereich`):** Liegt ein Grundstück im
   Entwicklungsbereich und fehlt die Widmung, läuft die Frist nicht (`none`); ist die Widmung früher als die Anzeige, zählt die Anzeige.
 * **Ein freier Tag am Fristende macht die Antwort nicht einfach:** Endet die Anzeigefrist an einem Sonntag, ist der Montag nach § 33
-  Abs 2 AVG wie nach Art 5 EuFrÜb noch rechtzeitig (`anzeige_grenze`). Bei der Bebauungs- und der Vorlagefrist sagt das Gesetz nichts
+  Abs 2 AVG wie nach Art 5 EuFrÜb noch rechtzeitig (`anzeige_grenze_tgvg`). Bei der Bebauungs- und der Vorlagefrist sagt das Gesetz nichts
   zur Verschiebung: Der Montag bleibt dort offen (`bebauungsfrist_sonntag_offen`, `vorlage_sonntag_offen`).
-* **Vorlagefrist des Erben (`vorlage_grenze`, `vorlage_verlaengert`):** Sechs Monate ab Rechtskraft; war das Verfahren zu diesem
-  Zeitpunkt noch anhängig, endet die Frist nicht vor einem Monat nach seinem Abschluss.
+* **Vorlagefrist des Erben (`vorlage_grenze_tgvg`, `vorlage_verlaengert`):** Sechs Monate ab Rechtskraft; war das Verfahren zu diesem
+  Zeitpunkt noch anhängig, endet die Frist nicht vor einem Monat nach seinem Abschluss und läuft nicht ab, solange es offen ist.
 * **Vorbehaltsgemeinde (`vorbehaltsgemeinde_8_prozent`, `vorbehaltsgemeinde_ausnahme`):** Mehr als 8 v. H. Freizeitwohnsitze führen
   zwingend zur Erklärung (8 von 100 Wohnungen noch nicht, 9 von 100 ja), ebenso die Festlegung nach lit a, aber nicht, wenn die Gemeinde
   nach Abs 2a befreit ist.
@@ -88,16 +89,18 @@ offen, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt; beide verschieben ein Ende am
 (`rechtzeitigAvgOderArt5`). Bei **Bebauungs-, Vorlage- und Evaluierungsfrist** ist offen, ob überhaupt verschoben wird
 (`rechtzeitigMitOderOhneVerschiebung`: bis zum rechnerischen Ende `ja`, nach dem verschobenen `nein`, dazwischen `offen`). (2) Die nicht
 eingerechneten Zeiträume des § 11 Abs 2 verlängern die Frist um ihre Gesamtzahl an Tagen (`plusTage`); der Wortlaut sagt nur „nicht
-einzurechnen“. (3) § 16 Abs 2: ‚sechs Monate nach Rechtskraft … noch anhängig‘ heißt im Modell: Der Abschluss liegt nicht vor dem
-rechnerischen Ende der sechs Monate (ein Abschluss genau an diesem Tag verlängert, `vorlage_grenze`). (4) § 14 Abs 2 lit b: „8 v. H.
+einzurechnen“. (3) § 16 Abs 2: ‚sechs Monate nach Rechtskraft … noch anhängig‘ heißt im Modell: Die Anzeige liegt nicht nach und der
+Abschluss nicht vor dem rechnerischen Ende der sechs Monate (ein Abschluss genau an diesem Tag verlängert, `vorlage_grenze_tgvg`). (4) § 14 Abs 2 lit b: „8 v. H.
 übersteigt“ ist echt größer (`100 * (fws + neu) > 8 * wohnungen`); Zahlen sind Eingaben der Zählung und der Verordnung.
 
-## Übergangsrecht
+## Übergangsrecht und Stichtag
 
-§ 40 TGVG (`LTI40050742`) betrifft Altfälle: Abs 1 bis 3 verlängern am 1. Oktober 2016 noch offene Fünfjahresfristen des § 11 Abs 3 in
-der früheren Fassung auf zehn (auf Antrag bis 20) Jahre. Das Modul rechnet die Fassungen seit 14. Oktober 2025 (§ 11) bzw. 2. Juli 2024
-(§ 23); die Übergangsbestimmungen der einzelnen Novellen sind nicht gelesen. Für Erwerbe vor den genannten Tagen (etwa das Beispiel aus 2024 zu
-`fristBeginn`) sagen die Ergebnisse deshalb nichts darüber, was damals galt.
+Die Funktionen nehmen den Tag der Anzeige, der Rechtskraft, der Evaluierung oder den Stichtag und antworten erst ab dem 2. Juli 2024
+(`TGVG/Geltung.lean`, mit den Inkrafttretensbestimmungen der Novellen LGBl. Nr. 33/2024, 6/2025 und 72/2025 im Wortlaut). Die lit b des
+§ 11 Abs 2 gibt es seit 14. Oktober 2025; ob sie für einen früheren Erwerb einer gemeinnützigen Bauvereinigung gilt, sagt die Novelle
+nicht (`fristJahre` dann ohne Dauer: innerhalb von zehn Jahren `ja`, nach 20 `nein`, dazwischen `offen`). § 14 Abs 2a gilt seit
+1. Jänner 2026. § 40 TGVG (`LTI40050742`) betrifft Altfälle: Abs 1 bis 3 verlängern am 1. Oktober 2016 noch offene Fünfjahresfristen
+des § 11 Abs 3 in der früheren Fassung auf zehn (auf Antrag bis 20) Jahre (nicht modelliert).
 
 ## Nicht modelliert
 
@@ -109,12 +112,12 @@ der früheren Fassung auf zehn (auf Antrag bis 20) Jahre. Das Modul rechnet die 
 * Die Frist für den Antrag auf Eintragung in das Grundbuch (§ 16 Abs 3 mit § 182 Abs 2 AußStrG), der Fall des § 16 Abs 1 lit b
   (Überlassung durch Vertrag) und § 15 erster Satz (keine Anzeige).
 * Ob überhaupt eine Anzeigepflicht besteht (Genehmigungs- oder Erklärungspflicht, `TGVG/Pflichten.lean`): `anzeigeEnde` setzt sie voraus.
-* Die Übergangsbestimmungen des § 40 und der Novellen.
+* Die Übergangsbestimmungen des § 40 Abs 1 bis 3.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 11, 14, 16, 23 TGVG, VwGH Ra 2024/11/0039 | `bebauungsfrist_grenze`, `bebauungsfrist_sonntag_offen`, `vorlage_grenze`
+-- Modultabelle: §§ 11, 14, 16, 23 TGVG, VwGH Ra 2024/11/0039 | `bebauungsfrist_grenze`, `bebauungsfrist_sonntag_offen`, `vorlage_grenze_tgvg`
 
 namespace AustrianLawLean.TGVG.Fristen
 
@@ -137,7 +140,7 @@ inductive Bebauungsfall where
 
 /-- § 11 Abs 2: Die Frist in Jahren: 20 bei lit a (wenn alle Voraussetzungen vorliegen) und lit b, sonst zehn (lit c); `none`, solange
     die Voraussetzungen der lit a offen sind. -/
-def fristJahre : Bebauungsfall → Option Nat
+def fristJahreRegel : Bebauungsfall → Option Nat
   | .gewerbeerweiterung .ja => some 20
   | .gewerbeerweiterung .nein => some 10
   | .gewerbeerweiterung .offen => none
@@ -167,41 +170,69 @@ def rechtzeitigNachJahren (jahre : Nat) (beginn : Datum) (nichtEingerechneteTage
 
 /-- Ist eine Zuführung (Bebauung) am Tag `tag` noch innerhalb der Frist des Falls? Steht die Dauer nicht fest (lit a offen), gilt das
     Ergebnis beider Fristen, wenn es übereinstimmt, sonst `offen`. -/
-def rechtzeitigBebaut (fall : Bebauungsfall) (beginn : Datum) (nichtEingerechneteTage : Nat) (tag : Datum) : Wertung :=
-  match fristJahre fall with
+def rechtzeitigBebautRegel (dauer : Option Nat) (beginn : Datum) (nichtEingerechneteTage : Nat) (tag : Datum) : Wertung :=
+  match dauer with
   | some j => rechtzeitigNachJahren j beginn nichtEingerechneteTage tag
   | none =>
       if rechtzeitigNachJahren 10 beginn nichtEingerechneteTage tag = rechtzeitigNachJahren 20 beginn nichtEingerechneteTage tag
       then rechtzeitigNachJahren 10 beginn nichtEingerechneteTage tag
       else .offen
 
+/-- § 11 Abs 2: Die Frist in Jahren für eine Anzeige am Tag `eingang`: vor dem 2. Juli 2024 keine Antwort; die lit b gibt es erst seit
+    dem 14. Oktober 2025, für frühere Erwerbe einer gemeinnützigen Bauvereinigung ist offen, welche Frist gilt. -/
+def fristJahre (eingang : Datum) (fall : Bebauungsfall) : Option Nat :=
+  match Geltung.regime eingang with
+  | none => none
+  | some r => match fall, r.bauvereinigungLitB with
+    | .gemeinnuetzigeBauvereinigung, false => none
+    | f, _ => fristJahreRegel f
+
+/-- Ist eine Zuführung (Bebauung) am Tag `tag` noch innerhalb der Frist? `eingang`: Eingang der Anzeige nach § 23 Abs 1; ein
+    Eingang vor dem 2. Juli 2024 gibt keine Antwort (`offen`). -/
+def rechtzeitigBebaut (eingang : Datum) (fall : Bebauungsfall) (beginn : Datum) (nichtEingerechneteTage : Nat) (tag : Datum) : Wertung :=
+  if Geltung.seit2024 eingang then rechtzeitigBebautRegel (fristJahre eingang fall) beginn nichtEingerechneteTage tag else .offen
+
 /-! ## § 16: Vorlagefrist des Erben -/
 
 /-- § 16 Abs 1: Das rechnerische Ende der sechs Monate ab Rechtskraft der Einantwortung. -/
 def vorlageEnde6 (rechtskraft : Datum) : Datum := Datum.plusMonate rechtskraft 6
 
-/-- Das Verfahren über den nach § 23 angezeigten Rechtserwerb (§ 16 Abs 2): keines, noch anhängig oder rechtskräftig abgeschlossen am Tag `a`. -/
+/-- Das Verfahren über den nach § 23 angezeigten Rechtserwerb (§ 16 Abs 2): keines, anhängig seit `seit` (Anzeige) oder seit `seit`
+    anhängig und am Tag `a` rechtskräftig abgeschlossen. -/
 inductive Verfahren where
   | keines
-  | anhaengig
-  | abgeschlossen (a : Datum)
+  | anhaengig (seit : Datum)
+  | abgeschlossen (seit a : Datum)
   deriving DecidableEq, Repr
 
-/-- § 16 Abs 1 und 2: Das rechnerische Ende der Vorlagefrist. Ohne Verfahren (`keines`) enden die sechs Monate; `anhaengig`: das Verfahren läuft noch. Liegt der Abschluss
-    nicht vor dem Ende der sechs Monate (das Verfahren war an diesem Tag noch anhängig), endet die Frist nicht vor einem Monat nach dem Abschluss. Ist das Verfahren noch anhängig,
-    steht das Ende nicht fest (`none`). Ein Abschluss vor dem Ende der sechs Monate ändert die Frist nicht. -/
-def vorlageEnde (rechtskraft : Datum) : Verfahren → Option Datum
-  | .keines => some (vorlageEnde6 rechtskraft)
-  | .anhaengig => none
-  | .abgeschlossen a =>
-      if Datum.lt a (vorlageEnde6 rechtskraft) then some (vorlageEnde6 rechtskraft)
-      else some (Datum.plusMonate a 1)
+/-- War das Verfahren nach den sechs Monaten noch anhängig (Beginn nicht nach, Abschluss nicht vor deren Ende)? -/
+def anhaengigNachSechs (ende6 : Datum) : Verfahren → Bool
+  | .keines => false
+  | .anhaengig seit => Datum.le seit ende6
+  | .abgeschlossen seit a => Datum.le seit ende6 && Datum.le ende6 a
 
-/-- Ist die Vorlage am Tag `tag` rechtzeitig? `none`, solange das Verfahren anhängig ist (kein Ende); ob ein Ende an einem freien Tag
-    weiterrückt, ist offen (Annahme 1). -/
-def vorlageRechtzeitig (rechtskraft : Datum) (v : Verfahren) (tag : Datum) : Option Wertung :=
+/-- § 16 Abs 1 und 2: Das rechnerische Ende der Vorlagefrist. Ohne ein nach den sechs Monaten anhängiges Verfahren enden sie nach sechs
+    Monaten; war es anhängig und ist rechtskräftig abgeschlossen, endet die Frist nicht vor einem Monat nach dem Abschluss; läuft es
+    noch, ist das Ende nicht bestimmt (`none`). `none` auch bei Rechtskraft vor dem 2. Juli 2024 oder Abschluss vor Beginn. -/
+def vorlageEnde (rechtskraft : Datum) (v : Verfahren) : Option Datum :=
+  if !Geltung.seit2024 rechtskraft then none else
   match v with
-  | .anhaengig => if Datum.le tag (vorlageEnde6 rechtskraft) then some .ja else none
+  | .keines => some (vorlageEnde6 rechtskraft)
+  | .anhaengig seit => if anhaengigNachSechs (vorlageEnde6 rechtskraft) v then none else
+      if Datum.lt (vorlageEnde6 rechtskraft) seit then some (vorlageEnde6 rechtskraft) else none
+  | .abgeschlossen seit a => if Datum.lt a seit then none else
+      if anhaengigNachSechs (vorlageEnde6 rechtskraft) v && Datum.le (vorlageEnde6 rechtskraft) a
+      then some (Datum.plusMonate a 1) else some (vorlageEnde6 rechtskraft)
+
+/-- Ist die Vorlage am Tag `tag` rechtzeitig? War das Verfahren nach den sechs Monaten anhängig und ist es noch nicht rechtskräftig
+    abgeschlossen, läuft die Frist noch nicht ab (`ja`). `none` bei Rechtskraft vor dem 2. Juli 2024 oder widersprüchlichen Daten; ob
+    ein Ende an einem freien Tag weiterrückt, ist offen (Annahme 1). -/
+def vorlageRechtzeitig (rechtskraft : Datum) (v : Verfahren) (tag : Datum) : Option Wertung :=
+  if !Geltung.seit2024 rechtskraft then none else
+  match v with
+  | .anhaengig seit =>
+      if Datum.le seit (vorlageEnde6 rechtskraft) then some .ja
+      else some (Fristende.rechtzeitigMitOderOhneVerschiebung (vorlageEnde6 rechtskraft) tag)
   | _ => (vorlageEnde rechtskraft v).map (fun e => Fristende.rechtzeitigMitOderOhneVerschiebung e tag)
 
 /-! ## § 23 Abs 1: Anzeige binnen acht Wochen -/
@@ -212,7 +243,8 @@ def anzeigeEnde (abschluss : Datum) : Datum := Datum.plusTage abschluss 56
 
 /-- Ist die Anzeige am Tag `tag` noch rechtzeitig? Offen, ob § 33 Abs 2 AVG oder Art 5 EuFrÜb gilt (Annahme 1). **Annahme:** Der Tag der Anzeige ist der Tag des
     Einlangens oder, bei Postaufgabe, der Aufgabetag (§ 33 Abs 3 AVG rechnet den Postlauf nicht ein). -/
-def anzeigeRechtzeitig (abschluss tag : Datum) : Wertung := Fristende.rechtzeitigAvgOderArt5 (anzeigeEnde abschluss) tag
+def anzeigeRechtzeitig (abschluss tag : Datum) : Wertung :=
+  if Geltung.seit2024 abschluss then Fristende.rechtzeitigAvgOderArt5 (anzeigeEnde abschluss) tag else .offen
 
 /-! ## § 14: Vorbehaltsgemeinden -/
 
@@ -223,10 +255,13 @@ def uebersteigtAchtProzent (fws neu wohnungen : Nat) : Bool :=
 
 /-- § 14 Abs 2 und 2a: Ist die Gemeinde „jedenfalls“ zur Vorbehaltsgemeinde zu erklären? `ja` bei lit a (`festlegungFoerderbau`: Festlegung nach § 31a Abs 1 erster Satz ROG oder deren Unterbleiben ausschließlich mangels verfügbarer Flächen, Tatsache) oder lit b ohne Befreiung nach Abs 2a; `nein` bei Befreiung nach Abs 2a
     (auch bei lit b); sonst `offen`: dann entscheiden die Kriterien des Abs 1 und 1a (Wertung, nicht modelliert). -/
-def jedenfallsVorbehaltsgemeinde (festlegungFoerderbau : Bool) (fws neu wohnungen : Nat) (befreitNach2a : Bool) : Wertung :=
-  if befreitNach2a then .nein
-  else if festlegungFoerderbau || uebersteigtAchtProzent fws neu wohnungen then .ja
-  else .offen
+def jedenfallsVorbehaltsgemeinde (am : Datum) (festlegungFoerderbau : Bool) (fws neu wohnungen : Nat) (befreitNach2a : Bool) : Wertung :=
+  match Geltung.regime am with
+  | none => .offen
+  | some r =>
+    if r.abs2a && befreitNach2a then .nein
+    else if festlegungFoerderbau || uebersteigtAchtProzent fws neu wohnungen then .ja
+    else .offen
 
 /-- § 14 Abs 5: Änderungen sind zum 1. Jänner eines Jahres in Kraft zu setzen. -/
 def inkrafttretenOk (d : Datum) : Bool := decide (d.monat = 1 ∧ d.tag = 1)
@@ -234,23 +269,26 @@ def inkrafttretenOk (d : Datum) : Bool := decide (d.monat = 1 ∧ d.tag = 1)
 /-- § 14 Abs 5: Die nächste Evaluierung ist „höchstens“ drei Jahre nach der letzten fällig; ob ein Ende an einem freien Tag weiterrückt,
     ist offen (Höchstfrist, Annahme 1). -/
 def evaluierungRechtzeitig (letzte naechste : Datum) : Wertung :=
-  Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre letzte 3) naechste
+  if Geltung.seit2024 letzte then Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre letzte 3) naechste else .offen
 
 /-! ## Sätze -/
 
 /-- § 11 Abs 2: 20 Jahre bei der gemeinnützigen Bauvereinigung und bei der Gewerbeerweiterung mit allen Voraussetzungen, sonst zehn;
     offen, solange die Voraussetzungen offen sind. -/
 theorem frist_jahre_beispiele :
-    fristJahre (.gewerbeerweiterung .ja) = some 20 ∧ fristJahre .gemeinnuetzigeBauvereinigung = some 20 ∧
-    fristJahre (.gewerbeerweiterung .nein) = some 10 ∧ fristJahre (.gewerbeerweiterung .offen) = none ∧
-    fristJahre .sonstige = some 10 := by decide
+    fristJahre ⟨2026, 3, 16⟩ (.gewerbeerweiterung .ja) = some 20 ∧
+    fristJahre ⟨2026, 3, 16⟩ .gemeinnuetzigeBauvereinigung = some 20 ∧
+    fristJahre ⟨2025, 10, 14⟩ .gemeinnuetzigeBauvereinigung = some 20 ∧ fristJahre ⟨2025, 10, 13⟩ .gemeinnuetzigeBauvereinigung = none ∧
+    fristJahre ⟨2025, 10, 13⟩ .sonstige = some 10 ∧ fristJahre ⟨2024, 7, 1⟩ .sonstige = none ∧
+    fristJahre ⟨2026, 3, 16⟩ (.gewerbeerweiterung .nein) = some 10 ∧ fristJahre ⟨2026, 3, 16⟩ (.gewerbeerweiterung .offen) = none ∧
+    fristJahre ⟨2026, 3, 16⟩ .sonstige = some 10 := by decide
 
 /-- Voraussetzungen der lit a offen, Anzeige am 16. 3. 2026: Am 1. 3. 2030 steht die Rechtzeitigkeit trotzdem fest (beide Fristen
     laufen), am 1. 3. 2040 ist sie offen, am 1. 3. 2047 sind beide abgelaufen. -/
 theorem gewerbe_offen :
-    rechtzeitigBebaut (.gewerbeerweiterung .offen) ⟨2026, 3, 16⟩ 0 ⟨2030, 3, 1⟩ = .ja ∧
-    rechtzeitigBebaut (.gewerbeerweiterung .offen) ⟨2026, 3, 16⟩ 0 ⟨2040, 3, 1⟩ = .offen ∧
-    rechtzeitigBebaut (.gewerbeerweiterung .offen) ⟨2026, 3, 16⟩ 0 ⟨2047, 3, 1⟩ = .nein := by decide +kernel
+    rechtzeitigBebaut ⟨2026, 3, 16⟩ (.gewerbeerweiterung .offen) ⟨2026, 3, 16⟩ 0 ⟨2030, 3, 1⟩ = .ja ∧
+    rechtzeitigBebaut ⟨2026, 3, 16⟩ (.gewerbeerweiterung .offen) ⟨2026, 3, 16⟩ 0 ⟨2040, 3, 1⟩ = .offen ∧
+    rechtzeitigBebaut ⟨2026, 3, 16⟩ (.gewerbeerweiterung .offen) ⟨2026, 3, 16⟩ 0 ⟨2047, 3, 1⟩ = .nein := by decide +kernel
 
 /-- § 11 Abs 2 Satz 2: Im Entwicklungsbereich ohne Widmung läuft die Frist nicht; mit späterer Widmung beginnt sie mit dieser, mit früherer Widmung mit der Anzeige; außerhalb des
     Entwicklungsbereichs immer mit der Anzeige. -/
@@ -264,50 +302,54 @@ theorem beginn_entwicklungsbereich :
     die Bebauung rechtzeitig, am 17. November nicht mehr. -/
 theorem bebauungsfrist_grenze :
     bebauungsfristEnde 10 ⟨2025, 11, 16⟩ 0 = ⟨2035, 11, 16⟩ ∧
-    rechtzeitigBebaut .sonstige ⟨2025, 11, 16⟩ 0 ⟨2035, 11, 16⟩ = .ja ∧
-    rechtzeitigBebaut .sonstige ⟨2025, 11, 16⟩ 0 ⟨2035, 11, 17⟩ = .nein := by decide +kernel
+    rechtzeitigBebaut ⟨2025, 11, 16⟩ .sonstige ⟨2025, 11, 16⟩ 0 ⟨2035, 11, 16⟩ = .ja ∧
+    rechtzeitigBebaut ⟨2025, 11, 16⟩ .sonstige ⟨2025, 11, 16⟩ 0 ⟨2035, 11, 17⟩ = .nein := by decide +kernel
 
 /-- Anzeige am 16. März 2026: Das rechnerische Ende, der 16. März 2036, ist ein Sonntag. Am Montag, dem 17. März, ist offen, ob die
     Bebauung noch rechtzeitig ist; am 18. März ist sie es nach keiner Lesart. -/
 theorem bebauungsfrist_sonntag_offen :
-    rechtzeitigBebaut .sonstige ⟨2026, 3, 16⟩ 0 ⟨2036, 3, 16⟩ = .ja ∧
-    rechtzeitigBebaut .sonstige ⟨2026, 3, 16⟩ 0 ⟨2036, 3, 17⟩ = .offen ∧
-    rechtzeitigBebaut .sonstige ⟨2026, 3, 16⟩ 0 ⟨2036, 3, 18⟩ = .nein := by decide +kernel
+    rechtzeitigBebaut ⟨2026, 3, 16⟩ .sonstige ⟨2026, 3, 16⟩ 0 ⟨2036, 3, 16⟩ = .ja ∧
+    rechtzeitigBebaut ⟨2026, 3, 16⟩ .sonstige ⟨2026, 3, 16⟩ 0 ⟨2036, 3, 17⟩ = .offen ∧
+    rechtzeitigBebaut ⟨2026, 3, 16⟩ .sonstige ⟨2026, 3, 16⟩ 0 ⟨2036, 3, 18⟩ = .nein := by decide +kernel
 
 /-- § 11 Abs 2 lit b: Eine gemeinnützige Bauvereinigung hat 20 Jahre (Ende Donnerstag, 16. November 2045). -/
 theorem bebauungsfrist_bauvereinigung :
-    rechtzeitigBebaut .gemeinnuetzigeBauvereinigung ⟨2025, 11, 16⟩ 0 ⟨2045, 11, 16⟩ = .ja ∧
-    rechtzeitigBebaut .gemeinnuetzigeBauvereinigung ⟨2025, 11, 16⟩ 0 ⟨2045, 11, 17⟩ = .nein := by decide +kernel
+    rechtzeitigBebaut ⟨2025, 11, 16⟩ .gemeinnuetzigeBauvereinigung ⟨2025, 11, 16⟩ 0 ⟨2045, 11, 16⟩ = .ja ∧
+    rechtzeitigBebaut ⟨2025, 11, 16⟩ .gemeinnuetzigeBauvereinigung ⟨2025, 11, 16⟩ 0 ⟨2045, 11, 17⟩ = .nein := by decide +kernel
 
 /-- § 11 Abs 2 Satz 3 (Lesart: Verlängerung um die nicht eingerechneten Tage): 30 Tage verschieben das rechnerische Ende vom
     16. November 2035 auf Sonntag, den 16. Dezember 2035; der 17. Dezember ist offen. -/
 theorem verlaengerung_ende :
     bebauungsfristEnde 10 ⟨2025, 11, 16⟩ 30 = ⟨2035, 12, 16⟩ ∧
-    rechtzeitigBebaut .sonstige ⟨2025, 11, 16⟩ 30 ⟨2035, 12, 16⟩ = .ja ∧
-    rechtzeitigBebaut .sonstige ⟨2025, 11, 16⟩ 30 ⟨2035, 12, 17⟩ = .offen := by decide +kernel
+    rechtzeitigBebaut ⟨2025, 11, 16⟩ .sonstige ⟨2025, 11, 16⟩ 30 ⟨2035, 12, 16⟩ = .ja ∧
+    rechtzeitigBebaut ⟨2025, 11, 16⟩ .sonstige ⟨2025, 11, 16⟩ 30 ⟨2035, 12, 17⟩ = .offen := by decide +kernel
 
 /-- § 16 Abs 1: Rechtskraft 10. 1. 2026: Die sechs Monate enden am 10. 7. 2026. Ohne Verfahren oder bei Abschluss vor dem 10. 7. (etwa am 5. 6. 2026) bleibt das Ende; bei Abschluss am 10. 7. 2026
     selbst (genau am Ende der sechs Monate, Lesart) endet die Frist einen Monat danach (10. 8. 2026); noch anhängig: kein Ende feststehend. -/
-theorem vorlage_grenze :
+theorem vorlage_grenze_tgvg :
     vorlageEnde6 ⟨2026, 1, 10⟩ = ⟨2026, 7, 10⟩ ∧
     vorlageEnde ⟨2026, 1, 10⟩ .keines = some ⟨2026, 7, 10⟩ ∧
-    vorlageEnde ⟨2026, 1, 10⟩ (.abgeschlossen ⟨2026, 6, 5⟩) = some ⟨2026, 7, 10⟩ ∧
-    vorlageEnde ⟨2026, 1, 10⟩ (.abgeschlossen ⟨2026, 7, 9⟩) = some ⟨2026, 7, 10⟩ ∧
-    vorlageEnde ⟨2026, 1, 10⟩ (.abgeschlossen ⟨2026, 7, 10⟩) = some ⟨2026, 8, 10⟩ ∧
-    vorlageEnde ⟨2026, 1, 10⟩ .anhaengig = none := by decide
+    vorlageEnde ⟨2026, 1, 10⟩ (.abgeschlossen ⟨2026, 3, 1⟩ ⟨2026, 6, 5⟩) = some ⟨2026, 7, 10⟩ ∧
+    vorlageEnde ⟨2026, 1, 10⟩ (.abgeschlossen ⟨2026, 3, 1⟩ ⟨2026, 7, 9⟩) = some ⟨2026, 7, 10⟩ ∧
+    vorlageEnde ⟨2026, 1, 10⟩ (.abgeschlossen ⟨2026, 3, 1⟩ ⟨2026, 7, 10⟩) = some ⟨2026, 8, 10⟩ ∧
+    vorlageEnde ⟨2026, 1, 10⟩ (.anhaengig ⟨2026, 3, 1⟩) = none ∧
+    vorlageEnde ⟨2026, 1, 10⟩ (.anhaengig ⟨2026, 8, 1⟩) = some ⟨2026, 7, 10⟩ ∧
+    vorlageEnde ⟨2024, 7, 1⟩ .keines = none ∧ vorlageEnde ⟨2026, 1, 10⟩ (.abgeschlossen ⟨2026, 8, 1⟩ ⟨2026, 7, 1⟩) = none := by decide
 
 /-- § 16 Abs 2: War das Verfahren nach den sechs Monaten noch anhängig (Abschluss am 20. 9. 2026), endet die Frist am 20. 10. 2026; bei Abschluss am 31. 7. 2026 am 31. 8. 2026. -/
 theorem vorlage_verlaengert :
-    vorlageEnde ⟨2026, 1, 10⟩ (.abgeschlossen ⟨2026, 9, 20⟩) = some ⟨2026, 10, 20⟩ ∧
-    vorlageEnde ⟨2026, 1, 10⟩ (.abgeschlossen ⟨2026, 7, 31⟩) = some ⟨2026, 8, 31⟩ := by decide
+    vorlageEnde ⟨2026, 1, 10⟩ (.abgeschlossen ⟨2026, 3, 1⟩ ⟨2026, 9, 20⟩) = some ⟨2026, 10, 20⟩ ∧
+    vorlageEnde ⟨2026, 1, 10⟩ (.abgeschlossen ⟨2026, 3, 1⟩ ⟨2026, 7, 31⟩) = some ⟨2026, 8, 31⟩ := by decide
 
 /-- § 16 Abs 1: Rechtskraft am 16. September 2025: Die sechs Monate enden rechnerisch am 16. März 2026 (Montag), rechtzeitig bis dahin,
-    danach nicht. Bei anhängigem Verfahren steht kein Ende fest; bis zum Ende der sechs Monate ist die Vorlage jedenfalls rechtzeitig. -/
+    danach nicht. War das Verfahren am Ende der sechs Monate anhängig und läuft es noch, ist die Frist nicht abgelaufen; wurde erst
+    nach diesem Tag angezeigt, verlängert das nichts. -/
 example :
     vorlageRechtzeitig ⟨2025, 9, 16⟩ .keines ⟨2026, 3, 16⟩ = some .ja ∧
     vorlageRechtzeitig ⟨2025, 9, 16⟩ .keines ⟨2026, 3, 17⟩ = some .nein ∧
-    vorlageRechtzeitig ⟨2025, 9, 16⟩ .anhaengig ⟨2026, 3, 16⟩ = some .ja ∧
-    vorlageRechtzeitig ⟨2025, 9, 16⟩ .anhaengig ⟨2026, 3, 17⟩ = none := by decide +kernel
+    vorlageRechtzeitig ⟨2025, 9, 16⟩ (.anhaengig ⟨2025, 10, 1⟩) ⟨2026, 3, 17⟩ = some .ja ∧
+    vorlageRechtzeitig ⟨2025, 9, 16⟩ (.anhaengig ⟨2026, 3, 17⟩) ⟨2026, 3, 17⟩ = some .nein ∧
+    vorlageRechtzeitig ⟨2024, 7, 1⟩ .keines ⟨2024, 8, 1⟩ = none := by decide +kernel
 
 /-- § 16 Abs 1: Rechtskraft am 15. September 2025: Das rechnerische Ende, der 15. März 2026, ist ein Sonntag; der Montag ist offen. -/
 theorem vorlage_sonntag_offen :
@@ -323,7 +365,7 @@ theorem klemmregel :
 
 /-- § 23 Abs 1: Abschluss am 1. März 2026: Der 56. Tag, der 26. April 2026, ist ein Sonntag. Nach § 33 Abs 2 AVG wie nach Art 5 EuFrÜb
     ist die Anzeige noch am Montag, dem 27. April, rechtzeitig, am 28. nicht mehr. -/
-theorem anzeige_grenze :
+theorem anzeige_grenze_tgvg :
     anzeigeEnde ⟨2026, 3, 1⟩ = ⟨2026, 4, 26⟩ ∧ anzeigeRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 4, 27⟩ = .ja ∧
     anzeigeRechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 4, 28⟩ = .nein := by decide +kernel
 
@@ -337,18 +379,40 @@ theorem vorbehaltsgemeinde_8_prozent :
     uebersteigtAchtProzent 8 0 100 = false ∧ uebersteigtAchtProzent 9 0 100 = true ∧
     uebersteigtAchtProzent 6 3 100 = true ∧ uebersteigtAchtProzent 6 2 100 = false := by decide
 
+/-- Stichtag: Anzeige, Bebauung und Evaluierung vor dem 2. Juli 2024 geben keine Antwort. -/
+example : anzeigeRechtzeitig ⟨2024, 7, 1⟩ ⟨2024, 7, 2⟩ = .offen ∧
+    rechtzeitigBebaut ⟨2024, 7, 1⟩ .sonstige ⟨2024, 7, 1⟩ 0 ⟨2030, 1, 1⟩ = .offen ∧
+    evaluierungRechtzeitig ⟨2023, 6, 1⟩ ⟨2026, 6, 1⟩ = .offen := by decide +kernel
+
 /-- § 14 Abs 2 und 2a: Die Befreiung nach Abs 2a schlägt jede andere Voraussetzung (auch 20 von 100 Freizeitwohnsitzen und eine Festlegung für den geförderten Wohnbau); ohne Befreiung ist die
     Gemeinde mit lit a oder lit b jedenfalls Vorbehaltsgemeinde; sonst bleibt es offen. -/
 theorem vorbehaltsgemeinde_ausnahme :
-    jedenfallsVorbehaltsgemeinde true 20 0 100 true = .nein ∧
-    jedenfallsVorbehaltsgemeinde true 20 0 100 false = .ja ∧
-    jedenfallsVorbehaltsgemeinde false 9 0 100 false = .ja ∧
-    jedenfallsVorbehaltsgemeinde false 8 0 100 false = .offen := by decide
+    jedenfallsVorbehaltsgemeinde ⟨2026, 1, 1⟩ true 20 0 100 true = .nein ∧
+    jedenfallsVorbehaltsgemeinde ⟨2026, 1, 1⟩ true 20 0 100 false = .ja ∧
+    jedenfallsVorbehaltsgemeinde ⟨2026, 1, 1⟩ false 9 0 100 false = .ja ∧
+    jedenfallsVorbehaltsgemeinde ⟨2026, 1, 1⟩ false 8 0 100 false = .offen ∧
+    jedenfallsVorbehaltsgemeinde ⟨2025, 12, 31⟩ true 20 0 100 true = .ja ∧
+    jedenfallsVorbehaltsgemeinde ⟨2024, 7, 1⟩ true 20 0 100 false = .offen := by decide
 
 /-- § 14 Abs 5: Der 1. 1. ist ein zulässiger Tag des Inkrafttretens, der 2. 1. und der 31. 12. nicht; die Evaluierung ist nach genau drei
     Jahren noch rechtzeitig, einen Tag später nicht (1. Juni 2026 ist ein Montag). -/
 theorem evaluierung_und_inkrafttreten :
     inkrafttretenOk ⟨2027, 1, 1⟩ = true ∧ inkrafttretenOk ⟨2027, 1, 2⟩ = false ∧ inkrafttretenOk ⟨2026, 12, 31⟩ = false ∧
-    evaluierungRechtzeitig ⟨2023, 6, 1⟩ ⟨2026, 6, 1⟩ = .ja ∧ evaluierungRechtzeitig ⟨2023, 6, 1⟩ ⟨2026, 6, 2⟩ = .nein := by decide +kernel
+    evaluierungRechtzeitig ⟨2025, 6, 2⟩ ⟨2028, 6, 2⟩ = .ja ∧ evaluierungRechtzeitig ⟨2025, 6, 2⟩ ⟨2028, 6, 3⟩ = .nein := by decide +kernel
+
+/-! ## Grenzfälle -/
+
+/-- Steht die Dauer nicht fest, gilt nur, was für 10 und 20 Jahre gleich ausfällt. -/
+example : rechtzeitigBebautRegel none ⟨2026, 1, 1⟩ 0 ⟨2035, 6, 1⟩ = .ja := by decide
+example : rechtzeitigBebautRegel none ⟨2026, 1, 1⟩ 0 ⟨2036, 6, 1⟩ = .offen := by decide
+example : rechtzeitigBebautRegel none ⟨2026, 1, 1⟩ 0 ⟨2045, 6, 1⟩ = .offen := by decide
+example : rechtzeitigBebautRegel none ⟨2026, 1, 1⟩ 0 ⟨2047, 6, 1⟩ = .nein := by decide
+/-- § 16 an den Grenztagen: Einantwortung rechtskräftig am 15. Jänner 2026, sechs Monate bis 15. Juli 2026. -/
+example : anhaengigNachSechs ⟨2026, 7, 15⟩ .keines = false := by decide
+example : vorlageEnde ⟨2026, 1, 15⟩ (.anhaengig ⟨2026, 7, 15⟩) = none := by decide
+example : vorlageRechtzeitig ⟨2026, 1, 15⟩ (.anhaengig ⟨2026, 7, 15⟩) ⟨2027, 1, 1⟩ = some .ja := by decide
+example : vorlageEnde ⟨2026, 1, 15⟩ (.abgeschlossen ⟨2026, 7, 15⟩ ⟨2026, 7, 15⟩) = some ⟨2026, 8, 15⟩ := by decide
+example : vorlageEnde ⟨2026, 1, 15⟩ (.abgeschlossen ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩) = some ⟨2026, 7, 15⟩ := by decide
+example : vorlageEnde ⟨2026, 1, 15⟩ (.abgeschlossen ⟨2026, 8, 3⟩ ⟨2026, 9, 1⟩) = some ⟨2026, 7, 15⟩ := by decide
 
 end AustrianLawLean.TGVG.Fristen

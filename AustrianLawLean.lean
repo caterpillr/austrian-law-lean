@@ -2885,6 +2885,7 @@ import AustrianLawLean.TEG.Verschollenheit
 import AustrianLawLean.TEG.VerschollenheitAllaussagen
 import AustrianLawLean.TGVG.Erwerber
 import AustrianLawLean.TGVG.Fristen
+import AustrianLawLean.TGVG.Geltung
 import AustrianLawLean.TGVG.Pflichten
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
@@ -3420,6 +3421,7 @@ import AustrianLawLean.WrTHG.Leinenpflicht
 import AustrianLawLean.WrTHG.Strafen
 import AustrianLawLean.WrVG.Anmeldung
 import AustrianLawLean.WrVG.Betrieb
+import AustrianLawLean.WrVG.Geltung
 import AustrianLawLean.WrVG.Spielapparate
 import AustrianLawLean.WrVG.Verfahren
 import AustrianLawLean.WrVG.Zuverlaessigkeit

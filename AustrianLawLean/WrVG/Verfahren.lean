@@ -1,3 +1,4 @@
+import AustrianLawLean.WrVG.Geltung
 import AustrianLawLean.Grundlagen.Fristende
 
 /-!
@@ -77,6 +78,12 @@ Modul nicht.
   Veranstaltung (§ 18 Abs 5), Verschulden und Strafen.
 
 Keine Rechtsauskunft. Siehe README.
+
+## Geltung und Eingaben
+
+Die Regeln dieses Moduls stehen seit dem 1. Dezember 2020 im Wesentlichen unverändert (`WrVG.Geltung`): Die öffentlichen Funktionen
+geben vorher keine Antwort; die Sätze sind über die Regeln ohne Datum (`…Regel`) bewiesen. Weniger Besucher insgesamt als gleichzeitig
+ist unmöglich: dann keine Antwort.
 -/
 
 -- Modultabelle: §§ 14 bis 17, 21, 23 Abs 8 Wr. VG | `entscheidungsEnde`, `vereinfacht_nie_spaeter`, `rechtzeitigVorher`, `gross_offen`
@@ -109,7 +116,7 @@ structure Besucher where
     5 000 Besucherinnen und Besucher gleichzeitig anwesend sind; `nein`, wenn auch alle Besucher zusammen mit den sonst anwesenden
     Personen (§ 16 Abs 2 Z 1 lit c) nicht mehr als 5 000 sind; sonst `offen`, weil der Text nicht sagt, welche Zahl gemeint ist. -/
 def gross (b : Besucher) : Wertung :=
-  if 5000 < b.gleichzeitig then .ja else if b.insgesamt + b.sonstige ≤ 5000 then .nein else .offen
+  if b.insgesamt < b.gleichzeitig then .offen else if 5000 < b.gleichzeitig then .ja else if b.insgesamt + b.sonstige ≤ 5000 then .nein else .offen
 
 /-- Die Unterlagen, die § 16 Abs 3 Z 7 und 8 zusätzlich verlangt. -/
 structure Zusatzunterlagen where
@@ -123,7 +130,7 @@ structure Zusatzunterlagen where
     Besuchern; Umwelt- und Abfallkonzept bei mehr als 2 000 teilnehmenden. Z 8 sagt nicht „gleichzeitig“: über 2 000 gleichzeitig
     `ja`, bis 2 000 insgesamt `nein`, sonst `offen`. Im vereinfachten Verfahren entfallen beide (§ 17 Abs 2), das Modell zeigt nur das
     volle. -/
-def zusatzunterlagen (b : Besucher) : Zusatzunterlagen :=
+def zusatzunterlagenRegel (b : Besucher) : Zusatzunterlagen :=
   ⟨decide (5000 < b.gleichzeitig), if 2000 < b.gleichzeitig then .ja else if b.insgesamt ≤ 2000 then .nein else .offen⟩
 
 /-- Ein Fristende, bei dem offen ist, ob es an einem freien Tag auf den nächsten Werktag rückt (§ 33 Abs 2 AVG): die Spanne vom
@@ -142,7 +149,7 @@ def entscheidungsTag (v : Verfahren) (mehr : Bool) (eingang : Datum) : Datum :=
 
 /-- **§ 16 Abs 5 und § 17 Abs 3:** Das Ende der Entscheidungsfrist. Ist offen, ob die Personenzahl über 5 000 liegt, reicht die Spanne
     vom Ende der kurzen bis zum Ende der langen Frist. -/
-def entscheidungsEnde (v : Verfahren) (b : Besucher) (eingang : Datum) : Fristende.Ende :=
+def entscheidungsEndeRegel (v : Verfahren) (b : Besucher) (eingang : Datum) : Fristende.Ende :=
   match gross b with
   | .ja => fristEnde (entscheidungsTag v true eingang)
   | .nein => fristEnde (entscheidungsTag v false eingang)
@@ -151,7 +158,7 @@ def entscheidungsEnde (v : Verfahren) (b : Besucher) (eingang : Datum) : Fristen
 /-- **§ 16 Abs 1 Satz 3 und § 17 Abs 3 Satz 3:** Die Veranstaltung darf im vollen Verfahren erst nach rechtskräftiger
     Eignungsfeststellung, im vereinfachten erst nach Kenntnisnahme der Anmeldung durchgeführt werden. „Erst nach“ ist eine notwendige
     Bedingung: ohne sie `nein`, mit ihr `offen` (Anmeldung, Auflagen, Sperrzeit und anderes bleiben zu prüfen). -/
-def durchfuehrungW (v : Verfahren) (eignungRechtskraeftig kenntnisnahme : Bool) : Wertung :=
+def durchfuehrungRegel (v : Verfahren) (eignungRechtskraeftig kenntnisnahme : Bool) : Wertung :=
   match v with
   | .voll => if eignungRechtskraeftig then .offen else .nein
   | .vereinfacht => if kenntnisnahme then .offen else .nein
@@ -159,7 +166,7 @@ def durchfuehrungW (v : Verfahren) (eignungRechtskraeftig kenntnisnahme : Bool) 
 /-- **§ 14 Abs 3, § 15 Abs 3, § 23 Abs 8:** Wahrt die Anzeige am Tag `anzeige` die Vorlaufzeit von `tage` Tagen vor dem Beginn am Tag
     `beginn`? Zurückgerechnete Frist: `ja` bis zum vorangehenden Werktag des Tages `beginn - tage`, `nein` nach diesem Tag, dazwischen
     `offen` (siehe Dateikopf). -/
-def rechtzeitigVorher (tage : Nat) (anzeige beginn : Datum) : Wertung :=
+def rechtzeitigVorherRegel (tage : Nat) (anzeige beginn : Datum) : Wertung :=
   (Fristende.Fristfunktion.rueckwaerts.ende (Fristende.argKalender .offen) (beginn.toTag - tage)).rechtzeitig anzeige.toTag
 
 /-- **§ 14 Abs 3:** vier Wochen, 28 Tage. -/
@@ -169,21 +176,50 @@ def vorlaufMobileAnlage : Nat := 28
     20. 12. 2026). -/
 def vorlaufZweiWochen : Nat := 14
 
-example : rechtzeitigVorher vorlaufZweiWochen ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ = .ja ∧
-    rechtzeitigVorher vorlaufZweiWochen ⟨2027, 6, 2⟩ ⟨2027, 6, 15⟩ = .nein := by decide
+example : rechtzeitigVorherRegel vorlaufZweiWochen ⟨2027, 6, 1⟩ ⟨2027, 6, 15⟩ = .ja ∧
+    rechtzeitigVorherRegel vorlaufZweiWochen ⟨2027, 6, 2⟩ ⟨2027, 6, 15⟩ = .nein := by decide
 
 /-- **§ 15 Abs 3 Satz 1 und § 23 Abs 8 Satz 1:** eine Woche, 7 Tage. -/
 def vorlaufWoche : Nat := 7
 
 /-- **§ 21 Abs 1:** Muss die Veranstaltungsstätte wiederkehrend geprüft werden? Auf Dauer bewilligt und Fassungsraum 500 oder mehr. Stätten, die nach § 47 Abs 3
     als geeignet gelten, fallen nach dessen Satz 2 auch unter § 21 und sind hier wie bewilligte einzugeben. -/
-def wiederkehrendePruefung (aufDauerBewilligt : Bool) (fassungsraum : Nat) : Bool :=
+def wiederkehrendePruefungRegel (aufDauerBewilligt : Bool) (fassungsraum : Nat) : Bool :=
   aufDauerBewilligt && decide (500 ≤ fassungsraum)
 
 /-- **§ 21 Abs 1:** Spätestens fünf Jahre nach der letzten Prüfung ist wieder zu prüfen („mindestens alle fünf Jahre“; Lesart: der
     Tag fünf Jahre danach, Klemmregel des 29. Februar; ob er sich an einem freien Tag verschiebt, ist offen). -/
-def naechstePruefungSpaetestens (letzte : Datum) : Fristende.Ende :=
+def naechstePruefungRegel (letzte : Datum) : Fristende.Ende :=
   Fristende.Ende.aus (plusJahre letzte 5).toTag (Fristende.endeAvgOderArt5 (plusJahre letzte 5)).spaet
+
+/-! ## Öffentliche Funktionen mit Stichtag -/
+
+/-- **§ 16 Abs 3 Z 7 und 8:** Die Zusatzunterlagen für eine Veranstaltung am Tag `am`; keine Antwort vor dem 1. Dezember 2020 oder bei
+    weniger Besuchern insgesamt als gleichzeitig. -/
+def zusatzunterlagen (am : Datum) (b : Besucher) : Option Zusatzunterlagen :=
+  if Geltung.seit2020 am && decide (b.gleichzeitig ≤ b.insgesamt) then some (zusatzunterlagenRegel b) else none
+
+/-- **§ 16 Abs 5 und § 17 Abs 3:** Das Ende der Entscheidungsfrist bei Einlangen am Tag `eingang`; keine Antwort vor dem 1. Dezember
+    2020 oder bei unmöglichen Besucherzahlen. -/
+def entscheidungsEnde (v : Verfahren) (b : Besucher) (eingang : Datum) : Option Fristende.Ende :=
+  if Geltung.seit2020 eingang && decide (b.gleichzeitig ≤ b.insgesamt) then some (entscheidungsEndeRegel v b eingang) else none
+
+/-- **§ 16 Abs 1 und § 17 Abs 3:** Darf am Tag `am` durchgeführt werden? Vor dem 1. Dezember 2020 keine Antwort (`offen`). -/
+def durchfuehrungW (am : Datum) (v : Verfahren) (eignungRechtskraeftig kenntnisnahme : Bool) : Wertung :=
+  if Geltung.seit2020 am then durchfuehrungRegel v eignungRechtskraeftig kenntnisnahme else .offen
+
+/-- **§ 14 Abs 3, § 15 Abs 3, § 23 Abs 8, § 36 Abs 4:** Wahrt die Anzeige am Tag `anzeige` die Vorlaufzeit vor dem Beginn am Tag
+    `beginn`? Beginn vor dem 1. Dezember 2020: keine Antwort (`offen`). -/
+def rechtzeitigVorher (tage : Nat) (anzeige beginn : Datum) : Wertung :=
+  if Geltung.seit2020 beginn then rechtzeitigVorherRegel tage anzeige beginn else .offen
+
+/-- **§ 21 Abs 1:** Ist die Stätte am Tag `am` wiederkehrend zu prüfen? -/
+def wiederkehrendePruefung (am : Datum) (aufDauerBewilligt : Bool) (fassungsraum : Nat) : Option Bool :=
+  if Geltung.seit2020 am then some (wiederkehrendePruefungRegel aufDauerBewilligt fassungsraum) else none
+
+/-- **§ 21 Abs 1:** Spätester Tag der nächsten Prüfung; liegt er vor dem 1. Dezember 2020, keine Antwort. -/
+def naechstePruefungSpaetestens (letzte : Datum) : Option Fristende.Ende :=
+  if Geltung.seit2020 (plusJahre letzte 5) then some (naechstePruefungRegel letzte) else none
 
 /-! ## Sätze -/
 
@@ -211,11 +247,11 @@ theorem vereinfacht_nie_spaeter (mehr : Bool) (eingang : Datum) (hd : eingang.gu
 
 /-- **Satz:** Dasselbe für den frühesten möglichen letzten Tag der Frist, für jede Besucherzahl, auch wenn offen ist, ob sie groß ist. -/
 theorem vereinfacht_ende_nie_spaeter (b : Besucher) (eingang : Datum) (hd : eingang.gueltig = true) (h2000 : 2000 ≤ eingang.jahr) :
-    (entscheidungsEnde .vereinfacht b eingang).frueh ≤ (entscheidungsEnde .voll b eingang).frueh := by
+    (entscheidungsEndeRegel .vereinfacht b eingang).frueh ≤ (entscheidungsEndeRegel .voll b eingang).frueh := by
   have hf := vereinfacht_nie_spaeter false eingang hd h2000
   have ht := vereinfacht_nie_spaeter true eingang hd h2000
   have h (d : Datum) : (fristEnde d).frueh = toTag d := frueh_aus _ _
-  unfold entscheidungsEnde
+  unfold entscheidungsEndeRegel
   split
   · rw [h, h]
     exact ht
@@ -239,16 +275,18 @@ theorem grossveranstaltung_nie_frueher (eingang : Datum) (hd : eingang.gueltig =
 /-- **Satz (Personenzahl):** Liegen nur insgesamt oder mit den sonst anwesenden Personen, nicht gleichzeitig, mehr als 5 000 vor, ist offen, ob die lange Frist gilt. -/
 theorem gross_offen (b : Besucher) (h1 : b.gleichzeitig ≤ 5000) (h2 : 5000 < b.insgesamt + b.sonstige) : gross b = .offen := by
   unfold gross
+  split
+  · rfl
   rw [ite_eq_right (Nat.not_lt.mpr h1), ite_eq_right (Nat.not_le.mpr h2)]
 
 /-- **Satz (§ 16 Abs 1, § 17 Abs 3):** Aus den beiden „erst nach“ folgt nie allein, dass durchgeführt werden darf. -/
-theorem durchfuehrung_nie_ja (v : Verfahren) (e k : Bool) : durchfuehrungW v e k ≠ .ja := by
+theorem durchfuehrung_nie_ja (v : Verfahren) (e k : Bool) : durchfuehrungRegel v e k ≠ .ja := by
   cases v <;> cases e <;> cases k <;> decide
 
 /-- **Satz (Vorlauf):** Nach dem rechnerisch letzten Tag ist die Anzeige verspätet, unter beiden Lesarten. -/
 theorem zu_spaet_nein (tage : Nat) (anzeige beginn : Datum) (h : beginn.toTag - tage < anzeige.toTag) :
-    rechtzeitigVorher tage anzeige beginn = .nein := by
-  unfold rechtzeitigVorher
+    rechtzeitigVorherRegel tage anzeige beginn = .nein := by
+  unfold rechtzeitigVorherRegel
   simp only [Fristende.Fristfunktion.ende, Fristende.Ende.aus]
   generalize hw : Fristende.vorangehenderWerktag (Fristende.argKalender .offen) (beginn.toTag - tage) = w
   have hle : w ≤ beginn.toTag - tage := by
@@ -265,8 +303,8 @@ theorem zu_spaet_nein (tage : Nat) (anzeige beginn : Datum) (h : beginn.toTag - 
 
 /-- **Satz (Vorlauf, Monotonie):** Wer am Tag `a` sicher rechtzeitig anzeigt, wahrt die Frist auch, wenn er früher anzeigt. -/
 theorem frueher_anzeigen_wahrt (tage : Nat) (a a' beginn : Datum) (hle : toTag a' ≤ toTag a)
-    (h : rechtzeitigVorher tage a beginn = .ja) : rechtzeitigVorher tage a' beginn = .ja := by
-  unfold rechtzeitigVorher at *
+    (h : rechtzeitigVorherRegel tage a beginn = .ja) : rechtzeitigVorherRegel tage a' beginn = .ja := by
+  unfold rechtzeitigVorherRegel at *
   generalize Fristende.Fristfunktion.rueckwaerts.ende (Fristende.argKalender .offen) (beginn.toTag - tage) = e at h ⊢
   cases e with
   | am t =>
@@ -292,34 +330,34 @@ theorem grenze_grossveranstaltung :
 /-- § 16 Abs 3 Z 7 und 8: Sicherheits- und Sanitätskonzept erst über 5 000 (gleichzeitig), Umwelt- und Abfallkonzept erst über 2 000;
     beide Grenzen beidseitig. -/
 theorem grenze_unterlagen :
-    zusatzunterlagen ⟨5000, 5000, 0⟩ = ⟨false, .ja⟩ ∧ zusatzunterlagen ⟨5001, 5001, 0⟩ = ⟨true, .ja⟩ ∧
-    zusatzunterlagen ⟨2000, 2000, 0⟩ = ⟨false, .nein⟩ ∧ zusatzunterlagen ⟨2001, 2001, 0⟩ = ⟨false, .ja⟩ ∧
-    zusatzunterlagen ⟨2000, 2001, 0⟩ = ⟨false, .offen⟩ := by decide
+    zusatzunterlagenRegel ⟨5000, 5000, 0⟩ = ⟨false, .ja⟩ ∧ zusatzunterlagenRegel ⟨5001, 5001, 0⟩ = ⟨true, .ja⟩ ∧
+    zusatzunterlagenRegel ⟨2000, 2000, 0⟩ = ⟨false, .nein⟩ ∧ zusatzunterlagenRegel ⟨2001, 2001, 0⟩ = ⟨false, .ja⟩ ∧
+    zusatzunterlagenRegel ⟨2000, 2001, 0⟩ = ⟨false, .offen⟩ := by decide
 
 set_option maxRecDepth 100000 in
 /-- § 14 Abs 3: Anzeige am Dienstag, 1. 6. 2027, für einen Beginn am 29. 6. 2027 (28 Tage) ist rechtzeitig, am 2. 6. 2027 nicht mehr. -/
 theorem grenze_vier_wochen :
-    rechtzeitigVorher vorlaufMobileAnlage ⟨2027, 6, 1⟩ ⟨2027, 6, 29⟩ = .ja ∧
-    rechtzeitigVorher vorlaufMobileAnlage ⟨2027, 6, 2⟩ ⟨2027, 6, 29⟩ = .nein := by decide
+    rechtzeitigVorherRegel vorlaufMobileAnlage ⟨2027, 6, 1⟩ ⟨2027, 6, 29⟩ = .ja ∧
+    rechtzeitigVorherRegel vorlaufMobileAnlage ⟨2027, 6, 2⟩ ⟨2027, 6, 29⟩ = .nein := by decide
 
 set_option maxRecDepth 100000 in
 /-- § 15 Abs 3 und § 23 Abs 8: Beginn am 8. 6. 2027, Anzeige am Dienstag, 1. 6., rechtzeitig, am 2. 6. nicht mehr. -/
 theorem grenze_eine_woche :
-    rechtzeitigVorher vorlaufWoche ⟨2027, 6, 1⟩ ⟨2027, 6, 8⟩ = .ja ∧
-    rechtzeitigVorher vorlaufWoche ⟨2027, 6, 2⟩ ⟨2027, 6, 8⟩ = .nein := by decide
+    rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 1⟩ ⟨2027, 6, 8⟩ = .ja ∧
+    rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 2⟩ ⟨2027, 6, 8⟩ = .nein := by decide
 
 set_option maxRecDepth 100000 in
 /-- Beginn am Sonntag, 20. 6. 2027: Der rechnerisch letzte Tag ist Sonntag, 13. 6. Am Samstag, 12. 6., ist die Anzeige rechtzeitig, am
     Sonntag offen, am Montag, 14. 6., verspätet. -/
 theorem grenze_vorlauf_sonntag :
-    rechtzeitigVorher vorlaufWoche ⟨2027, 6, 12⟩ ⟨2027, 6, 20⟩ = .ja ∧
-    rechtzeitigVorher vorlaufWoche ⟨2027, 6, 13⟩ ⟨2027, 6, 20⟩ = .offen ∧
-    rechtzeitigVorher vorlaufWoche ⟨2027, 6, 14⟩ ⟨2027, 6, 20⟩ = .nein := by decide
+    rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 12⟩ ⟨2027, 6, 20⟩ = .ja ∧
+    rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 13⟩ ⟨2027, 6, 20⟩ = .offen ∧
+    rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 14⟩ ⟨2027, 6, 20⟩ = .nein := by decide
 
 /-- § 21 Abs 1: Prüfpflicht ab Fassungsraum 500, bei 499 nicht; ohne Bewilligung auf Dauer nicht (Beispiel: 800). -/
 theorem grenze_pruefung_500 :
-    wiederkehrendePruefung true 499 = false ∧ wiederkehrendePruefung true 500 = true ∧
-    wiederkehrendePruefung false 800 = false := by decide
+    wiederkehrendePruefungRegel true 499 = false ∧ wiederkehrendePruefungRegel true 500 = true ∧
+    wiederkehrendePruefungRegel false 800 = false := by decide
 
 /-! ## Nicht-Leerheit: jeder Ausgang jeder Entscheidung -/
 
@@ -327,45 +365,67 @@ set_option maxRecDepth 100000 in
 /-- Beispiel: Anmeldung, vollständig eingelangt am 31. 1. 2027 (Klemmregel). Voll: 28. 2. 2027 ist ein Sonntag, die Spanne reicht bis
     1. 3.; bei 6 000 Personen Freitag, 30. 4. Vereinfacht: Sonntag, 14. 2., bis 15. 2.; bei 6 000 Personen wie ein Monat. -/
 theorem beispiel_entscheidungsfristen :
-    entscheidungsEnde .voll ⟨3000, 3000, 0⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 3, 1⟩) ∧
-    entscheidungsEnde .voll ⟨6000, 6000, 0⟩ ⟨2027, 1, 31⟩ = .am (toTag ⟨2027, 4, 30⟩) ∧
-    entscheidungsEnde .vereinfacht ⟨3000, 3000, 0⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 14⟩) (toTag ⟨2027, 2, 15⟩) ∧
-    entscheidungsEnde .vereinfacht ⟨6000, 6000, 0⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 3, 1⟩) := by decide
+    entscheidungsEndeRegel .voll ⟨3000, 3000, 0⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 3, 1⟩) ∧
+    entscheidungsEndeRegel .voll ⟨6000, 6000, 0⟩ ⟨2027, 1, 31⟩ = .am (toTag ⟨2027, 4, 30⟩) ∧
+    entscheidungsEndeRegel .vereinfacht ⟨3000, 3000, 0⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 14⟩) (toTag ⟨2027, 2, 15⟩) ∧
+    entscheidungsEndeRegel .vereinfacht ⟨6000, 6000, 0⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 3, 1⟩) := by decide
 
 set_option maxRecDepth 100000 in
 /-- Beispiel (Personenzahl offen): 4 000 gleichzeitig, 6 000 insgesamt: Die Frist des vollen Verfahrens endet zwischen dem 28. 2. und
     dem 30. 4. 2027. -/
 theorem beispiel_gross_offen :
-    entscheidungsEnde .voll ⟨4000, 6000, 0⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 4, 30⟩) := by decide
+    entscheidungsEndeRegel .voll ⟨4000, 6000, 0⟩ ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 4, 30⟩) := by decide
 
 /-- Beispiel (Durchführung): Im vollen Verfahren hilft die Kenntnisnahme nicht, es braucht die rechtskräftige Eignungsfeststellung; im
     vereinfachten umgekehrt. -/
 theorem beispiel_durchfuehrung :
-    durchfuehrungW .voll false true = .nein ∧ durchfuehrungW .voll true false = .offen ∧
-    durchfuehrungW .vereinfacht true false = .nein ∧ durchfuehrungW .vereinfacht false true = .offen := by decide
+    durchfuehrungRegel .voll false true = .nein ∧ durchfuehrungRegel .voll true false = .offen ∧
+    durchfuehrungRegel .vereinfacht true false = .nein ∧ durchfuehrungRegel .vereinfacht false true = .offen := by decide
 
 set_option maxRecDepth 100000 in
 /-- Beispiel (§ 21): Letzte Prüfung am 29. 2. 2028: fällig am Montag, 28. 2. 2033 (Klemmregel); am 15. 3. 2026: der 15. 3. 2031 ist ein
     Samstag, die Spanne reicht bis Montag, 17. 3. -/
-theorem beispiel_pruefung :
-    naechstePruefungSpaetestens ⟨2028, 2, 29⟩ = .am (toTag ⟨2033, 2, 28⟩) ∧
-    naechstePruefungSpaetestens ⟨2026, 3, 15⟩ = .offen (toTag ⟨2031, 3, 15⟩) (toTag ⟨2031, 3, 17⟩) := by decide
+theorem beispiel_pruefung_wrvg :
+    naechstePruefungRegel ⟨2028, 2, 29⟩ = .am (toTag ⟨2033, 2, 28⟩) ∧
+    naechstePruefungRegel ⟨2026, 3, 15⟩ = .offen (toTag ⟨2031, 3, 15⟩) (toTag ⟨2031, 3, 17⟩) := by decide
+
+set_option maxRecDepth 100000 in
+/-- Beispiel (Stichtag und unmögliche Zahlen): Vor dem 1. Dezember 2020 und bei weniger Besuchern insgesamt als gleichzeitig keine
+    Antwort. -/
+theorem beispiel_stichtag_verfahren :
+    entscheidungsEnde .voll ⟨300, 300, 0⟩ ⟨2020, 11, 30⟩ = none ∧ entscheidungsEnde .voll ⟨300, 200, 0⟩ ⟨2027, 1, 4⟩ = none ∧
+    (entscheidungsEnde .voll ⟨300, 300, 0⟩ ⟨2020, 12, 1⟩).isSome = true ∧ zusatzunterlagen ⟨2027, 1, 4⟩ ⟨10, 5, 0⟩ = none ∧
+    zusatzunterlagen ⟨2027, 1, 4⟩ ⟨2001, 2001, 0⟩ = some ⟨false, .ja⟩ ∧ gross ⟨10, 5, 0⟩ = .offen ∧
+    durchfuehrungW ⟨2020, 11, 30⟩ .voll false false = .offen ∧ durchfuehrungW ⟨2020, 12, 1⟩ .voll false false = .nein ∧
+    rechtzeitigVorher vorlaufWoche ⟨2020, 11, 20⟩ ⟨2020, 11, 30⟩ = .offen ∧
+    rechtzeitigVorher vorlaufWoche ⟨2020, 11, 20⟩ ⟨2020, 12, 1⟩ = .ja ∧
+    wiederkehrendePruefung ⟨2020, 11, 30⟩ true 500 = none ∧ wiederkehrendePruefung ⟨2027, 1, 4⟩ true 500 = some true ∧
+    naechstePruefungSpaetestens ⟨2015, 11, 30⟩ = none ∧ (naechstePruefungSpaetestens ⟨2026, 3, 15⟩).isSome = true := by decide
 
 /-! ## Die allgemeinen Sätze an Daten -/
 
 example : (Fristende.Ende.aus 3 5).frueh = 3 := frueh_aus 3 5
 example : toTag (entscheidungsTag .vereinfacht true ⟨2027, 1, 31⟩) ≤ toTag (entscheidungsTag .voll true ⟨2027, 1, 31⟩) :=
   vereinfacht_nie_spaeter _ _ (by decide) (by decide)
-example : (entscheidungsEnde .vereinfacht ⟨4000, 6000, 0⟩ ⟨2027, 1, 31⟩).frueh ≤ (entscheidungsEnde .voll ⟨4000, 6000, 0⟩ ⟨2027, 1, 31⟩).frueh :=
+example : (entscheidungsEndeRegel .vereinfacht ⟨4000, 6000, 0⟩ ⟨2027, 1, 31⟩).frueh ≤ (entscheidungsEndeRegel .voll ⟨4000, 6000, 0⟩ ⟨2027, 1, 31⟩).frueh :=
   vereinfacht_ende_nie_spaeter _ _ (by decide) (by decide)
 example : toTag (plusMonate ⟨2027, 1, 31⟩ 1) + 58 ≤ toTag (plusMonate ⟨2027, 1, 31⟩ 3) :=
   grossveranstaltung_nie_frueher _ (by decide) (by decide)
 example : gross ⟨4000, 6000, 0⟩ = .offen := gross_offen _ (by decide) (by decide)
-example : durchfuehrungW .voll true true ≠ .ja := durchfuehrung_nie_ja _ _ _
+example : durchfuehrungRegel .voll true true ≠ .ja := durchfuehrung_nie_ja _ _ _
 set_option maxRecDepth 100000 in
-example : rechtzeitigVorher vorlaufWoche ⟨2027, 6, 14⟩ ⟨2027, 6, 20⟩ = .nein := zu_spaet_nein _ _ _ (by decide)
+example : rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 14⟩ ⟨2027, 6, 20⟩ = .nein := zu_spaet_nein _ _ _ (by decide)
 set_option maxRecDepth 100000 in
-example : rechtzeitigVorher vorlaufWoche ⟨2027, 6, 1⟩ ⟨2027, 6, 20⟩ = .ja :=
+example : rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 1⟩ ⟨2027, 6, 20⟩ = .ja :=
   frueher_anzeigen_wahrt _ ⟨2027, 6, 12⟩ _ _ (by decide) grenze_vorlauf_sonntag.1
+
+/-! ## Grenzfälle -/
+
+/-- Im vollen Verfahren zählt die Eignungsfeststellung, im vereinfachten die Kenntnisnahme. -/
+example : durchfuehrungW ⟨2027, 1, 1⟩ .vereinfacht false true = .offen ∧ durchfuehrungW ⟨2027, 1, 1⟩ .voll true false = .offen := by
+  decide
+/-- Fünf Jahre nach der letzten Prüfung; liegt dieser Tag am 1. Dezember 2020, gibt es schon eine Antwort. -/
+example : (naechstePruefungSpaetestens ⟨2015, 12, 1⟩).isSome = true := by decide
+example : (naechstePruefungSpaetestens ⟨2021, 1, 4⟩).map (·.frueh) = some (Grundlagen.Datum.toTag ⟨2026, 1, 4⟩) := by decide
 
 end AustrianLawLean.WrVG.Verfahren

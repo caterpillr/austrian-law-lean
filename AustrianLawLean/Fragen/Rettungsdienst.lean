@@ -42,27 +42,27 @@ theorem taxi_dialyse : leistung ⟨false, true, false, false⟩ = .keinLeistungs
 /-! ## Gemeindebeitrag -/
 
 open TRDG.Kosten in
-/-- **Frage:** Unsere Gemeinde hat 2 000 Hauptwohnsitze und keine Nächtigungen, das Jahr hat 365 Tage. Nach der Übergangsregel des § 18 wird
-    sie erst im Lauf des Jahres in den neuen Rettungsdienst aufgenommen (Tag 182). Zahlt sie in diesem Jahr den vollen Beitrag?
-    **Antwort:** Nein. Der Beitrag nach § 11 Abs 1 wären 8 000 Euro (800 000 Cent, ohne Wertsicherung nach Abs 4 und ohne den
-    zweiten Beitrag nach Abs 2). Nach § 18 Abs 2 zahlt sie nur für den restlichen Teil des
-    Jahres; nach der Lesart des Modells sind das 184 Tage, also 403 287 Cent (4 032,87 Euro) abgeschnitten. Ob das Gesetz so
-    rechnet, steht im Modell als Lesart. -/
+/-- **Frage:** Bei der Umstellung auf den öffentlichen Rettungsdienst wurde eine Gemeinde mit 2 000 Hauptwohnsitzen und ohne
+    Nächtigungen erst am 1. Juli (Tag 182 eines Jahres mit 365 Tagen) aufgenommen. Schuldete sie für dieses Jahr den vollen
+    Beitrag? **Antwort:** Nein. Nach der Übergangsregel des § 18 Abs 2 nur den anteiligen Teil. Vorweg: Die folgenden Zahlen
+    sind Ausgangsbeträge von 2009; wegen der Wertsicherung nach § 11 Abs 4 ist mehr geschuldet, und für laufende Jahre ist der
+    Beitrag heute höher als hier gerechnet. Der Ausgangsbetrag nach § 11 Abs 1 sind 8 000 Euro, anteilig für 184 Tage
+    4 032,87 Euro (abgeschnitten). Der zweite Beitrag nach § 11 Abs 2 ist nicht gerechnet. Ob das Gesetz den Anteil nach Tagen
+    rechnet, ist eine Lesart des Modells. -/
 theorem gemeinde_start_juli :
-    (⟨2000, 0, 365⟩ : Gemeinde).beitragAufnahmeTag 182 = 403287 ∧
-    (⟨2000, 0, 365⟩ : Gemeinde).beitragGanzCent = 800000 ∧
-    (⟨2000, 0, 365⟩ : Gemeinde).beitragAufnahmeTag 182 < (⟨2000, 0, 365⟩ : Gemeinde).beitragGanzCent := by
+    (⟨2000, 0, false⟩ : Gemeinde).beitragAufnahmeTag 182 = some 403287 ∧
+    (⟨2000, 0, false⟩ : Gemeinde).beitragGanzCent = 800000 := by
   decide
 
 /-! ## Strafen -/
 
 open TRDG.Strafen in
 /-- **Frage:** Ich habe aus Mutwillen den öffentlichen Rettungsdienst alarmiert, obwohl niemand Hilfe brauchte. Bin ich strafbar?
-    **Antwort:** Ja, eine Verwaltungsübertretung nach § 17 Abs 1 lit a TRDG; die Geldstrafe ist bis 5 000 Euro (500 000 Cent)
-    möglich. **Annahme:** Die Alarmierung des öffentlichen Rettungsdienstes ist erfolgt und die Mutwilligkeit festgestellt
-    (Wertung `ja`); wäre sie offen, bliebe das Ergebnis offen. -/
+    **Antwort:** Ja, als Verwaltungsübertretung nach § 17 Abs 1 lit a TRDG mit einer Geldstrafe bis 5 000 Euro, wenn die Tat
+    nicht zugleich gerichtlich strafbar ist (§ 22 Abs 1 VStG). **Annahme:** Die Mutwilligkeit ist festgestellt, und eine
+    gerichtlich strafbare Handlung liegt nicht vor. -/
 theorem mutwilliger_notruf :
-    (⟨.alarmierung, .ja, false⟩ : Tat).ergebnis = .verwaltungsuebertretung ∧ strafeZulaessig 500000 = true := by
+    (⟨.alarmierung, .ja, .nein⟩ : Tat).ergebnis = .verwaltungsuebertretung ∧ strafeZulaessig 500000 = true := by
   decide
 
 end AustrianLawLean.Fragen.Rettungsdienst

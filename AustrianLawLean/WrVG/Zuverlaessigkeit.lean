@@ -1,3 +1,4 @@
+import AustrianLawLean.WrVG.Geltung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
@@ -79,6 +80,11 @@ Rechtsprechungssatz in diesem Modul.
   siehe `TilgG`).
 
 Keine Rechtsauskunft. Siehe README.
+## Stichtag
+
+§§ 6, 7 und 9 gelten seit dem 1. Dezember 2020, die Gleichstellung der Schweiz beim Wohnsitz erst seit dem 1. Juli 2025
+(`WrVG.Geltung`); davor keine Antwort. `imDreijahresfenster` liest die drei Jahre ab der Rechtskraft der Bestrafung; die Gegenlesart ab
+der Tat zeigt `fenster_lesarten`.
 -/
 
 -- Modultabelle: §§ 6, 7, 9 Wr. VG | `strafenGrund`, `ausschlussgrundW`, `nachsicht`, `verbrechen_keine_nachsicht`
@@ -163,23 +169,23 @@ structure Person where
 
 /-- **§ 6 Abs 2:** Eine natürliche Person als Veranstalterin oder Veranstalter muss eigenberechtigt sein und ihren Wohnsitz im EWR oder in
     der Schweiz haben. -/
-def persoenlichGeeignet (p : Person) : Bool := p.eigenberechtigt && p.wohnsitzEwrOderSchweiz
+def persoenlichRegel (p : Person) : Bool := p.eigenberechtigt && p.wohnsitzEwrOderSchweiz
 
 /-- **§ 6 Abs 3:** Liegt bei der natürlichen Person ein Grund vor, aus dem die Zuverlässigkeit fehlt? `ja` bei einer Verurteilung nach Z 1, mindestens drei sicher
     schwerwiegenden Übertretungen nach Z 2 oder einer laufenden Insolvenzdatei-Einsicht nach Z 3 (auch wenn Z 2 noch offen ist); `offen`,
     wenn nur Z 2 offen ist; sonst `nein` (kein Grund nach Z 1 bis 3; damit ist die Zuverlässigkeit noch nicht festgestellt). -/
-def ausschlussgrundW (stichtag : Datum) (vs : List Verurteilung) (bs : List Bestrafung) (p : Person) : Wertung :=
+def ausschlussRegel (stichtag : Datum) (vs : List Verurteilung) (bs : List Bestrafung) (p : Person) : Wertung :=
   oder (ofBool (vs.any verurteilungSchliesstAus || p.insolvenzdateiEinsichtLaeuft)) (strafenGrund stichtag bs)
 
 /-- **§ 7 Abs 1 Satz 1 mit § 6 Abs 2 und Abs 3 Z 1 und 2:** Liegt bei der Geschäftsführerin oder dem Geschäftsführer ein Grund nach Z 1 oder 2 vor? § 7 Abs 1
     verlangt von ihr oder ihm nur Z 1 und Z 2, nicht die Insolvenzdatei (Z 3); darum ohne `insolvenzdateiEinsichtLaeuft`. -/
-def ausschlussgrundGeschaeftsfuehrerW (stichtag : Datum) (vs : List Verurteilung) (bs : List Bestrafung) : Wertung :=
+def ausschlussGfRegel (stichtag : Datum) (vs : List Verurteilung) (bs : List Bestrafung) : Wertung :=
   oder (ofBool (vs.any verurteilungSchliesstAus)) (strafenGrund stichtag bs)
 
 /-- **§ 7 Abs 1 Satz 1:** Muss die Veranstalterin oder der Veranstalter eine veranstaltungsrechtliche Geschäftsführerin oder einen
     veranstaltungsrechtlichen Geschäftsführer bestellen? Wenn sie oder er nicht eigenberechtigt ist, keinen Wohnsitz im EWR oder in der
     Schweiz hat, keine natürliche Person ist oder mehrere Personen auftreten. -/
-def geschaeftsfuehrerNoetig (natuerlichePerson eigenberechtigt wohnsitzEwrOderSchweiz : Bool) (anzahlPersonen : Nat) : Bool :=
+def geschaeftsfuehrerRegel (natuerlichePerson eigenberechtigt wohnsitzEwrOderSchweiz : Bool) (anzahlPersonen : Nat) : Bool :=
   !eigenberechtigt || !wohnsitzEwrOderSchweiz || !natuerlichePerson || decide (2 ≤ anzahlPersonen)
 
 /-- Was § 9 Abs 1 und 3 zur Nachsicht sagt. -/
@@ -201,7 +207,7 @@ instance : Verfeinerbar Nachsicht := Verfeinerbar.flach .offen
     werden soll (Abs 3); die Nachsicht gilt „für alle oder bestimmte Veranstaltungsarten“, die Funktion ist je Veranstaltungsart zu lesen;
     sonst nur auf Antrag und nach der Wertung, ob die Begehung der gleichen oder einer ähnlichen Tat nicht zu
     befürchten ist (Voreinstellung `offen`). -/
-def nachsicht (verbrechenNichtGetilgt andereAusschlussgruende antrag : Bool) (keineBefuerchtung : Wertung := .offen) : Nachsicht :=
+def nachsichtRegel (verbrechenNichtGetilgt andereAusschlussgruende antrag : Bool) (keineBefuerchtung : Wertung := .offen) : Nachsicht :=
   if verbrechenNichtGetilgt || andereAusschlussgruende then .ausgeschlossen
   else if !antrag then .keinePflicht
   else match keineBefuerchtung with
@@ -209,30 +215,60 @@ def nachsicht (verbrechenNichtGetilgt andereAusschlussgruende antrag : Bool) (ke
     | .nein => .keinePflicht
     | .offen => .offen
 
+/-- **Gegenlesart zu `imDreijahresfenster`:** die drei Jahre ab der Tat (`tat`) statt ab der Rechtskraft der Bestrafung. -/
+def imFensterAbTat (stichtag tat : Datum) : Bool :=
+  decide (toTag tat ≤ toTag stichtag) && decide (toTag stichtag ≤ toTag (plusJahre tat 3))
+
+/-! ## Öffentliche Funktionen mit Stichtag -/
+
+/-- **§ 6 Abs 2:** Persönliche Eignung am Tag `am`; vor dem 1. Juli 2025 (Schweiz) keine Antwort. -/
+def persoenlichGeeignet (am : Datum) (p : Person) : Option Bool :=
+  if Geltung.seit2025 am then some (persoenlichRegel p) else none
+
+/-- **§ 6 Abs 3:** Ausschlussgrund der natürlichen Person zum Stichtag; vor dem 1. Dezember 2020 keine Antwort (`offen`). -/
+def ausschlussgrundW (stichtag : Datum) (vs : List Verurteilung) (bs : List Bestrafung) (p : Person) : Wertung :=
+  if Geltung.seit2020 stichtag then ausschlussRegel stichtag vs bs p else .offen
+
+/-- **§ 7 Abs 1:** Ausschlussgrund der Geschäftsführung zum Stichtag; vor dem 1. Dezember 2020 keine Antwort (`offen`). -/
+def ausschlussgrundGeschaeftsfuehrerW (stichtag : Datum) (vs : List Verurteilung) (bs : List Bestrafung) : Wertung :=
+  if Geltung.seit2020 stichtag then ausschlussGfRegel stichtag vs bs else .offen
+
+/-- **§ 7 Abs 1:** Muss am Tag `am` eine Geschäftsführung bestellt werden? Vor dem 1. Juli 2025 (Schweiz) keine Antwort. -/
+def geschaeftsfuehrerNoetig (am : Datum) (natuerlichePerson eigenberechtigt wohnsitzEwrOderSchweiz : Bool) (anzahlPersonen : Nat) :
+    Option Bool :=
+  if Geltung.seit2025 am then
+    some (geschaeftsfuehrerRegel natuerlichePerson eigenberechtigt wohnsitzEwrOderSchweiz anzahlPersonen)
+  else none
+
+/-- **§ 9 Abs 1 und 3:** Nachsicht bei einem Ansuchen am Tag `am`; vor dem 1. Dezember 2020 keine Antwort. -/
+def nachsicht (am : Datum) (verbrechenNichtGetilgt andereAusschlussgruende antrag : Bool) (keineBefuerchtung : Wertung := .offen) :
+    Option Nachsicht :=
+  if Geltung.seit2020 am then some (nachsichtRegel verbrechenNichtGetilgt andereAusschlussgruende antrag keineBefuerchtung) else none
+
 /-! ## Sätze -/
 
 /-- Ausgewiesen (entfaltet die Definition): die vier Fälle des § 7 Abs 1. -/
 theorem geschaeftsfuehrer_noetig_gdw (n e w : Bool) (k : Nat) :
-    geschaeftsfuehrerNoetig n e w k = true ↔ (e = false ∨ w = false ∨ n = false ∨ 2 ≤ k) := by
-  unfold geschaeftsfuehrerNoetig
+    geschaeftsfuehrerRegel n e w k = true ↔ (e = false ∨ w = false ∨ n = false ∨ 2 ≤ k) := by
+  unfold geschaeftsfuehrerRegel
   cases n <;> cases e <;> cases w <;> simp
 
 /-- **Satz (§ 9 Abs 1 Satz 2):** Mit einer nicht getilgten Verurteilung wegen eines Verbrechens ist die Nachsicht ausgeschlossen, für
     jede Wertung der Persönlichkeit, mit oder ohne Antrag. -/
-theorem verbrechen_keine_nachsicht (a antrag : Bool) (w : Wertung) : nachsicht true a antrag w = .ausgeschlossen := by
-  simp [nachsicht]
+theorem verbrechen_keine_nachsicht (a antrag : Bool) (w : Wertung) : nachsichtRegel true a antrag w = .ausgeschlossen := by
+  simp [nachsichtRegel]
 
 /-- **Satz (Monotonie):** Wird die offene Prognose entschieden, bleibt ein schon entschiedenes Ergebnis stehen. -/
-theorem nachsicht_monoton (v a antrag : Bool) : Grundlagen.WertungSchnittstelle.Monoton (fun w => nachsicht v a antrag w) := by
+theorem nachsicht_monoton (v a antrag : Bool) : Grundlagen.WertungSchnittstelle.Monoton (fun w => nachsichtRegel v a antrag w) := by
   intro w w' h
   cases v <;> cases a <;> cases antrag <;> cases w <;> cases w' <;> revert h <;>
-    simp [nachsicht, Verfeinerbar.Verfeinert] <;> decide
+    simp [nachsichtRegel, Verfeinerbar.Verfeinert] <;> decide
 
 /-- **Satz (feststehend schlägt offen, Z 1):** Eine Verurteilung nach Z 1 ist ein Ausschlussgrund, gleichgültig, ob die Z 2
     offen ist. -/
 theorem verurteilung_feststehend (stichtag : Datum) (vs : List Verurteilung) (bs : List Bestrafung) (p : Person)
-    (h : vs.any verurteilungSchliesstAus = true) : ausschlussgrundW stichtag vs bs p = .ja := by
-  unfold ausschlussgrundW
+    (h : vs.any verurteilungSchliesstAus = true) : ausschlussRegel stichtag vs bs p = .ja := by
+  unfold ausschlussRegel
   simp [h, oder, ofBool]
 
 /-- **Satz (feststehend schlägt offen, Z 2):** Hat die Person im Fenster mindestens drei sicher schwerwiegende Bestrafungen, ist das
@@ -304,31 +340,47 @@ set_option maxRecDepth 100000 in
     Einsicht in die Insolvenzdatei (Z 3): `ja`. -/
 theorem beispiel_ausschlussgrund :
     let p : Person := ⟨true, true, false⟩
-    ausschlussgrundW ⟨2027, 1, 1⟩ [⟨true, some ⟨6, 0⟩, none, true, true⟩] [] p = .ja ∧
-    ausschlussgrundW ⟨2027, 1, 1⟩ [] [] p = .nein ∧
-    ausschlussgrundW ⟨2027, 1, 1⟩ [] [] { p with insolvenzdateiEinsichtLaeuft := true } = .ja := by decide
+    ausschlussRegel ⟨2027, 1, 1⟩ [⟨true, some ⟨6, 0⟩, none, true, true⟩] [] p = .ja ∧
+    ausschlussRegel ⟨2027, 1, 1⟩ [] [] p = .nein ∧
+    ausschlussRegel ⟨2027, 1, 1⟩ [] [] { p with insolvenzdateiEinsichtLaeuft := true } = .ja := by decide
 
 /-- Beispiel (§ 9 Abs 1 und 3): alle vier Ausgänge. -/
 theorem beispiel_nachsicht :
-    nachsicht false false true .ja = .zuErteilen ∧ nachsicht false false true .nein = .keinePflicht ∧
-    nachsicht false false false .ja = .keinePflicht ∧ nachsicht false false true = .offen ∧
-    nachsicht false true true .ja = .ausgeschlossen := by decide
+    nachsichtRegel false false true .ja = .zuErteilen ∧ nachsichtRegel false false true .nein = .keinePflicht ∧
+    nachsichtRegel false false false .ja = .keinePflicht ∧ nachsichtRegel false false true = .offen ∧
+    nachsichtRegel false true true .ja = .ausgeschlossen := by decide
 
 /-- Beispiel (§ 7 Abs 1 und § 6 Abs 2): Eine einzelne eigenberechtigte Person im EWR braucht keinen Geschäftsführer; ein Verein
     (juristische Person), zwei Personen, eine nicht eigenberechtigte oder eine Person ohne Wohnsitz im EWR schon. -/
 theorem beispiel_geschaeftsfuehrer :
-    geschaeftsfuehrerNoetig true true true 1 = false ∧ geschaeftsfuehrerNoetig false true true 1 = true ∧
-    geschaeftsfuehrerNoetig true true true 2 = true ∧ geschaeftsfuehrerNoetig true false true 1 = true ∧
-    geschaeftsfuehrerNoetig true true false 1 = true ∧
-    persoenlichGeeignet ⟨true, true, false⟩ = true ∧ persoenlichGeeignet ⟨true, false, false⟩ = false := by decide
+    geschaeftsfuehrerRegel true true true 1 = false ∧ geschaeftsfuehrerRegel false true true 1 = true ∧
+    geschaeftsfuehrerRegel true true true 2 = true ∧ geschaeftsfuehrerRegel true false true 1 = true ∧
+    geschaeftsfuehrerRegel true true false 1 = true ∧
+    persoenlichRegel ⟨true, true, false⟩ = true ∧ persoenlichRegel ⟨true, false, false⟩ = false := by decide
+
+set_option maxRecDepth 100000 in
+/-- **Satz (die Lesarten des Fensters gehen auseinander):** Tat am 1. 3. 2024, rechtskräftig bestraft am 1. 6. 2024: Zum Stichtag
+    1. 5. 2027 zählt die Bestrafung ab der Rechtskraft noch, ab der Tat nicht mehr. -/
+theorem fenster_lesarten :
+    imDreijahresfenster ⟨2027, 5, 1⟩ ⟨⟨2024, 6, 1⟩, .ja⟩ = true ∧ imFensterAbTat ⟨2027, 5, 1⟩ ⟨2024, 3, 1⟩ = false := by decide
+
+set_option maxRecDepth 100000 in
+/-- Beispiel (Stichtag): Vor dem 1. Juli 2025 keine Antwort zur Schweiz, vor dem 1. Dezember 2020 keine zum Ausschluss. -/
+theorem beispiel_stichtag_zuverlaessigkeit :
+    persoenlichGeeignet ⟨2025, 6, 30⟩ ⟨true, true, false⟩ = none ∧ persoenlichGeeignet ⟨2025, 7, 1⟩ ⟨true, true, false⟩ = some true ∧
+    ausschlussgrundW ⟨2020, 11, 30⟩ [] [] ⟨true, true, false⟩ = .offen ∧
+    ausschlussgrundGeschaeftsfuehrerW ⟨2020, 11, 30⟩ [] [] = .offen ∧
+    ausschlussgrundGeschaeftsfuehrerW ⟨2020, 12, 1⟩ [] [] = .nein ∧
+    geschaeftsfuehrerNoetig ⟨2025, 6, 30⟩ true true true 1 = none ∧ geschaeftsfuehrerNoetig ⟨2025, 7, 1⟩ true true true 1 = some false ∧
+    nachsicht ⟨2020, 11, 30⟩ false false true .ja = none ∧ nachsicht ⟨2027, 1, 1⟩ false false true .ja = some .zuErteilen := by decide
 
 /-! ## Die allgemeinen Sätze an Daten -/
 
-example : geschaeftsfuehrerNoetig true true true 2 = true := (geschaeftsfuehrer_noetig_gdw _ _ _ _).mpr (by decide)
-example : nachsicht true false true .ja = .ausgeschlossen := verbrechen_keine_nachsicht _ _ _
-example : Verfeinerbar.Verfeinert (nachsicht false false true .offen) (nachsicht false false true .ja) :=
+example : geschaeftsfuehrerRegel true true true 2 = true := (geschaeftsfuehrer_noetig_gdw _ _ _ _).mpr (by decide)
+example : nachsichtRegel true false true .ja = .ausgeschlossen := verbrechen_keine_nachsicht _ _ _
+example : Verfeinerbar.Verfeinert (nachsichtRegel false false true .offen) (nachsichtRegel false false true .ja) :=
   nachsicht_monoton false false true .offen .ja (Or.inl rfl)
-example : ausschlussgrundW ⟨2027, 1, 1⟩ [⟨true, some ⟨6, 0⟩, none, true, true⟩] [] ⟨true, true, false⟩ = .ja :=
+example : ausschlussRegel ⟨2027, 1, 1⟩ [⟨true, some ⟨6, 0⟩, none, true, true⟩] [] ⟨true, true, false⟩ = .ja :=
   verurteilung_feststehend _ _ _ _ (by decide)
 set_option maxRecDepth 100000 in
 example : strafenGrund ⟨2027, 1, 1⟩ [⟨⟨2026, 6, 1⟩, .ja⟩, ⟨⟨2026, 6, 1⟩, .ja⟩, ⟨⟨2026, 6, 1⟩, .ja⟩] = .ja :=
@@ -336,5 +388,21 @@ example : strafenGrund ⟨2027, 1, 1⟩ [⟨⟨2026, 6, 1⟩, .ja⟩, ⟨⟨2026
 set_option maxRecDepth 100000 in
 example : strafenGrund ⟨2027, 1, 1⟩ [⟨⟨2026, 6, 1⟩, .ja⟩] = .nein :=
   (strafenGrund_nein_und_offen _ _).1.mpr (by decide)
+
+/-! ## Grenzfälle -/
+
+/-- Die Gegenlesart an den Grenztagen: Tattag und der Tag drei Jahre danach zählen. -/
+example : imFensterAbTat ⟨2024, 3, 1⟩ ⟨2024, 3, 1⟩ = true ∧ imFensterAbTat ⟨2027, 3, 1⟩ ⟨2024, 3, 1⟩ = true ∧
+    imFensterAbTat ⟨2027, 3, 2⟩ ⟨2024, 3, 1⟩ = false := by decide
+/-- Ohne Verurteilung und Bestrafung liegt bei der Geschäftsführung kein Grund vor. -/
+example : ausschlussGfRegel ⟨2027, 1, 1⟩ [] [] = .nein := by decide
+/-- Ohne Angabe ist die Prognose offen. -/
+example : nachsicht ⟨2027, 1, 1⟩ false false true = some .offen := by decide
+/-- Bei der Geschäftsführung genügt eine Verurteilung nach Z 1, ohne Bestrafungen. -/
+example (s : Datum) (vs : List Verurteilung) (bs : List Bestrafung) (h : vs.any verurteilungSchliesstAus = true) :
+    ausschlussGfRegel s vs bs = .ja := by
+  unfold ausschlussGfRegel
+  rw [h]
+  cases strafenGrund s bs <;> rfl
 
 end AustrianLawLean.WrVG.Zuverlaessigkeit

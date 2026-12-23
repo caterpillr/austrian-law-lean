@@ -120,8 +120,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/Faelle/Grundstueckserwerb.lean",
         "AustrianLawLean/TGVG/Fristen.lean",
-        "AustrianLawLean/Faelle/Grundstueckserwerb.lean"
+        "AustrianLawLean/TGVG/Geltung.lean"
       ]
     },
     {
@@ -151,7 +152,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/TGVG/Fristen.lean"
+        "AustrianLawLean/TGVG/Fristen.lean",
+        "AustrianLawLean/TGVG/Geltung.lean"
       ]
     },
     {
@@ -174,6 +176,22 @@
       "land": "Tirol",
       "gesetzesnummer": "20000005",
       "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LTI40047002",
+      "hash": "sha256:fa3db612e0727f67fef24e1cd92d83bf68d41dcd6bffe95b94882a69f199e6f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean",
+        "AustrianLawLean/TGVG/Fristen.lean"
+      ],
+      "notiz": "Verweis in § 23 Abs 1"
+    },
+    {
+      "kurz": "TGVG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000005",
+      "art": "§",
       "nummer": "16",
       "dokumentnummer": "LTI40038842",
       "hash": "sha256:8866cc07760aef17a9ac082028654faad3497ffa07a2ed8c5774c53877da17e3",
@@ -182,6 +200,21 @@
       "dateien": [
         "AustrianLawLean/TGVG/Fristen.lean"
       ]
+    },
+    {
+      "kurz": "TGVG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000005",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "LTI40050734",
+      "hash": "sha256:74860063c2649780910d9a2d4c58f5268563a634eb9ea6a7616b9bdb54acff2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean"
+      ],
+      "notiz": "Folgen der Versäumung (nur genannt)"
     },
     {
       "kurz": "TGVG",
@@ -203,14 +236,106 @@
       "land": "Tirol",
       "gesetzesnummer": "20000005",
       "art": "§",
+      "nummer": "23a",
+      "dokumentnummer": "LTI40033717",
+      "hash": "sha256:f852a62692d078fdf4a0f2a26fbfbab75f54f55bf394992f6801408401587a26",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean"
+      ],
+      "notiz": "originärer Eigentumserwerb"
+    },
+    {
+      "kurz": "TGVG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000005",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LTI40035359",
+      "hash": "sha256:0f2ebb155b1dbd32641c1d7f1cd942f001df68ab0ca6693518cdb9f67680df6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean"
+      ],
+      "notiz": "Folgen der Versäumung (nur genannt)"
+    },
+    {
+      "kurz": "TGVG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000005",
+      "art": "§",
+      "nummer": "32",
+      "dokumentnummer": "LTI40050739",
+      "hash": "sha256:1ef78f738f10fd58cb23f7e3563e3c2698bc82d888237ff43471beeef3ac8af6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean"
+      ],
+      "notiz": "Folgen der Versäumung (nur genannt)"
+    },
+    {
+      "kurz": "TGVG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000005",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LTI40039563",
+      "hash": "sha256:2c477b50809e0c86b98a1dbc49b068b8c954452b977ca4d044a17a9416fafa24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean"
+      ],
+      "notiz": "Folgen der Versäumung (nur genannt)"
+    },
+    {
+      "kurz": "TGVG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000005",
+      "art": "§",
+      "nummer": "34",
+      "dokumentnummer": "LTI40027134",
+      "hash": "sha256:84340c05e73ec9d1550076a1be34352fa89a12e13d8603a87f6234e7422d71d0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean"
+      ],
+      "notiz": "Folgen der Versäumung (nur genannt)"
+    },
+    {
+      "kurz": "TGVG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000005",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LTI40051961",
+      "hash": "sha256:e9b3117ac85f7b2b0e7d53e6ca4acb8a896358d9c30668626c751135556ef04a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TGVG/Pflichten.lean",
+        "AustrianLawLean/TGVG/Geltung.lean"
+      ],
+      "notiz": "Höchststrafe"
+    },
+    {
+      "kurz": "TGVG",
+      "land": "Tirol",
+      "gesetzesnummer": "20000005",
+      "art": "§",
       "nummer": "40",
       "dokumentnummer": "LTI40050742",
       "hash": "sha256:42bbb8e9e22e06a8249d0d715f23c19ad888d2c967845ffb4373ae3e8e1a9cce",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/Faelle/Grundstueckserwerb.lean",
         "AustrianLawLean/TGVG/Fristen.lean",
-        "AustrianLawLean/Faelle/Grundstueckserwerb.lean"
+        "AustrianLawLean/TGVG/Geltung.lean"
       ]
     }
   ]

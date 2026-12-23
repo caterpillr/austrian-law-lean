@@ -432,4 +432,10 @@ example : 100 * 1000000 ≤ ersatzHundertstelCent 1500000 1000000 :=
 theorem ersatz_beispiele_nschg :
     ersatzHundertstelCent 1150000 1000000 = 110000000 ∧ ersatzHundertstelCent 1050000 1000000 = 105000000 := by decide
 
+/-! ## Grenzfälle -/
+
+/-- Die vier Angaben werden unverändert weitergegeben: Durchrechnung, Randausfall und Arbeitsunterbrechung wirken je für sich. -/
+example : nachtschwerarbeitsmonatIm 2020 true true false false ⟨5, 7, 0, 0, 0, 0⟩ = some .offen := by decide
+example : nachtschwerarbeitsmonatIm 2020 true false false true ⟨5, 0, 7, 0, 0, 0⟩ = some .offen := by decide
+
 end AustrianLawLean.NSchG.Monat

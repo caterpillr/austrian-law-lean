@@ -68,16 +68,16 @@ def anzeigeEingang : Datum := ⟨2026, 4, 20⟩
 
 /-- B erwirbt allein das Eigentum: Bebauungserklärung (§ 9) und Freizeitwohnsitz-Erklärung (§ 14a) `ja`, Genehmigung (§ 12) `offen`. -/
 theorem b_pflichten :
-    erklaerungspflicht9 .unbebautesBaugrundstueck .eigentum .keine = .ja ∧
-    pflicht12 (unterliegtAuslaenderrecht personB) .unbebautesBaugrundstueck .eigentum .keine = .offen ∧
-    erklaerung14a true false .unbebautesBaugrundstueck .eigentum .keine .keine (unterliegtAuslaenderrecht personB) .keine = .ja := by
+    erklaerungspflicht9 kaufvertrag .unbebautesBaugrundstueck .eigentum .keine = .ja ∧
+    pflicht12 kaufvertrag (unterliegtAuslaenderrecht personB) .unbebautesBaugrundstueck .eigentum .keine = .offen ∧
+    erklaerung14a kaufvertrag true false .unbebautesBaugrundstueck .eigentum .keine .keine (unterliegtAuslaenderrecht personB) .keine = .ja := by
   decide
 
 /-- A erwirbt allein das Eigentum: Bebauungserklärung und Freizeitwohnsitz-Erklärung `ja`, Genehmigung für Ausländer `nein`. -/
 theorem a_pflichten :
-    erklaerungspflicht9 .unbebautesBaugrundstueck .eigentum .keine = .ja ∧
-    pflicht12 (unterliegtAuslaenderrecht personA) .unbebautesBaugrundstueck .eigentum .keine = .nein ∧
-    erklaerung14a true false .unbebautesBaugrundstueck .eigentum .keine .keine (unterliegtAuslaenderrecht personA) .keine = .ja := by
+    erklaerungspflicht9 kaufvertrag .unbebautesBaugrundstueck .eigentum .keine = .ja ∧
+    pflicht12 kaufvertrag (unterliegtAuslaenderrecht personA) .unbebautesBaugrundstueck .eigentum .keine = .nein ∧
+    erklaerung14a kaufvertrag true false .unbebautesBaugrundstueck .eigentum .keine .keine (unterliegtAuslaenderrecht personA) .keine = .ja := by
   decide
 
 /-- Die Anzeige ist bis Montag, 27. April 2026, rechtzeitig (56 Tage nach dem 2. März 2026), so auch am 20. April; am 28. April nicht
@@ -92,8 +92,8 @@ theorem anzeige_frist :
 theorem bebauungsfrist_ende :
     fristBeginn anzeigeEingang false none = some anzeigeEingang ∧
     bebauungsfristEnde 10 anzeigeEingang 0 = ⟨2036, 4, 20⟩ ∧
-    rechtzeitigBebaut .sonstige anzeigeEingang 0 ⟨2036, 4, 20⟩ = .ja ∧
-    rechtzeitigBebaut .sonstige anzeigeEingang 0 ⟨2036, 4, 21⟩ = .offen := by
+    rechtzeitigBebaut anzeigeEingang .sonstige anzeigeEingang 0 ⟨2036, 4, 20⟩ = .ja ∧
+    rechtzeitigBebaut anzeigeEingang .sonstige anzeigeEingang 0 ⟨2036, 4, 21⟩ = .offen := by
   decide +kernel
 
 end AustrianLawLean.Faelle.Grundstueckserwerb

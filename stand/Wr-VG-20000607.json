@@ -150,6 +150,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
+        "AustrianLawLean/WrVG/Anmeldung.lean",
         "AustrianLawLean/WrVG/Spielapparate.lean",
         "AustrianLawLean/WrVG/Verfahren.lean"
       ],
@@ -236,6 +237,53 @@
       "land": "Wien",
       "gesetzesnummer": "20000607",
       "art": "§",
+      "nummer": "35",
+      "dokumentnummer": "LWI40014328",
+      "hash": "sha256:331074b3151ed5755c8cde54df7488dc0eb24846b3a44d4b2d76230c4704b3e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/WrVG/Anmeldung.lean",
+        "AustrianLawLean/WrVG/Betrieb.lean"
+      ],
+      "notiz": "Abs 4: Straßenkunst"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "36",
+      "dokumentnummer": "LWI40017607",
+      "hash": "sha256:a6d389a08eeb4e9cd199c5c7e592cc0bb6ab931b57e75044ff97b332d073ab0e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/WrVG/Verfahren.lean",
+        "AustrianLawLean/WrVG/Spielapparate.lean"
+      ],
+      "notiz": "Abs 3 und 4"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "42",
+      "dokumentnummer": "LWI40017611",
+      "hash": "sha256:485f0e2b1c1c4b40fa0201fd5d8fd009e56374eb63f3090bec99ea9981ba2a24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/WrVG/Betrieb.lean"
+      ],
+      "notiz": "verbotene Veranstaltungen, Verweis aus § 43"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
       "nummer": "43",
       "dokumentnummer": "LWI40017621",
       "hash": "sha256:3576a89c72538126fec2cbd6ebc521975602713fbde756a97b35990b3092736d",
@@ -245,6 +293,37 @@
         "AustrianLawLean/WrVG/Betrieb.lean"
       ],
       "notiz": "Abs 1 bis 4 und 8, nur ausgewählte Ziffern"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LWI40014339",
+      "hash": "sha256:5af8d131d9d8b575db7d6d2bdcc01b6210ac9aa953f5e1ae3e0f7040894f7c37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/WrVG/Geltung.lean"
+      ],
+      "notiz": "Abs 1: Inkrafttreten"
+    },
+    {
+      "kurz": "Wr. VG",
+      "land": "Wien",
+      "gesetzesnummer": "20000607",
+      "art": "§",
+      "nummer": "47",
+      "dokumentnummer": "LWI40017622",
+      "hash": "sha256:e6518297506f7429571ee26464c4e60bf8544ff7140eb97c5df32f042fe98fc1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/WrVG/Anmeldung.lean",
+        "AustrianLawLean/WrVG/Geltung.lean"
+      ],
+      "notiz": "Übergang"
     }
   ]
 }

@@ -82,6 +82,11 @@ Abgefragt am 13. 12. 2026: `ris.py judikatur "Wr VeranstaltungsG 2020" --gericht
   nach Abs 8; nicht modelliert), sonstige Übertretungen § 43 Abs 3 Z 4, siehe `WrVG.Betrieb`.
 
 Keine Rechtsauskunft. Siehe README.
+## Stichtag
+
+`grenzenEingehalten` antwortet erst ab dem 1. Juli 2025 (Fassung der Novelle), `anzahlZulaessig` und `untersagungsEnde` ab dem
+1. Dezember 2020 (`WrVG.Geltung`). Geräte nach § 15 Abs 6 (Kinder-, rein mechanische und Sportapparate) zählen weder für die Anzahl
+noch für die Anzeige.
 -/
 
 -- Modultabelle: § 15 Wr. VG, VwGH Ra 2021/02/0172 | `grenzenEingehalten`, `anzahlZulaessig`, `mehr_als_drei_braucht_alle`, `tickets_statt_ware`
@@ -111,7 +116,7 @@ inductive Gewinn where
     Freispiele bis 1 Euro Einsatz `ja`, mehr als fünf `nein`; zwischen 1 und 2 Euro `offen`, weil der Text nicht sagt, ob eine
     Spielverlängerung eine vermögenswerte Gegenleistung ist (Satz 4: ohne eine solche 2 Euro). Gesammelte Tickets sind nach Ra
     2021/02/0172 Wertgutscheine. -/
-def grenzenEingehalten (einsatzCent : Nat) : Gewinn → Wertung
+def grenzenRegel (einsatzCent : Nat) : Gewinn → Wertung
   | .keiner => ofBool (decide (einsatzCent ≤ 200))
   | .ware w => ofBool (decide (einsatzCent ≤ 100) && decide (w ≤ 500))
   | .freispiele n =>
@@ -139,26 +144,40 @@ structure Betriebsstaette where
     Nutzfläche 400 bis 1 000 Quadratmeter beträgt, je Gerät mindestens 5 Quadratmeter zur Verfügung stehen, WC-Anlagen vorhanden sind,
     die Stätte als geeignet festgestellt und barrierefrei erreichbar ist, und nur in Betriebsstätten für den Betrieb solcher Apparate.
     In Volksbelustigungsorten gelten Abs 4 und 5 nicht (§ 36 Abs 3): dort begrenzen sie die Zahl nicht. -/
-def anzahlZulaessig (s : Betriebsstaette) (n : Nat) : Bool :=
+def anzahlRegel (s : Betriebsstaette) (n : Nat) : Bool :=
   s.imVolksbelustigungsort || decide (n ≤ 3) ||
     (s.fuerSpielapparate && decide (400 ≤ s.nutzflaecheQm) && decide (s.nutzflaecheQm ≤ 1000) && decide (5 * n ≤ s.nutzflaecheQm) &&
       s.wcAnlagen && s.alsGeeignetFestgestellt && s.barrierefrei)
 
 /-- **§ 15 Abs 3 Satz 4:** Ende der Monatsfrist ab der Anzeige, in der die Behörde die Aufstellung untersagen muss, wenn die
     Voraussetzungen nicht vorliegen (Klemmregel; ob ein freier Tag verschiebt, ist offen, `WrVG.Verfahren.fristEnde`). -/
-def untersagungsEnde (anzeige : Datum) : Fristende.Ende := fristEnde (plusMonate anzeige 1)
+def untersagungsRegel (anzeige : Datum) : Fristende.Ende := fristEnde (plusMonate anzeige 1)
+
+/-! ## Öffentliche Funktionen mit Stichtag -/
+
+/-- **§ 15 Abs 2:** Grenzen pro Spiel am Tag `am`; vor dem 1. Juli 2025 keine Antwort (`offen`). -/
+def grenzenEingehalten (am : Datum) (einsatzCent : Nat) (g : Gewinn) : Wertung :=
+  if Geltung.seit2025 am then grenzenRegel einsatzCent g else .offen
+
+/-- **§ 15 Abs 4 und 5:** Zulässige Anzahl am Tag `am`; vor dem 1. Dezember 2020 keine Antwort. -/
+def anzahlZulaessig (am : Datum) (s : Betriebsstaette) (n : Nat) : Option Bool :=
+  if Geltung.seit2020 am then some (anzahlRegel s n) else none
+
+/-- **§ 15 Abs 3 Satz 4:** Ende der Untersagungsfrist bei einer Anzeige am Tag `anzeige`; vor dem 1. Dezember 2020 keine. -/
+def untersagungsEnde (anzeige : Datum) : Option Fristende.Ende :=
+  if Geltung.seit2020 anzeige then some (untersagungsRegel anzeige) else none
 
 /-! ## Sätze -/
 
 /-- **Satz (Abs 4):** Drei Geräte sind in jeder Betriebsstätte zulässig, auch ohne die Voraussetzungen des Abs 5. -/
-theorem drei_immer_zulaessig (s : Betriebsstaette) (n : Nat) (h : n ≤ 3) : anzahlZulaessig s n = true := by
-  unfold anzahlZulaessig
+theorem drei_immer_zulaessig (s : Betriebsstaette) (n : Nat) (h : n ≤ 3) : anzahlRegel s n = true := by
+  unfold anzahlRegel
   simp [h]
 
 /-- **Satz (Abs 5 Z 1):** Außerhalb von Volksbelustigungsorten sind es unter 400 Quadratmetern Nutzfläche höchstens drei Geräte. -/
 theorem unter_400_hoechstens_drei (s : Betriebsstaette) (n : Nat) (hv : s.imVolksbelustigungsort = false) (hf : s.nutzflaecheQm < 400)
-    (h : anzahlZulaessig s n = true) : n ≤ 3 := by
-  unfold anzahlZulaessig at h
+    (h : anzahlRegel s n = true) : n ≤ 3 := by
+  unfold anzahlRegel at h
   rw [hv] at h
   simp only [Bool.false_or, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
   omega
@@ -166,10 +185,10 @@ theorem unter_400_hoechstens_drei (s : Betriebsstaette) (n : Nat) (hv : s.imVolk
 /-- **Satz (Abs 5):** Außerhalb von Volksbelustigungsorten mehr als drei Geräte nur, wenn die Betriebsstätte dem Betrieb solcher Apparate
     dient und alle Voraussetzungen vorliegen. -/
 theorem mehr_als_drei_braucht_alle (s : Betriebsstaette) (n : Nat) (hv : s.imVolksbelustigungsort = false)
-    (h : anzahlZulaessig s n = true) (hn : 3 < n) :
+    (h : anzahlRegel s n = true) (hn : 3 < n) :
     s.fuerSpielapparate = true ∧ 400 ≤ s.nutzflaecheQm ∧ s.nutzflaecheQm ≤ 1000 ∧ 5 * n ≤ s.nutzflaecheQm ∧ s.wcAnlagen = true ∧
     s.alsGeeignetFestgestellt = true ∧ s.barrierefrei = true := by
-  unfold anzahlZulaessig at h
+  unfold anzahlRegel at h
   rw [hv] at h
   simp only [Bool.false_or, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
   rcases h with h | ⟨⟨⟨⟨⟨⟨h0, h1⟩, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩
@@ -179,32 +198,32 @@ theorem mehr_als_drei_braucht_alle (s : Betriebsstaette) (n : Nat) (hv : s.imVol
 /-- **Satz (Abs 5 Z 1 und 2):** Außerhalb von Volksbelustigungsorten sind es im Modell höchstens 200 Geräte. Das ist eine Schranke aus
     1 000 Quadratmetern und fünf Quadratmetern je Gerät, keine Zahl des Gesetzes. -/
 theorem hoechstens_zweihundert (s : Betriebsstaette) (n : Nat) (hv : s.imVolksbelustigungsort = false)
-    (h : anzahlZulaessig s n = true) : n ≤ 200 := by
-  unfold anzahlZulaessig at h
+    (h : anzahlRegel s n = true) : n ≤ 200 := by
+  unfold anzahlRegel at h
   rw [hv] at h
   simp only [Bool.false_or, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
   omega
 
 /-- **Satz (§ 36 Abs 3):** In einem Volksbelustigungsort begrenzen § 15 Abs 4 und 5 die Zahl der Geräte nicht. -/
 theorem volksbelustigungsort_ohne_grenze (s : Betriebsstaette) (n : Nat) (h : s.imVolksbelustigungsort = true) :
-    anzahlZulaessig s n = true := by
-  simp [anzahlZulaessig, h]
+    anzahlRegel s n = true := by
+  simp [anzahlRegel, h]
 
 /-- **Satz (Wertgrenze):** Ein Warengewinn über 5 Euro (500 Cent) hält die Grenzen bei keinem Einsatz ein. -/
-theorem ware_ueber_fuenf_euro_nie (einsatz w : Nat) (h : 500 < w) : grenzenEingehalten einsatz (.ware w) = .nein := by
-  simp [grenzenEingehalten, ofBool, Nat.not_le.mpr h]
+theorem ware_ueber_fuenf_euro_nie (einsatz w : Nat) (h : 500 < w) : grenzenRegel einsatz (.ware w) = .nein := by
+  simp [grenzenRegel, ofBool, Nat.not_le.mpr h]
 
 /-- **Rechtsprechungssatz (VwGH Ra 2021/02/0172, `ECLI:AT:VWGH:2022:RA2021020172.L03`):** Jede Ware, die unmittelbar ausgegeben die
     Grenzen einhält (Einsatz bis 1 Euro, Wert bis 5 Euro), hält sie über gesammelte Tickets nicht ein. Die Einordnung der Tickets als
     Wertgutschein steht im Rechtssatz, nicht im Gesetzeswortlaut. -/
 theorem tickets_statt_ware (einsatz w : Nat) (he : einsatz ≤ 100) (hw : w ≤ 500) :
-    grenzenEingehalten einsatz (.ware w) = .ja ∧ grenzenEingehalten einsatz (.ticketsGegenWare w) = .nein := by
-  simp [grenzenEingehalten, ofBool, he, hw]
+    grenzenRegel einsatz (.ware w) = .ja ∧ grenzenRegel einsatz (.ticketsGegenWare w) = .nein := by
+  simp [grenzenRegel, ofBool, he, hw]
 
 /-- Ausgewiesen (entfaltet die Definition): Über Tickets werden die Grenzen bei keinem Einsatz und keinem Warenwert eingehalten. -/
-theorem tickets_nie (einsatz w : Nat) : grenzenEingehalten einsatz (.ticketsGegenWare w) = .nein := rfl
+theorem tickets_nie (einsatz w : Nat) : grenzenRegel einsatz (.ticketsGegenWare w) = .nein := rfl
 
-example : grenzenEingehalten 100 (.ware 500) = .ja ∧ grenzenEingehalten 100 (.ticketsGegenWare 500) = .nein :=
+example : grenzenRegel 100 (.ware 500) = .ja ∧ grenzenRegel 100 (.ticketsGegenWare 500) = .nein :=
   tickets_statt_ware 100 500 (by decide) (by decide)
 
 /-! ## Grenzen beidseitig -/
@@ -212,55 +231,63 @@ example : grenzenEingehalten 100 (.ware 500) = .ja ∧ grenzenEingehalten 100 (.
 /-- § 15 Abs 2: Einsatz ohne Gewinn höchstens 2 Euro (200 Cent), mit Waren höchstens 1 Euro (100 Cent); Freispiele zwischen 1 und 2
     Euro offen. -/
 theorem grenze_einsatz :
-    grenzenEingehalten 200 .keiner = .ja ∧ grenzenEingehalten 201 .keiner = .nein ∧
-    grenzenEingehalten 100 (.ware 500) = .ja ∧ grenzenEingehalten 101 (.ware 500) = .nein ∧
-    grenzenEingehalten 100 (.freispiele 5) = .ja ∧ grenzenEingehalten 101 (.freispiele 5) = .offen ∧
-    grenzenEingehalten 200 (.freispiele 5) = .offen ∧ grenzenEingehalten 201 (.freispiele 5) = .nein := by decide
+    grenzenRegel 200 .keiner = .ja ∧ grenzenRegel 201 .keiner = .nein ∧
+    grenzenRegel 100 (.ware 500) = .ja ∧ grenzenRegel 101 (.ware 500) = .nein ∧
+    grenzenRegel 100 (.freispiele 5) = .ja ∧ grenzenRegel 101 (.freispiele 5) = .offen ∧
+    grenzenRegel 200 (.freispiele 5) = .offen ∧ grenzenRegel 201 (.freispiele 5) = .nein := by decide
 
 /-- § 15 Abs 2: Warenwert höchstens 5 Euro (500 Cent) und höchstens fünf Freispiele. -/
 theorem grenze_gewinn :
-    grenzenEingehalten 100 (.ware 500) = .ja ∧ grenzenEingehalten 100 (.ware 501) = .nein ∧
-    grenzenEingehalten 100 (.freispiele 5) = .ja ∧ grenzenEingehalten 100 (.freispiele 6) = .nein ∧
-    grenzenEingehalten 100 .geldOderWertgutschein = .nein := by decide
+    grenzenRegel 100 (.ware 500) = .ja ∧ grenzenRegel 100 (.ware 501) = .nein ∧
+    grenzenRegel 100 (.freispiele 5) = .ja ∧ grenzenRegel 100 (.freispiele 6) = .nein ∧
+    grenzenRegel 100 .geldOderWertgutschein = .nein := by decide
 
 /-- § 15 Abs 5 Z 1 und 2: Bei 399 Quadratmetern sind vier Geräte nicht zulässig, bei 400 schon, bei 1 000 sind 200 Geräte noch
     zulässig, bei 1 001 Quadratmetern vier nicht mehr; je Gerät 5 Quadratmeter: bei 400 Quadratmetern 80 Geräte, 81 nicht. -/
 theorem grenze_flaeche :
-    anzahlZulaessig ⟨399, true, true, true, true, false⟩ 4 = false ∧ anzahlZulaessig ⟨400, true, true, true, true, false⟩ 4 = true ∧
-    anzahlZulaessig ⟨1000, true, true, true, true, false⟩ 200 = true ∧ anzahlZulaessig ⟨1000, true, true, true, true, false⟩ 201 = false ∧
-    anzahlZulaessig ⟨1001, true, true, true, true, false⟩ 4 = false ∧
-    anzahlZulaessig ⟨400, true, true, true, true, false⟩ 80 = true ∧ anzahlZulaessig ⟨400, true, true, true, true, false⟩ 81 = false := by decide
+    anzahlRegel ⟨399, true, true, true, true, false⟩ 4 = false ∧ anzahlRegel ⟨400, true, true, true, true, false⟩ 4 = true ∧
+    anzahlRegel ⟨1000, true, true, true, true, false⟩ 200 = true ∧ anzahlRegel ⟨1000, true, true, true, true, false⟩ 201 = false ∧
+    anzahlRegel ⟨1001, true, true, true, true, false⟩ 4 = false ∧
+    anzahlRegel ⟨400, true, true, true, true, false⟩ 80 = true ∧ anzahlRegel ⟨400, true, true, true, true, false⟩ 81 = false := by decide
 
 /-- § 15 Abs 4 und 5: Drei Geräte immer, vier brauchen jede der drei weiteren Voraussetzungen (WC, Eignung, Barrierefreiheit). -/
 theorem grenze_anzahl_voraussetzungen :
-    anzahlZulaessig ⟨500, false, false, false, true, false⟩ 3 = true ∧ anzahlZulaessig ⟨500, false, false, false, true, false⟩ 4 = false ∧
-    anzahlZulaessig ⟨500, false, true, true, true, false⟩ 4 = false ∧ anzahlZulaessig ⟨500, true, false, true, true, false⟩ 4 = false ∧
-    anzahlZulaessig ⟨500, true, true, false, true, false⟩ 4 = false ∧ anzahlZulaessig ⟨500, true, true, true, true, false⟩ 4 = true := by decide
+    anzahlRegel ⟨500, false, false, false, true, false⟩ 3 = true ∧ anzahlRegel ⟨500, false, false, false, true, false⟩ 4 = false ∧
+    anzahlRegel ⟨500, false, true, true, true, false⟩ 4 = false ∧ anzahlRegel ⟨500, true, false, true, true, false⟩ 4 = false ∧
+    anzahlRegel ⟨500, true, true, false, true, false⟩ 4 = false ∧ anzahlRegel ⟨500, true, true, true, true, false⟩ 4 = true := by decide
 
 /-! ## Nicht-Leerheit -/
 
 /-- Beispiel (Ra 2021/02/0172): Eine Ware zu 5 Euro unmittelbar hält die Grenzen ein, über gesammelte Tickets nicht. -/
 theorem ticket_gewinn :
-    grenzenEingehalten 100 (.ware 500) = .ja ∧ grenzenEingehalten 100 (.ticketsGegenWare 500) = .nein ∧
-    grenzenEingehalten 100 (.ticketsGegenWare 2400) = .nein := by decide
+    grenzenRegel 100 (.ware 500) = .ja ∧ grenzenRegel 100 (.ticketsGegenWare 500) = .nein ∧
+    grenzenRegel 100 (.ticketsGegenWare 2400) = .nein := by decide
 
 set_option maxRecDepth 100000 in
 /-- Beispiel (§ 15 Abs 3): Anzeige am 31. 1. 2027; die Monatsfrist endet am Sonntag, 28. 2., oder am Montag, 1. 3. Eine Woche Vorlauf:
     Aufstellung am Montag, 8. 2. 2027, Anzeige am 1. 2. rechtzeitig; Aufstellung am 7. 2., Anzeige am 1. 2. verspätet. -/
 theorem beispiel_untersagung :
-    untersagungsEnde ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 3, 1⟩) ∧
+    untersagungsRegel ⟨2027, 1, 31⟩ = .offen (toTag ⟨2027, 2, 28⟩) (toTag ⟨2027, 3, 1⟩) ∧
     rechtzeitigVorher vorlaufWoche ⟨2027, 2, 1⟩ ⟨2027, 2, 8⟩ = .ja ∧
     rechtzeitigVorher vorlaufWoche ⟨2027, 2, 1⟩ ⟨2027, 2, 7⟩ = .nein := by decide
 
+set_option maxRecDepth 100000 in
+/-- Beispiel (Stichtag): Vor dem 1. Juli 2025 keine Antwort zu den Grenzen pro Spiel, vor dem 1. Dezember 2020 keine zur Anzahl. -/
+theorem beispiel_stichtag_spielapparate :
+    grenzenEingehalten ⟨2025, 6, 30⟩ 100 .keiner = .offen ∧ grenzenEingehalten ⟨2025, 7, 1⟩ 100 .keiner = .ja ∧
+    anzahlZulaessig ⟨2020, 11, 30⟩ ⟨500, true, true, true, true, false⟩ 4 = none ∧
+    anzahlZulaessig ⟨2020, 12, 1⟩ ⟨500, true, true, true, true, false⟩ 4 = some true ∧
+    untersagungsEnde ⟨2020, 11, 30⟩ = none ∧ (untersagungsEnde ⟨2027, 1, 31⟩).isSome = true := by decide
+
 /-! ## Die allgemeinen Sätze an Daten -/
 
-example : anzahlZulaessig ⟨100, false, false, false, true, false⟩ 2 = true := drei_immer_zulaessig _ _ (by decide)
+example : anzahlRegel ⟨100, false, false, false, true, false⟩ 2 = true := drei_immer_zulaessig _ _ (by decide)
 example : (3 : Nat) ≤ 3 := unter_400_hoechstens_drei ⟨399, true, true, true, true, false⟩ 3 rfl (by decide) (by decide)
 example : 5 * 80 ≤ 400 := (mehr_als_drei_braucht_alle ⟨400, true, true, true, true, false⟩ 80 rfl (by decide) (by decide)).2.2.2.1
 example : (200 : Nat) ≤ 200 := hoechstens_zweihundert ⟨1000, true, true, true, true, false⟩ 200 rfl (by decide)
-example : anzahlZulaessig ⟨50, false, false, false, false, true⟩ 7 = true := volksbelustigungsort_ohne_grenze _ _ rfl
-example : anzahlZulaessig ⟨500, true, true, true, false, false⟩ 4 = false := by decide
-example : grenzenEingehalten 50 (.ware 2400) = .nein := ware_ueber_fuenf_euro_nie _ _ (by decide)
-example : grenzenEingehalten 10 (.ticketsGegenWare 100) = .nein := tickets_nie _ _
+example : anzahlRegel ⟨50, false, false, false, false, true⟩ 7 = true := volksbelustigungsort_ohne_grenze _ _ rfl
+example : anzahlRegel ⟨500, true, true, true, false, false⟩ 4 = false := by decide
+example : grenzenRegel 50 (.ware 2400) = .nein := ware_ueber_fuenf_euro_nie _ _ (by decide)
+example : grenzenRegel 10 (.ticketsGegenWare 100) = .nein := tickets_nie _ _
 
 end AustrianLawLean.WrVG.Spielapparate

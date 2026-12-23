@@ -31,7 +31,7 @@ open WrVG.Anmeldung Veranstaltung in
 /-- **Frage:** Der Verein veranstaltet ein öffentliches Hoffest im Freien mit Live-Musik für höchstens 250 Personen; die Lärmgrenzwerte
     des § 23 Abs 3 sollen nicht überschritten werden, die Eignung des Hofs ist nie festgestellt worden. Muss das Fest angemeldet werden?
     **Antwort (angenommen: keine Ausnahme und keine Befreiung nach § 2, keine Pyrotechnik, kein besonderes Gefahrenpotenzial, keine
-    besonderen Sachkenntnisse nötig):** Nein, angemeldet werden muss es nicht (250 liegen unter den Schwellen des § 4 Abs 1, und für Musik im Freien nennt § 4 Abs 2 Z 4 die
+    besonderen Sachkenntnisse nötig, keine Straßenkunst nach § 35):** Nein, angemeldet werden muss es nicht (250 liegen unter den Schwellen des § 4 Abs 1, und für Musik im Freien nennt § 4 Abs 2 Z 4 die
     geplante Überschreitung der Grenzwerte, die hier nicht vorliegt). Aber anzeigen muss der Verein es: Musikdarbietungen im Freien, die nicht anmeldepflichtig
     sind und für deren Stätte die Eignung nicht festgestellt wurde, sind nach § 5 Z 1 Wr. VG anzuzeigen. Ab 300 Personen wäre es umgekehrt: Dann
     muss es angemeldet werden, eine Anzeige entfällt. -/
@@ -73,8 +73,8 @@ open WrVG.Betrieb Grundlagen in
     in Ordnung. In Räumen gilt 2 Uhr. Angenommen ist, dass keine abweichende Sperrzeit festgelegt ist (§ 24 Abs 4 und 5; nicht modelliert), das
     Fest keine Heurigenmusik ist (23 Uhr, an Freitagen und Samstagen 23:30 Uhr) und vor 6 Uhr des folgenden Tages endet. -/
 theorem frage_gartenfest_22_uhr :
-    (sperrzeit .freies ohneSonderfall .werktag .werktag).eingehalten (Uhrzeit.um 22 30) = some false ∧
-    (sperrzeit .freies ohneSonderfall .werktag .werktag).eingehalten (Uhrzeit.um 22 0) = some true := by
+    (sperrzeit ⟨2027, 6, 19⟩ .freies ohneSonderfall .werktag .werktag).bind (·.eingehalten (Uhrzeit.um 22 30)) = some false ∧
+    (sperrzeit ⟨2027, 6, 19⟩ .freies ohneSonderfall .werktag .werktag).bind (·.eingehalten (Uhrzeit.um 22 0)) = some true := by
   decide
 
 /-! ## Strafen und Spielautomaten -/
@@ -86,7 +86,8 @@ open WrVG.Betrieb in
     Anmeldung im vereinfachten Verfahren nach § 17 (Stätte schon als geeignet festgestellt), sind es bis zu 4 000 Euro und zwei Wochen
     (§ 43 Abs 3 Z 5). Ist eine veranstaltungsrechtliche Geschäftsführung bestellt, trifft die Strafe nach § 43 Abs 11 sie (die Veranstalterin daneben nur bei Vorwissen oder mangelnder Sorgfalt). Das ist der Rahmen; die Strafe im Einzelfall und das Verschulden bemisst die Behörde. -/
 theorem frage_strafe_ohne_anmeldung :
-    hoechststrafe .ohneAnmeldungVoll = ⟨8000, 672⟩ ∧ hoechststrafe .ohneAnmeldungVereinfacht = ⟨4000, 336⟩ := by
+    hoechststrafe ⟨2027, 6, 19⟩ .ohneAnmeldungVoll = some ⟨8000, 672⟩ ∧
+    hoechststrafe ⟨2027, 6, 19⟩ .ohneAnmeldungVereinfacht = some ⟨4000, 336⟩ := by
   decide
 
 open WrVG.Spielapparate in
@@ -96,7 +97,7 @@ open WrVG.Spielapparate in
     Weg über sie umgeht die Wertgrenze von 5 Euro (§ 15 Abs 2 Wr. VG). Eine unmittelbar ausgegebene Ware bis 5 Euro hielte die Grenzen
     ein; ob das Gerät auch die übrigen Voraussetzungen des § 15 erfüllt, ist damit nicht beantwortet. -/
 theorem frage_spielautomat_tickets :
-    grenzenEingehalten 100 (.ticketsGegenWare 2400) = .nein ∧ grenzenEingehalten 100 (.ware 500) = .ja := by
+    grenzenEingehalten ⟨2027, 1, 1⟩ 100 (.ticketsGegenWare 2400) = .nein ∧ grenzenEingehalten ⟨2027, 1, 1⟩ 100 (.ware 500) = .ja := by
   decide
 
 end AustrianLawLean.Fragen.Veranstaltungen

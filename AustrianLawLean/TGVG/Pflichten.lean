@@ -1,4 +1,5 @@
 import AustrianLawLean.TGVG.Erwerber
+import AustrianLawLean.TGVG.Geltung
 
 /-!
 # Tiroler Grundverkehr: Genehmigung, Erklärung und Freizeitwohnsitz-Erklärung (§§ 1, 4, 5, 9, 10, 12, 14a TGVG 1996)
@@ -93,7 +94,16 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 13. 12. 2026: `ris.py judikatur "GVG Tir 1996 §4" --gericht Vwgh` (8 Treffer, darunter Ra 2022/11/0193 und Ra 2023/11/0150 zum
 Verfahren und zu Art 6 EMRK), `"GVG Tir 1996 §11" --gericht Vwgh --text` (30 Treffer), `"GVG Tir 1996 §12" --gericht Vwgh --text` (12 Treffer),
-`"GVG Tir 1996 §4" --gericht Vfgh` (14 Treffer, nur Normen und ECLI gesehen), `"GVG Tir 1996 §14a"` beim VwGH (0 Treffer).
+`"GVG Tir 1996 §4" --gericht Vfgh` (14 Treffer, nur Normen und ECLI gesehen).
+Am 23. 12. 2026: `"GVG Tir 1996 §14a"` beim VwGH (7 Rechtssätze, alle gelesen; Ra 2025/11/0168 und Ra 2025/11/0182), `"GVG Tir
+1996 §10"` (11 Treffer, die zu Ra 2024/11/0039 gelesen).
+
+* **VwGH 26. 2. 2026, Ra 2025/11/0168** (ECLI:AT:VWGH:2026:RA2025110168.L04, Normen § 14a Abs 1 und 3, § 36 Abs 1 lit c TGVG):
+  »Der Verwaltungsstraftatbestand des § 36 Abs. 1 lit. c TGVG knüpft nicht an das Ergehen einer Aufforderung im Sinn von § 14a
+  Abs. 3 TGVG, sondern daran an, dass ein Gebäude, eine Wohnung oder ein sonstiger Teil eines Gebäudes ungeachtet eines der
+  Erklärungspflicht nach § 14a Abs. 1 TGVG unterliegenden Rechtserwerbes als Freizeitwohnsitz verwendet oder anderen zur Verwendung
+  als Freizeitwohnsitz überlassen wird.« Die Rechtssätze L01 bis L03, L05 und L06 (und Ra 2025/11/0182) betreffen das Verfahren nach
+  § 14a Abs 3 und 4 (Aufforderung ohne Bescheid, Feststellungsbescheid); nicht modelliert.
 
 * **VwGH 27. 5. 2025, Ra 2024/11/0039** (ECLI:AT:VWGH:2025:RA2024110039.L03, Normen §§ 9, 11, 12 TGVG): »Für einen Rechtserwerb kann weder eine
   Erklärungs- noch eine Genehmigungspflicht gemäß § 9 und § 12 TGVG bestehen. Die beiden in § 9 und § 12 TGVG normierten Verpflichtungen können
@@ -105,6 +115,22 @@ Verfahren und zu Art 6 EMRK), `"GVG Tir 1996 §11" --gericht Vwgh --text` (30 Tr
   Genehmigungspflicht des Ausländers »voneinander getrennt zu beurteilen«; deshalb nimmt `erklaerungspflicht9` keinen Erwerber als Eingabe.
 * **VwGH 27. 5. 2025, Ra 2024/11/0039** (ECLI …L04): Eine Ausnahme nach § 10 für einen späteren Rechtserwerb führt »für sich genommen« nicht zum
   Entfall einer bereits bestehenden Bebauungsverpflichtung (Folge für die Fristen: `TGVG/Fristen.lean`).
+* **Gegenstück dazu** (ECLI …L15, Norm § 10 TGVG): »Im Fall eines nachfolgenden, gemäß § 10 TGVG erklärungsfreien Rechtserwerbs führt
+  der Wegfall des ursprünglichen Verpflichtungsverhältnisses dazu, dass auf die erloschene Bebauungsverpflichtung keine neue
+  Verpflichtung des Rechtsnachfolgers folgt, während bei einem nachfolgenden, erklärungspflichtigen Rechtserwerb eine neuerliche
+  Bebauungspflicht in Verbindung mit einer entsprechenden Frist neu entsteht.« L04 und L15 zusammen: Die Ausnahme des § 10 lässt eine
+  bestehende Pflicht unberührt; fällt die ursprüngliche aber aus anderem Grund weg, entsteht beim befreiten Nachfolger keine neue
+  (nicht modelliert).
+
+## Folgen der Versäumung (nicht gerechnet, außer der Höchststrafe)
+
+* **§ 31 Abs 1 und 2:** Ohne die Entscheidung oder Bestätigung darf das Rechtsgeschäft nicht durchgeführt und nicht ins Grundbuch
+  eingetragen werden; wird sie versagt oder die nachgesetzte Anzeigefrist nicht gewahrt, wird es „rückwirkend rechtsunwirksam“.
+* **§§ 32 bis 34:** Keine Eintragung ohne die Nachweise; Prüfungsverfahren, Anmerkung, Löschung und Rückabwicklung.
+* **§ 36 Abs 1:** Verwaltungsübertretung (etwa unterlassene Anzeige, versäumte Bebauung, Freizeitwohnsitz-Nutzung, Umgehung) mit
+  Geldstrafe bis zu 80 000 Euro (vor dem 1. März 2025: 40 000), `hoechststrafeEuro`.
+* **§ 17 Abs 2:** Legt der Erbe binnen sechs Monaten nichts vor und ist kein Verfahren anhängig, wird das Grundstück auf Antrag
+  versteigert.
 
 ## Befunde
 
@@ -117,7 +143,7 @@ Verfahren und zu Art 6 EMRK), `"GVG Tir 1996 §11" --gericht Vwgh --text` (30 Tr
 * **Verschwägerte in der Seitenlinie (`schwager_unterschied_5c_10b`, ausgewiesen):** § 10 lit b nennt Verschwägerte „in gerader Linie und bis zum dritten Grad
   der Seitenlinie“, § 5 lit c nur „in gerader Linie“: Zwischen Schwägern (Verschwägerte im zweiten Grad der Seitenlinie) entfällt die
   Erklärung nach § 10, wenn das Grundstück erklärungsfrei erworben wurde oder der Erwerb in der Frist liegt; die Ausnahme des § 5 lit c greift für sie nicht.
-* **Zahlengrenzen (`bestand_grenzen`, `kleinflaeche_grenze`):** Bestandrecht am landwirtschaftlichen Wohngebäude über fünf Jahre (60 Monate und ein Tag ja, 60 Monate nein);
+* **Zahlengrenzen (`bestand_grenzen_tgvg`, `kleinflaeche_grenze`):** Bestandrecht am landwirtschaftlichen Wohngebäude über fünf Jahre (60 Monate und ein Tag ja, 60 Monate nein);
   über drei Hektar (30 001 m² ja, 30 000 m² nein; nur, wenn der Erwerber keinen Betrieb bewirtschaftet); Kleinfläche höchstens 300 m²
   (300 ja, 301 nein).
 * **Feststehend schlägt offen (`bestand_eingetragen_unbefristet`):** Ein ins Grundbuch einzutragendes Bestandrecht ist nach § 4 lit e genehmigungspflichtig,
@@ -151,13 +177,14 @@ danach ist nicht geprüft).
 * Die Genehmigungsvoraussetzungen (§§ 6, 7, 7a, 13: Interessentenregelung, öffentliches Interesse, Auflagen und Kaution), die Anzeige und das Verfahren (§§ 23 bis 25a),
   Zwangsversteigerung (§ 11 Abs 3, § 14a Abs 3 und 4), die Erklärungsinhalte (§ 11 Abs 1) und die Vorbehaltsgemeinden (§ 14) nur soweit in `TGVG/Fristen.lean`.
 * Die Grundstücksart selbst (§ 2 Abs 1 bis 4: land- oder forstwirtschaftlich, bebaut oder unbebaut): Eingabe `Grundstuecksart`. Den Bescheid über die Einordnung (§ 24 Abs 2) rechnet das Modell nicht nach.
-* Die Übergangsbestimmungen (§ 40; § 40 Abs 4 nur über die Eingabe `vorbehalt`) und jene der einzelnen Novellen (nicht gelesen).
+* Die Übergangsbestimmungen des § 40 Abs 1 bis 3 (§ 40 Abs 4 nur über die Eingabe `vorbehalt`). Die Novellen ab 2024 haben keine weiteren
+  Übergangsregeln für die §§ 5, 14a und 36 (`TGVG/Geltung.lean`); vor dem 2. Juli 2024 gibt es keine Antwort.
 * Das Zusammenrechnen von Bestandzeiten (§ 12 Abs 1 lit a Z 5 Halbsatz 2): die Gesamtdauer ist Eingabe.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 4, 5, 9, 10, 12, 14a TGVG, VwGH Ra 2024/11/0039 | `schwager_unterschied_5c_10b`, `bestand_grenzen`, `scheidung_nur_bei_baugrundstuecken`
+-- Modultabelle: §§ 1, 4, 5, 9, 10, 12, 14a TGVG, VwGH Ra 2024/11/0039 | `schwager_unterschied_5c_10b`, `bestand_grenzen_tgvg`, `scheidung_nur_bei_baugrundstuecken`
 
 namespace AustrianLawLean.TGVG.Pflichten
 
@@ -361,7 +388,7 @@ def ausnahme5Fuer (r : Recht) (a : Ausnahme5) : Wertung :=
   if a = .keine then .nein else if a.reicht r then ausnahme5 a else .offen
 
 /-- Die Genehmigungspflicht nach § 4 nach den Ausnahmen des § 5: Pflicht und keine Ausnahme. -/
-def pflicht4 (art : Grundstuecksart) (r : Recht) (a : Ausnahme5) : Wertung :=
+def pflicht4Regel (art : Grundstuecksart) (r : Recht) (a : Ausnahme5) : Wertung :=
   Wertung.und (genehmigung4 art r) (Wertung.nicht (ausnahme5Fuer r a))
 
 /-! ## § 9 und § 10: Erklärung für unbebaute Baugrundstücke -/
@@ -411,7 +438,7 @@ def ausnahme10 : Ausnahme10 → Wertung
   | .nichtGeprueft => .offen
 
 /-- § 9 mit den Ausnahmen des § 10: Erklärungspflicht. -/
-def erklaerungspflicht9 (art : Grundstuecksart) (r : Recht) (a : Ausnahme10) : Wertung :=
+def erklaerung9Regel (art : Grundstuecksart) (r : Recht) (a : Ausnahme10) : Wertung :=
   Wertung.und (erklaerung9 art r) (Wertung.nicht (ausnahme10 a))
 
 /-! ## § 12: Genehmigung für Rechtserwerbe durch Ausländer -/
@@ -480,7 +507,7 @@ def ausnahme12 (art : Grundstuecksart) : Ausnahme12 → Wertung
 
 /-- § 12: Genehmigungspflicht des Ausländers: Der Erwerber unterliegt dem Ausländerrecht (`ausl`, aus `Erwerber.unterliegtAuslaenderrecht`), das Recht ist
     erfasst und keine Ausnahme greift. -/
-def pflicht12 (ausl : Wertung) (art : Grundstuecksart) (r : Recht) (a : Ausnahme12) : Wertung :=
+def pflicht12Regel (ausl : Wertung) (art : Grundstuecksart) (r : Recht) (a : Ausnahme12) : Wertung :=
   Wertung.und ausl (Wertung.und (recht12 art r) (Wertung.nicht (ausnahme12 art a)))
 
 /-! ## § 14a: Erklärung gegen neue Freizeitwohnsitze in Vorbehaltsgemeinden -/
@@ -489,16 +516,38 @@ def pflicht12 (ausl : Wertung) (art : Grundstuecksart) (r : Recht) (a : Ausnahme
     Verordnung nach § 14 Abs 1, die schon beim Abschluss des Rechtsgeschäfts galt: § 40 Abs 4), keine Ausnahme nach Abs 2 (`ausnahmeAbs2`: Freizeitwohnsitz nach § 13 Abs 3 erster Satz ROG oder zulässige Neuschaffung
     nach der Flächenwidmung, Tatsache). Dann: lit a (§ 4-Pflicht), lit b (§ 9-Pflicht), lit c (§ 12-Pflicht) oder Satz 2 (Rechtserwerb im Sinn des § 9 an einem
     bebauten Baugrundstück, ohne die Ausnahmen des § 10). Das „nicht bereits unter lit. a oder c“ des Satzes 2 ändert am Ergebnis nichts, da die Fälle nur zusammengefasst werden. -/
-def erklaerung14a (vorbehalt ausnahmeAbs2 : Bool) (art : Grundstuecksart) (r : Recht) (a4 : Ausnahme5) (a10 : Ausnahme10)
+def erklaerung14aRegel (vorbehalt ausnahmeAbs2 : Bool) (art : Grundstuecksart) (r : Recht) (a4 : Ausnahme5) (a10 : Ausnahme10)
     (ausl : Wertung) (a12 : Ausnahme12) : Wertung :=
   if vorbehalt && !ausnahmeAbs2 then
     Wertung.oder
-      (Wertung.oder (pflicht4 art r a4) (erklaerungspflicht9 art r a10))
-      (Wertung.oder (pflicht12 ausl art r a12)
+      (Wertung.oder (pflicht4Regel art r a4) (erklaerung9Regel art r a10))
+      (Wertung.oder (pflicht12Regel ausl art r a12)
         (match art with
          | .bebautesBaugrundstueck => Wertung.und (rechte9 r) (Wertung.nicht (ausnahme10 a10))
          | _ => .nein))
   else .nein
+
+/-! ## Öffentliche Funktionen mit Stichtag (Tag des Rechtsgeschäfts oder Rechtsvorgangs) -/
+
+/-- § 4 mit § 5: Genehmigungspflicht am Tag `am`; vor dem 2. Juli 2024 keine Antwort (`offen`). -/
+def pflicht4 (am : Grundlagen.Datum) (art : Grundstuecksart) (r : Recht) (a : Ausnahme5) : Wertung :=
+  if Geltung.seit2024 am then pflicht4Regel art r a else .offen
+
+/-- § 9 mit § 10: Erklärungspflicht am Tag `am`; vor dem 2. Juli 2024 `offen`. -/
+def erklaerungspflicht9 (am : Grundlagen.Datum) (art : Grundstuecksart) (r : Recht) (a : Ausnahme10) : Wertung :=
+  if Geltung.seit2024 am then erklaerung9Regel art r a else .offen
+
+/-- § 12: Genehmigungspflicht des Ausländers am Tag `am`; vor dem 2. Juli 2024 `offen`. -/
+def pflicht12 (am : Grundlagen.Datum) (ausl : Wertung) (art : Grundstuecksart) (r : Recht) (a : Ausnahme12) : Wertung :=
+  if Geltung.seit2024 am then pflicht12Regel ausl art r a else .offen
+
+/-- § 14a: Erklärung gegen neue Freizeitwohnsitze am Tag `am`; vor dem 2. Juli 2024 `offen`. -/
+def erklaerung14a (am : Grundlagen.Datum) (vorbehalt ausnahmeAbs2 : Bool) (art : Grundstuecksart) (r : Recht) (a4 : Ausnahme5)
+    (a10 : Ausnahme10) (ausl : Wertung) (a12 : Ausnahme12) : Wertung :=
+  if Geltung.seit2024 am then erklaerung14aRegel vorbehalt ausnahmeAbs2 art r a4 a10 ausl a12 else .offen
+
+/-- § 36 Abs 1: Höchstbetrag der Geldstrafe in Euro für eine Tat am Tag `am`; vor dem 2. Juli 2024 keine Angabe. -/
+def hoechststrafeEuro (am : Grundlagen.Datum) : Option Nat := (Geltung.regime am).map (·.strafeHoechstEuro)
 
 /-! ## Sätze -/
 
@@ -520,7 +569,7 @@ def pacht4ha (dauer : Bestanddauer) (betrieb : Bool) (flaeche : Nat) : Bestand :
 
 /-- § 4 Abs 1 lit f: Bestandrecht über drei Hektar braucht Genehmigung, wenn der Erwerber keinen Betrieb bewirtschaftet; Grenze 30 000 m² beidseitig, mit
     Betrieb nie (lit f), und § 4 Abs 1 lit d: landwirtschaftliches Wohngebäude mehr als fünf Jahre (60 Monate und ein Tag ja, 60 Monate nein). -/
-theorem bestand_grenzen :
+theorem bestand_grenzen_tgvg :
     bestand4 (pacht4ha (.befristet 12 0) false 30001) = .ja ∧
     bestand4 (pacht4ha (.befristet 12 0) false 30000) = .nein ∧
     bestand4 (pacht4ha (.befristet 12 0) true 30001) = .nein ∧
@@ -543,54 +592,54 @@ theorem kleinflaeche_grenze :
 /-- § 5 lit a: Der gesetzliche Erbe braucht keine Genehmigung, wenn er nicht durch Erbteilungsübereinkommen abgeht. Geht er ab, ist lit a nicht erfüllt; ob lit b (Erbteilungsübereinkommen,
     alle Grundstücke ungeteilt an einen nahen Verwandten) greift, ist nicht geprüft: `offen`, nicht `ja`. -/
 theorem erbe_ausnahme :
-    pflicht4 .landwirtschaftlich .eigentum (.gesetzlicherErbe true false) = .nein ∧
-    pflicht4 .landwirtschaftlich .eigentum (.gesetzlicherErbe true true) = .offen := by decide
+    pflicht4Regel .landwirtschaftlich .eigentum (.gesetzlicherErbe true false) = .nein ∧
+    pflicht4Regel .landwirtschaftlich .eigentum (.gesetzlicherErbe true true) = .offen := by decide
 
 /-- **Eine nicht geprüfte Ausnahme** lässt eine feststehend fehlende Pflicht `nein` und macht die Genehmigungspflicht nach § 4 sonst `offen`, nie `ja`
     (für jede Grundstücksart und jedes Recht). -/
 theorem ausnahme_nichtgeprueft_offen (art : Grundstuecksart) (r : Recht) :
-    pflicht4 art r .nichtGeprueft = if genehmigung4 art r = .nein then .nein else .offen := by
+    pflicht4Regel art r .nichtGeprueft = if genehmigung4 art r = .nein then .nein else .offen := by
   have h : ausnahme5Fuer r .nichtGeprueft = .offen := by
     unfold ausnahme5Fuer; cases r <;> rfl
-  unfold pflicht4; rw [h]
+  unfold pflicht4Regel; rw [h]
   cases genehmigung4 art r <;> rfl
 
-example : pflicht4 .landwirtschaftlich .eigentum .nichtGeprueft = .offen ∧
-    pflicht4 .forstwirtschaftlich .teilung .nichtGeprueft = .nein := by decide
+example : pflicht4Regel .landwirtschaftlich .eigentum .nichtGeprueft = .offen ∧
+    pflicht4Regel .forstwirtschaftlich .teilung .nichtGeprueft = .nein := by decide
 
 /-- Beispiele zu den Ausnahmen: eine erfüllte greift, eine nicht erfüllte bleibt offen. -/
-theorem ausnahmen_beispiele :
-    erklaerungspflicht9 .unbebautesBaugrundstueck .eigentum .nichtGeprueft = .offen ∧
+theorem ausnahmen_beispiele_tgvg :
+    erklaerung9Regel .unbebautesBaugrundstueck .eigentum .nichtGeprueft = .offen ∧
     ausnahme5 (.fonds false) = .offen ∧ ausnahme5 (.fonds true) = .ja ∧ ausnahme5 (.gemeinde .ja false) = .offen ∧
     ausnahme5 (.bundOderLand .ja) = .ja ∧ ausnahme10 (.scheidung true true) = .ja ∧ ausnahme10 (.miteigentum true) = .ja ∧
     ausnahme5 (.gesetzlicherErbe false false) = .offen ∧
-    pflicht12 .ja .sonstiges .eigentum .keine = .ja ∧ pflicht12 .ja .sonstiges .sacheinlage .keine = .offen ∧
-    erklaerungspflicht9 .unbebautesBaugrundstueck .sacheinlage .keine = .offen ∧
-    pflicht12 .ja .unbebautesBaugrundstueck .privatstiftung .keine = .offen ∧
-    pflicht12 .ja .landwirtschaftlich .originaerEigentum .keine = .offen := by decide
+    pflicht12Regel .ja .sonstiges .eigentum .keine = .ja ∧ pflicht12Regel .ja .sonstiges .sacheinlage .keine = .offen ∧
+    erklaerung9Regel .unbebautesBaugrundstueck .sacheinlage .keine = .offen ∧
+    pflicht12Regel .ja .unbebautesBaugrundstueck .privatstiftung .keine = .offen ∧
+    pflicht12Regel .ja .landwirtschaftlich .originaerEigentum .keine = .offen := by decide
 
 /-- **Ausgewiesen.** Ohne Ausnahme (`keine`) ist die Pflicht nach § 4 gleich der Genehmigungspflicht vor den Ausnahmen (für jedes Recht und jede Grundstücksart). -/
-theorem pflicht4_ohne_ausnahme (art : Grundstuecksart) (r : Recht) : pflicht4 art r .keine = genehmigung4 art r := by
+theorem pflicht4_ohne_ausnahme (art : Grundstuecksart) (r : Recht) : pflicht4Regel art r .keine = genehmigung4 art r := by
   have h : ausnahme5Fuer r .keine = .nein := rfl
-  unfold pflicht4; rw [h]
+  unfold pflicht4Regel; rw [h]
   cases genehmigung4 art r <;> rfl
 
 /-- § 5: Die Ausnahme unter Angehörigen (lit c) erfasst Eigentum und Bestand, nicht das Baurecht oder die Teilung; die
     Kleinflächen-Ausnahme (lit d) erfasst den Rechtserwerb, nicht die Teilung. -/
 theorem ausnahme_reichweite :
-    pflicht4 .landwirtschaftlich .eigentum (.angehoerige .ehegatteOderPartner true) = .nein ∧
-    pflicht4 .landwirtschaftlich .baurecht (.angehoerige .ehegatteOderPartner true) = .offen ∧
-    pflicht4 .landwirtschaftlich .teilung (.angehoerige .ehegatteOderPartner true) = .offen ∧
-    pflicht4 .landwirtschaftlich .baurecht (.kleinflaeche 300 true true .ja) = .nein ∧
-    pflicht4 .landwirtschaftlich .teilung (.kleinflaeche 300 true true .ja) = .offen := by decide
+    pflicht4Regel .landwirtschaftlich .eigentum (.angehoerige .ehegatteOderPartner true) = .nein ∧
+    pflicht4Regel .landwirtschaftlich .baurecht (.angehoerige .ehegatteOderPartner true) = .offen ∧
+    pflicht4Regel .landwirtschaftlich .teilung (.angehoerige .ehegatteOderPartner true) = .offen ∧
+    pflicht4Regel .landwirtschaftlich .baurecht (.kleinflaeche 300 true true .ja) = .nein ∧
+    pflicht4Regel .landwirtschaftlich .teilung (.kleinflaeche 300 true true .ja) = .offen := by decide
 
 /-- **Ausgewiesen (entfaltet die Definition).** § 9: Bei bebauten Grundstücken gibt es nie eine Erklärungspflicht nach § 9 (für jedes Recht und jede Ausnahme). -/
 theorem bebaut_nie_erklaerung9 (r : Recht) (a : Ausnahme10) :
-    erklaerungspflicht9 .bebautesBaugrundstueck r a = .nein := by
-  simp [erklaerungspflicht9, erklaerung9, Wertung.und]
+    erklaerung9Regel .bebautesBaugrundstueck r a = .nein := by
+  simp [erklaerung9Regel, erklaerung9, Wertung.und]
 
 /-- § 10 lit b im Vergleich zu § 5 lit c: Verschwägerte in der Seitenlinie (Schwager, zweiter Grad) sind nur im Kreis des § 10, nicht im Kreis des § 5. Zwischen Schwagern entfällt die Erklärung nach
-    § 10 lit b (bei erklärungsfrei erworbenem Grundstück oder Erwerb innerhalb der Frist); die Ausnahme des § 5 lit c greift für sie nicht (`pflicht4` ist dann `offen`, weil andere Ausnahmen
+    § 10 lit b (bei erklärungsfrei erworbenem Grundstück oder Erwerb innerhalb der Frist); die Ausnahme des § 5 lit c greift für sie nicht (`pflicht4Regel` ist dann `offen`, weil andere Ausnahmen
     ungeprüft sind, nicht `nein`). -/
 theorem schwager_unterschied_5c_10b :
     (Naehe.verschwaegertSeitenlinie 2).imKreis10 = true ∧ (Naehe.verschwaegertSeitenlinie 2).imKreis5 = false ∧
@@ -598,7 +647,7 @@ theorem schwager_unterschied_5c_10b :
     (Naehe.verwandtSeitenlinie 3).imKreis5 = true ∧ (Naehe.verwandtSeitenlinie 4).imKreis5 = false ∧
     ausnahme5 (.angehoerige (.verschwaegertSeitenlinie 2) true) = .offen ∧
     ausnahme5 (.angehoerige (.verwandtSeitenlinie 2) true) = .ja ∧
-    erklaerungspflicht9 .unbebautesBaugrundstueck .eigentum (.angehoerige (.verschwaegertSeitenlinie 2) true true) = .nein := by decide
+    erklaerung9Regel .unbebautesBaugrundstueck .eigentum (.angehoerige (.verschwaegertSeitenlinie 2) true true) = .nein := by decide
 
 /-- § 10 lit b: Beide Bedingungen sind alternativ: Ein Erwerb unter Angehörigen ist ausgenommen, wenn das Grundstück erklärungsfrei erworben wurde **oder** der Erwerb in der Frist liegt;
     fehlen beide, steht die Ausnahme nicht fest (`offen`). -/
@@ -625,47 +674,66 @@ theorem scheidung_nur_bei_baugrundstuecken :
 theorem pflichten_unabhaengig :
     let drittstaat := unterliegtAuslaenderrecht (.natuerlichePerson (.sonstige false .nein))
     let oesterreicher := unterliegtAuslaenderrecht (.natuerlichePerson .oesterreich)
-    (erklaerungspflicht9 .unbebautesBaugrundstueck .eigentum .keine = .ja ∧
-      pflicht12 drittstaat .unbebautesBaugrundstueck .eigentum .keine = .ja) ∧
-    (erklaerungspflicht9 .unbebautesBaugrundstueck .eigentum .keine = .ja ∧
-      pflicht12 oesterreicher .unbebautesBaugrundstueck .eigentum .keine = .nein) ∧
-    (erklaerungspflicht9 .bebautesBaugrundstueck .eigentum .keine = .nein ∧
-      pflicht12 drittstaat .bebautesBaugrundstueck .eigentum .keine = .ja) ∧
-    (erklaerungspflicht9 .bebautesBaugrundstueck .eigentum .keine = .nein ∧
-      pflicht12 oesterreicher .bebautesBaugrundstueck .eigentum .keine = .nein) := by decide
+    (erklaerung9Regel .unbebautesBaugrundstueck .eigentum .keine = .ja ∧
+      pflicht12Regel drittstaat .unbebautesBaugrundstueck .eigentum .keine = .ja) ∧
+    (erklaerung9Regel .unbebautesBaugrundstueck .eigentum .keine = .ja ∧
+      pflicht12Regel oesterreicher .unbebautesBaugrundstueck .eigentum .keine = .nein) ∧
+    (erklaerung9Regel .bebautesBaugrundstueck .eigentum .keine = .nein ∧
+      pflicht12Regel drittstaat .bebautesBaugrundstueck .eigentum .keine = .ja) ∧
+    (erklaerung9Regel .bebautesBaugrundstueck .eigentum .keine = .nein ∧
+      pflicht12Regel oesterreicher .bebautesBaugrundstueck .eigentum .keine = .nein) := by decide
 
 /-- § 12: Eine offene Gleichstellung (Wertung zu § 3 Abs 3) macht die Genehmigungspflicht offen; eine feststehende Ausnahme (gesetzlicher Erbe ohne Übereinkommen)
     macht sie trotzdem zu `nein` (feststehend schlägt offen). -/
 theorem pflicht12_offen_und_ausnahme :
-    pflicht12 .offen .bebautesBaugrundstueck .eigentum .keine = .offen ∧
-    pflicht12 .offen .bebautesBaugrundstueck .eigentum (.gesetzlicherErbe true false) = .nein ∧
-    pflicht12 .nein .bebautesBaugrundstueck .eigentum .keine = .nein := by decide
+    pflicht12Regel .offen .bebautesBaugrundstueck .eigentum .keine = .offen ∧
+    pflicht12Regel .offen .bebautesBaugrundstueck .eigentum (.gesetzlicherErbe true false) = .nein ∧
+    pflicht12Regel .nein .bebautesBaugrundstueck .eigentum .keine = .nein := by decide
 
 /-- § 14a Abs 1 Satz 2: Wer in einer Vorbehaltsgemeinde ein bebautes Baugrundstück erwirbt (Eigentum, keine Ausnahme), braucht die Erklärung gegen den Freizeitwohnsitz,
     auch als Österreicher. -/
 theorem bebaut_in_vorbehaltsgemeinde_erklaerung :
-    erklaerung14a true false .bebautesBaugrundstueck .eigentum .keine .keine .nein .keine = .ja := by decide
+    erklaerung14aRegel true false .bebautesBaugrundstueck .eigentum .keine .keine .nein .keine = .ja := by decide
 
 /-- **Ausgewiesen (entfaltet die Definition).** § 14a: Außerhalb von Vorbehaltsgemeinden besteht die Erklärungspflicht nie, und auch in einer Vorbehaltsgemeinde nicht, wenn eine Ausnahme nach Abs 2 greift (für jede
     Grundstücksart, jedes Recht, jede Ausnahme und jede Wertung des Ausländerstatus). -/
 theorem ausserhalb_vorbehalt_nie (ausnahmeAbs2 : Bool) (art : Grundstuecksart) (r : Recht) (a4 : Ausnahme5) (a10 : Ausnahme10)
     (ausl : Wertung) (a12 : Ausnahme12) :
-    erklaerung14a false ausnahmeAbs2 art r a4 a10 ausl a12 = .nein ∧
-    erklaerung14a true true art r a4 a10 ausl a12 = .nein := by
-  simp [erklaerung14a]
+    erklaerung14aRegel false ausnahmeAbs2 art r a4 a10 ausl a12 = .nein ∧
+    erklaerung14aRegel true true art r a4 a10 ausl a12 = .nein := by
+  simp [erklaerung14aRegel]
 
 /-- § 14a Abs 1 lit a bis c: Erwirbt ein Österreicher in einer Vorbehaltsgemeinde landwirtschaftliches Eigentum, braucht er die Erklärung (lit a); ist die
     Genehmigungspflicht durch eine Ausnahme (gesetzlicher Erbe) weggefallen, nicht. -/
 theorem lit_a_beispiel :
-    erklaerung14a true false .landwirtschaftlich .eigentum .keine .keine .nein .keine = .ja ∧
-    erklaerung14a true false .landwirtschaftlich .eigentum (.gesetzlicherErbe true false) .keine .nein .keine = .nein := by decide
+    erklaerung14aRegel true false .landwirtschaftlich .eigentum .keine .keine .nein .keine = .ja ∧
+    erklaerung14aRegel true false .landwirtschaftlich .eigentum (.gesetzlicherErbe true false) .keine .nein .keine = .nein := by decide
 
-/-- Ein Beispiel für jede Art von Ausgang der Entscheidungsfunktionen (Nicht-Leerheit): `pflicht4` `ja`, `nein`, `offen`; `erklaerung14a` `ja`, `nein`, `offen`. -/
-theorem ausgaenge_erreichbar :
-    pflicht4 .landwirtschaftlich .eigentum .keine = .ja ∧ pflicht4 .landwirtschaftlich .eigentum (.fonds true) = .nein ∧
-    pflicht4 .landwirtschaftlich .nichtModelliert .keine = .offen ∧
-    erklaerung14a true false .unbebautesBaugrundstueck .eigentum .keine .keine .nein .keine = .ja ∧
-    erklaerung14a false false .unbebautesBaugrundstueck .eigentum .keine .keine .nein .keine = .nein ∧
-    erklaerung14a true false .unbebautesBaugrundstueck .nichtModelliert .keine .keine .nein .keine = .offen := by decide
+set_option maxRecDepth 100000 in
+/-- Beispiel (Stichtag): Vor dem 2. Juli 2024 gibt es keine Antwort; § 36 Abs 1 bis 28. 2. 2025 40 000, ab 1. 3. 2025 80 000 Euro. -/
+theorem beispiel_stichtag_pflichten :
+    pflicht4 ⟨2024, 7, 1⟩ .landwirtschaftlich .eigentum .keine = .offen ∧ pflicht4 ⟨2024, 7, 2⟩ .landwirtschaftlich .eigentum .keine = .ja ∧
+    erklaerungspflicht9 ⟨2024, 7, 1⟩ .unbebautesBaugrundstueck .eigentum .keine = .offen ∧
+    erklaerungspflicht9 ⟨2024, 7, 2⟩ .unbebautesBaugrundstueck .eigentum .keine = .ja ∧
+    pflicht12 ⟨2024, 7, 1⟩ .nein .bebautesBaugrundstueck .eigentum .keine = .offen ∧
+    pflicht12 ⟨2024, 7, 2⟩ .nein .bebautesBaugrundstueck .eigentum .keine = .nein ∧
+    erklaerung14a ⟨2024, 7, 1⟩ true false .bebautesBaugrundstueck .eigentum .keine .keine .nein .keine = .offen ∧
+    erklaerung14a ⟨2024, 7, 2⟩ true false .bebautesBaugrundstueck .eigentum .keine .keine .nein .keine = .ja ∧
+    hoechststrafeEuro ⟨2024, 7, 1⟩ = none ∧ hoechststrafeEuro ⟨2025, 2, 28⟩ = some 40000 ∧
+    hoechststrafeEuro ⟨2025, 3, 1⟩ = some 80000 := by decide
+
+/-- Ein Beispiel für jede Art von Ausgang der Entscheidungsfunktionen (Nicht-Leerheit): `pflicht4Regel` `ja`, `nein`, `offen`; `erklaerung14aRegel` `ja`, `nein`, `offen`. -/
+theorem ausgaenge_erreichbar_tgvg_pflichten :
+    pflicht4Regel .landwirtschaftlich .eigentum .keine = .ja ∧ pflicht4Regel .landwirtschaftlich .eigentum (.fonds true) = .nein ∧
+    pflicht4Regel .landwirtschaftlich .nichtModelliert .keine = .offen ∧
+    erklaerung14aRegel true false .unbebautesBaugrundstueck .eigentum .keine .keine .nein .keine = .ja ∧
+    erklaerung14aRegel false false .unbebautesBaugrundstueck .eigentum .keine .keine .nein .keine = .nein ∧
+    erklaerung14aRegel true false .unbebautesBaugrundstueck .nichtModelliert .keine .keine .nein .keine = .offen := by decide
+
+/-! ## Grenzfälle -/
+
+/-- § 14a Abs 1 Satz 2 knüpft an die Rechte des § 9 an, nicht an die des § 12: eine Überlassung zu anderer Nutzung zählt nicht. -/
+example : erklaerung14aRegel true false .bebautesBaugrundstueck (.ueberlassungAndereNutzung .ja) .keine .keine .nein .keine = .nein := by
+  decide
 
 end AustrianLawLean.TGVG.Pflichten

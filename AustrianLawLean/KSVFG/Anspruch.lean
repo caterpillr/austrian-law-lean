@@ -607,4 +607,15 @@ theorem verjaehrung_grenzen_ksvfg :
     verjaehrt kalender2026 ⟨2021, 3, 15⟩ 100 (tagNr 2021 4 1) = none := by
   decide
 
+/-! ## Grenzfälle -/
+
+/-- Ein Kalenderjahr wird mit seinem 1. Jänner gefragt: 2015 gilt noch die alte Verjährungsregel. -/
+example : regimeJahr 2015 = some ⟨172200, false⟩ := by decide
+/-- Endet die Sechsmonatsfrist am 24. 12., rückt sie nach § 33 Abs 2 AVG weiter, nach Art 5 EuFrÜb nicht: bis zum späteren Tag offen. -/
+example : antragFristgerecht kalender2026 ⟨2027, 6, 24⟩ (.ueberreicht (tagNr 2027 12 27)) = some .offen := by decide
+example : verjaehrt kalender2026 ⟨2022, 12, 24⟩ 0 (tagNr 2027 12 27) = some .offen := by decide
+/-- Aufgabe und Einlangen am selben Tag sind möglich; Hemmungstage bis zum abgefragten Tag auch. -/
+example : antragFristgerecht kalender2026 ⟨2027, 3, 15⟩ (.post (tagNr 2027 9 15) (tagNr 2027 9 15)) = some .ja := by decide
+example : verjaehrt kalender2026 ⟨2021, 3, 15⟩ 17 (tagNr 2021 4 1) = some .nein := by decide
+
 end AustrianLawLean.KSVFG.Anspruch

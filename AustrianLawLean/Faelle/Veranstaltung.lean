@@ -58,7 +58,7 @@ open Grundlagen WrVG
 /-- Das Fest: öffentlich, im Freien, Live-Musik, 280 Personen gleichzeitig, Eignung der Stätte nicht festgestellt, Lärmgrenzwerte
     werden eingehalten; keine Ausnahme nach § 2, kein besonderes Gefahrenpotenzial (angenommen, Wertungen). -/
 def fest : Anmeldung.Veranstaltung :=
-  { Anmeldung.Veranstaltung.muster with musikImFreienOderZelt := true, gleichzeitigGesamt := 280 }
+  { Anmeldung.Veranstaltung.muster with am := ⟨2027, 6, 19⟩, musikImFreienOderZelt := true, gleichzeitigGesamt := 280 }
 
 /-- Teil 1: Das Fest ist nicht anmeldepflichtig, aber anzeigepflichtig (§ 5 Z 1). -/
 theorem faell_einstufung :
@@ -78,19 +78,21 @@ def verurteilungA : Zuverlaessigkeit.Verurteilung := ⟨true, some ⟨4, 0⟩, n
 /-- Teil 3: Der Verein braucht einen Geschäftsführer; bei Person A liegt ein Ausschlussgrund vor, bei Person B nicht, und B erfüllt § 6
     Abs 2. -/
 theorem faell_geschaeftsfuehrer :
-    Zuverlaessigkeit.geschaeftsfuehrerNoetig false true true 1 = true ∧
+    Zuverlaessigkeit.geschaeftsfuehrerNoetig ⟨2027, 5, 1⟩ false true true 1 = some true ∧
     Zuverlaessigkeit.ausschlussgrundGeschaeftsfuehrerW ⟨2027, 5, 1⟩ [verurteilungA] [] = .ja ∧
     Zuverlaessigkeit.ausschlussgrundGeschaeftsfuehrerW ⟨2027, 5, 1⟩ [] [] = .nein ∧
-    Zuverlaessigkeit.persoenlichGeeignet ⟨true, true, false⟩ = true := by
+    Zuverlaessigkeit.persoenlichGeeignet ⟨2027, 5, 1⟩ ⟨true, true, false⟩ = some true := by
   decide
 
 /-- Teil 4: Ein Ende um 22:15 Uhr hält die Sperrzeit im Freien (22 Uhr) nicht ein; 22:00 Uhr schon. Der Strafrahmen dafür reicht bis
     8 000 Euro; ist eine Geschäftsführung bestellt, trifft die Strafe nach § 43 Abs 11 sie (den Verein daneben nur bei Vorwissen oder
     mangelnder Sorgfalt). -/
 theorem faell_sperrzeit :
-    (Betrieb.sperrzeit .freies Betrieb.ohneSonderfall .samstag' .feiertagOderSonntag).eingehalten (Uhrzeit.um 22 15) = some false ∧
-    (Betrieb.sperrzeit .freies Betrieb.ohneSonderfall .samstag' .feiertagOderSonntag).eingehalten (Uhrzeit.um 22 0) = some true ∧
-    (Betrieb.hoechststrafe .sperrzeitMissachtet).geldstrafeEuro = 8000 := by
+    (Betrieb.sperrzeit ⟨2027, 6, 19⟩ .freies Betrieb.ohneSonderfall .samstag' .feiertagOderSonntag).bind
+      (·.eingehalten (Uhrzeit.um 22 15)) = some false ∧
+    (Betrieb.sperrzeit ⟨2027, 6, 19⟩ .freies Betrieb.ohneSonderfall .samstag' .feiertagOderSonntag).bind
+      (·.eingehalten (Uhrzeit.um 22 0)) = some true ∧
+    (Betrieb.hoechststrafe ⟨2027, 6, 19⟩ .sperrzeitMissachtet).map (·.geldstrafeEuro) = some 8000 := by
   decide
 
 set_option maxRecDepth 100000 in
@@ -100,8 +102,9 @@ set_option maxRecDepth 100000 in
 theorem variante_anmeldepflichtig :
     { fest with gleichzeitigGesamt := 300 }.anmeldepflichtW = .ja ∧ { fest with gleichzeitigGesamt := 300 }.anzeigepflichtW = .nein ∧
     { fest with feuerPyroLaserWaffen := true }.anmeldepflichtW = .ja ∧
-    Verfahren.entscheidungsEnde .voll ⟨300, 300, 0⟩ ⟨2027, 5, 1⟩ = .am (Datum.toTag ⟨2027, 6, 1⟩) ∧
-    Betrieb.hoechststrafe .ohneAnmeldungVoll = ⟨8000, 672⟩ ∧ Betrieb.hoechststrafe .ohneAnmeldungVereinfacht = ⟨4000, 336⟩ := by
+    Verfahren.entscheidungsEnde .voll ⟨300, 300, 0⟩ ⟨2027, 5, 1⟩ = some (.am (Datum.toTag ⟨2027, 6, 1⟩)) ∧
+    Betrieb.hoechststrafe ⟨2027, 6, 19⟩ .ohneAnmeldungVoll = some ⟨8000, 672⟩ ∧
+    Betrieb.hoechststrafe ⟨2027, 6, 19⟩ .ohneAnmeldungVereinfacht = some ⟨4000, 336⟩ := by
   decide
 
 end AustrianLawLean.Faelle.Veranstaltung

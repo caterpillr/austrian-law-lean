@@ -59,7 +59,11 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/TRDG/Strafen.lean"
-      ]
+      ],
+      "historisch": [
+        "LTI40027200"
+      ],
+      "notiz": "Fassung vom 1.1.2014 (LTI40027200) für den weggefallenen Abs 2 zitiert."
     },
     {
       "kurz": "TRDG",
@@ -71,6 +75,20 @@
       "hash": "sha256:870138bc2c33936ca44ea35d7bb92335750f659b165363f4d7ed6cf567c50105",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/TRDG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "TRDG",
+      "gesetzesnummer": "20000411",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "LTI40027202",
+      "hash": "sha256:58bfab72cab8979c51cd1826a22cfa71e85b32badd96099a1a3e3061b99794bb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/TRDG/Kosten.lean"
       ]

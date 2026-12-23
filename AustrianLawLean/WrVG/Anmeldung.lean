@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.WrVG.Geltung
 
 /-!
 # Wiener Veranstaltungsgesetz 2020: Wann muss eine Veranstaltung angemeldet oder angezeigt werden?
@@ -6,7 +7,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, Landesrecht Wien, geltende Fassung vom 13. Dezember 2026, CC BY 4.0. Wiener Veranstaltungsgesetz 2020
 (Wr. VG, Gesetzesnummer 20000607): § 1 (`LWI40014294`, ab 1. Dezember 2020), § 2 (`LWI40014295`, ab 1. Dezember 2020),
 § 3 (`LWI40014296`, ab 1. Dezember 2020), § 4 (`LWI40017592`, ab 1. Juli 2025), § 5 (`LWI40017593`, ab 1. Juli 2025),
-§ 23 (`LWI40017603`, ab 1. Juli 2025).
+§ 23 (`LWI40017603`, ab 1. Juli 2025),
+§ 35 (`LWI40014328`, ab 1. Dezember 2020), § 15 (`LWI40017600`, ab 1. Juli 2025). Geltungsbeginn siehe `WrVG.Geltung`.
 
 Zitate:
 * **§ 1 Abs 2 und 3 Wr. VG:** „(2) Öffentlich im Sinne dieses Gesetzes sind Veranstaltungen, 1. die allgemein zugänglich sind,
@@ -52,6 +54,14 @@ Zitate:
   Unterhaltungsspielapparaten im Rahmen einer Bewilligung nach § 13 Abs. 1 Z 2 (§ 15 Abs. 3); 4. Aufstellung von einfachen
   fliegenden Bauten und Anlagen in Volksbelustigungsorten ohne Gefährdung für die in § 18 Abs. 1 genannten Schutzinteressen (zB
   Modellbahnen, Dosenwerfen) (§ 36 Abs. 4).“
+
+* **§ 15 Abs 6 Wr. VG:** „Die Aufstellung von Kinderunterhaltungsapparaten, von ausschließlich mechanischen
+  Unterhaltungsspielapparaten oder von solchen zum Zweck des sportlichen Wettbewerbs bedarf weder einer Anmeldung noch einer Anzeige
+  noch einer persönlichen Bewilligung.“
+* **§ 35 Abs 4 Wr. VG:** „Auf Straßenkunstveranstaltungen sind ausschließlich §§ 1, 23 Abs. 3, 25 Abs. 1, 35, 40, 41, 43 und 44
+  anzuwenden.“ Die Anmelde- und Anzeigepflicht (§§ 4 und 5) und die Sperrzeit (§ 24) gehören nicht dazu. Was Straßenkunst ist und wo
+  sie dargeboten werden darf, regelt eine Verordnung nach § 35 Abs 1 (bis dahin die Straßenkunstverordnung 2012, § 47 Abs 8, nicht
+  modelliert); ob die Darbietung darunter fällt, ist deshalb eine Wertung (`Veranstaltung.strassenkunst`).
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), Landesrecht Wien, CC BY 4.0.
 
@@ -101,8 +111,8 @@ dieses Moduls:
   des § 6 Abs 2 Z 1 und 2 des Gesetzes von 1971 als solche (Abs 9). Übergangsbestimmungen einzelner Novellen sind nicht abgefragt.
 * Die Ausnahmen des § 2 Abs 1 und 2 einzeln, die Anmeldung und das Verfahren (§§ 16 bis 20, siehe `WrVG.Verfahren`), die
   Eignungsfeststellung, Einzel- und Dauerveranstaltungen (§ 3 Abs 4), die Pflichten bei „sonstigen“ Veranstaltungen (§ 3 Abs 3).
-* Die Ausnahme des § 15 Abs 6 (Kinderunterhaltungsapparate, rein mechanische Geräte, Apparate zum sportlichen Wettbewerb: weder
-  Anmeldung noch Anzeige) ist nicht modelliert; `anmeldepflichtW` und `anzeigepflichtW` beantworten solche Geräte nicht.
+* Die Bedingungen, unter denen Straßenkunst dargeboten werden darf (Verordnung nach § 35 Abs 1, Platzkarten, Alter, keine Gegenleistung,
+  § 35 Abs 1 bis 3).
 * **Lesart:** Dass eine Veranstaltung, die keinen der drei Fälle des § 1 Abs 2 erfüllt, nicht öffentlich ist, sagt § 1 Abs 2 nicht
   ausdrücklich („Öffentlich … sind Veranstaltungen, …“ ist seinem Wortlaut nach eine Aufzählung); das Modell liest sie als
   abschließend. Lesart: § 5 Z 2 (bewilligte mobile Anlagen, Beispiel Zirkusbetriebe) und § 4 Abs 2 Z 7 (Zirkusvorführungen) überschneiden sich; das Modell lässt § 4 vorgehen, eine Zirkusvorführung ist also nie nur anzeigepflichtig (`aufstellungBewilligteMobileAnlage` ist nicht an `imUmherziehen` gekoppelt). Ebenso liest es die drei Schwellen des § 4 Abs 1 als voneinander unabhängige Eingaben (eine Personenzahl in
@@ -120,6 +130,10 @@ open Grundlagen.Wertung Grundlagen.Wertung.Wertung
 /-- Eine geplante Veranstaltung in Wien mit den Tatsachen und Wertungen, die §§ 1 bis 5 Wr. VG für ihre Einordnung verlangen.
     Alle Tatsachen sind Pflichtfelder; die Wertungen sind `offen`, bis jemand sie trifft. -/
 structure Veranstaltung where
+  /-- Tag der Veranstaltung: nur ab dem 1. Juli 2025 (Fassung der §§ 4 und 5 seit der Novelle) gibt es eine Antwort. -/
+  am : Grundlagen.Datum
+  /-- § 35: Die Darbietung ist Straßenkunst im Sinne der Verordnung nach § 35 Abs 1 (Wertung). -/
+  strassenkunst : Wertung := .offen
   /-- § 1 Abs 2 Z 1: allgemein zugänglich. -/
   allgemeinZugaenglich : Bool
   /-- § 1 Abs 2 Z 2: gegenüber einem unbestimmten Personenkreis beworben. -/
@@ -188,6 +202,9 @@ structure Veranstaltung where
   aufstellungBewilligteMobileAnlage : Bool
   /-- § 5 Z 3: Aufstellung von Unterhaltungsspielapparaten im Rahmen einer Bewilligung nach § 13 Abs 1 Z 2. -/
   aufstellungSpielapparate : Bool
+  /-- § 15 Abs 6: Es werden ausschließlich Kinderunterhaltungsapparate, rein mechanische Geräte oder Apparate zum Zweck des sportlichen
+      Wettbewerbs aufgestellt (dann löst die Aufstellung keine Anmeldung und keine Anzeige aus). -/
+  nurApparateNachAbs6 : Bool
   /-- § 5 Z 4: Die Anlage steht in einem Volksbelustigungsort (§ 36). -/
   inVolksbelustigungsort : Bool
 
@@ -196,7 +213,7 @@ namespace Veranstaltung
 /-- Ein Muster ohne jede Eigenschaft, dessen Wertungen alle verneint sind, damit Beispiele nur die Felder nennen müssen, auf die
     es ankommt. Keine Voreinstellung der Struktur, nur eine Vorlage für Beispiele und Tests. -/
 def muster : Veranstaltung :=
-  { allgemeinZugaenglich := true, beworben := true, mitgliedschaftNurFuerTeilnahme := false,
+  { am := ⟨2027, 1, 1⟩, strassenkunst := .nein, nurApparateNachAbs6 := false, allgemeinZugaenglich := true, beworben := true, mitgliedschaftNurFuerTeilnahme := false,
     familienfeier := false, firmenfeierImBetrieb := false, geladeneGaesteImHaushalt := false,
     ausnahmeAbs1Abs2 := .nein, betriebsanlageMitGenehmigung := .nein, buschenschankMusik := .nein,
     gleichzeitigGesamt := 0, gleichzeitigInRaeumenOderZelten := 0, gleichzeitigUnterErdgeschoss := 0,
@@ -219,6 +236,17 @@ def oeffentlich (v : Veranstaltung) : Bool :=
 /-- **§ 2 Abs 3 und 4:** Betriebsanlage mit Genehmigung oder traditionelle Buschenschankmusik: weder Eignungsfeststellung noch
     Anmeldung noch Anzeige. -/
 def befreit (v : Veranstaltung) : Wertung := oder v.betriebsanlageMitGenehmigung v.buschenschankMusik
+
+/-- Sind die Zahlen überhaupt möglich (unter dem Erdgeschoß ⊂ Räume oder Zelte ⊂ insgesamt, Theaterbesucher ⊂ insgesamt, Grenzwerte
+    im Freien nur bei Musik im Freien)? -/
+def plausibel (v : Veranstaltung) : Bool :=
+  decide (v.gleichzeitigUnterErdgeschoss ≤ v.gleichzeitigInRaeumenOderZelten) &&
+    decide (v.gleichzeitigInRaeumenOderZelten ≤ v.gleichzeitigGesamt) &&
+    (!v.theater || decide (v.theaterGleichzeitig ≤ v.gleichzeitigGesamt)) &&
+    (!v.musikFreiesGrenzwertUeberschritten || v.musikImFreienOderZelt)
+
+/-- Beantwortet das Modell die Veranstaltung: Stichtag ab 1. Juli 2025 und mögliche Zahlen. -/
+def beantwortbar (v : Veranstaltung) : Bool := Geltung.seit2025 v.am && v.plausibel
 
 /-- **§ 4 Abs 1:** Eine der drei Schwellen (300 gesamt, 200 in Räumen oder Zelten, 120 unter dem Erdgeschoß; jeweils „oder mehr“)
     ist erreicht. -/
@@ -253,7 +281,9 @@ def anmeldeGrundW (v : Veranstaltung) : Wertung :=
     (§ 2 Abs 3 und 4), nicht unter eine Ausnahme nach § 2 Abs 1 und 2 fällt und einen Fall des § 4 Abs 1 oder Abs 2 erfüllt. Die
     Verknüpfung ist die dreiwertige Logik von `Grundlagen.Wertung`. -/
 def anmeldepflichtW (v : Veranstaltung) : Wertung :=
-  und (ofBool v.oeffentlich) (und (nicht v.befreit) (und (nicht v.ausnahmeAbs1Abs2) v.anmeldeGrundW))
+  if v.beantwortbar then
+    und (ofBool v.oeffentlich) (und (nicht v.strassenkunst) (und (nicht v.befreit) (und (nicht v.ausnahmeAbs1Abs2) v.anmeldeGrundW)))
+  else .offen
 
 /-- **§ 5 (Anzeigepflicht):** Muss der Behörde angezeigt werden? `ja`, wenn die Veranstaltung öffentlich, nicht befreit und nicht
     ausgenommen ist und einen Fall des § 5 erfüllt: Z 1 Musik im Freien oder in Zelten ohne bereits festgestellte Eignung der Stätte,
@@ -262,11 +292,14 @@ def anmeldepflichtW (v : Veranstaltung) : Wertung :=
     Vorbehalt (§ 14 Abs 3, § 15 Abs 3, § 36 Abs 4). Gegenlesart: § 3 Abs 1 teilt in anmelde- und anzeigepflichtige Veranstaltungen ein,
     als schlössen sie einander aus; dieser Lesart folgt das Modell nicht. -/
 def anzeigepflichtW (v : Veranstaltung) : Wertung :=
-  und (ofBool v.oeffentlich)
-    (und (und (nicht v.befreit) (nicht v.ausnahmeAbs1Abs2))
-      (oder (und (ofBool (v.musikImFreienOderZelt && !v.staetteGeeignetFestgestellt)) (nicht v.anmeldeGrundW))
-        (oder (ofBool (v.aufstellungBewilligteMobileAnlage || v.aufstellungSpielapparate))
-          v.einfacherBauImVolksbelustigungsort)))
+  if v.beantwortbar then
+    und (ofBool v.oeffentlich)
+      (und (nicht v.strassenkunst)
+        (und (und (nicht v.befreit) (nicht v.ausnahmeAbs1Abs2))
+          (oder (und (ofBool (v.musikImFreienOderZelt && !v.staetteGeeignetFestgestellt)) (nicht v.anmeldeGrundW))
+            (oder (ofBool (v.aufstellungBewilligteMobileAnlage || (v.aufstellungSpielapparate && !v.nurApparateNachAbs6)))
+              v.einfacherBauImVolksbelustigungsort))))
+  else .offen
 
 end Veranstaltung
 
@@ -281,59 +314,71 @@ open Veranstaltung
 theorem anmeldepflicht_monoton (v v' : Veranstaltung)
     (h1 : v.ausnahmeAbs1Abs2 ⊑ v'.ausnahmeAbs1Abs2) (h2 : v.musikRaumBelaestigung ⊑ v'.musikRaumBelaestigung)
     (h3 : v.einfacherBau ⊑ v'.einfacherBau) (h4 : v.besonderesGefahrenpotenzial ⊑ v'.besonderesGefahrenpotenzial)
-    (h5 : v.besondereSachkenntnisse ⊑ v'.besondereSachkenntnisse)
+    (h5 : v.besondereSachkenntnisse ⊑ v'.besondereSachkenntnisse) (h6 : v.strassenkunst ⊑ v'.strassenkunst)
+    (hp : v.beantwortbar = v'.beantwortbar)
     (hf : v.oeffentlich = v'.oeffentlich) (hb : v.befreit = v'.befreit) (hs : v.schwelleAbs1 = v'.schwelleAbs1)
     (hz : v.festerFallAbs2 = v'.festerFallAbs2) (hu : v.imUmherziehen = v'.imUmherziehen)
     (hsch : v.schaustellereinrichtung = v'.schaustellereinrichtung) (hv : v.inVolksbelustigungsort = v'.inVolksbelustigungsort) :
     v.anmeldepflichtW ⊑ v'.anmeldepflichtW := by
   unfold anmeldepflichtW anmeldeGrundW schaustellereiAbs2Z5 einfacherBauImVolksbelustigungsort
-  rw [hf, hb, hs, hz, hu, hsch, hv]
-  exact und_mono (verfeinert_refl _) (und_mono (verfeinert_refl _)
-    (und_mono (nicht_mono h1)
-      (oder_mono (verfeinert_refl _)
-        (oder_mono h2 (oder_mono (und_mono (verfeinert_refl _) (nicht_mono (und_mono (verfeinert_refl _) h3)))
-          (oder_mono h4 h5))))))
+  rw [hp, hf, hb, hs, hz, hu, hsch, hv]
+  split
+  · exact und_mono (verfeinert_refl _) (und_mono (nicht_mono h6) (und_mono (verfeinert_refl _)
+      (und_mono (nicht_mono h1)
+        (oder_mono (verfeinert_refl _)
+          (oder_mono h2 (oder_mono (und_mono (verfeinert_refl _) (nicht_mono (und_mono (verfeinert_refl _) h3)))
+            (oder_mono h4 h5)))))))
+  · exact verfeinert_refl _
 
-/-- **Satz (feststehend schlägt offen):** Ist die Veranstaltung öffentlich, nicht befreit und nicht ausgenommen und steht ein fester
+/-- **Satz (feststehend schlägt offen):** Ist die Veranstaltung beantwortbar, keine Straßenkunst, öffentlich, nicht befreit und nicht ausgenommen und steht ein fester
     Fall des § 4 Abs 1 oder Abs 2 fest, ist die Anmeldepflicht `ja`, gleichgültig, wie die Wertungen zu Lärm, einfachem Bau, Gefahrenpotenzial und Sachkenntnissen ausgehen. -/
-theorem anmeldepflicht_feststehend_schlaegt_offen (v : Veranstaltung) (ho : v.oeffentlich = true) (hb : v.befreit = .nein)
+theorem anmeldepflicht_feststehend_schlaegt_offen (v : Veranstaltung) (hp : v.beantwortbar = true) (hk : v.strassenkunst = .nein)
+    (ho : v.oeffentlich = true) (hb : v.befreit = .nein)
     (hn : v.ausnahmeAbs1Abs2 = .nein) (hf : v.schwelleAbs1 = true ∨ v.festerFallAbs2 = true) :
     v.anmeldepflichtW = .ja := by
   unfold anmeldepflichtW anmeldeGrundW
   have hfest : (v.schwelleAbs1 || v.festerFallAbs2) = true := by
     rcases hf with h | h <;> simp [h]
-  rw [ho, hb, hn, hfest]
+  rw [hp, hk, ho, hb, hn, hfest]
   simp [und, oder, nicht, ofBool]
+
+/-- **Satz (Straßenkunst):** Straßenkunst ist nie anmelde- oder anzeigepflichtig (§ 35 Abs 4), sobald die Veranstaltung beantwortbar ist. -/
+theorem strassenkunst_nie_pflichtig (v : Veranstaltung) (hp : v.beantwortbar = true) (hk : v.strassenkunst = .ja) :
+    v.anmeldepflichtW = .nein ∧ v.anzeigepflichtW = .nein := by
+  unfold anmeldepflichtW anzeigepflichtW
+  rw [hp, hk]
+  cases v.oeffentlich <;> simp [und, nicht, ofBool]
 
 /-- **Satz (Ausnahme offen):** Ist eine öffentliche, nicht befreite Veranstaltung an einer festen Schwelle oder in einem festen Fall
     und die Ausnahme nach § 2 Abs 1 und 2 offen, ist die Anmeldepflicht `offen`: Auch bei 5 000 Personen (fester Fall des Abs 1) steht sie erst fest, wenn die Ausnahme entschieden ist. -/
-theorem ausnahme_offen_laesst_anmeldung_offen (v : Veranstaltung) (ho : v.oeffentlich = true) (hb : v.befreit = .nein)
+theorem ausnahme_offen_laesst_anmeldung_offen (v : Veranstaltung) (hp : v.beantwortbar = true) (hk : v.strassenkunst = .nein)
+    (ho : v.oeffentlich = true) (hb : v.befreit = .nein)
     (hn : v.ausnahmeAbs1Abs2 = .offen) (hf : v.schwelleAbs1 = true ∨ v.festerFallAbs2 = true) :
     v.anmeldepflichtW = .offen := by
   unfold anmeldepflichtW anmeldeGrundW
   have hfest : (v.schwelleAbs1 || v.festerFallAbs2) = true := by
     rcases hf with h | h <;> simp [h]
-  rw [ho, hb, hn, hfest]
+  rw [hp, hk, ho, hb, hn, hfest]
   simp [und, oder, nicht, ofBool]
 
 /-- **Satz (§ 1 Abs 3, nicht öffentlich „jedenfalls“):** Eine Familienfeier, eine Firmenfeier im Betrieb oder eine Feier im privaten
     Haushalt ist für jede Besucherzahl und jede Ausgestaltung nicht anmeldepflichtig und nicht anzeigepflichtig. -/
-theorem nicht_oeffentlich_nie_anmeldepflichtig (v : Veranstaltung)
+theorem nicht_oeffentlich_nie_anmeldepflichtig (v : Veranstaltung) (hp : v.beantwortbar = true)
     (h : v.familienfeier = true ∨ v.firmenfeierImBetrieb = true ∨ v.geladeneGaesteImHaushalt = true) :
     v.anmeldepflichtW = .nein ∧ v.anzeigepflichtW = .nein := by
   have ho : v.oeffentlich = false := by
     unfold oeffentlich
     rcases h with h | h | h <;> simp [h]
   unfold anmeldepflichtW anzeigepflichtW
-  rw [ho]
+  rw [hp, ho]
   simp [und, ofBool]
 
 /-- **Satz (§ 2 Abs 3 und 4):** Steht die Befreiung fest, ist die Veranstaltung weder anmelde- noch anzeigepflichtig. -/
-theorem befreit_nie_anmeldepflichtig (v : Veranstaltung) (h : v.befreit = .ja) :
+theorem befreit_nie_anmeldepflichtig (v : Veranstaltung) (hp : v.beantwortbar = true) (h : v.befreit = .ja) :
     v.anmeldepflichtW = .nein ∧ v.anzeigepflichtW = .nein := by
   unfold anmeldepflichtW anzeigepflichtW
-  rw [h]
-  cases v.oeffentlich <;> simp [und, nicht, ofBool]
+  rw [hp, h]
+  cases v.oeffentlich <;> cases v.strassenkunst <;> simp [und, nicht, ofBool]
 
 /-- **Satz (§ 5 Z 1):** Wo nur die Musik im Freien (Z 1) in Betracht kommt (keine Aufstellung nach Z 2 bis 4), ist eine Veranstaltung nie
     zugleich anmelde- und anzeigepflichtig. -/
@@ -343,6 +388,12 @@ theorem musik_nie_beide (v : Veranstaltung) (h2 : v.aufstellungBewilligteMobileA
   unfold anmeldepflichtW at ha
   unfold anzeigepflichtW einfacherBauImVolksbelustigungsort at hz
   rw [h2, h3, h4] at hz
+  simp only [Bool.false_and, Bool.or_self] at hz
+  split at ha
+  case isFalse => exact absurd ha (by decide)
+  case isTrue hp =>
+  rw [ite_eq_left hp] at hz
+  generalize nicht v.strassenkunst = s at ha hz
   generalize ofBool v.oeffentlich = a at ha hz
   generalize nicht v.befreit = f at ha hz
   generalize nicht v.ausnahmeAbs1Abs2 = b at ha hz
@@ -350,11 +401,11 @@ theorem musik_nie_beide (v : Veranstaltung) (h2 : v.aufstellungBewilligteMobileA
   generalize ofBool (v.musikImFreienOderZelt && !v.staetteGeeignetFestgestellt) = m at hz
   generalize v.einfacherBau = e at hz
   revert ha hz
-  cases a <;> cases f <;> cases b <;> cases g <;> cases m <;> cases e <;> decide
+  cases a <;> cases s <;> cases f <;> cases b <;> cases g <;> cases m <;> cases e <;> decide
 
 /-- **Satz (feststehend schlägt offen, Anzeige):** Steht ein fester Fall des § 4 fest und kommt nur Z 1 in Betracht, ist die Veranstaltung
     nicht anzeigepflichtig, auch wenn Befreiung und Ausnahme offen sind. -/
-theorem anzeigepflicht_feststehend_nein (v : Veranstaltung) (h2 : v.aufstellungBewilligteMobileAnlage = false)
+theorem anzeigepflicht_feststehend_nein (v : Veranstaltung) (hp : v.beantwortbar = true) (h2 : v.aufstellungBewilligteMobileAnlage = false)
     (h3 : v.aufstellungSpielapparate = false) (h4 : v.inVolksbelustigungsort = false)
     (hf : v.schwelleAbs1 = true ∨ v.festerFallAbs2 = true) : v.anzeigepflichtW = .nein := by
   have hg : v.anmeldeGrundW = .ja := by
@@ -364,12 +415,14 @@ theorem anzeigepflicht_feststehend_nein (v : Veranstaltung) (h2 : v.aufstellungB
     rw [hfest]
     simp [oder, ofBool]
   unfold anzeigepflichtW einfacherBauImVolksbelustigungsort
-  rw [hg, h2, h3, h4]
+  rw [hp, hg, h2, h3, h4]
+  simp only [Bool.false_and, Bool.or_self]
   generalize v.befreit = f
   generalize v.ausnahmeAbs1Abs2 = b
+  generalize v.strassenkunst = s
   generalize ofBool (v.musikImFreienOderZelt && !v.staetteGeeignetFestgestellt) = m
   generalize v.einfacherBau = e
-  cases v.oeffentlich <;> cases f <;> cases b <;> cases m <;> cases e <;> decide
+  cases v.oeffentlich <;> cases s <;> cases f <;> cases b <;> cases m <;> cases e <;> decide
 
 /-- **Satz (§ 4 Abs 1 Z 1):** Ist bei `n` Personen eine Schwelle des Abs 1 erreicht, dann auch bei `m ≥ n` (nur die Schwelle, nicht die
     Anmeldepflicht insgesamt). -/
@@ -391,20 +444,20 @@ theorem grenze_gesamt_300 :
 
 /-- § 4 Abs 1 Z 2: 200 Personen in Räumen oder Zelten sind anmeldepflichtig, 199 nicht. -/
 theorem grenze_raeume_200 :
-    ({ muster with gleichzeitigInRaeumenOderZelten := 199 }.anmeldepflichtW = .nein) ∧
-    ({ muster with gleichzeitigInRaeumenOderZelten := 200 }.anmeldepflichtW = .ja) := by
+    ({ muster with gleichzeitigGesamt := 199, gleichzeitigInRaeumenOderZelten := 199 }.anmeldepflichtW = .nein) ∧
+    ({ muster with gleichzeitigGesamt := 200, gleichzeitigInRaeumenOderZelten := 200 }.anmeldepflichtW = .ja) := by
   decide
 
 /-- § 4 Abs 1 Z 3: 120 Personen in Räumen unter dem Erdgeschoß sind anmeldepflichtig, 119 nicht. -/
 theorem grenze_keller_120 :
-    ({ muster with gleichzeitigUnterErdgeschoss := 119 }.anmeldepflichtW = .nein) ∧
-    ({ muster with gleichzeitigUnterErdgeschoss := 120 }.anmeldepflichtW = .ja) := by
+    ({ muster with gleichzeitigGesamt := 119, gleichzeitigInRaeumenOderZelten := 119, gleichzeitigUnterErdgeschoss := 119 }.anmeldepflichtW = .nein) ∧
+    ({ muster with gleichzeitigGesamt := 120, gleichzeitigInRaeumenOderZelten := 120, gleichzeitigUnterErdgeschoss := 120 }.anmeldepflichtW = .ja) := by
   decide
 
 /-- § 4 Abs 2 Z 1: Ein Theater mit 50 Besucherinnen und Besuchern ist nicht anmeldepflichtig („mehr als 50“), eines mit 51 schon. -/
 theorem grenze_theater_50 :
-    ({ muster with theater := true, theaterGleichzeitig := 50 }.anmeldepflichtW = .nein) ∧
-    ({ muster with theater := true, theaterGleichzeitig := 51 }.anmeldepflichtW = .ja) := by
+    ({ muster with theater := true, theaterGleichzeitig := 50, gleichzeitigGesamt := 50 }.anmeldepflichtW = .nein) ∧
+    ({ muster with theater := true, theaterGleichzeitig := 51, gleichzeitigGesamt := 51 }.anmeldepflichtW = .ja) := by
   decide
 
 /-! ## Nicht-Leerheit: jeder Ausgang jeder Entscheidung -/
@@ -471,7 +524,7 @@ theorem beispiel_anzeige_bei_offener_ausnahme :
 
 /-- Beispiel (Ausnahme offen): Ein öffentliches Fest mit 400 Personen, bei dem offen ist, ob es unter eine Ausnahme nach § 2 Abs 1
     und 2 fällt: Die Anmeldepflicht ist offen. -/
-theorem beispiel_ausnahme_offen :
+theorem beispiel_ausnahme_offen_wrvg :
     { muster with gleichzeitigGesamt := 400, ausnahmeAbs1Abs2 := .offen }.anmeldepflichtW = .offen ∧
     { muster with gleichzeitigGesamt := 400, ausnahmeAbs1Abs2 := .ja }.anmeldepflichtW = .nein := by
   decide
@@ -486,6 +539,22 @@ example : { muster with aufstellungBewilligteMobileAnlage := true, gleichzeitigG
 example : { muster with aufstellungSpielapparate := true, gleichzeitigGesamt := 300 }.anmeldepflichtW = .ja ∧
     { muster with aufstellungSpielapparate := true, gleichzeitigGesamt := 300 }.anzeigepflichtW = .ja := by decide
 
+set_option maxRecDepth 100000 in
+/-- Beispiel (Stichtag, Straßenkunst, Spielapparate nach § 15 Abs 6, unmögliche Zahlen): Vor dem 1. Juli 2025 und bei mehr Personen in
+    Räumen als insgesamt gibt es keine Antwort; Straßenmusik ist weder anmelde- noch anzeigepflichtig, ungeklärt bleibt sie offen; rein
+    mechanische Geräte lösen die Anzeige nach § 5 Z 3 nicht aus. -/
+theorem beispiel_stichtag_und_strassenkunst :
+    { muster with am := ⟨2025, 6, 30⟩, gleichzeitigGesamt := 400 }.anmeldepflichtW = .offen ∧
+    { muster with am := ⟨2025, 7, 1⟩, gleichzeitigGesamt := 400 }.anmeldepflichtW = .ja ∧
+    { muster with gleichzeitigGesamt := 100, gleichzeitigInRaeumenOderZelten := 200 }.anmeldepflichtW = .offen ∧
+    { muster with musikImFreienOderZelt := true, strassenkunst := .ja }.anzeigepflichtW = .nein ∧
+    { muster with musikImFreienOderZelt := true, strassenkunst := .offen }.anzeigepflichtW = .offen ∧
+    { muster with aufstellungSpielapparate := true }.anzeigepflichtW = .ja ∧
+    { muster with aufstellungSpielapparate := true, nurApparateNachAbs6 := true }.anzeigepflichtW = .nein := by decide
+
+example : { muster with strassenkunst := .ja, gleichzeitigGesamt := 400 }.anmeldepflichtW = .nein :=
+  (strassenkunst_nie_pflichtig _ (by decide) rfl).1
+
 /-! ## Die allgemeinen Sätze an Daten -/
 
 /-- Ein öffentliches Fest mit 400 Personen. -/
@@ -493,18 +562,24 @@ def beispielFest : Veranstaltung := { muster with gleichzeitigGesamt := 400 }
 
 example : beispielFest.anmeldepflichtW ⊑ beispielFest.anmeldepflichtW :=
   anmeldepflicht_monoton _ _ (verfeinert_refl _) (verfeinert_refl _) (verfeinert_refl _) (verfeinert_refl _) (verfeinert_refl _)
-    rfl rfl rfl rfl rfl rfl rfl
+    (verfeinert_refl _) rfl rfl rfl rfl rfl rfl rfl rfl
 example : beispielFest.anmeldepflichtW = .ja :=
-  anmeldepflicht_feststehend_schlaegt_offen _ rfl rfl rfl (Or.inl rfl)
+  anmeldepflicht_feststehend_schlaegt_offen _ (by decide) rfl rfl rfl rfl (Or.inl rfl)
 example : { beispielFest with ausnahmeAbs1Abs2 := .offen }.anmeldepflichtW = .offen :=
-  ausnahme_offen_laesst_anmeldung_offen _ rfl rfl rfl (Or.inl rfl)
+  ausnahme_offen_laesst_anmeldung_offen _ (by decide) rfl rfl rfl rfl (Or.inl rfl)
 example : { beispielFest with familienfeier := true }.anmeldepflichtW = .nein :=
-  (nicht_oeffentlich_nie_anmeldepflichtig _ (Or.inl rfl)).1
+  (nicht_oeffentlich_nie_anmeldepflichtig _ (by decide) (Or.inl rfl)).1
 example : { beispielFest with buschenschankMusik := .ja }.anzeigepflichtW = .nein :=
-  (befreit_nie_anmeldepflichtig _ rfl).2
+  (befreit_nie_anmeldepflichtig _ (by decide) rfl).2
 example : ¬ (beispielFest.anmeldepflichtW = .ja ∧ beispielFest.anzeigepflichtW = .ja) := musik_nie_beide _ rfl rfl rfl
-example : beispielFest.anzeigepflichtW = .nein := anzeigepflicht_feststehend_nein _ rfl rfl rfl (Or.inl rfl)
+example : beispielFest.anzeigepflichtW = .nein := anzeigepflicht_feststehend_nein _ (by decide) rfl rfl rfl (Or.inl rfl)
 example : { muster with gleichzeitigGesamt := 450 }.schwelleAbs1 = true :=
   schwelle_mono_besucher muster 300 450 (by decide) (by decide)
+
+/-! ## Grenzfälle -/
+
+/-- Mehr Theaterbesucher als Besucher insgesamt sind nicht möglich; vor dem 1. Juli 2025 antwortet auch die Anzeigepflicht nicht. -/
+example : { muster with theater := true, theaterGleichzeitig := 60 }.plausibel = false := by decide
+example : { muster with am := ⟨2025, 6, 30⟩ }.anzeigepflichtW = .offen := by decide
 
 end AustrianLawLean.WrVG.Anmeldung
