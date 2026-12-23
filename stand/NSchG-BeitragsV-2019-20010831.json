@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20010831",
+  "indizes": [
+    "60/04 Arbeitsrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "NSchG-BeitragsV 2019",
+      "gesetzesnummer": "20010831",
+      "art": "Art",
+      "nummer": "1",
+      "dokumentnummer": "NOR40219506",
+      "hash": "sha256:7eebb2f3cf96bb1e34129f60e2a61564661353e9d791106a1f8083fb19b5700e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/NSchG/Monat.lean"
+      ]
+    }
+  ]
+}
