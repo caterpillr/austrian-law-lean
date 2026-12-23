@@ -33,12 +33,14 @@ Zuordnung steht als „siehe Modul“ in den neuen Modulen. `Anteile` und `Steue
 * **§ 1 Abs 2:** Bei bloßer Nutzung zählen nur besondere Umstände (VwGH 2004/16/0250, 2006/16/0004).
 * **§ 1 Abs 4:** Gleiche Vertragspartner und dasselbe Grundstück als Voraussetzung (VwGH 2001/16/0477, 98/16/0377); ein älterer Rechtssatz zur
   Treuhand steht dagegen (Spannung im Modul). Für nicht genannte Paare: „nicht geregelt“.
-* **§ 1 Abs 5 bis 30. Juni 2025:** Nur die Unternehmensgruppe ist genannt; ein Einzelerwerber ohne Gruppe bleibt offen.
+* **§ 1 Abs 5 bis 30. Juni 2025:** Nur die Unternehmensgruppe ist genannt; ein Einzelerwerber ohne Gruppe bleibt offen, weder Gruppe noch derselbe
+  Erwerber kürzt nicht. Die Fassung 2018 (Abs 2a und 3) knüpft mangels Anwendungsregel an die Entstehung der Steuerschuld an.
+* **§ 1 Abs 3 Z 8 von August 2018 bis Juni 2025:** nur der Erwerb nach Abs 1 oder 2 (Wortlaut, ErläutRV 190 BlgNR 26. GP ‚nur dann‘).
 * **§ 3 Abs 1 Z 2 lit d dritter Teilstrich:** übertragenes Viertel oder Beteiligung des Übergebers: beide Lesarten, offen bei Abweichung.
 * **§ 3 Abs 1 Z 2 lit c Satz 2:** Verhältnis entgeltlich zu Grundstückswert; Cent abgerundet.
 * **§ 3 Abs 1 Z 2 lit f:** Ende der fünf Jahre: der Tag zählt, die Verschiebung nach § 108 Abs 3 BAO bleibt offen (wie § 17).
 * **§ 3 Abs 1 Z 7 und 7a über 150 m²:** befreit im Verhältnis 150 zur Fläche (keine Entscheidung gefunden).
-* **§ 3 Abs 1 Z 7 Satz 2:** Am letzten Tag der fünf weiteren Jahre: offen.
+* **§ 3 Abs 1 Z 7 Satz 2:** Ende der fünf Jahre wie bei Z 2; die fehlende Aufgabe der alten Rechte ist erst nach Ablauf der Dreimonatsfrist entscheidend.
 * **§ 3 Abs 2:** sachenrechtliche oder wirtschaftliche Einheit (VfGH B 371/92 gegen VwGH).
 * **§ 3 Abs 1 Z 3:** teilentgeltlich offen.
 
@@ -52,15 +54,19 @@ Zuordnung steht als „siehe Modul“ in den neuen Modulen. `Anteile` und `Steue
 | Z 3 | § 18 Abs 2q, Entstehung ab 2016 | davor `none` |
 | Z 4 | § 18 Abs 2t Z 2, ab 2020 | davor `none` |
 | Z 7 | 2016 „soweit“; ab 1. 6. 2014 (§ 18 Abs 2m) „höchstens 150 m²“ samt alter Bemessung | davor nicht gerechnet |
-| Z 7a | § 18 Abs 2p Satz 2, Tod ab 2016 | Schenkung auf den Todesfall 2016 bis 2018 offen |
+| Z 7a | § 18 Abs 2p Satz 2, Tod ab 2016; § 18 Abs 2r ab 15. 8. 2018 | Schenkung auf den Todesfall bei Tod vor dem 15. 8. 2018 nicht befreit |
 | Z 8, 9 | § 18 Abs 2m, ab 1. 6. 2014 | davor `none` |
 | Abs 1 Z 3 bis 5, Abs 2, § 3 Z 5, 6, Abs 2 | Wortlaut ab 2002 gleich | ohne Stichtag |
-| Abs 4 Satz 3 | ab 2016 Bemessungsgrundlage, davor Gegenleistung | gerechnet |
-| Abs 5 | ab 2016; ab 1. 7. 2025 Erwerber oder Erwerbergruppe | davor nicht geregelt |
+| Abs 4 Satz 3 | § 18 Abs 2p Satz 1, Verwirklichung oder Tod ab 2016 Bemessungsgrundlage, davor Gegenleistung | gerechnet |
+| Abs 5 | 2016 (Verwirklichung oder Tod); 15. 8. 2018 auch Abs 2a (Entstehung); 1. 7. 2025 Erwerber oder Erwerbergruppe (Entstehung) | vor 2016 nicht geregelt |
 | Abs 3 Z 5 | ab 1. 7. 2025 | davor nein |
+| Abs 3 Z 2 Schlussteil, Z 3 Satz 2 | ab 1. 7. 2025 (Entstehung) | davor kein Ergebnis |
+| Abs 3 Z 8 | ab 1. 7. 2025 auch selbst hergestellt; 15. 8. 2018 nur Erwerb nach Abs 1 oder 2 | vor dem 15. 8. 2018 kein Ergebnis |
+| Abs 3 Z 9 | ab 1. 7. 2025 | davor offen |
+| Z 2 lit f (Nacherhebung) | Erwerb ab 2016 | davor kein Ergebnis |
 
-`Uebergang` regelt die Stichtage; neue Regeln sind dort nicht angefügt (§ 18 Abs 2w letzter Satz wird in `Mehrfacherwerb` angewendet,
-2p Satz 6 in `Gesellschaftsgrundstueck`); der Kopf von `Uebergang` nennt jetzt, wo sie stehen.
+`Uebergang` regelt die Stichtage; neu ist dort nur die Regel zu § 18 Abs 2r (15. August 2018). § 18 Abs 2w Satz 8 wird in `Mehrfacherwerb`, 2p Satz 6
+und 2w Satz 7 in `Gesellschaftsgrundstueck` angewendet.
 
 ## Rechtsprechung
 
@@ -75,6 +81,8 @@ geholt; gelesen wurden die zu den gerechneten Stellen passenden. Zu §3 Abs1 Z7 
 * `Erklaerung` nimmt die Befreiung nach Z 1 lit b weiter als Eingabe.
 
 ## Mutation
+
+Stand vor der Review-Behebung; die danach geänderten Definitionen stehen im Review-Bericht, Abschnitt ‚Erledigung‘.
 
 `tools/mutiere.py`, `-j 1`, nach den Ergänzungen (Verwertungsbefugnis: erster Lauf, unverändert). Vorher 61 Überlebende, die Testlücken sind mit
 zusätzlichen Sätzen geschlossen.
@@ -100,14 +108,14 @@ Die Überlebenden sind gleichwertig oder ohne rechtlichen Gehalt:
 
 ## Geänderte Ergebnisse
 
-Keine: an bestehenden Funktionen wurden nur Kommentare geändert. Kein veröffentlichtes Ergebnis ändert sich.
+Keine veröffentlichten: `Uebergang` erhielt eine zusätzliche Regel (§ 18 Abs 2r), bestehende Ergebnisse bleiben. Die acht Module sind unveröffentlicht.
 
 ## Geänderte Signaturen
 
-Keine.
+Nur an den neuen Modulen (Review-Bericht, Abschnitt ‚Erledigung‘).
 
 ## Nicht geprüft
 
 * Gate, Vollbau, Website, Linkprüfung.
-* Die älteren Fassungen nur so weit, wie die Stichtage sie brauchen; der Zeitpunkt, ab dem die Schenkung auf den Todesfall in Z 7a steht.
+* Die älteren Fassungen nur so weit, wie die Stichtage sie brauchen.
 * OGH-Entscheidungen nur aus der Vorbereitung eingeordnet, nicht neu abgefragt.

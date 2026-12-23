@@ -245,7 +245,9 @@ theorem abs5_drei_fassungen :
     abs5 .abs2aAlt .abs3 .ja .ja ⟨2025, 7, 1⟩ none ⟨2025, 7, 1⟩ 100 300 = .bemessung 200 ∧
     abs5 .abs2aAlt .abs2aAlt .ja .ja ⟨2025, 7, 1⟩ none ⟨2025, 7, 1⟩ 100 300 = .nichtGeregelt ∧
     abs5 .abs1 .abs3 .ja .ja ⟨2026, 1, 1⟩ none ⟨2026, 1, 1⟩ 100 300 = .nichtGeregelt ∧
-    abs5 .abs3 .abs1 .ja .ja ⟨2026, 1, 1⟩ none ⟨2026, 1, 1⟩ 100 300 = .nichtGeregelt := by
+    abs5 .abs3 .abs1 .ja .ja ⟨2026, 1, 1⟩ none ⟨2026, 1, 1⟩ 100 300 = .nichtGeregelt ∧
+    abs5 .abs3 .abs1 .ja .ja ⟨2019, 1, 1⟩ none ⟨2019, 1, 1⟩ 100 300 = .nichtGeregelt ∧
+    abs5 .abs1 .abs2aAlt .ja .ja ⟨2019, 1, 1⟩ none ⟨2019, 1, 1⟩ 100 300 = .nichtGeregelt := by
   decide
 
 /-- Befund (Abs 5, wer zählt): Bis Juni 2025 kürzt die Unternehmensgruppe; ohne sie bleibt der Einzelerwerber offen, und weder Gruppe noch derselbe

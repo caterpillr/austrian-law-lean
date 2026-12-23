@@ -109,3 +109,44 @@ Gate, Vollbau, Mutation, Website, Links; ob die Sätze tatsächlich bauen; OGH-R
 ## Zahl je Klasse
 
 Klasse 1: 4. Klasse 2: 4. Klasse 3: 0. Klasse 4: 7.
+
+## Erledigung
+
+Alle 15 Befunde wurden am Normtext bzw. an der Entscheidung nachgeprüft und tragen. Gelesen: § 1 in den Fassungen bis 2015 (`NOR12049297`,
+ohne Abs 5), 2016 (`NOR40173902`) und 2018 (`NOR40205216`), § 3 in den Fassungen 2016 (`NOR40178349`) und 2018 (`NOR40205217`), § 18, VwGH
+2001/16/0402 im Volltext, VwGH 98/16/0377 (Rechtssatz vom 9. 8. 2001), ErläutRV 190 BlgNR 26. GP.
+
+1. **Abs 5 mit Abs 2a.** Drei Fassungen (`fassungAbs5`, `paarAbs5`): 2016 bis 14. 8. 2018 nur Abs 3, bis 30. 6. 2025 Abs 2a und 3, danach Abs 3 mit
+   dem alten Abs 2a als früherem Vorgang. Der falsche Satz ist durch `abs5_drei_fassungen` ersetzt.
+2. **Stichtag 2016.** Verwirklichung oder Tod (§ 18 Abs 2p Satz 1) als Eingaben; auch `vergleichsmass` braucht den Tod (Schenkung auf den Todesfall
+   vor 2016, Tod danach). Die Fassung 2018 hat keine Anwendungsregel: Entstehung der Steuerschuld, als Lesart ausgewiesen (neue Regel
+   `jahressteuergesetz2018` in `Uebergang`; der Tag stammt aus den RIS-Fassungen).
+3. **Schenkung auf den Todesfall.** Ab 15. 8. 2018 befreit, davor nicht: Die Aufzählung 2016 ist abschließend, und die Materialien nennen das eine
+   Gesetzeslücke (‚kann derzeit weder … beansprucht werden‘). Eine Analogie ist nicht gerechnet.
+4. **Realteilung.** Neu `abs2Anwendbar`; bei Tausch und ohne Flächenteilung keine Zahl (`tausch_ohne_zahl`).
+5. **Stichtag 1. 7. 2025.** `gehoertZumVermoegen` (2018 bis 2025 nur Erwerb nach Abs 1 oder 2, davor kein Ergebnis), `abs3Anwendbar`
+   (Genossenschaft davor offen), `wertpapierboerse` und `vorrangig` (davor kein Ergebnis). `Anteile` und `Steuer` rufen keine der Funktionen auf.
+6. **Unnötig offen.** Weder Gruppe noch derselbe Erwerber kürzt nicht; offen bleibt nur der Einzelerwerber ohne Gruppe.
+7. **Fünf Jahre.** `Ehewohnung` benutzt `Betriebsfreibetrag.innerhalbFuenfJahren`; für die Anzeige gibt es nur noch `anzeigeFristEnde`.
+8. **Aufgabe der Rechte.** Während der Dreimonatsfrist nur offen.
+9. 25 250 Euro berichtigt. 10. Jahr und Datum im Zitat 98/16/0377 berichtigt. 11. Ro 2019/13/0022 als Entscheidung zu § 30 EStG bezeichnet.
+12. Marken: `abs2w/satz8` an `fruehereArtFuerAbs5`, `abs2p/satz6` und `abs2w/satz7` an `treuhandZurechnungAnzuwenden`; die
+    `@nicht-modelliert`-Zeilen dazu und zu `abs2r` sind entfallen.
+13. und 14. Fragen neu: beginnen mit ‚Offen‘ bzw. ‚Ja‘, mit Annahmen, Stand, Weg, Anzeige und Ausnahme der lit g.
+15. Lesart samt Gegenlesart im Kopf von `Betriebsfreibetrag`.
+
+Zusatz (Frage 9): `nacherhebung` gilt ab Erwerb 2016 (davor kein Ergebnis). `anzeigeFristEnde` ist eine reine Fristrechnung ohne Stichtag.
+
+**Geänderte Signaturen** (nur unveröffentlichte Module): `vergleichsmass`, `abs4` (+ Todestag), `abs5` (+ Verwirklichung, Todestag),
+`gehoertZumVermoegen`, `jeGrundstueck`, `abs3Anwendbar`, `wertpapierboerse`, `vorrangig` (+ Steuerschuld, teils `Option`),
+`fuenfJahreVerkuerzt` (+ Kalender), `nacherhebung` (`Option`); `anzeigeEnde` entfernt. `steuerpflichtigerWert` liefert bei Tausch `none`.
+
+**Mutation** (`tools/mutiere.py`, `-j 1`, nur die geänderten und neuen Definitionen): Mehrfacherwerb 66 gültig, 60 getötet, 6 überlebt (nach einem
+zusätzlichen Beispiel `paarAbs5` allein 22/22), Gesellschaftsgrundstueck 32/31, Realteilung 5/5, Ehewohnung 22/21, Betriebsfreibetrag 16/15,
+Uebergang 111/111. Die übrigen Überlebenden sind gleichwertig: vertauschte Argumente von `und` und `oder` (`nacherhebung`, `wertpapierboerse`,
+`abs4`) und der symmetrischen `paarAbs5`, drei Mutanten in einem Kommentar (`ab2016`), `wegfall` ohne Bezug (die erste Teilfrage ist dort schon
+offen oder bejaht). Ungültige Mutanten (Typfehler) zählen nicht.
+
+**Offen:** Rechtsprechung oder Verwaltungspraxis zur Schenkung auf den Todesfall vor dem 15. 8. 2018 nicht gesucht; Zugehörigkeit vor dem
+15. 8. 2018 nicht gerechnet; Gate, Vollbau, Website und Linkprüfung nicht gelaufen. Kein veröffentlichtes Ergebnis ändert sich, daher keine
+Zeile in den Korrekturen.
