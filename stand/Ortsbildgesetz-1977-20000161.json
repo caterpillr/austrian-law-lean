@@ -1,0 +1,93 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000161",
+  "indizes": [
+    "8040 Altstadterhaltung, Ortsbildschutz"
+  ],
+  "normen": [
+    {
+      "kurz": "Ortsbildgesetz 1977",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000161",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LST40013479",
+      "hash": "sha256:e895f43614703ddd19818b9ad00641e2bd7356714414a7422dff2a6feec4045a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Ortsbildgesetz 1977",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000161",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LST40002401",
+      "hash": "sha256:0493f0216beca47dcbb14388de1bb4162f8de17e36555c42ce23d16437e8736e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Ortsbildgesetz 1977",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000161",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LST40002403",
+      "hash": "sha256:dacd6d5bf4d138ae9a325fdab16c8db68929f380d3db2c845d7f8615899ee753",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Ortsbildgesetz 1977",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000161",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LST40002405",
+      "hash": "sha256:b3dc5c95f538d105b75e73c96f2973406cd767c04ef4e3a80614f60e6073fd13",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Ortsbildgesetz 1977",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000161",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LST40013480",
+      "hash": "sha256:895670d14e936dce4579cfa14c8b89ccdba1ee635c68bb0b611d8eeb642dcc9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "Ortsbildgesetz 1977",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000161",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LST40013485",
+      "hash": "sha256:b4510a367a61c239f5dd466adb49d991e5d565b143b0cb84bae406950ed57f2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/StmkOBG/Strafen.lean"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "10000150",
+  "indizes": [
+    "41 Sanitätsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "K-RDG",
+      "gesetzesnummer": "10000150",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LKT40010106",
+      "hash": "sha256:d053fb167193ad916cee82e359167d5eb2346123f0052f3b9fc3497bc9b8e10a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnRDG/Rettungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "K-RDG",
+      "gesetzesnummer": "10000150",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LKT40019796",
+      "hash": "sha256:98a06caab358a36835153b64ebfe36c1f410d3a6fb177d51cb6e4a6ce91ea9c8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnRDG/Rettungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "K-RDG",
+      "gesetzesnummer": "10000150",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9a",
+      "dokumentnummer": "LKT40019797",
+      "hash": "sha256:353814eee843d09df30e09557cdedfafce41e68ec2dd3cd976c2d286cc8be9b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnRDG/Rettungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "K-RDG",
+      "gesetzesnummer": "10000150",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "9b",
+      "dokumentnummer": "LKT40019795",
+      "hash": "sha256:55971b93ae315f8daa7415466307acb32c0305e192ac1f40a5a5a77a99a36645",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnRDG/Rettungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "K-RDG",
+      "gesetzesnummer": "10000150",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LKT12002250",
+      "hash": "sha256:6f41ad2d06e16187651088e1cbbc6c57541df52dc554c0b65ef7f01872d496fa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/KtnRDG/Rettungsdienst.lean"
+      ]
+    }
+  ]
+}
