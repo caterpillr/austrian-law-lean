@@ -241,6 +241,10 @@ Wahlwerber bei der Europawahl.
   Europawahl gefunden. Das Modell gibt dem Wahlwerber deshalb höchstens `offen` (`wahlwerberLegitimation`); auch
   Frist und Umfang seiner Anfechtung sind nicht modelliert. `Legitimation.keine` sagt nur, dass der Vertreter
   (§ 80 Satz 1) nicht befugt ist.
+* Die Zustellung der Entscheidung über den Einspruch regelt die EuWO nicht (Gesamtfassung gelesen am 23. 12. 2026; § 79 nennt
+  als Fristbeginn nur die Verlautbarung); den Beginn mit der Zustellung nimmt das Modell aus VfGH WI2/2014 und § 68 Abs 1 VfGG.
+  § 80 gilt in der Fassung BGBl. I Nr. 13/2010 seit 1. März 2010 (§ 91 Abs 7), also schon für die in WI2/2014 beurteilte Wahl;
+  eine eigene Übergangsregel zu § 79 enthält § 91 nicht.
 * Beim Einspruch (§ 79): die Anforderungen an die Begründung (Abs 2; `betrifftPunkt` setzt sie voraus), die Richtigstellung und neue Verlautbarung nach einem erfolgreichen
   Einspruch (Abs 3; `befund` nimmt an, dass es keine gab), Umfang und Frist der Anfechtung nach einem fremden
   Rechtsmittel (VfGH WI-1/87), und ob eine Rüge ziffernmäßige Ermittlungen betrifft (Eingabe `Ruege`).
