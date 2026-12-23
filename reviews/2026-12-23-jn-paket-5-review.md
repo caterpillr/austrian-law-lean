@@ -136,3 +136,32 @@ Klasse 1: 2. Klasse 2: 5 (davon 1 Bestand). Klasse 3: 0. Klasse 4: 4.
 11. K4: RS0046212 unvollständig zitiert.
 
 **Urteil: nach kleinem Fix.**
+
+## Erledigung
+
+Alle elf Befunde wurden am Normtext geprüft und tragen; Befund 9 nur zum Teil (die Tabelle im Bericht zu Paket 4 nannte schon den
+31. Dezember 1985).
+
+1. § 119: Fehlerseite gelöscht (ohne Weiterleitung), Verweise entfernt, § 139 GBG 1955 im Modulkopf, Dokument in `stand/`.
+2. § 116: Instanz ‚Oberlandesgericht Wien‘ nach Erlöschensgesetz §§ 21, 22, StGBl. Nr. 188/1945 und § 5 Abs 1 1. BRBG; die Zeit der Zweiten
+   Kriegsmaßnahmenverordnung bleibt offen, ab dem 1. Jänner 2000 zählt, von wann der Sachverhalt stammt.
+3. § 122: Eingabe, ob die Sache vor das Bezirksgericht gehört.
+4. `fakturaGerichtsstand` heißt `fakturaNeueFassung` und sagt nur, welche Fassung gilt; § 88 Abs 2 selbst steht jetzt in
+   `ZustaendigkeitErgaenzung.faktura88`.
+5. § 1 Abs 2 Erlöschensgesetz: Tag der Einleitung des Verfahrens als Eingabe.
+6. § 120 Abs 4 und 5: Tag als Eingabe, vor dem 1. April 2009 `offen`.
+7. `@key` in `Zustaendigkeit`; neu `ZustaendigkeitErgaenzung` (§ 49 Abs 2 bis 4, § 54 Abs 1, § 66 Abs 1 Satz 2 und Abs 2, § 81 Abs 2,
+   § 88 Abs 2, § 104 Abs 1 Z 1, Abs 2, 4, 5). Vorhandene Funktionen und Signaturen unverändert, kein veröffentlichtes Ergebnis geändert,
+   deshalb keine Zeile in CORRECTIONS.md. `stellen.py --streng` vollständig.
+8. § 118: Namen der Grazer Gerichte im Kopf richtiggestellt, Konstruktor `zivilrechtssachenGraz`.
+9. Paketbericht nachgezogen.
+10. Testament-Antwort nennt Notar und Zeugen (§ 583 ABGB).
+11. RS0046212 um den zweiten Satz ergänzt. Zusatzfrage 10: § 92c vor 1986 im Doc-Text klargestellt.
+
+**Mutation** (`-j 1`, geänderte Definitionen): 227 gültige Mutanten, 225 getötet, 2 gleichwertig. In `sachlich49` ist die Zuweisung an die
+Gerichtshöfe bei einem Fall des § 49 Abs 2 ohne Wirkung. In `fideikommissinstanz` unterscheidet sich der Mutant nur, wenn der Sachverhalt
+nach dem Beurteilungstag läge. Im ersten Lauf überlebten in `ZustaendigkeitErgaenzung` fünf weitere Mutanten; ergänzte Beispiele töten sie.
+
+**Offen:** § 88 Abs 2 vor dem 1. Jänner 2007 nicht gelesen; Unionsrecht (EuGVVO) nur als Eingabe; „Graz-Ost I“ nicht am PDF geprüft; kein
+Gate, kein Vollbau.
+

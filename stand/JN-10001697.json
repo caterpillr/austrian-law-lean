@@ -15,7 +15,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/JN/Zustaendigkeit.lean",
-        "AustrianLawLean/Faelle/Werklohnklage.lean"
+        "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/JN/ZustaendigkeitErgaenzung.lean"
       ],
       "notiz": "Abs 1 und 2 (Auszug) zitiert"
     },
@@ -43,7 +44,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/JN/Zustaendigkeit.lean",
-        "AustrianLawLean/Faelle/Werklohnklage.lean"
+        "AustrianLawLean/Faelle/Werklohnklage.lean",
+        "AustrianLawLean/JN/ZustaendigkeitErgaenzung.lean"
       ]
     },
     {
@@ -73,7 +75,8 @@
         "AustrianLawLean/EO/Kontenpfaendung422.lean",
         "AustrianLawLean/EO/Schutzmassnahmen420.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
-        "AustrianLawLean/JN/Zustaendigkeit.lean"
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/JN/ZustaendigkeitErgaenzung.lean"
       ],
       "notiz": "Abs 1 und 3 zitiert"
     },
@@ -87,7 +90,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/JN/Zustaendigkeit.lean"
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/JN/ZustaendigkeitErgaenzung.lean"
       ],
       "notiz": "Abs 1 zitiert"
     },
@@ -103,7 +107,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/Kuechenkauf.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
-        "AustrianLawLean/JN/Zustaendigkeit.lean"
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/JN/ZustaendigkeitErgaenzung.lean"
       ],
       "notiz": "Abs 1 zitiert"
     },
@@ -119,7 +124,8 @@
       "dateien": [
         "AustrianLawLean/Faelle/Kuechenkauf.lean",
         "AustrianLawLean/Faelle/Werklohnklage.lean",
-        "AustrianLawLean/JN/Zustaendigkeit.lean"
+        "AustrianLawLean/JN/Zustaendigkeit.lean",
+        "AustrianLawLean/JN/ZustaendigkeitErgaenzung.lean"
       ],
       "notiz": "Abs 1 bis 3 (Auszug) zitiert"
     },

@@ -2211,6 +2211,7 @@ import AustrianLawLean.JN.Wahlgerichtsstand
 import AustrianLawLean.JN.WahlgerichtsstandNetzUndReise
 import AustrianLawLean.JN.WahlUndMehrereGerichte
 import AustrianLawLean.JN.Zustaendigkeit
+import AustrianLawLean.JN.ZustaendigkeitErgaenzung
 import AustrianLawLean.JN.Zustaendigkeitsdauer
 import AustrianLawLean.JN.Zustaendigkeitspruefung
 import AustrianLawLean.JN.Zustaendigkeitsstreit
