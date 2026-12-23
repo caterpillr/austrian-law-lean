@@ -157,7 +157,8 @@ inductive Gericht53 where
 
 /-- § 53: Verletzung gewerblicher Schutzrechte, Klage ab 1. Jänner 2014, auch für einstweilige Verfügungen.
     @key p53/t1/satz1
-    @key p53/t1/satz2 -/
+    @key p53/t1/satz2
+@key 10001697/art12@NOR40153157/t1 -/
 def schutzrechtsgericht (klageAm : Datum) (verletztGewerblichesSchutzrecht : Bool) : Gericht53 :=
   if !verletztGewerblichesSchutzrecht then .keineSchutzrechtsverletzung
   else if Datum.lt klageAm ⟨2014, 1, 1⟩ then .nochNichtInKraft else .handelsgerichtWienAusschliesslich

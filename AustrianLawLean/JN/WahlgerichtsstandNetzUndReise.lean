@@ -23,7 +23,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Seit wann.** § 92b und § 101a in der heutigen Fassung: Klagen, die nach dem 30. April 2022 eingebracht werden (§ 123 Abs 2 Z 1 JN). Die
 Regel des heutigen § 92c stand wortgleich bis 30. April 2022 als § 92b (eingefügt durch BGBl. Nr. 135/1983, dort für Klagen nach dem
-30. April 1983). § 101 (CMR): Klagen, die nach dem 31. Dezember 2004 bei Gericht einlangen (Art XVI Abs 2 BGBl. I Nr. 128/2004); ein
+31. Dezember 1985, Art. XVII § 2 Abs 1 Z 12). § 101 (CMR): Klagen, die nach dem 31. Dezember 2004 bei Gericht einlangen (Art XVI Abs 2 BGBl. I Nr. 128/2004); ein
 früherer § 101 war seit 1983 aufgehoben.
 
 ## Rechtsprechung
@@ -109,20 +109,21 @@ def zvn2022Klage : Datum := ⟨2022, 5, 1⟩
 
 /-- § 92b: Persönlichkeitsrechtsverletzung in einem elektronischen Kommunikationsnetz. `eingetreten`: Sprengel des eingetretenen,
 `droht`: des drohenden schädigenden Ereignisses; beide sind Alternativen.
-@key 10001697/p92b/t1 -/
+@key 10001697/p92b/t1
+@key 10001697/p123/abs2/z1/satz3 -/
 def netzGerichtsstand (klageAm : Datum) (persoenlichkeitsrechtVerletzt imElektronischenNetz : Wertung)
     (eingetreten droht : List Nat) : Angebot :=
   if Datum.lt klageAm zvn2022Klage then .nichtInKraft
   else angebotBei (persoenlichkeitsrechtVerletzt.und imElektronischenNetz) (eingetreten ++ droht)
 
-/-- Ab diesem Tag (Art XVII § 2 Abs 1 ZVN 1983) die Regel des heutigen § 92c, damals als § 92b. -/
-def zvn1983Klage : Datum := ⟨1983, 5, 1⟩
+/-- Ab diesem Tag (Art XVII § 2 Abs 1 Z 12 ZVN 1983: Klagen nach dem 31. Dezember 1985) die Regel des heutigen § 92c, damals als § 92b. -/
+def par92cKlage : Datum := ⟨1986, 1, 1⟩
 
 /-- § 92c: die Streitigkeiten des § 51 Abs 1 Z 6 ohne Klagen gegen Dritte, am Sitz der Gesellschaft.
 @key 10001697/p92c/t1 -/
 def gesellschaftsGerichtsstand (klageAm : Datum) (arbeitsrechtssache : Bool) (streitNachZ6 klageGegenDritte : Wertung)
     (sitz : Option Nat) : Angebot :=
-  if Datum.lt klageAm zvn1983Klage then .nichtInKraft
+  if Datum.lt klageAm par92cKlage then .nichtInKraft
   else
     let z6 := Wertung.und streitNachZ6 (Wertung.ofBool (Handelssachen.erfuellt (.z6 arbeitsrechtssache)))
     angebotBei (z6.und klageGegenDritte.nicht) sitz.toList
@@ -162,8 +163,8 @@ theorem jnNetzNebenSchaden :
 
 /-- § 92c: Arbeitsrechtssachen und Klagen gegen Dritte sind ausgenommen; die Regel gleicht dem alten § 92b. -/
 theorem jnGesellschaftGleichAltemRecht :
-    gesellschaftsGerichtsstand ⟨1983, 5, 1⟩ false .ja .nein (some 2) = .gerichte [2] ∧
-      gesellschaftsGerichtsstand ⟨1983, 4, 30⟩ false .ja .nein (some 2) = .nichtInKraft ∧
+    gesellschaftsGerichtsstand ⟨1986, 1, 1⟩ false .ja .nein (some 2) = .gerichte [2] ∧
+      gesellschaftsGerichtsstand ⟨1985, 12, 31⟩ false .ja .nein (some 2) = .nichtInKraft ∧
       gesellschaftsGerichtsstand ⟨2022, 4, 30⟩ false .ja .nein (some 2) = .gerichte [2] ∧
       gesellschaftsGerichtsstand ⟨2026, 1, 1⟩ false .ja .ja (some 2) = .keiner ∧
       gesellschaftsGerichtsstand ⟨2026, 1, 1⟩ true .ja .nein (some 2) = .keiner ∧

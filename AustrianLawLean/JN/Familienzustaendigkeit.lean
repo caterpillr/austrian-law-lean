@@ -108,7 +108,8 @@ def erstes : List (List Nat) → Ergebnis114
 /-- § 114 Abs 1 bis 3.
 @key 10001697/p114/abs1
 @key 10001697/p114/abs2
-@key 10001697/p114/abs3 -/
+@key 10001697/p114/abs3
+@key 10001697/art32p3/abs1 -/
 def unterhaltsgericht (antragAm : Datum) (art : Anspruch114) (l : Lage114) : Ergebnis114 :=
   if Datum.le antragAm ⟨2004, 12, 31⟩ then .nichtInKraft
   else match art with
@@ -131,7 +132,8 @@ theorem jnUnterhaltKetten :
 def zweitausendzehn : Datum := ⟨2010, 1, 1⟩
 
 /-- § 114a Abs 1 Satz 1: § 76 Abs 1 sinngemäß (Vereinbarungen nach § 104 bleiben zulässig; hier nicht berechnet).
-@key 10001697/p114a/abs1/satz1 -/
+@key 10001697/p114a/abs1/satz1
+@key 10001697/art79/abs1 -/
 def angelegenheitenGericht (antragAm : Datum) (l : Ehelage) : Option Zustaendiges :=
   if Datum.lt antragAm zweitausendzehn then none else some (gerichtsstand76 l)
 
