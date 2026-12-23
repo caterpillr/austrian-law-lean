@@ -2,6 +2,7 @@ import AustrianLawLean.EO.Verfuegungsgericht387
 import AustrianLawLean.EO.Rekurs65
 import AustrianLawLean.ZPO.Revisionsrekurs526
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.AussStrG.Vertretung
 
 /-!
 # Rekurs im Verfahren über einstweilige Verfügungen (§ 402 EO)
@@ -293,10 +294,10 @@ inductive Instanz402 where
     * @key 10001700/p402/abs3a -/
 def vertretung402 (ausserstreitAnspruch : Bool) (i : Instanz402) (befreitNachAbs3 : Bool) : Ausgang :=
   if !ausserstreitAnspruch then .nichtGeregelt
-  else if befreitNachAbs3 then .ausgeschlossen
-  else match i with
-    | .rekurs => .nichtGeregelt
-    | .revisionsrekurs => .besteht
+  else AussStrG.Vertretung.vertretungspflicht6
+    (match i with
+     | .rekurs => .rekurs
+     | .revisionsrekurs => .revisionsrekurs) befreitNachAbs3
 
 /-- Wer im Rechtsmittelverfahren auftritt. -/
 inductive Vertreter402 where
@@ -306,16 +307,20 @@ inductive Vertreter402 where
   | notar
   /-- Eine andere Person. -/
   | andere
+  /-- Eine der in § 6 Abs 3 AußStrG genannten Stellen, als Partei oder Parteienvertreter. -/
+  | stelleNachAbs3 (s : AussStrG.Vertretung.Stelle6Abs3)
   deriving DecidableEq, Repr
 
-/-- **§ 402 Abs 3a mit § 6 Abs 1 und 2 AußStrG:** Ist diese Person im Rekursverfahren als Vertreter befugt? Bei gegenüberstehenden Anträgen nur ein Rechtsanwalt, sonst ein Rechtsanwalt oder Notar; bei anderen Ansprüchen nicht geregelt.
+/-- **§ 402 Abs 3a mit § 6 Abs 1 und 2 AußStrG:** Ist diese Person im Rekursverfahren als Vertreter befugt? Bei gegenüberstehenden Anträgen nur ein Rechtsanwalt, sonst ein Rechtsanwalt oder Notar; die Stellen des § 6 Abs 3 sind daneben nicht ausgeschlossen (den Anwaltsvertretenen gleichzuhalten); bei anderen Ansprüchen nicht geregelt.
     * @key 10001700/p402/abs3a -/
 def vertreterBefugt402 (ausserstreitAnspruch gegenueberstehendeAntraege : Bool) (v : Vertreter402) : Ausgang :=
   if !ausserstreitAnspruch then .nichtGeregelt
-  else match v with
-    | .rechtsanwalt => .nichtGeregelt
-    | .notar => if gegenueberstehendeAntraege then .ausgeschlossen else .nichtGeregelt
-    | .andere => .ausgeschlossen
+  else AussStrG.Vertretung.vertreterBefugt6 .rekurs (.sonstiges gegenueberstehendeAntraege)
+    (match v with
+     | .rechtsanwalt => .rechtsanwalt
+     | .notar => .notar
+     | .stelleNachAbs3 s => .stelleNachAbs3 s
+     | .andere => .andere)
 
 /-- **§ 402 Abs 4 mit §§ 78 und 65 EO:** Im Übrigen gelten die Bestimmungen über das Exekutionsverfahren: die Zulässigkeit des Rekurses rechnet `rekurs65`.
     * @key 10001700/p402/abs4 -/
@@ -449,7 +454,8 @@ theorem vertretung402_beispiele :
 theorem vertreterBefugt402_beispiele :
     vertreterBefugt402 true true .rechtsanwalt = .nichtGeregelt ∧ vertreterBefugt402 true true .notar = .ausgeschlossen ∧
     vertreterBefugt402 true false .notar = .nichtGeregelt ∧ vertreterBefugt402 true false .andere = .ausgeschlossen ∧
-    vertreterBefugt402 false true .andere = .nichtGeregelt := by decide
+    vertreterBefugt402 false true .andere = .nichtGeregelt ∧
+    vertreterBefugt402 true true (.stelleNachAbs3 .kinderUndJugendhilfetraeger) = .nichtGeregelt := by decide
 
 theorem rekursZulaessig402_beispiele :
     rekursZulaessig402 .wortlaut .nein .nein .nein .nein = .besteht ∧ rekursZulaessig402 .wortlaut .ja .nein .ja .ja = .ausgeschlossen ∧

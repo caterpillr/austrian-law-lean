@@ -52,7 +52,7 @@ Abgefragt: `ris.py judikatur "UbG §19" --gericht Justiz --text` (10 Treffer, al
 * Die Fristen sind nach § 125 und § 126 ZPO gerechnet (`UbG.Fristen`; § 12 Abs 2 UbG erklärt das Außerstreitgesetz für anwendbar, § 23 Abs 1 AußStrG die Fristregeln der ZPO sinngemäß): Der Ereignistag zählt nicht mit; fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, ist der nächste andere
   Tag der letzte Tag. Lesart ist nur das „sinngemäß“ für die einzelne Frist. Tage sind Tageszahlen ab dem 1. Jänner 2000.
 * Die Frist des Abteilungsleiters nach § 28 Abs 2 („innerhalb von sieben Tagen“) nennt keinen Beginn; das Modell rechnet ab Zustellung, wie es § 16 Abs 2 HeimAufG ausdrücklich sagt (Lesart, Issue-Kandidat).
-* „Werktag“ ist für den Eingang nach Amtsende Montag bis Freitag ohne gesetzliche Feiertage (`UbG.Fristen.kalenderWerktag`); RS0131695 sagt „nächstfolgender Werktag“ ohne Definition.
+* „Werktag“ ist für den Eingang nach Amtsende Montag bis Freitag ohne gesetzliche Feiertage (`UbG.Fristen.keinWerktag`); RS0131695 sagt „nächstfolgender Werktag“ ohne Definition.
 * Die Höchstfrist der ersten Genehmigung (drei Monate ab Beginn) wird nach § 125 Abs 2 ZPO als derselbe Tag drei Monate später gerechnet (mit Klemmung am Monatsende) und nicht verschoben, denn sie ist eine
   Höchstdauer, keine Frist für eine Handlung (Lesart).
 * Die Voraussetzungen der Unterbringung (§ 3) als Prüfmaßstab des Gerichts sind `UbG.Voraussetzungen.pruefe`; ihre Beurteilung ist ein Parameter.
