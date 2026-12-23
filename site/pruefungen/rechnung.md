@@ -10,7 +10,7 @@ Angabe nach § 11 UStG, kann der Empfänger im Modell keine Vorsteuer abziehen (
 Fehlt eine Angabe nach § 14 UGB, nennt der Text eine Zwangsstrafe des Firmenbuchgerichts (Abs 5), und am Vorsteuerabzug ändert
 sich im Modell nichts. Jeder Bericht zeigt deshalb zwei Teile, A für das UStG und B für das UGB. Teil B gilt unter einer **Lesart**, die seine Überschrift nennt: Die Rechnung gilt als Geschäftsbrief an einen bestimmten Empfänger, und ein Rechnungsformular gilt nicht als Vordruck nach Abs 4; beides sind im Modell Wertungen, der Text sagt es nicht.
 
-Grenze der Prüfung: Die Kleinbetragsregel schließt nach dem Wortlaut des Abs 6 letzter Satz die vereinfachte Rechnung aus, wenn nach Abs 1 eine Verpflichtung zur Rechnungsausstellung für im übrigen Gemeinschaftsgebiet ausgeführte Lieferungen und sonstige Leistungen besteht. Das Modell bildet davon nur Leistungen mit Steuerschuld des Empfängers ab (Lesart); die im Modul `UStG.Rechnung` zitierte Richtlinie des BMF nennt weitere Fälle. Die Berichte gelten daher für Rechnungen im Inland.
+Grenze der Prüfung: Die vereinfachte Rechnung ist in Sonderfällen ausgeschlossen, unabhängig vom Betrag, etwa bei innergemeinschaftlichen Lieferungen (`UStG.Rechnung.sonderfall_schliesst_klein_aus`). Die Berichte rechnen keinen dieser Fälle durch; sie gelten für Rechnungen im Inland ohne Sonderfall.
 
 <!-- ABSCHNITT formular_text -->
 Die Donaustahl Werkzeuge GmbH (erfunden) stellt der Alpenbau Hoch- und Tiefbau GmbH eine Rechnung aus, mit den

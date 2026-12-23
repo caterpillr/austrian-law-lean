@@ -105,7 +105,7 @@ Wortlaut.
 * **Zwei Befreiungen laufen über die Vergütung, drei sind unmittelbar (`weg_der_befreiung`):** Z 2 (nichtenergetische Zwecke) im Wege der
   Vergütung, Z 1 (Erzeugung und Fortleitung) auf Antrag im Wege der Vergütung; die Z 3 bis 5 stehen ohne diese Einschränkung im
   Gesetz (Abs 2 nennt nur Z 1 und 2). Der Antrag ist bis zum Ablauf des auf die Verwendung folgenden Kalenderjahrs zu stellen
-  (`Gemeinsam.antrag_frist`).
+  (`Gemeinsam.antrag_ende_beispiele`).
 * **Bis 50 Euro im Jahr wird gar nichts erhoben (`bagatelle_freigrenze`):** Ist die Steuerschuld eines Jahres nicht höher als 50 Euro,
   wird die Abgabe nicht erhoben; bei 50,01 Euro in voller Höhe, also keine Freibetragswirkung. Die Grenze betrifft die Steuerschuld des
   Abgabenschuldners (des Lieferers), nicht die Rechnung des einzelnen Haushalts.

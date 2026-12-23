@@ -1,0 +1,163 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000004",
+  "indizes": [
+    "3 Raumordnung und Bauwesen"
+  ],
+  "normen": [
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LSB40000186",
+      "hash": "sha256:2278000c070d72610ac98a6c4e5af48a34f63c5aea8adb13a083256ec8500c3d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LSB40000187",
+      "hash": "sha256:b1da479c296e94969c4511fedf9ed7d0dfb29fe26ffe9ca083caca698cc2845b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LSB40000188",
+      "hash": "sha256:4ff1b43363da5d54ce99484bf26451b632099a5f63151e7fcae4eb2ed8d13db2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LSB40000189",
+      "hash": "sha256:334d877a050ca17156b36aa45bac4740dbc342d7fd3643cc551501f4a364410e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LSB40009891",
+      "hash": "sha256:80e31463c439cee1c1a87953a2211d6904819b8d5bb58c7f78e5085e3aab814c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "LSB40010705",
+      "hash": "sha256:18aed4776ac0e69145c5c4354f03eb46c68671ba484afcb7f05cdbb8167c9dea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LSB40029691",
+      "hash": "sha256:6050a9060f8acfd225308106ce6a39cf47f85c316e1d7b1f10cca88fc3c50e36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40029692",
+      "hash": "sha256:4f6aa23eeda68ce720c14ab690c418c7f35bedfb23126bb77ea62cd964445b35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LSB40000197",
+      "hash": "sha256:f85d83bfd26371e902a6296ba8ee99f9faf00cf51fe04e132198d01b2f53aeae",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "37",
+      "dokumentnummer": "LSB40009893",
+      "hash": "sha256:16c05188a79b4007727d165079ba3edbb86bceaea72c9da2363cdc6fa3626cc7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Strafen.lean"
+      ]
+    },
+    {
+      "kurz": "OSchG",
+      "land": "Salzburg",
+      "gesetzesnummer": "20000004",
+      "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LSB40000221",
+      "hash": "sha256:c33122400462f95ec0de53953169178ea500a6ee152c4acbf9bf78e6c834c17d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SbgOBG/Strafen.lean"
+      ]
+    }
+  ]
+}

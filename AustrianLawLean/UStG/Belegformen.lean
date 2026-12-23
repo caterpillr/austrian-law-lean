@@ -256,7 +256,7 @@ def ticket (f : Fahrschein) : Fahrausweis :=
     (`Rechnung.ordnungsgemaess`), nicht diese Funktion. -/
 def selbstabrechnung (u : Rechnung.Umstaende) (r : Rechnung.Rechnung)
     (abnehmer berechtigt einig bezeichnet zugeleitet : Bool) (steuer bestritten : Nat) : Abrechnung :=
-  if u.kleinunternehmer || u.reverseChargeEu || u.reverseCharge || !abnehmer ||
+  if u.kleinunternehmer || Rechnung.schuldetEmpfaenger u || !abnehmer ||
       !(r.steuerbetrag || Rechnung.kleinbetrag u r) then .nichtAnwendbar
   else if decide (r.gesamtbetrag ≤ steuer) || steuer == 0 then .unplausibel
   else gutschrift berechtigt einig (bezeichnet && Rechnung.ordnungsgemaess u r) zugeleitet steuer bestritten
@@ -402,19 +402,19 @@ example : gutschrift true true true true 200 30 = .wirksam 170 ∧
 /-- Selbstabrechnung: Die Umstände des Leistenden sind Eingabe. Mit Vorsteuerabzugsrecht braucht die Gutschrift die UID
     des Leistenden, ohne nicht. Kleinunternehmer, Reverse Charge und unmögliche Beträge haben eigene Ausgänge. -/
 example :
-    let u : Rechnung.Umstaende := { anUnternehmer := true, vorsteuerabzugsrecht := true }
+    let u : Rechnung.Umstaende := { sonderfall := .keiner, anUnternehmer := true, vorsteuerabzugsrecht := true }
     selbstabrechnung u {gesamtbetrag := 2000000, uidEmpfaenger := true} true true true true true 100 0 = .unwirksam ∧
     selbstabrechnung u {gesamtbetrag := 2000000, uidEmpfaenger := true, uidLeistender := true} true true true true true 100 0 = .wirksam 100 ∧
-    selbstabrechnung {} {gesamtbetrag := 2000000, uidEmpfaenger := true} true true true true true 100 0 = .wirksam 100 ∧
+    selbstabrechnung { sonderfall := .keiner } {gesamtbetrag := 2000000, uidEmpfaenger := true} true true true true true 100 0 = .wirksam 100 ∧
     selbstabrechnung u {gesamtbetrag := 2000000, uidLeistender := true} true true true true true 100 0 = .unwirksam ∧
-    selbstabrechnung {kleinunternehmer := true} {gesamtbetrag := 1200} true true true true true 200 0 = .nichtAnwendbar ∧
-    selbstabrechnung {reverseCharge := true} {gesamtbetrag := 1200} true true true true true 200 0 = .nichtAnwendbar ∧
-    selbstabrechnung {} {gesamtbetrag := 1200} false true true true true 200 0 = .nichtAnwendbar ∧
-    selbstabrechnung {} {gesamtbetrag := 100} true true true true true 200 0 = .unplausibel ∧
-    selbstabrechnung {} {gesamtbetrag := 200} true true true true true 200 0 = .unplausibel ∧
-    selbstabrechnung {} {gesamtbetrag := 201} true true true true true 200 0 = .wirksam 200 ∧
-    selbstabrechnung {} {gesamtbetrag := 1200} true true true true true 1 0 = .wirksam 1 ∧
-    selbstabrechnung {} {gesamtbetrag := 1200} true true true true true 0 0 = .unplausibel := by decide
+    selbstabrechnung { sonderfall := .keiner, kleinunternehmer := true} {gesamtbetrag := 1200} true true true true true 200 0 = .nichtAnwendbar ∧
+    selbstabrechnung { sonderfall := .keiner, reverseCharge := true} {gesamtbetrag := 1200} true true true true true 200 0 = .nichtAnwendbar ∧
+    selbstabrechnung { sonderfall := .keiner } {gesamtbetrag := 1200} false true true true true 200 0 = .nichtAnwendbar ∧
+    selbstabrechnung { sonderfall := .keiner } {gesamtbetrag := 100} true true true true true 200 0 = .unplausibel ∧
+    selbstabrechnung { sonderfall := .keiner } {gesamtbetrag := 200} true true true true true 200 0 = .unplausibel ∧
+    selbstabrechnung { sonderfall := .keiner } {gesamtbetrag := 201} true true true true true 200 0 = .wirksam 200 ∧
+    selbstabrechnung { sonderfall := .keiner } {gesamtbetrag := 1200} true true true true true 1 0 = .wirksam 1 ∧
+    selbstabrechnung { sonderfall := .keiner } {gesamtbetrag := 1200} true true true true true 0 0 = .unplausibel := by decide
 
 /-- Abzugstage: Bis zur Grenze gibt es keinen Mangel, darüber stehen die zwei Lesarten nebeneinander, bei fehlender
     Voraussetzung der Rückwirkung, erstmaligem Steuerausweis und anderen Mängeln bleibt es offen. Entsteht der Anspruch

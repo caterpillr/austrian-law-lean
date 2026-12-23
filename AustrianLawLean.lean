@@ -1353,6 +1353,7 @@ import AustrianLawLean.Fragen.Behindertenpass
 import AustrianLawLean.Fragen.Behinderung
 import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen
 import AustrianLawLean.Fragen.Bemessung
+import AustrianLawLean.Fragen.Bergfuehrer
 import AustrianLawLean.Fragen.Berufsreifepruefung
 import AustrianLawLean.Fragen.BerufsreifepruefungAnerkennung
 import AustrianLawLean.Fragen.Bestattung
@@ -1415,6 +1416,7 @@ import AustrianLawLean.Fragen.Fremdenpolizei
 import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FundUndVerjaehrung
+import AustrianLawLean.Fragen.Garagen
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
 import AustrianLawLean.Fragen.Gemeindeabgaben1
 import AustrianLawLean.Fragen.Gemeindeabgaben2
@@ -1558,6 +1560,7 @@ import AustrianLawLean.Fragen.OoeJugendschutzAllaussagen
 import AustrianLawLean.Fragen.OoeKinderbetreuung
 import AustrianLawLean.Fragen.ORFBeitrag
 import AustrianLawLean.Fragen.Organspende
+import AustrianLawLean.Fragen.Ortsbild
 import AustrianLawLean.Fragen.PaedagogischeHochschule
 import AustrianLawLean.Fragen.Paketsteuer
 import AustrianLawLean.Fragen.Parken
@@ -1583,6 +1586,7 @@ import AustrianLawLean.Fragen.Rechtsanwaltstarif
 import AustrianLawLean.Fragen.Rechtsberufe
 import AustrianLawLean.Fragen.Reisepass
 import AustrianLawLean.Fragen.Rettungsdienst
+import AustrianLawLean.Fragen.Rettungsdienst3
 import AustrianLawLean.Fragen.RueckforderungAllaussagen
 import AustrianLawLean.Fragen.Sammlungen
 import AustrianLawLean.Fragen.Schadenersatz
@@ -2131,6 +2135,7 @@ import AustrianLawLean.KStG.Vergleich
 import AustrianLawLean.KSVFG.Anspruch
 import AustrianLawLean.KSVFG.Zuschuss
 import AustrianLawLean.KtnAGO.Gemeinderat
+import AustrianLawLean.KtnBSFG.Bergfuehrer
 import AustrianLawLean.KtnBStG.Angehoerige
 import AustrianLawLean.KtnBStG.Fristen
 import AustrianLawLean.KtnBuG.Ausschank
@@ -2142,8 +2147,11 @@ import AustrianLawLean.KtnHG.Anwendungsbereich
 import AustrianLawLean.KtnHG.Bewilligung
 import AustrianLawLean.KtnJG.Jagdkarte
 import AustrianLawLean.KtnLWO.Wahlrecht
+import AustrianLawLean.KtnOBG.Bewilligung
+import AustrianLawLean.KtnOBG.Strafen
 import AustrianLawLean.KtnPFG.Foerderung
 import AustrianLawLean.KtnProstG.Querschnitt
+import AustrianLawLean.KtnRDG.Rettungsdienst
 import AustrianLawLean.KtnSG.Sammlung
 import AustrianLawLean.KtnSHG.Anspruch
 import AustrianLawLean.KtnSHG.Lebensunterhalt
@@ -2326,6 +2334,7 @@ import AustrianLawLean.NOeKGG.Besuch
 import AustrianLawLean.NOeKGG.Pflichtjahr
 import AustrianLawLean.NOeKGG.Strafe
 import AustrianLawLean.NOeProstG.Querschnitt
+import AustrianLawLean.NoeRDG.Rettungsdienst
 import AustrianLawLean.NOeSHAG.Ersatz
 import AustrianLawLean.NOeVAG.Anzeige
 import AustrianLawLean.NoVAG.Abgabe
@@ -2365,6 +2374,8 @@ import AustrianLawLean.OoeWBFG.Foerderungswerber
 import AustrianLawLean.ORFBeitrG.Befreiung
 import AustrianLawLean.ORFBeitrG.Beitragspflicht
 import AustrianLawLean.ORFBeitrG.Verfahren
+import AustrianLawLean.Ortsbild.Anzeige
+import AustrianLawLean.Ortsbild.Verjaehrung
 import AustrianLawLean.OTPG.Grundsaetze
 import AustrianLawLean.OTPG.Lebendspende
 import AustrianLawLean.OTPG.Strafbestimmungen
@@ -2480,6 +2491,7 @@ import AustrianLawLean.RichtWG.Richtwert
 import AustrianLawLean.RUG.Religionsunterricht
 import AustrianLawLean.Rundfunkabgabe
 import AustrianLawLean.SbgBauPolG.Querschnitt
+import AustrianLawLean.SbgBSFG.Bergfuehrer
 import AustrianLawLean.SbgCampG.Begriff
 import AustrianLawLean.SbgCampG.Stellplatz
 import AustrianLawLean.SbgFischG.Fischkarte
@@ -2493,6 +2505,8 @@ import AustrianLawLean.SbgGWO.Wahlvorschlag
 import AustrianLawLean.SbgJagdG.Jagdkarte
 import AustrianLawLean.SbgLBG.Fristen
 import AustrianLawLean.SbgLTWO.Wahlrecht
+import AustrianLawLean.SbgOBG.Bewilligung
+import AustrianLawLean.SbgOBG.Strafen
 import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ersatz
@@ -2697,7 +2711,10 @@ import AustrianLawLean.StmkGWO.Wahlvorschlag
 import AustrianLawLean.StmkJagdG.Jagdkarte
 import AustrianLawLean.StmkLBG.Angehoerige
 import AustrianLawLean.StmkLBG.Fristen
+import AustrianLawLean.StmkOBG.Bewilligung
+import AustrianLawLean.StmkOBG.Strafen
 import AustrianLawLean.StmkProstG.Querschnitt
+import AustrianLawLean.StmkRDG.Rettungsdienst
 import AustrianLawLean.StmkSG.Sammlung
 import AustrianLawLean.StmkStrG.Bauabstand
 import AustrianLawLean.StmkTanzG.Bewilligung
@@ -2933,6 +2950,8 @@ import AustrianLawLean.TirJagdG.Jagdkarte
 import AustrianLawLean.TirLFG.Kosten
 import AustrianLawLean.TirLFG.Mitglieder
 import AustrianLawLean.TirLTWO.Wahlrecht
+import AustrianLawLean.TirOBG.Bewilligung
+import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirSG.Sammlung
 import AustrianLawLean.TirStrG.Bauabstand
 import AustrianLawLean.TirWFG.Foerderungswerber
@@ -3173,6 +3192,7 @@ import AustrianLawLean.VBefrG.Volksbefragung
 import AustrianLawLean.VBG.Beendigung
 import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VbgBauG.Querschnitt
+import AustrianLawLean.VbgBergfG.Bergfuehrer
 import AustrianLawLean.VbgBestG.Fristen
 import AustrianLawLean.VbgFischG.Fischkarte
 import AustrianLawLean.VbgFwG.Dienstpflicht
@@ -3442,6 +3462,8 @@ import AustrianLawLean.WRG.Anlagen
 import AustrianLawLean.WRG.Benutzung
 import AustrianLawLean.WRG.Bewilligung
 import AustrianLawLean.WRG.Strafen
+import AustrianLawLean.WrGarG.Ausstattung
+import AustrianLawLean.WrGarG.Stellplatzverpflichtung
 import AustrianLawLean.WrJagdG.Jagdkarte
 import AustrianLawLean.WrJSchG.Ausgehzeiten
 import AustrianLawLean.WrJSchG.Begriffe
@@ -3459,7 +3481,10 @@ import AustrianLawLean.WrProstG.Querschnitt
 import AustrianLawLean.WrSG.Sammlung
 import AustrianLawLean.WrTanzG.Bewilligung
 import AustrianLawLean.WrTHG.Hundefuehrschein
+import AustrianLawLean.WrTHG.HundefuehrscheinFristen
 import AustrianLawLean.WrTHG.Leinenpflicht
+import AustrianLawLean.WrTHG.Pflichthunde
+import AustrianLawLean.WrTHG.Pruefung
 import AustrianLawLean.WrTHG.Strafen
 import AustrianLawLean.WrVG.Anmeldung
 import AustrianLawLean.WrVG.Betrieb

@@ -220,6 +220,19 @@
         "AustrianLawLean/PartG/Sanktionen.lean"
       ],
       "notiz": "Übergangsbestimmung Geldbußen (1. 1. 2023)"
+    },
+    {
+      "kurz": "PartG",
+      "gesetzesnummer": "20007889",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40279745",
+      "hash": "sha256:3eb17473520c6c52c95a4a771aba2cfb5bf96d608a6dee03c72be7cf3d409c7b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/PartG/Spenden.lean"
+      ]
     }
   ],
   "judikatur": [

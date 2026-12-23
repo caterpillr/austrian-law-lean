@@ -1,0 +1,80 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001142",
+  "indizes": [
+    "94 Sanitätsrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ RDG",
+      "gesetzesnummer": "20001142",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LNO40049792",
+      "hash": "sha256:658dc55f5d86a5d8fade9aa73c8871a2e8cba7bfe69b63dfc68061fcb2e0d116",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/NoeRDG/Rettungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ RDG",
+      "gesetzesnummer": "20001142",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "LNO40021528",
+      "hash": "sha256:38641d585fcc2375d4792271dde0a06e969bbc9d7cd27e9148624f47bfb2ac6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/NoeRDG/Rettungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ RDG",
+      "gesetzesnummer": "20001142",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LNO40049800",
+      "hash": "sha256:83a95d0d222a26ced9e4f7a06501b7b0784665872ede129af282169ed277fcc2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/NoeRDG/Rettungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ RDG",
+      "gesetzesnummer": "20001142",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LNO40021533",
+      "hash": "sha256:b91e628e1bf67c05749af9dc25fc7f66742fffe87e7d0d06d37cbacaaef5c182",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/NoeRDG/Rettungsdienst.lean"
+      ]
+    },
+    {
+      "kurz": "NÖ RDG",
+      "gesetzesnummer": "20001142",
+      "land": "Niederösterreich",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LNO40049803",
+      "hash": "sha256:716e322b4820ac5ef5737b8643d408d0090372c55b010515897ef8cab027022d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "notiz": "nur in den Nicht-modelliert-Angaben genannt",
+      "dateien": [
+        "AustrianLawLean/NoeRDG/Rettungsdienst.lean"
+      ]
+    }
+  ]
+}

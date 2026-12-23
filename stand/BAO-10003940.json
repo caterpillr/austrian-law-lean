@@ -48,6 +48,7 @@
         "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
         "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean",
         "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
+        "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
