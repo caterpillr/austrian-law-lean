@@ -256,7 +256,7 @@ def vertrauensperson (beigezogen verteidiger beantragt selbstAnwesend : Bool) : 
   if beigezogen || verteidiger || !beantragt then .nein else if selbstAnwesend then .offen else .ja
 
 /-- Beispiele zu jeder Voraussetzung. -/
-theorem finstrg_vertrauensperson_beispiele :
+theorem finstrg_augenschein_vertrauensperson :
     vertrauensperson false false true false = .ja ∧ vertrauensperson true false true false = .nein ∧ vertrauensperson false true true false = .nein ∧ vertrauensperson false false false false = .nein ∧ vertrauensperson false false true true = .offen := by
   decide
 
