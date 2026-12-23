@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Bauen
 # Steiermärkisches Baugesetz (Querschnitt: Gartenhaus, Schwimmbecken, Photovoltaik, Carport, Einfriedung)
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, Gesetzesnummer `20000070`. § 4 (`LST40035829`), § 19: LST40035774, § 20: LST40035775,
-§ 21: LST40035841, § 41 (`LST40025397`). (Querschnitt: die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
+§ 21: LST40035841, § 41 (`LST40025397`). § 33 wurde in der RIS-Gesamtfassung gelesen. (Querschnitt: die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
 
 § 4 Z 47 Stmk BauG: „Nebengebäude: eingeschoßige, ebenerdige, unbewohnbare Bauten von untergeordneter
 Bedeutung mit einer Geschoßhöhe bis 3,0 m, einer Firsthöhe bis 5,0 m und bis zu einer bebauten Fläche von“
@@ -63,6 +63,8 @@ Anwendung, nicht Gegenstand der Entscheidung.
   ordentlichen Verfahren (§ 19 Z 1; Anwendung der Begriffsbestimmung). Außerhalb des Baulands gibt das Modell
   für ein Nebengebäude das vereinfachte Verfahren (ohne die Meldefälle der Land- und Forstwirtschaft, § 21
   Abs 1 Z 1, und der Kleingärten, § 21 Abs 1 Z 2 lit m). Frei ist in der Steiermark kein Gartenhaus.
+  Geschoßhöhe und die Gesamtfläche mehrerer Nebengebäude prüft das Modell nicht; das vereinfachte Verfahren setzt die
+  Zustimmungen der Nachbarn voraus (§ 33 Abs 2 Z 1 und Abs 5).
 * **Pool bis 100 m³ (`pool_randfaelle`):** Bis einschließlich 100 m³ Rauminhalt meldepflichtig, darüber
   baubewilligungspflichtig.
 * **Photovoltaik in drei Stufen (`pv_randfaelle`):** Auf dem Dach oder an der Fassade meldepflichtig,
@@ -77,6 +79,13 @@ Anwendung, nicht Gegenstand der Entscheidung.
   antwortet dann `none`. Außerhalb der Schutzzonen sind das die einzigen Lücken dieses Querschnitts. Die
   bloß gemeldete Anlage ist dann vorschriftswidrig (`meldungVerletztAbstandFestgestellt`,
   `gartenhaus_ohne_abstand_vorschriftswidrig`; Anwendung von VwGH 2003/06/0064).
+
+## Annahme zum vereinfachten Verfahren
+
+`bewilligungVereinfacht` setzt voraus, dass die Zustimmungen der Nachbarn nach § 33 Abs 2 Z 1 vorliegen. Diese Bestimmung
+verlangt sie für Vorhaben nach § 20 Z 1, 1a, 2 lit a bis d und Z 3, hier also für das Nebengebäude und für das Schutzdach über
+40 m². Fehlt eine Zustimmung, leitet die Behörde das ordentliche Bewilligungsverfahren ein (§ 33 Abs 5). Das Modell fragt die
+Zustimmungen nicht ab.
 
 ## Nicht modelliert
 
@@ -135,7 +144,8 @@ def verfahren (v : Vorhaben) (l : Lage) : Option Verfahren :=
 
 /-- Randfälle beim Gartenhaus im Hausgarten (§ 4 Z 47, § 19 Z 1, § 20 Z 2 lit d, § 21 Abs 1 Z 2 lit g):
     40 m² und 5,00 m meldepflichtig; 1 dm² oder 1 cm mehr ist kein Nebengebäude mehr und braucht das
-    ordentliche Verfahren; im Grünland schon das kleine Häuschen im vereinfachten Verfahren. -/
+    ordentliche Verfahren; im Grünland schon das kleine Häuschen im vereinfachten Verfahren (angenommen, die Zustimmungen nach
+    § 33 Abs 2 Z 1 liegen vor). -/
 theorem gartenhaus_randfaelle :
     verfahren (.gartenhaus (qm 40) 300 800 true) Lage.hausgarten = some .mitteilung ∧
     verfahren (.gartenhaus (qm 40 + 1) 300 800 true) Lage.hausgarten = some .bewilligung ∧

@@ -142,7 +142,8 @@ open Grundlagen Grundlagen.Bauen in
 /-- **Frage:** In der Steiermark ist mein Carport mit 40 m² bei eingehaltenen Abstandsflächen mitteilungspflichtig
     (`StmkBauG.carport_einfriedung_randfaelle`).
     Wenn die Abstandsflächen nicht eingehalten sind (Hausgarten, Höhe 2,50 m, keine Schutzzone): Sagt das Modell, dass ein Carport mit 40 m² dann weniger streng behandelt wird als einer mit 41 m²?
-    **Antwort:** Offen: das Modell sagt es nicht. Für 41 m² kennt es die vereinfachte Baubewilligung, für 40 m²
+    **Antwort:** Offen: das Modell sagt es nicht. Für 41 m² kennt es die vereinfachte Baubewilligung (bei Zustimmung der Nachbarn,
+    § 33 Abs 2 Z 1 und Abs 5 Stmk BauG; ohne sie gilt das ordentliche Verfahren), für 40 m²
     ohne eingehaltene Abstandsflächen keine Antwort (`none`, `StmkBauG.meldung`). Das ist eine Lücke des Modells, kein Satz des
     Gesetzes; deshalb verlangt `carport_kleiner_nie_strenger` eingehaltene Abstandsflächen. -/
 theorem steiermark_carport_ohne_abstand_offen :
