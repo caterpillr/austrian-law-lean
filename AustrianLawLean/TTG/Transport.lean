@@ -1,0 +1,303 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
+
+/-!
+# Tiertransportgesetz 2007: Höchstdauer, Transportfähigkeit, Ausnahmen und Strafrahmen (TTG 2007)
+
+Keine Rechtsauskunft. Siehe README.
+
+Fassung: RIS, Bundesrecht, geltende Fassung vom 23. Dezember 2026, Tiertransportgesetz 2007, BGBl. I Nr. 54/2007, zuletzt geändert durch
+BGBl. I Nr. 130/2022 (Gesetzesnummer 20005398). Dokumentnummern: Gesamtfassung `NOR40245954`; § 18 `NOR40245958`; § 19 `NOR40089268`;
+§ 20a `NOR40245963`; § 21 `NOR40245959`; § 24 `NOR40245960`; Anlage 2 `NOR40245966`.
+
+## Geltungsbeginn
+
+Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). Die hier modellierten Bestimmungen stehen in der Fassung des BGBl. I Nr. 130/2022 (§ 24 Abs 10:
+§ 20a und § 21 Abs 1 und 4 seit 1. September 2022; die Kälberregel des § 20a Abs 1 Satz 2 seit 1. Jänner 2025). Vor dem 1. September 2022 galt
+für § 20a eine andere Fassung; die Funktion `exportAltersbedingung` antwortet dafür `offen` (nicht modelliert). Frühere Fassungen von § 18, § 19 und § 21
+sind nicht gegen die Änderungsgesetze geprüft: die Modelle gelten für die geltende Fassung.
+
+## Modellierte Bestimmungen
+
+* **§ 18 Abs 1 TTG (Schlachttiere, Inland):** „Im Sinne von Art. 1 Abs. 3 der Verordnung (EG) Nr. 1/2005 wird für Schlachttiere eine
+  Beförderungsdauer für innerösterreichische Transporte, bei denen Versand- und Bestimmungsort in Österreich liegen, von 4,5 Stunden festgelegt.
+  Wenn es aus geographischen, strukturellen Gründen oder aufgrund von aufrechten Verträgen notwendig ist, darf die Beförderungsdauer auf maximal
+  8 oder im Falle von Transporten, bei denen aufgrund kraftfahrrechtlicher Bestimmungen Lenkerpausen einzuhalten sind, auf 8,5 Stunden verlängert
+  werden.“
+* **§ 18 Abs 2 TTG (Nutz- und Zuchttiere am Ende der Nutzungsdauer, zur Schlachtung):** „… eine Höchstbeförderungsdauer … von acht Stunden
+  festgelegt. Im Einzelfall ist, wenn es aufgrund der geographischen Gegebenheiten unumgänglich ist, eine Verlängerung … auf maximal zehn Stunden
+  zulässig.“
+* **§ 19 TTG (Ausnahme über acht Stunden):** „Im Falle von Beförderungen im Inland oder aus dem Inland in einen benachbarten Mitgliedstaat der
+  Europäischen Union können Straßentransportmittel, für die Erleichterungen gemäß Art. 18 Abs. 4 der Verordnung (EG) Nr. 1/2005 gestattet sind,
+  verwendet werden, wenn sichergestellt ist, dass der letzte Bestimmungsort in maximal zehn Stunden erreicht werden kann.“
+* **§ 20a Abs 1 TTG (Transportfähigkeit für die Ausfuhr):** „… für Transporte, bei denen der Versandort in Österreich und der Bestimmungsort
+  außerhalb Österreichs liegt, bei Tieren frühestens ab einem Alter von drei Wochen gegeben. Ab dem 1.1.2025 ist die Transportfähigkeit bei
+  Kälbern ab einem Alter von drei Wochen bis zu einem Alter von vier Wochen nur dann gegeben, wenn im abgebenden Tierbestand eine gute
+  Kälbergesundheit im Rahmen einer regelmäßigen tierärztlichen Bestandsbetreuung gegeben ist.“
+* **§ 20a Abs 5 TTG (Verbot der Direktausfuhr zur Schlachtung oder Mast):** „Transporte von Hausequiden, Hausrindern, Hausschafen, Hausziegen
+  und Hausschweinen zum Zwecke der unmittelbaren Schlachtung oder Mast von einem Versandort in Österreich direkt an einen Bestimmungsort in einem
+  Drittstaat (außerhalb der Europäischen Union) sind verboten. Ausgenommen … Staaten mit dem Status „EU-Beitrittskandidat“ … oder Staaten der
+  Europäischen Freihandelszone (EFTA).“
+* **§ 20a Abs 6 TTG (Zuchttiere auf der Straße in Drittstaaten):** „Transporte auf der Straße von Zuchttieren in Drittstatten sind untersagt.
+  Ausgenommen davon sind Transporte in Drittstaaten, wenn 1. der Transport so abgeschlossen werden kann, dass nur eine Ruhezeit … erforderlich
+  ist, oder 2. diese in Anlage 2 angeführt sind.“ Anlage 2 (`NOR40245966`) nennt: Armenien, Aserbaidschan, Georgien, Kasachstan, Kirgisistan,
+  Russische Föderation, Usbekistan.
+* **§ 21 Abs 1 TTG (Verwaltungsübertretungen und Geldstrafen):** Die Geldstrafen richten sich nach den Ziffern 1 bis 29: bis 2 000 Euro (Z 8 bis 12,
+  14, 16, 24), bis 3 500 Euro (Z 2, 4 bis 6, 13, 15, 18, 19, 22, 23, 25, 27, 28) und 400 bis 5 000 Euro (Z 1, 3, 7, 17, 20, 21, 26, 29). „Im
+  Wiederholungsfall kann eine Geldstrafe bis zu 50 Prozent des oben angeführten Strafrahmens erhöht werden.“
+* **§ 21 Abs 2 TTG (Tierseuchen):** „… ist bei Vorsatz mit einer Geldstrafe bis zu 4 360 Euro, im Fall der Fahrlässigkeit mit einer Geldstrafe
+  bis zu 1 450 Euro zu bestrafen.“
+* **§ 21 Abs 5 TTG (vorläufige Sicherheit):** „… ein Betrag bis zu 1 500 Euro, maximal aber 30 vH der für die jeweilige Übertretung gesetzlich
+  vorgesehenen Höchststrafe, festgesetzt werden.“
+
+## Lesarten
+
+* **Höchstdauer als Obergrenze (Lesart):** „festgelegt“ und „maximal“ setzen Grenzen. Eine Dauer von genau 4,5 Stunden ist noch zulässig
+  (`schlacht_grenze_270`), die Lesart ist hier so gewählt.
+* **Verlängerung nur bei Notwendigkeit (Lesart):** Die Verlängerung nach § 18 Abs 1 und Abs 2 ist eine Eingabe (`Wertung`): ob die geographischen,
+  strukturellen oder vertraglichen Gründe vorliegen, sagt der Wortlaut nicht von selbst. Die Antwort ist dann `offen`.
+* **‚Um bis zu 50 Prozent erhöht‘ (Lesart):** Der Wiederholungsaufschlag ist als Höchstbetrag 1,5-mal des Strafrahmens gelesen. Das Gesetz sagt
+  „kann … erhöht werden“: es ist eine Befugnis, keine Pflicht (`wiederholung_hoechstens_anderthalb`).
+* **Legehennen (Lesart):** § 18 Abs 2 nennt „Nutz- und Zuchttiere sowie Legehennen am Ende ihrer Nutzungsdauer, die für die Schlachtung vorgesehen sind“.
+  Die Lesart erfasst die ganze Aufzählung unter demselben Zusatz; die Funktion `nutztierDauerZulaessig` unterscheidet die Tierarten nicht.
+* **Alter in Tagen (Lesart):** „drei Wochen“ sind 21 Tage, „vier Wochen“ 28 Tage; „bis zu einem Alter von vier Wochen“ rechnet die Grenze mit
+  (`kaelber_28_eingeschlossen`).
+
+## Rechtsprechung
+
+Abfrage `ris.py judikatur "Tiertransportgesetz"` bei OGH, VwGH und VfGH (Rechtssätze), 23. 12. 2026: 0 Treffer (je Gericht). Keine
+Rechtssätze zu den modellierten Bestimmungen; kein Rechtsprechungssatz in diesem Modul.
+
+## Befunde
+
+* **Höchstdauer ist eine Grenze, und ihre Verlängerung ist eine offene Frage (`schlacht_ueber_510_nein`, `schlacht_ohne_notwendigkeit_offen`):**
+  Über 4,5 Stunden hinaus ist der Transport ohne die Verlängerung unzulässig; über 8 oder 8,5 Stunden (je nach Lenkerpausen) ist er nach
+  § 18 Abs 1 nie zulässig, auch nicht bei notwendiger Verlängerung. Ob § 19 eine andere Grenze setzt, ist Lesart und nicht modelliert.
+* **Die Lenkerpausen machen den Unterschied zwischen 8 und 8,5 Stunden (`lenkerpausen_verlaengert`):** Ohne Pausenpflicht bleibt es bei 8 Stunden.
+* **Die Kälberregel gilt erst ab 1. 1. 2025 (`kaelber_regel_nur_ab_2025`):** Am 31. 12. 2024 gilt für ein 25 Tage altes Kalb ohne
+  Gesundheitsnachweis noch die Drei-Wochen-Regel (`ja`), am 1. 1. 2025 nicht mehr (`nein`). Ob die Fassung vor dem 1. 9. 2022 dasselbe sagte,
+  ist nicht geprüft (`exportAltersbedingung` liefert dafür `offen`). `ja` bei `exportAltersbedingung` heißt nur: die Altersbedingung ist erfüllt,
+  nicht, dass der Transport zulässig ist (Zielstaat, Ruhezeit, § 20a Abs 5 bleiben offen).
+* **Strafrahmen nach Ziffern, nicht nach Tatbeständen (`strafklasse_vollstaendig`):** Jede Ziffer des § 21 Abs 1 hat genau eine Klasse; eine Ziffer
+  außerhalb von 1 bis 29 hat keinen Rahmen (`none`).
+
+## Nicht modelliert
+
+* Zulassung von Transportunternehmern und Befähigungsnachweisen (§§ 10 bis 13), Kontrollen und Kontrollpläne (§§ 4 bis 9), Zulassung von Schiffen und
+  Luftfahrzeugen (§§ 13, 16, 17), tierseuchenrechtliche Mindestanforderungen (§ 15), Transporte zu anderen Zwecken als der Schlachtung oder Mast
+  (§ 20a Abs 2 bis 4, 7), die Ruhezeit selbst (Anhang I Kapitel V der Verordnung (EG) Nr. 1/2005, nicht Teil dieses Moduls).
+* Die Strafbarkeit im Ausland (§ 21 Abs 3), die Widmung der Strafgelder (§ 22) und die Datenverarbeitung (§ 22a).
+* Die Subsidiarität des § 21 Abs 1 (Tat als gerichtlich strafbare Handlung) und die Strafbemessung im Einzelfall; der Strafrahmen ist der
+  Rahmen, nicht die Strafe.
+* § 20a Abs 2 bis 4 und 7 (Jungtiere innerbetrieblich und auf Weiden, Evaluierung, Anlage-2-Pflege durch Verordnung).
+-/
+
+-- Modultabelle: §§ 18, 19, 20a, 21 TTG 2007, Anlage 2 | `schlacht_ueber_510_nein`, `kaelber_regel_nur_ab_2025`, `strafklasse_vollstaendig`
+
+namespace AustrianLawLean.TTG
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+
+/-! ## Höchstdauer (§ 18, § 19) — Zeiten in Minuten -/
+
+/-- § 18 Abs 1 Satz 1: 4,5 Stunden für Schlachttiere im Inland, in Minuten. -/
+def schlachtDauerBasis : Nat := 270
+
+/-- § 18 Abs 1 Satz 2: Verlängerung auf 8 Stunden, bei Lenkerpausen auf 8,5 Stunden (Minuten). -/
+def schlachtDauerVerlaengert (lenkerpausen : Bool) : Nat :=
+  if lenkerpausen then 510 else 480
+
+/-- § 18 Abs 1: Beförderungsdauer für Schlachttiere im Inland. Innerhalb der Basis ist sie `ja`. Darüber ist sie nur mit der
+    Notwendigkeit der Verlängerung (`notwendig`, eine Wertung: geographische, strukturelle Gründe oder Verträge) bis zur verlängerten
+    Dauer zulässig. Lesart: die Grenzen sind Obergrenzen (siehe Kopf). -/
+def schlachtZulaessig (dauer : Nat) (lenkerpausen : Bool) (notwendig : Wertung) : Wertung :=
+  if dauer ≤ schlachtDauerBasis then .ja
+  else if dauer ≤ schlachtDauerVerlaengert lenkerpausen then notwendig
+  else .nein
+
+/-- § 18 Abs 2: Nutz- und Zuchttiere am Ende der Nutzungsdauer (Schlachtung): 8 Stunden (480 Minuten), im Einzelfall bis 10 Stunden (600
+    Minuten), wenn die geographische Lage es unumgänglich macht (Wertung). -/
+def nutztierDauerZulaessig (dauer : Nat) (unumgaenglich : Wertung) : Wertung :=
+  if dauer ≤ 480 then .ja
+  else if dauer ≤ 600 then unumgaenglich
+  else .nein
+
+/-- § 19: Straßentransportmittel mit Erleichterungen nach Art 18 Abs 4 der Verordnung (EG) Nr. 1/2005 dürfen bei Beförderungen über acht
+    Stunden verwendet werden, wenn der letzte Bestimmungsort in höchstens zehn Stunden erreichbar ist und die Beförderung im Inland oder
+    aus dem Inland in einen benachbarten EU-Mitgliedstaat geht. Alle drei Umstände sind Tatsachen (Pflichtfelder). -/
+def achtStundenAusnahme (erleichterungErlaubt inlandOderNachbar letzterOrtInZehn : Bool) : Bool :=
+  erleichterungErlaubt && inlandOderNachbar && letzterOrtInZehn
+
+/-! ## Transportfähigkeit für die Ausfuhr (§ 20a Abs 1) -/
+
+/-- Beginn der Fassung 2022 (§ 24 Abs 10): ab hier gilt § 20a in der modellierten Form. -/
+def fassung2022 : Datum := ⟨2022, 9, 1⟩
+
+/-- Beginn der Kälberregel (§ 20a Abs 1 Satz 2): 1. 1. 2025. -/
+def kaelberRegel : Datum := ⟨2025, 1, 1⟩
+
+/-- Nur die Altersbedingung des § 20a Abs 1 für die Ausfuhr (Versandort Österreich, Bestimmungsort außerhalb Österreichs): ab drei Wochen
+    (21 Tage) frühestens. Für Kälber bis zu vier Wochen (28 Tage, eingeschlossen, Lesart) gilt ab 1. 1. 2025 zusätzlich die Bedingung
+    „gute Kälbergesundheit“ (Tatsache). `ja` heißt: Altersbedingung erfüllt, nicht: Transport zulässig. Zielstaat, Ruhezeit und § 20a Abs 5
+    entscheidet diese Funktion nicht. Vor dem 1. 9. 2022 nicht modelliert: `offen`. -/
+def exportAltersbedingung (stichtag : Datum) (alterTage : Nat) (istKalb gesundheitGut : Bool) : Wertung :=
+  if Datum.lt stichtag fassung2022 then .offen
+  else if alterTage < 21 then .nein
+  else if istKalb && Datum.le kaelberRegel stichtag && alterTage ≤ 28 then
+    (if gesundheitGut then .ja else .nein)
+  else .ja
+
+/-- § 18 Abs 1 am Stichtag. Die Vorschrift ist in § 24 Abs 10 nicht genannt, doch die Fassung vor dem 1. 9. 2022 ist nicht gegen die
+    Änderungen geprüft: vor diesem Stichtag bleibt es `offen`. -/
+def schlachtZulaessigAm (stichtag : Datum) (dauer : Nat) (lenkerpausen : Bool) (notwendig : Wertung) : Wertung :=
+  if Datum.lt stichtag fassung2022 then .offen else schlachtZulaessig dauer lenkerpausen notwendig
+
+/-! ## Verbote für Direktausfuhr und Zuchttiere (§ 20a Abs 5 und 6) -/
+
+/-- § 20a Abs 5: Hausequiden, Hausrinder, Hausschafe, Hausziegen und Hausschweine zur unmittelbaren Schlachtung oder Mast, direkt aus
+    Österreich in einen Drittstaat, verboten. Ausnahme: EU-Beitrittskandidaten im Integrationsprozess oder EFTA-Staaten. -/
+def direktausfuhrVerboten (hausTier zweckSchlachtOderMast direkt ausnahmestaat : Bool) : Bool :=
+  hausTier && zweckSchlachtOderMast && direkt && !ausnahmestaat
+
+/-- Anlage 2 zu § 20a Abs 6: Drittstaaten, in die Zuchttiere auf der Straße transportiert werden dürfen. Die Liste ist Regelungsgehalt
+    (Ausnahme vom Verbot), nicht Katalog. -/
+def anlage2 : List String :=
+  ["Armenien", "Aserbaidschan", "Georgien", "Kasachstan", "Kirgisistan", "Russische Föderation", "Usbekistan"]
+
+/-- § 20a Abs 6: Straßentransport von Zuchttieren in einen Drittstaat ist untersagt, außer er braucht nur eine Ruhezeit (Tatsache) oder der
+    Drittstaat steht in Anlage 2. Ergebnis: `ja` = verboten, `nein` = ausgenommen, `offen` = Abs 6 greift nicht (Straße, Zuchttier und
+    Drittstaat müssen feststehen; ob dann etwas anderes gilt, sagt das Modell nicht). -/
+def zuchttierVerbotAbs6 (strasse zuchttier inDrittstaat nurEineRuhezeit : Bool) (staat : String) : Wertung :=
+  if !(strasse && zuchttier && inDrittstaat) then .offen
+  else if nurEineRuhezeit || anlage2.contains staat then .nein
+  else .ja
+
+/-! ## Strafrahmen (§ 21) -/
+
+/-- Strafklassen des § 21 Abs 1: bis 2 000 Euro, bis 3 500 Euro, 400 bis 5 000 Euro. -/
+inductive Strafklasse where
+  | bis2000
+  | bis3500
+  | von400bis5000
+  deriving DecidableEq, Repr
+
+/-- Die Strafklasse der Ziffer `z` des § 21 Abs 1 (Ziffern 1 bis 29). Außerhalb dieser Ziffern: `none`. -/
+def strafklasse (z : Nat) : Option Strafklasse :=
+  if z ∈ [8, 9, 10, 11, 12, 14, 16, 24] then some .bis2000
+  else if z ∈ [2, 4, 5, 6, 13, 15, 18, 19, 22, 23, 25, 27, 28] then some .bis3500
+  else if z ∈ [1, 3, 7, 17, 20, 21, 26, 29] then some .von400bis5000
+  else none
+
+/-- Höchstbetrag einer Strafklasse in Euro (ohne Wiederholungsfall). Ohne Stichtag; für Taten vor dem 1. 9. 2022 siehe `hoechststrafeAm`. -/
+def hoechststrafe : Strafklasse → Nat
+  | .bis2000 => 2000
+  | .bis3500 => 3500
+  | .von400bis5000 => 5000
+
+/-- Höchstbetrag einer Strafklasse am Stichtag der Tat (§ 21 Abs 1, Fassung 2022): vor dem 1. 9. 2022 nicht geprüft, daher `none`. -/
+def hoechststrafeAm (stichtag : Datum) (k : Strafklasse) : Option Nat :=
+  if Datum.lt stichtag fassung2022 then none else some (hoechststrafe k)
+
+/-- Höchstbetrag bei Wiederholung: bis zu 50 Prozent mehr (Lesart: Obergrenze das 1,5-Fache). -/
+def hoechststrafeWiederholt (k : Strafklasse) : Nat :=
+  hoechststrafe k * 3 / 2
+
+/-- § 21 Abs 2: Tierseuchen-Übertretung, Höchstbetrag bei Vorsatz 4 360 Euro, bei Fahrlässigkeit 1 450 Euro. -/
+def tierseuchenHoechst (vorsatz : Bool) : Nat :=
+  if vorsatz then 4360 else 1450
+
+/-- § 21 Abs 5: vorläufige Sicherheit, höchstens 1 500 Euro und höchstens 30 vH der Höchststrafe. -/
+def vorlaeufigeSicherheitMax (hoechst : Nat) : Nat :=
+  min 1500 (hoechst * 30 / 100)
+
+/-! ## Beispiele -/
+
+example : schlachtZulaessig 270 false .offen = .ja := by decide
+example : schlachtZulaessig 300 false .ja = .ja := by decide
+example : schlachtZulaessig 481 true .ja = .ja := by decide
+example : schlachtZulaessig 480 false .offen = .offen := by decide
+example : schlachtZulaessig 480 false .nein = .nein := by decide
+example : schlachtZulaessig 511 true .ja = .nein := by decide
+example : schlachtZulaessig 271 false .offen = .offen := by decide
+example : schlachtZulaessig 481 false .ja = .nein := by decide
+example : schlachtZulaessig 510 true .ja = .ja := by decide
+example : nutztierDauerZulaessig 481 .offen = .offen := by decide
+example : nutztierDauerZulaessig 600 .ja = .ja := by decide
+example : nutztierDauerZulaessig 601 .ja = .nein := by decide
+example : achtStundenAusnahme true true true = true := by decide
+example : achtStundenAusnahme true true false = false := by decide
+example : exportAltersbedingung ⟨2021, 6, 1⟩ 21 false false = .offen := by decide
+example : exportAltersbedingung ⟨2022, 8, 31⟩ 25 false false = .offen := by decide
+example : exportAltersbedingung ⟨2022, 9, 1⟩ 25 false false = .ja := by decide
+example : exportAltersbedingung ⟨2026, 6, 1⟩ 21 false false = .ja := by decide
+example : exportAltersbedingung ⟨2026, 6, 1⟩ 20 false false = .nein := by decide
+example : exportAltersbedingung ⟨2025, 1, 1⟩ 25 true false = .nein := by decide
+example : exportAltersbedingung ⟨2026, 6, 1⟩ 20 false true = .nein := by decide
+example : exportAltersbedingung ⟨2026, 6, 1⟩ 21 true false = .nein := by decide
+example : exportAltersbedingung ⟨2026, 6, 1⟩ 21 true true = .ja := by decide
+example : exportAltersbedingung ⟨2026, 6, 1⟩ 29 true false = .ja := by decide
+example : exportAltersbedingung ⟨2024, 6, 1⟩ 21 true false = .ja := by decide
+example : direktausfuhrVerboten true true true false = true := by decide
+example : direktausfuhrVerboten true true true true = false := by decide
+example : zuchttierVerbotAbs6 true true true false "Georgien" = .nein := by decide
+example : zuchttierVerbotAbs6 true true true false "Brasilien" = .ja := by decide
+example : zuchttierVerbotAbs6 true true true true "Brasilien" = .nein := by decide
+example : zuchttierVerbotAbs6 true true false false "Brasilien" = .offen := by decide
+example : strafklasse 26 = some .von400bis5000 := by decide
+example : strafklasse 39 = none := by decide
+example : hoechststrafeWiederholt .bis3500 = 5250 := by decide
+example : hoechststrafeAm ⟨2021, 6, 1⟩ .bis2000 = none := by decide
+example : hoechststrafeAm ⟨2026, 6, 1⟩ .bis2000 = some 2000 := by decide
+example : schlachtZulaessigAm ⟨2026, 6, 1⟩ 270 false .offen = .ja := by decide
+example : schlachtZulaessigAm ⟨2021, 6, 1⟩ 270 false .ja = .offen := by decide
+example : tierseuchenHoechst true = 4360 := by decide
+example : vorlaeufigeSicherheitMax 5000 = 1500 := by decide
+example : vorlaeufigeSicherheitMax 2000 = 600 := by decide
+
+/-! ## Sätze -/
+
+/-- Die Grenze von 4,5 Stunden gehört noch zur Zulässigkeit (Lesart). -/
+theorem schlacht_grenze_270 (n : Wertung) (l : Bool) : schlachtZulaessig schlachtDauerBasis l n = .ja := by
+  simp [schlachtZulaessig, schlachtDauerBasis]
+
+/-- Über die verlängerte Dauer des § 18 Abs 1 hinaus ist ein Schlachttiertransport nie zulässig, auch nicht bei notwendiger Verlängerung. Gilt nur für
+    § 18; ob § 19 (Ausnahme über acht Stunden) diese Grenze verlängert, ist Lesart und hier nicht modelliert. -/
+theorem schlacht_ueber_510_nein (d : Nat) (l : Bool) (n : Wertung) (h : 510 < d) : schlachtZulaessig d l n = .nein := by
+  have h1 : ¬ d ≤ schlachtDauerBasis := by unfold schlachtDauerBasis; omega
+  have h2 : ¬ d ≤ schlachtDauerVerlaengert l := by unfold schlachtDauerVerlaengert; split <;> omega
+  unfold schlachtZulaessig
+  simp [h1, h2]
+
+/-- Ohne feststehende Notwendigkeit bleibt eine Dauer über 4,5 Stunden offen, bis zur verlängerten Grenze. -/
+theorem schlacht_ohne_notwendigkeit_offen (d : Nat) (l : Bool) (h1 : 270 < d) (h2 : d ≤ schlachtDauerVerlaengert l) :
+    schlachtZulaessig d l .offen = .offen := by
+  have h3 : ¬ d ≤ schlachtDauerBasis := by unfold schlachtDauerBasis; omega
+  unfold schlachtZulaessig
+  simp [h3, h2]
+
+/-- Die Lenkerpausen verlängern die Grenze von 8 auf 8,5 Stunden. -/
+theorem lenkerpausen_verlaengert : schlachtDauerVerlaengert true = 510 ∧ schlachtDauerVerlaengert false = 480 := by
+  simp [schlachtDauerVerlaengert]
+
+/-- Die Kälberregel gilt erst ab 1. 1. 2025: am 31. 12. 2024 ist ein 25 Tage altes Kalb mit schlechter Gesundheit zulässig. -/
+theorem kaelber_regel_nur_ab_2025 :
+    exportAltersbedingung ⟨2024, 12, 31⟩ 25 true false = .ja ∧ exportAltersbedingung ⟨2025, 1, 1⟩ 25 true false = .nein := by
+  decide
+
+/-- Ein Kalb von 28 Tagen (vier Wochen) fällt unter die Kälberregel: es braucht die Gesundheit (Lesart, Grenze eingeschlossen). -/
+theorem kaelber_28_eingeschlossen :
+    exportAltersbedingung ⟨2026, 6, 1⟩ 28 true false = .nein ∧ exportAltersbedingung ⟨2026, 6, 1⟩ 29 true false = .ja := by
+  decide
+
+/-- Die Wiederholung verdoppelt den Strafrahmen nicht; sie erhöht ihn höchstens um die Hälfte. -/
+theorem wiederholung_hoechstens_anderthalb (k : Strafklasse) :
+    hoechststrafeWiederholt k * 2 ≤ hoechststrafe k * 3 := by
+  unfold hoechststrafeWiederholt
+  cases k <;> decide
+
+/-- Jede Ziffer 1 bis 29 des § 21 Abs 1 hat genau einen Strafrahmen. -/
+theorem strafklasse_vollstaendig : ∀ z ∈ List.range' 1 29, (strafklasse z).isSome = true := by
+  decide
+
+end AustrianLawLean.TTG
