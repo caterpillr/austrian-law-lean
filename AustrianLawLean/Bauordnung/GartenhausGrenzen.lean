@@ -21,7 +21,7 @@ Gesetzes selbst. Die Grenzwerte selbst sind in den Querschnitten belegt; hier we
 genau-dann-wenn-Sätze über alle Grundflächen ausgewiesen (Ausweis der Querschnitt-Definitionen: die
 Sätze entfalten sie und zeigen die Grenze, ohne Neues zu behaupten).
 
-Fassung: wie in den neun Querschnitten (RIS, Landesrecht, geltende Fassung am 4. Dezember 2026).
+Fassung: wie in den neun Querschnitten (RIS, Landesrecht, geltende Fassung am 4. Dezember 2026; Steiermark und Burgenland am 23. Dezember 2026).
 
 ## Befunde
 
@@ -31,12 +31,12 @@ Fassung: wie in den neun Querschnitten (RIS, Landesrecht, geltende Fassung am 4.
   10 m², darüber Baubewilligung (das vereinfachte Verfahren gibt es nur bis 10 m² und 3 m und tritt dort
   nur bei Schutzzone, vorderem Bauwich u. Ä. ein, siehe `NOeBO.Querschnitt`); Oberösterreich frei bis 15 m²,
   Anzeige bis 35 m², darüber Baubewilligung; Salzburg frei bis 12 m², darüber Baubewilligung; Steiermark
-  Mitteilung bis 40 m², darüber vereinfachte Baubewilligung; Tirol frei bis 15 m², darüber Baubewilligung;
+  Mitteilung bis 40 m², darüber Baubewilligung (kein Nebengebäude mehr, § 4 Z 47 Stmk. BauG); Tirol frei bis 15 m², darüber Baubewilligung;
   Vorarlberg Anzeige bis 25 m², darüber Baubewilligung; Kärnten Mitteilung bis 25 m², darüber
   Baubewilligung; Burgenland Mitteilung bis 20 m², darüber `none` (das Modell antwortet dort nicht; das ist kein ‚nein‘ des Rechts und kein ‚frei‘).
 * **Über 40 m² verlangt kein Land mit Antwort etwas Milderes als die Bewilligung (`ueber_40_qm_immer_bewilligung`):**
-  Für jede Grundfläche über 40 m² antwortet jedes Land mit Baubewilligung (auch im vereinfachten
-  Verfahren) oder, im Burgenland, mit `none`; nie mit frei, Mitteilung oder Anzeige. Die Aussage gilt
+  Für jede Grundfläche über 40 m² antwortet jedes Land mit Baubewilligung oder, im Burgenland, mit `none`; nie mit frei,
+  Mitteilung oder Anzeige. Die Aussage gilt
   für die Annahmen des Modells (Hausgarten, 2,50 m, 3 m, freistehend), nicht für jedes Gartenhaus.
 * **Der Streifen zwischen 10 und 12 m² (`streifen_10_bis_12`):** Jedes Häuschen mit mehr als 10 m² und
   höchstens 12 m² ist in Wien, Salzburg, Oberösterreich und Tirol frei, in Niederösterreich dagegen
@@ -57,7 +57,7 @@ Seite 3 m, dreiseitig zugänglich, freistehend) in `Lage.hausgarten` (Bauland, g
 eingehalten, keine Schutzzone, Freistellung noch nicht genutzt; in der Steiermark gilt die Grenze von 40 m² für alle
 Nebengebäude zusammen, hier ist das Häuschen das einzige Nebengebäude); bei anderen Höhen oder Seitenlängen verschieben
 sich Grenzen in Wien (Höhe), Niederösterreich (Höhe 3 m), Salzburg (Höhe 2,50 m, Seite 4 m), Tirol (Höhe 2,80 m),
-Vorarlberg und Kärnten (Höhe 3,50 m). (2) Die Lesart der Strenge steht in `GartenhausMonoton`; hier wird nur
+Vorarlberg und Kärnten (Höhe 3,50 m), in der Steiermark (Firsthöhe 5,0 m). (2) Die Lesart der Strenge steht in `GartenhausMonoton`; hier wird nur
 nach Verfahren unterschieden.
 
 ## Nicht modelliert
@@ -115,11 +115,11 @@ theorem grenze_salzburg (f : Nat) :
   by_cases h1200 : f ≤ 1200
   all_goals simp [*]
 
-/-- Steiermark (§ 21 Abs 1 Z 2 Stmk. BauG, siehe `StmkBauG.Querschnitt`): Mitteilung bis 40 m², darüber vereinfachtes Verfahren
+/-- Steiermark (§ 21 Abs 1 Z 2 Stmk. BauG, siehe `StmkBauG.Querschnitt`): Mitteilung bis 40 m², darüber Baubewilligung (kein Nebengebäude mehr, § 4 Z 47)
     (ausgewiesen; die Mitteilung setzt eingehaltene Abstandsflächen voraus, `Lage.hausgarten` tut das). -/
 theorem grenze_steiermark (f : Nat) :
     Bauordnung.verfahren .steiermark (haus f) Lage.hausgarten =
-      some (if f ≤ qm 40 then .mitteilung else .bewilligungVereinfacht) := by
+      some (if f ≤ qm 40 then .mitteilung else .bewilligung) := by
   simp only [haus, Bauordnung.verfahren, StmkBauG.verfahren, StmkBauG.meldung, Lage.hausgarten, qm, meter, Widmung.istBauland]
   by_cases h4000 : f ≤ 4000
   all_goals simp [*]
@@ -159,11 +159,10 @@ theorem grenze_burgenland (f : Nat) :
   by_cases h2000 : f ≤ 2000
   all_goals simp [*]
 
-/-- Über 40 m² ist die Antwort in jedem Land Baubewilligung (auch vereinfacht) oder `none`, nie frei,
-    Mitteilung oder Anzeige (für das Häuschen der Sätze im Hausgarten). -/
+/-- Über 40 m² ist die Antwort in jedem Land Baubewilligung oder `none`, nie frei, Mitteilung, Anzeige oder
+    vereinfachtes Verfahren (für das Häuschen der Sätze im Hausgarten). -/
 theorem ueber_40_qm_immer_bewilligung (land : Bundesland) (f : Nat) (h : qm 40 < f) :
-    ∀ v, Bauordnung.verfahren land (haus f) Lage.hausgarten = some v →
-      v = .bewilligung ∨ v = .bewilligungVereinfacht := by
+    ∀ v, Bauordnung.verfahren land (haus f) Lage.hausgarten = some v → v = .bewilligung := by
   intro v hv
   have n12 : ¬ f ≤ qm 12 := by unfold qm at *; omega
   have n10 : ¬ f ≤ qm 10 := by unfold qm at *; omega
@@ -244,7 +243,7 @@ theorem ausser_burgenland_antwort (land : Bundesland) (f : Nat) (h : land ≠ .b
 
 /-- Die Grenzen hängen für Höhen bis 2,50 m und längste Seiten bis 3 m nicht von diesen Maßen ab: Jedes dreiseitig zugängliche Gartenhaus
     mit derselben Grundfläche, höchstens 2,50 m Höhe und höchstens 3 m längster Seite hat in jedem Land
-    dieselbe Antwort wie `haus f` (die Höhengrenzen der Länder liegen bei 2,50 m bis 3,50 m, die der Seitenlänge
+    dieselbe Antwort wie `haus f` (die Höhengrenzen der Länder liegen bei 2,50 m bis 5,0 m, die der Seitenlänge
     bei 4 m). *Ausgewiesen:* entfaltet die neun Querschnitt-Definitionen; steht darum nicht in der Modultabelle. -/
 theorem hoehe_seite_ohne_einfluss (land : Bundesland) (f h s : Nat) (hh : h ≤ 250) (hs : s ≤ 300) :
     Bauordnung.verfahren land (.gartenhaus f h s true) Lage.hausgarten =
@@ -255,7 +254,7 @@ theorem hoehe_seite_ohne_einfluss (land : Bundesland) (f h s : Nat) (hh : h ≤ 
     SbgBauPolG.nebenanlageFrei, StmkBauG.verfahren, StmkBauG.meldung, TBO.verfahren, TBO.schuppenFrei,
     VbgBauG.verfahren, KBO.verfahren, BgldBauG.verfahren, BgldBauG.widmungOk, Lage.hausgarten, qm, meter,
     hh, Nat.le_trans hh (by decide : 250 ≤ 280), Nat.le_trans hh (by decide : 250 ≤ 300),
-    Nat.le_trans hh (by decide : 250 ≤ 350), Nat.le_trans hs (by decide : 300 ≤ 400)]
+    Nat.le_trans hh (by decide : 250 ≤ 350), Nat.le_trans hs (by decide : 300 ≤ 400), Nat.le_trans hh (by decide : 250 ≤ 500)]
 
 /-- Anwendung: Ein Häuschen mit 12 m², 2,00 m Höhe und 2,50 m längster Seite hat in Wien dieselbe Antwort wie `haus`. -/
 example : Bauordnung.verfahren .wien (.gartenhaus 1200 200 250 true) Lage.hausgarten =
@@ -271,7 +270,7 @@ example :
     Bauordnung.verfahren .wien (haus 1100) Lage.hausgarten = some .frei ∧
     Bauordnung.verfahren .niederoesterreich (haus 1100) Lage.hausgarten = some .bewilligung ∧
     Bauordnung.verfahren .steiermark (haus 4000) Lage.hausgarten = some .mitteilung ∧
-    Bauordnung.verfahren .steiermark (haus 4001) Lage.hausgarten = some .bewilligungVereinfacht ∧
+    Bauordnung.verfahren .steiermark (haus 4001) Lage.hausgarten = some .bewilligung ∧
     Bauordnung.verfahren .oberoesterreich (haus 3500) Lage.hausgarten = some .anzeige ∧
     Bauordnung.verfahren .oberoesterreich (haus 3501) Lage.hausgarten = some .bewilligung ∧
     Bauordnung.verfahren .burgenland (haus 2001) Lage.hausgarten = none := by
@@ -296,16 +295,15 @@ example :
     Bauordnung.verfahren .burgenland (haus 2000) Lage.hausgarten = some .mitteilung := by
   decide
 
-/-- Beispiele für beide Ausgänge von `ueber_40_qm_immer_bewilligung`: vereinfachtes Verfahren in der Steiermark,
+/-- Beispiele für beide Ausgänge von `ueber_40_qm_immer_bewilligung`: Baubewilligung in der Steiermark,
     `none` im Burgenland. -/
 example :
-    Bauordnung.verfahren .steiermark (haus 4100) Lage.hausgarten = some .bewilligungVereinfacht ∧
+    Bauordnung.verfahren .steiermark (haus 4100) Lage.hausgarten = some .bewilligung ∧
     Bauordnung.verfahren .burgenland (haus 4100) Lage.hausgarten = none := by
   decide
 
-/-- Anwendung von `ueber_40_qm_immer_bewilligung` auf 41 m² in Wien: Baubewilligung oder vereinfachtes Verfahren. -/
-example : ∀ v, Bauordnung.verfahren .wien (haus 4100) Lage.hausgarten = some v →
-    v = .bewilligung ∨ v = .bewilligungVereinfacht :=
+/-- Anwendung von `ueber_40_qm_immer_bewilligung` auf 41 m² in Wien: Baubewilligung. -/
+example : ∀ v, Bauordnung.verfahren .wien (haus 4100) Lage.hausgarten = some v → v = .bewilligung :=
   ueber_40_qm_immer_bewilligung .wien 4100 (by decide)
 
 end AustrianLawLean.Bauordnung.GartenhausGrenzen
