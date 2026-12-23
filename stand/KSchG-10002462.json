@@ -320,6 +320,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/KSchG/Heimvertrag.lean",
         "AustrianLawLean/VGG/Garantie.lean"
       ],
       "notiz": "Abs 45: §§ 9b bis 9d ab 2026-10-01"
