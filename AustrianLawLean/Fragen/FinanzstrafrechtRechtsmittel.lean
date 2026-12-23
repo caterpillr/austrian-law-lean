@@ -1,0 +1,84 @@
+import AustrianLawLean.FinStrG.Beschwerdeverfahren
+import AustrianLawLean.FinStrG.Wiederaufnahme
+
+/-!
+# Fragen: Finanzstrafrecht, Strafverfügung und Rechtsmittel
+
+Beispielfragen zu §§ 143 bis 170 FinStrG. Die Antworten gelten im Modell (siehe Kopf der Module in `FinStrG/`) und nur für das Verfahren vor der Finanzstrafbehörde und dem Bundesfinanzgericht, nicht vor den Strafgerichten. Keine Rechtsauskunft.
+-/
+
+namespace AustrianLawLean.Fragen.FinanzstrafrechtRechtsmittel
+
+open FinStrG
+
+/-- **Frage:** Am 30. November 2026 wurde mir eine Strafverfügung des Finanzstrafamts zugestellt. Wie wehre ich mich, und was riskiere ich?
+    **Antwort:** Erheben Sie bis 30. Dezember 2026 Einspruch bei der Behörde, die die Strafverfügung erlassen hat (§ 145 Finanzstrafgesetz). Eine Begründung ist nicht nötig, Beweismittel dürfen Sie gleich nennen. Bringen Sie ihn nicht beim Bundesfinanzgericht ein: Dort zählt er nur, wenn er noch in der Frist zur Behörde kommt.
+    Die Strafverfügung tritt außer Kraft, und das ordentliche Verfahren folgt. Bedenken Sie: Die Strafe kann dabei auch höher werden. Ohne Einspruch wirkt die Strafverfügung nach der Frist wie ein rechtskräftiges Erkenntnis. Fehlt darin die Belehrung über den Einspruch, läuft die Frist nicht. -/
+theorem frage_einspruch_strafverfuegung :
+    let ende := Erkenntnis.beschwerdefristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 30⟩ (.nenntFrist (.monate 1))
+    let e : Strafverfuegung.Einspruch := ⟨.beschuldigter, ⟨2026, 12, 30⟩, .finanzstrafbehoerde, false⟩
+    ende = some ⟨2026, 12, 30⟩ ∧ Strafverfuegung.folge ende [e] false ⟨2026, 12, 30⟩ = .ausserKraft ∧ Strafverfuegung.folge ende [{ e with stelle := .andere false }] false ⟨2026, 12, 31⟩ = .rechtskraeftig ∧ Strafverfuegung.folge ende [] false ⟨2026, 12, 31⟩ = .rechtskraeftig ∧
+    Wiederaufnahme.strengerErlaubt .einspruch = .ja ∧ Erkenntnis.beschwerdefristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 30⟩ .fehlt = none := by
+  decide +kernel
+
+/-- **Frage:** Meine Frau hat eine Strafverfügung der Finanz bekommen und ist auf Reisen. Kann ich für sie Einspruch erheben?
+    **Antwort:** Nein, nicht als Ehepartner. Vertreten dürfen einen Beschuldigten nur zugelassene Verteidiger, vor allem Rechtsanwälte und Wirtschaftstreuhänder; ein Einspruch von jemand anderem ist unwirksam und wird zurückgewiesen (§§ 77, 145 Finanzstrafgesetz). Ihre Frau kann ihn selbst schreiben und unterschreiben oder einen
+    Verteidiger beauftragen. War sie ohne größeres Verschulden an der Einhaltung der Frist verhindert, kann sie binnen eines Monats nach dem Ende des Hindernisses die Wiedereinsetzung beantragen und muss den Einspruch gleichzeitig nachholen. -/
+theorem frage_einspruch_fuer_ehefrau :
+    Strafverfuegung.einspruchWirksam (some ⟨2026, 12, 30⟩) ⟨.unbefugter, ⟨2026, 12, 23⟩, .finanzstrafbehoerde, false⟩ = false ∧ Strafverfuegung.einspruchWirksam (some ⟨2026, 12, 30⟩) ⟨.beschuldigter, ⟨2026, 12, 23⟩, .finanzstrafbehoerde, false⟩ = true := by
+  decide +kernel
+
+/-- **Frage:** Der Zoll hat bei mir am Flughafen Zigaretten gefunden, 400 Euro Abgaben, und will 300 Euro Strafe. Ich soll zustimmen und auf den Einspruch verzichten. Kann ich es mir später anders überlegen?
+    **Antwort:** Darauf sollten Sie sich nicht verlassen. Das Zollamt darf bei solchen Beträgen eine vereinfachte Strafverfügung erlassen, aber nur, wenn es Ihnen die Strafe vorher nennt, Sie einverstanden sind und schriftlich verzichten (§ 146 Finanzstrafgesetz). Verfahrenskosten zahlen Sie dann keine. Bis Juli 2024 konnten Sie den Verzicht
+    binnen drei Tagen widerrufen; der Satz wurde gestrichen, und ob die allgemeine Regel des § 145 Abs 3 noch hilft, ist nicht geklärt. Sie müssen nicht zustimmen: Dann führt die Behörde ein ordentliches Verfahren, in dem Sie sich verteidigen können. Haben Sie schon unterschrieben, widerrufen Sie gleich schriftlich und lassen Sie sich beraten. -/
+theorem frage_vereinfachte_strafverfuegung :
+    let z := Strafverfuegung.musterZollfall
+    let v := Strafverfuegung.vereinfachteErlaubt ⟨2026, 12, 23⟩
+    v z = .ja ∧ v { z with einverstanden := false } = .nein ∧ v { z with verzichtSchriftlich := false } = .nein ∧ Strafverfuegung.zollVerzichtWiderrufbar ⟨2024, 7, 19⟩ false true = .ja ∧ Strafverfuegung.zollVerzichtWiderrufbar ⟨2026, 12, 23⟩ false true = .offen := by
+  decide +kernel
+
+/-- **Frage:** Ich will gegen das Straferkenntnis der Finanzstrafbehörde Beschwerde erheben. Muss ich trotzdem gleich zahlen, und kann die Strafe höher werden?
+    **Antwort:** Zahlen müssen Sie vorerst nicht: Die rechtzeitige Beschwerde schiebt das Erkenntnis auf (§ 151 Abs 2 Finanzstrafgesetz); ausgenommen ist nur eine wegen Fluchtgefahr verhängte Haft. Höher werden darf die Strafe nur, wenn auch der Amtsbeauftragte Beschwerde erhebt, und das kann er nur gegen Erkenntnisse eines Spruchsenates.
+    Hat nur der Beschuldigte angefochten, darf auch die Ersatzfreiheitsstrafe nicht steigen. In die Beschwerde gehören das Erkenntnis, das Sie bekämpfen, die bekämpften Punkte, die gewünschten Änderungen, die Begründung und neue Beweise. Fehlt etwas, muss die Behörde Ihnen Zeit zum Verbessern geben; lassen Sie diese Frist verstreichen, gilt die Beschwerde als
+    zurückgenommen. -/
+theorem frage_beschwerde_folgen :
+    Beschwerde.aufschub .erkenntnis false .nein .nein = .kraftGesetzes ∧ Beschwerde.aufschub .haftNachErkenntnis false .nein .nein = .keiner ∧ Beschwerdeverfahren.strafeErlaubt false false ⟨500000, 10⟩ ⟨600000, 10⟩ = false ∧ Beschwerdeverfahren.strafeErlaubt false false ⟨500000, 10⟩ ⟨500000, 12⟩ = false ∧ Beschwerdeverfahren.strafeErlaubt true false ⟨500000, 10⟩ ⟨600000, 12⟩ = true ∧
+    Beschwerde.darfErkenntnisAnfechten false false .amtsbeauftragter = false ∧ Beschwerde.fehlend (.gegenEntscheidung true) [.angefochteneEntscheidung] = [.anfechtungspunkte, .beantragteAenderungen, .begruendung, .neueTatsachenUndBeweise] ∧ Beschwerde.erledigung true true .ohneAuftrag = .maengelauftrag ∧ Beschwerde.erledigung true true .nichtBehoben = .giltAlsZurueckgenommen := by
+  decide
+
+/-- **Frage:** Nach der Verkündung am 21. Dezember 2026 habe ich noch im Saal auf die Beschwerde verzichtet. Ich hatte keinen Verteidiger dabei. Ist das endgültig?
+    **Antwort:** Noch nicht. Ohne Rechtsanwalt oder Wirtschaftstreuhänder können Sie den Verzicht binnen drei Tagen schriftlich oder zur Niederschrift widerrufen (§ 154 Finanzstrafgesetz). Weil der 24. Dezember und die Tage danach frei sind, endet die Frist hier am Montag, 28. Dezember 2026. Bis dahin müssen Sie auch die Beschwerde anmelden, denn dafür haben Sie nur eine Woche ab der Verkündung. War Ihr
+    berufsmäßiger Parteienvertreter dabei, ist kein Widerruf vorgesehen. -/
+theorem frage_verzicht_im_saal :
+    let k := AVG.Fristen.kalender2026
+    let v : Strafverfuegung.Verzicht := ⟨true, false, ⟨2026, 12, 21⟩, some ⟨2026, 12, 28⟩⟩
+    Strafverfuegung.widerrufBis k ⟨2026, 12, 21⟩ = ⟨2026, 12, 28⟩ ∧ Beschwerde.beschwerdeVerzichtet k v true = .nein ∧ Beschwerde.beschwerdeVerzichtet k { v with widerruf := some ⟨2026, 12, 29⟩ } true = .ja ∧ Beschwerde.beschwerdeVerzichtet k { v with mitVertreter := true } true = .ja ∧ Erkenntnis.anmeldefristEnde k ⟨2026, 12, 21⟩ = ⟨2026, 12, 28⟩ := by
+  decide +kernel
+
+/-- **Frage:** Ich war nach einem Unfall bis 30. November 2026 im Koma und habe die Beschwerdefrist gegen mein Straferkenntnis versäumt, sie endete am 16. November. Ist alles verloren?
+    **Antwort:** Nein. Beantragen Sie bis 30. Dezember 2026 die Wiedereinsetzung bei der Finanzstrafbehörde, legen Sie Belege aus dem Spital bei und schicken Sie die Beschwerde gleich mit (§ 167 Finanzstrafgesetz). Ein kleines Versehen schadet nicht, grobe Nachlässigkeit schon. Später als ein Jahr nach dem Ende der versäumten Frist geht
+    es nicht mehr. Der Antrag stoppt die Vollstreckung nicht von selbst; die Behörde kann das aber anordnen, ersuchen Sie darum. Lehnt sie die Wiedereinsetzung ab, können Sie dagegen binnen eines Monats Beschwerde erheben. -/
+theorem frage_frist_im_spital_versaeumt :
+    let a : Wiederaufnahme.Antrag := ⟨true, .frist ⟨2026, 11, 16⟩ true, .ja, .ja, .keines, false, ⟨2026, 11, 30⟩, ⟨2026, 12, 30⟩⟩
+    let w := Wiederaufnahme.wiedereinsetzung AVG.Fristen.kalender2026
+    w a = .zuBewilligen ∧ w { a with gestellt := ⟨2026, 12, 31⟩ } = .verspaetet ∧ w { a with versaeumt := .frist ⟨2026, 11, 16⟩ false } = .abzulehnen ∧ w { a with verschulden := .schwerer } = .abzulehnen ∧ w { a with verschulden := .minder } = .zuBewilligen ∧ Beschwerde.anfechtbar .bescheid .keine false = .sofort := by
+  decide +kernel
+
+/-- **Frage:** Ich wurde 2024 wegen Abgabenhinterziehung bestraft, das Erkenntnis ist seit 9. Dezember 2024 rechtskräftig. Am 28. September 2026 habe ich einen Zeugen gefunden, der mich entlastet. Kann ich das Verfahren noch einmal aufrollen?
+    **Antwort:** Ja, wenn Sie den Zeugen im ersten Verfahren nicht nennen konnten und seine Aussage voraussichtlich zu einem anderen Ergebnis geführt hätte (§ 165 Finanzstrafgesetz). Beantragen Sie die Wiederaufnahme binnen drei Monaten, seit Sie von ihm wissen, hier bis 28. Dezember 2026, und zwar bei der Behörde, die entschieden hat, oder beim
+    Bundesfinanzgericht, wenn dieses zuletzt entschieden hat. Fünf Jahre nach der Rechtskraft ist es bei der Abgabenhinterziehung zu spät. Schlechter als früher darf es für Sie auf Ihren Antrag hin nicht ausgehen. Kannten Sie den Zeugen schon damals, genügt das nicht. -/
+theorem frage_neuer_zeuge :
+    let l : Wiederaufnahme.Lage := ⟨.beschuldigter, .neueTatsachen .ja, .ja, false, false, .uebrige, ⟨2024, 12, 9⟩, ⟨2026, 9, 28⟩, ⟨2026, 12, 28⟩⟩
+    let p := Wiederaufnahme.pruefe AVG.Fristen.kalender2026
+    p l = .zuVerfuegen ∧ p { l with tag := ⟨2026, 12, 29⟩ } = .antragVerspaetet ∧ p { l with grund := .neueTatsachen .nein } = .grundGenuegtNicht ∧ Wiederaufnahme.letzterTag .uebrige ⟨2024, 12, 9⟩ = ⟨2029, 12, 9⟩ ∧ Wiederaufnahme.strengerErlaubt (.wiederaufnahmeAufAntrag false) = .nein := by
+  decide +kernel
+
+/-- **Frage:** Ich habe am 1. Juni 2026 bei der Finanzstrafbehörde die Einstellung meines Verfahrens beantragt und keine Antwort bekommen. Was kann ich tun?
+    **Antwort:** Seit 2. Dezember 2026 können Sie Säumnisbeschwerde an das Bundesfinanzgericht erheben, weil über einen Antrag, den das Gesetz vorsieht, sechs Monate lang nicht entschieden wurde (§ 152 Abs 3 Finanzstrafgesetz). Bringen Sie sie bei der säumigen Behörde ein und legen Sie dar, wann der Antrag dort einlangte. Das Gericht setzt der Behörde eine
+    Frist von höchstens drei Monaten, die es einmal verlängern kann. Entscheidet sie auch dann nicht, entscheidet das Gericht über Ihren Antrag. Liegt die Verspätung nicht überwiegend an der Behörde, wird Ihre Beschwerde abgewiesen. -/
+theorem frage_behoerde_antwortet_nicht :
+    let s := Beschwerde.saeumnisbeschwerde AVG.Fristen.kalender2026 true ⟨2026, 6, 1⟩
+    s ⟨2026, 12, 1⟩ = .nein ∧ s ⟨2026, 12, 2⟩ = .ja ∧ Beschwerde.saeumnisende false .ja = .gerichtEntscheidet ∧ Beschwerde.saeumnisende false .nein = .abweisung ∧ Beschwerde.verlaengerungErlaubt true .ja = .nein := by
+  decide +kernel
+
+end AustrianLawLean.Fragen.FinanzstrafrechtRechtsmittel
