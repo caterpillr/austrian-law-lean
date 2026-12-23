@@ -5,6 +5,11 @@ import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.ZPO.Kosten
 import AustrianLawLean.ZPO.Verfahrenshilfe
 import AustrianLawLean.GGG.Pauschalgebuehr
+import AustrianLawLean.JN.Delegation
+import AustrianLawLean.JN.Zustaendigkeitsdauer
+import AustrianLawLean.JN.Zustaendigkeitspruefung
+import AustrianLawLean.ZPO.Prozesseinreden260
+import AustrianLawLean.ZPO.Klage226
 
 /-!
 # Fragen: Zivilprozess und Gerichtskosten
@@ -88,6 +93,44 @@ open ZPO.Verfahrenshilfe in
 theorem verfahrenshilfe_teilweise :
     bewilligung (.natuerlich 100000 90000) 150000 false = .teilweise 140000 ∧
     bewilligung (.natuerlich 100000 90000) 150000 true = .versagt .mutwilligOderAussichtslos := by
+  decide
+
+open JN.Zustaendigkeitspruefung ZPO.Prozesseinreden260 ZPO.Klage226 ZPO.Prozessfaehigkeit Grundlagen.Fristende AVG.Fristen in
+/-- **Frage:** Ich habe beim falschen Gericht geklagt. Ist mein Anspruch dann verloren?
+    **Antwort:** Nicht allein deshalb. Weist das Gericht die Klage zurück, ohne dass du vorher eine Überweisung beantragen konntest, kannst du
+    das binnen vierzehn Tagen ab Zustellung nachholen; die Klage bleibt dann anhängig (§ 230a ZPO). Erhebt die Gegenseite den Einwand, beantrage
+    gleich dort die Überweisung (§ 261 Abs 6 ZPO). Nur neu zu klagen kann dich eine Frist oder die Unterbrechung der Verjährung kosten. Ist die
+    Verhandlung schon angesetzt, die Klagebeantwortung aufgetragen oder ein Zahlungsbefehl ergangen und könnte man die örtliche Zuständigkeit
+    vereinbaren, wird das Gericht nur auf rechtzeitigen Einwand tätig (§ 43 JN). -/
+theorem falsches_gericht :
+    ueberweisungPflicht (argKalender .offen) (tagNr 2026 12 14) (tagNr 2026 12 28) true false .nein = .besteht ∧
+    ueberweisungPflicht (argKalender .offen) (tagNr 2026 12 14) (tagNr 2026 12 29) true false .nein = .nichtGeregelt ∧
+    gerichtsanhaengigkeitBleibt true = .besteht ∧
+    ausspruch43 ⟨.prorogabel, .vorLadung, false, .nein, ⟨2026, 1, 1⟩, .sonst⟩ = .klageZurueckweisen ∧
+    ausspruch43 ⟨.prorogabel, .beantwortungAufgetragen, false, .nein, ⟨2026, 1, 1⟩, .sonst⟩ = .nichtsMehr ∧
+    ausspruch43 ⟨.prorogabel, .tagsatzungBestimmt, true, .nein, ⟨2026, 1, 1⟩, .sonst⟩ = .unzustaendigErklaeren ∧
+    ueberweisungStattzugeben true .nein = .besteht ∧ streitanhaengigkeitBleibtErhalten true = .besteht := by
+  decide
+
+open JN.Zustaendigkeitsdauer in
+/-- **Frage:** Während mein Prozess läuft, zieht die beklagte Person um. Ist dann ein anderes Gericht zuständig?
+    **Antwort:** Nein. War das Gericht bei der Klage zuständig, bleibt es das, auch wenn sich die Umstände ändern, die die Zuständigkeit
+    begründet haben (§ 29 JN). Anders wäre es etwa, wenn jemand Immunität erlangt. -/
+theorem umzug_waehrend_des_prozesses :
+    dauer ⟨2025, 3, 1⟩ .ja .nein .sonstigerUmstand = .bleibtZustaendig ∧
+    dauer ⟨2025, 3, 1⟩ .ja .nein .immunitaet = .endet := by
+  decide
+
+open JN.Delegation in
+/-- **Frage:** Alle meine Zeugen wohnen weit weg vom Gericht. Kann der Prozess zu einem Gericht in ihrer Nähe wechseln?
+    **Antwort:** Vielleicht. Beantragen es beide Seiten spätestens zu Beginn der Verhandlung, muss das Gericht an ein gleichartiges Gericht
+    übertragen (§ 31a JN). Ohne Einigung kann eine Partei beantragen, dass das Oberlandesgericht oder der OGH aus Zweckmäßigkeit delegiert
+    (§ 31 JN). Das ist die Ausnahme: Widerspricht die Gegenseite, muss die Zweckmäßigkeit eindeutig für beide Seiten sprechen. -/
+theorem zeugen_weit_weg :
+    abs1 musterLage31a = .muss ∧ abs1 { musterLage31a with beideBeantragen := false } = .nicht ∧
+    delegation31 musterAntrag31 = .zulaessig .oberlandesgericht ∧
+    delegation31 { musterAntrag31 with widerspruch := true, zweckmaessigEindeutig := .nein } = .unzulaessig ∧
+    delegation31 { musterAntrag31 with widerspruch := true, zweckmaessigEindeutig := .ja } = .zulaessig .oberlandesgericht := by
   decide
 
 /-! ## Richterinnen und Richter -/
