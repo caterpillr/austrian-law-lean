@@ -32,7 +32,7 @@ Förderungsvereinbarungen mit Gemeinden (§ 11), Musikschulbeirat, Musikschulpla
 ## Geltungsbeginn
 
 § 2 Abs 5 gilt seit der Stammfassung des Gesetzes vom 28. Juni 1977 (RIS-Fassungsdatum § 2; Änderung LGBl Nr 134/2021 betrifft andere
-Bestimmungen). Gelesen: die Überschrift des Übergangsparagraphen (§ 16) nur dem Namen nach (offen). Vor dem Stichtag der Stammfassung
+Bestimmungen). Gelesen: der Übergangsparagraph (§ 16) betrifft die Weiterverwendung von Lehrpersonen, nicht das Schulgeld. Vor dem Stichtag der Stammfassung
 gibt `ermaessigungNachStammfassung` `none` aus.
 
 ## Rechtsprechung
