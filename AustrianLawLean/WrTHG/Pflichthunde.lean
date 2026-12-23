@@ -42,7 +42,11 @@ Abgefragt: `ris.py judikatur --suchworte "hundeführscheinpflichtig"` in den Rec
 Landesverwaltungsgerichten (28 Treffer, alle Verwaltungsgericht Wien), `"TierhalteG Wr §5a"` beim VwGH (0 Treffer),
 `"TierhalteG Wr §5a Abs10"` und `--suchworte "Festlegung von hundeführscheinpflichtigen Hunden"` beim Verwaltungsgericht Wien
 (11. 12. 2026); `--suchworte "Hundeführschein" --entscheidungstexte` beim VfGH (3 Treffer, 22. 12. 2026; die beiden anderen betreffen
-Niederösterreich). Die Entscheidungstexte des VwGH sind nicht durchsucht. Die folgenden Erkenntnisse des Verwaltungsgerichts Wien
+Niederösterreich). In den Entscheidungstexten des VwGH (23. 12. 2026) ergeben
+‚hundeführscheinpflichtig‘ 0, ‚Hundeführschein‘ und ‚Hundeführscheinprüfung‘ zusammen 2 Treffer, beide gelesen: Ra 2026/02/0125,
+14. 9. 2026 (`ECLI:AT:VWGH:2026:RA2026020125.L00`, Tierhalteverbot nach § 4 Abs 1) und Ra 2022/02/0223, 3. 1. 2023
+(`ECLI:AT:VWGH:2023:RA2022020223.L00`, Revision zurückgewiesen; wer im konkreten Fall Verwahrer war). Zu den Kreuzungen und zu Abs 10
+sagen beide nichts. Die folgenden Erkenntnisse des Verwaltungsgerichts Wien
 (eines Landesverwaltungsgerichts, kein Höchstgericht) sind im Volltext gelesen:
 
 * **VGW-001/016/11933/2021, 22. 9. 2021** (`ECLI:AT:LVWGWI:2021:VGW.001.016.11933.2021`): Ein Hund, den drei Amtstierärzte als

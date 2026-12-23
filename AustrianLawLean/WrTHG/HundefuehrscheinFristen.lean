@@ -34,8 +34,9 @@ Quelle aller Normzitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt: `ris.py judikatur "TierhalteG Wr §5a Abs4"` (und die Schreibweisen „TierhalteG Wr 1987“, „TierhaltG Wr. 1987“) beim
 Verwaltungsgericht Wien, `--suchworte "Hundeführscheinprüfung wiederholen"` beim Verwaltungsgericht Wien (2 Treffer, nur Zitate des
-Wortlauts von Abs 8 und 8a), `--suchworte "hundeführscheinpflichtig"` beim VwGH (0 Treffer); Abfragen vom 11. 12. 2026. Eine Entscheidung
-eines Höchstgerichts ist nicht gefunden. Im Volltext gelesen (Verwaltungsgericht Wien, ein Landesverwaltungsgericht):
+Wortlauts von Abs 8 und 8a), `--suchworte "hundeführscheinpflichtig"` beim VwGH (0 Treffer); Abfragen vom 11. 12. 2026. Die beiden
+Treffer in den Entscheidungstexten des VwGH (23. 12. 2026, siehe `Pflichthunde`) sagen zu den Fristen nichts; eine Entscheidung eines
+Höchstgerichts dazu ist nicht gefunden. Im Volltext gelesen (Verwaltungsgericht Wien, ein Landesverwaltungsgericht):
 
 * **VGW-001/042/9497/2025, 28. 7. 2025** (Beschluss, `ECLI:AT:LVWGWI:2025:VGW.001.042.9497.2025`): § 5a Abs 4 Satz 1 verpflichtet den
   Halter erst mit Ablauf der Frist von drei Monaten, in einer Klammer: »daher mit Ablauf der Dreimonatsfrist beginnend mit dem Zeitpunkt, in welchem kumulativ die
