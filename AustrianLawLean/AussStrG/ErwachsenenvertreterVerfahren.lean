@@ -127,13 +127,13 @@ inductive Anlass117 where
   deriving DecidableEq, Repr
 
 /-- **§ 117 Abs 1:** Ist das Verfahren einzuleiten? Auf Antrag der Person selbst immer; sonst (amtswegig oder auf Mitteilung), wenn begründete Anhaltspunkte bestehen (RS0013479). Dritte haben kein Antragsrecht
-    (RS0006610, RS0122919). Fehlen Anhaltspunkte, sagt § 117 Abs 1 dazu nichts.
+    (RS0006610, RS0122919). Fehlen sie, fehlt die Voraussetzung dieses Eingriffs: ausgeschlossen.
     * @key 20003047/p117/abs1 -/
 def einleitung117 (tag : Datum) (a : Anlass117) (begruendeteAnhaltspunkte : Wertung) : Option Ausgang :=
   nurGeltend 117 1 tag
     (match a with
      | .antragDerPerson => .besteht
-     | _ => match begruendeteAnhaltspunkte with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
+     | _ => match begruendeteAnhaltspunkte with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
 
 /-- Der früheste Tag der Einleitung bei Minderjährigen: drei Monate vor dem 18. Geburtstag (`geb` Geburtstag). Siehe Annahmen. -/
 def fruehesteEinleitung (geb : Datum) : Datum :=
@@ -295,8 +295,8 @@ def einstweiligEinzutragen (tag : Datum) : Option Ausgang := nurGeltend 120 3 ta
 
 theorem ausstr_einleitung117 :
     einleitung117 ⟨2026, 3, 1⟩ .antragDerPerson .nein = some .besteht ∧ einleitung117 ⟨2026, 3, 1⟩ .vonAmtsWegen .ja = some .besteht ∧
-    einleitung117 ⟨2026, 3, 1⟩ .vonAmtsWegen .nein = some .nichtGeregelt ∧ einleitung117 ⟨2026, 3, 1⟩ .mitteilungDritter .ja = some .besteht ∧
-    einleitung117 ⟨2026, 3, 1⟩ .mitteilungDritter .nein = some .nichtGeregelt ∧ einleitung117 ⟨2026, 3, 1⟩ .mitteilungDritter .offen = some .offen ∧
+    einleitung117 ⟨2026, 3, 1⟩ .vonAmtsWegen .nein = some .ausgeschlossen ∧ einleitung117 ⟨2026, 3, 1⟩ .mitteilungDritter .ja = some .besteht ∧
+    einleitung117 ⟨2026, 3, 1⟩ .mitteilungDritter .nein = some .ausgeschlossen ∧ einleitung117 ⟨2026, 3, 1⟩ .mitteilungDritter .offen = some .offen ∧
     einleitung117 ⟨2018, 6, 30⟩ .antragDerPerson .ja = none := by decide
 
 /-- Geboren am 15. Juni 2008: die Volljährigkeit beginnt am 15. Juni 2026, die Einleitung frühestens am 15. März 2026. -/

@@ -132,10 +132,10 @@ def veroeffentlichung140 (tag : Datum) (begruendetesInteresse : Wertung) (kenntn
   nurGeltend 140 2 tag
     (if !kenntnisNurDurchVerfahren then .nichtGeregelt else match begruendetesInteresse with | .ja => .ausgeschlossen | .nein => .nichtGeregelt | .offen => .offen)
 
-/-- **§ 140 Abs 3 Satz 1:** Hat das Gericht zur Geheimhaltung zu verpflichten? Soweit es das Wohl eines Minderjährigen verlangt.
+/-- **§ 140 Abs 3 Satz 1:** Hat das Gericht zur Geheimhaltung zu verpflichten? Soweit es das Wohl eines Minderjährigen verlangt, sonst nicht.
     * @key 20003047/p140/abs3/satz1 -/
 def geheimhaltungVerpflichten (tag : Datum) (wohlVerlangt : Wertung) : Option Ausgang :=
-  nurGeltend 140 3 tag (match wohlVerlangt with | .ja => .besteht | .nein => .nichtGeregelt | .offen => .offen)
+  nurGeltend 140 3 tag (match wohlVerlangt with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
 
 /-- **§ 140 Abs 3 Satz 2:** Ist der Geheimhaltungsbeschluss selbständig anfechtbar? Ja.
     * @key 20003047/p140/abs3/satz2 -/
@@ -221,7 +221,7 @@ theorem ausstr_oeffentlich140 :
     teilnahme140 ⟨2026, 3, 1⟩ .familiengerichtshilfe = some .besteht ∧ teilnahme140 ⟨2026, 3, 1⟩ .andere = some .nichtGeregelt ∧
     veroeffentlichung140 ⟨2026, 3, 1⟩ .ja true = some .ausgeschlossen ∧ veroeffentlichung140 ⟨2026, 3, 1⟩ .ja false = some .nichtGeregelt ∧
     veroeffentlichung140 ⟨2026, 3, 1⟩ .nein true = some .nichtGeregelt ∧ veroeffentlichung140 ⟨2026, 3, 1⟩ .offen true = some .offen ∧
-    geheimhaltungVerpflichten ⟨2026, 3, 1⟩ .ja = some .besteht ∧ geheimhaltungVerpflichten ⟨2026, 3, 1⟩ .nein = some .nichtGeregelt ∧
+    geheimhaltungVerpflichten ⟨2026, 3, 1⟩ .ja = some .besteht ∧ geheimhaltungVerpflichten ⟨2026, 3, 1⟩ .nein = some .ausgeschlossen ∧
     geheimhaltungsbeschlussAnfechtbar ⟨2026, 3, 1⟩ = some .besteht := by decide
 
 theorem ausstr_auskunft141 :

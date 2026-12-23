@@ -25,6 +25,7 @@ Geändert: `AussStrG/Geltung.lean` (Geltungsbeginn je Absatz für §§ 117 bis 1
 ## Lesarten
 
 * § 116a Abs 2 Satz 2: eigenhändig nur beim Bestellungsbeschluss; für den einstweiligen Erwachsenenvertreter ‚offen‘, für andere Beschlüsse ‚nichtGeregelt‘.
+* § 117 Abs 1 und § 140 Abs 3: fehlt die Voraussetzung des Eingriffs (Anhaltspunkte, Wohl des Minderjährigen), ‚ausgeschlossen‘.
 * § 117 Abs 2: drei Monate vor dem 18. Geburtstag auf denselben Monatstag, bei fehlendem Tag der letzte des Monats.
 * § 120 Abs 2: verhindert die Person die Erstanhörung (RS0133906) und droht der Nachteil nicht, ‚offen‘. Der Wortlaut kennt nur den Nachteil.
 * § 121 Abs 6 Satz 2: § 18 Abs 2 gilt nicht; ohne alle Voraussetzungen ist die Videoverhandlung ausgeschlossen.
