@@ -89,7 +89,9 @@
       "dateien": [
         "AustrianLawLean/Faelle/Behandlung.lean",
         "AustrianLawLean/Fragen/Patientenrechte.lean",
-        "AustrianLawLean/KAKuG/Kostenbeitrag.lean"
+        "AustrianLawLean/KAKuG/Kostenbeitrag.lean",
+        "AustrianLawLean/OoeKAG/Kostenbeitrag.lean",
+        "AustrianLawLean/SKAG/Kostenbeitrag.lean"
       ],
       "notiz": "Kostenbeitrag je Verpflegstag, höchstens 28 Tage; Lesart: 0,73 Euro je Verpflegstag"
     },

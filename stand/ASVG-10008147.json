@@ -818,6 +818,23 @@
       "historisch": [
         "NOR12093699"
       ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "447f",
+      "dokumentnummer": "NOR40269465",
+      "hash": "sha256:b35011184241375aa2112cd1db51076c6dd0fb226582cb39900e4b3cb9c00d21",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StKAG/Kostenbeitrag.lean",
+        "AustrianLawLean/OoeKAG/Kostenbeitrag.lean",
+        "AustrianLawLean/SKAG/Kostenbeitrag.lean",
+        "AustrianLawLean/TirKAG/Kostenbeitrag.lean"
+      ],
+      "notiz": "Abs 7: Kostenbeitrag Angehörige und BSVG-Versicherte"
     }
   ],
   "judikatur": [

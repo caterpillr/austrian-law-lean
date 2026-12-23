@@ -1,0 +1,38 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000190",
+  "indizes": [
+    "9440 Krankenanstalt, Spital"
+  ],
+  "normen": [
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "art": "§",
+      "nummer": "41a",
+      "dokumentnummer": "LTI40046735",
+      "hash": "sha256:7beee2e8d98c0bee39e2d064a0480c6069fd2483fc69c430e87a3711020820d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "land": "Tirol",
+      "dateien": [
+        "AustrianLawLean/TirKAG/Kostenbeitrag.lean"
+      ]
+    },
+    {
+      "kurz": "Tir KAG",
+      "gesetzesnummer": "20000190",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LTI40043619",
+      "hash": "sha256:aa040d7a485ab2781a75ba3473aeca9c6ca5d397a262b0fa0f311d7936feb7d4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/Fragen/Krankenanstalten.lean"
+      ],
+      "notiz": "Einbringung, Einspruch",
+      "land": "Tirol"
+    }
+  ]
+}

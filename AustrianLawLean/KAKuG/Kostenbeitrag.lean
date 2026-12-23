@@ -90,7 +90,9 @@ Jahreswechsel kundgemacht, § 46a Abs 4 Wr. KAG). Beispiele und Fall rechnen dah
 
 ## Nicht modelliert
 
-* Die anderen acht Länder (Landesrecht, Tabelle nicht gelesen), die Valorisierung nach Verbraucherpreisindex (§ 27a Abs 4 KAKuG,
+* Die anderen Länder: Steiermark, Oberösterreich, Salzburg und Tirol stehen in `StKAG/Kostenbeitrag.lean`, `OoeKAG/Kostenbeitrag.lean`,
+  `SKAG/Kostenbeitrag.lean` und `TirKAG/Kostenbeitrag.lean`; Niederösterreich, Kärnten, Burgenland und Vorarlberg sind nicht gelesen.
+  Nicht modelliert sind ferner die Valorisierung nach Verbraucherpreisindex (§ 27a Abs 4 KAKuG,
   § 46a Abs 4 Wr. KAG) und die Höchstgrenze von zehn Euro (Basis 2005) für die Summe der Beiträge, die Transferierung (der Tag
   der Transferierung wird nur von der aufnehmenden Anstalt eingehoben), die Berechnung des monatlichen Nettoeinkommens
   (§ 46a Abs 2b), das Eintreiben (§ 30 KAKuG), Begleitpersonen (§ 27 Abs 6), Sonderklassegebühren und weitere Entgelte
