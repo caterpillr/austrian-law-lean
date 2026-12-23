@@ -68,7 +68,7 @@ Siehe die Stellen an den Definitionen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 111 bis 117 EheG (Unterhalt bei Trennung, Antrag auf Scheidung nach Trennung von Tisch und Bett, anhängige Verfahren) | `ehegTrennungUnterhaltFaelle`, `ehegTischUndBettAntrag`, `ehegTischUndBettErbrecht`, `ehegFristenNachInkrafttreten`
+-- Modultabelle: §§ 111 bis 117 EheG (Unterhalt bei Trennung, Antrag auf Scheidung nach Scheidung von Tisch und Bett, anhängige Verfahren) | `ehegTrennungUnterhaltFaelle`, `ehegTischUndBettAntrag`, `ehegTischUndBettErbrecht`, `ehegFristenNachInkrafttreten`
 
 namespace AustrianLawLean.EheG.Uebergang1938Trennung
 
@@ -117,13 +117,13 @@ def unterhalt111 (vereinbart : Bool) (s : Schuldlage) (antragBeider : Bool) : Un
     | .einer => .geschiedenenRecht
 
 /-- § 111 Abs 1 Satz 4 und 5: Der Betrag nach Billigkeit (Monatsbetrag in Cent); § 67 Abs 2 gilt entsprechend
-    (`UnterhaltAndereGruende.unterhaltOhneVereinbarung` rechnet dieselbe Formel). `none`: nicht der Billigkeitsfall oder unbekannt.
+    (`UnterhaltBemessung.billigBefreit`, wie bei §§ 69 und 69a; § 69a Abs 2 selbst gilt hier nicht). `none`: nicht der Billigkeitsfall oder unbekannt.
     Die Angehörigen nach § 67 Abs 1 Satz 2 sind im Billigkeitsbetrag zu berücksichtigen.
     * @key 10001871/p111/abs1/satz4
     * @key 10001871/p111/abs1/satz5 -/
 def betrag111 (r : UnterhaltsRegel) (billig : Option Nat) (gefaehrdet stamm : Wertung) : Option Nat :=
   if r = .billigkeit then
-    UnterhaltAndereGruende.unterhaltOhneVereinbarung .nein billig gefaehrdet stamm
+    UnterhaltBemessung.billigBefreit billig gefaehrdet stamm
   else none
 
 /-- § 111 Abs 1 Satz 6 und § 115 Abs 3 Satz 4: Hindert ein vor dem 1. August 1938 ergangenes Urteil eine neue Regelung? Nein;
@@ -182,12 +182,11 @@ def stehtTischUndBettGleich : AlteEntscheidung → Wertung
   | .trennungBurgenland => .ja
   | .sonstige => .offen
 
-/-- § 115 Abs 1 und 2: Ist dem Antrag, die Scheidung im Sinne des Gesetzes auszusprechen, stattzugeben? Antragsberechtigt ist
-    jeder der beiden Ehegatten; eine Prüfung des Verschuldens findet nicht statt (kein solcher Parameter). `bewiesen`: die
+/-- § 115 Abs 1 und 2: Ist dem Antrag, die Scheidung im Sinne des Gesetzes auszusprechen, stattzugeben? Wer antragsberechtigt
+    ist, prüft `antragsberechtigt115`; eine Prüfung des Verschuldens findet nicht statt (kein solcher Parameter). `bewiesen`: die
     Scheidung von Tisch und Bett (RS0057800); `nichtVereinigt`: es steht fest, dass die Ehegatten sich nicht wieder vereinigt
     haben (RS0057820). Steht das nicht fest, sagt der Wortlaut nichts Ausdrückliches (‚wenn‘): `offen`. Auf Ausländer ist die
     Bestimmung nach RS0046647 nicht anzuwenden.
-    * @key 10001871/p115/abs1/satz1
     * @key 10001871/p115/abs2/satz2
     * @key 10001871/p115/abs2/satz3
     * @nicht-modelliert 10001871/p115/abs1/satz2: Gerichtsstand der Verfahren von 1938 (Bezirksgericht, sonst Innere Stadt).
@@ -205,6 +204,20 @@ def antrag115 (e : AlteEntscheidung) (auslaender bewiesen : Bool) (nichtVereinig
     * @key 10001871/p115/abs1/satz3 -/
 def klageNach115 (e : AlteEntscheidung) : Option Bool :=
   if stehtTischUndBettGleich e = .ja then some false else none
+
+/-- Wer nach § 115 den Antrag stellt. -/
+inductive Person115 where
+  /-- Ein Ehegatte der von Tisch und Bett geschiedenen Ehe. -/
+  | ehegatte
+  /-- Jemand anderer. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 115 Abs 1 Satz 1: Kann die Person den Antrag stellen? Jeder Ehegatte einer von Tisch und Bett geschiedenen Ehe (auch
+    nach dem burgenländischen Recht, § 114 Satz 2); für andere und andere Entscheidungen sagt der Text nichts.
+    * @key 10001871/p115/abs1/satz1 -/
+def antragsberechtigt115 (e : AlteEntscheidung) (p : Person115) : Wertung :=
+  if stehtTischUndBettGleich e = .ja && p == .ehegatte then .ja else .offen
 
 /-- § 115 Abs 3: Für den künftigen Unterhalt der nicht einverständlich Geschiedenen gelten die Vorschriften des Gesetzes, wenn
     nichts vereinbart ist; über die einverständlich Geschiedenen sagt die Stelle nichts. Der Schuldausspruch ist der des
@@ -308,6 +321,12 @@ theorem ehegTischUndBettAntrag :
     antrag115 .scheidungTischUndBett false true .nein = .offen ∧
     klageNach115 .scheidungTischUndBett = some false ∧ klageNach115 .trennungBurgenland = some false ∧
     klageNach115 .sonstige = none := by decide
+
+/-- § 115 Abs 1: Berechtigt ist jeder Ehegatte der Ehe, die von Tisch und Bett geschieden (oder nach dem burgenländischen Recht
+    getrennt) ist. -/
+theorem ehegTischUndBettAntragsberechtigte :
+    antragsberechtigt115 .scheidungTischUndBett .ehegatte = .ja ∧ antragsberechtigt115 .trennungBurgenland .ehegatte = .ja ∧
+    antragsberechtigt115 .sonstige .ehegatte = .offen ∧ antragsberechtigt115 .scheidungTischUndBett .sonstige = .offen := by decide
 
 /-- § 115 Abs 3: Ohne Vereinbarung gelten bei nicht einverständlicher Scheidung die Vorschriften des Gesetzes. -/
 theorem ehegTischUndBettUnterhalt :

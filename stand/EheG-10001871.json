@@ -129,6 +129,9 @@
       "hash": "sha256:4af1d7150ada8d0557098376a3eb54bca270bfc13816cba6b511ea4f0eb73f2f",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
+      "historisch": [
+        "NOR12024823"
+      ],
       "dateien": [
         "AustrianLawLean/EheG/Aufteilung.lean"
       ]

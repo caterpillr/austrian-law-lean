@@ -57,7 +57,8 @@ anwendbar (Modul `EheG.Aufhebung`).
 
 ## Nicht modelliert
 
-* Übergangsbestimmungen anderer Novellen, soweit sie hier nicht gerechnet sind: Modul `EheG.UebergangNovellen`.
+* Übergangsbestimmungen anderer Novellen, soweit sie hier nicht gerechnet sind: Modul `EheG.UebergangNovellen`. Hier steht
+  zusätzlich die Weiche 1978 (Art XXIII § 3 Abs 5 BGBl 280/1978, `neuesRecht`), weil mehrere Module sie brauchen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -111,6 +112,46 @@ def inKraft2025 (tag : Datum) : Bool := Datum.le ⟨2025, 8, 1⟩ tag
     * @key 10001871/art7@NOR12160385/z4
     * @key 10001871/art7@NOR12160385/z5 -/
 def unterhalt1999 (schlussDerVerhandlung : Datum) : Bool := !Datum.lt schlussDerVerhandlung ⟨2000, 1, 1⟩
+
+/-- Art XXIII § 3 Abs 5 BGBl 280/1978: Gelten die 1978 eingeführten Aufteilungsbestimmungen und die §§ 66 und 67 in der Fassung
+    1978? Nicht, wenn das Urteil vor dem 1. Juli 1978 rechtskräftig wurde oder die mündliche Verhandlung, auf die das Urteil ergeht,
+    davor geschlossen war. Nach OGH 4 Ob 509/82 (16. März 1982) ist das wegen des fehlenden Neuerungsverbots im Eheverfahren die
+    Berufungsverhandlung, nicht die letzte Verhandlung erster Instanz (anders Art VII Z 4 und 5 BGBl I 125/1999, ‚erster Instanz‘,
+    `unterhalt1999`). `schlussDerVerhandlung`: `none`, wenn das Urteil vorliegt und dafür kein Tag angegeben ist. Nach Abs 6 ist
+    sonst das bisher geltende Recht maßgeblich (nicht gerechnet).
+    * @key 10001871/art23p3/abs5
+    * @key 10001871/art23p3/abs6 -/
+def neuesRecht (rechtskraft : Datum) (schlussDerVerhandlung : Option Datum) : Bool :=
+  !Datum.lt rechtskraft ⟨1978, 7, 1⟩ &&
+    (match schlussDerVerhandlung with | some s => !Datum.lt s ⟨1978, 7, 1⟩ | none => true)
+
+/-- § 131 Abs 2 Z 2: Gilt für den Paragraphen bei einer Ehe von vor dem 1. August 2025 weiter die alte Fassung? Die Z 2 nennt
+    §§ 1, 6, 10, 22, 35, 40 und 42; §§ 28 und 33 nennt sie nicht.
+    * @key 10001871/p131/abs2/z2 -/
+def altfassungFuerAltehen (paragraf : Nat) : Bool := [1, 6, 10, 22, 35, 40, 42].contains paragraf
+
+/-- § 131 Abs 2 Z 1: Hat die Novelle 2025 den Paragraphen geändert oder (§ 35) aufgehoben? Genannt sind §§ 1, 6, 10, 22, 28, 33,
+    40, 42 und die Aufhebung des § 35, also keine Bestimmung über Scheidung, Unterhalt oder Aufteilung (§§ 46 ff).
+    * @key 10001871/p131/abs2/z1 -/
+def geaendert2025 (paragraf : Nat) : Bool := [1, 6, 10, 22, 28, 33, 35, 40, 42].contains paragraf
+
+/-- Die Novelle 2025 ändert keine Bestimmung ab § 46: Scheidung, Unterhalt und Aufteilung bleiben gleich. -/
+theorem ehegNovelle2025OhneScheidungsfolgen (p : Nat) (h : 46 ≤ p) : geaendert2025 p = false := by
+  simp [geaendert2025]; omega
+
+/-- Die Paragraphen bis 45, die die Novelle 2025 geändert hat, vollzählig. -/
+theorem ehegNovelle2025Liste : (List.range 46).filter geaendert2025 = [1, 6, 10, 22, 28, 33, 35, 40, 42] := by decide
+
+/-- Alte Fassung für alte Ehen: die genannten Paragraphen, nicht §§ 28 und 33, obwohl auch diese 2025 geändert wurden. -/
+theorem ehegAltfassungNurGenannte :
+    [1, 6, 10, 22, 35, 40, 42].map altfassungFuerAltehen = [true, true, true, true, true, true, true] ∧
+    altfassungFuerAltehen 28 = false ∧ altfassungFuerAltehen 33 = false ∧ geaendert2025 28 = true ∧ geaendert2025 33 = true := by
+  decide
+
+/-- Art XXIII § 3 Abs 5: Grenztage für Rechtskraft und Verhandlungsschluss. -/
+theorem ehegNeuesRecht1978Grenze :
+    neuesRecht ⟨1978, 6, 30⟩ none = false ∧ neuesRecht ⟨1978, 7, 1⟩ none = true ∧
+    neuesRecht ⟨1978, 7, 1⟩ (some ⟨1978, 6, 30⟩) = false ∧ neuesRecht ⟨1978, 7, 1⟩ (some ⟨1978, 7, 1⟩) = true := by decide
 
 /-- Grenztag 1999: eine am 31. Dezember 1999 geschlossene Verhandlung zählt nicht. -/
 theorem ehegUnterhalt1999Grenze :

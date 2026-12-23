@@ -222,6 +222,7 @@ theorem verjaehrt_1486a_vor_2000 :
     verjaehrt1486a (argKalender .offen) ⟨1978, 6, 30⟩ ⟨1981, 6, 30⟩ false = .nein ∧
     verjaehrt1486a (argKalender .offen) ⟨1970, 6, 30⟩ ⟨1978, 7, 3⟩ false = .ja ∧
     verjaehrt1486a (argKalender .offen) ⟨1970, 6, 30⟩ ⟨1978, 6, 30⟩ false = .offen ∧
+    verjaehrt1486a (argKalender .offen) ⟨1970, 6, 30⟩ ⟨1978, 7, 1⟩ false = .ja ∧
     verjaehrt1486a (argKalender .offen) ⟨1978, 7, 1⟩ ⟨1981, 7, 31⟩ false = .nein ∧
     verjaehrt1486a (argKalender .offen) ⟨1978, 7, 1⟩ ⟨1981, 8, 5⟩ false = .ja := by
   decide +kernel

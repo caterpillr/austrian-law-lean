@@ -149,3 +149,37 @@ Klasse 1: 4 · Klasse 2: 6 · Klasse 3: 2 · Klasse 4: 5.
 17. K4: Modultabelle ‚Trennung‘.
 
 **Urteil: nach kleinem Fix.** Alle Punkte sind lokal; Signaturen ändern sich bei `geschiedenSeit122` und `unterhaltDispens`, die nur im eigenen Modul benutzt werden. Befund 6 betrifft Paket 2 und soll in dessen zusammengeführtem Stand miterledigt werden.
+
+## Erledigung
+
+Alle 17 Befunde am Text nachgeprüft; alle tragen und sind behoben. 4 Ob 509/82 und 8 Ob 572/83 im Volltext gelesen.
+
+1. `geschiedenSeit122` hat die Eingabe `auslaenderHindernis` wie `dispensehe121` und antwortet dann `offen` (die Übertragung
+   von OGH 3 Ob 67/57 auf § 122 ist nicht entschieden). Der Widerspruchssatz deckt auch ‚nicht saniert‘.
+2. `scheidung47Und48Alt` gibt für vor 2000 rechtskräftige Verfahren `none`.
+3. `ausspruch61Abs3` gibt bei Urteil auf altem § 55 und Scheidung nach § 55 immer `offen`.
+4. Die Frage zur Ehe vor August 2025 ist neu und kürzer gefasst; der Satz deckt ihre Aussagen.
+5. 4 Ob 509/82 richtig eingeordnet: Berufungsverhandlung (Abs 5; bei Abs 3 als Übertragung). 8 Ob 572/83 ergänzt.
+6. `neuesRecht` steht jetzt in `Geltung` und wird bei § 66, § 67 (`betrag67`) und in der Aufteilung (`aufteilbarNach81`)
+   verwendet; §§ 68a, 69 kennen `urteilAlt55`. Zusätzlich geprüft: Art VII Z 5 (1999) braucht in der Aufteilung eine Weiche,
+   weil § 82 Abs 2 vorher die Ehewohnung stets einbezog; sie steht in `aufteilbarNach81` (`aufteilbarAlt82`).
+7. `unterhaltDispens` hat die Eingabe `Dispensfall` (frühere Ehe oder spätere samt Nichtigerklärung).
+8. `folgen122` rechnet § 122 Abs 2 Satz 1 und 2 über die Funktionen des § 115.
+9. `antragsberechtigt115` ergänzt.
+10. `betrag111` rechnet über `billigBefreit`, ohne § 69a.
+11. Mit 4 behoben.
+12. Grenztag 1. 7. 1978 ergänzt.
+13. Zeilen in `CORRECTIONS.md`, auch für die durch 6 geänderten Ergebnisse.
+14. Im Paketbericht gesagt, welche Paragraphen keinen Stellenschlüssel haben; keine Schlüssel nachgetragen (ein Schlüssel in
+    der Aufteilung würde alle dort genannten Paragraphen als zugeordnet beanspruchen).
+15. Begründung zu § 125 Abs 2 ersetzt.
+16. Art XVIII § 1 Abs 1 BGBl 403/1977 (Inkrafttreten 1. 1. 1978) genannt, im BGBl gelesen.
+17. ‚Scheidung von Tisch und Bett‘.
+
+**Mutation** (`-j 1`, geänderte und neue Definitionen): 197 gültige Mutanten, nach drei ergänzten Sätzen
+(`ehegNovelle2025Liste`, `ehegBilligBefreit`, ein Fall in `ehegAufteilungUebergang`) 191 getötet, 6 überlebt. Alle sechs sind
+gleichwertig: vertauschte Argumente einer vertauschbaren Verknüpfung (`billigBefreit`, `betrag67Formel`, `unterhaltOhneSchuld`,
+`unterhaltOhneVereinbarung`, `betrag111`, `spaeterErbt115` in `folgen122`).
+
+**Offen:** Das Recht vor dem 1. Juli 1978 und das bisherige Recht bei Urteilen auf altem § 55 sind nicht gelesen. Die
+genannten Paragraphen ohne Stellenschlüssel sind nicht stellenweise geprüft. Gate und Vollbau nicht gelaufen.

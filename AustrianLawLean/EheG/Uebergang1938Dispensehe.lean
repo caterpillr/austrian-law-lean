@@ -31,7 +31,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt am 23. Dezember 2026 (Justiz): § 121: 3 Treffer, § 122: 1, §§ 123 bis 127 je 0; alle Rechtssätze sind gelesen. Die
 Suche ‚Dispensehe‘ ergab 2 Treffer: RS0105166 und RS0023739 (1934, vor dem Gesetz; nicht einschlägig). VwGH und VfGH nicht
 abgefragt.
-* § 121, OGH **RS0056140** (`ECLI:AT:OGH0002:1957:RS0056140`): »Die Bestimmung des § 121 EheG saniert nicht Ehen mit Ausländern, wenn das Ehehindernis des bestehenden Ehebandes auch nach dem Recht des anderen Ehegatten beachtet werden mußte.« Einordnung: in `dispensehe121`.
+* § 121, OGH **RS0056140** (`ECLI:AT:OGH0002:1957:RS0056140`): »Die Bestimmung des § 121 EheG saniert nicht Ehen mit Ausländern, wenn das Ehehindernis des bestehenden Ehebandes auch nach dem Recht des anderen Ehegatten beachtet werden mußte.« Einordnung: in `dispensehe121`; für § 122 Abs 1 gibt `geschiedenSeit122` dann `offen`, weil der Rechtssatz nur § 121 nennt.
 * § 121, OGH **RS0057831** (`ECLI:AT:OGH0002:1952:RS0057831`): »Vor Inkrafttreten des EheG getroffene Vereinbarungen über den Unterhalt gelten im Falle einer Nichtigerklärung der Ehe nach § 121 EheG weiter.« Einordnung: solche Vereinbarungen zählen bei `unterhaltDispens` als vereinbart.
 * §§ 121, 122, RG **RS0105166** (`ECLI:AT:RG00002:1940:RS0105166`): »RG 2.12.1940, IV 228/40 Der Grundsatz, daß die in Österreich auf Grund der Nachsicht vom Ehehindernis des Ehebandes geschlossene Ehe (Dispensehe) die frühere Ehe auflöst, erleidet über den Sonderfall des § 121 Abs 1 EheG hinaus keine Ausnahme im Fall, die Dispensehe gerichtlich von Tisch und Bett geschieden war.« Einordnung: kein weiterer Tatbestand in `dispensehe121`.
 
@@ -44,13 +44,14 @@ Keine zwischen Wortlaut und Rechtsprechung gefunden. RS0056140 begrenzt den Wort
 **Art:** Einschränkung
 **Wortlaut:** § 121 Abs 1: eine solche Ehe ‚gilt als eine von Anfang an gültige Ehe‘.
 **Rechtsprechung:** RS0056140: nicht, wenn das Eheband auch nach dem Recht des anderen Ehegatten beachtet werden musste.
-**Modell:** `dispensehe121` gibt dann ein eigenes Ergebnis.
+**Modell:** `dispensehe121` gibt dann ein eigenes Ergebnis, `geschiedenSeit122` `offen`.
 
 ## Annahmen
 
 * ‚Vor dem 1. Jänner 1939 gestellt‘: bis zum 31. Dezember 1938.
 * Ob die Ehegatten am maßgebenden Tag noch als Ehegatten miteinander lebten, ist Wertung und wird erst gerichtlich festgestellt.
 * Bei § 123 Abs 2 ist Voraussetzung die rechtskräftige Entscheidung über den Antrag.
+* § 122 Abs 2 setzt voraus, dass die frühere Ehe nach Abs 1 als geschieden gilt (Lesart, `folgen122`).
 
 ## Nicht modelliert
 
@@ -59,7 +60,7 @@ Siehe die Stellen an den Definitionen.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 121 bis 127 EheG (Ehen mit Nachsicht vom Eheband: Gültigkeit, Scheidung der früheren Ehe, Unterhalt, Antragspflicht) | `ehegDispenseGueltigkeit`, `ehegDispenseWidersprichtSichNicht`, `ehegDispenseUnterhalt`, `ehegDispenseAntragspflicht`
+-- Modultabelle: §§ 121 bis 127 EheG (Ehen mit Nachsicht vom Eheband: Gültigkeit, Scheidung der früheren Ehe und ihre Folgen, Unterhalt, Antragspflicht) | `ehegDispenseGueltigkeit`, `ehegDispenseWidersprichtSichNicht`, `ehegDispenseFolgen115`, `ehegDispenseUnterhalt`, `ehegDispenseAntragspflicht`
 
 namespace AustrianLawLean.EheG.Uebergang1938Dispensehe
 
@@ -143,33 +144,108 @@ def antragsberechtigt125 : Person121 → Wertung
 def anhaengig121 (wegenEheband : Bool) : Option Uebergang1938Trennung.Erledigung :=
   if wegenEheband then some .einstellen else none
 
+/-- Ob die frühere Ehe nach § 122 Abs 1 als geschieden gilt. -/
+inductive Scheidung122 where
+  /-- Geschieden, mit der Eingehung der späteren Ehe. -/
+  | geschieden (seit : Datum)
+  /-- Nicht nach Abs 1: ein rechtzeitiger Antrag ist nicht abgewiesen. -/
+  | nichtGeschieden
+  /-- Die Dispensehe ist nach RS0056140 nicht saniert; ob die frühere Ehe dann als geschieden gilt, ist nicht entschieden
+      (der Rechtssatz spricht nur über § 121). -/
+  | offen
+  /-- § 121 erfasst die Dispensehe nicht (schon rechtskräftig für ungültig erklärt); die Stelle sagt nichts. -/
+  | nichtGeregelt
+  deriving DecidableEq, Repr
+
 /-- § 122 Abs 1: Wann gilt die frühere Ehe als geschieden? Mit der Eingehung der späteren Ehe, wenn in der Frist kein Antrag
-    gestellt oder er rechtskräftig abgewiesen wurde. `none`: (noch) nicht.
-    * @key 10001871/p122/abs1
-    * @nicht-modelliert 10001871/p122/abs2/satz1: Verweis auf § 115 Abs 3 bis 5; anzuwenden sind `Uebergang1938Trennung.unterhalt115` und dessen Sätze.
-    * @nicht-modelliert 10001871/p122/abs2/satz2: Dieselben Vorschriften sinngemäß, wenn nicht von Tisch und Bett geschieden.
-    * @nicht-modelliert 10001871/p122/abs2/satz4: Zuständigkeit (Vermögensgericht) und Maßstab für das Verschulden (Scheidungsgrund). -/
-def geschiedenSeit122 (bereitsUngueltig : Bool) (antrag : Option Datum) (rechtskraeftigAbgewiesen : Bool) (spaetereEhe : Datum) :
-    Option Datum :=
-  if bereitsUngueltig then none
+    gestellt oder er rechtskräftig abgewiesen wurde. `auslaenderHindernis` wie bei `dispensehe121`.
+    * @key 10001871/p122/abs1 -/
+def geschiedenSeit122 (bereitsUngueltig auslaenderHindernis : Bool) (antrag : Option Datum) (rechtskraeftigAbgewiesen : Bool)
+    (spaetereEhe : Datum) : Scheidung122 :=
+  if bereitsUngueltig then .nichtGeregelt
+  else if auslaenderHindernis then .offen
   else
     let fristVersaeumt := match antrag with
       | none => true
       | some a => !antragZeitig a
-    if fristVersaeumt || rechtskraeftigAbgewiesen then some spaetereEhe else none
+    if fristVersaeumt || rechtskraeftigAbgewiesen then .geschieden spaetereEhe else .nichtGeschieden
 
-/-- §§ 122 Abs 2 und 127: Was gilt für den Unterhalt zwischen den Ehegatten? Ohne Vereinbarung die Vorschriften des Gesetzes; bei
-    beiderseitiger Schuldlosigkeit § 111 Abs 1 Satz 4 und 5 (Billigkeit).
+/-- Welche der beiden Ehen den Unterhalt betrifft. -/
+inductive Dispensfall where
+  /-- § 122 Abs 2: die frühere Ehe mit dem Ergebnis nach Abs 1. -/
+  | fruehere (g : Scheidung122)
+  /-- § 127: die spätere Dispensehe; `nichtigWegenBand`: wegen des Ehebandes für nichtig erklärt. -/
+  | spaetere (nichtigWegenBand : Bool)
+  deriving DecidableEq, Repr
+
+/-- §§ 122 Abs 2 und 127: Was gilt für den Unterhalt zwischen den Ehegatten? Bei der früheren, nach Abs 1 als geschieden
+    geltenden Ehe (hier: nicht von Tisch und Bett geschieden, sonst `folgen122`) und bei der wegen des Ehebandes für nichtig
+    erklärten späteren Ehe: ohne Vereinbarung die Vorschriften des Gesetzes, bei beiderseitiger Schuldlosigkeit § 111 Abs 1
+    Satz 4 und 5 (Billigkeit). Sonst `nichtGeregelt`.
     * @key 10001871/p122/abs2/satz3
     * @key 10001871/p122/abs2/satz5
     * @key 10001871/p127/t1/satz1
     * @key 10001871/p127/t1/satz4
+    * @nicht-modelliert 10001871/p122/abs2/satz4: Zuständigkeit (Vermögensgericht) und Maßstab für das Verschulden (Scheidungsgrund).
     * @nicht-modelliert 10001871/p127/t1/satz3: Feststellung des Verschuldens durch das Vermögensgericht, Verfahren. -/
-def unterhaltDispens (vereinbart : Bool) (s : Schuldlage) : UnterhaltsRegel :=
-  if vereinbart then .vereinbarung
-  else match s with
-    | .keiner => .billigkeit
-    | _ => .geschiedenenRecht
+def unterhaltDispens (f : Dispensfall) (vereinbart : Bool) (s : Schuldlage) : UnterhaltsRegel :=
+  match f with
+  | .fruehere (.geschieden _) | .spaetere true =>
+    if vereinbart then .vereinbarung
+    else match s with
+      | .keiner => .billigkeit
+      | _ => .geschiedenenRecht
+  | _ => .nichtGeregelt
+
+/-- Tatsachen zur früheren Ehe nach § 122 Abs 2. -/
+structure Lage122 where
+  /-- Die frühere Ehe war von Tisch und Bett geschieden. -/
+  vonTischUndBett : Bool
+  /-- Diese Scheidung war einverständlich. -/
+  einverstaendlich : Bool
+  /-- Über den Unterhalt ist etwas vereinbart. -/
+  vereinbart : Bool
+  /-- Nur für Abs 2 Satz 5 und den Unterhalt nach Satz 3: wer schuldig ist (festgestellt nach Satz 4). -/
+  schuld : Schuldlage
+  /-- Der Ehegatte ist aus seinem Verschulden geschieden. -/
+  ausVerschulden : Bool
+  /-- Er hat wieder geheiratet. -/
+  wiederverheiratet : Bool
+  /-- Ein Ehegatte aus der früheren Ehe ist vorhanden. -/
+  fruehererVorhanden : Bool
+  /-- Er ist erbberechtigt. -/
+  fruehererErbberechtigt : Bool
+  /-- Wem gegenüber der Verzicht auf den Versorgungsgenuss erklärt wird. -/
+  adressat : Uebergang1938Trennung.Adressat
+  deriving DecidableEq, Repr
+
+/-- Die Folgen des § 115 Abs 3 bis 5 für die frühere Ehe. -/
+structure Folgen122 where
+  /-- Was für den künftigen Unterhalt gilt. -/
+  unterhalt : UnterhaltsRegel
+  /-- Behält der frühere Ehegatte das Erbrecht? -/
+  erbrecht : Wertung
+  /-- Erbt der Ehegatte aus der späteren Ehe? -/
+  spaeterErbt : Wertung
+  /-- Ist der Verzicht auf den Versorgungsgenuss wirksam? -/
+  verzicht : Wertung
+  deriving DecidableEq, Repr
+
+/-- § 122 Abs 2 Satz 1 und 2: Ist die frühere Ehe von Tisch und Bett geschieden, gelten § 115 Abs 3 bis 5; sinngemäß auch,
+    wenn sie es nicht war. Für den Unterhalt kommen in diesem zweiten Fall die Sätze 3 und 5 hinzu (`unterhaltDispens`).
+    Lesart: Abs 2 setzt voraus, dass die frühere Ehe nach Abs 1 als geschieden gilt; sonst `none`.
+    * @key 10001871/p122/abs2/satz1
+    * @key 10001871/p122/abs2/satz2 -/
+def folgen122 (g : Scheidung122) (l : Lage122) : Option Folgen122 :=
+  match g with
+  | .geschieden _ =>
+    some {
+      unterhalt := if l.vonTischUndBett then Uebergang1938Trennung.unterhalt115 l.einverstaendlich l.vereinbart
+        else unterhaltDispens (.fruehere g) l.vereinbart l.schuld
+      erbrecht := Uebergang1938Trennung.erbrecht115 l.ausVerschulden l.wiederverheiratet
+      spaeterErbt := Uebergang1938Trennung.spaeterErbt115 l.fruehererVorhanden l.fruehererErbberechtigt
+      verzicht := Uebergang1938Trennung.verzichtWirksam l.adressat }
+  | _ => none
 
 /-- § 127 Satz 2: Für die Zeit vor dem Inkrafttreten kann auf Grund dieser Vorschrift nichts begehrt werden.
     * @key 10001871/p127/t1/satz2 -/
@@ -207,7 +283,7 @@ inductive Pflichtiger125 where
     * @nicht-modelliert 10001871/p124/abs3: Einsicht für jedermann und Bestätigung auf Antrag, ohne eigene Voraussetzung.
     * @nicht-modelliert 10001871/p125/abs1/satz2: Weiterleitung durch das Gericht, Vollzug.
     * @nicht-modelliert 10001871/p125/abs1/satz4: Beilagen und Angaben, Form des Antrags.
-    * @nicht-modelliert 10001871/p125/abs2: Strafdrohung in Reichsmark und Arrest; das Strafrecht dazu ist nicht fortgeschrieben, die Höhe heute ohne Grundlage.
+    * @nicht-modelliert 10001871/p125/abs2: Strafdrohung in Reichsmark und Arrest; ob sie noch gilt, ist nicht geprüft.
     * @nicht-modelliert 10001871/p126/t1: Gebührenfreiheit für Eingaben nach §§ 124 und 125, keine Bemessung. -/
 def pflicht125 (antragRechtzeitig dispensEhegatteLebt : Bool) : Option Pflichtiger125 :=
   if antragRechtzeitig then none
@@ -231,32 +307,66 @@ theorem ehegDispenseGueltigkeit :
     antragsberechtigt121 .sonstige = .offen ∧ antragsberechtigt125 .ehegatteFruehere = .ja ∧
     antragsberechtigt125 .ehegatteSpaetere = .offen ∧ anhaengig121 true = some .einstellen ∧ anhaengig121 false = none := by decide
 
-/-- § 122 Abs 1: Ohne rechtzeitigen Antrag oder nach rechtskräftiger Abweisung ist die frühere Ehe mit dem Tag der späteren
-    geschieden, sonst nicht; die Scheidung der früheren Ehe und die Nichtigkeit der späteren treten nie zugleich ein. -/
-theorem ehegDispenseWidersprichtSichNicht (a : Option Datum) (w : Wertung) (t : Datum)
-    (h : dispensehe121 false false a w = .nichtig) : geschiedenSeit122 false a false t = none := by
-  cases a with
-  | none => simp [dispensehe121] at h
-  | some d =>
-    cases hd : antragZeitig d with
-    | false => simp [dispensehe121, hd] at h
-    | true => simp [geschiedenSeit122, hd]
+/-- § 122 Abs 1: Ist die spätere Ehe für nichtig zu erklären oder nicht saniert, gilt die frühere nie als geschieden. -/
+theorem ehegDispenseWidersprichtSichNicht (au : Bool) (a : Option Datum) (w : Wertung) (t d : Datum)
+    (h : dispensehe121 false au a w = .nichtig ∨ dispensehe121 false au a w = .nichtSaniert) :
+    geschiedenSeit122 false au a false t ≠ .geschieden d := by
+  cases au with
+  | true => simp [geschiedenSeit122]
+  | false =>
+    cases a with
+    | none => simp [dispensehe121] at h
+    | some x =>
+      cases hx : antragZeitig x with
+      | false => simp [dispensehe121, hx] at h
+      | true => simp [geschiedenSeit122, hx]
 
 /-- § 122 Abs 1 in den Grenzfällen. -/
 theorem ehegFruehereEheGeschieden :
-    geschiedenSeit122 false none false ⟨1930, 5, 1⟩ = some ⟨1930, 5, 1⟩ ∧
-    geschiedenSeit122 false (some ⟨1938, 12, 31⟩) false ⟨1930, 5, 1⟩ = none ∧
-    geschiedenSeit122 false (some ⟨1939, 1, 1⟩) false ⟨1930, 5, 1⟩ = some ⟨1930, 5, 1⟩ ∧
-    geschiedenSeit122 false (some ⟨1938, 12, 31⟩) true ⟨1930, 5, 1⟩ = some ⟨1930, 5, 1⟩ ∧
-    geschiedenSeit122 true none false ⟨1930, 5, 1⟩ = none := by decide
+    geschiedenSeit122 false false none false ⟨1930, 5, 1⟩ = .geschieden ⟨1930, 5, 1⟩ ∧
+    geschiedenSeit122 false false (some ⟨1938, 12, 31⟩) false ⟨1930, 5, 1⟩ = .nichtGeschieden ∧
+    geschiedenSeit122 false false (some ⟨1939, 1, 1⟩) false ⟨1930, 5, 1⟩ = .geschieden ⟨1930, 5, 1⟩ ∧
+    geschiedenSeit122 false false (some ⟨1938, 12, 31⟩) true ⟨1930, 5, 1⟩ = .geschieden ⟨1930, 5, 1⟩ ∧
+    geschiedenSeit122 false true none false ⟨1930, 5, 1⟩ = .offen ∧
+    geschiedenSeit122 true false none false ⟨1930, 5, 1⟩ = .nichtGeregelt ∧
+    geschiedenSeit122 true true none false ⟨1930, 5, 1⟩ = .nichtGeregelt := by decide
 
 /-- §§ 122 Abs 2, 123 und 127: Unterhalt nach Vereinbarung, sonst nach Gesetz, bei beiderseitiger Schuldlosigkeit nach
-    Billigkeit; nichts für die Zeit vor dem 1. August 1938; die Anmerkung folgt dem Ausgang des Antrags. -/
+    Billigkeit, nur für die als geschieden geltende frühere und die für nichtig erklärte spätere Ehe; nichts für die Zeit
+    vor dem 1. August 1938; die Anmerkung folgt dem Ausgang des Antrags. -/
 theorem ehegDispenseUnterhalt :
-    unterhaltDispens true .keiner = .vereinbarung ∧ unterhaltDispens false .keiner = .billigkeit ∧
-    unterhaltDispens false .einer = .geschiedenenRecht ∧ unterhaltDispens false .beide = .geschiedenenRecht ∧
+    unterhaltDispens (.spaetere true) true .keiner = .vereinbarung ∧ unterhaltDispens (.spaetere true) false .keiner = .billigkeit ∧
+    unterhaltDispens (.spaetere true) false .einer = .geschiedenenRecht ∧
+    unterhaltDispens (.spaetere true) false .beide = .geschiedenenRecht ∧
+    unterhaltDispens (.spaetere false) false .einer = .nichtGeregelt ∧
+    unterhaltDispens (.spaetere false) true .einer = .nichtGeregelt ∧
+    unterhaltDispens (.fruehere (.geschieden ⟨1930, 5, 1⟩)) false .einer = .geschiedenenRecht ∧
+    unterhaltDispens (.fruehere .offen) false .einer = .nichtGeregelt ∧
+    unterhaltDispens (.fruehere .nichtGeschieden) false .einer = .nichtGeregelt ∧
     fuerZeit127 ⟨1938, 7, 31⟩ = some false ∧ fuerZeit127 ⟨1938, 8, 1⟩ = none ∧
     eintrag123 true = .nichtigerklaerungSpaetere ∧ eintrag123 false = .scheidungFruehere := by decide
+
+/-- Muster für die Sätze zu § 122 Abs 2: nicht schuldig, nicht wiederverheiratet, ein früherer Ehegatte vorhanden. -/
+def muster122 : Lage122 :=
+  ⟨false, false, false, .einer, false, false, true, true, .eigenerEhegatte⟩
+
+/-- § 122 Abs 2 Satz 1 und 2: Die Folgen des § 115 gelten, ob von Tisch und Bett geschieden oder nicht; nur der Unterhalt
+    kommt bei nicht von Tisch und Bett Geschiedenen aus den Sätzen 3 und 5. -/
+theorem ehegDispenseFolgen115 :
+    folgen122 (.geschieden ⟨1930, 5, 1⟩) muster122 =
+      some ⟨.geschiedenenRecht, .ja, .nein, .ja⟩ ∧
+    folgen122 (.geschieden ⟨1930, 5, 1⟩) { muster122 with vonTischUndBett := true, einverstaendlich := true } =
+      some ⟨.nichtGeregelt, .ja, .nein, .ja⟩ ∧
+    folgen122 (.geschieden ⟨1930, 5, 1⟩) { muster122 with vonTischUndBett := true, schuld := .keiner } =
+      some ⟨.geschiedenenRecht, .ja, .nein, .ja⟩ ∧
+    folgen122 (.geschieden ⟨1930, 5, 1⟩) { muster122 with schuld := .keiner } = some ⟨.billigkeit, .ja, .nein, .ja⟩ ∧
+    folgen122 (.geschieden ⟨1930, 5, 1⟩)
+      { muster122 with vereinbart := true, wiederverheiratet := true, fruehererVorhanden := false, adressat := .sonstige } =
+      some ⟨.vereinbarung, .nein, .offen, .offen⟩ ∧
+    folgen122 (.geschieden ⟨1930, 5, 1⟩) { muster122 with ausVerschulden := true, fruehererErbberechtigt := false } =
+      some ⟨.geschiedenenRecht, .offen, .offen, .ja⟩ ∧
+    folgen122 .nichtGeschieden muster122 = none ∧ folgen122 .offen muster122 = none ∧
+    folgen122 .nichtGeregelt muster122 = none := by decide
 
 /-- § 125 Abs 1: Die Pflicht trifft den Dispens-Ehegatten, nach seinem Tod dessen Ehegatten aus der späteren Ehe. -/
 theorem ehegDispenseAntragspflicht :

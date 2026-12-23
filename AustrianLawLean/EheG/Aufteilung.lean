@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.MaterielleFrist
+import AustrianLawLean.EheG.Geltung
 
 /-!
 # Aufteilung des ehelichen Vermögens (§§ 81, 82, 83, 91, 95 EheG)
@@ -121,12 +122,14 @@ Tage danach offen, weil die Tageszählung erst dort beginnt; weiter reicht keine
   stehen in `EheG.AufteilungAnordnungen`, Ausgleichszahlung samt Stundung und Raten (§ 94) in `EheG.AufteilungDurchfuehrung`.
 * Ob und wie lange die Jahresfrist (§ 95) gehemmt oder unterbrochen war (Eingabe: behauptet oder nicht), und die Ausgleichszahlung, die erst nach Ablauf der Frist
   im laufenden Verfahren verlangt wird.
+* Das Recht vor 1978 (6. Durchführungsverordnung zum EheG); die Funktionen dieses und der weiteren Aufteilungsmodule
+  setzen voraus, dass die §§ 81 ff anwendbar sind (`aufteilbarNach81`).
 * Die Aufteilung im Fall des Todes eines Ehegatten (§ 82 Abs 1 Z 2 bis 4 sind nur als Merkmale gegeben).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 81, 82, 83, 91, 95 EheG | `geschenkte_sache_nicht_aufteilbar`, `geerbte_wohnung_mit_ausnahme_aufteilbar`, `geerbter_hausrat_mit_bedarf_aufteilbar`, `ausgleich_erhaelt_masse`, `aufteilung_nach_einem_jahr_erloschen`, `jahresfrist_sonntag_nachgebildet`, `jahresfrist_freie_tage`, `jahresfrist_vor_2000`, `hemmung_behauptet_nie_erloschen`
+-- Modultabelle: §§ 81, 82, 83, 91, 95 EheG | `geschenkte_sache_nicht_aufteilbar`, `geerbte_wohnung_mit_ausnahme_aufteilbar`, `geerbter_hausrat_mit_bedarf_aufteilbar`, `ausgleich_erhaelt_masse`, `aufteilung_nach_einem_jahr_erloschen`, `jahresfrist_sonntag_nachgebildet`, `jahresfrist_freie_tage`, `jahresfrist_vor_2000`, `hemmung_behauptet_nie_erloschen`, `ehegAufteilungUebergang`
 
 namespace AustrianLawLean.EheG.Aufteilung
 
@@ -174,12 +177,55 @@ def ausnahmeWohnung (s : Sache) : Bool :=
 
 /-- § 81 Abs 1 mit § 82: Unterliegt die Sache der Aufteilung? Die Ausnahmen des Abs 1 Z 2 bis 4 gelten
     immer; Z 1 gilt nicht für eine Ehewohnung oder den Hausrat, wenn die Ausnahme des Abs 2 vorliegt
-    (beim Hausrat nur, wenn der andere Ehegatte angewiesen ist, Satz 2). -/
+    (beim Hausrat nur, wenn der andere Ehegatte angewiesen ist, Satz 2). Gerechnet ist die heutige Fassung
+    für Scheidungen, auf die die §§ 81 ff anwendbar sind (Eingang: `aufteilbarNach81`). -/
 def aufteilbar (s : Sache) : Bool :=
   !(s.persoenlichOderBeruf || s.zuUnternehmen || s.unternehmensanteil) &&
   (!s.eingebrachtOderGeerbtOderGeschenkt ||
     ((s.art == .ehewohnung && ausnahmeWohnung s) ||
      (s.art == .hausrat && s.anderer_angewiesen)))
+
+/-- § 82 Abs 2 in der Fassung vor dem 1. Jänner 2000 (`NOR12024823`): „Die Ehewohnung sowie Hausrat, auf dessen
+    Weiterbenützung ein Ehegatte zur Sicherung seiner Lebensbedürfnisse angewiesen ist, sind in die Aufteilung
+    auch dann einzubeziehen, wenn sie ein Ehegatte in die Ehe eingebracht, von Todes wegen erworben oder ihm ein
+    Dritter geschenkt hat.“ Die Ehewohnung also immer; beim Hausrat zählt, ob irgendein Ehegatte angewiesen ist, das
+    Merkmal `anderer_angewiesen` nennt nur den anderen (sonst `none`). -/
+def aufteilbarAlt82 (s : Sache) : Option Bool :=
+  if s.persoenlichOderBeruf || s.zuUnternehmen || s.unternehmensanteil then some false
+  else if !s.eingebrachtOderGeerbtOderGeschenkt || s.art == .ehewohnung then some true
+  else if s.art == .hausrat then (if s.anderer_angewiesen then some true else none)
+  else some false
+
+/-- Eingang der Aufteilung mit den beiden Übergangsweichen. Art XXIII § 3 Abs 5 BGBl 280/1978 (`Geltung.neuesRecht`):
+    Die §§ 81 ff gelten nicht, wenn die Rechtskraft vor dem 1. Juli 1978 eintrat oder die Verhandlung, auf die das Urteil
+    ergeht (`schlussDerVerhandlung`, nach OGH 4 Ob 509/82 die Berufungsverhandlung), davor geschlossen war: `none`, das
+    frühere Recht ist nicht gerechnet. Art VII Z 5 BGBl I 125/1999 (`Geltung.unterhalt1999`): War die mündliche
+    Streitverhandlung erster Instanz (`schlussErsteInstanz`) am 1. Jänner 2000 schon geschlossen, gilt § 82 Abs 2 in der
+    früheren Fassung (`aufteilbarAlt82`; § 91 Abs 1 lautet dort gleich). -/
+def aufteilbarNach81 (rechtskraft : Datum) (schlussDerVerhandlung : Option Datum) (schlussErsteInstanz : Datum) (s : Sache) :
+    Option Bool :=
+  if !Geltung.neuesRecht rechtskraft schlussDerVerhandlung then none
+  else if Geltung.unterhalt1999 schlussErsteInstanz then some (aufteilbar s)
+  else aufteilbarAlt82 s
+
+/-- Die Weichen an den Grenztagen: Vor 1978 keine Antwort; bei Verhandlungsschluss erster Instanz am 31. Dezember 1999
+    wird die eingebrachte Ehewohnung einbezogen, ab dem 1. Jänner 2000 nur mit einer Ausnahme des § 82 Abs 2; ein
+    geschenktes Auto ist nach beiden Fassungen nicht aufzuteilen, der eingebrachte Hausrat nach der früheren nur bei
+    Angewiesensein sicher. -/
+theorem ehegAufteilungUebergang :
+    aufteilbarNach81 ⟨1978, 6, 30⟩ none ⟨1978, 1, 1⟩ { art := .ersparnis } = none ∧
+    aufteilbarNach81 ⟨1978, 7, 1⟩ (some ⟨1978, 6, 30⟩) ⟨1978, 6, 30⟩ { art := .ersparnis } = none ∧
+    aufteilbarNach81 ⟨1978, 7, 1⟩ (some ⟨1978, 7, 1⟩) ⟨1978, 7, 1⟩ { art := .ersparnis } = some true ∧
+    aufteilbarNach81 ⟨2000, 6, 1⟩ none ⟨1999, 12, 31⟩ { art := .ehewohnung, eingebrachtOderGeerbtOderGeschenkt := true } = some true ∧
+    aufteilbarNach81 ⟨2000, 6, 1⟩ none ⟨2000, 1, 1⟩ { art := .ehewohnung, eingebrachtOderGeerbtOderGeschenkt := true } = some false ∧
+    aufteilbarAlt82 { art := .ehewohnung, eingebrachtOderGeerbtOderGeschenkt := true, persoenlichOderBeruf := true } = some false ∧
+    aufteilbarAlt82 { art := .gebrauchsvermoegen, eingebrachtOderGeerbtOderGeschenkt := true } = some false ∧
+    aufteilbarAlt82 { art := .gebrauchsvermoegen } = some true ∧
+    aufteilbarAlt82 { art := .hausrat, eingebrachtOderGeerbtOderGeschenkt := true, anderer_angewiesen := true } = some true ∧
+    aufteilbarAlt82 { art := .hausrat, eingebrachtOderGeerbtOderGeschenkt := true } = none ∧
+    aufteilbarAlt82 { art := .hausrat, zuUnternehmen := true } = some false ∧
+    aufteilbarAlt82 { art := .ersparnis, unternehmensanteil := true } = some false ∧
+    aufteilbarNach81 ⟨2026, 1, 1⟩ none ⟨2025, 1, 1⟩ { art := .ersparnis } = some true := by decide
 
 /-- Befund: Eine geschenkte (geerbte, eingebrachte) Sache, die keine Ehewohnung ist und
     (beim Hausrat) auf deren Weiterbenützung der andere nicht angewiesen ist, wird nicht aufgeteilt. -/

@@ -69,6 +69,9 @@ Keine zwischen Wortlaut und den gelesenen Rechtssätzen gefunden.
 * § 84 ist eine Leitlinie für die Aufteilung (möglichst wenig Berührung der Lebensbereiche), keine Regel mit Rechtsfolge.
 * Bei welchen Sachen Anwartschaftsrechte bestehen und was ein billiges Benützungsentgelt ist.
 
+Die 1978 eingeführten Aufteilungsbestimmungen gelten nicht für ältere Scheidungen (Art XXIII § 3 Abs 5 BGBl 280/1978); die
+Weiche steht am Eingang in `EheG.Aufteilung.aufteilbarNach81`, die Funktionen hier setzen sie voraus.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 

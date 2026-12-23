@@ -1,11 +1,12 @@
-import AustrianLawLean.EheG.UnterhaltGrundsatz
+import AustrianLawLean.EheG.Geltung
 
 /-!
 # Übergangsbestimmungen der Novellen zum EheG (BGBl 412/1975, 403/1977, 280/1978, 25/1995, 125/1999, 112/2003, 75/2009, 135/2009)
 
 Das RIS führt zum EheG die Übergangsartikel der Novellen unter eigenen Dokumenten. Hier stehen die Regeln, die noch nicht in
-anderen Modulen gerechnet sind. Schon dort gerechnet sind: Art XXIII § 3 Abs 5 BGBl 280/1978 (`UnterhaltGrundsatz.neuesRecht`), Abs 4
-(`Verschuldensausspruch.ausspruch61Abs3`), Art VII Z 4 und Z 5 BGBl I 125/1999 (`Geltung.unterhalt1999`), Art 18 § 3 und § 4 BGBl I
+anderen Modulen gerechnet sind. Schon dort gerechnet sind: Art XXIII § 3 Abs 5 BGBl 280/1978 (`Geltung.neuesRecht`, für die §§ 66
+und 67 und die Aufteilung), Abs 4
+(`Verschuldensausspruch.ausspruch61Abs3`, `UnterhaltAndereGruende`), Art VII Z 4 und Z 5 BGBl I 125/1999 (`Geltung.unterhalt1999`), Art 18 § 3 und § 4 BGBl I
 75/2009 (`AussStrG.Uebergangsrecht`), Art 32 § 9 BGBl I 112/2003 (`Nichtigkeitsklage.nichtig45`), Art II BGBl 412/1975
 (`Namensfolge`).
 
@@ -21,6 +22,8 @@ Zitate:
 * **Art 18 § 1 BGBl I 75/2009** (`NOR40109555`): „Bei allen personenbezogenen Bezeichnungen gilt die gewählte Form für beide Geschlechter.“
 * **Art 18 § 3 und § 4 BGBl I 75/2009** (`NOR40108874`, `NOR40109556`, gerechnet in `AussStrG.Uebergangsrecht`): „§ 181 ABGB, § 95 AußStrG, die §§ 82, 87, 97 und 98 EheG sowie § 460 ZPO sind in der Fassung dieses Bundesgesetzes anzuwenden, wenn der verfahrenseinleitende Antrag oder die Klage nach dem 31. Dezember 2009 bei Gericht eingebracht wird.“ „Auf vor dem Inkrafttreten dieses Bundesgesetzes geschlossene Ehepakte sind die bisher geltenden Bestimmungen weiter anzuwenden.“
 * **Art 32 § 9 BGBl I 112/2003** (`NOR40047189`, gerechnet in `Nichtigkeitsklage.nichtig45`): „§ 45 Ehegesetz ist in ab 1. Jänner 2005 bei Gericht anhängig gemachten Verfahren auch auf vor dem In-Kraft-Treten dieses Bundesgesetzes geschlossene Ehen anzuwenden.“
+* Art XVIII § 1 Abs 1 BGBl 403/1977 (Kundmachung im Bundesgesetzblatt, PDF am 23. Dezember 2026 gelesen): Inkrafttreten am
+  1. Jänner 1978; daher der Stichtag zu § 2.
 * **Art XVIII § 2 BGBl 403/1977** (`NOR12160195`): „Ist ein Kind vor dem Inkrafttreten dieses Bundesgesetzes geboren und die Ehe, aus der es stammt, nach den §§ 23 und 29 des Ehegesetzes für nichtig erklärt oder die Unehelichkeit des Kindes festgestellt worden, so ist seine Unehelichkeit nach den bisherigen Gesetzen zu beurteilen.“
 * **Art XXIII § 3 BGBl 280/1978** (`NOR12160196`): „(1) Die Bestimmungen dieses Bundesgesetzes über die Abgeltung der Mitwirkung eines Ehegatten im Erwerb des anderen gelten rückwirkend auch für die Mitwirkung eines Ehegatten, die vor dem Inkrafttreten dieses Bundesgesetzes geleistet worden ist; für den Beginn der Verjährung ist das Ende des Monats maßgebend, in dem die Leistung erbracht worden ist.“ „(3) Der § 55 Ehegesetz und der Abs. 2 des § 45a ZPO in der Fassung dieses Bundesgesetzes sind in einem bei Inkrafttreten dieser Bestimmungen anhängigen Verfahren nicht anzuwenden, es sei denn, die mündliche Verhandlung, auf die das Urteil ergeht, ist noch nicht geschlossen (§ 76 Abs. 1 der Durchführungsverordnung zum Ehegesetz). (4) Die §§ 61 und 69 Ehegesetz in der Fassung dieses Bundesgesetzes sind nicht anzuwenden, wenn das Urteil, mit dem die Ehe geschieden wird oder worden ist, auf der bisher geltenden Fassung des § 55 Ehegesetz beruht. (5) Die Bestimmungen dieses Bundesgesetzes über die Aufteilung ehelichen Gebrauchsvermögens und ehelicher Ersparnisse sowie die §§ 66 und 67 Ehegesetz in der Fassung dieses Bundesgesetzes sind nicht anzuwenden, wenn die Rechtskraft des auf Scheidung, Aufhebung oder Nichtigerklärung der Ehe lautenden Urteils vor dem Inkrafttreten dieser Bestimmungen eingetreten ist oder, sofern das Verfahren über die Scheidung, Aufhebung oder Nichtigerklärung der Ehe im Zeitpunkt des Inkrafttretens noch anhängig ist, die mündliche Verhandlung, auf die das Urteil ergeht, schon geschlossen ist (§ 76 Abs. 1 der Durchführungsverordnung zum Ehegesetz). (6) Soweit die in den Abs. 2 bis 5 bezeichneten Bestimmungen dieses Bundesgesetzes nicht anzuwenden sind, ist das bisher geltende Recht maßgeblich.“
 * **Art XXXI BGBl I 112/2003** (`NOR40046954`): „Mit Rücksicht auf dieses Bundesgesetz dürfen bereits von dem seiner Kundmachung folgenden Tag an Verordnungen erlassen sowie sonstige organisatorische und personelle Maßnahmen getroffen werden. Die Verordnungen dürfen frühestens mit dem 1. Jänner 2005 in Wirksamkeit gesetzt werden.“
@@ -34,10 +37,12 @@ Zu den Artikeln führt das RIS keine Rechtsprechung unter einer eigenen Norm. Am
 Entscheidungstexten (Justiz) nach ‚Art XXIII § 3‘ (Abs 1, 3, 4, 5), ‚Art VII Z 3‘ und ‚Art VII Z 5‘ BGBl I 125/1999 gesucht; die
 anderen Artikel wurden nicht abgefragt. VwGH und VfGH nicht abgefragt.
 * OGH 6 Ob 533/85 (21. Februar 1985): Bei Scheidung vor dem 1. Juli 1978 bleibt es für den Streit um die frühere Ehewohnung nach
-  Art XXIII § 3 Abs 5 und 6 beim früheren Recht (6. DVEheG). Einordnung: bestätigt `UnterhaltGrundsatz.neuesRecht` für die Aufteilung.
+  Art XXIII § 3 Abs 5 und 6 beim früheren Recht (6. DVEheG). Einordnung: in `Geltung.neuesRecht` und `Aufteilung.aufteilbarNach81`.
+* OGH 4 Ob 509/82 (16. März 1982, SZ 55/34): »Wie das Rekursgericht zutreffend erkannte, ist als "mündliche Verhandlung, auf die das Urteil ergeht", wegen des Fehlens eines Neuerungsverbotes im Eheverfahren nicht die letzte mündliche Streitverhandlung in erster Instanz, sondern die Berufungsverhandlung anzusehen« (zu Abs 5). Einordnung: Sinn von `schlussDerVerhandlung` in `Geltung.neuesRecht`; für die gleichen Worte in Abs 3 (`paragraf55Neu`) ist das eine Übertragung.
+* OGH 8 Ob 572/83 (19. Jänner 1984, SZ 57/14): wendet Abs 5 auf eine vor dem 1. Juli 1978 eingebrachte, auf Aufteilungsgegenstände gerichtete Klage an (Scheidung im Oktober 1978: Überweisung ins Außerstreitverfahren). Einordnung: bestätigt, dass Abs 5 auf Rechtskraft und Verhandlungsschluss abstellt, nicht auf die Klage.
 * OGH 9 Ob 43/02t (20. Februar 2002) und 9 Ob 207/00g (6. September 2000): Die Klage nach § 47 (Ehebruch) war am 1. Jänner 2000
   anhängig; die alten Bestimmungen gelten (Art VII Z 3 BGBl I 125/1999). Einordnung: `scheidung47Und48Alt`.
-* 4 Ob 509/82 und 2 Ob 185/04a nennen die Artikel im Vorbringen oder in den Vorinstanzen; nicht eingeordnet.
+* 2 Ob 185/04a nennt die Artikel im Vorbringen oder in den Vorinstanzen; nicht eingeordnet.
 
 ## Spannungen
 
@@ -98,14 +103,15 @@ def paragraf65Weiter (anhaengigGemacht : Datum) : Bool := Datum.lt anhaengigGema
 
 /-- Art VII Z 3 BGBl I 125/1999: Gelten für die Scheidungsklage die früheren Bestimmungen? `gestuetzt`: die Klage ist auf § 47
     oder § 48 gestützt; `eingebracht`: Tag der Klage; `rechtskraft`: `none`, solange nicht rechtskräftig abgeschlossen. `none`:
-    die Regel sagt nichts (andere Klage oder am 1. Jänner 2000 noch nicht anhängig).
+    die Regel sagt nichts (andere Klage, am 1. Jänner 2000 nicht anhängig, auch weil schon vorher rechtskräftig abgeschlossen;
+    Z 3 spricht nur von den noch nicht abgeschlossenen Verfahren).
     * @key 10001871/art7@NOR12160385/z3
     * @nicht-modelliert 10001871/art7@NOR12160385/z2: Aufhebung des ungarischen Gesetzartikels XXXI von 1894, keine Regel im EheG. -/
 def scheidung47Und48Alt (gestuetzt : Bool) (eingebracht : Datum) (rechtskraft : Option Datum) : Option Bool :=
   if !gestuetzt || !Datum.lt eingebracht ⟨2000, 1, 1⟩ then none
   else match rechtskraft with
     | none => some true
-    | some r => some (!Datum.lt r ⟨2000, 1, 1⟩)
+    | some r => if Datum.lt r ⟨2000, 1, 1⟩ then none else some true
 
 /-- Welche Absätze des § 382e EO. -/
 inductive Absatz382e where
@@ -129,8 +135,8 @@ def anwendbar382e (a : Absatz382e) (eingebracht : Datum) (entscheidungErsterInst
       | none => some true
       | some d => some (!Datum.lt d ⟨2000, 1, 1⟩)
 
-/-- Art XVIII § 2 BGBl 403/1977: Ist die Unehelichkeit nach den bisherigen Gesetzen zu beurteilen? Für vor dem 1. Jänner 1978
-    geborene Kinder, wenn die Ehe nach §§ 23 und 29 für nichtig erklärt oder die Unehelichkeit festgestellt worden ist. Sonst
+/-- Art XVIII § 2 BGBl 403/1977: Ist die Unehelichkeit nach den bisherigen Gesetzen zu beurteilen? Für vor dem Inkrafttreten
+    am 1. Jänner 1978 (BGBl 403/1977, Art XVIII § 1 Abs 1) geborene Kinder, wenn die Ehe nach §§ 23 und 29 für nichtig erklärt oder die Unehelichkeit festgestellt worden ist. Sonst
     sagt die Stelle nichts.
     * @key 10001871/art18p2/t1
     * @nicht-modelliert 10001871/art18p1/t1: Sprachregel zu den Bezeichnungen, keine Rechtsfolge. -/
@@ -139,7 +145,8 @@ def unehelichNachBisherigemRecht (geboren : Datum) (nichtigNach23und29 unehelich
 
 /-- Art XXIII § 3 Abs 3 BGBl 280/1978: Sind § 55 EheG und § 45a Abs 2 ZPO in der Fassung 1978 anzuwenden? `anhaengig`: das
     Verfahren war am 1. Juli 1978 anhängig; `schluss`: Schluss der Verhandlung, auf die das Urteil ergeht (`none`: noch offen).
-    `none`: nicht anhängig, die Regel sagt nichts.
+    Für die gleichen Worte in Abs 5 hat OGH 4 Ob 509/82 entschieden, dass das die Berufungsverhandlung ist; hier gilt das nur
+    als Übertragung. `none`: nicht anhängig, die Regel sagt nichts.
     * @key 10001871/art23p3/abs3
     * @nicht-modelliert 10001871/art23p3/abs1/satz1: Gerechnet in `ABGB.VerjaehrungKurzeFristen.verjaehrt1486a` (rückwirkende Abgeltung, Beginn der Verjährung am Monatsende).
     * @nicht-modelliert 10001871/art23p3/abs1/satz2: Vermerk, der Abs 2 sei Übergangsrecht zum ABGB.
@@ -167,10 +174,11 @@ theorem ehegInkraft1975 :
 /-- § 65 gilt in am 6. November 1994 anhängigen Verfahren weiter, in ab dem 7. November anhängig gemachten nicht. -/
 theorem ehegParagraf65Weiter : paragraf65Weiter ⟨1994, 11, 6⟩ = true ∧ paragraf65Weiter ⟨1994, 11, 7⟩ = false := by decide
 
-/-- Art VII Z 3: Nur auf §§ 47 oder 48 gestützte, am 1. Jänner 2000 noch nicht rechtskräftig abgeschlossene Verfahren. -/
+/-- Art VII Z 3: Für auf §§ 47 oder 48 gestützte, am 1. Jänner 2000 noch nicht rechtskräftig abgeschlossene Verfahren gelten die
+    früheren Bestimmungen; zu abgeschlossenen sagt die Stelle nichts. -/
 theorem ehegScheidungsklagenAltesRecht :
     scheidung47Und48Alt true ⟨1999, 12, 31⟩ none = some true ∧
-    scheidung47Und48Alt true ⟨1999, 5, 1⟩ (some ⟨1999, 12, 31⟩) = some false ∧
+    scheidung47Und48Alt true ⟨1999, 5, 1⟩ (some ⟨1999, 12, 31⟩) = none ∧
     scheidung47Und48Alt true ⟨1999, 5, 1⟩ (some ⟨2000, 1, 1⟩) = some true ∧
     scheidung47Und48Alt true ⟨2000, 1, 1⟩ none = none ∧ scheidung47Und48Alt false ⟨1999, 5, 1⟩ none = none := by decide
 
@@ -190,13 +198,13 @@ theorem ehegUnehelichAltfall :
     unehelichNachBisherigemRecht ⟨1978, 1, 1⟩ true true = none ∧
     unehelichNachBisherigemRecht ⟨1977, 12, 31⟩ false false = none := by decide
 
-/-- Art XXIII § 3 Abs 3 und Abs 5 (`UnterhaltGrundsatz.neuesRecht`) nehmen denselben Tag: Eine am 30. Juni 1978 geschlossene
+/-- Art XXIII § 3 Abs 3 und Abs 5 (`Geltung.neuesRecht`) nehmen denselben Tag: Eine am 30. Juni 1978 geschlossene
     Verhandlung führt zum alten, eine am 1. Juli geschlossene zum neuen Recht. -/
 theorem ehegNeuer55 (s : Datum) :
     paragraf55Neu true (some ⟨1978, 6, 30⟩) = some false ∧ paragraf55Neu true (some ⟨1978, 7, 1⟩) = some true ∧
     paragraf55Neu true none = some true ∧ paragraf55Neu false (some s) = none ∧
     paragraf55Neu true (some ⟨1978, 6, 30⟩) =
-      some (UnterhaltGrundsatz.neuesRecht ⟨1978, 7, 1⟩ (some ⟨1978, 6, 30⟩)) := by
+      some (Geltung.neuesRecht ⟨1978, 7, 1⟩ (some ⟨1978, 6, 30⟩)) := by
   refine ⟨by decide, by decide, by decide, rfl, by decide⟩
 
 end AustrianLawLean.EheG.UebergangNovellen
