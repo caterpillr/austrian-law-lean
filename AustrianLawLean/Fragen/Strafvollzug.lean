@@ -11,11 +11,14 @@ import AustrianLawLean.StVG.Verwahrnisse
 import AustrianLawLean.StVG.Briefverkehr
 import AustrianLawLean.StVG.SchwangerschaftUndKind
 import AustrianLawLean.StVG.Unfallrente
+import AustrianLawLean.StVG.Unterbringungsformen
+import AustrianLawLean.StVG.Anhoerung
+import AustrianLawLean.StVG.Entlassung
 
 /-!
 # Fragen: Strafvollzug und Bewährungshilfe
 
-Beispielfragen an die Module von AP 154 und an die StVG-Pakete 2 und 3 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
+Beispielfragen an die Module von AP 154 und an die StVG-Pakete 2, 3 und 5 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
 (Prognose, Missbrauchsgefahr, „geeignete“ Unterkunft) sind in den Fragen als gegeben angenommen. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -202,6 +205,40 @@ theorem frage_unfallrente_nach_haft :
       ∧ anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .ja) 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .ausgeschlossen
       ∧ anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .nein) 30 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ false true = .ausgeschlossen
       ∧ anspruchAufRente (unfallfuersorgeUnfall .beiDerArbeit .nein) 15 ⟨2027, 1, 10⟩ ⟨2027, 7, 1⟩ true true = .ausgeschlossen := by
+  decide +kernel
+
+/-! ## Einzelhaft -/
+
+open AustrianLawLean.StVG.Unterbringungsformen in
+/-- **Frage:** Ich bin in Österreich in Strafhaft und seit 1. September 2026 in Einzelhaft. Wie lange darf man mich gegen meinen Willen allein lassen? **Antwort:** Ohne Gericht höchstens vier Wochen. Länger nur, wenn das
+    Vollzugsgericht es auf Antrag der Anstaltsleitung anordnet; es legt dann auch die Dauer fest (§ 125 Abs 2 StVG). Mehr als sechs Monate sind nur zulässig, wenn ich es selbst verlange und der Anstaltsarzt zustimmt.
+    Besucht mich niemand, muss mindestens einmal am Tag jemand nach mir sehen. Praktisch: Den Beginn aufschreiben und eine Rechtsberatung einschalten. Der Hausarrest als Strafe und Sicherheitsmaßnahmen sind eigene Regeln. -/
+theorem frage_einzelhaft_dauer :
+    fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 9, 21⟩ true false false none = .nichtAusgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 5⟩ true false false none = .ausgeschlossen
+      ∧ fortsetzungZulaessig ⟨2026, 9, 1⟩ ⟨2026, 10, 5⟩ true false false (some ⟨2026, 11, 1⟩) = .nichtAusgeschlossen := by
+  decide
+
+/-! ## Anhörung vor der bedingten Entlassung -/
+
+open AustrianLawLean.StVG.Anhoerung in
+/-- **Frage:** Ich habe zum ersten Mal selbst beantragt, bedingt entlassen zu werden. Muss mich das Gericht vorher anhören? **Antwort:** Ja, wenn es den Antrag nicht bewilligt. Ohne Anhörung darf es nur entscheiden, wenn die
+    Anhörung nach den Umständen nicht nötig erscheint und ich entlassen werde (§ 152a Abs 1 StVG). Angehört wird meistens per Video. Bei einer Strafe bis 18 Monate gilt das seit 1. Jänner 2026 sinngemäß auch (§ 153 StVG).
+    Praktisch: Wird die Entscheidung mündlich verkündet und ich will mich wehren, muss ich die Beschwerde **innerhalb von drei Tagen** anmelden. Ausführen kann ich sie dann binnen 14 Tagen, nachdem ich die Abschrift
+    bekommen habe. -/
+theorem frage_anhoerung_bedingte_entlassung :
+    anhoerungPflicht true .ja .nein = .besteht ∧ anhoerungPflicht true .ja .ja = .nichtGeregelt ∧ anhoerungPflicht true .nein .ja = .besteht := by
+  decide
+
+/-! ## Opfer: Entlassung erfahren -/
+
+open AustrianLawLean.StVG.Entlassung in
+/-- **Frage:** Ich bin Opfer einer Straftat. Erfahre ich, wann der Täter entlassen wird? **Antwort:** Verlangen kann ich das, wenn ich es beantragt habe (§ 149 Abs 5 StVG). Dann muss man mich sofort verständigen, wenn der Täter die Anstalt
+    erstmals unbewacht verlassen darf oder verlässt und wenn er entlassen wird oder die Entlassung bevorsteht, samt Weisungen zu meinem Schutz. Praktisch: Den Antrag früh und schriftlich stellen und eine aktuelle Adresse
+    angeben; eine Opferschutzeinrichtung kann dabei helfen. Die Regel betrifft Personen in Strafhaft. -/
+theorem frage_opfer_verstaendigung :
+    opferVerstaendigen ⟨2026, 12, 23⟩ true true .erfolgteEntlassung = some .besteht
+      ∧ opferVerstaendigen ⟨2026, 12, 23⟩ true false .erfolgteEntlassung = some .nichtGeregelt := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Strafvollzug
