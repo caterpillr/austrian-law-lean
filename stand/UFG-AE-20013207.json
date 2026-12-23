@@ -1,0 +1,112 @@
+{
+  "gesetzesnummer": "20013207",
+  "indizes": [
+    "31/05 Förderungen, Zuschüsse, Fonds"
+  ],
+  "normen": [
+    {
+      "kurz": "UFG-AE",
+      "gesetzesnummer": "20013207",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40278806",
+      "hash": "sha256:b5be4136f75ef4572ba003acf94e1c0277aca3d9648233f24fd2ee0782a159b9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/UFGAE/Beguenstigte.lean"
+      ]
+    },
+    {
+      "kurz": "UFG-AE",
+      "gesetzesnummer": "20013207",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40278808",
+      "hash": "sha256:1aaaea2a32220d00097f165b14b585972b90e28e0f6f94ff56fa80fc66ffd51d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/UFGAE/Beguenstigte.lean"
+      ]
+    },
+    {
+      "kurz": "UFG-AE",
+      "gesetzesnummer": "20013207",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40278809",
+      "hash": "sha256:04ca21fb8637e2a90bf4b6bc4774fa1cd4a3e3fc1f66a53de72236db74d03f72",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/UFGAE/Zuwendung.lean"
+      ]
+    },
+    {
+      "kurz": "UFG-AE",
+      "gesetzesnummer": "20013207",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40278810",
+      "hash": "sha256:c4341561c1b0f5992f9bda500b25cb74d8c4504c38625c884cd22f0c58e8040d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/UFGAE/Zuwendung.lean"
+      ]
+    },
+    {
+      "kurz": "UFG-AE",
+      "gesetzesnummer": "20013207",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40278811",
+      "hash": "sha256:b858ea8b5b803112f6121d1c373a435890f306d3fb71da3c435eff8331c25ac2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/UFGAE/Beguenstigte.lean"
+      ]
+    },
+    {
+      "kurz": "UFG-AE",
+      "gesetzesnummer": "20013207",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40278827",
+      "hash": "sha256:e31c868138edc0191de67769cc82571b76a8bc6a95b6326fc198ce9a9ccc6e5b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/UFGAE/Beguenstigte.lean"
+      ]
+    },
+    {
+      "kurz": "UFG-AE",
+      "gesetzesnummer": "20013207",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40278812",
+      "hash": "sha256:f33bd888e921bd3fa69f796dae34658c7f68bf807ac04e4d1b0977c57e26ba35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/UFGAE/Beguenstigte.lean"
+      ]
+    },
+    {
+      "kurz": "UFG-AE",
+      "gesetzesnummer": "20013207",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40278813",
+      "hash": "sha256:d81724946703a1e2d384059698d3df70ea9bac85e4fe97dc1170883d71523832",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/UFGAE/Beguenstigte.lean"
+      ]
+    }
+  ]
+}
