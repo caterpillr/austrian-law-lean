@@ -59,3 +59,9 @@ Einschränkung zu Schritt 1: Beim Auslesen der Fragen waren Teile der Antwort-Do
 | 17 (fehlende Grenzbeispiele) | Ergänzt: 271, 481, 510 (TTG § 18); 481 bei § 18 Abs 2; Kalb 1. 1. 2025 und 31. 8./1. 9. 2022; TVG 31. 12. 2012, 1. 1. 2013. Werktage nicht gerechnet (bewusst). |
 
 Schritt 1 und Vergleich bleiben unverändert im Bericht oben.
+
+## Nachtrag
+
+Seit diesem Bericht geändert, deshalb gelten einzelne Zeilen der Erledigung nicht mehr: `erneuteVerwendung` sagt `nein`, wenn andere Tiere in
+Betracht kommen und § 9 Abs 1 Z 2, 3 oder 4 fehlt; die Funktion für den Höchstbetrag am Stichtag im TTG heißt nicht mehr `hoechststrafeAm`
+(statt dessen `strafklasseAm` und `mindeststrafeAm`). Siehe den zweiten Bericht `reviews/2026-12-23-tierrecht-bund-tvg-ttg-pr.md`.

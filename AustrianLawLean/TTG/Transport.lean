@@ -6,6 +6,8 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
+Vorausgesetzt wird in allen Funktionen, dass der Transport in den Geltungsbereich fällt (§ 1: in Verbindung mit einer wirtschaftlichen Tätigkeit).
+
 Fassung: RIS, Bundesrecht, geltende Fassung vom 23. Dezember 2026, Tiertransportgesetz 2007, BGBl. I Nr. 54/2007, zuletzt geändert durch
 BGBl. I Nr. 130/2022 (Gesetzesnummer 20005398). Dokumentnummern: Gesamtfassung `NOR40245954`; § 18 `NOR40245958`; § 19 `NOR40089268`;
 § 20a `NOR40245963`; § 21 `NOR40245959`; § 24 `NOR40245960`; Anlage 2 `NOR40245966`.
@@ -42,8 +44,9 @@ Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). Frühere Fassungen, am 23. De
   Kälbergesundheit im Rahmen einer regelmäßigen tierärztlichen Bestandsbetreuung gegeben ist.“
 * **§ 20a Abs 5 TTG (Verbot der Direktausfuhr zur Schlachtung oder Mast):** „Transporte von Hausequiden, Hausrindern, Hausschafen, Hausziegen
   und Hausschweinen zum Zwecke der unmittelbaren Schlachtung oder Mast von einem Versandort in Österreich direkt an einen Bestimmungsort in einem
-  Drittstaat (außerhalb der Europäischen Union) sind verboten. Ausgenommen … Staaten mit dem Status „EU-Beitrittskandidat“ … oder Staaten der
-  Europäischen Freihandelszone (EFTA).“
+  Drittstaat (außerhalb der Europäischen Union) sind verboten. Ausgenommen von diesem Verbot sind Bestimmungsorte in Staaten mit dem Status
+  „EU-Beitrittskandidat“, welche sich bereits im Prozess der Integration von EU-Rechtsvorschriften befinden, oder Staaten der Europäischen
+  Freihandelszone (EFTA).“
 * **§ 20a Abs 6 TTG (Zuchttiere auf der Straße in Drittstaaten):** „Transporte auf der Straße von Zuchttieren in Drittstatten sind untersagt.
   Ausgenommen davon sind Transporte in Drittstaaten, wenn 1. der Transport so abgeschlossen werden kann, dass nur eine Ruhezeit … erforderlich
   ist, oder 2. diese in Anlage 2 angeführt sind.“ Anlage 2 (`NOR40245966`) nennt: Armenien, Aserbaidschan, Georgien, Kasachstan, Kirgisistan,
@@ -63,9 +66,10 @@ Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). Frühere Fassungen, am 23. De
 * **Verlängerung nur bei Notwendigkeit (Lesart):** Die Verlängerung nach § 18 Abs 1 und Abs 2 ist eine Eingabe (`Wertung`): ob die geographischen,
   strukturellen oder vertraglichen Gründe vorliegen, sagt der Wortlaut nicht von selbst. Die Antwort ist dann `offen`.
 * **‚Um bis zu 50 Prozent erhöht‘ (Lesart):** Der Wiederholungsaufschlag ist als Höchstbetrag 1,5-mal des Strafrahmens gelesen. Das Gesetz sagt
-  „kann … erhöht werden“: es ist eine Befugnis, keine Pflicht (`wiederholung_hoechstens_anderthalb`).
-* **Legehennen (Lesart):** § 18 Abs 2 nennt „Nutz- und Zuchttiere sowie Legehennen am Ende ihrer Nutzungsdauer, die für die Schlachtung vorgesehen sind“.
-  Die Lesart erfasst die ganze Aufzählung unter demselben Zusatz; die Funktion `nutztierDauerZulaessig` unterscheidet die Tierarten nicht.
+  „kann … erhöht werden“: es ist eine Befugnis, keine Pflicht.
+* **Welche Tiere § 18 Abs 2 erfasst (offen):** Der Zusatz ‚am Ende ihrer Nutzungsdauer, die für die Schlachtung vorgesehen sind‘ kann nur die
+  Legehennen oder die ganze Aufzählung samt Nutz- und Zuchttieren betreffen. Das Modell entscheidet das nicht: `nutztierDauerZulaessig` setzt
+  voraus, dass das Tier unter Abs 2 fällt.
 * **Geld:** alle Beträge in Cent.
 * **Alter in Tagen (Lesart):** „drei Wochen“ sind 21 Tage, „vier Wochen“ 28 Tage; „bis zu einem Alter von vier Wochen“ rechnet die Grenze mit
   (`kaelber_28_eingeschlossen`).
@@ -74,12 +78,12 @@ Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). Frühere Fassungen, am 23. De
 
 Abfrage `ris.py judikatur "Tiertransportgesetz"` bei OGH, VwGH und VfGH (Rechtssätze), 23. 12. 2026: 0 Treffer (je Gericht).
 Landesverwaltungsgerichte nach Norm, 23. 12. 2026: zu § 18, § 19 und § 20a keine Treffer, zu § 21 25 Treffer (die ersten zehn angesehen). Sie
-betreffen vor allem Pflichten nach der Verordnung (EG) Nr. 1/2005 und die Strafbemessung; keiner legt eine der hier gewählten Lesarten fest.
+betreffen vor allem Pflichten nach der Verordnung (EG) Nr. 1/2005 und die Strafbemessung; von den zehn angesehenen legt keiner eine der hier gewählten Lesarten fest.
 Kein Rechtsprechungssatz in diesem Modul.
 
 ## Befunde
 
-* **Höchstdauer ist eine Grenze, und ihre Verlängerung ist eine offene Frage (`schlacht_ueber_510_nein`, `schlacht_ohne_notwendigkeit_offen`):**
+* **Höchstdauer ist eine Grenze, und ihre Verlängerung ist eine offene Frage (`schlacht_ueber_verlaengerung_nein`, `schlacht_ohne_notwendigkeit_offen`, `schlacht_ohne_verlaengerung_nein`):**
   Über 4,5 Stunden hinaus ist der Transport ohne die Verlängerung unzulässig; über 8 oder 8,5 Stunden (je nach Lenkerpausen) ist er nach
   § 18 Abs 1 nie zulässig, auch nicht bei notwendiger Verlängerung. Ob § 19 eine andere Grenze setzt, ist Lesart und nicht modelliert.
 * **Die Lenkerpausen machen den Unterschied zwischen 8 und 8,5 Stunden (`lenkerpausen_verlaengert`):** Ohne Pausenpflicht bleibt es bei 8 Stunden.
@@ -93,16 +97,17 @@ Kein Rechtsprechungssatz in diesem Modul.
 
 ## Nicht modelliert
 
-* Zulassung von Transportunternehmern und Befähigungsnachweisen (§§ 10 bis 13), Kontrollen und Kontrollpläne (§§ 4 bis 9), Zulassung von Schiffen und
-  Luftfahrzeugen (§§ 13, 16, 17), tierseuchenrechtliche Mindestanforderungen (§ 15), Transporte zu anderen Zwecken als der Schlachtung oder Mast
-  (§ 20a Abs 2 bis 4, 7), die Ruhezeit selbst (Anhang I Kapitel V der Verordnung (EG) Nr. 1/2005, nicht Teil dieses Moduls).
-* Die Strafbarkeit im Ausland (§ 21 Abs 3), die Widmung der Strafgelder (§ 22) und die Datenverarbeitung (§ 22a).
+* Vollzug, Überwachung, Kontroll- und Krisenpläne (§§ 3 bis 9), Zulassungen und Befähigungsnachweise (§§ 10 bis 13).
+* Besondere Bestimmungen für Transporte nach § 14, tierseuchenrechtliche Mindestanforderungen (§ 15, nur der Strafrahmen nach § 21 Abs 2),
+  zusätzliche Pflichten bei Luft- und Schienentransport (§§ 16, 17), das vorübergehende Beförderungsverbot (§ 20).
+* § 20a Abs 2 bis 4 und 7 (junge Tiere innerbetrieblich und auf Weiden, Ruhezeit bei Jungtieren, Evaluierung, Änderung der Anlage 2) und die
+  Ruhezeit selbst (Anhang I Kapitel V der Verordnung (EG) Nr. 1/2005).
+* Die Strafbarkeit im Ausland (§ 21 Abs 3), § 21 Abs 4, die Widmung der Strafgelder (§ 22) und die Datenverarbeitung (§ 22a).
 * Die Subsidiarität des § 21 Abs 1 (Tat als gerichtlich strafbare Handlung) und die Strafbemessung im Einzelfall; der Strafrahmen ist der
   Rahmen, nicht die Strafe.
-* § 20a Abs 2 bis 4 und 7 (Jungtiere innerbetrieblich und auf Weiden, Evaluierung, Anlage-2-Pflege durch Verordnung).
 -/
 
--- Modultabelle: §§ 18, 19, 20a, 21 TTG 2007, Anlage 2 | `schlacht_ueber_510_nein`, `kaelber_regel_nur_ab_2025`, `strafklasse_vollstaendig`
+-- Modultabelle: §§ 18, 19, 20a, 21 TTG 2007, Anlage 2 | `schlacht_ueber_verlaengerung_nein`, `kaelber_regel_nur_ab_2025`, `strafklasse_vollstaendig`
 
 namespace AustrianLawLean.TTG
 
@@ -151,14 +156,14 @@ def fassung2022 : Datum := ⟨2022, 9, 1⟩
 def kaelberRegel : Datum := ⟨2025, 1, 1⟩
 
 /-- Nur die Altersbedingung des § 20a Abs 1 für die Ausfuhr (Versandort Österreich, Bestimmungsort außerhalb Österreichs): ab drei Wochen
-    (21 Tage) frühestens. Für Kälber bis zu vier Wochen (28 Tage, eingeschlossen, Lesart) gilt ab 1. 1. 2025 zusätzlich die Bedingung
-    „gute Kälbergesundheit“ (Tatsache). `ja` heißt: Altersbedingung erfüllt, nicht: Transport zulässig. Zielstaat, Ruhezeit und § 20a Abs 5
+    (21 Tage) frühestens. Für Kälber bis zu vier Wochen (28 Tage, eingeschlossen, Lesart) gilt ab 1. 1. 2025 zusätzlich: „wenn im abgebenden
+    Tierbestand eine gute Kälbergesundheit im Rahmen einer regelmäßigen tierärztlichen Bestandsbetreuung gegeben ist“ (Wertung). `ja` heißt: Altersbedingung erfüllt, nicht: Transport zulässig. Zielstaat, Ruhezeit und § 20a Abs 5
     entscheidet diese Funktion nicht. Vor dem 1. 9. 2022 nicht modelliert: `offen`. -/
-def exportAltersbedingung (stichtag : Datum) (alterTage : Nat) (istKalb gesundheitGut : Bool) : Wertung :=
+def exportAltersbedingung (stichtag : Datum) (alterTage : Nat) (istKalb : Bool) (gesundheitGut : Wertung) : Wertung :=
   if Datum.lt stichtag fassung2022 then .offen
   else if alterTage < 21 then .nein
   else if istKalb && Datum.le kaelberRegel stichtag && alterTage ≤ 28 then
-    (if gesundheitGut then .ja else .nein)
+    gesundheitGut
   else .ja
 
 /-- § 18 Abs 1 am Stichtag: die Zahlen gelten seit dem 1. 8. 2007 (§ 24 Abs 1); davor galt anderes Recht (`offen`). -/
@@ -174,7 +179,7 @@ def nutztierDauerZulaessigAm (stichtag : Datum) (dauer : Nat) (unumgaenglich : W
 /-- § 20a Abs 5: Hausequiden, Hausrinder, Hausschafe, Hausziegen und Hausschweine zur unmittelbaren Schlachtung oder Mast, direkt aus
     Österreich in einen Drittstaat, verboten. Ausnahme: EU-Beitrittskandidaten im Integrationsprozess oder EFTA-Staaten. `nein` heißt nur:
     nicht nach Abs 5 verboten. Vor dem 1. 9. 2022 gab es § 20a nicht: `offen`. -/
-def direktausfuhrVerboten (stichtag : Datum) (hausTier zweckSchlachtOderMast direkt inDrittstaat ausnahmestaat : Bool) : Wertung :=
+def direktausfuhrVerbotAbs5 (stichtag : Datum) (hausTier zweckSchlachtOderMast direkt inDrittstaat ausnahmestaat : Bool) : Wertung :=
   if Datum.lt stichtag fassung2022 then .offen
   else if hausTier && zweckSchlachtOderMast && direkt && inDrittstaat && !ausnahmestaat then .ja
   else .nein
@@ -184,7 +189,7 @@ def direktausfuhrVerboten (stichtag : Datum) (hausTier zweckSchlachtOderMast dir
 def anlage2 : List String :=
   ["Armenien", "Aserbaidschan", "Georgien", "Kasachstan", "Kirgisistan", "Russische Föderation", "Usbekistan"]
 
-/-- § 20a Abs 6: Straßentransport von Zuchttieren in einen Drittstaat ist untersagt, außer er braucht nur eine Ruhezeit (Tatsache) oder der
+/-- § 20a Abs 6 (Staatsnamen in der Schreibweise der Anlage 2, etwa „Russische Föderation“): Straßentransport von Zuchttieren in einen Drittstaat ist untersagt, außer er braucht nur eine Ruhezeit (Tatsache) oder der
     Drittstaat steht in Anlage 2. Ergebnis: `ja` = verboten, `nein` = ausgenommen, `offen` = Abs 6 greift nicht (Straße, Zuchttier und
     Drittstaat müssen feststehen; ob dann etwas anderes gilt, sagt das Modell nicht). Vor dem 1. 9. 2022 gab es § 20a nicht: `offen`. -/
 def zuchttierVerbotAbs6 (stichtag : Datum) (strasse zuchttier inDrittstaat nurEineRuhezeit : Bool) (staat : String) : Wertung :=
@@ -256,27 +261,38 @@ example : nutztierDauerZulaessig 600 .ja = .ja := by decide
 example : nutztierDauerZulaessig 601 .ja = .nein := by decide
 example : achtStundenAusnahme true true true = true := by decide
 example : achtStundenAusnahme true true false = false := by decide
-example : exportAltersbedingung ⟨2021, 6, 1⟩ 21 false false = .offen := by decide
-example : exportAltersbedingung ⟨2022, 8, 31⟩ 25 false false = .offen := by decide
-example : exportAltersbedingung ⟨2022, 9, 1⟩ 25 false false = .ja := by decide
-example : exportAltersbedingung ⟨2026, 6, 1⟩ 21 false false = .ja := by decide
-example : exportAltersbedingung ⟨2026, 6, 1⟩ 20 false false = .nein := by decide
-example : exportAltersbedingung ⟨2025, 1, 1⟩ 25 true false = .nein := by decide
-example : exportAltersbedingung ⟨2026, 6, 1⟩ 20 false true = .nein := by decide
-example : exportAltersbedingung ⟨2026, 6, 1⟩ 21 true false = .nein := by decide
-example : exportAltersbedingung ⟨2026, 6, 1⟩ 21 true true = .ja := by decide
-example : exportAltersbedingung ⟨2026, 6, 1⟩ 29 true false = .ja := by decide
-example : exportAltersbedingung ⟨2024, 6, 1⟩ 21 true false = .ja := by decide
-example : direktausfuhrVerboten ⟨2026, 6, 1⟩ true true true true false = .ja := by decide
-example : direktausfuhrVerboten ⟨2026, 6, 1⟩ true true true true true = .nein := by decide
-example : direktausfuhrVerboten ⟨2026, 6, 1⟩ true true true false false = .nein := by decide
-example : direktausfuhrVerboten ⟨2022, 9, 1⟩ true true true true false = .ja := by decide
-example : direktausfuhrVerboten ⟨2022, 8, 31⟩ true true true true false = .offen := by decide
+example : exportAltersbedingung ⟨2021, 6, 1⟩ 21 false .nein = .offen := by decide
+example : exportAltersbedingung ⟨2022, 8, 31⟩ 25 false .nein = .offen := by decide
+example : exportAltersbedingung ⟨2022, 9, 1⟩ 25 false .nein = .ja := by decide
+example : exportAltersbedingung ⟨2026, 6, 1⟩ 21 false .nein = .ja := by decide
+example : exportAltersbedingung ⟨2026, 6, 1⟩ 20 false .nein = .nein := by decide
+example : exportAltersbedingung ⟨2025, 1, 1⟩ 25 true .nein = .nein := by decide
+example : exportAltersbedingung ⟨2026, 6, 1⟩ 20 false .ja = .nein := by decide
+example : exportAltersbedingung ⟨2026, 6, 1⟩ 21 true .nein = .nein := by decide
+example : exportAltersbedingung ⟨2026, 6, 1⟩ 21 true .ja = .ja := by decide
+example : exportAltersbedingung ⟨2026, 6, 1⟩ 29 true .nein = .ja := by decide
+example : exportAltersbedingung ⟨2024, 6, 1⟩ 21 true .nein = .ja := by decide
+example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ true true true true false = .ja := by decide
+example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ true true true true true = .nein := by decide
+example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ true true true false false = .nein := by decide
+example : direktausfuhrVerbotAbs5 ⟨2022, 9, 1⟩ true true true true false = .ja := by decide
+example : direktausfuhrVerbotAbs5 ⟨2022, 8, 31⟩ true true true true false = .offen := by decide
 example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false "Georgien" = .nein := by decide
 example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false "Brasilien" = .ja := by decide
 example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true true "Brasilien" = .nein := by decide
 example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true false false "Brasilien" = .offen := by decide
 example : zuchttierVerbotAbs6 ⟨2022, 8, 31⟩ true true true false "Brasilien" = .offen := by decide
+example : zuchttierVerbotAbs6 ⟨2022, 9, 1⟩ true true true false "Brasilien" = .ja := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ false true true false "Brasilien" = .offen := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true false true false "Brasilien" = .offen := by decide
+example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ false true true true false = .nein := by decide
+example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ true false true true false = .nein := by decide
+example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ true true false true false = .nein := by decide
+example : achtStundenAusnahme false true true = false := by decide
+example : achtStundenAusnahme true false true = false := by decide
+example : exportAltersbedingung ⟨2026, 6, 1⟩ 25 true .offen = .offen := by decide
+example : strafklasse 0 = none := by decide
+example : strafklasse 30 = none := by decide
 example : strafklasse 26 = some .von400bis5000 := by decide
 example : strafklasse 39 = none := by decide
 example : hoechststrafeWiederholt .bis3500 = 525000 := by decide
@@ -301,13 +317,20 @@ example : vorlaeufigeSicherheitMax 200000 = 60000 := by decide
 theorem schlacht_grenze_270 (n : Wertung) (l : Bool) : schlachtZulaessig schlachtDauerBasis l n = .ja := by
   simp [schlachtZulaessig, schlachtDauerBasis]
 
-/-- Über die verlängerte Dauer des § 18 Abs 1 hinaus ist ein Schlachttiertransport nie zulässig, auch nicht bei notwendiger Verlängerung. Gilt nur für
-    § 18; ob § 19 (Ausnahme über acht Stunden) diese Grenze verlängert, ist Lesart und hier nicht modelliert. -/
-theorem schlacht_ueber_510_nein (d : Nat) (l : Bool) (n : Wertung) (h : 510 < d) : schlachtZulaessig d l n = .nein := by
-  have h1 : ¬ d ≤ schlachtDauerBasis := by unfold schlachtDauerBasis; omega
-  have h2 : ¬ d ≤ schlachtDauerVerlaengert l := by unfold schlachtDauerVerlaengert; split <;> omega
+/-- Über die verlängerte Dauer des § 18 Abs 1 (480 Minuten, mit Lenkerpausen 510) hinaus ist ein Schlachttiertransport nicht zulässig, auch
+    nicht bei notwendiger Verlängerung. Gilt nur für § 18; ob § 19 diese Grenze verlängert, ist hier nicht modelliert. -/
+theorem schlacht_ueber_verlaengerung_nein (d : Nat) (l : Bool) (n : Wertung) (h : schlachtDauerVerlaengert l < d) :
+    schlachtZulaessig d l n = .nein := by
+  have h1 : ¬ d ≤ schlachtDauerBasis := by
+    unfold schlachtDauerVerlaengert at h; unfold schlachtDauerBasis; split at h <;> omega
+  have h2 : ¬ d ≤ schlachtDauerVerlaengert l := by omega
   unfold schlachtZulaessig
   simp [h1, h2]
+
+/-- Steht fest, dass die Verlängerung nicht notwendig ist, ist jede Dauer über 4,5 Stunden unzulässig. -/
+theorem schlacht_ohne_verlaengerung_nein (d : Nat) (l : Bool) (h : 270 < d) : schlachtZulaessig d l .nein = .nein := by
+  have h1 : ¬ d ≤ schlachtDauerBasis := by unfold schlachtDauerBasis; omega
+  simp [schlachtZulaessig, h1]
 
 /-- Ohne feststehende Notwendigkeit bleibt eine Dauer über 4,5 Stunden offen, bis zur verlängerten Grenze. -/
 theorem schlacht_ohne_notwendigkeit_offen (d : Nat) (l : Bool) (h1 : 270 < d) (h2 : d ≤ schlachtDauerVerlaengert l) :
@@ -320,14 +343,15 @@ theorem schlacht_ohne_notwendigkeit_offen (d : Nat) (l : Bool) (h1 : 270 < d) (h
 theorem lenkerpausen_verlaengert : schlachtDauerVerlaengert true = 510 ∧ schlachtDauerVerlaengert false = 480 := by
   simp [schlachtDauerVerlaengert]
 
-/-- Die Kälberregel gilt erst ab 1. 1. 2025: am 31. 12. 2024 ist ein 25 Tage altes Kalb mit schlechter Gesundheit zulässig. -/
+/-- Beginn der Kälberregel an beiden Tagen: am 31. 12. 2024 erfüllt ein 25 Tage altes Kalb die Altersbedingung auch ohne gute
+    Kälbergesundheit, am 1. 1. 2025 nicht. Ausgewiesen: zwei ausgewertete Beispiele. -/
 theorem kaelber_regel_nur_ab_2025 :
-    exportAltersbedingung ⟨2024, 12, 31⟩ 25 true false = .ja ∧ exportAltersbedingung ⟨2025, 1, 1⟩ 25 true false = .nein := by
+    exportAltersbedingung ⟨2024, 12, 31⟩ 25 true .nein = .ja ∧ exportAltersbedingung ⟨2025, 1, 1⟩ 25 true .nein = .nein := by
   decide
 
-/-- Ein Kalb von 28 Tagen (vier Wochen) fällt unter die Kälberregel: es braucht die Gesundheit (Lesart, Grenze eingeschlossen). -/
+/-- Ein Kalb von 28 Tagen (vier Wochen) fällt unter die Kälberregel: es braucht die Gesundheit (Lesart, Grenze eingeschlossen). Ausgewiesen: zwei ausgewertete Beispiele. -/
 theorem kaelber_28_eingeschlossen :
-    exportAltersbedingung ⟨2026, 6, 1⟩ 28 true false = .nein ∧ exportAltersbedingung ⟨2026, 6, 1⟩ 29 true false = .ja := by
+    exportAltersbedingung ⟨2026, 6, 1⟩ 28 true .nein = .nein ∧ exportAltersbedingung ⟨2026, 6, 1⟩ 29 true .nein = .ja := by
   decide
 
 /-- Die Wiederholung erhöht den Höchstbetrag in diesem Modell höchstens um die Hälfte (Lesart, ausgewiesen: folgt aus der Definition). -/
@@ -336,8 +360,23 @@ theorem wiederholung_hoechstens_anderthalb (k : Strafklasse) :
   unfold hoechststrafeWiederholt
   cases k <;> decide
 
-/-- Jede Ziffer 1 bis 29 des § 21 Abs 1 hat genau einen Strafrahmen. -/
-theorem strafklasse_vollstaendig : ∀ z ∈ List.range' 1 29, (strafklasse z).isSome = true := by
+/-- Genau die Ziffern 1 bis 29 des § 21 Abs 1 haben einen Strafrahmen. -/
+theorem strafklasse_vollstaendig (z : Nat) : (strafklasse z).isSome = true ↔ 1 ≤ z ∧ z ≤ 29 := by
+  by_cases h : z < 30
+  · have k : ∀ z < 30, ((strafklasse z).isSome = true ↔ 1 ≤ z ∧ z ≤ 29) := by decide
+    exact k z h
+  · have h8 : z ∉ [8, 9, 10, 11, 12, 14, 16, 24] := by simp; omega
+    have h35 : z ∉ [2, 4, 5, 6, 13, 15, 18, 19, 22, 23, 25, 27, 28] := by simp; omega
+    have h45 : z ∉ [1, 3, 7, 17, 20, 21, 26, 29] := by simp; omega
+    simp only [strafklasse, ite_eq_right h8, ite_eq_right h35, ite_eq_right h45]
+    simp
+    omega
+
+/-- Die Zuordnung der Ziffern zu den drei Strafklassen, wie in § 21 Abs 1 aufgezählt. -/
+theorem strafklasse_zuordnung :
+    (List.range' 1 29).filter (fun z => strafklasse z = some .bis2000) = [8, 9, 10, 11, 12, 14, 16, 24] ∧
+    (List.range' 1 29).filter (fun z => strafklasse z = some .bis3500) = [2, 4, 5, 6, 13, 15, 18, 19, 22, 23, 25, 27, 28] ∧
+    (List.range' 1 29).filter (fun z => strafklasse z = some .von400bis5000) = [1, 3, 7, 17, 20, 21, 26, 29] := by
   decide
 
 end AustrianLawLean.TTG

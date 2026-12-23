@@ -6,6 +6,8 @@ import AustrianLawLean.Grundlagen.Datum
 
 Keine Rechtsauskunft. Siehe README.
 
+Vorausgesetzt wird in allen Funktionen, dass das Gesetz anwendbar ist (§ 1 Abs 1: geschützte Tiere; Abs 2: ausgenommene Praktiken).
+
 Fassung: RIS, Bundesrecht, geltende Fassung vom 23. Dezember 2026, Tierversuchsgesetz 2012, BGBl. I Nr. 114/2012, zuletzt geändert durch
 BGBl. I Nr. 76/2020 und BGBl. I Nr. 50/2025 (Gesetzesnummer 20008142). Dokumentnummern: Gesamtfassung `NOR40224543`; § 3 `NOR40145497`;
 § 4 `NOR40145541`; § 9 `NOR40145547`; § 26 `NOR40224548`; § 30 `NOR40145524`; § 39 `NOR40145533`; § 42 `NOR40145542`; § 44 `NOR40271213`.
@@ -29,7 +31,7 @@ Fassung zum 1. Februar 2013 (`NOR40145520`) wie heute (die Änderungen 2020 betr
   streunenden oder verwilderten Tieren durchgeführt werden soll, … 10. der Tierversuch gemäß Art. 18 der Verordnung (EG) Nr. 1223/2009 über
   kosmetische Mittel … unzulässig ist, …“ Die Ziffern 2 bis 4, 6 bis 9 und 11 bleiben außerhalb dieses Moduls.
 * **§ 9 Abs 1 TVG (erneute Verwendung):** „Tiere, die bereits in einem oder mehreren Tierversuchen verwendet wurden, dürfen nur dann in einem
-  neuen Tierversuch … verwendet werden, wenn 1. der tatsächliche Schweregrad des vorherigen Tierversuchs „gering“ oder „mittel“ war, 2. der
+  neuen Tierversuch, für den auch andere, zuvor noch nicht verwendete Tiere verwendet werden könnten, verwendet werden, wenn 1. der tatsächliche Schweregrad des vorherigen Tierversuchs „gering“ oder „mittel“ war, 2. der
   allgemeine Gesundheitszustand und das Wohlergehen der Tiere erwiesenermaßen vollständig wiederhergestellt ist, 3. der weitere Tierversuch
   als „gering“, „mittel“ oder „keine Wiederherstellung der Lebensfunktion“ eingestuft ist und 4. eine tierärztliche Empfehlung vorliegt, …“
 * **§ 26 Abs 4 und 5 TVG (Entscheidungsfrist):** „Entscheidungen über Genehmigungen gemäß Abs. 6 haben innerhalb von sechs Wochen nach Einlangen
@@ -71,7 +73,7 @@ Landesverwaltungsgerichte zu § 4 und § 39 nach Norm: je 0 Treffer. Kein Rechts
   zu, ist der Tierversuch unzulässig, auch wenn die Ersatzmethode offen bleibt.
 * **Schweigen ist nicht „zulässig“ (`unzulaessig_nie_nein`):** Ohne feststehenden Tatbestand und ohne Ersatzmethode bleibt die Unzulässigkeit
   `offen`, weil die übrigen Ziffern des § 4 hier nicht modelliert sind. Das Modell sagt nie „nein“.
-* **Schwere ist der Maßstab für die Pflicht zur rückblickenden Bewertung (`nur_leicht_keine_schwere`):** Ein Projekt, das nur gering oder ohne
+* **Nur leichte Versuche lösen für sich keine rückblickende Bewertung aus (`nur_leicht_keine_pflicht`):** Ein Projekt, das nur gering oder ohne
   Wiederherstellung ist, braucht keine rückblickende Bewertung, außer die Behörde ordnet sie an oder Primaten werden verwendet.
 * **Ein schwerer neuer Tierversuch scheidet aus, wenn andere Tiere in Betracht kommen (`schwer_neu_nein`):** Die Ausnahme des § 9 Abs 2
   hilft nur über die Schwere des früheren Tierversuchs hinweg, nicht über die des neuen.
@@ -80,15 +82,13 @@ Landesverwaltungsgerichte zu § 4 und § 39 nach Norm: je 0 Treffer. Kein Rechts
 
 ## Nicht modelliert
 
-* Die Voraussetzungen der Erstreckung (§ 26 Abs 5 Z 1 bis 3) und die Subsidiarität nur als Gerichtsdelikt (§ 39 Abs 3) über den Befund hinaus.
-* § 4 Z 2 bis 4, 6 bis 9 und 11 (Verfügbarkeit von Ergebnissen, Verbote für Primaten und Weißohrseidenäffchen, Betäubung, LD-50), die Verordnungen nach § 43,
-  die Genehmigung von Züchtern, Lieferanten und Verwendern (§§ 16 bis 25), die Projektbeurteilung (§ 29), die Kontrollen (§§ 32 bis 34), die
-  Kommissionen und die Zusammenarbeit mit der Europäischen Kommission (§§ 35 bis 38) sowie die Arbeitnehmerschutzregel des § 40.
-* Abweichende Tötungsmethoden (§ 7 Abs 4), Ausnahmen bei Wiederverwendung (§ 9 Abs 2), Ausnahmen von der Betäubung (§ 8) und die
-  Übergangsbestimmungen des § 42.
+* §§ 5 bis 8 (Zwecke, Grundsätze, Tötungsmethoden, Betäubung), §§ 10 bis 15 (Freilassung, Abschluss, besondere Tierarten), §§ 16 bis 25 (Betriebe).
+* § 4 Z 2 bis 4, 6 bis 9 und 11; die Ausnahme bei der Wiederverwendung (§ 9 Abs 2).
+* §§ 27 bis 29 (Projektleitung, Änderung, Projektbeurteilung), die Voraussetzungen der Erstreckung (§ 26 Abs 5 Z 1 bis 3), § 31.
+* §§ 32 bis 38 (Kontrollen, Kommissionen, Zusammenarbeit), § 40, die Verordnungen nach § 43 und die Übergangsbestimmungen des § 42 außer Abs 10.
 -/
 
--- Modultabelle: §§ 3, 4, 9, 26, 30, 39, 44 TVG 2012 | `nur_leicht_keine_schwere`, `schwer_nie_ja`, `wiederholung_verdoppelt`
+-- Modultabelle: §§ 3, 4, 9, 26, 30, 39, 44 TVG 2012 | `nur_leicht_keine_pflicht`, `schwer_neu_nein`, `unzulaessig_nie_nein`
 
 namespace AustrianLawLean.TVG
 
@@ -127,7 +127,8 @@ def rueckblickendPflichtig (behoerde primaten : Bool) (schweregrade : List Schwe
 def nurLeicht (schweregrade : List Schwere) : Bool :=
   schweregrade.all (fun s => s == .gering || s == .keineWiederherstellung)
 
-/-- § 9 Abs 1 TVG 2012: erneute Verwendung eines Tieres. Abs 1 greift nur, wenn für den neuen Tierversuch auch andere, noch nicht verwendete
+/-- § 9 Abs 1 TVG 2012 (`ja` heißt nur: § 9 steht nicht entgegen; ein früherer Versuch ohne Wiederherstellung der Lebensfunktion kommt bei
+    einem lebenden Tier nicht vor und bleibt `offen`): erneute Verwendung eines Tieres. Abs 1 greift nur, wenn für den neuen Tierversuch auch andere, noch nicht verwendete
     Tiere in Betracht kommen (`andere`, Tatsache); sonst `offen`. Ist der neue Tierversuch „schwer“ oder fehlen Wiederherstellung oder
     tierärztliche Empfehlung (Z 2 bis 4), ist es `nein`: Abs 2 weicht nur von Z 1 ab. War nur der frühere Tierversuch nicht „gering“ oder
     „mittel“, bleibt es `offen` (Genehmigung nach Abs 2 nicht modelliert). -/
@@ -139,7 +140,8 @@ def erneuteVerwendung (andere : Bool) (vorher neu : Schwere) (wiederhergestellt 
 
 /-- § 26 Abs 4 TVG 2012: Entscheidungsfrist in Tagen. Der Regelfall beträgt sechs Wochen (42 Tage), der vereinfachte Fall des Abs 3 drei
     Wochen (21 Tage). Ob Abs 3 greift, ist eine Wertung (Lesart, siehe Kopf); bei `offen` bleibt die Frist ungeklärt (`none`). Die Frist
-    wird hier nicht als Datum gerechnet. -/
+    wird hier nicht als Datum gerechnet. Steht ein schwerer Tierversuch oder die Verwendung von Primaten fest, ist Abs 3 Z 2 oder 3 nicht
+    erfüllt: dann `.nein` übergeben. -/
 def entscheidungsfristTage (vereinfacht : Wertung) : Option Nat :=
   match vereinfacht with
   | .ja => some 21
@@ -170,10 +172,10 @@ def hoechststrafeAbs2 (vorsatz wiederholt : Bool) : Nat :=
   | false, false => 250000
   | false, true => 500000
 
-/-- § 39 Abs 3 TVG 2012 (nur die Subsidiarität): ist die Tat gerichtlich strafbar, liegt keine Verwaltungsübertretung vor. Ob ein Tatbestand
-    des Abs 1 oder 2 erfüllt ist, sagt diese Funktion nicht. -/
-def verwaltungsuebertretungSubsidiaer (gerichtlichStrafbar : Bool) : Bool :=
-  !gerichtlichStrafbar
+/-- § 39 Abs 3 TVG 2012: ist die Tat gerichtlich strafbar, liegt keine Verwaltungsübertretung nach Abs 1 oder 2 vor (`nein`). Sonst sagt diese
+    Funktion nicht, ob ein Tatbestand erfüllt ist (`offen`). -/
+def verwaltungsuebertretungNachAbs3 (gerichtlichStrafbar : Bool) : Wertung :=
+  if gerichtlichStrafbar then .nein else .offen
 
 /-- Das Gesetz gilt seit 1. 1. 2013 (§ 44 Abs 1). Für einen Stichtag davor gilt es nicht (`nein`); es ersetzt dann das Tierversuchsgesetz
     1989 (§ 44 Abs 2), das hier nicht modelliert ist. -/
@@ -218,7 +220,14 @@ example : hoechststrafeAbs1 true true = 2000000 := by decide
 example : hoechststrafeAbs2 false false = 250000 := by decide
 example : hoechststrafeAbs2Am ⟨2012, 12, 31⟩ true false = none := by decide
 example : hoechststrafeAbs2Am ⟨2013, 1, 1⟩ true false = some 500000 := by decide
-example : verwaltungsuebertretungSubsidiaer true = false := by decide
+example : verwaltungsuebertretungNachAbs3 true = .nein := by decide
+example : verwaltungsuebertretungNachAbs3 false = .offen := by decide
+example : rueckblickendPflichtig false false [.mittel] = false := by decide
+example : entscheidungsfristTage .nein = some 42 := by decide
+example : erstreckungWerktage .offen = none := by decide
+example : erneuteVerwendung true .gering .keineWiederherstellung true true = .ja := by decide
+example : hoechststrafeAbs1 false false = 500000 := by decide
+example : hoechststrafeAbs1 false true = 1000000 := by decide
 example : inKraftAm ⟨2012, 12, 31⟩ = .nein := by decide
 example : inKraftAm ⟨2013, 1, 1⟩ = .ja := by decide
 example : hoechststrafeAbs1Am ⟨2012, 12, 31⟩ true false = none := by decide
@@ -237,7 +246,7 @@ theorem unzulaessig_nie_nein (f : Bool) (w : Wertung) : unzulaessig f w ≠ .nei
 
 /-- Ein Projekt, das nur gering oder ohne Wiederherstellung ist, und ohne Behördenanordnung und ohne Primaten, braucht keine rückblickende
     Bewertung (§ 30 Abs 2 im Zusammenspiel mit Abs 1). -/
-theorem nur_leicht_keine_schwere (s : List Schwere) (h : nurLeicht s = true) :
+theorem nur_leicht_keine_pflicht (s : List Schwere) (h : nurLeicht s = true) :
     rueckblickendPflichtig false false s = false := by
   induction s with
   | nil => rfl
@@ -254,7 +263,7 @@ theorem schwer_nie_ja (a : Bool) (v : Schwere) (g e : Bool) : erneuteVerwendung 
 theorem schwer_neu_nein (v : Schwere) (g e : Bool) : erneuteVerwendung true v .schwer g e = .nein := by
   cases v <;> cases g <;> cases e <;> decide
 
-/-- Die Strafbeträge bei Wiederholung betragen das Doppelte des Grundbetrags (§ 39 Abs 1 und 2). -/
+/-- Die Strafbeträge bei Wiederholung betragen das Doppelte des Grundbetrags (§ 39 Abs 1 und 2). Ausgewiesen: folgt aus den Zahlen. -/
 theorem wiederholung_verdoppelt (v : Bool) :
     hoechststrafeAbs1 v true = 2 * hoechststrafeAbs1 v false ∧
       hoechststrafeAbs2 v true = 2 * hoechststrafeAbs2 v false := by
