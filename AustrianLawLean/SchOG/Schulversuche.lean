@@ -37,7 +37,7 @@ Fünf-Prozent-Grenze nicht) und VfGH zu `SchOG §7` (null Treffer). Zu den hier 
 
 Die Regel zum Klassenanteil (Abs 8) stammt in der geltenden Gliederung aus dem Bildungsreformgesetz 2017 (BGBl. I Nr. 138/2017). Die
 Begründung des Initiativantrags 2254/A XXV. GP, abgedruckt im Bericht des Unterrichtsausschusses AB 1707 BlgNR XXV. GP, Besonderer
-Teil, ‚Zu Z 4, 51 (§ 7, § 130b – Schulversuche)‘ (parlament.gv.at, gelesen am 23. 12. 2026), sagt: ‚Die Abs. 7 und 8 entsprechen der
+Teil, ‚Zu Z 4, 51 (§ 7, § 130b – Schulversuche)‘ (parlament.gv.at, gelesen am 23. 12. 2026; Abs 8 steht im Gesetzestext des Berichts mit demselben Wortlaut wie heute), sagt: ‚Die Abs. 7 und 8 entsprechen der
 derzeitigen Regelung betreffend Mitbefassung der Schulpartner und der prozentmäßigen Begrenzung. Dabei ist auf Klassen
 (schulartübergreifend) abzustellen, an denen Schulversuche (welchen Inhalts auch immer) durchgeführt werden und nicht auf die Zahl der
 Klassen, an denen ein bestimmter Schulversuch durchgeführt wird. Bei der Zählung der Klassen sind die öffentlicher Schulen und die von
