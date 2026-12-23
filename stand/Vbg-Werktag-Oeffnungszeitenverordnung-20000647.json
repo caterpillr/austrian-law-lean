@@ -16,7 +16,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/VbgOeffnV/Offenhaltezeiten.lean"
       ],
       "notiz": "Abs 2 (Bäckereien ab 5.30 Uhr) zitiert (Issue #51)"
     },
@@ -31,9 +32,64 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/OeZG/Offenhaltezeiten.lean"
+        "AustrianLawLean/OeZG/Offenhaltezeiten.lean",
+        "AustrianLawLean/VbgOeffnV/Offenhaltezeiten.lean"
       ],
       "notiz": "Abs 2 (Bäckereien Samstag ab 5.30 Uhr) zitiert (Issue #51)"
+    },
+    {
+      "kurz": "Vbg. Werktag-Öffnungszeitenverordnung",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000647",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LVB40008989",
+      "hash": "sha256:750d626818ceb8fd1328d7d1da85281ce40fcd2088f70d6c088342f0ede6aa0a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. Werktag-Öffnungszeitenverordnung",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000647",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LVB40008992",
+      "hash": "sha256:e9606875311f0338a5516ff2b85e51a8ebf5c61092327fa6d53592a44f7938e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. Werktag-Öffnungszeitenverordnung",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000647",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "LVB40008991",
+      "ohne_normtext": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgOeffnV/Offenhaltezeiten.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. Werktag-Öffnungszeitenverordnung",
+      "land": "Vorarlberg",
+      "gesetzesnummer": "20000647",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LVB40008986",
+      "hash": "sha256:e35a13256d8d3584cf9a374e31463d6e8e114fd2e13fbdd363de835cbdb1a2b6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgOeffnV/Offenhaltezeiten.lean"
+      ]
     }
   ]
 }
