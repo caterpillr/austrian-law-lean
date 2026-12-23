@@ -7,7 +7,7 @@ Keine Rechtsauskunft. Siehe README.
 
 Alle Fragen betreffen eine erwachsene, selbst versicherte Person in der allgemeinen Gebührenklasse, für deren Anstaltspflege die
 Sozialversicherung oder der Gesundheitsfonds des Landes aufkommt, ohne Ausnahmegrund, soweit nichts anderes gesagt
-ist. Gemeint ist nur der Kostenbeitrag nach § 74 StKAG, § 52 Oö. KAG, § 62 SKAG und § 41a Tir KAG, nicht die
+ist. In Oberösterreich ist eine öffentliche Krankenanstalt vorausgesetzt. Gemeint ist nur der Kostenbeitrag nach § 74 StKAG, § 52 Oö. KAG, § 62 SKAG und § 41a Tir KAG, nicht die
 weiteren kleinen Beiträge je Tag und nicht der zusätzliche Beitrag bei mitversicherten Angehörigen.
 -/
 
@@ -32,7 +32,7 @@ theorem eine_nacht :
 /-- Frage: Beginnt die Höchstzahl der Tage im neuen Kalenderjahr wieder von vorn, wenn der Aufenthalt über den
 Jahreswechsel geht?
 
-Ja. Beispiel Oberösterreich, je 30 Tage in beiden Jahren: 25 Tage zu 13,42 Euro (2026) und 25 Tage zu 13,89 Euro
+Ja, im Modell zählt jedes Kalenderjahr für sich. Beispiel Oberösterreich, je 30 Tage in beiden Jahren: 25 Tage zu 13,42 Euro (2026) und 25 Tage zu 13,89 Euro
 (2027). -/
 theorem ueber_den_jahreswechsel :
     OoeKAG.Kostenbeitrag.betrag 2026 OoeKAG.Kostenbeitrag.musterPflicht OoeKAG.Kostenbeitrag.musterAusnahmen
@@ -66,7 +66,8 @@ theorem tirol_2027 :
 schutzbedürftig zu sein, ohne von der Rezeptgebühr befreit zu sein und mit Einkommen über dem Richtsatz?
 
 Offen. Ob die Familien-, Einkommens- und Vermögensverhältnisse und die Krankheit eine besondere
-Schutzbedürftigkeit begründen, ist zu beurteilen (§ 74 Abs 1 Z 4). -/
+Schutzbedürftigkeit begründen, ist zu beurteilen (§ 74 Abs 1 Z 4). Nachweisen muss sie die Patientin oder
+der Patient; die bloße Behauptung genügt nicht. -/
 theorem stmk_schutzbeduerftig :
     StKAG.Kostenbeitrag.betrag 2026 StKAG.Kostenbeitrag.musterPflicht
       { StKAG.Kostenbeitrag.musterAusnahmen with schutzbeduerftig := .offen } false 10 0 = .offen := by decide

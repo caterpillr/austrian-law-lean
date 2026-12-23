@@ -42,14 +42,18 @@ Treffer. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Bewe
 
 ## Befunde
 
-* **Höchstens 28 Tage je Jahr:** 2026 also höchstens 288,40 Euro (`hoechstens_2026` für einen Aufruf; mehrere
+* **Höchstens 28 Tage je Jahr:** 2026 also höchstens 288,40 Euro (`stmk_hoechstens_2026` für einen Aufruf; zwei
   Aufenthalte mit richtig gezählten Vortagen teilen die 28 Tage, `zwei_aufenthalte`).
-* **Unter 24 Stunden nur einmal:** Eine Aufnahme am Abend mit Entlassung am nächsten Morgen kostet einen Tag
+* **Unter 24 Stunden nur einmal (ausgewiesen: Definition nach § 74 Abs 1 Satz 3):** Eine Aufnahme am Abend mit Entlassung am nächsten Morgen kostet einen Tag
   (`verpflegstage`).
+
+**Nachweis:** „Die Pflicht zum Nachweis der sozialen Schutzbedürftigkeit obliegt der Patientin/dem Patienten.“
+Die Eingabe `schutzbeduerftig` ist das Ergebnis der Beurteilung; die bloße Behauptung genügt nicht.
 
 ## Nicht modelliert
 
-* Der weitere Kostenbeitrag bei mitversicherten Angehörigen (§ 447f Abs 7 ASVG), der neben diesen tritt.
+* Der weitere Kostenbeitrag bei mitversicherten Angehörigen (§ 447f Abs 7 ASVG). Wie er sich zur Ausnahme für
+  Beiträge nach Bundesrecht verhält, ist nicht geprüft.
 * § 74 Abs 2 und 4: Einbringung und Daten, keine Wirkung auf die Höhe.
 * § 74 Abs 5 und 6: weitere Beiträge von 1,45 und 0,73 Euro.
 * § 82 Abs 1 bis 1a, 3 ff., §§ 83 bis 85: Vorauszahlung, Einbringung, Verzugszinsen. Die Ausnahmen des § 82
@@ -60,7 +64,7 @@ Treffer. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Bewe
   nach § 74 Abs 1.
 -/
 
--- Modultabelle: § 74 StKAG (Kostenbeitrag je Verpflegstag) | `betrag`, `hoechstens_2026`
+-- Modultabelle: § 74 StKAG (Kostenbeitrag je Verpflegstag) | `stmk_hoechstens_2026`
 
 namespace AustrianLawLean.StKAG.Kostenbeitrag
 
@@ -118,10 +122,10 @@ def Ausnahmen.befreit (a : Ausnahmen) : Wertung :=
       || a.einkommenBisRichtsatz))
     a.schutzbeduerftig
 
-/-- § 74 Abs 1 Satz 3 und § 73 Abs 4: Verpflegstage aus Aufnahme- und Entlassungstag (laufende Tagesnummern); `none` bei
-unmöglichen Angaben (Entlassung vor Aufnahme, oder innerhalb von 24 Stunden bei zwei Tagen Abstand).
+/-- § 74 Abs 1 Satz 3: Verpflegstage aus Aufnahme- und Entlassungstag (laufende Tagesnummern); `none` bei
+unmöglichen Angaben (Entlassung vor Aufnahme; innerhalb von 24 Stunden bei zwei Tagen Abstand; mehr als 24
+Stunden am selben Tag).
 @key 20000106/p74/abs1/satz3
-@key 20000106/p73/abs4
 @nicht-modelliert 20000106/p73/abs1: Abgeltung durch Gebühren.
 @nicht-modelliert 20000106/p73/abs2: Sonderaufwendungen.
 @nicht-modelliert 20000106/p73/abs3: übrige Entgelte, ohne Wirkung auf den Kostenbeitrag.
@@ -131,6 +135,7 @@ unmöglichen Angaben (Entlassung vor Aufnahme, oder innerhalb von 24 Stunden bei
 def verpflegstage (auf ab : Nat) (innerhalb24h : Bool) : Option Nat :=
   if ab < auf then none
   else if innerhalb24h then (if ab ≤ auf + 1 then some 1 else none)
+  else if ab = auf then none
   else some (kalendertage auf ab)
 
 /-- Der Beitrag für die Tage eines Kalenderjahres. § 74 Abs 7: nicht für unter 18-Jährige.
@@ -145,7 +150,7 @@ def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (minderjaehrig : Bool) (ta
       befreit := a.befreit }
 
 /-- 2026 ergibt kein Aufruf mehr als 288,40 Euro. -/
-theorem hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorher c : Nat)
+theorem stmk_hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorher c : Nat)
     (h : betrag 2026 p a m tage vorher = .cent c) : c ≤ 28840 := by
   unfold betrag Krankenanstalten.Kostenbeitrag.betrag at h
   split at h
@@ -165,9 +170,9 @@ def musterPflicht : Pflicht := ⟨true, true, true, false, false⟩
 def musterAusnahmen : Ausnahmen := ⟨false, false, false, false, false, .nein⟩
 
 example : betrag 2026 musterPflicht musterAusnahmen false 40 0 = .cent 28840 := by decide
-/-- Anwendung von `hoechstens_2026`. -/
+/-- Anwendung von `stmk_hoechstens_2026`. -/
 example : (28840 : Nat) ≤ 28840 :=
-  hoechstens_2026 musterPflicht musterAusnahmen false 40 0 28840 (by decide)
+  stmk_hoechstens_2026 musterPflicht musterAusnahmen false 40 0 28840 (by decide)
 example : betrag 2026 { musterPflicht with behandlungskostenStattBeitrag := true } musterAusnahmen false 3 0
     = .cent 0 := by decide
 example : betrag 2026 musterPflicht musterAusnahmen false 1 27 = .cent 1030 := by decide
@@ -192,7 +197,8 @@ example : betrag 2026 musterPflicht { musterAusnahmen with einkommenBisRichtsatz
   decide
 example : verpflegstage 10 11 true = some 1 := by decide
 example : verpflegstage 10 11 false = some 2 := by decide
-example : verpflegstage 10 10 false = some 1 := by decide
+example : verpflegstage 10 10 true = some 1 := by decide
+example : verpflegstage 10 10 false = none := by decide
 example : verpflegstage 10 12 true = none := by decide
 example : verpflegstage 10 9 false = none := by decide
 

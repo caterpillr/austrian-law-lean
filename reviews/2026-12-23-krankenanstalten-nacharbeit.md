@@ -101,3 +101,81 @@ Keine.
 | 2.6 Geltung nur 2026 | Geltungsbeginn und Betrag in Steiermark und Tirol nennen nur 2026 und das fehlende Ablaufdatum |
 | 3.1 Satznummern § 52 Oö | Docstrings und Kopf folgen der Zählung des Gesetzes (die Schlüssel folgen dem Werkzeug, das bei „Oö.“ trennt) |
 | 3.2 Befund Salzburg | die Einkommensgrenze wird mit `geringesEinkommen` und Beispielen belegt, `verringert_unter_voll` nur für den Betragsvergleich |
+
+## Zweite Durchsicht (Gesetzestext)
+
+Zuerst eigene Antworten aus Gesetzes- und Verordnungstexten, dann Vergleich mit dem Code. Ohne RIS-Abfrage und ohne Bau
+(Sätze also nur gelesen). Klassen wie im Skill `semantische-pruefung` (anders gezählt als oben).
+
+Ergebnis: Alle acht Antworten beginnen mit Ja, Nein oder Offen; sieben decken sich ohne Einschränkung mit der eigenen
+Lösung, zu `stmk_schutzbeduerftig` siehe 3.1. Beträge, Höchstdauern, Grenztage (27/28/29 bzw. 24/25/26 Tage,
+31. 12./1. 1., eine Nacht, genau 1,5 × Richtsatz, Überstellungstag) und Ausnahmen stimmen mit dem Wortlaut.
+
+### Klasse 1 (verdrehte Ungleichung, Rundung)
+
+Keine.
+
+### Klasse 2 (Widerspruch zum Rechtstext)
+
+1. **§ 447f Abs 7 ASVG „tritt neben diesen“.** `## Nicht modelliert` in `StKAG/Kostenbeitrag.lean`,
+   `SKAG/Kostenbeitrag.lean`, `TirKAG/Kostenbeitrag.lean`. Dagegen § 74 Abs 1 Z 1 StKAG, § 62 Abs 1 lit f SKAG und
+   § 41a Abs 2 lit d Tir KAG: ausgenommen ist, wer ‚bereits‘ einen Kostenbeitrag nach bundesgesetzlichen Regelungen
+   leistet bzw. für wen er geleistet wird. Beispiel: mitversicherter erwachsener Angehöriger in Graz mit Beitrag nach
+   § 447f Abs 7 ASVG; nach der Prosa zahlt er beide, nach dem Wortlaut von Z 1 liegt die Ausnahme nahe. § 447f Abs 7
+   wurde nicht gelesen; § 89 StKAG nennt beide Beiträge nebeneinander, aber nicht für dieselbe Person. Vorschlag: „neben
+   diesen tritt“ streichen und das Verhältnis zur Ausnahme als nicht geprüft nennen. In Oberösterreich (§ 64 Abs 2,
+   keine solche Ausnahme) trifft der Satz nach dem Wortlaut zu.
+
+### Klasse 3 (überzogen, fehlende Bedingung)
+
+1. **Nachweispflicht fehlt.** § 74 Abs 1 letzter Satz StKAG: ‚Die Pflicht zum Nachweis der sozialen Schutzbedürftigkeit
+   obliegt der Patientin/dem Patienten.‘ Weder in `StKAG/Kostenbeitrag.lean` noch unter `## Nicht modelliert`. Die Frage
+   `stmk_schutzbeduerftig` fragt gerade nach dem bloßen Geltendmachen und antwortet „Offen“, ohne die Pflicht zu nennen.
+   Vorschlag: Frage auf „die Verhältnisse sind nachgewiesen, die Beurteilung steht aus“ umstellen und den Satz bei
+   `Ausnahmen.schutzbeduerftig` anführen.
+2. **Nur öffentliche Krankenanstalten in Oberösterreich.** § 52 Abs 1 Oö. KAG: ‚durch die Träger der öffentlichen
+   Krankenanstalten‘. `OoeKAG.Kostenbeitrag.Pflicht` hat dafür kein Feld, auch Kopf und `## Nicht modelliert` nennen es
+   nicht; `betrag` liefert so auch für eine private Anstalt einen Betrag. Ob eine andere Bestimmung die Regel
+   ausdehnt, ist nicht geprüft. Vorschlag: Feld `oeffentlicheAnstalt` oder ausgewiesene Annahme.
+3. **Jahressätze ohne Bezug zum Modell.** `zwei_aufenthalte`, `jahreswechsel_mehr_tage_gdw`,
+   `jahreswechsel_nie_weniger` (`Krankenanstalten/Kostenbeitrag.lean`) handeln nur von `min` und Subtraktion, nicht von
+   `zaehltage` oder `betrag`. Ein geändertes `zaehltage` bräche sie nicht; die Befunde („teilen die 28 Tage“) stützen
+   sich aber auf sie. Vorschlag: über `zaehltage` formulieren.
+
+### Klasse 4 (kleinere Unschärfen)
+
+1. `OoeKAG`, `SKAG`, `## Geltungsbeginn`: „Erfasst sind … ab 1. Jänner 2026“; erfasst sind nur 2026 und 2027.
+2. Steiermark, eine Nacht über den Jahreswechsel (31. 12. abends bis 1. 1. früh, ein Beitrag): Welches Jahr Betrag und
+   Höchstdauer bestimmt, sagen weder § 74 noch das Modul; unter `## Nicht modelliert` nennen.
+3. `verpflegstage 10 10 false = some 1`: gleicher Tag und nicht innerhalb von 24 Stunden ist unmöglich, sollte `none`
+   sein (ohne Folge für den Betrag).
+4. Prüfblatt (außerhalb des Repos): „StKAG § 66 Abs 4, Aufnahme-/Entlassungstag und Überstellung“ ist falsch; § 66
+   regelt die Gebührenklassen, gemeint ist § 73 Abs 4.
+
+### Stichproben ohne Befund
+
+- „Ohne Wirkung“ nachgelesen: §§ 66 und 67 SKAG, §§ 89 und 96 StKAG, §§ 46 und 48 Tir KAG (Anfang).
+- Judikatur: die gespeicherte VwGH-Suche ‚Kostenbeitrag Krankenanstalt‘ zeigt 20 Treffer wie angegeben; in der
+  Übersicht keine Nennung der vier Bestimmungen. Die Norm-Abfragen zeigen „keine Treffer“.
+- Inkrafttreten und Ende: § 74 Abs 7 StKAG ab 1. 1. 2017 (§ 118a), Fortgeltung der Verordnungen für alte Tage.
+- Neue Zeile in `site/befunde.md` und die Befunde in `Vergleich.lean` sagen nicht mehr als die Sätze und Quellen.
+
+### Durchsicht der Lean-Aussagen (unabhängiger Agent)
+
+Kein falscher, leerer oder unerfüllbarer Satz und kein ignorierter Parameter. Die Funde betrafen Prosa, die
+mehr sagte als der Satz, und Definitionen, die als Befund auftraten.
+
+### Erledigung (zweite Durchsicht und Lean-Aussagen)
+
+| Fund | Was getan wurde |
+|---|---|
+| Klasse 2: ‚§ 447f tritt neben diesen‘ (StKAG, SKAG, Tir KAG) | gestrichen; das Verhältnis zur Ausnahme für Beiträge nach Bundesrecht ist als nicht geprüft genannt |
+| 3.1 Nachweispflicht § 74 Abs 1 StKAG | im Modulkopf zitiert und in der Frage zur Schutzbedürftigkeit genannt |
+| 3.2 Oö. KAG nur für öffentliche Krankenanstalten | ausgewiesene Annahme im Modulkopf und in den Fragen |
+| 3.3 Jahreswechsel und zwei Aufenthalte nur über `min` | Befunde sagen das; Voraussetzung ‚Höchstdauer positiv‘ ergänzt; ‚zwei‘ statt ‚mehrere‘ |
+| Klasse 4: ‚ab 2026‘, `verpflegstage` am selben Tag, Prüfblatt | auf 2026 und 2027 begrenzt; unmögliche Angabe liefert `none`; Fundstelle berichtigt |
+| `betrag_monoton` ohne Anwendung | Beispiel wendet den Satz an |
+| Definitionen als Befund | als ausgewiesen gekennzeichnet |
+| `@key` § 73 Abs 4 bei `verpflegstage` | zum Satz zur Überstellung verschoben |
+| Drei Sätze gleichen Namens | `stmk_hoechstens_2026`, `ooe_hoechstens_2026`, `tirol_hoechstens_2026`; Modultabelle nennt nur Sätze |
+| Befundzeile ohne Reichweite, Frage zum Jahreswechsel | Einschränkung ergänzt |

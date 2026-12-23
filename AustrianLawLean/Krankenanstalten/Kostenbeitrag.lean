@@ -19,10 +19,11 @@ Jahre erfasst sind, steht in den Modulen der Gesetze (nur 2026 und, wo kundgemac
 ## Befunde
 
 * **Über den Jahreswechsel läuft die Höchstdauer neu (`jahreswechsel_mehr_tage_gdw`):** Ein Aufenthalt von `n`
-  Tagen, davon `k` im alten Jahr, hat (ohne frühere Tage) genau dann mehr beitragspflichtige Tage als derselbe
-  Aufenthalt in einem Jahr, wenn `n` über der Höchstdauer liegt und beide Jahre mindestens einen Tag haben.
-* **Null schlägt offen (`betrag_offen_nur_mit_tagen`):** Ist eine Ausnahme eine offene Wertung, bleibt das Ergebnis
-  nur offen, wenn überhaupt ein Beitrag in Frage kommt.
+  Tagen, davon `k` im alten Jahr, hat (ohne frühere Tage) genau dann mehr zählende Tage als derselbe
+  Aufenthalt in einem Jahr, wenn die Höchstdauer positiv ist, `n` über ihr liegt und beide Jahre mindestens
+  einen Tag haben. Gerechnet wird mit demselben `min` wie in `zaehltage`; über Beträge sagt der Satz nichts.
+* **Null schlägt offen (`betrag_offen_nur_mit_tagen`, ausgewiesen: folgt aus der Definition):** Ist eine Ausnahme
+  eine offene Wertung, bleibt das Ergebnis nur offen, wenn überhaupt ein Beitrag in Frage kommt.
 
 ## Nicht modelliert
 
@@ -151,7 +152,8 @@ def kalendertage (auf ab : Nat) : Nat := ab + 1 - auf
 § 41a Abs 5 Tir KAG; § 52 Abs 1 Oö. KAG nur bei Überstellung in eine andere öffentliche Krankenanstalt innerhalb
 Oberösterreichs. Zählt die erste
 Anstalt die Tage vor dem Überstellungstag `u` und die zweite ab `u`, ist kein Tag doppelt und keiner verloren
-(ausgewiesen: folgt aus der Zählung). -/
+(ausgewiesen: folgt aus der Zählung).
+@key 20000106/p73/abs4 -/
 theorem ueberstellung_ohne_doppelzaehlung (auf u ab : Nat) (h1 : auf < u) (h2 : u ≤ ab) :
     kalendertage auf (u - 1) + kalendertage u ab = kalendertage auf ab := by
   unfold kalendertage
@@ -177,8 +179,10 @@ example : betrag (some 1000) 28 { musterJahresteil with pflichtig := false } = .
 /-- Anwendung von `betrag_ohne_ausnahme`. -/
 example : betrag (some 500) 28 musterJahresteil = .cent (500 * zaehltage 28 musterJahresteil) :=
   betrag_ohne_ausnahme 500 28 musterJahresteil rfl rfl rfl
-/-- Anwendung von `betrag_monoton`: ein entschiedener Null-Beitrag bleibt. -/
-example : betrag (some 500) 28 { musterJahresteil with befreit := .ja } = .cent 0 := by decide
+/-- Anwendung von `betrag_monoton`: Wird die offene Ausnahme mit `ja` entschieden, verfeinert sich das Ergebnis. -/
+example : Verfeinerbar.Verfeinert (betrag (some 500) 28 { musterJahresteil with befreit := .offen })
+    (betrag (some 500) 28 { musterJahresteil with befreit := .ja }) :=
+  betrag_monoton (some 500) 28 musterJahresteil .offen .ja (Or.inl rfl)
 /-- Anwendung von `betrag_offen_nur_mit_tagen`. -/
 example : betrag (some 500) 28 { musterJahresteil with befreit := .offen } = .offen :=
   (betrag_offen_nur_mit_tagen _ _ _).mpr ⟨rfl, rfl, by decide, rfl⟩

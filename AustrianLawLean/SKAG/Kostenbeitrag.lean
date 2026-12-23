@@ -25,7 +25,7 @@ gemäß § 293 ASVG liegt.‘ Welcher Richtsatz des § 293 ASVG gemeint ist, sag
 
 ## Geltungsbeginn
 
-Erfasst sind Verpflegstage ab 1. Jänner 2026. Die Verlautbarung für 2026 ist für Verpflegstage vor dem 1. Jänner
+Erfasst sind Verpflegstage der Jahre 2026 und 2027. Die Verlautbarung für 2026 ist für Verpflegstage vor dem 1. Jänner
 2027 weiter anzuwenden (LGBl. Nr. 127/2026, § 3 Abs 2).
 
 ## Rechtsprechung
@@ -39,11 +39,12 @@ Treffer. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Bewe
 
 * **Verringerter Beitrag bei geringem Einkommen (`verringert_unter_voll`):** 2026 und 2027 liegt er unter dem vollen
   Beitrag.
-* **Die Einkommensgrenze (`geringesEinkommen`, Beispiele):** Genau das Eineinhalbfache des Richtsatzes reicht nicht.
+* **Die Einkommensgrenze (`geringesEinkommen`, ausgewiesen: Definition mit Beispielen):** Genau das Eineinhalbfache des Richtsatzes reicht nicht.
 
 ## Nicht modelliert
 
-* Der weitere Kostenbeitrag bei mitversicherten Angehörigen (§ 447f Abs 7 ASVG), der neben diesen tritt.
+* Der weitere Kostenbeitrag bei mitversicherten Angehörigen (§ 447f Abs 7 ASVG). Wie er sich zur Ausnahme für
+  Beiträge nach Bundesrecht verhält, ist nicht geprüft.
 * § 62 Abs 1 letzter Satz: ‚Bei Mehrlingsgeburten ist bei einer im Zusammenhang mit der Geburt stehenden
   Anstaltspflege der Kostenbeitrag nur für ein Kind einzuheben.‘ Lesart: Neben der Ausnahme für unter 18-Jährige
   (Abs 6) bleibt dem Satz kein erkennbarer Anwendungsfall.
@@ -55,7 +56,7 @@ Treffer. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Bewe
 * Übrige Abschnitte (Errichtung, Betrieb, Organisation, Gebühren, Strafen, Schluss): ohne Wirkung auf § 62 Abs 1.
 -/
 
--- Modultabelle: § 62 SKAG (Kostenbeitrag je Verpflegstag, verringert bei geringem Einkommen) | `betrag`, `verringert_unter_voll`
+-- Modultabelle: § 62 SKAG (Kostenbeitrag je Verpflegstag, verringert bei geringem Einkommen) | `verringert_unter_voll`
 
 namespace AustrianLawLean.SKAG.Kostenbeitrag
 

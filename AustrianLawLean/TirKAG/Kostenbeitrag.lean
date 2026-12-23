@@ -38,11 +38,12 @@ Treffer. Zwei Entscheidungen des LVwG Tirol zur Einbringung nach § 43 Tir KAG b
 
 ## Befunde
 
-* **2026 höchstens 375,76 Euro** (`hoechstens_2026`): 28 Tage zu 13,42 Euro.
+* **2026 höchstens 375,76 Euro** (`tirol_hoechstens_2026`): 28 Tage zu 13,42 Euro.
 
 ## Nicht modelliert
 
-* Der weitere Kostenbeitrag bei mitversicherten Angehörigen (§ 447f Abs 7 ASVG), der neben diesen tritt.
+* Der weitere Kostenbeitrag bei mitversicherten Angehörigen (§ 447f Abs 7 ASVG). Wie er sich zur Ausnahme für
+  Beiträge nach Bundesrecht verhält, ist nicht geprüft.
 * § 41a Abs 3 bis 5 und 7: weitere Beiträge, Einbringung, Vorauszahlung, Daten. Abs 5 Satz 2 (Überstellung) steht
   in der gemeinsamen Form.
 * § 43: Einbringung. § 44 Abs 1 und 2: Vorauszahlung bei Patienten ohne Wohnsitz in Österreich.
@@ -53,7 +54,7 @@ Treffer. Zwei Entscheidungen des LVwG Tirol zur Einbringung nach § 43 Tir KAG b
 * Übrige Abschnitte: ohne Wirkung auf den Kostenbeitrag nach § 41a Abs 1.
 -/
 
--- Modultabelle: § 41a Tir KAG (Kostenbeitrag je Pflegetag) | `betrag`, `hoechstens_2026`
+-- Modultabelle: § 41a Tir KAG (Kostenbeitrag je Pflegetag) | `tirol_hoechstens_2026`
 
 namespace AustrianLawLean.TirKAG.Kostenbeitrag
 
@@ -112,7 +113,7 @@ def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (minderjaehrig : Bool) (ta
       befreit := a.befreit }
 
 /-- 2026 ergibt kein Aufruf mehr als 375,76 Euro. -/
-theorem hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorher c : Nat)
+theorem tirol_hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorher c : Nat)
     (h : betrag 2026 p a m tage vorher = .cent c) : c ≤ 37576 := by
   unfold betrag Krankenanstalten.Kostenbeitrag.betrag at h
   split at h
@@ -132,9 +133,9 @@ def musterPflicht : Pflicht := ⟨true, true, true, false⟩
 def musterAusnahmen : Ausnahmen := ⟨false, false, false, .nein, false⟩
 
 example : betrag 2026 musterPflicht musterAusnahmen false 40 0 = .cent 37576 := by decide
-/-- Anwendung von `hoechstens_2026`. -/
+/-- Anwendung von `tirol_hoechstens_2026`. -/
 example : (37576 : Nat) ≤ 37576 :=
-  hoechstens_2026 musterPflicht musterAusnahmen false 40 0 37576 (by decide)
+  tirol_hoechstens_2026 musterPflicht musterAusnahmen false 40 0 37576 (by decide)
 example : betrag 2026 musterPflicht musterAusnahmen false 1 27 = .cent 1342 := by decide
 example : betrag 2026 musterPflicht musterAusnahmen false 1 28 = .cent 0 := by decide
 example : betrag 2027 musterPflicht musterAusnahmen false 3 0 = .keinBetragErfasst := by decide

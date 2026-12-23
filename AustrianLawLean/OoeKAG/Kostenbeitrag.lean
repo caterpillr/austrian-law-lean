@@ -28,7 +28,10 @@ Aufnahme- und Entlassungstag beide zu leisten.
 
 ## Geltungsbeginn
 
-Erfasst sind Pflegetage ab 1. Jänner 2026. Die Verordnung 2026 ist auf Sachverhalte vor dem 1. Jänner 2027 weiter
+Erfasst sind Pflegetage der Jahre 2026 und 2027.
+
+**Voraussetzung (ausgewiesene Annahme):** § 52 Abs 1 verpflichtet ‚die Träger der öffentlichen Krankenanstalten‘.
+Das Modell setzt eine öffentliche Krankenanstalt voraus; über andere sagt es nichts. Die Verordnung 2026 ist auf Sachverhalte vor dem 1. Jänner 2027 weiter
 anzuwenden (LGBl. Nr. 108/2026, § 4).
 
 ## Rechtsprechung
@@ -41,7 +44,7 @@ Treffer. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Bewe
 ## Befunde
 
 * **Nur 25 Tage:** Oberösterreich hebt den Beitrag höchstens 25 Tage im Jahr ein, 2026 also höchstens 335,50 Euro
-  (`hoechstens_2026` für einen Aufruf, `zwei_aufenthalte` für mehrere Aufenthalte).
+  (`ooe_hoechstens_2026` für einen Aufruf, `zwei_aufenthalte` für zwei Aufenthalte).
 
 ## Nicht modelliert
 
@@ -58,7 +61,7 @@ Treffer. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Bewe
   nicht geprüft.
 -/
 
--- Modultabelle: § 52 Oö. KAG 1997 (Kostenbeitrag je Pflegetag) | `betrag`, `hoechstens_2026`
+-- Modultabelle: § 52 Oö. KAG 1997 (Kostenbeitrag je Pflegetag) | `ooe_hoechstens_2026`
 
 namespace AustrianLawLean.OoeKAG.Kostenbeitrag
 
@@ -123,7 +126,7 @@ def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (minderjaehrig : Bool) (ta
       befreit := a.befreit }
 
 /-- 2026 ergibt kein Aufruf mehr als 335,50 Euro. -/
-theorem hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorher c : Nat)
+theorem ooe_hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorher c : Nat)
     (h : betrag 2026 p a m tage vorher = .cent c) : c ≤ 33550 := by
   unfold betrag Krankenanstalten.Kostenbeitrag.betrag at h
   split at h
@@ -143,9 +146,9 @@ def musterPflicht : Pflicht := ⟨true, true, false⟩
 def musterAusnahmen : Ausnahmen := ⟨false, false, false, false, false⟩
 
 example : betrag 2026 musterPflicht musterAusnahmen false 40 0 = .cent 33550 := by decide
-/-- Anwendung von `hoechstens_2026`. -/
+/-- Anwendung von `ooe_hoechstens_2026`. -/
 example : (33550 : Nat) ≤ 33550 :=
-  hoechstens_2026 musterPflicht musterAusnahmen false 40 0 33550 (by decide)
+  ooe_hoechstens_2026 musterPflicht musterAusnahmen false 40 0 33550 (by decide)
 example : betrag 2027 musterPflicht musterAusnahmen false 40 0 = .cent 34725 := by decide
 example : betrag 2026 musterPflicht musterAusnahmen false 1 24 = .cent 1342 := by decide
 example : betrag 2026 musterPflicht musterAusnahmen false 1 25 = .cent 0 := by decide
