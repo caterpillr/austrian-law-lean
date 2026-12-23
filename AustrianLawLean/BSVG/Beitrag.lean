@@ -62,7 +62,7 @@ Abfrage `"BSVG §30"` (40 Treffer, die ersten zehn gesehen, das erste gelesen): 
 Betriebsbeitrags oder zur Mindestgrundlage bei Option. Zur Beitragsgrundlage siehe `BSVG.Beitragsgrundlage`.
 
 Stand der Suche zum Verweis des § 30 Abs 1 bei Option (Issue #866, teilweise, 23. Dezember 2026): VwGH, Norm „BSVG §30“ mit
-Suchwort ‚Mindestbeitragsgrundlage‘ (5 Treffer) und Volltextsuche ‚Mindestbeitragsgrundlage Unfallversicherung Option BSVG‘
+Suchwort ‚Mindestbeitragsgrundlage‘ (1 Rechtssatz, 4 Entscheidungstexte) und Volltextsuche ‚Mindestbeitragsgrundlage Unfallversicherung Option BSVG‘
 (2 Treffer): keine Entscheidung zu Zeiträumen ab 2020 darunter. BVwG, dieselbe Volltextsuche (49 Treffer, 24 ab 2020): die
 zehn neuesten nur per Textsuche durchsucht, nicht ganz gelesen; keine Stelle gefunden, die entscheidet, welcher Betrag der
 sublit. bb beim Betriebsbeitrag gilt (§ 30 Abs 1 wird nur wiedergegeben); die übrigen 14 sind nicht gelesen. Am nächsten
@@ -92,7 +92,7 @@ Mindestgrundlage der Unfallversicherung sagt es nichts.
   für 2020.
 
   Die Fassungsgeschichte (RIS, gelesen am 23. Dezember 2026): § 30 Abs 1 bis 31. Dezember 2004 (`NOR40022053`) enthält den
-  Verweis nicht; er steht seit der Fassung ab 1. Jänner 2005 (`NOR40055184`, BGBl. I Nr. 105/2004). Damals nannte § 23 Abs 10
+  Verweis nicht; er steht seit der Fassung ab 1. Jänner 2005 (`NOR40055184`, BGBl. I Nr. 105/2004), nach § 294 Abs 3 BSVG erstmals anzuwenden für das Beitragsjahr 2004. Damals nannte § 23 Abs 10
   lit a (`NOR40055182`) bei Option nur Beträge der Pensionsversicherung (1 950,70 €) und der Krankenversicherung (1 096,42 €),
   keinen der Unfallversicherung. In den gelesenen Fassungen ab 2006, 2016 und April 2018 (`NOR40071165`, `NOR40178512`,
   `NOR40178511`) heißt die sublit. bb ‚in der Kranken- und Unfallversicherung 1 096,42 €‘: ein Betrag für
@@ -458,6 +458,17 @@ example :
         { einkuenfte := -500000, monate := 12, beitraege := 0 } <
       uvBgl Beitragsgrundlage.hundertsaetze2026 2000 Beitragsgrundlage.mindestUv2026 GSVG.Beitragsgrundlage.hbgMonat2026 :=
   uv_option_wortlaut_unter_ohne_option 2000 _ (by decide)
+
+/-- Grenzfall (Einheitswert 2 000 Euro): ‚höchstens null‘ ist nur hinreichend. Bei 1 091,20 Euro je Monat liegt die Grundlage mit
+    Option noch unter jener ohne Option, bei 1 091,21 Euro nicht mehr. -/
+example :
+    Beitragsgrundlage.bglOption uvMindestOption GSVG.Beitragsgrundlage.hbgMonat2026
+        { einkuenfte := 109120, monate := 1, beitraege := 0 } <
+      uvBgl Beitragsgrundlage.hundertsaetze2026 2000 Beitragsgrundlage.mindestUv2026 GSVG.Beitragsgrundlage.hbgMonat2026 ∧
+    ¬ Beitragsgrundlage.bglOption uvMindestOption GSVG.Beitragsgrundlage.hbgMonat2026
+        { einkuenfte := 109121, monate := 1, beitraege := 0 } <
+      uvBgl Beitragsgrundlage.hundertsaetze2026 2000 Beitragsgrundlage.mindestUv2026 GSVG.Beitragsgrundlage.hbgMonat2026 := by
+  decide
 
 /-- Befund (für jeden Einheitswert, ohne Option): Ein Betriebsführer zahlt 2026 in der Kranken- und
     Pensionsversicherung zusammen (Beiträge nach § 24 Abs 1 und 2, 6,8 und 17 Prozent; ohne den Zusatzbeitrag für
