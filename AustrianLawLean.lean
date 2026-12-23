@@ -1835,7 +1835,14 @@ import AustrianLawLean.GOGNR.Ordnungsruf
 import AustrianLawLean.GOGNR.SitzungAllaussagen
 import AustrianLawLean.GRBG.Beschwerde
 import AustrianLawLean.GrEStG.Anteile
+import AustrianLawLean.GrEStG.Erklaerung
+import AustrianLawLean.GrEStG.Gesetzeskopf
+import AustrianLawLean.GrEStG.Grundstueck
+import AustrianLawLean.GrEStG.Rueckabwicklung
+import AustrianLawLean.GrEStG.Selbstberechnung
 import AustrianLawLean.GrEStG.Steuer
+import AustrianLawLean.GrEStG.Steuerschuld
+import AustrianLawLean.GrEStG.Uebergang
 import AustrianLawLean.GrStG.Befreiung
 import AustrianLawLean.GrStG.Steuer
 import AustrianLawLean.Grundlagen.Abgabenarten

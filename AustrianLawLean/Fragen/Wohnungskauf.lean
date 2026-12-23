@@ -12,6 +12,9 @@ import AustrianLawLean.GBG.Rekursverfahren
 import AustrianLawLean.GBG.Urkundennachweis
 import AustrianLawLean.GBG.Vormerkung
 import AustrianLawLean.GGG.Eintragungsgebuehr
+import AustrianLawLean.GrEStG.Erklaerung
+import AustrianLawLean.GrEStG.Rueckabwicklung
+import AustrianLawLean.GrEStG.Selbstberechnung
 import AustrianLawLean.GrEStG.Steuer
 import AustrianLawLean.EStG.Immobilienertragsteuer
 import AustrianLawLean.MaklerG.Provision
@@ -203,6 +206,36 @@ theorem schenkung_haus_an_tochter :
     let s : Erwerb :=
       { gegenleistung := 0, grundstueckswert := 40000000, verhaeltnis := .geradeLinie }
     steuer s = 425000 ∧ steuer s ≠ 1400000 := by
+  decide
+
+/-! ## Grunderwerbsteuer: Rückabwicklung und Fristen -/
+
+open GrEStG.Rueckabwicklung AVG.Fristen in
+/-- **Frage:** Der Kauf meiner Wohnung wird rückgängig gemacht. Bekomme ich die Grunderwerbsteuer zurück?
+    **Antwort:** Oft ja, aber nur auf Antrag und nur, wenn die Steuerschuld entstanden ist. Vereinbaren Sie mit derselben Verkäuferin die Aufhebung (oder üben Sie
+    ein vorbehaltenes Rücktritts- oder Wiederkaufsrecht aus), muss das innerhalb von drei Jahren seit Entstehung der Steuerschuld geschehen, und die Verkäuferin muss
+    wieder frei über die Wohnung verfügen können; wird der Vertrag nur aufgehoben, um an einen schon feststehenden neuen Käufer zu verkaufen, reicht das nach dem VwGH
+    nicht (Ra 2025/16/0028). Andere Gründe (etwa Rücktritt wegen Nichterfüllung oder ein ungültiger Vertrag) haben diese Dreijahresfrist nicht (§ 17 Abs 1 GrEStG). Den
+    Antrag stellen Sie bis zum Ende des fünften Kalenderjahres nach dem Jahr der Rückabwicklung, jedenfalls aber bis ein Jahr nach der Festsetzung (§ 17 Abs 5). Das
+    Beispiel: Steuerschuld am 2. März 2026. Stand: 23. Dezember 2026. -/
+theorem grunderwerbsteuer_bei_rueckabwicklung :
+    nichtfestsetzung kalender2026 (.am ⟨2026, 3, 2⟩) (.z1 (.vereinbarung true) .ja) ⟨2026, 4, 1⟩ = .ja ∧
+      nichtfestsetzung kalender2026 (.am ⟨2026, 3, 2⟩) (.z1 (.vereinbarung true) (rueckgaengig .ja .ja)) ⟨2026, 4, 1⟩ = .nein ∧
+      nichtfestsetzung kalender2026 (.am ⟨2026, 3, 2⟩) (.z1 (.vereinbarung true) .ja) ⟨2029, 4, 1⟩ = .nein ∧
+      erledigung .festgesetzt false = none ∧ antragsfrist kalender2026 ⟨2026, 4, 1⟩ none = tagNr 2031 12 31 := by
+  decide
+
+open GrEStG.Erklaerung GrEStG.Selbstberechnung AVG.Fristen in
+/-- **Frage:** Ich habe den Kaufvertrag am 30. November 2026 unterschrieben. Bis wann ist die Grunderwerbsteuer zu erklären?
+    **Antwort:** Bei einem unbedingten Vertrag entsteht die Steuerschuld mit der Unterschrift; die Abgabenerklärung ist bis zum 15. des zweitfolgenden Monats fällig,
+    hier also bis 15. Jänner 2027. Berechnet ein Anwalt oder Notar die Steuer selbst, muss das bis zum selben Tag geschehen, dann entfällt die Erklärung (§§ 10, 11
+    GrEStG). Ist der Vertrag genehmigungspflichtig oder bedingt, zählt erst die Genehmigung oder der Eintritt der Bedingung (§ 8). Ab 1. Jänner 2027 gilt eine neue
+    Fassung der §§ 10 bis 16; der Tag bleibt derselbe. Stand: 23. Dezember 2026. -/
+theorem grunderwerbsteuer_bis_wann :
+    erklaerungsFrist kalender2026 (.steuerschuld (.unbedingt ⟨2026, 11, 30⟩)) = .bis (tagNr 2027 1 15) ∧
+      selbstberechnungRechtzeitig kalender2026 (.steuerschuld (.unbedingt ⟨2026, 11, 30⟩)) ⟨2027, 1, 15⟩ = .ja ∧
+      erklaerungsFrist kalender2026 (.steuerschuld (.genehmigungspflichtig none)) = .laeuftNicht ∧
+      erklaerungPflicht false true = false := by
   decide
 
 /-! ## Verkauf der eigenen Wohnung: Immobilienertragsteuer -/
