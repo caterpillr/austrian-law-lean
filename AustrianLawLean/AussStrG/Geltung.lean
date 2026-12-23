@@ -10,7 +10,7 @@ Vorfassungen: am 23. Dezember 2026 über die Fassungen des RIS je Stichtag geles
 
 § 59 Abs 3: Der VfGH hat mit Erkenntnis vom 4. Dezember 2014, G135/2014, die Wortfolge „und 60 Abs. 2“ mit Ablauf des 31. Juli 2015 aufgehoben (Kundmachung BGBl I 1/2015); seit dem 1. August 2015 lautet Abs 3 wie heute. Für den Anlassfall gilt die Aufhebung schon vorher (Art 140 Abs 7 B-VG); das Modell rechnet nur den Stichtag.
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 199 (`NOR40079150`), § 202 (`NOR40046830`), § 203 (`NOR40046831`), § 207c (`NOR40105098`), § 207d (`NOR40105200`), § 207g (`NOR40120171`), § 207h (`NOR40124993`), § 207k (`NOR40173175`), § 207m (`NOR40192644`), § 207o (`NOR40204952`), § 207q (`NOR40254144`), § 204 (`NOR40079151`), § 207a (`NOR40072371`), § 207e (`NOR40108868`), § 207i (`NOR40147068`), § 207r (`NOR40263295`).
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 199 (`NOR40079150`), § 202 (`NOR40046830`), § 203 (`NOR40046831`), § 207c (`NOR40105098`), § 207d (`NOR40105200`), § 207g (`NOR40120171`), § 207h (`NOR40124993`), § 207k (`NOR40173175`), § 207m (`NOR40192644`), § 207o (`NOR40204952`), § 207q (`NOR40254144`), § 204 (`NOR40079151`), § 207a (`NOR40072371`), § 207e (`NOR40108868`), § 207i (`NOR40147068`), § 207r (`NOR40263295`), § 207f (`NOR40114071`), § 207n (`NOR40194087`), § 207u (`NOR40277954`).
 
 Zitate:
 
@@ -25,6 +25,9 @@ Zitate:
 * § 207m AußStrG: „(1) Die §§ 4, 6 Abs. 2, 13, 19, 20, 82, 102 Abs. 3, 116a bis 131c, 131e, 131g, 132, 132a, 133 bis 141, 145a und 154 samt Überschriften sowie die Überschrift des 10. Abschnittes in der Fassung des 2. Erwachsenenschutz-Gesetzes, BGBl. I Nr. 59/2017 (2. ErwSchG), treten, soweit im Folgenden nichts anderes bestimmt ist, mit 1. Juli 2018 in Kraft und sind auf Verfahren anzuwenden, die nach dem 30. Juni 2018 anhängig sind oder anhängig werden. (2) Die §§ 6 Abs. 3, 88, 90, 102 Abs. 3, 105, 106, 106a, 107a, 110, 133 Abs. 3, 135 Abs. 1 und 140 in der Fassung des Art. 6 Z 3 2. ErwSchG treten mit dem auf die Kundmachung dieses Bundesgesetzes folgenden Tag in Kraft. (3) Ein im Zeitpunkt des Inkrafttretens des 2. ErwSchG anhängiges Verfahren über die Bestellung eines Sachwalters ist nach den §§ 116a bis 126 in der Fassung des 2. ErwSchG in erster Instanz fortzusetzen; ein in höherer Instanz anhängiges Verfahren ist – wenn noch Entscheidungsgrundlagen fehlen – dem Erstgericht zu überweisen und von diesem so fortzusetzen, als ob das Rechtsmittelgericht die Entscheidung aufgehoben und das Verfahren an die erste Instanz zurückverwiesen hätte. Es liegt im Ermessen des Gerichts, ob es den Erwachsenenschutzverein (§ 1 ErwSchVG) mit einer Abklärung im Sinn des § 117a beauftragt. Ist ein einstweiliger Sachwalter bestellt, so ist er mit Inkrafttreten des 2. ErwSchG einstweiliger Erwachsenenvertreter. (4) Für im Zeitpunkt des Inkrafttretens des 2. ErwSchG anhängige Verfahren auf Änderung, Übertragung oder Beendigung der Sachwalterschaft gilt Abs. 3 sinngemäß.“
 * § 207o AußStrG: „§§ 5, 120, 126, 128, 135, 137, 156, 157, 167, 176, 178 und 181 in der Fassung des Bundesgesetzes BGBl. I Nr. 58/2018, treten mit 1. August 2018 in Kraft.“
 * § 207k Abs 1 AußStrG: „Die §§ 59, 123, 145, 145a, 151, 152, 155, 156, 158, 165 Abs. 1 Z 2 und Abs. 2, 166, 168, 174, 174a, 178 und 181 in der Fassung des Erbrechts-Änderungsgesetzes 2015 (ErbRÄG 2015), BGBl. I Nr. 87/2015, treten mit 1. Jänner 2017 in Kraft.“
+* § 207f AußStrG: „§ 104a in der Fassung des Bundesgesetzes BGBl. I Nr. 137/2009 tritt mit 1. Juli 2010 in Kraft.“
+* § 207n AußStrG: „Der 7a. Abschnitt in der Fassung des KindRückG 2017, BGBl. I Nr. 130/2017, tritt mit 1. September 2017 in Kraft.“
+* § 207u AußStrG: „§ 107b samt Überschrift in der Fassung des Bundesgesetzes BGBl. I Nr. 40/2026, tritt mit 12. Juni 2026 in Kraft und ist auf Verfahren anzuwenden, die nach dem 11. Juni 2026 anhängig werden.“
 * § 207q AußStrG: „§ 18 Abs. 2 und 3, § 30 Abs. 2, § 31 Abs. 6, § 78 Abs. 4, § 95 Abs. 2, § 107 Abs. 1 Z 2a, § 118 Abs. 4, § 120a, § 121 Abs. 6 und § 131 Abs. 4 in der Fassung des Bundesgesetzes BGBl. I Nr. 77/2023 treten mit 14. Juli 2023 in Kraft.“
 * § 204 AußStrG: „(1) Auf vor In-Kraft-Treten dieses Bundesgesetzes erklärte Zustimmungen zu Annahmen an Kindes statt sind die bisher geltenden Bestimmungen weiter anzuwenden. (2) Die Bestimmungen über die Vertretung im Scheidungsverfahren (§ 93 Abs. 1 letzter Satz) sind nur dann anzuwenden, wenn der Scheidungsantrag nach dem 31. Dezember 2004 bei Gericht eingelangt ist. Sonst sind die bisher in Geltung gestandenen Vorschriften über die Vertretung im Scheidungsverfahren weiter anzuwenden. (3) Die Bestimmungen über die Wirksamkeit einer Verzichtserklärung im Scheidungsverfahren (§ 95 Abs. 2) sind nur auf Erklärungen anzuwenden, die nach dem 31. Dezember 2004 abgegeben wurden. (4) Die Bestimmungen über Auskunftspflichten in Unterhaltssachen (§ 102) treten mit dem der Kundmachung dieses Bundesgesetzes folgenden Tag in Kraft. (5) Die Bestimmungen über die Gewährung von Verfahrenshilfe an Minderjährige zur Erhebung eines Revisionsrekurses (§ 104 Abs. 3) sind nur dann anzuwenden, wenn das Datum der anzufechtenden Entscheidung nach dem 31. Dezember 2004 liegt. (6) Die Bestimmungen über das Verfahren zur zwangsweisen Durchsetzung einer gerichtlichen oder gerichtlich genehmigten Regelung der Obsorge oder des Rechts auf persönlichen Verkehr (§ 110) sind nur dann anzuwenden, wenn das Vollstreckungsverfahren oder die Durchsetzung der Verfügung nach dem 31. Dezember 2004 eingeleitet wurde. Auf alle anderen Verfahren zur Durchsetzung solcher Entscheidungen sind die bisher in Geltung gestandenen Vorschriften über die Vollziehung weiter anzuwenden. (7) Die Bestimmungen über die Rechnungslegung (§§ 134 bis 138) sind auf solche Rechnungslegungsperioden anzuwenden, die nach dem 31. Dezember 2004 beginnen. Sonst sind die bisher in Geltung gestandenen Vorschriften über die Rechnungslegung weiter anzuwenden. (8) § 130 in der Fassung des Bundesgesetzes BGBl. I Nr. 92/2006 hat auf vom Gericht vor dem In-Kraft-Treten dieses Bundesgesetzes festgelegte Fristen keinen Einfluss. Ist zu diesem Zeitpunkt seit der letzten Berichterstattung über ein Jahr verstrichen und ist keine gerichtliche Frist festgelegt, so hat der Sachwalter längstens binnen eines halben Jahres zu berichten.“
 * § 207a AußStrG: „§ 82 Abs. 3 und § 101 Abs. 5 jeweils in der Fassung des Bundesgesetzes BGBl. I Nr. 8/2006 treten mit dem der Kundmachung dieses Bundesgesetzes folgenden Tag in Kraft. Diese Bestimmungen sind auch auf Verfahren anzuwenden, die vor ihrem In-Kraft-Treten anhängig geworden sind und zum Zeitpunkt ihres In-Kraft-Tretens noch anhängig sind; § 64 Abs. 3 ZPO bleibt unberührt.“
@@ -32,17 +35,11 @@ Zitate:
 * § 207i AußStrG: „(1) Die §§ 89, 106a, 106b und 106c in der Fassung des Kindschafts- und Namensrechts-Änderungsgesetzes 2013, BGBl. I Nr. 15/2013, treten mit dem auf die Kundmachung dieses Bundesgesetzes im Bundesgesetzblatt folgenden Tag in Kraft. (2) Die Aufhebung des 3. Abschnitts im II. Hauptstück tritt mit 1. Jänner 2016 in Kraft. (3) Die §§ 95, 101, 104, 104a, 105, 106, 107, 107a, 107b, 108, 109, 110, 111, 112, 115, 132 und 140 in der Fassung des Kindschafts- und Namensrechts-Änderungsgesetzes 2013, BGBl. I Nr. 15/2013, treten mit 1. Februar 2013 in Kraft. Die §§ 101 und 107 Abs. 1 Z 1 in der Fassung dieses Bundesgesetzes sind auf Verfahren anzuwenden, in denen der verfahrenseinleitende Antrag nach dem 31. Jänner 2013 bei Gericht angebracht wurde. § 107a Abs. 2 in der Fassung dieses Bundesgesetzes ist anzuwenden, wenn die Maßnahme des Jugendwohlfahrtsträgers nach dem 31. Jänner 2013 beendet wurde.“
 * § 207r AußStrG: „§ 93 Abs. 4 und § 178 Abs. 4. in der Fassung des Bundesgesetzes BGBl. I Nr. 91/2024 treten mit 1. September 2024 in Kraft.“
 
-@nicht-modelliert p204/abs4: Inkrafttreten der Auskunftspflichten in Unterhaltssachen (§ 102, Paket 4).
-@nicht-modelliert p204/abs5: Verfahrenshilfe für Minderjährige beim Revisionsrekurs (§ 104 Abs 3, Paket 4).
-@nicht-modelliert p204/abs6/satz1: Durchsetzung von Obsorge- und Kontaktregelungen (§ 110, Paket 4).
-@nicht-modelliert p204/abs6/satz2: Durchsetzung von Obsorge- und Kontaktregelungen (§ 110, Paket 4).
 @nicht-modelliert p204/abs7/satz1: Rechnungslegung (§§ 134 bis 138, späteres Paket).
 @nicht-modelliert p204/abs7/satz2: Rechnungslegung (§§ 134 bis 138, späteres Paket).
 @nicht-modelliert p204/abs8/satz1: Berichtspflicht nach § 130 (Sachwalter, späteres Paket).
 @nicht-modelliert p204/abs8/satz2: Berichtspflicht nach § 130 (Sachwalter, späteres Paket).
 @nicht-modelliert p207i/abs2: Aufhebung des 3. Abschnitts im II. Hauptstück, kein Geltungsbeginn der hier modellierten Bestimmungen.
-@nicht-modelliert p207i/abs3/satz2: §§ 101 und 107 (Unterhalt, Obsorge, Paket 4).
-@nicht-modelliert p207i/abs3/satz3: § 107a Abs 2 (Jugendwohlfahrt, Paket 4).
 
 @nicht-modelliert p199/abs2: Inkrafttreten der Verlassenschaftsbestimmungen 2007 (Paket 8).
 @nicht-modelliert p207m/abs3: Übergang laufender Sachwalterschaftsverfahren (Paket 5).
@@ -140,6 +137,25 @@ def fassungAb (paragraph absatz : Nat) : Datum :=
   | 95, 1 => ⟨2010, 1, 1⟩
   | 95, 2 => ⟨2023, 7, 14⟩
   | 95, 3 => ⟨2020, 1, 1⟩
+  | 101, 1 => ⟨2013, 2, 1⟩
+  | 101, 5 => ⟨2006, 1, 14⟩
+  | 102, 3 => ⟨2018, 7, 1⟩
+  | 104, 1 => ⟨2013, 2, 1⟩
+  | 105, 1 => ⟨2017, 4, 26⟩
+  | 106, 1 => ⟨2017, 4, 26⟩
+  | 107, 1 => ⟨2023, 7, 14⟩
+  | 107, 2 => ⟨2013, 2, 1⟩
+  | 107, 3 => ⟨2013, 2, 1⟩
+  | 107, 4 => ⟨2013, 2, 1⟩
+  | 107, 5 => ⟨2013, 2, 1⟩
+  | 108, 1 => ⟨2013, 2, 1⟩
+  | 109, _ => ⟨2013, 2, 1⟩
+  | 110, 1 => ⟨2013, 2, 1⟩
+  | 110, 2 => ⟨2013, 2, 1⟩
+  | 110, 4 => ⟨2017, 4, 26⟩
+  | 111, 1 => ⟨2013, 2, 1⟩
+  | 112, 1 => ⟨2013, 2, 1⟩
+  | 115, 1 => ⟨2013, 2, 1⟩
   | _, _ => inkrafttreten
 
 /-- Ab wann § 10a gilt (§ 207d).
@@ -177,6 +193,67 @@ def fassungAb35 : Teil35 → Datum
   | .ursprung => inkrafttreten
   | .bildUndTon => ⟨2009, 4, 1⟩
   | .schutzVernehmungen => ⟨2009, 6, 1⟩
+
+/-- **§ 204 Abs 4:** Die Auskunftspflichten in Unterhaltssachen (§ 102 Abs 1, 2 und 4) gelten ab dem Tag nach der Kundmachung, also schon vor dem Gesetz (13. Dezember 2003, Nationalratsbeschluss kundgemacht im BGBl. I Nr. 111/2003).
+    * @key 20003047/p204/abs4 -/
+def auskunftAb102 : Datum := ⟨2003, 12, 13⟩
+
+/-- Ab wann § 104a Abs 1 in der heutigen Fassung gilt (KindNamRÄG 2013, § 207i Abs 3). -/
+def fassungAb104a1 : Datum := ⟨2013, 2, 1⟩
+
+/-- Ab wann §§ 104a Abs 2 bis 6 gelten (§ 207f).
+    * @key 20003047/p207f/t1 -/
+def fassungAb104a : Datum := ⟨2010, 7, 1⟩
+
+/-- Ab wann §§ 106a Abs 1, 2 und 4, 106b und 106c gelten (§ 207i Abs 1).
+    * @key 20003047/p207i/abs1 -/
+def fassungAb106a : Datum := ⟨2013, 1, 12⟩
+
+/-- Ab wann § 106a Abs 3 im heutigen Wortlaut gilt (2. ErwSchG, § 207m Abs 2). -/
+def fassungAb106a3 : Datum := ⟨2017, 4, 26⟩
+
+/-- Ab wann § 107 Abs 1 Z 2a gilt (§ 207q). -/
+def fassungAb107z2a : Datum := ⟨2023, 7, 14⟩
+
+/-- Ab wann § 107 Abs 1 Z 1 bis 4 gelten (§ 207i Abs 3). -/
+def fassungAb107z : Datum := ⟨2013, 2, 1⟩
+
+/-- Ab wann § 107a im heutigen Wortlaut gilt (§ 207m Abs 2: nur die Bezeichnung Kinder- und Jugendhilfeträger). -/
+def fassungAb107a : Datum := ⟨2017, 4, 26⟩
+
+/-- Ab wann § 107b gilt (§ 207u; anzuwenden auf Verfahren, die nach dem 11. Juni 2026 anhängig werden).
+    * @key 20003047/p207u/t1 -/
+def fassungAb107b : Datum := ⟨2026, 6, 12⟩
+
+/-- Ab wann §§ 111a bis 111f gelten (7a. Abschnitt, § 207n).
+    * @key 20003047/p207n/t1 -/
+def fassungAb111a : Datum := ⟨2017, 9, 1⟩
+
+/-- Ab wann § 111c Abs 2 im heutigen Wortlaut gilt (Dachverband, BGBl. I Nr. 100/2018). -/
+def fassungAb111c2 : Datum := ⟨2020, 1, 1⟩
+
+/-- **§ 204 Abs 5:** Gilt § 104 Abs 3 (Verfahrenshilfe beim Revisionsrekurs)? Nur wenn das Datum der anzufechtenden Entscheidung nach dem 31. Dezember 2004 liegt.
+    * @key 20003047/p204/abs5 -/
+def anwendbar104Abs3 (datumAnzufechtendeEntscheidung : Datum) : Bool := (⟨2004, 12, 31⟩ : Datum).lt datumAnzufechtendeEntscheidung
+
+/-- **§ 204 Abs 6:** Gilt das Verfahren des § 110 für eine Durchsetzung, die an diesem Tag eingeleitet wurde? Sonst gelten die früheren Vorschriften.
+    * @key 20003047/p204/abs6/satz1
+    * @key 20003047/p204/abs6/satz2 -/
+def anwendbar110 (eingeleitet : Datum) : Bool := (⟨2004, 12, 31⟩ : Datum).lt eingeleitet
+
+/-- **§ 207i Abs 3 Satz 2:** Gelten §§ 101 und 107 Abs 1 Z 1 in der Fassung 2013? Nur wenn der verfahrenseinleitende Antrag nach dem 31. Jänner 2013 angebracht wurde.
+    * @key 20003047/p207i/abs3/satz2 -/
+def antragNach2013 (verfahrenseinleitenderAntrag : Datum) : Bool := (⟨2013, 1, 31⟩ : Datum).lt verfahrenseinleitenderAntrag
+
+/-- **§ 207i Abs 3 Satz 3:** Gilt § 107a Abs 2 (Ausspruch nach Beendigung der Maßnahme)? Nur wenn sie nach dem 31. Jänner 2013 beendet wurde.
+    * @key 20003047/p207i/abs3/satz3 -/
+def anwendbar107a2 (massnahmeBeendet : Datum) : Bool := (⟨2013, 1, 31⟩ : Datum).lt massnahmeBeendet
+
+/-- Die Übergangsstichtage, je beide Seiten. -/
+theorem uebergang_paket4_grenzen :
+    anwendbar104Abs3 ⟨2004, 12, 31⟩ = false ∧ anwendbar104Abs3 ⟨2005, 1, 1⟩ = true ∧ anwendbar110 ⟨2004, 12, 31⟩ = false ∧ anwendbar110 ⟨2005, 1, 1⟩ = true ∧
+    antragNach2013 ⟨2013, 1, 31⟩ = false ∧ antragNach2013 ⟨2013, 2, 1⟩ = true ∧ anwendbar107a2 ⟨2013, 1, 31⟩ = false ∧ anwendbar107a2 ⟨2013, 2, 1⟩ = true ∧
+    fassungAb107z2a = ⟨2023, 7, 14⟩ ∧ fassungAb107z = ⟨2013, 2, 1⟩ ∧ fassungAb111a = ⟨2017, 9, 1⟩ ∧ fassungAb111c2 = ⟨2020, 1, 1⟩ := by decide
 
 /-- **Die eine Funktion, die über das zeitliche Regime entscheidet.** `beginn` ist der Tag, ab dem der heutige Wortlaut gilt, `tag` der Anknüpfungstag. -/
 def standAb (beginn tag : Datum) : Stand :=
@@ -294,5 +371,17 @@ theorem stand_ausstrg_grenzen_paket3 :
     stand 95 2 ⟨2023, 7, 13⟩ = .fruehereFassung ∧ stand 95 2 ⟨2023, 7, 14⟩ = .geltendeFassung ∧
     stand 95 3 ⟨2019, 12, 31⟩ = .fruehereFassung ∧ stand 95 3 ⟨2020, 1, 1⟩ = .geltendeFassung ∧
     fassungAb91a = ⟨2010, 1, 1⟩ ∧ fassungAb95a = ⟨2013, 2, 1⟩ := by decide
+
+/-- Die Änderungen der §§ 101 bis 115: jeder Absatz beginnt an seinem Tag, nicht einen Tag davor. -/
+theorem stand_ausstrg_grenzen_paket4 :
+    stand 101 1 ⟨2013, 1, 31⟩ = .fruehereFassung ∧ stand 101 1 ⟨2013, 2, 1⟩ = .geltendeFassung ∧ stand 101 5 ⟨2006, 1, 13⟩ = .fruehereFassung ∧
+    stand 101 5 ⟨2006, 1, 14⟩ = .geltendeFassung ∧ stand 101 2 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 102 3 ⟨2018, 6, 30⟩ = .fruehereFassung ∧ stand 102 3 ⟨2018, 7, 1⟩ = .geltendeFassung ∧
+    stand 104 1 ⟨2013, 1, 31⟩ = .fruehereFassung ∧ stand 104 1 ⟨2013, 2, 1⟩ = .geltendeFassung ∧ stand 104 2 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 105 1 ⟨2017, 4, 25⟩ = .fruehereFassung ∧ stand 105 1 ⟨2017, 4, 26⟩ = .geltendeFassung ∧ stand 106 1 ⟨2017, 4, 25⟩ = .fruehereFassung ∧
+    stand 107 1 ⟨2023, 7, 13⟩ = .fruehereFassung ∧ stand 107 1 ⟨2023, 7, 14⟩ = .geltendeFassung ∧
+    stand 107 3 ⟨2013, 1, 31⟩ = .fruehereFassung ∧ stand 107 3 ⟨2013, 2, 1⟩ = .geltendeFassung ∧
+    stand 110 4 ⟨2017, 4, 25⟩ = .fruehereFassung ∧ stand 110 4 ⟨2017, 4, 26⟩ = .geltendeFassung ∧ stand 110 3 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 112 1 ⟨2013, 1, 31⟩ = .fruehereFassung ∧ stand 112 2 ⟨2005, 1, 1⟩ = .geltendeFassung ∧ stand 115 1 ⟨2013, 2, 1⟩ = .geltendeFassung := by decide
 
 end AustrianLawLean.AussStrG.Geltung

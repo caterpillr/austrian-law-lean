@@ -104,10 +104,8 @@ Die Rechtsprechung zu § 87 vor 2005 erging zum alten Recht (§§ 258, 259 AußS
 ## Nicht modelliert
 
 * Die Beschreibung der Verhältnisse des Annehmenden (§ 88 Abs 2) nur ob, nicht wie.
-* § 105 nur, soweit § 90 Abs 1 Z 1 ihn sinngemäß heranzieht (Unterbleiben und Anhörung durch andere); die Befragung in Pflege- und Kontaktsachen selbst folgt mit dem späteren Paket.
-* § 90 Abs 2 Satz 2 (§ 104 sinngemäß, Verfahrensfähigkeit Minderjähriger) folgt im späteren Paket.
-
-@nicht-modelliert 20003047/p90/abs2/satz2: Verweis auf § 104 (Verfahrensfähigkeit Minderjähriger), der in einem späteren Paket modelliert wird.
+* § 105 in Pflege- und Kontaktsachen selbst: `MinderjaehrigeImVerfahren` (dieselbe Funktion `befragung105`).
+* § 90 Abs 2 Satz 2 (§ 104 sinngemäß): `MinderjaehrigeImVerfahren`, Verfahrensgegenstand Annahme an Kindes statt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -335,6 +333,13 @@ structure Befragung105 where
   /-- Im Hinblick auf die Verständnisfähigkeit ist offenbar keine überlegte Äußerung zu erwarten. -/
   ueberlegteAeusserungOffenbarNichtZuErwarten : Wertung
 
+/-- **§ 105 Abs 2:** Ist das minderjährige Kind zu befragen? Unterbleiben, sobald eine Ausnahme feststeht (‚soweit‘: als Ganzes modelliert). Gemeinsame Funktion für § 90 Abs 1 und § 105 (Pflege und Kontakte). -/
+def befragung105 (b : Befragung105) : Ausgang :=
+  match Wertung.oder b.wohlGefaehrdet b.ueberlegteAeusserungOffenbarNichtZuErwarten with
+  | .ja => .ausgeschlossen
+  | .nein => .besteht
+  | .offen => .offen
+
 /-- **§ 90 Abs 1 (mit § 105 Abs 2):** Ist vor der Bewilligung zu hören? Bei einem minderjährigen Wahlkind dieses (sinngemäß § 105) und der Kinder- und Jugendhilfeträger. Die Anhörung des Kindes hat zu
     unterbleiben, sobald eine der Ausnahmen feststeht (‚soweit‘: als Ganzes modelliert, ein teilweises Unterbleiben ist nicht gesondert erfasst). Vor dem 26. April 2017 ohne Ergebnis.
     * @key 20003047/p90/abs1 -/
@@ -342,11 +347,7 @@ def anhoerung90 (tag : Datum) (minderjaehrigesWahlkind : Bool) (p : Anzuhoerende
   nurGeltend 90 1 tag
     (if !minderjaehrigesWahlkind then .nichtGeregelt
      else match p with
-       | .minderjaehrigesKind =>
-         match Wertung.oder b.wohlGefaehrdet b.ueberlegteAeusserungOffenbarNichtZuErwarten with
-         | .ja => .ausgeschlossen
-         | .nein => .besteht
-         | .offen => .offen
+       | .minderjaehrigesKind => befragung105 b
        | .kinderUndJugendhilfetraeger => .besteht
        | .sonstige => .nichtGeregelt)
 
