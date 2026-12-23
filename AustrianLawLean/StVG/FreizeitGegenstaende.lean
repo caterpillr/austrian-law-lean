@@ -37,6 +37,7 @@ Abgefragt am 23. Dezember 2026, VwGH (nur Rechtssätze): § 64 (2 Treffer), § 6
 * **§ 64 Abs 1, VwGH 97/20/0597:** Büromaterial ist nicht von vornherein ausgeschlossen, soweit mit den Haftzwecken vereinbar und Sicherheit und Ordnung nicht entgegenstehen (zu einem Untersuchungshäftling).
 * **§ 64 Abs 2, VwGH 1186/69:** betrifft die Zeit vor dem Inkrafttreten des StVG.
 * **§ 75 Abs 2, VwGH 95/20/0542:** kein Recht Dritter auf Besuche im Weg einer Ausführung.
+* **§§ 64 Abs 1, 92 Abs 3, VfGH B104/76** (`ECLI:AT:VFGH:1976:B104.1976`): Es ist eine »denkmöglich« (`ECLI:AT:VFGH:1976:B104.1976`) Rechtsauffassung, dass Postgebühren auch aus Eigengeld bezahlt werden dürfen, die Rücklage wegen ihrer Zweckbindung aber nicht; entschieden ist das nicht.
 * **§ 65, VwGH 97/20/0742:** betrifft die Vergünstigungen des § 24 Abs 3, nicht die Veranstaltungen.
 
 ## Spannungen
@@ -130,7 +131,7 @@ def anleitungVorsorge (erforderlich : Wertung) : Vorsorge → Folge
 def unterstuetzungMitRatUndTat (ansuchen : Bool) : Folge := Folge.wenn (Wertung.ofBool ansuchen)
 
 /-- Die Erlaubnisse der §§ 64 Abs 1 Satz 2, 70, 73 Abs 3, 75 Abs 3 Satz 2 und 92 Abs 3 Satz 1, auch Gelder zu verwenden, die sonst nicht für Leistungen im Strafvollzug zur Verfügung stehen (Gegenstände für die Freizeit, anderer Arzt, Zahnbehandlung, Sozialversicherungsbeiträge, Postgebühren):
-Hausgeld und Eigengeld dürfen verwendet werden; ob auch die Rücklage gemeint ist, bleibt wie in § 31 offen. `StVG.BesitzUndBezug.darfAusgeben` rechnet diese Fälle nicht und sagt dazu ‚nicht geregelt‘. Vor dem 18. Juni 2009 keine Antwort.
+Hausgeld und Eigengeld dürfen verwendet werden, die Rücklage nicht (dieselbe Lesart der gleichlautenden Ausnahmen wie bei § 31 Abs 2, `StVG.BesitzUndBezug.darfAusgeben`; für Anschaffungen zum Fortkommen gibt § 54a Abs 3 einen eigenen Weg, der hier nicht gerechnet ist). `StVG.BesitzUndBezug.darfAusgeben` rechnet diese Fälle nicht und sagt dazu ‚nicht geregelt‘. Vor dem 18. Juni 2009 keine Antwort.
 @key p64/abs1/satz2
 @key p73/abs3
 @key p75/abs3/satz2
@@ -139,7 +140,7 @@ def darfGelderVerwenden (tag : Datum) (q : Geldquelle) : Option Folge :=
   if !seit AustrianLawLean.StVG.BesitzUndBezug.standGeld tag then none
   else some (match q with
     | .hausgeld | .eigengeld => .besteht
-    | .ruecklage => .offen)
+    | .ruecklage => .ausgeschlossen)
 
 /-- § 75 Abs 4 Satz 3: Die Vollzugsbehörden können die erforderlichen oder unbedingt erforderlichen Daten an die genannten Stellen übermitteln, soweit diese zur Verarbeitung berechtigt sind. Gilt ab 1. November 2026; davor enthielt § 75 keine solche Ermächtigung (`historisch` `NOR12028236`), sie ist dann nicht geregelt.
 @key p75/abs4/satz3 -/
@@ -167,7 +168,7 @@ theorem stvgSozialeBetreuungGrenzen :
       ∧ anleitungVorsorge .ja .unterkunftUndArbeit = .besteht
       ∧ unterstuetzungMitRatUndTat true = .besteht ∧ unterstuetzungMitRatUndTat false = .ausgeschlossen
       ∧ darfGelderVerwenden ⟨2026, 12, 23⟩ .eigengeld = some .besteht
-      ∧ darfGelderVerwenden ⟨2026, 12, 23⟩ .ruecklage = some .offen
+      ∧ darfGelderVerwenden ⟨2026, 12, 23⟩ .ruecklage = some .ausgeschlossen
       ∧ darfGelderVerwenden ⟨2008, 1, 1⟩ .hausgeld = none
       ∧ datenUebermittlung ⟨2026, 10, 31⟩ .ja .ja = .nichtGeregelt ∧ datenUebermittlung ⟨2026, 11, 1⟩ .ja .ja = .nichtAusgeschlossen
       ∧ datenUebermittlung ⟨2026, 11, 1⟩ .ja .nein = .ausgeschlossen := by decide

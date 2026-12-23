@@ -47,7 +47,7 @@ Abgefragt am 23. Dezember 2026, Justiz (höchstens 30 Treffer: 0), VwGH (nur Rec
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 74 StVG (Schwangerschaft, Entbindung, Kind bei der Mutter) | `stvgKindBeiDerMutterGrenzen`, `stvgEntbindungGrenzen`
+-- Modultabelle: § 74 StVG (Schwangerschaft, Entbindung, Kind bei der Mutter) | `stvgKindBeiDerMutterGrenzen`, `stvgSchwangerschaftUndUnterhaltGrenzen`
 
 namespace AustrianLawLean.StVG.SchwangerschaftUndKind
 
@@ -131,7 +131,7 @@ theorem stvgKindBeiDerMutterGrenzen :
       ∧ jugendhilfeGelegenheit ⟨2026, 10, 31⟩ = .nichtGeregelt ∧ jugendhilfeGelegenheit ⟨2026, 11, 1⟩ = .besteht := by decide
 
 /-- § 74 Abs 1 und 3: Schwangere, Entbindung, Arbeit, Unterhalt. -/
-theorem stvgEntbindungGrenzen :
+theorem stvgSchwangerschaftUndUnterhaltGrenzen :
     betreuungWieKranke .ja .nein = .besteht ∧ betreuungWieKranke .nein .ja = .besteht ∧ betreuungWieKranke .nein .nein = .ausgeschlossen
       ∧ entbindungInOeffentlicherKrankenanstalt true true = .besteht ∧ entbindungInOeffentlicherKrankenanstalt true false = .ausgeschlossen
       ∧ entbindungInOeffentlicherKrankenanstalt false true = .ausgeschlossen
