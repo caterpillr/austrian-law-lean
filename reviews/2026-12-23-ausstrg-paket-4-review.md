@@ -199,3 +199,7 @@ Klasse 1: 5 (Befunde 1 bis 5). Klasse 2: 2 (6, 7). Klasse 3: 0. Klasse 4: 2 (8, 
 | Geltung (`stand`) | 20 | 20 | 20 | 0 |
 
 Die 15 Überlebenden sind gleichwertig: 12 ändern in `nurGeltend p a` eine Nummer auf eine Stelle mit demselben Geltungsbeginn (die Grenzsätze prüfen den Tag davor und danach), 3 vertauschen die Argumente von `Wertung.und`.
+
+## Gate
+
+Gate am 23. 12. 2026 auf Stand 259e1560: alle Prüfungen grün. Die Negativkontrollen liefen nicht, weil kein Prüfcode geändert wurde.
