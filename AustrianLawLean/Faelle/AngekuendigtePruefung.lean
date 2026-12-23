@@ -155,7 +155,7 @@ theorem karl_strafrahmen :
 /-- Karls Selbstanzeige am Montag, 7. Dezember 2026, vor Beginn der angemeldeten Prüfung (14. Dezember):
     Vorsatz, alles offengelegt, 160 000 Euro fristgerecht entrichtet, Abgabenerhöhung entrichtet. -/
 def anzeige : Selbstanzeige.Selbstanzeige :=
-  { einlangen := tagNr 2026 12 7, schuld := .vorsatz, anlassPruefung := true, pruefungAngemeldet := true,
+  { einlangen := tagNr 2026 12 7, entdeckung := .keineBekannte, schuld := .vorsatz, anlassPruefung := true, pruefungAngemeldet := true,
     geschuldetCent := 16000000, fristgerechtGezahltCent := 16000000, mehrbetragSummeCent := 16000000,
     erhoehungEntrichtet := true }
 
@@ -192,7 +192,7 @@ theorem karl_verjaehrung :
     let t : Verjaehrung.Tat := { tatEnde := ⟨2020, 6, 30⟩, erfolgEintritt := some ⟨2020, 6, 30⟩,
                                  anspruchEntstehungsJahr := some 2019 }
     let a : BAO.Verjaehrung.Anspruch := { entstehung := ⟨2019, 12, 31⟩, hinterzogen := true }
-    Verjaehrung.verjaehrt t (tagNr 2026 12 5) = true ∧
+    Verjaehrung.verjaehrt t ⟨2026, 12, 5⟩ = .ja ∧
     BAO.Verjaehrung.festsetzungsrecht a (tagNr 2026 12 5) = .moeglich := by
   decide
 

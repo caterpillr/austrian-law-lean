@@ -68,7 +68,7 @@ Abfragen: `ris.py judikatur "FinStrG §33" --gericht Vwgh` (399 Treffer, die ers
 * **OGH RS0086719:** Die Abgabenhinterziehung nach § 33 Abs 2 lit a FinStrG wird, wenn in der Folge mit
   Beziehung auf den gleichen Umsatzsteuerverkürzungsbetrag und denselben Steuerzeitraum auch die
   Abgabenhinterziehung nach § 33 Abs 1 FinStrG zumindest versucht wird, von dieser konsumiert
-  (nicht modelliert).
+  (`Hinterziehung.voranmeldungVerdraengt`).
 * **VwGH Ra 2025/16/0044** (ECLI:AT:VWGH:2026:RA2025160044.L02): »Die Feststellung des verkürzten
   Abgabenbetrages ist keine Vorfrage, sondern vielmehr Hauptfrage des Finanzstrafverfahrens.« Der Betrag wird
   hier nur als Eingabe genommen (siehe `FinStrG/Strafrahmen.lean`).
@@ -84,8 +84,8 @@ Abfragen: `ris.py judikatur "FinStrG §33" --gericht Vwgh` (399 Treffer, die ers
   § 49 Abs 1 lit a bleiben zu prüfen.
 * **Grobe Fahrlässigkeit nie bei Abs 2 (`abs2_nie_grob_fahrlaessig`):** § 34 Abs 1 verweist auf § 33 Abs 1,
   Abs 2 auf § 33 Abs 4, nicht auf § 33 Abs 2. Die grob fahrlässige Verkürzung von Umsatzsteuer-Vorauszahlungen
-  durch bloße Nichtabgabe oder Falschabgabe der Voranmeldung ist nach § 34 nicht strafbar (nach dem Wortlaut;
-  eine Rechtssatzstelle dazu wurde nicht gesucht).
+  durch bloße Nichtabgabe oder Falschabgabe der Voranmeldung ist nach § 34 nicht strafbar. **OGH RS0095976:** »Ein dem
+  § 33 Abs 2 lit a FinStrG entsprechendes Fahrlässigkeitsdelikt ist dem Finanzstrafgesetz fremd.«
 * **Leichte Fahrlässigkeit nie Finanzvergehen nach §§ 33, 34 (`leichte_fahrlaessigkeit_nie_hinterziehung_oder_verkuerzung`).**
 * **Fahrlässigkeit kennt keinen Versuch (`fahrlaessig_nie_versuch`):** § 13 Abs 1 gilt nur für vorsätzliche
   Finanzvergehen.
@@ -125,16 +125,14 @@ Recht seit 1. Jänner 2016: Davor strafte § 34 (`NOR40123219`) jede Fahrlässig
 
 ## Nicht modelliert
 
-* Zu Unrecht erklärte Verluste (§ 33 Abs 1 zweite Alternative, Abs 3a), die Bewirkung nach § 33 Abs 3 lit c
-  bis f und der Zeitpunkt der Vollendung im Einzelnen (nur `stand_bei_nichtabgabe`), Konsumtion (OGH
-  RS0086719), Konkurrenz mit Abgabenbetrug (§ 39, siehe `FinStrG/Strafrahmen.lean`), Schmuggel und Hehlerei (§§ 35 bis 37).
+* In eigenen Modulen: Zeitpunkt der Bewirkung (§ 33 Abs 3 und 3a), Wertbetrag bei Verlusten und Zusammentreffen von Abs 1 mit
+  Abs 2 (`Hinterziehung`), Schmuggel und Hehlerei (`Eingangsabgaben`), Abgabenbetrug (`Qualifikation`), die übrigen
+  Finanzordnungswidrigkeiten (`Ordnungswidrigkeiten`).
 * Untauglicher Versuch und Rücktritt (§ 13 Abs 3, § 14) sowie Beteiligung (§§ 11, 12) stehen in
   `FinStrG/Versuch.lean`, Irrtum, Alter und Zurechnungsfähigkeit (§§ 7, 9) in `FinStrG/Schuld.lean`. Das Ergebnis
   `hinterziehungsversuch` heißt daher nur, dass ein Versuch vorliegt, nicht, dass er strafbar ist.
 * Beweisfragen: Vorsatz und grobe Fahrlässigkeit sind Wertungen, die im Verfahren festzustellen sind (VwGH
   Ra 2025/13/0112: anderes Beweismaß als im Abgabenverfahren).
-* Finanzordnungswidrigkeiten außer § 49 Abs 1 lit a (§ 49 Abs 1 lit b, §§ 49a bis 49e, 51 bis 51b nur im
-  Strafrahmen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -176,6 +174,9 @@ inductive Weg where
   | lohnkonten
   /-- § 33 Abs 4 und § 34 Abs 2: zweckwidrige Verwendung begünstigter Sachen ohne Anzeige. -/
   | abgabenbeguenstigung
+  /-- § 33 Abs 1 zweiter Fall und § 34 Abs 1: zu Unrecht erklärte Verluste, die in künftigen Veranlagungszeiträumen einkommensmindernd geltend gemacht werden könnten. Strafbar erst seit 1. Jänner 2026
+      (`Hinterziehung.verlusteStrafbar`). Bewirkt ist die Tat mit Bekanntgabe des Bescheides, der den Verlust ausweist (Abs 3a). -/
+  | verluste
   deriving DecidableEq, Repr
 
 /-- § 33 Abs 2: Die Wege der Voranmeldung und der Lohnkonten, die Wissentlichkeit verlangen. -/
@@ -193,7 +194,7 @@ structure Tat where
   pflichtverletzung : Bool := true
   /-- Schuldform (§ 8). -/
   schuld : Schuldform
-  /-- § 33 Abs 3: Die Abgabenverkürzung ist bewirkt. -/
+  /-- § 33 Abs 3 und 3a: Die Abgabenverkürzung ist bewirkt (Zeitpunkt: `Hinterziehung.bewirktAm`). -/
   verkuerzungBewirkt : Bool := true
   /-- § 13 Abs 2: Der Täter hat seinen Entschluss durch eine der Ausführung unmittelbar vorangehende
       Handlung betätigt. -/
@@ -291,6 +292,8 @@ theorem beispiele_ergebnis :
     ergebnis { weg := .voranmeldung, schuld := .wissentlich } = .hinterziehung ∧
     ergebnis { schuld := .vorsatz, verkuerzungBewirkt := false } = .hinterziehungsversuch ∧
     ergebnis { schuld := .grobFahrlaessig } = .grobFahrlaessigeVerkuerzung ∧
+    ergebnis { weg := .verluste, schuld := .vorsatz } = .hinterziehung ∧
+    ergebnis { weg := .verluste, schuld := .grobFahrlaessig } = .grobFahrlaessigeVerkuerzung ∧
     ergebnis { weg := .abgabenbeguenstigung, schuld := .grobFahrlaessig }
       = .grobFahrlaessigeVerkuerzung ∧
     ergebnis { schuld := .vorsatz, pflichtverletzung := false }

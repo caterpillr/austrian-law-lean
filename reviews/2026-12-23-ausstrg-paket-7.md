@@ -124,3 +124,7 @@ Definitionen ohne gültigen Mutanten (`schuldenAnzufuehren167`, `vermoegenserkla
 
 * Kein Gate, kein Vollbau, kein Link-Check über alle Module.
 * `verify/zitate_gate.py` meldet im Arbeitsbaum zwei Zitate in `FinStrG/Tatbestand.lean`, die dieses Paket nicht berührt; auf `main` sind sie behoben.
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `e0aea759` (Paket 7 des Außerstreitgesetzes und PR #1300 gemeinsam): alle 18 Spalten 0, Negativkontrollen eingeschlossen.

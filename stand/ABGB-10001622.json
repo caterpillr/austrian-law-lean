@@ -2765,6 +2765,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ABGB/Name.lean",
+        "AustrianLawLean/EheG/Namensfolge.lean",
         "AustrianLawLean/Faelle/Namensrecht.lean",
         "AustrianLawLean/Fragen/Namensrecht.lean"
       ]
@@ -3450,7 +3451,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/EPG/Begruendung.lean"
+        "AustrianLawLean/EPG/Begruendung.lean",
+        "AustrianLawLean/EheG/Eheverbote.lean"
       ],
       "notiz": "Grade der Verwandtschaft (nur Satz 1 zitiert)"
     },
