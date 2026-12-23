@@ -1,3 +1,5 @@
+import AustrianLawLean.JN.Besetzung
+import AustrianLawLean.JN.RichterAblehnung
 import AustrianLawLean.JN.Zustaendigkeit
 import AustrianLawLean.ZPO.Verfahrensgang
 import AustrianLawLean.ZPO.Kosten
@@ -7,7 +9,7 @@ import AustrianLawLean.GGG.Pauschalgebuehr
 /-!
 # Fragen: Zivilprozess und Gerichtskosten
 
-Beispielfragen an die Module von AP 31 (JN, ZPO, GGG). Die Antworten gelten im Modell (siehe Dateikopf
+Beispielfragen an die Module zu JN, ZPO und GGG. Die Antworten gelten im Modell (siehe Dateikopf
 der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -86,6 +88,42 @@ open ZPO.Verfahrenshilfe in
 theorem verfahrenshilfe_teilweise :
     bewilligung (.natuerlich 100000 90000) 150000 false = .teilweise 140000 ∧
     bewilligung (.natuerlich 100000 90000) 150000 true = .versagt .mutwilligOderAussichtslos := by
+  decide
+
+/-! ## Richterinnen und Richter -/
+
+open JN.RichterAblehnung in
+/-- **Frage:** Darf eine Richterin entscheiden, wenn sie mit meinem Gegner verwandt oder verschwägert ist?
+    **Antwort:** Mit Geschwistern, Onkeln, Tanten, Cousinen und Cousins: nein. Verwandte in der Seitenlinie schließen bis zum vierten Grad aus,
+    Verschwägerte dort nur im zweiten Grad (etwa die Schwägerin). In gerader Linie (Eltern, Kinder, Enkel) immer. Dasselbe gilt nach der
+    Rechtsprechung, wenn das Verhältnis zum Anwalt der Gegenseite besteht (§ 20 Abs 1 Z 2 JN). -/
+theorem richter_verwandt_mit_gegner :
+    ausschluss stichtagHeute (.seitenlinieVerwandt 4) .partei true = .ausgeschlossen 2 ∧
+    ausschluss stichtagHeute (.seitenlinieVerschwaegert 2) .parteienvertreter true = .ausgeschlossen 2 ∧
+    ausschluss stichtagHeute (.seitenlinieVerwandt 6) .partei true = .keinAusschluss := by
+  decide
+
+open JN.RichterAblehnung in
+/-- **Frage:** Ich glaube, der Richter ist gegen mich voreingenommen. Was kann ich tun, und bis wann?
+    **Antwort:** Ihn ablehnen, schriftlich oder zu Protokoll beim selben Gericht, mit genauen Gründen (§ 22 Abs 1 JN). Sofort: Wer den
+    Grund kennt und trotzdem weiterverhandelt oder Anträge stellt, verliert das Recht (§ 21 Abs 2 JN). Ob der Grund reicht, entscheidet
+    das Gericht. Wird die Ablehnung zurückgewiesen, gibt es Rekurs; wird ihr stattgegeben, gibt es kein Rechtsmittel (§ 24 Abs 2 JN). -/
+theorem richter_voreingenommen :
+    ablehnbar .keinAusschluss .ja = .ja ∧
+    ablehnungVerloren .befangenheit true true false = true ∧
+    ablehnungVerloren .befangenheit true false false = false ∧
+    rekurs (.zurueckgewiesen false) true = .ja ∧ rekurs .stattgegeben true = .nein := by
+  decide
+
+open JN.Besetzung in
+/-- **Frage:** Ich klage beim Landesgericht 200 000 Euro ein. Entscheidet ein Richter allein oder ein Senat?
+    **Antwort:** In der Regel ein Richter allein. Ein Senat entscheidet, wenn der Wert über 100 000 Euro liegt und eine Partei das verlangt:
+    die klagende schon in der Klage, die beklagte in der Klagebeantwortung (§ 7a Abs 1 und 2 JN). Außerdem gibt es Sachen, für die ein anderes
+    Gesetz den Senat vorschreibt; dort entscheidet er auch ohne Antrag (§ 7a Abs 4 JN). Ob Ihre Klage so eine Sache ist, ist hier nicht
+    geprüft. -/
+theorem einzelrichter_oder_senat :
+    besetzungGerichtshof { beispielSache with antrag := none } nichtsSpaeter false = some .einzelrichter ∧
+    besetzungGerichtshof beispielSache nichtsSpaeter false = some (.senat 3 0) := by
   decide
 
 end AustrianLawLean.Fragen.Zivilprozess
