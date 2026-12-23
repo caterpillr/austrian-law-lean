@@ -89,7 +89,8 @@ inductive Gericht77 where
   | offen
   deriving DecidableEq, Repr
 
-/-- Gilt die Fassung seit 2005 (Art. XXXII § 3 Abs 2 BGBl I Nr. 112/2003)? -/
+/-- Gilt die Fassung seit 2005 (Art. XXXII § 3 Abs 2 BGBl I Nr. 112/2003)?
+@key 10001697/art32p3/abs2 -/
 def fassungSeit2005 (l : Lage) : Bool := Datum.lt ⟨2004, 12, 31⟩ l.anhaengigSeit && !l.vor2005Einleitbar
 
 /-- § 77 Abs 1 und 2: Welches Gericht? Der Todestag wählt zwischen Einantwortung und Beendigung; eine Überlassung an Zahlungs statt

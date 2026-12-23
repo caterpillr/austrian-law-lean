@@ -93,13 +93,13 @@ erster Instanz steht für Landesgericht und selbständiges Handelsgericht (§ 51
 
 ## Nicht modelliert
 
-* Welche Streitigkeit unter § 49 Abs 2 Z 1 bis 8 fällt (die Zuordnung liefert der Aufrufer), Abs 3 und 4.
+* Die Zuordnung zu § 49 Abs 2, Abs 3 und 4, § 54 Abs 1, § 66 Abs 1 Satz 2 und Abs 2 Satz 2 und 3, § 81 Abs 2, § 88 Abs 2 und § 104 Abs 1
+  Z 1, Abs 4 und 5 sowie ‚ausdrücklich‘ und der Entzug nach Abs 2 Satz 2 stehen in `JN.ZustaendigkeitErgaenzung`; die Funktionen hier
+  rechnen ohne diese Voraussetzungen.
 * Die Handelsgerichte (§ 51), die Arbeits- und Sozialgerichtsbarkeit, die ausschließlichen
   Gerichtsstände (etwa § 83a Abs 2) und das Verhältnis von § 81 zum allgemeinen Gerichtsstand (ob die
   Wahl bleibt). Im Modell ergibt § 81 nur das Gericht der Lage.
-* Die Fristen zur Einrede (§ 104 Abs 3 betrifft den Zeitpunkt des Vorbringens), die inländische
-  Gerichtsbarkeit (§ 104 Abs 1 Z 1, Abs 4), Streitgenossen und Zusammenrechnung (§§ 55, 56 JN),
-  Wohnsitzbegriff im Einzelnen (§ 66 Abs 1 Satz 2, Abs 2), die Faktura-Klausel des § 88 Abs 2.
+* Die Fristen zur Einrede (§ 104 Abs 3 betrifft den Zeitpunkt des Vorbringens), Streitgenossen und Zusammenrechnung (§§ 55, 56 JN).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -134,14 +134,17 @@ inductive Sonderzuweisung where
 /-- § 54 Abs 2 JN mit OGH RS0046466 (Analogie auf alle Nebenforderungen): Maßgebender Streitwert
     in Cent. Nebenforderungen (Zinsen, Kosten, Früchte, Zuwachs, Schäden) bleiben unberücksichtigt,
     sofern eine Hauptforderung geltend gemacht wird; werden nur Nebenforderungen geltend gemacht,
-    zählt ihr Betrag. Der Wert ist der am Tag der Klage (§ 54 Abs 1). -/
+    zählt ihr Betrag. Der Wert ist der am Tag der Klage (§ 54 Abs 1).
+@key 10001697/p54/abs2 -/
 def streitwert (hauptforderung nebenforderungen : Nat) : Nat :=
   if hauptforderung = 0 then nebenforderungen else hauptforderung
 
 /-- § 49 Abs 1 und 2, § 50 JN: das sachlich zuständige Gericht erster Instanz.
     `sonder` ist die Zuordnung zu § 49 Abs 2 (`none` = kein Fall des Abs 2), `gerichtshofZugewiesen` die
     Zuweisung an die Gerichtshöfe „ihrer Beschaffenheit nach ohne Rücksicht auf den Wert“ (§ 49 Abs 1
-    letzter Halbsatz, Parameter), `wert` der Streitwert in Cent. -/
+    letzter Halbsatz, Parameter), `wert` der Streitwert in Cent.
+@key 10001697/p49/abs1
+@key 10001697/p50/t1 -/
 def sachlichZustaendig (sonder : Option Sonderzuweisung) (gerichtshofZugewiesen : Bool)
     (wert : Nat) : Gerichtsart :=
   match sonder with
@@ -171,7 +174,10 @@ structure Gerichtsstandslage where
   deriving DecidableEq, Repr
 
 /-- § 66 Abs 1 und 3: Gerichte des allgemeinen Gerichtsstands: jedes Gericht, in dessen Sprengel
-    der Beklagte Wohnsitz oder gewöhnlichen Aufenthalt hat. -/
+    der Beklagte Wohnsitz oder gewöhnlichen Aufenthalt hat.
+@key 10001697/p66/abs1/satz1
+@key 10001697/p66/abs2/satz1
+@key 10001697/p66/abs3/satz1 -/
 def allgemeineGerichtsstaende (l : Gerichtsstandslage) : List Nat :=
   l.wohnsitze ++ l.aufenthalte
 
@@ -179,7 +185,11 @@ def allgemeineGerichtsstaende (l : Gerichtsstandslage) : List Nat :=
     ein bestimmtes Rechtsverhältnis bezieht, und nicht, wenn eine Bezirksgerichtssache vor einen
     Gerichtshof (oder eine ausschließliche Gerichtshofsache vor ein Bezirksgericht) gebracht würde.
     `gewaehlt` ist die Art des vereinbarten Gerichts, `sachlich` die sachlich zuständige Art,
-    `ausschliesslichGerichtshof` die Zuweisung „ausschließlich den Gerichtshöfen“. -/
+    `ausschliesslichGerichtshof` die Zuweisung „ausschließlich den Gerichtshöfen“.
+@key 10001697/p104/abs1/z2
+@key 10001697/p104/abs1/s1
+@key 10001697/p104/abs2/satz1
+@key 10001697/p104/abs2/satz2 -/
 def prorogationWirksam (l : Gerichtsstandslage) (gewaehlt sachlich : Gerichtsart)
     (ausschliesslichGerichtshof : Bool) : Bool :=
   l.vereinbart.isSome && l.vereinbartUrkundlich && l.vereinbartBestimmt
@@ -190,7 +200,12 @@ def prorogationWirksam (l : Gerichtsstandslage) (gewaehlt sachlich : Gerichtsart
     Betrifft die Klage ein unbewegliches Gut (`dinglich`), ist es nach § 81 Abs 1 das Gericht der Lage
     (die Wahl daneben bleibt unmodelliert). Sonst gelten der allgemeine Gerichtsstand (§§ 65, 66), der
     vereinbarte Erfüllungsort (§ 88 Abs 1, nur bei Vertragsklagen und urkundlichem Nachweis) und das
-    wirksam vereinbarte Gericht (§ 104). -/
+    wirksam vereinbarte Gericht (§ 104).
+@key 10001697/p65/t1
+@key 10001697/p66/abs3/satz2
+@key 10001697/p81/abs1
+@key 10001697/p88/abs1/satz1
+@key 10001697/p88/abs1/satz2 -/
 def moeglicheGerichte (l : Gerichtsstandslage) (dinglich vertragsklage : Bool)
     (prorogationOk : Bool) : List Nat :=
   if dinglich then
@@ -208,7 +223,8 @@ def moeglicheGerichte (l : Gerichtsstandslage) (dinglich vertragsklage : Bool)
 
 /-- § 104 Abs 3: Ein unzuständiges Gericht wird zuständig, wenn der Beklagte zur Sache vorbringt
     oder verhandelt, ohne die Einrede zu erheben, und dabei durch Rechtsanwalt oder Notar vertreten
-    oder vorher belehrt (und die Belehrung protokolliert) wurde. -/
+    oder vorher belehrt (und die Belehrung protokolliert) wurde.
+@key 10001697/p104/abs3 -/
 def einlassungHeilt (eingelassen einredeErhoben anwaltOderNotar belehrtUndProtokolliert : Bool) :
     Bool :=
   eingelassen && !einredeErhoben && (anwaltOderNotar || belehrtUndProtokolliert)

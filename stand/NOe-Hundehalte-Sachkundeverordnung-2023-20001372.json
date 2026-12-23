@@ -1,0 +1,65 @@
+{
+  "land": "Niederösterreich",
+  "gesetzesnummer": "20001372",
+  "indizes": [
+    "40 Bundespolizei"
+  ],
+  "normen": [
+    {
+      "kurz": "NÖ Hundehalte-Sachkundeverordnung 2023",
+      "gesetzesnummer": "20001372",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LNO40067185",
+      "hash": "sha256:99ef206b769136741e2dd699d92bb8f2058ae06bf0ddf30d63acbfcb955ab192",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/NOeHHG/Nachweise.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ Hundehalte-Sachkundeverordnung 2023",
+      "gesetzesnummer": "20001372",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LNO40067186",
+      "hash": "sha256:3450d49dcf43ec300970faa203b27d2e767f00ea67c76b179bf2dd9fc6cd82d1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/NOeHHG/Nachweise.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ Hundehalte-Sachkundeverordnung 2023",
+      "gesetzesnummer": "20001372",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LNO40067188",
+      "hash": "sha256:0aab03d1d2daed178e6ebd9d9b68e0fe00d8c509b2ad1ddcca7c478f0c2b95b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/NOeHHG/Nachweise.lean"
+      ],
+      "land": "Niederösterreich"
+    },
+    {
+      "kurz": "NÖ Hundehalte-Sachkundeverordnung 2023",
+      "gesetzesnummer": "20001372",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "LNO40067189",
+      "hash": "sha256:a33e65fc3bbb2411e57bdb78b6786a1aa03c96c0366ddd8ddd67080d15f869bf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/NOeHHG/Nachweise.lean"
+      ],
+      "land": "Niederösterreich"
+    }
+  ]
+}

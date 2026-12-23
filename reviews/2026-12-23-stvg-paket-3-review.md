@@ -244,3 +244,7 @@ Alle 18 Befunde wurden am Normtext (RIS, Abruf 23. Dezember 2026) und, wo nötig
 **Mutation:** Nachlauf nach dem Review (`tools/mutiere.py -j 1`, nur die geänderten und neuen Definitionen, einschließlich `darfAusgeben`): 167 Mutanten, 142 gültig, 133 getötet, 9 überlebt. Alle neun ändern das Verhalten nicht: sieben vertauschen Operanden von ‚und‘ oder ‚oder‘, zwei tauschen die wertgleichen Stände der §§ 86 und 90b.
 
 **Offen:** die RIS-Schreibfehler des Reviews (nur genannt); § 96 Abs 1 gegen die Besuchszeiten (Paket 4).
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `58ed2caf`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.

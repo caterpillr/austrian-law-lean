@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "10001884",
+  "indizes": [
+    "27/04 Sonstiges Rechtspflege"
+  ],
+  "normen": [
+    {
+      "kurz": "StGBl188-1945",
+      "gesetzesnummer": "10001884",
+      "art": "Art",
+      "nummer": "3",
+      "dokumentnummer": "NOR12024992",
+      "hash": "sha256:8bcb9461733e1b8520b101b3be3e09d4072df766e3bc20d24dc9ecac38d2adc6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Fideikommiss.lean"
+      ]
+    }
+  ]
+}
