@@ -39,7 +39,7 @@ Abfragen am 23. Dezember 2026: ‚FinStrG § 4‘ bei OGH, VwGH und VfGH (VfGH e
 
 ## Nicht modelliert
 
-* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), die Zuständigkeitsregeln des § 265 Abs 2 bis 2g und die Fassungstage der §§ 15 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
+* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), die Zuständigkeitsregeln des § 265 Abs 2 bis 2g und die Fassungstage der §§ 33 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
 * Wann eine Tat begangen ist, die sich über mehrere Rechtslagen erstreckt.
 * Ob ein Recht in der Gesamtauswirkung günstiger ist, sowie der Fall, dass der Verfassungsgerichtshof eine Abgabenpflicht rückwirkend beseitigt.
 
@@ -56,7 +56,7 @@ open AustrianLawLean.StGB.UebergangUrteilsregel (Recht Guenstigkeit rechtNachGue
 
 /-! ## Fassungstage des Allgemeinen Teils -/
 
-/-- Novellen, die §§ 1 bis 14 geändert haben und deren Tag die Module zum Allgemeinen Teil brauchen. -/
+/-- Novellen, die §§ 1 bis 32 geändert haben und deren Tag die Module zum Allgemeinen Teil brauchen. -/
 inductive Novelle where
   /-- BGBl. Nr. 681/1994: Abgaben der Europäischen Union, Zollgebiet. -/
   | eu1995
@@ -78,9 +78,23 @@ inductive Novelle where
   | grobeFahrlaessigkeit2016
   /-- BGBl. I Nr. 62/2019: grenzüberschreitender Umsatzsteuerbetrug (§ 2 Abs 1 lit d). -/
   | umsatzsteuerbetrug2019
+  /-- BGBl. I Nr. 144/2001: Mindestgeldstrafe in Euro (§ 16). -/
+  | euro2002
+  /-- BGBl. I Nr. 57/2004: Zehntel als Untergrenze, zwei Jahre Ersatzfreiheitsstrafe, Nebendelikte des StGB (§§ 16, 20, 22, 23, 31). -/
+  | novelle2004
+  /-- BGBl. I Nr. 99/2007: Mindestgeldstrafe 20 Euro (§ 16). -/
+  | mindestgeldstrafe2007
+  /-- § 26 Abs 3 und § 31 Abs 2 (Finanzordnungswidrigkeit nach § 49b). -/
+  | milderung2018
+  /-- § 31 Abs 2: zehn Jahre bei schwerem Abgabenbetrug und Umsatzsteuerbetrug. -/
+  | verjaehrung2023
+  /-- BGBl. I Nr. 107/2024: §§ 22 Abs 3, 30a, 31 Abs 2. -/
+  | novelle2024
+  /-- BGBl. I Nr. 98/2025: höherer Verkürzungszuschlag (§ 30a). -/
+  | zuschlag2026
   deriving DecidableEq, Repr
 
-/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 14. -/
+/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 32. -/
 def Novelle.inkraft : Novelle → Datum
   | .eu1995 => ⟨1995, 1, 1⟩
   | .staatsangehoerige1999 => ⟨1999, 1, 13⟩
@@ -92,6 +106,13 @@ def Novelle.inkraft : Novelle → Datum
   | .bundesfinanzgericht2014 => ⟨2014, 1, 1⟩
   | .grobeFahrlaessigkeit2016 => ⟨2016, 1, 1⟩
   | .umsatzsteuerbetrug2019 => ⟨2019, 7, 23⟩
+  | .euro2002 => ⟨2002, 1, 1⟩
+  | .novelle2004 => ⟨2004, 6, 5⟩
+  | .mindestgeldstrafe2007 => ⟨2007, 12, 29⟩
+  | .milderung2018 => ⟨2018, 8, 15⟩
+  | .verjaehrung2023 => ⟨2023, 7, 22⟩
+  | .novelle2024 => ⟨2024, 7, 20⟩
+  | .zuschlag2026 => ⟨2026, 1, 1⟩
 
 /-- Gilt die Novelle am Tag `tag` schon? -/
 def seit (n : Novelle) (tag : Datum) : Bool := !Datum.lt tag n.inkraft
@@ -107,7 +128,14 @@ theorem novellen_grenztage :
     seit .novelle2011 ⟨2011, 1, 1⟩ = true ∧ seit .novelle2011 ⟨2010, 12, 31⟩ = false ∧
     seit .bundesfinanzgericht2014 ⟨2014, 1, 1⟩ = true ∧ seit .bundesfinanzgericht2014 ⟨2013, 12, 31⟩ = false ∧
     seit .grobeFahrlaessigkeit2016 ⟨2016, 1, 1⟩ = true ∧ seit .grobeFahrlaessigkeit2016 ⟨2015, 12, 31⟩ = false ∧
-    seit .umsatzsteuerbetrug2019 ⟨2019, 7, 23⟩ = true ∧ seit .umsatzsteuerbetrug2019 ⟨2019, 7, 22⟩ = false := by
+    seit .umsatzsteuerbetrug2019 ⟨2019, 7, 23⟩ = true ∧ seit .umsatzsteuerbetrug2019 ⟨2019, 7, 22⟩ = false ∧
+    seit .euro2002 ⟨2002, 1, 1⟩ = true ∧ seit .euro2002 ⟨2001, 12, 31⟩ = false ∧
+    seit .novelle2004 ⟨2004, 6, 5⟩ = true ∧ seit .novelle2004 ⟨2004, 6, 4⟩ = false ∧
+    seit .mindestgeldstrafe2007 ⟨2007, 12, 29⟩ = true ∧ seit .mindestgeldstrafe2007 ⟨2007, 12, 28⟩ = false ∧
+    seit .milderung2018 ⟨2018, 8, 15⟩ = true ∧ seit .milderung2018 ⟨2018, 8, 14⟩ = false ∧
+    seit .verjaehrung2023 ⟨2023, 7, 22⟩ = true ∧ seit .verjaehrung2023 ⟨2023, 7, 21⟩ = false ∧
+    seit .novelle2024 ⟨2024, 7, 20⟩ = true ∧ seit .novelle2024 ⟨2024, 7, 19⟩ = false ∧
+    seit .zuschlag2026 ⟨2026, 1, 1⟩ = true ∧ seit .zuschlag2026 ⟨2025, 12, 31⟩ = false := by
   decide +kernel
 
 /-! ## Fortgeltung alter Fassungen (§ 265) -/
