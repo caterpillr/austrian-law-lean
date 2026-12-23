@@ -125,8 +125,8 @@ theorem haftung_abs1_grenztage :
 /-- § 28 Abs 6 Satz 2: Wertersatz in Cent, für den ein Mitglied mit seinem privaten Vermögen haftet: der Anteil seiner Beteiligung (`anteil` von `nenner`) an dem Teil, den das Vermögen der Vereinigung nicht deckt (OGH 12 Os 50/95), abgerundet. Für Geldstrafen haftet es nie. -/
 def mitgliedAnteil (wertersatzCent gedecktCent anteil nenner : Nat) : Nat := (wertersatzCent - gedecktCent) * anteil / nenner
 
-/-- Wertersatz 9 000, Beteiligung ein Drittel: ohne Deckung 3 000; sind 3 000 gedeckt, 2 000; ist alles gedeckt, nichts. -/
-theorem mitglied_beispiel : mitgliedAnteil 9000 0 1 3 = 3000 ∧ mitgliedAnteil 9000 3000 1 3 = 2000 ∧ mitgliedAnteil 9000 9000 1 3 = 0 ∧ mitgliedAnteil 9000 9500 1 3 = 0 := by
+/-- Wertersatz 9 000, Beteiligung ein Drittel: ohne Deckung 3 000; sind 3 000 gedeckt, 2 000; ist alles gedeckt, nichts. Bei zwei Dritteln 4 000. -/
+theorem mitglied_beispiel : mitgliedAnteil 9000 0 1 3 = 3000 ∧ mitgliedAnteil 9000 3000 1 3 = 2000 ∧ mitgliedAnteil 9000 9000 1 3 = 0 ∧ mitgliedAnteil 9000 9500 1 3 = 0 ∧ mitgliedAnteil 9000 3000 2 3 = 4000 := by
   decide
 
 end AustrianLawLean.FinStrG.Haftung

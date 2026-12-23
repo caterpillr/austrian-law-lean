@@ -414,4 +414,10 @@ theorem ergebnis_grenztage :
     ergebnisAm { einlangen := tagNr 2014 10 1, entdeckung := .keineBekannte, schuld := .vorsatz } = some .straffrei ∧ ergebnisAm { einlangen := tagNr 2014 9 30, entdeckung := .keineBekannte, schuld := .vorsatz } = none := by
   decide +kernel
 
+/-- Randfälle: Eine Erleichterung für einen Monat verlängert nichts; am selben Tag zählt die Verfolgungshandlung gegen den Anzeiger; auch ein Cent offene Schuld muss gezahlt sein. -/
+theorem randfaelle_selbstanzeige :
+    let b : Selbstanzeige := { einlangen := 100, entdeckung := .keineBekannte, schuld := .vorsatz }
+    fristMonate (some 1) = 1 ∧ ergebnis { b with verfolgungshandlung := some 100 } = .nichtStraffrei .verfolgungshandlungGesetzt ∧ ergebnis { b with geschuldetCent := 1 } = .nichtStraffrei .zahlungFehlt := by
+  decide
+
 end AustrianLawLean.FinStrG.Selbstanzeige

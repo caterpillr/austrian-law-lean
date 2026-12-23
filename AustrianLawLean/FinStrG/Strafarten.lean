@@ -205,4 +205,8 @@ theorem entzug_faelle :
     entzugMoeglich true true true .nein .ja = .nein ∧ entzugMoeglich true true true .ja .nein = .nein ∧ entzugMoeglich true true true .ja .offen = .offen := by
   decide
 
+/-- **Befund:** Die Geldstrafe an Stelle der Freiheitsstrafe geht bis 500 000 Euro, ein Drittel der Geldstrafe, die § 39 Abs 3 neben der Freiheitsstrafe erlaubt (1,5 Millionen Euro). -/
+theorem ersatzgeldstrafe_ein_drittel : 3 * ersatzgeldstrafeHoechstCent = Strafrahmen.geldstrafeHoechstCent (.abgabenbetrug false) 0 := by
+  decide
+
 end AustrianLawLean.FinStrG.Strafarten

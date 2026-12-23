@@ -385,4 +385,11 @@ theorem beispiele_beginn :
     beginn { tatEnde := ⟨2021, 3, 15⟩, anspruchEntstehungsJahr := some 2023 } = tagNr 2023 12 31 := by
   decide
 
+/-- § 31 Abs 3 am Rand: Eine weitere Tat am Tag, an dem die Frist beginnt, sperrt. Eine weitere Tat, die schon unter der alten Frist gesperrt hat, hält die Tat auch über die Verlängerung vom 22. Juli 2023 hinweg offen. -/
+theorem folgetat_und_neue_frist :
+    let f (e : Datum) (n : Datum) : Tat := { tatEnde := e, behoerdeZustaendig := false, folgetat := some ⟨n, .ja, ⟨2030, 1, 1⟩⟩ }
+    let b : Tat := { f ⟨2018, 6, 30⟩ ⟨2020, 1, 1⟩ with art := .abgabenbetrug true }
+    verjaehrt (f ⟨2020, 6, 30⟩ ⟨2020, 6, 30⟩) ⟨2026, 12, 5⟩ = .nein ∧ verjaehrt b ⟨2023, 7, 1⟩ = .nein ∧ verjaehrt b ⟨2026, 12, 5⟩ = .nein ∧ verjaehrt b ⟨2029, 1, 1⟩ = .nein ∧ verjaehrt b ⟨2030, 1, 2⟩ = .ja := by
+  decide +kernel
+
 end AustrianLawLean.FinStrG.Verjaehrung

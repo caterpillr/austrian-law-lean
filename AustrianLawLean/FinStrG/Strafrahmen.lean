@@ -414,4 +414,12 @@ theorem beispiele_geldstrafe :
       [⟨10000000, .vorsatz⟩, ⟨5000000, .grobFahrlaessig⟩, ⟨2000000, .leichtFahrlaessig⟩] = 5000000 := by
   decide
 
+/-- Die festen Beträge und Dauern: §§ 16, 33 Abs 5, 39 Abs 3 und 15 Abs 3. Beim Abgabenbetrug hängt die Drohung von keinem Wertbetrag ab, deshalb gilt das Zehntel des § 23 Abs 4 nicht. -/
+theorem rahmen_feste_werte :
+    mindestgeldstrafeCent = 20 * 100 ∧ geldstrafeHoechstCent (.abgabenbetrug false) 0 = 1500000 * 100 ∧ geldstrafeHoechstCent (.abgabenbetrug true) 0 = 2500000 * 100 ∧
+    freiheitsstrafeHoechstMonate .hinterziehung .gericht = some (4 * 12) ∧ freiheitsstrafeHoechstMonate (.abgabenbetrug false) .gericht = some (5 * 12) ∧ freiheitsstrafeHoechstMonate (.abgabenbetrug true) .gericht = some (10 * 12) ∧
+    freiheitsstrafeHoechstMonate .hinterziehung .spruchsenatWertbetrag = some 3 ∧ freiheitsstrafeMindestMonate .hinterziehung = 0 ∧ freiheitsstrafeMindestMonate (.abgabenbetrug true) = 12 ∧
+    (Delikt.abgabenbetrug true).wertabhaengig = false ∧ wertbetrag .finanzordnungswidrigkeit51 [⟨100, .vorsatz⟩] = 0 := by
+  decide
+
 end AustrianLawLean.FinStrG.Strafrahmen

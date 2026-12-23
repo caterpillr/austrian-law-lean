@@ -215,4 +215,11 @@ def geschuldeterZuschlag (straffreiheit : Wertung) (zuschlag : Nat) : Option Nat
 theorem zuschlag_entfaellt : geschuldeterZuschlag .nein 500000 = some 0 ∧ geschuldeterZuschlag .ja 500000 = some 500000 ∧ geschuldeterZuschlag .offen 500000 = none := by
   decide
 
+/-- Die Grenze von 33 000 Euro in Summe vor 2026, auf den Cent: von 2011 an über mehrere Jahre, ab 20. Juli 2024 auch in einem Jahr. -/
+theorem summengrenze_33000 :
+    betragZulaessig ⟨2024, 7, 20⟩ [⟨2020, 3300000, true⟩] = true ∧ betragZulaessig ⟨2024, 7, 20⟩ [⟨2020, 3300001, true⟩] = false ∧
+    betragZulaessig ⟨2023, 3, 1⟩ [⟨2018, 1000000, true⟩, ⟨2019, 1000000, true⟩, ⟨2020, 1000000, true⟩, ⟨2021, 300000, true⟩] = true ∧
+    betragZulaessig ⟨2023, 3, 1⟩ [⟨2018, 1000000, true⟩, ⟨2019, 1000000, true⟩, ⟨2020, 1000000, true⟩, ⟨2021, 300001, true⟩] = false := by
+  decide +kernel
+
 end AustrianLawLean.FinStrG.Verkuerzungszuschlag
