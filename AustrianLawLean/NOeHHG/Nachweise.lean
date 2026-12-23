@@ -34,6 +34,9 @@ Zitate:
 * **§ 4 Abs 8 Satz 2:** „Durch den Abschluss einer eigenen Hundehaftpflichtversicherung oder als
   Einschluss im Rahmen einer Haushaltsversicherung oder in einer anderen gleichartigen Versicherung kann
   der Versicherungsverpflichtung entsprochen werden.“
+* **§ 13 Abs 6:** „Für Hunde, ausgenommen jene gemäß § 2 und § 3, die von einem Hundehalter oder einer
+  Hundehalterin bereits vor dem 1. Juni 2023 gehalten wurden, ist der Nachweis der Haftpflichtversicherung
+  gemäß den Bestimmungen des § 4 Abs. 8 bis zum 1. Juni 2025 der Gemeinde zu melden.“
 * **§ 13 Abs 7:** „Für Hunde gemäß § 2 und § 3, die von einem Hundehalter oder einer Hundehalterin bereits
   vor dem 1. Juni 2023 gehalten wurden, ist weiterhin eine ausreichende Haftpflichtversicherung gemäß § 4
   Abs. 5 in der Fassung vor LGBl. Nr. 56/2022 erforderlich. Diese ist bis 1. Juni 2025 an die Bestimmungen
@@ -71,10 +74,18 @@ modelliert. Übergang: § 13 Abs 7 (alte Listenhunde: Versicherung nach altem Re
 LVwG Niederösterreich 13. 8. 2026, LVwG-S-1455/001-2026, ECLI:AT:LVWGNI:2026:LVwG.S.1455.001.2026: »Aus
 § 10 Abs 1 Z 7 und § 4 Abs 8 NÖ HundehalteG ist nicht ableitbar, dass darunter auch ein Verstoß gegen eine
 Meldepflicht gegenüber der zuständigen Gemeinde fällt.« (`ohneVersicherungZ7`,
-`meldung_unerheblich`). Abgefragt (23. 12. 2026): `ris.py judikatur "NÖ HundehalteG §4" --gericht Lvwg`
-(8 Treffer), `… §3 --gericht Lvwg` (23 Treffer, nur 10 gezeigt und gelesen), `… §3` und `… §4 --gericht Vwgh` (1 und 0
-Treffer: VwGH Ra 2025/02/0162 betrifft den Tatbestand des § 3 Abs 1 Z 1, nicht die Fristen). In den
-gelesenen Treffern steht nichts zur Fristberechnung des § 3 oder zu §§ 5, 8 und 9 der Verordnung.
+`meldung_unerheblich`). Zweiter Rechtssatz derselben Entscheidung: »Ein Verstoß gegen § 13 Abs 6 NÖ HundehalteG ist
+nicht unter § 10 Abs 1 Z 7 NÖ HundehalteG zu subsumieren und es scheidet auch eine Subsumtion unter einen anderen
+Tatbestand des § 10 Abs 1 NÖ HundehalteG aus.« (`meldungAbs6`).
+
+Abgefragt (23. 12. 2026): `ris.py judikatur "NÖ HundehalteG §4" --gericht Lvwg` (8 Treffer), `… §3 --gericht Lvwg
+--anzahl 50` (alle 23 Treffer geholt: die neun Rechtssätze gelesen, in den 14 Entscheidungstexten die Stellen zu
+Frist, Monaten und Sachkunde), `… §3` und `… §4 --gericht Vwgh` (1 und 0 Treffer: VwGH Ra 2025/02/0162 betrifft den
+Tatbestand des § 3 Abs 1 Z 1, nicht die Fristen). Zum alten Recht: LVwG Niederösterreich 12. 8. 2021,
+LVwG-S-1065/001-2021, wendet die Sechsmonatsfrist für die Sachkunde bei einem neuen Halter eines schon als auffällig
+festgestellten Hundes ab dessen Anzeige der Haltung an und rechnet sie nach der Unterbrechung durch das
+COVID-19-Gesetz mit § 32 AVG (»bis Ende Oktober 2020«). Zur Verschiebung eines freien letzten Tags nach § 3 in der
+geltenden Fassung und zu §§ 5, 8 und 9 der Verordnung wurde darin nichts gefunden.
 
 ## Befunde
 
@@ -89,6 +100,9 @@ gelesenen Treffern steht nichts zur Fristberechnung des § 3 oder zu §§ 5, 8 u
   Die §§ 8 und 9 der Verordnung nennen nur diese, nicht die bloß auffälligen Hunde.
 * **Diensthunde und Jagdhunde (`ausnahme_keine_pflichten`):** Liegt eine Ausnahme des § 7 vor, verlangen
   §§ 2 bis 6 nichts.
+
+* **Die versäumte Meldung nach § 13 Abs 6 ist nicht strafbar (`meldung_abs6_nie_strafbar`,
+  LVwG-S-1455/001-2026).**
 
 **Lesarten:** (1) Das Ende der Fristen des § 3 und des § 13 Abs 10 ist der gleich bezeichnete Tag nach sechs
 bzw. drei Monaten (`Datum.plusMonate`); ob es bei einem freien Tag nach § 33 Abs 2 AVG oder Art 5 EuFrÜb
@@ -111,7 +125,8 @@ verlangt. Ob sie nachzuholen ist, lässt das Modell offen (`stunden`: `none` bei
 
 ## Nicht modelliert
 
-* Die Vorfassungen vor dem 1. Juni 2023, § 13 Abs 1 bis 3 und 9, die Meldung nach § 13 Abs 6 selbst.
+* Die Vorfassungen vor dem 1. Juni 2023, § 13 Abs 1 bis 3 und 9.
+* Der Wechsel des Halters eines schon als auffällig festgestellten Hundes (LVwG-S-1065/001-2021, siehe oben).
 * Ob eine Ausnahme nach § 7 vorliegt (Eingabe); ob der alte Hund nach § 13 Abs 5 ohne Meldung dennoch einen
   Sachkundenachweis braucht (`none`).
 * Die Strafen nach § 10 Abs 1 Z 2, 3, 18 und 19.
@@ -124,7 +139,7 @@ verlangt. Ob sie nachzuholen ist, lässt das Modell offen (`stunden`: `none` bei
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4, 13 NÖ Hundehaltegesetz und §§ 8, 9 NÖ Hundehalte-Sachkundeverordnung 2023 (Fristen für auffällige Hunde, Sachkunde für weitere Hunde, Form der Haftpflichtversicherung) | `monate_wie_nachweisfrist`, `allgemeine_nur_einmal`, `ohne_gefaehrdung_keine_erleichterung`, `ausnahme_keine_pflichten`
+-- Modultabelle: §§ 3, 4, 13 NÖ Hundehaltegesetz und §§ 8, 9 NÖ Hundehalte-Sachkundeverordnung 2023 (Fristen für auffällige Hunde, Sachkunde für weitere Hunde, Form der Haftpflichtversicherung) | `monate_wie_nachweisfrist`, `allgemeine_nur_einmal`, `ohne_gefaehrdung_keine_erleichterung`, `ausnahme_keine_pflichten`, `meldung_abs6_nie_strafbar`
 
 namespace AustrianLawLean.NOeHHG.Nachweise
 
@@ -422,7 +437,7 @@ def versicherungGenuegt (tag : Datum) (altListenhund altOhneListe ausgenommen : 
 
 /-- Fehlt die Summe, der eigene Name oder der aufrechte Bestand, ist die Antwort nein, auch wenn die
     Gleichartigkeit offen ist (nicht für alte Hunde im Übergang nach § 13 Abs 6). -/
-theorem mangel_schlaegt_offen (t : Datum) (a x : Bool) (v : Versicherung) (w : Wertung)
+theorem versicherung_mangel_schlaegt_offen (t : Datum) (a x : Bool) (v : Versicherung) (w : Wertung)
     (h : versicherungGenuegt t a false x v = some w)
     (m : v.summeCent < Fuehren.mindestsumme ∨ v.aufEigenenNamen = false ∨ v.aufrecht = false) : w = .nein := by
   have hb : (Fuehren.haftpflichtGenuegt v.summeCent && v.aufEigenenNamen && v.aufrecht) = false := by
@@ -455,6 +470,44 @@ example :
     versicherungGenuegt ⟨2025, 6, 2⟩ false true false v = some .ja ∧
     versicherungGenuegt ⟨2025, 6, 2⟩ false true false { v with summeCent := 0 } = some .offen ∧
     versicherungGenuegt ⟨2025, 6, 3⟩ false true false { v with summeCent := 0 } = some .nein := by
+  decide
+
+/-! ## § 13 Abs 6: Meldung des Versicherungsnachweises für alte Hunde ohne Liste -/
+
+/-- Stand einer Meldung nach § 13 Abs 6. -/
+structure Meldung where
+  /-- Wahrt die Meldung an diesem Tag die Frist? -/
+  rechtzeitig : Wertung
+  /-- Ist ein Verstoß gegen die Meldepflicht nach § 10 Abs 1 strafbar? -/
+  strafbar : Wertung
+  deriving DecidableEq, Repr
+
+/-- § 13 Abs 6 „bis zum 1. Juni 2025“: Der Nachweis wird der Gemeinde am Tag `gemeldetAm` gemeldet. Der 1. Juni 2025
+    ist ein Sonntag; ob die Frist deshalb auf den 2. Juni rückt, sagt der Text nicht (wie Lesart 3 zu Abs 7), darum
+    ist der 2. Juni `offen`. Ein Verstoß ist nach LVwG-S-1455/001-2026 nach keinem Tatbestand des § 10 Abs 1
+    strafbar. `none`: keine Meldepflicht nach Abs 6 (Hund nicht alt und ohne Liste, oder Ausnahme nach § 7). -/
+def meldungAbs6 (altOhneListe ausgenommen : Bool) (gemeldetAm : Datum) : Option Meldung :=
+  if altOhneListe && !ausgenommen then
+    some ⟨if Datum.le gemeldetAm ⟨2025, 6, 1⟩ then .ja else if Datum.le gemeldetAm ⟨2025, 6, 2⟩ then .offen else .nein,
+      .nein⟩
+  else none
+
+/-- Die versäumte Meldung bleibt eine Pflichtverletzung ohne Strafe: An keinem Tag ist sie strafbar. -/
+theorem meldung_abs6_nie_strafbar (a x : Bool) (t : Datum) (m : Meldung) (h : meldungAbs6 a x t = some m) :
+    m.strafbar = .nein := by
+  unfold meldungAbs6 at h
+  split at h
+  · cases h; rfl
+  · cases h
+
+/-- Beide Seiten des 1. Juni 2025 (Sonntag), und ohne Pflicht. -/
+example :
+    meldungAbs6 true false ⟨2025, 5, 31⟩ = some ⟨.ja, .nein⟩ ∧
+    meldungAbs6 true false ⟨2025, 6, 1⟩ = some ⟨.ja, .nein⟩ ∧
+    meldungAbs6 true false ⟨2025, 6, 2⟩ = some ⟨.offen, .nein⟩ ∧
+    meldungAbs6 true false ⟨2025, 6, 3⟩ = some ⟨.nein, .nein⟩ ∧
+    meldungAbs6 false false ⟨2025, 6, 1⟩ = none ∧
+    meldungAbs6 true true ⟨2025, 6, 1⟩ = none := by
   decide
 
 /-! ## § 10 Abs 1 Z 7: Meldung und Versicherung (LVwG-S-1455/001-2026) -/

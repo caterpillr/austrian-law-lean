@@ -151,7 +151,7 @@ Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „B
 
 `tools/mutiere.py`, `-j 1`, 22. Dezember 2026. Nach der Behebung der Review-Befunde die geänderten Definitionen (`erloschenDurchZeit`, `dauerZulaessig`, `maengel`, `tatsachenOk`, `zulaessigIn`): 35 Mutanten, 28 gültig, 28 getötet, 7 ungültig. Die übrigen Definitionen (Stand des Pakets): keine Überlebenden. Ohne brechenden Mutanten: `zulaessig_regime` und `verfall_mono` (Struktureigenschaften).
 
-23. Dezember 2026 (Issue #963), `-j 1`: `bauzinsZulaessig`, `maengel`, `tatsachenOk`, `keinMangelFeststehend`, `zulaessigIn`,
+23. Dezember 2026 (Issue #963), `-j 1`: `bauzinsZulaessig`, `maengel`, `tatsachenOk`, `keinListenmangelFeststehend`, `zulaessigIn`,
 `entschieden` (dieses Modul): 47 Mutanten, 39 gültig, 37 getötet, 2 überlebt, 8 ungültig. Die beiden Überlebenden vertauschen die Argumente von
 `Wertung.und` (kommutativ, gleichwertig). In `BauRG/Erloeschen.lean`: `tilgungsartPasst`, `pfandsicherheitErfuellt`: 17 Mutanten, alle getötet.
 
@@ -337,7 +337,7 @@ def tatsachenOk (f : Fassung) (b : Bestellung) : Bool :=
 /-- Kein Mangel der Liste `Mangel` steht fest (`maengel_leer_gdw`): Dauer und Bauzins sind nicht `nein`, ein Gebäudeteil ist
     nicht bejaht, die reinen Tatsachen passen. Offene Wertungen zählen nicht als Mangel. § 4 Abs 1 ist nicht geprüft: Auch ohne
     Mangel der Liste ist eine Bestellung mit auflösender Bedingung unzulässig (`zulaessigIn`). -/
-def keinMangelFeststehend (f : Fassung) (b : Bestellung) : Bool :=
+def keinListenmangelFeststehend (f : Fassung) (b : Bestellung) : Bool :=
   (dauerZulaessig f b.beginn b.ende != .nein) && (bauzinsZulaessig f b.bauzins != .nein) &&
     (b.nurTeilEinesGebaeudes != .ja) && tatsachenOk f b
 
@@ -360,8 +360,8 @@ def zulaessig (b : Bestellung) : Wertung :=
 
 /-! ## Sätze -/
 
-theorem maengel_leer_gdw (f : Fassung) (b : Bestellung) : maengel f b = [] ↔ keinMangelFeststehend f b = true := by
-  unfold maengel keinMangelFeststehend tatsachenOk
+theorem maengel_leer_gdw (f : Fassung) (b : Bestellung) : maengel f b = [] ↔ keinListenmangelFeststehend f b = true := by
+  unfold maengel keinListenmangelFeststehend tatsachenOk
   by_cases h1 : (dauerZulaessig f b.beginn b.ende != .nein) = true <;>
     by_cases h2 : (bauzinsZulaessig f b.bauzins != .nein) = true <;>
     by_cases h3 : verfallZulaessig b.verfallNachJahren = true <;>
@@ -371,11 +371,11 @@ theorem maengel_leer_gdw (f : Fassung) (b : Bestellung) : maengel f b = [] ↔ k
 
 /-- **Satz (feststehender Mangel schlägt offene Wertungen):** Steht in beiden Fassungen ein Mangel der Liste `Mangel` fest, ist das
     Ergebnis `nein`, wie auch immer die übrigen Wertungen stehen, auch `offen`. -/
-theorem mangel_schlaegt_offen (b : Bestellung) (ha : keinMangelFeststehend .alt b = false)
-    (hn : keinMangelFeststehend .neu b = false) : zulaessig b = Wertung.nein := by
-  have e : ∀ f, keinMangelFeststehend f b = false → zulaessigIn f b = Wertung.nein := by
+theorem mangel_schlaegt_offen (b : Bestellung) (ha : keinListenmangelFeststehend .alt b = false)
+    (hn : keinListenmangelFeststehend .neu b = false) : zulaessig b = Wertung.nein := by
+  have e : ∀ f, keinListenmangelFeststehend f b = false → zulaessigIn f b = Wertung.nein := by
     intro f h
-    unfold keinMangelFeststehend at h
+    unfold keinListenmangelFeststehend at h
     unfold zulaessigIn
     revert h
     cases dauerZulaessig f b.beginn b.ende <;> cases bauzinsZulaessig f b.bauzins <;> cases b.nurTeilEinesGebaeudes <;>
@@ -401,11 +401,11 @@ theorem zulaessig_ja_gdw (f : Fassung) (b : Bestellung) :
     Ausgang beschrieben (alles andere ist `nein`). -/
 theorem zulaessig_offen_gdw (f : Fassung) (b : Bestellung) :
     zulaessigIn f b = Wertung.offen ↔
-      (keinMangelFeststehend f b = true ∧ b.aufloesendeBedingung ≠ Wertung.ja ∧ b.weitererBeendigungsgrund ≠ Wertung.ja ∧
+      (keinListenmangelFeststehend f b = true ∧ b.aufloesendeBedingung ≠ Wertung.ja ∧ b.weitererBeendigungsgrund ≠ Wertung.ja ∧
         (dauerZulaessig f b.beginn b.ende = Wertung.offen ∨ bauzinsZulaessig f b.bauzins = Wertung.offen ∨
           b.nurTeilEinesGebaeudes = Wertung.offen ∨ b.aufloesendeBedingung = Wertung.offen ∨
           b.weitererBeendigungsgrund = Wertung.offen)) := by
-  unfold zulaessigIn keinMangelFeststehend
+  unfold zulaessigIn keinListenmangelFeststehend
   cases dauerZulaessig f b.beginn b.ende <;> cases bauzinsZulaessig f b.bauzins <;> cases b.nurTeilEinesGebaeudes <;>
     cases tatsachenOk f b <;> cases b.aufloesendeBedingung <;> cases b.weitererBeendigungsgrund <;>
     simp [Wertung.und, Wertung.nicht, Wertung.ofBool]

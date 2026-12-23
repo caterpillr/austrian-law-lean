@@ -179,33 +179,51 @@ def tilgungRechtzeitig (l : Lesart) (letzteRate erloschen : Datum) : Bool :=
   | .lax => Datum.le (Datum.plusJahre letzteRate 4) erloschen
   | .streng => Datum.le (Datum.plusJahre letzteRate 5) erloschen
 
-/-- § 7: Wie die Schuld berichtigt wird (Tatsache). Der Abstand zweier Leistungen ist in Monaten angegeben. -/
+/-- § 7: Der Abstand zweier Leistungen in angefangenen Monaten, mindestens eins: Ohne Abstand gibt es keine Zeitabschnitte,
+    darum ist null keine mögliche Eingabe. -/
+structure Abstand where
+  /-- Zahl der angefangenen Monate. -/
+  monate : Nat
+  /-- Mindestens ein Monat. -/
+  positiv : 0 < monate
+  deriving DecidableEq, Repr
+
+instance (n : Nat) : OfNat Abstand (n + 1) := ⟨⟨n + 1, Nat.succ_pos n⟩⟩
+
+/-- § 7: Wie die Schuld berichtigt wird (Tatsache). -/
 inductive Tilgungsart where
   /-- „durch die vereinbarten Annuitäten“. -/
-  | annuitaeten (abstandMonate : Nat)
+  | annuitaeten (abstandMonate : Abstand)
   /-- „durch gleichmäßige in Zeitabschnitten von höchstens einem Jahre fällige Ratenzahlungen“. -/
-  | gleichmaessigeRaten (abstandMonate : Nat)
+  | gleichmaessigeRaten (abstandMonate : Abstand)
   /-- Jede andere Tilgung (etwa endfällig in einem Betrag). -/
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 7: Ist die Tilgungsart eine der beiden des Wortlauts? Abstände in angefangenen Monaten (zwölf Monate und zwei Wochen zählen als 13), `0` steht für keinen Abstand. Gleichmäßige Raten bis zu zwölf Monaten Abstand: ja, darüber nein.
+/-- § 7: Ist die Tilgungsart eine der beiden des Wortlauts? Abstände in angefangenen Monaten (`Abstand`; zwölf Monate und zwei Wochen zählen als 13). Gleichmäßige Raten bis zu zwölf Monaten Abstand: ja, darüber nein.
     Annuitäten bis zu zwölf Monaten: ja. Annuitäten mit größerem Abstand: `offen` (die Jahresgrenze steht im Wortlaut nur bei den
     Raten; ob „Annuitäten“ jährliche Leistungen voraussetzt, ist nicht entschieden). Sonstige: nein. -/
 def tilgungsartPasst : Tilgungsart → Wertung
-  | .annuitaeten n => if n ≤ 12 then .ja else .offen
-  | .gleichmaessigeRaten n => Wertung.ofBool (decide (n ≤ 12))
+  | .annuitaeten n => if n.monate ≤ 12 then .ja else .offen
+  | .gleichmaessigeRaten n => Wertung.ofBool (decide (n.monate ≤ 12))
   | .sonstige => .nein
 
 /-- **Satz (jeder Abstand über einem Jahr):** Annuitäten sind dann `offen`, gleichmäßige Raten `nein`. -/
-theorem abstand_ueber_jahr (n : Nat) (h : 12 < n) :
+theorem abstand_ueber_jahr (n : Abstand) (h : 12 < n.monate) :
     tilgungsartPasst (.annuitaeten n) = .offen ∧ tilgungsartPasst (.gleichmaessigeRaten n) = .nein := by
-  have h' : ¬ n ≤ 12 := Nat.not_le.2 h
+  have h' : ¬ n.monate ≤ 12 := Nat.not_le.2 h
   simp [tilgungsartPasst, h', Wertung.ofBool]
 
 /-- Beispiel: 24 Monate. -/
 example : tilgungsartPasst (.annuitaeten 24) = .offen ∧ tilgungsartPasst (.gleichmaessigeRaten 24) = .nein :=
   abstand_ueber_jahr 24 (by decide)
+
+/-- Grenzen: null Monate gibt es nicht; ein und zwölf Monate genügen; dreizehn sind bei Annuitäten `offen`, bei Raten `nein`. -/
+example : (¬ ∃ a : Abstand, a.monate = 0) ∧
+    tilgungsartPasst (.annuitaeten 1) = .ja ∧ tilgungsartPasst (.gleichmaessigeRaten 1) = .ja ∧
+    tilgungsartPasst (.annuitaeten 12) = .ja ∧ tilgungsartPasst (.gleichmaessigeRaten 12) = .ja ∧
+    tilgungsartPasst (.annuitaeten 13) = .offen ∧ tilgungsartPasst (.gleichmaessigeRaten 13) = .nein :=
+  ⟨fun ⟨a, h⟩ => Nat.lt_irrefl 0 (h ▸ a.positiv), by decide⟩
 
 /-- § 7: Das Pfandrecht ist als gesetzmäßig sicher anzusehen, wenn (1) die Belastung nicht die Hälfte des Wertes des
     Baurechtes übersteigt (`2 · belastung ≤ wert`, Beträge in Cent), (2) die Schuld durch die vereinbarten Annuitäten oder durch

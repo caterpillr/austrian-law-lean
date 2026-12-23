@@ -16,8 +16,7 @@ open NOeHHG.Fuehren NOeHHG.FuehrenAllaussagen
     Hund. Genügt das als Nachweis?
     **Antwort:** Nein. § 4 Abs 8 NÖ Hundehaltegesetz verlangt eine Mindestversicherungssumme von 725 000 Euro
     pro Hund; schon 724 999,99 Euro genügen nicht. Als Summe genügen 725 000 Euro und jede höhere, sofern die
-    Versicherung auf Ihren Namen lautet, je Hund gilt, Personen- und Sachschäden deckt und aufrechterhalten wird
-    (diese Voraussetzungen sind nicht modelliert). -/
+    Versicherung auf Ihren Namen lautet, je Hund gilt, Personen- und Sachschäden deckt und aufrechterhalten wird. -/
 theorem frage_haftpflicht_700000 :
     haftpflichtGenuegt 70000000 = false ∧ haftpflichtGenuegt 72500000 = true ∧
     haftpflichtGenuegt 72499999 = false := by

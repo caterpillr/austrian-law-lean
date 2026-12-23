@@ -43,7 +43,7 @@ theorem frage_bauzins_wertsicherung :
 open BauRG.Bestellung in
 /-- **Frage:** Wir streiten, ob die Staffelklausel in unserem Baurechtsvertrag das Ausmaß des Bauzinses bestimmt genug regelt. Ist
     die Bestellung dann zulässig?
-    **Antwort:** Offen, solange nicht entschieden ist, ob das Ausmaß bestimmt ist (§ 3 Abs 2 BauRG; im Modell eine `Wertung`). Hängt
+    **Antwort:** Offen, solange nicht entschieden ist, ob das Ausmaß bestimmt ist (§ 3 Abs 2 BauRG). Hängt
     das Ausmaß zugleich am Wert von Grund und Boden, ist die Antwort schon jetzt Nein. Angenommen ist ein sonst einwandfreier
     Vertrag ab dem 1. Juli 1990. -/
 theorem frage_bauzins_bestimmt :

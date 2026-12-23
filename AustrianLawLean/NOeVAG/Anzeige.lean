@@ -60,9 +60,9 @@ Inkrafttreten von § 8 Abs 2 und 3 und § 14 Abs 1 Z 8a (2018), nicht die modell
   über 50 000 Besucher hat (`musikfestival_landesregierung`, `musikfestival_grenze`); die Grenze zur Bezirksverwaltungsbehörde ist `besucher_grenze`.
 * **Die Nachreichung liegt näher am Beginn als die Anmeldung.** Für jede Stelle endet die Nachreichungsfrist
   später als die Anmeldefrist, also näher am Veranstaltungsbeginn (`nachreichung_spaeter_als_anmeldung`).
-* **Grenzen beidseitig:** 28 Tage bei der Gemeinde, 56 Tage bei den übrigen Stellen (`gemeinde_frist_grenze`,
-  `bezirk_frist_grenze`, `landesregierung_frist_grenze`).
-* **Endet die Rückrechnung an einem freien Tag, ist es am Beispiel nach dem vorangehenden nicht freien Tag bis einschließlich des rechnerischen Tags offen.** Ein Nein gibt es erst nach dem rechnerischen
+* **Grenzen beidseitig:** 28 Tage bei der Gemeinde, 56 Tage bei den übrigen Stellen (`gemeinde_tageszahl_grenze`,
+  `bezirk_tageszahl_grenze`, `landesregierung_tageszahl_grenze`; diese drei zählen nur Tage, mit Kalenderdaten siehe unten).
+* **Ist der rechnerische letzte Tag frei, so ist eine Anmeldung nach dem vorangehenden nicht freien Tag und bis zum rechnerischen Tag offen** (Beispiel `anmeldung_am_samstag`). Ein Nein gibt es erst nach dem rechnerischen
   Tag (`anmeldung_am_nein_iff`), ein Ja nie nach ihm (`anmeldung_am_ja`); Grenzfall: `anmeldung_am_samstag`.
 
 ## Annahmen und Lesarten
@@ -94,7 +94,7 @@ Inkrafttreten von § 8 Abs 2 und 3 und § 14 Abs 1 Z 8a (2018), nicht die modell
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 4, 12, 14 NÖ Veranstaltungsgesetz | `zustaendigkeit`, `gemeinde_frist_grenze`, `ueber_3000_nicht_gemeinde`
+-- Modultabelle: §§ 4, 12, 14 NÖ Veranstaltungsgesetz | `zustaendigkeit`, `gemeinde_tageszahl_grenze`, `anmeldung_am_samstag`, `ueber_3000_nicht_gemeinde`
 
 namespace AustrianLawLean.NOeVAG.Anzeige
 
@@ -167,19 +167,19 @@ rechnerische letzte Tag ein freier Tag ist, sieht diese Funktion nicht; mit Kale
 def anmeldungRechtzeitig (s : Stelle) (tage : Nat) : Bool :=
   decide (anmeldefristTage s ≤ tage)
 
-/-- § 4 Abs 2, Gemeinde: am 28. Tag vor Beginn noch rechtzeitig, am 27. Tag nicht mehr. -/
-theorem gemeinde_frist_grenze :
+/-- § 4 Abs 2, Gemeinde, nur die Zahl der Tage (freie Tage bleiben außer Betracht): am 28. Tag vor Beginn reicht sie, am 27. nicht. -/
+theorem gemeinde_tageszahl_grenze :
     anmeldungRechtzeitig .gemeinde 28 = true ∧ anmeldungRechtzeitig .gemeinde 27 = false := by
   decide
 
-/-- § 4 Abs 2, Landesregierung (wie die übrigen Stellen, „sonst spätestens acht Wochen“): am 56. Tag noch rechtzeitig,
-am 55. nicht mehr. -/
-theorem landesregierung_frist_grenze :
+/-- § 4 Abs 2, Landesregierung (wie die übrigen Stellen, „sonst spätestens acht Wochen“), nur die Zahl der Tage: am 56. Tag
+reicht sie, am 55. nicht. -/
+theorem landesregierung_tageszahl_grenze :
     anmeldungRechtzeitig .landesregierung 56 = true ∧ anmeldungRechtzeitig .landesregierung 55 = false := by
   decide
 
-/-- § 4 Abs 2, Bezirksverwaltungsbehörde: am 56. Tag vor Beginn noch rechtzeitig, am 55. nicht mehr. -/
-theorem bezirk_frist_grenze :
+/-- § 4 Abs 2, Bezirksverwaltungsbehörde, nur die Zahl der Tage: am 56. Tag vor Beginn reicht sie, am 55. nicht. -/
+theorem bezirk_tageszahl_grenze :
     anmeldungRechtzeitig .bezirksverwaltungsbehoerde 56 = true ∧
       anmeldungRechtzeitig .bezirksverwaltungsbehoerde 55 = false := by
   decide
