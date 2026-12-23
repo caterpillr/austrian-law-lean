@@ -34,7 +34,11 @@
         "AustrianLawLean/ForstG/WaldAllaussagen.lean",
         "AustrianLawLean/ForstG/Waldboden.lean"
       ],
-      "notiz": "Fassung seit 16.7.2004: Neubewaldung durch Naturverjüngung und Aufforstung"
+      "notiz": "Fassung seit 16.7.2004: Neubewaldung durch Naturverjüngung und Aufforstung",
+      "historisch": [
+        "NOR12132133",
+        "NOR40029260"
+      ]
     },
     {
       "kurz": "ForstG",
@@ -216,6 +220,22 @@
     {
       "gesichtet": [],
       "norm": "ForstG 1975 §1a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ForstG/Waldboden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ForstG 1975 §1 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ForstG/Waldboden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ForstG 1975 §1 Abs3",
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/ForstG/Waldboden.lean"

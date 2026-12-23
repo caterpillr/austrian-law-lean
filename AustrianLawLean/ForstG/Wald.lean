@@ -4,7 +4,7 @@ import AustrianLawLean.Grundlagen.Datum
 /-!
 # Forstgesetz 1975: Waldbegriff und Neubewaldung (§§ 1a, 4)
 
-Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975: § 1a (`NOR40256546`), § 4 (`NOR40054054`). Die Liste der Bestimmungen des Gesetzes in der Fassung vom
+Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975: § 1a (`NOR40256546`), § 4 (`NOR40054054`). **Geltungsbeginn:** § 1a seit 1. Juni 2002 (§ 179 Abs 5a, BGBl. I Nr. 59/2002); § 4 (Aufforstung nach zehn Jahren, Ersatz- und geförderte Aufforstung) seit 1. Jänner 1976, die Naturverjüngung mit der Höhe von 3 m seit 1. Juni 2002. Für frühere Stichtage gibt `neubewaldungUnterliegt` `none`. Die Liste der Bestimmungen des Gesetzes in der Fassung vom
 1. Jänner 2030 (`--datum 2030-01-01`) trägt dieselben Dokumentnummern; eine kundgemachte künftige Fassung gibt es nicht.
 
 Zitate:
@@ -124,9 +124,10 @@ inductive Entstehung where
   | gefoerderteAufforstung (ausgezahlt hochlage : Bool) (wachstumsperioden : Nat) (ausreichendePflanzenzahl keineGefaehrdung : Bool)
   deriving DecidableEq, Repr
 
-/-- § 4 ForstG: Unterliegt die Grundfläche am Tag `heute` den Bestimmungen des Gesetzes? `mindesthoehe` ist die Höhe für die Naturverjüngung in Zentimetern (300, oder die für die Baumart festgelegte, Abs 1a). -/
-def neubewaldungUnterliegt (e : Entstehung) (mindesthoeheCm : Nat) (heute : Datum) : Bool :=
-  match e with
+/-- § 4 ForstG: Unterliegt die Grundfläche am Tag `heute` den Bestimmungen des Gesetzes? `mindesthoehe` ist die Höhe für die Naturverjüngung in Zentimetern (300, oder die für die Baumart festgelegte, Abs 1a).
+    `none`: vor dem Geltungsbeginn (1. Jänner 1976; für die Naturverjüngung mit der Höhe von 3 m 1. Juni 2002). -/
+def neubewaldungUnterliegt (e : Entstehung) (mindesthoeheCm : Nat) (heute : Datum) : Option Bool :=
+  if Datum.lt heute (match e with | .naturverjuengung _ _ => ⟨2002, 6, 1⟩ | _ => ⟨1976, 1, 1⟩) then none else some <| match e with
   | .aufforstung d => Datum.lt (Datum.plusJahre d 10) heute
   | .naturverjuengung u h => decide (50 ≤ u) && decide (mindesthoeheCm ≤ h)
   | .ersatzaufforstung w p g => Wiederbewaldung.verjuengungGesichert w p g
@@ -162,21 +163,21 @@ theorem ausnahmen_grenzen :
 
 /-- Die Aufforstung vom 15. April 2020 unterliegt dem Gesetz erst nach Ablauf der zehn Jahre, also nicht am 15. April 2030, aber am 16. April 2030 (§ 4 Abs 1 Z 1). Beide Ausgänge kommen vor. -/
 theorem aufforstung_nach_zehn_jahren :
-    neubewaldungUnterliegt (.aufforstung ⟨2020, 4, 15⟩) 300 ⟨2030, 4, 15⟩ = false ∧
-    neubewaldungUnterliegt (.aufforstung ⟨2020, 4, 15⟩) 300 ⟨2030, 4, 16⟩ = true := by decide
+    neubewaldungUnterliegt (.aufforstung ⟨2020, 4, 15⟩) 300 ⟨2030, 4, 15⟩ = some false ∧
+    neubewaldungUnterliegt (.aufforstung ⟨2020, 4, 15⟩) 300 ⟨2030, 4, 16⟩ = some true := by decide
 
 /-- Die Naturverjüngung unterliegt dem Gesetz mit mindestens 50 % Überschirmung und 3 m Höhe (§ 4 Abs 1 Z 2): 50 % und 300 cm genügen, 49 % oder 299 cm nicht; mit einer festgelegten Höhe von 250 cm genügen auch 250 cm (Abs 1a). -/
 theorem naturverjuengung_grenzen :
-    neubewaldungUnterliegt (.naturverjuengung 50 300) 300 ⟨2026, 12, 9⟩ = true ∧ neubewaldungUnterliegt (.naturverjuengung 49 300) 300 ⟨2026, 12, 9⟩ = false ∧
-    neubewaldungUnterliegt (.naturverjuengung 50 299) 300 ⟨2026, 12, 9⟩ = false ∧ neubewaldungUnterliegt (.naturverjuengung 50 250) 250 ⟨2026, 12, 9⟩ = true := by decide
+    neubewaldungUnterliegt (.naturverjuengung 50 300) 300 ⟨2026, 12, 9⟩ = some true ∧ neubewaldungUnterliegt (.naturverjuengung 49 300) 300 ⟨2026, 12, 9⟩ = some false ∧
+    neubewaldungUnterliegt (.naturverjuengung 50 299) 300 ⟨2026, 12, 9⟩ = some false ∧ neubewaldungUnterliegt (.naturverjuengung 50 250) 250 ⟨2026, 12, 9⟩ = some true := by decide
 
 /-- Ersatzaufforstung und geförderte Aufforstung (§ 4 Abs 2 und 3): Eine Ersatzaufforstung ist Wald erst nach Sicherung (drei Wachstumsperioden); eine geförderte Aufforstung mit Auszahlung sofort, in Hochlagen erst nach Sicherung. -/
 theorem ersatz_und_foerderung :
-    neubewaldungUnterliegt (.ersatzaufforstung 2 true true) 300 ⟨2026, 12, 9⟩ = false ∧ neubewaldungUnterliegt (.ersatzaufforstung 3 true true) 300 ⟨2026, 12, 9⟩ = true ∧
-    neubewaldungUnterliegt (.gefoerderteAufforstung true false 0 false false) 300 ⟨2026, 12, 9⟩ = true ∧
-    neubewaldungUnterliegt (.gefoerderteAufforstung true true 1 true true) 300 ⟨2026, 12, 9⟩ = false ∧
-    neubewaldungUnterliegt (.gefoerderteAufforstung true true 3 true true) 300 ⟨2026, 12, 9⟩ = true ∧
-    neubewaldungUnterliegt (.gefoerderteAufforstung false false 5 true true) 300 ⟨2026, 12, 9⟩ = false := by decide
+    neubewaldungUnterliegt (.ersatzaufforstung 2 true true) 300 ⟨2026, 12, 9⟩ = some false ∧ neubewaldungUnterliegt (.ersatzaufforstung 3 true true) 300 ⟨2026, 12, 9⟩ = some true ∧
+    neubewaldungUnterliegt (.gefoerderteAufforstung true false 0 false false) 300 ⟨2026, 12, 9⟩ = some true ∧
+    neubewaldungUnterliegt (.gefoerderteAufforstung true true 1 true true) 300 ⟨2026, 12, 9⟩ = some false ∧
+    neubewaldungUnterliegt (.gefoerderteAufforstung true true 3 true true) 300 ⟨2026, 12, 9⟩ = some true ∧
+    neubewaldungUnterliegt (.gefoerderteAufforstung false false 5 true true) 300 ⟨2026, 12, 9⟩ = some false := by decide
 
 /-- Ein gemeldeter Kurzumtrieb mit Umtriebszeit bis 30 Jahren ist kein Wald; ohne Meldung findet § 4 Anwendung (§ 1a Abs 5): Mit Meldung trifft die Ausnahme zu, ohne Meldung nicht. -/
 theorem kurzumtrieb_gemeldet :

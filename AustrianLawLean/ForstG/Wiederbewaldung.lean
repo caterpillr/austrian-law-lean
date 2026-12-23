@@ -5,6 +5,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, geltende Fassung am 9. Dezember 2026, CC BY 4.0. Forstgesetz 1975 (ForstG), BGBl. Nr. 440/1975: § 13 (`NOR40029310`), § 16 (`NOR40172729`), § 82 (`NOR12132213`), § 85 Abs 1 lit a (`NOR40029341`). Die Liste der Bestimmungen des Gesetzes in der
 Fassung vom 1. Jänner 2030 (`--datum 2030-01-01`) trägt dieselben Dokumentnummern; eine kundgemachte künftige Fassung gibt es nicht.
 
+**Geltungsbeginn:** § 82 gilt seit 1. Jänner 1976 (§ 179 Abs 1; die Funktionen zum Kahlhieb haben keinen Stichtag).
+
 Zitate:
 * **§ 13 Abs 1 und 2 ForstG:** „Der Waldeigentümer hat Kahlflächen und Räumden, im Schutzwald nach Maßgabe des § 22 Abs. 3, mit standortstauglichem Vermehrungsgut forstlicher Holzgewächse rechtzeitig wiederzubewalden.“
   „Die Wiederbewaldung gilt als rechtzeitig, wenn die hiezu erforderlichen Maßnahmen (Saat oder Pflanzung) bis längstens Ende des fünften, dem Entstehen der Kahlfläche oder Räumde nachfolgenden Kalenderjahres ordnungsgemäß
@@ -206,6 +208,9 @@ example : erreichtSchwelleLitA 6010 = true := grosskahlhieb_erreicht_schwelle 10
 theorem untergrenze_offen :
     istGrosskahlhieb 8 625 5000 = true ∧ grosskahlhiebStand 8 625 5000 = .offen ∧ grosskahlhiebStand 1 601 601 = .offen ∧
     grosskahlhiebStand 8 626 5008 = .ja ∧ grosskahlhiebStand 8 600 4800 = .nein := by decide
+
+/-- Die Flächenschwelle des § 85 Abs 1 lit a („ab einer Größe von einem halben Hektar“) beginnt bei genau 5 000 m²: 4 999 m² erreichen sie nicht. -/
+theorem schwelle_litA_grenzen : erreichtSchwelleLitA 4999 = false ∧ erreichtSchwelleLitA 5000 = true := by decide
 
 /-- Offen ist bei Rechtecken in ganzen Metern nur ein schmaler Streifen: höchstens 8 m breit und länger als 600 m (für alle Maße). -/
 theorem offen_nur_schmale_streifen (b l : Nat) (h : grosskahlhiebStand b l (b * l) = .offen) : b ≤ 8 ∧ 600 < l := by
