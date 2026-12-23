@@ -462,7 +462,8 @@
       "dateien": [
         "AustrianLawLean/ASVG/BemessungUnfall.lean",
         "AustrianLawLean/ASVG/Versehrtenrente.lean",
-        "AustrianLawLean/Faelle/Wegunfall.lean"
+        "AustrianLawLean/Faelle/Wegunfall.lean",
+        "AustrianLawLean/Praxisfaelle/ASVGKinderzuschuss.lean"
       ]
     },
     {
@@ -784,6 +785,38 @@
       "historisch": [
         "NOR40088141",
         "NOR40181329"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "207",
+      "dokumentnummer": "NOR40021970",
+      "hash": "sha256:aa76ce671c15e1923c61f3eb6ec40ab7f90e97d30afd17d5c540c9ca5c607696",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/ASVGKinderzuschuss.lean"
+      ],
+      "historisch": [
+        "NOR12093701"
+      ]
+    },
+    {
+      "kurz": "ASVG",
+      "gesetzesnummer": "10008147",
+      "art": "§",
+      "nummer": "205a",
+      "dokumentnummer": "NOR40016392",
+      "hash": "sha256:1bee355a7268489827445e989e88b61d26289df1c35156af84cdb8e3cfceb737",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/Praxisfaelle/ASVGKinderzuschuss.lean"
+      ],
+      "historisch": [
+        "NOR12093699"
       ]
     }
   ],
