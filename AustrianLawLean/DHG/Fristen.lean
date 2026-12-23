@@ -25,7 +25,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Geltungsbeginn
 
-§ 6 DHG (`NOR12095209`) steht unverändert seit dem 24. April 1965. Auf Schadensfälle, die vor dem Inkrafttreten des Gesetzes eingetreten sind, sind die bisherigen Bestimmungen anzuwenden (Art II Abs 1, `NOR12095211`); die Funktionen dieses Moduls setzen einen späteren Schadensfall voraus. Art II der Novelle 1983 (`NOR12161161`)
+§ 6 DHG (`NOR12095209`) steht unverändert seit dem 24. April 1965. Auf Schadensfälle, die vor dem Inkrafttreten des Gesetzes eingetreten sind, sind die bisherigen Bestimmungen anzuwenden (Art II Abs 1, BGBl. Nr. 80/1965); die Funktionen dieses Moduls setzen einen späteren Schadensfall voraus. Art II der Novelle 1983 (BGBl. Nr. 169/1983)
 betrifft nur die §§ 2 bis 4.
 
 ## Rechtsprechung
