@@ -14,7 +14,7 @@ Köpfen der neun Querschnitte (`WrBO.Querschnitt`, `NOeBO.Querschnitt`, `OoeBauO
 `KBO.Querschnitt`, `BgldBauG.Querschnitt`); bewiesen wird eine Eigenschaft ihrer Modelle, nicht des
 Gesetzes selbst.
 
-Fassung: wie in den neun Querschnitten (RIS, Landesrecht, geltende Fassung am 4. Dezember 2026). Die Dokumentnummern der Bestimmungen zum Gartenhaus
+Fassung: wie in den neun Querschnitten (RIS, Landesrecht, geltende Fassung am 4. Dezember 2026; Steiermark und Burgenland am 23. Dezember 2026). Die Dokumentnummern der Bestimmungen zum Gartenhaus
 (Wien § 62a `LWI40018196`, Niederösterreich §§ 15 und 17 `LNO40085453` und `LNO40085455`, Oberösterreich §§ 25 und 26 `LOO40025038` und `LOO40025040`,
 Salzburg § 2 `LSB40029650`, Steiermark § 21 `LST40035841`, Tirol § 28 `LTI40055071`, Vorarlberg § 19 `LVB40009319`, Kärnten § 7 `LKT40020954`,
 Burgenland § 16 `LBG40020734`) waren am 13. Dezember 2026 unverändert.
@@ -49,7 +49,7 @@ Häuschen `none` hat (Burgenland über 20 m²), sagt `kleiner_nie_strenger` dahe
   aber nur, wenn die Abstandsflächen eingehalten werden. Sonst weiß das Modell für das kleinere
   Häuschen keine Antwort (`none`), für das größere weiter die Bewilligung: Das ist keine
   Aussage des Gesetzes, sondern eine Lücke des Modells (`StmkBauG.meldung`): Nach VwGH 2003/06/0064 ist
-  die bloß gemeldete Hütte dann vorschriftswidrig (`StmkBauG.meldungVerletztAbstand`), ein Verfahren nennt
+  die bloß gemeldete Hütte dann vorschriftswidrig (`StmkBauG.meldungVerletztAbstandFestgestellt`), ein Verfahren nennt
   das Modell dafür nicht. Ohne die Voraussetzung ist
   die Aussage also falsch.
 * **Die Ordnung ist echt (`strenger_beispiel`):** An drei Grenzen (Wien, Salzburg, Kärnten) wird das

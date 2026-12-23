@@ -21,7 +21,7 @@ Gesetzes selbst. Die Grenzwerte selbst sind in den Querschnitten belegt; hier we
 genau-dann-wenn-Sätze über alle Grundflächen ausgewiesen (Ausweis der Querschnitt-Definitionen: die
 Sätze entfalten sie und zeigen die Grenze, ohne Neues zu behaupten).
 
-Fassung: wie in den neun Querschnitten (RIS, Landesrecht, geltende Fassung am 4. Dezember 2026).
+Fassung: wie in den neun Querschnitten (RIS, Landesrecht, geltende Fassung am 4. Dezember 2026; Steiermark und Burgenland am 23. Dezember 2026).
 
 ## Befunde
 
