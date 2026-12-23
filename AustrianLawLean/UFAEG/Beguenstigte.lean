@@ -29,37 +29,59 @@ nichts verzeichnet ist.
 
 ## Befunde
 
-* **Ausschluss schlägt offen** (`unterhalt_schlaegt_offen`): Wird Unterhalt oder Unterhaltsvorschuss geleistet,
-  ist die Zuwendung `nein`, auch wenn die Aussichtslosigkeit nach § 2 Z 3 außerhalb der „jedenfalls“-Fälle offen
-  ist. Die Tatfrage (geleistet oder nicht) entscheidet vor der Rechtsfrage.
-* **Aussichtslosigkeit und Unzumutbarkeit** (`aussichtslos`, `unzumutbar`): In den „jedenfalls“-Fällen des
-  Gesetzes ist die Voraussetzung erfüllt (`.ja`); sonst entscheidet die Eingabe `aussichtslosSonst` bzw.
-  `unzumutbarSonst`, deren Voreinstellung `.offen` ist. Die Abgrenzung außerhalb der „jedenfalls“-Fälle ist
-  eine offene Lesart des Wortlauts (Eingabe, nicht im Code entschieden).
-* **Kindeseigenschaft nach Altersgrenzen** (`kindGilt`, `erstausbildung_grenze_19`): Die Ausbildung verlängert die
-  Kindeseigenschaft nur bis zur Vollendung des 19. Lebensjahres. Das Alter wird in vollendeten Lebensjahren nach
-  § 903 ABGB gerechnet (`Grundlagen.Lebensalter.lebensalter`); der Tag vor und der Tag des 19. Geburtstags
-  liegen beide Seiten der Grenze.
-* **Aufenthalt** (`Aufenthalt`): Die Stufen der Z 3 sind eigene Tatsachen. Die Ausnahme für Aufenthaltsbewilligungen
-  nach § 8 Abs 1 Z 12 NAG ist eine eigene Eingabe.
+* **Volljährige Kinder brauchen keine Obsorge** (`kindGilt`, `volljaehrig_ohne_obsorge`): § 2 Z 2 Satz 1 verlangt die
+  Zuständigkeit für Obsorge oder Pflege und Erziehung bei den minderjährigen Kindern; nach dem 18. Lebensjahr besteht
+  die Kindeseigenschaft unter den Bedingungen des Satz 2 fort. So auch die ErläutRV 503 BlgNR XXVIII. GP, ‚Zu § 2‘.
+* **Waisen ohne Wartezeit** (`waise_ohne_pension_ja`): § 4 Abs 2 Z 2 ist eine eigene Alternative neben Z 1; liegt sie
+  vor, bleiben die Leistungen aus, ohne dass Aussichtslosigkeit oder Unzumutbarkeit geprüft werden.
+* **Ausschluss schlägt offen** (`unterhalt_schlaegt_offen`): Wird Unterhalt oder Unterhaltsvorschuss geleistet (und
+  liegt Z 2 nicht vor), ist das Ergebnis `nein`, auch wenn Aussichtslosigkeit und Unzumutbarkeit offen sind.
+* **Aussichtslosigkeit und Unzumutbarkeit** (`aussichtslos`, `unzumutbar`): In den „jedenfalls“-Fällen ist die
+  Voraussetzung erfüllt (`.ja`); sonst entscheidet die Eingabe `aussichtslosSonst` bzw. `unzumutbarSonst`.
+* **Altersgrenzen** (`erstausbildung_grenze_19`): Die Ausbildung verlängert die Kindeseigenschaft nur bis zur
+  Vollendung des 19. Lebensjahres; der Tag vor und der Tag des 19. Geburtstags liegen beiderseits der Grenze.
+
+## Spannungen
+
+### Ausbildung nach Volljährigkeit: die Materialien nennen einen Beginn vor dem 18. Lebensjahr
+**Art:** Materialien
+
+**Wortlaut:** § 2 Z 2 UFG-AE: „wenn und solange sich das Kind in einer zielstrebig verfolgten Schul- oder
+Berufsausbildung zur Absolvierung einer Erstausbildung befindet“ (NOR40278806)
+
+**Materialien:** ErläutRV 503 BlgNR XXVIII. GP, ‚Zu § 2‘: ‚Gleiches soll für die Dauer einer – vor dem 18. Lebensjahr –
+begonnenen Schul- oder Berufsausbildung oder bis zum Abschluss einer Erstausbildung gelten‘.
+
+**Modell:** folgt dem Wortlaut; ein Beginn vor dem 18. Lebensjahr wird nicht verlangt (`Kind.erstausbildung`).
+
+### Unzumutbarkeit: die Materialien nennen mehr ‚jedenfalls‘-Fälle als der Text
+**Art:** Materialien
+
+**Wortlaut:** § 2 Z 4 UFG-AE: „wenn glaubhaft gemacht werden kann, dass die Rechtsverfolgung die Gefahr von Gewalt
+durch die Unterhaltsschuldnerin bzw. den Unterhaltsschuldner nach sich ziehen würde“ (NOR40278806)
+
+**Materialien:** ErläutRV 503 BlgNR XXVIII. GP, ‚Zu § 2‘: ‚jedenfalls dann, wenn die alleinerziehende Person bereits Gewalt
+durch die Unterhaltsschuldnerin bzw. den Unterhaltsschuldner erfahren hat‘ (ferner die Angst, erst das Einschreiten
+könne Gewalt auslösen, und Strafverfahren mit Anspruch auf Prozessbegleitung nach § 66b StPO).
+
+**Modell:** `ja` aus dem Text nur bei `Fall.gewaltGlaubhaft`; weitere Fälle der Materialien sind in
+`Fall.unzumutbarSonst` einzugeben.
 
 ## Nicht modelliert
 
-* § 2 Z 2 zweiter Satz, Behinderung: Der Nachweis (§ 8 Abs 6 FLAG) ist eine Eingabe, nicht geprüft.
-* § 4 Abs 2 Z 2 (Waisenlücke): Die Eingabe `waiseWartezeitLuecke` macht die Lage `offen`; die Verknüpfung mit
-  Abs 4 (Unterhalt und Unterhaltsvorschuss fehlen) ist noch nicht gelesen.
-* § 4 Abs 4 bis 6 (Darlegung und Erklärung der Unterhaltslage) und § 5 Abs 5 (Anrechnung): nicht modelliert.
-* § 5 Abs 1 (Befristung nach § 9 Abs 2): nicht modelliert.
-* § 6 Abs 6 (Befreiung von der Einkommensgrenze) steht in `Zuwendung.lean`, nicht hier.
-* § 5 Abs 2 (Starthilfe bis 4 000 Euro bei Gewaltbetroffenheit) und § 5 Abs 3 (Zuwendungen zur Vermeidung sozialer
-  Härtefälle, abweichend von § 4): Ermessen, nicht modelliert.
-* § 9 (Antrag, gesetzliche Vertretung), § 10 (Clearingstelle), § 16 (Meldepflicht), § 17 (Rückforderung).
-* Mehrere Kinder: Die Funktionen rechnen je ein Kind; eine Aggregation über mehrere Kinder ist nicht modelliert.
+* Der Nachweis der Behinderung (§ 8 Abs 6 FLAG) und ob sie ‚voraussichtlich dauernd‘ besteht: Eingabe, nicht geprüft.
+* § 4 Abs 4 bis 6 (Darlegung, Glaubhaftmachung, Erklärung, Nachprüfung) und § 5 Abs 5 (keine Anrechnung).
+* § 4 Abs 1 Z 5 (Einkommen nach § 6) wird hier nicht geprüft; dazu `Zuwendung.lean`.
+* § 5 Abs 2 (Starthilfe bis 4 000 Euro) und § 5 Abs 3 (Zuwendungen in Härtefällen abweichend von § 4): Ermessen.
+  Ein `nein` hier schließt eine Zuwendung nach § 5 Abs 3 nicht aus.
+* §§ 1, 3 und 8 bis 15 (Fonds, Zuständigkeit, Antrag und Befristung nach § 9, Verfahren), §§ 16 und 17 (Meldepflicht,
+  Einstellung, Rückforderung), §§ 18 bis 22 (Amtshilfe, Datenschutz, Schlussbestimmungen).
+* Mehrere Kinder: Die Funktionen prüfen je ein Kind.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 4, 7 UFG-AE (Unterstützungsfondsgesetz – Alleinerziehende) | `beguenstigt`, `unterhalt_schlaegt_offen`, `erstausbildung_grenze_19`
+-- Modultabelle: §§ 2, 4, 7 UFG-AE (Unterstützungsfondsgesetz – Alleinerziehende) | `beguenstigt`, `volljaehrig_ohne_obsorge`, `waise_ohne_pension_ja`
 
 namespace AustrianLawLean.UFAEG.Beguenstigte
 
@@ -98,33 +120,42 @@ def Aufenthalt.erfuellt : Aufenthalt → Bool
 structure Kind where
   /-- Geburtsdatum. -/
   geburt : Datum
-  /-- § 2 Z 2: Obsorge bzw. Pflege und Erziehung liegen bei der alleinerziehenden Person. -/
+  /-- § 2 Z 2 Satz 1: Kind, Wahlkind oder Enkelkind der alleinerziehenden Person. -/
+  kindWahlkindOderEnkel : Bool
+  /-- § 2 Z 2 Satz 1: die alleinerziehende Person ist für Obsorge bzw. Pflege und Erziehung zuständig. Gelesen wird
+      das Feld nur bei Minderjährigen. -/
   obsorgeBeiDerPerson : Bool
   /-- § 2 Z 2 zweiter Satz: zielstrebig verfolgte Schul- oder Berufsausbildung zur Erstausbildung. -/
   erstausbildung : Bool
-  /-- § 2 Z 2 zweiter Satz: Behinderung, nachgewiesen nach § 8 Abs 6 FLAG, die das Kind voraussichtlich dauernd
-      außerstande macht, sich selbst den Unterhalt zu verschaffen. -/
+  /-- § 2 Z 2 zweiter Satz: wegen einer Behinderung nachweislich (§ 8 Abs 6 FLAG oder gleichwertig) voraussichtlich
+      dauernd außerstande, sich selbst den Unterhalt zu verschaffen. -/
   behinderungNachgewiesen : Bool
   /-- § 2 Z 2 zweiter Satz: die Behinderung ist vor Vollendung des 21. Lebensjahres eingetreten, oder während einer
       späteren Berufsausbildung und spätestens vor Vollendung des 25. Lebensjahres. Das Alter ist das bei Eintritt;
       am Stichtag selbst gibt es keine Altersgrenze für die Behinderung. -/
   behinderungFruehOderBerufsausbildung : Bool
-  /-- § 7: Unterbringung im Sinn der Vorschrift (Maßnahme der Sozial- oder Behindertenhilfe, volle Erziehung,
-      Pflegeperson, sozialpädagogische Einrichtung oder Vollversorgung). -/
+  /-- § 7: auf Grund einer Maßnahme der Sozial- oder Behindertenhilfe oder der vollen Erziehung bei Pflegepersonen, in
+      einer sozialpädagogischen Einrichtung oder in einer sonstigen Einrichtung mit Vollversorgung untergebracht. -/
   untergebracht : Bool
 
-/-- Kindeseigenschaft nach § 2 Z 2 am Stichtag: die Obsorge liegt bei der Person, und das Kind ist minderjährig,
-    oder in Erstausbildung bis zur Vollendung des 19. Lebensjahres, oder behindert (Eintritt nach § 2 Z 2, vgl.
-    das Feld `behinderungFruehOderBerufsausbildung`). Die Obsorge gilt nach dem Wortlaut für alle drei Fälle. -/
+/-- Kindeseigenschaft nach § 2 Z 2 am Stichtag: Kind, Wahlkind oder Enkelkind; minderjährig mit Obsorge bei der Person,
+    oder volljährig in Erstausbildung bis zur Vollendung des 19. Lebensjahres, oder volljährig und behindert
+    (Eintritt nach § 2 Z 2, Feld `behinderungFruehOderBerufsausbildung`).
+    @key 20013207/p2/z2 -/
 def kindGilt (k : Kind) (stichtag : Datum) : Bool :=
   let alter := Datum.lebensalter k.geburt stichtag
-  k.obsorgeBeiDerPerson &&
-    (decide (alter < 18) || (k.erstausbildung && decide (alter < 19)) ||
-      (k.behinderungNachgewiesen && k.behinderungFruehOderBerufsausbildung))
+  k.kindWahlkindOderEnkel &&
+    ((decide (alter < 18) && k.obsorgeBeiDerPerson) ||
+      (decide (18 ≤ alter) &&
+        ((k.erstausbildung && decide (alter < 19)) ||
+          (k.behinderungNachgewiesen && k.behinderungFruehOderBerufsausbildung))))
+
+/-- § 23: Das Gesetz tritt mit 1. Juli 2026 in Kraft. -/
+def inKraft : Datum := ⟨2026, 7, 1⟩
 
 /-- Ein Fall: die Tatsachen zur alleinerziehenden Person und zu einem Kind. Die Wertungen `aussichtslosSonst` und
-    `unzumutbarSonst` decken nur das ab, was die „jedenfalls“-Tatbestände nicht erfassen; ihre Eingabe ist
-    `.offen`, nie `.ja` oder `.nein`, solange der Fall nicht entschieden ist. -/
+    `unzumutbarSonst` decken nur das ab, was die „jedenfalls“-Tatbestände nicht erfassen. Kein Feld hat eine
+    Voreinstellung; solange eine Wertung nicht entschieden ist, ist `.offen` einzugeben. -/
 structure Fall where
   /-- § 2 Z 1: lebt mit zumindest einem Kind, nicht mit Ehepartnerin bzw. -partner, eingetragener Partnerin bzw.
       -partner oder Lebensgefährtin bzw. -gefährte im gemeinsamen Haushalt. -/
@@ -134,13 +165,15 @@ structure Fall where
   gemeinsamerHaushalt : Bool
   /-- § 4 Abs 1 Z 4: gemeinsamer Hauptwohnsitz im Bundesgebiet. -/
   hauptwohnsitz : Bool
-  /-- § 4 Abs 1 Z 3: Aufenthalt. -/
+  /-- § 4 Abs 1 Z 3: Aufenthalt der alleinerziehenden Person. -/
   aufenthalt : Aufenthalt
+  /-- § 4 Abs 1 Z 3: Aufenthalt des Kindes. Lesart: Jede der beiden muss einen der Buchstaben a bis f erfüllen, nicht
+      notwendig denselben. -/
+  aufenthaltKind : Aufenthalt
   /-- Das Kind (§ 2 Z 2, § 7). -/
   kind : Kind
-  /-- § 4 Abs 2 Z 2: Halb- oder Vollwaise, die mangels Erfüllung der Wartezeit des verstorbenen Elternteils keine
-      Waisenpension (oder gleichzuhaltenden Genuss) bezieht. Der Ausbleiben-Tatbestand ist damit nicht vollständig
-      gelesen; siehe `ausbleiben`. -/
+  /-- § 4 Abs 2 Z 2: Halb- oder Vollwaise, die mangels Erfüllung der Wartezeit durch den verstorbenen Elternteil keine
+      Waisenpension (keinen Waisenversorgungsgenuss) bezieht. -/
   waiseWartezeitLuecke : Bool
   /-- § 4 Abs 3: Bezug einer wiederkehrenden Leistung nach § 4 Abs 2 oder gleichzuhaltender Leistung. Dann kann keine
       Zuwendung gewährt werden. -/
@@ -155,9 +188,9 @@ structure Fall where
   auslandOhneAussicht : Bool
   /-- § 2 Z 4 „jedenfalls“-Fall: glaubhaft zu machen, dass die Rechtsverfolgung die Gefahr von Gewalt nach sich zöge. -/
   gewaltGlaubhaft : Bool
-  /-- Aussichtslosigkeit außerhalb der „jedenfalls“-Fälle (§ 2 Z 3): Lesart, Eingabe, Voreinstellung `.offen`. -/
+  /-- Aussichtslosigkeit außerhalb der „jedenfalls“-Fälle (§ 2 Z 3): Wertung. -/
   aussichtslosSonst : Wertung
-  /-- Unzumutbarkeit außerhalb der „jedenfalls“-Fälle (§ 2 Z 4): Lesart, Eingabe, Voreinstellung `.offen`. -/
+  /-- Unzumutbarkeit außerhalb der „jedenfalls“-Fälle (§ 2 Z 4): Wertung. -/
   unzumutbarSonst : Wertung
 
 /-- § 2 Z 3: „jedenfalls“-Tatbestand erfüllt. -/
@@ -173,23 +206,26 @@ def aussichtslos (f : Fall) : Wertung :=
 def unzumutbar (f : Fall) : Wertung :=
   if f.gewaltGlaubhaft = true then .ja else f.unzumutbarSonst
 
-/-- § 4 Abs 2: Ausbleiben von Unterhalt oder Hinterbliebenenleistungen. Die Lücke der Waisenleistung (Z 2) ist nach
-    dem Wortlaut hier nicht vollständig gelesen, daher `offen`. Sonst (Z 1): Ist für das Kind Unterhalt oder
-    Unterhaltsvorschuss geleistet, ist das Ausbleiben `nein` (Tatfrage vor der Rechtsfrage); sonst gilt: aussichtslos
-    oder unzumutbar. -/
+/-- § 4 Abs 2: Ausbleiben von Unterhalt oder Hinterbliebenenleistungen. Z 2 (Waise ohne Pension mangels Wartezeit) genügt
+    für sich. Sonst Z 1: Wird Unterhalt oder Unterhaltsvorschuss geleistet, `nein`; wird keines geleistet, kommt es
+    darauf an, ob die Geltendmachung aussichtslos oder unzumutbar ist.
+    @key 20013207/p4/abs2 -/
 def ausbleiben (f : Fall) : Wertung :=
-  if f.waiseWartezeitLuecke = true then .offen
+  if f.waiseWartezeitLuecke = true then .ja
   else if (f.unterhaltGeleistet || f.uvgGeleistet) = true then .nein
   else Wertung.oder (aussichtslos f) (unzumutbar f)
 
-/-- Die Tatsachen-Voraussetzungen des § 2 Z 1 und 5, § 4 Abs 1 Z 3 und 4, § 2 Z 2 und § 7 liegen fest. Reines
-    Tatsachen-Bool; die Wertungen des § 2 Z 3 und 4 kommen erst in `ausbleiben` dazu. -/
+/-- Die Tatsachen-Voraussetzungen (§ 2 Z 1, 2 und 5, § 4 Abs 1 Z 3 und 4, § 4 Abs 3, § 7) und das Inkrafttreten (§ 23)
+    stehen fest. Reines Tatsachen-Bool; die Wertungen des § 2 Z 3 und 4 kommen erst in `ausbleiben` dazu. -/
 def voraussetzungenFestgestellt (f : Fall) (stichtag : Datum) : Bool :=
-  f.alleinerziehend && f.gemeinsamerHaushalt && f.hauptwohnsitz && f.aufenthalt.erfuellt &&
+  !decide (Datum.lt stichtag inKraft) && f.alleinerziehend && f.gemeinsamerHaushalt && f.hauptwohnsitz &&
+    f.aufenthalt.erfuellt && f.aufenthaltKind.erfuellt &&
     kindGilt f.kind stichtag && !f.kind.untergebracht && !f.waisenleistungBezogen
 
-/-- § 4 Abs 1 und 2 Z 1, § 2 Z 1 bis 5, § 7: begünstigt im Sinn des Gesetzes (für ein Kind). Fehlt eine
-    Voraussetzung, ist das `nein`; sonst das Ergebnis von `ausbleiben`. -/
+/-- § 4 Abs 1 Z 1 bis 4, Abs 2 und 3, § 7: die Voraussetzungen für ein Kind, ohne das Einkommen (§ 4 Abs 1 Z 5 und
+    § 6, siehe `Zuwendung.lean`). Fehlt eine Tatsache, `nein`; sonst das Ergebnis von `ausbleiben`. Ein Rechtsanspruch
+    besteht nicht (§ 5 Abs 4).
+    @key 20013207/p4/abs1 -/
 def beguenstigt (f : Fall) (stichtag : Datum) : Wertung :=
   if voraussetzungenFestgestellt f stichtag = true then ausbleiben f else .nein
 
@@ -198,19 +234,41 @@ def beguenstigt (f : Fall) (stichtag : Datum) : Wertung :=
 /-- Muster: Kind mit Geburt 24. 12. 2007 in Erstausbildung, sonst ohne Tatsache (§ 2 Z 2). -/
 def musterKind19 : Kind :=
   { geburt := ⟨2007, 12, 24⟩
-    obsorgeBeiDerPerson := true
+    kindWahlkindOderEnkel := true
+    obsorgeBeiDerPerson := false
     erstausbildung := true
     behinderungNachgewiesen := false
     behinderungFruehOderBerufsausbildung := false
     untergebracht := false }
 
 
-/-- Feststehender Ausschluss schlägt offen: Wird Unterhalt geleistet (und liegt keine Waisenlücke vor), ist die
-    Zuwendung `nein`, auch wenn Aussichtslosigkeit und Unzumutbarkeit offen sind. -/
-theorem unterhalt_schlaegt_offen (f : Fall) (stichtag : Datum) (h : f.unterhaltGeleistet = true)
+/-- Feststehender Ausschluss schlägt offen: Wird Unterhalt oder Unterhaltsvorschuss geleistet (und liegt § 4 Abs 2 Z 2
+    nicht vor), ist das Ergebnis `nein`, auch wenn Aussichtslosigkeit und Unzumutbarkeit offen sind. -/
+theorem unterhalt_schlaegt_offen (f : Fall) (stichtag : Datum)
+    (h : (f.unterhaltGeleistet || f.uvgGeleistet) = true)
     (hw : f.waiseWartezeitLuecke = false) : beguenstigt f stichtag = .nein := by
   unfold beguenstigt ausbleiben
-  split <;> simp [h, hw]
+  rw [hw, h]
+  simp
+
+/-- § 4 Abs 2 Z 2: Die Waise ohne Pension mangels Wartezeit erfüllt das Ausbleiben, auch wenn die Wertungen offen
+    sind. -/
+theorem waise_ohne_pension_ja (f : Fall) (stichtag : Datum) (h : f.waiseWartezeitLuecke = true)
+    (hv : voraussetzungenFestgestellt f stichtag = true) : beguenstigt f stichtag = .ja := by
+  unfold beguenstigt ausbleiben
+  simp only [hv, h, ite_true]
+
+/-- § 2 Z 2: Bei Volljährigen kommt es auf die Obsorge nicht an. -/
+theorem volljaehrig_ohne_obsorge (k : Kind) (stichtag : Datum) (h : 18 ≤ Datum.lebensalter k.geburt stichtag) :
+    kindGilt { k with obsorgeBeiDerPerson := false } stichtag = kindGilt k stichtag := by
+  have h' : ¬ Datum.lebensalter k.geburt stichtag < 18 := by omega
+  simp [kindGilt, h']
+
+/-- § 23: Vor dem 1. Juli 2026 gibt es keine Zuwendung. -/
+theorem vor_inkrafttreten_nein (f : Fall) (stichtag : Datum) (h : Datum.lt stichtag inKraft) :
+    beguenstigt f stichtag = .nein := by
+  unfold beguenstigt voraussetzungenFestgestellt
+  simp [h]
 
 /-- § 4 Abs 3: Bezug einer Waisenleistung schließt die Zuwendung aus, auch bei sonst offener Lage. -/
 theorem waisenleistung_schliesst_aus (f : Fall) (stichtag : Datum) (h : f.waisenleistungBezogen = true) :
@@ -220,6 +278,12 @@ theorem waisenleistung_schliesst_aus (f : Fall) (stichtag : Datum) (h : f.waisen
 
 /-- Ein fehlender Aufenthalt (§ 4 Abs 1 Z 3, Stufe `keiner`) schließt aus, auch wenn die Wertungen offen sind. -/
 theorem keiner_schlaegt_offen (f : Fall) (stichtag : Datum) (h : f.aufenthalt = .keiner) :
+    beguenstigt f stichtag = .nein := by
+  unfold beguenstigt voraussetzungenFestgestellt
+  simp [h, Aufenthalt.erfuellt]
+
+/-- § 4 Abs 1 Z 3 verlangt den Aufenthalt auch für das Kind. -/
+theorem kind_ohne_aufenthalt_nein (f : Fall) (stichtag : Datum) (h : f.aufenthaltKind = .keiner) :
     beguenstigt f stichtag = .nein := by
   unfold beguenstigt voraussetzungenFestgestellt
   simp [h, Aufenthalt.erfuellt]
@@ -250,6 +314,7 @@ echte Fälle. -/
 /-- Muster: ein Kind, geboren 1. 3. 2015, ohne Sonderfälle. -/
 def musterKind2015 : Kind :=
   { geburt := ⟨2015, 3, 1⟩
+    kindWahlkindOderEnkel := true
     obsorgeBeiDerPerson := true
     erstausbildung := false
     behinderungNachgewiesen := false
@@ -263,6 +328,7 @@ def musterFall : Fall :=
     gemeinsamerHaushalt := true
     hauptwohnsitz := true
     aufenthalt := .staatsbuerger
+    aufenthaltKind := .staatsbuerger
     kind := musterKind2015
     unterhaltGeleistet := false
     uvgGeleistet := false
@@ -300,5 +366,51 @@ example :
 
 /-- Ein Beispiel mit dem Aufenthalt „keiner“ (§ 4 Abs 1 Z 3 nicht erfüllt). -/
 example : beguenstigt { musterFall with aufenthalt := .keiner } musterStichtag = .nein := by decide
+
+/-- Beispiel zu `unterhalt_schlaegt_offen`: Unterhaltsvorschuss allein genügt für `nein`. -/
+example : beguenstigt { musterFall with uvgGeleistet := true } musterStichtag = .nein :=
+  unterhalt_schlaegt_offen _ _ (by decide) (by decide)
+
+/-- Beispiel zu `waise_ohne_pension_ja`. -/
+example : beguenstigt { musterFall with waiseWartezeitLuecke := true, unterhaltGeleistet := true } musterStichtag = .ja :=
+  waise_ohne_pension_ja _ _ (by decide) (by decide)
+
+/-- Beispiel: 18 Jahre, Erstausbildung, keine Obsorge. -/
+example : kindGilt musterKind19 ⟨2026, 12, 23⟩ = true := by decide
+
+/-- Beispiel: Ein Minderjähriger ohne Obsorge bei der Person ist kein Kind im Sinn des § 2 Z 2. -/
+example : kindGilt { musterKind2015 with obsorgeBeiDerPerson := false } musterStichtag = false := by decide
+
+/-- Beispiel: Ein Pflegekind, das weder Kind, Wahlkind noch Enkelkind ist, zählt nicht. -/
+example : kindGilt { musterKind2015 with kindWahlkindOderEnkel := false } musterStichtag = false := by decide
+
+/-- Beispiel: volljährig und behindert, keine Obsorge. -/
+example :
+    kindGilt { musterKind19 with
+      geburt := ⟨1990, 1, 1⟩, erstausbildung := false,
+      behinderungNachgewiesen := true, behinderungFruehOderBerufsausbildung := true } musterStichtag = true := by decide
+
+/-- Beispiel: Ist die Behinderung zu spät eingetreten, zählt sie nicht. -/
+example :
+    kindGilt { musterKind19 with
+      geburt := ⟨1990, 1, 1⟩, erstausbildung := false,
+      behinderungNachgewiesen := true, behinderungFruehOderBerufsausbildung := false } musterStichtag = false := by decide
+
+/-- Beispiel: Auslandsfall ohne Aussicht und Gewaltgefahr ergeben je für sich `ja`. -/
+example :
+    beguenstigt { musterFall with schuldnerNichtLeistungsfaehigOderNichtGreifbar := false, auslandOhneAussicht := true }
+      musterStichtag = .ja ∧
+    beguenstigt { musterFall with schuldnerNichtLeistungsfaehigOderNichtGreifbar := false, gewaltGlaubhaft := true }
+      musterStichtag = .ja := by decide
+
+/-- Beispiele zu § 4 Abs 1 Z 3 lit b und c: Beide Bedingungen der lit b sind nötig; die Aufenthaltsbewilligung nach
+    § 8 Abs 1 Z 12 NAG ist ausgenommen. -/
+example :
+    (Aufenthalt.unionsbuerger true true).erfuellt = true ∧ (Aufenthalt.unionsbuerger false true).erfuellt = false ∧
+    (Aufenthalt.unionsbuerger true false).erfuellt = false ∧ (Aufenthalt.rechtmaessigNachNAG true).erfuellt = false ∧
+    (Aufenthalt.rechtmaessigNachNAG false).erfuellt = true := by decide
+
+/-- Beispiel zum Inkrafttreten: am 30. 6. 2026 `nein`, am 1. 7. 2026 `ja`. -/
+example : beguenstigt musterFall ⟨2026, 6, 30⟩ = .nein ∧ beguenstigt musterFall ⟨2026, 7, 1⟩ = .ja := by decide
 
 end AustrianLawLean.UFAEG.Beguenstigte

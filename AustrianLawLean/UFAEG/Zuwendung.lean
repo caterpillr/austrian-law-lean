@@ -26,21 +26,19 @@ Entscheidungstexte), jeweils 0 Treffer zum Gesetzesnamen. Das Gesetz gilt seit 1
 ## Befunde
 
 * **Einkommensgrenze und Abschmelzung** (`monatsbetrag`): Bis zur Grenze gilt die volle Leistung. Darüber sinkt sie
-  um die Hälfte des Überschusses, und zwar bis der Überschuss den doppelten Betrag der Leistung erreicht. Der
-  Satz `monatsbetrag_grenze_plus_eins` zeigt, dass ein Cent über der Grenze noch nichts kostet (Halbierung
-  abgerundet); die Beispiele darunter zeigen die erste Stufe der Kürzung und den Übergang an der Grenze.
-* **Die Mindestgrenze wirkt nach der Abschmelzung** (`mindest`): Eine verringerte Leistung unter 10 Euro entfällt
-  ganz. Die Schwelle gilt für die gekürzte Summe; das Beispiel mit 49 999 Cent Überschuss zeigt, dass ein Rest von
-  einem Cent entfällt, und das Beispiel mit 48 002 Cent, dass 999 Cent entfallen, während 1 000 Cent bleiben.
+  um die Hälfte des Überschusses; ab einem Überschuss in Höhe des doppelten Betrags bleibt nichts.
+* **Die Mindestgrenze** (`monatsbetrag`): Eine Zuwendung unter 10 Euro entfällt ganz, und zwar nach dem ungerundeten
+  Wert: Bei 250 Euro Leistung bleiben bei 480,00 Euro Überschuss genau 10 Euro, bei 480,01 Euro wären es 9,995 Euro,
+  also nichts.
 * **Monotonie** (`monatsbetrag_antiton`): Ein höheres Einkommen führt nie zu einer höheren Zuwendung.
 * **Einkommen** (`Geldleistung`, `anrechenbar`): Jede der vierzehn Ausnahmen des § 6 Abs 1 Z 1 bis 14 ist ein eigener
-  Konstruktor. Nur die dauernde Ertragsquelle zählt; das Beispiel zu `anrechenbaresEinkommen` prüft die Ausnahmen
-  gegen eine Summe aus Ertrag und Ausnahmen.
+  Konstruktor; anrechenbar ist nur der Ertrag aus dauernden Ertragsquellen. Das Beispiel zeigt drei der Ausnahmen.
 
 ## Lesarten
 
-* **Rundung der Abschmelzung** (Lesart): Der halbe Differenzbetrag wird in ganzen Cent abgerundet
-  (`(einkommen - grenze) / 2`). Der Gesetzestext sagt nichts zur Rundung.
+* **Rundung der Abschmelzung** (Lesart): Im ausgezahlten Betrag wird der halbe Differenzbetrag auf ganze Cent
+  abgerundet (`(einkommen - grenze) / 2`). Der Gesetzestext sagt nichts zur Rundung. Die 10-Euro-Grenze wird mit dem
+  ungerundeten Wert geprüft und hängt daran nicht.
 * **Zusatzzuwendungen** (Lesart, `jahresbetrag`): § 5 Abs 1 Satz 2 gibt Begünstigten nach § 4 Abs 2 Z 2 „zusätzlich
   zwei Zuwendungen jährlich“. Das Modell rechnet jede als eine Monatsrate. Der Wortlaut lässt offen, ob die beiden
   Zuwendungen eine andere Höhe haben.
@@ -50,8 +48,8 @@ Entscheidungstexte), jeweils 0 Treffer zum Gesetzesnamen. Das Gesetz gilt seit 1
 ## Nicht modelliert
 
 * Die Indexierung: § 6 Abs 3 vervielfacht die Grenze jährlich mit dem Anpassungsfaktor nach § 108f ASVG. Die
-  Grenze im Modell (`grenzeCent`) ist der Betrag des Gesetzestextes in der Fassung vom 23. 12. 2026; eine künftige
-  Anpassung wird als andere Grenze eingegeben, nicht aus dem Gesetz abgeleitet.
+  Konstante `grenzeCent` ist der Betrag des Gesetzestextes, Stand 23. 12. 2026. Ab welchem Jahr er angepasst gilt und
+  auf welchen Betrag, rechnet das Modell nicht; eine angepasste Grenze wird als Eingabe `grenze` übergeben.
 * Der Richtsatz (§ 5 Abs 1) ist eine Eingabe; sein Betrag steht nicht im Modell.
 * Mehrere Kinder: Die Abschmelzung wirkt auf die Summe der Monatsleistungen oder je Kind; der Wortlaut sagt es nicht.
   Das Modell rechnet die Abschmelzung für ein Kind.
@@ -72,21 +70,18 @@ namespace AustrianLawLean.UFAEG.Zuwendung
     nehmen die Grenze als Eingabe `grenze`. -/
 def grenzeCent : Nat := 276800
 
-/-- § 6 Abs 4 Satz 3: Eine Zuwendung unter 10 Euro (1 000 Cent) wird nicht gewährt. -/
+/-- § 6 Abs 4 Satz 2: Eine Zuwendung unter 10 Euro (1 000 Cent) wird nicht gewährt. -/
 def mindest (r : Nat) : Nat := if r < 1000 then 0 else r
 
-/-- § 6 Abs 4 Satz 1 und 2: Die Leistung vor der Mindestgrenze. Liegt das Einkommen über der Grenze um weniger als
-    den doppelten Betrag der Leistung, sinkt sie um die Hälfte des Überschusses (Lesart: abgerundet). Ist der
-    Überschuss so groß, dass nichts übrig bleibt, ist sie null. -/
-def rohbetrag (grenze leistung einkommen : Nat) : Nat :=
-  if einkommen ≤ grenze then leistung
-  else if 2 * leistung ≤ einkommen - grenze then 0
-  else leistung - (einkommen - grenze) / 2
-
-/-- Die monatliche Zuwendung für ein Kind: Abschmelzung, dann die Mindestgrenze. `leistung` ist der halbe Richtsatz
-    (§ 5 Abs 1) als Eingabe in Cent; `einkommen` das monatliche Netto-Gesamteinkommen in Cent. -/
+/-- § 6 Abs 2 und 4: die monatliche Zuwendung für ein Kind. Bis zur Grenze die Leistung; darüber um den halben
+    Differenzbetrag verringert, null unter 10 Euro. Die 10-Euro-Grenze wird mit dem ungerundeten Wert geprüft
+    (`2 * leistung - Überschuss < 2000`, in halben Cent); ab einem Überschuss von `2 * leistung` ist das immer erfüllt.
+    `leistung` ist die Leistung nach § 5 Abs 1 als Eingabe in Cent, `einkommen` das monatliche Netto-Gesamteinkommen.
+    @key 20013207/p6/abs4 -/
 def monatsbetrag (grenze leistung einkommen : Nat) : Nat :=
-  mindest (rohbetrag grenze leistung einkommen)
+  if einkommen ≤ grenze then mindest leistung
+  else if 2 * leistung - (einkommen - grenze) < 2000 then 0
+  else leistung - (einkommen - grenze) / 2
 
 /-- § 6 Abs 6: Wer den Bezug einer der genannten Leistungen nachweist (ORF-Befreiung, Ausgleichszulage, Sozialhilfe
     u. a.), ist von der Voraussetzung des Abs 2 befreit. Die Abschmelzung entfällt dann; es bleibt die Mindestgrenze.
@@ -97,22 +92,33 @@ def zuwendungMonat (befreit : Bool) (grenze leistung einkommen : Nat) : Nat :=
 /-! ## Sätze -/
 
 /-- Bis zur Grenze und mindestens 10 Euro: die volle Leistung. -/
-theorem monatsbetrag_voll (l e : Nat) (hl : 1000 ≤ l) (he : e ≤ grenzeCent) : monatsbetrag grenzeCent l e = l := by
-  simp [monatsbetrag, rohbetrag, mindest, he, show ¬ (l < 1000) by omega]
+theorem monatsbetrag_voll (g l e : Nat) (hl : 1000 ≤ l) (he : e ≤ g) : monatsbetrag g l e = l := by
+  simp [monatsbetrag, mindest, he, show ¬ (l < 1000) by omega]
 
-/-- Ein Cent über der Grenze kostet nichts (die Hälfte des Überschusses, abgerundet, ist null). -/
-theorem monatsbetrag_grenze_plus_eins (l : Nat) (hl : 1000 ≤ l) :
-    monatsbetrag grenzeCent l (grenzeCent + 1) = l := by
-  have h1 : ¬ (grenzeCent + 1 ≤ grenzeCent) := by unfold grenzeCent; omega
-  have h2 : ¬ (2 * l ≤ 1) := by omega
-  have h3 : ¬ (l < 1000) := by omega
-  simp [monatsbetrag, rohbetrag, mindest, h1, h2, h3]
+/-- Ein Cent über der Grenze kostet im ausgezahlten Betrag nichts, sofern die Leistung mehr als 10 Euro beträgt. -/
+theorem monatsbetrag_grenze_plus_eins (g l : Nat) (hl : 1001 ≤ l) : monatsbetrag g l (g + 1) = l := by
+  have h1 : ¬ (g + 1 ≤ g) := by omega
+  have h2 : ¬ (2 * l - (g + 1 - g) < 2000) := by omega
+  unfold monatsbetrag
+  simp only [h1, h2, ite_false]
+  omega
 
-/-- Monotonie: ein höheres Einkommen führt nie zu einer höheren Zuwendung. -/
-theorem monatsbetrag_antiton (l e₁ e₂ : Nat) (h : e₁ ≤ e₂) : monatsbetrag grenzeCent l e₂ ≤ monatsbetrag grenzeCent l e₁ := by
-  unfold monatsbetrag rohbetrag mindest at *
+/-- Monotonie: Ein höheres Einkommen führt nie zu einer höheren Zuwendung. -/
+theorem monatsbetrag_antiton (g l e₁ e₂ : Nat) (h : e₁ ≤ e₂) : monatsbetrag g l e₂ ≤ monatsbetrag g l e₁ := by
+  unfold monatsbetrag mindest
   repeat' split
   all_goals omega
+
+/-- Beispiele zu den Sätzen mit dem Betrag des Gesetzes. -/
+example : monatsbetrag grenzeCent 25000 200000 = 25000 := monatsbetrag_voll _ _ _ (by decide) (by decide)
+
+example : monatsbetrag grenzeCent 25000 (grenzeCent + 1) = 25000 := monatsbetrag_grenze_plus_eins _ _ (by decide)
+
+example : monatsbetrag grenzeCent 25000 290000 ≤ monatsbetrag grenzeCent 25000 280000 :=
+  monatsbetrag_antiton _ _ _ _ (by decide)
+
+/-- Beispiel: Bei genau 10 Euro Leistung und einem Cent Überschuss wären es 9,995 Euro: nichts. -/
+example : monatsbetrag grenzeCent 1000 (grenzeCent + 1) = 0 := by decide
 
 /-- Beispiel mit der Leistung 250 Euro (Beispielbetrag, kein Richtsatz) und 2 Cent Überschuss: die Leistung sinkt um
     1 Cent. -/
@@ -121,11 +127,8 @@ example : monatsbetrag grenzeCent 25000 (grenzeCent + 2) = 24999 := by decide
 /-- Beispiel: Eine Kürzung auf genau 10 Euro bleibt bestehen. -/
 example : monatsbetrag grenzeCent 25000 (grenzeCent + 48000) = 1000 := by decide
 
-/-- Beispiel: Ein Überschuss von 48 002 Cent lässt 999 Cent übrig, unter der Mindestgrenze: keine Zuwendung. -/
-example : monatsbetrag grenzeCent 25000 (grenzeCent + 48002) = 0 := by decide
-
-/-- Beispiel: Der Überschuss 49 999 Cent lässt 1 Cent übrig, unter der Mindestgrenze: keine Zuwendung. -/
-example : monatsbetrag grenzeCent 25000 (grenzeCent + 49999) = 0 := by decide
+/-- Beispiel: Ein Überschuss von 48 001 Cent ließe 999,5 Cent: keine Zuwendung. -/
+example : monatsbetrag grenzeCent 25000 (grenzeCent + 48001) = 0 := by decide
 
 /-- Beispiel: Der doppelte Betrag der Leistung nimmt sie vollständig weg. -/
 example : monatsbetrag grenzeCent 25000 (grenzeCent + 50000) = 0 := by decide
