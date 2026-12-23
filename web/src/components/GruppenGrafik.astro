@@ -25,7 +25,7 @@ const breite = (n: number, alle: Eintrag[]) => `${((100 * n) / Math.max(1, ...al
 const ohneListe = grafik.raster?.ohne ?? grafik.leiste?.ohne ?? [];
 ---
 <figure class="gruppen-grafik">
-<p class="karte-hinweis"><b>Was die Grafik zeigt:</b> {grafik.was} Sie <b>zählt Titel</b> im RIS-Datensatz (geltende Fassung am Stichtag der Seite) und ist keine Aussage darüber, welche {viele} heute gelten. Alle Zahlen stehen auch als Text; jede Zahl, die auf einen einzelnen Eintrag führt, ist ein Link zu seiner Zeile in der Tabelle.</p>
+<p class="karte-hinweis"><b>Was die Grafik zeigt:</b> {grafik.was} Gezählt wird nach dem Titel; ob ein Eintrag heute noch angewendet wird, sagt die Grafik nicht.</p>
 {grafik.text.map((t) => <p>{t}</p>)}
 {grafik.raster && <div class="table-wrap"><table class="raster">
 <caption>Zeile: Jahr, Spalte: Monat; Zahl im Feld: {viele} dieses Monats; „–“: Monat ohne Eintrag zwischen dem ersten und dem letzten.</caption>

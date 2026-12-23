@@ -155,23 +155,23 @@ MENUE = [
         ("karte.html", "Umfangskarte", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
     ]),
     ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [
-        ("fragen.html", "Fragen", "Eine Frage wird zur Aussage, die Antwort zum Beweis."),
+        ("fragen.html", "Fragen", "Kurze Fragen aus dem Alltag, mit geprüfter Antwort."),
         ("faelle.html", "Fälle", "Sachverhalte wie in einer Prüfung, gelöst über mehrere Gesetze."),
         ("praxisfaelle.html", "Praxisfälle", "Entscheidungen von OGH, VwGH und VfGH, nachgerechnet und mit dem Spruch verglichen."),
         ("pruefungen.html", "Dokumente prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
-        ("ausprobieren.html", "Selbst ausprobieren", "Einen Prüfer laufen lassen: Eingabe, Befehl und echte Ausgabe."),
+        ("ausprobieren.html", "Selbst ausprobieren", "Einen Vertrag selbst prüfen lassen, Schritt für Schritt."),
     ]),
-    ("Erkenntnisse", "Was beim Formalisieren sichtbar wird.", [
+    ("Erkenntnisse", "Was beim genauen Lesen der Gesetze sichtbar wird.", [
         ("befunde.html", "Befunde", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
         ("spannungen.html", "Spannungen", "Wo Wortlaut und Rechtsprechung auseinandergehen."),
         ("fehler.html", "Fehler im Gesetz", "Verweise ins Leere, widersprüchliche Zahlen, falsche Einheiten."),
-        ("ris-abweichungen.html", "Abweichungen im RIS", "Wo der RIS-Text vom authentischen Bundesgesetzblatt abweicht."),
+        ("ris-abweichungen.html", "Abweichungen im RIS", "Wo der Text im RIS vom Bundesgesetzblatt abweicht."),
         ("diagramme.html", "Diagramme", "Fristen, Pflichten und der Stufenbau der Rechtsordnung als Bild."),
     ]),
     ("Lean", "Der Code und was er beweist.", [
         ("was-lean-beweist.html", "Was Lean beweist", "Was bewiesen ist, was geprüft wird und was offen bleibt."),
-        ("docs/AustrianLawLean.html", "API-Dokumentation", "Jede Definition und jeder Satz, erzeugt mit doc-gen4."),
-        ("leanviz/", "Deklarationskarte", "Was jeder Satz verwendet und wo er verwendet wird."),
+        ("docs/AustrianLawLean.html", "API-Dokumentation", "Alle Definitionen und Sätze zum Nachschlagen."),
+        ("leanviz/", "Karte der Sätze", "Welcher Satz auf welchem anderen aufbaut."),
     ]),
     ("Projekt", "Worum es geht und wie man mitmacht.", [
         ("mitmachen.html", "Mitmachen", "Eine Aufgabe auswählen und den Auftrag für den eigenen KI-Agenten kopieren."),
@@ -474,7 +474,7 @@ def spannung_seiten() -> list[dict]:
                    '<a href="../spannungen.html">Alle Spannungen</a></p>\n\n')
         md = (zurueck + f"# {e['titel']}\n\n*Thema: {themen().get(gruppe, 'Weitere')}*\n\n"
               f"**Art:** {art_text}\n\n{text}\n\n"
-              f"Modul: [{e['datei']}]({e['datei']})\n\n" + zurueck)
+              f"[Lean-Code dazu]({e['datei']})\n\n" + zurueck)
         kurz = " · ".join(x for x in (ort["paragraph"][1], modul, art_text) if x)
         eintraege.append({"sort_key": (gruppe, ort["gesetz"], ort["paragraph"][0], modul, e["titel"]), "titel": e["titel"],
                           "kurz": kurz, "rel_url": f"spannungen/{slug}.html", "md": md,
@@ -576,6 +576,22 @@ def fehler_issue_md(issue: str) -> str:
     return ", ".join(f"[#{n}]({REPO}/issues/{n})" for n in nummern)
 
 
+# Abschnitte, die auf der Seite eingeklappt unter „Für Fachleute“ stehen; alle übrigen stehen offen.
+FACH_ABSCHNITTE = ("Fassungsgeschichte", "Aussage der Materialien", "Was das Modell tut")
+
+
+def fund_text(text: str, angaben: str, zuerst: str = "") -> str:
+    """Der Text eines Fundes, für Leser geordnet: der Abschnitt `zuerst` (falls vorhanden) vorn, dann die übrigen; die
+    `FACH_ABSCHNITTE` und die `angaben` (Liste mit Modul und Issue) eingeklappt am Ende. Es fällt nichts weg."""
+    teile = [t.strip() for t in re.split(r"^(?=## )", text, flags=re.M) if t.strip()]
+    def name(t: str) -> str:
+        return t.partition("\n")[0].removeprefix("## ").strip()
+    offen = sorted((t for t in teile if name(t) not in FACH_ABSCHNITTE), key=lambda t: name(t) != zuerst)
+    fach = [t for t in teile if name(t) in FACH_ABSCHNITTE]
+    return ("\n\n".join(offen) + '\n\n<details class="fachlich" markdown="1"><summary>Für Fachleute: Herkunft und Umsetzung in Lean</summary>\n\n'
+            + "\n\n".join(fach + [angaben]) + "\n\n</details>")
+
+
 def fehler_seiten() -> list[dict]:
     """Eine Unterseite je Fund (`fehler/<name>.html`), Einträge wie bei `spannung_seiten`."""
     eintraege = []
@@ -584,12 +600,12 @@ def fehler_seiten() -> list[dict]:
         thema = modul_thema(f["modul"])
         zurueck = '<p class="quelle"><a href="../fehler.html">← Alle Funde</a></p>\n\n'
         md = (zurueck + f"# {f['titel']}\n\n*Thema: {themen().get(thema, 'Weitere')}*\n\n"
-              "*Mutmaßlich, inoffiziell, keine Rechtsauskunft. Diese Seite stellt eine Ungereimtheit im Text fest; "
-              "wie ein Gericht oder die Behörden die Stelle behandeln, sagt sie nicht.*\n\n"
-              f"* **Bestimmung:** {f['bestimmung']}\n* **Art des Fehlers:** {f['art']}\n"
-              f"* **Issue:** {fehler_issue_md(f['issue'])}\n"
-              f"* **Modul:** [{f['modul']}]({f['modul']})\n\n"
-              f"{f['text']}\n\n" + zurueck)
+              f"**In Kürze:** {f['kurz']}\n\n"
+              "*Mutmaßlicher Fehler. Wie Gerichte und Behörden damit umgehen, sagt diese Seite nicht. Keine Rechtsauskunft.*\n\n"
+              f"* **Bestimmung:** {f['bestimmung']}\n* **Art des Fehlers:** {f['art']}\n\n"
+              + fund_text(f["text"], f"* **Issue:** {fehler_issue_md(f['issue'])}\n* **Lean-Code:** [{f['modul']}]({f['modul']})",
+                          "Was ungereimt ist")
+              + "\n\n" + zurueck)
         eintraege.append({"sort_key": (thema, 0, modul, f["bestimmung"]), "titel": f["titel"],
                           "kurz": f["kurz"], "rel_url": f"fehler/{f['name']}.html", "md": md,
                           "quelle_datei": f["modul"]})
@@ -641,12 +657,12 @@ def ris_abweichung_seiten() -> list[dict]:
     for f in ris_abweichungen_laden():
         zurueck = '<p class="quelle"><a href="../ris-abweichungen.html">← Alle Abweichungen</a></p>\n\n'
         md = (zurueck + f"# {f['titel']}\n\n"
-              "*Inoffiziell, keine Rechtsauskunft. Maßgeblich ist das authentische Bundes- oder "
-              "Landesgesetzblatt; diese Seite vergleicht es mit dem Text im RIS.*\n\n"
+              f"**In Kürze:** {f['kurz']}\n\n"
+              "*Es gilt der Text im Gesetzblatt, nicht der im RIS. Keine Rechtsauskunft.*\n\n"
               f"* **Kundmachung:** {f['fundstelle']}\n* **Art der Abweichung:** {f['art']}\n"
-              f"* **Im RIS:** {f['ris']}\n"
-              f"* **{'Modul' if f['modul'].endswith('.lean') else 'Werkzeug'}:** [{f['modul']}]({f['modul']})\n\n"
-              f"{f['text']}\n\n" + zurueck)
+              f"* **Im RIS:** {f['ris']}\n\n"
+              + fund_text(f["text"], f"* **{'Lean-Code' if f['modul'].endswith('.lean') else 'Werkzeug'}:** [{f['modul']}]({f['modul']})")
+              + "\n\n" + zurueck)
         eintraege.append({"sort_key": (modul_thema(f["modul"]), 0, f["fundstelle"]), "titel": f["titel"],
                           "kurz": f["kurz"], "rel_url": f"ris-abweichungen/{f['name']}.html", "md": md,
                           "quelle_datei": f["modul"]})
@@ -664,7 +680,8 @@ def fehler_md(seiten: list[dict]) -> str:
 def inhalt_seiten() -> tuple[str, list[dict]]:
     """Zerlegt die Tabelle der Module (`site/module.md`): Die Zeilen der Modultabelle werden nach Gesetz
     (Verzeichnis) und Thema gruppiert, je Gruppe eine Unterseite `inhalt/<slug>.html` mit den Zeilen. Die
-    Übersicht zeigt Karten je Thema, danach den Fließtext des Abschnitts."""
+    Übersicht zeigt Karten je Thema. Der Fließtext (`site/module-text.md`) steht nur im Repository: Was er nennt, zeigen
+    die Fragen, Befunde und Module."""
     text = module_tabelle()
     zeilen = text.splitlines()
     kopf = [z for z in zeilen[:3] if z.startswith("|")][:2]
@@ -676,7 +693,6 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
         datei = m.group(1)
         gesetz = datei.split("/")[0] if "/" in datei else "Allgemein"
         gruppen.setdefault((modul_thema(datei), gesetz), []).append(z)
-    rest = "\n".join(z for z in zeilen if not z.startswith("|")).strip()
     seiten = []
     # Modultabellen werden nicht nach Länge zerlegt (Haralds Entscheidung 15. 12. 2026, AGENTS.md 3b): eine lange Liste auf
     # einer Seite ist besser auffindbar als Teile; zerlegt wird nur nach Gesetz und Thema.
@@ -701,8 +717,6 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
                        "einschuebe": [md_tabelle_daten("\n".join(kopf + reihen), "")],
                        "dateien": [re.match(r"^\| \[`([^`]+)`", r).group(1) for r in reihen]})
     uebersicht = themen_karten_md(seiten, ("Gesetz", "Gesetze"))
-    if rest:
-        uebersicht += "\n## Anmerkungen\n\n" + rest + "\n"
     return uebersicht, seiten
 
 
@@ -714,10 +728,8 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
 # des Moduls, den Eintrag im Register der Befunde (`Befunde/Register.lean`) und die Meldung bei Offenes Recht. Erfunden wird
 # nichts: Was sich nicht zuordnen lässt, fehlt auf der Seite.
 
-BEFUND_WAS = ("Ein **Befund** hält fest, was beim Übersetzen eines Gesetzes in Lean sichtbar wurde und beim bloßen Lesen leicht "
-              "untergeht: ein Stichtag, eine Rundung, ein Grenzfall, eine Lücke, ein Wortlaut mit zwei Lesarten oder ein mutmaßlicher "
-              "Fehler. Belegt ist er durch Sätze, die Lean geprüft hat; er gilt im Modell und unter dessen Annahmen. "
-              "[Alle Befunde und wie sie entstehen](befunde.html)")
+BEFUND_WAS = ("Ein **Befund** hält fest, was man beim bloßen Lesen eines Gesetzes leicht übersieht, etwa einen Stichtag, eine "
+              "Rundung oder eine Lücke. [Alle Befunde](befunde.html)")
 BEFUND_DEKL = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*"
                          r"(theorem|lemma|def|abbrev|structure|inductive|instance|class)\s+([^\s:({\[]+)")
 BEFUND_ART = {"theorem": "Satz", "lemma": "Satz", "def": "Definition", "abbrev": "Definition", "structure": "Struktur",
@@ -1019,26 +1031,22 @@ def befund_bausteine(titel: str, koerper: str, rel_url: str, modul_seiten: dict[
                 seite_modul = next((inhalt_seite(d, modul_seiten) for d in n.get("dateien", [])
                                     if d in norm_dateien and inhalt_seite(d, modul_seiten)), None)
                 if seite_modul:
-                    ziele.append(f"[Module zum Gesetz]({seite_modul})")
+                    ziele.append(f"[Lean-Code zum Gesetz]({seite_modul})")
             notiz = f" ({n['notiz']})" if n.get("notiz") and len(n["notiz"]) <= 120 else ""
             zeilen.append(f"- **{norm_name(n)}**{notiz}: " + " · ".join(ziele))
-        vorspann = ("Die Bestimmungen, die der Text nennt und das Modul zitiert"
-                    if aus_text else "Der Text nennt keine Bestimmung einzeln; das Modul zitiert diese")
-        teile.append(f"## Betroffene Normen\n\n{vorspann} (Fassung und Dokumentnummer aus `stand.json`):\n\n" + "\n".join(zeilen))
+        teile.append("## Betroffene Bestimmungen\n\n" + "\n".join(zeilen))
     elif normen:
-        seiten_modul = sorted({s for d in norm_dateien if (s := inhalt_seite(d, modul_seiten))})
-        verweis = " und ".join(f"[Module zum Gesetz]({s})" for s in seiten_modul[:2])
-        teile.append(f"## Betroffene Normen\n\nDer Text nennt keine Bestimmung einzeln; das Modul zitiert {len(normen)} Bestimmungen"
+        seiten_modul = sorted({(Path(d).parts[1].removesuffix(".lean"), s) for d in norm_dateien if (s := inhalt_seite(d, modul_seiten))})
+        verweis = " und ".join(f"[Lean-Code zu {g}]({s})" for g, s in seiten_modul[:2])
+        teile.append(f"## Betroffene Bestimmungen\n\nDer Befund stützt sich auf {len(normen)} Bestimmungen"
                      + (f" ({verweis})." if verweis else "."))
     wortlaut = befund_wortlaut(norm_dateien, [n for n in normen if "nummer" in n] if aus_text else [], koerper)
     if wortlaut:
         bloecke = []
         for d in dict.fromkeys(d for d, _ in wortlaut):
             zitate = '<div class="befund-wortlaut" markdown="1">\n\n' + "\n\n".join("> " + z for dd, z in wortlaut if dd == d) + "\n\n</div>"
-            name = d.removeprefix("AustrianLawLean/").removesuffix(".lean")
             bloecke.append(f"<!--api-modul:{d.removesuffix('.lean')}-->\n\n{zitate}\n\n"
-                           f'<p class="quelle">Zitiert im Kopf von <a href="{d}">{html.escape(name)}</a> '
-                           f'(<a href="{quelltext_url(d)}">Quelltext</a>); Quelle: RIS, CC BY 4.0.</p>')
+                           f'<p class="quelle">Quelle: RIS, CC BY 4.0.</p>')
         teile.append("## Wortlaut\n\n" + "\n\n".join(bloecke))
 
     # Lean-Code
@@ -1062,13 +1070,11 @@ def befund_bausteine(titel: str, koerper: str, rel_url: str, modul_seiten: dict[
             kurz = f["voll"].removeprefix(f["modul"] + ".")
             titel = (f'{BEFUND_ART.get(f["art"], f["art"])} {api_link_html(f["voll"], kurz)} '
                      f'<span class="quelle">in {html.escape(f["modul"].removeprefix("AustrianLawLean."))} · '
-                     f'<a href="{quelltext_url(f["datei"], f["von"], f["bis"])}">Quelltext, Zeile {f["von"]}</a></span>')
+                     f'<a href="{quelltext_url(f["datei"], f["von"], f["bis"])}">Quelltext</a></span>')
             bloecke.append(f'<div class="befund-lean"><!--api-modul:{f["datei"].removesuffix(".lean")}-->'
                            f'<p class="satz-titel">{titel}</p>{lean_html(f["code"])}</div>')
         saetze = sum(1 for f in funde if f["art"] in ("theorem", "lemma"))
-        erklaerung = ("Die Deklarationen, die der Text nennt, mit Docstring; bei Sätzen steht nur die Aussage, der Beweis "
-                      "(„…“) steht im Quelltext. Ein Klick auf einen Namen führt in die Doku.")
-        teile.append(f"## In Lean\n\n{erklaerung}\n\n" + "\n\n".join(bloecke))
+        teile.append('<details class="lean-code"><summary>Lean-Code zu diesem Befund</summary>\n' + "\n".join(bloecke) + "\n</details>")
     else:
         saetze = 0
 
@@ -1078,9 +1084,8 @@ def befund_bausteine(titel: str, koerper: str, rel_url: str, modul_seiten: dict[
         name = d.removeprefix("AustrianLawLean/").removesuffix(".lean")
         titel = modul_titel(d)
         fassung = re.search(r"[Gg]eltende Fassung am (\d{1,2}\. \w+ \d{4})", modul_kopf(d))
-        punkte.append(f"- **Belegt im Modul** [{name}]({d})" + (f": {titel}" if titel else "")
-                      + f" ([Quelltext]({quelltext_url(d)})"
-                      + (f", [Module zum Gesetz]({inhalt_seite(d, modul_seiten)})" if inhalt_seite(d, modul_seiten) else "") + ")" + (f"; Rechtsstand: geltende Fassung am {fassung.group(1)}" if fassung else ""))
+        punkte.append(f"- **Lean-Code:** [{name}]({d})" + (f": {titel}" if titel else "")
+                      + (f"; Rechtsstand: {fassung.group(1)}" if fassung else ""))
     for u in offenes_recht:
         punkte.append(f"- **Auch gemeldet bei Offenes Recht:** [Befund {u.rsplit('/', 1)[-1]}]({u}) "
                       "([über die Plattform](verwandte/offenes-recht.html))")
@@ -1094,12 +1099,11 @@ def befund_bausteine(titel: str, koerper: str, rel_url: str, modul_seiten: dict[
                       f"Satz {api_link_html(r['satz'], satz) if API is not None and r['satz'] in API.modul else f'`{satz}`'}{stuetze}"
                       + (f". *{geklaert.group(1).capitalize()}.*" if geklaert else ""))
     if saetze:
-        punkte.append(f"- **Stand:** {saetze} {'Satz' if saetze == 1 else 'Sätze'} im Modell bewiesen, vom Lean-Kernel geprüft "
-                      "(ohne `sorry` und eigene Axiome)")
+        punkte.append(f"- **Bewiesen:** {saetze} {'Satz' if saetze == 1 else 'Sätze'}")
     elif funde:
-        punkte.append("- **Stand:** Der Text nennt Definitionen, aber keinen eigenen Satz; das Ergebnis folgt aus der Rechnung des Modells")
+        punkte.append("- **Berechnet**, ohne eigenen Beweis")
     if punkte:
-        teile.append("## Herkunft und Stand\n\n" + "\n".join(punkte))
+        teile.append("## Nachweis\n\n" + "\n".join(punkte))
     karte = ", ".join(dict.fromkeys(norm_name(n) for n in normen[:3])) if aus_text else ""
     return {"md": "\n\n".join(teile), "karte": karte, "dateien": norm_dateien}
 
@@ -1129,6 +1133,15 @@ def befund_ort(ueberschrift: str, dateien: list[str]) -> tuple[int, str]:
         nr = max(dict.fromkeys(gezaehlt), key=gezaehlt.count) if gezaehlt else 8
     passend = [d for d in eigene if modul_thema(d) == nr] or eigene
     return nr, Path(passend[0]).with_suffix("").parts[1] if passend else "Übergreifend"
+
+
+def ohne_satznamen(text: str) -> str:
+    """Der Text eines Befunds ohne die Lean-Namen in Klammern (`(`satz_a`, `satz_b`)` oder am Ende einer Klammer): Die Seite
+    zeigt diese Sätze eingeklappt darunter. Namen, die im Satz selbst stehen, bleiben."""
+    name = r"(?:(?:Satz|Sätze|siehe) )?`[A-Za-z][\w.']*`"
+    liste = rf"{name}(?:(?:,| und|;|, und)\s+{name})*"
+    text = re.sub(rf"\s*\({liste}\)", "", text)
+    return re.sub(rf"[,;]\s+{liste}(?=\))", "", text)
 
 
 def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
@@ -1164,9 +1177,9 @@ def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
             zurueck = (f'<p class="quelle"><a href="../{thema_url}">← {html.escape(thema)}</a> · '
                        '<a href="../befunde.html">Alle Befunde</a></p>\n\n')
             md = (zurueck + f"# {titel}\n\n<div class=\"befund-was\" markdown=\"1\">\n{BEFUND_WAS}\n</div>\n\n*Thema: {thema}*\n\n"
-                  f"{koerper}\n\n{b['md']}\n\n"
-                  "Was „im Modell“ gilt, hängt an den Annahmen der jeweiligen Datei. Keine Rechtsauskunft.\n\n" + zurueck)
-            klar = re.sub(r"[*`]", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", koerper))
+                  f"{ohne_satznamen(koerper)}\n\n{b['md']}\n\n"
+                  "Keine Rechtsauskunft.\n\n" + zurueck)
+            klar = re.sub(r"[*`]", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", ohne_satznamen(koerper)))
             klar = re.sub(r"\s+", " ", klar).strip()
             grenze = 140 - (len(b["karte"]) + 3 if b["karte"] else 0)
             kurz = klar if len(klar) <= grenze else klar[:grenze].rsplit(" ", 1)[0] + " …"
@@ -1593,8 +1606,9 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
 
     def hilfen_ausgeben() -> None:
         if hilfen:
-            aus.append('<div class="hilfen"><p class="hilfen-titel">Dazu im Modell definiert</p>'
-                       + lean_html("\n\n".join(hilfen)) + "</div>")
+            if not all(re.match(r"(?:open|set_option) ", h) for h in hilfen):
+                aus.append('<details class="hilfen lean-code"><summary>Lean-Code: Begriffe zu den folgenden Fragen</summary>'
+                           + lean_html("\n\n".join(hilfen)) + "</details>")
             hilfen.clear()
 
     for t in teile:
@@ -1621,7 +1635,7 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
             api = ""
             if hat_docs and name:
                 api = (f' <a class="api" href="{basis}docs/{modul}.html#{ns}.'
-                       f'{html.escape(name.group(1))}">API</a>')
+                       f'{html.escape(name.group(1))}">Nachschlagen</a>')
             bild = ""
             if name and name.group(1) in FRAGE_BILDER:
                 seite, linktext = FRAGE_BILDER[name.group(1)]
@@ -1631,8 +1645,8 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
             aus.append(
                 f'<div class="frage {art}"><p class="f"><b>Frage.</b> {kursiv(frage)}</p>'
                 f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>{bild}'
-                f'<div class="satz"><p class="satz-titel">Als Lean-Satz{api}</p>{lean_html(code)}'
-                f"</div></div>")
+                f'<details class="satz lean-code"><summary>Lean-Code</summary>{api}{lean_html(code)}'
+                f"</details></div>")
         else:
             hilfen.append(t)
     hilfen_ausgeben()
@@ -1675,7 +1689,7 @@ def sammlung_eintraege(hat_docs: bool, ordner: str, unterordner: str, nach_absch
         quelltext = f"{REPO}/blob/main/{datei.relative_to(ROOT).as_posix()}"
         fragen = (f"## Fragen und Antworten\n\n<div class=\"fall-fragen\">\n"
                   f"{fragen_html(hat_docs, datei, basis='../')}\n"
-                  f'<p class="quelle">Ganze Datei: <a href="{quelltext}">{datei.relative_to(ROOT).as_posix()}</a>'
+                  f'<p class="quelle"><a href="{quelltext}">Lean-Code zu diesem Fall</a>'
                   "</p>\n</div>\n\n")
         m = re.search(rf"^## {re.escape(nach_abschnitt)}[^\n]*\n.*?(?=^## )", kopf, re.S | re.M)
         seite_md = kopf[:m.end()] + fragen + kopf[m.end():] if m else kopf + "\n\n" + fragen
@@ -1829,13 +1843,12 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         slug = slugify(e["titel"])
         rel_url = f"fragen/{slug}.html"
         quellen = ", ".join(f'<a href="{REPO}/blob/main/{q.relative_to(ROOT).as_posix()}">'
-                            f'{q.relative_to(ROOT).as_posix()}</a>' for q in e["quellen"])
+                            f'{q.stem}</a>' for q in e["quellen"])
         zurueck = '<p class="quelle"><a href="../fragen.html">← Alle Fragen</a></p>\n\n'
         md = (zurueck + f"# Fragen: {e['titel']}\n\n"
-              "Jede Antwort ist ein Lean-Satz, den Lean bei jedem Bau des Projekts prüft. Die Antworten "
-              "gelten im Modell, keine Rechtsauskunft.\n\n"
+              "Jede Antwort ist mit Lean geprüft, aber keine Rechtsauskunft.\n\n"
               f'<div class="fall-fragen">\n' + "\n".join(e["teile"]) + "\n"
-              f'<p class="quelle">Quelle: {quellen}</p>\n</div>\n\n' + zurueck)
+              f'<p class="quelle">Lean-Code: {quellen}</p>\n</div>\n\n' + zurueck)
         themen = " · ".join(t for t in e["abschnitte"] if t != e["titel"])
         kurz = (f"{e['anzahl']} Fragen" if e["anzahl"] != 1 else "1 Frage") + (f": {themen}" if themen else "")
         eintraege.append({"sort_key": (e["gruppe"], 0, e["titel"]), "titel": e["titel"], "kurz": kurz,
@@ -2001,7 +2014,7 @@ def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
         detail = (f'<details><summary>Anmerkung und Quelle</summary>'
                   f'{"<p>" + e(z["anmerkung"]) + "</p>" if z["anmerkung"] else ""}'
                   f'{belege}'
-                  f'<p class="quelle">Aufnahme in die Liste: {e(z["quelle"])}</p></details>')
+                  f'<p class="quelle">Quelle: {e(z["quelle"])}</p></details>')
         reihen.append(
             f'<tr><td><b>{e(z["name"])}</b>{auch}{detail}</td>'
             f'<td>{grundlage}</td>'
@@ -2146,49 +2159,29 @@ def _zahl(n: int) -> str:
 
 
 def was_lean_beweist_zahlen(praxisfaelle: list[dict], spannung_liste: list[dict], fehler_liste: list[dict]) -> str:
-    """Tabelle für `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->`: Kennzahlen je Ebene direkt aus den Quellen gezählt."""
+    """Tabelle für `<!-- WAS_LEAN_BEWEIST_ZAHLEN -->`: Kennzahlen direkt aus den Quellen gezählt."""
     lean_dateien = list((ROOT / "AustrianLawLean").rglob("*.lean"))
     satz_re = SATZ_RE
     beispiel_re = re.compile(r"^\s*example\b", re.M)
-    def_re = re.compile(
-        r"^\s*(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable|partial)\s+)*"
-        r"(?:def|structure|inductive|abbrev|instance|class)\s",
-        re.M,
-    )
-    saetze = beispiele = defs = schnittstelle_module = 0
+    saetze = beispiele = 0
     for f in lean_dateien:
         t = f.read_text(encoding="utf-8")
         saetze += len(satz_re.findall(t))
         beispiele += len(beispiel_re.findall(t))
-        defs += len(def_re.findall(t))
-        if re.search(r"^import\s+\S*Grundlagen\.WertungSchnittstelle\b", t, re.M):
-            schnittstelle_module += 1
     stand = stand_gesamt()
     normen = stand.get("normen", [])
     gesetze = {(n.get("land"), n["kurz"]) for n in normen}
-    judikatur = stand.get("judikatur", [])
-    snapshots = len(list((ROOT / "verify" / "snapshots" / "pruefungen").glob("*.txt")))
-    bool_defaults = json.loads((ROOT / "verify" / "bool_defaults.json").read_text(encoding="utf-8"))
-    bool_dateien = len(bool_defaults)
-    bool_felder = sum(bool_defaults.values())
-    reviews = sorted((ROOT / "reviews").glob("*.md"))
-    mut_reviews = sum(1 for r in reviews if re.search(r"Mutant|Mutation", r.read_text(encoding="utf-8")))
+    reviews = list((ROOT / "reviews").glob("*.md"))
     zeilen = [
-        "| Ebene | Kennzahl | Wert |",
-        "|---|---|---:|",
-        f"| 1 · Kernel | Lean-Module (`AustrianLawLean/`) | {_zahl(len(lean_dateien))} |",
-        f"| 1 · Kernel | Definitionen, Typen und Instanzen | {_zahl(defs)} |",
-        f"| 1 · Kernel | Bewiesene Sätze (`theorem` / `lemma`) | {_zahl(saetze)} |",
-        f"| 1 · Kernel | Geprüfte Beispiele (`example`) | {_zahl(beispiele)} |",
-        f"| 1 · Kernel | Module, die `Grundlagen.WertungSchnittstelle` importieren | {_zahl(schnittstelle_module)} |",
-        f"| 2 · Geprüft | Zitierte Bestimmungen in `stand.json` (aus {_zahl(len(gesetze))} Gesetzen und Verordnungen) | {_zahl(len(normen))} |",
-        f"| 2 · Geprüft | Überwachte Abfragen nach neuer Rechtsprechung (Norm und Gericht, in `stand.json`; Abgleich mit `tools/ris.py stand`) | {_zahl(len(judikatur))} |",
-        f"| 2 · Geprüft | Schnappschüsse der Prüfungsseiten (`verify/snapshots/pruefungen/`) | {_zahl(snapshots)} |",
-        f"| 2 · Geprüft | Semantische Reviews (`reviews/`), davon mit Erwähnung von Mutationstests | {_zahl(len(reviews))} ({_zahl(mut_reviews)}) |",
-        f"| 2 · Geprüft | Nachgerechnete Praxisfälle ([Praxisfälle](praxisfaelle.html)) | {_zahl(len(praxisfaelle))} |",
-        f"| 2 · Geprüft | Altlast: stille Ja/Nein-Voreinstellungen in Eingabefeldern (Obergrenze in `verify/bool_defaults.json`, darf nur sinken) | {_zahl(bool_felder)} in {_zahl(bool_dateien)} Dateien |",
-        f"| 3 · Offen | Dokumentierte Spannungen ([Spannungen](spannungen.html)) | {_zahl(len(spannung_liste))} |",
-        f"| 3 · Offen | Mutmaßliche Fehler im geltenden Text ([Fehler](fehler.html)) | {_zahl(len(fehler_liste))} |",
+        "| | Anzahl |",
+        "|---|---:|",
+        f"| Bewiesene Sätze | {_zahl(saetze)} |",
+        f"| Nachgerechnete Beispiele | {_zahl(beispiele)} |",
+        f"| Zitierte Bestimmungen (aus {_zahl(len(gesetze))} Gesetzen und Verordnungen) | {_zahl(len(normen))} |",
+        f"| Berichte vom Gegenlesen | {_zahl(len(reviews))} |",
+        f"| Nachgerechnete [Praxisfälle](praxisfaelle.html) | {_zahl(len(praxisfaelle))} |",
+        f"| Offene [Spannungen](spannungen.html) | {_zahl(len(spannung_liste))} |",
+        f"| Mutmaßliche [Fehler im Gesetz](fehler.html) | {_zahl(len(fehler_liste))} |",
     ]
     return "\n".join(zeilen)
 

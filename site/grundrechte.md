@@ -1,24 +1,9 @@
 # Karte Grundrechte
 
-Welche Grundrechte das Projekt wie weit modelliert hat, vom Staatsgrundgesetz über die EMRK bis zum Datenschutz.
-[Was die Karte zeigt und was nicht](#was-die-karte-zeigt), steht unter den Katalogen.
+Welche Grundrechte das Projekt abbildet, vom Staatsgrundgesetz über die EMRK bis zum Datenschutz. Auch die Lücken stehen da, mit
+Grund. Keine Rechtsauskunft.
 
 <!-- GRUNDRECHTE_KATALOGE -->
-
-## Was die Karte zeigt
-
-Diese Seite zeigt, **welche Grundrechte das Projekt wie weit modelliert hat**: das Staatsgrundgesetz, die Europäische
-Menschenrechtskonvention mit ihren Zusatzprotokollen, die Grundrechte im B-VG und in Bundesverfassungsgesetzen, die
-Minderheitenrechte, den Datenschutz und die Gleichbehandlung. Zu jeder Bestimmung steht, welches Modul sie abbildet,
-mit welcher Prüfschablone, welchen Rang das Modul ihr zuschreibt, welche Einfachgesetze daran hängen und in welchen
-Fragen, Fällen und Praxisfällen sie vorkommt. Die Tabellen stehen auf einer **eigenen Seite je Katalog** (Liste unter „Kataloge“;
-diese Übersicht bleibt kurz, damit sie auch auf dem Telefon lesbar ist). **Lücken stehen offen da**: Was nicht modelliert ist, steht als „nicht
-modelliert“ oder „nur im Wortlaut“, mit Grund.
-
-Die Seite ist **keine Rechtsauskunft** und keine Bewertung von Grundrechten (siehe
-[Haftungsausschluss](index.html#haftungsausschluss)). Sie zeigt Umfang und Stand der Modellierung, nicht, ob ein Modul
-das Recht vollständig oder richtig abbildet. „Modelliert“ heißt nur: Das Modul enthält eine Prüfschablone oder
-Entscheidungsfunktion, die in der Tabelle benannt ist.
 
 ## Zählung und Lücken
 
@@ -26,33 +11,13 @@ Entscheidungsfunktion, die in der Tabelle benannt ist.
 
 ## Prüfschablonen
 
-Die Module rechnen Grundrechte nach den Schablonen dieser Tabelle. Jede Zeile der Tabellen unten nennt, welche
-Schablone gilt und welche Funktionen sie ausführen.
+Ob ein Eingriff in ein Grundrecht zulässig ist, prüfen Gerichte in festen Schritten. Das Modell folgt diesen Schemata:
 
 <!-- GRUNDRECHTE_SCHABLONEN -->
 
-## Wie die Karte gepflegt und geprüft wird
+## Gut zu wissen
 
-* Die Karte steht in einer Tabelle, [`site/grundrechte.json`](https://github.com/haraldschilly/austrian-law-lean/blob/main/site/grundrechte.json).
-  Jede Zeile nennt Katalog, Artikel, Titel, Stand, Module und Prüfschablone, auf Wunsch Rang und Lücken. Die Übersicht
-  und die Seite je Katalog entstehen beim Bau aus dieser Tabelle; die Zählung oben wird aus ihr berechnet und nicht von Hand
-  geführt. Die Seitengröße misst `verify/check_seitengroesse.sh` (`AGENTS.md` 3b).
-* `python3 tools/grundrechte_karte.py --pruefen` prüft die Tabelle gegen die Dateien: Jedes genannte Modul existiert und
-  ist in der Bibliothek importiert. Jeder genannte Name einer Schablone ist im Modul deklariert. Jede Textstelle, mit der
-  ein Rang, eine Lücke oder ein Grund belegt wird, steht in der genannten Datei. Jedes Modul zitiert eine Norm des
-  Eintrags (laut `stand.json`). „Modelliert“ verlangt eine Schablone, „nur im Wortlaut“, „nicht modelliert“ und „ohne
-  Geltung“ verlangen einen belegten Grund. Eine Datei in einem Grundrechte-Verzeichnis, die in der Tabelle fehlt, ist ein
-  Fehler. Ein Bau mit einem Link auf eine Frage, einen Fall oder einen Praxisfall, den es nicht gibt, bricht ab.
-* **Rang**: Nur, was ein Modul oder das RIS selbst sagt, steht in der Spalte „Rang“, jeweils mit der Stelle. Wo das Modul
-  keinen Rang belegt, steht „im Modul nicht belegt“. Der Rang des Staatsgrundgesetzes als Verfassungsgesetz ist ein
-  Zitat aus Art 149 B-VG im RIS, an dem angegebenen Tag gelesen und nicht automatisch geprüft.
-* **Einfachgesetze, Fragen, Fälle, Praxisfälle** leitet das Skript ab: aus den Dateien, die `stand.json` je Norm
-  führt, aus den Importen der Module und aus dem Artikelverweis im Text der Fragen, Fälle und Praxisfälle. Es ist eine
-  Heuristik: Ein Artikel kann in einem Text vorkommen, ohne dass der Fall ihn rechnet, und ein Fall kann einen Artikel
-  rechnen, ohne ihn im Wortlaut zu nennen.
-* **Titel** der Artikel stammen aus den Köpfen der Module und sind Kurztitel des Projekts, nicht die amtlichen Überschriften.
-* **Nicht untersucht** sind Grundrechte außerhalb dieser Kataloge, etwa weitere Bestimmungen des B-VG (zum Beispiel
-  Art 8 als Sprach- und Staatszielbestimmung) sowie die Grundrechtsbestimmungen der neun Landesverfassungen. Das Fehlen
-  auf dieser Seite sagt nicht, dass es dazu nichts im Projekt gäbe.
-* Die Charta der Grundrechte der Europäischen Union, das Protokoll Nr. 12 zur EMRK und die Datenschutz-Grundverordnung
-  stehen nur als Hinweis unter der Kartenliste der Kataloge, mit dem, was das Projekt dazu hat oder nicht hat.
+* **„Modelliert“** heißt: Es gibt ein Prüfschema, nicht, dass das Grundrecht vollständig abgebildet ist.
+* **Die Titel** der Artikel sind Kurztitel des Projekts, nicht die amtlichen Überschriften.
+* **Die Verweise auf Gesetze, Fragen und Fälle** sind automatisch zusammengestellt und können unvollständig sein.
+* **Nicht untersucht** sind Grundrechte außerhalb dieser Kataloge, etwa in den Landesverfassungen.

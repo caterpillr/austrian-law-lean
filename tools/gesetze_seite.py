@@ -155,8 +155,8 @@ STATUS_KURZ = {"formal": "erfasst, formalisiert", "ja": "erfasst", "nf": "erfass
                "nein": "nicht erfasst"}
 STATUS_TITEL = {"formal": "mindestens eine Stelle formalisiert", "ja": "",
                 "nf": "erfasst, nicht formalisiert (nur zitiert, überholt oder bewusst nicht modelliert)",
-                "unklar": "unklar: kein Hash des Normtexts gespeichert",
-                "kuenftig": "unklar: künftige Fassung angekündigt, kein Hash der geltenden Fassung", "nein": ""}
+                "unklar": "unklar: noch nicht mit dem Text im RIS abgeglichen",
+                "kuenftig": "unklar: künftige Fassung angekündigt, geltende noch nicht abgeglichen", "nein": ""}
 # Klasse des Punkts (Farbe in `site/style.css`)
 STATUS_KLASSE = {"formal": "ja", "ja": "ja", "nf": "nf", "unklar": "unklar", "kuenftig": "unklar", "nein": ""}
 _STELLEN: dict[str, dict[tuple[str, str, str | None], list[int]]] = {}
@@ -810,21 +810,15 @@ def gesetz_seiten(g: dict, stand: dict, daten: dict, index: dict | None = None,
           f"# {e(name)}: {e(g['titel'])}\n",
           f'<p class="gz">{balken(erfasst, gesamt)} <b>{zaehlung(erfasst, gesamt)}</b>. Fassung vom {e(daten["stand"])}. '
           f'Gesetz im RIS: <a class="ris" href="{RIS_GESETZ.format(kreis=ris_kreis, nr=g["gesetzesnummer"])}">'
-          f'Gesetzesnummer {e(g["gesetzesnummer"])}</a>.</p>\n',
-          "Gezählt wird jede geltende Bestimmung (ein Dokument des RIS: Paragraph, Artikel, Anlage, auch der Kopf „§ 0“ mit dem "
-          "Titel), wie auf der [Karte](karte.html). **Erfasst** heißt: Der Paragraph steht in `stand.json` mit Hash (eine Bestimmung "
-          "ohne Normtext, etwa der Kopf „§ 0“, mit dem Vermerk dazu), und mindestens ein Lean-Modul zitiert ihn. Das sagt nichts über die Qualität; ob dazu eine Definition oder ein "
-          "Satz steht, zeigt das verlinkte Modul. Die Überschriften und die Gliederung stammen aus dem RIS "
-          "(`tools/gesetze_gliederung.py`).\n"]
+          f'Gesetzesnummer {e(g["gesetzesnummer"])}</a>.</p>\n']
     if ganz:
         md += ["## Bestimmungen\n", tabelle_html(seiten[0], stand_map) + "\n"]
     else:
         md += ["## Gliederung\n", "\n".join(zeilen) + "\n"]
     if ausserhalb:
         md.append("## Im Modell, aber nicht in der geltenden Fassung\n")
-        md.append(f"Diese {len(ausserhalb)} Bestimmungen stehen in `stand.json`, haben aber in der geltenden Fassung vom "
-                  f"{e(daten['stand'])} kein Gegenstück im RIS (aufgehoben oder durch eine andere Dokumentnummer ersetzt); "
-                  "sie zählen oben nicht mit, auch wenn der Punkt „erfasst“ sagt (er zeigt nur, ob das Modell sie zitiert).\n")
+        md.append("Diese Bestimmungen kommen im Modell vor, sind aber aufgehoben oder durch eine neue Fassung ersetzt. "
+                  "Oben zählen sie nicht mit.\n")
         reihen = "".join(
             f'<tr><td><a class="ris" href="{a["ris"]}">{e(a["bez"])}</a></td>{punkt_html(a["status"])}'
             f'<td>{e(a["hinweis"])}{hinweis_html(a["zusatz"])}</td><td>{modul_zelle(a["module"])}</td></tr>' for a in aus_daten)

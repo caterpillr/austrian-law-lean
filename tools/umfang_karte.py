@@ -181,9 +181,9 @@ def zeichnen(umfang: dict, stand: dict, gruppen: list[gruppen_erfasst.Instanz] |
 text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke-width:2}
 </style>""")
     teile.append(f'<rect width="{B}" height="{H}" fill="var(--bg)"/>')
-    teile.append(f'<text x="12" y="24" font-size="18" font-weight="700">Wie weit ist das Projekt? Geltende RIS-Bestimmungen je Gesetz</text>')
-    teile.append(f'<text x="12" y="44" font-size="12.5" class="s">Fläche = Bestimmungen des Gesetzes im RIS (Stand {escape(str(umfang.get("stand")))}) · '
-                 f'grün = formalisiert, dunkler = größerer Anteil · gestrichelt = als Gruppe erfasst</text>')
+    teile.append(f'<text x="12" y="24" font-size="18" font-weight="700">Wie weit ist das Projekt? Alle geltenden Gesetze</text>')
+    teile.append(f'<text x="12" y="44" font-size="12.5" class="s">Je größer das Feld, desto umfangreicher das Gesetz (Stand {escape(str(umfang.get("stand")))}) · '
+                 f'je dunkler das Grün, desto mehr ist erfasst · gestrichelt = als Gruppe</text>')
     zonen = squarify(summen, 6, KOPF, B - 12, H - KOPF - FUSS)
     for kreis, (zx, zy, zw, zh), summe in zip(reihe, zonen, summen):
         liste = sorted(kreise[kreis], key=lambda g: -g["dokumente"])
@@ -239,9 +239,9 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
                  f'({_prozent(anteil_gehalt)}), {katalog_daten.ohne_text(z)}.</text>')
     teile.append(f'<text x="12" y="{H - 24}" font-size="13" font-weight="600">Anteil an allen Bestimmungen: {_z(erfasst)} von {_z(alle)} '
                  f'({_prozent(anteil)}) in {_z(mit_modell)} von {_z(len(gesetze))} Gesetzen.</text>')
-    teile.append(f'<text x="{B - 12}" y="{H - 24}" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität · Quelle: RIS (CC BY 4.0), stand/, Gruppen</text>')
-    teile.append(f'<text x="12" y="{H - 8}" font-size="11" class="s">Darunter {_z(aus_gruppen)} Bestimmungen in {_z(in_gruppen)} Vorschriften formal erfasster Gruppen. '
-                 f'Ohne {_z(ausserhalb + dk.gruppen_ohne_gesetz)} Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>')
+    teile.append(f'<text x="{B - 12}" y="{H - 24}" font-size="11" text-anchor="end" class="s">Quelle: RIS (CC BY 4.0)</text>')
+    teile.append(f'<text x="12" y="{H - 8}" font-size="11" class="s">Darunter {_z(aus_gruppen)} Bestimmungen in {_z(in_gruppen)} kleinen Vorschriften, die als Gruppe erfasst sind. '
+                 f'Ohne {_z(ausserhalb + dk.gruppen_ohne_gesetz)} Bestimmungen, die nicht mehr gelten.</text>')
     teile.append("</svg>")
     return "\n".join(teile) + "\n"
 

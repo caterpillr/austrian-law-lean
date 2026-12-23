@@ -6,7 +6,7 @@ interface Props { status: 'formal' | 'ja' | 'nf' | 'unklar' | 'kuenftig' | 'nein
 const { status } = Astro.props;
 const kurz = { formal: 'erfasst, formalisiert', ja: 'erfasst', nf: 'erfasst, nicht formalisiert', unklar: 'unklar', kuenftig: 'unklar', nein: 'nicht erfasst' }[status];
 const titel = { formal: 'mindestens eine Stelle formalisiert', ja: '', nf: 'erfasst, nicht formalisiert (nur zitiert, überholt oder bewusst nicht modelliert)',
-  unklar: 'unklar: kein Hash des Normtexts gespeichert', kuenftig: 'unklar: künftige Fassung angekündigt, kein Hash der geltenden Fassung', nein: '' }[status];
+  unklar: 'unklar: noch nicht mit dem Text im RIS abgeglichen', kuenftig: 'unklar: künftige Fassung angekündigt, geltende noch nicht abgeglichen', nein: '' }[status];
 const klasse = { formal: 'ja', ja: 'ja', nf: 'nf', unklar: 'unklar', kuenftig: 'unklar', nein: '' }[status];
 ---
 {status === 'nein' ? <td class="st"><span class="sr">{kurz}</span></td>

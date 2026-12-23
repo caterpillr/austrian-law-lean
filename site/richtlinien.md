@@ -2,20 +2,10 @@
 
 *Inoffiziell, keine Rechtsauskunft (siehe [Haftungsausschluss](index.html#haftungsausschluss)).*
 
-Neben Gesetzen und Verordnungen spielen in der Praxis Verwaltungsrichtlinien und Erlässe eine große Rolle — im
-Steuerrecht vor allem die Richtlinien des Bundesministeriums für Finanzen (Findok). Diese Seite macht sichtbar,
-welche Richtlinienstellen das Projekt heranzieht (unten: Rechtsstatus und Prüfung).
-
-## Hier geht es weiter: die Richtlinien nach Herausgeber
-
-Die einzelnen Richtlinienstellen (Randzahl, Fassung, Link zum Original, verweisende Lean-Module) stehen auf den
-Gruppenseiten, nicht auf dieser Übersicht. Zum Öffnen eine Karte anklicken:
+In der Praxis zählt oft auch, wie eine Behörde ein Gesetz auslegt. Das steht in Richtlinien und Erlässen, im Steuerrecht vor allem
+in denen des Finanzministeriums. Hier stehen die Stellen, die das Projekt heranzieht, geordnet nach Herausgeber:
 
 <!-- RICHTLINIEN_GRUPPEN -->
-
-Die Karten werden beim Bau der Webseite aus [`quellen/richtlinien/gruppen.json`](quellen/richtlinien/gruppen.json) und
-den Gruppenregistern erzeugt. Weitere Gruppen (etwa andere Ministerien) lassen sich später über einen Eintrag in
-`gruppen.json`, eine Registerdatei und eine eigene Gruppenseite ohne Umbau ergänzen.
 
 ## Rechtsstatus
 
@@ -47,27 +37,11 @@ Im Einzelnen (nur Belegtes):
 * **Fassungsdatum ist kein Anwendungszeitraum:** Das in der Quelle angegebene Fassungsdatum nennt den Stand der
   Richtlinie, nicht den Zeitraum, ab dem ihr Inhalt für einen einzelnen Sachverhalt angewendet wird.
 
-## Kennzeichnung im Projekt
+## Gesetz und Richtlinie getrennt
 
-Gesetz und Verwaltungspraxis bleiben im Projekt streng getrennt: Eine Richtlinie tritt nie an die Stelle des Gesetzes,
-sondern steht als eigene Ebene daneben (**„nach Gesetz / nach Richtlinie“**). Der Ausbau dieser Trennung im Lean-Modell
-ist Gegenstand von Paket R3 (ein erster Baustein mit `Grundlagen.Richtlinie` und `EStG.GeerbteWohnung` liegt bereits
-vor; die übrigen Module mit Richtlinienzitaten folgen schrittweise und kennzeichnen die Verwaltungspraxis bis dahin
-ausdrücklich im Dateikopf). Wo der Wortlaut des Gesetzes und die Verwaltungspraxis auseinandergehen, hält das Projekt
-den Unterschied zusätzlich unter [Spannungen](spannungen.html) fest.
+Eine Richtlinie ersetzt hier nie das Gesetz. Wo beide verschieden ausgehen, steht das unter [Spannungen](spannungen.html).
 
-## Abrufdatum, Hash und Prüfung
-
-Jede im Projekt verwendete Richtlinienstelle wird mit Fassung, **Abrufdatum** und dem **SHA-256-Hash** ihres
-normalisierten Textes im maschinenlesbaren Register unter
-[`quellen/richtlinien/gruppen.json`](quellen/richtlinien/gruppen.json) und den jeweiligen Gruppendateien geführt.
-
-* Das **Abrufdatum** zeigt, wann die Stelle zuletzt im Original gelesen wurde; es steht auf den Unterseiten je Richtlinie und im Register (in der Gruppentabelle nicht, weil es fast überall gleich ist).
-* Der **Hash** macht spätere Textänderungen (einschließlich nachträglicher Korrekturen innerhalb derselben Fassung)
-  bei einer gezielten Prüfung mit [`tools/richtlinien.py`](tools/richtlinien.py) sichtbar.
-* Das Offline-Gate ([`verify/check_sources.sh`](verify/check_sources.sh)) prüft Pflichtfelder, existierende
-  Moduldateien und die Übereinstimmung von Lean-Zitaten mit dem Register, fragt aber nie das Netz ab. Das Abrufdatum
-  ist daher der Stand der letzten Prüfung am Original; ein „aktuell“ behauptet die Seite nie.
+Zu jeder Stelle ist angegeben, welche Fassung wann im Original gelesen wurde. Ob sie heute noch so lautet, zeigt nur das Original.
 
 ## Haftung und Lizenz
 

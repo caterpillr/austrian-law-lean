@@ -431,10 +431,8 @@ details > summary { cursor: pointer; }
 .frage.nein .a b { color: var(--nein); }
 .frage.offen .a b { color: var(--offen); }
 .frage .satz pre, .hilfen pre { font-size: 0.85rem; }
-.frage p.satz-titel { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.92rem; }
 .frage a.api { font-size: 0.85rem; margin-left: 0.6rem; }
 .hilfen { margin: 0.6rem 0 1rem 0.2rem; }
-.hilfen p.hilfen-titel { margin: 0 0 0.3rem; color: var(--muted); font-size: 0.92rem; }
 .highlight pre { margin: 0.4rem 0; }
 a.ris code { color: inherit; }
 .fall-fragen { margin: 0.8rem 0 1.4rem; }
@@ -739,3 +737,5 @@ table.sortierbar thead th { white-space: nowrap; }
 .rs-ohne { color: var(--muted); font-style: italic; }
 .rs-einordnung { margin: .2rem 0 0; padding-left: 1.2rem; font-size: .98rem; }
 .rs-uebersicht td:last-child { font-size: .92rem; overflow-wrap: anywhere; }
+details.lean-code, details.fachlich { margin: .5rem 0; }
+details.lean-code summary, details.fachlich summary { color: var(--muted); font-size: .92rem; cursor: pointer; }

@@ -3,10 +3,7 @@
 Wer Regeln eines Gesetzes in Lean aufgeschrieben hat, kann ihnen Fragen stellen. Die Antwort kommt nicht aus einer
 Schätzung, sondern aus einem **Beweis**, den Lean prüft.
 
-Die Fragen sind nach Themen geordnet, jedes Thema hat eine eigene Seite. Sie stammen aus
-[`Fragen.lean`](AustrianLawLean/Fragen.lean) und den Dateien unter `AustrianLawLean/Fragen/` und werden bei jeder
-Änderung des Projekts neu geprüft. Die Antworten gelten im Modell. Keine Rechtsauskunft. Wie aus einer Frage ein
-Beweis wird, steht [unter der Liste](#die-idee).
+Die Antworten gelten im Modell, keine Rechtsauskunft. Wie aus einer Frage ein Beweis wird, steht [unter der Liste](#die-idee).
 
 <!-- FRAGEN -->
 
