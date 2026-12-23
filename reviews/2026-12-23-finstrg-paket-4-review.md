@@ -244,3 +244,7 @@ Jeder Befund ist am Text im RIS geprüft. Allen wird gefolgt; bei K2-4, K3-1 und
 * **K3-7:** Zweiter Rechtsgang und § 265 Abs 1p (VfGH G 94/2017) stehen unter „Nicht modelliert“.
 * **K3-8:** `site/befunde.md` hat einen Eintrag; `PLAN.md` bleibt in PRs unverändert.
 * **K4-1 bis K4-7:** Texte berichtigt.
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `9d21fc7a`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
