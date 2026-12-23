@@ -1,0 +1,104 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000067",
+  "indizes": [
+    "10/20 Brand- und Katastrophenschutz, Energierecht"
+  ],
+  "normen": [
+    {
+      "kurz": "W-FWG",
+      "land": "Wien",
+      "gesetzesnummer": "20000067",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40012570",
+      "hash": "sha256:0fa9c0fdbcad91d4535c4c340d845f8ac9401db0c7dc6f10b7fd04da9c471834",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "W-FWG",
+      "land": "Wien",
+      "gesetzesnummer": "20000067",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LWI40012573",
+      "hash": "sha256:30a2b8c59ef7447c742a33ca8d71d107874451ef0dde1febc032d496a751ed22",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "W-FWG",
+      "land": "Wien",
+      "gesetzesnummer": "20000067",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LWI40012577",
+      "hash": "sha256:d2605ff3f45d4878cfaa0d6bfc967cbb0589489207183b7adea5abcba6cce88c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "W-FWG",
+      "land": "Wien",
+      "gesetzesnummer": "20000067",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "LWI40017734",
+      "hash": "sha256:8ab7c52ea9445e36cb64cae3f4974667638a0915eb9baca5cf73706a49f5a08b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "W-FWG",
+      "land": "Wien",
+      "gesetzesnummer": "20000067",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LWI40012579",
+      "hash": "sha256:e58c888a424ceed29004534fd067fdb8a6e4496bdeb2aee589a3185c41e83475",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Betrieb.lean"
+      ]
+    },
+    {
+      "kurz": "W-FWG",
+      "land": "Wien",
+      "gesetzesnummer": "20000067",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "LWI40017735",
+      "hash": "sha256:a08385d7e9f6285a49619b0c641edc8747b12a650c2843644b84ffa3b783575f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Betrieb.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "W-FWG §5",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrFwG/Mitglieder.lean",
+        "AustrianLawLean/WrFwG/Betrieb.lean"
+      ]
+    }
+  ]
+}

@@ -1669,7 +1669,7 @@
      },
      "luecken": [
       {
-       "text": "Die Höhe der Entschädigung, die Frist und das StEG im Einzelnen: nicht modelliert",
+       "text": "Die Höhe der Entschädigung und die Frist: nicht modelliert; das StEG ist eigens modelliert (StEG-Module)",
        "datei": "EMRK/Rechtsbehelfe.lean",
        "beleg": "Die Höhe der Entschädigung nach Art 3 des 7. ZP"
       }
@@ -2767,7 +2767,7 @@
      },
      "luecken": [
       {
-       "text": "Die Höhe der Genugtuung, das Verfahren und der Anspruch nach dem StEG: nicht modelliert",
+       "text": "Die Höhe der Genugtuung und das Verfahren: nicht modelliert; der Anspruch nach dem StEG ist eigens modelliert",
        "datei": "PersFrBVG/Genugtuung.lean",
        "beleg": "Die Höhe der Genugtuung (Dauer und Intensität"
       }
