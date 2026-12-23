@@ -45,7 +45,8 @@ Zitate (wörtlich, mit […] gekürzt):
 
 Jede Funktion bekommt den Tag des Sachverhalts (bei Fristen den Tag der Handlung) und antwortet vor dem Geltungsbeginn der gebrauchten
 Fassungen nicht (`none`): Verbot, Erteilung, Ankündigung, Abrechnung und Strafe seit 16. 4. 2014 (§§ 1, 6, 7, 8), das Ansuchen
-nach § 2 Abs 1 seit 30. 7. 1999 (`WrSG.Sammlung.geltungsbeginn`, RIS-Metadaten).
+nach § 2 Abs 1 seit 30. 7. 1999 (`WrSG.Sammlung.geltungsbeginn`, RIS-Metadaten). Die Antragsfrist wird erst für Sammlungen
+mit Beginn ab 2001 gerechnet (`abGeltungFrist`).
 
 ## Querverweis
 
@@ -240,7 +241,7 @@ example : erteilungErgebnis ⟨2014, 4, 16⟩ .strasse false .ja .ja .nein = som
 /-- § 2 Abs 1 Satz 2: Ansuchen „spätestens zwei Monate vor dem für die Sammlung bestimmten Zeitpunkt“ (zurückberechnet, Lesarten
     in `Grundlagen.Sammlungsrecht.monatsfristRueckwaerts`). -/
 def antragRechtzeitig (beginn ansuchen : Datum) : Option Wertung :=
-  abGeltung (geltungsbeginn .antrag) ansuchen ((monatsfristRueckwaerts beginn 2).rechtzeitig ansuchen.toTag)
+  abGeltungFrist (geltungsbeginn .antrag) beginn ansuchen ((monatsfristRueckwaerts beginn 2).rechtzeitig ansuchen.toTag)
 
 /-- Befund `wr_antrag_zwei_monate`: Sammlung am 15. 6. 2027: 15. 4. rechtzeitig, 16. 4. nicht. Sammlung am 29. 4. 2027: Sonntag,
     28. 2.: Samstag sicher, Sonntag offen, Montag zu spät. Sammlung am 28. 2. 2027 (Monatsletzter): 28. 12. sicher, 29. bis 31.
@@ -292,13 +293,14 @@ def geldstrafeMaxCent (tag : Datum) : Option Nat := abGeltung (geltungsbeginn .s
 
 example : geldstrafeMaxCent ⟨2014, 4, 16⟩ = some 210000 ∧ geldstrafeMaxCent ⟨2014, 4, 15⟩ = none := by decide
 
-/-- Nicht öffentliche und ausgenommene Sammlungen sind frei, auch ihre Ankündigung; der Antrag wird ab 30. Juli 1999
-    beurteilt. -/
+/-- Nicht öffentliche und ausgenommene Sammlungen sind frei, auch ihre Ankündigung; die Antragsfrist wird erst
+    bei einem Beginn ab 2001 gerechnet. -/
 theorem wr_grenzfaelle_frei_antrag :
     verbotRegel ⟨false, false, false, .strasse, false⟩ = .ja ∧ verbotRegel ⟨true, true, false, .strasse, false⟩ = .ja ∧
     ankuendigungRegel ⟨false, false, false, .haus, false⟩ true = true ∧
     ankuendigungRegel ⟨true, false, false, .haus, false⟩ false = true ∧
-    antragRechtzeitig ⟨1999, 12, 1⟩ ⟨1999, 7, 30⟩ = some .ja := by
+    antragRechtzeitig ⟨1999, 12, 1⟩ ⟨1999, 7, 30⟩ = none ∧
+    antragRechtzeitig ⟨2001, 1, 15⟩ ⟨2000, 11, 15⟩ = some .ja ∧ antragRechtzeitig ⟨2001, 1, 15⟩ ⟨2000, 11, 16⟩ = some .nein := by
   decide
 
 end AustrianLawLean.WrSG.Sammlung

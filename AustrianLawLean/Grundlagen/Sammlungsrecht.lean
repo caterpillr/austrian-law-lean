@@ -12,7 +12,9 @@ Dieses Modul enthält keine Gesetzeszitate; die Fundstellen stehen im Kopf der s
 
 * **Erteilung:** `zuErteilen` nur, wo der Text ‚ist zu erteilen‘ anordnet (Tirol, Kärnten). Wo er nur eine notwendige Bedingung
   oder ein ‚kann‘ nennt (Steiermark, Wien, Vorarlberg) oder Ermessen (Salzburg), heißt der Ausgang `voraussetzungenErfuellt`.
-* **Stichtag:** Vor dem Geltungsbeginn der verwendeten Fassungen gibt es keine Antwort (`none`).
+* **Stichtag:** Vor dem Geltungsbeginn der verwendeten Fassungen gibt es keine Antwort (`none`). Rückwärts gerechnete Fristen
+  antworten außerdem erst, wenn die Sammlung ab dem Jahr 2001 beginnt und die Handlung ab dem Jahr 2000 liegt: `Datum.toTag`
+  zählt Tage erst ab dem 1. 1. 2000 (`abGeltungFrist`).
 * **Monatsfrist vor Beginn:** ‚spätestens n Monate vor‘, zurückberechnet. Lesart: derselbe Tag des Monats, fehlt er, der letzte Tag
   des Monats (§ 32 Abs 2 AVG, rückwärts gelesen). Fällt der Tag auf einen Sonntag oder Feiertag, ist bis zum vorangehenden Werktag
   offen (`Fristfunktion.rueckwaerts`). Ist der Beginn ein Monatsletzter, ist auch offen, ob bis zum Monatsletzten des Zielmonats
@@ -34,6 +36,11 @@ open AustrianLawLean.Grundlagen.DatumZurueck (monateZurueck)
 /-- Keine Antwort für einen Tag vor dem Geltungsbeginn `beginn`. -/
 def abGeltung {α : Type} (beginn tag : Datum) (x : α) : Option α :=
   if Datum.lt tag beginn then none else some x
+
+/-- Wie `abGeltung` für eine vom Beginn `beginn` zurückgerechnete Frist mit der Handlung am Tag `handlung`: keine Antwort, solange
+    die Tageszählung (ab 1. 1. 2000) den Beginn, das Fristende oder die Handlung nicht trägt. -/
+def abGeltungFrist {α : Type} (geltung beginn handlung : Datum) (x : α) : Option α :=
+  if beginn.jahr < 2001 || handlung.jahr < 2000 then none else abGeltung geltung handlung x
 
 /-- Ausgang der Frage nach der Erteilung einer Sammlungsbewilligung. -/
 inductive Erteilungsausgang where
@@ -96,6 +103,10 @@ def netzaufrufBewilligungsfrei : Bundesland → Option Wertung
 /-- Grenzfälle: am Tag des Geltungsbeginns gibt es eine Antwort, am Vortag nicht; eine verneinte Voraussetzung versagt. -/
 theorem sammlungsrecht_stichtag_und_ausgang :
     abGeltung ⟨2014, 1, 1⟩ ⟨2014, 1, 1⟩ true = some true ∧ abGeltung ⟨2014, 1, 1⟩ ⟨2013, 12, 31⟩ true = none ∧
+    abGeltungFrist ⟨1977, 10, 1⟩ ⟨2001, 1, 1⟩ ⟨2000, 1, 1⟩ true = some true ∧
+    abGeltungFrist ⟨1977, 10, 1⟩ ⟨2000, 12, 31⟩ ⟨2000, 1, 1⟩ true = none ∧
+    abGeltungFrist ⟨1977, 10, 1⟩ ⟨2001, 1, 1⟩ ⟨1999, 12, 31⟩ true = none ∧
+    abGeltungFrist ⟨2014, 1, 1⟩ ⟨2014, 6, 1⟩ ⟨2013, 12, 31⟩ true = none ∧
     Erteilungsausgang.aus .zuErteilen .ja = .zuErteilen ∧ Erteilungsausgang.aus .zuErteilen .nein = .zuVersagen ∧
     Erteilungsausgang.aus .voraussetzungenErfuellt .offen = .offen := by
   decide

@@ -54,6 +54,7 @@ Zitate (wörtlich, mit […] gekürzt):
 Jede Funktion bekommt den Tag des Sachverhalts (bei Anzeige den Tag der Anzeige) und antwortet vor dem Geltungsbeginn der gebrauchten
 Fassungen nicht (`none`): Verbot und Anzeige (mit § 3) seit 27. 2. 1999, Erteilung und Zuständigkeit (§§ 1, 4, 7) seit 20. 12. 1969,
 Strafe (§ 10) seit 1. 1. 2002 (`SbgSG.Sammlung.geltungsbeginn`, RIS-Metadaten).
+Die Anzeigefrist wird erst für Sammlungen mit Beginn ab 2001 gerechnet (`abGeltungFrist`).
 
 ## Rechtsprechung
 
@@ -202,9 +203,9 @@ example : zustaendigkeit ⟨1969, 12, 20⟩ true true true = some .buergermeiste
   decide
 
 /-- § 3 Abs 2: Anzeige „zwei Wochen vor ihrem Beginn“, in Tagen gezählt (Lesart: 14) und zurückberechnet. `beginn` ist der
-    erste Tag der Sammlung, `anzeige` der Tag der Anzeige. -/
+    erste Tag der Sammlung, `anzeige` der Tag der Anzeige. Antwort erst bei einem Beginn ab 2001 (`abGeltungFrist`). -/
 def anzeigeRechtzeitig (beginn anzeige : Datum) : Option Wertung :=
-  abGeltung (geltungsbeginn .anzeige) anzeige
+  abGeltungFrist (geltungsbeginn .anzeige) beginn anzeige
     ((Fristfunktion.rueckwaerts.ende (argKalender .offen) (beginn.toTag - 14)).rechtzeitig anzeige.toTag)
 
 /-- Befund `sbg_anzeige_grenze_vierzehn`: Beginn Montag, 14. 6. 2027: der 14. Tag davor (31. 5., Montag) ist rechtzeitig, der
@@ -315,10 +316,12 @@ example : verbotRegel { beispielFestspiele with ausgenommen := true } = .ja ∧
     verbotRegel { beispielOhne with ausgenommen := true, anzeigeVersaeumt := true } = .offen := by
   decide
 
-/-- Eine Ausnahme von der Sperre allein ersetzt keine Bewilligung; die Anzeige wird ab 27. Februar 1999 beurteilt. -/
+/-- Eine Ausnahme von der Sperre allein ersetzt keine Bewilligung; die Anzeigefrist wird erst bei
+    einem Beginn ab 2001 gerechnet. -/
 theorem sbg_grenzfaelle_sperre_zustaendigkeit_anzeige :
     verbotRegel ⟨true, false, false, false, true, false, false, false, false, false, .offen⟩ = .nein ∧
-    anzeigeRechtzeitig ⟨1999, 3, 20⟩ ⟨1999, 2, 27⟩ = some .ja ∧
+    anzeigeRechtzeitig ⟨1999, 3, 20⟩ ⟨1999, 2, 27⟩ = none ∧
+    anzeigeRechtzeitig ⟨2001, 1, 12⟩ ⟨2000, 12, 29⟩ = some .ja ∧ anzeigeRechtzeitig ⟨2001, 1, 12⟩ ⟨2000, 12, 30⟩ = some .nein ∧
     zustaendigkeit ⟨2027, 5, 3⟩ false true false = some .bezirk ∧
     zustaendigkeit ⟨2027, 5, 3⟩ false false false = some .landesregierung ∧
     bewilligungErgebnis ⟨2027, 5, 3⟩ true .ja true false false = some .zuVersagen := by

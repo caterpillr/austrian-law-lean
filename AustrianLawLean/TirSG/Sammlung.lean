@@ -46,7 +46,7 @@ Zitate (wörtlich, mit […] gekürzt):
 
 Jede Funktion bekommt den Tag des Sachverhalts (bei Fristen den Tag des Eingangs) und antwortet vor dem Geltungsbeginn der gebrauchten
 Fassungen nicht (`none`): §§ 1 bis 4 und 6 seit 1. 10. 1977 (§ 12), die Strafe nach § 10 seit 31. 3. 2017 (`TirSG.Sammlung.geltungsbeginn`,
-RIS-Metadaten).
+RIS-Metadaten). Die Antragsfrist wird erst für Sammlungen mit Beginn ab 2001 gerechnet (`abGeltungFrist`).
 
 ## Rechtsprechung
 
@@ -244,9 +244,9 @@ example : (Erteilung.mk true .ja .ja .ja false .offen).ergebnis ⟨1977, 10, 1�
   decide
 
 /-- § 4 Abs 1: Das Ansuchen muss spätestens zwei Monate vor dem beabsichtigten Beginn eingelangt sein (zurückberechnet,
-    Lesarten in `Grundlagen.Sammlungsrecht.monatsfristRueckwaerts`). -/
+    Lesarten in `Grundlagen.Sammlungsrecht.monatsfristRueckwaerts`). Antwort erst bei einem Beginn ab 2001 (`abGeltungFrist`). -/
 def antragRechtzeitig (beginn eingang : Datum) : Option Wertung :=
-  abGeltung (geltungsbeginn .antrag) eingang ((monatsfristRueckwaerts beginn 2).rechtzeitig eingang.toTag)
+  abGeltungFrist (geltungsbeginn .antrag) beginn eingang ((monatsfristRueckwaerts beginn 2).rechtzeitig eingang.toTag)
 
 /-- Befund `tir_antrag_zwei_monate`: Beginn 15. 6. 2027: 15. 4. rechtzeitig, 16. 4. nicht. Beginn 29. 4. 2027: der rechnerische
     Tag ist Sonntag, 28. 2.: Samstag 27. 2. sicher, Sonntag offen, Montag zu spät. -/
@@ -292,13 +292,14 @@ example : verbotFrei ⟨1977, 10, 1⟩ beispielOhne = some .nein ∧ verbotFrei 
     geldstrafeMaxCent ⟨2017, 3, 31⟩ = some 73000 ∧ geldstrafeMaxCent ⟨2017, 3, 30⟩ = none := by
   decide
 
-/-- Ohne Ankündigung, bei nicht öffentlicher oder ausgenommener Sammlung greift das Verbot nicht; der Antrag wird ab
-    1. Oktober 1977 beurteilt. -/
+/-- Ohne Ankündigung, bei nicht öffentlicher oder ausgenommener Sammlung greift das Verbot nicht; die Antragsfrist
+    wird erst bei einem Beginn ab 2001 gerechnet. -/
 theorem tir_grenzfaelle_ankuendigung_antrag :
     ankuendigungRegel ⟨false, false, false, false, true⟩ = false ∧
     ankuendigungRegel ⟨true, false, false, false, false⟩ = false ∧
     ankuendigungRegel ⟨true, true, false, false, true⟩ = false ∧
-    antragRechtzeitig ⟨1977, 12, 15⟩ ⟨1977, 10, 1⟩ = some .ja := by
+    antragRechtzeitig ⟨1977, 12, 15⟩ ⟨1977, 10, 1⟩ = none ∧
+    antragRechtzeitig ⟨2001, 1, 15⟩ ⟨2000, 11, 15⟩ = some .ja ∧ antragRechtzeitig ⟨2001, 1, 15⟩ ⟨2000, 11, 16⟩ = some .nein := by
   decide
 
 end AustrianLawLean.TirSG.Sammlung
