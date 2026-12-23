@@ -17,7 +17,7 @@ open FinStrG
     Ist über Sie schon vor dem 22. Juli 2023 in erster Instanz entschieden worden, galt noch die alte Grenze. -/
 theorem frage_alte_tat_neue_grenze :
     let tat : Zustaendigkeit.Vergehen := { wertCent := 12000000, vorsaetzlich := true }
-    Zustaendigkeit.organNachRecht ⟨2026, 12, 23⟩ tat [tat] true false = some .spruchsenatWertbetrag ∧ Zustaendigkeit.organNachRecht ⟨2023, 7, 21⟩ tat [tat] true false = some .gericht := by
+    Zustaendigkeit.organNachRecht ⟨2026, 12, 23⟩ tat [tat] .ja false = some .spruchsenatWertbetrag ∧ Zustaendigkeit.organNachRecht ⟨2023, 7, 21⟩ tat [tat] .ja false = some .gericht := by
   decide +kernel
 
 /-- **Frage:** Ich habe meinem Chef vorsätzlich bei einer großen Steuerhinterziehung geholfen, mein eigener Anteil ist klein. Muss ich mit ihm vor das Strafgericht?
@@ -28,8 +28,8 @@ theorem frage_kleiner_helfer_vor_gericht :
   decide
 
 /-- **Frage:** Kann ich der Finanzstrafbehörde einen Einspruch per E-Mail schicken?
-    **Antwort:** Nein. Eine E-Mail gilt als nicht eingebracht, auch mit einem unterschriebenen PDF im Anhang, und die Frist läuft weiter (§ 56 Abs 2 Finanzstrafgesetz). Schicken Sie einen Brief oder geben Sie den Einspruch persönlich ab. Elektronisch geht es nur auf Wegen, die
-    eine Verordnung zulässt. -/
+    **Antwort:** Nein. Eine E-Mail gilt als nicht eingebracht, auch mit einem unterschriebenen PDF im Anhang, und die Frist läuft weiter (§ 56 Abs 2 Finanzstrafgesetz). Schicken Sie einen Brief oder ein Fax, geben Sie den Einspruch persönlich ab
+    oder bringen Sie ihn über FinanzOnline ein. Das sind die Wege, die der Verwaltungsgerichtshof als zugelassen nennt (Ra 2023/16/0016). -/
 theorem frage_einspruch_per_email :
     Verfahrensgrundsaetze.eingebracht ⟨2026, 3, 2⟩ .email = .nein ∧ Verfahrensgrundsaetze.eingebracht ⟨2026, 3, 2⟩ .schriftlich = .ja ∧ Verfahrensgrundsaetze.eingebracht ⟨2026, 3, 2⟩ (.elektronisch true) = .ja := by
   decide +kernel
@@ -38,7 +38,7 @@ theorem frage_einspruch_per_email :
     **Antwort:** Gleich im Einspruch gegen die Strafverfügung (§ 58 Abs 2 Finanzstrafgesetz). Wer nur Einspruch erhebt und den Senat erst in der Verhandlung verlangt, ist zu spät. Hat es keine Strafverfügung gegeben, genügt der Antrag bis zum Beginn der mündlichen
     Verhandlung. Übersteigt der hinterzogene Betrag 33 000 Euro, entscheidet der Senat auch ohne Antrag. -/
 theorem frage_spruchsenat_beantragen :
-    Behoerden.antragRechtzeitig (.nachStrafverfuegung true) = true ∧ Behoerden.antragRechtzeitig (.nachStrafverfuegung false) = false ∧ Behoerden.antragRechtzeitig (.mitVerhandlung true) = true ∧
+    Behoerden.antragRechtzeitig .nachStrafverfuegung ⟨true, true, true⟩ = true ∧ Behoerden.antragRechtzeitig .nachStrafverfuegung ⟨false, true, true⟩ = false ∧ Behoerden.antragRechtzeitig .mitVerhandlung ⟨false, true, false⟩ = true ∧
     Zustaendigkeit.organ { wertCent := 3300001, vorsaetzlich := true } [] true false = .spruchsenatWertbetrag := by
   decide
 

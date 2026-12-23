@@ -23,7 +23,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 72 (VwGH 20, fünfzehn gelesen), § 
 
 * **VwGH 93/15/0096:** »Die Dreitagesfrist des § 74 Abs 1 FinStrG gilt für alle Ablehnungsanträge.« **VwGH 89/13/0164:** Sie gilt nur für Gründe, »die schon vor oder doch in der dreitägigen Frist hervorgekommen sind«.
 * **VwGH 2011/16/0045:** Für die sonstigen wichtigen Gründe zählt, ob ein Beteiligter »bei vernünftiger Würdigung aller konkreten Umstände Anlass hat«, an der Unvoreingenommenheit zu zweifeln. **VwGH 2000/16/0737:** Es kommt auf den »äußeren Anschein der Parteilichkeit« an.
-* **VwGH 90/13/0211:** Eine abgelehnte Vertagung oder ein verspäteter Beginn machen den Vorsitzenden noch nicht befangen. **VwGH 2002/14/0060:** ebenso wenig, dass ein Mitglied des Berufungssenates schon an der früheren Aufhebung mitgewirkt hat.
+* **VwGH 90/13/0211:** Lehnt der Vorsitzende eine Vertagung »rechtlich vertretbar« ab oder beginnt er verspätet, macht ihn das noch nicht befangen. **VwGH 2002/14/0060:** ebenso wenig, dass ein Mitglied des Berufungssenates schon an der früheren Aufhebung mitgewirkt hat.
 * **VwGH 93/13/0167:** »Befangen sein kann nur ein Organwalter, nicht aber eine Behörde«.
 * **VwGH Ra 2019/16/0160:** Mit der Entscheidung der Rechtsmittelinstanz ist der Mangel eines befangenen Organs erster Instanz behoben. **VwGH 92/15/0050:** Eine Entscheidung ohne abgesondertes Rechtsmittel ist auch vor dem VwGH nicht für sich bekämpfbar.
 
@@ -173,9 +173,10 @@ structure Zeiten where
 /-- § 74 Abs 1: letzter Tag der drei Tage nach Zustellung der Vorladung, nach § 108 BAO (§ 56 Abs 2). -/
 def dreiTageBis (k : AVG.Fristen.Kalender) (vorladung : Datum) : Datum := Datum.ofTag (BAO.Fristen.fristEnde k (.tage 3) vorladung)
 
-/-- § 74 Abs 1 und 2 (seit 2011): Ist die Ablehnung eines Senatsmitglieds rechtzeitig? Innerhalb der drei Tage immer; danach nur, wenn der Grund erst nach ihrem Ablauf hervorgekommen ist, dann unverzüglich und bis zum Ende der Beweisaufnahme. -/
+/-- § 74 Abs 1 und 2 (seit 2011): Ist die Ablehnung eines Senatsmitglieds rechtzeitig? Innerhalb der drei Tage immer; danach nur, wenn der Grund erst nach ihrem Ablauf hervorgekommen ist, dann unverzüglich und bis zum Ende der Beweisaufnahme. Liegt die Ablehnung vor dem Tag, an dem der Grund bekannt wurde, passen die Angaben nicht zusammen: `offen`. -/
 def rechtzeitigImSenat (k : AVG.Fristen.Kalender) (z : Zeiten) : Wertung :=
-  if !Datum.lt (dreiTageBis k z.vorladung) z.ablehnung then .ja
+  if Datum.lt z.ablehnung z.bekannt then .offen
+  else if !Datum.lt (dreiTageBis k z.vorladung) z.ablehnung then .ja
   else if Datum.lt (dreiTageBis k z.vorladung) z.bekannt && z.vorEndeBeweisaufnahme then z.unverzueglich
   else .nein
 
@@ -187,7 +188,7 @@ theorem rechtzeitig_im_senat_beispiele :
     let r := rechtzeitigImSenat AVG.Fristen.kalender2026
     dreiTageBis AVG.Fristen.kalender2026 ⟨2026, 3, 2⟩ = ⟨2026, 3, 5⟩ ∧ r musterZeiten = .ja ∧ r { musterZeiten with ablehnung := ⟨2026, 3, 6⟩ } = .nein ∧ r { musterZeiten with bekannt := ⟨2026, 3, 5⟩, ablehnung := ⟨2026, 3, 6⟩ } = .nein ∧
     r { musterZeiten with bekannt := ⟨2026, 3, 20⟩, ablehnung := ⟨2026, 3, 20⟩ } = .ja ∧ r { musterZeiten with bekannt := ⟨2026, 3, 20⟩, ablehnung := ⟨2026, 3, 20⟩, vorEndeBeweisaufnahme := false } = .nein ∧
-    r { musterZeiten with bekannt := ⟨2026, 3, 20⟩, ablehnung := ⟨2026, 4, 20⟩, unverzueglich := .nein } = .nein ∧ r { musterZeiten with bekannt := ⟨2026, 3, 20⟩, ablehnung := ⟨2026, 3, 27⟩, unverzueglich := .offen } = .offen := by
+    r { musterZeiten with bekannt := ⟨2026, 3, 20⟩, ablehnung := ⟨2026, 4, 20⟩, unverzueglich := .nein } = .nein ∧ r { musterZeiten with bekannt := ⟨2026, 3, 20⟩, ablehnung := ⟨2026, 3, 27⟩, unverzueglich := .offen } = .offen ∧ r { musterZeiten with bekannt := ⟨2026, 3, 4⟩, ablehnung := ⟨2026, 3, 3⟩ } = .offen ∧ r { musterZeiten with bekannt := ⟨2026, 3, 4⟩, ablehnung := ⟨2026, 3, 4⟩ } = .ja := by
   decide +kernel
 
 /-! ## Ablehnung: wer entscheidet (§ 74 Abs 1 bis 3) -/
@@ -233,11 +234,5 @@ theorem im_spruchsenat_entscheidet_vorsitzender (v b : Bool) : senatGibtStatt (v
 /-- Beim Bundesfinanzgericht stimmen drei Mitglieder ab: Dort können die beiden anderen den Vorsitzenden überstimmen. -/
 theorem beim_bfg_ueberstimmbar : senatGibtStatt 2 1 false = true ∧ senatGibtStatt 1 2 true = false := by
   decide
-
-/-- § 74 Abs 4: Ist gegen die Entscheidung über die Ablehnung ein abgesondertes Rechtsmittel zulässig? Nein. -/
-def abgesondertesRechtsmittel : Bool := false
-
-/-- Ausgewiesen (§ 74 Abs 4). -/
-theorem ablehnung_ohne_abgesondertes_rechtsmittel : abgesondertesRechtsmittel = false := rfl
 
 end AustrianLawLean.FinStrG.Befangenheit

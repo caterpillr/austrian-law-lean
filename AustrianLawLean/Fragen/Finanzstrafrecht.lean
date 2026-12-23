@@ -32,7 +32,7 @@ open FinStrG.Zustaendigkeit in
     Tat für sich unter 150 000 Euro liegt?
     **Antwort:** Ja, die Beträge mehrerer zusammentreffender vorsätzlicher Finanzvergehen werden zusammengerechnet
     (§ 53 Abs 1 FinStrG); 200 000 Euro übersteigen 150 000 Euro. Wäre über eines schon rechtskräftig
-    entschieden worden, zählte es nicht mit. Bei Taten vor 2021 muss auch schon damals dasselbe Finanzamt zuständig gewesen sein. -/
+    entschieden worden, zählte es nicht mit. Bei Taten vor 2021 muss auch schon damals dieselbe Behörde zuständig gewesen sein, also dasselbe Finanzamt oder Zollamt. -/
 theorem frage_zusammenrechnung :
     organ { wertCent := 10000000, vorsaetzlich := true }
       [{ wertCent := 10000000, vorsaetzlich := true }, { wertCent := 10000000, vorsaetzlich := true }]

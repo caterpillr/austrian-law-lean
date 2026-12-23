@@ -78,14 +78,15 @@ theorem weiterverarbeitung_beispiele :
     weiterverarbeitung ⟨2025, 9, 1⟩ .informationsfreiheit .ja = some .ja ∧ weiterverarbeitung ⟨2018, 5, 24⟩ .abgabenerhebung .ja = none ∧ weiterverarbeitung ⟨2018, 5, 25⟩ .abgabenerhebung .ja = some .ja := by
   decide +kernel
 
-/-- § 57a Abs 2 und 5: Welches Maß gilt? Gewöhnliche Daten: „erforderlich“; besondere Kategorien (§ 39 DSG): „unbedingt erforderlich“. -/
-def verarbeitungZulaessig (besondereKategorie : Bool) (erforderlich unbedingtErforderlich : Wertung) : Wertung :=
-  if besondereKategorie then unbedingtErforderlich else erforderlich
+/-- § 57a Abs 2 und 5: Welches Maß gilt? Gewöhnliche Daten: „erforderlich“; besondere Kategorien (§ 39 DSG): „unbedingt erforderlich“. `none` vor dem 25. Mai 2018. -/
+def verarbeitungZulaessig (tag : Datum) (besondereKategorie : Bool) (erforderlich unbedingtErforderlich : Wertung) : Option Wertung :=
+  if !seit .datenschutz2018 tag then none else some (if besondereKategorie then unbedingtErforderlich else erforderlich)
 
 /-- Beispiele: Gesundheitsdaten, die nur nützlich sind, dürfen nicht verarbeitet werden. -/
 theorem finstrg_verarbeitung_beispiele :
-    verarbeitungZulaessig true .ja .nein = .nein ∧ verarbeitungZulaessig false .ja .nein = .ja ∧ verarbeitungZulaessig true .ja .ja = .ja := by
-  decide
+    verarbeitungZulaessig ⟨2026, 3, 2⟩ true .ja .nein = some .nein ∧ verarbeitungZulaessig ⟨2026, 3, 2⟩ false .ja .nein = some .ja ∧ verarbeitungZulaessig ⟨2026, 3, 2⟩ true .ja .ja = some .ja ∧
+    verarbeitungZulaessig ⟨2018, 5, 24⟩ true .ja .ja = none ∧ verarbeitungZulaessig ⟨2018, 5, 25⟩ true .ja .ja = some .ja := by
+  decide +kernel
 
 /-! ## Wohin mit der Beschwerde? (§§ 57a Abs 6, 57e) -/
 
@@ -147,18 +148,19 @@ inductive Berichtigung where
   | keine
   deriving DecidableEq, Repr
 
-/-- § 57c: Folge bei unrichtigen oder unvollständigen personenbezogenen Daten. -/
-def berichtigung (o : Fundort) (moeglich mitDokumentationszweckVereinbar : Bool) : Berichtigung :=
-  match o with
+/-- § 57c (seit 25. Mai 2018): Folge bei unrichtigen oder unvollständigen personenbezogenen Daten. `none` davor. -/
+def berichtigung (tag : Datum) (o : Fundort) (moeglich mitDokumentationszweckVereinbar : Bool) : Option Berichtigung :=
+  if !seit .datenschutz2018 tag then none else some <| match o with
   | .erledigungOderNiederschrift => .nurNachSonderbestimmung
   | .beweismittel => .keine
   | .sonst => if !moeglich then .unmoeglichVermerken else if mitDokumentationszweckVereinbar then .richtigstellen else .ergaenzenderVermerk
 
 /-- Beispiele zur Berichtigung. -/
 theorem finstrg_berichtigung_beispiele :
-    berichtigung .sonst true true = .richtigstellen ∧ berichtigung .sonst true false = .ergaenzenderVermerk ∧ berichtigung .sonst false true = .unmoeglichVermerken ∧ berichtigung .sonst false false = .unmoeglichVermerken ∧
-    berichtigung .beweismittel true true = .keine ∧ berichtigung .erledigungOderNiederschrift true true = .nurNachSonderbestimmung := by
-  decide
+    let b := berichtigung ⟨2026, 3, 2⟩
+    b .sonst true true = some .richtigstellen ∧ b .sonst true false = some .ergaenzenderVermerk ∧ b .sonst false true = some .unmoeglichVermerken ∧ b .sonst false false = some .unmoeglichVermerken ∧
+    b .beweismittel true true = some .keine ∧ b .erledigungOderNiederschrift true true = some .nurNachSonderbestimmung ∧ berichtigung ⟨2018, 5, 24⟩ .sonst true true = none ∧ berichtigung ⟨2018, 5, 25⟩ .sonst true true = some .richtigstellen := by
+  decide +kernel
 
 /-! ## Aufbewahren und löschen (§ 57d) -/
 
@@ -168,16 +170,16 @@ def pruefungAm (ereignis : Datum) : Datum := plusJahre ereignis 10
 /-- § 57d Abs 1 Satz 2: spätester Tag der Aufbewahrung: sechzig Jahre ab Erfassung. -/
 def spaetestensGeloescht (erfasst : Datum) : Datum := plusJahre erfasst 60
 
-/-- § 57d Abs 1: Sind die Daten am Tag `tag` zu löschen? Vor der Prüfung nein; danach, sobald sie nicht mehr erforderlich sind, und nach sechzig Jahren jedenfalls. Enden die sechzig Jahre schon vor der Prüfung, ist das Ergebnis `offen`: Die Höchstdauer steht im Satz über Daten, die nach der Prüfung weiter gebraucht werden. `none` vor dem 25. Mai 2018. -/
-def zuLoeschen (tag erfasst ereignis : Datum) (weiterErforderlich : Wertung) : Option Wertung :=
+/-- § 57d Abs 1: Verlangt diese Bestimmung am Tag `tag`, die Daten zu löschen? Vor der Prüfung nein (andere Gründe zu löschen, etwa nach § 57d Abs 1 „Soweit in diesem Bundesgesetz nicht anderes bestimmt ist“, sind nicht geprüft); danach, sobald sie nicht mehr erforderlich sind, und nach sechzig Jahren jedenfalls. Enden die sechzig Jahre schon vor der Prüfung, ist das Ergebnis `offen`: Die Höchstdauer steht im Satz über Daten, die nach der Prüfung weiter gebraucht werden. `none` vor dem 25. Mai 2018. -/
+def loeschpflichtNach57d (tag erfasst ereignis : Datum) (weiterErforderlich : Wertung) : Option Wertung :=
   if !seit .datenschutz2018 tag then none
   else some (if Datum.lt tag (pruefungAm ereignis) then (if Datum.lt (spaetestensGeloescht erfasst) tag then .offen else .nein) else if Datum.lt (spaetestensGeloescht erfasst) tag then .ja else Wertung.nicht weiterErforderlich)
 
 /-- Beispiele zur Löschung: Einstellung am 2. März 2026, Prüfung am 2. März 2036; erfasst am 3. Juni 2024, spätestens bis 3. Juni 2084. -/
 theorem zu_loeschen_beispiele :
-    pruefungAm ⟨2026, 3, 2⟩ = ⟨2036, 3, 2⟩ ∧ spaetestensGeloescht ⟨2024, 6, 3⟩ = ⟨2084, 6, 3⟩ ∧ zuLoeschen ⟨2036, 3, 1⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .nein = some .nein ∧ zuLoeschen ⟨2036, 3, 2⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .nein = some .ja ∧
-    zuLoeschen ⟨2036, 3, 2⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .ja = some .nein ∧ zuLoeschen ⟨2084, 6, 3⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .ja = some .nein ∧ zuLoeschen ⟨2084, 6, 4⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .ja = some .ja ∧
-    zuLoeschen ⟨2018, 5, 24⟩ ⟨2004, 6, 3⟩ ⟨2005, 3, 2⟩ .nein = none ∧ zuLoeschen ⟨2018, 5, 25⟩ ⟨2004, 6, 3⟩ ⟨2005, 3, 2⟩ .nein = some .ja ∧ zuLoeschen ⟨2085, 3, 2⟩ ⟨2024, 6, 3⟩ ⟨2080, 3, 2⟩ .ja = some .offen ∧ zuLoeschen ⟨2084, 6, 3⟩ ⟨2024, 6, 3⟩ ⟨2080, 3, 2⟩ .ja = some .nein := by
+    pruefungAm ⟨2026, 3, 2⟩ = ⟨2036, 3, 2⟩ ∧ spaetestensGeloescht ⟨2024, 6, 3⟩ = ⟨2084, 6, 3⟩ ∧ loeschpflichtNach57d ⟨2036, 3, 1⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .nein = some .nein ∧ loeschpflichtNach57d ⟨2036, 3, 2⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .nein = some .ja ∧
+    loeschpflichtNach57d ⟨2036, 3, 2⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .ja = some .nein ∧ loeschpflichtNach57d ⟨2084, 6, 3⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .ja = some .nein ∧ loeschpflichtNach57d ⟨2084, 6, 4⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .ja = some .ja ∧
+    loeschpflichtNach57d ⟨2018, 5, 24⟩ ⟨2004, 6, 3⟩ ⟨2005, 3, 2⟩ .nein = none ∧ loeschpflichtNach57d ⟨2018, 5, 25⟩ ⟨2004, 6, 3⟩ ⟨2005, 3, 2⟩ .nein = some .ja ∧ loeschpflichtNach57d ⟨2085, 3, 2⟩ ⟨2024, 6, 3⟩ ⟨2080, 3, 2⟩ .ja = some .offen ∧ loeschpflichtNach57d ⟨2084, 6, 3⟩ ⟨2024, 6, 3⟩ ⟨2080, 3, 2⟩ .ja = some .nein := by
   decide +kernel
 
 /-- § 57d Abs 2: Protokolldaten (§ 50 DSG) sind drei Jahre aufzubewahren, soweit nicht der Datenbestand zulässigerweise früher gelöscht oder länger aufbewahrt wird. -/

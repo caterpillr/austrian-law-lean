@@ -21,8 +21,8 @@ Erweitert: `Zustaendigkeit` (§ 53: Wertgrenzen nach Tagen, Beteiligte, Verbänd
 | `grenzenHeute`, `einzelnGericht` | § 53 Abs 1, 2 | „strafbestimmender Wertbetrag) 150 000 Euro übersteigt“; „der Wertbetrag von 75 000 Euro“ |
 | `gruppeGericht` | § 53 Abs 1, 3 | „alle diese Vergehen in die sachliche Zuständigkeit derselben Finanzstrafbehörde fielen“ |
 | `organBeteiligter`, `nurBehoerdlicheFolgen` | § 53 Abs 4 | „der anderen vorsätzlich an der Tat Beteiligten“; „nur die einer Ahndung durch die Finanzstrafbehörde verbunden“ |
-| `verbandBeimGericht` | § 53 Abs 4a | „nach den Abs. 1, 1a, 2 oder 3 zur Ahndung von Finanzvergehen des Täters“ |
-| `beweissicherungAnfechtbarWegenUnzustaendigkeit` | § 53 Abs 8 | „wegen Unzuständigkeit nicht anfechtbar“ |
+| `verbandBeimGericht`, `nurBehoerdlicheFolgenVerband` | § 53 Abs 4a | „nach den Abs. 1, 1a, 2 oder 3 zur Ahndung von Finanzvergehen des Täters“ |
+| `beweissicherungAnfechtbar` | § 53 Abs 8 | „wegen Unzuständigkeit nicht anfechtbar“ |
 | `folgeFuerBehoerde` | § 54 Abs 5, 6 | „so hat die Finanzstrafbehörde das Finanzstrafverfahren fortzusetzen“; „anders als durch Unzuständigkeitsentscheidung rechtskräftig beendet“ |
 | `wertbetragNachRueckkehrCent` | § 54 Abs 5 | „kein höherer strafbestimmender Wertbetrag zugrunde gelegt werden, als er der finanzstrafbehördlichen Zuständigkeit entspricht“ |
 | `eingebracht` | § 56 Abs 2 | „nur insoweit zulässig, als dies in einer Verordnung des Bundesministers für Finanzen“ |
@@ -32,10 +32,10 @@ Erweitert: `Zustaendigkeit` (§ 53: Wertgrenzen nach Tagen, Beteiligte, Verbänd
 | `informationspflicht` | § 57 Abs 3 | „darf nur so lange unterbleiben, als besondere Umstände befürchten lassen“ |
 | `dolmetscherantragRechtzeitig` | § 57 Abs 4a | „spätestens eine Woche vor Beginn der Amtshandlung einzubringen“ |
 | `fristsetzungsantrag` | § 57 Abs 6 | „innerhalb von zwei Jahren ab Eintritt der Verpflichtung der Behörde“ |
-| `neuerlicheVerfolgung` | § 57 Abs 8 | „die neuerliche Verfolgung desselben Verdächtigen wegen derselben Tat unzulässig“ |
+| `verfolgungsverbotNach57Abs8` | § 57 Abs 8 | „die neuerliche Verfolgung desselben Verdächtigen wegen derselben Tat unzulässig“ |
 | `weiterverarbeitung` | § 57a Abs 3 | „insbesondere auch für Zwecke der Abgabenerhebung, der Betrugsbekämpfung oder der Aufsicht“ |
 | `berichtigung` | § 57c Abs 2 | „Mit Ausnahme des Inhalts von Beweismitteln“ |
-| `zuLoeschen` | § 57d Abs 1 | „längstens jedoch nach Ablauf von sechzig Jahren ab Erfassung zu löschen“ |
+| `loeschpflichtNach57d` | § 57d Abs 1 | „längstens jedoch nach Ablauf von sechzig Jahren ab Erfassung zu löschen“ |
 | `behoerde` | § 58 Abs 1 | „bei oder im Zusammenhang mit der Ein-, Aus- oder Durchfuhr von Waren“; „für alle übrigen Finanzvergehen das Amt für Betrugsbekämpfung“ |
 | `antragRechtzeitig` | § 58 Abs 2 lit b | „im Einspruch gegen die Strafverfügung, in den übrigen Fällen bis zum Beginn der mündlichen Verhandlung“ |
 | `spruchsenatFuer` | § 59 | „auch nur hinsichtlich einer dieser Personen zutreffen“ |
@@ -66,10 +66,13 @@ Nicht aus dem Gesetz, sondern aus der Rechtsprechung: dass die Grenze am Tag der
 
 ## Auslegungen, bitte prüfen
 
-* **Spruchsenat bei alten Taten:** Es gilt die Wertgrenze am Tag der Entscheidung, weil es Verfahrensrecht ist. Eine Entscheidung dazu ist nicht gefunden; 13 Os 47/25y betrifft die Grenze zum Gericht.
+* **Spruchsenat bei alten Taten** (Gegenlesart in `organMitSenatsgrenzeNachTatzeit`): Es gilt die Wertgrenze am Tag der Entscheidung, weil es Verfahrensrecht ist. Eine Entscheidung dazu ist nicht gefunden; 13 Os 47/25y betrifft die Grenze zum Gericht.
 * **Dieselbe Behörde bei Taten vor 2021** (`dieselbeBehoerde`): Nach § 265 Abs 2d und 2e muss dieselbe Behörde auch nach altem Recht zuständig gewesen sein.
 * **Fünf Jahre bei der Befangenheit (§ 72 Abs 1 lit b):** gerechnet vom Tag der Amtshandlung zurück, der letzte Tag der Vertretung zählt mit.
 * **Nicht genannter Zweck bei Daten (§ 57a Abs 3):** `offen`, weil die Aufzählung nur beispielhaft ist.
+* **Umsatzsteuerbetrug bis Ende 2020:** Er zog nach dem Wortlaut des § 53 Abs 3 andere Vergehen nicht mit.
+* **§ 59:** Auch wer die Strafverfügung hingenommen hat, zählt für die anderen mit (Gegenlesart in `spruchsenatFuerNurMitEinspruch`).
+* **Verband bei Taten vor 2026** und **Freispruch vor Gericht ohne Verhältnis der Scheinkonkurrenz:** `offen`.
 
 ## Bestehende Definitionen
 
@@ -88,7 +91,7 @@ OGH, VwGH und VfGH nach Norm und im Volltext; Suchworte, Trefferzahlen und geles
 ## Veröffentlichte Ergebnisse, die sich ändern
 
 * `FinStrG/Zustaendigkeit.lean`: Die heutigen Wertgrenzen galten bisher für jede Zeit. Zeile in `CORRECTIONS.md`; Grenztage 21. und 22. Juli 2023 in `organ_grenztage_2023`. Für Entscheidungen seit 22. Juli 2023 ändert sich nichts.
-* Zwei Antworten in `Fragen/Finanzstrafrecht.lean` haben je einen Satz mehr: Die Grenzen gelten auch für ältere Taten, über die erst jetzt entschieden wird; bei Taten vor 2021 muss schon damals dasselbe Finanzamt zuständig gewesen sein. Sechs Fragen sind neu.
+* Zwei Antworten in `Fragen/Finanzstrafrecht.lean` haben je einen Satz mehr: Die Grenzen gelten auch für ältere Taten, über die erst jetzt entschieden wird; bei Taten vor 2021 muss schon damals dieselbe Behörde zuständig gewesen sein. Sechs Fragen sind neu.
 
 ## Prüfungen
 

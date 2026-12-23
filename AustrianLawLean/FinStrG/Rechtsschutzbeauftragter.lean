@@ -1,3 +1,4 @@
+import AustrianLawLean.BAO.Fristen
 import AustrianLawLean.FinStrG.Geltung
 import AustrianLawLean.StPO.Rechtsschutzbeauftragter
 
@@ -26,7 +27,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 74a (VfGH 0). Das Bundesfinanzgerich
 
 ## Nicht modelliert
 
-* Die Anordnungen selbst (§ 99, Paket 7), Verschiebung der Beschwerdefrist an freien Tagen, Entschädigung, Befangenheit (§ 74a Abs 3 Satz 2: Gründe wie in `Befangenheit`).
+* Die Anordnungen selbst (§ 99, Paket 7), Entschädigung, Befangenheit (§ 74a Abs 3 Satz 2: Gründe wie in `Befangenheit`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -36,7 +37,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.FinStrG.Rechtsschutzbeauftragter
 
 open AustrianLawLean.Grundlagen (Datum)
-open AustrianLawLean.Grundlagen.Datum (plusJahre plusMonate)
+open AustrianLawLean.Grundlagen.Datum (plusJahre)
 open AustrianLawLean.Grundlagen.Wertung
 open Geltung (seit)
 
@@ -54,19 +55,21 @@ inductive Hindernis where
   | schoeffenamt
   deriving DecidableEq, Repr
 
-/-- § 74a Abs 2 (seit 2016): Kann die Person bestellt werden? `kenntnisse`: besondere Kenntnisse und Erfahrungen auf dem Gebiet der Grund- und Freiheitsrechte; `jahre`: Jahre in einem Beruf, für den das Studium der Rechtswissenschaften Voraussetzung ist. -/
-def bestellbar (kenntnisse : Wertung) (jahre : Nat) (hindernisse : List Hindernis) : Wertung :=
-  if hindernisse.isEmpty then Wertung.und kenntnisse (Wertung.ofBool (decide (5 ≤ jahre))) else .nein
+/-- § 74a Abs 2 (seit 2016): Kann die Person bestellt werden? `kenntnisse`: besondere Kenntnisse und Erfahrungen auf dem Gebiet der Grund- und Freiheitsrechte; `jahre`: Jahre in einem Beruf, für den das Studium der Rechtswissenschaften Voraussetzung ist. `none` vor 2016 (ältere Fassung nicht verglichen). -/
+def bestellbar (tag : Datum) (kenntnisse : Wertung) (jahre : Nat) (hindernisse : List Hindernis) : Option Wertung :=
+  if !seit .grobeFahrlaessigkeit2016 tag then none
+  else some (if hindernisse.isEmpty then Wertung.und kenntnisse (Wertung.ofBool (decide (5 ≤ jahre))) else .nein)
 
 /-- Beispiele zur Bestellbarkeit. -/
 theorem finstrg_bestellbar_beispiele :
-    bestellbar .ja 5 [] = .ja ∧ bestellbar .ja 4 [] = .nein ∧ bestellbar .nein 9 [] = .nein ∧ bestellbar .offen 9 [] = .offen ∧ bestellbar .ja 9 [.finanzverwaltung] = .nein ∧ bestellbar .ja 9 [.eingetragenerRechtsanwalt] = .nein ∧
-    bestellbar .ja 9 [.richterOderStaatsanwalt] = .nein ∧ bestellbar .ja 9 [.schoeffenamt] = .nein := by
-  decide
+    let b := bestellbar ⟨2026, 3, 2⟩
+    b .ja 5 [] = some .ja ∧ b .ja 4 [] = some .nein ∧ b .nein 9 [] = some .nein ∧ b .offen 9 [] = some .offen ∧ b .ja 9 [.finanzverwaltung] = some .nein ∧ b .ja 9 [.eingetragenerRechtsanwalt] = some .nein ∧
+    b .ja 9 [.richterOderStaatsanwalt] = some .nein ∧ b .ja 9 [.schoeffenamt] = some .nein ∧ bestellbar ⟨2015, 12, 31⟩ .ja 9 [] = none ∧ bestellbar ⟨2016, 1, 1⟩ .ja 9 [] = some .ja := by
+  decide +kernel
 
 /-- **Befund (Vergleich mit § 47a StPO):** Wer nie mit Strafrecht zu tun hatte, kann nach dem FinStrG bestellt werden, nach der StPO nicht: Dort muss der Beruf Erfahrungen im Straf- und Strafverfahrensrecht mit sich gebracht haben. -/
 theorem ohne_strafrechtserfahrung :
-    bestellbar .ja 10 [] = .ja ∧ StPO.Rechtsschutzbeauftragter.bestellbar (StPO.Rechtsschutzbeauftragter.bestellungsverbot false false false) (StPO.Rechtsschutzbeauftragter.erfordernisse .ja 10 false) = .ausgeschlossen := by
+    bestellbar ⟨2026, 3, 2⟩ .ja 10 [] = some .ja ∧ StPO.Rechtsschutzbeauftragter.bestellbar (StPO.Rechtsschutzbeauftragter.bestellungsverbot false false false) (StPO.Rechtsschutzbeauftragter.erfordernisse .ja 10 false) = .ausgeschlossen := by
   decide
 
 /-- § 74a Abs 3 und 4: Ist die Person am Tag `tag` noch Rechtsschutzbeauftragter? Bestellt wird auf fünf Jahre, erlöschen lässt die Bestellung nach Abs 3 aber nur Verzicht, Tod oder das Wirksamwerden der Neu- oder Wiederbestellung (`beendet`: Tag, ab dem eines davon wirkt).
@@ -82,11 +85,22 @@ theorem rsb_im_amt_beispiele :
     imAmt ⟨2021, 1, 1⟩ (some ⟨2024, 5, 2⟩) ⟨2024, 5, 2⟩ = .nein ∧ imAmt ⟨2021, 1, 1⟩ none ⟨2020, 12, 31⟩ = .nein ∧ imAmt ⟨2015, 12, 31⟩ none ⟨2016, 6, 1⟩ = .offen ∧ imAmt ⟨2016, 1, 1⟩ none ⟨2016, 6, 1⟩ = .ja ∧ imAmt ⟨2021, 1, 1⟩ none ⟨2021, 1, 1⟩ = .ja := by
   decide +kernel
 
-/-- § 74a Abs 1: Zahl der Stellvertreter: bis Ende 2025 zwei, seit 2026 „mit der erforderlichen Anzahl“ (`none`: das Gesetz nennt keine Zahl). -/
-def stellvertreter (tag : Datum) : Option Nat := if seit .grobeFahrlaessigkeit2016 tag && !seit .zuschlag2026 tag then some 2 else none
+/-- Was § 74a Abs 1 zur Zahl der Stellvertreter sagt. -/
+inductive Stellvertreter where
+  /-- Genau so viele. -/
+  | anzahl (n : Nat)
+  /-- „mit der erforderlichen Anzahl an Stellvertretern“; das Gesetz nennt keine Zahl. -/
+  | erforderlicheAnzahl
+  /-- Fassung vor 2016, nicht verglichen. -/
+  | nichtVerglichen
+  deriving DecidableEq, Repr
+
+/-- § 74a Abs 1: Zahl der Stellvertreter: von 2016 bis Ende 2025 zwei, seit 2026 so viele wie erforderlich. -/
+def stellvertreter (tag : Datum) : Stellvertreter :=
+  if !seit .grobeFahrlaessigkeit2016 tag then .nichtVerglichen else if seit .zuschlag2026 tag then .erforderlicheAnzahl else .anzahl 2
 
 /-- Grenztage zur Zahl der Stellvertreter. -/
-theorem stellvertreter_grenztage : stellvertreter ⟨2025, 12, 31⟩ = some 2 ∧ stellvertreter ⟨2026, 1, 1⟩ = none ∧ stellvertreter ⟨2016, 1, 1⟩ = some 2 := by
+theorem stellvertreter_grenztage : stellvertreter ⟨2025, 12, 31⟩ = .anzahl 2 ∧ stellvertreter ⟨2026, 1, 1⟩ = .erforderlicheAnzahl ∧ stellvertreter ⟨2016, 1, 1⟩ = .anzahl 2 ∧ stellvertreter ⟨2015, 12, 31⟩ = .nichtVerglichen := by
   decide +kernel
 
 /-! ## Kontrolle der Auskunftsverlangen (§ 74b) -/
@@ -99,21 +113,26 @@ inductive Anordnung where
   | aufgeschobeneZustellung (mitteilung : Datum)
   deriving DecidableEq, Repr
 
-/-- § 74b Abs 1 und 2 mit § 150 Abs 2: letzter Tag seiner Beschwerde an das Bundesfinanzgericht, rechnerisch (ohne Verschiebung an einem freien Tag): bei Abs 1 mit der Frist des Beschuldigten, bei Abs 2 ein Monat ab Einlangen der Mitteilung. -/
-def beschwerdeBis : Anordnung → Datum
+/-- § 74b Abs 1 und 2 mit § 150 Abs 2: letzter Tag seiner Beschwerde an das Bundesfinanzgericht: bei Abs 1 mit der Frist des Beschuldigten, bei Abs 2 ein Monat ab Einlangen der Mitteilung, nach § 108 BAO (§ 56 Abs 2; ein freier Tag am Ende verschiebt). -/
+def beschwerdeBis (k : AVG.Fristen.Kalender) : Anordnung → Datum
   | .auskunft f => f
-  | .aufgeschobeneZustellung m => plusMonate m 1
+  | .aufgeschobeneZustellung m => Datum.ofTag (BAO.Fristen.fristEnde k (.monate 1) m)
 
-/-- Beispiele zur Beschwerdefrist. -/
+/-- Beispiele zur Beschwerdefrist. Mitteilung am 4. März 2026: Der 4. April ist der Karsamstag, der 6. April der Ostermontag, die Frist endet am Dienstag, 7. April. Auch der Karfreitag (3. April) verschiebt. -/
 theorem beschwerde_bis_beispiele :
-    beschwerdeBis (.auskunft ⟨2026, 4, 2⟩) = ⟨2026, 4, 2⟩ ∧ beschwerdeBis (.aufgeschobeneZustellung ⟨2026, 3, 2⟩) = ⟨2026, 4, 2⟩ ∧ beschwerdeBis (.aufgeschobeneZustellung ⟨2026, 1, 31⟩) = ⟨2026, 2, 28⟩ := by
+    let b := beschwerdeBis AVG.Fristen.kalender2026
+    b (.auskunft ⟨2026, 4, 2⟩) = ⟨2026, 4, 2⟩ ∧ b (.aufgeschobeneZustellung ⟨2026, 3, 2⟩) = ⟨2026, 4, 2⟩ ∧ b (.aufgeschobeneZustellung ⟨2026, 3, 3⟩) = ⟨2026, 4, 7⟩ ∧ b (.aufgeschobeneZustellung ⟨2026, 3, 4⟩) = ⟨2026, 4, 7⟩ ∧
+    b (.aufgeschobeneZustellung ⟨2026, 1, 31⟩) = ⟨2026, 3, 2⟩ := by
   decide +kernel
 
-/-- § 74b Abs 3: Kann dem Rechtsschutzbeauftragten eine gesetzliche Pflicht zur Geheimhaltung entgegengehalten werden? Nein. -/
-def geheimhaltungEntgegenzuhalten : Bool := false
+/-- § 74b Abs 3: Kann dem Rechtsschutzbeauftragten eine gesetzliche Pflicht zur Geheimhaltung entgegengehalten werden? Nicht, soweit er Einblick, Abschriften oder Auskünfte verlangt, die für seine Aufgaben erforderlich sind („insofern“). Darüber hinaus sagt Abs 3 nichts. -/
+def geheimhaltungEntgegenzuhalten (fuerAufgabenErforderlich : Wertung) : Wertung := match fuerAufgabenErforderlich with
+  | .ja => .nein
+  | .nein | .offen => .offen
 
-/-- Ausgewiesen (§ 74b Abs 3). -/
-theorem keine_geheimhaltung_gegen_rsb : geheimhaltungEntgegenzuhalten = false := rfl
+/-- Ausgewiesen (alle Fälle, § 74b Abs 3). -/
+theorem geheimhaltung_gegen_rsb_faelle : geheimhaltungEntgegenzuhalten .ja = .nein ∧ geheimhaltungEntgegenzuhalten .nein = .offen ∧ geheimhaltungEntgegenzuhalten .offen = .offen := by
+  decide
 
 /-- § 74b Abs 4: letzter Tag des Berichts über das Jahr `jahr`: „bis spätestens 31. März des Folgejahres“. -/
 def berichtBis (jahr : Nat) : Datum := ⟨jahr + 1, 3, 31⟩
