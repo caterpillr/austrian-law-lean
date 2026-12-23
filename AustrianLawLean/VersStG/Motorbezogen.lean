@@ -124,6 +124,17 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **KfzBStR 2021 Rz 1620** (Register-Id `bmf-findok/kfzbstr-2021/rz-1620`): „Der motorbezogenen Versicherungssteuer unterliegen in einem inländischen Zulassungsverfahren zum Verkehr zugelassene Krafträder, Personenkraftwagen sowie alle übrigen Arten von Kraftfahrzeugen mit einem höchsten zulässigen Gesamtgewicht bis 3,5 Tonnen (ausgenommen Zugmaschinen und Motorkarren), welche haftpflichtversichert sind.“ Verhältnis zum modellierten Gesetz (§ 6 Abs 1 VersStG 1953, `NOR40268817`): **deckt** den Grundtatbestand (Kraftfahrzeug-Haftpflichtversicherung für im Inland zum Verkehr zugelassene Kraftfahrzeuge) und, für alle übrigen Kraftfahrzeuge, die Grenze von 3,5 Tonnen mit Ausnahme von Zugmaschinen und Motorkarren (Z 3). Zugmaschinen, Motorkarren und Fahrzeuge über 3,5 Tonnen sind im Modul nicht modelliert (siehe „Nicht modelliert“).
 * **KfzBStR 2021 Rz 1690** (Register-Id `bmf-findok/kfzbstr-2021/rz-1690`): „Die Erhöhung bei unterjähriger Zahlung besteht nunmehr ausschließlich für Kraftfahrzeuge, die vor dem 30. September 2020 erstmalig zugelassen wurden.“ Und: „Eine Erhöhung der motorbezogenen Versicherungssteuer bei unterjähriger Entrichtung besteht für Kraftfahrzeuge, die nach dem 1. Oktober 2020 erstmalig zugelassen wurden, nicht.“ Verhältnis zum modellierten Gesetz (§ 6 Abs 3 und Abs 1 Z 2 lit b VersStG 1953, `NOR40268817`): **deckt** den Befund, dass der Zuschlag nur ältere Fahrzeuge trifft (`zuschlag_nur_lit_b`). Die Stichtage der Randzahl („vor dem 30. September 2020“, „nach dem 1. Oktober 2020“) lassen Zulassungen am 30. 9. und am 1. 10. 2020 offen; das Gesetz erfasst in lit b die vor dem 1. Oktober 2020 und in lit c die nach dem 30. September 2020 erstmals zugelassenen Fahrzeuge, das Modell folgt dem Gesetz.
 
+**KfzBStR 2021 Rz 1695 und 1697** (BMF-Findok, Fassung 2 ab 19. 6. 2024, GZ 2024-0.450.492, Abschnitt D.4.1; abgerufen am
+23. 12. 2026; Register-Ids `bmf-findok/kfzbstr-2021/rz-1695` und `bmf-findok/kfzbstr-2021/rz-1697`; Verwaltungspraxis, kein Gesetz):
+* **KfzBStR 2021 Rz 1695** nennt für die übrigen Kraftfahrzeuge vor dem 1. Oktober 2020 den Höchstbetrag je Zahlungsweise:
+  „höchstens allerdings 72,00 Euro bei jährlicher, 76,32 Euro bei halbjährlicher (Erhöhung um 6%), 77,76 Euro bei vierteljährlicher
+  (Erhöhung um 8%), 79,20 Euro bei monatlicher Zahlungsweise (Erhöhung um 10%).“ Die Verwaltung schlägt den Zuschlag nach Abs 3 also
+  auf den Höchstbetrag auf, ebenso auf den Mindestbetrag („6,572 Euro bei halbjährlicher“). **deckt** Lesart 5
+  (`uebrige_zuschlag_kfzbstr_rz1695`). Die Rechenbeispiele der Randzahl (190 kW, jährlich) stehen als `example` im Modul.
+* **KfzBStR 2021 Rz 1697** rechnet einen Pkw mit 120 kW, halbjährliche Zahlung, mit 65,32 Euro im Monat; das Modell kommt auf
+  denselben Cent (`example`). Ihre Zwischenbeträge sind je Stufe gerundet, das Modell rundet erst die Summe.
+  Beides kann um einen Cent abweichen (bei 91 kW halbjährlich 44,08 gegen 44,07 Euro); verglichen ist nur das Beispiel der Randzahl.
+
 ## Rechtsprechung
 
 Abgefragt: `ris.py judikatur "VersStG 1953 §6" --gericht Vwgh` (11 Treffer, zehn gesichtet). Die
@@ -208,7 +219,8 @@ Zulassung vor dem 1. Oktober 2020 (lit b) gelten für alle Zulassungen davor. (4
 gerechnet werden, ist offen (`Abs4Lesart`); Stand der Suche: VwGH-Abfrage oben, eine Websuche fand
 keine Fundstelle zur Reihenfolge. (5) Der Zuschlag nach Abs 3 wird auch auf den Höchstbetrag von
 72 Euro (Z 3 lit b sublit bb) aufgeschlagen (`uebrige_zuschlag`); der Wortlaut „erhöht sich“ legt
-das nahe, Rechtsprechung dazu wurde nicht gefunden. (6) Abs 10 Satz 4 „… oder …“: jeder fehlende
+das nahe, und so rechnet die Verwaltung (Verwaltungspraxis, oben). Rechtsprechung dazu wurde nicht gefunden
+(Abfrage oben). Die Gegenlesart, dass 72 Euro auch den erhöhten Betrag begrenzen, zeigt `deckel_nach_zuschlag_leer`. (6) Abs 10 Satz 4 „… oder …“: jeder fehlende
 Wert wird für sich ersetzt (wie in `VersStG.Kraftraeder`). (7) Die Fortschreibung der Abzugsbeträge
 bleibt bei null stehen, wenn sie rechnerisch negativ würde (beim CO2 ab 2059). (8) Beim kW-Abzug
 sagt der Wortlaut „ausgehend von einem Abzugsbetrag von 53 Gramm pro Kilometer“, obwohl die Reihe in
@@ -216,7 +228,7 @@ Kilowatt steht; das Modell liest 53 Kilowatt (Lesart: die Einheit der Reihe, der
 
 **Definitionssätze (ausgewiesen):** `wohnmobil_wie_pkw_alt` (gleiche Sätze im Wortlaut) und die
 Zahlenbeispiele `uebrige_deckel_grenzen`, `uebrige_mindest_grenzen`, `mindest_grenze`,
-`elektro_pkw_sockel_grenze`, `abzugCo2_null_grenze`, `uebrige_alt_mit_zuschlag_grenze` und
+`elektro_pkw_sockel_grenze`, `abzugCo2_null_grenze`, `uebrige_alt_mit_zuschlag_grenze`, `uebrige_zuschlag_kfzbstr_rz1695` und
 `eintragung_fehlt_beispiele` rechnen die
 Definitionen an Grenzwerten aus.
 
@@ -815,6 +827,53 @@ theorem uebrige_alt_mit_zuschlag_hoechstens (kw : Nat) (z : Zahlweise) :
 theorem uebrige_alt_mit_zuschlag_grenze :
     (Uebrige.uebrigeVor2020 134).monatlichMitZuschlag .monatlich = 79200 ∧
     (Uebrige.uebrigeVor2020 133).monatlichMitZuschlag .monatlich = 78507 := by decide
+
+/-- Die vier Höchst- und Mindestbeträge je Zahlungsweise, die KfzBStR 2021 Rz 1695 nennt, sind genau die Beträge
+    des Modells bei 34 kW (Mindestbetrag) und 200 kW (Höchstbetrag), in Tausendstel Euro. -/
+theorem uebrige_zuschlag_kfzbstr_rz1695 :
+    (Uebrige.uebrigeVor2020 34).monatlichMitZuschlag .jaehrlich = 6200 ∧
+    (Uebrige.uebrigeVor2020 34).monatlichMitZuschlag .halbjaehrlich = 6572 ∧
+    (Uebrige.uebrigeVor2020 34).monatlichMitZuschlag .vierteljaehrlich = 6696 ∧
+    (Uebrige.uebrigeVor2020 34).monatlichMitZuschlag .monatlich = 6820 ∧
+    (Uebrige.uebrigeVor2020 200).monatlichMitZuschlag .jaehrlich = 72000 ∧
+    (Uebrige.uebrigeVor2020 200).monatlichMitZuschlag .halbjaehrlich = 76320 ∧
+    (Uebrige.uebrigeVor2020 200).monatlichMitZuschlag .vierteljaehrlich = 77760 ∧
+    (Uebrige.uebrigeVor2020 200).monatlichMitZuschlag .monatlich = 79200 := by decide
+
+/-- Befund: Den um den Zuschlag erhöhten Höchstbetrag erreicht das übrige alte Kraftfahrzeug in jeder
+    Zahlungsweise genau ab 134 kW. -/
+theorem uebrige_alt_mit_zuschlag_deckel_gdw (kw : Nat) (z : Zahlweise) :
+    (Uebrige.uebrigeVor2020 kw).monatlichMitZuschlag z = 72000 * (100 + z.zuschlag) / 100 ↔ 134 ≤ kw := by
+  cases z <;> simp only [Uebrige.monatlichMitZuschlag, Uebrige.zuschlagsfaehig, Uebrige.monatlich,
+    uebrigeAlt, stufen, Zahlweise.zuschlag, ↓reduceIte] <;> omega
+
+/-- Die Schwelle beidseitig am Beispiel: 133 kW bleibt unter 79,20 Euro, 134 kW erreicht den Betrag. -/
+example : (Uebrige.uebrigeVor2020 133).monatlichMitZuschlag .monatlich ≠ 72000 * (100 + 10) / 100 ∧
+    (Uebrige.uebrigeVor2020 134).monatlichMitZuschlag .monatlich = 72000 * (100 + 10) / 100 :=
+  ⟨fun h => absurd ((uebrige_alt_mit_zuschlag_deckel_gdw 133 .monatlich).mp h) (by decide),
+   (uebrige_alt_mit_zuschlag_deckel_gdw 134 .monatlich).mpr (by decide)⟩
+
+/-- Gegenlesart zu Lesart 5: Begrenzten die 72 Euro auch den erhöhten Betrag, so fiele ab 134 kW in
+    jeder Zahlungsweise der ganze Zuschlag weg. Dem folgen weder das Modell noch KfzBStR 2021 Rz 1695. -/
+theorem deckel_nach_zuschlag_leer (kw : Nat) (z : Zahlweise) (h : 134 ≤ kw) :
+    min 72000 ((Uebrige.uebrigeVor2020 kw).monatlichMitZuschlag z) =
+      (Uebrige.uebrigeVor2020 kw).monatlich := by
+  rw [(uebrige_alt_mit_zuschlag_deckel_gdw kw z).mpr h]
+  simp only [Uebrige.monatlich, uebrigeAlt, stufen]
+  cases z <;> simp only [Zahlweise.zuschlag] <;> omega
+
+/-- Die Gegenlesart an einem Fahrzeug mit 190 kW: 72 statt 79,20 Euro. -/
+example : min 72000 ((Uebrige.uebrigeVor2020 190).monatlichMitZuschlag .monatlich) = 72000 := by
+  rw [deckel_nach_zuschlag_leer 190 .monatlich (by decide)]; decide
+
+/-- KfzBStR 2021 Rz 1695, Beispiele 1 und 2: 190 kW, jährliche Zahlung, 72 bzw. 76 Euro im Monat,
+    864 bzw. 912 Euro im Jahr. -/
+example : (Uebrige.uebrigeVor2020 190).monatlichMitZuschlag .jaehrlich * 12 = 864000 ∧
+    (Uebrige.nach2020 190).monatlichMitZuschlag .jaehrlich * 12 = 912000 := by decide
+
+/-- KfzBStR 2021 Rz 1697: Pkw mit 120 kW, halbjährliche Zahlung, 65,32 Euro im Monat, 391,92 Euro je Halbjahr. -/
+example : inCent ((Pkw.verbrennerVor2020 120).monatlichMitZuschlag .halbjaehrlich) = 6532 ∧
+    inCent ((Pkw.verbrennerVor2020 120).monatlichMitZuschlag .halbjaehrlich) * 6 = 39192 := by decide
 
 /-! ## Zuschlag für Fahrzeuge mit Fremdzündungsmotor vor 1987 (Abs 4) -/
 

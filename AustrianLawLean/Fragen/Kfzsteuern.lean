@@ -117,4 +117,13 @@ theorem frage_oldtimer_zuschlag :
       VersStG.Motorbezogen.mitZuschlaegen .nacheinander true .jaehrlich 28520 := by
   decide
 
+/-- **Frage:** Mein Diesel-Lieferwagen (Klasse N1, bis 3,5 t, 190 kW) wurde vor dem 1. Oktober 2020 erstmals zugelassen, ich zahle die
+    Versicherung monatlich. Ist bei der motorbezogenen Versicherungssteuer mit 72 Euro im Monat Schluss?
+    **Antwort:** Nein, es sind 79,20 Euro. Die 72 Euro sind der Höchstbetrag vor dem Zuschlag für die Zahlungsweise; bei monatlicher
+    Zahlung kommen 10 % dazu (§ 6 Abs 3 VersStG). So liest es das Modell (Lesart) und so rechnet die Finanzverwaltung (KfzBStR 2021
+    Rz 1695, kein Gesetz); eine Entscheidung des VwGH dazu wurde nicht gefunden.
+    Für rein elektrische Fahrzeuge gelten andere Werte (höchstens 76 Euro, ohne Zuschlag). -/
+theorem frage_lieferwagen_deckel :
+    (VersStG.Motorbezogen.Uebrige.uebrigeVor2020 190).monatlichMitZuschlag .monatlich = 79200 := by decide
+
 end AustrianLawLean.Fragen.Kfzsteuern
