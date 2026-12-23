@@ -1,0 +1,75 @@
+{
+  "gesetzesnummer": "20012185",
+  "indizes": [
+    "31/05 Förderungen, Zuschüsse, Fonds"
+  ],
+  "normen": [
+    {
+      "kurz": "WHKZG",
+      "gesetzesnummer": "20012185",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40257941",
+      "hash": "sha256:7bba9b210a5ff15c59e6aed76ab93323a480b621c107301a060c933c203cb952",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/WHKZG/Zuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "WHKZG",
+      "gesetzesnummer": "20012185",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40251228",
+      "hash": "sha256:4a93b04accc90c6f92c1b5e684fc1cae63abe3fbc94f2e02312caac729c6d5f7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/WHKZG/Zuschuss.lean"
+      ]
+    },
+    {
+      "kurz": "WHKZG",
+      "gesetzesnummer": "20012185",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40257942",
+      "hash": "sha256:4ac4b88e81a25364e4691032781133b5ed8d613a2253948787e9426ee4331dcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/WHKZG/Zuschuss.lean"
+      ],
+      "notiz": "nur im Kopf genannt (Fassung), nicht zitiert"
+    },
+    {
+      "kurz": "WHKZG",
+      "gesetzesnummer": "20012185",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40251231",
+      "hash": "sha256:e77780276cba8f40fa157abb6dac276bae9b5a8bffa9bd96488b2f7f2a2ed8e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/WHKZG/Zuschuss.lean"
+      ],
+      "notiz": "nur im Kopf genannt, nicht zitiert"
+    },
+    {
+      "kurz": "WHKZG",
+      "gesetzesnummer": "20012185",
+      "art": "§",
+      "nummer": "4a",
+      "dokumentnummer": "NOR40252023",
+      "hash": "sha256:0feb54efe43cb9c9ec4116d26c7de77546979b35ba3124c6e0b0a8f37e3ca0c3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/WHKZG/Zuschuss.lean"
+      ]
+    }
+  ]
+}
