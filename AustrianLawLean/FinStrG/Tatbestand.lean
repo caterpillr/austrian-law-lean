@@ -119,7 +119,9 @@ Abfragen: `ris.py judikatur "FinStrG §33" --gericht Vwgh` (399 Treffer, die ers
   zustehenden Frist“ bleibt „ohne Rechtsfolgen“), ob sie im Finanzstrafrecht neben der Fünf-Tage-Grenze wirkt.
 
 **Annahmen:** Alle Merkmale (Pflichtverletzung, Verkürzung bewirkt, unmittelbares Ansetzen, Schuldform) sind
-Eingaben; das Modell prüft nicht, ob eine Pflicht verletzt wurde. Es gibt genau eine Schuldform je Tat.
+Eingaben; das Modell prüft nicht, ob eine Pflicht verletzt wurde. Es gibt genau eine Schuldform je Tat. Es gilt das
+Recht seit 1. Jänner 2016: Davor strafte § 34 (`NOR40123219`) jede Fahrlässigkeit; für solche Taten gibt
+`FinStrG/Schuld.lean` keine `Schuldform` heraus, sondern `fahrlaessigAlt`, und beurteilt sie selbst.
 
 ## Nicht modelliert
 

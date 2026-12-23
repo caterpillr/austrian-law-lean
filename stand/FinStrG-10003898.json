@@ -120,6 +120,23 @@
       "kurz": "FinStrG",
       "gesetzesnummer": "10003898",
       "art": "§",
+      "nummer": "28",
+      "dokumentnummer": "NOR40072321",
+      "hash": "sha256:e63de09501b5fb358a2de8507e51fc9c02cad67708beb14cbc9166200c6a2e55",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Geltung.lean"
+      ],
+      "historisch": [
+        "NOR12051328"
+      ],
+      "notiz": "nur Aufhebung des Abs 1"
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
       "nummer": "28a",
       "dokumentnummer": "NOR40123215",
       "hash": "sha256:e7447b95a7d55d0174f5cca584f505fb45b8e801d80e9181f3003b50a7a74a09",
@@ -188,7 +205,11 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Tatbestand.lean",
         "AustrianLawLean/FinStrG/Strafrahmen.lean",
-        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean"
+        "AustrianLawLean/Faelle/AngekuendigtePruefung.lean",
+        "AustrianLawLean/FinStrG/Schuld.lean"
+      ],
+      "historisch": [
+        "NOR40123219"
       ]
     },
     {
@@ -518,7 +539,12 @@
       "dateien": [
         "AustrianLawLean/FinStrG/Versuch.lean"
       ],
-      "notiz": "nur Abs 2 (Organe)"
+      "notiz": "nur Abs 2 (Organe)",
+      "historisch": [
+        "NOR12048852",
+        "NOR12052114",
+        "NOR40047380"
+      ]
     }
   ],
   "judikatur": [
