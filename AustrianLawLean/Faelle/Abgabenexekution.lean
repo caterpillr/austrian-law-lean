@@ -84,7 +84,7 @@ theorem lohn_im_fall :
 
 /-- Teil 3: Das Finanzamt (5 000 Euro, Zustellung am 4. Jänner 2027) geht der Gemeinde (3 000 Euro, Zustellung am 11. Jänner) vor: Aus dem pfändbaren Betrag von
     285 Euro bekommt das Finanzamt 285 Euro, die Gemeinde nichts. Am selben Tag zugestellt, würden beide nach dem Verhältnis der Gesamtbeträge (5 000 zu 3 000 Euro)
-    bekommen: 178,12 Euro und 106,87 Euro (abgerundet). -/
+    bekommen: 178,12 Euro und 106,87 Euro (abgerundet, eine Lesart: das Gesetz nennt keine Rundung, `AbgEO.Forderungen.zuteilungW`). -/
 theorem rang_im_fall :
     let fa : AbgEO.Forderungen.Anspruch := ⟨1, tagNr 2027 1 4, 500000⟩
     let gemeinde : AbgEO.Forderungen.Anspruch := ⟨2, tagNr 2027 1 11, 300000⟩
