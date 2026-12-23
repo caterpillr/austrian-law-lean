@@ -39,8 +39,9 @@ theorem frage_zwei_versuche :
   decide +kernel
 
 /-- **Frage:** Zählen Klassen an Privatschulen mit Öffentlichkeitsrecht mit den Klassen der öffentlichen Schulen zusammen?
-    **Antwort:** Ja, nach den Materialien (AB 1707 BlgNR XXV. GP, Lesart, keine Rechtsprechung). Das kann in beide Richtungen wirken; hier ein Beispiel: 6 von 100 Klassen an öffentlichen Schulen und 0 von 100 an solchen Privatschulen sind zusammen 3 vom Hundert und damit nach den Zahlen zulässig. -/
+    **Antwort:** Ja, nach den Materialien (AB 1707 BlgNR XXV. GP, Lesart, keine Rechtsprechung). Hier ein Beispiel unter der Annahme, dass diese 200 Klassen die ganze Bezugsmenge sind (bei Pflichtschulen: die eines Bundeslandes): 6 von 100 Klassen an öffentlichen Schulen wären für sich zu viel, mit 0 von 100 an solchen Privatschulen sind es zusammen 3 vom Hundert und damit nach den Zahlen zulässig. -/
 theorem frage_privatschulen_mitzaehlen :
+    anteilZulaessig (List.replicate 6 ⟨[1]⟩ ++ List.replicate 94 ⟨[]⟩) = false ∧
     anteilZulaessig ((List.replicate 6 ⟨[1]⟩ ++ List.replicate 94 ⟨[]⟩) ++ List.replicate 100 ⟨[]⟩) = true := by
   decide +kernel
 
