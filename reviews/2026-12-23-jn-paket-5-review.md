@@ -165,3 +165,7 @@ nach dem Beurteilungstag läge. Im ersten Lauf überlebten in `ZustaendigkeitErg
 **Offen:** § 88 Abs 2 vor dem 1. Jänner 2007 nicht gelesen; Unionsrecht (EuGVVO) nur als Eingabe; „Graz-Ost I“ nicht am PDF geprüft; kein
 Gate, kein Vollbau.
 
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `5b05cdb5`: alle Spalten 0, auch die Negativkontrollen (sie liefen, weil `verify/test_ris.py` geändert ist).
