@@ -1,7 +1,7 @@
 <!-- ABSCHNITT einleitung -->
-Ein erfundener Wohnungseigentumsvertrag für ein kleines Haus in Wien, der Befehl, der ihn prüft, und die vollständige Ausgabe. Wie bei allen Seiten unter [Ausprobieren](../ausprobieren.html) erzeugt Lean die Ausgabe bei jedem Bau der Webseite neu aus der Datei.
+Was gehört in einen Wohnungseigentumsvertrag, und welche Klauseln halten? Das Beispiel ist ein kleines Haus in Wien.
 
-**Das Muster ist kein Vertragsentwurf zum Verwenden und keine Rechtsauskunft.** Personen, Firmen und Adresse sind erfunden.
+**Das Muster ist kein Vertragsentwurf zum Verwenden.**
 
 <!-- ABSCHNITT gesetze -->
 Geprüft werden die Begründung des Wohnungseigentums (§§ 2, 3, 5 WEG), Klauseln zu Kostenschlüssel, Benützungsregelung und unwirksame Vereinbarungen (§§ 32, 17, 38 WEG), die Verwaltung (§§ 19, 21 WEG) und vier Zusatzklauseln. Der Bericht trennt **rechtliche Mängel** von **Hinweisen zur Gestaltung**.
@@ -27,15 +27,13 @@ Die Bedingungen gelten auch für Wohnungen, die schon vermietet werden: Die Nove
 Nicht geprüft werden Grundbuch und Nutzwertgutachten, Ortstaxe, Gewerberecht, die Aufgaben der Verwaltung und die Gewährleistung des Bauträgers. Offen ist unter anderem, ob eine Bestellung der Verwaltung allein durch den Bauträger gegen die Käufer wirkt.
 
 <!-- ABSCHNITT formular_text -->
-Ein Entwurf mit typischen Mängeln. Die Feldübersicht wird direkt aus dem Lean-Wert erzeugt:
+Ein Entwurf mit typischen Mängeln:
 
 <!-- ABSCHNITT lean_text -->
 Geprüft wird dieser Wert (`Entwurf`). Das Muster hat keinen Mangel und keinen Hinweis (Satz `muster_ohne_mangel`); zu den Mangel- und Hinweisarten gibt es Gegenbeispiele als Satz, etwa `gegenbeispiel_zehn_jahre`, `gegenbeispiel_nur_bautraeger`, `gegenbeispiel_baufirma`, `gegenbeispiel_wohnzone`, `gegenbeispiel_balkon` und `gegenbeispiel_laermmassstab`.
 
 <!-- ABSCHNITT klauseln -->
-Der Wortlaut entsteht aus dem Muster: Tage, Watt, Dezibel, Maße, Beginn, Ende, Honorar und Namen stehen als Felder in Lean, so dass Text und geprüfter Wert nicht auseinanderlaufen.
-
-**Das ist kein Vertrag zum Verwenden.** Er soll nur zeigen, was die Klauseln regeln können.
+**Das ist kein Vertrag zum Verwenden.** Der Text zeigt nur, was solche Klauseln regeln können.
 
 <!-- ABSCHNITT bericht_1 -->
 Der Entwurf mit Mängeln: Erst die rechtlichen Mängel mit Norm und Rechtsfolge, dann die Hinweise zur Gestaltung. Darunter steht zu jeder Zusatzklausel, was sie bewirkt und was trotzdem nötig bleibt.
@@ -44,6 +42,6 @@ Der Entwurf mit Mängeln: Erst die rechtlichen Mängel mit Norm und Rechtsfolge,
 Das Muster: keine Mängel und keine Hinweise. Trotzdem bleibt etwas zu tun, etwa die Registrierung.
 
 <!-- ABSCHNITT nachwort -->
-## 4. Was sich ändern lässt
+### Selbst ändern
 
 Man legt eine Datei an, die `AustrianLawLean.Pruefungen.Wohnungseigentumsvertrag` importiert, `muster` mit `{ muster with … }` abwandelt und `bericht` aufruft.

@@ -29,7 +29,7 @@ Recht in Lean schreiben, stehen unter [Weitere Projekte in Lean](lean-projekte.m
   dem RIS kommen nur hier vor. Eine eigene, lesbare Syntax hilft, wo Menschen die Regeln schreiben; hier schreibt eine KI den
   Lean-Code, und Lean lässt sich in der Sprache selbst erweitern, eine feste Sprache nicht. **Anregung:** Die Pflichten-Schablone
   (Partei, Handlung, Frist, Folge, Ausgang erfüllt, verletzt oder offen) bauen wir in Lean selbst, mit Beweisen über Eindeutigkeit
-  und Monotonie; ein Diagramm-Export (DOT) der Zustände und Fristen ist umgesetzt (AP 200, Seite [Abläufe als Diagramme](dot.md), mit Beispielen zu § 918 ABGB, § 3 KSchG und der Eingriffsprüfung). Der Solver-Ansatz zeigt, was wir
+  und Monotonie; ein Diagramm-Export (DOT) der Zustände und Fristen ist umgesetzt (Seite [Abläufe als Diagramme](dot.md), mit Beispielen zu § 918 ABGB, § 3 KSchG und der Eingriffsprüfung). Der Solver-Ansatz zeigt, was wir
   zusätzlich brauchen könnten: Gegenbeispiele für falsche Aussagen (in Lean etwa durch Prüfen über endliche Bereiche mit decide).
 - Schweiz, Fehler im Bundesrecht: [Finding errors in Swiss federal law with Lean and AI](https://pascalbirchler.com/errors-in-swiss-federal-law/)
   (Pascal Birchler, 11. 12. 2026; Code: [swissspidy/lean-ch-law](https://github.com/swissspidy/lean-ch-law), Apache-2.0, Befunde auf

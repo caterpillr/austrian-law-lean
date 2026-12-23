@@ -6,8 +6,8 @@
 text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke-width:2}
 </style>
 <rect width="1200" height="760" fill="var(--bg)"/>
-<text x="12" y="24" font-size="18" font-weight="700">Wie weit ist das Projekt? Geltende RIS-Bestimmungen je Gesetz</text>
-<text x="12" y="44" font-size="12.5" class="s">Fläche = Bestimmungen des Gesetzes im RIS (Stand 2026-12-09) · grün = formalisiert, dunkler = größerer Anteil · gestrichelt = als Gruppe erfasst</text>
+<text x="12" y="24" font-size="18" font-weight="700">Wie weit ist das Projekt? Alle geltenden Gesetze</text>
+<text x="12" y="44" font-size="12.5" class="s">Je größer das Feld, desto umfangreicher das Gesetz (Stand 2026-12-09) · je dunkler das Grün, desto mehr ist erfasst · gestrichelt = kleine Vorschriften, als Gruppe erfasst</text>
 <rect x="6.0" y="69.0" width="700.9" height="635.0" fill="var(--zelle)"/>
 <rect class="k" x="6.0" y="451.3" width="45.1" height="31.4" fill="var(--zelle)"><title>Geschäftsordnung für die Gerichte I. und II. Instanz (506 Bestimmungen)</title></rect>
 <rect class="k" x="6.0" y="482.7" width="45.1" height="31.3" fill="var(--zelle)"><title>Assoziierungsabkommen zwischen EU, EURATOM, Mitgliedstaaten und Moldau (505 Bestimmungen)</title></rect>
@@ -30,7 +30,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="599.3" y="69.0" width="21.6" height="24.8" fill="var(--zelle)"><title>Kommunikationsparameter-, Entgelt- und Mehrwertdiensteverordnung 2009 (192 Bestimmungen)</title></rect>
 <rect class="k" x="664.0" y="69.0" width="21.4" height="24.8" fill="var(--zelle)"><title>Land- und forstwirtschaftliches Landeslehrpersonen-Dienstrechtsgesetz (190 Bestimmungen)</title></rect>
 <rect class="k" x="685.5" y="69.0" width="21.4" height="24.8" fill="var(--zelle)"><title>Seeschifffahrts-Verordnung (190 Bestimmungen)</title></rect>
-<rect class="k" x="80.6" y="190.3" width="21.5" height="22.7" fill="var(--zelle)"><title>Schifffahrtsgesetz (175 Bestimmungen)</title></rect>
 <rect class="k" x="80.6" y="213.0" width="21.5" height="22.3" fill="var(--zelle)"><title>Europäisches Patentübereinkommen (172 Bestimmungen)</title></rect>
 <rect class="k" x="80.6" y="257.4" width="21.5" height="21.6" fill="var(--zelle)"><title>Bundesvergabegesetz Verteidigung und Sicherheit 2012 (166 Bestimmungen)</title></rect>
 <rect class="k" x="80.6" y="279.0" width="21.5" height="21.4" fill="var(--zelle)"><title>Genfer Abkommen über den Schutz von Zivilpersonen in Kriegszeiten (165 Bestimmungen)</title></rect>
@@ -61,16 +60,13 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="541.1" y="93.8" width="18.9" height="19.4" fill="var(--zelle)"><title>Gemeinsamer Meldestandard-Gesetz (131 Bestimmungen)</title></rect>
 <rect class="k" x="560.1" y="93.8" width="18.8" height="19.4" fill="var(--zelle)"><title>Vornahme der gerichtlichen Totenbeschau (130 Bestimmungen)</title></rect>
 <rect class="k" x="597.6" y="93.8" width="18.8" height="19.4" fill="var(--zelle)"><title>Partnerschafts- und Kooperationsabkommen zwischen EU, Mitgliedstaaten  (130 Bestimmungen)</title></rect>
-<rect class="k" x="653.0" y="93.8" width="18.1" height="19.4" fill="var(--zelle)"><title>Ziviltechnikergesetz 2019 (125 Bestimmungen)</title></rect>
 <rect class="k" x="671.0" y="93.8" width="17.9" height="19.4" fill="var(--zelle)"><title>Vermögensrechtliche Beziehungen – Regelung (BRD) (124 Bestimmungen)</title></rect>
 <rect class="k" x="102.2" y="132.9" width="17.5" height="19.7" fill="var(--zelle)"><title>Europa-Abkommen zur Gründung einer Assoziation EG - Algerien (123 Bestimmungen)</title></rect>
 <rect class="k" x="102.2" y="172.1" width="17.5" height="19.5" fill="var(--zelle)"><title>Zivilflugplatz-Verordnung (122 Bestimmungen)</title></rect>
 <rect class="k" x="102.2" y="191.6" width="17.5" height="19.5" fill="var(--zelle)"><title>Bäderhygieneverordnung 2012 (122 Bestimmungen)</title></rect>
 <rect class="k" x="102.2" y="211.1" width="17.5" height="19.3" fill="var(--zelle)"><title>Land- und Forstarbeiter-Dienstrechtsgesetz (121 Bestimmungen)</title></rect>
 <rect class="k" x="102.2" y="324.9" width="17.5" height="18.4" fill="var(--zelle)"><title>Zahnärztekammergesetz (115 Bestimmungen)</title></rect>
-<rect class="k" x="102.2" y="343.3" width="17.5" height="18.1" fill="var(--zelle)"><title>Hochschulgesetz 2005 (113 Bestimmungen)</title></rect>
 <rect class="k" x="102.2" y="379.4" width="17.5" height="17.9" fill="var(--zelle)"><title>Satzung der Vereinten Nationen (112 Bestimmungen)</title></rect>
-<rect class="k" x="102.2" y="415.1" width="17.5" height="17.7" fill="var(--zelle)"><title>Seilbahngesetz 2003 (111 Bestimmungen)</title></rect>
 <rect class="k" x="102.2" y="432.8" width="17.5" height="17.6" fill="var(--zelle)"><title>Bundes-Bedienstetenschutzgesetz (110 Bestimmungen)</title></rect>
 <rect class="k" x="102.2" y="450.4" width="17.5" height="17.6" fill="var(--zelle)"><title>Partnerschafts- und Kooperationsabkommen zur Gründung einer Partnersch (110 Bestimmungen)</title></rect>
 <rect class="k" x="102.2" y="537.4" width="17.5" height="17.3" fill="var(--zelle)"><title>Soziale Sicherheit - Zusatzvereinbarung (108 Bestimmungen)</title></rect>
@@ -126,7 +122,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="119.7" y="544.3" width="15.7" height="14.7" fill="var(--zelle)"><title>Betriebsrats-Geschäftsordnung 1974 (82 Bestimmungen)</title></rect>
 <rect class="k" x="119.7" y="559.0" width="15.7" height="14.7" fill="var(--zelle)"><title>Pflegeassistenzberufe-Ausbildungsverordnung (82 Bestimmungen)</title></rect>
 <rect class="k" x="119.7" y="573.6" width="15.7" height="14.5" fill="var(--zelle)"><title>Wiener Übereinkommen über konsularische Beziehungen samt Fakultativpro (81 Bestimmungen)</title></rect>
-<rect class="k" x="119.7" y="588.1" width="15.7" height="14.5" fill="var(--zelle)"><title>Gebührenanspruchsgesetz (81 Bestimmungen)</title></rect>
 <rect class="k" x="119.7" y="631.6" width="15.7" height="14.5" fill="var(--zelle)"><title>Gehaltskassengesetz 2002 (81 Bestimmungen)</title></rect>
 <rect class="k" x="119.7" y="646.1" width="15.7" height="14.5" fill="var(--zelle)"><title>Medizinischer Masseur- und Heilmasseur-Ausbildungsverordnung (81 Bestimmungen)</title></rect>
 <rect class="k" x="119.7" y="689.5" width="15.7" height="14.5" fill="var(--zelle)"><title>Druckgerätegesetz (81 Bestimmungen)</title></rect>
@@ -386,7 +381,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="174.3" y="451.7" width="11.5" height="11.7" fill="var(--zelle)"><title>Unterbindung des unerlaubten Handels mit Tabakerzeugnissen – Protokoll (48 Bestimmungen)</title></rect>
 <rect class="k" x="174.3" y="463.4" width="11.5" height="11.5" fill="var(--zelle)"><title>Nationalsozialistengesetz (47 Bestimmungen)</title></rect>
 <rect class="k" x="174.3" y="474.9" width="11.5" height="11.5" fill="var(--zelle)"><title>Pariser Verbandsübereinkunft (Londoner Fassung) (47 Bestimmungen)</title></rect>
-<rect class="k" x="174.3" y="486.4" width="11.5" height="11.5" fill="var(--zelle)"><title>Notariatstarifgesetz (47 Bestimmungen)</title></rect>
 <rect class="k" x="174.3" y="509.4" width="11.5" height="11.5" fill="var(--zelle)"><title>Übereinkommen über die zivilrechtlichen Aspekte internationaler Kindes (47 Bestimmungen)</title></rect>
 <rect class="k" x="174.3" y="532.4" width="11.5" height="11.5" fill="var(--zelle)"><title>Satzung der Welt-Fremdenverkehrsorganisation (47 Bestimmungen)</title></rect>
 <rect class="k" x="174.3" y="543.9" width="11.5" height="11.5" fill="var(--zelle)"><title>Internationales Übereinkommen über tropische Hölzer 1983 (47 Bestimmungen)</title></rect>
@@ -398,7 +392,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="174.3" y="624.3" width="11.5" height="11.5" fill="var(--zelle)"><title>Bundes-Sportförderungsgesetz 2017 (47 Bestimmungen)</title></rect>
 <rect class="k" x="174.3" y="635.8" width="11.5" height="11.5" fill="var(--zelle)"><title>Medizinische Strahlenschutzverordnung (47 Bestimmungen)</title></rect>
 <rect class="k" x="174.3" y="647.3" width="11.5" height="11.5" fill="var(--zelle)"><title>Agrarmarkttransparenzverordnung (47 Bestimmungen)</title></rect>
-<rect class="k" x="174.3" y="692.8" width="11.5" height="11.2" fill="var(--zelle)"><title>Güterbeförderungsgesetz 1995 (46 Bestimmungen)</title></rect>
 <rect class="k" x="185.7" y="181.8" width="11.6" height="11.1" fill="var(--zelle)"><title>Landesvertragslehrpersonengesetz 1966 (46 Bestimmungen)</title></rect>
 <rect class="k" x="197.3" y="181.8" width="11.6" height="11.1" fill="var(--zelle)"><title>Soziale Sicherheit (Frankreich) (46 Bestimmungen)</title></rect>
 <rect class="k" x="220.5" y="181.8" width="11.6" height="11.1" fill="var(--zelle)"><title>Bekämpfung der Wüstenbildung in den von Dürre betroffenen Ländern (46 Bestimmungen)</title></rect>
@@ -409,7 +402,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="278.4" y="181.8" width="11.6" height="11.1" fill="var(--zelle)"><title>Kraftstoffverordnung 2012 (46 Bestimmungen)</title></rect>
 <rect class="k" x="290.0" y="181.8" width="11.6" height="11.1" fill="var(--zelle)"><title>Finanzstrafzusammenarbeitsgesetz (46 Bestimmungen)</title></rect>
 <rect class="k" x="301.6" y="181.8" width="11.6" height="11.1" fill="var(--zelle)"><title>Übereinkommen über den internationalen Eisenbahnverkehr (COTIF) (46 Bestimmungen)</title></rect>
-<rect class="k" x="313.2" y="181.8" width="11.6" height="11.1" fill="var(--zelle)"><title>Tierärztegesetz (46 Bestimmungen)</title></rect>
 <rect class="k" x="324.8" y="181.8" width="11.6" height="11.1" fill="var(--zelle)"><title>Pfandbriefgesetz (46 Bestimmungen)</title></rect>
 <rect class="k" x="336.4" y="181.8" width="11.3" height="11.1" fill="var(--zelle)"><title>Übereinkommen über Geldwäsche (45 Bestimmungen)</title></rect>
 <rect class="k" x="347.7" y="181.8" width="11.3" height="11.1" fill="var(--zelle)"><title>Rechtshilfe in Zollsachen (Deutschland) (45 Bestimmungen)</title></rect>
@@ -574,7 +566,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="196.7" y="693.8" width="10.4" height="10.2" fill="var(--zelle)"><title>Seeschifffahrtsgesetz (38 Bestimmungen)</title></rect>
 <rect class="k" x="207.1" y="203.7" width="10.3" height="10.3" fill="var(--zelle)"><title>Schiffseichverordnung (38 Bestimmungen)</title></rect>
 <rect class="k" x="217.4" y="203.7" width="10.3" height="10.3" fill="var(--zelle)"><title>Soziale Sicherheit (Ungarn) (38 Bestimmungen)</title></rect>
-<rect class="k" x="227.7" y="203.7" width="10.3" height="10.3" fill="var(--zelle)"><title>Künstler-Sozialversicherungsfondsgesetz (38 Bestimmungen)</title></rect>
 <rect class="k" x="238.0" y="203.7" width="10.3" height="10.3" fill="var(--zelle)"><title>Übereinkommen der Vereinten Nationen gegen den unerlaubten Verkehr mit (38 Bestimmungen)</title></rect>
 <rect class="k" x="248.3" y="203.7" width="10.3" height="10.3" fill="var(--zelle)"><title>Patientencharta (Bund – Burgenland) (38 Bestimmungen)</title></rect>
 <rect class="k" x="258.6" y="203.7" width="10.3" height="10.3" fill="var(--zelle)"><title>Umweltmanagementgesetz (38 Bestimmungen)</title></rect>
@@ -735,7 +726,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="217.1" y="548.0" width="9.7" height="9.8" fill="var(--zelle)"><title>Sicherheitskontrollgesetz 2013 (34 Bestimmungen)</title></rect>
 <rect class="k" x="217.1" y="557.8" width="9.7" height="9.8" fill="var(--zelle)"><title>Abkommen über eine Zollunion und die Zusammenarbeit zwischen der Europ (34 Bestimmungen)</title></rect>
 <rect class="k" x="217.1" y="567.6" width="9.7" height="9.8" fill="var(--zelle)"><title>Islamgesetz 2015 (34 Bestimmungen)</title></rect>
-<rect class="k" x="217.1" y="577.4" width="9.7" height="9.8" fill="var(--zelle)"><title>Integrationsgesetz (34 Bestimmungen)</title></rect>
 <rect class="k" x="217.1" y="587.3" width="9.7" height="9.8" fill="var(--zelle)"><title>Patentschutz-Überleitungsgesetz 1950 (34 Bestimmungen)</title></rect>
 <rect class="k" x="217.1" y="597.1" width="9.7" height="9.8" fill="var(--zelle)"><title>Abkommen über den gemeinsamen Luftverkehrsraum zwischen der Europäisch (34 Bestimmungen)</title></rect>
 <rect class="k" x="217.1" y="606.9" width="9.7" height="9.8" fill="var(--zelle)"><title>Abkommen zwischen der Europäischen Union und ihren Mitgliedstaaten und (34 Bestimmungen)</title></rect>
@@ -1018,10 +1008,10 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="556.2" y="242.8" width="9.1" height="8.9" fill="var(--zelle)"><title>MiCA-Verordnung-Vollzugsgesetz (29 Bestimmungen)</title></rect>
 <rect class="k" x="565.4" y="242.8" width="9.1" height="8.9" fill="var(--zelle)"><title>Soziale Sicherheit (Japan) (29 Bestimmungen)</title></rect>
 <rect class="m" x="6.0" y="69.0" width="45.1" height="85.6" fill="#287839"><title>ABGB: 1380 von 1380 Bestimmungen im Modell (100%); Allgemeines bürgerliches Gesetzbuch</title></rect>
-<rect class="m" x="6.0" y="154.6" width="45.1" height="69.6" fill="#8bc290"><title>ASVG: 50 von 1121 Bestimmungen im Modell (4%); Allgemeines Sozialversicherungsgesetz</title></rect>
+<rect class="m" x="6.0" y="154.6" width="45.1" height="69.6" fill="#8ac28f"><title>ASVG: 53 von 1121 Bestimmungen im Modell (5%); Allgemeines Sozialversicherungsgesetz</title></rect>
 <rect class="m" x="6.0" y="224.2" width="45.1" height="48.0" fill="#438c51"><title>UGB: 478 von 774 Bestimmungen im Modell (62%); Unternehmensgesetzbuch</title></rect>
 <rect class="m" x="6.0" y="272.2" width="45.1" height="39.5" fill="#287839"><title>ZPO: 636 von 636 Bestimmungen im Modell (100%); Zivilprozessordnung</title></rect>
-<rect class="m" x="6.0" y="311.7" width="45.1" height="39.2" fill="#398548"><title>EO: 472 von 631 Bestimmungen im Modell (75%); Exekutionsordnung</title></rect>
+<rect class="m" x="6.0" y="311.7" width="45.1" height="39.2" fill="#287839"><title>EO: 631 von 631 Bestimmungen im Modell (100%); Exekutionsordnung</title></rect>
 <rect class="m" x="6.0" y="350.8" width="45.1" height="35.4" fill="#287839"><title>StPO: 570 von 571 Bestimmungen im Modell (100%); Strafprozeßordnung 1975</title></rect>
 <rect class="m" x="6.0" y="386.3" width="45.1" height="32.9" fill="#9ace9d"><title>BSVG: 4 von 531 Bestimmungen im Modell (1%); Bauern-Sozialversicherungsgesetz</title></rect>
 <rect class="m" x="6.0" y="419.2" width="45.1" height="32.1" fill="#84be8a"><title>BDG 1979: 35 von 517 Bestimmungen im Modell (7%); Beamten-Dienstrechtsgesetz 1979</title></rect>
@@ -1029,7 +1019,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="6.0" y="574.3" width="45.1" height="28.3" fill="#287839"><title>StGB: 455 von 456 Bestimmungen im Modell (100%); Strafgesetzbuch</title></rect>
 <rect class="m" x="6.0" y="602.6" width="45.1" height="27.1" fill="#81bb87"><title>LAG 2021: 36 von 437 Bestimmungen im Modell (8%); Landarbeitsgesetz 2021</title></rect>
 <rect class="m" x="6.0" y="629.7" width="45.1" height="24.8" fill="#94ca98"><title>BVergG 2018: 7 von 400 Bestimmungen im Modell (2%); Bundesvergabegesetz 2018</title></rect>
-<rect class="m" x="6.0" y="654.5" width="45.1" height="24.8" fill="#85be8b"><title>IO: 26 von 399 Bestimmungen im Modell (7%); Insolvenzordnung</title></rect>
+<rect class="m" x="6.0" y="654.5" width="45.1" height="24.8" fill="#81bb87"><title>IO: 33 von 399 Bestimmungen im Modell (8%); Insolvenzordnung</title></rect>
 <rect class="m" x="51.1" y="69.0" width="29.5" height="37.7" fill="#7bb782"><title>BAO: 44 von 397 Bestimmungen im Modell (11%); Bundesabgabenordnung</title></rect>
 <rect class="m" x="51.1" y="106.7" width="29.5" height="36.9" fill="#85be8b"><title>EisbG: 26 von 389 Bestimmungen im Modell (7%); Eisenbahngesetz 1957</title></rect>
 <rect class="m" x="51.1" y="143.6" width="29.5" height="36.0" fill="#9ace9d"><title>VAG: 3 von 380 Bestimmungen im Modell (1%); Versicherungsaufsichtsgesetz 2016</title></rect>
@@ -1044,7 +1034,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="51.1" y="493.1" width="29.5" height="28.2" fill="#8cc391"><title>NO: 12 von 297 Bestimmungen im Modell (4%); Notariatsordnung</title></rect>
 <rect class="m" x="51.1" y="576.9" width="29.5" height="26.9" fill="#7ab581"><title>ArbVG: 34 von 284 Bestimmungen im Modell (12%); Arbeitsverfassungsgesetz</title></rect>
 <rect class="m" x="51.1" y="603.8" width="29.5" height="26.2" fill="#91c795"><title>BWG: 7 von 276 Bestimmungen im Modell (3%); Bankwesengesetz</title></rect>
-<rect class="m" x="51.1" y="630.0" width="29.5" height="25.3" fill="#89c18f"><title>AußStrG: 13 von 267 Bestimmungen im Modell (5%); Außerstreitgesetz</title></rect>
+<rect class="m" x="51.1" y="630.0" width="29.5" height="25.3" fill="#4a9257"><title>AußStrG: 140 von 267 Bestimmungen im Modell (52%); Außerstreitgesetz</title></rect>
 <rect class="m" x="51.1" y="655.3" width="29.5" height="24.5" fill="#8ec492"><title>VersVG: 9 von 258 Bestimmungen im Modell (3%); Versicherungsvertragsgesetz</title></rect>
 <rect class="m" x="80.6" y="69.0" width="28.5" height="24.8" fill="#9dd0a0"><title>MinroG: 1 von 253 Bestimmungen im Modell (0%); Mineralrohstoffgesetz</title></rect>
 <rect class="m" x="109.1" y="69.0" width="27.8" height="24.8" fill="#89c18f"><title>WTBG 2017: 12 von 247 Bestimmungen im Modell (5%); Wirtschaftstreuhandberufsgesetz 2017</title></rect>
@@ -1064,15 +1054,16 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="80.6" y="118.3" width="21.5" height="24.3" fill="#7fba86"><title>AMG: 17 von 187 Bestimmungen im Modell (9%); Arzneimittelgesetz</title></rect>
 <rect class="m" x="80.6" y="142.6" width="21.5" height="24.2" fill="#7bb682"><title>KFG 1967: 21 von 186 Bestimmungen im Modell (11%); Kraftfahrgesetz 1967</title></rect>
 <rect class="m" x="80.6" y="166.7" width="21.5" height="23.5" fill="#98cc9b"><title>WKG: 2 von 181 Bestimmungen im Modell (1%); Wirtschaftskammergesetz 1998</title></rect>
+<rect class="m" x="80.6" y="190.3" width="21.5" height="22.7" fill="#8ec593"><title>SchFG: 6 von 175 Bestimmungen im Modell (3%); Schifffahrtsgesetz</title></rect>
 <rect class="m" x="80.6" y="235.3" width="21.5" height="22.1" fill="#87bf8c"><title>AWG 2002: 10 von 170 Bestimmungen im Modell (6%); Abfallwirtschaftsgesetz 2002</title></rect>
 <rect class="m" x="80.6" y="300.4" width="21.5" height="20.8" fill="#73b07b"><title>GOG-NR: 26 von 160 Bestimmungen im Modell (16%); Geschäftsordnungsgesetz 1975</title></rect>
 <rect class="m" x="80.6" y="321.2" width="21.5" height="20.8" fill="#89c18e"><title>JN: 8 von 160 Bestimmungen im Modell (5%); Jurisdiktionsnorm</title></rect>
 <rect class="m" x="80.6" y="465.8" width="21.5" height="20.4" fill="#81bb87"><title>PG 1965: 13 von 157 Bestimmungen im Modell (8%); Pensionsgesetz 1965</title></rect>
-<rect class="m" x="80.6" y="486.2" width="21.5" height="20.4" fill="#85be8b"><title>ForstG: 10 von 157 Bestimmungen im Modell (6%); Forstgesetz 1975</title></rect>
+<rect class="m" x="80.6" y="486.2" width="21.5" height="20.4" fill="#84bd8a"><title>ForstG: 11 von 157 Bestimmungen im Modell (7%); Forstgesetz 1975</title></rect>
 <rect class="m" x="80.6" y="546.8" width="21.5" height="20.0" fill="#287839"><title>GmbHG: 153 von 154 Bestimmungen im Modell (99%); GmbH-Gesetz</title></rect>
 <rect class="m" x="80.6" y="626.2" width="21.5" height="19.6" fill="#71af79"><title>StVO 1960: 26 von 151 Bestimmungen im Modell (17%); Straßenverkehrsordnung 1960</title></rect>
 <rect class="m" x="80.6" y="665.4" width="21.5" height="19.4" fill="#85be8b"><title>RAO: 10 von 149 Bestimmungen im Modell (7%); Rechtsanwaltsordnung</title></rect>
-<rect class="m" x="102.2" y="93.8" width="21.2" height="19.4" fill="#78b47f"><title>GBG 1955: 19 von 147 Bestimmungen im Modell (13%); Allgemeines Grundbuchsgesetz 1955</title></rect>
+<rect class="m" x="102.2" y="93.8" width="21.2" height="19.4" fill="#287839"><title>GBG 1955: 147 von 147 Bestimmungen im Modell (100%); Allgemeines Grundbuchsgesetz 1955</title></rect>
 <rect class="m" x="123.4" y="93.8" width="21.1" height="19.4" fill="#8ac18f"><title>KAKuG: 7 von 146 Bestimmungen im Modell (5%); Krankenanstalten- und Kuranstaltengesetz</title></rect>
 <rect class="m" x="207.1" y="93.8" width="20.7" height="19.4" fill="#87c08d"><title>KOVG 1957: 8 von 143 Bestimmungen im Modell (6%); Kriegsopferversorgungsgesetz 1957</title></rect>
 <rect class="m" x="227.7" y="93.8" width="20.4" height="19.4" fill="#84bd8a"><title>NRWO: 10 von 141 Bestimmungen im Modell (7%); Nationalrats-Wahlordnung 1992</title></rect>
@@ -1080,12 +1071,13 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="268.3" y="93.8" width="20.2" height="19.4" fill="#84bd8a"><title>ZollR-DG: 10 von 140 Bestimmungen im Modell (7%); Zollrechts-Durchführungsgesetz</title></rect>
 <rect class="m" x="288.6" y="93.8" width="19.8" height="19.4" fill="#93c897"><title>SPG: 3 von 137 Bestimmungen im Modell (2%); Sicherheitspolizeigesetz</title></rect>
 <rect class="m" x="308.4" y="93.8" width="19.8" height="19.4" fill="#83bd89"><title>ASchG: 10 von 137 Bestimmungen im Modell (7%); ArbeitnehmerInnenschutzgesetz</title></rect>
-<rect class="m" x="387.1" y="93.8" width="19.5" height="19.4" fill="#7bb782"><title>SchUG: 15 von 135 Bestimmungen im Modell (11%); Schulunterrichtsgesetz</title></rect>
+<rect class="m" x="387.1" y="93.8" width="19.5" height="19.4" fill="#7ab681"><title>SchUG: 16 von 135 Bestimmungen im Modell (12%); Schulunterrichtsgesetz</title></rect>
 <rect class="m" x="445.3" y="93.8" width="19.2" height="19.4" fill="#9ace9d"><title>BHG 2013: 1 von 133 Bestimmungen im Modell (1%); Bundeshaushaltsgesetz 2013</title></rect>
 <rect class="m" x="503.0" y="93.8" width="19.1" height="19.4" fill="#96ca99"><title>BewG 1955: 2 von 132 Bestimmungen im Modell (2%); Bewertungsgesetz 1955</title></rect>
 <rect class="m" x="578.8" y="93.8" width="18.8" height="19.4" fill="#75b27d"><title>FPG: 19 von 130 Bestimmungen im Modell (15%); Fremdenpolizeigesetz 2005</title></rect>
 <rect class="m" x="616.4" y="93.8" width="18.4" height="19.4" fill="#7ab681"><title>MSchG: 15 von 127 Bestimmungen im Modell (12%); Markenschutzgesetz 1970</title></rect>
 <rect class="m" x="634.8" y="93.8" width="18.2" height="19.4" fill="#84bd8a"><title>ZaDiG 2018: 9 von 126 Bestimmungen im Modell (7%); Zahlungsdienstegesetz 2018</title></rect>
+<rect class="m" x="653.0" y="93.8" width="18.1" height="19.4" fill="#8fc593"><title>ZTG 2019: 4 von 125 Bestimmungen im Modell (3%); Ziviltechnikergesetz 2019</title></rect>
 <rect class="m" x="688.9" y="93.8" width="17.9" height="19.4" fill="#7bb682"><title>WAG: 14 von 124 Bestimmungen im Modell (11%); Wertpapieraufsichtsgesetz 2018</title></rect>
 <rect class="m" x="102.2" y="113.2" width="17.5" height="19.7" fill="#91c796"><title>ASGG: 3 von 123 Bestimmungen im Modell (2%); Arbeits- und Sozialgerichtsgesetz</title></rect>
 <rect class="m" x="102.2" y="152.6" width="17.5" height="19.5" fill="#599d64"><title>SchOG: 45 von 122 Bestimmungen im Modell (37%); Schulorganisationsgesetz</title></rect>
@@ -1094,18 +1086,20 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="102.2" y="268.6" width="17.5" height="19.0" fill="#72af7a"><title>KartG: 20 von 119 Bestimmungen im Modell (17%); Kartellgesetz 2005</title></rect>
 <rect class="m" x="102.2" y="287.7" width="17.5" height="18.7" fill="#82bc88"><title>EisbKrV 2012: 9 von 117 Bestimmungen im Modell (8%); Eisenbahnkreuzungsverordnung 2012</title></rect>
 <rect class="m" x="102.2" y="306.4" width="17.5" height="18.5" fill="#74b17c"><title>NVG: 18 von 116 Bestimmungen im Modell (16%); Notarversorgungsgesetz</title></rect>
+<rect class="m" x="102.2" y="343.3" width="17.5" height="18.1" fill="#82bb88"><title>HG: 9 von 113 Bestimmungen im Modell (8%); Hochschulgesetz 2005</title></rect>
 <rect class="m" x="102.2" y="361.4" width="17.5" height="18.1" fill="#6ead76"><title>EAG: 22 von 113 Bestimmungen im Modell (19%); Erneuerbaren-Ausbau-Gesetz</title></rect>
 <rect class="m" x="102.2" y="397.3" width="17.5" height="17.7" fill="#86be8b"><title>ZDG: 7 von 111 Bestimmungen im Modell (6%); Zivildienstgesetz 1986</title></rect>
+<rect class="m" x="102.2" y="415.1" width="17.5" height="17.7" fill="#7fba86"><title>SeilbG 2003: 10 von 111 Bestimmungen im Modell (9%); Seilbahngesetz 2003</title></rect>
 <rect class="m" x="102.2" y="468.0" width="17.5" height="17.4" fill="#72b07a"><title>PKG: 18 von 109 Bestimmungen im Modell (17%); Pensionskassengesetz</title></rect>
 <rect class="m" x="102.2" y="485.4" width="17.5" height="17.4" fill="#6fae78"><title>LMSVG: 20 von 109 Bestimmungen im Modell (18%); Lebensmittelsicherheits- und Verbraucherschutzgesetz</title></rect>
 <rect class="m" x="102.2" y="502.9" width="17.5" height="17.3" fill="#287839"><title>AVG: 108 von 108 Bestimmungen im Modell (100%); Allgemeines Verwaltungsverfahrensgesetz 1991</title></rect>
 <rect class="m" x="102.2" y="520.1" width="17.5" height="17.3" fill="#7db884"><title>GuKG: 11 von 108 Bestimmungen im Modell (10%); Gesundheits- und Krankenpflegegesetz</title></rect>
 <rect class="m" x="102.2" y="588.6" width="17.5" height="16.8" fill="#94c998"><title>AKG: 2 von 105 Bestimmungen im Modell (2%); Arbeiterkammergesetz 1992</title></rect>
 <rect class="m" x="102.2" y="605.4" width="17.5" height="16.5" fill="#84bd8a"><title>BezügeG: 7 von 103 Bestimmungen im Modell (7%); Bezügegesetz</title></rect>
-<rect class="m" x="102.2" y="654.8" width="17.5" height="16.5" fill="#5a9e65"><title>AbgEO: 37 von 103 Bestimmungen im Modell (36%); Abgabenexekutionsordnung</title></rect>
+<rect class="m" x="102.2" y="654.8" width="17.5" height="16.5" fill="#599d64"><title>AbgEO: 38 von 103 Bestimmungen im Modell (37%); Abgabenexekutionsordnung</title></rect>
 <rect class="m" x="102.2" y="671.2" width="17.5" height="16.5" fill="#99cd9c"><title>BRWO 1974: 1 von 103 Bestimmungen im Modell (1%); Betriebsrats-Wahlordnung 1974</title></rect>
 <rect class="m" x="256.4" y="113.2" width="16.7" height="16.4" fill="#98cd9c"><title>ORF-G: 1 von 98 Bestimmungen im Modell (1%); ORF-Gesetz</title></rect>
-<rect class="m" x="273.1" y="113.2" width="16.6" height="16.4" fill="#6fae78"><title>EuWO: 18 von 97 Bestimmungen im Modell (19%); Europawahlordnung</title></rect>
+<rect class="m" x="273.1" y="113.2" width="16.6" height="16.4" fill="#6eac76"><title>EuWO: 19 von 97 Bestimmungen im Modell (20%); Europawahlordnung</title></rect>
 <rect class="m" x="289.7" y="113.2" width="16.6" height="16.4" fill="#98cc9c"><title>Disziplinarstatut für Rechtsanwälte und Rechtsanwaltsanwärter: 1 von 97 Bestimmungen im Modell (1%); Disziplinarstatut für Rechtsanwälte und Rechtsanwaltsanwärter</title></rect>
 <rect class="m" x="306.2" y="113.2" width="16.6" height="16.4" fill="#71af79"><title>AlkStG 2022: 17 von 97 Bestimmungen im Modell (18%); Alkoholsteuergesetz 2022</title></rect>
 <rect class="m" x="339.4" y="113.2" width="16.4" height="16.4" fill="#81bb87"><title>GenG: 8 von 96 Bestimmungen im Modell (8%); Genossenschaftsgesetz</title></rect>
@@ -1116,13 +1110,14 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="485.8" y="113.2" width="16.0" height="16.4" fill="#83bc89"><title>ApoG: 7 von 94 Bestimmungen im Modell (7%); Apothekengesetz</title></rect>
 <rect class="m" x="517.9" y="113.2" width="16.0" height="16.4" fill="#85be8b"><title>BMSVG: 6 von 94 Bestimmungen im Modell (6%); Betriebliches Mitarbeiter- und Selbständigenvorsorgegesetz</title></rect>
 <rect class="m" x="550.0" y="113.2" width="15.9" height="16.4" fill="#287839"><title>AlVG 1977: 93 von 93 Bestimmungen im Modell (100%); Arbeitslosenversicherungsgesetz 1977</title></rect>
-<rect class="m" x="675.8" y="113.2" width="15.5" height="16.4" fill="#7ab581"><title>NAG: 11 von 91 Bestimmungen im Modell (12%); Niederlassungs- und Aufenthaltsgesetz</title></rect>
+<rect class="m" x="675.8" y="113.2" width="15.5" height="16.4" fill="#78b47f"><title>NAG: 12 von 91 Bestimmungen im Modell (13%); Niederlassungs- und Aufenthaltsgesetz</title></rect>
 <rect class="m" x="119.7" y="161.8" width="15.7" height="16.1" fill="#77b47f"><title>MinBestG: 12 von 90 Bestimmungen im Modell (13%); Mindestbesteuerungsgesetz</title></rect>
 <rect class="m" x="119.7" y="177.9" width="15.7" height="15.9" fill="#287839"><title>VwGG: 89 von 89 Bestimmungen im Modell (100%); Verwaltungsgerichtshofgesetz 1985</title></rect>
 <rect class="m" x="119.7" y="193.8" width="15.7" height="15.9" fill="#6dac76"><title>VStG: 18 von 89 Bestimmungen im Modell (20%); Verwaltungsstrafgesetz 1991</title></rect>
 <rect class="m" x="119.7" y="225.6" width="15.7" height="15.7" fill="#77b37e"><title>StudFG: 12 von 88 Bestimmungen im Modell (14%); Studienförderungsgesetz 1992</title></rect>
-<rect class="m" x="119.7" y="500.0" width="15.7" height="14.8" fill="#75b27d"><title>WGG: 12 von 83 Bestimmungen im Modell (14%); Wohnungsgemeinnützigkeitsgesetz</title></rect>
+<rect class="m" x="119.7" y="500.0" width="15.7" height="14.8" fill="#29793a"><title>WGG: 82 von 83 Bestimmungen im Modell (99%); Wohnungsgemeinnützigkeitsgesetz</title></rect>
 <rect class="m" x="119.7" y="529.6" width="15.7" height="14.7" fill="#66a66f"><title>WaffG: 21 von 82 Bestimmungen im Modell (26%); Waffengesetz 1996</title></rect>
+<rect class="m" x="119.7" y="588.1" width="15.7" height="14.5" fill="#71af79"><title>GebAG: 14 von 81 Bestimmungen im Modell (17%); Gebührenanspruchsgesetz</title></rect>
 <rect class="m" x="119.7" y="602.6" width="15.7" height="14.5" fill="#287839"><title>KSchG: 81 von 81 Bestimmungen im Modell (100%); Konsumentenschutzgesetz</title></rect>
 <rect class="m" x="119.7" y="617.1" width="15.7" height="14.5" fill="#6fae78"><title>GSpG: 15 von 81 Bestimmungen im Modell (19%); Glücksspielgesetz</title></rect>
 <rect class="m" x="119.7" y="660.5" width="15.7" height="14.5" fill="#5c9f66"><title>PStG 2013: 28 von 81 Bestimmungen im Modell (35%); Personenstandsgesetz 2013</title></rect>
@@ -1140,13 +1135,13 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="135.3" y="216.8" width="13.9" height="14.5" fill="#579b62"><title>GlBG: 28 von 72 Bestimmungen im Modell (39%); Gleichbehandlungsgesetz</title></rect>
 <rect class="m" x="135.3" y="245.8" width="13.9" height="14.5" fill="#96cb9a"><title>HSG 2014: 1 von 72 Bestimmungen im Modell (1%); Hochschülerinnen- und Hochschülerschaftsgesetz 2014</title></rect>
 <rect class="m" x="135.3" y="317.4" width="13.9" height="14.1" fill="#96cb9a"><title>FBG: 1 von 70 Bestimmungen im Modell (1%); Firmenbuchgesetz</title></rect>
-<rect class="m" x="135.3" y="359.8" width="13.9" height="14.1" fill="#69a972"><title>WEG 2002: 16 von 70 Bestimmungen im Modell (23%); Wohnungseigentumsgesetz 2002</title></rect>
+<rect class="m" x="135.3" y="359.8" width="13.9" height="14.1" fill="#29793a"><title>WEG 2002: 69 von 70 Bestimmungen im Modell (99%); Wohnungseigentumsgesetz 2002</title></rect>
 <rect class="m" x="135.3" y="388.0" width="13.9" height="14.1" fill="#7db884"><title>PThG 2024: 7 von 70 Bestimmungen im Modell (10%); Psychotherapiegesetz 2024</title></rect>
 <rect class="m" x="135.3" y="471.7" width="13.9" height="13.9" fill="#90c694"><title>PlG 2013: 2 von 69 Bestimmungen im Modell (3%); Psychologengesetz 2013</title></rect>
 <rect class="m" x="135.3" y="499.5" width="13.9" height="13.9" fill="#6fad77"><title>ESAEG: 13 von 69 Bestimmungen im Modell (19%); Einlagensicherungs- und Anlegerentschädigungsgesetz</title></rect>
 <rect class="m" x="135.3" y="554.8" width="13.9" height="13.7" fill="#83bd89"><title>UVP-G 2000: 5 von 68 Bestimmungen im Modell (7%); Umweltverträglichkeitsprüfungsgesetz 2000</title></rect>
 <rect class="m" x="135.3" y="609.4" width="13.9" height="13.5" fill="#6cab75"><title>UWG: 14 von 67 Bestimmungen im Modell (21%); Bundesgesetz gegen den unlauteren Wettbewerb</title></rect>
-<rect class="m" x="135.3" y="622.9" width="13.9" height="13.5" fill="#77b47f"><title>GGG: 9 von 67 Bestimmungen im Modell (13%); Gerichtsgebührengesetz</title></rect>
+<rect class="m" x="135.3" y="622.9" width="13.9" height="13.5" fill="#75b27d"><title>GGG: 10 von 67 Bestimmungen im Modell (15%); Gerichtsgebührengesetz</title></rect>
 <rect class="m" x="135.3" y="636.4" width="13.9" height="13.5" fill="#6aaa73"><title>UbG: 15 von 67 Bestimmungen im Modell (22%); Unterbringungsgesetz</title></rect>
 <rect class="m" x="135.3" y="677.0" width="13.9" height="13.5" fill="#7ab681"><title>AuslBG: 8 von 67 Bestimmungen im Modell (12%); Ausländerbeschäftigungsgesetz</title></rect>
 <rect class="m" x="177.4" y="144.2" width="14.1" height="13.3" fill="#83bc89"><title>TSchG: 5 von 67 Bestimmungen im Modell (7%); Tierschutzgesetz</title></rect>
@@ -1167,7 +1162,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="149.2" y="449.3" width="13.0" height="13.1" fill="#81bb88"><title>MTDG: 5 von 61 Bestimmungen im Modell (8%); MTD-Gesetz 2024</title></rect>
 <rect class="m" x="149.2" y="501.1" width="13.0" height="12.9" fill="#77b47f"><title>FM-GwG: 8 von 60 Bestimmungen im Modell (13%); Finanzmarkt-Geldwäschegesetz</title></rect>
 <rect class="m" x="149.2" y="526.9" width="13.0" height="12.7" fill="#4d945a"><title>UmgrStG: 29 von 59 Bestimmungen im Modell (49%); Umgründungssteuergesetz</title></rect>
-<rect class="m" x="149.2" y="577.7" width="13.0" height="12.7" fill="#5a9e65"><title>FSG: 21 von 59 Bestimmungen im Modell (36%); Führerscheingesetz</title></rect>
+<rect class="m" x="149.2" y="577.7" width="13.0" height="12.7" fill="#579b62"><title>FSG: 23 von 59 Bestimmungen im Modell (39%); Führerscheingesetz</title></rect>
 <rect class="m" x="149.2" y="666.6" width="13.0" height="12.5" fill="#95ca99"><title>GenRevG: 1 von 58 Bestimmungen im Modell (2%); Genossenschaftsrevisionsgesetz 1997</title></rect>
 <rect class="m" x="427.9" y="157.5" width="12.4" height="12.6" fill="#64a56e"><title>NISG 2026: 15 von 56 Bestimmungen im Modell (27%); Netz- und Informationssystemsicherheitsgesetz 2026</title></rect>
 <rect class="m" x="622.9" y="157.5" width="12.0" height="12.6" fill="#72b07a"><title>GebG 1957: 9 von 54 Bestimmungen im Modell (17%); Gebührengesetz 1957</title></rect>
@@ -1179,31 +1174,34 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="162.2" y="429.6" width="12.1" height="12.1" fill="#7eb985"><title>KStG 1988: 5 von 52 Bestimmungen im Modell (10%); Körperschaftsteuergesetz 1988</title></rect>
 <rect class="m" x="162.2" y="490.0" width="12.1" height="12.1" fill="#5ea068"><title>FreiwG: 17 von 52 Bestimmungen im Modell (33%); Freiwilligengesetz</title></rect>
 <rect class="m" x="162.2" y="621.1" width="12.1" height="11.8" fill="#66a76f"><title>AngG: 13 von 51 Bestimmungen im Modell (25%); Angestelltengesetz</title></rect>
-<rect class="m" x="162.2" y="644.8" width="12.1" height="11.8" fill="#6eac76"><title>DMSG 1923: 10 von 51 Bestimmungen im Modell (20%); Denkmalschutzgesetz</title></rect>
+<rect class="m" x="162.2" y="644.8" width="12.1" height="11.8" fill="#6baa74"><title>DMSG 1923: 11 von 51 Bestimmungen im Modell (22%); Denkmalschutzgesetz</title></rect>
 <rect class="m" x="271.7" y="170.1" width="12.0" height="11.7" fill="#63a46d"><title>TabStG 2022: 14 von 50 Bestimmungen im Modell (28%); Tabaksteuergesetz 2022</title></rect>
 <rect class="m" x="283.7" y="170.1" width="12.0" height="11.7" fill="#7ab581"><title>ARG: 6 von 50 Bestimmungen im Modell (12%); Arbeitsruhegesetz</title></rect>
 <rect class="m" x="331.5" y="170.1" width="12.0" height="11.7" fill="#86bf8c"><title>VKrG 2026: 3 von 50 Bestimmungen im Modell (6%); Verbraucherkreditgesetz 2026</title></rect>
 <rect class="m" x="402.2" y="170.1" width="11.7" height="11.7" fill="#7db884"><title>Bewährungshilfegesetz: 5 von 49 Bestimmungen im Modell (10%); Bewährungshilfegesetz</title></rect>
 <rect class="m" x="460.8" y="170.1" width="11.7" height="11.7" fill="#5ea068"><title>HeimarbG: 16 von 49 Bestimmungen im Modell (33%); Heimarbeitsgesetz 1960</title></rect>
 <rect class="m" x="566.4" y="170.1" width="11.7" height="11.7" fill="#79b581"><title>APG: 6 von 49 Bestimmungen im Modell (12%); Allgemeines Pensionsgesetz</title></rect>
-<rect class="m" x="174.3" y="193.6" width="11.5" height="11.7" fill="#5fa16a"><title>UVG: 15 von 48 Bestimmungen im Modell (31%); Unterhaltsvorschußgesetz 1985</title></rect>
+<rect class="m" x="174.3" y="193.6" width="11.5" height="11.7" fill="#5da067"><title>UVG: 16 von 48 Bestimmungen im Modell (33%); Unterhaltsvorschußgesetz 1985</title></rect>
 <rect class="m" x="174.3" y="205.3" width="11.5" height="11.7" fill="#93c897"><title>TabMG 1996: 1 von 48 Bestimmungen im Modell (2%); Tabakmonopolgesetz 1996</title></rect>
 <rect class="m" x="174.3" y="240.5" width="11.5" height="11.7" fill="#66a770"><title>AVRAG: 12 von 48 Bestimmungen im Modell (25%); Arbeitsvertragsrechts-Anpassungsgesetz</title></rect>
 <rect class="m" x="174.3" y="252.2" width="11.5" height="11.7" fill="#79b580"><title>TNRSG: 6 von 48 Bestimmungen im Modell (12%); Tabak- und Nichtraucherinnen- bzw. Nichtraucherschutzgesetz</title></rect>
 <rect class="m" x="174.3" y="287.4" width="11.5" height="11.7" fill="#5b9e66"><title>BStMG 2002: 17 von 48 Bestimmungen im Modell (35%); Bundesstraßen-Mautgesetz 2002</title></rect>
 <rect class="m" x="174.3" y="369.6" width="11.5" height="11.7" fill="#479054"><title>EPG: 27 von 48 Bestimmungen im Modell (56%); Eingetragene Partnerschaft-Gesetz</title></rect>
+<rect class="m" x="174.3" y="486.4" width="11.5" height="11.5" fill="#7cb783"><title>NTG: 5 von 47 Bestimmungen im Modell (11%); Notariatstarifgesetz</title></rect>
 <rect class="m" x="174.3" y="497.9" width="11.5" height="11.5" fill="#93c897"><title>PVÜ: 1 von 47 Bestimmungen im Modell (2%); Pariser Verbandsübereinkunft zum Schutz des gewerblichen Eigentums (Stockholmer Fassung)</title></rect>
 <rect class="m" x="174.3" y="520.9" width="11.5" height="11.5" fill="#69a972"><title>PSG: 11 von 47 Bestimmungen im Modell (23%); Privatstiftungsgesetz</title></rect>
 <rect class="m" x="174.3" y="566.9" width="11.5" height="11.5" fill="#71af7a"><title>FSVG: 8 von 47 Bestimmungen im Modell (17%); Freiberuflichen-Sozialversicherungsgesetz</title></rect>
 <rect class="m" x="174.3" y="658.8" width="11.5" height="11.5" fill="#6ead77"><title>Krypto-MPfG: 9 von 47 Bestimmungen im Modell (19%); Krypto-Meldepflichtgesetz</title></rect>
-<rect class="m" x="174.3" y="670.3" width="11.5" height="11.2" fill="#85be8b"><title>MaklerG: 3 von 46 Bestimmungen im Modell (7%); Maklergesetz</title></rect>
+<rect class="m" x="174.3" y="670.3" width="11.5" height="11.2" fill="#287839"><title>MaklerG: 46 von 46 Bestimmungen im Modell (100%); Maklergesetz</title></rect>
 <rect class="m" x="174.3" y="681.5" width="11.5" height="11.2" fill="#287839"><title>ZustG: 46 von 46 Bestimmungen im Modell (100%); Zustellgesetz</title></rect>
+<rect class="m" x="174.3" y="692.8" width="11.5" height="11.2" fill="#74b17c"><title>GütbefG 1995: 7 von 46 Bestimmungen im Modell (15%); Güterbeförderungsgesetz 1995</title></rect>
 <rect class="m" x="208.9" y="181.8" width="11.6" height="11.1" fill="#74b17c"><title>ALSAG: 7 von 46 Bestimmungen im Modell (15%); Altlastensanierungsgesetz</title></rect>
+<rect class="m" x="313.2" y="181.8" width="11.6" height="11.1" fill="#74b17c"><title>TÄG: 7 von 46 Bestimmungen im Modell (15%); Tierärztegesetz</title></rect>
 <rect class="m" x="573.9" y="181.8" width="11.1" height="11.1" fill="#84bd8a"><title>RATG: 3 von 44 Bestimmungen im Modell (7%); Rechtsanwaltstarifgesetz</title></rect>
 <rect class="m" x="585.0" y="181.8" width="11.1" height="11.1" fill="#287839"><title>UStG 1994: 44 von 44 Bestimmungen im Modell (100%); Umsatzsteuergesetz 1994</title></rect>
 <rect class="m" x="662.5" y="181.8" width="11.1" height="11.1" fill="#69a973"><title>E-GovG: 10 von 44 Bestimmungen im Modell (23%); E-Government-Gesetz</title></rect>
 <rect class="m" x="185.7" y="226.4" width="11.0" height="11.0" fill="#5b9e66"><title>BPräsWG: 15 von 43 Bestimmungen im Modell (35%); Bundespräsidentenwahlgesetz 1971</title></rect>
-<rect class="m" x="185.7" y="237.4" width="11.0" height="11.0" fill="#6cab75"><title>LiegTeilG: 9 von 43 Bestimmungen im Modell (21%); Liegenschaftsteilungsgesetz</title></rect>
+<rect class="m" x="185.7" y="237.4" width="11.0" height="11.0" fill="#287839"><title>LiegTeilG: 43 von 43 Bestimmungen im Modell (100%); Liegenschaftsteilungsgesetz</title></rect>
 <rect class="m" x="185.7" y="259.4" width="11.0" height="11.0" fill="#599d64"><title>GrStG 1955: 16 von 43 Bestimmungen im Modell (37%); Grundsteuergesetz 1955</title></rect>
 <rect class="m" x="185.7" y="270.4" width="11.0" height="11.0" fill="#66a66f"><title>ErbStG 1955: 11 von 43 Bestimmungen im Modell (26%); Erbschafts- und Schenkungssteuergesetz 1955</title></rect>
 <rect class="m" x="185.7" y="314.3" width="11.0" height="11.0" fill="#7ab681"><title>KJBG 1987: 5 von 43 Bestimmungen im Modell (12%); Kinder- und Jugendlichen-Beschäftigungsgesetz 1987</title></rect>
@@ -1214,9 +1212,10 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="196.7" y="405.1" width="10.4" height="10.5" fill="#63a46d"><title>SchBG: 11 von 39 Bestimmungen im Modell (28%); Schülerbeihilfengesetz 1983</title></rect>
 <rect class="m" x="196.7" y="581.7" width="10.4" height="10.2" fill="#5fa169"><title>PassG: 12 von 38 Bestimmungen im Modell (32%); Passgesetz 1992</title></rect>
 <rect class="m" x="196.7" y="602.1" width="10.4" height="10.2" fill="#65a66f"><title>AÜG: 10 von 38 Bestimmungen im Modell (26%); Arbeitskräfteüberlassungsgesetz</title></rect>
+<rect class="m" x="227.7" y="203.7" width="10.3" height="10.3" fill="#68a871"><title>K-SVFG: 9 von 38 Bestimmungen im Modell (24%); Künstler-Sozialversicherungsfondsgesetz</title></rect>
 <rect class="m" x="495.5" y="203.7" width="10.3" height="10.3" fill="#62a36c"><title>KMG: 11 von 38 Bestimmungen im Modell (29%); Kapitalmarktgesetz 2019</title></rect>
 <rect class="m" x="516.1" y="203.7" width="10.3" height="10.3" fill="#569b62"><title>NEHG 2022: 15 von 38 Bestimmungen im Modell (39%); Nationales Emissionszertifikatehandelsgesetz 2022</title></rect>
-<rect class="m" x="656.7" y="203.7" width="10.0" height="10.3" fill="#53985f"><title>HeizKG: 16 von 37 Bestimmungen im Modell (43%); Heiz- und Kältekostenabrechnungsgesetz</title></rect>
+<rect class="m" x="656.7" y="203.7" width="10.0" height="10.3" fill="#287839"><title>HeizKG: 37 von 37 Bestimmungen im Modell (100%); Heiz- und Kältekostenabrechnungsgesetz</title></rect>
 <rect class="m" x="696.8" y="203.7" width="10.0" height="10.3" fill="#88c08d"><title>PunzG 2000: 2 von 37 Bestimmungen im Modell (5%); Punzierungsgesetz 2000</title></rect>
 <rect class="m" x="207.1" y="224.4" width="10.0" height="10.4" fill="#499156"><title>VerG 2002: 20 von 37 Bestimmungen im Modell (54%); Vereinsgesetz 2002</title></rect>
 <rect class="m" x="207.1" y="234.8" width="10.0" height="10.4" fill="#589c63"><title>ZivMediatG: 14 von 37 Bestimmungen im Modell (38%); Zivilrechts-Mediations-Gesetz</title></rect>
@@ -1229,10 +1228,11 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="388.1" y="214.0" width="10.1" height="9.7" fill="#87c08d"><title>PrivSchG: 2 von 35 Bestimmungen im Modell (6%); Privatschulgesetz</title></rect>
 <rect class="m" x="398.2" y="214.0" width="10.1" height="9.7" fill="#62a46c"><title>FHG: 10 von 35 Bestimmungen im Modell (29%); Fachhochschulgesetz</title></rect>
 <rect class="m" x="529.0" y="214.0" width="10.1" height="9.7" fill="#569b61"><title>EisbBFG: 14 von 35 Bestimmungen im Modell (40%); Eisenbahn-Beförderungs- und Fahrgastrechtegesetz</title></rect>
-<rect class="m" x="539.0" y="214.0" width="10.1" height="9.7" fill="#6dac76"><title>FAGG: 7 von 35 Bestimmungen im Modell (20%); Fern- und Auswärtsgeschäfte-Gesetz</title></rect>
+<rect class="m" x="539.0" y="214.0" width="10.1" height="9.7" fill="#66a66f"><title>FAGG: 9 von 35 Bestimmungen im Modell (26%); Fern- und Auswärtsgeschäfte-Gesetz</title></rect>
 <rect class="m" x="217.1" y="351.5" width="9.7" height="9.8" fill="#52985e"><title>HbG: 15 von 34 Bestimmungen im Modell (44%); Hausbesorgergesetz</title></rect>
 <rect class="m" x="217.1" y="371.1" width="9.7" height="9.8" fill="#7ab681"><title>VKG: 4 von 34 Bestimmungen im Modell (12%); Väter-Karenzgesetz</title></rect>
 <rect class="m" x="217.1" y="380.9" width="9.7" height="9.8" fill="#68a872"><title>SchPflG: 8 von 34 Bestimmungen im Modell (24%); Schulpflichtgesetz 1985</title></rect>
+<rect class="m" x="217.1" y="577.4" width="9.7" height="9.8" fill="#52985e"><title>IntG 2017: 15 von 34 Bestimmungen im Modell (44%); Integrationsgesetz</title></rect>
 <rect class="m" x="217.1" y="626.6" width="9.7" height="9.8" fill="#438c51"><title>VGG: 21 von 34 Bestimmungen im Modell (62%); Verbrauchergewährleistungsgesetz</title></rect>
 <rect class="m" x="217.1" y="665.9" width="9.7" height="9.5" fill="#8fc694"><title>RHG: 1 von 33 Bestimmungen im Modell (3%); Rechnungshofgesetz 1948</title></rect>
 <rect class="m" x="217.1" y="684.9" width="9.7" height="9.5" fill="#86bf8c"><title>StRegG: 2 von 33 Bestimmungen im Modell (6%); Strafregistergesetz 1968</title></rect>
@@ -1251,16 +1251,16 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="519.7" y="242.8" width="9.1" height="8.9" fill="#7db884"><title>Elementarpädagogik für die Kindergartenjahre 2022/23 bis 2026/27 (Bund – Länder): 3 von 29 Bestimmungen im Modell (10%); Elementarpädagogik für die Kindergartenjahre 2022/23 bis 2026/27 (Bund – Länder)</title></rect>
 <rect class="m" x="547.1" y="242.8" width="9.1" height="8.9" fill="#84bd8a"><title>PfandV: 2 von 29 Bestimmungen im Modell (7%); Pfandverordnung für Einweggetränkeverpackungen</title></rect>
 <rect class="m" x="618.6" y="242.8" width="8.8" height="8.9" fill="#53985f"><title>BBezG: 12 von 28 Bestimmungen im Modell (43%); Bundesbezügegesetz</title></rect>
-<rect class="m" x="423.6" y="251.7" width="8.9" height="8.8" fill="#50965c"><title>HeimAufG: 13 von 28 Bestimmungen im Modell (46%); Heimaufenthaltsgesetz</title></rect>
-<rect class="m" x="503.6" y="251.7" width="8.9" height="8.8" fill="#4a9156"><title>TNG 2011: 15 von 28 Bestimmungen im Modell (54%); Teilzeitnutzungsgesetz 2011</title></rect>
+<rect class="m" x="423.6" y="251.7" width="8.9" height="8.8" fill="#4d9459"><title>HeimAufG: 14 von 28 Bestimmungen im Modell (50%); Heimaufenthaltsgesetz</title></rect>
+<rect class="m" x="503.6" y="251.7" width="8.9" height="8.8" fill="#478f54"><title>TNG 2011: 16 von 28 Bestimmungen im Modell (57%); Teilzeitnutzungsgesetz 2011</title></rect>
 <rect class="m" x="254.6" y="364.9" width="8.7" height="8.7" fill="#83bc89"><title>Preisgesetz 1992: 2 von 27 Bestimmungen im Modell (7%); Preisgesetz 1992</title></rect>
 <rect class="m" x="254.6" y="495.3" width="8.7" height="8.7" fill="#559a61"><title>KlGG: 11 von 27 Bestimmungen im Modell (41%); Kleingartengesetz</title></rect>
 <rect class="m" x="254.6" y="686.6" width="8.7" height="8.7" fill="#8dc492"><title>RKSV: 1 von 27 Bestimmungen im Modell (4%); Registrierkassensicherheitsverordnung</title></rect>
-<rect class="m" x="263.3" y="260.5" width="8.6" height="8.8" fill="#75b27d"><title>HOG: 4 von 27 Bestimmungen im Modell (15%); Heimopferrentengesetz</title></rect>
+<rect class="m" x="263.3" y="260.5" width="8.6" height="8.8" fill="#489055"><title>HOG: 15 von 27 Bestimmungen im Modell (56%); Heimopferrentengesetz</title></rect>
 <rect class="m" x="263.3" y="408.3" width="8.6" height="8.4" fill="#82bc88"><title>VAbstG: 2 von 26 Bestimmungen im Modell (8%); Volksabstimmungsgesetz 1972</title></rect>
 <rect class="m" x="263.3" y="425.2" width="8.6" height="8.4" fill="#82bc88"><title>VBefrG: 2 von 26 Bestimmungen im Modell (8%); Volksbefragungsgesetz 1989</title></rect>
 <rect class="m" x="384.7" y="260.5" width="8.7" height="8.4" fill="#64a56e"><title>OTPG: 7 von 26 Bestimmungen im Modell (27%); Organtransplantationsgesetz</title></rect>
-<rect class="m" x="565.1" y="260.5" width="8.3" height="8.4" fill="#68a871"><title>AHG: 6 von 25 Bestimmungen im Modell (24%); Amtshaftungsgesetz</title></rect>
+<rect class="m" x="565.1" y="260.5" width="8.3" height="8.4" fill="#63a46d"><title>AHG: 7 von 25 Bestimmungen im Modell (28%); Amtshaftungsgesetz</title></rect>
 <rect class="m" x="573.4" y="260.5" width="8.3" height="8.4" fill="#287839"><title>VersG: 25 von 25 Bestimmungen im Modell (100%); Versammlungsgesetz 1953</title></rect>
 <rect class="m" x="615.1" y="260.5" width="8.3" height="8.4" fill="#6dac76"><title>BSpG: 5 von 25 Bestimmungen im Modell (20%); Bausparkassengesetz</title></rect>
 <rect class="m" x="271.9" y="268.9" width="8.4" height="8.4" fill="#8cc391"><title>SchZG: 1 von 25 Bestimmungen im Modell (4%); Schulzeitgesetz 1985</title></rect>
@@ -1268,13 +1268,17 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="347.2" y="268.9" width="8.4" height="8.4" fill="#8cc391"><title>Entgeltrichtlinienverordnung 1994: 1 von 25 Bestimmungen im Modell (4%); Entgeltrichtlinienverordnung 1994</title></rect>
 <rect class="m" x="430.8" y="268.9" width="8.4" height="8.4" fill="#569b61"><title>PatVG: 10 von 25 Bestimmungen im Modell (40%); Patientenverfügungs-Gesetz</title></rect>
 <rect class="m" x="606.5" y="268.9" width="8.4" height="8.4" fill="#6dac76"><title>PRG: 5 von 25 Bestimmungen im Modell (20%); Pauschalreisegesetz</title></rect>
+<rect class="m" x="271.9" y="311.1" width="8.2" height="8.2" fill="#66a770"><title>VolksAG 1982: 6 von 24 Bestimmungen im Modell (25%); Volksanwaltschaftsgesetz 1982</title></rect>
 <rect class="m" x="271.9" y="392.9" width="8.2" height="8.2" fill="#4d9459"><title>GSchG: 12 von 24 Bestimmungen im Modell (50%); Geschworenen- und Schöffengesetz 1990</title></rect>
 <rect class="m" x="271.9" y="401.1" width="8.2" height="8.2" fill="#72b07a"><title>SMG 1988: 4 von 24 Bestimmungen im Modell (17%); Scheidemünzengesetz 1988</title></rect>
 <rect class="m" x="271.9" y="491.2" width="8.2" height="8.2" fill="#5da067"><title>UrlG: 8 von 24 Bestimmungen im Modell (33%); Urlaubsgesetz</title></rect>
-<rect class="m" x="280.1" y="377.4" width="8.1" height="8.3" fill="#468e53"><title>PartG: 14 von 24 Bestimmungen im Modell (58%); Parteiengesetz 2012</title></rect>
-<rect class="m" x="280.1" y="632.1" width="8.1" height="8.0" fill="#4b9258"><title>BauRG: 12 von 23 Bestimmungen im Modell (52%); Baurechtsgesetz</title></rect>
-<rect class="m" x="280.1" y="680.0" width="8.1" height="8.0" fill="#438d51"><title>PHG: 14 von 23 Bestimmungen im Modell (61%); Produkthaftungsgesetz</title></rect>
-<rect class="m" x="304.3" y="277.3" width="8.1" height="8.0" fill="#579b62"><title>UStG 1994: 9 von 23 Bestimmungen im Modell (39%); Umsatzsteuergesetz 1994 – Anhang (Binnenmarkt)</title></rect>
+<rect class="m" x="271.9" y="671.3" width="8.2" height="8.2" fill="#66a770"><title>KGEG: 6 von 24 Bestimmungen im Modell (25%); Kriegsgefangenenentschädigungsgesetz</title></rect>
+<rect class="m" x="280.1" y="327.3" width="8.1" height="8.3" fill="#79b580"><title>VOEG: 3 von 24 Bestimmungen im Modell (12%); Verkehrsopfer-Entschädigungsgesetz</title></rect>
+<rect class="m" x="280.1" y="377.4" width="8.1" height="8.3" fill="#428c50"><title>PartG: 15 von 24 Bestimmungen im Modell (62%); Parteiengesetz 2012</title></rect>
+<rect class="m" x="280.1" y="535.8" width="8.1" height="8.3" fill="#5da067"><title>UFG-AE: 8 von 24 Bestimmungen im Modell (33%); Unterstützungsfondsgesetz – Alleinerziehende</title></rect>
+<rect class="m" x="280.1" y="632.1" width="8.1" height="8.0" fill="#287839"><title>BauRG: 23 von 23 Bestimmungen im Modell (100%); Baurechtsgesetz</title></rect>
+<rect class="m" x="280.1" y="680.0" width="8.1" height="8.0" fill="#3a8548"><title>PHG: 17 von 23 Bestimmungen im Modell (74%); Produkthaftungsgesetz</title></rect>
+<rect class="m" x="304.3" y="277.3" width="8.1" height="8.0" fill="#53985e"><title>UStG 1994: 10 von 23 Bestimmungen im Modell (43%); Umsatzsteuergesetz 1994 – Anhang (Binnenmarkt)</title></rect>
 <rect class="m" x="352.6" y="277.3" width="8.1" height="8.0" fill="#478f54"><title>JournG: 13 von 23 Bestimmungen im Modell (57%); Journalistengesetz</title></rect>
 <rect class="m" x="368.7" y="277.3" width="8.1" height="8.0" fill="#579b62"><title>BSchEG: 9 von 23 Bestimmungen im Modell (39%); Bauarbeiter-Schlechtwetterentschädigungsgesetz 1957</title></rect>
 <rect class="m" x="548.9" y="285.3" width="8.1" height="7.9" fill="#478f54"><title>ORF-Beitrags-Gesetz 2024: 13 von 23 Bestimmungen im Modell (57%); ORF-Beitrags-Gesetz 2024</title></rect>
@@ -1284,18 +1288,21 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="288.2" y="482.8" width="7.8" height="7.9" fill="#5ea169"><title>BRPG: 7 von 22 Bestimmungen im Modell (32%); Berufsreifeprüfungsgesetz</title></rect>
 <rect class="m" x="288.2" y="506.5" width="7.8" height="7.9" fill="#4d9459"><title>UIG: 11 von 22 Bestimmungen im Modell (50%); Umweltinformationsgesetz</title></rect>
 <rect class="m" x="296.0" y="523.3" width="7.8" height="7.9" fill="#70ae78"><title>APflG: 4 von 22 Bestimmungen im Modell (18%); Ausbildungspflichtgesetz</title></rect>
+<rect class="m" x="296.0" y="634.4" width="7.8" height="7.9" fill="#77b37e"><title>SeilGV: 3 von 22 Bestimmungen im Modell (14%); Seilbahn-Generalrevisionsverordnung</title></rect>
+<rect class="m" x="303.8" y="293.2" width="7.6" height="7.7" fill="#68a871"><title>PolBEG: 5 von 21 Bestimmungen im Modell (24%); Polizeibefugnis-Entschädigungsgesetz</title></rect>
 <rect class="m" x="311.4" y="293.2" width="7.6" height="7.7" fill="#589c63"><title>KGG 1992: 8 von 21 Bestimmungen im Modell (38%); Konsulargebührengesetz 1992</title></rect>
-<rect class="m" x="463.5" y="293.2" width="7.6" height="7.7" fill="#53985f"><title>GrEStG 1987: 9 von 21 Bestimmungen im Modell (43%); Grunderwerbsteuergesetz 1987</title></rect>
+<rect class="m" x="463.5" y="293.2" width="7.6" height="7.7" fill="#287839"><title>GrEStG 1987: 21 von 21 Bestimmungen im Modell (100%); Grunderwerbsteuergesetz 1987</title></rect>
 <rect class="m" x="471.1" y="293.2" width="7.6" height="7.7" fill="#5da067"><title>KommStG 1993: 7 von 21 Bestimmungen im Modell (33%); Kommunalsteuergesetz 1993</title></rect>
 <rect class="m" x="547.1" y="293.2" width="7.6" height="7.7" fill="#76b27d"><title>AMPFG: 3 von 21 Bestimmungen im Modell (14%); Arbeitsmarktpolitik-Finanzierungsgesetz</title></rect>
 <rect class="m" x="303.8" y="658.4" width="7.7" height="7.6" fill="#478f54"><title>WEviG: 12 von 21 Bestimmungen im Modell (57%); Wählerevidenzgesetz 2018</title></rect>
 <rect class="m" x="381.0" y="300.9" width="7.7" height="7.6" fill="#3f894d"><title>IFG: 14 von 21 Bestimmungen im Modell (67%); Informationsfreiheitsgesetz</title></rect>
-<rect class="m" x="552.4" y="300.9" width="7.4" height="7.6" fill="#569b61"><title>BTVG: 8 von 20 Bestimmungen im Modell (40%); Bauträgervertragsgesetz</title></rect>
-<rect class="m" x="609.9" y="308.5" width="7.5" height="7.5" fill="#61a36b"><title>EKEG: 6 von 20 Bestimmungen im Modell (30%); Eigenkapitalersatz-Gesetz</title></rect>
+<rect class="m" x="552.4" y="300.9" width="7.4" height="7.6" fill="#287839"><title>BTVG: 20 von 20 Bestimmungen im Modell (100%); Bauträgervertragsgesetz</title></rect>
+<rect class="m" x="609.9" y="308.5" width="7.5" height="7.5" fill="#5b9e66"><title>EKEG: 7 von 20 Bestimmungen im Modell (35%); Eigenkapitalersatz-Gesetz</title></rect>
 <rect class="m" x="677.0" y="308.5" width="7.5" height="7.5" fill="#89c18e"><title>PassG-DV: 1 von 20 Bestimmungen im Modell (5%); Passgesetz-Durchführungsverordnung</title></rect>
 <rect class="m" x="311.5" y="556.4" width="7.5" height="7.5" fill="#7db884"><title>EAG-Investitionszuschüsseverordnung-Strom: 2 von 20 Bestimmungen im Modell (10%); EAG-Investitionszuschüsseverordnung-Strom</title></rect>
 <rect class="m" x="311.5" y="578.9" width="7.5" height="7.5" fill="#569b61"><title>EKPG: 8 von 20 Bestimmungen im Modell (40%); eEltern-Kind-Pass-Gesetz</title></rect>
 <rect class="m" x="311.5" y="668.3" width="7.5" height="7.1" fill="#6cab75"><title>Unv-Transparenz-G: 4 von 19 Bestimmungen im Modell (21%); Unvereinbarkeits- und Transparenz-Gesetz</title></rect>
+<rect class="m" x="377.5" y="316.0" width="7.3" height="7.3" fill="#88c08e"><title>Euro-JuBeG: 1 von 19 Bestimmungen im Modell (5%); Bundesgesetz, mit dem im Zivilrecht begleitende Maßnahmen für die Einführung des Euro getroffen werd</title></rect>
 <rect class="m" x="399.4" y="316.0" width="7.3" height="7.3" fill="#65a66f"><title>F-VG 1948: 5 von 19 Bestimmungen im Modell (26%); Finanz-Verfassungsgesetz 1948</title></rect>
 <rect class="m" x="443.4" y="316.0" width="7.3" height="7.3" fill="#65a66f"><title>IVF-Fonds-Gesetz: 5 von 19 Bestimmungen im Modell (26%); IVF-Fonds-Gesetz</title></rect>
 <rect class="m" x="684.9" y="316.0" width="7.3" height="7.3" fill="#7cb883"><title>ADR: 2 von 19 Bestimmungen im Modell (11%); ADR - Internationale Beförderung gefährlicher Güter auf der Straße</title></rect>
@@ -1308,9 +1315,12 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="333.3" y="504.5" width="6.9" height="7.3" fill="#378346"><title>PakStG: 14 von 18 Bestimmungen im Modell (78%); Paketsteuergesetz</title></rect>
 <rect class="m" x="340.3" y="344.5" width="6.9" height="6.9" fill="#4a9257"><title>VersStG 1953: 9 von 17 Bestimmungen im Modell (53%); Versicherungssteuergesetz 1953</title></rect>
 <rect class="m" x="340.3" y="572.6" width="6.9" height="6.9" fill="#61a36b"><title>RezeptPG: 5 von 17 Bestimmungen im Modell (29%); Rezeptpflichtgesetz</title></rect>
+<rect class="m" x="478.6" y="337.6" width="6.9" height="6.9" fill="#348143"><title>StEG 2005: 14 von 17 Bestimmungen im Modell (82%); Strafrechtliches Entschädigungsgesetz 2005</title></rect>
+<rect class="m" x="347.2" y="634.9" width="6.9" height="6.9" fill="#4f965c"><title>StVfG: 8 von 17 Bestimmungen im Modell (47%); Sterbeverfügungsgesetz</title></rect>
 <rect class="m" x="375.1" y="344.5" width="7.0" height="6.8" fill="#5b9e66"><title>Aufwertung und Anpassung 2026 (BGBl. II Nr. 263/2025): 6 von 17 Bestimmungen im Modell (35%); Aufwertung und Anpassung nach dem ASVG, GSVG, BSVG, B-KUVG sowie dem Bundespflegegeldgesetz für das </title></rect>
 <rect class="m" x="475.5" y="344.5" width="6.6" height="6.8" fill="#52985e"><title>TilgG 1972: 7 von 16 Bestimmungen im Modell (44%); Tilgungsgesetz 1972</title></rect>
 <rect class="m" x="521.8" y="344.5" width="6.6" height="6.8" fill="#589c64"><title>BWAG: 6 von 16 Bestimmungen im Modell (38%); Bodenwertabgabegesetz</title></rect>
+<rect class="m" x="354.1" y="351.3" width="6.7" height="6.7" fill="#589c64"><title>NSchG: 6 von 16 Bestimmungen im Modell (38%); Nachtschwerarbeitsgesetz</title></rect>
 <rect class="m" x="360.8" y="678.3" width="6.5" height="6.4" fill="#5da067"><title>FristenÜbk: 5 von 15 Bestimmungen im Modell (33%); Europäisches Übereinkommen über die Berechnung von Fristen</title></rect>
 <rect class="m" x="648.1" y="364.4" width="6.5" height="6.4" fill="#358245"><title>Öffnungszeitengesetz 2003: 12 von 15 Bestimmungen im Modell (80%); Öffnungszeitengesetz 2003</title></rect>
 <rect class="m" x="373.7" y="402.4" width="6.2" height="6.3" fill="#287839"><title>GRBG: 14 von 14 Bestimmungen im Modell (100%); Grundrechtsbeschwerde-Gesetz</title></rect>
@@ -1328,7 +1338,9 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="410.5" y="535.4" width="5.8" height="5.8" fill="#5da067"><title>KPZÜV: 4 von 12 Bestimmungen im Modell (33%); Kurzparkzonen-Überwachungsverordnung</title></rect>
 <rect class="m" x="410.5" y="599.3" width="5.8" height="5.8" fill="#72b07a"><title>Sachbezugswerteverordnung: 2 von 12 Bestimmungen im Modell (17%); Sachbezugswerteverordnung</title></rect>
 <rect class="m" x="602.2" y="413.3" width="5.8" height="5.8" fill="#468e53"><title>StabAbgG: 7 von 12 Bestimmungen im Modell (58%); Stabilitätsabgabegesetz</title></rect>
+<rect class="m" x="677.8" y="413.3" width="5.8" height="5.8" fill="#5da067"><title>B-KJHG 2013: 4 von 12 Bestimmungen im Modell (33%); Bundes-Kinder- und Jugendhilfegesetz 2013</title></rect>
 <rect class="m" x="416.2" y="442.3" width="5.8" height="5.8" fill="#72b07a"><title>Kinder-EinstV: 2 von 12 Bestimmungen im Modell (17%); Kinder-Einstufungsverordnung zum Bundespflegegeldgesetz</title></rect>
+<rect class="m" x="416.2" y="581.9" width="5.8" height="5.8" fill="#5da067"><title>KliBG: 4 von 12 Bestimmungen im Modell (33%); Klimabonusgesetz</title></rect>
 <rect class="m" x="539.1" y="419.0" width="5.4" height="5.7" fill="#499156"><title>MRK 7. ZP: 6 von 11 Bestimmungen im Modell (55%); Europäische Menschenrechtskonvention (Protokoll Nr. 7)</title></rect>
 <rect class="m" x="636.5" y="419.0" width="5.4" height="5.7" fill="#64a56e"><title>RichtWG: 3 von 11 Bestimmungen im Modell (27%); Richtwertgesetz</title></rect>
 <rect class="m" x="652.7" y="419.0" width="5.4" height="5.7" fill="#64a56e"><title>UmwG: 3 von 11 Bestimmungen im Modell (27%); Umwandlungsgesetz</title></rect>
@@ -1337,6 +1349,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="422.0" y="441.5" width="5.5" height="5.6" fill="#499156"><title>NeuFöG: 6 von 11 Bestimmungen im Modell (55%); Neugründungs-Förderungsgesetz</title></rect>
 <rect class="m" x="433.0" y="508.5" width="5.5" height="5.6" fill="#70ae78"><title>WFBG 2018: 2 von 11 Bestimmungen im Modell (18%); Wohnbauförderungsbeitragsgesetz 2018</title></rect>
 <rect class="m" x="433.0" y="558.7" width="5.5" height="5.6" fill="#499156"><title>SH-GG: 6 von 11 Bestimmungen im Modell (55%); Sozialhilfe-Grundsatzgesetz</title></rect>
+<rect class="m" x="433.0" y="637.0" width="5.5" height="5.6" fill="#51975d"><title>WHKZG: 5 von 11 Bestimmungen im Modell (45%); Wohn- und Heizkostenzuschussgesetz</title></rect>
 <rect class="m" x="433.0" y="664.9" width="5.5" height="5.6" fill="#64a56e"><title>KDD-G: 3 von 11 Bestimmungen im Modell (27%); Koordinator-für-digitale-Dienste-Gesetz</title></rect>
 <rect class="m" x="592.2" y="430.2" width="5.2" height="5.4" fill="#61a36b"><title>MRK 6. ZP: 3 von 10 Bestimmungen im Modell (30%); Europäische Menschenrechtskonvention (Protokoll Nr. 6)</title></rect>
 <rect class="m" x="691.2" y="430.2" width="5.2" height="5.4" fill="#358245"><title>Feuerschutzsteuergesetz 1952: 8 von 10 Bestimmungen im Modell (80%); Feuerschutzsteuergesetz 1952</title></rect>
@@ -1383,6 +1396,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="504.8" y="539.1" width="4.1" height="4.1" fill="#72b07a"><title>EGVG: 1 von 6 Bestimmungen im Modell (17%); Einführungsgesetz zu den Verwaltungsverfahrensgesetzen 2008</title></rect>
 <rect class="m" x="504.8" y="695.8" width="4.1" height="4.1" fill="#72b07a"><title>VwGH-Aufwandersatzverordnung 2014: 1 von 6 Bestimmungen im Modell (17%); VwGH-Aufwandersatzverordnung 2014</title></rect>
 <rect class="m" x="632.6" y="502.0" width="4.1" height="4.1" fill="#287839"><title>AGesVG: 6 von 6 Bestimmungen im Modell (100%); Anti-Gesichtsverhüllungsgesetz</title></rect>
+<rect class="m" x="508.9" y="666.9" width="4.1" height="4.1" fill="#4d9459"><title>GebBremseG: 3 von 6 Bestimmungen im Modell (50%); Zuschuss an die Länder zur Finanzierung einer Gebührenbremse</title></rect>
 <rect class="m" x="628.6" y="509.9" width="3.7" height="3.8" fill="#448d52"><title>Voranmeldungs-VO: 3 von 5 Bestimmungen im Modell (60%); Abstandnahme von der Verpflichtung zur Abgabe von Voranmeldungen</title></rect>
 <rect class="m" x="520.4" y="513.7" width="3.7" height="3.8" fill="#569b61"><title>SGV: 2 von 5 Bestimmungen im Modell (40%); Suchtgift-Grenzmengenverordnung</title></rect>
 <rect class="m" x="516.7" y="592.1" width="3.8" height="3.7" fill="#358245"><title>PKW-Angemessenheitsverordnung: 4 von 5 Bestimmungen im Modell (80%); PKW-Angemessenheitsverordnung</title></rect>
@@ -1394,16 +1408,21 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="640.1" y="524.9" width="3.2" height="3.5" fill="#66a770"><title>BVG Beitritt Österreichs zur Europäischen Union: 1 von 4 Bestimmungen im Modell (25%); Beitritt Österreichs zur Europäischen Union</title></rect>
 <rect class="m" x="634.0" y="538.5" width="3.3" height="3.4" fill="#4d9459"><title>UStBBKV: 2 von 4 Bestimmungen im Modell (50%); Umsatzsteuerbetrugsbekämpfungsverordnung</title></rect>
 <rect class="m" x="544.5" y="582.4" width="3.3" height="3.4" fill="#287839"><title>SchutzbedürftigeV (BGBl. II 255/2016): 4 von 4 Bestimmungen im Modell (100%); Festlegung von Gruppen sozial oder wirtschaftlich besonders schutzbedürftiger Verbraucher</title></rect>
+<rect class="m" x="567.7" y="545.2" width="3.3" height="3.4" fill="#4d9459"><title>GebAG-ZuschlagsV 2023: 2 von 4 Bestimmungen im Modell (50%); Festsetzung eines Zuschlags zu den im Gebührenanspruchsgesetz angeführten festen Beträgen</title></rect>
+<rect class="m" x="587.6" y="545.2" width="3.3" height="3.4" fill="#4d9459"><title>GebAG-ZuschlagsV 2007: 2 von 4 Bestimmungen im Modell (50%); Festsetzung eines Zuschlags zu den im Gebührenanspruchsgesetz 1975 angeführten festen Beträgen</title></rect>
 <rect class="m" x="600.9" y="545.2" width="3.3" height="3.4" fill="#398548"><title>GKTG-Zuschlag 2010: 3 von 4 Bestimmungen im Modell (75%); Festsetzung eines Zuschlags zu den im Gerichtskommissionstarifgesetz angeführten festen Gebührenbetr</title></rect>
 <rect class="m" x="607.5" y="545.2" width="3.3" height="3.4" fill="#398548"><title>GKTG-Zuschlag 2023: 3 von 4 Bestimmungen im Modell (75%); Festsetzung eines Zuschlags zu den im Gerichtskommissionstarifgesetz angeführten festen Gebührenbetr</title></rect>
+<rect class="m" x="610.8" y="545.2" width="3.3" height="3.4" fill="#66a770"><title>NTG-Zuschlag 2023: 1 von 4 Bestimmungen im Modell (25%); Festsetzung eines Zuschlags zu den im Notariatstarifgesetz angeführten festen Gebührenbeträgen</title></rect>
 <rect class="m" x="551.2" y="667.9" width="3.1" height="3.6" fill="#4d9459"><title>Treibstoffpreisabfederungsverordnung Dezember 2026: 2 von 4 Bestimmungen im Modell (50%); Treibstoffpreisabfederungsverordnung Dezember 2026</title></rect>
 <rect class="m" x="554.3" y="683.9" width="2.9" height="2.9" fill="#287839"><title>Abgabe von Zuwendungen: 3 von 3 Bestimmungen im Modell (100%); Abgabe von Zuwendungen</title></rect>
 <rect class="m" x="629.2" y="560.3" width="2.9" height="2.9" fill="#5da067"><title>E-Rechnung-UStV: 1 von 3 Bestimmungen im Modell (33%); E-Rechnung-UStV</title></rect>
 <rect class="m" x="675.2" y="563.2" width="2.9" height="2.9" fill="#5da067"><title>Verordnung Einhebungsvergütung AK-Umlage: 1 von 3 Bestimmungen im Modell (33%); Höhe der Vergütung für die Einhebung der Arbeiterkammerumlage</title></rect>
+<rect class="m" x="614.9" y="566.1" width="2.9" height="2.9" fill="#3f894d"><title>Anpassung des Beitragszuschusses nach dem Künstler-Sozialversicherungsfondsgesetz: 2 von 3 Bestimmungen im Modell (67%); Anpassung des Beitragszuschusses nach dem Künstler-Sozialversicherungsfondsgesetz</title></rect>
 <rect class="m" x="606.4" y="572.0" width="2.9" height="2.9" fill="#5da067"><title>Erneuerbaren-Förderpauschale-Verordnung 2025: 1 von 3 Bestimmungen im Modell (33%); Erneuerbaren-Förderpauschale-Verordnung 2025</title></rect>
 <rect class="m" x="663.8" y="572.0" width="2.9" height="2.9" fill="#3f894d"><title>Höhe der Arbeitsvergütung der Strafgefangenen: 2 von 3 Bestimmungen im Modell (67%); Höhe der Arbeitsvergütung der Strafgefangenen</title></rect>
 <rect class="m" x="577.6" y="581.3" width="2.6" height="3.2" fill="#3f894d"><title>Finanzielle Ansprüche der Anspruchsberechtigten 2026: 2 von 3 Bestimmungen im Modell (67%); Finanzielle Ansprüche der Anspruchsberechtigten</title></rect>
 <rect class="m" x="656.6" y="678.2" width="2.4" height="2.3" fill="#4d9459"><title>Anpassungsfaktor 2020 (BGBl. II Nr. 308/2019): 1 von 2 Bestimmungen im Modell (50%); Festsetzung des Anpassungsfaktors für das Jahr 2020</title></rect>
+<rect class="m" x="656.6" y="687.6" width="2.4" height="2.3" fill="#4d9459"><title>NSchG-BeitragsV 2019: 1 von 2 Bestimmungen im Modell (50%); Festsetzung der Höhe des Nachtschwerarbeits-Beitrages</title></rect>
 <rect class="m" x="659.0" y="694.6" width="2.4" height="2.4" fill="#4d9459"><title>Anpassungsfaktor 2021 (BGBl. II Nr. 481/2020): 1 von 2 Bestimmungen im Modell (50%); Festsetzung des Anpassungsfaktors für das Jahr 2021</title></rect>
 <rect class="m" x="692.5" y="659.3" width="2.4" height="2.3" fill="#4d9459"><title>Anpassungsfaktor 2022 (BGBl. II Nr. 485/2021): 1 von 2 Bestimmungen im Modell (50%); Festsetzung des Anpassungsfaktors für das Jahr 2022</title></rect>
 <rect class="m" x="666.1" y="664.0" width="2.4" height="2.4" fill="#4d9459"><title>Anpassungsfaktor 2023 (BGBl. II Nr. 371/2022): 1 von 2 Bestimmungen im Modell (50%); Festsetzung des Anpassungsfaktors für das Jahr 2023</title></rect>
@@ -1434,7 +1453,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="731.1" y="89.1" width="17.0" height="19.2" fill="var(--zelle)"><title>Landtags-Wahlordnung 2004 (124 Bestimmungen)</title></rect>
 <rect class="k" x="731.1" y="108.3" width="17.0" height="18.6" fill="var(--zelle)"><title>Gemeindewahlordnung Graz 2012 (120 Bestimmungen)</title></rect>
 <rect class="k" x="731.1" y="126.9" width="17.0" height="16.9" fill="var(--zelle)"><title>Steiermärkisches land- und forstwirtschaftliches Schulgesetz (109 Bestimmungen)</title></rect>
-<rect class="k" x="731.1" y="143.8" width="17.0" height="16.6" fill="var(--zelle)"><title>Gemeindewahlordnung 2009 (107 Bestimmungen)</title></rect>
 <rect class="k" x="731.1" y="176.8" width="17.0" height="15.6" fill="var(--zelle)"><title>Geschäftsordnung des Landtages Steiermark 2005 (101 Bestimmungen)</title></rect>
 <rect class="k" x="731.1" y="192.4" width="17.0" height="14.6" fill="var(--zelle)"><title>Pensionsgesetz 2009, St. PG 2009 (94 Bestimmungen)</title></rect>
 <rect class="k" x="731.1" y="221.4" width="17.0" height="14.4" fill="var(--zelle)"><title>Landwirtschaftskammer-Wahlordnung 2005 (93 Bestimmungen)</title></rect>
@@ -1455,7 +1473,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="763.1" y="122.6" width="13.4" height="12.9" fill="var(--zelle)"><title>Steiermärkisches Behindertengesetz (66 Bestimmungen)</title></rect>
 <rect class="k" x="763.1" y="135.6" width="13.4" height="12.9" fill="var(--zelle)"><title>Steiermärkisches Bezügegesetz (66 Bestimmungen)</title></rect>
 <rect class="k" x="763.1" y="148.5" width="13.4" height="12.7" fill="var(--zelle)"><title>Entwicklungsprogramm für den Sachbereich Erneuerbare Energie – Windene (65 Bestimmungen)</title></rect>
-<rect class="k" x="763.1" y="161.2" width="13.4" height="12.7" fill="var(--zelle)"><title>Steiermärkisches Grundverkehrsgesetz (65 Bestimmungen)</title></rect>
 <rect class="k" x="763.1" y="173.9" width="13.4" height="12.7" fill="var(--zelle)"><title>Steiermärkisches Landes-Gleichbehandlungsgesetz 2023 – StLGBG 2023 (65 Bestimmungen)</title></rect>
 <rect class="k" x="763.1" y="223.8" width="13.4" height="11.9" fill="var(--zelle)"><title>Steiermärkische Organisation und Aufgaben der Haushaltsführung – Veror (61 Bestimmungen)</title></rect>
 <rect class="k" x="776.5" y="69.0" width="12.5" height="12.7" fill="var(--zelle)"><title>Gemeinde-Personalvertretungsgesetz 1994 (60 Bestimmungen)</title></rect>
@@ -1513,11 +1530,13 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="939.9" y="79.1" width="8.5" height="9.6" fill="var(--zelle)"><title>Parteienförderungs-Verfassungsgesetz (31 Bestimmungen)</title></rect>
 <rect class="k" x="800.3" y="88.6" width="9.0" height="9.1" fill="var(--zelle)"><title>Steiermärkisches Landes- und Regionalentwicklungsgesetz 2018 – StLREG  (31 Bestimmungen)</title></rect>
 <rect class="m" x="706.9" y="189.7" width="24.2" height="15.9" fill="#8ec593"><title>Stmk. BauG: 5 von 147 Bestimmungen im Modell (3%); Steiermärkisches Baugesetz</title></rect>
-<rect class="m" x="731.1" y="69.0" width="17.0" height="20.1" fill="#92c896"><title>StGO 1967: 3 von 130 Bestimmungen im Modell (2%); Steiermärkische Gemeindeordnung 1967</title></rect>
+<rect class="m" x="731.1" y="69.0" width="17.0" height="20.1" fill="#8fc694"><title>StGO 1967: 4 von 130 Bestimmungen im Modell (3%); Steiermärkische Gemeindeordnung 1967</title></rect>
+<rect class="m" x="731.1" y="143.8" width="17.0" height="16.6" fill="#81bb87"><title>Stmk. GWO 2009: 9 von 107 Bestimmungen im Modell (8%); Gemeindewahlordnung 2009</title></rect>
 <rect class="m" x="731.1" y="160.4" width="17.0" height="16.4" fill="#8dc492"><title>JagdG Stmk 1986: 4 von 106 Bestimmungen im Modell (4%); Steiermärkisches Jagdgesetz 1986</title></rect>
 <rect class="m" x="731.1" y="207.0" width="17.0" height="14.4" fill="#88c08d"><title>StROG: 5 von 93 Bestimmungen im Modell (5%); Steiermärkisches Raumordnungsgesetz 2010</title></rect>
 <rect class="m" x="748.1" y="69.0" width="15.0" height="16.0" fill="#7eb884"><title>Stmk. L-VG 2010: 9 von 91 Bestimmungen im Modell (10%); Landes-Verfassungsgesetz 2010</title></rect>
 <rect class="m" x="748.1" y="130.3" width="15.0" height="14.6" fill="#8dc492"><title>GVBG: 3 von 83 Bestimmungen im Modell (4%); Gemeinde-Vertragsbedienstetengesetz 1962</title></rect>
+<rect class="m" x="763.1" y="161.2" width="13.4" height="12.7" fill="#76b37e"><title>GVG Stmk 1993: 9 von 65 Bestimmungen im Modell (14%); Steiermärkisches Grundverkehrsgesetz</title></rect>
 <rect class="m" x="763.1" y="186.7" width="13.4" height="12.5" fill="#95ca99"><title>StmkFwG: 1 von 64 Bestimmungen im Modell (2%); Steiermärkisches Feuerwehrgesetz</title></rect>
 <rect class="m" x="763.1" y="199.2" width="13.4" height="12.3" fill="#8fc593"><title>LStVG. 1964: 2 von 63 Bestimmungen im Modell (3%); Steiermärkisches Landes-Straßenverwaltungsgesetz 1964</title></rect>
 <rect class="m" x="763.1" y="211.5" width="13.4" height="12.3" fill="#95ca99"><title>Steiermärkisches Landwirtschaftskammergesetz: 1 von 63 Bestimmungen im Modell (2%); Landwirtschaftskammergesetz</title></rect>
@@ -1525,13 +1544,15 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="776.5" y="167.0" width="12.5" height="11.6" fill="#8dc492"><title>WFG 1993: 2 von 55 Bestimmungen im Modell (4%); Wohnbauförderungsgesetz 1993</title></rect>
 <rect class="m" x="789.0" y="93.3" width="11.3" height="11.6" fill="#8cc391"><title>StLBG: 2 von 50 Bestimmungen im Modell (4%); Steiermärkisches Leichenbestattungsgesetz 2010</title></rect>
 <rect class="m" x="823.0" y="69.0" width="11.0" height="10.1" fill="#92c796"><title>Steiermärkisches Landarbeiterkammergesetz 1991: 1 von 42 Bestimmungen im Modell (2%); Steiermärkisches Landarbeiterkammergesetz 1991</title></rect>
-<rect class="m" x="834.0" y="69.0" width="11.0" height="10.1" fill="#8ac18f"><title>Steiermärkisches Fischereigesetz 2000: 2 von 42 Bestimmungen im Modell (5%); Steiermärkisches Fischereigesetz 2000</title></rect>
+<rect class="m" x="834.0" y="69.0" width="11.0" height="10.1" fill="#76b27d"><title>Steiermärkisches Fischereigesetz 2000: 6 von 42 Bestimmungen im Modell (14%); Steiermärkisches Fischereigesetz 2000</title></rect>
 <rect class="m" x="937.4" y="69.0" width="9.9" height="10.1" fill="#82bc88"><title>StJG: 3 von 38 Bestimmungen im Modell (8%); Steiermärkisches Jugendgesetz</title></rect>
 <rect class="m" x="800.3" y="79.1" width="9.9" height="9.6" fill="#76b37e"><title>Stmk. VeranstG 2012: 5 von 36 Bestimmungen im Modell (14%); Steiermärkisches Veranstaltungsgesetz 2012</title></rect>
 <rect class="m" x="948.4" y="79.1" width="8.5" height="9.6" fill="#6ead77"><title>Stmk. TanzG 2014: 6 von 31 Bestimmungen im Modell (19%); Steiermärkisches Tanzschulgesetz 2014</title></rect>
 <rect class="m" x="800.3" y="132.9" width="9.0" height="8.8" fill="#8ec593"><title>Stmk. AWG 2004: 1 von 30 Bestimmungen im Modell (3%); Steiermärkisches Abfallwirtschaftsgesetz 2004</title></rect>
+<rect class="m" x="809.3" y="164.8" width="8.6" height="8.0" fill="#69a972"><title>Ortsbildgesetz 1977: 6 von 26 Bestimmungen im Modell (23%); Ortsbildgesetz 1977</title></rect>
 <rect class="m" x="858.3" y="88.6" width="7.8" height="8.1" fill="#66a770"><title>ProstG Stmk 1998: 6 von 24 Bestimmungen im Modell (25%); Steiermärkisches Prostitutionsgesetz</title></rect>
 <rect class="m" x="817.8" y="127.6" width="7.6" height="7.3" fill="#5da067"><title>Stmk. HundeabgabeG 2013: 7 von 21 Bestimmungen im Modell (33%); Steiermärkisches Hundeabgabegesetz 2013</title></rect>
+<rect class="m" x="817.8" y="149.4" width="7.6" height="7.3" fill="#62a46c"><title>StRDG: 6 von 21 Bestimmungen im Modell (29%); Steiermärkisches Rettungsdienstgesetz</title></rect>
 <rect class="m" x="825.4" y="96.7" width="7.3" height="7.2" fill="#5b9e66"><title>StZWAG: 7 von 20 Bestimmungen im Modell (35%); Steiermärkisches Zweitwohnsitz- und Wohnungsleerstandsabgabegesetz – StZWAG</title></rect>
 <rect class="m" x="846.5" y="96.7" width="6.9" height="7.2" fill="#73b17b"><title>StLSG: 3 von 19 Bestimmungen im Modell (16%); Steiermärkisches Landes-Sicherheitsgesetz</title></rect>
 <rect class="m" x="874.2" y="96.7" width="6.9" height="7.2" fill="#6cab75"><title>StNAG: 4 von 19 Bestimmungen im Modell (21%); Steiermärkisches Nächtigungsabgabegesetz – StNAG</title></rect>
@@ -1539,6 +1560,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="825.4" y="117.5" width="6.6" height="6.8" fill="#87bf8c"><title>Stmk. GWLG 1971: 1 von 17 Bestimmungen im Modell (6%); Steiermärkisches Gemeindewasserleitungsgesetz 1971</title></rect>
 <rect class="m" x="825.4" y="197.3" width="6.6" height="6.4" fill="#86be8c"><title>Stmk. BaumschutzG 1989: 1 von 16 Bestimmungen im Modell (6%); Steiermärkisches Baumschutzgesetz 1989</title></rect>
 <rect class="m" x="870.9" y="110.6" width="6.1" height="6.4" fill="#6dac76"><title>Stmk. LAG 2003: 3 von 15 Bestimmungen im Modell (20%); Lustbarkeitsabgabegesetz 2003</title></rect>
+<rect class="m" x="901.6" y="110.6" width="6.1" height="6.4" fill="#3f894d"><title>Stmk. Sammlungsgesetz: 10 von 15 Bestimmungen im Modell (67%); Steiermärkisches Sammlungsgesetz</title></rect>
 <rect class="m" x="920.1" y="110.6" width="6.1" height="6.4" fill="#77b47f"><title>Stmk. KanalabgabenG 1955: 2 von 15 Bestimmungen im Modell (13%); Kanalabgabengesetz 1955</title></rect>
 <rect class="m" x="832.0" y="153.3" width="6.2" height="5.9" fill="#84bd8a"><title>LGVAG 1968: 1 von 14 Bestimmungen im Modell (7%); Landes- und Gemeinde-Verwaltungsabgabengesetz 1968</title></rect>
 <rect class="m" x="832.0" y="159.2" width="6.2" height="5.9" fill="#84bd8a"><title>Stmk. WasserleitungsbeitragsG: 1 von 14 Bestimmungen im Modell (7%); Wasserleitungsbeitragsgesetz</title></rect>
@@ -1553,6 +1575,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="864.3" y="208.0" width="4.5" height="4.6" fill="#79b580"><title>StWtAG: 1 von 8 Bestimmungen im Modell (12%); Steiermärkisches Wettterminalabgabegesetz 2018 – StWtAG</title></rect>
 <rect class="m" x="952.5" y="147.7" width="4.4" height="4.2" fill="#53985f"><title>JKAG: 3 von 7 Bestimmungen im Modell (43%); Steiermärkisches Jagdkartenabgabegesetz 1999</title></rect>
 <rect class="m" x="873.3" y="185.4" width="4.4" height="4.2" fill="#76b27d"><title>Stmk BA-VLT-ZuschlagsG: 1 von 7 Bestimmungen im Modell (14%); Steiermärkisches BA-VLT-Zuschlagsgesetz</title></rect>
+<rect class="m" x="889.6" y="214.5" width="3.7" height="3.6" fill="#569b61"><title>Schonzeiten und Mindestfanglängen von Wassertieren: 2 von 5 Bestimmungen im Modell (40%); Schonzeiten und Mindestfanglängen von Wassertieren</title></rect>
 <rect class="m" x="904.5" y="186.5" width="3.4" height="3.9" fill="#6dac76"><title>Stmk. Landes-Kurabgabeverordnung 2024: 1 von 5 Bestimmungen im Modell (20%); Landes-Kurabgabeverordnung 2024</title></rect>
 <rect class="m" x="924.0" y="196.2" width="3.3" height="3.2" fill="#66a770"><title>Höhe des Tarifs des Wohnbauförderungsbeitrags: 1 von 4 Bestimmungen im Modell (25%); Höhe des Tarifs des Wohnbauförderungsbeitrags</title></rect>
 <rect class="m" x="934.1" y="199.3" width="3.4" height="3.1" fill="#66a770"><title>StTIB-VO 2026: 1 von 4 Bestimmungen im Modell (25%); Tourismusinteressentenbeitrags-Verordnung 2026, StTIB-VO</title></rect>
@@ -1569,7 +1592,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="956.9" y="180.6" width="23.5" height="18.8" fill="var(--zelle)"><title>Burgenländisches Landesbedienstetengesetz 2020 (168 Bestimmungen)</title></rect>
 <rect class="k" x="956.9" y="199.3" width="23.5" height="18.6" fill="var(--zelle)"><title>Burgenländisches Landesbeamten-Besoldungsrechtsgesetz 2001 (166 Bestimmungen)</title></rect>
 <rect class="k" x="956.9" y="217.9" width="23.5" height="17.9" fill="var(--zelle)"><title>Burgenländisches Landesvertragsbedienstetengesetz 2013 (160 Bestimmungen)</title></rect>
-<rect class="k" x="980.5" y="69.0" width="17.5" height="21.3" fill="var(--zelle)"><title>Gemeindewahlordnung 1992 (142 Bestimmungen)</title></rect>
 <rect class="k" x="980.5" y="110.7" width="17.5" height="20.4" fill="var(--zelle)"><title>Burgenländisches Landesbeamten-Pensionsgesetz 2002 (136 Bestimmungen)</title></rect>
 <rect class="k" x="980.5" y="131.2" width="17.5" height="17.9" fill="var(--zelle)"><title>Flurverfassungs-Landesgesetz (119 Bestimmungen)</title></rect>
 <rect class="k" x="980.5" y="166.7" width="17.5" height="17.7" fill="var(--zelle)"><title>Eisenstädter Stadtrecht 2003 (118 Bestimmungen)</title></rect>
@@ -1580,7 +1602,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="998.0" y="107.1" width="15.2" height="18.3" fill="var(--zelle)"><title>Burgenländisches Krankenanstaltengesetz 2000 (106 Bestimmungen)</title></rect>
 <rect class="k" x="998.0" y="125.4" width="15.2" height="17.9" fill="var(--zelle)"><title>Burgenländische Heizungs- und Klimaanlagenverordnung 2019 (104 Bestimmungen)</title></rect>
 <rect class="k" x="998.0" y="160.6" width="15.2" height="16.2" fill="var(--zelle)"><title>Geschäftsordnung des Burgenländischen Landtages (94 Bestimmungen)</title></rect>
-<rect class="k" x="998.0" y="176.8" width="15.2" height="15.9" fill="var(--zelle)"><title>Bgld. Feuerwehrgesetz 2019 (92 Bestimmungen)</title></rect>
 <rect class="k" x="998.0" y="207.2" width="15.2" height="14.3" fill="var(--zelle)"><title>Burgenländisches Gemeindevolksrechtegesetz (83 Bestimmungen)</title></rect>
 <rect class="k" x="998.0" y="221.5" width="15.2" height="14.3" fill="var(--zelle)"><title>Burgenländisches Landesverwaltungsgerichtsbarkeits-Begleitgesetz (83 Bestimmungen)</title></rect>
 <rect class="k" x="1013.2" y="69.0" width="13.3" height="16.0" fill="var(--zelle)"><title>Burgenländisches Pflichtschulgesetz 1995 (81 Bestimmungen)</title></rect>
@@ -1645,14 +1666,16 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="1038.4" y="192.0" width="9.1" height="8.9" fill="var(--zelle)"><title>Kurordnung für den Kurort Bad Tatzmannsdorf (31 Bestimmungen)</title></rect>
 <rect class="k" x="1038.4" y="201.0" width="9.1" height="8.9" fill="var(--zelle)"><title>Burgenländisches Gesundheitsfondsgesetz (31 Bestimmungen)</title></rect>
 <rect class="m" x="956.9" y="142.2" width="23.5" height="19.2" fill="#90c694"><title>Bgld. JagdG 2017: 5 von 172 Bestimmungen im Modell (3%); Burgenländisches Jagdgesetz 2017</title></rect>
+<rect class="m" x="980.5" y="69.0" width="17.5" height="21.3" fill="#84bd8a"><title>Bgld. GWO 1992: 10 von 142 Bestimmungen im Modell (7%); Gemeindewahlordnung 1992</title></rect>
 <rect class="m" x="980.5" y="90.3" width="17.5" height="20.4" fill="#92c897"><title>Bgld. NG 1990: 3 von 136 Bestimmungen im Modell (2%); Burgenländisches Naturschutz- und Landschaftspflegegesetz</title></rect>
 <rect class="m" x="980.5" y="149.0" width="17.5" height="17.7" fill="#8ec593"><title>Bgld. GemO 2003: 4 von 118 Bestimmungen im Modell (3%); Burgenländische Gemeindeordnung 2003</title></rect>
 <rect class="m" x="980.5" y="218.8" width="17.5" height="17.0" fill="#99cd9d"><title>Burgenländisches Landwirtschaftskammergesetz: 1 von 113 Bestimmungen im Modell (1%); Burgenländisches Landwirtschaftskammergesetz</title></rect>
 <rect class="m" x="998.0" y="143.3" width="15.2" height="17.2" fill="#7db884"><title>Bgld. L-VG: 10 von 100 Bestimmungen im Modell (10%); Landes-Verfassungsgesetz</title></rect>
+<rect class="m" x="998.0" y="176.8" width="15.2" height="15.9" fill="#80ba87"><title>Bgld. FwG 2019: 8 von 92 Bestimmungen im Modell (9%); Bgld. Feuerwehrgesetz 2019</title></rect>
 <rect class="m" x="998.0" y="192.7" width="15.2" height="14.5" fill="#7cb783"><title>Bgld. RPG 2019: 9 von 84 Bestimmungen im Modell (11%); Burgenländisches Raumplanungsgesetz 2019</title></rect>
 <rect class="m" x="1013.2" y="101.0" width="13.3" height="15.6" fill="#91c795"><title>Bgld. AWG 1993: 2 von 79 Bestimmungen im Modell (3%); Bgld. Abfallwirtschaftsgesetz 1993</title></rect>
 <rect class="m" x="1026.5" y="180.9" width="11.8" height="11.5" fill="#87bf8d"><title>Bgld. SHG 2024: 3 von 52 Bestimmungen im Modell (6%); Burgenländisches Sozialhilfegesetz 2024</title></rect>
-<rect class="m" x="1026.5" y="192.5" width="11.8" height="11.1" fill="#93c997"><title>Bgld. StrG 2005: 1 von 50 Bestimmungen im Modell (2%); Burgenländisches Straßengesetz 2005</title></rect>
+<rect class="m" x="1026.5" y="192.5" width="11.8" height="11.1" fill="#8cc391"><title>Bgld. StrG 2005: 2 von 50 Bestimmungen im Modell (4%); Burgenländisches Straßengesetz 2005</title></rect>
 <rect class="m" x="1050.3" y="69.0" width="12.0" height="10.3" fill="#8bc390"><title>Bgld. BauG 1997: 2 von 47 Bestimmungen im Modell (4%); Burgenländisches Baugesetz 1997</title></rect>
 <rect class="m" x="1085.7" y="69.0" width="11.5" height="10.3" fill="#92c897"><title>BgldLBG: 1 von 45 Bestimmungen im Modell (2%); Burgenländisches Leichen- und Bestattungswesengesetz 2019</title></rect>
 <rect class="m" x="1163.4" y="69.0" width="10.4" height="10.3" fill="#91c796"><title>Bgld. FischG 2022: 1 von 41 Bestimmungen im Modell (2%); Burgenländisches Fischereigesetz 2022</title></rect>
@@ -1685,11 +1708,8 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect x="706.9" y="250.8" width="163.3" height="226.4" fill="var(--zelle)"/>
 <rect class="k" x="706.9" y="250.8" width="31.2" height="23.3" fill="var(--zelle)"><title>Magistrats-Bedienstetengesetz (270 Bestimmungen)</title></rect>
 <rect class="k" x="738.0" y="250.8" width="29.3" height="23.3" fill="var(--zelle)"><title>Salzburger Landes-Beamtengesetz 1987 (254 Bestimmungen)</title></rect>
-<rect class="k" x="767.3" y="250.8" width="22.3" height="23.3" fill="var(--zelle)"><title>Jagdgesetz 1993 (193 Bestimmungen)</title></rect>
 <rect class="k" x="808.3" y="250.8" width="16.3" height="23.3" fill="var(--zelle)"><title>Salzburger Landwirtschaftliches Schulgesetz 2018 (141 Bestimmungen)</title></rect>
-<rect class="k" x="824.6" y="250.8" width="15.9" height="23.3" fill="var(--zelle)"><title>Salzburger Gemeindewahlordnung 1998 (138 Bestimmungen)</title></rect>
 <rect class="k" x="840.5" y="250.8" width="15.1" height="23.3" fill="var(--zelle)"><title>Salzburger Flurverfassungs-Landesgesetz 1973 (131 Bestimmungen)</title></rect>
-<rect class="k" x="855.6" y="250.8" width="14.5" height="23.3" fill="var(--zelle)"><title>Salzburger Landtagswahlordnung 1998 (126 Bestimmungen)</title></rect>
 <rect class="k" x="706.9" y="274.1" width="19.0" height="17.9" fill="var(--zelle)"><title>Salzburger Krankenanstaltengesetz 2000 (126 Bestimmungen)</title></rect>
 <rect class="k" x="725.8" y="274.1" width="18.8" height="17.9" fill="var(--zelle)"><title>Salzburger Kinderbildungs- und -betreuungsgesetz 2019 (125 Bestimmungen)</title></rect>
 <rect class="k" x="744.6" y="274.1" width="18.5" height="17.9" fill="var(--zelle)"><title>Landes-Vertragsbedienstetengesetz 2000 (123 Bestimmungen)</title></rect>
@@ -1700,7 +1720,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="841.6" y="274.1" width="14.3" height="17.9" fill="var(--zelle)"><title>Salzburger Gemeindebeamtengesetz 1968 (95 Bestimmungen)</title></rect>
 <rect class="k" x="855.9" y="274.1" width="14.3" height="17.9" fill="var(--zelle)"><title>Salzburger Landeselektrizitätsgesetz 1999 (95 Bestimmungen)</title></rect>
 <rect class="k" x="706.9" y="291.9" width="16.2" height="14.8" fill="var(--zelle)"><title>2. Landes-Euro-Begleitgesetz (89 Bestimmungen)</title></rect>
-<rect class="k" x="780.8" y="291.9" width="13.8" height="14.8" fill="var(--zelle)"><title>Salzburger Grundverkehrsgesetz 2023 (76 Bestimmungen)</title></rect>
 <rect class="k" x="794.6" y="291.9" width="13.5" height="14.8" fill="var(--zelle)"><title>Salzburger Schulorganisations-Ausführungsgesetz 1995 (74 Bestimmungen)</title></rect>
 <rect class="k" x="821.0" y="291.9" width="12.4" height="14.8" fill="var(--zelle)"><title>Salzburger Kinder- und Jugendhilfegesetz (68 Bestimmungen)</title></rect>
 <rect class="k" x="833.4" y="291.9" width="12.4" height="14.8" fill="var(--zelle)"><title>Salzburger Landwirtschaftskammer-Wahlordnung 2024 (68 Bestimmungen)</title></rect>
@@ -1714,7 +1733,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="824.4" y="306.7" width="12.2" height="12.6" fill="var(--zelle)"><title>Landesbediensteten-Gehaltsgesetz (57 Bestimmungen)</title></rect>
 <rect class="k" x="847.9" y="306.7" width="11.1" height="12.6" fill="var(--zelle)"><title>Salzburger Schischul- und Snowboardschulgesetz (52 Bestimmungen)</title></rect>
 <rect class="k" x="706.9" y="331.1" width="11.6" height="11.8" fill="var(--zelle)"><title>Gesetz über Dokumentenweiterverwendung, Datenschutz, Landesstatistik u (51 Bestimmungen)</title></rect>
-<rect class="k" x="706.9" y="342.9" width="11.6" height="11.6" fill="var(--zelle)"><title>Salzburger Landesstraßengesetz 1972 (50 Bestimmungen)</title></rect>
 <rect class="k" x="706.9" y="354.5" width="11.6" height="11.6" fill="var(--zelle)"><title>Salzburger Teilhabegesetz (50 Bestimmungen)</title></rect>
 <rect class="k" x="706.9" y="366.1" width="11.6" height="11.4" fill="var(--zelle)"><title>Salzburger Landeslehrer-Personalvertretungs-Wahlordnung (49 Bestimmungen)</title></rect>
 <rect class="k" x="706.9" y="388.8" width="11.6" height="11.4" fill="var(--zelle)"><title>Salzburger Pflegegesetz (49 Bestimmungen)</title></rect>
@@ -1722,7 +1740,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="706.9" y="422.9" width="11.6" height="11.1" fill="var(--zelle)"><title>Einreihungsplan- und Modellstellen-Verordnung (48 Bestimmungen)</title></rect>
 <rect class="k" x="706.9" y="434.0" width="11.6" height="10.9" fill="var(--zelle)"><title>Salzburger Taxi- und Gästewagen-Betriebsordnung (47 Bestimmungen)</title></rect>
 <rect class="k" x="706.9" y="444.9" width="11.6" height="10.9" fill="var(--zelle)"><title>Gemeinsame Grundsätze der Haushaltsführung (47 Bestimmungen)</title></rect>
-<rect class="k" x="706.9" y="455.8" width="11.6" height="10.9" fill="var(--zelle)"><title>Salzburger Feuerwehrgesetz 2018 (47 Bestimmungen)</title></rect>
 <rect class="k" x="706.9" y="466.7" width="11.6" height="10.4" fill="var(--zelle)"><title>Salzburger Heilvorkommen- und Kurortegesetz 1997 (45 Bestimmungen)</title></rect>
 <rect class="k" x="718.5" y="319.3" width="11.6" height="10.5" fill="var(--zelle)"><title>Salzburger Landessicherheitsgesetz (45 Bestimmungen)</title></rect>
 <rect class="k" x="730.0" y="319.3" width="11.6" height="10.5" fill="var(--zelle)"><title>Gemeindehaushaltsverordnung 2020 (45 Bestimmungen)</title></rect>
@@ -1732,7 +1749,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="775.2" y="319.3" width="11.0" height="10.5" fill="var(--zelle)"><title>Gemeinde-Personalvertretungsgesetz (43 Bestimmungen)</title></rect>
 <rect class="k" x="786.2" y="319.3" width="11.0" height="10.5" fill="var(--zelle)"><title>Kurordnung für Bad Hofgastein (43 Bestimmungen)</title></rect>
 <rect class="k" x="797.3" y="319.3" width="11.0" height="10.5" fill="var(--zelle)"><title>Kurordnung für Bad Gastein (43 Bestimmungen)</title></rect>
-<rect class="k" x="808.3" y="319.3" width="10.8" height="10.5" fill="var(--zelle)"><title>Salzburger Ortsbildschutzgesetz 1999 (42 Bestimmungen)</title></rect>
 <rect class="k" x="819.1" y="319.3" width="10.3" height="10.5" fill="var(--zelle)"><title>Bebauungsgrundlagengesetz (40 Bestimmungen)</title></rect>
 <rect class="k" x="839.6" y="319.3" width="10.3" height="10.5" fill="var(--zelle)"><title>Magistrats-Personalvertretungsgesetz (40 Bestimmungen)</title></rect>
 <rect class="k" x="849.9" y="319.3" width="10.3" height="10.5" fill="var(--zelle)"><title>Salzburger Landesverwaltungsgerichtsgesetz (40 Bestimmungen)</title></rect>
@@ -1748,7 +1764,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="718.5" y="411.4" width="9.9" height="9.5" fill="var(--zelle)"><title>Salzburger Bezügegesetz 1992 (35 Bestimmungen)</title></rect>
 <rect class="k" x="718.5" y="420.9" width="9.9" height="9.5" fill="var(--zelle)"><title>Umsetzung der EG-Bauproduktenrichtlinie (35 Bestimmungen)</title></rect>
 <rect class="k" x="718.5" y="439.8" width="9.9" height="9.5" fill="var(--zelle)"><title>Änderung von 34 Landschaftsschutzverordnungen (35 Bestimmungen)</title></rect>
-<rect class="k" x="718.5" y="449.3" width="9.9" height="9.5" fill="var(--zelle)"><title>Salzburger Bergsportführergesetz (35 Bestimmungen)</title></rect>
 <rect class="k" x="718.5" y="458.8" width="9.9" height="9.2" fill="var(--zelle)"><title>Salzburger Landeslehrer-Personalvertretungs-Geschäftsordnung (34 Bestimmungen)</title></rect>
 <rect class="k" x="718.5" y="468.0" width="9.9" height="9.2" fill="var(--zelle)"><title>Salzburger Veranstaltungsgesetz 2026 (34 Bestimmungen)</title></rect>
 <rect class="k" x="728.4" y="329.7" width="9.8" height="9.1" fill="var(--zelle)"><title>Salzburger Feuerpolizeiordnung 1973 (33 Bestimmungen)</title></rect>
@@ -1765,12 +1780,16 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="834.4" y="329.7" width="9.2" height="9.1" fill="var(--zelle)"><title>Richtlinien für die Errichtung, die Ausstattung und den Betrieb von Se (31 Bestimmungen)</title></rect>
 <rect class="k" x="843.5" y="329.7" width="9.2" height="9.1" fill="var(--zelle)"><title>Salzburger Vergabekontrollgesetz 2018 (31 Bestimmungen)</title></rect>
 <rect class="k" x="852.7" y="329.7" width="8.9" height="9.1" fill="var(--zelle)"><title>Weideschutzgebietsverordnung (30 Bestimmungen)</title></rect>
+<rect class="m" x="767.3" y="250.8" width="22.3" height="23.3" fill="#8fc594"><title>Sbg. Jagdgesetz 1993: 6 von 193 Bestimmungen im Modell (3%); Jagdgesetz 1993</title></rect>
 <rect class="m" x="789.6" y="250.8" width="18.7" height="23.3" fill="#91c796"><title>Gem-VBG: 4 von 162 Bestimmungen im Modell (2%); Gemeinde-Vertragsbedienstetengesetz 2001</title></rect>
+<rect class="m" x="824.6" y="250.8" width="15.9" height="23.3" fill="#87bf8d"><title>Sbg. GWO 1998: 8 von 138 Bestimmungen im Modell (6%); Salzburger Gemeindewahlordnung 1998</title></rect>
+<rect class="m" x="855.6" y="250.8" width="14.5" height="23.3" fill="#8cc391"><title>LTWO 1998: 5 von 126 Bestimmungen im Modell (4%); Salzburger Landtagswahlordnung 1998</title></rect>
 <rect class="m" x="796.3" y="274.1" width="15.5" height="17.9" fill="#82bc88"><title>ROG 2009: 8 von 103 Bestimmungen im Modell (8%); Salzburger Raumordnungsgesetz 2009</title></rect>
 <rect class="m" x="723.1" y="291.9" width="14.7" height="14.8" fill="#8dc492"><title>Sbg. NSchG 1999: 3 von 81 Bestimmungen im Modell (4%); Salzburger Naturschutzgesetz 1999</title></rect>
 <rect class="m" x="737.8" y="291.9" width="14.4" height="14.8" fill="#89c18e"><title>Sbg. GdO 2019: 4 von 79 Bestimmungen im Modell (5%); Salzburger Gemeindeordnung 2019</title></rect>
 <rect class="m" x="752.2" y="291.9" width="14.4" height="14.8" fill="#97cb9b"><title>S. GSpAutG 2026: 1 von 79 Bestimmungen im Modell (1%); Salzburger Glücksspielautomatengesetz 2026</title></rect>
 <rect class="m" x="766.6" y="291.9" width="14.2" height="14.8" fill="#89c18e"><title>S.SHG: 4 von 78 Bestimmungen im Modell (5%); Salzburger Sozialhilfegesetz</title></rect>
+<rect class="m" x="780.8" y="291.9" width="13.8" height="14.8" fill="#88c08e"><title>S.GVG 2023: 4 von 76 Bestimmungen im Modell (5%); Salzburger Grundverkehrsgesetz 2023</title></rect>
 <rect class="m" x="808.1" y="291.9" width="12.9" height="14.8" fill="#84bd8a"><title>Sbg. TourismusG 2003: 5 von 71 Bestimmungen im Modell (7%); Salzburger Tourismusgesetz 2003</title></rect>
 <rect class="m" x="845.8" y="291.9" width="12.2" height="14.8" fill="#72b07a"><title>Sbg. L-VG 1999: 11 von 67 Bestimmungen im Modell (16%); Landes-Verfassungsgesetz 1999</title></rect>
 <rect class="m" x="858.0" y="291.9" width="12.2" height="14.8" fill="#8fc694"><title>Sbg. BauTG 2015: 2 von 67 Bestimmungen im Modell (3%); Salzburger Bautechnikgesetz 2015</title></rect>
@@ -1779,10 +1798,14 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="836.6" y="306.7" width="11.3" height="12.6" fill="#87c08d"><title>Sbg. LBG 1986: 3 von 53 Bestimmungen im Modell (6%); Salzburger Leichen- und Bestattungsgesetz 1986</title></rect>
 <rect class="m" x="859.1" y="306.7" width="11.1" height="12.6" fill="#7bb682"><title>Salzburger Wohnbauförderungsgesetz 2025: 6 von 52 Bestimmungen im Modell (12%); Salzburger Wohnbauförderungsgesetz 2025</title></rect>
 <rect class="m" x="706.9" y="319.3" width="11.6" height="11.8" fill="#93c998"><title>Salzburger Landarbeiterkammergesetz 2000: 1 von 51 Bestimmungen im Modell (2%); Salzburger Landarbeiterkammergesetz 2000</title></rect>
+<rect class="m" x="706.9" y="342.9" width="11.6" height="11.6" fill="#8cc391"><title>LStG Sbg 1972: 2 von 50 Bestimmungen im Modell (4%); Salzburger Landesstraßengesetz 1972</title></rect>
 <rect class="m" x="706.9" y="377.5" width="11.6" height="11.4" fill="#86bf8c"><title>S.JG: 3 von 49 Bestimmungen im Modell (6%); Salzburger Jugendgesetz</title></rect>
 <rect class="m" x="706.9" y="411.5" width="11.6" height="11.4" fill="#93c997"><title>Allgemeines Landeshaushaltsgesetz 2018: 1 von 49 Bestimmungen im Modell (2%); Allgemeines Landeshaushaltsgesetz 2018</title></rect>
+<rect class="m" x="706.9" y="455.8" width="11.6" height="10.9" fill="#6ead77"><title>FwG 2018: 9 von 47 Bestimmungen im Modell (19%); Salzburger Feuerwehrgesetz 2018</title></rect>
+<rect class="m" x="808.3" y="319.3" width="10.8" height="10.5" fill="#65a66f"><title>OSchG: 11 von 42 Bestimmungen im Modell (26%); Salzburger Ortsbildschutzgesetz 1999</title></rect>
 <rect class="m" x="829.4" y="319.3" width="10.3" height="10.5" fill="#89c18e"><title>Sbg. BauPolG 1997: 2 von 40 Bestimmungen im Modell (5%); Baupolizeigesetz 1997</title></rect>
 <rect class="m" x="718.5" y="430.4" width="9.9" height="9.5" fill="#87c08d"><title>Sbg. AWG 1998: 2 von 35 Bestimmungen im Modell (6%); Salzburger Abfallwirtschaftsgesetz 1998</title></rect>
+<rect class="m" x="718.5" y="449.3" width="9.9" height="9.5" fill="#80ba87"><title>S.BFG: 3 von 35 Bestimmungen im Modell (9%); Salzburger Bergsportführergesetz</title></rect>
 <rect class="m" x="728.4" y="393.0" width="8.5" height="8.8" fill="#6baa74"><title>Sbg. NAG: 6 von 28 Bestimmungen im Modell (21%); Salzburger Nächtigungsabgabengesetz</title></rect>
 <rect class="m" x="745.5" y="338.8" width="8.2" height="7.9" fill="#6cab75"><title>Sbg. BenützungsgebührenG: 5 von 24 Bestimmungen im Modell (21%); Benützungsgebührengesetz</title></rect>
 <rect class="m" x="794.3" y="338.8" width="7.9" height="7.9" fill="#53985e"><title>Sbg. VStG 1998: 10 von 23 Bestimmungen im Modell (43%); Vergnügungssteuergesetz 1998</title></rect>
@@ -1793,6 +1816,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="831.8" y="353.8" width="6.4" height="6.3" fill="#6dac76"><title>Sbg. ParkGebG: 3 von 15 Bestimmungen im Modell (20%); Salzburger Parkgebührengesetz</title></rect>
 <rect class="m" x="857.4" y="353.8" width="6.4" height="6.3" fill="#85be8b"><title>Sbg. Öffnungszeitenverordnung 2008: 1 von 15 Bestimmungen im Modell (7%); Öffnungszeitenverordnung 2008</title></rect>
 <rect class="m" x="751.3" y="386.5" width="6.1" height="6.2" fill="#62a46c"><title>Salzburger Landes- und Gemeindeverwaltungsabgabengesetz 1969: 4 von 14 Bestimmungen im Modell (29%); Salzburger Landes- und Gemeindeverwaltungsabgabengesetz 1969</title></rect>
+<rect class="m" x="751.3" y="454.3" width="6.1" height="5.7" fill="#378447"><title>Sbg. Sammlungsgesetz 1969: 10 von 13 Bestimmungen im Modell (77%); Salzburger Sammlungsgesetz 1969</title></rect>
 <rect class="m" x="763.4" y="360.1" width="5.9" height="5.9" fill="#82bc88"><title>Sbg. L-VerlautG: 1 von 13 Bestimmungen im Modell (8%); Landes-Verlautbarungsgesetz</title></rect>
 <rect class="m" x="793.8" y="371.6" width="5.1" height="5.3" fill="#6dac76"><title>Sbg. GAG: 2 von 10 Bestimmungen im Modell (20%); Gebrauchsabgabegesetz</title></rect>
 <rect class="m" x="810.9" y="376.8" width="5.3" height="5.0" fill="#7db884"><title>S. VuK-VO 2023: 1 von 10 Bestimmungen im Modell (10%); Salzburger Verwaltungsabgaben- und Kommissionsgebührenverordnung 2023</title></rect>
@@ -1803,6 +1827,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="853.5" y="420.7" width="3.3" height="3.2" fill="#4d9459"><title>Sbg. ZWAG-Höchstbeträge 2025: 2 von 4 Bestimmungen im Modell (50%); Maximale Höhe der Beträge für die Kommunalabgaben Zweitwohnsitz und Wohnungsleerstand ab 1. Jänner 2</title></rect>
 <rect class="m" x="834.1" y="449.5" width="2.9" height="2.8" fill="#5da067"><title>Festsetzung der Höhe des Wohnbauförderungsbeitrags: 1 von 3 Bestimmungen im Modell (33%); Festsetzung der Höhe des Wohnbauförderungsbeitrags</title></rect>
 <rect class="m" x="867.4" y="441.2" width="2.8" height="2.9" fill="#5da067"><title>Sbg. Naturschutzabgabe-Neufestsetzung: 1 von 3 Bestimmungen im Modell (33%); Neufestsetzung der Höhe der Naturschutzabgabe</title></rect>
+<rect class="m" x="851.0" y="453.2" width="2.4" height="2.2" fill="#4d9459"><title>Sbg-OSchBefrV: 1 von 2 Bestimmungen im Modell (50%); Ortsbildschutz-Befreiungsverordnung</title></rect>
 <path class="m q" fill="#287839" d="M850.8 441.2h2.8v2.9h-2.8zM865.4 448.7h2.4v2.3h-2.4zM853.4 453.2h2.4v2.2h-2.4zM860.6 453.2h2.4v2.2h-2.4zM863.0 453.2h2.4v2.2h-2.4zM865.4 453.2h2.4v2.2h-2.4zM867.8 453.2h2.4v2.2h-2.4zM846.3 455.4h2.2v2.4h-2.2zM846.3 460.3h2.2v2.4h-2.2zM850.7 462.4h2.2v2.5h-2.2z"/>
 <rect class="g" x="706.9" y="235.8" width="163.3" height="241.4"/>
 <text x="710.9" y="247.3" font-size="12" font-weight="700" pointer-events="none">Salzburg · 13 755</text>
@@ -1877,7 +1902,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="731.3" y="649.3" width="9.7" height="9.3" fill="var(--zelle)"><title>NÖ Grundversorgungsgesetz (34 Bestimmungen)</title></rect>
 <rect class="k" x="731.3" y="658.7" width="9.7" height="9.3" fill="var(--zelle)"><title>NÖ Hochwasserschutzzonenplan für das Gewässer „Lainsitz“ (34 Bestimmungen)</title></rect>
 <rect class="k" x="731.3" y="668.0" width="9.7" height="9.1" fill="var(--zelle)"><title>NÖ Landes-Personalvertretungsgesetz (33 Bestimmungen)</title></rect>
-<rect class="k" x="731.3" y="677.1" width="9.7" height="9.1" fill="var(--zelle)"><title>NÖ Straßengesetz 1999 (33 Bestimmungen)</title></rect>
 <rect class="k" x="731.3" y="686.1" width="9.7" height="9.1" fill="var(--zelle)"><title>NÖ Landwirtschaftliche Leistungsbeurteilungs- und Zeugnisformularveror (33 Bestimmungen)</title></rect>
 <rect class="k" x="731.3" y="695.2" width="9.7" height="8.8" fill="var(--zelle)"><title>Art. 15a B-VG Zielsteuerung-Gesundheit (32 Bestimmungen)</title></rect>
 <rect class="k" x="741.1" y="570.5" width="9.8" height="8.7" fill="var(--zelle)"><title>NÖ Wettgesetz (32 Bestimmungen)</title></rect>
@@ -1894,7 +1918,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="754.6" y="531.7" width="15.1" height="16.2" fill="#98cc9b"><title>NÖ JVO: 1 von 91 Bestimmungen im Modell (1%); NÖ Jagdverordnung</title></rect>
 <rect class="m" x="814.0" y="531.7" width="14.6" height="16.2" fill="#7fba86"><title>NÖ BO 2014: 8 von 88 Bestimmungen im Modell (9%); NÖ Bauordnung 2014</title></rect>
 <rect class="m" x="706.9" y="610.3" width="13.2" height="14.6" fill="#74b17c"><title>NÖ LV 1979: 11 von 72 Bestimmungen im Modell (15%); NÖ Landesverfassung 1979</title></rect>
-<rect class="m" x="706.9" y="678.2" width="13.2" height="13.0" fill="#86be8c"><title>NÖ ROG 2014: 4 von 64 Bestimmungen im Modell (6%); NÖ Raumordnungsgesetz 2014</title></rect>
+<rect class="m" x="706.9" y="678.2" width="13.2" height="13.0" fill="#82bc88"><title>NÖ ROG 2014: 5 von 64 Bestimmungen im Modell (8%); NÖ Raumordnungsgesetz 2014</title></rect>
 <rect class="m" x="773.2" y="547.8" width="12.8" height="11.9" fill="#94ca98"><title>NÖ Landwirtschaftskammergesetz: 1 von 57 Bestimmungen im Modell (2%); NÖ Landwirtschaftskammergesetz</title></rect>
 <rect class="m" x="835.8" y="547.8" width="11.7" height="11.9" fill="#7eb985"><title>NÖ SAG: 5 von 52 Bestimmungen im Modell (10%); NÖ Sozialhilfe-Ausführungsgesetz</title></rect>
 <rect class="m" x="720.1" y="583.1" width="11.3" height="11.6" fill="#93c997"><title>NÖ Landarbeiterkammergesetz: 1 von 49 Bestimmungen im Modell (2%); NÖ Landarbeiterkammergesetz</title></rect>
@@ -1905,6 +1929,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="783.2" y="559.8" width="10.2" height="10.7" fill="#75b27d"><title>NÖ GVG 2007: 6 von 41 Bestimmungen im Modell (15%); NÖ Grundverkehrsgesetz 2007</title></rect>
 <rect class="m" x="860.7" y="559.8" width="9.5" height="10.7" fill="#88c08e"><title>NÖ AWG 1992: 2 von 38 Bestimmungen im Modell (5%); NÖ Abfallwirtschaftsgesetz 1992</title></rect>
 <rect class="m" x="731.3" y="620.8" width="9.7" height="9.6" fill="#80ba87"><title>NÖ JG: 3 von 35 Bestimmungen im Modell (9%); NÖ Jugendgesetz</title></rect>
+<rect class="m" x="731.3" y="677.1" width="9.7" height="9.1" fill="#8fc694"><title>NÖ StraßenG 1999: 1 von 33 Bestimmungen im Modell (3%); NÖ Straßengesetz 1999</title></rect>
 <rect class="m" x="789.4" y="570.5" width="9.5" height="8.7" fill="#62a36c"><title>NÖ TourismusG 2023: 9 von 31 Bestimmungen im Modell (29%); NÖ Tourismusgesetz 2023</title></rect>
 <rect class="m" x="741.1" y="596.9" width="8.5" height="8.8" fill="#7cb783"><title>NÖ KanalG 1977: 3 von 28 Bestimmungen im Modell (11%); NÖ Kanalgesetz 1977</title></rect>
 <rect class="m" x="741.1" y="680.4" width="8.5" height="7.9" fill="#73b07b"><title>NÖ GWLG 1978: 4 von 25 Bestimmungen im Modell (16%); NÖ Gemeindewasserleitungsgesetz 1978</title></rect>
@@ -1913,6 +1938,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="764.4" y="637.0" width="6.8" height="6.7" fill="#70af79"><title>NÖ KfzAbstellabgabeG: 3 von 17 Bestimmungen im Modell (18%); NÖ Kraftfahrzeugabstellabgabegesetz</title></rect>
 <rect class="m" x="764.4" y="670.5" width="6.8" height="6.7" fill="#4f965c"><title>NÖ Hundehaltegesetz: 8 von 17 Bestimmungen im Modell (47%); NÖ Hundehaltegesetz</title></rect>
 <rect class="m" x="771.2" y="627.7" width="6.1" height="6.6" fill="#64a56e"><title>NOeBuG: 4 von 15 Bestimmungen im Modell (27%); NÖ Buschenschankgesetz</title></rect>
+<rect class="m" x="771.2" y="647.6" width="6.1" height="6.6" fill="#5da067"><title>NÖ RDG: 5 von 15 Bestimmungen im Modell (33%); NÖ Rettungsdienstgesetz 2017</title></rect>
 <rect class="m" x="771.2" y="667.0" width="6.1" height="6.2" fill="#62a46c"><title>NÖ SeuchenvorsorgeabgabeG: 4 von 14 Bestimmungen im Modell (29%); NÖ Seuchenvorsorgeabgabegesetz</title></rect>
 <rect class="m" x="771.2" y="673.1" width="6.1" height="6.2" fill="#5a9e65"><title>NÖ LandschaftsabgabeG 2007: 5 von 14 Bestimmungen im Modell (36%); NÖ Landschaftsabgabegesetz 2007</title></rect>
 <rect class="m" x="771.2" y="685.5" width="6.1" height="6.2" fill="#5a9e65"><title>NÖ CPG: 5 von 14 Bestimmungen im Modell (36%); NÖ Campingplatzgesetz 1999</title></rect>
@@ -1958,7 +1984,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="979.5" y="289.2" width="12.9" height="13.2" fill="var(--zelle)"><title>Oö. Umweltschutzgesetz 1996 (64 Bestimmungen)</title></rect>
 <rect class="k" x="1005.2" y="289.2" width="12.3" height="13.2" fill="var(--zelle)"><title>Oö. Bediensteten-Schutzgesetz 2017 (61 Bestimmungen)</title></rect>
 <rect class="k" x="1028.9" y="289.2" width="11.3" height="13.2" fill="var(--zelle)"><title>Oö. Gemeinde-Unfallfürsorgegesetz (56 Bestimmungen)</title></rect>
-<rect class="k" x="884.4" y="302.4" width="11.6" height="12.8" fill="var(--zelle)"><title>Oö. Kinderbildungs- und -betreuungsgesetz (56 Bestimmungen)</title></rect>
 <rect class="k" x="884.4" y="315.2" width="11.6" height="12.6" fill="var(--zelle)"><title>Verordnung, mit der bestimmte Ansammlungen von groben Steinblöcken in  (55 Bestimmungen)</title></rect>
 <rect class="k" x="884.4" y="352.3" width="11.6" height="12.1" fill="var(--zelle)"><title>Landwirtschaftskammerwahlordnung 1973 (53 Bestimmungen)</title></rect>
 <rect class="k" x="884.4" y="364.4" width="11.6" height="12.1" fill="var(--zelle)"><title>Oö. Chancengleichheitsgesetz (53 Bestimmungen)</title></rect>
@@ -2011,6 +2036,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="898.7" y="289.2" width="14.1" height="13.2" fill="#8bc390"><title>Oö. NSchG 2001: 3 von 70 Bestimmungen im Modell (4%); Oö. Natur- und Landschaftsschutzgesetz 2001</title></rect>
 <rect class="m" x="992.4" y="289.2" width="12.9" height="13.2" fill="#8ac28f"><title>OoeFwG: 3 von 64 Bestimmungen im Modell (5%); Oö. Feuerwehrgesetz 2015</title></rect>
 <rect class="m" x="1017.5" y="289.2" width="11.5" height="13.2" fill="#94ca98"><title>Oö. Landarbeiterkammergesetz 1996: 1 von 57 Bestimmungen im Modell (2%); Oö. Landarbeiterkammergesetz 1996</title></rect>
+<rect class="m" x="884.4" y="302.4" width="11.6" height="12.8" fill="#6baa74"><title>Oö. KBBG: 12 von 56 Bestimmungen im Modell (21%); Oö. Kinderbildungs- und -betreuungsgesetz</title></rect>
 <rect class="m" x="884.4" y="327.8" width="11.6" height="12.3" fill="#83bc89"><title>Oö. StrG 1991: 4 von 54 Bestimmungen im Modell (7%); Oö. Straßengesetz 1991</title></rect>
 <rect class="m" x="884.4" y="340.2" width="11.6" height="12.1" fill="#94c998"><title>Oö. Landwirtschaftskammergesetz 1967: 1 von 53 Bestimmungen im Modell (2%); Oö. Landwirtschaftskammergesetz 1967</title></rect>
 <rect class="m" x="884.4" y="388.6" width="11.6" height="11.9" fill="#77b47f"><title>Oö. ROG 1994: 7 von 52 Bestimmungen im Modell (13%); Oö. Raumordnungsgesetz 1994</title></rect>
@@ -2057,7 +2083,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="1137.5" y="290.1" width="15.1" height="16.5" fill="var(--zelle)"><title>Gleichbehandlungs- und Antidiskriminierungsgesetz, Tiroler (94 Bestimmungen)</title></rect>
 <rect class="k" x="1152.6" y="290.1" width="14.0" height="16.5" fill="var(--zelle)"><title>Schilehrerverordnung, Tiroler (87 Bestimmungen)</title></rect>
 <rect class="k" x="1166.6" y="290.1" width="13.7" height="16.5" fill="var(--zelle)"><title>Volksrechtegesetz, Tiroler (85 Bestimmungen)</title></rect>
-<rect class="k" x="1180.3" y="290.1" width="13.7" height="16.5" fill="var(--zelle)"><title>Landtagswahlordnung 2017, Tiroler (85 Bestimmungen)</title></rect>
 <rect class="k" x="1040.2" y="321.8" width="14.6" height="15.2" fill="var(--zelle)"><title>Gemeindebeamten-Kranken- und Unfallfürsorgegesetz 2026 (83 Bestimmungen)</title></rect>
 <rect class="k" x="1040.2" y="337.0" width="14.6" height="14.8" fill="var(--zelle)"><title>Elektrizitätsgesetz 2026, Tiroler (81 Bestimmungen)</title></rect>
 <rect class="k" x="1040.2" y="351.8" width="14.6" height="14.6" fill="var(--zelle)"><title>Bergsportführerverordnung, Tiroler (80 Bestimmungen)</title></rect>
@@ -2077,14 +2102,11 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="1054.7" y="319.4" width="12.1" height="12.5" fill="var(--zelle)"><title>Teilhabegesetz, Tiroler (57 Bestimmungen)</title></rect>
 <rect class="k" x="1054.7" y="331.9" width="12.1" height="12.3" fill="var(--zelle)"><title>Bergsportführergesetz, Tiroler (56 Bestimmungen)</title></rect>
 <rect class="k" x="1054.7" y="368.0" width="12.1" height="11.6" fill="var(--zelle)"><title>Arbeitsstätten-Verordnung (53 Bestimmungen)</title></rect>
-<rect class="k" x="1054.7" y="379.6" width="12.1" height="11.4" fill="var(--zelle)"><title>Heim- und Pflegeleistungsgesetz, Tiroler (52 Bestimmungen)</title></rect>
 <rect class="k" x="1054.7" y="391.0" width="12.1" height="11.2" fill="var(--zelle)"><title>Gas-, Heizungs- und Klimaanlagengesetz 2013, Tiroler (51 Bestimmungen)</title></rect>
 <rect class="k" x="1054.7" y="402.2" width="12.1" height="11.2" fill="var(--zelle)"><title>Jagdgesetz 2004 - TJG 2004, Tiroler, Erste Durchführungsverordnung (51 Bestimmungen)</title></rect>
 <rect class="k" x="1054.7" y="413.4" width="12.1" height="11.0" fill="var(--zelle)"><title>Gemeindesanitätsdienstgesetz (50 Bestimmungen)</title></rect>
-<rect class="k" x="1054.7" y="424.3" width="12.1" height="11.0" fill="var(--zelle)"><title>Stadt- und Ortsbildschutzgesetz 2021, Tiroler (50 Bestimmungen)</title></rect>
 <rect class="k" x="1054.7" y="435.3" width="12.1" height="10.7" fill="var(--zelle)"><title>Bauproduktegesetz 2016, Tiroler (49 Bestimmungen)</title></rect>
 <rect class="k" x="1066.9" y="331.3" width="10.5" height="11.7" fill="var(--zelle)"><title>Gas-, Heizungs- und Klimaanlagenverordnung 2024, Tiroler (46 Bestimmungen)</title></rect>
-<rect class="k" x="1066.9" y="343.0" width="10.5" height="11.2" fill="var(--zelle)"><title>Grundverkehrsgesetz 1996, Tiroler (44 Bestimmungen)</title></rect>
 <rect class="k" x="1066.9" y="354.2" width="10.5" height="10.9" fill="var(--zelle)"><title>Feuerpolizeiordnung 1998, Tiroler (43 Bestimmungen)</title></rect>
 <rect class="k" x="1066.9" y="365.1" width="10.5" height="10.7" fill="var(--zelle)"><title>Wildbäche im Bezirk Schwaz, Festlegung der Einzugsgebiete (42 Bestimmungen)</title></rect>
 <rect class="k" x="1066.9" y="375.7" width="10.5" height="10.4" fill="var(--zelle)"><title>Mutterschutzgesetz 2005, Tiroler (41 Bestimmungen)</title></rect>
@@ -2102,7 +2124,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="1127.9" y="319.4" width="9.6" height="9.7" fill="var(--zelle)"><title>Nationalparkgesetz Hohe Tauern, Tiroler (35 Bestimmungen)</title></rect>
 <rect class="k" x="1137.5" y="319.4" width="9.6" height="9.7" fill="var(--zelle)"><title>Inverkehrbringen von Kleinfeuerungen und Überprüfung von Feuerungsanla (35 Bestimmungen)</title></rect>
 <rect class="k" x="1147.1" y="319.4" width="9.6" height="9.7" fill="var(--zelle)"><title>Fischereiverordnung, Tiroler (35 Bestimmungen)</title></rect>
-<rect class="k" x="1156.7" y="319.4" width="9.3" height="9.7" fill="var(--zelle)"><title>Landes-Feuerwehrgesetz 2001 (34 Bestimmungen)</title></rect>
 <rect class="k" x="1166.0" y="319.4" width="9.3" height="9.7" fill="var(--zelle)"><title>Landes-Polizeigesetz (34 Bestimmungen)</title></rect>
 <rect class="k" x="1175.3" y="319.4" width="9.3" height="9.7" fill="var(--zelle)"><title>Heilvorkommen- und Kurortegesetz 2004, Tiroler 2004 (34 Bestimmungen)</title></rect>
 <rect class="k" x="1184.7" y="319.4" width="9.3" height="9.7" fill="var(--zelle)"><title>Krisen- und Katastrophenmanagementgesetz 2025, Tiroler (34 Bestimmungen)</title></rect>
@@ -2124,21 +2145,28 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1057.3" y="290.1" width="16.7" height="16.5" fill="#94c998"><title>Tir. StrG: 2 von 104 Bestimmungen im Modell (2%); Straßengesetz, Tiroler</title></rect>
 <rect class="m" x="1107.0" y="290.1" width="15.3" height="16.5" fill="#7cb883"><title>Tiroler Landesordnung 1989: 10 von 95 Bestimmungen im Modell (11%); Landesordnung 1989, Tiroler</title></rect>
 <rect class="m" x="1122.3" y="290.1" width="15.1" height="16.5" fill="#98cc9c"><title>Tiroler Landtag Geschäftsordnung 2015: 1 von 94 Bestimmungen im Modell (1%); Landtag, Tiroler, Geschäftsordnung 2015, Gesetz</title></rect>
+<rect class="m" x="1180.3" y="290.1" width="13.7" height="16.5" fill="#84bd8a"><title>TLWO 2017: 6 von 85 Bestimmungen im Modell (7%); Landtagswahlordnung 2017, Tiroler</title></rect>
 <rect class="m" x="1040.2" y="306.7" width="14.6" height="15.2" fill="#92c796"><title>TBO 2022: 2 von 83 Bestimmungen im Modell (2%); Bauordnung 2022, Tiroler</title></rect>
-<rect class="m" x="1040.2" y="433.8" width="14.6" height="12.3" fill="#77b47f"><title>Fischereigesetz 2020, Tiroler: 9 von 67 Bestimmungen im Modell (13%); Fischereigesetz 2020, Tiroler</title></rect>
+<rect class="m" x="1040.2" y="433.8" width="14.6" height="12.3" fill="#75b27d"><title>Fischereigesetz 2020, Tiroler: 10 von 67 Bestimmungen im Modell (15%); Fischereigesetz 2020, Tiroler</title></rect>
 <rect class="m" x="1068.5" y="306.7" width="13.6" height="12.7" fill="#8ac28f"><title>TKBG: 3 von 65 Bestimmungen im Modell (5%); Kinderbildungs- und Kinderbetreuungsgesetz, Tiroler</title></rect>
 <rect class="m" x="1082.1" y="306.7" width="13.2" height="12.7" fill="#60a26b"><title>TSchischG 1995: 19 von 63 Bestimmungen im Modell (30%); Schischulgesetz 1995, Tiroler</title></rect>
 <rect class="m" x="1170.2" y="306.7" width="11.9" height="12.7" fill="#88c08e"><title>TNSchG 2005: 3 von 57 Bestimmungen im Modell (5%); Naturschutzgesetz 2005, Tiroler</title></rect>
 <rect class="m" x="1054.7" y="344.2" width="12.1" height="12.0" fill="#7cb783"><title>Tiroler TourismusG 2006: 6 von 55 Bestimmungen im Modell (11%); Tourismusgesetz 2006, Tiroler</title></rect>
 <rect class="m" x="1054.7" y="356.2" width="12.1" height="11.8" fill="#7fb986"><title>MSG Tir: 5 von 54 Bestimmungen im Modell (9%); Mindestsicherungsgesetz, Tiroler</title></rect>
+<rect class="m" x="1054.7" y="379.6" width="12.1" height="11.4" fill="#7eb985"><title>THPG: 5 von 52 Bestimmungen im Modell (10%); Heim- und Pflegeleistungsgesetz, Tiroler</title></rect>
+<rect class="m" x="1054.7" y="424.3" width="12.1" height="11.0" fill="#70ae78"><title>SOG 2021: 9 von 50 Bestimmungen im Modell (18%); Stadt- und Ortsbildschutzgesetz 2021, Tiroler</title></rect>
 <rect class="m" x="1066.9" y="319.4" width="10.5" height="11.9" fill="#7cb783"><title>TWFG 1991: 5 von 47 Bestimmungen im Modell (11%); Wohnbauförderungsgesetz 1991, Tiroler</title></rect>
+<rect class="m" x="1066.9" y="343.0" width="10.5" height="11.2" fill="#4d9459"><title>TGVG: 22 von 44 Bestimmungen im Modell (50%); Grundverkehrsgesetz 1996, Tiroler</title></rect>
+<rect class="m" x="1156.7" y="319.4" width="9.3" height="9.7" fill="#68a872"><title>LFG 2001: 8 von 34 Bestimmungen im Modell (24%); Landes-Feuerwehrgesetz 2001</title></rect>
 <rect class="m" x="1097.2" y="329.1" width="9.9" height="8.9" fill="#74b17c"><title>TJG: 5 von 33 Bestimmungen im Modell (15%); Jugendgesetz, Tiroler</title></rect>
 <rect class="m" x="1184.7" y="329.1" width="9.3" height="8.9" fill="#73b07b"><title>Tir. VAAG: 5 von 31 Bestimmungen im Modell (16%); Verkehrsaufschließungs- und Ausgleichsabgabengesetz, Tiroler</title></rect>
 <rect class="m" x="1094.1" y="353.4" width="7.2" height="7.3" fill="#89c18e"><title>Tir. Untersuchungsausschüsse-Gesetz: 1 von 20 Bestimmungen im Modell (5%); Untersuchungsausschüsse, Gesetz</title></rect>
+<rect class="m" x="1094.1" y="375.5" width="7.2" height="7.3" fill="#61a36b"><title>TRDG: 6 von 20 Bestimmungen im Modell (30%); Rettungsdienstgesetz 2009, Tiroler</title></rect>
 <rect class="m" x="1094.1" y="382.8" width="7.2" height="7.3" fill="#89c18e"><title>T. L-VerlautG 2021: 1 von 20 Bestimmungen im Modell (5%); Landes-Verlautbarungsgesetz 2021</title></rect>
 <rect class="m" x="1101.3" y="375.7" width="6.8" height="7.0" fill="#63a46d"><title>Tir. ParkabgabeG 2006: 5 von 18 Bestimmungen im Modell (28%); Parkabgabegesetz 2006, Tiroler</title></rect>
 <rect class="m" x="1155.8" y="353.4" width="6.4" height="6.7" fill="#52985e"><title>Tir. AufenthaltsabgabeG 2003: 7 von 16 Bestimmungen im Modell (44%); Aufenthaltsabgabegesetz 2003, Tiroler</title></rect>
 <rect class="m" x="1187.5" y="360.1" width="6.5" height="6.2" fill="#3f894d"><title>TFLAG: 10 von 15 Bestimmungen im Modell (67%); Freizeitwohnsitz- und Leerstandsabgabegesetz, Tiroler</title></rect>
+<rect class="m" x="1114.1" y="366.3" width="5.6" height="6.2" fill="#499156"><title>Tir. Sammlungsgesetz 1977: 7 von 13 Bestimmungen im Modell (54%); Sammlungsgesetz 1977</title></rect>
 <rect class="m" x="1114.1" y="372.5" width="5.6" height="6.2" fill="#74b17c"><title>Jagdabgabegesetz, Tiroler: 2 von 13 Bestimmungen im Modell (15%); Jagdabgabegesetz, Tiroler</title></rect>
 <rect class="m" x="1131.2" y="366.3" width="5.7" height="5.6" fill="#72b07a"><title>Fischereiabgabegesetz, Tiroler: 2 von 12 Bestimmungen im Modell (17%); Fischereiabgabegesetz, Tiroler</title></rect>
 <rect class="m" x="1140.2" y="377.3" width="4.9" height="4.8" fill="#6aaa73"><title>Tir. AbfallgebührenG: 2 von 9 Bestimmungen im Modell (22%); Abfallgebührengesetz, Tiroler</title></rect>
@@ -2164,13 +2192,11 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="870.2" y="524.7" width="22.7" height="19.1" fill="var(--zelle)"><title>Kärntner Stadtbeamtengesetz 1993 - K-StBG (171 Bestimmungen)</title></rect>
 <rect class="k" x="870.2" y="543.7" width="22.7" height="16.6" fill="var(--zelle)"><title>Kärntner Gemeindemitarbeiterinnengesetz - K-GMG (149 Bestimmungen)</title></rect>
 <rect class="k" x="870.2" y="560.3" width="22.7" height="14.8" fill="var(--zelle)"><title>Kärntner landwirtschaftliches Schulgesetz 1993 - K-LSchG (133 Bestimmungen)</title></rect>
-<rect class="k" x="892.9" y="461.0" width="16.6" height="20.1" fill="var(--zelle)"><title>Kärntner Jagdgesetz 2000 - K-JG (132 Bestimmungen)</title></rect>
 <rect class="k" x="892.9" y="500.5" width="16.6" height="19.1" fill="var(--zelle)"><title>Kärntner Flurverfassungs-Landesgesetz 1979 - K-FLG (125 Bestimmungen)</title></rect>
 <rect class="k" x="892.9" y="519.6" width="16.6" height="18.9" fill="var(--zelle)"><title>Kärntner Schulgesetz - K-SchG (124 Bestimmungen)</title></rect>
 <rect class="k" x="892.9" y="538.5" width="16.6" height="18.3" fill="var(--zelle)"><title>Villacher Stadtrecht 1998 - K-VStR 1998 (120 Bestimmungen)</title></rect>
 <rect class="k" x="892.9" y="556.8" width="16.6" height="18.3" fill="var(--zelle)"><title>Klagenfurter Stadtrecht 1998 - K-KStR 1998 (120 Bestimmungen)</title></rect>
 <rect class="k" x="909.5" y="461.0" width="17.2" height="17.6" fill="var(--zelle)"><title>Kärntner Gemeindebedienstetengesetz - K-GBG (119 Bestimmungen)</title></rect>
-<rect class="k" x="909.5" y="478.6" width="17.2" height="17.1" fill="var(--zelle)"><title>Kärntner Landtagswahlordnung - K-LTWO (116 Bestimmungen)</title></rect>
 <rect class="k" x="909.5" y="495.7" width="17.2" height="16.4" fill="var(--zelle)"><title>Kärntner landwirtschaftliche Schulverordnung (111 Bestimmungen)</title></rect>
 <rect class="k" x="909.5" y="512.1" width="17.2" height="16.2" fill="var(--zelle)"><title>Kärntner Krankenanstaltenordnung 1999 - K-KAO (110 Bestimmungen)</title></rect>
 <rect class="k" x="909.5" y="528.3" width="17.2" height="16.1" fill="var(--zelle)"><title>Kärntner Gemeindevertragsbedienstetengesetz - K-GVBG (109 Bestimmungen)</title></rect>
@@ -2182,7 +2208,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="926.6" y="562.1" width="15.7" height="13.1" fill="var(--zelle)"><title>Kärntner Landes-Gleichbehandlungsgesetz 2022 – K-LGlBG 2022 (81 Bestimmungen)</title></rect>
 <rect class="k" x="942.3" y="461.0" width="12.8" height="15.4" fill="var(--zelle)"><title>Kärntner Landwirtschaftskammerwahlordnung 1991 - K-LWKWO 1991 (78 Bestimmungen)</title></rect>
 <rect class="k" x="942.3" y="491.8" width="12.8" height="14.6" fill="var(--zelle)"><title>Kärntner Bauvorschriften- K-BV (74 Bestimmungen)</title></rect>
-<rect class="k" x="942.3" y="520.9" width="12.8" height="14.0" fill="var(--zelle)"><title>Kärntner Kinder- und Jugendhilfegesetz - K-KJHG (71 Bestimmungen)</title></rect>
 <rect class="k" x="942.3" y="562.1" width="12.8" height="13.0" fill="var(--zelle)"><title>Kärntner Informations- und Statistikgesetz - K-ISG (66 Bestimmungen)</title></rect>
 <rect class="k" x="955.2" y="461.0" width="12.4" height="13.3" fill="var(--zelle)"><title>Kärntner Wald- und Weidenutzungsrechte - Landesgesetz - K-WWLG (65 Bestimmungen)</title></rect>
 <rect class="k" x="955.2" y="474.3" width="12.4" height="13.3" fill="var(--zelle)"><title>Kärntner Bedienstetenschutzgesetz 2005 - K-BSG (65 Bestimmungen)</title></rect>
@@ -2199,7 +2224,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="967.5" y="521.5" width="11.6" height="11.8" fill="var(--zelle)"><title>Kärntner Mutterschutz- und Eltern-Karenzgesetz - K-MEKG 2002 (54 Bestimmungen)</title></rect>
 <rect class="k" x="967.5" y="533.3" width="11.6" height="10.5" fill="var(--zelle)"><title>Nationalparkkomitee - Wahl der Grundbesitzervertreter (48 Bestimmungen)</title></rect>
 <rect class="k" x="967.5" y="543.8" width="11.6" height="10.5" fill="var(--zelle)"><title>Kärntner Wirtschaftsförderungsgesetz - K-WFG (48 Bestimmungen)</title></rect>
-<rect class="k" x="967.5" y="554.3" width="11.6" height="10.5" fill="var(--zelle)"><title>Kärntner Berg- und Schiführergesetz, K-BSFG (48 Bestimmungen)</title></rect>
 <rect class="k" x="967.5" y="564.9" width="11.6" height="10.3" fill="var(--zelle)"><title>Kärntner Spiel- und Glücksspielautomatengesetz (47 Bestimmungen)</title></rect>
 <rect class="k" x="979.1" y="461.0" width="10.6" height="11.3" fill="var(--zelle)"><title>Kärntner Bauproduktegesetz – K-BPG (47 Bestimmungen)</title></rect>
 <rect class="k" x="979.1" y="472.3" width="10.6" height="11.3" fill="var(--zelle)"><title>Kärntner Nationalpark- und Biosphärenparkgesetz 2019 – K-NBG 2019 (47 Bestimmungen)</title></rect>
@@ -2224,18 +2248,22 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="989.6" y="510.3" width="9.0" height="9.9" fill="var(--zelle)"><title>Kärntner Schischulenverordnung – K-SSchV (35 Bestimmungen)</title></rect>
 <rect class="k" x="989.6" y="520.2" width="9.0" height="9.6" fill="var(--zelle)"><title>Kärntner Landesverwaltungsgerichtsgesetz (34 Bestimmungen)</title></rect>
 <rect class="k" x="989.6" y="529.7" width="9.0" height="9.6" fill="var(--zelle)"><title>Kärntner Vergaberechtsschutzgesetz 2018 (34 Bestimmungen)</title></rect>
+<rect class="m" x="892.9" y="461.0" width="16.6" height="20.1" fill="#8fc694"><title>Kärntner Jagdgesetz 2000: 4 von 132 Bestimmungen im Modell (3%); Kärntner Jagdgesetz 2000 - K-JG</title></rect>
 <rect class="m" x="892.9" y="481.2" width="16.6" height="19.4" fill="#92c896"><title>K-AGO: 3 von 127 Bestimmungen im Modell (2%); Kärntner Allgemeine Gemeindeordnung - K-AGO</title></rect>
+<rect class="m" x="909.5" y="478.6" width="17.2" height="17.1" fill="#86bf8c"><title>K-LTWO: 7 von 116 Bestimmungen im Modell (6%); Kärntner Landtagswahlordnung - K-LTWO</title></rect>
 <rect class="m" x="926.6" y="477.3" width="15.7" height="16.0" fill="#8cc391"><title>K-NSG 2002: 4 von 99 Bestimmungen im Modell (4%); Kärntner Naturschutzgesetz 2002 - K-NSG 2002</title></rect>
 <rect class="m" x="926.6" y="493.4" width="15.7" height="15.0" fill="#7eb985"><title>K-LVG: 9 von 93 Bestimmungen im Modell (10%); Kärntner Landesverfassung - K-LVG</title></rect>
 <rect class="m" x="926.6" y="535.7" width="15.7" height="13.3" fill="#89c18f"><title>K-StrG 2017: 4 von 82 Bestimmungen im Modell (5%); Kärntner Straßengesetz 2017 - K-StrG 2017</title></rect>
 <rect class="m" x="926.6" y="549.0" width="15.7" height="13.1" fill="#8dc492"><title>K-KBBG: 3 von 81 Bestimmungen im Modell (4%); Kärntner Kinderbildungs- und -betreuungsgesetz – K-KBBG</title></rect>
 <rect class="m" x="942.3" y="476.4" width="12.8" height="15.4" fill="#8cc491"><title>KtnFwG: 3 von 78 Bestimmungen im Modell (4%); Kärntner Feuerwehrgesetz 2021 – K-FWG 2021</title></rect>
 <rect class="m" x="942.3" y="506.4" width="12.8" height="14.6" fill="#85be8a"><title>K-FG: 5 von 74 Bestimmungen im Modell (7%); Kärntner Fischereigesetz-K-FG</title></rect>
+<rect class="m" x="942.3" y="520.9" width="12.8" height="14.0" fill="#90c695"><title>K-KJHG: 2 von 71 Bestimmungen im Modell (3%); Kärntner Kinder- und Jugendhilfegesetz - K-KJHG</title></rect>
 <rect class="m" x="942.3" y="534.9" width="12.8" height="13.6" fill="#90c694"><title>K-AWO: 2 von 69 Bestimmungen im Modell (3%); Kärntner Abfallwirtschaftsordnung 2004 - K-AWO</title></rect>
 <rect class="m" x="942.3" y="548.5" width="12.8" height="13.6" fill="#8bc290"><title>K-ROG 2021: 3 von 69 Bestimmungen im Modell (4%); Kärntner Raumordnungsgesetz 2021 – K-ROG 2021</title></rect>
 <rect class="m" x="955.2" y="514.1" width="12.4" height="12.5" fill="#85be8b"><title>K-BO 1996: 4 von 61 Bestimmungen im Modell (7%); Kärntner Bauordnung 1996 - K-BO 1996</title></rect>
 <rect class="m" x="967.5" y="485.8" width="11.6" height="12.0" fill="#7cb783"><title>K-WBFG 2017: 6 von 55 Bestimmungen im Modell (11%); Kärntner Wohnbauförderungsgesetz 2017 - K-WBFG 2017</title></rect>
-<rect class="m" x="979.1" y="483.6" width="10.6" height="11.3" fill="#8bc390"><title>K-SHG 2021: 2 von 47 Bestimmungen im Modell (4%); Kärntner Sozialhilfegesetz 2021 – K-SHG 2021</title></rect>
+<rect class="m" x="967.5" y="554.3" width="11.6" height="10.5" fill="#7db883"><title>K-BSFG: 5 von 48 Bestimmungen im Modell (10%); Kärntner Berg- und Schiführergesetz, K-BSFG</title></rect>
+<rect class="m" x="979.1" y="483.6" width="10.6" height="11.3" fill="#85be8b"><title>K-SHG 2021: 3 von 47 Bestimmungen im Modell (6%); Kärntner Sozialhilfegesetz 2021 – K-SHG 2021</title></rect>
 <rect class="m" x="979.1" y="505.6" width="10.6" height="10.8" fill="#92c897"><title>Kärntner Landwirtschaftskammergesetz 1991: 1 von 45 Bestimmungen im Modell (2%); Kärntner Landwirtschaftskammergesetz 1991</title></rect>
 <rect class="m" x="979.1" y="516.4" width="10.6" height="10.1" fill="#92c796"><title>Kärntner Landarbeiterkammergesetz 1979: 1 von 42 Bestimmungen im Modell (2%); Landarbeiterkammergesetz 1979</title></rect>
 <rect class="m" x="979.1" y="565.6" width="10.6" height="9.6" fill="#79b580"><title>K-GVG 2002: 5 von 40 Bestimmungen im Modell (12%); Kärntner Grundverkehrsgesetz 2002 - K-GVG</title></rect>
@@ -2244,9 +2272,12 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="989.6" y="539.3" width="9.0" height="9.3" fill="#70ae78"><title>K-GKG: 6 von 33 Bestimmungen im Modell (18%); Kärntner Gemeindekanalisationsgesetz, K-GKG</title></rect>
 <rect class="m" x="989.6" y="548.6" width="9.0" height="9.0" fill="#6baa74"><title>K-GWVG: 7 von 32 Bestimmungen im Modell (22%); Kärntner Gemeindewasserversorgungsgesetz - K-GWVG</title></rect>
 <rect class="m" x="1017.2" y="470.8" width="9.3" height="8.2" fill="#77b47f"><title>K-JSG: 4 von 30 Bestimmungen im Modell (13%); Kärntner Jugendschutzgesetz - K-JSG</title></rect>
+<rect class="m" x="1044.8" y="470.8" width="9.0" height="8.2" fill="#71af79"><title>K-HG: 5 von 29 Bestimmungen im Modell (17%); Kärntner Heimgesetz - K-HG</title></rect>
 <rect class="m" x="1022.5" y="479.0" width="7.6" height="7.7" fill="#65a66f"><title>K-TAG: 6 von 23 Bestimmungen im Modell (26%); Kärntner Tourismusabgabegesetz - K-TAG</title></rect>
 <rect class="m" x="1006.6" y="486.6" width="7.1" height="7.5" fill="#76b27d"><title>K-PStG: 3 von 21 Bestimmungen im Modell (14%); Kärntner Parkraum- und Straßenaufsichtsgesetz - K-PStG</title></rect>
 <rect class="m" x="1006.6" y="546.6" width="7.1" height="7.1" fill="#6dac76"><title>K-CPG: 4 von 20 Bestimmungen im Modell (20%); Kärntner Campingplatzgesetz - K-CPG</title></rect>
+<rect class="m" x="1013.7" y="486.6" width="7.0" height="7.2" fill="#66a770"><title>K-RDG: 5 von 20 Bestimmungen im Modell (25%); Kärntner Rettungsdienstgesetz – K-RDG</title></rect>
+<rect class="m" x="1069.6" y="486.6" width="6.6" height="7.2" fill="#4f955b"><title>K-OBG: 9 von 19 Bestimmungen im Modell (47%); Kärntner Ortsbildpflegegesetz 1990 - K-OBG</title></rect>
 <rect class="m" x="1013.7" y="535.8" width="6.8" height="6.7" fill="#489055"><title>K-PRG: 10 von 18 Bestimmungen im Modell (56%); Kärntner Prostitutionsgesetz - K-PRG</title></rect>
 <rect class="m" x="1066.3" y="493.9" width="6.0" height="6.4" fill="#6dac76"><title>K-JAG: 3 von 15 Bestimmungen im Modell (20%); Kärntner Jagdabgabengesetz - K-JAG</title></rect>
 <rect class="m" x="1020.5" y="500.2" width="6.0" height="6.4" fill="#4a9157"><title>K-AAG: 8 von 15 Bestimmungen im Modell (53%); Kärntner Aufenthaltsabgabegesetz – K-AAG</title></rect>
@@ -2255,6 +2286,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1020.5" y="542.0" width="6.0" height="5.5" fill="#579c63"><title>K-HAG: 5 von 13 Bestimmungen im Modell (38%); Hundeabgabengesetz - K-HAG</title></rect>
 <rect class="m" x="1020.5" y="547.5" width="6.0" height="5.5" fill="#60a26a"><title>K-VStG: 4 von 13 Bestimmungen im Modell (31%); Kärntner Vergnügungssteuergesetz</title></rect>
 <rect class="m" x="1049.1" y="505.9" width="5.2" height="5.8" fill="#66a770"><title>K-GAbgG: 3 von 12 Bestimmungen im Modell (25%); Kärntner Gebrauchsabgabengesetz - K-GAbgG</title></rect>
+<rect class="m" x="1054.4" y="505.9" width="5.2" height="5.8" fill="#4d9459"><title>K-SG: 6 von 12 Bestimmungen im Modell (50%); Kärntner Sammlungsgesetz - K-SG</title></rect>
 <rect class="m" x="1037.6" y="517.0" width="5.2" height="4.8" fill="#61a36b"><title>KtnBuG: 3 von 10 Bestimmungen im Modell (30%); Kärntner Buschenschankgesetz - K-BuG</title></rect>
 <rect class="m" x="1037.6" y="536.4" width="5.2" height="4.8" fill="#3c874b"><title>K-ZWAG: 7 von 10 Bestimmungen im Modell (70%); Kärntner Zweitwohnsitzabgabegesetz - K-ZWAG</title></rect>
 <rect class="m" x="1053.4" y="517.0" width="4.8" height="4.8" fill="#52975e"><title>K-PFG: 4 von 9 Bestimmungen im Modell (44%); Kärntner Parteienförderungsgesetz - K-PFG</title></rect>
@@ -2283,7 +2315,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="905.1" y="590.2" width="14.1" height="15.4" fill="var(--zelle)"><title>Elektrizitätswirtschaftsgesetz (86 Bestimmungen)</title></rect>
 <rect class="k" x="905.1" y="677.1" width="14.1" height="14.0" fill="var(--zelle)"><title>Sozialleistungsgesetz (78 Bestimmungen)</title></rect>
 <rect class="k" x="905.1" y="691.1" width="14.1" height="12.9" fill="var(--zelle)"><title>Jagdverordnung (72 Bestimmungen)</title></rect>
-<rect class="k" x="919.2" y="590.2" width="13.2" height="13.6" fill="var(--zelle)"><title>Straßengesetz (71 Bestimmungen)</title></rect>
 <rect class="k" x="919.2" y="617.2" width="13.2" height="13.2" fill="var(--zelle)"><title>Verordnung der Landesregierung über Ausbildungskurse und Prüfungen nac (69 Bestimmungen)</title></rect>
 <rect class="k" x="919.2" y="630.4" width="13.2" height="12.8" fill="var(--zelle)"><title>Landesgesundheitsfondsgesetz (67 Bestimmungen)</title></rect>
 <rect class="k" x="919.2" y="643.2" width="13.2" height="12.8" fill="var(--zelle)"><title>Naturschutzverordnung (67 Bestimmungen)</title></rect>
@@ -2299,7 +2330,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="932.4" y="661.2" width="11.7" height="10.8" fill="var(--zelle)"><title>Vereinbarung gemäß Art. 15a B-VG zwischen dem Bund und den Ländern übe (50 Bestimmungen)</title></rect>
 <rect class="k" x="932.4" y="682.8" width="11.7" height="10.6" fill="var(--zelle)"><title>Gemeinde-Personalvertretungsgesetz (49 Bestimmungen)</title></rect>
 <rect class="k" x="932.4" y="693.4" width="11.7" height="10.6" fill="var(--zelle)"><title>Spitalbauverordnung (49 Bestimmungen)</title></rect>
-<rect class="k" x="944.2" y="590.2" width="10.8" height="11.5" fill="var(--zelle)"><title>Bergführergesetz (49 Bestimmungen)</title></rect>
 <rect class="k" x="944.2" y="601.7" width="10.8" height="10.8" fill="var(--zelle)"><title>Schulerhaltungsgesetz (46 Bestimmungen)</title></rect>
 <rect class="k" x="944.2" y="612.5" width="10.8" height="10.6" fill="var(--zelle)"><title>Landes-Personalvertretungsgesetz (45 Bestimmungen)</title></rect>
 <rect class="k" x="944.2" y="623.1" width="10.8" height="10.6" fill="var(--zelle)"><title>Gesetz über Betreiberpflichten zum Schutz der Umwelt (45 Bestimmungen)</title></rect>
@@ -2309,7 +2339,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="944.2" y="664.7" width="10.8" height="10.1" fill="var(--zelle)"><title>Landesforstgesetz (43 Bestimmungen)</title></rect>
 <rect class="k" x="944.2" y="674.8" width="10.8" height="9.9" fill="var(--zelle)"><title>Bodenseefischereiverordnung (42 Bestimmungen)</title></rect>
 <rect class="k" x="944.2" y="684.7" width="10.8" height="9.6" fill="var(--zelle)"><title>Bezügegesetz 1998 (41 Bestimmungen)</title></rect>
-<rect class="k" x="944.2" y="694.4" width="10.8" height="9.6" fill="var(--zelle)"><title>Grundverkehrsgesetz (41 Bestimmungen)</title></rect>
 <rect class="k" x="954.9" y="590.2" width="9.8" height="10.6" fill="var(--zelle)"><title>Bauproduktegesetz (41 Bestimmungen)</title></rect>
 <rect class="k" x="954.9" y="600.7" width="9.8" height="10.6" fill="var(--zelle)"><title>Modellstellen-Verordnung Gemeindeangestellte (41 Bestimmungen)</title></rect>
 <rect class="k" x="954.9" y="611.3" width="9.8" height="10.0" fill="var(--zelle)"><title>Verordnung über Ausbildungskurse und die Prüfungen sowie Anerkennungen (39 Bestimmungen)</title></rect>
@@ -2331,9 +2360,12 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="905.1" y="635.0" width="14.1" height="14.2" fill="#83bc89"><title>Vbg. BauG: 6 von 79 Bestimmungen im Modell (8%); Baugesetz</title></rect>
 <rect class="m" x="905.1" y="649.1" width="14.1" height="14.0" fill="#8cc491"><title>Vbg. NatSchG: 3 von 78 Bestimmungen im Modell (4%); Gesetz über Naturschutz und Landschaftsentwicklung</title></rect>
 <rect class="m" x="905.1" y="663.1" width="14.1" height="14.0" fill="#8cc491"><title>JagdG Vlbg 1988: 3 von 78 Bestimmungen im Modell (4%); Jagdgesetz</title></rect>
+<rect class="m" x="919.2" y="590.2" width="13.2" height="13.6" fill="#8bc390"><title>Vbg. StraßenG: 3 von 71 Bestimmungen im Modell (4%); Straßengesetz</title></rect>
 <rect class="m" x="919.2" y="603.8" width="13.2" height="13.4" fill="#90c694"><title>Vbg. BestG: 2 von 70 Bestimmungen im Modell (3%); Bestattungsgesetz</title></rect>
 <rect class="m" x="919.2" y="681.0" width="13.2" height="11.5" fill="#89c18e"><title>VbgFwG: 3 von 60 Bestimmungen im Modell (5%); Feuerpolizeiordnung</title></rect>
 <rect class="m" x="932.4" y="672.0" width="11.7" height="10.8" fill="#82bb88"><title>Vbg. KBBG: 4 von 50 Bestimmungen im Modell (8%); Kinderbildungs- und -betreuungsgesetz</title></rect>
+<rect class="m" x="944.2" y="590.2" width="10.8" height="11.5" fill="#8cc391"><title>Vbg. BergfG: 2 von 49 Bestimmungen im Modell (4%); Bergführergesetz</title></rect>
+<rect class="m" x="944.2" y="694.4" width="10.8" height="9.6" fill="#67a871"><title>Vbg GVG: 10 von 41 Bestimmungen im Modell (24%); Grundverkehrsgesetz</title></rect>
 <rect class="m" x="954.9" y="631.1" width="9.8" height="9.8" fill="#82bc88"><title>Fischereigesetz: 3 von 38 Bestimmungen im Modell (8%); Fischereigesetz</title></rect>
 <rect class="m" x="964.8" y="599.6" width="8.9" height="9.1" fill="#6fad77"><title>Vorarlberger Wohnbauförderungsgesetz: 6 von 32 Bestimmungen im Modell (19%); Wohnbauförderungsgesetz</title></rect>
 <rect class="m" x="964.8" y="635.8" width="8.9" height="8.8" fill="#78b47f"><title>Vbg. KanalisationsG: 4 von 31 Bestimmungen im Modell (13%); Kanalisationsgesetz</title></rect>
@@ -2347,6 +2379,7 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1002.1" y="693.5" width="5.8" height="5.3" fill="#81bb87"><title>Verwaltungsabgabengesetz: 1 von 12 Bestimmungen im Modell (8%); Verwaltungsabgabengesetz</title></rect>
 <rect class="m" x="1074.1" y="615.6" width="5.5" height="5.5" fill="#81bb87"><title>WGAG: 1 von 12 Bestimmungen im Modell (8%); Wettterminal- und Glücksspielgeräteabgabegesetz</title></rect>
 <rect class="m" x="1013.2" y="693.6" width="5.4" height="5.2" fill="#418b4f"><title>Vbg. ZAG: 7 von 11 Bestimmungen im Modell (64%); Zweitwohnungsabgabegesetz</title></rect>
+<rect class="m" x="1062.6" y="621.1" width="4.8" height="5.3" fill="#448d52"><title>Vbg. Sammlungsgesetz: 6 von 10 Bestimmungen im Modell (60%); Sammlungsgesetz</title></rect>
 <rect class="m" x="1028.1" y="687.5" width="4.3" height="4.1" fill="#62a46c"><title>Jagdabgabegesetz: 2 von 7 Bestimmungen im Modell (29%); Jagdabgabegesetz</title></rect>
 <rect class="m" x="1028.1" y="691.6" width="4.3" height="4.1" fill="#62a46c"><title>LUmlG.: 2 von 7 Bestimmungen im Modell (29%); Landesumlagegesetz</title></rect>
 <rect class="m" x="1032.3" y="665.7" width="4.2" height="4.3" fill="#62a46c"><title>Vbg. Werktag-Öffnungszeitenverordnung: 2 von 7 Bestimmungen im Modell (29%); Werktag-Öffnungszeitenverordnung</title></rect>
@@ -2357,7 +2390,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <text x="874.2" y="586.7" font-size="12" font-weight="700" pointer-events="none">Vorarlberg · 10 161</text>
 <rect x="1096.2" y="461.0" width="97.8" height="243.0" fill="var(--zelle)"/>
 <rect class="k" x="1123.3" y="461.0" width="25.0" height="21.9" fill="var(--zelle)"><title>Dienstordnung 1994 (203 Bestimmungen)</title></rect>
-<rect class="k" x="1096.2" y="482.9" width="21.5" height="18.2" fill="var(--zelle)"><title>Wiener Jagdgesetz (145 Bestimmungen)</title></rect>
 <rect class="k" x="1159.3" y="482.9" width="18.3" height="18.2" fill="var(--zelle)"><title>Wiener Gemeindewahlordnung 1996 (123 Bestimmungen)</title></rect>
 <rect class="k" x="1177.5" y="482.9" width="16.5" height="18.2" fill="var(--zelle)"><title>Besoldungsordnung 1994 (111 Bestimmungen)</title></rect>
 <rect class="k" x="1096.2" y="501.1" width="17.7" height="16.7" fill="var(--zelle)"><title>Wiener Elektrizitätswirtschaftsgesetz 2005 (110 Bestimmungen)</title></rect>
@@ -2368,7 +2400,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="1141.9" y="517.8" width="13.7" height="13.6" fill="var(--zelle)"><title>Wiener Arbeitsmittelverordnung in der Land- und Forstwirtschaft (69 Bestimmungen)</title></rect>
 <rect class="k" x="1168.8" y="517.8" width="12.7" height="13.6" fill="var(--zelle)"><title>Wiener Gleichbehandlungsgesetz (64 Bestimmungen)</title></rect>
 <rect class="k" x="1181.5" y="517.8" width="12.5" height="13.6" fill="var(--zelle)"><title>Wiener Personalvertretungsgesetz (63 Bestimmungen)</title></rect>
-<rect class="k" x="1096.2" y="531.5" width="12.7" height="12.9" fill="var(--zelle)"><title>Wiener Kinder- und Jugendhilfegesetz 2013 (61 Bestimmungen)</title></rect>
 <rect class="k" x="1108.9" y="531.5" width="12.7" height="12.9" fill="var(--zelle)"><title>Wiener Naturschutzgesetz (61 Bestimmungen)</title></rect>
 <rect class="k" x="1121.6" y="531.5" width="12.5" height="12.9" fill="var(--zelle)"><title>Geschäftsordnung des Landtages für Wien (60 Bestimmungen)</title></rect>
 <rect class="k" x="1134.1" y="531.5" width="12.3" height="12.9" fill="var(--zelle)"><title>Wiener land- und forstwirtschaftliche Betriebsrats-Wahlordnung (59 Bestimmungen)</title></rect>
@@ -2377,12 +2408,10 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="1182.3" y="531.5" width="11.7" height="12.9" fill="var(--zelle)"><title>Wiener Sozialhilfegesetz (56 Bestimmungen)</title></rect>
 <rect class="k" x="1096.2" y="544.4" width="12.8" height="11.6" fill="var(--zelle)"><title>Gesetz über das Inverkehrbringen und den Betrieb von Heizungs-, Lüftun (55 Bestimmungen)</title></rect>
 <rect class="k" x="1108.9" y="544.4" width="11.6" height="11.6" fill="var(--zelle)"><title>Wiener Arbeitsstättenverordnung in der Land- und Forstwirtschaft (50 Bestimmungen)</title></rect>
-<rect class="k" x="1120.6" y="544.4" width="11.4" height="11.6" fill="var(--zelle)"><title>Wiener Veranstaltungsgesetz 2020 (Wr. VG) (49 Bestimmungen)</title></rect>
 <rect class="k" x="1131.9" y="544.4" width="11.2" height="11.6" fill="var(--zelle)"><title>Wiener land- und forstwirtschaftliche Betriebsrats Geschäftsordnung (48 Bestimmungen)</title></rect>
 <rect class="k" x="1143.1" y="544.4" width="10.5" height="11.6" fill="var(--zelle)"><title>Vereinbarung gemäß Art. 15a B-VG über die Harmonisierung bautechnische (45 Bestimmungen)</title></rect>
 <rect class="k" x="1153.6" y="544.4" width="10.2" height="11.6" fill="var(--zelle)"><title>Wiener Aufzugsgesetz 2006 (44 Bestimmungen)</title></rect>
 <rect class="k" x="1163.8" y="544.4" width="10.2" height="11.6" fill="var(--zelle)"><title>Unfallfürsorgegesetz 1967 (44 Bestimmungen)</title></rect>
-<rect class="k" x="1174.0" y="544.4" width="10.0" height="11.6" fill="var(--zelle)"><title>Wiener Leichen- und Bestattungsgesetz (43 Bestimmungen)</title></rect>
 <rect class="k" x="1107.4" y="556.0" width="11.2" height="10.1" fill="var(--zelle)"><title>Chancengleichheitsgesetz Wien (42 Bestimmungen)</title></rect>
 <rect class="k" x="1118.5" y="556.0" width="11.2" height="10.1" fill="var(--zelle)"><title>Wiener Tierzuchtverordnung (42 Bestimmungen)</title></rect>
 <rect class="k" x="1129.7" y="556.0" width="10.9" height="10.1" fill="var(--zelle)"><title>Wiener Museumsgesetz (41 Bestimmungen)</title></rect>
@@ -2401,7 +2430,6 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="1175.2" y="566.1" width="9.4" height="10.0" fill="var(--zelle)"><title>Wiener Heilvorkommen- und Kuranstaltengesetz (35 Bestimmungen)</title></rect>
 <rect class="k" x="1184.6" y="566.1" width="9.4" height="10.0" fill="var(--zelle)"><title>Wiener Nationalparkgesetz (35 Bestimmungen)</title></rect>
 <rect class="k" x="1096.2" y="576.2" width="10.1" height="9.1" fill="var(--zelle)"><title>Ausb. und Prüf. Diplomschi-, Diplomsnowboardlehrer, Schi-, Snowboardfü (34 Bestimmungen)</title></rect>
-<rect class="k" x="1106.2" y="576.2" width="10.1" height="9.1" fill="var(--zelle)"><title>Wiener Wohn- und Pflegeheimgesetz (34 Bestimmungen)</title></rect>
 <rect class="k" x="1116.3" y="576.2" width="10.1" height="9.1" fill="var(--zelle)"><title>Wiener Pflanzenschutzmittelgesetz (34 Bestimmungen)</title></rect>
 <rect class="k" x="1126.4" y="576.2" width="9.8" height="9.1" fill="var(--zelle)"><title>Vereinbarung Art. 15a B-VG; Inverkehrbringen von Kleinfeuerungen und Ü (33 Bestimmungen)</title></rect>
 <rect class="k" x="1136.2" y="576.2" width="9.8" height="9.1" fill="var(--zelle)"><title>Vereinbarung gemäß Art. 15a B-VG über die Zusammenarbeit im Bauwesen s (33 Bestimmungen)</title></rect>
@@ -2411,23 +2439,29 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="k" x="1184.5" y="576.2" width="9.5" height="9.1" fill="var(--zelle)"><title>Vereinbarung gemäß Art. 15a B-VG Zielsteuerung-Gesundheit (32 Bestimmungen)</title></rect>
 <rect class="k" x="1096.2" y="585.3" width="9.6" height="8.7" fill="var(--zelle)"><title>Verwaltungsgericht-Dienstrechtsgesetz (31 Bestimmungen)</title></rect>
 <rect class="m" x="1096.2" y="461.0" width="27.1" height="21.9" fill="#87bf8c"><title>WStV: 13 von 220 Bestimmungen im Modell (6%); Wiener Stadtverfassung</title></rect>
-<rect class="m" x="1148.3" y="461.0" width="24.2" height="21.9" fill="#8dc492"><title>BO für Wien: 7 von 196 Bestimmungen im Modell (4%); Bauordnung für Wien</title></rect>
+<rect class="m" x="1148.3" y="461.0" width="24.2" height="21.9" fill="#89c18e"><title>BO für Wien: 10 von 196 Bestimmungen im Modell (5%); Bauordnung für Wien</title></rect>
 <rect class="m" x="1172.4" y="461.0" width="21.6" height="21.9" fill="#9ccf9f"><title>W-BedG: 1 von 175 Bestimmungen im Modell (1%); Wiener Bedienstetengesetz</title></rect>
+<rect class="m" x="1096.2" y="482.9" width="21.5" height="18.2" fill="#90c695"><title>Wiener Jagdgesetz: 4 von 145 Bestimmungen im Modell (3%); Wiener Jagdgesetz</title></rect>
 <rect class="m" x="1117.7" y="482.9" width="21.4" height="18.2" fill="#9bce9e"><title>VBO 1995: 1 von 144 Bestimmungen im Modell (1%); Vertragsbedienstetenordnung 1995</title></rect>
 <rect class="m" x="1139.1" y="482.9" width="20.2" height="18.2" fill="#96cb9a"><title>Wr. KAG 1987: 2 von 136 Bestimmungen im Modell (1%); Wiener Krankenanstaltengesetz 1987</title></rect>
 <rect class="m" x="1148.2" y="501.1" width="16.1" height="16.7" fill="#98cd9c"><title>Wiener Landwirtschaftskammergesetz: 1 von 100 Bestimmungen im Modell (1%); Wiener Landwirtschaftskammergesetz</title></rect>
 <rect class="m" x="1179.3" y="501.1" width="14.7" height="16.7" fill="#85be8b"><title>WWFSG: 6 von 91 Bestimmungen im Modell (7%); Wiener Wohnbauförderungs- und Wohnhaussanierungsgesetz</title></rect>
 <rect class="m" x="1096.2" y="517.8" width="15.6" height="13.6" fill="#91c795"><title>Wr. AWG: 2 von 79 Bestimmungen im Modell (3%); Wiener Abfallwirtschaftsgesetz</title></rect>
 <rect class="m" x="1126.9" y="517.8" width="15.1" height="13.6" fill="#7fb986"><title>Wiener Fischereigesetz: 7 von 76 Bestimmungen im Modell (9%); Wiener Fischereigesetz</title></rect>
-<rect class="m" x="1155.6" y="517.8" width="13.3" height="13.6" fill="#86bf8c"><title>Wr. GarageG 2008: 4 von 67 Bestimmungen im Modell (6%); Wiener Garagengesetz 2008</title></rect>
+<rect class="m" x="1155.6" y="517.8" width="13.3" height="13.6" fill="#72b07a"><title>Wr. GarageG 2008: 11 von 67 Bestimmungen im Modell (16%); Wiener Garagengesetz 2008</title></rect>
+<rect class="m" x="1096.2" y="531.5" width="12.7" height="12.9" fill="#8ec593"><title>WKJHG 2013: 2 von 61 Bestimmungen im Modell (3%); Wiener Kinder- und Jugendhilfegesetz 2013</title></rect>
 <rect class="m" x="1170.6" y="531.5" width="11.7" height="12.9" fill="#79b580"><title>WMG: 7 von 56 Bestimmungen im Modell (12%); Wiener Mindestsicherungsgesetz (WMG)</title></rect>
+<rect class="m" x="1120.6" y="544.4" width="11.4" height="11.6" fill="#53985f"><title>Wr. VG: 21 von 49 Bestimmungen im Modell (43%); Wiener Veranstaltungsgesetz 2020 (Wr. VG)</title></rect>
+<rect class="m" x="1174.0" y="544.4" width="10.0" height="11.6" fill="#60a26b"><title>WLBG: 13 von 43 Bestimmungen im Modell (30%); Wiener Leichen- und Bestattungsgesetz</title></rect>
 <rect class="m" x="1184.0" y="544.4" width="10.0" height="11.6" fill="#60a26b"><title>Wiener Wettengesetz: 13 von 43 Bestimmungen im Modell (30%); Wiener Wettengesetz</title></rect>
 <rect class="m" x="1096.2" y="556.0" width="11.2" height="10.1" fill="#8ac18f"><title>Wr. WVG: 2 von 42 Bestimmungen im Modell (5%); Wasserversorgungsgesetz</title></rect>
 <rect class="m" x="1155.8" y="566.1" width="9.7" height="10.0" fill="#7bb782"><title>Wr TanzG 1996: 4 von 36 Bestimmungen im Modell (11%); Wiener Tanzschulgesetz 1996</title></rect>
+<rect class="m" x="1106.2" y="576.2" width="10.1" height="9.1" fill="#75b27d"><title>WWPG: 5 von 34 Bestimmungen im Modell (15%); Wiener Wohn- und Pflegeheimgesetz</title></rect>
 <rect class="m" x="1155.8" y="576.2" width="9.8" height="9.1" fill="#86bf8c"><title>Wr. KanalräumungsG: 2 von 33 Bestimmungen im Modell (6%); Kanalräumungs- und Kanalgebührengesetz</title></rect>
 <rect class="m" x="1105.8" y="585.3" width="9.0" height="8.7" fill="#6cab75"><title>Wr. GebrauchsabgabeG 1966: 6 von 29 Bestimmungen im Modell (21%); Gebrauchsabgabegesetz 1966</title></rect>
 <rect class="m" x="1096.2" y="594.0" width="8.6" height="8.5" fill="#61a36b"><title>WKGG: 8 von 27 Bestimmungen im Modell (30%); Wiener Kindergartengesetz</title></rect>
 <rect class="m" x="1113.0" y="594.0" width="8.3" height="8.5" fill="#4d9459"><title>WKlG 1996: 13 von 26 Bestimmungen im Modell (50%); Wiener Kleingartengesetz 1996</title></rect>
+<rect class="m" x="1154.5" y="594.0" width="8.0" height="8.5" fill="#68a871"><title>W-FWG: 6 von 25 Bestimmungen im Modell (24%); Wiener Feuerwehrgesetz</title></rect>
 <rect class="m" x="1162.4" y="594.0" width="8.0" height="8.5" fill="#63a46d"><title>Wr. UAG: 7 von 25 Bestimmungen im Modell (28%); Umweltabgabengesetz</title></rect>
 <rect class="m" x="1170.4" y="594.0" width="8.0" height="8.5" fill="#68a871"><title>Wr. TourismusförderungsG: 6 von 25 Bestimmungen im Modell (24%); Wiener Tourismusförderungsgesetz</title></rect>
 <rect class="m" x="1145.8" y="602.4" width="8.1" height="7.7" fill="#53985e"><title>Wr. BaumschutzG: 10 von 23 Bestimmungen im Modell (43%); Wiener Baumschutzgesetz</title></rect>
@@ -2442,8 +2476,10 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1129.9" y="631.0" width="5.8" height="6.0" fill="#82bc88"><title>Verwaltungsabgaben und Kommissionsgebühren: 1 von 13 Bestimmungen im Modell (8%); Verwaltungsabgaben und Kommissionsgebühren</title></rect>
 <rect class="m" x="1135.7" y="631.0" width="5.8" height="6.0" fill="#438c51"><title>WDGAG: 8 von 13 Bestimmungen im Modell (62%); Wr. Dienstgeberabgabegesetz – WDGAG</title></rect>
 <rect class="m" x="1124.0" y="637.0" width="5.8" height="5.6" fill="#549960"><title>Parkometergesetz 2006: 5 von 12 Bestimmungen im Modell (42%); Parkometergesetz 2006</title></rect>
+<rect class="m" x="1129.8" y="642.4" width="5.3" height="5.6" fill="#348144"><title>Wr. Sammlungsgesetz: 9 von 11 Bestimmungen im Modell (82%); Wiener Sammlungsgesetz</title></rect>
 <rect class="m" x="1129.8" y="681.9" width="5.3" height="5.6" fill="#7fba86"><title>WWAG: 1 von 11 Bestimmungen im Modell (9%); Wiener Wettterminalabgabegesetz</title></rect>
 <rect class="m" x="1145.8" y="642.4" width="5.4" height="5.0" fill="#569b61"><title>HAG: 4 von 10 Bestimmungen im Modell (40%); Hundeabgabegesetz</title></rect>
+<rect class="m" x="1145.1" y="647.5" width="5.0" height="4.9" fill="#52975e"><title>Wiener Hundeführscheinverordnung: 4 von 9 Bestimmungen im Modell (44%); Wiener Hundeführscheinverordnung</title></rect>
 <rect class="m" x="1140.1" y="661.7" width="4.6" height="4.7" fill="#4d9459"><title>WLSG: 4 von 8 Bestimmungen im Modell (50%); Wiener Landes-Sicherheitsgesetz – WLSG</title></rect>
 <rect class="m" x="1181.5" y="652.3" width="4.2" height="4.5" fill="#478f54"><title>Wiener Verwaltungsabgabengesetz 1985: 4 von 7 Bestimmungen im Modell (57%); Wiener Verwaltungsabgabengesetz 1985</title></rect>
 <rect class="m" x="1185.7" y="652.3" width="4.2" height="4.5" fill="#76b27d"><title>Wr GlücksspielautomatenabgabeG: 1 von 7 Bestimmungen im Modell (14%); Wiener Glücksspielautomatenabgabegesetz</title></rect>
@@ -2463,13 +2499,14 @@ text{fill:var(--text)}.s{fill:var(--sub)}.g{fill:none;stroke:var(--kreis);stroke
 <rect class="m" x="1176.1" y="700.6" width="3.2" height="3.4" fill="#4d9459"><title>Wr. Kostenbeitragsverordnung: 2 von 4 Bestimmungen im Modell (50%); Kostenbeitragsverordnung</title></rect>
 <rect class="m" x="1179.3" y="687.1" width="3.5" height="3.1" fill="#66a770"><title>Wr. Anliegerbeitrag-Einheitssatz: 1 von 4 Bestimmungen im Modell (25%); Einheitssatz des Anliegerbeitrages bei erstmaligem Anbau an eine Straße (Verkehrsfläche)</title></rect>
 <rect class="m" x="1179.3" y="690.3" width="2.9" height="2.7" fill="#5da067"><title>Wr BA-VLT-ZuschlagsabgabenG: 1 von 3 Bestimmungen im Modell (33%); Wiener Bundesautomaten- und VLT-Zuschlagsabgabengesetz</title></rect>
+<rect class="m" x="1179.3" y="695.8" width="2.9" height="2.7" fill="#3f894d"><title>Festlegung von hundeführscheinpflichtigen Hunden: 2 von 3 Bestimmungen im Modell (67%); Festlegung von hundeführscheinpflichtigen Hunden</title></rect>
 <rect class="m" x="1179.3" y="698.5" width="2.9" height="2.7" fill="#5da067"><title>WrBuG-VO: 1 von 3 Bestimmungen im Modell (33%); Ausschankzeit in Buschenschankbetrieben; Festsetzung</title></rect>
 <rect class="m" x="1182.2" y="701.3" width="2.9" height="2.7" fill="#5da067"><title>Wiener Wohnbauförderungsbeitragstarif 2018: 1 von 3 Bestimmungen im Modell (33%); Wiener Wohnbauförderungsbeitragstarif 2018</title></rect>
 <rect class="m" x="1188.1" y="693.0" width="2.9" height="2.7" fill="#3f894d"><title>WMG-VO 2019: 2 von 3 Bestimmungen im Modell (67%); Mindestsicherung in Wien (WMG-VO 2019)</title></rect>
 <rect class="g" x="1096.2" y="446.0" width="97.8" height="258.0"/>
 <text x="1100.2" y="457.5" font-size="12" font-weight="700" pointer-events="none">Wien · 8 809</text>
-<text x="12" y="720" font-size="13" font-weight="600">Anteil am Regelungsgehalt (Ziel): 13 906 von 211 249 (6,58 %), ohne Kataloge und die meisten Staatsverträge samt Geltungsbereich.</text>
-<text x="12" y="736" font-size="13" font-weight="600">Anteil an allen Bestimmungen: 13 949 von 269 475 (5,18 %) in 2 695 von 19 117 Gesetzen.</text>
-<text x="1188" y="736" font-size="11" text-anchor="end" class="s">Umfang, nicht Qualität · Quelle: RIS (CC BY 4.0), stand/, Gruppen</text>
-<text x="12" y="752" font-size="11" class="s">Darunter 3 866 Bestimmungen in 1 936 Vorschriften formal erfasster Gruppen. Ohne 55 Normen aufgehobener oder nicht mehr geltender Vorschriften.</text>
+<text x="12" y="720" font-size="13" font-weight="600">Anteil am Regelungsgehalt (Ziel): 15 137 von 211 249 (7,17 %), ohne Kataloge und die meisten Staatsverträge samt Geltungsbereich.</text>
+<text x="12" y="736" font-size="13" font-weight="600">Anteil an allen Bestimmungen: 15 180 von 269 475 (5,63 %) in 2 773 von 19 117 Gesetzen.</text>
+<text x="1188" y="736" font-size="11" text-anchor="end" class="s">Quelle: RIS (CC BY 4.0)</text>
+<text x="12" y="752" font-size="11" class="s">Darunter 3 866 Bestimmungen in 1 936 kleinen Vorschriften, die als Gruppe erfasst sind. Ohne 79 Bestimmungen, die nicht mehr gelten.</text>
 </svg>

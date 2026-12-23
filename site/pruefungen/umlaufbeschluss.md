@@ -1,18 +1,11 @@
 <!-- ABSCHNITT einleitung -->
-Ein erfundener Umlaufbeschluss einer Eigentümergemeinschaft, der Befehl, der ihn prüft, und die vollständige Ausgabe. Wie bei
-allen Seiten unter [Ausprobieren](../ausprobieren.html) erzeugt Lean die Ausgabe bei jedem Bau der Webseite neu aus der Datei;
-ändert sich das Modell, ändert sich auch diese Seite.
+Ist ein schriftlicher Beschluss der Wohnungseigentümer in Ordnung, und bis wann kann man ihn anfechten?
 
 <!-- ABSCHNITT gesetze -->
-Die Prüfung gilt dem § 24 WEG 2002 (schriftlicher Beschluss ohne Versammlung) in der Fassung, die das Modul nennt, samt den
-Rechtssätzen RS0108769 und RS0112201 des OGH. Sie sagt nicht „gültig“ oder „ungültig“, sondern was das Gesetz an den Mangel
-knüpft: Fehlt einem Wohnungseigentümer die Gelegenheit zur Äußerung, ist der Beschluss noch nicht wirksam; sonst machen
-Mängel ihn anfechtbar, binnen eines Monats ab Anschlag. Der Bericht nennt je Mangel die Norm mit RIS-Dokumentnummer, die
-Rechtsfolge und die Frist, und das Ende der Anfechtungsfrist als Datum.
+Geprüft wird nach § 24 WEG 2002 und den OGH-Rechtssätzen RS0108769 und RS0112201. Konnte sich ein Wohnungseigentümer nicht äußern, ist der Beschluss noch nicht wirksam. Andere Mängel machen ihn anfechtbar, binnen eines Monats ab Anschlag.
 
 <!-- ABSCHNITT formular_text -->
-Die Hausverwaltung der Eigentümergemeinschaft Mustergasse 12 (erfunden) schickt einen „knappen“ Vorschlag zur Erhöhung der
-Rücklage und schlägt das Ergebnis an:
+Die Hausverwaltung der Mustergasse 12 (erfunden) schlägt eine höhere Rücklage vor und hängt das Ergebnis aus:
 
 <!-- ABSCHNITT lean_text -->
 Geprüft wird dieser Wert (`UmlaufEntwurf`); der Text oben entsteht aus ihm (`formularText`), jedes Feld, das die Prüfung liest,
@@ -35,15 +28,15 @@ dem Gesetzestext aus Abs 6 ergibt, bildet das Modell nicht ab.
 
 <!-- ABSCHNITT bericht_4 -->
 Ohne Anschlag im Haus gibt es kein Fristende: Die Frist des § 24 Abs 6 WEG beginnt nicht zu laufen (der Bericht sagt es in der
-dritten Zeile und beim Mangel). Der Satz `ohne_anschlag_keine_frist` gilt für jeden Entwurf.
+dritten Zeile und beim Mangel).
 
 <!-- ABSCHNITT bericht_5 -->
-Die übrigen drei Mängel des Prüfers (Satz `beispiel_uebrige_maengel`): Ein Stimmrechtsausschluss in eigener Sache (§ 24 Abs 3 WEG) wurde
+Die übrigen drei Mängel des Prüfers: Ein Stimmrechtsausschluss in eigener Sache (§ 24 Abs 3 WEG) wurde
 missachtet, der Beschluss wurde nicht übersandt, und die Bekanntmachung nennt den Tag des Anschlags nicht (§ 24 Abs 5 WEG). Zusammen mit den Berichten oben kommt jede
 Art von Mangel einmal vor.
 
 <!-- ABSCHNITT nachwort -->
-## 4. Was sich ändern lässt
+### Selbst ändern
 
 Man legt eine Datei an, die `AustrianLawLean.Pruefungen.Umlaufbeschluss` importiert, `musterUmlaufbeschluss` mit
 `{ musterUmlaufbeschluss with … }` abwandelt und `bericht` aufruft. Die Sätze am Ende von `Pruefungen/Umlaufbeschluss.lean`
