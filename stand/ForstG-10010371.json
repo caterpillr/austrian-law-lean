@@ -15,7 +15,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ForstG/Wald.lean",
-        "AustrianLawLean/ForstG/WaldAllaussagen.lean"
+        "AustrianLawLean/ForstG/WaldAllaussagen.lean",
+        "AustrianLawLean/ForstG/Waldboden.lean"
       ],
       "notiz": "Fassung seit 17.11.2023: Waldbegriff, Mindestgröße 1 000 m² und 10 m Breite, Ausnahmen"
     },
@@ -30,9 +31,14 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/ForstG/Wald.lean",
-        "AustrianLawLean/ForstG/WaldAllaussagen.lean"
+        "AustrianLawLean/ForstG/WaldAllaussagen.lean",
+        "AustrianLawLean/ForstG/Waldboden.lean"
       ],
-      "notiz": "Fassung seit 16.7.2004: Neubewaldung durch Naturverjüngung und Aufforstung"
+      "notiz": "Fassung seit 16.7.2004: Neubewaldung durch Naturverjüngung und Aufforstung",
+      "historisch": [
+        "NOR12132133",
+        "NOR40029260"
+      ]
     },
     {
       "kurz": "ForstG",
@@ -156,6 +162,20 @@
         "AustrianLawLean/ForstG/Betreten.lean"
       ],
       "notiz": "Fassung seit 17.11.2023: Strafen Abs 1 (7 270 / 3 630 / 360 Euro), Abs 3 (150 / 730 / 3 630 Euro), Pilze über 2 kg pro Tag"
+    },
+    {
+      "kurz": "ForstG",
+      "gesetzesnummer": "10010371",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR40029341",
+      "hash": "sha256:dc9b43987af18c27c5916c1fa72da0755ee3aaf41264bea2be7b88751231e440",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/ForstG/Wiederbewaldung.lean"
+      ],
+      "notiz": "nur Abs 1 lit a zitiert"
     }
   ],
   "judikatur": [
@@ -187,6 +207,38 @@
       "gericht": "Vwgh",
       "dateien": [
         "AustrianLawLean/ForstG/WiederbewaldungAllaussagen.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ForstG 1975 §82",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ForstG/Wiederbewaldung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ForstG 1975 §1a",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ForstG/Waldboden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ForstG 1975 §1 Abs2",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ForstG/Waldboden.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "ForstG 1975 §1 Abs3",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/ForstG/Waldboden.lean"
       ]
     }
   ]

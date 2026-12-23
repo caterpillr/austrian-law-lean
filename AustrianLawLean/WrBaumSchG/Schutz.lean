@@ -297,4 +297,67 @@ example :
     verboten .ja (.beschaedigen .ja) = .ja := by
   decide
 
+/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948)
+
+Das sind Aussagen über das Modell, nicht über das Recht. -/
+
+/-- Ist bei allen fünf Ausnahmegründen entschieden, ob sie zutreffen, ändert keine Verfeinerung die Lage
+    (`Grundlagen.WertungSchnittstelle.EntschiedenMaximal`). -/
+theorem ausnahmen_entschiedenMaximal : Grundlagen.WertungSchnittstelle.EntschiedenMaximal Ausnahmen := by
+  refine ⟨fun x => ?_, fun x y hx hxy => ?_⟩
+  · exact ⟨Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _⟩
+  obtain ⟨x0, x1, x2, x3, x4⟩ := x
+  obtain ⟨y0, y1, y2, y3, y4⟩ := y
+  obtain ⟨d0, d1, d2, d3, d4⟩ := hx
+  obtain ⟨h0, h1, h2, h3, h4⟩ := hxy
+  obtain rfl : y0 = x0 := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ d0 h0
+  obtain rfl : y1 = x1 := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ d1 h1
+  obtain rfl : y2 = x2 := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ d2 h2
+  obtain rfl : y3 = x3 := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ d3 h3
+  obtain rfl : y4 = x4 := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ d4 h4
+  rfl
+
+/-- Die Umkehrung dazu: Entschieden ist `Ausnahmen` genau dann, wenn keine Verfeinerung etwas ändert. Damit ist
+    `Entschieden` nach beiden Seiten festgelegt. -/
+theorem ausnahmen_entschieden_gdw (x : Ausnahmen) :
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden x ↔ ∀ y, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert x y → y = x := by
+  refine ⟨fun h y hy => ausnahmen_entschiedenMaximal.2 x y h hy, fun h => ?_⟩
+  have ne : ∀ {w : Wertung}, Grundlagen.WertungSchnittstelle.entscheideWertung w .ja = w → w ≠ .offen := by
+    intro w hw ho; subst ho; exact absurd hw (by decide)
+  have he := h ⟨(Grundlagen.WertungSchnittstelle.entscheideWertung x.wald .ja),
+      (Grundlagen.WertungSchnittstelle.entscheideWertung x.baumschule .ja),
+      (Grundlagen.WertungSchnittstelle.entscheideWertung x.wasserrecht .ja),
+      (Grundlagen.WertungSchnittstelle.entscheideWertung x.landwirtschaft .ja),
+      (Grundlagen.WertungSchnittstelle.entscheideWertung x.kleingarten .ja)⟩
+    ⟨Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩
+  exact ⟨ne (congrArg Ausnahmen.wald he), ne (congrArg Ausnahmen.baumschule he), ne (congrArg Ausnahmen.wasserrecht he),
+    ne (congrArg Ausnahmen.landwirtschaft he), ne (congrArg Ausnahmen.kleingarten he)⟩
+
+/-- Sind alle fünf Ausnahmegründe entschieden, ist auch entschieden, ob keiner zutrifft (§ 1 Abs 2 Z 1, 2, 4, 5, 6). -/
+theorem keinAusnahmegrund_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig keinAusnahmegrund := by
+  rintro ⟨a, b, c, d, e⟩ ⟨ha, hb, hc, hd, he⟩
+  show keinAusnahmegrund ⟨a, b, c, d, e⟩ ≠ .offen
+  simp only at ha hb hc hd he
+  revert ha hb hc hd he
+  cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
+
+/-- Nicht-Leerheit: Die Lage ohne Ausnahmegrund ist entschieden. -/
+example : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden Ausnahmen.keine :=
+  ⟨by decide, by decide, by decide, by decide, by decide⟩
+
+/-- Anwendung: An entschiedenen Daten ändert keine Verfeinerung etwas. -/
+example (y : Ausnahmen) (h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert
+    Ausnahmen.keine y) :
+    y = Ausnahmen.keine :=
+  (ausnahmen_entschieden_gdw _).1 ⟨by decide, by decide, by decide, by decide, by decide⟩ y h
+
+/-- Anwendung: Für entschiedene Daten ist das Ergebnis entschieden. -/
+example : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (keinAusnahmegrund
+    Ausnahmen.keine) :=
+  keinAusnahmegrund_vollstaendig _ ⟨by decide, by decide, by decide, by decide, by decide⟩
+
 end AustrianLawLean.WrBaumSchG.Schutz

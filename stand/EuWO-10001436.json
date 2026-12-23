@@ -237,6 +237,19 @@
       "dateien": [
         "AustrianLawLean/EuWO/Wahlvorschlag.lean"
       ]
+    },
+    {
+      "kurz": "EuWO",
+      "gesetzesnummer": "10001436",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR12015733",
+      "hash": "sha256:8162e0af79934a11c22f04a2ab6a59ac3a25ce72e35bee01a4a8db341c6576b1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EuWO/Wahlvorschlag.lean"
+      ]
     }
   ]
 }

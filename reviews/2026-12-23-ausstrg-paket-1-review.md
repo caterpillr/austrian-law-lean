@@ -217,3 +217,7 @@ Zusatzfrage 2: `UbG.Fristen` nimmt `Grundlagen.Fristende.argKalender` und `ARG.F
 
 * Kein Gate, kein Vollbau, kein Link-Check der Website.
 * 10 Ob 67/24m (§ 6 Abs 3) nicht im Volltext gelesen.
+
+## Gate
+
+23. Dezember 2026, Stand `b4447ac2`: `verify/gate.sh` mit allen Spalten grün; die Negativkontrollen sind übersprungen (kein Prüfcode geändert).
