@@ -307,7 +307,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/EO/Einmalig291d.lean",
-        "AustrianLawLean/StVG/BedingteEntlassung.lean"
+        "AustrianLawLean/StVG/BedingteEntlassung.lean",
+        "AustrianLawLean/StVG/Entlassung.lean"
       ],
       "notiz": "Entlassung; nur Abs 3 (Zuschuss für Strafen über drei Monate) zitiert"
     },

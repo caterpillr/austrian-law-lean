@@ -201,7 +201,7 @@ Geänderte Module samt Aufrufern mit `--wfail` gebaut; Quellen, Zitate, Hinweise
 
 ### Offen (nicht Teil der Befunde)
 
-* § 156 Abs 2 Satz 2 (Strafzeit bis ein Monat: Untersuchung vor der Entlassung nur bei offenbarer Krankheit, Verletzung oder Schwangerschaft) begrenzt `vorEntlassungUntersuchen`; die Funktion nimmt keine Strafzeit entgegen.
-* §§ 146 (über drei Monate, § 154) und 135 (bis drei Monate nicht, § 153 Abs 2) haben Strafzeitgrenzen, die die Funktionen dazu nicht entgegennehmen.
-* § 134 steht nicht unter den in § 153 Abs 1 genannten Bestimmungen; die Funktionen dazu nehmen keine Strafzeit entgegen.
+Danach ergänzt:
 
+* `vorEntlassungUntersuchen` nimmt jetzt die Strafzeit entgegen und beachtet § 156 Abs 2 Satz 2 (`stvgUntersuchungVorEntlassung`).
+* Die Köpfe von `Entlassung` und `Klassifizierung` nennen die Strafzeitgrenzen zu den §§ 134, 135 und 146.

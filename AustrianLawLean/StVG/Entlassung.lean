@@ -4,9 +4,9 @@ import AustrianLawLean.StVG.BedingteEntlassung
 /-!
 # Entlassungskonferenz, Vorbereitung der Entlassung, Entlassung, Berufsausbildung (§§ 144a, 146, 149, 150a StVG)
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, StVG (Gesetzesnummer `10002135`): § 144a (`NOR40235961`), § 146 (`NOR40281238`), seit 1. November 2026, davor `NOR12028308`, § 149 (`NOR40180956`), § 150a (`NOR12037154`).
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, StVG (Gesetzesnummer `10002135`): § 144a (`NOR40235961`), § 146 (`NOR40281238`), seit 1. November 2026, davor `NOR12028308`, § 149 (`NOR40180956`), § 150a (`NOR12037154`), § 156 (`NOR40269745`).
 
-§ 144a gilt seit 1. Jänner 2022 (§ 181 Abs 30), § 149 Abs 5 seit 1. Juni 2016 (§ 181 Abs 28). § 146 Abs 2 erhielt zum 1. November 2026 den Satz über die Datenübermittlung (§ 181 Abs 34); der ältere Wortlaut ist ab 1. Jänner 2011 gelesen. Davor gibt das Modul zu diesen Regeln keine Antwort. Bei Strafzeit bis 18 Monate gelten die §§ 147 bis 152b dem Sinne nach (§ 153 Abs 1); § 149 Abs 1 gilt nach § 153 Abs 1 also auch bis 18 Monate ohne Untergrenze. § 146 gilt bei Strafzeit über drei Monaten (§ 154, `StVG.Vollzugsformen.vorbereitungPflicht`); die Funktionen dazu nehmen diese Strafzeit nicht entgegen.
+§ 144a gilt seit 1. Jänner 2022 (§ 181 Abs 30), § 149 Abs 5 seit 1. Juni 2016 (§ 181 Abs 28). § 146 Abs 2 erhielt zum 1. November 2026 den Satz über die Datenübermittlung (§ 181 Abs 34); der ältere Wortlaut ist ab 1. Jänner 2011 gelesen. Davor gibt das Modul zu diesen Regeln keine Antwort. Bei Strafzeit bis 18 Monate gelten die §§ 147 bis 152b dem Sinne nach (§ 153 Abs 1); § 149 Abs 1 gilt nach § 153 Abs 1 also auch bis 18 Monate ohne Untergrenze. § 146 gilt bei Strafzeit über drei Monaten (§ 154, `StVG.Vollzugsformen.vorbereitungPflicht`); die Funktionen dazu nehmen diese Strafzeit nicht entgegen. Bis zu einem Monat Strafzeit schränkt § 156 Abs 2 Satz 2 die ärztliche Untersuchung vor der Entlassung ein (`vorEntlassungUntersuchen`).
 
 Zitate:
 * **§ 144a StVG:**
@@ -37,6 +37,7 @@ Zitate:
   * § 149 Abs 5 Satz 2: „Die Verständigung hat der Anstaltsleiter zu veranlassen.“
 * **§ 150a StVG:**
   * § 150a: „Verurteilten, die in einer in der Haft begonnenen oder fortgesetzten Berufsausbildung (§ 48) einen zufriedenstellenden Fortschritt erzielt haben, kann nach ihrer Entlassung Gelegenheit gegeben werden, die Berufsausbildung bis zum vorgesehenen Abschluß in der Anstalt fortzusetzen.“
+* **§ 156 Abs 2 Satz 2 StVG:** „Sie sind im Übrigen vor der Entlassung nur dann ärztlich zu untersuchen, wenn sie offenbar krank, verletzt oder schwanger sind.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -78,7 +79,7 @@ open AustrianLawLean.AVG.Fristen (Tag)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StVG.PflichtenGefangener (Folge)
 open AustrianLawLean.StVG.Geltung
-open AustrianLawLean.StVG.Strafzeit (Vollzug)
+open AustrianLawLean.StVG.Strafzeit (Strafzeit Vollzug)
 open AustrianLawLean.StVG.BedingteEntlassung (Stufe stufe)
 
 def standP144a : Datum := ⟨2022, 1, 1⟩
@@ -177,9 +178,12 @@ def merkblattInhalte (bedingteEntlassung : Bool) : List Merkblattinhalt :=
 @key p149/abs2/satz2 -/
 def beiEntlassungDurchsuchen (entlassung : Bool) : Folge := Folge.angeordnet (Wertung.ofBool entlassung)
 
-/-- § 149 Abs 3: Vor der Entlassung ärztlich untersuchen.
-@key p149/abs3 -/
-def vorEntlassungUntersuchen (vorDerEntlassung : Bool) : Folge := Folge.angeordnet (Wertung.ofBool vorDerEntlassung)
+/-- § 149 Abs 3: Vor der Entlassung ärztlich untersuchen. Beträgt die Strafzeit nicht mehr als einen Monat, nur wer offenbar krank, verletzt oder schwanger ist (§ 156 Abs 2 Satz 2).
+@key p149/abs3
+@key p156/abs2/satz2 -/
+def vorEntlassungUntersuchen (strafzeit : Strafzeit) (vorDerEntlassung : Bool) (offenbarKrankVerletztOderSchwanger : Wertung) : Folge :=
+  Folge.angeordnet (Wertung.und (Wertung.ofBool vorDerEntlassung)
+    (if strafzeit.uebersteigt 1 then .ja else offenbarKrankVerletztOderSchwanger))
 
 /-- § 149 Abs 4: Die Sicherheitsbehörde des künftigen Aufenthaltsortes verständigen.
 @key p149/abs4 -/
@@ -250,8 +254,13 @@ theorem stvgEntlassungMerkblatt :
       ∧ merkblattInhalte false = [.fortdauerndeRechtsnachteile, .verpflichtungen]
       ∧ merkblattInhalte true = [.fortdauerndeRechtsnachteile, .verpflichtungen, .widerrufsgruende]
       ∧ beiEntlassungDurchsuchen true = .besteht ∧ beiEntlassungDurchsuchen false = .nichtGeregelt
-      ∧ vorEntlassungUntersuchen true = .besteht ∧ vorEntlassungUntersuchen false = .nichtGeregelt
       ∧ sicherheitsbehoerdeVerstaendigen true = .besteht ∧ sicherheitsbehoerdeVerstaendigen false = .nichtGeregelt := by decide
+
+/-- § 149 Abs 3 mit § 156 Abs 2 Satz 2: Bei genau einem Monat Strafzeit nur bei offenbarem Anlass, ab einem Tag mehr immer. -/
+theorem stvgUntersuchungVorEntlassung :
+    vorEntlassungUntersuchen ⟨1, 1⟩ true .nein = .besteht ∧ vorEntlassungUntersuchen ⟨1, 0⟩ true .nein = .nichtGeregelt
+      ∧ vorEntlassungUntersuchen ⟨1, 0⟩ true .ja = .besteht ∧ vorEntlassungUntersuchen ⟨0, 14⟩ true .offen = .offen
+      ∧ vorEntlassungUntersuchen ⟨12, 0⟩ false .ja = .nichtGeregelt := by decide
 
 /-- § 149 Abs 5 und § 150a. -/
 theorem stvgOpferVerstaendigung :

@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, StVG (Gesetzesnummer `10002135`): § 134 (`NOR40281236`), seit 1. November 2026, davor `NOR40203109`, § 135 (`NOR40281237`), seit 1. November 2026, davor `NOR40203110`.
 
-Nach §§ 134 und 135 geändert zum 1. November 2026 (§ 181 Abs 34): die Bezeichnung des Ministeriums und der neue § 135 Abs 4 (Vollzugsplan an das Vollzugsgericht; der frühere Abs 4 ist Abs 5). Der ältere Wortlaut des § 135 ist ab 1. Jänner 2011 gelesen; davor gibt das Modul zu Abs 4 keine Antwort. Für die übrigen Regeln rechnet das Modul den heutigen Text; wer das Ministerium früher war (Vollzugsdirektion bis 2015), ist nicht gerechnet. § 135 Abs 1 bis 3 gilt sinngemäß auch bei Strafzeit über drei Monaten (§ 153 Abs 2).
+Nach §§ 134 und 135 geändert zum 1. November 2026 (§ 181 Abs 34): die Bezeichnung des Ministeriums und der neue § 135 Abs 4 (Vollzugsplan an das Vollzugsgericht; der frühere Abs 4 ist Abs 5). Der ältere Wortlaut des § 135 ist ab 1. Jänner 2011 gelesen; davor gibt das Modul zu Abs 4 keine Antwort. Für die übrigen Regeln rechnet das Modul den heutigen Text; wer das Ministerium früher war (Vollzugsdirektion bis 2015), ist nicht gerechnet. Für Strafzeiten bis 18 Monate nennt § 153 Abs 1 den § 134 nicht; das Modul rechnet ihn für längere. § 135 Abs 1 bis 3 gilt sinngemäß auch bei Strafzeit über drei Monaten (§ 153 Abs 2). Die Funktionen nehmen die Strafzeit nicht entgegen; sie setzen voraus, dass diese Schwellen überschritten sind.
 
 Zitate:
 * **§ 134 StVG:**
