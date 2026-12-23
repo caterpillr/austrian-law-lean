@@ -287,7 +287,7 @@ def durchfuehrung (anmeldebeduerftig : Bool) (st : Stand) : Durchfuehrung :=
       | none => false
     if st.verzicht || abgelaufen then (if st.zusage then .nurMitAuflagen else .frei) else .verboten
 
-/-- Beispiele zur Antragsfrist (Mittwoch, 6. Jänner 2027 ist ein Feiertag, Heilige Drei Könige; Kalender `UbG.Fristen.kalenderFrist`): Anmeldung am Dienstag,
+/-- Beispiele zur Antragsfrist (Mittwoch, 6. Jänner 2027 ist ein Feiertag, Heilige Drei Könige; Kalender `AussStrG.Fristen`, `Regel.zpo126`): Anmeldung am Dienstag,
     5. Jänner 2027, vergebührt am selben Tag: vier Wochen enden am Dienstag, 2. Februar 2027. Vergebührung erst am Freitag, 8. Jänner 2027: Frist beginnt am 8. Jänner, Ende Freitag,
     5. Februar 2027. Noch nicht vergebührt: keine Frist. Begehren des Anmelders am 20. Jänner 2027: sechs Wochen, Ende Dienstag, 16. Februar 2027. Begehren nach
     Ablauf der Grundfrist (3. Februar): die Frist bleibt bei vier Wochen. -/

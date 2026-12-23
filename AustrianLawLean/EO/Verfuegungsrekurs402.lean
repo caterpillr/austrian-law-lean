@@ -2,6 +2,7 @@ import AustrianLawLean.EO.Verfuegungsgericht387
 import AustrianLawLean.EO.Rekurs65
 import AustrianLawLean.ZPO.Revisionsrekurs526
 import AustrianLawLean.ZPO.Bevollmaechtigte34
+import AustrianLawLean.AussStrG.Vertretung
 
 /-!
 # Rekurs im Verfahren über einstweilige Verfügungen (§ 402 EO)
@@ -293,10 +294,10 @@ inductive Instanz402 where
     * @key 10001700/p402/abs3a -/
 def vertretung402 (ausserstreitAnspruch : Bool) (i : Instanz402) (befreitNachAbs3 : Bool) : Ausgang :=
   if !ausserstreitAnspruch then .nichtGeregelt
-  else if befreitNachAbs3 then .ausgeschlossen
-  else match i with
-    | .rekurs => .nichtGeregelt
-    | .revisionsrekurs => .besteht
+  else AussStrG.Vertretung.vertretungspflicht6
+    (match i with
+     | .rekurs => .rekurs
+     | .revisionsrekurs => .revisionsrekurs) befreitNachAbs3
 
 /-- Wer im Rechtsmittelverfahren auftritt. -/
 inductive Vertreter402 where
@@ -312,10 +313,11 @@ inductive Vertreter402 where
     * @key 10001700/p402/abs3a -/
 def vertreterBefugt402 (ausserstreitAnspruch gegenueberstehendeAntraege : Bool) (v : Vertreter402) : Ausgang :=
   if !ausserstreitAnspruch then .nichtGeregelt
-  else match v with
-    | .rechtsanwalt => .nichtGeregelt
-    | .notar => if gegenueberstehendeAntraege then .ausgeschlossen else .nichtGeregelt
-    | .andere => .ausgeschlossen
+  else AussStrG.Vertretung.vertreterBefugt6 .rekurs (.sonstiges gegenueberstehendeAntraege)
+    (match v with
+     | .rechtsanwalt => .rechtsanwalt
+     | .notar => .notar
+     | .andere => .andere)
 
 /-- **§ 402 Abs 4 mit §§ 78 und 65 EO:** Im Übrigen gelten die Bestimmungen über das Exekutionsverfahren: die Zulässigkeit des Rekurses rechnet `rekurs65`.
     * @key 10001700/p402/abs4 -/

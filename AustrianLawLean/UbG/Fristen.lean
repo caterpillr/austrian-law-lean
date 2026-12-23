@@ -1,4 +1,5 @@
 import AustrianLawLean.BAO.Fristen
+import AustrianLawLean.AussStrG.Fristen
 
 /-!
 # Unterbringung und Heimaufenthalt: Fristrechnung im gerichtlichen Verfahren (§§ 125, 126 ZPO sinngemäß)
@@ -10,8 +11,8 @@ dieses Pakets dieselben Dokumentnummern; eine kundgemachte künftige Fassung gib
 
 Das Unterbringungsgesetz und das Heimaufenthaltsgesetz nennen viele Fristen („binnen vier Tagen“, „14 Tagen ab
 Zustellung“, „drei Monate ab Beginn“), aber keine Berechnung. Sie erklären das Außerstreitgesetz für anwendbar (§ 12 Abs 2
-UbG, § 11 Abs 3 HeimAufG), und dieses ordnet für Fristen die Zivilprozessordnung an (§ 23 Abs 1 AußStrG). Dieses Hilfsmodul legt
-danach die Berechnung fest, die alle Module von AP 135 (`UbG.Voraussetzungen`, `UbG.Aufnahme`, `UbG.Kontrolle`, `UbG.Fortdauer`,
+UbG, § 11 Abs 3 HeimAufG), und dieses ordnet für Fristen die Zivilprozessordnung an (§ 23 Abs 1 AußStrG). Dieses Hilfsmodul rechnet
+mit der Fristberechnung des § 23 AußStrG (`AussStrG.Fristen`) und legt danach die Fristen fest, die alle Module von AP 135 (`UbG.Voraussetzungen`, `UbG.Aufnahme`, `UbG.Kontrolle`, `UbG.Fortdauer`,
 `UbG.Entlassung`, `UbG.Beschraenkung`, `HeimAufG.Freiheitsbeschraenkung`, `HeimAufG.Gericht`) benutzen.
 
 Zitate:
@@ -46,7 +47,7 @@ Fristregeln der ZPO im Außerstreitverfahren des UbG und des HeimAufG im Einzeln
   erklärt die Bestimmungen der ZPO über die Fristen (ausgenommen § 222 ZPO, die Hemmung der Notfristen im Rekursverfahren vom 15. Juli bis 17. August und vom 24. Dezember bis 6. Jänner) für sinngemäß anwendbar. Das Modell wendet
   die §§ 125 und 126 ZPO an: Der Tag des Ereignisses wird nicht mitgerechnet, und fällt das Ende auf einen Samstag, Sonntag, Feiertag oder Karfreitag, ist der
   nächste andere Tag der letzte Tag. Lesart bleibt nur das „sinngemäß“ im Einzelnen (etwa für Fristen des Gerichts, siehe unten, und für Höchstdauern, die keine
-  Fristen für eine Handlung sind). Anders als das AVG kennt die ZPO den 24. Dezember nicht als freien Tag; `kalenderFrist` führt ihn deshalb nicht. Eine Hemmung
+  Fristen für eine Handlung sind). Anders als das AVG kennt die ZPO den 24. Dezember nicht als freien Tag (`AussStrG.Fristen`, `Regel.zpo126`). Eine Hemmung
   in diesen Zeiten gibt es nach § 23 Abs 1 AußStrG nicht (§ 222 ZPO ist ausgenommen), das Modell hemmt nichts.
 * Die Verschiebung wird auch auf Fristen des Gerichts („binnen vier Tagen“) angewendet; der Wortlaut des § 126 ZPO spricht von „gesetzlichen und
   richterlichen Fristen“. Ohne Verschiebung ist der rechnerische Endtag das Ende (`rohEnde`); `fristende_nie_frueher` zeigt, dass die Verschiebung nie kürzt.
@@ -57,8 +58,8 @@ Fristregeln der ZPO im Außerstreitverfahren des UbG und des HeimAufG im Einzeln
 
 ## Nicht modelliert
 
-* Stunden und Uhrzeiten, Postlauf (die Übergabe an einen Zustelldienst), Wiedereinsetzung, Verlängerung richterlicher Fristen, Feiertage außerhalb der Jahre 2026
-  und 2027.
+* Stunden und Uhrzeiten, Postlauf (die Übergabe an einen Zustelldienst), Wiedereinsetzung, Verlängerung richterlicher Fristen, gesetzliche Feiertage außerhalb der Jahre 2026
+  und 2027 (der Karfreitag wird für jedes Jahr berechnet).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -68,13 +69,6 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.UbG.Fristen
 
 open AustrianLawLean.AVG.Fristen
-
-/-- Beispielkalender nach § 126 ZPO für die Jahre 2026 und 2027: Samstag und Sonntag sowie die gesetzlichen Feiertage und der
-    Karfreitag, aber ohne den 24. Dezember (den kennt das AVG, nicht die ZPO). Gebildet aus `AVG.Fristen.kalender2026` durch Streichen der
-    beiden 24. Dezember. -/
-def kalenderFrist : Kalender where
-  freieTage := kalender2026.freieTage.filter fun t => t != tagNr 2026 12 24 && t != tagNr 2027 12 24
-  keineFeiertage := [tagNr 2026 4 3, tagNr 2027 3 26]
 
 /-- Kalender für „Werktag“ im Sinn des § 10 Abs 3 UbG: Montag bis Freitag ohne gesetzliche Feiertage. Der Karfreitag und der 24. Dezember sind
     keine gesetzlichen Feiertage und bleiben Werktage. -/
@@ -86,18 +80,18 @@ def kalenderWerktag : Kalender where
     mit): `ereignis + n`. Ohne Verschiebung nach § 126 Abs 2 ZPO. -/
 def rohEnde (ereignis : Tag) (n : Nat) : Tag := ereignis + n
 
-/-- Das Ende einer nach `n` Tagen bestimmten Frist (§ 125 Abs 1, § 126 Abs 2 ZPO): der rechnerische Endtag, bei einem freien Tag der nächste andere Tag. -/
+/-- Das Ende einer nach `n` Tagen bestimmten Frist: die Fristberechnung des § 23 AußStrG (`AussStrG.Fristen.tagesfrist23`), im Beispielkalender 2026/2027. -/
 def fristendeTage (ereignis : Tag) (n : Nat) : Tag :=
-  fristEndeTage kalenderFrist ereignis n
+  AussStrG.Fristen.tagesfrist23 Grundlagen.Fristende.kalender2026 ereignis n
 
-/-- Das Ende einer nach `n` Wochen bestimmten Frist (§ 125 Abs 2, § 126 Abs 2 ZPO): derselbe Wochentag `n` Wochen später, bei einem freien Tag der nächste andere Tag. -/
+/-- Das Ende einer nach `n` Wochen bestimmten Frist (`AussStrG.Fristen.wochenfrist23`): derselbe Wochentag `n` Wochen später, bei einem freien Tag der nächste andere Tag. -/
 def fristendeWochen (beginn : Tag) (n : Nat) : Tag :=
-  fristEndeWochen kalenderFrist beginn n
+  AussStrG.Fristen.wochenfrist23 Grundlagen.Fristende.kalender2026 beginn n
 
-/-- Das Ende einer nach `n` Monaten bestimmten Frist (§ 125 Abs 2, § 126 Abs 2 ZPO): derselbe Tag im Zielmonat (fehlt er, der letzte Tag des Monats),
+/-- Das Ende einer nach `n` Monaten bestimmten Frist (`AussStrG.Fristen.monatsfrist23`): derselbe Tag im Zielmonat (fehlt er, der letzte Tag des Monats),
     bei einem freien Tag der nächste andere Tag. -/
 def fristendeMonate (beginn : Datum) (n : Nat) : Tag :=
-  fristEndeMonate kalenderFrist beginn n
+  AussStrG.Fristen.monatsfrist23 Grundlagen.Fristende.kalender2026 beginn n
 
 /-- Der nächste Werktag (Montag bis Freitag, ohne gesetzliche Feiertage) nach dem Tag `t`: Hilfsrechnung für „den auf das Verlangen folgenden Werktag“
     (§ 10 Abs 3 UbG) und für Eingänge nach Ende der Amtsstunden (siehe `UbG.Kontrolle`). -/
@@ -106,13 +100,13 @@ def naechsterWerktag (t : Tag) : Tag :=
 
 /-- Das Verschieben macht keine Frist kürzer: das Fristende liegt nie vor dem rechnerischen Endtag (Nichtverkürzung durch § 126 Abs 2 ZPO). -/
 theorem fristende_nie_frueher (ereignis n : Nat) : rohEnde ereignis n ≤ fristendeTage ereignis n :=
-  verschiebe_nie_frueher kalenderFrist maxVerschiebung _
+  Grundlagen.Fristende.verschiebeP_nie_frueher _ maxVerschiebung _
 
 /-- Eine längere Frist endet nie früher: Beginnen zwei Fristen am selben Tag, so endet die mit mehr Tagen nicht vor der mit weniger (das Verschieben ist
-    monoton, `BAO.Fristen.verschiebe_mono`). -/
+    monoton, `Grundlagen.Fristende.verschiebeP_mono`). -/
 theorem fristende_tage_mono (ereignis : Nat) {m n : Nat} (h : m ≤ n) :
     fristendeTage ereignis m ≤ fristendeTage ereignis n :=
-  BAO.Fristen.verschiebe_mono kalenderFrist maxVerschiebung _ _ (by omega)
+  Grundlagen.Fristende.verschiebeP_mono _ maxVerschiebung _ _ (by simpa [AussStrG.Fristen.tagesfrist23] using Nat.add_le_add_left h ereignis)
 
 /-- Der nächste Werktag liegt nach dem Ausgangstag. -/
 theorem naechsterWerktag_gt (t : Nat) : t < naechsterWerktag t :=
@@ -130,5 +124,8 @@ theorem fristende_beispiele :
     naechsterWerktag (tagNr 2027 1 5) = tagNr 2027 1 7 ∧
     fristendeTage (tagNr 2026 12 21) 3 = tagNr 2026 12 24 := by
   decide
+
+/-- Wochenfrist: Freitag 1. Jänner 2027 plus eine Woche ist Freitag 8. Jänner. -/
+theorem fristende_wochen_beispiel : fristendeWochen (tagNr 2027 1 1) 1 = tagNr 2027 1 8 := by decide
 
 end AustrianLawLean.UbG.Fristen
