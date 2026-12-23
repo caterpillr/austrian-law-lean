@@ -89,12 +89,18 @@ structure Ausnahmen where
   /-- lit d: Kostenbeitrag nach bundesgesetzlichen Regelungen. -/
   bundesrecht : Bool
 
-/-- Eine der Ausnahmen liegt vor. -/
+/-- Eine der Ausnahmen liegt vor.
+@key 20000190/p41a/abs2 -/
 def Ausnahmen.befreit (a : Ausnahmen) : Wertung :=
   Wertung.oder (Wertung.ofBool (a.organspende || a.mutterschaft || a.rezeptgebuehrBefreit || a.bundesrecht))
     a.sonstSchutzbeduerftig
 
-/-- Der Beitrag für die Tage eines Kalenderjahres. § 41a Abs 8: nicht für unter 18-Jährige. -/
+/-- Der Beitrag für die Tage eines Kalenderjahres. § 41a Abs 8: nicht für unter 18-Jährige.
+@key 20000190/p41a/abs8
+@nicht-modelliert 20000190/p41a/abs3: weiterer Beitrag von 1,45 Euro.
+@nicht-modelliert 20000190/p41a/abs4: weiterer Beitrag von 0,73 Euro.
+@nicht-modelliert 20000190/p41a/abs5: Einbringung und Vorauszahlung; die Regel zur Überstellung steht in der gemeinsamen Form.
+@nicht-modelliert 20000190/p41a/abs7: Datenbeschaffung. -/
 def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (minderjaehrig : Bool) (tage vorher : Nat) : Beitrag :=
   Krankenanstalten.Kostenbeitrag.betrag (satzCent jahr) hoechstdauer
     { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := minderjaehrig,
