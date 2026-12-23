@@ -2,13 +2,13 @@ import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.ZPO.Prozessfaehigkeit
 
 /-!
-# Zeitliches Regime des AußStrG (§§ 199, 202, 203, 207c bis 207q)
+# Zeitliches Regime des AußStrG (§§ 199, 202 bis 204, 207a bis 207r)
 
-Ab welchem Tag ein Absatz der §§ 1 bis 80a im heutigen Wortlaut gilt, steht in `fassungAb` (für Teile eines Absatzes in eigenen Konstanten); `Geltung.stand` entscheidet danach. Datiert rechnen die Funktionen, die einen Tag als Eingabe nehmen. Nicht datiert sind unter anderem §§ 1 bis 3, `selbstHandeln`, `vertreterBefugt6`, `vertretungspflicht6`, `auftragBevollmaechtigten`, § 9, § 10 Abs 6, §§ 14 bis 17, § 21, § 23 Abs 2, § 26, `fortsetzungNachRuhen`, § 28 Abs 4 bis 6 und §§ 32 bis 34: Sie gelten für die heutige Rechtslage, und für eine frühere sagen sie nichts. Maßgeblicher Tag ist der in § 203 bzw. § 207h genannte Anknüpfungstag, sonst der Tag der Verfahrenshandlung. Spätere Pakete erweitern `fassungAb` und die Übergangsregeln.
+Ab welchem Tag ein Absatz der §§ 1 bis 100 im heutigen Wortlaut gilt, steht in `fassungAb` (für Teile eines Absatzes in eigenen Konstanten); `Geltung.stand` entscheidet danach. Datiert rechnen die Funktionen, die einen Tag als Eingabe nehmen. Nicht datiert sind unter anderem §§ 1 bis 3, die Verfahrensregeln der §§ 81 bis 100, die keinen Tag als Eingabe nehmen (etwa §§ 83 Abs 1 bis 4, 84, 85, 87, 93 Abs 1 bis 3, 94, 96), `selbstHandeln`, `vertreterBefugt6`, `vertretungspflicht6`, `auftragBevollmaechtigten`, § 9, § 10 Abs 6, §§ 14 bis 17, § 21, § 23 Abs 2, § 26, `fortsetzungNachRuhen`, § 28 Abs 4 bis 6 und §§ 32 bis 34: Sie gelten für die heutige Rechtslage, und für eine frühere sagen sie nichts. Maßgeblicher Tag ist der in § 203 bzw. § 207h genannte Anknüpfungstag, sonst der Tag der Verfahrenshandlung. Spätere Pakete erweitern `fassungAb` und die Übergangsregeln.
 
 Vorfassungen: am 23. Dezember 2026 über die Fassungen des RIS je Stichtag gelesen und Absatz für Absatz verglichen. Seit 1. Jänner 2005 wortgleich (die Vorfassungen änderten nur andere Absätze): § 4 Abs 2; § 5 Abs 1, 3, 4; § 6 Abs 1, 4; § 7 Abs 2; § 10 Abs 1 bis 5; § 13 Abs 1, 3; § 18 Abs 1; § 19 Abs 1, 3, 4, 5; § 20 Abs 1 Satz 1 und 2, Abs 2; § 23 Abs 2; § 25 Abs 1 Z 1 bis 3 und 5, Abs 2; § 30 Abs 1, Abs 2 Satz 1 und 2, Abs 3; § 31 Abs 1 bis 5. Geändert: § 4 Abs 1 (2018), Abs 3 (2009, BGBl I 30/2009); § 5 Abs 2 (2009 und 2018, nur die ABGB-Verweise; das Modell rechnet ab der heutigen Fassung von 2018); § 6 Abs 2 (2018), Abs 3 (26. April 2017, BGBl I 59/2017); § 7 Abs 1 (2009, BGBl I 40/2009); § 10 Abs 6 neu (2011, BGBl I 111/2010); § 13 Abs 2, § 19 Abs 2, § 20 Abs 1 Satz 3 (2018, BGBl I 59/2017); § 23 Abs 1 (2011, BGBl I 111/2010); § 25 Abs 1 Z 4 (2010, BGBl I 58/2010); §§ 18 Abs 2 und 3, 30 Abs 2 Satz 3, 31 Abs 6 neu (2023, BGBl I 77/2023); § 35 (2009: zuerst Bild und Ton, BGBl I 30/2009, dann abgesonderte und Minderjährigenvernehmung, BGBl I 40/2009).
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 199 (`NOR40079150`), § 202 (`NOR40046830`), § 203 (`NOR40046831`), § 207c (`NOR40105098`), § 207d (`NOR40105200`), § 207g (`NOR40120171`), § 207h (`NOR40124993`), § 207k (`NOR40173175`), § 207m (`NOR40192644`), § 207o (`NOR40204952`), § 207q (`NOR40254144`).
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 199 (`NOR40079150`), § 202 (`NOR40046830`), § 203 (`NOR40046831`), § 207c (`NOR40105098`), § 207d (`NOR40105200`), § 207g (`NOR40120171`), § 207h (`NOR40124993`), § 207k (`NOR40173175`), § 207m (`NOR40192644`), § 207o (`NOR40204952`), § 207q (`NOR40254144`), § 204 (`NOR40079151`), § 207a (`NOR40072371`), § 207e (`NOR40108868`), § 207i (`NOR40147068`), § 207r (`NOR40263295`).
 
 Zitate:
 
@@ -24,6 +24,23 @@ Zitate:
 * § 207o AußStrG: „§§ 5, 120, 126, 128, 135, 137, 156, 157, 167, 176, 178 und 181 in der Fassung des Bundesgesetzes BGBl. I Nr. 58/2018, treten mit 1. August 2018 in Kraft.“
 * § 207k Abs 1 AußStrG: „Die §§ 59, 123, 145, 145a, 151, 152, 155, 156, 158, 165 Abs. 1 Z 2 und Abs. 2, 166, 168, 174, 174a, 178 und 181 in der Fassung des Erbrechts-Änderungsgesetzes 2015 (ErbRÄG 2015), BGBl. I Nr. 87/2015, treten mit 1. Jänner 2017 in Kraft.“
 * § 207q AußStrG: „§ 18 Abs. 2 und 3, § 30 Abs. 2, § 31 Abs. 6, § 78 Abs. 4, § 95 Abs. 2, § 107 Abs. 1 Z 2a, § 118 Abs. 4, § 120a, § 121 Abs. 6 und § 131 Abs. 4 in der Fassung des Bundesgesetzes BGBl. I Nr. 77/2023 treten mit 14. Juli 2023 in Kraft.“
+* § 204 AußStrG: „(1) Auf vor In-Kraft-Treten dieses Bundesgesetzes erklärte Zustimmungen zu Annahmen an Kindes statt sind die bisher geltenden Bestimmungen weiter anzuwenden. (2) Die Bestimmungen über die Vertretung im Scheidungsverfahren (§ 93 Abs. 1 letzter Satz) sind nur dann anzuwenden, wenn der Scheidungsantrag nach dem 31. Dezember 2004 bei Gericht eingelangt ist. Sonst sind die bisher in Geltung gestandenen Vorschriften über die Vertretung im Scheidungsverfahren weiter anzuwenden. (3) Die Bestimmungen über die Wirksamkeit einer Verzichtserklärung im Scheidungsverfahren (§ 95 Abs. 2) sind nur auf Erklärungen anzuwenden, die nach dem 31. Dezember 2004 abgegeben wurden. (4) Die Bestimmungen über Auskunftspflichten in Unterhaltssachen (§ 102) treten mit dem der Kundmachung dieses Bundesgesetzes folgenden Tag in Kraft. (5) Die Bestimmungen über die Gewährung von Verfahrenshilfe an Minderjährige zur Erhebung eines Revisionsrekurses (§ 104 Abs. 3) sind nur dann anzuwenden, wenn das Datum der anzufechtenden Entscheidung nach dem 31. Dezember 2004 liegt. (6) Die Bestimmungen über das Verfahren zur zwangsweisen Durchsetzung einer gerichtlichen oder gerichtlich genehmigten Regelung der Obsorge oder des Rechts auf persönlichen Verkehr (§ 110) sind nur dann anzuwenden, wenn das Vollstreckungsverfahren oder die Durchsetzung der Verfügung nach dem 31. Dezember 2004 eingeleitet wurde. Auf alle anderen Verfahren zur Durchsetzung solcher Entscheidungen sind die bisher in Geltung gestandenen Vorschriften über die Vollziehung weiter anzuwenden. (7) Die Bestimmungen über die Rechnungslegung (§§ 134 bis 138) sind auf solche Rechnungslegungsperioden anzuwenden, die nach dem 31. Dezember 2004 beginnen. Sonst sind die bisher in Geltung gestandenen Vorschriften über die Rechnungslegung weiter anzuwenden. (8) § 130 in der Fassung des Bundesgesetzes BGBl. I Nr. 92/2006 hat auf vom Gericht vor dem In-Kraft-Treten dieses Bundesgesetzes festgelegte Fristen keinen Einfluss. Ist zu diesem Zeitpunkt seit der letzten Berichterstattung über ein Jahr verstrichen und ist keine gerichtliche Frist festgelegt, so hat der Sachwalter längstens binnen eines halben Jahres zu berichten.“
+* § 207a AußStrG: „§ 82 Abs. 3 und § 101 Abs. 5 jeweils in der Fassung des Bundesgesetzes BGBl. I Nr. 8/2006 treten mit dem der Kundmachung dieses Bundesgesetzes folgenden Tag in Kraft. Diese Bestimmungen sind auch auf Verfahren anzuwenden, die vor ihrem In-Kraft-Treten anhängig geworden sind und zum Zeitpunkt ihres In-Kraft-Tretens noch anhängig sind; § 64 Abs. 3 ZPO bleibt unberührt.“
+* § 207e AußStrG: „Die §§ 90, 91a bis 91d, 95, 106 und 111a in der Fassung des Bundesgesetzes BGBl. I Nr. 75/2009 treten mit 1. Jänner 2010 in Kraft. Die §§ 95 und 111a AußStrG sind in der Fassung dieses Bundesgesetzes anzuwenden, wenn der Antrag nach dem 31. Dezember 2009 bei Gericht eingebracht wird.“
+* § 207i AußStrG: „(1) Die §§ 89, 106a, 106b und 106c in der Fassung des Kindschafts- und Namensrechts-Änderungsgesetzes 2013, BGBl. I Nr. 15/2013, treten mit dem auf die Kundmachung dieses Bundesgesetzes im Bundesgesetzblatt folgenden Tag in Kraft. (2) Die Aufhebung des 3. Abschnitts im II. Hauptstück tritt mit 1. Jänner 2016 in Kraft. (3) Die §§ 95, 101, 104, 104a, 105, 106, 107, 107a, 107b, 108, 109, 110, 111, 112, 115, 132 und 140 in der Fassung des Kindschafts- und Namensrechts-Änderungsgesetzes 2013, BGBl. I Nr. 15/2013, treten mit 1. Februar 2013 in Kraft. Die §§ 101 und 107 Abs. 1 Z 1 in der Fassung dieses Bundesgesetzes sind auf Verfahren anzuwenden, in denen der verfahrenseinleitende Antrag nach dem 31. Jänner 2013 bei Gericht angebracht wurde. § 107a Abs. 2 in der Fassung dieses Bundesgesetzes ist anzuwenden, wenn die Maßnahme des Jugendwohlfahrtsträgers nach dem 31. Jänner 2013 beendet wurde.“
+* § 207r AußStrG: „§ 93 Abs. 4 und § 178 Abs. 4. in der Fassung des Bundesgesetzes BGBl. I Nr. 91/2024 treten mit 1. September 2024 in Kraft.“
+
+@nicht-modelliert p204/abs4: Inkrafttreten der Auskunftspflichten in Unterhaltssachen (§ 102, Paket 4).
+@nicht-modelliert p204/abs5: Verfahrenshilfe für Minderjährige beim Revisionsrekurs (§ 104 Abs 3, Paket 4).
+@nicht-modelliert p204/abs6/satz1: Durchsetzung von Obsorge- und Kontaktregelungen (§ 110, Paket 4).
+@nicht-modelliert p204/abs6/satz2: Durchsetzung von Obsorge- und Kontaktregelungen (§ 110, Paket 4).
+@nicht-modelliert p204/abs7/satz1: Rechnungslegung (§§ 134 bis 138, späteres Paket).
+@nicht-modelliert p204/abs7/satz2: Rechnungslegung (§§ 134 bis 138, späteres Paket).
+@nicht-modelliert p204/abs8/satz1: Berichtspflicht nach § 130 (Sachwalter, späteres Paket).
+@nicht-modelliert p204/abs8/satz2: Berichtspflicht nach § 130 (Sachwalter, späteres Paket).
+@nicht-modelliert p207i/abs2: Aufhebung des 3. Abschnitts im II. Hauptstück, kein Geltungsbeginn der hier modellierten Bestimmungen.
+@nicht-modelliert p207i/abs3/satz2: §§ 101 und 107 (Unterhalt, Obsorge, Paket 4).
+@nicht-modelliert p207i/abs3/satz3: § 107a Abs 2 (Jugendwohlfahrt, Paket 4).
 
 @nicht-modelliert p199/abs2: Inkrafttreten der Verlassenschaftsbestimmungen 2007 (Paket 8).
 @nicht-modelliert p207m/abs3: Übergang laufender Sachwalterschaftsverfahren (Paket 5).
@@ -44,14 +61,14 @@ Zum Übergangsrecht der §§ 199 und 203 (Justiz, § 203: 11 Treffer, alle abgef
 
 ## Nicht modelliert
 
-* **Übergangsbestimmungen späterer Pakete:** §§ 204, 205 bis 207b, 207e, 207f, 207i bis 207n, 207p, 207r, 207s, 208 (Paket 8).
+* **Übergangsbestimmungen späterer Pakete:** §§ 205 bis 206, 207, 207b, 207f, 207j, 207l, 207n, 207p, 207s, 208 (Paket 8).
 
 @nicht-modelliert p207k/abs3: Verlassenschaftsbestimmungen (§§ 143 ff), späteres Paket.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 199, 202, 203, 207c bis 207q AußStrG (Geltungsbeginn je Absatz, Übergangsrecht, ein gemeinsames Zeitregime für die späteren Pakete) | `stand_ausstrg_grenzen`, `nurGeltend_vor_inkrafttreten`
+-- Modultabelle: §§ 199, 202 bis 204, 207a bis 207r AußStrG (Geltungsbeginn je Absatz, Übergangsrecht, ein gemeinsames Zeitregime für die späteren Pakete) | `stand_ausstrg_grenzen`, `nurGeltend_vor_inkrafttreten`
 
 namespace AustrianLawLean.AussStrG.Geltung
 
@@ -110,6 +127,17 @@ def fassungAb (paragraph absatz : Nat) : Datum :=
   | 63, 1 => ⟨2009, 7, 1⟩
   | 63, 4 => ⟨2019, 5, 23⟩
   | 78, 4 => ⟨2023, 7, 14⟩
+  | 82, 2 => ⟨2018, 7, 1⟩
+  | 82, 3 => ⟨2006, 1, 14⟩
+  | 83, 5 => ⟨2009, 4, 1⟩
+  | 88, 1 => ⟨2017, 4, 26⟩
+  | 89, 2 => ⟨2013, 1, 12⟩
+  | 90, 1 => ⟨2017, 4, 26⟩
+  | 90, 3 => ⟨2010, 1, 1⟩
+  | 93, 4 => ⟨2024, 9, 1⟩
+  | 95, 1 => ⟨2010, 1, 1⟩
+  | 95, 2 => ⟨2023, 7, 14⟩
+  | 95, 3 => ⟨2020, 1, 1⟩
   | _, _ => inkrafttreten
 
 /-- Ab wann § 10a gilt (§ 207d).
@@ -121,6 +149,14 @@ def fassungAb80a1 : Datum := ⟨2015, 1, 1⟩
 
 /-- Ab wann § 80a Abs 2 im heutigen Wortlaut gilt (§ 254 ABGB statt § 283; BGBl I 38/2019). -/
 def fassungAb80a2 : Datum := ⟨2019, 5, 23⟩
+
+/-- Ab wann §§ 91a bis 91d gelten (§ 207e).
+    * @key 20003047/p207e/t1/satz1 -/
+def fassungAb91a : Datum := ⟨2010, 1, 1⟩
+
+/-- Ab wann § 95 Abs 1a gilt (§ 207i Abs 3).
+    * @key 20003047/p207i/abs3/satz1 -/
+def fassungAb95a : Datum := ⟨2013, 2, 1⟩
 
 /-- Die Gruppen des § 35, nach dem Tag, ab dem das Gesetz sie nennt. -/
 inductive Teil35 where
@@ -241,5 +277,20 @@ theorem stand_ausstrg_grenzen_paket2 :
     stand 63 4 ⟨2019, 5, 22⟩ = .fruehereFassung ∧ stand 63 4 ⟨2019, 5, 23⟩ = .geltendeFassung ∧
     stand 78 4 ⟨2023, 7, 13⟩ = .fruehereFassung ∧ stand 78 4 ⟨2023, 7, 14⟩ = .geltendeFassung ∧ stand 78 2 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
     fassungAb80a1 = ⟨2015, 1, 1⟩ ∧ fassungAb80a2 = ⟨2019, 5, 23⟩ := by decide
+
+/-- Die Änderungen der §§ 82 bis 95: jeder Absatz beginnt an seinem Tag, nicht einen Tag davor. -/
+theorem stand_ausstrg_grenzen_paket3 :
+    stand 82 2 ⟨2018, 6, 30⟩ = .fruehereFassung ∧ stand 82 2 ⟨2018, 7, 1⟩ = .geltendeFassung ∧ stand 82 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 82 3 ⟨2006, 1, 13⟩ = .fruehereFassung ∧ stand 82 3 ⟨2006, 1, 14⟩ = .geltendeFassung ∧
+    stand 83 5 ⟨2009, 3, 31⟩ = .fruehereFassung ∧ stand 83 5 ⟨2009, 4, 1⟩ = .geltendeFassung ∧
+    stand 88 1 ⟨2017, 4, 25⟩ = .fruehereFassung ∧ stand 88 1 ⟨2017, 4, 26⟩ = .geltendeFassung ∧
+    stand 89 2 ⟨2013, 1, 11⟩ = .fruehereFassung ∧ stand 89 2 ⟨2013, 1, 12⟩ = .geltendeFassung ∧
+    stand 90 1 ⟨2017, 4, 25⟩ = .fruehereFassung ∧ stand 90 1 ⟨2017, 4, 26⟩ = .geltendeFassung ∧
+    stand 90 3 ⟨2009, 12, 31⟩ = .fruehereFassung ∧ stand 90 3 ⟨2010, 1, 1⟩ = .geltendeFassung ∧
+    stand 93 4 ⟨2024, 8, 31⟩ = .fruehereFassung ∧ stand 93 4 ⟨2024, 9, 1⟩ = .geltendeFassung ∧
+    stand 95 1 ⟨2009, 12, 31⟩ = .fruehereFassung ∧ stand 95 1 ⟨2010, 1, 1⟩ = .geltendeFassung ∧
+    stand 95 2 ⟨2023, 7, 13⟩ = .fruehereFassung ∧ stand 95 2 ⟨2023, 7, 14⟩ = .geltendeFassung ∧
+    stand 95 3 ⟨2019, 12, 31⟩ = .fruehereFassung ∧ stand 95 3 ⟨2020, 1, 1⟩ = .geltendeFassung ∧
+    fassungAb91a = ⟨2010, 1, 1⟩ ∧ fassungAb95a = ⟨2013, 2, 1⟩ := by decide
 
 end AustrianLawLean.AussStrG.Geltung

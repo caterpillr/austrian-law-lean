@@ -452,9 +452,13 @@ import AustrianLawLean.AUeG.Vereinbarung
 import AustrianLawLean.AuslBG.Punkte
 import AustrianLawLean.AuslBG.PunkteAllaussagen
 import AustrianLawLean.AussStrG.Abaenderungsantrag
+import AustrianLawLean.AussStrG.Abstammungsverfahren
+import AustrianLawLean.AussStrG.Adoptionsverfahren
+import AustrianLawLean.AussStrG.AuslandsAnerkennung
 import AustrianLawLean.AussStrG.Beschluesse
 import AustrianLawLean.AussStrG.Beweis
 import AustrianLawLean.AussStrG.Durchsetzung
+import AustrianLawLean.AussStrG.Eheverfahren
 import AustrianLawLean.AussStrG.Einleitung
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Geltung
