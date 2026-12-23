@@ -84,7 +84,7 @@ Gelesen an den gescannten Originalen auf parlament.gv.at (abgerufen am 23. Dezem
 * **Beginn:** Für den Schadenersatzanspruch nach § 2: der spätere Tag aus Schadenseintritt und objektiver Kenntnis von Schaden und Schädiger (RS0055081, RS0055119, RS0055011); für Vergütung und Rückgriff nach §§ 3 und 4: nicht vor der Ersatzleistung an den Dritten (RS0038121), und nicht
   vor der Kenntnis (RS0055011, Analogie). `erhebbarAb` bildet das ab.
 * **Entschuldbare Fehlleistung:** § 6 spricht von Ansprüchen, die auf einem minderen Grad des Versehens beruhen, nennt in der Klammer aber ausdrücklich „§ 3 Abs. 2 bis 4“, also auch Abs 3 (Vergütung des Dienstnehmers bei entschuldbarer Fehlleistung). Das Modell lässt die Frist darum auch für diesen Fall laufen (`unterliegtFrist`). Dafür sprechen die Klammer, die der Ausschuss selbst eingefügt hat, als § 3 Abs 3 schon die Vergütung bei entschuldbarer Fehlleistung war, und der Zweck, den er nennt (Ansprüche aus den §§ 2 bis 4; AB 653, siehe oben; Issue #135). Dagegen spricht, dass dieselbe Fassung mit den Worten vom minderen Grad des Versehens beginnt. Eine Entscheidung, die ausdrücklich die Vergütung nach Abs 3 betrifft, wurde nicht gefunden (RIS-Judikatur zu DHG § 3 und § 6, Volltext ‚entschuldbare Fehlleistung‘; RS0054892, OGH 4 Ob 2/80, nennt nur den »Vergütungsanspruch gemäß § 3 DHG«; 4 Ob 3/73 und 4 Ob 156/80 betreffen den Rückgriff des Dienstgebers). Schadenersatz und Rückgriff des Dienstgebers gibt es bei entschuldbarer Fehlleistung ohnehin nicht (§ 2 Abs 3, § 4 Abs 3).
-* **Verlängerung:** Die Parteien können die Frist während ihres Laufes verlängern (RS0055087; AB 653 Zu § 6 lit c). `ausgangVerlaengert` nimmt den Lauf vom Tag der Erhebbarkeit bis zum Fristende an; ein vereinbartes Ende an einem freien Tag verschiebt sich wie das gesetzliche (Analogie, § 903 Satz 3 ABGB). Eine Vereinbarung vor Beginn des Laufes und ein „neues Ende“ vor dem gesetzlichen regeln die Quellen nicht: Hängt das Ergebnis davon ab, ob sie wirkt, ist es `none`, sonst steht es fest. Eine Vereinbarung nach Ablauf ändert nichts, weil der Anspruch dann erloschen ist (RS0055092). Modelliert ist nur **eine** Vereinbarung: „Ablauf“ heißt Ablauf des gesetzlichen Endes, eine zweite Verlängerung der schon verlängerten Frist kann das Modell nicht abbilden. Ob § 5 DHG oder Art II Abs 2 (Rechte des Dienstnehmers aus den §§ 2 bis 4 nur durch Kollektivvertrag beschränkbar) eine Verlängerung zulasten des Dienstnehmers hindert, ist hier offen; die Quellen zu § 6 sagen dazu nichts. Wie im ganzen Modul gelten Daten ab 2000 (`Datum.toTag`).
+* **Verlängerung:** Die Parteien können die Frist während ihres Laufes verlängern (RS0055087; AB 653 Zu § 6 lit c). `ausgangVerlaengert` nimmt den Lauf vom Tag nach der Erhebbarkeit (§ 6: „nach Ablauf des Tages“) bis zum Fristende an; ein vereinbartes Ende an einem freien Tag verschiebt sich wie das gesetzliche (Analogie, § 903 Satz 3 ABGB). Eine Vereinbarung vor Beginn des Laufes und ein „neues Ende“ vor dem gesetzlichen regeln die Quellen nicht: Hängt das Ergebnis davon ab, ob sie wirkt, ist es `none`, sonst steht es fest. Eine Vereinbarung nach Ablauf ändert nichts, weil der Anspruch dann erloschen ist (RS0055092). Modelliert ist nur **eine** Vereinbarung: „Ablauf“ heißt Ablauf des gesetzlichen Endes, eine zweite Verlängerung der schon verlängerten Frist kann das Modell nicht abbilden. Ob § 5 DHG oder Art II Abs 2 (Rechte des Dienstnehmers aus den §§ 2 bis 4 nur durch Kollektivvertrag beschränkbar) eine Verlängerung zulasten des Dienstnehmers hindert, ist hier offen; die zu § 6 gelesenen Rechtssätze entscheiden das für die Verlängerung nicht. Die Funktion kennt die Richtung des Anspruchs nicht: Ihr Ergebnis steht für eine Forderung gegen den Dienstnehmer unter diesem Vorbehalt. Wie im ganzen Modul gelten Daten ab 2000 (`Datum.toTag`).
 * **Anerkenntnis:** Ein Anerkenntnis unterbricht den Lauf der Frist (RS0034575 im Sinn des § 1497 ABGB): Ein Anerkenntnis binnen der Frist lässt eine neue sechsmonatige Frist ab dem Anerkenntnis beginnen; ein Anerkenntnis nach Fristablauf ändert nichts. Ein Anerkenntnis vor der Erhebbarkeit verkürzt die Frist nicht (es ist noch keine Frist zu unterbrechen).
 
 ## Befunde
@@ -197,7 +197,7 @@ structure Verlaengerung where
   /-- Vereinbartes neues Fristende. -/
   bis : Datum
 
-/-- § 6 DHG, RS0055087: Ausgang, wenn die Parteien die Verlängerung `v` vereinbart haben (eine Vereinbarung, ohne Anerkenntnis). Eine Vereinbarung nach dem gesetzlichen Ende ändert nichts (RS0055092). Vor Beginn des Laufes vereinbart oder mit
+/-- § 6 DHG, RS0055087: Ausgang, wenn die Parteien die Verlängerung `v` vereinbart haben (eine Vereinbarung, ohne Anerkenntnis). Die Richtung des Anspruchs ist keine Eingabe: Ob § 5 DHG eine Verlängerung zulasten des Dienstnehmers hindert, ist offen (siehe Kopf). Eine Vereinbarung nach dem gesetzlichen Ende ändert nichts (RS0055092). Vor Beginn des Laufes vereinbart oder mit
     einem Ende vor dem gesetzlichen regeln die Quellen ihre Wirkung nicht: bis zum früheren der beiden Enden `bestehtNachParagraph6`, nach dem späteren `erloschen`, dazwischen `none`. -/
 def ausgangVerlaengert (k : Kalender) (g : Grad) (erhebbar : Datum) (v : Verlaengerung) (klage : Option Tag) (heute : Tag) : Option Ausgang :=
   if !unterliegtFrist g then some .keinParagraph6
@@ -205,7 +205,7 @@ def ausgangVerlaengert (k : Kalender) (g : Grad) (erhebbar : Datum) (v : Verlaen
     let ende0 := endeMitFeiertag k (fristende erhebbar)
     let neu := endeMitFeiertag k v.bis.toTag
     if ende0 < v.vereinbartAm.toTag then some (ausgang k g erhebbar none klage heute)
-    else if v.vereinbartAm.toTag < erhebbar.toTag ∨ neu < ende0 then
+    else if v.vereinbartAm.toTag ≤ erhebbar.toTag ∨ neu < ende0 then
       (if klage.getD heute ≤ min ende0 neu then some .bestehtNachParagraph6
        else if max ende0 neu < klage.getD heute then some .erloschen else none)
     else some (if klage.getD heute ≤ neu then .bestehtNachParagraph6 else .erloschen)
@@ -235,13 +235,14 @@ theorem verlaengerung_schadet_nie (k : Kalender) (g : Grad) (e : Datum) (v : Ver
         rw [ite_eq_left this] at hr; exact (Option.some.inj hr).symm
   · simp [ausgang, hg] at h0
 
-/-- Beispiele: Erhebbar am 15. Jänner 2027, gesetzliches Ende 15. Juli 2027. Vereinbarung bis 30. September: am 1. Juli, am 15. Jänner (erster Tag) oder am 15. Juli (letzter Tag) getroffen, ist die Klage am 30. September rechtzeitig; am 1. Oktober nicht.
+/-- Beispiele: Erhebbar am 15. Jänner 2027, gesetzliches Ende 15. Juli 2027. Vereinbarung bis 30. September: am 1. Juli, am 16. Jänner (erster Tag des Laufes) oder am 15. Juli (letzter Tag) getroffen, ist die Klage am 30. September rechtzeitig; am 1. Oktober nicht.
     Am 16. Juli vereinbart: erloschen. Vor Beginn vereinbart oder „bis 30. Juni“: Klage am 1. März rechtzeitig, am 1. Oktober zu spät, dazwischen (1. September bzw. 1. Juli) nicht geregelt. -/
 theorem beispiel_verlaengerung :
     let e : Datum := ⟨2027, 1, 15⟩
     let aus := fun (am bis k : Datum) => ausgangVerlaengert kalender2026 .mindererGrad e ⟨am, bis⟩ (some k.toTag) (tagNr 2027 12 1)
     aus ⟨2027, 7, 1⟩ ⟨2027, 9, 30⟩ ⟨2027, 9, 30⟩ = some .bestehtNachParagraph6 ∧
-    aus ⟨2027, 1, 15⟩ ⟨2027, 9, 30⟩ ⟨2027, 9, 30⟩ = some .bestehtNachParagraph6 ∧
+    aus ⟨2027, 1, 16⟩ ⟨2027, 9, 30⟩ ⟨2027, 9, 30⟩ = some .bestehtNachParagraph6 ∧
+    aus ⟨2027, 1, 15⟩ ⟨2027, 9, 30⟩ ⟨2027, 9, 30⟩ = none ∧
     aus ⟨2027, 7, 15⟩ ⟨2027, 9, 30⟩ ⟨2027, 9, 30⟩ = some .bestehtNachParagraph6 ∧
     aus ⟨2027, 7, 15⟩ ⟨2027, 9, 30⟩ ⟨2027, 10, 1⟩ = some .erloschen ∧
     aus ⟨2027, 7, 16⟩ ⟨2027, 9, 30⟩ ⟨2027, 9, 30⟩ = some .erloschen ∧

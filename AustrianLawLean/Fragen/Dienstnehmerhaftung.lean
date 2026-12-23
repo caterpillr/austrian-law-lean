@@ -58,7 +58,8 @@ theorem frage_verguetung_entschuldbar :
 open AustrianLawLean.DHG.Haftung AustrianLawLean.DHG.Fristen in
 open AustrianLawLean.AVG.Fristen (Datum kalender2026) in
 /-- **Frage:** Die Frist läuft bis 15. Juli 2027, wir verhandeln noch. Kann mein Chef die Frist mit mir verlängern?
-    **Antwort:** Ja, während die Frist läuft (RS0055087): Bei einer Vereinbarung vom 1. Juli bis 30. September 2027 ist eine Klage am 30. September rechtzeitig. Eine Vereinbarung erst am 16. Juli kommt zu spät. -/
+    **Antwort:** Ja, während die Frist läuft (RS0055087): Bei einer Vereinbarung vom 1. Juli bis 30. September 2027 ist eine Klage am 30. September rechtzeitig. Eine Vereinbarung erst am 16. Juli kommt zu spät.
+    Das gilt für meine Ansprüche gegen den Chef; ob eine Verlängerung auch zu meinen Lasten wirkt (seine Forderung gegen mich), ist wegen § 5 DHG nicht geklärt. -/
 theorem frage_frist_verlaengern :
     ausgangVerlaengert kalender2026 .mindererGrad ⟨2027, 1, 15⟩ ⟨⟨2027, 7, 1⟩, ⟨2027, 9, 30⟩⟩ (some (⟨2027, 9, 30⟩ : Datum).toTag) (⟨2027, 12, 1⟩ : Datum).toTag = some .bestehtNachParagraph6 ∧
     ausgangVerlaengert kalender2026 .mindererGrad ⟨2027, 1, 15⟩ ⟨⟨2027, 7, 16⟩, ⟨2027, 9, 30⟩⟩ (some (⟨2027, 9, 30⟩ : Datum).toTag) (⟨2027, 12, 1⟩ : Datum).toTag = some .erloschen := by

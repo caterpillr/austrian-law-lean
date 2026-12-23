@@ -62,7 +62,7 @@ Inkrafttreten von § 8 Abs 2 und 3 und § 14 Abs 1 Z 8a (2018), nicht die modell
   später als die Anmeldefrist, also näher am Veranstaltungsbeginn (`nachreichung_spaeter_als_anmeldung`).
 * **Grenzen beidseitig:** 28 Tage bei der Gemeinde, 56 Tage bei den übrigen Stellen (`gemeinde_frist_grenze`,
   `bezirk_frist_grenze`, `landesregierung_frist_grenze`).
-* **Endet die Rückrechnung an einem freien Tag, ist am Beispiel vom vorangehenden nicht freien Tag bis zum rechnerischen Tag offen.** Ein Nein gibt es erst nach dem rechnerischen
+* **Endet die Rückrechnung an einem freien Tag, ist es am Beispiel nach dem vorangehenden nicht freien Tag bis einschließlich des rechnerischen Tags offen.** Ein Nein gibt es erst nach dem rechnerischen
   Tag (`anmeldung_am_nein_iff`), ein Ja nie nach ihm (`anmeldung_am_ja`); Grenzfall: `anmeldung_am_samstag`.
 
 ## Annahmen und Lesarten

@@ -189,7 +189,7 @@ inductive Tilgungsart where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 7: Ist die Tilgungsart eine der beiden des Wortlauts? Abstände in ganzen Monaten, `0` steht für kürzer als einen Monat. Gleichmäßige Raten bis zu zwölf Monaten Abstand: ja, darüber nein.
+/-- § 7: Ist die Tilgungsart eine der beiden des Wortlauts? Abstände in angefangenen Monaten (zwölf Monate und zwei Wochen zählen als 13), `0` steht für keinen Abstand. Gleichmäßige Raten bis zu zwölf Monaten Abstand: ja, darüber nein.
     Annuitäten bis zu zwölf Monaten: ja. Annuitäten mit größerem Abstand: `offen` (die Jahresgrenze steht im Wortlaut nur bei den
     Raten; ob „Annuitäten“ jährliche Leistungen voraussetzt, ist nicht entschieden). Sonstige: nein. -/
 def tilgungsartPasst : Tilgungsart → Wertung

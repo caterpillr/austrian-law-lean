@@ -70,7 +70,7 @@ modelliert. Übergang: § 13 Abs 7 (alte Listenhunde: Versicherung nach altem Re
 
 LVwG Niederösterreich 13. 8. 2026, LVwG-S-1455/001-2026, ECLI:AT:LVWGNI:2026:LVwG.S.1455.001.2026: »Aus
 § 10 Abs 1 Z 7 und § 4 Abs 8 NÖ HundehalteG ist nicht ableitbar, dass darunter auch ein Verstoß gegen eine
-Meldepflicht gegenüber der zuständigen Gemeinde fällt.« (`strafbarOhneVersicherung`,
+Meldepflicht gegenüber der zuständigen Gemeinde fällt.« (`ohneVersicherungZ7`,
 `meldung_unerheblich`). Abgefragt (23. 12. 2026): `ris.py judikatur "NÖ HundehalteG §4" --gericht Lvwg`
 (8 Treffer), `… §3 --gericht Lvwg` (23 Treffer, nur 10 gezeigt und gelesen), `… §3` und `… §4 --gericht Vwgh` (1 und 0
 Treffer: VwGH Ra 2025/02/0162 betrifft den Tatbestand des § 3 Abs 1 Z 1, nicht die Fristen). In den
@@ -98,6 +98,13 @@ den der Rechtskraft meinen; liegen beide auf verschiedenen Seiten, ist das Ergeb
 (`zusatz_offen_dazwischen`).
 (3) § 13 Abs 7 „bis 1. Juni 2025“: Der 1. Juni 2025 ist ein Sonntag; für alte Listenhunde gibt das Modell
 bis einschließlich 2. Juni 2025 `none`.
+(4) § 13 Abs 6: Für alte Hunde ohne Liste ist der Versicherungsnachweis bis 1. Juni 2025 zu melden; ob die
+Versicherung selbst schon vorher nötig war, sagt der Text nicht ausdrücklich. Fehlt sie bis einschließlich
+2. Juni 2025, ist das Ergebnis `offen`.
+(5) § 13 Abs 8: Dass die alte Bestätigung als erweiterte Sachkunde nur für den Hund zählt, für den sie
+ausgestellt wurde, ist eine Lesart (der Satz nennt den Hund nicht). Wer sie für einen anderen Hund vorlegt,
+gibt `erworben := true` für die allgemeine Sachkunde an.
+(6) Liegt der Bescheid vor und die Rechtskraft ab dem 1. Juni 2023, wendet das Modell § 3 in der neuen Fassung an.
 
 ## Nicht modelliert
 
@@ -394,17 +401,21 @@ structure Versicherung where
   deriving DecidableEq, Repr
 
 /-- § 4 Abs 8 Satz 1 und 2: Genügt die Versicherung am `tag`? `altListenhund`: Hund nach § 2 oder § 3, schon
-    vor dem 1. Juni 2023 gehalten (§ 13 Abs 7). `ausgenommen`: Ausnahme nach § 7. `none`: keine Pflicht nach § 4
+    vor dem 1. Juni 2023 gehalten (§ 13 Abs 7). `altOhneListe`: anderer Hund,
+    schon vor dem 1. Juni 2023 gehalten (§ 13 Abs 6). `ausgenommen`: Ausnahme nach § 7. `none`: keine Pflicht nach § 4
     (§ 7) oder früheres bzw. altes Recht, nicht modelliert. -/
-def versicherungGenuegt (tag : Datum) (altListenhund ausgenommen : Bool) (v : Versicherung) : Option Wertung :=
+def versicherungGenuegt (tag : Datum) (altListenhund altOhneListe ausgenommen : Bool) (v : Versicherung) :
+    Option Wertung :=
   if giltAm tag && !ausgenommen && !(altListenhund && Datum.le tag ⟨2025, 6, 2⟩) then
-    some (Wertung.und (Wertung.ofBool (Fuehren.haftpflichtGenuegt v.summeCent && v.aufEigenenNamen && v.aufrecht)) v.form.zulaessig)
+    let w := Wertung.und (Wertung.ofBool (Fuehren.haftpflichtGenuegt v.summeCent && v.aufEigenenNamen && v.aufrecht))
+      v.form.zulaessig
+    some (if altOhneListe && Datum.le tag ⟨2025, 6, 2⟩ then Wertung.oder w .offen else w)
   else none
 
 /-- Fehlt die Summe, der eigene Name oder der aufrechte Bestand, ist die Antwort nein, auch wenn die
-    Gleichartigkeit offen ist. -/
+    Gleichartigkeit offen ist (nicht für alte Hunde im Übergang nach § 13 Abs 6). -/
 theorem mangel_schlaegt_offen (t : Datum) (a x : Bool) (v : Versicherung) (w : Wertung)
-    (h : versicherungGenuegt t a x v = some w)
+    (h : versicherungGenuegt t a false x v = some w)
     (m : v.summeCent < Fuehren.mindestsumme ∨ v.aufEigenenNamen = false ∨ v.aufrecht = false) : w = .nein := by
   have hb : (Fuehren.haftpflichtGenuegt v.summeCent && v.aufEigenenNamen && v.aufrecht) = false := by
     rcases m with m | m | m
@@ -417,21 +428,25 @@ theorem mangel_schlaegt_offen (t : Datum) (a x : Bool) (v : Versicherung) (w : W
   split at h
   · injection h with h
     rw [← h, hb]
+    simp only [Bool.false_and, Bool.false_eq_true, ite_false]
     cases v.form.zulaessig <;> rfl
   · exact absurd h (by simp)
 
 /-- Alle Voraussetzungen erfüllt und eine der genannten Formen oder gleichartig. -/
 example :
     let v : Versicherung := ⟨.haushalt, 72500000, true, true⟩
-    versicherungGenuegt ⟨2026, 12, 23⟩ false false v = some .ja ∧
-    versicherungGenuegt ⟨2026, 12, 23⟩ false false { v with summeCent := 72499999 } = some .nein ∧
-    versicherungGenuegt ⟨2026, 12, 23⟩ false false { v with aufEigenenNamen := false } = some .nein ∧
-    versicherungGenuegt ⟨2026, 12, 23⟩ false false { v with form := .andere .offen } = some .offen ∧
-    versicherungGenuegt ⟨2026, 12, 23⟩ false false { v with form := .andere .offen, aufrecht := false } = some .nein ∧
-    versicherungGenuegt ⟨2025, 6, 2⟩ true false v = none ∧
-    versicherungGenuegt ⟨2025, 6, 3⟩ true false v = some .ja ∧
-    versicherungGenuegt ⟨2023, 5, 31⟩ false false v = none ∧
-    versicherungGenuegt ⟨2026, 12, 23⟩ false true v = none := by
+    versicherungGenuegt ⟨2026, 12, 23⟩ false false false v = some .ja ∧
+    versicherungGenuegt ⟨2026, 12, 23⟩ false false false { v with summeCent := 72499999 } = some .nein ∧
+    versicherungGenuegt ⟨2026, 12, 23⟩ false false false { v with aufEigenenNamen := false } = some .nein ∧
+    versicherungGenuegt ⟨2026, 12, 23⟩ false false false { v with form := .andere .offen } = some .offen ∧
+    versicherungGenuegt ⟨2026, 12, 23⟩ false false false { v with form := .andere .offen, aufrecht := false } = some .nein ∧
+    versicherungGenuegt ⟨2025, 6, 2⟩ true false false v = none ∧
+    versicherungGenuegt ⟨2025, 6, 3⟩ true false false v = some .ja ∧
+    versicherungGenuegt ⟨2023, 5, 31⟩ false false false v = none ∧
+    versicherungGenuegt ⟨2026, 12, 23⟩ false false true v = none ∧
+    versicherungGenuegt ⟨2025, 6, 2⟩ false true false v = some .ja ∧
+    versicherungGenuegt ⟨2025, 6, 2⟩ false true false { v with summeCent := 0 } = some .offen ∧
+    versicherungGenuegt ⟨2025, 6, 3⟩ false true false { v with summeCent := 0 } = some .nein := by
   decide
 
 /-! ## § 10 Abs 1 Z 7: Meldung und Versicherung (LVwG-S-1455/001-2026) -/
@@ -439,21 +454,23 @@ example :
 /-- § 10 Abs 1 Z 7 mit § 4 Abs 8: Tatbestandsmäßig ist das Halten ohne ausreichende Versicherung; ob sie der
     Gemeinde gemeldet wurde (`_gemeldet`), ändert nichts (LVwG-S-1455/001-2026). `none` wie bei
     `versicherungGenuegt`: Für alte Listenhunde galt bis 2025 altes Recht (§ 13 Abs 7, § 10 Abs 1 Z 18). -/
-def ohneVersicherungZ7 (tag : Datum) (altListenhund ausgenommen : Bool) (v : Versicherung) (_gemeldet : Bool) :
-    Option Wertung :=
-  (versicherungGenuegt tag altListenhund ausgenommen v).map Wertung.nicht
+def ohneVersicherungZ7 (tag : Datum) (altListenhund altOhneListe ausgenommen : Bool) (v : Versicherung)
+    (_gemeldet : Bool) : Option Wertung :=
+  (versicherungGenuegt tag altListenhund altOhneListe ausgenommen v).map Wertung.nicht
 
 /-- Ausgewiesen (folgt aus der Definition): Die Meldung an die Gemeinde ist für Z 7 unerheblich, wie es
     ECLI:AT:LVWGNI:2026:LVwG.S.1455.001.2026 sagt. -/
-theorem meldung_unerheblich (t : Datum) (a x : Bool) (v : Versicherung) :
-    ohneVersicherungZ7 t a x v true = ohneVersicherungZ7 t a x v false := rfl
+theorem meldung_unerheblich (t : Datum) (a o x : Bool) (v : Versicherung) :
+    ohneVersicherungZ7 t a o x v true = ohneVersicherungZ7 t a o x v false := rfl
 
-/-- Der Sachverhalt der Entscheidung: alter gewöhnlicher Hund, ausreichend versichert, nicht gemeldet, Tatzeit ab
-    2. Juni 2025: nicht tatbestandsmäßig nach Z 7. Ohne ausreichende Summe wäre er es. -/
+/-- Der Sachverhalt der Entscheidung: alter gewöhnlicher Hund, ausreichend versichert, nicht gemeldet, hier mit
+    Tatzeit 3. Juni 2025: nicht tatbestandsmäßig nach Z 7. Ohne ausreichende Summe wäre er es; bis 2. Juni 2025
+    ist das offen (§ 13 Abs 6). -/
 example :
     let v : Versicherung := ⟨.hundehaftpflicht, 150000000, true, true⟩
-    ohneVersicherungZ7 ⟨2025, 6, 2⟩ false false v false = some .nein ∧
-    ohneVersicherungZ7 ⟨2025, 6, 2⟩ false false { v with summeCent := 0 } true = some .ja := by
+    ohneVersicherungZ7 ⟨2025, 6, 3⟩ false true false v false = some .nein ∧
+    ohneVersicherungZ7 ⟨2025, 6, 3⟩ false true false { v with summeCent := 0 } true = some .ja ∧
+    ohneVersicherungZ7 ⟨2025, 6, 2⟩ false true false { v with summeCent := 0 } true = some .offen := by
   decide
 
 end AustrianLawLean.NOeHHG.Nachweise

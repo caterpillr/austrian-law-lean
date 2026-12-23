@@ -134,7 +134,7 @@ Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „B
 * **Feststehende Mängel schlagen offene Wertungen (`mangel_schlaegt_offen`, `zulaessig_monoton`):** Steht ein Mangel aus den
   Tatsachen fest (zum Beispiel neun Jahre Dauer), ist die Bestellung unzulässig, auch wenn die Frage der auflösenden Bedingung
   oder des Gewichts eines Kündigungsgrundes noch offen ist. Entscheidet man eine offene Wertung, ändert sich ein
-  entschiedenes Ergebnis nie (Monotonie in beiden Wertungen).
+  entschiedenes Ergebnis nie (Monotonie in allen Wertungen der Bestellung).
 * **Wertsicherung (`bauzins_wertsicherung`):** Eine Wertsicherung über einen allgemeinen Index ist zulässig, die Bindung des
   Ausmaßes an den Wert von Grund und Boden nicht (in der alten Fassung ist jede Wertsicherung unzulässig); fehlen Ausmaß oder Fälligkeit, ist der Bauzins unzulässig. Ob Ausmaß und
   Fälligkeit bestimmt sind, ist eine `Wertung`: Ist sie offen, ist das Ergebnis offen, außer ein anderer Mangel oder die

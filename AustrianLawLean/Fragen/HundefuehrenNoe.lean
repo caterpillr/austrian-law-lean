@@ -76,9 +76,9 @@ theorem frage_zweiter_biss :
     Versicherung aufrecht ist (§ 4 Abs 8 Satz 1 und 2). Angenommen ist, dass keine Ausnahme nach § 7
     vorliegt. Für Hunde nach § 2 oder § 3, die schon vor dem 1. Juni 2023 gehalten wurden, sagt das Modell erst ab dem 3. Juni 2025 etwas (§ 13 Abs 7). -/
 theorem frage_haushaltsversicherung :
-    NOeHHG.Nachweise.versicherungGenuegt ⟨2026, 12, 23⟩ false false ⟨.haushalt, 150000000, true, true⟩ =
+    NOeHHG.Nachweise.versicherungGenuegt ⟨2026, 12, 23⟩ false false false ⟨.haushalt, 150000000, true, true⟩ =
       some Grundlagen.Wertung.Wertung.ja ∧
-    NOeHHG.Nachweise.versicherungGenuegt ⟨2024, 12, 23⟩ true false ⟨.haushalt, 150000000, true, true⟩ = none := by
+    NOeHHG.Nachweise.versicherungGenuegt ⟨2024, 12, 23⟩ true false false ⟨.haushalt, 150000000, true, true⟩ = none := by
   decide
 
 end AustrianLawLean.Fragen.HundefuehrenNoe
