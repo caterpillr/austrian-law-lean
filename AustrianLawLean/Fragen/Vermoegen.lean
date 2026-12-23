@@ -89,9 +89,9 @@ theorem frage_stiftung_haus :
     let g : Grundstueck :=
       { verkehrswertCent := 45000000, grundstueckswertCent := 33000000, einheitswertCent := 2800000,
         art := .einfamilienhaus }
-    summeBekannt (stiftungGrundstueck g 0) = 1935000 ∧
+    summeBekannt (stiftungGrundstueck g 0 ⟨2026, 12, 1⟩) = 1935000 ∧
     summeBekannt (Vermoegen.Belastung.haus g .schenkung .geradeLinie 0 none ⟨2026, 12, 1⟩) = 377400 ∧
-    betragVon .stiftungseingangssteuer (stiftungGrundstueck g 0) = some (some 0) := by
+    betragVon .stiftungseingangssteuer (stiftungGrundstueck g 0 ⟨2026, 12, 1⟩) = some (some 0) := by
   decide
 
 end AustrianLawLean.Fragen.Vermoegen
