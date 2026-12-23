@@ -1,11 +1,15 @@
 import AustrianLawLean.ABGB.Auslegung
+import AustrianLawLean.StPO.Verfahrensgrundsaetze
 
 /-!
 # Analogieverbot im Strafrecht (§ 1 Abs 1 StGB, Art 7 MRK)
 
 Fassung: RIS, geltende Fassung am 10. Dezember 2026, CC BY 4.0. Dokumentnummern: § 1 StGB `NOR12029542`, Art 7 MRK `NOR12016938`.
 Rechtsprechung (RIS Justiz) am 10. Dezember 2026 abgefragt: `ris.py judikatur "StGB §1"` (alle 94 Rechtssätze, davon die zum Analogieverbot
-gelesen), dazu VwGH `ris.py judikatur "ABGB §6"` (Verwaltungsstrafrecht).
+gelesen), dazu VwGH `ris.py judikatur "ABGB §6"` (Verwaltungsstrafrecht). Zu Eingriffen im Strafverfahren am 23. Dezember 2026 auf der
+RIS-Webseite gelesen: RS0088780, RS0105930 und RS0124162, Justiz zur Norm `StPO §5` (42 Treffer, 7 Rechtssätze mit Text) und nach den
+Suchworten ‚Analogieverbot Grundrechtseingriff StPO‘ (3 Entscheidungen) und ‚Analogie Zwangsmaßnahme Beschuldigter‘ (1), VfGH (2), die
+ErläutRV 25 BlgNR 22. GP (Strafprozessreformgesetz, parlament.gv.at), Zu § 5, S. 29 bis 31.
 
 Zitate:
 * **§ 1 Abs 1 StGB:** „Eine Strafe oder eine vorbeugende Maßnahme darf nur wegen einer Tat verhängt werden, die unter eine ausdrückliche
@@ -30,7 +34,19 @@ Zitate:
 * **Zugunsten des Täters:** RS0088796 (2): »Fall einer zugunsten des Täters zulässigen Analogie«; RS0064076 (1): eine den Täter privilegierende Rechtsanwendung sei »auch im Wege von Ähnlichkeitsschlüssen (Gesetzesanalogie) zulässig«.
 * **Strafverfahrensrecht:** RS0088780 (9): »In bezug auf strafprozessuale Vorschriften ist die Schließung einer unbeabsichtigten
   Regelungslücke im Wege der Analogie generell zulässig.« RS0105930 (1): »Kein Analogieverbot im Strafverfahrensrecht.« Ob das auch für Eingriffe
-  in Rechte des Beschuldigten (Zwangsmaßnahmen) gilt, sagen beide Sätze nicht; das Modell folgt ihrem Wortlaut (`analogieZuLasten`).
+  in Rechte des Beschuldigten (Zwangsmaßnahmen) gilt, sagen die beiden Sätze selbst nicht; die jüngste Entscheidung zu RS0088780 nimmt aber
+  § 5 Abs 1 StPO aus.
+* **Eingriffe in Rechte (§ 5 Abs 1 StPO):** OGH 14 Os 85/25v (7. Oktober 2025), Beisatz T3 zu RS0088780: »Abgesehen vom Fall des § 5 Abs 1
+  erster Satz StPO.« Die Entscheidung selbst (Absatz 7) schreibt »erster Fall« und hält fest: »strafprozessuale Vorschriften – vom hier nicht
+  relevanten Fall des § 5 Abs 1 erster Fall StPO abgesehen – zwar einer Analogie zugänglich sind« (14 Os 85/25v). Der Fall des § 5 war dort nicht
+  zu entscheiden. OLG Wien 32 Bs 135/21v (15. September 2021, zweite Instanz): »Aus dieser Bestimmung ist ein Analogieverbot für (für den
+  Betroffenen nachteilige) Grundrechtseingriffe abzuleiten«. OGH 13 Os 83/08t (27. August 2008) nimmt ein solches Verbot nur an, um zu zeigen, dass
+  es der Verwertung dort nicht entgegenstand (RS0124162).
+* **§ 5 Abs 1 Satz 1 StPO** (`StPO.Verfahrensgrundsaetze.eingriffZulaessig`): „Kriminalpolizei, Staatsanwaltschaft und Gericht dürfen bei der
+  Ausübung von Befugnissen und bei der Aufnahme von Beweisen nur soweit in Rechte von Personen eingreifen, als dies gesetzlich ausdrücklich
+  vorgesehen und zur Aufgabenerfüllung erforderlich ist.“
+* **Materialien** (ErläutRV 25 BlgNR 22. GP, Zu § 5, S. 31): ‚dass im Rahmen von Ermittlungen nur dann in Rechte von Personen eingegriffen
+  werden darf, wenn hiefür eine ausdrückliche gesetzliche Grundlage besteht‘.
 * **Nicht Strafrecht im engeren Sinn:** RS0088744 (1): Zulässigkeit der Analogie auch zum Nachteil des Täters, »soweit diese nicht materielles Strafrecht
   (sondern bloß einen Adhäsionsanspruch, hier: § 24 (3) PresseG …) betrifft« (nicht modelliert).
 
@@ -44,7 +60,10 @@ Zitate:
 * **Hauptsatz `analogie_nicht_strafbegruendend`:** Die Menge der strafbaren Fälle unter der analog erweiterten Lesart ist dieselbe wie unter
   der Ausgangslesart. Die Analogie begründet im Modell keine Strafbarkeit.
 * **`Gebiet`, `analogieZuLasten`:** Zulasten des Täters verboten im materiellen Strafrecht und, nach dem VwGH mit einer Entscheidung, im
-  Verwaltungsstrafrecht; im Strafverfahrensrecht erlaubt (RS0088780).
+  Verwaltungsstrafrecht; im Strafverfahrensrecht erlaubt (RS0088780), außer für Eingriffe in Rechte von Personen (§ 5 Abs 1 Satz 1 StPO,
+  `Gebiet.strafverfahrenEingriff`).
+* **`befugnisVorgesehen`:** ‚Gesetzlich ausdrücklich vorgesehen‘ als Lesart: Die Befugnisnorm erfasst den Fall, und er liegt im äußersten
+  möglichen Wortsinn (dieselbe Übersetzung wie bei `strafbar`; eine Modellentscheidung, kein Wortlaut des § 5).
 * **`analogieZuGunsten`, `strafbarEntlastet`:** Zugunsten des Täters nur so weit, wie Rechtssätze es belegen (RS0088796 mit 2, RS0064076 mit 1
   Entscheidung): `erlaubt` bei erreichter Schwelle, sonst `offen`, nie `verboten`.
 * **`strafeZulaessig`:** § 1 Abs 1 verlangt zusätzlich, dass die Tat schon zur Zeit der Begehung mit Strafe bedroht war (Parameter).
@@ -61,7 +80,11 @@ Zitate:
 * **Zugunsten des Täters hängt an der Schwelle** (`zugunsten_schwelle`, `entlastung_nie_belastend`, `entlastung_ohne_beleg_wirkungslos`): Mit
   der Schwelle 2 ist die Analogie zugunsten belegt, mit 3 nicht (RS0088796 hat 2 Entscheidungen); eine Entlastung macht nie jemanden
   strafbar, den die Ausgangslesart nicht erfasst hätte.
-* **Im Strafverfahren gilt das Verbot nicht** (`strafverfahren_analogie_erlaubt`, `materiell_und_verwaltungsstraf_verboten`).
+* **Im Strafverfahren gilt das Verbot nicht für Verfahrensvorschriften, wohl aber für Eingriffe** (`strafverfahren_analogie_erlaubt`,
+  `eingriff_analogie_verboten`, `materiell_und_verwaltungsstraf_verboten`).
+* **Eine Analogie schafft keine Befugnis zum Eingriff** (`analogie_gibt_keine_befugnis`, `analogiefall_eingriff_ausgeschlossen`): Ein Fall, den
+  nur die Analogie erfasst, ist nicht ‚ausdrücklich vorgesehen‘; der Eingriff ist nach § 5 Abs 1 Satz 1 ausgeschlossen, ob er erforderlich wäre
+  oder nicht. **Annahme:** die Wortsinngrenze als Übersetzung von ‚ausdrücklich vorgesehen‘ (`befugnisVorgesehen`).
 
 ## Spannungen
 
@@ -76,6 +99,9 @@ Zitate:
 
 ## Nicht modelliert
 
+* Ob Beweise, die ohne ausdrückliche Regelung gewonnen wurden, verwertet werden dürfen: Das Analogieverbot allein sagt darüber nichts
+  (RS0124162); zur Ausdehnung eines Verhüllungsverbots auf Angeklagte RS0124164.
+* Die günstige Analogie bei Eingriffen (zum Vorteil des Betroffenen): Die Entscheidungen oben nennen nur die nachteilige.
 * Das Rückwirkungsverbot und der Günstigkeitsvergleich (§ 1 Abs 2, § 61 StGB): andere Frage, nicht Analogie.
 * Ob der VwGH-Satz zu § 1 VStG ins Strafrecht des StGB übertragen werden darf, und umgekehrt: Der Wortlaut des Rechtssatzes betrifft § 1 Abs 1 VStG
   (eine Entscheidung); für das StGB tragen RS0008831, RS0107583, RS0088691, RS0088977 und § 1 Abs 1 selbst.
@@ -86,7 +112,7 @@ Zitate:
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 1 Abs 1 StGB, Art 7 Abs 1 MRK, OGH RS0008831, RS0107583, RS0088691, RS0088977, RS0088796, RS0088780, VwGH Ra 2024/01/0068 | `analogie_nicht_strafbegruendend`, `analogiefall_nie_strafbar`, `zugunsten_schwelle`, `entlastung_ohne_beleg_wirkungslos`
+-- Modultabelle: § 1 Abs 1 StGB, Art 7 Abs 1 MRK, § 5 Abs 1 StPO, OGH RS0008831, RS0107583, RS0088691, RS0088977, RS0088796, RS0088780, 14 Os 85/25v, VwGH Ra 2024/01/0068 | `analogie_nicht_strafbegruendend`, `analogie_gibt_keine_befugnis`, `analogiefall_nie_strafbar`, `zugunsten_schwelle`, `entlastung_ohne_beleg_wirkungslos`
 
 namespace AustrianLawLean.StGB.Analogieverbot
 
@@ -139,8 +165,10 @@ inductive Gebiet where
   | materiellesStrafrecht
   /-- Verwaltungsstrafrecht: VwGH zu § 1 VStG (eine Entscheidung). -/
   | verwaltungsstrafrecht
-  /-- Strafverfahrensrecht: RS0088780. -/
+  /-- Strafverfahrensrecht ohne Eingriff in Rechte von Personen: RS0088780. -/
   | strafverfahren
+  /-- Eingriff in Rechte von Personen im Strafverfahren: § 5 Abs 1 Satz 1 StPO, Beisatz T3 zu RS0088780 (14 Os 85/25v). -/
+  | strafverfahrenEingriff
   deriving DecidableEq, Repr
 
 /-- Zulässigkeit der Analogie. `offen` heißt: kein Rechtssatz im Lesestand entscheidet es. -/
@@ -153,12 +181,14 @@ inductive Zulaessig where
   | offen
   deriving DecidableEq, Repr
 
-/-- Analogie zulasten des Täters: verboten im materiellen Strafrecht (§ 1 Abs 1 StGB, RS0008831, RS0107583) und im Verwaltungsstrafrecht
-    (VwGH, eine Entscheidung), erlaubt im Strafverfahrensrecht (RS0088780 mit 9, RS0105930 mit 1 Entscheidung). -/
+/-- Analogie zulasten des Täters oder Betroffenen: verboten im materiellen Strafrecht (§ 1 Abs 1 StGB, RS0008831, RS0107583), im
+    Verwaltungsstrafrecht (VwGH, eine Entscheidung) und bei Eingriffen im Strafverfahren (§ 5 Abs 1 Satz 1 StPO, 14 Os 85/25v), sonst erlaubt
+    im Strafverfahrensrecht (RS0088780 mit 9, RS0105930 mit 1 Entscheidung). -/
 def analogieZuLasten : Gebiet → Zulaessig
   | .materiellesStrafrecht => .verboten
   | .verwaltungsstrafrecht => .verboten
   | .strafverfahren => .erlaubt
+  | .strafverfahrenEingriff => .verboten
 
 /-- **Satz (Verbot nur im Strafrecht):** Im materiellen Strafrecht und im Verwaltungsstrafrecht ist die Analogie zulasten verboten,
     im Strafverfahren erlaubt. Ausgewiesen: Folgt aus `analogieZuLasten`. -/
@@ -167,6 +197,34 @@ theorem materiell_und_verwaltungsstraf_verboten :
 
 /-- Ausgewiesen: Im Strafverfahrensrecht ist die Analogie erlaubt (RS0088780). -/
 theorem strafverfahren_analogie_erlaubt : analogieZuLasten .strafverfahren = .erlaubt := rfl
+
+/-- Ausgewiesen: Bei Eingriffen in Rechte ist die Analogie zulasten verboten (§ 5 Abs 1 Satz 1 StPO; 14 Os 85/25v). -/
+theorem eingriff_analogie_verboten : analogieZuLasten .strafverfahrenEingriff = .verboten := rfl
+
+/-! ## § 5 Abs 1 StPO: Eine Analogie schafft keine Befugnis -/
+
+open AustrianLawLean.StPO.Verfahrensgrundsaetze (eingriffZulaessig)
+open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
+
+/-- ‚Gesetzlich ausdrücklich vorgesehen‘ (§ 5 Abs 1 Satz 1 StPO) als Lesart: Die Befugnisnorm, gelesen als `b`, erfasst den Fall, und er
+    liegt im äußersten möglichen Wortsinn. -/
+def befugnisVorgesehen {α : Type} (r : Rahmen α) (b : Lesart α) (x : α) : Bool := b.erfasst x && r.aeusserst.erfasst x
+
+/-- **Satz (Analogie ändert die Befugnis nicht):** Ob ein Eingriff nach § 5 Abs 1 Satz 1 StPO ausgeschlossen ist, hängt im Modell nicht davon
+    ab, ob die Befugnisnorm analog erweitert wird. -/
+theorem analogie_gibt_keine_befugnis {α : Type} (l : Lage α) (b : Lesart α) (x : α) (erforderlich : Bool) :
+    eingriffZulaessig (befugnisVorgesehen l.rahmen (l.mitAnalogie b) x) erforderlich =
+      eingriffZulaessig (befugnisVorgesehen l.rahmen b x) erforderlich :=
+  congrArg (eingriffZulaessig · erforderlich) (analogie_nicht_strafbegruendend l b x)
+
+/-- **Satz (Analogiefall):** Ein Fall, den nur die Analogie erfasst, trägt keinen Eingriff, auch wenn der Eingriff erforderlich wäre. -/
+theorem analogiefall_eingriff_ausgeschlossen {α : Type} (l : Lage α) (b : Lesart α) (x : α) (h : l.behandlung x = .analogie)
+    (erforderlich : Bool) :
+    (l.mitAnalogie b).erfasst x = true ∧
+    eingriffZulaessig (befugnisVorgesehen l.rahmen (l.mitAnalogie b) x) erforderlich = .ausgeschlossen := by
+  have hg : befugnisVorgesehen l.rahmen (l.mitAnalogie b) x = false := (analogiefall_nie_strafbar l b x h).2
+  refine ⟨(analogiefall_nie_strafbar l b x h).1, ?_⟩
+  rw [hg]; rfl
 
 /-- Die Rechtssätze, die eine Analogie zugunsten des Täters belegen: RS0088796 (2 Entscheidungen) und RS0064076 (1). -/
 def zugunstenBelege : List Rechtssatz := [rs0088796, rs0064076]
@@ -210,6 +268,15 @@ theorem analogie_beispiel :
     (lageStrafrecht.mitAnalogie rahmenBsp.ueblich).erfasst 3 = true ∧
     strafbar rahmenBsp (lageStrafrecht.mitAnalogie rahmenBsp.ueblich) 3 = false ∧
     strafbar rahmenBsp (lageStrafrecht.mitAnalogie rahmenBsp.ueblich) 1 = true := by decide
+
+/-- Nicht-Leerheit von `analogie_gibt_keine_befugnis` und `analogiefall_eingriff_ausgeschlossen`: Fall 3 erfasst nur die Analogie, der
+    erforderliche Eingriff bleibt ausgeschlossen; Fall 1 liegt im Wortsinn, dort sagt Satz 1 allein nichts (die Befugnisnorm entscheidet). -/
+theorem eingriff_beispiel :
+    lageStrafrecht.behandlung 3 = .analogie ∧
+    eingriffZulaessig (befugnisVorgesehen lageStrafrecht.rahmen (lageStrafrecht.mitAnalogie rahmenBsp.ueblich) 3) true = .ausgeschlossen ∧
+    eingriffZulaessig (befugnisVorgesehen lageStrafrecht.rahmen (lageStrafrecht.mitAnalogie rahmenBsp.ueblich) 1) true = .nichtGeregelt ∧
+    eingriffZulaessig (befugnisVorgesehen lageStrafrecht.rahmen (lageStrafrecht.mitAnalogie rahmenBsp.ueblich) 1) false = .ausgeschlossen := by
+  decide
 
 /-- Nicht-Leerheit von `strafbar_monoton` und Befund „Auslegung bis zur Grenze“: Fall 2 ist unter der üblichen Lesart nicht, unter der
     extensiven (äußerster Wortsinn) strafbar. -/
