@@ -136,3 +136,7 @@ VwGH-Rechtssätze abgefragt zu §§ 2, 8, 9, 10 bis 13, 15 bis 18; VfGH-Rechtss�
 * Fassungen vor 2010 zu § 10 und vor 1994 zu § 17.
 * Freie Tage außerhalb des Kalenders 2026/27.
 * Verordnungen zu §§ 11 bis 13.
+
+## Gate
+
+Volles Gate auf `a1bc5d96` (23. Dezember 2026): 17 Spalten grün, Negativkontrollen übersprungen (kein Prüfcode geändert). Ein erster Lauf auf `137110fa` war in `links` und `size` rot, weil der Satzname `antragsfrist_beispiele` auch im KflG vorkommt; die doppelten Satznamen sind seither umbenannt.
