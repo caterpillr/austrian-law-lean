@@ -13,7 +13,7 @@ Zitat (wörtlich, gekürzt):
 ## Annahmen und Lesarten
 
 1. **Frist als Eingabe.** Der Zeitabstand steht nicht im Gesetz. Das Modell nimmt als Eingabe die längste Frist in Monaten, die
-   die Verordnung erlaubt (samt einer etwa zulässigen Überschreitung). Ohne diese Eingabe ist das Ergebnis „offen“.
+   die Verordnung erlaubt (samt einer etwa zulässigen Überschreitung). Ohne Verordnungsfrist und ohne Anordnung ist das Ergebnis „offen“.
 2. **Ende an einem freien Tag.** Ob das Ende auf einen freien Tag rückt, ordnet der Text nicht an (offene Lesart,
    `Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`): „ja“ bis zum rechnerischen Ende, „nein“ erst nach dem
    verschobenen Ende (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember), dazwischen „offen“.
@@ -32,7 +32,7 @@ die bisherigen Prüfer weiter.
 ## Rechtsprechung
 
 Abfrage im RIS (Lvwg, Vwgh, Justiz, Stichwort „Aufzugsgesetz“ bzw. Gesetzesname): keine Entscheidung zu den Zeitabständen dieses
-Gesetzes gelesen. Eine Aussage „keine Rechtsprechung“ ist damit nicht getroffen.
+Gesetzes gelesen. Ob es eine gibt, ist damit nicht gesagt.
 
 ## Befunde
 
@@ -46,7 +46,7 @@ Das Gesetz selbst nennt keinen Zeitabstand. Ob und welche Verordnung der Landesr
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 8 Abs 1 Oö. Aufzugsgesetz 1998 (Verordnungsvorbehalt) | `rechtzeitig`, `anordnung_nur_strenger`
+-- Modultabelle: § 8 Abs 1 Oö. Aufzugsgesetz 1998 (Verordnungsvorbehalt) | `rechtzeitig`, `frist`
 
 namespace AustrianLawLean.OoeAufzG.Pruefung
 
@@ -74,7 +74,7 @@ def rechtzeitig (verordnungsMonate anordnungMonate : Option Nat) (beginn tag : D
 
 /-! ## Sätze und Beispiele -/
 
-/-- Eine Anordnung verlängert die Frist nie. -/
+/-- Ausgewiesen (folgt aus der Definition von `frist`): Eine Anordnung verlängert die Frist nie. -/
 theorem anordnung_nur_strenger (v a : Nat) : ∃ m, frist (some v) (some a) = some m ∧ m ≤ v ∧ m ≤ a :=
   ⟨min v a, rfl, Nat.min_le_left v a, Nat.min_le_right v a⟩
 
@@ -92,5 +92,13 @@ example : rechtzeitig (some 12) (some 6) ⟨2026, 1, 15⟩ ⟨2027, 1, 15⟩ = .
 
 /-- Vor dem Inkrafttreten kein Urteil. -/
 example : rechtzeitig (some 12) none ⟨1998, 12, 31⟩ ⟨1999, 1, 31⟩ = .offen := by decide +kernel
+
+/-- Ende am Samstag (10. April 2027): der Montag danach ist offen, der Dienstag zu spät. -/
+example : rechtzeitig (some 12) none ⟨2026, 4, 10⟩ ⟨2027, 4, 12⟩ = .offen := by decide +kernel
+example : rechtzeitig (some 12) none ⟨2026, 4, 10⟩ ⟨2027, 4, 13⟩ = .nein := by decide +kernel
+
+/-- Die Anordnung allein trägt ein Ergebnis. -/
+example : rechtzeitig none (some 6) ⟨2026, 1, 15⟩ ⟨2026, 7, 15⟩ = .ja := by decide +kernel
+example : rechtzeitig none (some 6) ⟨2026, 1, 15⟩ ⟨2026, 7, 16⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.OoeAufzG.Pruefung

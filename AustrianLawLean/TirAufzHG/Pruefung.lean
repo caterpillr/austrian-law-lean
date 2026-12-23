@@ -20,7 +20,8 @@ Zitat (wörtlich, § 10 Abs 3):
 
 ## Annahmen und Lesarten
 
-1. **Lesart Stichtag.** Der Stichtag „richtet sich nach der Abnahmeprüfung“; das Modell nimmt ihn als Eingabe `faelligkeit`.
+1. **Lesart Stichtag.** Der Stichtag, „der sich nach der Abnahmeprüfung richtet“, ist eine Eingabe. Alle weiteren Stichtage werden vom ersten aus
+   gerechnet (Lesart, damit eine Klemmung am Monatsende nicht weiterwirkt).
 2. **Lesart Toleranz.** Rechtzeitig ist, wer spätestens am Tag drei Monate nach dem Stichtag prüft (`Datum.plusMonate`,
    Klemmregel). Ob das Ende auf einen freien Tag rückt, ordnet der Text nicht an (offene Lesart,
    `Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`): „ja“ bis zum rechnerischen Ende, „nein“ erst nach dem
@@ -49,13 +50,13 @@ nicht auf Prüfintervalle gelesen. Abfrage „Aufzugsprüfer“ (Lvwg, Vwgh, Jus
 * `intervall`: ein, zwei und drei Jahre; die Nutzmasse von 100 kg trennt die beiden Kleingüter-Gruppen.
 * `rechtzeitig`: Die Toleranz von drei Monaten gilt für alle Gruppen gleich; fällt ihr Ende auf einen freien Tag, ist die
   Verschiebung offen.
-* `naechsterStichtag`: Der Folgestichtag hängt nur am Stichtag ab.
+* `naechsterStichtag`: `naechsterStichtag` nimmt den Prüfungstag nicht als Eingabe.
 
 ## Nicht modelliert
 
-* § 8 Abs 2 und 3 (Betriebskontrolle nach HBV 2009), § 8 Abs 4 und 5 (Befund, außerordentliche Überprüfung).
-* § 10 Abs 1, 2, 4 und 5 (Hebeanlagenprüfer, Befund, Mängelfrist), § 10 Abs 2 (regelmäßige Betriebssicherheitsprüfung ohne Zahlenabstand).
-* § 17 (Verordnungen über technische Erfordernisse) und die Sperre bei nicht fristgerechter Prüfung.
+* § 8 Abs 1, 2 und 4 (Betriebskontrolle; Abs 3 verweist auf die HBV 2009).
+* § 10 Abs 1, 2 und 4 bis 7 (Prüfer, Befund, außerordentliche Überprüfung), § 12 (Sperre).
+* § 17 (sicherheitstechnische Prüfung), § 18 (Umbau und Modernisierung).
 * Verwaltungsübertretungen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -91,11 +92,15 @@ def intervall (stichtag : Datum) (anlage : Anlage) : Option Nat :=
     | .kleinGueterUeber100kg => some 24
     | .kleinGueterBis100kg => some 36
 
+/-- Die Gruppe eines Kleingüteraufzugs nach seiner maximalen Nutzmasse in kg (Grenze: bis 100 kg). -/
+def kleinGueterGruppe (kg : Nat) : Anlage :=
+  if kg ≤ 100 then .kleinGueterBis100kg else .kleinGueterUeber100kg
+
 /-- Überschreitung: höchstens drei Monate (§ 10 Abs 3, letzter Satz). -/
 def toleranzMonate : Nat := 3
 
 /-- Der `k`-te Stichtag nach dem ersten, bei einem Abstand von `monate` Monaten, gerechnet vom ersten Stichtag
-    („der Stichtag … unberührt“). -/
+    (‚Stichtag unberührt‘). -/
 def naechsterStichtag (erster : Datum) (monate k : Nat) : Datum :=
   erster.plusMonate (k * monate)
 
@@ -128,5 +133,12 @@ example : rechtzeitig ⟨2027, 1, 10⟩ ⟨2027, 4, 13⟩ = .nein := by decide +
 
 /-- Folgestichtag eines Kleingüteraufzugs bis 100 kg vom 15. Jänner 2027: 15. Jänner 2030. -/
 example : naechsterStichtag ⟨2027, 1, 15⟩ 36 1 = ⟨2030, 1, 15⟩ := by decide
+
+/-- Die Grenze liegt bei 100 kg. -/
+example : kleinGueterGruppe 100 = .kleinGueterBis100kg := by decide
+example : kleinGueterGruppe 101 = .kleinGueterUeber100kg := by decide
+
+/-- Der Vortag von `fassungAb`. -/
+example : intervall ⟨2026, 7, 6⟩ .aufzugOderHebeeinrichtung = none := by decide
 
 end AustrianLawLean.TirAufzHG.Pruefung

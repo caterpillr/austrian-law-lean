@@ -29,7 +29,7 @@ Wärter gelten; Prüfabstände nennt er nicht.
 ## Rechtsprechung
 
 Abfrage im RIS (Lvwg, Vwgh, Justiz, Stichwort „Aufzugsgesetz“ bzw. Gesetzesname): keine Entscheidung zu den Zeitabständen dieses
-Gesetzes gelesen. Eine Aussage „keine Rechtsprechung“ ist damit nicht getroffen.
+Gesetzes gelesen. Ob es eine gibt, ist damit nicht gesagt.
 
 ## Befunde
 
@@ -65,7 +65,7 @@ def rechtzeitig (verordnungsMonate : Option Nat) (beginn tag : Datum) : Wertung 
 
 /-! ## Beispiele -/
 
-/-- Ohne Verordnungsfrist kein Urteil („nicht geregelt“ ist nicht „rechtzeitig“). -/
+/-- Ohne Verordnungsfrist kein Urteil (‚nicht geregelt‘ ist nicht ‚rechtzeitig‘). -/
 example : rechtzeitig none ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ = .offen := by decide +kernel
 
 /-- Mit 12 Monaten: am 15. Jänner 2027 (Freitag) rechtzeitig, am 16. Jänner nicht. -/
@@ -75,5 +75,9 @@ example : rechtzeitig (some 12) ⟨2026, 1, 15⟩ ⟨2027, 1, 16⟩ = .nein := b
 /-- Vor dem Inkrafttreten kein Urteil; am Tag des Inkrafttretens schon. -/
 example : rechtzeitig (some 12) ⟨2017, 2, 28⟩ ⟨2018, 2, 28⟩ = .offen := by decide +kernel
 example : rechtzeitig (some 12) inkrafttreten ⟨2018, 3, 1⟩ = .ja := by decide +kernel
+
+/-- Ende am Samstag (10. April 2027): der Montag danach ist offen, der Dienstag zu spät. -/
+example : rechtzeitig (some 12) ⟨2026, 4, 10⟩ ⟨2027, 4, 12⟩ = .offen := by decide +kernel
+example : rechtzeitig (some 12) ⟨2026, 4, 10⟩ ⟨2027, 4, 13⟩ = .nein := by decide +kernel
 
 end AustrianLawLean.NOeAufzO.Pruefung

@@ -19,8 +19,9 @@ Zitat (wörtlich, vollständige Aufzählung):
 
 ## Annahmen und Lesarten
 
-1. **Lesart Fälligkeit.** Für bestehende Aufzüge bestimmt § 21 Abs 6 den Stichtag nach dem Datum der letzten durchgeführten
-   Überprüfung (Z. 823 des RIS-Textes); für neue Anlagen kommt er aus der Abnahmeprüfung (nicht gelesen). Das Modell führt den Stichtag als Eingabe `faelligkeit`.
+1. **Lesart Stichtag.** Für bestehende Aufzüge bestimmt § 21 Abs 6 den Stichtag nach dem Datum der letzten durchgeführten
+   Überprüfung; für neue Anlagen ist seine Herkunft nicht gelesen. Das Modell nimmt ihn als Eingabe. Alle weiteren Stichtage werden vom ersten aus
+   gerechnet (Lesart, damit eine Klemmung am Monatsende nicht weiterwirkt).
 2. **Lesart Toleranz.** Die Frist darf um höchstens 3 Monate überschritten werden: eine Überprüfung ist rechtzeitig, wenn sie
    am Stichtag oder spätestens an dem Tag, der drei Monate danach kalendarisch entspricht (`Datum.plusMonate`, Klemmregel:
    31. August + 3 Monate = 30. November), stattfindet. Ob das Ende auf einen freien Tag rückt, ordnet der Text nicht an (offene Lesart,
@@ -31,7 +32,8 @@ Zitat (wörtlich, vollständige Aufzählung):
    Gruppen (6, 12 oder 36 Monate und 24 Monate): das Modell lässt das offen (`none`). Für Güteraufzüge und Hubtische sind es
    in beiden Gruppen 24 Monate.
 4. **Einordnung der Anlage.** Welche Gruppe zutrifft, ist eine Tatfrage (Bauart, Tragmittel, Nutzmasse, Nutzungseinheit). Das
-   Modell nimmt die Gruppe als Eingabe und prüft nicht, ob die Anlage ein Kleingüteraufzug ist (Begriff in § 2 nicht gelesen).
+   Modell nimmt die Gruppe als Eingabe und prüft nicht, ob die Anlage ein Kleingüteraufzug ist (Begriff und Maße in § 2 Abs 1; die Einordnung bleibt Eingabe).
+   Hubtische mit Bedienpersonen passen in keine Gruppe des § 11 Abs 2 und sind nicht erfasst.
 5. **Anwendungsbereich.** Die Anlage fällt unter § 1 Abs 1 (kraftschlüssige Verbindung mit dem Bauwerk; keine bundes- oder
    andere landesgesetzliche Regelung). Das ist vorausgesetzt.
 
@@ -54,7 +56,7 @@ geprüft.
 
 * `rechtzeitig`: „ja“ bis drei Monate nach dem Stichtag; fällt das auf einen freien Tag, sind die Tage bis zum nächsten
   Werktag „offen“.
-* `naechsterStichtag`: Der Folgestichtag hängt nur am Stichtag und am Intervall, nicht am Tag der Überprüfung (wörtlich
+* `naechsterStichtag`: `naechsterStichtag` nimmt den Prüfungstag nicht als Eingabe (wörtlich
   „bleibt dadurch unberührt“). Gerechnet wird vom ersten Stichtag aus, damit eine Kürzung am Monatsende nicht weiterwirkt
   (Lesart).
 
@@ -162,5 +164,12 @@ example : intervall ⟨2026, 1, 15⟩ .kleinGueter true = none := by decide
 /-- Stichtag 31. August 2026, halbjährlich: der zweite Folgestichtag ist wieder ein 31. August. -/
 example : naechsterStichtag ⟨2026, 8, 31⟩ 6 1 = ⟨2027, 2, 28⟩ := by decide
 example : naechsterStichtag ⟨2026, 8, 31⟩ 6 2 = ⟨2027, 8, 31⟩ := by decide
+
+/-- Monatsende: 31. August + 3 Monate = 30. November 2026 (Montag). -/
+example : rechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 11, 30⟩ = .ja := by decide +kernel
+example : rechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 12, 1⟩ = .nein := by decide +kernel
+
+/-- Feiertag an einem Werktag: Ende am 14. Mai 2026 (Christi Himmelfahrt), der 15. Mai ist offen. -/
+example : rechtzeitig ⟨2026, 2, 14⟩ ⟨2026, 5, 15⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.WrAufzG.Pruefung
