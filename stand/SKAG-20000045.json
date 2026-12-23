@@ -1,0 +1,20 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20000045",
+  "normen": [
+    {
+      "kurz": "SKAG",
+      "gesetzesnummer": "20000045",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LSB40023655",
+      "hash": "sha256:43e4efcb4b9775f2110ae3a27aff6f78f7cc8f6aaad723b5ab982a8b93cc9662",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SKAG/Kostenbeitrag.lean"
+      ]
+    }
+  ]
+}
