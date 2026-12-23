@@ -52,6 +52,8 @@ Das Modell führt die ungünstige Rückwirkung als Eingabe und entscheidet sie n
 * **Die Zustimmung ist zu erteilen, wenn keine ungünstigen Rückwirkungen entstehen (`vbg_zustimmung`):** Die Wertung ‚ungünstige Rückwirkungen für die Straßenbenützer‘ ist eine Eingabe; `nein` heißt Zustimmung zu erteilen, erforderlichenfalls unter Bedingungen (Satz 2); `ja` (auch mit Bedingungen nicht
   vermeidbar) heißt nur `zustimmungNoetig`: Die Unterschreitung bedarf der Zustimmung (Satz 1), und eine Pflicht, sie zu erteilen, folgt aus Satz 2 nicht.
   Dass sie zu versagen ist, sagt das Modell nicht. Die Behörde kann nach Satz 3 einen geringeren Abstand zulassen (nicht modelliert). `offen` heißt offen.
+  Ob es überhaupt eine Zustimmung braucht, hängt nicht an der Rückwirkung; das beantwortet `zustimmungErforderlichW`
+  (`vbg_zustimmung_steht_fest`).
 * **Einfriedungen an Landes- und Gemeindestraßen: Höhenregel und Abstand elektrischer Zäune (`vbg_einfriedung_stacheldraht`):** Nach § 44 Abs 2 Satz 1 darf Stacheldraht bei höchstens 2 m
   Abstand vom Bankett nur über 2 m Höhe angebracht werden (Grenze: 200 cm gehört zur Regel). Ob die Benützung der Straße beeinträchtigt
   wird, ist eine Wertung und nicht modelliert. `hoehenregelEingehalten` heißt nur, dass die Höhenregel erfüllt ist, nicht dass die Einfriedung zulässig ist.
@@ -77,7 +79,7 @@ Das Modell führt die ungünstige Rückwirkung als Eingabe und entscheidet sie n
 * **Bauordnung und Baurecht des Landes:** nicht berührt.
 -/
 
--- Modultabelle: §§ 43, 44 Abs 2, 45 Abs 1 Vbg. StraßenG | `vbg_jenseits_zone`, `vbg_zone_grenze`, `vbg_einfriedung_stacheldraht`
+-- Modultabelle: §§ 43, 44 Abs 2, 45 Abs 1 Vbg. StraßenG | `vbg_jenseits_zone`, `vbg_zone_grenze`, `vbg_zustimmung_steht_fest`
 
 namespace AustrianLawLean.VbgStrG.Bauabstand
 
@@ -130,6 +132,17 @@ def pruefe (l : Lage) (bebauungsplan rueckwirkungen : Wertung) : Ergebnis :=
       | nein => .zustimmungZuErteilen
       | ja => .zustimmungNoetig
       | offen => .offen
+
+/-- Praktische Sicht: Bedarf das Bauwerk nach § 43 Abs 3 Satz 1 der Zustimmung des Straßenerhalters? Die Rückwirkungen (Satz 2) spielen dafür
+    keine Rolle. `offen` genau auf der Grenze und solange der Bebauungsplan etwas anderes bestimmt oder das offen ist (sein Inhalt ist
+    nicht modelliert). `nein` sagt nur, dass § 43 Abs 1 und 3 keine Zustimmung verlangt. -/
+def zustimmungErforderlichW (l : Lage) (bebauungsplan : Wertung) : Wertung :=
+  match bebauungsplan with
+  | nein =>
+    if zonenTiefe l.strasse < l.abstandCm then nein
+    else if l.abstandCm == zonenTiefe l.strasse then offen
+    else ja
+  | _ => offen
 
 /-- Stacheldraht bei Einfriedungen bis 2 m vom Straßenbankett (§ 44 Abs 2 Satz 1): Regel gilt nur innerhalb 200 cm. -/
 inductive Einfriedung where
@@ -189,12 +202,32 @@ theorem vbg_bebauungsplan_vorrang :
       pruefe ⟨.uebrige, 500⟩ offen nein = .offen := by
   decide
 
-/-- Die Zustimmung entscheidet sich an der Rückwirkung; ist sie offen, bleibt das Ergebnis offen. Beispiel: Zufahrt an einer
+/-- Die Zustimmung entscheidet sich an der Rückwirkung; ist sie offen, bleibt das Ergebnis offen. Beispiel: Schuppen an einer
     Landesstraße in 3 m Abstand. -/
 theorem vbg_zustimmung :
     pruefe ⟨.landesstrasse, 300⟩ nein nein = .zustimmungZuErteilen ∧
       pruefe ⟨.landesstrasse, 300⟩ nein ja = .zustimmungNoetig ∧
       pruefe ⟨.landesstrasse, 300⟩ nein offen = .offen := by
+  decide
+
+/-- Unterschreitet das Bauwerk den Abstand und bestimmt der Plan nichts anderes, ist die Zustimmung erforderlich, bei jedem Abstand darunter. -/
+theorem vbg_zustimmung_steht_fest (l : Lage) (h : l.abstandCm < zonenTiefe l.strasse) :
+    zustimmungErforderlichW l nein = ja := by
+  have h1 : ¬ zonenTiefe l.strasse < l.abstandCm := by omega
+  have h2 : l.abstandCm ≠ zonenTiefe l.strasse := by omega
+  simp [zustimmungErforderlichW, h1, h2]
+
+example : zustimmungErforderlichW ⟨.landesstrasse, 300⟩ nein = ja := vbg_zustimmung_steht_fest _ (by decide)
+
+/-- Die Zustimmung ist erforderlich, auch wenn das Ergebnis wegen offener Rückwirkungen offen ist; auf der Grenze und beim Vorrang des Plans
+    bleibt sie offen, jenseits der Zone verlangt § 43 sie nicht. -/
+theorem vbg_zustimmung_erforderlich :
+    pruefe ⟨.landesstrasse, 300⟩ nein offen = .offen ∧
+      zustimmungErforderlichW ⟨.landesstrasse, 599⟩ nein = ja ∧
+      zustimmungErforderlichW ⟨.landesstrasse, 600⟩ nein = offen ∧
+      zustimmungErforderlichW ⟨.landesstrasse, 601⟩ nein = nein ∧
+      zustimmungErforderlichW ⟨.uebrige, 300⟩ ja = offen ∧
+      zustimmungErforderlichW ⟨.uebrige, 300⟩ offen = offen := by
   decide
 
 /-- Stacheldraht: bis 200 cm Abstand gilt die Höhenregel, 201 cm nicht mehr. Beispiel: 180 cm Höhe bei 150 cm Abstand ist verletzt. -/

@@ -66,3 +66,8 @@ Nicht geändert: Die verbleibenden Beispiele mit festen Werten belegen Grenzen u
 
 Nachtrag 23. 12. 2026: Die offenen Abfragen (Salzburg § 25, Burgenland § 32, NÖ § 13b, Vorarlberg § 43 und die Vorgängerbestimmung § 36 LStG
 1969 samt 93/06/0230 und 95/06/0168) sind nachgeholt und in den Modulköpfen unter ‚Rechtsprechung‘ eingetragen.
+
+Letzte Durchsicht 23. 12. 2026: Bei offenem Widerspruch (Salzburg) und offenen Rückwirkungen (Vorarlberg) gab das Modell nur `offen` aus, obwohl
+feststeht, dass die Zustimmung erforderlich ist. Dafür gibt es jetzt die Sicht `zustimmungErforderlichW` mit `sbg_zustimmung_steht_fest` und
+`vbg_zustimmung_steht_fest`; `pruefe` ist unverändert. Beispiele mit Zufahrten (eigene Regel in § 26 des Salzburger Gesetzes) sind durch Garage
+und Schuppen ersetzt.

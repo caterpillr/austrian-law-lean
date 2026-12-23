@@ -91,7 +91,7 @@ theorem frage_bgld_schuppen_planung :
   decide
 
 open AustrianLawLean.BgldStrG.Bauabstand in
-/-- **Frage:** Ich möchte an meiner Halle an einer Burgenländischen Landesstraße außerhalb des Ortsgebiets einen Umbau machen, der die Halle
+/-- **Frage:** Ich möchte an meiner Halle an einer burgenländischen Landesstraße außerhalb des Ortsgebiets einen Umbau machen, der die Halle
     nicht näher an die Straße rückt. Gilt das Bauverbot?
     **Antwort:** Nein, das Verbot des § 32 Abs 1 erfasst Zu- und Umbauten nur, wenn sie den Abstand zur Landesstraße verringern. Das Modell
     sagt damit nichts über andere Vorschriften zum Umbau. -/

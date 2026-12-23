@@ -98,7 +98,7 @@ structure Gesichtspunkte where
   /-- Maßnahmen nach § 10 (Schutz der Umgebung). -/
   massnahmenNach10 : Wertung
 
-/-- Der Straßenerhalter muss die Ausnahme zustimmen, soweit keiner der fünf Gesichtspunkte beeinträchtigt wird (§ 13b Abs 2 Satz 1).
+/-- Der Straßenerhalter muss der Ausnahme zustimmen, soweit keiner der fünf Gesichtspunkte beeinträchtigt wird (§ 13b Abs 2 Satz 1).
     `ja`: Pflicht besteht; `nein`: ein Gesichtspunkt ist beeinträchtigt; `offen` sonst. -/
 def pflichtZustimmung (g : Gesichtspunkte) : Wertung :=
   nicht (oder g.bauzustand (oder g.lichtraum (oder g.planungen (oder g.verkehrsentwicklung g.massnahmenNach10))))
@@ -124,8 +124,8 @@ def pruefe (l : Lage) (g : Gesichtspunkte) : Ergebnis :=
 
 /-! ## Sätze -/
 
-/-- Abstand 10,00 m (1000 cm) fällt unter das Verbot, 10,01 m nicht (Grenze gehört zur Zone). Beispiel: ein Carport am Straßengraben
-    außerhalb des Ortsbereichs. -/
+/-- Abstand 10,00 m (1000 cm) fällt unter das Verbot, 10,01 m nicht (Grenze gehört zur Zone). Beispiel: ein Carport 10 m vom
+    Straßengraben außerhalb des Ortsbereichs. -/
 theorem noe_zone_grenze :
     unterVerbot ⟨1000, true, false⟩ = true ∧ unterVerbot ⟨1001, true, false⟩ = false := by
   decide
@@ -135,7 +135,8 @@ theorem noe_ausserhalb_ortsbereich :
     unterVerbot ⟨500, false, false⟩ = false ∧ unterVerbot ⟨500, true, false⟩ = true := by
   decide
 
-/-- Über oder unter der Straße gilt das Verbot unabhängig vom Abstand. Beispiel: Leitung in 40 m Abstand, unterirdisch. -/
+/-- Über oder unter der Straße gilt das Verbot unabhängig vom Abstand. Beispiel: ein Bau unter der Straße; die Abstandsangabe
+    (hier 40 m) ändert daran nichts, ohne diese Lage wäre er bei 40 m nicht erfasst. -/
 theorem noe_ueber_oder_unter_unabhaengig :
     unterVerbot ⟨4000, true, true⟩ = true ∧ unterVerbot ⟨4000, true, false⟩ = false := by
   decide

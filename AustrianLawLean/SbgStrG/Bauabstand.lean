@@ -45,11 +45,14 @@ stimmt mit dem Gesamttext überein. § 1 hat `LSB40002888` (gültig ab 1. 10. 20
   gilt Abs 2 ganz (also mit Weidezaun-Ausnahme und Versagung) auch in geschlossenen Ortschaften (§ 25 Abs 3). Die Verordnung ist Tatsache. Besteht dort innerhalb der 12 m zugleich eine Baulinie,
   stehen Abs 1 und Abs 3 nebeneinander; das Modell antwortet `offen`.
 * **Die Zustimmungspflicht gilt nicht für übliche Weidezäune (`sbg_weidezaun`):** „in der üblichen Weise gestaltete Weidezäune“ ist eine
-  Wertung der Gestaltung. Die Eingabe `sbg_weidezaun` gibt sie an; ist sie offen, bleibt das Ergebnis offen, wo Satz 2 gilt.
+  Wertung der Gestaltung. Die Eingabe `weidezaun` gibt sie an; ist sie offen, bleibt das Ergebnis offen, wo Satz 2 gilt.
 * **Das Land darf insbesondere dann nicht zustimmen, wenn das Vorhaben widerspricht (`sbg_versagung`):** „insbesondere“ nennt einen
   Versagungsgrund neben der Grundregel, nicht den einzigen. Steht der Widerspruch fest, ist die Zustimmung nicht zu erteilen
   (`nichtErteilbar`). Steht fest, dass kein Widerspruch besteht, bleibt es bei der Zustimmungsbedürftigkeit (`zustimmungNoetig`); das sagt nicht, dass die
   Zustimmung erteilt wird. Ist er offen, bleibt das Ergebnis offen.
+* **Ob es eine Zustimmung braucht, hängt nicht am Widerspruch (`sbg_zustimmung_steht_fest`):** Offen ist dann nur, ob die Zustimmung erteilt
+  werden darf. Die Sicht `zustimmungErforderlichW` beantwortet die Vorfrage aus der Lage allein: Für eine Garage in 8 m Abstand außerhalb des
+  Ortes steht fest, dass sie die Zustimmung braucht, auch wenn der Widerspruch offen ist.
 
 ## Nicht modelliert
 
@@ -69,7 +72,7 @@ stimmt mit dem Gesamttext überein. § 1 hat `LSB40002888` (gültig ab 1. 10. 20
 * **Bauordnung und Raumplanung des Landes:** nicht berührt.
 -/
 
--- Modultabelle: § 25 Abs 1 bis 3, § 1 Abs 3 Sbg. LStG 1972 | `sbg_jenseits_12m`, `sbg_ortschaft_satz1`, `sbg_versagung`
+-- Modultabelle: § 25 Abs 1 bis 3, § 1 Abs 3 Sbg. LStG 1972 | `sbg_jenseits_12m`, `sbg_ortschaft_satz1`, `sbg_zustimmung_steht_fest`
 
 namespace AustrianLawLean.SbgStrG.Bauabstand
 
@@ -126,6 +129,20 @@ def pruefe (l : Lage) (widerspruch : Wertung) : Ergebnis :=
       | nein => .zustimmungNoetig
       | offen => .offen
 
+/-- Praktische Sicht: Braucht die Bauführung nach § 25 die Zustimmung der Landesstraßenverwaltung (§ 25 Abs 2 Satz 1, auch über Abs 1
+    Satz 2 und Abs 3)? Der Widerspruch (Satz 3) spielt dafür keine Rolle. `nein` sagt nur, dass § 25 keine Zustimmung verlangt. Dieselben
+    Lesarten wie `pruefe`: im Ort ohne Baulinie und ohne Ortsumfahrung ohne Weidezaun-Ausnahme, bei Baulinie und Ortsumfahrung in der Zone `offen`. -/
+def zustimmungErforderlichW (l : Lage) : Wertung :=
+  if !l.gilt25 then nein
+  else if l.innerhalbOrtschaft && l.baulinie then
+    if l.ortsumfahrung && decide (l.abstandCm ≤ zonenTiefe) then offen else nein
+  else if decide (zonenTiefe < l.abstandCm) then nein
+  else if l.innerhalbOrtschaft && !l.ortsumfahrung then ja
+  else match l.weidezaun with
+    | ja => nein
+    | offen => offen
+    | nein => ja
+
 /-! ## Sätze -/
 
 /-- Außerhalb der geschlossenen Ortschaft und ohne Weidezaun ist jenseits von 12 m nichts erfasst, bei jedem Abstand darüber. -/
@@ -141,7 +158,7 @@ theorem sbg_zone_12m :
       pruefe ⟨true, 1201, false, false, nein, false⟩ nein = .nichtErfasst := by
   decide
 
-/-- Im Ort ohne Baulinie gilt nur der erste Satz des Abs 2: Zone ja, Versagung und Weidezaun nein. Beispiel: Zufahrt in 5 m Abstand im Ort. -/
+/-- Im Ort ohne Baulinie gilt nur der erste Satz des Abs 2: Zone ja, Versagung und Weidezaun nein. Beispiel: Schuppen in 5 m Abstand im Ort. -/
 theorem sbg_ortschaft_satz1 :
     pruefe ⟨true, 500, true, false, nein, false⟩ ja = .zustimmungNoetig ∧
       pruefe ⟨true, 500, true, false, ja, false⟩ nein = .zustimmungNoetig ∧
@@ -170,11 +187,44 @@ theorem sbg_weidezaun :
     pruefe ⟨true, 300, false, false, ja, false⟩ ja = .weidezaunAusgenommen := by
   decide
 
-/-- Ein festgestellter Widerspruch verbietet die Zustimmung, ein offener lässt das Ergebnis offen. Beispiel: Einfahrt in 8 m Abstand. -/
+/-- Ein festgestellter Widerspruch verbietet die Zustimmung, ein offener lässt das Ergebnis offen. Beispiel: Garage in 8 m Abstand. -/
 theorem sbg_versagung :
     pruefe ⟨true, 800, false, false, nein, false⟩ ja = .nichtErteilbar ∧
       pruefe ⟨true, 800, false, false, nein, false⟩ nein = .zustimmungNoetig ∧
       pruefe ⟨true, 800, false, false, nein, false⟩ offen = .offen := by
+  decide
+
+/-- Lautet das Ergebnis `zustimmungNoetig` oder `nichtErteilbar`, steht fest, dass die Zustimmung erforderlich ist, bei jeder Lage. -/
+theorem sbg_zustimmung_steht_fest (l : Lage) (w : Wertung)
+    (h : pruefe l w = .zustimmungNoetig ∨ pruefe l w = .nichtErteilbar) : zustimmungErforderlichW l = ja := by
+  obtain ⟨g, a, i, o, z, b⟩ := l
+  by_cases hb : zonenTiefe < a
+  · have ha : ¬ a ≤ zonenTiefe := by omega
+    cases g <;> cases i <;> cases o <;> cases z <;> cases b <;> cases w <;>
+      simp [pruefe, ha, hb] at h ⊢
+  · have ha : a ≤ zonenTiefe := by omega
+    cases g <;> cases i <;> cases o <;> cases z <;> cases b <;> cases w <;>
+      simp [pruefe, zustimmungErforderlichW, ha, hb] at h ⊢
+
+example : zustimmungErforderlichW ⟨true, 800, false, false, nein, false⟩ = ja :=
+  sbg_zustimmung_steht_fest _ nein (by decide)
+
+/-- Die Zustimmung ist erforderlich, auch wenn das Ergebnis wegen des offenen Widerspruchs offen ist (Garage in 8 m Abstand). Ein üblicher
+    Weidezaun braucht sie außerhalb des Ortes nicht, im Ort ohne Baulinie nach der Lesart schon; jenseits von 12 m und bei einer Baulinie
+    verlangt § 25 sie nicht; offen bleibt sie bei offener Gestaltung des Zauns und bei Baulinie mit Ortsumfahrung. -/
+theorem sbg_zustimmung_erforderlich :
+    pruefe ⟨true, 800, false, false, nein, false⟩ offen = .offen ∧
+      zustimmungErforderlichW ⟨true, 800, false, false, nein, false⟩ = ja ∧
+      zustimmungErforderlichW ⟨true, 1200, false, false, nein, false⟩ = ja ∧
+      zustimmungErforderlichW ⟨true, 1201, false, false, nein, false⟩ = nein ∧
+      zustimmungErforderlichW ⟨true, 800, false, false, ja, false⟩ = nein ∧
+      zustimmungErforderlichW ⟨true, 800, true, false, ja, false⟩ = ja ∧
+      zustimmungErforderlichW ⟨true, 800, true, true, ja, false⟩ = nein ∧
+      zustimmungErforderlichW ⟨true, 800, false, false, offen, false⟩ = offen ∧
+      zustimmungErforderlichW ⟨true, 800, true, false, nein, true⟩ = nein ∧
+      zustimmungErforderlichW ⟨true, 1200, true, true, nein, true⟩ = offen ∧
+      zustimmungErforderlichW ⟨true, 1201, true, true, nein, true⟩ = nein ∧
+      zustimmungErforderlichW ⟨false, 800, false, false, nein, false⟩ = nein := by
   decide
 
 /-- Gilt § 25 für die Straße nicht (weder Landesstraße noch nach § 42 gleichgestellt), sagt das Modell nichts (`nichtErfasst`). -/

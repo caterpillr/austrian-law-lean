@@ -1,8 +1,8 @@
 # Review: Bauabstand an Landesstraßen (NÖ, Vbg, Sbg, Bgld)
 
 Geprüft: `AustrianLawLean/NOeStrG/Bauabstand.lean`, `VbgStrG/Bauabstand.lean`, `SbgStrG/Bauabstand.lean`,
-`BgldStrG/Bauabstand.lean`, `Fragen/StrassenRest.lean`. Quellen: Gesamttexte und Paragraphenseiten in
-`fleet/state/ris-web/strassen-anrainer-vier-laender/` (RIS, Abruf 23. 12. 2026). Ein unabhängiger Prüfer (fremder
+`BgldStrG/Bauabstand.lean`, `Fragen/StrassenRest.lean`. Quellen: Gesamttexte und Paragraphenseiten aus dem
+RIS (Abruf 23. 12. 2026). Ein unabhängiger Prüfer (fremder
 Lauf, ohne Begründungen des Autors) hat die Module gegen den Wortlaut gelesen; Ergebnis unten.
 
 ## Befunde des Prüfers
@@ -45,6 +45,6 @@ Lauf, ohne Begründungen des Autors) hat die Module gegen den Wortlaut gelesen; 
 ## Offen
 
 * Zitatprüfung (`zitate.py`): nach allen Korrekturen melden die Module weiterhin Fehlstellen in den Sbg- und Bgld-Zitaten
-  (Wortlaut im RIS-Text vorhanden, vom Leser bestätigt). Vermutlich fehlen die Normen noch in `stand/`; nach der Integration
+  (Wortlaut im RIS-Text vorhanden, von Hand verglichen). Vermutlich fehlen die Normen noch in `stand/`; nach der Integration
   erneut prüfen.
 * Judikatur: keine Rechtssätze zu den modellierten Normen gefunden (Abfrage 23. 12. 2026, Befunde stützen sich auf den Wortlaut).
