@@ -81,4 +81,9 @@ Keine Antwort ändert sich. Sieben Fragen sind neu.
 
 ## Prüfungen
 
-PRUEFUNGEN
+* **Build:** `lake build --wfail` aller Module, die ein FinStrG-Modul importieren: ohne Fehler und Warnung.
+* **Mutation**, getötete von gültigen Mutanten: Strafarten 75 von 76, Verfall 58 von 66, Zusammentreffen 28 von 29, Bemessung 60 von 61, Haftung 27 von 31, Verkuerzungszuschlag 68 von 68, Vollstreckungsverjaehrung 22 von 23, Verjaehrung 75 von 76, Selbstanzeige 75 von 75, Strafrahmen 78 von 78. Nach dem vollen Lauf kamen Sätze für Grenzwerte dazu; danach liefen nur die Definitionen mit echten Lücken noch einmal, die Zahlen fassen beide Läufe zusammen. Alle Überlebenden sind gleichwertig: Sie vertauschen die Seiten von `Wertung.und`, `Wertung.oder` oder `spaeter`; in Verjaehrung wird ein Vergleich am Änderungstag selbst getauscht, an dem beide Zweige dasselbe ergeben. Keine Definition ist ohne brechenden Mutanten. In Geltung und Versuch sind nur wenige Zeilen neu; dort lief die Mutation nicht noch einmal.
+* **Skripte:** `check_sources.sh --ohne-tests` und alle Python-Tests in `verify/` ohne Fehler; `zitate.py` für die elf Module ohne Fehlzitat. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`; diese Datei ändert der Zweig nicht.
+* **Tabelle oben:** Alle Zitate wurden maschinell gegen die RIS-Texte abgeglichen.
+* **Doppelte Satznamen:** keine.
+* **Nicht gelaufen:** das Gate, der volle Build und die Linkprüfung.

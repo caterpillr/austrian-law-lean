@@ -186,6 +186,7 @@ def nachFristAnfechtbar46 (entscheidungErsterInstanz : Datum) (ohneNachteilFuerA
     | .nein => .ausgeschlossen
     | .offen => .offen
   | .altesRecht => .offen
+  | .nichtInGeltung => .offen
 
 /-- **§ 47 Abs 1:** Darf der Rekurs zu gerichtlichem Protokoll erklärt werden? Seit 1. Mai 2011 nicht; bei älteren Entscheidungen durch eine nicht durch Rechtsanwalt oder Notar vertretene Partei. Vor 2005 offen.
     * @key 20003047/p47/abs1
@@ -195,6 +196,7 @@ def protokollrekurs47 (entscheidungErsterInstanz : Datum) (durchAnwaltOderNotarV
   | .geltendeFassung => .ausgeschlossen
   | .fruehereFassung => if durchAnwaltOderNotarVertreten then .ausgeschlossen else .besteht
   | .altesRecht => .offen
+  | .nichtInGeltung => .offen
 
 /-- **§ 47 Abs 2 und 3 Satz 1:** Hat der Rekurs den notwendigen Inhalt? Die Bezeichnung des Beschlusses, hinreichend erkennbare Gründe und die angestrebte Entscheidung; ein bestimmtes Begehren nicht.
     * @key 20003047/p47/abs2

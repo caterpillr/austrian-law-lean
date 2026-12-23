@@ -172,6 +172,25 @@
         "AustrianLawLean/NO/Disziplinar.lean"
       ],
       "notiz": "Verjährung der Verfolgung (ein, fünf, zehn Jahre; kumulative Lesart), Hemmung"
+    },
+    {
+      "kurz": "NO",
+      "gesetzesnummer": "10001677",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR40279845",
+      "hash": "sha256:631ab411eab7ac265d140fb0d4593113a65cd66fbe1c5066b9d7382d0ae28b9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/AussStrG/Nachlasssicherung.lean"
+      ],
+      "historisch": [
+        "NOR40046866",
+        "NOR40072210",
+        "NOR40072211"
+      ],
+      "notiz": "Übermittlung letztwilliger Anordnungen an den Gerichtskommissär; Abs 2 (Vorbehalt des § 152 Abs 3 AußStrG) seit 1. 8. 2026 aufgehoben"
     }
   ],
   "judikatur": [

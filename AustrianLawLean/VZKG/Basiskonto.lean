@@ -112,6 +112,9 @@ bestätigt den Wortlaut von § 24 Abs 1 Z 1 („und er die in § 25 Abs. 1 genan
 kann“) und nennt Beispiele für fehlende Nutzbarkeit; das Modell setzt die Nutzbarkeit als Parameter
 (`Lage.kontoErlaubtAlleDienste`). Zu § 27 liefert die Abfrage (`VZKG §27`, Justiz) keinen Treffer.
 
+Zum Umfang der Obergrenzen: **RS0132481** (OGH 9 Ob 76/18v, 24. 1. 2019, ECLI:AT:OGH0002:2019:RS0132481):
+RS0132481 »Die in § 26 Abs 1 und 2 VZKG festgelegten Obergrenzen sind grundsätzlich für alle Entgelte maßgeblich, die unter den weiten Entgeltbegriff des § 2 Z 15 VZKG fallen.« Die Beträge decken also nicht nur die Dienste des § 25 Abs 1 ab, sondern auch die Nebenpflichten nach dem ZaDiG 2018; der Jahresbetrag, den `entgeltZulaessig` prüft, ist entsprechend zu verstehen.
+
 Zu § 26 (Issue #57, teilweise): OGH 9 Ob 76/18v, 24. 1. 2019 (`JJT_20190124_OGH0002_0090OB00076_18V0000_000`)
 und OLG Wien 129 R 21/18h, 19. 4. 2018 (`JJT_20180419_OLG0009_12900R00021_18H0000_000`, Rechtssatz
 `JJR_20180419_OLG0009_12900R00021_18H0000_001`) behandeln Basiskonto-Klauseln gegen die Obergrenze des § 26 Abs 1. Der OGH rechnet mit dem im Vertrag vereinbarten »jährliches Pauschalentgelt von 80 EUR«
@@ -143,21 +146,20 @@ in allen Fassungen gleich und nicht an eine Verordnung geknüpft: Die Beträge �
 Jänner 2019 und dann im Abstand von zwei Jahren“ nach dem VPI 2015 (August des Vorjahres gegenüber August 2016),
 „kaufmännisch auf ganze Cent zu runden“ und „vom Bundesminister […] im Bundesgesetzblatt kundzumachen“.
 Die Erläuterungen zur Regierungsvorlage (1059 BlgNR XXV. GP, Zu § 26 Abs 3,
-https://www.parlament.gv.at/dokument/XXV/I/1059/fnameorig_517408.html) begründen den VPI 2015 und sagen: „Die gemäß Abs. 3
+https://www.parlament.gv.at/dokument/XXV/I/1059/fnameorig_517408.html) begründen den VPI 2015 und sagen: ‚Die gemäß Abs. 3
 geänderten Obergrenzen sind nicht nur für ab dem Zeitpunkt der Änderung neu abgeschlossene Rahmenverträge […]
-relevant“; sie sprechen von einer „Änderung“ der Obergrenzen, nicht von einer Verordnung. Eine Kundmachung der neuen Beträge ist im
-Bundesgesetzblatt nicht auffindbar: Abfragen der Applikation `BgblAuth` (Suchworte „VZKG“,
-„Verbraucherzahlungskontogesetz“, „Entgeltobergrenze“, „Basiskonto“, „Zahlungskonto grundlegenden“,
-„schutzbedürftige Verbraucher Zahlungskonto“) liefern zu § 26 nur BGBl. I Nr. 35/2016 (Stammfassung), BGBl. I
+relevant‘; sie sprechen von einer ‚Änderung‘ der Obergrenzen, nicht von einer Verordnung. Eine Kundmachung der neuen Beträge ist im
+Bundesgesetzblatt nicht auffindbar: Abfragen der Applikation `BgblAuth` (Suchworte ‚VZKG‘,
+‚Verbraucherzahlungskontogesetz‘, ‚Entgeltobergrenze‘, ‚Basiskonto‘, ‚Zahlungskonto grundlegenden‘,
+‚schutzbedürftige Verbraucher Zahlungskonto‘) liefern zu § 26 nur BGBl. I Nr. 35/2016 (Stammfassung), BGBl. I
 Nr. 72/2018 (Aufhebung des § 4a durch den VfGH), BGBl. II Nr. 60/2018 (Verbraucherzahlungskonto-Diensteverordnung),
 BGBl. II Nr. 255/2016 (Verordnung nach § 26 Abs 2) und Gesetze, die das VZKG nur am Rande ändern oder nennen (Bundesfinanzgesetze,
 ZaDiG 2018, FM-GwG, Sanktionengesetz 2024, VKrG 2026); keine Kundmachung der Beträge nach Abs 3. Ob die Änderung
 kraft Gesetzes eintritt oder erst mit der Kundmachung, ist ohne Rechtsprechung nicht entschieden; das Modell
-rechnet daher **keine** Beträge hoch. `valorisiere` bildet nur die Rechenregel des Abs 3 ab (Indexzahlen als
-Parameter). Sekundärquellen nennen Beträge für 2026 und schreiben sie der Finanzmarktaufsicht zu; sie sind nicht an einer
-amtlichen Quelle geprüft (die Seite der Finanzmarktaufsicht war aus dieser Sitzung nicht erreichbar) und stehen
-deshalb weder hier noch im Modell. Was helfen würde: die FMA-Verlautbarung
-selbst oder eine Entscheidung, die einen valorisierten Betrag nennt.
+setzt in diesem Modul daher **keine** Beträge an. `valorisiere` bildet nur die Rechenregel des Abs 3 ab (Indexzahlen als
+Parameter). Die Beträge, die Finanzmarktaufsicht (83,45 Euro) und Sozialministerium (83,45 und 41,73 Euro) nennen, und die
+Rechnung aus den veröffentlichten Indexzahlen stehen getrennt in `VZKG/Valorisierung.lean` (Stand 23. 12. 2026);
+welche Beträge gelten, bleibt offen.
 
 **Verordnung nach § 26 Abs 2 (Korrektur):** Sie liegt vor, nämlich BGBl. II Nr. 255/2016 (in Kraft seit
 18. 9. 2016, bis 9. 12. 2026 unverändert). `Schutzgruppen.schutzbeduerftig` bildet ihre 13 Gruppen als Bool-Parameter ab; die
@@ -348,8 +350,8 @@ theorem gesetzlich_schutzbeduerftig_haelfte :
 
 /-- § 26 Abs 3 Satz 2: Der neue Betrag ist der alte Betrag mal Indexzahl des Augusts des Vorjahres durch
     Indexzahl August 2016 („in dem Ausmaß, in dem sich die […] Indexzahl […] geändert hat“), kaufmännisch
-    auf ganze Cent gerundet (Halbe nach oben). Die Indexzahlen sind Parameter, das Modell kennt den VPI nicht;
-    es rechnet damit keine tatsächlichen Beträge aus (Issue #57). `indexAlt = 0` ergibt 0 und ist
+    auf ganze Cent gerundet (Halbe nach oben). Die Indexzahlen sind Parameter; veröffentlichte Werte setzt
+    `VZKG/Valorisierung.lean` ein (Issue #57). `indexAlt = 0` ergibt 0 und ist
     nicht sinnvoll. -/
 def valorisiere (betragCent indexNeu indexAlt : Nat) : Nat :=
   (betragCent * indexNeu * 2 + indexAlt) / (2 * indexAlt)

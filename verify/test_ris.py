@@ -45,13 +45,15 @@ def _bgbl_doc(teil: str, nr: str, datum: str, kurztitel: str, titel: str | None 
 
 
 # Übergangsparagraphen aus Änderungsgesetzen mit derselben Bezeichnung wie ein Paragraph des Stammgesetzes:
-# WGG § 16 (aus BGBl. Nr. 340/1987) und § 29 (aus BGBl. Nr. 827/1992).
+# WGG § 16 (aus BGBl. Nr. 340/1987) und § 29 (aus BGBl. Nr. 827/1992). Ebenso Paragraphen, deren Nummer der Gesetzgeber zweimal vergeben hat.
 UEBERGANGSPARAGRAPHEN = {
     (None, "10011509", "§", "16"): {"NOR40030013", "NOR12162006"},
     (None, "10011509", "§", "29"): {"NOR12154549", "NOR12162008"},
     # LiegTeilG §§ 7 und 8: daneben die §§ 7 und 8 aus dRGBl. I S 216/1944
     (None, "10001787", "§", "7"): {"NOR12023813", "NOR12160185"},
     (None, "10001787", "§", "8"): {"NOR12023814", "NOR12160186"},
+    # AußStrG § 207s: 2025 zweimal vergeben (BGBl. I Nr. 25/2025 zu § 128 Abs 3, BGBl. I Nr. 50/2025 zu § 146 Abs 4), beide in Geltung
+    (None, "20003047", "§", "207s"): {"NOR40270044", "NOR40271291"},
 }
 
 
