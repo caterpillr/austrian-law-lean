@@ -78,7 +78,10 @@ def pflichtiger : Schuldausspruch → Option Partei
 
 /-- Gilt § 66 in der heutigen Fassung? Nicht, wenn das Urteil vor dem 1. Juli 1978 rechtskräftig wurde oder die mündliche
     Verhandlung davor geschlossen war (Art XXIII § 3 Abs 5 BGBl 280/1978). `schlussDerVerhandlung`: `none`, wenn das Urteil
-    schon vorliegt und dafür kein Tag angegeben ist. -/
+    schon vorliegt und dafür kein Tag angegeben ist. Abs 5 gilt ebenso für § 67 und die Aufteilung (§§ 81 ff); nach Abs 6 ist
+    dann das bisher geltende Recht maßgeblich (nicht gerechnet).
+    * @key 10001871/art23p3/abs5
+    * @key 10001871/art23p3/abs6 -/
 def neuesRecht (rechtskraft : Datum) (schlussDerVerhandlung : Option Datum) : Bool :=
   !Datum.lt rechtskraft ⟨1978, 7, 1⟩ &&
     (match schlussDerVerhandlung with | some s => !Datum.lt s ⟨1978, 7, 1⟩ | none => true)

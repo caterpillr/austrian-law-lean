@@ -49,11 +49,11 @@ Abfragen am 15. 12. 2026, Justiz, mit Text, `ris.py judikatur "ABGB §<Nr>" --te
 * **§ 1491 (`unverschuldet_aendert_nichts`, `veranlasst_offen`):** Der Ablauf einer Ausschlussfrist wirkt auch bei unverschuldeter Versäumung; steht ein veranlassendes Verhalten des Gegners fest, bleibt die Berufung auf den Ablauf offen.
 * **Nicht-Leerheit:** `ende_1486a_beispiele`, `pflichtteil_beispiel`, `lange_lesart_beispiel` und `berufung_beispiele` erreichen jeden Ausgang.
 
-**Annahmen:** (1) Daten als gültige Kalendertage (`Grundlagen.Datum`); die Frist endet an dem Tag, der entsteht, wenn man die Jahre zum Beginn addiert (Klemmregel), und tritt mit Ablauf dieses Tages ein. (2) Alle Angaben sind Tatsachen als Eingabe: Tag des Todes, Kenntnis, ob ein Pflichtteilsanspruch vorliegt, ob ein spätes Recht vorliegt. (3) Die Kenntnis betrifft die maßgebenden Tatsachen, nicht die Rechtslage (RS0133836). (4) § 1486a: Ein letzter Tag an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag (Sonntag und Feiertag: § 903 Satz 3 ABGB, `NOR12018627`, für Verjährungsfristen OGH RS0017550; auch Samstag: Art 5 EuFrÜb, `NOR12010626`), am Karfreitag ist es `offen`; zu § 1486a selbst ist keine Entscheidung dazu gefunden. Eine Klage wahrt die Frist nur, wenn sie gehörig fortgesetzt wird und Erfolg hat (§ 1497 ABGB, `NOR12019245`); das Modell setzt das voraus. Eine Klage vor der Leistung passt nicht zu den Eingaben, für eine Leistung vor dem 1. 7. 1978 galt § 1486a noch nicht (zur Rückwirkung RS0009618): beides `offen`. Bei § 1487a rechnet das Modell nur das rechnerische Fristende, ohne Verschiebung und ohne die Tage des § 2 1. COVID-19-JuBG. (5) Altsachverhalte vor dem 1. 1. 2017 (Übergangsrecht, RS0132882, RS0134175) sind nicht modelliert.
+**Annahmen:** (1) Daten als gültige Kalendertage (`Grundlagen.Datum`); die Frist endet an dem Tag, der entsteht, wenn man die Jahre zum Beginn addiert (Klemmregel), und tritt mit Ablauf dieses Tages ein. (2) Alle Angaben sind Tatsachen als Eingabe: Tag des Todes, Kenntnis, ob ein Pflichtteilsanspruch vorliegt, ob ein spätes Recht vorliegt. (3) Die Kenntnis betrifft die maßgebenden Tatsachen, nicht die Rechtslage (RS0133836). (4) § 1486a: Ein letzter Tag an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag (Sonntag und Feiertag: § 903 Satz 3 ABGB, `NOR12018627`, für Verjährungsfristen OGH RS0017550; auch Samstag: Art 5 EuFrÜb, `NOR12010626`), am Karfreitag ist es `offen`; zu § 1486a selbst ist keine Entscheidung dazu gefunden. Eine Klage wahrt die Frist nur, wenn sie gehörig fortgesetzt wird und Erfolg hat (§ 1497 ABGB, `NOR12019245`); das Modell setzt das voraus. Eine Klage vor der Leistung passt nicht zu den Eingaben, vor dem 1. 7. 1978 gab es den Anspruch noch nicht: beides `offen`. Leistungen vor dem 1. 7. 1978 erfasst Art XXIII § 3 Abs 1 BGBl 280/1978 (`NOR12160196`, zum EheG) rückwirkend, mit Beginn der Verjährung am Monatsende (RS0009618). Bei § 1487a rechnet das Modell nur das rechnerische Fristende, ohne Verschiebung und ohne die Tage des § 2 1. COVID-19-JuBG. (5) Altsachverhalte vor dem 1. 1. 2017 (Übergangsrecht, RS0132882, RS0134175) sind nicht modelliert.
 
 ## Nicht modelliert
 
-* § 1486a: der Anspruch nach § 98 ABGB selbst; die Rückwirkung (RS0009618, nur zitiert).
+* § 1486a: der Anspruch nach § 98 ABGB selbst.
 * § 1487a: Welche Rechte unter Abs 1 fallen (RS0133039, RS0134174, RS0133925, nur zitiert); die Aneignung durch den Bund (Abs 2) nur als „sinngemäß“; die Unterbrechung der Frist.
 * § 1491: nur Verweisnorm; welche Rechte eine kürzere Frist haben, steht an anderen Stellen (Kollektivverträge RS0034533, RS0034517; Verfallsklauseln RS0016688; Beweis der Voraussetzungen RS0034551; die Berufung auf Treu und Glauben nur als Wertung, nicht als Entscheidung).
 * § 1492: nur Verweisnorm auf die Wechselordnung; sie wurde nicht gelesen. Die beiden Rechtssätze zu § 1492 betreffen Weideservituten und Postsparbücher, nicht die Frist des Wechselrechts.
@@ -93,10 +93,11 @@ def letzteTage1486a (leistung : Datum) : List Datum :=
 /-- § 1486a: Ist der Anspruch verjährt, wenn am Tag `klage` geklagt wird? Am letzten Tag `nein`; ein freier letzter Tag rückt auf den nächsten
     Werktag, die Tage des § 2 1. COVID-19-JuBG kommen dazu (`VerjaehrungKlage.verjaehrtBeiKlage`). Sind mehrere letzte Tage möglich
     (`letzteTage1486a`), steht das Ergebnis nur fest, wo alle übereinstimmen. Ist eine Hemmung oder Unterbrechung behauptet, ist es nach dem Ende
-    `offen`; ebenso, wenn die Klage vor der Leistung liegt oder die Leistung vor dem 1. 7. 1978 (§ 1486a galt noch nicht). Gilt mit demselben
-    Wortlaut für eingetragene Partner (§ 11 Abs 3 EPG, `EPG.Pflichten.verjaehrt`). -/
+    `offen`; ebenso, wenn die Klage vor der Leistung oder vor dem 1. 7. 1978 liegt (den Anspruch gab es noch nicht). Leistungen vor dem 1. 7. 1978
+    sind erfasst: Art XXIII § 3 Abs 1 BGBl 280/1978 lässt die Regeln rückwirkend gelten und die Verjährung am Ende des Monats der Leistung beginnen
+    (RS0009618: gleitender Übergang). Gilt mit demselben Wortlaut für eingetragene Partner (§ 11 Abs 3 EPG, `EPG.Pflichten.verjaehrt`). -/
 def verjaehrt1486a (k : Fristkalender) (leistung klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
-  if Datum.lt klage leistung || Datum.lt leistung ⟨1978, 7, 1⟩ then offen
+  if Datum.lt klage leistung || Datum.lt klage ⟨1978, 7, 1⟩ then offen
   else
     let e := (letzteTage1486a leistung).map fun t => verjaehrtBeiKlage k (monatsende leistung) t klage hemmungBehauptet
     if e.all (· == nein) then nein else if e.all (· == ja) then ja else offen
@@ -115,8 +116,8 @@ theorem abgeltung1486a_bis_zum_letzten_tag (k : Fristkalender) (leistung klage :
     have h1 := ende1486a_le_monatsende leistung
     simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at *
     omega
-  have ha : Datum.lt leistung ⟨1978, 7, 1⟩ = false := by
-    simp only [Datum.lt, Bool.or_eq_false_iff, Bool.and_eq_false_iff, decide_eq_false_iff_not, beq_eq_false_iff_ne]
+  have ha : Datum.lt klage ⟨1978, 7, 1⟩ = false := by
+    simp only [Datum.lt, Bool.or_eq_false_iff, Bool.and_eq_false_iff, decide_eq_false_iff_not, beq_eq_false_iff_ne] at *
     omega
   have e1 := klage_bis_zum_letzten_tag k (monatsende leistung) _ klage h hz
   have e2 := klage_bis_zum_letzten_tag k (monatsende leistung) _ klage h hz'
@@ -203,7 +204,8 @@ theorem verjaehrt_1486a_covid :
     31. 12. 1999, am 5. 1. 2000 verjährt. Leistung im Jänner 1997: am Montag, 31. 1. 2000, nicht verjährt, am 1. 2. 2000 und am Freitag, 31. 1. 2003,
     `offen`, am 1. 2. 2003 verjährt. Leistung im Dezember 1999: am Dienstag, 31. 12. 2002, nicht verjährt, am 1. 1. 2003 `offen` und am Montag,
     2. 1. 2006, noch `offen` (das Ende, 31. 12. 2005, ist ein Samstag), am 3. 1. 2006 verjährt. Leistung im Jänner 2000: sechs Jahre, am Dienstag,
-    31. 1. 2006, nicht verjährt. Leistung am 30. 6. 1978 `offen`, am 1. 7. 1978 drei Jahre. -/
+    31. 1. 2006, nicht verjährt. Leistung am 30. 6. 1978 (rückwirkend, Art XXIII § 3 Abs 1 BGBl 280/1978): am Dienstag, 30. 6. 1981, nicht verjährt, 1990 verjährt; Klage vor dem
+    1. 7. 1978 `offen`. Leistung am 1. 7. 1978 drei Jahre. -/
 theorem verjaehrt_1486a_vor_2000 :
     verjaehrt1486a (argKalender .offen) ⟨1993, 5, 10⟩ ⟨1996, 6, 5⟩ false = .ja ∧
     verjaehrt1486a (argKalender .offen) ⟨1996, 12, 10⟩ ⟨2000, 1, 5⟩ false = .ja ∧
@@ -216,7 +218,10 @@ theorem verjaehrt_1486a_vor_2000 :
     verjaehrt1486a (argKalender .offen) ⟨1999, 12, 10⟩ ⟨2006, 1, 2⟩ false = .offen ∧
     verjaehrt1486a (argKalender .offen) ⟨1999, 12, 10⟩ ⟨2006, 1, 3⟩ false = .ja ∧
     verjaehrt1486a (argKalender .offen) ⟨2000, 1, 10⟩ ⟨2006, 1, 31⟩ false = .nein ∧
-    verjaehrt1486a (argKalender .offen) ⟨1978, 6, 30⟩ ⟨1990, 1, 1⟩ false = .offen ∧
+    verjaehrt1486a (argKalender .offen) ⟨1978, 6, 30⟩ ⟨1990, 1, 1⟩ false = .ja ∧
+    verjaehrt1486a (argKalender .offen) ⟨1978, 6, 30⟩ ⟨1981, 6, 30⟩ false = .nein ∧
+    verjaehrt1486a (argKalender .offen) ⟨1970, 6, 30⟩ ⟨1978, 7, 3⟩ false = .ja ∧
+    verjaehrt1486a (argKalender .offen) ⟨1970, 6, 30⟩ ⟨1978, 6, 30⟩ false = .offen ∧
     verjaehrt1486a (argKalender .offen) ⟨1978, 7, 1⟩ ⟨1981, 7, 31⟩ false = .nein ∧
     verjaehrt1486a (argKalender .offen) ⟨1978, 7, 1⟩ ⟨1981, 8, 5⟩ false = .ja := by
   decide +kernel

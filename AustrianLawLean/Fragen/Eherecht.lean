@@ -4,6 +4,7 @@ import AustrianLawLean.EheG.ScheidungsrechtAusschluss
 import AustrianLawLean.EheG.UnterhaltUnabhaengig
 import AustrianLawLean.EheG.UnterhaltWegfall
 import AustrianLawLean.EheG.AufteilungAnordnungen
+import AustrianLawLean.EheG.Geltung
 
 /-!
 # Fragen: Ehe schließen, anfechten, verzeihen, nach der Scheidung
@@ -89,6 +90,21 @@ open EheG.AufteilungAnordnungen in
 theorem frage_mietwohnung :
     zulaessig87 ⟨2026, 1, 1⟩ false false false .eintritt .offen = .ja ∧
     zulaessig87 ⟨2026, 1, 1⟩ false false false .beitritt .offen = .nein := by
+  decide
+
+open EheG.Geltung in
+/-- **Frage:** Wir haben vor dem August 2025 geheiratet. Gelten für unsere Ehe jetzt die neuen Regeln? **Antwort:** Zum Teil.
+    Für die Voraussetzungen der Eheschließung, etwa ab welchem Alter und zwischen welchen Verwandten geheiratet werden darf, und
+    für die Aufhebung wegen eines Mangels beim Heiraten zählt bei Ihrer Ehe weiter die alte Fassung (§§ 1, 6, 10, 22, 35, 40 und
+    42 EheG). Eine Ehe zwischen Cousin und Cousine aus der Zeit davor bleibt also erlaubt. Wer eine Nichtigkeitsklage einbringen
+    darf (§ 28 EheG) und welche Aufhebungsgründe es gibt (§ 33 EheG), regelt die neue Fassung ohne Ausnahme für ältere Ehen;
+    beim alten Aufhebungsgrund des § 35 ist das Gesetz nicht ganz klar. Scheidung, Unterhalt und Aufteilung hat die Novelle von
+    2025 nicht geändert. Stand: 23. Dezember 2026. Im Zweifel fragt man beim Bezirksgericht am Amtstag oder bei einer
+    Familienberatungsstelle. -/
+theorem frage_alte_ehe_neue_regeln :
+    ehefassung ⟨2019, 6, 1⟩ = .vor2025 ∧ ehefassung ⟨2025, 7, 31⟩ = .vor2025 ∧ ehefassung ⟨2025, 8, 1⟩ = .ab2025 ∧
+    EheG.Eheverbote.verbotVerwandtschaft (ehefassung ⟨2019, 6, 1⟩)
+      (EheG.Eheverbote.verwandtschaftNachZeugungen (some (2, 2))) true = false := by
   decide
 
 end AustrianLawLean.Fragen.Eherecht
