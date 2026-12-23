@@ -56,7 +56,8 @@ mit der Verjährung?
 * **Aufforderung und Verjährung (E):** Die Aufforderung nach § 8 Abs 1 AHG ist eine Sollvorschrift: Wer
   klagt, ohne aufzufordern, riskiert nur die Kosten, wenn der Rechtsträger sofort anerkennt (§ 8 Abs 2).
   Die Verjährung endet drei Jahre nach Kenntnis (9. Oktober 2029); die Aufforderung hemmt, antwortet der
-  Rechtsträger am 20. Dezember, um 15 Tage (`variante_e_aufforderung_und_verjaehrung`).
+  Rechtsträger am 20. Dezember eindeutig, um 15 oder, mit dem Tag des Zugangs, 16 Tage; ob er mitzählt, ist
+  offen (`variante_e_aufforderung_und_verjaehrung`).
 
 ## Verwendete Normen
 
@@ -88,6 +89,7 @@ namespace AustrianLawLean.Faelle.Betriebsuntersagung
 open AustrianLawLean.AHG.Haftung
 open AustrianLawLean.AVG.Fristen
 open AustrianLawLean.VwGVG.Beschwerde
+open AustrianLawLean.Grundlagen.Fristende (argKalender)
 
 /-- Zustellung des Bescheids: Freitag, 9. Oktober 2026. -/
 def zustellung : Tag := tagNr 2026 10 9
@@ -141,16 +143,16 @@ theorem variante_d_organ_und_regress :
 /-- Variante E: Die Aufforderung am 5. Dezember 2026 gibt dem Rechtsträger bis 5. März 2027 Zeit; eine
     Klage am 6. März 2027 ist nicht vor Fristablauf. Ohne Aufforderung und mit sofortigem Anerkenntnis
     hätte er Kostenersatz nach § 45 ZPO (§ 8 Abs 2). Die Verjährung endet am 9. Oktober 2029 (drei
-    Jahre ab Kenntnis); die Aufforderung mit Antwort am 20. Dezember 2026 hemmt um 15 Tage, das Ende
-    ist der 24. Oktober 2029. -/
+    Jahre ab Kenntnis); die Aufforderung mit eindeutiger Antwort am 20. Dezember 2026 hemmt um 15 oder, mit dem Tag
+    des Zugangs, 16 Tage: Das Ende ist der 24. oder 25. Oktober 2029 (`offen`). -/
 theorem variante_e_aufforderung_und_verjaehrung :
-    let v : Verjaehrung := { kenntnis := ⟨2026, 10, 9⟩, entstehung := ⟨2026, 10, 9⟩ }
-    aufforderungsfristEnde ⟨2026, 12, 5⟩ = tagNr 2027 3 5 ∧
-    klageVorFristablauf ⟨2026, 12, 5⟩ (tagNr 2027 3 6) = false ∧
+    let v : Verjaehrung := { kenntnis := some ⟨2026, 10, 9⟩, entstehung := ⟨2026, 10, 9⟩, strafbar := .nein }
+    aufforderungsfristEnde ⟨2026, 12, 5⟩ = some (tagNr 2027 3 5) ∧
+    klageVorFristablauf ⟨2026, 12, 5⟩ (tagNr 2027 3 6) = some false ∧
     kostenersatzNachParagraf45 false false false true = true ∧
-    klagefristEnde v = tagNr 2029 10 9 ∧
-    klagefristEnde { v with aufforderung := some ⟨2026, 12, 5⟩, antwort := some (tagNr 2026 12 20) }
-      = tagNr 2029 10 24 := by
-  decide
+    klagefrist v .zivilrecht (argKalender .offen) = some (.am (tagNr 2029 10 9)) ∧
+    klagefrist { v with aufforderung := some ⟨2026, 12, 5⟩, antwort := some ⟨tagNr 2026 12 20, .ja⟩ } .zivilrecht (argKalender .offen)
+      = some (.offen (tagNr 2029 10 24) (tagNr 2029 10 25)) := by
+  decide +kernel
 
 end AustrianLawLean.Faelle.Betriebsuntersagung

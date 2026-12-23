@@ -52,7 +52,7 @@ und ist dort im Parameter `angrenzendeWaldflaecheM2` umgesetzt; hier wird nur be
 
 ## Nicht modelliert
 
-Wie in `ForstG.Wald`. Zusätzlich: § 4 Abs 1 Satz 2 ForstG (die Bestimmungen des IV. Abschnitts, Waldschutz, sind „jedoch bereits ab dem Vorhandensein des Bewuchses anzuwenden“): Die Sätze über das Ende der Zehnjahresfrist und die Naturverjüngung (`aufforstung_gdw`, `aufforstung_erster_tag`, `naturverjuengung_gdw`) betreffen nur den Eintritt der Anwendung des Gesetzes im Übrigen, nicht diese frühere Anwendung des IV. Abschnitts; ferner, ob die Zehnjahresfrist des Abs 1 Z 1 nach der Klemmregel gerechnet wird (Lesart, siehe Modellannahmen); Daten vor 2000 (Tageszählung).
+Wie in `ForstG.Wald`. Zusätzlich: § 4 Abs 1 Satz 2 ForstG (die Bestimmungen des IV. Abschnitts, Waldschutz, sind „jedoch bereits ab dem Vorhandensein des Bewuchses anzuwenden“): Die Sätze über das Ende der Zehnjahresfrist und die Naturverjüngung (`aufforstung_gdw`, `aufforstung_erster_tag`, `naturverjuengung_gdw`) betreffen nur den Eintritt der Anwendung des Gesetzes im Übrigen, nicht diese frühere Anwendung des IV. Abschnitts; ferner, ob die Zehnjahresfrist des Abs 1 Z 1 nach der Klemmregel gerechnet wird (Lesart, siehe Modellannahmen); Daten vor 2000 (Tageszählung) in den Sätzen zur Zehnjahresfrist. Stichtage vor dem Geltungsbeginn (1976, für die Naturverjüngung mit 3 m 1. Juni 2002) ergeben `none` (`geltungsbeginn_neubewaldung`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -193,12 +193,16 @@ example :
     (Tageszählung: `toTag (plusJahre d 10) < toTag heute`). Die Höhe `mh` der Naturverjüngung spielt hier keine Rolle. Die Vorverlagerung des IV. Abschnitts (§ 4 Abs 1 Satz 2) ist nicht modelliert. -/
 theorem aufforstung_gdw (d heute : Datum) (mh : Nat) (hd : d.gueltig = true) (hh : heute.gueltig = true)
     (h2000 : 2000 ≤ d.jahr) (hh2000 : 2000 ≤ heute.jahr) :
-    neubewaldungUnterliegt (.aufforstung d) mh heute = true ↔
+    neubewaldungUnterliegt (.aufforstung d) mh heute = some true ↔
       Datum.toTag (Datum.plusJahre d 10) < Datum.toTag heute := by
+  have h76 : Datum.lt heute ⟨1976, 1, 1⟩ = false := by
+    simp [Datum.lt]; omega
   have hp : (Datum.plusJahre d 10).gueltig = true := (Datum.plusMonate_klemmt d (12 * 10) hd).1
   have hj : 2000 ≤ (Datum.plusJahre d 10).jahr := by
     simp only [Datum.plusJahre, Datum.plusMonate]; omega
-  simp only [neubewaldungUnterliegt]
+  have e : neubewaldungUnterliegt (.aufforstung d) mh heute = some (Datum.lt (Datum.plusJahre d 10) heute) := by
+    simp [neubewaldungUnterliegt, h76]
+  rw [e, Option.some.injEq]
   constructor
   · intro h
     exact Datum.toTag_lt _ _ hp hh hj h
@@ -209,25 +213,26 @@ theorem aufforstung_gdw (d heute : Datum) (mh : Nat) (hd : d.gueltig = true) (hh
 theorem aufforstung_monoton (d h1 h2 : Datum) (mh : Nat) (hd : d.gueltig = true) (h1g : h1.gueltig = true)
     (h2g : h2.gueltig = true) (h2000 : 2000 ≤ d.jahr) (h1y : 2000 ≤ h1.jahr) (h2y : 2000 ≤ h2.jahr)
     (hle : Datum.toTag h1 ≤ Datum.toTag h2)
-    (h : neubewaldungUnterliegt (.aufforstung d) mh h1 = true) :
-    neubewaldungUnterliegt (.aufforstung d) mh h2 = true := by
+    (h : neubewaldungUnterliegt (.aufforstung d) mh h1 = some true) :
+    neubewaldungUnterliegt (.aufforstung d) mh h2 = some true := by
   rw [aufforstung_gdw d h1 mh hd h1g h2000 h1y] at h
   rw [aufforstung_gdw d h2 mh hd h2g h2000 h2y]
   omega
 
 /-- Das Ende der Zehnjahresfrist selbst unterliegt dem Gesetz noch nicht, der Tag danach (`plusTage … 1`) schon (für jedes gültige Datum ab 2000). -/
 theorem aufforstung_erster_tag (d : Datum) (mh : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
-    neubewaldungUnterliegt (.aufforstung d) mh (Datum.plusJahre d 10) = false ∧
-    neubewaldungUnterliegt (.aufforstung d) mh (Datum.plusTage (Datum.plusJahre d 10) 1) = true := by
+    neubewaldungUnterliegt (.aufforstung d) mh (Datum.plusJahre d 10) = some false ∧
+    neubewaldungUnterliegt (.aufforstung d) mh (Datum.plusTage (Datum.plusJahre d 10) 1) = some true := by
   have hp : (Datum.plusJahre d 10).gueltig = true := (Datum.plusMonate_klemmt d (12 * 10) hd).1
   have hj : 2000 ≤ (Datum.plusJahre d 10).jahr := by
     simp only [Datum.plusJahre, Datum.plusMonate]; omega
   constructor
-  · cases h : neubewaldungUnterliegt (.aufforstung d) mh (Datum.plusJahre d 10) with
-    | false => rfl
-    | true =>
-      rw [aufforstung_gdw d _ mh hd hp h2000 hj] at h
-      omega
+  · have h76 : Datum.lt (Datum.plusJahre d 10) ⟨1976, 1, 1⟩ = false := by
+      simp [Datum.lt]; omega
+    have e : neubewaldungUnterliegt (.aufforstung d) mh (Datum.plusJahre d 10) = some (Datum.lt (Datum.plusJahre d 10) (Datum.plusJahre d 10)) := by
+      simp [neubewaldungUnterliegt, h76]
+    have irr : Datum.lt (Datum.plusJahre d 10) (Datum.plusJahre d 10) = false := by simp [Datum.lt]
+    rw [e, irr]
   · have hy : 2000 ≤ (Datum.plusTage (Datum.plusJahre d 10) 1).jahr := by
       exact (Datum.ofTag_spec _).2.1
     rw [aufforstung_gdw d _ mh hd (Datum.plusTage_gueltig _ _) h2000 hy, Datum.toTag_plusTage]
@@ -236,65 +241,74 @@ theorem aufforstung_erster_tag (d : Datum) (mh : Nat) (hd : d.gueltig = true) (h
 /-- Beispiele: Bei einer Aufforstung am 29. Februar 2020 unterliegt die Fläche dem Gesetz am 28. Februar 2030 noch nicht, am 1. März 2030 schon; bei einer Aufforstung am 15. April 2020 am 16. April 2030 ja, am 15. April 2030 nein;
     eine Aufforstung am 15. April 2024 unterliegt dem Gesetz am 16. April 2030 noch nicht. -/
 example :
-    neubewaldungUnterliegt (.aufforstung ⟨2020, 2, 29⟩) 300 ⟨2030, 2, 28⟩ = false ∧
-    neubewaldungUnterliegt (.aufforstung ⟨2020, 2, 29⟩) 300 ⟨2030, 3, 1⟩ = true ∧
-    neubewaldungUnterliegt (.aufforstung ⟨2020, 4, 15⟩) 300 ⟨2030, 4, 16⟩ = true ∧
-    neubewaldungUnterliegt (.aufforstung ⟨2020, 4, 15⟩) 300 ⟨2030, 4, 15⟩ = false ∧
-    neubewaldungUnterliegt (.aufforstung ⟨2024, 4, 15⟩) 300 ⟨2030, 4, 16⟩ = false := by decide
+    neubewaldungUnterliegt (.aufforstung ⟨2020, 2, 29⟩) 300 ⟨2030, 2, 28⟩ = some false ∧
+    neubewaldungUnterliegt (.aufforstung ⟨2020, 2, 29⟩) 300 ⟨2030, 3, 1⟩ = some true ∧
+    neubewaldungUnterliegt (.aufforstung ⟨2020, 4, 15⟩) 300 ⟨2030, 4, 16⟩ = some true ∧
+    neubewaldungUnterliegt (.aufforstung ⟨2020, 4, 15⟩) 300 ⟨2030, 4, 15⟩ = some false ∧
+    neubewaldungUnterliegt (.aufforstung ⟨2024, 4, 15⟩) 300 ⟨2030, 4, 16⟩ = some false := by decide
 
 /-- Beispiel zur Monotonie und zu `aufforstung_fristende_gueltig`: Aufforstung am 15. April 2020: gilt am 16. April 2030 und am 1. Jänner 2031; der Tag des Fristendes (29. Februar 2020 → 28. Februar 2030) ist kleiner als 29. -/
 example :
-    neubewaldungUnterliegt (.aufforstung ⟨2020, 4, 15⟩) 300 ⟨2030, 4, 16⟩ = true ∧
-    neubewaldungUnterliegt (.aufforstung ⟨2020, 4, 15⟩) 300 ⟨2031, 1, 1⟩ = true ∧
+    neubewaldungUnterliegt (.aufforstung ⟨2020, 4, 15⟩) 300 ⟨2030, 4, 16⟩ = some true ∧
+    neubewaldungUnterliegt (.aufforstung ⟨2020, 4, 15⟩) 300 ⟨2031, 1, 1⟩ = some true ∧
     (Datum.plusJahre ⟨2020, 2, 29⟩ 10).tag = 28 := by decide
 
 /-! ## Naturverjüngung, Ersatz- und geförderte Aufforstung (§ 4 Abs 1 Z 2, Abs 2, Abs 3) -/
 
 /-- § 4 Abs 1 Z 2 ForstG: Die Naturverjüngung unterliegt dem Gesetz genau bei mindestens 50 % Überschirmung und mindestens der Mindesthöhe `mh` (Zentimeter). -/
-theorem naturverjuengung_gdw (u h mh : Nat) (heute : Datum) :
-    neubewaldungUnterliegt (.naturverjuengung u h) mh heute = true ↔ 50 ≤ u ∧ mh ≤ h := by
-  simp [neubewaldungUnterliegt]
+theorem naturverjuengung_gdw (u h mh : Nat) (heute : Datum) (hg : Datum.lt heute ⟨2002, 6, 1⟩ = false) :
+    neubewaldungUnterliegt (.naturverjuengung u h) mh heute = some true ↔ 50 ≤ u ∧ mh ≤ h := by
+  simp [neubewaldungUnterliegt, hg]
 
 /-- Mehr Überschirmung, mehr Höhe und eine niedrigere Mindesthöhe (als Eingabe, siehe Abs 1a in `ForstG.Wald`) lassen die Naturverjüngung nie später dem Gesetz unterliegen. -/
-theorem naturverjuengung_mono (u1 u2 h1 h2 m1 m2 : Nat) (heute : Datum) (hu : u1 ≤ u2) (hh : h1 ≤ h2) (hm : m2 ≤ m1)
-    (a : neubewaldungUnterliegt (.naturverjuengung u1 h1) m1 heute = true) :
-    neubewaldungUnterliegt (.naturverjuengung u2 h2) m2 heute = true := by
-  simp only [naturverjuengung_gdw] at *; omega
+theorem naturverjuengung_mono (u1 u2 h1 h2 m1 m2 : Nat) (heute : Datum) (hg : Datum.lt heute ⟨2002, 6, 1⟩ = false) (hu : u1 ≤ u2) (hh : h1 ≤ h2) (hm : m2 ≤ m1)
+    (a : neubewaldungUnterliegt (.naturverjuengung u1 h1) m1 heute = some true) :
+    neubewaldungUnterliegt (.naturverjuengung u2 h2) m2 heute = some true := by
+  rw [naturverjuengung_gdw _ _ _ _ hg] at *; omega
 
 /-- § 4 Abs 2 ForstG: Die Ersatzaufforstung gilt genau mit gesicherter Kultur (drei Wachstumsperioden, ausreichende Pflanzenzahl, keine erkennbare Gefährdung, § 13 Abs 8). -/
-theorem ersatzaufforstung_gdw (w : Nat) (p g : Bool) (mh : Nat) (heute : Datum) :
-    neubewaldungUnterliegt (.ersatzaufforstung w p g) mh heute = true ↔ 3 ≤ w ∧ p = true ∧ g = true := by
-  simp [neubewaldungUnterliegt, Wiederbewaldung.verjuengungGesichert, and_assoc]
+theorem ersatzaufforstung_gdw (w : Nat) (p g : Bool) (mh : Nat) (heute : Datum) (hg : Datum.lt heute ⟨1976, 1, 1⟩ = false) :
+    neubewaldungUnterliegt (.ersatzaufforstung w p g) mh heute = some true ↔ 3 ≤ w ∧ p = true ∧ g = true := by
+  simp [neubewaldungUnterliegt, hg, Wiederbewaldung.verjuengungGesichert, and_assoc]
 
 /-- § 4 Abs 3 ForstG, außerhalb der Hochlage: Die geförderte Aufforstung gilt genau mit der Auszahlung. -/
-theorem gefoerdert_ohne_hochlage_gdw (z : Bool) (w : Nat) (p g : Bool) (mh : Nat) (heute : Datum) :
-    neubewaldungUnterliegt (.gefoerderteAufforstung z false w p g) mh heute = true ↔ z = true := by
-  simp [neubewaldungUnterliegt]
+theorem gefoerdert_ohne_hochlage_gdw (z : Bool) (w : Nat) (p g : Bool) (mh : Nat) (heute : Datum) (hg : Datum.lt heute ⟨1976, 1, 1⟩ = false) :
+    neubewaldungUnterliegt (.gefoerderteAufforstung z false w p g) mh heute = some true ↔ z = true := by
+  simp [neubewaldungUnterliegt, hg]
 
 /-- § 4 Abs 3 ForstG, in der Hochlage: Die geförderte Aufforstung gilt genau mit der Auszahlung und gesicherter Kultur. -/
-theorem gefoerdert_hochlage_gdw (z : Bool) (w : Nat) (p g : Bool) (mh : Nat) (heute : Datum) :
-    neubewaldungUnterliegt (.gefoerderteAufforstung z true w p g) mh heute = true ↔
+theorem gefoerdert_hochlage_gdw (z : Bool) (w : Nat) (p g : Bool) (mh : Nat) (heute : Datum) (hg : Datum.lt heute ⟨1976, 1, 1⟩ = false) :
+    neubewaldungUnterliegt (.gefoerderteAufforstung z true w p g) mh heute = some true ↔
       z = true ∧ 3 ≤ w ∧ p = true ∧ g = true := by
-  simp [neubewaldungUnterliegt, Wiederbewaldung.verjuengungGesichert, and_assoc]
+  simp [neubewaldungUnterliegt, hg, Wiederbewaldung.verjuengungGesichert, and_assoc]
 
 /-- Die Hochlage macht die Geltung nie früher: Gilt die geförderte Aufforstung in der Hochlage, gilt sie bei sonst gleichen Eingaben auch außerhalb. -/
-theorem hochlage_nie_frueher (z : Bool) (w : Nat) (p g : Bool) (mh : Nat) (heute : Datum)
-    (h : neubewaldungUnterliegt (.gefoerderteAufforstung z true w p g) mh heute = true) :
-    neubewaldungUnterliegt (.gefoerderteAufforstung z false w p g) mh heute = true := by
-  rw [gefoerdert_hochlage_gdw] at h
-  rw [gefoerdert_ohne_hochlage_gdw]
+theorem hochlage_nie_frueher (z : Bool) (w : Nat) (p g : Bool) (mh : Nat) (heute : Datum) (hg : Datum.lt heute ⟨1976, 1, 1⟩ = false)
+    (h : neubewaldungUnterliegt (.gefoerderteAufforstung z true w p g) mh heute = some true) :
+    neubewaldungUnterliegt (.gefoerderteAufforstung z false w p g) mh heute = some true := by
+  rw [gefoerdert_hochlage_gdw _ _ _ _ _ _ hg] at h
+  rw [gefoerdert_ohne_hochlage_gdw _ _ _ _ _ _ hg]
   exact h.1
+
+/-- Grenztests zum Geltungsbeginn: Aufforstung und Ersatzaufforstung ab dem 1. Jänner 1976, die Naturverjüngung mit 3 m Höhe ab dem 1. Juni 2002; davor gibt es keine Antwort. -/
+theorem geltungsbeginn_neubewaldung :
+    neubewaldungUnterliegt (.ersatzaufforstung 3 true true) 300 ⟨1975, 12, 31⟩ = none ∧
+    neubewaldungUnterliegt (.ersatzaufforstung 3 true true) 300 ⟨1976, 1, 1⟩ = some true ∧
+    neubewaldungUnterliegt (.aufforstung ⟨1960, 1, 1⟩) 300 ⟨1975, 12, 31⟩ = none ∧
+    neubewaldungUnterliegt (.aufforstung ⟨1960, 1, 1⟩) 300 ⟨1976, 1, 1⟩ = some true ∧
+    neubewaldungUnterliegt (.naturverjuengung 50 300) 300 ⟨2002, 5, 31⟩ = none ∧
+    neubewaldungUnterliegt (.naturverjuengung 50 300) 300 ⟨2002, 6, 1⟩ = some true := by decide
 
 /-- Beispiele: Naturverjüngung mit 50 % und 300 cm: Geltung, mit einer festgelegten Mindesthöhe von 200 cm auch bei 250 cm, mit 49 % nicht. Ersatzaufforstung: nach drei Perioden mit ausreichender Pflanzenzahl ja, nach zwei nein.
     Geförderte Aufforstung nach Auszahlung: außerhalb der Hochlage sofort, in der Hochlage nach einer Periode nicht, nach drei Perioden ja; die Hochlage zeigt hier den Unterschied zur Aufforstung außerhalb. -/
 example :
-    neubewaldungUnterliegt (.naturverjuengung 50 300) 300 ⟨2026, 12, 13⟩ = true ∧
-    neubewaldungUnterliegt (.naturverjuengung 50 250) 200 ⟨2026, 12, 13⟩ = true ∧
-    neubewaldungUnterliegt (.naturverjuengung 49 300) 300 ⟨2026, 12, 13⟩ = false ∧
-    neubewaldungUnterliegt (.ersatzaufforstung 3 true true) 300 ⟨2026, 12, 13⟩ = true ∧
-    neubewaldungUnterliegt (.ersatzaufforstung 2 true true) 300 ⟨2026, 12, 13⟩ = false ∧
-    neubewaldungUnterliegt (.gefoerderteAufforstung true false 1 true true) 300 ⟨2026, 12, 13⟩ = true ∧
-    neubewaldungUnterliegt (.gefoerderteAufforstung true true 1 true true) 300 ⟨2026, 12, 13⟩ = false ∧
-    neubewaldungUnterliegt (.gefoerderteAufforstung true true 3 true true) 300 ⟨2026, 12, 13⟩ = true := by decide
+    neubewaldungUnterliegt (.naturverjuengung 50 300) 300 ⟨2026, 12, 13⟩ = some true ∧
+    neubewaldungUnterliegt (.naturverjuengung 50 250) 200 ⟨2026, 12, 13⟩ = some true ∧
+    neubewaldungUnterliegt (.naturverjuengung 49 300) 300 ⟨2026, 12, 13⟩ = some false ∧
+    neubewaldungUnterliegt (.ersatzaufforstung 3 true true) 300 ⟨2026, 12, 13⟩ = some true ∧
+    neubewaldungUnterliegt (.ersatzaufforstung 2 true true) 300 ⟨2026, 12, 13⟩ = some false ∧
+    neubewaldungUnterliegt (.gefoerderteAufforstung true false 1 true true) 300 ⟨2026, 12, 13⟩ = some true ∧
+    neubewaldungUnterliegt (.gefoerderteAufforstung true true 1 true true) 300 ⟨2026, 12, 13⟩ = some false ∧
+    neubewaldungUnterliegt (.gefoerderteAufforstung true true 3 true true) 300 ⟨2026, 12, 13⟩ = some true := by decide
 
 end AustrianLawLean.ForstG.WaldAllaussagen
