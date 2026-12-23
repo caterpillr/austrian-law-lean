@@ -63,10 +63,8 @@ theorem frage_rodung_gegen_sperre :
 
 open AustrianLawLean.ForstG.Wiederbewaldung in
 /-- **Frage:** Ich will in meinem Hochwald einen Streifen von nur 10 Metern Breite und 700 Metern Länge kahl schlagen (7 000 m², also weniger als 2 ha). Ist das ein
-    verbotener Großkahlhieb? **Antwort:** Ja, bei einer Breite bis zu 50 Metern kommt es nur auf die Länge an; über 600 Metern liegt ein Großkahlhieb vor (§ 82 Abs 2
-    lit a ForstG), die Fläche spielt dort keine Rolle (`grosskahlhieb_schmal`). Die Rechnung nimmt ein Rechteck an; eine Ausnahmebewilligung (Abs 3) ist hier nicht
-    angenommen. Die 7 000 m² liegen über der Untergrenze von einem halben Hektar, die die Rechtsprechung für einen Großkahlhieb verlangt (VwGH 2003/10/0223; im Modell nicht abgebildet,
-    siehe `ForstG.WiederbewaldungAllaussagen`). -/
+    verbotener Großkahlhieb? **Antwort:** Ja. Bis 50 m Breite zählt nach dem Wortlaut die Länge (§ 82 Abs 2 lit a ForstG); das Modell bejaht erst über einem halben Hektar (hier 7 000 m²),
+    darunter ist es offen (`ForstG.Wiederbewaldung.untergrenze_offen`, VwGH 2003/10/0223). Die Rechnung nimmt ein Rechteck an; eine Ausnahmebewilligung (Abs 3) ist hier nicht angenommen. -/
 theorem frage_schmaler_streifen :
     kahlhieb true 10 700 (10 * 700) false = .verboten := by
   decide

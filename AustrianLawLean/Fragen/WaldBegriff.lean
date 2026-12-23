@@ -17,24 +17,24 @@ open AustrianLawLean.ForstG.WaldAllaussagen
 theorem frage_schmaler_streifen :
     waldeigenschaft true 2400 0 8 none = .keinWaldMindestmassOderBewuchs ∧
     waldeigenschaft true 2400 0 10 none = .wald ∧
-    neubewaldungUnterliegt (.naturverjuengung 30 100) 300 ⟨2026, 12, 22⟩ = false ∧
-    neubewaldungUnterliegt (.naturverjuengung 50 300) 300 ⟨2026, 12, 22⟩ = true := by
+    neubewaldungUnterliegt (.naturverjuengung 30 100) 300 ⟨2026, 12, 22⟩ = some false ∧
+    neubewaldungUnterliegt (.naturverjuengung 50 300) 300 ⟨2026, 12, 22⟩ = some true := by
   decide
 
 /-- **Frage:** Ich habe am 29. Februar 2020 eine Wiese aufgeforstet. Unterliegt die Fläche am 28. Februar 2030 den Bestimmungen nach § 4 Abs 1 Z 1 ForstG?
     **Antwort:** Nein, noch nicht (der IV. Abschnitt, Waldschutz, gilt nach § 4 Abs 1 Satz 2 schon ab dem Bewuchs und ist nicht modelliert); erst ab dem 1. März 2030. Nach der Rechnung des Modells (Zehnjahresfrist mit Klemmregel, eine Lesart) endet die Frist am 28. Februar 2030, weil 2030 kein Schaltjahr ist
     (`aufforstung_fristende`, `aufforstung_erster_tag`). -/
 theorem frage_aufforstung_schalttag :
-    neubewaldungUnterliegt (.aufforstung ⟨2020, 2, 29⟩) 300 ⟨2030, 2, 28⟩ = false ∧
-    neubewaldungUnterliegt (.aufforstung ⟨2020, 2, 29⟩) 300 ⟨2030, 3, 1⟩ = true := by
+    neubewaldungUnterliegt (.aufforstung ⟨2020, 2, 29⟩) 300 ⟨2030, 2, 28⟩ = some false ∧
+    neubewaldungUnterliegt (.aufforstung ⟨2020, 2, 29⟩) 300 ⟨2030, 3, 1⟩ = some true := by
   decide
 
 /-- **Frage:** Meine geförderte Aufforstung liegt in einer Hochlage; das Fördergeld ist ausgezahlt, die Kultur aber erst ein Jahr alt. Gilt die Fläche schon als Waldboden im Sinn von § 4 Abs 3 ForstG?
     **Antwort:** Nein (nach dem Modell; der IV. Abschnitt ist nicht modelliert). In Hochlagen gilt sie erst ab Sicherung der Kultur (hier: drei Wachstumsperioden, ausreichende Pflanzenzahl, keine erkennbare Gefährdung, § 4 Abs 3, § 13 Abs 8 ForstG); außerhalb der Hochlage genügt die Auszahlung
     (`gefoerdert_hochlage_gdw`, `gefoerdert_ohne_hochlage_gdw`). -/
 theorem frage_foerderung_hochlage :
-    neubewaldungUnterliegt (.gefoerderteAufforstung true true 1 true true) 300 ⟨2026, 12, 13⟩ = false ∧
-    neubewaldungUnterliegt (.gefoerderteAufforstung true false 1 true true) 300 ⟨2026, 12, 13⟩ = true := by
+    neubewaldungUnterliegt (.gefoerderteAufforstung true true 1 true true) 300 ⟨2026, 12, 13⟩ = some false ∧
+    neubewaldungUnterliegt (.gefoerderteAufforstung true false 1 true true) 300 ⟨2026, 12, 13⟩ = some true := by
   decide
 
 end AustrianLawLean.Fragen.WaldBegriff
