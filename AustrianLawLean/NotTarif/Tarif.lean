@@ -29,9 +29,18 @@ eine konkrete Leistung gilt, ist nicht modelliert.
 ## Rechtsprechung
 
 Abgefragt: Oberster Gerichtshof, Rechtssätze mit der Norm „NTG“ (27 Treffer, alle gelesen, Normen-Liste). Keiner
-verweist auf § 4, § 11, § 18 oder § 26; die Treffer betreffen §§ 1, 2, 3, 5, 7, 8, 9, 12 und 13 NTG. Abgefragt
-außerdem: Entscheidungstexte mit dem Wort „Notariatstarif“ (ein Treffer, OGH 1 Ob 67/62, ECLI:AT:OGH0002:1962:0010OB00067.62.0314.000;
-er nennt die Norm nur als Grundlage eines Gebührenstreits und enthält keinen Rechtssatz zu den hier modellierten Stellen).
+verweist auf § 4, § 11, § 18 oder § 26; die Treffer betreffen §§ 1, 2, 3, 5, 7, 8, 9, 12 und 13 NTG.
+Abgefragt außerdem (23. Dezember 2026): Rechtssätze zu ‚NTG §17a‘ und ‚NTG §18‘ (keine Treffer) und die
+Entscheidungstexte der ordentlichen Gerichte mit dem Suchwort ‚Notariatstarif‘ (21 Treffer), maschinell nach den
+modellierten Stellen durchsucht, nicht vollständig gelesen; keine Fundstelle zu § 17a.
+
+* OGH 6. 9. 1988, 6 Ob 636/88 (ECLI:AT:OGH0002:1988:0060OB00636.88.0906.000): gibt wieder, dass ein
+  Sachverständiger für einen Vertragsentwurf Gebühren nach § 18 NTG angesetzt hat; zu Stufen und Beträgen
+  nichts entnommen.
+* OGH 4. 11. 1976, 7 Ob 679/76 (ECLI:AT:OGH0002:1976:0070OB00679.76.1104.000): gibt die Ansicht der
+  Vorinstanz wieder, dass für die Besorgung eines Grundbuchsauszugs nur eine Zeitgebühr nach § 26 NTG in
+  Betracht kommt.
+
 Entscheidungstexte mit dem Suchwort ‚Notariatstarifgesetz‘ beim Verwaltungsgerichtshof (2 Treffer, nach den
 Normlisten Gerichts- und Grunderwerbsteuerrecht) und beim Verfassungsgerichtshof (1 Treffer, Umsatzsteuer),
 abgefragt am 23. Dezember 2026, nur nach Normliste eingeordnet. Ein Rechtssatz zu § 18 und den Anmerkungen ist
