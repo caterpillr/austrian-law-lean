@@ -19,7 +19,8 @@ open FinStrG.Zustaendigkeit in
     vor dem Strafgericht rechnen?
     **Antwort:** Nein, das Gericht ist erst zuständig, wenn der strafbestimmende Wertbetrag 150 000 Euro
     übersteigt (§ 53 Abs 1 FinStrG). Bei 120 000 Euro entscheidet die Finanzstrafbehörde, und weil der Betrag
-    33 000 Euro übersteigt, ein Spruchsenat (§ 58 Abs 2 lit a FinStrG). -/
+    33 000 Euro übersteigt, ein Spruchsenat (§ 58 Abs 2 lit a FinStrG). Das gilt auch für ältere Taten, über die erst jetzt in
+    erster Instanz entschieden wird. -/
 theorem frage_gericht_ab_150000 :
     organ { wertCent := 12000000, vorsaetzlich := true } [{ wertCent := 12000000, vorsaetzlich := true }]
       true false = .spruchsenatWertbetrag := by
@@ -31,7 +32,7 @@ open FinStrG.Zustaendigkeit in
     Tat für sich unter 150 000 Euro liegt?
     **Antwort:** Ja, die Beträge mehrerer zusammentreffender vorsätzlicher Finanzvergehen werden zusammengerechnet
     (§ 53 Abs 1 FinStrG); 200 000 Euro übersteigen 150 000 Euro. Wäre über eines schon rechtskräftig
-    entschieden worden, zählte es nicht mit. -/
+    entschieden worden, zählte es nicht mit. Bei Taten vor 2021 muss auch schon damals dasselbe Finanzamt zuständig gewesen sein. -/
 theorem frage_zusammenrechnung :
     organ { wertCent := 10000000, vorsaetzlich := true }
       [{ wertCent := 10000000, vorsaetzlich := true }, { wertCent := 10000000, vorsaetzlich := true }]
