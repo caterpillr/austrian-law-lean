@@ -36,9 +36,18 @@ theorem tirol_im_bauverfahren :
 
 /-- **Frage:** In Salzburg will ich ein Plakat zu Reklamezwecken anbringen, neu, außerhalb eines Ortsbildschutzgebiets und ohne
 Ausnahme. Muss ich es vorher anzeigen?
-**Antwort:** Ja. § 4 Abs 1 des Salzburger Ortsbildschutzgesetzes 1999. -/
+**Antwort:** Ja. § 4 Abs 1 des Salzburger Ortsbildschutzgesetzes 1999; vorausgesetzt ist, dass weder § 9 Abs 1 noch die
+Ortsbildschutz-Befreiungsverordnung das Plakat ausnimmt. -/
 theorem salzburg_plakat :
     SbgOBG.Bewilligung.verfahren SbgOBG.Bewilligung.musterPlakat = .anzeige := by decide
+
+/-- **Frage:** In Salzburg will ich am Gasthaus, in dem unser Ball stattfindet, ein ortsübliches Ballplakat anbringen (Veranstaltung
+mit überwiegend örtlicher Bedeutung, außerhalb eines Ortsbildschutzgebiets). Muss ich es anzeigen?
+**Antwort:** Nein. § 1 Z 1 der Ortsbildschutz-Befreiungsverordnung nimmt solche Ankündigungen an Objekten, in denen die
+Veranstaltung stattfindet, von der Anzeigepflicht aus. -/
+theorem salzburg_ballplakat :
+    SbgOBG.Bewilligung.verfahren
+      { SbgOBG.Bewilligung.musterPlakat with befreiungsverordnung := true } = .keines := by decide
 
 /-- **Frage:** In Salzburg habe ich eine anzeigepflichtige Ankündigung (außerhalb eines Ortsbildschutzgebiets, keine Anlage, nicht
 baubewilligungspflichtig, keine Ausnahme) am Montag, 4. Jänner 2027, vollständig angezeigt. Bis Donnerstag,

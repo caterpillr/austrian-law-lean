@@ -105,3 +105,9 @@ Jeder Fund wurde am Gesetzestext nachgeprüft.
 | Zusätzliche Satzprüfung: Sätze aus der Definition als Befunde, Lesart zu § 5 SOG ungenannt, Befund in `site/befunde.md` zu weit | Als „ausgewiesen“ gekennzeichnet; Lesart genannt; Befund auf Herstellung und Durchführung und die höchste Strafe je Land eingeschränkt. |
 
 Offen geblieben: die unmögliche Eingabe „Ortsbildschutzgebiet und Altstadt-Ausnahme zugleich“ (Salzburg) wird weiter nur benannt.
+
+## Nachprüfung vor dem PR (23. 12. 2026)
+
+| Fund | Erledigung |
+|---|---|
+| Klasse 2, `SbgOBG.Bewilligung.verfahren`: Die Ausnahmen der Ortsbildschutz-Befreiungsverordnung (LGBl Nr 11/2000, § 9 Abs 2) fehlten; für ein Veranstaltungsplakat am Veranstaltungsort kam `anzeige` heraus. | Behoben: Eingabe `befreiungsverordnung` mit Wortlaut im Kopf, Beispiele für alle Ausgänge, Frage `salzburg_ballplakat`; § 39 Abs 8 damit geklärt. |

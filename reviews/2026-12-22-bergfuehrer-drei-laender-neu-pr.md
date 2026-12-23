@@ -139,3 +139,11 @@ Zusätzliche Durchsicht nur der Lean-Sätze (Bergführer und Rettungsdienst): Di
 `erteilungsfaehig` („darf nur erteilt werden, wenn“ gibt keinen Anspruch); Allsätze haben anwendende Beispiele; projektweit
 doppelte Satznamen haben ein Gesetzeskürzel; ungelesene Konstante entfernt; aus Definitionen folgende Sätze sind in den Befunden
 als ausgewiesen gekennzeichnet; Sätze über die eigene Rundung stehen nicht mehr als Befund.
+
+## Nachprüfung vor dem PR (23. 12. 2026)
+
+| Fund | Erledigung |
+|---|---|
+| Klasse 2, `StmkRDG.genehmigungFiktiv`: Nur der erste Versagungsgrund des § 4 Abs 3 Satz 3 führte zu `offen`, der zweite (offensichtlich nicht zu gewährleisten) ergab `ja`. | Behoben: Die Eingabe heißt `keinVersagungsgrund` und umfasst beide Gründe; Frage und Befund angepasst. |
+| `StmkRDG`: § 3 Abs 5 (Rotes Kreuz gilt als anerkannt) fehlte unter „Nicht modelliert“. | Ergänzt. |
+| `KtnRDG`: Fundstelle der Verordnung für 2026. | Ergänzt; die Beträge stehen nicht im konsolidierten Text des RIS. |

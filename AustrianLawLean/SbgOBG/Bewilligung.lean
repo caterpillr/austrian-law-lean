@@ -7,6 +7,9 @@ Fassung: RIS, Landesrecht Salzburg, Gesetzesnummer 20000004, abgerufen am 16. De
 (`LSB40000187`), § 6 (`LSB40000188`), § 7 (`LSB40000189`), § 9 (`LSB40009891`), § 10 (`LSB40010705`), § 11
 (`LSB40029691`), § 12 (`LSB40029692`), § 15 (`LSB40000197`).
 
+Fassung: RIS, Landesrecht Salzburg, Ortsbildschutz-Befreiungsverordnung, LGBl Nr 11/2000, Gesetzesnummer 20000036, abgerufen am
+23. Dezember 2026. § 1 (`LSB40000898`).
+
 Zitate:
 * **§ 4 Abs 1:** „Die Anbringung jeder Art von privaten, im Ortsbild in Erscheinung tretenden Ankündigungen zu Reklamezwecken
   sowie die nicht nur geringfügige Änderung solcher Ankündigungen ist der Behörde vorher anzuzeigen.“
@@ -22,6 +25,13 @@ Zitate:
 * **§ 7 Abs 1:** Die Berechtigung gilt für die begehrte Zeitdauer, „bei Ankündigung eines bestimmten Ereignisses (Veranstaltung
   udgl) aber bis zu diesem, höchstens jedoch für fünf Jahre ab dem Ablauf der Untersagungsfrist bzw der Erteilung der
   Bewilligung.“
+* **Ortsbildschutz-Befreiungsverordnung § 1** (nach § 9 Abs 2): „Die Anzeigepflicht gemäß § 4 und die Bewilligungspflicht gemäß
+  § 6 des Salzburger Ortsbildschutzgesetzes 1999 gelten nicht für: 1. ortsübliche Ankündigungen von Veranstaltungen mit
+  überwiegend örtlicher Bedeutung“ […] „die an Objekten, in denen die Veranstaltungen stattfinden, angebracht werden; 2.
+  Ankündigungen gemäß Z 1 auf frei stehenden Plakatständern mit einer Plakatierfläche bis zu 130 x 100 cm; 3. Anpreisungen
+  eigener Waren im unmittelbaren Bereich der Geschäfts- und Betriebsstätte während der Öffnungszeit, die mit dem Bau in keine
+  feste Verbindung gebracht werden und eine Größe von 80 x 60 cm nicht übersteigen, höchstens jedoch zwei je Geschäfts- oder
+  Betriebsstätte.“
 * **§ 10 Abs 1 lit a:** „im Bauland in den Widmungsarten Gewerbegebiete, Industriegebiete, Gebiete für Handelsgroßbetriebe oder
   Sonderflächen für solche Anlagen“ […] „außerhalb eines Abstandes von 50 m zu anderen als den vorstehend genannten
   Widmungsarten;“ **lit b:** „im Grünland“ […] „oder auf Verkehrsflächen“ […] „außerhalb eines Abstandes von 300 m zu anderen
@@ -38,7 +48,7 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Lesarten:**
-* Ob die Ausnahmen des § 9 Abs 1 auch die Bewilligung nach § 15 Abs 4 im Ortsbildschutzgebiet entfallen lassen, sagt der Text
+* Ob die Ausnahmen des § 9 Abs 1 und der Befreiungsverordnung auch die Bewilligung nach § 15 Abs 4 im Ortsbildschutzgebiet entfallen lassen, sagt der Text
   nicht eindeutig (§ 9 nennt „die Anzeigepflicht gemäß § 4 bzw die Bewilligungspflicht gemäß § 6“); im Modell `offen`.
 * „außerhalb eines Abstandes von 50 m“: mehr als 50 m genügt; genau 50 m ist offen.
 
@@ -70,9 +80,8 @@ Vorgängergesetz `OrtsbildschutzG Slbg 1975` bei `Vwgh` 49 Treffer.
 * § 3 (grobe Beeinträchtigungen), § 7 Abs 2 (Verlängerung), § 8 (Entfernung), § 10 Abs 2 und 3 (Einzelbewilligung,
   Kundmachung, drei Jahre Bauzeit), § 12 Abs 1 und 3 (Erhaltungspflicht), § 13, § 14, § 16 bis § 28 (Besichtigung, Kommission,
   Förderung), § 29 bis § 35 (Ensembleschutz in der Stadt Salzburg).
-* § 9 Abs 2 (Ausnahmen durch Verordnung der Landesregierung): Ergebnis „Anzeige“ kann durch eine Verordnung entfallen. § 39 Abs 8:
-  § 9 alter Fassung gilt bis zu einer solchen Verordnung weiter; nicht geprüft.
-
+* § 9 Abs 2: Die Ausnahmen der Befreiungsverordnung sind eine Eingabe (`befreiungsverordnung`); ihre Merkmale (Ortsüblichkeit,
+  Maße, Zahl) prüft der Aufrufer. § 39 Abs 8: § 9 alter Fassung galt nur bis zum Inkrafttreten einer solchen Verordnung.
 * Die Eingaben Ortsbildschutzgebiet und Altstadt-Ausnahme zugleich sind unmöglich (§ 11 Abs 1) und werden nicht abgefangen.
 
 Keine Rechtsauskunft. Siehe README.
@@ -111,6 +120,10 @@ structure Sachverhalt where
   baurechtlichBewilligt : Bool
   /-- § 9 Abs 1 Z 6: im Altstadt-Schutzgebiet nicht baubewilligungspflichtig. -/
   altstadtNichtBaupflichtig : Bool
+  /-- § 9 Abs 2 mit § 1 der Ortsbildschutz-Befreiungsverordnung: eine der drei dort genannten Arten (ortsübliche
+  Veranstaltungsankündigung am Veranstaltungsobjekt; eine solche auf freistehendem Plakatständer bis 130 x 100 cm; Anpreisung
+  eigener Waren an der Geschäftsstätte während der Öffnungszeit, bis 80 x 60 cm, höchstens zwei). -/
+  befreiungsverordnung : Bool
   deriving DecidableEq, Repr
 
 /-- Verfahren. -/
@@ -127,8 +140,10 @@ inductive Verfahren where
 def uebliche_bezeichnung (s : Sachverhalt) : Bool :=
   s.geschaeftsbezeichnung && s.uebliches && s.gebraeuchlicheForm && !s.steckschild
 
-/-- § 9 Abs 1: Ausnahme außer Z 5. Z 1 bis 4 und 6 betreffen Ankündigungen, nicht Anlagen. -/
+/-- § 9 Abs 1: Ausnahme außer Z 5, und die Ausnahmen durch Verordnung (§ 9 Abs 2). Z 1 bis 4 und 6 betreffen Ankündigungen, nicht
+Anlagen; die Verordnung befreit von der Anzeige- und von der Bewilligungspflicht. -/
 def ausgenommen (s : Sachverhalt) : Bool :=
+  s.befreiungsverordnung ||
   !s.anlage && (s.aufBewilligterAnlage || uebliche_bezeichnung s || s.auslagenwerbung || s.wahlOderDirekteDemokratie ||
     s.altstadtNichtBaupflichtig)
 
@@ -236,7 +251,7 @@ def musterPlakat : Sachverhalt :=
   { anlage := false, geringfuegigeAenderung := false, imOrtsbildschutzgebiet := false, aufBewilligterAnlage := false,
     geschaeftsbezeichnung := false, uebliches := false, gebraeuchlicheForm := false, steckschild := false,
     auslagenwerbung := false, wahlOderDirekteDemokratie := false, baubewilligungspflichtig := false,
-    baurechtlichBewilligt := false, altstadtNichtBaupflichtig := false }
+    baurechtlichBewilligt := false, altstadtNichtBaupflichtig := false, befreiungsverordnung := false }
 
 /-- Beispiele: je ein Fall für jeden Ausgang. -/
 example : verfahren musterPlakat = .anzeige ∧
@@ -249,6 +264,9 @@ example : verfahren musterPlakat = .anzeige ∧
     verfahren { musterPlakat with geschaeftsbezeichnung := true, uebliches := true, gebraeuchlicheForm := true } = .keines ∧
     verfahren { { musterPlakat with geschaeftsbezeichnung := true, uebliches := true } with
       gebraeuchlicheForm := true, steckschild := true } = .anzeige ∧
+    verfahren { musterPlakat with befreiungsverordnung := true } = .keines ∧
+    verfahren { musterPlakat with befreiungsverordnung := true, anlage := true } = .keines ∧
+    verfahren { musterPlakat with befreiungsverordnung := true, imOrtsbildschutzgebiet := true } = .offen ∧
     verfahren { musterPlakat with baurechtlichBewilligt := true } = .anzeige := by decide
 
 /-- Beispiele zu § 5: Anzeige am 4. Jänner 2027, Frist bis 4. März 2027 (Donnerstag): am 4. März noch nicht, am 5. März ja;

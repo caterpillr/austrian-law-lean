@@ -57,9 +57,9 @@ theorem frage_ktn_notarzt_gemeinde :
 
 open AustrianLawLean.StmkRDG.Rettungsdienst in
 /-- **Frage:** Die Landesregierung hat einen Vertrag mit einer Rettungsorganisation in der Steiermark sechs Monate nach Vorlage nicht schriftlich
-versagt; der Vertrag entspricht den Vorgaben des § 4 Abs 2. Gilt die Genehmigung als erteilt?
+versagt; es liegt kein Versagungsgrund nach § 4 Abs 3 Satz 3 vor. Gilt die Genehmigung als erteilt?
 **Antwort:** Ja. Nach § 4 Abs 3 Steiermärkisches Rettungsdienstgesetz gilt die Genehmigung als erteilt, wenn nicht binnen sechs Monaten
-schriftlich versagt wird. Bei einem mangelhaften Vertrag müsste die Behörde versagen (Satz 3); ob die Fiktion dann trotzdem eintritt, ist offen. -/
+schriftlich versagt wird. Bei einem Versagungsgrund müsste die Behörde versagen (Satz 3); ob die Fiktion dann trotzdem eintritt, ist offen. -/
 theorem frage_stmk_fiktion :
     genehmigungFiktiv 6 false .ja = .ja := by decide
 

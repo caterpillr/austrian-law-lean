@@ -28,7 +28,8 @@ Zitate:
   Ersatzfreiheitsstrafen sind nicht vorgesehen.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Nicht gelesen und nicht zitiert: die Kärntner
-Rettungsbeitrags-Verordnung 2026 (K-RBV 2026, Gesetzesnummer `20001045`), mit der die Beträge des § 9 Abs 1 jährlich valorisiert werden,
+Rettungsbeitrags-Verordnung 2026 (K-RBV 2026, LGBl. Nr. 37/2026, Gesetzesnummer `20001045`), die den Rettungsbeitrag für 2026 festsetzt (das
+RIS führt im konsolidierten Text nur Titel und Datum, die Beträge sind daher hier nicht angegeben),
 und die Verordnungen zur Anerkennung; die Materialien.
 
 Keine Rechtsauskunft. Siehe README.
