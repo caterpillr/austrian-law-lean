@@ -215,3 +215,32 @@ Nicht gemacht.
 ## Nicht geprüft
 * Build, Beweise und Tests liefen nicht; Mutationszahlen des Paketberichts nicht nachgeprüft.
 * Alte Normfassungen nur dort gelesen, wo eine Weiche davon abhängt.
+
+## Erledigung
+
+Alle 18 Befunde wurden am Normtext (RIS, Abruf 23. Dezember 2026) und, wo nötig, an der Entscheidung geprüft; alle tragen.
+
+1. § 64 Abs 1: Der Kostenträger ist Ergebnis (`Beschaffung.anstaltAufKostenDesGefangenen`), keine Voraussetzung mehr.
+2. § 94 Abs 1 Satz 5: Anhörung als eigener Schritt (`anstaltsarztVorherHoeren`); ohne sie bleibt die Gestattungspflicht ‚offen‘ statt ‚ausgeschlossen‘.
+3. Frage ‚Kind in der Haft‘: Antwort für Mütter, ein Satz für Väter, Beispiel dazu.
+4. Stichtage über `Geltung.fassung`: §§ 86, 90b Abs 4 und 74 Abs 2 Satz 2 ab 1. 1. 1994, davor `none`. Parlament, Rat, Gerichtshof und internationale Gerichte ab 1. 10. 2002 (§ 181 Abs 11). Zusätzlich gefunden: Die Europäische Kommission stand schon vorher in Z 2 (`NOR12037121`), daher eigener Konstruktor `europaeischeKommission`. Die Modulköpfe sagen, ab wann die Regeln ohne Stichtag gelten.
+5. § 75 Abs 4 Satz 3: Zweck (Unterkunft und Arbeit) ist Voraussetzung.
+6. § 74 Abs 2 Satz 2: Kind bei der Mutter ist Eingabe; ohne Kind ‚nicht geregelt‘ (Lesart).
+7. Je Schlüssel gerechnet (`krankenanstaltMussAufnehmen`, `unterbringungsgesetzGilt`, `rehabilitationUeberstellung`, `formErfuellt`, `postgebuehrenTraeger`, `gespraechZulaessig` mit allen Merkmalen) oder als `@nicht-modelliert` geführt (§ 94 Abs 2 Satz 2).
+8. `darfAusgeben` (Paket 2) beantwortet die gesetzlich genannten Fälle (Eigengeld ja, Rücklage nein); `darfGelderVerwenden` ruft sie auf. Veröffentlichtes Ergebnis geändert: Zeile in CORRECTIONS.md.
+9. `lesenNachParagraph90` nimmt die Gruppe und gibt dieselbe Antwort wie `lesen` (Sätze `stvgLesenEineAntwort`, `stvgLesenEinheitlich`, `stvgLesenBehoerdenpost`). Ausgehende Behördenpost: beide Lesarten, ‚offen‘, wo sie sich trennen.
+10. Die Frage zur Unfallrente rechnet den Anlassfall mit `unfallfuersorgeUnfall` (ja und nein).
+11. Grenztest 17./18. 6. 2009 ergänzt.
+12. Vor dem 1. 1. 2000 keine Antwort (`ersatzanspruchRechtzeitig`, `anzeigeRechtzeitig`, `strafrestHoechstensEinJahr`; in `gestattungBisDrei` dann ‚offen‘).
+13. `uebergabeZulaessig`: Verbot gilt für die Handlung, andere Handlungen ‚nicht geregelt‘.
+14. Begründung zu § 65a berichtigt.
+15. VwGH 98/20/0209: erster Rechtssatz zu § 94 Abs 1 Satz 4, zweiter zum Paketausschluss.
+16. Frage ‚Briefe‘: praktischer Weg (verschlossen mit richtigem Absender, Post öffentlicher Stellen).
+17. Frage ‚Unfallrente‘: Bescheid des Justizministeriums, dann Klage beim Arbeits- und Sozialgericht (§ 84 Abs 2; vgl. OGH 10ObS62/16i).
+18. Übergangstabelle um 1. 1. 2020 (BGBl I 100/2018) ergänzt.
+
+**Zusatzfragen:** 9: § 96 Abs 1 nennt nur die Zeitabstände des § 93 Abs 1 und die Amtsstunden, nicht die Besuchszeiten; als Wortlautfrage mit Verweis auf Paket 4 vermerkt, `besuchAusserhalbDerZeiten` unverändert. 12: Die neun bloßen Durchreich-Funktionen (`experimentVerbot`, `hilfeBeimSchreiben`, `uebersetzungVeranlassen`, `unfallfuersorgeUmfasst`, `aerztlicheBeobachtung`, `zahnbehandlungZuGewaehren`, `paketInGegenwartOeffnen`, `nachParagraph41Behandeln`, `unterstuetzungMitRatUndTat`) sind gestrichen und als `@nicht-modelliert` geführt. 13: ‚im allgemeinen‘ steht als Lesart im Kopf von `Briefverkehr`.
+
+**Mutation:** Nachlauf nach dem Review (`tools/mutiere.py -j 1`, nur die geänderten und neuen Definitionen, einschließlich `darfAusgeben`): 167 Mutanten, 142 gültig, 133 getötet, 9 überlebt. Alle neun ändern das Verhalten nicht: sieben vertauschen Operanden von ‚und‘ oder ‚oder‘, zwei tauschen die wertgleichen Stände der §§ 86 und 90b.
+
+**Offen:** die RIS-Schreibfehler des Reviews (nur genannt); § 96 Abs 1 gegen die Besuchszeiten (Paket 4).
