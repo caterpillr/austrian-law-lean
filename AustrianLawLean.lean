@@ -12,6 +12,7 @@ import AustrianLawLean.ABGB.Anweisung
 import AustrianLawLean.ABGB.Aufrechnung
 import AustrianLawLean.ABGB.AufrechnungGrenzen
 import AustrianLawLean.ABGB.Auslegung
+import AustrianLawLean.ABGB.AuslegungWortlaut
 import AustrianLawLean.ABGB.Auslobung
 import AustrianLawLean.ABGB.Ausstattung
 import AustrianLawLean.ABGB.BauAufFremdem
@@ -1337,6 +1338,7 @@ import AustrianLawLean.Fragen.Aufenthalt
 import AustrianLawLean.Fragen.AuslBGPunkte
 import AustrianLawLean.Fragen.Auslegung
 import AustrianLawLean.Fragen.Auslegungsquellen
+import AustrianLawLean.Fragen.AuslegungWortlaut
 import AustrianLawLean.Fragen.AutoAbgaben
 import AustrianLawLean.Fragen.AVRAG
 import AustrianLawLean.Fragen.BankenEinlagen
