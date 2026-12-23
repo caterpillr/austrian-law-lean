@@ -437,6 +437,24 @@ theorem unterbrechung299_abgeo (s : Bool) (w : Wertung) (e n : KalenderTag) (h1 
 example : unterbrechungNach299 .wortlaut true .ja (.unterbrochen (kt 2027 2 28) (kt 2028 3 1)) = some .offen := by
   decide
 
+/-- **§ 299 Abs 2 bis 4 (Beispiele):** Diensteinkommen: Erhöhung, Amt, Ruhestand und Wiederübersteigen erfasst; andere fortlaufende Bezüge nur Erhöhung und Wiederübersteigen. Abs 3: später über dem unpfändbaren Betrag begründet (auch wenn er bei Zustellung genau erreicht war), bei genau erreichtem späterem Betrag nicht. Abs 4: Pfandrecht bleibt bei Betriebsübergang; Weiterleitung beim Konzernwechsel; Beachtung ab dem Tag der Weiterleitung. -/
+theorem aenderung299_beispiele :
+    aenderung299 .dienst .ruhestand = .besteht ∧ aenderung299 .dienst .wiederUeber = .besteht ∧
+    aenderung299 .dienst .andere = .nichtGeregelt ∧
+    aenderung299 .andererFortlaufend .erhoehung = .besteht ∧ aenderung299 .andererFortlaufend .ruhestand = .nichtGeregelt ∧
+    aenderung299 .andere .erhoehung = .nichtGeregelt ∧
+    begruendung299 true 120000 100000 130000 = .besteht ∧ begruendung299 true 120000 100000 110000 = .nichtGeregelt ∧
+    begruendung299 true 120000 125000 130000 = .nichtGeregelt ∧
+    begruendung299 true 120000 120000 130000 = .besteht ∧ begruendung299 true 120000 100000 120000 = .nichtGeregelt ∧ begruendung299 false 120000 100000 130000 = .nichtGeregelt ∧
+    bestand299 .betriebsuebergang = .besteht ∧ bestand299 .gesamtrechtsnachfolge = .besteht ∧
+    bestand299 .anderer = .nichtGeregelt ∧
+    weiterleitung299 .konzern = .besteht ∧ weiterleitung299 .betriebsuebergang = .nichtGeregelt ∧
+    verstaendigung299 true = .besteht ∧ verstaendigung299 false = .nichtGeregelt ∧
+    beachtung299 (some (kt 2026 12 8)) (kt 2026 12 7) = .nichtGeregelt ∧
+    beachtung299 (some (kt 2026 12 8)) (kt 2026 12 8) = .besteht ∧
+    beachtung299 none (kt 2026 12 8) = .nichtGeregelt := by
+  decide
+
 /-- **§ 299a Abs 4 (für alle Eingaben):** Für die BUAG-Leistungen gilt keine Erstreckung und keine Pflicht nach Abs 1 bis 3, und Abs 2 sperrt keinen anderen Weg der Exekution, bei jedem Wert der anderen Eingaben. -/
 theorem buag299a_ausnahme (z a u : Bool) (p : Pflicht299a) (w : Weg299a) :
     erstreckung299a z .buag = .ausgeschlossen ∧ pflicht299a z .buag p = .ausgeschlossen ∧

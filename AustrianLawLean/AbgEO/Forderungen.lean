@@ -67,11 +67,13 @@ Treffer). Verwaltungsrecht, daher VwGH.
 * **VwGH Ro 2015/16/0012** (ECLI:AT:VWGH:2017:RO2015160012.J03), im Wortlaut: »Dass die gepfändete Forderung das Existenzminimum nicht erreicht,
   ist bei deren Pfändung insofern kein Hindernis, als gemäß § 68 Abs. 3 AbgEO ein Pfandrecht auch dann begründet wird«. § 68 Abs 3 ist nicht modelliert.
 
-Zu § 68 Abs 1 und § 69 Abs 3 (Jahresfrist, Rundung) wurde in VwGH und Justiz nichts gefunden (abgefragt am 23. Dezember 2026: Norm „AbgEO §68“ und
-„AbgEO §69“). Zum gleichlautenden § 299 Abs 1 EO (**Analogie**):
+Zu § 68 Abs 1 und § 69 Abs 3 (Jahresfrist, Rundung) wurde in VwGH und Justiz nichts gefunden (abgefragt am 23. Dezember 2026: Norm ‚AbgEO §68‘ und
+‚AbgEO §69‘). Zum gleichlautenden § 299 Abs 1 EO (**Analogie**):
 * **OGH RS0003941** (9 ObA 89/88; ECLI:AT:OGH0002:1988:RS0003941): »Ein durch Lohnpfändung erworbenes Pfandrecht erlischt, wenn der Verpflichtete das
-  Arbeitsverhältnis auflöst, selbst wenn er später mit demselben AG einen neuen Arbeitsvertrag schließt.« Zur früheren Rechtslage ergangen; 9 ObA 107/01b
-  (2001) wendet für die Wiederaufnahme innerhalb der Frist das Gegenteil an. Für die Zeit danach führt das Modell ihn als Lesart (`erstreckungNachRsp`).
+  Arbeitsverhältnis auflöst, selbst wenn er später mit demselben AG einen neuen Arbeitsvertrag schließt.« Zur früheren Rechtslage ergangen. Im selben
+  Rechtssatz ist 9 ObA 107/01b (2001) als gegenteilig geführt: Die Erstreckung gelte auch bei einem neuen Arbeitsverhältnis mit demselben Arbeitgeber
+  innerhalb der damaligen Sechsmonatsfrist, sofern sich beide im Wesenskern nicht unterscheiden. Für die Zeit nach der Frist führt das Modell das
+  Erlöschen als eigene Folgerung (`erstreckungNachRsp`).
 * **OGH 9 Ob 9/18s** (28. Juni 2018; zu einer vertraglichen Verpfändung): Die Unterbrechung setze die Identität des Drittschuldners voraus.
 
 ## Befunde
@@ -91,7 +93,8 @@ Zu § 68 Abs 1 und § 69 Abs 3 (Jahresfrist, Rundung) wurde in VwGH und Justiz n
   beim selben Drittschuldner, wenn sie nicht länger als ein Jahr dauerte; Karenz und aufrechtes Arbeitsverhältnis sind keine Unterbrechung
   (§ 68 Abs 1 Sätze 2 bis 4). Bis zum Jahrestag gilt das sicher (`bis_jahrestag_besteht`), danach hängt es eine kurze Spanne lang an der
   Zählweise (`unterbrechung_grenze`), an Schalttagen auch noch zwei Tage nach dem Jahrestag (`unterbrechung_schalttag`). Darüber hinaus und bei
-  einem anderen Drittschuldner sagt der Wortlaut nichts; nach der Rechtsprechung zu § 299 EO erlischt das Pfandrecht (Analogie).
+  einem anderen Drittschuldner sagt der Wortlaut nichts. `erstreckungNachRsp` nimmt dort Erlöschen an: beim anderen Drittschuldner gestützt auf OGH 9 Ob 9/18s
+  (Analogie zu § 299 EO), bei mehr als einem Jahr beim selben Drittschuldner als eigene Folgerung aus OGH RS0003941 (keine Entscheidung zur Dauer).
 * **Drittschuldner:** Die Erklärung ist binnen vier Wochen abzugeben (`erklaerung_grenze`); die Anzeige der Beendigung eines Dienstverhältnisses
   binnen einer Woche nach Ende des Folgemonats (`beendigung_meldefrist_beispiele`); die Haftung dafür ist auf 1 000 Euro je Bezugsende
   begrenzt (`haftung_grenze`). Die Überweisung wartet, wenn ein Auftrag nach § 70 erging, den Ablauf der Äußerungsfrist ab
@@ -101,10 +104,12 @@ Zu § 68 Abs 1 und § 69 Abs 3 (Jahresfrist, Rundung) wurde in VwGH und Justiz n
 
 * **Rang:** Das Modell vergleicht den Tag der Zustellung (ganze Tage; mehrere Zahlungsverbote am selben Tag gelten nach § 69 Abs 3 als
   gleichzeitig, auch wenn sie zu verschiedenen Uhrzeiten eintrafen). Beträge in Cent. `zuteilung` rundet bei der Verhältnisrechnung ab (eine Lesart), `zuteilungOben` auf; `zuteilungW` wählt keine.
-* **Ein Jahr:** Wie die Jahresfrist gerechnet wird, sagt das Gesetz nicht. Zwei Zählweisen (Abstand der Tage, Dauer der Tage dazwischen) und
-  ‚ein Tag nach dem Jahrestag‘; wo sie auseinandergehen, `offen` (Lesart, keine Rechtsprechung gefunden).
+* **Ein Jahr:** Wie die Jahresfrist gerechnet wird, sagt das Gesetz nicht. Zählt man den Abstand vom Ende zum Neubeginn, reicht sie bis zum Jahrestag
+  des Endes; zählt man die Tage dazwischen, bis zum Jahrestag des ersten Tages der Unterbrechung oder zum Tag nach dem Jahrestag des Endes. Wo die
+  Zählweisen auseinandergehen, `offen` (Lesart, keine Rechtsprechung gefunden).
 * **Übergangsrecht:** § 68 Abs 1 in der Fassung BGBl. I Nr. 161/2005 gilt für Rechtsverhältnisse, die nach deren Inkrafttreten (31. Dezember
-  2005) beendet werden oder deren Karenz danach beginnt (§ 90a Abs 5 AbgEO). Für ein früheres Ende antwortet das Modell nicht.
+  2005) beendet werden oder deren Karenz danach beginnt (§ 90a Abs 5 AbgEO). Für ein früheres Ende antwortet das Modell nicht. Den Beginn einer
+  Karenz prüft es nicht: `.karenz` und `.neuerlichGeltend true` setzen die geltende Fassung voraus.
 * **Fristen:** Die Frist von vier Wochen (§ 70 Abs 1) und die Frist der Anzeige (Abs 3) rechnet das Modell nach § 108 BAO (§ 1 AbgEO: Beginn
   nicht mitgerechnet, Verschiebung bei freiem Tag). § 109 BAO knüpft den Beginn einer durch eine behördliche Erledigung ausgelösten Frist an den Tag, an dem die Erledigung
   bekanntgegeben worden ist (§ 97 Abs 1 BAO); das Modell nimmt als Beginn der Vier-Wochen-Frist den Tag der Zustellung des Auftrags (Lesart:
@@ -239,7 +244,7 @@ theorem rundungsfenster (v : Nat) (c : Anspruch) (andere : List Anspruch) :
     rw [Nat.succ_eq_add_one, Nat.add_mul, Nat.one_mul, Nat.mul_comm c.betrag g]
     omega
 
-/-- Befund (Grenze des Modells): Aufgerundet lassen sich die Anteile nicht für alle zugleich zusprechen. Ein Cent, zwei gleich hohe Forderungen
+/-- Befund (Grenze des Modells): Aufgerundet lassen sich die Anteile nicht immer für alle zugleich zusprechen. Ein Cent, zwei gleich hohe Forderungen
     desselben Tages: jeder Anteil wäre aufgerundet ein Cent, zusammen mehr als vorhanden; abgerundet bleibt der Cent unverteilt. -/
 theorem aufrunden_uebersteigt :
     let a : Anspruch := ⟨1, 10, 100⟩
@@ -337,9 +342,9 @@ def erstreckung (selberDrittschuldner : Bool) : Verlauf → Option Erstreckung
   | .neuerlichGeltend true _ _ => some .besteht
   | .neuerlichGeltend false e n => nachUnterbrechung selberDrittschuldner e n
 
-/-- Wie `erstreckung`, wo der Wortlaut schweigt jedoch nach der Rechtsprechung zum gleichlautenden § 299 Abs 1 EO (**Analogie**): OGH RS0003941
-    (Auflösung des Arbeitsverhältnisses; für die Wiederaufnahme innerhalb der Frist überholt) und OGH 9 Ob 9/18s (Identität des Drittschuldners):
-    das Pfandrecht `erlischt`. -/
+/-- Wie `erstreckung`, wo der Wortlaut schweigt jedoch `erlischt` (Lesart). Anderer Drittschuldner: OGH 9 Ob 9/18s zum gleichlautenden § 299 Abs 1
+    EO (Identität des Drittschuldners; **Analogie**). Mehr als ein Jahr beim selben Drittschuldner: eigene Folgerung aus OGH RS0003941 (Auflösung des
+    Arbeitsverhältnisses durch den Verpflichteten, frühere Rechtslage); zur Dauer gibt es keine Entscheidung. -/
 def erstreckungNachRsp (selberDrittschuldner : Bool) (v : Verlauf) : Option Erstreckung :=
   (erstreckung selberDrittschuldner v).map fun
     | .nichtGeregelt => .erlischt
@@ -384,14 +389,15 @@ theorem unterbrechung_ohne_antwort :
 
 /-- Befund: Bei einem anderen Drittschuldner gibt § 68 Abs 1 für die Zeit nach einer Unterbrechung nie eine Erstreckung. -/
 theorem anderer_drittschuldner_nie_besteht (e n : Datum) :
-    erstreckung false (.unterbrochen e n) ≠ some .besteht := by
-  simp only [erstreckung, nachUnterbrechung]
-  split
-  · simp
-  split <;> simp
+    erstreckung false (.unterbrochen e n) ≠ some .besteht ∧ erstreckung false (.neuerlichGeltend false e n) ≠ some .besteht := by
+  have h : nachUnterbrechung false e n ≠ some .besteht := by
+    unfold nachUnterbrechung
+    split
+    · simp
+    split <;> simp
+  exact ⟨h, h⟩
 
-/-- Befund: Die Jahresfrist wird nur beim selben Drittschuldner bedeutsam; dort ist das Ergebnis für jeden Neubeginn bis zum Jahrestag `besteht`
-    (Ende ab dem 1. Jänner 2006). -/
+/-- Befund: Beim selben Drittschuldner ist das Ergebnis für jeden Neubeginn bis zum Jahrestag des Endes `besteht` (Ende ab dem 1. Jänner 2006). -/
 theorem bis_jahrestag_besteht (e n : Datum) (h1 : ersterTag161.toTag ≤ e.toTag) (h2 : e.toTag ≤ n.toTag)
     (h3 : n.toTag ≤ (plusJahre e 1).toTag) : erstreckung true (.unterbrochen e n) = some .besteht := by
   simp [erstreckung, nachUnterbrechung, hoechstensEinJahr, h3, Nat.not_lt.2 h1, Nat.not_lt.2 h2]
@@ -400,7 +406,7 @@ example : erstreckung true (.unterbrochen ⟨2026, 3, 15⟩ ⟨2027, 3, 15⟩) =
   bis_jahrestag_besteht _ _ (by decide) (by decide) (by decide)
 
 example : erstreckung false (.unterbrochen ⟨2026, 3, 15⟩ ⟨2026, 4, 1⟩) ≠ some .besteht :=
-  anderer_drittschuldner_nie_besteht _ _
+  (anderer_drittschuldner_nie_besteht _ _).1
 
 /-! ## Drittschuldner: Erklärung, Anzeige, Haftung (§ 70), Überweisung (§ 71) -/
 
