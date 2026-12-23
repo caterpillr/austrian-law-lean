@@ -13,7 +13,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 115 `NOR40144
 * **§ 117 Abs 2:** Zwangsweise Vorführung nur, wenn „sein persönliches Erscheinen ausdrücklich gefordert wurde“, ohne „Krankheit, Behinderung oder ein sonstiges begründetes Hindernis“, wenn „geboten“, mit schriftlicher Anordnung und „wenn dies in der Vorladung angedroht war“.
 * **§ 119:** Ermittlungen „jeder Art“, selbst oder durch andere Dienststellen der Bundesfinanzverwaltung.
 * **§ 120 Abs 2:** Andere Behörden dürfen Ersuchen zu einer bestimmten Person „nur dann“ ablehnen, wenn ihnen die Geheimhaltung „Abgabenbehörden gegenüber ausdrücklich auferlegt“ ist oder „überwiegende öffentliche Interessen entgegenstehen, die im einzelnen anzuführen und zu begründen sind“.
-* **§ 120 Abs 3:** Einsicht in Daten der Sicherheitsbehörden nur bei Vergehen, die „gemäß § 58 Abs. 2 lit. a in die Zuständigkeit eines Spruchsenates“ fallen, soweit „erforderlich“, nicht bei überwiegenden „schutzwürdige[n] Geheimhaltungsinteressen“.
+* **§ 120 Abs 3:** Einsicht in Daten der Sicherheitsbehörden nur bei Vergehen, die „gemäß § 58 Abs. 2 lit. a in die Zuständigkeit eines Spruchsenates“ fallen, soweit „erforderlich“, nicht, wenn Geheimhaltungsinteressen überwiegen.
 * **§ 121:** Wer einer Ladung nicht folgt, hält das Verfahren nicht auf; „§ 115 wird hiedurch nicht berührt“.
 * **§ 122:** Verfallsbeteiligte und jene Haftungsbeteiligten, „deren Haftung in Anspruch genommen werden soll“, sind zuzuziehen, „wenn ihr Aufenthalt bekannt ist“; sonst ein Kurator, „wenn die Wichtigkeit der Sache es erfordert“. Davon „kann abgesehen werden“ (Abs 2); dann entscheidet ein abgesondertes Verfahren (§ 149).
 * **§ 123:** Vorfragen beurteilt die Behörde nach „eigenen Anschauung“. An Gerichtsentscheidungen über privatrechtliche Vorfragen ist sie „nicht gebunden, es sei denn“, dort war „von Amts wegen vorzugehen“.
@@ -22,7 +22,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 115 `NOR40144
 
 ## Rechtsprechung
 
-Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 115 (227/1/4, beim VwGH die ersten 40 gelesen), § 116 (12/0/2), § 117 (5/0/2), § 118 (0), § 119 (4/0/0), § 120 (3/0/0), § 121 (0/0/2), § 122 (7/0/0), § 123 (4/1/0), § 124 (17/0/0). Das Bundesfinanzgericht ist nicht durchsucht.
+Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 115 (227/1/4, beim VwGH die ersten 40 gelesen), § 116 (12/0/2), § 117 (5/0/2), § 118 (0), § 119 (4/0/0), § 120 (3/0/0), § 121 (0/0/2), § 122 (7/0/0), § 123 (4/1/0), § 124 (17/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen. Das Bundesfinanzgericht ist nicht durchsucht.
 
 * **VwGH 2011/16/0238:** »Im Finanzstrafverfahren besteht somit auch keine Bindung an die Ergebnisse des Abgabenverfahrens«. **VwGH Ra 2025/16/0044:** »Die Feststellung des verkürzten Abgabenbetrages ist keine Vorfrage, sondern vielmehr Hauptfrage des Finanzstrafverfahrens.«
 * **VwGH 2009/16/0190:** Bei Schätzungen trägt die Finanzstrafbehörde »anders als im Abgabenverfahren - die Beweislast für die Richtigkeit der Schätzung«.

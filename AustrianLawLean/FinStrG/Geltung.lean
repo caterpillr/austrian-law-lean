@@ -146,6 +146,8 @@ inductive Novelle where
   | senatsgrenze2020
   /-- § 127 Abs 1: Dolmetscher auch bei hochgradiger Sprachbehinderung statt „stumm“ (`NOR40267249`). -/
   | sprachbehindert2025
+  /-- § 127 Abs 1: Dolmetscher auch für Gehörlose und hochgradig Hörbehinderte (`NOR12057323`). -/
+  | gehoerlos1999
   deriving DecidableEq, Repr
 
 /-- Tag des Inkrafttretens der Novelle für §§ 1 bis 142. -/
@@ -194,6 +196,7 @@ def Novelle.inkraft : Novelle → Datum
   | .amtshilfe2016 => ⟨2016, 1, 1⟩
   | .senatsgrenze2020 => ⟨2020, 8, 7⟩
   | .sprachbehindert2025 => ⟨2025, 1, 1⟩
+  | .gehoerlos1999 => ⟨1999, 8, 18⟩
 
 /-- Gilt die Novelle am Tag `tag` schon? -/
 def seit (n : Novelle) (tag : Datum) : Bool := !Datum.lt tag n.inkraft
@@ -249,6 +252,14 @@ theorem novellen_grenztage_beweise :
     seit .verweis2008 ⟨2008, 6, 27⟩ = true ∧ seit .verweis2008 ⟨2008, 6, 26⟩ = false ∧
     seit .datenAusStpo2015 ⟨2015, 8, 15⟩ = true ∧ seit .datenAusStpo2015 ⟨2015, 8, 14⟩ = false ∧
     seit .auskunft2026 ⟨2026, 7, 1⟩ = true ∧ seit .auskunft2026 ⟨2026, 6, 30⟩ = false := by
+  decide +kernel
+
+/-- Grenztage der Novellen, die nur §§ 115 bis 142 betreffen. -/
+theorem novellen_grenztage_erkenntnis :
+    seit .amtshilfe2016 ⟨2016, 1, 1⟩ = true ∧ seit .amtshilfe2016 ⟨2015, 12, 31⟩ = false ∧
+    seit .senatsgrenze2020 ⟨2020, 8, 7⟩ = true ∧ seit .senatsgrenze2020 ⟨2020, 8, 6⟩ = false ∧
+    seit .sprachbehindert2025 ⟨2025, 1, 1⟩ = true ∧ seit .sprachbehindert2025 ⟨2024, 12, 31⟩ = false ∧
+    seit .gehoerlos1999 ⟨1999, 8, 18⟩ = true ∧ seit .gehoerlos1999 ⟨1999, 8, 17⟩ = false := by
   decide +kernel
 
 /-! ## Fortgeltung alter Fassungen (§ 265) -/
