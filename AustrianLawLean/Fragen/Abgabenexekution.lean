@@ -63,13 +63,33 @@ open AbgEO.Forderungen in
     5. Jänner 2027 zugestellt worden, das einer Gemeinde für ihre Abgabenforderung (500 Euro) am 6. Jänner. Wird das Finanzamt zuerst voll befriedigt? **Antwort:** Ja. Der Rang richtet sich nach dem Zeitpunkt, in dem die
     Zahlungsverbote dem Drittschuldner zugekommen sind (§ 69 Abs 2 AbgEO; die Pfändung ist mit der Zustellung an den Drittschuldner bewirkt, § 65 Abs 3): Das
     Finanzamt bekommt 700 Euro, die Gemeinde 300 Euro. Für die Pfändung von Arbeitseinkommen und für das Zusammentreffen mit gerichtlichen Pfändungen gilt das Modell nicht (nicht modelliert). Wären beide am selben Tag zugestellt worden, würde nach dem Verhältnis der Gesamtbeträge verteilt
-    (§ 69 Abs 3): 583,33 Euro und 416,66 Euro, jeweils abgerundet (Lesart, `vorrang_beispiele`). -/
+    (§ 69 Abs 3); auf welchen Cent (583,33 oder 583,34 Euro), sagt das Gesetz nicht (`zuteilungW` gibt keine Zahl, `rundungsfenster`). -/
 theorem frage_rang :
     let fa : Anspruch := ⟨1, tagNr 2027 1 5, 70000⟩
     let gemeinde : Anspruch := ⟨2, tagNr 2027 1 6, 50000⟩
     let gemeinde' : Anspruch := ⟨2, tagNr 2027 1 5, 50000⟩
     zuteilung 100000 fa [gemeinde] = 70000 ∧ zuteilung 100000 gemeinde [fa] = 30000 ∧
-    zuteilung 100000 fa [gemeinde'] = 58333 ∧ zuteilung 100000 gemeinde' [fa] = 41666 := by
+    zuteilungW 100000 fa [gemeinde'] = none ∧ zuteilung 100000 fa [gemeinde'] = 58333 ∧ zuteilungOben 100000 fa [gemeinde'] = 58334 := by
+  decide
+
+/-! ## Unterbrechung des Arbeitsverhältnisses -/
+
+open AbgEO.Forderungen in
+/-- **Frage:** Das Finanzamt hat den Lohn gepfändet. Das Arbeitsverhältnis endet am 28. Februar 2027, derselbe Dienstgeber stellt die Person am
+    1. März 2028 wieder ein. Erfasst die Pfändung den neuen Lohn? **Antwort:** Offen. § 68 Abs 1 AbgEO verlangt eine Unterbrechung von nicht mehr als
+    einem Jahr und sagt nicht, wie gerechnet wird: Zwischen den beiden Tagen liegt genau ein Jahr, der Wiederbeginn liegt aber zwei Tage nach dem
+    Jahrestag (Lesart, keine Rechtsprechung gefunden; `unterbrechung_schalttag`). -/
+theorem frage_unterbrechung :
+    erstreckung true (.unterbrochen ⟨2027, 2, 28⟩ ⟨2028, 3, 1⟩) = some .offen := by
+  decide
+
+open AbgEO.Forderungen in
+/-- **Frage:** Nach der Pfändung wechselt die Person den Dienstgeber. Erfasst die Pfändung den Lohn beim neuen Dienstgeber? **Antwort:** Nein, nach der
+    Rechtsprechung zum gleichlautenden § 299 EO (Analogie; OGH 9 Ob 9/18s: Identität des Drittschuldners): § 68 Abs 1 AbgEO ordnet die Erstreckung nur
+    gegen denselben Drittschuldner an. Ob ein Rechtsnachfolger derselbe Drittschuldner ist, beantwortet das Modell nicht. -/
+theorem frage_dienstgeberwechsel :
+    erstreckung false (.unterbrochen ⟨2027, 2, 28⟩ ⟨2027, 4, 1⟩) = some .nichtGeregelt ∧
+    erstreckungNachRsp false (.unterbrochen ⟨2027, 2, 28⟩ ⟨2027, 4, 1⟩) = some .erlischt := by
   decide
 
 /-! ## Rechtsmittel gegen die Überweisung -/

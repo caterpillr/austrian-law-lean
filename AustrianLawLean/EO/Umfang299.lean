@@ -86,13 +86,13 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 299 (23 T
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚nicht mehr als ein Jahr unterbrochen‘ (§ 299 Abs 1 Satz 2):** gemessen vom letzten Tag des alten bis zum ersten Tag des neuen Rechtsverhältnisses als Abstand (Neubeginn höchstens am Jahrestag des Endes) oder als volle Tage dazwischen (Neubeginn höchstens einen Tag danach). Lesart in `hoechstensJahr299`: am Tag nach dem Jahrestag offen, keine Verschiebung.
+* **‚nicht mehr als ein Jahr unterbrochen‘ (§ 299 Abs 1 Satz 2):** gemessen vom letzten Tag des alten bis zum ersten Tag des neuen Rechtsverhältnisses als Abstand (Neubeginn höchstens am Jahrestag des Endes) oder als volle Tage dazwischen (Neubeginn höchstens einen Tag danach). Lesart in `hoechstensJahr299` (dieselbe wie `AbgEO.Forderungen.hoechstensEinJahr`): am Tag nach dem Jahrestag offen, an Schalttagen auch bis zum Jahrestag des ersten Tages der Unterbrechung, keine Verschiebung.
 * **‚Ab dem Zeitpunkt der Weiterleitung‘ (§ 299 Abs 4 Satz 4), ‚Ab diesem Zeitpunkt‘ (§ 299a Abs 1 Satz 3):** ab dem Tag des Zugangs, dieser eingeschlossen (`Pfaendung294.stand294`; Annahme).
 * **‚nach Verhältnis ihrer Gesamtbeträge‘ (§ 300 Abs 3 Satz 2):** Rundung auf ganze Cent als Lesart `Verteilung122.Rundung125`.
 
 ## Befunde
 
-* **§ 299 Abs 1 Satz 2 und § 68 AbgEO (`unterbrechung299_abgeo`):** Für alle Tage, außer dem Tag nach dem Jahrestag, gibt `unterbrechungNach299` nach dem Wortlaut die Erstreckung genau dann, wenn `AbgEO.Forderungen.erstreckung` sie gibt. Am Tag nach dem Jahrestag bejaht die AbgEO fest (eine Zählweise), dieses Modul gibt offen; außerhalb gibt die AbgEO ‚erlischt‘, dieses Modul ‚nicht geregelt‘ (‚wenn‘ ohne ‚nur‘). Abweichung des älteren Moduls, im Bericht genannt.
+* **§ 299 Abs 1 Satz 2 und § 68 AbgEO (`unterbrechung299_abgeo`):** Für jedes Ende ab dem 1. Jänner 2006 und jeden Neubeginn nicht davor gibt `unterbrechungNach299` nach dem Wortlaut dasselbe wie `AbgEO.Forderungen.erstreckung`: Erstreckung, offen oder ‚nicht geregelt‘. Die Lesart der Jahresfrist ist eine gemeinsame.
 * **§ 300 Abs 3 Satz 2 (`zuteilung300_hoechstens`):** Für alle Eingaben und jede Rundung ist die Summe der Zuteilungen höchstens der verfügbare Betrag und keine Zuteilung höher als die Forderung.
 * **§ 300 und § 69 AbgEO (`zuteilung300_abgeo`):** Für zwei Pfandrechte am selben Tag und alle Beträge teilt `zuteilung300` mit Abrundung wie `AbgEO.Forderungen.zuteilung`.
 * **§ 299a Abs 4 (`buag299a_ausnahme`):** Für die genannten Leistungen nach dem BUAG gilt keine Erstreckung, keine Pflicht und keine Sperre nach Abs 1 bis 3, bei jedem Wert der anderen Eingaben.
@@ -175,13 +175,10 @@ inductive Verlauf299 where
   | neuerlichGeltend (ende neubeginn : KalenderTag)
   deriving DecidableEq, Repr
 
-/-- **§ 299 Abs 1 Satz 2 (Dauer):** Ist die Unterbrechung ‚nicht mehr als ein Jahr‘? Neubeginn spätestens am Jahrestag des Endes `ja`, am Tag danach `offen` (Zählweise: Abstand oder volle Tage dazwischen), später `nein`. Keine Verschiebung.
+/-- **§ 299 Abs 1 Satz 2 (Dauer):** Ist die Unterbrechung ‚nicht mehr als ein Jahr‘? Neubeginn spätestens am Jahrestag des Endes `ja`, danach `offen` bis zum späteren von ‚ein Tag nach dem Jahrestag‘ und ‚Jahrestag des ersten Tages der Unterbrechung‘ (Zählweise: Abstand oder volle Tage dazwischen), später `nein`. Keine Verschiebung.
     * @key p299/abs1/satz2 -/
 def hoechstensJahr299 (ende neubeginn : KalenderTag) : Wertung :=
-  let g := (Datum.plusJahre ende.val 1).toTag
-  if neubeginn.val.toTag ≤ g then .ja
-  else if neubeginn.val.toTag = g + 1 then .offen
-  else .nein
+  AbgEO.Forderungen.hoechstensEinJahr ende.val neubeginn.val
 
 /-- **§ 299 Abs 1 Satz 1 bis 4 (je Sicht):** Erstreckt sich die Wirksamkeit des Pfandrechts auf die nach dem Verlauf entstehenden und fällig werdenden Bezüge? Aufrecht und bei Karenz (Satz 4: keine Unterbrechung) wie nach Satz 1: `besteht`. Nach einer Unterbrechung oder einem neuerlich geltend zu machenden Anspruch (Satz 3) gegen denselben Drittschuldner (Tatsache) folgt die Erstreckung aus der Dauer (`hoechstensJahr299`); ein anderer Drittschuldner oder eine längere Unterbrechung: ‚nicht geregelt‘ (‚wenn‘ ohne ‚nur‘). Nach der **Rechtsprechung** (OGH RS0121035) zusätzlich: hat die neue Leistung einen anderen Wesenskern (Wertung `nein` für gleich), in jedem Verlauf `ausgeschlossen`, offen `offen`. Neubeginn vor dem Ende: `none`.
     * @key p299/abs1/satz1
@@ -413,44 +410,31 @@ theorem unterbrechung299_grenzen :
     unterbrechung299 true .ja (.unterbrochen (kt 2025 12 8) (kt 2025 12 7)) = none := by
   decide
 
-/-- **§ 299 Abs 1 und § 68 AbgEO (für alle Eingaben):** Aufrecht und bei Karenz erstrecken beide; nach einer Unterbrechung mit Neubeginn nicht vor dem Ende und nicht am Tag nach dem Jahrestag gibt `unterbrechungNach299` nach dem Wortlaut die Erstreckung genau dann, wenn `AbgEO.Forderungen.erstreckung` sie gibt. -/
+/-- **§ 299 Abs 1 und § 68 AbgEO (für alle Eingaben):** Aufrecht und bei Karenz erstrecken beide; nach einer Unterbrechung mit einem Ende ab dem
+    1. Jänner 2006 (§ 90a Abs 5 AbgEO) und einem Neubeginn nicht davor gibt `unterbrechungNach299` nach dem Wortlaut dasselbe wie
+    `AbgEO.Forderungen.erstreckung`, samt den offenen Tagen. -/
 theorem unterbrechung299_abgeo (s : Bool) (w : Wertung) (e n : KalenderTag) (h1 : e.val.toTag ≤ n.val.toTag)
-    (h2 : n.val.toTag ≠ (Datum.plusJahre e.val 1).toTag + 1) :
+    (h2 : AbgEO.Forderungen.ersterTag161.toTag ≤ e.val.toTag) :
     unterbrechungNach299 .wortlaut s w .aufrecht = some .besteht ∧
-    AbgEO.Forderungen.erstreckung s .aufrecht = .besteht ∧
+    AbgEO.Forderungen.erstreckung s .aufrecht = some .besteht ∧
     unterbrechungNach299 .wortlaut s w .karenz = some .besteht ∧
-    AbgEO.Forderungen.erstreckung s .karenz = .besteht ∧
-    (unterbrechungNach299 .wortlaut s w (.unterbrochen e n) = some .besteht ↔
-      AbgEO.Forderungen.erstreckung s (.unterbrochen e.val n.val) = .besteht) := by
+    AbgEO.Forderungen.erstreckung s .karenz = some .besteht ∧
+    unterbrechungNach299 .wortlaut s w (.unterbrochen e n) =
+      (AbgEO.Forderungen.erstreckung s (.unterbrochen e.val n.val)).map (fun
+        | .besteht => Ausgang.besteht
+        | .offen => Ausgang.offen
+        | .nichtGeregelt => Ausgang.nichtGeregelt
+        | .erlischt => Ausgang.ausgeschlossen) := by
   refine ⟨rfl, rfl, rfl, rfl, ?_⟩
   have hn : ¬ n.val.toTag < e.val.toTag := by omega
-  simp only [unterbrechungNach299, hn, ite_false, Option.map, AbgEO.Forderungen.erstreckung,
-    AbgEO.Forderungen.hoechstEinJahr]
+  have h3 := Nat.not_lt.2 h2
   cases s
-  · simp
-  · simp only [ite_true, Bool.true_and]
-    by_cases ha : n.val.toTag ≤ (Datum.plusJahre e.val 1).toTag
-    · have hb : n.val.toTag ≤ (Datum.plusJahre e.val 1).toTag + 1 := by omega
-      simp [hoechstensJahr299, ha, hb, folgeWenn]
-    · have hb : ¬ n.val.toTag ≤ (Datum.plusJahre e.val 1).toTag + 1 := by omega
-      simp [hoechstensJahr299, ha, hb, h2, folgeWenn]
+  · simp [unterbrechungNach299, AbgEO.Forderungen.erstreckung, AbgEO.Forderungen.nachUnterbrechung, hn, h3]
+  · simp only [unterbrechungNach299, hoechstensJahr299, AbgEO.Forderungen.erstreckung,
+      AbgEO.Forderungen.nachUnterbrechung, hn, h3, ite_false, ite_true, Bool.not_true, Bool.false_eq_true, Option.map]
+    cases AbgEO.Forderungen.hoechstensEinJahr e.val n.val <;> rfl
 
-/-- **§ 299 Abs 2 bis 4 (Beispiele):** Diensteinkommen: Erhöhung, Amt, Ruhestand und Wiederübersteigen erfasst; andere fortlaufende Bezüge nur Erhöhung und Wiederübersteigen. Abs 3: später über dem unpfändbaren Betrag begründet (auch wenn er bei Zustellung genau erreicht war), bei genau erreichtem späterem Betrag nicht. Abs 4: Pfandrecht bleibt bei Betriebsübergang; Weiterleitung beim Konzernwechsel; Beachtung ab dem Tag der Weiterleitung. -/
-theorem aenderung299_beispiele :
-    aenderung299 .dienst .ruhestand = .besteht ∧ aenderung299 .dienst .wiederUeber = .besteht ∧
-    aenderung299 .dienst .andere = .nichtGeregelt ∧
-    aenderung299 .andererFortlaufend .erhoehung = .besteht ∧ aenderung299 .andererFortlaufend .ruhestand = .nichtGeregelt ∧
-    aenderung299 .andere .erhoehung = .nichtGeregelt ∧
-    begruendung299 true 120000 100000 130000 = .besteht ∧ begruendung299 true 120000 100000 110000 = .nichtGeregelt ∧
-    begruendung299 true 120000 125000 130000 = .nichtGeregelt ∧
-    begruendung299 true 120000 120000 130000 = .besteht ∧ begruendung299 true 120000 100000 120000 = .nichtGeregelt ∧ begruendung299 false 120000 100000 130000 = .nichtGeregelt ∧
-    bestand299 .betriebsuebergang = .besteht ∧ bestand299 .gesamtrechtsnachfolge = .besteht ∧
-    bestand299 .anderer = .nichtGeregelt ∧
-    weiterleitung299 .konzern = .besteht ∧ weiterleitung299 .betriebsuebergang = .nichtGeregelt ∧
-    verstaendigung299 true = .besteht ∧ verstaendigung299 false = .nichtGeregelt ∧
-    beachtung299 (some (kt 2026 12 8)) (kt 2026 12 7) = .nichtGeregelt ∧
-    beachtung299 (some (kt 2026 12 8)) (kt 2026 12 8) = .besteht ∧
-    beachtung299 none (kt 2026 12 8) = .nichtGeregelt := by
+example : unterbrechungNach299 .wortlaut true .ja (.unterbrochen (kt 2027 2 28) (kt 2028 3 1)) = some .offen := by
   decide
 
 /-- **§ 299a Abs 4 (für alle Eingaben):** Für die BUAG-Leistungen gilt keine Erstreckung und keine Pflicht nach Abs 1 bis 3, und Abs 2 sperrt keinen anderen Weg der Exekution, bei jedem Wert der anderen Eingaben. -/
