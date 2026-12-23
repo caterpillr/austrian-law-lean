@@ -458,6 +458,7 @@ import AustrianLawLean.AussStrG.Abstammungsverfahren
 import AustrianLawLean.AussStrG.Adoptionsverfahren
 import AustrianLawLean.AussStrG.AuslandsAnerkennung
 import AustrianLawLean.AussStrG.Beschluesse
+import AustrianLawLean.AussStrG.Beurkundungen
 import AustrianLawLean.AussStrG.Beweis
 import AustrianLawLean.AussStrG.Durchsetzung
 import AustrianLawLean.AussStrG.DurchsetzungObsorge
@@ -488,6 +489,7 @@ import AustrianLawLean.AussStrG.Revisionsrekurs
 import AustrianLawLean.AussStrG.RevisionsrekursVerfahren
 import AustrianLawLean.AussStrG.SchutzentscheidungenAusland
 import AustrianLawLean.AussStrG.Stillstand
+import AustrianLawLean.AussStrG.Uebergangsrecht
 import AustrianLawLean.AussStrG.Unterhaltsverfahren
 import AustrianLawLean.AussStrG.Verfahrensbehelfe
 import AustrianLawLean.AussStrG.Verfahrensfuehrung
@@ -1403,6 +1405,7 @@ import AustrianLawLean.Fragen.Bautraeger
 import AustrianLawLean.Fragen.Beamtengehalt
 import AustrianLawLean.Fragen.Beamtenversicherung
 import AustrianLawLean.Fragen.Befunde
+import AustrianLawLean.Fragen.Beglaubigung
 import AustrianLawLean.Fragen.Behindertenpass
 import AustrianLawLean.Fragen.Behinderung
 import AustrianLawLean.Fragen.BeitragsgrundlageAllaussagen

@@ -48,7 +48,7 @@ Zitate:
 
 Zum Übergangsrecht der §§ 199 und 203 (Justiz, § 203: 11 Treffer, alle abgefragt):
 * § 203, OGH **RS0120055** (`ECLI:AT:OGH0002:2005:RS0120055`, 7Ob90/05v; 6Ob134/24k; 2024-08-27): »In Verfahren, in denen einander Anträge zweier oder mehrerer Parteien gegenüberstehen können, müssen sich die Parteien im Revisionsrekursverfahren anwaltlich vertreten lassen, wenn das Datum der angefochtenen Entscheidung nach dem 31.12.2004 liegt.« Einordnung: im Modell berücksichtigt in `AustrianLawLean.AussStrG.Geltung.stand`: beim Revisionsrekurs zählt das Datum der angefochtenen Entscheidung.
-* § 203, OGH **RS0121471** (`ECLI:AT:OGH0002:2006:RS0121471`, 1Ob202/06x; 9Ob113/06t; 6Ob290/07a; 2018-03-22): »Die Übergangsbestimmung des § 205 AußStrG betrifft trotz ihrer uneingeschränkten Formulierung nur die besonderen Regeln der §§ 143 bis 185 AußStrG zum Verlassenschaftsverfahren im III. Hauptstück des Gesetzes; demnach bleiben die Übergangsbestimmungen zum I. Hauptstück des Gesetzes unberührt und sind gemäß § 203 Abs 7 AußStrG die neuen Regeln über den Rekurs und den Revisionsrekurs anzuwenden, wenn das Datum der Entscheidung erster Instanz nach dem 31. 12. 2004 liegt; dies bezieht sich auch auf die Anfechtbarkeitsregeln (so schon: 6 Ob 76/06d, 6 Ob 55/06s und 8 Ob 6/06z).« Einordnung: nicht modelliert: § 205 betrifft das Verlassenschaftsverfahren (Paket 8).
+* § 203, OGH **RS0121471** (`ECLI:AT:OGH0002:2006:RS0121471`, 1Ob202/06x; 9Ob113/06t; 6Ob290/07a; 2018-03-22): »Die Übergangsbestimmung des § 205 AußStrG betrifft trotz ihrer uneingeschränkten Formulierung nur die besonderen Regeln der §§ 143 bis 185 AußStrG zum Verlassenschaftsverfahren im III. Hauptstück des Gesetzes; demnach bleiben die Übergangsbestimmungen zum I. Hauptstück des Gesetzes unberührt und sind gemäß § 203 Abs 7 AußStrG die neuen Regeln über den Rekurs und den Revisionsrekurs anzuwenden, wenn das Datum der Entscheidung erster Instanz nach dem 31. 12. 2004 liegt; dies bezieht sich auch auf die Anfechtbarkeitsregeln (so schon: 6 Ob 76/06d, 6 Ob 55/06s und 8 Ob 6/06z).« Einordnung: nicht modelliert: § 205 betrifft das Verlassenschaftsverfahren (Paket 6).
 
 ## Annahmen
 
@@ -59,7 +59,7 @@ Zum Übergangsrecht der §§ 199 und 203 (Justiz, § 203: 11 Treffer, alle abgef
 
 ## Nicht modelliert
 
-* **Übergangsbestimmungen späterer Pakete:** §§ 205 bis 206, 207, 207b, 207f, 207l, 207n, 208 (Paket 8).
+* **Übergangsbestimmungen anderer Module:** § 205 (Verlassenschaftsverfahren, Paket 6); §§ 206, 207b, 207l in `AussStrG.Beurkundungen`; §§ 200, 201, 207 und die Artikel in `AussStrG.Uebergangsrecht`.
 
 @nicht-modelliert p207k/abs3: Verlassenschaftsbestimmungen (§§ 143 ff), späteres Paket.
 
@@ -219,6 +219,12 @@ def fassungAb (paragraph absatz : Nat) : Datum :=
   | 140, 1 => ⟨2018, 7, 1⟩
   | 141, 1 => ⟨2018, 7, 1⟩
   | 141, 2 => ⟨2018, 7, 1⟩
+  | 187, _ => ⟨2010, 1, 1⟩
+  | 188, 2 => ⟨2016, 7, 1⟩
+  | 188, _ => ⟨2010, 1, 1⟩
+  | 189, _ => ⟨2010, 1, 1⟩
+  | 190, 1 => ⟨2010, 1, 1⟩
+  | 191, _ => ⟨2015, 8, 17⟩
   | _, _ => inkrafttreten
 
 /-- Ab wann § 10a gilt (§ 207d).
