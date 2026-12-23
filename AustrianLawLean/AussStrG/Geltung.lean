@@ -12,7 +12,7 @@ Vorfassungen: am 23. Dezember 2026 über die Fassungen des RIS je Stichtag geles
 
 § 59 Abs 3: Der VfGH hat mit Erkenntnis vom 4. Dezember 2014, G135/2014, die Wortfolge „und 60 Abs. 2“ mit Ablauf des 31. Juli 2015 aufgehoben (Kundmachung BGBl I 1/2015); seit dem 1. August 2015 lautet Abs 3 wie heute. Für den Anlassfall gilt die Aufhebung schon vorher (Art 140 Abs 7 B-VG); das Modell rechnet nur den Stichtag.
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 199 (`NOR40079150`), § 202 (`NOR40046830`), § 203 (`NOR40046831`), § 207c (`NOR40105098`), § 207d (`NOR40105200`), § 207g (`NOR40120171`), § 207h (`NOR40124993`), § 207k (`NOR40173175`), § 207m (`NOR40192644`), § 207o (`NOR40204952`), § 207q (`NOR40254144`), § 207j (`NOR40154224`), § 207p (`NOR40245816`), § 207s (`NOR40270044`), § 207t (`NOR40272258`), § 204 (`NOR40079151`), § 207a (`NOR40072371`), § 207e (`NOR40108868`), § 207i (`NOR40147068`), § 207r (`NOR40263295`), § 207f (`NOR40114071`), § 207n (`NOR40194087`), § 207u (`NOR40277954`).
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 199 (`NOR40079150`), § 202 (`NOR40046830`), § 203 (`NOR40046831`), § 204 (`NOR40079151`), § 205 (`NOR40046833`), § 207a (`NOR40072371`), § 207c (`NOR40105098`), § 207d (`NOR40105200`), § 207e (`NOR40108868`), § 207f (`NOR40114071`), § 207g (`NOR40120171`), § 207h (`NOR40124993`), § 207i (`NOR40147068`), § 207j (`NOR40154224`), § 207k (`NOR40173175`), § 207m (`NOR40192644`), § 207n (`NOR40194087`), § 207o (`NOR40204952`), § 207p (`NOR40245816`), § 207q (`NOR40254144`), § 207r (`NOR40263295`), § 207s (`NOR40270044`), § 207s (`NOR40271291`), § 207t (`NOR40272258`), § 207u (`NOR40277954`).
 
 Zitate:
 
@@ -60,14 +60,12 @@ Zum Übergangsrecht der §§ 199 und 203 (Justiz, § 203: 11 Treffer, alle abgef
 
 ## Nicht modelliert
 
-* **Übergangsbestimmungen späterer Pakete:** §§ 205 bis 206, 207, 207b, 207f, 207l, 207n, 208 (Paket 8).
-
-@nicht-modelliert p207k/abs3: Verlassenschaftsbestimmungen (§§ 143 ff), späteres Paket.
+* **Übergangsbestimmungen späterer Pakete:** §§ 206, 207, 207b, 207f, 207l, 207n und 208 (Paket 8). § 205 und § 207s (`NOR40271291`) stehen im Abschnitt Verlassenschaft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 199, 202 bis 204, 207a bis 207t AußStrG (Geltungsbeginn je Absatz, Übergangsrecht, ein gemeinsames Zeitregime für die späteren Pakete) | `stand_ausstrg_grenzen`, `nurGeltend_vor_inkrafttreten`
+-- Modultabelle: §§ 199, 202 bis 205, 207a bis 207t AußStrG (Geltungsbeginn je Absatz, Übergangsrecht, ein gemeinsames Zeitregime für die späteren Pakete) | `stand_ausstrg_grenzen`, `nurGeltend_vor_inkrafttreten`
 
 namespace AustrianLawLean.AussStrG.Geltung
 
@@ -222,6 +220,26 @@ def fassungAb (paragraph absatz : Nat) : Datum :=
   | 140, 1 => ⟨2018, 7, 1⟩
   | 141, 1 => ⟨2018, 7, 1⟩
   | 141, 2 => ⟨2018, 7, 1⟩
+  | 143, 2 => ⟨2015, 8, 17⟩
+  | 145, 1 => ⟨2017, 1, 1⟩
+  | 145, 2 => ⟨2017, 1, 1⟩
+  | 146, 4 => ⟨2025, 9, 1⟩
+  | 147, 4 => ⟨2015, 8, 17⟩
+  | 150, 1 => ⟨2015, 8, 17⟩
+  | 151, 1 => ⟨2017, 1, 1⟩
+  | 152, 1 => ⟨2017, 1, 1⟩
+  | 153, 1 => ⟨2015, 8, 17⟩
+  | 153, 2 => ⟨2015, 8, 17⟩
+  | 154, 1 => ⟨2015, 8, 17⟩
+  | 154, 2 => ⟨2019, 5, 23⟩
+  | 155, 1 => ⟨2017, 1, 1⟩
+  | 155, 2 => ⟨2017, 1, 1⟩
+  | 156, 1 => ⟨2017, 1, 1⟩
+  | 156, 3 => ⟨2018, 8, 1⟩
+  | 157, 3 => ⟨2018, 8, 1⟩
+  | 158, 1 => ⟨2017, 1, 1⟩
+  | 158, 2 => ⟨2017, 1, 1⟩
+  | 162, 1 => ⟨2009, 7, 1⟩
   | _, _ => inkrafttreten
 
 /-- Ab wann § 10a gilt (§ 207d).
@@ -569,5 +587,57 @@ theorem uebergang_paket5_beispiele :
     anwendbar134 ⟨2004, 12, 31⟩ = false ∧ anwendbar134 ⟨2005, 1, 1⟩ = true ∧
     bericht204Abs8 true ⟨2000, 1, 1⟩ = .gerichtlicheFristBleibt ∧ bericht204Abs8 false ⟨2006, 6, 30⟩ = .berichtenBis ⟨2008, 1, 2⟩ ∧
     bericht204Abs8 false ⟨2006, 7, 1⟩ = .nichtGeregelt := by decide +kernel
+
+/-! ## Verlassenschaftsverfahren (§§ 143 bis 164)
+
+Der Anknüpfungstag von `stand` ist hier je Bestimmung verschieden: Für §§ 143 Abs 2, 147 Abs 4, 150, 153, 154 Abs 1 und 160a der **Todestag** (§ 207k Abs 3), für §§ 145, 145a,
+155, 156 und 158 der Tag, an dem das Verfahren anhängig wurde (§ 207k Abs 2), für § 162 der Tag des verfahrenseinleitenden Antrags (BGBl I 52/2009, Art 16 Abs 5), sonst der Tag der Verfahrenshandlung. -/
+
+/-- Ab wann § 145a in der Fassung des ErbRÄG 2015 gilt (§ 207k Abs 1 und 2); seine Abs 1 und 2 sind seither unverändert. -/
+def fassungAb145a : Datum := ⟨2017, 1, 1⟩
+
+/-- Ab wann § 145a Abs 3 gilt (2. ErwSchG, § 207m Abs 1: Verfahren, die nach dem 30. Juni 2018 anhängig sind oder werden). Verglichen wird mit dem Tag der Handlung im anhängigen Verfahren, nicht mit seinem Beginn. -/
+def fassungAb145a3 : Datum := ⟨2018, 7, 1⟩
+
+/-- Ab wann § 160a gilt (§ 207k Abs 3: Todesfälle ab diesem Tag). -/
+def fassungAb160a : Datum := ⟨2015, 8, 17⟩
+
+/-- **§ 205:** Sind die §§ 143 bis 185 auf dieses Verlassenschaftsverfahren anzuwenden? Ja, wenn es nach dem 31. Dezember 2004 erstmals bei Gericht oder beim Gerichtskommissär
+    anhängig wurde und nicht schon früher eingeleitet hätte werden können; sonst gelten die früheren Vorschriften (`ausgeschlossen`).
+    * @key 20003047/p205/t1/satz1
+    * @key 20003047/p205/t1/satz2 -/
+def anwendbar205 (erstmalsAnhaengig : Datum) (haetteFrueherEingeleitetWerdenKoennen : Bool) : Ausgang :=
+  if (⟨2004, 12, 31⟩ : Datum).lt erstmalsAnhaengig && !haetteFrueherEingeleitetWerdenKoennen then .besteht else .ausgeschlossen
+
+/-- Die Übergangsbestimmung zum Informationsfreiheits-Anpassungsgesetz (§ 207s, BGBl. I Nr. 50/2025) und die Stichtage des § 207k: beide Seiten.
+    * @key 20003047/p207k/abs2
+    * @key 20003047/p207k/abs3
+    * @key 20003047/p207s@NOR40271291/t1 -/
+theorem ausstr_stand_verlassenschaft_grenzen :
+    stand 143 2 ⟨2015, 8, 16⟩ = .fruehereFassung ∧ stand 143 2 ⟨2015, 8, 17⟩ = .geltendeFassung ∧
+    stand 145 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 145 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 145 2 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 145 2 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 146 4 ⟨2025, 8, 31⟩ = .fruehereFassung ∧ stand 146 4 ⟨2025, 9, 1⟩ = .geltendeFassung ∧
+    stand 147 4 ⟨2015, 8, 16⟩ = .fruehereFassung ∧ stand 147 4 ⟨2015, 8, 17⟩ = .geltendeFassung ∧
+    stand 150 1 ⟨2015, 8, 16⟩ = .fruehereFassung ∧ stand 150 1 ⟨2015, 8, 17⟩ = .geltendeFassung ∧
+    stand 151 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 151 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 152 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 152 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 153 1 ⟨2015, 8, 16⟩ = .fruehereFassung ∧ stand 153 1 ⟨2015, 8, 17⟩ = .geltendeFassung ∧
+    stand 153 2 ⟨2015, 8, 16⟩ = .fruehereFassung ∧ stand 153 2 ⟨2015, 8, 17⟩ = .geltendeFassung ∧
+    stand 154 1 ⟨2015, 8, 16⟩ = .fruehereFassung ∧ stand 154 1 ⟨2015, 8, 17⟩ = .geltendeFassung ∧
+    stand 154 2 ⟨2019, 5, 22⟩ = .fruehereFassung ∧ stand 154 2 ⟨2019, 5, 23⟩ = .geltendeFassung ∧
+    stand 155 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 155 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 155 2 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 155 2 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 156 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 156 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 156 3 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 156 3 ⟨2018, 8, 1⟩ = .geltendeFassung ∧
+    stand 157 3 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 157 3 ⟨2018, 8, 1⟩ = .geltendeFassung ∧
+    stand 158 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 158 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 158 2 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 158 2 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 162 1 ⟨2009, 6, 30⟩ = .fruehereFassung ∧ stand 162 1 ⟨2009, 7, 1⟩ = .geltendeFassung ∧
+    stand 144 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧ stand 161 1 ⟨2004, 12, 31⟩ = .altesRecht ∧
+    fassungAb145a = ⟨2017, 1, 1⟩ ∧ fassungAb145a3 = ⟨2018, 7, 1⟩ ∧ fassungAb160a = ⟨2015, 8, 17⟩ := by decide
+
+theorem ausstr_anwendbar205_grenzen :
+    anwendbar205 ⟨2004, 12, 31⟩ false = .ausgeschlossen ∧ anwendbar205 ⟨2005, 1, 1⟩ false = .besteht ∧ anwendbar205 ⟨2005, 1, 1⟩ true = .ausgeschlossen := by decide
 
 end AustrianLawLean.AussStrG.Geltung

@@ -2,11 +2,14 @@ import AustrianLawLean.ABGB.TestamentForm
 import AustrianLawLean.ABGB.TestamentWiderruf
 import AustrianLawLean.ABGB.Erbantritt
 import AustrianLawLean.AussStrG.Verlassenschaftsverfahren
+import AustrianLawLean.AussStrG.Erbantrittsverfahren
+import AustrianLawLean.AussStrG.Erbrechtsfeststellung
+import AustrianLawLean.AussStrG.Nachlasssicherung
 
 /-!
 # Fragen: Testament und Verlassenschaftsverfahren
 
-Beispielfragen an die Module von AP 34 (ABGB, AußStrG). Die Antworten gelten im Modell (siehe Dateikopf
+Beispielfragen an die Module zum Testament und zum Verlassenschaftsverfahren (ABGB, AußStrG). Die Antworten gelten im Modell (siehe Dateikopf
 der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -79,12 +82,41 @@ theorem frage_bedingt_oder_unbedingt :
 open AussStrG.Verlassenschaftsverfahren in
 /-- **Frage:** Mein Vater hinterlässt nur ein Konto mit 4 000 Euro. Muss ein Verlassenschaftsverfahren
     durchgeführt werden?
-    **Antwort:** Nein, übersteigen die Aktiven 5 000 Euro nicht, unterbleibt die Abhandlung, wenn
-    niemand die Fortsetzung beantragt (§ 153 Abs 1 AußStrG). Mit einem Fortsetzungsantrag wird das
-    Verfahren durchgeführt. -/
+    **Antwort:** Nein, in der Regel nicht. Solange das Guthaben und das übrige Vermögen zusammen nicht über 5 000 Euro liegen (Schulden werden nicht abgezogen) und nichts in ein öffentliches Buch einzutragen ist, unterbleibt die Abhandlung,
+    wenn niemand, der dazu berechtigt ist, die Fortsetzung beantragt (§ 153 Abs 1 AußStrG). Gehört ein Grundstück dazu, wird nach der hier vertretenen Auslegung abgehandelt. Damit die Bank auszahlt, beantragen Sie beim Gericht die Ermächtigung, das Vermögen zu übernehmen (§ 153 Abs 2);
+    in OGH 2 Ob 83/19y wurde der Antrag bei der Todesfallaufnahme gestellt. Angenommen sind ein Todesfall ab dem 17. August 2015 und österreichisches Erbrecht. -/
 theorem frage_kleiner_nachlass :
-    ausgang { aktiven := 400000 } = .abhandlungUnterbleibt ∧
-    ausgang { aktiven := 400000, fortsetzungsantrag := true } = .verfahrenLaeuft := by
+    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := false } = some .abhandlungUnterbleibt ∧
+    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := false, fortsetzungsantrag := true } = some .verfahrenLaeuft ∧
+    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 400000, eintragungNoetig := true } = some .verfahrenLaeuft ∧
+    AussStrG.AbhandlungUnterbleiben.ermaechtigung153 ⟨2026, 1, 1⟩ .ja true true .ja = some .besteht := by
+  decide
+
+open AussStrG.Erbantrittsverfahren AussStrG.Erbrechtsfeststellung in
+/-- **Frage:** Der Notar hat mich aufgefordert zu sagen, ob ich das Erbe antrete, und ich habe die Frist versäumt. Ist das Erbe jetzt weg?
+    **Antwort:** Nein, durch die versäumte Frist allein nicht. Sie werden zunächst am Verfahren nicht mehr beteiligt, solange Sie die Erklärung nicht nachholen (§ 157 Abs 3 AußStrG). Nachholen
+    können Sie sie, bis das Gericht an seinen Einantwortungsbeschluss gebunden ist, also in der Regel bis dieser Beschluss das Gericht verlassen hat (§§ 40, 164). Danach bleibt nur die Klage.
+    Warten Sie daher nicht: Geben Sie die Erklärung möglichst bald bei dem Notar ab, der Sie aufgefordert hat. Angenommen ist ein laufendes Verfahren mit ordentlicher Aufforderung. -/
+theorem frage_erbantritt_frist_versaeumt :
+    saeumnis157 .ja true false false = ⟨.ja, .nichtGeregelt⟩ ∧ spaeteErklaerung 100 none none = .laufend ∧
+    spaeteErklaerung 100 (some 50) none = .neuerlich161bis163 ∧ spaeteErklaerung 100 (some 50) (some 60) = .nurKlage := by
+  decide
+
+open AussStrG.Nachlasssicherung in
+/-- **Frage:** Beim Ausräumen der Wohnung habe ich ein Testament meiner verstorbenen Tante gefunden. Ich glaube, es ist ungültig. Muss ich es trotzdem abgeben?
+    **Antwort:** Ja. Wer vom Tod erfährt und so eine Urkunde bei sich hat, muss sie ohne Verzögerung dem Gerichtskommissär schicken, auch wenn er sie für ungültig oder überholt hält
+    (§ 151 AußStrG). Gerichtskommissär ist ein Notar; welcher zuständig ist, erfahren Sie beim Bezirksgericht. Ob das Testament gilt, wird erst im Verfahren geprüft. -/
+theorem frage_testament_gefunden :
+    uebermittlungspflicht .letztwilligeAnordnung true true = .besteht := by
+  decide
+
+open AussStrG.Nachlasssicherung in
+/-- **Frage:** Mein Vater ist gestorben, sein Konto ist gesperrt und ich kann das Begräbnis nicht bezahlen. Kann ich an das Geld?
+    **Antwort:** Möglich. Der Notar, der für die Verlassenschaft zuständig ist, kann die Kosten eines einfachen Begräbnisses ausfolgen oder freigeben, auch bei einem gesperrten Konto (§§ 148, 149
+    AußStrG). Ein Recht darauf gibt es nicht: Nach der Rechtsprechung ist das der letzte Weg, wenn niemand die Kosten selbst trägt oder vorstreckt. Angenommen sind Begräbniskosten von 8 000 Euro,
+    davon für ein einfaches Begräbnis 5 000 Euro: Dann kommen höchstens 5 000 Euro in Betracht. Fragen Sie beim Notar und heben Sie die Rechnung auf. -/
+theorem frage_begraebnis_konto_gesperrt :
+    freigabeHoechstens 500000 800000 = 500000 ∧ freigabeInBetracht .nein = .ja ∧ freigabeInBetracht .ja = .nein ∧ sperreFreigeben true true = .besteht := by
   decide
 
 open ABGB.TestamentWiderruf in

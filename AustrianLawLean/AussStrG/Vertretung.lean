@@ -264,6 +264,8 @@ inductive Verfahrensart6 where
   | genehmigungSchutzberechtigter
   /-- Verlassenschaftsverfahren (vorbehaltlich § 162). -/
   | verlassenschaft
+  /-- Das Verfahren über das Erbrecht (§§ 161 bis 163 AußStrG): nur Rechtsanwalt (§ 162 Satz 2, den § 6 Abs 2 vorbehält; `AussStrG.Erbrechtsfeststellung.handelnKann162`). -/
+  | erbrechtsverfahren
   /-- Todeserklärung oder Kraftloserklärung. -/
   | todesOderKraftloserklaerung
   /-- Grundbuchs-, Firmenbuch- und andere Registerverfahren. -/
@@ -272,11 +274,12 @@ inductive Verfahrensart6 where
   | sonstiges (gegenueberstehend : Bool)
   deriving DecidableEq, Repr
 
-/-- **§ 6 Abs 1 und 2:** Fällt das Verfahren unter Abs 1 (nur Rechtsanwalt)? Nur ein sonstiges mit möglichen Gegenanträgen; alle anderen unter Abs 2 (Rechtsanwalt oder Notar).
+/-- **§ 6 Abs 1 und 2, § 162 Satz 2:** Darf nur ein Rechtsanwalt vertreten? Ein sonstiges Verfahren mit möglichen Gegenanträgen (Abs 1) und das Verfahren über das Erbrecht (§ 162); alle anderen fallen unter Abs 2 (Rechtsanwalt oder Notar).
     * @key 20003047/p6/abs1
     * @key 20003047/p6/abs2 -/
 def nurRechtsanwalt : Verfahrensart6 → Bool
   | .sonstiges g => g
+  | .erbrechtsverfahren => true
   | _ => false
 
 /-- **§ 6 Abs 1 bis 3:** Müssen sich die Parteien im Rechtsmittelverfahren vertreten lassen? Im Revisionsrekurs ja, außer für die in Abs 3 Genannten; im Rekurs ordnet § 6
@@ -317,12 +320,12 @@ inductive Vertreterart where
 /-- **§ 6 Abs 1 und 2:** Ist diese Person im Rechtsmittelverfahren als Vertreter befugt? „Nur“ ein Rechtsanwalt (Abs 1) bzw. Rechtsanwalt oder Notar (Abs 2) schließt die
     anderen aus; dass der Genannte genügt, sagt der Satz nicht eigens (`nichtGeregelt`). Die Stellen des Abs 3 sind den durch einen Rechtsanwalt vertretenen Parteien
     gleichzuhalten (Abs 3 Satz 2) und werden hier wie ein Rechtsanwalt behandelt (OGH 5 Ob 86/24v Rz 8: Kinder- und Jugendhilfeträger im Revisionsrekursverfahren).
-    Für die erste Instanz gilt § 4 Abs 1.
+    Für die erste Instanz gilt § 4 Abs 1, außer im Verfahren über das Erbrecht: Dort kann sich die Partei auch in erster Instanz nur durch einen Rechtsanwalt vertreten lassen (§ 162 Satz 2).
     * @key 20003047/p6/abs1
     * @key 20003047/p6/abs2
     * @key 20003047/p6/abs3/satz1 -/
 def vertreterBefugt6 (i : Instanz) (art : Verfahrensart6) (v : Vertreterart) : Ausgang :=
-  if i = .erste then .nichtGeregelt
+  if i = .erste && art != .erbrechtsverfahren then .nichtGeregelt
   else match v with
     | .rechtsanwalt => .nichtGeregelt
     | .notar => if nurRechtsanwalt art then .ausgeschlossen else .nichtGeregelt
@@ -445,7 +448,7 @@ theorem neuerFristbeginn_grenzen :
 theorem nurRechtsanwalt_beispiele :
     nurRechtsanwalt (.sonstiges true) = true ∧ nurRechtsanwalt (.sonstiges false) = false ∧ nurRechtsanwalt .annahme = false ∧
     nurRechtsanwalt .erwachsenenvertretung = false ∧ nurRechtsanwalt .genehmigungSchutzberechtigter = false ∧ nurRechtsanwalt .verlassenschaft = false ∧
-    nurRechtsanwalt .todesOderKraftloserklaerung = false ∧ nurRechtsanwalt .register = false := by decide
+    nurRechtsanwalt .todesOderKraftloserklaerung = false ∧ nurRechtsanwalt .register = false ∧ nurRechtsanwalt .erbrechtsverfahren = true := by decide
 
 theorem vertretungspflicht6_beispiele :
     vertretungspflicht6 .revisionsrekurs false = .besteht ∧ vertretungspflicht6 .revisionsrekurs true = .ausgeschlossen ∧
@@ -454,12 +457,15 @@ theorem vertretungspflicht6_beispiele :
 theorem vertreterBefugt6_beispiele :
     vertreterBefugt6 .rekurs (.sonstiges true) .notar = .ausgeschlossen ∧ vertreterBefugt6 .rekurs .annahme .notar = .nichtGeregelt ∧
     vertreterBefugt6 .revisionsrekurs .register .andere = .ausgeschlossen ∧ vertreterBefugt6 .rekurs (.sonstiges true) .rechtsanwalt = .nichtGeregelt ∧
-    vertreterBefugt6 .erste (.sonstiges true) .andere = .nichtGeregelt := by decide
+    vertreterBefugt6 .erste (.sonstiges true) .andere = .nichtGeregelt ∧
+    vertreterBefugt6 .rekurs .erbrechtsverfahren .notar = .ausgeschlossen ∧ vertreterBefugt6 .erste .erbrechtsverfahren .notar = .ausgeschlossen ∧
+    vertreterBefugt6 .erste .verlassenschaft .notar = .nichtGeregelt ∧ vertreterBefugt6 .revisionsrekurs .erbrechtsverfahren .rechtsanwalt = .nichtGeregelt := by decide
 
 /-- Die Stellen des § 6 Abs 3 sind im Rechtsmittelverfahren nicht ausgeschlossen, auch nicht in Verfahren, in denen sonst nur ein Rechtsanwalt befugt ist. -/
 theorem stelleNachAbs3_nicht_ausgeschlossen (i : Instanz) (art : Verfahrensart6) (s : Stelle6Abs3) :
     vertreterBefugt6 i art (.stelleNachAbs3 s) = .nichtGeregelt := by
-  cases i <;> rfl
+  unfold vertreterBefugt6
+  split <;> rfl
 
 /-- Seit 2005; vor 2005 erging die angefochtene Entscheidung nach altem Vertretungsrecht (§ 203 Abs 1); die Ausnahme des Abs 3 seit 26. April 2017. -/
 theorem vertretungspflichtAm_beispiele :
