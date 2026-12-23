@@ -554,4 +554,20 @@ theorem maulkorb_kalender_beispiele :
     maulkorbFolgeAm ⟨2026, 3, 15⟩ none (some ⟨2025, 1, 1⟩) ⟨2026, 7, 1⟩ = some .fuehrscheinWiederholen := by
   decide +kernel
 
+/-- Ränder der Eingaben: Aufnahme am Tag der Geburt, Prüfung oder Wiederholung vor 2000, Auflage von 24 Monaten, Wiederholung am
+    Tag des Nichtbestehens, Beurteilung und Nachweis am Tag des Verstoßes; ein Fristende am Karfreitag. -/
+example :
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ ⟨2026, 9, 1⟩ = some .ja ∧
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨2000, 1, 1⟩ = some .ja ∧
+    rechtzeitig ⟨2026, 3, 1⟩ ⟨2026, 5, 15⟩ ⟨1999, 12, 31⟩ = none ∧
+    imFenster ⟨2026, 5, 31⟩ 24 ⟨2028, 5, 31⟩ = some .ja ∧
+    imFenster ⟨2026, 5, 31⟩ 21 ⟨2000, 1, 1⟩ = some .nein ∧
+    imFenster ⟨2026, 5, 31⟩ 21 ⟨1999, 12, 31⟩ = none ∧
+    wiederholungRechtzeitig true ⟨2026, 5, 15⟩ ⟨2026, 5, 15⟩ = some .ja ∧
+    wiederholungRechtzeitig true ⟨2026, 9, 26⟩ ⟨2027, 3, 29⟩ = some .offen ∧
+    maulkorbFolgeAm ⟨2026, 3, 16⟩ none none ⟨2026, 3, 16⟩ = some .sechsTrainingsstunden ∧
+    maulkorbFolgeAm ⟨2026, 3, 16⟩ none (some ⟨2026, 3, 16⟩) ⟨2026, 7, 1⟩ = some .sechsTrainingsstunden ∧
+    maulkorbFolgeAm ⟨2026, 3, 16⟩ none (some ⟨2026, 6, 16⟩) ⟨2026, 6, 16⟩ = some .sechsTrainingsstunden := by
+  decide +kernel
+
 end AustrianLawLean.WrTHG.HundefuehrscheinFristen

@@ -406,4 +406,10 @@ example :
       (nachAbs2Festgestellt (einstufung (nachVerordnung (.rein .rottweiler)) .nein false)) 5 false = false := by
   decide
 
+/-- Die Gegenlesart in ihren Fällen: Gutachten, keine Abstammung und keine Anhaltspunkte, bejahte und offene Anhaltspunkte. -/
+example :
+    einstufungGegenlesart .ja .ja true = .nein ∧ einstufungGegenlesart .nein .nein false = .nein ∧
+    einstufungGegenlesart .nein .ja false = .ja ∧ einstufungGegenlesart .ja .offen false = .offen := by
+  decide
+
 end AustrianLawLean.WrTHG.Pflichthunde

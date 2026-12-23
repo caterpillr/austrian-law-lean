@@ -250,4 +250,8 @@ theorem beide_tatbestaende :
 theorem schuldner_nie_netzbetreiber (t : Tatbestand) : schuldner t ≠ Person.netzbetreiber := by
   cases t <;> simp [schuldner]
 
+/-- Grenze: Für Tage vor 2000 gibt es keine Antwort. -/
+example : antragRechtzeitig 2027 ⟨2000, 1, 1⟩ = some true ∧ antragRechtzeitig 2027 ⟨1999, 12, 31⟩ = none := by
+  decide +kernel
+
 end AustrianLawLean.Energieabgaben.Gemeinsam

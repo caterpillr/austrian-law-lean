@@ -292,4 +292,11 @@ theorem rueckerstattung_ja_bis_rechnerisch (erhalten tag : Datum) (h : Datum.lt 
 example : spendenRueckgabeRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 9, 1⟩ = some .ja ∧ spendenRueckgabeRechtzeitig ⟨2026, 5, 1⟩ ⟨2026, 9, 2⟩ = some .nein := by
   decide +kernel
 
+/-- Grenzen: Ende am Karfreitag, 26. März 2027 (am Dienstag danach offen); für Tage vor 2000 keine Antwort. -/
+example :
+    spendenRueckgabeRechtzeitig ⟨2026, 11, 26⟩ ⟨2027, 3, 30⟩ = some .offen ∧
+    spendenRueckgabeRechtzeitig ⟨2026, 11, 26⟩ ⟨2000, 1, 1⟩ = some .ja ∧
+    spendenRueckgabeRechtzeitig ⟨2026, 11, 26⟩ ⟨1999, 12, 31⟩ = none := by
+  decide +kernel
+
 end AustrianLawLean.PartG.Spenden

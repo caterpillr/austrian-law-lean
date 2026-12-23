@@ -618,4 +618,21 @@ theorem benuetzung_grenzen :
     benuetzungErlaubt (some ⟨2027, 10, 1⟩) ⟨2027, 10, 1⟩ = true := by
   decide
 
+/-- Die beiden Fristen sind verschieden lang und haben eigene Grenzen; für Tage vor 2000 und Vorlagen vor der Geltung keine Antwort. -/
+example :
+    untersagungRechtzeitigW ⟨2026, 3, 2⟩ ⟨2026, 6, 2⟩ = some .ja ∧
+    untersagungRechtzeitigW ⟨2026, 3, 2⟩ ⟨2026, 6, 3⟩ = some .nein ∧
+    untersagungRechtzeitigW ⟨2026, 3, 2⟩ ⟨2000, 1, 1⟩ = some .ja ∧
+    untersagungRechtzeitigW ⟨2026, 3, 2⟩ ⟨1999, 12, 31⟩ = none ∧
+    einwendungRechtzeitigW ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ = some .ja ∧
+    einwendungRechtzeitigW ⟨2026, 3, 2⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 2⟩ = some .nein ∧
+    einwendungRechtzeitigW ⟨2023, 3, 2⟩ ⟨2026, 9, 1⟩ ⟨2026, 12, 1⟩ = none ∧
+    einwendungRechtzeitigW ⟨2026, 3, 2⟩ ⟨1999, 9, 1⟩ ⟨2026, 12, 1⟩ = none ∧
+    einwendungRechtzeitigW ⟨2026, 3, 2⟩ ⟨2000, 1, 1⟩ ⟨2000, 1, 2⟩ = some .nein := by
+  decide +kernel
+
+/-- § 8 Abs 13 am Heiligen Abend: Vorlage 24. 12. 2024, die zwei Jahre enden rechnerisch am 24. 12. 2026. Am 28. 12. 2026 ist offen, ob die
+    Einreichung noch wirksam ist. -/
+example : einreichungWirksam ⟨2024, 12, 24⟩ ⟨2026, 12, 28⟩ none none = some .offen := by decide +kernel
+
 end AustrianLawLean.WKlG.Verfahren

@@ -231,4 +231,7 @@ theorem laender_betrag :
     stellplatzAbgabe .salzburg 800000 1 = .betrag 800000 ∧ stellplatzAbgabe .vorarlberg 111000 1 = .betrag 111000 ∧
     stellplatzAbgabe .tirol 60000 1 = .betrag 1200000 := by decide
 
+/-- Wien: 99 m² ergeben auch in Zone 1 null, 10 000 m² in Zone 3 hundert. -/
+example : wienStellplaetze 99 70 = some 0 ∧ wienStellplaetze 10000 100 = some 100 := by decide
+
 end AustrianLawLean.GemeindeAbg.Ausgleichsabgaben
