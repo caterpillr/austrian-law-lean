@@ -255,16 +255,13 @@ theorem mindest_nie_ueber_hoechst (d : Delikt) (w : Nat) (g b : Bool)
 /-- Summe der Höchstmaße aller Drohungen, die von Wertbeträgen abhängen. Eine Drohung ist hier das Paar aus „hängt vom Wertbetrag ab“ und Höchstmaß in Cent. -/
 def summeWertabhaengig (ds : List (Bool × Nat)) : Nat := ((ds.filter (·.1)).map (·.2)).sum
 
-/-- Das größte Höchstmaß der Drohungen mit festem Betrag; ohne solche 0. -/
-def groessteFeste (ds : List (Bool × Nat)) : Nat := ((ds.filter (!·.1)).map (·.2)).foldr max 0
-
 /-- Das größte Höchstmaß unter allen Drohungen. -/
 def groessteEinzelne (ds : List (Bool × Nat)) : Nat := (ds.map (·.2)).foldr max 0
 
 /-- § 21 Abs 2 Satz 1 und 3: Höchstmaß der einheitlichen Geldstrafe. Hängen alle Drohungen von Wertbeträgen ab, ihre Summe; hängt keine davon ab, die höchste. Treffen beide Arten zusammen, gibt es zwei Lesarten: (a) Die wertabhängigen werden summiert, und es
     gilt die höhere von Summe und fester Drohung. (b) Satz 3 gilt nur, wenn alle Drohungen von Wertbeträgen abhängen; dann gilt die höchste Einzeldrohung (Satz 1). Führen beide zum selben Betrag, ist er das Ergebnis, sonst `none`. -/
 def einheitlichHoechst (ds : List (Bool × Nat)) : Option Nat :=
-  if ds.any (!·.1) then (if max (groessteFeste ds) (summeWertabhaengig ds) = groessteEinzelne ds then some (groessteEinzelne ds) else none) else some (summeWertabhaengig ds)
+  if ds.any (!·.1) then (if summeWertabhaengig ds ≤ groessteEinzelne ds then some (groessteEinzelne ds) else none) else some (summeWertabhaengig ds)
 
 /-- § 21 Abs 2 Satz 1 und 3: Höchstmaß der einheitlichen Geldstrafe für mehrere Vergehen (Delikt und Wertbetrag je Tat). `none`: nicht entschieden (siehe `einheitlichHoechst`). -/
 def zusammentreffenHoechstCent (ds : List (Delikt × Nat)) : Option Nat := einheitlichHoechst (ds.map fun x => (x.1.wertabhaengig, geldstrafeHoechstCent x.1 x.2))
