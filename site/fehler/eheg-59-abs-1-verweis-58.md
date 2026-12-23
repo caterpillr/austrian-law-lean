@@ -2,7 +2,7 @@
 titel: EheG § 59 Abs 1 verweist auf § 58, der seit 1945 nicht mehr gilt
 bestimmung: § 59 Abs 1 Ehegesetz (EheG)
 art: Verweis ins Leere
-issue: keines
+issue: 1307
 modul: AustrianLawLean/EheG/ScheidungsrechtAusschluss.lean
 kurz: Ein Scheidungsgrund kann nach Ablauf der „in den §§ 57 und 58 bezeichneten Fristen“ noch geltend gemacht werden. § 58 (Scheidung wegen Unfruchtbarkeit) ist seit 1945 aufgehoben, die Überschrift von § 59 nennt die Unfruchtbarkeit aber noch.
 ---
