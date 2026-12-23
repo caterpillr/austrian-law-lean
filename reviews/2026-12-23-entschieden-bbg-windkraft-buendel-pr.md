@@ -65,4 +65,6 @@ beiden Grenzen nachziehen.
 | F3 (Klasse 4) | Der Punkt zur Zustellung nennt jetzt § 80 als Fristbeginn der Anfechtung. |
 | F4 (Klasse 4) | Beistrich in `LandesAbg/Windkraft.lean` ergänzt. |
 
-Die Korrekturen selbst wurden gebaut und vom Projekt-Gate geprüft, aber nicht erneut begutachtet.
+Die Korrekturen selbst wurden gebaut und vom Projekt-Gate geprüft, aber von den beiden Reviews nicht erneut
+begutachtet. Bei der abschließenden Durchsicht (23. 12. 2026, Claude) wurden sie gegen den Text gelesen; kein Fund, nur drei
+sprachliche Verbesserungen in `EuWO/Wahlvorschlag.lean` und `LandesAbg/Windkraft.lean`.

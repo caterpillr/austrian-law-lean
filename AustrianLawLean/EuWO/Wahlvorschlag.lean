@@ -218,7 +218,7 @@ Wahlwerber bei der Europawahl.
   (VfGH WI2/2014, § 68 Abs 1 VfGG; die Aussage steht in einer Entscheidung, die selbst andere Rügen betraf); wer anderes rügt, hat die Woche ab der Verlautbarung. Am selben Tag kann die eine
   Rüge rechtzeitig und die andere verspätet sein. Ohne wirksamen Einspruch zum gerügten Punkt ist die ziffernmäßige
   Rüge im Modell nie als rechtzeitig festgestellt (`ohne_einspruch_nie`, **Analogie** zu VfGH WI-1/87), bei einer
-  Änderung durch ein fremdes Rechtsmittel `offen`, Wurde der Bescheid vor der Verlautbarung
+  Änderung durch ein fremdes Rechtsmittel `offen`. Wurde der Bescheid vor der Verlautbarung
   zugestellt, sagen weder Text noch VfGH WI2/2014, ab welchem Tag die Woche läuft: Bis eine Woche nach der Zustellung ist die
   Anfechtung nach beiden Lesarten rechtzeitig, mehr als eine Woche nach der Verlautbarung nach beiden verspätet, dazwischen `offen`.
 * **Die Termine sind geordnet (`termine_geordnet`, ausgewiesen: Zahlen des Gesetzes):** Stichtag (spätestens 72. Tag vor dem Wahltag), Vorlage und
