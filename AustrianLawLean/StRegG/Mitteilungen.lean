@@ -31,11 +31,13 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Zitat
 
 Modelliert werden zwei Regeln des Strafregisters, die ohne Kalender auskommen: die Benachrichtigung des Gerichts nach § 7
 (`benachrichtigungPflicht`) und der Vermerk eines anhängigen Verfahrens nach § 8 Abs 4 (`vermerkPflicht`). Tatsachen sind
-Eingaben ohne Voreinstellung (ob die Person bedingt verurteilt ist, ob die neue Verurteilung mitgeteilt wurde, ob die
-Frist von sechs Monaten gehalten ist, ob es um eine ausländische Verurteilung geht); Wertungen sind vom Typ `Wertung`.
+Eingaben ohne Voreinstellung (ob die Person bedingt verurteilt ist, ob die neue Verurteilung mitgeteilt wurde, ob
+innerhalb von sechs Monaten entschieden werden kann, ob es um eine ausländische Verurteilung geht); Wertungen sind vom Typ `Wertung`.
 
 ## Geltungsbeginn
 
+§ 2 gilt in der gelesenen Fassung seit dem 1. November 2025 (BGBl. I Nr. 65/2025); § 2 Abs 1 Z 4 war auch Gegenstand von
+BGBl. I Nr. 161/2013 (§ 14 Abs 12, seit 1. Jänner 2014). Die erst mit ECRIS-TCN in Kraft tretenden Teile nennt § 14 Abs 17.
 Modelliert ist das geltende Recht (Fassung 23. 12. 2026). Die Fassung von § 7 ist mit BGBl. I Nr. 161/2013 am 1. Jänner 2014
 in Kraft getreten (Inkrafttretensbestimmung in § 14 Abs 12 StRegG). § 8 Abs 4 gilt in dieser Fassung seit dem 27. April 2012
 (§ 14 Abs 10, BGBl. I Nr. 29/2012). Die
@@ -57,30 +59,38 @@ Keine Rechtsauskunft. Siehe README.
   … herbeizuführen …«. Der Rechtssatz nennt das Bundesministerium für Inneres als entscheidende Stelle; nach geltendem § 8 Abs 2
   entscheidet die Landespolizeidirektion Wien. Der Rechtssatz betrifft damit eine frühere Fassung (nicht gelesen) und wird hier
   nur für den Umfang des Verfahrens nach § 8 genannt, nicht für die Zuständigkeit. Das Modell rechnet ihn nicht ein.
-* **VwGH 2006/05/0076 (21. 3. 2007, JWR_2006050076_20070321X01):** derselbe Wortlaut zu § 8; Erkenntnis nicht gelesen.
+* **VwGH 2006/05/0076 (21. 3. 2007, JWR_2006050076_20070321X01):** Stammrechtssatz zum Umfang des Verfahrens nach § 8 (der Rechtssatz von 2012 gibt ihn ohne dessen letzten Satz
+  wieder); Erkenntnis nicht gelesen.
+  Ein Rechtsprechungssatz fehlt: Die gefundene Rechtsprechung betrifft den Umfang des Verfahrens, den das Modell nicht abbildet.
 
 ## Befunde
 
-* **Ohne Bedingung keine Benachrichtigung (`ohne_bedingung`, `ohne_neue_verurteilung`):** § 7 setzt voraus, dass die Person
+* **Ohne Bedingung keine Benachrichtigung (`ohne_bedingung`, `ohne_neue_verurteilung`, ausgewiesen):** § 7 setzt voraus, dass die Person
   bedingt verurteilt, bedingt nachgesehen oder bedingt entlassen ist und dass eine neue Verurteilung mitgeteilt wurde.
 * **Eine bereits mitgeteilte ausschließende Entscheidung beendet die Pflicht (`ausschliessend_beendet_allgemein`):** Ist eine der
   Buchstaben a, e, f, i, j oder l in der Liste, entfällt die Benachrichtigung, gleich an welcher Stelle. Die übrigen Buchstaben
-  beenden sie nicht (`nicht_ausschliessend_erlaubt_nicht`; `bewaehrungshelfer_schliesst_nicht_aus` für lit b).
+  beenden sie nicht (`ohne_ausschliessende_pflicht`; `bewaehrungshelfer_schliesst_nicht_aus` für lit b). Die Liste hält
+  `ausschliessend_gdw` fest.
 * **Weitere Mitteilungen können die Pflicht nur beenden (`mehr_mitteilung_nie_mehr_pflicht`):** Kommt zu einer Liste eine
   Entscheidung hinzu und besteht danach die Pflicht, bestand sie schon vorher.
 * **Feststehende Ausschlüsse schlagen offen (`vermerk_inland_nein`, `vermerk_innerhalb_nein`, `vermerk_nicht_anhaengig_nein`, `vermerk_feststehend_nein`):**
-  Ist die Verurteilung inländisch, die Frist eingehalten oder das Verfahren nicht mehr anhängig, ergibt die Vermerkpflicht `nein`,
-  auch wenn die Wertung offen ist. Erst dann entscheidet die Wertung „nicht vom Antragsteller zu vertreten“.
+  Ist die Verurteilung inländisch, kann innerhalb von sechs Monaten entschieden werden oder das Verfahren nicht mehr anhängig, ergibt die Vermerkpflicht `nein`,
+  auch wenn die Wertung offen ist. Sonst ist das Ergebnis die Wertung ‚nicht vom
+  Antragsteller zu vertreten‘ selbst (`vermerk_sonst_wertung`). Diese Sätze entfalten nur die Definition (ausgewiesen).
 
 ## Nicht modelliert
 
-* **Die Frist von sechs Monaten** rechnet das Modell nicht: `innerhalbSechsMonaten` ist eine Tatsache, die der Aufrufer
-  bestimmt. Zählweise (ab Einlangen, vollendete Monate, Verschiebung eines Endes auf einen Werktag) ist offen und nicht im Modell.
+* **Die Frist von sechs Monaten** rechnet das Modell nicht: `innerhalbEntscheidbar` ist eine Tatsache, die der Aufrufer
+  bestimmt (auch eine vorausschauende: ob noch rechtzeitig entschieden werden kann). Zählweise (ab Einlangen, vollendete Monate, Verschiebung eines Endes auf einen Werktag) ist offen und nicht im Modell.
 * **§ 4 Abs 1 und 2** (Mitteilungen der Gerichte über Entschließungen und den Vollzug) und **§ 2 Abs 2** (als getilgt geltende
   Altverurteilungen): nicht modelliert.
 * **Annahmen zu § 7:** Die Liste `bereitsMitgeteilt` enthält nur Entscheidungen zu der betreffenden bedingten Verurteilung.
   Ob eine Entscheidung zu einer anderen Verurteilung die Pflicht beendet, ist offen und nicht im Modell. Ob ausländische
-  Entscheidungen nach § 2 Abs 1 Z 6 als „in Z 4 vorgesehen“ zählen, ist ebenfalls offen.
+  Entscheidungen nach § 2 Abs 1 Z 6 als ‚in Z 4 vorgesehen‘ zählen, ist ebenfalls offen.
+  Lesart nach dem Wortlaut: Jede schon mitgeteilte Entscheidung a, e, f, i, j oder l zu dieser Verurteilung schließt aus, auch
+  wenn später eine andere Maßnahme (etwa eine bedingte Entlassung nach einem Widerruf, lit e) noch widerrufen werden könnte.
+* **Entschließungen des Bundespräsidenten:** § 8 Abs 1 nennt sie, Abs 4 nennt nur ‚Entscheidung, Verfügung oder Mitteilung‘.
+  Ob der Vermerk sie erfasst, ist nicht modelliert.
 * **Annahmen zu § 8 Abs 4:** Der Antrag betrifft keinen Eintrag nach § 2 Abs 1 Z 9 (§ 8 Abs 1 Satz 2); das ist Teil der Eingabe
   `auslaendisch`. `anhaengig` ist die Tatsache, dass über den Antrag noch nicht rechtskräftig entschieden ist.
 * **§ 8 Abs 4 Satz 2** (Verständigung des Antragstellers): nicht modelliert.
@@ -92,7 +102,7 @@ Keine Rechtsauskunft. Siehe README.
 * **Fassung:** Gerechnet wird das geltende Recht. Die Novelle BGBl. I Nr. 65/2025 nennt in § 3a, § 9 Abs 3, § 10b Abs 1 und § 10c
   einen Tag, der noch bekanntzumachen ist (ECRIS-TCN); §§ 2, 7 und 8 sind davon nach dem RIS-Text nicht betroffen.
 -/
--- Modultabelle: §§ 2, 7, 8 StRegG (Benachrichtigung des Gerichts, Vermerk eines anhängigen Verfahrens) | `ausschliessend_beendet_allgemein`, `vermerk_feststehend_nein`
+-- Modultabelle: §§ 2, 7, 8 StRegG (Benachrichtigung des Gerichts, Vermerk eines anhängigen Verfahrens) | `ausschliessend_beendet_allgemein`, `mehr_mitteilung_nie_mehr_pflicht`
 
 namespace AustrianLawLean.StRegG.Mitteilungen
 
@@ -141,16 +151,17 @@ def ausschliessend : Entscheidung → Bool
 def benachrichtigungPflicht (bedingt neueVerurteilung : Bool) (bereitsMitgeteilt : List Entscheidung) : Bool :=
   bedingt && neueVerurteilung && !(bereitsMitgeteilt.any ausschliessend)
 
-/-- § 8 Abs 4 StRegG. `auslaendisch`: der Antrag betrifft eine ausländische Verurteilung oder eine sich darauf beziehende
-    Entscheidung und nicht einen Eintrag nach § 2 Abs 1 Z 9 (Tatsache). `nichtVomAntragstellerZuVertreten`: die Verzögerung ist
-    nicht vom Antragsteller zu vertreten (Wertung). `innerhalbSechsMonaten`: die Entscheidung ist innerhalb von sechs Monaten nach
-    dem Einlangen ergangen (Tatsache; die Zählweise der Frist nimmt das Modell nicht vor). `anhaengig`: über den Antrag ist noch
-    nicht rechtskräftig entschieden (Tatsache). Ergebnis: Vermerk des anhängigen Verfahrens im Strafregister.
-    Feststehende Ausschlüsse (inländisch, rechtzeitig, nicht mehr anhängig) gehen vor der Wertung. -/
-def vermerkPflicht (auslaendisch : Bool) (nichtVomAntragstellerZuVertreten : Wertung) (innerhalbSechsMonaten anhaengig : Bool) :
+/-- § 8 Abs 4 StRegG. `auslaendisch`: der Antrag betrifft eine Verurteilung durch ein ausländisches Strafgericht oder eine
+    sonstige sich darauf beziehende Entscheidung, Verfügung oder Mitteilung und nicht einen Eintrag nach § 2 Abs 1 Z 9 (Tatsache).
+    `nichtVomAntragstellerZuVertreten`: die Gründe der Verzögerung sind nicht vom Antragsteller zu vertreten (Wertung).
+    `innerhalbEntscheidbar`: über den Antrag kann innerhalb von sechs Monaten nach dem Einlangen entschieden werden (Tatsache; die
+    Frist rechnet das Modell nicht). Ein frisch eingelangter Antrag, über den noch rechtzeitig entschieden werden kann, ist also
+    `true`, auch wenn noch keine Entscheidung ergangen ist. `anhaengig`: über den Antrag ist noch nicht rechtskräftig entschieden
+    (Tatsache). Ergebnis: Vermerk des anhängigen Verfahrens im Strafregister. Feststehende Ausschlüsse gehen vor der Wertung. -/
+def vermerkPflicht (auslaendisch : Bool) (nichtVomAntragstellerZuVertreten : Wertung) (innerhalbEntscheidbar anhaengig : Bool) :
     Wertung :=
   if !auslaendisch then .nein
-  else if innerhalbSechsMonaten then .nein
+  else if innerhalbEntscheidbar then .nein
   else if !anhaengig then .nein
   else nichtVomAntragstellerZuVertreten
 
@@ -165,14 +176,18 @@ example : benachrichtigungPflicht true true [.a] = false := rfl
 /-- Grenzfall: die Entscheidung b (Bewährungshelfer) ist nicht ausschließend: Benachrichtigung trotz Mitteilung. -/
 theorem bewaehrungshelfer_schliesst_nicht_aus : benachrichtigungPflicht true true [.b] = true := rfl
 
-/-- Der Ausschluss wirkt, gleich an welcher Stelle der Liste die ausschließende Entscheidung steht. -/
-theorem ausschliessend_beendet : benachrichtigungPflicht true true [.d, .l, .m] = false := rfl
+-- Beispiel: lit l an zweiter Stelle der Liste.
+example : benachrichtigungPflicht true true [.d, .l, .m] = false := rfl
 
-/-- Ohne Bedingung entfällt die Benachrichtigung für jede Liste und jede Mitteilung. -/
+/-- Die ausschließenden Entscheidungen sind genau a, e, f, i, j und l (ausgewiesen). -/
+theorem ausschliessend_gdw (x : Entscheidung) : ausschliessend x = true ↔ x ∈ [.a, .e, .f, .i, .j, .l] := by
+  cases x <;> decide
+
+/-- Ohne Bedingung entfällt die Benachrichtigung für jede Liste und jede Mitteilung (ausgewiesen). -/
 theorem ohne_bedingung (n : Bool) (l : List Entscheidung) : benachrichtigungPflicht false n l = false := by
   simp [benachrichtigungPflicht]
 
-/-- Ohne neue Verurteilung entfällt die Benachrichtigung. -/
+/-- Ohne neue Verurteilung entfällt die Benachrichtigung (ausgewiesen). -/
 theorem ohne_neue_verurteilung (b : Bool) (l : List Entscheidung) : benachrichtigungPflicht b false l = false := by
   simp [benachrichtigungPflicht]
 
@@ -182,22 +197,30 @@ theorem ausschliessend_beendet_allgemein (b n : Bool) (l : List Entscheidung) (x
   have hany : l.any ausschliessend = true := List.any_eq_true.mpr ⟨x, hx, h⟩
   simp [benachrichtigungPflicht, hany]
 
-/-- Eine nicht ausschließende Entscheidung allein lässt die Pflicht bestehen (bei Bedingung und neuer Verurteilung). -/
-theorem nicht_ausschliessend_erlaubt_nicht (x : Entscheidung) (h : ausschliessend x = false) :
-    benachrichtigungPflicht true true [x] = true := by
-  simp [benachrichtigungPflicht, h]
+/-- Ist keine mitgeteilte Entscheidung ausschließend, besteht die Pflicht (bei Bedingung und neuer Verurteilung). -/
+theorem ohne_ausschliessende_pflicht (l : List Entscheidung) (h : ∀ x ∈ l, ausschliessend x = false) :
+    benachrichtigungPflicht true true l = true := by
+  have hany : l.any ausschliessend = false := List.any_eq_false.mpr (fun x hx => by simp [h x hx])
+  simp [benachrichtigungPflicht, hany]
 
-/-- Eine zusätzlich mitgeteilte Entscheidung kann die Pflicht nur beenden, nie begründen. -/
-theorem mehr_mitteilung_nie_mehr_pflicht (b n : Bool) (x : Entscheidung) (l : List Entscheidung)
-    (h : benachrichtigungPflicht b n (x :: l) = true) : benachrichtigungPflicht b n l = true := by
-  cases b <;> cases n <;> cases x <;> simp_all [benachrichtigungPflicht, ausschliessend]
+example : benachrichtigungPflicht true true [.b, .d] = true := ohne_ausschliessende_pflicht _ (by decide)
+
+/-- Weitere mitgeteilte Entscheidungen können die Pflicht nur beenden, nie begründen: Besteht sie bei der größeren Liste,
+    bestand sie auch bei der kleineren. -/
+theorem mehr_mitteilung_nie_mehr_pflicht (b n : Bool) (l l' : List Entscheidung) (hl : ∀ x ∈ l, x ∈ l')
+    (h : benachrichtigungPflicht b n l' = true) : benachrichtigungPflicht b n l = true := by
+  simp only [benachrichtigungPflicht, Bool.and_eq_true, Bool.not_eq_true', List.any_eq_false] at h ⊢
+  exact ⟨h.1, fun x hx => h.2 x (hl x hx)⟩
+
+example : benachrichtigungPflicht true true [.b] = true :=
+  mehr_mitteilung_nie_mehr_pflicht true true [.b] [.b, .d] (by decide) (by decide)
 
 /-! ## Beispiele und Sätze zu § 8 Abs 4 -/
 
--- Ausländische Verurteilung, Verzögerung nicht vom Antragsteller zu vertreten, nach mehr als sechs Monaten, noch anhängig: Vermerk.
+-- Ausländische Verurteilung, Verzögerung nicht vom Antragsteller zu vertreten, nicht innerhalb von sechs Monaten entscheidbar, noch anhängig: Vermerk.
 example : vermerkPflicht true .ja false true = .ja := rfl
 
--- Dieselbe Lage, aber der Antragsteller hat die Verzögerung selbst verursacht: kein Vermerk.
+-- Dieselbe Lage, aber der Antragsteller hat die Verzögerung selbst zu vertreten: kein Vermerk.
 example : vermerkPflicht true .nein false true = .nein := rfl
 
 -- Dieselbe Lage ohne Entscheidung über die Wertung: offen, nicht Vermerk.
@@ -206,24 +229,27 @@ example : vermerkPflicht true .offen false true = .offen := rfl
 -- Gleiche Lage, aber rechtskräftig entschieden: kein Vermerk mehr, auch bei Wertung ja.
 example : vermerkPflicht true .ja false false = .nein := rfl
 
-/-- Inländische Verurteilung: kein Vermerk, auch wenn die Wertung offen ist. -/
+/-- Inländische Verurteilung: kein Vermerk, auch wenn die Wertung offen ist. (Ausgewiesen.) -/
 theorem vermerk_inland_nein (w : Wertung) (i a : Bool) : vermerkPflicht false w i a = .nein := by
   simp [vermerkPflicht]
 
-/-- Entscheidung innerhalb von sechs Monaten: kein Vermerk, auch wenn die Wertung ja ist. -/
+/-- Kann innerhalb von sechs Monaten entschieden werden: kein Vermerk, auch wenn die Wertung ja ist. (Ausgewiesen.) -/
 theorem vermerk_innerhalb_nein (w : Wertung) (a anh : Bool) : vermerkPflicht a w true anh = .nein := by
   cases a <;> cases anh <;> simp [vermerkPflicht]
 
-/-- Ist das Verfahren nicht mehr anhängig, entfällt der Vermerk, auch bei Wertung ja. -/
+/-- Ist das Verfahren nicht mehr anhängig, entfällt der Vermerk, auch bei Wertung ja. (Ausgewiesen.) -/
 theorem vermerk_nicht_anhaengig_nein (w : Wertung) (a i : Bool) : vermerkPflicht a w i false = .nein := by
   cases a <;> cases i <;> simp [vermerkPflicht]
 
-/-- Feststehende Ausschlüsse schlagen offen: ist einer der drei Ausschlüsse erfüllt, ist das Ergebnis `nein`, nie offen. -/
+/-- Feststehende Ausschlüsse schlagen offen: ist einer der drei Ausschlüsse erfüllt, ist das Ergebnis `nein`, nie offen. (Ausgewiesen.) -/
 theorem vermerk_feststehend_nein (w : Wertung) (a i anh : Bool) (h : a = false ∨ i = true ∨ anh = false) :
     vermerkPflicht a w i anh = .nein := by
   rcases h with h | h | h
   · simp [vermerkPflicht, h]
   · simp [vermerkPflicht, h]
   · simp [vermerkPflicht, h]
+
+/-- Sonst entscheidet allein die Wertung (ausgewiesen). -/
+theorem vermerk_sonst_wertung (w : Wertung) : vermerkPflicht true w false true = w := rfl
 
 end AustrianLawLean.StRegG.Mitteilungen
