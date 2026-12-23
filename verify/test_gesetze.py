@@ -441,7 +441,7 @@ class TestSeiten(unittest.TestCase):
         alvg = next(s["md"] for s in self.seiten if s["rel_url"] == "gesetze/alvg.html")
         tabelle = alvg.split("## Im Modell, aber nicht in der geltenden Fassung")[1]
         self.assertIn('<td class="st nf"', tabelle)
-        self.assertIn("auch wenn der Punkt „erfasst“ sagt", tabelle)
+        self.assertIn("Oben zählen sie nicht mit", tabelle)
 
     def test_leerer_hash_ist_kein_hash(self) -> None:
         leer = gs.LEERER_HASH
@@ -530,7 +530,7 @@ class TestSeiten(unittest.TestCase):
         self.assertIn("künftige Fassung angekündigt", gs.STATUS_TITEL["kuenftig"])
         self.assertEqual(gs.STATUS_KURZ["formal"], "erfasst, formalisiert")                   # „erfasst“ kommt vor, damit Filter und Suche es finden
         self.assertEqual(gs.STATUS_TITEL["formal"], "mindestens eine Stelle formalisiert")   # mehr als der Text der Zelle sagt
-        self.assertIn('title="unklar: kein Hash des Normtexts gespeichert"', gs.punkt_html("unklar"))   # Anlage ohne Hash
+        self.assertIn('title="unklar: noch nicht mit dem Text im RIS abgeglichen"', gs.punkt_html("unklar"))   # Anlage ohne Hash
         self.assertEqual(gs.punkt_html("nein"), '<td class="st"><span class="sr">nicht erfasst</span></td>')   # kein Punkt, Text bleibt
 
     def test_status_wie_in_astro(self) -> None:

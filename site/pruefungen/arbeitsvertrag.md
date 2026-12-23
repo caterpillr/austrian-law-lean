@@ -1,19 +1,11 @@
 <!-- ABSCHNITT einleitung -->
-Ein erfundener Arbeitsvertrag einer Angestellten, der Befehl, der ihn prüft, und die vollständige Ausgabe. Wie bei allen
-Seiten unter [Ausprobieren](../ausprobieren.html) erzeugt Lean die Ausgabe bei jedem Bau der Webseite neu aus der Datei;
-ändert sich das Modell, ändert sich auch diese Seite.
+Welche Klauseln eines Arbeitsvertrags halten? Die Prüfung nennt zu jedem Mangel das Gesetz, die Folge und die Frist.
 
 <!-- ABSCHNITT gesetze -->
-Er nimmt den Vertrag, wie er vorliegt (Tatsachen und Klauseln mit ihren Zahlen und Nummern im Formular), rechnet nach der
-Fassung des Abschlusstags und liefert je Mangel einen Befund mit Klausel, Norm samt RIS-Dokumentnummer, Rechtssätzen des
-OGH, Rechtsfolge und Frist. Das Modul deckt, was seine Kopfzeilen nennen: AngG (Probezeit § 19, Kündigungsfristen § 20,
-Konkurrenzklausel §§ 36 und 37), AVRAG (Ausbildungskosten § 2d, Pauschalentgelt § 2g, Dienstzettel § 2), ABGB (§ 1158,
-§ 1159, § 1486), UrlG, AZG und die Beitragsgrundlage nach ASVG, jeweils mit den im Modul genannten Rechtssätzen des OGH.
-Der Prüfer baut auf der [Prüfung 4](../pruefungen.html) auf.
+Geprüft werden Probezeit, Kündigungsfristen, Konkurrenzklausel, Ausbildungskosten, Pauschalentgelt, Dienstzettel, Urlaub, Arbeitszeit und Verfall von Ansprüchen (AngG, AVRAG, ABGB, UrlG, AZG, ASVG und Rechtsprechung des OGH). Es gilt das Recht am Tag des Abschlusses.
 
 <!-- ABSCHNITT formular_text -->
-Die Nordlicht Handels GmbH (erfunden) stellt am 2. Februar 2026 eine Angestellte zum 1. März 2026 an. Der Vertragstext
-wird direkt aus dem Lean-Wert erzeugt:
+Die Nordlicht Handels GmbH (erfunden) stellt am 2. Februar 2026 eine Angestellte zum 1. März 2026 an:
 
 <!-- ABSCHNITT lean_text -->
 Geprüft wird dieser Wert (`Vertrag`), und der Vertragstext oben entsteht direkt daraus über `formularText`: Jedes Feld, das
@@ -26,7 +18,7 @@ Konkurrenzklausel und der Ausbildungskostenrückersatz gelten in der Fassung BGB
 dem 29. Dezember 2015.
 
 <!-- ABSCHNITT bericht_1 -->
-Mehrere Klauseln und der Dienstzettel führen zu Befunden; der Satz `beispiel_maengel` hält die Zahl fest.
+Mehrere Klauseln und der Dienstzettel haben Mängel.
 
 <!-- ABSCHNITT bericht_2 -->
 Derselbe Sachverhalt mit zulässigen Klauseln: kein Befund.
@@ -36,7 +28,7 @@ Ein Tag vor dem Stichtag 29. Dezember 2015 abgeschlossen, gilt für die Konkurre
 alte Rechtslage; der Bericht hat deshalb weniger Befunde.
 
 <!-- ABSCHNITT nachwort -->
-## 4. Was sich ändern lässt
+### Selbst ändern
 
 Wie beim [Mietvertrag](ausprobieren/mietvertrag.html) legt man eine eigene Datei an, die den Prüfer importiert, den Beispielvertrag mit
 `{ beispielVertrag with … }` abwandelt und `bericht` aufruft. Die Sätze am Ende von

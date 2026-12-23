@@ -38,6 +38,6 @@ const beschreibung = karte.laender.map((l) => `${l.name} ${l.n}`).join(', ');
 <figcaption>
 <div class="legende" aria-label="Legende"><span class="titel">{einheit[1]} je Bundesland:</span> <span><i class="stufe-0"></i>0</span>{karte.stufen.map((s, i) => s && <span><i class={`stufe-${i + 1}`}></i>{s}</span>)} {mitStufe ? <><span><i class="punkt"></i>Marktgemeinde („Markt“)</span><span><i class="punkt raute"></i>Stadtgemeinde („Stadt“); hat eine Gemeinde beide Stufen, steht die Stadt</span></> : <span><i class="punkt"></i>{wasOrt}, größer bei mehr Einträgen</span>}{hohl && <span><i class="punkt hohl"></i>früher eigene Gemeinde oder Ortschaft, heute Teil einer Gemeinde</span>}</div>
 <p class="karte-info" aria-live="polite">Zeigen oder antippen: ein Bundesland oder einen Punkt; die {einheit[1]} erscheinen hier. Ein Klick hält die Auswahl fest.</p>
-<p class="quelle">Grenzen, Orte und frühere Gemeinden: <a href={karte.meta_url}>{karte.quelle}</a>, Lizenz <a href={karte.lizenz_url}>{karte.lizenz}</a>; Grenzen vereinfacht (tools/gruppen_geo.py). Die Seite lädt davon nichts nach: Die Punkte stehen als Zahlen im Quelltext.</p>
+<p class="quelle">Grenzen, Orte und frühere Gemeinden: <a href={karte.meta_url}>{karte.quelle}</a>, Lizenz <a href={karte.lizenz_url}>{karte.lizenz}</a>; Grenzen vereinfacht.</p>
 </figcaption>
 </figure>

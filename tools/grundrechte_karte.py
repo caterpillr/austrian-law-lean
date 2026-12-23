@@ -746,39 +746,28 @@ def seite_zaehlung(urls: Urls | None = None, *, einschub: Einschub) -> str:
         f'<li><a href="{eintrag_href(daten, e["id"])}">{esc(e["artikel"])}</a>: {esc(e["grund"]["text"])}</li>' for e in ohne_geltung) + "</ul>"
     # modelliert, aber ohne Frage, Fall, Praxisfall
     ohne = []
-    teil = 0
     for k, e in alle_eintraege(daten):
         if e["stand"] == "modelliert":
             b = beziehungen(e, stand, sammlungen, graph, haeufig)
             if not any(b[s] for s in SAMMLUNGEN):
                 ohne.append(e)
-            teil += bool(e.get("luecken"))
     ohne_text = ""
     if ohne:
-        ohne_text = ("<p>Modelliert, aber ohne Frage, Fall oder Praxisfall, in dem der Artikel vorkommt: "
+        ohne_text = ("<p>Zu diesen modellierten Artikeln gibt es noch kein Beispiel: "
                      + ", ".join(f'<a href="{eintrag_href(daten, e["id"])}">{esc(e["artikel"])}</a>' for e in ohne) + ".</p>")
     ll = []
     ll.append(f"<p>{esc(satz)}</p>")
-    ll.append("<p>Gezählt werden Einträge der Tabelle: ein Artikel, eine Ziffer, ein Absatz oder eine Gruppe von Bestimmungen "
-              "eines Gesetzes (zum Beispiel Art 7 Abs 1 bis 4 B-VG als vier Einträge). Zusammen sind es "
-              f"<b>{g.get('inhalt', 0)}</b> Einträge mit Inhalt; <b>{g.get('modelliert', 0)}</b> sind modelliert, "
-              f"davon haben <b>{g.get('mit_luecken', 0)}</b> ausdrücklich genannte Lücken. "
-              "Modelliert heißt: Es gibt eine Prüfschablone oder Entscheidungsfunktion im Modul, die der Stand der Tabelle "
-              "benennt. Es heißt nicht, dass der Artikel vollständig abgebildet oder geprüft ist.</p>")
+    ll.append(f"<p>Von <b>{g.get('inhalt', 0)}</b> Bestimmungen sind <b>{g.get('modelliert', 0)}</b> modelliert, bei "
+              f"<b>{g.get('mit_luecken', 0)}</b> davon ist genannt, was noch fehlt.</p>")
     ll.append(zahlen_tabelle)
     ll.append("<h3>Nicht modelliert oder nur im Wortlaut</h3>")
     ll.append(luecken)
     ll.append("<h3>Ohne Geltung im RIS</h3>")
-    ll.append("<p>Diese Artikel zählen nicht als Inhalt: Das RIS führt sie als nicht Bestandteil des Bundesrechts, als aufgehoben "
-              "oder gar nicht.</p>")
+    ll.append("<p>Diese Artikel führt das RIS nicht oder nicht mehr als geltendes Recht; sie zählen deshalb nicht mit.</p>")
     ll.append(og)
     if ohne_text:
         ll.append("<h3>Keine Frage, kein Fall, kein Praxisfall</h3>")
         ll.append(ohne_text)
-    ll.append("<h3>Teile ohne Modell</h3>")
-    ll.append(f"<p>Bei {teil} modellierten Einträgen nennt die Tabelle Lücken im Einzelnen (Feld „Lücken“ der Zeile, "
-              "jeweils mit der Stelle im Modul, die sie nennt). Wo hier nichts steht, ist das keine Aussage, dass nichts fehlt: "
-              "Die Tabelle nennt nur, was ein Modul selbst als nicht modelliert bezeichnet.</p>")
     return "\n".join(ll)
 
 
@@ -821,14 +810,11 @@ def seite_kataloge(urls: Urls | None = None, *, einschub: Einschub) -> str:
     daten = lade()
     z = zaehlen(daten)
     aus = ["## Kataloge\n"]
-    aus.append("<p>Jeder Katalog hat eine eigene Seite mit der Tabelle seiner Einträge: Bestimmung, Stand der Modellierung, "
-               "Modul und Schablone, Rang, Einfachgesetze, Fragen, Fälle und Praxisfälle.</p>")
     karten_daten = {"karten": {"klasse": "entry-card", "eintraege": [
         {"href": katalog_url(k["id"]), "titel": k["titel"], "kurz": katalog_kurz(k, c)} for k, c in z["je_katalog"]]}}
     aus.append(einschub(karten_daten) + "\n")
     # Hinweise
     aus.append("## Hinweise: Unionsrecht und weitere Texte\n")
-    aus.append("<p>Diese Zeilen stehen nicht in der Zählung. Sie sagen nur, was es gibt oder nicht gibt.</p>")
     zeilen = []
     for h in daten.get("hinweise", []):
         gr = h["grund"]
@@ -854,8 +840,7 @@ def seite_katalog(kid: str, urls: Urls | None = None) -> dict:
     k = kataloge[i]
     c = dict(zaehlen(daten)["je_katalog"][i][1])
     aus = [f"<p>{esc(k['text'])}</p>",
-           f"<p>{esc(katalog_kurz(k, c))}. Die Zählung aller Kataloge, die Lücken und die Prüfschablonen stehen auf der "
-           '<a href="../grundrechte.html">Übersicht</a>. Keine Rechtsauskunft.</p>']
+           f"<p>{esc(katalog_kurz(k, c))}. Keine Rechtsauskunft.</p>"]
     if k.get("rang"):
         r = k["rang"]
         gel = f", gelesen {esc(r['gelesen'])}" if r.get("gelesen") else ""
