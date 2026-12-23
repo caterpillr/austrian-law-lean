@@ -199,14 +199,14 @@ inductive Aufgabe48 where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 48: Ist die Betrauung möglich? Z 1 bei Unmündigen und Jugendlichen (nach § 46a Abs 2 auch junge Erwachsene), Z 2 nur unter 18 (§ 46a Abs 2 erstreckt von § 48 nur Z 1 und 4; ältere nicht nach dieser Bestimmung), Z 3 nur bei Unmündigen und Jugendlichen, Z 4 bei Beschuldigten nach § 35 Abs 1; nicht Genanntes offen. Nach den Aufgaben ‚kann‘: Ermessen.
+/-- § 48: Ist die Betrauung möglich? Z 1 bei Unmündigen und Jugendlichen (nach § 46a Abs 2 auch junge Erwachsene), Z 2 nennt keine Person: Sie gilt in Jugendstrafsachen (Tat unter 18, § 1 Abs 1 Z 4), auch wenn der Beschuldigte inzwischen 18 ist; bei einer Tat ab 18 nicht nach dieser Bestimmung (§ 46a Abs 2 erstreckt von § 48 nur Z 1 und 4), Z 3 nur bei Unmündigen und Jugendlichen, Z 4 bei Beschuldigten nach § 35 Abs 1; nicht Genanntes offen. Nach den Aufgaben ‚kann‘: Ermessen.
     @key p48/t1/satz1, p48/z1, p48/z2, p48/z3, p48/z4/satz1 -/
 def betrauung48 (tag : Datum) (aufgabe : Aufgabe48) (alterBeiTat alterBeiHandlung : Nat) : Option Wertung :=
   if !gilt .bgbl20_2020 tag then none
   else some (
     match aufgabe with
     | .jugenderhebungen => if alterBeiHandlung < 14 then .ja else jugendOderJunge .p48z1und4 alterBeiTat (some alterBeiHandlung) tag
-    | .tatausgleichMitwirkung => Wertung.ofBool (decide (alterBeiHandlung < 18))
+    | .tatausgleichMitwirkung => Wertung.ofBool (decide (alterBeiTat < 18))
     | .krisenintervention => Wertung.ofBool (decide (alterBeiHandlung < 18))
     | .haftentscheidungshilfe => jugendOderJunge .p48z1und4 alterBeiTat (some alterBeiHandlung) tag
     | .sonstige => .offen)
@@ -297,7 +297,7 @@ theorem jggAufgaben48_faelle :
     betrauung48 ⟨2024, 1, 1⟩ .jugenderhebungen 12 12 = some .ja ∧ betrauung48 ⟨2024, 1, 1⟩ .jugenderhebungen 19 19 = some .ja ∧
     betrauung48 ⟨2024, 1, 1⟩ .jugenderhebungen 30 30 = some .nein ∧ betrauung48 ⟨2024, 1, 1⟩ .krisenintervention 17 17 = some .ja ∧
     betrauung48 ⟨2024, 1, 1⟩ .krisenintervention 18 18 = some .nein ∧ betrauung48 ⟨2024, 1, 1⟩ .tatausgleichMitwirkung 30 30 = some .nein ∧ betrauung48 ⟨2024, 1, 1⟩ .tatausgleichMitwirkung 17 17 = some .ja ∧
-    betrauung48 ⟨2024, 1, 1⟩ .tatausgleichMitwirkung 17 18 = some .nein ∧ betrauung48 ⟨2024, 1, 1⟩ .jugenderhebungen 13 13 = some .ja ∧
+    betrauung48 ⟨2024, 1, 1⟩ .tatausgleichMitwirkung 17 18 = some .ja ∧ betrauung48 ⟨2024, 1, 1⟩ .tatausgleichMitwirkung 18 18 = some .nein ∧ betrauung48 ⟨2024, 1, 1⟩ .jugenderhebungen 13 13 = some .ja ∧
     betrauung48 ⟨2024, 1, 1⟩ .jugenderhebungen 17 14 = some .ja ∧
     betrauung48 ⟨2024, 1, 1⟩ .haftentscheidungshilfe 19 19 = some .ja ∧ betrauung48 ⟨2024, 1, 1⟩ .haftentscheidungshilfe 30 30 = some .nein ∧ betrauung48 ⟨2024, 1, 1⟩ .sonstige 16 16 = some .offen ∧
     betrauung48 ⟨2020, 5, 31⟩ .jugenderhebungen 16 16 = none ∧

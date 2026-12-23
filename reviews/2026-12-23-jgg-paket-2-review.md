@@ -198,7 +198,7 @@ Alle Befunde am Normtext bzw. an den Entscheidungstexten geprüft; keiner war un
 
 1. `anstalt56`: Pflicht und Zulässigkeit getrennt (`allgemeineMoeglich : Wertung`: zulässig ohne Pflicht oder mit 18 beim Antritt); Beispiele 17 mit genau sechs Monaten, mit sechs Monaten und einem Tag, 18 beim Antritt.
 2. Kostenfrage: Verurteilung nur nach § 45 Abs 1, Diversion (§ 388 StPO, § 45 Abs 2) als eigener Fall; Doc-Text von `pauschalbeitragAbsehen45` ergänzt.
-3. `betrauung48`: Z 2 nur unter 18. Alle Funktionen des Pakets gegen die Aufzählung des § 46a Abs 2 geprüft; sonst keine Abweichung (`jugendOderJunge` liest `nennt46a`; § 41, § 43 Abs 1b und 2, § 44, § 52, § 55 nutzen es nicht).
+3. `betrauung48`: Z 2 nur bei einer Tat unter 18 (Jugendstrafsache), auch wenn der Beschuldigte inzwischen älter ist. Alle Funktionen des Pakets gegen die Aufzählung des § 46a Abs 2 geprüft; sonst keine Abweichung (`jugendOderJunge` liest `nennt46a`; § 41, § 43 Abs 1b und 2, § 44, § 52, § 55 nutzen es nicht).
 4. `urteil19_2001` rechnet mit dem Inkrafttretenstag der Bestimmung (`inkraft19_2001JGG kundmachung frueh`).
 5. Personenkreis: `anstalt56` (Jugendliche beim Antritt, Unterstellte nach § 55 Abs 6, wegen einer Jugendstraftat Verurteilte, weil Satz 2 den 18-Jährigen beim Antritt nennt), `allgemeineAnstaltWeiblich56` (Jugendliche, Unterstellte), §§ 57, 57a nur Jugendliche (§ 55 Abs 2 bis 6 gilt dort nur für die Trennung). § 56 Abs 3 erfasste Unterstellte schon.
 6. `Empfaenger50` um `berichtsgericht` und `berichtsstaatsanwaltschaft` (§ 47 Abs 2) erweitert: Übermittlung `ja`, keine Verschwiegenheit.
