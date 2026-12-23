@@ -34,7 +34,7 @@ theorem frage_elf_quadratmeter :
 /-- **Frage:** Kann ich ein Gartenhaus mit 45 m² irgendwo in Österreich mit einer bloßen Mitteilung oder
     Anzeige errichten?
     **Antwort (im Modell):** In den acht Ländern außer dem Burgenland Nein: Jedes dieser acht Länder hat für 45 m² eine
-    Antwort (`ausser_burgenland_antwort`), und sie lautet Baubewilligung, in der Steiermark auch im vereinfachten Verfahren
+    Antwort (`ausser_burgenland_antwort`), und sie lautet Baubewilligung (auch im vereinfachten Verfahren)
     (`ueber_40_qm_immer_bewilligung`). Für das Burgenland weiß das Modell es nicht (`none`): Das heißt weder ‚Nein‘
     noch ‚frei‘, das Modell antwortet dort nicht. -/
 theorem frage_fuenfundvierzig_quadratmeter :

@@ -45,10 +45,12 @@ Häuschen `none` hat (Burgenland über 20 m²), sagt `kleiner_nie_strenger` dahe
   sich beim Verkleinern nicht zum Nachteil.
 * **Die Voraussetzung ist in der Steiermark nötig (`abstandsflaechen_voraussetzung`, Gegenbeispiel dort; ob sie in den übrigen Ländern
   entbehrlich wäre, beweist das Modul nicht, sie steht im Satz für alle Länder):** Steiermark: Ein Gartenhaus mit
-  41 m² ist dort im vereinfachten Verfahren zu bewilligen; ein Häuschen mit 40 m² wäre mitteilungspflichtig,
+  41 m² ist dort kein Nebengebäude mehr und baubewilligungspflichtig; ein Häuschen mit 40 m² wäre mitteilungspflichtig,
   aber nur, wenn die Abstandsflächen eingehalten werden. Sonst weiß das Modell für das kleinere
-  Häuschen keine Antwort (`none`), für das größere weiter die vereinfachte Bewilligung: Das ist keine
-  Aussage des Gesetzes, sondern eine Lücke des Modells (`StmkBauG.meldung`). Ohne die Voraussetzung ist
+  Häuschen keine Antwort (`none`), für das größere weiter die Bewilligung: Das ist keine
+  Aussage des Gesetzes, sondern eine Lücke des Modells (`StmkBauG.meldung`): Nach VwGH 2003/06/0064 ist
+  die bloß gemeldete Hütte dann vorschriftswidrig (`StmkBauG.meldungVerletztAbstand`), ein Verfahren nennt
+  das Modell dafür nicht. Ohne die Voraussetzung ist
   die Aussage also falsch.
 * **Die Ordnung ist echt (`strenger_beispiel`):** An drei Grenzen (Wien, Salzburg, Kärnten) wird das
   Häuschen mit einem Quadratdezimeter (Salzburg: einem Zentimeter längste Seite) mehr strenger; im Burgenland
@@ -169,12 +171,12 @@ example (land : Bundesland) (f h s : Nat) (hf : f ≤ qm 10) (hh : h ≤ 250) (h
     simp [hr]
 
 /-- Die Voraussetzung `habst` ist nötig: Steiermark, Gartenhaus im Hausgarten ohne eingehaltene
-    Abstandsflächen. Das größere Häuschen (41 m²) hat die vereinfachte Bewilligung, für das kleinere
+    Abstandsflächen. Das größere Häuschen (41 m²) braucht die Baubewilligung, für das kleinere
     (40 m²) kennt das Modell keine Antwort (`StmkBauG.meldung`: nur bei eingehaltenen Abstandsflächen).
     Das ist eine Lücke des Modells (`none`), keine Aussage des Gesetzes. -/
 theorem abstandsflaechen_voraussetzung :
     verfahren .steiermark (.gartenhaus (qm 41) 250 300 true)
-        { Lage.hausgarten with abstandsflaechenEingehalten := false } = some .bewilligungVereinfacht ∧
+        { Lage.hausgarten with abstandsflaechenEingehalten := false } = some .bewilligung ∧
     verfahren .steiermark (.gartenhaus (qm 40) 250 300 true)
         { Lage.hausgarten with abstandsflaechenEingehalten := false } = none := by
   decide
