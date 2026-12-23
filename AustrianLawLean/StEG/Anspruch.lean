@@ -593,4 +593,19 @@ theorem beispiel_uebergang :
     regime ⟨2004, 12, 31⟩ = .vorStEG2005 ∧ regime ⟨2005, 1, 1⟩ = .stammfassung ∧ regime ⟨2010, 12, 31⟩ = .stammfassung ∧
     regime ⟨2011, 1, 1⟩ = .bbg2011 := by decide
 
+/-- Diversion, Abbruch, endgültige Loslösung und sonstige Ausgänge sind kein „nur deshalb nicht verfolgt“. -/
+theorem nicht_verfolgt_uebrige_ausgaenge :
+    nichtVerfolgt .diversion = .nein ∧
+    nichtVerfolgt .abbruch = .nein ∧
+    nichtVerfolgt .endgueltigLosgeloest = .nein ∧
+    nichtVerfolgt .sonstiger = .nein := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
+
+/-- Offen ist die Verdachtslage bei sonstigem Ausgang nur bei Wiederaufnahme mit Freispruch. -/
+theorem verdachtslage_wiederaufnahme_offen :
+    verdachtslageRegel { muster with ausgang := .sonstiger, neuentscheidung := .freispruchOderAusserVerfolgung } .wiederaufnahme = .offen ∧
+    verdachtslageRegel { muster with ausgang := .sonstiger, neuentscheidung := .freispruchOderAusserVerfolgung } .ungerechtfertigt = .ja ∧
+    verdachtslageRegel { muster with ausgang := .sonstiger, neuentscheidung := .neuerlichVerurteiltMilder } .wiederaufnahme = .ja := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide
+
 end AustrianLawLean.StEG.Anspruch

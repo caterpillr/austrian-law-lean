@@ -2,6 +2,7 @@ import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
 import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Vollendung
 
 /-!
 # Tiroler Landes-Feuerwehrgesetz 2001: Mindeststärke, Altersgrenzen, Wahl der Organe und Dauer ihres Amtes
@@ -48,8 +49,9 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh
 
 ## Befunde
 
-* **Die Altersgrenze wirkt erst zum 31. Dezember (`aktivdienst_jahresende`):** Wer das 65. Lebensjahr in einem Jahr vollendet, bleibt bis zum Ablauf dieses
-  Jahres im aktiven Dienst, gleich an welchem Tag im Jahr sie oder er Geburtstag hat; spätestens an diesem Tag scheiden alle in einem Jahr Geborenen aus („jedenfalls“; frühere andere Gründe sind nicht modelliert).
+* **Die Altersgrenze wirkt erst zum 31. Dezember (`aktivdienst_jahresende`, `aktivdienst_erster_jaenner`):** Wer das 65. Lebensjahr in einem Jahr vollendet, bleibt bis zum Ablauf dieses
+  Jahres im aktiven Dienst („jedenfalls“; frühere andere Gründe sind nicht modelliert). In welchem Jahr jemand, der am 1. Jänner geboren ist, das Lebensjahr vollendet, hängt an der Lesart (VwGH 95/08/0240 oder 84/03/0354, `Grundlagen/Vollendung.lean`):
+  geboren am 1. Jänner 1962 ist es 2026 oder 2027 (`offen` im Jahr 2027); Reserve (`reserve_beispiel`) und Amtsende (`amtsende_beispiel`) folgen derselben Lesart.
 * **Das Amt endet mit der Neuwahl, spätestens mit der Altersgrenze (`amtsende_frueher`, `amtsende_beispiel`):** Die fünf Jahre beenden es nicht, denn die Gewählten „bleiben bis zur Neuwahl im Amt“; ein Kommandant kurz vor der Altersgrenze
   scheidet mit dem Jahr des 65. Lebensjahres aus (§ 17 Abs 2).
 * **Mindeststärke (`mindeststaerke_monoton`):** Zwanzig Mitglieder erfüllen sie immer, zehn bis neunzehn nur bei entsprechender Ausrüstung (Wertung); weniger als zehn nie. Das ist eine notwendige Bedingung der Bildung, nicht schon die Bildung. „Mit doppelter
@@ -57,11 +59,13 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh
 * **Pflichtfeuerwehr (`pflichtalter_grenzen`):** Das 60. Lebensjahr „überschritten“ hat nach der hier gewählten **Lesart**, wer den 60. Geburtstag hinter sich hat (ab dem Tag nach dem 60. Geburtstag);
   der Wortlaut nennt den Tag nicht, und für das Wort „überschritten“ fand sich keine Rechtsprechung.
 
-**Annahmen:** Das Alter wird nach § 903 Satz 1 ABGB mit dem Beginn des Geburtstags vollendet; Tatsachen (Ausbildung, Wählbarkeit) sind Eingaben.
+**Geltung:** §§ 2, 4, 5, 6 und 17 gelten in dieser Fassung seit 20. August 2022; für frühere Sachverhalte antwortet das Modell nicht (`giltAb`).
+
+**Annahmen:** Das Alter wird nach § 903 Satz 1 ABGB mit dem Beginn des Geburtstags vollendet (wo eine Regel an das Jahr der Vollendung anknüpft, sind beide Lesarten gerechnet); Tatsachen (Ausbildung, Wählbarkeit) sind Eingaben.
 
 ## Nicht modelliert
 
-* § 1 (Aufgaben), § 2 Abs 1, 3 bis 5, § 3 (Leitung), § 4 Abs 2 und 3, Abs 4 (Wahlvorschläge, Stichwahl), Abs 5 bis 7 (Bestätigung, Enthebung, Dienststellungen), jeweils soweit nicht die Fristen der Einberufung und der Neuwahl modelliert sind, § 4a (Feuerwehrausschuss),
+* § 1 (Aufgaben), § 2 Abs 1, 3 bis 5, § 3 (Leitung), § 4 Abs 2 außer der Wählbarkeit nach Satz 1 (`KommandantKandidat.waehlbar`), § 4 Abs 3 außer dem Alter nach Satz 1 (`kassierAlterErfuellt`), Abs 4 (Wahlvorschläge, Stichwahl), Abs 5 bis 7 (Bestätigung, Enthebung, Dienststellungen; modelliert ist nur die Einberufungsfrist des Abs 6 Satz 4), § 4a (Feuerwehrausschuss),
   § 5 Abs 1, 2, 3 lit b bis e und 4 (beim Pflichtalter ist die Lesart von „überschritten“ gewählt, die engere nicht gerechnet), §§ 7 bis 16, 18 bis 22, § 24a, §§ 25, 27, 29 bis 31.
 * Die Gesamtfassung des LFG 2001 (Stand 13. Dezember 2026) enthält keine Übergangsbestimmungen.
 * Die Wählbarkeit zum Gemeinderat (Tiroler Gemeindewahlordnung 1994); was „hinlänglich vertraut“ heißt (hier Parameter).
@@ -69,12 +73,16 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 2, 4, 5, 6, 17 LFG 2001 | `aktivdienst_jahresende`, `amtsende_frueher`, `mindeststaerke_monoton`
+-- Modultabelle: §§ 2, 4, 5, 6, 17 LFG 2001 | `aktivdienst_jahresende`, `aktivdienst_erster_jaenner`, `amtsende_frueher`, `mindeststaerke_monoton`
 
 namespace AustrianLawLean.TirLFG.Mitglieder
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Vollendung
+
+/-- Beginn der Geltung der modellierten Fassung (Landes-Feuerwehrgesetz 2001 §§ 2, 4, 5, 6 und 17, Fassung seit 20. August 2022). Für Sachverhalte davor antwortet das Modell nicht. -/
+def giltAb : Datum := ⟨2022, 8, 20⟩
 
 /-! ## § 2 Abs 2: Mindeststärke -/
 
@@ -124,57 +132,78 @@ theorem berufsfeuerwehr_grenze : berufsfeuerwehrNoetig 50000 = false ∧ berufsf
 
 /-- § 5 Abs 3 lit a: Alter für die Bestellung zur Pflichtfeuerwehr: das 18. Lebensjahr vollendet und das 60. „nicht überschritten“. **Lesart:** „überschritten“
     hat, wer den 60. Geburtstag hinter sich hat (`Datum.vollendetNachAblauf`: ab dem Tag nach dem 60. Geburtstag). -/
-def pflichtalterErfuellt (geburt stichtag : Datum) : Bool :=
-  Datum.vollendetAmAnfang geburt stichtag 18 && !Datum.vollendetNachAblauf geburt stichtag 60
+def pflichtalterErfuellt (geburt stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag giltAb then .offen
+  else .ofBool (Datum.vollendetAmAnfang geburt stichtag 18 && !Datum.vollendetNachAblauf geburt stichtag 60)
 
 /-- Beispiel (beide Seiten beider Grenzen): Geboren am 10. März 1966 ist man am 10. März 2026 (60. Geburtstag) noch bestellbar, am 11. März 2026 nicht mehr;
     geboren am 15. Juni 2008 ist man am 14. Juni 2026 noch zu jung und am 15. Juni 2026 (18. Geburtstag) bestellbar. -/
 theorem pflichtalter_grenzen :
-    pflichtalterErfuellt ⟨1966, 3, 10⟩ ⟨2026, 3, 10⟩ = true ∧ pflichtalterErfuellt ⟨1966, 3, 10⟩ ⟨2026, 3, 11⟩ = false ∧
-    pflichtalterErfuellt ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ = false ∧ pflichtalterErfuellt ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ = true := by
+    pflichtalterErfuellt ⟨1966, 3, 10⟩ ⟨2026, 3, 10⟩ = .ja ∧ pflichtalterErfuellt ⟨1966, 3, 10⟩ ⟨2026, 3, 11⟩ = .nein ∧
+    pflichtalterErfuellt ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ = .nein ∧ pflichtalterErfuellt ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ = .ja ∧
+    pflichtalterErfuellt ⟨1990, 6, 15⟩ ⟨2022, 8, 19⟩ = .offen ∧ pflichtalterErfuellt ⟨1990, 6, 15⟩ ⟨2022, 8, 20⟩ = .ja := by
   decide
 
 /-! ## § 17: Altersgrenze -/
 
-/-- § 17 Abs 1 Satz 1 und Abs 2: letzter Tag des aktiven Dienstes und des Amtes: der 31. Dezember des Jahres, in dem das 65. Lebensjahr vollendet wird
-    (Geburtsjahr plus 65). -/
-def aktivdienstLetzterTag (geburt : Datum) : Datum := ⟨geburt.jahr + 65, 12, 31⟩
+/-- § 17 Abs 1 Satz 1 und Abs 2: letzter Tag des aktiven Dienstes und des Amtes nach der Lesart `l`: der 31. Dezember des Jahres, in dem das 65. Lebensjahr vollendet wird. -/
+def aktivdienstLetzterTagMit (l : Lesart) (geburt : Datum) : Datum := ⟨(Vollendung.tag l geburt 65).jahr, 12, 31⟩
 
-/-- Ist das Mitglied am `stichtag` noch im aktiven Dienst (Altersgrenze)? -/
-def imAktivdienst (geburt stichtag : Datum) : Bool := Datum.le stichtag (aktivdienstLetzterTag geburt)
+/-- Der letzte Tag, wenn beide Lesarten der Vollendung dasselbe Jahr ergeben; für am 1. Jänner Geborene `none` (zwei verschiedene Jahre). -/
+def aktivdienstLetzterTag (geburt : Datum) : Option Datum := eindeutig (fun l => aktivdienstLetzterTagMit l geburt)
 
-/-- Befund: Der aktive Dienst dauert bis zum Ende des Jahres der Vollendung des 65. Lebensjahres: für jeden gültigen Stichtag genau dann, wenn dessen Jahr
-    höchstens Geburtsjahr plus 65 ist. -/
-theorem aktivdienst_jahresende (geburt stichtag : Datum) (h : stichtag.gueltig = true) :
-    imAktivdienst geburt stichtag = true ↔ stichtag.jahr ≤ geburt.jahr + 65 := by
+/-- Ist das Mitglied am `stichtag` noch im aktiven Dienst (Altersgrenze)? `offen`, wenn die Lesarten der Vollendung verschieden ausgehen. -/
+def imAktivdienst (geburt stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag giltAb then .offen else einig (fun l => Datum.le stichtag (aktivdienstLetzterTagMit l geburt))
+
+/-- Befund: Der aktive Dienst dauert je Lesart bis zum Ende des Jahres der Vollendung des 65. Lebensjahres: für jeden gültigen Stichtag genau dann, wenn dessen Jahr
+    höchstens dieses Jahr ist. -/
+theorem aktivdienst_jahresende (l : Lesart) (geburt stichtag : Datum) (h : stichtag.gueltig = true) :
+    Datum.le stichtag (aktivdienstLetzterTagMit l geburt) = true ↔ stichtag.jahr ≤ (Vollendung.tag l geburt 65).jahr := by
   have h31 := Datum.tag_le_31 stichtag h
   simp only [Datum.gueltig, Bool.and_eq_true, decide_eq_true_eq] at h
-  unfold imAktivdienst aktivdienstLetzterTag Datum.le
+  unfold aktivdienstLetzterTagMit Datum.le
   simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq]
   omega
 
-example := aktivdienst_jahresende ⟨1962, 6, 1⟩ ⟨2027, 12, 31⟩ (by decide)
+example := aktivdienst_jahresende .ablaufVortag ⟨1962, 6, 1⟩ ⟨2027, 12, 31⟩ (by decide)
 
-/-- Beispiel (beide Seiten): Wer 1962 geboren ist, ist am 31. Dezember 2027 noch im aktiven Dienst, am 1. Jänner 2028 nicht mehr. -/
+/-- Beispiel (beide Seiten): Wer am 1. Juni 1962 geboren ist, ist am 31. Dezember 2027 noch im aktiven Dienst, am 1. Jänner 2028 nicht mehr. -/
 theorem aktivdienst_grenze :
-    imAktivdienst ⟨1962, 6, 1⟩ ⟨2027, 12, 31⟩ = true ∧ imAktivdienst ⟨1962, 6, 1⟩ ⟨2028, 1, 1⟩ = false := by
+    imAktivdienst ⟨1962, 6, 1⟩ ⟨2027, 12, 31⟩ = .ja ∧ imAktivdienst ⟨1962, 6, 1⟩ ⟨2028, 1, 1⟩ = .nein := by
   decide
 
-/-- § 17 Abs 1 Satz 3: Letzter Tag der Reserve: Die Zugehörigkeit endet „mit Ablauf von fünf Jahren ab Eintritt in die Reserve“. **Lesart:** Eintritt am 1. Jänner nach dem
-    Ende des aktiven Dienstes, Ende am 31. Dezember fünf Jahre später (Geburtsjahr plus 70). -/
-def reserveLetzterTag (geburt : Datum) : Datum := ⟨geburt.jahr + 70, 12, 31⟩
+/-- Trennung: Wer am 1. Jänner 1962 geboren ist, scheidet nach VwGH 95/08/0240 mit 31. Dezember 2026, nach 84/03/0354 erst mit 31. Dezember 2027 aus; im Jahr 2027 ist die Frage `offen`.
+    Wer am 2. Jänner 1962 geboren ist, scheidet nach beiden mit 31. Dezember 2027 aus. -/
+theorem aktivdienst_erster_jaenner :
+    aktivdienstLetzterTagMit .ablaufVortag ⟨1962, 1, 1⟩ = ⟨2026, 12, 31⟩ ∧ aktivdienstLetzterTagMit .geburtstag ⟨1962, 1, 1⟩ = ⟨2027, 12, 31⟩ ∧
+    aktivdienstLetzterTag ⟨1962, 1, 1⟩ = none ∧ aktivdienstLetzterTag ⟨1962, 1, 2⟩ = some ⟨2027, 12, 31⟩ ∧
+    imAktivdienst ⟨1962, 1, 1⟩ ⟨2026, 12, 31⟩ = .ja ∧ imAktivdienst ⟨1962, 1, 1⟩ ⟨2027, 1, 1⟩ = .offen ∧ imAktivdienst ⟨1962, 1, 1⟩ ⟨2028, 1, 1⟩ = .nein ∧
+    imAktivdienst ⟨1962, 1, 2⟩ ⟨2027, 1, 1⟩ = .ja ∧ imAktivdienst ⟨1980, 6, 1⟩ ⟨2022, 8, 19⟩ = .offen := by
+  decide +kernel
 
-/-- Beispiel: Wer 1962 geboren ist, gehört bis zum 31. Dezember 2032 der Reserve an. -/
-theorem reserve_beispiel : reserveLetzterTag ⟨1962, 6, 1⟩ = ⟨2032, 12, 31⟩ := by decide
+/-- § 17 Abs 1 Satz 3: Letzter Tag der Reserve nach der Lesart `l`: Die Zugehörigkeit endet „mit Ablauf von fünf Jahren ab Eintritt in die Reserve“. **Lesart:** Eintritt am 1. Jänner nach dem
+    Ende des aktiven Dienstes, Ende am 31. Dezember fünf Jahre später. -/
+def reserveLetzterTagMit (l : Lesart) (geburt : Datum) : Datum := ⟨(Vollendung.tag l geburt 65).jahr + 5, 12, 31⟩
+
+/-- Der letzte Tag der Reserve, wenn beide Lesarten der Vollendung ihn gleich ergeben. -/
+def reserveLetzterTag (geburt : Datum) : Option Datum := eindeutig (fun l => reserveLetzterTagMit l geburt)
+
+/-- Beispiel (beide Seiten des 1. Jänner): Wer am 1. Juni 1962 geboren ist, gehört bis zum 31. Dezember 2032 der Reserve an; für den 1. Jänner 1962 ist es `none`, für den 2. Jänner 1962 wieder der 31. Dezember 2032. -/
+theorem reserve_beispiel :
+    reserveLetzterTag ⟨1962, 6, 1⟩ = some ⟨2032, 12, 31⟩ ∧ reserveLetzterTag ⟨1962, 1, 1⟩ = none ∧ reserveLetzterTag ⟨1962, 1, 2⟩ = some ⟨2032, 12, 31⟩ := by
+  decide +kernel
 
 /-! ## § 4: Wahl und Amtsdauer -/
 
 /-- § 4 Abs 3 Satz 1: Kassier und Schriftführer müssen „spätestens am Tag der Wahl das 18. Lebensjahr vollendet“ haben. -/
-def kassierAlterErfuellt (geburt wahltag : Datum) : Bool := Datum.vollendetAmAnfang geburt wahltag 18
+def kassierAlterErfuellt (geburt wahltag : Datum) : Wertung :=
+  if Datum.lt wahltag giltAb then .offen else .ofBool (Datum.vollendetAmAnfang geburt wahltag 18)
 
 /-- Beispiel (beide Seiten): Wer am 15. Juni 2008 geboren ist, ist am 14. Juni 2026 noch nicht, am 15. Juni 2026 (18. Geburtstag) als Kassier oder Schriftführer wählbar. -/
 theorem kassier_alter_grenze :
-    kassierAlterErfuellt ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ = false ∧ kassierAlterErfuellt ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ = true := by
+    kassierAlterErfuellt ⟨2008, 6, 15⟩ ⟨2026, 6, 14⟩ = .nein ∧ kassierAlterErfuellt ⟨2008, 6, 15⟩ ⟨2026, 6, 15⟩ = .ja ∧
+    kassierAlterErfuellt ⟨1990, 6, 15⟩ ⟨2022, 8, 19⟩ = .offen := by
   decide
 
 /-- § 4 Abs 2 Satz 1: Wählbar zum Kommandanten: aktives Mitglied, Wählbarkeit zum Gemeinderat, mindestens fünf Jahre im aktiven Dienst, Gruppenkommandantenausbildung
@@ -199,10 +228,14 @@ theorem kommandant_dienstjahre :
     (KommandantKandidat.waehlbar ⟨true, true, 4, true⟩) = false ∧ (KommandantKandidat.waehlbar ⟨true, true, 5, true⟩) = true := by
   decide
 
-/-- § 4 Abs 1 und § 17 Abs 2: Letzter Tag des Amtes. Gewählt wird auf fünf Jahre, die Gewählten „bleiben bis zur Neuwahl im Amt“ (Satz 2): Nicht der Ablauf der fünf Jahre beendet das Amt, sondern die Neuwahl (`neuwahl`), spätestens aber das Ende des Jahres
+/-- § 4 Abs 1 und § 17 Abs 2: Letzter Tag des Amtes nach der Lesart `l`. Gewählt wird auf fünf Jahre, die Gewählten „bleiben bis zur Neuwahl im Amt“ (Satz 2): Nicht der Ablauf der fünf Jahre beendet das Amt, sondern die Neuwahl (`neuwahl`), spätestens aber das Ende des Jahres
     des 65. Lebensjahres („jedenfalls“). **Lesart:** Der Tag der Neuwahl ist der letzte Tag. Enthebung und vorzeitiges Ausscheiden (Abs 6 und 8) sind nicht modelliert. -/
-def amtsende (geburt neuwahl : Datum) : Datum :=
-  if Datum.le neuwahl (aktivdienstLetzterTag geburt) then neuwahl else aktivdienstLetzterTag geburt
+def amtsendeMit (l : Lesart) (geburt neuwahl : Datum) : Datum :=
+  if Datum.le neuwahl (aktivdienstLetzterTagMit l geburt) then neuwahl else aktivdienstLetzterTagMit l geburt
+
+/-- Das Ende des Amtes, wenn beide Lesarten der Vollendung es gleich ergeben (etwa stets, wenn die Neuwahl vor beiden Altersgrenzen liegt). -/
+def amtsende (geburt neuwahl : Datum) : Option Datum :=
+  if Datum.lt neuwahl giltAb then none else eindeutig (fun l => amtsendeMit l geburt neuwahl)
 
 /-- Hilfssatz: Ist `a` nicht vor oder gleich `b`, dann ist `b` vor oder gleich `a` (Totalität der kalendarischen Ordnung). -/
 theorem le_total_datum (a b : Datum) (h : Datum.le a b = false) : Datum.le b a = true := by
@@ -211,32 +244,37 @@ theorem le_total_datum (a b : Datum) (h : Datum.le a b = false) : Datum.le b a =
     decide_eq_true_eq, beq_eq_false_iff_ne, ne_eq] at h ⊢
   omega
 
-/-- Befund: Das Amt endet nie nach der Altersgrenze und nie nach der Neuwahl, und zwar genau mit dem früheren der beiden Tage. -/
-theorem amtsende_frueher (geburt neuwahl : Datum) :
-    Datum.le (amtsende geburt neuwahl) (aktivdienstLetzterTag geburt) = true ∧ Datum.le (amtsende geburt neuwahl) neuwahl = true ∧
-    (amtsende geburt neuwahl = neuwahl ∨ amtsende geburt neuwahl = aktivdienstLetzterTag geburt) := by
-  unfold amtsende
+/-- Befund: Das Amt endet je Lesart nie nach der Altersgrenze und nie nach der Neuwahl, und zwar genau mit dem früheren der beiden Tage. -/
+theorem amtsende_frueher (l : Lesart) (geburt neuwahl : Datum) :
+    Datum.le (amtsendeMit l geburt neuwahl) (aktivdienstLetzterTagMit l geburt) = true ∧ Datum.le (amtsendeMit l geburt neuwahl) neuwahl = true ∧
+    (amtsendeMit l geburt neuwahl = neuwahl ∨ amtsendeMit l geburt neuwahl = aktivdienstLetzterTagMit l geburt) := by
+  unfold amtsendeMit
   split
   · rename_i h
     exact ⟨h, by unfold Datum.le; simp, Or.inl rfl⟩
   · rename_i h
-    have hf : Datum.le neuwahl (aktivdienstLetzterTag geburt) = false := by
-      revert h; cases Datum.le neuwahl (aktivdienstLetzterTag geburt) <;> simp
+    have hf : Datum.le neuwahl (aktivdienstLetzterTagMit l geburt) = false := by
+      revert h; cases Datum.le neuwahl (aktivdienstLetzterTagMit l geburt) <;> simp
     exact ⟨by unfold Datum.le; simp, le_total_datum _ _ hf, Or.inr rfl⟩
 
-example := amtsende_frueher ⟨1962, 6, 1⟩ ⟨2029, 3, 1⟩
+example := amtsende_frueher .geburtstag ⟨1962, 6, 1⟩ ⟨2029, 3, 1⟩
 
-/-- Beispiel: Wer 1962 geboren ist, scheidet am 31. Dezember 2027 aus dem Amt, auch wenn erst 2031 neu gewählt wird; wer 1980 geboren ist, bleibt auch nach Ablauf der fünf Jahre (hier bis zur Neuwahl am 20. April 2031) im Amt. -/
+/-- Beispiel: Wer am 1. Juni 1962 geboren ist, scheidet am 31. Dezember 2027 aus dem Amt, auch wenn erst 2031 neu gewählt wird; wer 1980 geboren ist, bleibt auch nach Ablauf der fünf Jahre (hier bis zur Neuwahl am 20. April 2031) im Amt.
+    Für den 1. Jänner 1962 ist das Ende `none`, wenn die Neuwahl nach dem 31. Dezember 2026 liegt, sonst die Neuwahl. -/
 theorem amtsende_beispiel :
-    amtsende ⟨1962, 6, 1⟩ ⟨2031, 4, 20⟩ = ⟨2027, 12, 31⟩ ∧ amtsende ⟨1980, 6, 1⟩ ⟨2031, 4, 20⟩ = ⟨2031, 4, 20⟩ := by
-  constructor <;> decide +kernel
+    amtsende ⟨1962, 6, 1⟩ ⟨2031, 4, 20⟩ = some ⟨2027, 12, 31⟩ ∧ amtsende ⟨1980, 6, 1⟩ ⟨2031, 4, 20⟩ = some ⟨2031, 4, 20⟩ ∧
+    amtsende ⟨1962, 1, 1⟩ ⟨2031, 4, 20⟩ = none ∧ amtsende ⟨1962, 1, 1⟩ ⟨2026, 4, 20⟩ = some ⟨2026, 4, 20⟩ ∧
+    amtsende ⟨1980, 6, 1⟩ ⟨2022, 8, 19⟩ = none := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 /-- § 4 Abs 8: Ist die Neuwahl nach vorzeitigem Ausscheiden (anderer Grund als Abs 6) am `tag` rechtzeitig („innerhalb von drei Monaten“)? Ob ein Ende an einem freien Tag rückt, ist offen. -/
 def neuwahlRechtzeitig (ausscheiden tag : Datum) : Wertung :=
+  if Datum.lt ausscheiden giltAb then .offen else
   Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate ausscheiden 3) tag
 
 /-- § 4 Abs 6 Satz 4: Ist die Einberufung der Hauptversammlung am `tag` rechtzeitig („binnen vier Wochen“ nach Rechtskraft des Enthebungsbescheides)? Verschiebung offen wie oben. -/
 def einberufungRechtzeitig (rechtskraft tag : Datum) : Wertung :=
+  if Datum.lt rechtskraft giltAb then .offen else
   Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusTage rechtskraft 28) tag
 
 /-- Beispiel (beide Seiten, mit Fristende am Wochenende): Scheidet der Kommandant am 30. November 2026 aus, ist die Neuwahl rechnerisch bis 28. Februar 2027 (Sonntag) durchzuführen: am 1. März 2027 `offen`, am 2. März verspätet. Bei Rechtskraft am 2. Februar 2026 ist die
@@ -245,5 +283,16 @@ theorem neuwahl_beispiele :
     neuwahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = .ja ∧ neuwahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 1⟩ = .offen ∧ neuwahlRechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 3, 2⟩ = .nein ∧
     einberufungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ = .ja ∧ einberufungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 3⟩ = .nein := by
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- Am 20. August 2022 selbst rechnet das Modell schon, am Tag davor nicht. -/
+theorem tirol_mitglieder_geltungsbeginn :
+    imAktivdienst ⟨1980, 6, 1⟩ ⟨2022, 8, 20⟩ = .ja ∧
+    kassierAlterErfuellt ⟨1990, 6, 15⟩ ⟨2022, 8, 20⟩ = .ja ∧
+    amtsende ⟨1980, 6, 1⟩ ⟨2022, 8, 20⟩ = some ⟨2022, 8, 20⟩ ∧
+    neuwahlRechtzeitig ⟨2022, 8, 19⟩ ⟨2022, 8, 20⟩ = .offen ∧
+    neuwahlRechtzeitig ⟨2022, 8, 20⟩ ⟨2022, 8, 22⟩ = .ja ∧
+    einberufungRechtzeitig ⟨2022, 8, 19⟩ ⟨2022, 8, 22⟩ = .offen ∧
+    einberufungRechtzeitig ⟨2022, 8, 20⟩ ⟨2022, 8, 22⟩ = .ja := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 end AustrianLawLean.TirLFG.Mitglieder

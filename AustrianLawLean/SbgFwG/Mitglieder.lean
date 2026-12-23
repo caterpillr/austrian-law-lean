@@ -63,6 +63,8 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "FwG 2018 §37" --gericht Vwgh
   § 8, § 9 Abs 2 und 5, § 9a, § 10 Abs 2, § 11, § 12 und alle Teile II bis VIII außer den Kosten.
 * Was körperlich und geistig gewachsen, „Verlässlichkeit“ und wichtige und berücksichtigungswürdige Gründe bedeuten (Wertungen); das Stichwahlverfahren und das Los.
 
+**Geltung:** Die modellierten Bestimmungen gelten in dieser Fassung seit 1. März 2018 (§ 44); für frühere Sachverhalte antwortet das Modell nicht (`giltAb`).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 3, 5, 7, 9, 10 Salzburger Feuerwehrgesetz 2018 | `hoechste_einstufung_median`, `gruppen_monoton`, `fristen_feiertag`
@@ -70,6 +72,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.SbgFwG.Mitglieder
 
 open AustrianLawLean.Grundlagen
+
+/-- Beginn der Geltung der modellierten Fassung (Salzburger Feuerwehrgesetz 2018, § 44: 1. März 2018). Für Sachverhalte davor antwortet das Modell nicht. -/
+def giltAb : Datum := ⟨2018, 3, 1⟩
 open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## § 3: Ortsklassen und Gruppen -/
@@ -170,13 +175,15 @@ theorem zug_22_personen : zugPersonen = 22 := by decide
 def jugendFruehestens (geburt : Datum) : Datum := Datum.geburtstag geburt 10
 
 /-- § 7 Abs 1 lit a: „mindestens das 15. und noch nicht das 70. Lebensjahr vollendet“. -/
-def aktivalterErfuellt (geburt stichtag : Datum) : Bool :=
-  Datum.vollendetAmAnfang geburt stichtag 15 && !Datum.vollendetAmAnfang geburt stichtag 70
+def aktivalterErfuellt (geburt stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag giltAb then .offen
+  else .ofBool (Datum.vollendetAmAnfang geburt stichtag 15 && !Datum.vollendetAmAnfang geburt stichtag 70)
 
 /-- Beispiel (beide Seiten): Geboren am 20. Juni 2011 ist man am 19. Juni 2026 noch nicht, am 20. Juni 2026 (15. Geburtstag) aktiv geeignet; geboren am 1. April 1956 am 31. März 2026 noch, am 1. April 2026 (70. Geburtstag) nicht mehr. -/
 theorem aktivalter_grenzen :
-    aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 19⟩ = false ∧ aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 20⟩ = true ∧
-    aktivalterErfuellt ⟨1956, 4, 1⟩ ⟨2026, 3, 31⟩ = true ∧ aktivalterErfuellt ⟨1956, 4, 1⟩ ⟨2026, 4, 1⟩ = false := by
+    aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 19⟩ = .nein ∧ aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 20⟩ = .ja ∧
+    aktivalterErfuellt ⟨1956, 4, 1⟩ ⟨2026, 3, 31⟩ = .ja ∧ aktivalterErfuellt ⟨1956, 4, 1⟩ ⟨2026, 4, 1⟩ = .nein ∧
+    aktivalterErfuellt ⟨1990, 4, 1⟩ ⟨2018, 2, 28⟩ = .offen ∧ aktivalterErfuellt ⟨1990, 4, 1⟩ ⟨2018, 3, 1⟩ = .ja := by
   decide
 
 /-- Beispiel: Der Beitritt zur Feuerwehrjugend ist für ein am 29. Februar 2016 geborenes Kind frühestens am 28. Februar 2026 (Klemmregel für den Geburtstag). -/
@@ -202,12 +209,12 @@ theorem ueberstellung_grenzen :
 
 /-- § 5 Abs 9 Satz 2: Frühester Tag des Antrags auf Wiederaufnahme nach einem Ausschluss wegen § 7 Abs 1 lit c: „nach Ablauf von drei Jahren ab Rechtskraft“. **Lesart:** Die Frist endet mit dem dritten Jahrestag der
     Rechtskraft; frühestens zulässig ist der Tag danach. -/
-def wiederaufnahmeAntragFruehestens (rechtskraft : Datum) : Datum := Datum.folgetag (Datum.plusJahre rechtskraft 3)
+def wiederaufnahmeAntragFruehestens (rechtskraft : Datum) : Option Datum :=
+  if Datum.lt rechtskraft giltAb then none else some (Datum.folgetag (Datum.plusJahre rechtskraft 3))
 
 /-- Beispiel: Bei Rechtskraft am 15. Mai 2026 ist der Antrag frühestens am 16. Mai 2029 zulässig. -/
-theorem wiederaufnahme_beispiel : wiederaufnahmeAntragFruehestens ⟨2026, 5, 15⟩ = ⟨2029, 5, 16⟩ := by
-  unfold wiederaufnahmeAntragFruehestens
-  decide +kernel
+theorem wiederaufnahme_beispiel : wiederaufnahmeAntragFruehestens ⟨2026, 5, 15⟩ = some ⟨2029, 5, 16⟩ ∧ wiederaufnahmeAntragFruehestens ⟨2018, 2, 28⟩ = none := by
+  refine ⟨?_, ?_⟩ <;> decide +kernel
 
 /-! ## §§ 9 und 10: Wahl und Abberufung -/
 
@@ -225,10 +232,12 @@ def rueckwaertsRechtzeitig (stichtag : Datum) (tag : Datum) : Wertung :=
   if tag.toTag ≤ fruehest then .ja else if stichtag.toTag < tag.toTag then .nein else .offen
 
 /-- § 9 Abs 1 Satz 2: Einberufung mindestens zwei Wochen vor der Wahl. -/
-def einberufungRechtzeitig (einberufung wahltag : Datum) : Wertung := rueckwaertsRechtzeitig (Datum.ofTag (wahltag.toTag - 14)) einberufung
+def einberufungRechtzeitig (einberufung wahltag : Datum) : Wertung :=
+  if Datum.lt wahltag giltAb then .offen else rueckwaertsRechtzeitig (Datum.ofTag (wahltag.toTag - 14)) einberufung
 
 /-- § 9 Abs 3 Satz 1: Ein Wahlvorschlag ist „bis spätestens drei Tage vor der Wahl“ einzubringen (gleiche offene Verschiebung). -/
-def wahlvorschlagRechtzeitig (vorschlag wahltag : Datum) : Wertung := rueckwaertsRechtzeitig (Datum.ofTag (wahltag.toTag - 3)) vorschlag
+def wahlvorschlagRechtzeitig (vorschlag wahltag : Datum) : Wertung :=
+  if Datum.lt wahltag giltAb then .offen else rueckwaertsRechtzeitig (Datum.ofTag (wahltag.toTag - 3)) vorschlag
 
 /-- § 10 Abs 1: Beurlaubung ist möglich, wenn die Verhinderung „voraussichtlich längere, sechs Monate übersteigende Zeit“ dauert (Prognose in vollen Monaten und Resttagen). -/
 def beurlaubungMoeglich (monate tage : Nat) : Bool := decide (6 < monate) || (monate == 6 && decide (0 < tage))
@@ -238,6 +247,7 @@ def abberufungGeboten (verlangende wahlberechtigte : Nat) : Bool := decide (2 * 
 
 /-- § 10 Abs 4: Ist die Neuwahl am `tag` rechtzeitig („innerhalb eines Monats“)? Ein Ende an einem freien Tag kann auf den nächsten Werktag rücken (offen). -/
 def neuwahlRechtzeitig (erledigung tag : Datum) : Wertung :=
+  if Datum.lt erledigung giltAb then .offen else
   Fristende.rechtzeitigMitOderOhneVerschiebung (Datum.plusMonate erledigung 1) tag
 
 /-- Beispiel (beide Seiten der Grenzen, 30 Wahlberechtigte): 20 Anwesende genügen, 19 nicht (es sei denn, die halbe Stunde ist abgewartet); 20 Verlangende erzwingen die Abberufung, 19 nicht. -/
@@ -261,5 +271,22 @@ theorem fristen_feiertag :
     einberufungRechtzeitig ⟨2026, 12, 24⟩ ⟨2027, 1, 9⟩ = .ja ∧ einberufungRechtzeitig ⟨2026, 12, 26⟩ ⟨2027, 1, 9⟩ = .offen ∧
     einberufungRechtzeitig ⟨2026, 12, 27⟩ ⟨2027, 1, 9⟩ = .nein ∧ neuwahlRechtzeitig ⟨2026, 11, 25⟩ ⟨2026, 12, 28⟩ = .offen := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- Am 1. März 2018 selbst rechnet das Modell schon, am Tag davor nicht. -/
+theorem salzburg_mitglieder_geltungsbeginn :
+    wiederaufnahmeAntragFruehestens ⟨2018, 3, 1⟩ = some ⟨2021, 3, 2⟩ ∧
+    einberufungRechtzeitig ⟨2018, 1, 2⟩ ⟨2018, 2, 28⟩ = .offen ∧
+    einberufungRechtzeitig ⟨2018, 1, 2⟩ ⟨2018, 3, 1⟩ = .ja ∧
+    wahlvorschlagRechtzeitig ⟨2018, 1, 2⟩ ⟨2018, 2, 28⟩ = .offen ∧
+    wahlvorschlagRechtzeitig ⟨2018, 1, 2⟩ ⟨2018, 3, 1⟩ = .ja ∧
+    neuwahlRechtzeitig ⟨2018, 2, 28⟩ ⟨2018, 3, 15⟩ = .offen ∧
+    neuwahlRechtzeitig ⟨2018, 3, 1⟩ ⟨2018, 3, 15⟩ = .ja := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- Ortsklassen 3 und 4. -/
+theorem gruppen_mittlere_klassen :
+    gruppen 3 = some (4, 4) ∧
+    gruppen 4 = some (4, 5) := by
+  refine ⟨?_, ?_⟩ <;> decide
 
 end AustrianLawLean.SbgFwG.Mitglieder

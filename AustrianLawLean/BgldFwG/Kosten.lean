@@ -39,14 +39,14 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "Bgld. FwG 2019 §64" --gerich
   (Kostenfolge `nurSondereinsatzmittel`). Wer die Feuerwehr bei einem Elementarereignis über die Erstmaßnahmen hinaus in Anspruch nimmt (etwa das spätere Auspumpen eines Kellers),
   zahlt alle Kosten; im Tiroler Landes-Feuerwehrgesetz 2001 ist jeder Einsatz bei „Elementarereignissen“ kostenfrei (`TirLFG.Kosten.Anlass.kostenersatz`).
 * **Fristen der Entschädigung (`antrag_fristen_grenzen`, `antrag_feiertag_offen`):** Der Antrag auf Verdienstentgang (Einsätze im Rahmen der örtlichen Feuer- und Gefahrenpolizei) ist innerhalb eines Jahres, der auf Ersatz persönlicher Sachwerte unverzüglich, längstens binnen 14 Tagen nach dem Einsatz zu stellen.
-  Den Beginn der Jahresfrist nennt Abs 1 nicht (**Lesart:** Ende des Einsatzes). Ob ein Fristende an einem freien Tag auf den nächsten Werktag rückt, sagt das Gesetz nicht: Dazwischen ist das Ergebnis `offen`.
+  Den Beginn der Jahresfrist nennt Abs 1 nicht; gerechnet werden das Ende des Einsatzes und das Bekanntwerden des Entgangs, bei Abweichung `offen`. Ob ein Fristende an einem freien Tag auf den nächsten Werktag rückt, sagt das Gesetz nicht: Dazwischen ist das Ergebnis `offen`.
 * **Versicherungssumme (`versicherung_grenze`):** Drei Millionen Euro sind noch ausreichend, ein Cent weniger nicht.
 
 ## Nicht modelliert
 
 * § 62 und § 63 (Kosten des Feuerwehrwesens, Finanzierung des Landesfeuerwehrverbands), § 64 Abs 2 und Abs 5 bis 7 (Brandsicherheitswache, Betriebsfeuerwehr, Verfahren, Tarifordnung), § 65 Abs 1 Satz 3 (überörtliche Einsätze) und Abs 2 Satz 1, 3 und 4, § 66, § 17 (Entschädigung bei Hilfeleistung und Duldung), § 82 Abs 1 Z 3 bis 8.
-* §§ 88 und 89 (Inkrafttreten am 1. Jänner 2020, Übergangsbestimmungen) enthalten keine Übergangsregel zu §§ 64, 65 und 82; ältere Sachverhalte (Bgld. FWG 1994) sind nicht modelliert.
-* Der Betrag des Kostenersatzes und die Beweislast; was „grob fahrlässig“, „ohne hinreichenden Grund“, „missbräuchlich“ und „mutwillig“ bedeuten (Wertungen, hier Parameter); der Beginn der Frist des § 65 Abs 1 im Wortlaut.
+* §§ 88 und 89 (Inkrafttreten am 1. Jänner 2020, Übergangsbestimmungen) enthalten keine Übergangsregel zu §§ 64, 65 und 82; ältere Sachverhalte (Bgld. FWG 1994) sind nicht modelliert; für Fristen mit Ende des Einsatzes vor dem 1. Jänner 2020 antwortet das Modell `offen`.
+* Der Betrag des Kostenersatzes und die Beweislast; was „grob fahrlässig“, „ohne hinreichenden Grund“, „missbräuchlich“ und „mutwillig“ bedeuten (Wertungen, hier Parameter); welcher Beginn der Jahresfrist des § 65 Abs 1 gilt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -57,6 +57,9 @@ namespace AustrianLawLean.BgldFwG.Kosten
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+
+/-- Beginn der Geltung des Bgld. FwG 2019 (§ 88): 1. Jänner 2020. Davor antwortet das Modell bei den Fristen nicht. -/
+def giltAb : Datum := ⟨2020, 1, 1⟩
 
 /-! ## § 64: Kostenersatz -/
 
@@ -135,14 +138,18 @@ theorem kosten_beispiele :
 
 /-! ## § 65: Entschädigung und Versicherungsschutz -/
 
-/-- § 65 Abs 1 Satz 2: Der Antrag auf Entschädigung wird „innerhalb eines Jahres“ eingebracht. **Lesart:** Das Jahr beginnt mit dem Ende des Einsatzes (der Wortlaut nennt den Fristbeginn nicht) und endet rechnerisch am Jahrestag. Ob das Ende
-    an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, ist offen (`Fristende.rechtzeitigMitOderOhneVerschiebung`). -/
-def entschaedigungsantragRechtzeitig (einsatzende antrag : Datum) : Wertung :=
-  rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre einsatzende 1) antrag
+/-- § 65 Abs 1 Satz 2: Der Antrag auf Entschädigung wird „innerhalb eines Jahres“ eingebracht. Den Beginn nennt der Wortlaut nicht; gerechnet werden beide Lesarten: Ende des Einsatzes und Entstehen oder Bekanntwerden des Verdienstentgangs
+    (`entgangBekannt`). Stimmen sie überein, ist das das Ergebnis, sonst `offen`; ebenso, wenn der Einsatz vor dem Geltungsbeginn endete. Ob das Ende an einem Samstag, Sonntag oder Feiertag auf den nächsten Werktag rückt, ist offen (`Fristende.rechtzeitigMitOderOhneVerschiebung`). -/
+def entschaedigungsantragRechtzeitig (einsatzende entgangBekannt antrag : Datum) : Wertung :=
+  if Datum.lt einsatzende giltAb then .offen else
+  let abEinsatz := rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre einsatzende 1) antrag
+  let abKenntnis := rechtzeitigMitOderOhneVerschiebung (Datum.plusJahre entgangBekannt 1) antrag
+  if abEinsatz = abKenntnis then abEinsatz else .offen
 
 /-- § 65 Abs 2 Satz 2: Der Ersatz der Schäden an persönlichen Sachwerten ist „unverzüglich, längstens jedoch 14 Tage nach Beendigung des Einsatzes“ zu beantragen. Beides muss erfüllt sein: „unverzüglich“ ist eine Wertung, die 14 Tage sind die Höchstfrist
-    (Verschiebung eines Endes an einem freien Tag offen). -/
+    (Verschiebung eines Endes an einem freien Tag offen). `offen` bei Ende vor dem Geltungsbeginn. -/
 def sachschadenantragRechtzeitig (ende antrag : Datum) (unverzueglich : Wertung) : Wertung :=
+  if Datum.lt ende giltAb then .offen else
   Wertung.und unverzueglich (rechtzeitigMitOderOhneVerschiebung (Datum.plusTage ende 14) antrag)
 
 /-- § 65 Abs 3 Satz 1: Die Mindestversicherungssumme der Haftpflichtversicherung: drei Millionen Euro, in Cent. -/
@@ -151,10 +158,11 @@ def versicherungssummeAusreichend (summeCent : Nat) : Bool := decide (300000000 
 /-- Beispiel (beide Seiten der Fristen): Endet der Einsatz am 10. Juni 2026, ist der Antrag auf Verdienstentgang am 10. Juni 2027 (Donnerstag) noch, am 11. Juni 2027 nicht mehr rechtzeitig; der auf Ersatz persönlicher Sachwerte, unverzüglich gestellt,
     am 24. Juni 2026 noch, am 25. Juni 2026 nicht mehr. Ohne „unverzüglich“ genügt auch die Einhaltung der 14 Tage nicht. -/
 theorem antrag_fristen_grenzen :
-    entschaedigungsantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2027, 6, 10⟩ = .ja ∧ entschaedigungsantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2027, 6, 11⟩ = .nein ∧
+    entschaedigungsantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 10⟩ ⟨2027, 6, 10⟩ = .ja ∧ entschaedigungsantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 10⟩ ⟨2027, 6, 11⟩ = .nein ∧
+    entschaedigungsantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 9, 1⟩ ⟨2027, 6, 11⟩ = .offen ∧ entschaedigungsantragRechtzeitig ⟨2019, 6, 10⟩ ⟨2019, 6, 10⟩ ⟨2019, 7, 1⟩ = .offen ∧
     sachschadenantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 24⟩ .ja = .ja ∧ sachschadenantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 25⟩ .ja = .nein ∧
     sachschadenantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 24⟩ .nein = .nein ∧ sachschadenantragRechtzeitig ⟨2026, 6, 10⟩ ⟨2026, 6, 24⟩ .offen = .offen := by
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 /-- Beispiel (Fristende am Feiertag): Endet der Einsatz am 11. Dezember 2026, ist der 14. Tag der 25. Dezember 2026. Ein Antrag am 28. Dezember (Montag) ist `offen` (je nachdem, ob das Ende rückt), am 29. Dezember verspätet. -/
 theorem antrag_feiertag_offen :
@@ -191,5 +199,13 @@ theorem uebertretung_beispiele :
     verwaltungsuebertretung .behindern true false = some true ∧ verwaltungsuebertretung .missbrauch false false = some false ∧ verwaltungsuebertretung .behindern true true = some false ∧
     verwaltungsuebertretung .andere true false = none ∧ hoechststrafeCent = 1500 * 100 := by
   decide
+
+/-- Ein Einsatz oder Ende am 31. Dezember 2019 bleibt `offen`, am 1. Jänner 2020 rechnet das Modell. -/
+theorem burgenland_antraege_geltungsbeginn :
+    entschaedigungsantragRechtzeitig ⟨2019, 12, 31⟩ ⟨2019, 12, 31⟩ ⟨2020, 1, 2⟩ = .offen ∧
+    entschaedigungsantragRechtzeitig ⟨2020, 1, 1⟩ ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ = .ja ∧
+    sachschadenantragRechtzeitig ⟨2019, 12, 31⟩ ⟨2020, 1, 2⟩ .ja = .offen ∧
+    sachschadenantragRechtzeitig ⟨2020, 1, 1⟩ ⟨2020, 1, 2⟩ .ja = .ja := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 end AustrianLawLean.BgldFwG.Kosten

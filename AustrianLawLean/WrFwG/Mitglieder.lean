@@ -56,6 +56,8 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "W-FWG §5" --gericht Vwgh` (0
 * Fristenlauf mit Sonn- und Feiertagen beim Austritt (ein Wirksamkeitstermin, keine Frist für eine Handlung).
 * Die Gesamtfassung des W-FWG (Stand 13. Dezember 2026) enthält keine Übergangsbestimmungen.
 
+**Geltung:** §§ 5, 8 und 12 gelten in dieser Fassung seit 14. April 2018; für frühere Sachverhalte antwortet `aufnahme` nicht (`giltAb`). Die reinen Altersrechnungen (`aufnahmealterErfuellt`, `aufnahmealterEng`, `volljaehrig`) prüfen nur das Alter.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 5, 8, 12 W-FWG | `minderjaehrige_brauchen_zustimmung`, `verurteilung_schlaegt_offen`, `aufnahme_monoton`
@@ -63,6 +65,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.WrFwG.Mitglieder
 
 open AustrianLawLean.Grundlagen
+
+/-- Beginn der Geltung der modellierten Fassung (Wiener Feuerwehrgesetz §§ 5, 8 und 12, Fassung seit 14. April 2018). Für Sachverhalte davor antwortet das Modell nicht. -/
+def giltAb : Datum := ⟨2018, 4, 14⟩
 open AustrianLawLean.Grundlagen.Wertung
 
 /-! ## § 5 Abs 4: Aufnahme in eine Freiwillige Feuerwehr -/
@@ -105,6 +110,7 @@ def zustimmungErfuellt (b : Bewerber) (stichtag : Datum) : Bool :=
     Kleene-Verknüpfung `Wertung.und` verbunden: Ein feststehendes „nein“ (Alter, Wohnsitz, Verurteilung, fehlende Zustimmung)
     entscheidet, auch wenn Eignung oder Leumund noch offen sind. -/
 def aufnahme (b : Bewerber) (stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag giltAb then .offen else
   Wertung.und (Wertung.ofBool (aufnahmealterErfuellt b.geburt stichtag))
     (Wertung.und (Wertung.ofBool b.wohnsitzImGebiet)
       (Wertung.und (Wertung.ofBool !b.verurteilungNichtGetilgt)
@@ -143,31 +149,33 @@ theorem und_nein_rechts (x : Wertung) : Wertung.und x Wertung.nein = Wertung.nei
 /-- Befund: Wer das 18. Lebensjahr noch nicht vollendet hat (also auch mit 17, dem Mindestalter), darf nur mit Zustimmung der gesetzlichen Vertretung
     aufgenommen werden: ohne Zustimmung ist das Ergebnis „nein“, gleich wie Eignung und Leumund ausfallen. -/
 theorem minderjaehrige_brauchen_zustimmung (b : Bewerber) (stichtag : Datum)
-    (h18 : Datum.vollendetAmAnfang b.geburt stichtag 18 = false)
+    (hg : Datum.lt stichtag giltAb = false) (h18 : Datum.vollendetAmAnfang b.geburt stichtag 18 = false)
     (hz : b.zustimmungVertretung = false) : aufnahme b stichtag = Wertung.nein := by
   have hz' : zustimmungErfuellt b stichtag = false := by
     simp [zustimmungErfuellt, volljaehrig, h18, hz]
   unfold aufnahme
-  rw [hz']
-  simp only [Wertung.ofBool, und_nein_links, und_nein_rechts]
+  rw [hg, hz']
+  simp only [Bool.false_eq_true, ite_false, Wertung.ofBool, und_nein_links, und_nein_rechts]
 
-example := minderjaehrige_brauchen_zustimmung ⟨⟨2009, 7, 1⟩, true, false, false, .ja, .ja⟩ ⟨2026, 12, 13⟩ (by decide) rfl
+example := minderjaehrige_brauchen_zustimmung ⟨⟨2009, 7, 1⟩, true, false, false, .ja, .ja⟩ ⟨2026, 12, 13⟩ (by decide) (by decide) rfl
 
 /-- Befund (feststehend schlägt offen): Eine nicht getilgte Verurteilung nach § 5 Abs 4 Satz 2 macht die Aufnahme zu „nein“, auch
     wenn Eignung und Leumund offen sind. -/
-theorem verurteilung_schlaegt_offen (b : Bewerber) (stichtag : Datum) (h : b.verurteilungNichtGetilgt = true) :
+theorem verurteilung_schlaegt_offen (b : Bewerber) (stichtag : Datum) (hg : Datum.lt stichtag giltAb = false) (h : b.verurteilungNichtGetilgt = true) :
     aufnahme b stichtag = Wertung.nein := by
   unfold aufnahme
-  rw [h]
-  simp only [Bool.not_true, Wertung.ofBool, und_nein_links, und_nein_rechts]
+  rw [hg, h]
+  simp only [Bool.false_eq_true, ite_false, Bool.not_true, Wertung.ofBool, und_nein_links, und_nein_rechts]
 
-example := verurteilung_schlaegt_offen ⟨⟨2000, 1, 1⟩, true, true, true, .offen, .offen⟩ ⟨2026, 12, 13⟩ rfl
+example := verurteilung_schlaegt_offen ⟨⟨2000, 1, 1⟩, true, true, true, .offen, .offen⟩ ⟨2026, 12, 13⟩ (by decide) rfl
 
 /-- Befund: Die Aufnahme ist monoton in den beiden Wertungen: Wird eine offene Wertung entschieden, ändert sich ein schon
     bestimmtes Ergebnis nicht. -/
 theorem aufnahme_monoton (b : Bewerber) (stichtag : Datum) (e l : Wertung) (he : Wertung.Verfeinert b.eignung e) (hl : Wertung.Verfeinert b.leumund l) :
     Wertung.Verfeinert (aufnahme b stichtag) (aufnahme { b with eignung := e, leumund := l } stichtag) := by
   unfold aufnahme
+  split
+  · exact Wertung.verfeinert_refl _
   exact Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _)
     (Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono he hl))))
 
@@ -192,22 +200,25 @@ theorem siebzehn_mit_und_ohne_zustimmung :
 
 /-- § 12 Abs 3: Der Austritt „tritt vier Wochen nach Einlangen der Erklärung in Wirksamkeit“. **Lesart:** vier Wochen sind 28 Tage;
     der Austritt wirkt am Tag, der 28 Tage nach dem Einlangen liegt. -/
-def austrittWirksam (einlangen : Datum) : Datum := Datum.plusTage einlangen 28
+def austrittWirksam (einlangen : Datum) : Option Datum :=
+  if Datum.lt einlangen giltAb then none else some (Datum.plusTage einlangen 28)
 
 /-- Ausgewiesen (entfaltet die Definition): Der Austritt wirkt am selben Wochentag vier Wochen später. -/
-theorem austritt_28_tage (einlangen : Datum) :
-    Datum.toTag (austrittWirksam einlangen) = Datum.toTag einlangen + 28 := by
-  unfold austrittWirksam
-  exact Datum.toTag_plusTage einlangen 28
+theorem austritt_28_tage (einlangen wirksam : Datum) (h : austrittWirksam einlangen = some wirksam) :
+    Datum.toTag wirksam = Datum.toTag einlangen + 28 := by
+  unfold austrittWirksam at h
+  split at h
+  · cases h
+  · cases h; exact Datum.toTag_plusTage einlangen 28
 
-example := austritt_28_tage ⟨2026, 2, 2⟩
+example := austritt_28_tage ⟨2026, 2, 2⟩ (Datum.plusTage ⟨2026, 2, 2⟩ 28) (by simp [austrittWirksam, Datum.lt, giltAb])
 
 /-- Beispiel: Geht die Austrittserklärung am 5. Jänner 2026 ein, wirkt der Austritt am 2. Februar 2026; geht sie am 4. Februar 2026 ein,
     wirkt er am 4. März 2026 (kein Schaltjahr). -/
 theorem austritt_beispiele :
-    austrittWirksam ⟨2026, 1, 5⟩ = ⟨2026, 2, 2⟩ ∧ austrittWirksam ⟨2026, 2, 4⟩ = ⟨2026, 3, 4⟩ := by
+    austrittWirksam ⟨2026, 1, 5⟩ = some ⟨2026, 2, 2⟩ ∧ austrittWirksam ⟨2026, 2, 4⟩ = some ⟨2026, 3, 4⟩ ∧ austrittWirksam ⟨2018, 4, 13⟩ = none := by
   unfold austrittWirksam
-  constructor <;> decide +kernel
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
 
 /-- § 12 Abs 4: Der Ausschluss ist zu verfügen a) bei wiederholten groben Pflichtverletzungen (Wertung); b) bei Verlust des guten
     Leumundes (Wertung) sowie bei Verurteilung wegen eines Verbrechens oder wegen einer Übertretung des Diebstahls, der
@@ -233,13 +244,31 @@ theorem ausschluss_beispiele :
 
 /-- § 8 Abs 2: Kommandantinnen, Kommandanten und deren Stellvertretungen sind „jeweils für fünf Jahre zu bestellen“. **Lesart:** Der letzte
     Tag der Funktion ist der Tag vor dem fünften Jahrestag der Bestellung (der Tag der Bestellung zählt mit). -/
-def funktionLetzterTag (bestellung : Datum) : Datum := Datum.vortag (Datum.plusJahre bestellung 5)
+def funktionLetzterTag (bestellung : Datum) : Option Datum :=
+  if Datum.lt bestellung giltAb then none else some (Datum.vortag (Datum.plusJahre bestellung 5))
 
 /-- Beispiel: Wer am 1. März 2026 bestellt wird, ist bis 28. Februar 2031 im Amt; wer am 29. Februar 2024 bestellt wird (Schaltjahr),
     bis 27. Februar 2029 (Klemmregel auf den 28. Februar 2029, davon der Vortag). -/
 theorem funktion_beispiele :
-    funktionLetzterTag ⟨2026, 3, 1⟩ = ⟨2031, 2, 28⟩ ∧ funktionLetzterTag ⟨2024, 2, 29⟩ = ⟨2029, 2, 27⟩ := by
+    funktionLetzterTag ⟨2026, 3, 1⟩ = some ⟨2031, 2, 28⟩ ∧ funktionLetzterTag ⟨2024, 2, 29⟩ = some ⟨2029, 2, 27⟩ ∧ funktionLetzterTag ⟨2018, 4, 13⟩ = none := by
   unfold funktionLetzterTag
-  constructor <;> decide +kernel
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- Geltungsbeginn 14. April 2018; Alter 17 und 50 innerhalb der Aufnahme. -/
+theorem wien_mitglieder_grenztage :
+    aufnahme ⟨⟨1990, 5, 1⟩, true, false, false, .ja, .ja⟩ ⟨2018, 4, 13⟩ = Wertung.offen ∧
+    aufnahme ⟨⟨1990, 5, 1⟩, true, false, false, .ja, .ja⟩ ⟨2018, 4, 14⟩ = Wertung.ja ∧
+    aufnahme ⟨⟨2009, 7, 1⟩, true, false, true, .ja, .ja⟩ ⟨2026, 6, 30⟩ = Wertung.nein ∧
+    aufnahme ⟨⟨2009, 7, 1⟩, true, false, true, .ja, .ja⟩ ⟨2026, 7, 1⟩ = Wertung.ja ∧
+    aufnahme ⟨⟨1976, 3, 10⟩, true, false, false, .ja, .ja⟩ ⟨2026, 3, 10⟩ = Wertung.ja ∧
+    funktionLetzterTag ⟨2018, 4, 14⟩ = some ⟨2023, 4, 13⟩ := by
+  unfold funktionLetzterTag
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- Die engere Lesart (`aufnahmealterEng`): von 17 bis zum Tag vor dem 50. Geburtstag. -/
+theorem hoechstalter_eng_grenzen :
+    aufnahmealterEng ⟨2009, 6, 15⟩ ⟨2026, 6, 14⟩ = false ∧ aufnahmealterEng ⟨2009, 6, 15⟩ ⟨2026, 6, 15⟩ = true ∧
+    aufnahmealterEng ⟨1976, 3, 10⟩ ⟨2026, 3, 9⟩ = true ∧ aufnahmealterEng ⟨1976, 3, 10⟩ ⟨2026, 3, 10⟩ = false := by
+  decide
 
 end AustrianLawLean.WrFwG.Mitglieder

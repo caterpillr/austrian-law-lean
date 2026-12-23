@@ -47,6 +47,20 @@
       "dateien": [
         "AustrianLawLean/WrJagdG/Jagdkarte.lean"
       ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LWI40008236",
+      "hash": "sha256:cb9afa527f4907672b7b1d4bcd7eebb439b456b79e4fc11748b613fe6abbe6f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Jagdkarte.lean"
+      ]
     }
   ]
 }

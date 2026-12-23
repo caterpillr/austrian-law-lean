@@ -81,6 +81,8 @@ Ob § 15 Abs 2 und 4 damals ebenso lauteten wie heute, ist nicht geprüft.
 * Die Gesamtfassung des W-FWG (Stand 13. Dezember 2026) enthält keine Übergangsbestimmungen; die Höhe der Gebühr nach § 15 Abs 3; die Ersatzfreiheitsstrafe
   im Einzelfall; die Freiheitsstrafe statt der Geldstrafe (§ 16 Abs 2 Satz 2); ob das Fristende nach § 14 Abs 9 und 12 bei einem freien Tag rückt; was „wesentlich“, „vorsätzlich“ und „grob fahrlässig“ bedeutet (hier Parameter).
 
+**Geltung:** § 14 (und § 16) gelten in dieser Fassung seit 1. November 2025, § 15 seit 14. April 2018; für Fristen mit Auslöser vor dem 1. November 2025 antwortet das Modell `offen`, für frühere Sachverhalte der §§ 15 und 16 ist keine Aussage gemeint.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 14 bis 16 W-FWG | `ersatz_alle_dann_ausrueckung`, `fristen_feiertag`
@@ -90,6 +92,9 @@ namespace AustrianLawLean.WrFwG.Betrieb
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Fristende (rechtzeitigMitOderOhneVerschiebung)
+
+/-- Beginn der Geltung der modellierten Fassung (Wiener Feuerwehrgesetz § 14, Fassung seit 1. November 2025). Für Sachverhalte davor antwortet das Modell nicht. -/
+def giltAb : Datum := ⟨2025, 11, 1⟩
 
 /-! ## § 14: Fristen der Betriebsfeuerwehr -/
 
@@ -101,10 +106,12 @@ def vierWochenEnde (ausloeser : Datum) : Datum := Datum.plusTage ausloeser 28
 def achtWochenEnde (vorlage : Datum) : Datum := Datum.plusTage vorlage 56
 
 /-- § 14 Abs 2: Ist die Anzeige am `tag` rechtzeitig? Rechnerisch spätestens am 28. Tag; ein Ende an einem freien Tag kann auf den nächsten Werktag rücken (offen). -/
-def anzeigeRechtzeitig (ausloeser tag : Datum) : Wertung := rechtzeitigMitOderOhneVerschiebung (vierWochenEnde ausloeser) tag
+def anzeigeRechtzeitig (ausloeser tag : Datum) : Wertung :=
+  if Datum.lt ausloeser giltAb then .offen else rechtzeitigMitOderOhneVerschiebung (vierWochenEnde ausloeser) tag
 
 /-- § 14 Abs 3: Ist der Untersagungsbescheid am `bescheid` rechtzeitig (binnen acht Wochen ab Vorlage)? Verschiebung offen wie oben. -/
-def untersagungRechtzeitig (vorlage bescheid : Datum) : Wertung := rechtzeitigMitOderOhneVerschiebung (achtWochenEnde vorlage) bescheid
+def untersagungRechtzeitig (vorlage bescheid : Datum) : Wertung :=
+  if Datum.lt vorlage giltAb then .offen else rechtzeitigMitOderOhneVerschiebung (achtWochenEnde vorlage) bescheid
 
 /-- § 14 Abs 9 Satz 1: Spätester Tag der nächsten Evaluierung: „spätestens jedoch alle fünf Jahre“. **Lesart:** am fünften Jahrestag der letzten Evaluierung (Klemmregel für den
     29. Februar). -/
@@ -129,8 +136,10 @@ example := untersagung_doppelt ⟨2026, 2, 2⟩
     rechtzeitig; der Bescheid zur Vorlage vom 2. Februar 2026 ist am 30. März 2026 noch, am 31. März 2026 nicht mehr rechtzeitig. -/
 theorem fristen_grenzen :
     anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 2⟩ = .ja ∧ anzeigeRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 3⟩ = .nein ∧
-    untersagungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 30⟩ = .ja ∧ untersagungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 31⟩ = .nein := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
+    untersagungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 30⟩ = .ja ∧ untersagungRechtzeitig ⟨2026, 2, 2⟩ ⟨2026, 3, 31⟩ = .nein ∧
+    anzeigeRechtzeitig ⟨2025, 10, 31⟩ ⟨2025, 11, 3⟩ = .offen ∧ anzeigeRechtzeitig ⟨2025, 11, 1⟩ ⟨2025, 11, 3⟩ = .ja ∧
+    untersagungRechtzeitig ⟨2025, 10, 31⟩ ⟨2025, 11, 3⟩ = .offen ∧ untersagungRechtzeitig ⟨2025, 11, 1⟩ ⟨2025, 11, 3⟩ = .ja := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 /-- Beispiel (Ende am Feiertag): Ist die Absicht am 27. November 2026 gefasst, ist der 28. Tag der 25. Dezember (Feiertag): Anzeige am 25. `ja`, am 28. (Montag) `offen`, am 29. `nein`. -/
 theorem fristen_feiertag :
@@ -210,11 +219,20 @@ theorem ersatz_verschulden_sonstige_nein (v m : Wertung) : ersatzMoeglich .sonst
 
 example := ersatz_verschulden_sonstige_nein .ja .nein
 
-/-- Lesart des bloßen Wortlauts („Wurde eine Feuerwehraktion durch … verursacht“): ohne die Beschränkung auf § 15 Abs 2. -/
-def ersatzNachWortlaut (verschulden : Wertung) : Wertung := verschulden
+/-- Lesart des bloßen Wortlauts („Wurde eine Feuerwehraktion durch … verursacht“): dieselben Eingaben wie `ersatzMoeglich`, aber ohne die Beschränkung des Verschuldensersatzes auf § 15 Abs 2. -/
+def ersatzNachWortlaut (_h : Hilfeleistung) (umfang : Ersatzumfang) (vorsatzOderGrobeFahrlaessigkeit missbraeuchlichesHerbeirufen : Wertung) : Wertung :=
+  match umfang with
+  | .alleKosten => vorsatzOderGrobeFahrlaessigkeit
+  | .ausrueckung => Wertung.oder vorsatzOderGrobeFahrlaessigkeit missbraeuchlichesHerbeirufen
 
 /-- Spannung am Beispiel: Bei einer sonstigen Hilfeleistung trägt feststehendes Verschulden nach dem bloßen Wortlaut Ersatz, nach VwGH 83/05/0009 (im Modell) nicht. -/
-theorem wortlaut_ne_modell : ersatzNachWortlaut .ja ≠ ersatzMoeglich .sonstige .alleKosten .ja .nein := by decide
+theorem wortlaut_ne_modell : ersatzNachWortlaut .sonstige .alleKosten .ja .nein ≠ ersatzMoeglich .sonstige .alleKosten .ja .nein := by decide
+
+/-- Die zwei Lesarten trennen sich nur bei der sonstigen Hilfeleistung: In den Fällen des § 15 Abs 2 stimmen sie für alle Eingaben überein. -/
+theorem lesarten_gleich_bei_abs2 (h : Hilfeleistung) (u : Ersatzumfang) (v m : Wertung) (hh : h ≠ .sonstige) : ersatzNachWortlaut h u v m = ersatzMoeglich h u v m := by
+  cases h <;> first | exact absurd rfl hh | (cases u <;> rfl)
+
+example := lesarten_gleich_bei_abs2 .brand .ausrueckung .ja .nein (by decide)
 
 /-- Befund: Bei jeder in § 15 Abs 2 genannten Hilfeleistung trägt feststehendes Verschulden den Ersatz aller Kosten. -/
 theorem ersatz_verschulden_abs2_ja (h : Hilfeleistung) (m : Wertung) (hh : h ≠ .sonstige) : ersatzMoeglich h .alleKosten .ja m = .ja := by

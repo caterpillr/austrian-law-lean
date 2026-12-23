@@ -31,7 +31,7 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "FwG 2018 §37" --gericht Vwgh
 * **Dreißig Kilometer unentgeltlich (`pflicht_30_km_grenzen`):** Im Land Salzburg ist die Hilfe über Anforderung bis 30 Kilometer von der Gemeindegrenze unentgeltlich, wenn der Schutz der eigenen Gemeinde nicht gefährdet wird; darüber besteht die Pflicht auf Ersuchen
   bei größerer Ausdehnung oder Gefährlichkeit, gegen Ersatz der Kosten durch die anfordernde Gemeinde (`kostentraeger_beispiele`). Wer die Kosten trägt, wenn ohne Ersuchen oder trotz Gefährdung geholfen wird, sagt § 34 nicht. Im Vergleich: Tirol zieht die Grundgrenze bei 20 Kilometern
   und lässt die Landesregierung bis 30 vergrößern (`TirLFG.Kosten.reichweiteKm`).
-* **Mindestens der Tarif (`tarifErsatz_beispiele`):** Von dem, der den Einsatz verschuldet hat, kann der Ersatz der Kosten verlangt werden, die nach § 37 Abs 3, nach § 39 oder nach § 19 Abs 2 der Salzburger Feuerpolizeiordnung 1973 entstanden sind; „zumindest der Tarif“ ist heranzuziehen, ein höherer Tarif braucht einen Beschluss der Gemeindevertretung. Ob weniger als der Tarif verlangt werden darf, lässt das Modell offen: Der Ersatz „kann“ verlangt werden, und der Tarifsatz sagt nicht ausdrücklich, ob ein teilweiser Verzicht zulässig ist.
+* **Mindestens der Tarif (`tarifErsatz_beispiele`, `ohne_verschulden_nein`):** Von dem, der den Einsatz verschuldet hat, kann der Ersatz der Kosten verlangt werden, die nach § 37 Abs 3, nach § 39 oder nach § 19 Abs 2 der Salzburger Feuerpolizeiordnung 1973 entstanden sind; „zumindest der Tarif“ ist heranzuziehen, ein höherer Tarif braucht einen Beschluss der Gemeindevertretung. Ob weniger als der Tarif verlangt werden darf, lässt das Modell offen: Der Ersatz „kann“ verlangt werden, und der Tarifsatz sagt nicht ausdrücklich, ob ein teilweiser Verzicht zulässig ist.
   Eine Forderung über dem Tarifbetrag ohne Beschluss ist als höherer Tarif gelesen (**Lesart**).
 * **Verdienstentgang (`verdienstentgang_beispiele`):** Anspruch auf Antrag für Freiwillige und Pflichtfeuerwehr im Fall des Einsatzes, für die Betriebsfeuerwehr „nur“ außerhalb des Betriebes; zur Berufsfeuerwehr schweigt § 39.
 
@@ -41,6 +41,8 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "FwG 2018 §37" --gericht Vwgh
 * § 39 Abs 2; § 34 Abs 1, Abs 2 Satz 2 und Abs 4 (Einsatzgebiet, Auslandseinsätze, Hilfe außerhalb des Landes), § 35 (Einsatzleitung), § 36 (Kosten des Feuerwehrwesens), § 37 Abs 1 bis 4, 6 und 7 (Beiträge, freie Vereinbarung, Tarifordnung),
   § 38, § 43 Abs 2 (Verfall).
 * Die Höhe des Tarifs und des Verdienstentgangs; was „verschuldet“, „größere Ausdehnung“ und Gefährdung des Schutzes der eigenen Gemeinde bedeuten (Wertungen); welche Verletzungen im Einzelnen strafbar sind.
+
+**Geltung:** Die modellierten Bestimmungen gelten in dieser Fassung seit 1. März 2018 (§ 44); für frühere Sachverhalte ist keine Aussage gemeint (die Funktionen hier nehmen kein Datum).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -95,22 +97,36 @@ theorem ersuchen_beispiele :
 
 /-! ## § 37 Abs 5: Ersatz vom Verschuldenden -/
 
-/-- § 37 Abs 5 Satz 3 und 4: Entspricht die Forderung dem Tarif? „zumindest der Tarif […] heranzuziehen“, für einen höheren Tarif „bedarf es eines Beschlusses“ der Gemeindevertretung. Genau der Tarif: `ja`. Mehr: nur mit Beschluss (**Lesart:** ein höherer Betrag ist ein höherer Tarif).
-    Weniger: `offen` (ob die Gemeinde weniger verlangen darf, sagt der Satz nicht ausdrücklich). Beträge in Cent. -/
-def tarifErsatz (verlangtCent tarifCent : Nat) (beschlussHoehererTarif : Bool) : Wertung :=
-  if verlangtCent < tarifCent then .offen
-  else .ofBool (decide (verlangtCent = tarifCent) || beschlussHoehererTarif)
+/-- § 37 Abs 5 Satz 1, 3 und 4: Kann die Gemeinde diesen Betrag verlangen? Satz 1 setzt voraus, dass jemand den Einsatz verschuldet hat (`verschuldet`, Wertung) und dass es um Kosten geht, die nach § 37 Abs 3, nach § 39 oder nach § 19 Abs 2 der
+    Salzburger Feuerpolizeiordnung 1973 entstanden sind (`kostenNachSatz1`); für andere Kosten schweigt der Satz (`offen`). Satz 3 und 4: „zumindest der Tarif […] heranzuziehen“, für einen höheren Tarif „bedarf es eines Beschlusses“ der Gemeindevertretung.
+    Genau der Tarif: `ja`. Mehr: nur mit Beschluss (**Lesart:** ein höherer Betrag ist ein höherer Tarif). Weniger: `offen` (ob die Gemeinde weniger verlangen darf, sagt der Satz nicht ausdrücklich). Beträge in Cent. -/
+def tarifErsatz (verschuldet : Wertung) (kostenNachSatz1 : Bool) (verlangtCent tarifCent : Nat) (beschlussHoehererTarif : Bool) : Wertung :=
+  if kostenNachSatz1 = false then .offen else
+  Wertung.und verschuldet
+    (if verlangtCent < tarifCent then .offen else .ofBool (decide (verlangtCent = tarifCent) || beschlussHoehererTarif))
 
-/-- Ausgewiesen (entfaltet die Definition): Unter dem Tarif antwortet das Modell immer `offen`. -/
-theorem unter_tarif_offen (v t : Nat) (b : Bool) (h : v < t) : tarifErsatz v t b = .offen := by
-  simp [tarifErsatz, h]
+/-- Unter dem Tarif antwortet das Modell bei bejahtem Verschulden immer `offen`. -/
+theorem unter_tarif_offen (v t : Nat) (b : Bool) (h : v < t) : tarifErsatz .ja true v t b = .offen := by
+  simp [tarifErsatz, h, Wertung.und]
 
 example := unter_tarif_offen 9999 10000 false (by decide)
 
-/-- Beispiel (beide Seiten, Tarif 100 Euro): 99,99 Euro offen; genau 100 Euro ja; 100,01 Euro nur mit Beschluss. -/
+/-- Ohne Verschulden trägt § 37 Abs 5 Satz 1 für die genannten Kosten keinen Ersatz, gleich wie der Betrag zum Tarif steht. -/
+theorem ohne_verschulden_nein (v t : Nat) (b : Bool) : tarifErsatz .nein true v t b = .nein := by
+  unfold tarifErsatz
+  simp only [Bool.true_eq_false, ite_false]
+  split
+  · rfl
+  · cases (decide (v = t) || b) <;> rfl
+
+example := ohne_verschulden_nein 10000 10000 false
+
+/-- Beispiel (beide Seiten, Tarif 100 Euro): 99,99 Euro offen; genau 100 Euro ja; 100,01 Euro nur mit Beschluss; ohne Verschulden nein, bei offenem Verschulden offen; für andere Kosten offen. -/
 theorem tarifErsatz_beispiele :
-    tarifErsatz 9999 10000 true = .offen ∧ tarifErsatz 10000 10000 false = .ja ∧
-    tarifErsatz 10001 10000 false = .nein ∧ tarifErsatz 10001 10000 true = .ja := by
+    tarifErsatz .ja true 9999 10000 true = .offen ∧ tarifErsatz .ja true 10000 10000 false = .ja ∧
+    tarifErsatz .ja true 10001 10000 false = .nein ∧ tarifErsatz .ja true 10001 10000 true = .ja ∧
+    tarifErsatz .nein true 10000 10000 false = .nein ∧ tarifErsatz .offen true 10000 10000 false = .offen ∧
+    tarifErsatz .ja false 10000 10000 false = .offen := by
   decide
 
 /-! ## § 39: Verdienstentgang -/
@@ -149,7 +165,7 @@ theorem verdienstentgang_beispiele :
 def hoechststrafeCent : Nat := 370000
 
 /-- Ausgewiesen (nur die Konstante): Der Rahmen ist 3 700 Euro; 3 700 Euro sind noch im Rahmen, 3 700,01 Euro nicht. -/
-theorem strafrahmen_grenze : (3700 * 100 ≤ hoechststrafeCent) = True ∧ (3700 * 100 + 1 ≤ hoechststrafeCent) = False := by
-  simp [hoechststrafeCent]
+theorem strafrahmen_grenze : 3700 * 100 ≤ hoechststrafeCent ∧ ¬ (3700 * 100 + 1 ≤ hoechststrafeCent) := by
+  decide
 
 end AustrianLawLean.SbgFwG.Kosten

@@ -1,10 +1,11 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Wiener Jagdgesetz: Landesjagdkarte, Verweigerung und Jagdgastkarte (§§ 50, 51, 53 Wiener Jagdgesetz)
+# Wiener Jagdgesetz: Landesjagdkarte, Verweigerung und Jagdgastkarte (§§ 50, 51, 53, 54 Wiener Jagdgesetz)
 
 Fassung: RIS, Landesrecht Wien, geltende Fassung am 14. Dezember 2026 (Abruf über `ris.py`). Dokumentnummern:
-§ 50 (`LWI40008232`), § 51 (`LWI40008233`), § 53 (`LWI40008235`).
+§ 50 (`LWI40008232`), § 51 (`LWI40008233`), § 53 (`LWI40008235`), § 54 (`LWI40008236`).
 
 Zitate (wörtlich, gekürzt mit „[…]“):
 * **§ 50 Abs 1:** „Personen, welche den Nachweis der jagdlichen Eignung (Abs. 3 und 4) und des Erlages des
@@ -35,6 +36,8 @@ Zitate (wörtlich, gekürzt mit „[…]“):
   nach dem Jugendgerichtsgesetz abgesehen oder der Ausspruch vorbehalten wurde, oder b) nur eine Geldstrafe oder eine
   Freiheitsstrafe bis sechs Monate bedingt nachgesehen wurde, solange der Widerruf nicht rechtskräftig ist.
 
+* **§ 54:** „Wenn bei dem Inhaber einer Landesjagdkarte ein Ausschließungsgrund nach § 53 eintritt, so hat der Magistrat die Landesjagdkarte zu entziehen.“
+
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
@@ -61,14 +64,15 @@ Verwaltungsgericht Wien ist nicht erfolgt.
   die des § 53 gilt für die Landesjagdkarte.
 
 **Annahmen:** Alle Tatsachen sind Pflichtfelder ohne Voreinstellung. Die Verurteilungen und Bestrafungen nach lit d und
-lit e (einschließlich der Dreijahresfrist und der Ausnahmen des Abs 2) gibt der Aufrufer als Tatsache ein. Die Gewähr
-nach lit h ist eine Wertung. Der Nachweis der Eignung nach § 50 Abs 3 und 4 (Zwölf-Jahres-Frist) ist ebenfalls Tatsache.
+lit e (mit den Ausnahmen des Abs 2) gibt der Aufrufer als Tatsache ein. Die Gewähr
+nach lit h ist eine Wertung. Die Dreijahresfrist der lit e und die Zwölfjahresfrist des § 50 Abs 3 rechnen `sperreLitE` und `eignungInZwoelfJahren`; ihr Ergebnis übernimmt der Aufrufer in `litE` und `eignung`.
+**Geltung:** §§ 50, 51, 53 und 54 gelten in dieser Fassung seit 1. Jänner 2014; für Sachverhalte davor ist keine Aussage gemeint.
 
 ## Nicht modelliert
 
 * § 50 Abs 2 (Gültigkeit nur mit Beitragsnachweis, Verlängerung), § 50 Abs 4 (Ersatznachweise), § 52 (Jagdprüfung im
   Einzelnen, Zulassung ab 16 und Zustimmung unter 18), § 53 Abs 3 (Fünf-Jahres-Prüfung durch den Magistrat).
-* § 54 (Entzug), § 55 (Jagderlaubnisschein), § 56 bis § 61 (Landesjagdverband), die ermäßigte Landesjagdkarte für
+* § 55 (Jagderlaubnisschein), § 56 bis § 61 (Landesjagdverband), die ermäßigte Landesjagdkarte für
   Bedienstete und Schüler forstlicher Stellen (§ 50 Abs 6).
 * Die Beschränkung der Gastkarte auf das Jagdgebiet (§ 51 Abs 2, zweiter Halbsatz) und die Verzeichnispflicht (Abs 4), die Verweigerung und Einziehung von Gastkarten (§ 51 Abs 5).
 * Die Verurteilungen nach lit d, die Abs 2 nicht berücksichtigt, und die Vorbehalte des Jugendgerichtsgesetzes:
@@ -79,12 +83,16 @@ nach lit h ist eine Wertung. Der Nachweis der Eignung nach § 50 Abs 3 und 4 (Zw
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 50, 51, 53 Wiener Jagdgesetz | `unter_sechzehn_nein`, `sechzehn_grenze`, `keine_gewaehr_offen`, `gast_ohne_berechtigung`
+-- Modultabelle: §§ 50, 51, 53, 54 Wiener Jagdgesetz | `unter_sechzehn_nein`, `sechzehn_grenze`, `keine_gewaehr_offen`, `gast_ohne_berechtigung`
 
 namespace AustrianLawLean.WrJagdG.Jagdkarte
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen
+
+/-- Beginn der Geltung der modellierten Fassung der §§ 50 bis 54: 1. Jänner 2014. -/
+def giltAb : Datum := ⟨2014, 1, 1⟩
 
 /-- Die Tatsachen über den Bewerber um eine Landesjagdkarte in Wien. Jedes Feld ist Pflicht (keine Voreinstellung). -/
 structure Bewerber where
@@ -98,7 +106,7 @@ structure Bewerber where
   /-- Die Ausnahmebewilligung liegt vor (§ 53 Abs 1 lit b); ohne Bedarf ohne Belang. -/
   waffenAusnahme : Bool
   /-- Entmündigt: der Gesetzestext nennt „Entmündigten“ in lit a neben den Unmündigen; das Modell führt den Begriff
-      unverändert als Tatsache (heute Erwachsenenvertretung oder Sachwalterschaft, Annahme). -/
+      unverändert als Tatsache (heute Erwachsenenvertretung, Annahme). -/
   entmuendigt : Bool
   /-- Nachweis der jagdlichen Eignung nach § 50 Abs 3 und 4 (Zwölf-Jahres-Frist oder ein Ersatz). -/
   eignung : Bool
@@ -202,6 +210,37 @@ theorem beitrag_fehlt_nein :
     landesjagdkarte { beispielBewerber 30 false false offen with beitrag := false } = nein := by
   decide
 
+/-! ## Zeiträume (§§ 50 Abs 3, 53 Abs 1 lit e) und Entzug (§ 54) -/
+
+/-- Liegt der `stichtag` in einem Zeitraum von `jahre` Jahren ab `beginn` („auf die Dauer von … Jahren ab“)? **Lesart:** Die Jahre enden mit Ablauf des Tages, der dem Beginn entspricht (§ 902 Abs 2 ABGB, Klemmregel); bloßer Zeitablauf, kein Werktag. -/
+def imZeitraum (jahre : Nat) (beginn stichtag : Datum) : Bool := Datum.le beginn stichtag && Datum.le stichtag (Datum.plusJahre beginn jahre)
+
+/-- § 53 Abs 1 lit e: Läuft die Sperre von drei Jahren ab Rechtskraft der letzten Bestrafung? Ergebnis für die Eingabe `litE`; vor dem Geltungsbeginn `offen`. -/
+def sperreLitE (rechtskraft stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag giltAb then offen else ofBool (imZeitraum 3 rechtskraft stichtag)
+
+/-- § 50 Abs 3: Liegt die Jagdprüfung oder der Besitz einer Wiener Jagdkarte (`zuletzt`: letzter solcher Tag) „innerhalb der letzten zwölf Jahre“? Ein `nein` sagt nichts über die Ersatznachweise des Abs 4. Vor dem Geltungsbeginn `offen`. -/
+def eignungInZwoelfJahren (zuletzt stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag giltAb then offen else ofBool (imZeitraum 12 zuletzt stichtag)
+
+/-- Beispiele (Grenztage beidseitig): Drei bzw. zwölf Jahre enden mit Ablauf des Jahrestags. -/
+theorem fristen_grenzen :
+    sperreLitE ⟨2023, 5, 15⟩ ⟨2026, 5, 15⟩ = ja ∧ sperreLitE ⟨2023, 5, 15⟩ ⟨2026, 5, 16⟩ = nein ∧
+    eignungInZwoelfJahren ⟨2014, 6, 1⟩ ⟨2026, 6, 1⟩ = ja ∧ eignungInZwoelfJahren ⟨2014, 6, 1⟩ ⟨2026, 6, 2⟩ = nein ∧
+    sperreLitE ⟨2012, 5, 15⟩ ⟨2013, 12, 31⟩ = offen ∧ sperreLitE ⟨2012, 5, 15⟩ ⟨2014, 1, 1⟩ = ja := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- § 54: Tritt beim Inhaber ein Ausschließungsgrund nach § 53 ein, ist die Landesjagdkarte zu entziehen. Eignung und Beitrag (§ 50) sind keine Gründe des § 53. -/
+def entziehungGeboten (b : Bewerber) : Wertung := verweigerung b
+
+/-- Beispiel: Ohne Beitrag gäbe es keine neue Karte, ein Entzugsgrund nach § 54 ist das aber nicht; eine Verurteilung nach lit d ist einer; eine offene Gewähr lässt den Entzug offen. -/
+theorem entziehung_beispiele :
+    landesjagdkarte { beispielBewerber 30 false false nein with beitrag := false } = nein ∧
+    entziehungGeboten { beispielBewerber 30 false false nein with beitrag := false } = nein ∧
+    entziehungGeboten { beispielBewerber 30 false false nein with litD := true } = ja ∧
+    entziehungGeboten (beispielBewerber 30 false false offen) = offen := by
+  decide
+
 /-! ## Jagdgastkarte (§ 51) -/
 
 /-- Die Tatsachen über den Gast (§ 51 Abs 1). Jedes Feld ist Pflicht. -/
@@ -235,5 +274,24 @@ theorem gast_beispiele :
     gastberechtigt { anderesBundeslandLandesjagdkarte := false, auslandKarteUndHaftpflicht := true } = some true ∧
     gastberechtigt { anderesBundeslandLandesjagdkarte := false, auslandKarteUndHaftpflicht := false } = none := by
   decide
+
+/-- Schon der Tag des Beginns liegt im Zeitraum; Geltungsbeginn auch bei den zwölf Jahren. -/
+theorem wien_fristen_erster_tag :
+    sperreLitE ⟨2023, 5, 15⟩ ⟨2023, 5, 15⟩ = ja ∧
+    eignungInZwoelfJahren ⟨2012, 1, 1⟩ ⟨2013, 12, 31⟩ = offen ∧
+    eignungInZwoelfJahren ⟨2012, 1, 1⟩ ⟨2014, 1, 1⟩ = ja := by
+  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- Jede Verweigerungstatsache verweigert für sich allein. -/
+theorem jeder_grund_allein :
+    tatsachenVerweigern { beispielBewerber 30 true true nein with entmuendigt := true } = true ∧
+    tatsachenVerweigern { beispielBewerber 30 true true nein with maengel := true } = true ∧
+    tatsachenVerweigern { beispielBewerber 30 true true nein with litD := true } = true ∧
+    tatsachenVerweigern { beispielBewerber 30 true true nein with litE := true } = true ∧
+    tatsachenVerweigern { beispielBewerber 30 true true nein with waffenVerbot := true } = true ∧
+    tatsachenVerweigern { beispielBewerber 30 true true nein with faehigkeitAbgesprochen := true } = true ∧
+    tatsachenVerweigern { beispielBewerber 30 true true nein with satzungAusschluss := true } = true ∧
+    tatsachenVerweigern { beispielBewerber 30 true true nein with anderswoEntzogen := true } = true := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
 end AustrianLawLean.WrJagdG.Jagdkarte

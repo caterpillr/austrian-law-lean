@@ -572,4 +572,9 @@ theorem beispiel_rueckersatz :
     rueckersatz ⟨true, true, .grob⟩ = .befugt ∧ rueckersatz ⟨true, true, .leicht⟩ = .nichtGeregelt ∧
     rueckersatz ⟨false, true, .vorsatz⟩ = .nichtGeregelt := by decide
 
+/-- Ohne Antwort gibt es keine eindeutige Antwort. -/
+theorem eindeutigkeit_ohne_antwort :
+    eindeutigkeit beispielVerjaehrung = .nein := by
+  decide
+
 end AustrianLawLean.StEG.Verfahren

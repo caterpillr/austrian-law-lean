@@ -39,7 +39,7 @@ open TirLFG.Mitglieder in
 /-- **Frage:** Ich bin in Tirol am 1. Juni 1962 geboren und bei der Freiwilligen Feuerwehr aktiv. Darf ich am 31. Dezember 2027 noch aktiven Dienst leisten, und am 1. Jänner 2028?
     **Antwort:** Ja am 31. Dezember 2027 (sofern Ihr Dienst nicht vorher aus anderem Grund geendet hat), nein am 1. Jänner 2028: Der aktive Dienst endet spätestens mit dem Ablauf des Jahres, in dem Sie das 65. Lebensjahr vollenden (§ 17 Abs 1 LFG 2001); danach gehören Sie der Reserve an, sofern Sie nicht auf eigenes Ansuchen außer Dienst gestellt werden. -/
 theorem frage_tirol_aktivdienst :
-    imAktivdienst ⟨1962, 6, 1⟩ ⟨2027, 12, 31⟩ = true ∧ imAktivdienst ⟨1962, 6, 1⟩ ⟨2028, 1, 1⟩ = false := by
+    imAktivdienst ⟨1962, 6, 1⟩ ⟨2027, 12, 31⟩ = .ja ∧ imAktivdienst ⟨1962, 6, 1⟩ ⟨2028, 1, 1⟩ = .nein := by
   decide
 
 open TirLFG.Mitglieder in
@@ -55,8 +55,8 @@ open SbgFwG.Mitglieder in
     **Antwort:** Ja, was das Alter betrifft: Ab Ihrem 15. Geburtstag erfüllen Sie die Altersvoraussetzung des § 7 Abs 1 lit a Salzburger Feuerwehrgesetz 2018 (am 19. Juni noch nicht); sie endet mit Beginn Ihres 70. Geburtstags, hier am 20. Juni 2081 (dann sind Sie nach § 5 Abs 6 in die nicht aktive Mitgliedschaft zu überstellen). Ob Sie körperlich und geistig
     geeignet und verlässlich sind, ist davon unabhängig. -/
 theorem frage_salzburg_aktivalter :
-    aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 19⟩ = false ∧ aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 20⟩ = true ∧
-    aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2081, 6, 19⟩ = true ∧ aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2081, 6, 20⟩ = false := by
+    aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 19⟩ = .nein ∧ aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2026, 6, 20⟩ = .ja ∧
+    aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2081, 6, 19⟩ = .ja ∧ aktivalterErfuellt ⟨2011, 6, 20⟩ ⟨2081, 6, 20⟩ = .nein := by
   decide
 
 open SbgFwG.Mitglieder in
@@ -65,6 +65,13 @@ open SbgFwG.Mitglieder in
 theorem frage_salzburg_wahl :
     wahlMoeglich 30 19 false = false ∧ wahlMoeglich 30 19 true = true ∧ wahlMoeglich 30 20 false = true := by
   decide
+
+open TirLFG.Mitglieder in
+/-- **Frage:** Ich bin in Tirol am 1. Jänner 1962 geboren und bei der Freiwilligen Feuerwehr aktiv. Endet mein aktiver Dienst mit 31. Dezember 2026 oder mit 31. Dezember 2027?
+    **Antwort:** Offen: Das hängt daran, ob Sie das 65. Lebensjahr mit Ablauf des 31. Dezember 2026 (VwGH 95/08/0240) oder erst an Ihrem Geburtstag 2027 vollenden (VwGH 84/03/0354); § 17 Abs 1 LFG 2001 knüpft an das Jahr der Vollendung an. Bis 31. Dezember 2026 sind Sie jedenfalls aktiv, ab 1. Jänner 2028 jedenfalls nicht mehr. -/
+theorem frage_tirol_erster_jaenner :
+    imAktivdienst ⟨1962, 1, 1⟩ ⟨2026, 12, 31⟩ = .ja ∧ imAktivdienst ⟨1962, 1, 1⟩ ⟨2027, 6, 1⟩ = .offen ∧ imAktivdienst ⟨1962, 1, 1⟩ ⟨2028, 1, 1⟩ = .nein := by
+  decide +kernel
 
 open BgldFwG.Mitglieder in
 /-- **Frage:** Ich wurde in Burgenland zu 12 Monaten Freiheitsstrafe (bedingt, vorsätzliche Tat) verurteilt und möchte aktives Mitglied werden. Darf ich?
@@ -78,8 +85,8 @@ open BgldFwG.Mitglieder in
 /-- **Frage:** Kann in Burgenland 2027 noch am 1. März eine Ortsfeuerwehrkommandantin oder ein Ortsfeuerwehrkommandant in der regelmäßigen Wahl gewählt werden?
     **Antwort:** Nein, nach dem Wortlaut des § 68 Abs 2 Z 1 Bgld. FwG 2019 ist die Wahl „zwischen 1. Jänner und 28. Februar“ abzuhalten. 2027 ist nach § 89 Abs 4 (erstmals 2021, Periode sechs Jahre) das nächste Wahljahr. Außerordentliche Wahlen sind nicht modelliert. **Lesart:** Obwohl der 28. Februar 2027 ein Sonntag ist, rückt das Fensterende nicht auf den 1. März. -/
 theorem frage_bgld_wahltermin :
-    Ebene.imFenster .feuerwehr ⟨2027, 1, 1⟩ = true ∧ Ebene.imFenster .feuerwehr ⟨2027, 2, 28⟩ = true ∧
-    Ebene.imFenster .feuerwehr ⟨2027, 3, 1⟩ = false := by
+    Ebene.imFenster .feuerwehr ⟨2027, 1, 1⟩ = .ja ∧ Ebene.imFenster .feuerwehr ⟨2027, 2, 28⟩ = .ja ∧
+    Ebene.imFenster .feuerwehr ⟨2027, 3, 1⟩ = .nein := by
   decide
 
 /-! ## Kosten und Strafen -/
@@ -101,7 +108,7 @@ open SbgFwG.Kosten in
 /-- **Frage:** Der Salzburger Feuerwehr entstanden durch einen von mir verschuldeten Einsatz Kosten (§ 37 Abs 3), die ich nach dem Tarif mit 100 Euro ersetzen soll. Darf die Gemeinde mehr verlangen?
     **Antwort:** Ja, aber nur, wenn die Gemeindevertretung für den höheren Tarif einen Beschluss gefasst hat (§ 37 Abs 5 Salzburger Feuerwehrgesetz 2018); ohne Beschluss nicht mehr als der Tarif. Ein höherer Betrag ist dabei als höherer Tarif gelesen (**Lesart**). -/
 theorem frage_salzburg_tarif :
-    tarifErsatz 10001 10000 false = .nein ∧ tarifErsatz 10001 10000 true = .ja ∧ tarifErsatz 10000 10000 false = .ja := by
+    tarifErsatz .ja true 10001 10000 false = .nein ∧ tarifErsatz .ja true 10001 10000 true = .ja ∧ tarifErsatz .ja true 10000 10000 false = .ja := by
   decide
 
 end AustrianLawLean.Fragen.Feuerwehr

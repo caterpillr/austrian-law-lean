@@ -25,7 +25,7 @@ Dürfen A und B beitreten, und wo? Wer zahlt das Auspumpen? Muss die Feuerwehr i
 
 * **Mindestalter (`person_a_alter`):** Person A ist am Stichtag 16 Jahre alt. Das Mindestalter für den aktiven Dienst ist in Salzburg 15, im Burgenland 16, in Wien 17; A ist minderjährig und braucht im Burgenland (§ 41 Abs 2) wie in Wien die Zustimmung
   der gesetzlichen Vertretung (`WrFwG.Mitglieder.minderjaehrige_brauchen_zustimmung`): Die Altersvoraussetzung ist in Salzburg und im Burgenland erfüllt, in Wien nicht.
-* **Höchstalter (`person_b_alter`):** Person B ist am Stichtag 64 Jahre alt. In Wien liegt sie über dem Höchstalter von 50 Jahren der Aufnahme, in Salzburg (Vollendung des 70. Lebensjahres) und im Burgenland (Übertritt in den Reservestand mit Ablauf des Monats nach dem 70. Geburtstag, für B am 31. Juli 2032, `person_b_alter`) ist sie
+* **Höchstalter (`person_b_alter`):** Person B ist am Stichtag 64 Jahre alt. In Wien liegt sie über dem Höchstalter von 50 Jahren der Aufnahme, in Salzburg (Vollendung des 70. Lebensjahres) und im Burgenland (Übertritt in den Reservestand mit Ablauf des Monats nach der Vollendung des 70. Lebensjahres; B ist am Monatsersten geboren, daher je nach Lesart der Vollendung am 30. Juni oder am 31. Juli 2032, `person_b_alter`) ist sie
   aktiv geeignet; in Tirol endet der aktive Dienst mit dem Jahr, in dem das 65. Lebensjahr vollendet wird, also Ende 2027.
 * **Kosten des Auspumpens (`keller_kosten`):** Im Burgenland sind bei Elementarereignissen nur die Erstmaßnahmen kostenfrei; das spätere Auspumpen ist Tätigkeit im Interesse der Hausbesitzerin, alle Kosten sind zu ersetzen (§ 64 Abs 1 Bgld. FwG 2019).
   In Tirol sind Einsätze bei Elementarereignissen kostenfrei (§ 26 Abs 3 LFG 2001); dass das spätere Auspumpen noch darunter fällt, ist als **Anwendung** angenommen. In Wien ist die Hilfeleistung bei Bränden und ‚anderen öffentlichen Notständen‘ kostenlos (§ 15 Abs 2 W-FWG); ob ein Unwetter, das einen Keller flutet, ein öffentlicher Notstand ist, ist
@@ -52,21 +52,22 @@ open AustrianLawLean.Grundlagen
 
 /-- **Frage:** Ist Person A (geboren am 15. Juni 2010) am 13. Dezember 2026 alt genug für den aktiven Dienst? **Antwort:** In Salzburg (15 Jahre) und im Burgenland (16 Jahre) ja, in Wien (17 Jahre) nein. -/
 theorem person_a_alter :
-    SbgFwG.Mitglieder.aktivalterErfuellt ⟨2010, 6, 15⟩ ⟨2026, 12, 13⟩ = true ∧
-    BgldFwG.Mitglieder.aktivalterErfuellt ⟨2010, 6, 15⟩ ⟨2026, 12, 13⟩ = true ∧
+    SbgFwG.Mitglieder.aktivalterErfuellt ⟨2010, 6, 15⟩ ⟨2026, 12, 13⟩ = .ja ∧
+    BgldFwG.Mitglieder.aktivalterErfuellt ⟨2010, 6, 15⟩ ⟨2026, 12, 13⟩ = .ja ∧
     WrFwG.Mitglieder.aufnahmealterErfuellt ⟨2010, 6, 15⟩ ⟨2026, 12, 13⟩ = false := by
   decide
 
-/-- **Frage:** Kann Person B (geboren am 1. Juni 1962) am 13. Dezember 2026 beitreten? **Antwort:** Nicht in Wien (Höchstalter 50), wohl in Salzburg und im Burgenland (dort bis zum Reservestand nach dem 70. Geburtstag);
+/-- **Frage:** Kann Person B (geboren am 1. Juni 1962) am 13. Dezember 2026 beitreten? **Antwort:** Nicht in Wien (Höchstalter 50), wohl in Salzburg und im Burgenland (dort bis zum Reservestand, je nach Lesart der Vollendung mit 30. Juni oder 31. Juli 2032);
     in Tirol ist der aktive Dienst bis Ende 2027 möglich. -/
 theorem person_b_alter :
     WrFwG.Mitglieder.aufnahmealterErfuellt ⟨1962, 6, 1⟩ ⟨2026, 12, 13⟩ = false ∧
-    SbgFwG.Mitglieder.aktivalterErfuellt ⟨1962, 6, 1⟩ ⟨2026, 12, 13⟩ = true ∧
-    BgldFwG.Mitglieder.aktivalterErfuellt ⟨1962, 6, 1⟩ ⟨2026, 12, 13⟩ = true ∧
-    BgldFwG.Mitglieder.reserveUebertritt ⟨1962, 6, 1⟩ = ⟨2032, 7, 31⟩ ∧
-    TirLFG.Mitglieder.imAktivdienst ⟨1962, 6, 1⟩ ⟨2026, 12, 13⟩ = true ∧
-    TirLFG.Mitglieder.imAktivdienst ⟨1962, 6, 1⟩ ⟨2028, 1, 1⟩ = false := by
-  decide
+    SbgFwG.Mitglieder.aktivalterErfuellt ⟨1962, 6, 1⟩ ⟨2026, 12, 13⟩ = .ja ∧
+    BgldFwG.Mitglieder.aktivalterErfuellt ⟨1962, 6, 1⟩ ⟨2026, 12, 13⟩ = .ja ∧
+    BgldFwG.Mitglieder.reserveUebertrittMit .ablaufVortag ⟨1962, 6, 1⟩ = ⟨2032, 6, 30⟩ ∧
+    BgldFwG.Mitglieder.reserveUebertrittMit .geburtstag ⟨1962, 6, 1⟩ = ⟨2032, 7, 31⟩ ∧
+    TirLFG.Mitglieder.imAktivdienst ⟨1962, 6, 1⟩ ⟨2026, 12, 13⟩ = .ja ∧
+    TirLFG.Mitglieder.imAktivdienst ⟨1962, 6, 1⟩ ⟨2028, 1, 1⟩ = .nein := by
+  decide +kernel
 
 /-- **Frage:** Wer zahlt das Auspumpen eines Kellers nach dem Unwetter, nachdem die unmittelbare Gefahr beseitigt ist? **Antwort:** Offen für Tirol und Wien, im Burgenland die Hausbesitzerin (alle Kosten). Rechnet man das Auspumpen in Tirol noch den
     Elementarereignissen und in Wien einem anderen öffentlichen Notstand zu, ist es dort kostenfrei (beides **Anwendung**); sonst ist es in Tirol zu ersetzen und

@@ -46,6 +46,8 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "LFG 2001 §26" --gericht Vwgh
 * Die Gesamtfassung des LFG 2001 (Stand 13. Dezember 2026) enthält keine Übergangsbestimmungen.
 * Der Betrag: „Kosten des Einsatzes“ und der „nachgewiesene Lohnausfall“ (Beweis und Höhe); die Anwendung des § 1304 ABGB (Mitverschulden).
 
+**Geltung:** §§ 23, 26 und 28 gelten in dieser Fassung seit 20. August 2022; für frühere Sachverhalte ist keine Aussage gemeint (die Funktionen hier nehmen kein Datum).
+
 Keine Rechtsauskunft. Siehe README.
 -/
 -- Modultabelle: §§ 23, 26, 28 LFG 2001 | `pflicht_beispiele`, `verdienstentgang_beispiele`
@@ -57,28 +59,39 @@ open AustrianLawLean.Grundlagen.Wertung
 /-! ## § 23: Hilfeleistungspflicht -/
 
 /-- § 23 Abs 1 und 3: Reichweite der Pflicht zur unentgeltlichen Hilfe in Straßenkilometern von der Gemeindegrenze: 20, bei Anordnung der Landesregierung bis zu 30. `angeordnetKm` ist `none`, wenn keine
-    Entfernung angeordnet ist; eine Anordnung außerhalb von 20 bis 30 Kilometern lässt § 23 Abs 3 nicht zu und wird auf diese Grenzen begrenzt. -/
-def reichweiteKm : Option Nat → Nat
-  | none => 20
-  | some a => max 20 (min 30 a)
+    Entfernung angeordnet ist. Eine Anordnung außerhalb von 20 bis 30 Kilometern lässt § 23 Abs 3 nicht zu; was dann gilt, sagt das Gesetz nicht (`none`). -/
+def reichweiteKm : Option Nat → Option Nat
+  | none => some 20
+  | some a => if 20 ≤ a ∧ a ≤ 30 then some a else none
 
 /-- § 23 Abs 1: Besteht die Pflicht zur unentgeltlichen Hilfe? Entfernung höchstens die Reichweite und der Brandschutz der eigenen Gemeinde ist „nicht gefährdet“
-    (Wertung `eigenerBrandschutzGefaehrdet`). -/
+    (Wertung `eigenerBrandschutzGefaehrdet`). Ist die angeordnete Entfernung unzulässig, gilt die Pflicht bis 20 Kilometer jedenfalls, über 30 nicht; dazwischen `offen`. -/
 def unentgeltlichePflicht (entfernungKm : Nat) (angeordnetKm : Option Nat) (eigenerBrandschutzGefaehrdet : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (decide (entfernungKm ≤ reichweiteKm angeordnetKm))) (Wertung.nicht eigenerBrandschutzGefaehrdet)
+  let inReichweite : Wertung := match reichweiteKm angeordnetKm with
+    | some r => .ofBool (decide (entfernungKm ≤ r))
+    | none => if entfernungKm ≤ 20 then .ja else if 30 < entfernungKm then .nein else .offen
+  Wertung.und inReichweite (Wertung.nicht eigenerBrandschutzGefaehrdet)
 
-/-- Die Reichweite ist mindestens 20 und höchstens 30 Kilometer. -/
-theorem reichweite_zwischen (a : Option Nat) : 20 ≤ reichweiteKm a ∧ reichweiteKm a ≤ 30 := by
-  cases a <;> simp only [reichweiteKm] <;> omega
+/-- Eine zulässige Reichweite ist mindestens 20 und höchstens 30 Kilometer. -/
+theorem reichweite_zwischen (a : Option Nat) (r : Nat) (h : reichweiteKm a = some r) : 20 ≤ r ∧ r ≤ 30 := by
+  cases a with
+  | none => simp only [reichweiteKm, Option.some.injEq] at h; omega
+  | some a =>
+    simp only [reichweiteKm] at h
+    split at h
+    · simp only [Option.some.injEq] at h; omega
+    · cases h
 
-example := reichweite_zwischen (some 40)
+example := reichweite_zwischen (some 25) 25 (by decide)
 
 /-- Beispiel (beide Seiten der Grenzen): 20 Kilometer sind ohne Anordnung noch Pflicht, 21 nicht; mit Anordnung von 30 Kilometern 30 noch, 31 nicht; ist der eigene Brandschutz gefährdet, ist
     keine Pflicht (`nein`); offene Gefährdung macht das Ergebnis `offen`. -/
 theorem pflicht_beispiele :
     unentgeltlichePflicht 20 none .nein = .ja ∧ unentgeltlichePflicht 21 none .nein = .nein ∧
     unentgeltlichePflicht 30 (some 30) .nein = .ja ∧ unentgeltlichePflicht 31 (some 30) .nein = .nein ∧
-    unentgeltlichePflicht 20 none .ja = .nein ∧ unentgeltlichePflicht 20 none .offen = .offen := by
+    unentgeltlichePflicht 20 none .ja = .nein ∧ unentgeltlichePflicht 20 none .offen = .offen ∧
+    reichweiteKm (some 40) = none ∧ reichweiteKm (some 19) = none ∧ unentgeltlichePflicht 20 (some 40) .nein = .ja ∧
+    unentgeltlichePflicht 21 (some 40) .nein = .offen ∧ unentgeltlichePflicht 30 (some 40) .nein = .offen ∧ unentgeltlichePflicht 31 (some 40) .nein = .nein := by
   decide
 
 /-! ## § 26 Abs 3 und 4: Kostenersatz -/
@@ -153,5 +166,11 @@ theorem verdienstentgang_beispiele :
     verdienstentgangAnspruch .betrieb true false true = none ∧ verdienstentgangAnspruch .betrieb true true true = some true ∧
     verdienstentgangAnspruch .pflicht false false true = none ∧ verdienstentgangAnspruch .beruf true true true = none := by
   decide
+
+/-- 20 und 30 Kilometer selbst sind zulässige Anordnungen. -/
+theorem reichweite_grenzen :
+    reichweiteKm (some 20) = some 20 ∧
+    reichweiteKm (some 30) = some 30 := by
+  refine ⟨?_, ?_⟩ <;> decide
 
 end AustrianLawLean.TirLFG.Kosten

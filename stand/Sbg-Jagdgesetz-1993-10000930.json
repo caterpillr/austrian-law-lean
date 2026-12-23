@@ -65,6 +65,20 @@
       "kurz": "Sbg. Jagdgesetz 1993",
       "gesetzesnummer": "10000930",
       "art": "§",
+      "nummer": "46",
+      "dokumentnummer": "LSB40016914",
+      "hash": "sha256:bbb35c902b95aef8ff7319c03d5c2e64c419de2b0585f23c9e59367177d940a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "land": "Salzburg",
+      "dateien": [
+        "AustrianLawLean/SbgJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Sbg. Jagdgesetz 1993",
+      "gesetzesnummer": "10000930",
+      "art": "§",
       "nummer": "48",
       "dokumentnummer": "LSB40004069",
       "hash": "sha256:d6279f1c81f24c00ed86788621f72771b107a6483e782ebc8930d2746e8cbe43",

@@ -1,10 +1,10 @@
 import AustrianLawLean.Grundlagen.Wertung
 
 /-!
-# Kärntner Jagdgesetz 2000: Jagdkarte, Verweigerung und Jagdgastkarte (§§ 37, 38, 40 K-JG)
+# Kärntner Jagdgesetz 2000: Jagdkarte, Verweigerung und Jagdgastkarte (§§ 37 bis 40 K-JG)
 
 Fassung: RIS, Landesrecht Kärnten, geltende Fassung am 14. Dezember 2026 (Abruf über `ris.py`). Dokumentnummern:
-§ 37 (`LKT40020193`), § 38 (`LKT40020194`), § 40 (`LKT40020195`).
+§ 37 (`LKT40020193`), § 38 (`LKT40020194`), § 39 (`LKT40009356`), § 40 (`LKT40020195`).
 
 Zitate (wörtlich, gekürzt mit „[…]“):
 * **§ 37 Abs 1:** „Personen, die die für die Jagdausübung erforderliche Verläßlichkeit und die jagdliche Eignung sowie
@@ -25,6 +25,7 @@ Zitate (wörtlich, gekürzt mit „[…]“):
 * **§ 38 Abs 1 lit d bis j (Auszug):** Erwachsenenvertreter, Mängel, die das sichere Führen eines Jagdgewehrs
   ausschließen, Gefährdung der öffentlichen Sicherheit, Ausschluss aus der Jägerschaft, Entzug oder Verlust der Jagdkarte,
   rechtskräftiges Waffenverbot nach § 12 Waffengesetz 1996, entzogene waffenrechtliche Urkunde nach § 25 Abs 3 Waffengesetz.
+* **§ 39:** „Wenn beim Inhaber einer Jagdkarte eine der Voraussetzungen des § 37 nachträglich wegfällt, hat der Bezirksjägermeister die Jagdkarte zu entziehen.“
 * **§ 40 Abs 1:** Der Jagdausübungsberechtigte darf Jagdgastkarten ausfolgen „a) an Personen, die eine in einem anderen
   Bundesland mindestens für die Dauer eines Jahres gültige Jagdkarte besitzen, oder b) an Personen, die ihren
   Hauptwohnsitz im Ausland haben und den Besitz einer gültigen ausländischen Jagdkarte oder einer Bescheinigung, die
@@ -94,12 +95,13 @@ Die andere Lesart steht in `keinesfallsNichtVerlaesslichEng`; sie ändert das Er
   als Tatsache `eignungUndKenntnisse`), § 38 Abs 2 (eidesstattliche Erklärung) und Abs 3 (Zuständigkeit).
 * § 37 Abs 7 (gleichgestellte Ausbildungen und Prüfungen): Der Aufrufer stellt fest, ob einer der Fälle vorliegt, und gibt ihn in `eignungUndKenntnisse`
   ein. § 37 Abs 5a (Nachweis auch für den Staat des Hauptwohnsitzes), Abs 8 (Beizjagd), Abs 9 und 10 (Zulassung zur Prüfung, Verordnung).
-* § 38a (Gültigkeit der Karte nur mit Beitragsnachweis), § 38b und § 40a (Beiträge und deren Höhe), § 39 (Entziehung).
+* § 38a (Gültigkeit der Karte nur mit Beitragsnachweis), § 38b und § 40a (Beiträge und deren Höhe), § 39 Satz 2 und 3 (Beitrag, Vorlage).
 * § 38 Abs 1 lit a (allgemeiner Verweis auf die Voraussetzungen des § 37 Abs 1), weil er in `verlaesslich` und den
   Tatsachen steckt.
-* Die Beschränkung des § 37 Abs 4 lit a auf Verbrechen gegen Leib, Leben oder fremdes Vermögen sowie Suchtmittel- und
-  Wilderer-Delikte ist im Feld `litA` als Tatsache eingegeben, nicht geprüft. Der Verweis auf § 37 Abs 4 lit b gilt für
-  Verwaltungsübertretungen, nicht nur für gerichtliche Verurteilungen (das Feld `litBSchwer` ist eine Bestrafung).
+* Welche Verurteilungen § 37 Abs 4 lit a meint, prüft das Modell nicht (Feld `litA` als Tatsache): Verbrechen gegen Leib und Leben oder gegen fremdes Vermögen und nach dem Suchtmittelgesetz (oder vergleichbarem ausländischem Recht), Vergehen gegen Leib und Leben durch unvorsichtige Handhabung von Schußwaffen, Munition
+  oder Explosivstoffen, Eingriff und schwerer Eingriff in fremdes Jagd- oder Fischereirecht, Gewaltanwendung als Wilderer und sonstige Vergehen gegen fremdes Vermögen; jeweils nur, solange die Verurteilung nicht getilgt ist und die Begehung einer gleichen oder ähnlichen Straftat zu befürchten ist (`befuerchtet`).
+* § 37 Abs 4 lit b setzt eine Bestrafung wegen einer Verwaltungsübertretung voraus (`litBSchwer`, `litBWaffen`, `litBWiederholt`), nicht eine gerichtliche Verurteilung.
+* Die Gastkarte, die Entziehung und die Zeiträume des § 38 Abs 1 lit g und h („auf die Dauer des Ausschlusses“, „für die ausgesprochene Dauer“): Die Dauer stellt der Aufrufer fest.
 * Übergangsrecht (Anlage 1): Vor dem Inkrafttreten des Kärntner Jagdgesetzes 1978 ausgestellte Jagdkarten gelten bis zu ihrem Ablauf weiter, und nach § 37 K-JG in einer früheren Fassung ausgestellte gelten als Jagdkarten der neuen Fassung; das Modell beurteilt nur neue Anträge.
   Das Absehen von der Jagdprüfung (Art. I zu § 101 Abs 3) ist nur als Tatsache `pruefungAbzusehen` eingegeben; seine Voraussetzungen und der
   Zehnjahreszeitraum werden nicht geprüft.
@@ -109,9 +111,11 @@ Die andere Lesart steht in `keinesfallsNichtVerlaesslichEng`; sie ändert das Er
 * § 40 Abs 4 und 6 bis 8 (Verzeichnis, Verbot durch den Bezirksjägermeister), § 40a (Beitrag). Die Ausschlussregel des
   § 40 Abs 5 ist modelliert.
 
+**Geltung:** §§ 37, 38 und 40 gelten in dieser Fassung seit 18. März 2025 (§ 39 seit 1. Jänner 2014); für Sachverhalte davor ist keine Aussage gemeint (die Funktionen nehmen kein Datum).
+
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 37, 38, 40 K-JG 2000 | `unter_sechzehn_nein`, `verurteilung_allein_offen`, `weidgerechtigkeit_lesarten`, `haftpflicht_lesarten`, `ausschluss_schlaegt_gastkarte`
+-- Modultabelle: §§ 37 bis 40 K-JG 2000 | `unter_sechzehn_nein`, `verurteilung_allein_offen`, `weidgerechtigkeit_lesarten`, `haftpflicht_lesarten`, `ausschluss_schlaegt_gastkarte`
 
 namespace AustrianLawLean.KtnJG.Jagdkarte
 
@@ -233,6 +237,19 @@ theorem pruefung_abzusehen :
     jagdkarte { beispielBewerber 75 false ja with eignungUndKenntnisse := false } = nein := by
   decide
 
+/-! ## Entziehung (§ 39) -/
+
+/-- § 39: Ist die Jagdkarte zu entziehen, weil eine Voraussetzung des § 37 nachträglich weggefallen ist? § 37 Abs 1 verlangt auch, dass kein Ausschließungsgrund nach § 38 vorliegt; entzogen wird also, wo dieselben Tatsachen heute keine Karte trügen. -/
+def entziehungGeboten (b : Bewerber) : Wertung := nicht (jagdkarte b)
+
+/-- Beispiel: Ein nachträglich festgestellter Ausschließungsgrund oder eine Verurteilung mit Befürchtung führt zum Entzug; die Verurteilung allein, mit offener Prognose, lässt den Entzug offen; ohne beides bleibt die Karte. -/
+theorem entziehung_beispiele :
+    entziehungGeboten { beispielBewerber 30 false ja with ausschliessungFakten := true } = ja ∧
+    entziehungGeboten { beispielBewerber 30 false ja with litA := true, befuerchtet := ja } = ja ∧
+    entziehungGeboten { beispielBewerber 30 false ja with litA := true, befuerchtet := offen } = offen ∧
+    entziehungGeboten (beispielBewerber 30 false ja) = nein := by
+  decide
+
 /-! ## Jagdgastkarte (§ 40) -/
 
 /-- Die Tatsachen über den Gast (§ 40 Abs 1 und 5). Jedes Feld ist Pflicht. -/
@@ -316,5 +333,11 @@ def gastberechtigtHaftpflichtFuerBeide (bundesland ausland haftpflicht : Bool) :
 theorem haftpflicht_lesarten :
     gastberechtigt ⟨false, true, false⟩ = some true ∧ gastberechtigtHaftpflichtFuerBeide true false false = false := by
   decide
+
+/-- Wiederholte Verstöße allein schaden nur mit der Befürchtung. -/
+theorem wiederholte_weidgerechtigkeit :
+    keinesfallsNichtVerlaesslich { beispielBewerber 30 false ja with litBWiederholt := true, befuerchtet := ja } = ja ∧
+    keinesfallsNichtVerlaesslich { beispielBewerber 30 false ja with litBWiederholt := true } = nein := by
+  refine ⟨?_, ?_⟩ <;> decide
 
 end AustrianLawLean.KtnJG.Jagdkarte

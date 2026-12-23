@@ -1,3 +1,4 @@
+import AustrianLawLean.Grundlagen.Vollendung
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Lebensalter
@@ -45,11 +46,12 @@ Abgefragt am 13. Dezember 2026: `ris.py judikatur "Bgld. FwG 2019 §64" --gerich
   Alle drei Ebenen wählen damit 2027 wieder (**Anwendung:** Wahljahre im Abstand der Periodendauer).
 * **Die regelmäßigen Wahljahre sind keine Schaltjahre (`kein_regelwahljahr_schaltjahr`):** 2021, 2027, 2033 usw. sind ungerade. Das Wahlfenster der Ortsebene endet nach dem Wortlaut am 28. Februar (`wahltermin_fenster`); die zwei Lesarten des Periodenendes,
   die sich bei Wahlen außerhalb des Zyklus (Beispiele 2026 und 2028) um einen Tag trennen (`periodenende_lesarten`), stimmen für die Wahlen 2027 und 2033 überein (`periodenende_regelzyklus`).
-* **Reservestand (`reserve_uebertritt_beispiele`):** Das aktive Mitglied tritt mit dem Ende des Monats nach dem Monat des 70. Geburtstags in den Reservestand über (**Lesart** von dem der Vollendung des 70. Lebensjahres folgenden Monat).
-* **Jugend und Aktivstand (`aktivalter_grenzen`, `jugend_uebertritt_beispiele`):** Das aktive Alter beginnt mit dem 16. Geburtstag; der Übertritt aus der Feuerwehrjugend erfolgt spätestens am 1. Jänner des folgenden Jahres, also bis zu einem Jahr nach dem 16. Geburtstag.
+* **Reservestand (`reserve_uebertritt_beispiele`, `aufnahme_monatserster`):** Das aktive Mitglied tritt mit dem Ende des Monats nach dem Monat der Vollendung des 70. Lebensjahres in den Reservestand über. Welcher Monat das ist, hängt für am Monatsersten
+  Geborene davon ab, ob die Vollendung am Ablauf des Vortags (VwGH 95/08/0240) oder am Geburtstag (VwGH 84/03/0354) liegt (`Grundlagen/Vollendung.lean`): Geboren am 1. April 1956 ist der Übertritt mit 30. April oder mit 31. Mai 2026 (`none`).
+* **Jugend und Aktivstand (`aktivalter_grenzen`, `jugend_uebertritt_beispiele`):** Das aktive Alter beginnt mit dem 16. Geburtstag; der Übertritt aus der Feuerwehrjugend erfolgt spätestens am 1. Jänner des folgenden Jahres, also bis zu einem Jahr nach dem 16. Geburtstag. Am 1. Jänner Geborene: je nach Lesart der Vollendung ein Jahr Unterschied (`none`).
 * **Feststehend schlägt offen (`aufnahme_verurteilung_schlaegt_offen`):** Eine Verurteilung nach Abs 3 Z 5 macht die Aufnahme zu „nein“, auch bei offener Tauglichkeit.
 
-**Annahmen:** Fristenden, die auf einen freien Tag fallen, bleiben hier unverschoben, wo keine Handlung fristgebunden ist (Austritt, Bescheinigung). Alter nach § 903 Satz 1 ABGB (mit Beginn des Geburtstags). Strafdauern in vollen Monaten und Resttagen; „Wohnsitz“ und die Verurteilung sind Tatsachen, die der Aufrufer feststellt.
+**Annahmen:** Fristenden, die auf einen freien Tag fallen, bleiben hier unverschoben, wo keine Handlung fristgebunden ist (Austritt, Bescheinigung). Alter nach § 903 Satz 1 ABGB (mit Beginn des Geburtstags); wo die Regel an Monat oder Jahr der Vollendung anknüpft, sind beide Lesarten gerechnet. **Geltung:** Die modellierten Bestimmungen gelten in dieser Fassung seit 1. Jänner 2020 (§ 88); davor keine Aussage (`giltAb`, `vorGeltung`). Strafdauern in vollen Monaten und Resttagen; „Wohnsitz“ und die Verurteilung sind Tatsachen, die der Aufrufer feststellt.
 
 ## Nicht modelliert
 
@@ -65,6 +67,13 @@ namespace AustrianLawLean.BgldFwG.Mitglieder
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Vollendung
+
+/-- Beginn der Geltung des Bgld. FwG 2019 (§ 88; die modellierten Bestimmungen gelten in dieser Fassung seit 1. Jänner 2020). Davor antwortet das Modell nicht. -/
+def giltAb : Datum := ⟨2020, 1, 1⟩
+
+/-- Liegt der Tag vor dem Geltungsbeginn? -/
+def vorGeltung (d : Datum) : Bool := Datum.lt d giltAb
 
 /-! ## § 41 Abs 3: Aufnahme in den Aktivstand -/
 
@@ -113,23 +122,28 @@ structure Werber where
   tauglich : Wertung := .offen
   deriving DecidableEq, Repr
 
-/-- § 41 Abs 3 Z 3: Mindestalter 16 (vollendet). -/
-def aktivalterErfuellt (geburt stichtag : Datum) : Bool := Datum.vollendetAmAnfang geburt stichtag 16
+/-- § 41 Abs 3 Z 3: Mindestalter 16 (vollendet). `offen` für Stichtage vor dem Geltungsbeginn. -/
+def aktivalterErfuellt (geburt stichtag : Datum) : Wertung :=
+  if vorGeltung stichtag then .offen else Wertung.ofBool (Datum.vollendetAmAnfang geburt stichtag 16)
 
 /-- Der letzte Tag des Monats, in dem `d` liegt. -/
 def monatsletzter (d : Datum) : Datum := ⟨d.jahr, d.monat, Datum.tageImMonat d.jahr d.monat⟩
 
-/-- § 41 Abs 5: Übertritt in den Reservestand „mit Ablauf des der Vollendung des 70. Lebensjahres folgenden Monats“. **Lesart:** am letzten Tag des Monats, der auf den Monat des 70. Geburtstags folgt. -/
-def reserveUebertritt (geburt : Datum) : Datum :=
-  let g := Datum.geburtstag geburt 70
-  monatsletzter (Datum.plusMonate ⟨g.jahr, g.monat, 1⟩ 1)
+/-- § 41 Abs 5: Übertritt in den Reservestand „mit Ablauf des der Vollendung des 70. Lebensjahres folgenden Monats“ nach der Lesart `l` der Vollendung: am letzten Tag des Monats, der auf den Monat der Vollendung folgt. -/
+def reserveUebertrittMit (l : Lesart) (geburt : Datum) : Datum :=
+  let v := Vollendung.tag l geburt 70
+  monatsletzter (Datum.plusMonate ⟨v.jahr, v.monat, 1⟩ 1)
+
+/-- Der Übertrittstag, wenn beide Lesarten der Vollendung ihn gleich ergeben; für am Monatsersten Geborene `none` (zwei verschiedene Monate). -/
+def reserveUebertritt (geburt : Datum) : Option Datum := eindeutig (fun l => reserveUebertrittMit l geburt)
 
 /-- § 41 Abs 2 und 3: Darf die Person am `stichtag` in den Aktivstand aufgenommen werden? Minderjährige nur mit Zustimmung; Z 1 bis 5 mit der Kleene-Verknüpfung verbunden; die Nichtvorlage der verlangten Bescheinigung steht einer Verurteilung gleich (Abs 10 Satz 3).
-    Ein Höchstalter nennt Abs 3 nicht; nach dem Übertrittstag des Abs 5 (`reserveUebertritt`) bleibt eine sonst zulässige Aufnahme `offen`, weil aktive Mitglieder dann in den Reservestand übertreten und das Gesetz zu einer Neuaufnahme schweigt. -/
+    Ein Höchstalter nennt Abs 3 nicht; nach dem früheren der Übertrittstage des Abs 5 (`reserveUebertrittMit`, Lesart Vortag) bleibt eine sonst zulässige Aufnahme `offen`, weil aktive Mitglieder dann in den Reservestand übertreten und das Gesetz zu einer Neuaufnahme schweigt. -/
 def aufnahme (w : Werber) (stichtag : Datum) : Wertung :=
-  Wertung.und (if Datum.le stichtag (reserveUebertritt w.geburt) then .ja else .offen) <| Wertung.und (Wertung.ofBool !w.schonMitgliedAnderswo)
+  if vorGeltung stichtag then .offen else
+  Wertung.und (if Datum.le stichtag (reserveUebertrittMit .ablaufVortag w.geburt) then .ja else .offen) <| Wertung.und (Wertung.ofBool !w.schonMitgliedAnderswo)
     (Wertung.und w.tauglich
-      (Wertung.und (Wertung.ofBool (aktivalterErfuellt w.geburt stichtag))
+      (Wertung.und (aktivalterErfuellt w.geburt stichtag)
         (Wertung.und (Wertung.ofBool w.wohnsitzStandortOderAngrenzend)
           (Wertung.ofBool (!(w.bescheinigungNichtVorgelegt || w.verurteilungen.any Verurteilung.schliesstAus) &&
             (Datum.vollendetAmAnfang w.geburt stichtag 18 || w.zustimmungVertreter))))))
@@ -143,15 +157,15 @@ theorem und_nein_rechts (x : Wertung) : Wertung.und x Wertung.nein = Wertung.nei
   cases x <;> rfl
 
 /-- Befund (feststehend schlägt offen): Eine ausschließende Verurteilung macht die Aufnahme zu „nein“, auch wenn die Tauglichkeit offen ist. -/
-theorem aufnahme_verurteilung_schlaegt_offen (w : Werber) (stichtag : Datum) (v : Verurteilung)
+theorem aufnahme_verurteilung_schlaegt_offen (w : Werber) (stichtag : Datum) (v : Verurteilung) (hg : vorGeltung stichtag = false)
     (hv : v ∈ w.verurteilungen) (hs : v.schliesstAus = true) : aufnahme w stichtag = Wertung.nein := by
   have h : w.verurteilungen.any Verurteilung.schliesstAus = true := List.any_eq_true.mpr ⟨v, hv, hs⟩
   unfold aufnahme
-  rw [h]
-  simp only [Bool.or_true, Bool.not_true, Bool.false_and, Wertung.ofBool, und_nein_rechts]
+  rw [hg, h]
+  simp only [Bool.false_eq_true, ite_false, Bool.or_true, Bool.not_true, Bool.false_and, Wertung.ofBool, und_nein_rechts]
 
 example := aufnahme_verurteilung_schlaegt_offen ⟨⟨2000, 1, 1⟩, false, true, [⟨true, ⟨24, 0⟩, ⟨0, 0⟩, false⟩], false, false, .offen⟩ ⟨2026, 12, 13⟩
-  ⟨true, ⟨24, 0⟩, ⟨0, 0⟩, false⟩ (by decide) (by decide)
+  ⟨true, ⟨24, 0⟩, ⟨0, 0⟩, false⟩ (by decide) (by decide) (by decide)
 
 /-- Beispiel (alle Ausgänge): Eine Person, geboren 2000, ohne Vorstrafen, tauglich, mit Wohnsitz in der Standortgemeinde: `ja`; bei offener Tauglichkeit `offen`; wenn sie schon Mitglied einer anderen Feuerwehr ist: `nein`; ohne die verlangte Bescheinigung ebenfalls `nein`. -/
 theorem aufnahme_beispiele :
@@ -177,7 +191,8 @@ theorem verurteilung_grenzen :
 
 /-- Beispiel (Alter, beide Seiten): Geboren am 15. Juni 2010 ist man am 14. Juni 2026 noch nicht, am 15. Juni 2026 (16. Geburtstag) aktiv aufnahmefähig. -/
 theorem aktivalter_grenzen :
-    aktivalterErfuellt ⟨2010, 6, 15⟩ ⟨2026, 6, 14⟩ = false ∧ aktivalterErfuellt ⟨2010, 6, 15⟩ ⟨2026, 6, 15⟩ = true := by
+    aktivalterErfuellt ⟨2010, 6, 15⟩ ⟨2026, 6, 14⟩ = .nein ∧ aktivalterErfuellt ⟨2010, 6, 15⟩ ⟨2026, 6, 15⟩ = .ja ∧
+    aktivalterErfuellt ⟨1990, 6, 15⟩ ⟨2019, 12, 31⟩ = .offen ∧ aktivalterErfuellt ⟨1990, 6, 15⟩ ⟨2020, 1, 1⟩ = .ja := by
   decide
 
 /-- Beispiel (beide Seiten des Übertritts in den Reservestand, § 41 Abs 5): Geboren am 15. April 1956 ist eine sonst zulässige Aufnahme am 31. Mai 2026 `ja`, am 1. Juni 2026 `offen`; ohne Wohnsitz bleibt es auch dann `nein`. -/
@@ -187,6 +202,14 @@ theorem aufnahme_nach_reservealter :
     aufnahme ⟨⟨1956, 4, 15⟩, false, false, [], false, false, .ja⟩ ⟨2026, 6, 1⟩ = Wertung.nein := by
   decide
 
+/-- Trennung (am Monatsersten Geborene): Wer am 1. April 1956 geboren ist, ist am 30. April 2026 `ja`, ab 1. Mai 2026 `offen` (nach Ablauf des Vortags tritt er mit 30. April, nach dem Geburtstag erst mit 31. Mai 2026 über);
+    am 2. April 1956 Geborene sind noch am 31. Mai 2026 `ja`. -/
+theorem aufnahme_monatserster :
+    aufnahme ⟨⟨1956, 4, 1⟩, false, true, [], false, false, .ja⟩ ⟨2026, 4, 30⟩ = Wertung.ja ∧
+    aufnahme ⟨⟨1956, 4, 1⟩, false, true, [], false, false, .ja⟩ ⟨2026, 5, 1⟩ = Wertung.offen ∧
+    aufnahme ⟨⟨1956, 4, 2⟩, false, true, [], false, false, .ja⟩ ⟨2026, 5, 31⟩ = Wertung.ja := by
+  decide +kernel
+
 /-- § 24 Abs 1: Der Antrag auf Errichtung braucht mindestens zehn Personen, die die Voraussetzungen des § 41 Abs 3 erfüllen. -/
 def antragsberechtigt (personenMitVoraussetzungen : Nat) : Bool := decide (10 ≤ personenMitVoraussetzungen)
 
@@ -195,34 +218,42 @@ theorem antrag_grenze : antragsberechtigt 9 = false ∧ antragsberechtigt 10 = t
 
 /-! ## § 41 Abs 4, 5, 8 und 10: Jugend, Reservestand, Austritt, Strafregisterbescheinigung -/
 
-/-- § 41 Abs 4 Satz 2: Spätester Tag des Übertritts aus der Feuerwehrjugend in den Aktivstand: der 1. Jänner des Jahres nach dem 16. Geburtstag. -/
-def jugendUebertrittSpaetestens (geburt : Datum) : Datum := ⟨(Datum.geburtstag geburt 16).jahr + 1, 1, 1⟩
+/-- § 41 Abs 4 Satz 2: Spätester Tag des Übertritts aus der Feuerwehrjugend in den Aktivstand nach der Lesart `l`: der 1. Jänner des Jahres nach dem Jahr der Vollendung des 16. Lebensjahres. -/
+def jugendUebertrittSpaetestensMit (l : Lesart) (geburt : Datum) : Datum := ⟨(Vollendung.tag l geburt 16).jahr + 1, 1, 1⟩
+
+/-- Der Tag, wenn beide Lesarten ihn gleich ergeben; für am 1. Jänner Geborene `none`. -/
+def jugendUebertrittSpaetestens (geburt : Datum) : Option Datum := eindeutig (fun l => jugendUebertrittSpaetestensMit l geburt)
 
 /-- § 41 Abs 8: „Der Austritt eines Feuerwehrmitglieds ist mit Ende jedes Monats möglich.“ **Lesart:** Der Austritt wirkt am letzten Tag des Monats der Erklärung. -/
-def austrittWirksam (erklaerung : Datum) : Datum := monatsletzter erklaerung
+def austrittWirksam (erklaerung : Datum) : Option Datum := if vorGeltung erklaerung then none else some (monatsletzter erklaerung)
 
 /-- § 41 Abs 10: Die Strafregisterbescheinigung ist „nicht älter als drei Monate“. **Lesart:** Sie ist bis zum Tag, der drei Monate nach der Ausstellung liegt (einschließlich), aktuell. -/
-def bescheinigungAktuell (ausgestellt stichtag : Datum) : Bool := Datum.le stichtag (Datum.plusMonate ausgestellt 3)
+def bescheinigungAktuell (ausgestellt stichtag : Datum) : Wertung :=
+  if vorGeltung stichtag then .offen else Wertung.ofBool (Datum.le stichtag (Datum.plusMonate ausgestellt 3))
 
-/-- Beispiele (Jugend, Grenzen beidseitig): Wer am 1. Jänner 2010 geboren ist, wird am 1. Jänner 2026 sechzehn und muss spätestens am 1. Jänner 2027 übertreten; wer am 31. Dezember 2010 geboren ist, wird am 31. Dezember 2026 sechzehn und
-    muss spätestens am 1. Jänner 2027 übertreten. -/
+/-- Beispiele (Jugend, Grenzen beidseitig): Wer am 1. Jänner 2010 geboren ist, vollendet das 16. Lebensjahr nach dem Vortag mit 31. Dezember 2025 (Übertritt spätestens 1. Jänner 2026), nach dem Geburtstag 2026 (1. Jänner 2027): `none`.
+    Wer am 2. Jänner 2010 oder am 31. Dezember 2010 geboren ist, muss nach beiden Lesarten spätestens am 1. Jänner 2027 übertreten. -/
 theorem jugend_uebertritt_beispiele :
-    jugendUebertrittSpaetestens ⟨2010, 1, 1⟩ = ⟨2027, 1, 1⟩ ∧ jugendUebertrittSpaetestens ⟨2010, 12, 31⟩ = ⟨2027, 1, 1⟩ := by
-  decide
+    jugendUebertrittSpaetestensMit .ablaufVortag ⟨2010, 1, 1⟩ = ⟨2026, 1, 1⟩ ∧ jugendUebertrittSpaetestensMit .geburtstag ⟨2010, 1, 1⟩ = ⟨2027, 1, 1⟩ ∧
+    jugendUebertrittSpaetestens ⟨2010, 1, 1⟩ = none ∧ jugendUebertrittSpaetestens ⟨2010, 1, 2⟩ = some ⟨2027, 1, 1⟩ ∧
+    jugendUebertrittSpaetestens ⟨2010, 12, 31⟩ = some ⟨2027, 1, 1⟩ := by
+  decide +kernel
 
-/-- Beispiele (Reservestand): Wer am 15. April 1956 geboren ist (70. Geburtstag am 15. April 2026), tritt am 31. Mai 2026 über; wer am 20. Dezember 1956 geboren ist, am 31. Jänner 2027. -/
+/-- Beispiele (Reservestand): Wer am 15. April 1956 geboren ist, tritt am 31. Mai 2026 über; wer am 20. Dezember 1956 geboren ist, am 31. Jänner 2027. Wer am 1. April 1956 geboren ist, nach dem Vortag am 30. April 2026, nach dem Geburtstag am
+    31. Mai 2026 (`none`); am 2. April Geborene einheitlich am 31. Mai 2026. -/
 theorem reserve_uebertritt_beispiele :
-    reserveUebertritt ⟨1956, 4, 15⟩ = ⟨2026, 5, 31⟩ ∧ reserveUebertritt ⟨1956, 12, 20⟩ = ⟨2027, 1, 31⟩ := by
-  unfold reserveUebertritt monatsletzter
-  constructor <;> decide +kernel
+    reserveUebertritt ⟨1956, 4, 15⟩ = some ⟨2026, 5, 31⟩ ∧ reserveUebertritt ⟨1956, 12, 20⟩ = some ⟨2027, 1, 31⟩ ∧
+    reserveUebertrittMit .ablaufVortag ⟨1956, 4, 1⟩ = ⟨2026, 4, 30⟩ ∧ reserveUebertrittMit .geburtstag ⟨1956, 4, 1⟩ = ⟨2026, 5, 31⟩ ∧
+    reserveUebertritt ⟨1956, 4, 1⟩ = none ∧ reserveUebertritt ⟨1956, 4, 2⟩ = some ⟨2026, 5, 31⟩ := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 /-- Beispiele (Austritt und Bescheinigung): Die Erklärung vom 10. Februar 2026 wirkt am 28. Februar 2026, die vom 10. Februar 2028 am 29. Februar 2028; eine am 15. November 2026 ausgestellte Bescheinigung ist am 15. Februar 2027 noch, am 16. Februar 2027 nicht
     mehr aktuell. -/
 theorem austritt_bescheinigung_beispiele :
-    austrittWirksam ⟨2026, 2, 10⟩ = ⟨2026, 2, 28⟩ ∧ austrittWirksam ⟨2028, 2, 10⟩ = ⟨2028, 2, 29⟩ ∧
-    bescheinigungAktuell ⟨2026, 11, 15⟩ ⟨2027, 2, 15⟩ = true ∧ bescheinigungAktuell ⟨2026, 11, 15⟩ ⟨2027, 2, 16⟩ = false := by
-  unfold austrittWirksam bescheinigungAktuell
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
+    austrittWirksam ⟨2026, 2, 10⟩ = some ⟨2026, 2, 28⟩ ∧ austrittWirksam ⟨2028, 2, 10⟩ = some ⟨2028, 2, 29⟩ ∧
+    austrittWirksam ⟨2019, 12, 31⟩ = none ∧ austrittWirksam ⟨2020, 1, 1⟩ = some ⟨2020, 1, 31⟩ ∧
+    bescheinigungAktuell ⟨2026, 11, 15⟩ ⟨2027, 2, 15⟩ = .ja ∧ bescheinigungAktuell ⟨2026, 11, 15⟩ ⟨2027, 2, 16⟩ = .nein := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 /-! ## §§ 68 und 69: Wahltermine, Funktionsperiode, passives Wahlrecht -/
 
@@ -243,32 +274,43 @@ def Ebene.fenster : Ebene → (Nat × Nat) × (Nat × Nat)
   | .land => ((5, 1), (6, 30))
 
 /-- § 68 Abs 2: Liegt der Tag im Wahlfenster der Ebene (im Wahljahr)? **Lesart:** Ein Fensterende an einem freien Tag rückt nicht (Wahlzeitraum, an den die Periode anschließt, keine Verfahrensfrist einer Partei). -/
-def Ebene.imFenster (e : Ebene) (d : Datum) : Bool :=
+def Ebene.imFenster (e : Ebene) (d : Datum) : Wertung :=
+  if vorGeltung d then .offen else
   let f := e.fenster
-  decide (f.1.1 * 100 + f.1.2 ≤ d.monat * 100 + d.tag) && decide (d.monat * 100 + d.tag ≤ f.2.1 * 100 + f.2.2)
+  Wertung.ofBool (decide (f.1.1 * 100 + f.1.2 ≤ d.monat * 100 + d.tag) && decide (d.monat * 100 + d.tag ≤ f.2.1 * 100 + f.2.2))
 
-/-- § 68 Abs 1 Satz 2: Die Funktionsperiode beginnt mit dem Kalendertag nach dem letztmöglichen Wahltermin. -/
-def Ebene.periodenbeginn (e : Ebene) (jahr : Nat) : Datum :=
+/-- § 89 Abs 4: Jahr der ersten Wahl nach diesem Gesetz (Ortsebene 2021, Bezirks-, Abschnitts- und Landesebene 2022). Für frühere Wahljahre gibt das Modell keine Periode an (damals Bgld. FWG 1994). -/
+def Ebene.ersteWahlJahr : Ebene → Nat
+  | .feuerwehr => 2021
+  | _ => 2022
+
+/-- § 68 Abs 1 Satz 2: Die Funktionsperiode beginnt mit dem Kalendertag nach dem letztmöglichen Wahltermin. Rechnung für ein beliebiges Jahr (ohne Zeitschranke). -/
+def Ebene.beginnImJahr (e : Ebene) (jahr : Nat) : Datum :=
   Datum.folgetag ⟨jahr, e.fenster.2.1, e.fenster.2.2⟩
 
-/-- § 68 Abs 1 Satz 1 und § 89 Abs 4: Dauer der Periode in Jahren nach einer Wahl im `jahr`: sechs, nach den erstmaligen Wahlen 2022 (Bezirks- und Landesebene) fünf. -/
-def Ebene.periodendauer (e : Ebene) (jahr : Nat) : Nat := if jahr = 2022 ∧ e ≠ .feuerwehr then 5 else 6
+/-- Beginn der Periode nach einer Wahl im `jahr`; `none` vor der ersten Wahl nach diesem Gesetz. -/
+def Ebene.periodenbeginn (e : Ebene) (jahr : Nat) : Option Datum :=
+  if jahr < e.ersteWahlJahr then none else some (e.beginnImJahr jahr)
+
+/-- § 68 Abs 1 Satz 1 und § 89 Abs 4: Dauer der Periode in Jahren nach einer Wahl im `jahr`: sechs, nach den erstmaligen Wahlen 2022 (Bezirks- und Landesebene) fünf; `none` vor der ersten Wahl. -/
+def Ebene.periodendauer (e : Ebene) (jahr : Nat) : Option Nat :=
+  if jahr < e.ersteWahlJahr then none else some (if jahr = 2022 ∧ e ≠ .feuerwehr then 5 else 6)
 
 /-- § 68 Abs 1 Satz 1, **Lesart A**: letzter Tag ist der Tag vor dem Jahrestag des Beginns nach der Periodendauer (Klemmregel für den 29. Februar). -/
-def Ebene.periodenende (e : Ebene) (jahr : Nat) : Datum :=
-  Datum.vortag (Datum.plusJahre (e.periodenbeginn jahr) (e.periodendauer jahr))
+def Ebene.periodenende (e : Ebene) (jahr : Nat) : Option Datum :=
+  (e.periodendauer jahr).map fun n => Datum.vortag (Datum.plusJahre (e.beginnImJahr jahr) n)
 
 /-- § 68 Abs 1, **Lesart B**: Die Periode reicht bis zum Tag vor dem Beginn der nächsten Periode, die nach der Wahl eine Periodendauer später nach Satz 2 beginnt. -/
-def Ebene.periodenendeBisNaechsterBeginn (e : Ebene) (jahr : Nat) : Datum :=
-  Datum.vortag (e.periodenbeginn (jahr + e.periodendauer jahr))
+def Ebene.periodenendeBisNaechsterBeginn (e : Ebene) (jahr : Nat) : Option Datum :=
+  (e.periodendauer jahr).map fun n => Datum.vortag (e.beginnImJahr (jahr + n))
 
 /-- Beispiel (beide Seiten der Fenstergrenzen): Für die Ortsebene ist der 28. Februar 2027 noch, der 1. März 2027 nicht mehr im Fenster; der 31. Dezember davor nicht, der 1. Jänner drin; in einem Schaltjahr (außerhalb des Zyklus) läge der 29. Februar außerhalb. -/
 theorem wahltermin_fenster :
-    Ebene.imFenster .feuerwehr ⟨2027, 2, 28⟩ = true ∧ Ebene.imFenster .feuerwehr ⟨2027, 3, 1⟩ = false ∧
-    Ebene.imFenster .feuerwehr ⟨2026, 12, 31⟩ = false ∧ Ebene.imFenster .feuerwehr ⟨2027, 1, 1⟩ = true ∧
-    Ebene.imFenster .feuerwehr ⟨2028, 2, 29⟩ = false ∧ Ebene.imFenster .bezirkAbschnitt ⟨2027, 4, 30⟩ = true ∧
-    Ebene.imFenster .bezirkAbschnitt ⟨2027, 5, 1⟩ = false ∧ Ebene.imFenster .land ⟨2027, 5, 1⟩ = true ∧ Ebene.imFenster .land ⟨2027, 6, 30⟩ = true ∧
-    Ebene.imFenster .land ⟨2027, 7, 1⟩ = false := by
+    Ebene.imFenster .feuerwehr ⟨2027, 2, 28⟩ = .ja ∧ Ebene.imFenster .feuerwehr ⟨2027, 3, 1⟩ = .nein ∧
+    Ebene.imFenster .feuerwehr ⟨2026, 12, 31⟩ = .nein ∧ Ebene.imFenster .feuerwehr ⟨2027, 1, 1⟩ = .ja ∧
+    Ebene.imFenster .feuerwehr ⟨2028, 2, 29⟩ = .nein ∧ Ebene.imFenster .bezirkAbschnitt ⟨2027, 4, 30⟩ = .ja ∧
+    Ebene.imFenster .bezirkAbschnitt ⟨2027, 5, 1⟩ = .nein ∧ Ebene.imFenster .land ⟨2027, 5, 1⟩ = .ja ∧ Ebene.imFenster .land ⟨2027, 6, 30⟩ = .ja ∧
+    Ebene.imFenster .land ⟨2027, 7, 1⟩ = .nein ∧ Ebene.imFenster .land ⟨2019, 5, 1⟩ = .offen := by
   decide
 
 /-- Kein Jahr des regelmäßigen Zyklus der Ortsebene (2021 und dann alle sechs Jahre) ist ein Schaltjahr. -/
@@ -281,30 +323,31 @@ example := kein_regelwahljahr_schaltjahr 1
 
 /-- § 89 Abs 4: Nach den erstmaligen Wahlen 2022 dauert die Periode der Bezirks- und Landesebene fünf Jahre und endet so, dass 2027 wieder gewählt wird; auf Ortsebene (Wahl 2021) dauert sie sechs. -/
 theorem erste_periode_fuenf_jahre :
-    Ebene.periodendauer .bezirkAbschnitt 2022 = 5 ∧ Ebene.periodendauer .land 2022 = 5 ∧ Ebene.periodendauer .feuerwehr 2021 = 6 ∧
-    Ebene.periodenende .land 2022 = ⟨2027, 6, 30⟩ ∧ Ebene.periodenende .bezirkAbschnitt 2022 = ⟨2027, 4, 30⟩ ∧ Ebene.periodenende .feuerwehr 2021 = ⟨2027, 2, 28⟩ := by
-  unfold Ebene.periodenende Ebene.periodenbeginn Ebene.fenster Ebene.periodendauer
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+    Ebene.periodendauer .bezirkAbschnitt 2022 = some 5 ∧ Ebene.periodendauer .land 2022 = some 5 ∧ Ebene.periodendauer .feuerwehr 2021 = some 6 ∧
+    Ebene.periodendauer .feuerwehr 2020 = none ∧ Ebene.periodendauer .land 2021 = none ∧
+    Ebene.periodenende .land 2022 = some ⟨2027, 6, 30⟩ ∧ Ebene.periodenende .bezirkAbschnitt 2022 = some ⟨2027, 4, 30⟩ ∧ Ebene.periodenende .feuerwehr 2021 = some ⟨2027, 2, 28⟩ := by
+  unfold Ebene.periodenende Ebene.beginnImJahr Ebene.fenster Ebene.periodendauer Ebene.ersteWahlJahr
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 /-- Beispiele (Funktionsperiode): Nach der Wahl 2027 beginnt die Periode der Ortsebene am 1. März 2027, der Landesebene am 1. Juli 2027; nach einer Wahl im Schaltjahr 2028 (außerhalb des Zyklus) begänne sie am 29. Februar 2028. -/
 theorem periodenbeginn_beispiele :
-    Ebene.periodenbeginn .feuerwehr 2027 = ⟨2027, 3, 1⟩ ∧ Ebene.periodenbeginn .feuerwehr 2028 = ⟨2028, 2, 29⟩ ∧
-    Ebene.periodenbeginn .land 2027 = ⟨2027, 7, 1⟩ := by
-  unfold Ebene.periodenbeginn Ebene.fenster
-  refine ⟨?_, ?_, ?_⟩ <;> decide +kernel
+    Ebene.periodenbeginn .feuerwehr 2027 = some ⟨2027, 3, 1⟩ ∧ Ebene.periodenbeginn .feuerwehr 2028 = some ⟨2028, 2, 29⟩ ∧
+    Ebene.periodenbeginn .land 2027 = some ⟨2027, 7, 1⟩ ∧ Ebene.periodenbeginn .feuerwehr 2015 = none := by
+  unfold Ebene.periodenbeginn Ebene.beginnImJahr Ebene.fenster Ebene.ersteWahlJahr
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 /-- Die zwei Lesarten trennen sich nur außerhalb des Zyklus: Nach einer Wahl der Ortsebene 2026 endet die Periode nach Lesart A am 29. Februar 2032, nach Lesart B am 28. Februar 2032; nach einer Wahl 2028 nach A am 27. Februar 2034, nach B am 28. Februar 2034. -/
 theorem periodenende_lesarten :
-    Ebene.periodenende .feuerwehr 2026 = ⟨2032, 2, 29⟩ ∧ Ebene.periodenendeBisNaechsterBeginn .feuerwehr 2026 = ⟨2032, 2, 28⟩ ∧
-    Ebene.periodenende .feuerwehr 2028 = ⟨2034, 2, 27⟩ ∧ Ebene.periodenendeBisNaechsterBeginn .feuerwehr 2028 = ⟨2034, 2, 28⟩ := by
-  unfold Ebene.periodenende Ebene.periodenendeBisNaechsterBeginn Ebene.periodenbeginn Ebene.fenster Ebene.periodendauer
+    Ebene.periodenende .feuerwehr 2026 = some ⟨2032, 2, 29⟩ ∧ Ebene.periodenendeBisNaechsterBeginn .feuerwehr 2026 = some ⟨2032, 2, 28⟩ ∧
+    Ebene.periodenende .feuerwehr 2028 = some ⟨2034, 2, 27⟩ ∧ Ebene.periodenendeBisNaechsterBeginn .feuerwehr 2028 = some ⟨2034, 2, 28⟩ := by
+  unfold Ebene.periodenende Ebene.periodenendeBisNaechsterBeginn Ebene.beginnImJahr Ebene.fenster Ebene.periodendauer Ebene.ersteWahlJahr
   refine ⟨?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 /-- Für die Wahlen 2027 und 2033 (regelmäßiger Zyklus) stimmen die zwei Lesarten auf allen Ebenen überein (nur diese zwei Jahre geprüft). -/
 theorem periodenende_regelzyklus :
     ∀ e : Ebene, e.periodenende 2027 = e.periodenendeBisNaechsterBeginn 2027 ∧ e.periodenende 2033 = e.periodenendeBisNaechsterBeginn 2033 := by
   intro e
-  cases e <;> unfold Ebene.periodenende Ebene.periodenendeBisNaechsterBeginn Ebene.periodenbeginn Ebene.fenster Ebene.periodendauer <;>
+  cases e <;> unfold Ebene.periodenende Ebene.periodenendeBisNaechsterBeginn Ebene.beginnImJahr Ebene.fenster Ebene.periodendauer Ebene.ersteWahlJahr <;>
     refine ⟨?_, ?_⟩ <;> decide +kernel
 
 example := periodenende_regelzyklus .land
@@ -333,7 +376,7 @@ def Kandidat.passivWahlberechtigt (k : Kandidat) : Bool :=
     (k.ausbildungAbgeschlossen || k.ersteWahl)
 
 /-- § 69 Abs 1 Z 5: Letzter Tag der Nachholung der Ausbildung: zwei Jahre nach der ersten Wahl. Eine Verschiebung an freien Tagen ist nicht angesetzt (**Lesart**). -/
-def nachholungSpaetestens (ersteWahl : Datum) : Datum := Datum.plusJahre ersteWahl 2
+def nachholungSpaetestens (ersteWahl : Datum) : Option Datum := if vorGeltung ersteWahl then none else some (Datum.plusJahre ersteWahl 2)
 
 /-- Beispiel (alle Ausgänge): Mit drei Dienstjahren, gültigem Vorschlag und abgeschlossener Ausbildung: ja; mit zwei Dienstjahren nein, außer bei Neugründung; ohne Ausbildung nur bei der ersten Wahl. -/
 theorem passiv_beispiele :
@@ -345,8 +388,34 @@ theorem passiv_beispiele :
   decide
 
 /-- Beispiel: Wer am 20. Februar 2026 erstmals gewählt wird, hat die Ausbildung bis zum 20. Februar 2028 nachzuholen. -/
-theorem nachholung_beispiel : nachholungSpaetestens ⟨2026, 2, 20⟩ = ⟨2028, 2, 20⟩ := by
-  unfold nachholungSpaetestens
-  decide +kernel
+theorem nachholung_beispiel : nachholungSpaetestens ⟨2026, 2, 20⟩ = some ⟨2028, 2, 20⟩ ∧ nachholungSpaetestens ⟨2019, 2, 20⟩ = none := by
+  refine ⟨?_, ?_⟩ <;> decide +kernel
+
+/-- Vor dem 1. Jänner 2020 rechnet das Modell nicht, ab diesem Tag schon. -/
+theorem burgenland_mitglieder_geltungsbeginn :
+    aufnahme ⟨⟨2000, 1, 1⟩, false, true, [], false, false, .ja⟩ ⟨2019, 12, 31⟩ = Wertung.offen ∧
+    aufnahme ⟨⟨2000, 1, 1⟩, false, true, [], false, false, .ja⟩ ⟨2020, 1, 1⟩ = Wertung.ja ∧
+    bescheinigungAktuell ⟨2019, 11, 15⟩ ⟨2019, 12, 31⟩ = .offen ∧
+    bescheinigungAktuell ⟨2019, 11, 15⟩ ⟨2020, 1, 1⟩ = .ja ∧
+    Ebene.imFenster .feuerwehr ⟨2020, 1, 1⟩ = .ja ∧
+    Ebene.imFenster .feuerwehr ⟨2019, 1, 1⟩ = .offen ∧
+    Ebene.imFenster .bezirkAbschnitt ⟨2027, 3, 1⟩ = .ja ∧
+    Ebene.imFenster .bezirkAbschnitt ⟨2027, 2, 28⟩ = .nein ∧
+    nachholungSpaetestens ⟨2020, 1, 1⟩ = some ⟨2022, 1, 1⟩ := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
+
+/-- Schon das erste Wahljahr hat einen Periodenbeginn. -/
+theorem burgenland_periodenbeginn_erstes_jahr :
+    Ebene.periodenbeginn .feuerwehr 2021 = some ⟨2021, 3, 1⟩ := by
+  (unfold Ebene.periodenbeginn Ebene.beginnImJahr Ebene.fenster Ebene.ersteWahlJahr; decide +kernel)
+
+/-- Ohne Zustimmung: am Tag vor dem 18. Geburtstag `nein`, am Geburtstag `ja`. -/
+theorem aufnahme_volljaehrig_grenze :
+    aufnahme ⟨⟨2008, 6, 15⟩, false, true, [], false, false, .ja⟩ ⟨2026, 6, 14⟩ = Wertung.nein ∧
+    aufnahme ⟨⟨2008, 6, 15⟩, false, true, [], false, false, .ja⟩ ⟨2026, 6, 15⟩ = Wertung.ja := by
+  refine ⟨?_, ?_⟩ <;> decide +kernel
+
+/-- Das Fenster des Landes beginnt erst am 1. Mai: am 30. April `nein`. -/
+theorem wahltermin_land_beginn : Ebene.imFenster .land ⟨2027, 4, 30⟩ = .nein := by decide
 
 end AustrianLawLean.BgldFwG.Mitglieder

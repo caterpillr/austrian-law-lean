@@ -1,10 +1,11 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
-# Salzburger Jagdgesetz 1993: Jahresjagdkarte, Verweigerung und Jagdgastkarte (§§ 41, 42, 43, 44, 48)
+# Salzburger Jagdgesetz 1993: Jahresjagdkarte, Verweigerung und Jagdgastkarte (§§ 41, 42, 43, 44, 46, 48)
 
 Fassung: RIS, Landesrecht Salzburg, geltende Fassung am 14. Dezember 2026 (Abruf über `ris.py`). Dokumentnummern:
-§ 41 (`LSB40015761`), § 42 (`LSB40016910`), § 43 (`LSB40016911`), § 44 (`LSB40030149`), § 48 (`LSB40004069`).
+§ 41 (`LSB40015761`), § 42 (`LSB40016910`), § 43 (`LSB40016911`), § 44 (`LSB40030149`), § 46 (`LSB40016914`), § 48 (`LSB40004069`); § 1 Tilgungsgesetz 1972 (`NOR40270719`).
 
 Zitate (wörtlich, gekürzt mit „[…]“):
 * **§ 41 Abs 2:** „Jagdkarten werden ausgestellt: a) als Jahresjagdkarten mit Geltung für ein Jagdjahr, unabhängig vom
@@ -37,6 +38,8 @@ Zitate (wörtlich, gekürzt mit „[…]“):
 * **§ 48 Abs 3 Satz 1:** „Jagdgastkarten dürfen längstens zwei Wochen vor dem Beginn ihrer Geltung und unter der
   Voraussetzung, daß kein Verweigerungsgrund gemäß § 44 vorliegt, nur an Personen ausgestellt werden, die eine gültige
   Jahresjagdkarte eines österreichischen Bundeslandes besitzen.“
+
+* **§ 46 Abs 1:** Entziehung, „wenn 1. beim Besitzer ein Verweigerungsgrund gemäß § 44 vorliegt; 2. dem Besitzer eine waffenrechtliche Urkunde gemäß § 25 des Waffengesetzes 1996 entzogen worden ist; oder 3. gegen den Besitzer ein Waffenverbot gemäß § 12 des Waffengesetzes 1996 ausgesprochen worden ist.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -74,18 +77,19 @@ Zur Verbindung ‚oder‘ in § 44 Abs 1 Z 1 ist keine Entscheidung gelesen; die
 * **Zwei Geltungsarten:** Eine Jagdgastkarte gilt einen Kalendertag oder zwei Wochen, also höchstens
   14 Tage; das Modell kennt keine dritte Dauer.
 
-* **Offen: Tilgung und beschränkte Auskunft (`verurteilung_oder_und`):** Der Wortlaut des § 44 Abs 1 Z 1 verweigert, „wenn die Strafe nicht getilgt ist oder die Verurteilung nicht der beschränkten Auskunft aus dem Strafregister unterliegt“. Wörtlich („oder“) genügte schon eines der beiden; in der anderen Lesart („und“)
-  wird nur verweigert, wenn weder getilgt noch beschränkt beauskunftet. Fällt beides zusammen, sind die Lesarten einig, sonst bleibt das Ergebnis `offen`.
+* **Tilgung und beschränkte Auskunft (`verurteilung_oder_und`):** Der Wortlaut des § 44 Abs 1 Z 1 verweigert, „wenn die Strafe nicht getilgt ist oder die Verurteilung nicht der beschränkten Auskunft aus dem Strafregister unterliegt“. Eine getilgte Verurteilung sperrt nicht (§ 1 Abs 2, 4 und 5
+  Tilgungsgesetz 1972). `offen` ist nur die nicht getilgte, beschränkt beauskunftete Verurteilung: Wörtlich („oder“) genügt, dass nicht getilgt ist; in der Lesart „und“ wird dann nicht verweigert.
+* **Sperrfristen und Entzug (`sperrfristen_grenzen`, `entziehung_waffenverbot`):** Die Sperren der Z 3 und 3a laufen drei bzw. fünf Jahre ab Rechtskraft, Z 4 reicht fünf Jahre nach Ende des Verhaltens. Ein Waffenverbot verweigert die Ausstellung nach § 44 nicht ausdrücklich, führt aber nach § 46 Abs 1 Z 3 zum Entzug.
 
 **Annahmen:** Die Tatsachen (Alter, Eignung, Beitrag, Strafregister, Gastkarte) sind Eingaben, also Pflichtfelder ohne
 Voreinstellung. Die Wertungen nach § 44 Abs 1 Z 2 und Z 4 sind als `Wertung` vorgegeben (`ja`, `nein` oder `offen`).
-Z 3 (Bestrafung innerhalb von drei oder fünf Jahren, Weidgerechtigkeit) ist eine Tatsache, deren Zeitraum der Aufrufer
-prüft; das Modell rechnet den Zeitraum nicht selbst nach.
+Die Bestrafung der Z 3 (Weidgerechtigkeit) ist eine Tatsache; ob ihr Zeitraum läuft, rechnen `sperreZ3`, `sperreZ3a` und `zeitraumZ4`, deren Ergebnis der Aufrufer in die Eingaben übernimmt.
+**Geltung:** § 44 gilt in dieser Fassung seit 1. Jänner 2026 (§§ 41, 42, 43, 46 und 48 seit früher); für Sachverhalte davor ist keine Aussage gemeint, die Zeitraumrechnungen antworten `offen`.
 
 ## Nicht modelliert
 
 * § 42 Abs 3 (Übersetzung der Nachweise), § 43 Abs 2 bis 5 (Ersatzprüfungen, Eignungsprüfungen anderer Länder), § 45
-  (Verlängerung), § 46 bis § 46b (Entziehung, Verfahren).
+  (Verlängerung), § 46 Abs 2 bis § 46b (Verfahren der Entziehung).
 * § 48 Abs 1 ab Satz 2 (Geltung im Jagdjahr, Weiterverwendung von Gastkarten), § 48 Abs 2 (Unkostenbeitrag, Haftpflicht),
   Abs 4 bis 6.
 * Die Vorlaufzeit „längstens zwei Wochen vor dem Beginn ihrer Geltung“ nach § 48 Abs 3 Satz 1; das Modell kennt keinen Ausstellungszeitpunkt.
@@ -96,12 +100,16 @@ prüft; das Modell rechnet den Zeitraum nicht selbst nach.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: §§ 41, 42, 43, 44, 48 Salzburger Jagdgesetz 1993 | `verurteilung_oder_und`, `feststehend_verurteilt_nein`, `unter_sechzehn_nein`, `gast_auslaender_offen`
+-- Modultabelle: §§ 41, 42, 43, 44, 46, 48 Salzburger Jagdgesetz 1993 | `verurteilung_oder_und`, `feststehend_verurteilt_nein`, `unter_sechzehn_nein`, `gast_auslaender_offen`
 
 namespace AustrianLawLean.SbgJagdG.Jagdkarte
 
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen
+
+/-- Beginn der Geltung des § 44 in der modellierten Fassung (LGBl Nr 129/2025): 1. Jänner 2026. Für Stichtage davor antworten die Zeitraumrechnungen nicht. -/
+def giltAb : Datum := ⟨2026, 1, 1⟩
 
 /-- Die Tatsachen über den Bewerber um eine Jahresjagdkarte. Jedes Feld ist Pflicht (keine Voreinstellung). -/
 structure Bewerber where
@@ -132,17 +140,39 @@ structure Bewerber where
   keineGewaehr : Wertung
   deriving Repr
 
-/-- § 44 Abs 1 Z 1: Liegt der Verweigerungsgrund vor? Die Lesart „oder“ (Wortlaut) und die Lesart „und“ werden beide gerechnet; einig: `ja` oder `nein`, sonst `offen`. -/
+/-- § 44 Abs 1 Z 1: Liegt der Verweigerungsgrund vor? Eine getilgte Verurteilung zählt nicht: Mit der Tilgung erlöschen alle nachteiligen Folgen (§ 1 Abs 2, 4 und 5 Tilgungsgesetz 1972, `NOR40270719`). Nicht getilgt und nicht beschränkt
+    beauskunftet: `ja`. Nicht getilgt, aber beschränkt beauskunftet: die Lesarten „oder“ (Wortlaut) und „und“ trennen sich (`offen`). -/
 def verurteilungsGrund (verurteilt nichtGetilgt beschraenkt : Bool) : Wertung :=
-  let wortlaut := verurteilt && (nichtGetilgt || !beschraenkt)
-  let und_ := verurteilt && (nichtGetilgt && !beschraenkt)
-  if wortlaut == und_ then ofBool wortlaut else offen
+  if !(verurteilt && nichtGetilgt) then nein else if beschraenkt then offen else ja
 
-/-- Beispiele: Die zwei Lesarten trennen sich, wenn eines gilt und das andere nicht (nicht getilgt, aber beschränkt beauskunftet, oder getilgt und nicht beschränkt). -/
+/-- Beispiele: Offen ist nur die nicht getilgte, beschränkt beauskunftete Verurteilung; die getilgte sperrt nicht, auch ohne beschränkte Auskunft. -/
 theorem verurteilung_oder_und :
-    verurteilungsGrund true true true = offen ∧ verurteilungsGrund true false false = offen ∧
-    verurteilungsGrund true true false = ja ∧ verurteilungsGrund true false true = nein ∧ verurteilungsGrund false true false = nein := by
+    verurteilungsGrund true true true = offen ∧ verurteilungsGrund true false false = nein ∧ verurteilungsGrund true false true = nein ∧
+    verurteilungsGrund true true false = ja ∧ verurteilungsGrund false true false = nein := by
   decide
+
+/-- Liegt der `stichtag` in einem Zeitraum von `jahre` Jahren ab `beginn` („auf die Dauer von … Jahren ab“)? **Lesart:** Die Jahre enden mit Ablauf des Tages, der dem Beginn entspricht (§ 902 Abs 2 ABGB, Klemmregel); bloßer Zeitablauf, kein Werktag. -/
+def imZeitraum (jahre : Nat) (beginn stichtag : Datum) : Bool := Datum.le beginn stichtag && Datum.le stichtag (Datum.plusJahre beginn jahre)
+
+/-- § 44 Abs 1 Z 3: Läuft die Sperre von drei Jahren ab Rechtskraft der (letzten) Bestrafung? Ergebnis für die Eingabe `jagdUebertretungSperre`; vor dem Geltungsbeginn `offen`. -/
+def sperreZ3 (rechtskraft stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag giltAb then offen else ofBool (imZeitraum 3 rechtskraft stichtag)
+
+/-- § 44 Abs 1 Z 3a: Fünf Jahre ab Rechtskraft der (letzten) Bestrafung (Nachtzielhilfen); vor dem Geltungsbeginn `offen`. -/
+def sperreZ3a (rechtskraft stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag giltAb then offen else ofBool (imZeitraum 5 rechtskraft stichtag)
+
+/-- § 44 Abs 1 Z 4: Liegt der Stichtag noch in den fünf Jahren nach Beendung des vorgehaltenen Verhaltens? Danach trägt Z 4 nicht mehr; ob davor keine Gewähr besteht, bleibt die Wertung `keineGewaehr`. -/
+def zeitraumZ4 (verhaltensende stichtag : Datum) : Wertung :=
+  if Datum.lt stichtag giltAb then offen else ofBool (imZeitraum 5 verhaltensende stichtag)
+
+/-- Beispiele (Grenztage beidseitig): Drei bzw. fünf Jahre enden mit Ablauf des Jahrestags; vor dem 1. Jänner 2026 `offen`. -/
+theorem sperrfristen_grenzen :
+    sperreZ3 ⟨2023, 5, 15⟩ ⟨2026, 5, 15⟩ = ja ∧ sperreZ3 ⟨2023, 5, 15⟩ ⟨2026, 5, 16⟩ = nein ∧
+    sperreZ3a ⟨2021, 5, 15⟩ ⟨2026, 5, 15⟩ = ja ∧ sperreZ3a ⟨2021, 5, 15⟩ ⟨2026, 5, 16⟩ = nein ∧
+    zeitraumZ4 ⟨2021, 2, 1⟩ ⟨2026, 2, 1⟩ = ja ∧ zeitraumZ4 ⟨2021, 2, 1⟩ ⟨2026, 2, 2⟩ = nein ∧
+    sperreZ3 ⟨2023, 5, 15⟩ ⟨2025, 12, 31⟩ = offen ∧ sperreZ3 ⟨2023, 5, 15⟩ ⟨2026, 1, 1⟩ = ja := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 /-- § 44 Abs 1: Verweigerungsgrund. Die feststehenden Tatsachen (Z 1, Z 3) gehen vor, die Wertungen (Z 2, Z 4) bleiben offen,
     wenn sie niemand entscheidet. -/
@@ -227,6 +257,18 @@ theorem beitrag_fehlt_nein :
     voraussetzungen42 { beispielBewerber 30 offen offen with beitragNachgewiesen := false } = nein := by
   decide
 
+/-- § 46 Abs 1: Ist die Jahresjagdkarte zu entziehen? Wenn ein Verweigerungsgrund nach § 44 vorliegt (Z 1), eine waffenrechtliche Urkunde nach § 25 Waffengesetz entzogen wurde (Z 2) oder ein Waffenverbot nach § 12 Waffengesetz
+    ausgesprochen wurde (Z 3). Die Z 2 und 3 stehen nicht in § 42: Sind sie erfüllt, ist eine sonst ausstellbare Karte sofort wieder zu entziehen. -/
+def entziehungGeboten (b : Bewerber) (urkundeEntzogen waffenverbot : Bool) : Wertung :=
+  oder (verweigerung b) (ofBool (urkundeEntzogen || waffenverbot))
+
+/-- Beispiel: Eine Person ohne Verweigerungsgrund erfüllt die Voraussetzungen der Ausstellung; bei bestehendem Waffenverbot oder entzogener Urkunde ist die Karte dennoch zu entziehen, ohne beides nicht, bei offener Gefahr offen. -/
+theorem entziehung_waffenverbot :
+    voraussetzungen42 (beispielBewerber 30 nein nein) = ja ∧ entziehungGeboten (beispielBewerber 30 nein nein) false true = ja ∧
+    entziehungGeboten (beispielBewerber 30 nein nein) true false = ja ∧ entziehungGeboten (beispielBewerber 30 nein nein) false false = nein ∧
+    entziehungGeboten (beispielBewerber 30 offen nein) false false = offen := by
+  decide
+
 /-- § 42 Abs 4: Unter 18 Jahren gilt die Begleitpflicht; ab 18 nicht mehr. -/
 def begleitpflicht (b : Bewerber) : Bool := b.lebensjahre < 18
 
@@ -299,5 +341,14 @@ theorem gast_lehrling_17_ja : gastkarte (gastBeispiel 17 true) nein = ja := by d
 
 /-- § 41 Abs 2 lit b (ausgewiesen, entfaltet die Definition): Die längste Geltung ist zwei Wochen (14 Tage), die kürzeste ein Kalendertag. -/
 theorem geltung_tage : Geltung.kalendertag.tage = 1 ∧ Geltung.zweiWochen.tage = 14 := by decide
+
+/-- Schon der Tag des Beginns liegt im Zeitraum; vor dem 1. Jänner 2026 bleibt jede der drei Fristen `offen`. -/
+theorem sperrfristen_erster_tag :
+    sperreZ3 ⟨2026, 3, 1⟩ ⟨2026, 3, 1⟩ = ja ∧
+    sperreZ3a ⟨2021, 5, 15⟩ ⟨2025, 12, 31⟩ = offen ∧
+    sperreZ3a ⟨2021, 5, 15⟩ ⟨2026, 1, 1⟩ = ja ∧
+    zeitraumZ4 ⟨2021, 5, 15⟩ ⟨2025, 12, 31⟩ = offen ∧
+    zeitraumZ4 ⟨2021, 5, 15⟩ ⟨2026, 1, 1⟩ = ja := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> decide +kernel
 
 end AustrianLawLean.SbgJagdG.Jagdkarte

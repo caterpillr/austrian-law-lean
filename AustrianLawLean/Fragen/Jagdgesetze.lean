@@ -20,7 +20,7 @@ open AustrianLawLean.SbgJagdG.Jagdkarte in
 /-- **Frage:** Ich bin 16 Jahre alt, habe die Jagdprüfung bestanden, den Beitrag an die Salzburger Jägerschaft bezahlt und
     keine Verurteilung. Bekomme ich in Salzburg eine Jahresjagdkarte?
     **Antwort:** Offen: § 42 Abs 2 nennt notwendige Voraussetzungen („nur ausstellen, wenn“); bei Ihnen fehlt nach den Annahmen keine davon. Ob Sie damit einen Anspruch auf die Karte haben, sagt das Modell nicht. Annahmen: Keine Verweigerungsgründe nach § 44 Abs 1 Z 2 und Z 4 (Gefahr und Gewähr sind
-    entschieden), keine Sperre nach Z 3 oder 3a, kein Ausschluss durch das Ehrengericht (Z 5), und die wegen Ihres Alters für Jagdwaffen nötige waffenrechtliche Ausnahmebewilligung liegt vor. Die Altersgrenze ist 16 Jahre (§ 42 Abs 2 Z 1). -/
+    entschieden), keine Sperre nach Z 3 oder 3a, kein Ausschluss durch das Ehrengericht (Z 5), kein Waffenverbot und keine entzogene waffenrechtliche Urkunde (sonst wäre die Karte nach § 46 Abs 1 Z 2 oder 3 wieder zu entziehen), und die wegen Ihres Alters für Jagdwaffen nötige waffenrechtliche Ausnahmebewilligung liegt vor. Die Altersgrenze ist 16 Jahre (§ 42 Abs 2 Z 1). -/
 theorem frage_sbg_16_jahresjagdkarte :
     voraussetzungen42 { beispielBewerber 16 nein nein with waffenAusnahmeNoetig := true, waffenAusnahmeVorhanden := true } = AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by decide
 
@@ -66,5 +66,11 @@ open AustrianLawLean.WrJagdG.Jagdkarte in
 theorem frage_wien_gastkarte_niederoesterreich :
     gastberechtigt { anderesBundeslandLandesjagdkarte := true, auslandKarteUndHaftpflicht := false } = some true := by
   decide
+
+open AustrianLawLean.SbgJagdG.Jagdkarte in
+/-- **Frage:** Ich wurde vor Jahren wegen eines Jagdvergehens verurteilt, die Verurteilung ist getilgt. Verweigert mir das in Salzburg die Jahresjagdkarte?
+    **Antwort:** Nein, nicht nach § 44 Abs 1 Z 1: Mit der Tilgung erlöschen die nachteiligen Folgen der Verurteilung (§ 1 Abs 2 Tilgungsgesetz 1972). Ob sonstiges Verhalten nach Z 2 oder Z 4 entgegensteht, bleibt davon unberührt. -/
+theorem frage_sbg_getilgt :
+    verurteilungsGrund true false false = AustrianLawLean.Grundlagen.Wertung.Wertung.nein := by decide
 
 end AustrianLawLean.Fragen.Jagdgesetze

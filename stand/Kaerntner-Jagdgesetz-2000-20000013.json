@@ -37,6 +37,20 @@
       "kurz": "Kärntner Jagdgesetz 2000",
       "gesetzesnummer": "20000013",
       "art": "§",
+      "nummer": "39",
+      "dokumentnummer": "LKT40009356",
+      "hash": "sha256:4c1b30d296875954ae2b9d57d8ec64b99e20a26932879fc68c3d112db931b0dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "land": "Kärnten",
+      "dateien": [
+        "AustrianLawLean/KtnJG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Kärntner Jagdgesetz 2000",
+      "gesetzesnummer": "20000013",
+      "art": "§",
       "nummer": "40",
       "dokumentnummer": "LKT40020195",
       "hash": "sha256:8e4425b715ac462c6bbd475002864552001022b3c0df91548a27a6fe3439fd04",
