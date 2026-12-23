@@ -464,9 +464,11 @@ import AustrianLawLean.AussStrG.Beweis
 import AustrianLawLean.AussStrG.Durchsetzung
 import AustrianLawLean.AussStrG.DurchsetzungObsorge
 import AustrianLawLean.AussStrG.Eheverfahren
+import AustrianLawLean.AussStrG.Einantwortung
 import AustrianLawLean.AussStrG.Einleitung
 import AustrianLawLean.AussStrG.Erbantrittsverfahren
 import AustrianLawLean.AussStrG.Erbrechtsfeststellung
+import AustrianLawLean.AussStrG.Erbteilungsuebereinkommen
 import AustrianLawLean.AussStrG.ErwachsenenschutzVerfahrensrechte
 import AustrianLawLean.AussStrG.ErwachsenenvertreterBeschluss
 import AustrianLawLean.AussStrG.ErwachsenenvertreterVerfahren
@@ -474,9 +476,11 @@ import AustrianLawLean.AussStrG.ErwachsenenvertretungAenderung
 import AustrianLawLean.AussStrG.ErwachsenenvertretungKontrolle
 import AustrianLawLean.AussStrG.Fristen
 import AustrianLawLean.AussStrG.Geltung
+import AustrianLawLean.AussStrG.Inventar
 import AustrianLawLean.AussStrG.Kindesrueckfuehrung
 import AustrianLawLean.AussStrG.Kostenersatz
 import AustrianLawLean.AussStrG.MinderjaehrigeImVerfahren
+import AustrianLawLean.AussStrG.NachEinantwortung
 import AustrianLawLean.AussStrG.Nachlasssicherung
 import AustrianLawLean.AussStrG.Obsorgeverfahren
 import AustrianLawLean.AussStrG.Parteiantrag
@@ -502,6 +506,7 @@ import AustrianLawLean.AussStrG.Vergleich
 import AustrianLawLean.AussStrG.Verhandlung
 import AustrianLawLean.AussStrG.Verlassenschaftsverfahren
 import AustrianLawLean.AussStrG.Vertretung
+import AustrianLawLean.AussStrG.VertretungVerlassenschaft
 import AustrianLawLean.AussStrG.Vollstreckbarerklaerung
 import AustrianLawLean.AussStrG.VorlaeufigeMassnahmenKjht
 import AustrianLawLean.AussStrG.ZahlungsStatt
@@ -1582,6 +1587,7 @@ import AustrianLawLean.Fragen.Konzernabschluss
 import AustrianLawLean.Fragen.Kopftuchverbot
 import AustrianLawLean.Fragen.KorruptionAllaussagen
 import AustrianLawLean.Fragen.Kraftstoff
+import AustrianLawLean.Fragen.Krankenanstalten
 import AustrianLawLean.Fragen.Krankenstand
 import AustrianLawLean.Fragen.Krankenversicherung
 import AustrianLawLean.Fragen.KrankenversicherungLeistungsbezugAllaussagen
@@ -2201,6 +2207,8 @@ import AustrianLawLean.KOVG.Anspruch
 import AustrianLawLean.KOVG.Minderung
 import AustrianLawLean.KOVG.Rente
 import AustrianLawLean.KOVG.RenteAllaussagen
+import AustrianLawLean.Krankenanstalten.Kostenbeitrag
+import AustrianLawLean.Krankenanstalten.Vergleich
 import AustrianLawLean.KryptowaehrungsVO.Anschaffungskosten
 import AustrianLawLean.KSchG.Angeld
 import AustrianLawLean.KSchG.Anmerkungsartikel
@@ -2466,6 +2474,7 @@ import AustrianLawLean.OoeJagdG.Jagdkarte
 import AustrianLawLean.OoeJagdG.Wild
 import AustrianLawLean.OoeJSchG.Querschnitt
 import AustrianLawLean.OoeJSchG.QuerschnittAllaussagen
+import AustrianLawLean.OoeKAG.Kostenbeitrag
 import AustrianLawLean.OoeKBBG.Betrieb
 import AustrianLawLean.OoeKBBG.Gruppen
 import AustrianLawLean.OoeKBBG.Kindergartenpflicht
@@ -2647,6 +2656,7 @@ import AustrianLawLean.SHGG.Anrechnung
 import AustrianLawLean.SHGG.Bezugsberechtigung
 import AustrianLawLean.SHGG.Hoechstsaetze
 import AustrianLawLean.SJG.Querschnitt
+import AustrianLawLean.SKAG.Kostenbeitrag
 import AustrianLawLean.SMG.Gesundheit
 import AustrianLawLean.SMG.Ruecktritt
 import AustrianLawLean.SMG.Suchtgift
@@ -2803,6 +2813,7 @@ import AustrianLawLean.StGG.Volksstaemme
 import AustrianLawLean.StiftEG.Eingangssteuer
 import AustrianLawLean.StiftEG.Fassungen
 import AustrianLawLean.StJG.Querschnitt
+import AustrianLawLean.StKAG.Kostenbeitrag
 import AustrianLawLean.StLSG.Strafrahmen
 import AustrianLawLean.StmkBauG.Querschnitt
 import AustrianLawLean.StmkBuG.Ausschank
@@ -3056,6 +3067,7 @@ import AustrianLawLean.TirGVBG.Dienstverhaeltnis
 import AustrianLawLean.TirHPG.Anwendungsbereich
 import AustrianLawLean.TirHPG.Anzeige
 import AustrianLawLean.TirJagdG.Jagdkarte
+import AustrianLawLean.TirKAG.Kostenbeitrag
 import AustrianLawLean.TirLFG.Kosten
 import AustrianLawLean.TirLFG.Mitglieder
 import AustrianLawLean.TirLTWO.Wahlrecht
