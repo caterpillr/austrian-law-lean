@@ -16,7 +16,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 5 Abs 2 oder Abs 3 Oö AWG 2009 gefunden. Abgefragt am 23. Dezember 2026 im RIS bei den Landesverwaltungsgerichten und beim VwGH mit dem Suchbegriff „Abfallwirtschaftsgesetz“ (erste Trefferseite): keine Treffer zu Sammelintervallen in Oberösterreich. Die Modelle dieser Datei sind Gesetzeswortlaut.
+Keine Entscheidung zu § 5 Abs 2 und 3 Oö AWG 2009 gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei sind Gesetzeswortlaut.
 
 ## Geltungsbeginn
 
