@@ -76,3 +76,7 @@ Keine. Fünf Fragen sind neu.
 ## Review
 
 Alle 15 Befunde und der Nebenpunkt des Reviews zu PR #1294 sind behoben, keiner ist abgelehnt.
+
+## Gate
+
+Gate am 23. 12. 2026 auf Stand f009ad83: alle ausgeführten Prüfungen grün. Die Negativkontrollen liefen nicht, weil kein Prüfcode geändert wurde.
