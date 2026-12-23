@@ -38,7 +38,7 @@ Das Modell rechnet die Fassung vom 23. Dezember 2026 (zuletzt geändert durch LG
 
 ## Nicht modelliert
 
-Die Freihaltung des Kurzzeitstandplatzes selbst (lit b, erster Teil) und die sichtbare Abgrenzung (lit a, Satz 2) sind nicht gerechnet; `halbFreigehalten` prüft nur die Hälfte. Die Anzeige nach § 4 (Vorhaben, Unterlagen, vier Monate Frist, Zustimmung, Untersagung, Ersatzhandlungen), die allgemeinen Erfordernisse des § 5 Abs 2 (Stand der Technik, Hygiene, Gefahr für Leben und Gesundheit), die Pflichten nach § 6 Abs 2 (Anzeige des Betriebes, Campingplatzordnung), die Behebung von Mängeln (§ 8), die Untersagung und Schließung (§ 9), die Dinglichkeit (§ 11), die Datenverarbeitung (§ 13) und das Verbot des Kampierens außerhalb (§ 3) sind nicht modelliert. Das Ende der 20-jährigen Bestandsfrist und die Entfernungspflicht danach (§ 17 Abs 4 Sätze 3 bis 5) sind nicht gerechnet; `mobilheimFlaecheOk` rechnet nur den Stand vor Ablauf der 20 Jahre. Nach § 17 Abs 2 bleiben Bewilligungen nach dem früheren Tiroler Campingplatzgesetz unberührt, und rechtmäßig bestehende Plätze gelten im Umfang ihres Bestandes als zur Kenntnis genommen; ob ein alter Bestand die Größen- oder Flächengrenzen einhalten muss, rechnet das Modell nicht.
+Die Freihaltung des Kurzzeitstandplatzes selbst (lit b, erster Teil) und die sichtbare Abgrenzung (lit a, Satz 2) sind nicht gerechnet; `halbFreigehalten` prüft nur die Hälfte. Die Anzeige nach § 4 (Vorhaben, Unterlagen, vier Monate Frist, Zustimmung, Untersagung, Ersatzhandlungen), die allgemeinen Erfordernisse des § 5 Abs 2 (Stand der Technik, Hygiene, Gefahr für Leben und Gesundheit), die Pflichten nach § 6 Abs 2 (Anzeige des Betriebes, Campingplatzordnung), die Behebung von Mängeln (§ 8), die Untersagung und Schließung (§ 9), die Dinglichkeit (§ 11), die Datenverarbeitung (§ 13) und das Verbot des Kampierens außerhalb (§ 3) sind nicht modelliert. Das Ende der 20-jährigen Bestandsfrist und die Entfernungspflicht danach (§ 17 Abs 4 Sätze 3 bis 5) sind nicht gerechnet; `mobilheimFlaecheOk` rechnet nur den Stand vor Ablauf der 20 Jahre. Nach § 17 Abs 2 bleiben Bewilligungen nach dem früheren Tiroler Campingplatzgesetz unberührt, und rechtmäßig bestehende Plätze gelten im Umfang ihres Bestandes als zur Kenntnis genommen; ob ein alter Bestand die Größen- oder Flächengrenzen einhalten muss, rechnet das Modell nicht. Das gilt auch für die 45 m² und 60 m² bei Mobilheimen, die vor der Novelle LGBl. Nr. 48/2021 rechtmäßig errichtet wurden: § 17 Abs 5 wendet den Schlusssatz des § 6 Abs 1 ausdrücklich auf damals anhängige Verfahren an, über schon bestehende Mobilheime sagt er nichts.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -97,7 +97,7 @@ theorem halb_grenze :
 
 /-! ## Mobilheimgröße (§ 6 Abs 1, Schlusssatz) -/
 
-/-- § 6 Abs 1, Schlusssatz: die vom Mobilheim allein überdeckte Fläche (`allein`) höchstens 45 m², die mit allen Einrichtungen nach lit. c Z 2 und 3 insgesamt überdeckte Fläche (`insgesamt`) höchstens 60 m². -/
+/-- § 6 Abs 1, Schlusssatz: die von der mobilen Unterkunft (auch einem Mobilheim) allein überdeckte Fläche (`allein`) höchstens 45 m², die mit allen Einrichtungen nach lit. c Z 2 und 3 insgesamt überdeckte Fläche (`insgesamt`) höchstens 60 m². Für Mobilheime aus der Zeit vor der Novelle LGBl. Nr. 48/2021 nicht geprüft (siehe ‚Nicht modelliert‘). -/
 def mobilheimGroesseOk (allein insgesamt : Nat) : Bool :=
   decide (allein ≤ 45 ∧ insgesamt ≤ 60)
 

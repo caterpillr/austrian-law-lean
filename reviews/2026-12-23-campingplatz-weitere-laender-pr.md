@@ -68,3 +68,15 @@ Dazu eine zweite Durchsicht (Nachrechnung nur aus den Gesetzestexten und Prüfun
 | Sätze, die nur Definitionen entfalten | je Modul als ausgewiesen gekennzeichnet. |
 | Prosa (K4) | berichtigt. |
 | Nicht geändert | `stand/` führt nur die Paragraphen mit Rechenregel und Dokumentnummer (Burgenland §§ 20 und 31, Tirol § 17 sind nur im Text zitiert); Flächen bleiben ganze Quadratmeter (ausgewiesene Annahme); Anzeige nach § 24 Abs 2 Vbg und Brandschutz bleiben offene Ausgänge statt Eingaben. |
+
+## Letzte Durchsicht vor dem PR
+
+Alle Sätze gegen ihre Docstrings, alle Zitate und die Übergangsbestimmungen (Tirol § 17, Vorarlberg §§ 20 bis 24, Burgenland §§ 31 und 32 in beiden Fassungen) noch einmal gegen die Gesetzestexte gelesen. Berichtigt:
+
+| Fund | Änderung |
+|---|---|
+| `BgldCampG/Bewilligung`: „nur auf Mobilheimplätzen“ stimmt ab 2027 nicht mehr (K2, Rest von Fund 9) | Befund und Docstring nennen § 1 Abs 2 der Fassung 2027 (§§ 23 bis 26 auch für Mobilheime des Inhabers auf Campingplätzen). |
+| `BgldCampG/Begriff`, Frage zu sechs Standplätzen: Überschneidung mit Mikrocamping- und Wohnmobilstellplatz zu eng beschrieben (K3) | „Nicht modelliert“ und die Antwort nennen sie. |
+| `TirCampG/Bewilligung`: 45 m² und 60 m² bei Mobilheimen aus der Zeit vor LGBl. Nr. 48/2021 (K3) | als nicht geprüft genannt; § 17 Abs 5 regelt nur anhängige Verfahren. |
+| `VbgCampG/Bewilligung`: Beispiele zu § 5 Abs 1 mit Fristen, die über das Frühjahr 2020 liefen (K3) | Beispiele mit Rechtskraft 2022 und 2023, damit keine Sonderregel aus dieser Zeit hineinspielt. |
+| Widersprüchliche Vermerke „nicht gelesen“ (K4) | gestrichen oder durch den Inhalt ersetzt. |

@@ -40,8 +40,8 @@ theorem frage_vbg_mobilheime : mobilheimAnteilOk 6 10 = false := by decide
 /-! ## Burgenland -/
 
 open AustrianLawLean.BgldCampG.Begriff in
-/-- **Frage:** Ich richte ab 2027 einen Platz mit sechs Standplätzen ein, der an acht Tagen im Jahr vermietet wird, für keine zehn Personen. Ist das ein Campingplatz im Sinn des burgenländischen Gesetzes?
-    **Antwort:** Ja, ab 1. Jänner 2027: sechs Standplätze genügen dann. Bis 31. Dezember 2026 wäre es kein Campingplatz gewesen, weil nur die Personenzahl zählte (`fassung_unterschied`). -/
+/-- **Frage:** Ich richte ab 2027 einen Platz mit sechs Standplätzen für Zelte und Wohnwagen ein, der an acht Tagen im Jahr vermietet wird, für keine zehn Personen. Ist das ein Campingplatz im Sinn des burgenländischen Gesetzes?
+    **Antwort:** Ja, ab 1. Jänner 2027: sechs Standplätze genügen dann. Bis 31. Dezember 2026 wäre es kein Campingplatz gewesen, weil nur die Personenzahl zählte (`fassung_unterschied`). Ob ein solcher Platz bei einer Verweildauer von höchstens einer Woche zugleich ein Mikrocampingplatz (§ 1 Abs 4, nur Anzeige) sein kann, rechnet das Modell nicht. -/
 theorem frage_bgld_standplaetze : campingplatzAb2027 0 6 8 false = true ∧ campingplatzBis2026 0 8 false = false := by decide
 
 open AustrianLawLean.BgldCampG.Bewilligung in

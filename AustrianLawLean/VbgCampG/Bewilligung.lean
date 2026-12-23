@@ -34,7 +34,7 @@ VwGH 90/04/0122 vom 27. November 1990 (Vorarlberg, Rechtssatz): nach § 4 Abs 3 
 * **Eine Übergangsfrist endet am 31. Dezember 2026 (`dauer_altbestand`):** Nach § 24 Abs 2 dürfen rechtmäßig bestehende Dauerstandplätze trotz Überschreitung der Grenze nach § 2 Abs 6 weiterhin als Dauerstandplätze betrieben werden, „sofern sie der Behörde bis spätestens 31. Dezember 2026 schriftlich angezeigt werden“. Für solche Plätze gibt `dauerAnteilOk` über der Grenze `none`; die Anzeige ist bis 31. 12. 2026 zu erstatten (Stand der Abfrage 23. 12. 2026).
 * **Die Strafe hängt an drei Kategorien (`strafe_kategorie`):** 14 000 Euro für lit a bis e, 3 000 Euro für lit h, 700 Euro für lit f und g.
 
-**Annahmen (Lesarten):** (1) „Anzahl der Standplätze“ und „Anzahl der Dauerstandplätze“ sind Stückzahlen; der Text nennt keine Fläche. (2) Die Verordnung nach § 2 Abs 6 ist eine Eingabe (Tatsache: ob und welcher Prozentsatz). (3) Frist: drei Jahre als `Datum.plusJahre` (Klemmregel); die Verschiebung eines Endes an einem freien Tag ist offen (`rechtzeitigMitOderOhneVerschiebung`). (4) Der Fristenlauf nach § 5 Abs 1 Satz 2 (Unterbrechung bei VwGH- und VfGH-Beschwerde) ist nicht modelliert; das Modell rechnet ohne Unterbrechung. (5) Die Strafkategorien sind Eingaben.
+**Annahmen (Lesarten):** (1) „Anzahl der Standplätze“ und „Anzahl der Dauerstandplätze“ sind Stückzahlen; der Text nennt keine Fläche. (2) Die Verordnung nach § 2 Abs 6 ist eine Eingabe (Tatsache: ob und welcher Prozentsatz). (3) Frist: drei Jahre als `Datum.plusJahre` (Klemmregel); die Verschiebung eines Endes an einem freien Tag ist offen (`rechtzeitigMitOderOhneVerschiebung`). (4) Der Fristenlauf nach § 5 Abs 1 Satz 2 (Unterbrechung bei Revision an den VwGH oder Beschwerde an den VfGH) ist nicht modelliert; das Modell rechnet ohne Unterbrechung. (5) Die Strafkategorien sind Eingaben.
 
 Sätze, die nur die Definition an ihren Grenzen entfalten (`*_grenze`, `*_monoton`), sind ausgewiesen: Sie sagen nichts über den Wortlaut hinaus.
 
@@ -48,7 +48,7 @@ Das Modell rechnet die Fassung vom 23. Dezember 2026. Die Änderung durch LGBl.N
 
 ## Nicht modelliert
 
-Die Übergangsregel des § 24 Abs 2 für Dauerstandplätze über der Grenze (Anzeige bis 31. Dezember 2026) ist nur als offener Ausgang gerechnet (`dauerAnteilOk`, `dauer_altbestand`): ob angezeigt wurde und wie viele Plätze bestanden, prüft das Modell nicht. Ebenso nicht: die Zulässigkeit nur für wechselnde Gäste und allein durch den Inhaber (§ 2 Abs 6, Satz 1 und 2), der Zweck des Platzes, die Nachbarrechte (§ 4 Abs 4). Die neue Verzeichnispflicht des § 8 Abs 5 (Dauerstandplätze, LGBl.Nr. 34/2026), die Änderungen an § 9 Abs 1 und § 10 Abs 2 sowie die Höchstdauer des § 9 Abs 2 (länger als acht Wochen nur auf Dauerstandplätzen) sind nicht gerechnet. Die Erteilung der Bewilligung nach § 4 Abs 1 lit b (andere öffentliche Interessen, Raumplanung, Tourismus, Landwirtschaft, Denkmalschutz) ist eine Wertung und deshalb nicht in eine Bool-Funktion gepresst. Die Versagungsgründe des § 4 Abs 1 lit a (Lage, Gestaltung, Einrichtung nach § 2 Abs 2 bis 5), die Auflagen nach § 4 Abs 2, die Bedingung für Nachbarn nach § 4 Abs 4 und die Anforderungen an die Zuverlässigkeit des Inhabers nach § 7 sind nicht modelliert. Die Verordnungsbefugnis des Landes nach § 2 Abs 8 ist nicht gerechnet. Ebenso nicht: die Pflichten des Inhabers (§ 10), die Sperre (§ 12), die Einstellung und das Ruhen des Betriebes (§ 13), die Platzordnung (§ 8) und die Änderungen durch LGBl.Nr. 34/2026 an §§ 8, 9 und 10 (nicht gelesen).
+Die Übergangsregel des § 24 Abs 2 für Dauerstandplätze über der Grenze (Anzeige bis 31. Dezember 2026) ist nur als offener Ausgang gerechnet (`dauerAnteilOk`, `dauer_altbestand`): ob angezeigt wurde und wie viele Plätze bestanden, prüft das Modell nicht. Ebenso nicht: die Zulässigkeit nur für wechselnde Gäste und allein durch den Inhaber (§ 2 Abs 6, Satz 1 und 2), der Zweck des Platzes, die Nachbarrechte (§ 4 Abs 4). Die neue Verzeichnispflicht des § 8 Abs 5 (Dauerstandplätze, LGBl.Nr. 34/2026), die Änderungen an § 9 Abs 1 und § 10 Abs 2 sowie die Höchstdauer des § 9 Abs 2 (länger als acht Wochen nur auf Dauerstandplätzen) sind nicht gerechnet. Die Erteilung der Bewilligung nach § 4 Abs 1 lit b (andere öffentliche Interessen, Raumplanung, Tourismus, Landwirtschaft, Denkmalschutz) ist eine Wertung und deshalb nicht in eine Bool-Funktion gepresst. Die Versagungsgründe des § 4 Abs 1 lit a (Lage, Gestaltung, Einrichtung nach § 2 Abs 2 bis 5), die Auflagen nach § 4 Abs 2, die Bedingung für Nachbarn nach § 4 Abs 4 und die Anforderungen an die Zuverlässigkeit des Inhabers nach § 7 sind nicht modelliert. Die Verordnungsbefugnis des Landes nach § 2 Abs 8 ist nicht gerechnet. Ebenso nicht: die Pflichten des Inhabers (§ 10), die Sperre (§ 12), die Einstellung und das Ruhen des Betriebes (§ 13) und die Platzordnung (§ 8).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -124,21 +124,21 @@ theorem mobilheim_groesse :
 
 /-! ## Gültigkeit der Bewilligung (§ 5 Abs 1) -/
 
-/-- § 5 Abs 1: die Bewilligung gilt, wenn das Vorhaben binnen drei Jahren nach Rechtskraft verwirklicht ist (`Datum.plusJahre`, Klemmregel); jede Verlängerung um drei Jahre verlängert die Frist, ohne Obergrenze. Ob ein Ende an einem freien Tag auf den nächsten Werktag rückt, ist offen (dann `offen`). Die Unterbrechung bei VwGH- oder VfGH-Beschwerde ist nicht gerechnet. -/
+/-- § 5 Abs 1: die Bewilligung gilt, wenn das Vorhaben binnen drei Jahren nach Rechtskraft verwirklicht ist (`Datum.plusJahre`, Klemmregel); jede Verlängerung um drei Jahre verlängert die Frist, ohne Obergrenze. Ob ein Ende an einem freien Tag auf den nächsten Werktag rückt, ist offen (dann `offen`). Die Unterbrechung bei Revision an den VwGH oder Beschwerde an den VfGH ist nicht gerechnet. -/
 def gueltigFrist (rechtskraft verwirklicht : AustrianLawLean.Grundlagen.Datum) (verlaengerungen : Nat) :
     AustrianLawLean.Grundlagen.Wertung.Wertung :=
   AustrianLawLean.Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung
     (AustrianLawLean.Grundlagen.Datum.plusJahre rechtskraft (3 * (1 + verlaengerungen))) verwirklicht
 
 theorem gueltig_grenze :
-    gueltigFrist ⟨2020, 3, 2⟩ ⟨2023, 3, 2⟩ 0 = .ja ∧ gueltigFrist ⟨2020, 3, 2⟩ ⟨2023, 3, 3⟩ 0 = .nein ∧
-      gueltigFrist ⟨2020, 3, 2⟩ ⟨2026, 3, 2⟩ 1 = .ja ∧ gueltigFrist ⟨2020, 3, 2⟩ ⟨2026, 3, 3⟩ 1 = .nein := by
+    gueltigFrist ⟨2023, 3, 2⟩ ⟨2026, 3, 2⟩ 0 = .ja ∧ gueltigFrist ⟨2023, 3, 2⟩ ⟨2026, 3, 3⟩ 0 = .nein ∧
+      gueltigFrist ⟨2023, 3, 2⟩ ⟨2029, 3, 2⟩ 1 = .ja ∧ gueltigFrist ⟨2023, 3, 2⟩ ⟨2029, 3, 3⟩ 1 = .nein := by
   decide +kernel
 
-/-- Das rechnerische Ende 1. Januar 2023 ist ein Sonntag und Feiertag: eine Verwirklichung am 2. Januar ist offen. -/
+/-- Das rechnerische Ende 1. Jänner 2025 (Mittwoch) ist ein Feiertag: eine Verwirklichung am 2. Januar ist offen. -/
 theorem gueltig_verschiebung_offen :
-    gueltigFrist ⟨2020, 1, 1⟩ ⟨2023, 1, 1⟩ 0 = .ja ∧ gueltigFrist ⟨2020, 1, 1⟩ ⟨2023, 1, 2⟩ 0 = .offen ∧
-      gueltigFrist ⟨2020, 1, 1⟩ ⟨2023, 1, 3⟩ 0 = .nein := by
+    gueltigFrist ⟨2022, 1, 1⟩ ⟨2025, 1, 1⟩ 0 = .ja ∧ gueltigFrist ⟨2022, 1, 1⟩ ⟨2025, 1, 2⟩ 0 = .offen ∧
+      gueltigFrist ⟨2022, 1, 1⟩ ⟨2025, 1, 3⟩ 0 = .nein := by
   decide +kernel
 
 /-! ## Bestehende Campingplätze (§ 20 Abs 2) -/
@@ -174,7 +174,7 @@ theorem strafe_kategorie :
 /-- Beispiel: Ein Platz mit zehn Standplätzen, fünf davon Mobilheime (an der Kante), vier Dauerstandplätze (unter der Kante), Gültigkeit am Tag drei Jahre nach Rechtskraft ohne Verlängerung (an der Kante). -/
 theorem beispiel_platz_vbg :
     mobilheimAnteilOk 5 10 = true ∧ dauerAnteilOk false 4 10 none = some true ∧
-      gueltigFrist ⟨2020, 3, 2⟩ ⟨2023, 3, 2⟩ 0 = .ja ∧ strafeEuro .h = 3000 ∧
+      gueltigFrist ⟨2023, 3, 2⟩ ⟨2026, 3, 2⟩ 0 = .ja ∧ strafeEuro .h = 3000 ∧
       mobilheimGroesseOk 60 400 false false = true ∧ mobilheimGroesseOk 61 400 false false = false := by
   decide +kernel
 

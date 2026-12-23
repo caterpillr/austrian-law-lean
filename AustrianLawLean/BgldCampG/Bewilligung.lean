@@ -22,7 +22,7 @@ Zu § 8 Abs 3, § 23 Abs 2, § 24 und § 29 wurde keine Entscheidung gefunden. D
 
 ## Befunde
 
-* **§§ 23 und 24 gelten auf Mobilheimplätzen (`mobilheimplatz_grenze`):** Ein Mobilheimplatz ist erst eine Fläche für mehr als fünf Mobilheime (§ 20 Abs 1). `abstandOk`, `hoeheOk` und `ueberdachtOk` prüfen die Zahl nicht; sie sind nur auf Mobilheimplätzen anzuwenden.
+* **§§ 23 und 24 gelten auf Mobilheimplätzen (`mobilheimplatz_grenze`):** Ein Mobilheimplatz ist erst eine Fläche für mehr als fünf Mobilheime (§ 20 Abs 1). `abstandOk`, `hoeheOk` und `ueberdachtOk` prüfen die Zahl nicht; bis 31. Dezember 2026 sind sie nur auf Mobilheimplätzen anzuwenden. Ab 1. Jänner 2027 gelten die §§ 23 bis 26 nach § 1 Abs 2 auch für Mobilheime, die der Inhaber auf einem Campingplatz für ständig wechselnde Gäste aufstellt.
 * **Alte Mobilheime sind ausgenommen oder offen (`altes_mobilheim_offen`):** Nach § 31 Abs 2 und Abs 3 gelten § 23 Abs 2 bzw. §§ 23 Abs 2 und 24 für bestimmte schon aufgestellte Mobilheime nicht, abhängig vom Brandschutz. Verletzt ein solches Mobilheim eine Grenze, gibt das Modell `none`.
 * **Die Bewilligung erlischt nach fünf Jahren, wenn das Vorhaben nicht fertig ist (`erloeschen_grenze`):** Fertigstellung am Tag fünf Jahre nach Rechtskraft ist noch rechtzeitig, nach dem (allenfalls auf den nächsten Werktag verschobenen) Ende nicht.
 * **Der Abstand ist eine Alternative (`abstand_grenze`):** „entweder … oder“ lässt es genügen, eine der beiden Entfernungen einzuhalten: 50 cm zur Grenze und 300 cm zum nächsten Mobilheim sind zulässig.
@@ -44,7 +44,7 @@ Das Modell rechnet die Fassung bis 31. Dezember 2026 und die Kernsätze der Fass
 
 ## Nicht modelliert
 
-Die Bewilligungspflicht (§ 5), das Ansuchen (§ 6), die mündliche Verhandlung (§ 7), die Erteilung und die Auflagen (§ 8 Abs 1 und 2), die nachträglichen Vorschreibungen (§ 10), die Zuverlässigkeit des Inhabers (§ 11), die Aufstellrichtlinien (§ 24 Abs 7), das Energiekennzeichen von höchstens 180 kWh/m² (§ 24 Abs 4), die übrigen Vorschriften des Gesetzes (nicht gelesen) und die Neuerungen der Fassung ab 1. Jänner 2027 (Wohnmobilstellplätze, Mikrocampingplätze, Anzeigepflichten nach §§ 3 und 4 neu) sind nicht gerechnet. Die Voraussetzungen der Übergangsregeln des § 31 Abs 2 und Abs 3 (Brandschutz durch Früherkennung und Gutachten, Wechsel der Innehabung, Austausch, Änderungen nach § 24 Abs 7) werden nicht geprüft; die Eingabe `altesMobilheim` macht eine Grenzverletzung offen. Ebenso nicht: § 24 Abs 2 (Unterkellerung, Geschoße, Terrassen, Fundamente), die Ausnahme des § 27 Abs 7 (in der Prüfbescheinigung gemeldete und fristgerecht behobene Mängel sind keine Übertretung) und die sinngemäße Anwendung des 1. Abschnitts nach § 28 Abs 1. Die Übergangsregeln der Fassung 2027 (§ 31 Abs 4, § 32 Abs 5) sind nicht gelesen. Die Strafzuordnung des § 29 Abs 1 im Einzelnen ist nicht gelesen; die Ziffern 1a bis 1c der Fassung ab 2027 (Mikrocampingplatz, Wohnmobilstellplatz) sind nicht gerechnet, die Höchstbeträge sind dort gleich.
+Die Bewilligungspflicht (§ 5), das Ansuchen (§ 6), die mündliche Verhandlung (§ 7), die Erteilung und die Auflagen (§ 8 Abs 1 und 2), die nachträglichen Vorschreibungen (§ 10), die Zuverlässigkeit des Inhabers (§ 11), die Aufstellrichtlinien (§ 24 Abs 7), das Energiekennzeichen von höchstens 180 kWh/m² (§ 24 Abs 4), die übrigen Vorschriften des Gesetzes und die Neuerungen der Fassung ab 1. Jänner 2027 (Wohnmobilstellplätze, Mikrocampingplätze, Anzeigepflichten nach §§ 3 und 4 neu) sind nicht gerechnet. Die Voraussetzungen der Übergangsregeln des § 31 Abs 2 und Abs 3 (Brandschutz durch Früherkennung und Gutachten, Wechsel der Innehabung, Austausch, Änderungen nach § 24 Abs 7) werden nicht geprüft; die Eingabe `altesMobilheim` macht eine Grenzverletzung offen. Ebenso nicht: § 24 Abs 2 (Unterkellerung, Geschoße, Terrassen, Fundamente), die Ausnahme des § 27 Abs 7 (in der Prüfbescheinigung gemeldete und fristgerecht behobene Mängel sind keine Übertretung) und die sinngemäße Anwendung des 1. Abschnitts nach § 28 Abs 1. Die Übergangsregel des § 31 Abs 4 in der Fassung 2027 ist nicht gerechnet: Bestehende Mikrocamping- und Wohnmobilstellplätze sind anzuzeigen; Objekte nach § 1 Abs 2 und § 20 Abs 4, die beim Inkrafttreten rechtmäßig bestehen, gelten als bewilligt. Welche Tat unter welche Ziffer des § 29 Abs 1 fällt, ist nicht gerechnet; ebenso nicht die in der Fassung ab 2027 neuen Tatbestände (Abs 1 Z 1a bis 1c, 2a und 6a, Abs 2 Z 2 und 3), die Höchstbeträge sind dort gleich.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -106,7 +106,7 @@ theorem altes_mobilheim_offen :
 
 /-! ## Mobilheimplatz (§ 20 Abs 1) -/
 
-/-- § 20 Abs 1: „Unter einem Mobilheimplatz ist eine Fläche zu verstehen, die dem Aufstellen von mehr als fünf Mobilheimen vorbehalten ist.“ §§ 23 und 24 gelten auf Mobilheimplätzen. Ein nicht nur vorübergehend aufgestellter Wohnwagen zählt als Mobilheim (§ 20 Abs 3). -/
+/-- § 20 Abs 1: „Unter einem Mobilheimplatz ist eine Fläche zu verstehen, die dem Aufstellen von mehr als fünf Mobilheimen vorbehalten ist.“ §§ 23 und 24 gelten auf Mobilheimplätzen (ab 2027 nach § 1 Abs 2 auch für Mobilheime des Inhabers auf Campingplätzen). Ein nicht nur vorübergehend aufgestellter Wohnwagen zählt als Mobilheim (§ 20 Abs 3). -/
 def mobilheimplatz (vorbehalteneMobilheime : Nat) : Bool :=
   decide (5 < vorbehalteneMobilheime)
 
