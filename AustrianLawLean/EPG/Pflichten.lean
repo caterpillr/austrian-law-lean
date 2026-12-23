@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Rechte und Pflichten der eingetragenen Partner (§§ 8, 9, 11, 12 EPG)
@@ -29,6 +29,9 @@ Zitate:
   im Erwerb. Solche Ansprüche schließen einen Anspruch nach Abs. 2 aus; bei einem Dienstverhältnis bleibt dem
   eingetragenen Partner jedoch der Anspruch nach Abs. 2 gewahrt, soweit dieser die Ansprüche aus dem
   Dienstverhältnis übersteigt.“
+* **§ 1495 Satz 2 ABGB** (`NOR40193085`): „Das gilt nicht für die Ansprüche eines Ehegatten oder eines eingetragenen Partners auf Abgeltung der
+  Mitwirkung im Erwerb des anderen Teils, doch wird die Verjährung so lange gehemmt, als zwischen den Ehegatten oder eingetragenen Partnern ein
+  gerichtliches Verfahren zur Entscheidung über einen Anspruch auf Abgeltung anhängig ist und gehörig fortgesetzt wird.“
 * **§ 12 Abs 1 EPG:** „Die eingetragenen Partner haben nach ihren Kräften und gemäß der Gestaltung ihrer
   Lebensgemeinschaft zur Deckung der ihren Lebensverhältnissen angemessenen Bedürfnisse gemeinsam
   beizutragen.“
@@ -56,8 +59,10 @@ hier nicht verwendet wird; zu §§ 9, 11, 12 keine Treffer.
   Besteht ein vertraglicher Anspruch, schließt er den gesetzlichen Abgeltungsanspruch aus. Bei einem
   Dienstverhältnis bleibt der Anspruch nur, soweit er die Ansprüche aus dem Dienstverhältnis übersteigt: Der
   Partner erhält dann in Summe nie weniger als die angemessene Abgeltung.
-* **Verjährung (`verjaehrt_beispiel`):** Die sechs Jahre laufen ab dem Ende des Monats der Leistung (Lesart für
-  das Fristende: `Datum.plusJahre`, siehe Annahmen).
+* **Verjährung (`verjaehrt_beispiel`, `abgeltung_bis_zum_letzten_tag`):** Die sechs Jahre laufen ab dem Ende des Monats der Leistung (Lesart für
+  das Fristende: `Datum.plusJahre`, siehe Annahmen). Am letzten Tag ist die Klage rechtzeitig, am Tag danach verjährt; ein freier letzter Tag
+  rückt auf den nächsten Werktag. Die Frist läuft auch während der Partnerschaft (§ 1495 Satz 2 ABGB). Ist eine Hemmung oder Unterbrechung
+  behauptet, ist das Ergebnis nach dem Ende `offen` (`abgeltung_mit_hemmung_nie_verjaehrt`).
 * **Unterhalt in drei Gründen (`unterhaltsgruende_beispiele`):** Der laufende Unterhalt kommt aus der
   Haushaltsführung, setzt sich nach Aufhebung des Haushalts fort, wenn die Geltendmachung kein Rechtsmissbrauch
   ist, und steht auch dem zu, der seinen Beitrag nicht leisten kann. Ein Verzicht im Vorhinein ist unwirksam
@@ -68,7 +73,10 @@ Tag des Monats der Leistung sechs Jahre später entspricht (Frist nach Jahren wi
 ordnet das nicht an, Rechtsprechung dazu wurde nicht gefunden. Randfall: Eine Leistung im Februar 2022 hat das
 Monatsende am 28. 2. 2022; das Modell endet die Frist am 28. 2. 2028, obwohl der Februar 2028 bis zum 29. dauert
 (`verjaehrungsEnde`, Klemmung nur bei fehlendem Tag); ob das Ende der letzte Tag des Monats ist, sagt das Gesetz
-nicht. (3) Zumutbarkeit, Üblichkeit, gerechtfertigte
+nicht. Ein letzter Tag an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag (Sonntag und Feiertag: § 903 Satz 3 ABGB,
+`NOR12018627`, für Verjährungsfristen OGH RS0017550; auch Samstag: Art 5 EuFrÜb, `NOR12010626`), am Karfreitag ist es `offen`; zu § 11 EPG selbst
+ist keine Entscheidung gefunden. Eine Klage wahrt die Frist nur, wenn sie gehörig fortgesetzt wird und Erfolg hat (§ 1497 ABGB, `NOR12019245`); das
+Modell setzt das voraus. Eine Klage vor der Leistung passt nicht zu den Eingaben: `offen`. (3) Zumutbarkeit, Üblichkeit, gerechtfertigte
 Gründe, Unzumutbarkeit des Zusammenlebens, Rechtsmissbrauch und Unvermögen sind Wertungen und daher Parameter.
 
 ## Nicht modelliert
@@ -89,6 +97,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.EPG.Pflichten
 
 open Grundlagen
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFristMitHemmung bis_zum_ende_mit_hemmung mit_hemmung_nie_abgelaufen)
 
 /-! ## Gestaltung der Lebensgemeinschaft und Wohnen (§§ 8, 9) -/
 
@@ -174,16 +185,43 @@ def monatsende (d : Datum) : Datum := ⟨d.jahr, d.monat, Datum.tageImMonat d.ja
 def verjaehrungsEnde (leistung : Datum) : Datum :=
   (monatsende leistung).plusJahre 6
 
-/-- Ist der Abgeltungsanspruch am Tag `heute` verjährt? -/
-def verjaehrt (leistung heute : Datum) : Bool :=
-  Datum.lt (verjaehrungsEnde leistung) heute
+/-- § 11 Abs 3 Satz 2 EPG: Ist der Abgeltungsanspruch verjährt, wenn am Tag `klage` geklagt wird? Am letzten Tag `nein`; ein freier letzter Tag
+    rückt auf den nächsten Werktag. Ist eine Hemmung oder Unterbrechung behauptet, ist es nach dem Ende `offen`; ebenso, wenn die Klage vor der
+    Leistung liegt. -/
+def verjaehrt (k : Fristkalender) (leistung klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  if Datum.lt klage leistung then .offen
+  else (inFristMitHemmung k (verjaehrungsEnde leistung) klage hemmungBehauptet).nicht
 
-/-- Beispiel: Leistung am 10. März 2022: Fristbeginn 31. März 2022, Ende 31. März 2028; am 31. März 2028 noch
-    nicht, am 1. April 2028 verjährt. -/
+/-- **Befund (§ 11 Abs 3 EPG):** Bis zum letzten Tag der sechs Jahre ist der Anspruch nicht verjährt, für jeden Kalender. -/
+theorem abgeltung_bis_zum_letzten_tag (k : Fristkalender) (leistung klage : Datum) (h : Bool) (hn : Datum.lt klage leistung = false)
+    (hz : Datum.le klage (verjaehrungsEnde leistung) = true) : verjaehrt k leistung klage h = .nein := by
+  simp [verjaehrt, hn, bis_zum_ende_mit_hemmung k _ klage h hz, Wertung.nicht]
+
+/-- Ist eine Hemmung oder Unterbrechung behauptet, ist der Anspruch im Modell nie sicher verjährt. -/
+theorem abgeltung_mit_hemmung_nie_verjaehrt (k : Fristkalender) (leistung klage : Datum) : verjaehrt k leistung klage true ≠ .ja := by
+  have h := mit_hemmung_nie_abgelaufen k (verjaehrungsEnde leistung) klage
+  unfold verjaehrt
+  split
+  · simp
+  · revert h
+    cases inFristMitHemmung k (verjaehrungsEnde leistung) klage true <;> simp [Wertung.nicht]
+
+/-- Beispiele. Leistung am 10. 3. 2022: Fristbeginn 31. 3. 2022, Ende am Freitag, 31. 3. 2028; an diesem Tag nicht verjährt, am 1. 4. verjährt, bei
+    behaupteter Hemmung `offen`. Leistung im Dezember 2022, Ende am Sonntag, 31. 12. 2028: am Dienstag, 2. 1. 2029, nicht verjährt (Neujahr ist frei),
+    am 3. 1. verjährt. Leistung im Februar 2026, Ende am Samstag, 28. 2. 2032: am Montag, 1. 3., nicht verjährt, am 2. 3. verjährt. Klage am Tag vor
+    der Leistung: `offen`. -/
 theorem verjaehrt_beispiel :
-    verjaehrungsEnde ⟨2022, 3, 10⟩ = ⟨2028, 3, 31⟩ ∧
-    verjaehrt ⟨2022, 3, 10⟩ ⟨2028, 3, 31⟩ = false ∧ verjaehrt ⟨2022, 3, 10⟩ ⟨2028, 4, 1⟩ = true := by
-  decide
+    verjaehrungsEnde ⟨2022, 3, 10⟩ = ⟨2028, 3, 31⟩ ∧ verjaehrungsEnde ⟨2024, 2, 10⟩ = ⟨2030, 2, 28⟩ ∧
+    verjaehrt (argKalender .offen) ⟨2022, 3, 10⟩ ⟨2028, 3, 31⟩ false = .nein ∧
+    verjaehrt (argKalender .offen) ⟨2022, 3, 10⟩ ⟨2028, 4, 1⟩ false = .ja ∧
+    verjaehrt (argKalender .offen) ⟨2022, 3, 10⟩ ⟨2028, 4, 1⟩ true = .offen ∧
+    verjaehrt (argKalender .offen) ⟨2022, 12, 5⟩ ⟨2029, 1, 2⟩ false = .nein ∧
+    verjaehrt (argKalender .offen) ⟨2022, 12, 5⟩ ⟨2029, 1, 3⟩ false = .ja ∧
+    verjaehrt (argKalender .offen) ⟨2026, 2, 10⟩ ⟨2032, 3, 1⟩ false = .nein ∧
+    verjaehrt (argKalender .offen) ⟨2026, 2, 10⟩ ⟨2032, 3, 2⟩ false = .ja ∧
+    verjaehrt (argKalender .offen) ⟨2022, 3, 10⟩ ⟨2022, 3, 9⟩ false = .offen ∧
+    verjaehrt (argKalender .offen) ⟨2022, 3, 10⟩ ⟨2022, 3, 10⟩ false = .nein := by
+  decide +kernel
 
 /-! ## Laufender Unterhalt (§ 12) -/
 

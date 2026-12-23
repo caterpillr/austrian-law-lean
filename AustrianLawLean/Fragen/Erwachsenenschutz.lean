@@ -24,8 +24,9 @@ open ABGB.Erwachsenenschutz in
     wird (§ 246 Abs 1 Z 5). -/
 theorem tochter_gesetzlich :
     welcheArt { naechsterAngehoeriger := true } = some .gesetzlich ∧
-    entstanden .gesetzlich false false = false ∧ abgelaufen .gesetzlich 36 = true := by
-  decide
+    entstanden .gesetzlich false false = false ∧
+    abgelaufen .gesetzlich abDezember2026 ⟨2029, 12, 1⟩ = .nein ∧ abgelaufen .gesetzlich abDezember2026 ⟨2029, 12, 2⟩ = .ja := by
+  decide +kernel
 
 open ABGB.Erwachsenenschutz in
 /-- **Frage:** Mein Vater hat mich im Notariat zur Vertreterin per Vorsorgevollmacht bestimmt, aber er

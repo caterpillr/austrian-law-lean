@@ -1,3 +1,6 @@
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
 /-!
 # Erwachsenenschutz: Vertretungsarten, Beginn, Ende (§§ 24, 242, 245, 246, 258, 260 bis 275, 865 ABGB)
 
@@ -42,6 +45,14 @@ Zitate:
   mit dem Ablauf von fünf Jahren nach Beschlussfassung erster Instanz über die Bestellung, sofern sie
   nicht erneuert wird; die Änderung oder Übertragung der Erwachsenenvertretung verlängert diese Frist
   nicht.“
+* **§ 1503 Abs 27 Satz 1 ABGB** (`NOR40279769`): „§ 246 Abs. 1 Z 6 und § 275 in der Fassung des Budgetbegleitgesetzes 2025, BGBl. I Nr. 25/2025, treten
+  mit 1. Juli 2025 in Kraft und sind auf alle ab diesem Zeitpunkt neu zu bestellenden und auf alle bereits eingerichteten gerichtlichen
+  Erwachsenenvertretungen anzuwenden.“ Davor waren es drei Jahre (OGH 6 Ob 198/25y, Rz 12).
+* **§ 123 Abs 1 Z 4 AußStrG** (`NOR40192615`): Der Beschluss über die Bestellung hat zu enthalten „den konkreten Zeitpunkt, in dem die
+  Erwachsenenvertretung endet, wenn nicht zuvor ein Erneuerungsverfahren eingeleitet wird (§ 128)“.
+* **§ 128 Abs 4 Satz 2 AußStrG** (`NOR40272257`): „Wurde vor dem in § 123 Abs. 1 Z 4 genannten Zeitpunkt ein Antrag auf Erneuerung gestellt oder das
+  Verfahren über die Erneuerung von Amts wegen mit Beschluss eingeleitet, so bleibt die Bestellung des gerichtlichen Erwachsenenvertreters bis
+  zur rechtskräftigen Entscheidung über die Erneuerung aufrecht.“
 * **§ 260 ABGB:** „Eine Vorsorgevollmacht ist eine Vollmacht, die nach ihrem Inhalt dann wirksam werden
   soll, wenn der Vollmachtgeber die zur Besorgung der anvertrauten Angelegenheiten erforderliche
   Entscheidungsfähigkeit verliert.“
@@ -118,12 +129,16 @@ Abgefragt: `ris.py judikatur "ABGB §246" --gericht Justiz` (24 Treffer, die ers
 mit `Abs1 Z6`.
 * **OGH RS0143702** (9Ob122/25v u. a., `ECLI:AT:OGH0002:2026:RS0143702`): »Die Frist für den Ablauf der
   gerichtlichen Erwachsenenvertretung ist eine Höchstfrist, die das Gericht nicht ausschöpfen muss.« Das
-  Modell setzt das um: Das Gericht kann kürzer befristen (`abgelaufen`).
+  Modell setzt das um: Maßgeblich ist der Tag, den der Beschluss nennt (`Befristung.festgesetzt`).
+* **OGH 6 Ob 198/25y** (18. 3. 2026, `JJT_20260318_OGH0002_0060OB00198_25Y0000_000`, Rz 18 und 23, im Anschluss an 9 Ob 122/25v): Das Gericht lege mit dem
+  im Spruch angegebenen Zeitpunkt »konstitutiv die konkrete (weitere) Dauer der gerichtlichen Erwachsenenvertretung (im Rahmen der anzuwendenden
+  gesetzlichen Höchstfrist) fest«. Eine spätere Verlängerung der Höchstfrist ändert diesen Tag nicht. Wurde der Antrag auf Erneuerung vorher
+  gestellt, bleibt die Bestellung bis zur rechtskräftigen Entscheidung aufrecht (Rz 36).
 * **OGH RS0143717** (6Ob198/25y u. a., `ECLI:AT:OGH0002:2026:RS0143717`): »Eine Verlängerung einer
   aufrechten gerichtlichen Erwachsenenvertretung nach § 246 Abs 1 Z 6 ABGB idF BudgetbegleitG 2025, BGBl
   I 2025/25, und § 1503 Abs 27 ABGB um zwei Jahre ohne Durchführung eines Erneuerungsverfahrens ist
-  nicht zulässig.« Das Übergangsrecht nach § 1503 Abs 27 ist nicht modelliert; die Frist ist hier die
-  Fünfjahresfrist der geltenden Fassung, gerechnet ab dem Beschluss oder der letzten Erneuerung.
+  nicht zulässig.« Ein vor dem 1. Juli 2025 festgesetzter Tag gilt darum im Modell weiter; die fünf Jahre gelten erst für neue Beschlüsse. Nennt ein
+  älterer Beschluss keinen Tag, ist das Ergebnis zwischen drei und fünf Jahren `offen`.
 
 ## Befunde
 
@@ -137,8 +152,8 @@ mit `Abs1 Z6`.
   Bestellung. Die Eintragung gilt fort, auch wenn die Person wieder entscheidungsfähig ist
   (`besteht_trotz_handlungsfaehigkeit`).
 * **Die Frist ist je nach Art verschieden (`gesetzlich_endet_frueher`, `abgelaufen_monoton`):** Die
-  gesetzliche Erwachsenenvertretung endet nach drei Jahren (36 Monate), die gerichtliche spätestens nach
-  fünf Jahren (60 Monate), jeweils vom Beginn oder der Erneuerung an; Widerspruch gibt es nur bei der
+  gesetzliche Erwachsenenvertretung endet mit dem Ablauf von drei Jahren, die gerichtliche an dem Tag, den der Beschluss nennt, spätestens nach
+  fünf Jahren, jeweils vom Beginn oder der Erneuerung an; am letzten Tag besteht sie noch (`bis_zum_letzten_tag_nicht_abgelaufen`); Widerspruch gibt es nur bei der
   gesetzlichen, Widerruf nur bei Vorsorgevollmacht und gewählter Vertretung (der Widerspruch ist durch
   `widerspruch_nur_gesetzlich` bewiesen, der Widerruf nur durch Beispiele, siehe `beendetDurch`).
 * **Vertretung nimmt die Handlungsfähigkeit nicht (`vertretung_schraenkt_nicht_ein`):** Wer
@@ -151,8 +166,13 @@ mit `Abs1 Z6`.
   eine nahestehende, dann ein Erwachsenenschutzverein, zuletzt Notar, Rechtsanwalt oder andere Person.
   Verfügbarkeit und Eignung sind Parameter.
 
-**Annahmen:** Zeiten sind ganze Monate; der Ablauf von drei (fünf) Jahren heißt im Modell: mindestens 36
-(60) Monate seit dem Beginn oder der letzten Erneuerung.
+**Annahmen:** (1) Die Fristen des § 246 rechnen in Kalendertagen (§ 902 Abs 2 ABGB, `NOR12018626`): Der letzte Tag ist der Tag mit derselben Zahl im
+letzten Jahr, fehlt er, der letzte des Monats. An diesem Tag besteht die Vertretung noch; dasselbe gilt für den im Beschluss genannten Tag
+(Folgerung aus „mit dem Ablauf“). (2) Ein freier letzter Tag rückt nicht. § 903 Satz 3 ABGB und Art 5 EuFrÜb setzen eine Erklärung, Leistung oder
+Handlung voraus, die in der Frist vorzunehmen ist; hier endet die Vertretung durch bloßen Zeitablauf, und die Erneuerung muss „zuvor“ geschehen
+(Folgerung, keine Entscheidung gefunden: Entscheidungstexte der Justiz, 23. 12. 2026, ‚Erwachsenenvertretung‘ mit ‚mit Ablauf von drei Jahren‘,
+‚mit dem Ablauf von drei Jahren‘ und ‚§ 902‘, vier Texte gelesen). (3) Nennt der Beschluss einen späteren Tag als die Höchstfrist, gilt die Höchstfrist
+(„spätestens“). (4) Liegt der Beginn vor dem 1. Juli 2018, als diese Regeln noch nicht galten, ist das Ergebnis `offen`.
 
 ## Nicht modelliert
 
@@ -169,7 +189,7 @@ mit `Abs1 Z6`.
 * § 258 Abs 5: Für Vorsorgebevollmächtigte gilt die Gerichtsgenehmigung nur, wenn die Vollmacht das
   verfügt; das Modell gibt dafür `none` (kennt die Vollmacht nicht).
 * Der Vorsorgefall beim Wegfall der Entscheidungsfähigkeit im Einzelnen (ärztliches Zeugnis, § 140h NO).
-* Übergangsrecht zum Zweiten Erwachsenenschutz-Gesetz und zur Fristverlängerung (§ 1503 Abs 27).
+* Übergangsrecht zum Zweiten Erwachsenenschutz-Gesetz (Beginn vor dem 1. Juli 2018: `offen`).
 * Die Fassung ab 1. Jänner 2029 (AP 108, `NOR40272240`): § 274 Abs 1 bis 4 sind wörtlich gleich, Abs 5 (Notar
   oder Rechtsanwalt „vor allem dann“, wenn die Besorgung der Angelegenheiten vorwiegend Rechtskenntnisse
   erfordert) steht wieder im Gesetz; bis 31. Dezember 2028 steht dieser Inhalt in § 275 Abs 1
@@ -182,6 +202,9 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 24, 242, 245, 246, 258, 260 bis 274, 865 ABGB, OGH RS0143702, RS0143717 | `hoechstens_eine_art`, `gerichtlich_nur_ohne_andere_moeglichkeit`, `gesetzlich_endet_frueher`, `vertretung_schraenkt_nicht_ein`, `vorrang_der_vorsorge`
 
 namespace AustrianLawLean.ABGB.Erwachsenenschutz
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-- Die vier Vertretungsarten: Vorsorgevollmacht (§§ 260 ff), gewählte (§§ 264 ff), gesetzliche
     (§§ 268 ff) und gerichtliche Erwachsenenvertretung (§§ 271 ff). -/
@@ -451,45 +474,114 @@ theorem gerichtlich_nicht_durch_eintragung (g : Endegrund)
     g = .tod ∨ g = .gerichtlicheEntscheidung ∨ g = .fristablauf := by
   cases g <;> simp_all [beendetDurch]
 
-/-- § 246 Abs 1 Z 5 und 6: Höchstdauer in Monaten ab der (erneuten) Eintragung bzw. dem Beschluss
-    erster Instanz: drei Jahre bei der gesetzlichen, fünf Jahre bei der gerichtlichen
-    Erwachsenenvertretung; Vorsorgevollmacht und gewählte Vertretung sind nicht befristet. -/
-def hoechstdauerMonate : Art → Option Nat
-  | .gesetzlich => some 36
-  | .gerichtlich => some 60
-  | _ => none
+/-- Tatsachen zum Fristablauf (§ 246 Abs 1 Z 5 und 6). Keine Voreinstellungen. -/
+structure Befristung where
+  /-- Gesetzlich: Tag der letzten Eintragung. Gerichtlich: Tag des Beschlusses erster Instanz über die Bestellung oder die letzte Erneuerung; die
+      Änderung oder Übertragung verlängert die Frist nicht und zählt nicht. -/
+  beginn : Datum
+  /-- Gerichtlich: der Tag, den der Beschluss als Ende nennt (§ 123 Abs 1 Z 4 AußStrG); `none`, wenn er keinen nennt. Bei den anderen Arten ohne
+      Bedeutung. -/
+  festgesetzt : Option Datum
+  /-- Gerichtlich: Die Erneuerung wurde vor dem Ende beantragt oder eingeleitet und ist noch nicht rechtskräftig entschieden (§ 128 Abs 4 AußStrG). -/
+  erneuerungAnhaengig : Bool
+  deriving DecidableEq, Repr
 
-/-- § 246 Abs 1 Z 5 und 6: Die Frist ist abgelaufen. `monate` ist die Zeit seit der letzten Eintragung
-    (gesetzlich) bzw. seit dem Beschluss erster Instanz oder der letzten Erneuerung (gerichtlich); die
-    Änderung oder Übertragung verlängert die Frist nicht und kommt deshalb nicht vor. `kuerzer`: das
-    Gericht hat kürzer befristet (OGH RS0143702: Höchstfrist); das gilt nur bei der gerichtlichen. -/
-def abgelaufen (a : Art) (monate : Nat) (kuerzer : Option Nat := none) : Bool :=
-  match hoechstdauerMonate a with
-  | none => false
-  | some f =>
-    match a, kuerzer with
-    | .gerichtlich, some k => decide (min f k ≤ monate)
-    | _, _ => decide (f ≤ monate)
+/-- § 246 Abs 1 Z 5 und 6: Der frühestmögliche und der spätestmögliche letzte Tag der Vertretung. Gesetzlich drei Jahre. Gerichtlich der festgesetzte
+    Tag, höchstens fünf Jahre; ohne festgesetzten Tag fünf Jahre, bei einem Beschluss vor dem 1. 7. 2025 (damals drei Jahre) einer der beiden.
+    Vorsorgevollmacht und gewählte Vertretung sind nicht befristet (`none`). -/
+def letzteTage (a : Art) (b : Befristung) : Option (Datum × Datum) :=
+  match a, b.festgesetzt with
+  | .gesetzlich, _ => some (b.beginn.plusJahre 3, b.beginn.plusJahre 3)
+  | .gerichtlich, some d =>
+    if Datum.le d (b.beginn.plusJahre 5) then some (d, d) else some (b.beginn.plusJahre 5, b.beginn.plusJahre 5)
+  | .gerichtlich, none =>
+    if Datum.lt b.beginn ⟨2025, 7, 1⟩ then some (b.beginn.plusJahre 3, b.beginn.plusJahre 5)
+    else some (b.beginn.plusJahre 5, b.beginn.plusJahre 5)
+  | _, _ => none
 
-/-- Befund (§ 246 Abs 1 Z 5 und 6): Die gesetzliche Erwachsenenvertretung endet früher als die
-    gerichtliche: Nach 36 Monaten ist die gesetzliche abgelaufen, die gerichtliche noch nicht. -/
+/-- § 246 Abs 1 Z 5 und 6: Ist die Vertretung am Tag `tag` durch Fristablauf beendet? Am letzten Tag `nein`, am Tag danach `ja`. Läuft bei der
+    gerichtlichen ein rechtzeitig begonnenes Erneuerungsverfahren, `nein`. Bei einem Beginn vor dem 1. 7. 2018 `offen`. -/
+def abgelaufen (a : Art) (b : Befristung) (tag : Datum) : Wertung :=
+  match letzteTage a b with
+  | none => .nein
+  | some (frueh, spaet) =>
+    if Datum.lt b.beginn ⟨2018, 7, 1⟩ then .offen
+    else if a == .gerichtlich && b.erneuerungAnhaengig then .nein
+    else if Datum.le tag frueh then .nein
+    else if Datum.le tag spaet then .offen
+    else .ja
+
+/-- Beispieldaten: Eintragung oder Beschluss am 1. 12. 2026, kein Tag festgesetzt, kein Erneuerungsverfahren. -/
+def abDezember2026 : Befristung := { beginn := ⟨2026, 12, 1⟩, festgesetzt := none, erneuerungAnhaengig := false }
+
+/-- **Befund (§ 246 Abs 1 Z 5 und 6):** Die gesetzliche Erwachsenenvertretung endet früher als die gerichtliche. Beginn 1. 12. 2026: Die gesetzliche besteht
+    noch am Samstag, 1. 12. 2029, und ist am Sonntag, 2. 12. 2029, abgelaufen (der freie Tag rückt nicht); die gerichtliche besteht dann noch, bis zum
+    1. 12. 2031. -/
 theorem gesetzlich_endet_frueher :
-    abgelaufen .gesetzlich 36 = true ∧ abgelaufen .gerichtlich 36 = false ∧
-    abgelaufen .gerichtlich 60 = true ∧ abgelaufen .gerichtlich 59 = false := by
-  decide
+    abgelaufen .gesetzlich abDezember2026 ⟨2029, 12, 1⟩ = .nein ∧ abgelaufen .gesetzlich abDezember2026 ⟨2029, 12, 2⟩ = .ja ∧
+    abgelaufen .gerichtlich abDezember2026 ⟨2029, 12, 2⟩ = .nein ∧ abgelaufen .gerichtlich abDezember2026 ⟨2031, 12, 1⟩ = .nein ∧
+    abgelaufen .gerichtlich abDezember2026 ⟨2031, 12, 2⟩ = .ja := by
+  decide +kernel
 
-/-- Befund: Ist die Frist abgelaufen, so bleibt sie es mit der Zeit (ohne Erneuerung). -/
-theorem abgelaufen_monoton (a : Art) (m m' : Nat) (k : Option Nat) (h : m ≤ m')
-    (hm : abgelaufen a m k = true) : abgelaufen a m' k = true := by
-  cases a <;> cases k <;> simp_all [abgelaufen, hoechstdauerMonate] <;> omega
+/-- **Befund:** Bis zum frühestmöglichen letzten Tag, diesen eingeschlossen, ist die Vertretung nicht abgelaufen (Beginn ab dem 1. 7. 2018). -/
+theorem bis_zum_letzten_tag_nicht_abgelaufen (a : Art) (b : Befristung) (tag frueh spaet : Datum) (he : letzteTage a b = some (frueh, spaet))
+    (hb : Datum.lt b.beginn ⟨2018, 7, 1⟩ = false) (h : Datum.le tag frueh = true) : abgelaufen a b tag = .nein := by
+  simp [abgelaufen, he, hb, h]
 
-/-- Befund (RS0143702): Setzt das Gericht eine kürzere Frist (24 Monate), ist die gerichtliche
-    Erwachsenenvertretung früher abgelaufen als nach der Höchstfrist; bei der gesetzlichen gibt es
-    keine kürzere Frist. -/
-example :
-    abgelaufen .gerichtlich 24 (some 24) = true ∧ abgelaufen .gerichtlich 24 = false ∧
-    abgelaufen .gesetzlich 24 (some 12) = false ∧ abgelaufen .vorsorgevollmacht 1000 = false := by
-  decide
+/-- Hilfssatz: Liegt der spätere Tag nicht nach `e`, dann auch der frühere nicht. -/
+theorem le_von_frueherem {t t' e : Datum} (h : Datum.le t t' = true) (h' : Datum.le t' e = true) : Datum.le t e = true := by
+  simp only [Datum.le, decide_eq_true_eq] at *
+  omega
+
+/-- **Befund:** Ist die Frist abgelaufen, so bleibt sie es mit der Zeit (ohne Erneuerung). -/
+theorem abgelaufen_monoton (a : Art) (b : Befristung) (t t' : Datum) (h : Datum.le t t' = true) (hm : abgelaufen a b t = .ja) :
+    abgelaufen a b t' = .ja := by
+  unfold abgelaufen at *
+  cases he : letzteTage a b with
+  | none => simp [he] at hm
+  | some p =>
+    obtain ⟨frueh, spaet⟩ := p
+    simp only [he] at hm ⊢
+    split at hm
+    · simp at hm
+    · split at hm
+      · simp at hm
+      · split at hm
+        · simp at hm
+        · split at hm
+          · simp at hm
+          · rename_i h1 h2 h3 h4
+            simp only [h1, h2, ite_false]
+            rw [ite_eq_right fun x => h3 (le_von_frueherem h x), ite_eq_right fun x => h4 (le_von_frueherem h x)]
+
+/-- **Befund (RS0143702, 6 Ob 198/25y):** Bei der gerichtlichen gilt der festgesetzte Tag. Beschluss vom 19. 7. 2022 mit Ende am 19. 7. 2025: am 19. 7. nicht
+    abgelaufen, am 20. 7. abgelaufen, obwohl die Höchstfrist seit 1. 7. 2025 fünf Jahre beträgt; läuft ein rechtzeitiges Erneuerungsverfahren, nicht
+    abgelaufen. Nennt der Beschluss keinen Tag, zwischen drei und fünf Jahren `offen`. Ein Tag nach der Höchstfrist (31. 12. 2033 bei einem Beschluss vom
+    1. 12. 2026) hilft nicht. -/
+theorem festgesetzter_tag_beispiele :
+    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, some ⟨2025, 7, 19⟩, false⟩ ⟨2025, 7, 19⟩ = .nein ∧
+    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, some ⟨2025, 7, 19⟩, false⟩ ⟨2025, 7, 20⟩ = .ja ∧
+    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, some ⟨2025, 7, 19⟩, true⟩ ⟨2025, 7, 20⟩ = .nein ∧
+    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, none, false⟩ ⟨2025, 7, 19⟩ = .nein ∧
+    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, none, false⟩ ⟨2025, 7, 20⟩ = .offen ∧
+    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, none, false⟩ ⟨2027, 7, 19⟩ = .offen ∧
+    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, none, false⟩ ⟨2027, 7, 20⟩ = .ja ∧
+    abgelaufen .gerichtlich ⟨⟨2025, 7, 1⟩, none, false⟩ ⟨2030, 7, 1⟩ = .nein ∧
+    abgelaufen .gerichtlich { abDezember2026 with festgesetzt := some ⟨2033, 12, 31⟩ } ⟨2031, 12, 2⟩ = .ja := by
+  decide +kernel
+
+/-- Weitere Beispiele: Bei der gesetzlichen sind ein festgesetzter Tag und ein Erneuerungsverfahren ohne Bedeutung, es zählt nur die neue Eintragung.
+    Eintragung am 29. 2. 2024: letzter Tag 28. 2. 2027. Beginn am 30. 6. 2018 `offen`, am 1. 7. 2018 gerechnet. Vorsorgevollmacht und gewählte
+    Vertretung laufen nicht ab. -/
+theorem fristablauf_beispiele :
+    abgelaufen .gesetzlich ⟨⟨2026, 12, 1⟩, some ⟨2027, 12, 1⟩, true⟩ ⟨2029, 12, 1⟩ = .nein ∧
+    abgelaufen .gesetzlich ⟨⟨2026, 12, 1⟩, some ⟨2027, 12, 1⟩, true⟩ ⟨2029, 12, 2⟩ = .ja ∧
+    abgelaufen .gesetzlich ⟨⟨2024, 2, 29⟩, none, false⟩ ⟨2027, 2, 28⟩ = .nein ∧
+    abgelaufen .gesetzlich ⟨⟨2024, 2, 29⟩, none, false⟩ ⟨2027, 3, 1⟩ = .ja ∧
+    abgelaufen .gesetzlich ⟨⟨2018, 6, 30⟩, none, false⟩ ⟨2026, 12, 23⟩ = .offen ∧
+    abgelaufen .gesetzlich ⟨⟨2018, 7, 1⟩, none, false⟩ ⟨2026, 12, 23⟩ = .ja ∧
+    abgelaufen .vorsorgevollmacht abDezember2026 ⟨2126, 12, 1⟩ = .nein ∧ abgelaufen .gewaehlt abDezember2026 ⟨2126, 12, 1⟩ = .nein := by
+  decide +kernel
 
 /-- Beispiele: Zwei Beendigungsgründe, die nur bei einer Art gelten, und einer für alle. -/
 example :

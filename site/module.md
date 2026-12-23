@@ -2028,7 +2028,7 @@
 | [`OoeWBFG/Foerderungswerber.lean`](AustrianLawLean/OoeWBFG/Foerderungswerber.lean) | § 7 Abs 1, 1a Oö. WBFG 1993 | `ergebnis_nie_ja`, `verwandter_eigentumserwerb_ohne_grenze` |
 | [`ORFBeitrG/Befreiung.lean`](AustrianLawLean/ORFBeitrG/Befreiung.lean) | §§ 5, 6, 15 ORFBeitrG | `mehr_einkommen_nie_besser`, `pauschale_2028_kleiner`, `grenze_2026` |
 | [`ORFBeitrG/Beitragspflicht.lean`](AustrianLawLean/ORFBeitrG/Beitragspflicht.lean) | §§ 2, 3, 4, 6, 7, 8 ORFBeitrG, § 31 Abs 19 ORF-G, VwGH Ra 2025/15/0009, Ra 2025/15/0014 | `einmal_je_adresse`, `betriebsstaette_verdraengt_privatpflicht`, `fassungen_unterschiedlich`, `deckel_100`, `staffelung_monoton` |
-| [`ORFBeitrG/Verfahren.lean`](AustrianLawLean/ORFBeitrG/Verfahren.lean) | §§ 9, 10, 12, 17, 18 ORFBeitrG | `zahlweisen_ergeben_jahr`, `nachholen_schuetzt`, `saeumniszuschlag_hoechstens_zehntel` |
+| [`ORFBeitrG/Verfahren.lean`](AustrianLawLean/ORFBeitrG/Verfahren.lean) | §§ 9, 10, 12, 17, 18 ORFBeitrG | `zahlweisen_ergeben_jahr`, `nachholen_schuetzt`, `saeumniszuschlag_hoechstens_zehntel`, `orf_verjaehrung_beispiele` |
 | [`Ortsbild/Anzeige.lean`](AustrianLawLean/Ortsbild/Anzeige.lean) | Gemeinsamer Baustein: Beginn nach Anzeige, wenn nicht binnen Frist untersagt wird (Kärnten, Salzburg) | `verspaetet_wie_nie`, `ja_bleibt` |
 | [`Ortsbild/Verjaehrung.lean`](AustrianLawLean/Ortsbild/Verjaehrung.lean) | Gemeinsamer Baustein: Verjährung nach § 31 VStG bei fortdauerndem rechtswidrigem Zustand | `solange_dauert_nie_verjaehrt`, `handlung_im_jahr_hindert_verfolgungsverjaehrung` |
 | [`OTPG/Grundsaetze.lean`](AustrianLawLean/OTPG/Grundsaetze.lean) | § 4 OTPG (freiwillig, unentgeltlich, Organhandel, Werbung) | `gewinn_immer_verboten`, `entschaedigung_nur_lebend_angemessen`, `ohne_gewinn_nicht_nichtig` |

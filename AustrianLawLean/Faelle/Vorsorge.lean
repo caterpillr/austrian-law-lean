@@ -161,16 +161,16 @@ theorem blinddarm :
 def karl : Lage := { naechsterAngehoeriger := true }
 
 /-- Teil 5: Für Karl kommt die gesetzliche Erwachsenenvertretung durch Nils in Betracht. Sie entsteht
-    mit der Eintragung, nicht schon mit der Absprache; nach 36 Monaten endet sie ohne erneute Eintragung,
-    die gerichtliche (die einträte, wenn Karl vorab widersprochen hätte) erst nach 60 Monaten. Mit
-    Widerspruch endet die gesetzliche früher. -/
+    mit der Eintragung, nicht schon mit der Absprache. Bei einer Eintragung am 1. 12. 2026 besteht sie ohne erneute Eintragung bis zum
+    1. 12. 2029; die gerichtliche (die einträte, wenn Karl vorab widersprochen hätte) dauert bei einem Beschluss vom selben Tag höchstens bis zum
+    1. 12. 2031. Mit Widerspruch endet die gesetzliche früher. -/
 theorem karl_ohne_vorsorge :
     welcheArt karl = some .gesetzlich ∧
     entstanden .gesetzlich false false = false ∧ entstanden .gesetzlich true false = true ∧
-    abgelaufen .gesetzlich 35 = false ∧ abgelaufen .gesetzlich 36 = true ∧
+    abgelaufen .gesetzlich abDezember2026 ⟨2029, 12, 1⟩ = .nein ∧ abgelaufen .gesetzlich abDezember2026 ⟨2029, 12, 2⟩ = .ja ∧
     welcheArt { karl with widerspruchRegistriert := true } = some .gerichtlich ∧
-    abgelaufen .gerichtlich 36 = false ∧ abgelaufen .gerichtlich 60 = true ∧
+    abgelaufen .gerichtlich abDezember2026 ⟨2031, 12, 1⟩ = .nein ∧ abgelaufen .gerichtlich abDezember2026 ⟨2031, 12, 2⟩ = .ja ∧
     beendetDurch .gesetzlich .widerspruchEingetragen = true := by
-  decide
+  decide +kernel
 
 end AustrianLawLean.Faelle.Vorsorge
