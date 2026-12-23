@@ -86,13 +86,14 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 299 (23 T
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **‚nicht mehr als ein Jahr unterbrochen‘ (§ 299 Abs 1 Satz 2):** gemessen vom letzten Tag des alten bis zum ersten Tag des neuen Rechtsverhältnisses als Abstand (Neubeginn höchstens am Jahrestag des Endes) oder als volle Tage dazwischen (Neubeginn höchstens einen Tag danach). Lesart in `hoechstensJahr299` (dieselbe wie `AbgEO.Forderungen.hoechstensEinJahr`): am Tag nach dem Jahrestag offen, an Schalttagen auch bis zum Jahrestag des ersten Tages der Unterbrechung, keine Verschiebung.
+* **‚nicht mehr als ein Jahr unterbrochen‘ (§ 299 Abs 1 Satz 2):** gemessen vom letzten Tag des alten bis zum ersten Tag des neuen Rechtsverhältnisses als Abstand (Neubeginn höchstens am Jahrestag des Endes) oder als volle Tage dazwischen (Neubeginn höchstens einen Tag danach). Lesart in `hoechstensJahr299` (dieselbe wie `AbgEO.Forderungen.hoechstensEinJahr`): am Tag nach dem Jahrestag offen, an Schalttagen auch bis zum Jahrestag des ersten Tages der Unterbrechung, keine Verschiebung an freien Tagen (Gegenlesart: § 126 Abs 2 ZPO über § 78 EO bzw. § 903 Satz 3 ABGB; hier ist aber keine Handlung am letzten Tag vorzunehmen, `AbgEO.Forderungen.unterbrechung_freier_tag`).
 * **‚Ab dem Zeitpunkt der Weiterleitung‘ (§ 299 Abs 4 Satz 4), ‚Ab diesem Zeitpunkt‘ (§ 299a Abs 1 Satz 3):** ab dem Tag des Zugangs, dieser eingeschlossen (`Pfaendung294.stand294`; Annahme).
 * **‚nach Verhältnis ihrer Gesamtbeträge‘ (§ 300 Abs 3 Satz 2):** Rundung auf ganze Cent als Lesart `Verteilung122.Rundung125`.
 
 ## Befunde
 
-* **§ 299 Abs 1 Satz 2 und § 68 AbgEO (`unterbrechung299_abgeo`):** Bei aufrechtem Verhältnis, Karenz und Unterbrechung (`.unterbrochen`, Ende ab dem 1. Jänner 2006, Neubeginn nicht davor) gibt `unterbrechungNach299` nach dem Wortlaut dasselbe wie `AbgEO.Forderungen.erstreckung`: Erstreckung, offen oder ‚nicht geregelt‘. Die Lesart der Jahresfrist ist eine gemeinsame. Beim neuerlich geltend zu machenden Anspruch weicht der Wortlaut ab: Nur § 68 Abs 1 Satz 3 AbgEO nimmt das aufrechte Rechtsverhältnis aus; dafür gilt der Satz nicht.
+* **§ 299 Abs 1 Satz 2 und § 68 AbgEO (`unterbrechung299_abgeo`):** Bei aufrechtem Verhältnis, Karenz, Unterbrechung und neuerlich geltend zu machendem Anspruch (Ende ab dem 1. Juli 2021, Neubeginn nicht davor) gibt `unterbrechungNach299` nach dem Wortlaut dasselbe wie `AbgEO.Forderungen.erstreckung`: Erstreckung, offen oder ‚nicht geregelt‘. Die Lesart der Jahresfrist ist eine gemeinsame. Nur § 68 Abs 1 Satz 3 AbgEO nimmt das aufrechte Rechtsverhältnis ausdrücklich aus; dafür hat die AbgEO einen eigenen Verlauf.
+* **Unterschied zu `AbgEO.Forderungen.erstreckungNachRsp`:** Beim anderen Drittschuldner bleibt es hier bei ‚nicht geregelt‘; dort folgt nach OGH 9 ObA 107/01b und 9 Ob 9/18s das Erlöschen. Dafür prüft nur dieses Modul den Ausschluss bei anderem Wesenskern. Bei mehr als einem Jahr beim selben Drittschuldner geben beide ‚nicht geregelt‘.
 * **§ 300 Abs 3 Satz 2 (`zuteilung300_hoechstens`):** Für alle Eingaben und jede Rundung ist die Summe der Zuteilungen höchstens der verfügbare Betrag und keine Zuteilung höher als die Forderung.
 * **§ 300 und § 69 AbgEO (`zuteilung300_abgeo`):** Für zwei Pfandrechte am selben Tag und alle Beträge teilt `zuteilung300` mit Abrundung wie `AbgEO.Forderungen.zuteilung`.
 * **§ 299a Abs 4 (`buag299a_ausnahme`):** Für die genannten Leistungen nach dem BUAG gilt keine Erstreckung, keine Pflicht und keine Sperre nach Abs 1 bis 3, bei jedem Wert der anderen Eingaben.
@@ -103,6 +104,7 @@ Abgefragt am 21. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 299 (23 T
 * Kodierung: Rechtsfolge, Pflicht oder Befugnis = ‚besteht‘; ‚nur durch‘ (§ 299a Abs 2) = notwendige Bedingung; ‚gelten nicht‘ (§ 299a Abs 4) = ‚ausgeschlossen‘ (keine Erstreckung, keine Pflicht nach § 299a); ‚wenn‘ ohne ‚nur‘ und Schweigen = ‚nicht geregelt‘. Bei `weiterleitung299` und `schuldbefreiend299a` heißt ‚besteht‘ Befugnis bzw. Befreiung.
 * Beträge in Cent, Tage als `KalenderTag`; der Zeitpunkt der Papiere (§ 300 Abs 1) und der Tag des Zugangs (Abs 2) sind als Zahl Eingabe des Rangs (gleiche Zahl: gleicher Rang). Art der Forderung, Verlauf, Drittschuldner, Wechsel, Entgeltteil, Verständigung und Direktzahlung sind Tatsachen; der Wesenskern und die fortlaufende Zufließung sind Wertungen.
 * Unmögliche Eingaben ergeben `none`: ein Neubeginn vor dem Ende des Rechtsverhältnisses.
+* Ein Ende vor dem 1. Juli 2021 (`ersterTag299`) ergibt bei der Unterbrechung `none` (§ 502 Abs 1 Satz 2; `unterbrechung299_vor_geltung`).
 
 ## Mutationstest
 
@@ -180,7 +182,12 @@ inductive Verlauf299 where
 def hoechstensJahr299 (ende neubeginn : KalenderTag) : Wertung :=
   AbgEO.Forderungen.hoechstensEinJahr ende.val neubeginn.val
 
-/-- **§ 299 Abs 1 Satz 1 bis 4 (je Sicht):** Erstreckt sich die Wirksamkeit des Pfandrechts auf die nach dem Verlauf entstehenden und fällig werdenden Bezüge? Aufrecht und bei Karenz (Satz 4: keine Unterbrechung) wie nach Satz 1: `besteht`. Nach einer Unterbrechung oder einem neuerlich geltend zu machenden Anspruch (Satz 3) gegen denselben Drittschuldner (Tatsache) folgt die Erstreckung aus der Dauer (`hoechstensJahr299`); ein anderer Drittschuldner oder eine längere Unterbrechung: ‚nicht geregelt‘ (‚wenn‘ ohne ‚nur‘). Nach der **Rechtsprechung** (OGH RS0121035) zusätzlich: hat die neue Leistung einen anderen Wesenskern (Wertung `nein` für gleich), in jedem Verlauf `ausgeschlossen`, offen `offen`. Neubeginn vor dem Ende: `none`.
+/-- Der erste Tag, an dem ein Ende des Rechtsverhältnisses in den Geltungsbereich dieses Moduls fällt: § 502 Abs 1 Satz 2 EO wendet die Fassung der
+    Gesamtreform auf Verfahren an, in denen der Exekutionsantrag nach dem 30. Juni 2021 bei Gericht eingelangt ist; die Pfändung und eine
+    Unterbrechung danach liegen nicht davor. -/
+def ersterTag299 : Grundlagen.Datum := ⟨2021, 7, 1⟩
+
+/-- **§ 299 Abs 1 Satz 1 bis 4 (je Sicht):** Erstreckt sich die Wirksamkeit des Pfandrechts auf die nach dem Verlauf entstehenden und fällig werdenden Bezüge? Aufrecht und bei Karenz (Satz 4: keine Unterbrechung) wie nach Satz 1: `besteht`. Nach einer Unterbrechung oder einem neuerlich geltend zu machenden Anspruch (Satz 3) gegen denselben Drittschuldner (Tatsache) folgt die Erstreckung aus der Dauer (`hoechstensJahr299`); ein anderer Drittschuldner oder eine längere Unterbrechung: ‚nicht geregelt‘ (‚wenn‘ ohne ‚nur‘). Nach der **Rechtsprechung** (OGH RS0121035) zusätzlich: hat die neue Leistung einen anderen Wesenskern (Wertung `nein` für gleich), in jedem Verlauf `ausgeschlossen`, offen `offen`. Neubeginn vor dem Ende oder Ende vor `ersterTag299` (Übergangsrecht, § 502 Abs 1 Satz 2): `none`.
     * @key p299/abs1/satz1
     * @key p299/abs1/satz2
     * @key p299/abs1/satz3
@@ -191,6 +198,7 @@ def unterbrechungNach299 (s : Sicht5b) (selberDrittschuldner : Bool) (wesenskern
     | .karenz => some .besteht
     | .unterbrochen e n | .neuerlichGeltend e n =>
       if n.val.toTag < e.val.toTag then none
+      else if e.val.toTag < ersterTag299.toTag then none
       else if selberDrittschuldner then some (folgeWenn (hoechstensJahr299 e n))
       else some .nichtGeregelt
   basis.map fun b => match s with
@@ -410,31 +418,52 @@ theorem unterbrechung299_grenzen :
     unterbrechung299 true .ja (.unterbrochen (kt 2025 12 8) (kt 2025 12 7)) = none := by
   decide
 
-/-- **§ 299 Abs 1 und § 68 AbgEO (für alle Eingaben):** Aufrecht und bei Karenz erstrecken beide; nach einer Unterbrechung mit einem Ende ab dem
-    1. Jänner 2006 (§ 90a Abs 5 AbgEO) und einem Neubeginn nicht davor gibt `unterbrechungNach299` nach dem Wortlaut dasselbe wie
+/-- **§ 299 Abs 1 und § 68 AbgEO (für alle Eingaben):** Aufrecht und bei Karenz erstrecken beide; nach einer Unterbrechung oder einem neuerlich
+    geltend zu machenden Anspruch (ohne aufrechtes Verhältnis) mit einem Ende ab dem 1. Juli 2021 (`ersterTag299`, damit auch ab dem 1. Jänner 2006
+    nach § 90a Abs 5 AbgEO) und einem Neubeginn nicht davor gibt `unterbrechungNach299` nach dem Wortlaut dasselbe wie
     `AbgEO.Forderungen.erstreckung`, samt den offenen Tagen. -/
 theorem unterbrechung299_abgeo (s : Bool) (w : Wertung) (e n : KalenderTag) (h1 : e.val.toTag ≤ n.val.toTag)
-    (h2 : AbgEO.Forderungen.ersterTag161.toTag ≤ e.val.toTag) :
+    (h2 : ersterTag299.toTag ≤ e.val.toTag) :
     unterbrechungNach299 .wortlaut s w .aufrecht = some .besteht ∧
-    AbgEO.Forderungen.erstreckung s .aufrecht = some .besteht ∧
+    AbgEO.Forderungen.erstreckung .aufrecht = some .besteht ∧
     unterbrechungNach299 .wortlaut s w .karenz = some .besteht ∧
-    AbgEO.Forderungen.erstreckung s .karenz = some .besteht ∧
+    AbgEO.Forderungen.erstreckung .karenz = some .besteht ∧
     unterbrechungNach299 .wortlaut s w (.unterbrochen e n) =
-      (AbgEO.Forderungen.erstreckung s (.unterbrochen e.val n.val)).map (fun
+      (AbgEO.Forderungen.erstreckung (.unterbrochen s e.val n.val)).map (fun
         | .besteht => Ausgang.besteht
         | .offen => Ausgang.offen
-        | .nichtGeregelt => Ausgang.nichtGeregelt
-        | .erlischt => Ausgang.ausgeschlossen) := by
-  refine ⟨rfl, rfl, rfl, rfl, ?_⟩
+        | _ => Ausgang.nichtGeregelt) ∧
+    unterbrechungNach299 .wortlaut s w (.neuerlichGeltend e n) =
+      (AbgEO.Forderungen.erstreckung (.neuerlichGeltend s e.val n.val)).map (fun
+        | .besteht => Ausgang.besteht
+        | .offen => Ausgang.offen
+        | _ => Ausgang.nichtGeregelt) := by
   have hn : ¬ n.val.toTag < e.val.toTag := by omega
-  have h3 := Nat.not_lt.2 h2
-  cases s
-  · simp [unterbrechungNach299, AbgEO.Forderungen.erstreckung, AbgEO.Forderungen.nachUnterbrechung, hn, h3]
-  · simp only [unterbrechungNach299, hoechstensJahr299, AbgEO.Forderungen.erstreckung,
-      AbgEO.Forderungen.nachUnterbrechung, hn, h3, ite_false, ite_true, Bool.not_true, Bool.false_eq_true, Option.map]
-    cases AbgEO.Forderungen.hoechstensEinJahr e.val n.val <;> rfl
+  have h3 : ¬ e.val.toTag < ersterTag299.toTag := by omega
+  have h4 : ¬ e.val.toTag < AbgEO.Forderungen.ersterTag161.toTag :=
+    Nat.not_lt.2 (Nat.le_trans (show AbgEO.Forderungen.ersterTag161.toTag ≤ ersterTag299.toTag by decide) h2)
+  have h : unterbrechungNach299 .wortlaut s w (.unterbrochen e n) =
+      (AbgEO.Forderungen.erstreckung (.unterbrochen s e.val n.val)).map (fun
+        | .besteht => Ausgang.besteht
+        | .offen => Ausgang.offen
+        | _ => Ausgang.nichtGeregelt) := by
+    cases s
+    · simp [unterbrechungNach299, AbgEO.Forderungen.erstreckung, AbgEO.Forderungen.nachUnterbrechung, hn, h3, h4, e.property, n.property]
+    · simp only [unterbrechungNach299, hoechstensJahr299, AbgEO.Forderungen.erstreckung,
+        AbgEO.Forderungen.nachUnterbrechung, hn, h3, h4, e.property, n.property, Bool.and_true, ite_false, ite_true, Bool.not_true,
+        Bool.false_eq_true, Option.map]
+      cases AbgEO.Forderungen.hoechstensEinJahr e.val n.val <;> rfl
+  exact ⟨rfl, rfl, rfl, rfl, h, h⟩
 
 example : unterbrechungNach299 .wortlaut true .ja (.unterbrochen (kt 2027 2 28) (kt 2028 3 1)) = some .offen := by
+  decide
+
+/-- **§ 502 Abs 1 Satz 2 EO:** Für ein Ende vor dem 1. Juli 2021 antwortet das Modul nicht, weder nach dem Wortlaut noch nach der Rechtsprechung;
+    am 1. Juli 2021 schon. Auch ein Ende vor dem Jahr 2000, für das die Tageszählung nicht gilt, bekommt keine Antwort. -/
+theorem unterbrechung299_vor_geltung :
+    unterbrechung299 true .ja (.unterbrochen (kt 2021 6 30) (kt 2021 8 1)) = none ∧
+    unterbrechung299 true .ja (.unterbrochen (kt 2021 7 1) (kt 2021 8 1)) = some .besteht ∧
+    unterbrechungNach299 .wortlaut true .ja (.neuerlichGeltend (kt 1997 5 1) (kt 1999 5 1)) = none := by
   decide
 
 /-- **§ 299 Abs 2 bis 4 (Beispiele):** Diensteinkommen: Erhöhung, Amt, Ruhestand und Wiederübersteigen erfasst; andere fortlaufende Bezüge nur Erhöhung und Wiederübersteigen. Abs 3: später über dem unpfändbaren Betrag begründet (auch wenn er bei Zustellung genau erreicht war), bei genau erreichtem späterem Betrag nicht. Abs 4: Pfandrecht bleibt bei Betriebsübergang; Weiterleitung beim Konzernwechsel; Beachtung ab dem Tag der Weiterleitung. -/
