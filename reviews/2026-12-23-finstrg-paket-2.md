@@ -23,12 +23,14 @@ Ergänzt: `Geltung` (acht Fassungstage), `Selbstanzeige` (§ 29), `Verjaehrung` 
 | `mindestgeldstrafeAm` | § 16 | „Die Mindestgeldstrafe beträgt 20 Euro.“ |
 | `unterliegt` | § 17 Abs 1 und 2 | „nur in den im II. Hauptstück dieses Abschnittes vorgesehenen Fällen“; „die Sachen, hinsichtlich derer das Finanzvergehen begangen wurde, samt Umschließungen“ |
 | `eigentumHindert` | § 17 Abs 3 und 4 | „zumindest in auffallender Sorglosigkeit dazu beigetragen haben“; „ohne Rücksicht darauf, wem sie gehören“ |
-| `selbstaendigesVerfahren` | § 18 | „zwar bekannt, aber unbekannten Aufenthalts“ |
+| `selbstaendigesVerfahren` | § 18 | „Ist der Verfall angedroht“; „zwar bekannt, aber unbekannten Aufenthalts“ |
 | `stattVerfall`, `nebenVerfall` | § 19 Abs 1 und 2 | „Neben dem Verfall ist auf Wertersatz zu erkennen“ |
+| `hoehe` | § 19 Abs 3 | „so ist der Wertersatz in der Höhe der anerkannten Forderung auszusprechen“ |
 | `ersatzHoechst` | § 20 Abs 2 | „bei Finanzvergehen, deren Ahndung dem Gericht vorbehalten ist, das Höchstmaß von je einem Jahr“; „das Höchstmaß von je sechs Wochen“ |
 | `einheitlich` | § 21 Abs 1 und 2 | „so ist auf eine einzige Geldstrafe, Freiheitsstrafe oder Geld- und Freiheitsstrafe zu erkennen“ |
+| `einheitlichHoechst` | § 21 Abs 2 | „Hängen die zusammentreffenden Strafdrohungen von Wertbeträgen ab“; „welche die höchste Strafe androht“ |
 | `zusatzstrafe` | § 21 Abs 3 | „eine Zusatzstrafe“ |
-| `nurFinanzvergehen` | § 22 | „ausschließlich nach diesem Bundesgesetz zu ahnden“ |
+| `nurFinanzvergehen` | § 22 | „ausschließlich nach diesem Bundesgesetz zu ahnden“; „indem er eine wesentliche Information wirtschaftlich nachteilig falsch oder unvollständig darstellt“ |
 | `wiederkehrend` | § 23 Abs 2 | „wenn der Täter bereits zwei solche Taten begangen hat oder einmal wegen einer solchen Tat bestraft worden ist“ |
 | `mindestAm` | § 23 Abs 4 | „mit mindestens einem Zehntel des Höchstmaßes der angedrohten Geldstrafe“; „wenn die Ahndung der Finanzvergehen nicht dem Gericht obliegt“ |
 | `haftAnrechenbar`, `anrechnung` | § 23 Abs 5 und 6 | „zunächst auf die Freiheitsstrafe, sodann auf die Geldstrafe und schließlich auf den Wertersatz“ |
@@ -43,20 +45,23 @@ Ergänzt: `Geltung` (acht Fassungstage), `Selbstanzeige` (§ 29), `Verjaehrung` 
 | `ergebnis` (`Selbstanzeige`) | § 29 Abs 2 und 3 | „insoweit auch das Wiederaufleben der Strafbarkeit“; „unmittelbar bevorstand und dies dem Anzeiger bekannt war“ |
 | `betragZulaessig`, `prozent` | § 30a Abs 1 und 1a | „für ein Jahr (einen Veranlagungszeitraum) insgesamt 33 000 Euro, in Summe jedoch 100 000 Euro nicht übersteigt“; „ist die Abgabenerhöhung mit 15 % zu bemessen“ |
 | `festsetzbar` | § 30a Abs 1, 5, 6 | „spätestens 14 Tage nach Festsetzung der Abgabennachforderung“; „bereits ein Finanzstrafverfahren anhängig ist, eine Selbstanzeige vorliegt oder es einer Bestrafung bedarf“ |
-| `straffrei` | § 30a Abs 1 | „innerhalb eines Monats nach deren Festsetzung“; „auf höchstens sechs Monate verlängert werden“ |
+| `straffrei` | § 30a Abs 1 | „innerhalb eines Monats nach deren Festsetzung“; „auf höchstens sechs Monate verlängert werden“; „wegen Nichteinhaltung der Erfordernisse des Abs. 1“ |
 | `fristJahre`, `endeMit` | § 31 Abs 2, 3, 5 | „für Finanzordnungswidrigkeiten nach §§ 49 bis 49e und § 51b drei Jahre“; „auf das § 25 oder § 191 StPO nicht anzuwenden ist“; „ab dem Ende der Anzeigefrist“ |
-| `vollstreckbarBis` | § 32 Abs 1 bis 4 | „Sie beträgt fünf Jahre.“; „bevor nicht auch die Vollstreckbarkeit dieser Strafe erloschen ist“ |
+| `vollstreckbarBis` | § 32 Abs 1 bis 4 | „Sie beträgt fünf Jahre.“; „in der Verjährungsfrist“; „bevor nicht auch die Vollstreckbarkeit dieser Strafe erloschen ist“ |
 | `haftungVollstreckbarBis` | § 32 Abs 5 | „Die Bestimmungen der Abs. 1 und 3 gelten dem Sinne nach auch für den Haftungsbeteiligten“ |
 
 Nicht aus dem Gesetz, sondern aus der Rechtsprechung: die Grenzen des Missverhältnisses beim Verfall (VwGH 95/16/0262, 2000/16/0597), ab welchem Betrag die Folgen nicht mehr unbedeutend sind (VwGH 98/16/0199), welche Fassung der Verjährungsfrist gilt (OGH RS0116876) und dass die Ersatzfreiheitsstrafe mit der Geldstrafe verjährt (VwGH 2012/16/0229).
 
 ## Auslegungen, bitte prüfen
 
-* **Feste und wertabhängige Drohung nebeneinander (§ 21 Abs 2):** Ist die feste höher als die Summe der anderen, gibt das Modell kein Höchstmaß an (`none`).
-* **Wiederkehrende Begehung (§ 23 Abs 2):** Die „bereits zwei“ Taten sind frühere; die nun zu bestrafende zählt nicht mit.
-* **Zahlungsfrist beim Verkürzungszuschlag (§ 30a Abs 1):** Werden Nachforderung und Zuschlag an verschiedenen Tagen festgesetzt, ist die Zeit zwischen den beiden möglichen Enden `offen`.
+* **Feste und wertabhängige Drohung nebeneinander (§ 21 Abs 2):** Liegt erst die Summe der wertabhängigen über jeder einzelnen Drohung, gibt das Modell kein Höchstmaß an (`none`): Summe oder höchste Einzeldrohung. Sonst führen beide Lesarten zum selben Betrag.
+* **Wiederkehrende Begehung (§ 23 Abs 2):** Die „bereits zwei“ Taten sind frühere; die nun zu bestrafende zählt nicht mit. Gegenlesart: Sie zählt mit.
+* **Zahlungsfrist beim Verkürzungszuschlag (§ 30a Abs 1):** Werden Nachforderung und Zuschlag an verschiedenen Tagen festgesetzt, ist die Zeit zwischen den beiden möglichen Enden für die Nachforderung `offen`. Für die Erhöhung zählt der Tag ihrer eigenen Festsetzung.
+* **Zuschlag trotz Ausschlusses (§ 30a Abs 5 und 6):** Ist er dennoch festgesetzt und bezahlt, bleibt die Straffreiheit `offen`.
 * **Satz des Zuschlags (§ 30a Abs 1a):** Wie bei der Grenze zählen nur Nachforderungen mit Verdacht.
-* **Alte Verjährungsfrist (§ 31 Abs 2):** Läuft sie am letzten Tag der alten Fassung ab, ist die Tat verjährt.
+* **Alte Verjährungsfrist (§ 31 Abs 2):** Läuft sie am letzten Tag der alten Fassung ab, ist die Tat verjährt. An Wochenenden und Feiertagen bleibt es beim rechnerischen Tag.
+* **Letzter Tag der Vollstreckbarkeit (§ 32):** Zwischen dem rechnerischen und dem auf den nächsten Werktag verschobenen Tag `offen`.
+* **Neue Strafe (§ 32 Abs 2 und 4):** Nach einer Unterbrechung zählt auch eine neue Strafe aus der Zeit vor dem Neubeginn.
 * **Fortgesetztes Delikt (§ 31 Abs 5):** VwGH und OGH gehen auseinander; das Tatende ist deshalb eine Eingabe.
 
 ## Bestehende Definitionen
@@ -78,6 +83,10 @@ OGH, VwGH und VfGH nach Norm und im Volltext; Suchworte und Trefferzahlen stehen
 ## Veröffentlichte Ergebnisse, die sich ändern
 
 Keine Antwort ändert sich. Sieben Fragen sind neu.
+
+## Review
+
+Befunde und Erledigung: `reviews/2026-12-23-finstrg-paket-2-review.md`.
 
 ## Prüfungen
 
