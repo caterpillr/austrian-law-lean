@@ -32,7 +32,13 @@ Abfrage am 23. Dezember 2026 nach Norm § 30a: VwGH 5, Justiz 0 Treffer. Das Bun
 * **Die Grenze je Jahr war von Juli 2024 bis Ende 2025 weggefallen** (`grenzen_im_lauf_der_zeit`): 30 000 Euro aus einem Jahr waren 2023 zu viel, 2025 nicht.
 * **Sprung bei 50 000 Euro** (`satz_sprung`): Ein Cent mehr hebt den Zuschlag von 5 000 auf 7 500 Euro.
 
-**Annahmen:** ‚Festsetzung‘ ist der Tag, an dem der Bescheid bekanntgegeben ist. Fristen enden an einem Samstag, Sonntag oder Feiertag erst am nächsten Werktag (§ 108 Abs 3 BAO). Die Erhöhung ist auf ganze Cent abgerundet. Für den Satz nach Abs 1a zählen wie für die Grenze nur Nachforderungen mit Verdacht. **Lesart (`straffrei`):** Werden Nachforderung und Erhöhung an verschiedenen Tagen festgesetzt, kann „nach deren Festsetzung“ für die Nachforderung ab dem früheren oder ab dem späteren Tag rechnen; dazwischen bleibt das Ergebnis `offen`.
+**Annahmen:** ‚Festsetzung‘ ist der Tag, an dem der Bescheid bekanntgegeben ist. Fristen enden an einem Samstag, Sonntag oder Feiertag, am Karfreitag und am 24. Dezember erst am nächsten Werktag (§ 108 Abs 3 BAO). Die Erhöhung ist auf ganze Cent abgerundet.
+
+**Lesarten:**
+* **Satz (Abs 1a):** Für „die Summe der festgestellten Nachforderungen“ zählen wie für die Grenze nur Nachforderungen mit Verdacht. Gegenlesart: alle festgestellten (`satz_nur_mit_verdacht`).
+* **Monatsfrist:** Werden Nachforderung und Erhöhung an verschiedenen Tagen festgesetzt, kann „nach deren Festsetzung“ für die Nachforderung ab dem früheren oder ab dem späteren Tag rechnen; dazwischen bleibt das Ergebnis `offen`. Für die Erhöhung zählt hier der Tag ihrer eigenen
+  Festsetzung; Gegenlesart: Wird die Nachforderung erst später festgesetzt, beginnt die Frist auch für die Erhöhung erst dann (`erhoehung_eigener_tag`).
+* **Zuschlag trotz Ausschlusses:** Fehlt ein Erfordernis des Abs 1, tritt keine Straffreiheit ein (Abs 3). Setzt die Behörde den Zuschlag fest, obwohl Abs 5 oder 6 ihn ausschließt, und wird alles bezahlt, sagt das Gesetz nicht, ob Straffreiheit eintritt: `offen`.
 
 ## Nicht modelliert
 
@@ -101,6 +107,11 @@ theorem satz_sprung :
     zuschlagCent ⟨2026, 3, 2⟩ [⟨2020, 2000000, true⟩, ⟨2021, 2000000, true⟩] = 400000 ∧ zuschlagCent ⟨2025, 12, 31⟩ [⟨2020, 6000000, true⟩] = 600000 := by
   decide +kernel
 
+/-- **Lesart mit Gegenlesart (Abs 1a):** 40 000 Euro mit und 20 000 Euro ohne Verdacht: 10 % von 40 000 Euro. Nach der Gegenlesart überstiege die Summe aller Nachforderungen 50 000 Euro, und der Satz wäre 15 %. -/
+theorem satz_nur_mit_verdacht :
+    zuschlagCent ⟨2026, 3, 2⟩ [⟨2020, 2000000, true⟩, ⟨2021, 2000000, true⟩, ⟨2021, 2000000, false⟩] = 400000 ∧ prozent ⟨2026, 3, 2⟩ 6000000 = 15 := by
+  decide +kernel
+
 /-! ## Darf festgesetzt werden? (§ 30a Abs 1, 5, 6) -/
 
 /-- Wovon die Nachforderung handelt, soweit es für den Ausschluss nach Abs 5 in einer der Fassungen wichtig ist. -/
@@ -152,12 +163,19 @@ structure Antrag where
 /-- § 30a Abs 1: Ende der vierzehn Tage für Zustimmung oder Antrag. -/
 def zustimmungsfrist (nachforderungFestgesetzt : Datum) : Ende := Regel.avg33.ende argKalender (Datum.plusTage nachforderungFestgesetzt 14).toTag
 
-/-- § 30a Abs 1, 2, 5, 6: Darf der Zuschlag am Tag `festsetzung` festgesetzt werden? -/
-def festsetzbar (festsetzung : Datum) (a : Antrag) : Wertung :=
-  if !betragZulaessig festsetzung a.nachforderungen || unzulaessigAbs5 festsetzung a.zusammenhang || !a.verzicht || a.strafverfahrenAnhaengig || a.selbstanzeige then .nein
+/-- § 30a Abs 1 und 2: Sind die Erfordernisse des Abs 1 erfüllt? Es gibt Nachforderungen mit Verdacht, sie halten die Grenzen ein, der Abgabepflichtige hat verzichtet und rechtzeitig zugestimmt. -/
+def erfordernisseAbs1 (festsetzung : Datum) (a : Antrag) : Wertung :=
+  if decide (summe a.nachforderungen = 0) || !betragZulaessig festsetzung a.nachforderungen || !a.verzicht then .nein
   else match a.zugestimmt with
     | none => .nein
-    | some z => Wertung.und ((zustimmungsfrist a.nachforderungFestgesetzt).rechtzeitig z.toTag) (Wertung.nicht a.bestrafungNoetig)
+    | some z => (zustimmungsfrist a.nachforderungFestgesetzt).rechtzeitig z.toTag
+
+/-- § 30a Abs 5 und 6: Ist der Zuschlag unzulässig oder ausgeschlossen? -/
+def ausgeschlossen (festsetzung : Datum) (a : Antrag) : Wertung :=
+  if unzulaessigAbs5 festsetzung a.zusammenhang || a.strafverfahrenAnhaengig || a.selbstanzeige then .ja else a.bestrafungNoetig
+
+/-- § 30a Abs 1, 2, 5, 6: Darf der Zuschlag am Tag `festsetzung` festgesetzt werden? -/
+def festsetzbar (festsetzung : Datum) (a : Antrag) : Wertung := Wertung.und (erfordernisseAbs1 festsetzung a) (Wertung.nicht (ausgeschlossen festsetzung a))
 
 /-- Musterfall: 20 000 Euro Umsatzsteuer für 2023, festgesetzt am Montag, 2. März 2026, Zustimmung am letzten Tag. -/
 def musterAntrag : Antrag := ⟨[⟨2023, 2000000, true⟩], .uebrige, ⟨2026, 3, 2⟩, some ⟨2026, 3, 16⟩, true, false, false, .nein⟩
@@ -168,7 +186,8 @@ theorem festsetzung_faelle :
     festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with nachforderungFestgesetzt := ⟨2026, 2, 28⟩ } = .ja ∧ festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with nachforderungFestgesetzt := ⟨2026, 2, 27⟩ } = .nein ∧
     festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with verzicht := false } = .nein ∧ festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with strafverfahrenAnhaengig := true } = .nein ∧ festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with selbstanzeige := true } = .nein ∧
     festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with bestrafungNoetig := .ja } = .nein ∧ festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with bestrafungNoetig := .offen } = .offen ∧ festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with zusammenhang := .eingangsAusgangsabgabe } = .nein ∧
-    festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with nachforderungen := [⟨2023, 3300001, true⟩] } = .nein := by
+    festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with nachforderungen := [⟨2023, 3300001, true⟩] } = .nein ∧
+    festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with nachforderungen := [⟨2023, 2000000, false⟩] } = .nein ∧ festsetzbar ⟨2026, 3, 20⟩ { musterAntrag with nachforderungen := [] } = .nein := by
   decide +kernel
 
 /-! ## Straffreiheit durch Zahlung (§ 30a Abs 1 Satz 2 bis 4, Abs 3) -/
@@ -182,8 +201,8 @@ def zahlungsmonate (festsetzung : Datum) (bewilligt : Option Nat) : Nat :=
 /-- Letzter Tag einer Frist von `n` Monaten ab `d` nach § 108 BAO. -/
 def monatsende (d : Datum) (n : Nat) : Ende := Regel.avg33.ende argKalender (Datum.plusMonate d n).toTag
 
-/-- § 30a Abs 1: Tritt Straffreiheit ein? `erhoehungBezahlt`, `nachforderungBezahlt`: Tag der gänzlichen Entrichtung mit schuldbefreiender Wirkung. -/
-def straffrei (nachforderungFestgesetzt erhoehungFestgesetzt : Datum) (bewilligt : Option Nat) (nachforderungBezahlt erhoehungBezahlt : Option Datum) : Wertung :=
+/-- § 30a Abs 1 Satz 2 bis 4: Ist rechtzeitig gezahlt? `erhoehungBezahlt`, `nachforderungBezahlt`: Tag der gänzlichen Entrichtung mit schuldbefreiender Wirkung. -/
+def rechtzeitigGezahlt (nachforderungFestgesetzt erhoehungFestgesetzt : Datum) (bewilligt : Option Nat) (nachforderungBezahlt erhoehungBezahlt : Option Datum) : Wertung :=
   match nachforderungBezahlt, erhoehungBezahlt with
   | some n, some e =>
     let m := zahlungsmonate erhoehungFestgesetzt bewilligt
@@ -193,10 +212,29 @@ def straffrei (nachforderungFestgesetzt erhoehungFestgesetzt : Datum) (bewilligt
   | _, _ => .nein
 
 /-- Beide am 2. März 2026 festgesetzt: Zahlung bis 2. April. Mit bewilligter Erleichterung darf die Nachforderung bis 2. September dauern, die Erhöhung nicht. Ungleiche Tage der Festsetzung: dazwischen offen. -/
+theorem zahlung_faelle :
+    let z (b : Option Nat) (n e : Option Datum) := rechtzeitigGezahlt ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ b n e
+    z none (some ⟨2026, 4, 2⟩) (some ⟨2026, 4, 2⟩) = .ja ∧ z none (some ⟨2026, 4, 3⟩) (some ⟨2026, 4, 2⟩) = .nein ∧ z (some 12) (some ⟨2026, 9, 2⟩) (some ⟨2026, 4, 2⟩) = .ja ∧ z (some 12) (some ⟨2026, 9, 3⟩) (some ⟨2026, 4, 2⟩) = .nein ∧
+    z (some 12) (some ⟨2026, 9, 2⟩) (some ⟨2026, 4, 3⟩) = .nein ∧ z none none (some ⟨2026, 4, 2⟩) = .nein ∧ z none (some ⟨2026, 4, 2⟩) none = .nein ∧
+    rechtzeitigGezahlt ⟨2026, 3, 2⟩ ⟨2026, 3, 20⟩ none (some ⟨2026, 4, 10⟩) (some ⟨2026, 4, 20⟩) = .offen := by
+  decide +kernel
+
+/-- **Lesart mit Gegenlesart:** Die Erhöhung wird am 2. März 2026 festgesetzt, die Nachforderung erst am 20. März. Zahlung der Erhöhung am 10. April ist nach der eigenen Frist zu spät; nach der Gegenlesart liefe die Frist bis 20. April. -/
+theorem erhoehung_eigener_tag :
+    rechtzeitigGezahlt ⟨2026, 3, 20⟩ ⟨2026, 3, 2⟩ none (some ⟨2026, 4, 2⟩) (some ⟨2026, 4, 10⟩) = .nein ∧ (monatsende ⟨2026, 3, 20⟩ 1).rechtzeitig (Datum.toTag ⟨2026, 4, 10⟩) = .ja := by
+  decide +kernel
+
+/-- § 30a Abs 1 und 3: Tritt Straffreiheit ein, wenn der Zuschlag am Tag `erhoehungFestgesetzt` festgesetzt ist? Nur mit allen Erfordernissen des Abs 1 und rechtzeitiger Zahlung. War der Zuschlag nach Abs 5 oder 6 ausgeschlossen und ist er trotzdem festgesetzt und bezahlt: `offen`. -/
+def straffrei (a : Antrag) (erhoehungFestgesetzt : Datum) (bewilligt : Option Nat) (nachforderungBezahlt erhoehungBezahlt : Option Datum) : Wertung :=
+  Wertung.und (Wertung.und (erfordernisseAbs1 erhoehungFestgesetzt a) (rechtzeitigGezahlt a.nachforderungFestgesetzt erhoehungFestgesetzt bewilligt nachforderungBezahlt erhoehungBezahlt))
+    (if ausgeschlossen erhoehungFestgesetzt a = .nein then .ja else .offen)
+
+/-- Straffreiheit im Musterfall (Erhöhung am 20. März 2026 festgesetzt und am 20. April bezahlt). Ohne Zustimmung, ohne Verzicht, ohne Verdacht, über der Grenze oder bei verspäteter Zahlung keine; war der Zuschlag ausgeschlossen, offen. -/
 theorem straffrei_faelle :
-    straffrei ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ none (some ⟨2026, 4, 2⟩) (some ⟨2026, 4, 2⟩) = .ja ∧ straffrei ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ none (some ⟨2026, 4, 3⟩) (some ⟨2026, 4, 2⟩) = .nein ∧
-    straffrei ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some 12) (some ⟨2026, 9, 2⟩) (some ⟨2026, 4, 2⟩) = .ja ∧ straffrei ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some 12) (some ⟨2026, 9, 3⟩) (some ⟨2026, 4, 2⟩) = .nein ∧ straffrei ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ (some 12) (some ⟨2026, 9, 2⟩) (some ⟨2026, 4, 3⟩) = .nein ∧
-    straffrei ⟨2026, 3, 2⟩ ⟨2026, 3, 20⟩ none (some ⟨2026, 4, 10⟩) (some ⟨2026, 4, 20⟩) = .offen ∧ straffrei ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ none none (some ⟨2026, 4, 2⟩) = .nein ∧ straffrei ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ none (some ⟨2026, 4, 2⟩) none = .nein := by
+    let s (a : Antrag) := straffrei a ⟨2026, 3, 20⟩ none (some ⟨2026, 4, 2⟩) (some ⟨2026, 4, 20⟩)
+    s musterAntrag = .ja ∧ s { musterAntrag with zugestimmt := none } = .nein ∧ s { musterAntrag with verzicht := false } = .nein ∧ s { musterAntrag with nachforderungen := [⟨2023, 2000000, false⟩] } = .nein ∧
+    s { musterAntrag with nachforderungen := [⟨2023, 3300001, true⟩] } = .nein ∧ straffrei musterAntrag ⟨2026, 3, 20⟩ none (some ⟨2026, 4, 2⟩) (some ⟨2026, 4, 21⟩) = .nein ∧
+    s { musterAntrag with strafverfahrenAnhaengig := true } = .offen ∧ s { musterAntrag with zusammenhang := .eingangsAusgangsabgabe } = .offen ∧ s { musterAntrag with bestrafungNoetig := .offen } = .offen := by
   decide +kernel
 
 /-- Vor dem 20. Juli 2024 half eine Zahlungserleichterung nicht. -/

@@ -25,18 +25,18 @@ Abfragen am 23. Dezember 2026 nach Norm: § 23 (Justiz 43, VwGH 119, VfGH 2 Tref
 
 * **OGH RS0086302, RS0086318:** Die Höhe des Wertbetrags bestimmt schon die Strafdrohung und darf nicht zusätzlich erschweren. **OGH RS0085962:** Dasselbe gilt für das Zusammentreffen zweier Finanzvergehen, wenn es die Drohung erhöht hat. Dagegen lässt RS0086300 die Begehung zweier verschiedener Finanzvergehen durch eine Tat als erschwerend gelten. Ob ein Umstand die Drohung bestimmt, ist deshalb eine Eingabe.
 * **OGH 13 Os 27/20z:** Die Absicht wiederkehrender Begehung ist seit 23. Juli 2019 nur noch ein Erschwerungsgrund und hebt den Strafrahmen nicht mehr.
-* **OGH RS0125615:** § 23 Abs 4 ändert nicht den Strafsatz. **OGH RS0132216:** Treffen Taten vor und nach 1. Jänner 2011 zusammen, gilt Abs 4 in der neuen Fassung. **VfGH G 49/2017:** Die Höchstdrohung der Abgabenhinterziehung ist nicht unsachlich, die Mindeststrafe nicht unverhältnismäßig.
+* **OGH RS0125615** (zur Fassung von 2004 bis 2010): § 23 Abs 4 ändert nicht den Strafsatz. **OGH RS0132216:** Treffen Taten vor und nach 1. Jänner 2011 zusammen, gilt Abs 4 in der neuen Fassung. **VfGH G 49/2017:** Die Höchstdrohung der Abgabenhinterziehung ist nicht unsachlich, die Mindeststrafe nicht unverhältnismäßig.
 * **VwGH 2008/15/0284:** Dass der Täter kein Vermögen hat, steht einer Bestrafung nicht entgegen; eine unverhältnismäßig lange Verfahrensdauer mildert.
 * **VwGH 91/13/0210:** Die beiden Voraussetzungen des § 25 müssen zugleich vorliegen; Beträge mehrerer Jahre werden nicht aufgeteilt; die Begünstigung der Wiedergutmachung in § 42 StGB lässt sich nicht übertragen. **VwGH 2002/16/0151:** Spätere Entrichtung macht die Folgen nicht unbedeutend; bei Vorsatz ist das Verschulden nur unter besonderen Umständen geringfügig.
-* **VwGH 98/16/0199:** Bei rund 23 000 S Verkürzung (rund 1 670 Euro) sind die Folgen nicht mehr unbedeutend, ebenso bei rund 37 000 Euro (**2010/16/0201**) und 43 000 Euro (**2011/16/0161**). Eine untere Grenze ist nicht gefunden.
-* **OGH RS0087532:** Bei Jugendlichen können Ausspruch und Vollziehung des Wertersatzes aufgeschoben werden, nicht aber der Ausspruch des Verfalls.
+* **VwGH 98/16/0199:** Bei rund 23 000 S Verkürzung (rund 1 670 Euro) sind die Folgen nicht mehr unbedeutend, ebenso bei rund 37 000 Euro (**2010/16/0201**) und 43 000 Euro (**2011/16/0161**). Eine untere Grenze ist nicht gefunden. `folgenUnbedeutendNachBetrag` sagt erst ab 1 700 Euro `nein`: Die Entscheidung nennt den Betrag nur ungefähr, deshalb ist aufgerundet; darunter bleibt es `offen`.
+* **OGH RS0087532** (1978, zum früheren Jugendgerichtsgesetz, § 13 Abs 1 JGG 1961): Bei Jugendlichen können Ausspruch und Vollziehung des Wertersatzes aufgeschoben werden, nicht aber der Ausspruch des Verfalls.
 
 ## Befunde
 
 * **Das Gericht darf seit 2011 nie unter das Zehntel** (`mindest_drei_fassungen`), die Finanzstrafbehörde aus besonderen Gründen schon.
 * **Ein Tag Haft tilgt zuerst die unbedingte Strafe** (`anrechnung_reihenfolge`): Auch eine unbedingte Geldstrafe geht einer bedingten Freiheitsstrafe vor.
 
-**Annahme (`wiederkehrend`):** Die ‚bereits zwei‘ Taten sind frühere Taten; die nun zu bestrafende zählt nicht mit.
+**Annahme (`wiederkehrend`):** Die ‚bereits zwei‘ Taten sind frühere Taten; die nun zu bestrafende zählt nicht mit. Gegenlesart: Sie zählt mit, dann genügt schon eine frühere (`wiederkehrend_gegenlesart`).
 
 ## Nicht modelliert
 
@@ -67,6 +67,10 @@ theorem einnahmeabsicht_faelle :
     einnahmeabsichtZaehlt ⟨2024, 3, 1⟩ .ja 2 0 = .ja ∧ einnahmeabsichtZaehlt ⟨2024, 3, 1⟩ .ja 1 0 = .nein ∧ einnahmeabsichtZaehlt ⟨2024, 3, 1⟩ .ja 0 1 = .ja ∧ einnahmeabsichtZaehlt ⟨2024, 3, 1⟩ .nein 2 1 = .nein ∧
     einnahmeabsichtZaehlt ⟨2019, 7, 23⟩ .ja 2 0 = .ja ∧ einnahmeabsichtZaehlt ⟨2019, 7, 22⟩ .ja 2 0 = .offen := by
   decide +kernel
+
+/-- **Lesart mit Gegenlesart:** Eine frühere Tat ohne Bestrafung. Die Tat, um die es geht, zählt nicht mit, also keine wiederkehrende Begehung; zählte sie mit, wären es zwei. -/
+theorem wiederkehrend_gegenlesart : wiederkehrend 1 0 = false ∧ wiederkehrend (1 + 1) 0 = true := by
+  decide
 
 /-- § 23 Abs 2 Satz 1: Darf der Umstand gewogen werden? Wie nach § 32 Abs 2 StGB nur, soweit er nicht schon die Strafdrohung bestimmt. -/
 def zuWaegen (u : StGB.Strafbemessung.Umstand) : Bool := StGB.Strafbemessung.zuBeruecksichtigen u
@@ -173,18 +177,18 @@ inductive JGGStelle where
   | p5Z6 | p7 | p8Abs1 | p8Abs2 | p12 | p13 | p14 | p15 | p16 | andere
   deriving DecidableEq, Repr
 
-/-- § 24: Gilt die Bestimmung des JGG für ein Finanzvergehen eines Jugendlichen? Verweis in dieser Fassung seit 1. Jänner 2011, davor `offen`. -/
+/-- § 24: Gilt die Bestimmung des JGG für ein Finanzvergehen eines Jugendlichen? Verweis in dieser Fassung seit 1. Jänner 2011, davor `offen`. Für nicht genannte Bestimmungen (`andere`) sagt § 24 nichts: `offen`. Genannte, die für die Behörde nicht genannt sind, gelten dort nicht, weil Abs 2 für sie eine eigene Liste hat. -/
 def jggGilt (recht : Datum) (gericht : Bool) (s : JGGStelle) : Wertung :=
   if !seit .novelle2011 recht then .offen else
   match s with
   | .p5Z6 | .p13 | .p14 | .p15 => .ja
   | .p7 | .p8Abs1 | .p8Abs2 | .p12 | .p16 => Wertung.ofBool gericht
-  | .andere => .nein
+  | .andere => .offen
 
 /-- Beide Absätze: Diversion (§§ 7, 8) gibt es nur beim Gericht, Schuldspruch ohne Strafe und Strafvorbehalt (§§ 12, 13) teils auch bei der Behörde. -/
 theorem jgg_verweis_faelle :
     ([JGGStelle.p5Z6, .p7, .p8Abs1, .p8Abs2, .p12, .p13, .p14, .p15, .p16].all fun s => jggGilt ⟨2024, 3, 1⟩ true s = .ja) = true ∧ ([JGGStelle.p5Z6, .p13, .p14, .p15].all fun s => jggGilt ⟨2024, 3, 1⟩ false s = .ja) = true ∧
-    ([JGGStelle.p7, .p8Abs1, .p8Abs2, .p12, .p16, .andere].all fun s => jggGilt ⟨2024, 3, 1⟩ false s = .nein) = true ∧ jggGilt ⟨2024, 3, 1⟩ true .andere = .nein ∧
+    ([JGGStelle.p7, .p8Abs1, .p8Abs2, .p12, .p16].all fun s => jggGilt ⟨2024, 3, 1⟩ false s = .nein) = true ∧ jggGilt ⟨2024, 3, 1⟩ true .andere = .offen ∧ jggGilt ⟨2024, 3, 1⟩ false .andere = .offen ∧
     jggGilt ⟨2011, 1, 1⟩ true .p7 = .ja ∧ jggGilt ⟨2010, 12, 31⟩ true .p7 = .offen := by
   decide +kernel
 

@@ -80,7 +80,10 @@ bei Vwgh und Justiz). Für den Strafrahmen wird nur Wortlaut umgesetzt.
   ihn nie kleiner.
 * **Zusammentreffen (`zusammentreffen_faelle`, `zusammentreffen_nie_unter_einzelnem`):** Summiert werden nur Drohungen, die von
   Wertbeträgen abhängen (§ 21 Abs 2 Satz 3); sonst gilt die höchste (Satz 1). Steht das Höchstmaß fest, ist es nie kleiner als eine
-  Einzeldrohung. Ist neben wertabhängigen Drohungen eine feste höher als deren Summe, ist nichts entschieden (`none`).
+  Einzeldrohung. Trifft eine feste Drohung mit wertabhängigen zusammen, gilt die höchste Einzeldrohung, solange die Summe
+  der wertabhängigen nicht darüber liegt. Liegt sie darüber (mehrere Hinterziehungen neben einer Ordnungswidrigkeit), ist
+  das Höchstmaß offen (`none`): Lesart Summe, Gegenlesart höchste Einzeldrohung, weil nicht alle Drohungen von Wertbeträgen
+  abhängen.
 * **Abgabenbetrug (`abgabenbetrug_nur_gericht`, `abgabenbetrug_geldstrafe_nur_neben_kurzer_freiheitsstrafe`):**
   Immer Freiheitsstrafe; die Geldstrafe kann nur neben einer Freiheitsstrafe bis vier Jahre (ab 500 000 Euro bis acht
   Jahre) verhängt werden.
@@ -255,20 +258,25 @@ def summeWertabhaengig (ds : List (Bool × Nat)) : Nat := ((ds.filter (·.1)).ma
 /-- Das größte Höchstmaß der Drohungen mit festem Betrag; ohne solche 0. -/
 def groessteFeste (ds : List (Bool × Nat)) : Nat := ((ds.filter (!·.1)).map (·.2)).foldr max 0
 
-/-- § 21 Abs 2 Satz 1 und 3: Höchstmaß der einheitlichen Geldstrafe. Hängen alle Drohungen von Wertbeträgen ab, ihre Summe; hängt keine davon ab, die höchste. Treffen beide Arten zusammen, zählen nur die wertabhängigen zur Summe („die
-    Summe dieser Strafdrohungen“); übersteigt eine feste Drohung diese Summe, sagt das Gesetz nicht, welche gilt: `none`. -/
+/-- Das größte Höchstmaß unter allen Drohungen. -/
+def groessteEinzelne (ds : List (Bool × Nat)) : Nat := (ds.map (·.2)).foldr max 0
+
+/-- § 21 Abs 2 Satz 1 und 3: Höchstmaß der einheitlichen Geldstrafe. Hängen alle Drohungen von Wertbeträgen ab, ihre Summe; hängt keine davon ab, die höchste. Treffen beide Arten zusammen, gibt es zwei Lesarten: (a) Die wertabhängigen werden summiert, und es
+    gilt die höhere von Summe und fester Drohung. (b) Satz 3 gilt nur, wenn alle Drohungen von Wertbeträgen abhängen; dann gilt die höchste Einzeldrohung (Satz 1). Führen beide zum selben Betrag, ist er das Ergebnis, sonst `none`. -/
 def einheitlichHoechst (ds : List (Bool × Nat)) : Option Nat :=
-  if ds.any (·.1) then (if groessteFeste ds ≤ summeWertabhaengig ds then some (summeWertabhaengig ds) else none) else some (groessteFeste ds)
+  if ds.any (!·.1) then (if max (groessteFeste ds) (summeWertabhaengig ds) = groessteEinzelne ds then some (groessteEinzelne ds) else none) else some (summeWertabhaengig ds)
 
 /-- § 21 Abs 2 Satz 1 und 3: Höchstmaß der einheitlichen Geldstrafe für mehrere Vergehen (Delikt und Wertbetrag je Tat). `none`: nicht entschieden (siehe `einheitlichHoechst`). -/
 def zusammentreffenHoechstCent (ds : List (Delikt × Nat)) : Option Nat := einheitlichHoechst (ds.map fun x => (x.1.wertabhaengig, geldstrafeHoechstCent x.1 x.2))
 
-/-- Zusammentreffen: zwei Hinterziehungen werden summiert, zwei Pflichtverletzungen nach § 51 nicht; neben einer größeren Hinterziehung erhöht § 51 nichts; ist die feste Drohung höher als die Summe, bleibt es offen. -/
+/-- Zusammentreffen: zwei Hinterziehungen werden summiert, zwei Pflichtverletzungen nach § 51 nicht; neben einer einzigen Hinterziehung gilt die höhere der beiden Drohungen. Neben zwei Hinterziehungen bleibt es offen, wenn ihre Summe über jeder Einzeldrohung liegt (Summe oder höchste Einzeldrohung). -/
 theorem zusammentreffen_faelle :
     zusammentreffenHoechstCent [(.hinterziehung, 10000000), (.grobFahrlaessigeVerkuerzung, 5000000)] = some 25000000 ∧
     zusammentreffenHoechstCent [(.finanzordnungswidrigkeit51, 0), (.finanzordnungswidrigkeit51, 0)] = some 500000 ∧
     zusammentreffenHoechstCent [(.hinterziehung, 10000000), (.finanzordnungswidrigkeit51, 0)] = some 20000000 ∧
-    zusammentreffenHoechstCent [(.hinterziehung, 100000), (.finanzordnungswidrigkeit51, 0)] = none ∧
+    zusammentreffenHoechstCent [(.hinterziehung, 100000), (.finanzordnungswidrigkeit51, 0)] = some 500000 ∧
+    zusammentreffenHoechstCent [(.hinterziehung, 10000000), (.hinterziehung, 5000000), (.finanzordnungswidrigkeit51, 0)] = none ∧
+    zusammentreffenHoechstCent [(.hinterziehung, 100000), (.hinterziehung, 100000), (.finanzordnungswidrigkeit51, 0)] = some 500000 ∧
     zusammentreffenHoechstCent [(.hinterziehung, 250000), (.finanzordnungswidrigkeit51, 0)] = some 500000 := by
   decide
 
@@ -295,23 +303,19 @@ private theorem mem_le_foldr_max (l : List Nat) (x : Nat) (h : x ∈ l) : x ≤ 
 /-- Befund: Steht das Höchstmaß fest, ist es nie kleiner als eine der Einzeldrohungen. -/
 theorem zusammentreffen_nie_unter_einzelnem (ds : List (Bool × Nat)) (h : Nat) (hh : einheitlichHoechst ds = some h) (x : Bool × Nat) (hx : x ∈ ds) : x.2 ≤ h := by
   have hw : x.1 = true → x.2 ≤ summeWertabhaengig ds := fun hb => mem_le_sum _ _ (List.mem_map.mpr ⟨x, List.mem_filter.mpr ⟨hx, by simp [hb]⟩, rfl⟩)
-  have hf : x.1 = false → x.2 ≤ groessteFeste ds := fun hb => mem_le_foldr_max _ _ (List.mem_map.mpr ⟨x, List.mem_filter.mpr ⟨hx, by simp [hb]⟩, rfl⟩)
+  have he : x.2 ≤ groessteEinzelne ds := mem_le_foldr_max _ _ (List.mem_map.mpr ⟨x, hx, rfl⟩)
   unfold einheitlichHoechst at hh
   split at hh
   · split at hh
-    · rename_i hg
-      cases hh
-      cases hb : x.1
-      · exact Nat.le_trans (hf hb) hg
-      · exact hw hb
+    · cases hh
+      exact he
     · cases hh
   · rename_i ha
     cases hh
-    have : x.1 = false := by
-      cases hb : x.1
-      · rfl
-      · exact absurd (List.any_eq_true.mpr ⟨x, hx, hb⟩) ha
-    exact hf this
+    refine hw ?_
+    cases hb : x.1
+    · exact absurd (List.any_eq_true.mpr ⟨x, hx, by simp [hb]⟩) ha
+    · rfl
 
 /-! ## Freiheitsstrafe (§ 15) -/
 

@@ -8,10 +8,12 @@ import AustrianLawLean.FinStrG.Geltung
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. FinStrG § 31 (`NOR40264216`). Die
 Verjährung der Vollstreckbarkeit (§ 32) steht in `Vollstreckungsverjaehrung`.
 
-Frühere Fassungen des Abs 2: § 49a zählt seit 1. August 2008 zu den drei Jahren (`NOR40099535`), § 49b seit 15. August 2018
-(`NOR40205276`), §§ 49c und 49d seit 23. Oktober 2019 (`NOR40218693`), § 49e und die zehn Jahre seit 22. Juli 2023
-(`NOR40254859`), § 51b seit 20. Juli 2024 (`NOR40264216`). Davor galt für Finanzordnungswidrigkeiten ein Jahr, für den
-Abgabenbetrug fünf Jahre.
+Frühere Fassungen des Abs 2: § 49b zählt seit 15. August 2018 zu den drei Jahren (`NOR40205276`), die zehn Jahre gelten seit
+22. Juli 2023 (`NOR40254859`). Davor galt für § 49b ein Jahr, für den Abgabenbetrug fünf Jahre. Die übrigen Erweiterungen
+haben keine Tat mit kürzerer Frist getroffen: § 49a kam zugleich mit dem Tatbestand (1. August 2008, `NOR40099535`), §§ 49c und
+49d (23. Oktober 2019, `NOR40218693`) und § 49e (`NOR40254859`) davor, § 51b zugleich (20. Juli 2024, `NOR40264216`); beim
+Umsatzsteuerbetrug (§ 40, strafbar seit 23. Juli 2019) war am 22. Juli 2023 noch keine Frist von fünf Jahren abgelaufen. Für Taten
+vor der Einführung des Tatbestands (`tatbestandAb`) ist das Ergebnis `offen`: Sie waren nach dieser Bestimmung nicht strafbar.
 
 Zitate:
 * **§ 31 Abs 1 FinStrG:** „Die Strafbarkeit eines Finanzvergehens erlischt durch Verjährung. Die
@@ -49,7 +51,9 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abfragen am 23. Dezember 2026 nach Norm § 31: VwGH 39 Treffer (die ersten zwanzig gelesen), Justiz 43 (die ersten zwanzig
 gelesen), VfGH 2. Das Bundesfinanzgericht ist nicht durchsucht.
 * **OGH RS0116876:** »Ob eine Tat verjährt ist, richtet sich grundsätzlich nach dem im Entscheidungszeitpunkt geltenden
-  Recht, nach früherem Recht nur dann, wenn die Verjährung bereits unter dessen Geltung eingetreten war.« Darum rechnet
+  Recht, nach früherem Recht nur dann, wenn die Verjährung bereits unter dessen Geltung eingetreten war. Ein dem Ausscheiden einer
+  Verjährungsnorm aus dem Rechtsbestand nachfolgender Zeitablauf hat bei dem die außer Kraft getretene Verjährungsbestimmung
+  betreffenden Günstigkeitsvergleich gemäß § 4 Abs 2 FinStrG außer Betracht zu bleiben.« Darum rechnet
   `verjaehrt` jede Fassung des Abs 2 nur bis zu dem Tag, an dem sie gegolten hat.
 * **OGH RS0133123:** Bleibt die Tat beim Versuch, beginnt die Frist auch bei Erfolgsdelikten nach Abs 1 Satz 2. **OGH
   RS0118617:** Beim Versuch der Abgabenverkürzung beginnt sie mit der Einreichung der Steuererklärung.
@@ -71,8 +75,9 @@ gelesen), VfGH 2. Das Bundesfinanzgericht ist nicht durchsucht.
   Verwaltungsgerichtshofes wird ein Finanzstrafverfahren bereits mit der ersten Verfolgungshandlung anhängig im
   Sinne des § 31 Abs. 4 lit. b FinStrG« (die Hemmung beginnt also mit der ersten Verfolgungshandlung; im Modell
   trägt der Aufrufer die Tage ein).
-* **VwGH 2002/16/0149** (ECLI:AT:VWGH:2002:2002160149.X01): »Die Verjährung zählt zu den
-  Strafaufhebungsgründen.«
+* **VwGH 2002/16/0149** (ECLI:AT:VWGH:2002:2002160149.X01): Beim Günstigkeitsvergleich nach § 4 Abs 2 »sind auch die
+  Strafaufhebungsgründe miteinander zu vergleichen. Die Verjährung zählt zu den Strafaufhebungsgründen.« Zur kürzeren alten
+  Frist führt das nur, wenn sie noch unter der alten Fassung abgelaufen ist (OGH RS0116876).
 * **VwGH Ra 2025/13/0112** (ECLI:AT:VWGH:2026:RA2025130112.L02): Die Annahme der verlängerten Verjährungsfrist
   des § 207 Abs 2 BAO nach abgabenrechtlichen Maßstäben besagt nicht, dass nach finanzstrafrechtlichen
   Maßstäben eine hinterzogene Abgabe vorliegt. Die Verjährung der Abgabe und die der Strafe laufen darum
@@ -100,8 +105,17 @@ gleichen Kalendertag nach den Jahren; verjährt ist, wer nach dem Ende gefragt w
 Hemmung (Abs 4) ist eine Eingabe in Tagen (alle Zeiträume zusammengerechnet; Überschneidungen zieht der Aufrufer
 ab). Ob die
 Folgetat ein vorsätzliches Finanzvergehen ist, auf das weder § 25 noch § 191 StPO anzuwenden ist, ist eine Wertung; ihr
-eigenes Ende ist eine Eingabe. **Lesart:** Endet die alte Frist am letzten Tag der alten Fassung, ist die Verjährung noch
-unter ihr eingetreten. Entscheidungen vor dem 5. Juni 2004
+eigenes Ende ist eine Eingabe. Für Entscheidungen vor 2008 ist sie nach der damaligen Fassung zu beurteilen (`NOR40051965`: ausgenommen
+waren fahrlässige Finanzvergehen und solche nach § 25; § 191 StPO war noch nicht genannt).
+
+**Lesarten:**
+* Endet die alte Frist am letzten Tag der alten Fassung, ist die Verjährung noch unter ihr eingetreten. Gegenlesart: Sie tritt
+  erst mit dem Ablauf dieses Tages ein, also schon unter der neuen Fassung; dann gälte die längere Frist
+  (`frist_nach_fassung`, Tat vom 21. Juli 2018).
+* Fällt der letzte Tag auf ein Wochenende oder einen Feiertag, bleibt es beim rechnerischen Tag: Die Strafbarkeit erlischt durch
+  bloßen Zeitablauf, niemand muss an diesem Tag handeln. Gegenlesart: Verschiebung auf den nächsten Werktag.
+
+Entscheidungen vor dem 5. Juni 2004
 (andere Obergrenzen) und Taten vor dem 1. Jänner 2000 (die Tageszählung beginnt dort) bleiben `offen`.
 
 ## Nicht modelliert
@@ -135,8 +149,10 @@ inductive Tatart where
   | p49a (anzeigefristEnde : Datum)
   /-- Finanzordnungswidrigkeit nach § 49b. -/
   | p49b
-  /-- Finanzordnungswidrigkeit nach § 49c oder § 49d. -/
-  | p49cd
+  /-- Finanzordnungswidrigkeit nach § 49c. -/
+  | p49c
+  /-- Finanzordnungswidrigkeit nach § 49d. -/
+  | p49d
   /-- Finanzordnungswidrigkeit nach § 49e. -/
   | p49e
   /-- Finanzordnungswidrigkeit nach § 51b. -/
@@ -150,24 +166,37 @@ inductive Tatart where
 /-- § 31 Abs 2: Länge der Verjährungsfrist in Jahren nach der geltenden Fassung. -/
 def fristJahre : Tatart → Nat
   | .abgabenbetrug true | .ustBetrug => 10
-  | .p49 | .p49a _ | .p49b | .p49cd | .p49e | .p51b => 3
+  | .p49 | .p49a _ | .p49b | .p49c | .p49d | .p49e | .p51b => 3
   | .andereFinanzordnungswidrigkeit => 1
   | .abgabenbetrug false | .uebrige => 5
 
-/-- § 31 Abs 2 in früherer Fassung: Länge in Jahren und der erste Tag, an dem die geltende Länge galt. `none`: Die Länge hat sich nicht geändert. -/
+/-- § 31 Abs 2 in früherer Fassung: Länge in Jahren und der erste Tag, an dem die geltende Länge galt. `none`: Keine Tat konnte unter einer kürzeren Frist verjähren. -/
 def fruehereFrist : Tatart → Option (Nat × Datum)
-  | .abgabenbetrug true | .ustBetrug => some (5, Geltung.Novelle.inkraft .verjaehrung2023)
-  | .p49a _ => some (1, ⟨2008, 8, 1⟩)
+  | .abgabenbetrug true => some (5, Geltung.Novelle.inkraft .verjaehrung2023)
   | .p49b => some (1, Geltung.Novelle.inkraft .milderung2018)
-  | .p49cd => some (1, ⟨2019, 10, 23⟩)
-  | .p49e => some (1, Geltung.Novelle.inkraft .verjaehrung2023)
-  | .p51b => some (1, Geltung.Novelle.inkraft .novelle2024)
-  | .abgabenbetrug false | .p49 | .andereFinanzordnungswidrigkeit | .uebrige => none
+  | .abgabenbetrug false | .ustBetrug | .p49 | .p49a _ | .p49c | .p49d | .p49e | .p51b | .andereFinanzordnungswidrigkeit | .uebrige => none
+
+/-- § 265: Ab welchem Tag es den Tatbestand gibt, soweit das nach 2000 war. -/
+def tatbestandAb : Tatart → Option Datum
+  | .abgabenbetrug _ => some (Geltung.Novelle.inkraft .novelle2011)
+  | .ustBetrug => some (Geltung.Novelle.inkraft .umsatzsteuerbetrug2019)
+  | .p49a _ => some ⟨2008, 8, 1⟩
+  | .p49b => some ⟨2016, 8, 2⟩
+  | .p49c => some ⟨2020, 7, 1⟩
+  | .p49d => some ⟨2020, 1, 1⟩
+  | .p49e => some ⟨2024, 1, 1⟩
+  | .p51b => some (Geltung.Novelle.inkraft .novelle2024)
+  | .p49 | .andereFinanzordnungswidrigkeit | .uebrige => none
+
+/-- Gab es den Tatbestand am Ende der Tat? -/
+def tatbestandGilt (a : Tatart) (tatEnde : Datum) : Bool := match tatbestandAb a with
+  | none => true
+  | some d => Datum.le d tatEnde
 
 /-- Befund: Die Fristen sind gestaffelt: ein, drei, fünf, zehn Jahre. -/
 theorem fristen_gestaffelt :
     fristJahre .andereFinanzordnungswidrigkeit = 1 ∧
-    [Tatart.p49, .p49a ⟨2024, 9, 30⟩, .p49b, .p49cd, .p49e, .p51b].map fristJahre = [3, 3, 3, 3, 3, 3] ∧
+    [Tatart.p49, .p49a ⟨2024, 9, 30⟩, .p49b, .p49c, .p49d, .p49e, .p51b].map fristJahre = [3, 3, 3, 3, 3, 3, 3] ∧
     fristJahre .uebrige = 5 ∧ fristJahre (.abgabenbetrug false) = 5 ∧
     fristJahre (.abgabenbetrug true) = 10 ∧ fristJahre .ustBetrug = 10 := by
   decide
@@ -180,7 +209,7 @@ theorem frist_nur_verlaengert (a : Tatart) (n : Nat) (d : Datum) (h : fruehereFr
 /-- § 31 Abs 3: weitere Tat des Täters. -/
 structure Folgetat where
   tag : Datum
-  /-- Vorsätzliches Finanzvergehen, auf das § 25 und § 191 StPO nicht anzuwenden sind. -/
+  /-- Vorsätzliches Finanzvergehen, auf das § 25 und § 191 StPO nicht anzuwenden sind; vor 2008 nach der damaligen Fassung (siehe Kopf). -/
   sperrt : Wertung
   /-- Letzter Tag der Verjährungsfrist der weiteren Tat. -/
   ende : Datum
@@ -250,7 +279,7 @@ def verjaehrtMit (t : Tat) (heute : Datum) (folge : Bool) : Bool :=
 
 /-- § 31: Ist die Strafbarkeit am Tag `heute` (Tag der Entscheidung) verjährt? -/
 def verjaehrt (t : Tat) (heute : Datum) : Wertung :=
-  if !Geltung.seit .novelle2004 heute || Datum.lt (t.erfolgEintritt.getD t.tatEnde) ⟨2000, 1, 1⟩ then .offen else
+  if !Geltung.seit .novelle2004 heute || Datum.lt (t.erfolgEintritt.getD t.tatEnde) ⟨2000, 1, 1⟩ || !tatbestandGilt t.art t.tatEnde then .offen else
   let mit := verjaehrtMit t heute true
   let ohne := verjaehrtMit t heute false
   match t.folgetat with
@@ -336,15 +365,14 @@ theorem frist_nach_fassung :
     verjaehrt (o ⟨2017, 8, 14⟩) ⟨2019, 1, 1⟩ = .ja ∧ verjaehrt (o ⟨2017, 8, 15⟩) ⟨2019, 1, 1⟩ = .nein ∧ verjaehrt (o ⟨2017, 8, 15⟩) ⟨2020, 8, 16⟩ = .ja := by
   decide +kernel
 
-/-- § 31 Abs 2 in den übrigen Fassungen: am letzten Tag, an dem die alte Frist noch ablaufen konnte, und einen Tag später. -/
-theorem frueheste_fristen :
-    let o (a : Tatart) (d : Datum) : Tat := { art := a, tatEnde := d }
-    verjaehrt (o (.p49a ⟨2007, 7, 31⟩) ⟨2007, 7, 31⟩) ⟨2009, 1, 1⟩ = .ja ∧ verjaehrt (o (.p49a ⟨2007, 8, 1⟩) ⟨2007, 8, 1⟩) ⟨2009, 1, 1⟩ = .nein ∧
-    verjaehrt (o .p49cd ⟨2018, 10, 22⟩) ⟨2020, 1, 1⟩ = .ja ∧ verjaehrt (o .p49cd ⟨2018, 10, 23⟩) ⟨2020, 1, 1⟩ = .nein ∧
-    verjaehrt (o .p49e ⟨2022, 7, 21⟩) ⟨2024, 1, 1⟩ = .ja ∧ verjaehrt (o .p49e ⟨2022, 7, 22⟩) ⟨2024, 1, 1⟩ = .nein ∧
-    verjaehrt (o .p51b ⟨2023, 7, 19⟩) ⟨2025, 1, 1⟩ = .ja ∧ verjaehrt (o .p51b ⟨2023, 7, 20⟩) ⟨2025, 1, 1⟩ = .nein ∧
-    verjaehrt (o .ustBetrug ⟨2018, 7, 21⟩) ⟨2025, 1, 1⟩ = .ja ∧ verjaehrt (o .ustBetrug ⟨2018, 7, 22⟩) ⟨2025, 1, 1⟩ = .nein ∧
-    verjaehrt (o .p49 ⟨2021, 5, 3⟩) ⟨2024, 5, 3⟩ = .nein ∧ verjaehrt (o .p49 ⟨2021, 5, 3⟩) ⟨2024, 5, 4⟩ = .ja := by
+/-- Jeder Tatbestand am ersten Tag und am Tag davor: Eine frühere Tat beurteilt das Modell nicht (`offen`). Drei Jahre bei § 49, zehn beim Umsatzsteuerbetrug, am letzten Tag und danach. -/
+theorem tatbestand_grenztage :
+    let o (a : Tatart) (d h : Datum) := verjaehrt { art := a, tatEnde := d, behoerdeZustaendig := false } h
+    o (.p49a ⟨2008, 10, 31⟩) ⟨2008, 7, 31⟩ ⟨2008, 9, 1⟩ = .offen ∧ o (.p49a ⟨2008, 10, 31⟩) ⟨2008, 8, 1⟩ ⟨2008, 9, 1⟩ = .nein ∧ o .p49b ⟨2016, 8, 1⟩ ⟨2016, 9, 1⟩ = .offen ∧ o .p49b ⟨2016, 8, 2⟩ ⟨2016, 9, 1⟩ = .nein ∧
+    o .p49c ⟨2020, 6, 30⟩ ⟨2020, 9, 1⟩ = .offen ∧ o .p49c ⟨2020, 7, 1⟩ ⟨2020, 9, 1⟩ = .nein ∧ o .p49d ⟨2019, 12, 31⟩ ⟨2020, 9, 1⟩ = .offen ∧ o .p49d ⟨2020, 1, 1⟩ ⟨2020, 9, 1⟩ = .nein ∧
+    o .p49e ⟨2023, 12, 31⟩ ⟨2024, 9, 1⟩ = .offen ∧ o .p49e ⟨2024, 1, 1⟩ ⟨2024, 9, 1⟩ = .nein ∧ o .p51b ⟨2024, 7, 19⟩ ⟨2024, 9, 1⟩ = .offen ∧ o .p51b ⟨2024, 7, 20⟩ ⟨2024, 9, 1⟩ = .nein ∧
+    o (.abgabenbetrug false) ⟨2010, 12, 31⟩ ⟨2012, 1, 1⟩ = .offen ∧ o (.abgabenbetrug false) ⟨2011, 1, 1⟩ ⟨2012, 1, 1⟩ = .nein ∧ o .ustBetrug ⟨2019, 7, 22⟩ ⟨2026, 1, 1⟩ = .offen ∧
+    o .ustBetrug ⟨2019, 7, 23⟩ ⟨2029, 7, 23⟩ = .nein ∧ o .ustBetrug ⟨2019, 7, 23⟩ ⟨2029, 7, 24⟩ = .ja ∧ o .p49 ⟨2021, 5, 3⟩ ⟨2024, 5, 3⟩ = .nein ∧ o .p49 ⟨2021, 5, 3⟩ ⟨2024, 5, 4⟩ = .ja := by
   decide +kernel
 
 /-- § 31 Abs 5 Satz 2: Bei § 49a zählen die zehn Jahre ab dem Ende der Anzeigefrist (30. September 2015), nicht ab der Tat; mit langer Hemmung endet die Strafbarkeit am 30. September 2025. -/
