@@ -166,7 +166,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/VZKG/Basiskonto.lean"
+        "AustrianLawLean/VZKG/Basiskonto.lean",
+        "AustrianLawLean/VZKG/Valorisierung.lean"
       ],
       "notiz": "Abs 1 bis 3 zitiert"
     },
@@ -194,7 +195,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/VZKG/Basiskonto.lean"
+        "AustrianLawLean/VZKG/Basiskonto.lean",
+        "AustrianLawLean/VZKG/Valorisierung.lean"
       ],
       "notiz": "nur Abs 2 (Auszug) zitiert"
     }
