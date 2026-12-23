@@ -52,9 +52,11 @@ Die vor 2022 ergangenen Sätze unter ‚§ 92b‘ betreffen den Gesellschaftsger
 * § 92b nennt ‚das schädigende Ereignis eingetreten ist oder einzutreten droht‘. Ob damit der Ort der Handlung, der Ort des Erfolgs oder
   beide gemeint sind, sagt der Text nicht. Das Modell nimmt die Orte als Eingabe. § 92a knüpft dagegen an den Ort des Verhaltens
   (RS0046720) und nur an Verletzungen und Sachschäden; § 92b gilt für Persönlichkeitsrechte daneben.
-* § 83c (ausschließlicher Gerichtsstand bei Wettbewerbs- und Urheberrechtssachen) und § 92b können für denselben Eingriff in Betracht
-  kommen. ‚Ausschließlich‘ in § 83c steht gegen ‚auch‘ in § 92b; der Text regelt den Vorrang nicht ausdrücklich, das Modell entscheidet
-  ihn nicht.
+* § 83c (ausschließlicher Gerichtsstand bei Wettbewerbs- und Urheberrechtssachen, „soweit nicht andere gesetzliche Vorschriften
+  bestehen“) und § 92b können für denselben Eingriff in Betracht kommen. Ob § 92b eine solche andere Vorschrift ist, sagt der Text
+  nicht. OGH 6Ob236/23h (RS0134715) lässt bei einem einheitlichen Sachverhalt die Zuständigkeit nach einem der Rechtsgründe genügen
+  (RS0045485) und kommt so bei der Online-Veröffentlichung zu § 92b, neben Ansprüchen nach dem UrhG. Das Modell entscheidet das
+  Zusammentreffen nicht.
 
 ## Befunde
 

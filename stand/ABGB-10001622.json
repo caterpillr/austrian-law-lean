@@ -12299,7 +12299,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean",
+        "AustrianLawLean/JN/Adoptionszustaendigkeit.lean"
+      ],
+      "historisch": [
+        "NOR40052761"
       ]
     },
     {
@@ -12312,7 +12316,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/ObsorgeInhalt.lean"
+        "AustrianLawLean/ABGB/ObsorgeInhalt.lean",
+        "AustrianLawLean/JN/Adoptionszustaendigkeit.lean"
+      ],
+      "historisch": [
+        "NOR12017860"
       ]
     },
     {

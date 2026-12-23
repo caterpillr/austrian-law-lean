@@ -196,3 +196,78 @@ RS0119721: ‚19. März 1956‘; RS0046909: ‚Abnahme an Kindesstatt‘; RS0046
 23. Frage Verlassenschaft: Gerichtskommissär.
 
 **Urteil: ‚nicht reif‘.** Zu beheben vor dem Merge: 1 bis 7 und 15; die Übrigen sind kleine Korrekturen.
+
+## Erledigung
+
+Alle Befunde am Normtext bzw. an der Entscheidung geprüft. Zahlen nach dem Review.
+
+1. **Erledigt.** §§ 97 bis 99 vor dem 1. Mai 1983 `offen` (frühere Wortlaute nicht im RIS). Test, Modulkopf, Berichtstabelle.
+2. **Erledigt.** Anerkennung für die Ehe ab 1. März 2001 gerechnet (`NOR40013447`, gleiche Kette), davor `nichtInKraft` (`NOR12020910` hat
+   die Regel nicht), Partnerschaft vor 2010 `nichtInKraft`; neue Eingabe `partnerschaft`.
+3. **Erledigt.** § 114 vor 2005 `offen`; `NOR12020909` und `NOR40013446` sind nicht berechnet.
+4. **Erledigt.** § 109b vor dem 1. März 2001 `nichtInKraft` (`NOR40013440`); Test umgedreht.
+5. **Erledigt.** `bezirksverwaltungsbehoerdeZuHoeren` rechnet aus den Voraussetzungen des Satzes 1 (österreichisches minderjähriges Kind,
+   Aufenthalt oder Vermögen im Ausland), unabhängig vom Ergebnis des Absehens.
+6. **Trägt nur zum Teil.** 7Ob774/78 im Volltext gelesen: Die Abweichung von 6Ob151/74 stimmt. OGH 5Ob170/21t (4. November 2021, Volltext
+   gelesen) sagt aber, dass 7Ob774/78 und 7Ob701/81 zur Rechtslage vor der ZVN 1983 ergangen und überholt sind; heute genügt jede
+   Solidarverpflichtung. Die vorgeschlagene Einordnung ‚nur formelle Streitgenossen‘ wurde deshalb nicht übernommen. RS0035440,
+   RS0035446 und RS0026728 sind zeitlich eingeordnet, die Spannung (‚Gerichte‘) steht im Modulkopf. 6Ob151/74 ist im RIS nicht als
+   Volltext vorhanden.
+7. **Erledigt.** Antwort: ‚innerhalb Österreichs‘, Satz zum Ausland (5Ob104/12y), im Beweis `dauer … = offen` bei Abkommen.
+8. **Erledigt.** `unterhaltsgericht` nimmt `vorrang` und kann `nachVorrangigemRecht` liefern.
+9. **Erledigt.** `auslaendischesGebilde` nimmt `vorrang`; Modulkopf und Befunde sagen, dass gegen Beklagte mit Wohnsitz oder Sitz in der
+   EU in der Regel EU-Recht vorgeht. Beleg: 3Ob221/15v (Art. 3 Abs. 1 EuGVVO, Fassung 2000); Art. 5 und 76 nicht zitiert.
+10. **Erledigt.** `weiterZustaendigesBezirksgericht`, Eingabe `bezirksgericht2019`, Grenztage 31. Dezember 2018 bis 23. Juli 2019.
+    Kundmachung am 22. Juli 2019 am BGBl. gelesen.
+11. **Erledigt.** `zuerstBefasst` in `Abhandlung`; nennt die Eingabe keines der Gerichte, bleibt es `offen`.
+12. **Erledigt.** `uebertragungZulaessig` (Abs. 1, Interesse) und `uebertragung` (Abs. 2) getrennt; die Genehmigung nach Weigerung
+    verlangt den rechtskräftigen Beschluss (RS0128772, RS0047067). Ob die Übernahme vor Rechtskraft wirkt, steht unter Annahmen.
+13. **Erledigt.** `massnahmegericht` filtert Sachen, Teile und Erklärende nach Sachangaben, die drei gleichen Zweige sind weg;
+    `sachlichAusserStreit` und `kuratorGericht` sind als reiner Verweis gekennzeichnet.
+14. **Erledigt.** `dringendeMassnahme` ist `Wertung`.
+15. **Erledigt.** RS0126833 eingesetzt; in `JN` kein weiterer Platzhalter.
+16. **Erledigt.** Einordnung nennt den ‚erstbeklagten‘ Streitgenossen und 6Ob34/25f (‚eines der Streitgenossen‘).
+17. **Erledigt.** RS0045041 als Auslegung einer Schiedsvereinbarung eingeordnet.
+18. **Erledigt.** RS0046972 auf die Weigerung beschränkt; RS0047027 und RS0047032 aufgenommen, dazu RS0046967.
+19. **Erledigt.** Verweis auf § 104 richtiggestellt; Berichtsaussage zur Widerklage berichtigt.
+20. **Erledigt.** 6Ob236/23h und RS0045485 genannt, dazu der Vorbehalt ‚soweit nicht andere gesetzliche Vorschriften bestehen‘ in § 83c.
+21. **Erledigt (Stand genannt, Funktion nicht begrenzt).** § 161 ABGB alt bis 31. Jänner 2013, § 162 alt (Begünstigung des Landesfürsten)
+    bis zum selben Tag; die Funktion nimmt weiter kein Datum, der Modulkopf sagt, dass § 113 leer läuft.
+22. **Erledigt.** Ohne Wien, ‚in dessen Sprengel der Flughafen liegt‘; EU-Recht ohne Artikel.
+23. **Erledigt.** Von Amts wegen (im Beweis); der Notar als Gerichtskommissär steht ausdrücklich als nicht bewiesen.
+
+### Alle `nichtInKraft` des Pakets
+
+| Funktion | vor | Grund |
+|---|---|---|
+| `netzGerichtsstand` | 1. Mai 2022 | Regel neu |
+| `fluggastGerichtsstand` | 1. Mai 2022 | § 101a neu |
+| `gesellschaftsGerichtsstand` | 1. Mai 1983 | Regel durch die ZVN 1983 neu (Paket 5 prüft den Stichtag selbst) |
+| `cmrGerichtsstand` | 1. Jänner 2005 | CMR-Regel neu |
+| `klageAusEhe` (nur Partnerschaft) | 1. Jänner 2010 | eingetragene Partnerschaft neu |
+| `abstammungNachAbs1`, `abstammungsgerichte` | 1. Jänner 2005 | der alte § 108 regelte die Abhandlung nach Ausländern (`NOR12020899`) |
+| `rueckfuehrungsgericht`, `verkehrsgericht` | 1. September 2017 | § 109a war eine Anerkennungsregel |
+| `anerkennungsgericht` (Pflegschaft) | 1. März 2001, Erwachsenenschutz 1. November 2013 | Regel neu |
+| `massnahmegericht` | Todestag vor 17. August 2015 | § 105 hatte keine Abs. 2 bis 4 (`NOR40046891`) |
+| `authentizitaetsgericht` | Todestag vor 17. August 2015 | der alte § 107 regelte anderes (`NOR40046893`) |
+| `anerkennungsgericht` (Ehe) | 1. März 2001, Partnerschaft 1. Jänner 2010 | Regel bzw. Partnerschaft neu |
+
+`nichtInKraft` bei §§ 97 bis 99 und § 114 ist entfallen.
+
+### Geänderte Signaturen (nur innerhalb des Branches, nichts davon veröffentlicht)
+
+`auslaendischesGebilde` (+`vorrang`), `unterhaltsgericht` (+`vorrang`; `Ergebnis114` mit `nachVorrangigemRecht` und `offen` statt
+`nichtInKraft`), `anerkennungsgericht` in `Familienzustaendigkeit` (+`partnerschaft`), `Bezug110.dringendeMassnahme` (`Wertung`),
+`bezirksverwaltungsbehoerdeZuHoeren` (zweite Eingabe `aufenthaltOderVermoegenImAusland`), `uebertragung` (nimmt `beschlussRechtskraeftig`
+und `antwort`; `nichtZulaessig` entfällt), neu `uebertragungZulaessig`, `Abhandlung` (+`zuerstBefasst`), `Massnahme` (andere
+Argumente), `Antrag` in `Kraftloserklaerung` (+`bezirksgericht2019`), neu `weiterZustaendigesBezirksgericht`, `betroffene`.
+
+### Mutation
+
+Geänderte und neue Definitionen (`--def`), fünf Module: 103 Mutanten, 88 gültig, 88 getötet, 0 überlebt, 15 ungültig.
+
+### Offen
+
+Vorfassungen von §§ 97 bis 99 und § 114 nicht gerechnet; 6Ob151/74 nicht im Volltext; ob § 92b eine ‚andere Vorschrift‘ im Sinn des
+§ 83c ist. Kein Gate, kein Vollbau, kein Link-Check über die Gesamtbibliothek. Paket 5 ändert gleichzeitig `Familienzustaendigkeit`
+(zusätzliche Schlüssel) und `WahlgerichtsstandNetzUndReise` (Stichtag § 92c): beim Zusammenführen abgleichen.

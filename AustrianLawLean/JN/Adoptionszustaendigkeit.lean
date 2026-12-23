@@ -26,8 +26,12 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 **Seit wann.** Die §§ 113 bis 113b gelten in dieser Fassung seit 1. Juli 2001; § 113a und § 113b entsprechen nach dem RIS-Text den
-Fassungen seit 1. Juli 1960 (`NOR12020906`, `NOR12020907`; damals ‚Vormundschaft‘). Ob es noch ein Verfahren gibt, in dem bei einer
-Legitimation das Gericht mitzuwirken hat, ist nicht geprüft; § 113 ist nur unter der Bedingung berechnet, dass es eines gibt.
+Fassungen seit 1. Juli 1960 (`NOR12020906`, `NOR12020907`; damals ‚Vormundschaft‘). § 113 läuft heute leer: Die Legitimation durch
+nachfolgende Ehe trat kraft Gesetzes ein (§ 161 ABGB in der Fassung bis 31. Jänner 2013, `NOR40052761`); seit 1. Februar 2013 regelt
+§ 161 ABGB die Anordnungen der Eltern (`NOR40146756`). Die Begünstigung des § 162 ABGB alt (`NOR12017860`, ‚durch den
+Landesfürsten‘) stand bis zum selben Tag im Text und hat keinen heutigen Adressaten. Ein Verfahren, in dem bei einer Legitimation
+das Gericht mitzuwirken hätte, ist in diesen Bestimmungen nicht zu erkennen; `legitimationsgericht` rechnet deshalb nur die Regel des
+Textes für den Fall, dass es eines gibt.
 
 ## Rechtsprechung
 
@@ -35,8 +39,7 @@ Abgefragt am 23. Dezember 2026, Justiz: § 113 (4 Treffer), § 113a (5), § 113b
 
 * § 113a, OGH **RS0046909** (`ECLI:AT:OGH0002:1983:RS0046909`, 3Ob518/83): »Nach der Absicht des Gesetzgebers sollte durch § 113 a JN in jedem Fall dem zur Führung der Vormundschaft oder Pflegschaft berufenen Gericht dem die Sorge um die Person des Kindes anvertraut ist, auch die Zuständigkeit zur Bewilligung der Adoption übertragen werden, um dieses Gericht nicht zu übergehen. Nur wenn nach § 109 Abs 1 und 71 JN im Inland kein Gerichtsstand für eine Vormundschaft oder Pflegschaft begründet ist, sollte der Aufenthalt des Wahlkindes für die Zuständigkeit zur Bewilligung der Abnahme an Kindesstatt maßgebend sein. Dadurch wurde gewährleistet, daß das zur Führung der Vormundschaft oder Pflegschaft zuständige Gericht, falls ein solches im Inland besteht, jedenfalls auch die Kompetenz zur Adoptionsbewilligung erhält.« Einordnung: Zur Zuständigkeit bei der Annahme an Kindesstatt; nicht gesondert modelliert.
 * § 113a, OGH **RS0046522** (`ECLI:AT:OGH0002:1983:RS0046522`, 3Ob518/83): »Zur Führung der Vormundschaft über das Wahlkind im Inland ist das BG berufen, bei welchem der Minderjährige seinen allgemeinen Gerichtsstand in Streitsachen hat, de sich wieder nach § 71 JN durch den Sitz des Amtsvormundes bestimmt.« Einordnung: Zur Zuständigkeit; nicht gesondert modelliert.
-__RS(RS0126833|113b|Die zweite Variante des Abs 2 Z 2 verlangt, dass keiner der Heimatstaaten überhaupt Gerichtsbarkeit gewährt; Eingabe
-`keinHeimatstaatGewaehrt`.)__
+* § 113b, OGH **RS0126833** (`ECLI:AT:OGH0002:2011:RS0126833`, 8Ob41/11d): »Für die internationale Zuständigkeit nach § 113b Abs 2 Z 2 zweite Variante JN ist vorausgesetzt, dass die Heimatstaaten aller Beteiligten keine Adoptionsgerichtsbarkeit gewähren und daher in diesen Staaten keine Gerichtsbarkeit in Adoptionssachen zur Verfügung steht. Aus dem Hinweis, dass eine bestimmte Adoptionsform im Heimatstaat aller Beteiligten unzulässig sei, folgt nicht die Ablehnung der Gerichtsbarkeit in der zugrunde liegenden Sachmaterie an sich.« Einordnung: Die zweite Variante des Abs 2 Z 2 verlangt, dass keiner der Heimatstaaten in Adoptionssachen Gerichtsbarkeit gewährt; Eingabe `keinHeimatstaatGewaehrt`.
 * § 113b, OGH **RS0005874** (`ECLI:AT:OGH0002:1972:RS0005874`, 1Ob77/72): »Die Wirksamkeit eines im Ausland abgeschlossenen und von einem ausländischen Gericht bewilligten Adoptionsvertrags über ein österreichisches Kind ist für den österreichischen Rechtsbereich nach österreichischen internationalem Privatrecht zu beurteilen. Ist kein Fall des § 113c JN gegeben und wurde dem Vorbehalt des § 13 Abs 2 der 4. DVEheG Rechnung getragen, ist die im Ausland nach ausländischen Recht vollzogene Adoption im Inland ohne weiters wirksam, eine inländische Bewilligung also entbehrlich und unzulässig. Jede österreichische Behörde hat vielmehr selbst die Anerkennung der Adoption zu prüfen. Eine allgemeine Feststellung der Wirksamkeit durch das österreichische Gericht bewirkt Nichtigkeit dieser Entscheidung.« Einordnung: Zur inländischen Gerichtsbarkeit; nicht gesondert modelliert.
 
 Die Treffer zu § 113 betreffen frühere Fassungen und sind nicht herangezogen.
@@ -59,7 +62,7 @@ Die Treffer zu § 113 betreffen frühere Fassungen und sind nicht herangezogen.
 
 ## Nicht modelliert
 
-Ob eine Legitimation überhaupt noch vorkommt; die Voraussetzungen der Annahme (siehe ABGB); vorrangige Übereinkommen.
+Die früheren Verfahren zur Legitimation; die Voraussetzungen der Annahme (siehe ABGB); vorrangige Übereinkommen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -76,7 +79,8 @@ open AustrianLawLean.JN.Pflegschaftszustaendigkeit (Ziel kette)
 /-! ## § 113 -/
 
 /-- § 113: Wenn bei einer Legitimation das Gericht mitzuwirken hat: Pflegschaftsgericht bei anhängiger Pflegschaft, sonst der
-allgemeine Gerichtsstand des Vaters. Ohne beides bestimmt § 113 keines.
+allgemeine Gerichtsstand des Vaters. Ohne beides bestimmt § 113 keines. Seit 1. Februar 2013 gibt es keine Legitimation im ABGB
+mehr (siehe Modulkopf).
 @key 10001697/p113/t1 -/
 def legitimationsgericht (pflegschaftAnhaengig vaterAllgemein : List Nat) : Option (List Nat) :=
   if pflegschaftAnhaengig ≠ [] then some pflegschaftAnhaengig else if vaterAllgemein ≠ [] then some vaterAllgemein else none

@@ -25,9 +25,12 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Seit wann.** § 114 für Anträge nach dem 31. Dezember 2004 (Art. 32 § 3 Abs 1 AußStr-BegleitG, BGBl. I Nr. 112/2003). § 114a in dieser
-Fassung seit 1. Jänner 2010 (Art. 79 BGBl. I Nr. 135/2009). Frühere Fassungen (`NOR40013446`, `NOR40013447`, `NOR12020910`) sind nicht
-berechnet.
+**Seit wann.** § 114 in der heutigen Fassung für Anträge nach dem 31. Dezember 2004 (Art. 32 § 3 Abs 1 AußStr-BegleitG, BGBl. I
+Nr. 112/2003). Davor galt § 114 mit anderem Inhalt (`NOR12020909`, `NOR40013446`: Anerkennung der Vaterschaft und Ansprüche des
+unehelichen Kindes); diese Fassungen sind nicht berechnet, die Antwort ist `offen`. § 114a in dieser Fassung seit 1. Jänner 2010
+(Art. 79 BGBl. I Nr. 135/2009). Die Regel zur Anerkennung von Entscheidungen über den Bestand einer Ehe steht schon in der Fassung seit
+1. März 2001 (`NOR40013447`) und ist für die Ehe gleich gerechnet; davor (`NOR12020910`) gab es sie nicht, für die eingetragene
+Partnerschaft erst seit 2010. Sonst sind die früheren Fassungen nicht berechnet.
 
 ## Rechtsprechung
 
@@ -60,7 +63,8 @@ Abgefragt am 23. Dezember 2026, Justiz: § 114 (10 Treffer), § 114a (5). Nicht 
 
 ## Nicht modelliert
 
-Die Unterhaltsverordnung (EG) Nr. 4/2009 und Brüssel IIb selbst (Eingabe `vorrang`), das Haager Übereinkommen, das Verfahren.
+Die Unterhaltsverordnung (EG) Nr. 4/2009 und Brüssel IIb selbst (Eingabe `vorrang`, bei § 114 und § 114a Abs 4), das Haager
+Übereinkommen, das Verfahren.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -98,48 +102,58 @@ structure Lage114 where
 inductive Ergebnis114 where
   | gericht (s : List Nat)
   | keines
-  | nichtInKraft
+  /-- Unionsrecht oder ein Übereinkommen regelt die Frage. -/
+  | nachVorrangigemRecht
+  /-- Anträge vor 2005: die früheren Fassungen sind nicht berechnet. -/
+  | offen
   deriving DecidableEq, Repr
 
 def erstes : List (List Nat) → Ergebnis114
   | [] => .keines
   | g :: rest => if g ≠ [] then .gericht g else erstes rest
 
-/-- § 114 Abs 1 bis 3.
+/-- § 114 Abs 1 bis 3. `vorrang`: Unionsrecht oder ein Übereinkommen regelt die Frage.
 @key 10001697/p114/abs1
 @key 10001697/p114/abs2
 @key 10001697/p114/abs3 -/
-def unterhaltsgericht (antragAm : Datum) (art : Anspruch114) (l : Lage114) : Ergebnis114 :=
-  if Datum.le antragAm ⟨2004, 12, 31⟩ then .nichtInKraft
+def unterhaltsgericht (antragAm : Datum) (art : Anspruch114) (l : Lage114) (vorrang : Bool) : Ergebnis114 :=
+  if vorrang then .nachVorrangigemRecht
+  else if Datum.le antragAm ⟨2004, 12, 31⟩ then .offen
   else match art with
     | .minderjaehrigesKind => erstes [l.pflegschaftsgericht]
     | .unterhaltGeradeLinie => erstes [l.berechtigter, l.inAnspruchGenommen]
     | .sonstigerElternKind => erstes [l.kind, l.inAnspruchGenommen]
 
 theorem jnUnterhaltKetten :
-    unterhaltsgericht ⟨2026, 1, 1⟩ .minderjaehrigesKind ⟨[1], [2], [3], [4]⟩ = .gericht [1] ∧
-      unterhaltsgericht ⟨2026, 1, 1⟩ .unterhaltGeradeLinie ⟨[1], [2], [3], [4]⟩ = .gericht [2] ∧
-      unterhaltsgericht ⟨2026, 1, 1⟩ .unterhaltGeradeLinie ⟨[1], [], [3], [4]⟩ = .gericht [4] ∧
-      unterhaltsgericht ⟨2026, 1, 1⟩ .sonstigerElternKind ⟨[1], [2], [3], [4]⟩ = .gericht [3] ∧
-      unterhaltsgericht ⟨2026, 1, 1⟩ .sonstigerElternKind ⟨[1], [2], [], [4]⟩ = .gericht [4] ∧
-      unterhaltsgericht ⟨2026, 1, 1⟩ .unterhaltGeradeLinie ⟨[1], [], [3], []⟩ = .keines ∧
-      unterhaltsgericht ⟨2004, 12, 31⟩ .minderjaehrigesKind ⟨[1], [], [], []⟩ = .nichtInKraft ∧
-      unterhaltsgericht ⟨2005, 1, 1⟩ .minderjaehrigesKind ⟨[1], [], [], []⟩ = .gericht [1] := by decide
+    unterhaltsgericht ⟨2026, 1, 1⟩ .minderjaehrigesKind ⟨[1], [2], [3], [4]⟩ false = .gericht [1] ∧
+      unterhaltsgericht ⟨2026, 1, 1⟩ .unterhaltGeradeLinie ⟨[1], [2], [3], [4]⟩ false = .gericht [2] ∧
+      unterhaltsgericht ⟨2026, 1, 1⟩ .unterhaltGeradeLinie ⟨[1], [], [3], [4]⟩ false = .gericht [4] ∧
+      unterhaltsgericht ⟨2026, 1, 1⟩ .sonstigerElternKind ⟨[1], [2], [3], [4]⟩ false = .gericht [3] ∧
+      unterhaltsgericht ⟨2026, 1, 1⟩ .sonstigerElternKind ⟨[1], [2], [], [4]⟩ false = .gericht [4] ∧
+      unterhaltsgericht ⟨2026, 1, 1⟩ .unterhaltGeradeLinie ⟨[1], [], [3], []⟩ false = .keines ∧
+      unterhaltsgericht ⟨2004, 12, 31⟩ .minderjaehrigesKind ⟨[1], [], [], []⟩ false = .offen ∧
+      unterhaltsgericht ⟨2005, 1, 1⟩ .minderjaehrigesKind ⟨[1], [], [], []⟩ false = .gericht [1] ∧
+      unterhaltsgericht ⟨2026, 1, 1⟩ .minderjaehrigesKind ⟨[1], [], [], []⟩ true = .nachVorrangigemRecht ∧
+      unterhaltsgericht ⟨2004, 1, 1⟩ .minderjaehrigesKind ⟨[1], [], [], []⟩ true = .nachVorrangigemRecht := by decide
 
 /-! ## § 114a -/
 
 def zweitausendzehn : Datum := ⟨2010, 1, 1⟩
+
+/-- Beginn der Anerkennungsregel für Entscheidungen über den Bestand einer Ehe (Fassungsdatum `NOR40013447`). -/
+def anerkennungsregelSeit : Datum := ⟨2001, 3, 1⟩
 
 /-- § 114a Abs 1 Satz 1: § 76 Abs 1 sinngemäß (Vereinbarungen nach § 104 bleiben zulässig; hier nicht berechnet).
 @key 10001697/p114a/abs1/satz1 -/
 def angelegenheitenGericht (antragAm : Datum) (l : Ehelage) : Option Zustaendiges :=
   if Datum.lt antragAm zweitausendzehn then none else some (gerichtsstand76 l)
 
-/-- § 114a Abs 1 Satz 2 und 3: ausschließlich für die Anerkennung ausländischer Entscheidungen über den Bestand.
+/-- § 114a Abs 1 Satz 2 und 3: ausschließlich für die Anerkennung ausländischer Entscheidungen über den Bestand. Für die Ehe seit
+1. März 2001 (Wortlaut 2001 bis 2009 ‚Antragsteller‘ und ‚Antragsgegner‘, dieselbe Kette), für die eingetragene Partnerschaft seit 2010.
 @key 10001697/p114a/abs1/satz2
 @key 10001697/p114a/abs1/satz3 -/
-def anerkennungsgericht (antragAm : Datum) (antragsteller gegner : List Nat) : Ziel :=
-  if Datum.lt antragAm zweitausendzehn then .nichtInKraft
+def anerkennungsgericht (antragAm : Datum) (partnerschaft : Bool) (antragsteller gegner : List Nat) : Ziel :=
+  if Datum.lt antragAm anerkennungsregelSeit || (partnerschaft && Datum.lt antragAm zweitausendzehn) then .nichtInKraft
   else AustrianLawLean.JN.Pflegschaftszustaendigkeit.kette [antragsteller, gegner]
 
 /-- § 114a Abs 2 und 3: Ist ein solches Verfahren in erster Instanz anhängig, ist dieses Gericht auch für weitere Anträge zuständig
@@ -165,9 +179,10 @@ def eheGerichtsbarkeit (vorrang : Bool) (parteiOesterreicher parteiAufenthaltInl
     else .nichtNachDiesemAbsatz
 
 theorem jnAnerkennungKette :
-    anerkennungsgericht ⟨2026, 1, 1⟩ [1] [2] = .sprengel [1] ∧ anerkennungsgericht ⟨2026, 1, 1⟩ [] [2] = .sprengel [2] ∧
-      anerkennungsgericht ⟨2026, 1, 1⟩ [] [] = .innereStadtWien ∧ anerkennungsgericht ⟨2009, 12, 31⟩ [1] [2] = .nichtInKraft ∧
-      anerkennungsgericht ⟨2010, 1, 1⟩ [1] [2] = .sprengel [1] ∧
+    anerkennungsgericht ⟨2026, 1, 1⟩ false [1] [2] = .sprengel [1] ∧ anerkennungsgericht ⟨2026, 1, 1⟩ false [] [2] = .sprengel [2] ∧
+      anerkennungsgericht ⟨2026, 1, 1⟩ false [] [] = .innereStadtWien ∧ anerkennungsgericht ⟨2009, 12, 31⟩ false [1] [2] = .sprengel [1] ∧
+      anerkennungsgericht ⟨2001, 2, 28⟩ false [1] [2] = .nichtInKraft ∧ anerkennungsgericht ⟨2001, 3, 1⟩ false [1] [2] = .sprengel [1] ∧
+      anerkennungsgericht ⟨2009, 12, 31⟩ true [1] [2] = .nichtInKraft ∧ anerkennungsgericht ⟨2010, 1, 1⟩ true [1] [2] = .sprengel [1] ∧
       angelegenheitenGericht ⟨2009, 12, 31⟩ ⟨false, [3], [3], []⟩ = none ∧
       angelegenheitenGericht ⟨2010, 1, 1⟩ ⟨false, [3], [3], []⟩ = some (.sprengel [3]) := by decide
 

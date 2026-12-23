@@ -1787,7 +1787,7 @@
 | [`JN/Handelssachen.lean`](AustrianLawLean/JN/Handelssachen.lean) | §§ 51 bis 53 JN, OGH RS0046402, RS0113977, RS0046419, RS0123482, RS0133066, RS0132507 | `jn51_unternehmen_beklagt`, `jn52_bezirksgericht_fuer_handelssachen`, `jn53_schutzrechte` |
 | [`JN/InlaendischeGerichtsbarkeit.lean`](AustrianLawLean/JN/InlaendischeGerichtsbarkeit.lean) | §§ 27a und 28 JN, OGH RS0118239, RS0114392 | `z1_bleibt_trotz_abs3`, `oertliche_zustaendigkeit_sperrt` |
 | [`JN/Instanzenzug.lean`](AustrianLawLean/JN/Instanzenzug.lean) | §§ 1 bis 4 JN, OGH RS0045474, RS0041525 | `ersteInstanz_beschraenkt`, `handelsRechtsmittel_nurBezeichneteUrteile` |
-| [`JN/Kraftloserklaerung.lean`](AustrianLawLean/JN/Kraftloserklaerung.lean) | § 115 JN, OGH RS0045955 | `jnKraftlosZustaendigkeit` |
+| [`JN/Kraftloserklaerung.lean`](AustrianLawLean/JN/Kraftloserklaerung.lean) | § 115 JN, OGH RS0045955 | `jnKraftlosZustaendigkeit`, `jnKraftlosUebergang2019` |
 | [`JN/Laienrichter.lean`](AustrianLawLean/JN/Laienrichter.lean) | §§ 15 bis 18 JN | `verweis_z6_leer`, `altersgrenze_kein_amtsverlust` |
 | [`JN/Pflegschaftszustaendigkeit.lean`](AustrianLawLean/JN/Pflegschaftszustaendigkeit.lean) | §§ 108 bis 112 JN, OGH RS0047944, RS0046068, RS0046164 | `jnPflegschaftKette`, `jnUebertragungWirksam` |
 | [`JN/Rechtshilfe.lean`](AustrianLawLean/JN/Rechtshilfe.lean) | §§ 36 bis 40 JN, OGH RS0046183, RS0040593, RS0046235, RS0046210, RS0133820, RS0046197 | `jn36_beweisersuchen`, `jn39_abweichung_nur_dann` |

@@ -23,8 +23,13 @@ Zitate:
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
-**Seit wann.** Die drei Paragraphen gelten in dieser Fassung seit 1. Mai 1983; für Klagen davor ist nichts berechnet (frühere Wortlaute
-nicht gelesen).
+**Seit wann.** Die drei Paragraphen stammen aus RGBl. Nr. 111/1895; im RIS beginnt ihre Fassung am 1. Mai 1983. Die Rechtsprechung
+wendet § 99 auch vor diesem Tag an (RS0046756, RS0046728). Für Klagen davor ist die Antwort `offen`: die früheren Wortlaute stehen nicht
+im RIS und sind nicht gelesen.
+
+Gegen Beklagte mit Wohnsitz oder Sitz in einem Mitgliedstaat der Europäischen Union geht in der Regel EU-Recht vor; § 99 steht dann
+nicht offen. Er gilt nur, wo die unionsrechtliche Zuständigkeit nicht greift (OGH 3Ob221/15v: dort begründet § 99 die Zuständigkeit
+»Mangels Anwendbarkeit des Art 3 Abs 1 EuGVVO«, Fassung 2000).
 
 ## Rechtsprechung
 
@@ -53,7 +58,9 @@ vorbereitet, die weiteren nach Stichwort überflogen). Nicht abgefragt: VwGH und
 
 ## Befunde
 
-* § 97 rechnet 90 Tage ab der letzten Lieferung oder Leistung; vor 2000 ist offen.
+* § 97 rechnet 90 Tage ab der letzten Lieferung oder Leistung; vor 2000 ist offen. Klagen vor dem 1. Mai 1983 sind bei §§ 97 bis 99 offen.
+* § 99 ist gegen Beklagte mit Wohnsitz oder Sitz in der Europäischen Union in der Regel nicht anwendbar; der Vorbehalt ist Eingabe
+  `vorrang` (bei Abs 1 und bei Abs 3).
 * § 99 Abs 1 Satz 2 begrenzt nur den Gerichtsstand des Vermögens, nicht den des in Anspruch genommenen Gegenstands.
 
 ## Annahmen
@@ -78,10 +85,11 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.JN.WahlgerichtsstandNetzUndReise (Angebot angebotBei)
 open AustrianLawLean.WGG.UebergangBestand (fristBis)
 
-/-- Erster Tag der geltenden Fassungen der §§ 97 bis 99. -/
+/-- Erster Tag der im RIS geführten Fassungen der §§ 97 bis 99. -/
 def stand83 : Datum := ⟨1983, 5, 1⟩
 
-def seit83 (klageAm : Datum) (a : Angebot) : Angebot := if Datum.lt klageAm stand83 then .nichtInKraft else a
+/-- Vor `stand83` sind die früheren Wortlaute nicht gelesen: offen. -/
+def seit83 (klageAm : Datum) (a : Angebot) : Angebot := if Datum.lt klageAm stand83 then .offen else a
 
 /-! ## §§ 97 und 98 -/
 
@@ -135,7 +143,8 @@ theorem jnForderungArt :
 
 theorem jnSchifferAufenthalt :
     schifferGerichtsstand true .ja ⟨2026, 1, 1⟩ [2] = .gerichte [2] ∧ schifferGerichtsstand false .ja ⟨2026, 1, 1⟩ [2] = .keiner ∧
-      schifferGerichtsstand true .ja ⟨1983, 4, 30⟩ [2] = .nichtInKraft := by decide
+      schifferGerichtsstand true .ja ⟨1983, 4, 30⟩ [2] = .offen ∧
+      schifferGerichtsstand true .ja ⟨1983, 5, 1⟩ [2] = .gerichte [2] := by decide
 
 /-! ## § 99 -/
 
@@ -180,10 +189,13 @@ def vermoegensGerichtsstand (klageAm : Datum) (l : Vermoegenslage) : Angebot :=
         else angebotBei l.vermoegensrechtlich mitVermoegen.eraseDups
 
 /-- § 99 Abs 3: Ausländische Anstalten, Vermögensmassen, Gesellschaften, Genossenschaften und Vereine auch am Ort der ständigen
-Vertretung oder des betrauten Organs; wie RS0046914 nur ohne allgemeinen Gerichtsstand im Inland.
+Vertretung oder des betrauten Organs; wie RS0046914 nur ohne allgemeinen Gerichtsstand im Inland. `vorrang`: Unionsrecht oder ein
+Übereinkommen regelt die Frage (bei einem Gebilde mit Sitz in der Europäischen Union in der Regel).
 @key 10001697/p99/abs3 -/
-def auslaendischesGebilde (klageAm : Datum) (auslaendisch allgemeinImInland : Bool) (vertretung organ : List Nat) : Angebot :=
-  seit83 klageAm <| if auslaendisch && !allgemeinImInland then angebotBei .ja (vertretung ++ organ).eraseDups else .keiner
+def auslaendischesGebilde (klageAm : Datum) (auslaendisch allgemeinImInland vorrang : Bool) (vertretung organ : List Nat) : Angebot :=
+  seit83 klageAm <|
+    if vorrang then .nachVorrangigemRecht
+    else if auslaendisch && !allgemeinImInland then angebotBei .ja (vertretung ++ organ).eraseDups else .keiner
 
 /-- § 99 Abs 4: Bei Seeschiffen und Seefahrten gilt der inländische Heimathafen als Ort des Vermögens.
 @key 10001697/p99/abs4 -/
@@ -209,7 +221,7 @@ theorem jnVermoegenVorrangUndAllgemein :
       vermoegensGerichtsstand ⟨2026, 1, 1⟩ { lage [] [3] .nein with ausschliesslicher := .ja } = .keiner ∧
       vermoegensGerichtsstand ⟨2026, 1, 1⟩ { lage [] [3] .nein with ausschliesslicher := .offen } = .offen ∧
       vermoegensGerichtsstand ⟨2026, 1, 1⟩ { lage [] [3] .offen with vermoegensrechtlich := .nein } = .keiner ∧
-      vermoegensGerichtsstand ⟨1983, 4, 30⟩ (lage [] [3] .nein) = .nichtInKraft ∧
+      vermoegensGerichtsstand ⟨1983, 4, 30⟩ (lage [] [3] .nein) = .offen ∧
       vermoegensGerichtsstand ⟨1983, 5, 1⟩ (lage [] [3] .nein) = .gerichte [3] := by decide
 
 theorem jnOrtDerForderung :
@@ -217,9 +229,11 @@ theorem jnOrtDerForderung :
       ortDerForderung [] [] none = [] := by decide
 
 theorem jnAuslandsgebildeUndSchiff :
-    auslaendischesGebilde ⟨2026, 1, 1⟩ true false [1] [2] = .gerichte [1, 2] ∧
-      auslaendischesGebilde ⟨2026, 1, 1⟩ false false [1] [2] = .keiner ∧
-      auslaendischesGebilde ⟨2026, 1, 1⟩ true true [1] [2] = .keiner ∧ ortSeeschiff true [7] [3] = [7] ∧ ortSeeschiff false [7] [3] = [3] ∧
+    auslaendischesGebilde ⟨2026, 1, 1⟩ true false false [1] [2] = .gerichte [1, 2] ∧
+      auslaendischesGebilde ⟨2026, 1, 1⟩ false false false [1] [2] = .keiner ∧
+      auslaendischesGebilde ⟨2026, 1, 1⟩ true true false [1] [2] = .keiner ∧
+      auslaendischesGebilde ⟨2026, 1, 1⟩ true false true [1] [2] = .nachVorrangigemRecht ∧
+      auslaendischesGebilde ⟨1983, 4, 30⟩ true false true [1] [2] = .offen ∧ ortSeeschiff true [7] [3] = [7] ∧ ortSeeschiff false [7] [3] = [3] ∧
       ortSeeschiff true [] [3] = [3] := by decide
 
 end AustrianLawLean.JN.VermoegensGerichtsstand
