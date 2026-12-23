@@ -57,6 +57,13 @@ theorem frage_bettgitter_heimhelferin :
   decide
 
 open HeimAufG.Freiheitsbeschraenkung in
+/-- **Frage:** Im selben Pflegeheim will eine Ärztin selbst anordnen, dass das Bettgitter hochgezogen wird, als rein pflegerische Maßnahme ohne Zusammenhang mit einer ärztlichen Behandlung. Darf sie das? **Antwort:** Nein. Für Maßnahmen im Rahmen der Pflege ist nur die betraute Pflegeperson des gehobenen Dienstes befugt (§ 5 Abs 1 Z 2 HeimAufG;
+    ErläutRV 601 BlgNR XXIV. GP 20 f; im RIS (Justiz, `HeimAufG §5`) wurde keine Entscheidung zu einem Arzt gefunden). Macht dagegen eine ärztlich angeordnete Maßnahme die Beschränkung unmittelbar notwendig, etwa ein Sitzgurt bei starker Sedierung, ordnet ein Arzt an (Z 1). -/
+theorem frage_bettgitter_aerztin :
+    anordnungsbefugt .pflege .arzt = false ∧ anordnungsbefugt .aerztlichVorbehalten .arzt = true := by
+  decide
+
+open HeimAufG.Freiheitsbeschraenkung in
 /-- **Frage:** Ein Mann mit einer geistigen Behinderung, aber ohne psychische Krankheit, gefährdet sich ernstlich und erheblich und kann nicht anders geschützt werden. Kann er in der psychiatrischen Abteilung untergebracht werden? Und
     in seinem Heim in der Freiheit beschränkt? **Antwort:** Nein, in der psychiatrischen Abteilung nicht: Das Unterbringungsgesetz verlangt eine psychische Krankheit, eine geistige Behinderung allein genügt nicht (§ 3 Z 1 UbG, OGH RS0075908). Im Heim ja: Dort genügt
     nach § 4 Z 1 HeimAufG eine psychische Krankheit oder eine geistige Behinderung; die Freiheitsbeschränkung ist dort bei Unerlässlichkeit, Angemessenheit und ohne Möglichkeit anderer Maßnahmen zulässig (mit Anordnung durch eine befugte Person; das Gericht überprüft sie auf Antrag). -/
