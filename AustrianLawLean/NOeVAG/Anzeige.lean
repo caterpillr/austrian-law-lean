@@ -62,7 +62,7 @@ Inkrafttreten von § 8 Abs 2 und 3 und § 14 Abs 1 Z 8a (2018), nicht die modell
   später als die Anmeldefrist, also näher am Veranstaltungsbeginn (`nachreichung_spaeter_als_anmeldung`).
 * **Grenzen beidseitig:** 28 Tage bei der Gemeinde, 56 Tage bei den übrigen Stellen (`gemeinde_frist_grenze`,
   `bezirk_frist_grenze`, `landesregierung_frist_grenze`).
-* **Endet die Rückrechnung an einem freien Tag, bleibt der letzte Tag offen.** Ein Nein gibt es erst nach dem rechnerischen
+* **Endet die Rückrechnung an einem freien Tag, ist am Beispiel vom vorangehenden nicht freien Tag bis zum rechnerischen Tag offen.** Ein Nein gibt es erst nach dem rechnerischen
   Tag (`anmeldung_am_nein_iff`), ein Ja nie nach ihm (`anmeldung_am_ja`); Grenzfall: `anmeldung_am_samstag`.
 
 ## Annahmen und Lesarten
@@ -76,7 +76,7 @@ Inkrafttreten von § 8 Abs 2 und 3 und § 14 Abs 1 Z 8a (2018), nicht die modell
    Beginn zurückgerechneten Fristen spiegelbildlich wirkt, sagt der Text nicht. `anmeldungRechtzeitig` zählt nur die Tage.
    Mit Kalenderdaten rechnen `anmeldungRechtzeitigAm` und `nachreichungRechtzeitigAm`: Sie antworten dort `offen`
    (`Grundlagen.Fristende`, `Fristfunktion.rueckwaertsBehoerde`, Annahme 11). Verglichen wird der Tag des Einlangens;
-   § 33 Abs 3 AVG (Postlauf) ist nicht modelliert.
+   § 33 Abs 3 AVG (Postlauf) und § 13 AVG (Einbringen außerhalb der Amtsstunden) sind nicht modelliert.
 3. **Tatsachen als Eingabe:** Die Eingabe-Felder (Gemeinden, Bezirke, Besucherzahl, Tanz mit Schaumstoffen,
    Motorsport, Freizeitpark, Musikfestival) sind Pflichtfelder ohne Voreinstellung.
 
@@ -162,7 +162,8 @@ def nachreichungsfristTage : Stelle → Nat
   | .gemeinde => 14
   | _ => 28
 
-/-- § 4 Abs 2: Kommt die Anmeldung `tage` Tage vor Beginn bei der Stelle an, ist sie rechtzeitig. -/
+/-- § 4 Abs 2, nur die Zählung der Tage: Kommt die Anmeldung `tage` Tage vor Beginn bei der Stelle an, reicht die Zahl. Ob der
+rechnerische letzte Tag ein freier Tag ist, sieht diese Funktion nicht; mit Kalenderdaten: `anmeldungRechtzeitigAm`. -/
 def anmeldungRechtzeitig (s : Stelle) (tage : Nat) : Bool :=
   decide (anmeldefristTage s ≤ tage)
 
@@ -221,12 +222,14 @@ theorem anmeldung_am_ja (s : Stelle) (beginn eingelangt : Datum) (h : anmeldungR
 
 /-- **Freier Tag am Ende der Rückrechnung:** Die Veranstaltung beginnt am Samstag, 12. 6. 2027; 28 Tage davor ist Samstag, der
 15. 5. 2027. Anmeldung bei der Gemeinde am Freitag, 14. 5.: `ja`; am 15. 5.: `offen`; am 16. 5.: `nein`. Ebenso die
-Nachreichung zwei Wochen vor Samstag, 29. 5. 2027. -/
+Nachreichung zwei Wochen vor Samstag, 29. 5. 2027 (14. 5. `ja`, 15. 5. `offen`, 16. 5. `nein`). -/
 theorem anmeldung_am_samstag :
     anmeldungRechtzeitigAm .gemeinde ⟨2027, 6, 12⟩ ⟨2027, 5, 14⟩ = .ja ∧
       anmeldungRechtzeitigAm .gemeinde ⟨2027, 6, 12⟩ ⟨2027, 5, 15⟩ = .offen ∧
       anmeldungRechtzeitigAm .gemeinde ⟨2027, 6, 12⟩ ⟨2027, 5, 16⟩ = .nein ∧
-      nachreichungRechtzeitigAm .gemeinde ⟨2027, 5, 29⟩ ⟨2027, 5, 15⟩ = .offen := by
+      nachreichungRechtzeitigAm .gemeinde ⟨2027, 5, 29⟩ ⟨2027, 5, 14⟩ = .ja ∧
+      nachreichungRechtzeitigAm .gemeinde ⟨2027, 5, 29⟩ ⟨2027, 5, 15⟩ = .offen ∧
+      nachreichungRechtzeitigAm .gemeinde ⟨2027, 5, 29⟩ ⟨2027, 5, 16⟩ = .nein := by
   decide +kernel
 
 example : (⟨2027, 5, 16⟩ : Datum).toTag > (⟨2027, 6, 12⟩ : Datum).toTag - anmeldefristTage .gemeinde :=

@@ -206,9 +206,11 @@ def einstellungAbs4Rechtzeitig (anzeige einstellung : Datum) : Wertung :=
 
 /-- **Monatsende (Beispiel):** Für die Einstellung am 28. Februar 2027 ist eine Anzeige am 30. November 2026 offen (vorwärts gerechnet
     reicht sie, rückwärts wäre der 28. November der letzte Tag), eine am 27. November 2026 rechtzeitig und eine am 1. Dezember 2026
-    verspätet. -/
+    verspätet. Der 28. November 2026 ist ein Samstag, eine
+    Anzeige an diesem Tag ist darum offen. -/
 theorem einstellung_monatsende :
     einstellungAbs4Rechtzeitig ⟨2026, 11, 30⟩ ⟨2027, 2, 28⟩ = .offen ∧
+      einstellungAbs4Rechtzeitig ⟨2026, 11, 28⟩ ⟨2027, 2, 28⟩ = .offen ∧
       einstellungAbs4Rechtzeitig ⟨2026, 11, 27⟩ ⟨2027, 2, 28⟩ = .ja ∧
       einstellungAbs4Rechtzeitig ⟨2026, 12, 1⟩ ⟨2027, 2, 28⟩ = .nein := by
   decide +kernel

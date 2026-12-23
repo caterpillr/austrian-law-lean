@@ -201,7 +201,9 @@ theorem ktn_altbewilligung_grenze :
 /-- § 8 Abs 2 lit d Z 1 K-PRG: „einen Tag vor Ausübung“. Eingaben: der Tag der Ausübung und der Tag der Bekanntgabe. Das ist eine
 zurückgerechnete Frist gegenüber dem Bürgermeister und der Behörde: das rechnerische Ende ist der Tag vor der Ausübung; fällt es auf
 einen nach § 33 Abs 2 AVG freien Tag, ist offen, ob es auf den vorangehenden nicht freien Tag rückt
-(`Fristfunktion.rueckwaertsBehoerde`; der Samstag zählt hier als freier Tag). Das Gesetz nennt keine Obergrenze, früher ist immer rechtzeitig. -/
+(`Fristfunktion.rueckwaertsBehoerde`; der Samstag zählt hier als freier Tag). Das Gesetz nennt keine Obergrenze, früher ist immer rechtzeitig.
+Lesart: „einen Tag vor“ heißt spätestens am Vortag. Verglichen wird der Tag des Einlangens; § 33 Abs 3 AVG (Postlauf) und § 13 AVG
+(Einbringen außerhalb der Amtsstunden) sind nicht modelliert. -/
 def meldungRechtzeitig (ausuebung bekanntgabe : Datum) : Wertung :=
   (Fristende.Fristfunktion.rueckwaertsBehoerde.ende (Fristende.argKalender .offen) (ausuebung.toTag - 1)).rechtzeitig bekanntgabe.toTag
 
