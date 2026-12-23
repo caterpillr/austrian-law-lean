@@ -172,9 +172,9 @@ theorem frage_tirol_nach_einziehung (b : Option (Bemessung .litA)) :
 
 open AustrianLawLean.KtnFischG in
 /-- **Frage:** Heute ist mein 14. Geburtstag, und ich beantrage in Kärnten die Jahresfischerkarte ohne Zustimmung meiner
-Eltern. Wird sie nach § 27 lit a oder b verweigert? **Antwort:** Offen. Nach der Konvention des Repos ist das 14. Lebensjahr am
-Geburtstag schon vollendet (lit b verweigert dann nicht mehr), nach VwGH 84/03/0354 erst mit dem Ende des Tages (lit b
-verweigert dann noch); das Modell entscheidet das nicht. -/
+Eltern. Wird sie nach § 27 lit a oder b verweigert? **Antwort:** Offen. Nach einer Lesart (VwGH 95/08/0240) ist das 14. Lebensjahr am
+Geburtstag schon vollendet, dann wird die Karte nicht mehr verweigert; nach der anderen (VwGH 84/03/0354) erst mit dem Ende
+des Tages, dann heute noch. Zum Kärntner Gesetz ist das nicht entschieden. Ab morgen steht lit b nicht mehr entgegen. -/
 theorem frage_kaernten_vierzehnter_geburtstag (geb : Datum) :
     litABVerweigernW geb (Datum.geburtstag geb 14) false = .offen := by
   cases h : (ktnVorStand (Datum.geburtstag geb 14) || Datum.lt (Datum.geburtstag geb 14) geb)
