@@ -1657,6 +1657,7 @@ import AustrianLawLean.Fragen.Landespolizeistrafrecht
 import AustrianLawLean.Fragen.LandesProstitution
 import AustrianLawLean.Fragen.Landesumlagen
 import AustrianLawLean.Fragen.LandesVeranstaltungen
+import AustrianLawLean.Fragen.LandesVeranstaltungenRest
 import AustrianLawLean.Fragen.Landesverfassungen
 import AustrianLawLean.Fragen.Landtagswahl
 import AustrianLawLean.Fragen.Lebensalter
@@ -2705,6 +2706,7 @@ import AustrianLawLean.SbgPFG.Foerderung
 import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ersatz
 import AustrianLawLean.SbgStrG.Bauabstand
+import AustrianLawLean.SbgVAG.Anmeldung
 import AustrianLawLean.SbgWFG.Foerderungswerber
 import AustrianLawLean.SchaumwStG.Aufhebung
 import AustrianLawLean.SchBG.Anspruch
@@ -3157,6 +3159,7 @@ import AustrianLawLean.TirOBG.Bewilligung
 import AustrianLawLean.TirOBG.Strafen
 import AustrianLawLean.TirSG.Sammlung
 import AustrianLawLean.TirStrG.Bauabstand
+import AustrianLawLean.TirVAG.Anmeldung
 import AustrianLawLean.TirWFG.Foerderungswerber
 import AustrianLawLean.TJG.Querschnitt
 import AustrianLawLean.TKBG.Besuchspflicht
@@ -3410,6 +3413,7 @@ import AustrianLawLean.VbgKJG.Querschnitt
 import AustrianLawLean.VbgPFG.Foerderung
 import AustrianLawLean.VbgSG.Sammlung
 import AustrianLawLean.VbgStrG.Bauabstand
+import AustrianLawLean.VbgVAG.Bewilligung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Ruecktritt

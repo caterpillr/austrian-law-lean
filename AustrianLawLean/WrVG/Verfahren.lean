@@ -51,8 +51,8 @@ Modul nicht.
 * **„Personenzahl“ hat mehrere Lesarten** (gleichzeitig, insgesamt, mit den sonst anwesenden Personen): Über 5 000 gleichzeitig ist die
   Veranstaltung nach jeder groß. Liegt nur eine weitere Zahl darüber, bleibt es offen (`gross_offen`, ausgewiesen), und die Entscheidungsfrist reicht vom
   Ende der kurzen bis zum Ende der langen Frist (`beispiel_gross_offen`).
-* **Vorlaufzeiten sind Rückwärtsfristen:** Fällt der rechnerisch letzte Tag auf einen Sonntag oder Feiertag, ist eine Anzeige an
-  diesem Tag offen (am Beispiel eines Sonntags geprüft: `grenze_vorlauf_sonntag`); nach ihm ist sie in jedem Fall verspätet (`zu_spaet_nein`).
+* **Vorlaufzeiten sind Rückwärtsfristen:** Fällt der rechnerisch letzte Tag auf einen Samstag, Sonntag, Feiertag, Karfreitag oder
+  24. Dezember, ist eine Anzeige an diesem Tag (und an den freien Tagen davor) offen (am Beispiel eines Sonntags geprüft: `grenze_vorlauf_sonntag`); nach ihm ist sie in jedem Fall verspätet (`zu_spaet_nein`).
 * **„Erst nach“ genügt allein nicht:** Ohne Eignungsfeststellung bzw. Kenntnisnahme darf nicht durchgeführt werden; mit ihr folgt aus
   diesem Satz noch nicht, dass durchgeführt werden darf (`beispiel_durchfuehrung`, `durchfuehrung_nie_ja`, ausgewiesen).
 
@@ -64,8 +64,10 @@ Modul nicht.
   rückt (§ 33 Abs 2 AVG), sagt das Wr. VG nicht; das Modell gibt beide Tage als Spanne (`fristEnde`). Bei der Prüfung nach § 21 ist
   ebenso offen, ob sich das Ende verschiebt.
 * **Lesart (Vorlauf):** „Spätestens vier Wochen vorher“ und „mindestens eine Woche vorher“ sind zurückgerechnete Fristen
-  (`rechtzeitigVorher`, `Fristende.Fristfunktion.rueckwaerts`: rechnerisch der Tag des Beginns minus 28 bzw. 7 Tage, daneben die
-  Lesart des vorangehenden Werktags); eine Zählregel steht im Gesetz nicht.
+  (`rechtzeitigVorher`, `Fristende.Fristfunktion.rueckwaertsBehoerde`: rechnerisch der Tag des Beginns minus 28 bzw. 7 Tage, daneben die
+  Lesart, dass § 33 Abs 2 AVG spiegelbildlich gilt: der vorangehende Tag, der kein Samstag, Sonntag, Feiertag, Karfreitag oder
+  24. Dezember ist); eine Zählregel steht im Gesetz nicht. Gegenlesart: § 33 Abs 2 AVG gilt nur für verfahrensrechtliche Fristen
+  (VwGH 95/18/0786); dann stünde etwa ein Samstag als Ende fest.
 * **Altbestand (§ 47 Wr. VG, Übergangsbestimmungen; gelesen in der Gesamtfassung vom 20. 12. 2026):** Frühere Eignungsfeststellungen für
   Dauerstätten gelten als generelle Eignungsfeststellung nach § 18 Abs 3, Stätten, die früher keine brauchten, als geeignet (Abs 2 und
   3); für sie kommt damit im Umfang der Feststellung das vereinfachte Verfahren
@@ -164,10 +166,10 @@ def durchfuehrungRegel (v : Verfahren) (eignungRechtskraeftig kenntnisnahme : Bo
   | .vereinfacht => if kenntnisnahme then .offen else .nein
 
 /-- **§ 14 Abs 3, § 15 Abs 3, § 23 Abs 8:** Wahrt die Anzeige am Tag `anzeige` die Vorlaufzeit von `tage` Tagen vor dem Beginn am Tag
-    `beginn`? Zurückgerechnete Frist: `ja` bis zum vorangehenden Werktag des Tages `beginn - tage`, `nein` nach diesem Tag, dazwischen
-    `offen` (siehe Dateikopf). -/
+    `beginn`? Zurückgerechnete Frist gegenüber der Behörde: `ja` bis zum letzten Tag vor oder an `beginn - tage`, der nach § 33 Abs 2 AVG
+    nicht frei ist, `nein` nach dem Tag `beginn - tage`, dazwischen `offen` (siehe Dateikopf). -/
 def rechtzeitigVorherRegel (tage : Nat) (anzeige beginn : Datum) : Wertung :=
-  (Fristende.Fristfunktion.rueckwaerts.ende (Fristende.argKalender .offen) (beginn.toTag - tage)).rechtzeitig anzeige.toTag
+  (Fristende.Fristfunktion.rueckwaertsBehoerde.ende (Fristende.argKalender .offen) (beginn.toTag - tage)).rechtzeitig anzeige.toTag
 
 /-- **§ 14 Abs 3:** vier Wochen, 28 Tage. -/
 def vorlaufMobileAnlage : Nat := 28
@@ -288,10 +290,10 @@ theorem zu_spaet_nein (tage : Nat) (anzeige beginn : Datum) (h : beginn.toTag - 
     rechtzeitigVorherRegel tage anzeige beginn = .nein := by
   unfold rechtzeitigVorherRegel
   simp only [Fristende.Fristfunktion.ende, Fristende.Ende.aus]
-  generalize hw : Fristende.vorangehenderWerktag (Fristende.argKalender .offen) (beginn.toTag - tage) = w
+  generalize hw : Fristende.vorangehenderTagAvg (Fristende.argKalender .offen) (beginn.toTag - tage) = w
   have hle : w ≤ beginn.toTag - tage := by
     rw [← hw]
-    exact Fristende.rueckVerschiebeP_le _ _ _
+    exact Fristende.vorangehenderTagAvg_le _ _
   split
   · rename_i he
     simp only [Fristende.Ende.rechtzeitig, ofBool]
@@ -305,7 +307,7 @@ theorem zu_spaet_nein (tage : Nat) (anzeige beginn : Datum) (h : beginn.toTag - 
 theorem frueher_anzeigen_wahrt (tage : Nat) (a a' beginn : Datum) (hle : toTag a' ≤ toTag a)
     (h : rechtzeitigVorherRegel tage a beginn = .ja) : rechtzeitigVorherRegel tage a' beginn = .ja := by
   unfold rechtzeitigVorherRegel at *
-  generalize Fristende.Fristfunktion.rueckwaerts.ende (Fristende.argKalender .offen) (beginn.toTag - tage) = e at h ⊢
+  generalize Fristende.Fristfunktion.rueckwaertsBehoerde.ende (Fristende.argKalender .offen) (beginn.toTag - tage) = e at h ⊢
   cases e with
   | am t =>
     simp only [Fristende.Ende.rechtzeitig, ofBool] at h ⊢
@@ -347,10 +349,11 @@ theorem grenze_eine_woche :
     rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 2⟩ ⟨2027, 6, 8⟩ = .nein := by decide
 
 set_option maxRecDepth 100000 in
-/-- Beginn am Sonntag, 20. 6. 2027: Der rechnerisch letzte Tag ist Sonntag, 13. 6. Am Samstag, 12. 6., ist die Anzeige rechtzeitig, am
-    Sonntag offen, am Montag, 14. 6., verspätet. -/
+/-- Beginn am Sonntag, 20. 6. 2027: Der rechnerisch letzte Tag ist Sonntag, 13. 6. Am Freitag, 11. 6., ist die Anzeige rechtzeitig, am
+    Samstag, 12. 6., und am Sonntag offen, am Montag, 14. 6., verspätet. -/
 theorem grenze_vorlauf_sonntag :
-    rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 12⟩ ⟨2027, 6, 20⟩ = .ja ∧
+    rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 11⟩ ⟨2027, 6, 20⟩ = .ja ∧
+    rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 12⟩ ⟨2027, 6, 20⟩ = .offen ∧
     rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 13⟩ ⟨2027, 6, 20⟩ = .offen ∧
     rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 14⟩ ⟨2027, 6, 20⟩ = .nein := by decide
 
@@ -417,7 +420,7 @@ set_option maxRecDepth 100000 in
 example : rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 14⟩ ⟨2027, 6, 20⟩ = .nein := zu_spaet_nein _ _ _ (by decide)
 set_option maxRecDepth 100000 in
 example : rechtzeitigVorherRegel vorlaufWoche ⟨2027, 6, 1⟩ ⟨2027, 6, 20⟩ = .ja :=
-  frueher_anzeigen_wahrt _ ⟨2027, 6, 12⟩ _ _ (by decide) grenze_vorlauf_sonntag.1
+  frueher_anzeigen_wahrt _ ⟨2027, 6, 11⟩ _ _ (by decide) grenze_vorlauf_sonntag.1
 
 /-! ## Grenzfälle -/
 
