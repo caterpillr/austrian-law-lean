@@ -1,4 +1,4 @@
-# Review 23. 12. 2026: `UFAEG/Beguenstigte.lean` (B), `UFAEG/Zuwendung.lean` (Z), `Fragen/Alleinerziehende.lean` (F)
+# Review 23. 12. 2026: `UFGAE/Beguenstigte.lean` (B), `UFGAE/Zuwendung.lean` (Z), `Fragen/Alleinerziehende.lean` (F)
 
 ## Klasse 1: falsches Ergebnis
 
@@ -63,8 +63,8 @@ Nicht geprüft: Die Zitate aus ASVG, FLAG, NAG, AsylG und ABGB wurden nur gegen 
 ## Zweite Prüfung (23. 12. 2026): Wortlaut, ErläutRV 503 BlgNR XXVIII. GP, Lean-Aussagen, blinde Nachrechnung
 
 Zwei unabhängige Prüfer (Claude), einer am Gesetz, einer nur an den Lean-Aussagen, eine blinde Nachrechnung von zehn
-Fragen allein aus dem Gesetzestext und eine Gegenlesung an den Materialien. Dateien: `UFAEG/Beguenstigte.lean`,
-`UFAEG/Zuwendung.lean`, `Fragen/Alleinerziehende.lean`.
+Fragen allein aus dem Gesetzestext und eine Gegenlesung an den Materialien. Dateien: `UFGAE/Beguenstigte.lean`,
+`UFGAE/Zuwendung.lean`, `Fragen/Alleinerziehende.lean`.
 
 | Klasse | Fund | Erledigung |
 |---|---|---|

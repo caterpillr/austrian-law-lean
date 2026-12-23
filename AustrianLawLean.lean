@@ -3012,8 +3012,8 @@ import AustrianLawLean.UbG.Fortdauer
 import AustrianLawLean.UbG.Fristen
 import AustrianLawLean.UbG.Kontrolle
 import AustrianLawLean.UbG.Voraussetzungen
-import AustrianLawLean.UFAEG.Beguenstigte
-import AustrianLawLean.UFAEG.Zuwendung
+import AustrianLawLean.UFGAE.Beguenstigte
+import AustrianLawLean.UFGAE.Zuwendung
 import AustrianLawLean.UG.Pruefungen
 import AustrianLawLean.UG.Studienbeitrag
 import AustrianLawLean.UG.Studium

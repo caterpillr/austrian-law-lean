@@ -1,10 +1,17 @@
+import AustrianLawLean.UFGAE.Beguenstigte
+
 /-!
 # Unterstützungsfondsgesetz – Alleinerziehende: Höhe und Einkommen (§§ 5, 6 UFG-AE)
 
 Keine Rechtsauskunft. Siehe README.
 
 Quelle: RIS, Bundesrecht, „Unterstützungsfondsgesetz – Alleinerziehende“, BGBl. I Nr. 44/2026, Fassung vom
-23. 12. 2026 (Abfrage über das RIS, CC BY 4.0). Dokumentnummern: § 5 NOR40278809, § 6 NOR40278810.
+23. 12. 2026 (Abfrage über das RIS, CC BY 4.0). Dokumentnummern: § 5 NOR40278809, § 6 NOR40278810, § 23 NOR40278827.
+
+**Zeitraum:** Das Gesetz gilt seit 1. 7. 2026 (§ 23), und gewährt wird frühestens ab dem Monat des Antrags (§ 9 Abs 2).
+`monatsbetrag` und `zuwendungMonat` rechnen nur die Höhe und prüfen kein Datum; `zuwendungImMonat` gibt für Monate
+ohne Antrag oder vor dem frühesten Beginn keinen Betrag. Die Einkommensgrenze von 2 768 Euro ist der Gesetzesbetrag
+(Stand 23. 12. 2026) und wird jährlich angepasst (§ 6 Abs 3).
 
 Wortlaut, Auszüge:
 - § 5 Abs 1: „in Höhe des halben Richtsatzes für pensionsberechtigte Halbwaisen gemäß § 293 Abs. 1 lit. c sublit. aa
@@ -25,8 +32,10 @@ Entscheidungstexte), jeweils 0 Treffer zum Gesetzesnamen. Das Gesetz gilt seit 1
 
 ## Befunde
 
-* **Einkommensgrenze und Abschmelzung** (`monatsbetrag`): Bis zur Grenze gilt die volle Leistung (ab 10 Euro). Darüber sinkt sie
-  um die Hälfte des Überschusses; ab einem Überschuss in Höhe des doppelten Betrags bleibt nichts.
+* **Einkommensgrenze und Abschmelzung** (`monatsbetrag`, `zuwendungMonat`): Ohne Befreiung nach § 6 Abs 6 gilt bis zur
+  Grenze (Gesetzesbetrag 2 768 Euro, Stand 23. 12. 2026, jährlich angepasst) die volle Leistung (ab 10 Euro); darüber
+  sinkt sie um die Hälfte des Überschusses, ab einem Überschuss in Höhe des doppelten Betrags bleibt nichts. Mit
+  Befreiung (etwa Bezug von Ausgleichszulage oder Sozialhilfe, Befreiung von der Rezeptgebühr) entfällt die Grenze.
 * **Die Mindestgrenze** (`monatsbetrag`): Eine Zuwendung unter 10 Euro entfällt ganz, und zwar nach dem ungerundeten
   Wert: Bei 250 Euro Leistung bleiben bei 480,00 Euro Überschuss genau 10 Euro, bei 480,01 Euro wären es 9,995 Euro,
   also nichts.
@@ -58,15 +67,20 @@ Entscheidungstexte), jeweils 0 Treffer zum Gesetzesnamen. Das Gesetz gilt seit 1
   Das Modell rechnet die Abschmelzung für ein Kind.
 * Starthilfe (§ 5 Abs 2) und Härtefälle (§ 5 Abs 3): Ermessen, nicht modelliert.
 * Der Nachweis (§ 6 Abs 5) und die Auszahlung: nicht modelliert.
-* Befristung (§ 5 Abs 1, § 9 Abs 2) und Teilmonate: `jahresbetrag` rechnet zwölf volle Monate.
+* Das Ende der Befristung (§ 5 Abs 1, § 9 Abs 2; die Höchstdauer steht in `Beguenstigte.befristungZulaessig`) und
+  Teilmonate: `jahresbetrag` rechnet zwölf volle Monate.
+* Die Anrechnung (§ 5 Abs 5): siehe Kopf von `Beguenstigte`.
 * Befreiung nach § 6 Abs 6: Die Tatsache `befreit` ist eine Eingabe; die Liste der Nachweise ist nicht geprüft.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 6 UFG-AE | `monatsbetrag_antiton`, `monatsbetrag_voll`, `zuwendungMonat`
+-- Modultabelle: §§ 5, 6 UFG-AE | `monatsbetrag_antiton`, `monatsbetrag_voll`, `zuwendungMonat`, `zuwendungImMonat`
 
-namespace AustrianLawLean.UFAEG.Zuwendung
+namespace AustrianLawLean.UFGAE.Zuwendung
+
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.UFGAE.Beguenstigte (fruehestensAb)
 
 /-- § 6 Abs 2 Satz 1: Einkommensgrenze, 2 768 Euro monatlich, in Cent, Betrag der Fassung vom 23. 12. 2026. Die
     jährliche Anpassung nach § 6 Abs 3 ist keine Änderung dieser Konstante, sondern eine andere Grenze: Die Funktionen
@@ -92,7 +106,31 @@ def monatsbetrag (grenze leistung einkommen : Nat) : Nat :=
 def zuwendungMonat (befreit : Bool) (grenze leistung einkommen : Nat) : Nat :=
   if befreit = true then mindest leistung else monatsbetrag grenze leistung einkommen
 
+/-- §§ 9 Abs 2, 23: die Höhe für einen Monat (`monat` ist ein beliebiger Tag darin). `none`, wenn kein Antrag gestellt
+    ist oder der Monat vor dem frühesten Beginn (`fruehestensAb`) liegt: Dafür gibt es keine Zuwendung. Die übrigen
+    Voraussetzungen (`Beguenstigte.beguenstigt`), das Ende der Befristung und die Entscheidung des Fonds (kein
+    Rechtsanspruch, § 5 Abs 4) sind damit nicht geprüft. -/
+def zuwendungImMonat (antrag : Option Datum) (monat : Datum) (befreit : Bool) (grenze leistung einkommen : Nat) :
+    Option Nat :=
+  match fruehestensAb antrag with
+  | none => none
+  | some ab => if Datum.lt monat ab then none else some (zuwendungMonat befreit grenze leistung einkommen)
+
 /-! ## Sätze -/
+
+/-- Ohne Antrag gibt es für keinen Monat einen Betrag (§ 9 Abs 1). -/
+theorem ohne_antrag_kein_betrag (monat : Datum) (befreit : Bool) (g l e : Nat) :
+    zuwendungImMonat none monat befreit g l e = none := rfl
+
+/-- Beispiele: Antrag am 23. 12. 2026. Für November 2026 kein Betrag, für Dezember 2026 und Jänner 2027 der Betrag;
+    ein Antrag im März 2026 bringt für Juni 2026 nichts und ab Juli 2026 den Betrag. -/
+example :
+    zuwendungImMonat (some ⟨2026, 12, 23⟩) ⟨2026, 11, 30⟩ false grenzeCent 25000 280000 = none ∧
+    zuwendungImMonat (some ⟨2026, 12, 23⟩) ⟨2026, 12, 1⟩ false grenzeCent 25000 280000 = some 23400 ∧
+    zuwendungImMonat (some ⟨2026, 12, 23⟩) ⟨2027, 1, 15⟩ false grenzeCent 25000 280000 = some 23400 ∧
+    zuwendungImMonat (some ⟨2026, 3, 1⟩) ⟨2026, 6, 30⟩ false grenzeCent 25000 280000 = none ∧
+    zuwendungImMonat (some ⟨2026, 3, 1⟩) ⟨2026, 7, 1⟩ false grenzeCent 25000 280000 = some 23400 ∧
+    zuwendungImMonat (some ⟨2026, 3, 1⟩) ⟨2026, 7, 1⟩ true grenzeCent 25000 280000 = some 25000 := by decide
 
 /-- Bis zur Grenze und mindestens 10 Euro: die volle Leistung. -/
 theorem monatsbetrag_voll (g l e : Nat) (hl : 1000 ≤ l) (he : e ≤ g) : monatsbetrag g l e = l := by
@@ -143,6 +181,9 @@ example : monatsbetrag grenzeCent 25000 280000 = 23400 := by decide
 
 /-- Beispiel mit der Grenze: volle Leistung. -/
 example : monatsbetrag grenzeCent 25000 grenzeCent = 25000 := by decide
+
+/-- Beispiel an der Grenze des Gesetzes (2 768 Euro): bei 10 Euro Leistung dort voll, einen Cent darüber nichts. -/
+example : monatsbetrag grenzeCent 1000 276800 = 1000 ∧ monatsbetrag grenzeCent 1000 276801 = 0 := by decide
 
 /-! ## Höhe pro Jahr (§ 5 Abs 1) -/
 
@@ -226,4 +267,4 @@ example :
     zuwendungMonat false grenzeCent 25000 280000 = 23400 ∧ zuwendungMonat true grenzeCent 999 0 = 0 ∧
     zuwendungMonat true grenzeCent 1000 0 = 1000 := by decide
 
-end AustrianLawLean.UFAEG.Zuwendung
+end AustrianLawLean.UFGAE.Zuwendung
