@@ -15,6 +15,13 @@ Zusammenhang aus; das ist dort als Modellentscheidung ausgewiesen und stützt si
 Verwaltungsgesetzen. Dieses Modul stellt daneben Rechtssätze des OGH, die **in beide Richtungen** zeigen. Es ändert `zulaessige` nicht.
 Gesichtet sind dazu auch die Texte der ersten 100 von 202 Treffern zur Norm ‚ABGB §6‘ ohne Suchworte.
 
+## Geltungsbeginn
+
+§§ 6 und 7 ABGB gehören zur Stammfassung des ABGB (JGS Nr. 946/1811). Das Modell bildet keine Fassung des Gesetzes für einen
+Stichtag ab, sondern Rechtssätze im Stand der RIS-Abfrage vom 23. Dezember 2026; es hat deshalb keine Zeiteingabe. Ab wann ein
+Rechtssatz oder Beisatz gilt (etwa T2 aus der Entscheidung vom 13. 7. 2007), wird nicht modelliert. Für Entscheidungen vor
+diesem Stand sagt das Modell nichts. Übergangsbestimmungen wurden nicht gelesen.
+
 ## Rechtsprechung
 
 * **OGH RS0008765** (13 Entscheidungen, Stammentscheidung 10 ObS 126/88): »Daß selbst der eindeutige Gesetzeswortlaut keine unübersteigbare Grenze juristischer Argumentation darstellt, beweist die in § 7 ABGB ausdrücklich angeordnete Analogie, die den Wortlaut des Gesetzes stets hinter sich läßt.«
