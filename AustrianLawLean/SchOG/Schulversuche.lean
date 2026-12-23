@@ -45,7 +45,9 @@ Privatschulen mit Öffentlichkeitsrecht zusammen zu zählen.‘ (Wortlaut samt S
 gezählt werden Klassen mit Schulversuch, nicht alle Klassen der Schulen mit Schulversuch; jede Klasse einmal, gleich welche und wie
 viele Versuche in ihr laufen; öffentliche Schulen und Privatschulen mit Öffentlichkeitsrecht in einer Summe. Das ist eine **Lesart nach
 den Materialien**, keine Rechtsprechung; die Materialien binden nicht wie der Wortlaut. Nichts sagt die Stelle dazu, wie der gesonderte
-Anteil je Bundesland an Pflichtschulen mit dem bundesweiten Anteil zusammenwirkt; die Bezugsmenge bleibt Eingabe.
+Anteil je Bundesland an Pflichtschulen mit dem bundesweiten Anteil zusammenwirkt; die Bezugsmenge bleibt Eingabe. ‚schulartübergreifend‘
+heißt im Modell: Innerhalb der Bezugsmenge, die Abs 8 nennt, wird nicht nach Schularten getrennt gezählt; die Trennung der
+Pflichtschulen nach Bundesländern hebt das nicht auf.
 
 ## Befunde
 
