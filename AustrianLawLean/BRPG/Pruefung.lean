@@ -90,28 +90,32 @@ siehe unten).
 
 ## Materialien
 
-Gelesen am 23. Dezember 2026; Ausschussberichte nicht gelesen.
+Gelesen am 23. und 24. Dezember 2026; von den Ausschussberichten nur 1580 BlgNR XXV. GP.
 
-* **§ 3 Abs 2, Verweis ‚Abs. 3 Z 2‘** (Issue #1052, zweite Stelle): In der Fassung vom 1. April 2017 (`NOR40173182`)
+* **§ 3 Abs 2, Verweis ‚Abs. 3 Z 2‘** (Issue #1052, zweite Stelle): Bis 1. April 2017 (`NOR40173182`)
   stand dort „Abs. 1 Z 3 bzw. Z 4“. Der Initiativantrag 2017/A XXV. GP (zur Novelle BGBl. I Nr. 47/2017), Begründung ‚Zu Z 2 (§ 3 Abs. 2)‘
   (https://www.parlament.gv.at/dokument/XXV/A/2017/fnameorig_619243.html), beschreibt § 3 Abs 3 Z 2 (Projektarbeit
   statt Klausurarbeit im Fachbereich) und sagt, eine Anrechnung gleichwertiger Projektarbeiten sei bisher nicht
   vorgesehen ‚und soll durch eine Ausweitung des Zitats in § 3 Abs. 2 auch auf die Bestimmung des Abs. 3 Z 2
-  ermöglicht werden.‘ Danach ist der Verweis gewollt, kein Redaktionsfehler. Im Modell ohne Folge: Der Fachbereich ist
+  ermöglicht werden.‘ Der Bericht des Unterrichtsausschusses (AB 1580 BlgNR XXV. GP,
+  https://www.parlament.gv.at/dokument/XXV/I/1580/fnameorig_624392.html) übernimmt diese Begründung wörtlich. Die neue Fassung gilt seit
+  2. April 2017 (§ 12 Abs 13). Danach ist der Verweis gewollt, kein Redaktionsfehler. Im Modell ohne Folge: Der Fachbereich ist
   eine Teilprüfung, gleich in welcher Form (`entfallBerechtigt`).
 * **§ 7 Abs 4, zwei Monate und drei Wiederholungen** (Issue #1053): ErläutRV 682 BlgNR XXV. GP (zur Novelle BGBl. I Nr. 97/2015), ‚Zu Z 6 und 7 (§ 7
   Abs. 4 und § 8a Abs. 5)‘ (https://www.parlament.gv.at/dokument/XXV/I/682/fnameorig_423801.html): ‚Im
   Wiederholungsfall kann bereits nach zwei Monaten angetreten werden (vgl. die analoge Bestimmung des § 16 Abs. 1 der
   Externistenprüfungsverordnung). Es bestehen drei Wiederholungsmöglichkeiten (vgl. § 16 Abs. 1 und 2 der
   Externistenprüfungsverordnung und § 40 Abs. 1 SchUG).‘ § 16 der Externistenprüfungsverordnung (`NOR40253240`,
-  Fassung vom 23. Dezember 2026, nicht die damalige) nennt für die Wiederholung einen Termin, der „nicht weniger als
+  Fassung vom 23. Dezember 2026; Abs 1 Satz 1 und Abs 2 Satz 1 lauteten im September 2015 gleich, `NOR40102353`) nennt für die Wiederholung einen Termin, der „nicht weniger als
   zwei Monate und nicht mehr als vier Monate später liegt“, und nach nicht bestandener Wiederholung „höchstens zwei
   weiteren Wiederholungen“. Das stützt die Zahl drei (vier Antritte). Ob je Teilprüfung gezählt wird, sagen die
-  Erläuterungen nicht ausdrücklich (Annahme 2 stützt sich auf „jeweils“); ab welchem Tag die zwei Monate laufen,
-  sagen weder sie noch § 16 (Annahme 1 bleibt Lesart). § 40 Abs 1 SchUG nicht gelesen.
+  Erläuterungen nicht ausdrücklich (Annahme 2 stützt sich auf „jeweils“). Der dort genannte § 40 Abs 1 SchUG (`NOR40169436`, Fassung vom
+  2. September 2015) zählt so: „höchstens drei Mal zur Wiederholung dieser Teilprüfungen“. Aber ab welchem Tag die zwei Monate laufen,
+  sagen weder die Erläuterungen noch § 16 (Annahme 1 bleibt Lesart).
 * **Frühere Fassung des § 7 Abs 4** (`NOR40100905`, in Kraft bis 31. August 2015): „nach Ablauf von drei Monaten höchstens
   zweimal“. Seit 1. September 2015 (`NOR40173183`) sind es zwei Monate und drei Wiederholungen. Das Modell rechnet
-  die alte Regel nicht; welche Fassung für frühere Antritte gilt (Übergangsrecht), ist nicht geprüft.
+  die alte Regel nicht. Übergangsrecht, § 12 Abs 11 (`NOR40275532`): „§ 7 Abs. 4 und § 8a Abs. 5 gelten für Prüfungen, die ab diesem Zeitpunkt abgelegt
+  wurden“, also ab 1. September 2015. Ob Fehlversuche davor auf die drei Wiederholungen zählen, sagt der Satz nicht (offen).
 
 ## Befunde
 

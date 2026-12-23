@@ -48,14 +48,14 @@ mit dem geltenden Wortlaut geschlossen. Die Suche nach Rechtsprechung steht in `
   Regierungsvorlage 1981 für beide Beihilfen zieht wie die Hauptlesart des Moduls `Hoehe` einmal ab, nicht wie
   `jeVoll`. Für die heutigen Beträge sagt `summe_beide_einmal` (Lesart `jeZurHaelfte`): Die beiden Beihilfen vor Rundung und Abschneiden bei 0
   ergeben zusammen die beiden Grundbeträge plus Erhöhungen minus **einmal** die Verminderungen.
-* **Offen bleibt, ob einmal die Summe oder jede Beihilfe für sich gerundet wird (`gesamt_hoechstens_ein_euro`,
-  `beide_richtungen_ein_euro`, `rundung_1981_beispiel_a`):** `Hoehe` rundet jede Beihilfe für sich (§ 9 Abs 3,
-  § 11 Abs 4: „jeweils“). Gegenüber einer einmal gerundeten Summe macht das, solange keine der beiden rechnerisch
-  negativ ist, höchstens 1 Euro aus, in beide Richtungen. Beispiel A der Materialien nennt 10 200 S; die damalige
+* **Gerundet wird jede Beihilfe für sich, das Beispiel der Materialien passt dazu nicht (`gesamt_hoechstens_ein_euro`,
+  `beide_richtungen_ein_euro`, `rundung_1981_beispiel_a`):** So der Wortlaut (§ 9 Abs 3, § 11 Abs 4: „jeweils“), so rechnet `Hoehe`. Zum
+  Vergleich: Wird die Verminderung beiden zusammen nur einmal abgezogen (`jeZurHaelfte`) und ist keine der beiden
+  rechnerisch negativ, weicht eine einmal gerundete Summe davon höchstens 1 Euro ab, in beide Richtungen. Beispiel A der Materialien nennt 10 200 S; die damalige
   Rundung je Beihilfe hätte 4 200 + 5 900 = 10 100 S ergeben. Das Beispiel wendet die Rundung also nicht je Hälfte an.
   Ist eine der beiden rechnerisch negativ, gehen die Summenrechnung der Vorlage und das Abschneiden je Beihilfe
-  weiter auseinander (`gesamt_weicht_mehr_ab`, `SchBG/Hoehe.lean`, Annahme 1); diesen Fall zeigen die Beispiele
-  nicht.
+  weiter auseinander (`gesamt_weicht_mehr_ab`, `SchBG/Hoehe.lean`, Annahme 1). Ob der negative Rest die andere
+  Beihilfe mindert, bleibt offen; diesen Fall zeigen die Beispiele nicht.
 
 ## Geltungsbeginn
 
@@ -96,12 +96,13 @@ theorem summe_beide (b : Betraege) (f : Fall) :
 
 /-- **Satz (Lesart `jeZurHaelfte`, wie Beispiel A der Materialien):** Für jede Betragstabelle und jeden Fall mit
     beiden Beihilfen wird von beiden zusammen (vor Rundung und Abschneiden bei 0) die Verminderung genau einmal
-    abgezogen. -/
+    abgezogen. (ausgewiesen: folgt aus der Definition) -/
 theorem summe_beide_einmal (b : Betraege) (f : Fall) (h : f.art = .beide .jeZurHaelfte) :
     verdoppelt b f .schul + verdoppelt b f .heim = 2 * (gesamtgrundbetrag b f - verminderungen b f) := by
   rw [summe_beide, h]; simp [verminderungsFaktor]
 
-/-- **Satz (Lesart `jeVoll`):** Dort wird sie (vor Rundung und Abschneiden bei 0) genau zweimal abgezogen. -/
+/-- **Satz (Lesart `jeVoll`):** Dort wird sie (vor Rundung und Abschneiden bei 0) genau zweimal abgezogen.
+    (ausgewiesen: folgt aus der Definition) -/
 theorem summe_beide_zweimal (b : Betraege) (f : Fall) (h : f.art = .beide .jeVoll) :
     verdoppelt b f .schul + verdoppelt b f .heim = 2 * (gesamtgrundbetrag b f - 2 * verminderungen b f) := by
   rw [summe_beide, h]; rfl

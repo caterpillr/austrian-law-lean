@@ -16,7 +16,10 @@
       "dateien": [
         "AustrianLawLean/BRPG/Pruefung.lean"
       ],
-      "notiz": "nur zu BRPG § 7 Abs 4 zitiert (§ 1 Abs 3 BRPG, ErläutRV 682 XXV. GP), nicht modelliert"
+      "notiz": "nur zu BRPG § 7 Abs 4 zitiert (§ 1 Abs 3 BRPG, ErläutRV 682 XXV. GP), nicht modelliert",
+      "historisch": [
+        "NOR40102353"
+      ]
     }
   ]
 }
