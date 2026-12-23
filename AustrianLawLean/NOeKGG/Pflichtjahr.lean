@@ -61,12 +61,14 @@ Abgefragt am 5. Dezember 2026: `ris.py judikatur "Kindergartengesetz"` und `"Kin
 einschränken, die Abfrage ist daher nicht auf Niederösterreich beschränkt. Keine Rechtsprechung
 gefunden; alles hier ist Wortlaut. Zum Schulbeginn bei Geburtstag am 1. September deckt sich die
 Annahme mit einer Veröffentlichung des Amtsportals oesterreich.gv.at (keine Rechtsnorm; siehe
-`SchPflG/Schulpflicht.lean`, Issue 80). Materialien zu § 19a (‚inklusive‘) wurden nicht gelesen.
+`SchPflG/Schulpflicht.lean`, Issue 80). Materialien (Issue #80, Stand 23. 12. 2026): Der Motivenbericht
+Ltg.-298/K-4-2009 zur Einführung des § 19a und die ErläutRV 1494 BlgNR XXVII. GP zur 15a-Vereinbarung sind gelesen
+(Fundstellen in `NOeKGG/Anschluss.lean`, Abschnitt Materialien); zur heutigen Wendung ‚inklusive‘ wurden keine
+Materialien gefunden.
 Abgefragt (Issue #80, Stand 9. 12. 2026): Volltextsuche der RIS-OGD-API in Vwgh, Vfgh und Lvwg zu Schulpflicht mit
 Geburtstag am 1. September: keine Treffer zu § 2 SchPflG (nur LVwG Tirol, Geschäftszahl LVwG-2024/32/0517-6, § 24 Abs 4,
 Volksschule nicht besucht; Bvwg-Treffer nach den Geschäftszahlen Fremdenrecht, nicht gelesen). Die 15a-Vereinbarung ist im RIS als Gesetzesnummer 20012012
-geführt; deren Erläuterungen und die Landtagsmaterialien zu § 19a wurden (parlament.gv.at liefert nur Weiterleitungen,
-landtag-noe.at ist nicht freigegeben) nicht gelesen.
+geführt.
 
 ## Befunde
 

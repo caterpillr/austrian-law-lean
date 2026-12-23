@@ -106,7 +106,9 @@ Abgefragt (Issue #80, Stand 9. 12. 2026): Volltextsuche der RIS-OGD-API mit „S
 sechsten Lebensjahr“ und „Schulpflichtgesetz Vollendung sechstes Lebensjahr 1. September“ in Vwgh, Vfgh, Lvwg und Bvwg:
 keine Entscheidung zu § 2 Abs 1 (einziger Lvwg-Treffer LVwG Tirol LVwG-2024/32/0517-6 betrifft § 24 Abs 4; die Bvwg-Treffer
 nach den Geschäftszahlen Fremdenrecht, nicht gelesen). Erläuterungen zur 15a-Vereinbarung Elementarpädagogik (RIS-Gesetzesnummer 20012012) und
-Landtagsmaterialien zu § 19a NÖ KG nicht erreichbar bzw. nicht freigegeben, daher nicht gelesen.
+Landtagsmaterialien zu § 19a NÖ KG waren damals nicht erreichbar. Seit 23. 12. 2026 gelesen: ErläutRV 1494 BlgNR XXVII. GP zu
+Art. 5 der Vereinbarung und der Motivenbericht Ltg.-298/K-4-2009; sie nennen als Zweck das letzte Jahr vor der
+Schulpflicht, legen § 2 SchPflG aber nicht aus (`NOeKGG/Anschluss.lean`, Abschnitt Materialien).
 
 Zu § 24 Abs 4 (Issue #94, teilweise): Fassungsgeschichte nach RIS: Bis 31. August 2018 war die Verletzung der Pflicht zum
 regelmäßigen Schulbesuch nach § 24 Abs 4 (NOR40163134) „erst nach erfolgloser Durchführung der Maßnahmen gemäß § 25 Abs. 2 bis 6“

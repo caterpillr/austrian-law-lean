@@ -40,11 +40,36 @@ Aussage hier über das Verhältnis des Landesgesetzes zur Vereinbarung ist ein *
 Wortlaute** durch dieses Modell, keine Auslegung; eine Vereinbarung nach Art. 15a B-VG bindet die
 Länder, die Eltern lesen den Pflichtbeginn aus dem Landesgesetz.
 
+## Materialien
+
+Gelesen am 23. Dezember 2026 (Issue #80); sie sind Auslegungsbehelf, keine Rechtsprechung.
+
+* **ErläutRV 1494 BlgNR XXVII. GP, Zu Art. 5** (parlament.gv.at, `dokument/XXVII/I/1494/fname_1449665.pdf`):
+  ‚Die Definition des Alters der besuchspflichtigen Kinder orientiert sich an der Festlegung der Schulpflicht,
+  um alle Kinder im letzten Jahr vor Schulpflicht erfassen zu können.‘ Ebenda: ‚Auch frühgeborene Kinder, die auf
+  Wunsch der Eltern bzw. sonstigen mit der Obsorge betrauten Personen ein Jahr später eingeschult werden, sind in
+  diesem zusätzlichen Kindergartenjahr von der Besuchspflicht nicht umfasst.‘ Zum Geburtstag am 1. September selbst
+  sagen die gelesenen Sätze zu Art. 5 nichts.
+* **Motivenbericht Ltg.-298/K-4-2009 zum NÖ KG 2006** (Einführung des § 19a, noe-landtag.gv.at), Soll-Zustand:
+  verpflichtet sein soll der Besuch für Kinder, ‚die vor dem 1. September des jeweiligen Jahres das 5. Lebensjahr
+  vollendet haben und im Folgejahr schulpflichtig werden‘. Das war die Fassung von 2009. Gesucht am 23. Dezember 2026 mit Websuche und auf noe-landtag.gv.at (Ltg. 1051 aus 2020 gelesen: ohne die Wendung);
+  Materialien zur heutigen
+  Wendung ‚bis inklusive 1. September‘ (im RIS ab der Fassung `LNO40049918`, 1. September 2020) wurden nicht gefunden.
+
 ## Befunde
 
+* **Der genannte Zweck verlangt dieselbe Zählweise (`zweck_genau_dann`, `zweck_fuer_alle_gdw`,
+  `noe_zweck_gdw`):** Ob ein Kind, das am 1. September geboren ist, noch zum früheren Jahrgang zählt, kann man
+  für die Vereinbarung und für SchPflG § 2 Abs 1 je auf zwei Arten lesen. Die Vereinbarung erfasst für jedes
+  Geburtsdatum mit seinem ersten Pflichtjahr genau das Jahr vor der Schulpflicht, wenn und nur wenn beide Texte
+  gleich gelesen werden (ohne den Wunsch nach § 2 Abs 2 SchPflG, den Geburtstermin an die Stelle des Geburtstags zu
+  setzen: `SchPflG.Schulpflicht.beginnMitMKP`; das Ende der Pflicht, Art. 5 Abs 1 Satz 2, ist nicht berührt); liest man
+  sie verschieden, verfehlt sie den 1. September. Für das NÖ Gesetz, das den 1. September ausdrücklich einschließt,
+  passt damit nur die Lesart des SchPflG, der das Modell folgt. Das ist ein Schluss dieses Modells aus dem in den
+  Materialien genannten Zweck (der die Vereinbarung betrifft, nicht die Auslegung des SchPflG), keine Entscheidung.
 * **Vereinbarung: genau das letzte Jahr vor der Schule (`vereinbarung_letztes_jahr_vor_schule`):**
   Wer bis 31. August das fünfte Lebensjahr vollendet hat, ist besuchspflichtig; das ist für jedes
-  Geburtsdatum das Jahr unmittelbar vor dem Beginn der Schulpflicht nach SchPflG § 2 Abs 1.
+  Geburtsdatum das Jahr unmittelbar vor dem Beginn der Schulpflicht nach SchPflG § 2 Abs 1 (ohne § 2 Abs 2).
 * **Niederösterreich und Vereinbarung stimmen überein (`noe_wie_vereinbarung`):** Das NÖ Gesetz
   setzt die Grenze bei „bis inklusive 1. September“, die Vereinbarung bei ‚bis zum 31. August
   vollendet‘. Wer am 1. September geboren ist, vollendet das fünfte Lebensjahr mit Ablauf des 31.
@@ -85,7 +110,7 @@ Vereinbarung für die Kindergartenjahre 2022/23 bis 2026/27.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: Art. 5, 6, 13 Vereinbarung Art. 15a B-VG Elementarpädagogik (BGBl. I Nr. 148/2022), SchPflG § 2, § 24 | `vereinbarung_letztes_jahr_vor_schule`, `noe_wie_vereinbarung`, `uebergang_zur_schulpflicht`, `hoechststrafe_ueber_schulpflicht`
+-- Modultabelle: Art. 5, 6, 13 Vereinbarung Art. 15a B-VG Elementarpädagogik (BGBl. I Nr. 148/2022), SchPflG § 2, § 24 | `vereinbarung_letztes_jahr_vor_schule`, `noe_wie_vereinbarung`, `uebergang_zur_schulpflicht`, `zweck_fuer_alle_gdw`, `hoechststrafe_ueber_schulpflicht`
 
 namespace AustrianLawLean.NOeKGG.Anschluss
 
@@ -143,6 +168,77 @@ theorem uebergang_zur_schulpflicht (k : Kind) (y : Nat) (ht : 1 ≤ k.geb.tag)
   unfold ersterPflichtjahr at hbis
   unfold schulbeginnJahr SchPflG.Schulpflicht.beginn at hlt ⊢
   split at hbis <;> split at hlt <;> split <;> (try simp only at hlt ⊢) <;> omega
+
+/-! ## Der in den Materialien genannte Zweck: genau das letzte Jahr vor der Schulpflicht -/
+
+/-- Zählt ein Kind, das am 1. September geboren ist, noch zum früheren Jahrgang? `einschliesslich`: ja, das
+    Lebensjahr ist mit Ablauf des 31. August vollendet (Lesart des Modells). `ausschliesslich`: nein, erst der
+    Geburtstag zählt; beim Schulbeginn heißt das zugleich, dass „folgend“ den Tag der Vollendung ausschließt.
+    Zwei Lesarten, keine davon ist hier durch Rechtsprechung zum 1. September belegt. -/
+inductive Stichtagslesart
+  | einschliesslich
+  | ausschliesslich
+  deriving DecidableEq, Repr
+
+/-- Erstes Jahr der Besuchspflicht nach Art. 5 Abs 1 Satz 1 in der jeweiligen Lesart. -/
+def vereinbarungJahr (l : Stichtagslesart) (geb : Datum) : Nat :=
+  match l with
+  | .einschliesslich => vereinbarungErsterJahr geb
+  | .ausschliesslich => if geb.monat ≤ 8 then geb.jahr + 5 else geb.jahr + 6
+
+/-- Jahr des Beginns der Schulpflicht (SchPflG § 2 Abs 1) in der jeweiligen Lesart. -/
+def schulJahr (l : Stichtagslesart) (geb : Datum) : Nat :=
+  match l with
+  | .einschliesslich => schulbeginnJahr geb
+  | .ausschliesslich => if geb.monat ≤ 8 then geb.jahr + 6 else geb.jahr + 7
+
+/-- Befund: Das erste Pflichtjahr der Vereinbarung liegt genau dann unmittelbar vor dem Beginn der
+    Schulpflicht, wenn beide Texte gleich gelesen werden oder das Kind nicht am 1. September geboren ist
+    (Zweck laut ErläutRV 1494 BlgNR XXVII. GP zu Art. 5; Schulbeginn ohne den Wunsch nach § 2 Abs 2 SchPflG). -/
+theorem zweck_genau_dann (v s : Stichtagslesart) (geb : Datum) :
+    vereinbarungJahr v geb + 1 = schulJahr s geb ↔ v = s ∨ ¬(geb.monat = 9 ∧ geb.tag = 1) := by
+  have h9 : geb.monat ≤ 8 → ¬(geb.monat = 9 ∧ geb.tag = 1) := by omega
+  unfold vereinbarungJahr schulJahr vereinbarungErsterJahr schulbeginnJahr SchPflG.Schulpflicht.beginn
+  by_cases h1 : geb.monat ≤ 8
+  · cases v <;> cases s <;> simp [h1, h9 h1]
+  · by_cases h2 : geb.monat = 9 ∧ geb.tag = 1
+    · cases v <;> cases s <;> simp [h2]
+    · cases v <;> cases s <;> simp [h1, h2]
+
+/-- Befund: Für alle Geburtsdaten ist der Zweck genau bei gleicher Lesart beider Texte erreicht. -/
+theorem zweck_fuer_alle_gdw (v s : Stichtagslesart) :
+    (∀ geb : Datum, vereinbarungJahr v geb + 1 = schulJahr s geb) ↔ v = s := by
+  constructor
+  · intro h
+    rcases (zweck_genau_dann v s ⟨2021, 9, 1⟩).1 (h _) with hvs | hn
+    · exact hvs
+    · exact absurd ⟨rfl, rfl⟩ hn
+  · intro h geb
+    exact (zweck_genau_dann v s geb).2 (.inl h)
+
+/-- Befund: Das erste Pflichtjahr nach § 19a NÖ KG 2006 (‚bis inklusive 1. September‘) ist für jedes
+    Geburtsdatum genau dann das Jahr vor der Schulpflicht, wenn SchPflG § 2 Abs 1 den 1. September einschließt.
+    Die Wendung steht seit 1. September 2020 im Gesetz (`LNO40049918`); vorher galt ‚bis zum 31. August‘. -/
+theorem noe_zweck_gdw (s : Stichtagslesart) :
+    (∀ geb : Datum, ersterPflichtjahr geb + 1 = schulJahr s geb) ↔ s = .einschliesslich := by
+  have h : ∀ geb, ersterPflichtjahr geb = vereinbarungJahr .einschliesslich geb := noe_wie_vereinbarung
+  simp only [h, zweck_fuer_alle_gdw]
+  exact eq_comm
+
+/-- Anwendung auf ein Kind vom 1. September 2021: Liest man die Vereinbarung ausschließlich und SchPflG
+    einschließlich, ist das erste Pflichtjahr 2027 schon das Jahr des Schulbeginns; umgekehrt liegt es 2026
+    zwei Jahre vor dem Schulbeginn 2028. Beim 2. September 2021 passen auch gemischte Lesarten. -/
+example :
+    vereinbarungJahr .ausschliesslich ⟨2021, 9, 1⟩ = 2027 ∧ schulJahr .einschliesslich ⟨2021, 9, 1⟩ = 2027 ∧
+    vereinbarungJahr .einschliesslich ⟨2021, 9, 1⟩ = 2026 ∧ schulJahr .ausschliesslich ⟨2021, 9, 1⟩ = 2028 ∧
+    vereinbarungJahr .ausschliesslich ⟨2021, 9, 2⟩ + 1 = schulJahr .einschliesslich ⟨2021, 9, 2⟩ := by
+  decide
+
+example : ¬(vereinbarungJahr .ausschliesslich ⟨2021, 9, 1⟩ + 1 = schulJahr .einschliesslich ⟨2021, 9, 1⟩) := by
+  rw [zweck_genau_dann]; decide
+
+example : ¬∀ geb : Datum, ersterPflichtjahr geb + 1 = schulJahr .ausschliesslich geb := by
+  rw [noe_zweck_gdw]; decide
 
 /-! ## Ausmaß, Beitragsfreiheit, Strafe -/
 
