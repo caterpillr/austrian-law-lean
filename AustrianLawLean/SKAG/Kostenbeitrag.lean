@@ -155,7 +155,10 @@ example : betrag 2027 musterPflicht musterAusnahmen true false 1 0 = .cent 1040 
 example : betrag 2025 musterPflicht musterAusnahmen true false 1 0 = .keinBetragErfasst := by decide
 example : betrag 2026 musterPflicht musterAusnahmen false false 1 27 = .cent 1350 := by decide
 example : betrag 2026 musterPflicht musterAusnahmen false false 1 28 = .cent 0 := by decide
+example : betrag 2028 musterPflicht musterAusnahmen false false 1 0 = .keinBetragErfasst := by decide
 example : betrag 2026 musterPflicht musterAusnahmen false true 3 0 = .cent 0 := by decide
+/-- Für nicht erfasste Jahre sagt das Modell auch bei Minderjährigen nichts. -/
+example : betrag 2016 musterPflicht musterAusnahmen false true 3 0 = .keinBetragErfasst := by decide
 example : betrag 2026 { musterPflicht with allgemeineKlasse := false } musterAusnahmen false false 3 0 = .cent 0 := by
   decide
 example : betrag 2026 { musterPflicht with gebuehrenZurGaenze := false } musterAusnahmen false false 3 0

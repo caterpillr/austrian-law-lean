@@ -62,17 +62,21 @@ instance : Verfeinerbar Beitrag := Verfeinerbar.flach Beitrag.offen
 def zaehltage (hoechst : Nat) (t : Jahresteil) : Nat := min t.tage (hoechst - t.vorher)
 
 /-- Der Kostenbeitrag für die Tage eines Kalenderjahres. `satz` ist der für dieses Jahr kundgemachte Betrag je
-Tag in Cent (`none`, wenn keiner erfasst ist). Feststehendes geht vor: ohne Beitragspflicht, bei Minderjährigen,
-bei feststehender Ausnahme und ohne zählende Tage ist der Beitrag null, auch wenn anderes offen ist. -/
+Tag in Cent (`none`, wenn das Jahr nicht erfasst ist; dann sagt das Modell nichts, auch nicht zu Ausnahmen, denn
+sie galten nicht immer). In erfassten Jahren geht Feststehendes vor: ohne Beitragspflicht, bei Minderjährigen, bei
+feststehender Ausnahme und ohne zählende Tage ist der Beitrag null, auch wenn anderes offen ist. -/
 def betrag (satz : Option Nat) (hoechst : Nat) (t : Jahresteil) : Beitrag :=
-  if !t.pflichtig || t.minderjaehrig || zaehltage hoechst t == 0 then .cent 0
-  else match t.befreit with
-    | .ja => .cent 0
-    | .offen => .offen
-    | .nein =>
-      match satz with
-      | none => .keinBetragErfasst
-      | some s => .cent (s * zaehltage hoechst t)
+  match satz with
+  | none => .keinBetragErfasst
+  | some s =>
+    if !t.pflichtig || t.minderjaehrig || zaehltage hoechst t == 0 then .cent 0
+    else match t.befreit with
+      | .ja => .cent 0
+      | .offen => .offen
+      | .nein => .cent (s * zaehltage hoechst t)
+
+/-- Für ein nicht erfasstes Jahr gibt es nie einen Betrag, auch nicht null (ausgewiesen: Definition). -/
+theorem betrag_nicht_erfasst (hoechst : Nat) (t : Jahresteil) : betrag none hoechst t = .keinBetragErfasst := rfl
 
 /-- Wer pflichtig, erwachsen und nicht befreit ist, zahlt den Betrag mal die zählenden Tage. -/
 theorem betrag_ohne_ausnahme (s hoechst : Nat) (t : Jahresteil) (hp : t.pflichtig = true)
@@ -81,11 +85,11 @@ theorem betrag_ohne_ausnahme (s hoechst : Nat) (t : Jahresteil) (hp : t.pflichti
   unfold betrag
   by_cases hz : zaehltage hoechst t = 0 <;> simp [hp, hm, hb, hz]
 
-/-- Offen ist das Ergebnis nur, wenn Beitragspflicht besteht, der Patient erwachsen ist, Tage zählen und die
+/-- Offen ist das Ergebnis nur, wenn das Jahr erfasst ist, Beitragspflicht besteht, der Patient erwachsen ist, Tage zählen und die
 Ausnahme offen ist. -/
 theorem betrag_offen_nur_mit_tagen (satz : Option Nat) (hoechst : Nat) (t : Jahresteil) :
     betrag satz hoechst t = .offen ↔
-      t.pflichtig = true ∧ t.minderjaehrig = false ∧ zaehltage hoechst t ≠ 0 ∧ t.befreit = .offen := by
+      satz ≠ none ∧ t.pflichtig = true ∧ t.minderjaehrig = false ∧ zaehltage hoechst t ≠ 0 ∧ t.befreit = .offen := by
   unfold betrag
   cases hp : t.pflichtig <;> cases hm : t.minderjaehrig <;> cases hb : t.befreit <;>
     by_cases hz : zaehltage hoechst t = 0 <;> cases satz <;> simp [hz]
@@ -101,7 +105,7 @@ theorem betrag_monoton (satz : Option Nat) (hoechst : Nat) (t : Jahresteil) :
     · refine Or.inr ?_
       revert h
       unfold betrag zaehltage
-      cases t.pflichtig <;> cases t.minderjaehrig <;>
+      cases satz <;> cases t.pflichtig <;> cases t.minderjaehrig <;>
         by_cases hz : min t.tage (hoechst - t.vorher) = 0 <;> simp [hz]
   · subst ha
     exact Or.inr rfl
@@ -171,6 +175,9 @@ def musterJahresteil : Jahresteil :=
 
 example : betrag (some 1000) 28 musterJahresteil = .cent 28000 := by decide
 example : betrag none 28 musterJahresteil = .keinBetragErfasst := by decide
+/-- Anwendung von `betrag_nicht_erfasst`: auch für Minderjährige keine Aussage. -/
+example : betrag none 28 { musterJahresteil with minderjaehrig := true } = .keinBetragErfasst :=
+  betrag_nicht_erfasst _ _
 example : betrag (some 1000) 28 { musterJahresteil with befreit := .offen } = .offen := by decide
 example : betrag (some 1000) 28 { musterJahresteil with befreit := .ja } = .cent 0 := by decide
 example : betrag (some 1000) 28 { musterJahresteil with befreit := .offen, vorher := 28 } = .cent 0 := by decide
@@ -185,7 +192,7 @@ example : Verfeinerbar.Verfeinert (betrag (some 500) 28 { musterJahresteil with 
   betrag_monoton (some 500) 28 musterJahresteil .offen .ja (Or.inl rfl)
 /-- Anwendung von `betrag_offen_nur_mit_tagen`. -/
 example : betrag (some 500) 28 { musterJahresteil with befreit := .offen } = .offen :=
-  (betrag_offen_nur_mit_tagen _ _ _).mpr ⟨rfl, rfl, by decide, rfl⟩
+  (betrag_offen_nur_mit_tagen _ _ _).mpr ⟨by decide, rfl, rfl, by decide, rfl⟩
 /-- Anwendung von `zaehltage_le_hoechst`. -/
 example : zaehltage 25 musterJahresteil ≤ 25 := zaehltage_le_hoechst 25 musterJahresteil
 

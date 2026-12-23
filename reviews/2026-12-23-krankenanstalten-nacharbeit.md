@@ -183,10 +183,13 @@ mehr sagte als der Satz, und Definitionen, die als Befund auftraten.
 ## Abschließende Durchsicht
 
 Alle Sätze und Definitionen noch einmal gegen die fünf Paragraphen, § 82 Abs 2 und § 118a StKAG und die Verordnungen
-und Verlautbarungen gelesen; kein falsches Ergebnis. Geändert:
+und Verlautbarungen gelesen. Ein falsches Ergebnis (Klasse 1) außerhalb der erfassten Jahre: `betrag` prüfte die Ausnahmen
+vor dem Jahr und gab etwa für Minderjährige auch 2016 null Euro aus, obwohl § 74 Abs 7 StKAG erst seit 1. Jänner 2017
+gilt. Geändert:
 
 | Stelle | Was getan wurde |
 |---|---|
+| `Krankenanstalten/Kostenbeitrag.lean`, `betrag` | nicht erfasste Jahre ergeben immer `keinBetragErfasst`, auch bei Ausnahmen (`betrag_nicht_erfasst`); Beispiele für 2016 und das erste nicht erfasste Jahr in den Modulen der Länder |
 | `OoeKAG/Kostenbeitrag.lean`, § 52 Abs 5 | Begründung war falsch (‚Verwendung der Beiträge‘); der Absatz regelt Einbringung und Daten |
 | `StKAG/Kostenbeitrag.lean`, zweite Durchsicht Klasse 4 Nr. 2 | die Nacht über den Jahreswechsel steht jetzt unter „Nicht modelliert“ |
 | `Krankenanstalten/Vergleich.lean` | Anrechnung von Tagen aus anderen Ländern: Aussage auf die vier Bestimmungen begrenzt (die Gesetze sind nicht ganz gelesen); Docstrings der drei Vergleichssätze ergänzt; Verweis auf Wien |

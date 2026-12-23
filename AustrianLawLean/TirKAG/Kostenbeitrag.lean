@@ -116,12 +116,13 @@ def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (minderjaehrig : Bool) (ta
 theorem tirol_hoechstens_2026 (p : Pflicht) (a : Ausnahmen) (m : Bool) (tage vorher c : Nat)
     (h : betrag 2026 p a m tage vorher = .cent c) : c ≤ 37576 := by
   unfold betrag Krankenanstalten.Kostenbeitrag.betrag at h
+  simp only [satzCent] at h
   split at h
   · cases h; omega
   · split at h
     · cases h; omega
     · cases h
-    · simp [satzCent] at h
+    · simp at h
       subst h
       have := zaehltage_le_hoechst hoechstdauer
         { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := m, befreit := a.befreit }
@@ -139,7 +140,10 @@ example : (37576 : Nat) ≤ 37576 :=
 example : betrag 2026 musterPflicht musterAusnahmen false 1 27 = .cent 1342 := by decide
 example : betrag 2026 musterPflicht musterAusnahmen false 1 28 = .cent 0 := by decide
 example : betrag 2027 musterPflicht musterAusnahmen false 3 0 = .keinBetragErfasst := by decide
+example : betrag 2025 musterPflicht musterAusnahmen false 3 0 = .keinBetragErfasst := by decide
 example : betrag 2026 musterPflicht musterAusnahmen true 3 0 = .cent 0 := by decide
+/-- Für nicht erfasste Jahre sagt das Modell auch bei Minderjährigen nichts. -/
+example : betrag 2016 musterPflicht musterAusnahmen true 3 0 = .keinBetragErfasst := by decide
 example : betrag 2026 { musterPflicht with allgemeineKlasse := false } musterAusnahmen false 3 0 = .cent 0 := by decide
 example : betrag 2026 { musterPflicht with sozialversichert := false } musterAusnahmen false 3 0 = .cent 0 := by decide
 example : betrag 2026 { musterPflicht with lkfFonds := false } musterAusnahmen false 3 0 = .cent 0 := by decide
