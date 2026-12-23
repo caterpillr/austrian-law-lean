@@ -19,8 +19,8 @@ Zitat (wörtlich, vollständige Aufzählung):
 
 ## Annahmen und Lesarten
 
-1. **Lesart Fälligkeit.** Der Text sagt „Stichtag für die nächst fällige regelmäßige Überprüfung“, aber nicht wörtlich, woher der
-   erste Stichtag stammt (Abnahmeprüfung oder frühere Überprüfung). Das Modell führt den Stichtag als Eingabe `faelligkeit`.
+1. **Lesart Fälligkeit.** Für bestehende Aufzüge bestimmt § 21 Abs 6 den Stichtag nach dem Datum der letzten durchgeführten
+   Überprüfung (Z. 823 des RIS-Textes); für neue Anlagen kommt er aus der Abnahmeprüfung (nicht gelesen). Das Modell führt den Stichtag als Eingabe `faelligkeit`.
 2. **Lesart Toleranz.** Die Frist darf um höchstens 3 Monate überschritten werden: eine Überprüfung ist rechtzeitig, wenn sie
    am Stichtag oder spätestens an dem Tag, der drei Monate danach kalendarisch entspricht (`Datum.plusMonate`, Klemmregel:
    31. August + 3 Monate = 30. November), stattfindet. Ob der Tag selbst ein Feiertag oder Wochenende ist, ist hier nicht
@@ -34,9 +34,9 @@ Zitat (wörtlich, vollständige Aufzählung):
 ## Geltungsbeginn
 
 Die Fassung vom 23. Dezember 2026 ist die geltende. Das Gesetz tritt drei Monate nach der Kundmachung der Stammfassung
-(LGBl. Nr. 68/2006) in Kraft (§ 0 Inkrafttreten, Z. 895 des RIS-Textes); das Kundmachungsdatum ist nicht gelesen (offen).
-Die Übergangsbestimmungen (ab Z. 807 des RIS-Textes, zur Novelle LGBl. Nr. 28/2023 ab Z. 932) betreffen anhängige Verfahren
-und Treppenschrägaufzüge, nicht § 11 Abs 2. Ob § 11 Abs 2 in früheren Fassungen (Novellen 2009, 2013, 2016, 2018, 2023) anders
+(LGBl. Nr. 68/2006) in Kraft (§ 23 Inkrafttreten, Z. 895 des RIS-Textes); das Kundmachungsdatum ist nicht gelesen (offen).
+Die Übergangsbestimmungen (ab Z. 807 des RIS-Textes, zur Novelle LGBl. Nr. 28/2023 ab Z. 932) betreffen anhängige Verfahren,
+Treppenschrägaufzüge und in § 21 Abs 6 den Stichtag bestehender Aufzüge (Letzte Überprüfung); § 11 Abs 2 selbst bleibt unverändert gelesen. Ob § 11 Abs 2 in früheren Fassungen (Novellen 2009, 2013, 2016, 2018, 2023) anders
 lautete, ist nicht geprüft (offen): die Aussagen gelten nur für die geltende Fassung.
 
 ## Rechtsprechung
@@ -56,8 +56,8 @@ geprüft.
 ## Nicht modelliert
 
 * § 11 Abs 1 und 3 bis 6 (Gutachten, Aufzugsbuch, Mängelfrist, Wärter, außerordentliche Überprüfung).
-* § 11 Abs 8b (Erstreckung auf viermal jährlich für Anlagen mit Fernüberwachung unter den Voraussetzungen der Ziffern 1 bis 5): die Voraussetzungen sind Tatfragen, die Erstreckung wird hier nicht gerechnet.
-* Aufzugsprüfer, Berufsanerkennung (§§ 16a bis 16n), Betreuungsunternehmen, Sicherheitsprüfung und Maßnahmenfristen (§ 15).
+* § 12 Abs 8b (Erstreckung der Betriebskontrollen auf viermal jährlich für Anlagen mit Fernüberwachung unter den Voraussetzungen der Ziffern 1 bis 5; betrifft die Betriebskontrolle, nicht die regelmäßige Überprüfung nach § 11): die Voraussetzungen sind Tatfragen, nicht gerechnet.
+* Aufzugsprüfer, Berufsanerkennung (§§ 16a bis 16q), Betreuungsunternehmen, Sicherheitsprüfung und Maßnahmenfristen (§ 22).
 * Übergangsbestimmungen (ab Z. 807 des RIS-Textes) und Inkrafttreten (§ 0, Z. 895 des RIS-Textes): nicht auf bestehende Anlagen geprüft.
 * Verwaltungsstrafen.
 
