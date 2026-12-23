@@ -191,9 +191,11 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
+        "AustrianLawLean/ABGB/Erwachsenenschutz.lean",
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/AStG/Verfahren.lean",
         "AustrianLawLean/BTVG/Ruecktritt.lean",
+        "AustrianLawLean/BgldLBG/Fristen.lean",
         "AustrianLawLean/EAVG/Rechtsfolge.lean",
         "AustrianLawLean/EAVG/Vorlage.lean",
         "AustrianLawLean/EO/Verwertung317.lean",
@@ -216,13 +218,12 @@
         "AustrianLawLean/MSchG/Schutzfristen.lean",
         "AustrianLawLean/MSchG/SchutzfristenAllgemein.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
+        "AustrianLawLean/OoeLBG/Fristen.lean",
+        "AustrianLawLean/StVfG/Errichtung.lean",
         "AustrianLawLean/StmkLBG/Fristen.lean",
         "AustrianLawLean/VerG/Mitgliedschaft.lean",
         "AustrianLawLean/ZivMediatG/Eintragung.lean",
-        "AustrianLawLean/ZivMediatG/Pflichten.lean",
-        "AustrianLawLean/OoeLBG/Fristen.lean",
-        "AustrianLawLean/BgldLBG/Fristen.lean",
-        "AustrianLawLean/StVfG/Errichtung.lean"
+        "AustrianLawLean/ZivMediatG/Pflichten.lean"
       ],
       "notiz": "Abs 1 zitiert"
     },
@@ -238,10 +239,13 @@
       "dateien": [
         "AustrianLawLean/ABGB/Anweisung.lean",
         "AustrianLawLean/ABGB/BuergschaftErloeschen.lean",
+        "AustrianLawLean/ABGB/Erwachsenenschutz.lean",
         "AustrianLawLean/ABGB/Leibrente.lean",
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungAusnahmen.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungKlage.lean",
+        "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
         "AustrianLawLean/ABGB/VerjaehrungPfandDienstbarkeit.lean",
         "AustrianLawLean/AStG/Verfahren.lean",
         "AustrianLawLean/BauRG/Bestellung.lean",
@@ -249,6 +253,7 @@
         "AustrianLawLean/EAVG/Vorlage.lean",
         "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
         "AustrianLawLean/EO/Fristart78.lean",
+        "AustrianLawLean/EPG/Pflichten.lean",
         "AustrianLawLean/Faelle/BewerbungBetriebBeendigung.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Lehrling.lean",
@@ -1097,6 +1102,7 @@
       "hash_stand": "2026-12-13",
       "notiz": "Abs 29 (BGBl. I Nr. 75/2025: Übergangsregel zu § 1159 Abs 6 ABGB) und Abs 30 (BGBl. I Nr. 111/2025: Bestandsschutz für zwischen 1.1.2018 und 30.6.2025 kundgemachte Saisonbranchen-KV-Regelungen).",
       "dateien": [
+        "AustrianLawLean/ABGB/Erwachsenenschutz.lean",
         "AustrianLawLean/ABGB/VerjaehrungSchadenersatz.lean",
         "AustrianLawLean/Aenderungen.lean",
         "AustrianLawLean/AngG/Arbeitsvertrag.lean",
@@ -3316,8 +3322,11 @@
         "AustrianLawLean/ABGB/Verjaehrung.lean",
         "AustrianLawLean/ABGB/VerjaehrungAusnahmen.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungKlage.lean",
+        "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
         "AustrianLawLean/ABGB/VerjaehrungPfandDienstbarkeit.lean",
         "AustrianLawLean/EKEG/Eigenkapitalersatz.lean",
+        "AustrianLawLean/EPG/Pflichten.lean",
         "AustrianLawLean/Faelle/Geldboerse.lean",
         "AustrianLawLean/Faelle/Wasserschaden.lean"
       ]
@@ -3360,7 +3369,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean"
+        "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
+        "AustrianLawLean/EPG/Pflichten.lean"
       ]
     },
     {
@@ -11393,6 +11404,9 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean"
+      ],
+      "historisch": [
+        "NOR12019233"
       ]
     },
     {
@@ -11483,7 +11497,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-15",
       "dateien": [
-        "AustrianLawLean/ABGB/EinleitungGeltung.lean"
+        "AustrianLawLean/ABGB/EinleitungGeltung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean"
       ]
     },
     {

@@ -13,7 +13,7 @@ namespace AustrianLawLean.Fragen.Erwachsenenschutz
 
 /-! ## Vertretung durch Angehörige -/
 
-open ABGB.Erwachsenenschutz in
+open ABGB.Erwachsenenschutz Grundlagen.Fristende in
 /-- **Frage:** Meine Mutter hat Demenz, kann keinen Vertreter mehr wählen, hat keine Vorsorgevollmacht
     und nie einer Vertretung widersprochen. Ich bin ihre volljährige Tochter. Kann ich sie vertreten,
     ohne dass das Gericht jemanden bestellt?
@@ -21,11 +21,15 @@ open ABGB.Erwachsenenschutz in
     Betracht (§ 268 ABGB). Das Gericht wäre nur zuständig, wenn eine gesetzliche Vertretung nicht in
     Betracht kommt (§ 271 Z 4). Die Vertretung entsteht erst mit der Eintragung im Zentralen
     Vertretungsverzeichnis (§ 245 Abs 2) und endet nach drei Jahren, wenn sie nicht erneut eingetragen
-    wird (§ 246 Abs 1 Z 5). -/
+    wird (§ 246 Abs 1 Z 5). Lassen Sie die Erneuerung vor dem letzten Tag eintragen: Fällt er auf ein Wochenende oder einen Feiertag, ist
+    nicht geklärt, ob der nächste Werktag noch reicht (im Beispiel: Eintragung am 1. 12. 2026, letzter Tag Samstag, 1. 12. 2029). -/
 theorem tochter_gesetzlich :
     welcheArt { naechsterAngehoeriger := true } = some .gesetzlich ∧
-    entstanden .gesetzlich false false = false ∧ abgelaufen .gesetzlich 36 = true := by
-  decide
+    entstanden .gesetzlich false false = false ∧
+    abgelaufen (argKalender .offen) .gesetzlich abDezember2026 ⟨2029, 12, 1⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gesetzlich abDezember2026 ⟨2029, 12, 3⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gesetzlich abDezember2026 ⟨2029, 12, 4⟩ = .ja := by
+  decide +kernel
 
 open ABGB.Erwachsenenschutz in
 /-- **Frage:** Mein Vater hat mich im Notariat zur Vertreterin per Vorsorgevollmacht bestimmt, aber er

@@ -249,6 +249,7 @@ import AustrianLawLean.ABGB.VergleichWirkung
 import AustrianLawLean.ABGB.Verjaehrung
 import AustrianLawLean.ABGB.VerjaehrungAusnahmen
 import AustrianLawLean.ABGB.VerjaehrungHemmung
+import AustrianLawLean.ABGB.VerjaehrungKlage
 import AustrianLawLean.ABGB.VerjaehrungKurzeFristen
 import AustrianLawLean.ABGB.VerjaehrungPfandDienstbarkeit
 import AustrianLawLean.ABGB.VerjaehrungSchadenersatz
