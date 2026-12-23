@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Fristende
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Tiroler Landesrecht, Fassung vom 23. Dezember 2026 (Gesetzesnummer 20000528, „Aufzugs- und Hebeanlagengesetz 2012, Tiroler“,
-StF LGBl. Nr. 153/2012). § 8 (`LTI40055116`, gültig ab 7. Juli 2026); die Dokumentnummer
-des § 10 ist noch nicht ermittelt (CC BY 4.0).
+StF LGBl. Nr. 153/2012). § 10 (`LTI40034404`, gültig ab 22. Dezember 2012), § 8 (`LTI40055116`, gültig ab 7. Juli 2026)
+(CC BY 4.0).
 
 Zitat (wörtlich, § 10 Abs 3):
 * **§ 10 Abs 3**: „Aufzüge, Hebeeinrichtungen für Personen, Treppenschrägaufzüge, Hubtische für die Beförderung von Personen, Güteraufzüge
@@ -35,10 +35,10 @@ Zitat (wörtlich, § 10 Abs 3):
 
 ## Geltungsbeginn
 
-Die gelesene Fassung des Gesetzes ist zuletzt durch LGBl. Nr. 51/2026 geändert (§ 8 gültig ab 7. Juli 2026). Seit wann § 10
-so lautet, ist nicht geprüft: für einen Stichtag vor dem 7. Juli 2026 gibt das Modell kein Urteil. Das Stammgesetz tritt mit
-dem Ablauf des Tages der Kundmachung in Kraft und löst das Tiroler Aufzugsgesetz 1998 ab (§ 24 Abs 1 und 2). § 23 lässt
-Bewilligungen und Prüfzeugnisse unberührt und führt Aufzugsprüfer und Aufzugswärter weiter; er nennt keine Prüfabstände.
+§ 10 steht laut RIS seit 22. Dezember 2012, dem Inkrafttreten des Stammgesetzes (§ 24 Abs 1: mit dem Ablauf des Tages der
+Kundmachung), in dieser Fassung; eine spätere Fassung weist das RIS nicht aus. Für einen Stichtag vor dem 22. Dezember 2012 gibt
+das Modell kein Urteil: davor galt das Tiroler Aufzugsgesetz 1998 (§ 24 Abs 2), das nicht gelesen ist. § 23 lässt Bewilligungen
+und Prüfzeugnisse unberührt und führt Aufzugsprüfer und Aufzugswärter weiter; er nennt keine Prüfabstände.
 
 ## Rechtsprechung
 
@@ -50,7 +50,6 @@ nicht auf Prüfintervalle gelesen. Abfrage „Aufzugsprüfer“ (Lvwg, Vwgh, Jus
 * `intervall`: ein, zwei und drei Jahre; die Nutzmasse von 100 kg trennt die beiden Kleingüter-Gruppen.
 * `rechtzeitig`: Die Toleranz von drei Monaten gilt für alle Gruppen gleich; fällt ihr Ende auf einen freien Tag, ist die
   Verschiebung offen.
-* `naechsterStichtag`: `naechsterStichtag` nimmt den Prüfungstag nicht als Eingabe.
 
 ## Nicht modelliert
 
@@ -81,8 +80,8 @@ inductive Anlage where
   | kleinGueterBis100kg
   deriving DecidableEq, Repr
 
-/-- Ab diesem Tag (LGBl. Nr. 51/2026) rechnet das Modell; frühere Fassungen des § 10 sind nicht geprüft. -/
-def fassungAb : Datum := ⟨2026, 7, 7⟩
+/-- Beginn der Geltung des § 10 (Stammfassung, LGBl. Nr. 153/2012); davor rechnet das Modell nicht. -/
+def fassungAb : Datum := ⟨2012, 12, 22⟩
 
 /-- Prüfintervall in Monaten nach § 10 Abs 3 bei einem Stichtag ab `fassungAb`; davor `none`. -/
 def intervall (stichtag : Datum) (anlage : Anlage) : Option Nat :=
@@ -117,7 +116,7 @@ example : intervall ⟨2027, 1, 15⟩ .kleinGueterUeber100kg = some 24 := by dec
 example : intervall ⟨2027, 1, 15⟩ .kleinGueterBis100kg = some 36 := by decide
 
 /-- Vor `fassungAb` kein Urteil. -/
-example : intervall fassungAb .kleinGueterBis100kg = some 36 := by decide +kernel
+example : intervall ⟨2012, 12, 22⟩ .kleinGueterBis100kg = some 36 := by decide
 example : intervall ⟨2007, 1, 15⟩ .kleinGueterBis100kg = none := by decide
 example : rechtzeitig ⟨2007, 1, 15⟩ ⟨2007, 1, 15⟩ = .offen := by decide +kernel
 
@@ -139,6 +138,7 @@ example : kleinGueterGruppe 100 = .kleinGueterBis100kg := by decide
 example : kleinGueterGruppe 101 = .kleinGueterUeber100kg := by decide
 
 /-- Der Vortag von `fassungAb`. -/
-example : intervall ⟨2026, 7, 6⟩ .aufzugOderHebeeinrichtung = none := by decide
+example : intervall ⟨2012, 12, 21⟩ .aufzugOderHebeeinrichtung = none := by decide
+example : rechtzeitig ⟨2012, 12, 21⟩ ⟨2013, 1, 15⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.TirAufzHG.Pruefung

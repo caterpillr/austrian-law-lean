@@ -56,3 +56,10 @@ Ein zweiter, getrennter Durchgang nur über die Lean-Aussagen fand keine falsche
 seinen Hinweisen: Frage zu Niederösterreich (Antwort »Offen« passend zum Satz), Gruppe der Kleingüteraufzüge aus der Nutzmasse
 (`kleinGueterGruppe`, Grenze 100 kg), beide Grenztage in der Wiener Frage, `anordnung_nur_strenger` als ausgewiesen
 gekennzeichnet und nicht mehr in der Modultabelle.
+
+## Nachtrag: Tirol § 10
+
+Nach den Durchgängen wurde die Seite der Bestimmung im RIS gelesen: § 10 (`LTI40034404`) ist seit 22. Dezember 2012 in Kraft, eine
+spätere Fassung ist dort nicht ausgewiesen. Die Grenze `fassungAb` in `AustrianLawLean/TirAufzHG/Pruefung.lean` wurde vom 7. Juli 2026
+(Datum der Novelle zu § 8) auf den 22. Dezember 2012 vorverlegt, mit Beispielen an beiden Seiten; die Norm steht in `stand/`. Die
+Angaben oben zum 6. bzw. 7. Juli 2026 sind damit überholt.
