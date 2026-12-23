@@ -96,6 +96,7 @@ structure Ausnahmen where
   schutzbeduerftig : Wertung
 
 /-- Eine der Ausnahmen liegt vor. Lit a und b gelten jedenfalls, sonst entscheidet die Wertung.
+@key 20000106/p74/abs1/satz4
 @key 20000106/p74/abs1/z1-4 -/
 def Ausnahmen.befreit (a : Ausnahmen) : Wertung :=
   Wertung.oder
@@ -112,7 +113,11 @@ def verpflegstage (auf ab : Nat) (innerhalb24h : Bool) : Option Nat :=
   else some (kalendertage auf ab)
 
 /-- Der Beitrag für die Tage eines Kalenderjahres. § 74 Abs 7: nicht für unter 18-Jährige.
-@key 20000106/p74/abs7 -/
+@key 20000106/p74/abs7
+@nicht-modelliert 20000106/p74/abs2: Einbringung, ohne Wirkung auf die Höhe.
+@nicht-modelliert 20000106/p74/abs4: Datenbeschaffung der Rechtsträger.
+@nicht-modelliert 20000106/p74/abs5: weiterer Beitrag von 1,45 Euro, nicht Teil des Kostenbeitrags nach Abs 1.
+@nicht-modelliert 20000106/p74/abs6: weiterer Beitrag von 0,73 Euro, nicht Teil des Kostenbeitrags nach Abs 1. -/
 def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (minderjaehrig : Bool) (tage vorher : Nat) : Beitrag :=
   Krankenanstalten.Kostenbeitrag.betrag (satzCent jahr) hoechstdauer
     { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := minderjaehrig,

@@ -73,7 +73,8 @@ def satzVerringert : Nat → Option Nat
 /-- § 2 Abs 2 der Verlautbarungen: Haushaltsnettoeinkommen unter dem 1,5-Fachen des Richtsatzes (in Cent). -/
 def geringesEinkommen (haushaltNetto richtsatz : Nat) : Bool := 2 * haushaltNetto < 3 * richtsatz
 
-/-- § 62 Abs 1: höchstens 28 Kalendertage je Kalenderjahr. -/
+/-- § 62 Abs 1 Satz 2: höchstens 28 Kalendertage je Kalenderjahr.
+@key 20000045/p62/abs1/satz2 -/
 def hoechstdauer : Nat := 28
 
 /-- Die Voraussetzungen nach § 62 Abs 1 Satz 1.
@@ -103,13 +104,26 @@ structure Ausnahmen where
   /-- lit f: Kostenbeitrag nach bundesgesetzlichen Bestimmungen. -/
   bundesrecht : Bool
 
-/-- Eine der Ausnahmen liegt vor. -/
+/-- Eine der Ausnahmen liegt vor.
+@key 20000045/p62/abs1/satz3
+@key 20000045/p62/abs1/lita
+@key 20000045/p62/abs1/litb
+@key 20000045/p62/abs1/litc
+@key 20000045/p62/abs1/litd
+@key 20000045/p62/abs1/lite
+@key 20000045/p62/abs1/litf -/
 def Ausnahmen.befreit (a : Ausnahmen) : Wertung :=
   Wertung.ofBool (a.organspende || a.rezeptgebuehrBefreit || a.ausbildungMitGeringemEntgelt
     || a.sozialOderArbeitslosenleistung || a.schwangerschaftEntbindung || a.bundesrecht)
 
 /-- Der Beitrag für die Tage eines Kalenderjahres, mit dem verringerten Betrag bei geringem Einkommen.
-§ 62 Abs 6: nicht für unter 18-Jährige. -/
+§ 62 Abs 6: nicht für unter 18-Jährige.
+@key 20000045/p62/abs6
+@key 20000045/p62/abs1/s1/satz1
+@nicht-modelliert 20000045/p62/abs1/s1/satz2: Mehrlingsgeburten; neben Abs 6 ohne erkennbaren Anwendungsfall (Lesart).
+@nicht-modelliert 20000045/p62/abs3: weiterer Beitrag von 1,45 Euro.
+@nicht-modelliert 20000045/p62/abs4: weiterer Beitrag von 0,73 Euro.
+@nicht-modelliert 20000045/p62/abs5: Datenübermittlung. -/
 def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (gering minderjaehrig : Bool) (tage vorher : Nat) : Beitrag :=
   Krankenanstalten.Kostenbeitrag.betrag (if gering then satzVerringert jahr else satzVoll jahr) hoechstdauer
     { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := minderjaehrig,

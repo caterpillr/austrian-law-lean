@@ -13,7 +13,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026 (Gesetzesnummer 10000568): �
   durch einen Träger der Sozialversicherung oder durch eine sonstige Körperschaft des öffentlichen Rechts als
   Krankenfürsorgeeinrichtung getragen werden, ist durch die Träger der öffentlichen Krankenanstalten ein
   Kostenbeitrag in der Höhe von 7,82 Euro pro Pflegetag einzuheben.“
-* **Satz 2 und 3:** „Dieser Beitrag ist pro Patient für höchstens 25 Kalendertage in jedem Kalenderjahr einzuheben.
+* **Satz 3 und 4:** „Dieser Beitrag ist pro Patient für höchstens 25 Kalendertage in jedem Kalenderjahr einzuheben.
   Er ist auch für den Aufnahme- und Entlassungstag zu leisten; bei Überstellung in eine andere öffentliche
   Krankenanstalt innerhalb Oberösterreichs hat nur die übernehmende Krankenanstalt Anspruch auf den Kostenbeitrag
   für diesen Tag.“
@@ -44,7 +44,7 @@ Kostenbeitrag nach § 52). Ein Befund der Suche, kein Beweis, dass es keine gibt
 
 ## Nicht modelliert
 
-* § 52 Abs 3 bis 5 und 7: weitere Beiträge (1,45 und 0,73 Euro) und deren Verwendung.
+* § 52 Abs 3 bis 5: weitere Beiträge (1,45 und 0,73 Euro) und deren Verwendung.
 * § 52 Abs 6 für die Beiträge nach Abs 3 und 4 (nur Abs 1 ist modelliert).
 * §§ 53 bis 58: Sondergebühren, Einbringung und Festsetzung; § 63: ausländische Staatsangehörige.
 * Übrige Bestimmungen des Gesetzes: nicht durchgesehen (die Gesamtfassung war im RIS nicht abrufbar); eine
@@ -65,12 +65,13 @@ def satzCent : Nat → Option Nat
   | 2027 => some 1389
   | _ => none
 
-/-- § 52 Abs 1 Satz 2: höchstens 25 Kalendertage je Kalenderjahr.
-@key 10000568/p52/abs1/satz2 -/
+/-- § 52 Abs 1 Satz 3: höchstens 25 Kalendertage je Kalenderjahr.
+@key 10000568/p52/abs1/satz3 -/
 def hoechstdauer : Nat := 25
 
-/-- Die Voraussetzungen nach § 52 Abs 1 Satz 1.
-@key 10000568/p52/abs1/satz1 -/
+/-- Die Voraussetzungen nach § 52 Abs 1 Satz 1 und 2.
+@key 10000568/p52/abs1/satz1
+@key 10000568/p52/abs1/satz2 -/
 structure Pflicht where
   allgemeineKlasse : Bool
   /-- LKF-Gebührenersätze durch den Oö. Gesundheitsfonds. -/
@@ -94,17 +95,21 @@ structure Ausnahmen where
   mutterschaft : Bool
 
 /-- Eine der Ausnahmen liegt vor.
+@key 10000568/p52/abs1/satz5
 @key 10000568/p52/abs1/z1-5 -/
 def Ausnahmen.befreit (a : Ausnahmen) : Wertung :=
   Wertung.ofBool (a.rezeptgebuehrBefreit || a.lebensbedarfHilfe || a.behindertenhilfeStaendig || a.organspende
     || a.mutterschaft)
 
-/-- § 52 Abs 1 Satz 3: Aufnahme- und Entlassungstag zählen beide; `none`, wenn die Entlassung vor der Aufnahme
-liegt. @key 10000568/p52/abs1/satz3 -/
+/-- § 52 Abs 1 Satz 4: Aufnahme- und Entlassungstag zählen beide; `none`, wenn die Entlassung vor der Aufnahme
+liegt. @key 10000568/p52/abs1/satz4 -/
 def pflegetage (auf ab : Nat) : Option Nat := if ab < auf then none else some (kalendertage auf ab)
 
 /-- Der Beitrag für die Tage eines Kalenderjahres. § 52 Abs 6: nicht für unter 18-Jährige.
-@key 10000568/p52/abs6 -/
+@key 10000568/p52/abs6
+@nicht-modelliert 10000568/p52/abs3: weiterer Beitrag von 1,45 Euro.
+@nicht-modelliert 10000568/p52/abs4: weiterer Beitrag von 0,73 Euro.
+@nicht-modelliert 10000568/p52/abs5: Verwendung der Beiträge. -/
 def betrag (jahr : Nat) (p : Pflicht) (a : Ausnahmen) (minderjaehrig : Bool) (tage vorher : Nat) : Beitrag :=
   Krankenanstalten.Kostenbeitrag.betrag (satzCent jahr) hoechstdauer
     { tage := tage, vorher := vorher, pflichtig := p.pflichtig, minderjaehrig := minderjaehrig,
