@@ -177,7 +177,7 @@ example : benachrichtigungNachWortlaut true true [] = true := rfl
 -- Grenzfall: die Entscheidung a (nachträgliche Festsetzung einer Strafe) ist schon mitgeteilt: keine Benachrichtigung.
 example : benachrichtigungNachWortlaut true true [.a] = false := rfl
 
-/-- Grenzfall: die Entscheidung b (Bewährungshelfer) ist nicht ausschließend: Benachrichtigung trotz Mitteilung. -/
+/-- Grenzfall: die Entscheidung b (Bewährungshelfer) ist nicht ausschließend: Benachrichtigung trotz Mitteilung (ausgewiesen). -/
 theorem bewaehrungshelfer_schliesst_nicht_aus : benachrichtigungNachWortlaut true true [.b] = true := rfl
 
 -- Beispiel: lit l an zweiter Stelle der Liste.
@@ -281,16 +281,19 @@ example : benachrichtigungPflicht ⟨2014, 1, 1⟩ true true [] = some true := b
 example : vermerkPflicht ⟨2012, 4, 26⟩ true .ja false true = .offen := by decide
 example : vermerkPflicht ⟨2012, 4, 27⟩ true .ja false true = .ja := by decide
 
--- Allgemein zu den Stichtagen.
+/-- Vor 1. 1. 2014: keine Aussage, für alle Eingaben (ausgewiesen). -/
 theorem benachrichtigung_vor_2014 (d : Datum) (b n : Bool) (l : List Entscheidung) (h : Datum.lt d ⟨2014, 1, 1⟩ = true) :
     benachrichtigungPflicht d b n l = none := by simp [benachrichtigungPflicht, h]
 
+/-- Ab 1. 1. 2014: der Wortlaut des § 7, für alle Eingaben (ausgewiesen). -/
 theorem benachrichtigung_ab_2014 (d : Datum) (b n : Bool) (l : List Entscheidung) (h : Datum.lt d ⟨2014, 1, 1⟩ = false) :
     benachrichtigungPflicht d b n l = some (benachrichtigungNachWortlaut b n l) := by simp [benachrichtigungPflicht, h]
 
+/-- Vor 27. 4. 2012: offen, für alle Eingaben (ausgewiesen). -/
 theorem vermerk_vor_april_2012 (d : Datum) (a i anh : Bool) (w : Wertung) (h : Datum.lt d ⟨2012, 4, 27⟩ = true) :
     vermerkPflicht d a w i anh = .offen := by simp [vermerkPflicht, h]
 
+/-- Ab 27. 4. 2012: der Wortlaut des § 8 Abs 4, für alle Eingaben (ausgewiesen). -/
 theorem vermerk_ab_april_2012 (d : Datum) (a i anh : Bool) (w : Wertung) (h : Datum.lt d ⟨2012, 4, 27⟩ = false) :
     vermerkPflicht d a w i anh = vermerkNachWortlaut a w i anh := by simp [vermerkPflicht, h]
 

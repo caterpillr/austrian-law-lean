@@ -90,10 +90,15 @@ theorem frage_partnerin_steril :
 
 open IVFFondsG.Anspruch in
 /-- **Frage:** Von unseren vier Versuchen endete einer mit einer dokumentierten Eileiterschwangerschaft. Zahlt der Fonds einen
-    fünften? Die anderen drei waren erfolglos, die übrigen Voraussetzungen sind erfüllt. **Antwort:** Offen, wenn die
-    Eileiterschwangerschaft behandelt werden musste. Nach den Erläuterungen (464 BlgNR 24. GP) ist dann von einer Schwangerschaft auszugehen; § 1a Abs 2 verlangt aber eine „intakte Schwangerschaft“. -/
+    fünften? Die anderen drei waren erfolglos, die übrigen Voraussetzungen sind erfüllt. **Antwort:** Das ist nach so einem
+    Verlust leider nicht eindeutig geregelt. Offen, wenn die
+    Eileiterschwangerschaft behandelt werden musste. Nach den Erläuterungen (464 BlgNR 24. GP) ist dann von einer Schwangerschaft auszugehen; § 1a Abs 2 verlangt aber eine „intakte Schwangerschaft“.
+    Hat sie sich ohne Behandlung von selbst zurückgebildet: Nein, auch nach den Erläuterungen. Lehnt der Fonds ab, kann man
+    ausdrücklich einen Bescheid verlangen (§ 6 Abs 1); über Streitigkeiten entscheidet das Arbeits- und Sozialgericht (§ 6 Abs 2). -/
 theorem frage_nach_eileiterschwangerschaft :
-    anspruchW { muster with bisher := [erfolglos, erfolglos, eileiter, erfolglos] } = .offen := by
+    anspruchW { muster with bisher := [erfolglos, erfolglos, eileiter, erfolglos] } = .offen ∧
+    anspruchW { muster with bisher :=
+      [erfolglos, erfolglos, { eileiter with eileiterSpontanRueckgebildet := true }, erfolglos] } = .nein := by
   decide
 
 end AustrianLawLean.Fragen.Kinderwunsch

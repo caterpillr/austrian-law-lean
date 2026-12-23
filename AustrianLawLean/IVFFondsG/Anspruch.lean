@@ -72,9 +72,10 @@ Zitate:
   E1617/2022, nennt § 4 Abs 4a Z 6 nur beiläufig), Suchworte ‚IVF-Fonds‘ (Justiz: RS0102743,
   RS0111045 zur Krankenbehandlung nach § 133 Abs 2 ASVG, nicht modelliert).
 * Abfrage (RIS-Website, 23. 12. 2026; Justiz, VwGH, VfGH, BVwG ab 2014): Norm ‚IVF-Fonds-Gesetz §1a‘ ohne Treffer, Norm
-  ‚§4‘ nur RS0102743 und E1617/2022; Suchworte ‚Eileiterschwangerschaft IVF‘ nur OGH 2 Ob 123/23m (Arzthaftung, nicht zum
-  Anspruch gegen den Fonds), ‚IVF-Fonds Sterilität Partnerin‘ ohne Treffer. Zu keiner der beiden Lesarten (Sterilität bei zwei
+  ‚§4‘ nur RS0102743 und E1617/2022; Suchworte ‚Eileiterschwangerschaft IVF‘ nur eine Arzthaftungssache, nicht zum
+  Anspruch gegen den Fonds (siehe nächster Punkt), ‚IVF-Fonds Sterilität Partnerin‘ ohne Treffer. Zu keiner der beiden Lesarten (Sterilität bei zwei
   Frauen, Eileiterschwangerschaft) wurde eine Entscheidung gefunden.
+* Die Arzthaftungssache ist OGH 2 Ob 123/23m.
 
 ## Materialien
 
@@ -190,6 +191,8 @@ ohne die Partnerin; davor `NOR40051549`, `NOR12057332`), § 5b (seit 2010). `mel
   will; `Antrag.sterilitaetPartnerin` bei der anderen) und folgt den Erläuterungen (**Lesart** nach Materialien: der Wortlaut
   „der Frau“ sagt nicht, welche). Auch die Broschüre des Sozialministeriums zum IVF-Fonds („Wir möchten ein Baby“, Stand
   25. Juli 2025) sieht es so. Die Sterilität „des Mannes“ (Z 2) gilt bei zwei Frauen nicht (`Sterilitaet.genanntFuer`).
+  Gehören Frau und Mann zum Paar, muss das Feld der Partnerin leer sein; sonst antwortet `pruefen` mit `offen`
+  (`partnerin_bei_frau_und_mann_offen`), denn die Ursache könnte den Mann meinen.
 * Mehrere Ursachen der Sterilität, von denen nur eine gewünscht war (§ 4 Abs 3): `Antrag.gewuenschteFolge` gilt für den ganzen
   Antrag. Nach derselben Broschüre besteht der Anspruch, „wenn bei der anderen Person eine anspruchsbegründende Indikation
   vorliegt“; dann ist `false` einzusetzen und nur die andere Ursache anzugeben, soweit sie bei der Frau, die das Kind austragen
@@ -414,11 +417,12 @@ def Sterilitaet.genanntFuer (p : Paarung) : Sterilitaet → Bool
 /-- Die Tatsachen eines Antrags auf Kostentragung für den nächsten Versuch. -/
 structure Antrag where
   paarung : Paarung
-  /-- Festgestellte Ursachen der Sterilität bei der Frau, die beabsichtigt, das Kind auszutragen, oder beim Mann (ErläutRV
-      445 BlgNR 25. GP, siehe Kopf). -/
+  /-- Festgestellte Ursachen der Sterilität bei der Frau, die beabsichtigt, das Kind auszutragen, oder beim Mann (**Lesart**
+      nach ErläutRV 445 BlgNR 25. GP; der Wortlaut „der Frau“ sagt nicht, welche; siehe Kopf). -/
   sterilitaet : List Sterilitaet
   /-- Zwei Frauen: festgestellte Ursachen bei der Partnerin, die das Kind nicht austragen will. Sie begründen nach den
-      Erläuterungen keinen Anspruch (`sterilitaet_der_partnerin_unerheblich`). Sonst leer. -/
+      Erläuterungen keinen Anspruch (`sterilitaet_der_partnerin_unerheblich`). Bei Frau und Mann leer (Ursachen des Mannes
+      gehören in `sterilitaet`); sonst ist die Eingabe widersprüchlich und das Ergebnis `offen` (`eingabeUnklar`). -/
   sterilitaetPartnerin : List Sterilitaet
   /-- § 4 Abs 3: Die Sterilität ist die beabsichtigte Folge eines gewünschten Eingriffs (`true` nur, wenn das für jede in
       `sterilitaet` angegebene Ursache gilt, siehe Kopf). -/
@@ -465,7 +469,8 @@ inductive Grund where
 inductive Ergebnis where
   | anspruch
   | keinAnspruch (g : Grund)
-  /-- Die beiden Lesarten zur Eileiterschwangerschaft gehen verschieden aus, oder der Versuch ist ein Altfall (`altfall`).
+  /-- Die beiden Lesarten zur Eileiterschwangerschaft gehen verschieden aus, der Versuch ist ein Altfall (`altfall`)
+      oder die Eingabe widerspricht sich (`eingabeUnklar`).
       Offen kann auch nur der Grund sein; die Antwort dazu gibt `anspruchW`. -/
   | offen
   deriving DecidableEq, Repr
@@ -487,7 +492,8 @@ def leistungszustaendig (a : Antrag) : Bool := a.leistungFrau && a.leistungPartn
 def leistungszustaendigFassung2003 (a : Antrag) : Bool := a.leistungFrau || a.leistungPartner
 
 /-- § 4 IVF-Fonds-Gesetz: die Voraussetzungen der Abs 1 bis 5 in ihrer Reihenfolge, für eine der beiden Lesarten zur
-    Eileiterschwangerschaft (`materialien`: wie eine erfolgreiche Schwangerschaft, `Versuch.nachMaterialien`). -/
+    Eileiterschwangerschaft (`materialien`: wie eine erfolgreiche Schwangerschaft, `Versuch.nachMaterialien`). **Lesart**
+    (ErläutRV 445 BlgNR 25. GP): Bei zwei Frauen zählt nur die Sterilität der Frau, die das Kind austragen will. -/
 def pruefenLesart (materialien : Bool) (a : Antrag) : Ergebnis :=
   if !a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) then .keinAnspruch .keineGenannteSterilitaet
   else if a.gewuenschteFolge then .keinAnspruch .gewuenschteSterilitaet
@@ -507,10 +513,16 @@ def modellStichtag : Datum := ⟨2018, 10, 1⟩
 /-- Der Versuch begann vor dem 1. Oktober 2018; die damalige Rechtslage ist nicht modelliert. -/
 def altfall (a : Antrag) : Bool := Datum.lt a.beginn modellStichtag
 
+/-- Widersprüchliche Eingabe: Ursachen bei einer Partnerin, obwohl Frau und Mann das Paar sind. -/
+def eingabeUnklar (a : Antrag) : Bool := a.paarung == .frauUndMann && !a.sterilitaetPartnerin.isEmpty
+
+/-- Das Modell beurteilt den Antrag nicht: Altfall oder widersprüchliche Eingabe. -/
+def ohneAntwort (a : Antrag) : Bool := altfall a || eingabeUnklar a
+
 /-- § 4 IVF-Fonds-Gesetz mit der offenen Lesart zu § 4 Abs 2 als Eingabe (`Antrag.eileiterZaehlt`). Vor dem 1. Oktober 2018
-    begonnene Versuche: `offen` (`altfall`). -/
+    begonnene Versuche und widersprüchliche Eingaben: `offen` (`ohneAntwort`). -/
 def pruefen (a : Antrag) : Ergebnis :=
-  if altfall a then .offen else
+  if ohneAntwort a then .offen else
   match a.eileiterZaehlt with
   | .nein => pruefenLesart false a
   | .ja => pruefenLesart true a
@@ -518,7 +530,7 @@ def pruefen (a : Antrag) : Ergebnis :=
 
 /-- Die praktische Antwort auf „Zahlt der Fonds?“: Ein feststehender Mangel geht der offenen Lesart vor. -/
 def anspruchW (a : Antrag) : Wertung :=
-  if altfall a then .offen else
+  if ohneAntwort a then .offen else
   match pruefen a with
   | .anspruch => .ja
   | .keinAnspruch _ => .nein
@@ -535,12 +547,12 @@ theorem lesart_materialien_weiter (a : Antrag) (h : pruefenLesart false a = .ans
   · rw [versuchGedeckt_nachMaterialien a.bisher hg]
     exact id
 
-/-- **Satz (feststehend schlägt offen, alle Anträge ab 1. Oktober 2018):** Besteht bei offener Lesart auch nach den
+/-- **Satz (feststehend schlägt offen, alle beurteilten Anträge):** Besteht bei offener Lesart auch nach den
     Erläuterungen kein Anspruch, ist die Antwort Nein. -/
-theorem anspruchW_nein_feststehend (a : Antrag) (hz : altfall a = false) (h : pruefenLesart true a ≠ .anspruch) :
+theorem anspruchW_nein_feststehend (a : Antrag) (hz : ohneAntwort a = false) (h : pruefenLesart true a ≠ .anspruch) :
     anspruchW { a with eileiterZaehlt := .offen } = .nein := by
   have e : ∀ m, pruefenLesart m { a with eileiterZaehlt := .offen } = pruefenLesart m a := fun _ => rfl
-  have ez : altfall { a with eileiterZaehlt := .offen } = false := hz
+  have ez : ohneAntwort { a with eileiterZaehlt := .offen } = false := hz
   have hf : pruefenLesart false a ≠ .anspruch := fun x => h (lesart_materialien_weiter a x)
   by_cases hg : pruefenLesart false a = pruefenLesart true a
   · have hp : pruefen { a with eileiterZaehlt := .offen } = pruefenLesart false a := by simp [pruefen, ez, e, hg]
@@ -554,9 +566,9 @@ theorem anspruchW_nein_feststehend (a : Antrag) (hz : altfall a = false) (h : pr
   · have hp : pruefen { a with eileiterZaehlt := .offen } = .offen := by simp [pruefen, ez, e, hg]
     simp [anspruchW, ez, hp, e, h]
 
-/-- **Satz (alle Anträge ab 1. Oktober 2018):** Ohne frühere Eileiterschwangerschaft kommt es auf die offene Lesart nicht
+/-- **Satz (alle beurteilten Anträge, `ohneAntwort`):** Ohne frühere Eileiterschwangerschaft kommt es auf die offene Lesart nicht
     an. -/
-theorem ohne_eileiterschwangerschaft_wortlaut (a : Antrag) (hz : altfall a = false) (h : ∀ v ∈ a.bisher, v.eileiterschwangerschaft = false) :
+theorem ohne_eileiterschwangerschaft_wortlaut (a : Antrag) (hz : ohneAntwort a = false) (h : ∀ v ∈ a.bisher, v.eileiterschwangerschaft = false) :
     pruefen a = pruefenLesart false a := by
   have hm : a.bisher.map Versuch.nachMaterialien = a.bisher := by
     have : ∀ v ∈ a.bisher, Versuch.nachMaterialien v = v := fun v hv => by
@@ -570,13 +582,13 @@ theorem ohne_eileiterschwangerschaft_wortlaut (a : Antrag) (hz : altfall a = fal
   cases a.eileiterZaehlt <;> simp
 
 /-- **Satz (Monotonie):** Wird die offene Lesart entschieden, bleibt ein entschiedenes Ergebnis, wie es ist. -/
-theorem pruefen_monoton (a : Antrag) : Monoton (fun w : Wertung => pruefen { a with eileiterZaehlt := w }) := by
+theorem pruefen_eileiter_monoton (a : Antrag) : Monoton (fun w : Wertung => pruefen { a with eileiterZaehlt := w }) := by
   intro v w h
   show pruefen { a with eileiterZaehlt := v } = .offen ∨
     pruefen { a with eileiterZaehlt := v } = pruefen { a with eileiterZaehlt := w }
   have h' : Wertung.Verfeinert v w := h
-  have ez : ∀ x, altfall { a with eileiterZaehlt := x } = altfall a := fun _ => rfl
-  cases hz : altfall a
+  have ez : ∀ x, ohneAntwort { a with eileiterZaehlt := x } = ohneAntwort a := fun _ => rfl
+  cases hz : ohneAntwort a
   case true => exact Or.inl (by simp [pruefen, ez, hz])
   rcases h' with h' | h'
   · subst h'
@@ -633,9 +645,9 @@ theorem alter_partner_grenze :
     pruefen { muster with geburtPartner := ⟨1977, 3, 1⟩, beginn := ⟨2027, 3, 1⟩ } = .keinAnspruch .partnerZuAlt := by
   decide
 
-/-- **Satz (Indikation, alle Anträge ab 1. Oktober 2018):** Ohne eine in § 4 Abs 1 genannte Sterilität gibt es keinen
+/-- **Satz (Indikation, alle beurteilten Anträge):** Ohne eine in § 4 Abs 1 genannte Sterilität gibt es keinen
     Anspruch, wie immer die übrigen Tatsachen liegen. Ausgewiesen. -/
-theorem ohne_genannte_sterilitaet_nie (a : Antrag) (hz : altfall a = false) (h : a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) = false) :
+theorem ohne_genannte_sterilitaet_nie (a : Antrag) (hz : ohneAntwort a = false) (h : a.sterilitaet.any (Sterilitaet.genanntFuer a.paarung) = false) :
     pruefen a = .keinAnspruch .keineGenannteSterilitaet := by
   have hl : ∀ m, pruefenLesart m a = .keinAnspruch .keineGenannteSterilitaet := fun m => by simp [pruefenLesart, h]
   simp only [pruefen, hz, hl, Bool.false_eq_true, ite_false]
@@ -681,10 +693,23 @@ def pruefenJedeGenuegt (a : Antrag) : Ergebnis :=
   pruefen { a with sterilitaet :=
     if a.paarung = .zweiFrauen then a.sterilitaet ++ a.sterilitaetPartnerin else a.sterilitaet }
 
-/-- **Satz (alle Anträge):** Ursachen bei der Partnerin, die das Kind nicht austragen will, ändern am Ergebnis nichts
-    (ErläutRV 445 BlgNR 25. GP). Ausgewiesen: folgt daraus, dass die Prüfung das Feld nicht liest. -/
-theorem sterilitaet_der_partnerin_unerheblich (a : Antrag) (x : List Sterilitaet) :
-    pruefen { a with sterilitaetPartnerin := x } = pruefen a := rfl
+/-- **Satz (alle Anträge zweier Frauen):** Ursachen bei der Partnerin, die das Kind nicht austragen will, ändern am Ergebnis nichts
+    (ErläutRV 445 BlgNR 25. GP). Ausgewiesen: folgt daraus, dass die Prüfung das Feld bei zwei Frauen nicht liest. -/
+theorem sterilitaet_der_partnerin_unerheblich (a : Antrag) (x : List Sterilitaet) (h : a.paarung = .zweiFrauen) :
+    pruefen { a with sterilitaetPartnerin := x } = pruefen a := by
+  have e : ∀ m, pruefenLesart m { a with sterilitaetPartnerin := x } = pruefenLesart m a := fun _ => rfl
+  have eo : ohneAntwort { a with sterilitaetPartnerin := x } = ohneAntwort a := by
+    have hb : (Paarung.zweiFrauen == Paarung.frauUndMann) = false := by decide
+    simp [ohneAntwort, eingabeUnklar, altfall, h, hb]
+  simp only [pruefen, e, eo]
+
+/-- **Satz (Grenze):** Frau und Mann, die Ursache des Mannes steht versehentlich im Feld der Partnerin: `offen`, nicht Nein.
+    Im richtigen Feld besteht der Anspruch (§ 4 Abs 1 Z 2). -/
+theorem partnerin_bei_frau_und_mann_offen :
+    pruefen { muster with sterilitaet := [], sterilitaetPartnerin := [.mann] } = .offen ∧
+    anspruchW { muster with sterilitaet := [], sterilitaetPartnerin := [.mann] } = .offen ∧
+    pruefen { muster with sterilitaet := [.mann], sterilitaetPartnerin := [] } = .anspruch := by
+  decide
 
 /-- **Satz (Unterschied der Lesarten):** Ist von zwei Frauen nur die steril, die das Kind nicht austragen will, gibt es nach
     den Erläuterungen keinen Anspruch, nach der Lesart „jede der beiden genügt“ schon. -/
@@ -811,19 +836,20 @@ example : verbraucht ([erfolglos, eileiter].map Versuch.nachMaterialien) ≤ ver
 /-- `lesart_materialien_weiter`, `ohne_eileiterschwangerschaft_wortlaut` und `sterilitaet_der_partnerin_unerheblich` am
     Musterantrag. -/
 example : pruefenLesart true muster = .anspruch ∧ pruefen muster = pruefenLesart false muster ∧
-    pruefen { muster with sterilitaetPartnerin := [.tubar] } = pruefen muster :=
+    pruefen { muster with paarung := .zweiFrauen, sterilitaetPartnerin := [.tubar] } =
+      pruefen { muster with paarung := .zweiFrauen } :=
   ⟨lesart_materialien_weiter muster (by decide), ohne_eileiterschwangerschaft_wortlaut muster (by decide) (by simp [muster]),
-    sterilitaet_der_partnerin_unerheblich muster _⟩
+    sterilitaet_der_partnerin_unerheblich { muster with paarung := .zweiFrauen } _ rfl⟩
 
 /-- `anspruchW_nein_feststehend`: eine Frau, die bei Beginn 40 ist. -/
 example : anspruchW { muster with geburtFrau := ⟨1987, 3, 1⟩, bisher := [eileiter], eileiterZaehlt := .offen } = .nein :=
   anspruchW_nein_feststehend { muster with geburtFrau := ⟨1987, 3, 1⟩, bisher := [eileiter] } (by decide) (by decide)
 
-/-- `pruefen_monoton`: von der offenen Lesart zum Wortlaut. -/
+/-- `pruefen_eileiter_monoton`: von der offenen Lesart zum Wortlaut. -/
 example : Verfeinerbar.Verfeinert
     (pruefen { muster with bisher := [eileiter], eileiterZaehlt := .offen })
     (pruefen { muster with bisher := [eileiter], eileiterZaehlt := .nein }) :=
-  pruefen_monoton { muster with bisher := [eileiter] } .offen .nein (Or.inl rfl)
+  pruefen_eileiter_monoton { muster with bisher := [eileiter] } .offen .nein (Or.inl rfl)
 
 /-- `hoechstens_vier_ohne_schwangerschaft`: drei erfolglose Fondsversuche, regelgerecht. -/
 example : anzahlFonds [erfolglos, erfolglos, erfolglos] ≤ 4 :=
