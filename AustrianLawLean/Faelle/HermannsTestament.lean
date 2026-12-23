@@ -63,7 +63,7 @@ Fünf Module greifen ineinander: Form (`TestamentForm`), Widerruf (`TestamentWid
 RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der Wortlaut steht in den importierten Modulen:
 ABGB §§ 578 bis 580, 583, 584, 587 bis 591 (`TestamentForm`), §§ 713, 714, 717 bis 719, 721 bis 724
 (`TestamentWiderruf`), §§ 647 bis 651, 653 (`TestamentVermaechtnis`), §§ 797 bis 805
-(`Erbantritt`); AußStrG §§ 153, 154 (`AbhandlungUnterbleiben`, `ZahlungsStatt`) §§ 165 bis 170 (`AussStrG.Inventar`) und § 177 (`AussStrG.Einantwortung`), Gesamtausgang `Verlassenschaftsverfahren`.
+(`Erbantritt`); AußStrG §§ 153, 154 (`AbhandlungUnterbleiben`, `ZahlungsStatt`), §§ 165 bis 170 (`AussStrG.Inventar`) und § 177 (`AussStrG.Einantwortung`), Gesamtausgang `Verlassenschaftsverfahren`.
 
 ## Nicht modelliert
 

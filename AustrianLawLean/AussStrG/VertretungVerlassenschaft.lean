@@ -42,7 +42,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 23. Dezember 2026, Justiz (§ 171: 4, § 172: 5, § 173: 14, § 174: 111 Treffer, davon die ersten 50 geladen, § 174a: 0, § 175: 3 Treffer). VfGH und VwGH zu diesen Paragrafen nicht abgefragt. Zur Frage, an welchem Tag die Vertretungsbefugnis bei einer Kuratorbestellung endet, brachte die Volltextsuche keinen Treffer.
 
-* § 173, OGH **RS0123138** (`ECLI:AT:OGH0002:2008:RS0123138`, 2Ob243/07k; 2Ob24/24d; 2Ob36/24v; 2024-03-21): »Uneinigkeit zwischen den Personen, denen gemeinschaftlich die Rechte nach § 810 ABGB zukommen, liegt auch vor, wenn auf Grund einer nachträglichen Erbantrittserklärung das Verfahren über das Erbrecht einzuleiten ist. In einem solchen Fall ist die Benützung und Verwaltung der Verlassenschaft durch einen Gerichtsbeschluss im Sinne des § 810 Abs 1 ABGB zu widerrufen oder (wenn möglich) detailliert neu zu regeln und erforderlichenfalls ein Verlassenschaftskurator zu bestellen, dessen Bestellung alle sonstigen Vertretungsbefugnisse beendet.« Einordnung: im Modell: eine nachträgliche Erbantrittserklärung, die das Verfahren über das Erbrecht auslöst, ist Fall 2 (`kuratorBestellen173`); der Widerruf der Benützung nach § 810 ABGB ist nicht modelliert.
+* § 173, OGH **RS0123138** (`ECLI:AT:OGH0002:2008:RS0123138`, 2Ob243/07k; 2Ob24/24d; 2Ob36/24v; 2024-03-21): »Uneinigkeit zwischen den Personen, denen gemeinschaftlich die Rechte nach § 810 ABGB zukommen, liegt auch vor, wenn auf Grund einer nachträglichen Erbantrittserklärung das Verfahren über das Erbrecht einzuleiten ist. In einem solchen Fall ist die Benützung und Verwaltung der Verlassenschaft durch einen Gerichtsbeschluss im Sinne des § 810 Abs 1 ABGB zu widerrufen oder (wenn möglich) detailliert neu zu regeln und erforderlichenfalls ein Verlassenschaftskurator zu bestellen, dessen Bestellung alle sonstigen Vertretungsbefugnisse beendet.« Einordnung: in diesem Fall liegt nach dem Rechtssatz auch Uneinigkeit vor (Fall 1), zugleich ist das Verfahren über das Erbrecht einzuleiten (Fall 2); `kuratorBestellen173` verlangt nur eines von beiden; der Widerruf der Benützung nach § 810 ABGB ist nicht modelliert.
 * § 173, OGH **RS0134764** (`ECLI:AT:OGH0002:2024:RS0134764`, 2Ob24/24d; 2024-03-21): »Im Interesse einer – von den Gesetzesmaterialien betonten – einfachen, klaren und auch dem Verkehrsschutz dienenden Regelung ist auch dann die Kuratorbestellung erforderlich, wenn sich die Erbansprecher bei einzuleitendem Verfahren über das Erbrecht in Bezug auf eine anstehende Vertretungshandlung einig sind.« Einordnung: im Modell: ist ein Verfahren über das Erbrecht einzuleiten und steht eine Vertretungshandlung an, ist ein Kurator auch bei Einigkeit erforderlich (`kuratorBestellen173`).
 * § 173, OGH **RS0123140** (`ECLI:AT:OGH0002:2008:RS0123140`, 2Ob243/07k; 2Ob176/11p; 1Ob75/16k; 2Ob27/17k; 2Ob24/24d; 2024-03-21): »Immer dann, wenn Vertretungshandlungen im Zusammenhang mit einem Nachlass anstehen, sind schon aus Gründen der Rechtssicherheit klare Vertretungsverhältnisse zu schaffen (hier: gemäß den §§ 160 ff AußStrG noch ausständige Verfahren aufgrund der widersprechenden Erbantrittserklärungen).« Einordnung: bei anstehenden Vertretungshandlungen sind klare Vertretungsverhältnisse zu schaffen; trägt den Fall mit `vertretungshandlungSteht`.
 * § 173, OGH **RS0007761** (`ECLI:AT:OGH0002:1952:RS0007761`, 3Ob16/52; 6Ob393/52; 6Ob634/76; 2014-06-26): »Ein Verlassenschaftskurator ist auch dann zu bestellen, wenn eine Überlassung der Besorgung und Verwaltung des Nachlasses durch die Erben mangels einer Einigung derselben nicht bewilligt werden kann.« Einordnung: ein Kurator auch dann, wenn mangels Einigung nicht überlassen werden kann; entspricht Fall 1.
@@ -197,11 +197,11 @@ def pflichten174a (anhaengig : Datum) (pflegevermaechtnisGeltendGemacht : Bool) 
     * @key 20003047/p175/t1/satz1 -/
 def entscheidetGericht175 (antragAufAbsonderung : Bool) : Ausgang := if antragAufAbsonderung then .besteht else .nichtGeregelt
 
-/-- **§ 175 Satz 2:** Darf das Gericht schon vor dem Beschluss dem Erben Verwaltung und Benützung entziehen und einen Kurator bestellen? Das steht ihm frei („kann“);
-    die Frage, ob es das tut, ist die Wertung. Ohne offenen Antrag regelt der Satz nichts.
+/-- **§ 175 Satz 2:** Darf das Gericht schon vor dem Beschluss dem Erben Verwaltung und Benützung entziehen und einen Kurator bestellen? Ja, solange der Antrag offen ist
+    („Es kann“): Ob das Gericht es tut, steht in seinem Ermessen und ist keine Eingabe. Ohne offenen Antrag regelt der Satz nichts.
     * @key 20003047/p175/t1/satz2 -/
-def vorlaeufigeEntziehung175 (antragGestellt beschlossen : Bool) (gerichtTut : Wertung) : Ausgang :=
-  if antragGestellt && !beschlossen then Ausgang.ausWertung gerichtTut else .nichtGeregelt
+def vorlaeufigeEntziehung175 (antragGestellt beschlossen : Bool) : Ausgang :=
+  if antragGestellt && !beschlossen then .besteht else .nichtGeregelt
 
 /-- **§ 175 Satz 3:** Ein bereits bestellter Verlassenschaftskurator hat nach Bewilligung die Rechte und Pflichten eines Separationskurators.
     * @key 20003047/p175/t1/satz3 -/
@@ -255,9 +255,8 @@ theorem ausstr_pflegevermaechtnis174a :
 
 /-- **§ 175:** Entscheidung des Gerichts; vorläufige Entziehung nur vor dem Beschluss; Separationskurator nach Bewilligung. -/
 theorem ausstr_absonderung175 :
-    entscheidetGericht175 true = .besteht ∧ entscheidetGericht175 false = .nichtGeregelt ∧ vorlaeufigeEntziehung175 true false .ja = .besteht ∧
-    vorlaeufigeEntziehung175 true false .nein = .nichtGeregelt ∧ vorlaeufigeEntziehung175 true false .offen = .offen ∧
-    vorlaeufigeEntziehung175 true true .ja = .nichtGeregelt ∧ vorlaeufigeEntziehung175 false false .ja = .nichtGeregelt ∧
+    entscheidetGericht175 true = .besteht ∧ entscheidetGericht175 false = .nichtGeregelt ∧ vorlaeufigeEntziehung175 true false = .besteht ∧
+    vorlaeufigeEntziehung175 true true = .nichtGeregelt ∧ vorlaeufigeEntziehung175 false false = .nichtGeregelt ∧
     istSeparationskurator175 true true = .besteht ∧ istSeparationskurator175 false true = .nichtGeregelt ∧
     istSeparationskurator175 true false = .nichtGeregelt := by decide
 

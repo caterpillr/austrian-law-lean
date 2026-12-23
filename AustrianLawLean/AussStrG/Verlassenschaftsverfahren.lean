@@ -110,12 +110,19 @@ theorem ausgang_alle_ausgaenge :
     ausgang { todestag := ⟨2004, 12, 31⟩, aktiven := 2000000, eintragungNoetig := false, einantwortung := none } = none := by
   decide
 
-/-- **§§ 165, 177:** Eine bedingte Erbantrittserklärung verlangt ein Inventar; ohne errichtetes und zugestelltes Inventar gibt es keine Einantwortung, mit ihm schon. -/
+/-- Der Ausgang bei werthaltigem Nachlass, wenn die Inventarfrage aus den Anlässen des § 165 gerechnet wird. -/
+private def ausgangNachAnlass (anlass : Inventar.Anlass165) (errichtet : Bool) : Option Ausgang :=
+  let inventar := ((Inventar.umfang165 ⟨2026, 1, 1⟩ anlass).map Inventar.inventarErforderlich).getD .offen
+  ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 2000000, eintragungNoetig := false,
+            einantwortung := some { musterLage with inventarErforderlich := inventar, inventarErrichtetUndZugestellt := errichtet } }
+
+/-- **§§ 165, 177:** Eine bedingte Erbantrittserklärung verlangt ein Inventar, ohne errichtetes und zugestelltes Inventar gibt es keine Einantwortung; ohne Anlass braucht es
+    keines; ist offen, ob der Nachlass erblos zufallen könnte, ist der Ausgang offen. -/
 theorem ausstr_inventar_vor_einantwortung :
-    let inv := Inventar.umfang165 ⟨2026, 1, 1⟩ { Inventar.musterAnlass with bedingteErklaerung := true }
-    inv.map Inventar.inventarErforderlich = some .ja ∧
-    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 2000000, eintragungNoetig := false, einantwortung := some { musterLage with inventarErforderlich := .ja } } = some .verfahrenLaeuft ∧
-    ausgang { todestag := ⟨2026, 1, 1⟩, aktiven := 2000000, eintragungNoetig := false, einantwortung := some { musterLage with inventarErforderlich := .ja, inventarErrichtetUndZugestellt := true } } = some .einantwortung := by
+    ausgangNachAnlass { Inventar.musterAnlass with bedingteErklaerung := true } false = some .verfahrenLaeuft ∧
+    ausgangNachAnlass { Inventar.musterAnlass with bedingteErklaerung := true } true = some .einantwortung ∧
+    ausgangNachAnlass Inventar.musterAnlass false = some .einantwortung ∧
+    ausgangNachAnlass { Inventar.musterAnlass with koennteErblosZufallen := .offen } false = some .offen := by
   decide
 
 end AustrianLawLean.AussStrG.Verlassenschaftsverfahren

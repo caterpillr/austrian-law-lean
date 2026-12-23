@@ -88,7 +88,10 @@ def inkrafttreten : Datum := ⟨2005, 1, 1⟩
 
 /-- Ab wann der heutige Wortlaut des Absatzes `absatz` des § `paragraph` gilt (§ 199, §§ 207a bis 207r; unnumerierte Paragrafen haben den Absatz 1). Alles nicht Genannte
     gilt seit dem Inkrafttreten. § 207m Abs 2 setzt § 6 Abs 3 mit dem Tag nach der Kundmachung in Kraft (BGBl I 59/2017, RIS: 26. April 2017). §§ 10a und 35: eigene
-    Funktionen.
+    Funktionen. §§ 165 bis 184: maßgeblicher Anknüpfungstag je Absatz ist bei §§ 165 Abs 1 und 2, 166 Abs 3, 168 Abs 1, 174 Abs 1, 178 Abs 2 und 181 Abs 1 der Beginn
+    des Verfahrens (§ 207k Abs 2; die Z 6 und 7 des § 165 Abs 1 richten sich nach dem Todestag, § 207k Abs 3), bei §§ 182 Abs 4 und 184 Abs 1 der Todestag (§ 207k Abs 3),
+    bei §§ 167, 176 Abs 2, 178 Abs 5 und 181 Abs 2 der Tag der Handlung (§ 207o nennt keine Verfahren), bei § 178 Abs 4 der Beschlusstag (§ 207r). Die §§ 174a, 181a,
+    181b, 182a und 184a gab es vorher nicht; sie sind hier nicht eingetragen.
     * @key 20003047/p207c/t1
     * @key 20003047/p207d/t1
     * @key 20003047/p207g/t1
@@ -174,6 +177,21 @@ def fassungAb (paragraph absatz : Nat) : Datum :=
   | 158, 1 => ⟨2017, 1, 1⟩
   | 158, 2 => ⟨2017, 1, 1⟩
   | 162, 1 => ⟨2009, 7, 1⟩
+  | 165, 1 => ⟨2017, 1, 1⟩
+  | 165, 2 => ⟨2017, 1, 1⟩
+  | 166, 3 => ⟨2017, 1, 1⟩
+  | 167, 1 => ⟨2018, 8, 1⟩
+  | 167, 2 => ⟨2018, 8, 1⟩
+  | 168, 1 => ⟨2017, 1, 1⟩
+  | 174, 1 => ⟨2017, 1, 1⟩
+  | 176, 2 => ⟨2018, 8, 1⟩
+  | 178, 2 => ⟨2017, 1, 1⟩
+  | 178, 4 => ⟨2024, 9, 1⟩
+  | 178, 5 => ⟨2018, 8, 1⟩
+  | 181, 1 => ⟨2017, 1, 1⟩
+  | 181, 2 => ⟨2018, 8, 1⟩
+  | 182, 4 => ⟨2015, 8, 17⟩
+  | 184, 1 => ⟨2015, 8, 17⟩
   | _, _ => inkrafttreten
 
 /-- Ab wann § 10a gilt (§ 207d).
@@ -482,6 +500,24 @@ theorem ausstr_stand_verlassenschaft_grenzen :
     stand 162 1 ⟨2009, 6, 30⟩ = .fruehereFassung ∧ stand 162 1 ⟨2009, 7, 1⟩ = .geltendeFassung ∧
     stand 144 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧ stand 161 1 ⟨2004, 12, 31⟩ = .altesRecht ∧
     fassungAb145a = ⟨2017, 1, 1⟩ ∧ fassungAb145a3 = ⟨2018, 7, 1⟩ ∧ fassungAb160a = ⟨2015, 8, 17⟩ := by decide
+
+/-- Die Absätze der §§ 165 bis 184, die nach 2005 einen neuen Wortlaut bekamen (auch nur in der Wortwahl): jeder beginnt an seinem Tag, nicht einen davor. -/
+theorem ausstr_stand_einantwortung_absaetze :
+    stand 165 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 165 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 165 2 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 165 2 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 166 3 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 166 3 ⟨2017, 1, 1⟩ = .geltendeFassung ∧ stand 166 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 167 1 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 167 1 ⟨2018, 8, 1⟩ = .geltendeFassung ∧
+    stand 167 2 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 167 2 ⟨2018, 8, 1⟩ = .geltendeFassung ∧ stand 167 3 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 168 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 168 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧ stand 168 2 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 174 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 174 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 176 2 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 176 2 ⟨2018, 8, 1⟩ = .geltendeFassung ∧ stand 176 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 178 2 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 178 2 ⟨2017, 1, 1⟩ = .geltendeFassung ∧ stand 178 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 178 4 ⟨2024, 8, 31⟩ = .fruehereFassung ∧ stand 178 4 ⟨2024, 9, 1⟩ = .geltendeFassung ∧
+    stand 178 5 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 178 5 ⟨2018, 8, 1⟩ = .geltendeFassung ∧
+    stand 181 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 181 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 181 2 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 181 2 ⟨2018, 8, 1⟩ = .geltendeFassung ∧ stand 181 3 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 182 4 ⟨2015, 8, 16⟩ = .fruehereFassung ∧ stand 182 4 ⟨2015, 8, 17⟩ = .geltendeFassung ∧ stand 182 3 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 184 1 ⟨2015, 8, 16⟩ = .fruehereFassung ∧ stand 184 1 ⟨2015, 8, 17⟩ = .geltendeFassung ∧ stand 184 2 ⟨2005, 1, 1⟩ = .geltendeFassung := by decide
 
 theorem ausstr_anwendbar205_grenzen :
     anwendbar205 ⟨2004, 12, 31⟩ false = .ausgeschlossen ∧ anwendbar205 ⟨2005, 1, 1⟩ false = .besteht ∧ anwendbar205 ⟨2005, 1, 1⟩ true = .ausgeschlossen := by decide

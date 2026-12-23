@@ -9,7 +9,8 @@ import AustrianLawLean.AussStrG.Todesfallverfahren
 # Inventar und Vermögenserklärung (§§ 165 bis 170 AußStrG)
 
 Wann ein Verzeichnis der Verlassenschaft zu errichten ist, was hineingehört, wie bewertet wird und was an seine Stelle tritt. Die Anlässe des § 165 standen bisher in
-`AussStrG.Verlassenschaftsverfahren`; der Gesamtausgang rechnet jetzt über `AussStrG.Einantwortung` aus diesem Modul.
+`AussStrG.Verlassenschaftsverfahren`. Der Gesamtausgang rechnet die Einantwortung in `AussStrG.Einantwortung`; ob ein Inventar nötig ist, ist dort die Eingabe
+`inventarErforderlich`, die `inventarErforderlich` aus diesem Modul liefern kann.
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 165 (`NOR40173168`), § 166 (`NOR40173159`), § 167 (`NOR40204948`), § 168 (`NOR40173160`), § 169 (`NOR40046797`), § 170 (`NOR40046798`).
 
@@ -80,11 +81,9 @@ VfGH 7. Oktober 2014, G 27/2014 ua (`ECLI:AT:VFGH:2014:G27.2014`): Der Antrag, �
 
 ## Befunde
 
-* **„wenn“ und „soweit“ (`ausstr_inventar_umfang`):** Die Z 1, 2, 3, 5 und 7 verlangen ein Inventar der ganzen Verlassenschaft, die Z 4 und 6 nur im Umfang des Anlasses.
+* **„wenn“ und „soweit“ (`ausstr_inventar_umfang`):** Die Z 1, 2, 3, 5 und 7 verlangen ein Inventar der ganzen Verlassenschaft, die Z 4 und 6 nur im Umfang des Anlasses. Ist Z 5 offen, ein Anlass nach Z 4 oder 6 aber sicher, steht mindestens dieser Teil fest (`mindestensSoweit`); § 170 sagt für den Rest nichts Sicheres.
 * **Z 7 nur bei Todesfällen ab 17. August 2015 (`ausstr_inventar_z7_stichtag`).**
 * **Ein Inventar ersetzt die Vermögenserklärung (`ausstr_vermoegenserklaerung`).**
-
-@nicht-modelliert 20003047/p168/abs3: Die Verlassenschaft trägt die Kosten jedes Inventars; keine Voraussetzung, die zu prüfen wäre.
 
 @nicht-modelliert 20003047/p169/t1/satz2: „Einer Annahme zu Gericht bedarf es nicht“ knüpft keine Rechtsfolge an eine Eingabe.
 
@@ -120,6 +119,9 @@ inductive Antragsteller165 where
   | kurator
   /-- Ein Pflichtteilsberechtigter (§ 804 ABGB, RS0135476). -/
   | pflichtteilsberechtigter
+  /-- Ein Erbe: § 803 ABGB setzt voraus, dass er die Inventarisierung beantragen kann, und schließt den Verzicht darauf im Voraus aus, § 804 ABGB gibt das Recht „auch“ dem
+      Pflichtteilsberechtigten; dasselbe rechnet `ABGB.Erbantritt.kannInventarBeantragen`. -/
+  | erbe
   /-- Eine andere Person; ob sie „dazu berechtigt“ ist, ist eine Wertung. -/
   | andere (dazuBerechtigt : Wertung)
   deriving DecidableEq, Repr
@@ -128,6 +130,7 @@ inductive Antragsteller165 where
 def antragBerechtigt165 : Antragsteller165 → Wertung
   | .kurator => .ja
   | .pflichtteilsberechtigter => .ja
+  | .erbe => .ja
   | .andere w => w
 
 /-- Die Anlässe des § 165 Abs 1 (alle Felder Pflichtfelder). -/
@@ -166,6 +169,8 @@ inductive Umfang165 where
   | vollstaendig
   /-- Ein Inventar ist nur insoweit zu errichten, als der Anlass reicht („soweit“, Z 4 und Z 6). -/
   | soweit
+  /-- Mindestens im Umfang eines sicheren Anlasses nach Z 4 oder Z 6, ob ganz, ist offen (Z 5 offen). -/
+  | mindestensSoweit
   /-- Kein Anlass. -/
   | keines
   | offen
@@ -196,7 +201,8 @@ def umfang165 (todestag : Datum) (l : Anlass165) : Option Umfang165 :=
     some (if l.bedingteErklaerung || l.pflichtteilMinderjaehrig || l.pflichtteilVertreterAusAnderemGrund || l.absonderungBewilligt || z7 then .vollstaendig
       else match l.koennteErblosZufallen with
         | .ja => .vollstaendig
-        | .offen => .offen
+        | .offen =>
+          if l.nacherbschaftZuBedenken || l.privatstiftungLetztwillig || decide (z6 = .ja) then .mindestensSoweit else .offen
         | .nein =>
           if l.nacherbschaftZuBedenken || l.privatstiftungLetztwillig then .soweit
           else match z6 with
@@ -204,10 +210,10 @@ def umfang165 (todestag : Datum) (l : Anlass165) : Option Umfang165 :=
             | .offen => .offen
             | .nein => .keines)
 
-/-- Ist überhaupt ein Inventar (ganz oder in Teilen) zu errichten? -/
+/-- Ist überhaupt ein Inventar (ganz oder in Teilen) zu errichten? Ein Teil ist auch dann sicher, wenn offen ist, ob es ganz zu errichten ist. -/
 def inventarErforderlich (u : Umfang165) : Wertung :=
   match u with
-  | .vollstaendig | .soweit => .ja
+  | .vollstaendig | .soweit | .mindestensSoweit => .ja
   | .keines => .nein
   | .offen => .offen
 
@@ -345,7 +351,8 @@ def schuldBetrag167 (rueckstandCent nebengebuehrenCent : Nat) : Nat := rueckstan
 /-! ## § 168: Verfahren zur Errichtung -/
 
 /-- **§ 168 Abs 1 Satz 1:** Der Gerichtskommissär hat bei der Errichtung des Inventars die Befugnisse der Todesfallaufnahme (§ 146 Abs 1,
-    `AussStrG.Todesfallverfahren.oeffnenBefugt`): öffnen nur zum Zweck des Inventars und unter Beiziehung zweier volljähriger Vertrauenspersonen.
+    `AussStrG.Todesfallverfahren.oeffnenBefugt`): Zum Zweck des Inventars öffnen, unter Beiziehung zweier volljähriger Vertrauenspersonen; ohne sie ausgeschlossen. Ohne den Zweck sagt
+    § 146 Abs 1 nichts (`nichtGeregelt`).
     * @key 20003047/p168/abs1/satz1 -/
 def oeffnenBeiInventar168 (zumZweckDesInventars : Bool) (beigezogen : List Todesfallverfahren.Vertrauensperson) : Ausgang :=
   Todesfallverfahren.oeffnenBefugt zumZweckDesInventars beigezogen
@@ -365,6 +372,15 @@ def beiziehung168 (zumZweckDesInventars : Bool) : Ausgang := if zumZweckDesInven
     * @key 20003047/p168/abs2/satz2 -/
 def gebuehrenbeschluss168 (direktEntrichtet : Bool) : Ausgang := if direktEntrichtet then .ausgeschlossen else .nichtGeregelt
 
+/-- Wer Kosten trägt. -/
+inductive Kostentraeger168 where
+  | verlassenschaft
+  deriving DecidableEq, Repr
+
+/-- **§ 168 Abs 3:** Die Kosten der Errichtung eines Inventars trägt die Verlassenschaft. Für andere Kosten sagt der Absatz nichts (`none`).
+    * @key 20003047/p168/abs3 -/
+def kostenInventar168 (kostenDerErrichtung : Bool) : Option Kostentraeger168 := if kostenDerErrichtung then some .verlassenschaft else none
+
 /-! ## §§ 169 und 170: Übermittlung und Vermögenserklärung -/
 
 /-- Wie zu übermitteln ist. -/
@@ -376,13 +392,14 @@ inductive Uebermittlung169 where
     * @key 20003047/p169/t1/satz1 -/
 def uebermittlung169 (partei : Bool) : Option Uebermittlung169 := if partei then some .ohneZustellnachweis else none
 
-/-- **§ 170 Satz 1:** Hat der Erbe eine Vermögenserklärung abzugeben? Wenn kein Inventar zu errichten ist; ist eines zu errichten, sagt der Satz nichts.
+/-- **§ 170 Satz 1:** Hat der Erbe eine Vermögenserklärung abzugeben? Wenn kein Inventar zu errichten ist; ist eines vollständig zu errichten, sagt der Satz nichts. Reicht das
+    Inventar nur soweit wie der Anlass oder ist offen, wie weit es reicht, ist für den Rest offen.
     * @key 20003047/p170/t1/satz1 -/
-def vermoegenserklaerung170 (inventar : Wertung) : Ausgang :=
-  match inventar with
-  | .nein => .besteht
-  | .ja => .nichtGeregelt
-  | .offen => .offen
+def vermoegenserklaerung170 (u : Umfang165) : Ausgang :=
+  match u with
+  | .keines => .besteht
+  | .vollstaendig => .nichtGeregelt
+  | .soweit | .mindestensSoweit | .offen => .offen
 
 /-- Die Vermögenserklärung nach § 170 Satz 1. -/
 structure Vermoegenserklaerung170 where
@@ -405,16 +422,19 @@ def hinweisStrafrecht170 (gibtErklaerungAb : Bool) : Ausgang := if gibtErklaerun
 /-- Das Verzeichnis, das in der Abhandlung steht. -/
 inductive Verzeichnis170 where
   | inventar
+  /-- Ein Inventar im Umfang des Anlasses; was an die Stelle für den Rest tritt, ist offen. -/
+  | inventarSoweit
   | vermoegenserklaerung
   | offen
   deriving DecidableEq, Repr
 
 /-- **§ 170 Satz 3:** Die Vermögenserklärung tritt in der Abhandlung an die Stelle des Inventars, wenn keines zu errichten ist.
     * @key 20003047/p170/t1/satz3 -/
-def verzeichnis170 (inventar : Wertung) : Verzeichnis170 :=
-  match inventar with
-  | .ja => .inventar
-  | .nein => .vermoegenserklaerung
+def verzeichnis170 (u : Umfang165) : Verzeichnis170 :=
+  match u with
+  | .vollstaendig => .inventar
+  | .soweit | .mindestensSoweit => .inventarSoweit
+  | .keines => .vermoegenserklaerung
   | .offen => .offen
 
 /-! ## Sätze -/
@@ -433,6 +453,12 @@ theorem ausstr_inventar_umfang :
     musterUmfang { musterAnlass with koennteErblosZufallen := .offen } = some .offen ∧
     musterUmfang { musterAnlass with antrag := some .kurator } = some .soweit ∧
     musterUmfang { musterAnlass with antrag := some .pflichtteilsberechtigter } = some .soweit ∧
+    musterUmfang { musterAnlass with antrag := some .erbe } = some .soweit ∧
+    musterUmfang { musterAnlass with koennteErblosZufallen := .offen, nacherbschaftZuBedenken := true } = some .mindestensSoweit ∧
+    musterUmfang { musterAnlass with koennteErblosZufallen := .offen, privatstiftungLetztwillig := true } = some .mindestensSoweit ∧
+    musterUmfang { musterAnlass with koennteErblosZufallen := .offen, antrag := some .kurator } = some .mindestensSoweit ∧
+    musterUmfang { musterAnlass with koennteErblosZufallen := .offen, antrag := some (.andere .offen) } = some .offen ∧
+    musterUmfang { musterAnlass with koennteErblosZufallen := .offen, antrag := some (.andere .nein) } = some .offen ∧
     musterUmfang { musterAnlass with antrag := some (.andere .ja) } = some .soweit ∧
     musterUmfang { musterAnlass with antrag := some (.andere .nein) } = some .keines ∧
     musterUmfang { musterAnlass with antrag := some (.andere .offen) } = some .offen ∧
@@ -450,7 +476,7 @@ theorem ausstr_inventar_z7_stichtag :
 
 /-- **§ 165 Abs 1 und Abs 2:** Die Umfänge heißen ein Inventar; die Gläubigeraufforderung von Amts wegen regelt die Bestimmung für Z 1; die bedingte Erklärung ist der Anlass Z 1. -/
 theorem ausstr_inventar_folgen :
-    inventarErforderlich .vollstaendig = .ja ∧ inventarErforderlich .soweit = .ja ∧ inventarErforderlich .keines = .nein ∧ inventarErforderlich .offen = .offen ∧
+    inventarErforderlich .vollstaendig = .ja ∧ inventarErforderlich .soweit = .ja ∧ inventarErforderlich .mindestensSoweit = .ja ∧ inventarErforderlich .keines = .nein ∧ inventarErforderlich .offen = .offen ∧
     aufforderungVonAmtsWegen165 true = .besteht ∧ aufforderungVonAmtsWegen165 false = .nichtGeregelt ∧ istBedingt .bedingt = true ∧ istBedingt .unbedingt = false := by decide
 
 /-- **§ 166:** Was in das Verzeichnis gehört und wer bestrittene Zugehörigkeit entscheidet; die Pflicht Dritter trifft nur Dritte bei strittigen Gegenständen. -/
@@ -509,10 +535,12 @@ theorem ausstr_verfahren168 :
 /-- **§§ 169 und 170:** Übermittlung an Parteien; ohne Inventar die Vermögenserklärung, vom Erben oder Vertreter unterschrieben, sie tritt an die Stelle. -/
 theorem ausstr_vermoegenserklaerung :
     uebermittlung169 true = some .ohneZustellnachweis ∧ uebermittlung169 false = none ∧
-    vermoegenserklaerung170 .nein = .besteht ∧ vermoegenserklaerung170 .ja = .nichtGeregelt ∧ vermoegenserklaerung170 .offen = .offen ∧
+    vermoegenserklaerung170 .keines = .besteht ∧ vermoegenserklaerung170 .vollstaendig = .nichtGeregelt ∧ vermoegenserklaerung170 .soweit = .offen ∧
+    vermoegenserklaerung170 .mindestensSoweit = .offen ∧ vermoegenserklaerung170 .offen = .offen ∧ kostenInventar168 true = some .verlassenschaft ∧ kostenInventar168 false = none ∧
     erklaerungVollstaendig170 ⟨true, true, true, false⟩ = true ∧ erklaerungVollstaendig170 ⟨true, true, false, true⟩ = true ∧
     erklaerungVollstaendig170 ⟨true, true, false, false⟩ = false ∧ erklaerungVollstaendig170 ⟨false, true, true, false⟩ = false ∧
     erklaerungVollstaendig170 ⟨true, false, true, false⟩ = false ∧ hinweisStrafrecht170 true = .besteht ∧ hinweisStrafrecht170 false = .nichtGeregelt ∧
-    verzeichnis170 .ja = .inventar ∧ verzeichnis170 .nein = .vermoegenserklaerung ∧ verzeichnis170 .offen = .offen := by decide
+    verzeichnis170 .vollstaendig = .inventar ∧ verzeichnis170 .soweit = .inventarSoweit ∧ verzeichnis170 .mindestensSoweit = .inventarSoweit ∧
+    verzeichnis170 .keines = .vermoegenserklaerung ∧ verzeichnis170 .offen = .offen := by decide
 
 end AustrianLawLean.AussStrG.Inventar

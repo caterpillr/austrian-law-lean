@@ -22,23 +22,25 @@ Stand 23. Dezember 2026, Zweig `ausstr-7`. Gesetzesnummer `20003047`, 26 Bestimm
 * § 167 Abs 1 Satz 2: Ob „offensichtlich geringen Wertes“ auch Hausrat und Gebrauchsgegenstände einschränkt, ist offen.
 * § 173 Abs 1: beide Fälle „erforderlichenfalls“; im Fall 2 mit anstehender Vertretungshandlung ist die Erforderlichkeit nach RS0134764 gegeben.
 * § 176 Abs 1: „andere erbrechtliche Ansprüche“; Unterhalt ja (RS0131313), Auflage nein (RS0133509).
-* § 181 Abs 1 Satz 2: Die Bedingungen des Satzes 1 gelten auch für Pflege- und Stundungsvereinbarungen (Annahme).
-* § 181a: „Schutz … und Rechtsübergang … erfordern“: Was der eine oder der andere verlangt, ist anzuwenden.
-* § 183: Für das Ende durch Überlassung an Zahlungs statt regelt der Paragraf nichts.
+* § 181 Abs 1 Satz 2: ‚vor der Einantwortung‘ gilt auch für Pflege- und Stundungsvereinbarungen, ‚mehrere Erben‘ nur für Satz 1 (Lesart von „Das Gleiche gilt“, gedeckt durch Abs 3).
+* § 181a: Was Schutz oder Rechtsübergang verlangt, ist anzuwenden; verlangt es keines, nicht („nur insoweit“).
+* § 183: Nach Überlassung an Zahlungs statt wird wie nach unterbliebener Abhandlung neu entschieden (OGH 2 Ob 4/25i Rz 11 bis 15).
 
 ## Übergangsrecht
 
 | Stelle | Änderung | Gilt ab | Anknüpfung |
 |---|---|---|---|
 | § 165 Abs 1 Z 7 | neu | 17.8.2015 | Todestag (§ 207k Abs 3) |
-| § 165 Abs 1 Z 2, Abs 2, §§ 166, 168, 174, 178 | ErbRÄG 2015 | 1.1.2017 | Anhängigkeit (§ 207k Abs 1, 2); nur § 168 Abs 1 Satz 2 rechnet anders, sonst Wortwahl |
+| §§ 165 Abs 1 und 2, 166 Abs 3, 168 Abs 1, 174 Abs 1, 178 Abs 2 | ErbRÄG 2015 | 1.1.2017 | Anhängigkeit (§ 207k Abs 1, 2); nur § 168 Abs 1 Satz 2 rechnet anders, sonst Wortwahl |
 | § 174a | neu | 1.1.2017 | Anhängigkeit |
 | § 181 Abs 1 Satz 2 | neu | 1.1.2017 | Anhängigkeit |
 | §§ 181a, 181b, 182 Abs 4, 182a, 184a | neu | 17.8.2015 | Todestag |
 | § 184 Abs 1 Satz 1 | Heimfall an die Republik zu Aneignung des Bundes | 17.8.2015 | Todestag; altes Recht gerechnet |
 | § 178 Abs 4 Satz 2 | neu | 1.9.2024 | Beschlusstag (§ 207r) |
-| §§ 167, 176, 178, 181 | schutzberechtigte Person (BGBl I 58/2018) | 1.8.2018 | Wortwahl |
+| §§ 167 Abs 1 und 2, 176 Abs 2, 178 Abs 5, 181 Abs 2 | schutzberechtigte Person (BGBl I 58/2018) | 1.8.2018 | Wortwahl; Tag der Handlung (§ 207o) |
 | übrige | unverändert seit 2005 | 1.1.2005 | Anhängigkeit (§ 205) |
+
+Die neuen Stände stehen je Absatz in `Geltung.fassungAb` (Grenztage in `ausstr_stand_einantwortung_absaetze`). Die §§ 174a, 181a, 181b, 182a und 184a gab es vorher nicht; dort ist in `fassungAb` nichts eingetragen.
 
 ## Rechtsprechung
 
@@ -46,14 +48,12 @@ Justiz und VfGH am 23. Dezember 2026 abgefragt; Einordnung je Treffer in den Mod
 
 ## Schnittstellen zu anderen Paketen
 
-* Paket 6 (`ausstr-6`, Kopf 889e4670) ist **nicht** eingemergt. Benutzt: `AbhandlungUnterbleiben.unterbleiben153`, `ZahlungsStatt.ueberlassung154`, `Todesfallverfahren.oeffnenBefugt` mit `Vertrauensperson`. `ZahlungsStatt.erbantrittNachUeberlassung` wird nur erwähnt.
-* `ausstr-6` entfernt `Verlassenschaftsverfahren.Ausgang.offen`. Dieses Paket braucht den Fall weiter, jetzt für `einantwortung177 = offen`. Beim Zusammenführen bleibt die Fassung dieses Pakets; die Zeile `some .offen => some .offen` für § 153 wird dann unerreichbar.
-* `ausstr-6` ändert `oeffnenBefugt` (ohne Erhebungszweck `nichtGeregelt`); der Satz `ausstr_verfahren168` verlangt dort nur „nicht `besteht`“.
-* `Verlassenschaftsverfahren` und `Fragen.Testament` werden in beiden Zweigen geändert.
+* Paket 6 (`ausstr-6`) ist eingemergt. Benutzt: `AbhandlungUnterbleiben.unterbleiben153` (gibt nie `offen`), `ZahlungsStatt.ueberlassung154`, `Todesfallverfahren.oeffnenBefugt` mit `Vertrauensperson`. `ZahlungsStatt.erbantrittNachUeberlassung` passt zu `folgen183` (Erbantrittserklärung nur bei Fortsetzung) und ist unverändert.
+* `Verlassenschaftsverfahren.Ausgang.offen` steht für `einantwortung177 = offen`.
 
 ## Nicht modelliert
 
-§ 168 Abs 3, § 169 Satz 2, § 178 Abs 3, § 184 Abs 2; die Voraussetzungen der §§ 812 bis 815 ABGB selbst; die EuErbVO; Gebühren; die Eintragung nach dem GBG; Anerkennung nach Art 45 bis 58 EuErbVO.
+§ 169 Satz 2, § 178 Abs 3; die Voraussetzungen der §§ 812 bis 815 ABGB selbst; die EuErbVO; Gebühren; die Eintragung nach dem GBG; Anerkennung nach Art 45 bis 58 EuErbVO.
 
 ## Geänderte Ergebnisse
 
@@ -61,13 +61,14 @@ Justiz und VfGH am 23. Dezember 2026 abgefragt; Einordnung je Treffer in den Mod
 |---|---|---|---|
 | Gesamtausgang, reif zur Einantwortung | Schalter `einantwortungsreif` | aus `einantwortung177`; neu möglich `offen`, wenn eine Voraussetzung ungeklärt ist | § 177 |
 | Inventar Z 7 bei Tod vor 17.8.2015 | Inventar (Schalter `haftungBeschraenkt`) | kein Anlass | § 165 Abs 1 Z 7, § 207k Abs 3 |
-| Inventar Z 4 und Z 6 | ganzes Inventar (`true`) | nur insoweit (`soweit`) | § 165 Abs 1 |
+| Inventar Z 4 und Z 6 | ganzes Inventar (`true`) | nur insoweit (`soweit`), bei offener Z 5 mindestens dieser Teil (`mindestensSoweit`) | § 165 Abs 1 |
 
 ## Geänderte Signaturen
 
 * `Verlassenschaftsverfahren`: entfallen `InventarAnlass`, `inventarErforderlich`, `istBedingt`, `einzuantworten`, die Sätze `bedingt_braucht_inventar`, `minderjaehriger_pflichtteil`, `einantwortung_braucht_alle`, `ausstr_inventar_je_anlass`. Ersatz in `AussStrG.Inventar` und `AussStrG.Einantwortung`.
 * `Verlassenschaftsverfahren.Lage`: Feld `einantwortungsreif : Bool := false` wird `einantwortung : Option Einantwortungslage` ohne Vorgabe.
 * Aufrufer angepasst: `Faelle.HermannsTestament`, `Fragen.Testament`.
+* Nach dem Review (siehe Erledigung dort): `vorlaeufigeEntziehung175` ohne `gerichtTut`; `beschlussArt31_182a` ohne `zustehtNachAnzuwendendemRecht`; `amtsbestaetigung182` ohne `buch` (`Buch182` entfällt); `wirkung181` mit `schutzberechtigtBeteiligt` und `genehmigt`, Ergebnis `Ausgang` (`Wirkung181` entfällt); `vermoegenserklaerung170` und `verzeichnis170` nehmen `Umfang165`; `Umfang165.mindestensSoweit`, `Verzeichnis170.inventarSoweit`, `Antragsteller165.erbe`; neu `kostenInventar168`, `angabeImUebergabebeschluss184`.
 * `Geltung`: neue Konstanten `fassungAb165z7`, `fassungAb168Aeusserung`, `fassungAb174a`, `fassungAb178Amtswegig`, `fassungAb181Pflege`, `fassungAbEuErbVO`.
 * `verify/bool_defaults.json`: `Verlassenschaftsverfahren` von 16 auf 7 gesenkt.
 
@@ -86,6 +87,7 @@ Justiz und VfGH am 23. Dezember 2026 abgefragt; Einordnung je Treffer in den Mod
 | `duldungDritter166` | § 166 Abs 3 | „Dritte“, „Zutritt“, „Besichtigung“ |
 | `massstab167`, `angabenZugrundelegbar167`, `schuldenAnzufuehren167` | § 167 | „Verkehrswert“, „dreifachen Einheitswert“, „unbestrittenen und unbedenklichen Angaben“, „weitläufige Erhebungen“ |
 | `oeffnenBeiInventar168`, `schaetzungBeiwohnen168`, `beiziehung168`, `gebuehrenbeschluss168` | § 168 Abs 1, 2 | „Befugnisse“, „beizuwohnen“, „außerhalb des Sprengels“, „direkt“ |
+| `kostenInventar168` | § 168 Abs 3 | „Kosten der Errichtung eines Inventars“ |
 | `uebermittlung169` | § 169 | „ohne Zustellnachweis“ |
 | `vermoegenserklaerung170`, `verzeichnis170` | § 170 | „Ist kein Inventar zu errichten“, „tritt … an die Stelle“ |
 | `wirksam171`, `amtsbestaetigung172` | §§ 171, 172 | „von allen vertretungsbefugten Erbansprechern angezeigt“, „Auf Verlangen“ |
@@ -101,6 +103,7 @@ Justiz und VfGH am 23. Dezember 2026 abgefragt; Einordnung je Treffer in den Mod
 | `entscheidet182`, `gerichtskommissaerStelltAntrag182`, `amtsbestaetigung182`, `entsprechend182` | § 182 | „Grundbuchsgericht“, „ein Jahr nicht erheblich übersteigender Frist“, „mit Zustimmung aller Erben“ |
 | `beschlussArt31_182a` | § 182a | „unbekanntes dingliches Recht“ |
 | `verstaendigen183`, `folgen183`, `neuUeberGesamtwerte183`, `urkundeNachBeendigung183` | § 183 | „erst nach Beendigung“, „mit Einantwortung geendet“, „unterblieben“, „ergänzten Gesamtwerte“ |
+| `angabeImUebergabebeschluss184` | § 184 Abs 2 | „sinngemäß die nach § 178 erforderlichen Angaben“ |
 | `uebergabe184`, `schaetzung184`, `inventarZustellen184`, `anerkennungNachAussStrG184a` | §§ 184, 184a | „soweit sie sich der Bund aneignet“, „Antrag der Finanzprokuratur“, „nur einen Antrag auf Zustellung“ |
 | `vertretungskostenErsatz185`, `oeffentlicheVerhandlung185` | § 185 | „außer im Verfahren über das Erbrecht“ |
 
@@ -120,5 +123,4 @@ Definitionen ohne gültigen Mutanten (`schuldenAnzufuehren167`, `vermoegenserkla
 ## Nicht geprüft
 
 * Kein Gate, kein Vollbau, kein Link-Check über alle Module.
-* Der Stand nach dem Zusammenführen mit `ausstr-6` ist nicht gebaut.
-* `verify/zitate_gate.py` meldet im Arbeitsbaum zwei Zitate in `FinStrG/Tatbestand.lean`, die dieses Paket nicht berührt; ob das an fehlendem Zwischenspeicher liegt, ist nicht geprüft.
+* `verify/zitate_gate.py` meldet im Arbeitsbaum zwei Zitate in `FinStrG/Tatbestand.lean`, die dieses Paket nicht berührt; auf `main` sind sie behoben.

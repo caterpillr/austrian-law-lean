@@ -11,7 +11,8 @@ import AustrianLawLean.AussStrG.Inventar
 
 Was vor der Einantwortung geschehen muss (Verständigung, Sicherheit), wann das Gericht einantwortet, was im Beschluss steht, wem er zuzustellen ist, wozu die
 rechtskräftige Ausfertigung reicht, und Rechtsmittelverzicht und Rechtskraft. Die Einantwortung als Erwerbsgrund steht in §§ 797, 819 ABGB
-(`ABGB.TestamentsvollstreckerEinantwortung`); hier rechnet `einantwortung177` und § 819 wird damit abgeglichen.
+(`ABGB.TestamentsvollstreckerEinantwortung`); hier rechnet `einantwortung177`. Die beiden antworten verschieden: Fehlt eine Voraussetzung, sagt § 177 ‚nein‘, § 819 Satz 1
+‚offen‘ (`ausstr_einantwortung_abgb`).
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 176 (`NOR40204949`), § 177 (`NOR40046805`), § 178 (`NOR40263294`), § 179 (`NOR40046807`), § 180 (`NOR40046808`).
 
@@ -287,10 +288,10 @@ def ueberwindetSperre179 (ausfertigung rechtskraftBestaetigt : Bool) : Ausgang :
   if ausfertigung && rechtskraftBestaetigt then .besteht else .nichtGeregelt
 
 /-- **§ 180 Abs 1 erster Halbsatz:** Können die Parteien schon vor Erlassung des Einantwortungsbeschlusses auf Rechtsmittel gegen einen ihren Anträgen entsprechenden
-    Beschluss verzichten? Für Verzichte nach Erlassung regelt der Satz nichts.
+    Beschluss verzichten? Für andere Fälle (nach Erlassung, Beschluss nicht den Anträgen entsprechend) regelt der Satz nichts; er hat kein ‚nur‘.
     * @key 20003047/p180/abs1 -/
 def verzichtVorErlassungMoeglich180 (vorErlassung entsprichtDenAntraegen : Bool) : Ausgang :=
-  if !vorErlassung then .nichtGeregelt else if entsprichtDenAntraegen then .besteht else .ausgeschlossen
+  if vorErlassung && entsprichtDenAntraegen then .besteht else .nichtGeregelt
 
 /-- **§ 180 Abs 1 zweiter Halbsatz:** Dürfen die den Anträgen entsprechenden Anordnungen sogleich in Vollzug gesetzt werden? Wenn die Parteien verzichtet haben
     (RS0124995).
@@ -327,14 +328,13 @@ theorem ausstr_einantwortung177 :
     einantwortung177 { musterLage with uebrigeVoraussetzungen := .nein } = .nein ∧
     einantwortung177 { musterLage with uebrigeVoraussetzungen := .offen } = .offen := by decide
 
-/-- **§ 819 ABGB:** Wo § 177 AußStrG einantwortet, sagt § 819 Satz 1 bei abgegebenen Erbantrittserklärungen dasselbe. -/
-theorem ausstr_einantwortung_abgb (l : Einantwortungslage) (h : einantwortung177 l = .ja) :
-    ABGB.TestamentsvollstreckerEinantwortung.einantwortung819 true l.erbenUndQuotenStehenFest (einantwortung177 l) = .ja := by
-  have hf : l.erbenUndQuotenStehenFest = true := by
-    cases hb : l.erbenUndQuotenStehenFest with
-    | false => simp [einantwortung177, hb] at h
-    | true => rfl
-  simp [ABGB.TestamentsvollstreckerEinantwortung.einantwortung819, hf, h]
+/-- **§ 177 AußStrG und § 819 ABGB:** Bei nicht feststehenden Quoten sagt § 177 ‚nein‘, § 819 Satz 1 (das Modell liest ihn nur als Fall der Erfüllung) ‚offen‘. Und § 819
+    nennt die besonderen Voraussetzungen nicht: Ohne die Verständigungen antwortet § 177 ‚nein‘, § 819 mit den ‚übrigen Voraussetzungen‘ als Eingabe ‚ja‘. -/
+theorem ausstr_einantwortung_abgb :
+    einantwortung177 { musterLage with erbenUndQuotenStehenFest := false } = .nein ∧
+    ABGB.TestamentsvollstreckerEinantwortung.einantwortung819 true false .ja = .offen ∧
+    einantwortung177 { musterLage with verstaendigungenNachgewiesen := false } = .nein ∧
+    ABGB.TestamentsvollstreckerEinantwortung.einantwortung819 true true musterLage.uebrigeVoraussetzungen = .ja := by decide
 
 /-- **§ 176:** Wer zu verständigen ist, wann Sicherheit, Höchstbetrag, Hinterlegung, Auftrag, Quelle. -/
 theorem ausstr_sicherheit176 :
@@ -376,7 +376,7 @@ theorem ausstr_zustellung178 :
 /-- **§§ 179 und 180 Abs 1:** Rechtskraftbestätigung; Verzicht vor Erlassung; sofortiger Vollzug. -/
 theorem ausstr_verzicht180 :
     ueberwindetSperre179 true true = .besteht ∧ ueberwindetSperre179 true false = .nichtGeregelt ∧ ueberwindetSperre179 false true = .nichtGeregelt ∧
-    verzichtVorErlassungMoeglich180 true true = .besteht ∧ verzichtVorErlassungMoeglich180 true false = .ausgeschlossen ∧
+    verzichtVorErlassungMoeglich180 true true = .besteht ∧ verzichtVorErlassungMoeglich180 true false = .nichtGeregelt ∧
     verzichtVorErlassungMoeglich180 false true = .nichtGeregelt ∧ sofortVollziehbar180 true true = .besteht ∧ sofortVollziehbar180 false true = .nichtGeregelt ∧
     sofortVollziehbar180 true false = .nichtGeregelt := by decide
 

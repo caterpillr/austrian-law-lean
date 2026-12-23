@@ -4,6 +4,7 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 import AustrianLawLean.AussStrG.Geltung
 import AustrianLawLean.AussStrG.AbhandlungUnterbleiben
 import AustrianLawLean.AussStrG.Verhandlung
+import AustrianLawLean.AussStrG.Einantwortung
 
 /-!
 # Verfahren nach der Einantwortung, erblose Verlassenschaft und Kosten (§§ 182 bis 185 AußStrG)
@@ -55,20 +56,19 @@ Abgefragt am 23. Dezember 2026, Justiz (§ 182: 23, § 182a: 2, § 183: 9, § 18
 * § 182, OGH **RS0126597** (`ECLI:AT:OGH0002:2010:RS0126597`, 1Ob108/10d; 2010-12-15), Wortlaut nicht zitiert. Einordnung: vor der Einantwortung sind „Erben“ der jeweilige Vertreter der Verlassenschaft; im Modell Eingabe `zustimmungAllerErben` in diesem Sinn.
 * § 182, OGH **RKL0000104** (`ECLI:AT:LG00729:2011:RKL0000104`, 1R54/11b; 2011-03-18): »1) Für Anträge nach § 182 Abs 2 AußStrG ist der Gerichtskommissär nach dem RATG zu entlohnen. 2) Über den Entlohnungsanspruch hat das Abhandlungsgericht im außerstreitigen Verfahren zu entscheiden. 3) Die Frist des § 182 Abs 2 AußStrG ist verlängerbar. 4) Vor Antragstellung durch den Gerichtskommissär ist dem säumigen Berechtigten Gelegenheit zur Nachholung der versäumten Rechtshandlung zu geben.« Einordnung: die Frist des Abs 2 ist verlängerbar, vor dem Antrag des Gerichtskommissärs ist Gelegenheit zur Nachholung zu geben (LG); nur als Teil der Wertung über die angemessene Frist.
 * § 182, OGH **RS0127078** (`ECLI:AT:OGH0002:2011:RS0127078`, 5Ob97/11t; 8Ob22/13p; 2Ob9/16m; 2016-02-25): »Durch die Bestätigung nach § 182 Abs 3 AußStrG wird hinsichtlich § 14 Abs 1 Z 5 WEG bestätigt, dass dem Erwerbsvorgang keine verlassenschaftsgerichtlichen Bedenken entgegenstehen. Für den Anwendungsbereich des § 14 WEG wird mit einer solchen Bestätigung der Nachweis erbracht, dass der überlebende Eigentumspartner durch Anwachsung unmittelbar Eigentum am halben Mindestanteil des verstorbenen Teils erworben hat, sodass ihm eine dem (bücherlichen) Eigentümer vergleichbare Rechtsstellung zukommt. Sucht er vor der bücherlichen Einverleibung seines Eigentums um eine Rangordnung für die beabsichtigte Veräußerung an, kann der Antrag nur bewilligt werden, wenn der überlebende Teil der Eigentümerpartnerschaft diesen urkundlichen Nachweis erbringt.« Einordnung: zum Nachweis für § 14 WEG; nicht modelliert.
-* § 183, OGH **RS0135437** (`ECLI:AT:OGH0002:2025:RS0135437`, 2Ob4/25i; 2025-04-29): »Nach Überlassung an Zahlungs statt ist die Abgabe einer Erbantrittserklärung nur bei Fortsetzung des Verfahrens aufgrund des Bekanntwerdens weiterer Vermögenswerte (§ 183 AußStrG) zulässig.« Einordnung: nach Überlassung an Zahlungs statt ist eine Erbantrittserklärung nur bei Fortsetzung wegen weiteren Vermögens zulässig (`ZahlungsStatt.erbantrittNachUeberlassung`); § 183 regelt diesen Fall sonst nicht.
-* § 183, OGH **RS0008416** (`ECLI:AT:OGH0002:1984:RS0008416`, 3Ob530/84; 1Ob613/94 (1Ob634/94); 5Ob171/04i; 7Ob133/06v; 7Ob135/08s; 2Ob205/14g; 2Ob103/15h; 2Ob161/18t; 2Ob222/19i; 2Ob242/22k; 2Ob4/25i; 2025-04-29): »Beim Antrag auf Durchführung einer Nachtragsabhandlung ist es Sache des Antragstellers zu bescheinigen, dass der strittige Gegenstand (hier: Sparbuch) Nachlassvermögen ist.« Einordnung: zur Bescheinigung bei der Nachtragsabhandlung (altes Recht); nicht modelliert.
-* § 183, OGH **RS0115929** (`ECLI:AT:OGH0002:2001:RS0115929`, 4Ob227/01p; 3Ob15/06m; 7Ob135/08s; 4Ob194/08w; 5Ob105/09s; 6Ob18/10f; 5Ob205/11z; 2Ob221/13h; 2Ob12/17d; 4Ob60/18d; 2Ob161/18t; 2Ob222/19i; 2Ob242/22k; 2Ob4/25i; 2025-04-29): »Wird dem Verlassenschaftsgericht bescheinigt, dass ein bisher nicht berücksichtigter Anspruch der Verlassenschaft wahrscheinlich besteht, hat es gemäß § 179 Abs 2 AußStrG die bisher mangels Vermögen unterbliebene Verlassenschaftsabhandlung einzuleiten. Ein von einem nach dem Gesetz zum Erben Berufenen behaupteter Anfechtungsanspruch bildet ein Nachlassvermögen. Das Verlassenschaftsgericht hat in einem solchen Fall für die Verlassenschaft einen Kurator zu bestellen (oder die Besorgung und Verwaltung des Nachlasses an die Erben gemäß § 145 AußStrG zu überlassen), damit dieser den Anspruch geltend mache; bei anderer Vorgangsweise läge eine Rechtsverweigerung vor. Der Kurator (oder der mit Besorgung und Verwaltung des Nachlasses beauftragte Erbe) könnte dann namens der ruhenden Verlassenschaft etwa auf Nichtigerklärung des Übergabsvertrags und Ausfolgung der Liegenschaft klagen.« Einordnung: zum früheren § 179 Abs 2; nicht modelliert.
+* § 183, OGH **RS0135437** (`ECLI:AT:OGH0002:2025:RS0135437`, 2Ob4/25i; 2025-04-29): »Nach Überlassung an Zahlungs statt ist die Abgabe einer Erbantrittserklärung nur bei Fortsetzung des Verfahrens aufgrund des Bekanntwerdens weiterer Vermögenswerte (§ 183 AußStrG) zulässig.« Einordnung: nach Überlassung an Zahlungs statt ist eine Erbantrittserklärung nur bei Fortsetzung wegen weiteren Vermögens zulässig (`ZahlungsStatt.erbantrittNachUeberlassung`); die Fortsetzung richtet sich nach § 183 (`folgen183`, OGH 2 Ob 4/25i Rz 11 bis 15).
+* § 183, OGH **RS0008416** (`ECLI:AT:OGH0002:1984:RS0008416`, 3Ob530/84; 1Ob613/94 (1Ob634/94); 5Ob171/04i; 7Ob133/06v; 7Ob135/08s; 2Ob205/14g; 2Ob103/15h; 2Ob161/18t; 2Ob222/19i; 2Ob242/22k; 2Ob4/25i; 2025-04-29): »Beim Antrag auf Durchführung einer Nachtragsabhandlung ist es Sache des Antragstellers zu bescheinigen, dass der strittige Gegenstand (hier: Sparbuch) Nachlassvermögen ist.« Einordnung: gilt fort (OGH 2 Ob 4/25i Rz 15): Wer die Nachtragsabhandlung beantragt, muss das bisher unberücksichtigte Vermögen bescheinigen. `folgen183` setzt das bekannte Vermögen voraus; die Bescheinigung ist nicht modelliert.
+* § 183, OGH **RS0115929** (`ECLI:AT:OGH0002:2001:RS0115929`, 4Ob227/01p; 3Ob15/06m; 7Ob135/08s; 4Ob194/08w; 5Ob105/09s; 6Ob18/10f; 5Ob205/11z; 2Ob221/13h; 2Ob12/17d; 4Ob60/18d; 2Ob161/18t; 2Ob222/19i; 2Ob242/22k; 2Ob4/25i; 2025-04-29): »Wird dem Verlassenschaftsgericht bescheinigt, dass ein bisher nicht berücksichtigter Anspruch der Verlassenschaft wahrscheinlich besteht, hat es gemäß § 179 Abs 2 AußStrG die bisher mangels Vermögen unterbliebene Verlassenschaftsabhandlung einzuleiten. Ein von einem nach dem Gesetz zum Erben Berufenen behaupteter Anfechtungsanspruch bildet ein Nachlassvermögen. Das Verlassenschaftsgericht hat in einem solchen Fall für die Verlassenschaft einen Kurator zu bestellen (oder die Besorgung und Verwaltung des Nachlasses an die Erben gemäß § 145 AußStrG zu überlassen), damit dieser den Anspruch geltend mache; bei anderer Vorgangsweise läge eine Rechtsverweigerung vor. Der Kurator (oder der mit Besorgung und Verwaltung des Nachlasses beauftragte Erbe) könnte dann namens der ruhenden Verlassenschaft etwa auf Nichtigerklärung des Übergabsvertrags und Ausfolgung der Liegenschaft klagen.« Einordnung: zum früheren § 179 Abs 2 ergangen, die Prüfung gilt fort (OGH 2 Ob 4/25i Rz 15 mit RS0115929 [T13]): War bisher die Abhandlung unterblieben, auch nach Überlassung an Zahlungs statt, ist nach § 183 Abs 3 zu prüfen, ob die Voraussetzungen für Unterbleiben oder Überlassung weiter vorliegen oder abzuhandeln ist (`folgen183`). Die Kuratorbestellung für den Anspruch ist nicht modelliert.
 * § 184, OGH **RS0133192** (`ECLI:AT:OGH0002:2020:RS0133192`, 2Ob46/20h; 2020-05-26): »Bei der in § 157 Abs 4 AußStrG vorgesehenen Bestellung eines Verlassenschaftskurators handelt es sich nicht um eine materielle Voraussetzung für die Übergabe der Verlassenschaft an den Bund.« Einordnung: der Kurator nach § 157 Abs 4 ist keine materielle Voraussetzung der Übergabe; keine Eingabe.
 * § 184, OGH **RS0008104** (`ECLI:AT:OGH0002:1985:RS0008104`, 5Ob554/84; 7Ob622/86; 7Ob583/89; 2021-08-05): »Das Heimfallsrecht ist kein Erbrecht, sondern ein Aneignungsrecht spezifischer Art mit der Wirkung der Gesamtrechtsnachfolge, das in Wahrheit den Zweck hat, dass nachgelassenes Vermögen nicht herrenlos wird.« Einordnung: das Heimfallsrecht ist ein Aneignungsrecht (altes Recht); nicht gerechnet.
 * § 185, OGH **RS0123203** (`ECLI:AT:OGH0002:2008:RS0123203`, 6Ob212/07f; 6Ob289/07d; 1Ob124/10g; 2021-08-05): »Verfahren nach dem Anerbengesetz sind Teil des Verlassenschaftsverfahrens, wobei nach § 185 AußStrG BGBl I 2003/111 in Verlassenschaftsverfahren außer im Verfahren über das Erbrecht kein Ersatz von Vertretungskosten stattfindet; diese Bestimmung geht § 78 AußStrG vor.« Einordnung: § 185 geht § 78 vor, auch in Verfahren nach dem Anerbengesetz; im Modell `vertretungskostenErsatz185`.
 
 Zu § 185 sind 21 Treffer gemeldet, die überwiegend den Ersatz im Verfahren über das Erbrecht und das alte Recht betreffen; gelesen, ohne weiteren Beitrag.
 
-@nicht-modelliert 20003047/p184/abs2: „sinngemäß die nach § 178 erforderlichen Angaben“ legt keine eigene Liste fest (`AussStrG.Einantwortung.inhalt178`).
-
 ## Befunde
 
-* **§ 183 und die Überlassung an Zahlungs statt:** Abs 2 regelt das Ende mit Einantwortung, Abs 3 das Unterbleiben. Für den Fall, dass das Verfahren mit der Überlassung an Zahlungs statt endete, sagt § 183 nichts (`folgen183` gibt dann nichts).
+* **§ 183 und die Überlassung an Zahlungs statt:** Abs 3 nennt nur die unterbliebene Abhandlung. Nach OGH 2 Ob 4/25i (29. April 2025) wird auch nach Überlassung nur unter den Voraussetzungen des § 183 fortgesetzt (Rz 11, 12), und bei bescheinigtem Vermögen ist nach Abs 3 zu prüfen, ob Unterbleiben oder Überlassung weiter vorliegen oder abzuhandeln ist (Rz 15). `folgen183` rechnet das Ende durch Überlassung deshalb wie das Unterbleiben.
+* **§ 184 Abs 2 („sinngemäß“):** Sicher gehen die Angaben zur Verlassenschaft selbst in den Übergabebeschluss. Welche Angaben zu den Erben sinngemäß passen, ist offen (`angabeImUebergabebeschluss184`).
 
 ## Annahmen
 
@@ -89,6 +89,7 @@ namespace AustrianLawLean.AussStrG.NachEinantwortung
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
+open AustrianLawLean.AussStrG.Einantwortung (Inhalt178 Beschlusslage178 inhalt178)
 
 /-! ## § 182: Grundbuch -/
 
@@ -117,12 +118,6 @@ inductive Erwerb182 where
   | rechtsgeschaeft
   deriving DecidableEq, Repr
 
-/-- Die öffentlichen Bücher des § 182 Abs 3. -/
-inductive Buch182 where
-  | grundbuch
-  | firmenbuch
-  deriving DecidableEq, Repr
-
 /-- Der Antrag auf die Bestätigung nach § 182 Abs 3. -/
 structure Bestaetigungsantrag182 where
   /-- Es geht um Rechte auf bücherlich zu übertragende Sachen (beim Firmenbuch: die Eintragung). -/
@@ -135,12 +130,13 @@ structure Bestaetigungsantrag182 where
   deriving DecidableEq, Repr
 
 /-- **§ 182 Abs 3:** Hat das Verlassenschaftsgericht zu bestätigen, dass der Erwerber eingetragen werden kann? Nur für Erwerber, die nicht auf Grund der Einantwortung
-    erwerben; fehlt Antrag oder Zustimmung, ist die Bestätigung ausgeschlossen. Für das Firmenbuch gilt dies ebenso.
+    erwerben; fehlt Antrag oder Zustimmung, ist die Bestätigung ausgeschlossen. Für Bestätigungen zur Eintragung in das Firmenbuch gilt dies ebenso (Satz 2),
+    deshalb ist das Buch keine Eingabe; beim Firmenbuch meint `buecherlichZuUebertragen` die Eintragung.
     * @key 20003047/p182/abs3/satz1
     * @key 20003047/p182/abs3/satz2 -/
-def amtsbestaetigung182 (buch : Buch182) (a : Bestaetigungsantrag182) : Ausgang :=
+def amtsbestaetigung182 (a : Bestaetigungsantrag182) : Ausgang :=
   if a.erwerb = .einantwortung || !a.buecherlichZuUebertragen then .nichtGeregelt
-  else if a.antragDesErwerbers && a.zustimmungAllerErben then (match buch with | .grundbuch | .firmenbuch => .besteht)
+  else if a.antragDesErwerbers && a.zustimmungAllerErben then .besteht
   else .ausgeschlossen
 
 /-- **§ 182 Abs 4:** Gelten Abs 1 und 2 entsprechend? Wenn sich der Erwerb auf Grund der EuErbVO nach fremdem Recht richtet; vor dem 17. August 2015 `none`.
@@ -148,12 +144,13 @@ def amtsbestaetigung182 (buch : Buch182) (a : Bestaetigungsantrag182) : Ausgang 
 def entsprechend182 (todestag : Datum) (erwerbNachFremdemRecht : Bool) : Option Ausgang :=
   if Geltung.standAb Geltung.fassungAbEuErbVO todestag = .geltendeFassung then some (if erwerbNachFremdemRecht then .besteht else .nichtGeregelt) else none
 
-/-- **§ 182a:** Ist nach Art 31 EuErbVO mit Beschluss zu entscheiden? Über den Antrag, ein dem österreichischen Recht unbekanntes dingliches Recht in Österreich geltend
-    zu machen, das nach dem anzuwendenden Recht zusteht.
+/-- **§ 182a:** Ist nach Art 31 EuErbVO mit Beschluss zu entscheiden? Über den Antrag einer Person, die ein dem österreichischen Recht unbekanntes dingliches Recht in
+    Österreich geltend machen will. „das ihr … zusteht“ beschreibt das behauptete Recht; ob es zusteht, entscheidet erst der Beschluss (auch die Abweisung ergeht mit
+    Beschluss), deshalb ist es keine Eingabe.
     * @key 20003047/p182a/t1 -/
-def beschlussArt31_182a (todestag : Datum) (antrag unbekanntesDinglichesRecht zustehtNachAnzuwendendemRecht : Bool) : Option Ausgang :=
+def beschlussArt31_182a (todestag : Datum) (antrag unbekanntesDinglichesRecht : Bool) : Option Ausgang :=
   if Geltung.standAb Geltung.fassungAbEuErbVO todestag = .geltendeFassung then
-    some (if antrag && unbekanntesDinglichesRecht && zustehtNachAnzuwendendemRecht then .besteht else .nichtGeregelt)
+    some (if antrag && unbekanntesDinglichesRecht then .besteht else .nichtGeregelt)
   else none
 
 /-! ## § 183: Nachträglich bekanntes Vermögen -/
@@ -180,8 +177,8 @@ inductive Schritt183 where
   deriving DecidableEq, Repr
 
 /-- **§ 183 Abs 2 und 3:** Die Folgen von nachträglich bekanntem Vermögen je nach Ende. `inventarErrichtet`: ob ein Inventar oder nur die Vermögenserklärung vorliegt.
-    Eine Ergänzung des Einantwortungsbeschlusses ist in der Regel nicht nötig, § 178 Abs 2 aber anzuwenden. Für das Ende durch Überlassung an Zahlungs statt regelt
-    § 183 nichts (`none`).
+    Eine Ergänzung des Einantwortungsbeschlusses ist in der Regel nicht nötig, § 178 Abs 2 aber anzuwenden. Nach Überlassung an Zahlungs statt wird wie nach unterbliebener
+    Abhandlung nach Abs 3 neu entschieden (OGH 2 Ob 4/25i Rz 11 bis 15).
     * @key 20003047/p183/abs2/satz1
     * @key 20003047/p183/abs2/satz2
     * @key 20003047/p183/abs3 -/
@@ -190,7 +187,7 @@ def folgen183 (ende : Beendigung183) (inventarErrichtet : Bool) : Option (List S
   | .einantwortung =>
     some [if inventarErrichtet then .inventarErgaenzen else .erbenZurErgaenzungDerVermoegenserklaerungAuffordern, .paragraph178Abs2Anwenden]
   | .abhandlungUnterblieben => some [.neuEntscheidenNachParagraph153ff]
-  | .ueberlassungAnZahlungsStatt => none
+  | .ueberlassungAnZahlungsStatt => some [.neuEntscheidenNachParagraph153ff]
 
 /-- **§ 183 Abs 3:** Nach unterbliebener Abhandlung ist auf Grundlage der ergänzten Gesamtwerte neu nach §§ 153 ff zu entscheiden: Die bisherigen Aktiven und das neu
     bekannte Vermögen zählen zusammen (`AbhandlungUnterbleiben.unterbleiben153`, in Cent).
@@ -239,6 +236,16 @@ def uebergabe184 (todestag : Datum) (l : Uebergabelage184) : Option (Ausgang × 
 def schaetzung184 (antragDerFinanzprokuratur bisherUnterblieben : Bool) : Ausgang :=
   if antragDerFinanzprokuratur && bisherUnterblieben then .besteht else .nichtGeregelt
 
+/-- **§ 184 Abs 2:** Gehört die Angabe nach § 178 in den Übergabebeschluss? Der Beschluss hat „sinngemäß die nach § 178 erforderlichen Angaben zu enthalten“. Sicher passen die
+    Angaben zur Verlassenschaft selbst; die übrigen (an die Erben anknüpfenden und die Grundbuchsangaben) sind sinngemäß offen. Was § 178 nicht verlangt, verlangt auch § 184 nicht.
+    * @key 20003047/p184/abs2 -/
+def angabeImUebergabebeschluss184 (l : Beschlusslage178) (a : Inhalt178) : Wertung :=
+  if (inhalt178 l).contains a then
+    match a with
+    | .verlassenschaftName | .geburtstag | .todestag | .letzterWohnsitz => .ja
+    | _ => .offen
+  else .nein
+
 /-- **§ 184 Abs 3:** Ist das Inventar vor der Übergabe zuzustellen? An Personen, die zur Erbantrittserklärung aufgefordert worden waren, aber nur die Zustellung
     beantragt hatten.
     * @key 20003047/p184/abs3 -/
@@ -279,26 +286,27 @@ theorem ausstr_grundbuch182 :
     gerichtskommissaerStelltAntrag182 (some ⟨2026, 1, 10⟩) ⟨2026, 1, 11⟩ false .ja = .besteht ∧
     gerichtskommissaerStelltAntrag182 none ⟨2027, 3, 1⟩ false .ja = .nichtGeregelt := by decide
 
-/-- **§ 182 Abs 3:** Jede Voraussetzung; Firmenbuch ebenso. -/
+/-- **§ 182 Abs 3:** Jede Voraussetzung einzeln. -/
 theorem ausstr_amtsbestaetigung182 :
-    amtsbestaetigung182 .grundbuch ⟨true, .vermaechtnis, true, true⟩ = .besteht ∧ amtsbestaetigung182 .grundbuch ⟨true, .rechtsgeschaeft, true, true⟩ = .besteht ∧
-    amtsbestaetigung182 .firmenbuch ⟨true, .vermaechtnis, true, true⟩ = .besteht ∧ amtsbestaetigung182 .grundbuch ⟨true, .einantwortung, true, true⟩ = .nichtGeregelt ∧
-    amtsbestaetigung182 .grundbuch ⟨false, .vermaechtnis, true, true⟩ = .nichtGeregelt ∧ amtsbestaetigung182 .grundbuch ⟨true, .vermaechtnis, false, true⟩ = .ausgeschlossen ∧
-    amtsbestaetigung182 .grundbuch ⟨true, .vermaechtnis, true, false⟩ = .ausgeschlossen := by decide
+    amtsbestaetigung182 ⟨true, .vermaechtnis, true, true⟩ = .besteht ∧ amtsbestaetigung182 ⟨true, .rechtsgeschaeft, true, true⟩ = .besteht ∧
+    amtsbestaetigung182 ⟨true, .einantwortung, true, true⟩ = .nichtGeregelt ∧
+    amtsbestaetigung182 ⟨false, .vermaechtnis, true, true⟩ = .nichtGeregelt ∧ amtsbestaetigung182 ⟨true, .vermaechtnis, false, true⟩ = .ausgeschlossen ∧
+    amtsbestaetigung182 ⟨true, .vermaechtnis, true, false⟩ = .ausgeschlossen := by decide
 
 /-- **§§ 182 Abs 4 und 182a:** Randtag 17. August 2015; je Bedingung. -/
 theorem ausstr_euerbvo182 :
     entsprechend182 ⟨2015, 8, 17⟩ true = some .besteht ∧ entsprechend182 ⟨2015, 8, 17⟩ false = some .nichtGeregelt ∧ entsprechend182 ⟨2015, 8, 16⟩ true = none ∧
-    beschlussArt31_182a ⟨2015, 8, 17⟩ true true true = some .besteht ∧ beschlussArt31_182a ⟨2015, 8, 17⟩ false true true = some .nichtGeregelt ∧
-    beschlussArt31_182a ⟨2015, 8, 17⟩ true false true = some .nichtGeregelt ∧ beschlussArt31_182a ⟨2015, 8, 17⟩ true true false = some .nichtGeregelt ∧
-    beschlussArt31_182a ⟨2015, 8, 16⟩ true true true = none := by decide
+    beschlussArt31_182a ⟨2015, 8, 17⟩ true true = some .besteht ∧ beschlussArt31_182a ⟨2015, 8, 17⟩ false true = some .nichtGeregelt ∧
+    beschlussArt31_182a ⟨2015, 8, 17⟩ true false = some .nichtGeregelt ∧
+    beschlussArt31_182a ⟨2015, 8, 16⟩ true true = none := by decide
 
-/-- **§ 183:** Verständigung; je Ende die Folgen; Gesamtwerte über der Wertgrenze führen zur Abhandlung; Urkunden. -/
+/-- **§ 183:** Verständigung; je Ende die Folgen (nach Überlassung wie nach Unterbleiben); Gesamtwerte über der Wertgrenze führen zur Abhandlung; Urkunden. -/
 theorem ausstr_nachtrag183 :
     verstaendigen183 true false = .besteht ∧ verstaendigen183 true true = .nichtGeregelt ∧ verstaendigen183 false false = .nichtGeregelt ∧
     folgen183 .einantwortung true = some [.inventarErgaenzen, .paragraph178Abs2Anwenden] ∧
     folgen183 .einantwortung false = some [.erbenZurErgaenzungDerVermoegenserklaerungAuffordern, .paragraph178Abs2Anwenden] ∧
-    folgen183 .abhandlungUnterblieben false = some [.neuEntscheidenNachParagraph153ff] ∧ folgen183 .ueberlassungAnZahlungsStatt false = none ∧
+    folgen183 .abhandlungUnterblieben false = some [.neuEntscheidenNachParagraph153ff] ∧ folgen183 .ueberlassungAnZahlungsStatt false = some [.neuEntscheidenNachParagraph153ff] ∧
+    folgen183 .ueberlassungAnZahlungsStatt true = some [.neuEntscheidenNachParagraph153ff] ∧
     neuUeberGesamtwerte183 ⟨2026, 1, 1⟩ 100000 100000 false false false = some .ja ∧
     neuUeberGesamtwerte183 ⟨2026, 1, 1⟩ 400000 200000 false false false = some .nein ∧
     urkundeNachBeendigung183 true true = .besteht ∧ urkundeNachBeendigung183 false true = .nichtGeregelt ∧
@@ -318,6 +326,14 @@ theorem ausstr_uebergabe184 :
     uebergabe184 ⟨2014, 1, 1⟩ { musterUebergabe with erblos := false } = some (.ausgeschlossen, .republikOesterreich) ∧
     uebergabe184 ⟨2004, 12, 31⟩ musterUebergabe = none ∧ schaetzung184 true true = .besteht ∧ schaetzung184 false true = .nichtGeregelt ∧
     schaetzung184 true false = .nichtGeregelt ∧ inventarZustellen184 true true = .besteht ∧ inventarZustellen184 false true = .nichtGeregelt ∧ inventarZustellen184 true false = .nichtGeregelt := by decide
+
+/-- **§ 184 Abs 2:** Die Verlassenschaft ist sicher zu bezeichnen, die Angaben zu den Erben sind offen, und was § 178 nicht verlangt, verlangt auch der Übergabebeschluss nicht. -/
+theorem ausstr_uebergabebeschluss184 :
+    angabeImUebergabebeschluss184 ⟨false, false, false⟩ .verlassenschaftName = .ja ∧ angabeImUebergabebeschluss184 ⟨false, false, false⟩ .geburtstag = .ja ∧
+    angabeImUebergabebeschluss184 ⟨false, false, false⟩ .todestag = .ja ∧ angabeImUebergabebeschluss184 ⟨false, false, false⟩ .letzterWohnsitz = .ja ∧
+    angabeImUebergabebeschluss184 ⟨false, false, false⟩ .erbenName = .offen ∧ angabeImUebergabebeschluss184 ⟨false, false, true⟩ .grundbuchskoerper = .offen ∧
+    angabeImUebergabebeschluss184 ⟨false, false, false⟩ .grundbuchskoerper = .nein ∧
+    angabeImUebergabebeschluss184 ⟨false, false, false⟩ .hinweisErbteilungsuebereinkommen = .nein := by decide
 
 /-- **§ 184a:** Nur die nicht durch die EuErbVO geregelten Teile. -/
 theorem ausstr_anerkennung184a :

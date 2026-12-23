@@ -213,3 +213,43 @@ Nicht gemacht.
 * Mutationszahlen des Paketberichts.
 * Die Nachweise der EuErbVO selbst, VwGH, VfGH G 27/2014 (nicht erneut gelesen).
 * Rechtssätze vor 2005 zum AußStrG 1854.
+
+## Erledigung
+
+Jeder Befund wurde am Normtext (RIS, auch die Vorfassungen) und, wo er sich darauf stützt, an OGH 2 Ob 4/25i im Volltext geprüft. Alle 18 tragen, mit zwei Berichtigungen bei Befund 9.
+
+| Befund | Erledigung |
+|---|---|
+| 1 | `folgen183 .ueberlassungAnZahlungsStatt` gibt `neuEntscheidenNachParagraph153ff` (Rz 11, 12, 15). `ZahlungsStatt.erbantrittNachUeberlassung` passt weiter: Rz 12 und 20 lassen die Erklärung nur bei Fortsetzung zu. Unverändert. |
+| 2 | `anwenden181a`: verlangen weder Schutz noch Rechtsübergang die Anwendung, `ausgeschlossen`. |
+| 3 | `beschlussArt31_182a`: Parameter `zustehtNachAnzuwendendemRecht` gestrichen. |
+| 4 | `wirkung181` nimmt Beteiligung Schutzberechtigter und Genehmigung (`Wertung`): ohne nötige Genehmigung `ausgeschlossen`, offen `offen`. Die Pflicht kommt aus `genehmigungPflegschaftsgericht181`. |
+| 5 | `zuProtokollMoeglich181`: ‚mehrere Erben‘ nur für Erbteilung und Benützung; Pflege und Stundung auch beim Alleinerben, wie `sinngemaess181`. Lesart im Kopf. |
+| 6 | `vorlaeufigeEntziehung175` ohne `gerichtTut`: bei offenem Antrag `besteht`. |
+| 7 | Neuer Wert `Umfang165.mindestensSoweit` (Z 5 offen, Z 4 oder 6 sicher); `inventarErforderlich` dafür `ja`. |
+| 8 | `vermoegenserklaerung170` und `verzeichnis170` nehmen den Umfang: bei Teilinventar ist für den Rest `offen` bzw. `inventarSoweit`. |
+| 9 | 15 Absätze in `Geltung.fassungAb` eingetragen, je mit Grenztag beidseitig (`ausstr_stand_einantwortung_absaetze`). Berichtigt: § 178 Abs 1 ist seit 2005 wortgleich und bleibt weg; § 166 hat nur in Abs 3 einen neuen Wortlaut, § 176 nur in Abs 2. Anknüpfung: Verfahrensbeginn (§ 207k Abs 2) für §§ 165 Abs 1 und 2, 166 Abs 3, 168 Abs 1, 174 Abs 1, 178 Abs 2, 181 Abs 1; Todestag (§ 207k Abs 3) für §§ 182 Abs 4, 184 Abs 1; Tag der Handlung (§ 207o) für §§ 167, 176 Abs 2, 178 Abs 5, 181 Abs 2; Beschlusstag (§ 207r) für § 178 Abs 4. § 207m betrifft keinen dieser Paragraphen; die datierten Funktionen des Pakets rechnen mit dem richtigen Tag (bei § 207k Abs 2 „anhängig werden“ ist das der Beginn). `Stand` ist unverändert. |
+| 10 | `verzichtVorErlassungMoeglich180`: statt `ausgeschlossen` jetzt `nichtGeregelt`. |
+| 11 | `kostenInventar168` (§ 168 Abs 3) und `angabeImUebergabebeschluss184` (§ 184 Abs 2, über `inhalt178`): Angaben zur Verlassenschaft `ja`, übrige nach § 178 nötige `offen`, sonst `nein`. |
+| 12 | `ausstr_einantwortung_abgb` zeigt jetzt, wo § 177 und § 819 verschieden antworten; im Kopf genannt. |
+| 13 | `ausstr_inventar_vor_einantwortung` rechnet die Inventarfrage aus `umfang165` und `inventarErforderlich`. |
+| 14 | `amtsbestaetigung182` ohne `buch`, `Buch182` entfällt; Satz 2 im Doc. |
+| 15 | Alle Einordnungen der §§ 165 bis 185 gegen den Rechtssatz gelesen (die ohne Wortlaut nachgeladen). Geändert: RS0123138, RS0135437, RS0008416, RS0115929. Die übrigen passen. |
+| 16 | `Antragsteller165.erbe` (`ja`), gestützt auf §§ 803, 804 ABGB; `ABGB.Erbantritt` unverändert. |
+| 17 | Kopf `Inventar`, Doc `oeffnenBeiInventar168`, Komma in `Faelle.HermannsTestament`. |
+| 18 | Paketbericht: Schnittstellen und Folgestellen berichtigt. Köpfe nach dem Zusammenführen geprüft: In `Verlassenschaftsverfahren` steht kein ‚offen nach § 153‘ mehr, der Befund zu den Eintragungen ist im Kopf. |
+
+Antwort 10: `frage_sparbuch_nachtraeglich` nennt die Überlassung an Zahlungs statt.
+
+CORRECTIONS.md: sechs Zeilen (§ 177 zweimal, § 165 dreimal, `Geltung`).
+
+### Mutation
+
+`tools/mutiere.py`, `-j 1`. Geänderte und neue Definitionen der §§ 165 bis 185: 89 Mutanten, 71 gültig, alle 71 getötet. `nurSoweitWertung` und `vermoegenserklaerung170` hatten keinen gültigen Mutanten; je ein Handmutant wurde getötet. `Geltung.fassungAb` (ganze Tabelle): 361 Mutanten, 360 gültig, 322 getötet, 38 überlebt. Alle Überlebenden sind Zeilen der früheren Pakete (§§ 1 bis 162, Datum um einen Tag oder ein Jahr verschoben, ohne Satz mit Grenztag); die 30 Mutanten der 15 neuen Zeilen sind alle getötet.
+
+### Offen
+
+* §§ 174a, 181a, 181b, 182a und 184a gab es vor dem jeweiligen Stichtag nicht; auch § 182 Abs 4 ist neu. Sie sollen den Ausgang ‚nicht in Geltung‘ bekommen, den der Fix von Paket 8 an `Geltung.Stand` anlegt. § 182 Abs 4 steht vorläufig mit `fruehereFassung`.
+* § 165 Abs 1 hat in `fassungAb` einen Tag (1. Jänner 2017, Z 2); die Z 6 und 7 gelten ab 17. August 2015 nach dem Todestag.
+* Nicht gemacht (kein Befund): der Hinweis zur Rechtskraftbestätigung in `frage_grundbuch_nach_einantwortung`; die ‚unklare Sach- und Rechtslage‘ (RS0125697) bei der Amtsbestätigung.
+* Kein Gate, kein Vollbau. Gebaut mit `--wfail`: die geänderten Module, alle direkten Importeure von `Geltung` und `Fragen.Testament`.

@@ -152,11 +152,13 @@ theorem frage_zweites_testament_zerrissen :
 open AussStrG.NachEinantwortung in
 /-- **Frage:** Das Verfahren nach dem Tod meiner Mutter ist längst abgeschlossen. Jetzt habe ich ein Sparbuch von ihr gefunden. Was nun?
     **Antwort:** Melden Sie es dem Notar, der als Gerichtskommissär zuständig war. Hat das Verfahren mit der Einantwortung geendet, ergänzt er das Inventar oder fordert die Erben auf, die
-    Vermögenserklärung zu ergänzen; ein neuer Beschluss ist in der Regel nicht nötig (§ 183 Abs 2 AußStrG). War die Abhandlung unterblieben, wird über die neue Gesamtsumme
-    neu entschieden (§ 183 Abs 3). Angenommen ist ein Verfahren nach österreichischem Recht. -/
+    Vermögenserklärung zu ergänzen; ein neuer Beschluss ist in der Regel nicht nötig (§ 183 Abs 2 AußStrG). War die Abhandlung unterblieben oder wurde das Vermögen
+    Gläubigern an Zahlungs statt überlassen (bei kleinen, verschuldeten Nachlässen), wird über die neue Gesamtsumme neu entschieden (§ 183 Abs 3 AußStrG, OGH 2 Ob 4/25i).
+    Wer die Fortsetzung beantragt, sollte Belege für das Sparbuch mitbringen. Angenommen ist ein Verfahren nach österreichischem Recht. -/
 theorem frage_sparbuch_nachtraeglich :
     folgen183 .einantwortung false = some [.erbenZurErgaenzungDerVermoegenserklaerungAuffordern, .paragraph178Abs2Anwenden] ∧
-    folgen183 .abhandlungUnterblieben false = some [.neuEntscheidenNachParagraph153ff] := by
+    folgen183 .abhandlungUnterblieben false = some [.neuEntscheidenNachParagraph153ff] ∧
+    folgen183 .ueberlassungAnZahlungsStatt false = some [.neuEntscheidenNachParagraph153ff] := by
   decide
 
 open AussStrG.NachEinantwortung in
