@@ -32,10 +32,11 @@ diesem Stand sagt das Modell nichts. Übergangsbestimmungen wurden nicht gelesen
 * **OGH RS0010053** (17 Entscheidungen): »Bei der wörtlichen Auslegung darf nicht stehengeblieben werden, wenn sich dadurch für einzelne Bestimmungen kein Anwendungsgebiet ergibt, sie also sinnlos blieben (so schon SZ 44/25).«
 * **OGH RS0008788** (21 Entscheidungen): »erst der äußerste mögliche Wortsinn steckt die Grenze jeglicher Auslegung ab, die auch mit den sonstigen Interpretationsmethoden nicht überschritten werden darf.«
 * **OGH auf der Seite des VwGH:** RS0031382: »Eine Gesetzesbestimmung erfordert ihre Auslegung nur dann, wenn sie mehrdeutig, mißverständlich oder unvollständig ist.«
+  Weiter: »Dabei begründet der äußerste mögliche Wortsinn die Grenze jeglicher Auslegung.«
   (Nur in der Trefferliste gelesen, Entscheidungszahl nicht erhoben.) Ähnlich RS0008800 zu den Materialien (`ABGB.Auslegung.rs0008800`).
 * **VwGH** ECLI:AT:VWGH:2022:RO2018080001.J03: bei klarem und eindeutigem Ergebnis des Wortlauts »besteht für eine weitergehende Interpretation nach anderen Methoden grundsätzlich kein Raum mehr«.
-* **OGH** ECLI:AT:OGH0002:2026:0040OB00072.26F.0915.000 (4 Ob 72/26f, Rz 22): Die Entscheidung nennt den Wortlaut des § 236 Abs 1
-  ZPO eindeutig und verneint eine teleologische Reduktion dann aus sachlichen Gründen: »Aber auch für eine teleologische Reduktion des § 236 Abs 1 ZPO besteht kein Raum«.
+* **OGH** ECLI:AT:OGH0002:2026:0040OB00072.26F.0915.000 (4 Ob 72/26f, Rz 22): Die Entscheidung entnimmt dem Wortlaut des § 236 Abs 1
+  ZPO das Erfordernis der Präjudizialität eindeutig und verneint eine teleologische Reduktion dann aus sachlichen Gründen: »Aber auch für eine teleologische Reduktion des § 236 Abs 1 ZPO besteht kein Raum«.
 
 ## Was modelliert ist
 
@@ -50,7 +51,7 @@ diesem Stand sagt das Modell nichts. Übergangsbestimmungen wurden nicht gelesen
 ## Befunde
 
 * **RS0008768 schließt die korrigierende Auslegung unter drei Voraussetzungen aus** (`korrektur_ja_gdw`,
-  `wortlaut_allein_nie_ja`): klarer Wortlaut, relativ junges Gesetz und volle Übereinstimmung mit den Materialien. Dass sie ohne
+  `wortlaut_allein_nie_ja`): klarer Wortlaut, relativ junges Gesetz und volle Übereinstimmung mit den Materialien; im Modell gilt das nur, wenn nicht der Fall von RS0010053 vorliegt. Dass sie ohne
   diese Voraussetzungen möglich wäre, sagt der Rechtssatz nicht; das Modell antwortet dann nicht `.ja`. Allgemeinere
   Sätze (RS0031382, VwGH) bildet `korrekturAusgeschlossen` nicht ab; dort bleibt es beim klaren Wortlaut allein `.offen`.
 * **Ob der Satz aus RS0008765 (keine unübersteigbare Grenze) gilt, hängt nach T2 an drei Umständen** (`keineGrenze_ja_gdw`,
@@ -108,7 +109,7 @@ def rs0008768 : Rechtssatz :=
 /-- OGH RS0008788, 21 Entscheidungen: Grenze jeglicher Auslegung ist der äußerste mögliche Wortsinn. -/
 def rs0008788 : Rechtssatz :=
   { nummer := "RS0008788", gericht := .ogh, normen := ["ABGB §6", "ABGB Art. 4 § 6"], entscheidungen := 21,
-    leitsatz := "Der übliche formale Wortsinn ist nur ein Hinweis für die Auslegung der Norm, nicht mehr; erst der äußerste mögliche Wortsinn steckt die Grenze jeglicher Auslegung ab, die auch mit den sonstigen Interpretationsmethoden nicht überschritten werden darf." }
+    leitsatz := "Die Gesetzesauslegung darf nicht bei der Wortinterpretation stehen bleiben. Der übliche formale Wortsinn ist nur ein Hinweis für die Auslegung der Norm, nicht mehr; erst der äußerste mögliche Wortsinn steckt die Grenze jeglicher Auslegung ab, die auch mit den sonstigen Interpretationsmethoden nicht überschritten werden darf." }
 
 /-! ## OGH: ist der eindeutige Wortlaut eine Grenze? (RS0008765 mit Beisatz T2) -/
 

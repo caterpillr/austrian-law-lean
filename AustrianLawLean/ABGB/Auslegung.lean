@@ -103,11 +103,11 @@ Zitate:
   (1 Entscheidung): dann „besteht für eine weitergehende Interpretation nach anderen Methoden grundsätzlich kein Raum mehr“;
   ECLI:AT:VWGH:2025:RA2024010068.L01 (2): wenn „Zweifel über den Inhalt der Regelung nicht aufkommen“ können, ist die Untersuchung anderer
   Methoden „nicht möglich“. Das sind Sätze des VwGH zu Verwaltungsgesetzen; die Regel für alle Bereiche ist **Modellentscheidung**. Der OGH
-  sagt nur, der Vorrang der Wortauslegung vor der subjektiv-historischen gelte nur, wo die objektiv-teleologischen Kriterien keine oder
+  sagt, der Vorrang der Wortauslegung vor der subjektiv-historischen gelte nur, wo die objektiv-teleologischen Kriterien keine oder
   widersprüchliche Ergebnisse liefern (RS0008765, RS0109735), und dass bei der wörtlichen Auslegung nicht stehenzubleiben ist, wenn Bestimmungen
   sinnlos blieben (RS0010053). Der OGH sagt außerdem, selbst der eindeutige Gesetzeswortlaut sei keine unübersteigbare Grenze juristischer
-  Argumentation (RS0008765, mit einer Gegenausnahme im Beisatz T2), andererseits nach RS0031382, Auslegung brauche es nur bei mehrdeutigen
-  Bestimmungen; siehe
+  Argumentation (RS0008765, mit einer Gegenausnahme im Beisatz T2), andererseits nach RS0031382, eine Bestimmung brauche Auslegung nur, wenn sie mehrdeutig, mißverständlich oder
+  unvollständig sei; siehe
   `ABGB.AuslegungWortlaut` (Issue #399). Ob ein Wortlaut eindeutig ist, ist Parameter.
 * **Die Stufenfolge des § 7 ist eine Vorrangfolge** (`stufe1_geht_vor`, `stufe2_nur_nach_stufe1`, `offen_gdw`, `stufenfolge_hat_beleg`): Eine
   spätere Stufe wird nur befragt, wenn die frühere nichts entscheidet; entscheidet keine, ist der Ausgang offen und nicht „kein Anspruch“.

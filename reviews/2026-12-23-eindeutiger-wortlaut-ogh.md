@@ -39,3 +39,15 @@ Geprüft: `ABGB/AuslegungWortlaut.lean`, `Fragen/AuslegungWortlaut.lean` und die
 | Klasse 3: ‚Grenze auch der Analogie‘ (Frage 4, Befund 2) | Frage und Befund sprechen nur vom Satz selbst, nicht von der Zulässigkeit einer Analogie. |
 | Klasse 4: Formulierungen, Untergrenze der Entscheidungszahl, Leerzeilen, Zitatstellen, `vwghKeinRaum` | Behoben bzw. als ausgewiesen gekennzeichnet. |
 | Gate: Import und Modultabelle | Im Integrationscommit erzeugt. |
+
+## Zweite Gegenprüfung (nach der ersten Erledigung)
+
+Ein zweiter Leser prüfte die berichtigte Fassung gegen die gespeicherten RIS-Seiten. Kein Fund der Klasse 1.
+
+| Fund | Erledigung |
+|---|---|
+| Klasse 2: Antwort zur Frage, ob der klare Wortlaut genügt, übersah RS0031382 und RS0008788 | Antwort gilt jetzt ausdrücklich nur im Modell und nennt die verschiedenen Richtungen. |
+| Klasse 3: RS0031382 auf ‚Mehrdeutigkeit‘ verkürzt | Alle drei Merkmale genannt. |
+| Klasse 3: Befund zeigte nur eine Richtung | RS0008788 und RS0008765 ergänzt. |
+| Klasse 3: Frage zu RS0010053 ohne Hinweis auf die Lesart | Als Lesart gekennzeichnet. |
+| Klasse 4: vierte Bedingung, zweiter Satz von RS0031382, erster Satz im Leitsatz von RS0008788, ‚nur‘, Wiedergabe 4 Ob 72/26f | Behoben. |
