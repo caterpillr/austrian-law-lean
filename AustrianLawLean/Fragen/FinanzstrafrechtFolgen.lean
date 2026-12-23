@@ -1,6 +1,7 @@
 import AustrianLawLean.FinStrG.Haftung
 import AustrianLawLean.FinStrG.Strafarten
 import AustrianLawLean.FinStrG.Verfall
+import AustrianLawLean.FinStrG.Verfallsdrohung
 import AustrianLawLean.FinStrG.Verkuerzungszuschlag
 import AustrianLawLean.FinStrG.Vollstreckungsverjaehrung
 import AustrianLawLean.FinStrG.Zusammentreffen
@@ -40,7 +41,7 @@ theorem frage_finanzstrafe_des_angestellten :
     dann den Wert ersetzen (§ 19). Hat das Auto ein eingebautes Versteck, das sich nicht entfernen lässt, verfällt es auch ohne Ihr Verschulden. -/
 theorem frage_verliehenes_auto :
     let auto : Verfall.Lage := { Verfall.musterWare with gegenstand := .befoerderungsmittel, verborgen := .ja, eigentum := .dritterNachgewiesen }
-    Verfall.folge ⟨2026, 3, 2⟩ { auto with angedroht := false } = .keine ∧
+    Verfall.folge ⟨2026, 3, 2⟩ { auto with angedroht := Verfallsdrohung.drohung (.eingangsabgaben false) .schmuggel false .befoerderungsmittel } = .keine ∧ Verfallsdrohung.drohung (.bandeOderGewalt false) .schmuggel false .befoerderungsmittel = true ∧
     Verfall.folge ⟨2026, 3, 2⟩ auto = .wertersatz ∧ Verfall.folge ⟨2026, 3, 2⟩ { auto with vorwurfDritter := .ja } = .verfall ∧ Verfall.folge ⟨2026, 3, 2⟩ { auto with gegenstand := .mitVorrichtung } = .verfall := by
   decide +kernel
 

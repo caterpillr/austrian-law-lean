@@ -1334,8 +1334,14 @@ import AustrianLawLean.FHG.Pruefungen
 import AustrianLawLean.FHG.Zugang
 import AustrianLawLean.FinStrG.Anwendungsbereich
 import AustrianLawLean.FinStrG.Bemessung
+import AustrianLawLean.FinStrG.Eingangsabgaben
+import AustrianLawLean.FinStrG.FruehereStrafen
 import AustrianLawLean.FinStrG.Geltung
 import AustrianLawLean.FinStrG.Haftung
+import AustrianLawLean.FinStrG.Hinterziehung
+import AustrianLawLean.FinStrG.Monopol
+import AustrianLawLean.FinStrG.Ordnungswidrigkeiten
+import AustrianLawLean.FinStrG.Qualifikation
 import AustrianLawLean.FinStrG.Schenkungsmeldung
 import AustrianLawLean.FinStrG.Schuld
 import AustrianLawLean.FinStrG.Selbstanzeige
@@ -1344,6 +1350,7 @@ import AustrianLawLean.FinStrG.Strafrahmen
 import AustrianLawLean.FinStrG.Tatbestand
 import AustrianLawLean.FinStrG.Verband
 import AustrianLawLean.FinStrG.Verfall
+import AustrianLawLean.FinStrG.Verfallsdrohung
 import AustrianLawLean.FinStrG.Verjaehrung
 import AustrianLawLean.FinStrG.Verkuerzungszuschlag
 import AustrianLawLean.FinStrG.Versuch
@@ -1485,6 +1492,7 @@ import AustrianLawLean.Fragen.Feuerwehr
 import AustrianLawLean.Fragen.FeuerwehrLaender
 import AustrianLawLean.Fragen.Finanzstrafrecht
 import AustrianLawLean.Fragen.FinanzstrafrechtAllgemein
+import AustrianLawLean.Fragen.FinanzstrafrechtDelikte
 import AustrianLawLean.Fragen.FinanzstrafrechtFolgen
 import AustrianLawLean.Fragen.Fischerei
 import AustrianLawLean.Fragen.FischereiLaender

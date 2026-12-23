@@ -52,13 +52,13 @@ einen Werktag.
 ## Nicht modelliert
 
 * Die Mindestgeldstrafe und die Ersatzfreiheitsstrafe (§ 16, § 23 FinStrG), ob die Strafdrohung
-  wertabhängig im Sinn des § 23 Abs 4 FinStrG ist, die Zuständigkeit (Finanzstrafbehörde, `FinStrG/Zustaendigkeit`),
+  wertabhängig im Sinn des § 23 Abs 4 FinStrG ist (so `Strafrahmen`, als Lesart), die Zuständigkeit (Finanzstrafbehörde, `FinStrG/Zustaendigkeit`),
   die Verjährung (`FinStrG/Verjaehrung`), die weiteren Gründe des § 29 Abs 3 und die Abgabenerhöhung
   (`FinStrG/Selbstanzeige`), Verband (`FinStrG/Verband`; § 28a), mehrere Täter (Erwerber, Geber, Notar).
 * Die Frage, welche Vermögensteile „durch die nicht angezeigten Vorgänge übertragen“ wurden, wenn die
   Anzeigepflicht erst durch Zusammenrechnung entstand: das Modell nimmt die Summe der nicht angezeigten
   Vorgänge als Eingabe.
-* § 49a Abs 3 (Mitteilung nach § 109b EStG).
+* § 49a Abs 3 (Mitteilung nach § 109b EStG): `Ordnungswidrigkeiten`.
 
 Keine Rechtsauskunft. Siehe README.
 -/

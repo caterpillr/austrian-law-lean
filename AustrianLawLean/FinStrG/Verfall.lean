@@ -40,7 +40,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 17 (Justiz 64, VwGH 78, VfGH 10 Tref
 
 ## Nicht modelliert
 
-* Welche Finanzvergehen den Verfall androhen (§§ 35 bis 48b; Eingabe `angedroht`), die Beschlagnahme (§ 89), der Ablauf des selbständigen Verfahrens, die Kosten der Entfernung von Vorrichtungen und die Einforderung des Wertersatzes bei anerkannten Rechten aus dem Verwertungserlös.
+* Welche Finanzvergehen den Verfall androhen (Eingabe `angedroht`; sie liefert `Verfallsdrohung.drohung`), die Beschlagnahme (§ 89), der Ablauf des selbständigen Verfahrens, die Kosten der Entfernung von Vorrichtungen und die Einforderung des Wertersatzes bei anerkannten Rechten aus dem Verwertungserlös.
 * Die Gewichtung nach § 19 Abs 6 (Grundsätze der Strafbemessung); Fassungen vor 2011.
 
 Keine Rechtsauskunft. Siehe README.

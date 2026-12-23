@@ -180,11 +180,11 @@ def fruehereFrist : Tatart → Option (Nat × Datum)
 def tatbestandAb : Tatart → Option Datum
   | .abgabenbetrug _ => some (Geltung.Novelle.inkraft .novelle2011)
   | .ustBetrug => some (Geltung.Novelle.inkraft .umsatzsteuerbetrug2019)
-  | .p49a _ => some ⟨2008, 8, 1⟩
-  | .p49b => some ⟨2016, 8, 2⟩
-  | .p49c => some ⟨2020, 7, 1⟩
-  | .p49d => some ⟨2020, 1, 1⟩
-  | .p49e => some ⟨2024, 1, 1⟩
+  | .p49a _ => some (Geltung.Novelle.inkraft .schenkungsmeldung2008)
+  | .p49b => some (Geltung.Novelle.inkraft .laenderbericht2016)
+  | .p49c => some (Geltung.Novelle.inkraft .meldepflicht2020)
+  | .p49d => some (Geltung.Novelle.inkraft .plattformen2020)
+  | .p49e => some (Geltung.Novelle.inkraft .zahlungsdienstleister2024)
   | .p51b => some (Geltung.Novelle.inkraft .novelle2024)
   | .p49 | .andereFinanzordnungswidrigkeit | .uebrige => none
 
