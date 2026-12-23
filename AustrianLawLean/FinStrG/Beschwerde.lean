@@ -15,12 +15,12 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 150 `NOR40144
 
 ## Rechtsprechung
 
-@@RSP2@@
+Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 150 (26/0/2), § 151 (8/0/0), § 152 (63/0/20), § 153 (7/0/0), § 154 (2/0/2), § 155 (2/0/0), § 156 (40/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze, bei § 152 die zu den ersten 40 Dokumenten des VwGH. Das Bundesfinanzgericht ist nicht durchsucht.
 
 * **VwGH Ro 2023/16/0010** (J02): Ist das Verfahren abgeschlossen und keine Sachentscheidung mehr zu erwarten, kann auch die Entscheidung über die Akteneinsicht »mit Beschwerde angefochten werden«.
 * **VwGH 90/14/0088** (X02): Während des Verfahrens ist die Verweigerung der Akteneinsicht dagegen »erst mit einem Rechtsmittel gegen das das Verfahren abschließende Erkenntnis« anfechtbar.
-* **VwGH Ra 2026/16/0048** (L02): Berechtigt ist nach dem »unmissverständlichen Gesetzeswortlaut« nur der Adressat; beim Beschlagnahmebescheid nach der Rechtsprechung des VfGH auch der Beschuldigte (`Beschlagnahme`).
-* **VwGH Ra 2023/16/0075** (L02): Bei der Beschwerde einer »nicht zur Einbringung legitimierte[n] Person ist ein Mängelbehebungsauftrag nicht zu erlassen«.
+* **VwGH Ra 2026/16/0048** (L02): Berechtigt ist nach dem »unmissverständlichen Gesetzeswortlaut« nur der Adressat; »Andere Personen« sind es nicht. Beim Beschlagnahmebescheid sind nach der Rechtsprechung des VfGH auch der Beschuldigte und der Eigentümer berechtigt (`Beschlagnahme`).
+* **VwGH Ra 2023/16/0075** (L02): Bei der Beschwerde einer Person, die nicht zur Einbringung legitimiert ist, »ist ein Mängelbehebungsauftrag nicht zu erlassen«.
 * **VwGH 93/16/0020** (X02): Fehlen förmliche oder inhaltliche Erfordernisse, ist nicht zurückzuweisen, sondern es »hat in einem derartigen Fall ein Mängelbehebungsauftrag zu ergehen«.
 * **VwGH 2011/16/0200** (X02): Gegen die Zurückweisung als verspätet steht wieder die Beschwerde nach § 152 Abs 1 offen.
 * **VwGH 95/16/0169** (X02): Geht eine Durchsuchung über den Befehl hinaus, ist das Befehls- und Zwangsgewalt. **VwGH 99/13/0084** (X03): Wer nur einen richterlichen Befehl vollziehen sah, ohne Überschreitung, hat keine solche Beschwerde.
@@ -40,6 +40,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 150 `NOR40144
 * **Verzicht vor der Verkündung:** § 154 regelt ihn nicht. Lesart 1: Er ist unwirksam. Lesart 2: Er bindet, wenn der Inhalt bekannt war, wie nach § 145 Abs 3. `offen`.
 * **Sechs Monate enden an einem freien Tag:** Lesart 1: Die Frist endet am sechsten Monatstag. Lesart 2: Sie verlängert sich nach § 108 Abs 3 BAO bis zum nächsten Werktag. Dazwischen `offen`.
 * **Die Behörde entscheidet noch, die Verspätung war aber nicht überwiegend ihre Schuld:** § 152 Abs 3 verlangt die Einstellung, § 161 Abs 5 die Abweisung. `offen`.
+* **Beschwerdefrist gegen Befehls- und Zwangsgewalt, Ende an einem freien Tag:** Gerechnet ist der nächste Werktag (§ 108 Abs 3 BAO über § 56 Abs 2), weil es dieselbe Rechtsmittelfrist ist wie gegen Erkenntnisse (§ 150 Abs 2).
 * **Befehls- und Zwangsgewalt:** § 152 Abs 2 kennt den Antrag auf Aufschub nur bei Bescheiden: `nichtGeregelt`.
 
 ## Zeitlicher Bereich
@@ -49,6 +50,10 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 150 `NOR40144
 ## Nicht modelliert
 
 * Ob ein Rechtsmittel für unzulässig erklärt ist (Eingabe; etwa § 79 Abs 4, § 83 Abs 2, § 166 Abs 2), Zahl der Ausfertigungen (§ 153 Abs 2), Inhalt des Vorlageberichts und Zustellungen (§ 156 Abs 3), Bescheide des Bundesministeriums (§ 156 Abs 5).
+* Wo die Beschwerde gegen Befehls- und Zwangsgewalt einzubringen ist (§ 150 Abs 3 Satz 3: „auch bei der Finanzstrafbehörde“, in deren Bereich der Akt gesetzt wurde); für Erkenntnisse und Bescheide `Erkenntnis.stelleRichtig`.
+* Wer über den Antrag auf Aufschub entscheidet, wenn der Vorsitzende den Bescheid erlassen hat (er selbst), und dass die Verweigerung nicht abgesondert anfechtbar ist (§ 152 Abs 2 letzter Satz).
+* Die Prüfung durch das Bundesfinanzgericht (§ 156 Abs 4): Es geht nach denselben Regeln vor, also nach `erledigung`.
+* Form der Zurücknahme und die Zurücknahme nur eines Teils (§ 155 Satz 1 und 3).
 * Besondere Regeln für Beschwerden gegen Durchsuchung, Beschlagnahme, Auskünfte und Haft (`Durchsuchung`, `Beschlagnahme`, `Auskunft`, `Untersuchungshaft`).
 * Wie lange die Frist zur Nachholung verlängert werden kann: Das Gesetz nennt keine Dauer.
 
@@ -82,7 +87,7 @@ inductive Anfechter where
   | nebenbeteiligter (betroffen : Bool)
   deriving DecidableEq, Repr
 
-/-- § 151 Abs 1: Darf er das Erkenntnis anfechten? `einstellung`: Das Erkenntnis lautet insoweit auf Einstellung; `senat`: Ein Spruchsenat hat es gefällt. Die Aufzählung des § 151 ist abschließend. -/
+/-- § 151 Abs 1: Darf er das Erkenntnis anfechten? `einstellung`: Das Erkenntnis lautet insoweit auf Einstellung; `senat`: Ein Spruchsenat hat es gefällt. Ein Rechtsmittel gibt es nur, soweit das Gesetz es einräumt; § 151 zählt die Berechtigten auf, deshalb für alle anderen `false` (so der VwGH zum gleich gebauten § 152, Ra 2026/16/0048). -/
 def darfErkenntnisAnfechten (einstellung senat : Bool) : Anfechter → Bool
   | .beschuldigter => !einstellung
   | .amtsbeauftragter => senat
@@ -142,7 +147,7 @@ inductive Betroffener where
   | amtsbeauftragter
   deriving DecidableEq, Repr
 
-/-- § 152 Abs 1 Satz 3: Darf er Beschwerde erheben? `gewalt`: Angefochten wird Befehls- und Zwangsgewalt; `vomSenat`: Der Bescheid stammt von einem Spruchsenat oder dessen Vorsitzendem. Bei Befehls- und Zwangsgewalt gibt es keinen Adressaten; wer sich verletzt fühlt, ist `verletzter`, auch als Beschuldigter. -/
+/-- § 152 Abs 1 Satz 3: Darf er Beschwerde erheben? `gewalt`: Angefochten wird Befehls- und Zwangsgewalt; `vomSenat`: Der Bescheid stammt von einem Spruchsenat oder dessen Vorsitzendem. Bei Befehls- und Zwangsgewalt gibt es keinen Adressaten; wer sich verletzt fühlt, ist `verletzter`, auch als Beschuldigter. Bei der Beschlagnahme gilt für Beschuldigte und Eigentümer eine Ausnahme, die hier nicht erfasst ist (`Beschlagnahme`). -/
 def darfAktAnfechten (gewalt vomSenat : Bool) : Betroffener → Wertung
   | .adressat => Wertung.ofBool (!gewalt)
   | .beschuldigterNichtAdressat => if gewalt then .nein else .offen
@@ -288,7 +293,7 @@ theorem finstrg_beschwerdeinhalt_beispiele :
     (inhalt (.gegenEntscheidung false)).length = 4 ∧ (inhalt (.gegenEntscheidung true)).length = 5 ∧ (inhalt (.gegenBefehlsgewalt true)).length = 6 ∧ (inhalt (.gegenBefehlsgewalt false)).length = 5 ∧ (inhalt .saeumnis).length = 5 ∧
     fehlend (.gegenEntscheidung false) [.angefochteneEntscheidung, .begruendung] = [.anfechtungspunkte, .beantragteAenderungen] ∧ fehlend (.gegenEntscheidung true) [.angefochteneEntscheidung, .anfechtungspunkte, .beantragteAenderungen, .begruendung] = [.neueTatsachenUndBeweise] ∧
     fehlend (.gegenBefehlsgewalt true) [.angefochtenerAkt, .sachverhalt, .gruendeDerRechtswidrigkeit, .feststellungsbegehren, .angabenZurFrist] = [.handelndesOrgan] ∧ fehlend (.gegenBefehlsgewalt false) [.angefochtenerAkt, .sachverhalt, .gruendeDerRechtswidrigkeit, .feststellungsbegehren] = [.angabenZurFrist] ∧
-    fehlend .saeumnis [.saeumigeBehoerde, .sachverhalt, .verletztesRecht, .bestimmtesBegehren] = [.ablaufDerSechsMonate] := by
+    fehlend .saeumnis [.saeumigeBehoerde, .sachverhalt, .verletztesRecht, .bestimmtesBegehren] = [.ablaufDerSechsMonate] ∧ (inhalt (.gegenEntscheidung true)).Nodup ∧ (inhalt (.gegenBefehlsgewalt true)).Nodup ∧ (inhalt .saeumnis).Nodup := by
   decide
 
 /-- § 154: Ist die Beschwerde durch Verzicht verloren? `nachBekanntgabe`: Der Verzicht wurde nach Verkündung oder Zustellung ausdrücklich erklärt. -/

@@ -17,7 +17,20 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 165 `NOR40144
 
 ## Rechtsprechung
 
-@@RSP4@@
+Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 165 (36/3/6), § 166 (0), § 167 (119/0/0), § 168 (2/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze, bei § 167 die zu den ersten 40 Dokumenten. Das Bundesfinanzgericht ist nicht durchsucht.
+
+* **VwGH 98/14/0204** (X01 bis X03): Neu sind nur Tatsachen, »die im Zeitpunkt der Bescheiderlassung bereits vorhanden waren, aber erst später hervorgekommen sind«. Ein späteres Strafurteil, eine andere Beweiswürdigung und ein Rechenfehler der Behörde sind keine.
+* **VwGH 99/16/0217** (X02): Wären die Tatsachen der Partei »bei gehöriger Aufmerksamkeit« bekannt gewesen, zählen sie nicht. **VwGH 96/15/0135** (X01): Der Kenntnis des Grundes steht gleich, dass man sie sich »jederzeit« hätte verschaffen können.
+* **VwGH 90/13/0003** (X02): Ein neuer Zeuge genügt nur, wenn man von ihm oder davon, dass er »zweckdienliche Aussagen hätte machen können«, erst nach der Rechtskraft erfuhr.
+* **VwGH 2913/78** (X01): Nach einer Einstellung genügt für die Wiederaufnahme »ein gewisser Grad von Wahrscheinlichkeit« der Strafbarkeit.
+* **VwGH Ro 2024/13/0027** (J06): Ein geänderter Abgabenbescheid kann zur Wiederaufnahme nach lit d führen. **OGH RS0053499:** Der Antrag auf Wiederaufnahme des Abgabenverfahrens allein genügt dafür nicht.
+* **OGH RS0039251:** Wegen § 165 Abs 1 lit c ist das Urteil eines Zivilgerichts über eine Vorfrage »nicht ohne Bedeutung«.
+* **VfGH B 420/78:** »keine Bedenken« gegen die Beschränkung des Antragsrechts in § 165 Abs 3.
+* **VwGH 2002/15/0109** (X02): Ein Verschulden, »das über einen minderen Grad des Versehens hinausgeht, schließt die Wiedereinsetzung in den vorigen Stand aus«; minderer Grad ist »leichte Fahrlässigkeit«.
+* **VwGH Ra 2021/16/0057** (L03): Unterblieb die Belehrung über die Anmeldung der Beschwerde, ist das ein »unvorhergesehenes Ereignis«, das »einen Wiedereinsetzungsgrund herstellen kann«. **VwGH 91/16/0046** (X08): Wer eine Belehrung nicht liest, kann sich auf Unkenntnis nicht berufen.
+* **VwGH 2013/16/0215** (X01): Wiedereinsetzung gibt es nur bei verfahrensrechtlichen Fristen, nicht bei materiell-rechtlichen.
+* **VwGH 96/13/0208** (X01): Der Antrag allein ändert nichts; »Erst die Bewilligung« versetzt in die Lage vor der Versäumung zurück.
+* **VwGH Ra 2017/16/0101** (L03 und L04): Der Parteienvertreter ist für die Berechnung der Frist selbst verantwortlich; sein Verschulden steht dem der Partei gleich, das anderer Personen nicht.
 
 **Materialien** (Auslegungshilfe): ErläutRV 874 BlgNR XXIV. GP, Zu Z 48: Lit e soll die Bestrafung ermöglichen, wenn eine Selbstanzeige ihre Wirkung nach der Rechtskraft verliert; der Amtsbeauftragte erhält ‚ein eigenes Recht zur Beantragung einer solchen Wiederaufnahme‘, und die Frist wird von einem auf drei Monate verlängert.
 
@@ -26,12 +39,13 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 165 `NOR40144
 * **Nach einer Bestrafung kann die Behörde wegen neuer Tatsachen nicht zum Nachteil wiederaufnehmen** (`neue_tatsachen_nach_bestrafung`): Von Amts wegen geht das nur nach einer Einstellung oder wenn die Entscheidung erschlichen war oder die Selbstanzeige ihre Wirkung verlor.
 * **Nur der Einspruch gegen eine Strafverfügung setzt den Beschuldigten einer strengeren Strafe aus** (`nur_einspruch_kann_schaden`): Seine Beschwerde und sein Antrag auf Wiederaufnahme können das nicht.
 * **Der Antrag auf Wiedereinsetzung ohne die versäumte Handlung genügt nicht** (`finstrg_wiedereinsetzung_beispiele`).
-* **Die Wiederaufnahme ist enger als im Abgabenverfahren:** Nach § 303 Abs 1 lit b BAO genügt es, dass Tatsachen „neu hervorgekommen sind“ (`BAO.Wiederaufnahme`); hier müssen sie auch früher nicht geltend zu machen gewesen sein.
+* **Die Wiederaufnahme ist enger als im Abgabenverfahren:** Nach § 303 Abs 1 lit b BAO genügt es, dass Tatsachen neu hervorgekommen sind (`BAO.Wiederaufnahme`); hier müssen sie auch früher nicht geltend zu machen gewesen sein.
 
 ## Auslegung
 
-* **Antrag des Amtsbeauftragten wegen lit a oder e:** Abs 3 verweist auf „die Voraussetzungen des Abs. 2“, der nur lit b bis d nennt. Lesart 1: Bei lit a und e gibt es keine weitere Voraussetzung, der Antrag ist möglich. Lesart 2: Der Amtsbeauftragte darf nur in den Fällen des Abs 2, also lit b bis d nach einer Einstellung. `offen`.
+* **Antrag des Amtsbeauftragten wegen lit a oder e:** Abs 3 erlaubt ihn „unter den Voraussetzungen des Abs. 2“, der nur lit b bis d nennt. Lesart 1: Bei lit a und e gibt es keine weitere Voraussetzung, der Antrag ist möglich. Lesart 2: Der Amtsbeauftragte darf nur in den Fällen des Abs 2, also lit b bis d nach einer Einstellung. `offen`.
 * **Strengere Entscheidung auf Antrag des Amtsbeauftragten:** Lesart 1: § 166 Abs 6 gilt für jede Wiederaufnahme „über Antrag“, auch für diese; dann wäre sein Antrag nach einer Einstellung zwecklos. Lesart 2: Das Verbot schützt nur den, der selbst beantragt hat. `offen`.
+* **Fristen, die an einem freien Tag enden:** Drei Monate, ein Monat und das Jahr nach § 168 Abs 4 laufen bis zum nächsten Werktag (§ 108 Abs 3 BAO über § 56 Abs 2), die Frist des § 31 Abs 2 nicht, weil sie die Verjährung betrifft. Gegenlesart: Auch das Jahr begrenzt das Recht selbst und verlängert sich nicht.
 * **Schwereres Verschulden an der Versäumung:** Der Satz über den minderen Grad des Versehens setzt voraus, dass jedes größere hindert; so auch die Rechtsprechung.
 * **Antrag des Amtsbeauftragten auf Wiedereinsetzung:** § 167 Abs 1 nennt ihn nicht: `nichtGeregelt`.
 
@@ -42,6 +56,8 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 165 `NOR40144
 
 ## Nicht modelliert
 
+* Wo der Antrag einzubringen ist und wer entscheidet (§ 165 Abs 4, § 166 Abs 1): dort, wo die abschließende Entscheidung gefällt wurde. In welchem Umfang wiederaufgenommen wird (§ 166 Abs 2 Satz 1); bis zur neuen Entscheidung bleibt die alte bestehen (Satz 2).
+* Dass die Verjährung nach der Rechtskraft einer Bestrafung nicht entgegensteht (§ 165 Abs 6 Satz 2) und dass der Antrag wegen einer versäumten Verhandlung die Beschwerdefrist nicht verlängert (§ 168 Abs 2).
 * Was im wiederaufgenommenen Verfahren zu entscheiden ist (§ 166 Abs 4), welche Beweise zu wiederholen sind (Abs 3 Satz 2), Wertersatz (Abs 5), Wirkung für andere Antragsberechtigte (Abs 6 Satz 2).
 * Die aufschiebende Wirkung nach § 165 Abs 5 und § 166 Abs 2: Es gilt `Beschwerde.auszusetzen`, ohne dass ein Antrag nötig ist. Bei der Wiedereinsetzung liegt sie im Ermessen (§ 167 Abs 4).
 * Ob ein Grund, ein Ereignis oder ein Verschulden vorliegt (Eingaben).
@@ -100,7 +116,7 @@ structure Lage where
   /-- Vergehen, für die Frist des § 31 Abs 2. -/
   art : Verjaehrung.Tatart
   rechtskraft : Datum
-  /-- Tag, an dem der Antragsteller nachweislich vom Grund erfuhr; von Amts wegen ohne Bedeutung. -/
+  /-- Tag, an dem der Antragsteller nachweislich vom Grund erfuhr oder sich davon jederzeit Kenntnis verschaffen konnte (VwGH 96/15/0135); von Amts wegen ohne Bedeutung. -/
   kenntnis : Datum
   /-- Tag des Antrags oder der Verfügung von Amts wegen. -/
   tag : Datum
@@ -218,7 +234,7 @@ inductive Weg where
   | aufhebung
   deriving DecidableEq, Repr
 
-/-- § 145 Abs 2 mit VwGH 2002/14/0073, § 161 Abs 3 und 4, § 166 Abs 6, § 170 Abs 4: Darf die neue Entscheidung für den Beschuldigten ungünstiger sein als die frühere? -/
+/-- § 145 Abs 2 mit VwGH 2002/14/0073, § 161 Abs 3 und 4, § 166 Abs 6, § 170 Abs 4: Darf die neue Entscheidung für den Beschuldigten ungünstiger sein als die frühere? Von Amts wegen `ja`: Das Verbot des § 166 Abs 6 gilt nur bei Wiederaufnahme „über Antrag“, und nach einer Einstellung (§ 165 Abs 2) hätte die Wiederaufnahme sonst keinen Sinn. -/
 def strengerErlaubt : Weg → Wertung
   | .einspruch | .wiederaufnahmeVonAmtsWegen => .ja
   | .beschwerde amt => Wertung.ofBool amt

@@ -13,7 +13,8 @@ open FinStrG
 
 /-- **Frage:** Am 30. November 2026 wurde mir eine Strafverfügung des Finanzstrafamts zugestellt. Wie wehre ich mich, und was riskiere ich?
     **Antwort:** Erheben Sie bis 30. Dezember 2026 Einspruch bei der Behörde, die die Strafverfügung erlassen hat (§ 145 Finanzstrafgesetz). Eine Begründung ist nicht nötig, Beweismittel dürfen Sie gleich nennen. Bringen Sie ihn nicht beim Bundesfinanzgericht ein: Dort zählt er nur, wenn er noch in der Frist zur Behörde kommt.
-    Die Strafverfügung tritt außer Kraft, und das ordentliche Verfahren folgt. Bedenken Sie: Die Strafe kann dabei auch höher werden. Ohne Einspruch wirkt die Strafverfügung nach der Frist wie ein rechtskräftiges Erkenntnis. Fehlt darin die Belehrung über den Einspruch, läuft die Frist nicht. -/
+    Die Strafverfügung tritt außer Kraft, und das ordentliche Verfahren folgt. Bedenken Sie: Die Strafe kann dabei auch höher werden. Ohne Einspruch wirkt die Strafverfügung nach der Frist wie ein rechtskräftiges Erkenntnis. Fehlt darin die Belehrung über den Einspruch, läuft die Frist nicht. Haben Sie die Frist unverschuldet oder nur durch ein kleines Versehen versäumt,
+    kommt die Wiedereinsetzung in Frage (§ 167). -/
 theorem frage_einspruch_strafverfuegung :
     let ende := Erkenntnis.beschwerdefristEnde AVG.Fristen.kalender2026 ⟨2026, 11, 30⟩ (.nenntFrist (.monate 1))
     let e : Strafverfuegung.Einspruch := ⟨.beschuldigter, ⟨2026, 12, 30⟩, .finanzstrafbehoerde, false⟩
@@ -38,13 +39,15 @@ theorem frage_vereinfachte_strafverfuegung :
   decide +kernel
 
 /-- **Frage:** Ich will gegen das Straferkenntnis der Finanzstrafbehörde Beschwerde erheben. Muss ich trotzdem gleich zahlen, und kann die Strafe höher werden?
-    **Antwort:** Zahlen müssen Sie vorerst nicht: Die rechtzeitige Beschwerde schiebt das Erkenntnis auf (§ 151 Abs 2 Finanzstrafgesetz); ausgenommen ist nur eine wegen Fluchtgefahr verhängte Haft. Höher werden darf die Strafe nur, wenn auch der Amtsbeauftragte Beschwerde erhebt, und das kann er nur gegen Erkenntnisse eines Spruchsenates.
-    Hat nur der Beschuldigte angefochten, darf auch die Ersatzfreiheitsstrafe nicht steigen. In die Beschwerde gehören das Erkenntnis, das Sie bekämpfen, die bekämpften Punkte, die gewünschten Änderungen, die Begründung und neue Beweise. Fehlt etwas, muss die Behörde Ihnen Zeit zum Verbessern geben; lassen Sie diese Frist verstreichen, gilt die Beschwerde als
+    **Antwort:** Die Frist beträgt einen Monat ab Zustellung; wurde das Erkenntnis mündlich verkündet, müssen Sie die Beschwerde schon binnen einer Woche danach anmelden, wenn Sie in der Verhandlung anwesend oder vertreten waren (§ 150). Zahlen müssen Sie vorerst nicht: Die rechtzeitige Beschwerde schiebt das Erkenntnis auf (§ 151 Abs 2 Finanzstrafgesetz); ausgenommen ist nur eine wegen Fluchtgefahr verhängte Haft. Höher werden darf die Strafe nur, wenn auch der Amtsbeauftragte Beschwerde erhebt, und das kann er nur gegen Erkenntnisse eines Spruchsenates.
+    Hat nur der Beschuldigte angefochten, darf auch die Ersatzfreiheitsstrafe nicht steigen. In die Beschwerde gehören das Erkenntnis, das Sie bekämpfen, die bekämpften Punkte, die gewünschten Änderungen, die Begründung und neue Beweise. Wollen Sie eine mündliche Verhandlung, beantragen Sie sie gleich in der Beschwerde: Sonst kann das Gericht darauf verzichten, etwa wenn Sie nur die Höhe der Strafe bekämpfen oder diese höchstens 500 Euro beträgt (§ 160 Abs 2). Fehlt etwas, muss die Behörde Ihnen Zeit zum Verbessern geben; lassen Sie diese Frist verstreichen, gilt die Beschwerde als
     zurückgenommen. -/
 theorem frage_beschwerde_folgen :
     Beschwerde.aufschub .erkenntnis false .nein .nein = .kraftGesetzes ∧ Beschwerde.aufschub .haftNachErkenntnis false .nein .nein = .keiner ∧ Beschwerdeverfahren.strafeErlaubt false false ⟨500000, 10⟩ ⟨600000, 10⟩ = false ∧ Beschwerdeverfahren.strafeErlaubt false false ⟨500000, 10⟩ ⟨500000, 12⟩ = false ∧ Beschwerdeverfahren.strafeErlaubt true false ⟨500000, 10⟩ ⟨600000, 12⟩ = true ∧
-    Beschwerde.darfErkenntnisAnfechten false false .amtsbeauftragter = false ∧ Beschwerde.fehlend (.gegenEntscheidung true) [.angefochteneEntscheidung] = [.anfechtungspunkte, .beantragteAenderungen, .begruendung, .neueTatsachenUndBeweise] ∧ Beschwerde.erledigung true true .ohneAuftrag = .maengelauftrag ∧ Beschwerde.erledigung true true .nichtBehoben = .giltAlsZurueckgenommen := by
-  decide
+    Beschwerde.darfErkenntnisAnfechten false false .amtsbeauftragter = false ∧ Beschwerde.fehlend (.gegenEntscheidung true) [.angefochteneEntscheidung] = [.anfechtungspunkte, .beantragteAenderungen, .begruendung, .neueTatsachenUndBeweise] ∧ Beschwerde.erledigung true true .ohneAuftrag = .maengelauftrag ∧ Beschwerde.erledigung true true .nichtBehoben = .giltAlsZurueckgenommen ∧
+    (let b := { Beschwerdeverfahren.musterLage with nurStrafhoehe := true }
+     Beschwerdeverfahren.bfgVerhandlung ⟨2026, 12, 23⟩ b = some .kannAbsehen ∧ Beschwerdeverfahren.bfgVerhandlung ⟨2026, 12, 23⟩ { b with beantragt := true } = some .noetig) := by
+  decide +kernel
 
 /-- **Frage:** Nach der Verkündung am 21. Dezember 2026 habe ich noch im Saal auf die Beschwerde verzichtet. Ich hatte keinen Verteidiger dabei. Ist das endgültig?
     **Antwort:** Noch nicht. Ohne Rechtsanwalt oder Wirtschaftstreuhänder können Sie den Verzicht binnen drei Tagen schriftlich oder zur Niederschrift widerrufen (§ 154 Finanzstrafgesetz). Weil der 24. Dezember und die Tage danach frei sind, endet die Frist hier am Montag, 28. Dezember 2026. Bis dahin müssen Sie auch die Beschwerde anmelden, denn dafür haben Sie nur eine Woche ab der Verkündung. War Ihr
@@ -66,7 +69,7 @@ theorem frage_frist_im_spital_versaeumt :
 
 /-- **Frage:** Ich wurde 2024 wegen Abgabenhinterziehung bestraft, das Erkenntnis ist seit 9. Dezember 2024 rechtskräftig. Am 28. September 2026 habe ich einen Zeugen gefunden, der mich entlastet. Kann ich das Verfahren noch einmal aufrollen?
     **Antwort:** Ja, wenn Sie den Zeugen im ersten Verfahren nicht nennen konnten und seine Aussage voraussichtlich zu einem anderen Ergebnis geführt hätte (§ 165 Finanzstrafgesetz). Beantragen Sie die Wiederaufnahme binnen drei Monaten, seit Sie von ihm wissen, hier bis 28. Dezember 2026, und zwar bei der Behörde, die entschieden hat, oder beim
-    Bundesfinanzgericht, wenn dieses zuletzt entschieden hat. Fünf Jahre nach der Rechtskraft ist es bei der Abgabenhinterziehung zu spät. Schlechter als früher darf es für Sie auf Ihren Antrag hin nicht ausgehen. Kannten Sie den Zeugen schon damals, genügt das nicht. -/
+    Bundesfinanzgericht, wenn dieses zuletzt entschieden hat. Fünf Jahre nach der Rechtskraft ist es bei der Abgabenhinterziehung zu spät. Schlechter als früher darf es für Sie auf Ihren Antrag hin nicht ausgehen. Kannten Sie den Zeugen schon damals oder hätten Sie ihn bei gehöriger Aufmerksamkeit kennen müssen, genügt das nicht, außer Sie konnten nicht wissen, dass er etwas Entlastendes sagen kann. -/
 theorem frage_neuer_zeuge :
     let l : Wiederaufnahme.Lage := ⟨.beschuldigter, .neueTatsachen .ja, .ja, false, false, .uebrige, ⟨2024, 12, 9⟩, ⟨2026, 9, 28⟩, ⟨2026, 12, 28⟩⟩
     let p := Wiederaufnahme.pruefe AVG.Fristen.kalender2026
@@ -75,7 +78,7 @@ theorem frage_neuer_zeuge :
 
 /-- **Frage:** Ich habe am 1. Juni 2026 bei der Finanzstrafbehörde die Einstellung meines Verfahrens beantragt und keine Antwort bekommen. Was kann ich tun?
     **Antwort:** Seit 2. Dezember 2026 können Sie Säumnisbeschwerde an das Bundesfinanzgericht erheben, weil über einen Antrag, den das Gesetz vorsieht, sechs Monate lang nicht entschieden wurde (§ 152 Abs 3 Finanzstrafgesetz). Bringen Sie sie bei der säumigen Behörde ein und legen Sie dar, wann der Antrag dort einlangte. Das Gericht setzt der Behörde eine
-    Frist von höchstens drei Monaten, die es einmal verlängern kann. Entscheidet sie auch dann nicht, entscheidet das Gericht über Ihren Antrag. Liegt die Verspätung nicht überwiegend an der Behörde, wird Ihre Beschwerde abgewiesen. -/
+    Frist von höchstens drei Monaten, die es einmal verlängern kann. Entscheidet sie auch dann nicht, entscheidet das Gericht über Ihren Antrag. Liegt die Verspätung nicht überwiegend an der Behörde, wird Ihre Beschwerde abgewiesen. Ist das Untersuchungsverfahren inzwischen abgeschlossen, ist Ihr Antrag auf Einstellung gegenstandslos (§ 124 Abs 1). -/
 theorem frage_behoerde_antwortet_nicht :
     let s := Beschwerde.saeumnisbeschwerde AVG.Fristen.kalender2026 true ⟨2026, 6, 1⟩
     s ⟨2026, 12, 1⟩ = .nein ∧ s ⟨2026, 12, 2⟩ = .ja ∧ Beschwerde.saeumnisende false .ja = .gerichtEntscheidet ∧ Beschwerde.saeumnisende false .nein = .abweisung ∧ Beschwerde.verlaengerungErlaubt true .ja = .nein := by

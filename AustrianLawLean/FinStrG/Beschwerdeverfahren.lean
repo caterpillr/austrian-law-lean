@@ -11,7 +11,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 157 `NOR40178
 * **§ 157:** Soweit nichts Besonderes geregelt ist, gelten die Bestimmungen für das verwaltungsbehördliche Verfahren „sinngemäß“.
 * **§ 159:** Der Amtsbeauftragte bleibt bestellt; wenn „erforderlich oder zweckmäßig“ oder wenn es noch keinen gibt, bestellt der Vorstand einen. Ist das Bundesministerium für Finanzen „belangte Behörde“, ist es selbst Partei.
 * **§ 160 Abs 1:** Entschieden wird „nach vorangegangener mündlicher Verhandlung“, „es sei denn“, die Beschwerde ist zurückzuweisen, der Bescheid „bereits aufgrund der Aktenlage aufzuheben, das Verfahren einzustellen“ oder die Sache zurückzuverweisen.
-* **§ 160 Abs 2 und 3:** Das Gericht „kann“ absehen, wenn a) „nur eine unrichtige rechtliche Beurteilung behauptet wird“, b) „nur die Höhe der Strafe bekämpft wird“, c) „eine 500 Euro nicht übersteigende Geldstrafe“ verhängt wurde, d) die Beschwerde kein Erkenntnis betrifft und keine Partei die Verhandlung „in der Beschwerde beantragt hat“, oder wenn die Parteien „ausdrücklich darauf“ „verzichten“.
+* **§ 160 Abs 2 und 3:** Das Gericht „kann“ absehen, wenn a) „nur eine unrichtige rechtliche Beurteilung behauptet wird“, b) „nur die Höhe der Strafe bekämpft wird“, c) „eine 500 Euro nicht übersteigende Geldstrafe“ verhängt wurde oder d) die Beschwerde kein Erkenntnis betrifft, „und keine Partei“ die Verhandlung „in der Beschwerde beantragt hat“; außerdem (Abs 3), wenn die Parteien „ausdrücklich darauf“ „verzichten“.
 * **§ 160 Abs 4 und 5:** Die Verhandlung „ist öffentlich“. Unterbleibt sie nach Abs 2 oder 3, darf der Senat „im Umlaufwege“ beschließen, „wenn keines dieser Mitglieder widerspricht“.
 * **§ 161 Abs 1 und 4:** Das Gericht entscheidet „grundsätzlich in der Sache selbst mit Erkenntnis“. Es „kann“ mit Beschluss aufheben und zurückverweisen, „wenn es umfangreiche Ergänzungen des Untersuchungsverfahrens für erforderlich hält“.
 * **§ 162:** Inhalt der Entscheidung. **§ 163:** Zustellung an Amtsbeauftragten, belangte Behörde, Beschuldigten und zugezogene Nebenbeteiligte; ist das Bundesministerium belangt, an dieses und den Beschwerdeführer.
@@ -20,22 +20,38 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 157 `NOR40178
 
 ## Rechtsprechung
 
-@@RSP3@@
+Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 157 (48/0/2), § 158 (9/0/0), § 159 (2/0/0), § 160 (10/0/2), § 161 (136/0/0), § 162 (39/0/0), § 163 (4/0/0), § 169 (5/0/2), § 170 (12/0/2). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze, bei §§ 157 und 161 die zu den ersten 40 Dokumenten des VwGH. Das Bundesfinanzgericht ist nicht durchsucht. Die meisten Entscheidungen betreffen noch die Finanzstrafbehörde zweiter Instanz (bis Ende 2013).
+
+* **VwGH 2009/16/0099** (X03) und **2003/14/0086** (X03): Das »Verschlimmerungsverbot gilt auch hinsichtlich der Ersatzfreiheitsstrafe«. Wer die Geldstrafe herabsetzt und die Ersatzfreiheitsstrafe unverändert lässt, verstößt dagegen.
+* **VwGH 2006/14/0047** (X02): Auch »bei einer qualitativen Reduktion der strafbaren Handlung« darf die Strafe »nicht gleich belassen werden«.
+* **VwGH 2008/15/0098** (X01): Die Rechtsmittelbehörde darf die Tat nicht auswechseln; »lediglich die Spruchfassung« zu präzisieren ist erlaubt.
+* **VwGH 2007/15/0228** (X01): Maßgebend ist »die Sach- und Rechtslage zum Zeitpunkt der Erlassung ihrer Entscheidung«; ebenso 95/13/0158 (X01).
+* **VwGH 2012/16/0123** (X02): Schreibt ein unvertretener Beschuldigter, er »möchte sich bei einer eventuellen Hauptverhandlung ausführlich erklären«, ist das ein Antrag auf mündliche Verhandlung.
+* **VwGH 99/13/0149** (X03): Beweise sind nur zu wiederholen, »wenn dies zur Ermittlung des wahren Sachverhaltes notwendig ist«.
+* **VwGH 88/13/0216** (X01): Wer die Beweiswürdigung der ersten Instanz übernimmt, »ohne auf das Vorbringen in der Berufung einzugehen«, begründet mangelhaft.
+* **VwGH 2001/14/0184** (X01): Gibt es einen Zustellbevollmächtigten, kann »nicht an die Partei selbst rechtswirksam zugestellt werden«.
+* **VwGH 98/14/0181** (X01): § 170 Abs 1 meint Fehler, »die in einem Auseinanderklaffen von tatsächlichem Bescheidwillen und formeller Erklärung des Bescheidwillens bestehen«.
+* **VwGH Ra 2025/16/0042** (L01): Wird das Erkenntnis nach Erhebung der Revision berichtigt, prüft der VwGH die berichtigte Fassung.
+* **VfGH G 5/88:** Rechtskräftig beendete Strafverfahren zum Nachteil des Beschuldigten wieder aufzurollen, ist nach dem Grundprinzip der Strafrechtsordnung »nur bei Vorliegen gesetzlich streng umrissener Wiederaufnahmsgründe im Tatsachenbereich« zulässig.
 
 **Materialien** (Auslegungshilfe): ErläutRV 896 BlgNR XXV. GP, Zu Z 9 und 11: Die Einstellung aufgrund der Aktenlage ohne Verhandlung dient ‚der Verfahrensbeschleunigung ohne die Verteidigungsrechte zu beeinträchtigen‘. ErläutRV 190 BlgNR XXVI. GP, Zu Z 20: Ist das Bundesministerium belangt, ist es ‚und nicht der allfällig gemäß § 124 Abs. 2 bestellte Amtsbeauftragte Partei des Beschwerdeverfahrens‘. ErläutRV 2007 BlgNR XXIV. GP, Zu Z 55: Das Revisionsrecht der Behörde wird ‚durch den Amtsbeauftragten wahrgenommen‘.
 
 ## Befunde
 
-* **Bis 500 Euro Geldstrafe kann die Verhandlung auch gegen den Willen des Beschuldigten entfallen** (`finstrg_bfg_verhandlung_beispiele`): Einen Antrag, der das verhindert, kennt § 160 Abs 2 nur für Beschwerden, die kein Erkenntnis betreffen (lit d).
+* **Wer eine Verhandlung will, muss sie schon in der Beschwerde beantragen** (`antrag_sichert_verhandlung`): Dann kann das Gericht in keinem der vier Fälle des § 160 Abs 2 davon absehen, auch nicht bis 500 Euro Geldstrafe. Zurückziehen lässt sich der Antrag nur, wenn die anderen Parteien zustimmen.
 * **Beim Bundesfinanzgericht verhandelt auch der Einzelrichter öffentlich, der Einzelbeamte der Finanzstrafbehörde nie** (`einzelrichter_oeffentlich`).
 * **Ein Erkenntnis des Spruchsenates ist vor der Aufsicht geschützt** (`finstrg_aufhebung_beispiele`): Die Oberbehörde darf nur Entscheidungen der Behörde ohne Senat aufheben.
 
 ## Auslegung
 
-* **Verzicht einzelner Parteien:** § 160 Abs 3 verlangt den Verzicht „der Parteien“, das sind alle, auch der Amtsbeauftragte.
+* **Verzicht einzelner Parteien:** § 160 Abs 3 verlangt den Verzicht durch „die Parteien“, das sind alle, auch der Amtsbeauftragte.
+* **Der Antrag auf Verhandlung (§ 160 Abs 2):** Lesart 1: „und keine Partei“ und das Weitere gilt für lit a bis d. So stellt es das Gesetz dar: Die Worte stehen als Schlussteil unter der Aufzählung, nicht in lit d. Lesart 2: Sie gehören nur zu lit d. Gerechnet ist Lesart 1.
+* **Antrag erst nach der Beschwerde:** Abs 2 nennt nur den Antrag „in der Beschwerde“. Ein späterer hindert das Gericht nicht; es kann trotzdem verhandeln.
 * **Verhandlung trotz § 160 Abs 1:** Lesart 1: In den dort genannten Fällen muss sie unterbleiben. Lesart 2: Sie ist nur nicht nötig. `nichtNoetig` sagt nicht, dass sie verboten ist.
 * **Antwortet ein Senatsmitglied nicht auf den Entwurf,** ist der Umlaufbeschluss `offen` wie beim Spruchsenat (`Abstimmung.umlaufbeschluss`).
+* **Umlaufbeschluss, wenn die Verhandlung schon nach Abs 1 nicht nötig war:** Lesart 1: Abs 5 nennt nur Abs 2 und 3, es bleibt bei der Beratung. Lesart 2: Wo nicht einmal eine Verhandlung nötig ist, muss der Umlauf erst recht genügen. `offen`.
 * **Aufhebung vor der Rechtskraft:** Lesart 1: § 170 Abs 4 begrenzt nur das Ende; schon vorher ist sie erlaubt. Lesart 2: Das Jahr „nach Eintritt der Rechtskraft“ ist die einzige zulässige Zeit. `offen`.
+* **Das Jahr nach § 170 Abs 4 endet an einem freien Tag:** Lesart 1: Es läuft bis zum nächsten Werktag (§ 108 Abs 3 BAO über § 56 Abs 2). Lesart 2: Es begrenzt die Befugnis der Behörde und verlängert sich nicht. Gerechnet ist Lesart 1.
 * **Andere Fehler als Schreib- und Rechenfehler:** § 170 Abs 1 erlaubt ihre Berichtigung nicht, verbietet aber auch keinen anderen Weg: `nichtGeregelt`.
 
 ## Zeitlicher Bereich
@@ -46,6 +62,8 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 157 `NOR40178
 
 ## Nicht modelliert
 
+* Amtshilfe der Finanzstrafbehörde (§ 158 Satz 1), Vertrauenspersonen und Verkündung (§ 160 Abs 4 Satz 3: wie `Verhandlung.vertrauenspersonen` und `Erkenntnis`), Beratung mit technischen Kommunikationsmitteln (§ 160 Abs 5 Satz 1: Ermessen des Vorsitzenden).
+* Bindung der Behörde an die Rechtsansicht nach Zurückverweisung oder Aufhebung und die Rückkehr des Verfahrens in die frühere Lage (§ 161 Abs 4, § 170 Abs 4): Das Gesetz ordnet sie ohne Bedingung an.
 * Ob eine Beweisaufnahme zu wiederholen ist (§ 158): Das hängt nur davon ab, ob es „zur Ermittlung des wahren Sachverhaltes notwendig ist“.
 * Gebühren der Zeugen und Sachverständigen, Zwangsstrafen (§ 157), Abstimmung im Senat (§ 157 letzter Satz, `Spruchsenate.bfgSenat`), Form und Signatur der Ausfertigung (§ 162 Abs 2 lit g).
 * Wertersatz, wenn das Eigentum eines Verfallsbeteiligten anerkannt wird (§ 161 Abs 2), und die Wirkung zugunsten anderer, die keine Beschwerde eingebracht haben (§ 161 Abs 3 Satz 2).
@@ -54,7 +72,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 157 `NOR40178
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 157 bis 163, 169, 170 FinStrG, § 289 BAO, § 26 VwGG (Verhandlung und Entscheidung des Bundesfinanzgerichts, Zustellung, Amtsrevision, Berichtigung und Aufhebung) | `einzelrichter_oeffentlich`, `finstrg_bfg_verhandlung_beispiele`, `finstrg_aufhebung_beispiele`, `finstrg_amtsrevision_beispiele`
+-- Modultabelle: §§ 157 bis 163, 169, 170 FinStrG, § 289 BAO, § 26 VwGG (Verhandlung und Entscheidung des Bundesfinanzgerichts, Zustellung, Amtsrevision, Berichtigung und Aufhebung) | `antrag_sichert_verhandlung`, `einzelrichter_oeffentlich`, `finstrg_bfg_verhandlung_beispiele`, `finstrg_aufhebung_beispiele`, `finstrg_amtsrevision_beispiele`
 
 namespace AustrianLawLean.FinStrG.Beschwerdeverfahren
 
@@ -82,7 +100,7 @@ structure Verhandlungslage where
   nurStrafhoehe : Bool
   /-- lit c: Im angefochtenen Bescheid verhängte Geldstrafe in Cent; `none`: keine. -/
   geldstrafeCent : Option Nat
-  /-- lit d: Eine Partei hat die Verhandlung in der Beschwerde beantragt und den Antrag nicht mit Zustimmung der anderen zurückgezogen. -/
+  /-- Schlussteil des Abs 2, für lit a bis d: Eine Partei hat die Verhandlung in der Beschwerde beantragt und den Antrag nicht mit Zustimmung der anderen zurückgezogen. -/
   beantragt : Bool
   /-- Abs 3: Alle Parteien haben ausdrücklich verzichtet. -/
   alleVerzichten : Bool
@@ -107,7 +125,7 @@ def bfgVerhandlung (tag : Datum) (l : Verhandlungslage) : Option Verhandlungspfl
       let klein := match l.geldstrafeCent with
         | none => false
         | some c => decide (c ≤ 50000)
-      if l.nurRechtsfrage || l.nurStrafhoehe || klein || (!l.erkenntnis && !l.beantragt) || l.alleVerzichten then .kannAbsehen else .noetig
+      if ((l.nurRechtsfrage || l.nurStrafhoehe || klein || !l.erkenntnis) && !l.beantragt) || l.alleVerzichten then .kannAbsehen else .noetig
 
 /-- Musterfall: Beschwerde gegen ein Erkenntnis mit 5 000 Euro Geldstrafe, die Tat wird bestritten. -/
 def musterLage : Verhandlungslage := ⟨false, false, false, false, true, false, false, some 500000, false, false⟩
@@ -117,26 +135,42 @@ theorem finstrg_bfg_verhandlung_beispiele :
     let l := musterLage
     let v := bfgVerhandlung ⟨2026, 12, 23⟩
     v l = some .noetig ∧ v { l with zurueckzuweisen := true } = some .nichtNoetig ∧ v { l with aufzuheben := true } = some .nichtNoetig ∧ v { l with einzustellen := true } = some .nichtNoetig ∧ v { l with zurueckverweisung := true } = some .nichtNoetig ∧ v { l with nurRechtsfrage := true } = some .kannAbsehen ∧ v { l with nurStrafhoehe := true } = some .kannAbsehen ∧
-    v { l with geldstrafeCent := some 50000 } = some .kannAbsehen ∧ v { l with geldstrafeCent := some 50001 } = some .noetig ∧ v { l with geldstrafeCent := some 50000, beantragt := true } = some .kannAbsehen ∧ v { l with alleVerzichten := true } = some .kannAbsehen ∧
+    v { l with geldstrafeCent := some 50000 } = some .kannAbsehen ∧ v { l with geldstrafeCent := some 50001 } = some .noetig ∧ v { l with geldstrafeCent := some 50000, beantragt := true } = some .noetig ∧ v { l with nurRechtsfrage := true, beantragt := true } = some .noetig ∧ v { l with nurStrafhoehe := true, beantragt := true } = some .noetig ∧ v { l with beantragt := true, alleVerzichten := true } = some .kannAbsehen ∧ v { l with alleVerzichten := true } = some .kannAbsehen ∧ v { l with geldstrafeCent := none } = some .noetig ∧
     v { l with erkenntnis := false, geldstrafeCent := none } = some .kannAbsehen ∧ v { l with erkenntnis := false, geldstrafeCent := none, beantragt := true } = some .noetig ∧
     bfgVerhandlung ⟨2014, 2, 28⟩ l = none ∧ bfgVerhandlung ⟨2014, 3, 1⟩ l = some .noetig ∧ bfgVerhandlung ⟨2015, 12, 28⟩ { l with einzustellen := true } = some .noetig ∧ bfgVerhandlung ⟨2015, 12, 29⟩ { l with einzustellen := true } = some .nichtNoetig := by
   decide +kernel
+
+/-- **Befund** (§ 160 Abs 2): Ist die Verhandlung in der Beschwerde beantragt, kann das Gericht nur absehen, wenn alle Parteien verzichten. -/
+theorem antrag_sichert_verhandlung (tag : Datum) (l : Verhandlungslage) (h : l.beantragt = true) (hv : l.alleVerzichten = false) : bfgVerhandlung tag l ≠ some .kannAbsehen := by
+  unfold bfgVerhandlung
+  simp only [h, hv, Bool.not_true, Bool.and_false, Bool.or_false]
+  repeat' split
+  all_goals simp_all
 
 /-- **Befund** (§ 160 Abs 4): Ohne Ausschlussgrund verhandelt das Bundesfinanzgericht öffentlich, auch wenn ein Einzelrichter entscheidet; es gelten die Gründe des § 127 Abs 2 wie vor dem Spruchsenat. Der Einzelbeamte der Finanzstrafbehörde verhandelt nie öffentlich. -/
 theorem einzelrichter_oeffentlich (tag : Datum) (l : Verhandlung.Ausschlusslage) :
     Behoerden.entscheider ⟨2026, 12, 23⟩ .erkenntnisEinzelorgan false false = some .einzelrichter ∧ Verhandlung.nichtOeffentlich ⟨2026, 12, 23⟩ true Verhandlung.musterOeffentlich = .nein ∧ Verhandlung.nichtOeffentlich ⟨2026, 12, 23⟩ true { Verhandlung.musterOeffentlich with geheimnis := .ja } = .ja ∧ Verhandlung.nichtOeffentlich tag false l = .ja :=
   ⟨by decide +kernel, by decide +kernel, by decide +kernel, rfl⟩
 
-/-- § 160 Abs 5 Satz 2: Ersetzt der Umlauf Beratung und Beschluss des Senates? `ohneVerhandlung`: Die Verhandlung unterbleibt nach Abs 2 oder 3; `antworten`: die der anderen drei Senatsmitglieder. `none` vor 20. Juli 2022. -/
-def bfgUmlaufbeschluss (tag : Datum) (ohneVerhandlung : Bool) (antworten : List Abstimmung.Antwort) : Option Wertung :=
+/-- Weshalb eine mündliche Verhandlung unterblieb oder nicht. -/
+inductive Verhandlungsgang where
+  | verhandelt
+  /-- Sie unterblieb nach § 160 Abs 2 oder 3 (Ermessen oder Verzicht). -/
+  | abgesehen
+  /-- Sie war nach § 160 Abs 1 nicht nötig, etwa bei einer Zurückweisung. -/
+  | nichtNoetig
+  deriving DecidableEq, Repr
+
+/-- § 160 Abs 5 Satz 2: Ersetzt der Umlauf Beratung und Beschluss des Senates? `antworten`: die der anderen drei Senatsmitglieder. Abs 5 nennt nur Abs 2 und 3. Nach einer Verhandlung bleibt es bei der Beratung aller Mitglieder (§ 131 Abs 1 über § 157); für die Fälle des Abs 1 sagt das Gesetz nichts: `offen`. `none` vor 20. Juli 2022. -/
+def bfgUmlaufbeschluss (tag : Datum) (g : Verhandlungsgang) (antworten : List Abstimmung.Antwort) : Option Wertung :=
   if !seit .aufnahme2022 tag then none
-  else some <| if !ohneVerhandlung || antworten.contains .widerspruch then .nein else if antworten.all (· == .zustimmung) then .ja else .offen
+  else some <| if g = .verhandelt || antworten.contains .widerspruch then .nein else if g = .abgesehen && antworten.all (· == .zustimmung) then .ja else .offen
 
 /-- Beispiele und Grenztag 20. Juli 2022. -/
 theorem finstrg_bfg_umlauf_beispiele :
     let u := bfgUmlaufbeschluss ⟨2026, 12, 23⟩
-    u true [.zustimmung, .zustimmung, .zustimmung] = some .ja ∧ u true [.zustimmung, .widerspruch, .zustimmung] = some .nein ∧ u true [.zustimmung, .zustimmung, .keine] = some .offen ∧ u false [.zustimmung, .zustimmung, .zustimmung] = some .nein ∧
-    bfgUmlaufbeschluss ⟨2022, 7, 19⟩ true [.zustimmung, .zustimmung, .zustimmung] = none ∧ bfgUmlaufbeschluss ⟨2022, 7, 20⟩ true [.zustimmung, .zustimmung, .zustimmung] = some .ja := by
+    u .abgesehen [.zustimmung, .zustimmung, .zustimmung] = some .ja ∧ u .abgesehen [.zustimmung, .widerspruch, .zustimmung] = some .nein ∧ u .abgesehen [.zustimmung, .zustimmung, .keine] = some .offen ∧ u .verhandelt [.zustimmung, .zustimmung, .zustimmung] = some .nein ∧
+    u .nichtNoetig [.zustimmung, .zustimmung, .zustimmung] = some .offen ∧ bfgUmlaufbeschluss ⟨2022, 7, 19⟩ .abgesehen [.zustimmung, .zustimmung, .zustimmung] = none ∧ bfgUmlaufbeschluss ⟨2022, 7, 20⟩ .abgesehen [.zustimmung, .zustimmung, .zustimmung] = some .ja := by
   decide +kernel
 
 /-! ## Amtspartei und Entscheidung (§§ 159, 161) -/
@@ -195,7 +229,7 @@ structure Strafe where
   ersatzTage : Nat
   deriving DecidableEq, Repr
 
-/-- § 161 Abs 3 Satz 1 mit VwGH 99/15/0154, 2003/14/0086 und 2006/14/0047: Darf das Bundesfinanzgericht statt der Strafe `alt` die Strafe `neu` verhängen? `amtsbeauftragter`: Der Amtsbeauftragte hat (auch) angefochten; `wenigerSchuldig`: Der Schuldspruch bleibt hinter dem angefochtenen zurück. Hat nur der Beschuldigte angefochten, darf kein Teil der Strafe steigen; sinkt die Geldstrafe, muss auch die Ersatzfreiheitsstrafe sinken (außer sie beträgt schon nur einen Tag), und bei geringerer Schuld darf die Strafe nicht gleich bleiben. Dasselbe gilt nach einer Zurückverweisung (Abs 4). -/
+/-- § 161 Abs 3 Satz 1 mit VwGH 99/15/0154, 2003/14/0086 und 2006/14/0047: Darf das Bundesfinanzgericht statt der Strafe `alt` die Strafe `neu` verhängen? `amtsbeauftragter`: Der Amtsbeauftragte hat (auch) angefochten, dann begrenzt nur noch der Strafrahmen; `wenigerSchuldig`: Der Schuldspruch bleibt hinter dem angefochtenen zurück. Hat nur der Beschuldigte angefochten, darf kein Teil der Strafe steigen; sinkt die Geldstrafe, muss auch die Ersatzfreiheitsstrafe sinken (außer sie beträgt schon nur einen Tag), und bei geringerer Schuld darf die Strafe nicht gleich bleiben. Dasselbe gilt nach einer Zurückverweisung (Abs 4). -/
 def strafeErlaubt (amtsbeauftragter wenigerSchuldig : Bool) (alt neu : Strafe) : Bool :=
   amtsbeauftragter || (decide (neu.geldCent ≤ alt.geldCent) && decide (neu.ersatzTage ≤ alt.ersatzTage) &&
     (!(decide (neu.geldCent < alt.geldCent)) || decide (neu.ersatzTage < alt.ersatzTage) || decide (alt.ersatzTage ≤ 1)) && (!wenigerSchuldig || decide (neu.geldCent < alt.geldCent)))

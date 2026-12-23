@@ -16,7 +16,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 143 `NOR40144
 
 ## Rechtsprechung
 
-@@RSP1@@
+Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 143 (9/0/0), § 144 (3/0/2), § 145 (22/0/2), § 146 (10/0/0), § 147 (4/0/0), § 148 (0), § 149 (1/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze. Das Bundesfinanzgericht ist nicht durchsucht.
 
 * **VwGH 2007/15/0142** (X01): Ohne Untersuchungsverfahren »kann nur dann« eine Strafverfügung ergehen, wenn der Sachverhalt durch das Abgabenverfahren, zu dem der Beschuldigte Stellung nehmen konnte, »ausreichend geklärt ist«. Sonst braucht es die Einleitung; ebenso VwGH 2009/16/0083 (X03).
 * **VwGH 88/16/0147** (X02): Ein Einspruch »bedarf keiner Begründung«.
@@ -40,6 +40,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 143 `NOR40144
 * **Widerruf bei der vereinfachten Strafverfügung seit 20. Juli 2024:** § 146 sagt dazu nichts mehr. Lesart 1: Die allgemeine Regel des § 145 Abs 3 gilt; wer ohne Parteienvertreter verzichtet hat, kann binnen drei Tagen widerrufen. Lesart 2: Der Verzicht bindet; das wollten die Materialien. `offen`.
 * **Kein Verfahren ohne die Voraussetzungen:** Fehlen sie, sagt `strafverfuegungErlaubt` `nein`, weil das Gesetz sonst Verhandlung und Erkenntnis verlangt (§§ 125, 136) und der VwGH »nur dann« sagt.
 * **Verfallsbeteiligter, der selbst schuld ist:** § 149 Abs 1 lit b gibt ihm keinen Antrag, verbietet aber auch nichts: `nichtGeregelt`.
+* **Fristen, die an einem freien Tag enden** (drei Tage für den Widerruf, drei Jahre nach § 149 Abs 5): Lesart 1: Sie laufen bis zum nächsten Werktag (§ 108 Abs 3 BAO über § 56 Abs 2). Lesart 2: Die drei Jahre begrenzen das Recht selbst und verlängern sich nicht. Gerechnet ist Lesart 1.
 
 ## Zeitlicher Bereich
 
@@ -48,9 +49,11 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 143 `NOR40144
 
 ## Nicht modelliert
 
-* Inhalt der Strafverfügung: Es gelten die Bestandteile nach `Erkenntnis.erkenntnisBraucht` und `Erkenntnis.spruchBraucht` sinngemäß.
+* Zuziehung der Nebenbeteiligten (§ 143 Abs 2): Es gilt `Untersuchungsverfahren.zuziehung`.
+* Inhalt der Strafverfügung (§ 144): Es gelten die Bestandteile nach `Erkenntnis.erkenntnisBraucht` und `Erkenntnis.spruchBraucht` sinngemäß.
 * Der Strafrahmen, innerhalb dessen auch die vereinfachte Strafverfügung bleiben muss (`Strafrahmen`), und der Verfall nach § 146 Abs 1.
-* Kosten des Kurators (§ 147), Ausforschung des Verdächtigen, wann der Verfall selbständig ausgesprochen wird (§ 18, `Verfall`), Höhe des Wertersatzes nach § 149 Abs 3.
+* Kosten des Kurators (§ 147), Ausforschung des Verdächtigen, wann der Verfall selbständig ausgesprochen wird (§ 18, `Verfall`), Inhalt und Form der Entscheidung im abgesonderten Verfahren samt Wertersatz (§ 149 Abs 2 bis 4): Das Gesetz ordnet sie ohne weitere Bedingung an.
+* Dass die Behörde einen unzulässigen oder verspäteten Einspruch mit Bescheid zurückweist (§ 145 Abs 4): `einspruchWirksam` sagt nur, ob er wirkt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
