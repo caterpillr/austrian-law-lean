@@ -191,3 +191,31 @@ Klasse 1: 4. Klasse 2: 3. Klasse 3: 2. Klasse 4: 8.
 17. Kl. 4: `gericht25` Doc-Text gegen `none`.
 
 **Urteil: nach kleinem Fix.** Keine Rechtsauskunft. Siehe README.
+
+## Erledigung
+
+Alle Befunde am Normtext bzw. an den Entscheidungstexten geprüft; keiner war unbegründet.
+
+1. `anstalt56`: Pflicht und Zulässigkeit getrennt (`allgemeineMoeglich : Wertung`: zulässig ohne Pflicht oder mit 18 beim Antritt); Beispiele 17 mit genau sechs Monaten, mit sechs Monaten und einem Tag, 18 beim Antritt.
+2. Kostenfrage: Verurteilung nur nach § 45 Abs 1, Diversion (§ 388 StPO, § 45 Abs 2) als eigener Fall; Doc-Text von `pauschalbeitragAbsehen45` ergänzt.
+3. `betrauung48`: Z 2 nur unter 18. Alle Funktionen des Pakets gegen die Aufzählung des § 46a Abs 2 geprüft; sonst keine Abweichung (`jugendOderJunge` liest `nennt46a`; § 41, § 43 Abs 1b und 2, § 44, § 52, § 55 nutzen es nicht).
+4. `urteil19_2001` rechnet mit dem Inkrafttretenstag der Bestimmung (`inkraft19_2001JGG kundmachung frueh`).
+5. Personenkreis: `anstalt56` (Jugendliche beim Antritt, Unterstellte nach § 55 Abs 6, wegen einer Jugendstraftat Verurteilte, weil Satz 2 den 18-Jährigen beim Antritt nennt), `allgemeineAnstaltWeiblich56` (Jugendliche, Unterstellte), §§ 57, 57a nur Jugendliche (§ 55 Abs 2 bis 6 gilt dort nur für die Trennung). § 56 Abs 3 erfasste Unterstellte schon.
+6. `Empfaenger50` um `berichtsgericht` und `berichtsstaatsanwaltschaft` (§ 47 Abs 2) erweitert: Übermittlung `ja`, keine Verschwiegenheit.
+7. § 63 Abs 20 Satz 1: 25. Juli 2025 (Kundmachung laut RIS 24. Juli 2025). `none` heißt nur noch ‚tritt nicht in Kraft‘.
+8. `naheAnstalt58`: ein Parameter für die Dauer (`strafzeit`), dazu `antritt`, um sie in Tage umzurechnen.
+9. `neueHaftdauer1993` ohne toten Parameter. Die Durchreich-Funktionen `abwesenheitAnordenbar41`, `mitteilung41`, `verlesungInAbwesenheit43`, `uneinbringlich45`, `pauschalbeitragAbsehen45`, `paketausschlussMoeglich58`, `gesonderterBereichZulaessig57a`, `duldungspflicht50` prüfen je ein Merkmal des Textes und bleiben (ebenso `verwertbarOhneVerlesung43`); keine durch `@nicht-modelliert` ersetzt. Begründung bei `p43/abs1a/satz2` angepasst. `p57a/abs3/satz2` ist jetzt `facharztBeizuziehen57a`.
+10. bis 12. OGH 12Os108/22g und OLG Linz 7Bs58/26t nachgetragen; § 46a und § 52 als Spannungen mit ‚Art: Gerichte‘; übrige Aufzählungen aller sieben Module unter dem Einleitungssatz; Innsbruck mit Einschränkung. 15Os21/22k und 12Os25/12m entscheiden die Altersfrage nicht. Das Modell bleibt offen.
+13. RS0087064 nach dem Text eingeordnet (begrenzt die Höhe, nicht den Grund).
+14. ErläutRV 625 BlgNR XXVIII. GP (‚Zu Z 2‘) wiederholen ‚§§ 43, 48 Z 2‘; in einem Satz auf der Fehlerseite, weiter ohne Issue.
+15. StVG-Spalte mit Stichtag: Hausarrest bis 31. Oktober 2026 vier, seit 1. November 2026 zwei Wochen. Im Paket außerdem: § 6 Abs 1 Z 2 StVG bis 31. Oktober 2026 ein, seit 1. November 2026 zwei Jahre (Liste bei § 52). §§ 43, 91, 93, 125 StVG gleich geblieben.
+16. Fragen: Vorsatz bei Sachbeschädigung; RS0087061 mit OGH 13Os95/89.
+17. Doc-Text `gericht25` nennt `none`.
+
+Nicht erreichte Punkte: OLG Graz 10Bs28/26g und OGH 12Os165/09w gelesen; beide nennen § 45 nur als Hinweis, wie im Modulkopf angegeben.
+
+Keine veröffentlichten Ergebnisse geändert (alle betroffenen Funktionen sind neu in diesem Zweig), daher keine Zeile in CORRECTIONS.md.
+
+**Mutation** (`-j 1`, die geänderten und neuen Definitionen in `Jugendstrafvollzug`, `Jugendgerichtshilfe`, `Uebergang`): 128 Mutanten, 103 gültig, 99 getötet, 4 überlebt, alle gleichwertig: drei verschieben in `betrauung48` die Grenze 14 (unter 21 liefert der andere Zweig ebenfalls `ja`), einer vertauscht die Argumente von `Wertung.und`. `gesonderterBereichZulaessig57a` hat keinen gültigen Mutanten.
+
+**Offen:** § 56 Abs 1 bei deutlich älteren wegen einer Jugendstraftat Verurteilten (das Zusammenspiel mit der Altersgrenze 27 des § 55 Abs 3 ist nicht gerechnet). Kein Gate, kein Vollbau, `site/build.py` nicht ausgeführt.
