@@ -1,0 +1,49 @@
+{
+  "land": "Vorarlberg",
+  "gesetzesnummer": "20000752",
+  "normen": [
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "43",
+      "dokumentnummer": "LVB40009721",
+      "hash": "sha256:e453a19334370ca125400a9d0c8f7c9f2762c0e1f675e0efa26cc62b66783a04",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Bauabstand.lean",
+        "AustrianLawLean/Fragen/StrassenRest.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "LVB40009722",
+      "hash": "sha256:60545b2b6f19c5bc4b4cee7158002ab494cdd3af116d470ec6e24f91e3845f79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Bauabstand.lean"
+      ]
+    },
+    {
+      "kurz": "Vbg. StraßenG",
+      "gesetzesnummer": "20000752",
+      "land": "Vorarlberg",
+      "art": "§",
+      "nummer": "45",
+      "dokumentnummer": "LVB40009723",
+      "hash": "sha256:2774029114e3908b42d7f8ca8039c1afe2e75c512d35a39d8fb500b216b1f419",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Bauabstand.lean"
+      ]
+    }
+  ]
+}
