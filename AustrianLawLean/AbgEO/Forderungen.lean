@@ -111,7 +111,8 @@ Zu § 68 Abs 1 und § 69 Abs 3 (Jahresfrist, Rundung) wurde in VwGH und Justiz n
   des Endes; zählt man die Tage dazwischen, bis zum Jahrestag des ersten Tages der Unterbrechung oder zum Tag nach dem Jahrestag des Endes (das Modell nimmt den späteren). Wo die
   Zählweisen auseinandergehen, `offen` (Lesart, keine Rechtsprechung gefunden).
 * **Übergangsrecht:** § 68 Abs 1 in der Fassung BGBl. I Nr. 161/2005 gilt für Rechtsverhältnisse, die nach deren Inkrafttreten (31. Dezember
-  2005) beendet werden oder deren Karenz danach beginnt (§ 90a Abs 5 AbgEO). Für ein früheres Ende antwortet das Modell nicht. Den Beginn einer
+  2005) beendet werden oder deren Karenz danach beginnt (§ 90a Abs 5 AbgEO). Das Modell rechnet ab dem 1. Jänner 2006 und antwortet für ein früheres Ende nicht. Ob ein Ende gerade am 31. Dezember 2005
+  schon ‚nach‘ dem Inkrafttreten liegt, lässt es offen. Den Beginn einer
   Karenz prüft es nicht: `.karenz` und `.neuerlichGeltend true` setzen die geltende Fassung voraus.
 * **Fristen:** Die Frist von vier Wochen (§ 70 Abs 1) und die Frist der Anzeige (Abs 3) rechnet das Modell nach § 108 BAO (§ 1 AbgEO: Beginn
   nicht mitgerechnet, Verschiebung bei freiem Tag). § 109 BAO knüpft den Beginn einer durch eine behördliche Erledigung ausgelösten Frist an den Tag, an dem die Erledigung
@@ -129,7 +130,8 @@ Zu § 68 Abs 1 und § 69 Abs 3 (Jahresfrist, Rundung) wurde in VwGH und Justiz n
 * Ob ein Rechtsnachfolger des Dienstgebers (etwa beim Betriebsübergang) derselbe Drittschuldner ist, und der Ausschluss bei einer im Wesenskern anderen
   Leistung (OGH RS0121035 zu § 299 EO, siehe `EO.Umfang299`); beides ist in § 68 AbgEO nicht geregelt.
 * Dass ein Pfandrecht entsteht, auch wenn die Forderung zunächst den unpfändbaren Betrag nicht übersteigt (§ 68 Abs 3), und die Erstreckung auf
-  Erhöhungen der Bezüge (§ 68 Abs 2).
+  Erhöhungen der Bezüge (§ 68 Abs 2). Dessen Satz 2 nimmt den Fall der Änderung des Dienstgebers aus; er bezieht sich auf Satz 1 (Erhöhung, neues Amt,
+  Ruhestand), nicht auf die Unterbrechung nach Abs 1.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -321,8 +323,8 @@ def hoechstensEinJahr (ende neubeginn : Datum) : Wertung :=
   else if neubeginn.toTag ≤ max ((plusJahre ende 1).toTag + 1) (plusJahre (Grundlagen.Datum.folgetag ende) 1).toTag then .offen
   else .nein
 
-/-- Erster Tag, an dem ein Ende der Beschäftigung unter § 68 Abs 1 in der geltenden Fassung fällt: nach dem Inkrafttreten der Fassung BGBl. I
-    Nr. 161/2005 am 31. Dezember 2005 (§ 90a Abs 5 AbgEO). -/
+/-- Erster Tag, an dem ein Ende des Rechtsverhältnisses sicher unter § 68 Abs 1 in der geltenden Fassung fällt: nach dem Inkrafttreten der Fassung
+    BGBl. I Nr. 161/2005 am 31. Dezember 2005 (§ 90a Abs 5 AbgEO). Ob das Ende am Tag des Inkrafttretens selbst genügt, bleibt offen. -/
 def ersterTag161 : Datum := ⟨2006, 1, 1⟩
 
 /-- Die Unterbrechung vom `ende` (letzter Tag) bis zum `neubeginn` beim selben oder einem anderen Drittschuldner. `none`: Neubeginn vor dem Ende
@@ -347,7 +349,7 @@ def erstreckung (selberDrittschuldner : Bool) : Verlauf → Option Erstreckung
 
 /-- Wie `erstreckung`, wo der Wortlaut schweigt jedoch `erlischt` (Lesart). Anderer Drittschuldner: OGH 9 Ob 9/18s zu § 299 Abs 1
     EO, dessen Satz 2 gleich lautet (Identität des Drittschuldners; **Analogie**). Mehr als ein Jahr beim selben Drittschuldner: eigene Folgerung aus OGH RS0003941 (Auflösung des
-    Arbeitsverhältnisses durch den Verpflichteten, frühere Rechtslage); zur Dauer gibt es keine Entscheidung. -/
+    Arbeitsverhältnisses durch den Verpflichteten, frühere Rechtslage); zur Dauer gibt es keine Entscheidung. Den Ausschluss bei einem anderen Wesenskern (OGH RS0121035) prüft die Funktion nicht. -/
 def erstreckungNachRsp (selberDrittschuldner : Bool) (v : Verlauf) : Option Erstreckung :=
   (erstreckung selberDrittschuldner v).map fun
     | .nichtGeregelt => .erlischt
@@ -388,8 +390,8 @@ example : erstreckung true (.unterbrochen ⟨2028, 2, 29⟩ ⟨2029, 2, 28⟩) =
     erstreckung true (.unterbrochen ⟨2028, 2, 29⟩ ⟨2029, 3, 2⟩) = some .nichtGeregelt := by
   decide
 
-/-- Befund (§ 90a Abs 5): Für ein Ende bis zum 31. Dezember 2005 gilt die frühere Fassung; das Modell antwortet nicht. Ebenso nicht bei einem
-    Neubeginn vor dem Ende. -/
+/-- Befund (§ 90a Abs 5): Für ein Ende bis zum 31. Dezember 2005 antwortet das Modell nicht: davor gilt die frühere Fassung, und ob das Ende am Tag des
+    Inkrafttretens selbst schon darunter fällt, ist offen. Ebenso nicht bei einem Neubeginn vor dem Ende. -/
 theorem unterbrechung_ohne_antwort :
     erstreckung true (.unterbrochen ⟨2005, 12, 31⟩ ⟨2006, 3, 1⟩) = none ∧
     erstreckung true (.unterbrochen ⟨2006, 1, 1⟩ ⟨2006, 3, 1⟩) = some .besteht ∧
