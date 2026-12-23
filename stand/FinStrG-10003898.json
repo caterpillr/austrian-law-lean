@@ -374,7 +374,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/FinStrG/Tatbestand.lean",
-        "AustrianLawLean/FinStrG/Verfahrensgrundsaetze.lean"
+        "AustrianLawLean/FinStrG/Verfahrensgrundsaetze.lean",
+        "AustrianLawLean/FinStrG/Zeugen.lean"
       ],
       "notiz": "nur Abs 2 zitiert (Fristen nach dem 3. Abschnitt der BAO; Issue #41)",
       "historisch": [
@@ -2150,7 +2151,8 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/FinStrG/Beweise.lean",
-        "AustrianLawLean/FinStrG/Auskunft.lean"
+        "AustrianLawLean/FinStrG/Auskunft.lean",
+        "AustrianLawLean/FinStrG/Zeugen.lean"
       ],
       "historisch": [
         "NOR12043129",
@@ -2248,6 +2250,20 @@
       "historisch": [
         "NOR12043143"
       ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "152",
+      "dokumentnummer": "NOR40144931",
+      "hash": "sha256:50d2c297e5290114cef3c4f46071191445c182fc7d9a18380fd1b587542ed0e3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Auskunft.lean"
+      ],
+      "notiz": "Beschwerde gegen Anordnungen (Abs 1)"
     }
   ],
   "judikatur": [

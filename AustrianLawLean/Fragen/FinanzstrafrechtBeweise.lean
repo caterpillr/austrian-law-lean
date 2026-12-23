@@ -12,30 +12,31 @@ namespace AustrianLawLean.Fragen.FinanzstrafrechtBeweise
 open FinStrG
 
 /-- **Frage:** Die Finanzstrafbehörde ermittelt gegen meinen Mann und lädt mich als Zeugin vor. Muss ich aussagen?
-    **Antwort:** Nein. Als Ehefrau dürfen Sie die ganze Aussage verweigern (§ 104 Abs 1 lit a Finanzstrafgesetz). Das gilt auch für Lebensgefährten und nahe Verwandte. Der Ladung sollten Sie trotzdem folgen oder sich vorher entschuldigen, sonst drohen eine Zwangsstrafe und der Ersatz der Kosten. Wer mit dem
-    Beschuldigten nicht verwandt ist, muss aussagen und darf nur einzelne Fragen verweigern, etwa wenn sie oder er sich selbst belasten würde. Wer aussagt, muss die Wahrheit sagen; eine falsche Aussage ist strafbar. -/
+    **Antwort:** Nein. Als Ehefrau dürfen Sie die ganze Aussage verweigern (§ 104 Abs 1 lit a Finanzstrafgesetz). Das gilt auch für Lebensgefährten und nahe Verwandte. Der Ladung müssen Sie trotzdem folgen, außer Krankheit, Gebrechlichkeit oder
+    ein anderes begründetes Hindernis hält Sie ab. Sonst können Sie die dadurch verursachten Kosten zahlen müssen, und wenn es in der Ladung angedroht und sie zu eigenen Handen zugestellt war, auch eine Zwangsstrafe bis 5.000 Euro. Wer kein Angehöriger ist, muss aussagen und darf nur zu einzelnen Fragen schweigen,
+    etwa wenn die Antwort sie oder ihn selbst belasten, Schande oder einen bedeutenden Vermögensnachteil bringen oder eine Verschwiegenheitspflicht verletzen würde. Wer aussagt, muss die Wahrheit sagen; eine falsche Aussage ist strafbar. -/
 theorem frage_ehefrau_als_zeugin :
     Zeugen.mussAussagen ⟨2026, 12, 23⟩ Zeugen.musterZeugin [(.angehoeriger .ehegatte, .ja)] = .nein ∧ (Zeugen.Weigerungsgrund.angehoeriger .ehegatte).umfang = .ganzeAussage ∧ Zeugen.mussAussagen ⟨2026, 12, 23⟩ Zeugen.musterZeugin [(.angehoeriger .lebensgefaehrte, .ja)] = .nein ∧
     Zeugen.mussAussagen ⟨2026, 12, 23⟩ Zeugen.musterZeugin [] = .ja ∧ Zeugen.mussAussagen ⟨2026, 12, 23⟩ Zeugen.musterZeugin [(.verfolgungsgefahr .selbst .ja, .ja)] = .nein ∧ (Zeugen.Weigerungsgrund.verfolgungsgefahr .selbst .ja).umfang = .einzelneFrage ∧
-    Zeugen.zwangsstrafe .nein true true = .ja ∧ Zeugen.zwangsstrafe .ja true true = .nein ∧ Zeugen.kostenersatzMoeglich (.nichtErschienen .nein) = .ja := by
+    Zeugen.zwangsstrafe .nein (.mitBetrag 5000) true 5000 = .ja ∧ Zeugen.zwangsstrafe .ja (.mitBetrag 5000) true 5000 = .nein ∧ Zeugen.zwangsstrafe .nein .keine true 5000 = .nein ∧ Zeugen.kostenersatzMoeglich (.nichtErschienen .nein) = .ja := by
   decide +kernel
 
 /-- **Frage:** Darf die Finanzstrafbehörde meine Bank nach meinem Konto fragen?
-    **Antwort:** Nach Kontobewegungen nur, wenn gegen Sie oder jemand anderen ein Strafverfahren wegen eines vorsätzlichen Finanzvergehens eingeleitet ist, die Auskunft damit zusammenhängt und verhältnismäßig ist. Eine bloße Finanzordnungswidrigkeit reicht nicht. Außerdem muss der Vorsitzende
-    eines Spruchsenates die Auskunft anordnen (§ 99 Abs 6 Finanzstrafgesetz). Für das Kontenregister, in dem nur steht, wer wo ein Konto hat, braucht sie diese Anordnung nicht. Sie als Beschuldigter und alle, die über das Konto verfügen dürfen, bekommen die Anordnung zugestellt,
-    aber oft erst später, damit die Ermittlungen nicht gefährdet werden. Ab der Zustellung haben Sie einen Monat für die Beschwerde an das Bundesfinanzgericht. Hat sie Erfolg, darf die Auskunft nicht gegen Sie verwendet werden. -/
+    **Antwort:** Nach Kontobewegungen nur, wenn gegen Sie oder jemand anderen ein Strafverfahren wegen eines vorsätzlichen Finanzvergehens läuft, die Auskunft dafür gebraucht wird und verhältnismäßig ist. Förmlich eingeleitet muss es seit 2016 nicht mehr sein. Eine bloße Finanzordnungswidrigkeit reicht nicht. Außerdem muss der Vorsitzende
+    eines Spruchsenates die Auskunft anordnen (§ 99 Abs 6 Finanzstrafgesetz). Für das Kontenregister, in dem nur steht, wer wo ein Konto hat, braucht sie diese Anordnung nicht. Sie als Beschuldigter und alle, die über das Konto verfügen dürfen, bekommen die Anordnung zugestellt.
+    Die Zustellung kann aufgeschoben werden, solange sie die Ermittlungen gefährden würde. Ab der Zustellung haben Sie einen Monat für die Beschwerde an das Bundesfinanzgericht. Hat sie Erfolg, darf die Auskunft nicht gegen Sie verwendet werden. -/
 theorem frage_bankauskunft :
-    Auskunft.bankauskunft ⟨2026, 12, 23⟩ Auskunft.musterBankersuchen = some .ja ∧ Auskunft.bankauskunft ⟨2026, 12, 23⟩ { Auskunft.musterBankersuchen with anordner := .finanzstrafbehoerde } = some .nein ∧ Auskunft.bankauskunft ⟨2026, 12, 23⟩ { Auskunft.musterBankersuchen with vorsaetzlich := false } = some .nein ∧
+    Auskunft.bankauskunft ⟨2026, 12, 23⟩ Auskunft.musterBankersuchen = some .ja ∧ Auskunft.bankauskunft ⟨2026, 12, 23⟩ { Auskunft.musterBankersuchen with verfahren := .anhaengig } = some .ja ∧ Auskunft.bankauskunft ⟨2026, 12, 23⟩ { Auskunft.musterBankersuchen with verfahren := .keines } = some .nein ∧ Auskunft.bankauskunft ⟨2026, 12, 23⟩ { Auskunft.musterBankersuchen with anordner := .finanzstrafbehoerde } = some .nein ∧ Auskunft.bankauskunft ⟨2026, 12, 23⟩ { Auskunft.musterBankersuchen with vorsaetzlich := false } = some .nein ∧
     Auskunft.bankauskunft ⟨2026, 12, 23⟩ { Auskunft.musterBankersuchen with ordnungswidrigkeit := true } = some .nein ∧ Auskunft.bankauskunft ⟨2026, 12, 23⟩ { Auskunft.musterBankersuchen with nurKontenregister := true } = none ∧ Auskunft.zustellungAufschiebbar .bank false .ja .ja = .ja ∧
     Auskunft.darfBeschwerde ⟨2026, 12, 23⟩ .bank .beschuldigter = some .ja ∧ Auskunft.darfBeschwerde ⟨2026, 12, 23⟩ .bank .betroffener = some .ja ∧ Beweise.verwertbar ⟨2026, 12, 23⟩ [.bankanordnungUnzulaessig] .gegenBeschuldigten = .nein := by
   decide +kernel
 
 /-- **Frage:** Ich verkaufe online unter einem Decknamen. Kann die Finanzstrafbehörde herausfinden, wer ich bin?
     **Antwort:** Ja, unter Bedingungen. Sie darf vom Internetanbieter Name und Anschrift zu einer IP-Adresse verlangen, wenn der Verdacht auf ein vorsätzliches Finanzvergehen besteht, das wegen der Höhe des Betrags vor den Spruchsenat gehört, und wenn dessen Vorsitzender oder der eines anderen
-    Spruchsenates das schriftlich und begründet anordnet (§ 99 Abs 3a Finanzstrafgesetz). Die Daten müssen beim Anbieter noch rechtmäßig vorhanden sein. Beim Inhaber einer Telefonnummer genügt das Verlangen der Behörde (§ 99 Abs 3). Gegen die Anordnung zur IP-Adresse
+    Spruchsenates das schriftlich und begründet anordnet (§ 99 Abs 3a Finanzstrafgesetz). Die Daten müssen beim Anbieter noch rechtmäßig vorhanden sein, und die Abfrage muss verhältnismäßig sein. Beim Inhaber einer Telefonnummer genügt das Verlangen der Behörde (§ 99 Abs 3). Gegen die Anordnung zur IP-Adresse
     können Sie innerhalb eines Monats ab der Zustellung Beschwerde an das Bundesfinanzgericht erheben. Das gilt nur, solange der Fall nicht vor das Gericht gehört; dort gilt die Strafprozessordnung. -/
 theorem frage_ip_adresse :
-    Auskunft.ipAbfrage ⟨2026, 12, 23⟩ Auskunft.musterIp = some .ja ∧ Auskunft.ipAbfrage ⟨2026, 12, 23⟩ { Auskunft.musterIp with anordner := .andererVorsitzender } = some .ja ∧ Auskunft.ipAbfrage ⟨2026, 12, 23⟩ { Auskunft.musterIp with organ := .finanzstrafbehoerde } = some .nein ∧
+    Auskunft.ipAbfrage ⟨2026, 12, 23⟩ Auskunft.musterIp = some .ja ∧ Auskunft.ipAbfrage ⟨2026, 12, 23⟩ { Auskunft.musterIp with anordner := .andererVorsitzender } = some .ja ∧ Auskunft.ipAbfrage ⟨2026, 12, 23⟩ { Auskunft.musterIp with verhaeltnismaessig := .nein } = some .nein ∧ Auskunft.ipAbfrage ⟨2026, 12, 23⟩ { Auskunft.musterIp with organ := .finanzstrafbehoerde } = some .nein ∧
     Auskunft.ipAbfrage ⟨2026, 12, 23⟩ { Auskunft.musterIp with organ := .gericht } = some .nein ∧ Auskunft.ipAbfrage ⟨2026, 12, 23⟩ { Auskunft.musterIp with auskunft := .nameZurAdresse true .nein } = some .nein ∧ Auskunft.dienstauskunft ⟨2026, 12, 23⟩ .telefonanschluss = true ∧
     Auskunft.darfBeschwerde ⟨2026, 12, 23⟩ .ipAdresse .beschuldigter = some .ja := by
   decide +kernel
@@ -50,13 +51,13 @@ theorem frage_gestaendnis_nach_drohung :
 
 /-- **Frage:** Ein verdeckter Zollbeamter hat mich überredet, unverzollte Zigaretten zu besorgen. Kann ich dafür bestraft werden?
     **Antwort:** Hat er Sie erst zur Tat verleitet, um Sie zu überführen, darf die Finanzstrafbehörde Sie deswegen nicht verfolgen (§ 100 Finanzstrafgesetz, so ausdrücklich seit 22. Juli 2023). Hatten Sie schon begonnen und hat er Sie nur zum Weitermachen gebracht, war auch das verboten, die Folge ist aber
-    nicht eindeutig geregelt. Hat er nur zugesehen, schützt Sie das nicht. -/
+    nicht eindeutig geregelt. Hat er nur zugesehen, schützt Sie das nicht. Gehört der Fall wegen der Höhe des Betrags vor das Gericht, gilt nicht § 100, sondern die Strafprozessordnung (§ 133 Abs 5) mit eigenen Voraussetzungen. -/
 theorem frage_verdeckter_zollbeamter :
     Beweise.verfolgungUnterbleibt ⟨2026, 12, 23⟩ true true .begehung = .ja ∧ Beweise.verfolgungUnterbleibt ⟨2026, 12, 23⟩ true true .fortsetzungOderVollendung = .offen ∧ Beweise.verleitungVerboten true true .fortsetzungOderVollendung = true ∧ Beweise.verfolgungUnterbleibt ⟨2026, 12, 23⟩ true true .beobachtung = .nein := by
   decide +kernel
 
 /-- **Frage:** Ich war am 14. Dezember 2026 als Zeugin bei der Finanzstrafbehörde. Bekomme ich Fahrt und Verdienstausfall ersetzt?
-    **Antwort:** Ja, wie eine Zeugin vor Gericht. Sie müssen den Ersatz aber innerhalb von zwei Wochen nach der Vernehmung bei der Behörde verlangen, mündlich oder schriftlich, hier bis Montag, 28. Dezember 2026. Danach ist der Anspruch verloren (§ 108 Finanzstrafgesetz). Für Sachverständige
+    **Antwort:** Ja, wie eine Zeugin vor Gericht: die notwendigen Reisekosten und eine Entschädigung für den Verdienst, der Ihnen tatsächlich entgangen ist. Sie müssen den Ersatz aber innerhalb von zwei Wochen nach der Vernehmung bei der Behörde verlangen, die Sie vernommen hat, hier bis Montag, 28. Dezember 2026. Danach ist der Anspruch verloren (§ 108 Finanzstrafgesetz). Für Sachverständige
     laufen die zwei Wochen ab dem Gutachten (§ 112), ebenso sinngemäß für Dolmetscher ab dem Ende ihrer Arbeit (§ 112a). -/
 theorem frage_zeugengebuehr :
     Zeugen.ersatzBis AVG.Fristen.kalender2026 ⟨2026, 12, 14⟩ = ⟨2026, 12, 28⟩ ∧ Sachverstaendige.ersatzBis AVG.Fristen.kalender2026 (.gutachten ⟨2026, 12, 14⟩) = ⟨2026, 12, 28⟩ ∧

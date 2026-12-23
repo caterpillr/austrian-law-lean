@@ -24,7 +24,8 @@
       "nummer": "3",
       "dokumentnummer": "NOR40095132",
       "dateien": [
-        "AustrianLawLean/GebAG/Zeuge.lean"
+        "AustrianLawLean/GebAG/Zeuge.lean",
+        "AustrianLawLean/FinStrG/Zeugen.lean"
       ],
       "hash": "sha256:778ae25910daaf4dbb8c8acdb40cff4aa074f7008168e43f1bb9f0723c4d2f1f",
       "hash_art": "norm-text-v1",

@@ -33,6 +33,16 @@ theorem frage_noe_anmeldung_zu_spaet :
     NOeVAG.Anzeige.anmeldungRechtzeitig .gemeinde 21 = false := by
   decide
 
+/-- **Frage:** Mein öffentliches Fest in Niederösterreich beginnt am Samstag, 12. Juni 2027, und ist bei der Gemeinde anzumelden.
+Die Anmeldung langt am Samstag, 15. Mai 2027, ein. Ist sie rechtzeitig?
+    **Antwort:** Offen. 28 Tage vor Beginn ist Samstag, der 15. Mai. § 4 Abs 2 NÖ Veranstaltungsgesetz sagt nicht, ob eine so
+    zurückgerechnete Frist wegen des freien Tages schon am Freitag, dem 14. Mai, endet (§ 33 Abs 2 AVG spiegelbildlich).
+    Annahme: Eine Woche sind sieben Tage, maßgeblich ist der Tag des Einlangens (Postlauf nicht modelliert). Am 14. Mai wäre
+    sie sicher rechtzeitig, am 16. Mai verspätet. -/
+theorem frage_noe_anmeldung_samstag :
+    NOeVAG.Anzeige.anmeldungRechtzeitigAm .gemeinde ⟨2027, 6, 12⟩ ⟨2027, 5, 15⟩ = .offen := by
+  decide +kernel
+
 /-- **Frage:** Mein öffentliches Kinderfest in der Steiermark hat höchstens 250 Gäste, auch gleichzeitig, dauert einen Tag
 und läuft von 10 bis 20 Uhr; eine Gefährdung im Sinn des § 4 Abs 2 Z 1 ist nicht zu erwarten, ein
 Gastgewerbebetrieb ist es nicht. Genügt eine Meldung?

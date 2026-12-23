@@ -1,16 +1,18 @@
 import AustrianLawLean.GOGNR.Fristen
+import AustrianLawLean.GOGNR.Minderheitsrechte
 
 /-!
 # Anfragen, Dringliche Anfragen und Aktuelle Stunde (§§ 91, 92, 93, 97a GOG-NR)
 
 Fassung: RIS, Fassung vom 9. Dezember 2026, CC BY 4.0. Geschäftsordnungsgesetz 1975 (GOG-NR, Gesetzesnummer 10000576): § 91
-(`NOR40166736`), § 92 (`NOR12015940`), § 93 (`NOR12015941`), § 97a (`NOR12014663`). Eine Fassung ab 2027 ist im RIS für keine dieser
+(`NOR40166736`), § 92 (`NOR12015940`, in dieser Fassung seit 15. September 1996), § 93 (`NOR12015941`), § 97a (`NOR12014663`). Eine Fassung ab 2027 ist im RIS für keine dieser
 Bestimmungen kundgemacht (Abfrage mit dem Fassungsdatum 1. Jänner 2028 liefert dieselben Dokumentnummern).
 
 Zitate:
 * **§ 91 Abs 1 Satz 2 GOG-NR:** „Sie müssen mit den eigenhändig beigesetzten Unterschriften von wenigstens fünf Abgeordneten, den Fragesteller eingeschlossen, versehen sein und sind dem Befragten durch die Parlamentsdirektion mitzuteilen.“
 * **§ 91 Abs 4 Satz 1 GOG-NR:** „Der Befragte hat innerhalb von zwei Monaten nach Übergabe der Anfrage an den Präsidenten mündlich oder schriftlich zu antworten.“
 * **§ 92 Abs 1 und 2 GOG-NR:** „Fünf Abgeordnete können vor Eingang in die Tagesordnung verlangen, daß über die schriftliche Beantwortung einer Anfrage gemäß § 91 Abs. 1 eine Debatte nach den §§ 57a und 57b stattfindet. Abgeordnete, die demselben Klub angehören, können eine solche Debatte nur einmal pro Sitzungswoche verlangen. […] (2) Verlangen gemäß Abs. 1 können nur hinsichtlich solcher schriftlicher Beantwortungen einer Anfrage eingebracht werden, die innerhalb der letzten zwei Monate im Nationalrat eingelangt sind.“
+* **§ 92 Abs 1 Satz 3 und 4 GOG-NR:** „Wird ein solches Verlangen von Abgeordneten mehrerer Klubs verlangt, ist es dem Klub, dem der Erstunterzeichner angehört, anzurechnen. Gehört dieser keinem Klub an, gilt diese Bestimmung hinsichtlich des Zweitunterzeichners und so weiter.“
 * **§ 93 Abs 1 GOG-NR:** „Fünf Abgeordnete können vor Eingang in die Tagesordnung verlangen, daß eine zum selben Zeitpunkt einzubringende schriftliche Anfrage an ein Mitglied der Bundesregierung vom Fragesteller nach Erledigung der Tagesordnung, spätestens jedoch 15 Uhr, frühestens aber drei Stunden nach Eingang in die Tagesordnung, mündlich begründet werde und hierauf eine Debatte über den Gegenstand stattfinde. Kein Abgeordneter darf jedoch innerhalb eines Jahres mehr als ein solches Verlangen unterzeichnen.“
 * **§ 93 Abs 2 GOG-NR:** „Darüber hinaus kann jeder Klub pro Jahr weitere vier Verlangen im Sinne des Abs. 1 einbringen, wobei diese einen Verweis auf die gegenständliche Gesetzesbestimmung beinhalten müssen und von fünf Abgeordneten dieses Klubs zu unterzeichnen sind. Solche Unterstützungsunterschriften sind nicht in Abs. 1 einzurechnen.“
 * **§ 93 Abs 5 GOG-NR:** „Dem Begründer steht eine Redezeit von 20 Minuten zu. Jedem Redner kommt in der darauffolgenden Debatte eine Redezeit von zehn Minuten und jedem Klub eine Gesamtredezeit von insgesamt 25 Minuten zu.“
@@ -34,6 +36,7 @@ Danach gilt die Frist von drei Stunden auch dann, wenn die Uhrzeitgrenze übersc
 * **Fünf Unterschriften, die Frage eingeschlossen (`anfrageGueltig`, `anfrage_grenze`):** Vier Unterschriften genügen nicht, fünf genügen.
 * **Zwei Monate (`beantwortungSpaetestens`, `beantwortung_zwei_monate`):** Eine am 31. Dezember 2026 übergebene Anfrage ist spätestens am 28. Februar 2027 zu beantworten (Klemmregel); wer nach dem 28. Februar antwortet, antwortet verspätet. Das Gesetz sagt nichts über die Folge einer Verspätung (nur die Debatte nach § 92 Abs 1 über eine eingelangte Beantwortung).
 * **Debatte über die Beantwortung (`debatteUeberBeantwortung`, `debatte_zwei_monate_grenze`, `debatte_untergrenze`):** Das Verlangen ist nur für Beantwortungen zulässig, die schon und innerhalb der letzten zwei Monate im Nationalrat eingelangt sind; ein Einlangen am 10. Oktober 2027 erlaubt kein Verlangen am 9. Oktober 2027, aber ab dem 10. Oktober 2027 bis einschließlich 10. Dezember 2027, nicht mehr am 11. Dezember (Lesart: „innerhalb der letzten zwei Monate“ endet mit dem Tag gleicher Benennung, vgl. `Fristen.lean`). Die Hemmung durch die tagungsfreie Zeit (§ 107, der § 92 Abs 2 nennt) ist in `GOGNR/Fristen.lean` modelliert (`Fristen.endeMitHemmung`) und hier nicht angewandt (`debatte_gehemmt`).
+* **Verlangen aus mehreren Klubs (`debatteMitUnterzeichnern`, `nur_angerechneter_klub_zaehlt`, `klubloser_erstunterzeichner`):** Angerechnet wird nur dem Klub des ersten Unterzeichners mit Klubzugehörigkeit; hat ein anderer mitunterzeichnender Klub in der Woche schon ein Verlangen eingebracht, hindert das nicht. Unterzeichnen nur Klublose, wird keinem Klub angerechnet. **Lesart:** Die Sperre des § 92 Abs 1 Satz 2 knüpft allein an diese Anrechnung; „mehrerer Klubs“ wird auch auf ein Verlangen eines Klubs mit Klublosen angewandt (gleiches Ergebnis).
 * **Dringliche Anfrage (`dringlicheWeg`, `dringliche_wege`):** Ein Abgeordneter darf pro Jahr nur ein Verlangen nach Abs 1 unterzeichnen; zusätzlich kann jeder Klub vier Verlangen mit fünf Unterschriften seiner Abgeordneten einbringen (Abs 2), und ein Antrag nach Abs 3 geht über einen Beschluss. Mit Verlangen im Jahr: das erste Verlangen eines Abgeordneten über Abs 1, danach nur noch über Abs 2 (bis vier je Klub), dann nur noch über den Beschluss nach Abs 3 (`dringliche_kontingent_erschoepft`).
 * **Zeitfenster der Begründung (`begruendungMoeglich`, `begruendung_fenster`):** „spätestens jedoch 15 Uhr, frühestens aber drei Stunden nach Eingang in die Tagesordnung“. Beide Grenzen zugleich bedeuten: Ist der Eingang in die Tagesordnung später als 12:00 Uhr, ist das Fenster leer (`fenster_leer_nach_mittag`). Das Gesetz sagt nicht, was dann gilt; hier eine **Lesart** (beide Grenzen gelten; keine Entscheidung darüber, ob die 15-Uhr-Grenze zurücktritt; die Materialien zur älteren Fassung sprechen dafür, siehe Rechtsprechung).
 * **Redezeit (`redezeitZulaessig`, `klub_redezeit_grenze`):** Der Begründer hat 20 Minuten (nicht modelliert), in der Debatte jeder Redner zehn und jeder Klub insgesamt 25: drei Redner mit je zehn Minuten überschreiten die 25 Minuten eines Klubs (zwei Redner mit zehn und einer mit fünf Minuten nicht).
@@ -43,14 +46,14 @@ Danach gilt die Frist von drei Stunden auch dann, wenn die Uhrzeitgrenze übersc
 
 ## Nicht modelliert
 
-* Fragestunde (§§ 94 bis 96), Anfragebeantwortung durch Staatssekretäre (§ 19 Abs 1), die Redezeitbeschränkungen nach §§ 57a, 57b und die Rechtsfolge einer verspäteten oder nicht begründeten Beantwortung (§ 91 Abs 4 Satz 2).
+* Fragestunde (§§ 94 bis 96), Anfragebeantwortung durch Staatssekretäre (§ 19 Abs 1), Aufruf und Redezeit der Debatten nach §§ 57a, 57b und die Rechtsfolge einer verspäteten oder nicht begründeten Beantwortung (§ 91 Abs 4 Satz 2).
 * Der Rückzug der Anfrage (§ 91 Abs 2), die Verlesung (Abs 3), die Abstimmung über Entschließungsanträge nach § 93 Abs 6, der Ablauf der Aktuellen Stunde im Einzelnen (§ 97a Abs 2 bis 6: Dauer, Redezeit, Auswahl nach § 60 Abs 3).
-* Die Zählung der Sitzungswoche (§ 92 Abs 1: ein Verlangen pro Klub und Sitzungswoche): hier nur als Zähler `bisherDesKlubs` (wie in `Minderheitsrechte.debatteVerlangenZulaessig`).
+* Die Zählung der Sitzungswoche (§ 92 Abs 1: ein Verlangen pro Klub und Sitzungswoche): hier nur als Zähler `bisherDesKlubs` bzw. `bisher` (wie in `Minderheitsrechte.debatteVerlangenZulaessig`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 91, 92, 93, 97a GOG-NR (fünf Unterschriften, Beantwortung binnen zwei Monaten, Debatte über die Beantwortung, Dringliche Anfrage mit Kontingent und Zeitfenster, Aktuelle Stunde mit 48 Stunden ohne Wochenenden und Feiertage) | `beantwortung_zwei_monate`, `debatte_zwei_monate_grenze`, `dringliche_wege`, `fenster_leer_nach_mittag`, `klub_redezeit_grenze`, `aktuelle_stunde_48_stunden`, `aktuelle_stunde_wochenende`
+-- Modultabelle: §§ 91, 92, 93, 97a GOG-NR (fünf Unterschriften, Beantwortung binnen zwei Monaten, Debatte über die Beantwortung, Dringliche Anfrage mit Kontingent und Zeitfenster, Aktuelle Stunde mit 48 Stunden ohne Wochenenden und Feiertage) | `nur_angerechneter_klub_zaehlt`, `beantwortung_zwei_monate`, `debatte_zwei_monate_grenze`, `dringliche_wege`, `fenster_leer_nach_mittag`, `klub_redezeit_grenze`, `aktuelle_stunde_48_stunden`, `aktuelle_stunde_wochenende`
 
 namespace AustrianLawLean.GOGNR.Anfragen
 
@@ -113,6 +116,42 @@ theorem debatte_zwei_monate_grenze :
 theorem debatte_gehemmt :
     Fristen.endeMitHemmung Fristen.sommerpause ⟨2027, 7, 10⟩ 2 ≠ Datum.plusMonate ⟨2027, 7, 10⟩ 2 := by
   decide +kernel
+
+/-! ### § 92 Abs 1 Satz 3 und 4: Verlangen von Abgeordneten mehrerer Klubs -/
+
+/-- § 92 Abs 1 und 2 mit den Unterzeichnern in der Reihenfolge der Unterschriften (`none`: klublos).
+    `bisher k`: in der Sitzungswoche schon dem Klub `k` angerechnete Verlangen. Angerechnet wird wie nach
+    § 33 Abs 4 Satz 5 und 6 (`Minderheitsrechte.angerechnetAnKlub`, gleicher Wortlaut). `none`: vor dem 15. September 1996, seit dem § 92 in
+    der modellierten Fassung gilt. -/
+def debatteMitUnterzeichnern (unterzeichner : List (Option Nat)) (bisher : Nat → Nat) (eingelangt heute : Datum) : Option Bool :=
+  if Datum.le ⟨1996, 9, 15⟩ heute then
+    some (debatteUeberBeantwortung unterzeichner.length
+      ((Minderheitsrechte.angerechnetAnKlub unterzeichner).elim 0 bisher) eingelangt heute)
+  else none
+
+/-- Nur das Kontingent des angerechneten Klubs zählt: Stimmen zwei Stände für ihn überein, ist die Antwort gleich,
+    was auch immer für die anderen mitunterzeichnenden Klubs gilt. -/
+theorem nur_angerechneter_klub_zaehlt (u : List (Option Nat)) (b b' : Nat → Nat) (e h : Datum) (k : Nat)
+    (hk : Minderheitsrechte.angerechnetAnKlub u = some k) (hb : b k = b' k) :
+    debatteMitUnterzeichnern u b e h = debatteMitUnterzeichnern u b' e h := by
+  simp [debatteMitUnterzeichnern, hk, hb]
+
+/-- Ein klubloser Erstunterzeichner wird übergangen: Die Anrechnung richtet sich nach den folgenden Unterzeichnern. -/
+theorem klubloser_erstunterzeichner (u : List (Option Nat)) :
+    Minderheitsrechte.angerechnetAnKlub (none :: u) = Minderheitsrechte.angerechnetAnKlub u := by
+  simp [Minderheitsrechte.angerechnetAnKlub]
+
+/-- Klub 2 hat sein Verlangen der Woche verbraucht: Unterzeichnet Klub 3 zuerst und Klub 2 mit, ist das Verlangen
+    zulässig; unterzeichnet Klub 2 zuerst, nicht. Fünf Klublose sind nie gesperrt, vier Unterschriften genügen nie. -/
+example :
+    let bisher : Nat → Nat := fun k => if k = 2 then 1 else 0
+    debatteMitUnterzeichnern [some 3, some 2, some 2, some 2, some 2] bisher ⟨2027, 10, 10⟩ ⟨2027, 10, 10⟩ = some true ∧
+    debatteMitUnterzeichnern [some 2, some 3, some 3, some 3, some 3] bisher ⟨2027, 10, 10⟩ ⟨2027, 10, 10⟩ = some false ∧
+    debatteMitUnterzeichnern [none, some 2, some 3, some 3, some 3] bisher ⟨2027, 10, 10⟩ ⟨2027, 10, 10⟩ = some false ∧
+    debatteMitUnterzeichnern [none, none, none, none, none] (fun _ => 1) ⟨2027, 10, 10⟩ ⟨2027, 10, 10⟩ = some true ∧
+    debatteMitUnterzeichnern [some 3, some 3, some 3, some 3] bisher ⟨2027, 10, 10⟩ ⟨2027, 10, 10⟩ = some false ∧
+    debatteMitUnterzeichnern [some 3, some 3, some 3, some 3, some 3] bisher ⟨1996, 9, 14⟩ ⟨1996, 9, 14⟩ = none := by
+  decide
 
 /-! ## Dringliche Anfrage (§ 93) -/
 

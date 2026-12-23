@@ -19,14 +19,14 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 98 `NOR402685
 
 ## Rechtsprechung
 
-Abfragen am 23. Dezember 2026 nach Norm beim VwGH: § 98 (386 Treffer, dazu nach Absätzen Abs 1 (52), Abs 2 (5), Abs 4 (27)), § 100 (keiner), § 101 (4), § 114 (147, dazu Abs 1 (32), Abs 2 (17), Abs 3 (4), Abs 4 (keiner)); beim VfGH § 98 (4), §§ 100, 101, 114 (keiner); bei der Justiz zu allen vier keiner. Volltext: »FinStrG UND "§ 98 Abs. 4"« (VwGH 25), »FinStrG UND "§ 98 Abs 4"« (Justiz 2), »FinStrG UND verleitet« (VwGH 12). Gelesen sind die Rechtssätze zu den Absätzen und die unten genannten Stellen. Die Entscheidungen des Bundesfinanzgerichts sind nicht durchsucht.
+Abfragen am 23. Dezember 2026 nach Norm beim VwGH: § 98 (386 Treffer, dazu nach Absätzen Abs 1 (52), Abs 2 (5), Abs 4 (27)), § 100 (keiner), § 101 (4), § 114 (147, dazu Abs 1 (32), Abs 2 (17), Abs 3 (4), Abs 4 (keiner)); beim VfGH § 98 (4), §§ 100, 101, 114 (keiner); bei der Justiz zu allen vier keiner. Volltext: »FinStrG UND "§ 98 Abs. 4"« (VwGH 25), »FinStrG UND "§ 98 Abs 4"« (Justiz 2), »FinStrG UND verleitet« (VwGH 12). Gelesen sind die Rechtssätze zu den Absätzen und die unten genannten Stellen. Die Trefferzahlen zählen Rechtssätze und Entscheidungstexte zusammen. Die Entscheidungen des Bundesfinanzgerichts sind nicht durchsucht.
 
 * **OGH 15 Os 3/92** (2. Juli 1992): Das Verbot ist auf »ausdrücklich und taxativ aufgezählte Verstöße« beschränkt und gilt nur zum Nachteil des Beschuldigten.
 * **VwGH 90/14/0238** (ECLI:AT:VWGH:1991:1990140238.X06): § 98 Abs 4 »verbietet es nicht, dem Verwertungsverbot unterliegende Beweisergebnisse zur Beschaffung weiterer Beweismittel heranzuziehen«.
 * **VwGH 90/14/0088** (ECLI:AT:VWGH:1991:1990140088.X03): Auf § 93 (Durchsuchung) nimmt § 98 Abs 4 »nicht Bezug«; im Fall war die Durchsuchung rechtmäßig angeordnet.
 * **VwGH 96/15/0225** (ECLI:AT:VWGH:1997:1996150225.X08): Unterlagen zur Information eines Parteienvertreters, die beschlagnahmt werden durften, weil dieser selbst verdächtig war, dürfen »trotz der Beschlagnahme nicht zum Nachteil des Klienten herangezogen werden«, außer bei einem »Zusammenwirken von Parteienvertreter und Klient«. **96/15/0267** (X01): ebenso für Bankdaten, die beim Anwalt der Bank gefunden wurden.
 * **VwGH 2001/15/0224** (24. Juni 2004): Die Verletzung der Belehrungspflicht nach § 106 Abs 1 begründet kein Verbot der Beweisverwertung; im Fall stützte sich der Bescheid außerdem nicht auf die Aussage.
-* **VwGH 95/16/0156** (16. November 1995): Dass ein Verdächtiger als Zeuge vernommen wurde, führt zu keinem Verwertungsverbot; ob er das durfte, blieb offen.
+* **VwGH 95/16/0156** (16. November 1995): Die Aussage eines Dritten, der als Zeuge vernommen wurde und vielleicht als Verdächtiger zu hören gewesen wäre, durfte gegen den Beschuldigten verwertet werden. Ob sie gegen den Vernommenen selbst verwertbar wäre, war nicht zu entscheiden.
 * **VwGH 90/16/0156** (ECLI:AT:VWGH:1992:1990160156.X08): Dem Abgabenrecht ist »nur auf dem Gebiete des Finanzstrafrechtes ein Beweisverwertungsverbot bekannt«.
 * **VwGH 98/16/0389** (ECLI:AT:VWGH:1999:1998160389.X01): »Nicht der Beschuldigte hat nachzuweisen, dass er keine strafbare Handlung begangen hat«. **2009/16/0190** (X02): Bei einer Schätzung trägt die Behörde »anders als im Abgabenverfahren« die Beweislast. **VfGH B 34/78** (ECLI:AT:VFGH:1982:B34.1978): Die Ergebnisse des Abgabenverfahrens zu übernehmen und dem Beschuldigten den Gegenbeweis aufzulasten, ist denkunmöglich.
 * **VwGH 86/16/0199** (ECLI:AT:VWGH:1987:1986160199.X02): Beweisanträge »dürfen nur dann abgelehnt werden, wenn die Beweistatsachen als wahr unterstellt werden, es auf sie nicht ankommt oder das Beweismittel« »untauglich ist«. **97/15/0167** (X04): Ein bloßer »Erkundungsbeweis« ist unzulässig. **91/14/0232** (X02): Die Berufung auf einen ganzen Akt ist kein taugliches Beweisanbot.
@@ -44,6 +44,7 @@ Abfragen am 23. Dezember 2026 nach Norm beim VwGH: § 98 (386 Treffer, dazu nach
 
 * **Versprechungen und Vorspiegelungen (§ 84 Abs 4 Satz 2):** Lesart 1 (`vomVerbotErfasst`): kein Verwertungsverbot, die Aufzählung ist nach dem OGH taxativ. Lesart 2 (`vomVerbotErfasstWeit`): Wer durch Täuschung zu einer Äußerung bewogen wird, antwortet nicht frei; Satz 2 führt nur Satz 1 aus. Beispiel: Der Beamte sagt fälschlich, der Komplize habe gestanden. Drohungen und Zwangsmittel sieht das Modell schon als Zwang nach Satz 1.
 * **1. Jänner bis 26. Juni 2008:** Lesart 1: Der Verweis galt wörtlich für das Recht auf den Verteidiger. Lesart 2: Gemeint war weiter das Verbot von Zwang. Das Modell sagt für beides `offen`.
+* **Der Beschuldigte wurde selbst als Zeuge vernommen:** § 98 Abs 4 nennt diesen Fehler nicht (Lesart 1: verwertbar). Lesart 2: Unter Zeugenpflicht und mit dem Hinweis auf die Strafbarkeit einer falschen Aussage antwortet er nicht frei; das verbietet § 84 Abs 4 Satz 1, den § 98 Abs 4 nennt. Gegen ihn selbst ist seine Aussage deshalb `offen`; das gilt ebenso für Nebenbeteiligte.
 * **Verlocktes Geständnis (§ 100):** § 98 Abs 4 nennt § 100 nicht. Die Materialien zur Novelle 2023 berufen sich auf den EGMR, nach dem durch Verleitung erlangte Beweise auszuschließen sind oder ein Verfahren mit ähnlichen Folgen nötig ist. Ob ein Verwertungsverbot unmittelbar aus Art 6 EMRK folgt, bleibt `offen`.
 * **Verleitung nur zur Fortsetzung oder Vollendung:** § 100 Satz 1 verbietet auch sie, Satz 2 nennt nur die „Begehung“. Lesart 1: Die Verfolgung geht weiter. Lesart 2: Auch wer fortsetzt oder vollendet, begeht. `verfolgungUnterbleibt` bleibt `offen`.
 * **Verleitung vor 22. Juli 2023:** Das Gesetz nannte keine Folge; `offen`, weil der EGMR eine verlangte (23. Oktober 2014, 54648/09, Furcht gegen Deutschland, nach ErläutRV 2086 BlgNR XXVII. GP).
@@ -55,7 +56,7 @@ Abfragen am 23. Dezember 2026 nach Norm beim VwGH: § 98 (386 Treffer, dazu nach
 ## Nicht modelliert
 
 * Die Beweiswürdigung selbst, das Beweismaß im Abgabenverfahren (VwGH Ra 2020/13/0096), Verwertungsverbote aus anderen Gesetzen. Für Handys und Computer seit 2026 gilt daneben § 92f (`Datentraeger.alsBeweisVerwertbar`; dort ist das Ergebnis von hier die Eingabe `anderesVerbot`).
-* Ob eine gesetzliche Vermutung widerlegt werden kann. Inhalt der Niederschrift (§ 87 Abs 3 bis 6 und § 88 BAO). Beiziehung eines Dolmetschers (`Verfahrensgrundsaetze.uebersetzungshilfe`).
+* Ob eine gesetzliche Vermutung widerlegt werden kann. Gegen den Ausschluss von einer Beweisaufnahme ist „ein abgesondertes Rechtsmittel nicht zulässig“ (§ 114 Abs 3 letzter Satz); wie der Ausgeschlossene vom Ergebnis erfährt (Satz 3), prüft das Modell nicht. Inhalt der Niederschrift (§ 87 Abs 3 bis 6 und § 88 BAO). Beiziehung eines Dolmetschers (`Verfahrensgrundsaetze.uebersetzungshilfe`).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -127,8 +128,8 @@ inductive Regelverstoss where
   | durchsuchung
   /-- Als Zeuge vernommen, wer nach § 103 lit a bis c nicht vernommen werden darf. -/
   | zeugeLitAbisC
-  /-- Als Zeuge vernommen, wer Nebenbeteiligter (§ 103 lit d) oder Beschuldigter ist. -/
-  | beteiligterAlsZeuge
+  /-- Als Zeuge vernommen, wer Nebenbeteiligter (§ 103 lit d) oder Beschuldigter ist; `eigeneAussage`: Verwendet werden soll sie gegen die vernommene Person selbst, nicht gegen einen anderen. -/
+  | beteiligterAlsZeuge (eigeneAussage : Bool)
   /-- Der Zeuge wurde nicht oder falsch belehrt (§ 106 Abs 1). -/
   | zeugeNichtBelehrt
   /-- Der Zeuge wurde anders als durch Zwangsstrafen zur Antwort gezwungen (§ 106 Abs 2). -/
@@ -146,8 +147,8 @@ def vomVerbotErfasst (tag : Datum) (v : Regelverstoss) : Wertung :=
   | .verteidigerUebergangen => if verweisPasst then .nein else .offen
   | .geschuetzteUnterlage | .zeugeLitAbisC | .zeugeGezwungen => .ja
   | .bankanordnungUnzulaessig => if seit .grobeFahrlaessigkeit2016 tag then .ja else .offen
-  | .verleitung => .offen
-  | .versprechenOderVorspiegelung | .unzulaessigeFrage | .andererBeschlagnahmefehler | .durchsuchung | .beteiligterAlsZeuge | .zeugeNichtBelehrt => .nein
+  | .verleitung | .beteiligterAlsZeuge true => .offen
+  | .versprechenOderVorspiegelung | .unzulaessigeFrage | .andererBeschlagnahmefehler | .durchsuchung | .beteiligterAlsZeuge false | .zeugeNichtBelehrt => .nein
 where
   /-- Traf der Verweis in § 98 Abs 4 das Verbot von Zwang? Nicht zwischen 1. Jänner und 26. Juni 2008. -/
   verweisPasst : Bool := !seit .auslieferung2008 tag || seit .verweis2008 tag
@@ -161,7 +162,7 @@ def vomVerbotErfasstWeit (tag : Datum) : Regelverstoss → Wertung
 theorem finstrg_verwertungsverbot_beispiele :
     let e := vomVerbotErfasst ⟨2026, 3, 2⟩
     e .beschuldigterGezwungen = .ja ∧ e .zwangsstrafeFuerHerausgabe = .ja ∧ e .geschuetzteUnterlage = .ja ∧ e .zeugeLitAbisC = .ja ∧ e .zeugeGezwungen = .ja ∧ e .bankanordnungUnzulaessig = .ja ∧
-    e .versprechenOderVorspiegelung = .nein ∧ e .unzulaessigeFrage = .nein ∧ e .verteidigerUebergangen = .nein ∧ e .andererBeschlagnahmefehler = .nein ∧ e .durchsuchung = .nein ∧ e .beteiligterAlsZeuge = .nein ∧ e .zeugeNichtBelehrt = .nein ∧ e .verleitung = .offen := by
+    e .versprechenOderVorspiegelung = .nein ∧ e .unzulaessigeFrage = .nein ∧ e .verteidigerUebergangen = .nein ∧ e .andererBeschlagnahmefehler = .nein ∧ e .durchsuchung = .nein ∧ e (.beteiligterAlsZeuge false) = .nein ∧ e (.beteiligterAlsZeuge true) = .offen ∧ e .zeugeNichtBelehrt = .nein ∧ e .verleitung = .offen := by
   decide +kernel
 
 /-- **Befund:** Wo sich die Lesarten trennen: beim Geständnis nach einer Täuschung. Bei Zwang stimmen sie überein. -/
@@ -220,12 +221,12 @@ theorem finstrg_beweismittel_beispiele :
     let b := fun v => beweismittelZulaessig t .ja .ja v
     b [] = .ja ∧ beweismittelZulaessig t .nein .ja [] = .nein ∧ beweismittelZulaessig t .ja .nein [] = .nein ∧
     Beschlagnahme.schutzLaesstZu t Beschlagnahme.musterKanzlei = .nein ∧ Beschlagnahme.bankgeheimnisLaesstZu t { Beschlagnahme.musterBank with vorsaetzlich := false } = .nein ∧ Beschlagnahme.sendungLaesstZu .andere .verschlossen = .nein ∧ b [.geschuetzteUnterlage] = .nein ∧
-    Zeugen.verbotLitAbisC { Zeugen.musterZeugin with geheimhaltung := .ja } = .ja ∧ b [.zeugeLitAbisC] = .nein ∧ Zeugen.verbotLitAbisC { Zeugen.musterZeugin with nebenbeteiligt := true } = .nein ∧ b [.beteiligterAlsZeuge] = .ja := by
+    Zeugen.verbotLitAbisC { Zeugen.musterZeugin with geheimhaltung := .ja } = .ja ∧ b [.zeugeLitAbisC] = .nein ∧ Zeugen.verbotLitAbisC { Zeugen.musterZeugin with nebenbeteiligt := true } = .nein ∧ b [.beteiligterAlsZeuge false] = .ja ∧ b [.beteiligterAlsZeuge true] = .offen := by
   decide +kernel
 
 /-! ## Daten aus dem Strafverfahren nach der StPO (§ 98 Abs 5) -/
 
-/-- § 98 Abs 5: Dürfen Kriminalpolizei, Staatsanwaltschaft oder Gericht der Finanzstrafbehörde Daten übermitteln, die nach der StPO erlangt wurden? § 98 Abs 5 ist die ausdrückliche gesetzliche Ermächtigung, die § 76 Abs 4 StPO verlangt; die übrigen Bedingungen prüft `StPO.DatenAmtshilfe.uebermittlungDarf`.
+/-- § 98 Abs 5: Dürfen Kriminalpolizei, Staatsanwaltschaft oder Gericht der Finanzstrafbehörde Daten übermitteln, die nach der StPO erlangt wurden? § 98 Abs 5 ist die ausdrückliche gesetzliche Ermächtigung, die § 76 Abs 4 StPO verlangt; die übrigen Bedingungen prüft `StPO.DatenAmtshilfe.uebermittlungDarf`. Was dort nur mangels Ermächtigung nicht geregelt ist, wird hier deshalb `ja`.
     `none` vor 15. August 2015 (Abs 5 gab es noch nicht; ob eine andere Bestimmung ermächtigte, ist nicht geprüft). -/
 def datenAusStpo (tag : Datum) (erforderlich : Wertung) (beweisverwendungZulaessig : Bool) (ausserhalbZustaendigkeit geheimhaltungUeberwiegt ermittlungenGefaehrdet : Wertung) : Option Wertung :=
   if !seit .datenAusStpo2015 tag then none

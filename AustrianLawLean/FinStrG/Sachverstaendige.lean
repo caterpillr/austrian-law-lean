@@ -1,4 +1,5 @@
 import AustrianLawLean.FinStrG.Befangenheit
+import AustrianLawLean.FinStrG.Beweise
 import AustrianLawLean.FinStrG.Zeugen
 
 /-!
@@ -16,11 +17,10 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 109 `NOR40205
 
 ## Rechtsprechung
 
-Abfragen am 23. Dezember 2026 nach Norm: § 109 (VwGH 4, VfGH 2, Justiz 0), §§ 110, 111, 112, 113 (je keiner bei VwGH, VfGH und Justiz). Volltext beim VwGH: »FinStrG UND „§ 113“ UND Augenschein« (1), »FinStrG UND „§ 110“ UND Sachverständiger« (1), »FinStrG UND „§ 112“ UND Sachverständiger« (2). Das Bundesfinanzgericht ist nicht durchsucht.
+Abfragen am 23. Dezember 2026 nach Norm: § 109 (VwGH 4, VfGH 2, Justiz 0), §§ 110, 111, 112, 113 (je keiner bei VwGH, VfGH und Justiz). Volltext beim VwGH: »FinStrG UND „§ 113“ UND Augenschein« (1), »FinStrG UND „§ 110“ UND Sachverständiger« (1), »FinStrG UND „§ 112“ UND Sachverständiger« (2). Die Trefferzahlen zählen Rechtssätze und Entscheidungstexte zusammen. Das Bundesfinanzgericht ist nicht durchsucht.
 
 * **VwGH 2006/15/0359** (ECLI:AT:VWGH:2008:2006150359.X02): Ein Gutachten ist erforderlich, »wenn die eigenen Kenntnisse und Erfahrungen der Behörde nicht ausreichen, einen Sachverhalt festzustellen und zu beurteilen«.
 * **VwGH 2010/16/0279** (ECLI:AT:VWGH:2011:2010160279.X03): Das Gutachten hat »nicht die Aufgabe, die rechtliche Würdigung« »vorzunehmen«.
-* **VfGH B 388/79** (ECLI:AT:VFGH:1979:B388.1979): Die bloße Ankündigung, Magnetbänder durch Sachverständige ausdrucken zu lassen, kann »ihrem Vollzug nicht gleichgestellt werden«.
 * **VwGH 2002/14/0073** (20. Oktober 2004): Den Antrag, Daten aus dem Verfahren gegen einen anderen einzusehen, behandelte er als Frage der Akteneinsicht, nicht als Augenschein nach § 113.
 
 **Materialien** (Auslegungshilfe): ErläutRV 190 BlgNR XXVI. GP, Zu Z 14 und 15: § 112a soll den ‚Vergütungsanspruch von Dolmetschern ausdrücklich‘ regeln.
@@ -28,13 +28,15 @@ Abfragen am 23. Dezember 2026 nach Norm: § 109 (VwGH 4, VfGH 2, Justiz 0), §§
 ## Befunde
 
 * **Für den Eid genügt beim Sachverständigen weniger als bei der Zeugin** (`gutachtereid_leichter_als_zeugeneid`): § 111 verlangt „erforderlich“, § 107 Abs 1 „unbedingt erforderlich“.
-* **Die Eidesverbote des § 107 Abs 3 gelten für Sachverständige nicht ausdrücklich:** § 111 verweist nur auf § 107 Abs 1 und 2. Die meisten Fälle fängt die Ablehnung nach § 110 Abs 3 ab.
-* **Zum Augenschein darf der Beschuldigte immer kommen** (`beschuldigter_immer_dabei_oder_verstaendigt`): Die Behörde wählt nur zwischen Beiziehen und rechtzeitigem Verständigen.
+* **Die Eidesverbote des § 107 Abs 3 gelten für Sachverständige nicht ausdrücklich:** § 111 verweist nur auf § 107 Abs 1 und 2. Daneben bleibt die Ablehnung nach § 110 Abs 3.
+* **Kein Augenschein, ohne dass der Beschuldigte vorher davon erfährt** (`augenschein_nie_ohne_verstaendigung`): § 113 lässt der Behörde nur die Wahl zwischen Beiziehen und rechtzeitigem Verständigen. Ob sie ihn trotzdem nach § 114 Abs 3 ausschließen darf, ist `offen` (`ausschlussVomAugenschein`).
 
 ## Auslegung
 
 * **„Die Bestimmungen der §§ 72 bis 74 gelten sinngemäß“ (§ 110 Abs 3):** § 72 Abs 1 lit b schließt Organe aus, die als Sachverständige vernommen werden. Wörtlich übertragen (Lesart 1) wäre jeder Sachverständige wegen seiner eigenen Rolle befangen. Das Modell folgt Lesart 2: Die eigene Rolle zählt nicht, wohl aber eine Vernehmung als Zeuge oder eine Anzeige (`lesart_eigene_rolle`).
-* **Vertrauensperson (§ 113 Abs 1 letzter Satz):** „nicht zugezogen“ heißt hier: nur verständigt, nicht beigezogen. Nach einer engeren Lesart ist nur gemeint, wer tatsächlich nicht teilnimmt. Kommt der bloß verständigte Beschuldigte selbst, ist `vertrauensperson` deshalb `offen`.
+* **Vertrauensperson (§ 113 Abs 1 letzter Satz):** „nicht zugezogen“ heißt hier: nur verständigt, nicht beigezogen. Nach einer engeren Lesart ist nur gemeint, wer tatsächlich nicht teilnimmt. Kommt der bloß verständigte Beschuldigte selbst, ist `vertrauenspersonBeantragbar` deshalb `offen`.
+* **Muss die Behörde dem Antrag folgen?** Das Gesetz sagt nur, dass der Beschuldigte die Beiziehung „beantragen“ kann. Lesart 1: Sie muss, sonst wäre das Recht wertlos. Lesart 2: Sie entscheidet nach der Wahrheitsfindung wie bei Beweisanträgen. Das Modell sagt nur, wer beantragen darf.
+* **Ausschluss vom Augenschein:** Lesart 1: § 113 geht als besondere Regel vor; die Teilnahme „freisteht“, ein Ausschluss ist nicht möglich. Lesart 2: Der Augenschein ist eine Beweisaufnahme; bei besonderen Umständen erlaubt § 114 Abs 3 den Ausschluss. Lässt sich der Augenschein nicht wiederholen, ist er nach beiden verboten.
 
 ## Zeitlicher Bereich
 
@@ -48,7 +50,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 109 (VwGH 4, VfGH 2, Justiz 0), §§
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 109 bis 113 FinStrG (Sachverständige: Bestellung, Ablehnung, Eid, Gebühren; Dolmetscher; Augenschein), VwGH 2006/15/0359, 2010/16/0279 | `finstrg_beiziehung_beispiele`, `finstrg_sv_ablehnung_beispiele`, `gutachtereid_leichter_als_zeugeneid`, `beschuldigter_immer_dabei_oder_verstaendigt`
+-- Modultabelle: §§ 109 bis 113 FinStrG (Sachverständige: Bestellung, Ablehnung, Eid, Gebühren; Dolmetscher; Augenschein), VwGH 2006/15/0359, 2010/16/0279 | `finstrg_beiziehung_beispiele`, `finstrg_sv_ablehnung_beispiele`, `gutachtereid_leichter_als_zeugeneid`, `augenschein_nie_ohne_verstaendigung`
 
 namespace AustrianLawLean.FinStrG.Sachverstaendige
 
@@ -105,22 +107,22 @@ theorem finstrg_weiterer_sachverstaendiger : weitererSachverstaendiger true .ja 
 inductive Enthebungsgrund where
   /-- Abs 1: ein Weigerungsgrund des § 104 mit Glaubhaftmachung; nur auf Begehren der Person. -/
   | weigerungsgrund (g : Zeugen.Weigerungsgrund) (glaubhaft : Wertung) (begehrt : Bool)
-  /-- Abs 2: Vorgesetzte untersagen öffentlich Bediensteten die Tätigkeit; `dienstlich`: aus dienstlichen Gründen. -/
-  | untersagt (dienstlich : Bool)
-  /-- Abs 2: Eine besondere Anordnung enthebt öffentlich Bedienstete der Pflicht. -/
-  | besondereAnordnung
+  /-- Abs 2: Vorgesetzte untersagen die Tätigkeit; `oeffentlichBedienstet`: Die Person ist öffentlich Bedienstete; `dienstlich`: aus dienstlichen Gründen. -/
+  | untersagt (oeffentlichBedienstet dienstlich : Bool)
+  /-- Abs 2: Eine besondere Anordnung enthebt sie der Pflicht; gilt nur für öffentlich Bedienstete. -/
+  | besondereAnordnung (oeffentlichBedienstet : Bool)
   deriving DecidableEq, Repr
 
 /-- § 110 Abs 1 und 2: Ist die Person zu entheben? -/
 def enthebung (tag : Datum) : Enthebungsgrund → Wertung
   | .weigerungsgrund g gl b => Wertung.und (Wertung.ofBool b) (Zeugen.darfSchweigen tag g gl)
-  | .untersagt d => Wertung.ofBool d
-  | .besondereAnordnung => .ja
+  | .untersagt o d => Wertung.ofBool (o && d)
+  | .besondereAnordnung o => Wertung.ofBool o
 
-/-- Beispiele zur Enthebung: die Schwester des Beschuldigten, eine Beamtin. -/
+/-- Beispiele zur Enthebung: die Schwester des Beschuldigten, eine Beamtin, eine private Angestellte. -/
 theorem finstrg_enthebung_beispiele :
     let e := enthebung ⟨2026, 3, 2⟩
-    e (.weigerungsgrund (.angehoeriger .geschwister) .ja true) = .ja ∧ e (.weigerungsgrund (.angehoeriger .geschwister) .ja false) = .nein ∧ e (.weigerungsgrund (.angehoeriger .fremd) .ja true) = .nein ∧ e (.weigerungsgrund (.angehoeriger .geschwister) .nein true) = .nein ∧ e (.untersagt true) = .ja ∧ e (.untersagt false) = .nein ∧ e .besondereAnordnung = .ja := by
+    e (.weigerungsgrund (.angehoeriger .geschwister) .ja true) = .ja ∧ e (.weigerungsgrund (.angehoeriger .geschwister) .ja false) = .nein ∧ e (.weigerungsgrund (.angehoeriger .fremd) .ja true) = .nein ∧ e (.weigerungsgrund (.angehoeriger .geschwister) .nein true) = .nein ∧ e (.untersagt true true) = .ja ∧ e (.untersagt true false) = .nein ∧ e (.untersagt false true) = .nein ∧ e (.besondereAnordnung true) = .ja ∧ e (.besondereAnordnung false) = .nein := by
   decide +kernel
 
 /-- Beispiele zur Folgepflicht (§ 109 Abs 3), jeder Berufsbezug und eine Enthebung. -/
@@ -220,18 +222,25 @@ def einbindung : Wertung → Einbindung
   | .nein => .verstaendigen
   | .offen => .ungewiss
 
-/-- Darf der Beschuldigte beim Augenschein dabei sein? `verstaendigt`: rechtzeitig und mit dem Hinweis verständigt oder beigezogen. Unterbleibt das, ist § 113 verletzt. -/
+/-- § 113 Abs 1 Satz 2 und 3: Hat die Behörde den Beschuldigten richtig eingebunden? `verstaendigt`: rechtzeitig und mit dem Hinweis, dass ihm die Teilnahme freisteht. -/
 def einbindungKorrekt (e : Einbindung) (beigezogen verstaendigt : Bool) : Wertung := match e with
   | .beiziehen => Wertung.ofBool beigezogen
   | .verstaendigen => Wertung.ofBool (beigezogen || verstaendigt)
   | .ungewiss => if beigezogen then .ja else if verstaendigt then .offen else .nein
 
 /-- **Befund:** Ein Augenschein, von dem der Beschuldigte vorher gar nichts erfährt, verletzt § 113 immer; ihn beizuziehen genügt immer. -/
-theorem beschuldigter_immer_dabei_oder_verstaendigt (z : Wertung) : einbindungKorrekt (einbindung z) false false = .nein ∧ einbindungKorrekt (einbindung z) true false = .ja := by
+theorem augenschein_nie_ohne_verstaendigung (z : Wertung) : einbindungKorrekt (einbindung z) false false = .nein ∧ einbindungKorrekt (einbindung z) true false = .ja := by
   cases z <;> decide
 
 /-- Beispiele zur bloßen Verständigung. -/
 theorem finstrg_augenschein_beispiele : einbindungKorrekt (einbindung .nein) false true = .ja ∧ einbindungKorrekt (einbindung .ja) false true = .nein ∧ einbindungKorrekt (einbindung .offen) false true = .offen := by
+  decide
+
+/-- § 113 Abs 1 und § 114 Abs 3: Darf der Beschuldigte vom Augenschein ausgeschlossen werden? Nur wo § 114 Abs 3 es bei einer Beweisaufnahme erlaubte, und auch dann `offen`, weil § 113 vorgehen könnte (siehe Auslegung). -/
+def ausschlussVomAugenschein (wiederholbar besondereUmstaende : Wertung) : Wertung := Wertung.und (Beweise.ausschlussErlaubt wiederholbar besondereUmstaende) .offen
+
+/-- Beispiele zum Ausschluss. -/
+theorem finstrg_augenschein_ausschluss : ausschlussVomAugenschein .nein .ja = .nein ∧ ausschlussVomAugenschein .ja .nein = .nein ∧ ausschlussVomAugenschein .ja .ja = .offen := by
   decide
 
 /-- Rechte eines bestellten Verteidigers beim Augenschein. -/
@@ -251,20 +260,13 @@ def verteidigerKorrekt (bestellt : Bool) (l : Verteidigerlage) : Option Bool := 
 theorem finstrg_verteidiger_augenschein : verteidigerKorrekt true .verstaendigtUndZugelassen = some true ∧ verteidigerKorrekt true .nichtVerstaendigt = some false ∧ verteidigerKorrekt true .versagt = some false ∧ verteidigerKorrekt false .nichtVerstaendigt = none := by
   decide
 
-/-- § 113 Abs 1 letzter Satz: Ist auf Antrag eine Person des Vertrauens beizuziehen? `selbstAnwesend`: Der bloß verständigte Beschuldigte nimmt selbst teil. -/
-def vertrauensperson (beigezogen verteidiger beantragt selbstAnwesend : Bool) : Wertung :=
-  if beigezogen || verteidiger || !beantragt then .nein else if selbstAnwesend then .offen else .ja
+/-- § 113 Abs 1 letzter Satz: Darf der Beschuldigte beantragen, dass eine Person seines Vertrauens beigezogen wird? Für Nebenbeteiligte gilt der Satz nicht. `selbstAnwesend`: Der bloß verständigte Beschuldigte nimmt selbst teil. Ob dem Antrag zu folgen ist, siehe Auslegung. -/
+def vertrauenspersonBeantragbar (beigezogen verteidiger selbstAnwesend : Bool) : Wertung :=
+  if beigezogen || verteidiger then .nein else if selbstAnwesend then .offen else .ja
 
 /-- Beispiele zu jeder Voraussetzung. -/
 theorem finstrg_augenschein_vertrauensperson :
-    vertrauensperson false false true false = .ja ∧ vertrauensperson true false true false = .nein ∧ vertrauensperson false true true false = .nein ∧ vertrauensperson false false false false = .nein ∧ vertrauensperson false false true true = .offen := by
+    vertrauenspersonBeantragbar false false false = .ja ∧ vertrauenspersonBeantragbar true false false = .nein ∧ vertrauenspersonBeantragbar false true false = .nein ∧ vertrauenspersonBeantragbar false false true = .offen := by
   decide
-
-/-- § 113 Abs 1 Satz 1: Steht am Tag `tag` im Gesetz, dass der Augenschein mittels Ton- oder Bildaufnahme dokumentiert werden kann? -/
-def aufnahmeGeregelt (tag : Datum) : Bool := seit .milderung2018 tag
-
-/-- Grenztag 15. August 2018. -/
-theorem finstrg_aufnahme_grenztag : aufnahmeGeregelt ⟨2018, 8, 14⟩ = false ∧ aufnahmeGeregelt ⟨2018, 8, 15⟩ = true := by
-  decide +kernel
 
 end AustrianLawLean.FinStrG.Sachverstaendige
