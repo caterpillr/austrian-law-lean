@@ -23,9 +23,10 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt am 23. 12. 2026 (VwGH; Justiz, Lvwg und Vfgh nicht abgefragt). Die Suche nach den Worten ‚Landesstraßen Bauten‘ ergibt 21 Treffer,
-alle Entscheidungstexte ohne Rechtssatz; keiner betrifft erkennbar § 13b oder § 14. Die Suche nach der Norm ‚NÖ StraßenG 1999 §13b‘ ergibt keine
-Treffer (die Normschreibweise der VwGH-Liste ist nicht ermittelt). Von den zehn neuesten Entscheidungen (2007 bis 2025) nennen die Trefferzeilen § 12 und § 6 NÖ
-StraßenG 1999 (Erschließungsstraße) und eine Enteignung in Oberösterreich; keine nennt § 13b. Ergebnis: Zu § 13b gibt es in dieser Abfrage keinen Rechtssatz;
+alle Entscheidungstexte ohne Rechtssatz; keiner betrifft erkennbar § 13b oder § 14. Die Suche nach der Norm ‚LStG NÖ 1999 §13b‘ ergibt vier
+Treffer, alle zur selben Entscheidung: VwGH 21. 10. 2014, 2012/03/0178 (ECLI:AT:VWGH:2014:2012030178.X00), zum Ersitzungsverbot des § 13b Abs 5
+an einer Eisenbahnkreuzung (nicht modelliert). Von den zehn neuesten Entscheidungen (2007 bis 2025) nennen die Trefferzeilen § 12 und § 6 NÖ
+StraßenG 1999 (Erschließungsstraße) und eine Enteignung in Oberösterreich; keine nennt § 13b. Ergebnis: Zu § 13b Abs 1 bis 3 wurde keine Entscheidung gefunden;
 die Befunde stützen sich auf den Wortlaut.
 
 ## Befunde
@@ -47,6 +48,8 @@ die Befunde stützen sich auf den Wortlaut.
 * **§ 13b Abs 2 Satz 2 und 3 (sechs Wochen, Fiktion, Behörde):** Ob die Zustimmung als erteilt gilt und ob die Behörde die Ausnahmebewilligung
   erteilt, wird nicht berechnet. Die Frist ist kein Teil dieses Moduls, sie folgt nicht aus den Tatsachen.
 * **§ 13b Abs 1 bis 2 für Ortsbereiche:** Innerhalb des Ortsbereichs gilt § 13b nicht; was dort gilt (Bauordnung, Verordnung), bleibt außen vor.
+* **§ 13b Abs 4 und 5 (Beseitigung, Ersitzungsverbot):** Die Behörde ordnet auf Antrag die Beseitigung eines vorschriftswidrigen Zustands an;
+  eine Ersitzung von Rechten an Straßengrund und Straßenbauwerken ist ausgeschlossen. Beides ist nicht modelliert.
 * **§ 13a und § 6 (Landesstraßenbaugebiet, Verordnung über Planungsgebiete):** Eine Verordnung oder Bewilligung nach § 12 legt eigene Flächen fest
   und ist ein anderes Regime (Einlösung nach § 13a Abs 2). Das Modell führt sie nicht.
 * **§ 14 (Duldung, Verpflichtungen der Grundeigentümer):** Eigene Pflichten neben dem Bauverbot, nicht geprüft.

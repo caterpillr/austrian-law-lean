@@ -23,7 +23,8 @@ Der RIS-Text hat „Fahrbahnrad“ (so im Gesetz). Das Modell liest es als Fahrb
 Abgefragt am 23. 12. 2026 (VwGH). Die Suche ‚Salzburger Landesstraßengesetz‘ ergibt 88 Treffer, davon nur die erste Seite gelesen. Von
 den zwei Rechtssätzen der Liste betrifft Ra 2017/06/0156 den § 40 LStG 1972 (Rechtssatz-Kopf) und Ra 2015/06/0091 die VwGG § 30. Keine Stelle zu
 § 25 Abs 2 gefunden; in den gespeicherten Texten keine Stelle zu § 25 Abs 2 (Suche im Text nach ‚Fahrbahnrad‘, ‚Fahrbahnrand‘, ‚Landesstraße‘,
-‚Bauabstand‘). Ergebnis: keine Rechtsprechung zu § 25 Abs 2 in dieser Abfrage; die Befunde stützen sich auf den Wortlaut.
+‚Bauabstand‘). Die Suche nach den Normen ‚LStG Slbg 1972 §25‘ und
+‚§42‘ ergibt keine Treffer. Ergebnis: keine Rechtsprechung zu § 25 in diesen Abfragen; die Befunde stützen sich auf den Wortlaut.
 
 Die Paragraphen-Seite zu § 25 hat die Dokumentnummer `LSB40002340`, gültig ab 12. 12. 1972, zuletzt aktualisiert 14. 7. 2023; ihr Wortlaut Abs 1 bis 3
 stimmt mit dem Gesamttext überein. § 1 hat `LSB40002888` (gültig ab 1. 10. 2001). § 26 ist hier nicht Gegenstand.
@@ -57,6 +58,9 @@ stimmt mit dem Gesamttext überein. § 1 hat `LSB40002888` (gültig ab 1. 10. 20
   sagt nur, dass sie maßgeblich ist.
 * **Andere Straßen (§ 42 Abs 1):** Eine Bestimmung des Gesetzes erstreckt §§ 25 und 26 auf andere Straßen als Landesstraßen, wenn dort genannte
   Voraussetzungen vorliegen (§ 42 Abs 2: Feststellung durch Verordnung; nicht modelliert). Das Modell prüft Landesstraßen und, wenn der Aufrufer es angibt, nach § 42 gleichgestellte Straßen (Eingabe `gilt25`); für andere Straßen sagt es nichts.
+* **§ 26 (Einmündungen und Zufahrten):** Einmündungen von Straßen und Zufahrten jeder Art in Landesstraßen brauchen eine eigene Zustimmung
+  der Landesstraßenverwaltung, unabhängig vom Abstand. `nichtErfasst` nach § 25 sagt darüber nichts.
+* **§ 2 Abs 1 (Bestandteile der Straße, etwa Straßengräben):** nicht modelliert; gemessen wird nach § 25 Abs 2 ab dem Fahrbahnrand.
 * **Die Frist und die Entscheidung des Landes:** Ob die Landesstraßenverwaltung zustimmt, rechnet das Modell nicht; der Verfahrensgang
   (§ 8 AVG 1950) ist nicht modelliert.
 * **Übergangsbestimmungen (§ 47 Abs 1 bis 10):** gelesen; keine nennt § 25. § 25 gilt laut Paragraphen-Seite in dieser Fassung seit 12. 12. 1972;

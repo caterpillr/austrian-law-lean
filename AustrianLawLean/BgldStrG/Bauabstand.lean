@@ -19,8 +19,8 @@ Zitate:
 ## Rechtsprechung
 
 Abgefragt am 23. 12. 2026 (VwGH). Die Suche ‚Burgenländisches Straßengesetz‘ ergibt vier Treffer. Gelesen: Ra 2026/06/0138, Ra
-2024/06/0177 (mit Rechtssatz) und Ra 2023/10/0383. Sie betreffen § 12 Abs 3 (Oberflächenwässer und Längskanäle), nicht § 32. Keine Stelle zu
-§ 32 oder § 34 gefunden; Ergebnis: keine Rechtsprechung zu § 32 in dieser Abfrage; die Befunde stützen sich auf den Wortlaut.
+2024/06/0177 (mit Rechtssatz) und Ra 2023/10/0383. Sie betreffen § 12 Abs 3 (Oberflächenwässer und Längskanäle), nicht § 32. Die Suche nach der Norm
+‚LStG Bgld 2005 §32‘ ergibt keine Treffer. Keine Stelle zu § 32 oder § 34 gefunden; Ergebnis: keine Rechtsprechung zu § 32 in dieser Abfrage; die Befunde stützen sich auf den Wortlaut.
 
 ## Befunde
 
