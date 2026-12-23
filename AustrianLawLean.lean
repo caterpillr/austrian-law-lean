@@ -1836,7 +1836,6 @@ import AustrianLawLean.GOGNR.SitzungAllaussagen
 import AustrianLawLean.GRBG.Beschwerde
 import AustrianLawLean.GrEStG.Anteile
 import AustrianLawLean.GrEStG.Erklaerung
-import AustrianLawLean.GrEStG.Gesetzeskopf
 import AustrianLawLean.GrEStG.Grundstueck
 import AustrianLawLean.GrEStG.Rueckabwicklung
 import AustrianLawLean.GrEStG.Selbstberechnung

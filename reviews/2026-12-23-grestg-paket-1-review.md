@@ -147,3 +147,31 @@ Bau, Gate, Mutation, Seitenbau; VwGH-Entscheidungstexte; VwGH-Rechtssätze auße
 ## Zusammenfassung
 
 Klasse 1: 4 · Klasse 2: 5 · Klasse 3: 4 · Klasse 4: 7 (zusammen 20).
+
+## Behebung
+
+23. Dezember 2026, Branch `grestg-1`. Jeder Befund wurde am Normtext geprüft (bei B1 zusätzlich § 9 in der Fassung bis 31. Dezember 2025, `NOR40269932`; bei B17 die Kundmachung BGBl. I Nr. 97/2025).
+
+| Befund | Behebung |
+|---|---|
+| B1 | Behoben. `Anteile.schuldner` und `Steuerschuld.schuldner` nehmen den Tag der Entstehung: bei Z 1 und Z 2 bis 31. 12. 2025 die Gesellschaft, ab 1. 1. 2026 die vereinigende Person; vor dem 1. 7. 2025 kein Ergebnis. |
+| B2 | Behoben. Gesellschaftsform als Eingabe, Ergebnis `Zaehlung` (bei Personengesellschaften Fünfjahreszeitraum); `altbestandErfasst` vergleicht mit dem Ausmaß vor dem Vorgang („dadurch … verändert“). |
+| B3 | Behoben. VwGH Ra 2019/13/0111 (RS L10) trägt: § 3 Abs 1 Z 4 und § 9 Z 3 knüpfen an die Entstehung an (Folgerung, als solche genannt). |
+| B4 | Behoben. Eigener Ergebnistyp `Strafrecht2009` mit `nichtDurchAbs2Ausgeschlossen`. |
+| B5 | Behoben. `schriftVorzulegen` nimmt die Fassung; ab 2027 bei den Befreiungen des § 3 Abs 1 Z 4 oder 5 ohne Verlangen. |
+| B6 | Behoben. Der spätere Tag (als Lesart genannt). |
+| B7 | Behoben. `verfahrensfassung` hängt nur am Tag der Handlung (Folgerung aus Ra 2019/13/0111). |
+| B8 | Behoben. Geschäftsart, gemischte Schenkung auf den Todesfall und land- und forstwirtschaftliches Grundstück sind Eingaben. |
+| B9 | Behoben. `Aufbewahrung.entfaelltWeilAbrufbar`. |
+| B10 | Behoben. `verfahrensfassung` entscheidet über `neu .verfahren2027`; Docstring „einzige Stelle“ berichtigt. |
+| B11 | Satz gestrichen, Kopftext ohne ihn. |
+| B12 | Behoben. `erklaerungPflicht` nimmt die Richtigkeit der Angaben; `erklaerungTrotzSelbstberechnung` entfällt. |
+| B13 | Behoben. Satz gestrichen; Modul `GrEStG/Gesetzeskopf` entfernt, § 0 als nicht modelliert in `GrEStG/Uebergang`. |
+| B14 | Grenze `jahr < 2000` gestrichen. |
+| B15, B16 | Fragen neu gefasst (Weg über Notariat oder Rechtsanwalt; neue Fassung ab 2027); die Sätze decken die Aussagen. |
+| B17 | Kopf ergänzt (Art 5 Z 8). Die Haftung nimmt den Tag der Selbstberechnung; Selbstberechnung 2026 mit Fälligkeit 2027 ist offen. |
+| B18 | Zitat bis „gehörig kundtaten“ vervollständigt. |
+| B19 | Abs 2g und 2t Z 1 als nicht modelliert geführt. |
+| B20 | Paketbericht berichtigt. |
+
+Dazu: VwGH 98/16/0115 und 2007/16/0143 bei § 17; `zusatzleistungPflicht` ab 2027 als Lesart gekennzeichnet; `befugt` mit Bevollmächtigung; Schlüssel von `anmeldungNoetig` auf Satz 1.

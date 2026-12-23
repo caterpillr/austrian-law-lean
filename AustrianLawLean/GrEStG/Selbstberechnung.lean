@@ -46,8 +46,8 @@ nicht gelesen.
 * § 15 Abs 1 in der Fassung ab 2027 verlangt weiter die Bestätigung »gemäß § 11 Abs. 3«; in der neuen Fassung steht in § 11 Abs 3 die Aberkennung, die Bestätigung in
   § 11 Abs 4.
 * Die Aberkennung nach § 11 Abs 2 erfasst in der Fassung 2012 (`NOR40124250`) nur Verletzungen der §§ 13 und 15, in der geltenden auch des § 11.
-* § 13 in der Fassung ab 2027 enthält keinen Haftungssatz; die alte Fassung ließ die Parteienvertreter haften. Ob die Haftung anders geregelt ist, wurde nicht geprüft;
-  für die neue Fassung bleibt `haftet` offen.
+* § 13 in der Fassung ab 2027 enthält keinen Haftungssatz; die alte Fassung ließ die Parteienvertreter haften. BGBl. I Nr. 97/2025 Art 5 Z 8 fasst § 13 neu,
+  ohne Haftungssatz (Kundmachung am 23. Dezember 2026 gelesen). `haftet` bleibt dort offen.
 
 ## Befunde
 
@@ -55,9 +55,14 @@ nicht gelesen.
   nicht erstreckbar.
 * **Fälligkeit nach dem Monat der Selbstberechnung (`faelligkeit_beispiele`):** Nicht nach dem Monat der Entstehung.
 * **Die Anmeldung entfällt ab 2027 (`anmeldung_nur_alte_fassung`).**
+* **Haftung am Jahreswechsel (`haftung_grenzen`):** Bei Selbstberechnung im November 2026 (fällig 15. Jänner 2027) ist die Haftung offen.
 * **Verteilung der Zahlung erhält die Summe (`verteilung_erhaelt_summe`):** Im Zweifel tragen die Steuerschuldner anteilig.
 
 **Annahmen:** Kalender und Fassung sind Eingaben. Die Aufbewahrung rechnet nach § 132 BAO (`BAO.AufzeichnungenUndKasse`) mit dem Bezugsjahr der Unterlagen.
+
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 23. Dezember 2026, die bei der Review-Behebung geänderten Definitionen (`befugt`, `erklaerungAnGrundbuch`, `anmeldungNoetig`, `haftet`, `aufbewahrung`): 32 gültige Mutanten, 27 getötet, 5 überlebt, alle in `haftet` und gleichwertig (kein Fälligkeitstag liegt um den 1. Jänner 2027).
 
 ## Nicht modelliert
 
@@ -77,7 +82,7 @@ namespace AustrianLawLean.GrEStG.Selbstberechnung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.AVG.Fristen (Kalender Tag tagNr kalender2026)
-open AustrianLawLean.GrEStG.Erklaerung (Anlass Frist erklaerungsFrist fristtag erklaerungPflicht)
+open AustrianLawLean.GrEStG.Erklaerung (Anlass Frist erklaerungsFrist fristtag)
 open AustrianLawLean.GrEStG.Uebergang (Fassung)
 
 /-- Vertretende Berufe. Nur Rechtsanwälte und Notare sind Parteienvertreter. -/
@@ -87,9 +92,10 @@ inductive Beruf where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 11 Abs 1 Satz 1: Befugt zur Selbstberechnung sind Rechtsanwälte und Notare, solange die Befugnis nicht aberkannt ist.
+/-- § 11 Abs 1 Satz 1: Befugt zur Selbstberechnung sind Rechtsanwälte und Notare „als Bevollmächtigte eines Steuerschuldners“, solange die Befugnis nicht
+    aberkannt ist.
     @key 10004531/p11/abs1/satz1 -/
-def befugt (b : Beruf) (aberkannt : Bool) : Bool := (b == .rechtsanwalt || b == .notar) && !aberkannt
+def befugt (b : Beruf) (bevollmaechtigt aberkannt : Bool) : Bool := (b == .rechtsanwalt || b == .notar) && bevollmaechtigt && !aberkannt
 
 /-- § 11 Abs 1 Satz 1 und 2: Ist die Selbstberechnung am Tag `am` rechtzeitig? Sie muss innerhalb der Erklärungsfrist erfolgen, die nicht
     erstreckbar ist; ohne entstandene Schuld oder offene Frist bleibt das Ergebnis offen.
@@ -100,9 +106,6 @@ def selbstberechnungRechtzeitig (k : Kalender) (a : Anlass) (am : Datum) : Wertu
   | .laeuftNicht => .offen
   | .offen => .offen
 
-/-- Befund (§ 11 Abs 1 Satz 2): Die Frist ist als gesetzliche ohne ausdrückliche Regel nicht verlängerbar. -/
-theorem selbstberechnungsfrist_nicht_erstreckbar : BAO.Fristen.verlaengerbar .gesetzlich false = false := rfl
-
 /-- Befund: Schuld im November 2026: Selbstberechnung am 15. Jänner 2027 rechtzeitig, am 16. Jänner nicht; bei offener Schuld offen. -/
 theorem selbstberechnung_bis_erklaerungsfrist :
     selbstberechnungRechtzeitig kalender2026 (.steuerschuld (.unbedingt ⟨2026, 11, 3⟩)) ⟨2027, 1, 15⟩ = .ja ∧
@@ -111,9 +114,10 @@ theorem selbstberechnung_bis_erklaerungsfrist :
     selbstberechnungRechtzeitig kalender2026 (.steuerschuld (.unbedingt ⟨2009, 1, 1⟩)) ⟨2009, 2, 1⟩ = .offen := by
   decide
 
-/-- Befund: Beide Berufe sind befugt, andere nicht, und eine Aberkennung nimmt die Befugnis. -/
+/-- Befund: Beide Berufe sind befugt, andere nicht; ohne Bevollmächtigung und nach Aberkennung nicht. -/
 theorem befugnis_beispiele :
-    befugt .rechtsanwalt false = true ∧ befugt .notar false = true ∧ befugt .sonstige false = false ∧ befugt .rechtsanwalt true = false := by
+    befugt .rechtsanwalt true false = true ∧ befugt .notar true false = true ∧ befugt .sonstige true false = false ∧
+    befugt .rechtsanwalt true true = false ∧ befugt .notar false false = false := by
   decide
 
 /-! ## Aberkennung (§ 11 Abs 2) -/
@@ -161,31 +165,19 @@ theorem aberkennung_fuenf_jahre :
     aufhebungZulaessig (.jahre 3) ⟨2026, 3, 2⟩ ⟨2040, 1, 1⟩ .ja = .offen := by
   decide
 
-/-! ## Angaben, Erklärung an das Grundbuch (§ 11 Abs 3, § 12) -/
-
-/-- § 11 Abs 3 Satz 2: Muss nach einer Selbstberechnung doch erklärt werden? Nur wenn die Angaben nicht den Tatsachen entsprechen (dann gilt der
-    Entfall des § 10 Abs 1 nicht).
-    @key 10004531/p11/abs3/satz1, 10004531/p11/abs3/satz2 -/
-def erklaerungTrotzSelbstberechnung (angabenZutreffend : Wertung) : Wertung := Wertung.nicht angabenZutreffend
-
-/-- Befund: Unrichtige Angaben lassen die Pflichten wieder aufleben, richtige nicht; § 10 entbindet nach `erklaerungPflicht` sonst bei
-    Selbstberechnung. -/
-theorem unrichtige_angaben_leben_auf :
-    erklaerungTrotzSelbstberechnung .nein = .ja ∧ erklaerungTrotzSelbstberechnung .ja = .nein ∧
-    erklaerungPflicht false true = false := by
-  decide
+/-! ## Erklärung an das Grundbuch (§ 12); die unrichtigen Angaben (§ 11 Abs 3) stehen in `Erklaerung.erklaerungPflicht` -/
 
 /-- § 12 Satz 1: Befugnis zur Erklärung an das Grundbuchsgericht: Parteienvertreter, für einen selbst berechneten Vorgang, dessen Steuer (und
     soweit gemeinsam zu entrichten, Gebühr) abgeführt wird.
     @key 10004531/p12/t1/satz1 -/
-def erklaerungAnGrundbuch (b : Beruf) (aberkannt selbstberechnet abfuehrung : Bool) : Bool :=
-  befugt b aberkannt && selbstberechnet && abfuehrung
+def erklaerungAnGrundbuch (b : Beruf) (bevollmaechtigt aberkannt selbstberechnet abfuehrung : Bool) : Bool :=
+  befugt b bevollmaechtigt aberkannt && selbstberechnet && abfuehrung
 
 /-- Nicht-Leerheit: nur mit Befugnis, Selbstberechnung und Abführung. -/
 theorem grundbuchserklaerung_beispiele :
-    erklaerungAnGrundbuch .notar false true true = true ∧ erklaerungAnGrundbuch .sonstige false true true = false ∧
-    erklaerungAnGrundbuch .notar true true true = false ∧ erklaerungAnGrundbuch .notar false false true = false ∧
-    erklaerungAnGrundbuch .rechtsanwalt false true false = false := by
+    erklaerungAnGrundbuch .notar true false true true = true ∧ erklaerungAnGrundbuch .sonstige true false true true = false ∧
+    erklaerungAnGrundbuch .notar true true true true = false ∧ erklaerungAnGrundbuch .notar true false false true = false ∧
+    erklaerungAnGrundbuch .rechtsanwalt true false true false = false ∧ erklaerungAnGrundbuch .notar false false true true = false := by
   decide
 
 /-! ## Fälligkeit, Anmeldung, Haftung (§ 13) -/
@@ -201,8 +193,9 @@ theorem faelligkeit_beispiele :
     faelligkeit kalender2026 ⟨2026, 6, 1⟩ = tagNr 2026 8 17 := by
   decide
 
-/-- Alte Fassung: Anmeldung über die selbst berechneten Vorgänge, die als Abgabenerklärung gilt; ab 2027 sieht § 13 keine Anmeldung mehr vor.
-    @key 10004531/p13/abs1/satz8 -/
+/-- Alte Fassung: Anmeldung über die selbst berechneten Vorgänge; ab 2027 sieht § 13 keine Anmeldung mehr vor. `f` ist die Fassung am Tag der
+    Selbstberechnung, an der die Pflicht hängt (`Uebergang.verfahrensfassung`, Lesart).
+    @key 10004531/p13/abs1/satz1 -/
 def anmeldungNoetig : Fassung → Bool
   | .alt => true
   | .neuAb2027 => false
@@ -211,14 +204,18 @@ def anmeldungNoetig : Fassung → Bool
 theorem anmeldung_nur_alte_fassung : anmeldungNoetig .alt = true ∧ anmeldungNoetig .neuAb2027 = false := by
   decide
 
-/-- § 13 Abs 4: Haftet der Parteienvertreter für die Entrichtung? In der alten Fassung ja; für die neue fehlt der Satz (nicht geprüft, offen).
+/-- § 13 Abs 4: Haftet der Parteienvertreter für die Entrichtung der am Tag `selbstberechnet` berechneten Steuer? Die Haftung ist materielles Recht,
+    maßgeblich ist also die Fassung zur Zeit der Verwirklichung; ob das die Selbstberechnung oder die Nichtentrichtung am Fälligkeitstag ist, ist nicht
+    entschieden: beide Lesarten, `offen`, wo sie auseinanderfallen (Selbstberechnung 2026, fällig 2027). Ab 2027 enthält § 13 keinen Haftungssatz
+    (BGBl. I Nr. 97/2025), ob anderes Recht haftbar macht, ist offen.
     @key 10004531/p13/abs4 -/
-def haftet : Fassung → Wertung
-  | .alt => .ja
-  | .neuAb2027 => .offen
+def haftet (k : Kalender) (selbstberechnet : Datum) : Wertung :=
+  if Datum.lt selbstberechnet (Uebergang.stichtag .verfahren2027) && faelligkeit k selbstberechnet < tagNr 2027 1 1 then .ja else .offen
 
-/-- Befund: Die Haftung steht nur in der alten Fassung. -/
-theorem haftung_alte_fassung : haftet .alt = .ja ∧ haftet .neuAb2027 = .offen := by
+/-- Befund: Selbstberechnung im Oktober 2026 (fällig 15. Dezember): Haftung; im November 2026 (fällig 15. Jänner 2027) und ab 2027 offen. -/
+theorem haftung_grenzen :
+    haftet kalender2026 ⟨2026, 10, 31⟩ = .ja ∧ haftet kalender2026 ⟨2026, 11, 1⟩ = .offen ∧
+    haftet kalender2026 ⟨2027, 1, 1⟩ = .offen := by
   decide
 
 /-- § 13 Abs 1 Satz 7: Im Zweifel verhältnismäßig: Zähler der Anteile der Zahlung je Steuerschuldner (Cent mal Cent), gemeinsamer Nenner ist die
@@ -240,18 +237,27 @@ theorem verteilung_beispiel : verteilung 300 [100, 500] = [30000, 150000] ∧ 30
 
 /-! ## Aufbewahrung, FMA (§§ 15, 16) -/
 
-/-- § 15 Abs 1: Aufbewahrungspflicht für die Unterlagen: entfällt, wenn sie in den Urkundensammlungen oder -archiven abrufbar sind; sonst § 132 BAO
-    mit dem Bezugsjahr (sieben Jahre, länger bei anhängigem Verfahren).
+/-- Ob der Parteienvertreter die Unterlagen aufbewahren muss. -/
+inductive Aufbewahrung where
+  /-- Die Pflicht entfällt, weil die Unterlagen in den Urkundensammlungen oder -archiven abrufbar sind. -/
+  | entfaelltWeilAbrufbar
+  /-- Sonst nach § 132 BAO. -/
+  | nachBao (s : BAO.AufzeichnungenUndKasse.Status)
+  deriving DecidableEq, Repr
+
+/-- § 15 Abs 1: Aufbewahrungspflicht für die Unterlagen: entfällt, wenn sie abrufbar sind; sonst § 132 BAO mit dem Bezugsjahr (sieben Jahre, länger bei
+    anhängigem Verfahren).
     @key 10004531/p15/abs1/satz1, 10004531/p15/abs1/satz2, 10004531/p15/abs1/satz3 -/
-def aufbewahrung (abrufbar : Bool) (bezugsjahr jahr : Nat) (v : BAO.AufzeichnungenUndKasse.Verfahren) :
-    BAO.AufzeichnungenUndKasse.Status :=
-  if abrufbar then .gepruefteFristenAbgelaufen
-  else BAO.AufzeichnungenUndKasse.status [.baoBeleg bezugsjahr] jahr v
+def aufbewahrung (abrufbar : Bool) (bezugsjahr jahr : Nat) (v : BAO.AufzeichnungenUndKasse.Verfahren) : Aufbewahrung :=
+  if abrufbar then .entfaelltWeilAbrufbar
+  else .nachBao (BAO.AufzeichnungenUndKasse.status [.baoBeleg bezugsjahr] jahr v)
 
 /-- Nicht-Leerheit: sieben Jahre ab dem Ende des Bezugsjahrs, abrufbare Unterlagen entfallen, ein Verfahren verlängert. -/
 theorem aufbewahrung_beispiele :
-    aufbewahrung false 2026 2033 ⟨.nein, .nein⟩ = .aufbewahren ∧ aufbewahrung false 2026 2034 ⟨.nein, .nein⟩ = .gepruefteFristenAbgelaufen ∧
-    aufbewahrung false 2026 2034 ⟨.ja, .nein⟩ = .aufbewahren ∧ aufbewahrung true 2026 2027 ⟨.ja, .nein⟩ = .gepruefteFristenAbgelaufen := by
+    aufbewahrung false 2026 2033 ⟨.nein, .nein⟩ = .nachBao .aufbewahren ∧
+    aufbewahrung false 2026 2034 ⟨.nein, .nein⟩ = .nachBao .gepruefteFristenAbgelaufen ∧
+    aufbewahrung false 2026 2034 ⟨.ja, .nein⟩ = .nachBao .aufbewahren ∧
+    aufbewahrung true 2026 2027 ⟨.ja, .nein⟩ = .entfaelltWeilAbrufbar := by
   decide
 
 /-- § 16 Abs 2: Mitteilungspflicht der FMA ab 75 Prozent der Stimmrechte (Schwelle wie bei der Anteilsvereinigung, § 1 Abs 3).
@@ -268,6 +274,7 @@ theorem fma_grenze : fmaMeldet 749 = false ∧ fmaMeldet 750 = true := by decide
     @nicht-modelliert 10004531/p13/abs1/satz4: Lesezugriff der Abgabenbehörden.
     @nicht-modelliert 10004531/p13/abs1/satz5: Verordnungsermächtigung.
     @nicht-modelliert 10004531/p13/abs1/satz6: Inhaltliche Angaben der Anmeldung.
+    @nicht-modelliert 10004531/p13/abs1/satz8: Die Anmeldung gilt als Abgabenerklärung; Gleichstellung im Verfahren.
     @nicht-modelliert 10004531/p13/abs2: Vermerk auf der Urkunde.
     @nicht-modelliert 10004531/p13/abs2/satz1: Vermerk auf der Urkunde über die Selbstberechnung.
     @nicht-modelliert 10004531/p13/abs2/satz2: Vermerk bei elektronischer Urkunde.

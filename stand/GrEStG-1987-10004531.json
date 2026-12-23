@@ -129,7 +129,10 @@
         "AustrianLawLean/GrEStG/Anteile.lean",
         "AustrianLawLean/GrEStG/Steuerschuld.lean"
       ],
-      "notiz": "Z 3"
+      "notiz": "Z 3",
+      "historisch": [
+        "NOR40269932"
+      ]
     },
     {
       "kurz": "GrEStG 1987",
@@ -204,6 +207,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/GrEStG/Erklaerung.lean",
         "AustrianLawLean/GrEStG/Selbstberechnung.lean"
       ],
       "notiz": "Fassung ab 1. 1. 2027 (BGBl. I Nr. 97/2025) unter historisch geführt, im Modul gelesen",
@@ -348,7 +352,7 @@
       "hash_stand": "2026-12-23",
       "notiz": "Kopfdokument ohne Normtext in der Gesamtfassung; Hash von Hand über die Titelzeile",
       "dateien": [
-        "AustrianLawLean/GrEStG/Gesetzeskopf.lean"
+        "AustrianLawLean/GrEStG/Uebergang.lean"
       ]
     }
   ],

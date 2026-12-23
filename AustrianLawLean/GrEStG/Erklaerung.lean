@@ -7,7 +7,7 @@ import AustrianLawLean.GrEStG.Uebergang
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 10 (`NOR40269933`), im RIS
 bis 31. 12. 2026; Fassung ab 1. 1. 2027 im Dokument `NOR40273544` (BGBl. I Nr. 97/2025, Verschiebung: § 18 Anm. 1).
-Zum Vergleich gelesen: die Fassungen von 2010 (`NOR40025106`), 2013 (`NOR40143653`) und 2024 (`NOR40254512`). Frühere Fassungen wurden nicht gelesen.
+Für die Angaben zur Selbstberechnung: § 11 (`NOR40254516`). Zum Vergleich gelesen: die Fassungen von 2010 (`NOR40025106`), 2013 (`NOR40143653`) und 2024 (`NOR40254512`). Frühere Fassungen wurden nicht gelesen.
 
 Zitate:
 * **§ 10 Abs 1 Satz 1 GrEStG** (bis 2026): „Erwerbsvorgänge, die diesem Bundesgesetz unterliegen, sind bis zum 15. Tag des auf den Kalendermonat, in dem die Steuerschuld entstanden ist, zweitfolgenden Monats beim Finanzamt Österreich mit einer Abgabenerklärung anzuzeigen;“
@@ -19,6 +19,8 @@ Zitate:
 * **§ 10 Abs 2 Satz 1 und 2 GrEStG:** „Die Abgabenerklärung ist durch einen Parteienvertreter im Sinne des § 11 vorzulegen und elektronisch zu übermitteln. In den Fällen des § 3 Abs. 1 Z 4 und 5 kann die Abgabenerklärung auch durch die in § 9 genannten Personen vorgelegt und elektronisch übermittelt werden.“
 * **§ 10 Abs 2 Satz 5 GrEStG:** „Abweichend von Abs. 1 ist die Schrift nur über Verlangen der Abgabenbehörde vorzulegen;“
 * **§ 10 Abs 3 GrEStG:** „Eine Abgabenerklärung (Abs. 1) ist bis zum 15. Tag des auf den Kalendermonat, in dem die Leistung gewährt wird, zweitfolgenden Monats jedenfalls dann vorzulegen, wenn“ (Z 1 bis 3: zusätzliche Leistungen, Leistungen für den Verzicht auf den Erwerb, Leistungen eines anderen an den Veräußerer).
+* **§ 10 Abs 4 letzter Satz GrEStG ab 2027** (`NOR40273544`): „Bei Anwendung der Befreiungen gemäß § 3 Abs. 1 Z 4 oder 5 ist die Schrift in Abschrift dem Finanzamt Österreich im Rahmen der elektronischen Abgabenerklärung zu übermitteln.“
+* **§ 11 Abs 3 Satz 2 GrEStG** (bis 2026, ab 2027 Abs 4): „Entsprechen die der Selbstberechnung zugrundeliegenden Angaben nicht den tatsächlichen Gegebenheiten, haben die in § 9 genannten Personen die Verpflichtungen des § 10 zu erfüllen; § 10 Abs. 1 letzter Satz ist nicht anzuwenden.“
 * **§ 10 Abs 1 Satz 3 GrEStG ab 2027** (`NOR40273544`): „Diese Verpflichtung entfällt, wenn eine Selbstberechnung (§ 11) der Steuer erfolgt oder bei Anwendung der Befreiung gemäß § 3 Abs. 1 Z 1 lit. b.“
 * **§ 108 Abs 3 BAO** (`NOR12043881`, siehe `BAO/Fristen`): Fällt das Fristende auf einen Samstag, Sonntag, Feiertag, Karfreitag oder 24. Dezember, ist der nächste andere Tag der letzte Tag.
 
@@ -35,13 +37,14 @@ Keine davon trägt zu § 10 bei.
 **Wortlautfragen:**
 * Abs 3 verlangt die Erklärung bei zusätzlichen Leistungen »jedenfalls«, Abs 1 Satz 5 lässt »diese Verpflichtungen« bei Selbstberechnung »insgesamt« entfallen. Ob die
   Zusatzleistung trotz Selbstberechnung eigens zu erklären ist, sagt der Text nicht eindeutig (`zusatzleistungPflicht` bleibt offen). In der Fassung ab 2027 steht
-  »jedenfalls« nicht mehr.
+  »jedenfalls« nicht mehr. Dass sie dann bei Selbstberechnung entfällt, ist eine Lesart: ob die ursprüngliche Selbstberechnung die spätere Leistung deckt, sagt Abs 1 nicht.
 * Abs 1 Satz 4 verlangt die Abschrift der Schrift, Abs 2 Satz 5 nur auf Verlangen (»Abweichend von Abs. 1«). Das Modul rechnet Satz 5 für die elektronische Erklärung.
 
 ## Befunde
 
-* **Gleicher Tag in beiden Fassungen (`fristtag_nicht_von_der_fassung_abhaengig`):** Die Frist ist in beiden Fassungen der 15. Tag des zweitfolgenden Monats; die
-  Fassung ändert sie nicht, nur das Übrige.
+* **Gleicher Tag in beiden Fassungen:** Die Frist ist in beiden Fassungen der 15. Tag des zweitfolgenden Monats; `erklaerungsFrist` hat darum keine Fassung als Eingabe.
+* **Unrichtige Angaben (`befreit_bleibt_erklaerungspflichtig`):** Nach einer Selbstberechnung mit unrichtigen Angaben ist doch zu erklären (§ 11 Abs 3 Satz 2).
+* **Schrift ab 2027 (`schrift_beispiele`):** Bei den Befreiungen des § 3 Abs 1 Z 4 und 5 ist sie ohne Verlangen zu übermitteln.
 * **Freie Endtage rücken (`erklaerung_beispiele`):** Schuld im November 2026: der 15. Jänner 2027 ist ein Freitag. Schuld im März 2026: der 15. Mai 2026 (Freitag);
   Schuld im Juni 2026: der 15. August 2026 ist Samstag und Feiertag, die Frist endet am 17. August.
 * **Ausgenommen heißt nicht frei von der Erklärung (`befreit_bleibt_erklaerungspflichtig`):** Nur die Befreiung des § 3 Abs 1 Z 1 lit b und die
@@ -51,16 +54,21 @@ Keine davon trägt zu § 10 bei.
 **Annahmen:** Der Kalender ist Eingabe. § 108 Abs 3 BAO wird auf die Erklärungsfrist angewendet. Vor dem 1. Jänner 2010 liegende Ereignisse bleiben offen (älteste
 gelesene Fassung 2010), Nachlasszeugnisse vor dem 1. Jänner 2024 ebenso (§ 18 Abs 2u).
 
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 23. Dezember 2026, die bei der Review-Behebung geänderten Definitionen (`erklaerungPflicht`, `zusatzleistungPflicht`, `schriftVorzulegen`): 12 gültige Mutanten, alle getötet.
+
 ## Nicht modelliert
 
 * § 10 Abs 1 Satz 1 Halbsatz 2 und Abs 4 nF: Angaben in der Erklärung (Sozialversicherungs- oder Steuernummer, Art des Vorgangs), Formerfordernisse.
 * § 10 Abs 2 Satz 3, 4 und 6: Urkundenarchiv, Zugriffscode, Verordnungsermächtigung.
 * § 10 Abs 3 nF: Zustellungsbevollmächtigung.
+* § 10 Abs 4 nF: Zugriffscode, Vermerk der Erfassungsnummer, Zugriff der Behörde; eine Abschrift auf Verlangen nach der BAO.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 10 GrEStG (Abgabenerklärung: Frist, Verpflichtete, Selbstberechnung, Zusatzleistungen), § 108 Abs 3 BAO | `fristtag_nicht_von_der_fassung_abhaengig`, `befreit_bleibt_erklaerungspflichtig`, `nachlasszeugnis_statt_einantwortung`, `erklaerung_beispiele`
+-- Modultabelle: § 10 GrEStG (Abgabenerklärung: Frist, Verpflichtete, Selbstberechnung, Zusatzleistungen), § 108 Abs 3 BAO | `schrift_beispiele`, `befreit_bleibt_erklaerungspflichtig`, `nachlasszeugnis_statt_einantwortung`, `erklaerung_beispiele`
 
 namespace AustrianLawLean.GrEStG.Erklaerung
 
@@ -68,7 +76,7 @@ open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.AVG.Fristen (Kalender Tag tagNr kalender2026)
 open AustrianLawLean.GrEStG.Steuerschuld (Entstehung Vorgang entstehung)
-open AustrianLawLean.GrEStG.Uebergang (Fassung verfahrensfassung)
+open AustrianLawLean.GrEStG.Uebergang (Fassung)
 
 /-- Wovon die Frist zählt. -/
 inductive Anlass where
@@ -113,11 +121,6 @@ def erklaerungsFrist (k : Kalender) : Anlass → Frist
   | .nachlasszeugnis a => abJahr k ⟨2024, 1, 1⟩ a
   | .zusatzleistung g => abJahr k ⟨2010, 1, 1⟩ g
 
-/-- Befund: Ist die Steuerschuld entstanden, hängt das Fristende nur von ihrem Monat ab, nicht von der Fassung der §§ 10 bis 16: beide nennen
-    denselben Tag. -/
-theorem fristtag_nicht_von_der_fassung_abhaengig (k : Kalender) (j m a b : Nat) :
-    fristtag k ⟨j, m, a⟩ = fristtag k ⟨j, m, b⟩ := rfl
-
 /-- Befund (§ 10 Abs 1a): Beim Nachlasszeugnis zählt dessen Ausstellungsmonat. -/
 theorem nachlasszeugnis_statt_einantwortung :
     erklaerungsFrist kalender2026 (.nachlasszeugnis ⟨2026, 3, 20⟩) = .bis (tagNr 2026 5 15) ∧
@@ -146,30 +149,34 @@ theorem erklaerung_lesegrenzen :
 
 /-! ## Pflicht und Verpflichtete -/
 
-/-- § 10 Abs 1 Satz 3 und 5: Muss erklärt werden? Die Befreiung des § 3 Abs 1 Z 1 lit b und die Selbstberechnung entbinden; die Befreiung an sich
-    nicht. Sind die Angaben zur Selbstberechnung unrichtig, leben die Pflichten wieder auf (§ 11 Abs 3 Satz 2, `GrEStG/Selbstberechnung`).
-    @key 10004531/p10/abs1/satz3, 10004531/p10/abs1/satz5 -/
-def erklaerungPflicht (befreitZ1b selbstberechnet : Bool) : Bool := !befreitZ1b && !selbstberechnet
+/-- § 10 Abs 1 Satz 3 und 5, § 11 Abs 3: Muss erklärt werden? Die Befreiung des § 3 Abs 1 Z 1 lit b entbindet immer, die Selbstberechnung nur bei
+    Angaben, die den Tatsachen entsprechen (sonst haben die Personen des § 9 die Pflichten zu erfüllen, § 10 Abs 1 letzter Satz gilt nicht); die
+    Befreiung an sich entbindet nicht. Ohne Selbstberechnung ist `angabenZutreffend` ohne Bedeutung.
+    @key 10004531/p10/abs1/satz3, 10004531/p10/abs1/satz5, 10004531/p11/abs3/satz1, 10004531/p11/abs3/satz2 -/
+def erklaerungPflicht (befreitZ1b selbstberechnet : Bool) (angabenZutreffend : Wertung) : Wertung :=
+  if befreitZ1b then .nein else if !selbstberechnet then .ja else Wertung.nicht angabenZutreffend
 
-/-- Befund: Eine Befreiung außerhalb des § 3 Abs 1 Z 1 lit b lässt die Erklärungspflicht bestehen. -/
+/-- Befund: Eine andere Befreiung lässt die Erklärungspflicht bestehen; die Selbstberechnung entbindet nur bei richtigen Angaben. -/
 theorem befreit_bleibt_erklaerungspflichtig :
-    erklaerungPflicht false false = true ∧ erklaerungPflicht true false = false ∧ erklaerungPflicht false true = false := by
+    erklaerungPflicht false false .offen = .ja ∧ erklaerungPflicht true false .offen = .nein ∧
+    erklaerungPflicht false true .ja = .nein ∧ erklaerungPflicht false true .nein = .ja ∧
+    erklaerungPflicht false true .offen = .offen ∧ erklaerungPflicht true true .nein = .nein := by
   decide
 
-/-- § 10 Abs 3: Erklärung der zusätzlichen Leistung. In der alten Fassung steht »jedenfalls« neben dem Entfall bei Selbstberechnung, daher offen;
-    in der neuen entfällt sie nach Abs 1 bei Selbstberechnung. Ohne Fassung (Grenzfall 2026/2027) ist das Ergebnis bei Selbstberechnung offen.
+/-- § 10 Abs 3 (bis 2026) bzw. Abs 2 (ab 2027): Erklärung der zusätzlichen Leistung nach der Fassung am Tag der Handlung (`Uebergang.verfahrensfassung`).
+    In der alten Fassung steht „jedenfalls“ neben dem Entfall bei Selbstberechnung, daher offen; in der neuen entfällt sie nach Abs 1 bei
+    Selbstberechnung (Lesart).
     @key 10004531/p10/abs3/z1, 10004531/p10/abs3/z2, 10004531/p10/abs3/z3 -/
-def zusatzleistungPflicht (f : Option Fassung) (selbstberechnet : Bool) : Wertung :=
+def zusatzleistungPflicht (f : Fassung) (selbstberechnet : Bool) : Wertung :=
   if !selbstberechnet then .ja
   else match f with
-    | some .neuAb2027 => .nein
-    | some .alt => .offen
-    | none => .offen
+    | .neuAb2027 => .nein
+    | .alt => .offen
 
 /-- Befund: Ohne Selbstberechnung ist die Zusatzleistung immer zu erklären; mit ihr entscheidet nur die neue Fassung. -/
 theorem zusatzleistung_beispiele :
-    zusatzleistungPflicht (some .alt) false = .ja ∧ zusatzleistungPflicht (some .alt) true = .offen ∧
-    zusatzleistungPflicht (some .neuAb2027) true = .nein ∧ zusatzleistungPflicht none true = .offen := by
+    zusatzleistungPflicht .alt false = .ja ∧ zusatzleistungPflicht .alt true = .offen ∧
+    zusatzleistungPflicht .neuAb2027 false = .ja ∧ zusatzleistungPflicht .neuAb2027 true = .nein := by
   decide
 
 /-- Wer am Erwerb mitgewirkt hat oder nach § 9 beteiligt ist. -/
@@ -203,14 +210,19 @@ theorem uebermittlung_beispiele :
     darfUebermitteln .andere true false = true ∧ darfUebermitteln .andere false true = false := by
   decide
 
-/-- § 10 Abs 1 Satz 4 und Abs 2 Satz 5: Ist die Schrift in Abschrift vorzulegen? Bei der elektronischen Erklärung nur auf Verlangen; die
-    Erfassungsnummer steht auf der Schrift.
+/-- § 10 Abs 1 Satz 4 und Abs 2 Satz 5 (bis 2026) bzw. Abs 4 letzter Satz (ab 2027): Ist die Schrift in Abschrift vorzulegen? Alt: bei ausgefertigter
+    Schrift nur auf Verlangen. Neu: ohne Verlangen bei den Befreiungen des § 3 Abs 1 Z 4 oder 5, sonst nicht nach § 10.
     @key 10004531/p10/abs1/satz4, 10004531/p10/abs2/satz5 -/
-def schriftVorzulegen (schriftAusgefertigt verlangt : Bool) : Bool := schriftAusgefertigt && verlangt
+def schriftVorzulegen (f : Fassung) (schriftAusgefertigt verlangt befreitZ4oder5 : Bool) : Bool :=
+  schriftAusgefertigt && (match f with
+    | .alt => verlangt
+    | .neuAb2027 => befreitZ4oder5)
 
-/-- Nicht-Leerheit: nur bei ausgefertigter Schrift und Verlangen. -/
+/-- Nicht-Leerheit: alt nur bei ausgefertigter Schrift und Verlangen; neu bei den Befreiungen ohne Verlangen, sonst nicht. -/
 theorem schrift_beispiele :
-    schriftVorzulegen true true = true ∧ schriftVorzulegen true false = false ∧ schriftVorzulegen false true = false := by
+    schriftVorzulegen .alt true true false = true ∧ schriftVorzulegen .alt true false true = false ∧
+    schriftVorzulegen .alt false true true = false ∧ schriftVorzulegen .neuAb2027 true false true = true ∧
+    schriftVorzulegen .neuAb2027 true true false = false ∧ schriftVorzulegen .neuAb2027 false false true = false := by
   decide
 
 /-! @nicht-modelliert 10004531/p10/abs2/satz3: Einstellen der Urkunde in ein Urkundenarchiv; technisches Verfahren.

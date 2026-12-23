@@ -1,12 +1,13 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.GrEStG.Anteile
+import AustrianLawLean.GrEStG.Uebergang
 
 /-!
 # Grunderwerbsteuer: Wann die Steuerschuld entsteht und wer schuldet (§§ 8, 9 GrEStG)
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0, Grunderwerbsteuergesetz 1987 (Gesetzesnummer `10004531`): § 8 (`NOR40162267`), seit
-31. 5. 2014, und § 9 (`NOR40273543`), seit 1. 1. 2026. Die Stichtage älterer Novellen stehen in `GrEStG/Uebergang`.
+31. 5. 2014, und § 9 (`NOR40273543`), seit 1. 1. 2026; zum Vergleich § 9 bis 31. 12. 2025 (`NOR40269932`). Die Stichtage älterer Novellen stehen in `GrEStG/Uebergang`.
 
 Zitate:
 * **§ 8 Abs 1 GrEStG:** „Die Steuerschuld entsteht, sobald ein nach diesem Bundesgesetz steuerpflichtiger Erwerbsvorgang verwirklicht ist.“
@@ -35,7 +36,7 @@ OGH-Rechtssätze aus der Vorbereitung (§ 8: 0 Treffer unter der Norm; § 17: RS
 ## Spannungen
 
 **Wortlautfragen:**
-* Abs 2 nennt Bedingung und Genehmigung mit »oder«. Ist beides nötig und fallen die Tage auseinander, sagt der Wortlaut nicht, welcher gilt: das Ergebnis ist offen.
+* Abs 2 nennt Bedingung und Genehmigung mit ‚oder‘. Ist beides nötig, ist der Vorgang erst wirksam, wenn beides vorliegt: gerechnet wird der spätere Tag (Lesart).
 * Nach VwGH 91/16/0125 (ECLI:AT:VWGH:1992:1991160125.X05) sind bei der Genehmigung die Verhältnisse (Steuersatz, Besteuerungsgrundlage) am Tag des Vertragsabschlusses
   maßgeblich, obwohl die Schuld erst mit der Genehmigung entsteht; für Begünstigungen nennen die Rechtssätze den Tag der Entstehung. Dieses Modul rechnet nur den Tag
   der Entstehung; die Bewertung liegt bei `GrEStG/Steuer`.
@@ -46,9 +47,14 @@ OGH-Rechtssätze aus der Vorbereitung (§ 8: 0 Treffer unter der Norm; § 17: RS
   (`GrEStG/Erklaerung`, `GrEStG/Selbstberechnung`, `GrEStG/Rueckabwicklung`).
 * **Ein Rücktrittsrecht schiebt nichts auf (`aufloesende_bedingung_hindert_nicht`).**
 * **Vor der Bestätigung des Verlassenschaftsgerichts keine Schuld (`vermaechtnis_ohne_bestaetigung`).**
-* **Gesellschaften (`schuldner_bei_anteilen`):** § 9 Z 3 steht in `GrEStG/Anteile` und wird hier nicht zweitgebaut.
+* **Gesellschaften (`schuldner_bei_anteilen`):** § 9 Z 3 steht in `GrEStG/Anteile` und wird hier nicht zweitgebaut; erfüllt der Vorgang Z 1 und Z 2, schuldet
+  bis 31. 12. 2025 die Gesellschaft, seit 1. 1. 2026 die vereinigende Person.
 
 **Annahmen:** Die Ereignistage sind gültige Kalendertage. Wann ein Erwerbsvorgang verwirklicht ist, ist Eingabe.
+
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 23. Dezember 2026, die bei der Review-Behebung geänderten Definitionen (`entstehung`, `schuldner`): 49 gültige Mutanten, 48 getötet; der Überlebende (`lt` gegen `le` beim späteren Tag) ist gleichwertig.
 
 ## Nicht modelliert
 
@@ -58,7 +64,7 @@ OGH-Rechtssätze aus der Vorbereitung (§ 8: 0 Treffer unter der Norm; § 17: RS
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 8, 9 GrEStG (Entstehung der Steuerschuld, Bedingung, Genehmigung, Todesfall, Erbanfall, Vermächtnis, Steuerschuldner), VwGH 90/16/0224, 2000/16/0094 | `aufloesende_bedingung_hindert_nicht`, `vermaechtnis_ohne_bestaetigung`, `bedingung_und_genehmigung_an_verschiedenen_tagen_offen`, `schuldner_bei_anteilen`
+-- Modultabelle: §§ 8, 9 GrEStG (Entstehung der Steuerschuld, Bedingung, Genehmigung, Todesfall, Erbanfall, Vermächtnis, Steuerschuldner), VwGH 90/16/0224, 2000/16/0094 | `aufloesende_bedingung_hindert_nicht`, `vermaechtnis_ohne_bestaetigung`, `bedingung_und_genehmigung_der_spaetere_tag`, `schuldner_bei_anteilen`
 
 namespace AustrianLawLean.GrEStG.Steuerschuld
 
@@ -102,7 +108,8 @@ private def beiEintritt : Option Datum → Entstehung
   | some d => .am d
   | none => .nochNicht
 
-/-- § 8: der Tag der Entstehung, für alle Folgefristen die einzige Stelle. Abs 3 gilt seit dem 1. 8. 2008 (§ 18 Abs 2f) und Abs 4 seit dem
+/-- § 8: der Tag der Entstehung, für alle Folgefristen die einzige Stelle. Sind Bedingung und Genehmigung nötig, wird der Vorgang erst mit dem späteren
+    der beiden Tage wirksam (Lesart: der Wortlaut „mit dem Eintritt der Bedingung oder mit der Genehmigung“ nennt jeden für sich). Abs 3 gilt seit dem 1. 8. 2008 (§ 18 Abs 2f) und Abs 4 seit dem
     1. 6. 2014 (§ 18 Abs 2m); liegt das Ereignis davor, bleibt das Ergebnis offen.
     @key 10004531/p8/abs1, 10004531/p8/abs2, 10004531/p8/abs3, 10004531/p8/abs4 -/
 def entstehung : Vorgang → Entstehung
@@ -112,7 +119,7 @@ def entstehung : Vorgang → Entstehung
   | .genehmigungspflichtig g => beiEintritt g
   | .bedingtUndGenehmigt e g =>
     match e, g with
-    | some e, some g => if e = g then .am e else .offen
+    | some e, some g => .am (if Datum.lt e g then g else e)
     | _, _ => .nochNicht
   | .schenkungAufDenTodesfall t =>
     match t with
@@ -137,10 +144,11 @@ theorem vermaechtnis_ohne_bestaetigung :
     entstehung (.vermaechtnis none) = .nochNicht ∧ entstehung (.erbanfall none) = .nochNicht := by
   decide
 
-/-- Befund (Wortlautfrage): Fallen Bedingungseintritt und Genehmigung auf verschiedene Tage, ist das Ergebnis offen. -/
-theorem bedingung_und_genehmigung_an_verschiedenen_tagen_offen (e g : Datum) (h : e ≠ g) :
-    entstehung (.bedingtUndGenehmigt (some e) (some g)) = .offen := by
-  simp [entstehung, h]
+/-- Befund (Lesart zu § 8 Abs 2): Sind beide nötig, zählt der spätere Tag, gleich ob zuerst die Bedingung eintritt oder die Genehmigung erteilt wird. -/
+theorem bedingung_und_genehmigung_der_spaetere_tag :
+    entstehung (.bedingtUndGenehmigt (some ⟨2026, 9, 1⟩) (some ⟨2026, 10, 1⟩)) = .am ⟨2026, 10, 1⟩ ∧
+    entstehung (.bedingtUndGenehmigt (some ⟨2026, 10, 1⟩) (some ⟨2026, 9, 1⟩)) = .am ⟨2026, 10, 1⟩ := by
+  decide
 
 /-- Nicht-Leerheit mit Grenztagen: Kauf mit Genehmigung; Schenkung auf den Todesfall am 31. 7. und am 1. 8. 2008; Einantwortung am 31. 5. und am
     1. 6. 2014. -/
@@ -190,7 +198,7 @@ inductive Schuldner where
   deriving DecidableEq, Repr
 
 /-- Die Schuldner; `none`: die Regel galt am Tag der Entstehung noch nicht (§ 9 Z 2a erst für Steuerschulden nach dem 31. 12. 2023, § 18
-    Abs 2u) oder kein Vorgang nach § 1 Abs 3. Mehrere Schuldner sind Gesamtschuldner (§ 6 BAO, hier nicht gerechnet).
+    Abs 2u; § 9 Z 3 erst ab 1. 7. 2025) oder kein Vorgang nach § 1 Abs 3. Mehrere Schuldner sind Gesamtschuldner (§ 6 BAO, hier nicht gerechnet).
     @key 10004531/p9 -/
 def schuldner (w : Erwerbsweg) (entstanden : Datum) : Option (List Schuldner) :=
   match w with
@@ -201,17 +209,18 @@ def schuldner (w : Erwerbsweg) (entstanden : Datum) : Option (List Schuldner) :=
   | .zuschlagInDerZwangsversteigerung => some [.erwerber]
   | .kaufanbot => if Datum.lt entstanden ⟨2024, 1, 1⟩ then none else some [.annehmende, .unmittelbareUebertraegerin]
   | .anteile z1 z2 =>
-    match Anteile.schuldner z1 z2 with
-    | .erwerberDerVereinigung => some [.vereinigende]
-    | .gesellschaft => some [.gesellschaft]
-    | .keinVorgang => none
+    match Anteile.schuldner z1 z2 entstanden with
+    | some .erwerberDerVereinigung => some [.vereinigende]
+    | some .gesellschaft => some [.gesellschaft]
+    | some .keinVorgang | none => none
   | .sonstiger => some [.beteiligte]
 
-/-- Befund (§ 9 Z 3): Bei Anteilsvorgängen gilt der Schuldner aus `GrEStG/Anteile`. -/
-theorem schuldner_bei_anteilen (d : Datum) :
-    schuldner (.anteile true false) d = some [.gesellschaft] ∧ schuldner (.anteile false true) d = some [.vereinigende] ∧
-    schuldner (.anteile true true) d = some [.vereinigende] ∧ schuldner (.anteile false false) d = none :=
-  ⟨rfl, rfl, rfl, rfl⟩
+/-- Befund (§ 9 Z 3): Bei Anteilsvorgängen gilt der Schuldner aus `GrEStG/Anteile`, mit den Grenztagen 31. 12. 2025 / 1. 1. 2026. -/
+theorem schuldner_bei_anteilen :
+    schuldner (.anteile true false) ⟨2026, 1, 1⟩ = some [.gesellschaft] ∧ schuldner (.anteile false true) ⟨2026, 1, 1⟩ = some [.vereinigende] ∧
+    schuldner (.anteile true true) ⟨2026, 1, 1⟩ = some [.vereinigende] ∧ schuldner (.anteile true true) ⟨2025, 12, 31⟩ = some [.gesellschaft] ∧
+    schuldner (.anteile false false) ⟨2026, 1, 1⟩ = none ∧ schuldner (.anteile true true) ⟨2025, 6, 30⟩ = none := by
+  decide
 
 /-- Nicht-Leerheit (§ 9 Z 1, 2, 2a, 4): Kauf, Enteignung, Zuschlag, Schenkung auf den Todesfall, Kaufanbot am Grenztag. -/
 theorem schuldner_beispiele :

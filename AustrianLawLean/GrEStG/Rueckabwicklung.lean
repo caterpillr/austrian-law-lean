@@ -28,6 +28,7 @@ RS0060919, RS0060965, keiner zur Rückgängigmachung). Entscheidungstexte nicht 
 * **Nicht bei Z 2 (ECLI:AT:VWGH:2011:2011160001.X04):** »Dem Wortlaut des § 17 Abs. 1 Z. 2 GrEStG 1987 ist nicht zu entnehmen, dass die Rückgängigmachung des Erwerbsvorganges zwischen dem seinerzeitigen Veräußerer und dem seinerzeitigen Erwerber erfolgen müsste.«
 * **Einvernehmliche Aufhebung ist nicht Z 3 (ECLI:AT:VWGH:2001:2001160489.X01).**
 * **Z 1 auch bei Schenkungen (ECLI:AT:VWGH:2016:RO2016160015.J01):** »Dem Gesetzeswortlaut ist nicht zu entnehmen, dass auf Schenkungen (oder Erwerbe von Todes wegen) ausschließlich § 17 Abs. 1 Z 4 anwendbar sein soll.«
+* **Kein gesetzliches Rücktrittsrecht nach § 21 KO (ECLI:AT:VWGH:2008:2007160143.X01):** »bleibt für die Anwendung des gesetzlich geregelten Rücktrittsrechtes gemäß § 21 KO als Grund für die Nichtfestsetzung der Grunderwerbsteuer kein Raum«; `Mittel` kennt nur Vereinbarung, vorbehaltenen Rücktritt und Wiederkaufsrecht.
 * **Ereignis ist die tatsächliche Rückgängigmachung (ECLI:AT:VWGH:2001:2000160085.X02):** »Der Anspruch auf Rückerstattung der Steuer entsteht nicht schon mit der rechtlichen Möglichkeit, die Auflösung der Verträge zu verlangen, sondern erst mit der tatsächlichen Rückgängigmachung der Verträge«.
 
 ## Spannungen
@@ -47,11 +48,16 @@ RS0060919, RS0060965, keiner zur Rückgängigmachung). Entscheidungstexte nicht 
 **Annahmen:** Der Kalender ist Eingabe; § 108 Abs 3 BAO wird auf die Antragsfrist angewendet. Liegt ein Ereignis nach dem Ablauf der drei Jahre, aber nicht nach dem nächsten
 freien Tag, bleibt das Ergebnis offen. Ereignisse vor dem 1. Jänner 1994 und bei Z 4 und Abs 2 vor dem 18. Juni 2009 bleiben offen (älteste gelesene Fassungen).
 
+## Mutationstest
+
+`tools/mutiere.py`, `-j 1`, 23. Dezember 2026, die bei der Review-Behebung geänderten Definitionen (`innerhalbDreiJahren`): 9 gültige Mutanten, alle getötet.
+
 ## Nicht modelliert
 
 * Ob eine Rückgängigmachung wirtschaftlich gelingt, entscheidet die Behörde; hier nur die Eingaben (`Wertung`).
 * §§ 932 und 933 ABGB: ob eine Minderung vorliegt, ist Eingabe.
 * Verzinsung und Rückzahlung der Steuer (BAO).
+* Werterhöhende Aufwendungen am rückerworbenen Grundstück: Ihr Ersatz bleibt steuerpflichtig (VwGH 98/16/0115, ECLI:AT:VWGH:1998:1998160115.X01: »Für den Ersatz der werterhöhenden Aufwendungen am Grundstück kann also die Steuerfreiheit nicht gewährt werden«).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -72,7 +78,6 @@ private def abStand (ab d : Datum) (w : Wertung) : Wertung := if Datum.lt d ab t
 def innerhalbDreiJahren (k : Kalender) (schuld ereignis : Datum) : Wertung :=
   let ende := Datum.plusJahre schuld 3
   if Datum.le ereignis ende then .ja
-  else if ende.jahr < 2000 then .offen
   else if ereignis.toTag ≤ BAO.Fristen.fristEnde k (.tage 0) ende then .offen
   else .nein
 
@@ -219,11 +224,11 @@ theorem fassungsgrenzen17 :
   decide
 
 /-- Die drei Jahre am Rand: fällt das Ende auf einen freien Tag (2. Mai 2026, Samstag), bleibt der nächste Werktag offen, der Tag danach ist zu spät.
-    Endet die Frist vor 2000, ist danach nichts entschieden. -/
+    Ein Ereignis nach dem Ende eines Werktags ist sofort zu spät. -/
 theorem drei_jahre_freier_tag :
     innerhalbDreiJahren kalender2026 ⟨2023, 5, 2⟩ ⟨2026, 5, 4⟩ = .offen ∧
     innerhalbDreiJahren kalender2026 ⟨2023, 5, 2⟩ ⟨2026, 5, 5⟩ = .nein ∧
-    innerhalbDreiJahren kalender2026 ⟨1996, 3, 1⟩ ⟨1999, 6, 1⟩ = .offen ∧
+    innerhalbDreiJahren kalender2026 ⟨1996, 3, 1⟩ ⟨1999, 6, 1⟩ = .nein ∧
     innerhalbDreiJahren kalender2026 ⟨1997, 3, 1⟩ ⟨2001, 6, 1⟩ = .nein := by
   decide
 

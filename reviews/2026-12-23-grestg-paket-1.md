@@ -6,10 +6,9 @@ Branch `grestg-1`. Kein Gate, kein Vollbau, kein Seitenbau und keine Linkprüfun
 
 | Modul | Bestimmungen |
 |---|---|
-| `GrEStG/Gesetzeskopf` | § 0 |
 | `GrEStG/Grundstueck` | § 2 |
 | `GrEStG/Steuerschuld` | §§ 8, 9 |
-| `GrEStG/Uebergang` | § 18, Art 1 (1994), Art 5 § 1 (2013), Art 79 (2009) |
+| `GrEStG/Uebergang` | § 18, Art 1 (1994), Art 5 § 1 (2013), Art 79 (2009); § 0 als nicht modelliert |
 | `GrEStG/Erklaerung` | § 10 |
 | `GrEStG/Selbstberechnung` | §§ 11, 12, 13, 15, 16 |
 | `GrEStG/Rueckabwicklung` | § 17 |
@@ -19,9 +18,10 @@ Branch `grestg-1`. Kein Gate, kein Vollbau, kein Seitenbau und keine Linkprüfun
 
 ## Lesarten
 
-* **§ 8:** Tod vor dem 1. 8. 2008, Erbanfall und Vermächtnis vor dem 1. 6. 2014 bleiben offen. Bedingung und Genehmigung an verschiedenen Tagen: offen.
+* **§ 8:** Tod vor dem 1. 8. 2008, Erbanfall und Vermächtnis vor dem 1. 6. 2014 bleiben offen. Sind Bedingung und Genehmigung nötig, zählt der spätere Tag (Lesart).
+* **§ 10 Abs 2 nF:** Ab 2027 entfällt die Erklärung der Zusatzleistung bei Selbstberechnung (Lesart).
 * **§ 10 Abs 3:** »jedenfalls« gegen den Entfall bei Selbstberechnung: offen in der alten Fassung.
-* **§ 13 Abs 4:** Die Fassung ab 2027 enthält keinen Haftungssatz; `haftet` bleibt dort offen.
+* **§ 13 Abs 4:** Die Haftung ist materielles Recht. Selbstberechnung und Fälligkeit 2026: Haftung; Fälligkeit 2027 oder Selbstberechnung ab 2027: offen (BGBl. I Nr. 97/2025 Art 5 Z 8 enthält keinen Haftungssatz).
 * **§ 17 Abs 1 Z 4:** »und dieses beim Empfänger …« nur für den zweiten Fall oder auch für die Schenkung: beide Lesarten, offen bei Abweichung.
 * **§ 17 Abs 2:** Z 3 ist nicht genannt, keine Antwort.
 * **§ 17 Abs 3:** Die zwei Ziffern sind als Alternativen gelesen.
@@ -30,7 +30,9 @@ Branch `grestg-1`. Kein Gate, kein Vollbau, kein Seitenbau und keine Linkprüfun
 
 ## Übergangsrecht
 
-Eine Funktion entscheidet je Regel: `Uebergang.neu`. Für §§ 10 bis 16 zusätzlich `Uebergang.verfahrensfassung`.
+Die Übergangsregeln des § 18 entscheidet `Uebergang.neu`, die Fassung der §§ 10 bis 16 `Uebergang.verfahrensfassung` (über `neu .verfahren2027`). Weitere Stichtage stehen an ihrem Tatbestand (`entstehung`, `schuldner`, `erklaerungsFrist`, `nichtfestsetzung`).
+
+Grundlage ohne Anwendungsregel: VwGH Ra 2019/13/0111 (ECLI:AT:VWGH:2021:RA2019130111.L10): materielles Recht nach dem Zeitpunkt der Entstehung, Verfahrensrecht ab Inkrafttreten auch für frühere Vorgänge. Die Zuordnung der einzelnen Stellen ist eine Folgerung.
 
 | § 18 | Anknüpfung | ab |
 |---|---|---|
@@ -41,7 +43,7 @@ Eine Funktion entscheidet je Regel: `Uebergang.neu`. Für §§ 10 bis 16 zusätz
 | Abs 2d | Verwirklichung | 1. 1. 2002 |
 | Abs 2e | Steuerschuld (Sonderfrist Jänner 2002: 15. 4. 2002) | 1. 1. 2002 |
 | Abs 2f Satz 1 | Steuerschuld | 1. 8. 2008 |
-| Abs 2f Satz 3, 2g | Tod | 1. 8. 2008 |
+| Abs 2f Satz 3 | Tod | 1. 8. 2008 |
 | Abs 2f Satz 4 bis 6 | Übergabe bzw. Tod (eigene Funktionen) | 1. 8. 2008 |
 | Abs 2h | Inkrafttreten | 1. 1. 2011 |
 | Abs 2i | Steuerschuld | 1. 1. 2012 |
@@ -53,15 +55,16 @@ Eine Funktion entscheidet je Regel: `Uebergang.neu`. Für §§ 10 bis 16 zusätz
 | Abs 2p | Verwirklichung oder Tod; Wahlrecht; Altbestand 95 % | 1. 1. 2016 |
 | Abs 2q | Steuerschuld | 1. 1. 2016 |
 | Abs 2s | Inkrafttreten | 1. 7. 2020 |
-| Abs 2t | Inkrafttreten (Z 2) | 1. 1. 2020 |
+| Abs 2t Z 2 | Steuerschuld (materiell) | 1. 1. 2020 |
 | Abs 2u Satz 1 | Steuerschuld | 1. 1. 2024 |
 | Abs 2v | Steuerschuld | 1. 1. 2026 |
 | Abs 2w | Steuerschuld; Altbestand 75 % | 1. 7. 2025 |
-| Abs 2x, Anm. 1 | Inkrafttreten (§ 9 Z 3: 1. 1. 2026; §§ 10 bis 16: 1. 1. 2027) | |
+| Abs 2x Satz 2 | Steuerschuld (§ 9 Z 3, materiell) | 1. 1. 2026 |
+| Abs 2x Satz 3, Anm. 1 | Tag der Handlung (§§ 10 bis 16) | 1. 1. 2027 |
 
 Art 1 Z 6 (1994): Ziffer 3 nach dem Ereignis ab 1. 1. 1994, sonst Verwirklichung ab 1. 7. 1995.
 
-**Offener Grenzfall 2027:** Die §§ 10, 11, 12, 13, 15 und 16 ändern sich am 1. 1. 2027 (BGBl. I Nr. 97/2025, verschoben durch BGBl. II Nr. 75/2026). Es gibt keine Anwendungsregel. Liegt die Steuerschuld davor und die Handlung danach, liefert `verfahrensfassung` keine Fassung.
+**Jahreswechsel 2027:** Die §§ 10, 11, 12, 13, 15 und 16 ändern sich am 1. Jänner 2027 (BGBl. I Nr. 97/2025, verschoben durch BGBl. II Nr. 75/2026) ohne Anwendungsregel. Maßgeblich ist der Tag der Handlung. Offen bleibt die Haftung bei Selbstberechnung 2026 mit Fälligkeit 2027.
 
 ## Nicht modelliert
 
@@ -93,20 +96,32 @@ Stand nach den Köpfen von `GrEStG/Steuer` und `GrEStG/Anteile`; nicht Satz für
 
 ## Mutation
 
-`tools/mutiere.py` über die sieben neuen Module, `-j 1`: 490 gültige Mutanten, 472 getötet, 18 überlebt, keine Definition ohne Killer. Ein erster Lauf ließ vor allem Grenztage ungebunden; dafür kamen Grenzfall-Sätze dazu. `Fragen/Wohnungskauf` wurde nicht mutiert.
+`tools/mutiere.py`, `-j 1`. Erster Stand (vor dem Review, sieben neue Module): 490 gültige Mutanten, 472 getötet, 18 überlebt, keine Definition ohne Killer; die Überlebenden waren nach Durchsicht gleichwertig (7 Regeln mit demselben Stichtag, 1 symmetrisches Argument in `wahlrecht2014`, 2 in `zweitfolgender15`: der Tag 1 vor `plusMonate` wird durch 0 bzw. 2 ersetzt, 8 vertauschte Argumente von `Wertung.und`/`oder`).
 
-Die 18 Überlebenden sind nach Durchsicht gleichwertig zum Original:
+Nach der Behebung wurden nur die geänderten Definitionen neu mutiert:
 
-* 7 in `Uebergang`: eine Regel durch eine andere mit demselben Stichtag ersetzt (`befreiungZ7a2016`/`reform2016`, `erbschaft2008`/`schenkungsmeldegesetz2008`, `selbstberechnungsverfahren2015`/`landwirtschaft2015`).
-* 1 in `Uebergang`: vertauschte Argumente von `wahlrecht2014` (symmetrisch).
-* 2 in `Erklaerung`: der Tag vor `plusMonate` in `zweitfolgender15` wird durch 15 ersetzt.
-* 8 in `Selbstberechnung` und `Rueckabwicklung`: vertauschte Argumente von `Wertung.und`/`oder`.
+| Modul | gültig | getötet | überlebt |
+|---|---|---|---|
+| `Uebergang` | 87 | 82 | 5 (gleichwertig: Regeln mit demselben Stichtag, symmetrische Argumente) |
+| `Anteile` (`schuldner`) | 16 | 16 | 0 |
+| `Steuerschuld` | 49 | 48 | 1 (`lt` gegen `le` beim späteren Tag) |
+| `Erklaerung` | 12 | 12 | 0 |
+| `Selbstberechnung` | 32 | 27 | 5 (`haftet`: kein Fälligkeitstag liegt um den 1. Jänner 2027) |
+| `Rueckabwicklung` (`innerhalbDreiJahren`) | 9 | 9 | 0 |
 
-Sätze ohne brechenden Mutanten: `zugehoer_nach_buergerlichem_recht`, `aufloesende_bedingung_hindert_nicht`, `fristtag_nicht_von_der_fassung_abhaengig`, `selbstberechnungsfrist_nicht_erstreckbar`, `unrichtige_angaben_leben_auf`, `faelligkeit_beispiele`, `summe_mal` (Hilfssatz), `herabgesetzte_steuer` (rechnet mit `GrEStG/Steuer`). Ohne gültigen Mutanten: `neu`, `erklaerungTrotzSelbstberechnung`, `faelligkeit`.
+Keine mutierte Definition ist ohne Killer. `Fragen/Wohnungskauf` wurde nicht mutiert.
 
-## Geänderte Ergebnisse und Signaturen
+## Geänderte veröffentlichte Ergebnisse (Vorlage für CORRECTIONS.md)
 
-Keine. Alle Änderungen sind neue Module und zwei neue Sätze in `Fragen/Wohnungskauf`.
+Nur Module und Antworten, die schon auf `main` waren.
+
+| Stelle | Bisher | Jetzt |
+|---|---|---|
+| `GrEStG/Anteile.schuldner` | `schuldner z1 z2 : Schuldner`; bei Z 1 und Z 2 immer die vereinigende Person, ohne zeitliche Grenze | `schuldner z1 z2 entstanden : Option Schuldner`; bei Z 1 und Z 2 bis 31. 12. 2025 die Gesellschaft, ab 1. 1. 2026 die vereinigende Person; vor dem 1. 7. 2025 `none` |
+| `GrEStG/Anteile.schuldner_z1_nur_gesellschaft`, `schuldner_z2_erwerber` | ohne Datum | mit Datum; neu `schuldner_vor_2026` |
+| `Faelle/Zinshaus.anteile_an_kinder`, `variante_stiftung_anteile` | Schuldner ohne Datum | Schuldner für Dezember 2028; dieselben Antworten |
+
+Alle anderen Änderungen betreffen Module und Fragen, die erst mit diesem Paket dazukommen.
 
 ## Rechtsprechung
 
@@ -116,7 +131,8 @@ VwGH-Rechtssätze abgefragt zu §§ 2, 8, 9, 10 bis 13, 15 bis 18; VfGH-Rechtss�
 
 * Gate, Vollbau, Seitenbau, Linkprüfung (`verify/ApiIndex.lean`, `site/build.py --check-only`).
 * VwGH-Entscheidungstexte (nur Rechtssätze; `--entscheidungstexte` für § 17 nur auf Trefferliste angesehen).
-* Rechtsprechung zu den Übergangsbestimmungen: die Suche nach den Novellen-BGBl ergab keine VwGH-Treffer.
+* Rechtsprechung zu den Übergangsbestimmungen des GrEStG selbst: die Suche nach den Novellen-BGBl ergab keine VwGH-Treffer; zur Zeitbezogenheit allgemein siehe oben. Keine Rechtssätze zur Zeitbezogenheit der Haftung gefunden.
+* ErläutRV 294 BlgNR 28. GP.
 * Fassungen vor 2010 zu § 10 und vor 1994 zu § 17.
 * Freie Tage außerhalb des Kalenders 2026/27.
 * Verordnungen zu §§ 11 bis 13.
