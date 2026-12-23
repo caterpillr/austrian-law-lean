@@ -45,12 +45,15 @@ Zitate:
   (`Fristende.Regel.zivilrecht`: § 903 Satz 3 ABGB für ‚die Abgabe einer Erklärung‘ und Art 5 EuFrÜb, auch für den Samstag; so rechnen alle Module des Repositories; das JournG sagt dazu nichts,
   eine Entscheidung zum JournG fand sich nicht). Am Karfreitag ist das Ende offen (Notifikation, `Ende.offen`), die Rechtzeitigkeit dann `offen`
   (`erklaerung_grenze`, `erklaerung_karfreitag`). Eine Erklärung am Tag der Veräußerung selbst zählt als rechtzeitig
-  (**Lesart**: „nach der Veräußerung“ wird nicht als „frühestens am Folgetag“ gelesen); vor der Veräußerung ist der Erwerber noch nicht Erwerber, die Erklärung ist dann nicht „innerhalb der Frist“ (`nein`; **Lesart**). Eine verspätete Ablehnung ist keine
+  (**Lesart**: „nach der Veräußerung“ wird nicht als „frühestens am Folgetag“ gelesen); zu einer Erklärung vor der Veräußerung sagt der Text nichts (`offen`). Eine verspätete Ablehnung ist keine
   Erklärung „innerhalb der Frist“; der Erwerber hat dann „innerhalb der Frist den Eintritt nicht ausdrücklich abgelehnt“ (Abs 3),
   die Kündigungssperre von einem Jahr trifft ihn (**Lesart** der Verknüpfung von Abs 1 und Abs 3 aus dem Wortlaut; Rechtsprechung dazu ist nicht gelesen, RS0063062 betrifft den
   Austritt nach § 25 KO und trägt diese Lesart nicht).
   Das Jahr der Sperre rechnet ebenso mit `plusJahre`; eine Kündigung am Jahrestag selbst ist noch gesperrt („innerhalb eines Jahres“,
   **Lesart**). Die Sperre wird nicht auf einen Werktag verschoben (Art 5 EuFrÜb betrifft Fristen, vor deren Ablauf eine Handlung vorzunehmen ist, nicht das Verbot einer Handlung; **Lesart**, offen).
+* **Zeitraum:** Die Erklärungsfrist wird nur für Veräußerungen ab dem 1. Jänner 2008 geprüft (Geltungsbeginn der gelesenen
+  Fassung des § 8, `NOR40094082`), die Austrittsfrist nur für eine Kenntnis ab dem 1. Jänner 2000 (vorher zählt das Modell die
+  Tage nicht); sonst `offen` (`erklaerung_vor_fassung_offen`, `aufloesung_vor_2000_offen`).
 * **Entschädigung (§ 8 Abs 2):** In halben Jahresentgelten (`halbeJahresentgelte`): weniger als fünf Jahre zwei halbe (= ein
   volles Jahresentgelt), fünf bis zehn Jahre drei halbe, danach je angefangene fünf Jahre ein halbes mehr. Die Vertragsdauer gibt der
   Aufrufer als vollendete Jahre und die Angabe, ob darüber hinaus noch ein Teil eines weiteren Jahres läuft (`Dauer`). „Fünf- bis
@@ -191,19 +194,22 @@ theorem entschaedigung_beispiel : entschaedigungHalbcent 5432167 ⟨7, false⟩ 
 
 /-- § 8 Abs 1: Ist die Erklärung des Erwerbers, nicht in den Vertrag einzutreten, rechtzeitig? Sie ist es, wenn sie am Tag der Veräußerung oder danach, aber nicht nach Ablauf eines Monats abgegeben wird
     (**Lesart** für Beginn und Zählung). Das rechnerische Ende (`plusMonate`, Klemmregel) rückt, wenn es auf einen Samstag, Sonntag oder Feiertag fällt, auf den nächsten Werktag
-    (`Fristende.Regel.zivilrecht`: § 903 Satz 3 ABGB, Art 5 EuFrÜb); am Karfreitag ist das Ende offen (Wertung `karfreitag`), die Antwort dann `offen`. Vor der Veräußerung `nein`
-    (der Erwerber ist noch nicht Erwerber; **Lesart**). -/
+    (`Fristende.Regel.zivilrecht`: § 903 Satz 3 ABGB, Art 5 EuFrÜb); am Karfreitag ist das Ende offen (Wertung `karfreitag`), die Antwort dann `offen`. Zu einer
+    Erklärung vor der Veräußerung sagt der Text nichts: `offen`. Ebenso `offen` für eine Veräußerung vor dem 1. Jänner 2008: § 8
+    gilt in dieser Fassung erst ab dann, und die Tageszählung rechnet erst ab 2000. -/
 def erklaerungRechtzeitig (karfreitag : Wertung) (veraeusserung erklaerung : Datum) : Wertung :=
-  Wertung.und (Wertung.ofBool (Datum.le veraeusserung erklaerung))
-    ((Regel.zivilrecht.ende (argKalender karfreitag) (Datum.toTag (Datum.plusMonate veraeusserung 1))).rechtzeitig (Datum.toTag erklaerung))
+  if Datum.lt veraeusserung ⟨2008, 1, 1⟩ then .offen
+  else if Datum.le veraeusserung erklaerung then
+    (Regel.zivilrecht.ende (argKalender karfreitag) (Datum.toTag (Datum.plusMonate veraeusserung 1))).rechtzeitig (Datum.toTag erklaerung)
+  else .offen
 
 /-- Grenze: Veräußerung am 31. 1. 2026: Das rechnerische Ende (Klemmregel) ist Samstag, der 28. 2. 2026; die Frist endet daher erst am Montag, 2. 3. 2026 (der 1. 3. ist ein Sonntag):
-    am 28. 2., 1. 3. und 2. 3. rechtzeitig, am 3. 3. nicht mehr. Am Tag der Veräußerung selbst rechtzeitig, am Vortag nicht. Fällt das Ende auf einen Werktag (Veräußerung am 15. 3. 2026, Ende Mittwoch,
+    am 28. 2., 1. 3. und 2. 3. rechtzeitig, am 3. 3. nicht mehr. Am Tag der Veräußerung selbst rechtzeitig, am Vortag offen. Fällt das Ende auf einen Werktag (Veräußerung am 15. 3. 2026, Ende Mittwoch,
     15. 4. 2026), gilt der Tag selbst: am 15. 4. rechtzeitig, am 16. 4. nicht. -/
 theorem erklaerung_grenze :
     erklaerungRechtzeitig .offen ⟨2026, 1, 31⟩ ⟨2026, 2, 28⟩ = .ja ∧ erklaerungRechtzeitig .offen ⟨2026, 1, 31⟩ ⟨2026, 3, 1⟩ = .ja ∧
     erklaerungRechtzeitig .offen ⟨2026, 1, 31⟩ ⟨2026, 3, 2⟩ = .ja ∧ erklaerungRechtzeitig .offen ⟨2026, 1, 31⟩ ⟨2026, 3, 3⟩ = .nein ∧
-    erklaerungRechtzeitig .offen ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ = .ja ∧ erklaerungRechtzeitig .offen ⟨2026, 1, 31⟩ ⟨2026, 1, 30⟩ = .nein ∧
+    erklaerungRechtzeitig .offen ⟨2026, 1, 31⟩ ⟨2026, 1, 31⟩ = .ja ∧ erklaerungRechtzeitig .offen ⟨2026, 1, 31⟩ ⟨2026, 1, 30⟩ = .offen ∧
     erklaerungRechtzeitig .offen ⟨2026, 3, 15⟩ ⟨2026, 4, 15⟩ = .ja ∧ erklaerungRechtzeitig .offen ⟨2026, 3, 15⟩ ⟨2026, 4, 16⟩ = .nein := by
   decide +kernel
 
@@ -213,6 +219,13 @@ theorem erklaerung_karfreitag :
     erklaerungRechtzeitig .offen ⟨2027, 2, 26⟩ ⟨2027, 3, 26⟩ = .ja ∧ erklaerungRechtzeitig .offen ⟨2027, 2, 26⟩ ⟨2027, 3, 27⟩ = .offen ∧
     erklaerungRechtzeitig .ja ⟨2027, 2, 26⟩ ⟨2027, 3, 27⟩ = .ja ∧ erklaerungRechtzeitig .nein ⟨2027, 2, 26⟩ ⟨2027, 3, 27⟩ = .nein ∧
     erklaerungRechtzeitig .offen ⟨2027, 2, 26⟩ ⟨2027, 3, 31⟩ = .nein := by
+  decide +kernel
+
+/-- Zeitraum: Eine Veräußerung am 31. 12. 2007 rechnet das Modell nicht (Fassung des § 8 ab 1. 1. 2008; auch 1995 nicht), am 1. 1. 2008
+    schon: Der Monat endet am Freitag, 1. 2. 2008. -/
+theorem erklaerung_vor_fassung_offen :
+    erklaerungRechtzeitig .offen ⟨2007, 12, 31⟩ ⟨2008, 1, 15⟩ = .offen ∧ erklaerungRechtzeitig .offen ⟨1995, 1, 1⟩ ⟨1996, 1, 15⟩ = .offen ∧
+    erklaerungRechtzeitig .offen ⟨2008, 1, 1⟩ ⟨2008, 2, 1⟩ = .ja ∧ erklaerungRechtzeitig .offen ⟨2008, 1, 1⟩ ⟨2008, 2, 4⟩ = .nein := by
   decide +kernel
 
 /-- Verhalten des Erwerbers nach der Veräußerung. -/
@@ -231,7 +244,7 @@ inductive Folge where
   | entschaedigungsanspruch
   /-- § 8 Abs 3: Der Erwerber kann den Vertrag bis zum angegebenen Tag (einschließlich) nicht kündigen. -/
   | kuendigungssperre (bisEinschliesslich : Datum)
-  /-- Ob die Ablehnung rechtzeitig war, ist offen (Karfreitag als Fristende): entweder der Entschädigungsanspruch, oder die Sperre bis zum angegebenen Tag (einschließlich). -/
+  /-- Ob die Ablehnung rechtzeitig war, ist offen (Karfreitag als Fristende, oder Erklärung vor der Veräußerung): entweder der Entschädigungsanspruch, oder die Sperre bis zum angegebenen Tag (einschließlich). -/
   | offen (sperreFallsVerspaetetBis : Datum)
   deriving DecidableEq, Repr
 
@@ -260,7 +273,8 @@ theorem folge_ausgaenge :
     folge .offen ⟨2026, 3, 15⟩ (.lehnt_ab ⟨2026, 4, 16⟩) = .kuendigungssperre ⟨2027, 3, 15⟩ ∧
     folge .offen ⟨2026, 3, 15⟩ .tritt_ein = .kuendigungssperre ⟨2027, 3, 15⟩ ∧
     folge .offen ⟨2026, 3, 15⟩ .schweigt = .kuendigungssperre ⟨2027, 3, 15⟩ ∧
-    folge .offen ⟨2027, 2, 26⟩ (.lehnt_ab ⟨2027, 3, 27⟩) = .offen ⟨2028, 2, 26⟩ := by decide +kernel
+    folge .offen ⟨2027, 2, 26⟩ (.lehnt_ab ⟨2027, 3, 27⟩) = .offen ⟨2028, 2, 26⟩ ∧
+    folge .offen ⟨2026, 3, 15⟩ (.lehnt_ab ⟨2026, 3, 14⟩) = .offen ⟨2027, 3, 15⟩ := by decide +kernel
 
 /-- Die verspätete Ablehnung wirkt wie Schweigen (für alle Daten, an denen die Erklärung nicht rechtzeitig ist). -/
 theorem verspaetet_ist_sperre (k : Wertung) (v e : Datum) (h : erklaerungRechtzeitig k v e = .nein) :
@@ -303,9 +317,11 @@ theorem anrechnung_beispiel : nachAnrechnungHalbcent 16296501 6000000 = 4296501 
 
 /-- Rechtzeitigkeit der Lösungserklärung: bis einen Monat nach dem Tag der Kenntnis (`plusMonate`, Klemmregel, **Lesart**); das rechnerische Ende rückt, wenn es auf einen Samstag, Sonntag
     oder Feiertag fällt, auf den nächsten Werktag (`Fristende.Regel.zivilrecht`, wie bei § 8 Abs 1); am Karfreitag ist es offen. `kenntnis` ist der Tag, an dem der Redakteur Kenntnis erlangt haben mußte.
-    Eine Erklärung **vor** diesem Tag ist weder rechtzeitig noch verspätet, der Text sagt dazu nichts (der Redakteur kann früher tatsächlich Kenntnis gehabt haben): `offen`. -/
+    Eine Erklärung **vor** diesem Tag ist weder rechtzeitig noch verspätet, der Text sagt dazu nichts (der Redakteur kann früher tatsächlich Kenntnis gehabt haben): `offen`.
+    Bei Kenntnis vor dem 1. Jänner 2000 rechnet die Tageszählung nicht: `offen`. -/
 def aufloesungRechtzeitig (karfreitag : Wertung) (kenntnis erklaerung : Datum) : Wertung :=
-  if Datum.le kenntnis erklaerung then
+  if Datum.lt kenntnis ⟨2000, 1, 1⟩ then .offen
+  else if Datum.le kenntnis erklaerung then
     (Regel.zivilrecht.ende (argKalender karfreitag) (Datum.toTag (Datum.plusMonate kenntnis 1))).rechtzeitig (Datum.toTag erklaerung)
   else .offen
 
@@ -341,6 +357,12 @@ theorem aufloesung_grenze :
     aufloesungRechtzeitig .offen ⟨2026, 11, 5⟩ ⟨2026, 12, 5⟩ = .ja ∧ aufloesungRechtzeitig .offen ⟨2026, 11, 5⟩ ⟨2026, 12, 7⟩ = .ja ∧
     aufloesungRechtzeitig .offen ⟨2026, 11, 5⟩ ⟨2026, 12, 8⟩ = .nein ∧
     aufloesungRechtzeitig .offen ⟨2027, 2, 26⟩ ⟨2027, 3, 26⟩ = .ja ∧ aufloesungRechtzeitig .offen ⟨2027, 2, 26⟩ ⟨2027, 3, 27⟩ = .offen := by
+  decide +kernel
+
+/-- Zeitraum der Lösungserklärung: bei Kenntnis am 31. 12. 1999 keine Rechnung, ab dem 1. 1. 2000 schon (Ende Dienstag, 1. 2. 2000). -/
+theorem aufloesung_vor_2000_offen :
+    aufloesungRechtzeitig .offen ⟨1999, 12, 31⟩ ⟨2000, 1, 3⟩ = .offen ∧
+    aufloesungRechtzeitig .offen ⟨2000, 1, 1⟩ ⟨2000, 2, 1⟩ = .ja ∧ aufloesungRechtzeitig .offen ⟨2000, 1, 1⟩ ⟨2000, 2, 2⟩ = .nein := by
   decide +kernel
 
 /-- Ausgänge: bei entschiedenen Wertungen und gewahrter Frist `ja`, bei einer verneinten Wertung `nein`, bei offener `offen`. -/

@@ -52,13 +52,14 @@ Abfragen `ris.py judikatur "KatFG 1996" --gericht Vwgh --text` (5 Treffer, alle 
 ## Lesarten
 
 * **Lesart 1 (Rundung):** Das Gesetz sagt nichts über die Rundung der Teilbeträge. Das Modell rundet jeden Teilbetrag auf volle Cent ab; die Summe der Teilbeträge liegt dann höchstens 5 Cent unter
-  der Verteilungsbasis (`teile_summe_grenzen`).
+  der Verteilungsbasis (`teile_summe_grenzen`; Unterschied zur kaufmännischen Rundung: `lesart_rundung_unterscheidet`).
 * **Lesart 2 (Mittel unter dem Vorwegabzug):** Der Einleitungssatz nimmt „10 Millionen Euro jährlich“ von den Mitteln aus. Reichen die Mittel eines Jahres dafür nicht, sagt der Wortlaut nichts; das Modell setzt
   die Verteilungsbasis auf 0 (`basis_null_wenn_unter_abzug`).
 * **Lesart 3 (Frost, Dürre, Sturm, Regen):** § 3 Z 1 nennt Frost, Dürre und starke Regenfälle nicht in der Liste der Ursachen; § 3 Z 3 lit a verweist für die „außergewöhnlichen Schäden“ auf Z 1, nennt diese
   Ursachen aber im Satz über die Versicherbarkeit. Ob sie dem Grunde nach unter Z 1 fallen, entscheidet das Modell nicht (`Anerkennung.offen`). Steht bei einem Schaden an landwirtschaftlichen Kulturen mit einer dieser Ursachen die Versicherbarkeit fest, ist er in jedem Fall nicht
   anzuerkennen (`versicherbar_schlaegt_offen`).
-* **Lesart 4 (Orkan):** Die Liste in Z 1 nennt „Orkan“, der Versicherbarkeitssatz „Stürme“. Das Modell zählt den Orkan als Sturm (`inVersicherbarkeitsSatz`).
+* **Lesart 4 (Orkan):** Die Liste in Z 1 nennt „Orkan“, der Versicherbarkeitssatz „Stürme“. Das Modell zählt den Orkan als Sturm (`inVersicherbarkeitsSatz`;
+  Unterschied: `lesart_orkan_unterscheidet_gdw`).
 
 ## Befunde
 
@@ -67,12 +68,13 @@ Abfragen `ris.py judikatur "KatFG 1996" --gericht Vwgh --text` (5 Treffer, alle 
 * **Es wird nie mehr verteilt als die Basis, und höchstens 5 Cent bleiben übrig (`teile_summe_grenzen`),** und der Vorwegabzug ändert den Anteil des einzelnen Zwecks nicht, nur die Basis (`basis_abzug_2022`).
 * **Der Bundeszuschuss zu einer Landesbeihilfe liegt genau bei 60 vH (`zuschuss_grenze_scharf`):** 60 000 Cent bei 100 000 Cent Beihilfe sind zulässig, 60 001 nicht.
 * **Versicherbare Hagel- und Frostschäden sind nicht anzuerkennen, auch wenn die Ursache in der Liste des Z 1 steht (`hagel_versicherbar_nein_anerkennbar`, nur bei Schäden an landwirtschaftlichen Kulturen und festgestellter Versicherbarkeit):** Der Wortlaut der Klausel hängt an „soweit versicherbar“, einer Tatsache,
-  zu der das Land Stellung nimmt; das Modell führt sie als `Wertung`.
+  zu der das Land Stellung nimmt; das Modell führt sie als `Wertung` (ganz versicherbar) und rechnet den
+  teilweise versicherbaren Schaden mit `nachVersicherbarkeitCent` („soweit“).
 
 ## Nicht modelliert
 
 * Die Verwendung innerhalb der Zwecke (Z 3 lit a bis p, Z 4 lit a bis p mit den Einzelwidmungen und Höchstbeträgen aus den Jahren 2001 bis 2018), die Abwicklung durch Richtlinien und der Anteil der Länder
-  an den Beihilfen („soweit“-Rechnung bei teilweiser Versicherbarkeit).
+  an den Beihilfen.
 * Die Aufbringung der Mittel nach § 2 (Anteile an Einkommen- und Körperschaftsteuer nach dem Finanzausgleichsgesetz) und die Aufstockungsbeträge (§ 3a): Sie bestimmen die Höhe der Mittel, die als Eingabe kommt.
 * Was ein „außergewöhnlicher Schaden“ ist und wann ein Schaden „versicherbar“ war: Das sind Wertungen (Parameter), keine Rechenregel.
 * Der Fall des Jahres vor 2008 (anderer Einleitungssatz) und die Fassungen vor 2002.
@@ -301,7 +303,8 @@ inductive Anerkennung where
   deriving DecidableEq, Repr
 
 /-- Die Anerkennbarkeit dem Grunde nach, **§ 3 Z 3 lit a in Verbindung mit Z 1 KatFG**. `kultur` sagt, ob es ein Schaden an landwirtschaftlichen Kulturen ist; `versicherbar` ist die Stellungnahme des Landes zur
-    Versicherbarkeit (Wertung); `aussergewoehnlich` ist die Wertung „außergewöhnlicher Schaden“. Feststehende Ausschlüsse gehen offenen Wertungen vor. -/
+    Versicherbarkeit (Wertung; `ja` heißt: der ganze Schaden war versicherbar. War er nur zum Teil versicherbar, rechnet
+    `nachVersicherbarkeitCent` den Rest, und für diesen Rest ist `nein` einzugeben); `aussergewoehnlich` ist die Wertung „außergewöhnlicher Schaden“. Feststehende Ausschlüsse gehen offenen Wertungen vor. -/
 def anerkennung (u : Ursache) (kultur : Bool) (versicherbar aussergewoehnlich : Wertung) : Anerkennung :=
   if kultur && inVersicherbarkeitsSatz u && versicherbar == .ja then .nichtAnzuerkennen
   else if u == .sonstige then .ursacheNichtGenannt
@@ -348,5 +351,63 @@ theorem hagel_versicherbar_nein_anerkennbar :
     anerkennung .frost true .ja .ja = .nichtAnzuerkennen ∧
     anerkennung .hochwasser false .nein .offen = .offen ∧
     anerkennung .orkan true .ja .ja = .nichtAnzuerkennen ∧ anerkennung .orkan true .nein .ja = .anerkennbar := by decide
+
+/-! ## Lesarten an Beispielen -/
+
+/-- Gegenlesart zu Lesart 1: kaufmännisch gerundeter Teilbetrag. -/
+def teilKaufmaennisch (jahr mittel : Nat) (z : Zweck) : Option Nat :=
+  match basis jahr mittel, anteil jahr z with
+  | some b, some a => some ((b * a + 5000) / 10000)
+  | _, _ => none
+
+/-- **Lesart 1, Unterschied am Beispiel:** Bei einer Basis von 150 Cent ist der Anteil des Bundes (1,23 vH) 1,845 Cent; das Modell
+    rundet auf 1 Cent ab, kaufmännische Rundung gäbe 2 Cent. -/
+theorem lesart_rundung_unterscheidet :
+    teil 2024 (3000000000 + 150) .schaedenBund = some 1 ∧
+    teilKaufmaennisch 2024 (3000000000 + 150) .schaedenBund = some 2 := by decide
+
+/-- Gegenlesart zu Lesart 4: Ein Orkan ist kein „Sturm“ des Versicherbarkeitssatzes. -/
+def inVersicherbarkeitsSatzOhneOrkan : Ursache → Bool
+  | .orkan => false
+  | u => inVersicherbarkeitsSatz u
+
+/-- **Lesart 4, Unterschied:** Die beiden Lesarten gehen genau beim Orkan auseinander; dort schließt das Modell den versicherbaren
+    Kulturschaden aus. -/
+theorem lesart_orkan_unterscheidet_gdw (u : Ursache) :
+    (inVersicherbarkeitsSatz u ≠ inVersicherbarkeitsSatzOhneOrkan u ↔ u = .orkan) ∧
+    anerkennung .orkan true .ja .ja = .nichtAnzuerkennen := by
+  cases u <;> decide
+
+/-! ## „soweit sie versicherbar gewesen sind“ -/
+
+/-- § 3 Z 3 lit a, Versicherbarkeitssatz: Der Ausschluss reicht nur, **soweit** der Schaden versicherbar war. Vom Schaden (Cent) bleibt
+    nach diesem Satz der nicht versicherbar gewesene Teil; das gilt nur für landwirtschaftliche Kulturen und die dort genannten
+    Ursachen. Die übrigen Voraussetzungen der Anerkennung prüft `anerkennung`. Ein versicherbarer Teil, der größer ist als der Schaden,
+    ist eine unmögliche Eingabe und gibt kein Ergebnis. -/
+def nachVersicherbarkeitCent (u : Ursache) (kultur : Bool) (schadenCent versicherbarCent : Nat) : Option Nat :=
+  if schadenCent < versicherbarCent then none
+  else some (if kultur && inVersicherbarkeitsSatz u then schadenCent - versicherbarCent else schadenCent)
+
+/-- **Satz:** Nie mehr als der Schaden; ohne Kultur bleibt er ganz. -/
+theorem nachVersicherbarkeit_grenzen (u : Ursache) (k : Bool) (s v : Nat) (h : v ≤ s) :
+    (∃ r, nachVersicherbarkeitCent u k s v = some r ∧ r ≤ s) ∧ nachVersicherbarkeitCent u false s v = some s := by
+  unfold nachVersicherbarkeitCent
+  simp only [Nat.not_lt.mpr h, ↓reduceIte]
+  refine ⟨⟨_, rfl, ?_⟩, by simp⟩
+  split <;> omega
+
+/-- **Teilweise versicherbar:** Von 10 000 Euro Hagelschaden an Kulturen waren 6 000 Euro versicherbar: 4 000 Euro bleiben; beim
+    Hochwasser im Wohnhaus bleibt alles, ebenso bei Kulturen mit einer Ursache außerhalb des Versicherbarkeitssatzes. -/
+theorem nachVersicherbarkeit_beispiel :
+    nachVersicherbarkeitCent .hagel true 1000000 600000 = some 400000 ∧ nachVersicherbarkeitCent .hochwasser false 1000000 600000 = some 1000000 ∧
+    nachVersicherbarkeitCent .hochwasser true 1000000 600000 = some 1000000 ∧
+    nachVersicherbarkeitCent .orkan true 1000000 600000 = some 400000 := by
+  decide
+
+/-- **Grenze der unmöglichen Eingabe:** Der ganze Schaden versicherbar gibt null Cent, ein Cent mehr gibt kein Ergebnis. -/
+theorem nachVersicherbarkeit_unmoeglich :
+    nachVersicherbarkeitCent .hagel true 1000000 1000000 = some 0 ∧ nachVersicherbarkeitCent .hagel true 1000000 1000001 = none ∧
+    nachVersicherbarkeitCent .hochwasser false 1000000 1000001 = none := by
+  decide
 
 end AustrianLawLean.KatFG.Verteilung
