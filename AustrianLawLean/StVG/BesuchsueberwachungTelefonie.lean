@@ -1,6 +1,7 @@
 import AustrianLawLean.StVG.Geltung
 import AustrianLawLean.StVG.PflichtenGefangener
 import AustrianLawLean.StVG.Briefverkehr
+import AustrianLawLean.StVG.PaketeUndBesuche
 
 /-!
 # Überwachung der Besuche und Telefonie (§§ 95, 96 und 96a StVG)
@@ -35,7 +36,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter der Norm § 95, § 96 und § 96
 ## Spannungen
 
 ### Besuche der geschützten Stellen außerhalb der Besuchszeiten
-§ 96 Abs 1 lässt diese Besuche ‚auch außerhalb der im § 93 Abs. 1 genannten Zeitabstände während der Amtsstunden‘ zu. § 94 Abs 1 Satz 1 erlaubt Besuche außerhalb der Besuchszeiten nur in den Fällen des § 93 Abs 2 (Modul zu den §§ 93 und 94). Lesart A: § 96 Abs 1 ist die besondere Regel, die ganze Amtszeit steht offen. Lesart B: § 96 Abs 1 befreit nur von den Zeitabständen, nicht von den Besuchszeiten. Liegen die Amtsstunden außerhalb der Besuchszeiten, gibt das Modell ‚offen‘ aus.
+§ 96 Abs 1 lässt diese Besuche ‚auch außerhalb der im § 93 Abs. 1 genannten Zeitabstände während der Amtsstunden‘ zu. § 94 Abs 1 Satz 1 erlaubt Besuche außerhalb der Besuchszeiten nur in den Fällen des § 93 Abs 2 (Modul zu den §§ 93 und 94). Lesart A: § 96 Abs 1 ist die besondere Regel, die ganze Amtszeit steht offen. Lesart B: § 96 Abs 1 befreit nur von den Zeitabständen, nicht von den Besuchszeiten. Liegen die Amtsstunden außerhalb der Besuchszeiten, gibt das Modell ‚offen‘ aus. Außerhalb der Amtsstunden sagt § 96 Abs 1 nichts, weil die Bestimmung nur erweitert (‚auch‘): Das Modell gibt ‚nicht geregelt‘ aus. Für diese Zeit gilt § 94 Abs 1 weiter (Besuche während der Besuchszeiten, etwa am Abend; außerhalb davon `PaketeUndBesuche.besuchAusserhalbDerZeiten`).
 
 ## Befunde
 
@@ -76,7 +77,7 @@ def istGeschuetzt : Gruppe → Bool
 
 /-! ## § 95: Besuche -/
 
-/-- § 95 Satz 2 und § 96 Abs 2 Satz 1: Darf beim Besuch der Gesprächsinhalt mitverfolgt werden? Bei den geschützten Stellen nein; sonst ja, soweit dieses Gesetz nichts anderes bestimmt.
+/-- § 95 Satz 2 und § 96 Abs 2 Satz 1: Darf beim Besuch der Gesprächsinhalt mitverfolgt werden? Bei den geschützten Stellen nein; sonst ja, soweit dieses Gesetz nichts anderes bestimmt. ‚Besteht‘ heißt nur, dass sich die Überwachung auf den Inhalt erstrecken darf; sie ‚soll sich jedoch auf Stichproben beschränken‘. Diese Schranke rechnet die Funktion nicht.
 @key p95/t1/satz2
 @key p96/abs2/satz1 -/
 def gespraechsinhaltUeberwachbar (gegenueber : Gruppe) (andereBestimmung : Wertung) : Folge :=
@@ -103,21 +104,20 @@ def besuchAbzubrechen (verstoss wiederholung ernst : Wertung) : Folge :=
 
 /-! ## § 96: Vertreter öffentlicher Stellen, Betreuungsstellen, Rechtsbeistände -/
 
-/-- § 96 Abs 1: Besuche dieser Stellen sind auch außerhalb der Zeitabstände des § 93 Abs 1 während der Amtsstunden zu gestatten. Für andere Besucher sagt die Bestimmung nichts.
+/-- § 96 Abs 1: Besuche dieser Stellen sind auch außerhalb der Zeitabstände des § 93 Abs 1 während der Amtsstunden zu gestatten. Außerhalb der Amtsstunden und für andere Besucher sagt die Bestimmung nichts.
 @key p96/abs1 -/
 def besuchAusserhalbAbstaende (gegenueber : Gruppe) (waehrendAmtsstunden : Bool) : Folge :=
-  if istGeschuetzt gegenueber then Folge.wenn (Wertung.ofBool waehrendAmtsstunden) else .nichtGeregelt
+  if istGeschuetzt gegenueber && waehrendAmtsstunden then .besteht else .nichtGeregelt
 
 /-- § 96 Abs 2 Satz 2: Mitgebrachte Schriftstücke dieser Besucher dürfen inhaltlich nur in den Fällen des § 90b Abs 3 Z 2 lit b und c überprüft werden (Gefahr für die Sicherheit der Anstalt oder Straftat bzw. deren Vorbereitung).
 @key p96/abs2/satz2 -/
 def schriftstueckePruefbar (gegenueber : Gruppe) (gefahrFuerSicherheit straftatOderVorbereitung : Wertung) : Folge :=
   if istGeschuetzt gegenueber then Folge.nurWenn (Wertung.oder gefahrFuerSicherheit straftatOderVorbereitung) else .nichtGeregelt
 
-/-- § 96 Abs 1 und § 94 Abs 1 Satz 1: Findet der Besuch einer geschützten Stelle in den Amtsstunden statt, aber außerhalb der Besuchszeiten, hängt es an der Lesart (siehe Spannungen).
+/-- § 96 Abs 1 und § 94 Abs 1 Satz 1: Findet der Besuch einer geschützten Stelle in den Amtsstunden statt, aber außerhalb der Besuchszeiten, hängt es an der Lesart (siehe Spannungen). Außerhalb der Amtsstunden ist aus § 96 Abs 1 nichts geregelt; § 94 Abs 1 gilt weiter.
 @key p96/abs1 -/
 def besuchGeschuetzterStelleZurZeit (gegenueber : Gruppe) (waehrendAmtsstunden waehrendBesuchszeit : Bool) : Folge :=
-  if !istGeschuetzt gegenueber then .nichtGeregelt
-  else if !waehrendAmtsstunden then .ausgeschlossen
+  if !istGeschuetzt gegenueber || !waehrendAmtsstunden then .nichtGeregelt
   else if waehrendBesuchszeit then .besteht else .offen
 
 /-! ## § 96a: Sprach- und Videotelefonie -/
@@ -168,10 +168,13 @@ theorem stvgTelefonieGrenzen :
       ∧ telefonieZuErmoeglichen ⟨2026, 11, 1⟩ true .nein = some .besteht ∧ telefonieZuErmoeglichen ⟨1993, 12, 31⟩ false .ja = none := by
   decide
 
-/-- § 96 Abs 1: Amtsstunden innerhalb der Besuchszeiten: ja; außerhalb der Besuchszeiten offen; außerhalb der Amtsstunden nicht aus dieser Bestimmung. -/
+/-- § 96 Abs 1, § 94 Abs 1: In den Amtsstunden und in der Besuchszeit: ja; in den Amtsstunden außerhalb der Besuchszeit offen. Außerhalb der Amtsstunden regelt § 96 Abs 1 nichts: Der Besuch am Abend während der Besuchszeit richtet sich nach § 94 Abs 1, außerhalb beider greift dessen Schranke. -/
 theorem stvgBesuchAmtsstundenUndBesuchszeiten :
     besuchGeschuetzterStelleZurZeit .rechtsbeistand true true = .besteht ∧ besuchGeschuetzterStelleZurZeit .rechtsbeistand true false = .offen
-      ∧ besuchGeschuetzterStelleZurZeit .betreuungsstelle false true = .ausgeschlossen ∧ besuchGeschuetzterStelleZurZeit .sonstige true true = .nichtGeregelt := by
+      ∧ besuchGeschuetzterStelleZurZeit .rechtsbeistand false true = .nichtGeregelt
+      ∧ besuchGeschuetzterStelleZurZeit .betreuungsstelle false false = .nichtGeregelt
+      ∧ PaketeUndBesuche.besuchAusserhalbDerZeiten false false = .ausgeschlossen
+      ∧ besuchGeschuetzterStelleZurZeit .sonstige true true = .nichtGeregelt := by
   decide
 
 /-- § 95 Sätze 3 bis 6: Beiziehung, Absehen vom Dolmetscher, Abmahnung und Abbruch. -/
@@ -182,7 +185,7 @@ theorem stvgBesuchAbmahnungAbbruch :
       ∧ abzumahnen .ja .ja = .besteht ∧ abzumahnen .nein .ja = .ausgeschlossen
       ∧ besuchAbzubrechen .ja .ja .nein = .besteht ∧ besuchAbzubrechen .ja .nein .ja = .besteht
       ∧ besuchAbzubrechen .ja .nein .nein = .ausgeschlossen
-      ∧ besuchAusserhalbAbstaende .rechtsbeistand true = .besteht ∧ besuchAusserhalbAbstaende .rechtsbeistand false = .ausgeschlossen
+      ∧ besuchAusserhalbAbstaende .rechtsbeistand true = .besteht ∧ besuchAusserhalbAbstaende .rechtsbeistand false = .nichtGeregelt
       ∧ besuchAusserhalbAbstaende .sonstige true = .nichtGeregelt := by
   decide
 

@@ -90,7 +90,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 119, § 121 und �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 119 bis 121a StVG (Ansuchen, Beschwerde, Frist, Zuständigkeit, Gericht) | `stvgBeschwerdefristWochenende`, `stvgBeschwerdefristAusfertigung`, `stvgBeschwerdeberechtigung`, `stvgEinbringung`, `stvgBeschwerdeStichtage`, `stvgBeschwerdeGrenzfaelle`
+-- Modultabelle: §§ 119 bis 121a StVG (Ansuchen, Beschwerde, Frist, Zuständigkeit, Gericht) | `stvgBeschwerdefristWochenende`, `stvgBeschwerdefristAusfertigung`, `stvgBeschwerdeberechtigung`, `stvgEinspruchsfrist`, `stvgEinbringung`, `stvgBeschwerdeStichtage`, `stvgBeschwerdeGrenzfaelle`
 
 namespace AustrianLawLean.StVG.Beschwerde
 
@@ -107,10 +107,13 @@ def standP121a : Datum := ⟨2014, 1, 1⟩
 
 /-! ## § 119: Ansuchen -/
 
-/-- § 119 Satz 1: Recht auf Ansuchen über den die eigene Person betreffenden Vollzug, in angemessener Form, mündlich oder schriftlich.
+/-- § 119 Satz 1: Recht auf Ansuchen über den die eigene Person betreffenden Vollzug, in angemessener Form, mündlich oder schriftlich. Zu Ansuchen, die nicht den eigenen Vollzug betreffen, sagt der Satz nichts.
 @key p119/t1/satz1 -/
 def ansuchenBerechtigt (tag : Datum) (betrifftEigenenVollzug angemesseneForm : Wertung) : Option Folge :=
-  (fassungAb standP119 standP119 tag).map fun _ => Folge.wenn (Wertung.und betrifftEigenenVollzug angemesseneForm)
+  (fassungAb standP119 standP119 tag).map fun _ =>
+    match betrifftEigenenVollzug with
+    | .nein => .nichtGeregelt
+    | _ => Folge.wenn (Wertung.und betrifftEigenenVollzug angemesseneForm)
 
 /-- An wen sich das Ansuchen richtet. -/
 inductive Adressat where
@@ -209,6 +212,17 @@ def einbringungsformGenuegt (schriftlich muendlichZurFestgesetztenZeit beimZusta
 def aufschiebendeWirkungZuerkennbar (anstaltsleiterOderBeschwerdegericht : Bool) (zwingendeOeffentlicheInteressen unverhaeltnismaessigerNachteil : Wertung) : Folge :=
   Folge.nurWenn (Wertung.und (Wertung.ofBool anstaltsleiterOderBeschwerdegericht)
     (Wertung.und (Wertung.nicht zwingendeOeffentlicheInteressen) unverhaeltnismaessigerNachteil))
+
+/-! ## § 116a: Einspruch gegen die Ordnungsstrafverfügung -/
+
+/-- § 116a Abs 3 Satz 2 bis 4 und Abs 4 mit § 120 Abs 2 Satz 1 und 4 sinngemäß: Einspruch spätestens am vierzehnten Tag nach der nachweislichen Aushändigung (als Zustellung gelesen), nicht mehr nach ausdrücklichem Verzicht.
+Fällt der letzte Tag auf einen freien Tag, ist die Folge in der Spanne der beiden Lesarten ‚offen‘. Die Form (§ 120 Abs 2 Satz 5) rechnet `einbringungsformGenuegt` und ist hier als eingehalten angenommen. `tag` ist der Tag, nach dessen Recht gerechnet wird; die Frist braucht eine Aushändigung ab 1. Jänner 2014.
+@key p116a/abs3/satz3 -/
+def einspruchNachFrist (k : Fristende.Fristkalender) (tag : Datum) (einspruchErhoben : Wertung) (aushaendigungTag einspruchTag : Nat)
+    (ausdruecklichVerzichtet : Bool) : Option Ordnungsstrafverfahren.NachEinspruch :=
+  (beschwerdefristEnde k (.zugestellt aushaendigungTag)).bind fun ende =>
+    Ordnungsstrafverfahren.einspruchsFolge tag einspruchErhoben
+      (Wertung.und (rechtzeitig ende einspruchTag) (Wertung.nicht (Wertung.ofBool ausdruecklichVerzichtet)))
 
 /-! ## § 121: Entscheidung -/
 
@@ -350,6 +364,18 @@ theorem stvgBeschwerdefristAusfertigung :
       ∧ beschwerdeOhneEntscheidungRechtzeitig kalender (t 2013 12 31) (t 2014 1 2) .nein = none := by
   decide +kernel
 
+/-- § 116a Abs 3 und 4: Ausgehändigt am Montag, 4. Jänner 2027, ist der Einspruch bis 18. Jänner rechtzeitig. Ausgehändigt am 11. Dezember 2026, fällt der vierzehnte Tag auf den 25. Dezember (Feiertag): am Montag, 28. Dezember, hängt es an der Lesart, am 29. ist er verspätet. -/
+theorem stvgEinspruchsfrist :
+    einspruchNachFrist kalender ⟨2027, 1, 18⟩ .ja (t 2027 1 4) (t 2027 1 18) false = some .ordnungsstrafverfahrenEinleiten
+      ∧ einspruchNachFrist kalender ⟨2027, 1, 19⟩ .ja (t 2027 1 4) (t 2027 1 19) false = some .verfuegungVollziehen
+      ∧ einspruchNachFrist kalender ⟨2027, 1, 18⟩ .nein (t 2027 1 4) (t 2027 1 18) false = some .verfuegungVollziehen
+      ∧ einspruchNachFrist kalender ⟨2027, 1, 18⟩ .ja (t 2027 1 4) (t 2027 1 5) true = some .verfuegungVollziehen
+      ∧ einspruchNachFrist kalender ⟨2026, 12, 29⟩ .ja (t 2026 12 11) (t 2026 12 25) false = some .ordnungsstrafverfahrenEinleiten
+      ∧ einspruchNachFrist kalender ⟨2026, 12, 29⟩ .ja (t 2026 12 11) (t 2026 12 28) false = some .offen
+      ∧ einspruchNachFrist kalender ⟨2026, 12, 29⟩ .ja (t 2026 12 11) (t 2026 12 29) false = some .verfuegungVollziehen
+      ∧ einspruchNachFrist kalender ⟨2027, 1, 1⟩ .ja (t 2013 12 31) (t 2014 1 2) false = none := by
+  decide +kernel
+
 /-- § 119, § 120 Abs 1 und Abs 3, § 121 Abs 1: Berechtigung, Inhalt, Zuständigkeit. -/
 theorem stvgBeschwerdeberechtigung :
     beschwerdeNachParagraph120 ⟨2026, 12, 23⟩ .ja false = some .besteht ∧ beschwerdeNachParagraph120 ⟨2026, 12, 23⟩ .ja true = some .ausgeschlossen
@@ -363,7 +389,10 @@ theorem stvgBeschwerdeberechtigung :
       ∧ entscheider ⟨2026, 12, 23⟩ .anstaltsleiter false = some .vollzugsgericht
       ∧ entscheider ⟨2026, 12, 23⟩ .anstaltsleiter true = some .anstaltsleiter
       ∧ ansuchenAn ⟨2026, 12, 23⟩ true = some .naechstErreichbarerBediensteter
-      ∧ ansuchenBerechtigt ⟨2026, 12, 23⟩ .ja .nein = some .ausgeschlossen := by
+      ∧ ansuchenBerechtigt ⟨2026, 12, 23⟩ .ja .nein = some .ausgeschlossen
+      ∧ ansuchenBerechtigt ⟨2026, 12, 23⟩ .ja .ja = some .besteht
+      ∧ ansuchenBerechtigt ⟨2026, 12, 23⟩ .nein .ja = some .nichtGeregelt
+      ∧ ansuchenBerechtigt ⟨2026, 12, 23⟩ .offen .ja = some .offen := by
   decide +kernel
 
 /-- §§ 121 Abs 2 bis 5 und 121a: Verfahren, sechs Wochen, Einbringung. -/

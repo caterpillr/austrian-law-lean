@@ -79,7 +79,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 116 StVG (4 Recht
 
 * @nicht-modelliert p116/abs1/satz3: Die Zuständigkeit bleibt bei Überstellung während des Verfahrens; kein eigenes Merkmal.
 * @nicht-modelliert p116/abs4/satz5: Vermerk im Personalakt.
-* Der Beschwerdeweg (§ 120) und die Berechnung der Einspruchsfrist stehen im Beschwerde-Modul; `einspruchsFolge` nimmt die Rechtzeitigkeit entgegen.
+* Der Beschwerdeweg (§ 120) steht im Beschwerde-Modul, ebenso die Einspruchsfrist nach § 116a Abs 3 Satz 3 (`Beschwerde.einspruchNachFrist`); `einspruchsFolge` nimmt die Rechtzeitigkeit entgegen.
 * § 108 Abs 4 (Voraussetzungen der Ordnungsstrafverfügung) rechnet das Modul `StVG.Ordnungswidrigkeit`.
 
 Keine Rechtsauskunft. Siehe README.
@@ -281,9 +281,8 @@ inductive NachEinspruch where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 116a Abs 3 Satz 2 und 4, Abs 4: Bei rechtzeitigem Einspruch ist das Verfahren nach § 116 einzuleiten; ohne oder verspäteten Einspruch ist die Verfügung zu vollziehen.
+/-- § 116a Abs 3 Satz 2 und 4, Abs 4: Bei rechtzeitigem Einspruch ist das Verfahren nach § 116 einzuleiten; ohne oder verspäteten Einspruch ist die Verfügung zu vollziehen. Die Frist rechnet `Beschwerde.einspruchNachFrist`.
 @key p116a/abs3/satz2
-@key p116a/abs3/satz3
 @key p116a/abs3/satz4
 @key p116a/abs4 -/
 def einspruchsFolge (tag : Datum) (einspruchErhoben rechtzeitig : Wertung) : Option NachEinspruch :=

@@ -115,9 +115,9 @@ def aufzeichnungZulaessig (tag : Datum) (grundNachAbs1 : Wertung) (ort : Ort) : 
   (fassungAb standP102b standP102b tag).map fun _ =>
     if aufzeichnungsOrt ort then Folge.nurWenn grundNachAbs1 else .ausgeschlossen
 
-/-- § 102b Abs 2 Satz 2: Die Daten dürfen auch zur Verfolgung einer gerichtlich strafbaren Handlung oder einer Ordnungswidrigkeit verwendet werden.
+/-- § 102b Abs 2 Satz 2: Die Daten dürfen auch zur Verfolgung einer gerichtlich strafbaren Handlung oder einer Ordnungswidrigkeit verwendet werden. Der Satz erlaubt eine weitere Verwendung; zu anderen Verwendungen sagt er nichts (Grenze: Abs 3 Satz 1).
 @key p102b/abs2/satz2 -/
-def verwendungZurVerfolgung (straftat ordnungswidrigkeit : Bool) : Folge := Folge.wenn (Wertung.ofBool (straftat || ordnungswidrigkeit))
+def verwendungZurVerfolgung (straftat ordnungswidrigkeit : Bool) : Folge := if straftat || ordnungswidrigkeit then .besteht else .nichtGeregelt
 
 /-- § 102b Abs 3 Satz 1: Zu anderen Zwecken, insbesondere zur Leistungskontrolle der Bediensteten, ist die Videoüberwachung nicht zulässig.
 @key p102b/abs3/satz1 -/
@@ -132,10 +132,12 @@ def dokumentationsaufnahmeZulaessig (tag : Datum) (zwangOderZwangsbehandlungZuEr
   (fassungAb standP102b standP102b tag).map fun _ =>
     Folge.nurWenn (Wertung.und zwangOderZwangsbehandlungZuErwarten (Wertung.ofBool offen))
 
-/-- § 102b Abs 2a Satz 3: Verlangt der betroffene Strafgefangene die Aufzeichnung, hat sie zu erfolgen.
+/-- § 102b Abs 2a Satz 3 mit Satz 1: Ist bei der Amtshandlung unmittelbarer Zwang (auch eine Zwangsbehandlung) zu erwarten und verlangt der betroffene Strafgefangene die Aufzeichnung, hat sie zu erfolgen. Ohne eine solche Amtshandlung gibt es die Pflicht nicht (Lesart: ‚auch‘ knüpft an Satz 1 an).
+Ohne Verlangen sagt Satz 3 nichts; ob aufgezeichnet werden darf, richtet sich nach Satz 1 (`dokumentationsaufnahmeZulaessig`).
 @key p102b/abs2a/satz3 -/
-def aufzeichnungAufVerlangen (tag : Datum) (verlangtVomBetroffenenGefangenen : Bool) : Option Folge :=
-  (fassungAb standP102b standP102b tag).map fun _ => Folge.wenn (Wertung.ofBool verlangtVomBetroffenenGefangenen)
+def aufzeichnungAufVerlangen (tag : Datum) (verlangtVomBetroffenenGefangenen : Bool) (zwangOderZwangsbehandlungZuErwarten : Wertung) : Option Folge :=
+  (fassungAb standP102b standP102b tag).map fun _ =>
+    if verlangtVomBetroffenenGefangenen then Folge.wenn zwangOderZwangsbehandlungZuErwarten else .nichtGeregelt
 
 /-- § 102b Abs 2a Satz 4: Auswertung nur zur Verfolgung von Straftaten während der Amtshandlung oder zur Kontrolle ihrer Rechtmäßigkeit.
 @key p102b/abs2a/satz4 -/
@@ -213,9 +215,12 @@ theorem stvgVideoLoeschfristen :
       ∧ loeschungAbs2a ⟨2026, 3, 15⟩ (some ⟨2026, 4, 1⟩) (some ⟨2027, 2, 1⟩) = some (.nachAbschluss ⟨2027, 2, 1⟩)
       ∧ loeschungAbs2a ⟨2025, 8, 31⟩ none none = none
       ∧ protokollPflichtig true = .ausgeschlossen ∧ protokollPflichtig false = .besteht
-      ∧ auswertungZulaessig false false = .ausgeschlossen ∧ verwendungZurVerfolgung false false = .ausgeschlossen
+      ∧ auswertungZulaessig false false = .ausgeschlossen ∧ verwendungZurVerfolgung false false = .nichtGeregelt
       ∧ dokumentationsaufnahmeZulaessig ⟨2026, 12, 23⟩ .ja false = some .ausgeschlossen
-      ∧ aufzeichnungAufVerlangen ⟨2026, 12, 23⟩ true = some .besteht := by
+      ∧ aufzeichnungAufVerlangen ⟨2026, 12, 23⟩ true .ja = some .besteht
+      ∧ aufzeichnungAufVerlangen ⟨2026, 12, 23⟩ true .nein = some .ausgeschlossen
+      ∧ aufzeichnungAufVerlangen ⟨2026, 12, 23⟩ true .offen = some .offen
+      ∧ aufzeichnungAufVerlangen ⟨2026, 12, 23⟩ false .ja = some .nichtGeregelt := by
   decide +kernel
 
 /-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon. -/
@@ -224,7 +229,7 @@ theorem stvgVideoueberwachungStichtage :
       ∧ (aufzeichnungZulaessig ⟨2025, 8, 31⟩ .ja .eingangsbereich).isNone = true ∧ (aufzeichnungZulaessig ⟨2025, 9, 1⟩ .ja .eingangsbereich).isSome = true
       ∧ (andererZweckZulaessig ⟨2025, 8, 31⟩ true).isNone = true ∧ (andererZweckZulaessig ⟨2025, 9, 1⟩ true).isSome = true
       ∧ (dokumentationsaufnahmeZulaessig ⟨2025, 8, 31⟩ .ja true).isNone = true ∧ (dokumentationsaufnahmeZulaessig ⟨2025, 9, 1⟩ .ja true).isSome = true
-      ∧ (aufzeichnungAufVerlangen ⟨2025, 8, 31⟩ true).isNone = true ∧ (aufzeichnungAufVerlangen ⟨2025, 9, 1⟩ true).isSome = true := by
+      ∧ (aufzeichnungAufVerlangen ⟨2025, 8, 31⟩ true .ja).isNone = true ∧ (aufzeichnungAufVerlangen ⟨2025, 9, 1⟩ true .ja).isSome = true := by
   decide +kernel
 
 /-- Grenzfälle: je ein Anlass genügt. -/

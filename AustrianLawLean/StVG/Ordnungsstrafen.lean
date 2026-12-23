@@ -73,7 +73,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 109 (2 Rechtssät
 ## Spannungen
 
 ### § 112 Abs 4 und der Hausarrest
-§ 112 Abs 4 schützt den Verkehr mit den Stellen der §§ 90b Abs 4 bis 6 vor jeder Beschränkung oder Entziehung der Rechte auf Briefverkehr, Telefonie und Besuch; § 114 Abs 2 entzieht während des Hausarrestes die in § 109 Z 3 genannten Rechte, ohne diese Ausnahme zu nennen. Ob der Schutz auch dort gilt, wird nicht gerechnet.
+§ 112 Abs 4 schützt den Verkehr mit den Stellen der §§ 90b Abs 4 bis 6 vor jeder Beschränkung oder Entziehung der Rechte auf Briefverkehr, Telefonie und Besuch; § 114 Abs 2 entzieht während des Hausarrestes die in § 109 Z 3 genannten Rechte, ohne diese Ausnahme zu nennen. Ob der Schutz auch dort gilt, ist offen (`bleibtUnberuehrtImHausarrest`).
 
 **Formulierungsfragen ohne erkennbare Folge:**
 * § 112 Abs 2 Satz 3 nennt für den Besuch keine Wochen, sondern ‚bis zu dreimal in ununterbrochener Folge‘.
@@ -210,6 +210,14 @@ def bleibtUnberuehrt (tag : Datum) (verkehr : Schutzart) (gegenueber : Gruppe) :
       | .telefonieSprachOderVideo, .alt => .nichtGeregelt
       | _, _ => .besteht
 
+/-- § 112 Abs 4 im Hausarrest: § 114 Abs 2 Satz 2 entzieht die Rechte des § 109 Z 3, ohne die geschützten Stellen auszunehmen. Wo § 112 Abs 4 den Verkehr sonst schützt, ist deshalb offen, ob er auch im Hausarrest bleibt (siehe Spannungen).
+@key p112/abs4
+@key p114/abs2/satz2 -/
+def bleibtUnberuehrtImHausarrest (tag : Datum) (verkehr : Schutzart) (gegenueber : Gruppe) : Option Folge :=
+  (bleibtUnberuehrt tag verkehr gegenueber).map fun
+    | .besteht => .offen
+    | f => f
+
 /-- § 113 Satz 1: Geldbuße höchstens 200 Euro.
 @key p113/t1/satz1 -/
 def geldbusseZulaessig (tag : Datum) (cent : Nat) : Option Folge :=
@@ -319,7 +327,10 @@ theorem stvgGeschuetzteKontakte :
       ∧ bleibtUnberuehrt ⟨2026, 10, 31⟩ .telefonieSprachOderVideo .rechtsbeistand = some .nichtGeregelt
       ∧ bleibtUnberuehrt ⟨2026, 10, 31⟩ .schriftlich .betreuungsstelle = some .besteht
       ∧ bleibtUnberuehrt ⟨2026, 12, 23⟩ .besuch .oeffentlicheStelle = some .besteht
-      ∧ bleibtUnberuehrt ⟨2026, 12, 23⟩ .besuch .sonstige = some .nichtGeregelt := by
+      ∧ bleibtUnberuehrt ⟨2026, 12, 23⟩ .besuch .sonstige = some .nichtGeregelt
+      ∧ bleibtUnberuehrtImHausarrest ⟨2026, 12, 23⟩ .telefonieSprachOderVideo .rechtsbeistand = some .offen
+      ∧ bleibtUnberuehrtImHausarrest ⟨2026, 12, 23⟩ .besuch .sonstige = some .nichtGeregelt
+      ∧ bleibtUnberuehrtImHausarrest ⟨2026, 10, 31⟩ .telefonieSprachOderVideo .rechtsbeistand = some .nichtGeregelt := by
   decide
 
 /-- § 112 Abs 1: Der Missbrauch ist nur bei Brief, Besuch und Telefonie Voraussetzung. -/

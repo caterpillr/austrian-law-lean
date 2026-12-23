@@ -72,12 +72,12 @@ def standP98 : Datum := ⟨1970, 1, 1⟩
 
 /-! ## § 97: Vernehmungen -/
 
-/-- § 97: Auf Ersuchen von Behörden oder Sicherheitsdienststellen ist ihren Organen Gelegenheit zur Vernehmung im Beisein eines Vollzugsbediensteten zu geben; ausländischen nur mit Bestätigung der Zulässigkeit durch das Justizministerium.
+/-- § 97: Auf Ersuchen von Behörden oder Sicherheitsdienststellen ist ihren Organen Gelegenheit zur Vernehmung im Beisein eines Vollzugsbediensteten zu geben; ausländischen nur mit Bestätigung der Zulässigkeit durch das Justizministerium. Ohne Ersuchen einer solchen Stelle sagt die Bestimmung nichts.
 @key p97/t1/satz1
 @key p97/t1/satz2 -/
 def vernehmungZuGestatten (tag : Datum) (ersuchenEinerBehoerde auslaendisch : Bool) (zulaessigkeitBestaetigt : Bool) : Option Folge :=
   (fassungAb standP97 novelle2026 tag).map fun _ =>
-    Folge.wenn (Wertung.ofBool (ersuchenEinerBehoerde && (!auslaendisch || zulaessigkeitBestaetigt)))
+    if !ersuchenEinerBehoerde then .nichtGeregelt else Folge.wenn (Wertung.ofBool (!auslaendisch || zulaessigkeitBestaetigt))
 
 /-! ## § 98: Ausführungen und Überstellungen -/
 
@@ -141,9 +141,12 @@ def kostentraeger (eigeneMittel gesperrteGelderReichen beruecksichtigungswuerdig
   | .nein => .gefangener
   | .offen => .offen
 
-/-- § 98 Abs 3 Satz 1: Ohne Fluchtgefahr ist bei der Ausführung die eigene Kleidung zu gestatten.
+/-- § 98 Abs 3 Satz 1: Ohne Fluchtgefahr ist bei der Ausführung die eigene Kleidung zu gestatten. Bei Fluchtgefahr sagt der Satz nichts; er verbietet die eigene Kleidung nicht.
 @key p98/abs3/satz1 -/
-def eigeneKleidungBeiAusfuehrung (fluchtgefahr : Wertung) : Folge := Folge.wenn (Wertung.nicht fluchtgefahr)
+def eigeneKleidungBeiAusfuehrung : Wertung → Folge
+  | .nein => .besteht
+  | .ja => .nichtGeregelt
+  | .offen => .offen
 
 /-- § 98 Abs 3 Satz 2: Dasselbe bei Überstellungen, die nicht ausschließlich in einem geschlossenen Beförderungsmittel stattfinden.
 @key p98/abs3/satz2 -/
@@ -192,6 +195,7 @@ theorem stvgAusfuehrungAlternativen :
       ∧ vonAusfuehrungAbzusehen ⟨2026, 11, 1⟩ false .ja .ja = some .nichtGeregelt ∧ vonAusfuehrungAbzusehen ⟨2026, 11, 1⟩ true .nein .nein = some .ausgeschlossen
       ∧ ausfuehrungAusAnlass ⟨2026, 11, 1⟩ .ja .nein = some .nichtAusgeschlossen ∧ ausfuehrungAusAnlass ⟨2026, 11, 1⟩ .nein .nein = some .ausgeschlossen
       ∧ vernehmungZuGestatten ⟨2026, 12, 23⟩ true true false = some .ausgeschlossen ∧ vernehmungZuGestatten ⟨2026, 12, 23⟩ true true true = some .besteht
+      ∧ vernehmungZuGestatten ⟨2026, 12, 23⟩ false false true = some .nichtGeregelt
       ∧ vernehmungZuGestatten ⟨2026, 12, 23⟩ true false false = some .besteht ∧ vernehmungZuGestatten ⟨2018, 5, 24⟩ true false false = none := by
   decide
 
@@ -213,7 +217,7 @@ theorem stvgAusfuehrungAufErsuchen :
 theorem stvgAusfuehrungKosten :
     kostentraeger .nein .nein .ja = .bund ∧ kostentraeger .nein .nein .nein = .gefangener ∧ kostentraeger .ja .nein .ja = .gefangener
       ∧ kostentraeger .nein .ja .ja = .gefangener ∧ kostentraeger .offen .nein .ja = .offen
-      ∧ eigeneKleidungBeiAusfuehrung .nein = .besteht ∧ eigeneKleidungBeiAusfuehrung .ja = .ausgeschlossen
+      ∧ eigeneKleidungBeiAusfuehrung .nein = .besteht ∧ eigeneKleidungBeiAusfuehrung .ja = .nichtGeregelt ∧ eigeneKleidungBeiAusfuehrung .offen = .offen
       ∧ eigeneKleidungBeiUeberstellung .nein true = .nichtGeregelt ∧ eigeneKleidungBeiUeberstellung .nein false = .besteht
       ∧ naechtigungZulaessig true false = .ausgeschlossen ∧ naechtigungZulaessig false false = .nichtGeregelt
       ∧ durchsuchungBeiAnlass .ueberstellung = .besteht ∧ durchsuchungBeiAnlass .anderer = .nichtGeregelt

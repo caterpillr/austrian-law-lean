@@ -210,10 +210,10 @@ def aufrechtZuErhalten (tag : Datum) (gefahrErfordertEsUnbedingt : Wertung) : Op
 
 /-! ## Abs 6: Anordnung und Gericht -/
 
-/-- § 103 Abs 6 Satz 1: Anordnen darf der aufsichtführende Strafvollzugsbedienstete.
+/-- § 103 Abs 6 Satz 1: Die Anordnung steht dem aufsichtführenden Strafvollzugsbediensteten zu. Ob auch andere (etwa der Anstaltsleiter selbst) anordnen dürfen, sagt der Satz nicht.
 @key p103/abs6/satz1 -/
 def anordnungDurch (tag : Datum) (aufsichtfuehrenderBediensteter : Bool) : Option Folge :=
-  (fassungAb standP103 novelle2026 tag).map fun _ => Folge.nurWenn (Wertung.ofBool aufsichtfuehrenderBediensteter)
+  (fassungAb standP103 novelle2026 tag).map fun _ => if aufsichtfuehrenderBediensteter then .besteht else .nichtGeregelt
 
 /-- Wer über die Aufrechterhaltung nach der genannten Dauer anordnen darf. -/
 inductive Zustaendig where
@@ -284,7 +284,8 @@ theorem stvgSicherheitsmassnahmeVoraussetzungen :
       ∧ staendigeBetreuung ⟨2026, 12, 23⟩ .fesseln = some .nichtGeregelt
       ∧ staendigeBetreuung ⟨2026, 12, 23⟩ .mechanischeFixierung = some .besteht
       ∧ aufrechtZuErhalten ⟨2026, 12, 23⟩ .nein = some .ausgeschlossen
-      ∧ anordnungDurch ⟨2026, 12, 23⟩ false = some .ausgeschlossen := by
+      ∧ anordnungDurch ⟨2026, 12, 23⟩ false = some .nichtGeregelt
+      ∧ anordnungDurch ⟨2026, 12, 23⟩ true = some .besteht := by
   decide
 
 /-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon. -/

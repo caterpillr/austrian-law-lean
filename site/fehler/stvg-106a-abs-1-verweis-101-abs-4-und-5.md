@@ -17,7 +17,7 @@ Vor der Novelle (`NOR40203104`, § 101 bis 31. 10. 2026) enthielt § 101 Abs 4 d
 
 ## Was ungereimt ist
 
-§ 106a Abs 1 nennt zwei aufgehobene Absätze. Ob der neue § 101b gemeint sein soll, ergibt sich aus dem Wortlaut nicht. Der Satz sagt, dass die Aufgaben und Befugnisse „nach diesem Bundesgesetz“ auch im Ausland zulässig sind; die aufgehobene Aufzählung ist dem vorangestellt („insbesondere“), sodass § 101b vermutlich ebenfalls erfasst ist. Das ist eine Lesart.
+§ 106a Abs 1 nennt zwei aufgehobene Absätze. Ob der neue § 101b gemeint sein soll, ergibt sich aus dem Wortlaut nicht. Der Satz sagt, dass die Aufgaben und Befugnisse „nach diesem Bundesgesetz“ auch im Ausland zulässig sind; die Aufzählung der Paragraphen nennt nur Beispiele („insbesondere“), sodass § 101b vermutlich ebenfalls erfasst ist. Das ist eine Lesart.
 
 ## Rechtsprechung
 

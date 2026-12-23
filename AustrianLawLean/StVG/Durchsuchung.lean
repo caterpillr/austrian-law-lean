@@ -73,7 +73,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 101, § 101a, § 
 ## Befunde
 
 * **Vor dem Betreten nur Oberbekleidung, außer bei Personal und Sicherheitsorganen (`stvgOberbekleidungKreise`):** Seit 1. November 2026 darf bei Besuchern die Oberbekleidung durchsucht werden; beim Personal, bei Organen des öffentlichen Sicherheitsdienstes und den Personen nach § 4 Abs 1 GOG nur bei Verdacht oder bestimmten Tatsachen.
-* **Alles darüber hinaus braucht immer einen Grund (`stvgWeitergehendeDurchsuchung`):** Weitere Durchsuchung der Kleidung, die Besichtigung des unbekleideten Körpers und Körperöffnungen sind nur bei Verdacht oder bestimmten Tatsachen zulässig. Das gilt auch bei der Rückkehr von Gefangenen.
+* **Alles darüber hinaus braucht immer einen Grund (`stvgWeitergehendeDurchsuchung`):** Weitere Durchsuchung der Kleidung, die Besichtigung des unbekleideten Körpers und Körperöffnungen sind nur bei Verdacht oder bestimmten Tatsachen zulässig. Das gilt auch bei der Rückkehr von Gefangenen; nur die Mundhöhle darf bei der Rückkehr ohne Verdacht durchsucht werden.
 * **Mehr Anlässe für Durchsuchungen (`stvgHaftraumDurchsuchung`):** Seit 1. November 2026 kommt zu den regelmäßigen Durchsuchungen jene bei begründetem Verdacht hinzu.
 * **Unbekleidet: wer anwesend sein darf (`stvgEntbloesstBesichtigung`):** Bis 31. Oktober 2026 waren alle Personen des anderen Geschlechts auszuschließen, seit 1. November 2026 nur die nicht an der Durchsuchung beteiligten.
 
@@ -99,7 +99,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 101, § 101a, § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 101 bis 102a StVG (Abschließung, Durchsuchung, Mobilfunk, Suchtmitteltest) | `stvgOberbekleidungKreise`, `stvgWeitergehendeDurchsuchung`, `stvgHaftraumDurchsuchung`, `stvgEntbloesstBesichtigung`, `stvgDurchsuchungStichtage`, `stvgDurchsuchungGrenzfaelle`
+-- Modultabelle: §§ 101 bis 102a StVG (Abschließung, Durchsuchung, Mobilfunk, Suchtmitteltest) | `stvgOberbekleidungKreise`, `stvgWeitergehendeDurchsuchung`, `stvgMundhoehle`, `stvgHaftraumDurchsuchung`, `stvgEntbloesstBesichtigung`, `stvgDurchsuchungStichtage`, `stvgDurchsuchungGrenzfaelle`
 
 namespace AustrianLawLean.StVG.Durchsuchung
 
@@ -190,12 +190,23 @@ def oberbekleidungDurchsuchbar (tag : Datum) (kreis : Personenkreis) (verdachtNa
       Folge.wenn (Wertung.oder verdachtNachParagraph180a gefaehrlicherGegenstandAufgrundTatsachen)
     | .strafgefangener => .nichtGeregelt
 
-/-- § 101b Abs 3 (bei Rückkehr über § 102 Abs 2 Satz 8): Weitergehende Durchsuchung, Besichtigung des unbekleideten Körpers und Körperöffnungen nur bei Verdacht oder bestimmten Tatsachen.
+/-- § 101b Abs 3 (bei Rückkehr über § 102 Abs 2 Satz 8): Weitergehende Durchsuchung, Besichtigung des unbekleideten Körpers und Körperöffnungen nur bei Verdacht oder bestimmten Tatsachen. Die Mundhöhle beim rückkehrenden Gefangenen ist davon ausgenommen (§ 102 Abs 2 Satz 7, `mundhoehleDurchsuchbar`).
 @key p101b/abs3
 @key p102/abs2/satz8 -/
 def weitergehendeDurchsuchung (tag : Datum) (kreis : Personenkreis) (verdachtNachParagraph180a gefaehrlicherGegenstandAufgrundTatsachen : Wertung) : Option Folge :=
   if Datum.lt tag novelle2026 then none
   else some <| match kreis with
+    | .strafgefangener => .nichtGeregelt
+    | _ => Folge.nurWenn (Wertung.oder verdachtNachParagraph180a gefaehrlicherGegenstandAufgrundTatsachen)
+
+/-- § 102 Abs 2 Satz 7, § 101b Abs 3: Durchsuchung der Mundhöhle. Vor und nach der Rückkehr von Unterbrechung, Ausgang oder gelockertem Vollzug kann sie ohne Verdacht durchgeführt werden; bei anderen Personen, die die Anstalt betreten, ist die Durchsuchung einer Körperöffnung nur bei Verdacht oder bestimmten Tatsachen zulässig.
+Für Strafgefangene sonst sagen diese Sätze nichts. Wer durchsucht: `koerperoeffnungDurchsucher`. Vor dem 1. November 2026 keine Antwort.
+@key p102/abs2/satz7
+@key p101b/abs3 -/
+def mundhoehleDurchsuchbar (tag : Datum) (kreis : Personenkreis) (verdachtNachParagraph180a gefaehrlicherGegenstandAufgrundTatsachen : Wertung) : Option Folge :=
+  if Datum.lt tag novelle2026 then none
+  else some <| match kreis with
+    | .rueckkehrenderStrafgefangener => .besteht
     | .strafgefangener => .nichtGeregelt
     | _ => Folge.nurWenn (Wertung.oder verdachtNachParagraph180a gefaehrlicherGegenstandAufgrundTatsachen)
 
@@ -221,9 +232,13 @@ def zwangBeiDurchsuchung (tag : Datum) (gefahrFuerSicherheit andereMittelReichen
 
 /-! ## § 102: Sicherung der Ordnung -/
 
-/-- § 102 Abs 2 Satz 2: Die Räume dürfen während der Nachtruhe nur zu diesem Zweck (Beobachten, Aufsuchen) vorübergehend beleuchtet werden.
+/-- § 102 Abs 2 Satz 2: Zum Beobachten oder Aufsuchen können die Räume auch während der Nachtruhe vorübergehend beleuchtet werden. Anderes oder dauerndes Licht trägt dieser Satz nicht; er verbietet es aber auch nicht (nächtliche Beleuchtung als Sicherheitsmaßnahme: § 103 Abs 2 Z 2).
 @key p102/abs2/satz2 -/
-def nachtbeleuchtung (zumBeobachtenOderAufsuchen : Bool) : Folge := Folge.nurWenn (Wertung.ofBool zumBeobachtenOderAufsuchen)
+def nachtbeleuchtung (zumBeobachtenOderAufsuchen : Bool) (voruebergehend : Wertung) : Folge :=
+  match Wertung.und (Wertung.ofBool zumBeobachtenOderAufsuchen) voruebergehend with
+  | .ja => .nichtAusgeschlossen
+  | .nein => .nichtGeregelt
+  | .offen => .offen
 
 /-- § 102 Abs 2 Satz 3: Durchsuchung der Gefangenen, ihrer Sachen und Räume von Zeit zu Zeit; seit 1. November 2026 auch bei begründetem Verdacht auf verbotene Gegenstände.
 @key p102/abs2/satz3 -/
@@ -300,12 +315,24 @@ theorem stvgWeitergehendeDurchsuchung :
       ∧ zwangBeiDurchsuchung ⟨2026, 11, 1⟩ .nein .nein = some .ausgeschlossen ∧ zwangBeiDurchsuchung ⟨2026, 10, 31⟩ .ja .nein = none := by
   decide
 
+/-- § 102 Abs 2 Satz 7: Bei der Rückkehr darf die Mundhöhle ohne Verdacht durchsucht werden, andere Körperöffnungen nicht; bei Besuchern braucht es auch für die Mundhöhle einen Grund. -/
+theorem stvgMundhoehle :
+    mundhoehleDurchsuchbar ⟨2026, 11, 1⟩ .rueckkehrenderStrafgefangener .nein .nein = some .besteht
+      ∧ weitergehendeDurchsuchung ⟨2026, 11, 1⟩ .rueckkehrenderStrafgefangener .nein .nein = some .ausgeschlossen
+      ∧ mundhoehleDurchsuchbar ⟨2026, 11, 1⟩ .besucherUndAndere .nein .nein = some .ausgeschlossen
+      ∧ mundhoehleDurchsuchbar ⟨2026, 11, 1⟩ .besucherUndAndere .ja .nein = some .nichtAusgeschlossen
+      ∧ mundhoehleDurchsuchbar ⟨2026, 11, 1⟩ .vollzugsbediensteter .nein .ja = some .nichtAusgeschlossen
+      ∧ mundhoehleDurchsuchbar ⟨2026, 11, 1⟩ .strafgefangener .ja .ja = some .nichtGeregelt
+      ∧ mundhoehleDurchsuchbar ⟨2026, 10, 31⟩ .rueckkehrenderStrafgefangener .nein .nein = none := by
+  decide
+
 /-- § 102 Abs 2 Satz 3: Ab 1. November 2026 auch bei begründetem Verdacht; davor nur von Zeit zu Zeit. -/
 theorem stvgHaftraumDurchsuchung :
     haftraumDurchsuchung ⟨2026, 11, 1⟩ false .ja = some .besteht ∧ haftraumDurchsuchung ⟨2026, 10, 31⟩ false .ja = some .nichtGeregelt
       ∧ haftraumDurchsuchung ⟨2026, 10, 31⟩ true .nein = some .besteht ∧ haftraumDurchsuchung ⟨2026, 11, 1⟩ true .nein = some .besteht
       ∧ haftraumDurchsuchung ⟨2026, 11, 1⟩ false .nein = some .nichtGeregelt ∧ haftraumDurchsuchung ⟨2026, 11, 1⟩ false .offen = some .offen
-      ∧ haftraumDurchsuchung ⟨1996, 12, 31⟩ true .ja = none ∧ nachtbeleuchtung false = .ausgeschlossen := by
+      ∧ haftraumDurchsuchung ⟨1996, 12, 31⟩ true .ja = none ∧ nachtbeleuchtung false .ja = .nichtGeregelt
+      ∧ nachtbeleuchtung true .ja = .nichtAusgeschlossen ∧ nachtbeleuchtung true .nein = .nichtGeregelt ∧ nachtbeleuchtung true .offen = .offen := by
   decide
 
 /-- § 102 Abs 2 Satz 5: Ein beteiligter Arzt anderen Geschlechts stört seit 1. November 2026 nicht mehr. -/

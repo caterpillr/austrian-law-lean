@@ -53,7 +53,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 107 StVG (7 Recht
 ## Spannungen
 
 **Formulierungsfragen ohne erkennbare Folge:**
-* § 107 Abs 2 verlangt ‚vorsätzlich oder grob fahrlässig‘, der Versuch nach Abs 4 Satz 2 setzt Vorsatz voraus; das Modell rechnet den Versuch nur bei Vorsatz.
+* § 107 Abs 2 verlangt ‚vorsätzlich oder grob fahrlässig‘, der Versuch nach Abs 4 Satz 2 setzt Vorsatz voraus; das Modell rechnet den Versuch bei Abs 1 und Abs 2 nur bei Vorsatz (bei Abs 3 ist er Teil der Frage, ob eine strafbare Handlung vorliegt).
 * § 107 Abs 4 Satz 1 nennt ‚die allgemeinen Bestimmungen sowie‘ einzelne Paragraphen des VStG; welche Teile ‚allgemein‘ sind, bleibt dem VStG überlassen.
 
 ## Befunde
@@ -145,11 +145,13 @@ def ordnungswidrigNachAbs1 (tag : Datum) (h : Handlung) (versucht entgegenDenBes
     | .z2a _, .alt => .nichtGeregelt
     | _, _ => folge
 
-/-- § 107 Abs 2: Schaden oder starke Beschmutzung am Anstaltsgut oder an den Gegenständen nach § 35, vorsätzlich oder grob fahrlässig.
-@key p107/abs2 -/
-def ordnungswidrigNachAbs2 (tag : Datum) (schadenOderStarkeBeschmutzung anstaltsgutOderParagraph35 vorsatz grobeFahrlaessigkeit : Wertung) : Option Folge :=
+/-- § 107 Abs 2: Schaden oder starke Beschmutzung am Anstaltsgut oder an den Gegenständen nach § 35, vorsätzlich oder grob fahrlässig. Der Versuch ist strafbar (Abs 4 Satz 2), er setzt Vorsatz voraus.
+@key p107/abs2
+@key p107/abs4/satz2 -/
+def ordnungswidrigNachAbs2 (tag : Datum) (schadenOderStarkeBeschmutzung anstaltsgutOderParagraph35 vorsatz grobeFahrlaessigkeit versucht : Wertung) : Option Folge :=
   (fassungAb standP107 novelle2026 tag).map fun _ =>
-    Folge.wenn (Wertung.und schadenOderStarkeBeschmutzung (Wertung.und anstaltsgutOderParagraph35 (Wertung.oder vorsatz grobeFahrlaessigkeit)))
+    let vollendet := Wertung.und schadenOderStarkeBeschmutzung (Wertung.oder vorsatz grobeFahrlaessigkeit)
+    Folge.wenn (Wertung.und anstaltsgutOderParagraph35 (Wertung.oder vollendet (Wertung.und versucht vorsatz)))
 
 /-- Gegen wen sich die bezirksgerichtliche Handlung richtet. -/
 inductive Angriffsziel where
@@ -271,8 +273,12 @@ theorem stvgOrdnungswidrigkeitTatbestaende :
       ∧ ordnungswidrigNachAbs1 ⟨2026, 12, 23⟩ (.z7 .nein .ja) .nein .ja .ja = some .ausgeschlossen
       ∧ ordnungswidrigNachAbs1 ⟨2026, 12, 23⟩ (.z3 .ja .nein .nein) .nein .ja .ja = some .ausgeschlossen
       ∧ ordnungswidrigNachAbs1 ⟨2026, 12, 23⟩ (.z3 .nein .nein .ja) .nein .ja .ja = some .besteht
-      ∧ ordnungswidrigNachAbs2 ⟨2026, 12, 23⟩ .ja .ja .nein .ja = some .besteht
-      ∧ ordnungswidrigNachAbs2 ⟨2026, 12, 23⟩ .ja .ja .nein .nein = some .ausgeschlossen
+      ∧ ordnungswidrigNachAbs2 ⟨2026, 12, 23⟩ .ja .ja .nein .ja .nein = some .besteht
+      ∧ ordnungswidrigNachAbs2 ⟨2026, 12, 23⟩ .nein .ja .ja .nein .ja = some .besteht
+      ∧ ordnungswidrigNachAbs2 ⟨2026, 12, 23⟩ .nein .ja .nein .ja .ja = some .ausgeschlossen
+      ∧ ordnungswidrigNachAbs2 ⟨2026, 12, 23⟩ .nein .nein .ja .nein .ja = some .ausgeschlossen
+      ∧ ordnungswidrigNachAbs2 ⟨2026, 12, 23⟩ .nein .ja .ja .nein .nein = some .ausgeschlossen
+      ∧ ordnungswidrigNachAbs2 ⟨2026, 12, 23⟩ .ja .ja .nein .nein .nein = some .ausgeschlossen
       ∧ ordnungswidrigNachAbs3 ⟨2026, 12, 23⟩ .ja .ja .anstaltsgut = some .besteht
       ∧ ordnungswidrigNachAbs3 ⟨2026, 12, 23⟩ .ja .nein .genanntePerson = some .ausgeschlossen
       ∧ ordnungswidrigNachAbs3 ⟨2026, 12, 23⟩ .ja .ja .andere = some .ausgeschlossen := by
@@ -314,7 +320,7 @@ theorem stvgAnzeigeUndAbsehen :
 /-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon. -/
 theorem stvgOrdnungswidrigkeitStichtage :
     (ordnungswidrigNachAbs1 ⟨2013, 12, 31⟩ (.z1 .ja) .ja .ja .ja).isNone = true ∧ (ordnungswidrigNachAbs1 ⟨2014, 1, 1⟩ (.z1 .ja) .ja .ja .ja).isSome = true
-      ∧ (ordnungswidrigNachAbs2 ⟨2013, 12, 31⟩ .ja .ja .ja .ja).isNone = true ∧ (ordnungswidrigNachAbs2 ⟨2014, 1, 1⟩ .ja .ja .ja .ja).isSome = true
+      ∧ (ordnungswidrigNachAbs2 ⟨2013, 12, 31⟩ .ja .ja .ja .ja .ja).isNone = true ∧ (ordnungswidrigNachAbs2 ⟨2014, 1, 1⟩ .ja .ja .ja .ja .ja).isSome = true
       ∧ (ordnungswidrigNachAbs3 ⟨2013, 12, 31⟩ .ja .ja .genanntePerson).isNone = true ∧ (ordnungswidrigNachAbs3 ⟨2014, 1, 1⟩ .ja .ja .genanntePerson).isSome = true
       ∧ (vstgAnwendbar ⟨2013, 12, 31⟩ .allgemeineBestimmungen).isNone = true ∧ (vstgAnwendbar ⟨2014, 1, 1⟩ .allgemeineBestimmungen).isSome = true
       ∧ (vomHausgeldEinzubehalten ⟨2013, 12, 31⟩ .verfahrenskostenbeitrag).isNone = true ∧ (vomHausgeldEinzubehalten ⟨2014, 1, 1⟩ .verfahrenskostenbeitrag).isSome = true

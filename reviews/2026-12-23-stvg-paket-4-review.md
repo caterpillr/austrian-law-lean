@@ -345,3 +345,52 @@ Nicht gemacht.
 13. K4 Bericht: Begründung der `none`-Antworten ungenau.
 
 Urteil: **nach kleinem Fix**.
+
+## Erledigung
+
+Alle 13 Befunde am Normtext nachgeprüft, alle treffen zu.
+
+1. Außerhalb der Amtsstunden gibt `besuchGeschuetzterStelleZurZeit` ‚nicht geregelt‘. Der falsche Satz ist ersetzt; er belegt den Abendbesuch samt Grenzfällen, auch gegen `PaketeUndBesuche.besuchAusserhalbDerZeiten`.
+2. `ordnungswidrigNachAbs2` hat den Eingang `versucht`, wirksam nur mit Vorsatz. Modulkopf und Paketbericht berichtigt.
+3. Neue Funktion `mundhoehleDurchsuchbar`: bei Rückkehr ohne Verdacht nach § 102 Abs 2 Satz 7, sonst nach Satz 8 mit § 101b Abs 3. `weitergehendeDurchsuchung` nimmt die Mundhöhle bei Rückkehr aus.
+4. `aufzeichnungAufVerlangen` verlangt die zu erwartende Zwangsausübung nach Satz 1; ohne Verlangen ‚nicht geregelt‘.
+5. Die Antwort zu den Ordnungsstrafen nennt den Vorbehalt beim Hausarrest; `bleibtUnberuehrtImHausarrest` gibt dafür ‚offen‘.
+6. Neue Funktion `Beschwerde.einspruchNachFrist` rechnet die Einspruchsfrist mit der Fristfunktion der Beschwerde, mit Grenztagen und freiem Tag am Ende.
+7. `anordnungDurch` gibt ‚besteht‘ oder ‚nicht geregelt‘. Durchsicht des Pakets auf denselben Fehler siehe unten.
+8. Die Schranke auf Stichproben steht im Doc von `gespraechsinhaltUeberwachbar`; sie wird nicht gerechnet.
+9. Die fehlenden Konjunkte sind in beiden Sätzen ergänzt.
+10. `nachtbeleuchtung` hat das Merkmal `voruebergehend`.
+11. Die Antwort zum Telefonat nennt die Grenzen nach § 103 Abs 3 und § 114 Abs 2 und den frühesten Tag der Beschwerde.
+12. Beide Fehlerseiten berichtigt (Kundmachung BGBl. I 91/2026 Z 51 gelesen).
+13. Begründung der `none`-Antworten im Paketbericht berichtigt.
+
+### Durchsicht zu Befund 7
+
+Geändert (aus ‚ausgeschlossen‘ wurde ‚nicht geregelt‘): `besuchAusserhalbAbstaende`, `besuchGeschuetzterStelleZurZeit`, `verwendungZurVerfolgung`, `anordnungDurch`, `vernehmungZuGestatten` (ohne Ersuchen), `eigeneKleidungBeiAusfuehrung` (damit auch `eigeneKleidungBeiUeberstellung`), `nachtbeleuchtung`, `ansuchenBerechtigt`, `aufzeichnungAufVerlangen`.
+
+Bewusst belassen:
+
+* Ermächtigungen zu Eingriffen (etwa `echtzeitueberwachung`, `konsumTest`, `gewaltInEinemFall`, `waffengebrauchImFall`): Ohne Ermächtigung besteht keine Befugnis.
+* `technischesGeraetZulaessig`: Störende Geräte sind nur in den aufgezählten Fällen erlaubt.
+* Zuständigkeiten (`verweisAusspruchDurch`, `verkuendungDurch`, `erkenntnisVerkuendungDurch`): abschließende Zuweisung; zur Verkündung VwGH 2007/06/0061.
+* `beschwerdeAnOlgZulaessig`, `gerichtlichBeschwerdeberechtigt`: Die Beschwerdebefugnis ist abschließend geregelt. `beschwerdeNachParagraph120` antwortet nur für § 120.
+* `telefonieZuErmoeglichen` (altes Recht), `ausfuehrungAufErsuchen`, `trauungInDerAnstalt`, `nachsichtZulaessig`: Der Anspruch oder Verweis ist an die genannten Voraussetzungen gebunden.
+* Pflichten der Form ‚wenn X, ist Y‘ und Normen mit ‚nur, wenn‘.
+
+### Geänderte Signaturen
+
+`ordnungswidrigNachAbs2` (`versucht`), `aufzeichnungAufVerlangen` (`zwangOderZwangsbehandlungZuErwarten`), `nachtbeleuchtung` (`voruebergehend`). Neu: `mundhoehleDurchsuchbar`, `bleibtUnberuehrtImHausarrest`, `einspruchNachFrist`. `BesuchsueberwachungTelefonie` importiert jetzt `PaketeUndBesuche`. Veröffentlichte Ergebnisse sind nicht betroffen, die geänderten Module sind neu.
+
+### Mutation
+
+13 geänderte und neue Definitionen: 48 gültige Mutanten, 42 getötet, 6 überlebt, alle gleichwertig (fünf vertauschen die Glieder von `und`/`oder`, einer ändert in `ansuchenBerechtigt` einen Wechseltag, der das Ergebnis nicht berührt). Für `eigeneKleidungBeiAusfuehrung` und `bleibtUnberuehrtImHausarrest` entstand kein gültiger Mutant; beide sind durch Sätze festgelegt.
+
+### Prüfungen
+
+Geänderte Module samt Aufrufern mit `--wfail` gebaut. `module_erzeugen.py --pruefen`, `check_sources.sh --ohne-tests`, `zitate_gate.py`, `hinweise.py --nur-fehler`, `stellen.py --streng` (StVG: 405/405 Absätze, 919/919 Sätze), `kernlogik.py`, `hash_gate.py`, `test_ris.py`, `test_gesetze.py` ohne Fehler. Kein Gate und kein Vollbau.
+
+### Offen
+
+* Die Form des Einspruchs (§ 120 Abs 2 Satz 5) wird als eingehalten vorausgesetzt.
+* Ob § 112 Abs 4 im Hausarrest gilt, bleibt offen; die Beschränkung der Überwachung auf Stichproben wird nicht gerechnet.
+* Die vom Review als schwach bezeichneten `@nicht-modelliert` (`p101b/abs1/satz2`, `p116/abs1/satz3`) und der Hinweis auf VwGH 2011/01/0247 sind keine Befunde und unverändert.

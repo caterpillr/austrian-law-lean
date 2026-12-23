@@ -19,7 +19,7 @@ In § 106 Abs 5 führt das RIS dazu eine Anmerkung: Art. 1 Z 51 der Strafvollzug
 
 ## Was ungereimt ist
 
-Der Satz nennt kein Gesetz. Im StVG selbst regeln §§ 121 und 122 die Entscheidung über Beschwerden und die Ansuchen, Beschwerden und das Aufsichtsrecht, nicht die Durchsuchung. In der StPO regeln § 121 Abs 2 und 3 die Rechte und das Vorgehen bei Durchsuchungen und § 122 Abs 3 die Bestätigung über die Durchsuchung (gelesene Fassungen `NOR40050580`, `NOR40092931`). Dass die StPO gemeint ist, ergibt sich daraus und aus der Absicht der Novelle. Die Ursache der nicht durchführbaren Anordnung ist nicht geprüft (BGBl-Text nicht gelesen); das einzelne Anführungszeichen im Gesetzestext liegt als Grund nahe, das ist eine Vermutung.
+Der Satz nennt kein Gesetz. Im StVG selbst regeln §§ 121 und 122 die Entscheidung über Beschwerden und die Ansuchen, Beschwerden und das Aufsichtsrecht, nicht die Durchsuchung. In der StPO regeln § 121 Abs 2 und 3 die Rechte und das Vorgehen bei Durchsuchungen und § 122 Abs 3 die Bestätigung über die Durchsuchung (gelesene Fassungen `NOR40050580`, `NOR40092931`). Dass die StPO gemeint ist, ergibt sich daraus und aus der Absicht der Novelle. Die Kundmachung (BGBl. I Nr. 91/2026, Z 51) will die Wendung „§§ 122 Abs. 3 sowie 121 Abs. 2 und 3“ ersetzen. Im Gesetzestext steht aber nach „Abs. 3“ ein Anführungszeichen, sodass die Wendung in dieser Form nicht vorkommt.
 
 ## Rechtsprechung
 
