@@ -52,9 +52,9 @@ Abgefragt am 23. 12. 2026 (VwGH). Die Suche ‚Burgenländisches Straßengesetz�
   bestehende Zustimmung: Für eine danach schon erlaubte Anlage gilt sein Ergebnis nicht.
 * **§ 43 Abs 5 (Inkrafttreten der Novelle 34/2025):** betrifft § 32 nicht (§ 32 gilt seit 1. 10. 2005 unverändert, laut Paragraphen-Seite).
 * **Bauordnung und Raumplanung des Landes:** nicht berührt.
+-/
 
 -- Modultabelle: § 32 Abs 1 bis 3 Bgld. StraßenG 2005 | `zone_15m`, `zu_umbau`, `ausnahme_pflicht`
--/
 
 namespace AustrianLawLean.BgldStrG.Bauabstand
 

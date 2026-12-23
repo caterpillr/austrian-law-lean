@@ -53,7 +53,6 @@ die Befunde stützen sich auf den Wortlaut.
 * **§ 27 Abs 3 (Übergangsregel zur Novelle LGBl. Nr. 104/2025):** Die Übergangsregel für anhängige Verfahren hängt an der Fassung vor der Novelle LGBl. Nr. 104/2025
   und wird hier nicht untersucht.
 * **Bauordnung und Raumordnung des Landes:** nicht berührt; das Modell sagt nichts über Baubewilligungen.
-
 -/
 
 -- Modultabelle: § 13b NÖ StraßenG 1999 (Bauten an Landesstraßen, 10 m, Ortsbereich) | `zone_grenze`, `ausserhalb_ortsbereich`, `ein_gesichtspunkt_entscheidet`, `ergebnis_alle_ausgaenge`

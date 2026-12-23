@@ -61,9 +61,9 @@ stimmt mit dem Gesamttext überein. § 1 hat `LSB40002888` (gültig ab 1. 10. 20
   für frühere Zeitpunkte sagt das Modell nichts.
 * **Bestehende Zustimmungen:** Ob für ein Vorhaben schon eine Zustimmung vorliegt, ist keine Eingabe.
 * **Bauordnung und Raumplanung des Landes:** nicht berührt.
+-/
 
 -- Modultabelle: § 25 Abs 1 bis 3, § 1 Abs 3 Sbg. LStG 1972 | `zone_12m`, `baulinie`, `ortschaft_satz1`, `ortsumfahrung`, `weidezaun`, `versagung`
--/
 
 namespace AustrianLawLean.SbgStrG.Bauabstand
 

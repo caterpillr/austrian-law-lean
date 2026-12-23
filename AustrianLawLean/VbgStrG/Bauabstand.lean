@@ -57,9 +57,9 @@ die Befunde stützen sich auf den Wortlaut.
 * **Übrige Übergangsbestimmungen (§ 63 bis § 68):** Die sonst gelesenen Regeln nennen § 43 bis § 45 nicht. Die §§ 43 bis 45 gelten in der
   Fassung LGBl. Nr. 44/2013 seit 1. 1. 2014; für frühere Zeitpunkte sagt das Modell nichts. Materialien nicht gelesen.
 * **Bauordnung und Baurecht des Landes:** nicht berührt.
+-/
 
 -- Modultabelle: §§ 43, 44 Abs 2, 45 Abs 1 Vbg. StraßenG | `zone_grenze`, `bebauungsplan_vorrang`, `zustimmung`, `einfriedung_stacheldraht`, `elektrozaun_abstand`, `baum_zustimmung`
--/
 
 namespace AustrianLawLean.VbgStrG.Bauabstand
 
