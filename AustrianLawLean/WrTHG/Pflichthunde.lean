@@ -47,19 +47,19 @@ Niederösterreich). Die Entscheidungstexte des VwGH sind nicht durchsucht. Die f
 
 * **VGW-001/016/11933/2021, 22. 9. 2021** (`ECLI:AT:LVWGWI:2021:VGW.001.016.11933.2021`): Ein Hund, den drei Amtstierärzte als
   „American Staffordshire Terrier“ oder als Kreuzung mit Beteiligung eines Pit Bull Terriers einstuften, ist hundeführscheinpflichtig,
-  „zumal auch Kreuzungen der obzitierten Hunderassen vom Gesetz bzw. der Verordnung erfasst werden“ (`kreuzung_mit_gelistetem_ja`).
+  »zumal auch Kreuzungen der obzitierten Hunderassen vom Gesetz bzw. der Verordnung erfasst werden« (`kreuzung_mit_gelistetem_ja`).
 * **VGW-001/004/4420/2018, 9. 5. 2019** (`ECLI:AT:LVWGWI:2019:VGW.001.004.4420.2018`): Der Beschwerdeführer (Verwahrer; Halterin war
   seine Ehefrau) behauptete, der Hund sei kein Listenhund, sondern ein Cane Corso; ein fachtierärztliches Gutachten legte er trotz
-  Gelegenheit nicht vor. „Wenn der Beschwerdeführer selbst das Vorliegen
+  Gelegenheit nicht vor. »Wenn der Beschwerdeführer selbst das Vorliegen
   einer fachtierärztlichen Begutachtung behauptet, wäre es an ihm gelegen, diese beizuschaffen. Da der Hund sohin mangels Vorlage
   einer entsprechenden fachtierärztlichen Begutachtung gemäß § 5a Abs. 10 Wiener Tierhaltegesetz als hundeführscheinpflichtiger Hund
-  gilt, ist der jeweilige objektive Tatbestand der vorgeworfenen Delikte erfüllt.“ (`anhaltspunkte_ohne_gutachten`,
+  gilt, ist der jeweilige objektive Tatbestand der vorgeworfenen Delikte erfüllt.« (`anhaltspunkte_ohne_gutachten`,
   `erscheinungsbild_vor_abstammung`).
 * **VGW-001/042/1418/2021, 25. 6. 2021** (`ECLI:AT:LVWGWI:2021:VGW.001.042.1418.2021`): Zum „Miniature Bullterrier“ stellt das
-  Gericht fest, dass es sich um „eine eigene Hunderasse handelt, welche nicht in der Liste der hundeführscheinpflichten Hunde der
-  Verordnung der Wiener Landesregierung über die Festlegung von hundeführscheinpflichtigen Hunden angeführt ist“; das Verfahren wurde
-  eingestellt. Die Rasse stellte das Gericht nach den vorgelegten Urkunden und der Anmeldung zur Hundesteuer fest („Zur
-  Rasseneinstufung war mangels gegenteiliger Beweismittel den Angaben anlässlich der Anmeldung zur Hundesteuer zu folgen“), ohne
+  Gericht fest, dass es sich um »eine eigene Hunderasse handelt, welche nicht in der Liste der hundeführscheinpflichten Hunde der
+  Verordnung der Wiener Landesregierung über die Festlegung von hundeführscheinpflichtigen Hunden angeführt ist«; das Verfahren wurde
+  eingestellt. Die Rasse stellte das Gericht nach den vorgelegten Urkunden und der Anmeldung zur Hundesteuer fest (»Zur
+  Rasseneinstufung war mangels gegenteiliger Beweismittel den Angaben anlässlich der Anmeldung zur Hundesteuer zu folgen«), ohne
   fachtierärztliches Gutachten und ohne Abs 10 zu erörtern (`miniatur_bullterrier_nicht_gelistet`).
 
 ## Befunde

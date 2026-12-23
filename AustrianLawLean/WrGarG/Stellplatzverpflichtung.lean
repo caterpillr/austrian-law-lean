@@ -32,7 +32,8 @@ Keine Rechtsauskunft. Siehe README.
 ## Rechtsprechung
 
 Abgefragt in den Rechtssätzen (22. Dezember 2026): `ris.py judikatur "GaragenG Wr 2008" --gericht Vwgh` (40 Treffer, zehn
-gesehen) und `"GaragenG Wr 2008 §50" --gericht Lvwg` (12 Treffer, zehn gesehen), dazu `"WGarG"` beim LVwG (2 Treffer). In den
+gesehen) und `"GaragenG Wr 2008 §50" --gericht Lvwg` (12 Treffer, zehn gesehen), dazu `"WGarG"` beim LVwG (2 Treffer); zu
+`"GaragenG Wr 2008 §50a"` (23. Dezember 2026) beim VwGH und beim LVwG 0 Treffer. In den
 gesehenen Texten wurde nichts zur Rundung nach § 50a Abs 2 oder zu den Zonen gefunden; die übrigen Treffer und die
 Entscheidungstexte sind nicht durchsucht. Darunter:
 ECLI:AT:LVWGWI:2014:VGW.111.026.21900.2014 (VGW-111/026/21900/2014), ein Rechtssatz zur Fassung 2014 (er zitiert

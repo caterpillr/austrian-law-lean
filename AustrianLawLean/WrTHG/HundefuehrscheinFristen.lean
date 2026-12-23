@@ -38,16 +38,16 @@ Wortlauts von Abs 8 und 8a), `--suchworte "hundeführscheinpflichtig"` beim VwGH
 eines Höchstgerichts ist nicht gefunden. Im Volltext gelesen (Verwaltungsgericht Wien, ein Landesverwaltungsgericht):
 
 * **VGW-001/042/9497/2025, 28. 7. 2025** (Beschluss, `ECLI:AT:LVWGWI:2025:VGW.001.042.9497.2025`): § 5a Abs 4 Satz 1 verpflichtet den
-  Halter erst mit Ablauf der Frist von drei Monaten, in einer Klammer: „daher mit Ablauf der Dreimonatsfrist beginnend mit dem Zeitpunkt, in welchem kumulativ die
+  Halter erst mit Ablauf der Frist von drei Monaten, in einer Klammer: »daher mit Ablauf der Dreimonatsfrist beginnend mit dem Zeitpunkt, in welchem kumulativ die
   Voraussetzung der Vollendung des sechsten Lebensmonats und zudem der Beginn der Haltung dieses mindestens sechsmonatigen Hundes in Wien
-  erfüllt sind“; und: „Damit ist aber geklärt, dass vor diesem Zeitpunkt des Ablaufs dieser Dreimonatsfrist i.S.d. § 5a Abs. 4 erster
-  Satz Wr. TierhalteG die Ablegung der Hundeprüfung noch nicht erforderlich ist“. Der Hund war etwa 2014 erworben worden, also längst
+  erfüllt sind«; und: »Damit ist aber geklärt, dass vor diesem Zeitpunkt des Ablaufs dieser Dreimonatsfrist i.S.d. § 5a Abs. 4 erster
+  Satz Wr. TierhalteG die Ablegung der Hundeprüfung noch nicht erforderlich ist«. Der Hund war etwa 2014 erworben worden, also längst
   erwachsen; das Verfahren wurde eingestellt, weil sich nicht erweisen ließ, dass er länger als etwa eine Woche in Wien gehalten wurde.
   Die Aussage über den sechsten Lebensmonat ist daher eine nicht tragende Nebenbemerkung; die Revision wurde nicht zugelassen
   (`beginn_spaeteres`, `erforderlich_erst_nach_ablauf`).
-* **VGW-001/019/10957/2019, 30. 9. 2019** (Rechtssatz, `ECLI:AT:LVWGWI:2019:VGW.001.019.10957.2019`): „Die Haltung oder Verwahrung
+* **VGW-001/019/10957/2019, 30. 9. 2019** (Rechtssatz, `ECLI:AT:LVWGWI:2019:VGW.001.019.10957.2019`): »Die Haltung oder Verwahrung
   mehrere Hunde, für die ein Hundeführschein zu absolvieren ist, ohne im Besitz eines entsprechenden Sachkundenachweises
-  (Hundeführschein) zu sein, begründet selbstständige, gesondert zu verfolgende und zu ahndende Verwaltungsübertretungen.“ (Im Modell:
+  (Hundeführschein) zu sein, begründet selbstständige, gesondert zu verfolgende und zu ahndende Verwaltungsübertretungen.« (Im Modell:
   Die Fristen laufen je Hund.)
 
 ## Spannungen
@@ -59,9 +59,9 @@ eines Höchstgerichts ist nicht gefunden. Im Volltext gelesen (Verwaltungsgerich
 Abs 1 erfasst nur einen „mindestens 6 Monate alten Hund“.
 
 **Rechtsprechung:** Verwaltungsgericht Wien VGW-001/042/9497/2025, 28. 7. 2025 (Beschluss; nicht tragende Nebenbemerkung in einer
-Klammer, der Fall betraf einen erwachsenen Hund): „mit Ablauf der Dreimonatsfrist beginnend mit dem
+Klammer, der Fall betraf einen erwachsenen Hund): »mit Ablauf der Dreimonatsfrist beginnend mit dem
 Zeitpunkt, in welchem kumulativ die Voraussetzung der Vollendung des sechsten Lebensmonats und zudem der Beginn der Haltung dieses
-mindestens sechsmonatigen Hundes in Wien erfüllt sind“.
+mindestens sechsmonatigen Hundes in Wien erfüllt sind«.
 
 **Modell:** folgt als Lesart dieser Bemerkung (`halterFristEnde`, Beginn am späteren der beiden Tage); die Gegenlesart, die nur auf den
 Tag der Aufnahme schaut, ist `halterFristEndeAbAufnahme`. Für einen Welpen, der am 1. März 2026 geboren und am 15. Mai 2026 aufgenommen
