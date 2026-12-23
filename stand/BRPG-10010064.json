@@ -32,7 +32,10 @@
         "AustrianLawLean/BRPG/AnerkennungAllaussagen.lean",
         "AustrianLawLean/BRPG/Pruefung.lean"
       ],
-      "notiz": "Abs 1 und 2 modelliert (Entfall nach VfGH V 11/2018), Abs 3 nicht"
+      "notiz": "Abs 1 und 2 modelliert (Entfall nach VfGH V 11/2018), Abs 3 nicht",
+      "historisch": [
+        "NOR40173182"
+      ]
     },
     {
       "kurz": "BRPG",
@@ -78,7 +81,11 @@
         "AustrianLawLean/BRPG/WiederholungAllaussagen.lean",
         "AustrianLawLean/Fragen/Berufsreifepruefung.lean"
       ],
-      "notiz": "Abs 1 Stufen, Abs 3 bis 5 modelliert"
+      "notiz": "Abs 1 Stufen, Abs 3 bis 5 modelliert",
+      "historisch": [
+        "NOR40100905",
+        "NOR40173183"
+      ]
     },
     {
       "kurz": "BRPG",

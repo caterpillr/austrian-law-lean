@@ -1,0 +1,22 @@
+{
+  "gesetzesnummer": "10009486",
+  "indizes": [
+    "70/06 Schulunterricht"
+  ],
+  "normen": [
+    {
+      "kurz": "Externistenprüfungsverordnung",
+      "gesetzesnummer": "10009486",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR40253240",
+      "hash": "sha256:bccdd2b11353dd001d10f603de05e4b5ee6b4b44ae15c3de9d3b711ca6599d35",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/BRPG/Pruefung.lean"
+      ],
+      "notiz": "nur zu BRPG § 7 Abs 4 zitiert (§ 1 Abs 3 BRPG, ErläutRV 682 XXV. GP), nicht modelliert"
+    }
+  ]
+}
