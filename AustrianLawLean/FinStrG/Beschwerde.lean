@@ -31,7 +31,7 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 150 (26/0/2), § 
 ## Befunde
 
 * **Eine Einstellung kann der Beschuldigte nicht anfechten, der Amtsbeauftragte schon** (`einstellung_nur_amtsbeauftragter`), aber nur, wenn ein Spruchsenat entschieden hat.
-* **Gegen ein Erkenntnis schiebt die Beschwerde von selbst auf, gegen andere Bescheide nur auf Antrag** (`finstrg_aufschub_beispiele`).
+* **Gegen ein Erkenntnis schiebt die Beschwerde von selbst auf, gegen andere Bescheide nur auf Antrag** (`finstrg_beschwerdeaufschub_beispiele`).
 * **Wer auf die Beschwerde verzichtet, bevor das Erkenntnis verkündet oder zugestellt ist, hat nach § 154 nicht verzichtet** (`finstrg_beschwerdeverzicht_beispiele`): Anders als beim Einspruch (§ 145 Abs 3) sieht das Gesetz keinen Verzicht im Voraus vor.
 
 ## Auslegung
@@ -60,7 +60,7 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 150 (26/0/2), § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 150 bis 156 FinStrG (Beschwerde: Berechtigung, aufschiebende Wirkung, Säumnis, Inhalt, Verzicht, Zurücknahme, Mängel), VwGH Ro 2023/16/0010, Ra 2026/16/0048, Ra 2023/16/0075, VfGH B1552/92 | `einstellung_nur_amtsbeauftragter`, `finstrg_aufschub_beispiele`, `finstrg_saeumnis_beispiele`, `finstrg_erledigung_beispiele`
+-- Modultabelle: §§ 150 bis 156 FinStrG (Beschwerde: Berechtigung, aufschiebende Wirkung, Säumnis, Inhalt, Verzicht, Zurücknahme, Mängel), VwGH Ro 2023/16/0010, Ra 2026/16/0048, Ra 2023/16/0075, VfGH B1552/92 | `einstellung_nur_amtsbeauftragter`, `finstrg_beschwerdeaufschub_beispiele`, `finstrg_saeumnis_beispiele`, `finstrg_erledigung_beispiele`
 
 namespace AustrianLawLean.FinStrG.Beschwerde
 
@@ -201,7 +201,7 @@ def aufschub (g : Vollzugsgegenstand) (beantragt : Bool) (schaden oeffentlich : 
       | .offen => .offen
 
 /-- Beispiele zu jedem Gegenstand und jeder Voraussetzung. -/
-theorem finstrg_aufschub_beispiele :
+theorem finstrg_beschwerdeaufschub_beispiele :
     aufschub .erkenntnis false .nein .ja = .kraftGesetzes ∧ aufschub .haftNachErkenntnis true .ja .nein = .keiner ∧ aufschub .bescheid true .ja .nein = .zuzuerkennen ∧ aufschub .bescheid false .ja .nein = .keiner ∧ aufschub .bescheid true .nein .nein = .keiner ∧ aufschub .bescheid true .ja .ja = .keiner ∧ aufschub .bescheid true .offen .nein = .offen ∧ aufschub .bescheid true .ja .offen = .offen ∧
     aufschub .befehlsgewalt true .ja .nein = .nichtGeregelt := by
   decide

@@ -85,4 +85,10 @@ VwGH, OGH und VfGH nach Norm zu jedem Paragraphen; Trefferzahlen und gelesene Me
 
 ## Prüfungen
 
-@@PRUEF@@
+* **Build:** `lake build --wfail` aller Module, die ein FinStrG-Modul importieren, mit dem Stand von main nach PR #1317: ohne Fehler und Warnung.
+* **Mutation,** getötete von gültigen Mutanten: Strafverfuegung 94 von 94, Beschwerde 86 von 91, Beschwerdeverfahren 96 von 97, Wiederaufnahme 66 von 69. Sechs der neun Überlebenden zeigten fehlende Beispiele in `inhalt`, `bfgVerhandlung` und `betreiben`; diese sind ergänzt, und die drei Funktionen haben beim zweiten Lauf keine Überlebenden. Die übrigen drei sind gleichwertig (vertauschte Seiten von `Wertung.und`).
+* **Schlussteile:** Im reinen Text ist nicht zu sehen, ob Worte nach einer Aufzählung nur zur letzten lit gehören; so war § 160 Abs 2 zuerst falsch gelesen. Alle 375 FinStrG-Dokumente in `stand/` sind deshalb nach der Auszeichnung des RIS durchsucht. Die gefundenen Schlussteile sind durchgesehen, die mit einer Bedingung (§§ 23, 33, 40, 165) auch gegen den Code; kein weiterer Fehler.
+* **Skripte:** `check_sources.sh --ohne-tests` und die Python-Tests in `verify/` ohne Fehler; `hinweise.py --nur-fehler` ohne Treffer in FinStrG. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`; diese Datei ändert der Zweig nicht.
+* **Zitate:** Gesetz, Rechtsprechung und Materialien sind maschinell gegen die geladenen Texte abgeglichen, bei der Rechtsprechung auch, ob das Zitat aus der genannten Entscheidung stammt.
+* **Doppelte Satznamen:** keine neuen.
+* **Nicht gelaufen:** das Gate, der volle Build und die Linkprüfung.

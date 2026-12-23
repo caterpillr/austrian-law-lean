@@ -337,7 +337,7 @@ def berichtigung (f : Fehler) (verjaehrt : Wertung) : Berichtigung :=
     | .offen => .offen
 
 /-- Ausgewiesen (alle Ausgänge). -/
-theorem finstrg_berichtigung_beispiele :
+theorem finstrg_entscheidung_berichtigen_beispiele :
     berichtigung .schreibOderRechenfehler .nein = .erlaubt ∧ berichtigung .aehnlichesVersehen .nein = .erlaubt ∧ berichtigung .schreibOderRechenfehler .ja = .zuSpaet ∧ berichtigung .aehnlichesVersehen .offen = .offen ∧ berichtigung .anderer .nein = .nichtGeregelt := by
   decide
 
