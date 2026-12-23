@@ -89,8 +89,8 @@ VwGH, OGH und VfGH nach Norm zu jedem Paragraphen; Trefferzahlen und gelesene Me
 
 ## Prüfungen
 
-* **Build:** `lake build --wfail` aller Module, die ein FinStrG-Modul importieren, auf dem Stand mit Paket 7: ohne Fehler und Warnung. Danach nur zwei Satznamen in `Verhandlung` geändert und die Module dieses Pakets neu gebaut.
-* **Mutation,** getötete von gültigen Mutanten: Untersuchungsverfahren 47 von 51, Abstimmung 41 von 45, Verhandlung 116 von 118, Erkenntnis 87 von 90. Alle Überlebenden sind gleichwertig: vertauschte Seiten von `Wertung.und` oder `Wertung.oder`, bei `schuldig` drei andere Schreibweisen von „mindestens zwei von drei Stimmen“, bei `tatenFuerStrafe` vertauschte Stimmen in der symmetrischen Funktion `schuldig`.
+* **Build:** `lake build --wfail` aller Module, die ein FinStrG-Modul importieren, nach dem Einarbeiten des Reviews und mit dem Stand von main (StVG Paket 4): ohne Fehler und Warnung.
+* **Mutation,** getötete von gültigen Mutanten: Untersuchungsverfahren 47 von 51, Abstimmung 41 von 45, Verhandlung 116 von 118, Erkenntnis 87 von 90. Alle Überlebenden sind gleichwertig: vertauschte Seiten von `Wertung.und` oder `Wertung.oder`, bei `schuldig` drei andere Schreibweisen von „mindestens zwei von drei Stimmen“, bei `tatenFuerStrafe` vertauschte Stimmen in der symmetrischen Funktion `schuldig`. Nach dem Review sind nur die geänderten und neuen Funktionen noch einmal geprüft: Untersuchungsverfahren 10 von 12, Abstimmung 3 von 3, Verhandlung 27 von 29, Erkenntnis 32 von 35; die Überlebenden sind vertauschte Seiten von `Wertung.und` oder `Wertung.oder`.
 * **Skripte:** `check_sources.sh --ohne-tests` und die Python-Tests in `verify/` ohne Fehler; `zitate.py` für die neuen Module ohne Fehlzitat; `hinweise.py --nur-fehler` ohne Treffer in FinStrG. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`; diese Datei ändert der Zweig nicht.
 * **Zitate:** Gesetz, Rechtsprechung und Materialien sind maschinell gegen die geladenen Texte abgeglichen, bei der Rechtsprechung auch, ob das Zitat aus der genannten Entscheidung stammt.
 * **Doppelte Satznamen:** keine neuen.
