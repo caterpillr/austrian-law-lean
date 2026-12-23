@@ -1728,7 +1728,7 @@ def sortier_schluessel(titel: str) -> tuple:
 FRAGEN_ZU_DATEI = {"Wohnungseigentum": "Wohnungseigentum", "Mietrecht": "Miete"}
 FRAGEN_GRUPPE = {
     "Alleinerziehende": 2,  # AustrianLawLean/Fragen/Alleinerziehende.lean
-    "Bergfuehrer": 2, "Ortsbild": 2, "Rettungsdienst3": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst
+    "Bergfuehrer": 2, "Ortsbild": 2, "Rettungsdienst3": 2, "Krankenanstalten": 2,  # Landesrecht: Bergführer, Ortsbildschutz, Rettungsdienst, Spital
     "OoeKinderbetreuung": 2,  # AustrianLawLean/Fragen/OoeKinderbetreuung.lean
     "Haftentschaedigung": 6,
     "OGAnmeldungBeteiligung": 5, "OGGesellschafterpflichtenAllaussagen": 5, "OGGeschaeftsfuehrungAllaussagen": 5, "OGGewinn": 5, "UmlaufvermoegenAllaussagen": 5, "AnhangAngabenAllaussagen": 5, "Konzernabschluss": 5, "AssoziierteAllaussagen": 5,

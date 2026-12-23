@@ -1,0 +1,20 @@
+{
+  "land": "Steiermark",
+  "gesetzesnummer": "20000106",
+  "normen": [
+    {
+      "kurz": "StKAG",
+      "gesetzesnummer": "20000106",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "LST40022192",
+      "hash": "sha256:c4480af4432e224146f93ba2b38a4b45a79c48a9ac0eaf2a67ca27ab3295c479",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "land": "Steiermark",
+      "dateien": [
+        "AustrianLawLean/StKAG/Kostenbeitrag.lean"
+      ]
+    }
+  ]
+}

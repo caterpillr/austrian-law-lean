@@ -19,6 +19,20 @@
         "AustrianLawLean/KAKuG/Aufnahme.lean"
       ],
       "notiz": "Aufnahme von Patienten; Abs 8 „soweit die Voraussetzungen nach Abs. 1 bis 7 gegeben sind“ (Ausführungsgesetz, Issue #128)."
+    },
+    {
+      "kurz": "Oö. KAG 1997",
+      "gesetzesnummer": "10000568",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LOO40018298",
+      "hash": "sha256:bc4001246150aecf2d9ceac695a7b0e246e1e40610b1a4e17eafd53751c068e7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "land": "Oberösterreich",
+      "dateien": [
+        "AustrianLawLean/OoeKAG/Kostenbeitrag.lean"
+      ]
     }
   ]
 }
