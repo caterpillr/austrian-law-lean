@@ -42,7 +42,7 @@ Waren die Durchsuchung und die Beschlagnahme zulässig, und was gilt für die Na
 * **Geschäftsräume offen (`variante_c`):** Ob Art 9 StGG Geschäftsräume schützt, entscheidet das Modell nicht; das Ergebnis ist `offen`, auch mit Befehl. Die StPO knüpft dagegen an `lit a` (nicht allgemein zugänglicher Raum) und `lit b` (durch das Hausrecht geschützter Ort) des § 117 Z 2 an; ob ein Geschäftsraum unter `lit a` oder `lit b` einzuordnen ist, hängt an derselben offenen Frage wie Art 9 StGG (siehe `StPO.Durchsuchung`).
 * **Das Mobiltelefon (`handy_haupt`, `handy_ohne_bewilligung`, `handy_variante_d`):** Neue Rechtslage (Verfahren 2026): Beschlagnahme von Datenträgern und Daten nur mit Anordnung und gerichtlicher Bewilligung
   (§ 115f Abs 2 StPO). Ohne Bewilligung und ohne Gefahr im Verzug in einem der drei Fälle ist sie unzulässig; bei Gefahr im Verzug und drohendem Verlust darf die Kriminalpolizei von sich aus sichern, die
-  **Einsicht** in die Daten ist dabei nach der Lesart nicht eingeschlossen (`einsichtVorlaeufig`; nur im Fall des flüchtigen Beschuldigten).
+  vorläufige **Einsicht** in die Daten ist dann ebenfalls erlaubt (`einsichtVorlaeufig`, Lesart nach dem Ausschussbericht; nach der Gegenlesart nur im Fall des flüchtigen Beschuldigten).
 * **Die Zeitgrenze (`variante_e`):** Verfahren am 15. 12. 2024 begonnen, Beschlagnahme am 31. 12. 2024 angeordnet: alte Rechtslage (nur Staatsanwaltschaft, § 110 Abs 2 StPO); am 1. 1. 2025 angeordnet: neue Rechtslage mit
   gerichtlicher Bewilligung (§ 516 Abs 13 StPO). Der VfGH hat die alte Fassung wegen fehlender richterlicher Kontrolle aufgehoben (G352/2021, siehe Praxisfall 24).
 * **Gespeicherte Chatnachrichten (`nachrichten`):** Ob Art 10a StGG auf dem Gerät gespeicherte Nachrichten schützt, ist offen (die gelesenen Rechtssätze nennen nur Nachrichten, die im Wege des Fernmeldeverkehrs übermittelt werden):
@@ -131,12 +131,15 @@ theorem handy_haupt :
 theorem handy_ohne_bewilligung :
     Sicherstellung.pruefeDaten { handyHaupt with bewilligt := false } = .unzulaessig .keineBewilligungKeineGefahr := by decide
 
-/-- Variante D: Ohne Bewilligung, aber Verlust der Daten zu befürchten und Gefahr im Verzug: die Kriminalpolizei darf von sich aus sichern; die Einsicht gehört nach der Lesart nicht dazu. -/
+/-- Variante D: Ohne Bewilligung, aber Verlust der Daten zu befürchten und Gefahr im Verzug: die Kriminalpolizei darf von sich aus sichern; sie darf auch vorläufig Einsicht nehmen; nach der engeren Gegenlesart nicht. -/
 theorem handy_variante_d :
     Sicherstellung.pruefeDaten
       { erforderlich := .ja, tatsachen := .ja, gefahrFall := some .verlustZuBefuerchten, gefahrImVerzug := .ja, fallGegeben := .ja } =
         .zulaessig .vonSichAus ∧
-    Sicherstellung.einsichtVorlaeufig (some .verlustZuBefuerchten) = false := by decide
+    Sicherstellung.einsichtVorlaeufig
+      { erforderlich := .ja, tatsachen := .ja, gefahrFall := some .verlustZuBefuerchten, gefahrImVerzug := .ja, fallGegeben := .ja } = .ja ∧
+    Sicherstellung.einsichtVorlaeufigEng
+      { erforderlich := .ja, tatsachen := .ja, gefahrFall := some .verlustZuBefuerchten, gefahrImVerzug := .ja, fallGegeben := .ja } = .nein := by decide
 
 /-- Variante E: Verfahren am 15. 12. 2024, Anordnung am 31. 12. 2024: alte Rechtslage, nur die Staatsanwaltschaft; Anordnung am 1. 1. 2025: neue Rechtslage. -/
 theorem variante_e :

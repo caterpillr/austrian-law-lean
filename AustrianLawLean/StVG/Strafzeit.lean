@@ -88,8 +88,8 @@ das Modell von Belang:
   angerechnet ist; die Zusammenrechnung mehrerer Freiheitsstrafen (§ 46 Abs 5 StGB).
 * Die Entlassung auf richterliche Anordnung (§ 148 Abs 3), die Entlassung in den Stunden zwischen 18 und 8 Uhr bei kurzen Strafen
   (§ 156 Abs 1 Satz 2), Uhrzeiten.
-* Der Aufschub des Strafvollzugs (§§ 5 bis 7), die Anordnung des Vollzugs durch das Gericht (§ 3 Abs 1 Satz 1), Vorführung und
-  Fahndung (§ 3 Abs 2 bis 3), Verfahren und Widerruf des Aufschubs bei gemeinnützigen Leistungen (§ 3a Abs 3 bis 5).
+* Die Anordnung des Vollzugs durch das Gericht (§ 3 Abs 1 Satz 1), Vorführung und
+  Fahndung (§ 3 Abs 2 bis 3), Verfahren und Widerruf des Aufschubs bei gemeinnützigen Leistungen (§ 3a Abs 3 bis 5). Der Aufschub nach §§ 5 bis 7 steht in `StVG.Aufschub`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
