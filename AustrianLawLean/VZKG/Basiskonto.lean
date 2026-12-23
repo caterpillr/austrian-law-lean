@@ -112,6 +112,9 @@ bestätigt den Wortlaut von § 24 Abs 1 Z 1 („und er die in § 25 Abs. 1 genan
 kann“) und nennt Beispiele für fehlende Nutzbarkeit; das Modell setzt die Nutzbarkeit als Parameter
 (`Lage.kontoErlaubtAlleDienste`). Zu § 27 liefert die Abfrage (`VZKG §27`, Justiz) keinen Treffer.
 
+Zum Umfang der Obergrenzen: **RS0132481** (OGH 9 Ob 76/18v, 24. 1. 2019, ECLI:AT:OGH0002:2019:RS0132481):
+RS0132481 »Die in § 26 Abs 1 und 2 VZKG festgelegten Obergrenzen sind grundsätzlich für alle Entgelte maßgeblich, die unter den weiten Entgeltbegriff des § 2 Z 15 VZKG fallen.« Die Beträge decken also nicht nur die Dienste des § 25 Abs 1 ab, sondern auch die Nebenpflichten nach dem ZaDiG 2018; der Jahresbetrag, den `entgeltZulaessig` prüft, ist entsprechend zu verstehen.
+
 Zu § 26 (Issue #57, teilweise): OGH 9 Ob 76/18v, 24. 1. 2019 (`JJT_20190124_OGH0002_0090OB00076_18V0000_000`)
 und OLG Wien 129 R 21/18h, 19. 4. 2018 (`JJT_20180419_OLG0009_12900R00021_18H0000_000`, Rechtssatz
 `JJR_20180419_OLG0009_12900R00021_18H0000_001`) behandeln Basiskonto-Klauseln gegen die Obergrenze des § 26 Abs 1. Der OGH rechnet mit dem im Vertrag vereinbarten »jährliches Pauschalentgelt von 80 EUR«

@@ -2,6 +2,8 @@
 
 Gegenstand: `VZKG/Valorisierung.lean` (neu), `VZKG/Basiskonto.lean` (Dateikopf), `Fragen/Basiskonto.lean`. Keine Rechtsauskunft.
 
+Hinweis: Obergrenze von `urteil … = .nein`, Fragetexte und Fund 8 sind durch die Überarbeitung überholt, siehe `reviews/2026-12-23-pr1295-maintainer.md`.
+
 ## Blindantworten (vor Sicht auf den Code, nur §§ 26, 32, 36)
 
 * Grenzen (Cent, normal/schutzbedürftig): 18. 9. 2016 bis 31. 12. 2018: 8000/4000; 2019/20: 8350/4175; 2021/22: 8597/4299; 2023/24: 9696/4848; 2025/26: 10651/5325; ab 2027 nach dem August 2026.

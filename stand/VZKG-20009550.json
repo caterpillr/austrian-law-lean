@@ -210,6 +210,15 @@
         "AustrianLawLean/VZKG/Basiskonto.lean",
         "AustrianLawLean/VZKG/Kontowechsel.lean"
       ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "VZKG §26",
+      "gericht": "Justiz",
+      "dateien": [
+        "AustrianLawLean/VZKG/Basiskonto.lean",
+        "AustrianLawLean/VZKG/Valorisierung.lean"
+      ]
     }
   ]
 }
