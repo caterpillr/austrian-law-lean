@@ -41,8 +41,9 @@ Anlage 7, Art II Abs 2 und 3). Das Modell rechnet solche Fälle nicht: `eintragu
 
 ## Rechtsprechung
 
-Nicht abgefragt in diesem Modul. Die Bestimmungen sind hier aus dem Gesetzeswortlaut modelliert; die Landesverfassung (Art 31 K-LVG,
-Quorum 7.500) steht in `Landesverfassung.Volksrechte`.
+Abgefragt am 23. Dezember 2026 (VfGH, Justiz, LVwG; Rechtssätze und Entscheidungstexte): keine Treffer zu diesem Gesetz (Einzelheiten
+im Prüfblatt, Tabelle 3). Die Bestimmungen sind aus dem Gesetzeswortlaut modelliert; die Landesverfassung (Art 31 K-LVG, Quorum 7.500)
+steht in `Landesverfassung.Volksrechte`.
 
 ## Befunde
 
@@ -196,8 +197,9 @@ theorem volksbegehren_grenze :
     volksbegehrenRecht 7499 = false ∧ volksbegehrenRecht 7500 = true := by
   decide
 
-/-- Befund: Die Zahlung ist in § 3 Abs 7 und 8 je Anlass geregelt; nur die Anmeldung, die vor dem Einleitungsantrag zurückgezogen
-    wird, bleibt ungeregelt (§ 4 Abs 6). Ausgewiesen: der Satz folgt aus der Definition. -/
+/-- Befund: Die Zahlung ist in § 3 Abs 7 und 8 für die dort genannten Anlässe geregelt. Der Rückzug der Anmeldung vor dem
+    Einleitungsantrag (§ 4 Abs 6) ist hier als ungeregelt modelliert; die Nicht-Zulassung (§ 4 Abs 2 und 3) und der Fristablauf ohne
+    Einleitungsantrag (§ 4 Abs 7) sind im Modell nicht als Anlass geführt. Ausgewiesen: der Satz folgt aus der Definition. -/
 theorem anmeldung_zurueck_ungeregelt :
     kostenbeitrag .anmeldungZurueckgezogen = .nichtGeregelt := by
   decide
