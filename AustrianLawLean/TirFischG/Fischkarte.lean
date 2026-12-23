@@ -135,6 +135,4 @@ example : tirolKarteVoraussetzungen 14 true false true ja ja = ja := by decide
 example : tirolKarteVoraussetzungen 14 true false true offen nein = offen := by decide
 example : tirolKarteVoraussetzungen 14 true false true nein nein = ja := by decide
 
-
-
 end AustrianLawLean.TirFischG

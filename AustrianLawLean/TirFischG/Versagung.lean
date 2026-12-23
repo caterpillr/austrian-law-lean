@@ -38,7 +38,7 @@ zu einer Versagung der Fischerkarte; Volltext ‚Fischerkarte UND Versagung‘ b
 * **Die Höchstdauer hängt am Grund:** drei Jahre bei lit a und e, sechs bei lit c und d. Vier Jahre nach der Rechtskraft ist
   eine Versagung nach lit a sicher vorbei, eine nach lit c vielleicht noch nicht (Beispiele unten).
 * **Nach der Einziehung beginnt die Frist neu (§ 18 Abs 2 Satz 2):** Wird die schon ausgestellte Karte eingezogen, zählt die
-  Dauer ab der Rechtskraft dieser Entscheidung, auch wenn die Bestrafung Jahre zurückliegt (`beispiel_einziehung`). Ob die
+  Dauer ab der Rechtskraft dieser Entscheidung, auch wenn die Bestrafung Jahre zurückliegt (zum Beispiel `beispiel_einziehung`). Ob die
   Einziehung dann noch zulässig ist (ob nach Ablauf der Höchstdauer noch ein Versagungsgrund besteht), sagt der Text nicht;
   das Modell prüft es nicht und setzt die Einziehung als erfolgt voraus.
 * **Mehrere Gründe (`versagtACDE_ja_gdw`):** Jeder Grund wird für sich gerechnet; versagt wird, solange nach wenigstens
@@ -249,7 +249,8 @@ theorem versagt_eq_versagungACDE (f : Versagungsfall) (s : Datum) :
   unfold versagt versagungACDE
   cases laeuft f s <;> cases f.ausserVerhaeltnis <;> rfl
 
-/-- § 18 Abs 1 lit b mit § 62 Abs 5: Ein dauernder Verlust versagt ab seiner Wirksamkeit an jedem Tag. -/
+/-- § 18 Abs 1 lit b mit § 62 Abs 5: Ein dauernder Verlust versagt ab seiner Wirksamkeit an jedem Tag (ausgewiesen: entfaltet
+`litB`). -/
 theorem litB_dauernd (w s : Datum) (n : Wertung) (h : Datum.toTag w ≤ Datum.toTag s) :
     litB (some ⟨w, none⟩) s n = ja := by
   have h1 : ¬ Datum.toTag s < Datum.toTag w := by omega
