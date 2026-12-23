@@ -1,0 +1,237 @@
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.JN.InlaendischeGerichtsbarkeit
+import AustrianLawLean.JN.Zustaendigkeit
+import AustrianLawLean.JN.WahlgerichtsstandNetzUndReise
+
+/-!
+# Außerstreitsachen und Verlassenschaften (§§ 104a bis 107 JN)
+
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, JN (Gesetzesnummer `10001697`): § 104a (`NOR12020894`), § 105 (`NOR40173204`), § 106 (`NOR40173205`), § 107 (`NOR40173206`). Außerdem die
+frühere Fassung des § 105 (`NOR12020896`, 1920 bis 2004) und des § 106 (`NOR40046892`, 2005 bis 16. August 2015).
+
+Zitate:
+* **§ 104a JN:**
+  * § 104a: „Soweit nicht anderes bestimmt ist, sind in Geschäften außer Streitsachen die Bezirksgerichte sachlich zuständig.“
+* **§ 105 JN:**
+  * § 105 Abs 1 Satz 1: „Die Verlassenschaftsverfahren (§§ 143 bis 185 AußStrG) gehören vor das Gericht, in dessen Sprengel der Verstorbene seinen allgemeinen Gerichtsstand in Streitsachen hatte.“
+  * § 105 Abs 1 Satz 2: „Lässt sich ein solcher im Inland nicht ermitteln oder ist er bei mehreren Gerichten begründet, so gehören sie vor das Gericht, in dessen Sprengel sich der größte Teil des im Inland gelegenen Vermögens des Verstorbenen befindet, sonst vor das Bezirksgericht Innere Stadt Wien.“
+  * § 105 Abs 2: „Für die Anpassung nach Art. 31 EuErbVO ist jedes Gericht zuständig, in dessen Sprengel sich eine der Sachen befindet, an der das anzupassende Recht geltend gemacht wird.“
+  * § 105 Abs 3: „Für einstweilige Maßnahmen und Maßnahmen zur Sicherung der Verlassenschaft im Sinn des Art. 19 EuErbVO ist das Gericht zuständig, in dessen Sprengel sich der Teil der Verlassenschaft befindet, den die Maßnahme betrifft.“
+  * § 105 Abs 4: „Für die Entgegennahme einer Erklärung im Sinn des Art. 13 EuErbVO über ihre Annahme oder Ausschlagung der Erbschaft, eines Vermächtnisses oder ihres Pflichtteils oder einer Erklärung über die Begrenzung ihrer Haftung für Verbindlichkeiten der Verlassenschaft für Zwecke eines ausländischen Verlassenschaftsverfahrens ist das Gericht zuständig, in dessen Sprengel die Person, die die Erklärung abgibt, ihren gewöhnlichen Aufenthalt hat.“
+* **§ 106 JN:**
+  * § 106: „Die inländische Gerichtsbarkeit für die Abhandlung einer Verlassenschaft im Inland und für ein dieses ersetzendes Verfahren (§§ 153 ff. AußStrG) ist gegeben, soweit dies erforderlich ist, um einem internationalen Übereinkommen im Sinn des Art. 75 Abs. 1 EuErbVO zu entsprechen.“
+* **§ 107 JN:**
+  * § 107: „Zur Entscheidung über Einwände gegen die Authentizität einer öffentlichen Urkunde (Art. 59 Abs. 2 EuErbVO) ist das Gericht zuständig, in dessen Sprengel die Urkunde ausgestellt worden ist.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+**Seit wann.** § 104a seit 1. Juli 1978. § 105 Abs 1 in der geltenden Gestalt für Verlassenschaftsverfahren, die nach dem 31. Dezember 2004
+erstmals bei Gericht oder beim Gerichtskommissär anhängig gemacht wurden, sofern sie nicht früher hätten eingeleitet werden können
+(Art. 32 § 3 Abs 2 AußStr-BegleitG, BGBl. I Nr. 112/2003); § 105 Abs 2 bis 4, § 106 und § 107 in der geltenden Fassung, wenn die
+verstorbene Person am 17. August 2015 oder danach gestorben ist (Art. 16 ErbRÄG 2015, BGBl. I Nr. 87/2015), sonst in der nicht
+geänderten Fassung.
+
+## Rechtsprechung
+
+Abgefragt am 23. Dezember 2026, Justiz: § 104a (0 Treffer), § 105 (4), § 106 (9), § 107 (2). Nicht abgefragt: VwGH und VfGH.
+
+* § 105, OGH **RS0046807** (`ECLI:AT:OGH0002:1964:RS0046807`, 8Nd207/64): »Hatte der Verstorbene einen doppelten Wohnsitz, entscheidet hinsichtlich der Zuständigkeit zur Durchführung des Verlassenschaftsverfahrens das Zuvorkommen.« Einordnung: Alte Fassung (mehrere allgemeine Gerichtsstände: Zuvorkommen); durch den geltenden Abs 1 Satz 2 überholt, für die alte Fassung mit einem Gerichtsstand unerheblich; bei mehreren nach der alten Fassung offen.
+
+Die Treffer zu §§ 106 und 107 betreffen frühere Fassungen oder § 28 JN und sind nicht herangezogen.
+
+## Spannungen
+
+**Wortlautfragen ohne belegtes Auseinandergehen:**
+
+* § 106 sagt nur, wann die inländische Gerichtsbarkeit ‚soweit erforderlich‘ besteht. Ohne dieses Erfordernis beantwortet § 106 sie nicht;
+  die Zuständigkeit nach der EuErbVO ist nicht berechnet.
+
+## Befunde
+
+* Für Todesfälle vor dem 17. August 2015 gilt § 106 alter Fassung mit eigener Regelung nach Vermögensart und Staatsbürgerschaft.
+* § 105 Abs 1 Satz 2: Bei keinem oder mehreren allgemeinen Gerichtsständen zählt der größte Teil des inländischen Vermögens.
+
+## Annahmen
+
+* Die Sprengel sind nur inländische; die Gerichtsstände sind jene in Streitsachen.
+* Ist offen, ob das Verfahren früher hätte eingeleitet werden können, wird gerechnet, wenn beide Fassungen dasselbe Ergebnis haben.
+
+## Nicht modelliert
+
+Die EuErbVO (außer soweit die Paragraphen auf sie verweisen), Art. 75 EuErbVO, die Verfahren nach §§ 143 bis 185 AußStrG selbst
+(siehe `AussStrG/Todesfallverfahren`), die frühere Fassung des § 107.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 104a bis 107 JN, OGH RS0046807 | `jnAbhandlungKette`, `jnErbStichtag2015`, `jnErbGerichtsbarkeitAlt`
+
+namespace AustrianLawLean.JN.Verlassenschaftszustaendigkeit
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.JN.InlaendischeGerichtsbarkeit (Gerichtsbarkeit)
+open AustrianLawLean.JN.Zustaendigkeit (Gerichtsart)
+open AustrianLawLean.JN.WahlgerichtsstandNetzUndReise (Angebot angebotBei)
+
+/-- Stichtag des Art. 16 ErbRÄG 2015 (Todestag). -/
+def erbStichtag : Datum := ⟨2015, 8, 17⟩
+
+/-! ## § 104a -/
+
+/-- § 104a: In Außerstreitsachen sind die Bezirksgerichte sachlich zuständig, soweit nicht anderes bestimmt ist.
+@key 10001697/p104a/t1 -/
+def sachlichAusserStreit (andersBestimmt : Option Gerichtsart) : Gerichtsart := andersBestimmt.getD .bezirksgericht
+
+theorem jnAusserStreitBezirksgericht :
+    sachlichAusserStreit none = .bezirksgericht ∧ sachlichAusserStreit (some .gerichtshofErsterInstanz) = .gerichtshofErsterInstanz := by
+  decide
+
+/-! ## § 105 Abs 1 -/
+
+/-- Das zuständige Verlassenschaftsgericht. -/
+inductive Verlassgericht where
+  | sprengel (s : List Nat)
+  | innereStadtWien
+  | offen
+  deriving DecidableEq, Repr
+
+structure Abhandlung where
+  /-- Tag, an dem das Verfahren erstmals bei Gericht oder beim Gerichtskommissär anhängig gemacht wurde. -/
+  ersteAnhaengigkeit : Datum
+  haetteFrueherEingeleitetWerdenKoennen : Wertung
+  /-- Sprengel der allgemeinen Gerichtsstände der verstorbenen Person in Streitsachen. -/
+  allgemein : List Nat
+  /-- Sprengel mit dem größten Teil des inländischen Vermögens. -/
+  groessterTeil : Option Nat
+
+/-- § 105 Abs 1 geltender Fassung.
+@key 10001697/p105/abs1/satz1
+@key 10001697/p105/abs1/satz2 -/
+def neuesRecht (a : Abhandlung) : Verlassgericht :=
+  match a.allgemein.eraseDups with
+  | [s] => .sprengel [s]
+  | _ => match a.groessterTeil with
+    | some g => .sprengel [g]
+    | none => .innereStadtWien
+
+/-- Die frühere Fassung (`NOR12020896`): das Gericht des allgemeinen Gerichtsstands; ohne oder mit mehreren ist offen. -/
+def altesRecht (a : Abhandlung) : Verlassgericht :=
+  match a.allgemein.eraseDups with
+  | [s] => .sprengel [s]
+  | _ => .offen
+
+/-- Welche Fassung des § 105 Abs 1: die neue, wenn erstmals nach dem 31. Dezember 2004 anhängig und nicht früher einleitbar. -/
+def abhandlungsgericht (a : Abhandlung) : Verlassgericht :=
+  let neu : Wertung :=
+    if Datum.lt ⟨2004, 12, 31⟩ a.ersteAnhaengigkeit then a.haetteFrueherEingeleitetWerdenKoennen.nicht else .nein
+  match neu with
+  | .ja => neuesRecht a
+  | .nein => altesRecht a
+  | .offen => if neuesRecht a = altesRecht a then neuesRecht a else .offen
+
+def fall (tag : Datum) (w : Wertung) (allg : List Nat) (g : Option Nat) : Abhandlung := ⟨tag, w, allg, g⟩
+
+/-- Die Kette des Abs 1: genau ein Gerichtsstand, sonst größter Vermögensteil, sonst Innere Stadt Wien. -/
+theorem jnAbhandlungKette :
+    abhandlungsgericht (fall ⟨2026, 1, 1⟩ .nein [3] (some 4)) = .sprengel [3] ∧
+      abhandlungsgericht (fall ⟨2026, 1, 1⟩ .nein [3, 5] (some 4)) = .sprengel [4] ∧
+      abhandlungsgericht (fall ⟨2026, 1, 1⟩ .nein [] (some 4)) = .sprengel [4] ∧
+      abhandlungsgericht (fall ⟨2026, 1, 1⟩ .nein [] none) = .innereStadtWien ∧
+      abhandlungsgericht (fall ⟨2026, 1, 1⟩ .nein [3, 3] none) = .sprengel [3] := by decide
+
+/-- Der Übergang 2004/2005: bis dahin anhängig oder früher einleitbar gilt die alte Fassung. -/
+theorem jnAbhandlungUebergang :
+    abhandlungsgericht (fall ⟨2004, 12, 31⟩ .nein [] (some 4)) = .offen ∧
+      abhandlungsgericht (fall ⟨2005, 1, 1⟩ .nein [] (some 4)) = .sprengel [4] ∧
+      abhandlungsgericht (fall ⟨2005, 1, 1⟩ .ja [] (some 4)) = .offen ∧
+      abhandlungsgericht (fall ⟨2005, 1, 1⟩ .offen [] (some 4)) = .offen ∧
+      abhandlungsgericht (fall ⟨2005, 1, 1⟩ .offen [3] none) = .sprengel [3] := by decide
+
+/-! ## § 105 Abs 2 bis 4 -/
+
+inductive Massnahme where
+  /-- Anpassung nach Art. 31 EuErbVO: Sprengel der Sachen, an denen das Recht geltend gemacht wird. -/
+  | anpassung (sachen : List Nat)
+  /-- Einstweilige und Sicherungsmaßnahmen (Art. 19 EuErbVO): Sprengel des betroffenen Teils. -/
+  | sicherung (teil : List Nat)
+  /-- Erklärung nach Art. 13 EuErbVO für ein ausländisches Verfahren: gewöhnlicher Aufenthalt im Inland, falls vorhanden. -/
+  | erklaerung (aufenthalt : List Nat)
+  deriving DecidableEq, Repr
+
+/-- § 105 Abs 2 bis 4: für Todesfälle ab 17. August 2015.
+@key 10001697/p105/abs2
+@key 10001697/p105/abs3
+@key 10001697/p105/abs4 -/
+def massnahmegericht (todestag : Datum) (m : Massnahme) : Angebot :=
+  if Datum.lt todestag erbStichtag then .nichtInKraft
+  else match m with
+    | .anpassung s => angebotBei .ja s
+    | .sicherung s => angebotBei .ja s
+    | .erklaerung s => angebotBei .ja s
+
+/-! ## § 106 -/
+
+/-- § 106 geltender Fassung: inländische Gerichtsbarkeit, soweit ein Übereinkommen nach Art. 75 Abs 1 EuErbVO das erfordert. -/
+def neu106 (erforderlich : Wertung) : Gerichtsbarkeit :=
+  match erforderlich with
+  | .ja => .besteht
+  | .nein => .nichtNachDiesemAbsatz
+  | .offen => .offen
+
+/-- Das Vermögen, für das § 106 alter Fassung die Gerichtsbarkeit ordnet. -/
+structure Verlassgegenstand where
+  beweglich : Bool
+  imInland : Bool
+  oesterreicherZuletzt : Bool
+  /-- Letzter gewöhnlicher Aufenthalt im Inland. -/
+  aufenthaltInland : Bool
+  durchsetzungImAuslandUnmoeglich : Wertung
+
+/-- § 106 Abs 1 alter Fassung (`NOR40046892`). Unbewegliches im Ausland ist nicht genannt. -/
+def alt106 (g : Verlassgegenstand) : Gerichtsbarkeit :=
+  let w : Wertung :=
+    if !g.beweglich then Wertung.ofBool g.imInland
+    else if g.imInland then
+      ((Wertung.ofBool g.oesterreicherZuletzt).oder (Wertung.ofBool g.aufenthaltInland)).oder g.durchsetzungImAuslandUnmoeglich
+    else (Wertung.ofBool g.oesterreicherZuletzt).und
+      ((Wertung.ofBool g.aufenthaltInland).oder g.durchsetzungImAuslandUnmoeglich)
+  neu106 w
+
+/-- § 106 nach dem Todestag (Art. 16 ErbRÄG 2015). Vor dem Stichtag gilt die alte Fassung nur, wenn das Verfahren nach dem
+31. Dezember 2004 anhängig wurde (AußStr-BegleitG); sonst ist offen.
+@key 10001697/p106/t1 -/
+def gerichtsbarkeit106 (todestag ersteAnhaengigkeit : Datum) (erforderlich : Wertung) (g : Verlassgegenstand) : Gerichtsbarkeit :=
+  if Datum.le erbStichtag todestag then neu106 erforderlich
+  else if Datum.lt ⟨2004, 12, 31⟩ ersteAnhaengigkeit then alt106 g
+  else .offen
+
+/-! ## § 107 -/
+
+/-- § 107: Einwände gegen die Authentizität einer öffentlichen Urkunde (Art. 59 Abs 2 EuErbVO) beim Gericht des Ausstellungsorts.
+@key 10001697/p107/t1 -/
+def authentizitaetsgericht (todestag : Datum) (ausstellungsSprengel : List Nat) : Angebot :=
+  if Datum.lt todestag erbStichtag then .nichtInKraft else angebotBei .ja ausstellungsSprengel
+
+/-- Die neuen Zuständigkeiten ab dem 17. August 2015, am Vortag nicht. -/
+theorem jnErbStichtag2015 :
+    massnahmegericht ⟨2015, 8, 16⟩ (.sicherung [2]) = .nichtInKraft ∧ massnahmegericht ⟨2015, 8, 17⟩ (.sicherung [2]) = .gerichte [2] ∧
+      massnahmegericht ⟨2015, 8, 17⟩ (.anpassung [1, 2]) = .gerichte [1, 2] ∧ massnahmegericht ⟨2015, 8, 17⟩ (.erklaerung []) = .keiner ∧
+      authentizitaetsgericht ⟨2015, 8, 16⟩ [6] = .nichtInKraft ∧ authentizitaetsgericht ⟨2015, 8, 17⟩ [6] = .gerichte [6] := by decide
+
+def bewegtAusland : Verlassgegenstand := ⟨true, false, true, false, .nein⟩
+
+theorem jnErbGerichtsbarkeitAlt :
+    alt106 ⟨false, true, false, false, .nein⟩ = .besteht ∧ alt106 ⟨false, false, true, true, .ja⟩ = .nichtNachDiesemAbsatz ∧
+      alt106 ⟨true, true, false, false, .ja⟩ = .besteht ∧ alt106 ⟨true, true, false, false, .offen⟩ = .offen ∧
+      alt106 ⟨true, true, false, false, .nein⟩ = .nichtNachDiesemAbsatz ∧ alt106 bewegtAusland = .nichtNachDiesemAbsatz ∧
+      alt106 { bewegtAusland with aufenthaltInland := true } = .besteht ∧
+      alt106 { bewegtAusland with oesterreicherZuletzt := false, aufenthaltInland := true } = .nichtNachDiesemAbsatz := by decide
+
+theorem jnErbGerichtsbarkeitUebergang :
+    gerichtsbarkeit106 ⟨2015, 8, 17⟩ ⟨2016, 1, 1⟩ .ja bewegtAusland = .besteht ∧
+      gerichtsbarkeit106 ⟨2015, 8, 17⟩ ⟨2016, 1, 1⟩ .nein bewegtAusland = .nichtNachDiesemAbsatz ∧
+      gerichtsbarkeit106 ⟨2015, 8, 16⟩ ⟨2016, 1, 1⟩ .ja bewegtAusland = .nichtNachDiesemAbsatz ∧
+      gerichtsbarkeit106 ⟨2004, 6, 1⟩ ⟨2004, 12, 31⟩ .ja bewegtAusland = .offen := by decide
+
+end AustrianLawLean.JN.Verlassenschaftszustaendigkeit
