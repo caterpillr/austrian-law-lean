@@ -48,9 +48,11 @@
         "AustrianLawLean/EStG/BetrieblicheMeldung.lean",
         "AustrianLawLean/EStG/JahresausgleichAllaussagen.lean",
         "AustrianLawLean/EStG/KapitalUndKryptomeldung.lean",
-        "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/ElAbgG/Jahresabrechnung.lean",
+        "AustrianLawLean/Energieabgaben/Gemeinsam.lean",
         "AustrianLawLean/Faelle/Steuerbescheid.lean",
+        "AustrianLawLean/FinStrG/Untersuchungsverfahren.lean",
+        "AustrianLawLean/FinStrG/Verhandlung.lean",
         "AustrianLawLean/UStG/BinnenmarktUndEinfuhr.lean",
         "AustrianLawLean/UStG/Meldepflicht.lean",
         "AustrianLawLean/UmgrStG/Einbringung.lean",
@@ -706,6 +708,19 @@
         "AustrianLawLean/FinStrG/Zeugen.lean"
       ],
       "notiz": "Ordnungsstrafe (Abs 2, 5)"
+    },
+    {
+      "kurz": "BAO",
+      "gesetzesnummer": "10003940",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR12043866",
+      "hash": "sha256:c005d3a22e523205903cf861a35f7d4620c066bda514ea618fd226bc6267e701",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Erkenntnis.lean"
+      ]
     }
   ],
   "judikatur": [

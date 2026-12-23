@@ -16,7 +16,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 4 FinStrG `NO
   anzuwenden.“ In Kraft getreten ist es am 1. Jänner 2011.
 * **§ 265 Abs 1w:** „§ 29 in der Fassung des Bundesgesetzes BGBl. I Nr. 65/2014 ist auf Selbstanzeigen, die nach dem 30. September 2014 erstattet werden, anzuwenden.“
 
-Dieses Modul ist die gemeinsame Stelle für alle Module zum FinStrG: Fassungstage der §§ 1 bis 114, Übergangsregeln des § 265 und der Günstigkeitsvergleich. Wer eine Strafe berechnet, fragt `anzuwendendesRecht`.
+Dieses Modul ist die gemeinsame Stelle für alle Module zum FinStrG: Fassungstage der §§ 1 bis 142, Übergangsregeln des § 265 und der Günstigkeitsvergleich. Wer eine Strafe berechnet, fragt `anzuwendendesRecht`.
 
 ## Rechtsprechung
 
@@ -39,7 +39,7 @@ Abfragen am 23. Dezember 2026: ‚FinStrG § 4‘ bei OGH, VwGH und VfGH (VfGH e
 
 ## Nicht modelliert
 
-* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), § 265 Abs 2f und 2g und die Fassungstage der §§ 115 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
+* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), § 265 Abs 2f und 2g und die Fassungstage der §§ 143 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
 * Wann eine Tat begangen ist, die sich über mehrere Rechtslagen erstreckt.
 * Ob ein Recht in der Gesamtauswirkung günstiger ist, sowie der Fall, dass der Verfassungsgerichtshof eine Abgabenpflicht rückwirkend beseitigt.
 
@@ -54,9 +54,9 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.StGB.UebergangUrteilsregel (Recht Guenstigkeit rechtNachGuenstigkeit)
 
-/-! ## Fassungstage der §§ 1 bis 114 -/
+/-! ## Fassungstage der §§ 1 bis 142 -/
 
-/-- Novellen, die §§ 1 bis 114 geändert haben und deren Tag die Module brauchen. -/
+/-- Novellen, die §§ 1 bis 142 geändert haben und deren Tag die Module brauchen. -/
 inductive Novelle where
   /-- BGBl. Nr. 681/1994: Abgaben der Europäischen Union, Zollgebiet. -/
   | eu1995
@@ -140,9 +140,17 @@ inductive Novelle where
   | datenAusStpo2015
   /-- BGBl. I Nr. 43/2026: Vorsitzender eines Spruchsenates bei Auskünften (§ 99 Abs 3a und 6). -/
   | auskunft2026
+  /-- BGBl. I Nr. 118/2015: neue Fassung der Amtshilfe (§ 120 Abs 1 und 2), Einsicht in Daten der Sicherheitsbehörden (Abs 3). Derselbe Tag wie `grobeFahrlaessigkeit2016`. -/
+  | amtshilfe2016
+  /-- § 125 Abs 2: Obergrenze 10 000 Euro nach einer Unzuständigkeit des Spruchsenates (`NOR40224329`). -/
+  | senatsgrenze2020
+  /-- § 127 Abs 1: Dolmetscher auch bei hochgradiger Sprachbehinderung statt „stumm“ (`NOR40267249`). -/
+  | sprachbehindert2025
+  /-- § 127 Abs 1: Dolmetscher auch für Gehörlose und hochgradig Hörbehinderte (`NOR12057323`). -/
+  | gehoerlos1999
   deriving DecidableEq, Repr
 
-/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 114. -/
+/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 142. -/
 def Novelle.inkraft : Novelle → Datum
   | .eu1995 => ⟨1995, 1, 1⟩
   | .staatsangehoerige1999 => ⟨1999, 1, 13⟩
@@ -185,6 +193,10 @@ def Novelle.inkraft : Novelle → Datum
   | .verweis2008 => ⟨2008, 6, 27⟩
   | .datenAusStpo2015 => ⟨2015, 8, 15⟩
   | .auskunft2026 => ⟨2026, 7, 1⟩
+  | .amtshilfe2016 => ⟨2016, 1, 1⟩
+  | .senatsgrenze2020 => ⟨2020, 8, 7⟩
+  | .sprachbehindert2025 => ⟨2025, 1, 1⟩
+  | .gehoerlos1999 => ⟨1999, 8, 18⟩
 
 /-- Gilt die Novelle am Tag `tag` schon? -/
 def seit (n : Novelle) (tag : Datum) : Bool := !Datum.lt tag n.inkraft
@@ -240,6 +252,14 @@ theorem novellen_grenztage_beweise :
     seit .verweis2008 ⟨2008, 6, 27⟩ = true ∧ seit .verweis2008 ⟨2008, 6, 26⟩ = false ∧
     seit .datenAusStpo2015 ⟨2015, 8, 15⟩ = true ∧ seit .datenAusStpo2015 ⟨2015, 8, 14⟩ = false ∧
     seit .auskunft2026 ⟨2026, 7, 1⟩ = true ∧ seit .auskunft2026 ⟨2026, 6, 30⟩ = false := by
+  decide +kernel
+
+/-- Grenztage der Novellen, die nur §§ 115 bis 142 betreffen. -/
+theorem novellen_grenztage_erkenntnis :
+    seit .amtshilfe2016 ⟨2016, 1, 1⟩ = true ∧ seit .amtshilfe2016 ⟨2015, 12, 31⟩ = false ∧
+    seit .senatsgrenze2020 ⟨2020, 8, 7⟩ = true ∧ seit .senatsgrenze2020 ⟨2020, 8, 6⟩ = false ∧
+    seit .sprachbehindert2025 ⟨2025, 1, 1⟩ = true ∧ seit .sprachbehindert2025 ⟨2024, 12, 31⟩ = false ∧
+    seit .gehoerlos1999 ⟨1999, 8, 18⟩ = true ∧ seit .gehoerlos1999 ⟨1999, 8, 17⟩ = false := by
   decide +kernel
 
 /-! ## Fortgeltung alter Fassungen (§ 265) -/
