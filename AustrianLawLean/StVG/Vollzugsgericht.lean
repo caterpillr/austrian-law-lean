@@ -73,8 +73,9 @@ Abgefragt: `StVG §16` (20 Treffer), `§16a` (5), `§17` (15), dazu VwGH zu § 1
 ## Spannungen
 
 ### Aufschiebende Wirkung für Z 3 und 3a
-Die Novelle 2026 nennt bei der aufschiebenden Wirkung „1, 2, 6, 9, 10 und 12“; die früheren „1 bis 3a“ schlossen die Z 3 und 3a (Nichteinrechnung) ein. Die Materialien sind nicht gelesen; das ist
-eine Wortlautfrage, kein festgestellter Fehler (`stvgAufschiebendeWirkungZ3Verloren`).
+Die Novelle 2026 nennt bei der aufschiebenden Wirkung „1, 2, 6, 9, 10 und 12“; die früheren „1 bis 3a“ schlossen die Z 3 und 3a (Nichteinrechnung) ein. Die Erläuterungen zur Regierungsvorlage
+(625 BlgNR XXVIII. GP, ‚Zu Z 8, 19, 22 und 24‘) nennen nur den neuen Ausnahmefall für das Absehen nach § 4; zum Wegfall der Z 3 und 3a sagen sie nichts. Es ist eine Wortlautfrage, kein festgestellter Fehler
+(`stvgAufschiebendeWirkungZ3Verloren`).
 
 ## Befunde
 
@@ -142,6 +143,8 @@ inductive Gericht where
   | vollzugsgerichtAmOlgSitz
   /-- Oberlandesgericht Wien. -/
   | oberlandesgerichtWien
+  /-- Nicht nach § 16: Die Zuständigkeit richtet sich nach § 179 (etwa das nach § 494a StPO zuständige Gericht). -/
+  | nachP179
   deriving DecidableEq, Repr
 
 /-- Gegenstand. -/
@@ -154,7 +157,8 @@ inductive Gegenstand where
   | anOlg (z : Fin 3)
   deriving DecidableEq, Repr
 
-/-- Welches Gericht entscheidet?
+/-- Welches Gericht entscheidet? `abweichendNachP179`: Die Sache fällt unter die abweichende Zuständigkeit der §§ 179 und 180 (§ 16 Abs 2 Z 12 gilt nur, „soweit“ dort nichts anderes bestimmt ist, etwa beim Widerruf wegen neuer
+    Verurteilung nach § 179 Abs 2 oder nach dem Übergang nach § 179 Abs 1). Dann entscheidet das Gericht nicht nach § 16 (`nachP179`). Die Eingabe zählt nur bei der Z 12.
 @key p16/abs1/satz1
 @key p16/abs1/satz2
 @key p16/abs3/satz1
@@ -165,9 +169,9 @@ inductive Gegenstand where
 @key p16a/abs1/z1
 @key p16a/abs1/z2
 @key p16a/abs1/z3 -/
-def gericht (tag : Datum) (g : Gegenstand) : Option Gericht :=
+def gericht (tag : Datum) (g : Gegenstand) (abweichendNachP179 : Bool) : Option Gericht :=
   match g with
-  | .entscheidung z => if imKatalog tag z = some true then some .vollzugsgericht else none
+  | .entscheidung z => if imKatalog tag z = some true then (if z = .z12 ∧ abweichendNachP179 = true then some .nachP179 else some .vollzugsgericht) else none
   | .gegenAnstaltsleiter _ => (fassung standP16 tag).map fun _ => .vollzugsgerichtAmOlgSitz
   | .anOlg _ => (fassung standP16 tag).map fun _ => .oberlandesgerichtWien
 
@@ -283,11 +287,17 @@ theorem stvgAeusserungenSeitNovelle :
 
 /-- Z 2 und Z 8 gehören erst seit 1. November 2026 zum Katalog. -/
 theorem stvgKatalogSeitNovelle :
-    gericht ⟨2026, 11, 1⟩ (.entscheidung .z2) = some .vollzugsgericht ∧ gericht ⟨2026, 10, 31⟩ (.entscheidung .z2) = none
-      ∧ gericht ⟨2026, 11, 1⟩ (.entscheidung .z8) = some .vollzugsgericht ∧ gericht ⟨2026, 10, 31⟩ (.entscheidung .z8) = none
-      ∧ gericht ⟨2026, 10, 31⟩ (.entscheidung .z12) = some .vollzugsgericht
-      ∧ gericht ⟨2026, 11, 1⟩ (.gegenAnstaltsleiter 0) = some .vollzugsgerichtAmOlgSitz
-      ∧ gericht ⟨2026, 11, 1⟩ (.anOlg 1) = some .oberlandesgerichtWien := by decide
+    gericht ⟨2026, 11, 1⟩ (.entscheidung .z2) false = some .vollzugsgericht ∧ gericht ⟨2026, 10, 31⟩ (.entscheidung .z2) false = none
+      ∧ gericht ⟨2026, 11, 1⟩ (.entscheidung .z8) false = some .vollzugsgericht ∧ gericht ⟨2026, 10, 31⟩ (.entscheidung .z8) false = none
+      ∧ gericht ⟨2026, 10, 31⟩ (.entscheidung .z12) false = some .vollzugsgericht
+      ∧ gericht ⟨2026, 11, 1⟩ (.gegenAnstaltsleiter 0) false = some .vollzugsgerichtAmOlgSitz
+      ∧ gericht ⟨2026, 11, 1⟩ (.anOlg 1) false = some .oberlandesgerichtWien := by decide
+
+/-- Bei der Z 12 weicht die Zuständigkeit nach § 179 ab; bei anderen Ziffern und Beschwerden spielt die Eingabe keine Rolle. -/
+theorem stvgP179NurBeiZ12 :
+    gericht ⟨2026, 11, 1⟩ (.entscheidung .z12) true = some .nachP179 ∧ gericht ⟨2026, 10, 31⟩ (.entscheidung .z12) true = some .nachP179
+      ∧ gericht ⟨2026, 11, 1⟩ (.entscheidung .z9) true = some .vollzugsgericht ∧ gericht ⟨2026, 11, 1⟩ (.gegenAnstaltsleiter 0) true = some .vollzugsgerichtAmOlgSitz
+      ∧ gericht ⟨2013, 12, 31⟩ (.entscheidung .z12) true = none := by decide
 
 /-- Die Schwellen sind echte „mehr als“: genau eine Woche, 48 Stunden und vier Wochen reichen nicht. -/
 theorem stvgSchwellenDesKatalogs :
