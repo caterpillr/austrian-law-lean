@@ -34,13 +34,18 @@ Lesarten:
 * **Behinderte Minderjährige (§ 3 Abs 3 Satz 2):** „Dabei ist Abs. 2 nicht anzuwenden“ lässt zwei Lesarten zu.
   Weit: Die Halbierung entfällt für die ganze Leistung (`auszahlung2024`). Eng: Nur der Regionalausgleich,
   den der Satz davor nennt, wird nicht halbiert, der Sockelbetrag schon (`auszahlung2024Eng`). Die weite ist
-  die Hauptfunktion, weil der Satz den ganzen Abs 2 für nicht anwendbar erklärt;
-  `lesarten_behindert_minderjaehrig` zeigt den Unterschied (290 gegen 217,50 Euro in Kategorie 1).
-  Entschieden ist die Frage nicht.
+  die Hauptfunktion: Der Satz erklärt den ganzen Abs 2 für nicht anwendbar, und die Erläuterungen sagen es
+  ausdrücklich: ‚sollen in jedem Fall sowohl den vollen Sockelbetrag, als auch den vollen Regionalausgleich
+  erhalten‘ (ErläutRV 1292 BlgNR XXVII. GP, Allgemeiner Teil), ‚In diesem Fall erfolgt auch kein Abschlag aufgrund
+  einer Unterschreitung der Altersgrenze nach § 3 Abs. 2‘ (ebenda, Zu § 3; Abs 3 hatte schon den heutigen
+  Wortlaut). `lesarten_behindert_minderjaehrig` zeigt den Unterschied (290 gegen 217,50 Euro in Kategorie 1).
+  Eine Entscheidung dazu ist nicht bekannt.
 * **Halbe Cent:** Nach der Halbierung kann ein Bruchteil eines Cents entstehen; das Gesetz sagt nichts zur
   Rundung. Das Modell rechnet ohne Rundung.
 * **Minderjährig im Jahr (§ 3 Abs 2):** Wer im Auszahlungsjahr 18 wird, hat das 18. Lebensjahr in diesem Jahr
-  vollendet (keine Halbierung).
+  vollendet (keine Halbierung). Eingabe ist nur das Geburtsjahr. Wer am 1. Jänner 2007 geboren ist, zählt hier für 2024
+  als minderjährig; wer das Lebensjahr schon mit Ablauf des Vortags des Geburtstags vollendet sieht, käme für diesen
+  einen Geburtstag zum vollen Betrag. Diese Frage ist nicht entschieden.
 
 ## Rechtsprechung
 
@@ -56,8 +61,8 @@ Zu §§ 3 und 4 wurde keine Entscheidung gefunden (Abfragen im Kopf von `KliBG.A
   Geburtsjahr 2006 290 Euro, mit 2007 145 Euro (für 2024, `minder_grenze`).
 * **Ein halber Cent entsteht ohne Mobilitätseinschränkung nur bei Minderjährigen in Kategorie 2
   (`halbcent_nur_minderjaehrig_kategorie2`):** 96,425 Euro.
-* **Bei Mobilitätseinschränkung und Minderjährigkeit hängt der Betrag an der Lesart
-  (`lesarten_behindert_minderjaehrig`).**
+* **Mobilitätseingeschränkte Minderjährige erhalten nach der Hauptlesart, die die Erläuterungen stützen, den vollen Betrag
+  von 290 Euro; der Wortlaut allein ließe auch 217,50 Euro in Kategorie 1 zu (`lesarten_behindert_minderjaehrig`).**
 
 **Annahmen:** (1) Der Sockelbetrag ist der Wert 2024 (§ 3 Abs 1 Satz 1; Satz 2 schließt Abs 4 für 2024 aus).
 (2) Die Kategorie ist eine Eingabe aus der Verordnung nach § 4 Abs 4 (nicht gelesen).

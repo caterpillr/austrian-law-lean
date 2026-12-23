@@ -22,8 +22,8 @@ Zitate (Wortlaut der Norm, Anmerkungen des RIS nicht mitgezitiert):
 
 Beträge: Die Grundbeträge im Wortlaut von § 18 und § 26 gelten nicht mehr. Die Anmerkungen des RIS
 (Anm. 1 bis 9 zu § 18, Anm. 1 zu § 26) geben die Beträge „ab 1.5.2023“ nach BGBl. II Nr. 132/2023 an; das Modell
-rechnet mit diesen Beträgen (in Cent). Ob nach dem 22. Dezember 2026 eine weitere Verordnung ergangen ist, ist nicht
-abgefragt. Die Anmerkungen nennen daneben die Beträge ab 1. August 2010 (BGBl. II Nr. 218/2010); welche Fassung für
+rechnet mit diesen Beträgen (in Cent). Der Gesetzeskopf im RIS (‚§ 0‘, abgefragt am 23. Dezember 2026) nennt
+als Betragsanpassungen nur BGBl. II Nr. 218/2010 und BGBl. II Nr. 132/2023, keine spätere. Die Anmerkungen nennen daneben die Beträge ab 1. August 2010 (BGBl. II Nr. 218/2010); welche Fassung für
 eine konkrete Leistung gilt, ist nicht modelliert.
 
 ## Rechtsprechung
@@ -51,11 +51,11 @@ damit nicht bekannt; die Befunde unten stützen sich allein auf den Wortlaut.
 * **Der Grundbetrag im Wortlaut ist nicht der geltende Betrag.** Die Wertgebühr für eine Bemessungsgrundlage bis
   70 Euro ist im Text „7,60 Euro“, die Anmerkung nennt seit 1. Mai 2023 12 Euro. Das Modell nimmt die Anmerkungen
   (`wertgebuehr`); wer nur den Grundtext liest, rechnet falsch.
-* **§ 17a streicht in vier Rahmen die letzte Stufe (`restbetrag_ohne_steigerung`).** Von 150 bis 1 090 Euro
+* **§ 17a streicht in vier Rahmen der Z 3 bis Z 10 die letzte Stufe (`restbetrag_ohne_steigerung`).** Von 150 bis 1 090 Euro
   bleiben nach 13 vollen Schritten zu 70 Euro nur 30 Euro, weniger als die Hälfte: Die Gebühr steigt über
   1 060 Euro nicht mehr. Dasselbe gilt für die Rahmen bis 2 180, bis 4 360 und von 21 800 bis 72 670 Euro. Wer nur
   § 18 liest, rechnet für eine Bemessungsgrundlage von 1 500 Euro 181,20 statt 174,30 Euro.
-* **Die Deckelung liegt bei 15 927,90 Euro, nach der Gegenlesart bei 15 776,80 Euro (`wertgebuehr_deckel_allgemein`, `lesarten_deckelung`).**
+* **Die Deckelung liegt bei 15 776,80 Euro, nach der Gegenlesart bei 15 927,90 Euro (`wertgebuehr_deckel_allgemein`, `lesarten_deckelung`).**
 * **Die Ermäßigung mit Aufrundung zeigt den Unterschied von Halbieren und Aufrunden.** Die Wertgebühr von 23,70 Euro
   wird bei § 4 Z 1 zu 11,85 Euro; § 11 rundet auf 11,90 Euro auf (`ermaessigung_rundet_auf`). Die Lesart ‚Aufrundung
   erst auf den ermäßigten Betrag‘ ist unten als Annahme genannt.
@@ -68,10 +68,16 @@ damit nicht bekannt; die Befunde unten stützen sich allein auf den Wortlaut.
   rundet „Gebührenbeträge“. Das Modell rundet den halbierten Betrag, nicht die volle Gebühr vor der Halbierung.
 * **Lesart: ‚Steigerungsbetrag‘ in § 17a ist der angefangene weitere Eurobetrag** (die Breite der Stufe): Die
   letzte Stufe entfällt, wenn der Rest des Rahmens kleiner ist als die Hälfte dieser Breite. § 17a gilt für
-  ‚diesen Abschnitt‘; er wird auf die Rahmen des § 18 Abs 1 Z 3 bis Z 10 angewandt.
-* **Lesart: Z 11 ist kein umgrenzter Rahmen.** Z 11 nennt keine Obergrenze; die 3 633 640 Euro begrenzen die
-  Gebühr. Wer den Bereich bis dahin als Rahmen nach § 17a liest, streicht den letzten Schritt
-  (`wertgebuehrDeckelEng`).
+  ‚diesen Abschnitt‘; das RIS zeigt ihn vor der Überschrift des II. Abschnitts, eingefügt wurde er nach ihr: ‚Im II. Abschnitt
+  wird nach der Überschrift "Tarif" der folgende § 17a samt Überschrift eingefügt‘ (RV 760 BlgNR XXI. GP, Art. III Z 1). Er
+  gilt also für die Rahmen des § 18.
+* **Materialien zu § 17a** (ErläutRV 760 BlgNR XXI. GP, zu Art. II und III): Die Regel soll ‚eine im Verhältnis zur
+  bisherigen Rechtslage eintretende Erhöhung der Bemessungsgrundlagen-Steigerungsstufen‘ durch die Glättung der Eurobeträge
+  vermeiden.
+* **Lesart: Auch Z 11 ist bis 3 633 640 Euro ein umgrenzter Rahmen.** Nach 40 vollen Schritten zu 72 670 Euro bleiben nur
+  110 Euro; § 17a streicht diesen 41. Schritt. Dafür spricht der Zweck in den Erläuterungen (keine zusätzlichen Stufen durch
+  die Glättung). Gegenlesart: Z 11 selbst nennt keine Obergrenze, die 3 633 640 Euro begrenzen nur die Gebühr; dann zählt
+  der angefangene 41. Schritt (`wertgebuehrDeckelWeit`). Rechtsprechung dazu ist nicht bekannt.
 * **Lesart: die Fälle des § 4 sind abschließend.** Der Text nennt die drei Fälle als Bedingungen der Ermäßigung. Ohne
   einen davon bleibt es bei der vollen Gebühr. Das ist der Umkehrschluss zum Wortlaut „ermäßigt sich … wenn“ und
   keine Aussage über andere Fälle, die der Text nicht nennt.
@@ -108,7 +114,7 @@ namespace AustrianLawLean.NotTarif.Tarif
 
 /-! ## Wertgebühr (§ 18 Abs 1 Z 1 bis 11) -/
 
-/-- Die umgrenzten Rahmen des § 18 Abs 1 Z 3 bis Z 10, in Cent:
+/-- Die Rahmen des § 18 Abs 1 Z 3 bis Z 11, in Cent (Z 11 bis zur Deckelung, Lesart im Kopf):
 (über, bis einschließlich, je angefangene weitere Bemessungsgrundlage, um so viel mehr).
 Beträge nach den Anmerkungen zu § 18 ab 1. Mai 2023 (BGBl. II Nr. 132/2023). -/
 def stufen : List (Nat × Nat × Nat × Nat) :=
@@ -119,7 +125,8 @@ def stufen : List (Nat × Nat × Nat × Nat) :=
     (727000, 2180000, 182000, 6300),
     (2180000, 7267000, 363000, 7560),
     (7267000, 36336000, 727000, 15110),
-    (36336000, 72673000, 3634000, 15110) ]
+    (36336000, 72673000, 3634000, 15110),
+    (72673000, 363364000, 7267000, 15110) ]
 
 /-- Deckelung: „jedoch nie mehr, als einer Bemessungsgrundlage von 3 633 640 Euro entspräche“ (§ 18 Abs 1), in Cent. -/
 def deckelung : Nat := 363364000
@@ -140,18 +147,18 @@ def zuschlag (b : Nat) (stufe : Nat × Nat × Nat × Nat) : Nat :=
 
 /-- § 18 Abs 1 mit § 17a: Wertgebühr für zweiseitige Rechtsgeschäfte in Cent.
 Bis einschließlich 70 Euro 12 Euro (Z 1), über 70 bis einschließlich 150 Euro 23,70 Euro (Z 2), dann die Rahmen der
-Z 3 bis Z 10 und ab 726 730 Euro die Z 11 ohne § 17a (Lesart). -/
+Z 3 bis Z 11, die Z 11 bis zur Deckelung (Lesart). -/
 def wertgebuehr (b : Nat) : Nat :=
   let b' := min b deckelung
   if b' ≤ 7000 then 1200
   else if b' ≤ 15000 then 2370
-  else 2370 + (stufen.map (zuschlag b')).foldr (· + ·) 0 + schritte b' 72673000 deckelung 7267000 * 15110
+  else 2370 + (stufen.map (zuschlag b')).foldr (· + ·) 0
 
-/-- Gegenlesart an der Deckelung: auch der Bereich der Z 11 bis 3 633 640 Euro ist ein Rahmen nach § 17a. -/
-def wertgebuehrDeckelEng (b : Nat) : Nat :=
+/-- Gegenlesart an der Deckelung: Die Z 11 ist kein umgrenzter Rahmen, § 17a gilt dort nicht; jeder angefangene Schritt zählt. -/
+def wertgebuehrDeckelWeit (b : Nat) : Nat :=
   let b' := min b deckelung
   if b' ≤ 72673000 then wertgebuehr b
-  else wertgebuehr 72673000 + min (schritte b' 72673000 deckelung 7267000) (hoechstSchritte 72673000 deckelung 7267000) * 15110
+  else wertgebuehr 72673000 + schritte b' 72673000 deckelung 7267000 * 15110
 
 /-- Grenzen beidseitig: 70 Euro und 70,01 Euro, 150 Euro und 150,01 Euro, 1 090 Euro und 1 090,01 Euro. -/
 theorem wertgebuehr_grenzen :
@@ -174,15 +181,20 @@ theorem restbetrag_ohne_steigerung :
     wertgebuehr 655000 = 56520 ∧ wertgebuehr 655001 = 61540 := by
   decide
 
-/-- Die Deckelung für jede Bemessungsgrundlage ab 3 633 640 Euro (363 364 000 Cent): die Gebühr bleibt 15 927,90 Euro. -/
-theorem wertgebuehr_deckel_allgemein (b : Nat) (h : deckelung ≤ b) : wertgebuehr b = 1592790 := by
+/-- Die Deckelung für jede Bemessungsgrundlage ab 3 633 640 Euro (363 364 000 Cent): die Gebühr bleibt 15 776,80 Euro. -/
+theorem wertgebuehr_deckel_allgemein (b : Nat) (h : deckelung ≤ b) : wertgebuehr b = 1577680 := by
   have hm : min b deckelung = deckelung := Nat.min_eq_right h
   simp only [wertgebuehr, hm]
   decide
 
-/-- Die beiden Lesarten an der Deckelung: 15 927,90 Euro (Z 11 kein Rahmen) oder 15 776,80 Euro. -/
+/-- Anwendung auf 4 Millionen Euro. -/
+example : wertgebuehr 400000000 = 1577680 := wertgebuehr_deckel_allgemein _ (by decide)
+
+/-- Die beiden Lesarten an der Deckelung: 15 776,80 Euro (Z 11 als Rahmen) oder 15 927,90 Euro. Bis zum Ende des 40. Schritts
+(3 633 530 Euro) stimmen sie überein. -/
 theorem lesarten_deckelung :
-    wertgebuehr deckelung = 1592790 ∧ wertgebuehrDeckelEng deckelung = 1577680 := by
+    wertgebuehr deckelung = 1577680 ∧ wertgebuehrDeckelWeit deckelung = 1592790 ∧
+    wertgebuehr 363353000 = 1577680 ∧ wertgebuehrDeckelWeit 363353000 = 1577680 := by
   decide
 
 /-- Beispiel: Bemessungsgrundlage 1 500 Euro (150 000 Cent) ergibt 174,30 Euro. -/

@@ -27,8 +27,8 @@ open AustrianLawLean.KliBG.Hoehe in
 /-- **Frage:** Bekommt eine 17-jährige, nicht mobilitätseingeschränkte Person in Kategorie 4 für das Jahr
 2024 den vollen Betrag von 290 Euro?
     **Antwort:** Nein, sie bekommt 145 Euro: Sockelbetrag und Regionalausgleich werden je halbiert. Für
-    Mobilitätseingeschränkte gilt § 3 Abs 3; ob dann auch der Sockelbetrag ganz bleibt, hängt an der
-    Lesart. -/
+    Mobilitätseingeschränkte gilt § 3 Abs 3; nach den Erläuterungen entfällt die Halbierung dann ganz (Lesart
+    im Kopf von `KliBG.Hoehe`). -/
 theorem frage_klimabonus_minderjaehrig_halbiert :
     auszahlung2024 (minderjaehrig17 .kat4) = euro 145 := by decide
 

@@ -39,8 +39,10 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * **Nachweis nach § 19a Meldegesetz 1991 und die 183 Tage (§ 2 Abs 1 Satz 1):** § 19a MeldeG regelt die
   Hauptwohnsitzbestätigung für Obdachlose. Der Wortlaut lässt offen, ob sie nur die Meldung ersetzt (die
-  183 Tage bleiben nötig) oder auch die Tage. Das Modell entscheidet das nicht: Mit Nachweis, aber weniger
-  als 183 gemeldeten Tagen ist das Ergebnis `.offen`.
+  183 Tage bleiben nötig) oder auch die Tage. Der Ausschussbericht sagt, dass die Bestätigung ‚einer
+  Hauptwohnsitzmeldung nach § 19 Meldegesetz gleichgestellt ist‘ (AB 2071 BlgNR XXVII. GP, Zu § 2 Abs. 1); zu den
+  Tagen sagt er nichts. Das Modell entscheidet das nicht: Mit Nachweis, aber weniger als 183 gemeldeten Tagen ist
+  das Ergebnis `.offen`.
 * **Anspruchsjahre 2022 und 2023:** § 9a Abs 1 stellt auf die Voraussetzungen im jeweiligen Anspruchsjahr ab.
   § 2 lautete am 31. Dezember 2022 und am 1. März 2023 (`NOR40245073`) anders: ohne Ausschluss bei Haft, ohne
   den Nachweis nach § 19a und mit einer anderen Regel für Personen ohne österreichische Staatsbürgerschaft.
@@ -81,6 +83,8 @@ nicht im Volltext gelesen.
 * § 5 (Datenübermittlung), § 6 (eigenes Einkommen; Hinzurechnung für 2024 bei Einkommen von mehr als
   66.612 Euro, Pfändungsverbot), § 7 (Grundsatzbestimmung: keine Anrechnung bei der Sozialhilfe), § 10
   (Inkrafttreten, außer im Kopf genannt).
+* Die früheren Zollausschlussgebiete Jungholz und Mittelberg: Nach den Erläuterungen (ErläutRV 1292 BlgNR XXVII. GP,
+  Zu § 2) sind sie ausgenommen, der Text des § 2 nennt sie nicht.
 * Die Voraussetzung „nicht ausgezahlt“ (§ 9a Abs 3) und das Vorliegen der Voraussetzungen im
   Anspruchsjahr (§ 9a Abs 1) bei der Fristprüfung; der Aufenthaltstitel selbst.
 * Die Voraussetzungen für die Anspruchsjahre 2022 und 2023 (frühere Fassungen des § 2).

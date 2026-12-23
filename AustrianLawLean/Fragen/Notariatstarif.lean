@@ -13,7 +13,7 @@ namespace AustrianLawLean.Fragen.Notariatstarif
 /-! ## Notariatsgebühren -/
 
 open AustrianLawLean.NotTarif.Tarif in
-/-- **Frage:** Ein Kaufvertrag über eine Wohnung (zweiseitiges Rechtsgeschäft, nicht land- oder forstwirtschaftlich, Bemessungsgrundlage
+/-- **Frage:** Ein Kaufvertrag über ein gebrauchtes Motorrad (zweiseitiges Rechtsgeschäft, Bemessungsgrundlage
 1 500 Euro, ohne Erhöhung nach § 3 und ohne Fall des § 4) wird beim Notar errichtet. Beträgt die Wertgebühr 174,30 Euro?
 **Antwort:** Ja, die Wertgebühr nach § 18 Abs 1 beträgt bei 1 500 Euro 174,30 Euro. -/
 theorem frage_kaufvertrag_wertgebuehr : wertgebuehr 150000 = 17430 := by decide
