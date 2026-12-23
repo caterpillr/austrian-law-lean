@@ -624,6 +624,7 @@ import AustrianLawLean.BgldKFBG.Kulturfoerderungsbeitrag
 import AustrianLawLean.BgldLBG.Fristen
 import AustrianLawLean.BgldSHG.Ersatz
 import AustrianLawLean.BgldStrG.Bauabstand
+import AustrianLawLean.BgldVergRSG.Nachpruefung
 import AustrianLawLean.BgldWFG.Grundsaetze
 import AustrianLawLean.BglGVG.Genehmigung
 import AustrianLawLean.BierStG.SchaumweinWein
@@ -1671,6 +1672,7 @@ import AustrianLawLean.Fragen.Landesumlagen
 import AustrianLawLean.Fragen.LandesVeranstaltungen
 import AustrianLawLean.Fragen.LandesVeranstaltungenRest
 import AustrianLawLean.Fragen.Landesverfassungen
+import AustrianLawLean.Fragen.LandesVergaberechtsschutz
 import AustrianLawLean.Fragen.Landtagswahl
 import AustrianLawLean.Fragen.Lebensalter
 import AustrianLawLean.Fragen.Lebensmittel
@@ -2388,6 +2390,7 @@ import AustrianLawLean.KtnSHG.Lebensunterhalt
 import AustrianLawLean.KtnSHG.LebensunterhaltAllaussagen
 import AustrianLawLean.KtnStrG.Bauabstand
 import AustrianLawLean.KtnVAG.Anzeige
+import AustrianLawLean.KtnVergRSG.Nachpruefung
 import AustrianLawLean.KtnWBFG.Foerderungswerber
 import AustrianLawLean.LAG.Abfertigung
 import AustrianLawLean.LAG.Arbeitszeit
@@ -2425,6 +2428,7 @@ import AustrianLawLean.Landesverfassung.Untersuchung
 import AustrianLawLean.Landesverfassung.Volksrechte
 import AustrianLawLean.Landesverfassung.Wahlrecht
 import AustrianLawLean.Landesverfassung.Wien
+import AustrianLawLean.LandesVergabe.Nachpruefung
 import AustrianLawLean.LDG.Berufsschule
 import AustrianLawLean.LDG.BerufsschuleAllaussagen
 import AustrianLawLean.LDG.Disziplinar
@@ -2749,6 +2753,7 @@ import AustrianLawLean.SbgSG.Sammlung
 import AustrianLawLean.SbgSHG.Ersatz
 import AustrianLawLean.SbgStrG.Bauabstand
 import AustrianLawLean.SbgVAG.Anmeldung
+import AustrianLawLean.SbgVergKG.Nachpruefung
 import AustrianLawLean.SbgWFG.Foerderungswerber
 import AustrianLawLean.SchaumwStG.Aufhebung
 import AustrianLawLean.SchBG.Anspruch
@@ -2960,6 +2965,7 @@ import AustrianLawLean.StmkSG.Sammlung
 import AustrianLawLean.StmkStrG.Bauabstand
 import AustrianLawLean.StmkTanzG.Bewilligung
 import AustrianLawLean.StmkVAG.Anzeige
+import AustrianLawLean.StmkVergRSG.Nachpruefung
 import AustrianLawLean.StmkWFG.Foerderungswerber
 import AustrianLawLean.StPO.AbbrechungErmittlungsverfahren
 import AustrianLawLean.StPO.AbsehenEinleitung
@@ -3496,6 +3502,7 @@ import AustrianLawLean.VbgPFG.Foerderung
 import AustrianLawLean.VbgSG.Sammlung
 import AustrianLawLean.VbgStrG.Bauabstand
 import AustrianLawLean.VbgVAG.Bewilligung
+import AustrianLawLean.VbgVergNG.Nachpruefung
 import AustrianLawLean.VbgWBFG.Foerderungswerber
 import AustrianLawLean.VbVG.Geldbusse
 import AustrianLawLean.VbVG.Ruecktritt

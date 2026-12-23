@@ -1,0 +1,82 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000328",
+  "indizes": [
+    "81 Regelung von Wirtschaftstätigkeiten"
+  ],
+  "normen": [
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "LKT40012397",
+      "hash": "sha256:c01c735d61abdc038b53f7d29f392abcebb2da9d086a02103e0b5e7978295d99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnVergRSG/Nachpruefung.lean",
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LKT40012402",
+      "hash": "sha256:91dcff7f830bb987fc1f0bf3e8a078a498ff4901bc5d4df77346bc240c1aed71",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnVergRSG/Nachpruefung.lean",
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "LKT40012386",
+      "hash": "sha256:8f9be4a0f91f289274d87dc6ee7ad5c5d5b1f0a58e3ca05c1d735d9450d9e704",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnVergRSG/Nachpruefung.lean"
+      ],
+      "notiz": "Stellungnahmefrist von zwei Wochen (Abs 2) als Obergrenze der Hemmung"
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LKT40012415",
+      "hash": "sha256:fcf1ce4db584cd5c851eb263c8fe4791047f44d5aa12e017b9d5b97d547e8512",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnVergRSG/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "K-VergRG 2018",
+      "gesetzesnummer": "20000328",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LKT40012385",
+      "hash": "sha256:021fe7d3e5b45ae458ae6e2722a0fc5f7a25a74a83b8630de09bf7ef9cbbcf49",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/KtnVergRSG/Nachpruefung.lean"
+      ]
+    }
+  ]
+}

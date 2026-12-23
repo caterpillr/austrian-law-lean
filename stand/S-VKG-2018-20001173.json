@@ -1,0 +1,67 @@
+{
+  "land": "Salzburg",
+  "gesetzesnummer": "20001173",
+  "indizes": [
+    "1 Landesverfassung und Landesverwaltung"
+  ],
+  "normen": [
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LSB40021353",
+      "hash": "sha256:59e1762deeb8d94ea9f6fa633a39ad9585dc060dcd36ebe56f9f613e0e56c5dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgVergKG/Nachpruefung.lean",
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "LSB40021358",
+      "hash": "sha256:fcca3865ee2a8b8c66b416f15dbf300f6ea04ec8876a29ed571545721d24964d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgVergKG/Nachpruefung.lean",
+        "AustrianLawLean/LandesVergabe/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "12",
+      "dokumentnummer": "LSB40021352",
+      "hash": "sha256:79ef2243ffa8cfe46364639952bddbd6beffa4426cdfa91d98fd4ba2f5c56306",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgVergKG/Nachpruefung.lean"
+      ]
+    },
+    {
+      "kurz": "S.VKG 2018",
+      "gesetzesnummer": "20001173",
+      "land": "Salzburg",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "LSB40021343",
+      "hash": "sha256:f6829435aa7b9cc517204f894de61a3604df2db66e7357f320a22ddec4dfec7e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/SbgVergKG/Nachpruefung.lean"
+      ]
+    }
+  ]
+}
