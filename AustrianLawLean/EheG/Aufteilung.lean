@@ -116,9 +116,9 @@ Tage danach offen, weil die Tageszählung erst dort beginnt; weiter reicht keine
 ## Nicht modelliert
 
 * Die Billigkeitsabwägung selbst (§ 83 Abs 1 Satz 2: Beiträge, Wohl der Kinder, Schulden), der
-  Beitragsbegriff des Abs 2 als Wertung, das Vermeidungsgebot für Berührung (§ 84), die Übertragung der
-  Ehewohnung (§ 87), Ausgleichszahlung mit Ratenzahlung (§ 94), die Unternehmensausnahmen im Einzelnen
-  (§ 82 Abs 1 Z 3 und 4, § 91 Abs 2 und 3), Bewertung und Schulden (§ 81 Abs 1 Satz 2).
+  Beitragsbegriff des Abs 2 als Wertung, das Vermeidungsgebot für Berührung (§ 84), die Unternehmensausnahmen im Einzelnen
+  (§ 82 Abs 1 Z 3 und 4, § 91 Abs 2 und 3), Bewertung und Schulden (§ 81 Abs 1 Satz 2). Die Anordnungen zur Ehewohnung (§ 87)
+  stehen in `EheG.AufteilungAnordnungen`, Ausgleichszahlung samt Stundung und Raten (§ 94) in `EheG.AufteilungDurchfuehrung`.
 * Ob und wie lange die Jahresfrist (§ 95) gehemmt oder unterbrochen war (Eingabe: behauptet oder nicht), und die Ausgleichszahlung, die erst nach Ablauf der Frist
   im laufenden Verfahren verlangt wird.
 * Die Aufteilung im Fall des Todes eines Ehegatten (§ 82 Abs 1 Z 2 bis 4 sind nur als Merkmale gegeben).
