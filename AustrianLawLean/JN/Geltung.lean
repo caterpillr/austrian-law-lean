@@ -48,6 +48,10 @@ def standParagraphEinsBisVier : Datum := ⟨1993, 3, 1⟩
 /-- WGN 1997: Einbringungen ab diesem Tag (§§ 7a, 27a, 28). -/
 def wgn1997 : Datum := ⟨1998, 1, 1⟩
 
+/-- Art. XXXII Z 8 BGBl. I Nr. 140/1997 (`NOR12160346`): Die §§ 29, 32, 42 bis 44, 49, 51, 52, 56 und 104 JN in der Fassung der WGN 1997
+    gelten für Verfahren, in denen die Klage oder der verfahrenseinleitende Antrag nach dem 31. Dezember 1997 angebracht wird. -/
+def angebrachtNachWgn1997 (klageAm : Datum) : Bool := Datum.le wgn1997 klageAm
+
 /-- Ab diesem Tag zu bestellende fachkundige Laienrichter fallen unter die §§ 15 bis 18 in der Fassung der ZVN 2022. -/
 def zvn2022Bestellung : Datum := ⟨2022, 5, 1⟩
 
@@ -64,5 +68,9 @@ theorem jn_stichtage_grenzen :
       Datum.lt ⟨2022, 4, 30⟩ zvn2022Bestellung = true ∧ Datum.le zvn2022Bestellung ⟨2022, 5, 1⟩ = true ∧
       Datum.lt ⟨2025, 8, 31⟩ gelöbnis2025 = true ∧ Datum.le gelöbnis2025 ⟨2025, 9, 1⟩ = true ∧
       Datum.lt ⟨2011, 4, 30⟩ gebuehrenRechtsmittel = true ∧ Datum.le gebuehrenRechtsmittel ⟨2011, 5, 1⟩ = true := by decide
+
+/-- Der Grenztag der Übergangsbestimmung: eine Klage vom 31. Dezember 1997 fällt unter das alte Recht, eine vom Tag danach unter das neue. -/
+theorem jn_wgn1997_klagetag :
+    angebrachtNachWgn1997 ⟨1997, 12, 31⟩ = false ∧ angebrachtNachWgn1997 ⟨1998, 1, 1⟩ = true := by decide
 
 end AustrianLawLean.JN.Geltung
