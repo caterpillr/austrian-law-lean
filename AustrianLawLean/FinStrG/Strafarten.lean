@@ -24,10 +24,10 @@ Der Parameter `recht` ist ein Tag, dessen Fassung gilt: die Tatzeit oder die Ent
 
 Abfragen am 23. Dezember 2026 nach Norm: § 20 (Justiz 16, VwGH 14, VfGH 4 Treffer), § 26 (Justiz 25), § 15 (Justiz 5, VwGH 4), § 16 (VwGH 5), § 27 (VwGH 0); in Entscheidungstexten der Justiz ‚Ersatzfreiheitsstrafe UND § 20 Abs 2 FinStrG‘ (41 Treffer). Das Bundesfinanzgericht ist nicht durchsucht.
 
-* **OGH 13 Os 55/13g:** »Da der strafbestimmende Wertbetrag (§ 53 Abs 1 FinStrG) insgesamt 500.000 Euro übersteigt, beträgt das Höchstmaß […] zwei Jahre (§ 20 Abs 2 dritter Fall FinStrG).« Der dritte Fall setzt den zweiten also nicht voraus; bei mehreren Vergehen zählt die Summe. **OGH 13 Os 136/21f:** Bei der Abgabenhinterziehung reicht die Drohung genau bis zum Zweifachen, übersteigt es also nicht: bis 500 000 Euro bleibt es bei einem Jahr.
+* **OGH 13 Os 55/13g:** Bei Angeklagten, denen nur die Geldstrafe des § 33 Abs 5 (bis zum Zweifachen) drohte: »Die Ersatzfreiheitsstrafe steht mit Blick auf die diesbezügliche Obergrenze von zwei Jahren (§ 20 Abs 2 dritter Fall FinStrG) in adäquater Relation zur Geldstrafe.« Der dritte Fall setzt den zweiten also nicht voraus. **Spannung:** OGH 13 Os 136/21f (Rz 9) lässt sich auch so lesen, dass die zwei Jahre nur bei einer Drohung über dem Zweifachen gelten: »In den Fällen, in denen die Strafdrohung das Zweifache des strafbestimmenden Wertbetrags […] übersteigt, liegt das Höchstmaß bei eineinhalb Jahren, sofern der strafbestimmende Wertbetrag 500.000 Euro überschreitet, bei zwei Jahren«. Das Modell folgt der ersten Entscheidung (`ersatz_stufen`). **OGH 13 Os 136/21f:** Bei der Abgabenhinterziehung reicht die Drohung genau bis zum Zweifachen, übersteigt es also nicht: bis 500 000 Euro bleibt es bei einem Jahr.
 * **OGH RS0086653** (ebenso RS0087393 zu § 15 Abs 3): Kommt ein Vergehen nur wegen des Zusammenhangs mit einem anderen vor das Gericht, »bewirkt [das] keine Veränderung der sie betreffenden Strafdrohung«. Deshalb fragt `ersatzHoechst`, wem die Ahndung dieses Vergehens für sich vorbehalten ist.
 * **OGH RS0132972:** Für die einheitliche Geldstrafe gibt es nur eine Ersatzfreiheitsstrafe, auch bei teilbedingter Nachsicht. **OGH RS0086634, RS0113138:** Die Ersatzfreiheitsstrafe ist zwingend und nicht für sich bedingt nachsehbar.
-* **VwGH 2008/15/0138:** Die Ersatzfreiheitsstrafe richtet sich nach der Schuld, nicht nach einem festen Umrechnungssatz; **VwGH 98/14/0177:** Geringe wirtschaftliche Leistungsfähigkeit ist dafür ohne Bedeutung.
+* **VwGH 2008/15/0138:** Die Ersatzfreiheitsstrafe ist nach den Umständen des Einzelfalls festzusetzen, ohne Ausrichtung an der höchstmöglichen Geldstrafe. **VwGH 98/14/0177:** Maßgebend ist die Schuld; geringe wirtschaftliche Leistungsfähigkeit ist dafür ohne Bedeutung.
 * **OGH RS0131655:** Die 10 % gelten auch beim Abgabenbetrug (§ 39). **OGH RS0143713:** § 44 Abs 2 StGB gilt nicht. **OGH RS0129907:** Für Verbandsgeldbußen gelten die §§ 6 und 7 VbVG, nicht die Grenzen hier.
 * **OGH RS0086112, RS0086125, RS0116853:** Die Weisung ist zwingend, nur für den noch geschuldeten Betrag zulässig und setzt bei einer Haftung den Haftungsbescheid voraus. Eine Einschränkung ‚nach Kräften‘ gibt es nicht (RS0086086).
 
@@ -61,6 +61,14 @@ def geldstrafeStattFreiheitsstrafe (recht : Datum) (drohung : StGB.Bausteine.Str
 
 /-- § 15 Abs 4: Höchstmaß dieser Geldstrafe in Cent (500 000 Euro). -/
 def ersatzgeldstrafeHoechstCent : Nat := 50000000
+
+/-- § 15 Abs 4: Die an Stelle der Freiheitsstrafe bemessene Geldstrafe in Cent, höchstens 500 000 Euro. `nachSchuldCent`: was nach der Strafbemessung angemessen wäre. Vor 2011 `none`. -/
+def ersatzgeldstrafeCent (recht : Datum) (nachSchuldCent : Nat) : Option Nat := if seit .novelle2011 recht then some (min nachSchuldCent ersatzgeldstrafeHoechstCent) else none
+
+/-- Bis 500 000 Euro bleibt es beim angemessenen Betrag, darüber gilt die Grenze. -/
+theorem ersatzgeldstrafe_grenze :
+    ersatzgeldstrafeCent ⟨2024, 3, 1⟩ 49999999 = some 49999999 ∧ ersatzgeldstrafeCent ⟨2024, 3, 1⟩ 50000001 = some 50000000 ∧ ersatzgeldstrafeCent ⟨2011, 1, 1⟩ 100 = some 100 ∧ ersatzgeldstrafeCent ⟨2010, 12, 31⟩ 100 = none := by
+  decide +kernel
 
 /-- Abgabenbetrug: Bis fünf Jahre Drohung ist bei höchstens einem Jahr Strafe Geldstrafe die Regel, bei der Drohung bis zehn Jahre nur zulässig, wenn auch die Generalprävention sie erlaubt; vor 2011 galt Abs 4 nicht. -/
 theorem geldstrafe_statt_freiheit_faelle :
@@ -166,9 +174,9 @@ inductive Weisung where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 26 Abs 2: Welche Weisung hat das Gericht bei bedingter Nachsicht zu erteilen? `ausfall`: Abgabenverkürzung oder sonstiger Einnahmenausfall; `offenCent`: was der Verurteilte jetzt noch schuldet oder wofür er mit Bescheid haftet; `unmoeglichOderHaerte`: Die unverzügliche Entrichtung wäre unmöglich oder mit besonderen Härten verbunden. -/
-def weisung (ausfall : Bool) (offenCent : Nat) (unmoeglichOderHaerte : Wertung) : Weisung :=
-  if !ausfall || decide (offenCent = 0) then .keine else
+/-- § 26 Abs 2: Welche Weisung ist zu erteilen? Nur vom Gericht (`gericht`) und nur, wenn eine Strafe bedingt nachgesehen wird (`bedingtNachgesehen`; VwGH 92/16/0106: ohne bedingte Nachsicht auch keine Weisung). `ausfall`: Abgabenverkürzung oder sonstiger Einnahmenausfall; `offenCent`: was der Verurteilte jetzt noch schuldet oder wofür er mit Bescheid haftet; `unmoeglichOderHaerte`: Die unverzügliche Entrichtung wäre unmöglich oder mit besonderen Härten verbunden. -/
+def weisung (gericht bedingtNachgesehen ausfall : Bool) (offenCent : Nat) (unmoeglichOderHaerte : Wertung) : Weisung :=
+  if !gericht || !bedingtNachgesehen || !ausfall || decide (offenCent = 0) then .keine else
   match unmoeglichOderHaerte with
   | .ja => .mitFrist offenCent
   | .nein => .sofort offenCent
@@ -177,9 +185,10 @@ def weisung (ausfall : Bool) (offenCent : Nat) (unmoeglichOderHaerte : Wertung) 
 /-- § 26 Abs 2 Satz 2: Ist eine Zahlungsfrist dieser Länge zulässig? -/
 def weisungsfristZulaessig (monate : Nat) : Bool := decide (monate ≤ 12)
 
-/-- Weisung: ohne Ausfall oder ohne offenen Betrag keine; sonst sofort oder mit Frist bis zu einem Jahr. -/
+/-- Weisung: ohne Ausfall oder ohne offenen Betrag keine, ebenso bei der Finanzstrafbehörde und ohne bedingte Nachsicht; sonst sofort oder mit Frist bis zu einem Jahr. -/
 theorem weisung_faelle :
-    weisung false 100 .nein = .keine ∧ weisung true 0 .nein = .keine ∧ weisung true 100 .nein = .sofort 100 ∧ weisung true 100 .ja = .mitFrist 100 ∧ weisung true 100 .offen = .offen ∧
+    weisung true true false 100 .nein = .keine ∧ weisung true true true 0 .nein = .keine ∧ weisung true true true 100 .nein = .sofort 100 ∧ weisung true true true 100 .ja = .mitFrist 100 ∧ weisung true true true 100 .offen = .offen ∧
+    weisung false true true 100 .nein = .keine ∧ weisung true false true 100 .nein = .keine ∧
     weisungsfristZulaessig 12 = true ∧ weisungsfristZulaessig 13 = false := by
   decide
 

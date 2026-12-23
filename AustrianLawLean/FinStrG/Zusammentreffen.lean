@@ -85,7 +85,7 @@ def beispielOrdnungswidrigkeit : Drohung := ⟨.zwingend, 500000, 0, false, .kei
 /-- Die stärkste Androhung einer Strafart. -/
 def staerkste (as : List Androhung) : Androhung := if as.contains .zwingend then .zwingend else if as.contains .fakultativ then .fakultativ else .keine
 
-/-- Rahmen der einheitlichen Strafe. `geldHoechst` ist `none`, wenn feste und wertabhängige Drohungen zusammentreffen und das Gesetz nicht sagt, welche gilt. -/
+/-- Rahmen der einheitlichen Strafe. `geldHoechst` ist `none`, wenn feste und wertabhängige Drohungen zusammentreffen und die Summe der wertabhängigen über jeder einzelnen Drohung liegt: Das Gesetz sagt nicht, ob dann die Summe oder die höchste Einzeldrohung gilt. -/
 structure Einheitsstrafe where
   geld : Androhung
   geldHoechst : Option Nat
@@ -102,11 +102,12 @@ def einheitlich (recht : Datum) (ds : List Drohung) : Option Einheitsstrafe :=
   some { geld := staerkste (ds.map (·.geld)), geldHoechst := Strafrahmen.einheitlichHoechst ((ds.filter (·.geld ≠ .keine)).map fun d => (d.wertabhaengig, d.geldHoechst)), geldMindest := (ds.map (·.geldMindest)).foldr max 0,
          freiheit := staerkste (ds.map (·.freiheit)), freiheitHoechst := (ds.map (·.freiheitHoechst)).foldr max 0, freiheitMindest := (ds.map (·.freiheitMindest)).foldr max 0, verfall := ds.any (·.verfall) }
 
-/-- § 21 Abs 1 und 2: zwei Hinterziehungen (Summe); Abgabenbetrug und Hinterziehung (Freiheits- und Geldstrafe zwingend, OGH RS0133991; Höchstmaß der Geldstrafe offen, wenn die feste Drohung höher ist als die Summe); Verfall schon wegen einer Tat; die höchste Mindeststrafe. -/
+/-- § 21 Abs 1 und 2: zwei Hinterziehungen (Summe); Abgabenbetrug und Hinterziehung (Freiheits- und Geldstrafe zwingend, OGH RS0133991; Höchstmaß der Geldstrafe ist die höhere der beiden Drohungen; offen, wenn erst die Summe zweier Hinterziehungen über dem Abgabenbetrug liegt); Verfall schon wegen einer Tat; die höchste Mindeststrafe. -/
 theorem einheitlich_faelle :
     einheitlich ⟨2024, 3, 1⟩ [beispielHinterziehung 100000, beispielHinterziehung 200000] = some ⟨.zwingend, some 600000, 0, .fakultativ, 48, 0, false⟩ ∧
     einheitlich ⟨2024, 3, 1⟩ [beispielAbgabenbetrug, beispielHinterziehung 200000000] = some ⟨.zwingend, some 400000000, 0, .zwingend, 120, 12, false⟩ ∧
-    einheitlich ⟨2024, 3, 1⟩ [beispielAbgabenbetrug, beispielHinterziehung 100000] = some ⟨.zwingend, none, 0, .zwingend, 120, 12, false⟩ ∧
+    einheitlich ⟨2024, 3, 1⟩ [beispielAbgabenbetrug, beispielHinterziehung 100000] = some ⟨.zwingend, some 250000000, 0, .zwingend, 120, 12, false⟩ ∧
+    einheitlich ⟨2024, 3, 1⟩ [beispielAbgabenbetrug, beispielHinterziehung 100000000, beispielHinterziehung 100000000] = some ⟨.zwingend, none, 0, .zwingend, 120, 12, false⟩ ∧
     einheitlich ⟨2024, 3, 1⟩ [beispielOrdnungswidrigkeit, { beispielOrdnungswidrigkeit with geldHoechst := 4000000, geldMindest := 3000, verfall := true }] = some ⟨.zwingend, some 4000000, 3000, .keine, 0, 0, true⟩ ∧
     einheitlich ⟨2011, 1, 1⟩ [beispielOrdnungswidrigkeit] = some ⟨.zwingend, some 500000, 0, .keine, 0, 0, false⟩ ∧ einheitlich ⟨2010, 12, 31⟩ [beispielOrdnungswidrigkeit] = none := by
   decide +kernel
@@ -166,8 +167,8 @@ inductive AndereTat where
   | p225a
   /-- Fälschung eines Beweismittels (§ 293 StGB). -/
   | p293
-  /-- Unvertretbare Darstellung wesentlicher Informationen (§§ 163a, 163b StGB). -/
-  | p163aOder163b
+  /-- §§ 163a, 163b StGB. `falscheDarstellung`: begangen, indem der Täter „eine wesentliche Information wirtschaftlich nachteilig falsch oder unvollständig darstellt“. -/
+  | p163aOder163b (falscheDarstellung : Wertung)
   /-- Jede andere strafbare Handlung. -/
   | andere
   deriving DecidableEq, Repr
@@ -178,7 +179,7 @@ def nurFinanzvergehen (recht : Datum) (a : AndereTat) (zusammenhang : Wertung) (
   | .betrugDurchDieselbeTat => .ja
   | .p223 | .p293 => if seit .novelle2004 recht then zusammenhang else .nein
   | .p225a => if seit .novelle2024 recht then zusammenhang else .nein
-  | .p163aOder163b => if seit .grobeFahrlaessigkeit2016 recht && hinterziehung then zusammenhang else .nein
+  | .p163aOder163b falsch => if seit .grobeFahrlaessigkeit2016 recht && hinterziehung then Wertung.und zusammenhang falsch else .nein
   | .andere => .nein
 
 /-- Jedes genannte Delikt mit Grenztag; ohne Zusammenhang und bei anderen Delikten gesonderte Strafen. -/
@@ -186,7 +187,8 @@ theorem nebendelikte_faelle :
     nurFinanzvergehen ⟨2024, 3, 1⟩ .betrugDurchDieselbeTat .nein false = .ja ∧ nurFinanzvergehen ⟨2004, 6, 5⟩ .p223 .ja true = .ja ∧ nurFinanzvergehen ⟨2004, 6, 4⟩ .p223 .ja true = .nein ∧
     nurFinanzvergehen ⟨2004, 6, 5⟩ .p293 .ja true = .ja ∧ nurFinanzvergehen ⟨2004, 6, 4⟩ .p293 .ja true = .nein ∧ nurFinanzvergehen ⟨2024, 3, 1⟩ .p293 .nein true = .nein ∧ nurFinanzvergehen ⟨2024, 3, 1⟩ .p223 .offen true = .offen ∧
     nurFinanzvergehen ⟨2024, 7, 20⟩ .p225a .ja false = .ja ∧ nurFinanzvergehen ⟨2024, 7, 19⟩ .p225a .ja false = .nein ∧
-    nurFinanzvergehen ⟨2016, 1, 1⟩ .p163aOder163b .ja true = .ja ∧ nurFinanzvergehen ⟨2015, 12, 31⟩ .p163aOder163b .ja true = .nein ∧ nurFinanzvergehen ⟨2024, 3, 1⟩ .p163aOder163b .ja false = .nein ∧
+    nurFinanzvergehen ⟨2016, 1, 1⟩ (.p163aOder163b .ja) .ja true = .ja ∧ nurFinanzvergehen ⟨2015, 12, 31⟩ (.p163aOder163b .ja) .ja true = .nein ∧ nurFinanzvergehen ⟨2024, 3, 1⟩ (.p163aOder163b .ja) .ja false = .nein ∧
+    nurFinanzvergehen ⟨2024, 3, 1⟩ (.p163aOder163b .nein) .ja true = .nein ∧ nurFinanzvergehen ⟨2024, 3, 1⟩ (.p163aOder163b .offen) .ja true = .offen ∧
     nurFinanzvergehen ⟨2024, 3, 1⟩ .andere .ja true = .nein := by
   decide +kernel
 

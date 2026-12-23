@@ -246,38 +246,51 @@ theorem pfandrecht_p17_faelle :
 
 /-! ## Selbständiges Verfahren (§ 18) -/
 
-/-- § 18: Ist im selbständigen Verfahren auf Verfall zu erkennen? lit a: Täter und Beteiligte unbekannt; lit b: bekannt, aber unbekannten Aufenthalts, und eine Verhandlung ohne sie ist nicht möglich. -/
-def selbstaendigesVerfahren (alleUnbekannt bekanntOhneAufenthalt verhandlungMoeglich : Bool) : Bool := alleUnbekannt || (bekanntOhneAufenthalt && !verhandlungMoeglich)
+/-- § 18: Ist im selbständigen Verfahren auf Verfall zu erkennen? Nur wenn der Verfall angedroht ist (`angedroht`). lit a: Täter und Beteiligte unbekannt; lit b: bekannt, aber unbekannten Aufenthalts, und eine Verhandlung ohne sie ist nicht möglich. -/
+def selbstaendigesVerfahren (angedroht alleUnbekannt bekanntOhneAufenthalt verhandlungMoeglich : Bool) : Bool := angedroht && (alleUnbekannt || (bekanntOhneAufenthalt && !verhandlungMoeglich))
 
-/-- Beide Buchstaben des § 18. -/
+/-- Beide Buchstaben des § 18; ohne angedrohten Verfall nie. -/
 theorem selbstaendig_faelle :
-    selbstaendigesVerfahren true false false = true ∧ selbstaendigesVerfahren false true false = true ∧ selbstaendigesVerfahren false true true = false ∧ selbstaendigesVerfahren false false false = false := by
+    selbstaendigesVerfahren true true false false = true ∧ selbstaendigesVerfahren true false true false = true ∧ selbstaendigesVerfahren true false true true = false ∧ selbstaendigesVerfahren true false false false = false ∧ selbstaendigesVerfahren false true false false = false := by
   decide
 
 /-! ## Höhe und Aufteilung des Wertersatzes (§ 19 Abs 3 bis 5) -/
 
-/-- § 19 Abs 3 Satz 1 und 2: Wertersatz in Cent: gemeiner Wert zur Tatzeit, bei nicht feststellbarer Tatzeit zur Zeit der Aufdeckung; ist der Wert nicht zu ermitteln, der vermutliche Wert. -/
-def hoehe (tatzeitFeststellbar : Bool) (wertTatzeit wertAufdeckung : Option Nat) (vermutlich : Nat) : Nat := ((if tatzeitFeststellbar then wertTatzeit else wertAufdeckung).getD vermutlich)
+/-- § 19 Abs 3: Wertersatz in Cent. Ist ein Pfand- oder Zurückbehaltungsrecht anerkannt (§ 17 Abs 5), die Höhe der anerkannten Forderung (Satz 3, `anerkannteForderung`); sonst der gemeine Wert zur Tatzeit, bei nicht feststellbarer Tatzeit zur Zeit der Aufdeckung; ist der Wert nicht zu ermitteln, der vermutliche Wert. -/
+def hoehe (anerkannteForderung : Option Nat) (tatzeitFeststellbar : Bool) (wertTatzeit wertAufdeckung : Option Nat) (vermutlich : Nat) : Nat := anerkannteForderung.getD ((if tatzeitFeststellbar then wertTatzeit else wertAufdeckung).getD vermutlich)
 
 /-- § 19 Abs 4 (OGH RS0132705): Hält die Aufteilung auf die Verurteilten den Betrag des Abs 3 ein? -/
 def aufteilungZulaessig (hoeheCent : Nat) (anteile : List Nat) : Bool := decide (anteile.sum ≤ hoeheCent)
 
-/-- Höhe in den vier Lagen des Abs 3 und die Grenze der Aufteilung. -/
+/-- Höhe in den vier Lagen des Abs 3 Satz 1 und 2, bei anerkannter Forderung (Satz 3) und die Grenze der Aufteilung. -/
 theorem hoehe_faelle :
-    hoehe true (some 800) (some 900) 700 = 800 ∧ hoehe false (some 800) (some 900) 700 = 900 ∧ hoehe true none (some 900) 700 = 700 ∧ hoehe false (some 800) none 700 = 700 ∧
-    aufteilungZulaessig 900 [300, 600] = true ∧ aufteilungZulaessig 900 [300, 601] = false := by
+    hoehe none true (some 800) (some 900) 700 = 800 ∧ hoehe none false (some 800) (some 900) 700 = 900 ∧ hoehe none true none (some 900) 700 = 700 ∧ hoehe none false (some 800) none 700 = 700 ∧
+    hoehe (some 250) true (some 800) (some 900) 700 = 250 ∧ aufteilungZulaessig 900 [300, 600] = true ∧ aufteilungZulaessig 900 [300, 601] = false := by
   decide
 
 /-! ## Verfall trotz Straffreiheit (§ 29 Abs 4, § 30a Abs 9) -/
 
-/-- § 29 Abs 4, § 30a Abs 9: Verfällt der Gegenstand, obwohl der Täter durch Selbstanzeige oder Verkürzungszuschlag straffrei ist? Nur Monopolgegenstände und nicht entfernbare Vorrichtungen; Wertersatz gibt es dann nie. -/
-def verfallTrotzStraffreiheit (l : Lage) : Wertung :=
+/-- Warum der Täter straffrei ist. -/
+inductive Straffreiheit where
+  /-- § 29. -/
+  | selbstanzeige
+  /-- § 30a. -/
+  | verkuerzungszuschlag
+  deriving DecidableEq, Repr
+
+/-- § 29 Abs 4, § 30a Abs 9: Verfällt der Gegenstand, obwohl der Täter straffrei ist? Nur Monopolgegenstände und nicht entfernbare Vorrichtungen; Wertersatz gibt es dann nie. § 30a Abs 9 gibt es seit 30. Dezember 2014 (`NOR40166767`), davor schwieg das Gesetz beim
+    Verkürzungszuschlag: `offen`. Vor 2011 `offen` wie `folge`. -/
+def verfallTrotzStraffreiheit (recht : Datum) (s : Straffreiheit) (l : Lage) : Wertung :=
+  if !seit .novelle2011 recht || (decide (s = .verkuerzungszuschlag) && Datum.lt recht ⟨2014, 12, 30⟩) then .offen else
   Wertung.und (unterliegt l) (if l.monopol then .ja else if l.gegenstand = .mitVorrichtung then Wertung.nicht l.entfernbar else .nein)
 
-/-- **Befund:** Nach der Selbstanzeige bleibt die gewöhnliche Ware beim Anzeiger; Tabak und der Wagen mit nicht entfernbarem Versteck verfallen. -/
+/-- **Befund:** Nach der Selbstanzeige bleibt die gewöhnliche Ware beim Anzeiger; Tabak und der Wagen mit nicht entfernbarem Versteck verfallen. Beim Verkürzungszuschlag gilt das erst seit 30. Dezember 2014. -/
 theorem selbstanzeige_laesst_verfall :
-    verfallTrotzStraffreiheit musterWare = .nein ∧ verfallTrotzStraffreiheit { musterWare with monopol := true } = .ja ∧ verfallTrotzStraffreiheit { musterWare with gegenstand := .mitVorrichtung } = .ja ∧
-    verfallTrotzStraffreiheit { musterWare with gegenstand := .mitVorrichtung, entfernbar := .ja } = .nein ∧ verfallTrotzStraffreiheit { musterWare with monopol := true, angedroht := false } = .nein := by
-  decide
+    let v := verfallTrotzStraffreiheit ⟨2024, 3, 1⟩ .selbstanzeige
+    let tabak : Lage := { musterWare with monopol := true }
+    v musterWare = .nein ∧ v tabak = .ja ∧ v { musterWare with gegenstand := .mitVorrichtung } = .ja ∧ v { musterWare with gegenstand := .mitVorrichtung, entfernbar := .ja } = .nein ∧ v { tabak with angedroht := false } = .nein ∧
+    verfallTrotzStraffreiheit ⟨2014, 12, 30⟩ .verkuerzungszuschlag tabak = .ja ∧ verfallTrotzStraffreiheit ⟨2014, 12, 29⟩ .verkuerzungszuschlag tabak = .offen ∧
+    verfallTrotzStraffreiheit ⟨2011, 1, 1⟩ .selbstanzeige tabak = .ja ∧ verfallTrotzStraffreiheit ⟨2010, 12, 31⟩ .selbstanzeige tabak = .offen := by
+  decide +kernel
 
 end AustrianLawLean.FinStrG.Verfall
