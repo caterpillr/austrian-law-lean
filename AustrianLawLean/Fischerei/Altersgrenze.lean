@@ -16,13 +16,15 @@ Nicht umgestellt sind die Funktionen mit `alter : Nat` und die Grenzen, die weit
 Salzburg § 16, Wien § 27 Abs 2, Vorarlberg § 12).
 -/
 
+-- Modultabelle: Altersgrenzen der Fischereigesetze von fünf Ländern, offener Geburtstag | `unterBisVollendet_offen_gdw`, `unterBisVollendet_ja_lebensalter`
+
 namespace AustrianLawLean.Fischerei
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.Grundlagen.Wertung.Wertung
 
-/-- Ist das `n`-te Lebensjahr am `stichtag` noch nicht vollendet („bis zum vollendeten `n`-ten Lebensjahr“, „noch nicht
+/-- Ist das `n`-te Lebensjahr am `stichtag` noch nicht vollendet (‚bis zum vollendeten `n`-ten Lebensjahr‘, „noch nicht
 vollendet“)? `ja` vor dem `n`-ten Geburtstag, `nein` nach ihm, `offen` an ihm: Dort gehen die beiden Vollendungsregeln
 auseinander. Die Verneinung ist „vollendet haben“. -/
 def unterBisVollendet (geb stichtag : Datum) (n : Nat) : Wertung :=

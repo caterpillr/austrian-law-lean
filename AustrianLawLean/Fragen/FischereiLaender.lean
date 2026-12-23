@@ -157,9 +157,9 @@ theorem frage_tirol_vier_jahre_nach_strafe (b : Option (Bemessung .litA)) :
 
 open AustrianLawLean.TirFischG in
 /-- **Frage:** Meine Tiroler Fischerkarte wird wegen einer alten Bestrafung eingezogen, rechtskräftig am 1. Juni 2027. Läuft die
-Versagung am 1. Jänner 2028? **Antwort:** Ja, ‚im Modell‘ für jede zulässige Bemessung: Nach § 18 Abs 2 zählt die Dauer ab der
-Rechtskraft der Einziehung und beträgt zumindest ein Jahr. Vorausgesetzt ist, dass die Einziehung erfolgt ist; ob sie noch zulässig war und ob die Versagung außer Verhältnis
-stünde, ist damit nicht gesagt. -/
+Versagung am 1. Jänner 2028? **Antwort:** Ja, im Modell für jede zulässige Bemessung: Nach § 18 Abs 2 zählt die Dauer ab der
+Rechtskraft der Einziehung und beträgt zumindest ein Jahr. Vorausgesetzt ist, dass die Einziehung erfolgt ist; ob sie noch
+zulässig war und ob die Versagung außer Verhältnis stünde, ist damit nicht gesagt. -/
 theorem frage_tirol_nach_einziehung (b : Option (Bemessung .litA)) :
     laeuft ⟨.litA, ⟨2023, 3, 1⟩, some ⟨2027, 6, 1⟩, b, .offen⟩ ⟨2028, 1, 1⟩ = .ja :=
   laeuft_erstes_jahr _ _ (show Datum.gueltig ⟨2027, 6, 1⟩ = true by decide) (show 2000 ≤ 2027 by decide)

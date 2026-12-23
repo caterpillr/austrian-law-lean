@@ -68,8 +68,9 @@ Kein Rechtssatz des VwGH zu §§ 16, 18 Tiroler Fischereigesetz 2020 gefunden. D
 * § 16 Abs 1, 3 und 4 (Zuständigkeit, Nachweis der Eignung, JAFAT); § 17 (Fischerprüfung, Zulassung ab 14 im Jahr der
   Prüfung); § 18 Abs 1 lit a, c, d und e im Einzelnen (nur als Tatsache `grund`; die Gründe sind gebündelt) und die Bemessung der Dauer
   (die Rahmen von einem Jahr bis drei oder sechs Jahren rechnet `TirFischG/Versagung.lean`), § 18 Abs 2 und 3
-  (Einziehung, Verständigung); § 28 (Begleitfischen); § 31 (Gastfischerkarte, ab 14); § 32 (Schonzeiten und Brittelmaße, Verordnung);
-  § 62 Abs 5 nur als Grundlage der Tatsache `aberkannt` (Straferkenntnis, Verlust der Fähigkeit), nicht als eigene Prüfung.
+  (Einziehung, Verständigung; den Neubeginn der Dauer nach Abs 2 Satz 2 rechnet `TirFischG/Versagung.lean`); § 28 (Begleitfischen); § 31 (Gastfischerkarte, ab 14); § 32 (Schonzeiten und Brittelmaße, Verordnung);
+  § 62 Abs 5 nur als Grundlage der Tatsache `aberkannt` (Straferkenntnis, Verlust der Fähigkeit), nicht als eigene Prüfung (Beginn und Ende
+  eines zeitlichen Verlusts: `TirFischG/Versagung.lean`).
 -/
 
 -- Modultabelle: Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteVoraussetzungen`, `versagungACDE`

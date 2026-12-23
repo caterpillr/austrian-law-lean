@@ -32,7 +32,9 @@ zu einer Versagung der Fischerkarte; Volltext ‚Fischerkarte UND Versagung‘ b
 
 ## Befunde
 
-* **Im ersten Jahr läuft die Versagung immer (`laeuft_erstes_jahr`), nach der Höchstdauer nie (`laeuft_nach_hoechstdauer`):**
+* **Im ersten Jahr läuft die Dauer der Versagung immer (`laeuft_erstes_jahr`), nach der Höchstdauer nie (`laeuft_nach_hoechstdauer`):**
+  Das betrifft nur die Dauer; ob zu versagen ist, hängt auch im ersten Jahr an der Ausnahme wegen Geringfügigkeit (§ 18 Abs 1
+  letzter Satz, `versagt`).
   Dazwischen kommt es auf die bemessene Dauer an; ist sie nicht angegeben, ist das Ergebnis offen. Jede zulässige Bemessung
   stimmt mit der offenen Rechnung überein, wo diese feststeht (`bemessung_verfeinert`).
 * **Die Höchstdauer hängt am Grund:** drei Jahre bei lit a und e, sechs bei lit c und d. Vier Jahre nach der Rechtskraft ist
@@ -168,7 +170,8 @@ def tirolKarteAm (geb stichtag : Datum) (geeignet : Bool) (verlust : Option Verl
   und (und (ofBool geeignet) (nicht (Fischerei.unterBisVollendet geb stichtag 14)))
     (und (nicht (litB verlust stichtag nachAblauf)) (nicht (versagtACDE faelle stichtag)))
 
-/-- Im ersten Jahr ab dem Beginn läuft die Versagung, was immer bemessen ist („zumindest für ein Jahr“). -/
+/-- Im ersten Jahr ab dem Beginn läuft die Dauer der Versagung, was immer bemessen ist („zumindest für ein Jahr“). Die Ausnahme wegen
+Geringfügigkeit ist hier nicht geprüft (`versagt`). -/
 theorem laeuft_erstes_jahr (f : Versagungsfall) (s : Datum) (hd : f.beginn.gueltig = true) (h2000 : 2000 ≤ f.beginn.jahr)
     (hr : Datum.toTag f.rechtskraft ≤ Datum.toTag f.beginn) (h1 : Datum.toTag f.beginn ≤ Datum.toTag s) (h2 : Datum.toTag s < Datum.toTag (Datum.plusMonate f.beginn 12)) :
     laeuft f s = ja := by
