@@ -89,9 +89,9 @@ angesetzt (Lesart des Satzes „insoweit keine Gegenleistung zu erbringen ist“
 ## Nicht modelliert
 
 Land- und forstwirtschaftliche Grundstücke (Einheitswert, § 4 Abs 2, § 7 Abs 1 Z 2 lit d),
-Betriebsübergabe (§ 3 Abs 1 Z 2 mit Freibetrag 900 000 Euro), Umgründungen und Anteilsvereinigung
+die Befreiungen des § 3 über die Freigrenze hinaus (`GrEStG/Betriebsfreibetrag`, `GrEStG/Ehewohnung`, `GrEStG/Befreiungen`, `GrEStG/Realteilung`), Umgründungen und Anteilsvereinigung
 (§ 1 Abs 2 und 3, § 4 Abs 4, § 7 Abs 1 Z 2 lit b und c), Stiftungen (§ 7 Abs 2), Tausch (§ 4 Abs 5),
-die übrigen Befreiungen des § 3, die Gegenleistung im Einzelnen (§ 5 Abs 2 und 3), Wertermittlung
+die Gegenleistung im Einzelnen (§ 5 Abs 2 und 3), Wertermittlung
 (§ 6), Steuerschuld und Steuerschuldner (§§ 8, 9), Selbstberechnung und Fälligkeit, nicht zu
 ermittelnde Gegenleistung (§ 7 Abs 1 Z 1 lit d), der Erbanfall als unentgeltlicher Erwerb (§ 7 Abs 1 Z 1 lit b; hier über Gegenleistung 0, siehe `Vermoegen/Belastung`). Bei der Zusammenrechnung: welche Erwerbe in den
 Parameter `vorerwerbe` gehören (Fünfjahresfrist ab Entstehen der Steuerschuld, früherer Wert, nur der
@@ -122,8 +122,8 @@ inductive Rechtsvorgang where
   deriving DecidableEq, Repr
 
 /-- § 1 Abs 1: Der Vorgang bezieht sich auf ein inländisches Grundstück und ist einer der Z 1 oder 2.
-    `false` heißt: kein Tatbestand des Abs 1 Z 1 oder 2; Abs 1 Z 3 bis 5, Abs 2 und 3 sind nicht
-    modelliert. -/
+    `false` heißt: kein Tatbestand des Abs 1 Z 1 oder 2; Abs 1 Z 3 bis 5 rechnet `GrEStG/Abtretung`,
+    Abs 2 `GrEStG/Verwertungsbefugnis`, Abs 3 `GrEStG/Anteile`. -/
 def steuerbar (v : Rechtsvorgang) (inlandsgrundstueck : Bool) : Bool :=
   inlandsgrundstueck && v != .ohneUebereignung
 
