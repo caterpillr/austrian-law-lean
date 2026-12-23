@@ -104,7 +104,7 @@ open AustrianLawLean.GGG.Eintragungsgebuehr (beguenstigt)
     @key 10004531/p7/z1, 10004531/p7/abs1/strich1, 10004531/p7/abs1/strich2, 10004531/p7/abs1/strich3, 10004531/p7/abs1/s1, 10004531/p7/abs1/litb, 10004531/p7/abs1/litc, 10004531/p7/abs1/litd -/
 def einstufung (grund : ErwerbsGrund) (angehoerig : Bool) (gegenleistung : Gegenleistung.Hoehe) (grundstueckswert : Nat) :
     Option (Entgeltlichkeit × Nat) :=
-  let kraft := unentgeltlichKraftGrundes grund || (grund == .unterLebenden && angehoerig)
+  let kraft := unentgeltlichKraftGrundes grund || angehoerig
   match gegenleistung with
   | .offen => none
   | .nichtZuErmitteln => some (if kraft then .unentgeltlich else .teilentgeltlich, grundstueckswert / 2)
@@ -247,7 +247,8 @@ theorem grest_entgelt_grenzen :
     einstufung .unterLebenden true (.bekannt 100) 100 = some (.unentgeltlich, 100) ∧
     einstufung .erbanfall false (.bekannt 100) 100 = some (.unentgeltlich, 100) ∧
     einstufung .weg14 false .nichtZuErmitteln 100 = some (.unentgeltlich, 50) ∧
-    einstufung (.pflichtteil false) false (.bekannt 100) 100 = some (.entgeltlich, 100) := by
+    einstufung (.pflichtteil false) false (.bekannt 100) 100 = some (.entgeltlich, 100) ∧
+    einstufung (.pflichtteil false) true (.bekannt 100) 100 = some (.unentgeltlich, 100) := by
   decide
 
 /-- Befund: Bauernhof an den Sohn 2 Prozent vom Einheitswert; außerhalb des Personenkreises 3,5 Prozent: bei Erbanfall vom Einheitswert,
@@ -257,7 +258,10 @@ theorem grest_luf_fremde_regelsatz :
     steuer { beispiel with luf := true, wert := 5000000, gegenleistung := .bekannt 0, vorgang := .erwerb .erbanfall } 0 = some 175000 ∧
     steuer { beispiel with luf := true, wert := 5000000 } 0 = some 1050000 ∧
     steuer { beispiel with luf := true, wert := 40000000 } 0 = some 1400000 ∧
-    steuer { beispiel with luf := true, gegenleistung := .nichtZuErmitteln } 0 = none := by
+    steuer { beispiel with luf := true, gegenleistung := .nichtZuErmitteln } 0 = none ∧
+    steuer { beispiel with angehoerig := true, vorgang := .erwerb (.pflichtteil false) } 0 = some 125000 ∧
+    steuer { beispiel with luf := true, angehoerig := true, wert := 5000000, vorgang := .erwerb (.pflichtteil false) } 0 = some 100000 ∧
+    steuer { beispiel with luf := true, angehoerig := true, wert := 5000000, vorgang := .erwerb .weg14 } 0 = some 1050000 := by
   decide
 
 /-- Befund: Gesellschaftsvorgänge: 0,5 Prozent vom Grundstückswert, 3,5 Prozent vom gemeinen Wert bei der Immobiliengesellschaft, 3,5 Prozent
