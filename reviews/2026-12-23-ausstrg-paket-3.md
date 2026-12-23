@@ -105,7 +105,7 @@ Justiz am 23. Dezember 2026 je Paragraf bis 50 Treffer, § 97 bis 100 von 112 (*
 
 ## Nicht modelliert
 
-Verfahren nach Völkerrecht und EU-Verordnungen (Brüssel IIb-VO (EU) 2019/1111, Haager Übereinkommen); § 104 (Verweis in § 90 Abs 2); die Anleitung nach § 95 Abs 2 im Einzelnen; die Organisation nach § 85 Abs 3 Satz 2; die Verständigung der Personenstandsbehörde im Einzelnen; § 204 Abs 4 bis 8, § 207i Abs 2 und Abs 3 Satz 2 und 3.
+Verfahren nach Völkerrecht und EU-Verordnungen (Verordnung (EU) 2019/1111, Haager Übereinkommen); § 104 (Verweis in § 90 Abs 2); die Anleitung nach § 95 Abs 2 im Einzelnen; die Organisation nach § 85 Abs 3 Satz 2; die Verständigung der Personenstandsbehörde im Einzelnen; § 204 Abs 4 bis 8, § 207i Abs 2 und Abs 3 Satz 2 und 3.
 
 ## Mutation
 
