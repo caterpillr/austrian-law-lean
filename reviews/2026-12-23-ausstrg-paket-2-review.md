@@ -177,3 +177,7 @@ Zusätzlich (aus Paket 3 gemeldet): `rekursRechtzeitig46` hat die Eingabe `Eigen
 
 **Offen:** Kostenersatz beim unbezifferten Teilerfolg; Kostenrekurs bis 50 Euro ohne Entscheidung des OGH; kein Gate und kein Vollbau (nur geänderte Module und ihre Aufrufer mit `--wfail`).
 
+
+## Gate
+
+23. Dezember 2026, Stand `6f032cc5`: `verify/gate.sh` mit allen Spalten grün; die Negativkontrollen sind übersprungen (kein Prüfcode geändert).
