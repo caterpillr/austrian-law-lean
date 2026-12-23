@@ -41,6 +41,7 @@ Abgefragt am 23. Dezember 2026, Justiz (höchstens 30 je Bestimmung: § 68a 1 Tr
 
 ## Nicht modelliert
 
+* @nicht-modelliert p69/abs2/satz1: ärztliche Beobachtung bei beharrlicher Verweigerung; einzige Voraussetzung, nichts zu berechnen
 * Die Genehmigung selbst und die Frage, welche Eingriffe nach § 84 Abs 1 StGB schwere Körperverletzungen sind.
 
 Keine Rechtsauskunft. Siehe README.
@@ -86,10 +87,6 @@ def anordnungOhneGenehmigungZulaessig (genehmigt : Bool) (gefahrImVerzug : Wertu
 
 /-! ## § 69 Abs 2: Nahrungsverweigerung -/
 
-/-- § 69 Abs 2 Satz 1: Bei beharrlicher Verweigerung der Nahrung ist ärztlich zu beobachten.
-@key p69/abs2/satz1 -/
-def aerztlicheBeobachtung (verweigertBeharrlich : Wertung) : Folge := Folge.wenn verweigertBeharrlich
-
 /-- § 69 Abs 2 Satz 2: Sobald es erforderlich ist, ist zwangsweise zu ernähren, aber nur nach Anordnung und unter Aufsicht des Arztes.
 @key p69/abs2/satz2 -/
 def zwangsernaehrung (verweigertBeharrlich erforderlich : Wertung) (anordnungDesArztes unterAufsichtDesArztes : Bool) : Folge :=
@@ -117,7 +114,6 @@ theorem stvgGenehmigungGrenzen :
     genehmigungVorher .nein = .besteht ∧ genehmigungVorher .ja = .ausgeschlossen
       ∧ anordnungOhneGenehmigungZulaessig false .nein = .ausgeschlossen ∧ anordnungOhneGenehmigungZulaessig false .ja = .nichtAusgeschlossen
       ∧ anordnungOhneGenehmigungZulaessig true .nein = .nichtAusgeschlossen
-      ∧ aerztlicheBeobachtung .ja = .besteht ∧ aerztlicheBeobachtung .nein = .ausgeschlossen
       ∧ zwangsernaehrung .ja .ja true true = .besteht ∧ zwangsernaehrung .ja .nein true true = .ausgeschlossen
       ∧ zwangsernaehrung .ja .ja false true = .ausgeschlossen ∧ zwangsernaehrung .ja .ja true false = .ausgeschlossen
       ∧ zwangsernaehrung .nein .ja true true = .ausgeschlossen := by decide

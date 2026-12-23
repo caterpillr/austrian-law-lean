@@ -5,7 +5,8 @@ import AustrianLawLean.StVG.FreizeitGegenstaende
 # Briefverkehr, Telefongespräche und Besuche: Verbote und Schriftverkehr (§§ 86, 87, 89, 90 bis 90b, 92 StVG)
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, StVG (Gesetzesnummer `10002135`): § 86 (`NOR40281213`), § 87 (`NOR12037117`), § 89 (`NOR12037118`), § 90 (`NOR40114283`), § 90a (`NOR12037120`), § 90b (`NOR40281214`), § 92 (`NOR12028253`).
-§ 86 ist mit der Videotelefonie ab 1. November 2026 in Kraft (§ 181 Abs 34); gelesener Stand davor `NOR12037116`. § 90b Abs 6 hat zum selben Tag die Verordnungsermächtigung erhalten, davor `NOR40033873`.
+§ 86 ist mit der Videotelefonie ab 1. November 2026 in Kraft (§ 181 Abs 34); gelesener Stand davor `NOR12037116`. § 90b Abs 6 hat zum selben Tag die Verordnungsermächtigung erhalten, davor `NOR40033873`; vor dem 1. Oktober 2002 `NOR12037121` (§ 181 Abs 11).
+**Ab wann:** `verkehrErlaubt`, `zuUntersagen` und `gruppe` antworten ab 1. Jänner 1994 (§ 181 Abs 4). Die Regeln ohne Stichtag folgen dem gelesenen heutigen Wortlaut: §§ 87, 89 Abs 2 und 90 bis 90b in der Fassung seit 1. Jänner 1994 (§ 181 Abs 4), § 90 Abs 1 und 2 in der Fassung seit 1. Jänner 2010 (§ 181 Abs 19); ältere Fassungen sind nicht modelliert.
 
 Zitate:
 * **§ 86 StVG:**
@@ -88,7 +89,8 @@ Abgefragt am 23. Dezember 2026, Justiz (höchstens 30 je Bestimmung: § 90 1 Tre
 ## Spannungen
 
 **Wortlautfragen:**
-* § 90b Abs 2 und 3: Abs 2 nennt nur das Öffnen ausgehender Schreiben an öffentliche Stellen; ob sie gelesen werden dürfen, sagt er nicht (`lesen` antwortet ‚nicht geregelt‘).
+* § 90b Abs 2 und 3, Lesen ausgehender Schreiben an öffentliche Stellen: Lesart A: Abs 2 erlaubt das Öffnen nur wegen einer unerlaubten Sendung, gelesen wird dann nicht. Lesart B: § 90b sagt zum Lesen nichts (Abs 3 Schlussteil betrifft die Schreiben des Abs 3), also gilt § 90 Abs 1 Satz 2. Wo § 90 das Lesen nicht zuließe, stimmen beide überein (‚ausgeschlossen‘), sonst antwortet `lesen` ‚offen‘.
+* §§ 89 Abs 1, 90 Abs 1 und 87 Abs 3: ‚im allgemeinen‘ lässt Ausnahmen offen; das Modell rechnet die Regel (etwa ‚ausgeschlossen‘ für das Schreiben außerhalb der Freizeit ohne dringenden Fall), Lesart.
 * § 90b Abs 3 Schlussteil: ‚Gelesen werden dürfen solche Schreiben nur in den Fällen der Z 2 lit. b und c‘ nennt die Gegenwart beim Lesen nicht; das Modell verlangt sie beim Öffnen.
 
 ## Befunde
@@ -101,6 +103,8 @@ Abgefragt am 23. Dezember 2026, Justiz (höchstens 30 je Bestimmung: § 90 1 Tre
 
 * § 87 Abs 2: Welche Beschränkungen bei außerordentlichem Umfang anzuordnen sind.
 * § 86 Abs 1 Satz 2: die unberührten §§ 103 Abs 3, 112 Abs 2 und 114 Abs 2 (spätere Pakete).
+* @nicht-modelliert p89/abs3: Hilfe für Gefangene, die nicht lesen und schreiben können; einzige Voraussetzung, nichts zu berechnen
+* @nicht-modelliert p90/abs2/satz2: Übersetzung ‚erforderlichenfalls‘ veranlassen; einzige Voraussetzung, nichts zu berechnen
 * § 90b Abs 6: welche Einrichtungen die Verordnung nennt.
 * @nicht-modelliert p86/abs1/satz2: Vorbehalt für Bestimmungen späterer Pakete
 * @nicht-modelliert p86/abs2/satz2: § 96 bleibt unberührt
@@ -126,21 +130,23 @@ inductive Verkehrsart where
   | besuch
   deriving DecidableEq, Repr
 
-/-- § 86 Abs 1 Satz 1: Gefangene dürfen nach Maßgabe des Gesetzes schriftlich, per Videotelefonie (ab 1. November 2026) und telefonisch verkehren und Besuche empfangen.
-@key p86/abs1/satz1 -/
-def verkehrErlaubt (tag : Datum) : Verkehrsart → Folge
-  | .videotelefonie =>
-    match AustrianLawLean.StVG.Geltung.fassung AustrianLawLean.StVG.Geltung.standP1 tag with
-    | some .neu => .besteht
-    | some .alt => .nichtGeregelt
-    | none => .offen
-  | _ => .besteht
+/-- Ältester gelesener Stand der §§ 86 und 90b (§ 181 Abs 4). -/
+def standP86 : Datum := ⟨1994, 1, 1⟩
+def standP90b : Datum := ⟨1994, 1, 1⟩
 
-/-- § 86 Abs 2 Satz 1: Brief, Telefon, Videotelefonie (ab 1. November 2026) und Besuche sind zu untersagen, soweit eine Gefährdung der Sicherheit und Ordnung in der Anstalt oder ein ungünstiger Einfluss auf den Gefangenen zu befürchten ist; die Folge betrifft nur diesen Teil.
+/-- § 86 Abs 1 Satz 1: Gefangene dürfen nach Maßgabe des Gesetzes schriftlich, per Videotelefonie (ab 1. November 2026) und telefonisch verkehren und Besuche empfangen. Vor 1994 keine Antwort.
+@key p86/abs1/satz1 -/
+def verkehrErlaubt (tag : Datum) (art : Verkehrsart) : Option Folge :=
+  (AustrianLawLean.StVG.Geltung.fassung standP86 tag).map (fun f =>
+    match art, f with
+    | .videotelefonie, .alt => .nichtGeregelt
+    | _, _ => .besteht)
+
+/-- § 86 Abs 2 Satz 1: Brief, Telefon, Videotelefonie (ab 1. November 2026) und Besuche sind zu untersagen, soweit eine Gefährdung der Sicherheit und Ordnung in der Anstalt oder ein ungünstiger Einfluss auf den Gefangenen zu befürchten ist; die Folge betrifft nur diesen Teil. Vor 1994 keine Antwort.
 @key p86/abs2/satz1 -/
-def zuUntersagen (tag : Datum) (art : Verkehrsart) (gefaehrdungSicherheitOderOrdnung unguenstigerEinfluss : Wertung) : Folge :=
-  if verkehrErlaubt tag art = .besteht then Folge.wenn (Wertung.oder gefaehrdungSicherheitOderOrdnung unguenstigerEinfluss)
-  else verkehrErlaubt tag art
+def zuUntersagen (tag : Datum) (art : Verkehrsart) (gefaehrdungSicherheitOderOrdnung unguenstigerEinfluss : Wertung) : Option Folge :=
+  (verkehrErlaubt tag art).map (fun f =>
+    if f = .besteht then Folge.wenn (Wertung.oder gefaehrdungSicherheitOderOrdnung unguenstigerEinfluss) else f)
 
 /-! ## § 87: Briefe -/
 
@@ -164,8 +170,12 @@ def umfangsbeschraenkung (ueberwachungBeeintraechtigt persoenlichVonBesondererBe
   Folge.wenn (Wertung.und ueberwachungBeeintraechtigt
     (Wertung.nicht (Wertung.oder persoenlichVonBesondererBedeutung (Wertung.oder wichtigRechtOderGeschaeft ernsteFortkommensfrage))))
 
-/-- § 87 Abs 3 Satz 1 und 2: Leserlich, verständlich, im allgemeinen deutsch, in Vollschrift; Angehörige einer inländischen sprachlichen Minderheit dürfen ihre Sprache verwenden.
-@key p87/abs3/satz1
+/-- § 87 Abs 3 Satz 1: Briefe müssen leserlich, verständlich und in Vollschrift geschrieben sein; die Sprache regelt `spracheZulaessig`.
+@key p87/abs3/satz1 -/
+def formErfuellt (leserlich verstaendlich inVollschrift : Wertung) : Folge :=
+  Folge.nurWenn (Wertung.und leserlich (Wertung.und verstaendlich inVollschrift))
+
+/-- § 87 Abs 3 Satz 1 und 2: Im allgemeinen deutsch; Angehörige einer inländischen sprachlichen Minderheit dürfen ihre Sprache verwenden.
 @key p87/abs3/satz2 -/
 def spracheZulaessig (deutsch angehoerigerInlaendischerMinderheitInSeinerSprache : Bool) : Folge :=
   if deutsch || angehoerigerInlaendischerMinderheitInSeinerSprache then .nichtAusgeschlossen else .nichtGeregelt
@@ -212,18 +222,16 @@ def briefpapierZurVerfuegungStellen (verfuegtAuchMitSonstNichtVerfuegbarenGelder
 /-- § 89 Abs 2: Schreibzeug für Briefe und Eingaben. -/
 def schreibzeugZurVerfuegungStellen (fuerBriefeOderEingaben : Bool) : Folge := Folge.wenn (Wertung.ofBool fuerBriefeOderEingaben)
 
-/-- § 89 Abs 3: Wer nicht lesen und schreiben kann, bekommt Hilfe durch einen Vollzugsbediensteten.
-@key p89/abs3 -/
-def hilfeBeimSchreiben (kannNichtLesenUndSchreiben : Wertung) : Folge := Folge.wenn kannNichtLesenUndSchreiben
-
 /-! ## § 90b: Stellen, verschlossene Schreiben -/
 
 /-- Adressat oder Absender. -/
 inductive Stelle where
   /-- Bundespräsident, Mitglied der Bundesregierung, inländischer allgemeiner Vertretungskörper, Gericht oder Behörde, Volksanwaltschaft oder ein Angehöriger einer dieser Stellen. -/
   | inlaendischeOeffentlicheStelle
-  /-- Europäisches Parlament, Rat der Europäischen Union, Kommission oder Gerichtshof (im Wortlaut der ‚Europäischen Gemeinschaften‘). -/
+  /-- Europäisches Parlament, Rat der Europäischen Union oder Gerichtshof (im Wortlaut der ‚Europäischen Gemeinschaften‘); öffentliche Stelle erst ab 1. Oktober 2002. -/
   | organDerEuropaeischenUnion
+  /-- Europäische Kommission: schon vor dem 1. Oktober 2002 genannt. -/
+  | europaeischeKommission
   /-- EGMR oder Ausschuss gegen Folter. -/
   | egmrOderFolterausschuss
   /-- Internationales Gericht oder Internationaler Strafgerichtshof. -/
@@ -249,7 +257,7 @@ inductive Gruppe where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- § 90b Abs 4 bis 6: Einordnung; die konsularische Vertretung zählt nur bei ausländischen Gefangenen und für ihren Heimatstaat. Die Verordnungsstellen gibt es erst ab 1. November 2026.
+/-- § 90b Abs 4 bis 6: Einordnung; die konsularische Vertretung zählt nur bei ausländischen Gefangenen und für ihren Heimatstaat. EU-Organe außer der Kommission und internationale Gerichte erst ab 1. Oktober 2002 (§ 181 Abs 11), die Verordnungsstellen erst ab 1. November 2026; vor 1994 keine Antwort.
 @key p90b/abs4/satz1
 @key p90b/abs4/z1
 @key p90b/abs4/z1a
@@ -261,13 +269,17 @@ inductive Gruppe where
 @key p90b/abs6/z1
 @key p90b/abs6/z2
 @key p90b/abs6/s1 -/
-def gruppe (tag : Datum) (auslaendischerGefangener : Bool) : Stelle → Gruppe
-  | .inlaendischeOeffentlicheStelle | .organDerEuropaeischenUnion | .egmrOderFolterausschuss | .internationalesGericht => .oeffentlicheStelle
-  | .konsulat h => if auslaendischerGefangener && h then .oeffentlicheStelle else .sonstige
-  | .rechtsbeistand => .rechtsbeistand
-  | .bewaehrungshilfe | .anerkannteBeratungsstelle => .betreuungsstelle
-  | .verordnungsstelle => if Datum.lt tag AustrianLawLean.StVG.Geltung.novelle2026 then .sonstige else .betreuungsstelle
-  | .sonstige => .sonstige
+def gruppe (tag : Datum) (auslaendischerGefangener : Bool) (s : Stelle) : Option Gruppe :=
+  (AustrianLawLean.StVG.Geltung.fassung standP90b tag).map (fun f =>
+    match s with
+    | .inlaendischeOeffentlicheStelle | .europaeischeKommission | .egmrOderFolterausschuss => .oeffentlicheStelle
+    | .organDerEuropaeischenUnion | .internationalesGericht =>
+      if Datum.lt tag ⟨2002, 10, 1⟩ then .sonstige else .oeffentlicheStelle
+    | .konsulat h => if auslaendischerGefangener && h then .oeffentlicheStelle else .sonstige
+    | .rechtsbeistand => .rechtsbeistand
+    | .bewaehrungshilfe | .anerkannteBeratungsstelle => .betreuungsstelle
+    | .verordnungsstelle => if f = .alt then .sonstige else .betreuungsstelle
+    | .sonstige => .sonstige)
 
 /-- Richtung des Schreibens. -/
 inductive Richtung where
@@ -313,11 +325,12 @@ def oeffnen (g : Gruppe) (r : Richtung) (absenderZutreffend inGegenwartDesGefang
       else Wertung.oder v.unerlaubteSendung (Wertung.oder v.falscherAbsender (Wertung.oder v.gefahrFuerDieAnstalt v.strafbarerInhalt))
     Folge.nurWenn (Wertung.und (Wertung.ofBool inGegenwartDesGefangenen) gruende)
 
-/-- § 90b Abs 3 Schlussteil Satz 2: Lesen nur bei Gefahr für die Anstalt oder strafbarem Inhalt; bei ausgehenden Schreiben an öffentliche Stellen sagt § 90b zum Lesen nichts.
+/-- Darf das Schreiben gelesen werden? Für die Schreiben des § 90b Abs 3 nach dessen Schlussteil Satz 2 (nur bei Gefahr für die Anstalt oder strafbarem Inhalt); für ausgehende Schreiben an öffentliche Stellen nach beiden Lesarten (Dateikopf, `offen`, wo sie sich trennen); sonst nach § 90 (`nachParagraph90`, etwa `lesenNachParagraph90Abs1`).
 @key p90b/abs3/s1/satz2 -/
-def lesen (g : Gruppe) (r : Richtung) (absenderZutreffend : Bool) (v : Verdacht) : Folge :=
-  if !nachParagraph90b g r absenderZutreffend then .nichtGeregelt
-  else if g == .oeffentlicheStelle && r == .ausgehend then .nichtGeregelt
+def lesen (g : Gruppe) (r : Richtung) (absenderZutreffend : Bool) (v : Verdacht) (nachParagraph90 : Folge) : Folge :=
+  if !nachParagraph90b g r absenderZutreffend then nachParagraph90
+  else if g == .oeffentlicheStelle && r == .ausgehend then
+    (match nachParagraph90 with | .ausgeschlossen => .ausgeschlossen | _ => .offen)
   else Folge.nurWenn (Wertung.oder v.gefahrFuerDieAnstalt v.strafbarerInhalt)
 
 /-- § 90b Abs 3 Schlussteil Satz 2 zweiter Halbsatz: Bestätigt sich beim Lesen der Verdacht, ist das Schreiben zurückzuhalten. -/
@@ -332,18 +345,35 @@ def ueberwachenZulaessig (noetigFuerGeldUndGegenstaende : Wertung) : Folge := Fo
 
 /-- § 90 Abs 1 Satz 2: Lesen durch den Anstaltsleiter oder einen bestimmten Bediensteten: stichprobenweise, wegen psychiatrischer, psychotherapeutischer oder psychologischer Betreuung oder wegen Verdachts eines Falls des § 90a.
 @key p90/abs1/satz2 -/
-def lesenNachParagraph90 (anstaltsleiterOderBestimmt stichprobe : Bool) (betreuungErfordertEs verdachtNachParagraph90a : Wertung) : Folge :=
+def lesenNachParagraph90Abs1 (anstaltsleiterOderBestimmt stichprobe : Bool) (betreuungErfordertEs verdachtNachParagraph90a : Wertung) : Folge :=
   Folge.wenn (Wertung.und (Wertung.ofBool anstaltsleiterOderBestimmt)
     (Wertung.oder (Wertung.ofBool stichprobe) (Wertung.oder betreuungErfordertEs verdachtNachParagraph90a)))
+
+/-- Lesen eines bestimmten Schreibens nach § 90 Abs 1 Satz 2, soweit § 90b nichts anderes bestimmt: dieselbe Antwort wie `lesen`. -/
+def lesenNachParagraph90 (g : Gruppe) (r : Richtung) (absenderZutreffend : Bool) (v : Verdacht) (anstaltsleiterOderBestimmt stichprobe : Bool)
+    (betreuungErfordertEs verdachtNachParagraph90a : Wertung) : Folge :=
+  lesen g r absenderZutreffend v (lesenNachParagraph90Abs1 anstaltsleiterOderBestimmt stichprobe betreuungErfordertEs verdachtNachParagraph90a)
+
+/-- **Eine Antwort je Schreiben:** `lesenNachParagraph90` rechnet für jedes Schreiben dasselbe wie `lesen` mit dem Ergebnis des § 90 Abs 1 Satz 2 (entfaltet die Definition). -/
+theorem stvgLesenEineAntwort (g : Gruppe) (r : Richtung) (a : Bool) (v : Verdacht) (l s : Bool) (b d : Wertung) :
+    lesenNachParagraph90 g r a v l s b d = lesen g r a v (lesenNachParagraph90Abs1 l s b d) := rfl
+
+/-- Für alle Schreiben des § 90b Abs 3 (Rechtsbeistände, Betreuungsstellen, eingehende Behördenpost) zählen nur Gefahr und strafbarer Inhalt, nicht Stichprobe oder Betreuung. -/
+theorem stvgLesenEinheitlich (g : Gruppe) (r : Richtung) (a : Bool) (v : Verdacht) (l s : Bool) (b d : Wertung)
+    (h : nachParagraph90b g r a = true) (hg : ¬(g = .oeffentlicheStelle ∧ r = .ausgehend)) :
+    lesenNachParagraph90 g r a v l s b d = Folge.nurWenn (Wertung.oder v.gefahrFuerDieAnstalt v.strafbarerInhalt) := by
+  cases g <;> cases r <;> simp_all [lesenNachParagraph90, lesen, nachParagraph90b]
+
+/-- Ausgehende Schreiben an öffentliche Stellen: ohne Grund nach § 90 gelesen wird nicht, sonst ist es offen. -/
+theorem stvgLesenBehoerdenpost (v : Verdacht) (l s : Bool) (b d : Wertung) :
+    lesenNachParagraph90 .oeffentlicheStelle .ausgehend true v l s b d
+      = (match lesenNachParagraph90Abs1 l s b d with | .ausgeschlossen => .ausgeschlossen | _ => .offen) := by
+  simp [lesenNachParagraph90, lesen, nachParagraph90b]
 
 /-- § 90 Abs 2 Satz 1: Der Inhalt eines gelesenen Schreibens darf anderen nicht bekannt werden, außer er ist zurückzuhalten oder die Betreuung erfordert es.
 @key p90/abs2/satz1 -/
 def inhaltGeheimZuHalten (zurueckzuhaltenNachParagraph90a betreuungErfordertKenntnis : Wertung) : Folge :=
   Folge.wenn (Wertung.nicht (Wertung.oder zurueckzuhaltenNachParagraph90a betreuungErfordertKenntnis))
-
-/-- § 90 Abs 2 Satz 2: Vor dem Lesen ist, soweit erforderlich, übersetzen zu lassen.
-@key p90/abs2/satz2 -/
-def uebersetzungVeranlassen (erforderlich : Wertung) : Folge := Folge.wenn erforderlich
 
 /-! ## § 90a: Zurückhalten -/
 
@@ -376,10 +406,24 @@ def beiEntlassungAushaendigen (zurueckgehalten : Bool) (strafbarerGebrauchZuBefu
 
 /-! ## § 92: Postgebühren -/
 
-/-- § 92 Abs 1: Abgesendet wird nur bei entrichteter Gebühr; die Gebühren tragen die Gefangenen.
-@key p92/abs1/satz1
-@key p92/abs1/satz2 -/
+/-- § 92 Abs 1 Satz 1: Abgesendet wird nur bei entrichteter Gebühr.
+@key p92/abs1/satz1 -/
 def absendenNurBeiEntrichteterGebuehr (entrichtet : Bool) : Folge := Folge.nurWenn (Wertung.ofBool entrichtet)
+
+/-- Wer die Postgebühren trägt. -/
+inductive Gebuehrentraeger where
+  | gefangener
+  | bund
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 92 Abs 1 Satz 2 mit Abs 3 Satz 2: Die Gebühren trägt der Gefangene, außer er ist ohne sein Verschulden nicht imstande, sie zu bestreiten; dann der Bund.
+@key p92/abs1/satz2 -/
+def postgebuehrenTraeger (ohneVerschuldenNichtImstande : Wertung) : Gebuehrentraeger :=
+  match ohneVerschuldenNichtImstande with
+  | .ja => .bund
+  | .nein => .gefangener
+  | .offen => .offen
 
 /-- § 92 Abs 2: Eingehende Sendungen mit Gebühren nur, wenn der Gefangene aufkommt.
 @key p92/abs2 -/
@@ -405,23 +449,35 @@ theorem stvgBriefOeffnenTabelle :
       ∧ oeffnen .betreuungsstelle .ausgehend true true sendung = .nichtAusgeschlossen ∧ oeffnen .betreuungsstelle .eingehend true true keiner = .ausgeschlossen
       ∧ oeffnen .rechtsbeistand .eingehend true false straftat = .ausgeschlossen
       ∧ oeffnen .rechtsbeistand .ausgehend false true straftat = .nichtGeregelt ∧ oeffnen .sonstige .eingehend true true straftat = .nichtGeregelt
-      ∧ lesen .oeffentlicheStelle .ausgehend true gefahr = .nichtGeregelt ∧ lesen .oeffentlicheStelle .eingehend true gefahr = .nichtAusgeschlossen
-      ∧ lesen .rechtsbeistand .ausgehend true straftat = .nichtAusgeschlossen ∧ lesen .rechtsbeistand .eingehend true sendung = .ausgeschlossen
-      ∧ lesen .betreuungsstelle .eingehend true nur = .ausgeschlossen ∧ lesen .sonstige .eingehend true gefahr = .nichtGeregelt
+      ∧ lesen .oeffentlicheStelle .ausgehend true gefahr .besteht = .offen ∧ lesen .oeffentlicheStelle .ausgehend true gefahr .ausgeschlossen = .ausgeschlossen
+      ∧ lesen .oeffentlicheStelle .eingehend true gefahr .ausgeschlossen = .nichtAusgeschlossen
+      ∧ lesen .rechtsbeistand .ausgehend true straftat .ausgeschlossen = .nichtAusgeschlossen ∧ lesen .rechtsbeistand .eingehend true sendung .besteht = .ausgeschlossen
+      ∧ lesen .betreuungsstelle .eingehend true nur .besteht = .ausgeschlossen ∧ lesen .sonstige .eingehend true gefahr .besteht = .besteht
+      ∧ lesen .rechtsbeistand .ausgehend false keiner .besteht = .besteht
+      ∧ lesenNachParagraph90 .rechtsbeistand .eingehend true keiner true true .nein .nein = .ausgeschlossen
+      ∧ lesenNachParagraph90 .sonstige .eingehend true keiner true true .nein .nein = .besteht
       ∧ verschlossenAbsenden .oeffentlicheStelle true = .besteht ∧ verschlossenAbsenden .rechtsbeistand false = .ausgeschlossen
       ∧ verschlossenAbsenden .betreuungsstelle true = .besteht ∧ verschlossenAbsenden .sonstige true = .ausgeschlossen
       ∧ nachLesenZurueckhalten true .ja = .besteht ∧ nachLesenZurueckhalten true .nein = .ausgeschlossen ∧ nachLesenZurueckhalten false .ja = .ausgeschlossen
-      ∧ gruppe ⟨2026, 12, 1⟩ true (.konsulat true) = .oeffentlicheStelle ∧ gruppe ⟨2026, 12, 1⟩ false (.konsulat true) = .sonstige
-      ∧ gruppe ⟨2026, 12, 1⟩ true (.konsulat false) = .sonstige ∧ gruppe ⟨2026, 12, 1⟩ false .organDerEuropaeischenUnion = .oeffentlicheStelle
-      ∧ gruppe ⟨2026, 12, 1⟩ false .anerkannteBeratungsstelle = .betreuungsstelle
-      ∧ gruppe ⟨2026, 10, 31⟩ false .verordnungsstelle = .sonstige ∧ gruppe ⟨2026, 11, 1⟩ false .verordnungsstelle = .betreuungsstelle := by decide +kernel
+      ∧ gruppe ⟨2026, 12, 1⟩ true (.konsulat true) = some .oeffentlicheStelle ∧ gruppe ⟨2026, 12, 1⟩ false (.konsulat true) = some .sonstige
+      ∧ gruppe ⟨2026, 12, 1⟩ true (.konsulat false) = some .sonstige ∧ gruppe ⟨2026, 12, 1⟩ false .organDerEuropaeischenUnion = some .oeffentlicheStelle
+      ∧ gruppe ⟨2002, 9, 30⟩ false .organDerEuropaeischenUnion = some .sonstige ∧ gruppe ⟨2002, 10, 1⟩ false .organDerEuropaeischenUnion = some .oeffentlicheStelle
+      ∧ gruppe ⟨2002, 9, 30⟩ false .internationalesGericht = some .sonstige ∧ gruppe ⟨2002, 10, 1⟩ false .internationalesGericht = some .oeffentlicheStelle
+      ∧ gruppe ⟨2002, 9, 30⟩ false .europaeischeKommission = some .oeffentlicheStelle
+      ∧ gruppe ⟨1993, 12, 31⟩ false .rechtsbeistand = none ∧ gruppe ⟨1994, 1, 1⟩ false .rechtsbeistand = some .rechtsbeistand
+      ∧ gruppe ⟨2026, 12, 1⟩ false .anerkannteBeratungsstelle = some .betreuungsstelle
+      ∧ gruppe ⟨2026, 10, 31⟩ false .verordnungsstelle = some .sonstige ∧ gruppe ⟨2026, 11, 1⟩ false .verordnungsstelle = some .betreuungsstelle := by decide +kernel
 
 /-- § 86, § 87 und § 89: Verbote, Videotelefonie, Umfang, Sprache, Verbleib. -/
 theorem stvgBriefUeberwachungGrenzen :
-    verkehrErlaubt ⟨2026, 10, 31⟩ .videotelefonie = .nichtGeregelt ∧ verkehrErlaubt ⟨2026, 11, 1⟩ .videotelefonie = .besteht
-      ∧ verkehrErlaubt ⟨2026, 10, 31⟩ .besuch = .besteht
-      ∧ zuUntersagen ⟨2026, 12, 1⟩ .besuch .ja .nein = .besteht ∧ zuUntersagen ⟨2026, 12, 1⟩ .besuch .nein .ja = .besteht
-      ∧ zuUntersagen ⟨2026, 12, 1⟩ .schriftlich .nein .nein = .ausgeschlossen ∧ zuUntersagen ⟨2026, 10, 31⟩ .videotelefonie .ja .nein = .nichtGeregelt
+    verkehrErlaubt ⟨2026, 10, 31⟩ .videotelefonie = some .nichtGeregelt ∧ verkehrErlaubt ⟨2026, 11, 1⟩ .videotelefonie = some .besteht
+      ∧ verkehrErlaubt ⟨2026, 10, 31⟩ .besuch = some .besteht
+      ∧ verkehrErlaubt ⟨1993, 12, 31⟩ .schriftlich = none ∧ verkehrErlaubt ⟨1994, 1, 1⟩ .schriftlich = some .besteht
+      ∧ zuUntersagen ⟨2026, 12, 1⟩ .besuch .ja .nein = some .besteht ∧ zuUntersagen ⟨2026, 12, 1⟩ .besuch .nein .ja = some .besteht
+      ∧ zuUntersagen ⟨2026, 12, 1⟩ .schriftlich .nein .nein = some .ausgeschlossen ∧ zuUntersagen ⟨2026, 10, 31⟩ .videotelefonie .ja .nein = some .nichtGeregelt
+      ∧ zuUntersagen ⟨1993, 12, 31⟩ .besuch .ja .nein = none
+      ∧ formErfuellt .ja .ja .ja = .nichtAusgeschlossen ∧ formErfuellt .nein .ja .ja = .ausgeschlossen ∧ formErfuellt .ja .nein .ja = .ausgeschlossen
+      ∧ formErfuellt .ja .ja .nein = .ausgeschlossen
       ∧ briefrechtOhneBeschraenkung .nein = .besteht ∧ briefrechtOhneBeschraenkung .ja = .ausgeschlossen
       ∧ aushaendigungDurch true false = .nichtAusgeschlossen ∧ aushaendigungDurch false false = .ausgeschlossen
       ∧ ohneVerzugAuszuhaendigen true true = .besteht ∧ ohneVerzugAuszuhaendigen false true = .ausgeschlossen
@@ -435,17 +491,15 @@ theorem stvgBriefUeberwachungGrenzen :
       ∧ briefNachEinerWoche 8 false false .nein .nein = .aufbewahren
       ∧ schreibenErlaubt true .nein = .besteht ∧ schreibenErlaubt false .ja = .besteht ∧ schreibenErlaubt false .nein = .ausgeschlossen
       ∧ briefpapierZurVerfuegungStellen .nein = .besteht ∧ briefpapierZurVerfuegungStellen .ja = .ausgeschlossen
-      ∧ schreibzeugZurVerfuegungStellen true = .besteht ∧ schreibzeugZurVerfuegungStellen false = .ausgeschlossen
-      ∧ hilfeBeimSchreiben .ja = .besteht ∧ hilfeBeimSchreiben .nein = .ausgeschlossen := by decide +kernel
+      ∧ schreibzeugZurVerfuegungStellen true = .besteht ∧ schreibzeugZurVerfuegungStellen false = .ausgeschlossen := by decide +kernel
 
 /-- §§ 90, 90a: Lesen, Geheimhaltung, Zurückhalten, Mitteilung. -/
 theorem stvgBriefZurueckhaltenGrenzen :
     ueberwachenZulaessig .nein = .ausgeschlossen ∧ ueberwachenZulaessig .ja = .nichtAusgeschlossen
-      ∧ lesenNachParagraph90 true true .nein .nein = .besteht ∧ lesenNachParagraph90 false true .nein .nein = .ausgeschlossen
-      ∧ lesenNachParagraph90 true false .ja .nein = .besteht ∧ lesenNachParagraph90 true false .nein .ja = .besteht
-      ∧ lesenNachParagraph90 true false .nein .nein = .ausgeschlossen
+      ∧ lesenNachParagraph90Abs1 true true .nein .nein = .besteht ∧ lesenNachParagraph90Abs1 false true .nein .nein = .ausgeschlossen
+      ∧ lesenNachParagraph90Abs1 true false .ja .nein = .besteht ∧ lesenNachParagraph90Abs1 true false .nein .ja = .besteht
+      ∧ lesenNachParagraph90Abs1 true false .nein .nein = .ausgeschlossen
       ∧ inhaltGeheimZuHalten .nein .nein = .besteht ∧ inhaltGeheimZuHalten .ja .nein = .ausgeschlossen ∧ inhaltGeheimZuHalten .nein .ja = .ausgeschlossen
-      ∧ uebersetzungVeranlassen .ja = .besteht ∧ uebersetzungVeranlassen .nein = .ausgeschlossen
       ∧ zurueckhalten .ja .nein .nein .nein = .besteht ∧ zurueckhalten .nein .ja .nein .nein = .besteht ∧ zurueckhalten .nein .nein .ja .nein = .besteht
       ∧ zurueckhalten .nein .nein .nein .ja = .besteht ∧ zurueckhalten .nein .nein .nein .nein = .ausgeschlossen
       ∧ mitteilungAnGefangenen true = .besteht ∧ mitteilungAnGefangenen false = .ausgeschlossen
@@ -461,6 +515,7 @@ theorem stvgBriefZurueckhaltenGrenzen :
 theorem stvgPostGrenzen :
     absendenNurBeiEntrichteterGebuehr true = .nichtAusgeschlossen ∧ absendenNurBeiEntrichteterGebuehr false = .ausgeschlossen
       ∧ annahmeGebuehrenpflichtigerSendung true = .nichtAusgeschlossen ∧ annahmeGebuehrenpflichtigerSendung false = .ausgeschlossen
-      ∧ bundTraegtPostgebuehren .ja = .besteht ∧ bundTraegtPostgebuehren .nein = .ausgeschlossen := by decide
+      ∧ bundTraegtPostgebuehren .ja = .besteht ∧ bundTraegtPostgebuehren .nein = .ausgeschlossen
+      ∧ postgebuehrenTraeger .ja = .bund ∧ postgebuehrenTraeger .nein = .gefangener ∧ postgebuehrenTraeger .offen = .offen := by decide
 
 end AustrianLawLean.StVG.Briefverkehr
