@@ -648,7 +648,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/FinStrG/Bemessung.lean"
+        "AustrianLawLean/FinStrG/Bemessung.lean",
+        "AustrianLawLean/FinStrG/Erkenntnis.lean",
+        "AustrianLawLean/FinStrG/Untersuchungsverfahren.lean"
       ]
     },
     {
@@ -1727,6 +1729,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/FinStrG/Erkenntnis.lean",
         "AustrianLawLean/FinStrG/Untersuchungshaft.lean"
       ]
     },
@@ -1740,6 +1743,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
+        "AustrianLawLean/FinStrG/Erkenntnis.lean",
         "AustrianLawLean/FinStrG/Untersuchungshaft.lean"
       ]
     },
@@ -2698,6 +2702,19 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/FinStrG/Erkenntnis.lean"
+      ]
+    },
+    {
+      "kurz": "FinStrG",
+      "gesetzesnummer": "10003898",
+      "art": "§",
+      "nummer": "167",
+      "dokumentnummer": "NOR40144943",
+      "hash": "sha256:fe7bdbea8172cb74da71c5d4ef8b5ff40ee1a281fbb32c5bd83f30d5206e0f29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FinStrG/Verhandlung.lean"
       ]
     }
   ],

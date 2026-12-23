@@ -24,14 +24,15 @@ Abfragen am 23. Dezember 2026 nach Norm bei VwGH, Justiz und VfGH: §§ 129, 131
 
 ## Befunde
 
-* **Schlagen die drei Mitglieder drei verschiedene Strafen vor, gilt die mittlere** (`strafe_die_mittlere`).
+* **Schlagen die drei Mitglieder drei verschiedene Strafen vor und bringt auch die Teilung der Frage keine Mehrheit, gilt die mittlere** (`strafe_die_mittlere`). Vorausgesetzt ist, dass feststeht, welche Strafe die mildere ist (§ 131 Abs 5).
 * **Wer für einen Freispruch war und sich bei der Strafe enthält, hilft dem Beschuldigten:** Von den Strafen der beiden anderen gilt die niedrigere (`enthaltung_gibt_die_niedrigere`).
+* **Bei mehreren Taten dürfen sich manchmal alle drei enthalten** (`alle_duerfen_sich_enthalten`): wenn jeder bei einer anderen Tat überstimmt wurde. Wie die Strafe dann zustande kommt, regelt § 132 nicht.
 * **Der Vorsitzende kann überstimmt werden,** auch bei der Schuld (`vorsitzender_ueberstimmbar`). Beim kleinen Schöffengericht geht das nach § 41 Abs 1 Satz 3 StPO nicht.
 
 ## Auslegung
 
 * **Umlaufbeschluss ohne Antwort eines Mitglieds:** Lesart 1: Es genügt, dass niemand widerspricht. Lesart 2: Das Gesetz verlangt „die Einholung der Zustimmung“; wer schweigt, hat nicht zugestimmt. `umlaufbeschluss` ist dann `offen`.
-* **Enthaltung bei drei verschiedenen Ansichten:** „der für den Beschuldigten günstigeren Meinung“ heißt hier: der günstigsten unter den abgegebenen, wie § 42 Abs 3 StPO ausdrücklich sagt.
+* **Enthaltungen:** „der für den Beschuldigten günstigeren Meinung“ ist bei einer Enthaltung die mildere der beiden abgegebenen. Enthalten sich zwei, gibt es nur eine Meinung; das Modell zählt beide Enthaltungen ihr zu. § 42 Abs 3 StPO spricht von der günstigsten Meinung und führt zum selben Ergebnis.
 
 ## Zeitlicher Bereich
 
@@ -40,11 +41,13 @@ Abfragen am 23. Dezember 2026 nach Norm bei VwGH, Justiz und VfGH: §§ 129, 131
 ## Nicht modelliert
 
 * Die Teilung der Frage (§ 131 Abs 4 Satz 1): Was sie ergibt, geht als neue Stimmenliste ein. Die Abstimmung darüber, welche Meinung günstiger ist (§ 131 Abs 5). Folgen einer falschen Reihenfolge.
+* Die Strafe, wenn sich alle drei Mitglieder enthalten: Dafür gibt es keine Regel.
+* Was gilt, wenn ein Mitglied oder der Amtsbeauftragte bei der Verhandlung fehlt (§ 129 Satz 1), und die Abstimmung über Zuständigkeit, Ergänzungen und Vorfragen samt der Pflicht des Überstimmten, in der Hauptsache mitzustimmen (§ 132 Abs 1): Reihenfolge ohne Rechnung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 125 Abs 4, §§ 129, 131 bis 133 FinStrG (Beratung, Mehrheit, Enthaltung, Umlaufbeschluss), Vergleich mit §§ 41, 42 StPO | `strafe_die_mittlere`, `enthaltung_gibt_die_niedrigere`, `vorsitzender_ueberstimmbar`
+-- Modultabelle: § 125 Abs 4, §§ 129, 131 bis 133 FinStrG (Beratung, Mehrheit, Enthaltung, Umlaufbeschluss), Vergleich mit §§ 41, 42 StPO | `strafe_die_mittlere`, `enthaltung_gibt_die_niedrigere`, `alle_duerfen_sich_enthalten`, `vorsitzender_ueberstimmbar`
 
 namespace AustrianLawLean.FinStrG.Abstimmung
 
@@ -92,10 +95,10 @@ structure Stimmen where
   vorsitz : Nat
   deriving DecidableEq, Repr
 
-/-- § 131 Abs 3 und 4: Welche Meinung gilt? Hat eine mehr als die Hälfte der Stimmen, gilt sie. Sonst wird die nachteiligste der nächsten zugezählt. Dieselbe Rechnung wie in § 41 Abs 2 StPO. -/
+/-- § 131 Abs 3 und 4: Welche Meinung gilt? Hat eine mehr als die Hälfte der Stimmen, gilt sie. Sonst wird die nachteiligste der nächsten zugezählt, vorausgesetzt der Vorsitzende hat die Frage vergeblich geteilt (§ 131 Abs 4 Satz 1). Dieselbe Rechnung wie in § 41 Abs 2 StPO. -/
 def ergebnis (s : Stimmen) : Option Nat := StPO.SenatAbstimmung.entscheidung [s.laie, s.behoerde, s.vorsitz]
 
-/-- **Satz:** Bei drei Stimmen kommt immer ein Beschluss zustande, und es gilt die mittlere Meinung. -/
+/-- **Satz:** Bringt auch die Teilung der Frage keine Mehrheit, kommt bei drei Stimmen trotzdem immer ein Beschluss zustande, und es gilt die mittlere Meinung. -/
 theorem strafe_die_mittlere (s : Stimmen) : ergebnis s = some (max (min s.laie s.behoerde) (min (max s.laie s.behoerde) s.vorsitz)) := by
   obtain ⟨a, b, c⟩ := s
   simp only [ergebnis, StPO.SenatAbstimmung.entscheidung, List.max?_eq_some_iff, List.mem_filter, StPO.SenatAbstimmung.hatMehrheitMitNachteiligeren, StPO.SenatAbstimmung.stimmenNachteiligerOderGleich, List.countP_cons, List.countP_nil, List.mem_cons, List.not_mem_nil, or_false, decide_eq_true_eq, List.length_cons, List.length_nil]
@@ -132,21 +135,33 @@ theorem finstrg_taten_fuer_strafe : tatenFuerStrafe [(true, true, false), (true,
 /-- § 132 Abs 2 Satz 4: Darf sich das Mitglied bei der Strafe enthalten? Nur, wer den Beschuldigten wegen einer der Taten nicht schuldig gefunden hat. `fuerSchuld`: seine Stimmen zu den einzelnen Taten. -/
 def darfSichEnthalten (fuerSchuld : List Bool) : Bool := fuerSchuld.any (!·)
 
-/-- § 132 Abs 2 letzter Satz: Strafe, wenn ein Mitglied sich enthält und die beiden anderen `a` und `b` vorschlagen. -/
-def ergebnisMitEnthaltung (a b : Nat) : Option Nat := StPO.SenatAbstimmung.entscheidung (StPO.SenatAbstimmung.stimmenMitEnthaltungen [a, b] 1)
+/-- **Befund:** Drei Taten, jedes Mitglied hält den Beschuldigten bei einer anderen Tat für nicht schuldig. Er ist aller drei Taten schuldig, und jedes Mitglied darf sich bei der Strafe enthalten. -/
+theorem alle_duerfen_sich_enthalten :
+    tatenFuerStrafe [(false, true, true), (true, false, true), (true, true, false)] = [0, 1, 2] ∧ darfSichEnthalten [false, true, true] = true ∧ darfSichEnthalten [true, false, true] = true ∧ darfSichEnthalten [true, true, false] = true := by
+  decide
 
-/-- **Satz:** Dann gilt die niedrigere der beiden Strafen. -/
-theorem enthaltung_gibt_die_niedrigere (a b : Nat) : ergebnisMitEnthaltung a b = some (min a b) := by
-  have h : ergebnisMitEnthaltung a b = ergebnis ⟨a, b, min a b⟩ := by
+/-- § 132 Abs 2 letzter Satz: Strafe, wenn sich ein oder zwei Mitglieder enthalten. `a`: abgegebene Stimme; `b`: die zweite, `none`, wenn sich zwei enthalten. Enthalten sich alle drei, fehlt eine Regel; der Fall ist nicht darstellbar. -/
+def ergebnisMitEnthaltung (a : Nat) (b : Option Nat) : Option Nat := StPO.SenatAbstimmung.entscheidung (StPO.SenatAbstimmung.stimmenMitEnthaltungen (a :: b.toList) (2 - b.toList.length))
+
+/-- **Satz:** Enthält sich eines, gilt die niedrigere der beiden anderen Strafen. -/
+theorem enthaltung_gibt_die_niedrigere (a b : Nat) : ergebnisMitEnthaltung a (some b) = some (min a b) := by
+  have h : ergebnisMitEnthaltung a (some b) = ergebnis ⟨a, b, min a b⟩ := by
     simp [ergebnisMitEnthaltung, ergebnis, StPO.SenatAbstimmung.stimmenMitEnthaltungen, List.min?_cons]
   rw [h, strafe_die_mittlere]
   congr 1
   simp only
   omega
 
+/-- **Satz:** Enthalten sich zwei, gilt die Strafe des dritten. -/
+theorem zwei_enthaltungen (a : Nat) : ergebnisMitEnthaltung a none = some a := by
+  have h : ergebnisMitEnthaltung a none = ergebnis ⟨a, a, a⟩ := by
+    simp [ergebnisMitEnthaltung, ergebnis, StPO.SenatAbstimmung.stimmenMitEnthaltungen]
+  rw [h, strafe_die_mittlere]
+  simp
+
 /-- Beispiele zur Enthaltung. Wer mitstimmt, kann statt 5 000 Euro sogar 8 000 bewirken. -/
 theorem finstrg_enthaltung_beispiele :
-    darfSichEnthalten [true, false] = true ∧ darfSichEnthalten [true, true] = false ∧ darfSichEnthalten [false] = true ∧ ergebnisMitEnthaltung 5000 12000 = some 5000 ∧ ergebnis ⟨8000, 12000, 5000⟩ = some 8000 := by
+    darfSichEnthalten [true, false] = true ∧ darfSichEnthalten [true, true] = false ∧ darfSichEnthalten [false] = true ∧ ergebnisMitEnthaltung 5000 (some 12000) = some 5000 ∧ ergebnisMitEnthaltung 12000 none = some 12000 ∧ ergebnis ⟨8000, 12000, 5000⟩ = some 8000 := by
   decide
 
 /-! ## Umlaufbeschluss (§ 125 Abs 4) -/

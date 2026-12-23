@@ -1,3 +1,5 @@
+import AustrianLawLean.BAO.Fristen
+import AustrianLawLean.FinStrG.Bemessung
 import AustrianLawLean.FinStrG.Einleitung
 import AustrianLawLean.FinStrG.Zeugen
 import AustrianLawLean.FinStrG.Zustaendigkeit
@@ -17,7 +19,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 115 `NOR40144
 * **§ 121:** Wer einer Ladung nicht folgt, hält das Verfahren nicht auf; „§ 115 wird hiedurch nicht berührt“.
 * **§ 122:** Verfallsbeteiligte und jene Haftungsbeteiligten, „deren Haftung in Anspruch genommen werden soll“, sind zuzuziehen, „wenn ihr Aufenthalt bekannt ist“; sonst ein Kurator, „wenn die Wichtigkeit der Sache es erfordert“. Davon „kann abgesehen werden“ (Abs 2); dann entscheidet ein abgesondertes Verfahren (§ 149).
 * **§ 123:** Vorfragen beurteilt die Behörde nach „eigenen Anschauung“. An Gerichtsentscheidungen über privatrechtliche Vorfragen ist sie „nicht gebunden, es sei denn“, dort war „von Amts wegen vorzugehen“.
-* **§ 124 Abs 1:** Einstellung „mit Bescheid“, wenn die Tat „nicht erwiesen werden kann“ oder ein Grund nach „§ 82 Abs. 3 lit. b bis e“ vorliegt; dagegen „ist ein Rechtsmittel unzulässig“. Seit 2011 darf der Beschuldigte die Einstellung „nach Ablauf von sechs Monaten ab der Einleitung“ oder ab der „Rechtskraft der Entscheidung über einen solchen Antrag“ beantragen.
+* **§ 124 Abs 1:** Einstellung „mit Bescheid“, wenn die Tat „nicht erwiesen werden kann“ oder ein Grund nach „§ 82 Abs. 3 lit. b bis e“ vorliegt; dagegen „ist ein Rechtsmittel unzulässig“. Auch „von der weiteren Durchführung“ des Verfahrens hat die Behörde bei geringfügigem Verschulden und höchstens unbedeutenden Folgen abzusehen (§ 25 Abs 1, `NOR40088711`). Seit 2011 darf der Beschuldigte die Einstellung „nach Ablauf von sechs Monaten ab der Einleitung“ oder ab der „Rechtskraft der Entscheidung über einen solchen Antrag“ beantragen.
 * **§ 124 Abs 2:** Vor dem Spruchsenat vertritt ein Amtsbeauftragter die Behörde. Seine Stellungnahme enthält die „deutliche Beschreibung“ der Tat, Strafvorschrift, Wertbetrag und Beweismittel und wird dem Beschuldigten zugestellt.
 
 ## Rechtsprechung
@@ -29,7 +31,7 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 115 (227/1/4, bei
 * **VwGH 2008/15/0105:** Dem Verfahren ist »ein Grundsatz der Unmittelbarkeit fremd«. Aussagen aus anderen Verfahren sind verwertbar, die Behörde »muss aber diese den Parteien vorhalten«. **VwGH 82/13/0169:** Der Beschuldigte darf Beweise aus dem Abgabenverfahren »wiederholen oder ergänzen« lassen.
 * **VwGH 81/14/0062:** Von der mitgeteilten Strafbestimmung darf die Behörde abgehen, »wenn es den Beschuldigten in seiner Verteidigung nicht beeinträchtigt«.
 * **VwGH 98/13/0089:** Die Vorführung ergeht »in Ausübung unmittelbarer verwaltungsbehördlicher Befehlsgewalt und Zwangsgewalt«. **VfGH B 426a/67:** Die Ladung greift, auch mit angedrohter Vorführung, »in die persönliche Freiheit noch nicht« ein.
-* **OGH RS0039251:** Die Finanzstrafbehörde ist »gemäß § 123 FinStrG an ein Urteil des Zivilgerichtes nicht gebunden«; ohne Bedeutung ist es nicht.
+* **OGH RS0039251:** Die Finanzstrafbehörde ist »gemäß § 123 FinStrG an ein Urteil des Zivilgerichtes nicht gebunden«; ohne Bedeutung ist es nicht. Der Rechtssatz betrifft das Interesse an einer Feststellungsklage (§ 228 ZPO) und sagt das nur nebenbei.
 * **VwGH 0151/54** (zum Vorgänger): Zuzuziehen ist nur, »wem ein Recht an den einzuziehenden Gegenständen oder ein Anspruch auf diese Gegenstände zusteht«.
 * **VwGH 89/13/0134:** Im Untersuchungsverfahren stellt die Finanzstrafbehörde auch dann ein, wenn das Erkenntnis »dem Spruchsenat obliegen würde«. **VwGH 1604/80:** Eine Einstellung nur für einzelne Taten braucht eine klare Einschränkung im Bescheid.
 * **VwGH 91/14/0100** (vor dem Antragsrecht von 2011): Bis zur rechtskräftigen Abgabenfestsetzung bestand »keine Verpflichtung der Behörde, über Anträge, das Verfahren gemäß § 124 Abs 1 FinStrG einzustellen, abzusprechen«. Zum geltenden Recht ist keine Entscheidung gefunden.
@@ -46,7 +48,8 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 115 (227/1/4, bei
 * **Entscheidungen anderer Verwaltungsbehörden:** § 123 Abs 2 nennt nur Gerichte. Lesart 1: Abs 1 erlaubt die eigene Beurteilung nur, solange noch niemand entschieden hat. Lesart 2: Die Behörde bleibt frei; so der VwGH für Abgabenbescheide. Für andere Bescheide ist `gebunden` deshalb `offen`, ebenso für Strafurteile.
 * **Ersuchen ohne bestimmte Person (§ 120 Abs 2):** Wann ein allgemeines Ersuchen abgelehnt werden darf, sagt das Gesetz nicht: `offen`.
 * **Einsicht nach § 120 Abs 3, wenn das Gericht zuständig ist:** Lesart 1: Der Wortlaut nennt nur Spruchsenatsfälle. Lesart 2: Der höhere Betrag darf die Befugnis nicht nehmen. `offen`.
-* **Sechs Monate:** Der Antrag ist nach dem Wortlaut erst „nach Ablauf“ erlaubt, also am Tag danach. Ein Ende am Wochenende verlängert die Wartezeit im Modell nicht, weil bis dahin nichts zu tun ist.
+* **Sechs Monate:** Der Antrag ist nach dem Wortlaut erst „nach Ablauf“ erlaubt, also am Tag danach. Fällt das Ende auf ein Wochenende oder einen Feiertag: Lesart 1 (Modell): Die Wartezeit wird nicht länger, weil bis dahin nichts zu tun ist und eine Verlängerung dem Beschuldigten nur schadet. Lesart 2: § 108 Abs 3 BAO (`NOR12043881`) gilt über § 56 Abs 2 für jede Frist, dann endet sie erst am nächsten Werktag (`wartezeitEndeMitVerschiebung`). Wo sich die Lesarten trennen, zeigt `wartezeit_lesarten`.
+* **Einstellung nach § 25 Abs 1:** § 124 Abs 1 nennt diesen Grund nicht eigens. Das Modell behandelt das Absehen „von der weiteren Durchführung“ als Einstellung, wie der VwGH beim Erkenntnis (91/13/0210, siehe `Erkenntnis`).
 
 ## Zeitlicher Bereich
 
@@ -56,6 +59,8 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 115 (227/1/4, bei
 ## Nicht modelliert
 
 * Registerabfragen nach § 158 Abs 4 BAO, die Daten nach dem Sicherheitspolizeigesetz im Einzelnen, der Verkehr mit ausländischen Behörden (§ 120 Abs 3 und 4), das abgesonderte Verfahren (§ 149), Rechtsschutz bei Säumnis der Behörde.
+* Reine Befugnisse und Folgen ohne weitere Voraussetzung: Beweisaufnahmen „jeder Art“, auch durch andere Dienststellen (§ 119); das Verfahren läuft weiter, wenn der Beschuldigte oder ein Nebenbeteiligter einer Vorladung nicht folgt (§§ 121, 122 Abs 3).
+* Was zugezogenen Nebenbeteiligten bekanntzugeben ist (§ 122 Abs 1 Satz 3): Person des Beschuldigten, Tat, bei Verfallsbeteiligten der Gegenstand. Das Gesetz nennt keine Folge, wenn es unterbleibt.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -109,7 +114,7 @@ theorem finstrg_ladung_beispiele :
     ladungVollstaendig ⟨true, true, true⟩ = true ∧ ladungVollstaendig ⟨false, true, true⟩ = false ∧ ladungVollstaendig ⟨true, false, true⟩ = false ∧ ladungVollstaendig ⟨true, true, false⟩ = false := by
   decide
 
-/-- § 117 Abs 2: Darf der ausgebliebene Beschuldigte zwangsweise vorgeführt werden? Voraussetzungen wie beim Zeugen (`Zeugen.vorfuehrung`), dazu muss die Vorladung sein persönliches Erscheinen ausdrücklich gefordert haben. `l.entschuldigt`: Krankheit, Behinderung oder ein anderes begründetes Hindernis. -/
+/-- § 117 Abs 2: Darf der ausgebliebene Beschuldigte zwangsweise vorgeführt werden? Voraussetzungen wie beim Zeugen (`Zeugen.vorfuehrung`), dazu muss die Vorladung sein persönliches Erscheinen ausdrücklich gefordert haben. Dass der Eingriff verhältnismäßig sein muss, steht nicht in § 117 Abs 2; das Modell führt es wie in `Zeugen` als Eingabe, weil die Vorführung in die persönliche Freiheit eingreift. `l.entschuldigt`: Krankheit, Behinderung oder ein anderes begründetes Hindernis. -/
 def vorfuehrung (persoenlichGefordert : Bool) (l : Zeugen.Vorfuehrungslage) : Wertung := Wertung.und (Wertung.ofBool persoenlichGefordert) (Zeugen.vorfuehrung l)
 
 /-- **Satz:** Ohne ausdrückliche Forderung des persönlichen Erscheinens gibt es keine Vorführung. -/
@@ -125,25 +130,25 @@ theorem finstrg_beschuldigter_vorfuehrung_beispiele :
 
 /-! ## Amtshilfe (§ 120) -/
 
-/-- Womit die ersuchte Behörde ihre Weigerung begründet (§ 120 Abs 2). -/
-inductive Weigerung where
-  /-- Gesetzliche Geheimhaltung oder automationsunterstützt verarbeitete Daten; `gegenAbgabenbehoerden`: Die Pflicht ist ihr gerade auch Abgabenbehörden gegenüber ausdrücklich auferlegt. -/
-  | geheimhaltung (gegenAbgabenbehoerden : Bool)
-  /-- Entgegenstehende öffentliche Interessen; `begruendet`: im Einzelnen angeführt und begründet. -/
-  | oeffentlicheInteressen (ueberwiegen : Wertung) (begruendet : Bool)
+/-- Womit die ersuchte Behörde ihre Weigerung begründet (§ 120 Abs 2). Beide Gründe können zugleich vorliegen; einer genügt. -/
+structure Weigerung where
+  /-- Eine Pflicht zur Geheimhaltung (auch bei automationsunterstützt verarbeiteten Daten) ist ihr gerade auch Abgabenbehörden gegenüber ausdrücklich auferlegt. -/
+  geheimGegenAbgabenbehoerden : Bool
+  /-- Der Beantwortung stehen überwiegende öffentliche Interessen entgegen. -/
+  interessenUeberwiegen : Wertung
+  /-- Diese Interessen sind im Einzelnen angeführt und begründet. -/
+  begruendet : Bool
   deriving DecidableEq, Repr
 
 /-- § 120 Abs 2: Darf die ersuchte Behörde ablehnen? `bestimmtePerson`: Das Ersuchen betrifft Straftaten einer bestimmten Person. -/
 def ablehnung (bestimmtePerson : Bool) (w : Weigerung) : Wertung :=
   if !bestimmtePerson then .offen
-  else match w with
-    | .geheimhaltung g => Wertung.ofBool g
-    | .oeffentlicheInteressen u b => Wertung.und u (Wertung.ofBool b)
+  else Wertung.oder (Wertung.ofBool w.geheimGegenAbgabenbehoerden) (Wertung.und w.interessenUeberwiegen (Wertung.ofBool w.begruendet))
 
-/-- Beispiele zu beiden Gründen. -/
+/-- Beispiele zu beiden Gründen, auch zugleich: Die gewöhnliche Geheimhaltung genügt nicht, daneben begründete überwiegende Interessen schon. -/
 theorem finstrg_amtshilfe_beispiele :
-    ablehnung true (.geheimhaltung false) = .nein ∧ ablehnung true (.geheimhaltung true) = .ja ∧ ablehnung true (.oeffentlicheInteressen .ja true) = .ja ∧ ablehnung true (.oeffentlicheInteressen .ja false) = .nein ∧
-    ablehnung true (.oeffentlicheInteressen .nein true) = .nein ∧ ablehnung true (.oeffentlicheInteressen .offen true) = .offen ∧ ablehnung false (.geheimhaltung false) = .offen := by
+    ablehnung true ⟨false, .nein, false⟩ = .nein ∧ ablehnung true ⟨true, .nein, false⟩ = .ja ∧ ablehnung true ⟨false, .ja, true⟩ = .ja ∧ ablehnung true ⟨false, .ja, false⟩ = .nein ∧
+    ablehnung true ⟨false, .nein, true⟩ = .nein ∧ ablehnung true ⟨false, .offen, true⟩ = .offen ∧ ablehnung true ⟨true, .ja, true⟩ = .ja ∧ ablehnung false ⟨false, .nein, false⟩ = .offen := by
   decide
 
 /-- § 120 Abs 3 Satz 2 und 3: Darf die Finanzstrafbehörde in die dort genannten Daten der Sicherheits-, Pass- und Waffenbehörden einsehen? `none` vor 2016. `o`: das zuständige Organ (`Zustaendigkeit.organ`). -/
@@ -231,25 +236,42 @@ theorem finstrg_vorfragen_beispiele : gebunden .keine = .nein ∧ gebunden .abga
 
 /-! ## Einstellung (§ 124 Abs 1) -/
 
-/-- § 124 Abs 1 Satz 1 mit § 82 Abs 3 lit b bis e: Ist das Strafverfahren einzustellen? `nichtErweisbar`: Nach den Ergebnissen kann die Tat nicht erwiesen werden. Aus `p` zählen die Gründe der lit b bis e samt einer wirksamen Selbstanzeige; die Prognose der lit a wird durch `nichtErweisbar` ersetzt. -/
-def einstellen (nichtErweisbar : Wertung) (p : Einleitung.Pruefung) : Wertung :=
-  Wertung.oder nichtErweisbar (Wertung.oder p.selbstanzeige (Einleitung.andererGrund { p with nichtErweislich := .nein }))
+/-- § 124 Abs 1 Satz 1 mit § 82 Abs 3 lit b bis e und § 25 Abs 1: Ist das Strafverfahren einzustellen? `nichtErweisbar`: Nach den Ergebnissen kann die Tat nicht erwiesen werden. `geringfuegig`: Das Verschulden ist geringfügig, und die Tat hatte keine oder nur unbedeutende Folgen (`Wertung.und` der beiden Eingaben von `Bemessung.absehenVonStrafe`). Aus `p` zählen die Gründe der lit b bis e samt einer wirksamen Selbstanzeige; die Prognose der lit a wird durch `nichtErweisbar` ersetzt. -/
+def einstellen (nichtErweisbar geringfuegig : Wertung) (p : Einleitung.Pruefung) : Wertung :=
+  Wertung.oder nichtErweisbar <| Wertung.oder geringfuegig (Wertung.oder p.selbstanzeige (Einleitung.andererGrund { p with nichtErweislich := .nein }))
 
 /-- Beispiele zu jedem Grund; war die Prognose zu Beginn ungewiss, schadet das nicht mehr. -/
 theorem finstrg_einstellung_beispiele :
     let p := Einleitung.musterPruefung
-    einstellen .nein p = .nein ∧ einstellen .ja p = .ja ∧ einstellen .offen p = .offen ∧ einstellen .nein { p with keinFinanzvergehen := .ja } = .ja ∧ einstellen .nein { p with nichtStrafbar := .ja } = .ja ∧ einstellen .nein { p with selbstanzeige := .ja } = .ja ∧
-    einstellen .nein { p with verfolgungshindernis := .ja } = .ja ∧ einstellen .nein { p with imAuslandBestraft := true } = .ja ∧ einstellen .nein { p with imAuslandBestraft := true, hierStrenger := .ja } = .nein ∧ einstellen .nein { p with nichtErweislich := .ja } = .nein := by
+    einstellen .nein .nein p = .nein ∧ einstellen .nein .ja p = .ja ∧ einstellen .nein .offen p = .offen ∧ einstellen .ja .nein p = .ja ∧ einstellen .offen .nein p = .offen ∧ einstellen .nein .nein { p with keinFinanzvergehen := .ja } = .ja ∧ einstellen .nein .nein { p with nichtStrafbar := .ja } = .ja ∧ einstellen .nein .nein { p with selbstanzeige := .ja } = .ja ∧
+    einstellen .nein .nein { p with verfolgungshindernis := .ja } = .ja ∧ einstellen .nein .nein { p with imAuslandBestraft := true } = .ja ∧ einstellen .nein .nein { p with imAuslandBestraft := true, hierStrenger := .ja } = .nein ∧ einstellen .nein .nein { p with nichtErweislich := .ja } = .nein := by
   decide
+
+/-- **Satz:** Muss die Behörde nach § 25 Abs 1 von der Strafe absehen (`Bemessung.absehenVonStrafe`), mit oder ohne Verwarnung, ist das Verfahren einzustellen, was sonst auch vorliegt. -/
+theorem absehen_heisst_einstellen (n verschulden folgen verwarnung : Wertung) (p : Einleitung.Pruefung)
+    (h : Bemessung.absehenVonStrafe verschulden folgen verwarnung = .absehen ∨ Bemessung.absehenVonStrafe verschulden folgen verwarnung = .absehenMitVerwarnung) : einstellen n (Wertung.und verschulden folgen) p = .ja := by
+  have h' : Wertung.und verschulden folgen = .ja := by
+    revert h
+    cases verschulden <;> cases folgen <;> cases verwarnung <;> decide
+  rw [h']
+  cases n <;> simp [einstellen, Wertung.oder]
 
 /-- **Befund:** Ist ungewiss, ob die Selbstanzeige wirkt, wird das Verfahren trotzdem eingeleitet; ob es einzustellen ist, bleibt bis zur Klärung offen. -/
 theorem selbstanzeige_im_zweifel :
     let p := { Einleitung.musterPruefung with selbstanzeige := .offen }
-    Einleitung.folge p = .einleiten ∧ einstellen .nein p = .offen := by
+    Einleitung.folge p = .einleiten ∧ einstellen .nein .nein p = .offen := by
   decide
 
 /-- § 124 Abs 1 Satz 4: Ab welchem Tag darf der Beschuldigte die Einstellung beantragen? Sechs Monate müssen ab der Einleitung abgelaufen sein, nach einer Entscheidung über einen früheren Antrag ab deren Rechtskraft. -/
 def wartezeitEnde (einleitung : Datum) (fruehereEntscheidung : Option Datum) : Datum := Datum.plusMonate (fruehereEntscheidung.getD einleitung) 6
+
+/-- Gegenlesart: Ende der Wartezeit, wenn § 108 Abs 3 BAO es von einem freien Tag auf den nächsten Werktag verschiebt. -/
+def wartezeitEndeMitVerschiebung (k : AVG.Fristen.Kalender) (einleitung : Datum) (fruehereEntscheidung : Option Datum) : Datum := Datum.ofTag (BAO.Fristen.fristEnde k (.monate 6) (fruehereEntscheidung.getD einleitung))
+
+/-- Wo sich die Lesarten trennen: Einleitung am 5. März 2026, sechs Monate enden am Samstag, 5. September; mit Verschiebung erst am Montag, 7. September. Bei Einleitung am 2. März enden sie nach beiden am Mittwoch, 2. September. -/
+theorem wartezeit_lesarten :
+    wartezeitEnde ⟨2026, 3, 5⟩ none = ⟨2026, 9, 5⟩ ∧ wartezeitEndeMitVerschiebung AVG.Fristen.kalender2026 ⟨2026, 3, 5⟩ none = ⟨2026, 9, 7⟩ ∧ wartezeitEnde ⟨2026, 3, 2⟩ none = ⟨2026, 9, 2⟩ ∧ wartezeitEndeMitVerschiebung AVG.Fristen.kalender2026 ⟨2026, 3, 2⟩ none = ⟨2026, 9, 2⟩ := by
+  decide +kernel
 
 /-- § 124 Abs 1 Satz 4 und 6: Darf der Beschuldigte heute die Einstellung beantragen? Nach Abschluss des Untersuchungsverfahrens nicht mehr; unerledigte Anträge sind dann gegenstandslos. `none` vor 2011. -/
 def antragErlaubt (heute einleitung : Datum) (fruehereEntscheidung : Option Datum) (abgeschlossen : Bool) : Option Bool :=

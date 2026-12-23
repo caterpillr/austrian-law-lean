@@ -13,7 +13,8 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 134 `NOR40144
 * **§§ 137 bis 139:** Bestandteile, Spruch und Begründung. Die Begründung erstreckt sich „auf alle Teile des Spruches“.
 * **§ 140:** Fehlen Rechtsmittelbelehrung oder Frist oder ist ein Rechtsmittel „zu Unrecht“ für unzulässig erklärt, „so wird die Rechtsmittelfrist nicht in Lauf gesetzt“ (Abs 2). Eine zu lange angegebene Frist gilt (Abs 3). Bei falscher Angabe der Behörde genügt auch die angegebene (Abs 4).
 * **§ 141:** Zustellung an Beschuldigten, zugezogene Nebenbeteiligte und Amtsbeauftragten. Ohne Begründung nur, wenn alle Berechtigten „bei der mündlichen Verkündung“ „anwesend oder vertreten“ waren und niemand „fristgerecht angemeldet“ hat (Abs 3).
-* **§ 142:** Haft bei Freiheitsstrafe und Fluchtgefahr „bis zur Rechtskraft des Erkenntnisses, jedoch längstens auf die Dauer der im Erkenntnis angeordneten Freiheitsstrafe“; „§§ 87 und 88 gelten sinngemäß“. Die Beschwerde schiebt diese Haft nicht auf (§ 151 Abs 2).
+* **§ 25 Abs 1** (`NOR40088711`): „von der Verhängung einer Strafe abzusehen“ ist bei geringfügigem Verschulden und höchstens unbedeutenden Folgen; das Verfahren endet dann mit Einstellung.
+* **§ 142:** Haft bei Freiheitsstrafe und Fluchtgefahr „bis zur Rechtskraft des Erkenntnisses, jedoch längstens auf die Dauer der im Erkenntnis angeordneten Freiheitsstrafe“; „§§ 87 und 88 gelten sinngemäß“. Sie braucht also einen begründeten Bescheid (§ 87 Abs 1, `NOR40224327`). Gegen Sicherheit und Gelöbnisse muss sie „auf Verlangen unterbleiben“ (§ 88 Abs 2, `NOR40205283`), „ungeachtet der Sicherheitsleistung“ ist sie zu verhängen, wenn der Beschuldigte „Anstalten zur Flucht trifft“ oder neue Umstände „seine Festnahme erfordern“ (Abs 6). Die Beschwerde schiebt diese Haft nicht auf (§ 151 Abs 2).
 * **§ 150 Abs 2 bis 4:** Frist „einen Monat“ ab Zustellung. Nach mündlicher Verkündung ist die Beschwerde „innerhalb einer Woche“ „schriftlich oder mündlich zu Protokoll anzumelden“, außer für den, der „bei der mündlichen Verhandlung weder anwesend noch vertreten war“.
 
 ## Rechtsprechung
@@ -21,10 +22,11 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 134 `NOR40144
 Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 134 (4/0/0), § 136 (50/0/0), § 137 (70/0/0), § 138 (106/0/0), § 139 (66/0/0), § 140 (7/0/2), § 141 (7/0/0), § 142 (1/0/0). Die Zahlen zählen Rechtssätze und Entscheidungstexte zusammen; gelesen sind die Rechtssätze. Das Bundesfinanzgericht ist nicht durchsucht.
 
 * **VwGH 2009/16/0094** (X03): Bleiben nach der Beweiswürdigung Zweifel an der Täterschaft, »hat nach dem Grundsatz "in dubio pro reo" die Einstellung des Verfahrens zu erfolgen«.
-* **VwGH 2009/16/0083** (X03): Ein Schuldspruch setzt, »Von Ausnahmen« abgesehen, ein »wegen der selben Sache« eingeleitetes Finanzstrafverfahren voraus.
+* **VwGH 2009/16/0083** (X03): Ein Schuldspruch setzt, »Von Ausnahmen« (etwa § 143 Abs 1 letzter Satz oder § 146) abgesehen, ein »wegen der selben Sache« eingeleitetes Finanzstrafverfahren voraus.
 * **VwGH 91/13/0210** (X06): Sieht die Behörde nach § 25 Abs 1 von der Strafe ab, ergeht ein »Einstellungserkenntnis nach § 136 FinStrG«, verbunden mit der Verwarnung.
 * **VwGH 2003/16/0092** (X02): Fällt nur die Gewerbsmäßigkeit weg, braucht es keine eigene Einstellung.
-* **VwGH 2003/16/0079** (X01) und **2005/13/0153** (X01): Die Tat muss so eindeutig umschrieben sein, »dass kein Zweifel darüber bestehen kann, wofür der Täter bestraft worden ist«, und zwar »im Bescheidspruch und nicht nur in der Begründung«.
+* **VwGH 2003/16/0079** (X01): Die Tat muss so eindeutig umschrieben sein, »dass kein Zweifel darüber bestehen kann, wofür der Täter bestraft worden ist«.
+* **VwGH 2005/13/0153** (X01): Das vorgeworfene Verhalten ist »im Bescheidspruch und nicht nur in der Begründung zu umschreiben«.
 * **VwGH 2007/16/0064** (X03): Der Spruch hat »die Anrechnung einer Vorhaft zu enthalten«.
 * **VwGH 2001/15/0134** (X01): Die Behörde muss sich mit dem Vorbringen auseinandersetzen und den Schuldvorwurf »einwandfrei« begründen.
 * **VwGH 2002/16/0149** (X02): Mit der mündlichen Verkündung ist der Bescheid »rechtlich existent geworden«; für den Inhalt zählt die Niederschrift.
@@ -36,7 +38,7 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 134 (4/0/0), § 1
 
 ## Befunde
 
-* **Wer im Saal saß, aber vor der Verkündung ging, muss trotzdem anmelden** (`verhandlung_oder_verkuendung`): § 150 Abs 4 befreit nur, wer bei der Verhandlung fehlte; eine Ausfertigung ohne Begründung darf in diesem Fall nach § 141 Abs 3 nicht ergehen, weil er bei der Verkündung fehlte.
+* **Wer im Saal saß, aber vor der Verkündung ging, muss trotzdem anmelden** (`verhandlung_oder_verkuendung`): § 150 Abs 4 befreit nur, wer bei der Verhandlung fehlte; eine Ausfertigung ohne Begründung darf in diesem Fall nach § 141 Abs 3 nicht ergehen, weil er bei der Verkündung weder anwesend noch vertreten war.
 * **Eine fehlende Rechtsmittelbelehrung hält die Monatsfrist an, eine fehlende Belehrung über die Anmeldung nicht die Wochenfrist** (`finstrg_beschwerdefrist_beispiele`, `finstrg_anmeldung_beispiele`).
 * **Für die Verkündung der Gründe gibt es keinen eigenen Schutz Jugendlicher** (`gruendeNichtOeffentlich`): § 127 Abs 2 lit b kam 2022 dazu, § 134 Satz 2 nennt weiter nur § 48a BAO.
 
@@ -44,8 +46,9 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 134 (4/0/0), § 1
 
 * **Gründe eines Erkenntnisses gegen Jugendliche:** Lesart 1: Nur § 48a BAO zählt, die Gründe sind sonst öffentlich. Lesart 2: Der Ausschluss im Interesse des Jugendlichen wirkt bis zur Verkündung. `offen`.
 * **Haft länger als zwei Monate:** Lesart 1: § 142 Abs 1 regelt die Höchstdauer selbst. Lesart 2: Über Abs 3 gilt auch die Grenze des § 87 Abs 4 von „zwei Monaten“ bei Fluchtgefahr. Dazwischen `offen`.
+* **Einstellung nach § 25 Abs 1:** § 136 Abs 1 nennt diesen Grund nicht eigens; dass dann ein Einstellungserkenntnis ergeht, sagt VwGH 91/13/0210.
 * **Fluchtgefahr bei festem Wohnsitz:** § 142 Abs 3 verweist auf §§ 87 und 88, nicht auf § 86 Abs 2. Ob dessen Ausnahme trotzdem gilt, ist `offen` wie bei der Festnahme (`Untersuchungshaft.fluchtgefahrFestnahme`).
-* **Zu kurz angegebene Frist:** § 140 regelt nur die längere. Das Modell rechnet mit der gesetzlichen, weil Abs 2 und 3 niemandem etwas nehmen und die Belehrung kein Recht ändern kann (VwGH 2001/14/0225).
+* **Zu kurz angegebene Frist:** § 140 regelt nur die längere. Es gilt die gesetzliche: § 56 Abs 2 verweist für Erledigungen und Fristen auf den 3. Abschnitt der BAO, und nach § 93 Abs 5 BAO (`NOR12043866`) ist auch bei Angabe einer kürzeren Frist das „innerhalb der gesetzlichen oder der angegebenen längeren Frist eingebrachte Rechtsmittel“ rechtzeitig.
 
 ## Zeitlicher Bereich
 
@@ -56,12 +59,14 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 134 (4/0/0), § 1
 
 * Freiheitsstrafen in Wochen oder Tagen bei der Haftdauer (`haftDauertNoch` rechnet mit ganzen Monaten).
 * Bemessung der Strafe (`Bemessung`), Kosten (§ 185), Fälligkeit und Vollzug, Mitteilung an andere Stellen (§ 141 Abs 2), elektronische Ausfertigung mit Amtssignatur (§ 137 lit f), ob eine Begründung inhaltlich genügt.
+* Inhalt der Rechtsmittelbelehrung im Einzelnen (§ 140 Abs 1, auch der Hinweis, „daß dieses begründet werden muß“) und der Zahlungsaufforderung (§ 140 Abs 5): Eine Folge knüpft das Gesetz nur an die Fälle der Abs 2 bis 4, und die sind modelliert. Die Belehrung über die Anmeldung (§ 134 letzter Satz) hat keine Folge für die Frist (VwGH Ra 2021/16/0057).
+* Enthaftungsanträge (§ 87 Abs 5) und wer sonst über die Haft entscheidet.
 * Wer Beschwerde erheben darf und was das Bundesfinanzgericht entscheidet (§§ 151 ff), Wiedereinsetzung (§ 167).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 134, 136 bis 142, 150 Abs 2 bis 4 FinStrG (Verkündung, Einstellung, Spruch, Rechtsmittelbelehrung, Anmeldung, Haft nach dem Erkenntnis), VwGH 2009/16/0083, 2007/16/0064, 2001/14/0225, Ra 2021/16/0057 | `verhandlung_oder_verkuendung`, `finstrg_beschwerdefrist_beispiele`, `finstrg_anmeldung_beispiele`, `finstrg_haft_nach_erkenntnis_beispiele`
+-- Modultabelle: §§ 134, 136 bis 142, 150 Abs 2 bis 4 FinStrG (Verkündung, Einstellung, Spruch, Rechtsmittelbelehrung, Anmeldung, Haft nach dem Erkenntnis), VwGH 2009/16/0083, 2007/16/0064, 2001/14/0225, Ra 2021/16/0057 | `verhandlung_oder_verkuendung`, `finstrg_beschwerdefrist_beispiele`, `finstrg_anmeldung_beispiele`, `finstrg_haft_nach_erkenntnis_beispiele`, `finstrg_haftbescheid_beispiele`
 
 namespace AustrianLawLean.FinStrG.Erkenntnis
 
@@ -75,14 +80,14 @@ open Geltung (seit)
 inductive Ausgang where
   | einstellung
   | schuldUndStrafe
-  /-- Das Verfahren ist wegen dieser Sache nicht eingeleitet; ein Schuldspruch ist nicht erlaubt. -/
+  /-- Das ordentliche Verfahren ist wegen dieser Sache nicht eingeleitet; ein Schuldspruch ist nicht erlaubt. -/
   | keinSchuldspruch
   | offen
   deriving DecidableEq, Repr
 
-/-- § 136 Abs 1 mit VwGH 2009/16/0083. `nichtErwiesen`: Die Tat kann nicht erwiesen werden, auch wenn nur Zweifel bleiben; `p`: die Gründe des § 82 Abs 3; `eingeleitet`: Das Verfahren wurde wegen derselben Sache eingeleitet. -/
-def ausgang (nichtErwiesen : Wertung) (p : Einleitung.Pruefung) (eingeleitet : Bool) : Ausgang :=
-  match Untersuchungsverfahren.einstellen nichtErwiesen p with
+/-- § 136 Abs 1 und § 25 Abs 1 mit VwGH 2009/16/0083 und 91/13/0210. Annahme: ordentliches Verfahren; die Ausnahmen, in denen es keine Einleitung braucht (§ 143 Abs 1 letzter Satz, § 146), sind nicht erfasst. `nichtErwiesen`: Die Tat kann nicht erwiesen werden, auch wenn nur Zweifel bleiben; `geringfuegig`: geringfügiges Verschulden und höchstens unbedeutende Folgen (wie in `Untersuchungsverfahren.einstellen`); `p`: die Gründe des § 82 Abs 3; `eingeleitet`: Das Verfahren wurde wegen derselben Sache eingeleitet. -/
+def ausgang (nichtErwiesen geringfuegig : Wertung) (p : Einleitung.Pruefung) (eingeleitet : Bool) : Ausgang :=
+  match Untersuchungsverfahren.einstellen nichtErwiesen geringfuegig p with
   | .ja => .einstellung
   | .offen => .offen
   | .nein => if eingeleitet then .schuldUndStrafe else .keinSchuldspruch
@@ -90,7 +95,7 @@ def ausgang (nichtErwiesen : Wertung) (p : Einleitung.Pruefung) (eingeleitet : B
 /-- Beispiele zu jedem Ausgang. -/
 theorem finstrg_ausgang_beispiele :
     let p := Einleitung.musterPruefung
-    ausgang .nein p true = .schuldUndStrafe ∧ ausgang .ja p true = .einstellung ∧ ausgang .offen p true = .offen ∧ ausgang .nein p false = .keinSchuldspruch ∧ ausgang .nein { p with verfolgungshindernis := .ja } true = .einstellung ∧ ausgang .nein { p with selbstanzeige := .ja } true = .einstellung := by
+    ausgang .nein .nein p true = .schuldUndStrafe ∧ ausgang .nein .ja p true = .einstellung ∧ ausgang .nein .offen p true = .offen ∧ ausgang .ja .nein p true = .einstellung ∧ ausgang .offen .nein p true = .offen ∧ ausgang .nein .nein p false = .keinSchuldspruch ∧ ausgang .nein .nein { p with verfolgungshindernis := .ja } true = .einstellung ∧ ausgang .nein .nein { p with selbstanzeige := .ja } true = .einstellung := by
   decide
 
 /-- § 136 Abs 2: Darf im Erkenntnis der elektronisch überwachte Hausarrest ausgeschlossen werden? `none` vor 1. August 2013. `o`: das erkennende Organ; `freiheitsstrafe`: Es hat eine Freiheitsstrafe verhängt; `rueckfall`: Der Hausarrest würde den Bestraften nicht von weiteren Taten abhalten; `andere`: Ausnahmsweise braucht es die Anstalt, um andere abzuhalten. -/
@@ -300,35 +305,57 @@ structure Haftfall where
   gruende : Untersuchungshaft.Haftgruende
   /-- Gelindere Mittel nach § 88 Abs 1 genügen. -/
   gelindereMittel : Wertung
-  /-- Sicherheit geleistet und Gelöbnisse abgelegt (§ 88 Abs 2). -/
+  /-- Der Beschuldigte verlangt es, leistet die festgesetzte Sicherheit und legt die Gelöbnisse ab (§ 88 Abs 2). -/
   sicherheit : Bool
+  /-- Trotz Sicherheit: Er trifft Anstalten zur Flucht, oder neue Umstände erfordern die Festnahme (§ 88 Abs 6). -/
+  trotzSicherheit : Wertung
   /-- Die Haft ist im Verhältnis zur Strafe offenbar unangemessen (§ 87 Abs 4). -/
   unangemessen : Wertung
   deriving DecidableEq, Repr
 
-/-- § 142 Abs 1 und 3: Darf der Verhandlungsleiter die Haft verhängen? Verdunkelungsgefahr genügt hier nicht. -/
+/-- § 142 Abs 1 und 3: Darf der Verhandlungsleiter die Haft verhängen? Verdunkelungsgefahr genügt hier nicht. Die Sicherheit wirkt wie bei der Untersuchungshaft (`Untersuchungshaft.sicherheitWirkt`). Dazu muss ein Bescheid ergehen (`haftbescheidKorrekt`). -/
 def haftZulaessig (h : Haftfall) : Wertung :=
-  Wertung.und (Wertung.ofBool (h.strafeMonate.isSome && !h.sicherheit)) <|
+  let sicherheitWirkt : Wertung := Wertung.und (Wertung.ofBool h.sicherheit) (Wertung.nicht h.trotzSicherheit)
+  Wertung.und (Wertung.und (Wertung.ofBool h.strafeMonate.isSome) (Wertung.nicht sicherheitWirkt)) <|
     Wertung.und (Untersuchungshaft.fluchtgefahrFestnahme h.gruende) (Wertung.nicht (Wertung.oder h.gelindereMittel h.unangemessen))
 
-/-- § 142 Abs 1 und 3, § 87 Abs 4: Darf die am Tag `beginn` verhängte Haft am Tag `heute` noch dauern, wenn sonst alles vorliegt? `rechtskraft`: Tag der Rechtskraft, wenn sie schon eingetreten ist. Nach zwei Monaten `offen` (siehe Auslegung). -/
+/-- Der Bescheid, mit dem die Haft verhängt wird (§ 87 Abs 1 über § 142 Abs 3). -/
+structure Haftbescheid where
+  /-- Die Begründung nennt die Tatsachen, aus denen sich die Fluchtgefahr ergibt. -/
+  tatsachenBegruendet : Bool
+  /-- Samt Begründung sofort mündlich bekanntgegeben. -/
+  sofortBekanntgegeben : Bool
+  verhaengt : PersFrBVG.Festnahme.Zeitpunkt
+  /-- Schriftliche Zustellung. -/
+  zugestellt : PersFrBVG.Festnahme.Zeitpunkt
+
+/-- § 87 Abs 1: Entspricht der Haftbescheid dem Gesetz? Er muss „binnen 24 Stunden auch schriftlich“ zugestellt sein; gleiche Rechnung wie beim Festnahmebescheid. -/
+def haftbescheidKorrekt (b : Haftbescheid) : Bool := b.tatsachenBegruendet && b.sofortBekanntgegeben && Untersuchungshaft.bescheidRechtzeitig b.verhaengt b.zugestellt
+
+/-- Beispiele zu jeder Voraussetzung: Haft verhängt am 9. Dezember 2026 um 14 Uhr. -/
+theorem finstrg_haftbescheid_beispiele :
+    let b : Haftbescheid := ⟨true, true, .um ⟨2026, 12, 9⟩ 14 0, .um ⟨2026, 12, 10⟩ 14 0⟩
+    haftbescheidKorrekt b = true ∧ haftbescheidKorrekt { b with tatsachenBegruendet := false } = false ∧ haftbescheidKorrekt { b with sofortBekanntgegeben := false } = false ∧ haftbescheidKorrekt { b with zugestellt := .um ⟨2026, 12, 10⟩ 14 1 } = false := by
+  decide +kernel
+
+/-- § 142 Abs 1 und 3, § 87 Abs 4: Darf die am Tag `beginn` verhängte Haft am Tag `heute` noch dauern, wenn sonst alles vorliegt? `rechtskraft`: Tag der Rechtskraft, wenn sie schon eingetreten ist. Vor dem Beginn `nein`. Nach zwei Monaten `offen` (siehe Auslegung). -/
 def haftDauertNoch (strafeMonate : Nat) (beginn heute : Datum) (rechtskraft : Option Datum) : Wertung :=
   let rechtskraeftig := match rechtskraft with
     | none => false
     | some r => !Datum.lt heute r
-  if rechtskraeftig || !Datum.lt heute (Datum.plusMonate beginn strafeMonate) then .nein
+  if Datum.lt heute beginn || rechtskraeftig || !Datum.lt heute (Datum.plusMonate beginn strafeMonate) then .nein
   else if Datum.lt heute (Datum.plusMonate beginn 2) then .ja else .offen
 
 /-- Musterfall: ein Monat Freiheitsstrafe und Fluchtgefahr. -/
-def musterHaftfall : Haftfall := ⟨some 1, { Untersuchungshaft.ohneGrund with flucht := .ja }, .nein, false, .nein⟩
+def musterHaftfall : Haftfall := ⟨some 1, { Untersuchungshaft.ohneGrund with flucht := .ja }, .nein, false, .nein, .nein⟩
 
 /-- Beispiele zu jeder Voraussetzung und zur Dauer: Haft ab 9. Dezember 2026. -/
 theorem finstrg_haft_nach_erkenntnis_beispiele :
     let h := musterHaftfall
     let b : Datum := ⟨2026, 12, 9⟩
     haftZulaessig h = .ja ∧ haftZulaessig { h with strafeMonate := none } = .nein ∧ haftZulaessig { h with gruende := { Untersuchungshaft.ohneGrund with verdunkelung := .ja } } = .nein ∧ haftZulaessig { h with gruende := { Untersuchungshaft.ohneGrund with flucht := .ja, geordnetMitWohnsitz := true } } = .offen ∧
-    haftZulaessig { h with gelindereMittel := .ja } = .nein ∧ haftZulaessig { h with sicherheit := true } = .nein ∧ haftZulaessig { h with unangemessen := .ja } = .nein ∧
-    haftDauertNoch 1 b ⟨2027, 1, 8⟩ none = .ja ∧ haftDauertNoch 1 b ⟨2027, 1, 9⟩ none = .nein ∧ haftDauertNoch 3 b ⟨2027, 2, 8⟩ none = .ja ∧ haftDauertNoch 3 b ⟨2027, 2, 9⟩ none = .offen ∧ haftDauertNoch 3 b ⟨2027, 3, 9⟩ none = .nein ∧
+    haftZulaessig { h with gelindereMittel := .ja } = .nein ∧ haftZulaessig { h with sicherheit := true } = .nein ∧ haftZulaessig { h with sicherheit := true, trotzSicherheit := .ja } = .ja ∧ haftZulaessig { h with sicherheit := true, trotzSicherheit := .offen } = .offen ∧ haftZulaessig { h with trotzSicherheit := .ja } = .ja ∧ haftZulaessig { h with unangemessen := .ja } = .nein ∧
+    haftDauertNoch 1 b ⟨2026, 12, 8⟩ none = .nein ∧ haftDauertNoch 1 b b none = .ja ∧ haftDauertNoch 1 b ⟨2027, 1, 8⟩ none = .ja ∧ haftDauertNoch 1 b ⟨2027, 1, 9⟩ none = .nein ∧ haftDauertNoch 3 b ⟨2027, 2, 8⟩ none = .ja ∧ haftDauertNoch 3 b ⟨2027, 2, 9⟩ none = .offen ∧ haftDauertNoch 3 b ⟨2027, 3, 9⟩ none = .nein ∧
     haftDauertNoch 3 b ⟨2027, 1, 15⟩ (some ⟨2027, 1, 16⟩) = .ja ∧ haftDauertNoch 3 b ⟨2027, 1, 16⟩ (some ⟨2027, 1, 16⟩) = .nein := by
   decide +kernel
 
