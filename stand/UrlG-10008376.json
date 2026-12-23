@@ -36,7 +36,12 @@
         "AustrianLawLean/Faelle/UrlaubUeberstunden.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertrag.lean",
         "AustrianLawLean/Pruefungen/Arbeitsvertragscheck.lean",
-        "AustrianLawLean/UrlG/Anspruch.lean"
+        "AustrianLawLean/UrlG/Anspruch.lean",
+        "AustrianLawLean/UrlG/Verjaehrung.lean"
+      ],
+      "historisch": [
+        "NOR12097973",
+        "NOR40031556"
       ]
     },
     {

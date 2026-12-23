@@ -155,23 +155,23 @@ MENUE = [
         ("karte.html", "Umfangskarte", "Alle geltenden Gesetze als Flächen, die erfassten eingefärbt."),
     ]),
     ("Fragen und Fälle", "Konkrete Fragen, gelöst mit den Regeln im Modell.", [
-        ("fragen.html", "Fragen", "Eine Frage wird zur Aussage, die Antwort zum Beweis."),
+        ("fragen.html", "Fragen", "Kurze Fragen aus dem Alltag, mit geprüfter Antwort."),
         ("faelle.html", "Fälle", "Sachverhalte wie in einer Prüfung, gelöst über mehrere Gesetze."),
         ("praxisfaelle.html", "Praxisfälle", "Entscheidungen von OGH, VwGH und VfGH, nachgerechnet und mit dem Spruch verglichen."),
         ("pruefungen.html", "Dokumente prüfen", "Mietvertrag, Arbeitsvertrag oder Vereinsstatuten gegen zwingendes Recht."),
-        ("ausprobieren.html", "Selbst ausprobieren", "Einen Prüfer laufen lassen: Eingabe, Befehl und echte Ausgabe."),
+        ("ausprobieren.html", "Selbst ausprobieren", "Einen Vertrag selbst prüfen lassen, Schritt für Schritt."),
     ]),
-    ("Erkenntnisse", "Was beim Formalisieren sichtbar wird.", [
+    ("Erkenntnisse", "Was beim genauen Lesen der Gesetze sichtbar wird.", [
         ("befunde.html", "Befunde", "Stichtage, Rundungen und Grenzfälle, die beim Lesen untergehen."),
         ("spannungen.html", "Spannungen", "Wo Wortlaut und Rechtsprechung auseinandergehen."),
         ("fehler.html", "Fehler im Gesetz", "Verweise ins Leere, widersprüchliche Zahlen, falsche Einheiten."),
-        ("ris-abweichungen.html", "Abweichungen im RIS", "Wo der RIS-Text vom authentischen Bundesgesetzblatt abweicht."),
+        ("ris-abweichungen.html", "Abweichungen im RIS", "Wo der Text im RIS vom Bundesgesetzblatt abweicht."),
         ("diagramme.html", "Diagramme", "Fristen, Pflichten und der Stufenbau der Rechtsordnung als Bild."),
     ]),
     ("Lean", "Der Code und was er beweist.", [
         ("was-lean-beweist.html", "Was Lean beweist", "Was bewiesen ist, was geprüft wird und was offen bleibt."),
-        ("docs/AustrianLawLean.html", "API-Dokumentation", "Jede Definition und jeder Satz, erzeugt mit doc-gen4."),
-        ("leanviz/", "Deklarationskarte", "Was jeder Satz verwendet und wo er verwendet wird."),
+        ("docs/AustrianLawLean.html", "API-Dokumentation", "Alle Definitionen und Sätze zum Nachschlagen."),
+        ("leanviz/", "Karte der Sätze", "Welcher Satz auf welchem anderen aufbaut."),
     ]),
     ("Projekt", "Worum es geht und wie man mitmacht.", [
         ("mitmachen.html", "Mitmachen", "Eine Aufgabe auswählen und den Auftrag für den eigenen KI-Agenten kopieren."),
@@ -315,7 +315,7 @@ THEMA_GESETZ = {
        "WrKGG WrJSchG BgldJSchG KOVG KGEG OFG HOG WFBG BDG GehG VBG PG1965 DHG BUAG BKUVG NVG LAG LDG PKG BezugeG RUG BRPG HbG HeimarbG BSchEG FSVG JournG KSVFG NSchG TRDG KtnHG TirHPG WrWWPG Heimrecht "
        "UFGAE Jugendschutz KJSG NOeJG OoeJSchG SJG StJG TJG VbgKJG KKBBG TKBG VbgKBBG GemVBG SbgGVBG StmkGVBG TirGVBG BgldSHG KtnSHG NOeSHAG OoeSHG SbgSHG TMSG",
     3: "TGVG MRG RichtWG WEG BTVG WGG WrBaumSchG WWFSG HeizKG BgldBauG KBO NOeBO OoeBauO SbgBauPolG StmkBauG TBO VbgBauG WrBO GBG BauRG "
-       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG SbgGVG StmkGVG VGVG "
+       "GrStG BWAG DMSG ElWG MaklerG GrEStG GGG WWBG Raumordnung EAVG EWG EAG LiegTeilG WKlG KlGG NOeCPG KtnCPG SbgCampG TirCampG VbgCampG BgldCampG SbgGVG StmkGVG VGVG "
        "Bauordnung BglGVG KGVG NoeGVG OoeGVG BgldWFG KtnWBFG OoeWBFG SbgWFG StmkWFG TirWFG VbgWBFG KtnStrG OoeStrG StmkStrG TirStrG NOeStrG VbgStrG SbgStrG BgldStrG StudHG",
     4: "BSpG ABGB FAGG KSchG VGG PRG VKrG TNG AStG ZivMediatG EO PHG ZaDiG VZKG VersVG KHVG VOEG TKG ECG EKHG EisbBFG MarkSchG NOeFischG OoeFischG BWG ESAEG FMGwG "
        "NOeJagdG OoeJagdG StmkFischG WRG ForstG Naturschutz AWG UVPG IGL LMSVG "
@@ -474,7 +474,7 @@ def spannung_seiten() -> list[dict]:
                    '<a href="../spannungen.html">Alle Spannungen</a></p>\n\n')
         md = (zurueck + f"# {e['titel']}\n\n*Thema: {themen().get(gruppe, 'Weitere')}*\n\n"
               f"**Art:** {art_text}\n\n{text}\n\n"
-              f"Modul: [{e['datei']}]({e['datei']})\n\n" + zurueck)
+              f"[Lean-Code dazu]({e['datei']})\n\n" + zurueck)
         kurz = " · ".join(x for x in (ort["paragraph"][1], modul, art_text) if x)
         eintraege.append({"sort_key": (gruppe, ort["gesetz"], ort["paragraph"][0], modul, e["titel"]), "titel": e["titel"],
                           "kurz": kurz, "rel_url": f"spannungen/{slug}.html", "md": md,
@@ -576,6 +576,22 @@ def fehler_issue_md(issue: str) -> str:
     return ", ".join(f"[#{n}]({REPO}/issues/{n})" for n in nummern)
 
 
+# Abschnitte, die auf der Seite eingeklappt unter „Für Fachleute“ stehen; alle übrigen stehen offen.
+FACH_ABSCHNITTE = ("Fassungsgeschichte", "Aussage der Materialien", "Was das Modell tut")
+
+
+def fund_text(text: str, angaben: str, zuerst: str = "") -> str:
+    """Der Text eines Fundes, für Leser geordnet: der Abschnitt `zuerst` (falls vorhanden) vorn, dann die übrigen; die
+    `FACH_ABSCHNITTE` und die `angaben` (Liste mit Modul und Issue) eingeklappt am Ende. Es fällt nichts weg."""
+    teile = [t.strip() for t in re.split(r"^(?=## )", text, flags=re.M) if t.strip()]
+    def name(t: str) -> str:
+        return t.partition("\n")[0].removeprefix("## ").strip()
+    offen = sorted((t for t in teile if name(t) not in FACH_ABSCHNITTE), key=lambda t: name(t) != zuerst)
+    fach = [t for t in teile if name(t) in FACH_ABSCHNITTE]
+    return ("\n\n".join(offen) + '\n\n<details class="fachlich" markdown="1"><summary>Für Fachleute: Herkunft und Umsetzung in Lean</summary>\n\n'
+            + "\n\n".join(fach + [angaben]) + "\n\n</details>")
+
+
 def fehler_seiten() -> list[dict]:
     """Eine Unterseite je Fund (`fehler/<name>.html`), Einträge wie bei `spannung_seiten`."""
     eintraege = []
@@ -584,12 +600,12 @@ def fehler_seiten() -> list[dict]:
         thema = modul_thema(f["modul"])
         zurueck = '<p class="quelle"><a href="../fehler.html">← Alle Funde</a></p>\n\n'
         md = (zurueck + f"# {f['titel']}\n\n*Thema: {themen().get(thema, 'Weitere')}*\n\n"
-              "*Mutmaßlich, inoffiziell, keine Rechtsauskunft. Diese Seite stellt eine Ungereimtheit im Text fest; "
-              "wie ein Gericht oder die Behörden die Stelle behandeln, sagt sie nicht.*\n\n"
-              f"* **Bestimmung:** {f['bestimmung']}\n* **Art des Fehlers:** {f['art']}\n"
-              f"* **Issue:** {fehler_issue_md(f['issue'])}\n"
-              f"* **Modul:** [{f['modul']}]({f['modul']})\n\n"
-              f"{f['text']}\n\n" + zurueck)
+              f"**In Kürze:** {f['kurz']}\n\n"
+              "*Mutmaßlicher Fehler. Wie Gerichte und Behörden damit umgehen, sagt diese Seite nicht. Keine Rechtsauskunft.*\n\n"
+              f"* **Bestimmung:** {f['bestimmung']}\n* **Art des Fehlers:** {f['art']}\n\n"
+              + fund_text(f["text"], f"* **Issue:** {fehler_issue_md(f['issue'])}\n* **Lean-Code:** [{f['modul']}]({f['modul']})",
+                          "Was ungereimt ist")
+              + "\n\n" + zurueck)
         eintraege.append({"sort_key": (thema, 0, modul, f["bestimmung"]), "titel": f["titel"],
                           "kurz": f["kurz"], "rel_url": f"fehler/{f['name']}.html", "md": md,
                           "quelle_datei": f["modul"]})
@@ -641,12 +657,12 @@ def ris_abweichung_seiten() -> list[dict]:
     for f in ris_abweichungen_laden():
         zurueck = '<p class="quelle"><a href="../ris-abweichungen.html">← Alle Abweichungen</a></p>\n\n'
         md = (zurueck + f"# {f['titel']}\n\n"
-              "*Inoffiziell, keine Rechtsauskunft. Maßgeblich ist das authentische Bundes- oder "
-              "Landesgesetzblatt; diese Seite vergleicht es mit dem Text im RIS.*\n\n"
+              f"**In Kürze:** {f['kurz']}\n\n"
+              "*Es gilt der Text im Gesetzblatt, nicht der im RIS. Keine Rechtsauskunft.*\n\n"
               f"* **Kundmachung:** {f['fundstelle']}\n* **Art der Abweichung:** {f['art']}\n"
-              f"* **Im RIS:** {f['ris']}\n"
-              f"* **{'Modul' if f['modul'].endswith('.lean') else 'Werkzeug'}:** [{f['modul']}]({f['modul']})\n\n"
-              f"{f['text']}\n\n" + zurueck)
+              f"* **Im RIS:** {f['ris']}\n\n"
+              + fund_text(f["text"], f"* **{'Lean-Code' if f['modul'].endswith('.lean') else 'Werkzeug'}:** [{f['modul']}]({f['modul']})")
+              + "\n\n" + zurueck)
         eintraege.append({"sort_key": (modul_thema(f["modul"]), 0, f["fundstelle"]), "titel": f["titel"],
                           "kurz": f["kurz"], "rel_url": f"ris-abweichungen/{f['name']}.html", "md": md,
                           "quelle_datei": f["modul"]})
@@ -664,7 +680,8 @@ def fehler_md(seiten: list[dict]) -> str:
 def inhalt_seiten() -> tuple[str, list[dict]]:
     """Zerlegt die Tabelle der Module (`site/module.md`): Die Zeilen der Modultabelle werden nach Gesetz
     (Verzeichnis) und Thema gruppiert, je Gruppe eine Unterseite `inhalt/<slug>.html` mit den Zeilen. Die
-    Übersicht zeigt Karten je Thema, danach den Fließtext des Abschnitts."""
+    Übersicht zeigt Karten je Thema. Der Fließtext (`site/module-text.md`) steht nur im Repository: Was er nennt, zeigen
+    die Fragen, Befunde und Module."""
     text = module_tabelle()
     zeilen = text.splitlines()
     kopf = [z for z in zeilen[:3] if z.startswith("|")][:2]
@@ -676,7 +693,6 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
         datei = m.group(1)
         gesetz = datei.split("/")[0] if "/" in datei else "Allgemein"
         gruppen.setdefault((modul_thema(datei), gesetz), []).append(z)
-    rest = "\n".join(z for z in zeilen if not z.startswith("|")).strip()
     seiten = []
     # Modultabellen werden nicht nach Länge zerlegt (Haralds Entscheidung 15. 12. 2026, AGENTS.md 3b): eine lange Liste auf
     # einer Seite ist besser auffindbar als Teile; zerlegt wird nur nach Gesetz und Thema.
@@ -701,8 +717,6 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
                        "einschuebe": [md_tabelle_daten("\n".join(kopf + reihen), "")],
                        "dateien": [re.match(r"^\| \[`([^`]+)`", r).group(1) for r in reihen]})
     uebersicht = themen_karten_md(seiten, ("Gesetz", "Gesetze"))
-    if rest:
-        uebersicht += "\n## Anmerkungen\n\n" + rest + "\n"
     return uebersicht, seiten
 
 
@@ -714,10 +728,8 @@ def inhalt_seiten() -> tuple[str, list[dict]]:
 # des Moduls, den Eintrag im Register der Befunde (`Befunde/Register.lean`) und die Meldung bei Offenes Recht. Erfunden wird
 # nichts: Was sich nicht zuordnen lässt, fehlt auf der Seite.
 
-BEFUND_WAS = ("Ein **Befund** hält fest, was beim Übersetzen eines Gesetzes in Lean sichtbar wurde und beim bloßen Lesen leicht "
-              "untergeht: ein Stichtag, eine Rundung, ein Grenzfall, eine Lücke, ein Wortlaut mit zwei Lesarten oder ein mutmaßlicher "
-              "Fehler. Belegt ist er durch Sätze, die Lean geprüft hat; er gilt im Modell und unter dessen Annahmen. "
-              "[Alle Befunde und wie sie entstehen](befunde.html)")
+BEFUND_WAS = ("Ein **Befund** hält fest, was man beim bloßen Lesen eines Gesetzes leicht übersieht, etwa einen Stichtag, eine "
+              "Rundung oder eine Lücke. [Alle Befunde](befunde.html)")
 BEFUND_DEKL = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:private|protected|noncomputable)\s+)*"
                          r"(theorem|lemma|def|abbrev|structure|inductive|instance|class)\s+([^\s:({\[]+)")
 BEFUND_ART = {"theorem": "Satz", "lemma": "Satz", "def": "Definition", "abbrev": "Definition", "structure": "Struktur",
@@ -1019,26 +1031,22 @@ def befund_bausteine(titel: str, koerper: str, rel_url: str, modul_seiten: dict[
                 seite_modul = next((inhalt_seite(d, modul_seiten) for d in n.get("dateien", [])
                                     if d in norm_dateien and inhalt_seite(d, modul_seiten)), None)
                 if seite_modul:
-                    ziele.append(f"[Module zum Gesetz]({seite_modul})")
+                    ziele.append(f"[Lean-Code zum Gesetz]({seite_modul})")
             notiz = f" ({n['notiz']})" if n.get("notiz") and len(n["notiz"]) <= 120 else ""
             zeilen.append(f"- **{norm_name(n)}**{notiz}: " + " · ".join(ziele))
-        vorspann = ("Die Bestimmungen, die der Text nennt und das Modul zitiert"
-                    if aus_text else "Der Text nennt keine Bestimmung einzeln; das Modul zitiert diese")
-        teile.append(f"## Betroffene Normen\n\n{vorspann} (Fassung und Dokumentnummer aus `stand.json`):\n\n" + "\n".join(zeilen))
+        teile.append("## Betroffene Bestimmungen\n\n" + "\n".join(zeilen))
     elif normen:
-        seiten_modul = sorted({s for d in norm_dateien if (s := inhalt_seite(d, modul_seiten))})
-        verweis = " und ".join(f"[Module zum Gesetz]({s})" for s in seiten_modul[:2])
-        teile.append(f"## Betroffene Normen\n\nDer Text nennt keine Bestimmung einzeln; das Modul zitiert {len(normen)} Bestimmungen"
+        seiten_modul = sorted({(Path(d).parts[1].removesuffix(".lean"), s) for d in norm_dateien if (s := inhalt_seite(d, modul_seiten))})
+        verweis = " und ".join(f"[Lean-Code zu {g}]({s})" for g, s in seiten_modul[:2])
+        teile.append(f"## Betroffene Bestimmungen\n\nDer Befund stützt sich auf {len(normen)} Bestimmungen"
                      + (f" ({verweis})." if verweis else "."))
     wortlaut = befund_wortlaut(norm_dateien, [n for n in normen if "nummer" in n] if aus_text else [], koerper)
     if wortlaut:
         bloecke = []
         for d in dict.fromkeys(d for d, _ in wortlaut):
             zitate = '<div class="befund-wortlaut" markdown="1">\n\n' + "\n\n".join("> " + z for dd, z in wortlaut if dd == d) + "\n\n</div>"
-            name = d.removeprefix("AustrianLawLean/").removesuffix(".lean")
             bloecke.append(f"<!--api-modul:{d.removesuffix('.lean')}-->\n\n{zitate}\n\n"
-                           f'<p class="quelle">Zitiert im Kopf von <a href="{d}">{html.escape(name)}</a> '
-                           f'(<a href="{quelltext_url(d)}">Quelltext</a>); Quelle: RIS, CC BY 4.0.</p>')
+                           f'<p class="quelle">Quelle: RIS, CC BY 4.0.</p>')
         teile.append("## Wortlaut\n\n" + "\n\n".join(bloecke))
 
     # Lean-Code
@@ -1062,13 +1070,11 @@ def befund_bausteine(titel: str, koerper: str, rel_url: str, modul_seiten: dict[
             kurz = f["voll"].removeprefix(f["modul"] + ".")
             titel = (f'{BEFUND_ART.get(f["art"], f["art"])} {api_link_html(f["voll"], kurz)} '
                      f'<span class="quelle">in {html.escape(f["modul"].removeprefix("AustrianLawLean."))} · '
-                     f'<a href="{quelltext_url(f["datei"], f["von"], f["bis"])}">Quelltext, Zeile {f["von"]}</a></span>')
+                     f'<a href="{quelltext_url(f["datei"], f["von"], f["bis"])}">Quelltext</a></span>')
             bloecke.append(f'<div class="befund-lean"><!--api-modul:{f["datei"].removesuffix(".lean")}-->'
                            f'<p class="satz-titel">{titel}</p>{lean_html(f["code"])}</div>')
         saetze = sum(1 for f in funde if f["art"] in ("theorem", "lemma"))
-        erklaerung = ("Die Deklarationen, die der Text nennt, mit Docstring; bei Sätzen steht nur die Aussage, der Beweis "
-                      "(„…“) steht im Quelltext. Ein Klick auf einen Namen führt in die Doku.")
-        teile.append(f"## In Lean\n\n{erklaerung}\n\n" + "\n\n".join(bloecke))
+        teile.append('<details class="lean-code"><summary>Lean-Code zu diesem Befund</summary>\n' + "\n".join(bloecke) + "\n</details>")
     else:
         saetze = 0
 
@@ -1078,9 +1084,8 @@ def befund_bausteine(titel: str, koerper: str, rel_url: str, modul_seiten: dict[
         name = d.removeprefix("AustrianLawLean/").removesuffix(".lean")
         titel = modul_titel(d)
         fassung = re.search(r"[Gg]eltende Fassung am (\d{1,2}\. \w+ \d{4})", modul_kopf(d))
-        punkte.append(f"- **Belegt im Modul** [{name}]({d})" + (f": {titel}" if titel else "")
-                      + f" ([Quelltext]({quelltext_url(d)})"
-                      + (f", [Module zum Gesetz]({inhalt_seite(d, modul_seiten)})" if inhalt_seite(d, modul_seiten) else "") + ")" + (f"; Rechtsstand: geltende Fassung am {fassung.group(1)}" if fassung else ""))
+        punkte.append(f"- **Lean-Code:** [{name}]({d})" + (f": {titel}" if titel else "")
+                      + (f"; Rechtsstand: {fassung.group(1)}" if fassung else ""))
     for u in offenes_recht:
         punkte.append(f"- **Auch gemeldet bei Offenes Recht:** [Befund {u.rsplit('/', 1)[-1]}]({u}) "
                       "([über die Plattform](verwandte/offenes-recht.html))")
@@ -1094,12 +1099,11 @@ def befund_bausteine(titel: str, koerper: str, rel_url: str, modul_seiten: dict[
                       f"Satz {api_link_html(r['satz'], satz) if API is not None and r['satz'] in API.modul else f'`{satz}`'}{stuetze}"
                       + (f". *{geklaert.group(1).capitalize()}.*" if geklaert else ""))
     if saetze:
-        punkte.append(f"- **Stand:** {saetze} {'Satz' if saetze == 1 else 'Sätze'} im Modell bewiesen, vom Lean-Kernel geprüft "
-                      "(ohne `sorry` und eigene Axiome)")
+        punkte.append(f"- **Bewiesen:** {saetze} {'Satz' if saetze == 1 else 'Sätze'}")
     elif funde:
-        punkte.append("- **Stand:** Der Text nennt Definitionen, aber keinen eigenen Satz; das Ergebnis folgt aus der Rechnung des Modells")
+        punkte.append("- **Berechnet**, ohne eigenen Beweis")
     if punkte:
-        teile.append("## Herkunft und Stand\n\n" + "\n".join(punkte))
+        teile.append("## Nachweis\n\n" + "\n".join(punkte))
     karte = ", ".join(dict.fromkeys(norm_name(n) for n in normen[:3])) if aus_text else ""
     return {"md": "\n\n".join(teile), "karte": karte, "dateien": norm_dateien}
 
@@ -1129,6 +1133,15 @@ def befund_ort(ueberschrift: str, dateien: list[str]) -> tuple[int, str]:
         nr = max(dict.fromkeys(gezaehlt), key=gezaehlt.count) if gezaehlt else 8
     passend = [d for d in eigene if modul_thema(d) == nr] or eigene
     return nr, Path(passend[0]).with_suffix("").parts[1] if passend else "Übergreifend"
+
+
+def ohne_satznamen(text: str) -> str:
+    """Der Text eines Befunds ohne die Lean-Namen in Klammern (`(`satz_a`, `satz_b`)` oder am Ende einer Klammer): Die Seite
+    zeigt diese Sätze eingeklappt darunter. Namen, die im Satz selbst stehen, bleiben."""
+    name = r"(?:(?:Satz|Sätze|siehe) )?`[A-Za-z][\w.']*`"
+    liste = rf"{name}(?:(?:,| und|;|, und)\s+{name})*"
+    text = re.sub(rf"\s*\({liste}\)", "", text)
+    return re.sub(rf"[,;]\s+{liste}(?=\))", "", text)
 
 
 def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
@@ -1164,9 +1177,9 @@ def befunde_seiten(text: str, modul_seiten: dict[str, str] | None = None,
             zurueck = (f'<p class="quelle"><a href="../{thema_url}">← {html.escape(thema)}</a> · '
                        '<a href="../befunde.html">Alle Befunde</a></p>\n\n')
             md = (zurueck + f"# {titel}\n\n<div class=\"befund-was\" markdown=\"1\">\n{BEFUND_WAS}\n</div>\n\n*Thema: {thema}*\n\n"
-                  f"{koerper}\n\n{b['md']}\n\n"
-                  "Was „im Modell“ gilt, hängt an den Annahmen der jeweiligen Datei. Keine Rechtsauskunft.\n\n" + zurueck)
-            klar = re.sub(r"[*`]", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", koerper))
+                  f"{ohne_satznamen(koerper)}\n\n{b['md']}\n\n"
+                  "Keine Rechtsauskunft.\n\n" + zurueck)
+            klar = re.sub(r"[*`]", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", ohne_satznamen(koerper)))
             klar = re.sub(r"\s+", " ", klar).strip()
             grenze = 140 - (len(b["karte"]) + 3 if b["karte"] else 0)
             kurz = klar if len(klar) <= grenze else klar[:grenze].rsplit(" ", 1)[0] + " …"
@@ -1593,8 +1606,9 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
 
     def hilfen_ausgeben() -> None:
         if hilfen:
-            aus.append('<div class="hilfen"><p class="hilfen-titel">Dazu im Modell definiert</p>'
-                       + lean_html("\n\n".join(hilfen)) + "</div>")
+            if not all(re.match(r"(?:open|set_option) ", h) for h in hilfen):
+                aus.append('<details class="hilfen lean-code"><summary>Lean-Code: Begriffe zu den folgenden Fragen</summary>'
+                           + lean_html("\n\n".join(hilfen)) + "</details>")
             hilfen.clear()
 
     for t in teile:
@@ -1621,7 +1635,7 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
             api = ""
             if hat_docs and name:
                 api = (f' <a class="api" href="{basis}docs/{modul}.html#{ns}.'
-                       f'{html.escape(name.group(1))}">API</a>')
+                       f'{html.escape(name.group(1))}">Nachschlagen</a>')
             bild = ""
             if name and name.group(1) in FRAGE_BILDER:
                 seite, linktext = FRAGE_BILDER[name.group(1)]
@@ -1631,8 +1645,8 @@ def fragen_abschnitte(hat_docs: bool, datei: Path | None = None, basis: str = ""
             aus.append(
                 f'<div class="frage {art}"><p class="f"><b>Frage.</b> {kursiv(frage)}</p>'
                 f'<p class="a"><b>Antwort.</b> {kursiv(antwort)}</p>{bild}'
-                f'<div class="satz"><p class="satz-titel">Als Lean-Satz{api}</p>{lean_html(code)}'
-                f"</div></div>")
+                f'<details class="satz lean-code"><summary>Lean-Code</summary>{api}{lean_html(code)}'
+                f"</details></div>")
         else:
             hilfen.append(t)
     hilfen_ausgeben()
@@ -1675,7 +1689,7 @@ def sammlung_eintraege(hat_docs: bool, ordner: str, unterordner: str, nach_absch
         quelltext = f"{REPO}/blob/main/{datei.relative_to(ROOT).as_posix()}"
         fragen = (f"## Fragen und Antworten\n\n<div class=\"fall-fragen\">\n"
                   f"{fragen_html(hat_docs, datei, basis='../')}\n"
-                  f'<p class="quelle">Ganze Datei: <a href="{quelltext}">{datei.relative_to(ROOT).as_posix()}</a>'
+                  f'<p class="quelle"><a href="{quelltext}">Lean-Code zu diesem Fall</a>'
                   "</p>\n</div>\n\n")
         m = re.search(rf"^## {re.escape(nach_abschnitt)}[^\n]*\n.*?(?=^## )", kopf, re.S | re.M)
         seite_md = kopf[:m.end()] + fragen + kopf[m.end():] if m else kopf + "\n\n" + fragen
@@ -1770,7 +1784,7 @@ FRAGEN_GRUPPE = {
     "Hinterbliebenenrenten": 2,  # AustrianLawLean/Fragen/Hinterbliebenenrenten.lean
     # AustrianLawLean/Fragen/<Datei>.lean
     "Veranstaltungen": 6, "Grundverkehr": 3, "Rettungsdienst": 2, "Nachtschwerarbeit": 2, "Zeugengebuehr": 7, "Volksanwaltschaft": 7, "Kuenstler": 2,
-    "KleingartenFristen": 3, "KleingartenRueckforderung": 3, "BPGGAnspruchsuebergang": 2, "PflegegeldUeberleitung1993": 2, "SozialhilfeKaernten": 2, "Jahresfrist": 2, "JahresfristObergrenze": 2, "VwGGAufwandersatzAllaussagen": 7, "KorruptionAllaussagen": 6, "UnterlassungVerhinderungAllaussagen": 6, "VolksanwaltschaftAllaussagen": 7, "RechnungshofPruefung": 7, "VerbrechensopferAntrag": 6, "Staatsbuergerschaft": 7, "Landtagswahl": 7, "Meldepflicht": 7, "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "BauenZaunPv": 3, "Kleingarten": 3, "Datenschutz": 7, "Testament": 1, "Notargebuehren": 1, "Notariatstarif": 1, "Teuerungszuschuesse": 2, "Studentenheim": 3, "GrundverkehrDrei": 3, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Flugabgabe": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "KfzsteuernAllaussagen": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Biersteuer": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Pickerl": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "Bundespraesidentenwahl": 7, "Waehlerevidenz": 7, "Europawahl": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Kinderbildung": 2, "Hausbesorger": 2, "Heimarbeit": 2, "Schlechtwetter": 2, "WienerKindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Freiwilligendienst": 2, "Dienstleistungsscheck": 2, "Behinderung": 2, "Behindertenpass": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "Pflegegeld": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "ParteienMeldung": 7, "ParteienSpendenGrenzen": 7, "LandesParteienfoerderung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "KuendigungDauerschuld": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "HundefuehrenNoe": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "WMGMindeststandards": 2, "Wohnbaufoerderungsbeitrag": 3, "Aufenthalt": 7, "AuslBGPunkte": 7, "Lohnsteuer": 2, "Absetzbetraege": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Schoeffen": 6, "Erwachsenenschutz": 1, "Familie": 1, "KinderbetreuungsgeldAllaussagen": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "GmbHGruendung": 5, "GleichbehandlungRahmen": 2, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7, "Campingplatz": 3, "JugendschutzLaender": 2, "JugendschutzAusgehzeiten": 2, "OoeJugendschutzAllaussagen": 2, "Kleingartengesetz": 3, "ElternKindPass": 1, "SozialhilfeLaender": 2, "SozialhilfeLaender3": 2, "WohnbaufoerderungVier": 3, "Kinderzuschlag": 2, "Altersteilzeitgeld": 2, "PraemienAllaussagen": 5, "Lebensalter": 1, "VersicherungBeendigung": 4, "JugendschutzGrenzminute": 2, "Verkehrsrecht": 6,
+    "KleingartenFristen": 3, "KleingartenRueckforderung": 3, "BPGGAnspruchsuebergang": 2, "PflegegeldUeberleitung1993": 2, "SozialhilfeKaernten": 2, "Jahresfrist": 2, "JahresfristObergrenze": 2, "VwGGAufwandersatzAllaussagen": 7, "KorruptionAllaussagen": 6, "UnterlassungVerhinderungAllaussagen": 6, "VolksanwaltschaftAllaussagen": 7, "RechnungshofPruefung": 7, "VerbrechensopferAntrag": 6, "Staatsbuergerschaft": 7, "Landtagswahl": 7, "Meldepflicht": 7, "Dienstrecht": 2, "Strafvollzug": 6, "Rechtsberufe": 7, "Gelegenheitsverkehr": 6, "Beamtengehalt": 2, "Beamtenversicherung": 2, "Bauen": 3, "BauenZaunPv": 3, "Kleingarten": 3, "Datenschutz": 7, "Testament": 1, "Notargebuehren": 1, "Notariatstarif": 1, "Teuerungszuschuesse": 2, "Studentenheim": 3, "GrundverkehrDrei": 3, "Arbeitsvertragscheck": 2, "Unionsrecht": 7, "Stufenbau": 7, "Abgabenarten": 5, "Einfuhrabgaben": 5, "Flugabgabe": 5, "Kraftstoff": 5, "Kfzsteuern": 5, "KfzsteuernAllaussagen": 5, "Energieabgaben": 5, "Genussmittelsteuern": 5, "Biersteuer": 5, "Gluecksspielabgaben": 5, "GemischterZweck": 4, "Mietvertragscheck": 3, "Kundgebung": 7, "KennzeichenMiete": 6, "Verjaehrungsfristen": 4, "FahrlaessigeToetung": 6, "ErbeUndStiften": 1, "Koerperverletzung": 6, "Mutterschutz": 1, "Bemessung": 2, "Zulassung": 6, "Pickerl": 6, "Drohnen": 6, "Vermoegen": 3, "Wegzug": 5, "Wertpapiere": 5, "Denkmalschutz": 3, "Volksbegehren": 7, "Bundespraesidentenwahl": 7, "Waehlerevidenz": 7, "Europawahl": 7, "FundUndVerjaehrung": 4, "Adoption": 1, "Unfallversicherung": 2, "Krankenversicherung": 2, "Maut": 6, "Amtshaftung": 7, "Produkthaftung": 4, "Zahlungsdienste": 4, "BankenEinlagen": 4, "Verbrechensopfer": 6, "Gluecksspiel": 6, "Organspende": 1, "Asyl": 7, "Arbeitnehmerschutz": 2, "Oeffnungszeiten": 5, "Basiskonto": 4, "Wehrpflicht": 7, "Informationsfreiheit": 7, "Genossenschaftswohnung": 3, "Schenkung": 1, "Kindergarten": 2, "Kinderbildung": 2, "Hausbesorger": 2, "Heimarbeit": 2, "Schlechtwetter": 2, "WienerKindergarten": 2, "Grundsteuer": 3, "Kfzversicherung": 4, "Tilgung": 6, "Namensrecht": 1, "EingetragenePartnerschaft": 1, "Unterhaltsvorschuss": 1, "Weiterbildung": 2, "Freiwilligendienst": 2, "Dienstleistungsscheck": 2, "Behinderung": 2, "Behindertenpass": 2, "GlBG": 2, "AVRAG": 2, "Finanzstrafrecht": 5, "Abgabenverfahren": 5, "Reisepass": 7, "Jagd": 4, "Pflege": 2, "Pflegegeld": 2, "AutoAbgaben": 6, "Telekom": 4, "Heizkosten": 3, "Energieausweis": 3, "Energiegemeinschaften": 3, "Parteienfinanzierung": 7, "ParteienMeldung": 7, "ParteienSpendenGrenzen": 7, "LandesParteienfoerderung": 7, "Krypto": 5, "Suchtmittel": 6, "ORFBeitrag": 7, "Konsumentenschutz": 4, "KuendigungDauerschuld": 4, "Gewaehrleistung": 4, "Urlaub": 2, "Fischerei": 4, "Waffen": 6, "Strom": 3, "Verband": 5, "Leiharbeit": 2, "Hunde": 6, "HundefuehrenNoe": 6, "Sozialhilfe": 2, "WMGZeitreihe": 2, "WMGMindeststandards": 2, "Wohnbaufoerderungsbeitrag": 3, "Aufenthalt": 7, "AuslBGPunkte": 7, "Lohnsteuer": 2, "Absetzbetraege": 2, "Wettbewerb": 5, "Kartellrecht": 5, "Kapitalmarkt": 5, "VersicherungReise": 4, "Zivilprozess": 7, "Urheberrecht": 7, "Gewaltschutz": 6, "Strafprozess": 6, "Schoeffen": 6, "Erwachsenenschutz": 1, "Familie": 1, "KinderbetreuungsgeldAllaussagen": 1, "Gesellschaften": 5, "Gewerbe": 5, "GmbH": 5, "GmbHGruendung": 5, "GleichbehandlungRahmen": 2, "Digitales": 7, "Landesverfassungen": 7, "Freiheit": 7, "FairesVerfahren": 7, "Meinung": 7, "VersammlungUndVerein": 7, "WohnungUndGeheimnis": 7, "FamilieUndEhe": 7, "GlaubeUndBildung": 7, "Kopftuchverbot": 7, "Minderheitenrechte": 7, "EigentumErwerbFreizuegigkeit": 7, "Campingplatz": 3, "CampingplatzWeitere": 3, "JugendschutzLaender": 2, "JugendschutzAusgehzeiten": 2, "OoeJugendschutzAllaussagen": 2, "Kleingartengesetz": 3, "ElternKindPass": 1, "SozialhilfeLaender": 2, "SozialhilfeLaender3": 2, "WohnbaufoerderungVier": 3, "Kinderzuschlag": 2, "Altersteilzeitgeld": 2, "PraemienAllaussagen": 5, "Lebensalter": 1, "VersicherungBeendigung": 4, "JugendschutzGrenzminute": 2, "Verkehrsrecht": 6, "AuslegungWortlaut": 7,
     "Umgruendung": 5, "Patientenrechte": 1, "Fremdenpolizei": 7, "Dienstnehmerhaftung": 2, "Unterbringung": 1, "Arzneimittel": 1, "Grundrechte": 7, "Immobiliengesellschaft": 5, "Insolvenz": 5, "Krankenstand": 2, "Miete": 3, "Betriebsrat": 2, "Betriebsratsschutz": 2, "Kuendigungsverfahren": 2, "Betriebsratswahl": 2, "Betriebsvereinbarung": 2, "Sterbeverfuegung": 1, "Gemeindewahl": 7,
     "OoeUferschutz": 4, "Nachbarn": 3, "Fahrgastrechte": 4, "WasserWald": 4, "Abfall": 4, "Raumordnung": 3, "Schadenersatz": 4, "Schulden": 4, "Schule": 2, "Sozialbeitraege": 2, "Bauernbeitraege": 2, "Arbeitslosenversicherung": 2, "AltersteilzeitUebergang": 2, "KontrollmeldungAllaussagen": 2, "KrankenversicherungLeistungsbezugAllaussagen": 2, "LeistungshoeheAllaussagen": 2, "NotstandshilfeAllaussagen": 2, "PensionsleistungenAllaussagen": 2, "PflegekarenzVersicherung": 2, "RueckforderungAllaussagen": 2, "Kammerumlagen": 5, "Sozialversicherung": 2, "Studium": 2, "PaedagogischeHochschule": 2, "Integration": 7, "FischereiSteiermark": 4, "FreieBerufeZugang": 5, "Fachhochschule": 2, "Schischulen": 2, "OehBeitrag": 2, "Schuelerbeihilfe": 2, "Berufsreifepruefung": 2, "BerufsreifepruefungAnerkennung": 2, "Zeitkarte": 4, "BauenGrenzen": 3, "Gesundheitsberufe": 1, "ErstattungGesamt": 2, "MietAltvertraege": 3,
     "Unternehmenssteuern": 5, "Erdgasabgabe": 5, "KommunalsteuerAllaussagen": 5, "Unternehmensabgaben": 5, "Bundesgebuehren": 5, "Tourismusabgaben": 5, "Vergnuegungssteuer": 5, "Abfallgebuehren": 5, "Kohleabgabe": 5, "Gemeindeabgaben1": 5, "Gemeindeabgaben2": 5, "Gebuehrengruende": 5, "Gemeindegrundabgabe": 5, "Landesabgaben1": 5, "Landesabgaben2": 5, "Sonderabgaben": 5, "Windkraftabgabe": 5, "Naturabgaben": 5, "Verwaltungsabgaben": 5, "Jagdabgaben": 5, "Landesumlagen": 5, "Abschluss1": 5, "Abschluss2": 5, "Verwaltungsverfahren": 6, "Wohnungseigentum": 3, "Wohnungskauf": 3, "LandarbeitsG": 2, "Urlaubskarenz": 2, "Personenstand": 1, "Schulorganisation": 2, "Schulversuche": 2, "Lebensmittel": 4, "Lehrerdienstrecht": 2, "Pensionskasse": 2, "Nationalrat": 7, "Freiberufler": 2, "FsvgBeitragAllaussagen": 2, "Abgabenexekution": 5, "Eisenbahn": 6, "PensionskasseErtrag": 2, "EisenbahnkreuzungAllgemein": 6, "Paketsteuer": 5, "Umweltinformation": 7,
@@ -1829,13 +1843,12 @@ def fragen_seiten(hat_docs: bool) -> list[dict]:
         slug = slugify(e["titel"])
         rel_url = f"fragen/{slug}.html"
         quellen = ", ".join(f'<a href="{REPO}/blob/main/{q.relative_to(ROOT).as_posix()}">'
-                            f'{q.relative_to(ROOT).as_posix()}</a>' for q in e["quellen"])
+                            f'{q.stem}</a>' for q in e["quellen"])
         zurueck = '<p class="quelle"><a href="../fragen.html">← Alle Fragen</a></p>\n\n'
         md = (zurueck + f"# Fragen: {e['titel']}\n\n"
-              "Jede Antwort ist ein Lean-Satz, den Lean bei jedem Bau des Projekts prüft. Die Antworten "
-              "gelten im Modell, keine Rechtsauskunft.\n\n"
+              "Jede Antwort ist mit Lean geprüft, aber keine Rechtsauskunft.\n\n"
               f'<div class="fall-fragen">\n' + "\n".join(e["teile"]) + "\n"
-              f'<p class="quelle">Quelle: {quellen}</p>\n</div>\n\n' + zurueck)
+              f'<p class="quelle">Lean-Code: {quellen}</p>\n</div>\n\n' + zurueck)
         themen = " · ".join(t for t in e["abschnitte"] if t != e["titel"])
         kurz = (f"{e['anzahl']} Fragen" if e["anzahl"] != 1 else "1 Frage") + (f": {themen}" if themen else "")
         eintraege.append({"sort_key": (e["gruppe"], 0, e["titel"]), "titel": e["titel"], "kurz": kurz,
@@ -2001,7 +2014,7 @@ def steuern_tabelle(drin: list[dict], modul_seiten: dict[str, str]) -> str:
         detail = (f'<details><summary>Anmerkung und Quelle</summary>'
                   f'{"<p>" + e(z["anmerkung"]) + "</p>" if z["anmerkung"] else ""}'
                   f'{belege}'
-                  f'<p class="quelle">Aufnahme in die Liste: {e(z["quelle"])}</p></details>')
+                  f'<p class="quelle">Quelle: {e(z["quelle"])}</p></details>')
         reihen.append(
             f'<tr><td><b>{e(z["name"])}</b>{auch}{detail}</td>'
             f'<td>{grundlage}</td>'

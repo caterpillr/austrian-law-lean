@@ -37,24 +37,26 @@ Abgefragt: `ris.py judikatur "LAG"` (Justiz): keine Entscheidung zu § 105 LAG 2
   den gesetzlichen Erben, zu deren Erhaltung die Erblasserin bzw. der Erblasser gesetzlich verpflichtet war. Ob die Ersatzleistung sonst in den Nachlass
   fällt, sagt § 105 nicht (`ErbeRecht.nichtGeregelt`).
 * **Vorjahre nach dem LAG-Fristablauf (`vorjahre_grenzen`):** Der Anspruch aus einem Vorjahr zählt nur, wenn er am Tag der Beendigung noch nicht nach § 100 Abs 7
-  LAG verjährt ist (`LAG.Urlaub.verjaehrt`, Datumsrechnung mit Karenzverlängerung).
+  LAG verjährt ist (`LAG.Urlaub.verjaehrt`, Kalendertage mit freiem letzten Tag, Karenz und Hemmung); steht das nicht fest, gibt es keine Zahl (`none`), etwa wenn der
+  Betrieb nie auf die Verjährung hingewiesen hat. Bei einer Beendigung vor dem 1. 7. 2021 galt § 105 noch nicht: auch dann `none`.
 
 ## Annahmen und Lesarten
 
 1. Die Aliquotierung geschieht wie in `UrlG.Ersatzleistung` nach Tagen; das Urlaubsentgelt je Werktag ist Parameter.
-2. Zeitpunkt der Verjährungsprüfung ist der Beendigungstag; die Verjährung der Ersatzleistung selbst ist nicht modelliert.
-3. „Gesetzlich verpflichtet“ ist als Eingabe `unterhaltspflichtigGewesen` gegeben; wer das ist (§§ 231 ff ABGB), prüft das Modell nicht.
+2. Zeitpunkt der Verjährungsprüfung ist der Beendigungstag (gefragt ist, ob eine Klage an diesem Tag noch rechtzeitig wäre, wie in `UrlG.Ersatzleistung`); die Verjährung der Ersatzleistung selbst ist nicht modelliert.
+3. Eine Karenz steht bei dem Rest, dessen Frist sie verlängert (wie `UrlG.Ersatzleistung`, Annahme 5 dort).
+4. „Gesetzlich verpflichtet“ ist als Eingabe `unterhaltspflichtigGewesen` gegeben; wer das ist (§§ 231 ff ABGB), prüft das Modell nicht.
 
 ## Nicht modelliert
 
-* Teilzeit nach den §§ 44, 45 oder 51 LAG (Abs 4), die unionsrechtliche Hinweispflicht und der Mindesturlaub nach Art 7 der Richtlinie 2003/88/EG (siehe
+* Teilzeit nach den §§ 44, 45 oder 51 LAG (Abs 4), Form und Zeitpunkt des Hinweises auf die Verjährung und der Mindesturlaub nach Art 7 der Richtlinie 2003/88/EG (siehe
   `AngG.Arbeitsvertrag`), die Verjährung der Ersatzleistung selbst, die Rechtsnachfolge bei mehreren Erben und die Frage, ob nicht unterhaltsberechtigte
   Erben anderes bekommen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 105 LAG (Ersatzleistung für Urlaub; Erben nur mit Unterhaltspflicht) | `laufendes_jahr_wie_urlg`, `vorjahre_grenzen`, `erben_nur_unterhaltsberechtigte`
+-- Modultabelle: § 105 LAG (Ersatzleistung für Urlaub; Erben nur mit Unterhaltspflicht) | `laufendes_jahr_wie_urlg`, `vorjahre_grenzen`, `vorjahre_erst_ab_juli_2021`, `erben_nur_unterhaltsberechtigte`
 
 namespace AustrianLawLean.LAG.Urlaubsersatz
 
@@ -80,18 +82,33 @@ theorem laufendes_jahr_wie_urlg :
 theorem austritt_nie_mehr (b : Beendigung) (u : Urlaubsjahr) :
     ersatzZaehler .unberechtigterAustritt u ≤ ersatzZaehler b u := UrlG.Ersatzleistung.austritt_nie_mehr b u
 
-/-- § 105 Abs 3 LAG: Werktage aus Vorjahren, die am `beendigung` noch nicht nach § 100 Abs 7 LAG verjährt sind. Je Rest: Ende des Urlaubsjahres und offene
-    Werktage. `karenzMonate` verlängert die Frist (Lesart, `LAG.Urlaub.verjaehrt`). -/
-def vorjahreWerktage (reste : List (Datum × Nat)) (beendigung : Datum) (karenzMonate : Nat) : Nat :=
-  (reste.filter (fun r => !LAG.Urlaub.verjaehrt r.1 beendigung karenzMonate)).foldr (fun r acc => r.2 + acc) 0
+/-- § 105 Abs 3 LAG: Werktage aus Vorjahren, die am Tag der `beendigung` noch nicht nach § 100 Abs 7 LAG verjährt sind (je Rest `LAG.Urlaub.verjaehrt`).
+    `none`: Es steht nicht fest, ob ein Rest verjährt ist, oder die Beendigung lag vor dem 1. 7. 2021 (§ 105 LAG 2021 galt noch nicht). Wortlaut wie § 10 Abs 3 UrlG. -/
+def vorjahreWerktage (k : Fristende.Fristkalender) (reste : List Rest) (beendigung : Datum) (hemmungBehauptet arbeitgeberHinweisErfolgt : Bool) : Option Nat :=
+  if Datum.lt beendigung ⟨2021, 7, 1⟩ then none
+  else summeBeitraege (reste.map (fun r =>
+    beitragRest (LAG.Urlaub.verjaehrt k r.ende beendigung r.karenz hemmungBehauptet arbeitgeberHinweisErfolgt) r.werktage 0))
 
-/-- Befund (§ 105 Abs 3, beidseitig): Urlaubsjahr 2026 (8 Werktage offen) und 2024 (12 offen); bei Beendigung am 31. 12. 2028 zählt 2026 (Frist
-    läuft bis einschließlich 31. 12. 2028), 2024 nicht (Frist bis 31. 12. 2026); am 1. 1. 2029 zählt auch 2026 nicht mehr; mit zwölf Monaten Karenz zählt 2026 weiter. -/
+/-- Befund (§ 105 Abs 3, beidseitig), mit Hinweis des Betriebs: Urlaubsjahr 2026 (8 Werktage offen) und 2024 (12 offen). Die Frist für 2026 endet am Sonntag, 31. 12. 2028,
+    wegen Neujahr also am 2. 1. 2029: Bei Beendigung am 2. 1. 2029 zählt 2026, am 3. 1. nicht mehr, mit zwölf Monaten Karenz schon. 2024 (Frist bis Donnerstag, 31. 12.
+    2026) zählt bei Beendigung am 31. 12. 2026, am 1. 1. 2027 nicht mehr; ohne Hinweis steht die Zahl dann nicht fest. -/
 theorem vorjahre_grenzen :
-    vorjahreWerktage [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2028, 12, 31⟩ 0 = 8 ∧
-    vorjahreWerktage [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2029, 1, 1⟩ 0 = 0 ∧
-    vorjahreWerktage [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2029, 1, 1⟩ 12 = 8 ∧
-    vorjahreWerktage [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2026, 12, 30⟩ 0 = 20 := by decide
+    vorjahreWerktage (Fristende.argKalender .offen) [⟨⟨2026, 12, 31⟩, 8, none⟩, ⟨⟨2024, 12, 31⟩, 12, none⟩] ⟨2029, 1, 2⟩ false true = some 8 ∧
+    vorjahreWerktage (Fristende.argKalender .offen) [⟨⟨2026, 12, 31⟩, 8, none⟩, ⟨⟨2024, 12, 31⟩, 12, none⟩] ⟨2029, 1, 3⟩ false true = some 0 ∧
+    vorjahreWerktage (Fristende.argKalender .offen) [⟨⟨2026, 12, 31⟩, 8, some ⟨12, false, 365, none⟩⟩, ⟨⟨2024, 12, 31⟩, 12, none⟩] ⟨2029, 1, 3⟩ false true = some 8 ∧
+    vorjahreWerktage (Fristende.argKalender .offen) [⟨⟨2026, 12, 31⟩, 8, none⟩, ⟨⟨2024, 12, 31⟩, 12, none⟩] ⟨2026, 12, 31⟩ false true = some 20 ∧
+    vorjahreWerktage (Fristende.argKalender .offen) [⟨⟨2026, 12, 31⟩, 8, none⟩, ⟨⟨2024, 12, 31⟩, 12, none⟩] ⟨2027, 1, 1⟩ false true = some 8 ∧
+    vorjahreWerktage (Fristende.argKalender .offen) [⟨⟨2026, 12, 31⟩, 8, none⟩, ⟨⟨2024, 12, 31⟩, 12, none⟩] ⟨2026, 12, 31⟩ false false = some 20 ∧
+    vorjahreWerktage (Fristende.argKalender .offen) [⟨⟨2026, 12, 31⟩, 8, none⟩, ⟨⟨2024, 12, 31⟩, 12, none⟩] ⟨2027, 1, 1⟩ false false = none ∧
+    vorjahreWerktage (Fristende.argKalender .offen) [⟨⟨2026, 12, 31⟩, 8, none⟩, ⟨⟨2024, 12, 31⟩, 12, none⟩] ⟨2027, 1, 1⟩ true true = none := by
+  decide +kernel
+
+/-- Befund (Geltungsbeginn): Bei Beendigung am 30. 6. 2021 gibt das Modell keine Zahl, auch nicht ohne Reste; am 1. 7. 2021 zählt der Rest aus 2019, der aus 2018 ist verjährt. -/
+theorem vorjahre_erst_ab_juli_2021 :
+    vorjahreWerktage (Fristende.argKalender .offen) [⟨⟨2019, 12, 31⟩, 8, none⟩] ⟨2021, 6, 30⟩ false true = none ∧
+    vorjahreWerktage (Fristende.argKalender .offen) [] ⟨2021, 6, 30⟩ false true = none ∧
+    vorjahreWerktage (Fristende.argKalender .offen) [⟨⟨2019, 12, 31⟩, 8, none⟩, ⟨⟨2018, 12, 31⟩, 5, none⟩] ⟨2021, 7, 1⟩ false true = some 8 := by
+  decide +kernel
 
 /-- Wem gebührt die Ersatzleistung bei Tod nach § 105 Abs 5 LAG? -/
 inductive ErbeRecht where

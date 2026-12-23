@@ -1,19 +1,11 @@
 <!-- ABSCHNITT einleitung -->
-Diese Seite zeigt an einem Beispiel, wie man mit der Bibliothek arbeitet: ein erfundener Wohnungsmietvertrag, der Befehl,
-der ihn prüft, und die vollständige Ausgabe. Alles hier ist echt erzeugt: Beim Bau der Webseite führt Lean die Datei aus,
-und die Ausgabe unten ist genau das, was dabei herauskommt. Ändert sich das Modell, ändert sich auch diese Seite.
+Was an diesem Mietvertrag hält nicht? Die Prüfung nennt zu jedem Mangel das Gesetz, die Folge und die Frist.
 
 <!-- ABSCHNITT gesetze -->
-Er nimmt einen Vertrag, wie er vorliegt, rechnet nach der Fassung des Abschlusstags und liefert je Mangel einen Befund mit
-Klausel, Norm samt RIS-Dokumentnummer, Rechtssätzen des OGH, Rechtsfolge und Frist. Das Modul deckt § 29 MRG (Befristung,
-in der Fassung vor und nach dem 5. Mietrechtlichen Inflationslinderungsgesetz, § 49k Abs 4 MRG), § 16 MRG (Hauptmietzins,
-Befristungsabschlag, Frist des Abs 8), § 27 MRG (verbotene Ablöse und Rückforderung), das Mieten-Wertsicherungsgesetz, das
-KSchG (Wertsicherung, Klauselkontrolle) und das ABGB (etwa § 1096) samt den im Modul genannten Rechtssätzen des OGH. Der
-technische Bericht beschreibt den Prüfer in Abschnitt 5.
+Geprüft werden Befristung, Höhe der Miete, Wertsicherung, Kaution, Ablöse und typische Klauseln wie die Ausmalpflicht (§§ 16, 27, 29 MRG, Mieten-Wertsicherungsgesetz, KSchG, ABGB und Rechtsprechung des OGH). Es gilt das Recht am Tag des Abschlusses.
 
 <!-- ABSCHNITT formular_text -->
-Eine Hausverwaltung GmbH vermietet am 1. März 2026 einer Verbraucherin eine Wohnung in einem Wiener Gründerzeithaus. Der
-Vertragstext wird direkt aus dem Lean-Wert erzeugt:
+Eine Hausverwaltung GmbH vermietet am 1. März 2026 einer Verbraucherin eine Wohnung in einem Wiener Gründerzeithaus:
 
 <!-- ABSCHNITT lean_text -->
 Geprüft wird dieser Wert (`Vertrag`), und der Vertragstext oben entsteht direkt daraus über `formularText`: Jedes Feld, das
@@ -25,7 +17,7 @@ stehen daher nicht im Text. Ob Klausel 14 intransparent ist, ist eine Wertung; s
 ausdrücklich im Feld `wertungen`. Der zulässige Mustervertrag zum Vergleich steht darunter.
 
 <!-- ABSCHNITT bericht_1 -->
-Mehrere der Klauseln führen zu Befunden; der Satz `beispiel_maengel` hält die Zahl fest.
+Mehrere Klauseln haben Mängel.
 
 <!-- ABSCHNITT bericht_2 -->
 Derselbe Sachverhalt mit zulässigen Klauseln: kein Befund.
@@ -36,7 +28,7 @@ Befund zur Befristung entfällt, und weil die Befristung wirkt, gilt der Befrist
 sinkt, der unwirksame Mehrbetrag steigt.
 
 <!-- ABSCHNITT nachwort -->
-## 4. Selbst ändern
+### Selbst ändern
 
 Am einfachsten legt man eine eigene Datei an, die den Prüfer importiert und den Beispielvertrag abwandelt. Die Datei
 [`site/beispiele/MeinVertrag.lean`](site/beispiele/MeinVertrag.lean) im Repository macht das:

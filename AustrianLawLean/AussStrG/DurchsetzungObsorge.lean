@@ -41,7 +41,7 @@ Abgefragt am 23. Dezember 2026, Justiz-Rechtssätze je Bestimmung (alle Treffer,
 * § 110, OGH **RS0007272** (`ECLI:AT:OGH0002:1992:RS0007272`, 1Ob648/92 (1Ob649/92); 4Ob2288/96s; 4Ob2378/96a; 2Ob8/10f; 5Ob260/09k; 1Ob194/10a; 6Ob75/13t; 6Ob86/13k; 6Ob134/13v; 6Ob113/14g; 6Ob218/15z; 6Ob83/21f; 6Ob157/22i; 2022-08-17): »Der Vollzug von Ausfolgungsbeschlüssen nach dem Übereinkommen hat nach § 19 AußStrG zu erfolgen. In diesem Vollstreckungsverfahren kann der Rückgabepflichtige unterlassene Einwendungen aus dem Titelverfahren nicht nachholen. Auch die Behauptung, das Kindeswohl sei gefährdet, kann selbst wenn der Rückgabepflichtige dies im Titelverfahren einzuwenden unterließ, nur auf Sachverhalte gestützt werden, die sich nach der Erlassung der Entscheidung im Titelverfahren ereigneten.« Einordnung: zum AußStrG 1854: nur neue Umstände gegen den Vollzug; heute § 111d Abs 2 Satz 3 für Rückführungen.
 * § 110, OGH **RS0122436** (`ECLI:AT:OGH0002:2007:RS0122436`, 3Ob177/07m; 6Ob68/09g; 1Ob64/17v; 8Ob34/21i; 2021-05-26): »Nach § 110 Abs 2 AußStrG können Zwangsmittel zur Durchsetzung einer Obsorgeentscheidung auch von Amts wegen (sofort) angeordnet werden. Dem nicht Obsorgeberechtigten ist daher nicht jedenfalls vorheriges Gehör zu gewähren.« Einordnung: berücksichtigt: Zwangsmittel auch ohne vorheriges Gehör (Docstring).
 * § 110, OGH **RS0130948** (`ECLI:AT:OGH0002:2016:RS0130948`, 3Ob122/16m; 2016-09-22): »Der Auftrag zur Teilnahme an einem Erstgespräch über Mediation iSd § 107 Abs 3 Z 3 AußStrG ist grundsätzlich vollstreckbar. Enthält die Anordnung keinen Hinweis, dass das Erstgespräch von den Eltern gemeinsam bei derselben Person oder Institution zu führen ist, kann sich jeder Elternteil eine eigene geeignete Stelle für ein Einzelgespräch aussuchen.« Einordnung: nicht modelliert: Bestimmtheit eines Mediationsauftrags.
-* § 110, OGH **RS0130949** (`ECLI:AT:OGH0002:2016:RS0130949`, 3Ob122/16m; 2016-09-22): »Voraussetzung der zwangsweisen Durchsetzung einer Anordnung nach § 110 AußStrG ist, dass diese hinreichend bestimmt und so klar und eindeutig formuliert ist, dass ihrer zwangsweisen Durchsetzung kein Hindernis entgegensteht.« Einordnung: berücksichtigt: die Regelung muss bestimmt genug sein (`durchsetzbar110`).
+* § 110, OGH **RS0130949** (`ECLI:AT:OGH0002:2016:RS0130949`, 3Ob122/16m; 2016-09-22): »Voraussetzung der zwangsweisen Durchsetzung einer Anordnung nach § 110 AußStrG ist, dass diese hinreichend bestimmt und so klar und eindeutig formuliert ist, dass ihrer zwangsweisen Durchsetzung kein Hindernis entgegensteht.« Einordnung: berücksichtigt: die Regelung muss bestimmt genug sein; steht fest, dass sie es nicht ist, ist die Durchsetzung ausgeschlossen (`durchsetzbar110`).
 * § 110, OGH **RS0129503** (`ECLI:AT:OGH0002:2014:RS0129503`, 6Ob113/14g; 2014-07-30): »Dass nach § 110 Abs 3 AußStrG iVm § 111a AußStrG das Gericht ganz allgemein von der Fortsetzung der Vollstreckung absehen kann, ohne dass es auf Änderungen seit der Titelentscheidung ankäme, steht der Rechtsprechung des Obersten Gerichtshofs zur Rückführungsentscheidung jedenfalls im Anwendungsbereich der Art 10, 11 Brüssel IIa-VO nicht entgegen. Diese steht vielmehr im Einklang mit der Rechtsprechung des EuGH, der im Zusammenhang mit Art 11 Abs 8 Brüssel IIa-VO von einer "erheblichen Änderung der das Wohl des Kindes betreffenden Umstände" spricht, die "gegebenenfalls zur Änderung der Entscheidung des zuständigen Gerichts über die Rückgabe des Kindes führen kann (EuGH C-211/10 PPU, Povse/Alpago).« Einordnung: nicht modelliert: Verhältnis zur Brüssel IIa-Verordnung.
 * § 110, OGH **RS0125726** (`ECLI:AT:OGH0002:2010:RS0125726`, 2Ob8/10f; 2010-02-17): »Zur Durchsetzung der Rückgabeentscheidung ist als ultima ratio auch die Anwendung von unmittelbarem Zwang, also letztlich die physische Abnahme des Kindes, möglich. Dabei soll bei der Entfernung des Minderjährigen aus seinem bisherigen Lebensbereich durch Kindesabnahme, da dies einen sehr massiven Eingriff in dessen persönliche Sphäre bedeutet, äußerst behutsam vorgegangen werden.« Einordnung: berücksichtigt nur als Anmerkung zum unmittelbaren Zwang.
 * § 111, OGH **RS0118260** (`ECLI:AT:OGH0002:2003:RS0118260`, 3Ob238/03a; 10Ob61/03y; 9Ob94/09b; 6Ob253/10i; 7Ob168/13a; 10Ob47/14f; 7Ob71/26f; 2026-06-24): »Nach § 185c AußStrG sind die Aufgaben und Befugnisse des Besuchsbegleiters vom Gericht "zumindest in den Grundzügen" festzusetzen. Die den Erfordernissen der Rechtssicherheit und Rechtsklarheit und Flexibilität Rechnung tragende Regelung ermöglicht es auch, Details wie die zeitliche Festsetzung des mit Besuchsbegleitung auszuübenden Besuchsrechts dem Besuchsbegleiter nach dessen Ressourcen zu überlassen. Die gerichtliche Anordnung, beiden Eltern werde aufgetragen, zur Umsetzung des dem Vater gerichtlich eingeräumten Besuchsrechts die Kontaktaufnahme in den Räumlichkeiten des Besuchscafé des Amtes für Jugend und Familie wahrzunehmen und dessen Anordnungen, insbesondere auch in Ansehung der Festsetzung der Besuchszeiten, Folge zu leisten, ist gesetzeskonform.« Einordnung: berücksichtigt: Aufgaben in den Grundzügen; Details kann der Begleiter bestimmen.
@@ -51,6 +51,11 @@ Abgefragt am 23. Dezember 2026, Justiz-Rechtssätze je Bestimmung (alle Treffer,
 * § 111, OGH **RS0133248** (`ECLI:AT:OGH0002:2020:RS0133248`, 4Ob78/20d; 2020-08-11): »Wenn ein Kontaktrecht ohne Besuchsbegleitung dem Kindeswohl besser entspricht als das gänzliche Unterbleiben des Kontakts, ist schon im Interesse des Kindes von einer obligatorischen Besuchsbegleitung abzusehen. Ist hingegen das Unterbleiben des persönlichen Kontakts aus der Sicht des Kindes günstiger als eine unbegleitete Kontaktrechtsausübung, so hat das Gericht die Ausübung des Kontaktrechts von einer Besuchsbegleitung abhängig zu machen.« Einordnung: berücksichtigt nur als Anmerkung (Abwägung, Wertung).
 
 Die übrigen Treffer betreffen andere Fragen oder das AußStrG 1854 (Verlassenschaft, Schätzung, Besuchsrecht vor 2005) und sind nach Gegenstand gelesen, nicht einschlägig: RS0007310, RS0007203, RS0007330, RS0119950, RS0106455, RS0120860, RS0047955, RS0007336, RS0125760, RS0128920, RS0127068, RS0048011, RS0125725, RS0005991, RS0124088, RS0116431, RS0133598, RS0007645, RS0105013, RS0007853, RS0007875, RS0007730.
+
+## Materialien
+
+ErläutRV 224 BlgNR XXII. GP, zu § 110 (gelesen am 23. Dezember 2026, parlament.gv.at, `XXII/I/224`, `fname_008727.pdf`):
+‚Der letzte Satz normiert, dass bei der Durchsetzung von Obsorgeentscheidungen – und nur bei diesen – auch (erforderlichenfalls sofort) die Anwendung angemessenen unmittelbaren Zwanges (also die körperliche Abnahme des Kindes) in Betracht kommt‘ und ‚Eine zwangsweise Durchsetzung einer Regelung des Rechts auf persönlichen Verkehr durch die Anwendung unmittelbaren Zwanges ist nicht vorgesehen.‘ Dazu zählt § 79 Abs 2 den unmittelbaren Zwang nicht auf (die Aufzählung dort ist allerdings beispielhaft). Deshalb ist unmittelbarer Zwang bei Kontaktregelungen ‚ausgeschlossen‘. Die Rückgabe nach dem HKÜ ist etwas anderes (RS0125726). `Durchsetzung.zwangsmittelZulaessig79` kennt ihn nicht als Zwangsmittel; ein ‚sonstiges‘ Mittel bleibt dort offen und ist keine Antwort auf diese Frage.
 
 ## Spannungen
 
@@ -66,7 +71,8 @@ Die übrigen Treffer betreffen andere Fragen oder das AußStrG 1854 (Verlassensc
 ## Annahmen
 
 * Bestimmtheit, Kindeswohlgefährdung und Angemessenheit sind Wertungen.
-* Für Kontaktregelungen erwähnt § 110 Abs 2 Satz 4 den unmittelbaren Zwang nicht; das Modell entscheidet nicht (‚nichtGeregelt‘), obwohl man den Satz auch als Gegenschluss lesen kann.
+* Für Kontaktregelungen erwähnt § 110 Abs 2 Satz 4 den unmittelbaren Zwang nicht; der Gegenschluss stützt sich auf die Materialien (oben).
+* Steht fest, dass der Zwang nicht angemessen oder die Regelung nicht bestimmt genug ist, ist das Ergebnis ‚ausgeschlossen‘ (RS0130949; RS0008614 für unverhältnismäßige Vollzugsmaßnahmen).
 
 ## Nicht modelliert
 
@@ -106,18 +112,22 @@ inductive Regelung110 where
   | kontakte
   deriving DecidableEq, Repr
 
-/-- **§ 110 Abs 1 (mit § 204 Abs 6):** Darf die Regelung zwangsweise durchgesetzt werden? Nur mit gerichtlicher Entscheidung, gerichtlichem Vergleich oder bei Obsorge mit Bestimmung vor dem Standesbeamten (Z 3). Die Regelung muss dafür hinreichend bestimmt sein (RS0130949, RS0126099). Kein Ergebnis, wenn die Durchsetzung bis 31. Dezember 2004 eingeleitet wurde.
+/-- **§ 110 Abs 1 (mit § 204 Abs 6):** Darf die Regelung zwangsweise durchgesetzt werden? Nur mit gerichtlicher Entscheidung, gerichtlichem Vergleich oder bei Obsorge mit Bestimmung vor dem Standesbeamten (Z 3). Die Regelung muss dafür hinreichend bestimmt sein (RS0130949, RS0126099); steht fest, dass sie es nicht ist, ausgeschlossen. Kein Ergebnis, wenn die Durchsetzung bis 31. Dezember 2004 eingeleitet wurde.
     * @key 20003047/p110/abs1/satz1
     * @key 20003047/p110/abs1/z1
     * @key 20003047/p110/abs1/z2
     * @key 20003047/p110/abs1/z3 -/
 def durchsetzbar110 (tag eingeleitet : Datum) (r : Regelung110) (t : Titel110) (hinreichendBestimmt : Wertung) : Option Ausgang :=
+  let bestimmt : Ausgang := match hinreichendBestimmt with
+    | .ja => .besteht
+    | .nein => .ausgeschlossen
+    | .offen => .offen
   if !anwendbar110 eingeleitet then none
   else nurGeltend 110 1 tag
     (match t with
      | .keiner => .ausgeschlossen
-     | .standesamtlicheObsorgebestimmung => if r == .obsorge then Ausgang.ausWertung hinreichendBestimmt else .ausgeschlossen
-     | _ => Ausgang.ausWertung hinreichendBestimmt)
+     | .standesamtlicheObsorgebestimmung => if r == .obsorge then bestimmt else .ausgeschlossen
+     | _ => bestimmt)
 
 /-- **§ 110 Abs 2 Satz 1:** Ist eine Vollstreckung nach der Exekutionsordnung möglich? Nein.
     * @key 20003047/p110/abs2/satz1 -/
@@ -144,14 +154,16 @@ inductive Organ110 where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- **§ 110 Abs 2 Satz 4 und Abs 4 Satz 2:** Darf unmittelbarer Zwang angewendet werden? Zur Durchsetzung einer Obsorgeregelung kann das Gericht ihn angemessen anwenden, und nur durch Gerichtsorgane (diese können Sicherheitsorgane beiziehen). Für Kontaktregelungen erwähnt Satz 4 ihn nicht; das Modell zieht keinen Umkehrschluss. Die Abnahme des Kindes geschieht äußerst behutsam, als letztes Mittel (RS0125726).
+/-- **§ 110 Abs 2 Satz 4 und Abs 4 Satz 2:** Darf unmittelbarer Zwang angewendet werden? Zur Durchsetzung einer Obsorgeregelung kann das Gericht ihn angemessen anwenden, und nur durch Gerichtsorgane (diese können Sicherheitsorgane beiziehen). Steht fest, dass er nicht angemessen ist, ausgeschlossen. Für Kontaktregelungen ausgeschlossen: Satz 4 nennt nur die Obsorge, und die ErläutRV 224 BlgNR XXII. GP sehen ihn dort nicht vor. Die Abnahme des Kindes geschieht äußerst behutsam, als letztes Mittel (RS0125726).
     * @key 20003047/p110/abs2/satz4
     * @key 20003047/p110/abs4/satz2 -/
 def unmittelbarerZwang110 (tag : Datum) (r : Regelung110) (o : Organ110) (angemessen : Wertung) : Option Ausgang :=
   nurGeltend 110 4 tag
     (match o with
      | .sonstige => .ausgeschlossen
-     | _ => match r with | .obsorge => Ausgang.ausWertung angemessen | .kontakte => .nichtGeregelt)
+     | _ => match r with
+       | .obsorge => (match angemessen with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen)
+       | .kontakte => .ausgeschlossen)
 
 /-- **§ 110 Abs 3:** Darf das Gericht von der Fortsetzung der Durchsetzung absehen (auch von Amts wegen)? Nur wenn und solange sie das Wohl des Kindes gefährdet. Zum Verhältnis zur Rechtsprechung, die auch Unverhältnismäßigkeit genügen lässt, siehe Spannungen.
     * @key 20003047/p110/abs3 -/
@@ -198,7 +210,8 @@ theorem ausstr_durchsetzung_titel :
     durchsetzbar110 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .obsorge .standesamtlicheObsorgebestimmung .ja = some .besteht ∧
     durchsetzbar110 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .kontakte .standesamtlicheObsorgebestimmung .ja = some .ausgeschlossen ∧
     durchsetzbar110 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .obsorge .keiner .ja = some .ausgeschlossen ∧
-    durchsetzbar110 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .obsorge .gerichtlicheEntscheidung .nein = some .nichtGeregelt ∧
+    durchsetzbar110 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .obsorge .gerichtlicheEntscheidung .nein = some .ausgeschlossen ∧
+    durchsetzbar110 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ .obsorge .gerichtlicheEntscheidung .offen = some .offen ∧
     durchsetzbar110 ⟨2026, 1, 1⟩ ⟨2004, 12, 31⟩ .obsorge .gerichtlicheEntscheidung .ja = none ∧
     durchsetzbar110 ⟨2013, 1, 31⟩ ⟨2010, 1, 1⟩ .obsorge .gerichtlicheEntscheidung .ja = none := by decide
 
@@ -213,7 +226,8 @@ theorem ausstr_durchsetzung_mittel :
 /-- § 110 Abs 2 bis 4: unmittelbarer Zwang nur durch Gerichtsorgane; Absehen nur bei Gefährdung; Unterstützung bei Obsorge. -/
 theorem ausstr_durchsetzung_zwang_und_absehen :
     unmittelbarerZwang110 ⟨2026, 1, 1⟩ .obsorge .gerichtsorgan .ja = some .besteht ∧ unmittelbarerZwang110 ⟨2026, 1, 1⟩ .obsorge .sicherheitsorganBeigezogen .ja = some .besteht ∧
-    unmittelbarerZwang110 ⟨2026, 1, 1⟩ .obsorge .sonstige .ja = some .ausgeschlossen ∧ unmittelbarerZwang110 ⟨2026, 1, 1⟩ .kontakte .gerichtsorgan .ja = some .nichtGeregelt ∧
+    unmittelbarerZwang110 ⟨2026, 1, 1⟩ .obsorge .sonstige .ja = some .ausgeschlossen ∧ unmittelbarerZwang110 ⟨2026, 1, 1⟩ .kontakte .gerichtsorgan .ja = some .ausgeschlossen ∧
+    unmittelbarerZwang110 ⟨2026, 1, 1⟩ .obsorge .gerichtsorgan .nein = some .ausgeschlossen ∧ unmittelbarerZwang110 ⟨2026, 1, 1⟩ .obsorge .gerichtsorgan .offen = some .offen ∧
     absehenVonDurchsetzung110 ⟨2026, 1, 1⟩ .ja = some .besteht ∧ absehenVonDurchsetzung110 ⟨2026, 1, 1⟩ .nein = some .ausgeschlossen ∧
     absehenVonDurchsetzung110 ⟨2026, 1, 1⟩ .offen = some .offen ∧ unterstuetzungErsuchen110 ⟨2026, 1, 1⟩ .obsorge .ja = some .besteht ∧
     unterstuetzungErsuchen110 ⟨2026, 1, 1⟩ .kontakte .ja = some .nichtGeregelt ∧ unterstuetzungErsuchen110 ⟨2017, 4, 25⟩ .obsorge .ja = none := by decide

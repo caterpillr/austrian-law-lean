@@ -65,6 +65,9 @@ gelten auch bei „frei“ weiter. Schutzzonen und Ortsbild sind keine Rechenwer
 
 ## Nicht modelliert
 
+* Steiermark: Das vereinfachte Verfahren setzt die Zustimmung der angrenzenden Grundstückseigentümer voraus, auch
+  jener, die nur durch ein schmales Grundstück bis zu 6 m Breite getrennt sind (§ 33 Abs 2 Z 1 und Abs 5 Stmk. BauG); ein
+  Gartenhaus im Bauland mit höchstens 40 m² und mehr als 5,0 m Firsthöhe bleibt ohne Antwort.
 * Alles, was in den Dateiköpfen der Länder steht (Schutzzonen außer in Wien, Niederösterreich und
   Salzburg, Ortsbild, Wohnnutzung, mehrere Vorhaben je Wohnung, Verordnungen der Gemeinden).
 * Strafen und Folgen eines Schwarzbaus, Nachbarrechte, Fristen der Anzeigeverfahren, Bauführerpflichten.

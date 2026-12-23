@@ -39,16 +39,21 @@ theorem frage_urlaub_nach_25_jahren :
 /-- **Frage:** Mein Urlaubsjahr in einem Landwirtschaftsbetrieb endete am 31. Dezember 2026, danach war ich zwölf Monate in Karenz. Kann
     mein restlicher Urlaub wegen der Karenz früher verjähren als ohne sie?
     **Antwort:** Nein. Die Frist von zwei Jahren ab dem Ende des Urlaubsjahres „verlängert sich bei Inanspruchnahme einer Karenz gemäß den §§ 35
-    bis 39 um den Zeitraum der Karenz“ (§ 100 Abs 7 LAG). Im Modell gilt für jedes gültige Ende des Urlaubsjahres ab 2000 und jeden gültigen Stichtag: Ist der
-    Anspruch mit Karenz verjährt, dann auch ohne (`LAG.Urlaub.karenz_nie_frueher`). Hier: ohne Karenz am 1. Jänner 2029 verjährt, mit zwölf
-    Monaten Karenz am 31. Dezember 2029 noch nicht, erst am 1. Jänner 2030. Annahme: Karenz in ganzen Monaten, Frist bis zum Tag gleicher Benennung (Lesart des Moduls); ob die
-    Verjährung bei fehlendem Hinweis des Betriebs überhaupt eintritt, sagt das Modell nicht (Kopf von `LAG.Urlaub`). -/
+    bis 39 um den Zeitraum der Karenz“ (§ 100 Abs 7 LAG). Im Modell gilt für jedes gültige Ende des Urlaubsjahres ab 2000 und jeden gültigen Stichtag: Ist die
+    Frist mit Karenz abgelaufen, dann auch ohne. Hier: Ohne Karenz endet die Frist am Sonntag, 31. Dezember 2028; wegen Neujahr
+    genügt die Klage am 2. Jänner 2029, am 3. Jänner ist der Anspruch verjährt. Mit zwölf Monaten Karenz ist er am 31. Dezember 2029 noch nicht verjährt, erst am 1. Jänner 2030.
+    Das gilt, wenn der Betrieb zum Verbrauch aufgefordert und auf die Verjährung hingewiesen hat; hat er das nie getan, ist nach dem Ende der Frist offen, ob der Urlaub verjährt ist, weil die
+    Gerichte das für die Landarbeit noch nicht entschieden haben. Nicht entschieden ist auch, ob beim Urlaub ein freier letzter Tag die Frist verlängert: Wer sichergehen will, klagt vorher. -/
 theorem frage_urlaub_verjaehrung_karenz (stichtag : Datum) (hs : stichtag.gueltig = true)
-    (h : LAG.Urlaub.verjaehrt ⟨2026, 12, 31⟩ stichtag 12 = true) :
-    LAG.Urlaub.verjaehrt ⟨2026, 12, 31⟩ stichtag 0 = true ∧
-    LAG.Urlaub.verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 0 = true ∧ LAG.Urlaub.verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 12 = false ∧
-    LAG.Urlaub.verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 12, 31⟩ 12 = false ∧ LAG.Urlaub.verjaehrt ⟨2026, 12, 31⟩ ⟨2030, 1, 1⟩ 12 = true :=
-  ⟨LAG.Urlaub.karenz_nie_frueher _ _ 0 12 (by decide) (by decide) (by decide) hs h, by decide, by decide, by decide, by decide⟩
+    (h : LAG.Urlaub.rechnerischAbgelaufen ⟨2026, 12, 31⟩ stichtag 12 = true) :
+    LAG.Urlaub.rechnerischAbgelaufen ⟨2026, 12, 31⟩ stichtag 0 = true ∧
+    LAG.Urlaub.verjaehrt (Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 2⟩ none false true = .nein ∧
+    LAG.Urlaub.verjaehrt (Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 3⟩ none false true = .ja ∧
+    LAG.Urlaub.verjaehrt (Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 3⟩ none false false = .offen ∧
+    LAG.Urlaub.verjaehrt (Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 12, 31⟩ (some ⟨12, false, 365, none⟩) false true = .nein ∧
+    LAG.Urlaub.verjaehrt (Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2030, 1, 1⟩ (some ⟨12, false, 365, none⟩) false true = .ja :=
+  ⟨LAG.Urlaub.karenz_nie_frueher _ _ 0 12 (by decide) (by decide) (by decide) hs h, by decide +kernel, by decide +kernel, by decide +kernel,
+    by decide +kernel, by decide +kernel⟩
 
 /-! ## Kündigung -/
 

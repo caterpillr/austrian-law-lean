@@ -105,7 +105,10 @@ Zitate:
   Methoden „nicht möglich“. Das sind Sätze des VwGH zu Verwaltungsgesetzen; die Regel für alle Bereiche ist **Modellentscheidung**. Der OGH
   sagt nur, der Vorrang der Wortauslegung vor der subjektiv-historischen gelte nur, wo die objektiv-teleologischen Kriterien keine oder
   widersprüchliche Ergebnisse liefern (RS0008765, RS0109735), und dass bei der wörtlichen Auslegung nicht stehenzubleiben ist, wenn Bestimmungen
-  sinnlos blieben (RS0010053); ob das mit dem VwGH-Satz zusammenpasst, ist nicht entschieden. Ob ein Wortlaut eindeutig ist, ist Parameter.
+  sinnlos blieben (RS0010053). Der OGH sagt außerdem, selbst der eindeutige Gesetzeswortlaut sei keine unübersteigbare Grenze juristischer
+  Argumentation (RS0008765, mit einer Ausnahme im Beisatz T2), andererseits nach RS0031382, Auslegung brauche es nur bei mehrdeutigen,
+  mißverständlichen oder unvollständigen Bestimmungen; siehe
+  `ABGB.AuslegungWortlaut` (Issue #399). Ob ein Wortlaut eindeutig ist, ist Parameter.
 * **Die Stufenfolge des § 7 ist eine Vorrangfolge** (`stufe1_geht_vor`, `stufe2_nur_nach_stufe1`, `offen_gdw`, `stufenfolge_hat_beleg`): Eine
   spätere Stufe wird nur befragt, wenn die frühere nichts entscheidet; entscheidet keine, ist der Ausgang offen und nicht „kein Anspruch“.
 * **Die Gefestigtheit einer Methode ist eine Schwelle** (`wortsinn_schwelle`, `groessenschluss_nur_einzelentscheidungen`): Der Wortsinn ist
@@ -124,8 +127,8 @@ Zitate:
 * Die Rechtssätze zum Kollektivvertrag, zu Betriebsvereinbarungen, Bescheiden, Vereinsstatuten und Allgemeinen Vertragsbedingungen
   (Auslegung nach §§ 6, 7 ABGB oder nach den Regeln für Gesetze): gelesen, aber hier nicht modelliert; sie betreffen die Frage, **was** nach
   §§ 6, 7 ausgelegt wird, nicht die Methoden.
-* Die Bedingungen, unter denen der Vorrang des Wortlauts weicht (RS0008765: offenbare Wertungswidersprüche; RS0008768: klarer Wortlaut und
-  Materialien stimmen überein), sind nur als Rechtssatzwert (`rs0008765`) und im Docstring da, nicht als Regel des Entscheidungsverfahrens;
+* Die Bedingungen, unter denen der Vorrang des Wortlauts weicht (RS0008765: offenbare Wertungswidersprüche; RS0008768: bei einem relativ jungen Gesetz klarer Wortlaut und
+  Übereinstimmung mit den Materialien), sind nur als Rechtssatzwert (`rs0008765`) und im Docstring da, nicht als Regel des Entscheidungsverfahrens;
   als Regel ist nur der VwGH-Satz zum eindeutigen Wortlaut modelliert (`zulaessige`).
 * Ob die Gerichte des öffentlichen Rechts weitere Methoden (etwa die Auslegung im Lichte von Grundrechten) anwenden: nicht abgefragt.
 * Ob zwei Rechtssätze mit gleicher Aussage ihre Entscheidungszahlen addieren: bewusst nicht (`Grundlagen.Rechtssatz`).
@@ -952,7 +955,10 @@ def Methode.wortlautgruppe : Methode → Bool
 /-- Die zulässigen Argumente: Ist der Wortlaut eindeutig (Parameter), zählen nur Argumente der Wortlautgruppe, denn „besteht für eine
     weitergehende Interpretation nach anderen Methoden grundsätzlich kein Raum mehr“ (VwGH, ECLI:AT:VWGH:2022:RO2018080001.J03, 1 Entscheidung;
     ebenso ECLI:AT:VWGH:2025:RA2024010068.L01, 2). Ist er nicht eindeutig, zählen alle. **Modellentscheidung:** Die Rechtssätze sind solche des VwGH
-    zu Verwaltungsgesetzen und sagen „grundsätzlich“; das Modell macht daraus eine Regel ohne Ausnahme für jeden Bereich. Die Wortlautgruppe
+    zu Verwaltungsgesetzen und sagen „grundsätzlich“; das Modell macht daraus eine Regel ohne Ausnahme für jeden Bereich. Beim OGH sind die
+    Rechtssätze dazu nicht einheitlich (`ABGB.AuslegungWortlaut`, RS0031382 gegen RS0008788); für eine Bestimmung, die wörtlich ohne
+    Anwendungsgebiet bliebe, schließt `ABGB.AuslegungWortlaut.korrekturAusgeschlossen` nach RS0010053 die Korrektur nicht aus, diese Regel
+    aber lässt nur Wortsinn und Zusammenhang gelten. Die Wortlautgruppe
     (Wortsinn und Zusammenhang) folgt dem VwGH-Satz zum Vorrang der Wortinterpretation „in Verbindung mit der grammatikalischen und der
     systematischen Auslegung“. -/
 def zulaessige {L : Type} (eindeutig : Bool) (args : List (Argument L)) : List (Argument L) :=

@@ -324,7 +324,7 @@ def standAb (beginn tag : Datum) : Stand :=
   else if tag.lt beginn then .fruehereFassung
   else .geltendeFassung
 
-/-- Der Stand eines Absatzes am Anknüpfungstag. Regel (§ 199 Abs 1 Satz 2): Das Gesetz gilt auch für Verfahren, die vorher anhängig waren; maßgeblich ist dann der
+/-- Der Stand eines Absatzes am Anknüpfungstag. § 102 Abs 1, 2 und 4 gelten schon vor dem Gesetz (§ 204 Abs 4, `auskunftAb102`). Regel (§ 199 Abs 1 Satz 2): Das Gesetz gilt auch für Verfahren, die vorher anhängig waren; maßgeblich ist dann der
     Tag der Verfahrenshandlung. Abweichend nach § 203: § 6 das Datum der angefochtenen Entscheidung (Abs 1), § 7 Abs 1 das Datum der Entscheidung über den Antrag
     (Abs 2), § 11 das Einlangen des Antrags (Abs 3), § 24 Abs 3 das Datum der bekannt zu machenden Entscheidung (Abs 4), §§ 25 bis 28 der Eintritt des Umstands, der
     den Stillstand auslöst (Abs 5); §§ 43 und 44 das Datum der Entscheidung erster Instanz (Abs 6), §§ 45 bis 51 und 53 bis 71 ebenso (Abs 7; § 52 ab Inkrafttreten), §§ 72 bis 77 das Datum der Entscheidung erster
@@ -344,7 +344,9 @@ def standAb (beginn tag : Datum) : Stand :=
     * @key 20003047/p207h/t1/satz3
     * @key 20003047/p207k/abs1
     * @key 20003047/p207q/t1 -/
-def stand (paragraph absatz : Nat) (tag : Datum) : Stand := standAb (fassungAb paragraph absatz) tag
+def stand (paragraph absatz : Nat) (tag : Datum) : Stand :=
+  if paragraph == 102 && (absatz == 1 || absatz == 2 || absatz == 4) && !tag.lt auskunftAb102 then .geltendeFassung
+  else standAb (fassungAb paragraph absatz) tag
 
 /-- Ein Ergebnis nur, wenn am Anknüpfungstag der Wortlaut mit Beginn `beginn` gilt. -/
 def nurAb {α : Type} (beginn tag : Datum) (ergebnis : α) : Option α :=
@@ -440,6 +442,8 @@ theorem stand_ausstrg_grenzen_paket4 :
     stand 101 1 ⟨2013, 1, 31⟩ = .fruehereFassung ∧ stand 101 1 ⟨2013, 2, 1⟩ = .geltendeFassung ∧ stand 101 5 ⟨2006, 1, 13⟩ = .fruehereFassung ∧
     stand 101 5 ⟨2006, 1, 14⟩ = .geltendeFassung ∧ stand 101 2 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
     stand 102 3 ⟨2018, 6, 30⟩ = .fruehereFassung ∧ stand 102 3 ⟨2018, 7, 1⟩ = .geltendeFassung ∧
+    stand 102 1 ⟨2003, 12, 12⟩ = .altesRecht ∧ stand 102 1 ⟨2003, 12, 13⟩ = .geltendeFassung ∧ stand 102 2 ⟨2004, 6, 1⟩ = .geltendeFassung ∧
+    stand 102 4 ⟨2004, 6, 1⟩ = .geltendeFassung ∧ stand 102 3 ⟨2004, 6, 1⟩ = .altesRecht ∧
     stand 104 1 ⟨2013, 1, 31⟩ = .fruehereFassung ∧ stand 104 1 ⟨2013, 2, 1⟩ = .geltendeFassung ∧ stand 104 2 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
     stand 105 1 ⟨2017, 4, 25⟩ = .fruehereFassung ∧ stand 105 1 ⟨2017, 4, 26⟩ = .geltendeFassung ∧ stand 106 1 ⟨2017, 4, 25⟩ = .fruehereFassung ∧
     stand 107 1 ⟨2023, 7, 13⟩ = .fruehereFassung ∧ stand 107 1 ⟨2023, 7, 14⟩ = .geltendeFassung ∧

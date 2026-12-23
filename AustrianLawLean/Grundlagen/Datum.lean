@@ -617,7 +617,7 @@ theorem ofTag_toTag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr
 
 /-- **Gegenrichtung von `toTag_lt`:** Hat `a` eine kleinere Tageszahl als `b` (beide gültig, `b` ab 2000), so liegt
     `a` kalendarisch vor `b`. Damit lassen sich Aussagen über Tageszahlen (etwa die Länge von Fristen) in Aussagen
-    über `lt` übersetzen (verwendet in `LAG.Urlaub.verjaehrt_iff`). -/
+    über `lt` übersetzen (verwendet in `LAG.Urlaub.rechnerisch_abgelaufen_gdw`). -/
 theorem lt_of_toTag_lt (a b : Datum) (ha : a.gueltig = true) (hb : b.gueltig = true) (hb2 : 2000 ≤ b.jahr)
     (h : toTag a < toTag b) : lt a b = true := by
   rcases Nat.lt_trichotomy a.schluessel b.schluessel with hlt | heq | hgt

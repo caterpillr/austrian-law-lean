@@ -99,21 +99,36 @@ theorem gartenhaus_kleiner_nicht_strenger (land : Bundesland) :
     Bauordnung.GartenhausMonoton.rang (Bauordnung.verfahren land (.gartenhaus (qm 6) 220 250 true) Lage.hausgarten) ≤
       Bauordnung.GartenhausMonoton.rang (Bauordnung.verfahren land Bauordnung.gartenhaus10 Lage.hausgarten) :=
   Bauordnung.GartenhausMonoton.kleiner_nie_strenger land (qm 10) 250 300 (qm 6) 220 250 true Lage.hausgarten
-    (by simp [qm]) (by omega) (by omega) rfl
+    (by simp [qm]) (by omega) (by omega) rfl (by intros; omega)
 
 open Grundlagen Grundlagen.Bauen in
 /-- **Frage:** In der Steiermark liegt mein Gartenhaus mit 40 m² im Bauland, aber die Abstandsflächen
     sind nicht eingehalten. Sagt das Modell, dass es dann weniger streng behandelt wird als ein
     Gartenhaus mit 41 m²?
-    **Antwort:** Offen: das Modell sagt es nicht. Es kennt für das 41-m²-Häuschen die vereinfachte Baubewilligung, für das
+    **Antwort:** Offen: das Modell vergleicht die beiden nicht. Das 41-m²-Häuschen ist kein Nebengebäude mehr und
+    braucht die Baubewilligung (§ 4 Z 47, § 19 Z 1 Stmk. BauG). Für das
     40-m²-Häuschen ohne eingehaltene Abstandsflächen aber keine Antwort (`none`;
-    `StmkBauG.meldung` gibt die Mitteilung nur bei eingehaltenen Abstandsflächen). Das ist eine Lücke
-    des Modells, kein Satz des Gesetzes; deshalb verlangt `kleiner_nie_strenger` eingehaltene Abstandsflächen. -/
+    `StmkBauG.meldung` gibt die Mitteilung nur bei eingehaltenen Abstandsflächen). Auf die heutige Meldung übertragen
+    (VwGH 2003/06/0064) wäre die Hütte vorschriftswidrig. Ob die Behörde einen geringeren Abstand zulassen kann
+    (§ 13 Abs 8 und 10 Stmk. BauG) und wie das abläuft, rechnet das Modell nicht: Vor dem Bau bei der Baubehörde
+    (Gemeinde) fragen. -/
 theorem gartenhaus_stmk_abstandsflaechen_offen :
     StmkBauG.verfahren (.gartenhaus (qm 40) 250 300 true)
         { Lage.hausgarten with abstandsflaechenEingehalten := false } = none ∧
     StmkBauG.verfahren (.gartenhaus (qm 41) 250 300 true)
-        { Lage.hausgarten with abstandsflaechenEingehalten := false } = some .bewilligungVereinfacht := by
+        { Lage.hausgarten with abstandsflaechenEingehalten := false } = some .bewilligung := by
+  decide
+
+open Grundlagen Grundlagen.Bauen in
+/-- **Frage:** In der Steiermark will ich im Bauland ein Gartenhaus mit 10 m² bauen, der First ist 5,50 m hoch. Reicht
+    die Meldung an die Gemeinde?
+    **Antwort:** Offen. Über 5,0 m Firsthöhe ist es kein Nebengebäude mehr (§ 4 Z 47 Stmk. BauG). Ob es trotzdem als
+    vergleichbare kleine Anlage nur zu melden ist (§ 21 Abs 1 Z 3), beurteilt das Modell nicht. Vor dem Bau bei der
+    Baubehörde (Gemeinde) fragen oder mit höchstens 5,0 m First planen; bei 5,0 m reicht die Meldung, wenn auch die
+    übrigen Merkmale erfüllt sind (eingeschoßig, ebenerdig, unbewohnbar, Abstände eingehalten). -/
+theorem gartenhaus_stmk_first_ueber_fuenf_offen :
+    StmkBauG.verfahren (.gartenhaus (qm 10) 550 400 true) Lage.hausgarten = none ∧
+    StmkBauG.verfahren (.gartenhaus (qm 10) 500 400 true) Lage.hausgarten = some .mitteilung := by
   decide
 
 /-! ## Schwimmbecken und Carport: kleiner ist nie strenger -/
@@ -139,7 +154,8 @@ open Grundlagen Grundlagen.Bauen in
 /-- **Frage:** In der Steiermark ist mein Carport mit 40 m² bei eingehaltenen Abstandsflächen mitteilungspflichtig
     (`StmkBauG.carport_einfriedung_randfaelle`).
     Wenn die Abstandsflächen nicht eingehalten sind (Hausgarten, Höhe 2,50 m, keine Schutzzone): Sagt das Modell, dass ein Carport mit 40 m² dann weniger streng behandelt wird als einer mit 41 m²?
-    **Antwort:** Offen: das Modell sagt es nicht. Für 41 m² kennt es die vereinfachte Baubewilligung, für 40 m²
+    **Antwort:** Offen: das Modell sagt es nicht. Für 41 m² kennt es die vereinfachte Baubewilligung (bei Zustimmung der angrenzenden Grundstückseigentümer,
+    § 33 Abs 2 Z 1 und Abs 5 Stmk BauG; ohne sie gilt das ordentliche Verfahren), für 40 m²
     ohne eingehaltene Abstandsflächen keine Antwort (`none`, `StmkBauG.meldung`). Das ist eine Lücke des Modells, kein Satz des
     Gesetzes; deshalb verlangt `carport_kleiner_nie_strenger` eingehaltene Abstandsflächen. -/
 theorem steiermark_carport_ohne_abstand_offen :

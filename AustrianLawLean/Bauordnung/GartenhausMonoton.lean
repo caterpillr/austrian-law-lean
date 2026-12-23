@@ -14,7 +14,7 @@ Köpfen der neun Querschnitte (`WrBO.Querschnitt`, `NOeBO.Querschnitt`, `OoeBauO
 `KBO.Querschnitt`, `BgldBauG.Querschnitt`); bewiesen wird eine Eigenschaft ihrer Modelle, nicht des
 Gesetzes selbst.
 
-Fassung: wie in den neun Querschnitten (RIS, Landesrecht, geltende Fassung am 4. Dezember 2026). Die Dokumentnummern der Bestimmungen zum Gartenhaus
+Fassung: wie in den neun Querschnitten (RIS, Landesrecht, geltende Fassung am 4. Dezember 2026; Steiermark und Burgenland am 23. Dezember 2026). Die Dokumentnummern der Bestimmungen zum Gartenhaus
 (Wien § 62a `LWI40018196`, Niederösterreich §§ 15 und 17 `LNO40085453` und `LNO40085455`, Oberösterreich §§ 25 und 26 `LOO40025038` und `LOO40025040`,
 Salzburg § 2 `LSB40029650`, Steiermark § 21 `LST40035841`, Tirol § 28 `LTI40055071`, Vorarlberg § 19 `LVB40009319`, Kärnten § 7 `LKT40020954`,
 Burgenland § 16 `LBG40020734`) waren am 13. Dezember 2026 unverändert.
@@ -36,20 +36,27 @@ Häuschen `none` hat (Burgenland über 20 m²), sagt `kleiner_nie_strenger` dahe
 * **Kleiner ist nie strenger (`kleiner_nie_strenger`), wo das Modell das größere Häuschen kennt:** Für jedes Land, jede Grundfläche, Höhe und längste
   Seite und jedes kleinere oder gleich große Häuschen mit denselben Umständen (`Lage`, Zugänglichkeit)
   ist die Antwort des Modells für das kleinere Häuschen nicht strenger als für das größere. Voraussetzung
-  ist, dass die Abstandsflächen eingehalten werden (die Annahme von `Lage.hausgarten`, siehe unten).
+  ist, dass die Abstandsflächen eingehalten werden (die Annahme von `Lage.hausgarten`, siehe unten). Eine zweite
+  Voraussetzung gilt nur in der Steiermark im Bauland ohne Schutzzone: Ist das kleinere Häuschen höchstens 40 m²
+  groß und über 5,0 m hoch (`StmkBauG.hoeheUngeklaert`), muss auch das größere höchstens 40 m² groß sein, denn
+  sonst hat das größere eine Antwort (Baubewilligung) und das kleinere keine (`hoehe_voraussetzung`).
   `Bauordnung.gartenhaus_10qm_nie_bewilligung` zeigt dagegen nur, dass ein einziges Häuschen (10 m²) nirgends eine Bewilligung braucht; die Monotonie hier
   sagt nichts darüber, ob ein bestimmtes Häuschen bewilligungsfrei ist (ein 13-m²-Häuschen in Wien ist es nicht).
 * **Wo das Modell das größere Häuschen kennt, kennt es das kleinere (`kleiner_bleibt_modelliert`):**
   Hat das größere Häuschen eine Antwort (`some`), hat auch das kleinere eine. Die Lücken (`none`) der
   Länder hängen von Widmung, Schutzzone und Angebautsein ab oder liegen oberhalb einer Größe; das ändert
-  sich beim Verkleinern nicht zum Nachteil.
+  sich beim Verkleinern nicht zum Nachteil. Ausnahme ist die hohe kleine Hütte in der Steiermark (zweite
+  Voraussetzung).
 * **Die Voraussetzung ist in der Steiermark nötig (`abstandsflaechen_voraussetzung`, Gegenbeispiel dort; ob sie in den übrigen Ländern
   entbehrlich wäre, beweist das Modul nicht, sie steht im Satz für alle Länder):** Steiermark: Ein Gartenhaus mit
-  41 m² ist dort im vereinfachten Verfahren zu bewilligen; ein Häuschen mit 40 m² wäre mitteilungspflichtig,
+  41 m² ist dort kein Nebengebäude mehr und baubewilligungspflichtig; ein Häuschen mit 40 m² wäre mitteilungspflichtig,
   aber nur, wenn die Abstandsflächen eingehalten werden. Sonst weiß das Modell für das kleinere
-  Häuschen keine Antwort (`none`), für das größere weiter die vereinfachte Bewilligung: Das ist keine
-  Aussage des Gesetzes, sondern eine Lücke des Modells (`StmkBauG.meldung`). Ohne die Voraussetzung ist
-  die Aussage also falsch.
+  Häuschen keine Antwort (`none`), für das größere weiter die Bewilligung: Das ist keine
+  Aussage des Gesetzes, sondern eine Lücke des Modells (`StmkBauG.meldung`). Auf die heutige Meldung übertragen
+  (VwGH 2003/06/0064, Anwendung) wäre die bloß gemeldete Hütte vorschriftswidrig
+  (`StmkBauG.meldungVerletztAbstandFestgestellt`); ob die Behörde einen geringeren Abstand zulassen kann und wie das
+  abläuft, rechnet das Modell nicht. Ohne die Voraussetzung ist die Aussage also falsch. Das vereinfachte Verfahren
+  setzt außerdem die Zustimmung der angrenzenden Grundstückseigentümer voraus (§ 33 Abs 2 Z 1 und Abs 5 Stmk. BauG).
 * **Die Ordnung ist echt (`strenger_beispiel`):** An drei Grenzen (Wien, Salzburg, Kärnten) wird das
   Häuschen mit einem Quadratdezimeter (Salzburg: einem Zentimeter längste Seite) mehr strenger; im Burgenland
   wird es über 20 m² nicht strenger, sondern `none`. Die Sätze selbst vergleichen nur den Rang (`strenger_beispiel`: `rang kleiner < rang größer`); die
@@ -115,9 +122,12 @@ theorem rang_ite (c : Prop) [Decidable c] (a b : Option Verfahren) :
     (`f' ≤ f`), Höhe (`h' ≤ h`) und längster Seite (`s' ≤ s`) wird bei derselben `Lage` (Abstandsflächen
     eingehalten) und gleicher Zugänglichkeit `d` in keinem Land strenger behandelt als das größere; das
     Modell hat für das kleinere Häuschen mindestens dann eine Antwort, wenn es eine für das größere hat.
-    Die Strenge ist die Lesart `strenge`; `rang` zählt `none` als größten Wert. -/
+    Die Strenge ist die Lesart `strenge`; `rang` zählt `none` als größten Wert. `hst` ist nur in der Steiermark im
+    Bauland ohne Schutzzone bei einem kleinen, über 5,0 m hohen Häuschen nötig (`hoehe_voraussetzung`). -/
 theorem kleiner_nie_strenger (land : Bundesland) (f h s f' h' s' : Nat) (d : Bool) (l : Lage)
-    (hf : f' ≤ f) (hh : h' ≤ h) (hs : s' ≤ s) (habst : l.abstandsflaechenEingehalten = true) :
+    (hf : f' ≤ f) (hh : h' ≤ h) (hs : s' ≤ s) (habst : l.abstandsflaechenEingehalten = true)
+    (hst : land = .steiermark → l.widmung.istBauland = true → l.schutzzone = false → 500 < h' →
+      f' ≤ qm 40 → f ≤ qm 40) :
     rang (verfahren land (.gartenhaus f' h' s' d) l) ≤ rang (verfahren land (.gartenhaus f h s d) l) := by
   cases land <;>
   simp only [verfahren, BgldBauG.verfahren, KBO.verfahren, NOeBO.verfahren, OoeBauO.verfahren,
@@ -136,9 +146,11 @@ theorem kleiner_nie_strenger (land : Bundesland) (f h s f' h' s' : Nat) (d : Boo
     (gleiche Voraussetzungen wie `kleiner_nie_strenger`). -/
 theorem kleiner_bleibt_modelliert (land : Bundesland) (f h s f' h' s' : Nat) (d : Bool) (l : Lage)
     (hf : f' ≤ f) (hh : h' ≤ h) (hs : s' ≤ s) (habst : l.abstandsflaechenEingehalten = true)
+    (hst : land = .steiermark → l.widmung.istBauland = true → l.schutzzone = false → 500 < h' →
+      f' ≤ qm 40 → f ≤ qm 40)
     (r : Verfahren) (hr : verfahren land (.gartenhaus f h s d) l = some r) :
     ∃ r', verfahren land (.gartenhaus f' h' s' d) l = some r' ∧ strenge r' ≤ strenge r := by
-  have h1 := kleiner_nie_strenger land f h s f' h' s' d l hf hh hs habst
+  have h1 := kleiner_nie_strenger land f h s f' h' s' d l hf hh hs habst hst
   rw [hr, rang_some] at h1
   cases h2 : verfahren land (.gartenhaus f' h' s' d) l with
   | none =>
@@ -153,7 +165,7 @@ example (land : Bundesland) :
     rang (verfahren land (.gartenhaus (qm 6) 220 250 true) Lage.hausgarten) ≤
       rang (verfahren land gartenhaus10 Lage.hausgarten) :=
   kleiner_nie_strenger land (qm 10) 250 300 (qm 6) 220 250 true Lage.hausgarten
-    (by simp [qm]) (by omega) (by omega) rfl
+    (by simp [qm]) (by omega) (by omega) rfl (by intros; omega)
 
 /-- Beispiel zu `kleiner_bleibt_modelliert`: Das 10-m²-Gartenhaus hat in jedem Land eine Antwort
     (`Bauordnung.gartenhaus_alle_laender_erfasst`), also auch jedes kleinere Häuschen im Hausgarten. -/
@@ -165,18 +177,25 @@ example (land : Bundesland) (f h s : Nat) (hf : f ≤ qm 10) (hh : h ≤ 250) (h
     simp [h10] at this
   | some r =>
     obtain ⟨r', hr, -⟩ := kleiner_bleibt_modelliert land (qm 10) 250 300 f h s true Lage.hausgarten
-      hf hh hs rfl r h10
+      hf hh hs rfl (by intros; omega) r h10
     simp [hr]
 
 /-- Die Voraussetzung `habst` ist nötig: Steiermark, Gartenhaus im Hausgarten ohne eingehaltene
-    Abstandsflächen. Das größere Häuschen (41 m²) hat die vereinfachte Bewilligung, für das kleinere
+    Abstandsflächen. Das größere Häuschen (41 m²) braucht die Baubewilligung, für das kleinere
     (40 m²) kennt das Modell keine Antwort (`StmkBauG.meldung`: nur bei eingehaltenen Abstandsflächen).
     Das ist eine Lücke des Modells (`none`), keine Aussage des Gesetzes. -/
 theorem abstandsflaechen_voraussetzung :
     verfahren .steiermark (.gartenhaus (qm 41) 250 300 true)
-        { Lage.hausgarten with abstandsflaechenEingehalten := false } = some .bewilligungVereinfacht ∧
+        { Lage.hausgarten with abstandsflaechenEingehalten := false } = some .bewilligung ∧
     verfahren .steiermark (.gartenhaus (qm 40) 250 300 true)
         { Lage.hausgarten with abstandsflaechenEingehalten := false } = none := by
+  decide
+
+/-- Die zweite Voraussetzung ist nötig: Steiermark, Gartenhaus im Hausgarten mit 5,01 m First. 41 m² braucht die
+    Baubewilligung, für 40 m² hat das Modell keine Antwort (`StmkBauG.hoeheUngeklaert`). -/
+theorem hoehe_voraussetzung :
+    verfahren .steiermark (.gartenhaus (qm 41) 501 300 true) Lage.hausgarten = some .bewilligung ∧
+    verfahren .steiermark (.gartenhaus (qm 40) 501 300 true) Lage.hausgarten = none := by
   decide
 
 /-- Die Ordnung ist echt: An drei Grenzen wird das Häuschen mit einem Quadratdezimeter oder Zentimeter

@@ -857,12 +857,12 @@ def urlaubRichtlinie : Sachlage :=
     Verfall); über Art 31 Abs 2 GRC dagegen schon, wenn keine konforme Auslegung möglich ist (Rn 74, 75, 81). Für die
     Verjährung nennt C-120/21 (Tenor) beide Bestimmungen gemeinsam. Wie der OGH in 8 ObA 23/23z zu seinem Ergebnis kam, sagt der
     Entscheidungstext nicht (Rz 10 bis 15 geprüft; Rz 15 nennt nur Art 7 Abs 1 der Richtlinie); siehe die Spannungen. Die
-    dritte Gleichung (`vorjahreWerktageUnion`) ist eine Rechnung des anderen Moduls und hängt nicht am Weg. Das Modul `UrlG.Ersatzleistung`
+    dritte Gleichung (`vorjahreWerktageUnion`: Rest aus dem Urlaubsjahr bis 30. 9. 2024, Ende des Arbeitsverhältnisses am 31. 3. 2027, kein Hinweis) ist eine Rechnung des anderen Moduls und hängt nicht am Weg. Das Modul `UrlG.Ersatzleistung`
     rechnet mit dem Ergebnis (`vorjahreWerktageUnion`), nicht mit dem Weg. -/
 theorem urlaub_richtlinie_oder_charta :
     ergebnis urlaubRichtlinie = .nationalesRechtBleibt ∧
     chartaErgebnis true true urlaubRichtlinie.widerspruch urlaubRichtlinie.auslegungMoeglich = .unionsrechtVerdraengt ∧
-    UrlG.Ersatzleistung.vorjahreWerktageUnion [(30, 8, 8)] 0 false = 8 := by
-  decide
+    UrlG.Ersatzleistung.vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨⟨2024, 9, 30⟩, 8, none⟩, 8)] ⟨2027, 3, 31⟩ false false = some 8 := by
+  decide +kernel
 
 end AustrianLawLean.Grundlagen.Unionsrecht

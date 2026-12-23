@@ -7,12 +7,16 @@ import AustrianLawLean.Grundlagen.Lesarten
 Fassung: RIS, geltende Fassung am 12. Dezember 2026, Landarbeitsgesetz 2021 (LAG), CC BY 4.0. § 100 (`NOR40232719`), § 35
 (`NOR40255855`), § 36 (`NOR40255856`).
 
-Das Modul `LAG.Urlaub` rechnet die Verlängerung der Verjährungsfrist in ganzen Monaten (`LAG.Urlaub.verjaehrt`, Parameter
+Das Modul `LAG.Urlaub` rechnet die Verlängerung der Verjährungsfrist in ganzen Monaten (`LAG.Urlaub.rechnerischAbgelaufen`, Parameter
 `karenzMonate`). Eine Karenz nach den §§ 35 bis 39 LAG muss aber nicht in ganzen Monaten aufgehen: Sie beginnt etwa im Anschluss an
 die Frist des § 172 Abs 1 und 2 (§ 35 Abs 2 Z 1) und dauert höchstens bis zum Ablauf des 22. Lebensmonats des Kindes (§ 35 Abs 1; in den Fällen
 des § 35 Abs 1a und 8 bis zur Vollendung bzw. zum Ablauf des 24. Lebensmonats); dauert sie bis dahin, hängt ihr Ende am Geburtstag, nicht am Beginn. Dieses Modul führt die Karenz deshalb als Zeiträume mit erstem und letztem Tag
-(`Karenzteil`) und verlängert die Frist um deren Kalendertage (`verjaehrt`). Es ändert `LAG.Urlaub` nicht, sondern vergleicht beide
+(`Karenzteil`) und verlängert die Frist um deren Kalendertage (`rechnerischAbgelaufen`). Es ändert `LAG.Urlaub` nicht, sondern vergleicht beide
 Rechnungen (`lesarten_abstand`).
+
+**‚Verjährt‘ heißt in diesem Modul nur: Die Frist ist rechnerisch abgelaufen.** Ob der Anspruch bei einer Klage verjährt ist, sagt allein
+`LAG.Urlaub.verjaehrt`: Dort rückt ein freier letzter Tag, und eine behauptete Hemmung zählt; die Karenz geht mit ihren Tagen und Monaten ein. Am Sonntag,
+1. 9. 2030, ist die Frist im Beispiel unten nach 20 Monaten rechnerisch abgelaufen, die Klage am Montag aber rechtzeitig.
 
 Zitate:
 * **§ 100 Abs 7 LAG:** „Der Urlaubsanspruch verjährt nach Ablauf von zwei Jahren ab dem Ende des Urlaubsjahres, in dem er entstanden ist.
@@ -44,10 +48,10 @@ kennt keine Hemmung durch Krankenstand.
 
 ## Befunde
 
-* **Jeder Karenztag zählt genau einen Tag (Rechnung der Lesart, ausgewiesen; `verjaehrt_iff`, `letzter_tag`, `jeder_karenztag_zaehlt`):** Für jedes Ende des
+* **Jeder Karenztag zählt genau einen Tag (Rechnung der Lesart, ausgewiesen; `abgelaufen_iff`, `letzter_tag`, `jeder_karenztag_zaehlt`):** Für jedes Ende des
   Urlaubsjahres und jeden gültigen Stichtag ab 2000 ist der Anspruch mit `t` Karenztagen genau dann verjährt, wenn der Stichtag mehr
   als `t` Tage nach dem Ende der Zweijahresfrist liegt. Ein Karenztag mehr schiebt den Eintritt um genau einen Tag hinaus. Ohne Karenz
-  rechnet das Modul wie `LAG.Urlaub.verjaehrt` (`ohne_karenz_wie_monate`), mehr Karenz verjährt nie früher (`karenztage_nie_frueher`,
+  rechnet das Modul wie `LAG.Urlaub.rechnerischAbgelaufen` (`ohne_karenz_wie_monate`), mehr Karenz verjährt nie früher (`karenztage_nie_frueher`,
   `teil_nie_frueher`).
 * **Ganze Monate gegen Kalendertage: höchstens drei Tage bei zwei Monaten (`lesarten_abstand`, `abstand_scharf_zwei_monate`,
   `abstand_scharf`):** Dauert die Karenz `k` ganze Monate (vom Beginn bis zum Vortag des Tages gleicher Benennung, `Karenzteil.ganzeMonate`),
@@ -64,9 +68,9 @@ kennt keine Hemmung durch Krankenstand.
 
 ## Sicht über beide Lesarten (Paket I)
 
-`verjaehrtLesarten` stellt die Rechnung in ganzen Monaten (`LAG.Urlaub.verjaehrt`, erste Lesart) und die in Kalendertagen (`verjaehrtMitKarenz`
-mit `Karenzteil.ganzeMonate`, zweite) für dieselbe Karenz nebeneinander; `verjaehrtW` ist `ja`, wenn nach beiden verjährt, `nein`, wenn nach
-beiden nicht, und `offen`, wenn sie verschieden ausgehen (Satz `verjaehrtW_offen_gdw`). Zahlen (Gitter in Lean, nachgerechnet, nicht als Satz im Repo): Urlaubsjahr bis
+`abgelaufenLesarten` stellt die Rechnung in ganzen Monaten (`LAG.Urlaub.rechnerischAbgelaufen`, erste Lesart) und die in Kalendertagen (`abgelaufenMitKarenz`
+mit `Karenzteil.ganzeMonate`, zweite) für dieselbe Karenz nebeneinander; `abgelaufenW` ist `ja`, wenn nach beiden verjährt, `nein`, wenn nach
+beiden nicht, und `offen`, wenn sie verschieden ausgehen (Satz `abgelaufenW_offen_gdw`). Zahlen (Gitter in Lean, nachgerechnet, nicht als Satz im Repo): Urlaubsjahr bis
 31. 12. 2026, Karenz von 2, 6, 12 oder 18 ganzen Monaten, beginnend am Ersten jedes der zwölf Monate des Jahres 2027, Stichtage an jedem Tag vom 1. 1. 2029 bis
 zum 1. 1. 2032 (1 096 Tage): 52 608 Eingaben, davon 84 mit verschiedenen Lesarten; die Sicht ist 38 712 Mal `ja`, 13 812 Mal `nein`, 84 Mal `offen`. Die
 Abweichung betrifft also nur wenige Tage um das Ende der Frist (`lesarten_abstand`).
@@ -99,7 +103,7 @@ Abweichung betrifft also nur wenige Tage um das Ende der Frist (`lesarten_abstan
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 100 Abs 7 LAG: Verlängerung der Verjährungsfrist um die Karenz in Kalendertagen (§§ 35, 36 LAG), Vergleich mit der Rechnung in ganzen Monaten | `verjaehrt_iff`, `letzter_tag`, `jeder_karenztag_zaehlt`, `verlaengerung_monate`, `lesarten_abstand`, `abstand_scharf`, `keine_monatszahl_trifft`, `verjaehrtW`, `verjaehrtW_offen_gdw`
+-- Modultabelle: § 100 Abs 7 LAG: Verlängerung der Verjährungsfrist um die Karenz in Kalendertagen (§§ 35, 36 LAG), Vergleich mit der Rechnung in ganzen Monaten | `abgelaufen_iff`, `letzter_tag`, `jeder_karenztag_zaehlt`, `verlaengerung_monate`, `lesarten_abstand`, `abstand_scharf`, `keine_monatszahl_trifft`, `abgelaufenW`, `abgelaufenW_offen_gdw`
 
 namespace AustrianLawLean.LAG.UrlaubKarenz
 
@@ -119,7 +123,7 @@ structure Karenzteil where
 def Karenzteil.tage (k : Karenzteil) : Nat := Datum.toTag k.ende + 1 - Datum.toTag k.beginn
 
 /-- Eine Karenz von `k` ganzen Monaten ab `b`: vom Tag `b` bis zum Vortag des Tages gleicher Benennung `k` Monate später (Klemmregel am
-    Monatsende, `Datum.plusMonate`). So sind die ganzen Monate gemeint, mit denen `LAG.Urlaub.verjaehrt` rechnet (Lesart; Randfall bei Beginn am 29. bis 31.:
+    Monatsende, `Datum.plusMonate`). So sind die ganzen Monate gemeint, mit denen `LAG.Urlaub.rechnerischAbgelaufen` rechnet (Lesart; Randfall bei Beginn am 29. bis 31.:
     Annahme 5). -/
 def Karenzteil.ganzeMonate (b : Datum) (k : Nat) : Karenzteil := ⟨b, Datum.vortag (b.plusMonate k)⟩
 
@@ -131,15 +135,15 @@ def karenzTage : List Karenzteil → Nat
 /-- § 100 Abs 7 LAG, Lesart in Kalendertagen: letzter Tag der Verjährungsfrist für ein Urlaubsjahr, das am `ende` endet, bei `tage`
     Kalendertagen Karenz: das Ende der Zweijahresfrist (Satz 1, Tag gleicher Benennung, Annahme 1), um `tage` Tage hinausgeschoben (Satz 2,
     „verlängert sich … um den Zeitraum der Karenz“, Annahme 2). -/
-def fristende (ende : Datum) (tage : Nat) : Datum := (ende.plusMonate 24).plusTage tage
+def fristende (ende : Datum) (tage : Nat) : Datum := UrlG.Verjaehrung.letzterTagTage ende tage
 
-/-- § 100 Abs 7 LAG, Lesart in Kalendertagen: Ist der Urlaubsanspruch am `stichtag` verjährt? Verjährt ist er am Tag nach dem letzten Tag der
-    Frist (`fristende`). -/
-def verjaehrt (ende stichtag : Datum) (tage : Nat) : Bool := Datum.lt (fristende ende tage) stichtag
+/-- § 100 Abs 7 LAG, Lesart in Kalendertagen, nur die Rechnung: Liegt der `stichtag` nach dem letzten Tag der Frist (`fristende`)? Ein freier letzter
+    Tag und eine Hemmung fehlen; ob der Anspruch verjährt ist, sagt `LAG.Urlaub.verjaehrt`. -/
+def rechnerischAbgelaufen (ende stichtag : Datum) (tage : Nat) : Bool := Datum.lt (fristende ende tage) stichtag
 
 /-- § 100 Abs 7 LAG, Lesart in Kalendertagen, mit den Karenzteilen, um die sich die Frist verlängert (welche das sind, entscheidet das Modell
     nicht, Annahme 3). -/
-def verjaehrtMitKarenz (ende stichtag : Datum) (teile : List Karenzteil) : Bool := verjaehrt ende stichtag (karenzTage teile)
+def abgelaufenMitKarenz (ende stichtag : Datum) (teile : List Karenzteil) : Bool := rechnerischAbgelaufen ende stichtag (karenzTage teile)
 
 /-! ## Tageszahlen -/
 
@@ -152,7 +156,7 @@ theorem toTag_fristende (ende : Datum) (tage : Nat) :
 /-- Hilfssatz (ausgewiesen): Der letzte Tag der Frist ist ein gültiges Datum ab 2000. -/
 theorem fristende_gueltig (ende : Datum) (tage : Nat) :
     (fristende ende tage).gueltig = true ∧ 2000 ≤ (fristende ende tage).jahr := by
-  unfold fristende Datum.plusTage
+  unfold fristende UrlG.Verjaehrung.letzterTagTage Datum.plusTage
   exact ⟨(Datum.ofTag_spec _).1, (Datum.ofTag_spec _).2.1⟩
 
 /-- Hilfssatz (ausgewiesen): `n` Tage nach einem Datum ist ein gültiges Datum ab 2000. -/
@@ -199,8 +203,8 @@ theorem toTag_vortag (d : Datum) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jah
 /-- **Befund (§ 100 Abs 7, Lesart in Kalendertagen, allgemein): genau `tage` Tage nach dem Ende der Zweijahresfrist.** Für jedes Ende des
     Urlaubsjahres (die Tageszählung ist ab 2000 sinnvoll, Annahme 4), jeden gültigen Stichtag ab 2000 und jede Zahl `t` von Karenztagen:
     Der Anspruch ist genau dann verjährt, wenn die Tageszahl des Stichtags größer ist als die des Endes der Zweijahresfrist plus `t`. -/
-theorem verjaehrt_iff (ende stichtag : Datum) (t : Nat) (hs : stichtag.gueltig = true) (hs2 : 2000 ≤ stichtag.jahr) :
-    verjaehrt ende stichtag t = true ↔ Datum.toTag (ende.plusMonate 24) + t < Datum.toTag stichtag := by
+theorem abgelaufen_iff (ende stichtag : Datum) (t : Nat) (hs : stichtag.gueltig = true) (hs2 : 2000 ≤ stichtag.jahr) :
+    rechnerischAbgelaufen ende stichtag t = true ↔ Datum.toTag (ende.plusMonate 24) + t < Datum.toTag stichtag := by
   have hf := fristende_gueltig ende t
   have hft := toTag_fristende ende t
   constructor
@@ -210,36 +214,36 @@ theorem verjaehrt_iff (ende stichtag : Datum) (t : Nat) (hs : stichtag.gueltig =
   · intro h
     exact Datum.lt_of_toTag_lt _ _ hf.1 hs hs2 (by omega)
 
-/-- Beispiel zu `verjaehrt_iff`: Urlaubsjahr bis 31. 12. 2026, 62 Tage Karenz: Die Zweijahresfrist endet am 31. 12. 2028; am 3. 3. 2029 (62 Tage
+/-- Beispiel zu `abgelaufen_iff`: Urlaubsjahr bis 31. 12. 2026, 62 Tage Karenz: Die Zweijahresfrist endet am 31. 12. 2028; am 3. 3. 2029 (62 Tage
     danach) ist der Anspruch nicht verjährt, am 4. 3. 2029 (63 Tage danach) verjährt. -/
-example : verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ 62 = false ∧ verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 3, 4⟩ 62 = true := by
-  refine ⟨?_, (verjaehrt_iff _ _ 62 (by decide) (by decide)).2 (by decide)⟩
-  cases h : verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ 62 with
+example : rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ 62 = false ∧ rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 3, 4⟩ 62 = true := by
+  refine ⟨?_, (abgelaufen_iff _ _ 62 (by decide) (by decide)).2 (by decide)⟩
+  cases h : rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ 62 with
   | false => rfl
   | true =>
-    have := (verjaehrt_iff _ _ 62 (by decide) (by decide)).1 h
+    have := (abgelaufen_iff _ _ 62 (by decide) (by decide)).1 h
     exact absurd this (by decide)
 
 /-- **Befund (§ 100 Abs 7, Lesart in Kalendertagen, beidseitig, allgemein): Am letzten Tag der Frist ist der Anspruch nicht verjährt, am Tag
     danach schon.** Für jedes Ende des Urlaubsjahres und jede Zahl `t` von Karenztagen (ausgewiesen: folgt aus der Definition `fristende` der Lesart und der
     Tageszählung, kein Befund über das Gesetz). -/
 theorem letzter_tag (ende : Datum) (t : Nat) :
-    verjaehrt ende (fristende ende t) t = false ∧ verjaehrt ende (Datum.plusTage (fristende ende t) 1) t = true := by
+    rechnerischAbgelaufen ende (fristende ende t) t = false ∧ rechnerischAbgelaufen ende (Datum.plusTage (fristende ende t) 1) t = true := by
   have hf := fristende_gueltig ende t
   have hp := plusTage_gueltig_jahr (fristende ende t) 1
   have h1 := toTag_fristende ende t
   have h2 := Datum.toTag_plusTage (fristende ende t) 1
   constructor
-  · cases h : verjaehrt ende (fristende ende t) t with
+  · cases h : rechnerischAbgelaufen ende (fristende ende t) t with
     | false => rfl
     | true =>
-      have := (verjaehrt_iff ende _ t hf.1 hf.2).1 h
+      have := (abgelaufen_iff ende _ t hf.1 hf.2).1 h
       omega
-  · exact (verjaehrt_iff ende _ t hp.1 hp.2).2 (by omega)
+  · exact (abgelaufen_iff ende _ t hp.1 hp.2).2 (by omega)
 
 /-- Beispiel zu `letzter_tag`: Urlaubsjahr bis 31. 12. 2026, 615 Tage Karenz: letzter Tag der Frist 7. 9. 2030, verjährt ab 8. 9. 2030. -/
 example : fristende ⟨2026, 12, 31⟩ 615 = ⟨2030, 9, 7⟩ ∧ Datum.plusTage ⟨2030, 9, 7⟩ 1 = ⟨2030, 9, 8⟩ ∧
-    verjaehrt ⟨2026, 12, 31⟩ ⟨2030, 9, 7⟩ 615 = false ∧ verjaehrt ⟨2026, 12, 31⟩ ⟨2030, 9, 8⟩ 615 = true := by
+    rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2030, 9, 7⟩ 615 = false ∧ rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2030, 9, 8⟩ 615 = true := by
   have h := letzter_tag ⟨2026, 12, 31⟩ 615
   have e1 : fristende ⟨2026, 12, 31⟩ 615 = ⟨2030, 9, 7⟩ := by decide +kernel
   have e2 : Datum.plusTage ⟨2030, 9, 7⟩ 1 = ⟨2030, 9, 8⟩ := by decide +kernel
@@ -250,20 +254,20 @@ example : fristende ⟨2026, 12, 31⟩ 615 = ⟨2030, 9, 7⟩ ∧ Datum.plusTage
     Urlaubsjahres, jeden gültigen Stichtag und `t ≤ t'`: Ist der Anspruch mit `t'` Karenztagen verjährt, dann auch mit `t`. Das
     sagt schon der Wortlaut („verlängert sich“); der Satz zeigt, dass die Lesart in Tagen ihn einhält. -/
 theorem karenztage_nie_frueher (ende stichtag : Datum) (t t' : Nat) (h : t ≤ t') (hs : stichtag.gueltig = true)
-    (hv : verjaehrt ende stichtag t' = true) :
-    verjaehrt ende stichtag t = true := by
+    (hv : rechnerischAbgelaufen ende stichtag t' = true) :
+    rechnerischAbgelaufen ende stichtag t = true := by
   have hs2 : 2000 ≤ stichtag.jahr := by
     have hf := (fristende_gueltig ende t').2
-    unfold verjaehrt Datum.lt at hv
+    unfold rechnerischAbgelaufen Datum.lt at hv
     simp only [Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hv
     omega
-  have := (verjaehrt_iff ende stichtag t' hs hs2).1 hv
-  exact (verjaehrt_iff ende stichtag t hs hs2).2 (by omega)
+  have := (abgelaufen_iff ende stichtag t' hs hs2).1 hv
+  exact (abgelaufen_iff ende stichtag t hs hs2).2 (by omega)
 
 /-- Beispiel zu `karenztage_nie_frueher`: Urlaubsjahr bis 31. 12. 2026: mit 62 Karenztagen am 4. 3. 2029 verjährt, also auch mit 10. -/
-example : verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 3, 4⟩ 10 = true :=
+example : rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 3, 4⟩ 10 = true :=
   karenztage_nie_frueher _ _ 10 62 (by decide) (by decide)
-    ((verjaehrt_iff _ _ 62 (by decide) (by decide)).2 (by decide))
+    ((abgelaufen_iff _ _ 62 (by decide) (by decide)).2 (by decide))
 
 /-- **Befund (§ 100 Abs 7, Lesart in Kalendertagen, allgemein): Jeder Karenztag zählt.** Für jedes Ende des Urlaubsjahres und
     jede Zahl `t`: Am letzten Tag der Frist mit `t + 1` Karenztagen ist der Anspruch mit `t` Karenztagen schon verjährt, mit `t + 1` noch nicht.
@@ -271,38 +275,38 @@ example : verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 3, 4⟩ 10 = true :=
     (`verlaengerung_monate`). Ausgewiesen: Das folgt aus der Definition `fristende` der Lesart in Kalendertagen; es ist kein Befund über das
     Gesetz, sondern zeigt, wie die Lesart rechnet. -/
 theorem jeder_karenztag_zaehlt (ende : Datum) (t : Nat) :
-    verjaehrt ende (fristende ende (t + 1)) t = true ∧ verjaehrt ende (fristende ende (t + 1)) (t + 1) = false := by
+    rechnerischAbgelaufen ende (fristende ende (t + 1)) t = true ∧ rechnerischAbgelaufen ende (fristende ende (t + 1)) (t + 1) = false := by
   have hf := fristende_gueltig ende (t + 1)
   have h1 := toTag_fristende ende (t + 1)
-  exact ⟨(verjaehrt_iff ende _ t hf.1 hf.2).2 (by omega), (letzter_tag ende (t + 1)).1⟩
+  exact ⟨(abgelaufen_iff ende _ t hf.1 hf.2).2 (by omega), (letzter_tag ende (t + 1)).1⟩
 
 /-- Beispiel zu `jeder_karenztag_zaehlt`: Urlaubsjahr bis 31. 12. 2026: am 3. 3. 2029 mit 61 Karenztagen verjährt, mit 62 nicht. -/
-example : verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ 61 = true ∧ verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ 62 = false := by
+example : rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ 61 = true ∧ rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ 62 = false := by
   have h := jeder_karenztag_zaehlt ⟨2026, 12, 31⟩ 61
   have e : fristende ⟨2026, 12, 31⟩ (61 + 1) = ⟨2029, 3, 3⟩ := by decide +kernel
   rw [e] at h
   exact h
 
 /-- **Befund (§ 100 Abs 7, allgemein): Ohne Karenz rechnen beide Lesarten gleich.** Für jedes gültige Ende des Urlaubsjahres ab 2000 und jeden
-    Stichtag ist `verjaehrt ende stichtag 0` dasselbe wie `LAG.Urlaub.verjaehrt ende stichtag 0`. -/
+    Stichtag ist `rechnerischAbgelaufen ende stichtag 0` dasselbe wie `LAG.Urlaub.rechnerischAbgelaufen ende stichtag 0`. -/
 theorem ohne_karenz_wie_monate (ende stichtag : Datum) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr) :
-    verjaehrt ende stichtag 0 = LAG.Urlaub.verjaehrt ende stichtag 0 := by
+    rechnerischAbgelaufen ende stichtag 0 = LAG.Urlaub.rechnerischAbgelaufen ende stichtag 0 := by
   have hk := (Datum.plusMonate_klemmt ende 24 he).1
   have hj : 2000 ≤ (ende.plusMonate 24).jahr := by simp only [Datum.plusMonate]; omega
-  unfold verjaehrt fristende LAG.Urlaub.verjaehrt
+  unfold rechnerischAbgelaufen fristende UrlG.Verjaehrung.letzterTagTage LAG.Urlaub.rechnerischAbgelaufen
   rw [Datum.plusTage_null _ hk hj]
 
 /-- Beispiel zu `ohne_karenz_wie_monate`: Urlaubsjahr bis 31. 12. 2026, ohne Karenz am 1. 1. 2029 nach beiden Lesarten verjährt. -/
-example : verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 0 = true := by
+example : rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ 0 = true := by
   rw [ohne_karenz_wie_monate _ _ (by decide) (by decide)]
-  exact (LAG.Urlaub.verjaehrung_grenzen).2.1
+  exact (LAG.Urlaub.ablauf_grenzen).2.1
 
 /-- **Befund (§ 100 Abs 7, Lesart in Kalendertagen, allgemein): Ein weiterer Karenzteil verkürzt nie.** Für jedes Ende des Urlaubsjahres, jeden
     gültigen Stichtag, jeden Karenzteil und jede Liste weiterer Teile: Ist der Anspruch mit dem zusätzlichen Teil verjährt, dann auch ohne ihn
     (ausgewiesen: Folge von `karenztage_nie_frueher`). -/
 theorem teil_nie_frueher (ende stichtag : Datum) (k : Karenzteil) (ks : List Karenzteil) (hs : stichtag.gueltig = true)
-    (h : verjaehrtMitKarenz ende stichtag (k :: ks) = true) :
-    verjaehrtMitKarenz ende stichtag ks = true :=
+    (h : abgelaufenMitKarenz ende stichtag (k :: ks) = true) :
+    abgelaufenMitKarenz ende stichtag ks = true :=
   karenztage_nie_frueher ende stichtag _ _ (by simp only [karenzTage]; omega) hs h
 
 /-- Beispiel zu `teil_nie_frueher` (§ 36 Abs 1, geteilte Karenz): Urlaubsjahr bis 31. 12. 2026; zwei eigene Karenzteile, 6. 5. 2027 bis
@@ -310,10 +314,10 @@ theorem teil_nie_frueher (ende stichtag : Datum) (k : Karenzteil) (ks : List Kar
     verjährt, also auch nur mit dem ersten Teil. -/
 example : karenzTage [⟨⟨2027, 5, 6⟩, ⟨2028, 3, 5⟩⟩, ⟨⟨2028, 9, 6⟩, ⟨2029, 1, 9⟩⟩] = 431 ∧
     fristende ⟨2026, 12, 31⟩ 431 = ⟨2030, 3, 7⟩ ∧
-    verjaehrtMitKarenz ⟨2026, 12, 31⟩ ⟨2030, 3, 8⟩ [⟨⟨2027, 5, 6⟩, ⟨2028, 3, 5⟩⟩] = true := by
+    abgelaufenMitKarenz ⟨2026, 12, 31⟩ ⟨2030, 3, 8⟩ [⟨⟨2027, 5, 6⟩, ⟨2028, 3, 5⟩⟩] = true := by
   refine ⟨by decide +kernel, by decide +kernel, ?_⟩
   apply teil_nie_frueher _ _ ⟨⟨2028, 9, 6⟩, ⟨2029, 1, 9⟩⟩ _ (by decide)
-  exact (verjaehrt_iff _ _ _ (by decide) (by decide)).2 (by decide)
+  exact (abgelaufen_iff _ _ _ (by decide) (by decide)).2 (by decide)
 
 /-! ## Ganze Monate gegen Kalendertage -/
 
@@ -380,7 +384,7 @@ theorem verlaengerung_unter_zwoelf (d : Datum) (k : Nat) (hd : d.gueltig = true)
 
 /-- **Befund (Monatslesart, allgemein): `k` Monate Karenz verlängern die Frist von `LAG.Urlaub` um `monateUntergrenze k` bis
     `monateObergrenze k` Tage.** Für jedes gültige Ende des Urlaubsjahres ab 2000 und jedes `k`: Das Ende der Frist mit `k` Monaten Karenz
-    (`plusMonate ende (24 + k)`, wie in `LAG.Urlaub.verjaehrt`) liegt so viele Tage nach dem Ende ohne Karenz (`plusMonate ende 24`). Das gilt auch
+    (`plusMonate ende (24 + k)`, wie in `LAG.Urlaub.rechnerischAbgelaufen`) liegt so viele Tage nach dem Ende ohne Karenz (`plusMonate ende 24`). Das gilt auch
     für ein Urlaubsjahr, das am 29. Februar endet (dort ist das Ende ohne Karenz der 28. Februar, mit Karenz kann es wieder der 29. sein). -/
 theorem verlaengerung_monate (d : Datum) (k : Nat) (hd : d.gueltig = true) (h2000 : 2000 ≤ d.jahr) :
     Datum.toTag (d.plusMonate 24) + Datum.monateUntergrenze k ≤ Datum.toTag (d.plusMonate (24 + k)) ∧
@@ -414,7 +418,7 @@ example : (⟨2024, 2, 29⟩ : Datum).plusMonate 24 = ⟨2026, 2, 28⟩ ∧ (⟨
 /-- **Befund (§ 100 Abs 7, Vergleich der Lesarten, allgemein): Monate und Kalendertage enden höchstens `monateObergrenze k -
     monateUntergrenze k` Tage auseinander.** Für jedes gültige Ende des Urlaubsjahres ab 2000, jedes `k` und jede Zahl `tage` von Karenztagen
     zwischen `monateUntergrenze k` und `monateObergrenze k` (so viele hat jede Karenz von `k` ganzen Monaten, `ganzeMonate_tage`): Das Ende der
-    Frist nach Tagen (`fristende ende tage`) und nach Monaten (`plusMonate ende (24 + k)`, `LAG.Urlaub.verjaehrt`) liegen in beiden Richtungen
+    Frist nach Tagen (`fristende ende tage`) und nach Monaten (`plusMonate ende (24 + k)`, `LAG.Urlaub.rechnerischAbgelaufen`) liegen in beiden Richtungen
     höchstens so viele Tage auseinander: bei zwei und bei sechs Monaten drei, bei zwölf einer, bei 18 vier. Scharf für `k` von 1 bis 23
     (`abstand_scharf`). -/
 theorem lesarten_abstand (ende : Datum) (k tage : Nat) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr)
@@ -436,14 +440,14 @@ example : fristende ⟨2026, 12, 31⟩ 62 = ⟨2029, 3, 3⟩ ∧ (⟨2026, 12, 3
 
 /-- **Befund (§ 100 Abs 7, Vergleich der Lesarten, allgemein): Wer nach der einen Lesart verjährt ist, ist es nach der anderen spätestens
     `monateObergrenze k - monateUntergrenze k` Tage später.** Für jedes gültige Ende des Urlaubsjahres ab 2000, jeden gültigen Stichtag, jedes `k`
-    und jede Zahl `tage` von Karenztagen wie in `lesarten_abstand`: (1) Ist der Anspruch nach Monaten (`LAG.Urlaub.verjaehrt … k`) am Stichtag
+    und jede Zahl `tage` von Karenztagen wie in `lesarten_abstand`: (1) Ist der Anspruch nach Monaten (`LAG.Urlaub.rechnerischAbgelaufen … k`) am Stichtag
     verjährt, so ist er nach Tagen so viele Tage später verjährt; (2) umgekehrt. -/
 theorem spaetestens_nach_abstand (ende stichtag : Datum) (k tage : Nat) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr)
     (hs : stichtag.gueltig = true) (hu : Datum.monateUntergrenze k ≤ tage) (ho : tage ≤ Datum.monateObergrenze k) :
-    (LAG.Urlaub.verjaehrt ende stichtag k = true →
-      verjaehrt ende (stichtag.plusTage (Datum.monateObergrenze k - Datum.monateUntergrenze k)) tage = true) ∧
-    (verjaehrt ende stichtag tage = true →
-      LAG.Urlaub.verjaehrt ende (stichtag.plusTage (Datum.monateObergrenze k - Datum.monateUntergrenze k)) k = true) := by
+    (LAG.Urlaub.rechnerischAbgelaufen ende stichtag k = true →
+      rechnerischAbgelaufen ende (stichtag.plusTage (Datum.monateObergrenze k - Datum.monateUntergrenze k)) tage = true) ∧
+    (rechnerischAbgelaufen ende stichtag tage = true →
+      LAG.Urlaub.rechnerischAbgelaufen ende (stichtag.plusTage (Datum.monateObergrenze k - Datum.monateUntergrenze k)) k = true) := by
   have hab := lesarten_abstand ende k tage he he2 hu ho
   have hp := plusTage_gueltig_jahr stichtag (Datum.monateObergrenze k - Datum.monateUntergrenze k)
   have hst := Datum.toTag_plusTage stichtag (Datum.monateObergrenze k - Datum.monateUntergrenze k)
@@ -464,11 +468,11 @@ theorem spaetestens_nach_abstand (ende stichtag : Datum) (k tage : Nat) (he : en
     Monaten erst am 2. 9. 2029 (am 1. 9. noch nicht). -/
 theorem abstand_scharf_zwei_monate :
     (Karenzteil.ganzeMonate ⟨2027, 7, 1⟩ 2).tage = 62 ∧
-    LAG.Urlaub.verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 3, 1⟩ 2 = true ∧
-    verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ 62 = false ∧ verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 3, 4⟩ 62 = true ∧
+    LAG.Urlaub.rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 3, 1⟩ 2 = true ∧
+    rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ 62 = false ∧ rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 3, 4⟩ 62 = true ∧
     (Karenzteil.ganzeMonate ⟨2029, 1, 1⟩ 2).tage = 59 ∧
-    verjaehrt ⟨2027, 7, 1⟩ ⟨2029, 8, 30⟩ 59 = true ∧
-    LAG.Urlaub.verjaehrt ⟨2027, 7, 1⟩ ⟨2029, 9, 1⟩ 2 = false ∧ LAG.Urlaub.verjaehrt ⟨2027, 7, 1⟩ ⟨2029, 9, 2⟩ 2 = true := by
+    rechnerischAbgelaufen ⟨2027, 7, 1⟩ ⟨2029, 8, 30⟩ 59 = true ∧
+    LAG.Urlaub.rechnerischAbgelaufen ⟨2027, 7, 1⟩ ⟨2029, 9, 1⟩ 2 = false ∧ LAG.Urlaub.rechnerischAbgelaufen ⟨2027, 7, 1⟩ ⟨2029, 9, 2⟩ 2 = true := by
   decide
 
 /-- **Befund (scharf für `k` von 1 bis 23, in beiden Richtungen): Die Schranke von `lesarten_abstand` wird erreicht.** (1) Nach Tagen um
@@ -545,36 +549,36 @@ theorem monatszahl_kann_treffen :
 
 /-! ## Sicht über beide Lesarten (Paket I) -/
 
-/-- Ist ein Urlaubsanspruch am `stichtag` verjährt, wenn die Karenz `k` ganze Monate ab `beginn` dauert (§ 100 Abs 7 LAG)? Nach beiden
-    Lesarten: erste in ganzen Monaten (`LAG.Urlaub.verjaehrt`), zweite in Kalendertagen (`verjaehrtMitKarenz` mit
+/-- Ist die Frist am `stichtag` rechnerisch abgelaufen, wenn die Karenz `k` ganze Monate ab `beginn` dauert (§ 100 Abs 7 LAG)? Nach beiden
+    Lesarten: erste in ganzen Monaten (`LAG.Urlaub.rechnerischAbgelaufen`), zweite in Kalendertagen (`abgelaufenMitKarenz` mit
     `Karenzteil.ganzeMonate`). Der Abstand der Fristenden beträgt höchstens `monateObergrenze k - monateUntergrenze k` Tage
     (`lesarten_abstand`); nur an diesen Tagen ist das Ergebnis abhängig. -/
-def verjaehrtLesarten (ende stichtag beginn : Datum) (k : Nat) : Grundlagen.Lesarten.Lesartergebnis Bool :=
-  Grundlagen.Lesarten.vergleich (Urlaub.verjaehrt ende stichtag k)
-    (verjaehrtMitKarenz ende stichtag [Karenzteil.ganzeMonate beginn k])
+def abgelaufenLesarten (ende stichtag beginn : Datum) (k : Nat) : Grundlagen.Lesarten.Lesartergebnis Bool :=
+  Grundlagen.Lesarten.vergleich (Urlaub.rechnerischAbgelaufen ende stichtag k)
+    (abgelaufenMitKarenz ende stichtag [Karenzteil.ganzeMonate beginn k])
 
-/-- Sicht auf »verjährt?«: `ja`, wenn nach beiden Lesarten verjährt, `nein`, wenn nach beiden nicht, `offen`, wenn die Lesarten verschieden
+/-- Sicht auf ‚rechnerisch abgelaufen?‘: `ja`, wenn nach beiden Lesarten abgelaufen, `nein`, wenn nach beiden nicht, `offen`, wenn die Lesarten verschieden
     ausgehen. Ob die Verjährung ohne Hinweis des Betriebs überhaupt eintritt, ist hier wie in `LAG.Urlaub` nicht modelliert (Issue #178);
     `ja` heißt »die Frist ist abgelaufen«. -/
-def verjaehrtW (ende stichtag beginn : Datum) (k : Nat) : Wertung :=
-  Grundlagen.Lesarten.sichtBool (Urlaub.verjaehrt ende stichtag k) (verjaehrtMitKarenz ende stichtag [Karenzteil.ganzeMonate beginn k])
+def abgelaufenW (ende stichtag beginn : Datum) (k : Nat) : Wertung :=
+  Grundlagen.Lesarten.sichtBool (Urlaub.rechnerischAbgelaufen ende stichtag k) (abgelaufenMitKarenz ende stichtag [Karenzteil.ganzeMonate beginn k])
 
-/-- **Satz (Sicht offen ⇔ Lesarten verschieden):** `verjaehrtW` ist genau dann `offen`, wenn die Rechnung in ganzen Monaten und die in
+/-- **Satz (Sicht offen ⇔ Lesarten verschieden):** `abgelaufenW` ist genau dann `offen`, wenn die Rechnung in ganzen Monaten und die in
     Kalendertagen verschieden ausgehen. -/
-theorem verjaehrtW_offen_gdw (ende stichtag beginn : Datum) (k : Nat) :
-    verjaehrtW ende stichtag beginn k = .offen ↔
-      Urlaub.verjaehrt ende stichtag k ≠ verjaehrtMitKarenz ende stichtag [Karenzteil.ganzeMonate beginn k] :=
+theorem abgelaufenW_offen_gdw (ende stichtag beginn : Datum) (k : Nat) :
+    abgelaufenW ende stichtag beginn k = .offen ↔
+      Urlaub.rechnerischAbgelaufen ende stichtag k ≠ abgelaufenMitKarenz ende stichtag [Karenzteil.ganzeMonate beginn k] :=
   Grundlagen.Lesarten.sichtBool_offen_gdw _ _
 
-/-- Beispiel zu `verjaehrtW`, jeder Ausgang (Urlaubsjahr bis 31. 12. 2026, Karenz 1. 7. bis 31. 8. 2027, zwei Monate, 62 Tage): am 28. 2. 2029
+/-- Beispiel zu `abgelaufenW`, jeder Ausgang (Urlaubsjahr bis 31. 12. 2026, Karenz 1. 7. bis 31. 8. 2027, zwei Monate, 62 Tage): am 28. 2. 2029
     ist nach beiden Lesarten noch nichts verjährt (`nein`), vom 1. bis zum 3. 3. 2029 nur nach Monaten (`offen`: die Frist in Tagen endet
     erst mit Ablauf des 3. 3. 2029), ab dem 4. 3. 2029 nach beiden (`ja`). -/
-theorem verjaehrtW_beispiele :
-    verjaehrtW ⟨2026, 12, 31⟩ ⟨2029, 2, 28⟩ ⟨2027, 7, 1⟩ 2 = .nein ∧
-    verjaehrtW ⟨2026, 12, 31⟩ ⟨2029, 3, 1⟩ ⟨2027, 7, 1⟩ 2 = .offen ∧
-    verjaehrtW ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ ⟨2027, 7, 1⟩ 2 = .offen ∧
-    verjaehrtW ⟨2026, 12, 31⟩ ⟨2029, 3, 4⟩ ⟨2027, 7, 1⟩ 2 = .ja ∧
-    verjaehrtLesarten ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ ⟨2027, 7, 1⟩ 2 = .abhaengig true false := by
+theorem abgelaufenW_beispiele :
+    abgelaufenW ⟨2026, 12, 31⟩ ⟨2029, 2, 28⟩ ⟨2027, 7, 1⟩ 2 = .nein ∧
+    abgelaufenW ⟨2026, 12, 31⟩ ⟨2029, 3, 1⟩ ⟨2027, 7, 1⟩ 2 = .offen ∧
+    abgelaufenW ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ ⟨2027, 7, 1⟩ 2 = .offen ∧
+    abgelaufenW ⟨2026, 12, 31⟩ ⟨2029, 3, 4⟩ ⟨2027, 7, 1⟩ 2 = .ja ∧
+    abgelaufenLesarten ⟨2026, 12, 31⟩ ⟨2029, 3, 3⟩ ⟨2027, 7, 1⟩ 2 = .abhaengig true false := by
   decide +kernel
 
 end AustrianLawLean.LAG.UrlaubKarenz

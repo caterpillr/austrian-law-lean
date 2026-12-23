@@ -88,7 +88,7 @@ Abgefragt: OGH zu § 4 UrlG (76 Treffer am 4. 12. 2026).
 
 **Rechtsprechung:** OGH 8 ObA 23/23z, 27. 6. 2023, Rz 13 (RS0134421, `ECLI:AT:OGH0002:2023:RS0134421`, https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJR_20230627_OGH0002_008OBA00023_23Z0000_000), unter Hinweis auf EuGH C-120/21, LB gegen TO: „Aufgrund dieser Entscheidung des EuGH steht nunmehr fest, dass der unionsrechtlich gesicherte Urlaubsanspruch nicht verjähren kann, wenn der Arbeitgeber seiner Aufforderungs- und Hinweispflicht gegenüber dem Arbeitnehmer nicht nachgekommen ist.“ Rechtssatz RS0134421: „Der unionsrechtlich gesicherte Urlaubsanspruch kann nicht verjähren, wenn der Arbeitgeber seiner Aufforderungs- und Hinweispflicht gegenüber dem Arbeitnehmer nicht nachgekommen ist.“ Anmerkung im RIS: „Vgl demgegenüber noch 8 ObA 62/18b ; 8 ObS 1/20k ; 8 ObS 2/20g .“ Welcher Teil des Urlaubs unionsrechtlich gesichert ist, sagt der Rechtssatz nicht; das Modul `UrlG.Ersatzleistung` nimmt die vier Wochen des Art 7 der Richtlinie 2003/88/EG an (Parameter).
 
-**Modell:** Das Modell folgt der Rechtsprechung für den unionsrechtlich gesicherten Teil: `AngG.Arbeitsvertrag.unionsrechtlicherUrlaubVerjaehrt` verneint die Verjährung, solange kein Hinweis erfolgt ist (`UrlG.Anspruch.verjaehrt_nach_para4`). `UrlG.Anspruch.verjaehrt` gibt die Frist des § 4 Abs 5 nach dem reinen Wortlaut wieder. Der Unterschied am Beispiel: `UrlG.Anspruch.wortlaut_ne_unionsrecht` (25 Monate nach dem Ende des Urlaubsjahres, ohne Hinweis: nach dem Wortlaut verjährt, nach der Rechtsprechung nicht).
+**Modell:** Das Modell folgt der Rechtsprechung für den unionsrechtlich gesicherten Teil: `AngG.Arbeitsvertrag.unionsrechtlicherUrlaubVerjaehrt` verneint die Verjährung, solange kein Hinweis erfolgt ist (`UrlG.Anspruch.verjaehrt_nach_para4`). `UrlG.Verjaehrung.verjaehrt` gibt die Frist des § 4 Abs 5 nach dem reinen Wortlaut wieder. Der Unterschied am Beispiel: `UrlG.Anspruch.wortlaut_ne_unionsrecht` (Urlaubsjahr bis 30. 9. 2024, Klage am 1. 12. 2026, ohne Hinweis: nach dem Wortlaut verjährt, nach der Rechtsprechung nicht).
 
 ## Befunde
 
@@ -101,14 +101,14 @@ Abgefragt: OGH zu § 4 UrlG (76 Treffer am 4. 12. 2026).
   sind (Lesart des Modells zu § 3 Abs 3, siehe Annahmen).
 * **Teilung (`drei_teile_nie`, `teilung_beispiele`):** Drei oder mehr Teile sind nie zulässig; zwei Teile
   nur, wenn einer mindestens sechs Werktage hat.
-* **Verjährung (`verjaehrt_nach_para4`, `karenz_verlaengert_die_frist`):** Die gesetzliche Verjährung
-  nach 24 Monaten ist genau der Fall „Hinweispflicht erfüllt“ des Moduls `AngG.Arbeitsvertrag`; eine
-  Karenz verlängert die Frist.
+* **Verjährung (`verjaehrt_nach_para4`):** Die gesetzliche Verjährung nach zwei Jahren ist genau der Fall
+  ‚Hinweispflicht erfüllt‘ des Moduls `AngG.Arbeitsvertrag`. Die Frist rechnet `UrlG.Verjaehrung` in
+  Kalendertagen, mit freiem letzten Tag, Karenz und Hemmung.
 * **Erkrankung im Urlaub (`erkrankung_beispiele`, `angerechnet_hoechstens_urlaub`):** Drei Kalendertage
   Krankheit lassen den Urlaub unberührt, ab dem vierten werden die Werktage nicht angerechnet (die
   Entscheidung selbst trifft `AngG.Arbeitsvertrag.pruefeKrankheitImUrlaub`, hier nur die Rechnung).
 
-**Annahmen:** (1) Zeiten sind ganze Monate; das Ausmaß richtet sich nach den Dienstmonaten zu Beginn
+**Annahmen:** (1) Dienstzeiten sind ganze Monate; das Ausmaß richtet sich nach den Dienstmonaten zu Beginn
 des Urlaubsjahres (§ 2 Abs 2: der gesamte Anspruch entsteht mit Beginn des Arbeitsjahres). (2) Die
 Höchstgrenzen des § 3 Abs 3 sind so gelesen: Zeiten nach Z 1, 5 und 6 zählen bis 60 Monate; Schulzeit
 (Z 2, höchstens 48 Monate) füllt zunächst den Rest dieser 60 Monate, und was darüber liegt, zählt bis zu
@@ -129,7 +129,7 @@ Bruchteile von Urlaubstagen gerundet werden, regelt § 2 nicht und ist nicht mod
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2 bis 5 UrlG, OGH RS0134421, RS0077520, RS0077515 | `ausmass_nur_30_oder_36`, `anrechnung_hoechstens_84_ohne_hochschule`, `drei_teile_nie`, `verjaehrt_nach_para4`, `karenz_verlaengert_die_frist`
+-- Modultabelle: §§ 2 bis 5 UrlG, OGH RS0134421, RS0077520, RS0077515 | `ausmass_nur_30_oder_36`, `anrechnung_hoechstens_84_ohne_hochschule`, `drei_teile_nie`, `verjaehrt_nach_para4`, `wortlaut_ne_unionsrecht`
 
 namespace AustrianLawLean.UrlG.Anspruch
 
@@ -218,11 +218,6 @@ def selbstantrittMoeglich (betriebsratErrichtet : Bool) (teilWerktage monateVorh
   (match klageWochenVorAntritt with
    | none => true
    | some w => !(decide (6 ≤ w) && decide (w ≤ 8)))
-
-/-- § 4 Abs 5 Satz 1 und 2: Der Urlaubsanspruch ist verjährt, wenn seit dem Ende des Urlaubsjahres mehr
-    als 24 Monate, verlängert um die Monate einer Karenz nach VKG oder MSchG, vergangen sind. -/
-def verjaehrt (monateSeitEndeUrlaubsjahr karenzMonate : Nat) : Bool :=
-  decide (24 + karenzMonate < monateSeitEndeUrlaubsjahr)
 
 /-- § 5 Abs 1: Von `urlaubWerktage` Urlaub gelten nach einer Erkrankung während des Urlaubs so viele als
     verbraucht: Die Krankheitswerktage werden nicht angerechnet, wenn die Voraussetzungen des § 5 Abs 1
@@ -323,33 +318,23 @@ theorem teilung_beispiele :
     teilungZulaessig [5, 5] = false ∧ teilungZulaessig [10, 10, 10] = false := by
   decide
 
-/-- Befund (§ 4 Abs 5): Die gesetzliche Verjährung ist genau der Fall „Hinweispflicht erfüllt“ des
+/-- Befund (§ 4 Abs 5): Die gesetzliche Verjährung (`UrlG.Verjaehrung.verjaehrt`) ist genau der Fall ‚Hinweispflicht erfüllt‘ des
     Moduls `AngG.Arbeitsvertrag.unionsrechtlicherUrlaubVerjaehrt`; ohne Hinweis verjährt dort der
     unionsrechtlich gesicherte Anspruch nie (OGH RS0134421). -/
-theorem verjaehrt_nach_para4 (m k : Nat) :
-    unionsrechtlicherUrlaubVerjaehrt m k true = verjaehrt m k ∧
-    unionsrechtlicherUrlaubVerjaehrt m k false = false := by
-  simp [unionsrechtlicherUrlaubVerjaehrt, verjaehrt]
+theorem verjaehrt_nach_para4 (k : Grundlagen.Fristende.Fristkalender) (ende klage : Grundlagen.Datum)
+    (karenz : Option UrlG.Verjaehrung.Karenz) (h : Bool) :
+    unionsrechtlicherUrlaubVerjaehrt k ende klage karenz h true = UrlG.Verjaehrung.verjaehrt k ende klage karenz h ∧
+    unionsrechtlicherUrlaubVerjaehrt k ende klage karenz h false = .nein := by
+  simp [unionsrechtlicherUrlaubVerjaehrt]
 
-/-- Befund (§ 4 Abs 5 Satz 2): Eine Karenz verlängert die Frist; was mit Karenz verjährt ist, wäre auch
-    ohne Karenz verjährt. -/
-theorem karenz_verlaengert_die_frist (m k k' : Nat) (h : k ≤ k') :
-    verjaehrt m k' = true → verjaehrt m k = true := by
-  simp only [verjaehrt, decide_eq_true_eq]
-  omega
-
-/-- Beispiele: genau 24 Monate nach dem Ende des Urlaubsjahres ist der Anspruch noch nicht verjährt, mit
-    25 Monaten ist er es; mit zwölf Monaten Karenz erst nach 37. -/
-example : verjaehrt 24 0 = false ∧ verjaehrt 25 0 = true ∧ verjaehrt 25 12 = false ∧
-    verjaehrt 37 12 = true := by decide
-
-/-- Spannung (§ 4 Abs 5 gegen OGH 8 ObA 23/23z, RS0134421): 25 Monate nach dem Ende des Urlaubsjahres ist
-    der Anspruch nach dem Wortlaut verjährt (`verjaehrt`), der unionsrechtlich gesicherte Anspruch ohne
+/-- Spannung (§ 4 Abs 5 gegen OGH 8 ObA 23/23z, RS0134421): Urlaubsjahr bis 30. 9. 2024, Klage am 1. 12. 2026: Der Anspruch ist
+    nach dem Wortlaut verjährt (`UrlG.Verjaehrung.verjaehrt`), der unionsrechtlich gesicherte Anspruch ohne
     Aufforderung und Hinweis des Arbeitgebers aber nicht (`unionsrechtlicherUrlaubVerjaehrt` mit
     `false`). Mit Hinweis stimmen beide überein (`verjaehrt_nach_para4`). -/
 theorem wortlaut_ne_unionsrecht :
-    verjaehrt 25 0 = true ∧ unionsrechtlicherUrlaubVerjaehrt 25 0 false = false := by
-  decide
+    UrlG.Verjaehrung.verjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2024, 9, 30⟩ ⟨2026, 12, 1⟩ none false = .ja ∧
+    unionsrechtlicherUrlaubVerjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2024, 9, 30⟩ ⟨2026, 12, 1⟩ none false false = .nein := by
+  decide +kernel
 
 /-- Befund (§ 5 Abs 1): Es gelten nie mehr Urlaubstage als verbraucht, als Urlaub war. -/
 theorem angerechnet_hoechstens_urlaub (u k kt : Nat) (a b c : Bool) :

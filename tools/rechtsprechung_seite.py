@@ -1166,11 +1166,8 @@ def seite_html(g: Gesetz, s: Seite, anker_modul) -> str:
         kopf.append(f'<a href="{ups}{g.seite}">{e(g.kurz)}: Gliederung und Stand</a>')
     teile = [" · ".join(kopf) + "</p>", f"<h1>{e(titel)}</h1>"]
     namen = f"{e(g.kurz)}" + (f" ({e(g.titel)})" if g.titel else "")
-    teile.append(f"<p>Rechtssätze der Gerichte, die die Module zu {namen} zitieren, mit Gericht, ECLI, Geschäftszahlen, "
-                 "dem Wortlaut in »…« und der Einordnung je Modul. Die Einordnung ist unsere eigene Wiedergabe, kein Wortlaut des Gerichts; "
-                 'sie verweist auf die Zeile im Modul, wo der Rechtssatz angeführt wird.</p>')
-    teile.append('<p>Quelle der Rechtssätze: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Rechtsprechung allein ist keine '
-                 'Rechtsauskunft; sie ist hier nur zur Orientierung dem Gesetz zugeordnet.</p>')
+    teile.append(f"<p>Was die Gerichte zu {namen} entschieden haben, soweit das Projekt es heranzieht. In »…« steht der Rechtssatz im Wortlaut, "
+                 "darunter in eigenen Worten, was er für das Modell bedeutet. Quelle: RIS, CC BY 4.0. Keine Rechtsauskunft.</p>")
     # Übersicht nach Bestimmung
     nach: dict[str, list[Eintrag]] = defaultdict(list)
     for en in s.eintraege:
@@ -1209,8 +1206,7 @@ def block_uebersicht_html(g: Gesetz) -> str:
     kopf = ['<p class="quelle"><a href="../rechtsprechung.html">← Rechtsprechung</a>' + (f' · <a href="../{g.seite}">{e(g.kurz)}: Gliederung und Stand</a>' if g.seite else "") + "</p>"]
     return "\n".join(kopf + [
         f"<h1>Rechtsprechung: {e(g.kurz)}</h1>",
-        f"<p>Zu {namen} gibt es {len(g.eintraege)} Rechtssätze in den Modulen. Weil die Seite sonst sehr lang würde, sind sie nach "
-        f"Blöcken zu je {g.blockgroesse} Paragraphen auf {len(g.seiten)} Seiten verteilt.</p>",
+        f"<p>{len(g.eintraege)} Rechtssätze zu {namen}, geordnet nach Paragraphen.</p>",
         '<div class="table-wrap"><table class="sortierbar"><thead><tr><th data-filter="text">Bestimmungen</th>'
         '<th data-art="zahl" data-filter="zahl">Rechtssätze</th></tr></thead>'
         f"<tbody>{zeilen}</tbody></table></div>"])
@@ -1244,22 +1240,10 @@ def uebersicht_html(daten: Daten, z: dict | None = None) -> str:
             '<th data-art="zahl" data-filter="zahl">Module</th><th data-filter="text">Gerichte</th></tr>')
     return "\n".join([
         "<h1>Rechtsprechung</h1>",
-        f"<p>Die Lean-Module zitieren {anzahl} Rechtssätze von Gerichten, jeweils mit ihrer Einordnung: was der Rechtssatz zum Gesetz sagt und "
-        "ob und wo das Modell ihn umsetzt. Hier stehen sie je Gesetz auf einer Seite, mit Gericht, ECLI, Geschäftszahlen und dem Wortlaut in »…«.</p>",
-        '<p>In der <a href="docs/AustrianLawLean.html">API-Dokumentation</a> zeigt jedes Modul nur eine kurze Tabelle; die Nummer führt hierher. '
-        '<a href="#wie-gezaehlt-wird">Wie gezählt wird</a>.</p>',
+        f"<p>Ein Gesetz sagt selten alles. Hier stehen {anzahl} Rechtssätze von OGH, VwGH, VfGH und anderen Gerichten, die das Projekt "
+        "heranzieht, geordnet nach Gesetz: im Wortlaut und mit einer kurzen Erklärung, was daraus für das Modell folgt.</p>",
         f'<div class="table-wrap"><table class="sortierbar"><thead>{kopf}</thead><tbody>{"".join(zeilen)}</tbody></table></div>',
-        '<h2 id="wie-gezaehlt-wird">Wie gezählt wird</h2>',
-        f"<p>Die Seiten entstehen aus dem Abschnitt „Rechtsprechung“ im Kopf der Lean-Module ({q['module']} Module). Ein Rechtssatz steht je Gesetz "
-        f"einmal da, auch wenn mehrere Module ihn anführen: Er hat dann mehrere Einordnungen, jede mit Link auf die Zeile ihres Moduls. "
-        f"Hier sind {anzahl} verschiedene Rechtssätze in {len(daten.gesetze)} Gesetzen erfasst ({q['rechtssaetze']} Zeilen in den Modulen).</p>",
-        "<p>VwGH und VfGH vergeben keine Rechtssatznummern; ihre Einträge tragen eine Kennung aus der ECLI (etwa „Ra 2025/16/0085 (L01)“, "
-        "„G 223/2022“). Nicht umgestellt sind Listenpunkte ohne Nummer eines Rechtssatzes (etwa „gelesen, nicht verwertet“), "
-        "Verwaltungs- und Verfassungsgerichtshof-Zitate ohne ECLI oder ohne Wortlaut in »…« gleich nach dem Kopf und Listenpunkte, deren "
-        "Wortlaut nicht in »…« steht; sie bleiben in der Liste des Moduls. Gerichte nach der "
-        "Angabe im Modul (OGH, OLG, LG als zweite Instanz); die Einordnung ist eigener Text, kein Zitat. Gesetze mit mehr als "
-        f"{GROSS_AB} Rechtssätzen sind nach der Nummer der Paragraphen auf mehrere Seiten verteilt (Blöcke zu 100, bei dichter Rechtsprechung zu 50, 25 oder 10 Paragraphen).</p>",
-        '<p>Quelle der Rechtssätze ist das Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft.</p>'])
+        '<p>Das ist eine Auswahl, keine vollständige Sammlung. Ein Rechtssatz zählt je Gesetz einmal. Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0. Keine Rechtsauskunft.</p>'])
 
 
 # --- Modulseite der API-Dokumentation ------------------------------------------------------------------
