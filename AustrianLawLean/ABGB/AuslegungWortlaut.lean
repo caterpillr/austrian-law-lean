@@ -25,7 +25,8 @@ diesem Stand sagt das Modell nichts. Übergangsbestimmungen wurden nicht gelesen
 ## Rechtsprechung
 
 * **OGH RS0008765** (13 Entscheidungen, Stammentscheidung 10 ObS 126/88): »Daß selbst der eindeutige Gesetzeswortlaut keine unübersteigbare Grenze juristischer Argumentation darstellt, beweist die in § 7 ABGB ausdrücklich angeordnete Analogie, die den Wortlaut des Gesetzes stets hinter sich läßt.«
-* **OGH RS0008765, Beisatz T2** (5 Ob 118/07z, 13. 7. 2007; ebenso 5 Ob 6/11k und 9 ObA 27/24x): »Das gilt dann nicht, wenn die unzweifelhafte ‚Ausdrucksweise‘ des Gesetzes in seinem wörtlichen (nächstliegenden) Verständnis keine offenbaren Wertungswidersprüche in der Rechtsordnung provoziert, mit bestehendem Wertungskonsens innerhalb der Rechtsgemeinschaft nicht unvereinbar ist und auch der ‚Natur der Sache‘ nicht zuwiderläuft.«
+* **OGH RS0008765, Beisatz T2** (5 Ob 118/07z, 13. 7. 2007; ebenso 9 ObA 27/24x, vergleichsweise 5 Ob 6/11k): »Das gilt dann nicht, wenn die unzweifelhafte ‚Ausdrucksweise‘ des Gesetzes in seinem wörtlichen (nächstliegenden) Verständnis keine offenbaren Wertungswidersprüche in der Rechtsordnung provoziert, mit bestehendem Wertungskonsens innerhalb der Rechtsgemeinschaft nicht unvereinbar ist und auch der ‚Natur der Sache‘ nicht zuwiderläuft.«
+  Spätere Entscheidungen führen den Satz zur Analogie an, ohne dass das RIS dabei T2 nennt (10 ObS 82/23s, 10 ObS 81/25x, 10 ObS 120/25g, 10 ObS 56/26x).
 * **OGH RS0008768** (6 Entscheidungen, Stammentscheidung 4 Ob 156/80): »Stimmt bei einem relativ "jungen" Gesetz der klare, jeden Zweifel ausschließende Wortlaut einer Bestimmung mit der sich aus den Materialien ergebenden historisch-subjektiven Zweckdeklaration vollkommen überein, dann ist für eine diesen Gesetzeswortlaut "korrigierende", objektiv-teleologische Auslegung kein Raum.«
   Der Beisatz T4 (7 Ob 204/24m, 29. 1. 2025) schließt für § 27 KHVG auch eine Analogie aus; das ist hier nicht modelliert.
 * **VwGH** ECLI:AT:VWGH:2025:RA2024010068.L01 (mindestens 2 Entscheidungen): »äußerste Zurückhaltung gegenüber der Anwendung sogenannter "korrigierender Auslegungsmethoden"«; lässt der eindeutige und klare Wortlaut keine Zweifel aufkommen, ist die Untersuchung anderer Methoden »nicht möglich«.
@@ -49,8 +50,9 @@ diesem Stand sagt das Modell nichts. Übergangsbestimmungen wurden nicht gelesen
 
 ## Befunde
 
-* **RS0008768 schließt die korrigierende Auslegung erst unter drei Voraussetzungen aus** (`korrektur_ja_gdw`,
-  `wortlaut_allein_nie_ja`): klarer Wortlaut, relativ junges Gesetz und volle Übereinstimmung mit den Materialien. Allgemeinere
+* **RS0008768 schließt die korrigierende Auslegung aus, wenn drei Voraussetzungen zusammentreffen** (`korrektur_ja_gdw`,
+  `wortlaut_allein_nie_ja`): klarer Wortlaut, relativ junges Gesetz und volle Übereinstimmung mit den Materialien. Dass sie **nur** dann
+  ausgeschlossen ist, sagt der Rechtssatz nicht; nur das Modell antwortet sonst nie `.ja`. Allgemeinere
   Sätze (RS0031382, VwGH) bildet `korrekturAusgeschlossen` nicht ab; dort bleibt es beim klaren Wortlaut allein `.offen`.
 * **Ob der Satz aus RS0008765 (keine unübersteigbare Grenze) gilt, hängt nach T2 an drei Umständen** (`keineGrenze_ja_gdw`,
   `keineGrenze_nein_gdw`).
@@ -178,7 +180,7 @@ def zusammen : Wertung → Wertung → Wertung
 def korrekturAusgeschlossen (l : Lage) : Wertung :=
   zusammen (und l.relativJung (und l.klarerWortlaut l.materialienStimmen)) l.ohneAnwendungsgebiet
 
-/-- **Satz (Ausschluss beim OGH):** ausgeschlossen genau dann, wenn das Gesetz relativ jung, der Wortlaut klar und die Materialien
+/-- **Satz (Ausschluss nach RS0008768 im Modell):** `.ja` genau dann, wenn das Gesetz relativ jung, der Wortlaut klar und die Materialien
     übereinstimmend sind und keine Bestimmung ohne Anwendungsgebiet bliebe. Ausgewiesen: folgt aus `korrekturAusgeschlossen`. -/
 theorem korrektur_ja_gdw (l : Lage) :
     korrekturAusgeschlossen l = .ja ↔
@@ -186,7 +188,7 @@ theorem korrektur_ja_gdw (l : Lage) :
   obtain ⟨a, b, c, d⟩ := l
   cases a <;> cases b <;> cases c <;> cases d <;> decide
 
-/-- **Satz (der Wortlaut allein sperrt nicht):** Steht nicht fest, dass das Gesetz relativ jung ist und die Materialien übereinstimmen,
+/-- **Satz (der Wortlaut allein ergibt im Modell keinen Ausschluss):** Steht nicht fest, dass das Gesetz relativ jung ist und die Materialien übereinstimmen,
     ist die Korrektur nie `.ja`, wie klar der Wortlaut auch ist. -/
 theorem wortlaut_allein_nie_ja (l : Lage) (h : l.relativJung ≠ .ja ∨ l.materialienStimmen ≠ .ja) :
     korrekturAusgeschlossen l ≠ .ja := fun hj => by

@@ -106,7 +106,7 @@ Zitate:
   sagt nur, der Vorrang der Wortauslegung vor der subjektiv-historischen gelte nur, wo die objektiv-teleologischen Kriterien keine oder
   widersprüchliche Ergebnisse liefern (RS0008765, RS0109735), und dass bei der wörtlichen Auslegung nicht stehenzubleiben ist, wenn Bestimmungen
   sinnlos blieben (RS0010053). Der OGH sagt außerdem, selbst der eindeutige Gesetzeswortlaut sei keine unübersteigbare Grenze juristischer
-  Argumentation (RS0008765, mit einer Gegenausnahme im Beisatz T2), andererseits nach RS0031382, Auslegung brauche es nur bei mehrdeutigen,
+  Argumentation (RS0008765, mit einer Ausnahme im Beisatz T2), andererseits nach RS0031382, Auslegung brauche es nur bei mehrdeutigen,
   mißverständlichen oder unvollständigen Bestimmungen; siehe
   `ABGB.AuslegungWortlaut` (Issue #399). Ob ein Wortlaut eindeutig ist, ist Parameter.
 * **Die Stufenfolge des § 7 ist eine Vorrangfolge** (`stufe1_geht_vor`, `stufe2_nur_nach_stufe1`, `offen_gdw`, `stufenfolge_hat_beleg`): Eine

@@ -63,3 +63,14 @@ Liste enthält RS0008806 und RS0008790 (Zweck bzw. Absicht erst bei zweifelhafte
 | K3: RS0031382 gekürzt | zweiter Satz ergänzt und in der Spannung genannt. |
 | K3: Entfaltungen als Befund | als ausgewiesen gekennzeichnet; Modultabelle und Befund nennen `wortlaut_allein_nie_ja`, `korrektur_monoton`; die Uneinigkeit stützt sich auf die Wortlaute. |
 | K4: `ABGB/Auslegung.lean` (RS0031382, RS0008768) | beide Umschreibungen vervollständigt. |
+
+## Nachtrag aus einer weiteren Durchsicht
+
+Eine weitere Durchsicht durch einen KI-Agenten fand noch vier Punkte, an den gespeicherten RIS-Seiten nachgeprüft:
+
+| Fund | Erledigung |
+|---|---|
+| RS0008768 nennt eine hinreichende Lage (‚dann ist … kein Raum‘), Befund, Antwort und Befundliste lasen sie als notwendig (‚erst‘, ‚nur‘) | umformuliert; dass nur diese Lage `.ja` ergibt, steht jetzt als Eigenschaft des Modells da. |
+| Beisatz T2: 5 Ob 6/11k steht im RIS mit ‚Vgl‘, spätere Entscheidungen (ab 10 ObS 82/23s) ohne T2 | unter ‚Rechtsprechung‘ ergänzt. |
+| RS0031382 in der Befundliste auf ‚Mehrdeutigkeit‘ verkürzt | vollständig umschrieben, RS0008788 daneben genannt. |
+| `ABGB/Auslegung.lean` nannte T2 eine ‚Gegenausnahme‘ | ‚Ausnahme‘. |
