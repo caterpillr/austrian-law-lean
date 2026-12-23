@@ -88,7 +88,7 @@ theorem finstrg_behoerde_beispiele :
 
 /-- **Befund:** Schmuggel und Hinterziehung von Umsatzsteuer im Inland fallen unter verschiedene Behörden; ihre Beträge werden deshalb nach § 53 Abs 1 nicht zusammengerechnet. -/
 theorem schmuggel_und_inlandssteuer_getrennt :
-    sachlichDieselbe [.warenverkehr, .uebrige] = false ∧ sachlichDieselbe [.warenverkehr, .hehlerei, .andereZollvorschrift] = true ∧ sachlichDieselbe [.uebrige, .uebrige] = true ∧
+    sachlichDieselbe [.warenverkehr, .uebrige] = false ∧ sachlichDieselbe [.warenverkehr, .hehlerei, .andereZollvorschrift] = true ∧ sachlichDieselbe [.uebrige, .uebrige] = true ∧ sachlichDieselbe [] = true ∧
     (let zoll : Zustaendigkeit.Vergehen := { wertCent := 7000000, vorsaetzlich := true, art := .eingangsAusgangsabgaben }
      let ust : Zustaendigkeit.Vergehen := { wertCent := 10000000, vorsaetzlich := true }
      Zustaendigkeit.organ zoll [zoll, ust] (sachlichDieselbe [.warenverkehr, .uebrige]) false = .spruchsenatWertbetrag) := by
@@ -177,6 +177,9 @@ def senatFuehrtZuEnde : Verhandlungsergebnis → Bool
 
 /-- § 64 Abs 1 Satz 2: Ist eine Untersuchungshandlung anfechtbar, weil sie eine unzuständige Behörde gesetzt hat? Nie; `false`. Andere Mängel sind davon nicht berührt. -/
 def untersuchungshandlungAnfechtbarWegenUnzustaendigkeit : Bool := false
+
+/-- Ausgewiesen (§ 64 Abs 1 Satz 2). -/
+theorem untersuchungshandlung_nicht_anfechtbar : untersuchungshandlungAnfechtbarWegenUnzustaendigkeit = false := rfl
 
 /-- § 64 Abs 3: Zwei Senate streiten über die Zuständigkeit. Es führt weiter, wer „zuerst mit der Sache befasst wurde“ (`true`: der erste). Bei gleichem Tag sagt das Datum nichts aus (`none`). -/
 def ersterFuehrtWeiter (befasstErster befasstZweiter : Datum) : Option Bool :=

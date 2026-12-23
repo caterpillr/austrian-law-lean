@@ -79,7 +79,7 @@ def imAmt (bestellt : Datum) (beendet : Option Datum) (tag : Datum) : Wertung :=
 /-- Beispiele zur Amtsdauer. -/
 theorem rsb_im_amt_beispiele :
     imAmt ⟨2021, 1, 1⟩ none ⟨2025, 12, 31⟩ = .ja ∧ imAmt ⟨2021, 1, 1⟩ none ⟨2026, 1, 1⟩ = .offen ∧ imAmt ⟨2021, 1, 1⟩ (some ⟨2026, 1, 1⟩) ⟨2026, 1, 1⟩ = .nein ∧ imAmt ⟨2021, 1, 1⟩ (some ⟨2024, 5, 2⟩) ⟨2024, 5, 1⟩ = .ja ∧
-    imAmt ⟨2021, 1, 1⟩ (some ⟨2024, 5, 2⟩) ⟨2024, 5, 2⟩ = .nein ∧ imAmt ⟨2021, 1, 1⟩ none ⟨2020, 12, 31⟩ = .nein ∧ imAmt ⟨2015, 12, 31⟩ none ⟨2016, 6, 1⟩ = .offen ∧ imAmt ⟨2016, 1, 1⟩ none ⟨2016, 6, 1⟩ = .ja := by
+    imAmt ⟨2021, 1, 1⟩ (some ⟨2024, 5, 2⟩) ⟨2024, 5, 2⟩ = .nein ∧ imAmt ⟨2021, 1, 1⟩ none ⟨2020, 12, 31⟩ = .nein ∧ imAmt ⟨2015, 12, 31⟩ none ⟨2016, 6, 1⟩ = .offen ∧ imAmt ⟨2016, 1, 1⟩ none ⟨2016, 6, 1⟩ = .ja ∧ imAmt ⟨2021, 1, 1⟩ none ⟨2021, 1, 1⟩ = .ja := by
   decide +kernel
 
 /-- § 74a Abs 1: Zahl der Stellvertreter: bis Ende 2025 zwei, seit 2026 „mit der erforderlichen Anzahl“ (`none`: das Gesetz nennt keine Zahl). -/
@@ -111,6 +111,9 @@ theorem beschwerde_bis_beispiele :
 
 /-- § 74b Abs 3: Kann dem Rechtsschutzbeauftragten eine gesetzliche Pflicht zur Geheimhaltung entgegengehalten werden? Nein. -/
 def geheimhaltungEntgegenzuhalten : Bool := false
+
+/-- Ausgewiesen (§ 74b Abs 3). -/
+theorem keine_geheimhaltung_gegen_rsb : geheimhaltungEntgegenzuhalten = false := rfl
 
 /-- § 74b Abs 4: letzter Tag des Berichts über das Jahr `jahr`: „bis spätestens 31. März des Folgejahres“. -/
 def berichtBis (jahr : Nat) : Datum := ⟨jahr + 1, 3, 31⟩

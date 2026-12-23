@@ -74,10 +74,10 @@ def imAmt (bestellt : Datum) (wiederbesetzt : Option Datum) (tag : Datum) : Bool
     | none => true
     | some w => Datum.lt tag w))
 
-/-- Beispiele zur Amtsdauer: Bestellung ab 1. Jänner 2020, sechs Jahre bis 31. Dezember 2025. -/
+/-- Beispiele zur Amtsdauer: Bestellung ab 1. Jänner 2020, sechs Jahre bis 31. Dezember 2025; ein früher bestellter Nachfolger beendet sie nicht vorzeitig. -/
 theorem im_amt_beispiele :
     imAmt ⟨2020, 1, 1⟩ (some ⟨2026, 1, 1⟩) ⟨2025, 12, 31⟩ = true ∧ imAmt ⟨2020, 1, 1⟩ (some ⟨2026, 1, 1⟩) ⟨2026, 1, 1⟩ = false ∧ imAmt ⟨2020, 1, 1⟩ none ⟨2026, 3, 2⟩ = true ∧
-    imAmt ⟨2020, 1, 1⟩ (some ⟨2026, 4, 1⟩) ⟨2026, 3, 2⟩ = true ∧ imAmt ⟨2020, 1, 1⟩ none ⟨2019, 12, 31⟩ = false ∧ imAmt ⟨2020, 1, 1⟩ none ⟨2020, 1, 1⟩ = true := by
+    imAmt ⟨2020, 1, 1⟩ (some ⟨2026, 4, 1⟩) ⟨2026, 3, 2⟩ = true ∧ imAmt ⟨2020, 1, 1⟩ none ⟨2019, 12, 31⟩ = false ∧ imAmt ⟨2020, 1, 1⟩ none ⟨2020, 1, 1⟩ = true ∧ imAmt ⟨2020, 1, 1⟩ (some ⟨2025, 12, 1⟩) ⟨2025, 12, 31⟩ = true := by
   decide +kernel
 
 /-! ## Welcher Senat? (§ 68 Abs 2 und 3) -/

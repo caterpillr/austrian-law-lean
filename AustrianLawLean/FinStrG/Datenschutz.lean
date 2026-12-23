@@ -177,7 +177,7 @@ def zuLoeschen (tag erfasst ereignis : Datum) (weiterErforderlich : Wertung) : O
 theorem zu_loeschen_beispiele :
     pruefungAm ⟨2026, 3, 2⟩ = ⟨2036, 3, 2⟩ ∧ spaetestensGeloescht ⟨2024, 6, 3⟩ = ⟨2084, 6, 3⟩ ∧ zuLoeschen ⟨2036, 3, 1⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .nein = some .nein ∧ zuLoeschen ⟨2036, 3, 2⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .nein = some .ja ∧
     zuLoeschen ⟨2036, 3, 2⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .ja = some .nein ∧ zuLoeschen ⟨2084, 6, 3⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .ja = some .nein ∧ zuLoeschen ⟨2084, 6, 4⟩ ⟨2024, 6, 3⟩ ⟨2026, 3, 2⟩ .ja = some .ja ∧
-    zuLoeschen ⟨2018, 5, 24⟩ ⟨2004, 6, 3⟩ ⟨2005, 3, 2⟩ .nein = none ∧ zuLoeschen ⟨2018, 5, 25⟩ ⟨2004, 6, 3⟩ ⟨2005, 3, 2⟩ .nein = some .ja ∧ zuLoeschen ⟨2085, 3, 2⟩ ⟨2024, 6, 3⟩ ⟨2080, 3, 2⟩ .ja = some .offen := by
+    zuLoeschen ⟨2018, 5, 24⟩ ⟨2004, 6, 3⟩ ⟨2005, 3, 2⟩ .nein = none ∧ zuLoeschen ⟨2018, 5, 25⟩ ⟨2004, 6, 3⟩ ⟨2005, 3, 2⟩ .nein = some .ja ∧ zuLoeschen ⟨2085, 3, 2⟩ ⟨2024, 6, 3⟩ ⟨2080, 3, 2⟩ .ja = some .offen ∧ zuLoeschen ⟨2084, 6, 3⟩ ⟨2024, 6, 3⟩ ⟨2080, 3, 2⟩ .ja = some .nein := by
   decide +kernel
 
 /-- § 57d Abs 2: Protokolldaten (§ 50 DSG) sind drei Jahre aufzubewahren, soweit nicht der Datenbestand zulässigerweise früher gelöscht oder länger aufbewahrt wird. -/

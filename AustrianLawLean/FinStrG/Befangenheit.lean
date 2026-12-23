@@ -237,4 +237,7 @@ theorem beim_bfg_ueberstimmbar : senatGibtStatt 2 1 false = true ∧ senatGibtSt
 /-- § 74 Abs 4: Ist gegen die Entscheidung über die Ablehnung ein abgesondertes Rechtsmittel zulässig? Nein. -/
 def abgesondertesRechtsmittel : Bool := false
 
+/-- Ausgewiesen (§ 74 Abs 4). -/
+theorem ablehnung_ohne_abgesondertes_rechtsmittel : abgesondertesRechtsmittel = false := rfl
+
 end AustrianLawLean.FinStrG.Befangenheit

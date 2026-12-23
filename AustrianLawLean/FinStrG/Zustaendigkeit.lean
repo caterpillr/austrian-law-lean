@@ -431,6 +431,17 @@ theorem beispiele_organ :
     organ { v with wertCent := 20000000 } [{ v with wertCent := 20000000 }] true false = .gericht := by
   decide
 
+/-- Vier Fälle, in denen nur eine einzelne Regel den Ausschlag gibt: die Spruchsenatsgrenze beim Schmuggel auf den Cent (10 000 Euro); zweimal 50 000 Euro Schmuggel, zusammen über 75 000, aber nicht über 150 000 Euro;
+    und ein Umsatzsteuerbetrug, der nach Abs 3 ein kleines Vergehen derselben Finanzstrafbehörde vor das Gericht mitzieht. -/
+theorem einzelregeln_zustaendigkeit :
+    let zoll : Vergehen := { wertCent := 1000000, vorsaetzlich := true, art := .eingangsAusgangsabgaben }
+    let klein : Vergehen := { wertCent := 100000, vorsaetzlich := true }
+    let betrug : Vergehen := { klein with ustBetrug := true }
+    organ zoll [zoll] true false = .finanzstrafbehoerde ∧ organ { zoll with wertCent := 1000001 } [] true false = .spruchsenatWertbetrag ∧
+    (let z := { zoll with wertCent := 5000000 }; organ z [z, z] true false = .gericht ∧ organ z [z] true false = .spruchsenatWertbetrag) ∧
+    organ klein [klein, betrug] true false = .gericht ∧ organ klein [klein, betrug] false false = .finanzstrafbehoerde := by
+  decide
+
 /-! ## Grenzen früherer Fassungen und ihr Tag -/
 
 /-- Der Tag, zu dem die Fassungen verglichen sind. -/
@@ -453,7 +464,8 @@ theorem organ_grenztage_2023 :
     o ⟨2023, 7, 21⟩ 12000000 .sonstige = some .gericht ∧ o ⟨2023, 7, 22⟩ 12000000 .sonstige = some .spruchsenatWertbetrag ∧
     o ⟨2023, 7, 21⟩ 6000000 .eingangsAusgangsabgaben = some .gericht ∧ o ⟨2023, 7, 22⟩ 6000000 .eingangsAusgangsabgaben = some .spruchsenatWertbetrag ∧
     o ⟨2023, 7, 21⟩ 10000000 .sonstige = some .spruchsenatWertbetrag ∧ o ⟨2023, 7, 21⟩ 10000001 .sonstige = some .gericht ∧
-    o ⟨2023, 7, 22⟩ 15000000 .sonstige = some .spruchsenatWertbetrag ∧ o ⟨2023, 7, 22⟩ 15000001 .sonstige = some .gericht := by
+    o ⟨2023, 7, 22⟩ 15000000 .sonstige = some .spruchsenatWertbetrag ∧ o ⟨2023, 7, 22⟩ 15000001 .sonstige = some .gericht ∧
+    (let a : Vergehen := { wertCent := 10000000, vorsaetzlich := true }; organNachRecht ⟨2023, 7, 22⟩ a [a, a] true false = some .gericht ∧ organNachRecht ⟨2023, 7, 22⟩ a [a, a] false false = some .spruchsenatWertbetrag) := by
   decide +kernel
 
 /-- Die früheren Änderungen: 2011 stiegen beide Gerichtsgrenzen (80 000 Euro), 2019 sank die Spruchsenatsgrenze bei Schmuggel (12 000 Euro). Vor 2002 keine Aussage. -/
@@ -526,5 +538,8 @@ theorem verband_beim_gericht_grenztag :
 
 /-- § 53 Abs 8 Satz 2: Sind Maßnahmen zur Sicherung von Beweisen wegen Unzuständigkeit anfechtbar, wenn sich später das Gericht als zuständig erweist? Nein. -/
 def beweissicherungAnfechtbarWegenUnzustaendigkeit : Bool := false
+
+/-- Ausgewiesen (§ 53 Abs 8 Satz 2). -/
+theorem beweissicherung_nicht_anfechtbar : beweissicherungAnfechtbarWegenUnzustaendigkeit = false := rfl
 
 end AustrianLawLean.FinStrG.Zustaendigkeit
