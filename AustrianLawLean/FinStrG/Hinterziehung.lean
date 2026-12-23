@@ -37,7 +37,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 33 (Justiz 150, VwGH 399 Treffer, je
 
 ## Befunde
 
-* **Falsche Verluste sind seit 2026 schon strafbar, bevor sie Steuern sparen** (`verluste_grenztage`). Der Rahmen richtet sich nach der Steuer, die auf einen Gewinn in dieser Höhe anfiele (`verlust_beispiele`): Bei 100 000 Euro erfundenem Verlust
+* **Falsche Verluste sind seit 2026 schon strafbar, bevor sie Steuern sparen** (`verluste_grenztage`). Der Rahmen richtet sich nach der Steuer, die auf einen Gewinn in dieser Höhe anfiele (`finanz_verlust_beispiele`): Bei 100 000 Euro erfundenem Verlust
   einer GmbH sind das 23 000 Euro, die Geldstrafe geht bis 46 000 Euro.
 * **Die verjährte Jahrestat schützt nicht** (`voranmeldung_faelle`): Kann die Hinterziehung der Jahresumsatzsteuer nicht mehr bestraft werden, sind die falschen Voranmeldungen wieder für sich strafbar.
 
@@ -49,7 +49,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 33 (Justiz 150, VwGH 399 Treffer, je
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 33 Abs 3, 3a, 5, 34 Abs 1 FinStrG (Zeitpunkt der Verkürzung, erfundene Verluste, Voranmeldung und Jahressteuer), OGH RS0087066, RS0086719, RS0142809, VwGH Ro 2015/16/0029 | `bewirkt_je_litera`, `verluste_grenztage`, `verlust_beispiele`, `voranmeldung_faelle`
+-- Modultabelle: §§ 33 Abs 3, 3a, 5, 34 Abs 1 FinStrG (Zeitpunkt der Verkürzung, erfundene Verluste, Voranmeldung und Jahressteuer), OGH RS0087066, RS0086719, RS0142809, VwGH Ro 2015/16/0029 | `bewirkt_je_litera`, `verluste_grenztage`, `finanz_verlust_beispiele`, `voranmeldung_faelle`
 
 namespace AustrianLawLean.FinStrG.Hinterziehung
 
@@ -130,7 +130,7 @@ def verlustWertbetragCent (jahr : Nat) (koerperschaft : Bool) (verlustCent : Nat
   if koerperschaft then KStG.Koerperschaftsteuer.steuerJahr jahr verlustCent else (EStG.VeranlagungBeschraenkt.steuerBeschraenkt jahr verlustCent).map (100 * ·)
 
 /-- 100 000 Euro erfundener Verlust für 2026: bei einer GmbH 23 000 Euro Wertbetrag und 46 000 Euro Höchststrafe, bei einer natürlichen Person 39 259 Euro und 78 518 Euro. Ein kleiner Verlust einer natürlichen Person kann einen Wertbetrag von null haben. -/
-theorem verlust_beispiele :
+theorem finanz_verlust_beispiele :
     verlustWertbetragCent 2026 true 10000000 = some 2300000 ∧ (verlustWertbetragCent 2026 true 10000000).map (Strafrahmen.geldstrafeHoechstCent .hinterziehung) = some 4600000 ∧
     verlustWertbetragCent 2026 false 10000000 = some 3925900 ∧ (verlustWertbetragCent 2026 false 10000000).map (Strafrahmen.geldstrafeHoechstCent .hinterziehung) = some 7851800 ∧
     verlustWertbetragCent 2026 false 200000 = some 0 ∧ verlustWertbetragCent 2025 false 10000000 = none := by

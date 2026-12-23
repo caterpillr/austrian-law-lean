@@ -46,7 +46,7 @@ Abfragen am 23. Dezember 2026 nach Norm: § 38 (Justiz 55 Treffer, die ersten zw
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 38a, 39, 40, 41, 47 FinStrG (Bande, Waffe, Abgabenbetrug, Umsatzsteuerbetrug, Rückfall), OGH RS0130035, RS0134425, RS0130536, RS0086279, RS0076118, RS0085984 | `abgabenbetrug_faelle`, `strafrahmen_rangfolge`, `betrugsbetrag_beispiel`, `umsatzsteuerbetrug_faelle`, `rueckfall_grenzen`
+-- Modultabelle: §§ 38a, 39, 40, 41, 47 FinStrG (Bande, Waffe, Abgabenbetrug, Umsatzsteuerbetrug, Rückfall), OGH RS0130035, RS0134425, RS0130536, RS0086279, RS0076118, RS0085984 | `abgabenbetrug_faelle`, `strafrahmen_rangfolge`, `betrugsbetrag_beispiel`, `umsatzsteuerbetrug_faelle`, `finanz_rueckfall_grenzen`
 
 namespace AustrianLawLean.FinStrG.Qualifikation
 
@@ -256,7 +256,7 @@ def rueckfall (einschlaegig : Bool) (geburt tat : Datum) (vs : List Vorstrafe) :
   einschlaegig && Grundlagen.Datum.vollendetAmAnfang geburt tat 19 && decide (2 ≤ (vs.filter (vorstrafeZaehlt tat)).length)
 
 /-- Die Fünfjahresgrenze auf den Tag, mit und ohne Haft; eine Vorstrafe genügt nicht, und vor dem neunzehnten Geburtstag gibt es keinen Rückfall. -/
-theorem rueckfall_grenzen :
+theorem finanz_rueckfall_grenzen :
     let v : Vorstrafe := { einschlaegig := true, vollzogen := true, getilgt := false, zusatzstrafe := false, fristAb := ⟨2020, 3, 10⟩, angehaltenTage := 0 }
     let g : Datum := ⟨1980, 1, 1⟩
     rueckfall true g ⟨2025, 3, 10⟩ [v, v] = true ∧ rueckfall true g ⟨2025, 3, 11⟩ [v, v] = false ∧ rueckfall true g ⟨2025, 4, 9⟩ [{ v with angehaltenTage := 30 }, { v with angehaltenTage := 30 }] = true ∧
@@ -283,7 +283,7 @@ def rueckfall41 (vorGericht : Bool) (h : Hoechstmass) : Hoechstmass :=
 def rueckfall47 (h : Hoechstmass) : Hoechstmass := { h with geldstrafeCent := umDieHaelfte h.geldstrafeCent }
 
 /-- Zahlen: Hinterziehung von 200 000 Euro vor Gericht (vier Jahre werden sechs) und von 50 000 Euro vor der Behörde (100 000 werden 150 000 Euro). -/
-theorem rueckfall_beispiele :
+theorem finanz_rueckfall_beispiele :
     rueckfall41 true ⟨40000000, some 48⟩ = ⟨40000000, some 72⟩ ∧ rueckfall41 false ⟨10000000, some 3⟩ = ⟨15000000, some 3⟩ ∧ rueckfall47 ⟨500000, none⟩ = ⟨750000, none⟩ ∧ rueckfall41 true ⟨100, none⟩ = ⟨100, none⟩ := by
   decide
 
