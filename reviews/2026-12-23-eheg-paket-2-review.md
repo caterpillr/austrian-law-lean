@@ -201,3 +201,7 @@ bleibt nur der Hilfssatz `ehegAusWertung_monoton`.
 konnte (nicht geprüft); ob eine vor der Ehe gemietete Wohnung ‚eingebracht‘ ist, ist nicht an einem Rechtssatz geprüft (4 Ob 194/11z
 nennt sie nur im Sachverhalt so). Kein Gate, kein Vollbau.
 
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `5baf7e2c`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
