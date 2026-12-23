@@ -235,7 +235,7 @@ sich um“ einen Betrag, ohne „insgesamt“, und Abs 1 Halbsatz 2 halbiert nur
 Nach der Lesart `jeVoll` vermindert sich jeder Grundbetrag um den vollen Betrag, nach `jeZurHaelfte` trägt jeder die
 Hälfte. Das Modell rechnet beide (`LesartBeide` im Konstruktor `Art.beide`); Hauptlesart ist `jeZurHaelfte`, weil
 sonst, wem beide Beihilfen zustehen, weniger bekommen kann als mit der Heimbeihilfe allein
-(`jeVoll_beide_weniger`). Für die einmalige Verminderung sprechen auch die Rechenbeispiele der ErläutRV 831 BlgNR XV. GP
+(`jeVoll_beide_weniger`). Für die einmalige Verminderung spricht auch das Rechenbeispiel A der ErläutRV 831 BlgNR XV. GP
 zur Vorläuferbestimmung (`SchBG/Verminderung.lean`). Eine Entscheidung dazu wurde nicht gefunden (gesucht:
 `ris.py judikatur "SchBeihG 1983 §12"` beim VwGH, nur 92/10/0434; die vier BVwG-Entscheidungen, die die Abfragen
 oben liefern, rechnen keinen Fall mit beiden Beihilfen und Elterneinkommen; Erläuterungen in RV 192 d.B. XVI. GP

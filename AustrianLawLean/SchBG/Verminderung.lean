@@ -35,7 +35,7 @@ Rundung je Hälfte, die `Hoehe` dabei anwendet, stützen sie nicht.
 Außerdem soll das neue System Tabellen ermöglichen, ‚bei denen der Unterschied zwischen den Beihilfen (auch bei
 gemeinsamem Bezug von Schul- und Heimbeihilfe) nur 100 S beträgt‘ (S. 8, ebenso S. 11: ‚selbst bei
 gleichzeitigem Bezug‘). Mit halber Verminderung und Rundung jeder Beihilfe für sich auf 100 S sprängen beide
-Grundbeträge (9 500 und 11 200 S) beim selben Einkommen, die Summe also um 200 S (`rundung_je_haelfte_sprung`).
+Beihilfen (Grundbeträge 9 500 und 11 200 S) beim selben Einkommen, die Summe also um 200 S (`rundung_je_haelfte_sprung`).
 Für die heutige Rundung auf volle Euro wird daraus kein Schluss gezogen.
 
 `SchBG/Hoehe.lean` (Annahme 1 im Kopf) verweist auf diesen Abschnitt. Materialien sind Auslegungsbehelf, keine Rechtsprechung.
@@ -53,6 +53,9 @@ mit dem geltenden Wortlaut geschlossen. Die Suche nach Rechtsprechung steht in `
   § 11 Abs 4: „jeweils“). Gegenüber einer einmal gerundeten Summe macht das, solange keine der beiden rechnerisch
   negativ ist, höchstens 1 Euro aus, in beide Richtungen. Beispiel A der Materialien nennt 10 200 S; die damalige
   Rundung je Beihilfe hätte 4 200 + 5 900 = 10 100 S ergeben. Das Beispiel wendet die Rundung also nicht je Hälfte an.
+  Ist eine der beiden rechnerisch negativ, gehen die Summenrechnung der Vorlage und das Abschneiden je Beihilfe
+  weiter auseinander (`gesamt_weicht_mehr_ab`, `SchBG/Hoehe.lean`, Annahme 1); diesen Fall zeigen die Beispiele
+  nicht.
 
 ## Geltungsbeginn
 
@@ -63,6 +66,7 @@ Betragstabelle; die Zahlenbeispiele mit `betraege2026` gelten für das Schuljahr
 ## Nicht modelliert
 
 * Die Staffel der Vorlage über 105 000 S (35, 45, 55 %), ihre Absetzbeträge und die übrigen Änderungen.
+* Die Mindestgrenze von 1 000 S (§§ 6 Abs 3 und 8 Abs 4 der Vorlage); unter ihr lägen auch die 700 S.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -125,6 +129,13 @@ theorem beide_richtungen_ein_euro :
       gesamtEuro betraege2026 (elternFall (.beide .jeZurHaelfte) 1051400) + 1 ∧
     betragEuro betraege2026 (elternFall (.beide .jeZurHaelfte) 1052000) + 1 =
       gesamtEuro betraege2026 (elternFall (.beide .jeZurHaelfte) 1052000) := by
+  decide +kernel
+
+/-- **Ohne die Voraussetzung gilt die Schranke nicht (2026/27, nur Elterneinkommen):** Bei 30 000 Euro ist eine
+    Beihilfe rechnerisch negativ; getrennt gerechnet sind es 246 Euro, als Summe gerundet 72 Euro. -/
+theorem gesamt_weicht_mehr_ab :
+    betragEuro betraege2026 (elternFall (.beide .jeZurHaelfte) 3000000) = 246 ∧
+    gesamtEuro betraege2026 (elternFall (.beide .jeZurHaelfte) 3000000) = 72 := by
   decide +kernel
 
 /-- Anwendung von `gesamt_hoechstens_ein_euro` auf 20 000 Euro Bemessungsgrundlage der Eltern (2026/27). -/
