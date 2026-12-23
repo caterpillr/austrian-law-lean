@@ -57,7 +57,9 @@ stimmt mit dem Gesamttext überein. § 1 hat `LSB40002888` (gültig ab 1. 10. 20
   Voraussetzungen vorliegen (§ 42 Abs 2: Feststellung durch Verordnung; nicht modelliert). Das Modell prüft nur Landesstraßen (Eingabe `landesstrasse`); für andere Straßen sagt es nichts.
 * **Die Frist und die Entscheidung des Landes:** Ob die Landesstraßenverwaltung zustimmt, rechnet das Modell nicht; der Verfahrensgang
   (§ 8 AVG 1950) ist nicht modelliert.
-* **Übergangsbestimmungen (§ 47):** nicht geprüft; das Modell gilt für die Fassung des Gesamttextes vom 23.12.2026.
+* **Übergangsbestimmungen (§ 47 Abs 1 bis 10):** gelesen; keine nennt § 25. § 25 gilt laut Paragraphen-Seite in dieser Fassung seit 12. 12. 1972;
+  für frühere Zeitpunkte sagt das Modell nichts.
+* **Bestehende Zustimmungen:** Ob für ein Vorhaben schon eine Zustimmung vorliegt, ist keine Eingabe.
 * **Bauordnung und Raumplanung des Landes:** nicht berührt.
 
 -- Modultabelle: § 25 Abs 1 bis 3, § 1 Abs 3 Sbg. LStG 1972 | `zone_12m`, `baulinie`, `ortschaft_satz1`, `ortsumfahrung`, `weidezaun`, `versagung`
@@ -105,7 +107,7 @@ inductive Ergebnis where
     dann die Zone, dann die Stufe innerhalb der Ortschaft (nur Satz 1), zuletzt die volle Regel außerhalb oder als Ortsumfahrung. -/
 def pruefe (l : Lage) (widerspruch : Wertung) : Ergebnis :=
   if !l.landesstrasse then .nichtErfasst
-  else if l.innerhalbOrtschaft && l.baulinie && l.ortsumfahrung then .offen
+  else if l.innerhalbOrtschaft && l.baulinie && l.ortsumfahrung && decide (l.abstandCm ≤ zonenTiefe) then .offen
   else if l.innerhalbOrtschaft && l.baulinie then .baulinieEinhalten
   else if decide (zonenTiefe < l.abstandCm) then .nichtErfasst
   else if l.innerhalbOrtschaft && !l.ortsumfahrung then .zustimmungNoetig
@@ -134,7 +136,8 @@ theorem ortschaft_satz1 :
 theorem baulinie :
     pruefe ⟨true, 50, true, false, false, true⟩ nein = .baulinieEinhalten ∧
       pruefe ⟨true, 5000, true, false, false, true⟩ nein = .baulinieEinhalten ∧
-      pruefe ⟨true, 500, true, true, false, true⟩ nein = .offen := by
+      pruefe ⟨true, 500, true, true, false, true⟩ nein = .offen ∧
+      pruefe ⟨true, 1201, true, true, false, true⟩ nein = .baulinieEinhalten := by
   decide
 
 /-- Eine Ortsumfahrung holt die volle Regel des Abs 2 zurück: Weidezaun-Ausnahme gilt wieder. Beispiel: Weidezaun in 5 m im Ort, Ortsumfahrung. -/

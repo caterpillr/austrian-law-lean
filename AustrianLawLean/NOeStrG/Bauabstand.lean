@@ -6,7 +6,8 @@ import AustrianLawLean.Grundlagen.Wertung
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Landesrecht Niederösterreich, geltende Fassung am 23. Dezember 2026 (Abruf des Gesamttextes). Gesetzesnummer
-20000791, Stammfassung „StF: LGBl. 8500-0“, zuletzt geändert durch LGBl. Nr. 104/2025; § 13b steht in dieser Fassung. Dokumentnummer
+20000791, Stammfassung „StF: LGBl. 8500-0“, zuletzt geändert durch LGBl. Nr. 104/2025; § 13b steht in dieser Fassung und gilt so seit 1. 1. 2026 (für frühere Zeitpunkte
+sagt das Modell nichts). Dokumentnummer
 von § 13b: `LNO40082854`. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), Landesrecht Niederösterreich.
 
 Zitate:
@@ -48,6 +49,7 @@ die Befunde stützen sich auf den Wortlaut.
 * **§ 13a und § 6 (Landesstraßenbaugebiet, Verordnung über Planungsgebiete):** Eine Verordnung oder Bewilligung nach § 12 legt eigene Flächen fest
   und ist ein anderes Regime (Einlösung nach § 13a Abs 2). Das Modell führt sie nicht.
 * **§ 14 (Duldung, Verpflichtungen der Grundeigentümer):** Eigene Pflichten neben dem Bauverbot, nicht geprüft.
+* **§ 26 Abs 1 (alte Bescheide):** Bescheide aus der Zeit vor diesem Gesetz bleiben bestehen; bestehende Bewilligungen sind keine Eingabe.
 * **§ 27 Abs 3 (Übergangsregel zur Novelle LGBl. Nr. 104/2025):** Die Übergangsregel für anhängige Verfahren hängt an der Fassung vor der Novelle LGBl. Nr. 104/2025
   und wird hier nicht untersucht.
 * **Bauordnung und Raumordnung des Landes:** nicht berührt; das Modell sagt nichts über Baubewilligungen.

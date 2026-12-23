@@ -23,7 +23,7 @@ open AustrianLawLean.NOeStrG.Bauabstand in
 /-- **Frage:** Ich möchte in Niederösterreich einen Carport 8 m neben einer Landesstraße außerhalb eines Ortsbereichs errichten. Brauche ich
     dafür die Zustimmung des Straßenerhalters?
     **Antwort:** Ja, das Verbot des § 13b Abs 1 gilt, weil 8 m innerhalb der 10 m liegen (Grenze gehört dazu). Ob der Straßenerhalter
-    zustimmen muss, hängt an den vier Gesichtspunkten des Abs 2; sind sie alle nicht beeinträchtigt, muss er zustimmen. Angenommen ist hier,
+    zustimmen muss, hängt an den fünf Gesichtspunkten des Abs 2; sind sie alle nicht beeinträchtigt, muss er zustimmen. Angenommen ist hier,
     dass keiner beeinträchtigt ist (Annahme, nicht geprüft). -/
 theorem frage_noe_carport_acht_meter :
     pruefe ⟨800, true, false⟩ ⟨nein, nein, nein, nein, nein⟩ = .zustimmungZuErteilen := by
@@ -46,7 +46,7 @@ open AustrianLawLean.VbgStrG.Bauabstand in
     **Antwort:** Nein. Der Abstand für übrige öffentliche Straßen ist 4 m (§ 43 Abs 1); 5 m liegen außerhalb. Die Messung ab der
     Grundstücksgrenze ist hier angenommen. Bei 4 m oder weniger wäre die Zustimmung nötig. -/
 theorem frage_vbg_mauer_fuenf_meter :
-    pruefe ⟨.uebrige, 500⟩ nein nein = .nichtVerboten := by
+    pruefe ⟨.uebrige, 500⟩ nein nein = .nichtErfasst := by
   decide
 
 open AustrianLawLean.VbgStrG.Bauabstand in

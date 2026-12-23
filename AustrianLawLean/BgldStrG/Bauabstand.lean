@@ -8,10 +8,11 @@ Keine Rechtsauskunft. Siehe README.
 Fassung: RIS, Landesrecht Burgenland, ‚Gesamte Rechtsvorschrift für Burgenländisches Straßengesetz 2005, Fassung vom 23.12.2026‘
 (Abruf des Gesamttextes). Gesetzesnummer 20000352, Stammfassung „StF: LGBl. Nr. 79/2005“, Änderungen LGBl. Nr. 11/2007, 20/2007,
 79/2013, 80/2018 und 34/2025 (letzte Änderung, § 43 Abs 5). Dokumentnummer von § 32: `LBG40005869` (Paragraphen-Seite: „§ 32 gültig ab 01.10.2005“, zuletzt
-aktualisiert am 7. 12. 2011, keine Außerkrafttretens-Angabe). Die Fassung ist die des Gesamttextes. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), Landesrecht Burgenland.
+aktualisiert am 7. 12. 2011, keine Außerkrafttretens-Angabe). Die Fassung ist die des Gesamttextes. § 32 gilt in dieser Fassung seit 1. 10. 2005; für frühere Zeitpunkte sagt das
+Modell nichts. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), Landesrecht Burgenland.
 
 Zitate:
-* **§ 32 Abs 1:** „In einer Entfernung bis 15 m beiderseits der Landesstraßen außerhalb von Ortsgebieten dürfen neue Anlagen jeder Art nicht errichtet werden. Dies gilt auch für Zu- und Umbauten, wenn dadurch der Abstand der Anlage zur Landesstraße verringert wird. Die Landesstraßenverwaltung hat Ausnahmen vom Bauverbot zuzustimmen, soweit dadurch nicht a) der Bauzustand der Straße, b) der Lichtraum, der Verkehrszeichenraum und der von unterirdischen Einbauten freizuhaltender Raum, c) vorhandene Planungen für Straßenausbaumaßnahmen, d) erforderliche zukünftige Maßnahmen auf Grund der prognostizierbaren Verkehrszunahme oder e) die Verkehrssicherheit beeinträchtigt wird. Wird die Zustimmung nicht binnen sechs Wochen ab Einlangen des Ansuchens erteilt, entscheidet die Behörde auf Antrag über die Ausnahmebewilligung.“
+* **§ 32 Abs 1:** „In einer Entfernung bis 15 m beiderseits der Landesstraßen außerhalb von Ortsgebieten dürfen neue Anlagen jeder Art nicht errichtet werden. Dies gilt auch für Zu- und Umbauten, wenn dadurch der Abstand der Anlage zur Landesstraße verringert wird. Die Landesstraßenverwaltung hat Ausnahmen vom Bauverbot zuzustimmen, soweit dadurch nicht a. der Bauzustand der Straße, b. der Lichtraum, der Verkehrszeichenraum und der von unterirdischen Einbauten freizuhaltender Raum, c. vorhandene Planungen für Straßenausbaumaßnahmen d. erforderliche zukünftige Maßnahmen auf Grund der prognostizierbaren Verkehrszunahme oder e. die Verkehrssicherheit beeinträchtigt wird. Wird die Zustimmung nicht binnen sechs Wochen ab Einlangen des Ansuchens erteilt, entscheidet die Behörde auf Antrag über die Ausnahmebewilligung.“
 * **§ 32 Abs 2:** „Erwächst einer Grundeigentümerin oder einem Grundeigentümer durch die Verweigerung der Ausnahmebewilligung gemäß Abs. 1 ein Nachteil, so kann hieraus ein Entschädigungsanspruch nicht abgeleitet werden.“
 * **§ 32 Abs 3:** „Die Breite der in Abs. 1 genannten Zonen ist vom äußeren Rand des Straßengrabens, bei Straßen in Dammlage vom Böschungsfuß, bei Straßen in Einschnittslage von der oberen Einschnittsböschungskante, in Ermangelung von Gräben und Böschungen von der äußeren Begrenzungslinie der Straßenbankette zu messen. Die inneren Grenzen des Bauverbotsbereiches werden durch die Landesstraßengrundgrenzen gebildet.“
 
@@ -46,8 +47,10 @@ Abgefragt am 23. 12. 2026 (VwGH). Die Suche ‚Burgenländisches Straßengesetz�
 * **§ 32 Abs 4 (Beseitigung auf Antrag):** Rechtsfolge bei vorschriftswidrigem Zustand, nicht modelliert.
 * **§ 33 (benachbarte Waldungen, 4 m) und § 34 (Nachbarn, Wasser, Schneeräumgut, Pflügen in 4 m):** Eigene Pflichten neben dem Bauverbot, nicht
   modelliert.
-* **§ 42 (Übergangsbestimmungen) und § 43 Abs 5 (Inkrafttreten der Novelle 34/2025):** nicht untersucht; das Modell gilt für den Gesamttext vom
-  23.12.2026.
+* **§ 42 Abs 1 (alte Akte und Zustimmungen):** Behördliche Akte und Zustimmungen der Straßenverwaltung nach den früheren Vorschriften (§ 43 Abs 2,
+  Bundesstraßengesetz 1971 und Vorgänger) bleiben unberührt; anhängige Verfahren sind nach diesem Gesetz weiterzuführen. Das Modell kennt keine
+  bestehende Zustimmung: Für eine danach schon erlaubte Anlage gilt sein Ergebnis nicht.
+* **§ 43 Abs 5 (Inkrafttreten der Novelle 34/2025):** betrifft § 32 nicht (§ 32 gilt seit 1. 10. 2005 unverändert, laut Paragraphen-Seite).
 * **Bauordnung und Raumplanung des Landes:** nicht berührt.
 
 -- Modultabelle: § 32 Abs 1 bis 3 Bgld. StraßenG 2005 | `zone_15m`, `zu_umbau`, `ausnahme_pflicht`

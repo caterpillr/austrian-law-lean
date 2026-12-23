@@ -29,8 +29,10 @@ die Befunde stützen sich auf den Wortlaut.
   Zustimmung bei 6,00 m (600 cm) noch, bei 6,01 m nicht mehr. „Innerhalb einer Entfernung von“ wird als Abstand ≤ Zonentiefe gelesen (Lesart).
   Gemessen wird ab der Grenze des Straßengrundstücks; ein Straßenkörper ohne eigenes Grundstück misst ab Graben oder Bankett. Welche Messung
   zutrifft, ist Eingabe.
-* **Der Bebauungsplan geht vor (`bebauungsplan_vorrang`):** Legt ein Bebauungsplan oder eine Verordnung über die Art der Bebauung etwas
-  anderes fest, gilt Abs 1 an dieser Stelle nicht (`ja`). Ob er das tut, ist eine Auslegungsfrage; ist sie offen, bleibt das Ergebnis offen.
+* **Der Bebauungsplan geht vor (`bebauungsplan_vorrang`):** Bestimmt ein Bebauungsplan oder eine Verordnung über die Art der Bebauung etwas
+  anderes (`ja`), gilt statt Abs 1 diese Regel (`planGilt`). Sie kann kleinere oder größere Abstände festlegen; das Modell kennt sie nicht und
+  sagt nicht, ob das Bauwerk zulässig ist. Ob der Plan etwas anderes bestimmt, ist eine Auslegungsfrage; ist sie offen, bleibt das Ergebnis
+  offen, auch außerhalb der 6 m oder 4 m.
 * **Die Zustimmung ist zu erteilen, wenn keine ungünstigen Rückwirkungen entstehen (`zustimmung`):** Die Wertung ‚ungünstige Rückwirkungen für die Straßenbenützer‘ ist eine Eingabe; `nein` heißt Zustimmung zu erteilen; `ja` heißt Lesart `keinAnspruchAufZustimmung` (Umkehrschluss, nicht im Wortlaut; die Behörde kann nach Abs 3 Satz 3 einen geringeren Abstand zulassen, nicht modelliert); `offen` heißt offen.
 * **Einfriedungen: nur eine Höhenregel ist modelliert (`einfriedung_stacheldraht`):** Nach § 44 Abs 2 Satz 1 darf Stacheldraht bei höchstens 2 m
   Abstand vom Bankett nur über 2 m Höhe angebracht werden (Grenze: 200 cm gehört zur Regel). Ob die Benützung der Straße beeinträchtigt
@@ -49,8 +51,11 @@ die Befunde stützen sich auf den Wortlaut.
 * **§ 44 Abs 1 (Einfriedungen, die die Benützung beeinträchtigen; Beseitigung durch die Behörde) und Abs 3 (Schneeräumung):** Wertung und Entschädigung,
   nicht modelliert.
 * **§ 45 Abs 2 (Beseitigung von Bäumen durch Bescheid):** nicht modelliert.
-* **§ 63 bis § 68 (Übergangsbestimmungen):** Keine Übergangsregel betrifft § 43 bis § 45 unmittelbar; die Novelle LGBl. Nr. 44/2013
-  (§ 65) regelt Entschädigungsverfahren, nicht den Bauabstand. Das ist am Gesetzestext abgelesen, nicht an den Materialien geprüft.
+* **§ 64 Abs 7 (alte Ausnahmen nach dem Bundesstraßengesetz 1971):** Eine Zustimmung zu einer Ausnahme oder eine Ausnahmebewilligung nach § 21
+  Abs 2 BStG 1971 in der Fassung vor BGBl. I Nr. 50/2002 gilt als Zustimmung oder Zulassung nach § 43 Abs 3. Bestehende Zustimmungen sind keine
+  Eingabe: Für eine danach schon erlaubte Anlage gilt das Ergebnis nicht.
+* **Übrige Übergangsbestimmungen (§ 63 bis § 68):** Die sonst gelesenen Regeln nennen § 43 bis § 45 nicht. Die §§ 43 bis 45 gelten in der
+  Fassung LGBl. Nr. 44/2013 seit 1. 1. 2014; für frühere Zeitpunkte sagt das Modell nichts. Materialien nicht gelesen.
 * **Bauordnung und Baurecht des Landes:** nicht berührt.
 
 -- Modultabelle: §§ 43, 44 Abs 2, 45 Abs 1 Vbg. StraßenG | `zone_grenze`, `bebauungsplan_vorrang`, `zustimmung`, `einfriedung_stacheldraht`, `elektrozaun_abstand`, `baum_zustimmung`
@@ -80,24 +85,28 @@ structure Lage where
   strasse : Strasse
   abstandCm : Nat
 
-/-- Ergebnis für ein Bauwerk oder eine Anlage nach § 43. `nichtVerboten`: Abs 1 erfasst die Stelle nicht (außerhalb der Zone, oder der
-    Bebauungsplan legt etwas anderes fest). `zustimmungZuErteilen`: Die Unterschreitung ist zu genehmigen (§ 43 Abs 3). `keinAnspruchAufZustimmung`:
+/-- Ergebnis für ein Bauwerk oder eine Anlage nach § 43. `nichtErfasst`: die Stelle liegt außerhalb der Zone des Abs 1 (ein Bescheid nach
+    Abs 2 über größere Abstände ist nicht geprüft; keine Aussage, ob das Bauwerk zulässig ist). `planGilt`: Bebauungsplan oder Verordnung
+    bestimmen etwas anderes, ihr Inhalt ist nicht modelliert. `zustimmungZuErteilen`: Die Unterschreitung ist zu genehmigen (§ 43 Abs 3). `keinAnspruchAufZustimmung`:
     Die Zustimmung ist nicht zu erteilen; die Behörde kann einen geringeren Abstand nach Abs 3 Satz 3 zulassen (nicht modelliert). `offen`. -/
 inductive Ergebnis where
-  | nichtVerboten
+  | nichtErfasst
+  | planGilt
   | zustimmungZuErteilen
   | keinAnspruchAufZustimmung
   | offen
   deriving DecidableEq, Repr
 
-/-- Ergebnis nach § 43. `keinAnspruchAufZustimmung` ist eine Lesart (Umkehrschluss aus Abs 3 Satz 1, nicht im Wortlaut): die Zustimmung ist dann nicht zu erteilen, die Behörde kann nach Satz 3 entscheiden (nicht modelliert). `bebauungsplan` ist die Wertung ‚legt für die Stelle etwas anderes fest‘; `rueckwirkungen` die Wertung ‚ungünstige Rückwirkungen für die Straßenbenützer‘. Ist der Bebauungsplan offen, bleibt das Ergebnis innerhalb der Zone offen (außerhalb entscheidet die Zone allein); sonst entscheidet die Zone und dann
-    die Rückwirkung. Ein Plan kann auch größere Abstände festlegen; das ist hier nicht geprüft. -/
+/-- Ergebnis nach § 43. `keinAnspruchAufZustimmung` ist eine Lesart (Umkehrschluss aus Abs 3 Satz 1, nicht im Wortlaut): die Zustimmung ist dann nicht zu erteilen, die Behörde kann nach Satz 3 entscheiden (nicht modelliert). `bebauungsplan` ist die Wertung ‚es ist etwas anderes bestimmt‘;
+    `rueckwirkungen` die Wertung ‚ungünstige Rückwirkungen für die Straßenbenützer‘. Zuerst entscheidet der Plan (Abs 1 gilt nur, soweit nichts
+    anderes bestimmt ist), dann die Zone, dann die Rückwirkung. -/
 def pruefe (l : Lage) (bebauungsplan rueckwirkungen : Wertung) : Ergebnis :=
-  if zonenTiefe l.strasse < l.abstandCm then .nichtVerboten
-  else match bebauungsplan with
-    | ja => .nichtVerboten
-    | offen => .offen
-    | nein => match rueckwirkungen with
+  match bebauungsplan with
+  | ja => .planGilt
+  | offen => .offen
+  | nein =>
+    if zonenTiefe l.strasse < l.abstandCm then .nichtErfasst
+    else match rueckwirkungen with
       | nein => .zustimmungZuErteilen
       | ja => .keinAnspruchAufZustimmung
       | offen => .offen
@@ -132,16 +141,17 @@ def baumZustimmungNoetig (abstandCm : Nat) : Bool :=
     Landesstraße. -/
 theorem zone_grenze :
     pruefe ⟨.landesstrasse, 600⟩ nein nein = .zustimmungZuErteilen ∧
-      pruefe ⟨.landesstrasse, 601⟩ nein nein = .nichtVerboten ∧
+      pruefe ⟨.landesstrasse, 601⟩ nein nein = .nichtErfasst ∧
       pruefe ⟨.uebrige, 400⟩ nein ja = .keinAnspruchAufZustimmung ∧
-      pruefe ⟨.uebrige, 401⟩ nein ja = .nichtVerboten := by
+      pruefe ⟨.uebrige, 401⟩ nein ja = .nichtErfasst := by
   decide
 
-/-- Legt der Bebauungsplan etwas anderes fest, gilt Abs 1 an der Stelle nicht, auch bei 1 cm Abstand. Beispiel: Gartenmauer an einer
-    Gemeindestraße, Plan legt für die Stelle etwas anderes fest. -/
+/-- Bestimmt der Plan etwas anderes, gilt er statt Abs 1, bei 1 cm ebenso wie außerhalb der 4 m. Beispiel: Gartenmauer an einer
+    Gemeindestraße. -/
 theorem bebauungsplan_vorrang :
-    pruefe ⟨.uebrige, 100⟩ ja nein = .nichtVerboten ∧
-      pruefe ⟨.uebrige, 100⟩ offen nein = .offen := by
+    pruefe ⟨.uebrige, 100⟩ ja nein = .planGilt ∧
+      pruefe ⟨.uebrige, 500⟩ ja nein = .planGilt ∧
+      pruefe ⟨.uebrige, 500⟩ offen nein = .offen := by
   decide
 
 /-- Die Zustimmung entscheidet sich an der Rückwirkung; ist sie offen, bleibt das Ergebnis offen. Beispiel: Zufahrt an einer
