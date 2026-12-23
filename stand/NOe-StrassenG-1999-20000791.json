@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20000791",
+  "indizes": [
+    "85 Straßenrecht"
+  ],
   "normen": [
     {
       "kurz": "NÖ StraßenG 1999",

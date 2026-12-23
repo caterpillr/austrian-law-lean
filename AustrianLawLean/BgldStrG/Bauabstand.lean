@@ -1,13 +1,16 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Burgenländisches Straßengesetz 2005: Bauten an Landesstraßen (§ 32 Abs 1 bis 3)
 
 Keine Rechtsauskunft. Siehe README.
 
+Das Gesetz regelt die öffentlichen Straßen mit Ausnahme der Bundesstraßen (§ 1 Abs 1); das Modell sagt für Bundesstraßen nichts.
+
 Fassung: RIS, Landesrecht Burgenland, ‚Gesamte Rechtsvorschrift für Burgenländisches Straßengesetz 2005, Fassung vom 23.12.2026‘
 (Abruf des Gesamttextes). Gesetzesnummer 20000352, Stammfassung „StF: LGBl. Nr. 79/2005“, Änderungen LGBl. Nr. 11/2007, 20/2007,
-79/2013, 80/2018 und 34/2025 (letzte Änderung, § 43 Abs 5). Dokumentnummer von § 32: `LBG40005869` (Paragraphen-Seite: „§ 32 gültig ab 01.10.2005“, zuletzt
+79/2013, 80/2018 und 34/2025 (letzte Änderung, § 43 Abs 5). Dokumentnummer von § 32: `LBG40005869` (Paragraphen-Seite: ‚§ 32 gültig ab 01.10.2005‘, zuletzt
 aktualisiert am 7. 12. 2011, keine Außerkrafttretens-Angabe). Die Fassung ist die des Gesamttextes. § 32 gilt in dieser Fassung seit 1. 10. 2005; für frühere Zeitpunkte sagt das
 Modell nichts. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), Landesrecht Burgenland.
 
@@ -18,9 +21,10 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt am 23. 12. 2026 (VwGH). Die Suche ‚Burgenländisches Straßengesetz‘ ergibt vier Treffer. Gelesen: Ra 2026/06/0138, Ra
-2024/06/0177 (mit Rechtssatz) und Ra 2023/10/0383. Sie betreffen § 12 Abs 3 (Oberflächenwässer und Längskanäle), nicht § 32. Die Suche nach der Norm
-‚LStG Bgld 2005 §32‘ ergibt keine Treffer. Keine Stelle zu § 32 oder § 34 gefunden; Ergebnis: keine Rechtsprechung zu § 32 in dieser Abfrage; die Befunde stützen sich auf den Wortlaut.
+Abgefragt am 23. 12. 2026 (VwGH und LVwG). Die VwGH-Suche ‚Burgenländisches Straßengesetz‘ ergibt einen Rechtssatz (Ra 2024/06/0177) und in den
+Entscheidungstexten drei Treffer: Ra 2026/06/0138 und Ra 2024/06/0177 betreffen die Entschädigung nach § 12 Abs 3 (Längskanäle), nicht § 32;
+Ra 2023/10/0383 betrifft eine naturschutzrechtliche Bewilligung (NatSchG Bgld 1990 § 6 Abs 5) und hat mit diesem Straßengesetz nichts zu tun.
+Die Suche nach der Norm ‚LStG Bgld 2005 §32‘ beim LVwG ergibt keine Treffer. Keine Stelle zu § 32 oder § 34 gefunden; Ergebnis: keine Rechtsprechung zu § 32 in dieser Abfrage; die Befunde stützen sich auf den Wortlaut.
 
 ## Befunde
 
@@ -30,7 +34,7 @@ Abgefragt am 23. 12. 2026 (VwGH). Die Suche ‚Burgenländisches Straßengesetz�
   zur Landesstraße verringert. Ein Umbau ohne Annäherung bleibt außerhalb des Verbots (`nichtErfasst`).
 * **Der Ortsgebietsbegriff ist Eingabe (`bgld_ausserhalb_ortsgebiet`):** § 32 Abs 1 spricht von „Ortsgebieten“, ohne sie zu definieren. § 12 verweist
   für die Straßenbaulast in Ortsgebieten auf § 2 der Straßenverkehrsordnung 1960. Ob § 32 denselben Begriff meint, ist eine Lesart; das Modell
-  nimmt die Eigenschaft „außerhalb des Ortsgebiets“ als Tatsache des Aufrufers.
+  nimmt die Eigenschaft ‚außerhalb des Ortsgebiets‘ als Tatsache des Aufrufers.
 * **Die Ausnahme hängt an fünf Gesichtspunkten (`bgld_pflicht_ja_gdw`, `bgld_pflicht_nein_gdw`):** Die Landesstraßenverwaltung muss zustimmen, soweit keiner der fünf
   Gesichtspunkte des Abs 1 Litera a bis e beeinträchtigt wird. Ist einer festgestellt beeinträchtigt, entfällt die Pflicht (`bauverbot`). Sind
   alle festgestellt nicht beeinträchtigt, besteht sie (`zustimmungZuErteilen`). Sonst bleibt es offen. Ein einzelner beeinträchtigter
@@ -60,6 +64,7 @@ namespace AustrianLawLean.BgldStrG.Bauabstand
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-- Zone in Zentimetern nach § 32 Abs 1 („in einer Entfernung bis 15 m“). -/
 def zonenTiefe : Nat := 1500
@@ -117,6 +122,9 @@ def pruefe (l : Lage) (g : Gesichtspunkte) : Ergebnis :=
     | nein => .bauverbot
     | offen => .offen
 
+/-- Flacher Ergebnistyp: nur `offen` ist offen (`Grundlagen.WertungSchnittstelle`). -/
+instance : Verfeinerbar Ergebnis := Verfeinerbar.flach Ergebnis.offen
+
 /-! ## Sätze -/
 
 /-- Die Zone endet bei 15 m: 1500 cm ist erfasst, 1501 cm nicht. Beispiel: neue Halle an einer Landesstraße außerhalb des Ortsgebiets. -/
@@ -162,5 +170,22 @@ theorem bgld_ergebnis_alle_ausgaenge :
       pruefe ⟨true, true, 800, true, false⟩ ⟨nein, offen, nein, nein, nein⟩ = .offen ∧
       pruefe ⟨false, true, 800, true, false⟩ ⟨nein, nein, nein, nein, nein⟩ = .nichtErfasst := by
   decide
+
+/-- **Satz (monoton in den Gesichtspunkten):** Entscheidet man offene Wertungen, bleibt ein entschiedenes Ergebnis. -/
+theorem bgld_pruefe_monoton (l : Lage) :
+    Monoton (fun t : Wertung × Wertung × Wertung × Wertung × Wertung =>
+      pruefe l ⟨t.1, t.2.1, t.2.2.1, t.2.2.2.1, t.2.2.2.2⟩) := by
+  intro a b h
+  have hm : Wertung.Verfeinert (ausnahmePflicht ⟨a.1, a.2.1, a.2.2.1, a.2.2.2.1, a.2.2.2.2⟩)
+      (ausnahmePflicht ⟨b.1, b.2.1, b.2.2.1, b.2.2.2.1, b.2.2.2.2⟩) :=
+    Wertung.nicht_mono (Wertung.oder_mono h.1 (Wertung.oder_mono h.2.1 (Wertung.oder_mono h.2.2.1
+      (Wertung.oder_mono h.2.2.2.1 h.2.2.2.2))))
+  show pruefe l _ = Ergebnis.offen ∨ pruefe l _ = pruefe l _
+  unfold pruefe
+  split
+  · exact Or.inr rfl
+  · rcases hm with h0 | h0
+    · left; rw [h0]
+    · right; rw [h0]
 
 end AustrianLawLean.BgldStrG.Bauabstand

@@ -47,4 +47,5 @@ Lauf, ohne Begründungen des Autors) hat die Module gegen den Wortlaut gelesen; 
 * Zitatprüfung (`zitate.py`): nach allen Korrekturen melden die Module weiterhin Fehlstellen in den Sbg- und Bgld-Zitaten
   (Wortlaut im RIS-Text vorhanden, von Hand verglichen). Vermutlich fehlen die Normen noch in `stand/`; nach der Integration
   erneut prüfen.
-* Judikatur: keine Rechtssätze zu den modellierten Normen gefunden (Abfrage 23. 12. 2026, Befunde stützen sich auf den Wortlaut).
+* Judikatur: Zu Vorarlberg § 43 gibt es LVwG-318-105/2024-R13 (nachgetragen, siehe Maintainer-Bericht); zu den übrigen modellierten Normen wurde in
+  den Abfragen vom 23. 12. 2026 nichts gefunden, dort stützen sich die Befunde auf den Wortlaut.

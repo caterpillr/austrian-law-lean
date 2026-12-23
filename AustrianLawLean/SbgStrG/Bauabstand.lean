@@ -1,9 +1,12 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Salzburger Landesstraßengesetz 1972: Bauführungen an Landesstraßen (§ 25 Abs 1 bis 3)
 
 Keine Rechtsauskunft. Siehe README.
+
+Das Gesetz findet auf Bundesstraßen keine Anwendung (§ 1 Abs 1); das Modell sagt für sie nichts.
 
 Fassung: RIS, Landesrecht Salzburg, ‚Gesamte Rechtsvorschrift für Salzburger Landesstraßengesetz 1972, Fassung vom 23.12.2026‘
 (Abruf des Gesamttextes). Gesetzesnummer 10000206, Stammfassung „LGBl Nr 119/1972 (WV)“, zuletzt geändert durch „LGBl Nr 78/2025“
@@ -20,7 +23,7 @@ Der RIS-Text hat „Fahrbahnrad“ (so im Gesetz). Das Modell liest es als Fahrb
 
 ## Rechtsprechung und Fassung
 
-Abgefragt am 23. 12. 2026 (VwGH). Die Suche ‚Salzburger Landesstraßengesetz‘ ergibt 88 Treffer, davon nur die erste Seite gelesen. Von
+Abgefragt am 23. 12. 2026 (VwGH und LVwG; die LVwG-Normsuche nach ‚LStG Slbg 1972 §25‘ ergibt keine Treffer). Die Suche ‚Salzburger Landesstraßengesetz‘ ergibt 88 Treffer, davon nur die erste Seite gelesen. Von
 den zwei Rechtssätzen der Liste betrifft Ra 2017/06/0156 den § 40 LStG 1972 (Rechtssatz-Kopf) und Ra 2015/06/0091 die VwGG § 30. Keine Stelle zu
 § 25 Abs 2 gefunden; in den gespeicherten Texten keine Stelle zu § 25 Abs 2 (Suche im Text nach ‚Fahrbahnrad‘, ‚Fahrbahnrand‘, ‚Landesstraße‘,
 ‚Bauabstand‘). Die Suche nach den Normen ‚LStG Slbg 1972 §25‘ und
@@ -42,8 +45,12 @@ stimmt mit dem Gesamttext überein. § 1 hat `LSB40002888` (gültig ab 1. 10. 20
   Wortlaut nicht. Das ist eine Lesart der Verweisung, die das Modell so umsetzt. Gegenlesart: Der Verweis auf den ersten Satz nimmt die Ausnahme für
   Weidezäune mit, weil der Zaun im Ort sonst strenger behandelt wäre als außerhalb.
 * **Die Ortsumfahrung holt die volle Regel zurück (`sbg_ortsumfahrung`):** Ist die Landesstraße durch Verordnung als Ortsumfahrung erklärt,
-  gilt Abs 2 ganz (also mit Weidezaun-Ausnahme und Versagung) auch in geschlossenen Ortschaften (§ 25 Abs 3). Die Verordnung ist Tatsache. Besteht dort innerhalb der 12 m zugleich eine Baulinie,
-  stehen Abs 1 und Abs 3 nebeneinander; das Modell antwortet `offen`.
+  gilt Abs 2 ganz (also mit Weidezaun-Ausnahme und Versagung) auch in geschlossenen Ortschaften (§ 25 Abs 3). Die Verordnung ist Tatsache.
+* **Baulinie und Ortsumfahrung zugleich (`sbg_umfahrung_weidezaun`):** Besteht an einer Ortsumfahrung innerhalb der 12 m auch eine
+  Baulinie, gibt es zwei Lesarten: Abs 3 lässt Abs 2 ohne Vorbehalt gelten („gilt dann auch“), dann braucht es neben der Baulinie die Zustimmung;
+  oder die Baulinie verdrängt im Ort die Abstandsregel wie nach Abs 1 Satz 2 („Mangels einer solchen“), dann nicht. Keine Entscheidung dazu
+  gefunden; das Modell antwortet `offen`. Für einen üblichen Weidezaun sind beide Lesarten gleich: Er braucht nach Satz 2 keine Zustimmung, die
+  Baulinie bleibt (`baulinieEinhalten`).
 * **Die Zustimmungspflicht gilt nicht für übliche Weidezäune (`sbg_weidezaun`):** „in der üblichen Weise gestaltete Weidezäune“ ist eine
   Wertung der Gestaltung. Die Eingabe `weidezaun` gibt sie an; ist sie offen, bleibt das Ergebnis offen, wo Satz 2 gilt.
 * **Das Land darf insbesondere dann nicht zustimmen, wenn das Vorhaben widerspricht (`sbg_versagung`):** „insbesondere“ nennt einen
@@ -66,8 +73,9 @@ stimmt mit dem Gesamttext überein. § 1 hat `LSB40002888` (gültig ab 1. 10. 20
 * **§ 2 Abs 1 (Bestandteile der Straße, etwa Straßengräben):** nicht modelliert; gemessen wird nach § 25 Abs 2 ab dem Fahrbahnrand.
 * **Die Frist und die Entscheidung des Landes:** Ob die Landesstraßenverwaltung zustimmt, rechnet das Modell nicht; der Verfahrensgang
   (§ 8 AVG 1950) ist nicht modelliert.
-* **Übergangsbestimmungen (§ 47 Abs 1 bis 10):** gelesen; keine nennt § 25. § 25 gilt laut Paragraphen-Seite in dieser Fassung seit 12. 12. 1972;
-  für frühere Zeitpunkte sagt das Modell nichts.
+* **Übergangsbestimmungen (§ 47 Abs 1 bis 10):** gelesen; keine nennt § 25. § 25 gilt laut Paragraphen-Seite in dieser Fassung seit 12. 12. 1972.
+  § 1 Abs 3 (die geschlossene Ortschaft) steht in der Fassung LGBl Nr 92/2001, in Kraft seit 1. 10. 2001 (§ 47 Abs 2); für Zeitpunkte vor dem
+  1. 10. 2001 sagt das Modell nichts.
 * **Bestehende Zustimmungen:** Ob für ein Vorhaben schon eine Zustimmung vorliegt, ist keine Eingabe.
 * **Bauordnung und Raumplanung des Landes:** nicht berührt.
 -/
@@ -78,6 +86,7 @@ namespace AustrianLawLean.SbgStrG.Bauabstand
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-- Zone in Zentimetern: 12 m ab dem Fahrbahnrand (§ 25 Abs 2 erster Satz). -/
 def zonenTiefe : Nat := 1200
@@ -117,7 +126,10 @@ inductive Ergebnis where
     dann die Zone, dann die Stufe innerhalb der Ortschaft (nur Satz 1), zuletzt die volle Regel außerhalb oder als Ortsumfahrung. -/
 def pruefe (l : Lage) (widerspruch : Wertung) : Ergebnis :=
   if !l.gilt25 then .nichtErfasst
-  else if l.innerhalbOrtschaft && l.baulinie && l.ortsumfahrung && decide (l.abstandCm ≤ zonenTiefe) then .offen
+  else if l.innerhalbOrtschaft && l.baulinie && l.ortsumfahrung && decide (l.abstandCm ≤ zonenTiefe) then
+    match l.weidezaun with
+    | ja => .baulinieEinhalten
+    | _ => .offen
   else if l.innerhalbOrtschaft && l.baulinie then .baulinieEinhalten
   else if decide (zonenTiefe < l.abstandCm) then .nichtErfasst
   else if l.innerhalbOrtschaft && !l.ortsumfahrung then .zustimmungNoetig
@@ -129,13 +141,21 @@ def pruefe (l : Lage) (widerspruch : Wertung) : Ergebnis :=
       | nein => .zustimmungNoetig
       | offen => .offen
 
+/-- Flacher Ergebnistyp: nur `offen` ist offen (`Grundlagen.WertungSchnittstelle`). -/
+instance : Verfeinerbar Ergebnis := Verfeinerbar.flach Ergebnis.offen
+
 /-- Praktische Sicht: Braucht die Bauführung nach § 25 die Zustimmung der Landesstraßenverwaltung (§ 25 Abs 2 Satz 1, auch über Abs 1
     Satz 2 und Abs 3)? Der Widerspruch (Satz 3) spielt dafür keine Rolle. `nein` sagt nur, dass § 25 keine Zustimmung verlangt. Dieselben
-    Lesarten wie `pruefe`: im Ort ohne Baulinie und ohne Ortsumfahrung ohne Weidezaun-Ausnahme, bei Baulinie und Ortsumfahrung in der Zone `offen`. -/
+    Lesarten wie `pruefe`: im Ort ohne Baulinie und ohne Ortsumfahrung ohne Weidezaun-Ausnahme, bei Baulinie und Ortsumfahrung in der Zone `offen`,
+    außer für einen üblichen Weidezaun (`nein`, in beiden Lesarten). -/
 def zustimmungErforderlichW (l : Lage) : Wertung :=
   if !l.gilt25 then nein
   else if l.innerhalbOrtschaft && l.baulinie then
-    if l.ortsumfahrung && decide (l.abstandCm ≤ zonenTiefe) then offen else nein
+    if l.ortsumfahrung && decide (l.abstandCm ≤ zonenTiefe) then
+      match l.weidezaun with
+      | ja => nein
+      | _ => offen
+    else nein
   else if decide (zonenTiefe < l.abstandCm) then nein
   else if l.innerhalbOrtschaft && !l.ortsumfahrung then ja
   else match l.weidezaun with
@@ -226,6 +246,37 @@ theorem sbg_zustimmung_erforderlich :
       zustimmungErforderlichW ⟨true, 1201, true, true, nein, true⟩ = nein ∧
       zustimmungErforderlichW ⟨false, 800, false, false, nein, false⟩ = nein := by
   decide
+
+/-- Baulinie und Ortsumfahrung in der Zone: Ein üblicher Weidezaun braucht keine Zustimmung (Baulinie bleibt), bei anderen Vorhaben
+    oder offener Gestaltung bleibt es offen. -/
+theorem sbg_umfahrung_weidezaun :
+    pruefe ⟨true, 500, true, true, ja, true⟩ ja = .baulinieEinhalten ∧
+      zustimmungErforderlichW ⟨true, 500, true, true, ja, true⟩ = nein ∧
+      pruefe ⟨true, 500, true, true, nein, true⟩ ja = .offen ∧
+      zustimmungErforderlichW ⟨true, 500, true, true, nein, true⟩ = offen ∧
+      pruefe ⟨true, 500, true, true, offen, true⟩ nein = .offen ∧
+      zustimmungErforderlichW ⟨true, 500, true, true, offen, true⟩ = offen ∧
+      pruefe ⟨true, 1200, true, true, ja, true⟩ nein = .baulinieEinhalten := by
+  decide
+
+/-- **Satz (monoton in Weidezaun und Widerspruch):** Entscheidet man offene Wertungen, bleibt ein entschiedenes Ergebnis. -/
+theorem sbg_pruefe_monoton (g i o b : Bool) (a : Nat) :
+    Monoton (fun t : Wertung × Wertung => pruefe ⟨g, a, i, o, t.1, b⟩ t.2) := by
+  intro p q h
+  obtain ⟨z, w⟩ := p
+  obtain ⟨z', w'⟩ := q
+  obtain ⟨h1, h2⟩ := h
+  show pruefe ⟨g, a, i, o, z, b⟩ w = Ergebnis.offen ∨ pruefe ⟨g, a, i, o, z, b⟩ w = pruefe ⟨g, a, i, o, z', b⟩ w'
+  have h1' : z = offen ∨ z = z' := h1
+  have h2' : w = offen ∨ w = w' := h2
+  have ha : a ≤ zonenTiefe ∨ zonenTiefe < a := by omega
+  rcases ha with ha | ha
+  · have hb : ¬ zonenTiefe < a := by omega
+    cases g <;> cases i <;> cases o <;> cases b <;> cases z <;> cases z' <;> cases w <;> cases w' <;>
+      simp [pruefe, ha, hb] at h1' h2' ⊢
+  · have hb : ¬ a ≤ zonenTiefe := by omega
+    cases g <;> cases i <;> cases o <;> cases b <;> cases z <;> cases z' <;> cases w <;> cases w' <;>
+      simp [pruefe, ha, hb] at h1' h2' ⊢
 
 /-- Gilt § 25 für die Straße nicht (weder Landesstraße noch nach § 42 gleichgestellt), sagt das Modell nichts (`nichtErfasst`). -/
 theorem sbg_strasse_ohne_25 :

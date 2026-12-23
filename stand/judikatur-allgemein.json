@@ -1,6 +1,15 @@
 {
   "judikatur": [
     {
+      "norm": "LStG Vlbg 2013 §43",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/VbgStrG/Bauabstand.lean",
+        "AustrianLawLean/Fragen/StrassenRest.lean"
+      ],
+      "gesichtet": []
+    },
+    {
       "gesichtet": [
         "JWR_1997050340_19980416X01@2009-08-07",
         "JWR_1997050340_19980416X02@2009-08-07",

@@ -1,9 +1,12 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # NÖ Straßengesetz 1999: Bauten an Landesstraßen (§ 13b Abs 1 bis 3)
 
 Keine Rechtsauskunft. Siehe README.
+
+Bundesstraßen (Bundesautobahnen und Bundesschnellstraßen) sind nach § 1 vom Gesetz ausgenommen; das Modell sagt für sie nichts.
 
 Fassung: RIS, Landesrecht Niederösterreich, geltende Fassung am 23. Dezember 2026 (Abruf des Gesamttextes). Gesetzesnummer
 20000791, Stammfassung „StF: LGBl. 8500-0“, zuletzt geändert durch LGBl. Nr. 104/2025; § 13b steht in dieser Fassung und gilt so seit 1. 1. 2026 (für frühere Zeitpunkte
@@ -22,7 +25,8 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt am 23. 12. 2026 (VwGH; Justiz, Lvwg und Vfgh nicht abgefragt). Die Suche nach den Worten ‚Landesstraßen Bauten‘ ergibt 21 Treffer,
+Abgefragt am 23. 12. 2026 (VwGH und LVwG; Justiz und Vfgh nicht abgefragt). Die LVwG-Normsuche nach ‚LStG NÖ 1999 §13b‘ ergibt
+keine Treffer. Die Suche nach den Worten ‚Landesstraßen Bauten‘ ergibt 21 Treffer,
 alle Entscheidungstexte ohne Rechtssatz; keiner betrifft erkennbar § 13b oder § 14. Die Suche nach der Norm ‚LStG NÖ 1999 §13b‘ ergibt vier
 Treffer, alle zur selben Entscheidung: VwGH 21. 10. 2014, 2012/03/0178 (ECLI:AT:VWGH:2014:2012030178.X00), zum Ersitzungsverbot des § 13b Abs 5
 an einer Eisenbahnkreuzung: dort nicht
@@ -43,11 +47,19 @@ die Befunde stützen sich auf den Wortlaut.
 * **Die Ausnahme hängt an fünf Wertungen (`noe_pflicht_ja_gdw`, `noe_pflicht_nein_gdw`):** Der Straßenerhalter muss zustimmen, soweit keiner der fünf Gesichtspunkte
   beeinträchtigt wird. Ist einer davon festgestellt beeinträchtigt, entfällt die Pflicht (`nein`). Sind alle festgestellt nicht beeinträchtigt,
   besteht sie (`ja`). Sonst bleibt sie offen. „Soweit“ wird als Gesichtspunkt-für-Gesichtspunkt gelesen (Lesart).
+* **Schweigen gilt als Zustimmung (`noe_fiktion_schweigen`, `noe_fiktion_feiertag`):** Nach § 13b Abs 2 Satz 2 gilt die Zustimmung als erteilt,
+  wenn sie nicht binnen sechs Wochen nach Einlangen des Ersuchens nachweislich versagt wird. Das gilt auch, wenn ein Gesichtspunkt beeinträchtigt
+  ist und `pruefe` deshalb `ausnahmeNichtPflichtig` sagt: Die Pflicht zur Zustimmung und die Fiktion sind verschiedene Regeln
+  (`zustimmungsFiktion`). Die sechs Wochen sind 42 Tage ab dem Tag des Einlangens. Fällt das Ende auf einen freien Tag, ordnet der Text keine
+  Verschiebung an, und eine Entscheidung dazu wurde in den obigen Abfragen nicht gefunden. An dem Ende hängt eine Handlung (die Versagung), darum
+  rechnet das Modell beide Enden (rechnerisch und nach der Verschiebungsregel, die der Aufrufer nennt) und antwortet dazwischen `offen` (Lesart).
+  Die Regel wählt der Aufrufer, weil weder das Gesetz noch eine gefundene Entscheidung den Rahmen festlegt.
 
 ## Nicht modelliert
 
-* **§ 13b Abs 2 Satz 2 und 3 (sechs Wochen, Fiktion, Behörde):** Ob die Zustimmung als erteilt gilt und ob die Behörde die Ausnahmebewilligung
-  erteilt, wird nicht berechnet. Die Frist ist kein Teil dieses Moduls, sie folgt nicht aus den Tatsachen.
+* **§ 13b Abs 2 Satz 3 und 4 (Behörde, Parteistellung):** Im Fall der Versagung entscheidet auf Antrag die Behörde (bei Landesstraßen die
+  Bezirksverwaltungsbehörde, § 2 Z 2) über die Ausnahmebewilligung; der Straßenerhalter hat dort Parteistellung. Die Entscheidung rechnet das Modell
+  nicht. Ob eine Versagung nachweislich ist, sagt der Aufrufer.
 * **§ 13b Abs 1 bis 2 für Ortsbereiche:** Innerhalb des Ortsbereichs gilt § 13b nicht; was dort gilt (Bauordnung, Verordnung), bleibt außen vor.
 * **§ 13b Abs 4 und 5 (Beseitigung, Ersitzungsverbot):** Die Behörde ordnet auf Antrag die Beseitigung eines vorschriftswidrigen Zustands an;
   eine Ersitzung von Rechten an Straßengrund und Straßenbauwerken ist ausgeschlossen. Beides ist nicht modelliert.
@@ -56,16 +68,21 @@ die Befunde stützen sich auf den Wortlaut.
 * **§ 14 (Duldung, Verpflichtungen der Grundeigentümer):** Eigene Pflichten neben dem Bauverbot, nicht geprüft.
 * **§ 26 Abs 1 (alte Bescheide):** Bescheide aus der Zeit vor diesem Gesetz bleiben bestehen; bestehende Bewilligungen sind keine Eingabe.
 * **§ 27 Abs 3 (Übergangsregel zur Novelle LGBl. Nr. 104/2025):** Die Übergangsregel für anhängige Verfahren hängt an der Fassung vor der Novelle LGBl. Nr. 104/2025
-  und wird hier nicht untersucht; für am 1. 1. 2026 anhängige Verfahren gilt das Ergebnis nicht.
+  und wird hier nicht untersucht; für am 1. 1. 2026 anhängige Verfahren gilt das Ergebnis nicht. `zustimmungsFiktion` beurteilt ein vor dem
+  1. 1. 2026 eingelangtes Ersuchen nicht (`nichtBeurteilt`); die Novelle nennt in § 27 Abs 3 nur § 13b Abs 1, nicht die Frist des Abs 2, über das
+  Gesetz davor sagt das Modell aber insgesamt nichts.
 * **Bauordnung und Raumordnung des Landes:** nicht berührt; das Modell sagt nichts über Baubewilligungen.
 -/
 
--- Modultabelle: § 13b NÖ StraßenG 1999 (Bauten an Landesstraßen, 10 m, Ortsbereich) | `noe_pflicht_ja_gdw`, `noe_pflicht_nein_gdw`, `noe_ueber_oder_unter_jeder_abstand`
+-- Modultabelle: § 13b NÖ StraßenG 1999 (Bauten an Landesstraßen, 10 m, Ortsbereich, Zustimmungsfiktion) | `noe_pflicht_ja_gdw`, `noe_pflicht_nein_gdw`, `noe_ueber_oder_unter_jeder_abstand`, `noe_fiktion_schweigen`
 
 namespace AustrianLawLean.NOeStrG.Bauabstand
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Regel Ende)
 
 /-- Zonentiefe in Zentimetern nach § 13b Abs 1 Z 1: „in einer Entfernung bis zu 10 m beiderseits von bestehenden Landesstraßen“. -/
 def zonenTiefe : Nat := 1000
@@ -122,6 +139,72 @@ def pruefe (l : Lage) (g : Gesichtspunkte) : Ergebnis :=
     | nein => .ausnahmeNichtPflichtig
     | offen => .offen
 
+/-- Flacher Ergebnistyp: nur `offen` ist offen (`Grundlagen.WertungSchnittstelle`). -/
+instance : Verfeinerbar Ergebnis := Verfeinerbar.flach Ergebnis.offen
+
+/-! ## Zustimmungsfiktion (§ 13b Abs 2 Satz 2) -/
+
+/-- Die nachweisliche Versagung der Zustimmung, wie sie der Aufrufer kennt. `keine`: bis zum Stichtag ist keine nachweisliche Versagung
+    erfolgt; `am d`: nachweislich versagt am Tag `d`; `unbekannt`: ob und wann nachweislich versagt wurde, ist nicht festgestellt. -/
+inductive Versagung where
+  | keine
+  | am (tag : Datum)
+  | unbekannt
+  deriving DecidableEq, Repr
+
+/-- Stand der Zustimmung nach § 13b Abs 2 Satz 2 zum Stichtag. `nichtBeurteilt`: Ersuchen vor dem 1. 1. 2026, das Modell sagt nichts.
+    `eingabeUnmoeglich`: Stichtag oder Versagung liegen vor dem Einlangen. `versagt`: rechtzeitig nachweislich versagt. `fristLaeuft`: die Frist ist am
+    Stichtag noch offen. `erteiltDurchFiktion`: die Zustimmung gilt als erteilt. `offen`: das hängt am freien letzten Tag oder an der unbekannten Versagung. -/
+inductive Fiktion where
+  | nichtBeurteilt
+  | eingabeUnmoeglich
+  | versagt
+  | fristLaeuft
+  | erteiltDurchFiktion
+  | offen
+  deriving DecidableEq, Repr
+
+/-- Die sechs Wochen des § 13b Abs 2 Satz 2 in Tagen. -/
+def fristTage : Nat := 42
+
+/-- Ab diesem Tag beurteilt das Modul § 13b (Inkrafttreten der Novelle LGBl. Nr. 104/2025, § 27 Abs 3). -/
+def geltungAb : Datum := ⟨2026, 1, 1⟩
+
+/-- Ende der sechs Wochen nach dem Einlangen (§ 13b Abs 2 Satz 2): frühestens der rechnerische Tag (Einlangen plus 42 Tage), spätestens der nach der
+    Regel `r` verschobene. Weichen die beiden ab, ist das Ende offen (Lesart, weil eine Handlung daran hängt). -/
+def fristEnde (r : Regel) (k : Fristkalender) (einlangen : Datum) : Ende :=
+  Ende.aus (einlangen.toTag + fristTage) (r.ende k (einlangen.toTag + fristTage)).spaet
+
+/-- Stand zum Stichtag ohne (bis dahin erfolgte) Versagung. -/
+def ohneVersagung (e : Ende) (stichtag : Nat) : Fiktion :=
+  if stichtag ≤ e.frueh then .fristLaeuft
+  else if e.spaet < stichtag then .erteiltDurchFiktion
+  else .offen
+
+/-- § 13b Abs 2 Satz 2: Gilt die Zustimmung am Stichtag als erteilt? Vorausgesetzt ist, dass das Ersuchen an den Straßenerhalter gerichtet
+    wurde und dass das Verbot des Abs 1 die Anlage erfasst (`unterVerbot`). Eine Versagung nach dem Stichtag zählt am Stichtag noch nicht; eine
+    Versagung nach dem spätesten Fristende ändert die schon eingetretene Fiktion nicht. -/
+def zustimmungsFiktion (r : Regel) (k : Fristkalender) (einlangen stichtag : Datum) (versagung : Versagung) : Fiktion :=
+  if einlangen.toTag < geltungAb.toTag then .nichtBeurteilt
+  else if stichtag.toTag < einlangen.toTag then .eingabeUnmoeglich
+  else match versagung with
+    | .unbekannt => .offen
+    | .keine => ohneVersagung (fristEnde r k einlangen) stichtag.toTag
+    | .am d =>
+      if d.toTag < einlangen.toTag then .eingabeUnmoeglich
+      else if d.toTag ≤ stichtag.toTag then
+        match (fristEnde r k einlangen).rechtzeitig d.toTag with
+        | ja => .versagt
+        | nein => .erteiltDurchFiktion
+        | offen => .offen
+      else ohneVersagung (fristEnde r k einlangen) stichtag.toTag
+
+/-- Eine unbekannte Versagung ist die offene Eingabe. -/
+instance : Verfeinerbar Versagung := Verfeinerbar.flach Versagung.unbekannt
+
+/-- Flacher Ergebnistyp: nur `offen` ist offen. -/
+instance : Verfeinerbar Fiktion := Verfeinerbar.flach Fiktion.offen
+
 /-! ## Sätze -/
 
 /-- Abstand 10,00 m (1000 cm) fällt unter das Verbot, 10,01 m nicht (Grenze gehört zur Zone). Beispiel: ein Carport 10 m vom
@@ -175,6 +258,90 @@ theorem noe_ergebnis_alle_ausgaenge :
 /-- Sind alle fünf Gesichtspunkte offen, bleibt das Ergebnis offen (Beispiel im Modell, kein Allsatz). -/
 theorem noe_ergebnis_offen_beispiel :
     pruefe ⟨1000, true, false⟩ ⟨offen, offen, offen, offen, offen⟩ = .offen := by
+  decide
+
+/-- **Satz (monoton in den Gesichtspunkten):** Entscheidet man offene Wertungen, bleibt ein entschiedenes Ergebnis. -/
+theorem noe_pruefe_monoton (l : Lage) :
+    Monoton (fun t : Wertung × Wertung × Wertung × Wertung × Wertung =>
+      pruefe l ⟨t.1, t.2.1, t.2.2.1, t.2.2.2.1, t.2.2.2.2⟩) := by
+  intro a b h
+  have hm : Wertung.Verfeinert (pflichtZustimmung ⟨a.1, a.2.1, a.2.2.1, a.2.2.2.1, a.2.2.2.2⟩)
+      (pflichtZustimmung ⟨b.1, b.2.1, b.2.2.1, b.2.2.2.1, b.2.2.2.2⟩) :=
+    Wertung.nicht_mono (Wertung.oder_mono h.1 (Wertung.oder_mono h.2.1 (Wertung.oder_mono h.2.2.1
+      (Wertung.oder_mono h.2.2.2.1 h.2.2.2.2))))
+  show pruefe l _ = Ergebnis.offen ∨ pruefe l _ = pruefe l _
+  unfold pruefe
+  split
+  · exact Or.inr rfl
+  · rcases hm with h0 | h0
+    · left; rw [h0]
+    · right; rw [h0]
+
+/-- **Satz (monoton in der Versagung):** Wird eine unbekannte Versagung festgestellt, bleibt ein entschiedener Stand. -/
+theorem noe_fiktion_monoton (r : Regel) (k : Fristkalender) (einlangen stichtag : Datum) :
+    Monoton (fun v : Versagung => zustimmungsFiktion r k einlangen stichtag v) := by
+  intro v v' h
+  show zustimmungsFiktion r k einlangen stichtag v = Fiktion.offen ∨
+    zustimmungsFiktion r k einlangen stichtag v = zustimmungsFiktion r k einlangen stichtag v'
+  rcases h with h | h
+  · subst h
+    unfold zustimmungsFiktion
+    by_cases h1 : einlangen.toTag < geltungAb.toTag
+    · simp [h1]
+    · by_cases h2 : stichtag.toTag < einlangen.toTag
+      · simp [h1, h2]
+      · simp [h1, h2]
+  · subst h; exact Or.inr rfl
+
+/-- **Satz (Schweigen):** Ist das Ersuchen ab 2026 eingelangt, nicht versagt und der Stichtag nach dem spätesten Fristende, gilt die Zustimmung
+    als erteilt, bei jedem Kalender und jeder Regel. -/
+theorem noe_fiktion_schweigen (r : Regel) (k : Fristkalender) (e s : Datum) (he : geltungAb.toTag ≤ e.toTag) (hes : e.toTag ≤ s.toTag)
+    (hs : (fristEnde r k e).spaet < s.toTag) :
+    zustimmungsFiktion r k e s .keine = .erteiltDurchFiktion := by
+  have hf : (fristEnde r k e).frueh ≤ (fristEnde r k e).spaet := by
+    unfold fristEnde
+    rw [AustrianLawLean.Grundlagen.Fristende.aus_frueh, AustrianLawLean.Grundlagen.Fristende.aus_spaet]
+    exact Nat.le_trans (AustrianLawLean.Grundlagen.Fristende.ende_frueh_nie_frueher r k _)
+      (AustrianLawLean.Grundlagen.Fristende.ende_frueh_le_spaet r k _)
+  have h1 : ¬ e.toTag < geltungAb.toTag := Nat.not_lt.mpr he
+  have h2 : ¬ s.toTag < e.toTag := Nat.not_lt.mpr hes
+  have h3 : ¬ s.toTag ≤ (fristEnde r k e).frueh := Nat.not_le.mpr (Nat.lt_of_le_of_lt hf hs)
+  simp [zustimmungsFiktion, ohneVersagung, h1, h2, h3, hs]
+
+/-- Beispiel: Ersuchen am 20. 3. 2026 eingelangt, sechs Wochen enden rechnerisch am Freitag, 1. 5. 2026 (Feiertag); nach § 33 Abs 2 AVG
+    wäre der letzte Tag der 4. 5. Am 1. 5. läuft die Frist, vom 2. bis 4. 5. ist es offen, am 5. 5. gilt die Zustimmung als erteilt. -/
+theorem noe_fiktion_feiertag :
+    zustimmungsFiktion .avg33 AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 20⟩ ⟨2026, 5, 1⟩ .keine = .fristLaeuft ∧
+      zustimmungsFiktion .avg33 AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 20⟩ ⟨2026, 5, 4⟩ .keine = .offen ∧
+      zustimmungsFiktion .avg33 AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 20⟩ ⟨2026, 5, 5⟩ .keine =
+        .erteiltDurchFiktion ∧
+      zustimmungsFiktion .keine AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 20⟩ ⟨2026, 5, 2⟩ .keine =
+        .erteiltDurchFiktion := by
+  decide
+
+/-- Beispiel zur Versagung: Ersuchen am 2. 3. 2026 (Ende Montag, 13. 4., kein freier Tag). Versagt am 13. 4. ist rechtzeitig, am 14. 4. zu spät;
+    eine Versagung am 4. 5. am rechnerischen Feiertagsfall (Ersuchen 20. 3.) ist offen; eine Versagung nach dem Stichtag zählt noch nicht. -/
+theorem noe_fiktion_versagung :
+    zustimmungsFiktion .avg33 AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ (.am ⟨2026, 4, 13⟩) = .versagt ∧
+      zustimmungsFiktion .avg33 AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ (.am ⟨2026, 4, 14⟩) =
+        .erteiltDurchFiktion ∧
+      zustimmungsFiktion .avg33 AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 20⟩ ⟨2026, 6, 1⟩ (.am ⟨2026, 5, 4⟩) = .offen ∧
+      zustimmungsFiktion .avg33 AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 10⟩ (.am ⟨2026, 3, 12⟩) =
+        .fristLaeuft ∧
+      zustimmungsFiktion .avg33 AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 12⟩ (.am ⟨2026, 3, 12⟩) =
+        .versagt := by
+  decide
+
+/-- Vor 2026 eingelangte Ersuchen beurteilt das Modell nicht; unmögliche Daten und eine unbekannte Versagung liefern kein Ja oder Nein. Ein
+    Ersuchen am 1. 1. 2026 selbst wird beurteilt. -/
+theorem noe_fiktion_grenzen :
+    zustimmungsFiktion .keine AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2025, 12, 31⟩ ⟨2026, 6, 1⟩ .keine = .nichtBeurteilt ∧
+      zustimmungsFiktion .keine AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 1, 1⟩ ⟨2026, 6, 1⟩ .keine = .erteiltDurchFiktion ∧
+      zustimmungsFiktion .keine AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 1⟩ .keine = .eingabeUnmoeglich ∧
+      zustimmungsFiktion .keine AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 3, 2⟩ .keine = .fristLaeuft ∧
+      zustimmungsFiktion .keine AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ (.am ⟨2026, 3, 1⟩) =
+        .eingabeUnmoeglich ∧
+      zustimmungsFiktion .keine AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2026, 3, 2⟩ ⟨2026, 6, 1⟩ .unbekannt = .offen := by
   decide
 
 end AustrianLawLean.NOeStrG.Bauabstand

@@ -1,9 +1,12 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-!
 # Vorarlberger Straßengesetz: Bauabstand (§ 43), Einfriedungen (§ 44 Abs 2) und Bäume (§ 45 Abs 1)
 
 Keine Rechtsauskunft. Siehe README.
+
+Auf Bundesstraßen findet das Gesetz keine Anwendung (§ 1 Abs 2); das Modell sagt für sie (BStG 1971) nichts.
 
 Fassung: RIS, Landesrecht Vorarlberg, ‚Gesamte Rechtsvorschrift für Straßengesetz, Fassung vom 23.12.2026‘ (Abruf des Gesamttextes).
 Gesetzesnummer 20000752, Neukundmachung „LGBl.Nr. 79/2012“, zuletzt geändert durch „LGBl.Nr. 44/2025“. § 43 und § 44 tragen den
@@ -18,8 +21,18 @@ Zitate:
 
 ## Rechtsprechung
 
-Abgefragt am 23. 12. 2026 (VwGH). Die Suche ‚Bauabstand Vorarlberg‘ ergibt 30 Treffer, überwiegend zu Anlieger- und Aufschließungsbeiträgen;
-die zehn neuesten Entscheidungen enthalten keine Stelle zu § 43 bis § 45. Die Suche nach der Norm ‚StraßenG Vlbg 2012 §43‘ ergibt keine Treffer.
+Abgefragt am 23. 12. 2026 (VwGH und LVwG). Die LVwG-Normsuche nach ‚LStG Vlbg 2013 §43‘ (so führt das RIS das Gesetz) ergibt zwei Treffer
+(Text und Rechtssatz derselben Sache), die nach §44 und §45 keine; die VwGH-Normsuche in den Rechtssätzen nach ‚LStG Vlbg 2013 §43‘, §44 und §45
+ergibt keine Treffer.
+
+* LVwG Vorarlberg 5. 2. 2025, LVwG-318-105/2024-R13 (ECLI:AT:LVWGVO:2025:LVwG.318.105.2024.R13), Beschluss, Volltext und Rechtssatz gelesen:
+  »Die Zustimmung bzw die bescheidmäßige Zulassung zur Unterschreitung der im § 43 Abs 1 StrG angeführten Bauabstände nach § 43 Abs 3 StrG ist
+  keine Voraussetzung für die Erteilung der Baubewilligung.« Das ist tragend (Punkt 6.2): Die Versagung der Baubewilligung wurde deshalb aufgehoben
+  und an den Bürgermeister zurückverwiesen (Gemeindestraße). Punkt 7 sagt, dass über den Antrag nach § 43 Abs 3 Satz 3 der Bürgermeister als
+  Behörde nach dem Straßengesetz (§ 59) mit Bescheid zu entscheiden hat.
+
+Die Suche ‚Bauabstand Vorarlberg‘ ergibt 30 Treffer, überwiegend zu Anlieger- und Aufschließungsbeiträgen;
+die zehn neuesten Entscheidungen enthalten keine Stelle zu § 43 bis § 45.
 Zur Vorgängerbestimmung § 36 des Straßengesetzes LGBl. Nr. 8/1969 (dieselben Abstände von 6 m und 4 m) ergibt die Normsuche neun Treffer.
 Sie ergingen nicht zum geltenden Gesetz; ihre Anwendung auf § 43 oder § 45 ist **Analogie**. Die alte Fassung wich ab: § 36 Abs 1 galt nicht,
 soweit geschlossene Bauweise bestand, und kleinere Abstände ließ die Behörde nach Abs 2 nur ausnahmsweise zu (»kann«), während nach § 43 Abs 3
@@ -40,6 +53,8 @@ Das Modell führt die ungünstige Rückwirkung als Eingabe und entscheidet sie n
 
 ## Befunde
 
+* **Die Zustimmung nach dem Straßengesetz ist vom Baubewilligungsverfahren getrennt:** Nach LVwG-318-105/2024-R13 (oben) ist sie keine
+  Voraussetzung der Baubewilligung. Das Modell rechnet nur die straßenrechtliche Frage; über die Baubewilligung und das Baugesetz sagt es nichts.
 * **Zwei Abstände, Landesstraße 6 m und übrige Straße 4 m, Grenze offen (`vbg_zone_grenze`):** An einer Landesstraße erfasst Abs 1 einen
   Abstand unter 6 m (599 cm), bei 6,01 m nicht mehr. Genau auf der Grenze (6,00 m bzw. 4,00 m) stehen „innerhalb einer Entfernung“ (Abs 1) und
   „Unterschreitung“ der Abstände (Abs 3) gegeneinander; das Modell antwortet dort `offen`.
@@ -67,7 +82,8 @@ Das Modell führt die ungünstige Rückwirkung als Eingabe und entscheidet sie n
   ungünstige Rückwirkungen zu erwarten sind. Das Modell kennt nur den Abstand nach Abs 1.
 * **§ 43 Abs 3 Satz 3 (Antrag, sechs Wochen, Bescheid):** Ob die Behörde nach sechs Wochen entscheidet, rechnet das Modell nicht.
 * **§ 43 Abs 4 (Beseitigung):** Rechtsfolge bei vorschriftswidrigem Verhalten, nicht modelliert.
-* **Ortsgebiet und Ortsgebiet-Begriff:** Das Gesetz verwendet „Ortsgebiet“ (§ 44 Abs 3, § 40), definiert es hier nicht; es wird nicht modelliert.
+* **Ortsgebiet:** § 44 Abs 3 spricht von „außerhalb des Ortsgebietes“; die §§ 43, 44 Abs 2 und 45 Abs 1 kommen ohne Ortsgebiet aus, das Modell
+  führt es nicht.
 * **§ 44 Abs 1 (Einfriedungen, die die Benützung beeinträchtigen; Beseitigung durch die Behörde) und Abs 3 (Schneeräumung):** Wertung und Entschädigung,
   nicht modelliert.
 * **§ 45 Abs 2 (Beseitigung von Bäumen durch Bescheid):** nicht modelliert.
@@ -85,12 +101,13 @@ namespace AustrianLawLean.VbgStrG.Bauabstand
 
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung
+open AustrianLawLean.Grundlagen.WertungSchnittstelle
 
 /-- Art der öffentlichen Straße nach § 43 Abs 1. -/
 inductive Strasse where
   /-- Landesstraße: 6 m. -/
   | landesstrasse
-  /-- Übrige öffentliche Straße: 4 m. -/
+  /-- Übrige öffentliche Straße im Sinn dieses Gesetzes: 4 m. Bundesstraßen gehören nicht dazu (§ 1 Abs 2). -/
   | uebrige
   deriving DecidableEq, Repr
 
@@ -132,6 +149,9 @@ def pruefe (l : Lage) (bebauungsplan rueckwirkungen : Wertung) : Ergebnis :=
       | nein => .zustimmungZuErteilen
       | ja => .zustimmungNoetig
       | offen => .offen
+
+/-- Flacher Ergebnistyp: nur `offen` ist offen (`Grundlagen.WertungSchnittstelle`). -/
+instance : Verfeinerbar Ergebnis := Verfeinerbar.flach Ergebnis.offen
 
 /-- Praktische Sicht: Bedarf das Bauwerk nach § 43 Abs 3 Satz 1 der Zustimmung des Straßenerhalters? Die Rückwirkungen (Satz 2) spielen dafür
     keine Rolle. `offen` genau auf der Grenze und solange der Bebauungsplan etwas anderes bestimmt oder das offen ist (sein Inhalt ist
@@ -236,6 +256,34 @@ theorem vbg_einfriedung_stacheldraht :
       einfriedungStacheldraht 150 210 = .hoehenregelEingehalten ∧
       einfriedungStacheldraht 201 180 = .nichtErfasst := by
   decide
+
+/-- Genau 200 cm: „nicht mehr als 2 m“ Abstand gehört zur Regel, „mehr als 2 m“ Höhe ist mit 200 cm nicht erreicht. -/
+theorem vbg_stacheldraht_grenzen :
+    einfriedungStacheldraht 200 180 = .hoehenregelVerletzt ∧
+      einfriedungStacheldraht 150 200 = .hoehenregelVerletzt ∧
+      einfriedungStacheldraht 150 201 = .hoehenregelEingehalten ∧
+      einfriedungStacheldraht 200 201 = .hoehenregelEingehalten := by
+  decide
+
+/-- **Satz (monoton in den beiden Wertungen):** Entscheidet man offene Wertungen, bleibt ein entschiedenes Ergebnis. -/
+theorem vbg_pruefe_monoton (l : Lage) : Monoton (fun t : Wertung × Wertung => pruefe l t.1 t.2) := by
+  intro a b h
+  obtain ⟨p, r⟩ := a
+  obtain ⟨p', r'⟩ := b
+  obtain ⟨h1, h2⟩ := h
+  show pruefe l p r = Ergebnis.offen ∨ pruefe l p r = pruefe l p' r'
+  rcases h1 with h1 | h1
+  · left; simp at h1; subst h1; rfl
+  · simp at h1; subst h1
+    rcases h2 with h2 | h2
+    · simp at h2; subst h2
+      cases p
+      · exact Or.inr rfl
+      · by_cases hz : zonenTiefe l.strasse < l.abstandCm
+        · right; simp [pruefe, hz]
+        · left; simp [pruefe, hz]
+      · exact Or.inr rfl
+    · simp at h2; subst h2; exact Or.inr rfl
 
 /-- Elektrozaun: 50 cm reicht nicht, 51 cm genügt der Abstandsregel. -/
 theorem vbg_elektrozaun_abstand :

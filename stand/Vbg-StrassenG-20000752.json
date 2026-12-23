@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000752",
+  "indizes": [
+    "92 Verkehr"
+  ],
   "normen": [
     {
       "kurz": "Vbg. StraßenG",
