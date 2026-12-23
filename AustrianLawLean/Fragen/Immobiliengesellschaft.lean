@@ -41,7 +41,7 @@ open GrEStG.Anteile in
     **Antwort:** Ja, 3,5 Prozent vom gemeinen Wert, weil die GmbH eine Immobiliengesellschaft ist und
     nicht alle Gesellschafter zum begünstigten Personenkreis gehören (§ 4 Abs 4, § 7 Abs 1 Z 2 lit c). -/
 theorem frage_steuer_fremder_kaeufer :
-    steuer ⟨80000000, 100000000, ⟨1000, 1000⟩, false⟩ = 3500000 := by
+    steuer ⟨80000000, 100000000, ⟨1000, 1000, .offen⟩, false⟩ ⟨2026, 3, 1⟩ = some 3500000 := by
   decide
 
 /-! ## Vermietung: Umsatzsteuer und Abschreibung -/
