@@ -37,12 +37,12 @@ Abgefragt: `ris.py judikatur "LAG"` (Justiz): keine Entscheidung zu § 105 LAG 2
   den gesetzlichen Erben, zu deren Erhaltung die Erblasserin bzw. der Erblasser gesetzlich verpflichtet war. Ob die Ersatzleistung sonst in den Nachlass
   fällt, sagt § 105 nicht (`ErbeRecht.nichtGeregelt`).
 * **Vorjahre nach dem LAG-Fristablauf (`vorjahre_grenzen`):** Der Anspruch aus einem Vorjahr zählt nur, wenn er am Tag der Beendigung noch nicht nach § 100 Abs 7
-  LAG verjährt ist (`LAG.Urlaub.verjaehrt`, Datumsrechnung mit Karenzverlängerung).
+  LAG verjährt ist (`LAG.Urlaub.verjaehrt`, Kalendertage mit freiem letzten Tag, Karenz und Hemmung); steht das nicht fest, gibt es keine Zahl (`none`).
 
 ## Annahmen und Lesarten
 
 1. Die Aliquotierung geschieht wie in `UrlG.Ersatzleistung` nach Tagen; das Urlaubsentgelt je Werktag ist Parameter.
-2. Zeitpunkt der Verjährungsprüfung ist der Beendigungstag; die Verjährung der Ersatzleistung selbst ist nicht modelliert.
+2. Zeitpunkt der Verjährungsprüfung ist der Beendigungstag (gefragt ist, ob eine Klage an diesem Tag noch rechtzeitig wäre, wie in `UrlG.Ersatzleistung`); die Verjährung der Ersatzleistung selbst ist nicht modelliert.
 3. „Gesetzlich verpflichtet“ ist als Eingabe `unterhaltspflichtigGewesen` gegeben; wer das ist (§§ 231 ff ABGB), prüft das Modell nicht.
 
 ## Nicht modelliert
@@ -80,18 +80,22 @@ theorem laufendes_jahr_wie_urlg :
 theorem austritt_nie_mehr (b : Beendigung) (u : Urlaubsjahr) :
     ersatzZaehler .unberechtigterAustritt u ≤ ersatzZaehler b u := UrlG.Ersatzleistung.austritt_nie_mehr b u
 
-/-- § 105 Abs 3 LAG: Werktage aus Vorjahren, die am `beendigung` noch nicht nach § 100 Abs 7 LAG verjährt sind. Je Rest: Ende des Urlaubsjahres und offene
-    Werktage. `karenzMonate` verlängert die Frist (Lesart, `LAG.Urlaub.verjaehrt`). -/
-def vorjahreWerktage (reste : List (Datum × Nat)) (beendigung : Datum) (karenzMonate : Nat) : Nat :=
-  (reste.filter (fun r => !LAG.Urlaub.verjaehrt r.1 beendigung karenzMonate)).foldr (fun r acc => r.2 + acc) 0
+/-- § 105 Abs 3 LAG: Werktage aus Vorjahren, die am Tag der `beendigung` noch nicht nach § 100 Abs 7 LAG verjährt sind (`LAG.Urlaub.verjaehrt`). Je Rest: Ende des
+    Urlaubsjahres und offene Werktage. Wortlaut und Rechnung wie § 10 Abs 3 UrlG (`UrlG.Ersatzleistung.vorjahreWerktage`). -/
+def vorjahreWerktage (k : Fristende.Fristkalender) (reste : List (Datum × Nat)) (beendigung : Datum) (karenz : Option UrlG.Verjaehrung.Karenz)
+    (hemmungBehauptet : Bool) : Option Nat :=
+  UrlG.Ersatzleistung.vorjahreWerktage k reste beendigung karenz hemmungBehauptet
 
-/-- Befund (§ 105 Abs 3, beidseitig): Urlaubsjahr 2026 (8 Werktage offen) und 2024 (12 offen); bei Beendigung am 31. 12. 2028 zählt 2026 (Frist
-    läuft bis einschließlich 31. 12. 2028), 2024 nicht (Frist bis 31. 12. 2026); am 1. 1. 2029 zählt auch 2026 nicht mehr; mit zwölf Monaten Karenz zählt 2026 weiter. -/
+/-- Befund (§ 105 Abs 3, beidseitig): Urlaubsjahr 2026 (8 Werktage offen) und 2024 (12 offen). Die Frist für 2026 endet am Sonntag, 31. 12. 2028, wegen
+    Neujahr also am 2. 1. 2029: Bei Beendigung am 2. 1. 2029 zählt 2026, am 3. 1. nicht mehr, mit zwölf Monaten Karenz schon. 2024 (Frist bis Donnerstag, 31. 12.
+    2026) zählt bei Beendigung am 31. 12. 2026, am 1. 1. 2027 nicht mehr. -/
 theorem vorjahre_grenzen :
-    vorjahreWerktage [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2028, 12, 31⟩ 0 = 8 ∧
-    vorjahreWerktage [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2029, 1, 1⟩ 0 = 0 ∧
-    vorjahreWerktage [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2029, 1, 1⟩ 12 = 8 ∧
-    vorjahreWerktage [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2026, 12, 30⟩ 0 = 20 := by decide
+    vorjahreWerktage (Fristende.argKalender .offen) [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2029, 1, 2⟩ none false = some 8 ∧
+    vorjahreWerktage (Fristende.argKalender .offen) [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2029, 1, 3⟩ none false = some 0 ∧
+    vorjahreWerktage (Fristende.argKalender .offen) [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2029, 1, 3⟩ (some ⟨12, false, 365⟩) false = some 8 ∧
+    vorjahreWerktage (Fristende.argKalender .offen) [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2026, 12, 31⟩ none false = some 20 ∧
+    vorjahreWerktage (Fristende.argKalender .offen) [(⟨2026, 12, 31⟩, 8), (⟨2024, 12, 31⟩, 12)] ⟨2027, 1, 1⟩ none false = some 8 := by
+  decide +kernel
 
 /-- Wem gebührt die Ersatzleistung bei Tod nach § 105 Abs 5 LAG? -/
 inductive ErbeRecht where

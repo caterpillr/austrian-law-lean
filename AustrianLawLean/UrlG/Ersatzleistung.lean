@@ -85,7 +85,10 @@ einmal abgerundet. (2) Abs 2 geltende Fassung ist so gelesen: Beim unberechtigte
 Ausmaß der ersten vier Wochen (24 Werktage) aliquotiert und davon der verbrauchte Urlaub abgezogen; der Wortlaut
 („fünfte und sechste Woche des Anspruchs“) lässt auch andere Lesarten zu (**Lesart**, nicht durch
 Rechtsprechung belegt). (3) Der verbrauchte Jahresurlaub wird auf das aliquote Ausmaß angerechnet, die Zeitpunkte
-des Verbrauchs und die Tagessätze liefert der Aufrufer.
+des Verbrauchs und die Tagessätze liefert der Aufrufer. (4) „Soweit der Urlaubsanspruch noch nicht verjährt ist“ (Abs 3) ist
+für den Tag der Beendigung gelesen: Ein Rest zählt, wenn eine Klage an diesem Tag noch rechtzeitig gewesen wäre
+(`UrlG.Verjaehrung.verjaehrt`, mit der Lesart zum freien letzten Tag dort). Ist das `offen` (Karfreitag, Karenz, behauptete Hemmung
+wie ein langer Krankenstand) und kommt es darauf an, gibt es keine Zahl (`none`).
 
 ## Nicht modelliert
 
@@ -164,22 +167,37 @@ def rueckzahlungCent (b : Beendigung) (u : Urlaubsjahr) (tagessatz : Nat) : Nat 
     ueberverbrauchZaehler u * tagessatz / u.jahrestage
   else 0
 
-/-- § 10 Abs 3: Ersatzleistung für Urlaub aus vorangegangenen Urlaubsjahren, in Werktagen: die noch nicht
-    verjährten Reste (je Rest Monate seit dem Ende des Urlaubsjahres und Werktage), `karenzMonate` wie in
-    § 4 Abs 5. Gilt bei jeder Beendigungsart. -/
-def vorjahreWerktage (reste : List (Nat × Nat)) (karenzMonate : Nat) : Nat :=
-  summe ((reste.filter (fun r => !verjaehrt r.1 karenzMonate)).map (·.2))
+/-- Beitrag eines Rests aus einem Vorjahr in Werktagen: `voll`, wenn er nicht verjährt ist, `verjaehrtRest`, wenn er verjährt ist. Ist das `offen`,
+    gibt es nur dann eine Zahl, wenn beide gleich sind. -/
+def beitragRest (v : Grundlagen.Wertung.Wertung) (voll verjaehrtRest : Nat) : Option Nat :=
+  match v with
+  | .nein => some voll
+  | .ja => some verjaehrtRest
+  | .offen => if voll = verjaehrtRest then some voll else none
+
+/-- Summe der Beiträge; `none`, sobald ein Beitrag nicht feststeht. -/
+def summeBeitraege : List (Option Nat) → Option Nat
+  | [] => some 0
+  | none :: _ => none
+  | some a :: rest => (summeBeitraege rest).map (a + ·)
+
+/-- § 10 Abs 3: Ersatzleistung für Urlaub aus vorangegangenen Urlaubsjahren, in Werktagen: die am Tag der `beendigung` noch nicht
+    verjährten Reste (je Rest das Ende des Urlaubsjahres und die Werktage), `karenz` und `hemmungBehauptet` wie in `UrlG.Verjaehrung.verjaehrt`, für alle
+    Reste gleich. `none`: Ob ein Rest verjährt ist, ist offen. Gilt bei jeder Beendigungsart. -/
+def vorjahreWerktage (k : Grundlagen.Fristende.Fristkalender) (reste : List (Grundlagen.Datum × Nat)) (beendigung : Grundlagen.Datum)
+    (karenz : Option UrlG.Verjaehrung.Karenz) (hemmungBehauptet : Bool) : Option Nat :=
+  summeBeitraege (reste.map (fun r => beitragRest (UrlG.Verjaehrung.verjaehrt k r.1 beendigung karenz hemmungBehauptet) r.2 0))
 
 /-- § 10 Abs 3 mit OGH 8 ObA 23/23z (RS0134421): Ersatzleistung für Vorjahre in Werktagen, wenn der
     unionsrechtlich gesicherte Teil eines nach § 4 Abs 5 verjährten Rests zählt, solange der Arbeitgeber nicht
     zum Verbrauch aufgefordert und auf die drohende Verjährung hingewiesen hat (`hinweisErfolgt = false`).
-    Je Rest: Monate seit dem Ende des Urlaubsjahres, offene Werktage, davon unionsrechtlich gesichert (höchstens
+    Je Rest: Ende des Urlaubsjahres, offene Werktage, davon unionsrechtlich gesichert (höchstens
     vier Wochen je Jahr; Parameter des Aufrufers). Nicht verjährte Reste zählen voll; verjährte Reste nur mit dem
     gesicherten Teil und nur ohne Hinweis. Ein einziger Hinweis-Schalter gilt für alle Reste. -/
-def vorjahreWerktageUnion (reste : List (Nat × Nat × Nat)) (karenzMonate : Nat) (hinweisErfolgt : Bool) : Nat :=
-  summe (reste.map (fun r =>
-    if !verjaehrt r.1 karenzMonate then r.2.1
-    else if hinweisErfolgt then 0 else min r.2.2 r.2.1))
+def vorjahreWerktageUnion (k : Grundlagen.Fristende.Fristkalender) (reste : List (Grundlagen.Datum × Nat × Nat)) (beendigung : Grundlagen.Datum)
+    (karenz : Option UrlG.Verjaehrung.Karenz) (hemmungBehauptet hinweisErfolgt : Bool) : Option Nat :=
+  summeBeitraege (reste.map (fun r =>
+    beitragRest (UrlG.Verjaehrung.verjaehrt k r.1 beendigung karenz hemmungBehauptet) r.2.1 (if hinweisErfolgt then 0 else min r.2.2 r.2.1)))
 
 /-- § 10 Abs 5: Die Ersatzleistung gebührt den Erben, wenn das Arbeitsverhältnis durch Tod endet. -/
 def gebuehrtErben (b : Beendigung) : Bool := decide (b = .tod)
@@ -207,23 +225,32 @@ example :
     rueckzahlungCent .unberechtigterAustritt ⟨30, 182, 365, 15⟩ 10000 = 410 := by
   decide
 
-/-- Beispiele zu Abs 3 und 5: Restverträge aus Vorjahren (6 Monate alt: 8 Werktage; 30 Monate alt: 12
-    Werktage, verjährt) ergeben 8; mit zwölf Monaten Karenz zählen beide (20); nur der Tod gibt den
-    Erben das Recht. -/
-example :
-    vorjahreWerktage [(6, 8), (30, 12)] 0 = 8 ∧
-    vorjahreWerktage [(6, 8), (30, 12)] 12 = 20 ∧
+/-- Beispiele zu Abs 3 und 5, Beendigung am 31. 3. 2027: Der Rest aus dem Urlaubsjahr bis 30. 9. 2026 (8 Werktage) zählt, der bis 30. 9. 2024 (12
+    Werktage) ist verjährt: 8; mit zwölf Monaten Karenz zählen beide (20). Am letzten Tag der Frist, 30. 9. 2026, zählen beide, am 1. 10. nur einer. Ende
+    am Karfreitag, 26. 3. 2027, Beendigung am Dienstag nach Ostern: `none`. Behauptete Hemmung: `none`, wenn ein Rest sonst verjährt wäre. Nur der Tod
+    gibt den Erben das Recht. -/
+theorem vorjahre_beispiele :
+    vorjahreWerktage (Grundlagen.Fristende.argKalender .offen) [(⟨2026, 9, 30⟩, 8), (⟨2024, 9, 30⟩, 12)] ⟨2027, 3, 31⟩ none false = some 8 ∧
+    vorjahreWerktage (Grundlagen.Fristende.argKalender .offen) [(⟨2026, 9, 30⟩, 8), (⟨2024, 9, 30⟩, 12)] ⟨2027, 3, 31⟩ (some ⟨12, false, 365⟩) false =
+      some 20 ∧
+    vorjahreWerktage (Grundlagen.Fristende.argKalender .offen) [(⟨2026, 9, 30⟩, 8), (⟨2024, 9, 30⟩, 12)] ⟨2026, 9, 30⟩ none false = some 20 ∧
+    vorjahreWerktage (Grundlagen.Fristende.argKalender .offen) [(⟨2026, 9, 30⟩, 8), (⟨2024, 9, 30⟩, 12)] ⟨2026, 10, 1⟩ none false = some 8 ∧
+    vorjahreWerktage (Grundlagen.Fristende.argKalender .offen) [(⟨2025, 3, 26⟩, 8)] ⟨2027, 3, 30⟩ none false = none ∧
+    vorjahreWerktage (Grundlagen.Fristende.argKalender .offen) [(⟨2026, 9, 30⟩, 8), (⟨2024, 9, 30⟩, 12)] ⟨2027, 3, 31⟩ none true = none ∧
     gebuehrtErben .tod = true ∧ gebuehrtErben .kuendigungArbeitgeber = false := by
-  decide
+  decide +kernel
 
-/-- Beispiele zu OGH 8 ObA 23/23z: Ein 30 Monate alter Rest von 8 Werktagen (davon 8 unionsrechtlich
+/-- Beispiele zu OGH 8 ObA 23/23z, Beendigung am 31. 3. 2027: Der Rest von 8 Werktagen aus dem Urlaubsjahr bis 30. 9. 2024 (davon 8 unionsrechtlich
     gesichert) zählt ohne Hinweis des Arbeitgebers mit (12 Werktage zusammen mit einem Rest von 4), mit Hinweis
-    nicht (4). Ein nicht verjährter Rest zählt in jedem Fall voll. -/
-example :
-    vorjahreWerktageUnion [(6, 4, 4), (30, 8, 8)] 0 false = 12 ∧
-    vorjahreWerktageUnion [(6, 4, 4), (30, 8, 8)] 0 true = 4 ∧
-    vorjahreWerktageUnion [(30, 8, 5)] 0 false = 5 := by
-  decide
+    nicht (4). Sind nur 5 der 8 gesichert, zählen 5; ist dazu eine Hemmung behauptet, steht die Zahl nicht fest. Sind alle 8 gesichert, kommt es auf die
+    Hemmung nicht an. -/
+theorem vorjahre_union_beispiele :
+    vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨2026, 9, 30⟩, 4, 4), (⟨2024, 9, 30⟩, 8, 8)] ⟨2027, 3, 31⟩ none false false = some 12 ∧
+    vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨2026, 9, 30⟩, 4, 4), (⟨2024, 9, 30⟩, 8, 8)] ⟨2027, 3, 31⟩ none false true = some 4 ∧
+    vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨2024, 9, 30⟩, 8, 5)] ⟨2027, 3, 31⟩ none false false = some 5 ∧
+    vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨2024, 9, 30⟩, 8, 5)] ⟨2027, 3, 31⟩ none true false = none ∧
+    vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨2024, 9, 30⟩, 8, 8)] ⟨2027, 3, 31⟩ none true false = some 8 := by
+  decide +kernel
 
 /-! ### Sätze -/
 

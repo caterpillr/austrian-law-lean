@@ -49,7 +49,7 @@ Gelesen an der Quelle (RIS, `ris.py` mit `--datum`, BGBl-PDF, parlament.gv.at):
 
 * Ein volles Jahr (52 Wochen) gibt das Vollausmaß, nie mehr (`ausmass_hoechstens_vollausmass`), jede weitere Woche nie weniger Urlaub (`ausmass_monoton`); mit weniger als 52 Wochen ist es proportional und kaufmännisch gerundet (`beispiel_ausmass`: 26 Wochen ergeben 15 Werktage, 13 Wochen 8 Werktage, 1 Woche 1 Werktag).
 * Der Schichturlaub steigt in Schritten zu je acht Wochen, bei 52 Wochen sind es sechs Arbeitstage (`schichturlaub_je_acht_wochen`).
-* Der Urlaub nach BUAG verfällt am 31. März des drittfolgenden Jahres, der Urlaub nach UrlG verjährt nach 24 Monaten ab Ende des Urlaubsjahres: Urlaub aus 2026 ist nach UrlG ab 1. Jänner 2029 nach Ablauf von 24 Monaten verjährt (im Beispiel der Parameter 25: der 25. Monat nach dem Ende des Urlaubsjahres ist angelaufen, `UrlG.Anspruch.verjaehrt` zählt „mehr als 24“), nach BUAG noch bis 31. März 2029 verbrauchbar (`buag_laenger_als_urlg`).
+* Der Urlaub nach BUAG verfällt am 31. März des drittfolgenden Jahres, der Urlaub nach UrlG verjährt zwei Jahre nach dem Ende des Urlaubsjahres: Für Urlaub aus 2026 endet die Frist nach UrlG am Sonntag, 31. Dezember 2028; wegen Neujahr genügt die Klage am 2. Jänner 2029, danach ist er verjährt (`UrlG.Verjaehrung.verjaehrt`, Lesart zum freien letzten Tag dort), nach BUAG noch bis 31. März 2029 verbrauchbar (`buag_laenger_als_urlg`).
 
 ## Spannungen
 
@@ -182,9 +182,11 @@ theorem beispiel_verbrauch :
     verfallen 2026 false (tagNr 2029 3 31) = false ∧ verfallen 2026 false (tagNr 2029 4 1) = true ∧ verfallen 2026 true (tagNr 2029 4 1) = false := by
   decide
 
-/-- Befund (Vergleich mit UrlG): Urlaub aus 2026 ist nach dem UrlG mit Ablauf von 24 Monaten ab Ende des Urlaubsjahres verjährt (am 15. Jänner 2029 ist der 25. Monat nach Ende des Urlaubsjahres angelaufen: verjährt), nach dem BUAG am 15. Jänner 2029 noch nicht verfallen (Verfall erst nach dem 31. März 2029). -/
+/-- Befund (Vergleich mit UrlG): Urlaub aus 2026 ist nach dem UrlG am 3. Jänner 2029 verjährt (am 2. Jänner noch nicht, weil der 31. Dezember 2028 ein Sonntag ist), nach dem BUAG am 3. Jänner 2029 noch nicht verfallen (Verfall erst nach dem 31. März 2029). -/
 theorem buag_laenger_als_urlg :
-    UrlG.Anspruch.verjaehrt 25 0 = true ∧ verfallen 2026 false (tagNr 2029 1 15) = false := by
-  decide
+    UrlG.Verjaehrung.verjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 2⟩ none false = .nein ∧
+    UrlG.Verjaehrung.verjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 3⟩ none false = .ja ∧
+    verfallen 2026 false (tagNr 2029 1 3) = false := by
+  decide +kernel
 
 end AustrianLawLean.BUAG.Urlaub

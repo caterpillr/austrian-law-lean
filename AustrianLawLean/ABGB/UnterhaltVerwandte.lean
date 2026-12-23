@@ -1,5 +1,6 @@
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Verjaehrung
 
 /-!
 # Unterhalt unter Verwandten: Großeltern, Erben, Kinder gegenüber Eltern, Kosten der Entbindung (§§ 232 bis 235 ABGB)
@@ -31,23 +32,23 @@ Keine mit Beleg (Wortlaut gegen Rechtsprechung): Es fand sich keine Entscheidung
 * § 233 Satz 2 und 3: Satz 2 rechnet auf „den Anspruch des Kindes“ an, was das Kind nach dem Verstorbenen erhält; Satz 1 begrenzt die Schuld der Erben „bis zum Wert der Verlassenschaft“. Ob zuerst angerechnet und dann begrenzt wird oder umgekehrt, sagt der Wortlaut nicht, und das Ergebnis ist verschieden. Das Modell führt beide Lesarten (`Lesart233`) und beweist die Beziehung (`lesarten233_ordnung`, `lesarten233_beispiel`). Ob Zuwendungen aus der Verlassenschaft selbst (Erbteil, Pflichtteil) den Wert der Verlassenschaft bereits mindern, sagt der Wortlaut ebenfalls nicht; der Wert ist Eingabe.
 * § 232 Satz 2 sagt „§ 231 sinngemäß“; welche Teile des § 231 (etwa die Prozentsatzmethode, die Betreuung als Beitrag) auf die Großeltern anzuwenden sind, sagt der Wortlaut nicht. Das Modell setzt nur den Bedarf des Kindes (nach den Lebensverhältnissen der Eltern), die Eigeneinkünfte, den zumutbaren Stamm und die Leistungsfähigkeit ein.
 * § 234 Abs 2 sagt „im Rang nach“ gegenüber dem Ehegatten, früheren Ehegatten, Vorfahren und Nachkommen näheren Grades; wie viel diese tatsächlich decken, ist Eingabe (`vorrangDeckt`).
-* § 235 Abs 2 sagt „mit Ablauf von drei Jahren nach der Entbindung“; welcher Tag der letzte ist, sagt der Wortlaut nicht. Das Modell rechnet mit `Datum.plusJahre` und der dort dokumentierten Klemmregel für den 29. Februar.
+* § 235 Abs 2 sagt „mit Ablauf von drei Jahren nach der Entbindung“; welcher Tag der letzte ist, sagt der Wortlaut nicht. Das Modell rechnet mit `Datum.plusJahre` und der dort dokumentierten Klemmregel für den 29. Februar. Es ist eine Verjährung („verjährt“), also wahrt eine Klage die Frist (§ 1497 ABGB, `NOR12019245`). Ein letzter Tag an einem Samstag, Sonntag oder Feiertag rückt auf den nächsten Werktag, am Karfreitag ist es `offen` (Folgerung: § 903 Satz 3 ABGB, `NOR12018627`, für Verjährungsfristen OGH RS0017550; Samstag: Art 5 EuFrÜb, `NOR12010626`; Rechnung in `Grundlagen.Verjaehrung`). Zu § 235 selbst ist keine Entscheidung dazu gefunden (Abfragen am 23. 12. 2026, Justiz, Volltext: ‚§ 235 ABGB‘ mit ‚verjährt‘ ein Treffer aus 1993, zu § 1489; ‚§ 168 ABGB‘ mit ‚Entbindung‘ und ‚verjährt‘ kein Treffer).
 
 ## Befunde
 
 * **§ 232: Großeltern schulden nur den Teil des Bedarfs, den die Eltern nicht leisten können, nach Abzug von Eigeneinkünften und zumutbarem Stamm, und nie mehr, als sie ohne Gefährdung des eigenen angemessenen Unterhalts leisten können (`grosseltern_hoechstens_frei`, `grosseltern_nur_subsidiaer`, `eltern_decken_alles_kein_grosselternunterhalt`, `mehr_elternbeitrag_weniger_grosselternunterhalt`).**
 * **§ 233: Der Erbe haftet höchstens bis zum Wert der Verlassenschaft; was das Kind nach dem Verstorbenen erhält, wird angerechnet; die Lesarten gehen genau dann auseinander, wenn etwas erhalten wurde und die Verlassenschaft kleiner als der verbleibende Anspruch ist (`erben_hoechstens_verlassenschaft`, `lesarten233_ordnung`, `ohne_zuwendung_lesarten_gleich`).**
 * **§ 234: Das Kind schuldet Unterhalt, wenn der Berechtigte sich nicht selbst erhalten kann und seine Pflicht nicht gröblich vernachlässigt hat; nachrangig, nach Abzug des zumutbaren Stamms, höchstens bis zur Gefährdung des eigenen angemessenen Unterhalts; mehrere Kinder anteilig nach ihren Kräften (`kind_schuldet234`, `betrag234_hoechstens_frei`, `anteile_hoechstens_gesamt`, `anteil_nach_kraeften`).**
-* **§ 235: Der Vater ersetzt der Mutter die Kosten; die Forderung ist mit Ablauf von drei Jahren nach der Entbindung verjährt (`anspruch235_nur_vater`, `verjaehrt235_grenze`).**
+* **§ 235: Der Vater ersetzt der Mutter die Kosten; die Forderung ist mit Ablauf von drei Jahren nach der Entbindung verjährt (`anspruch235_nur_vater`, `verjaehrt235_grenze`).** Ist der letzte Tag frei, genügt die Klage am nächsten Werktag.
 
-**Annahmen:** (1) Beträge sind ganze Cent; Bedarf, Eigeneinkünfte, zumutbarer Stamm, der Beitrag der Eltern, der von Vorrangigen gedeckte Betrag und der Betrag, den der Verpflichtete ohne Gefährdung des eigenen angemessenen Unterhalts leisten kann (`frei`), sind Eingaben, die das Gericht festgestellt hat. (2) „Gröblich vernachlässigt“ ist eine Wertung (`Wertung`), ‚nicht imstande, sich selbst zu erhalten‘ eine Tatsache der Eingabe. (3) Anteile mehrerer Kinder werden mit ganzzahliger Division abgerundet; das Gesetz sagt nichts zur Rundung. (4) Daten sind gültige Kalendertage ab dem 1. 1. 2000 (`Datum.toTag` rechnet erst ab diesem Jahr); der letzte Tag der Frist des § 235 Abs 2 ist der Tag, den `Datum.plusJahre` liefert. (5) Der Anspruch des § 235 setzt voraus, dass die Person Vater im Sinn der §§ 144 ff ist; das ist eine Tatsache der Eingabe.
+**Annahmen:** (1) Beträge sind ganze Cent; Bedarf, Eigeneinkünfte, zumutbarer Stamm, der Beitrag der Eltern, der von Vorrangigen gedeckte Betrag und der Betrag, den der Verpflichtete ohne Gefährdung des eigenen angemessenen Unterhalts leisten kann (`frei`), sind Eingaben, die das Gericht festgestellt hat. (2) „Gröblich vernachlässigt“ ist eine Wertung (`Wertung`), ‚nicht imstande, sich selbst zu erhalten‘ eine Tatsache der Eingabe. (3) Anteile mehrerer Kinder werden mit ganzzahliger Division abgerundet; das Gesetz sagt nichts zur Rundung. (4) Daten sind gültige Kalendertage ab dem 1. 1. 2000 (`Datum.toTag` rechnet erst ab diesem Jahr); der letzte Tag der Frist des § 235 Abs 2 ist der Tag, den `Datum.plusJahre` liefert; die Klage wird gehörig fortgesetzt und hat Erfolg (§ 1497 ABGB). (5) Der Anspruch des § 235 setzt voraus, dass die Person Vater im Sinn der §§ 144 ff ist; das ist eine Tatsache der Eingabe.
 
 ## Nicht modelliert
 
 * § 232: Die Prozentsatzmethode und die Anrechnung der Betreuung für Großeltern (nur „sinngemäß“ verwiesen), die Reihenfolge mehrerer Großeltern, Selbsterhaltungsfähigkeit und Unterhaltsvorschuss.
 * § 233: Der Wert der Verlassenschaft im Einzelnen, die Anrechnung öffentlich-rechtlicher Leistungen im Einzelnen, der „voraussichtliche Eintritt“ der Selbsterhaltungsfähigkeit, der Rang mehrerer Kinder, die Wirkung der Einantwortung.
 * § 234: Wann eine Vernachlässigung „gröblich“ ist; der Rang im Verhältnis zu Ehegatten und Vorfahren im Einzelnen; die Unterhaltsbemessung, die Verwirkung (Enterbung).
-* § 235: Die Höhe der Kosten der Entbindung, der „weiteren Auslagen“ und die Hemmung der Verjährung; Ansprüche der Mutter gegen den Vater nach anderen Vorschriften.
+* § 235: Die Höhe der Kosten der Entbindung, der „weiteren Auslagen“; ob die Verjährung gehemmt oder unterbrochen ist (eine Behauptung macht das Ergebnis nach dem Ende `offen`); Ansprüche der Mutter gegen den Vater nach anderen Vorschriften.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -212,16 +213,34 @@ theorem anspruch235_summe (e u w : Nat) : anspruch235 true e u w = e + u + w := 
 /-- § 235 Abs 2: Der letzte Tag der Frist ist der Tag, den `Datum.plusJahre` drei Jahre nach der Entbindung liefert (§ 902 Abs 2 ABGB, Klemmregel). -/
 def letzterTag235 (entbindung : Datum) : Datum := Datum.plusJahre entbindung 3
 
-/-- § 235 Abs 2: Die Forderung ist verjährt, wenn sie nach dem letzten Tag der Frist geltend gemacht wird. -/
-def verjaehrt235 (entbindung geltendGemacht : Datum) : Bool :=
-  decide ((letzterTag235 entbindung).toTag < geltendGemacht.toTag)
+/-- § 235 Abs 2: Ist die Forderung verjährt, wenn am Tag `klage` geklagt wird? Am letzten Tag `nein`; ein freier letzter Tag rückt auf den nächsten Werktag. Ist eine Hemmung oder
+    Unterbrechung behauptet, ist es nach dem Ende `offen`; ebenso, wenn die Klage vor der Entbindung liegt (die Eingaben passen nicht zusammen). -/
+def verjaehrt235 (k : Grundlagen.Fristende.Fristkalender) (entbindung klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
+  if Datum.lt klage entbindung then .offen
+  else Grundlagen.Verjaehrung.verjaehrtBeiKlage k (letzterTag235 entbindung) klage hemmungBehauptet
 
-/-- **Befund (§ 235 Abs 2 „mit Ablauf von drei Jahren“):** Am Tag drei Jahre nach der Entbindung ist die Forderung noch nicht verjährt, am Tag danach schon; auch bei der Klemmregel
-    (Entbindung am 29. Februar 2024: letzter Tag der 28. Februar 2027). -/
+/-- **Befund (§ 235 Abs 2 „mit Ablauf von drei Jahren“):** Bis zum letzten Tag der drei Jahre ist die Forderung nicht verjährt, für jeden Kalender. -/
+theorem forderung235_bis_zum_letzten_tag (k : Grundlagen.Fristende.Fristkalender) (entbindung klage : Datum) (h : Bool)
+    (hn : Datum.lt klage entbindung = false) (hz : Datum.le klage (letzterTag235 entbindung) = true) :
+    verjaehrt235 k entbindung klage h = .nein := by
+  simp [verjaehrt235, hn, Grundlagen.Verjaehrung.klage_bis_zum_letzten_tag k _ klage h hz]
+
+/-- **Befund (§ 235 Abs 2):** Entbindung am 27. 10. 2025, Ende am Freitag, 27. 10. 2028: an diesem Tag nicht verjährt, am 28. 10. verjährt, bei behaupteter Hemmung `offen`. Entbindung
+    am 28. 10. 2025, Ende am Samstag, 28. 10. 2028: am Montag, 30. 10., nicht verjährt, am 31. 10. verjährt. Entbindung am 29. 2. 2024, Ende am Sonntag, 28. 2. 2027 (Klemmregel): am Montag,
+    1. 3., nicht verjährt, am 2. 3. verjährt. Entbindung am 26. 3. 2024, Ende am Karfreitag, 26. 3. 2027: am Dienstag nach Ostern `offen`, am Mittwoch verjährt. Klage am Tag vor der Entbindung `offen`, am selben Tag
+    nicht verjährt. -/
 theorem verjaehrt235_grenze :
-    verjaehrt235 ⟨2025, 10, 28⟩ ⟨2028, 10, 28⟩ = false ∧ verjaehrt235 ⟨2025, 10, 28⟩ ⟨2028, 10, 29⟩ = true ∧
-    verjaehrt235 ⟨2024, 2, 29⟩ ⟨2027, 2, 28⟩ = false ∧ verjaehrt235 ⟨2024, 2, 29⟩ ⟨2027, 3, 1⟩ = true ∧
-    verjaehrt235 ⟨2025, 10, 28⟩ ⟨2025, 11, 1⟩ = false := by
-  decide
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2025, 10, 27⟩ ⟨2028, 10, 27⟩ false = .nein ∧
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2025, 10, 27⟩ ⟨2028, 10, 28⟩ false = .ja ∧
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2025, 10, 27⟩ ⟨2028, 10, 28⟩ true = .offen ∧
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2025, 10, 28⟩ ⟨2028, 10, 30⟩ false = .nein ∧
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2025, 10, 28⟩ ⟨2028, 10, 31⟩ false = .ja ∧
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2024, 2, 29⟩ ⟨2027, 3, 1⟩ false = .nein ∧
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2024, 2, 29⟩ ⟨2027, 3, 2⟩ false = .ja ∧
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 30⟩ false = .offen ∧
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2024, 3, 26⟩ ⟨2027, 3, 31⟩ false = .ja ∧
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2025, 10, 28⟩ ⟨2025, 10, 27⟩ false = .offen ∧
+    verjaehrt235 (Grundlagen.Fristende.argKalender .offen) ⟨2025, 10, 28⟩ ⟨2025, 10, 28⟩ false = .nein := by
+  decide +kernel
 
 end AustrianLawLean.ABGB.UnterhaltVerwandte

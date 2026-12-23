@@ -18,6 +18,7 @@
         "AustrianLawLean/ABGB/BuergschaftErloeschen.lean",
         "AustrianLawLean/ABGB/Erwachsenenschutz.lean",
         "AustrianLawLean/ABGB/Leibrente.lean",
+        "AustrianLawLean/ABGB/UnterhaltVerwandte.lean",
         "AustrianLawLean/ABGB/VerjaehrungAusnahmen.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
         "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
@@ -29,6 +30,7 @@
         "AustrianLawLean/EPG/Pflichten.lean",
         "AustrianLawLean/GlBG/Fristen.lean",
         "AustrianLawLean/Grundlagen/Fristende.lean",
+        "AustrianLawLean/Grundlagen/Verjaehrung.lean",
         "AustrianLawLean/LDG/Ernennung.lean",
         "AustrianLawLean/LDG/Ruhestand.lean",
         "AustrianLawLean/MedienG/Gegendarstellung.lean",
@@ -36,6 +38,7 @@
         "AustrianLawLean/PStG/Anzeige.lean",
         "AustrianLawLean/TNG/Ruecktritt.lean",
         "AustrianLawLean/UVG/Hoehe.lean",
+        "AustrianLawLean/UrlG/Verjaehrung.lean",
         "AustrianLawLean/WaffG/Waffenverbot.lean",
         "AustrianLawLean/ZPO/Bestandverfahren568.lean",
         "AustrianLawLean/ZPO/Raeumungsfrist573.lean"

@@ -47,8 +47,9 @@ Arbeitsverhältnis (Dienstverhältnis) aufgrund eines Arbeitsvertrages«; das gi
   stellt auf die Vollendung des 25. Jahres ab und springt bei 300 Monaten (`LAG.Urlaub.ausmass`). Das Modell folgt dem Wortlaut des HeimarbG (Lesart, Annahme 2).
 * **Zwei Halbjahre sind ein Jahr (`zwei_halbjahre_ein_jahr`)** und **das Ausmaß wird nie kleiner, wenn das Verhältnis länger dauert (`ausmass_je_monat_monoton`);** die Sätze des § 22 Abs 2 passen genau zu den beiden Ausmaßen (`satz_passt_zum_ausmass`).
 * **Mehrere Teile erlaubt (`teilung_mehr_als_zwei_teile`):** Anders als im LAG (höchstens zwei Teile) verlangt § 21 Abs 3 HeimarbG nur, dass kein Teil unter sechs Werktagen liegt.
-* **Verjährung nach zwei Jahren (`verjaehrung_grenzen`, `verjaehrung_wie_lag`):** Gleiche Rechnung wie bei § 100 Abs 7 LAG ohne Karenz; die allgemeinen Sätze über 730 bis 732 Tage
-  gelten daher auch hier (`verjaehrung_tage`).
+* **Verjährung nach zwei Jahren (`heimarb_urlaub_klage_beispiele`):** Ob der Anspruch bei einer Klage verjährt ist, sagt `verjaehrt`: Endet das Beschäftigungsjahr am 31. 12. 2026,
+  endet die Frist am Sonntag, 31. 12. 2028, und die Klage am Dienstag, 2. 1. 2029, genügt noch. Den rechnerischen Ablauf (`ablauf_grenzen`, `ablauf_wie_lag`) rechnet das Modul wie
+  § 100 Abs 7 LAG ohne Karenz; die allgemeinen Sätze über 730 bis 732 Tage gelten daher auch hier (`ablauf_tage`).
 
 ## Annahmen und Lesarten
 
@@ -59,7 +60,8 @@ Arbeitsverhältnis (Dienstverhältnis) aufgrund eines Arbeitsvertrages«; das gi
    `gesamtMonate` (bis zum Ende des Urlaubszeitraums; Lesart). Ob die drei Werktage für den ganzen Zeitraum gelten, in dem die 300 Monate überschritten werden, oder nur für die Monate danach, sagt § 20 Abs 3 nicht
    ausdrücklich; das Modell nimmt den ganzen Zeitraum.
 4. **Verjährung wie im LAG:** Die Frist endet mit Ablauf des Tages gleicher Benennung zwei Jahre nach dem Ende des Beschäftigungsjahres (Klemmregel am Monatsende, `Datum.plusMonate`); das HeimarbG ordnet
-   keine Fristberechnung an (Lesart). Das **Beschäftigungsjahr** ist der Parameter `ende`; das Ende des Beschäftigungsjahres wird nicht berechnet.
+   keine Fristberechnung an (Lesart). Ein freier letzter Tag rückt auf den nächsten Werktag; Lesart, Gegenlesart, Rechtsprechung zum gleichlautenden § 4 Abs 5 Satz 1 UrlG und die Abfragen
+   stehen in `UrlG.Verjaehrung`. Das **Beschäftigungsjahr** ist der Parameter `ende`; das Ende des Beschäftigungsjahres wird nicht berechnet.
 5. **Werktage:** Für die Teile nach § 21 Abs 3 zählen Werktage (Montag bis Samstag); das Modell nimmt die Zahlen als gegeben.
 
 ## Nicht modelliert
@@ -72,7 +74,7 @@ Arbeitsverhältnis (Dienstverhältnis) aufgrund eines Arbeitsvertrages«; das gi
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 20, 20a, 21, 22a HeimarbG | `urlaub_grenzen`, `zwei_halbjahre_ein_jahr`, `teilung_mehr_als_zwei_teile`, `verjaehrung_tage`
+-- Modultabelle: §§ 20, 20a, 21, 22a HeimarbG | `urlaub_grenzen`, `zwei_halbjahre_ein_jahr`, `teilung_mehr_als_zwei_teile`, `heimarb_urlaub_klage_beispiele`, `ablauf_tage`
 
 namespace AustrianLawLean.HeimarbG.Urlaub
 
@@ -152,40 +154,56 @@ theorem teilung_mehr_als_zwei_teile :
 
 /-! ## Verjährung (§ 21 Abs 5) -/
 
-/-- § 21 Abs 5 HeimarbG: Ist der Urlaubsanspruch am `stichtag` verjährt? Zwei Jahre ab dem Ende des Beschäftigungsjahres `ende`; Ende der Frist mit Ablauf des Tages gleicher Benennung
-    (Annahme 4), verjährt am Tag danach. Eine Verlängerung durch Karenz kennt § 21 HeimarbG nicht. -/
-def verjaehrt (ende stichtag : Datum) : Bool := Datum.lt (ende.plusMonate 24) stichtag
+/-- § 21 Abs 5 HeimarbG: Ist der Urlaubsanspruch aus dem Beschäftigungsjahr, das am `ende` endet, verjährt, wenn am Tag `klage` geklagt wird? Zwei Jahre wie in § 4 Abs 5 Satz 1 UrlG
+    (`UrlG.Verjaehrung.verjaehrt`); ein freier letzter Tag rückt, bei behaupteter Hemmung ist es nach dem Ende `offen`. Eine Verlängerung durch Karenz kennt § 21 HeimarbG nicht. -/
+def verjaehrt (k : Fristende.Fristkalender) (ende klage : Datum) (hemmungBehauptet : Bool) : Wertung.Wertung :=
+  UrlG.Verjaehrung.verjaehrt k ende klage none hemmungBehauptet
+
+/-- Befund (§ 21 Abs 5), Ende des Beschäftigungsjahres 31. 12. 2026: rechnerisches Ende am Sonntag, 31. 12. 2028; am Dienstag, 2. 1. 2029, nicht verjährt (Neujahr ist frei), am 3. 1.
+    verjährt, bei behaupteter Hemmung `offen`. Ende 31. 12. 2025: am Freitag, 31. 12. 2027, nicht verjährt, am 1. 1. 2028 verjährt. -/
+theorem heimarb_urlaub_klage_beispiele :
+    verjaehrt (Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 2⟩ false = .nein ∧
+    verjaehrt (Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 3⟩ false = .ja ∧
+    verjaehrt (Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 3⟩ true = .offen ∧
+    verjaehrt (Fristende.argKalender .offen) ⟨2025, 12, 31⟩ ⟨2027, 12, 31⟩ false = .nein ∧
+    verjaehrt (Fristende.argKalender .offen) ⟨2025, 12, 31⟩ ⟨2028, 1, 1⟩ false = .ja := by
+  decide +kernel
+
+/-- § 21 Abs 5 HeimarbG, nur die Rechnung: Liegt der `stichtag` nach dem rechnerischen letzten Tag der Frist? Zwei Jahre ab dem Ende des Beschäftigungsjahres `ende`, bis zum Ablauf des
+    Tages gleicher Benennung (Annahme 4). Ein freier letzter Tag und eine Hemmung fehlen; ob der Anspruch verjährt ist, sagt `verjaehrt`. In den Sätzen dazu heißt ‚verjährt‘ nur
+    rechnerisch abgelaufen. -/
+def rechnerischAbgelaufen (ende stichtag : Datum) : Bool := Datum.lt (ende.plusMonate 24) stichtag
 
 /-- Befund (§ 21 Abs 5, beidseitig): Ende des Beschäftigungsjahres 31. 12. 2026: bis 31. 12. 2028 nicht verjährt, am 1. 1. 2029 verjährt; im Schaltjahr: Ende 29. 2. 2024, Frist bis
     28. 2. 2026 (Klemmregel). -/
-theorem verjaehrung_grenzen :
-    verjaehrt ⟨2026, 12, 31⟩ ⟨2028, 12, 31⟩ = false ∧ verjaehrt ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ = true ∧
-    verjaehrt ⟨2024, 2, 29⟩ ⟨2026, 2, 28⟩ = false ∧ verjaehrt ⟨2024, 2, 29⟩ ⟨2026, 3, 1⟩ = true := by decide
+theorem ablauf_grenzen :
+    rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2028, 12, 31⟩ = false ∧ rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2029, 1, 1⟩ = true ∧
+    rechnerischAbgelaufen ⟨2024, 2, 29⟩ ⟨2026, 2, 28⟩ = false ∧ rechnerischAbgelaufen ⟨2024, 2, 29⟩ ⟨2026, 3, 1⟩ = true := by decide
 
 /-- Befund (§ 21 Abs 5 HeimarbG und § 100 Abs 7 LAG): Dieselbe Rechnung wie im LAG ohne Karenz (ausgewiesen: Entfaltung der beiden Definitionen, `rfl`); damit gelten die
-    Sätze von `LAG.Urlaub` über die Frist (`LAG.Urlaub.verjaehrung_tage`, `LAG.Urlaub.verjaehrt_bleibt`) auch hier. -/
-theorem verjaehrung_wie_lag (ende stichtag : Datum) : verjaehrt ende stichtag = LAG.Urlaub.verjaehrt ende stichtag 0 := rfl
+    Sätze von `LAG.Urlaub` über die Frist (`LAG.Urlaub.ablauf_tage`, `LAG.Urlaub.abgelaufen_bleibt`) auch hier. -/
+theorem ablauf_wie_lag (ende stichtag : Datum) : rechnerischAbgelaufen ende stichtag = LAG.Urlaub.rechnerischAbgelaufen ende stichtag 0 := rfl
 
 /-- Befund (§ 21 Abs 5, allgemein): Für jedes gültige Ende des Beschäftigungsjahres und jeden gültigen Stichtag, beide ab 2000: Höchstens 730 Tage danach ist der Anspruch nie verjährt,
-    ab dem 732. Tag danach immer (über `LAG.Urlaub.verjaehrung_tage`, Annahme 4). -/
-theorem verjaehrung_tage (ende stichtag : Datum) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr)
+    ab dem 732. Tag danach immer (über `LAG.Urlaub.ablauf_tage`, Annahme 4). -/
+theorem ablauf_tage (ende stichtag : Datum) (he : ende.gueltig = true) (he2 : 2000 ≤ ende.jahr)
     (hs : stichtag.gueltig = true) (hs2 : 2000 ≤ stichtag.jahr) :
-    (Datum.toTag stichtag ≤ Datum.toTag ende + 730 → verjaehrt ende stichtag = false) ∧
-    (Datum.toTag ende + 732 ≤ Datum.toTag stichtag → verjaehrt ende stichtag = true) :=
-  LAG.Urlaub.verjaehrung_tage ende stichtag he he2 hs hs2
+    (Datum.toTag stichtag ≤ Datum.toTag ende + 730 → rechnerischAbgelaufen ende stichtag = false) ∧
+    (Datum.toTag ende + 732 ≤ Datum.toTag stichtag → rechnerischAbgelaufen ende stichtag = true) :=
+  LAG.Urlaub.ablauf_tage ende stichtag he he2 hs hs2
 
-/-- Befund (§ 21 Abs 5): Verjährt bleibt verjährt (über `LAG.Urlaub.verjaehrt_bleibt`). -/
-theorem verjaehrt_bleibt (ende stichtag spaeter : Datum) (hle : Datum.le stichtag spaeter = true)
-    (h : verjaehrt ende stichtag = true) : verjaehrt ende spaeter = true :=
-  LAG.Urlaub.verjaehrt_bleibt ende stichtag spaeter 0 hle h
+/-- Befund (§ 21 Abs 5): Verjährt bleibt verjährt (über `LAG.Urlaub.abgelaufen_bleibt`). -/
+theorem abgelaufen_bleibt (ende stichtag spaeter : Datum) (hle : Datum.le stichtag spaeter = true)
+    (h : rechnerischAbgelaufen ende stichtag = true) : rechnerischAbgelaufen ende spaeter = true :=
+  LAG.Urlaub.abgelaufen_bleibt ende stichtag spaeter 0 hle h
 
-/-- Beispiel zu `verjaehrt_bleibt`: Ende 31. 12. 2026, am 1. 1. 2029 verjährt, also auch am 15. 3. 2030. -/
-example : verjaehrt ⟨2026, 12, 31⟩ ⟨2030, 3, 15⟩ = true :=
-  verjaehrt_bleibt _ ⟨2029, 1, 1⟩ _ (by decide) (by decide)
+/-- Beispiel zu `abgelaufen_bleibt`: Ende 31. 12. 2026, am 1. 1. 2029 verjährt, also auch am 15. 3. 2030. -/
+example : rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2030, 3, 15⟩ = true :=
+  abgelaufen_bleibt _ ⟨2029, 1, 1⟩ _ (by decide) (by decide)
 
-/-- Beispiel zu `verjaehrung_tage`: Ende 31. 12. 2026, Stichtag 30. 12. 2028 (730 Tage danach, 2028 ist ein Schaltjahr): nicht verjährt. -/
-example : verjaehrt ⟨2026, 12, 31⟩ ⟨2028, 12, 30⟩ = false :=
-  (verjaehrung_tage ⟨2026, 12, 31⟩ ⟨2028, 12, 30⟩ (by decide) (by decide) (by decide) (by decide)).1 (by decide)
+/-- Beispiel zu `ablauf_tage`: Ende 31. 12. 2026, Stichtag 30. 12. 2028 (730 Tage danach, 2028 ist ein Schaltjahr): nicht verjährt. -/
+example : rechnerischAbgelaufen ⟨2026, 12, 31⟩ ⟨2028, 12, 30⟩ = false :=
+  (ablauf_tage ⟨2026, 12, 31⟩ ⟨2028, 12, 30⟩ (by decide) (by decide) (by decide) (by decide)).1 (by decide)
 
 /-! ## Ablöseverbot (§ 22a) -/
 

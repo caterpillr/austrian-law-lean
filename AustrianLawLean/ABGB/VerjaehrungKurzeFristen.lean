@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.MaterielleFrist
+import AustrianLawLean.Grundlagen.Verjaehrung
 
 /-!
 # Verjährung: Mitwirkung im Erwerb des Ehegatten, erbrechtliche Ansprüche, Verweise auf kürzere Fristen (§§ 1486a, 1487a, 1491, 1492 ABGB)
@@ -66,7 +66,7 @@ namespace AustrianLawLean.ABGB.VerjaehrungKurzeFristen
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.Grundlagen.Wertung.Wertung
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
-open AustrianLawLean.Grundlagen.MaterielleFrist (inFristMitHemmung bis_zum_ende_mit_hemmung mit_hemmung_nie_abgelaufen)
+open AustrianLawLean.Grundlagen.Verjaehrung (verjaehrtBeiKlage klage_bis_zum_letzten_tag klage_mit_hemmung_nie_verjaehrt)
 
 /-! ## Mitwirkung im Erwerb des anderen (§ 1486a) -/
 
@@ -82,21 +82,19 @@ def ende1486a (leistung : Datum) : Datum := Datum.plusJahre (monatsende leistung
     demselben Wortlaut für eingetragene Partner (§ 11 Abs 3 EPG, `EPG.Pflichten.verjaehrt`). -/
 def verjaehrt1486a (k : Fristkalender) (leistung klage : Datum) (hemmungBehauptet : Bool) : Wertung :=
   if Datum.lt klage leistung then offen
-  else nicht (inFristMitHemmung k (ende1486a leistung) klage hemmungBehauptet)
+  else verjaehrtBeiKlage k (ende1486a leistung) klage hemmungBehauptet
 
 /-- **Befund (§ 1486a):** Bis zum letzten Tag der sechs Jahre ist der Anspruch nicht verjährt, für jeden Kalender. -/
 theorem abgeltung1486a_bis_zum_letzten_tag (k : Fristkalender) (leistung klage : Datum) (h : Bool) (hn : Datum.lt klage leistung = false)
     (hz : Datum.le klage (ende1486a leistung) = true) : verjaehrt1486a k leistung klage h = nein := by
-  simp [verjaehrt1486a, hn, bis_zum_ende_mit_hemmung k _ klage h hz, nicht]
+  simp [verjaehrt1486a, hn, klage_bis_zum_letzten_tag k _ klage h hz]
 
 /-- Ist eine Hemmung oder Unterbrechung behauptet, ist der Anspruch im Modell nie sicher verjährt. -/
 theorem abgeltung1486a_mit_hemmung_nie_verjaehrt (k : Fristkalender) (leistung klage : Datum) : verjaehrt1486a k leistung klage true ≠ ja := by
-  have h := mit_hemmung_nie_abgelaufen k (ende1486a leistung) klage
   unfold verjaehrt1486a
   split
   · simp
-  · revert h
-    cases inFristMitHemmung k (ende1486a leistung) klage true <;> simp [nicht]
+  · exact klage_mit_hemmung_nie_verjaehrt k _ klage
 
 /-- **Befund (§ 1486a):** Das Fristende hängt nur von Jahr und Monat der Leistung ab, nicht vom Tag. -/
 theorem ende_1486a_unabhaengig_vom_tag (j m t1 t2 : Nat) : ende1486a ⟨j, m, t1⟩ = ende1486a ⟨j, m, t2⟩ := by

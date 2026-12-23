@@ -1,3 +1,4 @@
+import AustrianLawLean.UrlG.Verjaehrung
 /-!
 # Arbeitsrecht für Arbeitnehmer (AngG, ABGB § 1159, UrlG, AZG, AVRAG)
 
@@ -144,7 +145,8 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Keine Verjährung ohne Arbeitgeber-Hinweis (`urlaub_verjaehrt_nicht_ohne_hinweispflicht`):**
   Selbst nach Ablauf der 2-Jahres-Frist des § 4 Abs 5 UrlG tritt für den unionsrechtlich
   gesicherten Urlaubsanspruch (Art 7 Abs 1 RL 2003/88/EG: 4 Wochen) keine Verjährung ein, wenn der
-  Arbeitgeber seiner Aufforderungs- und Hinweispflicht nicht nachgekommen ist (OGH RS0134421).
+  Arbeitgeber seiner Aufforderungs- und Hinweispflicht nicht nachgekommen ist (OGH RS0134421). Die Frist
+  selbst rechnet `UrlG.Verjaehrung` in Kalendertagen; dort stehen die Lesarten zum freien letzten Tag und zur Karenz.
 * **Überstunden-Wahlrecht ab Stunde 11 bzw. 51 (`ueberstunden_wahlrecht_ab_10_und_50`):** Bis
   10 h/Tag und 50 h/Woche kann ein Kollektivvertrag oder eine Betriebsvereinbarung Zeitausgleich
   oder Geld vorgeben (§ 10 Abs 2 AZG); für Überstunden *darüber* (> 10 h/Tag oder > 50 h/Woche)
@@ -175,6 +177,8 @@ Keine Rechtsauskunft. Siehe README.
 -- Modultabelle: §§ 20, 22, 25–27 AngG, § 1159 ABGB (inkl. Abs 6 freie Dienstnehmer 2026), §§ 2, 4, 5, 7, 12 UrlG, §§ 3, 9–12 AZG, § 2 AVRAG (2024), acht OGH-Rechtssätze | `angg_und_abgb_kuendigungsfrist_identisch`, `ag_kuendigungsfrist_monoton`, `kuendigungsfrist_symmetrie_und_erschwerungsverbot`, `stichtag_entscheidend_nicht_erklaerungstag`, `urlaub_verjaehrt_nicht_ohne_hinweispflicht`, `urlaub_krankheit_3_vs_4_tage`, `ueberstunden_wahlrecht_ab_10_und_50`, `grundgehalt_nie_nur_verweis`
 
 namespace AustrianLawLean.AngG.Arbeitsvertrag
+
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Kündigungsfristen und -termine (§ 20 AngG, § 1159 ABGB) -/
 
@@ -424,21 +428,22 @@ theorem kettenarbeitsvertrag_ohne_grund_unwirksam (n : Nat) (hn : 2 ≤ n) :
 def jahresurlaubWerktage (vollendeteDienstjahre : Nat) : Nat :=
   if 25 ≤ vollendeteDienstjahre then 36 else 30
 
-/-- Prüfung der Urlaubsverjährung (§ 4 Abs 5 UrlG + OGH RS0134421):
-    * Reguläre Verjährungsfrist: 24 Monate (2 Jahre) ab dem Ende des Urlaubsjahres, verlängert um
-      `karenzMonate` (VKG/MSchG, § 4 Abs 5 Satz 2).
+/-- Ist der unionsrechtlich gesicherte Teil des Urlaubs verjährt, wenn am Tag `klage` geklagt wird (§ 4 Abs 5 UrlG + OGH RS0134421)?
+    * Mit Aufforderung und Hinweis des Arbeitgebers gilt die Frist des § 4 Abs 5 UrlG: zwei Jahre ab dem `ende` des Urlaubsjahres, verlängert um eine
+      Karenz, in Kalendertagen (`UrlG.Verjaehrung.verjaehrt`: freier letzter Tag, Karenz und Hemmung dort).
     * **OGH RS0134421** (`8ObA23/23z`): Der unionsrechtlich gesicherte Mindesturlaub (4 Wochen nach
       RL 2003/88/EG) verjährt **nicht**, wenn der Arbeitgeber seiner Aufforderungs- und
       Hinweispflicht nicht nachgekommen ist! -/
-def unionsrechtlicherUrlaubVerjaehrt (monateSeitEndeUrlaubsjahr karenzMonate : Nat)
-    (arbeitgeberHinweisErfolgt : Bool) : Bool :=
-  arbeitgeberHinweisErfolgt && (24 + karenzMonate < monateSeitEndeUrlaubsjahr)
+def unionsrechtlicherUrlaubVerjaehrt (k : Grundlagen.Fristende.Fristkalender) (ende klage : Grundlagen.Datum)
+    (karenz : Option UrlG.Verjaehrung.Karenz) (hemmungBehauptet arbeitgeberHinweisErfolgt : Bool) : Wertung :=
+  if arbeitgeberHinweisErfolgt then UrlG.Verjaehrung.verjaehrt k ende klage karenz hemmungBehauptet else .nein
 
 /-- Rechtsprechungssatz (OGH RS0134421, `8ObA23/23z`, `ECLI:AT:OGH0002:2023:RS0134421`):
     Kommt der Arbeitgeber seiner Aufforderungs- und Hinweispflicht nicht nach, verjährt der
-    unionsrechtlich gesicherte Urlaubsanspruch niemals — gleich wie viele Monate vergangen sind. -/
-theorem urlaub_verjaehrt_nicht_ohne_hinweispflicht (monate karenz : Nat) :
-    unionsrechtlicherUrlaubVerjaehrt monate karenz false = false := by
+    unionsrechtlich gesicherte Urlaubsanspruch niemals, an welchem Tag auch immer geklagt wird. -/
+theorem urlaub_verjaehrt_nicht_ohne_hinweispflicht (k : Grundlagen.Fristende.Fristkalender) (ende klage : Grundlagen.Datum)
+    (karenz : Option UrlG.Verjaehrung.Karenz) (hemmung : Bool) :
+    unionsrechtlicherUrlaubVerjaehrt k ende klage karenz hemmung false = .nein := by
   simp [unionsrechtlicherUrlaubVerjaehrt]
 
 /-- Prüfung einer Erkrankung während des Urlaubs (§ 5 Abs 1–3 UrlG + OGH RS0077534):

@@ -57,11 +57,11 @@ Urlaubsentgelt (`UrlG.Urlaubsentgelt`), Ersatzleistung (`UrlG.Ersatzleistung`), 
   angerechnet, fünf bleiben (§ 5 Abs 1 UrlG); der Urlaubszeitraum verlängert sich nicht (OGH RS0077534, siehe
   `AngG.Arbeitsvertrag`). Das Urlaubsentgelt folgt dem Ausfallprinzip, regelmäßige Überstunden zählen mit
   (`nora_urlaubsentgelt`).
-* **Die Reste (`nora_reste`):** Der Rest von 2023/24 ist im Dezember 2026 (26 Monate nach dem Ende des
-  Urlaubsjahres) nach § 4 Abs 5 UrlG verjährt; weil der Arbeitgeber nie auf den Verfall hingewiesen hat, verjährt
+* **Die Reste (`nora_reste`):** Der Rest von 2023/24 ist im Dezember 2026 (die Frist endete am Mittwoch,
+  30. September 2026) nach § 4 Abs 5 UrlG verjährt; weil der Arbeitgeber nie auf den Verfall hingewiesen hat, verjährt
   der unionsrechtlich gesicherte Teil (vier Wochen) aber nach OGH RS0134421 nicht
   (`AngG.Arbeitsvertrag.unionsrechtlicherUrlaubVerjaehrt`). Bei Ende im März 2027 ist der Rest von 2025/26
-  (6 Monate) auf jeden Fall noch nicht verjährt; der von 2023/24 (30 Monate) nach § 4 Abs 5 schon, im Modell
+  (Frist bis 30. September 2028) auf jeden Fall noch nicht verjährt; der von 2023/24 nach § 4 Abs 5 schon, im Modell
   mit 4 Werktagen Ersatzleistung für Vorjahre. Weil der Arbeitgeber nie hingewiesen hat, gebührt aber auch der
   unionsrechtlich gesicherte ältere Rest als Ersatzleistung nach § 10 Abs 3 (OGH 8 ObA 23/23z, Rz 10 und 15;
   Annahme: alle 8 Werktage liegen innerhalb der vier Wochen Mindesturlaub): zusammen 12 Werktage Vorjahre
@@ -145,15 +145,16 @@ theorem nora_urlaubsentgelt :
     UrlG.Urlaubsentgelt.urlaubsentgelt (.ausfall 270000 30000 8000) = 300000 := by
   decide
 
-/-- Teil 4: Die Reste. Der Rest von 2023/24 ist 26 Monate nach dem Ende des Urlaubsjahres nach § 4 Abs 5 UrlG
-    verjährt; ohne Hinweis des Arbeitgebers verjährt der unionsrechtlich gesicherte Teil aber nach RS0134421
-    nicht. Der Rest von 2025/26 (6 Monate) ist nicht verjährt. -/
+/-- Teil 4: Die Reste. Der Rest von 2023/24 ist am 1. Dezember 2026 nach § 4 Abs 5 UrlG
+    verjährt (die Frist endete am 30. September 2026; an diesem Tag war er es noch nicht); ohne Hinweis des Arbeitgebers verjährt der unionsrechtlich gesicherte Teil aber nach RS0134421
+    nicht. Der Rest von 2025/26 ist auch am 31. März 2027 nicht verjährt. -/
 theorem nora_reste :
-    UrlG.Anspruch.verjaehrt 26 0 = true ∧
-    UrlG.Anspruch.verjaehrt 6 0 = false ∧
-    unionsrechtlicherUrlaubVerjaehrt 26 0 false = false ∧
-    unionsrechtlicherUrlaubVerjaehrt 26 0 true = true := by
-  decide
+    UrlG.Verjaehrung.verjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2024, 9, 30⟩ ⟨2026, 9, 30⟩ none false = .nein ∧
+    UrlG.Verjaehrung.verjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2024, 9, 30⟩ ⟨2026, 12, 1⟩ none false = .ja ∧
+    UrlG.Verjaehrung.verjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2026, 9, 30⟩ ⟨2027, 3, 31⟩ none false = .nein ∧
+    unionsrechtlicherUrlaubVerjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2024, 9, 30⟩ ⟨2026, 12, 1⟩ none false false = .nein ∧
+    unionsrechtlicherUrlaubVerjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2024, 9, 30⟩ ⟨2026, 12, 1⟩ none false true = .ja := by
+  decide +kernel
 
 /-- Noras Urlaubsjahr 2026/27 bei Ende am 31. März 2027: Ausmaß 36, 182 von 365 Tagen, sieben Werktage als
     verbraucht angerechnet. -/
@@ -169,12 +170,12 @@ def urlaubsjahr : UrlG.Ersatzleistung.Urlaubsjahr := ⟨36, 182, 365, 7⟩
 theorem nora_ersatzleistung :
     UrlG.Ersatzleistung.ersatzCent .kuendigungArbeitnehmer urlaubsjahr 14000 = 153309 ∧
     UrlG.Ersatzleistung.ersatzCent .unberechtigterAustritt urlaubsjahr 14000 = 69539 ∧
-    UrlG.Ersatzleistung.vorjahreWerktage [(6, 4), (30, 8)] 0 = 4 ∧
-    UrlG.Ersatzleistung.vorjahreWerktageUnion [(6, 4, 4), (30, 8, 8)] 0 false = 12 ∧
-    UrlG.Ersatzleistung.vorjahreWerktageUnion [(6, 4, 4), (30, 8, 8)] 0 true = 4 ∧
+    UrlG.Ersatzleistung.vorjahreWerktage (Grundlagen.Fristende.argKalender .offen) [(⟨2026, 9, 30⟩, 4), (⟨2024, 9, 30⟩, 8)] ⟨2027, 3, 31⟩ none false = some 4 ∧
+    UrlG.Ersatzleistung.vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨2026, 9, 30⟩, 4, 4), (⟨2024, 9, 30⟩, 8, 8)] ⟨2027, 3, 31⟩ none false false = some 12 ∧
+    UrlG.Ersatzleistung.vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨2026, 9, 30⟩, 4, 4), (⟨2024, 9, 30⟩, 8, 8)] ⟨2027, 3, 31⟩ none false true = some 4 ∧
     UrlG.Ersatzleistung.rueckzahlungCent .kuendigungArbeitnehmer urlaubsjahr 14000 = 0 ∧
     UrlG.Ersatzleistung.ersatzZaehlerAlt .unberechtigterAustritt urlaubsjahr = 0 := by
-  decide
+  decide +kernel
 
 /-- Noras Arbeitswoche vom 23. bis 28. November 2026 (Montag bis Sonntag). -/
 def woche : AZG.Arbeitszeit.Woche := [10, 11, 9, 8, 12, 4, 0]

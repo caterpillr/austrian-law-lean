@@ -1931,6 +1931,7 @@ import AustrianLawLean.Grundlagen.Stufenbau
 import AustrianLawLean.Grundlagen.StufenbauDiagramm
 import AustrianLawLean.Grundlagen.Uhrzeit
 import AustrianLawLean.Grundlagen.Unionsrecht
+import AustrianLawLean.Grundlagen.Verjaehrung
 import AustrianLawLean.Grundlagen.Verweispruefung
 import AustrianLawLean.Grundlagen.Vollendung
 import AustrianLawLean.Grundlagen.Wertung
@@ -3177,6 +3178,7 @@ import AustrianLawLean.UrhG.Werk
 import AustrianLawLean.UrlG.Anspruch
 import AustrianLawLean.UrlG.Ersatzleistung
 import AustrianLawLean.UrlG.Urlaubsentgelt
+import AustrianLawLean.UrlG.Verjaehrung
 import AustrianLawLean.UStG.Anlagegold
 import AustrianLawLean.UStG.Anlagen
 import AustrianLawLean.UStG.Anzahlungsabgleich
