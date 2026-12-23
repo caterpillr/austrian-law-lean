@@ -1,6 +1,6 @@
 # Bericht: FinStrG Paket 5, §§ 75 bis 88 (Beschuldigte, Verteidigung, Einleitung, Haft), 23. 12. 2026
 
-Branch `finstrg-paket-5`, baut auf Paket 4 (PR #1308) auf. Kein Mensch hat die rechtliche Richtigkeit geprüft.
+Branch `finstrg-paket-5`. Stand nach dem Review vom 23. 12. 2026 (`2026-12-23-finstrg-paket-5-review.md`). Kein Mensch hat die rechtliche Richtigkeit geprüft.
 
 ## Was dazukommt
 
@@ -27,8 +27,8 @@ Erweitert: `Geltung` um den Fassungstag 18. April 2024 (BGBl. I Nr. 34/2024). Wi
 | `verteidigerBeizugeben` | § 77 Abs 3, 3a | „gemäß § 58 Abs. 2 einem Spruchsenat“; „wenn und soweit dies im Interesse der Rechtspflege“; „wenn der Beschuldigte schutzbedürftig (§ 61 Abs. 2 Z 2 StPO) ist“ |
 | `fristEndeMitAntrag` | § 77 Abs 6 | „von neuem zu laufen“ |
 | `ueberwachungErlaubt` | § 78 Abs 3 | „ohne dabei überwacht zu werden“ |
-| `meldepflichtig` | §§ 80, 81 | „die Österreichische Gesundheitskasse und das Arbeitsmarktservice sind verpflichtet“ |
-| `folge`, `grundZumAbsehen` | § 82 Abs 2, 3 | „hat die Finanzstrafbehörde das Strafverfahren einzuleiten“; „hat sie nur dann abzusehen“; „nicht anzunehmen ist, daß die Finanzstrafbehörde eine strengere Strafe verhängen werde“ |
+| `meldepflichtig` | §§ 80, 81 | „soweit sie nicht selbst als solche einzuschreiten haben“; „die Österreichische Gesundheitskasse und das Arbeitsmarktservice sind verpflichtet“ |
+| `folge`, `andererGrund` | § 82 Abs 2, 3 | „hat die Finanzstrafbehörde das Strafverfahren einzuleiten“; „hat sie nur dann abzusehen“; „nicht anzunehmen ist, daß die Finanzstrafbehörde eine strengere Strafe verhängen werde“ |
 | `verstaendigungsform` | § 83 Abs 2 | „Die Verständigung bedarf eines Bescheides, wenn das Strafverfahren wegen Verdachts eines vorsätzlichen Finanzvergehens“ (2008 bis 2010) |
 | `belehrungVollstaendig` | § 84 Abs 1 | „sich zur Sache zu äußern oder nicht auszusagen und sich zuvor mit einem Verteidiger zu beraten“ |
 | `aufVerteidigerWarten` | §§ 84 Abs 2, 85 Abs 4 | „so ist die Vernehmung bis zum Eintreffen des Verteidigers aufzuschieben“ |
@@ -42,7 +42,7 @@ Erweitert: `Geltung` um den Fassungstag 18. April 2024 (BGBl. I Nr. 34/2024). Wi
 | `darfUeberEnthaftung` | § 87 Abs 5 | „auch ohne Befassung des Vorsitzenden des Spruchsenates die Untersuchungshaft aufzuheben“ |
 | `verfaellt`, `wirdFrei` | § 88 Abs 5, 7 | „wenn der Beschuldigte flüchtet oder sich verbirgt“ |
 
-Nicht aus dem Gesetz, sondern aus der Rechtsprechung: dass nur eine sicher wirksame Selbstanzeige die Einleitung hindert (`folge`, VwGH 2010/16/0073), dass die Verweigerung der Einsicht nach dem Ende des Verfahrens anfechtbar ist (VwGH Ro 2023/16/0010) und dass interne Schriftstücke immer ausgenommen sind (VwGH Ro 2017/15/0021, zu § 90 Abs 2 BAO).
+Nicht aus dem Gesetz, sondern aus der Rechtsprechung: dass nur eine sicher wirksame Selbstanzeige die Einleitung hindert (`folge`, VwGH 2010/16/0073; andere offene Gründe ergeben `offen`), dass die Verweigerung der Einsicht nach dem Ende des Verfahrens anfechtbar ist (VwGH Ro 2023/16/0010) und dass interne Schriftstücke immer ausgenommen sind (VwGH Ro 2017/15/0021, zu § 90 Abs 2 BAO).
 
 ## Befunde
 
@@ -57,7 +57,10 @@ Nicht aus dem Gesetz, sondern aus der Rechtsprechung: dass nur eine sicher wirks
 * **Zählt die Verwahrung zur Höchstdauer der Untersuchungshaft?** Für die Tage zwischen beiden Rechnungen `offen`. Keine Entscheidung gefunden (VwGH, VfGH; Suchworte im Modulkopf).
 * **Sicherheit bei mehreren Haftgründen (§ 88 Abs 2):** Sie beseitigt nur die Haft wegen Fluchtgefahr.
 * **Interne Schriftstücke (§ 79 Abs 2):** Die Entscheidung zu § 90 Abs 2 BAO ist auf den gleich gebauten § 79 Abs 2 übertragen.
-* **Fluchtgefahr bei der Festnahme:** § 86 Abs 2 (geordnete Verhältnisse) gilt nach seiner Stellung nur für die Untersuchungshaft.
+* **Fluchtgefahr bei der Festnahme:** Ob § 86 Abs 2 (geordnete Verhältnisse) auch hier gilt, ist `offen`.
+* **Höchstdauer:** Endet sie an einem freien Tag, wird sie nicht verlängert (Gegenlesart `haftendeMitVerschiebung`). Räumt eine Sicherheit die Fluchtgefahr aus, steht sie nicht fest.
+* **Sicherheit nach der Flucht:** `offen`, solange der Verfall nicht ausgesprochen ist.
+* **Warten auf den Verteidiger bei Festgenommenen seit 2024:** Die Ausnahme des § 84 Abs 2 gilt auch hier.
 
 ## Gesucht
 
@@ -75,7 +78,7 @@ OGH, VwGH und VfGH nach Norm und im Volltext; Suchworte, Trefferzahlen und geles
 ## Prüfungen
 
 * **Build:** `lake build --wfail` aller Module, die ein FinStrG-Modul importieren (398 Schritte): ohne Fehler und Warnung.
-* **Mutation**, getötete von gültigen Mutanten: Beteiligte 32 von 33, Verteidigung 48 von 51, Einleitung 47 von 50, Untersuchungshaft 78 von 84. Danach kam ein Beispiel für `ausSelbstanzeige` dazu, `verweigerungGesondertAnfechtbar` bekam einen eigenen Typ, und zwei Hilfsfunktionen ohne Gehalt fielen weg; die beiden geänderten Definitionen liefen noch einmal (je 2 von 2). Die übrigen Überlebenden sind gleichwertig: Sie vertauschen Seiten von `Wertung.und` oder `Wertung.oder`; in `untersuchungshaft` steht `haftgrund` statt `fluchtgefahr`, obwohl die anderen Haftgründe dort ohnehin dazukommen.
+* **Mutation**, getötete von gültigen Mutanten: Beteiligte 32 von 33, Verteidigung 48 von 51 (beide vor dem Review; seither dort nur Texte geändert), nach dem Review Einleitung 50 von 52, Untersuchungshaft 92 von 98. Die Überlebenden sind gleichwertig: Sie vertauschen Seiten von `Wertung.und` oder `Wertung.oder`; in `untersuchungshaft` steht einmal `haftgrund` statt `fluchtgefahr`, obwohl die anderen Haftgründe dort ohnehin dazukommen.
 * **Skripte:** `check_sources.sh --ohne-tests` und die Python-Tests in `verify/` ohne Fehler; `zitate.py` für die neuen Module ohne Fehlzitat; `hinweise.py --nur-fehler` ohne Treffer in FinStrG. `zitate_gate.py` meldet lokal nur `BVG/Gleichheit.lean`; diese Datei ändert der Zweig nicht.
 * **Zitate:** Gesetz, Rechtsprechung und Materialien sind maschinell gegen die geladenen Texte abgeglichen, bei der Rechtsprechung auch, ob das Zitat aus der genannten Entscheidung stammt.
 * **Doppelte Satznamen:** keine.
