@@ -184,7 +184,9 @@ inductive Seite where
   | ersucht
   deriving DecidableEq, Repr
 
-/-- Ab wann § 37 Abs 6 und § 37a gelten. -/
+/-- Ab wann § 37 Abs 6 und § 37a gelten.
+@key 10001697/art114/t1/satz1
+@key 10001697/art114/t1/satz2 -/
 def datenschutz2018 : Datum := ⟨2018, 5, 25⟩
 
 /-- § 37 Abs 6: Wer darf bei Streit über die Rechtshilfe unter Inländern das übergeordnete Gericht anrufen (RS0133820)? Vor dem

@@ -1963,7 +1963,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/GBG/Schlussbestimmungen.lean"
+        "AustrianLawLean/GBG/Schlussbestimmungen.lean",
+        "AustrianLawLean/JN/RealUndGrundbuchsgericht.lean"
       ]
     },
     {
