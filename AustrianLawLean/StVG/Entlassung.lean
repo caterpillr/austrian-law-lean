@@ -37,7 +37,12 @@ Zitate:
   * § 149 Abs 5 Satz 2: „Die Verständigung hat der Anstaltsleiter zu veranlassen.“
 * **§ 150a StVG:**
   * § 150a: „Verurteilten, die in einer in der Haft begonnenen oder fortgesetzten Berufsausbildung (§ 48) einen zufriedenstellenden Fortschritt erzielt haben, kann nach ihrer Entlassung Gelegenheit gegeben werden, die Berufsausbildung bis zum vorgesehenen Abschluß in der Anstalt fortzusetzen.“
-* **§ 156 Abs 2 Satz 2 StVG:** „Sie sind im Übrigen vor der Entlassung nur dann ärztlich zu untersuchen, wenn sie offenbar krank, verletzt oder schwanger sind.“
+* **§ 156 StVG:**
+  * § 156 Abs 1 Satz 1: „Die Entlassung von Strafgefangenen, deren Strafzeit zwei Wochen nicht übersteigt, darf nicht gemäß § 148 Abs. 2 vor dem Ende der Strafzeit vorgenommen werden.“
+  * § 156 Abs 1 Satz 2: „Wäre darnach ein Strafgefangener in der Zeit zwischen achtzehn und acht Uhr zu entlassen, so ist ihm auf sein Verlangen zu gestatten, bis acht Uhr in der Anstalt zu bleiben.“
+  * § 156 Abs 2 Satz 1: „Auf Strafgefangene, an denen Freiheitsstrafen vollzogen werden, deren Strafzeit nicht mehr als einen Monat beträgt, ist § 148 Abs. 2 letzter Satz nicht anzuwenden.“
+  * § 156 Abs 2 Satz 2: „Sie sind im Übrigen vor der Entlassung nur dann ärztlich zu untersuchen, wenn sie offenbar krank, verletzt oder schwanger sind.“
+  * § 156 Abs 3: „Strafgefangenen, an denen Freiheitsstrafen vollzogen werden, deren Strafzeit drei Monate übersteigt, ist unter den im § 150 Abs. 3 bezeichneten Voraussetzungen ein Zuschuß bis zur Höhe eines Viertels des dort genannten Geldbetrages zu gewähren, übersteigt die Strafzeit aber sechs Monate, bis zur Höhe der Hälfte dieses Betrages, und übersteigt die Strafzeit neun Monate, bis zur Höhe von drei Vierteln. Strafgefangenen, deren Strafzeit nicht mehr als drei Monate beträgt, ist ein Zuschuß nicht zu gewähren.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -185,6 +190,39 @@ def vorEntlassungUntersuchen (strafzeit : Strafzeit) (vorDerEntlassung : Bool) (
   Folge.angeordnet (Wertung.und (Wertung.ofBool vorDerEntlassung)
     (if strafzeit.uebersteigt 1 then .ja else offenbarKrankVerletztOderSchwanger))
 
+/-- Warum die Entlassung nach § 148 Abs 2 auf den letzten Tag mit Amtsstunden vorverlegt würde. -/
+inductive Vorverlegungsgrund where
+  /-- Satz 2: Am Ende der Strafzeit werden keine Amtsstunden abgehalten. -/
+  | keineAmtsstunden
+  /-- Satz 3: Karfreitag, 2. November an einem Freitag, 24. oder 31. Dezember. -/
+  | besondererTag
+  deriving DecidableEq, Repr
+
+/-- § 156 Abs 1: Die Strafzeit übersteigt zwei Wochen nicht. -/
+def hoechstensZweiWochen (s : Strafzeit) : Bool := s.monate == 0 && decide (s.tage ≤ 14)
+
+/-- § 156 Abs 1 Satz 1 und Abs 2 Satz 1 zu § 148 Abs 2: Bis zwei Wochen Strafzeit wird nie vorverlegt. Bis zu einem Monat gilt Satz 3 (besondere Tage) nicht;
+    werden an einem solchen Tag keine Amtsstunden abgehalten, bleibt Satz 2. Den Tag selbst rechnet `StVG.Strafzeit.entlassungstag` (Strafzeit über einem Monat).
+@key p156/abs1/satz1
+@key p156/abs2/satz1 -/
+def entlassungVorverlegen (s : Strafzeit) (grund : Vorverlegungsgrund) : Folge :=
+  if hoechstensZweiWochen s then .ausgeschlossen
+  else match grund with
+    | .keineAmtsstunden => .besteht
+    | .besondererTag => if s.uebersteigt 1 then .besteht else .nichtGeregelt
+
+/-- § 156 Abs 1 Satz 2: Fällt die Entlassung bei einer Strafzeit bis zwei Wochen in die Zeit zwischen 18 und 8 Uhr, darf man auf Verlangen bis 8 Uhr bleiben.
+    `stunde` ist die volle Stunde der Entlassung (0 bis 23).
+@key p156/abs1/satz2 -/
+def bisAchtUhrBleiben (s : Strafzeit) (stunde : Nat) (verlangt : Bool) : Folge :=
+  Folge.angeordnet (Wertung.ofBool (hoechstensZweiWochen s && (decide (18 ≤ stunde) || decide (stunde < 8)) && verlangt))
+
+/-- § 156 Abs 3: Zuschuss bei der Entlassung, Höchstbetrag in Cent: nichts bis drei Monate Strafzeit, darüber ein bis drei Viertel des Betrages nach § 150 Abs 3
+    (gerechnet in `StVG.BedingteEntlassung.zuschussHoechstCent`).
+@key p156/abs3/satz1
+@key p156/abs3/satz2 -/
+def zuschussKurzeStrafeCent (betrag150 : Nat) (s : Strafzeit) : Nat := StVG.BedingteEntlassung.zuschussHoechstCent betrag150 s
+
 /-- § 149 Abs 4: Die Sicherheitsbehörde des künftigen Aufenthaltsortes verständigen.
 @key p149/abs4 -/
 def sicherheitsbehoerdeVerstaendigen (entlassung : Bool) : Folge := Folge.angeordnet (Wertung.ofBool entlassung)
@@ -261,6 +299,16 @@ theorem stvgUntersuchungVorEntlassung :
     vorEntlassungUntersuchen ⟨1, 1⟩ true .nein = .besteht ∧ vorEntlassungUntersuchen ⟨1, 0⟩ true .nein = .nichtGeregelt
       ∧ vorEntlassungUntersuchen ⟨1, 0⟩ true .ja = .besteht ∧ vorEntlassungUntersuchen ⟨0, 14⟩ true .offen = .offen
       ∧ vorEntlassungUntersuchen ⟨12, 0⟩ false .ja = .nichtGeregelt := by decide
+
+/-- § 156 Abs 1 und 2: Grenzen zwei Wochen und ein Monat. -/
+theorem stvgEntlassungKurzeStrafe :
+    entlassungVorverlegen ⟨0, 14⟩ .keineAmtsstunden = .ausgeschlossen ∧ entlassungVorverlegen ⟨0, 15⟩ .keineAmtsstunden = .besteht
+      ∧ entlassungVorverlegen ⟨0, 14⟩ .besondererTag = .ausgeschlossen ∧ entlassungVorverlegen ⟨1, 0⟩ .besondererTag = .nichtGeregelt
+      ∧ entlassungVorverlegen ⟨1, 1⟩ .besondererTag = .besteht ∧ entlassungVorverlegen ⟨1, 0⟩ .keineAmtsstunden = .besteht
+      ∧ bisAchtUhrBleiben ⟨0, 14⟩ 18 true = .besteht ∧ bisAchtUhrBleiben ⟨0, 14⟩ 7 true = .besteht
+      ∧ bisAchtUhrBleiben ⟨0, 14⟩ 17 true = .nichtGeregelt ∧ bisAchtUhrBleiben ⟨0, 14⟩ 8 true = .nichtGeregelt
+      ∧ bisAchtUhrBleiben ⟨0, 14⟩ 18 false = .nichtGeregelt ∧ bisAchtUhrBleiben ⟨0, 15⟩ 18 true = .nichtGeregelt
+      ∧ zuschussKurzeStrafeCent 60000 ⟨3, 0⟩ = 0 ∧ zuschussKurzeStrafeCent 60000 ⟨3, 1⟩ = 15000 := by decide
 
 /-- § 149 Abs 5 und § 150a. -/
 theorem stvgOpferVerstaendigung :
