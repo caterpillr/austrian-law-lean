@@ -737,7 +737,7 @@ def hinweisText : Hinweis → String × String × String
   | .ueberbindungFehlt => ("Die Zusatzklauseln verpflichten nicht zur Überbindung.", "OGH 5 Ob 15/24b, 5 Ob 25/24y",
       "Ob ein neuer Eigentümer gebunden ist, ist ohne Überbindung offen.")
   | .balkonUeberGrenze w => (s!"Das Balkonkraftwerk darf laut Klausel {w} W haben.", "§ 16 Abs 2 und 5 WEG (NOR40263403), ElWG",
-      "Alle können vorweg auch mehr zustimmen. Über 800 W ist es aber keine Kleinsterzeugungsanlage: Dann gilt keine Zustimmungsfiktion (Abs 5); für die Photovoltaik am Balkon oder an der Terrasse bleibt die Erleichterung des Abs 2 Z 2.")
+      "Alle können vorweg auch mehr zustimmen. Über 800 W ist es aber keine Kleinsterzeugungsanlage: Dann gilt keine Zustimmungsfiktion (Abs 5); für die Photovoltaik am Balkon oder an der Terrasse zur Versorgung des Objekts bleibt die Erleichterung des Abs 2 Z 2, aber nur, wenn der Anschluss an eine bestehende Einrichtung nicht möglich oder nicht zumutbar ist.")
   | .klimaOhneMassstab => ("Die Klimaklausel nennt keinen Lärmmaßstab.", "§ 364 Abs 2 ABGB (NOR40045307)",
       "Die Klausel ist deshalb nicht unwirksam; es gilt nur der Maßstab des Gesetzes, und der ist eine Wertung.")
   | .erhaltungFehlt k => (s!"{k}: Die Klausel sagt nichts zur Erhaltung.", "§ 16 Abs 6 und 7 WEG (NOR40263403)",

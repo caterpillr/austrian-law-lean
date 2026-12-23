@@ -104,7 +104,7 @@ Hinweise zur Gestaltung: 6
     Hinweis: Ob ein neuer Eigentümer gebunden ist, ist ohne Überbindung offen.
 [H2] Das Balkonkraftwerk darf laut Klausel 1200 W haben.
     Norm: § 16 Abs 2 und 5 WEG (NOR40263403), ElWG
-    Hinweis: Alle können vorweg auch mehr zustimmen. Über 800 W ist es aber keine Kleinsterzeugungsanlage: Dann gilt keine Zustimmungsfiktion (Abs 5); für die Photovoltaik am Balkon oder an der Terrasse bleibt die Erleichterung des Abs 2 Z 2.
+    Hinweis: Alle können vorweg auch mehr zustimmen. Über 800 W ist es aber keine Kleinsterzeugungsanlage: Dann gilt keine Zustimmungsfiktion (Abs 5); für die Photovoltaik am Balkon oder an der Terrasse zur Versorgung des Objekts bleibt die Erleichterung des Abs 2 Z 2, aber nur, wenn der Anschluss an eine bestehende Einrichtung nicht möglich oder nicht zumutbar ist.
 [H3] Balkonkraftwerk: Die Klausel sagt nichts zur Erhaltung.
     Norm: § 16 Abs 6 und 7 WEG (NOR40263403)
     Hinweis: Nach Abs 7 wartet und erhält der Eigentümer sein Objekt und die dafür bestimmten Einrichtungen auf eigene Kosten so, dass anderen kein Nachteil erwächst. Sitzt die Anlage an allgemeinen Teilen, ist die Zuordnung offen; die Klausel sollte sie regeln.
