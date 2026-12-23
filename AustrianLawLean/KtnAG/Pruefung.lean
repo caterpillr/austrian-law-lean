@@ -45,9 +45,9 @@ Prüfabstände.
 
 ## Rechtsprechung
 
-Abfrage im RIS (Lvwg, Stichwort „Aufzugsgesetz“, Rechtssatz und Text): von den 24 Treffern sind die zehn
-neuesten gespeichert, alle Kärntner Entscheidungen des LVwG Kärnten. Deren Inhalt zu § 8 Abs 3 ist nicht gelesen; daher ist kein
-Rechtssatz zu § 8 Abs 3 eingeführt. Die übrigen Treffer (vierzehn) sind nicht gespeichert und nicht geprüft.
+Abfrage im RIS (Lvwg, Stichwort „Aufzugsgesetz“, Rechtssatz und Text): 24 Treffer, die zehn neuesten (LVwG Kärnten, 2021 bis
+2026) gespeichert und nach dem Kürzel des Gesetzes und nach Wörtern zum Prüfabstand durchsucht: kein Fund. Die vierzehn
+älteren sind nicht gelesen. Zu § 8 Abs 3 ist daher keine Entscheidung eingeführt; das sagt nichts darüber, ob es eine gibt.
 
 ## Befunde
 
