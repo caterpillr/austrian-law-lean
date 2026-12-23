@@ -18,7 +18,7 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-Keine Entscheidung zu § 23 Oö AWG 2009 gefunden. Abgefragt am 23. Dezember 2026 im RIS: Suche „Abfallwirtschaftsgesetz“ bei den Landesverwaltungsgerichten und beim VwGH, jeweils die erste Trefferseite; die Treffer betreffen andere Länder oder den Bund. Die Modelle dieser Datei sind Gesetzeswortlaut.
+Keine Entscheidung zu § 23 Oö AWG 2009 gefunden. Abgefragt am 23. Dezember 2026 im RIS mit dem Suchbegriff „Abfallwirtschaftsgesetz“: VwGH 0 Treffer (Rechtssätze und Entscheidungstexte); Landesverwaltungsgerichte 6 Treffer in den Rechtssätzen und 4 in den Entscheidungstexten, alle aus Burgenland oder zum Bundesgesetz (AWG 2002). Die Justiz ist für dieses Verwaltungsrecht nicht abgefragt. Die Modelle dieser Datei sind Gesetzeswortlaut.
 
 ## Geltungsbeginn
 
@@ -26,7 +26,7 @@ Gelesen: § 29 Inkrafttreten (Monatserster nach der Kundmachung, 1. August 2009)
 
 ## Befunde
 
-* **Der Fristtag ist der 14. Tag nach dem Einlangen (`fristEnde`):** Die Frist läuft ab dem Einlangen der vollständigen Anzeige; der Tag des Einlangens zählt nicht mit (Lesart nach § 32 Abs 2 AVG-Muster). Am 14. Tag ist die Untersagung noch gewahrt, am 15. nicht mehr, wenn der Bescheid nicht schon früher versandt wurde (`untersagungVerspaetet_grenze`).
+* **Der Fristtag ist der 14. Tag nach dem Einlangen (`fristEnde`):** Die Frist läuft ab dem Einlangen der vollständigen Anzeige; der Tag des Einlangens zählt nicht mit (Lesart nach § 32 Abs 2 AVG-Muster). Am 14. Tag ist die Untersagung noch gewahrt, am 15. nicht mehr, wenn der Bescheid nicht schon früher versandt wurde (`untersagung_grenze`).
 * **Fällt der 14. Tag auf einen Samstag, Sonntag oder freien Tag, ist das Ende offen (`verschiebung_offen`):** Der Text sagt nichts dazu. Ob die Verschiebung nach § 33 Abs 2 AVG gilt, bleibt eine Lesart. Das Modell gibt dort `offen` zurück, zwischen dem rechnerischen Tag und dem verschobenen Werktag.
 * **Ohne Untersagung darf nach Fristende begonnen werden (`beginnDarf`):** Die Erlaubnis nach § 23 Abs 6 betrifft nur die Beseitigung nach der Anzeige. Sie sagt nichts über andere Handlungen, über Abfälle aus Oberösterreich und über Auflagen nach § 23 Abs 5.
 * **Die Wirksamkeit endet fünf Jahre nach Fristende (`wirksamkeitEnde`):** Die Jahrzählung folgt der Klemmregel von `Datum.plusJahre` (am 29. Februar wird der 28. Februar genommen, Lesart). Der Satz gilt für Anzeigen, deren Frist 2026 bis 2031 endet, und ist kein Allsatz über alle Jahre.
