@@ -78,6 +78,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/GemeindeAbg/Hundeabgabe.lean",
+        "AustrianLawLean/GemeindeAbg/Kanal.lean",
         "AustrianLawLean/GemeindeAbg/Parkabgabe.lean",
         "AustrianLawLean/GemeindeAbg/Vergnuegungssteuer.lean",
         "AustrianLawLean/Grundlagen/Abgabenarten.lean"
