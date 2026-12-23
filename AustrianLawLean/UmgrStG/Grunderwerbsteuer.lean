@@ -40,10 +40,9 @@ Abgefragt: `ris.py judikatur "UmgrStG §22 Abs5"` und `"GrEStG 1987 §4 Abs4"` (
   (Angehörige), gilt auch bei einer Immobiliengesellschaft das halbe Prozent vom Grundstückswert.
 * **Die Verweisung gibt keine eigene Steuer (`umgruendung_regelsatz_verweis`):** Der Satz von 3,5 % ist der Normaltarif des § 7 Abs 1 Z 3 GrEStG (`AustrianLawLean.GrEStG.Steuer.regelSteuer`).
 
-**Annahmen:** Beträge sind ganze Cent. Die Regel für die Immobiliengesellschaft ist neu: Am 1. Juni 2025 galt nach § 7 Abs 1 Z 2 lit c GrEStG bei Umgründungen noch immer 0,5 Prozent, am 15. Dezember 2025 gilt der Wortlaut dieses Moduls (§ 4 Abs 4 in der Fassung BGBl. I Nr. 97/2025, nach § 18 Abs 2x mit dem der Kundmachung folgenden Tag in Kraft). Das Modell gilt nur für Erwerbsvorgänge nach der Änderung;
-für frühere gilt das halbe Prozent vom Grundstückswert (VwGH Ro 2020/16/0049); der Zeitpunkt wird hier nicht geprüft. `AustrianLawLean.GrEStG.Anteile` rechnet dieselbe Regel für Vorgänge nach § 1 Abs 3 GrEStG (Anteilsvereinigung);
+**Annahmen:** Beträge sind ganze Cent. Die Regel für die Immobiliengesellschaft gilt seit 1. Juli 2025 (§ 4 Abs 4 und § 7 Abs 1 Z 2 lit c GrEStG in der Fassung BGBl. I Nr. 25/2025, § 18 Abs 2w; BGBl. I Nr. 97/2025 hat später nur die land- und forstwirtschaftlichen Grundstücke einbezogen). `steuer` rechnet diese Fassung nach dem Tag der Steuerschuld; davor kein Ergebnis (bis dahin galt das halbe Prozent vom Grundstückswert, VwGH Ro 2020/16/0049, `GrEStG/Tarif`). Die Steuer wird einmal am Ende nach § 204 Abs 1 BAO gerundet (`GrEStG.Steuer.runden`). `AustrianLawLean.GrEStG.Anteile` rechnet dieselbe Regel für Vorgänge nach § 1 Abs 3 GrEStG (Anteilsvereinigung);
 dass beide Module für gleiche Eingaben gleich rechnen, zeigt `gleich_wie_anteile`. Ob eine Immobiliengesellschaft vorliegt (Schwerpunkt der Gesellschaft, § 4 Abs 4 Satz 3 und 4: überwiegend nicht betrieblich genutzte Grundstücke oder überwiegend Einkünfte aus Grundstücken),
-und ob alle Gesellschafter zum Personenkreis zählen, sind Eingaben.
+und ob alle Gesellschafter zum Personenkreis zählen, sind Eingaben (`GrEStG.Anteile.immobiliengesellschaft`; ist sie offen, gibt es kein Ergebnis).
 
 ## Nicht modelliert
 
@@ -57,6 +56,9 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.UmgrStG.Grunderwerbsteuer
 
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
+
 /-- Sachverhalt: der grunderwerbsteuerliche Erwerbsvorgang aus einer Verschmelzung oder Einbringung. Beträge in Cent. -/
 structure Erwerb where
   /-- Grundstückswert nach § 6 Abs 1 Z 2 GrEStG. -/
@@ -64,7 +66,7 @@ structure Erwerb where
   /-- Gemeiner Wert des Grundstücks (§ 10 BewG). -/
   gemeinerWert : Nat
   /-- Das Grundstück gehört zum Vermögen einer Immobiliengesellschaft (§ 4 Abs 4 Satz 3 bis 5 GrEStG). -/
-  immobiliengesellschaft : Bool
+  immobiliengesellschaft : Wertung
   /-- Alle an der Gesellschaft vor und nach dem Vorgang unmittelbar beteiligten Gesellschafter gehören zum Personenkreis des § 26a Abs 1 Z 1 GGG. -/
   alleGesellschafterNahestehend : Bool
 
@@ -76,61 +78,75 @@ inductive Grundlage where
   | gemeinerWert
   deriving DecidableEq, Repr
 
-/-- § 4 Abs 4: Die Bemessungsgrundlage: gemeiner Wert nur bei einer Immobiliengesellschaft, wenn nicht alle Gesellschafter nahestehen; sonst Grundstückswert. -/
-def grundlage (e : Erwerb) : Grundlage :=
-  if e.immobiliengesellschaft && !e.alleGesellschafterNahestehend then .gemeinerWert else .grundstueckswert
+/-- § 4 Abs 4: Die Bemessungsgrundlage: gemeiner Wert nur bei einer Immobiliengesellschaft, wenn nicht alle Gesellschafter nahestehen; sonst Grundstückswert.
+    `none`: offen, ob eine Immobiliengesellschaft vorliegt. -/
+def grundlage (e : Erwerb) : Option Grundlage :=
+  if e.alleGesellschafterNahestehend then some .grundstueckswert
+  else match e.immobiliengesellschaft with
+    | .ja => some .gemeinerWert
+    | .nein => some .grundstueckswert
+    | .offen => none
 
 /-- § 4 Abs 3, 4: Die Bemessungsgrundlage in Cent. -/
-def bemessung (e : Erwerb) : Nat :=
-  match grundlage e with
-  | .gemeinerWert => e.gemeinerWert
-  | .grundstueckswert => e.grundstueckswert
+def bemessung (e : Erwerb) : Option Nat :=
+  (grundlage e).map fun
+    | .gemeinerWert => e.gemeinerWert
+    | .grundstueckswert => e.grundstueckswert
 
-/-- § 7 Abs 1 Z 2 lit c: Die Steuer in Cent: 3,5 % vom gemeinen Wert bei der Immobiliengesellschaft (`regelSteuer`), sonst 0,5 % vom Grundstückswert. -/
-def steuer (e : Erwerb) : Nat :=
-  match grundlage e with
-  | .gemeinerWert => GrEStG.Steuer.regelSteuer e.gemeinerWert
-  | .grundstueckswert => e.grundstueckswert * 5 / 1000
+/-- § 7 Abs 1 Z 2 lit c, Fassung ab 1. Juli 2025: Die Steuer in Cent: 3,5 % vom gemeinen Wert bei der Immobiliengesellschaft, sonst 0,5 % vom
+    Grundstückswert, einmal gerundet. `steuerschuld`: Tag ihrer Entstehung; `none`: davor, oder offen. -/
+def steuer (e : Erwerb) (steuerschuld : Datum) : Option Nat :=
+  if Datum.lt steuerschuld (GrEStG.Uebergang.stichtag .budgetbegleitgesetz2025) then none
+  else (grundlage e).map fun
+    | .gemeinerWert => GrEStG.Steuer.regelSteuer e.gemeinerWert
+    | .grundstueckswert => GrEStG.Steuer.runden (e.grundstueckswert * 5)
 
 /-- Befund (§ 7 Abs 1 Z 2 lit c): Immobiliengesellschaft ohne nahestehende Gesellschafter: 3,5 % vom gemeinen Wert (ausgewiesen als Normaltarif `regelSteuer`). Beispiel: 1 000 000 Euro gemeiner Wert: 35 000 Euro; derselbe
     Erwerb ohne Immobiliengesellschaft bei 400 000 Euro Grundstückswert: 2 000 Euro. -/
 theorem immobiliengesellschaft_dreieinhalb :
-    steuer ⟨40000000, 100000000, true, false⟩ = 3500000 ∧ steuer ⟨40000000, 100000000, false, false⟩ = 200000 := by
+    steuer ⟨40000000, 100000000, .ja, false⟩ ⟨2026, 3, 1⟩ = some 3500000 ∧
+    steuer ⟨40000000, 100000000, .nein, false⟩ ⟨2025, 7, 1⟩ = some 200000 ∧
+    steuer ⟨40000000, 100000000, .nein, false⟩ ⟨2025, 6, 30⟩ = none ∧
+    steuer ⟨40000000, 100000000, .offen, false⟩ ⟨2026, 3, 1⟩ = none ∧
+    bemessung ⟨40000000, 100000000, .offen, false⟩ = none := by
   decide
 
 /-- Befund (§ 7 Abs 1 Z 2 lit c, § 4 Abs 4 Satz 2): Mit nahestehenden Gesellschaftern bleibt es bei 0,5 % vom Grundstückswert, auch bei einer Immobiliengesellschaft. -/
-theorem nahestehende_gesellschafter_halbes_prozent (e : Erwerb) (h : e.alleGesellschafterNahestehend = true) :
-    steuer e = e.grundstueckswert * 5 / 1000 := by
-  unfold steuer grundlage
-  simp [h]
+theorem nahestehende_gesellschafter_halbes_prozent (e : Erwerb) (h : e.alleGesellschafterNahestehend = true) (d : Datum)
+    (hd : Datum.lt d (GrEStG.Uebergang.stichtag .budgetbegleitgesetz2025) = false) :
+    steuer e d = some (GrEStG.Steuer.runden (e.grundstueckswert * 5)) := by
+  simp [steuer, grundlage, h, hd]
 
 /-- Befund: Die Verweisung des § 6 Abs 5 und § 22 Abs 5 UmgrStG führt beim Satz von 3,5 % zum Normaltarif des GrEStG: bei der Immobiliengesellschaft ist die Steuer `regelSteuer` des gemeinen Wertes. -/
-theorem umgruendung_regelsatz_verweis (e : Erwerb) (h1 : e.immobiliengesellschaft = true) (h2 : e.alleGesellschafterNahestehend = false) :
-    steuer e = GrEStG.Steuer.regelSteuer e.gemeinerWert := by
-  unfold steuer grundlage
-  simp [h1, h2]
+theorem umgruendung_regelsatz_verweis (e : Erwerb) (h1 : e.immobiliengesellschaft = .ja) (h2 : e.alleGesellschafterNahestehend = false)
+    (d : Datum) (hd : Datum.lt d (GrEStG.Uebergang.stichtag .budgetbegleitgesetz2025) = false) :
+    steuer e d = some (GrEStG.Steuer.regelSteuer e.gemeinerWert) := by
+  simp [steuer, grundlage, h1, h2, hd]
 
 /-- Befund: Ist der gemeine Wert nicht kleiner als der Grundstückswert, ist die Immobiliengesellschaft nie billiger als der Erwerb ohne sie. -/
-theorem immobiliengesellschaft_nie_billiger (g w : Nat) (n : Bool) (h : g ≤ w) :
-    steuer ⟨g, w, false, n⟩ ≤ steuer ⟨g, w, true, false⟩ := by
-  unfold steuer grundlage GrEStG.Steuer.regelSteuer
-  simp
-  omega
+theorem immobiliengesellschaft_nie_billiger (g w : Nat) (n : Bool) (h : g ≤ w) (d : Datum) (x y : Nat)
+    (hx : steuer ⟨g, w, .nein, n⟩ d = some x) (hy : steuer ⟨g, w, .ja, false⟩ d = some y) : x ≤ y := by
+  unfold steuer at hx hy
+  split at hx
+  · simp at hx
+  rename_i hd
+  rw [ite_eq_right hd] at hy
+  cases n <;> simp [grundlage, GrEStG.Steuer.regelSteuer, GrEStG.Steuer.runden, EStG.Abzugsteuer.rundeKaufm] at hx hy <;> omega
 
-/-- Querverbindung: Die Steuer dieses Moduls ist die des Moduls `GrEStG.Anteile` (Vorgänge nach § 1 Abs 3), wenn die Immobiliengesellschaft dort nach den beiden Kriterien des Gesetzes bestimmt wird: derselbe Satz, dieselbe Bemessungsgrundlage. -/
-theorem gleich_wie_anteile (gs gw : Nat) (g : GrEStG.Anteile.Gesellschaft) (n : Bool) :
-    steuer ⟨gs, gw, GrEStG.Anteile.immobiliengesellschaft g, n⟩ = GrEStG.Anteile.steuer ⟨gs, gw, g, n⟩ := by
+/-- Querverbindung: Die Steuer dieses Moduls ist die des Moduls `GrEStG.Anteile` (Vorgänge nach § 1 Abs 3), wenn die Immobiliengesellschaft dort nach den Kriterien des Gesetzes bestimmt wird: derselbe Satz, dieselbe Bemessungsgrundlage. -/
+theorem gleich_wie_anteile (gs gw : Nat) (g : GrEStG.Anteile.Gesellschaft) (n : Bool) (d : Datum) :
+    steuer ⟨gs, gw, GrEStG.Anteile.immobiliengesellschaft g, n⟩ d = GrEStG.Anteile.steuer ⟨gs, gw, g, n⟩ d := by
   unfold steuer grundlage GrEStG.Steuer.regelSteuer GrEStG.Anteile.steuer GrEStG.Anteile.bemessung GrEStG.Anteile.satzPromille
     GrEStG.Anteile.vomGemeinenWert
   cases GrEStG.Anteile.immobiliengesellschaft g <;> cases n <;> simp
 
 /-- Beispiel: Alle Fälle auf einem Erwerb mit 400 000 Euro Grundstückswert und 1 000 000 Euro gemeinem Wert: Ohne Immobiliengesellschaft 2 000 Euro, mit nahestehenden Gesellschaftern 2 000 Euro, mit Immobiliengesellschaft 35 000 Euro. -/
 theorem beispiel_grunderwerbsteuer :
-    steuer ⟨40000000, 100000000, false, false⟩ = 200000 ∧
-    steuer ⟨40000000, 100000000, true, true⟩ = 200000 ∧
-    steuer ⟨40000000, 100000000, true, false⟩ = 3500000 ∧
-    bemessung ⟨40000000, 100000000, true, false⟩ = 100000000 ∧
-    bemessung ⟨40000000, 100000000, true, true⟩ = 40000000 := by
+    steuer ⟨40000000, 100000000, .nein, false⟩ ⟨2026, 3, 1⟩ = some 200000 ∧
+    steuer ⟨40000000, 100000000, .ja, true⟩ ⟨2026, 3, 1⟩ = some 200000 ∧
+    steuer ⟨40000000, 100000000, .ja, false⟩ ⟨2026, 3, 1⟩ = some 3500000 ∧
+    bemessung ⟨40000000, 100000000, .ja, false⟩ = some 100000000 ∧
+    bemessung ⟨40000000, 100000000, .ja, true⟩ = some 40000000 := by
   decide
 
 end AustrianLawLean.UmgrStG.Grunderwerbsteuer

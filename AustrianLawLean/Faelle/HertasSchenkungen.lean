@@ -156,7 +156,7 @@ theorem haus_und_erbe_nicht_zu_melden :
 theorem erbe_grunderwerbsteuer :
     let e : GrEStG.Steuer.Erwerb :=
       { gegenleistung := 0, grundstueckswert := 40000000, verhaeltnis := .geradeLinie }
-    GrEStG.Steuer.einstufung e = .unentgeltlich ∧ GrEStG.Steuer.steuer e = 425000 := by
+    GrEStG.Steuer.einstufung e = .unentgeltlich ∧ GrEStG.Steuer.steuer e ⟨2026, 2, 10⟩ = some 425000 := by
   decide
 
 /-- Teil 6: Verkauf durch Lena. Der Erbe wird wie die Mutter behandelt (Anschaffung 1995, Annahme: am

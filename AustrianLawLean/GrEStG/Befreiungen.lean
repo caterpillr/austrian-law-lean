@@ -83,13 +83,13 @@ def freigrenze (liegTeilG13 : Bool) (wert : Nat) (verwirklicht steuerschuld : Da
     (liegTeilG13 && !Datum.lt steuerschuld (Uebergang.stichtag .erklaerung2013) && decide (wert ≤ 200000)))
 
 /-- Befund: Ein Wert über der Grenze wird ganz besteuert, ein Wert bis zur Grenze gar nicht; die Grenze selbst ist noch befreit. Das Ergebnis deckt sich
-    mit der Freigrenze im Stufentarif (`Steuer.steuer`). -/
+    mit der Freigrenze im Stufentarif (`Steuer.betrag`). -/
 theorem freigrenze_alles_oder_nichts :
     freigrenze false 110000 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ = some true ∧ freigrenze false 110001 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ = some false ∧
     freigrenze true 200000 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ = some true ∧ freigrenze true 200001 ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ = some false ∧
     freigrenze true 150000 ⟨2012, 1, 1⟩ ⟨2012, 12, 31⟩ = some false ∧ freigrenze true 150000 ⟨2012, 1, 1⟩ ⟨2013, 1, 1⟩ = some true ∧
     freigrenze false 100 ⟨2001, 12, 31⟩ ⟨2002, 1, 1⟩ = none ∧
-    Steuer.steuer ⟨0, 110000, .sonstige, 0⟩ = 0 ∧ Steuer.steuer ⟨0, 110001, .sonstige, 0⟩ ≠ 0 := by
+    Steuer.betrag ⟨0, 110000, .sonstige, 0⟩ = 0 ∧ Steuer.betrag ⟨0, 110001, .sonstige, 0⟩ ≠ 0 := by
   decide
 
 /-- Wer erwirbt (für die Z 3 und 9). -/
