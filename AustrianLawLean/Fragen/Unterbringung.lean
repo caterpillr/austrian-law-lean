@@ -57,6 +57,15 @@ theorem frage_bettgitter_heimhelferin :
   decide
 
 open HeimAufG.Freiheitsbeschraenkung in
+/-- **Frage:** Im selben Pflegeheim will eine Ärztin selbst anordnen, dass das Bettgitter hochgezogen wird, als rein pflegerische Maßnahme ohne Zusammenhang mit einer ärztlichen Behandlung. Darf sie das? **Antwort:** Nein, so lesen wir das Gesetz; eine Entscheidung eines
+    Höchstgerichts zu einer Ärztin haben wir nicht gefunden. Pflegerische Beschränkungen ordnet eine diplomierte Pflegeperson an, die das Heim damit betraut hat (§ 5 Abs 1 Z 2 HeimAufG; so auch die Erläuterungen zum Gesetz, ErläutRV 601 BlgNR XXIV. GP 20 f). Sie darf das nur, wenn die
+    Voraussetzungen des § 4 erfüllt sind (ernstliche und erhebliche Gefahr, kein schonenderes Mittel), und muss die Bewohnerin aufklären und die Heimleitung verständigen (§ 7). Eine Ärztin ordnet an, wenn die Maßnahme den Ärzten vorbehalten ist, etwa ein ruhigstellendes Medikament, oder damit
+    unmittelbar zusammenhängt, etwa ein Sitzgurt bei starker Sedierung (Z 1). Die Bewohnerin, ihre Vertretung oder Vertrauensperson und die Heimleitung können die Beschränkung beim Bezirksgericht überprüfen lassen (§ 11). Ein akuter Notfall ist gesondert zu beurteilen. Stand: 23. Dezember 2026. -/
+theorem frage_bettgitter_aerztin :
+    anordnungsbefugt .pflege .arzt = false ∧ anordnungsbefugt .aerztlichVorbehalten .arzt = true := by
+  decide
+
+open HeimAufG.Freiheitsbeschraenkung in
 /-- **Frage:** Ein Mann mit einer geistigen Behinderung, aber ohne psychische Krankheit, gefährdet sich ernstlich und erheblich und kann nicht anders geschützt werden. Kann er in der psychiatrischen Abteilung untergebracht werden? Und
     in seinem Heim in der Freiheit beschränkt? **Antwort:** Nein, in der psychiatrischen Abteilung nicht: Das Unterbringungsgesetz verlangt eine psychische Krankheit, eine geistige Behinderung allein genügt nicht (§ 3 Z 1 UbG, OGH RS0075908). Im Heim ja: Dort genügt
     nach § 4 Z 1 HeimAufG eine psychische Krankheit oder eine geistige Behinderung; die Freiheitsbeschränkung ist dort bei Unerlässlichkeit, Angemessenheit und ohne Möglichkeit anderer Maßnahmen zulässig (mit Anordnung durch eine befugte Person; das Gericht überprüft sie auf Antrag). -/
