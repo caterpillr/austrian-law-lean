@@ -64,5 +64,5 @@ Die acht Fragen wurden allein aus den Gesetzestexten beantwortet. Die Antworten 
 
 Nicht geändert: Die verbleibenden Beispiele mit festen Werten belegen Grenzen und Ausgänge und behaupten nicht mehr.
 
-Offen: Die Rechtsprechung zu den modellierten Paragraphen ist nicht vollständig abgefragt (Salzburg § 25, Burgenland § 32 und NÖ § 13b nach
-Norm; Vorarlberg 1993/06/0230 und 1995/06/0168).
+Nachtrag 23. 12. 2026: Die offenen Abfragen (Salzburg § 25, Burgenland § 32, NÖ § 13b, Vorarlberg § 43 und die Vorgängerbestimmung § 36 LStG
+1969 samt 93/06/0230 und 95/06/0168) sind nachgeholt und in den Modulköpfen unter ‚Rechtsprechung‘ eingetragen.
