@@ -38,7 +38,8 @@ Stelle tretende Index ist zu verketten, das ist nicht modelliert.
 
 * **Die Behördenangabe folgt nicht aus den veröffentlichten Indexzahlen (`behoerdenangabe_nicht_rechnerisch`):**
   Die Rechnung nach Abs 3 aus den oben genannten Augustwerten ergibt in keinem Jahr von 2017 bis 2026 83,45
-  oder 41,73 Euro (83,45 nennen Finanzmarktaufsicht und Sozialministerium, 41,73 nur das Sozialministerium). Für 2019 und 2020 ergibt sie 83,50 und 41,75 Euro, für 2025 und 2026 106,51 und 53,25 Euro
+  oder 41,73 Euro (83,45 nennen Finanzmarktaufsicht und Sozialministerium; 41,73 nennt von
+  den oben angeführten Seiten nur das Sozialministerium). Für 2019 und 2020 ergibt sie 83,50 und 41,75 Euro, für 2025 und 2026 106,51 und 53,25 Euro
   (`rechnerisch_werte`). Wie diese Beträge berechnet wurden, ist aus den genannten Seiten nicht zu
   ersehen.
 * **Drei Lesarten, eine dreiwertige Antwort (`urteil_ja_gdw`, `urteil_nein_gdw`):** Für 2019 bis 2026 ist ein
