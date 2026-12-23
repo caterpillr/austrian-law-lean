@@ -5,9 +5,10 @@ import AustrianLawLean.Grundlagen.Wertung
 # Eindeutiger Wortlaut: OGH-Rechtssätze neben dem Satz des VwGH (§§ 6, 7 ABGB, Issue #399)
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. Dokumentnummern: § 6 ABGB `NOR12017696`, § 7 ABGB `NOR12017697`.
-Die Rechtssätze sind am 23. Dezember 2026 auf der RIS-Website gelesen. Volltextsuche Justiz mit Norm ‚ABGB §6‘ und den Worten
-‚eindeutiger Wortlaut‘ bzw. ‚klarer Wortlaut‘: je 0 Treffer (die Kombination trägt die Website offenbar nicht; von der Liste
-der Worte ohne Norm ist nur die erste Seite gesichtet). Es ist also **nicht** festgestellt, dass es zur Frage keine weiteren
+Die Rechtssätze sind am 23. Dezember 2026 gelesen. Volltextsuche (RIS-Schnittstelle OGD, Applikation Justiz, Norm ‚ABGB §6‘,
+Rechtssätze): Suchworte ‚eindeutig* UND Wortlaut‘ 7 Treffer, ‚klar* UND Wortlaut‘ 6 Treffer. Gelesen sind alle; zur Frage gehören außer den unten
+genannten RS0009100, RS0106113, RS0009099 und RS0008786, die übrigen betreffen die Auslegung von Kollektivverträgen, Versicherungsbedingungen,
+Spruch und Richtlinien. Das ist eine Abfrage mit zwei Wortpaaren; es ist also **nicht** festgestellt, dass es zur Frage keine weiteren
 Rechtssätze gibt.
 
 `ABGB.Auslegung.zulaessige` blendet bei eindeutigem Wortlaut in **jedem** Bereich alle Argumente außerhalb von Wortsinn und
@@ -25,15 +26,21 @@ diesem Stand sagt das Modell nichts. Übergangsbestimmungen wurden nicht gelesen
 ## Rechtsprechung
 
 * **OGH RS0008765** (13 Entscheidungen, Stammentscheidung 10 ObS 126/88): »Daß selbst der eindeutige Gesetzeswortlaut keine unübersteigbare Grenze juristischer Argumentation darstellt, beweist die in § 7 ABGB ausdrücklich angeordnete Analogie, die den Wortlaut des Gesetzes stets hinter sich läßt.«
-* **OGH RS0008765, Beisatz T2** (5 Ob 118/07z, 13. 7. 2007; ebenso 9 ObA 27/24x, vergleichsweise 5 Ob 6/11k): »Das gilt dann nicht, wenn die unzweifelhafte ‚Ausdrucksweise‘ des Gesetzes in seinem wörtlichen (nächstliegenden) Verständnis keine offenbaren Wertungswidersprüche in der Rechtsordnung provoziert, mit bestehendem Wertungskonsens innerhalb der Rechtsgemeinschaft nicht unvereinbar ist und auch der ‚Natur der Sache‘ nicht zuwiderläuft.«
+* **Beisatz T2 zu diesem Rechtssatz** (aus 5 Ob 118/07z, 13. 7. 2007; ebenso 9 ObA 27/24x, vergleichsweise 5 Ob 6/11k):
+  »Das gilt dann nicht, wenn die unzweifelhafte ‚Ausdrucksweise‘ des Gesetzes in seinem wörtlichen (nächstliegenden) Verständnis keine offenbaren Wertungswidersprüche in der Rechtsordnung provoziert, mit bestehendem Wertungskonsens innerhalb der Rechtsgemeinschaft nicht unvereinbar ist und auch der ‚Natur der Sache‘ nicht zuwiderläuft.«
   Spätere Entscheidungen führen den Satz zur Analogie an, ohne dass das RIS dabei T2 nennt (10 ObS 82/23s, 10 ObS 81/25x, 10 ObS 120/25g, 10 ObS 56/26x).
 * **OGH RS0008768** (6 Entscheidungen, Stammentscheidung 4 Ob 156/80): »Stimmt bei einem relativ "jungen" Gesetz der klare, jeden Zweifel ausschließende Wortlaut einer Bestimmung mit der sich aus den Materialien ergebenden historisch-subjektiven Zweckdeklaration vollkommen überein, dann ist für eine diesen Gesetzeswortlaut "korrigierende", objektiv-teleologische Auslegung kein Raum.«
   Der Beisatz T4 (7 Ob 204/24m, 29. 1. 2025) schließt für § 27 KHVG auch eine Analogie aus; das ist hier nicht modelliert.
 * **VwGH** ECLI:AT:VWGH:2025:RA2024010068.L01 (mindestens 2 Entscheidungen): »äußerste Zurückhaltung gegenüber der Anwendung sogenannter "korrigierender Auslegungsmethoden"«; lässt der eindeutige und klare Wortlaut keine Zweifel aufkommen, ist die Untersuchung anderer Methoden »nicht möglich«.
 * **OGH RS0010053** (17 Entscheidungen): »Bei der wörtlichen Auslegung darf nicht stehengeblieben werden, wenn sich dadurch für einzelne Bestimmungen kein Anwendungsgebiet ergibt, sie also sinnlos blieben (so schon SZ 44/25).«
 * **OGH RS0008788** (21 Entscheidungen): »erst der äußerste mögliche Wortsinn steckt die Grenze jeglicher Auslegung ab, die auch mit den sonstigen Interpretationsmethoden nicht überschritten werden darf.«
-* **OGH auf der Seite des VwGH:** RS0031382: »Eine Gesetzesbestimmung erfordert ihre Auslegung nur dann, wenn sie mehrdeutig, mißverständlich oder unvollständig ist. Dabei begründet der äußerste mögliche Wortsinn die Grenze jeglicher Auslegung.«
-  (Nur in der Trefferliste gelesen, Entscheidungszahl nicht erhoben.) Ähnlich RS0008800 zu den Materialien (`ABGB.Auslegung.rs0008800`).
+* **OGH auf der Seite des VwGH:** RS0031382 (Stammentscheidung 10 ObS 262/94 vom 19. 12. 1994, 7 Entscheidungen bis 9 ObA 103/20t; Beisätze
+  T1 bis T3 zu einem Kollektivvertrag und einer Vertragsbedienstetenordnung): »Eine Gesetzesbestimmung erfordert ihre Auslegung nur dann, wenn sie mehrdeutig, mißverständlich oder unvollständig ist. Dabei begründet der äußerste mögliche Wortsinn die Grenze jeglicher Auslegung.«
+  Ähnlich RS0008800 zu den Materialien (`ABGB.Auslegung.rs0008800`).
+* **OGH zu Grenzen der Korrektur, nicht modelliert:** RS0009100 (ein Redaktionsversehen darf abändernd verbessert werden, wenn der wahre Wille
+  des Gesetzgebers mit Sicherheit nachweisbar ist), RS0106113 (die teleologische Reduktion »erfordert den klaren Nachweis des Gesetzeszwecks«),
+  RS0009099 (keine »allzu weitherzigen Interpretation« aus rechtspolitischen Gründen) und RS0008786 (keine berichtigende Auslegung ohne
+  eindeutig anderen Willen des Gesetzgebers, zum KHVG).
 * **VwGH** ECLI:AT:VWGH:2022:RO2018080001.J03: bei klarem und eindeutigem Ergebnis des Wortlauts »besteht für eine weitergehende Interpretation nach anderen Methoden grundsätzlich kein Raum mehr«.
 * **OGH** ECLI:AT:OGH0002:2026:0040OB00072.26F.0915.000 (4 Ob 72/26f, Rz 22): Die Entscheidung nennt den Wortlaut des § 236 Abs 1
   ZPO eindeutig und verneint eine teleologische Reduktion dann aus sachlichen Gründen: »Aber auch für eine teleologische Reduktion des § 236 Abs 1 ZPO besteht kein Raum«.
@@ -78,14 +85,14 @@ OGH RS0008765 (10 ObS 126/88, 6. 9. 1988): »Daß selbst der eindeutige Gesetzes
 
 Der VwGH-Satz erging zum ASVG und sagt ‚grundsätzlich‘. Beim OGH steht RS0031382 ihm nahe (sein zweiter Satz zum äußersten möglichen Wortsinn deckt sich mit RS0008788), RS0008788 und RS0008765 stehen zu ihm in Spannung; RS0008765 betrifft die Analogie, und sein Beisatz T2 schränkt ihn ein.
 
-**Modell:** `vwghKeinRaum` und `korrekturAusgeschlossen` nebeneinander; `ogh_und_vwgh_in_spannung` zeigt einen Fall, in dem sie verschieden ausgehen. `ABGB.Auslegung.zulaessige` bleibt die VwGH-Lesart für alle Bereiche (Modellentscheidung).
+**Modell:** `vwghKeinRaum` und `korrekturAusgeschlossen` nebeneinander; `ogh_und_vwgh_in_spannung` zeigt einen Fall, in dem sie verschieden ausgehen. `ABGB.Auslegung.zulaessige` bleibt die VwGH-Lesart für alle Bereiche (Modellentscheidung): Bei eindeutigem Wortlaut lässt sie auch für ein Gesetz ohne Anwendungsgebiet nur Wortsinn und Zusammenhang gelten, während `korrekturAusgeschlossen` nach RS0010053 die Korrektur nicht ausschließt. Die beiden Module antworten hier also verschieden (Issue #399).
 
 ## Nicht modelliert
 
 * Ob ein Wortlaut eindeutig ist, ob ein Gesetz ‚relativ jung‘ ist und ob die Materialien ‚vollkommen‘ übereinstimmen: Wertungen
   als Eingabe.
 * Die Analogie beim eindeutigen Wortlaut (nur der Satz, ob er eine Grenze ist); RS0008768 T4; die teleologische Reduktion
-  (`ABGB.Auslegung.Reduktion`).
+  (`ABGB.Auslegung.Reduktion`, auch RS0106113); RS0009099, RS0009100 und RS0008786.
 * Wie der OGH die Rechtssätze untereinander gewichtet (RS0008877: keine erschöpfende Rangordnung).
 
 Keine Rechtsauskunft. Siehe README.
@@ -95,21 +102,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.ABGB.AuslegungWortlaut
 
-open AustrianLawLean.Grundlagen.Rechtssatz (Gericht Rechtssatz)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Wertung.Wertung (und oder und_mono oder_mono Verfeinert)
-
-/-! ## Rechtssätze -/
-
-/-- OGH RS0008768, 6 Entscheidungen: junges Gesetz, klarer Wortlaut, übereinstimmende Materialien. -/
-def rs0008768 : Rechtssatz :=
-  { nummer := "RS0008768", gericht := .ogh, normen := ["ABGB §6", "ABGB §7"], entscheidungen := 6,
-    leitsatz := "Stimmt bei einem relativ \"jungen\" Gesetz der klare, jeden Zweifel ausschließende Wortlaut einer Bestimmung mit der sich aus den Materialien ergebenden historisch-subjektiven Zweckdeklaration vollkommen überein, dann ist für eine diesen Gesetzeswortlaut \"korrigierende\", objektiv-teleologische Auslegung kein Raum." }
-
-/-- OGH RS0008788, 21 Entscheidungen: Grenze jeglicher Auslegung ist der äußerste mögliche Wortsinn. -/
-def rs0008788 : Rechtssatz :=
-  { nummer := "RS0008788", gericht := .ogh, normen := ["ABGB §6", "ABGB Art. 4 § 6"], entscheidungen := 21,
-    leitsatz := "Der übliche formale Wortsinn ist nur ein Hinweis für die Auslegung der Norm, nicht mehr; erst der äußerste mögliche Wortsinn steckt die Grenze jeglicher Auslegung ab, die auch mit den sonstigen Interpretationsmethoden nicht überschritten werden darf." }
 
 /-! ## OGH: ist der eindeutige Wortlaut eine Grenze? (RS0008765 mit Beisatz T2) -/
 

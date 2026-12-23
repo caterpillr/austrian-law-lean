@@ -956,7 +956,9 @@ def Methode.wortlautgruppe : Methode → Bool
     weitergehende Interpretation nach anderen Methoden grundsätzlich kein Raum mehr“ (VwGH, ECLI:AT:VWGH:2022:RO2018080001.J03, 1 Entscheidung;
     ebenso ECLI:AT:VWGH:2025:RA2024010068.L01, 2). Ist er nicht eindeutig, zählen alle. **Modellentscheidung:** Die Rechtssätze sind solche des VwGH
     zu Verwaltungsgesetzen und sagen „grundsätzlich“; das Modell macht daraus eine Regel ohne Ausnahme für jeden Bereich. Beim OGH sind die
-    Rechtssätze dazu nicht einheitlich (`ABGB.AuslegungWortlaut`, RS0031382 gegen RS0008788). Die Wortlautgruppe
+    Rechtssätze dazu nicht einheitlich (`ABGB.AuslegungWortlaut`, RS0031382 gegen RS0008788); für eine Bestimmung, die wörtlich ohne
+    Anwendungsgebiet bliebe, schließt `ABGB.AuslegungWortlaut.korrekturAusgeschlossen` nach RS0010053 die Korrektur nicht aus, diese Regel
+    aber lässt nur Wortsinn und Zusammenhang gelten. Die Wortlautgruppe
     (Wortsinn und Zusammenhang) folgt dem VwGH-Satz zum Vorrang der Wortinterpretation „in Verbindung mit der grammatikalischen und der
     systematischen Auslegung“. -/
 def zulaessige {L : Type} (eindeutig : Bool) (args : List (Argument L)) : List (Argument L) :=

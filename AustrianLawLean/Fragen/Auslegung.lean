@@ -17,22 +17,24 @@ open StGB.Analogieverbot ABGB.Auslegung in
 /-- **Frage:** Ein Gericht möchte eine Strafbestimmung auf einen ähnlichen Fall erweitern, den der mögliche Wortsinn der Bestimmung nicht mehr deckt.
     Darf es den Täter bestrafen?
     **Antwort:** Nein, im Modell begründet eine Analogie keine Strafbarkeit: Der Fall wird von der erweiterten Lesart zwar erfasst, liegt aber außerhalb
-    des äußersten Wortsinns und ist nicht strafbar (§ 1 Abs 1 StGB; OGH RS0107583; RS0008831 sagt es noch allgemeiner, steht aber in Spannung zu RS0088691, siehe `StGB.Analogieverbot`). Im Strafverfahrensrecht gilt das Verbot für Verfahrensvorschriften nicht (RS0088780), im Modell aber für nachteilige Eingriffe in Rechte
-    von Personen schon (§ 5 Abs 1 StPO; OLG Wien 32 Bs 135/21v; 14 Os 85/25v nimmt den Fall von der Analogie aus, ohne ihn zu entscheiden). -/
+    des äußersten Wortsinns und ist nicht strafbar (§ 1 Abs 1 StGB; OGH RS0107583). Für reine Verfahrensvorschriften im Strafverfahren gilt das
+    nicht (RS0088780),
+    für Eingriffe in Rechte von Personen aber schon (§ 5 Abs 1 StPO; OGH 15 Os 180/13d). Nächster Schritt: mit einer
+    Verteidigerin oder einem Verteidiger klären, ob die Verurteilung oder die Maßnahme auf einer solchen Erweiterung beruht. -/
 theorem frage_analogie_strafrecht :
     (lageStrafrecht.mitAnalogie rahmenBsp.ueblich).erfasst 3 = true ∧
     strafbar rahmenBsp (lageStrafrecht.mitAnalogie rahmenBsp.ueblich) 3 = false ∧
-    analogieZuLasten .materiellesStrafrecht = .verboten ∧ analogieZuLasten .strafverfahren = .erlaubt ∧
+    analogieZuLasten .materiellesStrafrecht = .verboten ∧ analogieZuLasten .strafverfahrenOhneEingriff = .erlaubt ∧
     analogieZuLasten .strafverfahrenEingriff = .verboten := by
   decide
 
 open StGB.Analogieverbot ABGB.Auslegung StPO.Verfahrensgrundsaetze ZPO.Prozessfaehigkeit in
-/-- **Frage:** Die Kriminalpolizei hält eine Zwangsmaßnahme für nötig, aber die Befugnisnorm deckt den Fall nicht mehr mit ihrem Wortlaut. Darf sie
-    die Norm im Wege der Analogie anwenden?
-    **Antwort:** Nein, im Modell: In Rechte von Personen darf nur eingegriffen werden, soweit es gesetzlich ausdrücklich vorgesehen ist (§ 5 Abs 1
-    Satz 1 StPO); der OGH nimmt diesen Fall von der Analogie im Verfahrensrecht aus (14 Os 85/25v, ohne ihn dort zu entscheiden), und das OLG Wien leitet daraus
-    ein Analogieverbot für nachteilige Grundrechtseingriffe ab (32 Bs 135/21v). Ob Beweise trotzdem verwertet werden dürfen, ist eine andere Frage
-    (nicht modelliert). Das Modell übersetzt ‚ausdrücklich vorgesehen‘ mit der Grenze des möglichen Wortsinns. -/
+/-- **Frage:** Die Kriminalpolizei hält eine Zwangsmaßnahme für nötig, aber das Gesetz, das dazu ermächtigt, erfasst den Fall mit seinem
+    Wortlaut nicht mehr. Darf sie es auf den ähnlichen Fall ausdehnen?
+    **Antwort:** Nein. In Rechte von Personen darf nur eingegriffen werden, soweit es gesetzlich ausdrücklich vorgesehen ist (§ 5 Abs 1 Satz 1
+    StPO); der Oberste Gerichtshof leitet daraus ab, dass die Analogie bei Grundrechtseingriffen verboten ist (15 Os 180/13d). Ob Beweise aus
+    einer solchen Maßnahme trotzdem verwendet werden dürfen, ist eine andere, hier nicht beantwortete Frage. Nächster Schritt: mit der
+    Verteidigung klären, welches Rechtsmittel offensteht, etwa der Einspruch wegen Rechtsverletzung (§ 106 StPO, sechs Wochen ab Kenntnis). -/
 theorem frage_analogie_zwangsmassnahme :
     analogieZuLasten .strafverfahrenEingriff = .verboten ∧
     eingriffZulaessig (befugnisVorgesehen lageStrafrecht.rahmen (lageStrafrecht.mitAnalogie rahmenBsp.ueblich) 3) true = .ausgeschlossen := by
