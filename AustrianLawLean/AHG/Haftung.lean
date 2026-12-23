@@ -120,7 +120,8 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
   (auch das verlängerte Jahr werde gehemmt) hat der OGH abgelehnt.
 * **OGH 1 Ob 55/04a vom 17. 5. 2004** (`ECLI:AT:OGH0002:2004:0010OB00055.04A.0517.000`, § 6 Abs 1, § 8): Reichte die Hemmung über
   das Jahr nach Rechtskraft hinaus, legte der OGH die Verlängerung zugrunde, weil die beklagte Partei die Ansicht »nicht in
-  Zweifel zieht«. Für diesen Fall wurde keine Entscheidung gefunden, die die Frage selbst entscheidet (23. Dezember 2026: alle
+  Zweifel zieht«. 1 Ob 53/07m grenzt den Fall ab, weil die Frist dort »über die Frist nach § 6 Abs 1 Satz 1 AHG hinaus dauerte«.
+  Eine Entscheidung, die diese Frage selbst entscheidet, wurde nicht gefunden (23. Dezember 2026: alle
   54 Rechtssätze zu `AHG §6`; Volltextsuchen ‚Ablaufhemmung UND Aufforderungsverfahren‘, ‚Jahresfrist UND
   Aufforderungsschreiben UND gehemmt‘, ‚Fortlaufhemmung UND Jahresfrist UND Amtshaftung‘).
 * **OGH RS0111778** (§ 6 Abs 1, § 8): »Die Aufforderung des Rechtsträgers zur Ersatzleistung gemäß
