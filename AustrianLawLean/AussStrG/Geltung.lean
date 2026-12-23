@@ -6,7 +6,7 @@ import AustrianLawLean.Grundlagen.Fristende
 /-!
 # Zeitliches Regime des AußStrG (§§ 199, 202 bis 204, 207a bis 207r)
 
-Ab welchem Tag ein Absatz der §§ 1 bis 100 im heutigen Wortlaut gilt, steht in `fassungAb` (für Teile eines Absatzes in eigenen Konstanten); `Geltung.stand` entscheidet danach. Wo eine Bestimmung an dem Tag gar nicht galt (§§ 192 bis 198 seit 1. Jänner 2009, § 191 von 1. Jänner 2009 bis 16. August 2015), ist der Ausgang `nichtInGeltung`. Datiert rechnen die Funktionen, die einen Tag als Eingabe nehmen. Nicht datiert sind unter anderem §§ 1 bis 3, die Verfahrensregeln der §§ 81 bis 100, die keinen Tag als Eingabe nehmen (etwa §§ 83 Abs 1 bis 4, 84, 85, 87, 93 Abs 1 bis 3, 94, 96), `selbstHandeln`, `vertreterBefugt6`, `vertretungspflicht6`, `auftragBevollmaechtigten`, § 9, § 10 Abs 6, §§ 14 bis 17, § 21, § 23 Abs 2, § 26, `fortsetzungNachRuhen`, § 28 Abs 4 bis 6 und §§ 32 bis 34: Sie gelten für die heutige Rechtslage, und für eine frühere sagen sie nichts. Maßgeblicher Tag ist der in § 203 bzw. § 207h genannte Anknüpfungstag, sonst der Tag der Verfahrenshandlung. Für §§ 116a bis 142 (Paket 5) steht der Beginn je Absatz in `fassungAb` und in eigenen Konstanten (etwa `fassungAb116a` für die Buchstabenparagrafen); die Übergangsbestimmungen sind §§ 207j, 207m, 207p, 207q, 207s und 207t. Spätere Pakete erweitern `fassungAb` und die Übergangsregeln.
+Ab welchem Tag ein Absatz der §§ 1 bis 100 im heutigen Wortlaut gilt, steht in `fassungAb` (für Teile eines Absatzes in eigenen Konstanten); `Geltung.stand` entscheidet danach. Wo eine Bestimmung an dem Tag gar nicht galt (§§ 192 bis 198 seit 1. Jänner 2009, § 191 von 1. Jänner 2009 bis 16. August 2015, § 182 Abs 4 bis 16. August 2015), ist der Ausgang `nichtInGeltung`. Datiert rechnen die Funktionen, die einen Tag als Eingabe nehmen. Nicht datiert sind unter anderem §§ 1 bis 3, die Verfahrensregeln der §§ 81 bis 100, die keinen Tag als Eingabe nehmen (etwa §§ 83 Abs 1 bis 4, 84, 85, 87, 93 Abs 1 bis 3, 94, 96), `selbstHandeln`, `vertreterBefugt6`, `vertretungspflicht6`, `auftragBevollmaechtigten`, § 9, § 10 Abs 6, §§ 14 bis 17, § 21, § 23 Abs 2, § 26, `fortsetzungNachRuhen`, § 28 Abs 4 bis 6 und §§ 32 bis 34: Sie gelten für die heutige Rechtslage, und für eine frühere sagen sie nichts. Maßgeblicher Tag ist der in § 203 bzw. § 207h genannte Anknüpfungstag, sonst der Tag der Verfahrenshandlung. Für §§ 116a bis 142 (Paket 5) steht der Beginn je Absatz in `fassungAb` und in eigenen Konstanten (etwa `fassungAb116a` für die Buchstabenparagrafen); die Übergangsbestimmungen sind §§ 207j, 207m, 207p, 207q, 207s und 207t. Spätere Pakete erweitern `fassungAb` und die Übergangsregeln.
 
 Vorfassungen: am 23. Dezember 2026 über die Fassungen des RIS je Stichtag gelesen und Absatz für Absatz verglichen. Seit 1. Jänner 2005 wortgleich (die Vorfassungen änderten nur andere Absätze): § 4 Abs 2; § 5 Abs 1, 3, 4; § 6 Abs 1, 4; § 7 Abs 2; § 10 Abs 1 bis 5; § 13 Abs 1, 3; § 18 Abs 1; § 19 Abs 1, 3, 4, 5; § 20 Abs 1 Satz 1 und 2, Abs 2; § 23 Abs 2; § 25 Abs 1 Z 1 bis 3 und 5, Abs 2; § 30 Abs 1, Abs 2 Satz 1 und 2, Abs 3; § 31 Abs 1 bis 5. Geändert: § 4 Abs 1 (2018), Abs 3 (2009, BGBl I 30/2009); § 5 Abs 2 (2009 und 2018, nur die ABGB-Verweise; das Modell rechnet ab der heutigen Fassung von 2018); § 6 Abs 2 (2018), Abs 3 (26. April 2017, BGBl I 59/2017); § 7 Abs 1 (2009, BGBl I 40/2009); § 10 Abs 6 neu (2011, BGBl I 111/2010); § 13 Abs 2, § 19 Abs 2, § 20 Abs 1 Satz 3 (2018, BGBl I 59/2017); § 23 Abs 1 (2011, BGBl I 111/2010); § 25 Abs 1 Z 4 (2010, BGBl I 58/2010); §§ 18 Abs 2 und 3, 30 Abs 2 Satz 3, 31 Abs 6 neu (2023, BGBl I 77/2023); § 35 (2009: zuerst Bild und Ton, BGBl I 30/2009, dann abgesonderte und Minderjährigenvernehmung, BGBl I 40/2009).
 
@@ -102,7 +102,10 @@ def niemals : Datum := ⟨9999, 1, 1⟩
 
 /-- Ab wann der heutige Wortlaut des Absatzes `absatz` des § `paragraph` gilt (§ 199, §§ 207a bis 207r; unnumerierte Paragrafen haben den Absatz 1). Alles nicht Genannte
     gilt seit dem Inkrafttreten. § 207m Abs 2 setzt § 6 Abs 3 mit dem Tag nach der Kundmachung in Kraft (BGBl I 59/2017, RIS: 26. April 2017). §§ 10a und 35: eigene
-    Funktionen.
+    Funktionen. §§ 165 bis 184: maßgeblicher Anknüpfungstag je Absatz ist bei §§ 165 Abs 1 und 2, 166 Abs 3, 168 Abs 1, 174 Abs 1, 178 Abs 2 und 181 Abs 1 der Beginn
+    des Verfahrens (§ 207k Abs 2; die Z 6 und 7 des § 165 Abs 1 richten sich nach dem Todestag, § 207k Abs 3), bei §§ 182 Abs 4 und 184 Abs 1 der Todestag (§ 207k Abs 3),
+    bei §§ 167, 176 Abs 2, 178 Abs 5 und 181 Abs 2 der Tag der Handlung (§ 207o nennt keine Verfahren), bei § 178 Abs 4 der Beschlusstag (§ 207r). Die §§ 174a, 181a,
+    181b, 182a und 184a gab es vorher nicht; sie sind hier nicht eingetragen (`fassungAbEuErbVO` und eigene Konstanten). Auch § 182 Abs 4 gab es vorher nicht (`stand`: `nichtInGeltung`).
     * @key 20003047/p207c/t1
     * @key 20003047/p207d/t1
     * @key 20003047/p207g/t1
@@ -251,6 +254,21 @@ def fassungAb (paragraph absatz : Nat) : Datum :=
   | 158, 1 => ⟨2017, 1, 1⟩
   | 158, 2 => ⟨2017, 1, 1⟩
   | 162, 1 => ⟨2009, 7, 1⟩
+  | 165, 1 => ⟨2017, 1, 1⟩
+  | 165, 2 => ⟨2017, 1, 1⟩
+  | 166, 3 => ⟨2017, 1, 1⟩
+  | 167, 1 => ⟨2018, 8, 1⟩
+  | 167, 2 => ⟨2018, 8, 1⟩
+  | 168, 1 => ⟨2017, 1, 1⟩
+  | 174, 1 => ⟨2017, 1, 1⟩
+  | 176, 2 => ⟨2018, 8, 1⟩
+  | 178, 2 => ⟨2017, 1, 1⟩
+  | 178, 4 => ⟨2024, 9, 1⟩
+  | 178, 5 => ⟨2018, 8, 1⟩
+  | 181, 1 => ⟨2017, 1, 1⟩
+  | 181, 2 => ⟨2018, 8, 1⟩
+  | 182, 4 => ⟨2015, 8, 17⟩
+  | 184, 1 => ⟨2015, 8, 17⟩
   | 187, _ => ⟨2010, 1, 1⟩
   | 188, 2 => ⟨2016, 7, 1⟩
   | 188, _ => ⟨2010, 1, 1⟩
@@ -388,6 +406,7 @@ def stand (paragraph absatz : Nat) (tag : Datum) : Stand :=
   else if istAufgehoben paragraph then
     if tag.lt inkrafttreten then .altesRecht else if tag.lt aufhebungFeilbietung then .fruehereFassung else .nichtInGeltung
   else if paragraph == 191 && !tag.lt aufhebungFeilbietung && tag.lt (fassungAb 191 1) then .nichtInGeltung
+  else if paragraph == 182 && absatz == 4 && !tag.lt inkrafttreten && tag.lt (fassungAb 182 4) then .nichtInGeltung
   else standAb (fassungAb paragraph absatz) tag
 
 /-- Ein Ergebnis nur, wenn am Anknüpfungstag der Wortlaut mit Beginn `beginn` gilt. -/
@@ -640,6 +659,34 @@ def fassungAb160a : Datum := ⟨2015, 8, 17⟩
 def anwendbar205 (erstmalsAnhaengig : Datum) (haetteFrueherEingeleitetWerdenKoennen : Bool) : Ausgang :=
   if (⟨2004, 12, 31⟩ : Datum).lt erstmalsAnhaengig && !haetteFrueherEingeleitetWerdenKoennen then .besteht else .ausgeschlossen
 
+/-- Ab wann § 165 Abs 1 Z 7 gilt (ErbRÄG 2015, § 207k Abs 3: Todesfälle ab diesem Tag). -/
+def fassungAb165z7 : Datum := ⟨2015, 8, 17⟩
+
+/-- Ab wann § 168 Abs 1 Satz 2 gilt (§ 207k Abs 1 und 2: Verfahren, die nach dem 31. Dezember 2016 anhängig werden). -/
+def fassungAb168Aeusserung : Datum := ⟨2017, 1, 1⟩
+
+/-- Ab wann § 174a gilt (§ 207k Abs 1 und 2). -/
+def fassungAb174a : Datum := ⟨2017, 1, 1⟩
+
+/-- Ab wann § 178 Abs 4 Satz 2 gilt (§ 207r). -/
+def fassungAb178Amtswegig : Datum := ⟨2024, 9, 1⟩
+
+/-- Ab wann § 181 Abs 1 Satz 2 gilt (Vereinbarungen über Pflegeleistungen und Pflichtteilsstundung; §§ 207k Abs 1 und 2). -/
+def fassungAb181Pflege : Datum := ⟨2017, 1, 1⟩
+
+/-- Ab wann §§ 181a, 181b, 182 Abs 4, 182a, 184 Abs 1 Satz 1 und 184a gelten (§ 207k Abs 3: Todesfälle ab diesem Tag). -/
+def fassungAbEuErbVO : Datum := ⟨2015, 8, 17⟩
+
+/-- Die Anfangstage der §§ 165 bis 184a: beide Seiten.
+    * @key 20003047/p207r/t1 -/
+theorem ausstr_stand_einantwortung_grenzen :
+    standAb fassungAb165z7 ⟨2015, 8, 16⟩ = .fruehereFassung ∧ standAb fassungAb165z7 ⟨2015, 8, 17⟩ = .geltendeFassung ∧
+    standAb fassungAb168Aeusserung ⟨2016, 12, 31⟩ = .fruehereFassung ∧ standAb fassungAb168Aeusserung ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    standAb fassungAb174a ⟨2016, 12, 31⟩ = .fruehereFassung ∧ standAb fassungAb174a ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    standAb fassungAb178Amtswegig ⟨2024, 8, 31⟩ = .fruehereFassung ∧ standAb fassungAb178Amtswegig ⟨2024, 9, 1⟩ = .geltendeFassung ∧
+    standAb fassungAb181Pflege ⟨2016, 12, 31⟩ = .fruehereFassung ∧ standAb fassungAb181Pflege ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    standAb fassungAbEuErbVO ⟨2015, 8, 16⟩ = .fruehereFassung ∧ standAb fassungAbEuErbVO ⟨2015, 8, 17⟩ = .geltendeFassung := by decide
+
 /-- Die Übergangsbestimmung zum Informationsfreiheits-Anpassungsgesetz (§ 207s, BGBl. I Nr. 50/2025) und die Stichtage des § 207k: beide Seiten.
     * @key 20003047/p207k/abs2
     * @key 20003047/p207k/abs3
@@ -667,6 +714,24 @@ theorem ausstr_stand_verlassenschaft_grenzen :
     stand 162 1 ⟨2009, 6, 30⟩ = .fruehereFassung ∧ stand 162 1 ⟨2009, 7, 1⟩ = .geltendeFassung ∧
     stand 144 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧ stand 161 1 ⟨2004, 12, 31⟩ = .altesRecht ∧
     fassungAb145a = ⟨2017, 1, 1⟩ ∧ fassungAb145a3 = ⟨2018, 7, 1⟩ ∧ fassungAb160a = ⟨2015, 8, 17⟩ := by decide
+
+/-- Die Absätze der §§ 165 bis 184, die nach 2005 einen neuen Wortlaut bekamen (auch nur in der Wortwahl): jeder beginnt an seinem Tag, nicht einen davor. -/
+theorem ausstr_stand_einantwortung_absaetze :
+    stand 165 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 165 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 165 2 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 165 2 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 166 3 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 166 3 ⟨2017, 1, 1⟩ = .geltendeFassung ∧ stand 166 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 167 1 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 167 1 ⟨2018, 8, 1⟩ = .geltendeFassung ∧
+    stand 167 2 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 167 2 ⟨2018, 8, 1⟩ = .geltendeFassung ∧ stand 167 3 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 168 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 168 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧ stand 168 2 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 174 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 174 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 176 2 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 176 2 ⟨2018, 8, 1⟩ = .geltendeFassung ∧ stand 176 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 178 2 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 178 2 ⟨2017, 1, 1⟩ = .geltendeFassung ∧ stand 178 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 178 4 ⟨2024, 8, 31⟩ = .fruehereFassung ∧ stand 178 4 ⟨2024, 9, 1⟩ = .geltendeFassung ∧
+    stand 178 5 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 178 5 ⟨2018, 8, 1⟩ = .geltendeFassung ∧
+    stand 181 1 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 181 1 ⟨2017, 1, 1⟩ = .geltendeFassung ∧
+    stand 181 2 ⟨2018, 7, 31⟩ = .fruehereFassung ∧ stand 181 2 ⟨2018, 8, 1⟩ = .geltendeFassung ∧ stand 181 3 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 182 4 ⟨2004, 12, 31⟩ = .altesRecht ∧ stand 182 4 ⟨2005, 1, 1⟩ = .nichtInGeltung ∧ stand 182 4 ⟨2015, 8, 16⟩ = .nichtInGeltung ∧ stand 182 4 ⟨2015, 8, 17⟩ = .geltendeFassung ∧ stand 182 3 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 184 1 ⟨2015, 8, 16⟩ = .fruehereFassung ∧ stand 184 1 ⟨2015, 8, 17⟩ = .geltendeFassung ∧ stand 184 2 ⟨2005, 1, 1⟩ = .geltendeFassung := by decide
 
 theorem ausstr_anwendbar205_grenzen :
     anwendbar205 ⟨2004, 12, 31⟩ false = .ausgeschlossen ∧ anwendbar205 ⟨2005, 1, 1⟩ false = .besteht ∧ anwendbar205 ⟨2005, 1, 1⟩ true = .ausgeschlossen := by decide
