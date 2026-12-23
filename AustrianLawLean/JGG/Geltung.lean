@@ -114,7 +114,8 @@ def istJugendlichAm (tag : Datum) (alter : Nat) : Bool :=
 /-- **Satz (§ 1 Z 2):** Die Grenze 19 gilt bis 30. Juni 2001, die Grenze 18 seit 1. Juli 2001. -/
 theorem jggAltersgrenze_2001 :
     istJugendlichAm ⟨2001, 6, 30⟩ 18 = true ∧ istJugendlichAm ⟨2001, 7, 1⟩ 18 = false ∧
-    istJugendlichAm ⟨2001, 6, 30⟩ 19 = false ∧ istJugendlichAm ⟨2001, 7, 1⟩ 17 = true ∧ istJugendlichAm ⟨2001, 6, 30⟩ 13 = false := by
+    istJugendlichAm ⟨2001, 6, 30⟩ 19 = false ∧ istJugendlichAm ⟨2001, 7, 1⟩ 17 = true ∧ istJugendlichAm ⟨2001, 6, 30⟩ 13 = false ∧
+    istJugendlichAm ⟨2024, 1, 1⟩ 14 = true ∧ istJugendlichAm ⟨2024, 1, 1⟩ 13 = false := by
   decide
 
 /-! ## Persönlicher Anwendungsbereich

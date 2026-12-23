@@ -257,7 +257,10 @@ theorem jggVerstaendigung_beispiele :
     weitereVerstaendigungZulaessig33 17 (some 17) ⟨2024, 1, 1⟩ false false true false false = some (.geregelt false) ∧
     weitereVerstaendigungZulaessig33 17 (some 17) ⟨2024, 1, 1⟩ false false true false true = some (.geregelt true) ∧
     weitereVerstaendigungZulaessig33 30 (some 30) ⟨2024, 1, 1⟩ false false true false true = some .nichtGeregelt ∧
-    weitereVerstaendigungZulaessig33 17 (some 17) ⟨2007, 12, 31⟩ true false false false false = none := by
+    weitereVerstaendigungZulaessig33 17 (some 17) ⟨2007, 12, 31⟩ true false false false false = none ∧
+    weitereVerstaendigungZulaessig33 17 (some 17) ⟨2024, 1, 1⟩ true false false false false = some (.geregelt true) ∧
+    weitereVerstaendigungZulaessig33 17 (some 17) ⟨2024, 1, 1⟩ false true false false false = some (.geregelt true) ∧
+    verstaendigungBeendigung33 none ⟨2024, 1, 1⟩ false = some (.geregelt .gericht) := by
   decide
 
 /-! ## Weitere Randfälle -/

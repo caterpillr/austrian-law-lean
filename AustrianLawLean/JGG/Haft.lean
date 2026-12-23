@@ -101,7 +101,7 @@ def uHaftUnzulaessigBg35 (alterBeiHandlung : Option Nat) (tag : Datum) (bezirksg
     | .nein, true => .nichtGeregelt
     | .offen, true => .offen)
 
-/-- § 35 Abs 1b: Ist § 170 Abs 2 StPO (Pflicht zur Festnahme) ausgeschlossen? Bei Verdacht einer Jugendstraftat stets (Wortlaut ‚Ist der Beschuldigte einer Jugendstraftat verdächtig‘), auch wenn die Person inzwischen älter ist; bei Taten vor dem 21. Geburtstag nach § 46a Abs 2. `none`: vor dem 1. Jänner 2016.
+/-- § 35 Abs 1b: Ist § 170 Abs 2 StPO (Pflicht zur Festnahme) ausgeschlossen? Bei Verdacht einer Jugendstraftat stets (Wortlaut ‚Ist der Beschuldigte einer Jugendstraftat verdächtig‘), auch wenn die Person inzwischen älter ist; bei Taten vor dem 21. Geburtstag nach § 46a Abs 2. Bis 31. August 2023 schloss Abs 1b auch § 173 Abs 6 StPO aus (nicht gerechnet). `none`: vor dem 1. Jänner 2016.
     @key p35/abs1b -/
 def p170Abs2Anwendbar35 (alterBeiTat : Nat) (alterBeiHandlung : Option Nat) (tag : Datum) : Option Ausgang :=
   if !gilt .bgbl154_2015 tag then none
@@ -305,6 +305,7 @@ theorem jggHaftUeberige_tabelle :
     festnahmeVerstaendigen35 (some 16) ⟨2024, 5, 1⟩ true .ja .nein = some (.geregelt .nein) ∧
     festnahmeVerstaendigen35 (some 16) ⟨2024, 5, 1⟩ true .nein .nein = some (.geregelt .ja) ∧
     festnahmeVerstaendigen35 (some 16) ⟨2015, 12, 31⟩ true .nein .nein = none ∧
+    festnahmeVerstaendigen35 (some 16) ⟨2016, 1, 1⟩ true .nein .nein = some (.geregelt .ja) ∧
     konferenz35a 17 (some 17) ⟨2015, 12, 31⟩ true true true = none ∧
     konferenz35a 17 (some 17) ⟨2016, 1, 1⟩ false true true = some .nichtGeregelt ∧
     konferenz35a 17 (some 17) ⟨2024, 1, 1⟩ true true true = some (.geregelt .auftrag) ∧

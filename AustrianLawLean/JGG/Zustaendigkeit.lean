@@ -124,7 +124,8 @@ theorem jggBesetzung28_grenzen :
     geschworeneBesetzung28 17 ⟨2024, 1, 1⟩ 4 2 = some (.geregelt true) ∧ geschworeneBesetzung28 17 ⟨2024, 1, 1⟩ 3 2 = some (.geregelt false) ∧
     geschworeneBesetzung28 20 ⟨2024, 1, 1⟩ 4 1 = some (.geregelt false) ∧ schoeffenBesetzung28 17 ⟨2024, 1, 1⟩ 1 1 = some (.geregelt true) ∧
     schoeffenBesetzung28 17 ⟨2024, 1, 1⟩ 0 1 = some (.geregelt false) ∧ schoeffenBesetzung28 17 ⟨2024, 1, 1⟩ 1 0 = some (.geregelt false) ∧
-    geschworeneBesetzung28 21 ⟨2024, 1, 1⟩ 4 2 = some .nichtGeregelt ∧ schoeffenBesetzung28 30 ⟨2024, 1, 1⟩ 1 1 = some .nichtGeregelt := by
+    geschworeneBesetzung28 21 ⟨2024, 1, 1⟩ 4 2 = some .nichtGeregelt ∧ schoeffenBesetzung28 30 ⟨2024, 1, 1⟩ 1 1 = some .nichtGeregelt ∧
+    geschworeneBesetzung28 14 ⟨2024, 1, 1⟩ 4 2 = some (.geregelt true) ∧ geschworeneBesetzung28 13 ⟨2024, 1, 1⟩ 4 2 = some .nichtGeregelt := by
   decide
 
 /-! ## § 29: Örtliche Zuständigkeit -/

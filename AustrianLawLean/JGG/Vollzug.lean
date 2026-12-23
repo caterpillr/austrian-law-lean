@@ -75,7 +75,7 @@ def pruefe17 (alterBeiTat : Nat) (entscheidung : Datum) (v : Vollzug) (t : Tag) 
   else some (Jgg.aus (bereich19 .p17 alterBeiTat entscheidung) (if !zeitErreicht17 v t then .zeitNichtErreicht
     else if spezialpraevention then .bedingtNachzusehen else .prognoseNichtGuenstig))
 
-/-- Beispiel: sechs Monate, Antritt 1. März 2024: nach der Hälfte (drei Monate) und schon darum nach zwei Monaten noch nicht; vier Monate Strafe: nach zwei Monaten erreicht. -/
+/-- **Beispiel (§ 17):** Antritt 1. März 2024, Prüfung am 1. Mai: Bei sechs Monaten ist die Hälfte (drei Monate) noch nicht erreicht, bei vier Monaten schon; nach § 46 StGB wäre es bei vier Monaten noch zu früh. -/
 theorem jggEntlassung_ein_monat :
     zeitErreicht17 { antritt := ⟨2024, 3, 1⟩, strafzeit := { monate := 6 } } (Datum.toTag ⟨2024, 5, 1⟩) = false ∧
     zeitErreicht17 { antritt := ⟨2024, 3, 1⟩, strafzeit := { monate := 4 } } (Datum.toTag ⟨2024, 5, 1⟩) = true ∧

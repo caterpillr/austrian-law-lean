@@ -152,3 +152,45 @@ Nicht gemacht.
 * Fassung des § 15 bis 2015; ob Art 7 BGBl I 109/2007 auch die bedingte Entlassung nach § 17 erfasst.
 * Webseitenerzeugung der Frage-Gruppe.
 * Die Grenze von 25 zusätzlichen RIS-Abrufen wurde überschritten (rund 40, je 3 Sekunden Abstand).
+
+## Erledigung
+
+Jeder Befund wurde am Normtext beziehungsweise an der Entscheidung nachgeprüft; alle trugen.
+
+1. RS0134129 und die tragenden Entscheidungen gelesen. Der Rechtssatz steht in `JGG/Strafdrohung`; die Frage rechnet Raub mit Gewalt (`tatArt := .ja`, ein bis zehn Jahre mit 19) und sagt, dass Raub nur mit Drohung nicht geklärt ist (15 Os 122/21m).
+2. Die Antwort trennt „vertreten sein“ (§ 39) von der Anwesenheit (§ 37 Abs 1 Satz 1) und nennt die Folgen ohne Verteidiger (§ 39 Abs 2 und 3, § 164 Abs 2 StPO). Der Parameter `notwendigNach39` ist gestrichen.
+3. Der Satz zu 12 Os 23/23h ist ersetzt; `none` vor 2016 ist als ‚nicht modelliert‘ begründet.
+4. `uHaftNachVerhaeltnis35` liefert `ausgeschlossen`, `nichtGeregelt` oder `offen`, nie ‚zulässig‘.
+5. `notwendig39`, `nichtigkeit39`, `beigebung39`, `bereitschaftsverteidiger39` und die übrigen Funktionen zu §§ 36a bis 39 liefern für Erwachsene `nichtGeregelt`.
+6. `festnahmeVerstaendigen35` antwortet erst ab 1. Jänner 2016.
+7. Die Annahme mit dem Gesetzeszitat ist gestrichen.
+8. `gerichtPruefPflicht32a` liefert `nurPruefen` oder `pruefenUndErgaenzen`.
+9. `protokollsvermerkZulaessig32` und `mandatsverfahrenZulaessig32` liefern nur `ausgeschlossen`, `nichtGeregelt` oder `offen`.
+10. Die Funktionen nehmen den Tag entgegen und liefern vor dem jeweiligen Stichtag `none` (`Geltung.gilt`); `nennt46a` bildet die Fassungen der Aufzählung des § 46a Abs 2 ab. Die Tabelle im Paketbericht ist neu.
+11. § 5 Z 2 bis 5 antworten ab 1. Jänner 1989, mit Altersgrenze 19 bis 30. Juni 2001 (`istJugendlichAm`); maßgebend ist das Urteil erster Instanz.
+12. Unter 14 liefert `jugendDrohung` `nichtStrafbar` (Altersgruppe aus `Strafmuendigkeit`).
+13. `vertrauenspersonInBetracht37` verwendet `StPO.ZeugenvernehmungDurchfuehrung.ausschlussDerVertrauensperson` und kennt `kannAusgeschlossenWerden`; die Laienantwort nennt den Ausschluss.
+14. Neuer Konstruktor `anordnungMuendlicheVerhandlung`.
+15. Die genannten Funktionen nehmen Alter (und Tag) entgegen; außerhalb des Bereichs `nichtGeregelt`.
+16. `konferenz35a` verwendet `jugendOderJunge` (§ 46a Abs 2) statt „Jugendsache“.
+17. `zusammenrechnungZ11` und `einteilungsRahmen` führen beide Rundungen (`Spanne`); Tagessätze werden auch bei Z-4-Drohungen halbiert, weil Z 7 nur Z 4 ausnimmt.
+18. Grenztests 30. Juni / 1. Juli 2001 und 31. Dezember 2015 / 1. Jänner 2016 ergänzt.
+19. RS0086961 ist als alte Rechtslage bezeichnet.
+20. Gesetzeswortlaut steht in „…“, auch im Paketbericht.
+21. Die drei Doc-Texte sind berichtigt.
+
+Zusatzfrage 2 (Zusammentreffen nach § 28 StGB mit Taten nach dem 18. Geburtstag) steht unter ‚nicht modelliert‘. Gestrichen als reine Eingaberückgaben: `bewaehrungshelferHoeren18`, `angehoerigeBeiziehbar17c`, `haftortAenderungZulaessig36`, `gemeinsamZuFuehren34` (jeweils `@nicht-modelliert` mit Grund).
+
+VwGH und VfGH zu §§ 19, 35, 39 abgefragt: VwGH § 19 ein Treffer (ohne Bedeutung), sonst keine.
+
+Offen: die früheren Fassungen vor den Stichtagen; § 61 StGB-Günstigkeitsvergleich; § 46a Abs 3; Paket 2.
+
+### Mutation nach der Erledigung
+
+941 Mutanten in den zehn Modulen, 237 ungültig (Definition bricht), 704 gültig. Erster Lauf: 668 getötet, 36 überlebt; sieben davon waren Lücken (Alter 14 in `istJugendlichAm` und `vor21`, unbekanntes Alter in `verstaendigungBeendigung33`, § 33 Abs 5 Z 1 oder 2 allein) und sind durch neue Sätze getötet (Nachlauf der drei Module). Stand: 675 getötet, 29 überlebt, alle gleichwertig oder Testdaten:
+
+* 12 vertauschen die Argumente von `Wertung.und` oder `Wertung.oder` (`abs4Tat`, `absehen6`, `ruecktritt7`, `strafausspruchZulaessigWeisung`, `katalog2bis12`, `abtrennenZulaessig34`, `festnahmeVerstaendigen35`, `beigebung39`, `bereitschaftskostenTraegtJugendlicher39`, `vertrauenspersonInBetracht37`, `altersUntersuchung37a`).
+* `jugendOderJunge`: `getD .nein` gegen `getD .offen` ist unerreichbar, denn wo `nennt46a` gilt, liefert `verfahrensbestimmungFuerJunge` einen Wert.
+* `bereich19` (zwei Mutanten an der Grenze 14): mit 14 greift schon der erste Zweig (Jugendstraftat).
+* `geschworenengericht27` (zwei): die Grenze 18 bildet mit den jungen Erwachsenen (18 bis 20) dieselbe Menge.
+* 12 ändern Felder der Beispieltat `jggMusterTat`, die das Ergebnis nicht bestimmen.

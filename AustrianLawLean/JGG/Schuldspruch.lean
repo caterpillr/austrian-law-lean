@@ -236,7 +236,9 @@ theorem jggSchuldspruch_beispiele :
     schuldspruchOhneStrafe12 17 ⟨1988, 12, 31⟩ .ja .ja .nein = none ∧
     vorbehalt13 17 ⟨2024, 1, 1⟩ .ja .nein = some (.geregelt .ja) ∧
     beendigungZulaessig18 17 ⟨2024, 1, 1⟩ 11 .ja = some (.geregelt .nein) ∧
-    beendigungZulaessig18 17 ⟨2024, 1, 1⟩ 12 .ja = some (.geregelt .ja) := by
+    beendigungZulaessig18 17 ⟨2024, 1, 1⟩ 12 .ja = some (.geregelt .ja) ∧
+    vorbehalt13 18 ⟨2001, 6, 30⟩ .ja .nein = some (.geregelt .ja) ∧ vorbehalt13 18 ⟨2001, 7, 1⟩ .ja .nein = some .nichtGeregelt ∧
+    beendigungZulaessig18 18 ⟨2001, 6, 30⟩ 12 .ja = some (.geregelt .ja) ∧ beendigungZulaessig18 18 ⟨2001, 7, 1⟩ 12 .ja = some .nichtGeregelt := by
   decide
 
 /-! ## Weitere Randfälle -/
