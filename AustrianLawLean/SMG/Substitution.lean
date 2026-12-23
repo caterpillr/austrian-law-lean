@@ -133,11 +133,12 @@ structure Verschreibung where
   mitteilungEntlastungBeendet : Bool
   deriving DecidableEq, Repr
 
-/-- Gilt die Dauerverschreibung als vidiert (Abs 1c)? Nur bis 31. 12. 2028. -/
-def fiktion (tag : Datum) (v : Verschreibung) : Bool :=
+/-- Gilt die Dauerverschreibung als vidiert (Abs 1c)? Nur bis 31. 12. 2028; für Tage vor dem 1. 7. 2023 keine Antwort. -/
+def fiktion (tag : Datum) (v : Verschreibung) : Option Bool :=
   match Geltung.befristet Geltung.abMitte2023 tag with
-  | .gilt => v.vermerk && v.unterfertigtUndGestempelt && !v.hinweisMehrfachbehandlung && !v.mitteilungEntlastungBeendet
-  | .vorher | .ausgelaufen => false
+  | .vorher => none
+  | .gilt => some (v.vermerk && v.unterfertigtUndGestempelt && !v.hinweisMehrfachbehandlung && !v.mitteilungEntlastungBeendet)
+  | .ausgelaufen => some false
 
 /-- Vidierung: Ist die Dauerverschreibung gültig? Amtsärztlich oder durch die Fiktion (Abs 1a und 1c). Für Tage vor dem
     1. 7. 2023 keine Antwort, weil damals eine andere Fassung von Abs 1c galt.
@@ -149,18 +150,26 @@ def fiktion (tag : Datum) (v : Verschreibung) : Bool :=
     @key p8a/abs1c/satz2
     @key p8a/abs1c/satz3 -/
 def vidiert (tag : Datum) (v : Verschreibung) : Option Bool :=
-  Geltung.ab Geltung.abMitte2023 tag (v.amtsaerztlichVidiert || fiktion tag v)
+  (fiktion tag v).map fun f => v.amtsaerztlichVidiert || f
+
+/-- Ergebnis zu § 8a Abs 1d. -/
+inductive EMail where
+  | nachAbs1dErlaubt
+  /-- Abs 1d gestattet die E-Mail nicht (Voraussetzungen fehlen oder die Regel ist ausgelaufen); über andere Wege sagt das
+      nichts. -/
+  | nichtNachAbs1d
+  deriving DecidableEq, Repr
 
 /-- § 8a Abs 1d: Übermittlung einer Verschreibung an Apotheke und Behörde per E-Mail, unter den Voraussetzungen des § 27
     Abs 10 GTelG 2012 (Eingabe), bis zum digitalen Verschreibungsprozess, befristet bis 31. 12. 2028.
 
     @key p8a/abs1d/satz1
     @key p8a/abs1d/satz2 -/
-def emailErlaubt (tag : Datum) (voraussetzungenGtelg : Bool) : Option Bool :=
+def emailErlaubt (tag : Datum) (voraussetzungenGtelg : Bool) : Option EMail :=
   match Geltung.befristet Geltung.abMitte2023 tag with
   | .vorher => none
-  | .gilt => some voraussetzungenGtelg
-  | .ausgelaufen => some false
+  | .gilt => some (if voraussetzungenGtelg then .nachAbs1dErlaubt else .nichtNachAbs1d)
+  | .ausgelaufen => some .nichtNachAbs1d
 
 /-- Der Kreis des § 8a Abs 2 und 3. -/
 inductive Beteiligter where
@@ -354,8 +363,11 @@ theorem smgFiktionAuslaufend :
     vidiert ⟨2023, 6, 30⟩ mitVermerk = none ∧ vidiert ⟨2023, 7, 1⟩ mitVermerk = some true
       ∧ vidiert ⟨2028, 12, 31⟩ mitVermerk = some true ∧ vidiert ⟨2029, 1, 1⟩ mitVermerk = some false
       ∧ vidiert ⟨2029, 1, 1⟩ ⟨true, false, false, false, false⟩ = some true
-      ∧ emailErlaubt heute true = some true ∧ emailErlaubt heute false = some false
-      ∧ emailErlaubt ⟨2029, 1, 1⟩ true = some false ∧ emailErlaubt ⟨2023, 6, 30⟩ true = none := by decide
+      ∧ fiktion ⟨2023, 6, 30⟩ mitVermerk = none ∧ fiktion ⟨2023, 7, 1⟩ mitVermerk = some true
+      ∧ fiktion ⟨2028, 12, 31⟩ mitVermerk = some true ∧ fiktion ⟨2029, 1, 1⟩ mitVermerk = some false
+      ∧ emailErlaubt heute true = some .nachAbs1dErlaubt ∧ emailErlaubt heute false = some .nichtNachAbs1d
+      ∧ emailErlaubt ⟨2029, 1, 1⟩ true = some .nichtNachAbs1d ∧ emailErlaubt ⟨2028, 12, 31⟩ true = some .nachAbs1dErlaubt
+      ∧ emailErlaubt ⟨2023, 6, 30⟩ true = none ∧ emailErlaubt ⟨2023, 7, 1⟩ true = some .nachAbs1dErlaubt := by decide
 
 /-- Arzt an Apotheker ohne Einwilligung. -/
 def ohne : Mitteilung := ⟨.arzt, .apotheker, false, .ja, false⟩

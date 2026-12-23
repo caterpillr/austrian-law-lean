@@ -305,6 +305,24 @@
       "kurz": "SMG",
       "gesetzesnummer": "10011040",
       "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40193989",
+      "hash": "sha256:0913ee75582cbe6fdd9e9df633764c0c6759156cf2b5856e56e0575fc5fc2367",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Drogenausgangsstoffe.lean"
+      ],
+      "historisch": [
+        "NOR40103154",
+        "NOR40176838"
+      ],
+      "notiz": "nur Abs 2 Ziffern für den Verweis in § 21 Abs 1"
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
       "nummer": "22",
       "dokumentnummer": "NOR40103133",
       "hash": "sha256:1605bf4cc0286cfb3813cf3349aec175f4264cb62ee9c367e34e3fb3df7d9587",

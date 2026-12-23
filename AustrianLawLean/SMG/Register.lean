@@ -117,7 +117,8 @@ Abgefragt am 23. Dezember 2026, Justiz (Rechtssätze zu §§ 24 bis 24c): 0 Tref
 * **Die Unterbrechung nach drei Monaten Nichterscheinen ist am Tag selbst offen (`smgUnterbrechungGrenze`):** ‚Ein Nichterscheinen von drei Monaten‘ sagt nicht, ob der Tag, an dem die drei Monate voll sind, schon zählt.
 * **Die Gleichschrift an das Ministerium ist auf Anforderung auch ohne Hinweis zu übermitteln, wenn Hinweise auf todesursächlichen Konsum vorliegen (`smgTodesfallAufAnforderung`).**
 
-**Annahmen:** ‚Zusammenhang‘ und ‚Hinweise‘ sind Wertungen. Das Behandlungsende setzt eine vom Aufrufer festgestellte Unterbrechung oder ein Ende voraus.
+**Annahmen:** ‚Zusammenhang‘ und ‚Hinweise‘ sind Wertungen. Das Behandlungsende setzt eine vom Aufrufer festgestellte Unterbrechung oder ein Ende voraus. Lesart zu § 24b Abs 3 Satz 2
+und 4: Die drei Monate laufen ab dem letzten wahrgenommenen Termin.
 
 ## Nicht modelliert
 
@@ -172,12 +173,31 @@ def zweck (tag : Datum) (r : Register) : Option Zweck :=
      | .substitution => .gegenMehrfachbehandlung
      | .todesfaelle => .praevention)
 
-/-- § 24a Abs 2a Satz 1: Zu melden sind rechtskräftige Straferkenntnisse nach § 44 Abs 1 Z 1 und 3 sowie Abs 2 bis 4.
+/-- Absatz des § 44, auf den sich ein Straferkenntnis stützt. -/
+inductive Absatz44 where
+  | abs1
+  | abs2
+  | abs3
+  | abs4
+  | abs4a
+  | andere
+  deriving DecidableEq, Repr
+
+/-- § 24a Abs 2a Satz 1, erste Meldepflicht: rechtskräftige Straferkenntnisse nach § 44 Abs 1 Z 1 und 3 sowie Abs 2 bis 4.
+    `ziffer` ist nur bei Abs 1 erheblich.
 
     @key p24a/abs2a/satz1 -/
-def straferkenntnisMelden (tag : Datum) (absatz ziffer : Nat) (rechtskraeftig : Bool) : Option Bool :=
+def straferkenntnisMelden (tag : Datum) (absatz : Absatz44) (ziffer : Nat) (rechtskraeftig : Bool) : Option Bool :=
   Geltung.ab Geltung.ab2016 tag
-    (rechtskraeftig && ((absatz == 1 && (ziffer == 1 || ziffer == 3)) || absatz == 2 || absatz == 3 || absatz == 4))
+    (rechtskraeftig && match absatz with
+      | .abs1 => ziffer == 1 || ziffer == 3
+      | .abs2 | .abs3 | .abs4 => true
+      | .abs4a | .andere => false)
+
+/-- § 24a Abs 2a Satz 1, zweite Meldepflicht: die über beschlagnahmte Vorräte an Suchtmitteln oder Drogenausgangsstoffen
+    getroffenen Verfügungen. -/
+def verfuegungMelden (tag : Datum) (ueberBeschlagnahmtenVorrat : Bool) : Option Bool :=
+  Geltung.ab Geltung.ab2016 tag ueberBeschlagnahmtenVorrat
 
 /-- Grundlage einer Begutachtung. -/
 inductive Begutachtung where
@@ -318,9 +338,10 @@ inductive Mittelanlass where
 def mitDosis (tag : Datum) (a : Mittelanlass) : Option Bool :=
   Geltung.ab Geltung.ab2016 tag (a != .meldungParagraf8a)
 
-/-- § 24b Abs 3 Satz 2 und 4: Nichterscheinen ohne Abmachung für drei Monate ist eine Unterbrechung. Am Tag, an dem die drei
-    Monate voll sind, bleibt das Ergebnis offen. Ob eine vereinbarte Pause die Behandlung unterbricht, regeln die Sätze nicht;
-    die Funktion beantwortet nur das Nichterscheinen.
+/-- § 24b Abs 3 Satz 2 und 4: Nichterscheinen ohne Abmachung für drei Monate ist eine Unterbrechung. Lesart: Die drei Monate
+    laufen ab dem letzten wahrgenommenen Termin (nicht ab dem ersten versäumten). Am Tag, an dem sie voll sind, bleibt das
+    Ergebnis offen. Ob eine vereinbarte Pause die Behandlung unterbricht, regeln die Sätze nicht; die Funktion beantwortet
+    nur das Nichterscheinen.
 
     @key p24b/abs3/satz2
     @key p24b/abs3/satz4 -/
@@ -330,7 +351,8 @@ def unterbrochenDurchNichterscheinen (tag letzterTermin : Datum) (ohneAbmachung 
     (if !ohneAbmachung || Datum.lt tag frist then .nein else if tag == frist then .offen else .ja)
 
 /-- § 24b Abs 3 Satz 1: Beginn ist der erste Tag mit Rezept, Abgabe oder Anwendung, nach einer Unterbrechung der erste nach
-    ihr. `tage`: die Tage mit solchen Handlungen.
+    ihr. `tage`: die Tage mit solchen Handlungen. `unterbrochenBis`: letzter Tag der Unterbrechung; erst Tage nach ihm
+    zählen (der Tag selbst ist kein Wiederbeginn).
 
     @key p24b/abs3/satz1 -/
 def behandlungsBeginn (tag : Datum) (tage : List Datum) (unterbrochenBis : Option Datum) : Option (Option Datum) :=
@@ -346,17 +368,21 @@ inductive Ende where
   deriving DecidableEq, Repr
 
 /-- § 24b Abs 3 Satz 3 und 5: Ende ist der letzte Tag mit Rezept, Abgabe oder Anwendung; beim Nichterscheinen nennt Satz 5
-    das letzte Rezept. `letzteHandlung` ist die späteste Abgabe oder Anwendung vor der Unterbrechung.
+    das letzte Rezept. `letzteAbgabeOderAnwendung` ist die späteste Abgabe oder Anwendung vor der Unterbrechung. Ohne
+    jede solche Handlung gibt es kein Ende (`some none`); ohne Rezept läuft Satz 5 leer, es gilt Satz 3.
 
     @key p24b/abs3/satz3
     @key p24b/abs3/satz5 -/
-def behandlungsEnde (tag letztesRezept : Datum) (letzteAbgabeOderAnwendung : Option Datum) (durchNichterscheinen : Bool) :
-    Option Ende :=
-  let spaeteste : Datum := match letzteAbgabeOderAnwendung with
-    | some d => if Datum.lt letztesRezept d then d else letztesRezept
-    | none => letztesRezept
+def behandlungsEnde (tag : Datum) (letztesRezept letzteAbgabeOderAnwendung : Option Datum) (durchNichterscheinen : Bool) :
+    Option (Option Ende) :=
   Geltung.ab Geltung.ab2008 tag
-    (if durchNichterscheinen && spaeteste != letztesRezept then .unklar letztesRezept spaeteste else .am spaeteste)
+    (match letztesRezept, letzteAbgabeOderAnwendung with
+     | none, none => none
+     | none, some d => some (.am d)
+     | some r, none => some (.am r)
+     | some r, some d =>
+       if Datum.lt r d then (if durchNichterscheinen then some (.unklar r d) else some (.am d))
+       else some (.am r))
 
 /-- Wer an das Ministerium meldet oder übermittelt (§ 24c Abs 1). -/
 inductive Melder where
@@ -433,10 +459,17 @@ theorem smgRegisterZweck :
       ∧ zweck ⟨2018, 5, 24⟩ .substitution = none := by decide
 
 theorem smgStraferkenntnisse :
-    ([(1, 1), (1, 2), (1, 3), (2, 1), (3, 1), (4, 1), (5, 1)].map fun p => straferkenntnisMelden heute p.1 p.2 true)
-        = [some true, some false, some true, some true, some true, some true, some false]
-      ∧ straferkenntnisMelden heute 2 1 false = some false ∧ straferkenntnisMelden ⟨2015, 12, 31⟩ 2 1 true = none := by
-  decide
+    ([(Absatz44.abs1, 1), (.abs1, 2), (.abs1, 3), (.abs2, 1), (.abs3, 1), (.abs4, 1), (.abs4a, 1), (.andere, 1)].map
+        fun p => straferkenntnisMelden heute p.1 p.2 true)
+        = [some true, some false, some true, some true, some true, some true, some false, some false]
+      ∧ straferkenntnisMelden heute .abs2 1 false = some false
+      ∧ straferkenntnisMelden ⟨2015, 12, 31⟩ .abs2 1 true = none
+      ∧ straferkenntnisMelden ⟨2016, 1, 1⟩ .abs2 1 true = some true := by decide
+
+/-- § 24a Abs 2a Satz 1: auch die Verfügungen über beschlagnahmte Vorräte. -/
+theorem smgVerfuegungenMelden :
+    verfuegungMelden heute true = some true ∧ verfuegungMelden heute false = some false
+      ∧ verfuegungMelden ⟨2015, 12, 31⟩ true = none ∧ verfuegungMelden ⟨2016, 1, 1⟩ true = some true := by decide
 
 theorem smgBegutachtung :
     ([Begutachtung.paragraf12, .paragraf35Abs3Z2, .andere].map fun g =>
@@ -447,7 +480,9 @@ theorem smgBegutachtung :
 
 theorem smgKripoWeg :
     kripoBerichtAnRegister heute true = some [.innenministerium, .suchtmittelregister]
-      ∧ kripoBerichtAnRegister heute false = some [] := by decide
+      ∧ kripoBerichtAnRegister heute false = some []
+      ∧ kripoBerichtAnRegister ⟨2015, 12, 31⟩ true = none
+      ∧ kripoBerichtAnRegister ⟨2016, 1, 1⟩ true = some [.innenministerium, .suchtmittelregister] := by decide
 
 theorem smgSubstitutionsmittelDosis :
     [Mittelanlass.meldungParagraf8a, .ersteDauerverschreibung, .aenderung].map (mitDosis heute)
@@ -468,11 +503,16 @@ theorem smgBeginn :
       ∧ behandlungsBeginn ⟨2008, 12, 19⟩ [] none = none := by decide
 
 theorem smgEnde :
-    behandlungsEnde heute ⟨2026, 5, 1⟩ none true = some (.am ⟨2026, 5, 1⟩)
-      ∧ behandlungsEnde heute ⟨2026, 5, 1⟩ (some ⟨2026, 4, 1⟩) true = some (.am ⟨2026, 5, 1⟩)
-      ∧ behandlungsEnde heute ⟨2026, 5, 1⟩ (some ⟨2026, 6, 1⟩) true = some (.unklar ⟨2026, 5, 1⟩ ⟨2026, 6, 1⟩)
-      ∧ behandlungsEnde heute ⟨2026, 5, 1⟩ (some ⟨2026, 6, 1⟩) false = some (.am ⟨2026, 6, 1⟩)
-      ∧ behandlungsEnde ⟨2008, 12, 19⟩ ⟨2008, 1, 1⟩ none false = none := by decide
+    behandlungsEnde heute (some ⟨2026, 5, 1⟩) none true = some (some (.am ⟨2026, 5, 1⟩))
+      ∧ behandlungsEnde heute (some ⟨2026, 5, 1⟩) (some ⟨2026, 4, 1⟩) true = some (some (.am ⟨2026, 5, 1⟩))
+      ∧ behandlungsEnde heute (some ⟨2026, 5, 1⟩) (some ⟨2026, 6, 1⟩) true
+        = some (some (.unklar ⟨2026, 5, 1⟩ ⟨2026, 6, 1⟩))
+      ∧ behandlungsEnde heute (some ⟨2026, 5, 1⟩) (some ⟨2026, 6, 1⟩) false = some (some (.am ⟨2026, 6, 1⟩))
+      ∧ behandlungsEnde heute none (some ⟨2026, 6, 1⟩) true = some (some (.am ⟨2026, 6, 1⟩))
+      ∧ behandlungsEnde heute none none false = some none
+      ∧ behandlungsEnde heute (some ⟨2026, 5, 1⟩) (some ⟨2026, 5, 1⟩) true = some (some (.am ⟨2026, 5, 1⟩))
+      ∧ behandlungsEnde ⟨2008, 12, 19⟩ (some ⟨2008, 1, 1⟩) none false = none
+      ∧ behandlungsEnde ⟨2008, 12, 20⟩ none none false = some none := by decide
 
 /-- Ein Todesfall ohne Hinweis. -/
 def ohne : Todesfall := ⟨.nein, .nein, false, .nein⟩

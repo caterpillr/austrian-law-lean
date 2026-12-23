@@ -44,11 +44,13 @@ Keine.
 ## Befunde
 
 * **Die Anforderungen an Einrichtungen gelten kumulativ (`smgEinrichtungAlleDrei`).**
-* **Verschwiegenheit weicht § 8a (`smgVerschwiegenheitNichtBeiSubstitution`).**
+* **Ist § 8a anzuwenden, regelt § 15 Abs 5 Satz 1 den Fall nicht (`smgVerschwiegenheitNichtBeiSubstitution`):** Das heißt
+  nicht, dass keine Verschwiegenheit besteht; § 8a begrenzt, was Beteiligte einander mitteilen dürfen.
 * **Bestätigungen an Behörden nur auf schriftliches Verlangen, an den Betreuten auf Verlangen (`smgBestaetigungen`).**
 * **Förderung durch den Bund darf bei Gebietskörperschaften als Träger die Zuschüsse der anderen nicht übersteigen (`smgFoerderungTraeger`).**
 
-**Annahmen:** ‚zweckmäßig und wirtschaftlich‘ (§ 16 Abs 2) ist eine Wertung. Die Höhe der Zuschüsse ist Eingabe.
+**Annahmen:** ‚zweckmäßig und wirtschaftlich‘ (§ 16 Abs 2), ‚hinreichend vertraut‘, ‚qualifiziert‘ und die verfügbaren
+Bundesmittel sind Wertungen. Die Höhe der Zuschüsse ist Eingabe.
 
 ## Nicht modelliert
 
@@ -72,10 +74,10 @@ def heute : Datum := ⟨2026, 12, 23⟩
 structure Einrichtung where
   /-- Ziel: Abstinenz von Suchtgift und soziale Reintegration (Z 1). -/
   zielAbstinenzUndReintegration : Bool
-  /-- Ein hinreichend vertrauter Arzt (Z 2). -/
-  arzt : Bool
-  /-- Qualifiziertes Personal für die angebotenen Maßnahmen nach § 11 Abs 2 Z 3 bis 5 (Z 3). -/
-  personal : Bool
+  /-- Ein hinreichend vertrauter Arzt (Z 2). Wertung. -/
+  arzt : Wertung
+  /-- Qualifiziertes und hinreichend vertrautes Personal für die Maßnahmen nach § 11 Abs 2 Z 3 bis 5 (Z 3). Wertung. -/
+  personal : Wertung
   deriving DecidableEq, Repr
 
 /-- § 15 Abs 2: die Anforderungen.
@@ -84,22 +86,31 @@ structure Einrichtung where
     @key p15/abs2/z1
     @key p15/abs2/z2
     @key p15/abs2/z3 -/
-def erfuelltAnforderungen (tag : Datum) (e : Einrichtung) : Option Bool :=
-  Geltung.ab Geltung.ab2008 tag (e.zielAbstinenzUndReintegration && e.arzt && e.personal)
+def erfuelltAnforderungen (tag : Datum) (e : Einrichtung) : Option Wertung :=
+  Geltung.ab Geltung.ab1998 tag
+    (Wertung.und (Wertung.ofBool e.zielAbstinenzUndReintegration) (Wertung.und e.arzt e.personal))
 
 /-- § 15 Abs 4: Jede Änderung bei den Erfordernissen des Abs 2 ist unverzüglich anzuzeigen.
 
     @key p15/abs4 -/
 def aenderungAnzuzeigen (tag : Datum) (vorher nachher : Einrichtung) : Option Bool :=
-  Geltung.ab Geltung.ab2008 tag (vorher != nachher)
+  Geltung.ab Geltung.ab1998 tag (vorher != nachher)
+
+/-- Ergebnis zu § 15 Abs 5 Satz 1. -/
+inductive Verschwiegenheit where
+  /-- Die Person ist zur Verschwiegenheit verpflichtet. -/
+  | verpflichtet
+  /-- § 8a ist anzuwenden: Satz 1 nimmt den Fall aus, was gilt, regelt § 8a. -/
+  | paragraf8aRegelt
+  deriving DecidableEq, Repr
 
 /-- § 15 Abs 5 Satz 1: Verschwiegenheit über Bekanntgewordenes, soweit nicht § 8a anzuwenden ist; nach § 16 Abs 5 auch bei
     geförderten Einrichtungen.
 
     @key p15/abs5/satz1
     @key p16/abs5 -/
-def verschwiegen (tag : Datum) (paragraf8aAnzuwenden : Bool) : Option Bool :=
-  Geltung.ab Geltung.ab2008 tag (!paragraf8aAnzuwenden)
+def verschwiegen (tag : Datum) (paragraf8aAnzuwenden : Bool) : Option Verschwiegenheit :=
+  Geltung.ab Geltung.ab2008 tag (if paragraf8aAnzuwenden then .paragraf8aRegelt else .verpflichtet)
 
 /-- Empfänger einer Bestätigung über Beginn und Verlauf. -/
 inductive Empfaenger where
@@ -125,7 +136,7 @@ inductive Bestaetigung where
     @key p15/abs5/satz3 -/
 def bestaetigen (tag : Datum) (massnahmeNachGesetz : Bool) (an : Empfaenger)
     (verlangtDerBetreute schriftlich : Bool) : Option Bestaetigung :=
-  Geltung.ab Geltung.ab2008 tag
+  Geltung.ab Geltung.ab1998 tag
     (if !massnahmeNachGesetz then .nichtErfasst
      else match an with
       | .betreuter => if verlangtDerBetreute then .pflicht else .nicht
@@ -137,7 +148,7 @@ def bestaetigen (tag : Datum) (massnahmeNachGesetz : Bool) (an : Empfaenger)
 
     @key p15/abs6 -/
 def berichtBis (tag : Datum) (berichtsjahr : Nat) : Option Datum :=
-  Geltung.ab Geltung.ab2008 tag ⟨berichtsjahr + 1, 4, 30⟩
+  Geltung.ab Geltung.ab1998 tag ⟨berichtsjahr + 1, 4, 30⟩
 
 /-- Ein Förderungsantrag nach § 16. -/
 structure Antrag where
@@ -147,8 +158,10 @@ structure Antrag where
   errichtungOderBetrieb : Bool
   /-- Zweckmäßig und wirtschaftlich. -/
   zweckmaessigWirtschaftlich : Wertung
-  arzt : Bool
-  personal : Bool
+  /-- Ein hinreichend vertrauter Arzt steht zur Verfügung (§ 16 Abs 3). Wertung. -/
+  arzt : Wertung
+  /-- Sonstiges qualifiziertes Personal steht zur Verfügung (§ 16 Abs 3). Wertung. -/
+  personal : Wertung
   /-- Verpflichtung zur Überprüfung (Einsicht, Besichtigung, Auskunft). -/
   verpflichtetZurUeberpruefung : Bool
   /-- Verpflichtung zur Rückzahlung bei nicht widmungsgemäßer Verwendung. -/
@@ -159,6 +172,9 @@ structure Antrag where
   andereGebietskoerperschaften : Nat
   /-- Träger ist eine Gebietskörperschaft. -/
   traegerGebietskoerperschaft : Bool
+  /-- Die Zuschüsse halten sich im Rahmen der nach dem Bundesfinanzgesetz verfügbaren Bundesmittel (§ 16 Abs 1 Satz 3).
+      Wertung. -/
+  bundesmittelVerfuegbar : Wertung
   deriving DecidableEq, Repr
 
 /-- § 16: Darf der Zuschuss gewährt werden? Die Förderung kann gewährt werden (Ermessen); dieses Ergebnis sagt nur, ob die
@@ -174,27 +190,31 @@ structure Antrag where
     @key p16/abs4/satz2 -/
 def foerderungZulaessig (tag : Datum) (a : Antrag) : Option Wertung :=
   Geltung.ab Geltung.ab1998 tag
-    (if a.krankenbehandlungAndererKostentraeger || !a.errichtungOderBetrieb || !a.arzt || !a.personal
+    (if a.krankenbehandlungAndererKostentraeger || !a.errichtungOderBetrieb
         || !a.verpflichtetZurUeberpruefung || !a.verpflichtetZurRueckzahlung
         || a.andereGebietskoerperschaften == 0
         || (a.traegerGebietskoerperschaft && decide (a.andereGebietskoerperschaften < a.bund)) then .nein
-     else a.zweckmaessigWirtschaftlich)
+     else Wertung.und a.zweckmaessigWirtschaftlich
+        (Wertung.und a.bundesmittelVerfuegbar (Wertung.und a.arzt a.personal)))
 
 /-- Eine vollständige Einrichtung. -/
-def voll : Einrichtung := ⟨true, true, true⟩
+def voll : Einrichtung := ⟨true, .ja, .ja⟩
 
 theorem smgEinrichtungAlleDrei :
-    erfuelltAnforderungen heute voll = some true
-      ∧ erfuelltAnforderungen heute { voll with zielAbstinenzUndReintegration := false } = some false
-      ∧ erfuelltAnforderungen heute { voll with arzt := false } = some false
-      ∧ erfuelltAnforderungen heute { voll with personal := false } = some false
+    erfuelltAnforderungen heute voll = some .ja
+      ∧ erfuelltAnforderungen heute { voll with zielAbstinenzUndReintegration := false } = some .nein
+      ∧ erfuelltAnforderungen heute { voll with arzt := .nein } = some .nein
+      ∧ erfuelltAnforderungen heute { voll with personal := .nein } = some .nein
+      ∧ erfuelltAnforderungen heute { voll with arzt := .offen } = some .offen
       ∧ aenderungAnzuzeigen heute voll voll = some false
-      ∧ aenderungAnzuzeigen heute voll { voll with arzt := false } = some true
-      ∧ erfuelltAnforderungen ⟨2008, 12, 19⟩ voll = none := by decide
+      ∧ aenderungAnzuzeigen heute voll { voll with arzt := .nein } = some true
+      ∧ erfuelltAnforderungen ⟨1997, 12, 31⟩ voll = none ∧ erfuelltAnforderungen ⟨1998, 1, 1⟩ voll = some .ja
+      ∧ aenderungAnzuzeigen ⟨1997, 12, 31⟩ voll voll = none := by decide
 
+/-- § 15 Abs 5 Satz 1: verschwiegen, außer § 8a ist anzuwenden; dann sagt Satz 1 nichts, nie ‚nicht verschwiegen‘. -/
 theorem smgVerschwiegenheitNichtBeiSubstitution :
-    verschwiegen heute false = some true ∧ verschwiegen heute true = some false
-      ∧ verschwiegen ⟨2008, 12, 19⟩ true = none := by decide
+    verschwiegen heute false = some .verpflichtet ∧ verschwiegen heute true = some .paragraf8aRegelt
+      ∧ verschwiegen ⟨2008, 12, 19⟩ true = none ∧ verschwiegen ⟨2008, 12, 20⟩ false = some .verpflichtet := by decide
 
 /-- § 15 Abs 5 Satz 2 und 3. -/
 theorem smgBestaetigungen :
@@ -205,22 +225,28 @@ theorem smgBestaetigungen :
         = List.replicate 3 (some .zulaessig, some .nicht, some .nicht)
       ∧ bestaetigen heute true .andere true true = some .nichtErfasst
       ∧ bestaetigen heute false .betreuter true true = some .nichtErfasst
-      ∧ bestaetigen ⟨2008, 12, 19⟩ true .betreuter true true = none := by decide
+      ∧ bestaetigen ⟨1997, 12, 31⟩ true .betreuter true true = none
+      ∧ bestaetigen ⟨1998, 1, 1⟩ true .betreuter true true = some .pflicht := by decide
 
 /-- § 15 Abs 6: Frist am 30. April des Folgejahres. -/
 theorem smgBerichtBis :
-    berichtBis heute 2026 = some ⟨2027, 4, 30⟩ ∧ berichtBis ⟨2008, 12, 19⟩ 2026 = none := by decide
+    berichtBis heute 2026 = some ⟨2027, 4, 30⟩ ∧ berichtBis ⟨1997, 12, 31⟩ 2026 = none
+      ∧ berichtBis ⟨1998, 1, 1⟩ 1998 = some ⟨1999, 4, 30⟩ := by decide
 
 /-- Ein Antrag, der alles erfüllt. -/
-def gut : Antrag := ⟨false, true, .ja, true, true, true, true, 100, 100, true⟩
+def gut : Antrag := ⟨false, true, .ja, .ja, .ja, true, true, 100, 100, true, .ja⟩
 
 /-- § 16 Abs 1 bis 4: jede Voraussetzung. -/
 theorem smgFoerderungVoraussetzungen :
     foerderungZulaessig heute gut = some .ja
       ∧ foerderungZulaessig heute { gut with krankenbehandlungAndererKostentraeger := true } = some .nein
       ∧ foerderungZulaessig heute { gut with errichtungOderBetrieb := false } = some .nein
-      ∧ foerderungZulaessig heute { gut with arzt := false } = some .nein
-      ∧ foerderungZulaessig heute { gut with personal := false } = some .nein
+      ∧ foerderungZulaessig heute { gut with arzt := .nein } = some .nein
+      ∧ foerderungZulaessig heute { gut with personal := .nein } = some .nein
+      ∧ foerderungZulaessig heute { gut with arzt := .offen } = some .offen
+      ∧ foerderungZulaessig heute { gut with bundesmittelVerfuegbar := .nein } = some .nein
+      ∧ foerderungZulaessig heute { gut with bundesmittelVerfuegbar := .offen } = some .offen
+      ∧ foerderungZulaessig ⟨1998, 1, 1⟩ gut = some .ja
       ∧ foerderungZulaessig heute { gut with verpflichtetZurUeberpruefung := false } = some .nein
       ∧ foerderungZulaessig heute { gut with verpflichtetZurRueckzahlung := false } = some .nein
       ∧ foerderungZulaessig heute { gut with zweckmaessigWirtschaftlich := .offen } = some .offen

@@ -108,7 +108,7 @@ structure Einordnung where
   suchtmittel : Bool
   /-- Drogenausgangsstoff (§ 4). -/
   drogenausgangsstoff : Bool
-  /-- Unterliegt dem Gesetz nach § 1 Abs 1. -/
+  /-- Unterliegt dem Gesetz: § 1 Abs 1, bei Mohnstroh und Cannabispflanze nach Maßgabe des § 2 Abs 4. -/
   unterliegt : Bool
   deriving DecidableEq, Repr
 
@@ -121,7 +121,7 @@ def einordnen (tag : Datum) (s : Stoff) : Option Einordnung :=
   Geltung.ab Geltung.ab2008 tag
     { suchtmittel := s.suchtgift || s.psychotrop
       drogenausgangsstoff := s.euDrogenausgangsstoff
-      unterliegt := s.suchtgift || s.psychotrop || s.euDrogenausgangsstoff }
+      unterliegt := s.beschraenktWieSuchtgift || s.psychotrop || s.euDrogenausgangsstoff }
 
 /-- Ein Stoff, der nichts von all dem ist (Ausgangspunkt der Beispiele). -/
 def leer : Stoff :=
@@ -159,6 +159,7 @@ theorem smgAusgangsstoffKeinSuchtmittel :
     einordnen ⟨2026, 12, 23⟩ { leer with euDrogenausgangsstoff := true } = some ⟨false, true, true⟩
       ∧ einordnen ⟨2026, 12, 23⟩ { leer with weitererAlsSuchtgiftGleichgestellt := true } = some ⟨true, false, true⟩
       ∧ einordnen ⟨2026, 12, 23⟩ { leer with weitererAlsPsychotropGleichgestellt := true } = some ⟨true, false, true⟩
+      ∧ einordnen ⟨2026, 12, 23⟩ { leer with mohnstrohOderCannabispflanze := true } = some ⟨false, false, true⟩
       ∧ einordnen ⟨2026, 12, 23⟩ leer = some ⟨false, false, false⟩ := by decide
 
 /-- Vor dem 20. 12. 2008 keine Antwort. -/

@@ -3,6 +3,7 @@ import AustrianLawLean.SMG.Ruecktritt
 import AustrianLawLean.SMG.Gesundheit
 import AustrianLawLean.SMG.ErlaubterVerkehr
 import AustrianLawLean.SMG.Substitution
+import AustrianLawLean.SMG.Register
 import AustrianLawLean.SMG.Anzeigepflicht
 import AustrianLawLean.TNRSG.Rauchverbot
 import AustrianLawLean.TNRSG.Jugendliche
@@ -73,35 +74,44 @@ theorem frage_zweites_mal :
 
 open SMG.ErlaubterVerkehr in
 /-- **Frage:** Darf ich bei mir zu Hause in Österreich eine Hanfpflanze ziehen?
-    **Antwort:** Verboten ist der Anbau, wenn er dazu dient, Suchtgift zu gewinnen (§ 6 Abs 2 SMG). Verfolgst du diesen Zweck
-    nicht, sagt diese Bestimmung nichts dazu. Eine Erlaubnis ist das nicht: Die Cannabispflanze bleibt beschränkt (§ 2 Abs 4).
-    Im Strafverfahren kommt es darauf an, was festgestellt wird; ein Einwand, es seien Zierpflanzen gewesen, ist in einem
-    Fall daran gescheitert (OGH 14Os151/04, zum Anbau für den Verkauf). Wer unsicher ist, lässt sich beraten. -/
+    **Antwort:** Nicht, um daraus Suchtgift zu gewinnen: Dann ist der Anbau verboten (§ 6 Abs 2 SMG) und strafbar
+    (§ 27 Abs 1 Z 2 SMG). Ohne diesen Zweck sagt das Verbot nichts, eine Erlaubnis ist das aber nicht, denn die
+    Cannabispflanze bleibt beschränkt (§ 2 Abs 4). Ob der Zweck vorlag, wird im Verfahren festgestellt; ein Einwand, es
+    seien Zierpflanzen gewesen, ist einmal daran gescheitert (OGH 14Os151/04, Anbau für den Verkauf). Unsicher? Lass dich
+    beraten. -/
 theorem frage_hanfpflanze :
     anbau ⟨2026, 12, 23⟩ .sonstige .ja false false = some .verboten ∧
+    cannabisAnbauStraftatbestand .verboten = .ja ∧
     anbau ⟨2026, 12, 23⟩ .sonstige .nein false false = some .nichtVomVerbotErfasst := by
   decide
 
 open SMG.ErlaubterVerkehr in
+open SMG.Suchtgift in
 /-- **Frage:** Ich habe ein starkes Schmerzmittel auf Rezept bekommen. Darf ich es einer Freundin mit denselben Schmerzen
     geben?
-    **Antwort:** Nein, wenn es ein Suchtmittel enthält. Du darfst es erwerben und besitzen, weil es dir abgegeben wurde (§ 7 Abs 2
-    SMG); weitergeben darfst du es nicht, das dürfen nur die im Gesetz genannten Stellen wie Apotheken (§§ 5 und 7). Deine
-    Freundin soll selbst zu einer Ärztin oder einem Arzt. -/
+    **Antwort:** Nein, wenn es ein Suchtmittel enthält. Du darfst es selbst haben (§ 7 Abs 2 SMG), aber nicht weitergeben
+    (§ 5 Abs 1), und das Weitergeben kann strafbar sein (bei Suchtgift § 27 Abs 1 Z 1 SMG). Schick deine Freundin zu einer
+    Ärztin oder einem Arzt: Dort und in der Apotheke bekommt sie, was zu ihr passt. -/
 theorem frage_schmerzmittel_weitergeben :
     darf ⟨2026, 12, 23⟩ (bsp .patient) .besitzen = some .erlaubt ∧
-    abgabe ⟨2026, 12, 23⟩ ⟨.patient, .andere, false, true, false, false⟩ = some false := by
+    abgabe ⟨2026, 12, 23⟩ { rezept with abgeber := .patient, empfaenger := .andere } = some .verboten ∧
+    ergebnis { handlung := .ueberlassen, menge := ⟨1, 100⟩ } = .strafbar .s27 (.freiheitsstrafeMonate 0 12) := by
   decide
 
 open SMG.Substitution in
+open SMG.Register in
 open SMG.Anzeigepflicht in
 /-- **Frage:** Ich mache eine Substitutionsbehandlung. Darf meine Ärztin das der Behörde sagen?
-    **Antwort:** Ja, sie muss den Beginn und, wenn sie es weiß, das Ende der Behörde melden (§ 8a Abs 1 SMG). An andere, die dich
-    behandeln oder betreuen, darf sie nur mit deiner ausdrücklichen Einwilligung etwas weitergeben, oder wenn es dringend um
-    deine Gesundheit geht und du nicht rechtzeitig gefragt werden kannst (Abs 2). Stützt sich ein Verdacht nur auf diese
-    Meldung, erstattet die Gesundheitsbehörde keine Strafanzeige (§ 14 Abs 3). Hilfe bei Abhängigkeit bieten auch Suchtberatungsstellen an. -/
+    **Antwort:** Ja, sie muss den Beginn und, wenn sie es weiß, das Ende melden (§ 8a Abs 1 SMG). Die Behörde meldet dich
+    an das bundesweite Substitutionsregister (§ 24b), und eine Apotheke verständigt bei Gefahr die Ärzte und die Behörde auch
+    ohne deine Einwilligung (§ 8a Abs 4). An andere, die dich behandeln oder betreuen, darf man sonst nur mit deiner
+    ausdrücklichen Einwilligung etwas weitergeben, oder wenn es dringend um deine Gesundheit geht und du nicht rechtzeitig
+    gefragt werden kannst (Abs 2). Stützt sich ein Verdacht nur auf diese Meldung, gibt es keine Strafanzeige der
+    Gesundheitsbehörde (§ 14 Abs 3). Hilfe bei Abhängigkeit bieten auch Suchtberatungsstellen an. -/
 theorem frage_substitution_meldung :
     arztmeldung ⟨2026, 12, 23⟩ .beginn false true = some ⟨true, true, false⟩ ∧
+    substitutionMelden ⟨2026, 12, 23⟩ true true = some true ∧
+    apothekenmeldung ⟨2026, 12, 23⟩ ⟨true, false, false, .ja, true⟩ = some ⟨.ja, .ja⟩ ∧
     mitteilen ⟨2026, 12, 23⟩ ⟨.arzt, .psychotherapeut, false, .nein, false⟩ = some .nichtErlaubt ∧
     pflicht ⟨2026, 12, 23⟩ { verweigerer with nurSubstitutionsmeldung := true } = some .keine := by
   decide

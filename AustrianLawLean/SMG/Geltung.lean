@@ -13,9 +13,9 @@ oder Ausdrücke wie ‚Gemeinschaft‘ und ‚Union‘ änderten, zählt das nic
 
 | Regel | heutiger Wortlaut ab | Novelle |
 |---|---|---|
-| §§ 2, 3; § 9 Abs 1 und 2; § 16; § 6 Abs 1 Z 2, Abs 3, 5 und 7 | 1. 1. 1998 | Stammfassung |
-| §§ 1, 4, 5, 6 Abs 1 Z 1, 2, 4a, 6a, 7 Abs 1, 8, 8a Abs 1 Satz 1 und 2, Abs 2 und 3, §§ 17 bis 22 | 20. 12. 2008 | BGBl. I Nr. 143/2008 |
-| § 14 Abs 1 Satz 1; § 15 Abs 5 | 20. 12. 2008 | BGBl. I Nr. 143/2008 |
+| §§ 2, 3; § 6 Abs 1 Z 2, Abs 3, 5 und 7; § 9 Abs 1 und 2; § 15 Abs 2, 4, 5 Satz 2 und 3, Abs 6; § 16 | 1. 1. 1998 | Stammfassung |
+| §§ 1, 4, 5; § 6 Abs 1 Z 1, Abs 2 und 4a; § 6a; § 7 Abs 1; § 8; § 8a Abs 1 Satz 1 und 2, Abs 2 und 3; §§ 17 bis 22 | 20. 12. 2008 | BGBl. I Nr. 143/2008 |
+| § 14 Abs 1 Satz 1; § 15 Abs 5 Satz 1 | 20. 12. 2008 | BGBl. I Nr. 143/2008 |
 | § 6 Abs 4b | 1. 1. 2011 | BGBl. I Nr. 21/2011 |
 | § 14 Abs 1 Satz 2 bis 4, Abs 2; §§ 24a, 24b Abs 1 und 2 | 1. 1. 2016 | BGBl. I Nr. 144/2015 |
 | § 8a Abs 1 Satz 3, Abs 1a, 1b, 4, 5; § 14 Abs 3 | 1. 8. 2017 | BGBl. I Nr. 116/2017 |
@@ -25,6 +25,9 @@ oder Ausdrücke wie ‚Gemeinschaft‘ und ‚Union‘ änderten, zählt das nic
 | § 9 Abs 3 | 1. 7. 2022 | BGBl. I Nr. 91/2022 |
 | § 8a Abs 1c und 1d (bis 31. 12. 2028, § 47 Abs 26) | 1. 7. 2023 | BGBl. I Nr. 70/2023 |
 | § 6 Abs 4e und 4f; § 7 Abs 1b | 1. 1. 2024 | BGBl. I Nr. 191/2023 |
+
+Eine Funktion, die mehrere Bestimmungen zusammen beantwortet, beginnt mit dem spätesten ihrer Stände (etwa `darf`: § 5
+mit § 6). §§ 2 und 3 rechnen die Hilfsfunktionen ohne Tag; die datierte Einordnung (`einordnen`) folgt §§ 1 und 4.
 
 **Annahme:** Maßgeblich ist der Tag, an dem gehandelt oder entschieden wird; die Übergangsbestimmungen der §§ 48 und 50 und
 der Art. 10 der SMG-Novelle 2002 betreffen nur das Strafrecht (Paket 2).

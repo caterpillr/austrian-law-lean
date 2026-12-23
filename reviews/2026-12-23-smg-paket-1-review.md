@@ -142,3 +142,56 @@ Kein Build, kein Gate, keine Mutation. Stichtage nur stichprobenweise an alten F
 ## Zahl je Klasse
 
 Klasse 1: 8 (B1 bis B8). Klasse 2: 7 (B9 bis B15). Klasse 3: 2 (B16, B17). Klasse 4: 5 (B18 bis B22). **Urteil: nicht reif.**
+
+## Erledigung
+
+Alle 22 Befunde am Normtext nachgeprüft; alle tragen und sind bearbeitet. Gelesen wurden dazu VwGH Ro 2024/11/0015 und 2005/11/0063, OGH 15Os7/13p,
+VfGH E1435/2023, LVwG-2-2/2026-R10, § 44 SMG vor und nach der Neufassung, BGBl. I Nr. 144/2015 und 821 BlgNR XXV. GP.
+
+| Befund | Erledigung |
+|---|---|
+| 1 | `verschwiegen`: `verpflichtet` oder `paragraf8aRegelt`, nie ‚nein‘ |
+| 2 | `befugnis`: Erzeugen und Verarbeiten der AGES ‚nicht geregelt‘; `smgAgesAnbauUndErzeugung` verbindet das mit `anbau` |
+| 3 | `Person.arzt`, `zahnarzt`, `tierarzt`, `krankenanstalt`; Abgabe durch Ärzte und Notarztdienste nach § 8, sonst ‚nicht geregelt‘ |
+| 4 | `Abgabe.zweck`; anderer Zweck verboten (Sterbeverfügungspräparat: offen) |
+| 5 | `Abgabe.bewilligt` beim Gewerbetreibenden |
+| 6 | Hersteller: Zweck der Herstellung und ‚benötigt‘ sind Voraussetzungen |
+| 7 | `bewilligungNichtAusgeschlossen` mit ‚zum Großhandel berechtigt‘ und Stichtag |
+| 8 | `befugt`: Auskünfte und Unterlagen nur, soweit erforderlich; `euUnterlagen` eigener Fall |
+| 9 | Fund hält (§ 21 bei der Neufassung des § 44 nicht geändert); Spannung und `site/fehler/smg-21-abs-1-verweis-44-abs-2.md`; das Modell folgt dem Wortlaut |
+| 10 | `einordnen`: Mohnstroh und Cannabispflanze unterliegen |
+| 11 | Abgabe an das Pflegeheim an `pflegeRegel` angeschlossen, `offen` wird durchgereicht |
+| 12 | `verfuegungMelden` |
+| 13 | Patient mit anderem Zweck: `offen`, beide Lesarten genannt; `vorschriftswidrig` dann ohne Antwort |
+| 14 | `Antrag.bundesmittelVerfuegbar` |
+| 15 | `verfuegen`: `nurMitZustimmung` oder `vonAbs4NichtBeschraenkt` |
+| 16 | `tatAus` baut die `Suchtgift.Tat` aus der Lage; `smgErlaubtNichtStrafbar` geht von `darf = erlaubt` aus. `smgAbtretungsberichtNurMitteilung` bleibt (nicht in der Modultabelle) |
+| 17 | Stichtage je mit Vortag und Tag selbst |
+| 18 | Stände in `Geltung`, Code und Bericht angeglichen (§ 9 und § 15 Abs 2, 4 bis 6 wo wortgleich ab 1998); `fiktion` und `bewilligungNichtAusgeschlossen` mit Stichtag |
+| 19 | Drei Antworten ergänzt, je ein Satz dazu |
+| 20 | `zulaessig`: ‚von § 8 nicht ausgeschlossen‘ statt ja; VwGH in den Köpfen von §§ 7 und 8 |
+| 21 | `Absatz44` mit `abs4a` und Beispiel |
+| 22 | Lesart zu den drei Monaten benannt, `letztesRezept` optional, `unterbrochenBis` erklärt |
+
+Dazu: Zusatzfrage 3 (§ 30a Abs 1 Z 39 ASVG): Datum 1. 1. 2024 in der Spannung, keine Fehlerseite.
+
+**Über die Befunde hinaus:** `Sicherung.Traeger.arzt` (Ärzte sind nach VwGH Ro 2024/11/0015 an § 9 Abs 1 gebunden; mit `sonstige` hätten sie keine
+Sicherungspflicht gehabt). `cannabisAnbauStraftatbestand` (§ 27 Abs 1 Z 2) für die Antwort zur Hanfpflanze (B19).
+
+**Umkehrschluss, alle Funktionen durchgesehen.** Geändert: `verschwiegen`, `verfuegen`, `zulaessig`, `abgabe`, `erzeugnisInverkehr` (nur ‚nach Z 2
+verboten‘ oder nicht), `bewilligungNichtAusgeschlossen`, `emailErlaubt` (‚nicht nach Abs 1d‘), `befugnis` für die AGES. Bewusst gelassen:
+`Stoff.suchtgift`, `psychotrop`, `beschraenktWieSuchtgift` (abschließende Begriffsbestimmungen), `einordnen`, `zweckZulaessig` („nur für“), `befugnis`
+im Übrigen („nur gestattet“), `pflege`, `anbau`, `tochterZulaessig` (der Text gestattet oder verbietet), `arztmeldung` und `dauerverschreibungNoetig`
+(‚keine Pflicht nach diesem Satz‘), `vidiert` (die Fiktion braucht ihre Voraussetzungen), `dsgvoRechtAusgeschlossen` (Frage ist der Ausschluss durch
+Abs 6), Meldepflichten der §§ 24a bis 24c, `sicherungspflicht`, `befugt`, `genannt`, `sicherzustellen`, `regel273` und `regel111` (leere Liste: nicht
+genannt), `bestaetigen` (hat `nichtErfasst`).
+
+**Offen.**
+
+* § 6 Abs 1 Z 1: Ob die Schranke für das Detailgeschäft nur bei Suchtgiften gilt (‚sofern es sich um Suchtgifte handelt … überdies‘), ist eine zweite
+  Lesart, die das Modell nicht führt (es wendet sie immer an).
+* `darf` der AGES zum Besitz unterscheidet nicht, ob es das selbst gewonnene Cannabis ist (§ 6a Abs 2).
+* §§ 17 bis 22 sind für den Stichtag nicht einzeln mit der Stammfassung verglichen.
+* `verify/zitate_gate.py` meldet Fehlzitate in `OeZG/Offenhaltezeiten.lean`; die Datei ist gegenüber `main` unverändert.
+
+Mutation: siehe Paketbericht.

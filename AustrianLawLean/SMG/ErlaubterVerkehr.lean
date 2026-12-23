@@ -55,6 +55,14 @@ Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Abgefragt am 23. Dezember 2026: Rechtssätze zu §§ 5, 6, 6a und 7 SMG je 0 Treffer. Volltextsuche (Justiz und VwGH, Entscheidungstexte): ‚Suchtmittelgesetz UND Anbau UND Zierpflanze‘ und ‚Cannabispflanzen UND Zierpflanze‘ je 0 Treffer; ‚Cannabispflanzen UND Zierzwecke‘ (Justiz) 0; ‚Hanfpflanzen UND Zierpflanzen‘ (Justiz) 2 Treffer, gelesen: 14Os151/04 (`ECLI:AT:OGH0002:2005:0140OS00151.04.0215.000`, zu einer früheren Fassung; der Einwand, die blütenlosen Hanfpflanzen seien Zierpflanzen gewesen, scheiterte an den Feststellungen, dass die Angeklagten den Anbau zur Cannabisgewinnung durch die Käufer zumindest in Kauf nahmen) und 15Os7/13p (`ECLI:AT:OGH0002:2013:0150OS00007.13P.0320.000`, Verkauf von Stecklingen; die Feststellung, drei Viertel der Käufer hätten zur Suchtgiftgewinnung gekauft, war nicht ausreichend begründet). Beide betreffen das Strafrecht und den Verkauf, nicht unmittelbar § 6 Abs 2. LVwG (Suchworte) ‚Suchtgift Rezept Bescheinigung Reise‘ 1 Treffer, gelesen: LVwG Vorarlberg LVwG-2-2/2026-R10 (`ECLI:AT:LVWGVO:2026:LVwG.2.2.2026.R10`, 6. November 2026): Die Sicherstellung von in Deutschland ärztlich verschriebenem Cannabiskraut war aus der damaligen Sicht rechtmäßig, weil Cannabiskraut nach der Suchtgiftverordnung nicht eingeführt oder mitgeführt werden darf. Sie zeigt, dass Reisen mit Arzneimitteln an der Verordnung hängen, die dieses Modul nicht modelliert.
 
+VwGH Ro 2024/11/0015 (26. Februar 2026, `ECLI:AT:VWGH:2026:RO2024110015.J00`): Die Apotheke gibt auch an Ärzte, auch für
+den Vorrat, nur gegen Verschreibung ab (§ 7 Abs 1); Ärzte brauchen für Erwerb und Besitz keine Bewilligung (SV § 7
+Abs 4) und sind an § 9 Abs 1 gebunden; sie dürfen suchtgifthaltige Arzneimittel verschreiben und in der Behandlung
+anwenden, die Abgabe darüber hinaus bestimmen Apotheken- und Arzneimittelrecht. VwGH 2005/11/0063 (18. Dezember 2006,
+`ECLI:AT:VWGH:2006:2005110063.X00`): Ein Hersteller, der einen psychotropen Stoff nach Art des § 6 Abs 5 an einen Arzt
+abgibt, setzt ihn verbotswidrig in Verkehr, auch wenn Ärzte ohne Bewilligung erwerben dürfen. 15Os7/13p: Die
+Schlussfolgerung, die Kunden der Hanfshops kauften überwiegend zur Suchtgiftgewinnung, war nicht zu beanstanden.
+
 ## Spannungen
 
 * **Art:** Widerspruch innerhalb einer Bestimmung (Lesart).
@@ -64,7 +72,7 @@ Abgefragt am 23. Dezember 2026: Rechtssätze zu §§ 5, 6, 6a und 7 SMG je 0 Tre
 * **Art:** Verweis ins Ungefähre.
   **Wortlaut:** § 7 Abs 1b nennt die „Richtlinien über die ökonomische Abgabe von Heilmitteln gemäß § 30a Abs. 1 Z 39ASVG“.
   **Rechtsprechung:** keine gefunden.
-  **Modell:** § 30a Abs 1 Z 39 ASVG betrifft Richtlinien über die Abgabe parallel importierter Heilmittel, Z 12 die ökonomische Verschreibweise (abgerufen im RIS am 23. Dezember 2026). Ob der Verweis die parallel importierten meint, lässt sich dem Text nicht sicher entnehmen; das Modell führt die Einhaltung der Richtlinien als Eingabe.
+  **Modell:** § 30a Abs 1 Z 39 ASVG betrifft seit 1. Jänner 2024 Richtlinien über die Abgabe parallel importierter Heilmittel, Z 12 die ökonomische Verschreibweise (abgerufen im RIS am 23. Dezember 2026). Ob der Verweis die parallel importierten meint, lässt sich dem Text nicht sicher entnehmen; das Modell führt die Einhaltung der Richtlinien als Eingabe.
 
 ## Befunde
 
@@ -76,10 +84,19 @@ Abgefragt am 23. Dezember 2026: Rechtssätze zu §§ 5, 6, 6a und 7 SMG je 0 Tre
 * **Was erlaubt ist, ist nicht „vorschriftswidrig“ nach § 27 (`smgErlaubtNichtStrafbar`).**
 * **Ausgang offen oder nicht geregelt:** Einfuhr, Ausfuhr und Beförderung sind in §§ 5 bis 7 nicht für jede Person geregelt; die Verordnungen nach § 10 bestimmen sie. Das Modell antwortet dort mit ‚nicht geregelt‘ und leitet daraus nichts ab.
 
+**Lesart:** Erwirbt oder besitzt der Patient zu einem anderen als dem in § 5 Abs 1 genannten Zweck, ist das Ergebnis
+`offen`: Entweder bindet § 5 Abs 1 auch ihn (verboten), oder § 7 Abs 2 erlaubt ihm den Besitz des Abgegebenen
+(erlaubt) (`smgPatientAndererZweckOffen`). Ein Sterbeverfügungspräparat zu einem anderen Zweck ist ebenso `offen`. § 8
+wirkt im Modell auf die Abgabe an Patienten, an den Berufsbedarf und an Pflegeeinrichtungen und auf die Abgabe durch
+Ärzte, nicht auf den Handel zwischen Betrieben und Apotheken. Die AGES darf Cannabis für Arzneimittel anbauen; zur
+Erzeugung und Verarbeitung dabei sagt das Modell ‚nicht geregelt‘.
+
 **Lesart:** § 6 Abs 3 und 4 erlauben Erwerb und Besitz auch für Schulung, Vollziehung und Ausbildung von Tieren, die § 5
 Abs 1 nicht als Zweck nennt; das Modell verlangt dort keinen Zweck des § 5 (`smgEigenerZweck`).
 
-**Annahmen:** ‚Zweck‘, ‚benötigt‘ und die Berechtigungen, Bewilligungen, Bestätigungen und die Einhaltung von Verordnungen und Richtlinien sind Eingaben. Die Befugnisse nach Abs 3 bis 4d beziehen sich auf den benötigten Teil.
+**Annahmen:** ‚Zweck‘ und die Berechtigungen, Bewilligungen, Bestätigungen und die Einhaltung von Verordnungen und
+Richtlinien sind Eingaben; ‚benötigt‘ und der Stand der Wissenschaft sind Wertungen. Die Befugnisse nach Abs 3 bis 4d
+beziehen sich auf den benötigten Teil. Die Antwort zu § 6 Abs 1 Z 1 sagt nur, ob die Bewilligung ausgeschlossen ist.
 
 ## Nicht modelliert
 
@@ -132,6 +149,14 @@ inductive Person where
   | bundesheer
   /-- § 6 Abs 4a. -/
   | notarztdienst
+  /-- § 7 Abs 1 und 2: Arzt, dem die Apotheke für den Berufsbedarf abgibt (§ 8: verschreibt, gibt ab, wendet an). -/
+  | arzt
+  /-- § 7 Abs 1 und 2: Zahnarzt (auch Dentist). -/
+  | zahnarzt
+  /-- § 7 Abs 1 und 2: Tierarzt. -/
+  | tierarzt
+  /-- § 7 Abs 1 und 2: Krankenanstalt. -/
+  | krankenanstalt
   /-- § 6 Abs 4b: Strafvollzug und Vollzug vorbeugender Maßnahmen. -/
   | strafvollzug
   /-- § 6 Abs 4c. -/
@@ -161,9 +186,9 @@ structure Lage where
   /-- Gewerbeberechtigung, Bestätigung der Aufsichtsbehörde oder Bewilligung des Bundesministers liegt vor (§ 6 Abs 1 Z 1
       und 2, Abs 5). -/
   bewilligtOderBestaetigt : Bool
-  /-- Die Suchtmittel werden für den in den Abs 3 bis 4d genannten Zweck benötigt (oder kommen in Vollziehung des Gesetzes zu,
-      Abs 3). -/
-  benoetigt : Bool
+  /-- Die Suchtmittel werden für den genannten Zweck benötigt: Abs 3 bis 4d (dort auch, was in Vollziehung des Gesetzes
+      zukommt), Abs 5 (Herstellung der Erzeugnisse), § 7 Abs 1 (Berufsbedarf). Wertung. -/
+  benoetigt : Wertung
   /-- Stoff nach § 5 Abs 2 (nicht im Anhang I des Übereinkommens 1971 enthaltenes Suchtgift oder psychotroper Stoff). -/
   stoffNachAbs2 : Bool
   deriving DecidableEq, Repr
@@ -174,6 +199,8 @@ inductive Erlaubnis where
   | verboten
   /-- §§ 5 bis 7 regeln diesen Umgang für diese Person nicht. -/
   | nichtGeregelt
+  /-- Eine Wertung ist nicht entschieden, oder zwei Lesarten des Textes gehen auseinander. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- § 5 Abs 1 und 2: zulässige Zwecke; der Abs-2-Zweck nur bei Stoffen nach Abs 2 und nur für die dort genannten Handlungen.
@@ -193,8 +220,14 @@ def beginn : Person → Datum
   | .bundesheer | .innenressort | .gebietskoerperschaft => Geltung.ab2021
   | .strafvollzug => Geltung.ab2011
   | .pflegeeinrichtung | .anstaltsapotheke => Geltung.ab2024
-  | .patient => Geltung.ab2022
+  | .patient | .arzt | .zahnarzt | .tierarzt | .krankenanstalt => Geltung.ab2022
   | _ => Geltung.ab2008
+
+/-- Eine Wertung als Erlaubnis: `ja` erlaubt, `nein` verbietet, `offen` bleibt offen. -/
+def ausWertung : Wertung → Erlaubnis
+  | .ja => .erlaubt
+  | .nein => .verboten
+  | .offen => .offen
 
 /-- Grundentscheidung ohne Zweck und Zeit: Darf die Person die Handlung (ohne Abgabe)?
 
@@ -221,12 +254,17 @@ def befugnis (l : Lage) (a : Akt) : Erlaubnis :=
   | .notarztdienst, .verarbeiten | .notarztdienst, .erwerben | .notarztdienst, .besitzen
   | .strafvollzug, .erwerben | .strafvollzug, .verarbeiten | .strafvollzug, .besitzen
   | .innenressort, .erwerben | .innenressort, .verarbeiten | .innenressort, .besitzen
-  | .gebietskoerperschaft, .erwerben | .gebietskoerperschaft, .verarbeiten | .gebietskoerperschaft, .besitzen =>
-      if l.benoetigt then .erlaubt else .verboten
+  | .gebietskoerperschaft, .erwerben | .gebietskoerperschaft, .verarbeiten | .gebietskoerperschaft, .besitzen
+  | .arzt, .erwerben | .arzt, .besitzen | .zahnarzt, .erwerben | .zahnarzt, .besitzen
+  | .tierarzt, .erwerben | .tierarzt, .besitzen | .krankenanstalt, .erwerben | .krankenanstalt, .besitzen =>
+      ausWertung l.benoetigt
   | .hersteller, .erzeugen | .hersteller, .verarbeiten | .hersteller, .erwerben | .hersteller, .besitzen
   | .hersteller, .einfuehren =>
-      if l.bewilligtOderBestaetigt && l.stoffNachAbs2 then .erlaubt else .verboten
+      if l.bewilligtOderBestaetigt && l.stoffNachAbs2 && l.zweck == .erzeugnisOhnePsychotropeWirkung then
+        ausWertung l.benoetigt
+      else .verboten
   | .ages, .besitzen => .erlaubt
+  | .ages, .erzeugen | .ages, .verarbeiten => .nichtGeregelt
   | .patient, .erwerben | .patient, .besitzen => .erlaubt
   | .pflegeeinrichtung, .erwerben | .pflegeeinrichtung, .besitzen => .nichtGeregelt
   | .oeffentlicheApotheke, _ | .anstaltsapotheke, _ => .nichtGeregelt
@@ -240,97 +278,26 @@ def eigenerZweck : Person → Bool
   | _ => false
 
 /-- Wer eine Handlung mit Suchtmitteln (nicht die Abgabe) an einem Tag vornehmen darf; `none` vor dem heutigen Wortlaut.
-    Ein unzulässiger Zweck schließt jede Erlaubnis aus (§ 5 Abs 1 „nur“), außer bei `eigenerZweck`. -/
+    Ein unzulässiger Zweck schließt jede Erlaubnis aus (§ 5 Abs 1 „nur“), außer bei `eigenerZweck`. Beim Patienten, der
+    zu einem anderen Zweck erwirbt oder besitzt, ist das Ergebnis `offen`: Entweder bindet § 5 Abs 1 auch ihn (verboten),
+    oder § 7 Abs 2 erlaubt, was ihm abgegeben wurde (erlaubt). Die Antwort beginnt mit dem Stand der Regel der Person
+    (§ 5 Abs 1 ist mitgeprüft, daher nie vor dem 20. 12. 2008). -/
 def darf (tag : Datum) (l : Lage) (a : Akt) : Option Erlaubnis :=
   Geltung.ab (beginn l.person) tag
-    (if eigenerZweck l.person || zweckZulaessig l.zweck a l.stoffNachAbs2 then befugnis l a else .verboten)
+    (if eigenerZweck l.person || zweckZulaessig l.zweck a l.stoffNachAbs2 then befugnis l a
+     else if l.person == .patient && (a == .erwerben || a == .besitzen) then .offen
+     else .verboten)
 
 /-- § 6 Abs 3 bis 4d: „insoweit“ als benötigt. Von einer Menge ist der Teil erlaubt, der benötigt wird. -/
 def insoweit (menge benoetigteMenge : Nat) : Nat := min menge benoetigteMenge
 
-/-- § 6 Abs 1 Z 1: Darf die Bewilligung erteilt werden? Für Suchtgifte nur mit Höchstmenge; wer nur zum Großhandel
-    berechtigt ist, bekommt sie nur ohne Detailgeschäft oder bei räumlich vollkommen getrenntem Detailgeschäft. -/
-def bewilligungDarfErteiltWerden (suchtgift hoechstmengeFestgesetzt nurGrosshandel detailgeschaeft raeumlichGetrennt : Bool) :
-    Bool :=
-  (!suchtgift || hoechstmengeFestgesetzt) && (!nurGrosshandel || !detailgeschaeft || raeumlichGetrennt)
-
-/-- Empfänger einer Abgabe. -/
-inductive Empfaenger where
-  | berechtigte (p : Person)
-  /-- § 7 Abs 1: Krankenanstalt, Arzt, Zahnarzt, Tierarzt oder Dentist für den Berufsbedarf. -/
-  | berufsbedarf
-  | pflegeheim
-  /-- Sterbewillige oder in der Sterbeverfügung namentlich genannte Hilfe leistende Person (§ 11 Abs 1 StVfG). -/
-  | sterbewilligeOderHilfeLeistende
-  | andere
-  deriving DecidableEq, Repr
-
-/-- Tatsachen zur Abgabe. -/
-structure Abgabe where
-  abgeber : Person
-  empfaenger : Empfaenger
-  /-- Verschreibung liegt vor. -/
-  verschreibung : Bool
-  /-- Die maßgeblichen Vorschriften (Apotheken- und Arzneimittelrecht, Verordnungen, bei Abs 1a § 11 StVfG, bei Abs 1b die
-      Richtlinien) sind eingehalten. -/
-  vorschriftenEingehalten : Bool
-  /-- Es ist ein Präparat nach § 3 Z 9 StVfG (§ 7 Abs 1a). -/
-  sterbeverfuegungsPraeparat : Bool
-  /-- Stoff nach § 5 Abs 2. -/
-  stoffNachAbs2 : Bool
-  deriving DecidableEq, Repr
-
-/-- § 6 Abs 6: an wen die Gewerbetreibenden abgeben dürfen. -/
-def grosshandelsEmpfaenger (e : Empfaenger) (stoffNachAbs2 : Bool) : Bool :=
-  match e with
-  | .berechtigte .gewerbe | .berechtigte .institut | .berechtigte .wachkoerperBehoerde | .berechtigte .bundesheer
-  | .berechtigte .notarztdienst | .berechtigte .strafvollzug | .berechtigte .innenressort
-  | .berechtigte .gebietskoerperschaft | .berechtigte .oeffentlicheApotheke | .berechtigte .anstaltsapotheke => true
-  | .berechtigte .hersteller => stoffNachAbs2
-  | _ => false
-
-/-- Die Abgabe ohne Zeit. Wer keine Befugnis hat, darf nicht abgeben (§ 5 Abs 1 „nur … nach Maßgabe dieses
-    Bundesgesetzes“).
-
-    @key p6/abs6
-    @key p6/abs7/satz1
-    @key p6/abs7/z1
-    @key p6a/abs3
-    @key p7/abs1
-    @key p7/abs1a
-    @key p7/abs1b -/
-def abgabeRegel (a : Abgabe) : Bool :=
-  match a.abgeber with
-  | .gewerbe => grosshandelsEmpfaenger a.empfaenger a.stoffNachAbs2
-  | .ages => a.empfaenger == .berechtigte .gewerbe
-  | .oeffentlicheApotheke | .anstaltsapotheke =>
-      a.vorschriftenEingehalten &&
-      (if a.sterbeverfuegungsPraeparat then
-         a.abgeber == .oeffentlicheApotheke && a.empfaenger == .sterbewilligeOderHilfeLeistende
-       else match a.empfaenger with
-        | .berechtigte .oeffentlicheApotheke | .berechtigte .anstaltsapotheke => true
-        | .berufsbedarf | .berechtigte .patient => a.verschreibung
-        | .pflegeheim => a.abgeber == .anstaltsapotheke && a.verschreibung
-        | _ => false)
-  | _ => false
-
-/-- Ab wann die Abgaberegel des Abgebers gilt: für den Großhandel § 6 Abs 6 (1. 1. 2021), Anstaltsapotheke an Pflegeheime
-    § 7 Abs 1b (1. 1. 2024), Sterbeverfügung § 7 Abs 1a (1. 1. 2022). -/
-def abgabeBeginn (a : Abgabe) : Datum :=
-  if a.abgeber == .gewerbe then Geltung.ab2021
-  else if a.empfaenger == .pflegeheim then Geltung.ab2024
-  else if a.sterbeverfuegungsPraeparat then Geltung.ab2022
-  else Geltung.ab2008
-
-/-- Darf abgegeben werden? `none` vor dem heutigen Wortlaut. -/
-def abgabe (tag : Datum) (a : Abgabe) : Option Bool := Geltung.ab (abgabeBeginn a) tag (abgabeRegel a)
-
-/-- § 6 Abs 7 Z 2: Erzeugnisse, die unter Verwendung der Suchtmittel nach Abs 5 hergestellt sind, darf der Hersteller nicht
-    in Verkehr bringen, sofern die Suchtmittel leicht wiedergewinnbar sind.
-
-    @key p6/abs7/z2 -/
-def erzeugnisInverkehr (tag : Datum) (leichtWiedergewinnbar : Wertung) : Option Wertung :=
-  Geltung.ab Geltung.ab2008 tag (Wertung.nicht leichtWiedergewinnbar)
+/-- § 6 Abs 1 Z 1: Steht der zweite Halbsatz der Bewilligung nicht entgegen? Für Suchtgifte nur mit Höchstmenge; wer zum
+    Großhandel mit Arzneimitteln berechtigt ist, nur ohne Detailgeschäft oder bei räumlich vollkommen getrenntem. `true`
+    heißt nur ‚nicht ausgeschlossen‘: Ob die Bewilligung erteilt wird, entscheidet die Behörde. -/
+def bewilligungNichtAusgeschlossen (tag : Datum)
+    (suchtgift hoechstmengeFestgesetzt zumGrosshandelBerechtigt detailgeschaeft raeumlichGetrennt : Bool) : Option Bool :=
+  Geltung.ab Geltung.ab2008 tag
+    ((!suchtgift || hoechstmengeFestgesetzt) && (!zumGrosshandelBerechtigt || !detailgeschaeft || raeumlichGetrennt))
 
 /-- Pflegeeinrichtung (§ 6 Abs 4e und 4f). -/
 structure Pflege where
@@ -359,16 +326,140 @@ def sperre (p : Pflege) : Wertung :=
   let eng := p.festgestelltKeinePruefung || (p.festgestelltVorschriftenVerletzt && p.festgestelltNichtSicher)
   if weit then .ja else if eng then .offen else .nein
 
-/-- Erwerb (`erwerb := true`) oder Besitz durch eine Pflegeeinrichtung.
+/-- § 6 Abs 4e und 4f ohne Zeit: Erwerb (`erwerb := true`) oder Besitz. -/
+def pflegeRegel (p : Pflege) (erwerb : Bool) : Wertung :=
+  if p.bevorratung && (!erwerb || p.ueberAnstaltsapotheke) && p.beaufsichtigt && p.pruefungUmfasstSuchtmittel then
+    Wertung.nicht (sperre p)
+  else .nein
+
+/-- Erwerb oder Besitz durch eine Pflegeeinrichtung.
 
     @key p6/abs4e
     @key p6/abs4f/satz1
     @key p6/abs4f/satz2 -/
 def pflege (tag : Datum) (p : Pflege) (erwerb : Bool) : Option Wertung :=
-  Geltung.ab Geltung.ab2024 tag
-    (if p.bevorratung && (!erwerb || p.ueberAnstaltsapotheke) && p.beaufsichtigt && p.pruefungUmfasstSuchtmittel then
-      Wertung.nicht (sperre p)
-    else .nein)
+  Geltung.ab Geltung.ab2024 tag (pflegeRegel p erwerb)
+
+/-- Empfänger einer Abgabe. -/
+inductive Empfaenger where
+  | berechtigte (p : Person)
+  /-- § 7 Abs 1: Krankenanstalt, Arzt, Zahnarzt, Tierarzt oder Dentist für den Berufsbedarf. -/
+  | berufsbedarf
+  /-- § 7 Abs 1b: eine Einrichtung stationärer Pflege und Betreuung mit den Tatsachen nach § 6 Abs 4e und 4f. -/
+  | pflegeheim (heim : Pflege)
+  /-- Sterbewillige oder in der Sterbeverfügung namentlich genannte Hilfe leistende Person (§ 11 Abs 1 StVfG). -/
+  | sterbewilligeOderHilfeLeistende
+  | andere
+  deriving DecidableEq, Repr
+
+/-- Tatsachen zur Abgabe. -/
+structure Abgabe where
+  abgeber : Person
+  empfaenger : Empfaenger
+  /-- Zweck der Abgabe (§ 5 Abs 1 „angeboten, überlassen oder verschafft“). -/
+  zweck : Zweck
+  /-- Die Bewilligung nach § 6 Abs 1 Z 1 liegt vor (nur beim Gewerbetreibenden erheblich). -/
+  bewilligt : Bool
+  /-- Verschreibung liegt vor. -/
+  verschreibung : Bool
+  /-- Die maßgeblichen Vorschriften (Apotheken- und Arzneimittelrecht, Verordnungen, bei Abs 1a § 11 StVfG, bei Abs 1b die
+      Richtlinien nach dem ASVG) sind eingehalten. -/
+  vorschriftenEingehalten : Bool
+  /-- § 8: nach den Erkenntnissen und Erfahrungen der Wissenschaft. Wertung. -/
+  standDerWissenschaft : Wertung
+  /-- Es ist ein Präparat nach § 3 Z 9 StVfG (§ 7 Abs 1a). -/
+  sterbeverfuegungsPraeparat : Bool
+  /-- Stoff nach § 5 Abs 2. -/
+  stoffNachAbs2 : Bool
+  deriving DecidableEq, Repr
+
+/-- § 6 Abs 6: an wen die Gewerbetreibenden abgeben dürfen. -/
+def grosshandelsEmpfaenger (e : Empfaenger) (stoffNachAbs2 : Bool) : Bool :=
+  match e with
+  | .berechtigte .gewerbe | .berechtigte .institut | .berechtigte .wachkoerperBehoerde | .berechtigte .bundesheer
+  | .berechtigte .notarztdienst | .berechtigte .strafvollzug | .berechtigte .innenressort
+  | .berechtigte .gebietskoerperschaft | .berechtigte .oeffentlicheApotheke | .berechtigte .anstaltsapotheke => true
+  | .berechtigte .hersteller => stoffNachAbs2
+  | _ => false
+
+/-- Abgabe durch die Apotheke (§ 7 Abs 1, 1a, 1b). -/
+def apothekenAbgabe (a : Abgabe) : Erlaubnis :=
+  if !a.vorschriftenEingehalten then .verboten
+  else if a.sterbeverfuegungsPraeparat then
+    (if a.abgeber == .oeffentlicheApotheke && a.empfaenger == .sterbewilligeOderHilfeLeistende then .erlaubt else .verboten)
+  else match a.empfaenger with
+    | .berechtigte .oeffentlicheApotheke | .berechtigte .anstaltsapotheke => .erlaubt
+    | .berufsbedarf | .berechtigte .patient | .berechtigte .arzt | .berechtigte .zahnarzt | .berechtigte .tierarzt
+    | .berechtigte .krankenanstalt => if a.verschreibung then ausWertung a.standDerWissenschaft else .verboten
+    | .pflegeheim heim =>
+        if a.abgeber == .anstaltsapotheke && a.verschreibung then
+          ausWertung (Wertung.und (pflegeRegel { heim with ueberAnstaltsapotheke := true } true) a.standDerWissenschaft)
+        else .verboten
+    | _ => .verboten
+
+/-- Die Abgabe ohne Zweck und Zeit. Wer keine Befugnis hat, darf nicht abgeben (§ 5 Abs 1 „nur … nach Maßgabe dieses
+    Bundesgesetzes“). Ärzte, Krankenanstalten und Notarztdienste: § 8 schließt eine Abgabe außerhalb des Standes der
+    Wissenschaft aus; ob sie sonst zulässig ist, richtet sich nach dem Apotheken- und Arzneimittelrecht (VwGH
+    Ro 2024/11/0015), das nicht modelliert ist. Der Hersteller nach Abs 5 hat keine Abgabebefugnis (VwGH 2005/11/0063).
+
+    @key p6/abs6
+    @key p6/abs7/satz1
+    @key p6/abs7/z1
+    @key p6a/abs3
+    @key p7/abs1
+    @key p7/abs1a
+    @key p7/abs1b -/
+def befugnisZurAbgabe (a : Abgabe) : Erlaubnis :=
+  match a.abgeber with
+  | .gewerbe =>
+      if a.bewilligt && grosshandelsEmpfaenger a.empfaenger a.stoffNachAbs2 then .erlaubt else .verboten
+  | .ages => if a.empfaenger == .berechtigte .gewerbe then .erlaubt else .verboten
+  | .oeffentlicheApotheke | .anstaltsapotheke => apothekenAbgabe a
+  | .arzt | .zahnarzt | .tierarzt | .krankenanstalt | .notarztdienst =>
+      (match a.standDerWissenschaft with
+       | .nein => .verboten
+       | .offen => .offen
+       | .ja => .nichtGeregelt)
+  | .bundesheer | .strafvollzug | .innenressort | .gebietskoerperschaft | .pflegeeinrichtung => .nichtGeregelt
+  | .institut | .wachkoerperBehoerde | .hersteller | .patient | .sonstige => .verboten
+
+/-- Die Abgabe mit dem Zweck (§ 5 Abs 1). Beim Sterbeverfügungspräparat zu einem anderen Zweck ist `offen`, ob die
+    besondere Regel des § 7 Abs 1a dem § 5 Abs 1 vorgeht. -/
+def abgabeRegel (a : Abgabe) : Erlaubnis :=
+  if zweckZulaessig a.zweck .abgeben a.stoffNachAbs2 then befugnisZurAbgabe a
+  else if a.sterbeverfuegungsPraeparat && befugnisZurAbgabe a == .erlaubt then .offen
+  else .verboten
+
+/-- Ab wann die Abgaberegel gilt: für den Großhandel § 6 Abs 6 (1. 1. 2021), Sterbeverfügung § 7 Abs 1a (1. 1. 2022),
+    Abgabe an Pflegeheime § 7 Abs 1b (1. 1. 2024), sonst 20. 12. 2008. -/
+def abgabeBeginn (a : Abgabe) : Datum :=
+  if a.abgeber == .gewerbe then Geltung.ab2021
+  else if a.sterbeverfuegungsPraeparat then Geltung.ab2022
+  else match a.empfaenger with
+    | .pflegeheim _ => Geltung.ab2024
+    | _ => Geltung.ab2008
+
+/-- Darf abgegeben werden? `none` vor dem heutigen Wortlaut. -/
+def abgabe (tag : Datum) (a : Abgabe) : Option Erlaubnis := Geltung.ab (abgabeBeginn a) tag (abgabeRegel a)
+
+/-- § 6 Abs 7 Z 2 zu einem Erzeugnis. -/
+inductive Inverkehr where
+  | verbotenNachZ2
+  /-- Z 2 verbietet es nicht; andere Vorschriften bleiben unberührt (§ 5 Abs 2 Satz 2). -/
+  | nichtNachZ2Verboten
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 6 Abs 7 Z 2: Erzeugnisse, die unter Verwendung der Suchtmittel nach Abs 5 hergestellt sind, darf der Hersteller nicht
+    in Verkehr bringen, sofern die Suchtmittel leicht wiedergewinnbar sind.
+
+    @key p6/abs7/z2 -/
+def erzeugnisInverkehr (tag : Datum) (leichtWiedergewinnbar : Wertung) : Option Inverkehr :=
+  Geltung.ab Geltung.ab1998 tag
+    (match leichtWiedergewinnbar with
+     | .ja => .verbotenNachZ2
+     | .nein => .nichtNachZ2Verboten
+     | .offen => .offen)
 
 /-- Ergebnis zum Anbau (§ 6 Abs 2). -/
 inductive Anbau where
@@ -398,6 +489,14 @@ def anbau (tag : Datum) (p : Person) (zurGewinnung : Wertung) (cannabisArzneimit
        if (p == .institut && wissenschaftlich) || (p == .ages && cannabisArzneimittel) then .ausgenommen
        else .verboten)
 
+/-- § 27 Abs 1 Z 2 SMG zum Ergebnis des Anbaus einer Cannabispflanze: Ist der Anbau nach § 6 Abs 2 verboten (also
+    vorschriftswidrig und zum Zweck der Suchtgiftgewinnung), ist der Straftatbestand erfüllt. Rücktritt, Schuld und
+    Strafe rechnet die Funktion nicht. -/
+def cannabisAnbauStraftatbestand : Anbau → Wertung
+  | .verboten => .ja
+  | .ausgenommen | .nichtVomVerbotErfasst => .nein
+  | .offen => .offen
+
 /-- § 6a Abs 1 Satz 1: Eine Tochtergesellschaft darf anbauen, wenn die AGES GmbH mindestens 75 % der Geschäftsanteile hält.
     Die weiteren möglichen Gesellschafter nennt Satz 2 mit „können ferner“.
 
@@ -413,10 +512,33 @@ def tochterZulaessig (tag : Datum) (agesAnteilProzent : Nat) : Option Bool :=
 def vorschriftswidrig : Erlaubnis → Option Bool
   | .erlaubt => some false
   | .verboten => some true
-  | .nichtGeregelt => none
+  | .nichtGeregelt | .offen => none
 
-/-- Ausgangspunkt der Beispiele: eine beliebige Person ohne Bewilligung, medizinischer Zweck. -/
-def bsp (p : Person) : Lage := ⟨p, .medizinisch, false, false, false⟩
+/-- Die Handlungen der §§ 5 bis 7, die § 27 Abs 1 Z 1 SMG mit demselben Wort nennt. Verarbeiten und Umwandeln nennt er
+    nicht; die Abgabe entscheidet `abgabe`. -/
+def suchtgiftHandlung : Akt → Option Suchtgift.Handlung
+  | .erwerben => some .erwerben
+  | .besitzen => some .besitzen
+  | .erzeugen => some .erzeugen
+  | .befoerdern => some .befoerdern
+  | .einfuehren => some .einfuehren
+  | .ausfuehren => some .ausfuehren
+  | .verarbeiten | .umwandeln | .abgeben => none
+
+/-- Die Tat nach § 27, die sich aus der Lage ergibt: Handlung und „vorschriftswidrig“ kommen aus den §§ 5 bis 7, Menge und
+    Umstände aus `basis`. `none`, wenn § 27 die Handlung nicht nennt oder §§ 5 bis 7 nichts entscheiden. Dass der Stoff
+    ein Suchtgift ist, setzt die Funktion voraus. -/
+def tatAus (tag : Datum) (l : Lage) (a : Akt) (basis : Suchtgift.Tat) : Option Suchtgift.Tat :=
+  match suchtgiftHandlung a, (darf tag l a).bind vorschriftswidrig with
+  | some h, some v => some { basis with handlung := h, vorschriftswidrig := v }
+  | _, _ => none
+
+/-- Ausgangspunkt der Beispiele: eine beliebige Person ohne Bewilligung, medizinischer Zweck, nichts benötigt. -/
+def bsp (p : Person) : Lage := ⟨p, .medizinisch, false, .nein, false⟩
+
+/-- Abgabe einer öffentlichen Apotheke an eine Patientin mit allem, was die Regel verlangt. -/
+def rezept : Abgabe :=
+  ⟨.oeffentlicheApotheke, .berechtigte .patient, .medizinisch, false, true, true, .ja, false, false⟩
 
 def heute : Datum := ⟨2026, 12, 23⟩
 
@@ -435,57 +557,84 @@ theorem smgBewilligungNoetig :
       = List.replicate 2
           (List.replicate 5 (some .verboten, some .erlaubt) ++ [(some .nichtGeregelt, some .nichtGeregelt)]) := by decide
 
-/-- § 6 Abs 3 bis 4d: Erwerb und Besitz nur, soweit benötigt; Verarbeitung nicht für die Wachkörper; Erzeugung niemandem. -/
+/-- § 6 Abs 3 bis 4d: Erwerb und Besitz nur, soweit benötigt; Verarbeitung nicht für die Wachkörper; Erzeugung niemandem;
+    ist offen, ob benötigt wird, bleibt auch das Ergebnis offen. -/
 theorem smgSoweitBenoetigt :
     ([Person.wachkoerperBehoerde, .bundesheer, .notarztdienst, .strafvollzug, .innenressort, .gebietskoerperschaft].map
         fun p => [Akt.erwerben, .besitzen, .verarbeiten, .erzeugen].map fun a =>
-          (darf heute (bsp p) a, darf heute { bsp p with benoetigt := true } a))
+          (darf heute (bsp p) a, darf heute { bsp p with benoetigt := .ja } a))
       = [(some .verboten, some .erlaubt), (some .verboten, some .erlaubt), (some .verboten, some .verboten),
           (some .verboten, some .verboten)]
         :: List.replicate 5 [(some .verboten, some .erlaubt), (some .verboten, some .erlaubt),
-            (some .verboten, some .erlaubt), (some .verboten, some .verboten)] := by decide
+            (some .verboten, some .erlaubt), (some .verboten, some .verboten)]
+      ∧ darf heute { bsp .strafvollzug with benoetigt := .offen } .besitzen = some .offen := by decide
+
+/-- § 7 Abs 1 und 2: Ärzte, Zahn- und Tierärzte und Krankenanstalten erwerben und besitzen für den Berufsbedarf; erzeugen
+    dürfen sie nicht. -/
+theorem smgAerzteBerufsbedarf :
+    ([Person.arzt, .zahnarzt, .tierarzt, .krankenanstalt].map fun p =>
+        (darf heute (bsp p) .besitzen, darf heute { bsp p with benoetigt := .ja } .erwerben,
+          darf heute { bsp p with benoetigt := .ja } .besitzen, darf heute { bsp p with benoetigt := .ja } .erzeugen))
+      = List.replicate 4 (some .verboten, some .erlaubt, some .erlaubt, some .verboten) := by decide
 
 /-- Der „insoweit“-Teil ist höchstens die benötigte Menge und höchstens die Menge selbst. -/
 theorem smgInsoweitDeckel : insoweit 10 4 = 4 ∧ insoweit 3 4 = 3 := by decide
 
-/-- § 6 Abs 5: nur mit Bewilligung, nur Stoffe nach § 5 Abs 2. -/
+/-- § 6 Abs 5: nur mit Bewilligung, nur Stoffe nach § 5 Abs 2, nur zur Herstellung solcher Erzeugnisse und soweit
+    benötigt. -/
 theorem smgHersteller :
-    let l : Lage := ⟨.hersteller, .erzeugnisOhnePsychotropeWirkung, true, false, true⟩
+    let l : Lage := ⟨.hersteller, .erzeugnisOhnePsychotropeWirkung, true, .ja, true⟩
     [Akt.erwerben, .besitzen, .erzeugen, .verarbeiten, .einfuehren, .ausfuehren].map (darf heute l)
         = List.replicate 5 (some .erlaubt) ++ [some .verboten]
       ∧ darf heute { l with bewilligtOderBestaetigt := false } .erwerben = some .verboten
       ∧ darf heute { l with stoffNachAbs2 := false } .erwerben = some .verboten
-      ∧ darf heute { l with zweck := .medizinisch, stoffNachAbs2 := false } .erwerben = some .verboten
-      ∧ darf heute { l with zweck := .medizinisch } .erwerben = some .erlaubt := by decide
+      ∧ darf heute { l with zweck := .medizinisch } .erwerben = some .verboten
+      ∧ darf heute { l with benoetigt := .nein } .erwerben = some .verboten
+      ∧ darf heute { l with benoetigt := .offen } .erwerben = some .offen := by decide
 
-/-- § 5 Abs 1: Ein anderer Zweck schließt jede Erlaubnis aus; die vier Zwecke reichen; der Abs-2-Zweck gilt nur für
-    Stoffe nach Abs 2 und nicht für die Ausfuhr, die Abgabe oder die Umwandlung. -/
+/-- § 5 Abs 1: Ein anderer Zweck schließt die Erlaubnis aus; die vier Zwecke reichen; der Abs-2-Zweck gilt nur für Stoffe
+    nach Abs 2 und nicht für die Ausfuhr, die Abgabe oder die Umwandlung. -/
 theorem smgZweck :
     ([Zweck.medizinisch, .zahnmedizinisch, .veterinaermedizinisch, .wissenschaftlich].map fun z =>
         darf heute { bsp .patient with zweck := z } .besitzen) = List.replicate 4 (some .erlaubt)
-      ∧ darf heute { bsp .patient with zweck := .anderer } .besitzen = some .verboten
+      ∧ darf heute { bsp .gewerbe with zweck := .anderer, bewilligtOderBestaetigt := true } .besitzen = some .verboten
       ∧ ([Akt.erwerben, .besitzen, .erzeugen, .verarbeiten, .befoerdern, .einfuehren, .ausfuehren, .abgeben, .umwandeln].map
           fun a => zweckZulaessig .erzeugnisOhnePsychotropeWirkung a true)
         = [true, true, true, true, true, true, false, false, false]
       ∧ zweckZulaessig .erzeugnisOhnePsychotropeWirkung .erwerben false = false := by decide
 
+/-- Besitzt der Patient zu einem anderen Zweck, bleibt das Ergebnis offen (zwei Lesarten) und damit auch, ob die Tat
+    „vorschriftswidrig“ ist; andere Handlungen sind ihm verboten. -/
+theorem smgPatientAndererZweckOffen :
+    darf heute { bsp .patient with zweck := .anderer } .besitzen = some .offen
+      ∧ darf heute { bsp .patient with zweck := .anderer } .erwerben = some .offen
+      ∧ darf heute { bsp .patient with zweck := .anderer } .erzeugen = some .verboten
+      ∧ vorschriftswidrig .offen = none := by decide
+
 /-- § 6 Abs 3 und 4: Der eigene Zweck (etwa Schulung) schadet Wachkörpern und Bundesheer nicht; anderen schadet ein anderer
     Zweck. -/
 theorem smgEigenerZweck :
     ([Person.wachkoerperBehoerde, .bundesheer, .notarztdienst, .strafvollzug].map fun p =>
-        darf heute { bsp p with zweck := .anderer, benoetigt := true } .besitzen)
+        darf heute { bsp p with zweck := .anderer, benoetigt := .ja } .besitzen)
       = [some .erlaubt, some .erlaubt, some .verboten, some .verboten] := by decide
 
-/-- § 7 Abs 2: Der Patient darf erwerben und besitzen; weitergeben darf er nicht. -/
+/-- § 7 Abs 2: Der Patient darf erwerben und besitzen; weitergeben darf er nicht, zu welchem Zweck auch immer. -/
 theorem smgPatientNichtWeitergeben :
     darf heute (bsp .patient) .erwerben = some .erlaubt ∧ darf heute (bsp .patient) .besitzen = some .erlaubt
       ∧ darf heute (bsp .patient) .erzeugen = some .verboten
-      ∧ abgabe heute ⟨.patient, .andere, true, true, false, false⟩ = some false
-      ∧ abgabe heute ⟨.patient, .berechtigte .patient, true, true, false, false⟩ = some false := by decide
+      ∧ abgabe heute { rezept with abgeber := .patient, empfaenger := .andere } = some .verboten
+      ∧ abgabe heute { rezept with abgeber := .patient } = some .verboten := by decide
 
-/-- § 6a Abs 2: Die AGES darf ihr gewonnenes Cannabis besitzen. -/
+/-- § 6a Abs 1 und 2: Die AGES darf ihr Cannabis besitzen; den Erwerb erlauben die Bestimmungen nicht. -/
 theorem smgAgesBesitz :
     darf heute (bsp .ages) .besitzen = some .erlaubt ∧ darf heute (bsp .ages) .erwerben = some .verboten := by decide
+
+/-- § 6a Abs 1 mit § 2 Abs 1: Wo der Anbau für Arzneimittel ausgenommen ist, sagt `darf` zur Erzeugung und Verarbeitung
+    nicht ‚verboten‘. -/
+theorem smgAgesAnbauUndErzeugung :
+    anbau heute .ages .ja true false = some .ausgenommen
+      ∧ darf heute (bsp .ages) .erzeugen = some .nichtGeregelt
+      ∧ darf heute (bsp .ages) .verarbeiten = some .nichtGeregelt := by decide
 
 /-- § 6 Abs 4e und 4f, § 7: Für Pflegeeinrichtungen und Apotheken gibt `befugnis` keine Antwort (eigene Regeln). -/
 theorem smgEigeneRegeln :
@@ -495,80 +644,137 @@ theorem smgEigeneRegeln :
       ∧ darf heute (bsp .oeffentlicheApotheke) .erwerben = some .nichtGeregelt
       ∧ darf heute (bsp .anstaltsapotheke) .besitzen = some .nichtGeregelt := by decide
 
-/-- § 6 Abs 6: die Empfänger des Großhandels. -/
+/-- § 6 Abs 6: die Empfänger des Großhandels; Ärzte gehören nicht dazu. -/
 theorem smgGrosshandelEmpfaenger :
     ([Person.gewerbe, .institut, .wachkoerperBehoerde, .bundesheer, .notarztdienst, .strafvollzug, .innenressort,
         .gebietskoerperschaft, .pflegeeinrichtung, .hersteller, .ages, .oeffentlicheApotheke, .anstaltsapotheke,
         .patient, .sonstige].map fun p => grosshandelsEmpfaenger (.berechtigte p) false)
       = [true, true, true, true, true, true, true, true, false, false, false, true, true, false, false]
+      ∧ [Person.arzt, .zahnarzt, .tierarzt, .krankenanstalt].map (fun p => grosshandelsEmpfaenger (.berechtigte p) true)
+        = [false, false, false, false]
       ∧ grosshandelsEmpfaenger (.berechtigte .hersteller) true = true
-      ∧ grosshandelsEmpfaenger .pflegeheim true = false ∧ grosshandelsEmpfaenger .berufsbedarf true = false
-      ∧ grosshandelsEmpfaenger .andere true = false := by decide
-
-/-- § 6 Abs 6 nennt Pflegeeinrichtungen nicht. -/
-theorem smgGrosshandelNichtAnPflege :
-    abgabe heute ⟨.gewerbe, .pflegeheim, true, true, false, false⟩ = some false
-      ∧ abgabe heute ⟨.gewerbe, .berechtigte .oeffentlicheApotheke, false, false, false, false⟩ = some true := by decide
-
-/-- § 7 Abs 1: an Apotheken ohne, an Berufsbedarf und Patienten nur mit Verschreibung; nie an Sonstige; nur bei eingehaltenen
-    Vorschriften. -/
-theorem smgApothekenAbgabe :
-    let a (e : Empfaenger) (v r : Bool) : Abgabe := ⟨.oeffentlicheApotheke, e, v, r, false, false⟩
-    ([Empfaenger.berechtigte .oeffentlicheApotheke, .berechtigte .anstaltsapotheke, .berufsbedarf, .berechtigte .patient,
-        .pflegeheim, .andere].map fun e => (abgabeRegel (a e false true), abgabeRegel (a e true true),
-          abgabeRegel (a e true false)))
-      = [(true, true, false), (true, true, false), (false, true, false), (false, true, false), (false, false, false),
-         (false, false, false)]
-      ∧ abgabeRegel ⟨.anstaltsapotheke, .pflegeheim, true, true, false, false⟩ = true
-      ∧ abgabeRegel ⟨.anstaltsapotheke, .pflegeheim, false, true, false, false⟩ = false := by decide
-
-/-- § 7 Abs 1a mit § 11 Abs 1 StVfG: Sterbeverfügungspräparate gibt nur eine öffentliche Apotheke ab, und zwar an die
-    sterbewillige oder die genannte Hilfe leistende Person, nach Maßgabe des § 11 StVfG (Eingabe). -/
-theorem smgSterbeverfuegung :
-    abgabeRegel ⟨.oeffentlicheApotheke, .sterbewilligeOderHilfeLeistende, false, true, true, false⟩ = true
-      ∧ abgabeRegel ⟨.anstaltsapotheke, .sterbewilligeOderHilfeLeistende, false, true, true, false⟩ = false
-      ∧ abgabeRegel ⟨.oeffentlicheApotheke, .berechtigte .patient, false, true, true, false⟩ = false
-      ∧ abgabeRegel ⟨.oeffentlicheApotheke, .berechtigte .oeffentlicheApotheke, false, true, true, false⟩ = false
-      ∧ abgabeRegel ⟨.oeffentlicheApotheke, .sterbewilligeOderHilfeLeistende, false, false, true, false⟩ = false := by decide
-
-/-- § 6a Abs 3: Die AGES darf nur an Gewerbetreibende abgeben. -/
-theorem smgAgesAbgabe :
-    abgabeRegel ⟨.ages, .berechtigte .gewerbe, false, false, false, false⟩ = true
-      ∧ abgabeRegel ⟨.ages, .berechtigte .oeffentlicheApotheke, true, true, false, false⟩ = false := by decide
-
-/-- Stichtage der Abgabe und der Befugnisse. -/
-theorem smgVerkehrStichtage :
-    abgabe ⟨2020, 12, 31⟩ ⟨.gewerbe, .berechtigte .institut, false, false, false, false⟩ = none
-      ∧ abgabe ⟨2021, 1, 1⟩ ⟨.gewerbe, .berechtigte .institut, false, false, false, false⟩ = some true
-      ∧ abgabe ⟨2023, 12, 31⟩ ⟨.anstaltsapotheke, .pflegeheim, true, true, false, false⟩ = none
-      ∧ abgabe ⟨2021, 12, 31⟩ ⟨.oeffentlicheApotheke, .sterbewilligeOderHilfeLeistende, false, true, true, false⟩ = none
-      ∧ abgabe ⟨2008, 12, 19⟩ ⟨.oeffentlicheApotheke, .berechtigte .patient, true, true, false, false⟩ = none
-      ∧ darf ⟨2008, 12, 19⟩ (bsp .sonstige) .besitzen = none
-      ∧ darf ⟨2010, 12, 31⟩ (bsp .strafvollzug) .besitzen = none
-      ∧ darf ⟨2011, 1, 1⟩ (bsp .strafvollzug) .besitzen = some .verboten
-      ∧ darf ⟨2020, 12, 31⟩ (bsp .bundesheer) .besitzen = none
-      ∧ darf ⟨2023, 12, 31⟩ (bsp .pflegeeinrichtung) .erwerben = none
-      ∧ darf ⟨2021, 12, 31⟩ (bsp .patient) .besitzen = none
-      ∧ darf ⟨2020, 12, 31⟩ (bsp .innenressort) .besitzen = none
-      ∧ darf ⟨2020, 12, 31⟩ (bsp .gebietskoerperschaft) .besitzen = none
-      ∧ darf ⟨2023, 12, 31⟩ (bsp .anstaltsapotheke) .besitzen = none := by decide
-
-/-- § 6 Abs 1 Z 1: Voraussetzungen der Bewilligung. -/
-theorem smgBewilligungsVoraussetzungen :
-    bewilligungDarfErteiltWerden true false false false false = false
-      ∧ bewilligungDarfErteiltWerden true true false false false = true
-      ∧ bewilligungDarfErteiltWerden false false false false false = true
-      ∧ bewilligungDarfErteiltWerden false false true true false = false
-      ∧ bewilligungDarfErteiltWerden false false true false false = true
-      ∧ bewilligungDarfErteiltWerden false false true true true = true := by decide
-
-/-- § 6 Abs 7 Z 2: Sind die Suchtmittel leicht wiedergewinnbar, ist das Inverkehrsetzen nicht erlaubt. -/
-theorem smgErzeugnisRueckgewinnung :
-    erzeugnisInverkehr heute .ja = some .nein ∧ erzeugnisInverkehr heute .nein = some .ja
-      ∧ erzeugnisInverkehr heute .offen = some .offen ∧ erzeugnisInverkehr ⟨2008, 12, 19⟩ .ja = none := by decide
+      ∧ grosshandelsEmpfaenger .berufsbedarf true = false ∧ grosshandelsEmpfaenger .andere true = false := by decide
 
 /-- Eine Pflegeeinrichtung, die alle Voraussetzungen erfüllt, ohne Feststellung. -/
 def heim : Pflege := ⟨true, true, true, true, false, false, false⟩
+
+/-- § 6 Abs 6 mit Abs 1 Z 1: nur mit Bewilligung; Pflegeeinrichtungen nennt Abs 6 nicht. -/
+theorem smgGrosshandelNichtAnPflege :
+    let g : Abgabe := ⟨.gewerbe, .berechtigte .oeffentlicheApotheke, .medizinisch, true, false, false, .nein, false, false⟩
+    abgabe heute g = some .erlaubt
+      ∧ abgabe heute { g with bewilligt := false } = some .verboten
+      ∧ abgabe heute { g with empfaenger := .pflegeheim heim } = some .verboten
+      ∧ abgabe heute { g with empfaenger := .berechtigte .arzt } = some .verboten := by decide
+
+/-- § 5 Abs 1: Eine Abgabe zu einem anderen Zweck ist verboten, gleich wer abgibt. -/
+theorem smgAbgabeZweck :
+    ([Person.oeffentlicheApotheke, .anstaltsapotheke, .gewerbe, .ages, .arzt, .notarztdienst, .bundesheer].map fun p =>
+        abgabe heute { rezept with abgeber := p, zweck := .anderer, bewilligt := true })
+      = List.replicate 7 (some .verboten)
+      ∧ abgabeRegel { rezept with zweck := .erzeugnisOhnePsychotropeWirkung, stoffNachAbs2 := true } = .verboten := by decide
+
+/-- § 7 Abs 1: an Apotheken ohne, an Berufsbedarf und Patienten nur mit Verschreibung; nie an Sonstige; nur bei eingehaltenen
+    Vorschriften; § 8 wirkt auf die Abgabe an Patienten und Berufsbedarf. -/
+theorem smgApothekenAbgabe :
+    let a (e : Empfaenger) (v r : Bool) : Abgabe := { rezept with empfaenger := e, verschreibung := v,
+                                                                  vorschriftenEingehalten := r }
+    ([Empfaenger.berechtigte .oeffentlicheApotheke, .berechtigte .anstaltsapotheke, .berufsbedarf, .berechtigte .arzt,
+        .berechtigte .patient, .andere].map fun e => (abgabeRegel (a e false true), abgabeRegel (a e true true),
+          abgabeRegel (a e true false)))
+      = [(.erlaubt, .erlaubt, .verboten), (.erlaubt, .erlaubt, .verboten), (.verboten, .erlaubt, .verboten),
+         (.verboten, .erlaubt, .verboten), (.verboten, .erlaubt, .verboten), (.verboten, .verboten, .verboten)]
+      ∧ abgabeRegel { rezept with standDerWissenschaft := .nein } = .verboten
+      ∧ abgabeRegel { rezept with standDerWissenschaft := .offen } = .offen := by decide
+
+/-- § 7 Abs 1b mit § 6 Abs 4e und 4f: nur die Anstaltsapotheke, nur gegen Verschreibung, und nur, wenn die Einrichtung
+    erwerben darf; ist dort `offen`, bleibt auch die Abgabe offen. -/
+theorem smgAbgabeAnPflege :
+    let p (h : Pflege) : Abgabe := { rezept with abgeber := .anstaltsapotheke, empfaenger := .pflegeheim h }
+    abgabe heute (p heim) = some .erlaubt
+      ∧ abgabe heute (p { heim with ueberAnstaltsapotheke := false }) = some .erlaubt
+      ∧ abgabe heute { p heim with abgeber := .oeffentlicheApotheke } = some .verboten
+      ∧ abgabe heute { p heim with verschreibung := false } = some .verboten
+      ∧ abgabe heute (p { heim with beaufsichtigt := false }) = some .verboten
+      ∧ abgabe heute (p { heim with bevorratung := false }) = some .verboten
+      ∧ abgabe heute (p { heim with festgestelltKeinePruefung := true }) = some .offen
+      ∧ abgabe heute (p { heim with festgestelltKeinePruefung := true, festgestelltNichtSicher := true })
+        = some .verboten := by decide
+
+/-- § 8 und VwGH Ro 2024/11/0015: Ärzte, Krankenanstalten und Notarztdienste sind nicht verboten, aber auch nicht ohne
+    Weiteres erlaubt; die übrigen Stellen ohne Regel sind nicht geregelt; Institute, Wachkörper und Hersteller haben keine
+    Abgabebefugnis. -/
+theorem smgAbgabeOhneEigeneRegel :
+    ([Person.arzt, .zahnarzt, .tierarzt, .krankenanstalt, .notarztdienst].map fun p =>
+        [Wertung.ja, .offen, .nein].map fun w =>
+          abgabe heute { rezept with abgeber := p, standDerWissenschaft := w })
+      = List.replicate 5 [some .nichtGeregelt, some .offen, some .verboten]
+      ∧ ([Person.bundesheer, .strafvollzug, .innenressort, .gebietskoerperschaft, .pflegeeinrichtung].map fun p =>
+          abgabe heute { rezept with abgeber := p }) = List.replicate 5 (some .nichtGeregelt)
+      ∧ ([Person.institut, .wachkoerperBehoerde, .hersteller, .patient, .sonstige].map fun p =>
+          abgabe heute { rezept with abgeber := p }) = List.replicate 5 (some .verboten) := by decide
+
+/-- § 7 Abs 1a mit § 11 Abs 1 StVfG: Sterbeverfügungspräparate gibt nur eine öffentliche Apotheke an die sterbewillige oder
+    genannte Hilfe leistende Person ab; bei einem anderen Zweck ist offen, ob § 5 Abs 1 entgegensteht. -/
+theorem smgSterbeverfuegung :
+    let s : Abgabe := { rezept with empfaenger := .sterbewilligeOderHilfeLeistende, verschreibung := false,
+                                    sterbeverfuegungsPraeparat := true }
+    abgabeRegel s = .erlaubt
+      ∧ abgabeRegel { s with zweck := .anderer } = .offen
+      ∧ abgabeRegel { s with abgeber := .anstaltsapotheke } = .verboten
+      ∧ abgabeRegel { s with abgeber := .anstaltsapotheke, zweck := .anderer } = .verboten
+      ∧ abgabeRegel { s with empfaenger := .berechtigte .patient } = .verboten
+      ∧ abgabeRegel { s with vorschriftenEingehalten := false } = .verboten := by decide
+
+/-- § 6a Abs 3: Die AGES darf nur an Gewerbetreibende abgeben. -/
+theorem smgAgesAbgabe :
+    abgabeRegel { rezept with abgeber := .ages, empfaenger := .berechtigte .gewerbe } = .erlaubt
+      ∧ abgabeRegel { rezept with abgeber := .ages, empfaenger := .berechtigte .oeffentlicheApotheke } = .verboten := by
+  decide
+
+/-- Stichtage der Abgabe: jeweils der Tag davor und der Tag selbst. -/
+theorem smgAbgabeStichtage :
+    let g : Abgabe := ⟨.gewerbe, .berechtigte .institut, .medizinisch, true, false, false, .nein, false, false⟩
+    let pf : Abgabe := { rezept with abgeber := .anstaltsapotheke, empfaenger := .pflegeheim heim }
+    let sv : Abgabe := { rezept with empfaenger := .sterbewilligeOderHilfeLeistende, sterbeverfuegungsPraeparat := true }
+    abgabe ⟨2020, 12, 31⟩ g = none ∧ abgabe ⟨2021, 1, 1⟩ g = some .erlaubt
+      ∧ abgabe ⟨2021, 12, 31⟩ sv = none ∧ abgabe ⟨2022, 1, 1⟩ sv = some .erlaubt
+      ∧ abgabe ⟨2023, 12, 31⟩ pf = none ∧ abgabe ⟨2024, 1, 1⟩ pf = some .erlaubt
+      ∧ abgabe ⟨2008, 12, 19⟩ rezept = none ∧ abgabe ⟨2008, 12, 20⟩ rezept = some .erlaubt := by decide
+
+/-- Stichtage der Befugnisse: jeweils der Tag davor und der Tag selbst. -/
+theorem smgVerkehrStichtage :
+    darf ⟨2008, 12, 19⟩ (bsp .sonstige) .besitzen = none ∧ darf ⟨2008, 12, 20⟩ (bsp .sonstige) .besitzen = some .verboten
+      ∧ darf ⟨2010, 12, 31⟩ (bsp .strafvollzug) .besitzen = none
+      ∧ darf ⟨2011, 1, 1⟩ (bsp .strafvollzug) .besitzen = some .verboten
+      ∧ ([Person.bundesheer, .innenressort, .gebietskoerperschaft].map fun p =>
+          (darf ⟨2020, 12, 31⟩ (bsp p) .besitzen, darf ⟨2021, 1, 1⟩ (bsp p) .besitzen))
+        = List.replicate 3 (none, some .verboten)
+      ∧ ([Person.patient, .arzt, .zahnarzt, .tierarzt, .krankenanstalt].map fun p =>
+          darf ⟨2021, 12, 31⟩ (bsp p) .besitzen) = List.replicate 5 none
+      ∧ darf ⟨2022, 1, 1⟩ (bsp .patient) .besitzen = some .erlaubt
+      ∧ darf ⟨2022, 1, 1⟩ (bsp .arzt) .besitzen = some .verboten
+      ∧ ([Person.pflegeeinrichtung, .anstaltsapotheke].map fun p =>
+          (darf ⟨2023, 12, 31⟩ (bsp p) .besitzen, darf ⟨2024, 1, 1⟩ (bsp p) .besitzen))
+        = List.replicate 2 (none, some .nichtGeregelt) := by decide
+
+/-- § 6 Abs 1 Z 1: jede Voraussetzung. -/
+theorem smgBewilligungsVoraussetzungen :
+    bewilligungNichtAusgeschlossen heute true false false false false = some false
+      ∧ bewilligungNichtAusgeschlossen heute true true false false false = some true
+      ∧ bewilligungNichtAusgeschlossen heute false false false false false = some true
+      ∧ bewilligungNichtAusgeschlossen heute false false true true false = some false
+      ∧ bewilligungNichtAusgeschlossen heute false false true false false = some true
+      ∧ bewilligungNichtAusgeschlossen heute false false true true true = some true
+      ∧ bewilligungNichtAusgeschlossen heute false false false true false = some true
+      ∧ bewilligungNichtAusgeschlossen ⟨2008, 12, 19⟩ false false false false false = none
+      ∧ bewilligungNichtAusgeschlossen ⟨2008, 12, 20⟩ false false false false false = some true := by decide
+
+/-- § 6 Abs 7 Z 2: Sind die Suchtmittel leicht wiedergewinnbar, ist das Inverkehrsetzen verboten; sonst verbietet Z 2 es
+    nicht (mehr sagt er nicht). -/
+theorem smgErzeugnisRueckgewinnung :
+    erzeugnisInverkehr heute .ja = some .verbotenNachZ2 ∧ erzeugnisInverkehr heute .nein = some .nichtNachZ2Verboten
+      ∧ erzeugnisInverkehr heute .offen = some .offen ∧ erzeugnisInverkehr ⟨1997, 12, 31⟩ .ja = none
+      ∧ erzeugnisInverkehr ⟨1998, 1, 1⟩ .ja = some .verbotenNachZ2 := by decide
 
 /-- § 6 Abs 4e und 4f Satz 1 und 2: jede Voraussetzung einzeln; der Weg über die Anstaltsapotheke nur beim Erwerb. -/
 theorem smgPflegeVoraussetzungen :
@@ -605,21 +811,53 @@ theorem smgAnbauZierzweckNichtVomVerbot :
     anbau heute .sonstige .nein false false = some .nichtVomVerbotErfasst
       ∧ anbau heute .sonstige .offen false false = some .offen := by decide
 
+/-- § 27 Abs 1 Z 2: nur der verbotene Anbau ist Tatbestand. -/
+theorem smgCannabisAnbauStrafbar :
+    [Anbau.verboten, .ausgenommen, .nichtVomVerbotErfasst, .offen].map cannabisAnbauStraftatbestand
+      = [.ja, .nein, .nein, .offen] := by decide
+
 /-- § 6a Abs 1: Tochtergesellschaft ab 75 %. -/
 theorem smgTochter :
     tochterZulaessig heute 74 = some false ∧ tochterZulaessig heute 75 = some true
       ∧ tochterZulaessig ⟨2008, 12, 19⟩ 100 = none := by decide
 
-/-- Wer nach diesen Regeln handeln darf, handelt nicht „vorschriftswidrig“ im Sinn des § 27. -/
-theorem smgErlaubtNichtStrafbar (t : Suchtgift.Tat) (e : Erlaubnis) (he : e = .erlaubt)
-    (ht : vorschriftswidrig e = some t.vorschriftswidrig) :
+/-- Wer nach den §§ 5 bis 7 erwerben, besitzen, erzeugen, befördern, ein- oder ausführen darf, begeht damit keine Tat
+    nach §§ 27, 28, 28a: Die aus der Lage gebaute Tat ist nicht „vorschriftswidrig“. -/
+theorem smgErlaubtNichtStrafbar (tag : Datum) (l : Lage) (a : Akt) (basis t : Suchtgift.Tat)
+    (he : darf tag l a = some .erlaubt) (ht : tatAus tag l a basis = some t) :
     Suchtgift.ergebnis t = .nichtVorschriftswidrig := by
-  subst he
-  have h : t.vorschriftswidrig = false := by simpa [vorschriftswidrig] using ht.symm
-  simp [Suchtgift.ergebnis, h]
+  unfold tatAus at ht
+  rw [he] at ht
+  split at ht
+  · rename_i h v _ hv
+    simp [vorschriftswidrig] at hv
+    simp at ht
+    subst ht
+    simp [Suchtgift.ergebnis, ← hv]
+  · simp at ht
+
+/-- Ein Besitz von 1 mg bei Grenzmenge 100 mg, sonst ohne besondere Umstände. -/
+def besitzTat : Suchtgift.Tat := { handlung := .besitzen, menge := ⟨1, 100⟩ }
+
+/-- Der Weg von den §§ 5 bis 7 zu § 27: mit Verschreibung nicht vorschriftswidrig, ohne Befugnis strafbar, beim Patienten
+    zu einem anderen Zweck keine Antwort. -/
+theorem smgTatAusLage :
+    (tatAus heute (bsp .patient) .besitzen besitzTat).map Suchtgift.ergebnis = some .nichtVorschriftswidrig
+      ∧ (tatAus heute (bsp .sonstige) .besitzen besitzTat).map Suchtgift.ergebnis
+        = some (.strafbar .s27 (.freiheitsstrafeMonate 0 12))
+      ∧ tatAus heute { bsp .patient with zweck := .anderer } .besitzen besitzTat = none
+      ∧ tatAus heute (bsp .patient) .verarbeiten besitzTat = none := by decide
+
+/-- Die Handlungen mit demselben Wort in § 27 Abs 1 Z 1; Verarbeiten, Umwandeln und Abgeben haben keine. -/
+theorem smgSuchtgiftHandlungen :
+    [Akt.erwerben, .besitzen, .erzeugen, .befoerdern, .einfuehren, .ausfuehren, .verarbeiten, .umwandeln, .abgeben].map
+        suchtgiftHandlung
+      = [some .erwerben, some .besitzen, some .erzeugen, some .befoerdern, some .einfuehren, some .ausfuehren,
+          none, none, none] := by decide
 
 /-- Die Zuordnung zu § 27. -/
 theorem smgVorschriftswidrigZuordnung :
-    [Erlaubnis.erlaubt, .verboten, .nichtGeregelt].map vorschriftswidrig = [some false, some true, none] := by decide
+    [Erlaubnis.erlaubt, .verboten, .nichtGeregelt, .offen].map vorschriftswidrig
+      = [some false, some true, none, none] := by decide
 
 end AustrianLawLean.SMG.ErlaubterVerkehr

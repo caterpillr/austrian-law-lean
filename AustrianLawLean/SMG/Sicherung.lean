@@ -75,6 +75,9 @@ inductive Traeger where
   /-- Nach § 6 Abs 1 bis 6 zum Besitz berechtigt. -/
   | nachParagraf6Berechtigt
   | krankenanstalt
+  /-- Arzt, Zahnarzt oder Tierarzt: zum Besitz nach § 7 Abs 1 und 2 berechtigt und an § 9 Abs 1 gebunden (VwGH
+      Ro 2024/11/0015). -/
+  | arzt
   | einrichtungMitArzneimitteldepot
   /-- § 6a: Cannabisanbauer (AGES oder Tochtergesellschaft). -/
   | cannabisAnbauer
@@ -86,7 +89,7 @@ inductive Traeger where
     @key p9/abs1/satz1
     @key p6a/abs4 -/
 def sicherungspflicht (tag : Datum) (t : Traeger) : Option Bool :=
-  Geltung.ab Geltung.ab2008 tag (t != .sonstige)
+  Geltung.ab (if t == .cannabisAnbauer then Geltung.ab2008 else Geltung.ab1998) tag (t != .sonstige)
 
 /-- § 9 Abs 1 Satz 2: Suchtgifte sind gesondert aufzubewahren.
 
@@ -117,7 +120,7 @@ inductive Anordnung where
     @key p9/abs3 -/
 def anordnung (tag : Datum) (umstaendeRechtfertigenAnnahme : Wertung) (dienststelleDesBundesheeres : Bool) :
     Option Anordnung :=
-  Geltung.ab Geltung.abMitte2022 tag
+  Geltung.ab (if dienststelleDesBundesheeres then Geltung.abMitte2022 else Geltung.ab1998) tag
     (match umstaendeRechtfertigenAnnahme with
      | .nein => .keine
      | .offen => .offen
@@ -125,23 +128,28 @@ def anordnung (tag : Datum) (umstaendeRechtfertigenAnnahme : Wertung) (dienstste
 
 /-- Sicherungspflichtig sind alle genannten Träger, nicht andere. -/
 theorem smgSicherungsPflichtige :
-    [Traeger.nachParagraf6Berechtigt, .krankenanstalt, .einrichtungMitArzneimitteldepot, .cannabisAnbauer, .sonstige].map
-        (sicherungspflicht heute)
-      = [some true, some true, some true, some true, some false]
-      ∧ sicherungspflicht ⟨2008, 12, 19⟩ .krankenanstalt = none := by decide
+    [Traeger.nachParagraf6Berechtigt, .krankenanstalt, .arzt, .einrichtungMitArzneimitteldepot, .cannabisAnbauer,
+        .sonstige].map (sicherungspflicht heute)
+      = [some true, some true, some true, some true, some true, some false]
+      ∧ sicherungspflicht ⟨1997, 12, 31⟩ .krankenanstalt = none ∧ sicherungspflicht ⟨1998, 1, 1⟩ .krankenanstalt = some true
+      ∧ sicherungspflicht ⟨2008, 12, 19⟩ .cannabisAnbauer = none
+      ∧ sicherungspflicht ⟨2008, 12, 20⟩ .cannabisAnbauer = some true := by decide
 
 /-- Gesondert aufzubewahren sind Suchtgifte, nicht psychotrope Stoffe. -/
 theorem smgSuchtgiftGesondert :
     gesondertAufbewahren heute .krankenanstalt true = some true
       ∧ gesondertAufbewahren heute .krankenanstalt false = some false
       ∧ gesondertAufbewahren heute .sonstige true = some false
-      ∧ gesondertAufbewahren ⟨1997, 12, 31⟩ .krankenanstalt true = none := by decide
+      ∧ gesondertAufbewahren ⟨1997, 12, 31⟩ .krankenanstalt true = none
+      ∧ gesondertAufbewahren ⟨1998, 1, 1⟩ .krankenanstalt true = some true := by decide
 
 /-- Ohne Anlass keine Anordnung; beim Bundesheer ordnet das Verteidigungsministerium an. -/
 theorem smgAnordnungNurBeiAnlass :
     anordnung heute .nein false = some .keine ∧ anordnung heute .offen false = some .offen
       ∧ anordnung heute .ja false = some (.durch .bezirksverwaltungsbehoerde)
       ∧ anordnung heute .ja true = some (.durch .verteidigungsministerium)
-      ∧ anordnung ⟨2022, 6, 30⟩ .ja true = none := by decide
+      ∧ anordnung ⟨2022, 6, 30⟩ .ja true = none ∧ anordnung ⟨2022, 7, 1⟩ .ja true = some (.durch .verteidigungsministerium)
+      ∧ anordnung ⟨1997, 12, 31⟩ .ja false = none
+      ∧ anordnung ⟨1998, 1, 1⟩ .ja false = some (.durch .bezirksverwaltungsbehoerde) := by decide
 
 end AustrianLawLean.SMG.Sicherung

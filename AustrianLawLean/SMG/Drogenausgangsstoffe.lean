@@ -47,6 +47,15 @@ Abgefragt am 23. Dezember 2026, Justiz (Rechtssätze zu §§ 17 bis 22): 0 Treff
   **Rechtsprechung:** keine gefunden.
   **Modell:** Ob ‚schwerwiegend‘ auch für den Verdacht einer Straftat nach § 32 gilt, lässt die Wortfolge nicht zu (er steht vor ‚oder eines schwerwiegenden Verstoßes‘); die Schwere ist nur bei den Verstößen eine Wertung.
 
+* **Art:** Verweis ins Ungefähre.
+  **Wortlaut:** § 21 Abs 1 nennt Verstöße gegen „§ 44 Abs. 2 Z 2 bis 4“.
+  **Rechtsprechung:** keine gefunden.
+  **Modell:** § 44 Abs 2 wurde mit 1. Jänner 2016 neu gefasst und nummeriert (BGBl. I Nr. 144/2015), § 21 nicht angepasst.
+  Bis 31. Dezember 2015 (`NOR40103154`) waren Z 2 bis 4: Kategorie 1 ohne Erlaubnis, Abgabe an Unbefugte, Kategorie 2 ohne
+  Registrierung. Seit 1. Jänner 2016 (`NOR40176838`, geltend `NOR40193989`) sind Z 2 bis 4: kein Verantwortlicher bei Kategorie 2, Kategorie 1 ohne Erlaubnis,
+  Abgabe an Unbefugte; Kategorie 2 ohne Registrierung steht in Z 5 und ist nicht mehr genannt. Das Modell folgt dem
+  Wortlaut (Ziffern 2 bis 4).
+
 ## Befunde
 
 * **Bei einer Straftat nach § 32 genügt der begründete Verdacht (`smgSicherstellungStraftat`), bei den Verstößen muss er schwerwiegend sein (`smgSicherstellungVerstoss`).**
@@ -100,14 +109,17 @@ def auskunftPflicht (tag : Datum) (verlangt : Bool) (erforderlich : Wertung) : O
 inductive Befugnis where
   /-- Abs 1 Z 1: jederzeit Nachschau halten. -/
   | nachschau
-  /-- Abs 1 Z 2: Auskünfte und Unterlagen verlangen, einsehen, Abschriften. -/
+  /-- Abs 1 Z 2 erster Fall: Auskünfte und Unterlagen verlangen, soweit zur Überwachung erforderlich. -/
   | auskunftUnterlagen
+  /-- Abs 1 Z 2 zweiter Fall: die nach den EU-Rechtsakten zu führenden Unterlagen und Aufzeichnungen einsehen,
+      Abschriften, Ausdrucke. -/
+  | euUnterlagen
   /-- Abs 2: Proben fordern oder entnehmen, soweit erforderlich. -/
   | probe
   deriving DecidableEq, Repr
 
 /-- § 19 Abs 1 und Abs 2 Satz 1: Die Befugnis steht den für die Überwachung zuständigen Behörden (§ 23 Abs 2) bei
-    Wirtschaftsbeteiligten zu; Proben nur, soweit erforderlich.
+    Wirtschaftsbeteiligten zu; Auskünfte, Unterlagen und Proben nur, soweit erforderlich.
 
     @key p19/abs1/satz1
     @key p19/abs1/z1
@@ -116,7 +128,9 @@ inductive Befugnis where
 def befugt (tag : Datum) (b : Befugnis) (zustaendigeBehoerde bei : Bool) (erforderlich : Wertung) : Option Wertung :=
   Geltung.ab Geltung.ab2008 tag
     (if !(zustaendigeBehoerde && bei) then .nein
-     else match b with | .probe => erforderlich | _ => .ja)
+     else match b with
+      | .probe | .auskunftUnterlagen => erforderlich
+      | .nachschau | .euUnterlagen => .ja)
 
 /-- Was von der Probe zurückbleibt. -/
 inductive Rest where
@@ -142,14 +156,23 @@ def zuruecklassen (tag : Datum) (verzichtet teilbarOhneGefaehrdung : Bool) : Opt
 def ordnungsgemaessZurueckgelassen (tag : Datum) (verschlossenOderVersiegelt datiert : Bool) : Option Bool :=
   Geltung.ab Geltung.ab2008 tag (verschlossenOderVersiegelt && datiert)
 
+/-- Ergebnis zu § 19 Abs 4. -/
+inductive Verfuegung where
+  /-- Verstoß und keine Zustimmung: Über den Stoff darf nicht verfügt werden. -/
+  | nurMitZustimmung
+  /-- Abs 4 steht nicht entgegen; andere Bestimmungen (etwa § 21) können es. -/
+  | vonAbs4NichtBeschraenkt
+  deriving DecidableEq, Repr
+
 /-- § 19 Abs 4: Bei Verstoß gegen die EU-Rechtsakte hat die Zollbehörde die Zollanmeldung abzulehnen; dann darf über den Stoff
     nur mit ihrer Zustimmung verfügt werden.
 
     @key p19/abs4/satz1
     @key p19/abs4/satz2
     @key p19/abs4/satz3 -/
-def verfuegenErlaubt (tag : Datum) (verstossGegenEuRecht zustimmungZoll : Bool) : Option Bool :=
-  Geltung.ab Geltung.ab2008 tag (!verstossGegenEuRecht || zustimmungZoll)
+def verfuegen (tag : Datum) (verstossGegenEuRecht zustimmungZoll : Bool) : Option Verfuegung :=
+  Geltung.ab Geltung.ab2008 tag
+    (if verstossGegenEuRecht && !zustimmungZoll then .nurMitZustimmung else .vonAbs4NichtBeschraenkt)
 
 /-- Die in § 21 Abs 1 genannten Anlässe. -/
 inductive Anlass where
@@ -206,11 +229,13 @@ theorem smgAnordnungUndAuskunft :
       ∧ auskunftPflicht heute true .offen = some .offen ∧ anordnung ⟨2008, 12, 19⟩ .ja = none := by decide
 
 theorem smgBefugnisse :
-    ([Befugnis.nachschau, .auskunftUnterlagen, .probe].map fun b => befugt heute b true true .nein)
-        = [some .ja, some .ja, some .nein]
+    ([Befugnis.nachschau, .auskunftUnterlagen, .euUnterlagen, .probe].map fun b => befugt heute b true true .nein)
+        = [some .ja, some .nein, some .ja, some .nein]
+      ∧ befugt heute .auskunftUnterlagen true true .offen = some .offen
       ∧ befugt heute .probe true true .ja = some .ja ∧ befugt heute .nachschau false true .ja = some .nein
       ∧ befugt heute .nachschau true false .ja = some .nein
-      ∧ befugt ⟨2008, 12, 19⟩ .nachschau true true .ja = none := by decide
+      ∧ befugt ⟨2008, 12, 19⟩ .nachschau true true .ja = none
+      ∧ befugt ⟨2008, 12, 20⟩ .nachschau true true .ja = some .ja := by decide
 
 theorem smgProben :
     zuruecklassen heute false true = some .teil ∧ zuruecklassen heute false false = some .zweitesStueck
@@ -221,8 +246,9 @@ theorem smgProben :
       ∧ zuruecklassen ⟨2008, 12, 19⟩ false false = none := by decide
 
 theorem smgZollAblehnung :
-    verfuegenErlaubt heute true false = some false ∧ verfuegenErlaubt heute true true = some true
-      ∧ verfuegenErlaubt heute false false = some true ∧ verfuegenErlaubt ⟨2008, 12, 19⟩ true false = none := by decide
+    verfuegen heute true false = some .nurMitZustimmung ∧ verfuegen heute true true = some .vonAbs4NichtBeschraenkt
+      ∧ verfuegen heute false false = some .vonAbs4NichtBeschraenkt ∧ verfuegen ⟨2008, 12, 19⟩ true false = none
+      ∧ verfuegen ⟨2008, 12, 20⟩ true false = some .nurMitZustimmung := by decide
 
 /-- § 32 genügt mit begründetem Verdacht. -/
 theorem smgSicherstellungStraftat :
