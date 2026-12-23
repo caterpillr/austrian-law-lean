@@ -1,6 +1,7 @@
 import AustrianLawLean.ABGB.Schadenersatz
 import AustrianLawLean.AVG.Fristen
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Amtshaftung (§§ 1, 2, 3, 6, 8, 9 AHG)
@@ -99,7 +100,7 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
 * **OGH RS0114221** (§ 2 Abs 2, § 6 Abs 1): »§ 6 Abs 1 AHG ist daher nicht so zu verstehen, dass
   die Verjährung erst ein Jahr nach Rechtskraft der rechtsverletzenden Entscheidung oder Verfügung
   beginnen kann, sondern sieht ähnlich wie die Vorschrift des § 1494 ABGB bloß eine Ablaufhemmung
-  vor.« Das Modell rechnet deshalb das Ende als Maximum der beiden Fristen.
+  vor.« Das Modell rechnet deshalb das Ende als Maximum der beiden Fristen (ohne Hemmung).
 * **OGH RS0111778** (§ 6 Abs 1, § 8): »Die Aufforderung des Rechtsträgers zur Ersatzleistung gemäß
   § 8 AHG löst die in § 6 Abs 1 AHG normierte Fortlaufhemmung aus.« (Anmerkung: Nach dem
   Gesetzeswortlaut richtet der Geschädigte die Aufforderung an den Rechtsträger.)
@@ -107,7 +108,7 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
   `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_20021213_OGH0002_0010OB00008_02M0000_000`): »Die beiden Aufforderungsschreiben vom 11. 8. 1999 und 30. 11. 1999 sind daher bereits nach der am
   20. 1. 1997 abgelaufenen Verjährungsfrist datiert, sodass die im § 6 Abs 1 letzter Satz AHG normierte
   Hemmung der Verjährung nicht mehr eintreten konnte.« Das entscheidet den Fall der Aufforderung nach
-  Ablauf der Dreijahresfrist (Annahme 5, `klagefristEnde`, `aufforderung_nach_ablauf_hemmt_nicht`).
+  Ablauf der Dreijahresfrist (Annahme 5, `mitHemmung`, `aufforderung_nach_ablauf_hemmt_nicht`).
   Offen bleibt der Grenztag: dass die Aufforderung am letzten Tag der Frist noch hemmt, folgt aus der
   Entscheidung nur im Umkehrschluss (Annahme des Modells).
 * **OGH RS0134228** (§ 8 Abs 1): »Die Drei-Monats-Frist des § 8 Abs 1 AHG hat keinen Einfluss auf die
@@ -123,6 +124,33 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
   auch alle mit ihrer Erfüllung verbundenen Verhaltensweisen als in Vollziehung der Gesetze erfolgt
   anzusehen, wenn sie nur einen hinreichend engen inneren und äußeren Zusammenhang mit der
   hoheitlichen Aufgabe aufweisen.« Das Modell nimmt „in Vollziehung der Gesetze“ als Eingabe.
+
+**Verjährung (§ 6):** Entscheidungen zu § 6 Abs 1, Entscheidungstexte gelesen (Abruf 23. Dezember 2026):
+* **OGH RS0050336** (`ECLI:AT:OGH0002:1988:RS0050336`): »Die Ablaufhemmung gemäß Satz 1 gilt auch für die zehnjährige Verjährungsfrist.« Das Mindestjahr nach Rechtskraft steht deshalb
+  auch neben den zehn Jahren (`mindestEnde`).
+* **OGH RS0130160** (`ECLI:AT:OGH0002:2015:RS0130160`): »Erlangt der Geschädigte vor Ablauf der objektiven zehnjährigen Verjährungsfrist Kenntnis vom Schaden, hat er seinen Anspruch bei
+  sonstiger Verjährung dennoch innerhalb dieser Frist geltend zu machen, sofern die dreijährige (subjektive) Frist nicht noch früher abläuft und die Verjährung herbeiführt.«
+  Ohne strafbare Handlung ist das Ende deshalb das frühere der beiden (`grundEnde`).
+* **OGH RS0050392** (`ECLI:AT:OGH0002:1976:RS0050392`): »Die zehnjährige Verjährungsfrist (ab Entstehung des Schadens = Verbrechensbegehung) tritt auch dann ein, wenn dem Geschädigten der
+  Schade oder die Person des Beschädigers nicht bekannt geworden sein sollte (hier: §§ 119, 174 ZollG).«
+* **OGH 1 Ob 373/98d vom 23. 3. 1999** (§ 6 Abs 1, Entscheidungstext,
+  `https://ogd.ris.bka.gv.at/Dokument.wxe?Abfrage=Justiz&Dokumentnummer=JJT_19990323_OGH0002_0010OB00373_98D0000_000`): »Deshalb ist das Aufforderungsschreiben vom 4. Juni 1996, dessen Zugang in den Zeitraum einer noch mehr als drei Monate
+  wirksamen Ablaufhemmung fiel, für die Klärung der Verjährungsfrage bedeutungslos.« Das entscheidet den Fall, dass die Aufforderung mehr als drei Monate vor dem Ende des Mindestjahrs zugeht: Das Jahr wird nicht verlängert.
+* **OGH 1 Ob 55/04a vom 17. 5. 2004** (`ECLI:AT:OGH0002:2004:0010OB00055.04A.0517.000`, § 6 Abs 1, § 8): Reichte die Hemmung über das Jahr nach Rechtskraft hinaus, legte der OGH die Verlängerung zugrunde, weil die
+  beklagte Partei diese Ansicht »nicht in Zweifel zieht«. Entschieden hat er die Frage nicht; eine Entscheidung dazu wurde nicht gefunden (23. Dezember 2026: die Rechtssätze zu `AHG §6`; Volltextsuchen ‚Ablaufhemmung
+  UND Aufforderungsverfahren‘, ‚Jahresfrist UND Aufforderungsschreiben UND gehemmt‘, ‚Fortlaufhemmung UND Jahresfrist UND Amtshaftung‘). Das Ende ist dort offen.
+* **OGH RS0122387** (`ECLI:AT:OGH0002:2007:RS0122387`): »Überschneiden sich verschiedene Hemmungsvorschriften so, dass eine Frist zur Gänze in der Zeit der anderen
+  liegt, ist davon auszugehen, dass die kürzere Ablaufhemmung in der längeren aufgeht.« 1 Ob 53/07m vom 26. 6. 2007 (zur Ablaufhemmung des § 1494 ABGB) wendet das an und führt 1 Ob 373/98d nur an.
+* **OGH 1 Ob 87/23k** (13. Juli 2023): »Eine Fortlaufhemmung hindert Beginn oder Weiterlauf der Frist.« Tage der Hemmung, die vor dem Beginn einer Frist liegen, verlängern sie nicht.
+  Dort lief die Frist ab dem 24. 7. 2017, die Aufforderung ging am 17. 7. 2020 zu, die Ablehnung wurde am 17. 10. 2020 zugestellt, und ab da waren »noch 48 Tage« offen. Darin stecken die 40 Tage des COVID-19-Gesetzes (unten) und
+  der Zugangstag; das Modell lässt den Zugangstag offen (`verjaehrung_covid_1ob87_23k`).
+* **OGH 1 Ob 41/99g vom 27. 4. 1999** (`ECLI:AT:OGH0002:1999:0010OB00041.99G.0427.000`, Grenztag): In einer Hilfsbegründung (die Ansprüche seien »auch dann nicht verjährt«) hemmt eine am letzten Tag der Frist zugegangene Aufforderung; wegen
+  eines Samstags wäre die verlängerte Frist erst am folgenden Montag abgelaufen.
+* **OGH RS0017550** (`ECLI:AT:OGH0002:1965:RS0017550`, § 903 ABGB): »Die Bestimmung des § 903 letzter Satz ABGB ist ausdehnend auch auf Verjährungsfristen anzuwenden (abweichend von 3 Ob 348/58 = JBl 1959,101 = VersR 1960,115)«
+
+**§ 2 1. COVID-19-JuBG** (`NOR40221458`): „Die Zeit vom Inkrafttreten dieses Bundesgesetzes bis zum Ablauf des 30. April 2020 wird in die Zeit, in der bei einem Gericht eine Klage oder ein Antrag zu erheben oder eine Erklärung
+abzugeben ist, nicht eingerechnet.“ Das Gesetz trat mit dem 22. März 2020 in Kraft (§ 12, `NOR40221468`). Das sind höchstens 40 Tage Fortlaufhemmung (`covidTage`).
+* **Ende an einem freien Tag:** Die Nachweise zu Verjährungsfristen (§ 903 Satz 3 ABGB, Art 5 EuFrÜb, auch zum AHG) stehen im Kopf von `Grundlagen.Fristende`.
 
 ## Befunde
 
@@ -152,21 +180,27 @@ Abgefragt: `ris.py judikatur` beim OGH (Justiz) zu `AHG §1`, `AHG §2`, `AHG §
   ordnungsgemäße Aufforderung mit Klage nach Fristablauf löst nie Kostenersatz aus
   (`ordentliche_aufforderung_kein_kostenersatz`).
 * **Verjährung (`rechtskraft_haelt_verjaehrung_offen`, `aufforderung_verlaengert`):** Die
-  dreijährige Frist endet nie vor einem Jahr nach der Rechtskraft; die Aufforderung nach § 8 hemmt
-  höchstens die dreimonatige Frist (`hemmung_hoechstens_drei_monate`).
+  Klagefrist endet nie vor einem Jahr nach der Rechtskraft, auch nicht bei den zehn Jahren; die Aufforderung nach § 8 verkürzt sie nie und hemmt höchstens drei Monate
+  (`hemmung_hoechstens_drei_monate`).
+* **Zehn Jahre als Obergrenze (`verjaehrung_zehn_jahre`):** Ohne strafbare Handlung verlängert eine späte Kenntnis die zehn Jahre nach der Entstehung nicht (RS0130160); mit ihr gelten
+  die zehn Jahre statt der drei.
+* **Frühjahr 2020 (`verjaehrung_covid_1ob87_23k`, `verjaehrung_covid_grenzen`):** Lief die Frist zwischen 22. März und 30. April 2020, verlängert sie sich um die Tage, die sie in diesen Zeitraum fällt (höchstens 40).
+* **Die Aufforderung wirkt nicht immer (`verjaehrung_mindestjahr`):** Endet die Hemmung vor dem Ende des Mindestjahrs, verschiebt sie das Ende nicht (1 Ob 373/98d).
 
-**Annahmen:** (1) Zeitpunkte sind ganze Tage (`AVG/Fristen.lean`); Fristende nach § 32 Abs 2 AVG
-(Monats- und Jahresfristen), Verschiebung auf den nächsten Werktag nach § 903 Satz 3 ABGB (Sonntag und
-anerkannter Feiertag, nicht Samstag; Art 5 des Fristenübereinkommens nennt auch den Samstag, siehe `Grundlagen/Fristende.lean`; wörtlich nur für die Abgabe einer Erklärung oder eine Leistung; nach RS0017550 gilt er auch für Verjährungsfristen, siehe
-`ABGB.VerjaehrungHemmung`) nicht modelliert. (2) Die Hemmung wird als Verlängerung der Frist um die Hemmungsdauer gerechnet
-(Anwendung; der Rechtssatz RS0111778 spricht von „Fortlaufhemmung“, die genaue Berechnung ist nicht
-Gegenstand der abgefragten Rechtssätze). (3) „Vor Ablauf der Frist von drei Monaten“ (§ 8 Abs 2) heißt
-im Modell: höchstens am letzten Tag der Frist. (4) Ob die Aufgabe hoheitlich ist, ob das Verhalten
-rechtswidrig und schuldhaft ist (Vertretbarkeit der Rechtsansicht) und welcher Teil des Schadens
-vermeidbar gewesen wäre, sind Eingaben; ob das Rechtsmittel offenbar aussichtslos und das Unterlassen
-sorglos war (RS0052920, RS0027565), sind Wertungsfelder (`Wertung`, Voreinstellung `offen`).
-(5) Die Hemmung nach § 6 Abs 1 Satz 3 wirkt nur, wenn die Aufforderung spätestens am letzten Tag der Frist
-ergeht (eine abgelaufene Frist kann nicht gehemmt werden; so OGH 1 Ob 8/02m, siehe Rechtsprechung).
+**Annahmen:** (1) Zeitpunkte sind ganze Tage (`Grundlagen/Datum.lean`); eine Jahresfrist endet rechnerisch am gleich benannten Tag (§ 902 Abs 2 ABGB, 29. Februar zum 28.). Fällt das Ende der
+Klagefrist oder der Rückersatzfrist auf einen freien Tag, endet sie am nächsten Werktag: Verjährungsfristen sind Fristen für eine Handlung (Klage), für die Art 5 EuFrÜb und in ausdehnender
+Anwendung § 903 Satz 3 ABGB gelten (OGH 1 Ob 55/13i; zum Samstag 1 Ob 41/99g; zu § 903 auch RS0017550). Die Regel ist ein Parameter (`Regel.zivilrecht`), der Karfreitag eine offene Wertung des `Fristkalender`. Verschoben wird
+nach dem Einrechnen der Hemmung. (2) Die Fortlaufhemmung verlängert jede laufende Frist um die Tage, in denen sie läuft (`mitHemmung`); Tage, die sowohl in die Hemmung nach § 8 als auch in die nach dem COVID-19-Gesetz
+fallen, zählen einmal. Ob der Tag des Zugangs der Aufforderung zur Hemmung zählt, ist offen (1 Ob 87/23k zählt ihn, 1 Ob 41/99g hypothetisch nicht); zwischen beiden Enden ist das Ergebnis `offen`. Ebenso ist offen, ob
+die drei Monate des § 8 bei einem freien Tag am nächsten Werktag enden. (3) Das COVID-19-Gesetz wird auf die Klagefrist und die Rückersatzfrist angewendet; ob es auch das Jahr nach Rechtskraft verlängert, ist offen.
+(4) „Vor Ablauf der Frist von drei Monaten“ (§ 8 Abs 2) heißt im Modell: höchstens am letzten Tag der rechnerischen Frist; bis zum nächsten Werktag ist offen (`klageVorFristablauf`). (5) Ob die Aufgabe hoheitlich ist, ob das Verhalten
+rechtswidrig und schuldhaft ist (Vertretbarkeit der Rechtsansicht) und welcher Teil des Schadens vermeidbar gewesen wäre, sind Eingaben; ob das Rechtsmittel offenbar aussichtslos und das
+Unterlassen sorglos war (RS0052920, RS0027565), sind Wertungsfelder (`Wertung`, Voreinstellung `offen`). (6) Die Hemmung wirkt nur, wenn die Aufforderung spätestens am (verschobenen) letzten
+Tag der Frist zugeht (1 Ob 8/02m; der Grenztag nach der Hilfsbegründung von 1 Ob 41/99g). (7) Ob eine Antwort die Hemmung nur dann beendet, wenn sie den Anspruch eindeutig anerkennt oder ablehnt, ist zum StEG
+entschieden (RS0126070); für das AHG ist es eine offene Wertung (`Antwort.eindeutig`). (8) Ob der Schaden aus einer gerichtlich strafbaren Handlung nach Satz 2 stammt, ist eine Wertung
+(`Verjaehrung.strafbar`). Ist er nicht bekanntgeworden, ist `kenntnis` `none`. (9) Gerechnet wird mit der seit 1. März 2013 geltenden Fassung des § 6 (`NOR40153328`; § 15 Abs 2 AHG). Für früher entstandene Schäden
+ist das Ergebnis bei strafbarer Handlung offen, weil die frühere Fassung „aus einem Verbrechen“ verlangte. (10) `Grundlagen.Datum.toTag` zählt erst ab dem 1. Jänner 2000: Liegt ein Datum davor, gibt das Modell `none`
+(auch bei den zehn Jahren). Unmögliche Eingaben (Kenntnis vor der Entstehung, Aufforderung ohne oder vor Kenntnis, Antwort ohne oder vor der Aufforderung) geben ebenfalls `none`.
 
 ## Wertungen (AP 177)
 
@@ -199,8 +233,7 @@ Ergebnis an einer offenen Wertung, liefert `pruefe` den eigenen Offen-Ausgang `r
   Verfahrensparameter zu § 2 Abs 2).
 * `Sachverhalt.ausHoechstgerichtlichemErkenntnis : Bool := false` (Tatsachen- und Verfahrensparameter zu § 2
   Abs 3; Voreinstellung `false` = permissiv für den Geschädigten, kein Höchstgerichtserkenntnis angenommen).
-* `Verjaehrung.zehnJahre : Bool := false` (Tatsachenparameter zu § 6 Abs 1 Satz 2; Voreinstellung `false` =
-  zehnjährige Frist nicht angenommen).
+* `Verjaehrung.strafbar` und `Antwort.eindeutig` sind Wertungsfelder (Voreinstellung `offen`).
 * `Gericht.landesgerichtZivil : Bool` (Pflichtparameter ohne Voreinstellung; Tatsachen- und
   Zuständigkeitsparameter zu § 9 Abs 1).
 * Funktionsparameter ohne Voreinstellung: `stimmfuehrerHaftet` (`dafuerGestimmt`, `unrichtigeDarstellung` als
@@ -225,7 +258,7 @@ Ergebnis an einer offenen Wertung, liefert `pruefe` den eigenen Offen-Ausgang `r
   Geltendmachung, längstens jedoch bis zum Schluß der mündlichen Streitverhandlung“): Das Modell fragt
   nur, ob die Voraussetzungen des Kostenersatzes vorliegen, nicht, für welchen Zeitraum er zusteht.
 * Zu § 6 und § 8: Hemmung durch Feststellungsklage und die allgemeinen Gründe der §§ 1494 ff ABGB
-  (RS0109755), Fälligkeit und Zinsen (RS0134228), Verfahrenshilfe (§ 8 Abs 1 Satz 2), Kostenersatz
+  (RS0109755), Vergleichsverhandlungen, der Beginn der Frist bei Teil- und Folgeschäden und wann über eine bekämpfte Entscheidung endgültig abgesprochen ist (RS0050345), Fälligkeit und Zinsen (RS0134228), Verfahrenshilfe (§ 8 Abs 1 Satz 2), Kostenersatz
   der Höhe nach (§ 45 ZPO).
 * Zu § 9: Rückersatzklage nach dem ASGG (§ 9 Abs 3), Delegierung nach Abs 4, Fassungen anderer
   Paragraphen (§§ 4, 5, 7, 10 bis 17 AHG, Opferrechte, Verfahrensrecht).
@@ -233,12 +266,14 @@ Ergebnis an einer offenen Wertung, liefert `pruefe` den eigenen Offen-Ausgang `r
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 3, 6, 8, 9 AHG, OGH RS0108081, RS0026901, RS0043435, RS0027565, RS0052920, RS0114221, RS0111778, RS0134228, RS0022989, RS0124590, RS0049948 | `rettungspflicht_verletzt`, `ergreifen_nie_schlechter`, `organ_nie_klagbar`, `regress_nur_ab_grob`, `rechtskraft_haelt_verjaehrung_offen`, `rettungspflichtBefreit_bestimmt_bleibt`, `vermeidbar_bestimmt_bleibt`, `AHG.Haftung.pruefe_bestimmt_bleibt`, `rettungspflicht_offen_nie_haftet_oder_verletzt` (verbleibende `Bool`-Voreinstellungen: `AHG.Haftung.Sachverhalt.ausHoechstgerichtlichemErkenntnis` `false` = permissiv für den Geschädigten; `AHG.Haftung.Verjaehrung.zehnJahre` `false` = zehnjährige Frist nicht angenommen)
+-- Modultabelle: §§ 1, 2, 3, 6, 8, 9 AHG, OGH RS0108081, RS0026901, RS0043435, RS0027565, RS0052920, RS0114221, RS0050336, RS0130160, RS0050392, RS0017550, RS0122387, RS0111778, RS0134228, RS0022989, RS0124590, RS0049948 | `rettungspflicht_verletzt`, `ergreifen_nie_schlechter`, `organ_nie_klagbar`, `regress_nur_ab_grob`, `rechtskraft_haelt_verjaehrung_offen`, `rettungspflichtBefreit_bestimmt_bleibt`, `vermeidbar_bestimmt_bleibt`, `AHG.Haftung.pruefe_bestimmt_bleibt`, `rettungspflicht_offen_nie_haftet_oder_verletzt` (verbleibende `Bool`-Voreinstellungen: `AHG.Haftung.Sachverhalt.ausHoechstgerichtlichemErkenntnis` `false` = permissiv für den Geschädigten; `AHG.Haftung.Verjaehrung.strafbar` und `AHG.Haftung.Antwort.eindeutig` sind `Wertung` mit Voreinstellung `offen`)
 
 namespace AustrianLawLean.AHG.Haftung
 
 open AustrianLawLean.ABGB.Schadenersatz
 open AustrianLawLean.AVG.Fristen
+open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
 
 /-! ## Haftung des Rechtsträgers (§ 1, § 2 Abs 2 und 3) -/
 
@@ -611,15 +646,6 @@ theorem dagegen_haftet_nie (u g : Bool) : stimmfuehrerHaftet false u g = false :
 
 /-! ## Aufforderungsverfahren (§ 8) -/
 
-/-- § 8 Abs 1: Ende der Frist von drei Monaten, binnen derer der Rechtsträger auf die Aufforderung
-    antworten soll (Fristende nach § 32 Abs 2 AVG). -/
-def aufforderungsfristEnde (aufforderung : Datum) : Tag :=
-  (plusMonate aufforderung 3).toTag
-
-/-- § 8 Abs 2: Die Klage wurde vor Ablauf der Frist erhoben (höchstens am letzten Tag der Frist). -/
-def klageVorFristablauf (aufforderung : Datum) (klage : Tag) : Bool :=
-  klage ≤ aufforderungsfristEnde aufforderung
-
 /-- § 8 Abs 2: Kostenersatz nach § 45 ZPO steht dem Rechtsträger zu, soweit er anerkennt oder
     erfüllt, wenn der Geschädigte nicht oder nicht hinreichend deutlich aufgefordert, vor Fristablauf
     geklagt oder den Anspruch erst im Rechtsstreit geltend gemacht hat. -/
@@ -640,100 +666,465 @@ theorem ordentliche_aufforderung_kein_kostenersatz (anerkannt : Bool) :
 
 /-! ## Verjährung (§ 6) -/
 
+/-- Die Antwort des Rechtsträgers auf die Aufforderung (§ 6 Abs 1 Satz 3). -/
+structure Antwort where
+  /-- Tag der Zustellung an den Geschädigten. -/
+  zugestellt : Tag
+  /-- Erkennt die Antwort den Anspruch eindeutig an oder lehnt sie ihn eindeutig ab? (RS0126070, zum StEG ergangen: „ebenso wie § 6 Abs 1 AHG“; für das AHG offen.) -/
+  eindeutig : Wertung := .offen
+
 /-- Eingaben zur Verjährung eines Ersatzanspruchs nach § 6 Abs 1 AHG. -/
 structure Verjaehrung where
-  /-- Tag, an dem der Schaden dem Geschädigten bekanntgeworden ist. -/
-  kenntnis : Datum
-  /-- Tag der Entstehung des Schadens (für die zehnjährige Frist). -/
+  /-- Tag, an dem der Schaden dem Geschädigten bekanntgeworden ist; `none`: nicht bekanntgeworden (Satz 2). -/
+  kenntnis : Option Datum
+  /-- Tag der Entstehung des Schadens (Beginn der zehn Jahre). -/
   entstehung : Datum
-  /-- Der Schaden ist nicht bekanntgeworden oder stammt aus einer nur vorsätzlich begehbaren,
-      mit mehr als einjähriger Freiheitsstrafe bedrohten gerichtlich strafbaren Handlung
-      (§ 6 Abs 1 Satz 2). -/
-  zehnJahre : Bool := false
+  /-- Ist der Schaden aus einer gerichtlich strafbaren Handlung entstanden, die nur vorsätzlich begangen werden kann und mit mehr als einjähriger Freiheitsstrafe bedroht ist (Satz 2)? -/
+  strafbar : Wertung := .offen
   /-- Tag der Rechtskraft einer rechtsverletzenden Entscheidung oder Verfügung, falls es eine gibt. -/
   rechtskraft : Option Datum := none
-  /-- Tag der Aufforderung nach § 8, falls sie erging. -/
+  /-- Tag, an dem die Aufforderung nach § 8 dem Rechtsträger zugegangen ist, falls sie erging. -/
   aufforderung : Option Datum := none
-  /-- Tag der Zustellung der Antwort des Rechtsträgers, falls er antwortete. -/
-  antwort : Option Tag := none
+  /-- Die Antwort des Rechtsträgers, falls er antwortete. -/
+  antwort : Option Antwort := none
 
-/-- § 6 Abs 1 Satz 3: Dauer der Hemmung in Tagen: von der Aufforderung bis zum Ende der Frist von
-    drei Monaten (Anwendung: gerechnet bis zum Ende des dritten Monats), oder, wenn der Rechtsträger
-    innerhalb der Frist antwortet, bis zur Zustellung der Antwort. -/
-def hemmungTage (aufforderung : Datum) (antwort : Option Tag) : Nat :=
-  let ende := aufforderungsfristEnde aufforderung
+/-- Ein Datum, mit dem gerechnet werden kann: ein gültiger Kalendertag ab dem 1. Jänner 2000 (`Grundlagen.Datum.toTag` zählt erst ab dort). -/
+def ab2000 (d : Datum) : Bool := d.gueltig && decide (2000 ≤ d.jahr)
+
+/-- Kann es die Eingabe geben? Der Schaden wird nicht vor seiner Entstehung bekannt; die Aufforderung setzt die Kenntnis voraus und geht nicht vor ihr zu; eine Antwort setzt eine
+    Aufforderung voraus und wird nicht vor ihr zugestellt. -/
+def moeglich (v : Verjaehrung) : Bool :=
+  v.kenntnis.all (fun d => Grundlagen.Datum.le v.entstehung d) &&
+  v.aufforderung.all (fun a => v.kenntnis.any (fun d => Grundlagen.Datum.le d a)) &&
+  v.antwort.all (fun w => v.aufforderung.any (fun a => decide (a.toTag ≤ w.zugestellt)))
+
+/-- Alle Daten der Eingabe sind zählbar (`ab2000`) und widersprechen einander nicht (`moeglich`). -/
+def zaehlbar (v : Verjaehrung) : Bool :=
+  ab2000 v.entstehung && v.kenntnis.all ab2000 && v.rechtskraft.all ab2000 && v.aufforderung.all ab2000 && moeglich v
+
+/-- § 8 Abs 1: Ende der Frist von drei Monaten ab der Aufforderung; `none` vor dem Jahr 2000. -/
+def aufforderungsfristEnde (aufforderung : Datum) : Option Tag :=
+  if ab2000 aufforderung then some (plusMonate aufforderung 3).toTag else none
+
+/-- § 8 Abs 2: Die Klage wurde vor Ablauf der Frist erhoben (höchstens am letzten Tag der Frist). `none` vor dem Jahr 2000 und zwischen dem rechnerischen Ende und dem nächsten Werktag, wenn
+    die drei Monate an einem freien Tag enden (ob das Ende dann rückt, ist nicht entschieden; `Regel.zivilrecht` mit dem Karfreitag als freiem Tag). -/
+def klageVorFristablauf (aufforderung : Datum) (klage : Tag) : Option Bool :=
+  (aufforderungsfristEnde aufforderung).bind fun e =>
+    if klage ≤ e then some true
+    else if Regel.zivilrecht.verschiebe (argKalender .offen) true e < klage then some false
+    else none
+
+/-- Erster Tag der Hemmung nach § 2 1. COVID-19-JuBG: der Tag seines Inkrafttretens (22. März 2020). -/
+def covidVon : Tag := tagNr 2020 3 22
+
+/-- Letzter Tag der Hemmung nach § 2 1. COVID-19-JuBG: „bis zum Ablauf des 30. April 2020“. -/
+def covidBis : Tag := tagNr 2020 4 30
+
+/-- § 2 1. COVID-19-JuBG (`NOR40221458`): „Die Zeit vom Inkrafttreten dieses Bundesgesetzes bis zum Ablauf des 30. April 2020 wird in die Zeit, in der bei einem Gericht eine Klage oder ein Antrag
+    zu erheben […] ist, nicht eingerechnet.“ Zahl der Tage, um die eine Frist mit dem Beginn `beginn` und dem rechnerischen Ende `ende` dadurch länger wird (Fortlaufhemmung, 1 Ob 87/23k):
+    die Tage des Zeitraums nach `beginn`, wenn die Frist in ihn reicht. `guenstig` lässt dafür auch ein auf den nächsten Werktag verschobenes Ende genügen (Ende am 21. März 2020). -/
+def covidTage (r : Regel) (k : Fristkalender) (kf guenstig : Bool) (beginn ende : Nat) : Nat :=
+  if covidVon ≤ (if guenstig then r.verschiebe k kf ende else ende) then covidBis - max beginn (covidVon - 1) else 0
+
+/-- § 6 Abs 1 Satz 3: Tag, bis zu dem die Aufforderung vom Tag `a` hemmt: Ende der drei Monate, bei einer die Hemmung beendenden Antwort (`beendet`) ihre Zustellung, falls sie früher liegt.
+    `guenstig` rückt das Ende der drei Monate auf den nächsten Werktag (ob es rückt, ist nicht entschieden). -/
+def hemmungEnde (r : Regel) (k : Fristkalender) (kf beendet guenstig : Bool) (a : Datum) (antwort : Option Antwort) : Nat :=
+  let drei := (plusMonate a 3).toTag
+  let ende := if guenstig then r.verschiebe k kf drei else drei
   match antwort with
-  | some z => min z ende - aufforderung.toTag
-  | none => ende - aufforderung.toTag
+  | some w => if beendet then min w.zugestellt ende else ende
+  | none => ende
 
-/-- § 6 Abs 1 Satz 1 mit OGH RS0114221: Ende der Frist ohne Hemmung. Dreijährige Frist ab Kenntnis
-    des Schadens, aber nicht vor einem Jahr nach Rechtskraft (Ablaufhemmung: Maximum). Mit
-    `zehnJahre` zehn Jahre nach Entstehung des Schadens (§ 6 Abs 1 Satz 2). -/
-def fristEndeOhneHemmung (v : Verjaehrung) : Tag :=
-  if v.zehnJahre then (plusJahre v.entstehung 10).toTag
-  else
-    max (plusJahre v.kenntnis 3).toTag
-      (match v.rechtskraft with
-       | some r => (plusJahre r 1).toTag
-       | none => 0)
+/-- § 6 Abs 1 Satz 3 (Fortlaufhemmung) und § 2 1. COVID-19-JuBG: Eine Frist, die am Tag `beginn` anläuft und rechnerisch am Tag `ende` endet, verlängert um die Tage der Hemmung, in denen sie
+    läuft. Ein Tag, den beide Hemmungen erfassen, zählt einmal. Gezählt wird ohne den Tag des Zugangs der Aufforderung, mit `guenstig` mit ihm (1 Ob 87/23k und 1 Ob 107/15i rechnen ihn mit,
+    1 Ob 41/99g hypothetisch nicht). Die Aufforderung wirkt nur, wenn sie spätestens am (verschobenen) letzten Tag ergeht: Eine abgelaufene Frist wird nicht gehemmt (OGH 1 Ob 8/02m). -/
+def mitHemmung (v : Verjaehrung) (r : Regel) (k : Fristkalender) (kf beendet guenstig : Bool) (beginn ende : Nat) : Nat :=
+  let corona := covidTage r k kf guenstig beginn ende
+  match v.aufforderung with
+  | some a =>
+    if a.toTag ≤ r.verschiebe k kf (ende + corona) then
+      let von := max (if guenstig then a.toTag - 1 else a.toTag) beginn
+      let bis := hemmungEnde r k kf beendet guenstig a v.antwort
+      let gehemmt := ende + (bis - von)
+      gehemmt + (covidTage r k kf guenstig beginn gehemmt - (min bis covidBis - max von (covidVon - 1)))
+    else ende + corona
+  | none => ende + corona
 
-/-- § 6 Abs 1 Satz 3: Letzter Tag der Klage unter Einrechnung der Hemmung durch die Aufforderung. Die
-    Hemmung wirkt nur, wenn die Aufforderung spätestens am letzten Tag der Frist ergeht; eine bereits
-    abgelaufene Frist wird nicht gehemmt. -/
-def klagefristEnde (v : Verjaehrung) : Tag :=
-  fristEndeOhneHemmung v +
+/-- § 6 Abs 1 Sätze 1 und 2: Ende der Frist ohne das Mindestjahr. Zehn Jahre nach der Entstehung, wenn der Schaden nicht bekanntgeworden ist oder aus einer strafbaren Handlung stammt
+    (`strafbar`); sonst drei Jahre ab Kenntnis, nicht nach den zehn Jahren (RS0130160). `zusatz` sind weitere Hemmungstage (nur für den Vergleich mit § 8 StEG), `spaetere` wählt die
+    Lesart, in der die Zehnjahresfrist nur verlängert (`StEG.Verfahren`); für das AHG ist sie `false`. -/
+def grundEnde (v : Verjaehrung) (zusatz : Nat) (r : Regel) (k : Fristkalender) (kf strafbar beendet spaetere guenstig : Bool) : Nat :=
+  let zehn := mitHemmung v r k kf beendet guenstig v.entstehung.toTag ((plusJahre v.entstehung 10).toTag + zusatz)
+  match v.kenntnis with
+  | none => zehn
+  | some d =>
+    let drei := mitHemmung v r k kf beendet guenstig d.toTag ((plusJahre d 3).toTag + zusatz)
+    if strafbar then (if spaetere then max drei zehn else zehn) else (if spaetere then drei else min drei zehn)
+
+/-- Rechnerisches Ende des Mindestjahrs nach Rechtskraft (Satz 1, „keinesfalls aber vor“; auch für die zehn Jahre, RS0050336); ohne Rechtskraft 0. -/
+def mindestEnde (v : Verjaehrung) : Nat :=
+  match v.rechtskraft with
+  | some rk => (plusJahre rk 1).toTag
+  | none => 0
+
+/-- Beginn des Mindestjahrs (Tag der Rechtskraft); ohne Rechtskraft 0. -/
+def mindestBeginn (v : Verjaehrung) : Nat :=
+  match v.rechtskraft with
+  | some rk => rk.toTag
+  | none => 0
+
+/-- Letzter Tag der Klage unter festen Annahmen: `kf` (der Karfreitag zählt als freier Tag), `strafbar`, `beendet` (die Antwort beendet die Hemmung), `spaetere` (siehe `grundEnde`) und
+    `guenstig` (die dem Geschädigten günstigere Zählung: Zugangstag, freies Ende der drei Monate, die Hemmungen schieben auch das Mindestjahr hinaus, wenn die Aufforderung darüber
+    hinausreicht). Eine Hemmung durch die Aufforderung, die vor dem Ende des Mindestjahrs endet, verlängert es nie (OGH 1 Ob 373/98d). Zuerst werden die Hemmungen gerechnet, dann wird das
+    Ende verschoben. -/
+def endeUnter (v : Verjaehrung) (zusatz : Nat) (r : Regel) (k : Fristkalender) (kf strafbar beendet spaetere guenstig : Bool) : Nat :=
+  let mindest := mindestEnde v + (if guenstig then covidTage r k kf guenstig (mindestBeginn v) (mindestEnde v) else 0)
+  let basis := max (grundEnde v zusatz r k kf strafbar beendet spaetere guenstig) mindest
+  r.verschiebe k kf
     (match v.aufforderung with
-     | some a => if a.toTag ≤ fristEndeOhneHemmung v then hemmungTage a v.antwort else 0
-     | none => 0)
+     | some a =>
+       if guenstig && decide (mindest < hemmungEnde r k kf beendet guenstig a v.antwort)
+       then max basis (mitHemmung v r k kf beendet guenstig (mindestBeginn v) (mindestEnde v)) else basis
+     | none => basis)
 
-/-- Der Ersatzanspruch ist verjährt, wenn am Tag `klage` das Fristende überschritten ist. -/
-def verjaehrt (v : Verjaehrung) (klage : Tag) : Bool :=
-  klagefristEnde v < klage
+/-- Die Wertung, ob die Antwort die Hemmung beendet; ohne Antwort `nein`. -/
+def eindeutigkeit (v : Verjaehrung) : Wertung :=
+  match v.antwort with
+  | some w => w.eindeutig
+  | none => .nein
 
-/-- § 6 Abs 2: Rückersatzansprüche verjähren sechs Monate nach Ablauf des Tages, an dem der
-    Rechtsträger den Ersatzanspruch anerkannt hat oder rechtskräftig verurteilt wurde. -/
-def rueckersatzVerjaehrt (anerkannt : Datum) (klage : Tag) : Bool :=
-  (plusMonate anerkannt 6).toTag < klage
+/-- Die Klagefrist als Tag oder als zwei mögliche Tage: Der frühere rechnet mit den für den Geschädigten ungünstigeren, der spätere mit den günstigeren Antworten auf die offenen Fragen
+    (strafbare Handlung, Eindeutigkeit der Antwort, Zugangstag, Ende der drei Monate, Mindestjahr, Karfreitag). `zusatz` und `spaetere` wie in `grundEnde`. -/
+def rechnung (v : Verjaehrung) (zusatz : Nat) (spaetere : Bool) (r : Regel) (k : Fristkalender) : Ende :=
+  Ende.aus
+    (k.auswerten (fun kf => endeUnter v zusatz r k kf (decide (v.strafbar = .ja)) (decide (eindeutigkeit v ≠ .nein)) false false)).frueh
+    (k.auswerten (fun kf => endeUnter v zusatz r k kf (decide (v.strafbar ≠ .nein)) (decide (eindeutigkeit v = .ja)) spaetere true)).spaet
 
-/-- Befund: Die Hemmung dauert höchstens bis zum Ende der Frist von drei Monaten. -/
-theorem hemmung_hoechstens_drei_monate (a : Datum) (z : Option Tag) :
-    hemmungTage a z ≤ aufforderungsfristEnde a - a.toTag := by
-  unfold hemmungTage
-  cases z <;> simp <;> omega
+/-- Tag, mit dem die geltende Fassung des § 6 Abs 1 in Kraft trat (§ 15 Abs 2 AHG: „mit Ablauf des 28. Februar 2013“). -/
+def fassungSeit : Datum := ⟨2013, 3, 1⟩
 
-/-- Befund: Die Aufforderung verkürzt die Klagefrist nie. -/
-theorem aufforderung_verlaengert (v : Verjaehrung) (a : Datum) :
-    klagefristEnde { v with aufforderung := none } ≤ klagefristEnde { v with aufforderung := some a } := by
-  have h : fristEndeOhneHemmung { v with aufforderung := none } =
-      fristEndeOhneHemmung { v with aufforderung := some a } := by
-    simp [fristEndeOhneHemmung]
-  show fristEndeOhneHemmung { v with aufforderung := none } + 0 ≤
-    fristEndeOhneHemmung { v with aufforderung := some a } +
-      (if a.toTag ≤ fristEndeOhneHemmung { v with aufforderung := some a }
-        then hemmungTage a v.antwort else 0)
-  rw [h]
-  split <;> simp
+/-- Für einen Schaden, der vor dem 1. März 2013 entstanden ist: Die frühere Fassung (`NOR12012971`) verlängerte auf zehn Jahre nur bei einem „Verbrechen“, einem engeren Kreis als heute; eine
+    Übergangsregel wurde nicht gefunden. Ein `ja` zur strafbaren Handlung wird deshalb `offen`. -/
+def fassungsbereinigt (v : Verjaehrung) : Verjaehrung :=
+  if Grundlagen.Datum.lt v.entstehung fassungSeit && decide (v.strafbar = .ja) then { v with strafbar := .offen } else v
 
-/-- Befund (§ 6 Abs 1 Satz 3): Eine Aufforderung nach dem Ende der Frist hemmt nichts: Kenntnis am 1. Jänner
-    2020, Ende am 1. Jänner 2023; eine Aufforderung am 1. Februar 2023 verlängert die Frist nicht, die Klage
-    am 15. März 2023 ist verjährt, während die Aufforderung am 1. Jänner 2023 (letzter Tag) sie um 90 Tage
-    verlängert. -/
+/-- § 6 Abs 1: Die Klagefrist nach der Regel `r` im Kalender `k`; `none`, wenn ein Datum vor dem Jahr 2000 liegt oder die Eingaben einander widersprechen (`zaehlbar`). -/
+def klagefrist (v : Verjaehrung) (r : Regel) (k : Fristkalender) : Option Ende :=
+  if zaehlbar v then some (rechnung (fassungsbereinigt v) 0 false r k) else none
+
+/-- § 6 Abs 1: Ist der Ersatzanspruch am Tag `klage` verjährt? `offen` zwischen den möglichen Fristenden; `none` wie `klagefrist`. -/
+def verjaehrt (v : Verjaehrung) (r : Regel) (k : Fristkalender) (klage : Tag) : Option Wertung :=
+  (klagefrist v r k).map fun e => (e.rechtzeitig klage).nicht
+
+/-- § 6 Abs 2: Ende der sechs Monate für Rückersatzansprüche, mit § 2 1. COVID-19-JuBG und verschoben wie die Klagefrist. -/
+def rueckersatzEnde (anerkannt : Datum) (r : Regel) (k : Fristkalender) : Ende :=
+  let t := (plusMonate anerkannt 6).toTag
+  let ende := fun guenstig kf => r.verschiebe k kf (t + covidTage r k kf guenstig anerkannt.toTag t)
+  Ende.aus (k.auswerten (ende false)).frueh (k.auswerten (ende true)).spaet
+
+/-- § 6 Abs 2: Rückersatzansprüche verjähren sechs Monate nach Ablauf des Tages, an dem der Rechtsträger den Ersatzanspruch anerkannt hat oder rechtskräftig verurteilt wurde;
+    `none` vor dem Jahr 2000. -/
+def rueckersatzVerjaehrt (anerkannt : Datum) (r : Regel) (k : Fristkalender) (klage : Tag) : Option Wertung :=
+  if ab2000 anerkannt then some ((rueckersatzEnde anerkannt r k).rechtzeitig klage).nicht else none
+
+/-- Befund: Die Hemmung durch die Aufforderung dauert höchstens bis zum (in der günstigen Lesart verschobenen) Ende der drei Monate. -/
+theorem hemmung_hoechstens_drei_monate (r : Regel) (k : Fristkalender) (kf b g : Bool) (a : Datum) (w : Option Antwort) :
+    hemmungEnde r k kf b g a w ≤ if g then r.verschiebe k kf (plusMonate a 3).toTag else (plusMonate a 3).toTag := by
+  unfold hemmungEnde
+  dsimp only
+  cases w <;> cases b <;> simp <;> omega
+
+/-- Die Tage nach § 2 1. COVID-19-JuBG sind keine oder alle des Zeitraums nach dem Beginn. -/
+theorem covidTage_oder (r : Regel) (k : Fristkalender) (kf g : Bool) (beginn ende : Nat) :
+    covidTage r k kf g beginn ende = 0 ∨ covidTage r k kf g beginn ende = covidBis - max beginn (covidVon - 1) := by
+  unfold covidTage
+  by_cases h : covidVon ≤ (if g then r.verschiebe k kf ende else ende)
+  · exact Or.inr (ite_eq_left h)
+  · exact Or.inl (ite_eq_right h)
+
+/-- Ein späteres Ende und ein früherer Beginn ergeben nie weniger Tage nach § 2 1. COVID-19-JuBG. -/
+theorem covidTage_mono (r : Regel) (k : Fristkalender) (kf g : Bool) {beginn beginn' ende ende' : Nat}
+    (hb : beginn' ≤ beginn) (he : ende ≤ ende') : covidTage r k kf g beginn ende ≤ covidTage r k kf g beginn' ende' := by
+  have hx : (if g then r.verschiebe k kf ende else ende) ≤ (if g then r.verschiebe k kf ende' else ende') := by
+    cases g
+    · exact he
+    · exact verschiebeP_mono _ _ _ _ he
+  unfold covidTage
+  by_cases h : covidVon ≤ (if g then r.verschiebe k kf ende else ende)
+  · rw [ite_eq_left h, ite_eq_left (Nat.le_trans h hx)]
+    omega
+  · rw [ite_eq_right h]
+    exact Nat.zero_le _
+
+/-- Die günstigere Zählung ergibt nie weniger Tage nach § 2 1. COVID-19-JuBG. -/
+theorem covidTage_guenstig (r : Regel) (k : Fristkalender) (kf : Bool) (beginn ende : Nat) :
+    covidTage r k kf false beginn ende ≤ covidTage r k kf true beginn ende := by
+  unfold covidTage
+  by_cases h : covidVon ≤ ende
+  · have h' : covidVon ≤ r.verschiebe k kf ende := Nat.le_trans h (verschiebe_nie_frueher r k kf ende)
+    simp [h, h']
+  · simp [h]
+
+/-- Die Hemmung verkürzt eine Frist nie. -/
+theorem mitHemmung_nie_frueher (v : Verjaehrung) (r : Regel) (k : Fristkalender) (kf b g : Bool) (beginn ende : Nat) :
+    ende ≤ mitHemmung v r k kf b g beginn ende := by
+  unfold mitHemmung
+  cases v.aufforderung with
+  | none => exact Nat.le_add_right _ _
+  | some a => dsimp only; split <;> omega
+
+/-- **Satz (Fortlaufhemmung, monoton):** Ein späteres rechnerisches Ende und ein früherer Beginn ergeben nie ein früheres Ende. -/
+theorem mitHemmung_mono (v : Verjaehrung) (r : Regel) (k : Fristkalender) (kf b g : Bool) {beginn beginn' ende ende' : Nat}
+    (hb : beginn' ≤ beginn) (he : ende ≤ ende') : mitHemmung v r k kf b g beginn ende ≤ mitHemmung v r k kf b g beginn' ende' := by
+  have hc := covidTage_mono r k kf g hb he
+  unfold mitHemmung
+  cases v.aufforderung with
+  | none => dsimp only; omega
+  | some a =>
+    dsimp only
+    generalize (if g = true then a.toTag - 1 else a.toTag) = von
+    generalize hemmungEnde r k kf b g a v.antwort = bis
+    by_cases h : a.toTag ≤ r.verschiebe k kf (ende + covidTage r k kf g beginn ende)
+    · have h' : a.toTag ≤ r.verschiebe k kf (ende' + covidTage r k kf g beginn' ende') :=
+        Nat.le_trans h (verschiebeP_mono _ _ _ _ (by omega))
+      rw [ite_eq_left h, ite_eq_left h']
+      have hg : ende + (bis - max von beginn) ≤ ende' + (bis - max von beginn') := by omega
+      have h2 := covidTage_mono r k kf g hb hg
+      have o1 := covidTage_oder r k kf g beginn (ende + (bis - max von beginn))
+      have o2 := covidTage_oder r k kf g beginn' (ende' + (bis - max von beginn'))
+      omega
+    · rw [ite_eq_right h]
+      split
+      · have h2 := covidTage_mono r k kf g hb (show ende ≤ ende' + (bis - max von beginn') by omega)
+        have o1 := covidTage_oder r k kf g beginn ende
+        have o2 := covidTage_oder r k kf g beginn' (ende' + (bis - max von beginn'))
+        omega
+      · omega
+
+/-- Ohne Aufforderung endet keine Frist später als mit ihr. -/
+theorem mitHemmung_aufforderung (v : Verjaehrung) (a : Datum) (r : Regel) (k : Fristkalender) (kf b g : Bool) (beginn ende : Nat) :
+    mitHemmung { v with aufforderung := none } r k kf b g beginn ende ≤ mitHemmung { v with aufforderung := some a } r k kf b g beginn ende := by
+  unfold mitHemmung
+  dsimp only
+  generalize (if g = true then a.toTag - 1 else a.toTag) = von
+  generalize hemmungEnde r k kf b g a v.antwort = bis
+  split
+  · have h2 := covidTage_mono r k kf g (Nat.le_refl beginn) (Nat.le_add_right ende (bis - max von beginn))
+    have o1 := covidTage_oder r k kf g beginn ende
+    have o2 := covidTage_oder r k kf g beginn (ende + (bis - max von beginn))
+    omega
+  · exact Nat.le_refl _
+
+/-- Verlängert die Hemmung jede Frist bei `w` mindestens so weit wie bei `v` und stimmen Kenntnis und Entstehung überein, endet die Frist ohne Mindestjahr bei `w` nie früher. -/
+theorem grundEnde_mono {v w : Verjaehrung} {r : Regel} {k : Fristkalender} {kf b g : Bool} (hk : v.kenntnis = w.kenntnis) (he : v.entstehung = w.entstehung)
+    (h : ∀ beginn ende, mitHemmung v r k kf b g beginn ende ≤ mitHemmung w r k kf b g beginn ende) (z : Nat) (s p : Bool) :
+    grundEnde v z r k kf s b p g ≤ grundEnde w z r k kf s b p g := by
+  unfold grundEnde
+  dsimp only
+  rw [← hk, ← he]
+  have h2 := h v.entstehung.toTag ((plusJahre v.entstehung 10).toTag + z)
+  cases v.kenntnis with
+  | none => exact h2
+  | some d =>
+    have h1 := h d.toTag ((plusJahre d 3).toTag + z)
+    cases s <;> cases p <;> simp only [Bool.false_eq_true, ite_true, ite_false] <;> omega
+
+/-- Die günstigere Zählung des Zugangstags und des Endes der drei Monate verkürzt keine Frist. -/
+theorem mitHemmung_guenstig (v : Verjaehrung) (r : Regel) (k : Fristkalender) (kf b : Bool) (beginn ende : Nat) :
+    mitHemmung v r k kf b false beginn ende ≤ mitHemmung v r k kf b true beginn ende := by
+  have hc := covidTage_guenstig r k kf beginn ende
+  unfold mitHemmung
+  cases v.aufforderung with
+  | none => dsimp only; omega
+  | some a =>
+    dsimp only
+    have hbis : hemmungEnde r k kf b false a v.antwort ≤ hemmungEnde r k kf b true a v.antwort := by
+      unfold hemmungEnde
+      have h : ((plusMonate a 3).toTag : Nat) ≤ r.verschiebe k kf (plusMonate a 3).toTag := verschiebe_nie_frueher r k kf _
+      show (match v.antwort with
+        | some w => if b then min w.zugestellt (plusMonate a 3).toTag else (plusMonate a 3).toTag
+        | none => (plusMonate a 3).toTag) ≤
+        (match v.antwort with
+        | some w => if b then min w.zugestellt (r.verschiebe k kf (plusMonate a 3).toTag) else r.verschiebe k kf (plusMonate a 3).toTag
+        | none => r.verschiebe k kf (plusMonate a 3).toTag)
+      cases v.antwort with
+      | none => exact h
+      | some w =>
+        cases b
+        · exact h
+        · exact Nat.le_min.2 ⟨Nat.min_le_left _ _, Nat.le_trans (Nat.min_le_right _ _) h⟩
+    simp only [Bool.false_eq_true, ite_false, ite_true]
+    generalize hemmungEnde r k kf b false a v.antwort = bis at hbis ⊢
+    generalize hemmungEnde r k kf b true a v.antwort = bis' at hbis ⊢
+    by_cases h : a.toTag ≤ r.verschiebe k kf (ende + covidTage r k kf false beginn ende)
+    · have h' : a.toTag ≤ r.verschiebe k kf (ende + covidTage r k kf true beginn ende) :=
+        Nat.le_trans h (verschiebeP_mono _ _ _ _ (by omega))
+      rw [ite_eq_left h, ite_eq_left h']
+      have hg : ende + (bis - max a.toTag beginn) ≤ ende + (bis' - max (a.toTag - 1) beginn) := by omega
+      have h1 := covidTage_guenstig r k kf beginn (ende + (bis - max a.toTag beginn))
+      have h2 := covidTage_mono r k kf true (Nat.le_refl beginn) hg
+      have o1 := covidTage_oder r k kf false beginn (ende + (bis - max a.toTag beginn))
+      have o2 := covidTage_oder r k kf true beginn (ende + (bis' - max (a.toTag - 1) beginn))
+      omega
+    · rw [ite_eq_right h]
+      split
+      · have h2 := covidTage_mono r k kf true (Nat.le_refl beginn) (show ende ≤ ende + (bis' - max (a.toTag - 1) beginn) by omega)
+        have o1 := covidTage_oder r k kf false beginn ende
+        have o2 := covidTage_oder r k kf true beginn (ende + (bis' - max (a.toTag - 1) beginn))
+        omega
+      · omega
+
+/-- Die günstigere Zählung verkürzt die Frist ohne Mindestjahr nicht. -/
+theorem grundEnde_guenstig (v : Verjaehrung) (z : Nat) (r : Regel) (k : Fristkalender) (kf s b p : Bool) :
+    grundEnde v z r k kf s b p false ≤ grundEnde v z r k kf s b p true := by
+  unfold grundEnde
+  dsimp only
+  have h2 := mitHemmung_guenstig v r k kf b v.entstehung.toTag ((plusJahre v.entstehung 10).toTag + z)
+  cases v.kenntnis with
+  | none => exact h2
+  | some d =>
+    have h1 := mitHemmung_guenstig v r k kf b d.toTag ((plusJahre d 3).toTag + z)
+    cases s <;> cases p <;> simp only [Bool.false_eq_true, ite_true, ite_false] <;> omega
+
+/-- **Satz (Mindestjahr):** Unter keiner Annahme endet die Klagefrist vor dem rechnerischen Ende des Mindestjahrs. -/
+theorem mindestEnde_le_endeUnter (v : Verjaehrung) (z : Nat) (r : Regel) (k : Fristkalender) (kf s b p g : Bool) :
+    mindestEnde v ≤ endeUnter v z r k kf s b p g := by
+  unfold endeUnter
+  refine Nat.le_trans ?_ (verschiebe_nie_frueher r k kf _)
+  generalize (if g = true then covidTage r k kf g (mindestBeginn v) (mindestEnde v) else 0) = c
+  cases v.aufforderung with
+  | none => dsimp only; omega
+  | some a => dsimp only; repeat' split
+              all_goals omega
+
+/-- **Satz (Ablaufhemmung durch Rechtskraft):** Bis ein Jahr nach der Rechtskraft der rechtsverletzenden Entscheidung ist der Anspruch nie verjährt, auch wenn die zehn Jahre
+    abgelaufen sind (RS0114221, RS0050336). -/
+theorem rechtskraft_haelt_verjaehrung_offen (v : Verjaehrung) (d : Datum) (klage : Tag) (r : Regel) (k : Fristkalender)
+    (hz : zaehlbar v = true) (hr : v.rechtskraft = some d) (hk : klage ≤ (plusJahre d 1).toTag) :
+    verjaehrt v r k klage = some .nein := by
+  have hr' : (fassungsbereinigt v).rechtskraft = some d := by
+    unfold fassungsbereinigt
+    split <;> exact hr
+  have hm : mindestEnde (fassungsbereinigt v) = (plusJahre d 1).toTag := by simp [mindestEnde, hr']
+  have h : ∀ kf, klage ≤ endeUnter (fassungsbereinigt v) 0 r k kf (decide ((fassungsbereinigt v).strafbar = .ja))
+      (decide (eindeutigkeit (fassungsbereinigt v) ≠ .nein)) false false := fun kf =>
+    Nat.le_trans hk (hm ▸ mindestEnde_le_endeUnter (fassungsbereinigt v) 0 r k kf _ _ _ _)
+  have haus : ∀ a b : Nat, klage ≤ a → klage ≤ (Ende.aus a b).frueh := fun a b ha => by rw [aus_frueh]; exact ha
+  have hfr : klage ≤ (rechnung (fassungsbereinigt v) 0 false r k).frueh := by
+    unfold rechnung
+    apply haus
+    unfold Fristkalender.auswerten
+    cases k.karfreitagNotifiziert with
+    | ja => exact h true
+    | nein => exact h false
+    | offen => exact haus _ _ (h false)
+  simp only [verjaehrt, klagefrist, hz, ite_true, Option.map_some]
+  rw [rechtzeitig_ja_wenn_le_frueh _ _ hfr]
+  rfl
+
+/-- **Satz (Aufforderung verkürzt nie):** Unter jeder Annahme ist die Klagefrist mit einer Aufforderung mindestens so lang wie ohne. -/
+theorem aufforderung_verlaengert (v : Verjaehrung) (a : Datum) (z : Nat) (r : Regel) (k : Fristkalender) (kf s b p g : Bool) :
+    endeUnter { v with aufforderung := none } z r k kf s b p g ≤ endeUnter { v with aufforderung := some a } z r k kf s b p g := by
+  have hg : grundEnde { v with aufforderung := none } z r k kf s b p g ≤ grundEnde { v with aufforderung := some a } z r k kf s b p g :=
+    grundEnde_mono (v := { v with aufforderung := none }) (w := { v with aufforderung := some a }) rfl rfl
+      (mitHemmung_aufforderung v a r k kf b g) z s p
+  unfold endeUnter
+  apply verschiebeP_mono
+  dsimp only
+  have hm : mindestEnde { v with aufforderung := none } = mindestEnde { v with aufforderung := some a } := rfl
+  have hmb : mindestBeginn { v with aufforderung := none } = mindestBeginn { v with aufforderung := some a } := rfl
+  rw [hm, hmb]
+  generalize (if g = true then covidTage r k kf g (mindestBeginn { v with aufforderung := some a }) (mindestEnde { v with aufforderung := some a }) else 0) = c
+  repeat' split
+  all_goals omega
+
+/-- **Satz (Strafbare Handlung verkürzt nie):** Unter gleichen übrigen Annahmen endet die Frist mit der strafbaren Handlung nie früher. -/
+theorem strafbar_nie_kuerzer (v : Verjaehrung) (z : Nat) (r : Regel) (k : Fristkalender) (kf b p g : Bool) :
+    endeUnter v z r k kf false b p g ≤ endeUnter v z r k kf true b p g := by
+  have hg : grundEnde v z r k kf false b p g ≤ grundEnde v z r k kf true b p g := by
+    unfold grundEnde
+    cases v.kenntnis with
+    | none => exact Nat.le_refl _
+    | some d => cases p <;> simp only [Bool.false_eq_true, ite_true, ite_false] <;> omega
+  unfold endeUnter
+  apply verschiebeP_mono
+  generalize (if g = true then covidTage r k kf g (mindestBeginn v) (mindestEnde v) else 0) = c
+  cases v.aufforderung with
+  | none => dsimp only; omega
+  | some a => dsimp only; repeat' split
+              all_goals omega
+
+/-- **Satz (Aufforderung ganz im Mindestjahr, 1 Ob 373/98d, für alle Eingaben):** Endet die Hemmung spätestens ein Jahr nach der Rechtskraft und reicht auch die um sie verlängerte
+    laufende Frist nicht darüber hinaus, ändert die Aufforderung unter keiner Annahme etwas. -/
+theorem aufforderung_im_mindestjahr_bedeutungslos (v : Verjaehrung) (a : Datum) (z : Nat) (r : Regel) (k : Fristkalender) (kf s b p g : Bool)
+    (h1 : hemmungEnde r k kf b g a v.antwort ≤ mindestEnde v)
+    (h2 : grundEnde { v with aufforderung := some a } z r k kf s b p g ≤ mindestEnde v) :
+    endeUnter { v with aufforderung := some a } z r k kf s b p g = endeUnter { v with aufforderung := none } z r k kf s b p g := by
+  have hle : grundEnde { v with aufforderung := none } z r k kf s b p g ≤ mindestEnde v :=
+    Nat.le_trans (grundEnde_mono (v := { v with aufforderung := none }) (w := { v with aufforderung := some a }) rfl rfl
+      (mitHemmung_aufforderung v a r k kf b g) z s p) h2
+  have hm : mindestEnde { v with aufforderung := some a } = mindestEnde v := rfl
+  have hm' : mindestEnde { v with aufforderung := none } = mindestEnde v := rfl
+  have hb : mindestBeginn { v with aufforderung := some a } = mindestBeginn v := rfl
+  have hb' : mindestBeginn { v with aufforderung := none } = mindestBeginn v := rfl
+  unfold endeUnter
+  dsimp only
+  rw [hm, hm', hb, hb']
+  have hnot : ¬ (mindestEnde v + (if g then covidTage r k kf g (mindestBeginn v) (mindestEnde v) else 0)
+      < hemmungEnde r k kf b g a v.antwort) := by omega
+  simp only [hnot, decide_false, Bool.and_false, Bool.false_eq_true, ite_false]
+  exact congrArg _ (by omega)
+
+/-- Die Verschiebung geht höchstens um die Zahl der erlaubten Schritte nach vorne. -/
+theorem verschiebeP_le_add (fr : Tag → Bool) : ∀ (n t : Nat), verschiebeP fr n t ≤ t + n
+  | 0, t => Nat.le_refl t
+  | n + 1, t => by
+    show (if fr t then verschiebeP fr n (t + 1) else t) ≤ t + (n + 1)
+    by_cases hf : fr t = true
+    · rw [ite_eq_left hf]
+      exact Nat.le_trans (verschiebeP_le_add fr n (t + 1)) (Nat.le_of_eq (Nat.add_right_comm t 1 n))
+    · rw [ite_eq_right hf]
+      exact Nat.le_add_right _ _
+
+/-- **Satz (Zehnjahresschranke, RS0130160, für alle Eingaben ohne Rechtskraft, Aufforderung und strafbare Handlung):** Für einen Schaden, der seit dem 30. April 2020 entstanden ist, endet die
+    Frist nie nach dem (verschobenen) Ende der zehn Jahre, auch wenn die Kenntnis erst im zehnten Jahr eintritt. -/
+theorem zehnjahresschranke (v : Verjaehrung) (r : Regel) (k : Fristkalender) (kf b g : Bool) (hr : v.rechtskraft = none)
+    (ha : v.aufforderung = none) (h : covidBis ≤ v.entstehung.toTag) :
+    endeUnter v 0 r k kf false b false g ≤ r.verschiebe k kf (plusJahre v.entstehung 10).toTag := by
+  have hc : ∀ t, covidTage r k kf g v.entstehung.toTag t = 0 := fun t => by
+    have h0 : covidBis - max v.entstehung.toTag (covidVon - 1) = 0 := Nat.sub_eq_zero_of_le (Nat.le_trans h (Nat.le_max_left _ _))
+    unfold covidTage
+    repeat' split
+    all_goals first | exact h0 | rfl
+  have hz : mitHemmung v r k kf b g v.entstehung.toTag ((plusJahre v.entstehung 10).toTag + 0) = (plusJahre v.entstehung 10).toTag := by
+    simp [mitHemmung, ha, hc]
+  have hg : grundEnde v 0 r k kf false b false g ≤ (plusJahre v.entstehung 10).toTag := by
+    unfold grundEnde
+    dsimp only
+    rw [hz]
+    cases v.kenntnis with
+    | none => exact Nat.le_refl _
+    | some d => simp only [Bool.false_eq_true, ite_false]; exact Nat.min_le_right _ _
+  have hm : mindestEnde v = 0 := by simp [mindestEnde, hr]
+  have hcm : covidTage r k kf g (mindestBeginn v) 0 = 0 := by
+    have hv : ¬ covidVon ≤ 0 := by decide
+    have h0 : r.verschiebe k kf 0 ≤ maxVerschiebung :=
+      Nat.le_trans (verschiebeP_le_add (r.frei k kf) maxVerschiebung 0) (Nat.le_of_eq (Nat.zero_add _))
+    have hv' : ¬ covidVon ≤ r.verschiebe k kf 0 := fun h =>
+      absurd (Nat.le_trans h h0) (by decide)
+    cases g <;> simp [covidTage, hv, hv']
+  unfold endeUnter
+  apply verschiebeP_mono
+  simp only [ha, hm, hcm, ite_self, Nat.add_zero, Nat.max_zero]
+  exact hg
+
+/-- Befund (§ 6 Abs 1 Satz 3, 1 Ob 8/02m): Eine Aufforderung nach dem Ende der Frist hemmt nichts: Kenntnis am 1. Jänner 2021, Ende am Dienstag, 2. Jänner 2024 (der 1. ist
+    Feiertag); eine Aufforderung am 1. Februar 2024 verlängert die Frist nicht, eine am 2. Jänner 2024 (letzter Tag) sehr wohl. -/
 theorem aufforderung_nach_ablauf_hemmt_nicht :
-    let v : Verjaehrung := { kenntnis := ⟨2020, 1, 1⟩, entstehung := ⟨2020, 1, 1⟩ }
-    verjaehrt { v with aufforderung := some ⟨2023, 2, 1⟩ } (tagNr 2023 3 15) = true ∧
-    verjaehrt { v with aufforderung := some ⟨2023, 1, 1⟩ } (tagNr 2023 3 15) = false := by
-  decide
-
-/-- Befund (`rechtskraft_haelt_verjaehrung_offen`): Ohne Hemmung und ohne zehnjährige Frist ist ein
-    Ersatzanspruch bis ein Jahr nach der Rechtskraft der rechtsverletzenden Entscheidung nie
-    verjährt (Ablaufhemmung, RS0114221). -/
-theorem rechtskraft_haelt_verjaehrung_offen (v : Verjaehrung) (r : Datum) (klage : Tag)
-    (h10 : v.zehnJahre = false) (hr : v.rechtskraft = some r) (ha : v.aufforderung = none)
-    (hk : klage ≤ (plusJahre r 1).toTag) :
-    verjaehrt v klage = false := by
-  simp only [verjaehrt, klagefristEnde, fristEndeOhneHemmung, h10, hr, ha]
-  simp
-  exact Nat.le_trans hk (Nat.le_max_right _ _)
+    let v : Verjaehrung := { kenntnis := some ⟨2021, 1, 1⟩, entstehung := ⟨2021, 1, 1⟩, strafbar := .nein }
+    verjaehrt { v with aufforderung := some ⟨2024, 2, 1⟩ } .zivilrecht (argKalender .offen) (tagNr 2024 3 15) = some .ja ∧
+    verjaehrt { v with aufforderung := some ⟨2024, 1, 2⟩ } .zivilrecht (argKalender .offen) (tagNr 2024 3 15) = some .nein := by
+  decide +kernel
 
 /-! ## Beispiele (alle Ausgänge, Nicht-Leerheit) -/
 
@@ -800,29 +1191,213 @@ theorem organ_beispiele :
     haftende 1 1 = [1] ∧ haftende 1 2 = [1, 2] := by
   decide
 
-/-- Beispiele zu Verjährung und Aufforderung. Schaden bekannt am 9. Oktober 2026: Ende der drei Jahre am
-    9. Oktober 2029. Eine Klage am Tag danach ist verjährt, am 9. Oktober 2029 nicht. Antwortet der
-    Rechtsträger auf die Aufforderung vom 5. Dezember 2026 am 20. Dezember 2026, verschiebt sich das Ende
-    um 15 Tage; ohne Antwort um die Zeit bis zum 5. März 2027 (90 Tage). Mit zehn Jahren endet die
-    Frist am 9. Oktober 2036. Rückersatz: Anerkenntnis am 15. Jänner 2027, die Klage am 15. Juli 2027
-    ist rechtzeitig, am 16. Juli 2027 verjährt. -/
+/-- Kurzform für die Beispiele: verjährt nach der Voreinstellung des Zivilrechts im Kalender des ARG (Karfreitag offen)? -/
+abbrev beispielVerjaehrt (v : Verjaehrung) (klage : Tag) : Option Wertung := verjaehrt v Regel.zivilrecht (argKalender .offen) klage
+
+/-- Schaden entstanden und bekannt am 9. Oktober 2026, keine strafbare Handlung. -/
+def beispielVerjaehrung : Verjaehrung :=
+  { kenntnis := some ⟨2026, 10, 9⟩, entstehung := ⟨2026, 10, 9⟩, strafbar := .nein }
+
+/-- Schaden entstanden und bekannt am Tag `d`, keine strafbare Handlung. -/
+def beispielSeit (d : Datum) : Verjaehrung := { kenntnis := some d, entstehung := d, strafbar := .nein }
+
+/-- Ende der drei Jahre am 9. Oktober 2029 (Dienstag), beidseitig. Die Aufforderung vom 5. Dezember 2026 mit eindeutiger Antwort am 20. Dezember 2026 hemmt 15 Tage, mit dem Tag des
+    Zugangs 16 (24. oder 25. Oktober 2029, dazwischen `offen`); ohne Antwort 90 oder 91 Tage (7. oder 8. Jänner 2030). Ist offen, ob die Antwort eindeutig ist, liegt alles dazwischen `offen`. -/
 theorem verjaehrung_beispiele :
-    let v : Verjaehrung := { kenntnis := ⟨2026, 10, 9⟩, entstehung := ⟨2026, 10, 9⟩ }
-    verjaehrt v (tagNr 2029 10 9) = false ∧ verjaehrt v (tagNr 2029 10 10) = true ∧
-    hemmungTage ⟨2026, 12, 5⟩ (some (tagNr 2026 12 20)) = 15 ∧
-    hemmungTage ⟨2026, 12, 5⟩ none = 90 ∧
-    klageVorFristablauf ⟨2026, 12, 5⟩ (tagNr 2027 3 5) = true ∧
-    klageVorFristablauf ⟨2026, 12, 5⟩ (tagNr 2027 3 6) = false ∧
-    verjaehrt { v with aufforderung := some ⟨2026, 12, 5⟩, antwort := some (tagNr 2026 12 20) }
-      (tagNr 2029 10 24) = false ∧
-    verjaehrt { v with aufforderung := some ⟨2026, 12, 5⟩, antwort := some (tagNr 2026 12 20) }
-      (tagNr 2029 10 25) = true ∧
-    verjaehrt { v with zehnJahre := true } (tagNr 2036 10 9) = false ∧
-    verjaehrt { v with zehnJahre := true } (tagNr 2036 10 10) = true ∧
-    verjaehrt { v with rechtskraft := some ⟨2028, 11, 1⟩ } (tagNr 2029 11 1) = false ∧
-    rueckersatzVerjaehrt ⟨2027, 1, 15⟩ (tagNr 2027 7 15) = false ∧
-    rueckersatzVerjaehrt ⟨2027, 1, 15⟩ (tagNr 2027 7 16) = true := by
-  decide
+    let v := beispielVerjaehrung
+    let a : Option Datum := some ⟨2026, 12, 5⟩
+    beispielVerjaehrt v (tagNr 2029 10 9) = some .nein ∧ beispielVerjaehrt v (tagNr 2029 10 10) = some .ja ∧
+    beispielVerjaehrt { v with aufforderung := a, antwort := some ⟨tagNr 2026 12 20, .ja⟩ } (tagNr 2029 10 24) = some .nein ∧
+    beispielVerjaehrt { v with aufforderung := a, antwort := some ⟨tagNr 2026 12 20, .ja⟩ } (tagNr 2029 10 25) = some .offen ∧
+    beispielVerjaehrt { v with aufforderung := a, antwort := some ⟨tagNr 2026 12 20, .ja⟩ } (tagNr 2029 10 26) = some .ja ∧
+    beispielVerjaehrt { v with aufforderung := a, antwort := some ⟨tagNr 2026 12 20, .offen⟩ } (tagNr 2029 10 26) = some .offen ∧
+    beispielVerjaehrt { v with aufforderung := a, antwort := some ⟨tagNr 2026 12 20, .offen⟩ } (tagNr 2030 1 9) = some .ja ∧
+    beispielVerjaehrt { v with aufforderung := a } (tagNr 2030 1 7) = some .nein ∧
+    beispielVerjaehrt { v with aufforderung := a } (tagNr 2030 1 8) = some .offen ∧
+    beispielVerjaehrt { v with aufforderung := a } (tagNr 2030 1 9) = some .ja := by
+  decide +kernel
+
+/-- Ende der drei Monate an einem freien Tag: Aufforderung am 6. Dezember 2026, die drei Monate enden am Samstag, dem 6. März 2027. Bis 7. Jänner 2030 ist die Klage jedenfalls rechtzeitig,
+    nach dem 10. Jänner 2030 (Zugangstag und Montag, 8. März) jedenfalls verjährt. -/
+theorem verjaehrung_ende_drei_monate :
+    let v := { beispielVerjaehrung with aufforderung := some ⟨2026, 12, 6⟩ }
+    beispielVerjaehrt v (tagNr 2030 1 7) = some .nein ∧ beispielVerjaehrt v (tagNr 2030 1 8) = some .offen ∧
+    beispielVerjaehrt v (tagNr 2030 1 10) = some .offen ∧ beispielVerjaehrt v (tagNr 2030 1 11) = some .ja := by
+  decide +kernel
+
+/-- Samstag: Kenntnis am 15. September 2026, das rechnerische Ende am 15. September 2029 rückt auf Montag, den 17. September. -/
+theorem verjaehrung_samstag :
+    let v := beispielSeit ⟨2026, 9, 15⟩
+    beispielVerjaehrt v (tagNr 2029 9 17) = some .nein ∧ beispielVerjaehrt v (tagNr 2029 9 18) = some .ja ∧
+    verjaehrt v .keine (argKalender .offen) (tagNr 2029 9 16) = some .ja := by
+  decide +kernel
+
+/-- **OGH 1 Ob 87/23k:** Festnahme am 24. Juli 2017, Aufforderung am 17. Juli 2020, Ablehnung zugestellt am 17. Oktober 2020. Die 40 Tage des § 2 1. COVID-19-JuBG und die Hemmung durch die
+    Aufforderung führen auf den 3. oder, mit dem Tag des Zugangs (so der OGH: 48 Tage ab dem 17. Oktober), den 4. Dezember 2020. Ohne Aufforderung endet die Frist am 2. September 2020. -/
+theorem verjaehrung_covid_1ob87_23k :
+    let v := beispielSeit ⟨2017, 7, 24⟩
+    let w := { v with aufforderung := some ⟨2020, 7, 17⟩, antwort := some ⟨tagNr 2020 10 17, .ja⟩ }
+    beispielVerjaehrt w (tagNr 2020 12 3) = some .nein ∧ beispielVerjaehrt w (tagNr 2020 12 4) = some .offen ∧
+    beispielVerjaehrt w (tagNr 2020 12 5) = some .ja ∧
+    beispielVerjaehrt v (tagNr 2020 9 2) = some .nein ∧ beispielVerjaehrt v (tagNr 2020 9 3) = some .ja := by
+  decide +kernel
+
+/-- Grenzen des § 2 1. COVID-19-JuBG: Eine Frist, die vor dem 22. März 2020 abgelaufen ist, bleibt abgelaufen; Ende am 22. März: 40 Tage später (4. Mai, der 1. Mai ist Feiertag).
+    Endet sie rechnerisch am Samstag, dem 21. März, ist offen, ob sie bis 23. März oder bis 30. April läuft. -/
+theorem verjaehrung_covid_grenzen :
+    beispielVerjaehrt (beispielSeit ⟨2017, 3, 20⟩) (tagNr 2020 3 21) = some .ja ∧
+    beispielVerjaehrt (beispielSeit ⟨2017, 3, 22⟩) (tagNr 2020 5 4) = some .nein ∧
+    beispielVerjaehrt (beispielSeit ⟨2017, 3, 22⟩) (tagNr 2020 5 5) = some .ja ∧
+    beispielVerjaehrt (beispielSeit ⟨2017, 3, 21⟩) (tagNr 2020 3 23) = some .nein ∧
+    beispielVerjaehrt (beispielSeit ⟨2017, 3, 21⟩) (tagNr 2020 3 24) = some .offen ∧
+    beispielVerjaehrt (beispielSeit ⟨2017, 3, 21⟩) (tagNr 2020 4 30) = some .offen ∧
+    beispielVerjaehrt (beispielSeit ⟨2017, 3, 21⟩) (tagNr 2020 5 1) = some .ja := by
+  decide +kernel
+
+/-- Zugleich Aufforderung und COVID-19: Die Tage vom 22. März bis 30. April 2020 liegen in der Hemmung durch die Aufforderung vom 1. März 2020 und zählen nur einmal
+    (Ende am 1. September, mit Zugangstag und freiem Ende der drei Monate am 3. September 2020). -/
+theorem verjaehrung_covid_und_aufforderung :
+    let v := { beispielSeit ⟨2017, 6, 1⟩ with aufforderung := some ⟨2020, 3, 1⟩ }
+    beispielVerjaehrt v (tagNr 2020 9 1) = some .nein ∧ beispielVerjaehrt v (tagNr 2020 9 2) = some .offen ∧
+    beispielVerjaehrt v (tagNr 2020 9 3) = some .offen ∧ beispielVerjaehrt v (tagNr 2020 9 4) = some .ja := by
+  decide +kernel
+
+/-- Rückersatz und § 2 1. COVID-19-JuBG (beidseitig): Anerkenntnis am 1. Oktober 2019: Die sechs Monate enden statt am 1. April am 11. Mai 2020; Anerkenntnis am 29. April 2020: ein Tag
+    fällt in den Zeitraum (30. Oktober 2020). -/
+theorem verjaehrung_covid_rueckersatz :
+    rueckersatzVerjaehrt ⟨2019, 10, 1⟩ .zivilrecht (argKalender .offen) (tagNr 2020 5 11) = some .nein ∧
+    rueckersatzVerjaehrt ⟨2019, 10, 1⟩ .zivilrecht (argKalender .offen) (tagNr 2020 5 12) = some .ja ∧
+    rueckersatzVerjaehrt ⟨2020, 4, 29⟩ .zivilrecht (argKalender .offen) (tagNr 2020 10 30) = some .nein ∧
+    rueckersatzVerjaehrt ⟨2020, 4, 29⟩ .zivilrecht (argKalender .offen) (tagNr 2020 10 31) = some .ja := by
+  decide +kernel
+
+/-- Zehn Jahre: mit strafbarer Handlung oder ohne Kenntnis bis 9. Oktober 2036; ist offen, ob die Handlung strafbar ist, liegt dazwischen `offen`. Späte Kenntnis
+    (1. Juni 2034) verlängert die zehn Jahre nicht (RS0130160). Die Rechtskraft am 2. Juni 2036 gibt auch nach den zehn Jahren noch ein Jahr (RS0050336). -/
+theorem verjaehrung_zehn_jahre :
+    let v := beispielVerjaehrung
+    beispielVerjaehrt { v with strafbar := .ja } (tagNr 2036 10 9) = some .nein ∧
+    beispielVerjaehrt { v with strafbar := .ja } (tagNr 2036 10 10) = some .ja ∧
+    beispielVerjaehrt { v with strafbar := .offen } (tagNr 2029 10 10) = some .offen ∧
+    beispielVerjaehrt { v with kenntnis := none } (tagNr 2036 10 9) = some .nein ∧
+    beispielVerjaehrt { v with kenntnis := none } (tagNr 2036 10 10) = some .ja ∧
+    beispielVerjaehrt { v with kenntnis := some ⟨2034, 6, 1⟩ } (tagNr 2036 10 9) = some .nein ∧
+    beispielVerjaehrt { v with kenntnis := some ⟨2034, 6, 1⟩ } (tagNr 2036 10 10) = some .ja ∧
+    beispielVerjaehrt { v with kenntnis := none, rechtskraft := some ⟨2036, 6, 2⟩ } (tagNr 2037 6 2) = some .nein ∧
+    beispielVerjaehrt { v with kenntnis := none, rechtskraft := some ⟨2036, 6, 2⟩ } (tagNr 2037 6 3) = some .ja := by
+  decide +kernel
+
+/-- Aufforderung und Mindestjahr: Endet die Hemmung vor dem Ende des Mindestjahrs, verlängert sie dieses nicht (1 Ob 373/98d): Kenntnis 10. Jänner 2026, Rechtskraft 1. Dezember 2028,
+    Aufforderung 1. Februar 2026, Ende am Montag, 3. Dezember 2029. Reicht sie darüber hinaus (Rechtskraft 1. Februar 2028, Aufforderung 31. Jänner 2029, also auch nach den drei Jahren),
+    ist zwischen dem 1. Februar und dem 2. Mai 2029 offen. -/
+theorem verjaehrung_mindestjahr :
+    let v := beispielSeit ⟨2026, 1, 10⟩
+    let w := { v with rechtskraft := some ⟨2028, 12, 1⟩, aufforderung := some ⟨2026, 2, 1⟩ }
+    let x := { v with rechtskraft := some ⟨2028, 2, 1⟩, aufforderung := some ⟨2029, 1, 31⟩ }
+    beispielVerjaehrt w (tagNr 2029 12 3) = some .nein ∧ beispielVerjaehrt w (tagNr 2029 12 4) = some .ja ∧
+    beispielVerjaehrt x (tagNr 2029 2 1) = some .nein ∧ beispielVerjaehrt x (tagNr 2029 2 2) = some .offen ∧
+    beispielVerjaehrt x (tagNr 2029 5 2) = some .offen ∧ beispielVerjaehrt x (tagNr 2029 5 3) = some .ja := by
+  decide +kernel
+
+/-- Grenzen der Hemmung am Mindestjahr (Kenntnis 10. Jänner 2025, die drei Jahre sind vorher abgelaufen). Rechtskraft 1. Februar 2028: Eine Aufforderung am letzten Tag des Mindestjahrs wirkt noch
+    (offen); eine Hemmung, die genau an diesem Tag endet (Aufforderung 1. November 2028), verlängert es nicht; bei eindeutiger Antwort am 15. Februar 2029 reicht sie nur bis in den Februar.
+    Rechtskraft am 30. März 2028: Das Mindestjahr endet am Karfreitag 2029, eine Aufforderung am Dienstag nach Ostern wirkt nur, wenn er als freier Tag zählt (offen). -/
+theorem verjaehrung_mindestjahr_grenzen :
+    let v := { beispielSeit ⟨2025, 1, 10⟩ with rechtskraft := some ⟨2028, 2, 1⟩ }
+    beispielVerjaehrt { v with aufforderung := some ⟨2029, 2, 1⟩ } (tagNr 2029 2 2) = some .offen ∧
+    beispielVerjaehrt { v with aufforderung := some ⟨2028, 11, 1⟩ } (tagNr 2029 2 2) = some .ja ∧
+    beispielVerjaehrt { v with aufforderung := some ⟨2029, 1, 31⟩, antwort := some ⟨tagNr 2029 2 15, .ja⟩ } (tagNr 2029 2 19) = some .offen ∧
+    beispielVerjaehrt { v with aufforderung := some ⟨2029, 1, 31⟩, antwort := some ⟨tagNr 2029 2 15, .ja⟩ } (tagNr 2029 2 20) = some .ja ∧
+    beispielVerjaehrt { v with aufforderung := some ⟨2029, 1, 15⟩, antwort := some ⟨tagNr 2029 1 20, .ja⟩ } (tagNr 2029 2 2) = some .ja ∧
+    beispielVerjaehrt { v with rechtskraft := some ⟨2028, 3, 30⟩, aufforderung := some ⟨2029, 4, 3⟩ } (tagNr 2029 4 4) = some .offen := by
+  decide +kernel
+
+/-- Mindestjahr und § 2 1. COVID-19-JuBG: Rechtskraft am 1. April 2019, die drei Jahre sind vorher abgelaufen. Bis 1. April 2020 ist die Klage jedenfalls rechtzeitig; ob der Zeitraum auch
+    dieses Jahr verlängert (bis 11. Mai 2020), ist offen. -/
+theorem verjaehrung_covid_mindestjahr :
+    let v := { beispielSeit ⟨2015, 1, 10⟩ with rechtskraft := some ⟨2019, 4, 1⟩ }
+    beispielVerjaehrt v (tagNr 2020 4 1) = some .nein ∧ beispielVerjaehrt v (tagNr 2020 4 2) = some .offen ∧
+    beispielVerjaehrt v (tagNr 2020 5 11) = some .offen ∧ beispielVerjaehrt v (tagNr 2020 5 12) = some .ja := by
+  decide +kernel
+
+/-- Geltungsbeginn (§ 15 Abs 2 AHG, beidseitig): Für einen Schaden vom 28. Februar 2013 ist bei einer strafbaren Handlung offen, ob die zehn Jahre gelten, ab 1. März 2013 gelten sie. -/
+theorem verjaehrung_fassung_2013 :
+    beispielVerjaehrt { beispielSeit ⟨2013, 2, 28⟩ with strafbar := .ja } (tagNr 2016 3 1) = some .offen ∧
+    beispielVerjaehrt { beispielSeit ⟨2013, 3, 1⟩ with strafbar := .ja } (tagNr 2016 3 2) = some .nein ∧
+    beispielVerjaehrt (beispielSeit ⟨2013, 2, 28⟩) (tagNr 2016 3 1) = some .ja := by
+  decide +kernel
+
+/-- Eingaben, die es nicht geben kann, ergeben keine Antwort: Kenntnis vor der Entstehung, Aufforderung vor der Kenntnis oder ohne sie, Antwort ohne Aufforderung oder vor ihr,
+    ein Datum, das es nicht gibt. -/
+theorem verjaehrung_unmoeglich :
+    let v := beispielVerjaehrung
+    let t := tagNr 2029 1 1
+    beispielVerjaehrt { v with kenntnis := some ⟨2026, 10, 8⟩ } t = none ∧
+    beispielVerjaehrt { v with aufforderung := some ⟨2026, 10, 8⟩ } t = none ∧
+    beispielVerjaehrt { v with aufforderung := some ⟨2026, 10, 9⟩ } t = some .nein ∧
+    beispielVerjaehrt { v with kenntnis := none, aufforderung := some ⟨2026, 12, 1⟩ } t = none ∧
+    beispielVerjaehrt { v with antwort := some ⟨tagNr 2026 12 20, .ja⟩ } t = none ∧
+    beispielVerjaehrt { v with aufforderung := some ⟨2026, 12, 21⟩, antwort := some ⟨tagNr 2026 12 20, .ja⟩ } t = none ∧
+    beispielVerjaehrt { v with aufforderung := some ⟨2026, 12, 20⟩, antwort := some ⟨tagNr 2026 12 20, .ja⟩ } t = some .nein ∧
+    beispielVerjaehrt { v with rechtskraft := some ⟨2027, 2, 30⟩ } t = none := by
+  decide +kernel
+
+/-- Vor dem Jahr 2000 rechnet das Modell keine Frist (beidseitig an der Grenze, für jedes Datum der Eingabe). -/
+theorem verjaehrung_vor_2000 :
+    let t := tagNr 2029 1 1
+    beispielVerjaehrt (beispielSeit ⟨1999, 12, 31⟩) t = none ∧ beispielVerjaehrt (beispielSeit ⟨2000, 1, 1⟩) t = some .ja ∧
+    beispielVerjaehrt { beispielSeit ⟨1999, 12, 31⟩ with strafbar := .ja } t = none ∧
+    beispielVerjaehrt { beispielSeit ⟨2000, 1, 1⟩ with strafbar := .ja } t = some .ja ∧
+    beispielVerjaehrt { beispielVerjaehrung with rechtskraft := some ⟨1999, 12, 31⟩ } t = none ∧
+    beispielVerjaehrt { beispielVerjaehrung with rechtskraft := some ⟨2000, 1, 1⟩ } t = some .nein ∧
+    klageVorFristablauf ⟨1999, 12, 31⟩ t = none ∧ klageVorFristablauf ⟨2000, 1, 1⟩ t = some false ∧
+    rueckersatzVerjaehrt ⟨1999, 12, 31⟩ .zivilrecht (argKalender .offen) t = none ∧
+    rueckersatzVerjaehrt ⟨2000, 1, 1⟩ .zivilrecht (argKalender .offen) t = some .ja := by
+  decide +kernel
+
+/-- Dreimonatsfrist der Aufforderung und Rückersatz (beidseitig): Aufforderung am 5. Dezember 2026, Fristablauf 5. März 2027; bei Aufforderung am 6. Dezember enden die drei Monate am Samstag,
+    und zwischen ihm und Montag, dem 8. März, ist offen. Anerkenntnis am 15. Jänner 2027, Klage bis 15. Juli 2027. -/
+theorem aufforderung_und_rueckersatz_grenzen :
+    klageVorFristablauf ⟨2026, 12, 5⟩ (tagNr 2027 3 5) = some true ∧ klageVorFristablauf ⟨2026, 12, 5⟩ (tagNr 2027 3 6) = some false ∧
+    klageVorFristablauf ⟨2026, 12, 6⟩ (tagNr 2027 3 6) = some true ∧ klageVorFristablauf ⟨2026, 12, 6⟩ (tagNr 2027 3 7) = none ∧
+    klageVorFristablauf ⟨2026, 12, 6⟩ (tagNr 2027 3 8) = none ∧ klageVorFristablauf ⟨2026, 12, 6⟩ (tagNr 2027 3 9) = some false ∧
+    rueckersatzVerjaehrt ⟨2027, 1, 15⟩ .zivilrecht (argKalender .offen) (tagNr 2027 7 15) = some .nein ∧
+    rueckersatzVerjaehrt ⟨2027, 1, 15⟩ .zivilrecht (argKalender .offen) (tagNr 2027 7 16) = some .ja := by
+  decide +kernel
+
+/-- Grenztests zum Karfreitag: Enden die drei Monate des § 8 am Karfreitag (3. April 2026), ist bis zum Dienstag nach Ostern offen, ob die Klage vor Fristablauf erhoben wurde; endet die Rückersatzfrist an ihm, ist die Verjährung
+    bis dahin offen. -/
+theorem karfreitag_grenzen :
+    klageVorFristablauf ⟨2026, 1, 3⟩ (tagNr 2026 4 7) = none ∧ klageVorFristablauf ⟨2026, 1, 3⟩ (tagNr 2026 4 8) = some false ∧
+    rueckersatzVerjaehrt ⟨2025, 10, 3⟩ .zivilrecht (argKalender .offen) (tagNr 2026 4 3) = some .nein ∧
+    rueckersatzVerjaehrt ⟨2025, 10, 3⟩ .zivilrecht (argKalender .offen) (tagNr 2026 4 7) = some .offen ∧
+    rueckersatzVerjaehrt ⟨2025, 10, 3⟩ .zivilrecht (argKalender .offen) (tagNr 2026 4 8) = some .ja := by
+  decide +kernel
+
+/-- Rückersatzfrist mit dem rechnerischen Ende am Samstag, 21. März 2020: Ob das COVID-19-Gesetz sie noch erfasst, ist offen. -/
+example : rueckersatzVerjaehrt ⟨2019, 9, 21⟩ .zivilrecht (argKalender .offen) (tagNr 2020 3 23) = some .nein ∧
+    rueckersatzVerjaehrt ⟨2019, 9, 21⟩ .zivilrecht (argKalender .offen) (tagNr 2020 3 24) = some .offen ∧
+    rueckersatzVerjaehrt ⟨2019, 9, 21⟩ .zivilrecht (argKalender .offen) (tagNr 2020 5 1) = some .ja := by decide +kernel
+
+/-- Aufforderung am 31. Jänner 2029 nach den drei Jahren, aber im Jahr nach der Rechtskraft (1. Februar 2028); Kenntnis am 10. Jänner 2026. -/
+def beispielAufforderungImMindestjahr : Verjaehrung :=
+  { beispielSeit ⟨2026, 1, 10⟩ with rechtskraft := some ⟨2028, 2, 1⟩, aufforderung := some ⟨2029, 1, 31⟩ }
+
+/-- Anwendung des Satzes `aufforderung_im_mindestjahr_bedeutungslos`: Aufforderung am 4. Juni 2026, Rechtskraft am 2. November 2025 (Kenntnis 1. März 2023): Die drei Monate liegen ganz
+    im Jahr nach der Rechtskraft, die laufende Frist auch. -/
+example :
+    let v : Verjaehrung := { beispielSeit ⟨2023, 3, 1⟩ with rechtskraft := some ⟨2025, 11, 2⟩ }
+    endeUnter { v with aufforderung := some ⟨2026, 6, 4⟩ } 0 .art5 (argKalender .offen) false false false false false =
+      endeUnter { v with aufforderung := none } 0 .art5 (argKalender .offen) false false false false false :=
+  aufforderung_im_mindestjahr_bedeutungslos _ _ _ _ _ _ _ _ _ _ (by decide +kernel) (by decide +kernel)
+
+/-- Anwendung des Satzes `zehnjahresschranke`: Schaden am 1. März 2022. -/
+example : endeUnter (beispielSeit ⟨2022, 3, 1⟩) 0 .art5 (argKalender .offen) false false false false false ≤
+    Regel.art5.verschiebe (argKalender .offen) false (tagNr 2032 3 1) :=
+  zehnjahresschranke _ _ _ _ _ _ rfl rfl (by decide +kernel)
+
+/-- Anwendung des Satzes `rechtskraft_haelt_verjaehrung_offen`: Rechtskraft am 15. Juni 2038, Klage am 1. Juni 2039. -/
+example : beispielVerjaehrt { beispielVerjaehrung with strafbar := .ja, rechtskraft := some ⟨2038, 6, 15⟩ } (tagNr 2039 6 1) = some .nein :=
+  rechtskraft_haelt_verjaehrung_offen _ ⟨2038, 6, 15⟩ _ _ _ (by decide +kernel) rfl (by decide +kernel)
 
 /-- Beispiele zu § 8 Abs 2 (beide Werte): Ohne Aufforderung und mit Anerkenntnis gibt es
     Kostenersatz, mit ordentlicher Aufforderung und Klage nach der Frist nicht. -/

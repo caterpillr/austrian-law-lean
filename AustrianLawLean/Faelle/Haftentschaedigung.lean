@@ -19,7 +19,7 @@ Hat A einen Anspruch aus dem StEG? Wie viel kann das Gericht für die Beeinträc
 * **Der Grund (`anspruch_ungerechtfertigt`, `gesetzwidrig_bleibt_offen`):** Mit Freispruch nach Untersuchungshaft wegen Verdachts besteht ein Anspruch wegen **ungerechtfertigter Haft** (§ 2 Abs 1 Z 2), ohne dass die Haft rechtswidrig gewesen sein müsste. Ob die Haft zugleich „gesetzwidrig“ war (Z 1), ist offen und für den Anspruch gleichgültig: Der Anspruch steht fest (`anspruchFestgestellt`), Z 1 bleibt `offen`. Der Anspruch nach Art 7 PersFrBVG dagegen setzt die Rechtswidrigkeit voraus und ist hier `offen` (`art7_offen`).
 * **Die Gründe des Gerichts (`ermessen_ohne_verdachtslage`):** Wegen des Freispruchs nach § 259 Z 3 StPO darf das Gericht die Verdachtslage nicht berücksichtigen (§ 3 Abs 2 Satz 2); ein Mitverschulden (§ 4 Abs 1) bleibt prüfbar. Wie viel es mindert, rechnet das Modell nicht.
 * **Die Höhe (`rahmen_fall`, `betrag_grenzen`):** 120 Tage abzüglich 20 angerechneter Tage ergeben 100 Tage: mindestens 2 000,00 Euro, höchstens 5 000,00 Euro für die Beeinträchtigung (§ 5 Abs 2). Ohne Minderung liegen 1 999,99 Euro unter diesem Rahmen, 2 000,00 und 5 000,00 Euro darin, 5 000,01 Euro darüber; ob eine Minderung unter den Mindestbetrag führen darf, bleibt offen. Der Ersatz des Vermögensschadens (etwa Verdienstentgang) kommt nach dem ABGB dazu und ist nicht berechnet.
-* **Die Verjährung (`verjaehrung_fall`):** Der Anspruch verjährt drei Jahre nach Ablauf des Tages der Kenntnis (hier: 15. September 2026; Rechtskraft am selben Tag, das Mindestjahr nach Rechtskraft ändert nichts), rechnerisch also mit dem 15. September 2029. Die Aufforderung am 1. Oktober 2026 hemmt bis zur Zustellung der eindeutigen Antwort am 10. November 2026, 40 Tage lang; die Frist endet damit am Donnerstag, 25. Oktober 2029: an diesem Tag ist der Anspruch noch nicht verjährt, am 26. Oktober 2029 ja. Ohne Aufforderung fiele das Ende auf den Samstag, 15. September 2029, und rückte auf Montag, den 17. September.
+* **Die Verjährung (`verjaehrung_fall`):** Der Anspruch verjährt drei Jahre nach Ablauf des Tages der Kenntnis (hier: 15. September 2026; Rechtskraft am selben Tag, das Mindestjahr nach Rechtskraft ändert nichts), rechnerisch also mit dem 15. September 2029. Die Aufforderung am 1. Oktober 2026 hemmt bis zur Zustellung der eindeutigen Antwort am 10. November 2026, 40 Tage lang; die Frist endet damit jedenfalls am Donnerstag, 25. Oktober 2029. Zählt der Tag des Zugangs mit (41 Tage), endet sie rechnerisch am 26. Oktober, dem Nationalfeiertag, und rückt auf Montag, den 29. Oktober: dazwischen ist die Verjährung offen, ab 30. Oktober 2029 ist der Anspruch verjährt. Ohne Aufforderung fiele das Ende auf den Samstag, 15. September 2029, und rückte auf Montag, den 17. September.
 * **Die Variante (`zurechnungsunfaehig_ausgeschlossen`):** Wurde A nur deshalb nicht verfolgt, weil sie die Tat im Zustand der Zurechnungsunfähigkeit begangen hat, ist die Haftung nach § 3 Abs 1 Z 3 ausgeschlossen. Der Ausschluss ist nur bei ungerechtfertigter Haft vorgesehen (nicht bei der Wiederaufnahme, bei der § 3 Abs 1 Z 4 und 5 gelten): Die gesetzwidrige Haft nennt Z 3 nicht.
 * **Der Kostenersatz (Variante `kein_kostenersatz`):** Hat A deutlich aufgefordert, nach Ablauf der drei Monate geklagt und den Anspruch nicht erst im Streit geltend gemacht, steht dem Bund kein Kostenersatz nach § 9 Abs 2 zu, auch wenn er anerkennt.
 
@@ -65,9 +65,9 @@ def lageA : Anspruch.Lage where
 
 /-- Die Verjährung: Kenntnis und Rechtskraft am 15. September 2026, Festnahme am 2. März 2026, Aufforderung am 1. Oktober 2026, Antwort am 10. November 2026. -/
 def verjaehrungA : Verfahren.Verjaehrung where
-  kenntnis := ⟨2026, 9, 15⟩
+  kenntnis := some ⟨2026, 9, 15⟩
   festnahme := ⟨2026, 3, 2⟩
-  zehnJahre := false
+  strafbar := .nein
   rechtskraft := some ⟨2026, 9, 15⟩
   aufforderung := some ⟨2026, 10, 1⟩
   antwort := some ⟨tagNr 2026 11 10, .ja⟩
@@ -98,12 +98,13 @@ theorem betrag_grenzen :
     Hoehe.imRahmenVorMinderung 199999 ⟨2026, 3, 2⟩ 120 20 = some false ∧ Hoehe.imRahmenVorMinderung 200000 ⟨2026, 3, 2⟩ 120 20 = some true ∧
     Hoehe.imRahmenVorMinderung 500000 ⟨2026, 3, 2⟩ 120 20 = some true ∧ Hoehe.imRahmenVorMinderung 500001 ⟨2026, 3, 2⟩ 120 20 = some false := by decide
 
-/-- **Satz (Verjährung, beidseitig):** Mit der Hemmung von 40 Tagen endet die Klagefrist am 25. Oktober 2029; am 26. Oktober 2029 ist der Anspruch verjährt. Ohne Aufforderung endete sie
-    erst am Montag, 17. September 2029 (der 15. ist ein Samstag). -/
+/-- **Satz (Verjährung, beidseitig):** Mit der Hemmung von 40 oder, mit dem Tag des Zugangs, 41 Tagen endet die Klagefrist am 25. oder 29. Oktober 2029 (der 26. ist Feiertag); dazwischen `offen`,
+    am 30. Oktober 2029 ist der Anspruch verjährt. Ohne Aufforderung endete sie erst am Montag, 17. September 2029 (der 15. ist ein Samstag). -/
 theorem verjaehrung_fall :
-    Verfahren.klagefrist verjaehrungA .art5 (argKalender .offen) = some (.am (tagNr 2029 10 25)) ∧
+    Verfahren.klagefrist verjaehrungA .art5 (argKalender .offen) = some (.offen (tagNr 2029 10 25) (tagNr 2029 10 29)) ∧
     Verfahren.beispielVerjaehrt verjaehrungA (tagNr 2029 10 25) = some .nein ∧
-    Verfahren.beispielVerjaehrt verjaehrungA (tagNr 2029 10 26) = some .ja ∧
+    Verfahren.beispielVerjaehrt verjaehrungA (tagNr 2029 10 29) = some .offen ∧
+    Verfahren.beispielVerjaehrt verjaehrungA (tagNr 2029 10 30) = some .ja ∧
     Verfahren.beispielVerjaehrt { verjaehrungA with aufforderung := none, antwort := none } (tagNr 2029 9 17) = some .nein ∧
     Verfahren.beispielVerjaehrt { verjaehrungA with aufforderung := none, antwort := none } (tagNr 2029 9 18) = some .ja := by decide +kernel
 
