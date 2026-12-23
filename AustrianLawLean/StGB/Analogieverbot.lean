@@ -108,6 +108,12 @@ Zitate:
 
 **Modell:** führt Eingriffe als eigenes Gebiet (`Gebiet.strafverfahrenEingriff`); `eingriff_analogie_verboten` und `strafverfahren_analogie_erlaubt` zeigen den Unterschied.
 
+## Geltungsbeginn
+
+§ 5 Abs 1 StPO stammt aus dem Strafprozessreformgesetz, BGBl. I Nr. 19/2004, in Kraft seit 1. Jänner 2008 (§ 514 Abs 1 StPO, siehe
+`StPO.KraftTretenDaten`). `Gebiet.strafverfahrenEingriff` hat keine Zeiteingabe und meint Eingriffe nach dieser Rechtslage; für Verfahren, in
+denen nach den Übergangsregeln (§ 516 Abs 1 StPO) noch die früheren Bestimmungen anzuwenden sind, sagt das Modell nichts.
+
 ## Nicht modelliert
 
 * Ob Beweise, die ohne ausdrückliche Regelung gewonnen wurden, verwertet werden dürfen: Nach RS0124162 steht selbst ein angenommenes
