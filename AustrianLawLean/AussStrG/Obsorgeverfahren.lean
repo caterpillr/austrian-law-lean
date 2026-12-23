@@ -56,6 +56,7 @@ Abgefragt am 23. Dezember 2026, Justiz-Rechtssätze je Bestimmung (alle Treffer,
 * § 107, OGH **RS0134493** (`ECLI:AT:OGH0002:2023:RS0134493`, 6Ob45/23w; 2023-06-28): »Die Provisiorialentscheidung nach § 107 Abs 2 AußStrG bleibt, sofern diese Wirkungen vom Gericht nicht (ausdrücklich) ausgeschlossen wurden, bis zum Eintritt der Rechtskraft der Entscheidung über die Sache, auch wenn der Beschluss inzwischen aufgehoben oder durch einen anderen Beschluss ersetzt wurde, vorläufig verbindlich und vollstreckbar. Wurden vorläufige Verbindlichkeit und Vollstreckbarkeit nicht ausgeschlossen, kann die „Abänderung“ dieser Wirkungen durch das Rechtsmittelgericht nur dadurch erreicht werden, dass diese (nun) mit der Rechtsmittelentscheidung ausgeschlossen werden.« Einordnung: berücksichtigt nur als Anmerkung (Dauer der vorläufigen Wirkung).
 * § 107, OGH **RS0134376** (`ECLI:AT:OGH0002:2023:RS0134376`, 4Ob53/23g; 2023-04-25): »Bei der Prüfung, ob die einseitige Erlassung einer vorläufigen Maßnahme nach § 107 AußStrG geboten ist, ist ein strenger Maßstab geboten, weil dem Antragsgegner im Obsorge- und Kontaktrechtsverfahren bei unterbliebener Anhörung kein Rechtsbehelf zur nachträglichen Gewährung des rechtlichen Gehörs vor dem Erstgericht zur Verfügung steht, wie es der Widerspruch nach § 397 EO im Verfahren wegen einstweiliger Verfügungen erlaubt.« Einordnung: berücksichtigt nur als Anmerkung (strenger Maßstab ohne Anhörung).
 * § 107, OGH **RS0134079** (`ECLI:AT:OGH0002:2022:RS0134079`, 5Ob230/21s; 2022-01-13): »Ungeachtet des Umstands, dass der Verweis nunmehr in § 79 Abs 2 AußStrG nicht mehr ausdrücklich als Zwangsmittel genannt wird, kann dieser – auch zur Durchsetzung von nach § 107 Abs 3 AußStrG ergangenen Aufträgen im Kontaktrechts- und Obsorgeverfahren – als Beugemittel eingesetzt werden. Im Hinblick auf den Charakter des Verweises als Beugemittel zur Erzwingung eines dem rechtskräftigen gerichtlichen Auftrag entsprechenden Verhaltens und die aus der Missachtung eines solchen Auftrags ableitbaren Zweifel an der Erziehungsfähigkeit ist die Anfechtbarkeit eines solchen Verweises sowie die materielle Beschwer und das Rechtsschutzinteresse des Adressaten dieses Verweises zu bejahen.« Einordnung: nicht modelliert: Verweis als Beugemittel (§ 79 Abs 2).
+* § 107, OGH **RS0129658** (`ECLI:AT:OGH0002:2014:RS0129658`, 4Ob139/14s; 10Ob96/15p; 7Ob46/17s; 5Ob53/18g; 4Ob83/18m; 4Ob201/19s; 2020-01-28): »Nach § 107 Abs 3 AußStrG kann die Verpflichtung zur Inanspruchnahme einer Beratung oder Schulung (vgl. Beratung oder Schulung zum Umgang mit Gewalt und Aggression, Z 3) oder zur Information über alternative Formen der Streitbeilegung (Mediation oder Schlichtungsverfahren, Z 2) ausgesprochen werden, nicht aber die Verpflichtung zur Teilnahme an der Behandlung von psychosozial oder psychosomatisch bedingten Verhaltensstörungen und Leidenszuständen mit wissenschaftlich-psychotherapeutischen Methoden in einer Interaktion zwischen einem oder mehreren Behandelten und einem oder mehreren Psychotherapeuten mit dem Ziel, bestehende Symptome zu mildern oder zu beseitigen, gestörte Verhaltensweisen und Einstellungen zu ändern und die Reifung, Entwicklung und Gesundheit des Behandelten zu fördern (§ 1 Abs 1 PsychotherapieG).« Einordnung: berücksichtigt: keine Psychotherapie (`Massnahme107.psychotherapie`). OGH 17. 9. 2014, 4 Ob 139/14s und OGH 17. 7. 2018, 4 Ob 83/18m verlangen für andere Maßnahmen die Gleichwertigkeit mit den genannten (Entscheidungstexte gelesen; `Massnahmenlage107.gleichwertig`).
 * § 107, OGH **RS0133520** (`ECLI:AT:OGH0002:2021:RS0133520`, 6Ob52/21x; 2021-03-25): »Die Anordnung anderer als in § 107 Abs 3 Z 1 bis 5 AußStrG genannten Maßnahmen ist angesichts ihrer demonstrativen Aufzählung grundsätzlich zulässig.« Einordnung: berücksichtigt: andere Maßnahmen zulässig (`massnahmeAnzuordnen107`).
 * § 107, OGH **RS0132885** (`ECLI:AT:OGH0002:2019:RS0132885`, 6Ob211/19a; 2019-11-05): »Gemäß § 107 Abs 1 Z 4 iVm § 111d Abs 1 AußStrG findet im Verfahren nach dem HKÜ ein Abänderungsverfahren nicht statt (so schon 6 Ob 86/13k; 6 Ob 100/18a).« Einordnung: berücksichtigt in `Kindesrueckfuehrung`.
 * § 107, OGH **RS0131389** (`ECLI:AT:OGH0002:2017:RS0131389`, 7Ob46/17s; 2017-04-26): »Angesichts der Klarheit des Gesetzes und der Materialien ist davon auszugehen, dass bloß ein Erstgespräch über Mediation im Sinn des § 107 Abs 3 AußStrG vom Gericht angeordnet werden darf und nicht die Teilnahme an Mediationssitzungen selbst.« Einordnung: berücksichtigt: keine Mediationssitzungen (‚ausgeschlossen‘).
@@ -72,7 +73,7 @@ Abgefragt am 23. Dezember 2026, Justiz-Rechtssätze je Bestimmung (alle Treffer,
 * § 109, OGH **RS0143765** (`ECLI:AT:OGH0002:2026:RS0143765`, 1Ob49/26a; 2026-05-27): »Eine rückwirkende Änderung der Obsorge, insbesondere der gesetzlichen Vertretung des Kindes, liefe dem auf die Schaffung von Rechtsklarheit und Rechtssicherheit hinauslaufenden Zweck der in § 177 Abs 2 und Abs 3 ABGB statuierten Formalakte (Obsorgebestimmung vor dem Standesbeamten oder Obsorgevereinbarung vor Gericht) zuwider und ist daher abzulehnen.« Einordnung: anderes Recht (§ 177 ABGB: keine rückwirkende Änderung).
 * § 109, OGH **RS0122262** (`ECLI:AT:OGH0002:2007:RS0122262`, 2Ob133/07h; 2007-07-12): »Mit der Protokollierung einer Vereinbarung wird noch nicht über die gerichtliche Genehmigung entschieden. Hiezu bedarf es vielmehr eines eigenen (anfechtbaren) Beschlusses.« Einordnung: berücksichtigt: die Niederschrift entscheidet nicht über die Genehmigung.
 
-Die übrigen Treffer betreffen andere Fragen oder das AußStrG 1854 (Verlassenschaft, Schätzung, Besuchsrecht vor 2005) und sind nach Gegenstand gelesen, nicht einschlägig: RS0074799, RS0048736, RS0028350, RS0132340, RS0041398, RS0132054, RS0127236, RS0007009, RS0134107, RS0134883, RS0127207, RS0134108, RS0134109, RS0129658, RS0133036, RS0132599, RS0131472, RS0131610, RS0130781, RS0131349, RS0130948, RS0129684, RS0125760, RS0007035, RS0008644, RS0127634, RS0104363, RS0127158, RS0127156, RS0002141, RS0007873, RS0007874, RS0007781, RS0007750, RS0007739.
+Die übrigen Treffer betreffen andere Fragen oder das AußStrG 1854 (Verlassenschaft, Schätzung, Besuchsrecht vor 2005) und sind nach Gegenstand gelesen, nicht einschlägig: RS0074799, RS0048736, RS0028350, RS0132340, RS0041398, RS0132054, RS0127236, RS0007009, RS0134107, RS0134883, RS0127207, RS0134108, RS0134109, RS0133036, RS0132599, RS0131472, RS0131610, RS0130781, RS0131349, RS0130948, RS0129684, RS0125760, RS0007035, RS0008644, RS0127634, RS0104363, RS0127158, RS0127156, RS0002141, RS0007873, RS0007874, RS0007781, RS0007750, RS0007739.
 
 ## Spannungen
 
@@ -87,7 +88,8 @@ Die übrigen Treffer betreffen andere Fragen oder das AußStrG 1854 (Verlassensc
 ## Annahmen
 
 * Kindeswohl, Erforderlichkeit, Gefährdung und Zumutbarkeit sind Wertungen.
-* Alter: vollendet mit Beginn des Geburtstags.
+* Alter: vollendet mit Beginn des Geburtstags; § 108 nur vor dem 18. Geburtstag (§ 21 Abs 2 ABGB), maßgebend ist der Tag der Entscheidung.
+* Psychotherapie ist eine eigene Maßnahmenart; für andere nicht genannte Maßnahmen ist die Gleichwertigkeit eine Wertung (`gleichwertig`, Voreinstellung offen).
 
 ## Nicht modelliert
 
@@ -189,7 +191,9 @@ inductive Massnahme107 where
   | reisedokumentAbnahme
   /-- Die Teilnahme an Mediationssitzungen selbst. -/
   | mediationsSitzungen
-  /-- Eine nicht genannte Maßnahme. -/
+  /-- Psychotherapeutische Behandlung, auch Familientherapie (nicht genannt und nicht gleichwertig, RS0129658). -/
+  | psychotherapie
+  /-- Eine andere nicht genannte Maßnahme. -/
   | sonstige
   deriving DecidableEq, Repr
 
@@ -203,8 +207,10 @@ structure Massnahmenlage107 where
   belangeUnzumutbarBeeintraechtigt : Wertung
   /-- Für das Ausreiseverbot: objektive Anhaltspunkte für eine geplante Mitnahme des Kindes ins Ausland (RS0129701). -/
   anhaltspunkteMitnahmeInsAusland : Wertung
+  /-- Für eine nicht genannte Maßnahme: nach Art, Umfang und Qualität den genannten gleichwertig (OGH 4 Ob 139/14s, 4 Ob 83/18m). -/
+  gleichwertig : Wertung := .offen
 
-/-- **§ 107 Abs 3:** Hat das Gericht die Maßnahme anzuordnen? Ja, wenn sie erforderlich ist, soweit dadurch geschützte Interessen nicht gefährdet und die übrigen Parteien nicht unzumutbar beeinträchtigt werden. Die Aufzählung ist demonstrativ (RS0133520); Mediationssitzungen selbst darf das Gericht nicht anordnen (RS0131389). Die Maßnahme muss im Zusammenhang mit einem Obsorge- oder Kontaktverfahren stehen (RS0131142).
+/-- **§ 107 Abs 3:** Hat das Gericht die Maßnahme anzuordnen? Ja, wenn sie erforderlich ist, soweit dadurch geschützte Interessen nicht gefährdet und die übrigen Parteien nicht unzumutbar beeinträchtigt werden. Steht fest, dass eine Voraussetzung fehlt, ausgeschlossen: Abs 3 ist die Grundlage des Eingriffs, die Erforderlichkeit (RS0129700) und beim Ausreiseverbot die Anhaltspunkte (RS0129701) sind Voraussetzungen, und die Grenze ‚soweit … nicht‘ begrenzt die Anordnung. Die Aufzählung ist demonstrativ (RS0133520). Eine nicht genannte Maßnahme muss aber den genannten gleichwertig sein (Näheres im Modulkopf); Psychotherapie (RS0129658) und Mediationssitzungen (RS0131389) sind ausgeschlossen. Die Maßnahme muss im Zusammenhang mit einem Obsorge- oder Kontaktverfahren stehen (RS0131142).
     * @key 20003047/p107/abs3/satz1
     * @key 20003047/p107/abs3/satz2
     * @key 20003047/p107/abs3/z1
@@ -215,11 +221,16 @@ structure Massnahmenlage107 where
 def massnahmeAnzuordnen107 (tag : Datum) (g : Gegenstand107) (m : Massnahme107) (l : Massnahmenlage107) : Option Ausgang :=
   nurGeltend 107 3 tag
     (if !istPersonensorge107 g then .nichtGeregelt
-     else if m == .mediationsSitzungen then .ausgeschlossen
+     else if m == .mediationsSitzungen || m == .psychotherapie then .ausgeschlossen
      else
        let w := Wertung.und l.erforderlich
          (Wertung.und (Wertung.nicht l.geschuetzteInteressenGefaehrdet) (Wertung.nicht l.belangeUnzumutbarBeeintraechtigt))
-       Ausgang.ausWertung (if m == .ausreiseverbot then Wertung.und w l.anhaltspunkteMitnahmeInsAusland else w))
+       let w := if m == .ausreiseverbot then Wertung.und w l.anhaltspunkteMitnahmeInsAusland else w
+       let w := if m == .sonstige then Wertung.und w l.gleichwertig else w
+       match w with
+       | .ja => .besteht
+       | .nein => .ausgeschlossen
+       | .offen => .offen)
 
 /-- **§ 107 Abs 4:** Kann das Gericht zur Durchführung einer Maßnahme, die den Fortgang beeinflussen kann, auch mehrfach innehalten? Ja; im Übrigen § 29 entsprechend (`Stillstand.innehaltenDauer`).
     * @key 20003047/p107/abs4/satz1
@@ -249,11 +260,11 @@ structure Ablehnung108 where
   /-- Der Versuch einer gütlichen Einigung blieb erfolglos. -/
   einigungsversuchErfolglos : Bool
 
-/-- **§ 108:** Lehnt ein mindestens 14-jähriges Kind die persönlichen Kontakte ausdrücklich ab und bleiben Belehrung und Einigungsversuch erfolglos, ist der Antrag ohne inhaltliche Prüfung abzuweisen und von der Durchsetzung abzusehen; eine Kindeswohlprüfung findet nicht statt (RS0124677). Sonst sagt § 108 nichts. Die Obsorge erfasst § 108 nicht.
+/-- **§ 108 (mit § 21 Abs 2 ABGB):** Lehnt ein mindestens 14-jähriges, noch nicht 18-jähriges Kind die persönlichen Kontakte ausdrücklich ab und bleiben Belehrung und Einigungsversuch erfolglos, ist der Antrag ohne inhaltliche Prüfung abzuweisen und von der Durchsetzung abzusehen; eine Kindeswohlprüfung findet nicht statt (RS0124677). Sonst sagt § 108 nichts. Die Obsorge erfasst § 108 nicht. `tag` ist der Tag der Entscheidung; ist das Kind dann volljährig, sagt § 108 nichts. Was für ein beim 18. Geburtstag anhängiges Verfahren sonst gilt, ist nicht modelliert.
     * @key 20003047/p108/t1 -/
 def ablehnungDurchKind108 (tag geburtstag : Datum) (a : Ablehnung108) : Option Folge108 :=
   nurGeltend 108 1 tag
-    (if vollendetAmAnfang geburtstag tag 14 && a.ausdruecklichAbgelehnt && a.belehrungErfolglos && a.einigungsversuchErfolglos
+    (if vollendetAmAnfang geburtstag tag 14 && !vollendetAmAnfang geburtstag tag 18 && a.ausdruecklichAbgelehnt && a.belehrungErfolglos && a.einigungsversuchErfolglos
      then ⟨.besteht, .besteht⟩ else ⟨.nichtGeregelt, .nichtGeregelt⟩)
 
 /-- Wieweit das Verfahren durch die Vereinbarung erledigt ist. -/
@@ -312,25 +323,31 @@ theorem ausstr_obsorge_vorlaeufig_und_kosten :
     kostenersatz107 ⟨2026, 1, 1⟩ .persoenlicheKontakte = some .ausgeschlossen ∧ kostenersatz107 ⟨2026, 1, 1⟩ .anderes = some .nichtGeregelt ∧
     innehalten107 ⟨2026, 1, 1⟩ .offen = some .offen := by decide
 
-/-- § 107 Abs 3: ohne Erforderlichkeit, bei Gefährdung oder unzumutbarer Beeinträchtigung keine Anordnung; Mediationssitzungen nie; das Ausreiseverbot braucht Anhaltspunkte. -/
+/-- § 107 Abs 3: ohne Erforderlichkeit, bei Gefährdung oder unzumutbarer Beeinträchtigung ausgeschlossen; Mediationssitzungen und Psychotherapie nie; das Ausreiseverbot braucht Anhaltspunkte, eine nicht genannte Maßnahme die Gleichwertigkeit. -/
 theorem ausstr_obsorge_massnahmen :
     let l : Massnahmenlage107 := { erforderlich := .ja, geschuetzteInteressenGefaehrdet := .nein, belangeUnzumutbarBeeintraechtigt := .nein, anhaltspunkteMitnahmeInsAusland := .nein }
-    massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .beratung l = some .besteht ∧ massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .sonstige l = some .besteht ∧
+    massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .beratung l = some .besteht ∧ massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .sonstige l = some .offen ∧
+    massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .sonstige { l with gleichwertig := .ja } = some .besteht ∧
+    massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .sonstige { l with gleichwertig := .nein } = some .ausgeschlossen ∧
+    massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .psychotherapie { l with gleichwertig := .ja } = some .ausgeschlossen ∧
     massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .mediationsSitzungen l = some .ausgeschlossen ∧
-    massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .ausreiseverbot l = some .nichtGeregelt ∧
+    massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .ausreiseverbot l = some .ausgeschlossen ∧
     massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .ausreiseverbot { l with anhaltspunkteMitnahmeInsAusland := .ja } = some .besteht ∧
-    massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .beratung { l with erforderlich := .nein } = some .nichtGeregelt ∧
-    massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .beratung { l with geschuetzteInteressenGefaehrdet := .ja } = some .nichtGeregelt ∧
-    massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .beratung { l with belangeUnzumutbarBeeintraechtigt := .ja } = some .nichtGeregelt ∧
+    massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .beratung { l with erforderlich := .nein } = some .ausgeschlossen ∧
+    massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .beratung { l with geschuetzteInteressenGefaehrdet := .ja } = some .ausgeschlossen ∧
+    massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .obsorge .beratung { l with belangeUnzumutbarBeeintraechtigt := .ja } = some .ausgeschlossen ∧
     massnahmeAnzuordnen107 ⟨2026, 1, 1⟩ .anderes .beratung l = some .nichtGeregelt := by decide
 
-/-- § 108: alle vier Voraussetzungen sind nötig, das Alter ab dem 14. Geburtstag. -/
+/-- § 108: alle vier Voraussetzungen sind nötig, das Alter ab dem 14. und vor dem 18. Geburtstag (auch bei Geburt am 29. Februar). -/
 theorem ausstr_obsorge_ablehnung108 :
     let a : Ablehnung108 := ⟨true, true, true⟩
     ablehnungDurchKind108 ⟨2026, 3, 1⟩ ⟨2012, 3, 1⟩ a = some ⟨.besteht, .besteht⟩ ∧ ablehnungDurchKind108 ⟨2026, 3, 1⟩ ⟨2012, 3, 2⟩ a = some ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧
     ablehnungDurchKind108 ⟨2026, 3, 1⟩ ⟨2010, 1, 1⟩ ⟨false, true, true⟩ = some ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧
     ablehnungDurchKind108 ⟨2026, 3, 1⟩ ⟨2010, 1, 1⟩ ⟨true, false, true⟩ = some ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧
     ablehnungDurchKind108 ⟨2026, 3, 1⟩ ⟨2010, 1, 1⟩ ⟨true, true, false⟩ = some ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧
+    ablehnungDurchKind108 ⟨2026, 3, 1⟩ ⟨2008, 3, 2⟩ a = some ⟨.besteht, .besteht⟩ ∧ ablehnungDurchKind108 ⟨2026, 3, 1⟩ ⟨2008, 3, 1⟩ a = some ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧
+    ablehnungDurchKind108 ⟨2026, 2, 27⟩ ⟨2008, 2, 29⟩ a = some ⟨.besteht, .besteht⟩ ∧ ablehnungDurchKind108 ⟨2026, 2, 28⟩ ⟨2008, 2, 29⟩ a = some ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧
+    ablehnungDurchKind108 ⟨2026, 2, 27⟩ ⟨2012, 2, 29⟩ a = some ⟨.nichtGeregelt, .nichtGeregelt⟩ ∧ ablehnungDurchKind108 ⟨2026, 2, 28⟩ ⟨2012, 2, 29⟩ a = some ⟨.besteht, .besteht⟩ ∧
     ablehnungDurchKind108 ⟨2013, 1, 31⟩ ⟨1998, 1, 1⟩ a = none := by decide
 
 /-- § 109: Ende nur im erledigten Umfang; Übermittlung nur an ein anderes Gericht; Standesbeamter informiert. -/
@@ -342,7 +359,7 @@ theorem ausstr_obsorge_vereinbarung109 :
 
 /-- Jede Antwort beginnt an ihrem Tag, nicht einen Tag davor (§§ 107 bis 109). -/
 theorem ausstr_obsorge_geltungsbeginn :
-    let l : Massnahmenlage107 := ⟨.ja, .nein, .nein, .ja⟩
+    let l : Massnahmenlage107 := ⟨.ja, .nein, .nein, .ja, .ja⟩
     (ausfertigungOhneBegruendung107 ⟨2013, 1, 31⟩ .obsorge true).isNone ∧ (ausfertigungOhneBegruendung107 ⟨2013, 2, 1⟩ .obsorge true).isSome ∧
     (sinngemaess31Abs6 ⟨2023, 7, 13⟩ .obsorge .kjht).isNone ∧ (sinngemaess31Abs6 ⟨2023, 7, 14⟩ .obsorge .kjht).isSome ∧
     (abaenderungZuUngunsten107 ⟨2013, 1, 31⟩ .obsorge .ja).isNone ∧ (abaenderungZuUngunsten107 ⟨2013, 2, 1⟩ .obsorge .ja).isSome ∧

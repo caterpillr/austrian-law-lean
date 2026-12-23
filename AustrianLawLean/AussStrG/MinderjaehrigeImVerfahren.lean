@@ -90,13 +90,15 @@ Die übrigen Treffer betreffen andere Fragen oder das AußStrG 1854 (Verlassensc
 
 ## Befunde
 
-* **Mit 14 selbst vor Gericht**, auch in Annahme- und Informationsverfahren (`ausstr_kind_verfahrensfaehigkeit_grenze`).
+* **Ab 14 und vor dem 18. Geburtstag selbst vor Gericht**, auch in Annahme- und Informationsverfahren (`ausstr_kind_verfahrensfaehigkeit_grenze`, `ausstr_kind_minderjaehrigkeit_grenzen`).
 * **Kinderbeistand ab 14 nur mit Bedarf und Zustimmung, ab 16 keine Regel** (`ausstr_kind_beistand_alter`).
 * **§ 105 gibt für Annahme und Pflege dieselbe Antwort** (eine Funktion `befragung105`).
 
 ## Annahmen
 
-* Alter nach § 902 Abs 2 mit § 903 ABGB: vollendet mit Beginn des Geburtstags.
+* Alter nach § 902 Abs 2 mit § 903 ABGB: vollendet mit Beginn des Geburtstags. Minderjährig ist, wer das 18. Lebensjahr noch nicht vollendet hat (§ 21 Abs 2 ABGB); maßgebend ist der Tag der Verfahrenshandlung, bei § 104 Abs 3 der Tag des Antrags.
+* Wird das Kind während eines anhängigen Verfahrens 18, rechnet das Modell nur mit dem eingegebenen Tag. Wie das Verfahren sonst fortzuführen ist, ist nicht geregelt; in den abgefragten Rechtssätzen fand sich dazu nichts.
+* Bei §§ 104 Abs 1 Satz 2, 106, 106a und 106b wird die Minderjährigkeit vorausgesetzt; diese Funktionen haben kein Geburtsdatum.
 * „soweit“ in § 105 Abs 2 als Ganzes; ein teilweises Unterbleiben ist nicht erfasst.
 
 ## Nicht modelliert
@@ -135,12 +137,15 @@ inductive Gegenstand104 where
   | anderes
   deriving DecidableEq, Repr
 
-/-- **§ 104 Abs 1 Satz 1 (mit § 90 Abs 2 Satz 2):** Kann die oder der Minderjährige selbst vor Gericht handeln? Ja, ab dem vollendeten 14. Lebensjahr in Verfahren über Pflege und Erziehung oder die persönlichen Kontakte, sinngemäß in Annahmeverfahren und nach RS0133201 im Informationsverfahren. Sonst sagt § 104 nichts.
+/-- Ist die Person am Tag `tag` minderjährig, also noch nicht 18 (§ 21 Abs 2 ABGB)? Am 18. Geburtstag nicht mehr (`vollendetAmAnfang`, Geburt am 29. Februar: im Nicht-Schaltjahr am 28. Februar). -/
+def minderjaehrigAm (tag geburtstag : Datum) : Bool := !vollendetAmAnfang geburtstag tag 18
+
+/-- **§ 104 Abs 1 Satz 1 (mit § 90 Abs 2 Satz 2):** Kann die oder der Minderjährige selbst vor Gericht handeln? Ja, ab dem vollendeten 14. Lebensjahr in Verfahren über Pflege und Erziehung oder die persönlichen Kontakte, sinngemäß in Annahmeverfahren und nach RS0133201 im Informationsverfahren. Sonst, auch für Volljährige, sagt § 104 nichts. Maßgebend ist der Tag der Verfahrenshandlung (`tag`): § 104 spricht vom Minderjährigen, der handelt (§ 21 Abs 2 ABGB: noch nicht 18); mit der Volljährigkeit erlischt die Obsorge (§ 183 Abs 1 ABGB). Wie ein beim 18. Geburtstag anhängiges Verfahren fortzuführen ist, ist nicht modelliert.
     * @key 20003047/p104/abs1/satz1
     * @key 20003047/p90/abs2/satz2 -/
 def selbststaendigHandeln104 (tag geburtstag : Datum) (g : Gegenstand104) : Option Ausgang :=
   nurGeltend 104 1 tag
-    (if g != .anderes && vollendetAmAnfang geburtstag tag 14 then .besteht else .nichtGeregelt)
+    (if g != .anderes && vollendetAmAnfang geburtstag tag 14 && minderjaehrigAm tag geburtstag then .besteht else .nichtGeregelt)
 
 /-- **§ 104 Abs 1 Satz 2:** Muss das Gericht dafür sorgen, dass das Kind seine Verfahrensrechte wirksam wahrnehmen kann? Soweit die Verständnisfähigkeit es erfordert.
     * @key 20003047/p104/abs1/satz2 -/
@@ -161,12 +166,12 @@ inductive Antragslage104 where
 def alleAntraegeZuBeruecksichtigen104 (tag : Datum) (l : Antragslage104) : Option Ausgang :=
   nurGeltend 104 2 tag (match l with | .abweichend => .besteht | .uebereinstimmend => .nichtGeregelt)
 
-/-- **§ 104 Abs 3 (mit § 204 Abs 5):** Verfahrenshilfe durch Beigebung eines Rechtsanwalts ohne vorherige Prüfung der vermögensrechtlichen Voraussetzungen? Ja, auf Antrag, wenn das Kind 14 ist, sich im Revisionsrekursverfahren vor dem OGH befindet und keine Vertretung nach § 6 hat. Kein Ergebnis, wenn die anzufechtende Entscheidung bis 31. Dezember 2004 erging.
+/-- **§ 104 Abs 3 (mit § 204 Abs 5):** Verfahrenshilfe durch Beigebung eines Rechtsanwalts ohne vorherige Prüfung der vermögensrechtlichen Voraussetzungen? Ja, auf Antrag, wenn das Kind am Tag des Antrags (`tag`) 14 und noch minderjährig ist, sich im Revisionsrekursverfahren vor dem OGH befindet und keine Vertretung nach § 6 hat. Kein Ergebnis, wenn die anzufechtende Entscheidung bis 31. Dezember 2004 erging.
     * @key 20003047/p104/abs3/satz1 -/
 def verfahrenshilfeRevisionsrekurs104 (tag anzufechtendeEntscheidung geburtstag : Datum) (revisionsrekursVorOgh ohneVertretung antrag : Bool) : Option Ausgang :=
   if !anwendbar104Abs3 anzufechtendeEntscheidung then none
   else nurGeltend 104 3 tag
-    (if revisionsrekursVorOgh && ohneVertretung && antrag && vollendetAmAnfang geburtstag tag 14 then .besteht else .nichtGeregelt)
+    (if revisionsrekursVorOgh && ohneVertretung && antrag && vollendetAmAnfang geburtstag tag 14 && minderjaehrigAm tag geburtstag then .besteht else .nichtGeregelt)
 
 /-- **§ 104 Abs 3 Satz 2:** Sind die Voraussetzungen der Verfahrenshilfe nachträglich zu prüfen und über eine Nachzahlung zu entscheiden? Nach Abschluss des Revisionsrekursverfahrens.
     * @key 20003047/p104/abs3/satz2 -/
@@ -263,17 +268,19 @@ def dauerKinderbeistand104a (tag : Datum) (sacheRechtskraeftigErledigt weiteresV
 def enthebung104a (tag : Datum) (wohlErfordert wichtigerGrundLiegtVor : Wertung) : Option Ausgang :=
   nurAb fassungAb104a tag (Ausgang.ausWertung (Wertung.oder wohlErfordert wichtigerGrundLiegtVor))
 
-/-- **§ 105 Abs 1 Satz 1 und Abs 2:** Hat das Gericht das Kind persönlich zu befragen? Dieselbe Funktion wie beim Annahmeverfahren (`befragung105`): unterbleibt, wenn das Wohl gefährdet wäre oder eine überlegte Äußerung offenbar nicht zu erwarten ist. Gilt auch im Provisorialverfahren (OGH RS0127156).
+/-- **§ 105 Abs 1 Satz 1 und Abs 2:** Hat das Gericht das Kind persönlich zu befragen? Dieselbe Funktion wie beim Annahmeverfahren (`befragung105`): unterbleibt, wenn das Wohl gefährdet wäre oder eine überlegte Äußerung offenbar nicht zu erwarten ist. Gilt auch im Provisorialverfahren (OGH RS0127156). Für Volljährige am Tag der Befragung (`tag`) sagt § 105 nichts.
     * @key 20003047/p105/abs1/satz1
     * @key 20003047/p105/abs2 -/
-def befragungInPflegeUndKontakt105 (tag : Datum) (b : Befragung105) : Option Ausgang :=
-  nurGeltend 105 1 tag (befragung105 b)
+def befragungInPflegeUndKontakt105 (tag geburtstag : Datum) (b : Befragung105) : Option Ausgang :=
+  nurGeltend 105 1 tag (if minderjaehrigAm tag geburtstag then befragung105 b else .nichtGeregelt)
 
 /-- **§ 105 Abs 1 Satz 2:** Kann das Kind auch durch andere gehört werden? Unter zehn Jahren, oder wenn Entwicklung oder Gesundheitszustand es erfordern oder sonst keine ernsthafte, unbeeinflusste Meinung zu erwarten ist. Dem Gericht ist die persönliche Anhörung grundsätzlich vorzuziehen (RS0127159).
     * @key 20003047/p105/abs1/satz2 -/
 def anhoerungDurchAndereInPflege105 (tag geburtstag : Datum) (entwicklungOderGesundheitErfordert ernsthafteMeinungNichtZuErwarten : Wertung) : Option Ausgang :=
   nurGeltend 105 1 tag
-    (anhoerungDurchAndere105 (vollendetAmAnfang geburtstag tag 10) entwicklungOderGesundheitErfordert ernsthafteMeinungNichtZuErwarten)
+    (if minderjaehrigAm tag geburtstag
+     then anhoerungDurchAndere105 (vollendetAmAnfang geburtstag tag 10) entwicklungOderGesundheitErfordert ernsthafteMeinungNichtZuErwarten
+     else .nichtGeregelt)
 
 /-- **§ 106:** Kann der Kinder- und Jugendhilfeträger vor Verfügungen über Pflege und Erziehung oder über die persönlichen Kontakte gehört werden? Ja (‚kann‘, nicht ‚muss‘).
     * @key 20003047/p106/t1 -/
@@ -413,8 +420,8 @@ theorem ausstr_kind_beistand_rechte_und_ende :
 
 /-- § 105: die Ausnahmen lassen die Befragung entfallen, offen bleibt offen; unter zehn kann durch andere gehört werden. -/
 theorem ausstr_kind_befragung :
-    befragungInPflegeUndKontakt105 ⟨2026, 1, 1⟩ ⟨.nein, .nein⟩ = some .besteht ∧ befragungInPflegeUndKontakt105 ⟨2026, 1, 1⟩ ⟨.ja, .nein⟩ = some .ausgeschlossen ∧
-    befragungInPflegeUndKontakt105 ⟨2026, 1, 1⟩ ⟨.nein, .ja⟩ = some .ausgeschlossen ∧ befragungInPflegeUndKontakt105 ⟨2026, 1, 1⟩ ⟨.offen, .nein⟩ = some .offen ∧
+    befragungInPflegeUndKontakt105 ⟨2026, 1, 1⟩ ⟨2016, 1, 1⟩ ⟨.nein, .nein⟩ = some .besteht ∧ befragungInPflegeUndKontakt105 ⟨2026, 1, 1⟩ ⟨2016, 1, 1⟩ ⟨.ja, .nein⟩ = some .ausgeschlossen ∧
+    befragungInPflegeUndKontakt105 ⟨2026, 1, 1⟩ ⟨2016, 1, 1⟩ ⟨.nein, .ja⟩ = some .ausgeschlossen ∧ befragungInPflegeUndKontakt105 ⟨2026, 1, 1⟩ ⟨2016, 1, 1⟩ ⟨.offen, .nein⟩ = some .offen ∧
     anhoerungDurchAndereInPflege105 ⟨2026, 3, 1⟩ ⟨2016, 3, 2⟩ .nein .nein = some .besteht ∧ anhoerungDurchAndereInPflege105 ⟨2026, 3, 1⟩ ⟨2016, 3, 1⟩ .nein .nein = some .nichtGeregelt ∧
     anhoerungDurchAndereInPflege105 ⟨2017, 4, 25⟩ ⟨2016, 3, 2⟩ .nein .nein = none := by decide
 
@@ -448,7 +455,7 @@ theorem ausstr_kind_geltungsbeginn :
     (rechtKinderbeistand104a ⟨2010, 6, 30⟩ .akteneinsicht).isNone ∧ (rechtKinderbeistand104a ⟨2010, 7, 1⟩ .akteneinsicht).isSome ∧
     (dauerKinderbeistand104a ⟨2010, 6, 30⟩ false false false).isNone ∧ (dauerKinderbeistand104a ⟨2010, 7, 1⟩ false false false).isSome ∧
     (enthebung104a ⟨2010, 6, 30⟩ .ja .ja).isNone ∧ (enthebung104a ⟨2010, 7, 1⟩ .ja .ja).isSome ∧
-    (befragungInPflegeUndKontakt105 ⟨2017, 4, 25⟩ b).isNone ∧ (befragungInPflegeUndKontakt105 ⟨2017, 4, 26⟩ b).isSome ∧
+    (befragungInPflegeUndKontakt105 ⟨2017, 4, 25⟩ ⟨2010, 1, 1⟩ b).isNone ∧ (befragungInPflegeUndKontakt105 ⟨2017, 4, 26⟩ ⟨2010, 1, 1⟩ b).isSome ∧
     (anhoerungDurchAndereInPflege105 ⟨2017, 4, 25⟩ ⟨2015, 1, 1⟩ .nein .nein).isNone ∧ (anhoerungDurchAndereInPflege105 ⟨2017, 4, 26⟩ ⟨2015, 1, 1⟩ .nein .nein).isSome ∧
     (kjhtKannGehoertWerden106 ⟨2017, 4, 25⟩ true).isNone ∧ (kjhtKannGehoertWerden106 ⟨2017, 4, 26⟩ true).isSome ∧
     (familiengerichtshilfeAuftrag106a ⟨2013, 1, 11⟩ true).isNone ∧ (familiengerichtshilfeAuftrag106a ⟨2013, 1, 12⟩ true).isSome ∧
@@ -463,5 +470,16 @@ theorem ausstr_kind_geltungsbeginn :
 theorem ausstr_kind_verfahrenshilfe_beginn :
     (verfahrenshilfeRevisionsrekurs104 ⟨2004, 12, 31⟩ ⟨2005, 1, 1⟩ ⟨1990, 1, 1⟩ true true true).isNone ∧
     (verfahrenshilfeRevisionsrekurs104 ⟨2005, 1, 1⟩ ⟨2005, 1, 1⟩ ⟨1990, 1, 1⟩ true true true).isSome := by decide
+
+/-- §§ 104 und 105 mit § 21 Abs 2 ABGB: am Tag vor dem 14. bzw. 18. Geburtstag und am Geburtstag selbst, auch bei Geburt am 29. Februar. -/
+theorem ausstr_kind_minderjaehrigkeit_grenzen :
+    selbststaendigHandeln104 ⟨2026, 3, 1⟩ ⟨2008, 3, 2⟩ .pflegeErziehung = some .besteht ∧ selbststaendigHandeln104 ⟨2026, 3, 1⟩ ⟨2008, 3, 1⟩ .pflegeErziehung = some .nichtGeregelt ∧
+    selbststaendigHandeln104 ⟨2026, 3, 1⟩ ⟨1990, 1, 1⟩ .annahmeAnKindesStatt = some .nichtGeregelt ∧
+    selbststaendigHandeln104 ⟨2026, 2, 27⟩ ⟨2008, 2, 29⟩ .pflegeErziehung = some .besteht ∧ selbststaendigHandeln104 ⟨2026, 2, 28⟩ ⟨2008, 2, 29⟩ .pflegeErziehung = some .nichtGeregelt ∧
+    selbststaendigHandeln104 ⟨2026, 2, 27⟩ ⟨2012, 2, 29⟩ .pflegeErziehung = some .nichtGeregelt ∧ selbststaendigHandeln104 ⟨2026, 2, 28⟩ ⟨2012, 2, 29⟩ .pflegeErziehung = some .besteht ∧
+    verfahrenshilfeRevisionsrekurs104 ⟨2026, 3, 1⟩ ⟨2026, 1, 1⟩ ⟨2008, 3, 2⟩ true true true = some .besteht ∧
+    verfahrenshilfeRevisionsrekurs104 ⟨2026, 3, 1⟩ ⟨2026, 1, 1⟩ ⟨2008, 3, 1⟩ true true true = some .nichtGeregelt ∧
+    befragungInPflegeUndKontakt105 ⟨2026, 3, 1⟩ ⟨2008, 3, 2⟩ ⟨.nein, .nein⟩ = some .besteht ∧ befragungInPflegeUndKontakt105 ⟨2026, 3, 1⟩ ⟨2008, 3, 1⟩ ⟨.nein, .nein⟩ = some .nichtGeregelt ∧
+    anhoerungDurchAndereInPflege105 ⟨2026, 3, 1⟩ ⟨2008, 3, 2⟩ .ja .nein = some .besteht ∧ anhoerungDurchAndereInPflege105 ⟨2026, 3, 1⟩ ⟨2008, 3, 1⟩ .ja .nein = some .nichtGeregelt := by decide
 
 end AustrianLawLean.AussStrG.MinderjaehrigeImVerfahren

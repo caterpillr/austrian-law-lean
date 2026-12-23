@@ -61,7 +61,7 @@ Die übrigen Treffer betreffen andere Fragen oder das AußStrG 1854 (Verlassensc
 ## Befunde
 
 * **Zwei Monate nur für den Antragsgegner im Ausland bei erster Beteiligungsmöglichkeit** (`ausstr_vollstreck_rekursfrist`).
-* **Rekurs und Beantwortung haben dieselbe Frist** (`ausstr_vollstreck_rekurs_und_beantwortung`).
+* **Rekurs und Beantwortung haben dieselbe Länge, aber jede ihren eigenen Beginn** (`ausstr_vollstreck_rekurs_und_beantwortung`).
 
 ## Annahmen
 
@@ -195,9 +195,16 @@ structure Rekurslage114 where
 def rekursmonate114 (l : Rekurslage114) : Nat :=
   if l.antragsgegner && l.gewoehnlicherAufenthaltImAusland && l.ersteBeteiligungsmoeglichkeit then 2 else 1
 
-/-- **§ 114 Abs 3 mit § 23:** Die eigene Frist für das Rekursmodul (Rekurs und Beantwortung), nur gegen Entscheidungen erster Instanz. -/
-def eigenfrist114 (k : Fristkalender) (zustellung : Datum) (l : Rekurslage114) : Eigenfrist46 :=
-  .endet (monatsfrist23 k zustellung (rekursmonate114 l))
+/-- **§ 114 Abs 3 Satz 1 mit § 23:** Die eigene Frist für das Rekursmodul, nur gegen Entscheidungen erster Instanz (sonst keine eigene Frist). `zustellung` ist der Beginn der jeweiligen Frist: für den Rekurs die Zustellung der Entscheidung, für die Beantwortung die der Gleichschrift des Rekurses an die Partei, die beantwortet (§ 48 Abs 2).
+    * @key 20003047/p114/abs3/satz1 -/
+def eigenfrist114 (k : Fristkalender) (zustellung : Datum) (gegenEntscheidungErsterInstanz : Bool) (l : Rekurslage114) : Eigenfrist46 :=
+  if gegenEntscheidungErsterInstanz then .endet (monatsfrist23 k zustellung (rekursmonate114 l)) else .keine
+
+/-- **§ 114 Abs 3 mit § 48 Abs 2:** Letzter Tag der Rekursbeantwortung gegen den Rekurs gegen eine Entscheidung erster Instanz, ab der Zustellung der Gleichschrift an diese Partei (`rekursmonate114` Monate). Sonst ‚none‘: § 114 sagt dazu nichts (Fristen des Revisionsrekurses sind hier nicht gerechnet). -/
+def beantwortungsfrist114 (k : Fristkalender) (zustellungDerGleichschrift : Datum) (gegenEntscheidungErsterInstanz : Bool) (l : Rekurslage114) : Option Tag :=
+  if gegenEntscheidungErsterInstanz then
+    beantwortungsfristEnde48 k (eigenfrist114 k zustellungDerGleichschrift true l) zustellungDerGleichschrift.toTag
+  else none
 
 /-- **§ 114 Abs 4:** Kann das Verfahren bis zur Rechtskraft der ausländischen Entscheidung unterbrochen werden? Auf Antrag des Antragsgegners, solange sie noch nicht rechtskräftig ist (‚kann‘; eine Frist zur Bekämpfung kann gesetzt werden).
     * @key 20003047/p114/abs4/satz1
@@ -265,12 +272,16 @@ theorem ausstr_vollstreck_beilagen :
 /-- § 114 Abs 3: zwei Monate nur, wenn alle drei Umstände zutreffen. -/
 theorem ausstr_vollstreck_rekursfrist :
     rekursmonate114 ⟨true, true, true⟩ = 2 ∧ rekursmonate114 ⟨false, true, true⟩ = 1 ∧ rekursmonate114 ⟨true, false, true⟩ = 1 ∧ rekursmonate114 ⟨true, true, false⟩ = 1 ∧
-    eigenfrist114 kalender2026 ⟨2026, 3, 2⟩ ⟨true, false, true⟩ = .endet (⟨2026, 4, 2⟩ : Datum).toTag ∧
-    eigenfrist114 kalender2026 ⟨2026, 3, 2⟩ ⟨true, true, true⟩ = .endet (⟨2026, 5, 4⟩ : Datum).toTag := by decide
+    eigenfrist114 kalender2026 ⟨2026, 3, 2⟩ true ⟨true, false, true⟩ = .endet (⟨2026, 4, 2⟩ : Datum).toTag ∧
+    eigenfrist114 kalender2026 ⟨2026, 3, 2⟩ true ⟨true, true, true⟩ = .endet (⟨2026, 5, 4⟩ : Datum).toTag ∧
+    eigenfrist114 kalender2026 ⟨2026, 3, 2⟩ false ⟨true, true, true⟩ = .keine := by decide
 
-/-- § 114 Abs 3: dieselbe Frist gilt für Rekurs und Beantwortung im Rekursmodul. -/
-theorem ausstr_vollstreck_rekurs_und_beantwortung (k : Fristkalender) (zustellung : Datum) (l : Rekurslage114) (z : Tag) :
-    beantwortungsfristEnde48 k (eigenfrist114 k zustellung l) z = some (monatsfrist23 k zustellung (rekursmonate114 l)) := rfl
+/-- § 114 Abs 3 mit § 48 Abs 2: Rekurs und Beantwortung haben dieselbe Länge, aber eigene Beginne: die Entscheidung am 2. März, die Gleichschrift am 20. März 2026. Beim Revisionsrekurs gibt § 114 keine Frist. -/
+theorem ausstr_vollstreck_rekurs_und_beantwortung :
+    eigenfrist114 kalender2026 ⟨2026, 3, 2⟩ true ⟨true, false, true⟩ = .endet (⟨2026, 4, 2⟩ : Datum).toTag ∧
+    beantwortungsfrist114 kalender2026 ⟨2026, 3, 20⟩ true ⟨true, false, true⟩ = some (⟨2026, 4, 20⟩ : Datum).toTag ∧
+    beantwortungsfrist114 kalender2026 ⟨2026, 3, 20⟩ true ⟨true, true, true⟩ = some (⟨2026, 5, 20⟩ : Datum).toTag ∧
+    beantwortungsfrist114 kalender2026 ⟨2026, 3, 20⟩ false ⟨true, false, true⟩ = none := by decide
 
 /-- § 114 Abs 4 bis 6: Unterbrechung nur vor Rechtskraft auf Antrag, gleichzeitige Entscheidung, kein Kostenersatz. -/
 theorem ausstr_vollstreck_verfahren :
