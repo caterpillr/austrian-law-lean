@@ -181,11 +181,73 @@ inductive Hehlerhandlung where
   | anderes
   deriving DecidableEq, Repr
 
-/-- § 37 Abs 1 und 3: Abgabenhehlerei nach Vortat, Handlung und Schuld, mit dem Strafrahmen für den Verkürzungsbetrag `wertCent`. Seit 23. Juli 2019 ist nur mehr grobe Fahrlässigkeit strafbar, davor jede (Abs 3): `Hehlereiergebnis.andereFassung`. -/
-def hehlerei (v : Vortat) (h : Hehlerhandlung) (schuld : Schuldform) (wertCent : Nat) : Option Delikt :=
-  if v = .andere || h = .anderes then none
-  else if schuld.istVorsatz then some (.abgabenhehlerei (ueber100k wertCent))
-  else if schuld = .grobFahrlaessig then some .grobFahrlaessigeAbgabenhehlerei
-  else none
+/-- Der Sachverhalt der Hehlerei. -/
+structure Hehlereifall where
+  vortat : Vortat
+  /-- Alle Merkmale der Vortat sind erfüllt und sie ist vollendet (VwGH 87/16/0090). -/
+  vortatErfuellt : Wertung
+  /-- Abs 5: Kann der Vortäter bestraft werden? Darauf kommt es nicht an (`vortaeter_straflos_egal`). -/
+  vortaeterStrafbar : Bool
+  /-- Der Hehler war an der Vortat selbst beteiligt (§ 11). -/
+  anVortatBeteiligt : Wertung
+  handlung : Hehlerhandlung
+  schuld : Schuldform
+  deriving DecidableEq, Repr
+
+/-- Musterfall: Jemand kauft wissentlich geschmuggelte Ware, der Schmuggler ist nicht mehr zu belangen. -/
+def musterKauf : Hehlereifall := { vortat := .schmuggel, vortatErfuellt := .ja, vortaeterStrafbar := false, anVortatBeteiligt := .nein, handlung := .gekauft, schuld := .wissentlich }
+
+/-- Ergebnis nach § 37. -/
+inductive Hehlerei where
+  /-- Abs 1. -/
+  | vorsaetzlich
+  /-- Abs 3: seit 23. Juli 2019 nur bei grober Fahrlässigkeit, davor bei jeder. -/
+  | fahrlaessig
+  | keine
+  /-- Nicht entschieden, oder die Fassung vor 2011 ist nicht hinterlegt. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- § 37 Abs 1, 3 und 5: Liegt Abgabenhehlerei vor? `recht` ist der Tag, dessen Fassung gilt. Wer an der Vortat beteiligt war, kann nicht ihr Hehler sein (OGH RS0086489). -/
+def hehlerei (recht : Datum) (f : Hehlereifall) : Hehlerei :=
+  if !seit .novelle2011 recht then .offen
+  else if f.vortat = .andere || f.handlung = .anderes then .keine
+  else if !f.schuld.istVorsatz && !(f.schuld = .grobFahrlaessig || !seit .umsatzsteuerbetrug2019 recht) then .keine
+  else match Wertung.und f.vortatErfuellt (Wertung.nicht f.anVortatBeteiligt) with
+    | .nein => .keine
+    | .offen => .offen
+    | .ja => if f.schuld.istVorsatz then .vorsaetzlich else .fahrlaessig
+
+/-- Jede Vortat und jede Handlung einmal; andere Taten, andere Handlungen, die eigene Vortat und eine nur versuchte Vortat scheiden aus. -/
+theorem hehlerei_faelle :
+    let r : Datum := ⟨2026, 6, 1⟩
+    (([.schmuggel, .verzollungsumgehung, .verkuerzungVerbrauchsteuern, .verkuerzungEingangsAusgangsabgaben] : List Vortat).all fun v => hehlerei r { musterKauf with vortat := v } = .vorsaetzlich) = true ∧
+    (([.gekauft, .zumPfandGenommen, .anSichGebracht, .verheimlicht, .verhandelt, .taeterUnterstuetzt] : List Hehlerhandlung).all fun h => hehlerei r { musterKauf with handlung := h } = .vorsaetzlich) = true ∧
+    hehlerei r { musterKauf with vortat := .andere } = .keine ∧ hehlerei r { musterKauf with handlung := .anderes } = .keine ∧ hehlerei r { musterKauf with anVortatBeteiligt := .ja } = .keine ∧
+    hehlerei r { musterKauf with vortatErfuellt := .nein } = .keine ∧ hehlerei r { musterKauf with vortatErfuellt := .offen } = .offen ∧ hehlerei r { musterKauf with schuld := .vorsatz } = .vorsaetzlich := by
+  decide +kernel
+
+/-- Grenztage der Fahrlässigkeit: Bis 22. Juli 2019 genügte jede, seither nur grobe. -/
+theorem hehlerei_grenztage :
+    let leicht : Hehlereifall := { musterKauf with schuld := .leichtFahrlaessig }
+    hehlerei ⟨2019, 7, 22⟩ leicht = .fahrlaessig ∧ hehlerei ⟨2019, 7, 23⟩ leicht = .keine ∧ hehlerei ⟨2019, 7, 23⟩ { leicht with schuld := .grobFahrlaessig } = .fahrlaessig ∧
+    hehlerei ⟨2010, 12, 31⟩ musterKauf = .offen ∧ hehlerei ⟨2011, 1, 1⟩ musterKauf = .vorsaetzlich := by
+  decide +kernel
+
+/-- Ausgewiesen (§ 37 Abs 5): Ob der Vortäter bestraft werden kann, ändert nichts. -/
+theorem vortaeter_straflos_egal (r : Datum) (f : Hehlereifall) (b : Bool) : hehlerei r { f with vortaeterStrafbar := b } = hehlerei r f := rfl
+
+/-- Das Delikt mit dem heutigen Strafrahmen, für den Verkürzungsbetrag der verhehlten Sachen. -/
+def Hehlerei.delikt (wertCent : Nat) : Hehlerei → Option Delikt
+  | .vorsaetzlich => some (.abgabenhehlerei (ueber100k wertCent))
+  | .fahrlaessig => some .grobFahrlaessigeAbgabenhehlerei
+  | .keine | .offen => none
+
+/-- Strafe des Käufers von Schmuggelware mit 5 000 Euro Abgaben: bis 10 000 Euro bei Vorsatz, bis 5 000 Euro bei grober Fahrlässigkeit. -/
+theorem hehlerei_strafen :
+    (Hehlerei.vorsaetzlich.delikt 500000).map (Strafrahmen.geldstrafeHoechstCent · 500000) = some 1000000 ∧ (Hehlerei.fahrlaessig.delikt 500000).map (Strafrahmen.geldstrafeHoechstCent · 500000) = some 500000 ∧
+    ((Hehlerei.vorsaetzlich.delikt 10000000).bind (Strafrahmen.freiheitsstrafeHoechstMonate · .gericht)) = some 24 ∧ ((Hehlerei.vorsaetzlich.delikt 10000001).bind (Strafrahmen.freiheitsstrafeHoechstMonate · .gericht)) = some 48 ∧
+    Hehlerei.keine.delikt 1 = none ∧ Hehlerei.offen.delikt 1 = none := by
+  decide
 
 end AustrianLawLean.FinStrG.Eingangsabgaben
