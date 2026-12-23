@@ -1,0 +1,66 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000437",
+  "indizes": [
+    "50 Landwirtschaft (L)",
+    "50/60 Jagd- und Fischereirecht"
+  ],
+  "normen": [
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "50",
+      "dokumentnummer": "LWI40008232",
+      "hash": "sha256:683a0a990370c427adab0cd20489d579a90520a2378c2707422888b1f824f666",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LWI40008233",
+      "hash": "sha256:abd161cb50ad571f474d968d7a27d7c5d8d1d0740a58b872ce694b2e4f63eb12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "53",
+      "dokumentnummer": "LWI40008235",
+      "hash": "sha256:94ac4d8e505cbc89dc327d9373a8a3ededd8952ecdc6a2a720f11c1a03d8e8a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Jagdkarte.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Jagdgesetz",
+      "gesetzesnummer": "20000437",
+      "art": "§",
+      "nummer": "54",
+      "dokumentnummer": "LWI40008236",
+      "hash": "sha256:cb9afa527f4907672b7b1d4bcd7eebb439b456b79e4fc11748b613fe6abbe6f6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrJagdG/Jagdkarte.lean"
+      ]
+    }
+  ]
+}

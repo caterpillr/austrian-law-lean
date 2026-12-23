@@ -1,0 +1,132 @@
+{
+  "land": "Burgenland",
+  "gesetzesnummer": "20001250",
+  "indizes": [
+    "4400 Feuerwehr"
+  ],
+  "normen": [
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "LBG40021923",
+      "hash": "sha256:69c8b5d168c92c1ea7be537abee6024025bdce040a424db289da158fa05e7232",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "41",
+      "dokumentnummer": "LBG40021940",
+      "hash": "sha256:5e7fbdca4f48f264f27c7b7ea44aa9296190f1b9268a21b2d38bb76c43964f29",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "LBG40021967",
+      "hash": "sha256:58d2bcbb3288eb3957be6bff512bfadf86c9f33d307f57a6750aefa99b30e3ca",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "LBG40021968",
+      "hash": "sha256:d12883d13a8712239d769f857f543912181512e7c2dd7d9a08246ff30e2cd05d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Mitglieder.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "LBG40021963",
+      "hash": "sha256:67113996170d704a9c5e48c8eae3274778f8c68d1c051f002d786775f5f91b39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "65",
+      "dokumentnummer": "LBG40021964",
+      "hash": "sha256:9b10a990ea88861b75020b4ecaebf0b939d1df55b6fba3d51f7d983206ea6057",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "LBG40021981",
+      "hash": "sha256:127e8d281eec92facc20030094611351e97efb8ab8551b0f5ad8cfb175aaa626",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-18",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Kosten.lean"
+      ]
+    },
+    {
+      "kurz": "Bgld. FwG 2019",
+      "land": "Burgenland",
+      "gesetzesnummer": "20001250",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "LBG40021988",
+      "hash": "sha256:96d74a59462f5ff6fec343e0e7fd3e1006fe47d6e5391788088ba2ef96cb3a23",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Mitglieder.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Bgld. FwG 2019 §64",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/BgldFwG/Mitglieder.lean",
+        "AustrianLawLean/BgldFwG/Kosten.lean"
+      ]
+    }
+  ]
+}

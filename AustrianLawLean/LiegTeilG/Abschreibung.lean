@@ -118,7 +118,11 @@ structure Last where
   /-- Abs 5 Z 3: Der Buchberechtigte hat der lastenfreien Abschreibung zugestimmt. -/
   zugestimmt : Bool
 
-/-- § 13 Abs 5: Die Last gilt als Belastung im Sinn des Abs 4, wenn **keine** der drei Ausnahmen der Ziffern 1 bis 3 zutrifft. -/
+/-- § 13 Abs 5: Die Last gilt als Belastung im Sinn des Abs 4, wenn **keine** der drei Ausnahmen der Ziffern 1 bis 3 zutrifft.
+    @key 10001787/p13/abs5/satz1
+    @key 10001787/p13/abs5/z1
+    @key 10001787/p13/abs5/z2
+    @key 10001787/p13/abs5/z3 -/
 def Last.giltAlsBelastung (l : Last) : Bool :=
   !(l.raeumlichBegrenztOhneBezug || l.mituebertragen || l.zugestimmt)
 
@@ -145,7 +149,8 @@ def Gesamtwert.verringerungCent (g : Gesamtwert) : Int :=
 /-! ## Abs 3 und Abs 4: die Voraussetzungen -/
 
 /-- § 13 Abs 3 für ein Trennstück: `ja`, wenn der Wertverlust 2 000 Euro nicht übersteigt und der Wert offenbar feststeht; `nein`, wenn er
-    sie übersteigt (das steht aus der Zahl fest, auch wenn der Wert nicht „offenbar“ ist); sonst `offen`. -/
+    sie übersteigt (das steht aus der Zahl fest, auch wenn der Wert nicht „offenbar“ ist); sonst `offen`.
+    @key 10001787/p13/abs3 -/
 def abs3 (t : Trennstueck) : Wertung :=
   Wertung.und (Wertung.ofBool (decide (t.wertverlustCent ≤ wertgrenzeCent))) t.offenbar
 
@@ -158,17 +163,20 @@ def abs3Alle (ts : List Trennstueck) : Wertung :=
 def flaecheSumme (ts : List Trennstueck) : Nat := (ts.map Trennstueck.flaecheQm).sum
 
 /-- § 13 Abs 4 Z 2: „die Summe der Flächeninhalte der Trennstücke 5 vom Hundert des Flächeninhalts des Grundbuchskörpers nicht übersteigt“
-    (ganzzahlig: 100 mal die Summe höchstens 5 mal die Fläche). -/
+    (ganzzahlig: 100 mal die Summe höchstens 5 mal die Fläche).
+    @key 10001787/p13/abs4/z2 -/
 def flaecheOk (ts : List Trennstueck) (grundbuchskoerperQm : Nat) : Bool :=
   decide (100 * flaecheSumme ts ≤ 5 * grundbuchskoerperQm)
 
 /-- § 13 Abs 4 Z 1: Die Verringerung insgesamt beträgt nicht mehr als 2 000 Euro und steht offenbar fest (`nein`, wenn die Zahl die Grenze
-    übersteigt). -/
+    übersteigt).
+    @key 10001787/p13/abs4/z1 -/
 def abs4Z1 (g : Gesamtwert) : Wertung :=
   Wertung.und (Wertung.ofBool (decide (g.verringerungCent ≤ wertgrenzeCent))) g.offenbar
 
 /-- § 13 Abs 4 Z 3: Innerhalb von fünf Jahren vor der Bewilligung ist keine lastenfreie Abschreibung auf Grund des Abs 4 vorgenommen worden
-    (`none`: keine frühere; Lesart 1: ein Vorgang am Tag, der fünf Jahre vor der Bewilligung liegt, liegt noch im Zeitraum). -/
+    (`none`: keine frühere; Lesart 1: ein Vorgang am Tag, der fünf Jahre vor der Bewilligung liegt, liegt noch im Zeitraum).
+    @key 10001787/p13/abs4/z3 -/
 def abs4Z3 (fruehere : Option Datum) (bewilligung : Datum) : Bool :=
   match fruehere with
   | none => true
@@ -191,7 +199,9 @@ structure Fall where
   /-- Abs 4 Z 4: Wird die Ausübung einer Dienstbarkeit nicht unmöglich gemacht oder behindert? (Wertung; keine Voreinstellung.) -/
   dienstbarkeitUnbehindert : Wertung
 
-/-- § 13 Abs 4 Z 1 bis 4 zusammen (Kleene-„und“: eine feststehend fehlende Voraussetzung ergibt `nein`, auch wenn eine andere offen ist). -/
+/-- § 13 Abs 4 Z 1 bis 4 zusammen (Kleene-„und“: eine feststehend fehlende Voraussetzung ergibt `nein`, auch wenn eine andere offen ist).
+    @key 10001787/p13/abs4/satz1
+    @key 10001787/p13/abs4/z4 -/
 def abs4 (f : Fall) : Wertung :=
   Wertung.und (Wertung.und (abs4Z1 f.gesamt) (Wertung.ofBool (flaecheOk f.trennstuecke f.grundbuchskoerperQm)))
     (Wertung.und (Wertung.ofBool (abs4Z3 f.fruehere f.bewilligung)) f.dienstbarkeitUnbehindert)

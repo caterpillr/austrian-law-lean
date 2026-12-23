@@ -17,7 +17,8 @@
         "AustrianLawLean/TilgG/Tilgungsfrist.lean",
         "AustrianLawLean/TilgG/Auskunft.lean",
         "AustrianLawLean/TilgG/Anschluss.lean",
-        "AustrianLawLean/Faelle/AltesUrteil.lean"
+        "AustrianLawLean/Faelle/AltesUrteil.lean",
+        "AustrianLawLean/SbgJagdG/Jagdkarte.lean"
       ]
     },
     {
