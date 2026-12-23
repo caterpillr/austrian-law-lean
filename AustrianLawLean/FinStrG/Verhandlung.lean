@@ -24,7 +24,7 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 125 (22/0/2), § 
 * **VwGH 89/16/0039** (ECLI:AT:VWGH:1989:1989160039.X01): »Die mündliche Verhandlung ist das Kernstück des Finanzstrafverfahrens.« Steht schon bei der Ausschreibung fest, dass der Beschuldigte durch ein begründetes Hindernis nicht kommen kann, darf er in Abwesenheit nicht verurteilt werden.
 * **VwGH 2012/16/0123** (X01): Eine Verhandlung ohne wirksam zugestellte Ladung ist »dem rechtswidrigen Unterbleiben einer mündlichen Verhandlung« gleichzuhalten.
 * **VwGH 2002/16/0054** (X01 und X02): Über das Hindernis kann nur entschieden werden, wenn »über eine bloße Behauptung hinaus auch eine Bescheinigung gegeben ist«. Eine Entschuldigung, die erst nach der Beschlussfassung einlangt, ändert nichts.
-* **VwGH 91/16/0093** (X09): Ist der voll vertretungsbefugte Verteidiger »ausdrücklich mit der Durchführung der mündlichen Verhandlung in Abwesenheit des Beschuldigten einverstanden«, darf auch ohne den kranken Beschuldigten verhandelt werden.
+* **VwGH 91/16/0093** (X09): Ist der voll vertretungsbefugte Verteidiger »ausdrücklich mit der Durchführung der mündlichen Verhandlung in Abwesenheit des Beschuldigten einverstanden«, darf auch ohne den kranken Beschuldigten verhandelt werden. Entschieden für die Berufungsbehörde, mit einem Größenschluss aus § 125 Abs 3 (Verzicht auf die ganze Verhandlung); das Modell wendet das auch auf die erste Instanz an.
 * **VwGH 89/16/0126** (X01 und X02): Der Verzicht auf die Verhandlung »braucht nicht ausdrücklich erklärt zu werden«, muss aber eindeutig sein; er »ist unwiderruflich«.
 * **VwGH 88/14/0207** (X03): Wer nach der Vorladung unverzüglich einen Verteidiger beantragt, dem muss die Vorbereitungsfrist in der Regel im vollen Mindestmaß mit dem bestellten Verteidiger bleiben (`Verteidigung.fristEndeMitAntrag`).
 * **VwGH 92/14/0164** (X01): § 125 Abs 1 »findet auf die Unzuständigkeit infolge Gerichtszuständigkeit keine Anwendung«.
@@ -39,11 +39,12 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 125 (22/0/2), § 
 * **Seit 1. September 2025 kann der Beschuldigte die Zuschauer nicht mehr durch bloßes Verlangen ausschließen** (`verlangen_genuegt_nicht_mehr`).
 * **Vom 23. Juli 2019 bis 6. August 2020 passten zwei Grenzen nicht zusammen** (`deckel_luecke_2019`): Bei Schmuggel und ähnlichen Vergehen begann die Zuständigkeit des Spruchsenates schon über 10 000 Euro (§ 58 Abs 2 lit a), nach seiner Unzuständigkeit durfte der Einzelbeamte aber bis 15 000 Euro zugrunde legen. Seit 7. August 2020 sind beide Grenzen gleich (`deckel_wie_senatsgrenze`).
 * **§ 125 Abs 2 spricht noch vom „Spruchsenat“, der seine Unzuständigkeit „festgestellt hat“;** seit 1. Jänner 2011 stellt sie nach Abs 1 der Vorsitzende fest. Gemeint ist derselbe Bescheid.
-* **Ein Attest muss vor der Beschlussfassung da sein** (`finstrg_abwesenheit_beispiele`): Ohne Bescheinigung darf verhandelt werden, auch wenn die Krankheit echt ist.
+* **Ein Attest muss vor der Beschlussfassung da sein** (`finstrg_abwesenheit_beispiele`): Ohne Bescheinigung darf verhandelt werden, auch wenn die Krankheit echt ist. Wer die Verhandlung wegen eines unvorhergesehenen oder unabwendbaren Ereignisses versäumt, kann aber binnen eines Monats nach dessen Ende die Wiedereinsetzung beantragen (§ 167, `NOR40144943`).
 
 ## Auslegung
 
 * **Genau 14 Tage zwischen Zustellung und Verhandlung:** Lesart 1: Zwei Wochen sind erreicht, wenn die Verhandlung am gleichen Wochentag zwei Wochen später stattfindet. Lesart 2: Der Zeitraum muss „zwischen“ den beiden Tagen liegen, also volle 14 Tage dazwischen. `vorbereitungszeit` ist dann `offen`.
+* **Die zwei Wochen enden an einem Wochenende oder Feiertag:** Lesart 1: Es ist eine Mindestdauer, auf den Wochentag kommt es nicht an. Lesart 2: Sie ist eine Frist (VwGH 88/14/0207), für die über § 56 Abs 2 auch § 108 Abs 3 BAO (`NOR12043881`) gilt; sie endet dann erst am nächsten Werktag. Bis dahin ist `vorbereitungszeit` `offen`.
 * **Einzelbeamter nach dem Unzuständigkeitsbescheid, es stellt sich doch ein höherer Betrag heraus:** Lesart 1: Er entscheidet, aber höchstens mit dem Wertbetrag des § 125 Abs 2. Lesart 2: Er muss auch dann nach § 128 Abs 4 abbrechen. `offen`.
 * **Fehlt die Information über die Folgen des Ausbleibens:** Das Gesetz nennt keine Folge. Lesart 1: Ordnungsvorschrift. Lesart 2: Ohne sie darf nicht in Abwesenheit verhandelt werden. `offen`.
 * **Vertrauenspersonen bei mehreren Berechtigten:** „der Beschuldigte und die Nebenbeteiligten“ dürfen „zwei“ beiziehen. Lesart 1: zusammen zwei. Lesart 2: jeder zwei. Dazwischen `offen`.
@@ -61,11 +62,13 @@ Abfragen am 23. Dezember 2026 nach Norm (VwGH/Justiz/VfGH): § 125 (22/0/2), § 
 * Welche Fragen „unangemessen erscheinen“ (§ 128 Abs 2), Vertagung, Beiziehung von Sachverständigen vor dem Gutachten (§ 127 Abs 5): Das entscheidet der Verhandlungsleiter ohne weitere Voraussetzung.
 * Die Aufbewahrung der Tonaufnahme bis zur Rechtskraft, die Beschreibung der Personalien in der Niederschrift, die Verhandlung vor dem Bundesfinanzgericht.
 * Ob ein Umstand unter § 48a BAO fällt: Eingabe.
+* Aus § 130: der Vortrag durch den Behördenbeisitzer, das Beweisantrags- und Fragerecht des Amtsbeauftragten und dass er keinen Strafantrag stellt (Abs 1 und 2). Das sind Ablaufregeln ohne eigene Rechtsfolge; die Redefolge mit dem Schlusswort ist modelliert (`redefolge`).
+* Aus § 127 Abs 7: der Ausschluss des Rechtsmittels, wenn der Vorsitzende die Ordnungsstrafe verhängt, die Fortsetzung ohne den entfernten Beschuldigten und die „angemessene Frist“ für einen neuen Verteidiger, wenn der bisherige entfernt wurde.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 125 bis 128, 130, 135 FinStrG (Vorladung, Verzicht, Abwesenheit, Öffentlichkeit, Ordnungsstrafe, Niederschrift), VwGH 2012/16/0123, 2002/16/0054, 91/16/0093, 89/16/0126, 92/14/0164 | `verlangen_genuegt_nicht_mehr`, `deckel_luecke_2019`, `finstrg_abwesenheit_beispiele`, `finstrg_vorbereitungszeit_beispiele`
+-- Modultabelle: §§ 125 bis 128, 130, 135 FinStrG (Vorladung, Verzicht, Abwesenheit, Öffentlichkeit, Ordnungsstrafe, Niederschrift), VwGH 2012/16/0123, 2002/16/0054, 91/16/0093, 89/16/0126, 92/14/0164 | `verlangen_genuegt_nicht_mehr`, `deckel_luecke_2019`, `finstrg_abwesenheit_beispiele`, `finstrg_vorbereitungszeit_beispiele`, `amtsbeauftragter_nie_zuletzt`
 
 namespace AustrianLawLean.FinStrG.Verhandlung
 
@@ -105,15 +108,17 @@ theorem finstrg_aktenvorlage_beispiele :
     schrittNachAktenvorlage .gericht .nein = .gerichtszustaendigkeit ∧ schrittNachAktenvorlage .finanzstrafbehoerde .ja = .darfErgaenzen ∧ schrittNachAktenvorlage .spruchsenatWertbetrag .offen = .offen := by
   decide
 
-/-- § 125 Abs 1 Satz 3: Liegen zwischen der (letzten) Zustellung der Vorladungen und der Verhandlung wenigstens zwei Wochen, oder rechtfertigt der Fall eine Ausnahme von der Regel? Am 14. Tag nach der Zustellung `offen` (siehe Auslegung). -/
-def vorbereitungszeit (zustellung verhandlung : Datum) (ausnahme : Wertung) : Wertung :=
-  let zeit : Wertung := if zustellung.toTag + 14 < verhandlung.toTag then .ja else if zustellung.toTag + 14 = verhandlung.toTag then .offen else .nein
+/-- § 125 Abs 1 Satz 3: Liegen zwischen der (letzten) Zustellung der Vorladungen und der Verhandlung wenigstens zwei Wochen, oder rechtfertigt der Fall eine Ausnahme von der Regel? Am 14. Tag nach der Zustellung `offen`, und wenn dieser ein freier Tag ist, bis zum nächsten Werktag (siehe Auslegung). -/
+def vorbereitungszeit (k : AVG.Fristen.Kalender) (zustellung verhandlung : Datum) (ausnahme : Wertung) : Wertung :=
+  let zeit : Wertung := if BAO.Fristen.fristEnde k (.wochen 2) zustellung < verhandlung.toTag then .ja else if zustellung.toTag + 14 ≤ verhandlung.toTag then .offen else .nein
   Wertung.oder zeit ausnahme
 
-/-- Beispiele: Zustellung am 7. Jänner 2027. -/
+/-- Beispiele: Zustellung am 7. Jänner 2027, und am 23. Dezember 2026: Dann ist der 14. Tag der 6. Jänner, ein Feiertag, und erst eine Verhandlung ab 8. Jänner ist sicher spät genug. -/
 theorem finstrg_vorbereitungszeit_beispiele :
     let z : Datum := ⟨2027, 1, 7⟩
-    vorbereitungszeit z ⟨2027, 1, 20⟩ .nein = .nein ∧ vorbereitungszeit z ⟨2027, 1, 21⟩ .nein = .offen ∧ vorbereitungszeit z ⟨2027, 1, 22⟩ .nein = .ja ∧ vorbereitungszeit z ⟨2027, 1, 18⟩ .ja = .ja ∧ vorbereitungszeit z ⟨2027, 1, 18⟩ .offen = .offen := by
+    let v := vorbereitungszeit AVG.Fristen.kalender2026
+    v z ⟨2027, 1, 20⟩ .nein = .nein ∧ v z ⟨2027, 1, 21⟩ .nein = .offen ∧ v z ⟨2027, 1, 22⟩ .nein = .ja ∧ v z ⟨2027, 1, 18⟩ .ja = .ja ∧ v z ⟨2027, 1, 18⟩ .offen = .offen ∧
+    v ⟨2026, 12, 23⟩ ⟨2027, 1, 5⟩ .nein = .nein ∧ v ⟨2026, 12, 23⟩ ⟨2027, 1, 6⟩ .nein = .offen ∧ v ⟨2026, 12, 23⟩ ⟨2027, 1, 7⟩ .nein = .offen ∧ v ⟨2026, 12, 23⟩ ⟨2027, 1, 8⟩ .nein = .ja := by
   decide +kernel
 
 /-- § 125 Abs 2 Satz 2: Wertbetrag in Cent, den die Finanzstrafbehörde der Strafe höchstens zugrunde legen darf, nachdem der Spruchsenat für unzuständig erklärt wurde. `none` vor 2002 (Schilling). -/
@@ -300,12 +305,34 @@ theorem finstrg_vertrauenspersonen_beispiele :
 
 /-! ## Ordnung im Saal (§ 127 Abs 6 bis 9) -/
 
-/-- § 127 Abs 6 Satz 3 und 4: Wurde der Beschuldigte richtig vorübergehend entfernt? `vernehmung`: Es wird gerade ein Mitbeschuldigter oder Zeuge vernommen; `ausnahmsfall`: Der Fall rechtfertigt die Ausnahme; `informiert`: Er erfuhr danach alles, was in seiner Abwesenheit vorgebracht wurde. -/
-def entfernungKorrekt (vernehmung : Bool) (ausnahmsfall : Wertung) (informiert : Bool) : Wertung := Wertung.und (Wertung.ofBool (vernehmung && informiert)) ausnahmsfall
+/-- § 127 Abs 6 Satz 3 und Abs 7: Darf der Verhandlungsleiter den Beschuldigten aus dem Saal entfernen? Nach Abs 6 ausnahmsweise, während ein Mitbeschuldigter oder Zeuge vernommen wird (`vernehmung`; `ausnahmsfall`: Der Fall rechtfertigt die Ausnahme), nach Abs 7 wegen einer Störung nach erfolgloser Ermahnung und Androhung. `stoerung`: `none`, wenn er nicht stört.
+    Dass er später zu informieren ist, ist eine eigene Pflicht (`mitteilungspflicht`) und keine Voraussetzung. -/
+def entfernungErlaubt (vernehmung : Bool) (ausnahmsfall : Wertung) (stoerung : Option Zeugen.Stoerung) : Wertung :=
+  Wertung.oder (Wertung.und (Wertung.ofBool vernehmung) ausnahmsfall) (Wertung.ofBool (stoerung.any fun s => s.ermahnt && s.angedroht))
 
-/-- Beispiele zu jeder Voraussetzung. -/
+/-- Beispiele zu jeder Voraussetzung beider Absätze. -/
 theorem finstrg_entfernung_beispiele :
-    entfernungKorrekt true .ja true = .ja ∧ entfernungKorrekt false .ja true = .nein ∧ entfernungKorrekt true .ja false = .nein ∧ entfernungKorrekt true .nein true = .nein ∧ entfernungKorrekt true .offen true = .offen := by
+    entfernungErlaubt true .ja none = .ja ∧ entfernungErlaubt false .ja none = .nein ∧ entfernungErlaubt true .nein none = .nein ∧ entfernungErlaubt true .offen none = .offen ∧
+    entfernungErlaubt false .nein (some ⟨true, true, false⟩) = .ja ∧ entfernungErlaubt false .nein (some ⟨true, false, false⟩) = .nein ∧ entfernungErlaubt false .nein (some ⟨false, true, false⟩) = .nein := by
+  decide
+
+/-- Weshalb der Beschuldigte aus dem Saal entfernt war. -/
+inductive Entfernungsgrund where
+  /-- Während der Vernehmung eines anderen (§ 127 Abs 6). -/
+  | vernehmung
+  /-- Wegen einer Störung (§ 127 Abs 7). -/
+  | stoerung
+  deriving DecidableEq, Repr
+
+/-- § 127 Abs 6 Satz 4: Muss ihm der Verhandlungsleiter jetzt mitteilen, was in seiner Abwesenheit vorgebracht wurde? Ja, „sobald“ er wieder zugelassen und über das inzwischen Verhandelte vernommen ist (`wiederVernommen`). Der Satz gehört zu Abs 6; nach einer Störung sagt das Gesetz dazu nichts: `offen`. -/
+def mitteilungspflicht (g : Entfernungsgrund) (wiederVernommen : Bool) : Wertung :=
+  match g with
+  | .vernehmung => Wertung.ofBool wiederVernommen
+  | .stoerung => .offen
+
+/-- Ausgewiesen (alle Fälle): Solange er draußen ist, ist die Pflicht noch nicht fällig, die Entfernung aber erlaubt. -/
+theorem finstrg_mitteilung_faelle :
+    mitteilungspflicht .vernehmung true = .ja ∧ mitteilungspflicht .vernehmung false = .nein ∧ (∀ w, mitteilungspflicht .stoerung w = .offen) ∧ entfernungErlaubt true .ja none = .ja := by
   decide
 
 /-- § 127 Abs 7 und 8: Was darf der Verhandlungsleiter bei einer Störung als Nächstes? Gleiche Stufen wie nach § 112 BAO (`Zeugen.ordnungsstrafe`), mit eigenem Höchstbetrag: 145 Euro von 2002 bis 28. Dezember 2007, seither 700 Euro. `none` vor 2002. Wort entziehen und aus dem Saal weisen darf er nach der Androhung auch, und das auch bei Parteienvertretern. -/
@@ -345,6 +372,24 @@ theorem finstrg_verhandlung_aufnahme_beispiele :
     aufnahme ⟨2002, 6, 25⟩ .fernsehenFilmFoto = none ∧ aufnahme ⟨2002, 6, 26⟩ .fernsehenFilmFoto = some false ∧ aufnahme ⟨2002, 6, 25⟩ (.ton true true) = none ∧ aufnahme ⟨2002, 6, 26⟩ (.ton true true) = some true ∧
     aufnahme ⟨2018, 8, 14⟩ (.videovernehmung true) = none ∧ aufnahme ⟨2018, 8, 15⟩ (.videovernehmung true) = some true := by
   decide +kernel
+
+/-! ## Schlussvorträge (§ 130 Abs 2 und 3) -/
+
+/-- Wer nach den Beweisaufnahmen vor dem Spruchsenat das Wort hat. -/
+inductive Redner where
+  | amtsbeauftragter
+  /-- Der Beschuldigte und die Nebenbeteiligten; sie dürfen antworten, müssen aber nicht. -/
+  | beschuldigterUndNebenbeteiligte
+  /-- Der Beschuldigte allein, mit dem Schlusswort. -/
+  | beschuldigter
+  deriving DecidableEq, Repr
+
+/-- § 130 Abs 2 und 3: Wer spricht nacheinander? `erwidert`: Der Amtsbeauftragte erwidert auf die Antwort. -/
+def redefolge (erwidert : Bool) : List Redner := [.amtsbeauftragter, .beschuldigterUndNebenbeteiligte] ++ if erwidert then [.amtsbeauftragter, .beschuldigter] else []
+
+/-- **Satz:** Der Amtsbeauftragte hat nie das letzte Wort. -/
+theorem amtsbeauftragter_nie_zuletzt : redefolge true = [.amtsbeauftragter, .beschuldigterUndNebenbeteiligte, .amtsbeauftragter, .beschuldigter] ∧ redefolge false = [.amtsbeauftragter, .beschuldigterUndNebenbeteiligte] ∧ ∀ e, (redefolge e).getLast? ≠ some .amtsbeauftragter := by
+  decide
 
 /-! ## Beweise und Niederschrift (§ 128 Abs 3, § 135) -/
 
