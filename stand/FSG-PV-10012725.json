@@ -1,0 +1,28 @@
+{
+  "gesetzesnummer": "10012725",
+  "indizes": [
+    "90/02 Kraftfahrrecht"
+  ],
+  "normen": [
+    {
+      "kurz": "FSG-PV",
+      "gesetzesnummer": "10012725",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40226745",
+      "hash": "sha256:bd17bcc603124ad842bb76fb2b1a86744e8a89d5e5c350cc3347d250aefdf032",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/FSGPV/Pruefungsfahrzeug.lean"
+      ],
+      "historisch": [
+        "NOR40140908",
+        "NOR40156566",
+        "NOR40172205",
+        "NOR40172219",
+        "NOR40216800"
+      ]
+    }
+  ]
+}
