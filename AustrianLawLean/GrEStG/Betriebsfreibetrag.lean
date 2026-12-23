@@ -476,7 +476,9 @@ theorem grestg_betrieb_steuer_auf_rest :
 theorem grestg_betrieb_deckel_lesarten :
     let u := uebergabe 150000000 0 .geradeLinie 60 (.betriebsanteil 1000)
     steuerBetrieb u = some 750000 ∧ steuerBetrieb u .ganzerWert = some 750000 ∧ steuerBetrieb u .steuerpflichtigerRest = some 300000 ∧
-    steuerBetrieb (uebergabe 150000000 60000000 .sonstige 60 (.betriebsanteil 1000)) = some 2445000 := by
+    steuerBetrieb (uebergabe 150000000 60000000 .sonstige 60 (.betriebsanteil 1000)) = some 2445000 ∧
+    steuerBetrieb (uebergabe 300000000 120000000 .sonstige 60 (.betriebsanteil 1000)) = some 5100000 ∧
+    steuerBetrieb (uebergabe 300000000 120000000 .sonstige 60 (.betriebsanteil 1000)) .ganzerWert = some 5700000 := by
   decide
 
 /-- Befund: Der Deckel begrenzt nur den Stufentarif auf den unentgeltlichen Teil; die Freigrenze von 1 100 Euro gilt an der ungekürzten
@@ -487,7 +489,8 @@ theorem grestg_betrieb_deckel_grenzen :
     steuerRest ⟨0, 110000, .geradeLinie, 0⟩ 0 .unentgeltlicherWert = 0 ∧
     steuerRest ⟨0, 110001, .geradeLinie, 0⟩ 0 .unentgeltlicherWert = 550 ∧
     steuerRest ⟨40000, 110000, .sonstige, 0⟩ 0 .unentgeltlicherWert = 0 ∧
-    steuerRest ⟨40000, 110001, .sonstige, 0⟩ 0 .unentgeltlicherWert = 1750 := by
+    steuerRest ⟨40000, 110001, .sonstige, 0⟩ 0 .unentgeltlicherWert = 1750 ∧
+    steuerRest ⟨0, 110093, .geradeLinie, 0⟩ 110000 .unentgeltlicherWert = 0 := by
   decide
 
 /-- Grenztag der fünf Jahre an einem Werktag: Der 3. März 2031 ist ein Montag, am Dienstag ist die Frist vorbei. -/

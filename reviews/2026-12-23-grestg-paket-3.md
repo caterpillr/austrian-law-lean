@@ -8,9 +8,9 @@
 | `GrEStG/Grundstueckswert` | § 6 (Einheitswert, Untereinheit, besonderer Einheitswert, Grundstückswert, Nachweis) |
 | `GrEStG/Bemessungsgrundlage` | § 4 (Abs 1 bis 5), Fassungen 2016, 1. 7. 2025, 24. 12. 2025 |
 | `GrEStG/Tarif` | § 7 (Entgeltlichkeit lit a bis d, Stufentarif, Zusammenrechnung, Gesellschaften, Nacherhebung, Stiftungen, Jahresbeträge), § 204 BAO |
-| `GrEStG/Uebergang` | § 18 Abs 2g (`nachlassteilungAlt`); Marke zu Abs 2t Z 1 |
-| `GrEStG/Betriebsfreibetrag` | Deckel 0,5 Prozent (§ 7 Abs 1 Z 2 lit b) in `steuerNachFreibetrag` |
-| `GrEStG/Steuer`, `GrEStG/Anteile` | Stellen-Marken |
+| `GrEStG/Uebergang` | § 18 Abs 2g (`nachlassteilungAlt`), Regeln `novelle2025` und `jahresbetraege2026`; Marke zu Abs 2t Z 1 |
+| `GrEStG/Betriebsfreibetrag` | Deckel 0,5 Prozent (§ 7 Abs 1 Z 2 lit b) in drei Lesarten (`steuerBetrieb`, `steuerRest`) |
+| `GrEStG/Steuer`, `GrEStG/Anteile`, `UmgrStG/Grunderwerbsteuer`, `PSG/Grunderwerb` | eine Rundung nach § 204 BAO, Stichtage, offene Immobiliengesellschaft; Stellen-Marken |
 | `Fragen/Wohnungskauf` | zwei Fragen: Tausch zweier Wohnungen, Übernahme eines Kredits |
 
 **Streng geprüfte Gesetze:** Eine Liste dafür gibt es im Projekt nicht (gesucht in `tools/`, `verify/`, `site/`, `.github/`, `stand/`); die Berichte
@@ -20,14 +20,17 @@ zitierten UmgrStG-Paragrafen in die strenge Prüfung ziehen; alle GrEStG-Stellen
 
 ## Lesarten
 
-* **lit a und Land- und Forstwirtschaft:** Der Stufentarif gilt für den Grundstückswert nach § 6 Abs 1 Z 2. Ein unentgeltlich an Nicht-Angehörige
-  erworbenes land- und forstwirtschaftliches Grundstück: kein Ergebnis (`Tarif.steuer`).
-* **lit b „vom Grundstückswert“:** der ganze Wert, nicht der steuerpflichtige Teil.
-* **§ 4 Abs 4 Land- und Forstwirtschaft:** bis 23. 12. 2025 Einheitswert (Wortlaut „von Abs. 3“), ab 24. 12. 2025 gemeiner Wert.
-* **§ 7 Abs 1 Z 2 lit a „letzte fünf Jahre“:** der Tag fünf Jahre vorher zählt (Klemmregel für den 29. Februar).
-* **§ 4 Abs 5 Tausch:** je Erwerber Gegenleistung gleich Hingegebenem, mindestens Grundstückswert des Erhaltenen.
-* **§ 7 Abs 3:** bis 31. 12. 2026, maßgebend der Tag der Abgabenerklärung.
-* **Rundung:** `Tarif` rundet nach § 204 Abs 1 BAO kaufmännisch.
+* **Land- und Forstwirtschaft außerhalb des Personenkreises:** 3,5 Prozent (§ 7 Abs 1 Z 3); 2 Prozent vom Einheitswert nur in den Fällen des § 4 Abs 2.
+* **lit b „vom Grundstückswert“:** Hauptlesart der unentgeltlich erworbene Grundstückswert ohne Abzug des Freibetrags (ErlRV 684 BlgNR 25. GP);
+  Gegenlesarten: ganzer Wert, nur der steuerpflichtige Rest (`Betriebsfreibetrag.Deckellesart`).
+* **§ 4 Abs 4 Land- und Forstwirtschaft:** bis 23. 12. 2025 Einheitswert (Wortlaut „von Abs. 3“), ab 24. 12. 2025 gemeiner Wert; Gegenlesart über
+  `Sachverhalt.abs4Lesart`.
+* **§ 7 Abs 1 Z 2 lit a „letzte fünf Jahre“:** der Tag fünf Jahre vorher zählt (vom 29. Februar zurück: der 28. Februar).
+* **§ 4 Abs 5 Tausch:** jeder Erwerber für sich über `bemessung`, mit Personenkreis, Land- und Forstwirtschaft und Fassung.
+* **§ 7 Abs 3:** bis 31. 3. 2026 (§ 18 Abs 2x Satz 3), maßgebend der Tag der Abgabenerklärung (Folgerung). BGBl. II Nr. 75/2026 verschiebt nur die
+  §§ 10 bis 13, 15 und 16.
+* **Rundung:** einmal am Ende je Steuerfall, kaufmännisch (§ 204 Abs 1 und 2 BAO, `Steuer.runden`); der Stiftungszuschlag erhöht „diese Steuer“ und
+  wird mit ihr gerundet.
 
 ## Übergangsrecht
 
@@ -35,25 +38,37 @@ zitierten UmgrStG-Paragrafen in die strenge Prüfung ziehen; alle GrEStG-Stellen
 |---|---|---|
 | §§ 4, 7 ab 2016 | § 18 Abs 2p Satz 1, Verwirklichung oder Tod | davor `none`; Wahl nach Satz 3 über `gewaehlt2016` |
 | Grundstückswert | ebenso | davor `none` |
-| § 4 Abs 4, § 7 lit c (3,5 %) | § 18 Abs 2w, Entstehung ab 1. 7. 2025 | davor Wert, 0,5 % |
+| § 4 Abs 4, § 7 lit c (3,5 %) | § 18 Abs 2w, Entstehung ab 1. 7. 2025 | `Tarif`: davor Wert, 0,5 %; `Anteile`, `UmgrStG`: davor `none` |
 | § 4 Abs 4 bei Land- und Forstwirtschaft | § 18 Abs 2x Satz 1, ab 24. 12. 2025 | davor Einheitswert |
 | § 1 Abs 2a alt | bis 30. 6. 2025 | danach `none` |
 | § 7 Abs 2 | 2,5 % bis 2025; StiftEG-Bedingung ab 24. 12. 2025; 3,5 % ab 1. 1. 2026 (§ 18 Abs 2v) | vor 2016 `none` |
-| § 7 Abs 3 | Aufhebung 1. 1. 2027 | ab 2027 `none` |
+| § 7 Abs 3 | Aufhebung 1. 4. 2026 | ab 1. 4. 2026 `none` |
 | § 3 Abs 1 Z 3 alt | § 18 Abs 2g, Tod vor dem 1. 8. 2008 | `Uebergang.nachlassteilungAlt` |
 
 ## Geänderte Ergebnisse
 
-| Modul/Norm | vorher | nachher | Vorschrift |
-|---|---|---|---|
-| `Betriebsfreibetrag.steuerNachFreibetrag`, § 3 Abs 1 Z 2, etwa Grundstückswert 1 500 000 Euro, Freibetrag 900 000 Euro, Angehörige | 11 250 Euro | 7 500 Euro | § 7 Abs 1 Z 2 lit b Satz 1 |
-| dieselbe Funktion mit Freibetrag und Bemessungsgrundlage bis 1 100 Euro | Stufentarif (Cent-Beträge) | 0 | § 3 Abs 1 Z 1 lit a |
+Gegenüber `main`; je Modul eine Zeile in `CORRECTIONS.md`.
 
-Die veröffentlichten Beispiele (etwa die Frage zum Betrieb der Mutter, 500 Euro) bleiben. Alle Fälle mit Rest bis 250 000 Euro bleiben.
+| Modul | vorher | nachher |
+|---|---|---|
+| `GrEStG/Steuer` | je Teil abgeschnitten, jeder Tag | einmal gerundet; `steuer` vor 2016 `none` |
+| `GrEStG/Anteile`, `UmgrStG/Grunderwerbsteuer` | jeder Tag, abgeschnitten | vor 1. 7. 2025 `none`, gerundet, offene Immobiliengesellschaft ohne Ergebnis |
+| `PSG/Grunderwerb` | 3,5 % Zuschlag für jeden Tag | Satz und StiftEG-Bedingung je Fassung, vor 2016 `none` |
+| `GrEStG/Betriebsfreibetrag` | kein Deckel; auch auf Z 2a anwendbar | Deckel 0,5 % (7 500 statt 11 250 Euro); nur Z 2 |
+
+Die Beträge der bestehenden Beispiele und Fragen mit heutigem Tag bleiben.
 
 ## Geänderte Signaturen
 
-* `Betriebsfreibetrag.steuerNachFreibetrag` hat den Parameter `z2 : Bool` (Z 2 mit Deckel, Z 2a ohne).
+* `GrEStG.Steuer.steuer (e) (verwirklicht) : Option Nat`; neu `betrag`, `milli`, `runden`, `stufenMilli`.
+* `GrEStG.Anteile.Gesellschaft` mit `sonstigerSchwerpunkt`; `immobiliengesellschaft : Wertung`; `bemessung`, `satzPromille : Option Nat`;
+  `steuer (v) (steuerschuld) : Option Nat`.
+* `UmgrStG.Grunderwerbsteuer.Erwerb.immobiliengesellschaft : Wertung`; `grundlage`, `bemessung : Option _`; `steuer (e) (steuerschuld)`.
+* `PSG.Grunderwerb.aequivalent (e) (steuerschuld)`, `steuerStiftung (e) (stiftEG) (verwirklicht) (steuerschuld)`, beide `Option Nat`.
+* `Betriebsfreibetrag.steuerNachFreibetrag` entfällt: `steuerBetrieb (b) (lesart)`, `steuerRest (e) (befreit) (lesart)`.
+* `Vermoegen.Belastung.stiftungGrundstueck (g) (vorerwerbe) (tag)`.
+* Neu in den Paket-3-Modulen: `Gegenleistung.Hoehe`, `Sachverhalt.abs4Lesart`, `Tarif.zuschlagMilli`, `Tarif.vorerwerbeSumme : Option Nat`,
+  `Tarif.nacherhebung (e) (verwirklicht) (erhoben)`, `Bemessungsgrundlage.tausch (a b : Sachverhalt)`.
 
 ## Nicht modelliert
 
@@ -61,17 +76,16 @@ Die veröffentlichten Beispiele (etwa die Frage zum Betrieb der Mutter, 500 Euro
 * Bewertung der Leistungen nach dem BewG, Feststellung der Einheitswerte, Zerlegung.
 * §§ 4 und 7 vor 2016 (dreifacher Einheitswert).
 * Fälligkeiten der Jahresbeträge (§ 7 Abs 3 Satz 3 und 4).
+* Zusammenrechnung, wenn Erwerbe nur von derselben Person und nur an derselben Einheit zusammentreffen (`vorerwerbeSumme = none`).
+* Steuer auf den Rest nach der Befreiung der Z 2a; „gemischte Nutzung“ und „insbesondere“ des § 4 Abs 4 (dreiwertige Eingabe).
 * Höhe der Nacherhebung bei § 3 Abs 1 Z 7 nur über den Vergleich mit der erhobenen Steuer (`Tarif.nacherhebung`); Berechnung der befreiten Teile
   liegt in `GrEStG/Ehewohnung`.
 
 ## Offen
 
-* **Rundung in `GrEStG/Steuer` und den älteren Modulen** schneidet ab (§ 204 Abs 1 BAO rundet kaufmännisch). `Tarif` rundet richtig; beide liegen
-  höchstens 1 Cent auseinander (`grest_rundung_gegen_abrunden`). Angleichung als eigener Schritt, weil sie Beispiele anderer Module berührt.
-* `PSG/Grunderwerb.steuerStiftung` hat keinen Stichtag und gibt 3,5 Prozent auch für frühere Vorgänge aus; `Tarif.zuschlag` rechnet nach Fassung
-  (`grest_stiftung_wie_psg` für 2026). Das ältere Modul ist nicht geändert.
-* `Anteile.steuer` und `UmgrStG/Grunderwerbsteuer.steuer` haben keinen Stichtag; `Bemessungsgrundlage` ist ab 1. 7. 2025 mit ihnen gleich
-  (`grest_bemessung_wie_anteile`, `grest_bemessung_wie_umgruendung`), davor gilt `Tarif.steuer`.
+* BMF-Praxis zum Deckel und zu § 7 Abs 3 nicht geprüft (Findok nicht abgefragt).
+* `Grundstueckswert.grundstueckswertAm` kennt das Wahlrecht des § 18 Abs 2p Satz 3 nicht.
+* § 7 Abs 3: die Gegenlesart, die an die Entstehung statt an die Abgabenerklärung anknüpft, wird nicht gerechnet.
 
 ## Rechtsprechung
 
@@ -81,23 +95,26 @@ Vorbereitung eingeordnet.
 
 ## Mutation
 
-`tools/mutiere.py`, `-j 1`, 23. Dezember 2026, nach den ergänzenden Sätzen.
+`tools/mutiere.py`, `-j 1`, 23. Dezember 2026, geänderte und neue Definitionen nach der Erledigung des Reviews, mit den ergänzenden Sätzen.
 
 | Modul | gültig | getötet | überlebt |
 |---|---|---|---|
-| Gegenleistung | 29 | 29 | 0 |
-| Grundstueckswert | 11 | 10 | 1 |
-| Bemessungsgrundlage | 57 | 54 | 3 |
-| Tarif | 110 | 107 | 3 |
-| Betriebsfreibetrag, nur `steuerNachFreibetrag` | 27 | 26 | 1 |
-| Uebergang, nur `nachlassteilungAlt` | 6 | 6 | 0 |
+| `GrEStG/Steuer` | 29 | 28 | 1 |
+| `GrEStG/Anteile` | 24 | 24 | 0 |
+| `GrEStG/Bemessungsgrundlage` | 43 | 42 | 1 |
+| `GrEStG/Gegenleistung` | 6 | 6 | 0 |
+| `GrEStG/Betriebsfreibetrag` | 22 | 22 | 0 |
+| `GrEStG/Tarif` | 84 | 82 | 2 |
+| `PSG/Grunderwerb` | 3 | 3 | 0 |
+| `UmgrStG/Grunderwerbsteuer` | 11 | 11 | 0 |
+| `GrEStG/Uebergang` (`stichtag`, `anknuepfung`) | 119 | 119 | 0 |
 
-Überlebende:
-* Grundstueckswert: vertauschte Argumente von `Wertung.und` (symmetrisch).
-* Bemessungsgrundlage: vertauschte Tage in `wahlrecht2016` (symmetrisch); weggelassene Steuerschuld in `neu .reform2016` (die Regel knüpft an
-  Verwirklichung oder Tod an); angenommene Gegenleistung 1 statt 0 (unter der Mindestbemessung).
-* Tarif: drei Mutanten am Testhelfer `schenkung` (ohne rechtlichen Gehalt).
-* Betriebsfreibetrag: `befreit = 1` statt 0 (beide Zweige liefern dort dasselbe).
+Ohne gültigen Mutanten: `tausch`, `Hoehe.ausBeurteilung`, `UmgrStG…bemessung`. Überlebende, alle ohne Wirkung auf ein Ergebnis:
+* `Steuer.milli`: 1 statt 0 Tausendstel Cent unter der Freigrenze (wird auf 0 gerundet).
+* `familieLuf`: anderer Wert für Vorgänge, die kein Erwerb sind (dort nicht gefragt).
+* `fuenfJahreVor` (zwei): Monatslänge eines anderen Jahres; für gültige Tage dasselbe Datum.
+
+Aus Paket 3 unverändert: `GrEStG/Grundstueckswert` 10 von 11 (vertauschte Argumente von `Wertung.und`).
 
 ## Nicht geprüft
 

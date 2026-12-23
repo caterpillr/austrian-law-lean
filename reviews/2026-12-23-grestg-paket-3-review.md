@@ -152,3 +152,41 @@ Klasse 1: 5 (davon 1 Bestand). Klasse 2: 6. Klasse 3: 1. Klasse 4: 4.
 16. K4 Inkrafttretensdatum zu `NOR40273540`.
 
 RIS-Schreibfehler: keine aufgefallen.
+
+## Erledigung
+
+Alle 16 Befunde am Normtext geprüft; jeder trägt.
+
+1. Land- und Forstwirtschaft außerhalb des Personenkreises: 3,5 %; `grest_luf_fremde_regelsatz` statt `grest_luf_fremde_offen`, Wortlautfrage gestrichen.
+2. `Bemessungsgrundlage` und `Tarif.einstufung`: der Personenkreis macht auch die Vereinbarung nach der Einantwortung unentgeltlich.
+3. Kreditfrage neu gefasst nach VwGH Ra 2023/16/0081 (Volltext gelesen): übernommene Schuld 10 500 Euro, ohne Verpflichtung 7 000 Euro.
+4. Unbekannte Gegenleistung bei Land- und Forstwirtschaft außerhalb des Personenkreises: kein Ergebnis.
+5. Stichtage in `Steuer`, `Anteile`, `UmgrStG/Grunderwerbsteuer`, `PSG/Grunderwerb`; Zeilen in `CORRECTIONS.md`.
+6. Eigener Typ `Gegenleistung.Hoehe`; noch nicht beurteilt ergibt nie eine Steuer.
+7. `Deckellesart` mit drei Lesarten; Hauptlesart nach den Erläuterungen (ErlRV 684 BlgNR 25. GP).
+8. `z2` entfällt; `steuerBetrieb` leitet aus `betriebsbefreiung` ab.
+9. `immobiliengesellschaft : Wertung`; § 4 Abs 4 Z 1 Satz 2 und Schlusssatz als nicht modelliert geführt.
+10. `tausch` rechnet je Erwerber über `bemessung`.
+11. Gegenlesart über `Sachverhalt.abs4Lesart`.
+12. Eine Funktion `Steuer.runden` (auf `EStG.Abzugsteuer.rundeKaufm`), einmal je Steuerfall; `grest_tarif_wie_steuer` und `grest_rundung_einmal`
+    statt `grest_rundung_gegen_abrunden`.
+13. `Uebergang.Regel.novelle2025`.
+14. `Tarif.zaehlt` rechnet fünf Jahre zurück.
+15. Feldbeschreibung `Vorerwerb.wert` berichtigt.
+16. Kopf berichtigt: `NOR40273540` ab 1. April 2026, davor `NOR40273538`.
+
+Zu den Zusatzfragen: §§ 7 Abs 2 und Abs 1 Z 2 lit a in den älteren Fassungen: Begründung im Kopf von `Tarif`; treffen Vorerwerbe von derselben
+Person und an derselben Einheit zusammen, gibt `vorerwerbeSumme` kein Ergebnis. § 26a Abs 1 Z 1 GGG ist in `GGG.Eintragungsgebuehr.beguenstigt`
+gerechnet, der Kopf verweist darauf.
+
+Zusätzlich gefunden (nicht im Review): § 7 Abs 3 ist seit 1. April 2026 aufgehoben, nicht erst ab 2027; `jahresbetrag` und die Zeile in der Tabelle
+zu Zusatzfrage 1 sind damit überholt.
+
+Offen: BMF-Praxis nicht geprüft; `grundstueckswertAm` ohne Wahlrecht; Gegenlesart zur Anknüpfung des § 7 Abs 3 nicht gerechnet. Gate und Vollbau
+nicht gelaufen (VM-Last): gebaut mit `--wfail` sind die geänderten Module und alle, die sie importieren.
+
+### Mutation
+
+341 gültige Mutanten der geänderten und neuen Definitionen, 337 getötet, 4 ohne Wirkung auf ein Ergebnis (Einzelheiten im Paketbericht). Drei
+zunächst überlebende (Voreinstellung der Deckellesart, Rundung beim Rest, Zusammentreffen der Vorerwerbe) haben neue Sätze bekommen.
+

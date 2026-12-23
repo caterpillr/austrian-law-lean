@@ -304,7 +304,9 @@ theorem grest_zusammenrechnung_grenzen :
     zaehlt ⟨2024, 1, 1⟩ { v with nachLitA := false } = false ∧ zaehlt ⟨2021, 2, 28⟩ v = false ∧
     vorerwerbeSumme ⟨2026, 3, 1⟩ [v, { v with steuerschuld := ⟨2020, 1, 1⟩ }] = some 25000000 ∧
     vorerwerbeSumme ⟨2026, 3, 1⟩ [v, { v with vonSelberPerson := false, selbeEinheit := true }] = none ∧
-    vorerwerbeSumme ⟨2026, 3, 1⟩ [v, { v with selbeEinheit := true }] = some 50000000 := by
+    vorerwerbeSumme ⟨2026, 3, 1⟩ [v, { v with selbeEinheit := true }] = some 50000000 ∧
+    vorerwerbeSumme ⟨2026, 3, 1⟩ [{ v with selbeEinheit := true }, { v with vonSelberPerson := false, selbeEinheit := true }] =
+      some 50000000 := by
   decide
 
 /-- Befund (Abs 2 nach Fassung): Widmung ohne Gegenleistung, Grundstückswert 800 000 Euro. 2025 (bis 23. Dezember) 20 000 Euro Zuschlag auch
