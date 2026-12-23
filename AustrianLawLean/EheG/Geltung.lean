@@ -19,6 +19,9 @@ Zitate:
   Ehe vor Inkrafttreten des EPaRÄG 2025 geschlossen wurde.“
 * **§ 131 Abs 1 Z 2 Satz 2 EheG:** „Die §§ 28, 29, 35, 39a, 40, 41, 47, 50, 54, 61, 69 und 69b in dieser Fassung sind auf Verfahren
   anzuwenden, in denen der verfahrenseinleitende Schriftsatz nach dem 30. Juni 2018 bei Gericht eingebracht wurde.“
+* **Art VII Z 4 BGBl I 125/1999** (`NOR12160385`): „§§ 68a und 69b Ehegesetz sind auf Unterhaltsansprüche auf Grund von Scheidungen
+  anzuwenden, bei denen die mündliche Streitverhandlung erster Instanz im Zeitpunkt des Inkrafttretens dieses Bundesgesetzes noch
+  nicht geschlossen war.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -47,13 +50,14 @@ anwendbar (Modul `EheG.Aufhebung`).
 
 ## Nicht modelliert
 
-* Übergangsbestimmungen anderer Novellen (Art XXIII BGBl 280/1978, Art VII BGBl I 125/1999, Art 32 BGBl I 112/2003), soweit sie
-  Paragraphen ab § 61 betreffen; § 45 und § 61 rechnen sie im jeweiligen Modul.
+* Übergangsbestimmungen anderer Novellen (Art XXIII BGBl 280/1978, die übrigen Ziffern von Art VII BGBl I 125/1999, Art 32 BGBl I
+  112/2003), soweit sie hier nicht gerechnet sind; § 45, § 61 und § 69 rechnen sie im jeweiligen Modul, BGBl I 75/2009 in
+  `AussStrG.Uebergangsrecht.neu2009Nr75`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 131 EheG (Weiche Eheschließungstag 1. 8. 2025, Schriftsatz nach dem 30. 6. 2018) | `ehegNeuesRechtGrenze`, `ehegVerfahren2018Grenze`
+-- Modultabelle: § 131 EheG (Weiche Eheschließungstag 1. 8. 2025, Schriftsatz nach dem 30. 6. 2018, Verhandlungsschluss 2000) | `ehegNeuesRechtGrenze`, `ehegVerfahren2018Grenze`, `ehegUnterhalt1999Grenze`
 
 namespace AustrianLawLean.EheG.Geltung
 
@@ -74,6 +78,15 @@ def ehefassung (geschlossen : Datum) : Ehefassung :=
 /-- § 131 Abs 1 Z 2: Gelten die Verfahrensregeln des 2. ErwSchG? Ja, wenn der verfahrenseinleitende Schriftsatz nach dem
     30. Juni 2018 eingebracht wurde. -/
 def verfahren2018 (schriftsatz : Datum) : Bool := Datum.lt ⟨2018, 6, 30⟩ schriftsatz
+
+/-- Art VII Z 4 BGBl I 125/1999: §§ 68a und 69b gelten für Unterhaltsansprüche aus Scheidungen, deren mündliche
+    Streitverhandlung erster Instanz am 1. Jänner 2000 noch nicht geschlossen war, also am 1. Jänner 2000 oder später
+    geschlossen wurde. -/
+def unterhalt1999 (schlussDerVerhandlung : Datum) : Bool := !Datum.lt schlussDerVerhandlung ⟨2000, 1, 1⟩
+
+/-- Grenztag 1999: eine am 31. Dezember 1999 geschlossene Verhandlung zählt nicht. -/
+theorem ehegUnterhalt1999Grenze :
+    unterhalt1999 ⟨1999, 12, 31⟩ = false ∧ unterhalt1999 ⟨2000, 1, 1⟩ = true := by decide
 
 /-- Grenztage der Weiche 2025: Der 31. Juli 2025 ist alt, der 1. August 2025 neu. -/
 theorem ehegNeuesRechtGrenze :
