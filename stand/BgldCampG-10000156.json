@@ -1,6 +1,9 @@
 {
   "land": "Burgenland",
   "gesetzesnummer": "10000156",
+  "indizes": [
+    "5750 Camping, Mobilheim"
+  ],
   "normen": [
     {
       "kurz": "BgldCampG",
@@ -31,6 +34,26 @@
       "hash_stand": "2026-12-23",
       "bekannt": [
         "LBG40029887"
+      ],
+      "historisch": [
+        "LBG40003958"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldCampG",
+      "gesetzesnummer": "10000156",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "LBG40019960",
+      "hash": "sha256:15746edf84d7553ec6c2a5187dcd11a8325aee5f86128c1ba4481bebb5427988",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "bekannt": [
+        "LBG40029898"
       ],
       "dateien": [
         "AustrianLawLean/BgldCampG/Bewilligung.lean"
@@ -76,6 +99,26 @@
       "hash_stand": "2026-12-23",
       "bekannt": [
         "LBG40029901"
+      ],
+      "historisch": [
+        "LBG40009481"
+      ],
+      "dateien": [
+        "AustrianLawLean/BgldCampG/Bewilligung.lean"
+      ]
+    },
+    {
+      "kurz": "BgldCampG",
+      "gesetzesnummer": "10000156",
+      "land": "Burgenland",
+      "art": "§",
+      "nummer": "31",
+      "dokumentnummer": "LBG40019967",
+      "hash": "sha256:fd2ffa40a1912e4f5d38a0912cebe7988a7ca51d8082be5d6e1983108083b913",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "bekannt": [
+        "LBG40029903"
       ],
       "dateien": [
         "AustrianLawLean/BgldCampG/Bewilligung.lean"
