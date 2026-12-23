@@ -230,3 +230,7 @@ einer einen Rundungszuschlag, den gerade Zahlen nie erreichen, und einer den Mon
 * Der Weg über § 54a Abs 3 ist nicht gerechnet.
 * Vor den gelesenen Ständen gibt es keine Antwort, auch wo der Wortlaut älter sein mag.
 
+
+## Gate
+
+Volles Gate am 23. Dezember 2026 auf `58111c6b`: alle Spalten 0; die Negativkontrollen wurden übersprungen, weil kein Prüfcode geändert ist.
