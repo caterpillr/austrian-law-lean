@@ -44,10 +44,11 @@ die Zustimmung und die Fünf-Prozent-Grenze nicht).
 * **Fünf von hundert heißt ein Zwanzigstel der Klassen (`klassenanteil_gdw`, `klassenanteil_scharf`):** `100 · v ≤ 5 · k` und `20 · v ≤ k`
   sind dieselbe Bedingung; bei 39 Klassen ist höchstens eine Versuchsklasse zulässig (zwei wären 5,13 vH), bei 40 bis 59 Klassen
   zwei (`klassenanteil_grenzfaelle` prüft 39, 40 und 59; die allgemeine Formel ist `klassenanteil_scharf`, ab 60 drei).
-  **Lesart (nicht im Wortlaut entschieden):** Abs 8 sagt „Die Anzahl der Klassen an öffentlichen und mit dem Öffentlichkeitsrecht ausgestatteten Schulen, an denen
-  Schulversuche durchgeführt werden, darf 5 vH der Klassen an diesen Schulen im Bundesgebiet […] nicht übersteigen“. Das Ausgangsmodul zählt die Klassen mit Schulversuch
-  (Annahme 3); der Satzbau erlaubt auch, dass alle Klassen der Schulen mit Schulversuchen zählen. Die Sätze dieses Abschnitts gelten für die erste Lesart. Die Bezugsmenge
-  (Bundesgebiet oder Bundesland) ist, wie im Ausgangsmodul, eine Eingabe; die Klassenzahl ist die der ganzen Bezugsmenge, nicht die einer einzelnen Schule.
+  **Lesart nach den Materialien:** Abs 8 sagt „Die Anzahl der Klassen an öffentlichen und mit dem Öffentlichkeitsrecht ausgestatteten Schulen, an denen
+  Schulversuche durchgeführt werden, darf 5 vH der Klassen an diesen Schulen im Bundesgebiet […] nicht übersteigen“. Der Satzbau lässt offen, ob die Klassen
+  mit Schulversuch oder alle Klassen der Schulen mit Schulversuchen zählen; nach AB 1707 BlgNR XXV. GP zählen die Klassen mit Schulversuch (Kopf von
+  `SchOG.Schulversuche`, dort auch die Zählung selbst). Die Bezugsmenge (Bundesgebiet oder Bundesland) ist, wie im Ausgangsmodul, eine Eingabe; die
+  Klassenzahl ist die der ganzen Bezugsmenge, nicht die einer einzelnen Schule.
 * **Kein Hindernis genau dann, wenn alle vier Voraussetzungen erfüllt sind (`hindernisse_leer_gdw`, ausgewiesen).** Das heißt nicht, dass der Schulversuch
   genehmigt ist (Genehmigung und Schulversuchsplan sind nicht modelliert).
 
