@@ -95,7 +95,7 @@ inductive Zweck where
   | fortbildungsbuch
   /-- Erstbezug nach Aufnahme oder Ortsänderung (§ 34 Abs 2). -/
   | erstbezug
-  /-- Ein Fall, in dem eine andere Bestimmung dieses Bundesgesetzes die Verwendung regelt (§ 31 Abs 2 ‚außer in den in diesem Bundesgesetze bestimmten Fällen‘); diese Fälle rechnet das Paket nicht. -/
+  /-- Ein anderer gesetzlich genannter Fall, in dem auch sonst nicht verfügbare Gelder erlaubt sind (§§ 64 Abs 1, 70, 73 Abs 3, 75 Abs 3 und 92 Abs 3 StVG; `StVG.FreizeitGegenstaende.darfGelderVerwenden`). Nicht dazu gehört die begrenzte Verwendung von Eigengeld nach § 91 Abs 2 (`StVG.PaketeUndBesuche.eigengeldFuerNahrung`). -/
   | andererGesetzlicherFall
   /-- Jede andere Sache oder Leistung gegen Entgelt, für die keine Bestimmung des Gesetzes anderes Geld zulässt. -/
   | sonstiges
@@ -121,12 +121,10 @@ def darfAusgeben (tag : Datum) (entgeltlicherBezugErlaubt : Bool) (z : Zweck) (q
   else if !entgeltlicherBezugErlaubt then some .ausgeschlossen
   else
     let ausnahme : Bool := match z with
-      | .andererGesetzlicherFall => false
       | .sonstiges => false
       | .koerperpflegemittel => !Datum.lt tag novelle2026
       | _ => true
-    if z == .andererGesetzlicherFall && q != .hausgeld then some .nichtGeregelt
-    else some (match q with
+    some (match q with
       | .hausgeld => .besteht
       | .eigengeld => if ausnahme then .besteht else .ausgeschlossen
       | .ruecklage => .ausgeschlossen)
@@ -245,10 +243,11 @@ theorem stvgVorschussGrenzen :
       ∧ vorschussCent ⟨2026, 11, 1⟩ .ortsaenderung true 1000 3000 = some 0 ∧ vorschussCent ⟨2026, 11, 1⟩ .aufnahme false 5000 0 = some 0
       ∧ vorschussCent ⟨2026, 11, 1⟩ .sonstiger true 5000 0 = none := by decide
 
-/-- § 31 Abs 2 ‚außer in den … bestimmten Fällen‘: für Fälle anderer Bestimmungen sagt das Paket nichts, außer dass Hausgeld verwendet werden kann. -/
+/-- § 31 Abs 2 ‚außer in den … bestimmten Fällen‘: in den gesetzlich genannten Fällen anderer Bestimmungen dürfen Hausgeld und Eigengeld verwendet werden, die Rücklage nach diesen Sätzen nicht. -/
 theorem stvgGeldverwendungAndereFaelle :
-    darfAusgeben ⟨2026, 12, 23⟩ true .andererGesetzlicherFall .eigengeld = some .nichtGeregelt
-      ∧ darfAusgeben ⟨2026, 12, 23⟩ true .andererGesetzlicherFall .hausgeld = some .besteht := by
+    darfAusgeben ⟨2026, 12, 23⟩ true .andererGesetzlicherFall .eigengeld = some .besteht
+      ∧ darfAusgeben ⟨2026, 12, 23⟩ true .andererGesetzlicherFall .hausgeld = some .besteht
+      ∧ darfAusgeben ⟨2026, 12, 23⟩ true .andererGesetzlicherFall .ruecklage = some .ausgeschlossen := by
   decide
 
 /-- Grenztage des Bezugsrechts (1. Jänner 1994). -/

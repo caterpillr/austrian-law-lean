@@ -1,0 +1,32 @@
+{
+  "gesetzesnummer": "10001596",
+  "indizes": [
+    "15 Unabhängigkeitserklärung, Rechtsüberleitung, ÜR, Rechtsbereinigung"
+  ],
+  "normen": [
+    {
+      "kurz": "1. BRBG",
+      "gesetzesnummer": "10001596",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR12017584",
+      "dateien": [
+        "AustrianLawLean/JN/Fideikommiss.lean"
+      ],
+      "ausser_kraft": "2018-12-31",
+      "notiz": "durch das 2. BRBG aufgehoben; Wirkung für die bereinigten Vorschriften zitiert"
+    },
+    {
+      "kurz": "1. BRBG",
+      "gesetzesnummer": "10001596",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR12017588",
+      "dateien": [
+        "AustrianLawLean/JN/Fideikommiss.lean"
+      ],
+      "ausser_kraft": "2018-12-31",
+      "notiz": "durch das 2. BRBG aufgehoben; Wirkung für die bereinigten Vorschriften zitiert"
+    }
+  ]
+}

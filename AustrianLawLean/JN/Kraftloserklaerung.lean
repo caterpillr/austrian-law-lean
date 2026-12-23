@@ -101,7 +101,8 @@ def neu115 : Datum := ⟨2019, 1, 1⟩
 def kundmachung61von2019 : Datum := ⟨2019, 7, 22⟩
 
 /-- Art. 5 BGBl. I Nr. 61/2019 Satz 2: Sprengel des Bezirksgerichts, das weiter zuständig bleibt, weil es sich vom 1. Jänner 2019 bis
-zum 22. Juli 2019 (beide Tage eingeschlossen) für ein Verfahren nach § 115 Abs 2a oder 2b für zuständig erachtet hat. -/
+zum 22. Juli 2019 (beide Tage eingeschlossen) für ein Verfahren nach § 115 Abs 2a oder 2b für zuständig erachtet hat.
+@key 10001697/art5/t1 -/
 def weiterZustaendigesBezirksgericht (befasst : Option (Datum × Nat)) : Option Nat :=
   befasst.bind fun b => if Datum.le neu115 b.1 && Datum.le b.1 kundmachung61von2019 then some b.2 else none
 

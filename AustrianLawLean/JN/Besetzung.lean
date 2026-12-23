@@ -352,7 +352,8 @@ inductive Anfechtung where
 
 /-- § 8a, anwendbar bei Entscheidungen erster Instanz nach dem 30. April 2011: über Rechtsmittel gegen Gebührenentscheidungen der Einzelrichter. Ein
 gemischtes Rechtsmittel entscheidet die Rechtsprechung verschieden.
-@key 10001697/p8a/t1 -/
+@key 10001697/p8a/t1
+@key 10001697/art39/abs8/satz1 -/
 def gebuehrenRechtsmittel (entscheidungErsterInstanz : Datum) (a : Anfechtung) : Option Besetzung :=
   if Datum.lt entscheidungErsterInstanz Geltung.gebuehrenRechtsmittel then none
   else match a with

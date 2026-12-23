@@ -1,4 +1,5 @@
 import AustrianLawLean.BauRG.Regime
+import AustrianLawLean.Grundlagen.WertungSchnittstelle
 import AustrianLawLean.WGG.UebergangBestand
 
 /-!
@@ -81,7 +82,7 @@ Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „B
   Gegenstand eines zulässigen Baurechts ein selbständiges Gebäude sein. Die Abgrenzung zwischen selbständigem Gebäude und
   bloßem Gebäudeteil ist von bautechnischen und nicht von wirtschaftlichen Umständen abhängig.« (Rechtssatz gelesen, der
   Entscheidungstext nicht). `nurTeilEinesGebaeudes` ist das Ergebnis dieser
-  Abgrenzung als Eingabe.
+  Abgrenzung als Eingabe (`Wertung`, Issue #963: im Einzelfall kann die Abgrenzung offen sein).
 * **RS0052502** (OGH, 5 Ob 50/93, 15. 6. 1993; ECLI:AT:OGH0002:1993:RS0052502): »Die Dauer des Baurechts darf auch nicht durch den
   Vorbehalt einer Kündigungsmöglichkeit im Ungewissen bleiben.« Das Modell nimmt das nur über die Wertung
   `weitererBeendigungsgrund` auf, nicht als eigene Dauerregel.
@@ -133,10 +134,12 @@ Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „B
 * **Feststehende Mängel schlagen offene Wertungen (`mangel_schlaegt_offen`, `zulaessig_monoton`):** Steht ein Mangel aus den
   Tatsachen fest (zum Beispiel neun Jahre Dauer), ist die Bestellung unzulässig, auch wenn die Frage der auflösenden Bedingung
   oder des Gewichts eines Kündigungsgrundes noch offen ist. Entscheidet man eine offene Wertung, ändert sich ein
-  entschiedenes Ergebnis nie (Monotonie in beiden Wertungen).
+  entschiedenes Ergebnis nie (Monotonie in allen Wertungen der Bestellung).
 * **Wertsicherung (`bauzins_wertsicherung`):** Eine Wertsicherung über einen allgemeinen Index ist zulässig, die Bindung des
-  Ausmaßes an den Wert von Grund und Boden nicht; fehlen Ausmaß oder Fälligkeit, ist der Bauzins unzulässig.
-* **Bescheinigung (`bescheinigung_grenze`, `bescheinigung_spaeter_antrag`):** Die Bescheinigung nach § 13 ist im Beispiel am
+  Ausmaßes an den Wert von Grund und Boden nicht (in der alten Fassung ist jede Wertsicherung unzulässig); fehlen Ausmaß oder Fälligkeit, ist der Bauzins unzulässig. Ob Ausmaß und
+  Fälligkeit bestimmt sind, ist eine `Wertung`: Ist sie offen, ist das Ergebnis offen, außer ein anderer Mangel oder die
+  verbotene Grundwertbindung steht fest (`bauzins_offen`).
+* **Bescheinigung (`bescheinigung_grenze`, `bescheinigung_frueherer_antrag`):** Die Bescheinigung nach § 13 ist im Beispiel am
   Tag drei Monate nach ihrem Datum noch jung genug, am Tag danach nicht mehr; fällt dieser Tag auf einen freien Tag, ist der
   Antrag am nächsten Werktag `offen`. Für gültige Kalendertage gilt: War die Bescheinigung beim späteren Antrag im
   rechnerischen Alter, war sie es auch bei jedem früheren Antrag, an dem sie schon existierte.
@@ -148,11 +151,15 @@ Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „B
 
 `tools/mutiere.py`, `-j 1`, 22. Dezember 2026. Nach der Behebung der Review-Befunde die geänderten Definitionen (`erloschenDurchZeit`, `dauerZulaessig`, `maengel`, `tatsachenOk`, `zulaessigIn`): 35 Mutanten, 28 gültig, 28 getötet, 7 ungültig. Die übrigen Definitionen (Stand des Pakets): keine Überlebenden. Ohne brechenden Mutanten: `zulaessig_regime` und `verfall_mono` (Struktureigenschaften).
 
+23. Dezember 2026 (Issue #963), `-j 1`: `bauzinsZulaessig`, `maengel`, `tatsachenOk`, `keinListenmangelFeststehend`, `zulaessigIn`,
+`entschieden` (dieses Modul): 47 Mutanten, 39 gültig, 37 getötet, 2 überlebt, 8 ungültig. Die beiden Überlebenden vertauschen die Argumente von
+`Wertung.und` (kommutativ, gleichwertig). In `BauRG/Erloeschen.lean`: `tilgungsartPasst`, `pfandsicherheitErfuellt`: 17 Mutanten, alle getötet.
+
 ## Nicht modelliert
 
 * Was die §§ 5 Abs 1 und Abs 2 Sätze 2 bis 4, 6, 6a, 8, 10 bis 12 regeln, steht in `BauRG/Rechtsstellung.lean`; § 13 Satz 1 und § 21 in
   `BauRG/Verfahren.lean`; § 19 in `BauRG/Wert.lean`.
-* Vertragliche Veräußerungsbeschränkungen, die ein Zuwiderhandeln mit dem Erlöschen sanktionieren (RS0118459): Das Modell kennt sie nur als Teil der Wertung `weitererBeendigungsgrund`; Beschränkungen ohne diese Sanktion sind zulässig (RS0052496, RS0110788) und nicht modelliert. `nurTeilEinesGebaeudes` ist als Eingabe das Ergebnis der Abgrenzung nach RS0134681 (bautechnisch), keine eigene Wertung.
+* Vertragliche Veräußerungsbeschränkungen, die ein Zuwiderhandeln mit dem Erlöschen sanktionieren (RS0118459): Das Modell kennt sie nur als Teil der Wertung `weitererBeendigungsgrund`; Beschränkungen ohne diese Sanktion sind zulässig (RS0052496, RS0110788) und nicht modelliert. `nurTeilEinesGebaeudes` ist die Abgrenzung nach RS0134681 (bautechnisch) als Eingabe; die bautechnischen Kriterien selbst sind nicht modelliert.
 * Verlängerung des Baurechts während des Bestehens (RS0103290) und Eigentümer-Baurecht (RS0108048).
 * Ob ein Vertragswortlaut eine auflösende Bedingung, einen unbestimmten Endtermin oder ein Kündigungsrecht enthält: Das
   ist Auslegung; das Modell nimmt die Wertungen als Eingabe.
@@ -167,12 +174,13 @@ Rechtssätze zu §§ 1 Abs 3, 3, 4 und 5 Abs 2 (alle 39 Treffer der Abfrage „B
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 3, 4, 5 Abs 2 Satz 1, 13 Satz 2 BauRG (alte und neue Fassung), OGH RS0052489, RS0118459, RS0118460, RS0052476 | `zulaessig_ja_gdw`, `mangel_schlaegt_offen`, `zulaessig_monoton`, `dauer_grenzen`, `alte_grenzen`, `bescheinigung_grenze`
+-- Modultabelle: §§ 1, 3, 4, 5 Abs 2 Satz 1, 13 Satz 2 BauRG (alte und neue Fassung), OGH RS0052489, RS0118459, RS0118460, RS0052476 | `zulaessig_ja_gdw`, `mangel_schlaegt_offen`, `zulaessig_monoton`, `bauzins_offen`, `dauer_grenzen`, `alte_grenzen`, `bescheinigung_grenze`
 
 namespace AustrianLawLean.BauRG.Bestellung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.WertungSchnittstelle (entscheideWertung entscheideWertung_verfeinert)
 open AustrianLawLean.BauRG.Regime
 
 /-! ## Die Eingabe -/
@@ -186,11 +194,11 @@ inductive Wertsicherung where
   | wertGrundstueck
   deriving DecidableEq, Repr
 
-/-- Der Bauzins als Entgelt für die Bestellung (§ 3 Abs 2): Ausmaß und Fälligkeit müssen bestimmt sein. Alle Felder sind
-    Tatsachen des Vertrags. -/
+/-- Der Bauzins als Entgelt für die Bestellung (§ 3 Abs 2): Ausmaß und Fälligkeit müssen bestimmt sein. Ob eine Klausel das
+    erfüllt, ist Auslegung (`Wertung`); die Art der Wertsicherung ist eine Tatsache des Vertrags. -/
 structure Bauzins where
-  ausmassBestimmt : Bool
-  faelligkeitBestimmt : Bool
+  ausmassBestimmt : Wertung
+  faelligkeitBestimmt : Wertung
   wertsicherung : Wertsicherung
   deriving DecidableEq, Repr
 
@@ -214,8 +222,9 @@ structure Bestellung where
   /-- § 4 Abs 2: der Vertrag lässt das Erlöschen wegen Verzugs eintreten, wenn der Bauzins für mindestens so viele
       aufeinanderfolgende volle Jahre rückständig ist (`none`: keine Verfallsklausel; `some 0`: schon beim kleinsten Rückstand). -/
   verfallNachJahren : Option Nat
-  /-- § 1 Abs 3: Das Baurecht ist auf einen Teil eines Gebäudes (Stockwerk) beschränkt. -/
-  nurTeilEinesGebaeudes : Bool
+  /-- § 1 Abs 3 mit RS0134681: Ist das Baurecht auf einen Teil eines Gebäudes (Stockwerk) beschränkt? Die Abgrenzung zum
+      selbständigen Gebäude ist bautechnisch, daher `Wertung`. -/
+  nurTeilEinesGebaeudes : Wertung
   /-- § 5 Abs 2 Satz 1: Das Baurecht soll an einem Teil eines Grundbuchskörpers begründet werden (nicht: bloß eine räumlich
       begrenzte Nutzungsbefugnis bei einem Baurecht an der ganzen Liegenschaft, RS0115311). -/
   nurTeilEinesGrundbuchskoerpers : Bool
@@ -251,14 +260,15 @@ def dauerZulaessig (f : Fassung) (beginn ende : Datum) : Wertung :=
 
 /-- § 3 Abs 2: Ausmaß und Fälligkeit bestimmt. Neu: das Ausmaß nicht durch die Bezugnahme auf den Wert von Grund und Boden
     bestimmt. Alt (`NOR12023174`): ‚unabhängig von ungewissen künftigen Ereignissen bestimmt‘, jede Wertsicherung ist damit
-    ausgeschlossen (RS0052469, zur alten Fassung). Ohne Bauzins gibt es nichts zu prüfen.
+    ausgeschlossen (RS0052469, zur alten Fassung). Ohne Bauzins gibt es nichts zu prüfen. Eine nach der Fassung verbotene
+    Wertsicherung ist `nein`, auch wenn Ausmaß oder Fälligkeit offen sind.
     @key 10001732/p3/abs2 -/
-def bauzinsZulaessig (f : Fassung) : Option Bauzins → Bool
-  | none => true
-  | some b => b.ausmassBestimmt && b.faelligkeitBestimmt &&
-      (match f with
+def bauzinsZulaessig (f : Fassung) : Option Bauzins → Wertung
+  | none => .ja
+  | some b => Wertung.und (Wertung.und b.ausmassBestimmt b.faelligkeitBestimmt)
+      (Wertung.ofBool (match f with
        | .alt => b.wertsicherung == .keine
-       | .neu => b.wertsicherung != .wertGrundstueck)
+       | .neu => b.wertsicherung != .wertGrundstueck))
 
 /-- § 4 Abs 2: Eine Verfallsklausel wegen Bauzinsverzugs ist nur zulässig, wenn sie einen Rückstand von wenigstens zwei
     aufeinanderfolgenden Jahren verlangt (*Lesart:* in vollen Jahren; das RIS schreibt „aufeindanderfolgende“). Keine Klausel: nichts zu beanstanden.
@@ -291,7 +301,8 @@ def bescheinigungAktuell (bescheinigung antrag : Datum) : Wertung :=
 
 /-! ## Die Prüfung der Bestellung -/
 
-/-- Die aus den Tatsachen feststehenden Mängel einer Bestellung (ohne die Auslegungsfragen). -/
+/-- Die feststehenden Mängel einer Bestellung aus Tatsachen und aus den entschiedenen Wertungen zu Dauer, Bauzins und
+    Gebäudeteil. § 4 Abs 1 (auflösende Bedingung, Kündigungsgrund) gehört nicht zu dieser Liste, er wirkt nur in `zulaessigIn`. -/
 inductive Mangel where
   /-- § 3 Abs 1. -/
   | dauer
@@ -312,26 +323,35 @@ inductive Mangel where
     @key 10001732/p5/abs2/satz1 -/
 def maengel (f : Fassung) (b : Bestellung) : List Mangel :=
   (if dauerZulaessig f b.beginn b.ende != .nein then [] else [Mangel.dauer]) ++
-  (if bauzinsZulaessig f b.bauzins then [] else [Mangel.bauzins]) ++
+  (if bauzinsZulaessig f b.bauzins != .nein then [] else [Mangel.bauzins]) ++
   (if verfallZulaessig b.verfallNachJahren then [] else [Mangel.verfallsklausel]) ++
-  (if b.nurTeilEinesGebaeudes then [Mangel.gebaeudeteil] else []) ++
+  (if b.nurTeilEinesGebaeudes != .ja then [] else [Mangel.gebaeudeteil]) ++
   (if b.nurTeilEinesGrundbuchskoerpers then [Mangel.grundbuchskoerperteil] else []) ++
   (if grundeigentuemerBefugt f b.grundeigentuemer then [] else [Mangel.grundeigentuemer])
 
-/-- Die Tatsachen allein lassen in der Fassung `f` keinen Mangel erkennen (`maengel_leer_gdw`). Kein Satz, dass die Bestellung
-    zulässig ist: dafür gehören die Wertungen und die Dauer am Endtag dazu (`zulaessigIn`). -/
+/-- Die Voraussetzungen, die allein aus Tatsachen folgen: Verfallsklausel (§ 4 Abs 2), ganzer Grundbuchskörper (§ 5 Abs 2) und
+    Eigentümer (§ 2 der alten Fassung). Keine Wertung geht ein. -/
 def tatsachenOk (f : Fassung) (b : Bestellung) : Bool :=
-  (dauerZulaessig f b.beginn b.ende != .nein) && bauzinsZulaessig f b.bauzins && verfallZulaessig b.verfallNachJahren &&
-    !b.nurTeilEinesGebaeudes && !b.nurTeilEinesGrundbuchskoerpers && grundeigentuemerBefugt f b.grundeigentuemer
+  verfallZulaessig b.verfallNachJahren && !b.nurTeilEinesGrundbuchskoerpers && grundeigentuemerBefugt f b.grundeigentuemer
 
-/-- Prüfung in einer Fassung: `ja` nur, wenn kein Mangel feststeht, die Dauer sicher passt und beide Auslegungsfragen verneint sind;
-    `nein`, sobald ein Mangel feststeht oder eine Wertung bejaht ist (auch wenn die andere offen ist); sonst `offen`. Die Sätze 1 und 2 in § 4 hängen
-    an der Auslegung (RS0118459, RS0118460), daher keine `Bool`-Antwort.
+/-- Kein Mangel der Liste `Mangel` steht fest (`maengel_leer_gdw`): Dauer und Bauzins sind nicht `nein`, ein Gebäudeteil ist
+    nicht bejaht, die reinen Tatsachen passen. Offene Wertungen zählen nicht als Mangel. § 4 Abs 1 ist nicht geprüft: Auch ohne
+    Mangel der Liste ist eine Bestellung mit auflösender Bedingung unzulässig (`zulaessigIn`). -/
+def keinListenmangelFeststehend (f : Fassung) (b : Bestellung) : Bool :=
+  (dauerZulaessig f b.beginn b.ende != .nein) && (bauzinsZulaessig f b.bauzins != .nein) &&
+    (b.nurTeilEinesGebaeudes != .ja) && tatsachenOk f b
+
+/-- Prüfung in einer Fassung: `ja` nur, wenn alle Tatsachen passen, die Dauer sicher passt, der Bauzins sicher zulässig ist, kein
+    Gebäudeteil vorliegt und beide Fragen zu § 4 Abs 1 verneint sind; `nein`, sobald ein Mangel feststeht oder eine Wertung gegen
+    die Bestellung entschieden ist (auch wenn andere offen sind); sonst `offen`. § 4 Abs 1 und 2 hängen an der Auslegung
+    (RS0118459, RS0118460), daher keine `Bool`-Antwort.
     @key 10001732/p4/abs1 -/
 def zulaessigIn (f : Fassung) (b : Bestellung) : Wertung :=
   Wertung.und (dauerZulaessig f b.beginn b.ende)
-    (Wertung.und (Wertung.ofBool (tatsachenOk f b))
-      (Wertung.und (Wertung.nicht b.aufloesendeBedingung) (Wertung.nicht b.weitererBeendigungsgrund)))
+    (Wertung.und (bauzinsZulaessig f b.bauzins)
+      (Wertung.und (Wertung.nicht b.nurTeilEinesGebaeudes)
+        (Wertung.und (Wertung.ofBool (tatsachenOk f b))
+          (Wertung.und (Wertung.nicht b.aufloesendeBedingung) (Wertung.nicht b.weitererBeendigungsgrund)))))
 
 /-- **Ergebnis der Prüfung der Bestellung** nach der Fassung am Bestellungstag (`Regime.regime`, `Regime.unterRegime`). Ob ein
     alter Index seit dem 1. Juli 1990 wirksam ist, ist eine andere Frage (`Uebergang1990.wertsicherungWirksam`). -/
@@ -340,52 +360,55 @@ def zulaessig (b : Bestellung) : Wertung :=
 
 /-! ## Sätze -/
 
-theorem maengel_leer_gdw (f : Fassung) (b : Bestellung) : maengel f b = [] ↔ tatsachenOk f b = true := by
-  unfold maengel tatsachenOk
-  by_cases h1 : (dauerZulaessig f b.beginn b.ende != .nein) = true <;> by_cases h2 : bauzinsZulaessig f b.bauzins = true <;>
-    by_cases h3 : verfallZulaessig b.verfallNachJahren = true <;> by_cases h4 : b.nurTeilEinesGebaeudes = true <;>
+theorem maengel_leer_gdw (f : Fassung) (b : Bestellung) : maengel f b = [] ↔ keinListenmangelFeststehend f b = true := by
+  unfold maengel keinListenmangelFeststehend tatsachenOk
+  by_cases h1 : (dauerZulaessig f b.beginn b.ende != .nein) = true <;>
+    by_cases h2 : (bauzinsZulaessig f b.bauzins != .nein) = true <;>
+    by_cases h3 : verfallZulaessig b.verfallNachJahren = true <;>
+    by_cases h4 : (b.nurTeilEinesGebaeudes != .ja) = true <;>
     by_cases h5 : b.nurTeilEinesGrundbuchskoerpers = true <;>
     by_cases h6 : grundeigentuemerBefugt f b.grundeigentuemer = true <;> simp_all
 
-/-- **Satz (feststehender Mangel schlägt offene Wertungen):** Steht ein Mangel in beiden Fassungen aus den Tatsachen fest (oder in
-    der einen, die gilt), ist das Ergebnis `nein`, wie auch immer die beiden Wertungen stehen, auch `offen`. -/
-theorem mangel_schlaegt_offen (b : Bestellung) (ha : tatsachenOk .alt b = false) (hn : tatsachenOk .neu b = false) :
-    zulaessig b = Wertung.nein := by
-  have e : ∀ f, zulaessigIn f b = Wertung.nein := by
-    intro f
+/-- **Satz (feststehender Mangel schlägt offene Wertungen):** Steht in beiden Fassungen ein Mangel der Liste `Mangel` fest, ist das
+    Ergebnis `nein`, wie auch immer die übrigen Wertungen stehen, auch `offen`. -/
+theorem mangel_schlaegt_offen (b : Bestellung) (ha : keinListenmangelFeststehend .alt b = false)
+    (hn : keinListenmangelFeststehend .neu b = false) : zulaessig b = Wertung.nein := by
+  have e : ∀ f, keinListenmangelFeststehend f b = false → zulaessigIn f b = Wertung.nein := by
+    intro f h
+    unfold keinListenmangelFeststehend at h
     unfold zulaessigIn
-    cases f
-    · rw [ha]; cases dauerZulaessig .alt b.beginn b.ende <;> rfl
-    · rw [hn]; cases dauerZulaessig .neu b.beginn b.ende <;> rfl
+    revert h
+    cases dauerZulaessig f b.beginn b.ende <;> cases bauzinsZulaessig f b.bauzins <;> cases b.nurTeilEinesGebaeudes <;>
+      cases tatsachenOk f b <;> cases b.aufloesendeBedingung <;> cases b.weitererBeendigungsgrund <;>
+      simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
   unfold zulaessig
-  cases regime b.vertrag b.eintragung <;> simp [unterRegime, e]
+  cases regime b.vertrag b.eintragung <;> simp [unterRegime, e .alt ha, e .neu hn]
 
-/-- **Satz (`ja` genau bei sauberen Tatsachen, sicher passender Dauer und zwei verneinten Wertungen):** in jeder Fassung. -/
+/-- **Satz (`ja` genau bei sauberen Tatsachen, sicher passender Dauer, sicher zulässigem Bauzins, keinem Gebäudeteil und zwei
+    verneinten Fragen zu § 4 Abs 1):** in jeder Fassung. -/
 theorem zulaessig_ja_gdw (f : Fassung) (b : Bestellung) :
     zulaessigIn f b = Wertung.ja ↔
-      (dauerZulaessig f b.beginn b.ende = Wertung.ja ∧ tatsachenOk f b = true ∧ b.aufloesendeBedingung = Wertung.nein ∧
-        b.weitererBeendigungsgrund = Wertung.nein) := by
+      (dauerZulaessig f b.beginn b.ende = Wertung.ja ∧ bauzinsZulaessig f b.bauzins = Wertung.ja ∧
+        b.nurTeilEinesGebaeudes = Wertung.nein ∧ tatsachenOk f b = true ∧
+        b.aufloesendeBedingung = Wertung.nein ∧ b.weitererBeendigungsgrund = Wertung.nein) := by
   unfold zulaessigIn
-  cases hd : dauerZulaessig f b.beginn b.ende <;> cases h : tatsachenOk f b <;> cases h1 : b.aufloesendeBedingung <;>
-    cases h2 : b.weitererBeendigungsgrund <;> simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
+  cases dauerZulaessig f b.beginn b.ende <;> cases bauzinsZulaessig f b.bauzins <;> cases b.nurTeilEinesGebaeudes <;>
+    cases tatsachenOk f b <;> cases b.aufloesendeBedingung <;> cases b.weitererBeendigungsgrund <;>
+    simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
 
-/-- **Satz (`offen` genau bei sauberen Tatsachen, keiner bejahten Wertung und mindestens einem offenen Punkt, auch der Dauer am
-    Endtag):** in jeder Fassung. Mit `zulaessig_ja_gdw` ist damit jeder Ausgang beschrieben (alles andere ist `nein`). -/
+/-- **Satz (`offen` genau bei keinem feststehenden Mangel, keiner bejahten Frage zu § 4 Abs 1 und mindestens einem offenen
+    Punkt: Dauer am Endtag, Bauzins, Gebäudeteil oder § 4 Abs 1):** in jeder Fassung. Mit `zulaessig_ja_gdw` ist damit jeder
+    Ausgang beschrieben (alles andere ist `nein`). -/
 theorem zulaessig_offen_gdw (f : Fassung) (b : Bestellung) :
     zulaessigIn f b = Wertung.offen ↔
-      (tatsachenOk f b = true ∧ b.aufloesendeBedingung ≠ Wertung.ja ∧ b.weitererBeendigungsgrund ≠ Wertung.ja ∧
-        (dauerZulaessig f b.beginn b.ende = Wertung.offen ∨ b.aufloesendeBedingung = Wertung.offen ∨
+      (keinListenmangelFeststehend f b = true ∧ b.aufloesendeBedingung ≠ Wertung.ja ∧ b.weitererBeendigungsgrund ≠ Wertung.ja ∧
+        (dauerZulaessig f b.beginn b.ende = Wertung.offen ∨ bauzinsZulaessig f b.bauzins = Wertung.offen ∨
+          b.nurTeilEinesGebaeudes = Wertung.offen ∨ b.aufloesendeBedingung = Wertung.offen ∨
           b.weitererBeendigungsgrund = Wertung.offen)) := by
-  have hn : dauerZulaessig f b.beginn b.ende = .nein → tatsachenOk f b = false := by
-    intro h
-    simp [tatsachenOk, h]
-  unfold zulaessigIn
-  cases hd : dauerZulaessig f b.beginn b.ende <;> cases h : tatsachenOk f b <;> cases h1 : b.aufloesendeBedingung <;>
-    cases h2 : b.weitererBeendigungsgrund <;> simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
-  all_goals
-    have := hn hd
-    rw [h] at this
-    exact absurd this (by decide)
+  unfold zulaessigIn keinListenmangelFeststehend
+  cases dauerZulaessig f b.beginn b.ende <;> cases bauzinsZulaessig f b.bauzins <;> cases b.nurTeilEinesGebaeudes <;>
+    cases tatsachenOk f b <;> cases b.aufloesendeBedingung <;> cases b.weitererBeendigungsgrund <;>
+    simp [Wertung.und, Wertung.nicht, Wertung.ofBool]
 
 /-- **Satz (Regime entscheidet):** Bei Vertrag und Eintragung ab dem Stichtag gilt die neue Fassung, davor die alte. -/
 theorem zulaessig_regime (b : Bestellung) :
@@ -398,29 +421,53 @@ theorem zulaessig_regime (b : Bestellung) :
   · rfl
   · simp [unterRegime, h2]
 
-/-- **Satz (Monotonie):** Entscheidet man die offenen Wertungen (verfeinert man sie), verfeinert sich das Ergebnis; ein
-    entschiedenes Ergebnis ändert sich nicht mehr. Die Tatsachen bleiben gleich. -/
-theorem zulaessig_monoton (b : Bestellung) (a1 a2 : Wertung)
-    (h1 : Wertung.Verfeinert b.aufloesendeBedingung a1) (h2 : Wertung.Verfeinert b.weitererBeendigungsgrund a2) :
-    Wertung.Verfeinert (zulaessig b) (zulaessig { b with aufloesendeBedingung := a1, weitererBeendigungsgrund := a2 }) := by
-  have e : ∀ f, Wertung.Verfeinert (zulaessigIn f b)
-      (zulaessigIn f { b with aufloesendeBedingung := a1, weitererBeendigungsgrund := a2 }) := by
+/-- Die Bestellung, nachdem die offenen Wertungen nach den Vorgaben `aus`, `fae`, `teil`, `bed` und `grund` entschieden sind
+    (`entscheideWertung`: bereits entschiedene bleiben, `offen` als Vorgabe lässt offen). Die Tatsachen bleiben gleich. -/
+def entschieden (b : Bestellung) (aus fae teil bed grund : Wertung) : Bestellung :=
+  { b with
+    bauzins := b.bauzins.map fun z => { z with ausmassBestimmt := entscheideWertung z.ausmassBestimmt aus,
+                                                faelligkeitBestimmt := entscheideWertung z.faelligkeitBestimmt fae }
+    nurTeilEinesGebaeudes := entscheideWertung b.nurTeilEinesGebaeudes teil
+    aufloesendeBedingung := entscheideWertung b.aufloesendeBedingung bed
+    weitererBeendigungsgrund := entscheideWertung b.weitererBeendigungsgrund grund }
+
+/-- Entschiedene Wertungen verfeinern den Bauzins. -/
+theorem bauzins_monoton (f : Fassung) (z : Option Bauzins) (aus fae : Wertung) :
+    Wertung.Verfeinert (bauzinsZulaessig f z)
+      (bauzinsZulaessig f (z.map fun z => { z with ausmassBestimmt := entscheideWertung z.ausmassBestimmt aus,
+                                                   faelligkeitBestimmt := entscheideWertung z.faelligkeitBestimmt fae })) := by
+  cases z with
+  | none => exact Wertung.verfeinert_refl _
+  | some z =>
+    exact Wertung.und_mono (Wertung.und_mono (entscheideWertung_verfeinert _ _) (entscheideWertung_verfeinert _ _))
+      (Wertung.verfeinert_refl _)
+
+/-- **Satz (Monotonie):** Entscheidet man offene Wertungen (alle fünf: Ausmaß, Fälligkeit, Gebäudeteil, § 4 Abs 1 zweimal),
+    verfeinert sich das Ergebnis; ein entschiedenes Ergebnis ändert sich nicht mehr. -/
+theorem zulaessig_monoton (b : Bestellung) (aus fae teil bed grund : Wertung) :
+    Wertung.Verfeinert (zulaessig b) (zulaessig (entschieden b aus fae teil bed grund)) := by
+  have hm : ∀ {x y x' y' : Wertung}, Wertung.Verfeinert x x' → Wertung.Verfeinert y y' →
+      Wertung.Verfeinert (if x = y then x else .offen) (if x' = y' then x' else .offen) := by
+    intro x y x' y' hx hy
+    cases x <;> cases y <;> cases x' <;> cases y' <;> simp [Wertung.Verfeinert] at hx hy ⊢
+  have e : ∀ f, Wertung.Verfeinert (zulaessigIn f b) (zulaessigIn f (entschieden b aus fae teil bed grund)) := by
     intro f
     unfold zulaessigIn
-    exact Wertung.und_mono (Wertung.verfeinert_refl _) (Wertung.und_mono (Wertung.verfeinert_refl _)
-      (Wertung.und_mono (Wertung.nicht_mono h1) (Wertung.nicht_mono h2)))
+    exact Wertung.und_mono (Wertung.verfeinert_refl _)
+      (Wertung.und_mono (bauzins_monoton f b.bauzins aus fae)
+        (Wertung.und_mono (Wertung.nicht_mono (entscheideWertung_verfeinert _ _))
+          (Wertung.und_mono (Wertung.verfeinert_refl _)
+            (Wertung.und_mono (Wertung.nicht_mono (entscheideWertung_verfeinert _ _))
+              (Wertung.nicht_mono (entscheideWertung_verfeinert _ _))))))
+  have h2 : (entschieden b aus fae teil bed grund).vertrag = b.vertrag := rfl
+  have h3 : (entschieden b aus fae teil bed grund).eintragung = b.eintragung := rfl
   unfold zulaessig
-  generalize hr : regime b.vertrag b.eintragung = r
+  rw [h2, h3]
+  generalize regime b.vertrag b.eintragung = r
   cases r with
   | alt => exact e .alt
   | neu => exact e .neu
-  | offen =>
-    simp only [unterRegime]
-    have hmono : ∀ {x y x' y' : Wertung}, Wertung.Verfeinert x x' → Wertung.Verfeinert y y' →
-        Wertung.Verfeinert (if x = y then x else .offen) (if x' = y' then x' else .offen) := by
-      intro x y x' y' hx hy
-      cases x <;> cases y <;> cases x' <;> cases y' <;> simp [Wertung.Verfeinert] at hx hy ⊢
-    exact hmono (e .alt) (e .neu)
+  | offen => exact hm (e .alt) (e .neu)
 
 /-- **Satz (Verfallsklausel, alle Jahre):** Ist eine Verfallsklausel bei `n` vollen Jahren Rückstand zulässig, dann auch bei
     jedem größeren. -/
@@ -429,9 +476,9 @@ theorem verfall_mono (n m : Nat) (h : verfallZulaessig (some n) = true) (hnm : n
   simp only [verfallZulaessig, decide_eq_true_eq] at h ⊢
   omega
 
-/-- **Satz (Bescheinigung im Alter, spätere Anträge):** Ist die Bescheinigung beim Antrag `a'` aktuell und liegt der Antrag `a` nicht
+/-- **Satz (Bescheinigung im Alter, frühere Anträge):** Ist die Bescheinigung beim Antrag `a'` aktuell und liegt der Antrag `a` nicht
     nach `a'`, aber nicht vor der Bescheinigung, dann war sie auch bei `a` aktuell (für gültige Kalendertage). -/
-theorem bescheinigung_spaeter_antrag (b a a' : Datum) (hb : b.gueltig = true) (ha : a.gueltig = true)
+theorem bescheinigung_frueherer_antrag (b a a' : Datum) (hb : b.gueltig = true) (ha : a.gueltig = true)
     (ha' : a'.gueltig = true) (h' : bescheinigungImAlter b a' = true) (hba : Datum.le b a = true)
     (haa' : Datum.le a a' = true) : bescheinigungImAlter b a = true := by
   unfold bescheinigungImAlter at h' ⊢
@@ -466,9 +513,9 @@ def muster : Bestellung where
   grundeigentuemer := .sonstiger
   beginn := ⟨2027, 3, 1⟩
   ende := ⟨2126, 3, 1⟩
-  bauzins := some ⟨true, true, .sonstige⟩
+  bauzins := some ⟨.ja, .ja, .sonstige⟩
   verfallNachJahren := some 2
-  nurTeilEinesGebaeudes := false
+  nurTeilEinesGebaeudes := .nein
   nurTeilEinesGrundbuchskoerpers := false
   aufloesendeBedingung := .nein
   weitererBeendigungsgrund := .nein
@@ -476,7 +523,7 @@ def muster : Bestellung where
 /-- Beispiel aus der Zeit vor 1990: 1975 auf 50 Jahre an einem Grundstück der Gemeinde, fester Bauzins. -/
 def muster1975 : Bestellung :=
   { muster with vertrag := ⟨1975, 2, 1⟩, eintragung := some ⟨1975, 3, 1⟩, grundeigentuemer := .oeffentlich,
-                beginn := ⟨1975, 3, 1⟩, ende := ⟨2025, 3, 1⟩, bauzins := some ⟨true, true, .keine⟩ }
+                beginn := ⟨1975, 3, 1⟩, ende := ⟨2025, 3, 1⟩, bauzins := some ⟨.ja, .ja, .keine⟩ }
 
 /-- Nicht-Leerheit von `zulaessig_ja_gdw` und `mangel_schlaegt_offen`: Das Muster ist zulässig; mit offener Wertung ohne
     Mangel `offen`; mit einem Mangel (Dauer neun Jahre) `nein`, auch bei offener Wertung. -/
@@ -496,7 +543,7 @@ theorem alte_grenzen :
     zulaessig { muster1975 with ende := ⟨1995, 3, 1⟩ } = .nein ∧
     zulaessigIn .neu { muster1975 with ende := ⟨1995, 3, 1⟩ } = .ja ∧
     zulaessig { muster1975 with grundeigentuemer := .sonstiger } = .nein ∧
-    zulaessig { muster1975 with bauzins := some ⟨true, true, .sonstige⟩ } = .nein ∧
+    zulaessig { muster1975 with bauzins := some ⟨.ja, .ja, .sonstige⟩ } = .nein ∧
     zulaessig { muster1975 with eintragung := some ⟨1990, 8, 1⟩ } = .ja ∧
     zulaessig { muster1975 with eintragung := some ⟨1990, 8, 1⟩, ende := ⟨1995, 3, 1⟩ } = .offen ∧
     zulaessig { muster1975 with eintragung := none } = .ja := by decide
@@ -505,9 +552,9 @@ theorem alte_grenzen :
 theorem maengel_beispiele :
     maengel .neu muster = [] ∧
     maengel .neu { muster with ende := ⟨2036, 3, 1⟩, verfallNachJahren := some 1 } = [.dauer, .verfallsklausel] ∧
-    maengel .neu { muster with nurTeilEinesGebaeudes := true, nurTeilEinesGrundbuchskoerpers := true } =
+    maengel .neu { muster with nurTeilEinesGebaeudes := .ja, nurTeilEinesGrundbuchskoerpers := true } =
       [.gebaeudeteil, .grundbuchskoerperteil] ∧
-    maengel .neu { muster with bauzins := some ⟨true, true, .wertGrundstueck⟩ } = [.bauzins] ∧
+    maengel .neu { muster with bauzins := some ⟨.ja, .ja, .wertGrundstueck⟩ } = [.bauzins] ∧
     maengel .alt muster = [.dauer, .bauzins, .grundeigentuemer] := by decide
 
 /-- **§ 3 Abs 1, beide Seiten jeder Grenze:** mit Ende am Tag zehn Jahre nach dem Beginn zulässig, einen Tag davor offen (je nach
@@ -533,16 +580,32 @@ theorem verfall_grenze :
     verfallZulaessig (some 2) = true ∧ verfallZulaessig (some 1) = false ∧ verfallZulaessig (some 0) = false ∧
     verfallZulaessig none = true := by decide
 
-/-- **§ 3 Abs 2, beide Seiten:** neu: Index ja, Bindung an den Grundwert nein, fehlende Fälligkeit oder fehlendes Ausmaß nein,
-    kein Bauzins ja; alt: nur der feste Bauzins. -/
+/-- **§ 3 Abs 2, beide Seiten:** neu: Index ja, Bindung an den Grundwert nein, verneinte Bestimmtheit von Fälligkeit oder Ausmaß
+    nein, kein Bauzins ja; alt: nur der feste Bauzins. -/
 theorem bauzins_wertsicherung :
-    bauzinsZulaessig .neu (some ⟨true, true, .keine⟩) = true ∧ bauzinsZulaessig .neu (some ⟨true, true, .sonstige⟩) = true ∧
-    bauzinsZulaessig .neu (some ⟨true, true, .wertGrundstueck⟩) = false ∧
-    bauzinsZulaessig .neu (some ⟨false, true, .keine⟩) = false ∧ bauzinsZulaessig .neu (some ⟨true, false, .keine⟩) = false ∧
-    bauzinsZulaessig .neu none = true ∧
-    bauzinsZulaessig .alt (some ⟨true, true, .keine⟩) = true ∧ bauzinsZulaessig .alt (some ⟨true, true, .sonstige⟩) = false ∧
-    bauzinsZulaessig .alt (some ⟨true, true, .wertGrundstueck⟩) = false ∧
-    bauzinsZulaessig .alt (some ⟨false, true, .keine⟩) = false ∧ bauzinsZulaessig .alt none = true := by decide
+    bauzinsZulaessig .neu (some ⟨.ja, .ja, .keine⟩) = .ja ∧ bauzinsZulaessig .neu (some ⟨.ja, .ja, .sonstige⟩) = .ja ∧
+    bauzinsZulaessig .neu (some ⟨.ja, .ja, .wertGrundstueck⟩) = .nein ∧
+    bauzinsZulaessig .neu (some ⟨.nein, .ja, .keine⟩) = .nein ∧ bauzinsZulaessig .neu (some ⟨.ja, .nein, .keine⟩) = .nein ∧
+    bauzinsZulaessig .neu none = .ja ∧
+    bauzinsZulaessig .alt (some ⟨.ja, .ja, .keine⟩) = .ja ∧ bauzinsZulaessig .alt (some ⟨.ja, .ja, .sonstige⟩) = .nein ∧
+    bauzinsZulaessig .alt (some ⟨.ja, .ja, .wertGrundstueck⟩) = .nein ∧
+    bauzinsZulaessig .alt (some ⟨.nein, .ja, .keine⟩) = .nein ∧ bauzinsZulaessig .alt none = .ja ∧
+    bauzinsZulaessig .alt (some ⟨.offen, .ja, .keine⟩) = .offen ∧ bauzinsZulaessig .alt (some ⟨.offen, .ja, .sonstige⟩) = .nein := by
+  decide
+
+/-- **Offene Bestimmtheit (Nicht-Leerheit von `zulaessig_offen_gdw` und `zulaessig_monoton`):** Ist offen, ob das Ausmaß, die
+    Fälligkeit oder die Grenze zum Gebäudeteil passt, ist das Ergebnis offen; die verbotene Grundwertbindung ist auch dann
+    `nein`; entscheidet man die Wertung, folgt `ja` oder `nein`. -/
+theorem bauzins_offen :
+    zulaessig { muster with bauzins := some ⟨.offen, .ja, .sonstige⟩ } = .offen ∧
+    zulaessig { muster with bauzins := some ⟨.ja, .offen, .sonstige⟩ } = .offen ∧
+    zulaessig { muster with nurTeilEinesGebaeudes := .offen } = .offen ∧
+    zulaessig { muster with bauzins := some ⟨.offen, .offen, .wertGrundstueck⟩ } = .nein ∧
+    zulaessig { muster with bauzins := some ⟨.offen, .ja, .sonstige⟩, aufloesendeBedingung := .ja } = .nein ∧
+    zulaessig (entschieden { muster with bauzins := some ⟨.offen, .ja, .sonstige⟩ } .ja .offen .offen .offen .offen) = .ja ∧
+    zulaessig (entschieden { muster with bauzins := some ⟨.offen, .ja, .sonstige⟩ } .nein .offen .offen .offen .offen) = .nein ∧
+    zulaessig (entschieden { muster with nurTeilEinesGebaeudes := .offen } .offen .offen .ja .offen .offen) = .nein ∧
+    maengel .neu { muster with bauzins := some ⟨.offen, .ja, .sonstige⟩, nurTeilEinesGebaeudes := .offen } = [] := by decide
 
 /-- **§ 1 Abs 2:** erforderliche Fläche immer, sonst nur bei bejahter Vorteilhaftigkeit, sonst offen. -/
 theorem flaeche_beispiele :

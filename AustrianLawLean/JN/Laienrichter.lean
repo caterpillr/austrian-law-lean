@@ -109,7 +109,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen (Datum)
 
 /-- § 15 bis § 18 in der Fassung der ZVN 2022 gelten nur für nach dem 30. April 2022 zu bestellende Laienrichter; für ältere Bestellungen sagt das
-Modell nichts. -/
+Modell nichts.
+@key 10001697/p123/abs2/z1/satz2 -/
 def neuesRecht (bestellung : Datum) : Bool := Datum.le Geltung.zvn2022Bestellung bestellung
 
 theorem neuesRecht_stichtag : neuesRecht ⟨2022, 4, 30⟩ = false ∧ neuesRecht ⟨2022, 5, 1⟩ = true := by decide
@@ -165,7 +166,8 @@ theorem geloebnis_vor_ausuebung :
       darfAmtAusueben true false false = true := by decide
 
 /-- § 15 Abs 4: Ob der Gelöbnistext das Amtsgeheimnis nennt. Er tat es bis 31. August 2025 (`NOR40243720`). Vor dem 1. Mai 2022 `none`.
-@key 10001697/p15/abs4/satz1 -/
+@key 10001697/p15/abs4/satz1
+@key 10001697/p123/abs3/satz1 -/
 def geloebnisNenntAmtsgeheimnis (am : Datum) : Option Bool :=
   if !neuesRecht am then none else some (Datum.lt am Geltung.gelöbnis2025)
 
