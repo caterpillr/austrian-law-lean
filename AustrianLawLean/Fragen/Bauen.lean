@@ -109,7 +109,7 @@ open Grundlagen Grundlagen.Bauen in
     braucht die Baubewilligung (§ 4 Z 47, § 19 Z 1 Stmk. BauG). Für das
     40-m²-Häuschen ohne eingehaltene Abstandsflächen aber keine Antwort (`none`;
     `StmkBauG.meldung` gibt die Mitteilung nur bei eingehaltenen Abstandsflächen). Bloß gemeldet wäre es nach
-    VwGH 2003/06/0064 vorschriftswidrig (`StmkBauG.meldungVerletztAbstand`); welches Verfahren es heilt (etwa
+    VwGH 2003/06/0064 vorschriftswidrig (`StmkBauG.meldungVerletztAbstandFestgestellt`); welches Verfahren es heilt (etwa
     eine Zulassung geringerer Abstände nach § 13 Abs 8 oder 10), sagt das Modell nicht. Deshalb verlangt
     `kleiner_nie_strenger` eingehaltene Abstandsflächen. -/
 theorem gartenhaus_stmk_abstandsflaechen_offen :

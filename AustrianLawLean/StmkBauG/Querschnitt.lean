@@ -3,8 +3,8 @@ import AustrianLawLean.Grundlagen.Bauen
 /-!
 # Steiermärkisches Baugesetz (Querschnitt: Gartenhaus, Schwimmbecken, Photovoltaik, Carport, Einfriedung)
 
-Fassung: RIS, geltende Fassung am 23. Dezember 2026. § 4: LST40035829, § 19: LST40035774, § 20: LST40035775,
-§ 21: LST40035841, § 41: LST40025397. (Querschnitt: die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
+Fassung: RIS, geltende Fassung am 23. Dezember 2026, Gesetzesnummer `20000070`. § 4 (`LST40035829`), § 19: LST40035774, § 20: LST40035775,
+§ 21: LST40035841, § 41 (`LST40025397`). (Querschnitt: die übrigen Bestimmungen sind in `stand.json` als `offen` vermerkt.)
 
 § 4 Z 47 Stmk BauG: „Nebengebäude: eingeschoßige, ebenerdige, unbewohnbare Bauten von untergeordneter
 Bedeutung mit einer Geschoßhöhe bis 3,0 m, einer Firsthöhe bis 5,0 m und bis zu einer bebauten Fläche von“
@@ -60,8 +60,9 @@ Anwendung, nicht Gegenstand der Entscheidung.
 * **Meldung statt Bewilligung bis 40 m² (`gartenhaus_randfaelle`):** Ein Gartenhaus (Nebengebäude) im
   Bauland ist bis einschließlich 40 m² und 5,0 m Firsthöhe nur meldepflichtig. Darüber ist es kein
   Nebengebäude mehr (§ 4 Z 47), § 20 Z 2 lit d greift nicht, und es braucht die Baubewilligung im
-  ordentlichen Verfahren (§ 19 Z 1; Anwendung der Begriffsbestimmung). Außerhalb des Baulands gilt für ein
-  Nebengebäude das vereinfachte Verfahren. Frei ist in der Steiermark kein Gartenhaus.
+  ordentlichen Verfahren (§ 19 Z 1; Anwendung der Begriffsbestimmung). Außerhalb des Baulands gibt das Modell
+  für ein Nebengebäude das vereinfachte Verfahren (ohne die Meldefälle der Land- und Forstwirtschaft, § 21
+  Abs 1 Z 1, und der Kleingärten, § 21 Abs 1 Z 2 lit m). Frei ist in der Steiermark kein Gartenhaus.
 * **Pool bis 100 m³ (`pool_randfaelle`):** Bis einschließlich 100 m³ Rauminhalt meldepflichtig, darüber
   baubewilligungspflichtig.
 * **Photovoltaik in drei Stufen (`pv_randfaelle`):** Auf dem Dach oder an der Fassade meldepflichtig,
@@ -74,7 +75,7 @@ Anwendung, nicht Gegenstand der Entscheidung.
 * **Meldung und Abstände (`melden_nur_mit_abstaenden`, `verfahren_none_gdw`):** Werden die
   Abstandsvorschriften nicht eingehalten, ist die Meldung kein zulässiger Weg (Abs 4); das Modell
   antwortet dann `none`. Außerhalb der Schutzzonen sind das die einzigen Lücken dieses Querschnitts. Die
-  bloß gemeldete Anlage ist dann vorschriftswidrig (`meldungVerletztAbstand`,
+  bloß gemeldete Anlage ist dann vorschriftswidrig (`meldungVerletztAbstandFestgestellt`,
   `gartenhaus_ohne_abstand_vorschriftswidrig`; Anwendung von VwGH 2003/06/0064).
 
 ## Nicht modelliert
@@ -88,6 +89,8 @@ Anwendung, nicht Gegenstand der Entscheidung.
 * Die Geschoßhöhe (bis 3,0 m), die Zahl der Geschoße und die Frage der Bewohnbarkeit: Das Modell liest
   `hoehe` als Firsthöhe und nimmt die übrigen Merkmale des § 4 Z 47 als erfüllt an. Die `grundflaeche`
   steht für die bebaute Fläche.
+* Ob eine größere oder höhere Hütte doch eine vergleichbare kleinere bauliche Anlage im Sinn der
+  Auffangregel des § 21 Abs 1 Z 3 sein kann; das Modell liest die Schwellen des § 4 Z 47 als abschließend.
 * Bestehende Anlagen aus früherem Recht (rechtmäßiger Bestand, Übergangsbestimmungen).
 * „Gesamtfläche von insgesamt“: die Summe mehrerer Nebengebäude. Das Modell prüft das einzelne Gartenhaus.
 * Die Einordnung einer Hütte als Nebengebäude (Aufenthaltsfunktion, siehe Rechtsprechung).
@@ -196,19 +199,18 @@ theorem keine_meldung_ohne_abstaende :
     Vorschriften über Abstände verletzt, ist vorschriftswidrig; die Behörde hat nach § 41 vorzugehen.
     `true` heißt: Dieser Fall steht im Modell fest. `false` heißt nicht, dass das Vorhaben rechtmäßig ist
     (Fluchtlinien, Widmung und die übrigen Vorschriften prüft das Modell nicht).
-
-    @key 20000070/p21/abs4 -/
-def meldungVerletztAbstand (v : Vorhaben) (l : Lage) : Bool :=
+ -/
+def meldungVerletztAbstandFestgestellt (v : Vorhaben) (l : Lage) : Bool :=
   !l.abstandsflaechenEingehalten &&
     decide (verfahren v { l with abstandsflaechenEingehalten := true } = some .mitteilung)
 
 /-- Die Lücken des Modells außerhalb der Schutzzonen sind genau die vorschriftswidrigen Fälle: Für jedes
     Vorhaben und jede Lage hat `verfahren` genau dann keine Antwort, wenn die Lage eine Schutzzone ist
-    oder `meldungVerletztAbstand` feststeht. -/
+    oder `meldungVerletztAbstandFestgestellt` feststeht. -/
 theorem verfahren_none_gdw (v : Vorhaben) (l : Lage) :
-    verfahren v l = none ↔ l.schutzzone = true ∨ meldungVerletztAbstand v l = true := by
+    verfahren v l = none ↔ l.schutzzone = true ∨ meldungVerletztAbstandFestgestellt v l = true := by
   cases h : l.abstandsflaechenEingehalten <;> cases hs : l.schutzzone <;> cases v <;>
-    simp only [verfahren, meldungVerletztAbstand, meldung, h, hs] <;>
+    simp only [verfahren, meldungVerletztAbstandFestgestellt, meldung, h, hs] <;>
     (repeat' split) <;> simp_all
 
 /-- Gartenhaus im Bauland ohne Schutzzone und ohne gewahrte Abstände: Für jede Grundfläche bis 40 m² und
@@ -216,16 +218,16 @@ theorem verfahren_none_gdw (v : Vorhaben) (l : Lage) :
 theorem gartenhaus_ohne_abstand_vorschriftswidrig (f h s : Nat) (d : Bool) (l : Lage)
     (hf : f ≤ qm 40) (hh : h ≤ 500) (hb : l.widmung.istBauland = true) (hs : l.schutzzone = false)
     (ha : l.abstandsflaechenEingehalten = false) :
-    meldungVerletztAbstand (.gartenhaus f h s d) l = true := by
-  simp [meldungVerletztAbstand, verfahren, meldung, hf, hh, hb, hs, ha]
+    meldungVerletztAbstandFestgestellt (.gartenhaus f h s d) l = true := by
+  simp [meldungVerletztAbstandFestgestellt, verfahren, meldung, hf, hh, hb, hs, ha]
 
 /-- Beispiel (nach dem Sachverhalt von VwGH 2003/06/0064, dort 22 m² und 1 m von der Grenze): Die Hütte
     ist vorschriftswidrig; mit gewahrten Abständen nicht; 41 m² sind gar nicht meldepflichtig. -/
 example :
-    meldungVerletztAbstand (.gartenhaus (qm 22) 300 1100 true)
+    meldungVerletztAbstandFestgestellt (.gartenhaus (qm 22) 300 1100 true)
       { Lage.hausgarten with nachbarabstand := meter 1, abstandsflaechenEingehalten := false } = true ∧
-    meldungVerletztAbstand (.gartenhaus (qm 22) 300 1100 true) Lage.hausgarten = false ∧
-    meldungVerletztAbstand (.gartenhaus (qm 41) 300 1100 true)
+    meldungVerletztAbstandFestgestellt (.gartenhaus (qm 22) 300 1100 true) Lage.hausgarten = false ∧
+    meldungVerletztAbstandFestgestellt (.gartenhaus (qm 41) 300 1100 true)
       { Lage.hausgarten with abstandsflaechenEingehalten := false } = false := by
   decide
 
