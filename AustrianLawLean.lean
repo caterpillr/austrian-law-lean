@@ -1635,6 +1635,7 @@ import AustrianLawLean.Fragen.Pflichten
 import AustrianLawLean.Fragen.Pickerl
 import AustrianLawLean.Fragen.PraemienAllaussagen
 import AustrianLawLean.Fragen.Produkthaftung
+import AustrianLawLean.Fragen.Pruefungsfahrzeug
 import AustrianLawLean.Fragen.Raumordnung
 import AustrianLawLean.Fragen.RechnungshofPruefung
 import AustrianLawLean.Fragen.Rechtsanwaltstarif
@@ -1767,6 +1768,7 @@ import AustrianLawLean.FSGGV.Eignung
 import AustrianLawLean.FSGGV.Sehen
 import AustrianLawLean.FSGGV.SehenAllgemein
 import AustrianLawLean.FSGGV.Zucker
+import AustrianLawLean.FSGPV.Pruefungsfahrzeug
 import AustrianLawLean.FSVG.Beitrag
 import AustrianLawLean.FSVG.BeitragAllaussagen
 import AustrianLawLean.FSVG.Einkauf
