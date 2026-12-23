@@ -45,3 +45,7 @@ Keine.
 | 7 | Docstrings beider `gebuehrPruefen` nennen die Zahlengrenze. |
 | 8 | Unverändert: Die Hypothese schränkt die Aussage absichtlich ein. |
 | 9 | Satz berichtigt. |
+
+## Nachtrag aus der Schlussdurchsicht
+
+`GemeindeAbg/Kanal.lean`, Annahme 7, sagte, zu den übrigen Landesgesetzen sei keine Entscheidung gelesen. Der Entscheidungstext VfGH 2. 3. 2005, G76/02 ua (Burgenland, frühere Fassung des § 11 Abs 1 Kanalabgabegesetz) war aber gelesen (`GemeindeAbg/Abfall.lean` nennt ihn). Berichtigt; die Entscheidung steht jetzt unter `## Rechtsprechung`, sie wiederholt das Erfordernis des inneren Zusammenhangs.
