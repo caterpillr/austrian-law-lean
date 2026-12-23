@@ -34,7 +34,7 @@ Abfragen am 23. Dezember 2026: nach Norm §§ 92a bis 92h (VwGH und Justiz je 0)
 
 ## Spannungen
 
-* **Verweise in den neuen Paragraphen, die nicht passen:** § 92g nimmt vom Zugriffsverbot nur den Fall des § 92b Abs 5 aus (Gefahr im Verzug), den neuerlichen Zugriff auf die Sicherung regelt aber § 92b Abs 6. Das Vorbild § 115k StPO nimmt den Fall des § 115f Abs 5 StPO aus, und das ist dort die neuerliche Anordnung. `zugriffErlaubt` liest Abs 6 mit; `zugriffErlaubtWortlaut` nimmt den Text beim Wort (`zugriff_lesarten`).
+* **Verweise in den neuen Paragraphen, die nicht passen:** § 92g nimmt vom Zugriffsverbot nur den Fall des § 92b Abs 5 aus (Gefahr im Verzug), den neuerlichen Zugriff auf die Sicherung regelt aber § 92b Abs 6. Das Vorbild § 115k StPO nimmt den Fall des § 115f Abs 5 StPO aus, und das ist dort die neuerliche Anordnung. `zugriffErlaubt` liest Abs 6 mit; `zugriffErlaubtWortlaut` nimmt den Text beim Wort (`datentraeger_zugriff_lesarten`).
 * Ähnlich ohne Folge für das Ergebnis: § 92a Abs 2 Z 1 verweist für die Anordnung auf § 92b Abs 2 statt Abs 3, § 92b Abs 5 für die anderen Speicherorte auf „Abs. 1 Z 2“ statt Abs 2 Z 2, § 92d Abs 1 für das Ergebnis auf „§ 92 Abs 2 Z 4“ statt § 92a.
 
 ## Auslegung
@@ -56,7 +56,7 @@ Abfragen am 23. Dezember 2026: nach Norm §§ 92a bis 92h (VwGH und Justiz je 0)
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 92a bis 92h, 265 Abs 10 lit b FinStrG (Handy und Computer im Finanzstrafverfahren: Anordnung, Gefahr im Verzug, Auswertung, Löschung, Beweisverbot, Rechtsschutzbeauftragter) | `datentraeger_grenztage`, `ohne_anordnung_nur_bei_verlust`, `finstrg_datenbeschlagnahme_beispiele`, `einsicht_weiter_als_stpo`, `finstrg_auswertung_rechte`, `zugriff_lesarten`
+-- Modultabelle: §§ 92a bis 92h, 265 Abs 10 lit b FinStrG (Handy und Computer im Finanzstrafverfahren: Anordnung, Gefahr im Verzug, Auswertung, Löschung, Beweisverbot, Rechtsschutzbeauftragter) | `datentraeger_grenztage`, `ohne_anordnung_nur_bei_verlust`, `finstrg_datenbeschlagnahme_beispiele`, `einsicht_weiter_als_stpo`, `finstrg_auswertung_rechte`, `datentraeger_zugriff_lesarten`
 
 namespace AustrianLawLean.FinStrG.Datentraeger
 
@@ -372,7 +372,7 @@ def zugriffErlaubtWortlaut : Zugriffsgrund → Bool
   | .neuerlicheAnordnung | .sonst => false
 
 /-- Wo sich die Lesarten trennen. -/
-theorem zugriff_lesarten :
+theorem datentraeger_zugriff_lesarten :
     zugriffErlaubt .neuerlicheAnordnung = true ∧ zugriffErlaubtWortlaut .neuerlicheAnordnung = false ∧ zugriffErlaubt .gefahrImVerzug = zugriffErlaubtWortlaut .gefahrImVerzug ∧ zugriffErlaubt .sonst = zugriffErlaubtWortlaut .sonst := by
   decide
 
