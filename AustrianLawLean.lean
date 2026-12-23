@@ -1551,6 +1551,7 @@ import AustrianLawLean.Fragen.Nationalrat
 import AustrianLawLean.Fragen.NationalratAnfragen
 import AustrianLawLean.Fragen.Naturabgaben
 import AustrianLawLean.Fragen.Notargebuehren
+import AustrianLawLean.Fragen.Notariatstarif
 import AustrianLawLean.Fragen.NotstandshilfeAllaussagen
 import AustrianLawLean.Fragen.Oeffnungszeiten
 import AustrianLawLean.Fragen.OehBeitrag
@@ -1625,6 +1626,7 @@ import AustrianLawLean.Fragen.Tanzschulen
 import AustrianLawLean.Fragen.Teilzeitnutzung
 import AustrianLawLean.Fragen.Telekom
 import AustrianLawLean.Fragen.Testament
+import AustrianLawLean.Fragen.Teuerungszuschuesse
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
@@ -1756,6 +1758,7 @@ import AustrianLawLean.GBG.Vorrang
 import AustrianLawLean.GBG.Zuschlagsanmerkung
 import AustrianLawLean.GebAG.Frist
 import AustrianLawLean.GebAG.Zeuge
+import AustrianLawLean.GebBremseG.Zuschuss
 import AustrianLawLean.GebG.Eingaben
 import AustrianLawLean.GebG.Mietvertrag
 import AustrianLawLean.GebG.Reisedokumente
@@ -2100,6 +2103,8 @@ import AustrianLawLean.KlGG.FristenAllaussagen
 import AustrianLawLean.KlGG.Kuendigung
 import AustrianLawLean.KlGG.Pachtzins
 import AustrianLawLean.KlGG.PachtzinsAllaussagen
+import AustrianLawLean.KliBG.Anspruch
+import AustrianLawLean.KliBG.Hoehe
 import AustrianLawLean.KMG.Prospektpflicht
 import AustrianLawLean.KMG.Prospektverfahren
 import AustrianLawLean.KohleAbgG.Abgabe
@@ -2356,6 +2361,7 @@ import AustrianLawLean.NRWO.Wahlrecht
 import AustrianLawLean.NSchG.Begriffe
 import AustrianLawLean.NSchG.Monat
 import AustrianLawLean.NSchG.Sonderruhegeld
+import AustrianLawLean.NTG.Tarif
 import AustrianLawLean.NVG.Beitrag
 import AustrianLawLean.NVG.Hinterbliebene
 import AustrianLawLean.NVG.Pension
@@ -3446,6 +3452,7 @@ import AustrianLawLean.WGG.WohnungseigentumPreis
 import AustrianLawLean.WGG.Wohnungsvergabe
 import AustrianLawLean.WGG.ZustimmungSitzverlegung
 import AustrianLawLean.WGG.ZuverlaessigkeitBezuege
+import AustrianLawLean.WHKZG.Zuschuss
 import AustrianLawLean.WiEReG.Eigentuemer
 import AustrianLawLean.WKG.Grundumlage
 import AustrianLawLean.WKG.Kammerumlage
