@@ -23,44 +23,39 @@ Zitate:
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 Lesarten:
-* **„richten sich nach der Volkszahl“ (§ 2 Satz 1):** Der Text nennt keine Formel und keine Zahl. Gelesen wird
-  als Verhältnis: Der Anteil eines Landes ist sein Teil an der Summe der Volkszahlen. Die Volkszahlen 2023
-  sind eine Eingabe (nicht im Gesetz, nicht gelesen).
-* **Rundung:** Der Text sagt nichts zur Rundung auf Euro. Das Modell rechnet die Anteile ganzzahlig ab, wie
-  die Rechnung des § 1 WHKZG; der Rest bleibt sichtbar (`rest_bei_gleicher_volkszahl`), er wird nicht verteilt.
-* **Ausweispflicht (§ 2 Satz 3):** Die Pflicht „Die Länder müssen … ausweisen“ steht nach dem Richtlinien-Satz, der
-  Wien ausnimmt. Gelesen wird sie für alle Länder, auch für Wien (Wortlaut „Die Länder“, nicht „ohne Wien“).
+* **„richten sich nach der Volkszahl“ (§ 2 Satz 1):** Der Text nennt keine Formel. Gelesen wird als
+  Verhältnis: Der Anteil eines Landes ist sein Teil an der Summe der Volkszahlen. Das Modell rechnet ihn als
+  Bruch mit dem Zähler `anteilZaehler` und dem Nenner `summe` der Volkszahlen, ohne Rundung.
+* **Ausweispflicht (§ 2 Satz 3):** Ob auch Wien die gesenkten Gebühren ausweisen muss, ist nicht modelliert
+  und offen: Der Satz nennt „Die Länder“, knüpft aber an die durch „diese Richtlinien“ gesenkten Gebühren an,
+  und die Richtlinien legen nach Satz 2 „die Länder (ohne Wien)“ fest.
 
 ## Rechtsprechung
 
-Keine. Im RIS ist zum Gebührenbremse-Gesetz keine Rechtsprechung gefunden (Abfrage am 23. Dezember 2026, siehe
-`WHKZG/Zuschuss.lean`).
+Zu diesem Gesetz wurde keine Entscheidung gefunden. Abgefragt am 23. Dezember 2026: Entscheidungstexte des
+Verfassungsgerichtshofs mit dem Suchwort ‚Gebührenbremse‘ (keine Treffer).
 
 ## Befunde
 
-* **Das Gesetz legt die Länderanteile nicht fest:** Ohne die Volkszahlen 2023 gibt es keinen Anteil in Euro.
-  Das Modell rechnet deshalb nur mit einer Eingabe; das Gesetz selbst nennt keine Zahl.
-* **Ganzzahlige Teilung lässt einen Rundungsrest (`rest_bei_gleicher_volkszahl`, kein Rechtssatz):** Haben alle neun Länder dieselbe
-  Volkszahl, bekommt jedes 16 666 666 Euro, zusammen 149 999 994 Euro von 150 Millionen. Sechs Euro bleiben
-  ungeteilt; wer sie bekommt, sagt das Gesetz nicht.
-* **Die Anteile sind mit der Volkszahl monoton (`anteil_monoton`):** Ein Land mit größerer Volkszahl erhält nie
-  weniger als ein Land mit kleinerer Volkszahl, bei gleichem Zuschuss und gleicher Summe der Volkszahlen.
-* **Wien steht bei den Richtlinien außerhalb (`wien_ohne_richtlinien`):** Die Richtlinien nach § 2 Satz 2 legt
-  nach dem Text nicht Wien fest, sondern die übrigen acht Länder.
+* **Das Gesetz nennt keine Anteile in Zahlen:** Sie folgen erst aus der Volkszahl (§ 2 Satz 1).
+* **Die Anteile ergeben zusammen den ganzen Zuschuss (`anteile_summe_ganz`)**, für jede Verteilung der
+  Volkszahlen, ohne Rundung.
+* **Ein Land mit größerer Volkszahl erhält nie weniger (`anteil_monoton`).**
 
-**Annahmen:** (1) Die Volkszahlen sind eine Eingabe, nicht berechnet. (2) Die Gemeindeanteile (§ 2 Satz 2) sind
-Richtlinien der Länder und nicht modelliert.
+**Annahmen:** (1) Die Volkszahlen sind eine Eingabe. (2) Die Gemeindeanteile (§ 2 Satz 2) sind Richtlinien
+der Länder.
 
 ## Nicht modelliert
 
-* Die Richtlinien der Länder und die Gemeindeanteile (§ 2 Satz 2): Landesrecht.
-* Die Berichte an den Bund (§ 3) und ihre Veröffentlichung: Verwaltungspflicht ohne Rechenregel.
-* Die Gebühren der Gemeinden vor und nach der Senkung: nicht im Gesetz, nicht gerechnet.
+* Die Richtlinien der Länder, die Gemeindeanteile und die Ausweispflicht (§ 2 Sätze 2 und 3).
+* § 3 (Bericht bis 31. Dezember 2024 und Veröffentlichung), § 4 (Vollziehung), § 5 (Inkrafttreten mit Ablauf
+  des Kundmachungstags).
+* Die Gebühren der Gemeinden vor und nach der Senkung.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1 bis 3 des Gebührenbremse-Gesetzes (Zuschuss 2023) | `rest_bei_gleicher_volkszahl`, `anteil_monoton`
+-- Modultabelle: §§ 1 bis 3 des Gebührenbremse-Gesetzes (Zuschuss 2023) | `anteile_summe_ganz`, `anteil_monoton`
 
 namespace AustrianLawLean.GebBremseG.Zuschuss
 
@@ -73,31 +68,30 @@ def zweckzuschuss : Nat := 150000000
 def summe (f : Land → Nat) : Nat :=
   alle.foldl (fun acc l => acc + f l) 0
 
-/-- § 2 Satz 1 (Lesart: Verhältnis der Volkszahlen): Anteil eines Landes in Euro, ganzzahlig abgerundet.
-`v` sind die Volkszahlen 2023, eine Eingabe. -/
-def anteil (v : Land → Nat) (l : Land) : Nat :=
-  zweckzuschuss * v l / summe v
-
-/-- § 2 Satz 2: Richtlinien legen die Länder fest, außer Wien. -/
-def richtlinienPflichtig (l : Land) : Bool :=
-  l != .wien
+/-- § 2 Satz 1 (Lesart: Verhältnis der Volkszahlen): Zähler des Anteils eines Landes; der Anteil in Euro ist
+`anteilZaehler v l / summe v` als Bruch. `v` sind die Volkszahlen, eine Eingabe. -/
+def anteilZaehler (v : Land → Nat) (l : Land) : Nat :=
+  zweckzuschuss * v l
 
 /-! ## Sätze und Beispiele -/
 
-/-- Beispiel für gleiche Volkszahlen: alle Länder 1, 150 Millionen geteilt, ganzzahlig: 16 666 666 Euro je
-Land, 149 999 994 Euro zusammen, sechs Euro bleiben übrig. -/
-theorem rest_bei_gleicher_volkszahl :
-    anteil (fun _ => 1) .burgenland = 16666666 ∧
-    summe (anteil (fun _ => 1)) = 149999994 := by decide
+/-- Die neun Anteile (als Zähler über dem gemeinsamen Nenner `summe v`) ergeben zusammen den ganzen
+Zweckzuschuss, für jede Verteilung der Volkszahlen. -/
+theorem anteile_summe_ganz (v : Land → Nat) : summe (anteilZaehler v) = zweckzuschuss * summe v := by
+  simp [summe, alle, anteilZaehler, Nat.mul_add]
+
+/-- Beispiel: Bei gleichen Volkszahlen ist der Anteil jedes Landes ein Neuntel. -/
+example (l : Land) : anteilZaehler (fun _ => 1) l * 9 = zweckzuschuss * summe (fun _ => 1) := by
+  cases l <;> decide
 
 /-- § 2 Satz 1 (Lesart): Ein Land mit größerer Volkszahl erhält nie weniger als ein Land mit kleinerer. -/
 theorem anteil_monoton (v : Land → Nat) (l1 l2 : Land) (h : v l1 ≤ v l2) :
-    anteil v l1 ≤ anteil v l2 := by
-  unfold anteil
-  exact Nat.div_le_div_right (Nat.mul_le_mul_left _ h)
+    anteilZaehler v l1 ≤ anteilZaehler v l2 :=
+  Nat.mul_le_mul_left _ h
 
-/-- § 2 Satz 2: Richtlinien für acht Länder, nicht für Wien. -/
-theorem wien_ohne_richtlinien :
-    richtlinienPflichtig .wien = false ∧ richtlinienPflichtig .tirol = true := by decide
+/-- Anwendung: Tirol mit kleinerer Volkszahl als Wien erhält nicht mehr. -/
+example : anteilZaehler (fun l => if l = .wien then 2 else 1) .tirol ≤
+    anteilZaehler (fun l => if l = .wien then 2 else 1) .wien :=
+  anteil_monoton _ _ _ (by decide)
 
 end AustrianLawLean.GebBremseG.Zuschuss

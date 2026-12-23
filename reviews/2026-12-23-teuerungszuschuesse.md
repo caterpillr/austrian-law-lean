@@ -33,3 +33,29 @@ Geprüft: `KliBG/Anspruch.lean`, `KliBG/Hoehe.lean`, `WHKZG/Zuschuss.lean`, `Geb
 - 145 Euro; 0/33/66/100 Prozent; 50 Prozent auf beide Bestandteile; 100 Prozent bei Mobilitätseinschränkung; 192,85 / 240,70 / 290 / 96,425 Euro.
 - Länderanteile (Summe 100 000), 450 und 225 Millionen, Wien 96 588 000 und 48 294 000, Burgenland 14 931 000, 5-Prozent-Grenze inklusive.
 - `anteil_monoton` hält, was sein Name sagt. Die Antworten der übrigen Fragen (Ja/Nein) passen zu Satz und Text (Vorbehalte: 5, 21).
+
+## Erledigung
+
+| Nr | Erledigung |
+|---|---|
+| 1 | Rundungsrest entfernt: Anteile als Bruch (`anteilZaehler` über der Summe der Volkszahlen), Satz `anteile_summe_ganz`, Frage ersetzt |
+| 2 | Ergebnis `.offen` bei Nachweis mit weniger als 183 Tagen (`nachweis_offen`); § 19a MeldeG im RIS gelesen (Hauptwohnsitzbestätigung für Obdachlose) |
+| 3 | Befund auf 225 Millionen hinzu, zusammen 675 Millionen |
+| 4 | Annahme zur Überweisung auf § 1 beschränkt, § 4a Abs 3 genannt |
+| 5 | Enge Lesart als `auszahlung2024Eng`, Satz `lesarten_behindert_minderjaehrig`; Frage nennt die Lesart |
+| 6 | Ausweispflicht als offen beschrieben, nicht modelliert |
+| 7 | Befund neu: Das Gesetz nennt keine Zahlen |
+| 8 | Allsatz `geltendmachung_bis_2027` für die Anspruchsjahre 2022 bis 2024 |
+| 9 | Kommentar gestrichen |
+| 10 | Befund und Satz auf Erwachsene ohne Mobilitätseinschränkung beschränkt |
+| 11 | Abschnitte Rechtsprechung nennen die tatsächlichen Abfragen (Volltext, 23. Dezember 2026) und VfGH G55/2024 |
+| 12 | Lesart mit Argument aus § 4a Abs 4 und Satz `kappung_lesarten` |
+| 13 | Aus den Befunden genommen; `zulaessig_beide_noetig` als ausgewiesen gekennzeichnet |
+| 14 | § 2 Abs 4 vollständig zitiert, Feld `aufenthaltNachAbs4`, Lesart zur Auszahlungsbedingung genannt |
+| 15 | `geltendmachungFristgerecht` mit unterer Grenze 2022, als reine Fristprüfung beschrieben |
+| 16 | § 4 Abs 2 unter „Nicht modelliert“ |
+| 17 | § 6 und § 7 unter „Nicht modelliert“ |
+| 18 | Genaue Beträge genannt |
+| 19 | § 4 Abs 1 bis 4 nach dem Wortlaut beschrieben |
+| 20 | Lesart zur Haft gestrichen, ‚letzte Anspruchsjahr‘, Annahme zu § 3 Abs 1 Satz 2 |
+| 21 | Fragen nennen die Voraussetzungen |

@@ -16,32 +16,37 @@ namespace AustrianLawLean.Fragen.Teuerungszuschuesse
 /-! ## Klimabonus -/
 
 open AustrianLawLean.KliBG.Hoehe in
-/-- **Frage:** Bekommt eine erwachsene Person mit Hauptwohnsitz in Kategorie 2 für das Jahr 2024 mehr als
-190 Euro Klimabonus?
-    **Antwort:** Ja, 192,85 Euro (145 Euro Sockelbetrag und 33 Prozent davon als Regionalausgleich). -/
+/-- **Frage:** Bekommt eine erwachsene, nicht mobilitätseingeschränkte Person mit Hauptwohnsitz in
+Kategorie 2 für das Jahr 2024 mehr als 190 Euro Klimabonus?
+    **Antwort:** Ja, 192,85 Euro (145 Euro Sockelbetrag und 33 Prozent davon als Regionalausgleich), wenn
+    die Anspruchsvoraussetzungen vorliegen. -/
 theorem frage_klimabonus_kategorie2 :
     auszahlung2024 (erwachsen .kat2) > euro 190 := by decide
 
 open AustrianLawLean.KliBG.Hoehe in
-/-- **Frage:** Bekommt eine 17-jährige Person in Kategorie 4 für das Jahr 2024 den vollen Betrag von 290 Euro?
-    **Antwort:** Nein, sie bekommt 145 Euro: Sockelbetrag und Regionalausgleich werden für Minderjährige je
-    halbiert. Ausnahme ist nur die Mobilitätseinschränkung nach § 3 Abs 3. -/
+/-- **Frage:** Bekommt eine 17-jährige, nicht mobilitätseingeschränkte Person in Kategorie 4 für das Jahr
+2024 den vollen Betrag von 290 Euro?
+    **Antwort:** Nein, sie bekommt 145 Euro: Sockelbetrag und Regionalausgleich werden je halbiert. Für
+    Mobilitätseingeschränkte gilt § 3 Abs 3; ob dann auch der Sockelbetrag ganz bleibt, hängt an der
+    Lesart. -/
 theorem frage_klimabonus_minderjaehrig_halbiert :
     auszahlung2024 (minderjaehrig17 .kat4) = euro 145 := by decide
 
 open AustrianLawLean.KliBG.Anspruch in
 /-- **Frage:** Entsteht ein Anspruch auf den Klimabonus für 2024, wenn der Hauptwohnsitz nur an 182 Tagen
 gemeldet war und kein Nachweis nach § 19a Meldegesetz vorliegt?
-    **Antwort:** Nein, 183 Tage sind die Grenze; mit 183 Tagen entsteht der Anspruch. -/
+    **Antwort:** Nein. 183 Tage sind die Grenze. -/
 theorem frage_klimabonus_182_tage :
-    anspruch 2024 { muster with hauptwohnsitzTage := 182 } = false := by decide
+    anspruch 2024 { muster with hauptwohnsitzTage := 182 } = AustrianLawLean.Grundlagen.Wertung.Wertung.nein := by
+  decide
 
 open AustrianLawLean.KliBG.Anspruch in
-/-- **Frage:** Kann ein nicht ausgezahlter Klimabonus für 2024 noch im Jahr 2028 nachträglich geltend gemacht
-werden?
-    **Antwort:** Nein, die Geltendmachung ist bis zum 31. Dezember 2027 möglich, danach erlischt der Anspruch. -/
+/-- **Frage:** Kann ein nicht ausgezahlter Klimabonus für 2024 noch im Jahr 2028 nachträglich geltend
+gemacht werden?
+    **Antwort:** Nein, die Geltendmachung ist bis zum 31. Dezember 2027 möglich, danach erlischt der
+    Anspruch. -/
 theorem frage_klimabonus_2028 :
-    geltendmachungMoeglich 2024 2028 = false := by decide
+    geltendmachungFristgerecht 2024 2028 = false := by decide
 
 /-! ## Wohn- und Heizkostenzuschuss -/
 
@@ -62,11 +67,12 @@ theorem frage_heizkostenzuschuss_ausschluss :
 /-! ## Gebührenbremse -/
 
 open AustrianLawLean.GebBremseG.Zuschuss in
-/-- **Frage:** Bleiben bei gleichen Volkszahlen aller neun Länder von den 150 Millionen Euro der
-Gebührenbremse etwas übrig?
-    **Antwort:** Ja, sechs Euro, weil die ganzzahlige Teilung 149 999 994 Euro ergibt. Das Gesetz sagt nicht,
-    wer diesen Rest bekommt. -/
-theorem frage_gebuehrenbremse_rest :
-    summe (anteil (fun _ => 1)) = 149999994 := by decide
+/-- **Frage:** Werden die 150 Millionen Euro der Gebührenbremse ganz auf die Länder verteilt, wenn sie im
+Verhältnis der Volkszahlen geteilt werden?
+    **Antwort:** Ja, die neun Anteile ergeben zusammen den ganzen Zuschuss (Lesart Verhältnis, ohne
+    Rundung). -/
+theorem frage_gebuehrenbremse_ganz (v : AustrianLawLean.WHKZG.Zuschuss.Land → Nat) :
+    summe (anteilZaehler v) = zweckzuschuss * summe v :=
+  anteile_summe_ganz v
 
 end AustrianLawLean.Fragen.Teuerungszuschuesse

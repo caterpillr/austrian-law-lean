@@ -2,8 +2,8 @@
 # Klimabonus 2024: Höhe des Sockelbetrags und des Regionalausgleichs (§§ 3, 4 KliBG)
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. Klimabonusgesetz (KliBG,
-Gesetzesnummer 20011819) § 3 (`NOR40269986`), § 4 (`NOR40245075`). Modelliert wird nur das Jahr 2024, der
-letzte Auszahlungsjahr des Klimabonus (§ 2 Abs 2); die Beträge für 2022 und 2023 stehen nicht in der
+Gesetzesnummer 20011819) § 3 (`NOR40269986`), § 4 (`NOR40245075`). Modelliert wird nur das Jahr 2024, das
+letzte Anspruchsjahr des Klimabonus (§ 2 Abs 2); die Beträge für 2022 und 2023 stehen nicht in der
 geltenden Fassung und sind hier nicht gelesen.
 
 Zitate:
@@ -31,50 +31,50 @@ Einheit: Hundertstel-Cent (1 Euro = 10 000). Die Halbierung und die Prozentsätz
 das Gesetz selbst regelt keine Rundung.
 
 Lesarten:
-* **Behinderte Minderjährige (§ 3 Abs 3 Satz 2):** „Dabei ist Abs. 2 nicht anzuwenden“ wird so gelesen, dass
-  die Halbierung für die ganze Leistung entfällt, also auch für den Sockelbetrag. Der Wortlaut nennt nur den
-  Regionalausgleich ausdrücklich; die engere Lesart (nur der Regionalausgleich entfällt) ist nicht gewählt.
-* **Halbe Cent:** Ergibt sich nach der Halbierung ein Bruchteil eines Cents, sagt das Gesetz nichts zur Rundung.
-  Das Modell rechnet ohne Rundung und zeigt den Fall (`halbcent_nur_minderjaehrig_kategorie2`), es entscheidet
-  die Rundung nicht.
-* **Minderjährig im Jahr (§ 3 Abs 2):** „das 18. Lebensjahr im Jahr … noch nicht vollendet haben“ wird als
-  Geburtsjahr plus 18 größer als das Auszahlungsjahr gelesen. Wer im Auszahlungsjahr 18 wird, hat das 18.
-  Lebensjahr in diesem Jahr vollendet (keine Halbierung).
+* **Behinderte Minderjährige (§ 3 Abs 3 Satz 2):** „Dabei ist Abs. 2 nicht anzuwenden“ lässt zwei Lesarten zu.
+  Weit: Die Halbierung entfällt für die ganze Leistung (`auszahlung2024`). Eng: Nur der Regionalausgleich,
+  den der Satz davor nennt, wird nicht halbiert, der Sockelbetrag schon (`auszahlung2024Eng`). Die weite ist
+  die Hauptfunktion, weil der Satz den ganzen Abs 2 für nicht anwendbar erklärt;
+  `lesarten_behindert_minderjaehrig` zeigt den Unterschied (290 gegen 217,50 Euro in Kategorie 1).
+  Entschieden ist die Frage nicht.
+* **Halbe Cent:** Nach der Halbierung kann ein Bruchteil eines Cents entstehen; das Gesetz sagt nichts zur
+  Rundung. Das Modell rechnet ohne Rundung.
+* **Minderjährig im Jahr (§ 3 Abs 2):** Wer im Auszahlungsjahr 18 wird, hat das 18. Lebensjahr in diesem Jahr
+  vollendet (keine Halbierung).
 
 ## Rechtsprechung
 
-Keine. Zu §§ 3 und 4 KliBG ist im RIS keine Rechtsprechung gefunden (Abfragen am 23. Dezember 2026, siehe
-`KliBG/Anspruch.lean`).
+Zu §§ 3 und 4 wurde keine Entscheidung gefunden (Abfragen im Kopf von `KliBG.Anspruch`, 23. Dezember 2026).
 
 ## Befunde
 
-* **Der Betrag für einen Erwachsenen ist in allen vier Kategorien ganzzahlig in Cent (`erwachsen_ganze_cent`):**
-  Kategorie 1 ergibt 145 Euro, Kategorie 4 290 Euro, Kategorie 2 192,85 Euro, Kategorie 3 240,70 Euro.
-* **Die Kategorie wirkt nur über den Regionalausgleich, und zwar nicht abnehmend (`kategorie_monoton`):** Je
-  höher die Kategorie, desto höher der Betrag; der Sockelbetrag bleibt allen gemeinsam.
-* **Der Sockelbetrag wird für Minderjährige halbiert, der Regionalausgleich ebenfalls (`minder_grenze`):**
-  Kategorie 4 mit 18 Jahren 290 Euro, mit 17 Jahren 145 Euro. Die Grenze liegt beim Geburtsjahr 2006 (erwachsen)
-  und 2007 (minderjährig für 2024).
-* **Ein halber Cent entsteht nur in einem Fall (`halbcent_nur_minderjaehrig_kategorie2`):** Minderjährig in
-  Kategorie 2 ergibt 96,425 Euro. Das Gesetz sagt nicht, wie auf volle Cent gerundet wird, die Rundung ist offen.
-* **Behinderte Minderjährige erhalten den vollen Betrag (`behindert_nicht_halbiert`):** Kategorie 1 mit
-  Mobilitätseinschränkung und 17 Jahren erhält 290 Euro, weil der Regionalausgleich dann 100 Prozent ist und die
-  Halbierung nach der Lesart entfällt.
+* **Erwachsene ohne Mobilitätseinschränkung erhalten ganze Centbeträge (`erwachsen_ganze_cent`):** Kategorie 1
+  145 Euro, Kategorie 2 192,85 Euro, Kategorie 3 240,70 Euro, Kategorie 4 290 Euro.
+* **Eine höhere Kategorie bringt einem Erwachsenen ohne Mobilitätseinschränkung nie weniger
+  (`kategorie_monoton`).** Bei Mobilitätseinschränkung wirkt die Kategorie nicht (§ 3 Abs 3).
+* **Minderjährige erhalten die Hälfte (`minder_grenze`):** Kategorie 4 mit Geburtsjahr 2006 290 Euro, mit
+  2007 145 Euro (für 2024).
+* **Ein halber Cent entsteht ohne Mobilitätseinschränkung nur bei Minderjährigen in Kategorie 2
+  (`halbcent_nur_minderjaehrig_kategorie2`):** 96,425 Euro.
+* **Bei Mobilitätseinschränkung und Minderjährigkeit hängt der Betrag an der Lesart
+  (`lesarten_behindert_minderjaehrig`).**
 
-**Annahmen:** (1) Der Sockelbetrag ist der Wert 2024; eine Anpassung ist nicht vorgesehen, der Text nennt keine.
-(2) Die Kategorie ist eine Eingabe aus der Verordnung nach § 4 Abs 4 (`Verordnung über die Klimabonus-
-Regionalkategorisierung`, nicht gelesen), das Modell kennt die Zuordnung der Gemeinden nicht.
+**Annahmen:** (1) Der Sockelbetrag ist der Wert 2024 (§ 3 Abs 1 Satz 1; Satz 2 schließt Abs 4 für 2024 aus).
+(2) Die Kategorie ist eine Eingabe aus der Verordnung nach § 4 Abs 4 (nicht gelesen).
 
 ## Nicht modelliert
 
 * Die Beträge für 2022 und 2023 (frühere Fassungen des § 3 Abs 1 und 4; nicht abgerufen).
 * Die Verordnung über die Kategorisierung der Hauptwohnsitze und ihre Gemeinden: Die Kategorie ist eine Eingabe.
 * Die Rückforderung nach § 2 Abs 5 und die Auszahlung an die Familienbeihilfebezieherin (§ 2 Abs 3).
+* § 4 Abs 2 (Wechsel des Hauptwohnsitzes: es zählt der mit den überwiegenden Kalendertagen) und § 4 Abs 3
+  (Kriterien der Kategorisierung). Die Kategorie ist die bereits nach Abs 2 bestimmte.
+* § 6 (Hinzurechnung für 2024 bei Einkommen von mehr als 66.612 Euro).
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 3, 4 KliBG (Sockelbetrag und Regionalausgleich 2024) | `kat2_erwachsen`, `halbcent_nur_minderjaehrig_kategorie2`
+-- Modultabelle: §§ 3, 4 KliBG (Sockelbetrag und Regionalausgleich 2024) | `kategorie_monoton`, `halbcent_nur_minderjaehrig_kategorie2`, `lesarten_behindert_minderjaehrig`
 
 namespace AustrianLawLean.KliBG.Hoehe
 
@@ -126,6 +126,13 @@ def auszahlung2024 (e : Empfaenger) : Nat :=
   let a := s * ausgleichProzent e / 100
   if halbiert 2024 e then s / 2 + a / 2 else s + a
 
+/-- Die enge Lesart zu § 3 Abs 3 Satz 2: Der Regionalausgleich der Mobilitätseingeschränkten wird nicht
+halbiert, der Sockelbetrag der Minderjährigen aber schon. -/
+def auszahlung2024Eng (e : Empfaenger) : Nat :=
+  if minderjaehrig 2024 e && e.mobilitaetseingeschraenkt then
+    sockel2024 / 2 + sockel2024 * ausgleichProzent e / 100
+  else auszahlung2024 e
+
 /-! ## Beispiele und Sätze -/
 
 /-- Erwachsene (geboren 1990), ohne Mobilitätseinschränkung, in Kategorie `k`. -/
@@ -145,12 +152,12 @@ theorem kat4_erwachsen : auszahlung2024 (erwachsen .kat4) = euro 290 := by decid
 /-- § 4 Abs 1 Z 2: Kategorie 2 ergibt 192,85 Euro (145 Euro und 33 Prozent davon). -/
 theorem kat2_erwachsen : auszahlung2024 (erwachsen .kat2) = 1928500 := by decide
 
-/-- Erwachsene: alle vier Kategorien ergeben ganze Cent. -/
+/-- Erwachsene ohne Mobilitätseinschränkung: alle vier Kategorien ergeben ganze Cent. -/
 theorem erwachsen_ganze_cent :
     [Kategorie.kat1, .kat2, .kat3, .kat4].all
       (fun k => auszahlung2024 (erwachsen k) % 100 == 0) = true := by decide
 
-/-- Kategorie aufsteigend: Eine höhere Kategorie erhält nie weniger (§ 4 Abs 1). -/
+/-- Erwachsene ohne Mobilitätseinschränkung: Eine höhere Kategorie erhält nie weniger (§ 4 Abs 1). -/
 theorem kategorie_monoton :
     auszahlung2024 (erwachsen .kat1) ≤ auszahlung2024 (erwachsen .kat2) ∧
     auszahlung2024 (erwachsen .kat2) ≤ auszahlung2024 (erwachsen .kat3) ∧
@@ -162,17 +169,18 @@ theorem minder_grenze :
     auszahlung2024 { kategorie := .kat4, geburtsjahr := 2006, mobilitaetseingeschraenkt := false } = euro 290 ∧
     auszahlung2024 (minderjaehrig17 .kat4) = euro 145 := by decide
 
-/-- Halbe Cent: Nur minderjährig in Kategorie 2 ergibt keinen ganzen Cent (96,425 Euro); die Rundung
-ist nicht geregelt. -/
+/-- Halbe Cent: Ohne Mobilitätseinschränkung ergibt nur minderjährig in Kategorie 2 keinen ganzen Cent
+(96,425 Euro); die Rundung ist nicht geregelt. -/
 theorem halbcent_nur_minderjaehrig_kategorie2 :
     auszahlung2024 (minderjaehrig17 .kat2) = 964250 ∧ auszahlung2024 (minderjaehrig17 .kat2) % 100 = 50 ∧
     [Kategorie.kat1, .kat3, .kat4].all
       (fun k => auszahlung2024 (minderjaehrig17 k) % 100 == 0) = true := by decide
 
-/-- § 3 Abs 3: Mobilitätseingeschränkt, 17 Jahre, Kategorie 1: Regionalausgleich 100 Prozent, keine
-Halbierung (Lesart, siehe Kopf): 290 Euro. -/
-theorem behindert_nicht_halbiert :
-    auszahlung2024 { kategorie := .kat1, geburtsjahr := 2007, mobilitaetseingeschraenkt := true } = euro 290 := by
+/-- Die beiden Lesarten zu § 3 Abs 3 Satz 2 am Beispiel: mobilitätseingeschränkt, 17 Jahre, Kategorie 1:
+290 Euro (weit) oder 217,50 Euro (eng). -/
+theorem lesarten_behindert_minderjaehrig :
+    auszahlung2024 { kategorie := .kat1, geburtsjahr := 2007, mobilitaetseingeschraenkt := true } = euro 290 ∧
+    auszahlung2024Eng { kategorie := .kat1, geburtsjahr := 2007, mobilitaetseingeschraenkt := true } = 2175000 := by
   decide
 
 end AustrianLawLean.KliBG.Hoehe

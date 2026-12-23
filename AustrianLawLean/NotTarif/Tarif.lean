@@ -27,8 +27,10 @@ Abgefragt: Oberster Gerichtshof, Rechtssätze mit der Norm „NTG“ (27 Treffer
 verweist auf § 4, § 11, § 18 oder § 26; die Treffer betreffen §§ 1, 2, 3, 5, 7, 8, 9, 12 und 13 NTG. Abgefragt
 außerdem: Entscheidungstexte mit dem Wort „Notariatstarif“ (ein Treffer, OGH 1 Ob 67/62, ECLI:AT:OGH0002:1962:0010OB00067.62.0314.000;
 er nennt die Norm nur als Grundlage eines Gebührenstreits und enthält keinen Rechtssatz zu den hier modellierten Stellen).
-Nicht abgefragt: Verwaltungsgerichte und Verfassungsgerichtshof. Ein Rechtssatz zu § 18 und den Anmerkungen ist damit
-nicht bekannt; die Befunde unten stützen sich allein auf den Wortlaut.
+Entscheidungstexte mit dem Suchwort ‚Notariatstarifgesetz‘ beim Verwaltungsgerichtshof (2 Treffer, nach den
+Normlisten Gerichts- und Grunderwerbsteuerrecht) und beim Verfassungsgerichtshof (1 Treffer, Umsatzsteuer),
+abgefragt am 23. Dezember 2026, nur nach Normliste eingeordnet. Ein Rechtssatz zu § 18 und den Anmerkungen ist
+damit nicht bekannt; die Befunde unten stützen sich allein auf den Wortlaut.
 
 ## Befunde
 

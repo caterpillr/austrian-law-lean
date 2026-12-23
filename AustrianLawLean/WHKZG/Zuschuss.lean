@@ -28,29 +28,31 @@ Einheit: Euro (ganzzahlig) und Tausendstel-Prozent (100 Prozent sind 100 000). E
 `Betrag × Anteil / 100 000` Euro; für 450 und 225 Millionen Euro ist das stets ganzzahlig, ohne Rundung.
 
 Lesarten:
-* **„jeweiligen Zuschusses“ (§ 1 Abs 4):** Gemeint ist der Zweckzuschuss des jeweiligen Landes nach § 1 Abs 1
-  (ohne den Zuschuss nach § 4a). Der Text nennt die Bezugsgröße nicht ausdrücklich; hier nicht entschieden, die
-  Kappung wird mit dem § 1 Abs 1-Betrag gerechnet.
+* **„jeweiligen Zuschusses“ (§ 1 Abs 4):** Der Text nennt die Bezugsgröße nicht. Das Modell nimmt in den
+  Beispielen den Zuschuss des Landes nach § 1 Abs 1 allein; dafür spricht, dass § 4a Abs 4 § 1 Abs 3, aber
+  nicht § 1 Abs 4 für anwendbar erklärt. Die Gegenlesart rechnet den Zuschuss nach § 4a mit
+  (`kappung_lesarten`). Die Funktion nimmt den Betrag als Eingabe.
 * **Voraussetzungen des § 1 Abs 3:** Die beiden Buchstaben sind Bedingungen der Gewährung. Ob die Länder sie
   erfüllen, ist eine Tatsache der Länder, nicht im Gesetz festgestellt: Eingabe, ohne Voreinstellung.
 
 ## Rechtsprechung
 
-Keine. `ris.py judikatur "WHKZG"` in den Rechtssätzen und in den Entscheidungstexten (Vfgh, mit dem Suchwort
-„Heizkostenzuschuss“): keine Treffer (Abfrage am 23. Dezember 2026).
+Abgefragt am 23. Dezember 2026: Entscheidungstexte mit den Suchworten ‚Heizkostenzuschussgesetz‘ (VfGH, ein
+Treffer) und ‚Wohnkostenzuschussgesetz‘ (BVwG, keiner).
+
+* VfGH 25. 6. 2024, G55/2024 (ECLI:AT:VFGH:2024:G55.2024): betrifft § 4 Abs 4 (nicht modelliert), wonach
+  Wohnkostenzuschüsse aus diesem Zweckzuschuss sinngemäß als Leistung nach § 7 Abs 5a
+  Sozialhilfe-Grundsatzgesetz gelten. Weil das Tiroler Mindestsicherungsgesetz solche Leistungen nicht von der
+  Anrechnung ausnahm, wurden Teile davon aufgehoben.
 
 ## Befunde
 
-* **Die Länderanteile ergeben genau 100 Prozent (`anteile_summe_100`):** Die neun Prozentsätze des § 2 sind
-  genau 100 000 Tausendstel-Prozent. Der Zweckzuschuss von 450 Millionen Euro wird damit vollständig verteilt
-  (`zuschuss_summe_450`).
-* **Wien erhält rund 96,6 Millionen Euro aus § 1 Abs 1 (`wien_2023`), Burgenland 14,9 Millionen (`burgenland_2023`).**
-  Die Zahlen sind genau, sie stehen so in der Rechnung, nicht gerundet.
-* **Zusammen mit § 4a ergeben beide Zuschüsse 675 Millionen Euro (`zusammen_675`):** Der Zuschuss nach § 4a kommt zu dem nach § 1 hinzu (225 Millionen Euro).
-* **Die Kappung von 5 Prozent ist eine Grenze mit Stelle (`kappung_grenze_wien`):** Für Wien sind 4 829 400 Euro
-  für Förderungen nach § 1 Abs 4 erlaubt, 4 829 401 Euro nicht.
-* **Die Gewährung hängt an zwei Bedingungen, die gemeinsam gelten (`zulaessig_beide_noetig`):** Fehlt eine
-  (Ausschluss der Bezieher oder Anrechnung als Einkommen), wird der Zuschuss nach dem Wortlaut nicht gewährt.
+* **Die Länderanteile ergeben genau 100 Prozent (`anteile_summe_100`)** und verteilen die 450 Millionen Euro
+  ohne Rest (`zuschuss_summe_450`).
+* **Wien erhält aus § 1 Abs 1 96 588 000 Euro (`wien_2023`), Burgenland 14 931 000 Euro
+  (`burgenland_2023`).**
+* **Mit § 4a kommen 225 Millionen Euro hinzu, zusammen 675 Millionen (`zusammen_675`).**
+* **Die Kappung von 5 Prozent hängt an der Bezugsgröße (`kappung_lesarten`).**
 
 **Annahmen:** (1) Die Beträge gelten für das Jahr 2023; die Verwendung bis 2024 und die Berichte nach § 3 Abs 2
 sind nicht Teil der Rechnung. (2) Die Länder erhalten die Zuschüsse nach § 3 Abs 1
@@ -58,18 +60,19 @@ spätestens 14 Tage nach Inkrafttreten; das gilt nach dem Wortlaut nur für den 
 
 ## Nicht modelliert
 
-* Die Beihilfen der Länder an natürliche Personen (Höhe, Antrag, Einkommensgrenzen): Landesrecht, keine
-  Bundesregel.
-* Steuer- und Pfändungsfreiheit der Zuschüsse (§ 4 Abs 1 bis 3) und der Rang als nicht anrechenbare Leistung
-  (§ 4 Abs 4, Verweis auf § 7 Abs 5a SHG): Verweis, keine eigene Rechnung.
-* Die Verwendung nicht verbrauchter Mittel (§ 4b) und die Überprüfung nach § 3 Abs 3 (Rückforderung).
-* Die Fassungen der §§ 1 Abs 2, 3 Abs 2 und 4b nach BGBl. I Nr. 168/2023 und 127/2024: nur die geltende
-  Fassung ist gelesen.
+* Die Beihilfen der Länder an natürliche Personen (Höhe, Antrag, Einkommensgrenzen): Landesrecht.
+* § 3 Abs 2 und 3 (Berichte, Überprüfung und Rückforderung), § 3a (Datenabfragen).
+* § 4: Befreiung von Einkommensteuer und Abgaben außer Umsatzsteuer (Abs 1), keine Berücksichtigung als
+  Einkommen bei bundesrechtlichen Ansprüchen (Abs 2), Pfändungsverbot (Abs 3), Einordnung der
+  Wohnkostenzuschüsse nach § 7 Abs 5a Sozialhilfe-Grundsatzgesetz (Abs 4).
+* §§ 4b (nicht verbrauchte Mittel), 4c (Verweisungen), 5 (Vollziehung), 6 (Inkrafttreten; die Änderungen durch
+  BGBl. I Nr. 32/2023, 168/2023 und 127/2024 traten jeweils mit Ablauf des Kundmachungstags in Kraft).
+* Frühere Fassungen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 1, 2, 4a WHKZG (Zweckzuschuss 2023 und Länderanteile) | `anteile_summe_100`, `kappung_grenze_wien`
+-- Modultabelle: §§ 1, 2, 4a WHKZG (Zweckzuschuss 2023 und Länderanteile) | `anteile_summe_100`, `kappung_lesarten`
 
 namespace AustrianLawLean.WHKZG.Zuschuss
 
@@ -147,11 +150,17 @@ theorem zusammen_675 :
 theorem kappung_grenze_wien :
     kappungEingehalten 4829400 96588000 = true ∧ kappungEingehalten 4829401 96588000 = false := by decide
 
-/-- § 1 Abs 3: Beide Voraussetzungen zusammen gewähren; fehlt eine, nicht. Beispiele für alle vier Fälle. -/
+/-- Ausgewiesen (entfaltet die Definition): § 1 Abs 3 verlangt beide Voraussetzungen. -/
 theorem zulaessig_beide_noetig :
     zweckzuschussZulaessig ⟨true, true⟩ = true ∧
     zweckzuschussZulaessig ⟨true, false⟩ = false ∧
     zweckzuschussZulaessig ⟨false, true⟩ = false ∧
     zweckzuschussZulaessig ⟨false, false⟩ = false := by decide
+
+/-- Die Lesarten zur Bezugsgröße der Kappung (§ 1 Abs 4) an Wien: 4 829 401 Euro sind nach dem Zuschuss nach
+§ 1 allein zu viel, unter Einrechnung des Zuschusses nach § 4a nicht. -/
+theorem kappung_lesarten :
+    kappungEingehalten 4829401 (zuschuss 450000000 .wien) = false ∧
+    kappungEingehalten 4829401 (zuschuss 450000000 .wien + zuschuss 225000000 .wien) = true := by decide
 
 end AustrianLawLean.WHKZG.Zuschuss
