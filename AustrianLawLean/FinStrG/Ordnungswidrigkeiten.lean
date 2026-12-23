@@ -26,13 +26,16 @@ Abfragen am 23. Dezember 2026 nach Norm: § 48 (VwGH 8 Treffer), §§ 48a, 48b, 
 * **VwGH 94/16/0230:** § 48 ist ein »Gefährdungsdelikt«, die Strafe »nicht vom Nachweis eines Schmuggels oder einer Verkürzung von Eingangsabgaben abhängig«.
 * **VwGH 2011/16/0080** (ständige Rechtsprechung): Bei § 49 Abs 1 lit a muss sich der Vorsatz nur auf die Versäumung des Zahlungstermins beziehen. Die Bekanntgabe der Höhe ist ein »Strafausschließungsgrund«; warum sie unterblieb, ist gleichgültig. **VwGH 2007/15/0165:** Zahlungsschwierigkeiten schließen den Vorsatz nicht aus.
 * **VwGH 2003/17/0249:** Zur Hinterziehung (§ 33) wird die Nichtzahlung erst durch eine zusätzliche Verletzung der Anzeige-, Offenlegungs- oder Wahrheitspflicht. **VwGH 2002/13/0222:** Liegt § 33 Abs 2 lit a vor, geht § 49 Abs 1 lit a darin auf.
-* **VwGH 2006/15/0308:** Wer vorsätzlich keine Steuererklärung abgibt, begeht als erfasster Steuerpflichtiger die Ordnungswidrigkeit nach § 51 Abs 1 lit a. **OGH RS0052748:** ebenso, solange keine Abgabe verkürzt ist.
+* **VwGH 2006/15/0308:** Wer vorsätzlich keine Steuererklärung abgibt, begeht als erfasster Steuerpflichtiger die Ordnungswidrigkeit nach § 51 Abs 1 lit a. **OGH RS0052748:** Die Nichtabgabe ist »grundsätzlich nur als Finanzordnungswidrigkeit« strafbar; bei zutreffender Schätzung ist eine vollendete Verkürzung »begrifflich ausgeschlossen«. Ein Versuch der Hinterziehung bleibt möglich: »Vorsatz, sich durch Nichtfatieren der Steuerpflicht überhaupt zu entziehen und darnach verspätete, wenn auch richtige bescheidmäßige Festlegung begründet Haftung wegen Versuchs.« (Beisatz T3, OGH RS0052748)
+  Ein von vornherein untauglicher Versuch ist das auch dann nicht, wenn der Täter mit einer Schätzung rechnet (T4). Wer nur eine verspätete, aber richtige Festsetzung will, hat keinen Verkürzungsvorsatz (T2), und die bloße Nichtabgabe »muß an sich noch nicht versuchte Abgabenhinterziehung begründen« (T6, OGH RS0052748). Siehe `Tatbestand.standBeiNichtabgabe` und `Versuch`.
 * **OGH RS0086783** und **RS0086784:** Volle Berauschung nach § 52 liegt nicht schon beim Wegfall von Hemmungen vor, sondern erst, wenn dem Täter die Einsichts- oder die Steuerungsfähigkeit fehlt.
 * **VwGH 2011/16/0073:** Das Lohnkonto gehört zu den Aufzeichnungen nach § 51 Abs 1 lit c.
 
 ## Befunde
 
-* **Die Lücke bei der manipulierten Kasse ist seit 2026 geschlossen** (`programm_und_buchfuehrung`): Bis dahin traten §§ 51 und 51a wörtlich beide zurück, wenn der andere erfüllt war.
+* **Manipulierte Kasse: Seit 2026 ist das Verhältnis von §§ 51 und 51a geregelt** (`programm_und_buchfuehrung`): § 51a geht vor. Bis Ende 2025 (`NOR40173953`, `NOR40173955`) sollte jede der beiden Bestimmungen nur gelten, „ohne hiedurch den Tatbestand eines anderen Finanzvergehens zu erfüllen“. Erfüllt eine Tat beide, ist das Ergebnis für diese Zeit `offen`.
+  **Lesart:** Eine Bestimmung kann nicht zugunsten einer zurücktreten, die selbst nicht angewendet wird. Eine der beiden bleibt also; es liegt nahe, dass das § 51a mit der höheren Strafe ist (bis 25 000 statt 5 000 Euro).
+  **Gegenlesart:** Nach dem Wortlaut treten beide zurück, die Tat ist nach §§ 51 und 51a nicht strafbar. Eine Entscheidung dazu ist nicht gefunden.
 * **Bargeld an der Grenze:** Wer es aus einfacher Unachtsamkeit nicht anmeldet, dem drohen bis 10 000 Euro; bei den Meldepflichten der §§ 49b bis 49e bleibt leichte Fahrlässigkeit straflos (`hoechststrafen_je_verstoss`).
 * **Keine Selbstanzeige beim länderbezogenen Bericht und bei gemeldeten Steuergestaltungen**; bei der Schenkungsmeldung und bei Zahlungsdienstleistern nur ein Jahr lang (`selbstanzeige_ordnungswidrigkeiten`).
 
@@ -50,6 +53,7 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.FinStrG.Ordnungswidrigkeiten
 
 open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung
 open Geltung (seit)
 open Strafrahmen (Delikt)
 open Tatbestand (Schuldform)
@@ -64,7 +68,7 @@ inductive Verstoss where
   | raumVeraendert
   /-- § 48 Abs 1 lit c: ein für den Zollverschluss zugelassenes Beförderungsmittel so verändert, dass die Voraussetzungen der Zulassung fehlen. -/
   | fahrzeugVeraendert
-  /-- § 48 Abs 1 lit d: ein Beförderungsmittel mit geheimen Räumen oder Zugängen entgegen den zollrechtlichen Vorschriften verwendet. -/
+  /-- § 48 Abs 1 lit d: ein Beförderungsmittel mit geheimen oder schwer zu entdeckenden Räumen oder Zugängen entgegen den zollrechtlichen Vorschriften verwendet. -/
   | geheimesVersteck
   /-- § 48a Abs 1 Z 1: unrichtige oder unvollständige Angaben oder Unterlagen im Verfahren zur Erteilung eines Präferenznachweises. -/
   | praeferenzErteilung
@@ -176,7 +180,7 @@ inductive Ergebnis where
   /-- Der Tatbestand ist erfüllt, tritt aber hinter ein anderes Finanzvergehen zurück. -/
   | verdraengt
   | keines
-  /-- Die Fassung an diesem Tag ist nicht hinterlegt. -/
+  /-- Die Fassung an diesem Tag ist nicht hinterlegt, oder das Verhältnis der §§ 51 und 51a ist nicht entschieden. -/
   | offen
   deriving DecidableEq, Repr
 
@@ -185,24 +189,29 @@ inductive Daneben where
   | keines
   /-- Eine Ordnungswidrigkeit nach § 51. -/
   | paragraph51
-  /-- Ein anderes, mit strengerer Strafe bedroht als die geprüfte Tat (`strenger`) oder nicht. -/
+  /-- Die Ordnungswidrigkeit nach § 51a (gibt es seit 2016). -/
+  | paragraph51a
+  /-- Ein anderes als §§ 51 und 51a, mit strengerer Strafe bedroht als die geprüfte Tat (`strenger`) oder nicht. -/
   | anderes (strenger : Bool)
   deriving DecidableEq, Repr
 
-/-- Nachrang: § 51 hinter jedem anderen Finanzvergehen, § 51a seit 2026 hinter jedem außer § 51 (davor auch hinter § 51), § 49a Abs 3 nur hinter einem strenger bedrohten. -/
-def nachrangig (recht : Datum) (v : Verstoss) (n : Daneben) : Bool :=
+/-- Tritt die Tat zurück? § 51 hinter jedem anderen Finanzvergehen, § 51a seit 2026 hinter jedem außer § 51, § 49a Abs 3 nur hinter einem strenger bedrohten (dazu gehört § 51a mit 25 000 Euro, nicht § 51). Bis Ende 2025 schlossen §§ 51 und 51a einander wechselseitig aus: `offen` (beide Lesarten im Kopf). -/
+def nachrangig (recht : Datum) (v : Verstoss) (n : Daneben) : Wertung :=
   match v with
-  | .offenlegung | .verwendung | .buchfuehrung | .sicherheitseinrichtung | .belege | .aufsicht | .gestellung | .barzahlung => match n with | .anderes _ => true | _ => false
-  | .programmverfaelschung => match n with | .anderes _ => true | .paragraph51 => !seit .zuschlag2026 recht | .keines => false
-  | .mitteilungAusland => match n with | .anderes strenger => strenger | _ => false
-  | _ => false
+  | .offenlegung | .verwendung | .buchfuehrung | .sicherheitseinrichtung | .belege | .aufsicht | .gestellung | .barzahlung => match n with | .anderes _ => .ja | .paragraph51a => if seit .zuschlag2026 recht then .ja else .offen | .paragraph51 | .keines => .nein
+  | .programmverfaelschung => match n with | .anderes _ => .ja | .paragraph51 => if seit .zuschlag2026 recht then .nein else .offen | .paragraph51a | .keines => .nein
+  | .mitteilungAusland => match n with | .anderes strenger => Wertung.ofBool strenger | .paragraph51a => .ja | .paragraph51 | .keines => .nein
+  | _ => .nein
 
 /-- §§ 48 bis 51b: das Ergebnis am Tag `recht`. -/
 def beurteile (recht : Datum) (v : Verstoss) (s : Schuldform) (n : Daneben) : Ergebnis :=
   if !seit (fassungAb v).1 recht then (if (fassungAb v).2 then .keines else .offen)
   else match delikt v s with
     | none => .keines
-    | some d => if nachrangig recht v n then .verdraengt else .vergehen d
+    | some d => match nachrangig recht v n with
+      | .ja => .verdraengt
+      | .nein => .vergehen d
+      | .offen => .offen
 
 /-- Höchststrafe in Cent bei einem Betrag von 100 000 Euro (nur für die wertabhängigen Taten von Bedeutung). -/
 def hoechstBeispiel (recht : Datum) (v : Verstoss) (s : Schuldform) : Option Nat :=
@@ -239,14 +248,16 @@ theorem ordnungswidrigkeiten_grenztage :
 /-- Der Nachrang in allen Kombinationen, heute. -/
 theorem nachrang_faelle :
     let r : Datum := ⟨2026, 6, 1⟩
-    nachrangig r .belege (.anderes false) = true ∧ nachrangig r .belege .keines = false ∧ nachrangig r .belege .paragraph51 = false ∧ nachrangig r .programmverfaelschung (.anderes false) = true ∧ nachrangig r .programmverfaelschung .paragraph51 = false ∧ nachrangig r .programmverfaelschung .keines = false ∧
-    nachrangig r .mitteilungAusland (.anderes true) = true ∧ nachrangig r .mitteilungAusland (.anderes false) = false ∧ nachrangig r .falscheBelege (.anderes true) = false ∧ beurteile r .belege .vorsatz (.anderes true) = .verdraengt := by
+    let n := fun v => ([.keines, .paragraph51, .paragraph51a, .anderes false, .anderes true] : List Daneben).map (nachrangig r v)
+    (([.offenlegung, .verwendung, .buchfuehrung, .sicherheitseinrichtung, .belege, .aufsicht, .gestellung, .barzahlung] : List Verstoss).all fun v => decide (n v = [.nein, .nein, .ja, .ja, .ja])) = true ∧
+    n .programmverfaelschung = [.nein, .nein, .nein, .ja, .ja] ∧ n .mitteilungAusland = [.nein, .nein, .ja, .nein, .ja] ∧ n .falscheBelege = [.nein, .nein, .nein, .nein, .nein] ∧ beurteile r .belege .vorsatz (.anderes true) = .verdraengt := by
   decide +kernel
 
-/-- **Befund:** Bis Ende 2025 traten §§ 51 und 51a dem Wortlaut nach beide hinter den jeweils anderen zurück. Wer die Kasse mit einem Programm verfälschte und damit auch § 51 erfüllte, fiel so gelesen durch beide Maschen. Seit 1. Jänner 2026 bleibt § 51a bestehen. -/
+/-- **Befund:** Wer die Kasse mit einem Programm verfälscht und damit auch § 51 erfüllt, wird seit 1. Jänner 2026 nur nach § 51a bestraft. Bis Ende 2025 ist das Verhältnis für beide Bestimmungen offen; gegenüber anderen Finanzvergehen traten schon damals beide zurück. -/
 theorem programm_und_buchfuehrung :
-    beurteile ⟨2025, 12, 31⟩ .programmverfaelschung .vorsatz .paragraph51 = .verdraengt ∧ beurteile ⟨2025, 12, 31⟩ .buchfuehrung .vorsatz (.anderes true) = .verdraengt ∧
-    beurteile ⟨2026, 1, 1⟩ .programmverfaelschung .vorsatz .paragraph51 = .vergehen .programmverfaelschung ∧ beurteile ⟨2026, 1, 1⟩ .buchfuehrung .vorsatz (.anderes true) = .verdraengt := by
+    beurteile ⟨2025, 12, 31⟩ .programmverfaelschung .vorsatz .paragraph51 = .offen ∧ beurteile ⟨2025, 12, 31⟩ .buchfuehrung .vorsatz .paragraph51a = .offen ∧
+    beurteile ⟨2026, 1, 1⟩ .programmverfaelschung .vorsatz .paragraph51 = .vergehen .programmverfaelschung ∧ beurteile ⟨2026, 1, 1⟩ .buchfuehrung .vorsatz .paragraph51a = .verdraengt ∧
+    beurteile ⟨2025, 12, 31⟩ .programmverfaelschung .vorsatz (.anderes true) = .verdraengt ∧ beurteile ⟨2025, 12, 31⟩ .buchfuehrung .vorsatz (.anderes false) = .verdraengt ∧ beurteile ⟨2025, 12, 31⟩ .programmverfaelschung .vorsatz .keines = .vergehen .programmverfaelschung := by
   decide +kernel
 
 /-- Dieselben Beträge wie in `BAO/AufzeichnungenUndKasse` (§§ 49d und 51a). -/

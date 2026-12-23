@@ -13,6 +13,10 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 43 `NOR402642
 
 Früher: Bis 22. Juli 2019 war bei §§ 45 und 46 Abs 3 jede Fahrlässigkeit strafbar (`NOR40123232`, `NOR40144877`). § 43 gilt seit 2011 (bis 19. Juli 2024 `NOR40123245`, mit Verweis auf das Tabaksteuergesetz 1995). Vor 2011 waren mehr Monopole geschützt (§ 44 `NOR12055228`): `offen`.
 
+## Materialien (Auslegungshilfe, keine Rechtsprechung)
+
+* **ErläutRV 523 BlgNR XXVIII. GP, Zu Z 3, 4, 5, 6, 7** (§ 43 ab 2027): Die Tatbestände knüpfen bislang nur an ‚Tabakwaren‘ an. ‚Zur Vermeidung von Strafbarkeitslücken soll der Tatbestand auf „tabakverwandte Produkte“ ausgeweitet werden, sodass auch deren verbotene Herstellung in gleicher Weise erfasst ist.‘
+
 ## Rechtsprechung
 
 Abfragen am 23. Dezember 2026 nach Norm: § 43 (VwGH 0 Treffer), § 44 (Justiz 16, VwGH 7), § 45 (VwGH 0), § 46 (Justiz 4, VwGH 3). Das Bundesfinanzgericht ist nicht durchsucht.
@@ -25,7 +29,9 @@ Abfragen am 23. Dezember 2026 nach Norm: § 43 (VwGH 0 Treffer), § 44 (Justiz 1
 
 * **Hehler und Händler zahlen dasselbe:** höchstens den Kleinverkaufspreis, bei grober Fahrlässigkeit die Hälfte, nie Freiheitsstrafe (`monopol_strafen`, `bemessungsgrundlage_beispiel`). Die Strafe wegen Schmuggels oder Abgabenhehlerei kommt dazu.
 * **Verbotene Herstellung ist auch leicht fahrlässig strafbar** (`tabakherstellung_faelle`), anders als die übrigen Monopolvergehen.
-* **Lücke ab 2027 bei tabakverwandten Produkten** (`produktErfasst`): Überschrift und Strafsatz des § 43 nennen sie, die Tathandlung in Abs 1 lautet aber weiter „Tabakwaren herstellt“. Das spricht gegen die Strafbarkeit, der übrige Text dafür; Rechtsprechung kann es dazu noch nicht geben. Ergebnis `offen`.
+* **§ 43 passt ab 2027 bei tabakverwandten Produkten nicht zusammen** (`produktErfasst`). Ergebnis `offen`.
+  **Lesart:** Ihre Herstellung ohne Bewilligung ist strafbar. Überschrift und Strafsatz nennen sie, und die Erläuterungen wollen genau diese Lücke schließen.
+  **Gegenlesart:** Sie ist nicht strafbar, weil die Tathandlung in Abs 1 weiter nur „Tabakwaren herstellt“ lautet und eine Strafe eine Tat verlangt, die das Gesetz nennt; die Absicht des Gesetzgebers ersetzt den Text nicht. Beispiel: Wer ohne Bewilligung gewerblich Nikotinbeutel herstellt, dem drohen nach der ersten Lesart bis 100 000 Euro, nach der zweiten nach § 43 nichts.
 
 ## Nicht modelliert
 
@@ -73,10 +79,10 @@ def produktErfasst (recht : Datum) : Produkt → Wertung
   | .tabakverwandt => if seit .tabakprodukte2027 recht then .offen else .nein
   | .anderes => .nein
 
-/-- § 43 Abs 1 und 4: Herstellen ohne Bewilligung; auch leichte Fahrlässigkeit ist strafbar. Vor 2011 nicht hinterlegt. -/
-def herstellung (recht : Datum) (p : Produkt) (gewerblich ohneBewilligung : Wertung) (schuld : Schuldform) : Ergebnis :=
+/-- § 43 Abs 1 und 4: Herstellen „im Steuergebiet“ ohne Bewilligung; auch leichte Fahrlässigkeit ist strafbar. Vor 2011 nicht hinterlegt. -/
+def herstellung (recht : Datum) (p : Produkt) (gewerblich imSteuergebiet ohneBewilligung : Wertung) (schuld : Schuldform) : Ergebnis :=
   if !seit .novelle2011 recht then .offen
-  else match Wertung.und (produktErfasst recht p) (Wertung.und gewerblich ohneBewilligung) with
+  else match Wertung.und (produktErfasst recht p) (Wertung.und (Wertung.und gewerblich imSteuergebiet) ohneBewilligung) with
     | .ja => if schuld.istVorsatz then .vorsaetzlich else .fahrlaessig
     | .nein => .keines
     | .offen => .offen
@@ -92,10 +98,10 @@ def vorbereitung (recht : Datum) (p : Produkt) (besitz vorsatz : Wertung) : Erge
 /-- Herstellung und Vorbereitung, alle Ausgänge und Grenztage. -/
 theorem tabakherstellung_faelle :
     let r : Datum := ⟨2026, 6, 1⟩
-    herstellung r .tabakware .ja .ja .vorsatz = .vorsaetzlich ∧ herstellung r .tabakware .ja .ja .leichtFahrlaessig = .fahrlaessig ∧ herstellung r .tabakware .nein .ja .vorsatz = .keines ∧ herstellung r .tabakware .ja .nein .vorsatz = .keines ∧
-    herstellung r .anderes .ja .ja .vorsatz = .keines ∧ vorbereitung r .tabakware .ja .ja = .vorsaetzlich ∧ vorbereitung r .tabakware .ja .nein = .keines ∧ vorbereitung r .tabakware .nein .ja = .keines ∧ vorbereitung r .tabakware .ja .offen = .offen ∧
-    herstellung ⟨2026, 12, 31⟩ .tabakverwandt .ja .ja .vorsatz = .keines ∧ herstellung ⟨2027, 1, 1⟩ .tabakverwandt .ja .ja .vorsatz = .offen ∧ vorbereitung ⟨2027, 1, 1⟩ .tabakverwandt .ja .ja = .offen ∧
-    herstellung ⟨2010, 12, 31⟩ .tabakware .ja .ja .vorsatz = .offen ∧ herstellung ⟨2011, 1, 1⟩ .tabakware .ja .ja .vorsatz = .vorsaetzlich ∧ vorbereitung ⟨2010, 12, 31⟩ .tabakware .ja .ja = .offen ∧ vorbereitung ⟨2011, 1, 1⟩ .tabakware .ja .ja = .vorsaetzlich := by
+    herstellung r .tabakware .ja .ja .ja .vorsatz = .vorsaetzlich ∧ herstellung r .tabakware .ja .ja .ja .leichtFahrlaessig = .fahrlaessig ∧ herstellung r .tabakware .nein .ja .ja .vorsatz = .keines ∧ herstellung r .tabakware .ja .nein .ja .vorsatz = .keines ∧ herstellung r .tabakware .ja .ja .nein .vorsatz = .keines ∧
+    herstellung r .anderes .ja .ja .ja .vorsatz = .keines ∧ vorbereitung r .tabakware .ja .ja = .vorsaetzlich ∧ vorbereitung r .tabakware .ja .nein = .keines ∧ vorbereitung r .tabakware .nein .ja = .keines ∧ vorbereitung r .tabakware .ja .offen = .offen ∧
+    herstellung ⟨2026, 12, 31⟩ .tabakverwandt .ja .ja .ja .vorsatz = .keines ∧ herstellung ⟨2027, 1, 1⟩ .tabakverwandt .ja .ja .ja .vorsatz = .offen ∧ vorbereitung ⟨2027, 1, 1⟩ .tabakverwandt .ja .ja = .offen ∧
+    herstellung ⟨2010, 12, 31⟩ .tabakware .ja .ja .ja .vorsatz = .offen ∧ herstellung ⟨2011, 1, 1⟩ .tabakware .ja .ja .ja .vorsatz = .vorsaetzlich ∧ vorbereitung ⟨2010, 12, 31⟩ .tabakware .ja .ja = .offen ∧ vorbereitung ⟨2011, 1, 1⟩ .tabakware .ja .ja = .vorsaetzlich := by
   decide +kernel
 
 /-! ## Eingriff in Monopolrechte (§§ 44, 45) -/
@@ -143,22 +149,23 @@ theorem bemessungsgrundlage_beispiel :
 
 /-! ## Monopolhehlerei (§ 46) -/
 
-/-- § 46 Abs 1, 3 und 4: Monopolhehlerei. `eingriffBegangen`: Hinsichtlich der Ware wurde in Monopolrechte eingegriffen; ob dieser Eingriff bestraft werden kann, ist gleichgültig (Abs 4) und deshalb keine Eingabe. -/
-def monopolhehlerei (recht : Datum) (eingriffBegangen : Wertung) (h : Hehlerhandlung) (schuld : Schuldform) : Ergebnis :=
+/-- § 46 Abs 1, 3 und 4: Monopolhehlerei. `eingriffBegangen`: Hinsichtlich der Ware wurde in Monopolrechte eingegriffen; ob dieser Eingriff bestraft werden kann, ist gleichgültig (Abs 4) und deshalb keine Eingabe. `anEingriffBeteiligt`: Wer am Eingriff selbst beteiligt war, etwa als erster Übernehmer, ist nicht Hehler (OGH RS0120331). -/
+def monopolhehlerei (recht : Datum) (eingriffBegangen anEingriffBeteiligt : Wertung) (h : Hehlerhandlung) (schuld : Schuldform) : Ergebnis :=
   if !seit .novelle2011 recht then .offen
   else if h = .anderes then .keines
   else if !schuld.istVorsatz && !(schuld = .grobFahrlaessig || !seit .umsatzsteuerbetrug2019 recht) then .keines
-  else match eingriffBegangen with
+  else match Wertung.und eingriffBegangen (Wertung.nicht anEingriffBeteiligt) with
     | .ja => if schuld.istVorsatz then .vorsaetzlich else .fahrlaessig
     | .nein => .keines
     | .offen => .offen
 
-/-- Jede Handlung einmal, die Schuldformen und die Grenztage. -/
+/-- Jede Handlung einmal, der Beteiligte am Eingriff, die Schuldformen und die Grenztage. -/
 theorem monopolhehlerei_faelle :
     let r : Datum := ⟨2026, 6, 1⟩
-    (([.gekauft, .zumPfandGenommen, .anSichGebracht, .verheimlicht, .verhandelt, .taeterUnterstuetzt] : List Hehlerhandlung).all fun h => monopolhehlerei r .ja h .vorsatz = .vorsaetzlich) = true ∧ monopolhehlerei r .ja .anderes .vorsatz = .keines ∧
-    monopolhehlerei r .nein .gekauft .vorsatz = .keines ∧ monopolhehlerei r .offen .gekauft .vorsatz = .offen ∧ monopolhehlerei r .ja .gekauft .grobFahrlaessig = .fahrlaessig ∧
-    monopolhehlerei ⟨2019, 7, 22⟩ .ja .gekauft .leichtFahrlaessig = .fahrlaessig ∧ monopolhehlerei ⟨2019, 7, 23⟩ .ja .gekauft .leichtFahrlaessig = .keines ∧ monopolhehlerei ⟨2010, 12, 31⟩ .ja .gekauft .vorsatz = .offen ∧ monopolhehlerei ⟨2011, 1, 1⟩ .ja .gekauft .vorsatz = .vorsaetzlich := by
+    (([.gekauft, .zumPfandGenommen, .anSichGebracht, .verheimlicht, .verhandelt, .taeterUnterstuetzt] : List Hehlerhandlung).all fun h => monopolhehlerei r .ja .nein h .vorsatz = .vorsaetzlich) = true ∧ monopolhehlerei r .ja .nein .anderes .vorsatz = .keines ∧
+    monopolhehlerei r .nein .nein .gekauft .vorsatz = .keines ∧ monopolhehlerei r .offen .nein .gekauft .vorsatz = .offen ∧ monopolhehlerei r .ja .nein .gekauft .grobFahrlaessig = .fahrlaessig ∧
+    monopolhehlerei ⟨2019, 7, 22⟩ .ja .nein .gekauft .leichtFahrlaessig = .fahrlaessig ∧ monopolhehlerei ⟨2019, 7, 23⟩ .ja .nein .gekauft .leichtFahrlaessig = .keines ∧ monopolhehlerei ⟨2010, 12, 31⟩ .ja .nein .gekauft .vorsatz = .offen ∧ monopolhehlerei ⟨2011, 1, 1⟩ .ja .nein .gekauft .vorsatz = .vorsaetzlich ∧
+    monopolhehlerei r .ja .ja .gekauft .vorsatz = .keines ∧ monopolhehlerei r .ja .offen .gekauft .vorsatz = .offen := by
   decide +kernel
 
 /-! ## Strafrahmen -/

@@ -7,7 +7,7 @@ import AustrianLawLean.FinStrG.Strafrahmen
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 35 `NOR40264217`, ab 1. Jänner 2027 `NOR40279948`; § 36 `NOR40173951`, § 37 `NOR40216015`.
 
 * **§ 35 Abs 1:** Schmuggel begeht, wer „a) eingangsabgabepflichtige Waren vorsätzlich vorschriftswidrig in das Zollgebiet der Union verbringt oder der zollamtlichen Überwachung entzieht oder b) ausgangsabgabepflichtige Waren vorsätzlich vorschriftswidrig aus dem Zollgebiet der Union verbringt.“
-* **§ 35 Abs 2:** Hinterziehung begeht, wer, „ohne den Tatbestand des Abs. 1 zu erfüllen, vorsätzlich unter Verletzung einer zollrechtlichen Anzeige-, Offenlegungs- oder Wahrheitspflicht eine Verkürzung von Eingangs- oder Ausgangsabgaben bewirkt.“ Ab 1. Jänner 2027 auch, wer auf diese Weise „§ 26 Abs. 3 Z 2 des Umsatzsteuergesetzes 1994 zu Unrecht in Anspruch nimmt“.
+* **§ 35 Abs 2:** Hinterziehung begeht, wer, „ohne den Tatbestand des Abs. 1 zu erfüllen, vorsätzlich unter Verletzung einer zollrechtlichen Anzeige-, Offenlegungs- oder Wahrheitspflicht eine Verkürzung von Eingangs- oder Ausgangsabgaben bewirkt.“ Ab 1. Jänner 2027 auch, wer auf diese Weise „§ 26 Abs. 3 Z 2 des Umsatzsteuergesetzes 1994 zu Unrecht in Anspruch nimmt“. Dazu: „Die unrechtmäßige Inanspruchnahme des § 26 Abs. 3 Z 2 des Umsatzsteuergesetzes 1994 gilt als bewirkt, wenn dem Zollschuldner der festgesetzte Eingangsabgabenbetrag mitgeteilt wird.“
 * **§ 35 Abs 3:** ebenso, wer die Verkürzung „dadurch bewirkt, daß er eingangs- oder ausgangsabgabepflichtige Waren vorschriftswidrig im Zollgebiet der Union befördert, veredelt, lagert, vorübergehend verwahrt, verwendet oder verwertet, und es unterläßt, dies dem Zollamt vorher anzuzeigen“.
 * **§ 35 Abs 4:** „Der Geldstrafe ist an Stelle des Regelzollsatzes der Präferenzzollsatz zugrunde zu legen, wenn der Beschuldigte nachweist, daß die Voraussetzungen für dessen Inanspruchnahme gegeben waren. Neben der Geldstrafe ist nach Maßgabe des § 15 auf Freiheitsstrafe bis zu zwei Jahren, übersteigt der strafbestimmende Wertbetrag 100 000 Euro, auf Freiheitsstrafe bis zu vier Jahren zu erkennen.“
 * **§ 35 Abs 5:** Umsatz- und Verbrauchsteuern zählen mit den Beträgen, „die bei Entstehung der Steuerschuld im Inland anzusetzen wären, es sei denn, der Beschuldigte weist deren Höhe durch einen rechtskräftigen Bescheid des zur Abgabenerhebung zuständigen anderen Mitgliedstaates der Europäischen Union nach. In den Fällen des Abs. 1 gelten die Eingangsabgaben für Zwecke der Berechnung des strafbestimmenden Wertbetrages jedenfalls als im Inland entstanden.“
@@ -17,6 +17,11 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 35 `NOR402642
 
 Früher: §§ 35 und 36 sind ab 1. Mai 2016 umgesetzt (`NOR40178604`, `NOR40216014`); davor lautete § 35 Abs 1 und 3 anders (`NOR40123220`): `offen`. Abs 5 gibt es seit 2011, den Satz zum Schmuggel seit 20. Juli 2024. § 37 ist ab 2011 umgesetzt; bis 22. Juli 2019 war
 jede Fahrlässigkeit strafbar (`NOR40123222`).
+
+## Materialien (Auslegungshilfe, keine Rechtsprechung)
+
+* **ErläutRV 523 BlgNR XXVIII. GP, Zu Z 2 (§ 35 Abs. 2 FinStrG)**, zur Fassung ab 2027: Bei den beschriebenen Betrugsmustern werde die Einfuhrumsatzsteuer letztlich nie entrichtet. ‚Diese Vorgehensweisen sollen aus Gründen der Klarstellung explizit in den Straftatbestand des Schmuggels und der Hinterziehung von Eingangs- oder Ausgangsabgaben aufgenommen werden.‘
+* **ErläutRV 2598 BlgNR XXVII. GP, Zu Z 4 (§ 35 Abs. 5)**, zum Satz seit 20. Juli 2024: Er soll Bedenken ausräumen, die aus der Rechtsprechung ‚zur Entstehung der Einfuhrumsatzsteuer bei Verstößen gegen das Zollrecht entstanden sind‘ (EuGH C-230/08): Wird der Amtsplatz nicht verlassen, entsteht sie nicht, soll aber beim Schmuggel trotzdem zum Wertbetrag zählen. Zum Bescheid eines anderen Mitgliedstaates sagen die Erläuterungen nichts.
 
 ## Rechtsprechung
 
@@ -34,8 +39,11 @@ Abfragen am 23. Dezember 2026 nach Norm: § 35 (Justiz 172, VwGH 227 Treffer, je
 ## Befunde
 
 * **Schmuggel braucht keinen Schaden** (`schmuggel_ohne_verkuerzung`). Bei der Zollhinterziehung ist die Verkürzung dagegen Voraussetzung.
-* **Ab 2027 genügt die missbrauchte Einfuhrumsatzsteuer** (`zollvergehen_grenztage`): Wer die Einfuhrumsatzsteuer zu Unrecht über das Finanzamt laufen lässt und dabei eine Zollpflicht verletzt, begeht eine Hinterziehung, auch wenn keine Verkürzung bewirkt ist.
-* **Beim Schmuggel ist der Nachweis der ausländischen Steuer seit 2024 zweifelhaft** (`wertbetrag_eingangsabgaben`): Abs 5 Satz 2 lässt die Abgaben „jedenfalls als im Inland entstanden“ gelten. Ob der Bescheid nach Satz 1 dann noch hilft, sagt das Gesetz nicht; das Ergebnis ist `none`.
+* **Ab 2027 genügt die missbrauchte Einfuhrumsatzsteuer** (`zollvergehen_grenztage`): Wer die Einfuhrumsatzsteuer zu Unrecht über das Finanzamt laufen lässt und dabei eine Zollpflicht verletzt, begeht eine Hinterziehung, auch wenn keine Verkürzung bewirkt ist. Vollendet ist sie, sobald dem Zollschuldner der festgesetzte Betrag mitgeteilt wird; davor kommt bei Vorsatz ein Versuch in Betracht (`Versuch`).
+  Bis Ende 2026 kommt es darauf an, ob eine Verkürzung bewirkt ist (Eingabe `verkuerzt`). Dass der Gesetzgeber die Ergänzung als Klarstellung versteht, spricht dafür, dass solche Fälle auch vorher erfasst sein können; `keines` gilt nur, wenn keine Verkürzung vorliegt.
+* **Beim Schmuggel ist der Nachweis der ausländischen Steuer seit 2024 zweifelhaft** (`wertbetrag_eingangsabgaben`): Abs 5 Satz 2 lässt die Abgaben „jedenfalls als im Inland entstanden“ gelten. Ob der Bescheid nach Satz 1 dann noch hilft, ist nicht entschieden; das Ergebnis ist `none`.
+  **Lesart:** Satz 1 regelt die Höhe, Satz 2 nur das Entstehen. Der Bescheid hilft weiter; dafür spricht der Zweck, den die Erläuterungen nennen. Im Beispiel zählen 2 500 Euro laut Bescheid.
+  **Gegenlesart:** Gilt die Abgabe „jedenfalls“ als im Inland entstanden, ist ihre Höhe die inländische, und für den Nachweis bleibt kein Raum. Im Beispiel zählen 3 000 Euro.
 
 ## Nicht modelliert
 
@@ -80,21 +88,23 @@ structure Zollfall where
   verkuerzt : Wertung
   /-- Abs 2 lit b in der Fassung ab 2027: § 26 Abs 3 Z 2 UStG 1994 (Einfuhrumsatzsteuer über das Finanzamt) zu Unrecht in Anspruch genommen. -/
   einfuhrumsatzsteuerZuUnrecht : Wertung
+  /-- Abs 2 letzter Satz in der Fassung ab 2027: Dem Zollschuldner wurde der festgesetzte Eingangsabgabenbetrag mitgeteilt. Erst damit gilt die unrechtmäßige Inanspruchnahme als bewirkt. -/
+  eingangsabgabenMitgeteilt : Wertung
   schuld : Schuldform
   deriving DecidableEq, Repr
 
 /-- Musterfall: Eingangsabgabepflichtige Ware wird vorsätzlich am Zoll vorbei eingeführt; eine unrichtige Erklärung gibt es nicht. -/
 def musterSchmuggel : Zollfall :=
   { eingangsabgabepflichtig := .ja, ausgangsabgabepflichtig := .nein, eingefuehrt := .ja, entzogen := .nein, ausgefuehrt := .nein, pflichtverletzung := .nein, vorschriftswidrigBehandelt := .nein, vorherAngezeigt := false, verkuerzt := .nein,
-    einfuhrumsatzsteuerZuUnrecht := .nein, schuld := .vorsatz }
+    einfuhrumsatzsteuerZuUnrecht := .nein, eingangsabgabenMitgeteilt := .nein, schuld := .vorsatz }
 
 /-- § 35 Abs 1: Ist die Tathandlung des Schmuggels gesetzt? Auf eine Verkürzung kommt es nicht an (OGH RS0132859). -/
 def schmuggelhandlung (f : Zollfall) : Wertung :=
   Wertung.oder (Wertung.und f.eingangsabgabepflichtig (Wertung.oder f.eingefuehrt f.entzogen)) (Wertung.und f.ausgangsabgabepflichtig f.ausgefuehrt)
 
-/-- § 35 Abs 2: Hinterziehung unter Verletzung einer zollrechtlichen Pflicht; ab 2027 auch durch die unrechtmäßige Inanspruchnahme des § 26 Abs 3 Z 2 UStG. -/
+/-- § 35 Abs 2: Hinterziehung unter Verletzung einer zollrechtlichen Pflicht; ab 2027 auch durch die unrechtmäßige Inanspruchnahme des § 26 Abs 3 Z 2 UStG, sobald der festgesetzte Betrag mitgeteilt ist. -/
 def erklaerungshandlung (recht : Datum) (f : Zollfall) : Wertung :=
-  Wertung.und f.pflichtverletzung (Wertung.oder f.verkuerzt (if seit .tabakprodukte2027 recht then f.einfuhrumsatzsteuerZuUnrecht else .nein))
+  Wertung.und f.pflichtverletzung (Wertung.oder f.verkuerzt (if seit .tabakprodukte2027 recht then Wertung.und f.einfuhrumsatzsteuerZuUnrecht f.eingangsabgabenMitgeteilt else .nein))
 
 /-- § 35 Abs 3: Hinterziehung durch vorschriftswidrigen Umgang mit der Ware ohne vorherige Anzeige. -/
 def behandlungshandlung (f : Zollfall) : Wertung :=
@@ -110,7 +120,7 @@ inductive Zollvergehen where
   | verzollungsumgehung
   /-- § 36 Abs 2. -/
   | grobFahrlaessigeVerkuerzung
-  /-- Weder § 35 noch § 36; andere Tatbestände (§§ 33, 48 ff) bleiben zu prüfen. -/
+  /-- Keine vollendete Tat nach § 35 oder § 36. Ein Versuch (`Versuch`) und andere Tatbestände (§§ 33, 48 ff) bleiben zu prüfen. -/
   | keines
   /-- Nicht entschieden, oder die Fassung vor dem 1. Mai 2016 ist nicht hinterlegt. -/
   | offen
@@ -148,11 +158,12 @@ theorem zollvergehen_schuldformen :
     zollvergehen r { falsch with schuld := .grobFahrlaessig } = .grobFahrlaessigeVerkuerzung ∧ zollvergehen r { falsch with schuld := .leichtFahrlaessig } = .keines := by
   decide +kernel
 
-/-- Grenztage: Die Fassung gilt seit 1. Mai 2016, der neue Fall der Einfuhrumsatzsteuer ab 1. Jänner 2027. -/
+/-- Grenztage: Die Fassung gilt seit 1. Mai 2016, der neue Fall der Einfuhrumsatzsteuer ab 1. Jänner 2027, und zwar erst mit der Mitteilung des festgesetzten Betrags. -/
 theorem zollvergehen_grenztage :
-    let eust : Zollfall := { musterSchmuggel with eingefuehrt := .nein, pflichtverletzung := .ja, einfuhrumsatzsteuerZuUnrecht := .ja }
+    let eust : Zollfall := { musterSchmuggel with eingefuehrt := .nein, pflichtverletzung := .ja, einfuhrumsatzsteuerZuUnrecht := .ja, eingangsabgabenMitgeteilt := .ja }
     zollvergehen ⟨2016, 4, 30⟩ musterSchmuggel = .offen ∧ zollvergehen ⟨2016, 5, 1⟩ musterSchmuggel = .schmuggel ∧ zollvergehen ⟨2026, 12, 31⟩ eust = .keines ∧ zollvergehen ⟨2027, 1, 1⟩ eust = .hinterziehung ∧
-    zollvergehen ⟨2027, 1, 1⟩ { eust with pflichtverletzung := .nein } = .keines := by
+    zollvergehen ⟨2027, 1, 1⟩ { eust with pflichtverletzung := .nein } = .keines ∧ zollvergehen ⟨2027, 1, 1⟩ { eust with eingangsabgabenMitgeteilt := .nein } = .keines ∧ zollvergehen ⟨2027, 1, 1⟩ { eust with einfuhrumsatzsteuerZuUnrecht := .nein } = .keines ∧
+    zollvergehen ⟨2026, 12, 31⟩ { eust with verkuerzt := .ja } = .hinterziehung := by
   decide +kernel
 
 /-- **Befund (OGH RS0132859):** Schmuggel braucht keine Verkürzung: Ob eine bewirkt ist, ändert am Schmuggel nichts. -/
@@ -180,7 +191,7 @@ theorem schmuggel_strafen :
 def zollFuerStrafe (regelzollCent praeferenzzollCent : Nat) (voraussetzungenNachgewiesen : Bool) : Nat := if voraussetzungenNachgewiesen then praeferenzzollCent else regelzollCent
 
 /-- § 35 Abs 5 (auch für §§ 36, 37): Umsatz- und Verbrauchsteuern im Wertbetrag, in Cent. `inlandCent` ist der Betrag, der bei Entstehung der Steuerschuld im Inland anzusetzen wäre, `bescheidCent` ein durch rechtskräftigen Bescheid des zuständigen anderen
-    Mitgliedstaates nachgewiesener Betrag. Seit 20. Juli 2024 gelten die Eingangsabgaben in den Fällen des Abs 1 „jedenfalls als im Inland entstanden“ (`abs1`); ob der Nachweis dann noch hilft, ist nicht entschieden: `none`. Vor 2011 gab es Abs 5 nicht: `none`. -/
+    Mitgliedstaates nachgewiesener Betrag. Seit 20. Juli 2024 gelten die Eingangsabgaben in den Fällen des Abs 1 „jedenfalls als im Inland entstanden“ (`abs1`); ob der Nachweis dann noch hilft, ist nicht entschieden: `none` (beide Lesarten im Kopf). Ob auch die Verzollungsumgehung (§ 36 Abs 1) und die Hehlerei an Schmuggelware (§ 37) „Fälle des Abs. 1“ sind, sagt das Gesetz nicht; wer das bejaht, setzt `abs1` auf `true`. Vor 2011 gab es Abs 5 nicht: `none`. -/
 def steuernImWertbetrag (recht : Datum) (abs1 : Bool) (inlandCent : Nat) (bescheidCent : Option Nat) : Option Nat :=
   if !seit .novelle2011 recht then none
   else match bescheidCent with
@@ -229,16 +240,14 @@ structure Hehlereifall where
   vortat : Vortat
   /-- Alle Merkmale der Vortat sind erfüllt und sie ist vollendet (VwGH 87/16/0090). -/
   vortatErfuellt : Wertung
-  /-- Abs 5: Kann der Vortäter bestraft werden? Darauf kommt es nicht an (`vortaeter_straflos_egal`). -/
-  vortaeterStrafbar : Bool
   /-- Der Hehler war an der Vortat selbst beteiligt (§ 11). -/
   anVortatBeteiligt : Wertung
   handlung : Hehlerhandlung
   schuld : Schuldform
   deriving DecidableEq, Repr
 
-/-- Musterfall: Jemand kauft wissentlich geschmuggelte Ware, der Schmuggler ist nicht mehr zu belangen. -/
-def musterKauf : Hehlereifall := { vortat := .schmuggel, vortatErfuellt := .ja, vortaeterStrafbar := false, anVortatBeteiligt := .nein, handlung := .gekauft, schuld := .wissentlich }
+/-- Musterfall: Jemand kauft wissentlich geschmuggelte Ware. -/
+def musterKauf : Hehlereifall := { vortat := .schmuggel, vortatErfuellt := .ja, anVortatBeteiligt := .nein, handlung := .gekauft, schuld := .wissentlich }
 
 /-- Ergebnis nach § 37. -/
 inductive Hehlerei where
@@ -251,7 +260,7 @@ inductive Hehlerei where
   | offen
   deriving DecidableEq, Repr
 
-/-- § 37 Abs 1, 3 und 5: Liegt Abgabenhehlerei vor? `recht` ist der Tag, dessen Fassung gilt. Wer an der Vortat beteiligt war, kann nicht ihr Hehler sein (OGH RS0086489). -/
+/-- § 37 Abs 1, 3 und 5: Liegt Abgabenhehlerei vor? `recht` ist der Tag, dessen Fassung gilt. Wer an der Vortat beteiligt war, kann nicht ihr Hehler sein (OGH RS0086489). Ob der Vortäter bestraft werden kann, ist gleichgültig (Abs 5) und deshalb keine Eingabe. -/
 def hehlerei (recht : Datum) (f : Hehlereifall) : Hehlerei :=
   if !seit .novelle2011 recht then .offen
   else if f.vortat = .andere || f.handlung = .anderes then .keine
@@ -276,9 +285,6 @@ theorem hehlerei_grenztage :
     hehlerei ⟨2019, 7, 22⟩ leicht = .fahrlaessig ∧ hehlerei ⟨2019, 7, 23⟩ leicht = .keine ∧ hehlerei ⟨2019, 7, 23⟩ { leicht with schuld := .grobFahrlaessig } = .fahrlaessig ∧
     hehlerei ⟨2010, 12, 31⟩ musterKauf = .offen ∧ hehlerei ⟨2011, 1, 1⟩ musterKauf = .vorsaetzlich := by
   decide +kernel
-
-/-- Ausgewiesen (§ 37 Abs 5): Ob der Vortäter bestraft werden kann, ändert nichts. -/
-theorem vortaeter_straflos_egal (r : Datum) (f : Hehlereifall) (b : Bool) : hehlerei r { f with vortaeterStrafbar := b } = hehlerei r f := rfl
 
 /-- Das Delikt mit dem heutigen Strafrahmen, für den Verkürzungsbetrag der verhehlten Sachen. -/
 def Hehlerei.delikt (wertCent : Nat) : Hehlerei → Option Delikt

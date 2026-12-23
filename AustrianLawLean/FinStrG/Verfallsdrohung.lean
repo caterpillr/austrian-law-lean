@@ -20,8 +20,11 @@ Abfragen wie in `Verfall` und `Eingangsabgaben`.
 
 ## Befunde
 
-* **Ohne Vorsatz kein Verfall** (`kein_verfall_bei_fahrlaessigkeit`): Wer Ware nur grob fahrlässig am Zoll vorbeibringt, zahlt Strafe und Abgaben, behält aber die Ware, soweit es um diese Strafe geht. Auch nicht angemeldetes Bargeld (§ 48b) verfällt nach dem Finanzstrafgesetz nicht.
+* **Bei fahrlässig begangenen Finanzvergehen kein Verfall** (`kein_verfall_bei_fahrlaessigkeit`), ausgenommen die Berauschung: § 52 erfasst auch, wer sich fahrlässig berauscht, und der Verfall richtet sich dann nach der Tat im Rausch. Wer Ware nur grob fahrlässig am Zoll vorbeibringt, zahlt Strafe und Abgaben, behält aber die Ware, soweit es um diese Strafe geht. Auch nicht angemeldetes Bargeld (§ 48b) verfällt nach dem Finanzstrafgesetz nicht.
 * **Das Auto des Einzelschmugglers** (`auto_nur_bei_bande`): Verbirgt jemand Ware an unüblicher Stelle im eigenen Wagen, verfällt der Wagen nur bei Bande, Waffe oder Abgabenbetrug. Anders ein Wagen mit eigens gebautem Versteck: Er unterliegt schon beim einfachen Schmuggel dem Verfall (§ 17 Abs 2 lit b).
+
+**Lesart:** Bei §§ 38a und 39 verfällt das Beförderungsmittel nur, wenn schon die Grundtat den Verfall androht. „Der Verfall umfasst auch“ setzt voraus, dass es einen Verfall gibt.
+**Gegenlesart:** Der Halbsatz ordnet den Verfall des Beförderungsmittels selbständig an, auch bei einer Bande, die Einkommensteuer hinterzieht. Der Unterschied zeigt sich nur bei der Hinterziehung von Abgaben, die keine Verbrauchsteuern sind. Eine Entscheidung dazu ist nicht gefunden.
 
 ## Nicht modelliert
 
@@ -53,7 +56,7 @@ def grunddrohung (g : Grundtat) (verbrauchsteuer : Bool) (x : Gegenstand) : Bool
   | .schmuggel | .eingangsabgaben | .hehlerei => immer x
   | .andere => false
 
-/-- §§ 38a Abs 2, 39 Abs 3: Drohung der Grundtat, dazu das Beförderungsmittel, wenn die Grundtat überhaupt den Verfall androht. -/
+/-- §§ 38a Abs 2, 39 Abs 3: Drohung der Grundtat, dazu das Beförderungsmittel, wenn die Grundtat überhaupt den Verfall androht (Lesart, siehe Kopf). -/
 def mitBefoerderung (g : Grundtat) (verbrauchsteuer : Bool) (x : Gegenstand) : Bool := grunddrohung g verbrauchsteuer x || (grunddrohung g verbrauchsteuer .sache && decide (x = .befoerderungsmittel))
 
 /-- Droht das Gesetz für dieses Finanzvergehen den Verfall dieser Art von Gegenstand an (Eingabe `angedroht` in `Verfall`)? Bei §§ 38a und 39 kommt es auf die Grundtat `g` an. Der Satz über den Verfall ist dort Schlusssatz des Absatzes und gilt vor Gericht und Behörde. -/
@@ -81,11 +84,12 @@ theorem drohung_je_vergehen :
     f (.bandeOderGewalt false) .andere true = [] ∧ f (.bandeOderGewalt true) .schmuggel false = [.sache, .mitVorrichtung, .befoerderungsmittel] := by
   decide
 
-/-- **Befund:** Bei Fahrlässigkeit verfällt nichts, ebenso wenig bei den Finanzordnungswidrigkeiten, beim Umsatzsteuerbetrug und bei §§ 48 bis 48b. -/
+/-- **Befund:** Bei den fahrlässig begangenen Vergehen verfällt nichts, ebenso wenig bei den Finanzordnungswidrigkeiten (§§ 49 bis 51b), beim Umsatzsteuerbetrug und bei §§ 48 bis 48b. Zu § 52 siehe Kopf. -/
 theorem kein_verfall_bei_fahrlaessigkeit (g : Grundtat) (v : Bool) (x : Gegenstand) :
     drohung .grobFahrlaessigeEingangsabgaben g v x = false ∧ drohung .grobFahrlaessigeAbgabenhehlerei g v x = false ∧ drohung .grobFahrlaessigeVerkuerzung g v x = false ∧ drohung .grobFahrlaessigerMonopoleingriff g v x = false ∧
-    drohung (.monopolhehlerei false) g v x = false ∧ drohung (.tabakherstellung false) g v x = false ∧ drohung .umsatzsteuerbetrug g v x = false ∧ drohung (.barmittel true) g v x = false ∧ drohung (.verschlusssicherheit true) g v x = false :=
-  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+    drohung (.monopolhehlerei false) g v x = false ∧ drohung (.tabakherstellung false) g v x = false ∧ drohung .umsatzsteuerbetrug g v x = false ∧ (∀ b, drohung (.barmittel b) g v x = false ∧ drohung (.verschlusssicherheit b) g v x = false ∧ drohung (.praeferenznachweis b) g v x = false ∧ drohung (.meldepflicht b) g v x = false) ∧
+    (([.finanzordnungswidrigkeit49, .schenkungsmeldung, .mitteilungAusland, .zahlungserleichterung, .finanzordnungswidrigkeit51, .programmverfaelschung, .falscheBelege] : List Delikt).any fun d => drohung d g v x) = false :=
+  ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, fun _ => ⟨rfl, rfl, rfl, rfl⟩, rfl⟩
 
 /-- **Befund:** Das eigene Auto, in dem der Schmuggler Ware an unüblicher Stelle verbirgt, verfällt beim einfachen Schmuggel nicht, wohl aber, wenn eine Bande schmuggelt. -/
 theorem auto_nur_bei_bande :

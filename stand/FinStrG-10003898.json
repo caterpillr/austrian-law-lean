@@ -261,6 +261,7 @@
         "AustrianLawLean/FinStrG/FruehereStrafen.lean"
       ],
       "historisch": [
+        "NOR40123224",
         "NOR40143683",
         "NOR40173952"
       ]
@@ -1088,6 +1089,9 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/FinStrG/Qualifikation.lean"
+      ],
+      "historisch": [
+        "NOR12054020"
       ]
     },
     {

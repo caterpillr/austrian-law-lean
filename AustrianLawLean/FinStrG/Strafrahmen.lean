@@ -405,7 +405,7 @@ theorem zusammentreffen_nie_unter_einzelnem (ds : List (Bool × Nat)) (h : Nat) 
     bis 48 Monate (§ 33 Abs 5), Abgabenbetrug bis 60 Monate, über 500 000 Euro bis 120 Monate (§ 39 Abs 3);
     der Spruchsenat wegen des Wertbetrags höchstens 3 Monate (§ 15 Abs 3), und zwar nur bei den
     Delikten, die eine Freiheitsstrafe androhen. §§ 35 Abs 4 und 37 Abs 2: zwei Jahre, bei einem Wertbetrag über 100 000 Euro vier; § 38a Abs 2: vor Gericht
-    fünf Jahre, sonst drei Monate; § 40 Abs 2: zehn Jahre. `none`: keine Freiheitsstrafe möglich. -/
+    fünf Jahre (lit a), sonst drei Monate (lit b), auch wenn das Gericht nur wegen des Zusammenhangs entscheidet; § 40 Abs 2: zehn Jahre. `none`: keine Freiheitsstrafe möglich. -/
 def freiheitsstrafeHoechstMonate (d : Delikt) (o : Organ) : Option Nat :=
   match d, o with
   | .hinterziehung, .gericht => some 48
@@ -413,7 +413,7 @@ def freiheitsstrafeHoechstMonate (d : Delikt) (o : Organ) : Option Nat :=
   | .abgabenbetrug false, .gericht => some 60
   | .abgabenbetrug true, .gericht => some 120
   | .eingangsabgaben ueber, .gericht | .abgabenhehlerei ueber, .gericht => some (if ueber then 48 else 24)
-  | .eingangsabgaben _, .spruchsenatWertbetrag | .abgabenhehlerei _, .spruchsenatWertbetrag | .bandeOderGewalt false, .spruchsenatWertbetrag => some 3
+  | .eingangsabgaben _, .spruchsenatWertbetrag | .abgabenhehlerei _, .spruchsenatWertbetrag | .bandeOderGewalt false, .spruchsenatWertbetrag | .bandeOderGewalt false, .gericht => some 3
   | .bandeOderGewalt true, .gericht => some 60
   | .umsatzsteuerbetrug, .gericht => some 120
   | _, _ => none
@@ -557,7 +557,7 @@ theorem freiheitsstrafen_besonderer_teil :
     freiheitsstrafeHoechstMonate (.eingangsabgaben false) .gericht = some (2 * 12) ∧ freiheitsstrafeHoechstMonate (.eingangsabgaben true) .gericht = some (4 * 12) ∧
     freiheitsstrafeHoechstMonate (.abgabenhehlerei false) .gericht = some (2 * 12) ∧ freiheitsstrafeHoechstMonate (.abgabenhehlerei true) .gericht = some (4 * 12) ∧
     freiheitsstrafeHoechstMonate (.eingangsabgaben false) .spruchsenatWertbetrag = some 3 ∧ freiheitsstrafeHoechstMonate (.abgabenhehlerei false) .spruchsenatWertbetrag = some 3 ∧
-    freiheitsstrafeHoechstMonate (.bandeOderGewalt true) .gericht = some (5 * 12) ∧ freiheitsstrafeHoechstMonate (.bandeOderGewalt false) .spruchsenatWertbetrag = some 3 ∧ freiheitsstrafeHoechstMonate .umsatzsteuerbetrug .gericht = some (10 * 12) ∧
+    freiheitsstrafeHoechstMonate (.bandeOderGewalt true) .gericht = some (5 * 12) ∧ freiheitsstrafeHoechstMonate (.bandeOderGewalt false) .spruchsenatWertbetrag = some 3 ∧ freiheitsstrafeHoechstMonate (.bandeOderGewalt false) .gericht = some 3 ∧ freiheitsstrafeHoechstMonate .umsatzsteuerbetrug .gericht = some (10 * 12) ∧
     freiheitsstrafeMindestMonate .umsatzsteuerbetrug = 12 ∧ freiheitsstrafeMindestMonate (.bandeOderGewalt true) = 0 ∧
     freiheitsstrafeHoechstMonate .grobFahrlaessigeEingangsabgaben .gericht = none ∧ freiheitsstrafeHoechstMonate .grobFahrlaessigeAbgabenhehlerei .gericht = none ∧ freiheitsstrafeHoechstMonate .monopoleingriff .gericht = none ∧
     freiheitsstrafeZwingend (.bandeOderGewalt true) = true ∧ freiheitsstrafeZwingend .umsatzsteuerbetrug = true ∧ freiheitsstrafeZwingend (.bandeOderGewalt false) = false ∧ freiheitsstrafeZwingend (.eingangsabgaben true) = false ∧

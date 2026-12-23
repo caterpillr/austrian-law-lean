@@ -21,7 +21,8 @@ Abfragen wie in `Qualifikation` und `Hinterziehung`.
 
 ## Befunde
 
-* **Das Ende der Gewerbsmäßigkeit half nur bei großen Beträgen** (`gewerbsmaessig_guenstiger`): Bis 500 000 Euro drohten früher drei, seit 2019 vier Jahre.
+* **Bei der gewerbsmäßigen Hinterziehung (§ 33) half das Ende der Gewerbsmäßigkeit nur bei großen Beträgen** (`gewerbsmaessig_guenstiger`): Bis 500 000 Euro drohten früher drei, seit 2019 vier Jahre; darüber früher fünf.
+* **Beim gewerbsmäßigen Schmuggel und bei der gewerbsmäßigen Abgabenhehlerei half es auch bei kleinen** (`gewerbsmaessiger_schmuggel_guenstiger`): Bis 100 000 Euro drohen statt drei nur mehr zwei Jahre. Zwischen 100 000 und 500 000 Euro ist es wie bei der Hinterziehung. Eine Entscheidung dazu ist nicht gefunden; der Vergleich folgt dem Maßstab von OGH RS0132910.
 * **Beim Abgabenbetrug wurde 2019 der untere Bereich strenger und der mittlere verlor die Mindeststrafe** (`betrug_2019_gemischt`).
 
 ## Nicht modelliert
@@ -31,7 +32,7 @@ Abfragen wie in `Qualifikation` und `Hinterziehung`.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 33, 35, 37, 38, 39, 48b FinStrG in früheren Fassungen (Freiheitsstrafen, Gewerbsmäßigkeit, Abgabenbetrug, Bargeld), OGH RS0132910, RS0131593 | `fruehere_strafen_grenztage`, `gewerbsmaessig_guenstiger`, `betrugsrahmen_stufen`, `heute_wie_strafrahmen`
+-- Modultabelle: §§ 33, 35, 37, 38, 39, 48b FinStrG in früheren Fassungen (Freiheitsstrafen, Gewerbsmäßigkeit, Abgabenbetrug, Bargeld), OGH RS0132910, RS0131593 | `fruehere_strafen_grenztage`, `gewerbsmaessig_guenstiger`, `gewerbsmaessiger_schmuggel_guenstiger`, `betrugsrahmen_stufen`, `heute_wie_strafrahmen`
 
 namespace AustrianLawLean.FinStrG.FruehereStrafen
 
@@ -78,9 +79,16 @@ theorem fruehere_strafen_grenztage :
     gewerbsmaessig ⟨2010, 12, 31⟩ 100 = none ∧ gewerbsmaessig ⟨2011, 1, 1⟩ 50000000 = some ⟨150000000, 36⟩ ∧ gewerbsmaessig ⟨2019, 7, 22⟩ 50000001 = some ⟨150000003, 60⟩ ∧ gewerbsmaessig ⟨2019, 7, 23⟩ 100 = none := by
   decide +kernel
 
-/-- **Befund (OGH RS0132910):** Beim Günstigkeitsvergleich gewerbsmäßiger Hinterziehung ist bis 500 000 Euro das alte Recht milder (drei statt vier Jahre), darüber das neue (vier statt fünf). -/
+/-- **Befund:** Beim Günstigkeitsvergleich gewerbsmäßiger Hinterziehung (§ 33) ist bis 500 000 Euro das alte Recht milder (drei statt vier Jahre); so OGH RS0132910. Darüber ist nach demselben Maßstab das neue milder (vier statt fünf); das ist eine eigene Folgerung, die der Rechtssatz nicht ausspricht. -/
 theorem gewerbsmaessig_guenstiger :
     (gewerbsmaessig ⟨2019, 7, 22⟩ 50000000).map (·.freiheitsstrafeMonate) = some 36 ∧ (gewerbsmaessig ⟨2019, 7, 22⟩ 50000001).map (·.freiheitsstrafeMonate) = some 60 ∧ hinterziehungMonate ⟨2019, 7, 23⟩ = some 48 := by
+  decide +kernel
+
+/-- **Befund:** Bei gewerbsmäßigem Schmuggel und gewerbsmäßiger Abgabenhehlerei ist das neue Recht bis 100 000 Euro milder (zwei statt drei Jahre), von da bis 500 000 Euro das alte (drei statt vier), darüber wieder das neue (vier statt fünf). -/
+theorem gewerbsmaessiger_schmuggel_guenstiger :
+    let alt := fun w => (gewerbsmaessig ⟨2019, 7, 22⟩ w).map (·.freiheitsstrafeMonate)
+    let neu := schmuggelMonate ⟨2019, 7, 23⟩
+    (alt 10000000, neu 10000000) = (some 36, some 24) ∧ (alt 10000001, neu 10000001) = (some 36, some 48) ∧ (alt 50000000, neu 50000000) = (some 36, some 48) ∧ (alt 50000001, neu 50000001) = (some 60, some 48) := by
   decide +kernel
 
 /-! ## Abgabenbetrug (§ 39 Abs 3) -/
