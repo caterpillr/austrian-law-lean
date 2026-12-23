@@ -1,4 +1,5 @@
 import AustrianLawLean.VZKG.Basiskonto
+import AustrianLawLean.VZKG.Valorisierung
 import AustrianLawLean.VZKG.Kontowechsel
 
 /-!
@@ -41,12 +42,26 @@ theorem frage_basiskonto_frist : entscheidungRechtzeitig 11 = false := by
 /-! ## Basiskonto: Entgelt und Kündigung -/
 
 open VZKG.Basiskonto in
-/-- **Frage:** Meine Bank verlangt für das Basiskonto 150 Euro im Jahr. Ist das erlaubt, wenn ich nicht
-    zu den besonders schutzbedürftigen Verbrauchern zähle? **Antwort:** Nein, im Gesetzestext liegt die
-    Grenze bei 80 Euro pro Jahr (§ 26 Abs 1 VZKG); die Beträge ändern sich nach § 26 Abs 3 ab 1. 1. 2019 alle
-    zwei Jahre mit dem VPI 2015, eine Kundmachung der neuen Beträge ist im Bundesgesetzblatt nicht auffindbar;
-    die heutige Grenze liegt vermutlich höher und ist im Modell nicht festgestellt (Issue #57). -/
-theorem frage_basiskonto_entgelt : entgeltZulaessig gesetzlich false 15000 = false := by
+/-- **Frage:** Meine Bank verlangt 2026 für das Basiskonto 150 Euro im Jahr. Darf sie das, wenn ich nicht zu den
+    besonders schutzbedürftigen Verbrauchern zähle? **Antwort:** Nein. Das Gesetz nennt 80 Euro im Jahr für die
+    Dienste des Basiskontos und passt den Betrag alle zwei Jahre an die Verbraucherpreise an (§ 26 Abs 1 und 3
+    VZKG). 150 Euro liegen auch über dem höchsten Wert, den diese Anpassung für 2026 ergibt (rund 107 Euro), und
+    über den 83,45 Euro, die die Finanzmarktaufsicht nennt. Nächster Schritt: die Bank schriftlich auf § 26 VZKG
+    hinweisen. Ein zu hohes Entgelt ist eine Verwaltungsübertretung, für deren Bestrafung die Finanzmarktaufsicht
+    zuständig ist (§ 29 Abs 2, § 32 Abs 2 VZKG). Das Beschwerdeverfahren bei ihr sieht das Gesetz nur für die
+    Ablehnung und die Kündigung eines Basiskontos vor (§ 29 Abs 3). -/
+theorem frage_basiskonto_entgelt :
+    entgeltZulaessig gesetzlich false 15000 = false ∧ VZKG.Valorisierung.urteil 2026 false 15000 = .nein := by
+  decide
+
+open VZKG.Valorisierung in
+/-- **Frage:** Meine Bank verlangt 2026 für das Basiskonto 95 Euro im Jahr, ich zähle nicht zu den besonders
+    schutzbedürftigen Verbrauchern. Darf sie das? **Antwort:** Offen. Der Gesetzestext nennt 80 Euro, die
+    Finanzmarktaufsicht 83,45 Euro, die Anpassung an die Verbraucherpreise ergibt für 2026 rund 107 Euro, und die
+    vorgeschriebene Kundmachung der neuen Beträge im Bundesgesetzblatt wurde nicht gefunden. Nächster Schritt: die
+    Bank schriftlich auf § 26 VZKG hinweisen und fragen, wie sie auf 95 Euro kommt. Zuständig für Strafen wegen zu
+    hoher Entgelte ist die Finanzmarktaufsicht (§ 29 Abs 2, § 32 Abs 2 VZKG). -/
+theorem frage_basiskonto_95 : urteil 2026 false 9500 = .offen := by
   decide
 
 open VZKG.Basiskonto in
