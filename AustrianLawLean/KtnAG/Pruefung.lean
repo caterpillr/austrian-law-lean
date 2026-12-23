@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Pruefabstand
 
 /-!
 # Kärntner Aufzugsgesetz (K-AG): regelmäßige Überprüfung und Prüfintervalle (§ 8 Abs 3)
@@ -24,9 +24,9 @@ Die Abstände stehen im Gesetz selbst (Abs 3).
 1. **Lesart Stichtag.** Der Stichtag, „der sich nach der Abnahmeprüfung richtet“, ist eine Eingabe. Alle weiteren Stichtage werden vom ersten aus
    gerechnet (Lesart, damit eine Klemmung am Monatsende nicht weiterwirkt).
 2. **Lesart Toleranz.** Eine Überprüfung ist rechtzeitig, wenn sie spätestens an dem Tag liegt, der drei Monate nach dem
-   Stichtag kalendarisch entspricht (`Datum.plusMonate`, Klemmregel). Ob das Ende auf einen freien Tag rückt, ordnet der Text nicht an (offene Lesart,
-   `Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`): „ja“ bis zum rechnerischen Ende, „nein“ erst nach dem
-   verschobenen Ende (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember), dazwischen „offen“.
+   Stichtag kalendarisch entspricht (`Datum.plusMonate`, Klemmregel). Ob das Ende auf einen freien Tag rückt, ordnet der Text nicht an: offen. Art 5 EuFrÜb und VwGH 96/08/0261, 95/18/0786 legen
+   eine Verlängerung nahe, betreffen aber andere Fristen (**Analogie**, siehe `Grundlagen/Pruefabstand`); darauf stützt das
+   Modell keine Antwort.
 3. **Lesart „zumindest“.** Die Angabe „zumindest einmal jährlich“ wird als Höchstabstand von 12 Monaten ab Stichtag gelesen; das Modell zählt nicht nach Kalenderjahren.
 4. **Anwendungsbereich.** Die Anlage ist eine überwachungsbedürftige Hebeanlage nach § 1 (dauerhaft mit einem Bauwerk
    verbunden) und fällt nicht unter die Ausnahmen des § 1 Abs 5 (etwa gewerbliche Betriebsanlagen) oder des § 2 (Hubtische zur
@@ -76,7 +76,7 @@ namespace AustrianLawLean.KtnAG.Pruefung
 
 open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
-open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Grundlagen.Pruefabstand
 
 /-- Anlagengruppen des § 8 Abs 3 (Wortlaut-Aufzählung). -/
 inductive Anlage where
@@ -108,19 +108,11 @@ def intervall (stichtag : Datum) (anlage : Anlage) : Option Nat :=
 def kleinGueterGruppe (kg : Nat) : Anlage :=
   if kg ≤ 100 then .kleinGueterBis100kg else .kleinGueterUeber100kg
 
-/-- Überschreitung: höchstens drei Monate (§ 8 Abs 3, letzter Satz). -/
-def toleranzMonate : Nat := 3
-
-/-- Der `k`-te Stichtag nach dem ersten, bei einem Abstand von `monate` Monaten, gerechnet vom ersten Stichtag
-    (‚Stichtag unberührt‘). -/
-def naechsterStichtag (erster : Datum) (monate k : Nat) : Datum :=
-  erster.plusMonate (k * monate)
-
 /-- Ist eine Überprüfung am Tag `tag` bei diesem Stichtag noch rechtzeitig (Lesart 2)? `offen` vor `fassungAb` und zwischen dem
     rechnerischen und dem auf den nächsten Werktag verschobenen Ende; `offen` auch dort, wo `intervall` keinen Abstand kennt. -/
 def rechtzeitig (anlage : Anlage) (stichtag tag : Datum) : Wertung :=
   if (intervall stichtag anlage).isNone then .offen
-  else rechtzeitigMitOderOhneVerschiebung (stichtag.plusMonate toleranzMonate) tag
+  else rechtzeitigZumStichtag stichtag tag
 
 /-! ## Beispiele -/
 
@@ -156,5 +148,24 @@ example : kleinGueterGruppe 101 = .kleinGueterUeber100kg := by decide
 /-- Der Vortag von `fassungAb`, und der nicht allgemein zugängliche Treppenschrägaufzug. -/
 example : intervall ⟨2013, 12, 31⟩ .aufzugOderHebeeinrichtung = none := by decide
 example : rechtzeitig .treppenschraegaufzugNichtAllgemein ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .offen := by decide +kernel
+
+
+/-! ### Grenztage: Monatsende, 29. Februar, 24. Dezember -/
+
+/-- Stichtag 31. August 2026: Ende 30. November 2026 (Montag). -/
+example : rechtzeitig .aufzugOderHebeeinrichtung ⟨2026, 8, 31⟩ ⟨2026, 11, 30⟩ = .ja := by decide +kernel
+example : rechtzeitig .aufzugOderHebeeinrichtung ⟨2026, 8, 31⟩ ⟨2026, 12, 1⟩ = .nein := by decide +kernel
+
+/-- Vom 29. Februar 2028: nach einem Jahr der 28. Februar 2029, nach vier Jahren wieder ein 29. Februar. -/
+example : naechsterStichtag ⟨2028, 2, 29⟩ 12 1 = ⟨2029, 2, 28⟩ := by decide
+example : naechsterStichtag ⟨2028, 2, 29⟩ 12 4 = ⟨2032, 2, 29⟩ := by decide
+
+/-- Ende am 24. Dezember 2026 (Donnerstag): an dem Tag rechtzeitig; bis zum Montag, 28. Dezember, offen; danach zu spät. -/
+example : rechtzeitig .aufzugOderHebeeinrichtung ⟨2026, 9, 24⟩ ⟨2026, 12, 24⟩ = .ja := by decide +kernel
+example : rechtzeitig .aufzugOderHebeeinrichtung ⟨2026, 9, 24⟩ ⟨2026, 12, 28⟩ = .offen := by decide +kernel
+example : rechtzeitig .aufzugOderHebeeinrichtung ⟨2026, 9, 24⟩ ⟨2026, 12, 29⟩ = .nein := by decide +kernel
+
+/-- Erster Tag, als festes Datum: 1. Jänner 2014. -/
+example : intervall ⟨2014, 1, 1⟩ .kleinGueterBis100kg = some 36 := by decide
 
 end AustrianLawLean.KtnAG.Pruefung

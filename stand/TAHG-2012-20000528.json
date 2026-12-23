@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000528",
+  "indizes": [
+    "8220 Aufzug"
+  ],
   "normen": [
     {
       "kurz": "TAHG 2012",

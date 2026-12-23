@@ -1,7 +1,25 @@
 {
   "land": "Oberösterreich",
   "gesetzesnummer": "10000612",
+  "indizes": [
+    "93 Bauwesen"
+  ],
   "normen": [
+    {
+      "kurz": "Oö. AufzG 1998",
+      "gesetzesnummer": "10000612",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "LOO12009078",
+      "hash": "sha256:a469bb9d4276dffd6e4d497f0df71eff41e132155c9a394f013f65b38d6dc5dd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Pruefung.lean"
+      ],
+      "notiz": "handbetriebene Güteraufzüge bis 20 kg; Fassung gültig ab 01.01.1999"
+    },
     {
       "kurz": "Oö. AufzG 1998",
       "gesetzesnummer": "10000612",
@@ -13,9 +31,10 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-23",
       "dateien": [
-        "AustrianLawLean/OoeAufzG/Pruefung.lean"
+        "AustrianLawLean/OoeAufzG/Pruefung.lean",
+        "AustrianLawLean/Fragen/Aufzuege.lean"
       ],
-      "notiz": "Abs 1 zitiert (Verordnungsvorbehalt, kürzere Zeiträume im Einzelfall); Fassung gültig ab 01.01.1999"
+      "notiz": "Abs 1 zitiert (Verordnungsvorbehalt, Betrauung des Aufzugsprüfers, kürzere Zeiträume im Einzelfall); Fassung gültig ab 01.01.1999"
     }
   ]
 }

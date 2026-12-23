@@ -1,6 +1,9 @@
 {
   "land": "Niederösterreich",
   "gesetzesnummer": "20001147",
+  "indizes": [
+    "82 Baurecht"
+  ],
   "normen": [
     {
       "kurz": "NÖ AufzO 2016",

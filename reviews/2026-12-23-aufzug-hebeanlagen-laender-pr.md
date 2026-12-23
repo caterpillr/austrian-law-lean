@@ -1,5 +1,7 @@
 # Review (PR-Stand): Aufzugs- und Hebeanlagengesetze der Länder (23. 12. 2026)
 
+*Hinweis: In Teilen überholt (Oberösterreich und Niederösterreich, freie Tage, Hubtische, Grenztests, Signaturen); maßgeblich ist `reviews/2026-12-23-pr1306-maintainer.md`.*
+
 Zwei Schritte: erst nur Gesetzestexte und Signaturen, dann Vergleich mit Modulen und Fragen. Kein Lean-Build, kein RIS-Abruf.
 
 **Klasse 1: 0 · Klasse 2: 4 · Klasse 3: 3 · Klasse 4: 5.** Alle Intervalle, die Toleranz und die Beispieldaten decken sich mit Schritt 1.

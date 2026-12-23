@@ -1,6 +1,9 @@
 {
   "land": "Kärnten",
   "gesetzesnummer": "20000019",
+  "indizes": [
+    "95 Bauwesen"
+  ],
   "normen": [
     {
       "kurz": "K-AG",

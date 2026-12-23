@@ -1,5 +1,7 @@
 # Review: Aufzugs- und Hebeanlagengesetze der Länder (23. 12. 2026)
 
+*Hinweis: In Teilen überholt (Oberösterreich und Niederösterreich, freie Tage, Hubtische, Grenztests, Signaturen); maßgeblich ist `reviews/2026-12-23-pr1306-maintainer.md`.*
+
 Geprüft gegen die gespeicherten RIS-Texte (Z. = Zeile der jeweiligen txt-Datei).
 
 ## Prüfung
