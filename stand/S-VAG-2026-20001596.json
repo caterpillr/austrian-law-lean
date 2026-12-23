@@ -1,6 +1,9 @@
 {
   "land": "Salzburg",
   "gesetzesnummer": "20001596",
+  "indizes": [
+    "16 Veranstaltungswesen"
+  ],
   "normen": [
     {
       "kurz": "S.VAG 2026",

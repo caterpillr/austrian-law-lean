@@ -1,6 +1,9 @@
 {
   "land": "Tirol",
   "gesetzesnummer": "20000208",
+  "indizes": [
+    "7070 Veranstaltung, Theater"
+  ],
   "normen": [
     {
       "kurz": "TVG 2003",

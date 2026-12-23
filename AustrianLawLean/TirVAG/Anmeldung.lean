@@ -44,9 +44,19 @@ Veranstaltungsgesetz 1982 aufrecht.
 
 ## Rechtsprechung
 
-Gesucht am 23. Dezember 2026 im RIS (LVwG, Suchworte „Tiroler Veranstaltungsgesetz“, Tirol: 54 Treffer). Gelesen ist nur
-LVwG Tirol 6. 8. 2025, LVwG-2025/24/1693-1, ECLI:AT:LVWGTI:2025:LVwG.2025.24.1693.1 (§ 8 TVG, nachträgliche Maßnahmen); die
-Entscheidung betrifft keine der hier modellierten Regeln. Die übrigen Treffer sind nicht gelesen.
+Gesucht am 23. Dezember 2026 im RIS (LVwG, Suchworte ‚Tiroler Veranstaltungsgesetz‘, Tirol: 54 Treffer). Gelesen sind:
+
+* LVwG Tirol 6. 8. 2025, LVwG-2025/24/1693-1, ECLI:AT:LVWGTI:2025:LVwG.2025.24.1693.1 (§ 8 TVG, nachträgliche Maßnahmen): keine der
+  hier modellierten Regeln.
+* LVwG Tirol 14. 6. 2024, LVwG-2024/30/1099-7, ECLI:AT:LVWGTI:2024:LVwG.2024.30.1099.7, und 3. 7. 2024, LVwG-2024/24/1011-1,
+  ECLI:AT:LVWGTI:2024:LVwG.2024.24.1011.1 (Veranstaltung ohne Anmeldung): Verfahren gegen Mitarbeiterinnen eingestellt, weil sie nicht
+  Veranstalterin und bei einer juristischen Person nicht nach § 5 Abs 5 TVG verantwortlich waren. Wer verantwortlich ist, ist nicht
+  modelliert.
+* LVwG Tirol 20. 6. 2024, LVwG-2024/45/1100-7, ECLI:AT:LVWGTI:2024:LVwG.2024.45.1100.7: ein Sommerfest eines Vereins diente
+  gemeinnützigen und mildtätigen Zwecken und fiel unter § 4 Abs 2 lit b (zu den früheren Fassungen der §§ 4 und 6). Das Modell führt
+  die Aufzählung als Eingabe; ob eine Litera erfüllt ist, entscheidet der Aufrufer.
+
+Die übrigen Treffer sind nicht gelesen.
 
 ## Annahmen und Lesarten
 

@@ -1,6 +1,9 @@
 {
   "land": "Vorarlberg",
   "gesetzesnummer": "20000253",
+  "indizes": [
+    "21 Veranstaltungswesen"
+  ],
   "normen": [
     {
       "kurz": "VG Vbg",
