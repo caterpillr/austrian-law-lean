@@ -664,4 +664,62 @@ theorem beispiele_pruefung :
     ({ tatbestand := .offen, rechtswidrig := .nein } : Pruefung).strafbarW = .nein := by
   decide
 
+/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948) -/
+
+/-- Ist keine der vier Stufen offen, ändert keine Verfeinerung die Prüfung
+    (`Grundlagen.WertungSchnittstelle.EntschiedenMaximal`). -/
+theorem pruefung_entschiedenMaximal : Grundlagen.WertungSchnittstelle.EntschiedenMaximal Pruefung := by
+  refine ⟨fun x => ?_, fun x y hx hxy => ?_⟩
+  · exact ⟨Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _, Wertung.verfeinert_refl _⟩
+  obtain ⟨x0, x1, x2, x3⟩ := x
+  obtain ⟨y0, y1, y2, y3⟩ := y
+  obtain ⟨d0, d1, d2, d3⟩ := hx
+  obtain ⟨h0, h1, h2, h3⟩ := hxy
+  obtain rfl : y0 = x0 := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ d0 h0
+  obtain rfl : y1 = x1 := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ d1 h1
+  obtain rfl : y2 = x2 := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ d2 h2
+  obtain rfl : y3 = x3 := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ d3 h3
+  rfl
+
+/-- Die Umkehrung dazu: Entschieden ist `Pruefung` genau dann, wenn keine Verfeinerung etwas ändert. Damit ist
+    `Entschieden` nach beiden Seiten festgelegt. -/
+theorem pruefung_entschieden_gdw (x : Pruefung) :
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden x ↔ ∀ y, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert x y → y = x := by
+  refine ⟨fun h y hy => pruefung_entschiedenMaximal.2 x y h hy, fun h => ?_⟩
+  have ne : ∀ {w : Wertung}, Grundlagen.WertungSchnittstelle.entscheideWertung w .ja = w → w ≠ .offen := by
+    intro w hw ho; subst ho; exact absurd hw (by decide)
+  have he := h ⟨(Grundlagen.WertungSchnittstelle.entscheideWertung x.tatbestand .ja),
+      (Grundlagen.WertungSchnittstelle.entscheideWertung x.rechtswidrig .ja),
+      (Grundlagen.WertungSchnittstelle.entscheideWertung x.schuldhaft .ja),
+      (Grundlagen.WertungSchnittstelle.entscheideWertung x.strafaufhebungsgrund .ja)⟩
+    ⟨Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _,
+      Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩
+  exact ⟨ne (congrArg Pruefung.tatbestand he), ne (congrArg Pruefung.rechtswidrig he),
+    ne (congrArg Pruefung.schuldhaft he), ne (congrArg Pruefung.strafaufhebungsgrund he)⟩
+
+/-- Ist keine Stufe offen, nennt `Pruefung.ergebnis` einen Grund oder `strafbar`, nie `offen`. -/
+theorem pruefung_ergebnis_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig Pruefung.ergebnis := by
+  rintro ⟨a, b, c, d⟩ ⟨ha, hb, hc, hd⟩
+  show Pruefung.ergebnis ⟨a, b, c, d⟩ ≠ .offen
+  simp only at ha hb hc hd
+  revert ha hb hc hd
+  cases a <;> cases b <;> cases c <;> cases d <;> decide
+
+/-- Nicht-Leerheit: Eine Prüfung mit vier entschiedenen Stufen. -/
+example : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (⟨.ja, .ja, .ja, .nein⟩ : Pruefung) :=
+  ⟨by decide, by decide, by decide, by decide⟩
+
+/-- Anwendung: An entschiedenen Daten ändert keine Verfeinerung etwas. -/
+example (y : Pruefung) (h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert
+    (⟨.ja, .ja, .ja, .nein⟩ : Pruefung) y) :
+    y = (⟨.ja, .ja, .ja, .nein⟩ : Pruefung) :=
+  (pruefung_entschieden_gdw _).1 ⟨by decide, by decide, by decide, by decide⟩ y h
+
+/-- Anwendung: Für entschiedene Daten ist das Ergebnis entschieden. -/
+example : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (Pruefung.ergebnis
+    (⟨.ja, .ja, .ja, .nein⟩ : Pruefung)) :=
+  pruefung_ergebnis_vollstaendig _ ⟨by decide, by decide, by decide, by decide⟩
+
 end AustrianLawLean.StGB.Bausteine

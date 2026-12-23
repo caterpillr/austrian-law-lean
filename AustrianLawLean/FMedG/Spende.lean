@@ -373,4 +373,46 @@ example : spendeZulaessig .samen ⟨1991, 1, 1⟩ ⟨2026, 6, 1⟩ ⟨2026, 9, 1
     aufbewahrungZulaessig .keimzellenOderGewebe ⟨2017, 2, 1⟩ ⟨2020, 1, 1⟩ true = false :=
   ⟨ohne_zustimmung_nie _ _ _ _, entgeltlich_gdw_anteil _ _, nach_widerruf_nie _ _ _⟩
 
+/-! ## Entschiedene Eingaben (Schnittstelle, Issue #948) -/
+
+/-- Ist die Indikation entschieden, ändert keine Verfeinerung die Lage zur Vorsorgeentnahme
+    (`Grundlagen.WertungSchnittstelle.EntschiedenMaximal`). -/
+theorem vorsorgeLage_entschiedenMaximal : Grundlagen.WertungSchnittstelle.EntschiedenMaximal VorsorgeLage := by
+  refine ⟨fun l => ?_, fun l l' hl h => ?_⟩
+  · exact ⟨_, rfl, Wertung.verfeinert_refl _⟩
+  obtain ⟨c, rfl, hc⟩ := h
+  obtain rfl := Grundlagen.WertungSchnittstelle.wertung_maximal.2 _ _ hl hc
+  rfl
+
+/-- Die Umkehrung dazu: Entschieden ist `VorsorgeLage` genau dann, wenn keine Verfeinerung etwas ändert. Damit ist
+    `Entschieden` nach beiden Seiten festgelegt. -/
+theorem vorsorgeLage_entschieden_gdw (x : VorsorgeLage) :
+    Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden x ↔ ∀ y, Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert x y → y = x := by
+  refine ⟨fun h y hy => vorsorgeLage_entschiedenMaximal.2 x y h hy, fun h => ?_⟩
+  have ne : ∀ {w : Wertung}, Grundlagen.WertungSchnittstelle.entscheideWertung w .ja = w → w ≠ .offen := by
+    intro w hw ho; subst ho; exact absurd hw (by decide)
+  have he := h { x with ernsteGefahr := (Grundlagen.WertungSchnittstelle.entscheideWertung x.ernsteGefahr .ja) }
+    ⟨_, rfl, Grundlagen.WertungSchnittstelle.entscheideWertung_verfeinert _ _⟩
+  exact ne (congrArg VorsorgeLage.ernsteGefahr he)
+
+/-- Ist die Indikation entschieden, ist auch das Ergebnis von `vorsorge` nicht offen. -/
+theorem vorsorge_vollstaendig : Grundlagen.WertungSchnittstelle.Vollstaendig vorsorge :=
+  Grundlagen.WertungSchnittstelle.Exakt.vollstaendig vorsorgeLage_entschiedenMaximal.2 vorsorge_monoton_exakt.2
+
+/-- Nicht-Leerheit: Eine Lage zur Vorsorgeentnahme mit entschiedener Indikation. -/
+example : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden ({ entnahme := ⟨2026, 12, 12⟩, ernsteGefahr := .ja } : VorsorgeLage) := by
+  show Wertung.ja ≠ .offen
+  decide
+
+/-- Anwendung: An entschiedenen Daten ändert keine Verfeinerung etwas. -/
+example (y : VorsorgeLage) (h : Grundlagen.WertungSchnittstelle.Verfeinerbar.Verfeinert
+    ({ entnahme := ⟨2026, 12, 12⟩, ernsteGefahr := .ja } : VorsorgeLage) y) :
+    y = ({ entnahme := ⟨2026, 12, 12⟩, ernsteGefahr := .ja } : VorsorgeLage) :=
+  (vorsorgeLage_entschieden_gdw _).1 (show Wertung.ja ≠ .offen by decide) y h
+
+/-- Anwendung: Für entschiedene Daten ist das Ergebnis entschieden. -/
+example : Grundlagen.WertungSchnittstelle.Verfeinerbar.Entschieden (vorsorge
+    ({ entnahme := ⟨2026, 12, 12⟩, ernsteGefahr := .ja } : VorsorgeLage)) :=
+  vorsorge_vollstaendig _ (show Wertung.ja ≠ .offen by decide)
+
 end AustrianLawLean.FMedG.Spende
