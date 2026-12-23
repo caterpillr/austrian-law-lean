@@ -76,9 +76,10 @@ beim VwGH: jeweils 0 Treffer. Keine Rechtsprechung zitiert.
   gelten als „jedenfalls“ beeinträchtigt; der Vortest löst ab 0,22 mg/l die Atemluftuntersuchung aus.
 
 **Annahmen:** Monate sind ganze Monate seit einem Bezugspunkt („innerhalb von drei Monaten“ heißt
-höchstens drei Monate später). Ob der Hund in der Verordnung steht, ist ein Parameter (die Verordnung
-ist nicht im RIS-Abruf dieses Pakets). Eine nicht abgezäunte Hundeauslaufzone ist ein öffentlicher Ort
-im Sinn des Satz 1 (nach Satz 3 gilt dort jedenfalls Maulkorbpflicht); ob dort die Leinenpflicht gilt,
+höchstens drei Monate später). Ob der Hund in der Verordnung steht, ist ein Parameter; die Verordnung selbst
+(LGBl. Nr. 33/2010, zwölf Rassen) und die Einstufung nach Abs 10 rechnet `Pflichthunde`, dieselben Fristen mit
+Kalenderdaten `HundefuehrscheinFristen`, die Prüfung nach der Wiener Hundeführscheinverordnung
+`WrTHG.Pruefung`. Eine nicht abgezäunte Hundeauslaufzone ist ein öffentlicher Ort im Sinn des Satz 1 (nach Satz 3 gilt dort jedenfalls Maulkorbpflicht); ob dort die Leinenpflicht gilt,
 folgt im Modell aus Satz 1.
 
 ## Nicht modelliert
@@ -87,8 +88,9 @@ folgt im Modell aus Satz 1.
   für § 5a Abs 12); der Einsatz von Rettungs-, Therapie-, Assistenz- und Diensthunden ist nur über den
   Parameter `einsatz` von `pflicht` erfasst.
 * Verlässlichkeit nach Abs 6 (Parameter), Voraussetzungen der Zulassung (Abs 7), Auflagen des Prüfers
-  (Abs 8 Satz 2 und 3), Abnahme ohne Führerschein bei erschwerenden Umständen (Abs 9), Beurteilung nach
-  dem äußeren Erscheinungsbild (Abs 10), Mitführpflicht (Abs 11), Zuchtverbot (Abs 13), Verfahren der
+  (Abs 8 Satz 2 und 3; die Verkürzung oder Verlängerung der 21 Monate als Parameter in `HundefuehrscheinFristen`),
+  Abnahme ohne Führerschein bei erschwerenden Umständen (Abs 9), Beurteilung nach dem äußeren Erscheinungsbild
+  (Abs 10, siehe `Pflichthunde`), Mitführpflicht (Abs 11), Zuchtverbot (Abs 13), Verfahren der
   Alkoholkontrolle (Abs 15 bis 19, nur die Zahlenwerte).
 * Strafen: siehe `Strafen`.
 
@@ -104,13 +106,15 @@ namespace AustrianLawLean.WrTHG.Hundefuehrschein
 def pflichtig (inVerordnung : Bool) (alterMonate : Nat) (ausnahmeAbs3 : Bool) : Bool :=
   inVerordnung && 6 ≤ alterMonate && !ausnahmeAbs3
 
-/-- § 5a Abs 4 Satz 1: Der Halter muss die Prüfung höchstens drei Monate nach Aufnahme der Haltung
-    bestanden haben. `bestanden` ist der Monat der bestandenen Prüfung (`none`: noch nicht), `jetzt` der
-    aktuelle Monat. `true` heißt: Frist eingehalten oder noch offen. -/
-def halterFristEingehalten (aufnahme jetzt : Nat) (bestanden : Option Nat) : Bool :=
-  match bestanden with
-  | some m => m ≤ aufnahme + 3
-  | none => jetzt ≤ aufnahme + 3
+/-- § 5a Abs 4 Satz 1: Der Halter muss die Prüfung höchstens drei Monate nach Aufnahme der Haltung (in Wien) bestanden haben, für
+    einen Hund, der bei der Aufnahme schon sechs Monate alt ist. `alterBeiAufnahme` in Monaten; `aufnahme` und `jetzt` sind Monate,
+    `bestanden` ist der Monat der bestandenen Prüfung (`none`: noch nicht). `some true` heißt: Frist eingehalten oder noch offen.
+    `none` beim jüngeren Hund: Wann dort die Frist beginnt, hängt an der Lesart (`HundefuehrscheinFristen.rechtzeitig`). -/
+def halterFristEingehalten (alterBeiAufnahme aufnahme jetzt : Nat) (bestanden : Option Nat) : Option Bool :=
+  if alterBeiAufnahme < 6 then none
+  else some (match bestanden with
+    | some m => m ≤ aufnahme + 3
+    | none => jetzt ≤ aufnahme + 3)
 
 /-- § 5a Abs 5: Zulassung zur Prüfung nur ab 16 Jahren und mit Verlässlichkeit (Abs 6, Parameter). -/
 def zulassung (alterJahre : Nat) (verlaesslich : Bool) : Bool := 16 ≤ alterJahre && verlaesslich
@@ -246,8 +250,9 @@ theorem alkohol_blut_und_atem_gleichwertig :
 /-- Beispiele: Jeder Ausgang der übrigen Entscheidungsfunktionen wird erreicht. -/
 example :
     pflichtig true 7 false = true ∧ pflichtig false 7 false = false ∧ pflichtig true 7 true = false ∧
-    halterFristEingehalten 0 3 none = true ∧ halterFristEingehalten 0 4 none = false ∧
-    halterFristEingehalten 0 9 (some 3) = true ∧ halterFristEingehalten 0 9 (some 4) = false ∧
+    halterFristEingehalten 6 0 3 none = some true ∧ halterFristEingehalten 6 0 4 none = some false ∧
+    halterFristEingehalten 6 0 9 (some 3) = some true ∧ halterFristEingehalten 6 0 9 (some 4) = some false ∧
+    halterFristEingehalten 5 0 4 none = none ∧
     zulassung 16 true = true ∧ zulassung 15 true = false ∧ zulassung 20 false = false := by
   decide
 

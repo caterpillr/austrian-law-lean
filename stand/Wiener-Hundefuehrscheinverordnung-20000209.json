@@ -1,0 +1,65 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000209",
+  "indizes": [
+    "50/20 Veterinärrecht, Tierhaltung, Tierzuchtförderung"
+  ],
+  "normen": [
+    {
+      "kurz": "Wiener Hundeführscheinverordnung",
+      "gesetzesnummer": "20000209",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "LWI40003947",
+      "hash": "sha256:ef8f907c01647d46311dd111365e13b163f33d68df652cb9a175848cc4237b82",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrTHG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Hundeführscheinverordnung",
+      "gesetzesnummer": "20000209",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "LWI40016052",
+      "hash": "sha256:09c3e91416c29543d9a38c1ee8ee9e3741670e96f2972d25374ed8dc218b04a3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrTHG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Hundeführscheinverordnung",
+      "gesetzesnummer": "20000209",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "LWI40003951",
+      "hash": "sha256:4fd08c86545270746e5c84bc8a4bc8b294ab264e9d85e56dfb1b8db0195d62da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrTHG/Pruefung.lean"
+      ]
+    },
+    {
+      "kurz": "Wiener Hundeführscheinverordnung",
+      "gesetzesnummer": "20000209",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "LWI40003953",
+      "hash": "sha256:f1c8d0ca47517a17c5aabfb1be1a5fc7e4006e36c77abe267f06e93c65124ad7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-22",
+      "land": "Wien",
+      "dateien": [
+        "AustrianLawLean/WrTHG/Pruefung.lean"
+      ]
+    }
+  ]
+}
