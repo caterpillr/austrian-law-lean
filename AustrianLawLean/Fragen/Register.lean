@@ -1,0 +1,42 @@
+import AustrianLawLean.StRegG.Mitteilungen
+
+/-!
+# Fragen: Strafregister
+
+Beispielfragen an das Modul `StRegG/Mitteilungen` (Strafregistergesetz 1968, § 7 und § 8 Abs 4). Die Antworten gelten im
+Modell: Die Annahmen stehen in jeder Frage, Tatsachen sind Eingaben. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.Register
+
+/-! ## Strafregister -/
+
+open AustrianLawLean.StRegG.Mitteilungen in
+/-- **Frage:** Eine Person ist bedingt verurteilt. Die Landespolizeidirektion Wien erhält eine neue Verurteilung, und
+    vorher ist keine der Entscheidungen nach § 2 Abs 1 Z 4 lit a, e, f, i, j oder l mitgeteilt worden. Muss das Gericht benachrichtigt werden?
+    **Antwort:** Ja, die Landespolizeidirektion benachrichtigt das zuständige Gericht (§ 7 Satz 1). -/
+theorem frage_benachrichtigung_neue_verurteilung :
+    benachrichtigungPflicht true true [] = true := by decide
+
+open AustrianLawLean.StRegG.Mitteilungen in
+/-- **Frage:** Wie vorige Frage, aber vorher wurde die endgültige Nachsicht einer Strafe (lit f) mitgeteilt. Muss das Gericht
+    benachrichtigt werden? **Antwort:** Nein, die Benachrichtigung unterbleibt, weil eine der Entscheidungen a, e, f, i, j oder l
+    schon mitgeteilt ist (§ 7 Satz 1). -/
+theorem frage_nachsicht_schon_mitgeteilt :
+    benachrichtigungPflicht true true [.f] = false := by decide
+
+open AustrianLawLean.StRegG.Mitteilungen in
+/-- **Frage:** Ein Antrag betrifft eine ausländische Verurteilung. Die Entscheidung dauert länger als sechs Monate. Der Antragsteller
+    hat die Verzögerung nicht verursacht (Annahme). Wird der Umstand des anhängigen Verfahrens im Strafregister vermerkt? **Antwort:**
+    Ja, bis zur rechtskräftigen Entscheidung über den Antrag (§ 8 Abs 4). -/
+theorem frage_vermerk_ausland_verzoegert :
+    vermerkPflicht true .ja false = .ja := by decide
+
+open AustrianLawLean.StRegG.Mitteilungen in
+/-- **Frage:** Ein Antrag betrifft eine inländische Verurteilung, die Entscheidung dauert länger als sechs Monate, und die Verzögerung ist
+    nicht vom Antragsteller zu vertreten (Annahme). Gibt es einen Vermerk des anhängigen Verfahrens? **Antwort:** Nein, § 8 Abs 4 gilt
+    nur für ausländische Verurteilungen und die sich darauf beziehenden Entscheidungen. -/
+theorem frage_vermerk_inland_nein :
+    vermerkPflicht false .ja false = .nein := by decide
+
+end AustrianLawLean.Fragen.Register
