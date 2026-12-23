@@ -64,6 +64,8 @@ Sozialversicherungsträgers vorliegt, sind Eingaben. Die Freigrenze des § 3 Abs
 Lesart zum Sonderbetriebsvermögen (lit a zweiter Teilstrich): Der Strich nennt die Einkunftsart des § 2 Abs 3 Z 2 oder 3 EStG (bzw. Z 1) nicht; das
 Modell verlangt sie auch dort, weil sich der erste Strich und der Betrieb, dem das Grundstück zur Nutzung überlassen ist, darauf beziehen.
 Gegenlesart: Sonderbetriebsvermögen ist ohne Rücksicht auf die Einkunftsart begünstigt. Die Nacherhebung ist für Erwerbe ab 2016 gerechnet.
+Bei Z 2 (nicht Z 2a) ist die Steuer auf den Rest nach § 7 Abs 1 Z 2 lit b mit 0,5 Prozent des Grundstückswerts begrenzt; „vom Grundstückswert“
+ist als der ganze Wert gelesen (Gegenlesart: nur der steuerpflichtige Teil).
 
 ## Mutationstest
 
@@ -71,7 +73,7 @@ Gegenlesart: Sonderbetriebsvermögen ist ohne Rücksicht auf die Einkunftsart be
 
 ## Nicht modelliert
 
-* Die Höhe der nachzuerhebenden Steuer (nach dem Tarif ohne Befreiung) und das Wahlrecht des § 18 Abs 2p Satz 3.
+* Die Höhe der nachzuerhebenden Steuer rechnet `GrEStG/Tarif` (`nacherhebung`); das Wahlrecht des § 18 Abs 2p Satz 3 nicht hier.
 * Was bei Tod des Erwerbers innerhalb der fünf Jahre gilt: lit f nennt Übertragung, betriebsfremde Zwecke und Aufgabe.
 * Die Ermittlung des Einheitswerts (Z 2a) und die Bewertung der Grundstücke.
 
@@ -260,14 +262,19 @@ def landForstBefreiung (l : LandForstErwerb) : Befreiung :=
 
 /-- Die Steuer (Cent) eines unentgeltlichen oder teilentgeltlichen Erwerbs, wenn `befreit` Cent des Grundstückswerts befreit sind: Der Freibetrag
     geht vom unentgeltlichen Teil ab, der dann dem Stufentarif unterliegt. Für einen entgeltlichen Erwerb gibt es die Befreiung nicht (es gilt
-    `Steuer.steuer`). -/
-def steuerNachFreibetrag (e : Steuer.Erwerb) (befreit : Nat) : Nat :=
-  if befreit = 0 then Steuer.steuer e
+    `Steuer.steuer`). `z2`: der Erwerb fällt unter § 3 Abs 1 Z 2 (nicht Z 2a); dann ist die Steuer auf den unentgeltlichen Teil höchstens
+    0,5 Prozent des Grundstückswerts (§ 7 Abs 1 Z 2 lit b; „vom Grundstückswert“ als der ganze Wert gelesen).
+    @key 10004531/p7/abs1/z2/litb/satz1, 10004531/p7/abs1/z2/litb/satz2 -/
+def steuerNachFreibetrag (e : Steuer.Erwerb) (befreit : Nat) (z2 : Bool) : Nat :=
+  let deckel (stufen : Nat) : Nat := if z2 then min stufen (e.grundstueckswert * 5 / 1000) else stufen
+  if befreit = 0 && !z2 then Steuer.steuer e
   else match einstufung e with
     | .entgeltlich => Steuer.steuer e
-    | .unentgeltlich => Steuer.stufenSteuer e.vorerwerbe (e.grundstueckswert - befreit)
+    | .unentgeltlich =>
+        if Steuer.grundlage e ≤ 110000 then 0 else deckel (Steuer.stufenSteuer e.vorerwerbe (e.grundstueckswert - befreit))
     | .teilentgeltlich =>
-        Steuer.stufenSteuer e.vorerwerbe (e.grundstueckswert - e.gegenleistung - befreit) + Steuer.regelSteuer e.gegenleistung
+        if Steuer.grundlage e ≤ 110000 then 0
+        else deckel (Steuer.stufenSteuer e.vorerwerbe (e.grundstueckswert - e.gegenleistung - befreit)) + Steuer.regelSteuer e.gegenleistung
 
 /-! ## Nacherhebung (lit f und g) -/
 
@@ -324,10 +331,10 @@ private def uebergabe (wert gegenleistung : Nat) (verh : Verhaeltnis) (alter : N
     500 Euro statt 25 250 Euro (Stufentarif ohne Freibetrag). Ein Betrieb mit Grundstückswert 800 000 Euro ist ganz befreit. -/
 theorem betrieb_ueber_900000 :
     betriebsbefreiung (uebergabe 100000000 0 .geradeLinie 60 (.betriebsanteil 1000)) = .befreit 90000000 ∧
-    steuerNachFreibetrag ⟨0, 100000000, .geradeLinie, 0⟩ 90000000 = 50000 ∧
+    steuerNachFreibetrag ⟨0, 100000000, .geradeLinie, 0⟩ 90000000 true = 50000 ∧
     Steuer.steuer ⟨0, 100000000, .geradeLinie, 0⟩ = 2525000 ∧
     betriebsbefreiung (uebergabe 80000000 0 .geradeLinie 60 (.betriebsanteil 1000)) = .befreit 80000000 ∧
-    steuerNachFreibetrag ⟨0, 80000000, .geradeLinie, 0⟩ 80000000 = 0 := by
+    steuerNachFreibetrag ⟨0, 80000000, .geradeLinie, 0⟩ 80000000 true = 0 := by
   decide
 
 /-- Befund (lit c Satz 2): Zahlt ein Fremder 400 000 von 1 Million Euro (teilentgeltlich), schrumpft der Freibetrag auf 540 000 Euro (60 Prozent) und
@@ -427,8 +434,19 @@ theorem grestg_betrieb_voraussetzungen :
 /-- Befund: Beim Teilentgelt trifft der Stufentarif den unentgeltlichen Teil nach Abzug des Freibetrags, 3,5 Prozent die Gegenleistung. Ohne
     Befreiung gilt `Steuer.steuer` samt Freigrenze. -/
 theorem grestg_betrieb_steuer_auf_rest :
-    steuerNachFreibetrag ⟨40000000, 100000000, .sonstige, 0⟩ 54000000 = 1430000 ∧
-    steuerNachFreibetrag ⟨0, 100000, .geradeLinie, 0⟩ 0 = 0 := by
+    steuerNachFreibetrag ⟨40000000, 100000000, .sonstige, 0⟩ 54000000 true = 1430000 ∧
+    steuerNachFreibetrag ⟨0, 100000, .geradeLinie, 0⟩ 0 true = 0 := by
+  decide
+
+/-- Befund (§ 7 Abs 1 Z 2 lit b): Bei Z 2 ist die Steuer auf den unentgeltlichen Teil mit 0,5 Prozent des Grundstückswerts begrenzt
+    (7 500 statt 11 250 Euro bei 1 500 000 Euro Grundstückswert), auch beim Teilentgelt, wo 3,5 Prozent der Gegenleistung dazukommen. Die
+    Freigrenze von 1 100 Euro gilt an der ungekürzten Bemessung. -/
+theorem grestg_betrieb_deckel_grenzen :
+    steuerNachFreibetrag ⟨0, 150000000, .geradeLinie, 0⟩ 90000000 true = 750000 ∧
+    steuerNachFreibetrag ⟨0, 150000000, .geradeLinie, 0⟩ 90000000 false = 1125000 ∧
+    steuerNachFreibetrag ⟨60000000, 150000000, .sonstige, 0⟩ 0 true = 2850000 ∧
+    steuerNachFreibetrag ⟨0, 110000, .geradeLinie, 0⟩ 0 true = 0 ∧ steuerNachFreibetrag ⟨0, 110001, .geradeLinie, 0⟩ 0 true = 550 ∧
+    steuerNachFreibetrag ⟨40000, 110000, .sonstige, 0⟩ 0 true = 0 ∧ steuerNachFreibetrag ⟨40000, 110001, .sonstige, 0⟩ 0 true = 1750 := by
   decide
 
 /-- Grenztag der fünf Jahre an einem Werktag: Der 3. März 2031 ist ein Montag, am Dienstag ist die Frist vorbei. -/

@@ -18,6 +18,8 @@ import AustrianLawLean.GrEStG.Erklaerung
 import AustrianLawLean.GrEStG.Rueckabwicklung
 import AustrianLawLean.GrEStG.Selbstberechnung
 import AustrianLawLean.GrEStG.Steuer
+import AustrianLawLean.GrEStG.Gegenleistung
+import AustrianLawLean.GrEStG.Tarif
 import AustrianLawLean.EStG.Immobilienertragsteuer
 import AustrianLawLean.MaklerG.Provision
 import AustrianLawLean.MaklerG.Beendigung
@@ -240,7 +242,7 @@ open GrEStG.Betriebsfreibetrag GrEStG.Steuer in
 theorem grest_betrieb_der_mutter :
     betriebsbefreiung ⟨true, .betriebsvermoegen .selbstaendigOderGewerbe, .unterLebenden 60 .nein false, .betriebsanteil 1000,
         ⟨0, 100000000, .geradeLinie, 0⟩, some ⟨2026, 3, 1⟩, none⟩ = .befreit 90000000 ∧
-    steuerNachFreibetrag ⟨0, 100000000, .geradeLinie, 0⟩ 90000000 = 50000 ∧
+    steuerNachFreibetrag ⟨0, 100000000, .geradeLinie, 0⟩ 90000000 true = 50000 ∧
     betriebsbefreiung ⟨true, .betriebsvermoegen .selbstaendigOderGewerbe, .unterLebenden 54 .nein true, .betriebsanteil 1000,
         ⟨0, 100000000, .geradeLinie, 0⟩, some ⟨2026, 3, 1⟩, none⟩ = .keine ∧
     steuer ⟨0, 100000000, .geradeLinie, 0⟩ = 2525000 ∧
@@ -360,6 +362,41 @@ theorem makler_alleinauftrag_vorzeitig :
     zulaessigNach15 (some ⟨2026, 3, 2⟩) (some true) (some true) (some ⟨false, false, .ja⟩) (.vorzeitigeAufloesung .ja .ja) = .nein ∧
     obergrenze (some 1080000) none = some 1080000 ∧
     wirksamerBetrag 2000000 (obergrenze (some 1080000) none) = some 1080000 := by
+  decide
+
+open GrEStG.Bemessungsgrundlage GrEStG.Tarif in
+/-- **Frage:** Wir tauschen Wohnungen: Ich gebe meine (gemeiner Wert 300 000 Euro) und bekomme eine mit einem Grundstückswert von 220 000 Euro,
+    ohne Aufzahlung. Wovon zahle ich die Grunderwerbsteuer?
+    **Antwort:** Angenommen, Sie tauschen mit einer fremden Person: Ihre Gegenleistung ist, was Sie hingeben, hier 300 000 Euro, mindestens der
+    Grundstückswert Ihrer neuen Wohnung (§ 4 Abs 1 und 5, § 5 Abs 1 Z 2 GrEStG). Die Steuer für Ihren Erwerb beträgt 3,5 Prozent von 300 000 Euro,
+    also 10 500 Euro. Die andere Person wird für ihren Erwerb gesondert besteuert: auf den Wert, den sie hingibt, mindestens den Grundstückswert
+    Ihrer alten Wohnung. Zwischen Angehörigen (etwa Eltern und Kindern) zählt stattdessen der Grundstückswert mit dem Stufentarif. Lassen Sie die
+    Steuer von einem Notariat oder einer Rechtsanwaltskanzlei berechnen; liegt der gemeine Wert unter dem Grundstückswert, braucht der Nachweis in
+    der Regel ein Schätzungsgutachten. Stand: 23. Dezember 2026. -/
+theorem grest_tausch_zweier_wohnungen :
+    tausch 30000000 0 22000000 30000000 0 22000000 = (30000000, 30000000) ∧
+    steuer { vorgang := .erwerb .unterLebenden, luf := false, angehoerig := false, gegenleistung := some 30000000, wert := 22000000,
+             gemeinerWert := 0, immobiliengesellschaft := false, alleGesellschafterAngehoerig := false, verwirklicht := some ⟨2026, 3, 1⟩,
+             steuerschuld := ⟨2026, 3, 1⟩, todDesErblassers := none, gewaehlt2016 := false } 0 = some 1050000 := by
+  decide
+
+open GrEStG.Gegenleistung GrEStG.Bemessungsgrundlage GrEStG.Tarif in
+/-- **Frage:** Ich kaufe von einer fremden Person eine Wohnung um 200 000 Euro und übernehme dazu den Wohnbaukredit von 100 000 Euro, der auf der
+    Wohnung im Grundbuch steht. Zählt der Kredit mit?
+    **Antwort:** Ja, wenn Sie sich verpflichten, die bisherige Eigentümerseite wegen des Kredits schad- und klaglos zu halten: dann gehört er zur
+    Gegenleistung (§ 5 Abs 1 Z 1 GrEStG; VwGH 23. 4. 2025, Ra 2023/16/0081). Die Steuer rechnet dann von 300 000 Euro, sofern der Grundstückswert
+    nicht höher ist: 10 500 Euro. Übernehmen Sie nur ein Pfandrecht ohne diese Verpflichtung, zählt der Kredit nicht: 7 000 Euro (bei einem
+    Grundstückswert bis 200 000 Euro). Ob eine Vereinbarung diese Verpflichtung enthält, sagt der Vertrag; lassen Sie sie prüfen. Stand:
+    23. Dezember 2026. -/
+theorem grest_kauf_mit_kredituebernahme :
+    uebernommeneHypothek 10000000 .ja = some 10000000 ∧ uebernommeneHypothek 10000000 .nein = some 0 ∧
+    beimKauf ⟨20000000, 0, 10000000, 0, 0⟩ = 30000000 ∧
+    steuer { vorgang := .erwerb .unterLebenden, luf := false, angehoerig := false, gegenleistung := some (beimKauf ⟨20000000, 0, 10000000, 0, 0⟩),
+             wert := 20000000, gemeinerWert := 0, immobiliengesellschaft := false, alleGesellschafterAngehoerig := false,
+             verwirklicht := some ⟨2026, 3, 1⟩, steuerschuld := ⟨2026, 3, 1⟩, todDesErblassers := none, gewaehlt2016 := false } 0 = some 1050000 ∧
+    steuer { vorgang := .erwerb .unterLebenden, luf := false, angehoerig := false, gegenleistung := some 20000000, wert := 20000000,
+             gemeinerWert := 0, immobiliengesellschaft := false, alleGesellschafterAngehoerig := false, verwirklicht := some ⟨2026, 3, 1⟩,
+             steuerschuld := ⟨2026, 3, 1⟩, todDesErblassers := none, gewaehlt2016 := false } 0 = some 700000 := by
   decide
 
 end AustrianLawLean.Fragen.Wohnungskauf

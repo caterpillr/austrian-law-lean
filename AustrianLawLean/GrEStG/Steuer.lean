@@ -123,7 +123,8 @@ inductive Rechtsvorgang where
 
 /-- § 1 Abs 1: Der Vorgang bezieht sich auf ein inländisches Grundstück und ist einer der Z 1 oder 2.
     `false` heißt: kein Tatbestand des Abs 1 Z 1 oder 2; Abs 1 Z 3 bis 5 rechnet `GrEStG/Abtretung`,
-    Abs 2 `GrEStG/Verwertungsbefugnis`, Abs 3 `GrEStG/Anteile`. -/
+    Abs 2 `GrEStG/Verwertungsbefugnis`, Abs 3 `GrEStG/Anteile`.
+    @key 10004531/p1/abs1/z1, 10004531/p1/abs1/z2 -/
 def steuerbar (v : Rechtsvorgang) (inlandsgrundstueck : Bool) : Bool :=
   inlandsgrundstueck && v != .ohneUebereignung
 
@@ -149,27 +150,31 @@ structure Erwerb where
   deriving DecidableEq, Repr
 
 /-- § 7 Abs 1 Z 1 lit a: Einstufung nach dem Verhältnis von Gegenleistung zu Grundstückswert
-    (Kreuzmultiplikation: 30 Prozent, 70 Prozent). -/
+    (Kreuzmultiplikation: 30 Prozent, 70 Prozent).
+    @key 10004531/p7/abs1/strich1, 10004531/p7/abs1/strich2, 10004531/p7/abs1/strich3, 10004531/p7/abs1/s1 -/
 def entgeltlichkeit (g w : Nat) : Entgeltlichkeit :=
   if g * 100 ≤ 30 * w then .unentgeltlich
   else if g * 100 ≤ 70 * w then .teilentgeltlich
   else .entgeltlich
 
 /-- § 7 Abs 1 Z 1 lit a und c: Erwerb im begünstigten Personenkreis gilt als unentgeltlich, sonst
-    entscheidet die Gegenleistung. -/
+    entscheidet die Gegenleistung.
+    @key 10004531/p7/abs1/litc -/
 def einstufung (e : Erwerb) : Entgeltlichkeit :=
   if beguenstigt e.verhaeltnis then .unentgeltlich
   else entgeltlichkeit e.gegenleistung e.grundstueckswert
 
 /-- § 4 Abs 1 und Abs 3 Z 1: Bemessungsgrundlage. Beim unentgeltlichen und teilentgeltlichen
-    Erwerb der Grundstückswert, sonst die Gegenleistung, mindestens der Grundstückswert. -/
+    Erwerb der Grundstückswert, sonst die Gegenleistung, mindestens der Grundstückswert.
+    @key 10004531/p4/abs1, 10004531/p4/abs3/z1 -/
 def grundlage (e : Erwerb) : Nat :=
   if einstufung e = .entgeltlich then max e.gegenleistung e.grundstueckswert
   else e.grundstueckswert
 
 /-- Stufentarif, bezogen auf einen Gesamtbetrag `x` (Cent), in Tausendstel Cent: die ersten
     250 000 Euro zu 0,5 Prozent, die nächsten 150 000 Euro zu 2 Prozent, der Rest zu 3,5 Prozent
-    (§ 7 Abs 1 Z 2 lit a). -/
+    (§ 7 Abs 1 Z 2 lit a).
+    @key 10004531/p7/z2/lita, 10004531/p7/abs1/z2/lita/s1/satz1 -/
 def stufenBetrag (x : Nat) : Nat :=
   min x 25000000 * 5 + (min x 40000000 - min x 25000000) * 20 + (x - min x 40000000) * 35
 
@@ -178,7 +183,8 @@ def stufenBetrag (x : Nat) : Nat :=
 def stufenSteuer (v w : Nat) : Nat :=
   (stufenBetrag (v + w) - stufenBetrag v) / 1000
 
-/-- Normaltarif: 3,5 Prozent (§ 7 Abs 1 Z 3), in Cent. -/
+/-- Normaltarif: 3,5 Prozent (§ 7 Abs 1 Z 3), in Cent.
+    @key 10004531/p7/abs1/z2/litc/satz3 -/
 def regelSteuer (x : Nat) : Nat := x * 35 / 1000
 
 /-- Die Steuer (Cent): Unterhalb der Freigrenze von 1 100 Euro keine (§ 3 Abs 1 Z 1 lit a), sonst

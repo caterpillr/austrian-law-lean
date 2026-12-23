@@ -62,8 +62,8 @@ Ereignisart der Steuerschuld geführt.
 * § 18 Abs 1 Satz 2 bis 4: Befreiungen anderer Gesetze, völkerrechtliche Begünstigungen und die §§ 2 und 10 des Strukturverbesserungsgesetzes.
 * § 18 Abs 2p Satz 6 und 2w Satz 7 (Treuhandanteile vom 31. Dezember 2015) rechnet `GrEStG/Gesellschaftsgrundstueck`, 2w Satz 8 (alter
   Abs 2a) `GrEStG/Mehrfacherwerb`.
-* § 18 Abs 2g (letztmalige Anwendung der früheren Z 3 auf Nachlassteilungen, wenn der Erblasser vor dem 1. August 2008 starb) und Abs 2t Z 1
-  (§ 18 Abs 2p vorletzter Satz ab 15. August 2018): aufgehobene Befreiung bzw. Übergangsrecht über Übergangsrecht.
+* Die Voraussetzungen der früheren Befreiung des § 3 Abs 1 Z 3 (gerechnet ist nur, ob sie noch anzuwenden ist, `nachlassteilungAlt`) und
+  § 18 Abs 2t Z 1 (§ 18 Abs 2p vorletzter Satz ab 15. August 2018, Verweiskorrektur).
 * § 18 Abs 2u Satz 2, 2x Satz 1: Inkrafttreten an Kundmachungstagen, die nicht im Text stehen. Der Tag des Abs 2r (15. August 2018) stammt aus dem
   Inkrafttretensdatum der RIS-Fassungen.
 * § 18 Abs 3 und 4, Art 79 Abs 1, Art 5 § 1 Satz 2: Verweisungen, Vollziehung, Änderungen anderer Gesetze, Verwaltungsvorbereitung.
@@ -213,7 +213,7 @@ private def oder (a b : Option Bool) : Option Bool :=
 /-- Gilt die neue Regel für diesen Fall? `none`: der maßgebliche Tag fehlt. Die Übergangsregeln des § 18; weitere Stichtage
     stehen an ihrem Tatbestand (`Steuerschuld.entstehung`, `Erklaerung.erklaerungsFrist`, `Rueckabwicklung.nichtfestsetzung`). §§ 10 bis 16 über
     `verfahrensfassung`.
-    @key 10004531/p18/abs1/satz1, 10004531/p18/abs2/satz1, 10004531/p18/abs2a, 10004531/p18/abs2b, 10004531/p18/abs2c, 10004531/p18/abs2d, 10004531/p18/abs2e/satz1, 10004531/p18/abs2f/satz1, 10004531/p18/abs2f/satz3, 10004531/p18/abs2h/satz1, 10004531/p18/abs2r, 10004531/p18/abs2i/satz1, 10004531/p18/abs2i/satz2, 10004531/p18/abs2l/satz2, 10004531/p18/abs2p/satz2, 10004531/p18/abs2s, 10004531/p18/abs2t, 10004531/p18/abs2j, 10004531/p18/abs2k, 10004531/p18/abs2l/satz1, 10004531/p18/abs2m/satz1, 10004531/p18/abs2n/satz1, 10004531/p18/abs2o, 10004531/p18/abs2p/satz1, 10004531/p18/abs2q, 10004531/p18/abs2u/satz1, 10004531/p18/abs2v, 10004531/p18/abs2w/satz1, 10004531/p18/abs2x/satz2, 10004531/p18/abs2x/satz3, 10004531/p18/abs2e/satz3, 10004531/p18/abs2f/satz2, 10004531/p18/abs2h/satz2, 10004531/p18/abs2w/satz2 -/
+    @key 10004531/p18/abs1/satz1, 10004531/p18/abs2/satz1, 10004531/p18/abs2a, 10004531/p18/abs2b, 10004531/p18/abs2c, 10004531/p18/abs2d, 10004531/p18/abs2e/satz1, 10004531/p18/abs2f/satz1, 10004531/p18/abs2f/satz3, 10004531/p18/abs2h/satz1, 10004531/p18/abs2r, 10004531/p18/abs2i/satz1, 10004531/p18/abs2i/satz2, 10004531/p18/abs2l/satz2, 10004531/p18/abs2p/satz2, 10004531/p18/abs2s, 10004531/p18/abs2t/satz1, 10004531/p18/abs2t/z2, 10004531/p18/abs2j, 10004531/p18/abs2k, 10004531/p18/abs2l/satz1, 10004531/p18/abs2m/satz1, 10004531/p18/abs2n/satz1, 10004531/p18/abs2o, 10004531/p18/abs2p/satz1, 10004531/p18/abs2q, 10004531/p18/abs2u/satz1, 10004531/p18/abs2v, 10004531/p18/abs2w/satz1, 10004531/p18/abs2x/satz2, 10004531/p18/abs2x/satz3, 10004531/p18/abs2e/satz3, 10004531/p18/abs2f/satz2, 10004531/p18/abs2h/satz2, 10004531/p18/abs2w/satz2 -/
 def neu (r : Regel) (f : Fall) : Option Bool :=
   match anknuepfung r with
   | .verwirklichung => ab (stichtag r) f.verwirklicht
@@ -316,6 +316,21 @@ def wahlrecht2016 (steuerschuld : Datum) (verwirklicht tod : Option Datum) : Boo
 theorem wahlrecht_2016_beispiele :
     wahlrecht2016 ⟨2016, 1, 1⟩ (some ⟨2015, 12, 31⟩) none = true ∧ wahlrecht2016 ⟨2016, 1, 1⟩ none (some ⟨2015, 12, 31⟩) = true ∧
     wahlrecht2016 ⟨2015, 12, 31⟩ (some ⟨2015, 1, 1⟩) none = false ∧ wahlrecht2016 ⟨2016, 1, 1⟩ (some ⟨2016, 1, 1⟩) none = false := by
+  decide
+
+/-- § 18 Abs 2g: § 3 Abs 1 Z 3 (alte Fassung, Teilung des Nachlasses unter Miterben) ist letztmalig auf Erwerbsvorgänge eines zum Nachlass
+    gehörigen Grundstückes durch Miterben zur Teilung des Nachlasses anzuwenden, wenn der Erblasser vor dem 1. August 2008 verstorben ist.
+    `false` heißt nur: die alte Befreiung ist nicht mehr anzuwenden (auch wenn der Tag fehlt: dann `none`). Was die alte Befreiung selbst
+    verlangte, wird nicht gerechnet.
+    @key 10004531/p18/abs2g -/
+def nachlassteilungAlt (durchMiterbenZurTeilungDesNachlasses : Bool) (todDesErblassers : Option Datum) : Option Bool :=
+  if !durchMiterbenZurTeilungDesNachlasses then some false
+  else todDesErblassers.map fun t => Datum.lt t (stichtag .erbschaft2008)
+
+/-- Befund: Tod am 31. Juli 2008 ja, am 1. August 2008 nein; ohne Teilung unter Miterben nie, ohne Todestag offen. -/
+theorem grest_nachlassteilung_grenze :
+    nachlassteilungAlt true (some ⟨2008, 7, 31⟩) = some true ∧ nachlassteilungAlt true (some ⟨2008, 8, 1⟩) = some false ∧
+    nachlassteilungAlt false (some ⟨2008, 7, 31⟩) = some false ∧ nachlassteilungAlt true none = none := by
   decide
 
 /-! ## Entstehung bei Übergaben um den 1. August 2008 (Abs 2f Satz 4 bis 6) -/
@@ -546,7 +561,7 @@ theorem strafbestimmung_beispiele :
     @nicht-modelliert 10004531/p18/abs1/satz4: §§ 2 und 10 Strukturverbesserungsgesetz (Bilanzstichtag); Befreiungsrecht.
     @nicht-modelliert 10004531/p18/abs2/satz2: Beispiele zum alten Recht (GrEStG 1955), das nicht gelesen wurde.
     @nicht-modelliert 10004531/p18/abs2p/satz4: Klarstellung: das Inkrafttreten verwirklicht keinen Erwerbsvorgang.
-    @nicht-modelliert 10004531/p18/abs2g: Letztmalige Anwendung des § 3 Abs 1 Z 3 auf Nachlassteilungen bei Tod vor dem 1. August 2008; Befreiungsrecht.
+    @nicht-modelliert 10004531/p18/abs2t/z1: Verweiskorrektur ohne sachliche Änderung; gerechnet in `Gesellschaftsgrundstueck.treuhandZurechnungAnzuwenden`.
     @nicht-modelliert 10004531/p18/abs2u/satz2: Inkrafttreten am Tag nach der Kundmachung, der im Text nicht steht.
     @nicht-modelliert 10004531/p18/abs2w/satz3: Klarstellung: das Inkrafttreten verwirklicht keinen Erwerbsvorgang.
     @nicht-modelliert 10004531/p18/abs2w/satz9: Ende der Fundstellenangabe des Satzes davor.

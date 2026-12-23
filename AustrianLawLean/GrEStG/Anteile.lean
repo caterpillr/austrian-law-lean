@@ -297,7 +297,8 @@ structure Gesellschaft where
 
 /-- § 4 Abs 4 Satz 3 und 4: Erfüllt die Gesellschaft eines der beiden Kriterien („überwiegend“, also
     mehr als die Hälfte)? Die Kriterien sind im Gesetz nur Beispiele („insbesondere“); das Modell
-    prüft nur diese. -/
+    prüft nur diese.
+    @key 10004531/p4/abs4/satz3, 10004531/p4/abs4/satz4, 10004531/p4/abs4/z1/satz1, 10004531/p4/abs4/z1/satz2, 10004531/p4/abs4/z2, 10004531/p4/abs4/s1 -/
 def immobiliengesellschaft (g : Gesellschaft) : Bool :=
   decide (500 < g.vermoegenGrundstuecke) || decide (500 < g.einkuenfteGrundstuecke)
 
@@ -319,12 +320,14 @@ structure Vorgang where
 def vomGemeinenWert (v : Vorgang) : Bool :=
   immobiliengesellschaft v.gesellschaft && !v.alleAngehoerige
 
-/-- § 4 Abs 3 Z 2 und Abs 4: Bemessungsgrundlage, der Grundstückswert oder der gemeine Wert. -/
+/-- § 4 Abs 3 Z 2 und Abs 4: Bemessungsgrundlage, der Grundstückswert oder der gemeine Wert.
+    @key 10004531/p4/abs3/z2, 10004531/p4/abs4/satz1 -/
 def bemessung (v : Vorgang) : Nat :=
   if vomGemeinenWert v then v.gemeinerWert else v.grundstueckswert
 
 /-- § 7 Abs 1 Z 2 lit c: Steuersatz in Promille, 35 (3,5 Prozent) bei einer Immobiliengesellschaft,
-    deren Steuer vom gemeinen Wert zu berechnen ist, sonst 5 (0,5 Prozent). -/
+    deren Steuer vom gemeinen Wert zu berechnen ist, sonst 5 (0,5 Prozent).
+    @key 10004531/p7/abs1/z2/litc/satz1 -/
 def satzPromille (v : Vorgang) : Nat :=
   if vomGemeinenWert v then 35 else 5
 
