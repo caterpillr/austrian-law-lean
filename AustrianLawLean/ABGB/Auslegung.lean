@@ -106,7 +106,8 @@ Zitate:
   sagt nur, der Vorrang der Wortauslegung vor der subjektiv-historischen gelte nur, wo die objektiv-teleologischen Kriterien keine oder
   widersprüchliche Ergebnisse liefern (RS0008765, RS0109735), und dass bei der wörtlichen Auslegung nicht stehenzubleiben ist, wenn Bestimmungen
   sinnlos blieben (RS0010053). Der OGH sagt außerdem, selbst der eindeutige Gesetzeswortlaut sei keine unübersteigbare Grenze juristischer
-  Argumentation (RS0008765, mit einer Gegenausnahme im Beisatz T2); der Satz des VwGH und diese Rechtssätze stehen in Spannung, siehe
+  Argumentation (RS0008765, mit einer Gegenausnahme im Beisatz T2), andererseits nach RS0031382, Auslegung brauche es nur bei mehrdeutigen
+  Bestimmungen; siehe
   `ABGB.AuslegungWortlaut` (Issue #399). Ob ein Wortlaut eindeutig ist, ist Parameter.
 * **Die Stufenfolge des § 7 ist eine Vorrangfolge** (`stufe1_geht_vor`, `stufe2_nur_nach_stufe1`, `offen_gdw`, `stufenfolge_hat_beleg`): Eine
   spätere Stufe wird nur befragt, wenn die frühere nichts entscheidet; entscheidet keine, ist der Ausgang offen und nicht „kein Anspruch“.
@@ -954,8 +955,8 @@ def Methode.wortlautgruppe : Methode → Bool
 /-- Die zulässigen Argumente: Ist der Wortlaut eindeutig (Parameter), zählen nur Argumente der Wortlautgruppe, denn „besteht für eine
     weitergehende Interpretation nach anderen Methoden grundsätzlich kein Raum mehr“ (VwGH, ECLI:AT:VWGH:2022:RO2018080001.J03, 1 Entscheidung;
     ebenso ECLI:AT:VWGH:2025:RA2024010068.L01, 2). Ist er nicht eindeutig, zählen alle. **Modellentscheidung:** Die Rechtssätze sind solche des VwGH
-    zu Verwaltungsgesetzen und sagen „grundsätzlich“; das Modell macht daraus eine Regel ohne Ausnahme für jeden Bereich. Beim OGH gilt das so
-    nicht (`ABGB.AuslegungWortlaut`, RS0008765, RS0010053). Die Wortlautgruppe
+    zu Verwaltungsgesetzen und sagen „grundsätzlich“; das Modell macht daraus eine Regel ohne Ausnahme für jeden Bereich. Beim OGH sind die
+    Rechtssätze dazu nicht einheitlich (`ABGB.AuslegungWortlaut`, RS0031382 gegen RS0008788). Die Wortlautgruppe
     (Wortsinn und Zusammenhang) folgt dem VwGH-Satz zum Vorrang der Wortinterpretation „in Verbindung mit der grammatikalischen und der
     systematischen Auslegung“. -/
 def zulaessige {L : Type} (eindeutig : Bool) (args : List (Argument L)) : List (Argument L) :=
