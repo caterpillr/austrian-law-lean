@@ -41,7 +41,8 @@ ohne Geltungssperre modelliert; ob ihre Absätze 4 und 5 bzw. 3 vor 2008 anders 
 
 ## Rechtsprechung
 
-Nicht abgefragt in diesem Modul. Die Modelle dieser Datei sind Gesetzeswortlaut.
+Abgefragt am 23. Dezember 2026 (VfGH, Entscheidungstexte): keine Treffer zu diesem Gesetz (Prüfblatt, Tabelle 3). Die Modelle dieser Datei
+sind Gesetzeswortlaut.
 
 ## Befunde
 

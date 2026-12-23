@@ -42,7 +42,8 @@ Für 2014 bis April 2016 ist die Aussage des Modells daher ohne Geltungsbeginn z
 
 ## Rechtsprechung
 
-Nicht abgefragt in diesem Modul. Die Bestimmungen sind hier aus dem Gesetzeswortlaut modelliert; die Jahresfrist folgt dem AVG nach der Verweisung in § 12 Abs 1.
+Abgefragt am 23. Dezember 2026 (LVwG und VwGH, Rechtssätze und Entscheidungstexte): keine Treffer zu „Volksbegehren“ in diesen Gerichten
+(Prüfblatt, Tabelle 3). Die Bestimmungen sind hier aus dem Gesetzeswortlaut modelliert; die Jahresfrist folgt dem AVG nach der Verweisung in § 12 Abs 1.
 
 ## Befunde
 
