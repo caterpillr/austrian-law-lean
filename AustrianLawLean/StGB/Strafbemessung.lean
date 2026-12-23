@@ -85,7 +85,7 @@ Keine dokumentierte Abweichung in diesen Paragraphen. Zur Frage, ob §§ 39 und 
 **Annahmen:**
 * Ob ein Milderungsgrund vorliegt, ist eine Eingabe; die Liste des § 34 ist nicht abschließend („insbesondere“), daher
   `Milderungsgrund.sonstiger`.
-* § 19 JGG wurde nicht gelesen; die dort vorgesehenen Strafdrohungen sind eine Eingabe (`jgg19`).
+* Die in § 19 JGG vorgesehenen Strafdrohungen sind eine Eingabe (`jgg19`); `JGG.Strafdrohung.abs1Drohung` rechnet § 19 Abs 1 JGG (Abs 4 siehe `JGG.Strafdrohung.drohung19`).
 
 ## Nicht modelliert
 
