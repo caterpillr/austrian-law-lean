@@ -1,0 +1,213 @@
+/-!
+# Unterstützungsfondsgesetz – Alleinerziehende: Höhe und Einkommen (§§ 5, 6 UFAEG)
+
+Keine Rechtsauskunft. Siehe README.
+
+Quelle: RIS, Bundesrecht, „Unterstützungsfondsgesetz – Alleinerziehende“, BGBl. I Nr. 44/2026, Fassung vom
+23. 12. 2026 (Abfrage über das RIS, CC BY 4.0). Dokumentnummern: § 5 NOR40278809, § 6 NOR40278810.
+
+Wortlaut, Auszüge:
+- § 5 Abs 1: „in Höhe des halben Richtsatzes für pensionsberechtigte Halbwaisen gemäß § 293 Abs. 1 lit. c sublit. aa
+  erster Fall ASVG“, vervielfacht mit dem Anpassungsfaktor nach § 108f ASVG; 12-mal jährlich pro Kind.
+- § 6 Abs 2: Zuwendungen können gewährt werden, wenn das monatliche Netto-Gesamteinkommen „einen Betrag von
+  2 768 Euro pro Monat 12-mal nicht übersteigt“.
+- § 6 Abs 4: Übersteigt das Einkommen die Grenze um weniger als den doppelten Betrag der wiederkehrenden Leistung,
+  ist die Leistung um den halben Differenzbetrag zu verringern. Bei einer Zuwendungshöhe von weniger als 10 Euro
+  ist keine Zuwendung zu gewähren.
+
+Alle Beträge in Cent (Nat). Der Richtsatz ist eine Eingabe: Das Gesetz verweist auf den ASVG-Richtsatz und auf die
+Anpassung nach § 108f ASVG; beides steht nicht im Gesetzestext dieser Datei.
+
+## Rechtsprechung
+
+Keine Rechtsprechung gefunden, abgefragt am 23. 12. 2026 über das RIS (Justiz, Vwgh, Vfgh; Rechtssätze und
+Entscheidungstexte), jeweils 0 Treffer zum Gesetzesnamen. Das Gesetz gilt seit 1. 7. 2026.
+
+## Befunde
+
+* **Einkommensgrenze und Abschmelzung** (`monatsbetrag`): Bis zur Grenze gilt die volle Leistung. Darüber sinkt sie
+  um die Hälfte des Überschusses, und zwar bis der Überschuss den doppelten Betrag der Leistung erreicht. Der
+  Satz `monatsbetrag_grenze_plus_eins` zeigt, dass ein Cent über der Grenze noch nichts kostet (Halbierung
+  abgerundet); die Beispiele darunter zeigen die erste Stufe der Kürzung und den Übergang an der Grenze.
+* **Die Mindestgrenze wirkt nach der Abschmelzung** (`mindest`): Eine verringerte Leistung unter 10 Euro entfällt
+  ganz. Die Schwelle gilt für die gekürzte Summe; das Beispiel mit 49 999 Cent Überschuss zeigt, dass ein Rest von
+  einem Cent entfällt, und das Beispiel mit 48 002 Cent, dass 999 Cent entfallen, während 1 000 Cent bleiben.
+* **Monotonie** (`monatsbetrag_antiton`): Ein höheres Einkommen führt nie zu einer höheren Zuwendung.
+* **Einkommen** (`Geldleistung`, `anrechenbar`): Jede der vierzehn Ausnahmen des § 6 Abs 1 Z 1 bis 14 ist ein eigener
+  Konstruktor. Nur die dauernde Ertragsquelle zählt; das Beispiel zu `anrechenbaresEinkommen` prüft die Ausnahmen
+  gegen eine Summe aus Ertrag und Ausnahmen.
+
+## Lesarten
+
+* **Rundung der Abschmelzung** (Lesart): Der halbe Differenzbetrag wird in ganzen Cent abgerundet
+  (`(einkommen - grenze) / 2`). Der Gesetzestext sagt nichts zur Rundung.
+* **Zusatzzuwendungen** (Lesart, `jahresbetrag`): § 5 Abs 1 Satz 2 gibt Begünstigten nach § 4 Abs 2 Z 2 „zusätzlich
+  zwei Zuwendungen jährlich“. Das Modell rechnet jede als eine Monatsrate. Der Wortlaut lässt offen, ob die beiden
+  Zuwendungen eine andere Höhe haben.
+* **Einkommen als Monatswert** (Lesart, `monatlichesEinkommen`): Bei schwankendem Einkommen gilt nach § 6 Abs 2
+  Satz 2 ein Zwölftel des Kalenderjahreseinkommens; das Modell rechnet ganzzahlig.
+
+## Nicht modelliert
+
+* Die Indexierung: § 6 Abs 3 vervielfacht die Grenze jährlich mit dem Anpassungsfaktor nach § 108f ASVG. Die
+  Grenze im Modell (`grenzeCent`) ist der Betrag des Gesetzestextes in der Fassung vom 23. 12. 2026; eine künftige
+  Anpassung wird als andere Grenze eingegeben, nicht aus dem Gesetz abgeleitet.
+* Der Richtsatz (§ 5 Abs 1) ist eine Eingabe; sein Betrag steht nicht im Modell.
+* Mehrere Kinder: Die Abschmelzung wirkt auf die Summe der Monatsleistungen oder je Kind; der Wortlaut sagt es nicht.
+  Das Modell rechnet die Abschmelzung für ein Kind.
+* Starthilfe (§ 5 Abs 2) und Härtefälle (§ 5 Abs 3): Ermessen, nicht modelliert.
+* Der Nachweis (§ 6 Abs 5) und die Auszahlung: nicht modelliert.
+* Befristung (§ 5 Abs 1, § 9 Abs 2) und Teilmonate: `jahresbetrag` rechnet zwölf volle Monate.
+* Befreiung nach § 6 Abs 6: Die Tatsache `befreit` ist eine Eingabe; die Liste der Nachweise ist nicht geprüft.
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: §§ 5, 6 UFG-AE | `monatsbetrag_grenze_plus_eins`, `monatsbetrag_antiton`, `zuwendungMonat`
+
+namespace AustrianLawLean.UFAEG.Zuwendung
+
+/-- § 6 Abs 2 Satz 1: Einkommensgrenze, 2 768 Euro monatlich, in Cent, Betrag der Fassung vom 23. 12. 2026. Die
+    jährliche Anpassung nach § 6 Abs 3 ist keine Änderung dieser Konstante, sondern eine andere Grenze: Die Funktionen
+    nehmen die Grenze als Eingabe `grenze`. -/
+def grenzeCent : Nat := 276800
+
+/-- § 6 Abs 4 Satz 3: Eine Zuwendung unter 10 Euro (1 000 Cent) wird nicht gewährt. -/
+def mindest (r : Nat) : Nat := if r < 1000 then 0 else r
+
+/-- § 6 Abs 4 Satz 1 und 2: Die Leistung vor der Mindestgrenze. Liegt das Einkommen über der Grenze um weniger als
+    den doppelten Betrag der Leistung, sinkt sie um die Hälfte des Überschusses (Lesart: abgerundet). Ist der
+    Überschuss so groß, dass nichts übrig bleibt, ist sie null. -/
+def rohbetrag (grenze leistung einkommen : Nat) : Nat :=
+  if einkommen ≤ grenze then leistung
+  else if 2 * leistung ≤ einkommen - grenze then 0
+  else leistung - (einkommen - grenze) / 2
+
+/-- Die monatliche Zuwendung für ein Kind: Abschmelzung, dann die Mindestgrenze. `leistung` ist der halbe Richtsatz
+    (§ 5 Abs 1) als Eingabe in Cent; `einkommen` das monatliche Netto-Gesamteinkommen in Cent. -/
+def monatsbetrag (grenze leistung einkommen : Nat) : Nat :=
+  mindest (rohbetrag grenze leistung einkommen)
+
+/-- § 6 Abs 6: Wer den Bezug einer der genannten Leistungen nachweist (ORF-Befreiung, Ausgleichszulage, Sozialhilfe
+    u. a.), ist von der Voraussetzung des Abs 2 befreit. Die Abschmelzung entfällt dann; es bleibt die Mindestgrenze.
+    `befreit` ist eine Tatsache-Eingabe. -/
+def zuwendungMonat (befreit : Bool) (grenze leistung einkommen : Nat) : Nat :=
+  if befreit = true then mindest leistung else monatsbetrag grenze leistung einkommen
+
+/-! ## Sätze -/
+
+/-- Bis zur Grenze und mindestens 10 Euro: die volle Leistung. -/
+theorem monatsbetrag_voll (l e : Nat) (hl : 1000 ≤ l) (he : e ≤ grenzeCent) : monatsbetrag grenzeCent l e = l := by
+  simp [monatsbetrag, rohbetrag, mindest, he, show ¬ (l < 1000) by omega]
+
+/-- Ein Cent über der Grenze kostet nichts (die Hälfte des Überschusses, abgerundet, ist null). -/
+theorem monatsbetrag_grenze_plus_eins (l : Nat) (hl : 1000 ≤ l) :
+    monatsbetrag grenzeCent l (grenzeCent + 1) = l := by
+  have h1 : ¬ (grenzeCent + 1 ≤ grenzeCent) := by unfold grenzeCent; omega
+  have h2 : ¬ (2 * l ≤ 1) := by omega
+  have h3 : ¬ (l < 1000) := by omega
+  simp [monatsbetrag, rohbetrag, mindest, h1, h2, h3]
+
+/-- Monotonie: ein höheres Einkommen führt nie zu einer höheren Zuwendung. -/
+theorem monatsbetrag_antiton (l e₁ e₂ : Nat) (h : e₁ ≤ e₂) : monatsbetrag grenzeCent l e₂ ≤ monatsbetrag grenzeCent l e₁ := by
+  unfold monatsbetrag rohbetrag mindest at *
+  repeat' split
+  all_goals omega
+
+/-- Beispiel mit der Leistung 250 Euro (Beispielbetrag, kein Richtsatz) und 2 Cent Überschuss: die Leistung sinkt um
+    1 Cent. -/
+example : monatsbetrag grenzeCent 25000 (grenzeCent + 2) = 24999 := by decide
+
+/-- Beispiel: Eine Kürzung auf genau 10 Euro bleibt bestehen. -/
+example : monatsbetrag grenzeCent 25000 (grenzeCent + 48000) = 1000 := by decide
+
+/-- Beispiel: Ein Überschuss von 48 002 Cent lässt 999 Cent übrig, unter der Mindestgrenze: keine Zuwendung. -/
+example : monatsbetrag grenzeCent 25000 (grenzeCent + 48002) = 0 := by decide
+
+/-- Beispiel: Der Überschuss 49 999 Cent lässt 1 Cent übrig, unter der Mindestgrenze: keine Zuwendung. -/
+example : monatsbetrag grenzeCent 25000 (grenzeCent + 49999) = 0 := by decide
+
+/-- Beispiel: Der doppelte Betrag der Leistung nimmt sie vollständig weg. -/
+example : monatsbetrag grenzeCent 25000 (grenzeCent + 50000) = 0 := by decide
+
+/-- Beispiel: 2 800 Euro Einkommen bei 250 Euro Leistung (Beispielbetrag): 32 Euro Überschuss, die Hälfte davon
+    (16 Euro) wird abgezogen, es bleiben 234 Euro. -/
+example : monatsbetrag grenzeCent 25000 280000 = 23400 := by decide
+
+/-- Beispiel mit der Grenze: volle Leistung. -/
+example : monatsbetrag grenzeCent 25000 grenzeCent = 25000 := by decide
+
+/-! ## Höhe pro Jahr (§ 5 Abs 1) -/
+
+/-- Die Zuwendung für ein Jahr: zwölf Monatsraten, bei Begünstigten nach § 4 Abs 2 Z 2 zwei weitere
+    (Lesart: jede eine Monatsrate). -/
+def jahresbetrag (monatlich : Nat) (zusatz : Bool) : Nat :=
+  12 * monatlich + (if zusatz = true then 2 * monatlich else 0)
+
+/-- Beispiel: Ohne Zusatz zwölf Raten, mit Zusatz vierzehn. -/
+example : jahresbetrag 25000 false = 300000 ∧ jahresbetrag 25000 true = 350000 := by decide
+
+/-! ## Einkommen (§ 6 Abs 1, Abs 2 Satz 2) -/
+
+/-- Die Geldleistungen des § 6 Abs 1: der Ertrag aus dauernden Ertragsquellen, und die vierzehn Ausnahmen Z 1 bis 14
+    als eigene Konstruktoren. -/
+inductive Geldleistung where
+  /-- Geldleistungen aus dauernden Ertragsquellen (§ 6 Abs 1 Satz 1). -/
+  | ertrag
+  /-- Z 1: Pflegegeld oder vergleichbare Leistungen. -/
+  | pflegegeld
+  /-- Z 2: Leistungen aufgrund einer Behinderung. -/
+  | behinderung
+  /-- Z 3: Sonderzahlungen. -/
+  | sonderzahlung
+  /-- Z 4: Familienbeihilfe (§ 8 FLAG). -/
+  | familienbeihilfe
+  /-- Z 5: Mehrkindzuschlag (§ 9 FLAG). -/
+  | mehrkindzuschlag
+  /-- Z 6: Kinderabsetzbetrag (§ 33 Abs 3 EStG 1988). -/
+  | kinderabsetzbetrag
+  /-- Z 7: Familienbonus Plus (§ 33 Abs 3a EStG 1988). -/
+  | familienbonusPlus
+  /-- Z 8: Kindermehrbetrag (§ 33 Abs 7 EStG 1988). -/
+  | kindermehrbetrag
+  /-- Z 9: Alleinerzieherabsetzbetrag (§ 33 Abs 4 Z 2 EStG 1988). -/
+  | alleinerzieherabsetzbetrag
+  /-- Z 10: Kinderbetreuungsgeld nach dem KBGG. -/
+  | kinderbetreuungsgeld
+  /-- Z 11: Studienbeihilfe nach dem StudFG. -/
+  | studienbeihilfe
+  /-- Z 12: Wohnbeihilfen. -/
+  | wohnbeihilfe
+  /-- Z 13: Familienförderungen nach landesgesetzlichen Vorschriften. -/
+  | landesFamilienfoerderung
+  /-- Z 14: Leistungen zur Abdeckung krisenbedingter Sonder- und Mehrbedarfe. -/
+  | krisenbedingt
+  deriving DecidableEq, Repr
+
+/-- § 6 Abs 1: Nur der Ertrag aus dauernden Ertragsquellen zählt zum anrechenbaren Einkommen; alle vierzehn
+    Ausnahmen zählen nicht. -/
+def anrechenbar : Geldleistung → Bool
+  | .ertrag => true
+  | _ => false
+
+/-- Das anrechenbare Einkommen aus Geldleistungen mit ihrem Betrag in Cent (§ 6 Abs 1). -/
+def anrechenbaresEinkommen (xs : List (Geldleistung × Nat)) : Nat :=
+  ((xs.filter (fun p => anrechenbar p.1)).map (fun p => p.2)).foldl (· + ·) 0
+
+/-- § 6 Abs 2 Satz 2: Bei schwankendem Einkommen gilt ein Zwölftel des Jahreseinkommens als Monatswert
+    (Lesart: ganzzahlig in Cent). -/
+def monatlichesEinkommen (jahreseinkommen : Nat) : Nat := jahreseinkommen / 12
+
+/-- Beispiel: Die Ausnahmen zählen nicht; nur der Ertrag von 2 000 Euro (in Cent) ist das anrechenbare Einkommen. -/
+example :
+    anrechenbaresEinkommen [(.ertrag, 200000), (.pflegegeld, 50000), (.familienbeihilfe, 15000),
+      (.kinderbetreuungsgeld, 30000)] = 200000 := by
+  decide
+
+/-- Beispiel: Mit Befreiung nach § 6 Abs 6 bleibt die Leistung voll, auch bei hohem Einkommen. -/
+example : zuwendungMonat true grenzeCent 25000 (grenzeCent + 50000) = 25000 := by decide
+
+/-- Beispiel: Ein Jahreseinkommen von 3 360 Euro ergibt 280 Euro im Monat. -/
+example : monatlichesEinkommen 336000 = 28000 := by decide
+
+end AustrianLawLean.UFAEG.Zuwendung
