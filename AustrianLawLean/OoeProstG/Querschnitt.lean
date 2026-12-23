@@ -9,11 +9,9 @@ Fassung: RIS, Landesrecht konsolidiert Oberösterreich, „Fassung vom 23.12.202
 StF LGBl. Nr. 80/2012, Änderungen LGBl. Nr. 4/2013, 90/2013, 27/2018 (letzte). Abgefragt am 23. Dezember 2026.
 Dokumentnummern: § 1 LOO40012544, § 2 LOO40018704, § 3 LOO40018705, § 4 LOO40012547, § 5 LOO40018706,
 § 6 LOO40018707, § 7 LOO40018708, § 8 LOO40018709, § 9 LOO40018710, § 10 LOO40012553, § 11 LOO40018711,
-§ 17 LOO40018712, § 19 LOO40012562. Das Gesetz kennt keine Übergangsfrist, die hier modelliert wird (§ 19 Abs 5, 6 siehe unten).
+§ 17 LOO40018712, § 19 LOO40012562. Die Übergangsbestimmungen des § 19 Abs 4 bis 6 sind nicht modelliert (siehe unten).
 
-Modelliert sind die Verbote des § 3 (Mindestalter und Bewilligungspflicht für die Anbahnung), die Bordellbewilligung
-(§ 4 Abs 1), der Abstand nach § 6 Abs 1 Z 1 und die Strafrahmen des § 17 Abs 3 und 4. Weitere Bestimmungen stehen unter
-„Nicht modelliert“.
+Modelliert sind das Mindestalter des § 3 Abs 1 Z 1, der Abstand nach § 6 Abs 1 Z 1 je Einrichtung, die Geldstrafen des § 17 Abs 3 und 4 und die Verlässlichkeit nach § 5 Abs 2 (als Lesart). Die Bewilligungspflicht des § 4 Abs 1 geht nur als Tatbestand der Strafe ein.
 
 § 3 Abs 1 Z 1 Oö. SDLG: „Die Sexualdienstleistung darf von Personen nicht angebahnt oder ausgeübt werden, […] die das 18. Lebensjahr
 noch nicht vollendet haben;“
@@ -55,9 +53,10 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 * Das Gesetz tritt nach § 19 Abs 1 „mit Ablauf des Tages seiner Kundmachung im Landesgesetzblatt für Oberösterreich in Kraft“.
   Der Kundmachungstag des LGBl. Nr. 80/2012 steht im gelesenen Text nicht; das Modell rechnet deshalb nicht ab 2012, sondern ab
-  dem Tag der Fassung LGBl. Nr. 27/2018. Nach dem RIS-Vermerk „Anm: LGBl. Nr. 27/2018“ hat diese Novelle §§ 2, 3, 5 und 6 geändert;
-  die Trefferliste nennt für § 2 die Fassung vom 30. 3. 2018. Für §§ 3, 5 und 6 ist dieser Tag nicht geprüft (offen).
-* Vor diesem Tag gibt die Funktion `mindestalterVerbotAb` kein Ergebnis (`none`), nie das Ergebnis der heutigen Fassung.
+  dem Tag der Fassung LGBl. Nr. 27/2018. Der RIS-Vermerk „Anm: LGBl. Nr. 27/2018“ steht bei §§ 2, 3, 5, 6, 7, 8, 11, 17 und 18;
+  die Trefferliste nennt für § 2 die Fassung vom 30. 3. 2018. Für die übrigen Paragraphen ist dieser Tag nicht geprüft (offen).
+* Nur `mindestalterVerbotAb` ist mit diesem Tag gesperrt (`none` davor). Die übrigen Funktionen rechnen die heutige Fassung ohne Sperre;
+  für Sachverhalte vor 2018 ist ihr Ergebnis nicht geprüft.
 * Die Übergangsbestimmungen des § 19 Abs 5 und 6 (Bordelle, die beim Inkrafttreten bestehen) sind nicht gerechnet, siehe
   „Nicht modelliert“.
 
@@ -66,11 +65,11 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 * **Der Abstand ist eine Grenze, und genau an ihr bleibt die Frage offen:** Eine Einrichtung in mehr als 150 Metern schließt den
   Standort nicht aus, eine in weniger als 150 Metern schon (`oo_abstand_150_grenze`). Ob genau 150 Meter noch im Umkreis liegen,
   sagt der Text nicht; das Modell führt die Lesart als Eingabe mit der Voreinstellung `offen`.
-* **Abgrenzung hebt den Schutz auf, unabhängig vom Abstand:** Liegt eine Bahntrasse oder Einfriedungsmauer dazwischen, reicht
+* **Abgrenzung hebt den Schutz für dieses eine Schutzobjekt auf, unabhängig vom Abstand:** Liegt eine Bahntrasse oder Einfriedungsmauer dazwischen (ohne Verbindungswege und Sichtverbindung), reicht
   auch ein Abstand unter 150 Metern (`oo_abgrenzung_hebt_schutz`). Die Abgrenzung ist eine Tatsache der Eingabe.
 * **Mindestalter ist ein Verbot, kein Bewilligungsgrund:** Wer das 18. Lebensjahr nicht vollendet hat, darf die Sexualdienstleistung
   nicht anbahnen oder ausüben (§ 3 Abs 1 Z 1). Die Rechnung über das Geburtsdatum liegt in `LandesProstitution.Gemeinsam.unter18`.
-* **Wiederholung verdoppelt den Strafrahmen, bei Bordellen ohne Bewilligung wie bei den übrigen Verstößen** (§ 17 Abs 3 und 4;
+* **Wiederholung verdoppelt den Geldstrafenhöchstbetrag, bei Bordellen ohne Bewilligung wie bei den übrigen Verstößen** (§ 17 Abs 3 und 4;
   `oo_wiederholung_verdoppelt`). Was der Text unter „Wiederholungsfall“ versteht, sagt er nicht; das Modell nimmt es als Eingabe.
   Die Höchstbeträge sind in Cent angegeben (10.000 Euro = 1 000 000 Cent).
 * **Die Verlässlichkeit ist nur bei den genannten Fällen geklärt:** Die Fälle in § 5 Abs 2 Z 1 bis 3 nennt der Text mit
@@ -78,6 +77,9 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Nicht modelliert
 
+* § 17 Abs 3 und 4 Freiheitsstrafe (vier beziehungsweise sechs Wochen, zwei beziehungsweise vier Wochen): nicht modelliert, nur die Geldstrafe ist gerechnet.
+* § 19 Abs 4: Berechtigungen nach dem Oö. Polizeistrafgesetz gelten bis höchstens 18 Monate nach Inkrafttreten; für ein bestehendes Bordell ist § 6 Abs 1 Z 1 bei der Erteilung nicht erforderlich. Nicht modelliert.
+* § 11 Abs 2 Z 4 letzter Satz: nachträglich entstandene Einrichtungen sind kein Schließungsgrund. Nicht modelliert.
 * § 3 Abs 1 Z 2 bis 4 (pflegschaftsbehördliche Bedenken, Gesundheitsbuch, Tuberkulose-Reihenuntersuchung): Tatsachen, die nicht
   als Rechnung geführt werden; sie gehen in die Eingaben der Bewilligung ein, ohne Modell.
 * § 3 Abs 2 bis 4 im Übrigen (Mitführen des Gesundheitsbuchs, Überlassung von Räumen, Bewerbungsverbote, Verordnung über
@@ -123,7 +125,8 @@ example : mindestalterVerbotAb ⟨2009, 3, 1⟩ ⟨2027, 2, 28⟩ = some true :=
 /-- § 6 Abs 1 Z 1: Abstand zu einer der genannten Einrichtungen von 150 Metern. Die Eingaben: die Lesart für genau 150 Meter
 (`ja`: noch im Umkreis; `nein`: nicht im Umkreis; `offen`: der Text sagt es nicht), die Tatsache der Abgrenzung nach § 6 Abs 1 Z 1
 (`true`: Bahntrasse oder Einfriedungsmauer ohne Sichtverbindung) und der Abstand zur nächsten Einrichtung in Metern (`none`:
-nicht angegeben). Ist eine Abgrenzung da, besteht der Schutzbereich nicht; sonst gilt der Abstand. -/
+nicht angegeben). Gilt je Schutzobjekt: Ist für dieses eine Abgrenzung da, besteht der Schutzbereich für dieses Objekt nicht; sonst gilt der Abstand.
+Der Standort ist erst zulässig, wenn jedes Schutzobjekt im Umkreis so abgegrenzt ist oder einen ausreichenden Abstand hat (ein Aufruf je Objekt). -/
 def abstandOoe (lesart : Wertung) (abgegrenzt : Bool) (abstandMeter : Option Nat) : Wertung :=
   if abgegrenzt then .ja else abstandAusreichend 150 lesart abstandMeter
 
@@ -134,7 +137,7 @@ theorem oo_abstand_150_grenze :
     abstandOoe .ja false (some 150) = .nein ∧ abstandOoe .offen false none = .offen := by
   decide
 
-/-- Die Abgrenzung hebt den Schutz auf, auch bei 10 Metern: Bahntrasse oder Mauer zwischen Schutzobjekt und Standort. -/
+/-- Die Abgrenzung hebt den Schutz für dieses Schutzobjekt auf, auch bei 10 Metern: Bahntrasse oder Mauer zwischen Schutzobjekt und Standort. -/
 theorem oo_abgrenzung_hebt_schutz (lesart : Wertung) (m : Option Nat) :
     abstandOoe lesart true m = .ja := by
   simp [abstandOoe]
@@ -163,7 +166,7 @@ example : geldstrafeHoechstCent true true = 2000000 := by decide
 /-- Beispiel: ein Verstoß nach § 17 Abs 1 Z 3 bis 9, erstmals: bis 5 000 Euro. -/
 example : geldstrafeHoechstCent false false = 500000 := by decide
 
-/-- § 5 Abs 2 (Verlässlichkeit): Ist eine der Fälle Z 1 bis 3 gegeben, ist die Verlässlichkeit ausgeschlossen (Lesart: der Text
+/-- § 5 Abs 2 (Verlässlichkeit): Ist einer der Fälle Z 1 bis 3 gegeben, ist die Verlässlichkeit ausgeschlossen (Lesart: der Text
 sagt „insbesondere“); sonst bleibt sie `offen`. Eingaben sind die Tatsachen der drei Fälle. -/
 def verlaesslichkeitOoe (z1Verurteilt z2Verstoss z3Konkurs : Bool) : Wertung :=
   if z1Verurteilt || z2Verstoss || z3Konkurs then .nein else .offen
