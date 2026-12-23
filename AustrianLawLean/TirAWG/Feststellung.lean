@@ -1,0 +1,89 @@
+import AustrianLawLean.Grundlagen.Fristende
+import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Wertung
+
+/-!
+# Tiroler Abfallwirtschaftsgesetz: Abänderung eines Feststellungsbescheids innerhalb von acht Wochen (§ 3 Abs 3)
+
+Fassung: RIS, Landesrecht Tirol, Fassung vom 23. Dezember 2026 (abgefragt über das RIS, Gesamtabfrage und Einzelparagraphen), CC BY 4.0.
+Tiroler Abfallwirtschaftsgesetz (`LTI`, Gesetzesnummer `20000390`). Dokumentnummer von § 3: `LTI40049191`, ab 22. April 2023. Frühere Fassungen sind nicht abgefragt; das Modell sagt für Bescheide davor nichts (`none`).
+
+Zitate:
+* **§ 3 Abs 3 Satz 2 Tiroler AWG:** „Unbeschadet des § 68 des Allgemeinen Verwaltungsverfahrensgesetzes 1991 kann ein Feststellungsbescheid von der Landesregierung innerhalb von acht Wochen nach Einlangen abgeändert oder aufgehoben werden, wenn a) der dem Bescheid zugrunde liegende Sachverhalt unrichtig festgestellt oder aktenwidrig angenommen wurde oder b) der Inhalt des Bescheides rechtswidrig ist.“
+* **§ 3 Abs 3 Satz 3 Tiroler AWG:** „Die Zeit des Parteiengehörs ist nicht in die Frist einzurechnen.“
+
+Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+
+## Rechtsprechung
+
+Keine Entscheidung zu § 3 Abs 3 Tiroler AWG gefunden. Abgefragt am 23. Dezember 2026 im RIS: Suche „Abfallwirtschaftsgesetz“ bei den Landesverwaltungsgerichten und beim VwGH, erste Trefferseite; keine Treffer zu Feststellungsbescheiden nach diesem Gesetz. Die Modelle dieser Datei sind Gesetzeswortlaut.
+
+## Geltungsbeginn
+
+Gelesen: § 22 Abs 1 Inkrafttreten (1. Jänner 2009). Die RIS-Fassung von § 3 gilt ab 22. April 2023 (Dokument `LTI40049191`); die letzte Änderung nennt das RIS mit LGBl. Nr. 34/2023, ob genau diese die Fassung von § 3 Abs 3 ändert, ist nicht gesondert geprüft. Für Bescheide, die vor dem 22. April 2023 einlangten, liefert `abaenderungRechtzeitigAm` `none`. Die Hemmung nach Satz 3 ist in derselben Fassung enthalten.
+
+## Befunde
+
+* **Acht Wochen sind 56 Tage (`abaenderungsEnde`):** Die Frist läuft ab dem Einlangen des Feststellungsbescheids; der Tag des Einlangens zählt nicht mit (Lesart). Am 56. Tag ist eine Abänderung noch rechtzeitig, am 57. nicht (`abaenderung_grenze`).
+* **Die Zeit des Parteiengehörs hemmt die Frist (`abaenderungsEnde`, `hemmung`):** Der Text schiebt das Ende um die Zeit des Parteiengehörs hinaus. Das Modell rechnet diese Zeit in Kalendertagen als Eingabe. Wie lange das Parteiengehör dauert und ob es stattfand, ist eine Tatfrage.
+* **Fällt das Ende auf einen freien Tag, ist es offen (`abaenderungRechtzeitig`):** Ob die Verschiebung nach § 33 Abs 2 AVG gilt, sagt der Text nicht; das Modell lässt beide Lesarten offen, zwischen dem rechnerischen Tag und dem verschobenen Werktag.
+* **Ab dem 22. April 2023 (`abaenderungRechtzeitigAm`):** Für Bescheide, die früher einlangten, sagt das Modell nichts (`none`).
+
+**Annahmen (Lesarten):** (1) Die acht Wochen sind Kalenderwochen zu sieben Tagen. (2) Die Frist beginnt am Tag nach dem Einlangen. (3) Die Frist ist eine Höchstfrist der Landesregierung; deshalb ist die Verschiebung mit der Lesart ohne Verschiebung gerechnet, dazwischen offen. (4) Der Grund der Abänderung (Buchstabe a oder b) ist eine Tatfrage; das Modell prüft ihn nicht.
+
+## Nicht modelliert
+
+Das Verfahren der Feststellung nach § 3 Abs 1 und 2 (die Bezirksverwaltungsbehörde, der Antrag, die Übermittlung nach Abs 3 Satz 1), die Aufhebung nach § 68 AVG, die Verfahren zu Abfallkonzepten (§ 6), die Auflegung und Stellungnahmen (§ 6 Abs 2 und 3) und die Strafbestimmungen (siehe `TirAWG.Strafen`).
+
+Keine Rechtsauskunft. Siehe README.
+-/
+
+-- Modultabelle: § 3 Abs 3 Satz 2 und 3 Tiroler AWG | `abaenderungsEnde`, `abaenderungRechtzeitig`, `abaenderung_grenze`
+
+namespace AustrianLawLean.TirAWG.Feststellung
+
+open AustrianLawLean.Grundlagen (Datum)
+open AustrianLawLean.Grundlagen.Wertung (Wertung)
+
+/-- § 3 Abs 3 Satz 2: acht Wochen (56 Tage) nach dem Einlangen des Bescheids; die Zeit des Parteiengehörs (`hemmung` in Kalendertagen, Eingabe) wird nicht eingerechnet (Satz 3). -/
+def abaenderungsEnde (einlangen : Datum) (hemmung : Nat) : Datum :=
+  einlangen.plusTage (56 + hemmung)
+
+/-- Ob eine Abänderung am Tag `versand` noch rechtzeitig ist; offen, wo das Ende auf einen freien Tag fällt (Lesart ohne Verschiebung). -/
+def abaenderungRechtzeitig (einlangen versand : Datum) (hemmung : Nat) : Wertung :=
+  Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung (abaenderungsEnde einlangen hemmung) versand
+
+/-- Die Fassung gilt für Bescheide, die ab dem 22. April 2023 einlangen. -/
+def fassungGilt (stichtag : Datum) : Bool :=
+  Datum.le ⟨2023, 4, 22⟩ stichtag
+
+/-- Wie `abaenderungRechtzeitig`, aber nur, wenn der Stichtag (Tag des Einlangens) nach dem 22. April 2023 liegt; davor `none`. -/
+def abaenderungRechtzeitigAm (stichtag einlangen versand : Datum) (hemmung : Nat) : Option Wertung :=
+  if fassungGilt stichtag then some (abaenderungRechtzeitig einlangen versand hemmung) else none
+
+/-! ## Grenzen der acht Wochen -/
+
+/-- Einlangen am Dienstag, 3. März 2026: das rechnerische Ende ist Dienstag, 28. April 2026, ohne Verschiebung. Am 28. April ist es noch rechtzeitig, am 29. April nicht. -/
+theorem abaenderung_grenze :
+    abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 28⟩ 0 = .ja ∧
+      abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 29⟩ 0 = .nein := by
+  decide
+
+/-- Die Hemmung um zehn Tage verschiebt das Ende auf Freitag, 8. Mai 2026 (kein freier Tag): am 8. Mai noch rechtzeitig, am 9. Mai nicht. -/
+theorem hemmung_verschiebt_ende :
+    abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 5, 8⟩ 10 = .ja ∧
+      abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 5, 9⟩ 10 = .nein ∧
+      abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 4, 28⟩ 10 = .ja := by
+  decide
+
+/-- Nicht-Leerheit: ein Versand am Einlangenstag selbst ist rechtzeitig. -/
+example : abaenderungRechtzeitig ⟨2026, 3, 3⟩ ⟨2026, 3, 3⟩ 0 = .ja := by
+  decide
+
+/-- Vor dem 22. April 2023 ist das Ergebnis unbekannt (`none`). -/
+theorem vor_fassung :
+    abaenderungRechtzeitigAm ⟨2023, 4, 21⟩ ⟨2023, 4, 21⟩ ⟨2023, 4, 22⟩ 0 = none ∧
+      abaenderungRechtzeitigAm ⟨2023, 4, 22⟩ ⟨2023, 4, 22⟩ ⟨2023, 4, 22⟩ 0 = some .ja := by
+  decide
+
+end AustrianLawLean.TirAWG.Feststellung
