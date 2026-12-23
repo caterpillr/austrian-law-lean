@@ -56,7 +56,7 @@ Keine.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 97, 98 und 100 StVG (Vernehmung, Ausführung und Überstellung, Eheschließung) | `stvgAusfuehrungAlternativen`, `stvgAusfuehrungKosten`, `stvgAusfuehrungAufErsuchen`
+-- Modultabelle: §§ 97, 98 und 100 StVG (Vernehmung, Ausführung und Überstellung, Eheschließung) | `stvgAusfuehrungAlternativen`, `stvgAusfuehrungKosten`, `stvgAusfuehrungAufErsuchen`, `stvgVernehmungAusfuehrungStichtage`
 
 namespace AustrianLawLean.StVG.VernehmungAusfuehrung
 
@@ -220,5 +220,13 @@ theorem stvgAusfuehrungKosten :
       ∧ trauungInDerAnstalt true .standesamt = .besteht ∧ trauungInDerAnstalt false .standesamt = .ausgeschlossen
       ∧ trauungInDerAnstalt true (.seelsorger false) = .nichtGeregelt ∧ trauungInDerAnstalt true (.seelsorger true) = .besteht := by
   decide
+
+/-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon. -/
+theorem stvgVernehmungAusfuehrungStichtage :
+    (vernehmungZuGestatten ⟨2018, 5, 24⟩ true true true).isNone = true ∧ (vernehmungZuGestatten ⟨2018, 5, 25⟩ true true true).isSome = true
+      ∧ (ausfuehrungAusAnlass ⟨1969, 12, 31⟩ .ja .ja).isNone = true ∧ (ausfuehrungAusAnlass ⟨1970, 1, 1⟩ .ja .ja).isSome = true
+      ∧ (vonAusfuehrungAbzusehen ⟨1969, 12, 31⟩ true .ja .ja).isNone = true ∧ (vonAusfuehrungAbzusehen ⟨1970, 1, 1⟩ true .ja .ja).isSome = true
+      ∧ (ausfuehrungAufErsuchen ⟨1969, 12, 31⟩ { gefangenerErsucht := true, besondersWichtig := .ja, unaufschiebbar := .ja, persoenlichWirtschaftlichRechtlich := .ja, anwesenheitDringendErforderlich := .ja, unbedenklich := .ja, ohneBeeintraechtigung := .ja }).isNone = true ∧ (ausfuehrungAufErsuchen ⟨1970, 1, 1⟩ { gefangenerErsucht := true, besondersWichtig := .ja, unaufschiebbar := .ja, persoenlichWirtschaftlichRechtlich := .ja, anwesenheitDringendErforderlich := .ja, unbedenklich := .ja, ohneBeeintraechtigung := .ja }).isSome = true := by
+  decide +kernel
 
 end AustrianLawLean.StVG.VernehmungAusfuehrung

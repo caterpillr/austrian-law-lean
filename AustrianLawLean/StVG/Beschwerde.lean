@@ -90,7 +90,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 119, § 121 und �
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 119 bis 121a StVG (Ansuchen, Beschwerde, Frist, Zuständigkeit, Gericht) | `stvgBeschwerdefristWochenende`, `stvgBeschwerdefristAusfertigung`, `stvgBeschwerdeberechtigung`, `stvgEinbringung`
+-- Modultabelle: §§ 119 bis 121a StVG (Ansuchen, Beschwerde, Frist, Zuständigkeit, Gericht) | `stvgBeschwerdefristWochenende`, `stvgBeschwerdefristAusfertigung`, `stvgBeschwerdeberechtigung`, `stvgEinbringung`, `stvgBeschwerdeStichtage`, `stvgBeschwerdeGrenzfaelle`
 
 namespace AustrianLawLean.StVG.Beschwerde
 
@@ -383,6 +383,41 @@ theorem stvgEinbringung :
       ∧ erhebungenAnzustellen ⟨2026, 12, 23⟩ .nein = some .besteht ∧ berichtAnzuschliessen ⟨2026, 12, 23⟩ .ja = some .ausgeschlossen
       ∧ erkenntnisVerkuendungDurch ⟨2026, 12, 23⟩ true .anstaltsleiter = some .ausgeschlossen
       ∧ nachVerkuendungPflichten ⟨2026, 12, 23⟩ true false = some (.besteht, .ausgeschlossen) := by
+  decide +kernel
+
+/-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon. -/
+theorem stvgBeschwerdeStichtage :
+    (ansuchenBerechtigt ⟨1969, 12, 31⟩ .ja .ja).isNone = true ∧ (ansuchenBerechtigt ⟨1970, 1, 1⟩ .ja .ja).isSome = true
+      ∧ (ansuchenAn ⟨1969, 12, 31⟩ true).isNone = true ∧ (ansuchenAn ⟨1970, 1, 1⟩ true).isSome = true
+      ∧ (beschwerdeNachParagraph120 ⟨2013, 12, 31⟩ .ja true).isNone = true ∧ (beschwerdeNachParagraph120 ⟨2014, 1, 1⟩ .ja true).isSome = true
+      ∧ (beschwerdeInhaltGenuegt ⟨2013, 12, 31⟩ true true true).isNone = true ∧ (beschwerdeInhaltGenuegt ⟨2014, 1, 1⟩ true true true).isSome = true
+      ∧ (entscheider ⟨2018, 5, 24⟩ .bediensteter true).isNone = true ∧ (entscheider ⟨2018, 5, 25⟩ .bediensteter true).isSome = true
+      ∧ (erhebungenAnzustellen ⟨2018, 5, 24⟩ .ja).isNone = true ∧ (erhebungenAnzustellen ⟨2018, 5, 25⟩ .ja).isSome = true
+      ∧ (berichtAnzuschliessen ⟨2018, 5, 24⟩ .ja).isNone = true ∧ (berichtAnzuschliessen ⟨2018, 5, 25⟩ .ja).isSome = true
+      ∧ (anhoerungImBeschwerdeverfahren ⟨2018, 5, 24⟩ .ja .ja .ja).isNone = true ∧ (anhoerungImBeschwerdeverfahren ⟨2018, 5, 25⟩ .ja .ja .ja).isSome = true
+      ∧ (nachVerkuendungPflichten ⟨2018, 5, 24⟩ true true).isNone = true ∧ (nachVerkuendungPflichten ⟨2018, 5, 25⟩ true true).isSome = true
+      ∧ (beschwerdeAnOlgZulaessig ⟨2018, 5, 24⟩ .strafgefangener true).isNone = true ∧ (beschwerdeAnOlgZulaessig ⟨2018, 5, 25⟩ .strafgefangener true).isSome = true
+      ∧ (gerichtlichBeschwerdeberechtigt ⟨2013, 12, 31⟩ true).isNone = true ∧ (gerichtlichBeschwerdeberechtigt ⟨2014, 1, 1⟩ true).isSome = true
+      ∧ (einbringungRechtzeitig ⟨2013, 12, 31⟩ .betroffeneBehoerde .ja true).isNone = true ∧ (einbringungRechtzeitig ⟨2014, 1, 1⟩ .betroffeneBehoerde .ja true).isSome = true
+      ∧ (weiterleitungDurchGericht ⟨2013, 12, 31⟩ .betroffeneBehoerde).isNone = true ∧ (weiterleitungDurchGericht ⟨2014, 1, 1⟩ .betroffeneBehoerde).isSome = true
+      ∧ (weiterleitungZurAufsicht ⟨2013, 12, 31⟩ .ja).isNone = true ∧ (weiterleitungZurAufsicht ⟨2014, 1, 1⟩ .ja).isSome = true := by
+  decide +kernel
+
+/-- Grenzfälle: Adressat eines Ansuchens, erster Tag des Standes, 14 Tage ab Zustellung, Form der Einbringung und Absehen von der Anhörung. -/
+theorem stvgBeschwerdeGrenzfaelle :
+    ansuchenAn ⟨2027, 1, 1⟩ true = some .naechstErreichbarerBediensteter
+      ∧ ansuchenAn ⟨2027, 1, 1⟩ false = some .zustaendigerBediensteterZurHausordnungszeit
+      ∧ (beschwerdefristEnde kalender (.verkuendet (t 2014 1 1) none none)).isSome = true
+      ∧ (beschwerdefristEnde kalender (.zugestellt (t 2014 1 1))).isSome = true
+      ∧ beschwerdefristEnde kalender (.zugestellt (t 2027 1 4)) = some (.letzterTag (t 2027 1 18))
+      ∧ rechtzeitig .laeuftNichtNochKeineAusfertigung (t 2027 1 4) = .ja
+      ∧ (beschwerdeOhneEntscheidungRechtzeitig kalender (t 2014 1 1) (t 2014 1 2) .nein).isSome = true
+      ∧ beschwerdeOhneEntscheidungRechtzeitig kalender (t 2027 1 11) (t 2027 1 10) .ja = some .nein
+      ∧ beschwerdeOhneEntscheidungRechtzeitig kalender (t 2027 1 11) (t 2027 1 25) .nein = some .ja
+      ∧ einbringungsformGenuegt true false true = .nichtAusgeschlossen
+      ∧ einbringungsformGenuegt false true true = .nichtAusgeschlossen
+      ∧ einbringungsformGenuegt false false true = .ausgeschlossen
+      ∧ anhoerungImBeschwerdeverfahren ⟨2027, 1, 1⟩ .nein .ja .nein = some .ausgeschlossen := by
   decide +kernel
 
 end AustrianLawLean.StVG.Beschwerde

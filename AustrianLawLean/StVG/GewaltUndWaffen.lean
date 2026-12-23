@@ -70,7 +70,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 104 und § 105 St
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 104 bis 105a StVG (unmittelbare Gewalt, Waffengebrauch, Wegweisung) | `stvgWaffengebrauchNurZ1bis4`, `stvgLebensgefaehrdenderWaffengebrauch`
+-- Modultabelle: §§ 104 bis 105a StVG (unmittelbare Gewalt, Waffengebrauch, Wegweisung) | `stvgWaffengebrauchNurZ1bis4`, `stvgLebensgefaehrdenderWaffengebrauch`, `stvgGewaltUndWaffenStichtage`, `stvgGewaltUndWaffenGrenzfaelle`
 
 namespace AustrianLawLean.StVG.GewaltUndWaffen
 
@@ -259,5 +259,27 @@ theorem stvgGewaltGrundsaetze :
       ∧ wegweisungZulaessig true .nein .nein = .ausgeschlossen ∧ wegweisungZulaessig true .ja .nein = .besteht
       ∧ wegweisungZulaessig false .ja .ja = .nichtGeregelt := by
   decide
+
+/-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon. -/
+theorem stvgGewaltUndWaffenStichtage :
+    (dienstwaffeFuehrbar ⟨2025, 8, 31⟩ true true .ja).isNone = true ∧ (dienstwaffeFuehrbar ⟨2025, 9, 1⟩ true true .ja).isSome = true
+      ∧ (istDienstwaffe ⟨2025, 8, 31⟩ .einsatzstock true true).isNone = true ∧ (istDienstwaffe ⟨2025, 9, 1⟩ .einsatzstock true true).isSome = true
+      ∧ (waffengebrauchImFall ⟨2025, 8, 31⟩ .notwehr).isNone = true ∧ (waffengebrauchImFall ⟨2025, 9, 1⟩ .notwehr).isSome = true
+      ∧ (gelindereMittelErschoepft ⟨2025, 8, 31⟩ .ja .ja).isNone = true ∧ (gelindereMittelErschoepft ⟨2025, 9, 1⟩ .ja .ja).isSome = true
+      ∧ (waffenwahlZulaessig ⟨2025, 8, 31⟩ .ja).isNone = true ∧ (waffenwahlZulaessig ⟨2025, 9, 1⟩ .ja).isSome = true
+      ∧ (andereWaffeZulaessig ⟨2025, 8, 31⟩ true).isNone = true ∧ (andereWaffeZulaessig ⟨2025, 9, 1⟩ true).isSome = true
+      ∧ (waffeGegenMenschen ⟨2025, 8, 31⟩ .notwehr .ja .ja .ja).isNone = true ∧ (waffeGegenMenschen ⟨2025, 9, 1⟩ .notwehr .ja .ja .ja).isSome = true
+      ∧ (lebensgefaehrdenderGebrauch ⟨2025, 8, 31⟩ notwehrFall .ja .ja).isNone = true ∧ (lebensgefaehrdenderGebrauch ⟨2025, 9, 1⟩ notwehrFall .ja .ja).isSome = true := by
+  decide +kernel
+
+/-- Grenzfälle: Welche Waffen Dienstwaffen sein können und dass eines der beiden gelinderen Merkmale genügt. -/
+theorem stvgGewaltUndWaffenGrenzfaelle :
+    istDienstwaffe ⟨2027, 1, 1⟩ .kurzfristigReizendesMittel true false = some .besteht
+      ∧ istDienstwaffe ⟨2027, 1, 1⟩ (.langfeuerwaffe true) true false = some .besteht
+      ∧ istDienstwaffe ⟨2027, 1, 1⟩ (.langfeuerwaffe true) true true = some .ausgeschlossen
+      ∧ istDienstwaffe ⟨2027, 1, 1⟩ .andere true false = some .ausgeschlossen
+      ∧ gelindereMittelErschoepft ⟨2027, 1, 1⟩ .ja .nein = some .nichtAusgeschlossen
+      ∧ gelindereMittelErschoepft ⟨2027, 1, 1⟩ .nein .ja = some .nichtAusgeschlossen := by
+  decide +kernel
 
 end AustrianLawLean.StVG.GewaltUndWaffen

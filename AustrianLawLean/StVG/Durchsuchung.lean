@@ -99,7 +99,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 101, § 101a, § 
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 101 bis 102a StVG (Abschließung, Durchsuchung, Mobilfunk, Suchtmitteltest) | `stvgOberbekleidungKreise`, `stvgWeitergehendeDurchsuchung`, `stvgHaftraumDurchsuchung`, `stvgEntbloesstBesichtigung`
+-- Modultabelle: §§ 101 bis 102a StVG (Abschließung, Durchsuchung, Mobilfunk, Suchtmitteltest) | `stvgOberbekleidungKreise`, `stvgWeitergehendeDurchsuchung`, `stvgHaftraumDurchsuchung`, `stvgEntbloesstBesichtigung`, `stvgDurchsuchungStichtage`, `stvgDurchsuchungGrenzfaelle`
 
 namespace AustrianLawLean.StVG.Durchsuchung
 
@@ -335,5 +335,27 @@ theorem stvgBetretenUndMobilfunk :
       ∧ konsumTest ⟨2026, 12, 23⟩ false true .ja = some .ausgeschlossen ∧ testartZulaessig true .ja = .ausgeschlossen
       ∧ testartZulaessig false .ja = .nichtAusgeschlossen := by
   decide
+
+/-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon. -/
+theorem stvgDurchsuchungStichtage :
+    (betreten ⟨2018, 5, 24⟩ true true true true true).isNone = true ∧ (betreten ⟨2018, 5, 25⟩ true true true true true).isSome = true
+      ∧ (abzugeben ⟨2018, 5, 24⟩ .ja true true).isNone = true ∧ (abzugeben ⟨2018, 5, 25⟩ .ja true true).isSome = true
+      ∧ (endeinrichtungVerboten ⟨2025, 8, 31⟩ true true true).isNone = true ∧ (endeinrichtungVerboten ⟨2025, 9, 1⟩ true true true).isSome = true
+      ∧ (technischesGeraetZulaessig ⟨2025, 8, 31⟩ true true true).isNone = true ∧ (technischesGeraetZulaessig ⟨2025, 9, 1⟩ true true true).isSome = true
+      ∧ (haftraumDurchsuchung ⟨1996, 12, 31⟩ true .ja).isNone = true ∧ (haftraumDurchsuchung ⟨1997, 1, 1⟩ true .ja).isSome = true
+      ∧ (entbloesstBesichtigung ⟨1996, 12, 31⟩ true true true true).isNone = true ∧ (entbloesstBesichtigung ⟨1997, 1, 1⟩ true true true true).isSome = true
+      ∧ (konsumTest ⟨2009, 12, 31⟩ true true .ja).isNone = true ∧ (konsumTest ⟨2010, 1, 1⟩ true true .ja).isSome = true := by
+  decide +kernel
+
+/-- Grenzfälle: Ausweis, technische Geräte, andersgeschlechtliche Anwesende vor dem 1. November 2026. -/
+theorem stvgDurchsuchungGrenzfaelle :
+    absehenVomAusweisZulaessig true true = .nichtAusgeschlossen
+      ∧ absehenVomAusweisZulaessig false true = .ausgeschlossen
+      ∧ technischesGeraetZulaessig ⟨2027, 1, 1⟩ true false false = some .nichtAusgeschlossen
+      ∧ technischesGeraetZulaessig ⟨2027, 1, 1⟩ false true false = some .nichtAusgeschlossen
+      ∧ technischesGeraetZulaessig ⟨2027, 1, 1⟩ false false true = some .nichtAusgeschlossen
+      ∧ entbloesstBesichtigung ⟨2026, 10, 31⟩ true false false false = some .nichtAusgeschlossen
+      ∧ entbloesstBesichtigung ⟨2026, 10, 31⟩ true false false true = some .ausgeschlossen := by
+  decide +kernel
 
 end AustrianLawLean.StVG.Durchsuchung

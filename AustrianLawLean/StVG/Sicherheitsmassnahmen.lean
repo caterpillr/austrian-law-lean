@@ -72,7 +72,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter der Norm § 103 StVG, 0 Treffer
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 103 StVG (Sicherheitsmaßnahmen, Fesselung, gesicherte Zelle, Zuständigkeit) | `stvgFesselung`, `stvgVerlaengerung`, `stvgAusschlussBesuchTelefonie`
+-- Modultabelle: § 103 StVG (Sicherheitsmaßnahmen, Fesselung, gesicherte Zelle, Zuständigkeit) | `stvgFesselung`, `stvgVerlaengerung`, `stvgAusschlussBesuchTelefonie`, `stvgSicherheitsmassnahmenStichtage`, `stvgSicherheitsmassnahmenGrenzfaelle`
 
 namespace AustrianLawLean.StVG.Sicherheitsmassnahmen
 
@@ -286,5 +286,32 @@ theorem stvgSicherheitsmassnahmeVoraussetzungen :
       ∧ aufrechtZuErhalten ⟨2026, 12, 23⟩ .nein = some .ausgeschlossen
       ∧ anordnungDurch ⟨2026, 12, 23⟩ false = some .ausgeschlossen := by
   decide
+
+/-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon. -/
+theorem stvgSicherheitsmassnahmenStichtage :
+    (massnahmenAnzuordnen ⟨2025, 8, 31⟩ .ja .ja .ja .ja).isNone = true ∧ (massnahmenAnzuordnen ⟨2025, 9, 1⟩ .ja .ja .ja .ja).isSome = true
+      ∧ (massnahmeInBetracht ⟨2025, 8, 31⟩ .haeufigereDurchsuchung).isNone = true ∧ (massnahmeInBetracht ⟨2025, 9, 1⟩ .haeufigereDurchsuchung).isSome = true
+      ∧ (einzelhaftraumZulaessig ⟨2025, 8, 31⟩ true 0).isNone = true ∧ (einzelhaftraumZulaessig ⟨2025, 9, 1⟩ true 0).isSome = true
+      ∧ (entzugZulaessig ⟨2025, 8, 31⟩ .ja).isNone = true ∧ (entzugZulaessig ⟨2025, 9, 1⟩ .ja).isSome = true
+      ∧ (gesicherteZelleZulaessig ⟨2025, 8, 31⟩ .ja).isNone = true ∧ (gesicherteZelleZulaessig ⟨2025, 9, 1⟩ .ja).isSome = true
+      ∧ (zelleGeeignet ⟨2025, 8, 31⟩ .ja .ja).isNone = true ∧ (zelleGeeignet ⟨2025, 9, 1⟩ .ja .ja).isSome = true
+      ∧ (matratzeUndLoeffel ⟨2025, 8, 31⟩ .ja).isNone = true ∧ (matratzeUndLoeffel ⟨2025, 9, 1⟩ .ja).isSome = true
+      ∧ (vomVerkehrAusgeschlossen ⟨2025, 8, 31⟩ .haeufigereDurchsuchung true).isNone = true ∧ (vomVerkehrAusgeschlossen ⟨2025, 9, 1⟩ .haeufigereDurchsuchung true).isSome = true
+      ∧ (verkehrGewaehrbar ⟨2025, 8, 31⟩ true .ja).isNone = true ∧ (verkehrGewaehrbar ⟨2025, 9, 1⟩ true .ja).isSome = true
+      ∧ (arztbesuchFristgerecht ⟨2025, 8, 31⟩ .haeufigereDurchsuchung 0).isNone = true ∧ (arztbesuchFristgerecht ⟨2025, 9, 1⟩ .haeufigereDurchsuchung 0).isSome = true
+      ∧ (taeglicherBesuch ⟨2025, 8, 31⟩ true).isNone = true ∧ (taeglicherBesuch ⟨2025, 9, 1⟩ true).isSome = true
+      ∧ (staendigeBetreuung ⟨2025, 8, 31⟩ .haeufigereDurchsuchung).isNone = true ∧ (staendigeBetreuung ⟨2025, 9, 1⟩ .haeufigereDurchsuchung).isSome = true
+      ∧ (fesselungZulaessig ⟨2025, 8, 31⟩ .ausfuehrungOderUeberstellung .ja .ja .ja .ja).isNone = true ∧ (fesselungZulaessig ⟨2025, 9, 1⟩ .ausfuehrungOderUeberstellung .ja .ja .ja .ja).isSome = true
+      ∧ (fussfesselZulaessig ⟨2025, 8, 31⟩ .ja).isNone = true ∧ (fussfesselZulaessig ⟨2025, 9, 1⟩ .ja).isSome = true
+      ∧ (aufrechtZuErhalten ⟨2025, 8, 31⟩ .ja).isNone = true ∧ (aufrechtZuErhalten ⟨2025, 9, 1⟩ .ja).isSome = true
+      ∧ (anordnungDurch ⟨2025, 8, 31⟩ true).isNone = true ∧ (anordnungDurch ⟨2025, 9, 1⟩ true).isSome = true
+      ∧ (zustaendigFuerDauer ⟨2025, 8, 31⟩ .haeufigereDurchsuchung 0).isNone = true ∧ (zustaendigFuerDauer ⟨2025, 9, 1⟩ .haeufigereDurchsuchung 0).isSome = true := by
+  decide +kernel
+
+/-- Wer täglich besucht. -/
+theorem stvgSicherheitsmassnahmenGrenzfaelle :
+    taeglicherBesuch ⟨2027, 1, 1⟩ true = some .anstaltsarzt
+      ∧ taeglicherBesuch ⟨2027, 1, 1⟩ false = some .sanitaetserfahrenerBediensteter := by
+  decide +kernel
 
 end AustrianLawLean.StVG.Sicherheitsmassnahmen

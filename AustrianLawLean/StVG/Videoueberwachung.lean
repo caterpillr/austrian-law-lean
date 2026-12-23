@@ -60,7 +60,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter der Norm § 102b StVG, 0 Treffe
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 102b StVG (Videoüberwachung: Echtzeit, Aufzeichnung, Orte, Löschfristen) | `stvgVideoOrte`, `stvgVideoLoeschfristen`
+-- Modultabelle: § 102b StVG (Videoüberwachung: Echtzeit, Aufzeichnung, Orte, Löschfristen) | `stvgVideoOrte`, `stvgVideoLoeschfristen`, `stvgVideoueberwachungStichtage`, `stvgVideoueberwachungGrenzfaelle`
 
 namespace AustrianLawLean.StVG.Videoueberwachung
 
@@ -216,6 +216,23 @@ theorem stvgVideoLoeschfristen :
       ∧ auswertungZulaessig false false = .ausgeschlossen ∧ verwendungZurVerfolgung false false = .ausgeschlossen
       ∧ dokumentationsaufnahmeZulaessig ⟨2026, 12, 23⟩ .ja false = some .ausgeschlossen
       ∧ aufzeichnungAufVerlangen ⟨2026, 12, 23⟩ true = some .besteht := by
+  decide +kernel
+
+/-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon. -/
+theorem stvgVideoueberwachungStichtage :
+    (echtzeitueberwachung ⟨2025, 8, 31⟩ true .ja .ja .eingangsbereich).isNone = true ∧ (echtzeitueberwachung ⟨2025, 9, 1⟩ true .ja .ja .eingangsbereich).isSome = true
+      ∧ (aufzeichnungZulaessig ⟨2025, 8, 31⟩ .ja .eingangsbereich).isNone = true ∧ (aufzeichnungZulaessig ⟨2025, 9, 1⟩ .ja .eingangsbereich).isSome = true
+      ∧ (andererZweckZulaessig ⟨2025, 8, 31⟩ true).isNone = true ∧ (andererZweckZulaessig ⟨2025, 9, 1⟩ true).isSome = true
+      ∧ (dokumentationsaufnahmeZulaessig ⟨2025, 8, 31⟩ .ja true).isNone = true ∧ (dokumentationsaufnahmeZulaessig ⟨2025, 9, 1⟩ .ja true).isSome = true
+      ∧ (aufzeichnungAufVerlangen ⟨2025, 8, 31⟩ true).isNone = true ∧ (aufzeichnungAufVerlangen ⟨2025, 9, 1⟩ true).isSome = true := by
+  decide +kernel
+
+/-- Grenzfälle: je ein Anlass genügt. -/
+theorem stvgVideoueberwachungGrenzfaelle :
+    verwendungZurVerfolgung true false = .besteht
+      ∧ verwendungZurVerfolgung false true = .besteht
+      ∧ auswertungZulaessig true false = .nichtAusgeschlossen
+      ∧ auswertungZulaessig false true = .nichtAusgeschlossen := by
   decide +kernel
 
 end AustrianLawLean.StVG.Videoueberwachung

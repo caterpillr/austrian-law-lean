@@ -76,7 +76,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 107 StVG (7 Recht
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 107, 108 und 118 StVG (Ordnungswidrigkeiten, Abmahnung, Ordnungsstrafverfügung, Anzeige) | `stvgOrdnungswidrigkeitTatbestaende`, `stvgSpielverbotGrenzen`, `stvgAbmahnungOderStrafe`
+-- Modultabelle: §§ 107, 108 und 118 StVG (Ordnungswidrigkeiten, Abmahnung, Ordnungsstrafverfügung, Anzeige) | `stvgOrdnungswidrigkeitTatbestaende`, `stvgSpielverbotGrenzen`, `stvgAbmahnungOderStrafe`, `stvgOrdnungswidrigkeitStichtage`, `stvgOrdnungswidrigkeitGrenzfaelle`
 
 namespace AustrianLawLean.StVG.Ordnungswidrigkeit
 
@@ -310,5 +310,53 @@ theorem stvgAnzeigeUndAbsehen :
       ∧ vonVerfolgungAbzusehen ⟨2026, 12, 23⟩ .ja .nein = some .ausgeschlossen
       ∧ anzeigepflicht ⟨2007, 12, 31⟩ .ja false = none := by
   decide
+
+/-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon. -/
+theorem stvgOrdnungswidrigkeitStichtage :
+    (ordnungswidrigNachAbs1 ⟨2013, 12, 31⟩ (.z1 .ja) .ja .ja .ja).isNone = true ∧ (ordnungswidrigNachAbs1 ⟨2014, 1, 1⟩ (.z1 .ja) .ja .ja .ja).isSome = true
+      ∧ (ordnungswidrigNachAbs2 ⟨2013, 12, 31⟩ .ja .ja .ja .ja).isNone = true ∧ (ordnungswidrigNachAbs2 ⟨2014, 1, 1⟩ .ja .ja .ja .ja).isSome = true
+      ∧ (ordnungswidrigNachAbs3 ⟨2013, 12, 31⟩ .ja .ja .genanntePerson).isNone = true ∧ (ordnungswidrigNachAbs3 ⟨2014, 1, 1⟩ .ja .ja .genanntePerson).isSome = true
+      ∧ (vstgAnwendbar ⟨2013, 12, 31⟩ .allgemeineBestimmungen).isNone = true ∧ (vstgAnwendbar ⟨2014, 1, 1⟩ .allgemeineBestimmungen).isSome = true
+      ∧ (vomHausgeldEinzubehalten ⟨2013, 12, 31⟩ .verfahrenskostenbeitrag).isNone = true ∧ (vomHausgeldEinzubehalten ⟨2014, 1, 1⟩ .verfahrenskostenbeitrag).isSome = true
+      ∧ (abzumahnen ⟨2009, 6, 17⟩ .ja).isNone = true ∧ (abzumahnen ⟨2009, 6, 18⟩ .ja).isSome = true
+      ∧ (reaktion ⟨2009, 6, 17⟩ .ja .ja .ja).isNone = true ∧ (reaktion ⟨2009, 6, 18⟩ .ja .ja .ja).isSome = true
+      ∧ (meldungAnAnstaltsleiter ⟨2009, 6, 17⟩ .ja).isNone = true ∧ (meldungAnAnstaltsleiter ⟨2009, 6, 18⟩ .ja).isSome = true
+      ∧ (ordnungsstrafverfuegungZulaessig ⟨2009, 6, 17⟩ .ja .ja .ja .verweis).isNone = true ∧ (ordnungsstrafverfuegungZulaessig ⟨2009, 6, 18⟩ .ja .ja .ja .verweis).isSome = true
+      ∧ (anzeigepflicht ⟨2007, 12, 31⟩ .ja true).isNone = true ∧ (anzeigepflicht ⟨2008, 1, 1⟩ .ja true).isSome = true
+      ∧ (vonVerfolgungAbzusehen ⟨2007, 12, 31⟩ .ja .ja).isNone = true ∧ (vonVerfolgungAbzusehen ⟨2008, 1, 1⟩ .ja .ja).isSome = true := by
+  decide +kernel
+
+/-- Grenzfälle: je eine Alternative der Z 4 genügt; die in § 107 Abs 4 genannten Stellen des VStG; Strafen der Ordnungsstrafverfügung. -/
+theorem stvgOrdnungswidrigkeitGrenzfaelle :
+    Handlung.verwirklicht (.z4 .ja .nein) = .ja
+      ∧ Handlung.verwirklicht (.z6 .nein .ja) = .ja
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ .allgemeineBestimmungen = some .besteht
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 44 1) = some .besteht
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 44 2) = some .besteht
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 44 3) = some .besteht
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 44 5) = some .besteht
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 44 0) = some .nichtGeregelt
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 44 4) = some .nichtGeregelt
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 31 0) = some .besteht
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 32 0) = some .besteht
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 38 0) = some .besteht
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 45 0) = some .besteht
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 52 0) = some .besteht
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 55 0) = some .besteht
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 64 0) = some .besteht
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 30 0) = some .nichtGeregelt
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 33 0) = some .nichtGeregelt
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 37 0) = some .nichtGeregelt
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 39 0) = some .nichtGeregelt
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 46 0) = some .nichtGeregelt
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 51 0) = some .nichtGeregelt
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 53 0) = some .nichtGeregelt
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 54 0) = some .nichtGeregelt
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 56 0) = some .nichtGeregelt
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 63 0) = some .nichtGeregelt
+      ∧ vstgAnwendbar ⟨2027, 1, 1⟩ (.paragraph 65 0) = some .nichtGeregelt
+      ∧ ordnungsstrafverfuegungZulaessig ⟨2027, 1, 1⟩ .ja .ja .nein .verweis = some .besteht
+      ∧ ordnungsstrafverfuegungZulaessig ⟨2027, 1, 1⟩ .ja .ja .nein .andere = some .ausgeschlossen := by
+  decide +kernel
 
 end AustrianLawLean.StVG.Ordnungswidrigkeit

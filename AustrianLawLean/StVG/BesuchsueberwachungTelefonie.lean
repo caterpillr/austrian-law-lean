@@ -56,7 +56,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter der Norm § 95, § 96 und § 96
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 95 bis 96a StVG (Überwachung der Besuche, Telefonie: Inhalt, Abmahnung, Abbruch) | `stvgBesuchInhaltSchutz`, `stvgTelefonInhaltSchutz`, `stvgBesuchAbmahnungAbbruch`, `stvgBesuchAmtsstundenUndBesuchszeiten`
+-- Modultabelle: §§ 95 bis 96a StVG (Überwachung der Besuche, Telefonie: Inhalt, Abmahnung, Abbruch) | `stvgBesuchInhaltSchutz`, `stvgTelefonInhaltSchutz`, `stvgBesuchAbmahnungAbbruch`, `stvgBesuchAmtsstundenUndBesuchszeiten`, `stvgBesuchsueberwachungTelefonieStichtage`
 
 namespace AustrianLawLean.StVG.BesuchsueberwachungTelefonie
 
@@ -185,5 +185,12 @@ theorem stvgBesuchAbmahnungAbbruch :
       ∧ besuchAusserhalbAbstaende .rechtsbeistand true = .besteht ∧ besuchAusserhalbAbstaende .rechtsbeistand false = .ausgeschlossen
       ∧ besuchAusserhalbAbstaende .sonstige true = .nichtGeregelt := by
   decide
+
+/-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon. -/
+theorem stvgBesuchsueberwachungTelefonieStichtage :
+    (telefonieZuErmoeglichen ⟨1993, 12, 31⟩ true .ja).isNone = true ∧ (telefonieZuErmoeglichen ⟨1994, 1, 1⟩ true .ja).isSome = true
+      ∧ (telefonInhaltUeberwachungVerboten ⟨1993, 12, 31⟩ .oeffentlicheStelle).isNone = true ∧ (telefonInhaltUeberwachungVerboten ⟨1994, 1, 1⟩ .oeffentlicheStelle).isSome = true
+      ∧ (telefonVerzichtAufUeberwachung ⟨1993, 12, 31⟩ .oeffentlicheStelle .ja).isNone = true ∧ (telefonVerzichtAufUeberwachung ⟨1994, 1, 1⟩ .oeffentlicheStelle .ja).isSome = true := by
+  decide +kernel
 
 end AustrianLawLean.StVG.BesuchsueberwachungTelefonie

@@ -98,7 +98,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 109 (2 Rechtssät
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 109 bis 115 und 117 StVG (Ordnungsstrafen, Höchstmaße, Hausarrest als Ordnungsstrafe) | `stvgOrdnungsstrafenHoechstmasse`, `stvgHausarrestDauer`, `stvgGeschuetzteKontakte`, `stvgRechtsentzugMissbrauch`
+-- Modultabelle: §§ 109 bis 115 und 117 StVG (Ordnungsstrafen, Höchstmaße, Hausarrest als Ordnungsstrafe) | `stvgOrdnungsstrafenHoechstmasse`, `stvgHausarrestDauer`, `stvgGeschuetzteKontakte`, `stvgRechtsentzugMissbrauch`, `stvgOrdnungsstrafenStichtage`, `stvgOrdnungsstrafenGrenzfaelle`
 
 namespace AustrianLawLean.StVG.Ordnungsstrafen
 
@@ -346,6 +346,36 @@ theorem stvgOrdnungsstrafenNebenregeln :
       ∧ arbeitImHausarrestZulaessig false = .ausgeschlossen ∧ strengerHausarrestAnordnungGenuegt false false = .ausgeschlossen
       ∧ nichtEinrechnung .nein .ja = .ausgeschlossen ∧ nichtEinrechnung .ja .ja = .besteht
       ∧ vollzugsgerichtEntscheidet false = .ausgeschlossen ∧ hausarrestVollziehbar .ja = .ausgeschlossen := by
+  decide +kernel
+
+/-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon. -/
+theorem stvgOrdnungsstrafenStichtage :
+    (strafeImKatalog ⟨1993, 12, 31⟩ .verweis).isNone = true ∧ (strafeImKatalog ⟨1994, 1, 1⟩ .verweis).isSome = true
+      ∧ (verweisAusspruchDurch ⟨2009, 6, 17⟩ true true true).isNone = true ∧ (verweisAusspruchDurch ⟨2009, 6, 18⟩ true true true).isSome = true
+      ∧ (entzugNurBeiMissbrauch ⟨1993, 12, 31⟩ .hausgeld .ja).isNone = true ∧ (entzugNurBeiMissbrauch ⟨1994, 1, 1⟩ .hausgeld .ja).isSome = true
+      ∧ (hoechstdauerEingehalten ⟨1993, 12, 31⟩ .hausgeld true 0).isNone = true ∧ (hoechstdauerEingehalten ⟨1994, 1, 1⟩ .hausgeld true 0).isSome = true
+      ∧ (bleibtUnberuehrt ⟨1993, 12, 31⟩ .schriftlich .oeffentlicheStelle).isNone = true ∧ (bleibtUnberuehrt ⟨1994, 1, 1⟩ .schriftlich .oeffentlicheStelle).isSome = true
+      ∧ (geldbusseZulaessig ⟨2004, 12, 31⟩ 0).isNone = true ∧ (geldbusseZulaessig ⟨2005, 1, 1⟩ 0).isSome = true
+      ∧ (hausarrestVerhaengbar ⟨1993, 12, 31⟩ .ja).isNone = true ∧ (hausarrestVerhaengbar ⟨1994, 1, 1⟩ .ja).isSome = true
+      ∧ (rechtEntfaelltImHausarrest ⟨1993, 12, 31⟩ true true).isNone = true ∧ (rechtEntfaelltImHausarrest ⟨1994, 1, 1⟩ true true).isSome = true := by
+  decide +kernel
+
+/-- Grenzfälle der Höchstdauern, der Verweisbefugnis und des strengen Hausarrests. -/
+theorem stvgOrdnungsstrafenGrenzfaelle :
+    verweisAusspruchDurch ⟨2027, 1, 1⟩ false true false = some .nichtAusgeschlossen
+      ∧ verweisAusspruchDurch ⟨2027, 1, 1⟩ false false true = some .nichtAusgeschlossen
+      ∧ hoechstdauerEingehalten ⟨2027, 1, 1⟩ .telefongespraeche true 28 = some .nichtAusgeschlossen
+      ∧ hoechstdauerEingehalten ⟨2027, 1, 1⟩ .telefongespraeche true 29 = some .ausgeschlossen
+      ∧ hoechstdauerEingehalten ⟨2027, 1, 1⟩ .videotelefonie true 28 = some .nichtAusgeschlossen
+      ∧ hoechstdauerEingehalten ⟨2027, 1, 1⟩ .videotelefonie true 29 = some .ausgeschlossen
+      ∧ hoechstdauerEingehalten ⟨2027, 1, 1⟩ .hausgeld true 28 = some .nichtAusgeschlossen
+      ∧ hoechstdauerEingehalten ⟨2027, 1, 1⟩ .hausgeld true 29 = some .ausgeschlossen
+      ∧ hoechstdauerEingehalten ⟨2027, 1, 1⟩ .hausgeld false 56 = some .nichtAusgeschlossen
+      ∧ hoechstdauerEingehalten ⟨2027, 1, 1⟩ .hausgeld false 57 = some .ausgeschlossen
+      ∧ strengerHausarrestAnordnungGenuegt true false = .nichtAusgeschlossen
+      ∧ strengerHausarrestAnordnungGenuegt false true = .nichtAusgeschlossen
+      ∧ hausarrestHoechstmass ⟨1994, 1, 1⟩ ⟨1994, 1, 1⟩ .ja = some (.tage 28)
+      ∧ hausarrestHoechstmass ⟨1993, 1, 1⟩ ⟨1993, 12, 31⟩ .ja = none := by
   decide +kernel
 
 end AustrianLawLean.StVG.Ordnungsstrafen

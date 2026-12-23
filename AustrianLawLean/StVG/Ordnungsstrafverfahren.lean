@@ -85,7 +85,7 @@ Abgefragt am 23. Dezember 2026: RIS Justiz unter den Normen § 116 StVG (4 Recht
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 116 und 116a StVG (Ordnungsstrafverfahren, Vollstreckung, bedingte Nachsicht, Ordnungsstrafverfügung) | `stvgOrdnungsstrafverfahrenGehoer`, `stvgSechsMonateUndSperrfrist`, `stvgProbezeit`
+-- Modultabelle: §§ 116 und 116a StVG (Ordnungsstrafverfahren, Vollstreckung, bedingte Nachsicht, Ordnungsstrafverfügung) | `stvgOrdnungsstrafverfahrenGehoer`, `stvgSechsMonateUndSperrfrist`, `stvgProbezeit`, `stvgOrdnungsstrafverfahrenStichtage`, `stvgOrdnungsstrafverfahrenGrenzfaelle`
 
 namespace AustrianLawLean.StVG.Ordnungsstrafverfahren
 
@@ -340,6 +340,39 @@ theorem stvgStrafverfuegung :
       ∧ einspruchsFolge ⟨2026, 12, 23⟩ .nein .offen = some .verfuegungVollziehen
       ∧ einspruchsFolge ⟨2026, 12, 23⟩ .ja .nein = some .verfuegungVollziehen
       ∧ einspruchsFolge ⟨2026, 12, 23⟩ .ja .offen = some .offen := by
+  decide +kernel
+
+/-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon. -/
+theorem stvgOrdnungsstrafverfahrenStichtage :
+    (zustaendigeBehoerde ⟨2018, 5, 24⟩ true).isNone = true ∧ (zustaendigeBehoerde ⟨2018, 5, 25⟩ true).isSome = true
+      ∧ (abzusondern ⟨2018, 5, 24⟩ .ja .ja .ja).isNone = true ∧ (abzusondern ⟨2018, 5, 25⟩ .ja .ja .ja).isSome = true
+      ∧ (anzuhoeren ⟨2018, 5, 24⟩ .ja).isNone = true ∧ (anzuhoeren ⟨2018, 5, 25⟩ .ja).isSome = true
+      ∧ (weitereErhebungen ⟨2018, 5, 24⟩ .ja).isNone = true ∧ (weitereErhebungen ⟨2018, 5, 25⟩ .ja).isSome = true
+      ∧ (neuerlichAnzuhoeren ⟨2018, 5, 24⟩ .ja).isNone = true ∧ (neuerlichAnzuhoeren ⟨2018, 5, 25⟩ .ja).isSome = true
+      ∧ (verkuendungDurch ⟨2018, 5, 24⟩ true .anstaltsleiter).isNone = true ∧ (verkuendungDurch ⟨2018, 5, 25⟩ true .anstaltsleiter).isSome = true
+      ∧ (belehrungUeberBeschwerde ⟨2018, 5, 24⟩ true).isNone = true ∧ (belehrungUeberBeschwerde ⟨2018, 5, 25⟩ true).isSome = true
+      ∧ (schriftlicheAusfertigungZuzustellen ⟨2018, 5, 24⟩ true).isNone = true ∧ (schriftlicheAusfertigungZuzustellen ⟨2018, 5, 25⟩ true).isSome = true
+      ∧ (uebersetzungshilfe ⟨2018, 5, 24⟩ .ja).isNone = true ∧ (uebersetzungshilfe ⟨2018, 5, 25⟩ .ja).isSome = true
+      ∧ (unverzueglichZuVollziehen ⟨2018, 5, 24⟩ .ja).isNone = true ∧ (unverzueglichZuVollziehen ⟨2018, 5, 25⟩ .ja).isSome = true
+      ∧ (verfolgungWaehrendAnhaltung ⟨2018, 5, 24⟩ true).isNone = true ∧ (verfolgungWaehrendAnhaltung ⟨2018, 5, 25⟩ true).isSome = true
+      ∧ (neuFestzusetzen ⟨2018, 5, 24⟩ ⟨2027, 1, 1⟩ none).isNone = true ∧ (neuFestzusetzen ⟨2018, 5, 25⟩ ⟨2027, 1, 1⟩ none).isSome = true
+      ∧ (nachsichtZulaessig ⟨2018, 5, 24⟩ .verweis .ja).isNone = true ∧ (nachsichtZulaessig ⟨2018, 5, 25⟩ .verweis .ja).isSome = true
+      ∧ (verfuegungInhaltVollstaendig ⟨2009, 6, 17⟩ true true true true true true).isNone = true ∧ (verfuegungInhaltVollstaendig ⟨2009, 6, 18⟩ true true true true true true).isSome = true
+      ∧ (verfahrenskostenbeitragImAbgekuerzten ⟨2009, 6, 17⟩ true).isNone = true ∧ (verfahrenskostenbeitragImAbgekuerzten ⟨2009, 6, 18⟩ true).isSome = true
+      ∧ (nachweislicheAushaendigung ⟨2009, 6, 17⟩ true).isNone = true ∧ (nachweislicheAushaendigung ⟨2009, 6, 18⟩ true).isSome = true
+      ∧ (einspruchsFolge ⟨2009, 6, 17⟩ .ja .ja).isNone = true ∧ (einspruchsFolge ⟨2009, 6, 18⟩ .ja .ja).isSome = true := by
+  decide +kernel
+
+/-- Grenzfälle: Absonderungsraum, Verkündung durch andere, Probezeit von einem bis sechs Monaten. -/
+theorem stvgOrdnungsstrafverfahrenGrenzfaelle :
+    absonderungsraum true = .eigenerHaftraum
+      ∧ absonderungsraum false = .einzelraum
+      ∧ verkuendungDurch ⟨2027, 1, 1⟩ false .anderer = some .ausgeschlossen
+      ∧ probezeitDauerZulaessig 0 = .ausgeschlossen
+      ∧ probezeitDauerZulaessig 1 = .nichtAusgeschlossen
+      ∧ probezeitDauerZulaessig 6 = .nichtAusgeschlossen
+      ∧ probezeitDauerZulaessig 7 = .ausgeschlossen
+      ∧ neuFestzusetzen ⟨2027, 6, 1⟩ ⟨2026, 11, 1⟩ none ≠ some .offen := by
   decide +kernel
 
 end AustrianLawLean.StVG.Ordnungsstrafverfahren

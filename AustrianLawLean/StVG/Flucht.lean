@@ -91,7 +91,7 @@ Die Anmerkung des RIS zeigt, dass die Novelle 2026 den Verweis auf ‚§§ 122 A
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 106 und 106a StVG (Flucht, Fahndung, Ermittlungsmaßnahmen, Strafzeit, Auslandseinsatz) | `stvgFluchtFahndung`, `stvgFluchtErmittlung`, `stvgFluchtZeit`
+-- Modultabelle: §§ 106 und 106a StVG (Flucht, Fahndung, Ermittlungsmaßnahmen, Strafzeit, Auslandseinsatz) | `stvgFluchtFahndung`, `stvgFluchtErmittlung`, `stvgFluchtZeit`, `stvgFluchtStichtage`
 
 namespace AustrianLawLean.StVG.Flucht
 
@@ -261,5 +261,20 @@ theorem stvgFluchtZeit :
       ∧ exekutivbefugnisImAusland ⟨2026, 12, 23⟩ .ja .ja .ja .nein .ja = some .ausgeschlossen
       ∧ exekutivbefugnisImAusland ⟨2012, 12, 31⟩ .ja .ja .ja .ja .ja = none := by
   decide
+
+/-- Stichtage: Am Tag vor dem ältesten gelesenen Stand gibt keine Funktion eine Antwort, am ersten Tag dieses Standes schon; die Folgen der Nichteinrechnung nach § 106 Abs 5 beginnen mit dem 1. November 2026. -/
+theorem stvgFluchtStichtage :
+    (nacheilePflicht ⟨2018, 5, 24⟩ .ja).isNone = true ∧ (nacheilePflicht ⟨2018, 5, 25⟩ .ja).isSome = true
+      ∧ (betretenBeiNacheile ⟨2018, 5, 24⟩ .ja).isNone = true ∧ (betretenBeiNacheile ⟨2018, 5, 25⟩ .ja).isSome = true
+      ∧ (durchsuchenBeiNacheile ⟨2018, 5, 24⟩ .ja).isNone = true ∧ (durchsuchenBeiNacheile ⟨2018, 5, 25⟩ .ja).isSome = true
+      ∧ (fahndungZuErwirken ⟨2018, 5, 24⟩ true).isNone = true ∧ (fahndungZuErwirken ⟨2018, 5, 25⟩ true).isSome = true
+      ∧ (festnahmeDurchSicherheitsorgane ⟨2018, 5, 24⟩ ).isNone = true ∧ (festnahmeDurchSicherheitsorgane ⟨2018, 5, 25⟩ ).isSome = true
+      ∧ (ermittlungsmassnahmeZulaessig ⟨2018, 5, 24⟩ .erkundigung .ja true true).isNone = true ∧ (ermittlungsmassnahmeZulaessig ⟨2018, 5, 25⟩ .erkundigung .ja true true).isSome = true
+      ∧ (berichtAnMinisterium ⟨2018, 5, 24⟩ .ja .ja .ja).isNone = true ∧ (berichtAnMinisterium ⟨2018, 5, 25⟩ .ja .ja .ja).isSome = true
+      ∧ (sicherheitsbehoerdeVerstaendigen ⟨2018, 5, 24⟩ .ja).isNone = true ∧ (sicherheitsbehoerdeVerstaendigen ⟨2018, 5, 25⟩ .ja).isSome = true
+      ∧ (vollzugNachFlucht ⟨2026, 10, 31⟩ { antritt := ⟨2027, 1, 4⟩, strafzeit := { monate := 5 } } 0).isNone = true ∧ (vollzugNachFlucht ⟨2026, 11, 1⟩ { antritt := ⟨2027, 1, 4⟩, strafzeit := { monate := 5 } } 0).isSome = true
+      ∧ (behoerdeUeberEinrechnung ⟨2026, 10, 31⟩ ).isNone = true ∧ (behoerdeUeberEinrechnung ⟨2026, 11, 1⟩ ).isSome = true
+      ∧ (exekutivbefugnisImAusland ⟨2012, 12, 31⟩ .ja .ja .ja .ja .ja).isNone = true ∧ (exekutivbefugnisImAusland ⟨2013, 1, 1⟩ .ja .ja .ja .ja .ja).isSome = true := by
+  decide +kernel
 
 end AustrianLawLean.StVG.Flucht
