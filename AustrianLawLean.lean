@@ -2171,7 +2171,15 @@ import AustrianLawLean.LFG.Registrierung
 import AustrianLawLean.LFG.Strafen
 import AustrianLawLean.LFG.Versicherung
 import AustrianLawLean.LiegTeilG.Abschreibung
+import AustrianLawLean.LiegTeilG.Abschreibungsverfahren
+import AustrianLawLean.LiegTeilG.Anlagenverfahren
 import AustrianLawLean.LiegTeilG.Aufforderung
+import AustrianLawLean.LiegTeilG.Einspruchsverfahren
+import AustrianLawLean.LiegTeilG.Gesetzeskopf
+import AustrianLawLean.LiegTeilG.Grundkataster
+import AustrianLawLean.LiegTeilG.Teilungsplan
+import AustrianLawLean.LiegTeilG.Uebergangsrecht
+import AustrianLawLean.LiegTeilG.ZweiGerichte
 import AustrianLawLean.Literatur.Huber2018.Argument
 import AustrianLawLean.LMSVG.Gerichtlich
 import AustrianLawLean.LMSVG.Massnahmen

@@ -49,6 +49,9 @@ def _bgbl_doc(teil: str, nr: str, datum: str, kurztitel: str, titel: str | None 
 UEBERGANGSPARAGRAPHEN = {
     (None, "10011509", "§", "16"): {"NOR40030013", "NOR12162006"},
     (None, "10011509", "§", "29"): {"NOR12154549", "NOR12162008"},
+    # LiegTeilG §§ 7 und 8: daneben die §§ 7 und 8 aus dRGBl. I S 216/1944
+    (None, "10001787", "§", "7"): {"NOR12023813", "NOR12160185"},
+    (None, "10001787", "§", "8"): {"NOR12023814", "NOR12160186"},
 }
 
 
