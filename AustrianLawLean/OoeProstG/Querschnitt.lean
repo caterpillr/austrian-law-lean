@@ -94,6 +94,8 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
+-- Modultabelle: § 3 Abs 1 Z 1, § 4 Abs 1, § 6 Abs 1 Z 1, § 17 Abs 3 und 4 Oö. SDLG | `oo_abstand_150_grenze`, `oo_wiederholung_verdoppelt`
+
 namespace AustrianLawLean.OoeProstG.Querschnitt
 
 open AustrianLawLean.Grundlagen
