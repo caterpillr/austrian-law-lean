@@ -1280,7 +1280,8 @@
       "ohne_normtext": "2026-12-23",
       "dateien": [
         "AustrianLawLean/EheG/Uebergang1938Trennung.lean"
-      ]
+      ],
+      "notiz": "§ 112: Das RIS-Dokument enthält nur den Vermerk ‚gegenstandslos‘, keinen Normtext."
     },
     {
       "kurz": "EheG",
