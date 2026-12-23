@@ -143,12 +143,12 @@ in allen Fassungen gleich und nicht an eine Verordnung geknüpft: Die Beträge �
 Jänner 2019 und dann im Abstand von zwei Jahren“ nach dem VPI 2015 (August des Vorjahres gegenüber August 2016),
 „kaufmännisch auf ganze Cent zu runden“ und „vom Bundesminister […] im Bundesgesetzblatt kundzumachen“.
 Die Erläuterungen zur Regierungsvorlage (1059 BlgNR XXV. GP, Zu § 26 Abs 3,
-https://www.parlament.gv.at/dokument/XXV/I/1059/fnameorig_517408.html) begründen den VPI 2015 und sagen: „Die gemäß Abs. 3
+https://www.parlament.gv.at/dokument/XXV/I/1059/fnameorig_517408.html) begründen den VPI 2015 und sagen: ‚Die gemäß Abs. 3
 geänderten Obergrenzen sind nicht nur für ab dem Zeitpunkt der Änderung neu abgeschlossene Rahmenverträge […]
-relevant“; sie sprechen von einer „Änderung“ der Obergrenzen, nicht von einer Verordnung. Eine Kundmachung der neuen Beträge ist im
-Bundesgesetzblatt nicht auffindbar: Abfragen der Applikation `BgblAuth` (Suchworte „VZKG“,
-„Verbraucherzahlungskontogesetz“, „Entgeltobergrenze“, „Basiskonto“, „Zahlungskonto grundlegenden“,
-„schutzbedürftige Verbraucher Zahlungskonto“) liefern zu § 26 nur BGBl. I Nr. 35/2016 (Stammfassung), BGBl. I
+relevant‘; sie sprechen von einer ‚Änderung‘ der Obergrenzen, nicht von einer Verordnung. Eine Kundmachung der neuen Beträge ist im
+Bundesgesetzblatt nicht auffindbar: Abfragen der Applikation `BgblAuth` (Suchworte ‚VZKG‘,
+‚Verbraucherzahlungskontogesetz‘, ‚Entgeltobergrenze‘, ‚Basiskonto‘, ‚Zahlungskonto grundlegenden‘,
+‚schutzbedürftige Verbraucher Zahlungskonto‘) liefern zu § 26 nur BGBl. I Nr. 35/2016 (Stammfassung), BGBl. I
 Nr. 72/2018 (Aufhebung des § 4a durch den VfGH), BGBl. II Nr. 60/2018 (Verbraucherzahlungskonto-Diensteverordnung),
 BGBl. II Nr. 255/2016 (Verordnung nach § 26 Abs 2) und Gesetze, die das VZKG nur am Rande ändern oder nennen (Bundesfinanzgesetze,
 ZaDiG 2018, FM-GwG, Sanktionengesetz 2024, VKrG 2026); keine Kundmachung der Beträge nach Abs 3. Ob die Änderung
