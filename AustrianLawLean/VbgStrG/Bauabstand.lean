@@ -25,27 +25,30 @@ die Befunde stützen sich auf den Wortlaut.
 
 ## Befunde
 
-* **Zwei Abstände, Landesstraße 6 m und übrige Straße 4 m, Grenze gehört dazu (`zone_grenze`):** An einer Landesstraße braucht es die
-  Zustimmung bei 6,00 m (600 cm) noch, bei 6,01 m nicht mehr. „Innerhalb einer Entfernung von“ wird als Abstand ≤ Zonentiefe gelesen (Lesart).
+* **Zwei Abstände, Landesstraße 6 m und übrige Straße 4 m, Grenze offen (`vbg_zone_grenze`):** An einer Landesstraße erfasst Abs 1 einen
+  Abstand unter 6 m (599 cm), bei 6,01 m nicht mehr. Genau auf der Grenze (6,00 m bzw. 4,00 m) stehen „innerhalb einer Entfernung“ (Abs 1) und
+  „Unterschreitung“ der Abstände (Abs 3) gegeneinander; das Modell antwortet dort `offen`.
   Gemessen wird ab der Grenze des Straßengrundstücks; ein Straßenkörper ohne eigenes Grundstück misst ab Graben oder Bankett. Welche Messung
   zutrifft, ist Eingabe.
-* **Der Bebauungsplan geht vor (`bebauungsplan_vorrang`):** Bestimmt ein Bebauungsplan oder eine Verordnung über die Art der Bebauung etwas
+* **Der Bebauungsplan geht vor (`vbg_bebauungsplan_vorrang`):** Bestimmt ein Bebauungsplan oder eine Verordnung über die Art der Bebauung etwas
   anderes (`ja`), gilt statt Abs 1 diese Regel (`planGilt`). Sie kann kleinere oder größere Abstände festlegen; das Modell kennt sie nicht und
   sagt nicht, ob das Bauwerk zulässig ist. Ob der Plan etwas anderes bestimmt, ist eine Auslegungsfrage; ist sie offen, bleibt das Ergebnis
   offen, auch außerhalb der 6 m oder 4 m.
-* **Die Zustimmung ist zu erteilen, wenn keine ungünstigen Rückwirkungen entstehen (`zustimmung`):** Die Wertung ‚ungünstige Rückwirkungen für die Straßenbenützer‘ ist eine Eingabe; `nein` heißt Zustimmung zu erteilen; `ja` heißt Lesart `keinAnspruchAufZustimmung` (Umkehrschluss, nicht im Wortlaut; die Behörde kann nach Abs 3 Satz 3 einen geringeren Abstand zulassen, nicht modelliert); `offen` heißt offen.
-* **Einfriedungen: nur eine Höhenregel ist modelliert (`einfriedung_stacheldraht`):** Nach § 44 Abs 2 Satz 1 darf Stacheldraht bei höchstens 2 m
+* **Die Zustimmung ist zu erteilen, wenn keine ungünstigen Rückwirkungen entstehen (`vbg_zustimmung`):** Die Wertung ‚ungünstige Rückwirkungen für die Straßenbenützer‘ ist eine Eingabe; `nein` heißt Zustimmung zu erteilen, erforderlichenfalls unter Bedingungen (Satz 2); `ja` (auch mit Bedingungen nicht
+  vermeidbar) heißt nur `zustimmungNoetig`: Die Unterschreitung bedarf der Zustimmung (Satz 1), und eine Pflicht, sie zu erteilen, folgt aus Satz 2 nicht.
+  Dass sie zu versagen ist, sagt das Modell nicht. Die Behörde kann nach Satz 3 einen geringeren Abstand zulassen (nicht modelliert). `offen` heißt offen.
+* **Einfriedungen an Landes- und Gemeindestraßen: Höhenregel und Abstand elektrischer Zäune (`vbg_einfriedung_stacheldraht`):** Nach § 44 Abs 2 Satz 1 darf Stacheldraht bei höchstens 2 m
   Abstand vom Bankett nur über 2 m Höhe angebracht werden (Grenze: 200 cm gehört zur Regel). Ob die Benützung der Straße beeinträchtigt
-  wird, ist eine Wertung und nicht modelliert. `eingehalten` heißt nur, dass die Höhenregel erfüllt ist, nicht dass die Einfriedung zulässig ist.
-* **Elektrozäune (`elektrozaun_abstand`):** Ein elektrisch geladener Zaun braucht mehr als 0,50 m Abstand vom äußeren Bankettrand (50 cm
+  wird, ist eine Wertung und nicht modelliert. `hoehenregelEingehalten` heißt nur, dass die Höhenregel erfüllt ist, nicht dass die Einfriedung zulässig ist.
+* **Elektrozäune (`vbg_elektrozaun_abstand`):** Ein elektrisch geladener Zaun braucht mehr als 0,50 m Abstand vom äußeren Bankettrand (50 cm
   gehört nicht mehr dazu). Das gilt für Landes- und Gemeindestraßen gleich.
-* **Bäume (`baum_zustimmung`):** Ein Baum braucht die Zustimmung, wenn er in weniger als 3 m Entfernung steht (300 cm gehört nicht mehr dazu).
+* **Bäume (`vbg_baum_zustimmung`):** Auf einem Grundstück, das an eine öffentliche Straße grenzt, braucht ein Baum die Zustimmung, wenn er in weniger als 3 m Entfernung steht (300 cm gehört nicht mehr dazu).
 
 ## Nicht modelliert
 
 * **§ 43 Abs 2 (größere Abstände für Gastgewerbe, Werkstätten, Tankstellen):** Die Behörde schreibt größere Abstände mit Bescheid vor, wenn
   ungünstige Rückwirkungen zu erwarten sind. Das Modell kennt nur den Abstand nach Abs 1.
-* **§ 43 Abs 3 Satz 3 und 4 (Antrag, sechs Wochen, Bescheid):** Ob die Behörde nach sechs Wochen entscheidet, rechnet das Modell nicht.
+* **§ 43 Abs 3 Satz 3 (Antrag, sechs Wochen, Bescheid):** Ob die Behörde nach sechs Wochen entscheidet, rechnet das Modell nicht.
 * **§ 43 Abs 4 (Beseitigung):** Rechtsfolge bei vorschriftswidrigem Verhalten, nicht modelliert.
 * **Ortsgebiet und Ortsgebiet-Begriff:** Das Gesetz verwendet „Ortsgebiet“ (§ 44 Abs 3, § 40), definiert es hier nicht; es wird nicht modelliert.
 * **§ 44 Abs 1 (Einfriedungen, die die Benützung beeinträchtigen; Beseitigung durch die Behörde) und Abs 3 (Schneeräumung):** Wertung und Entschädigung,
@@ -59,7 +62,7 @@ die Befunde stützen sich auf den Wortlaut.
 * **Bauordnung und Baurecht des Landes:** nicht berührt.
 -/
 
--- Modultabelle: §§ 43, 44 Abs 2, 45 Abs 1 Vbg. StraßenG | `zone_grenze`, `bebauungsplan_vorrang`, `zustimmung`, `einfriedung_stacheldraht`, `elektrozaun_abstand`, `baum_zustimmung`
+-- Modultabelle: §§ 43, 44 Abs 2, 45 Abs 1 Vbg. StraßenG | `vbg_jenseits_zone`, `vbg_zone_grenze`, `vbg_einfriedung_stacheldraht`
 
 namespace AustrianLawLean.VbgStrG.Bauabstand
 
@@ -87,28 +90,30 @@ structure Lage where
 
 /-- Ergebnis für ein Bauwerk oder eine Anlage nach § 43. `nichtErfasst`: die Stelle liegt außerhalb der Zone des Abs 1 (ein Bescheid nach
     Abs 2 über größere Abstände ist nicht geprüft; keine Aussage, ob das Bauwerk zulässig ist). `planGilt`: Bebauungsplan oder Verordnung
-    bestimmen etwas anderes, ihr Inhalt ist nicht modelliert. `zustimmungZuErteilen`: Die Unterschreitung ist zu genehmigen (§ 43 Abs 3). `keinAnspruchAufZustimmung`:
-    Die Zustimmung ist nicht zu erteilen; die Behörde kann einen geringeren Abstand nach Abs 3 Satz 3 zulassen (nicht modelliert). `offen`. -/
+    bestimmen etwas anderes, ihr Inhalt ist nicht modelliert. `zustimmungZuErteilen`: Die Zustimmung ist zu erteilen, erforderlichenfalls unter
+    Bedingungen (§ 43 Abs 3 Satz 2). `zustimmungNoetig`: Die Unterschreitung bedarf der Zustimmung; eine Pflicht zur Erteilung folgt aus Satz 2
+    nicht (keine Aussage, dass sie zu versagen ist). `offen`. -/
 inductive Ergebnis where
   | nichtErfasst
   | planGilt
   | zustimmungZuErteilen
-  | keinAnspruchAufZustimmung
+  | zustimmungNoetig
   | offen
   deriving DecidableEq, Repr
 
-/-- Ergebnis nach § 43. `keinAnspruchAufZustimmung` ist eine Lesart (Umkehrschluss aus Abs 3 Satz 1, nicht im Wortlaut): die Zustimmung ist dann nicht zu erteilen, die Behörde kann nach Satz 3 entscheiden (nicht modelliert). `bebauungsplan` ist die Wertung ‚es ist etwas anderes bestimmt‘;
-    `rueckwirkungen` die Wertung ‚ungünstige Rückwirkungen für die Straßenbenützer‘. Zuerst entscheidet der Plan (Abs 1 gilt nur, soweit nichts
-    anderes bestimmt ist), dann die Zone, dann die Rückwirkung. -/
+/-- Ergebnis nach § 43 Abs 1 und 3. `bebauungsplan` ist die Wertung ‚es ist etwas anderes bestimmt‘; `rueckwirkungen` die Wertung
+    ‚ungünstige Rückwirkungen für die Straßenbenützer, die auch Bedingungen nicht vermeiden‘. Zuerst entscheidet der Plan (Abs 1 gilt nur,
+    soweit nichts anderes bestimmt ist), dann die Zone, dann die Rückwirkung. Genau auf der Grenze ist das Ergebnis offen. -/
 def pruefe (l : Lage) (bebauungsplan rueckwirkungen : Wertung) : Ergebnis :=
   match bebauungsplan with
   | ja => .planGilt
   | offen => .offen
   | nein =>
     if zonenTiefe l.strasse < l.abstandCm then .nichtErfasst
+    else if l.abstandCm == zonenTiefe l.strasse then .offen
     else match rueckwirkungen with
       | nein => .zustimmungZuErteilen
-      | ja => .keinAnspruchAufZustimmung
+      | ja => .zustimmungNoetig
       | offen => .offen
 
 /-- Stacheldraht bei Einfriedungen bis 2 m vom Straßenbankett (§ 44 Abs 2 Satz 1): Regel gilt nur innerhalb 200 cm. -/
@@ -121,34 +126,49 @@ inductive Einfriedung where
   | hoehenregelVerletzt
   deriving DecidableEq, Repr
 
-/-- § 44 Abs 2 Satz 1: Abstand und Höhe in Zentimetern. -/
+/-- § 44 Abs 2 Satz 1: Abstand zum Bankett und Höhe über der Straße in Zentimetern. Vorausgesetzt ist eine Einfriedung an einer Landes-
+    oder Gemeindestraße; für andere Straßen gilt die Regel nicht. -/
 def einfriedungStacheldraht (abstandCm hoeheCm : Nat) : Einfriedung :=
   if 200 < abstandCm then .nichtErfasst
   else if 200 < hoeheCm then .hoehenregelEingehalten
   else .hoehenregelVerletzt
 
-/-- § 44 Abs 2 Satz 2: Elektrisch geladene Zäune nur in mehr als 50 cm Abstand vom äußeren Bankettrand. -/
+/-- § 44 Abs 2 Satz 2: Elektrisch geladene Zäune nur in mehr als 50 cm Abstand vom äußeren Bankettrand einer Landes- oder Gemeindestraße
+    (vorausgesetzt). -/
 def elektrozaunAbstandEingehalten (abstandCm : Nat) : Bool :=
   decide (50 < abstandCm)
 
-/-- § 45 Abs 1: Bäume in weniger als 3 m Entfernung brauchen die Zustimmung des Straßenerhalters (300 cm gehört nicht dazu). -/
+/-- § 45 Abs 1, für Grundstücke, die an öffentliche Straßen grenzen (vorausgesetzt), gemessen nach § 43 Abs 1: Bäume in weniger als 3 m Entfernung brauchen die Zustimmung des Straßenerhalters (300 cm gehört nicht dazu). -/
 def baumZustimmungNoetig (abstandCm : Nat) : Bool :=
   decide (abstandCm < 300)
 
 /-! ## Sätze -/
 
-/-- Die Grenze gehört zur Zone: Landesstraße 600 cm ja, 601 cm nein; übrige Straße 400 cm ja, 401 cm nein. Beispiel: Carport an einer
+/-- Unter der Grenze greift die Zone, genau darauf ist das Ergebnis offen, darüber ist nichts erfasst. Beispiel: Carport an einer
     Landesstraße. -/
-theorem zone_grenze :
-    pruefe ⟨.landesstrasse, 600⟩ nein nein = .zustimmungZuErteilen ∧
+theorem vbg_zone_grenze :
+    pruefe ⟨.landesstrasse, 599⟩ nein nein = .zustimmungZuErteilen ∧
+      pruefe ⟨.landesstrasse, 600⟩ nein nein = .offen ∧
       pruefe ⟨.landesstrasse, 601⟩ nein nein = .nichtErfasst ∧
-      pruefe ⟨.uebrige, 400⟩ nein ja = .keinAnspruchAufZustimmung ∧
+      pruefe ⟨.uebrige, 399⟩ nein ja = .zustimmungNoetig ∧
+      pruefe ⟨.uebrige, 400⟩ nein ja = .offen ∧
       pruefe ⟨.uebrige, 401⟩ nein ja = .nichtErfasst := by
   decide
 
-/-- Bestimmt der Plan etwas anderes, gilt er statt Abs 1, bei 1 cm ebenso wie außerhalb der 4 m. Beispiel: Gartenmauer an einer
-    Gemeindestraße. -/
-theorem bebauungsplan_vorrang :
+/-- Bestimmt der Plan etwas anderes, ist das Ergebnis bei jeder Lage `planGilt` (ausgewiesen: entfaltet die Definition). -/
+theorem vbg_plan_gilt (l : Lage) (r : Wertung) : pruefe l ja r = .planGilt := rfl
+
+example : pruefe ⟨.landesstrasse, 100⟩ ja offen = .planGilt := vbg_plan_gilt _ _
+
+/-- Jenseits der Zone erfasst Abs 1 nichts, bei jedem Abstand darüber. -/
+theorem vbg_jenseits_zone (l : Lage) (h : zonenTiefe l.strasse < l.abstandCm) (r : Wertung) :
+    pruefe l nein r = .nichtErfasst := by
+  simp [pruefe, h]
+
+example : pruefe ⟨.uebrige, 900⟩ nein offen = .nichtErfasst := vbg_jenseits_zone _ (by decide) _
+
+/-- Beispiele zum Vorrang des Plans, auch bei offener Frage. -/
+theorem vbg_bebauungsplan_vorrang :
     pruefe ⟨.uebrige, 100⟩ ja nein = .planGilt ∧
       pruefe ⟨.uebrige, 500⟩ ja nein = .planGilt ∧
       pruefe ⟨.uebrige, 500⟩ offen nein = .offen := by
@@ -156,26 +176,26 @@ theorem bebauungsplan_vorrang :
 
 /-- Die Zustimmung entscheidet sich an der Rückwirkung; ist sie offen, bleibt das Ergebnis offen. Beispiel: Zufahrt an einer
     Landesstraße in 3 m Abstand. -/
-theorem zustimmung :
+theorem vbg_zustimmung :
     pruefe ⟨.landesstrasse, 300⟩ nein nein = .zustimmungZuErteilen ∧
-      pruefe ⟨.landesstrasse, 300⟩ nein ja = .keinAnspruchAufZustimmung ∧
+      pruefe ⟨.landesstrasse, 300⟩ nein ja = .zustimmungNoetig ∧
       pruefe ⟨.landesstrasse, 300⟩ nein offen = .offen := by
   decide
 
 /-- Stacheldraht: bis 200 cm Abstand gilt die Höhenregel, 201 cm nicht mehr. Beispiel: 180 cm Höhe bei 150 cm Abstand ist verletzt. -/
-theorem einfriedung_stacheldraht :
+theorem vbg_einfriedung_stacheldraht :
     einfriedungStacheldraht 150 180 = .hoehenregelVerletzt ∧
       einfriedungStacheldraht 150 210 = .hoehenregelEingehalten ∧
       einfriedungStacheldraht 201 180 = .nichtErfasst := by
   decide
 
 /-- Elektrozaun: 50 cm reicht nicht, 51 cm genügt der Abstandsregel. -/
-theorem elektrozaun_abstand :
+theorem vbg_elektrozaun_abstand :
     elektrozaunAbstandEingehalten 50 = false ∧ elektrozaunAbstandEingehalten 51 = true := by
   decide
 
 /-- Bäume: 299 cm brauchen Zustimmung, 300 cm nicht. -/
-theorem baum_zustimmung :
+theorem vbg_baum_zustimmung :
     baumZustimmungNoetig 299 = true ∧ baumZustimmungNoetig 300 = false := by
   decide
 

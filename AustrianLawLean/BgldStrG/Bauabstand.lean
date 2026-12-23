@@ -12,7 +12,7 @@ aktualisiert am 7. 12. 2011, keine Außerkrafttretens-Angabe). Die Fassung ist d
 Modell nichts. Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), Landesrecht Burgenland.
 
 Zitate:
-* **§ 32 Abs 1:** „In einer Entfernung bis 15 m beiderseits der Landesstraßen außerhalb von Ortsgebieten dürfen neue Anlagen jeder Art nicht errichtet werden. Dies gilt auch für Zu- und Umbauten, wenn dadurch der Abstand der Anlage zur Landesstraße verringert wird. Die Landesstraßenverwaltung hat Ausnahmen vom Bauverbot zuzustimmen, soweit dadurch nicht a. der Bauzustand der Straße, b. der Lichtraum, der Verkehrszeichenraum und der von unterirdischen Einbauten freizuhaltender Raum, c. vorhandene Planungen für Straßenausbaumaßnahmen d. erforderliche zukünftige Maßnahmen auf Grund der prognostizierbaren Verkehrszunahme oder e. die Verkehrssicherheit beeinträchtigt wird. Wird die Zustimmung nicht binnen sechs Wochen ab Einlangen des Ansuchens erteilt, entscheidet die Behörde auf Antrag über die Ausnahmebewilligung.“
+* **§ 32 Abs 1:** „In einer Entfernung bis 15 m beiderseits der Landesstraßen außerhalb von Ortsgebieten dürfen neue Anlagen jeder Art nicht errichtet werden. Dies gilt auch für Zu- und Umbauten, wenn dadurch der Abstand der Anlage zur Landesstraße verringert wird. Die Landesstraßenverwaltung hat Ausnahmen vom Bauverbot zuzustimmen, soweit dadurch nicht a. der Bauzustand der Straße, b. der Lichtraum, der Verkehrszeichenraum und der von unterirdischen Einbauten freizuhaltender Raum, c. vorhandene Planungen für Straßenausbaumaßnahmen d. erforderliche zukünftige Maßnahmen auf Grund der prognostizierbaren Verkehrszunahme oder e. die Verkehrssicherheit beeinträchtigt wird. Wird die Zustimmung nicht binnen sechs Wochen ab Einlangen des Ansuchens erteilt, entscheidet die Behörde auf Antrag über die Ausnahmebewilligung. Die einschlägigen straßenpolizeilichen Vorschriften bleiben unberührt.“
 * **§ 32 Abs 2:** „Erwächst einer Grundeigentümerin oder einem Grundeigentümer durch die Verweigerung der Ausnahmebewilligung gemäß Abs. 1 ein Nachteil, so kann hieraus ein Entschädigungsanspruch nicht abgeleitet werden.“
 * **§ 32 Abs 3:** „Die Breite der in Abs. 1 genannten Zonen ist vom äußeren Rand des Straßengrabens, bei Straßen in Dammlage vom Böschungsfuß, bei Straßen in Einschnittslage von der oberen Einschnittsböschungskante, in Ermangelung von Gräben und Böschungen von der äußeren Begrenzungslinie der Straßenbankette zu messen. Die inneren Grenzen des Bauverbotsbereiches werden durch die Landesstraßengrundgrenzen gebildet.“
 
@@ -24,14 +24,14 @@ Abgefragt am 23. 12. 2026 (VwGH). Die Suche ‚Burgenländisches Straßengesetz�
 
 ## Befunde
 
-* **Fünfzehn Meter, außerhalb des Ortsgebiets, Grenze gehört dazu (`zone_15m`):** Neue Anlagen dürfen in höchstens 15 m Abstand (1500 cm)
+* **Fünfzehn Meter, außerhalb des Ortsgebiets, Grenze gehört dazu (`bgld_zone_15m`):** Neue Anlagen dürfen in höchstens 15 m Abstand (1500 cm)
   nicht errichtet werden, bei 15,01 m nicht mehr. „In einer Entfernung bis 15 m“ wird als Abstand ≤ 15 m gelesen (Lesart).
-* **Zu- und Umbauten nur, wenn sie den Abstand verringern (`zu_umbau`):** Ein Zu- oder Umbau fällt unter das Verbot nur, wenn er den Abstand
+* **Zu- und Umbauten nur, wenn sie den Abstand verringern (`bgld_zu_umbau`):** Ein Zu- oder Umbau fällt unter das Verbot nur, wenn er den Abstand
   zur Landesstraße verringert. Ein Umbau ohne Annäherung bleibt außerhalb des Verbots (`nichtErfasst`).
-* **Der Ortsgebietsbegriff ist Eingabe (`ausserhalb_ortsgebiet`):** § 32 Abs 1 spricht von „Ortsgebieten“, ohne sie zu definieren. § 12 verweist
+* **Der Ortsgebietsbegriff ist Eingabe (`bgld_ausserhalb_ortsgebiet`):** § 32 Abs 1 spricht von „Ortsgebieten“, ohne sie zu definieren. § 12 verweist
   für die Straßenbaulast in Ortsgebieten auf § 2 der Straßenverkehrsordnung 1960. Ob § 32 denselben Begriff meint, ist eine Lesart; das Modell
   nimmt die Eigenschaft „außerhalb des Ortsgebiets“ als Tatsache des Aufrufers.
-* **Die Ausnahme hängt an fünf Gesichtspunkten (`ausnahme_pflicht`):** Die Landesstraßenverwaltung muss zustimmen, soweit keiner der fünf
+* **Die Ausnahme hängt an fünf Gesichtspunkten (`bgld_pflicht_ja_gdw`, `bgld_pflicht_nein_gdw`):** Die Landesstraßenverwaltung muss zustimmen, soweit keiner der fünf
   Gesichtspunkte des Abs 1 Litera a bis e beeinträchtigt wird. Ist einer festgestellt beeinträchtigt, entfällt die Pflicht (`bauverbot`). Sind
   alle festgestellt nicht beeinträchtigt, besteht sie (`zustimmungZuErteilen`). Sonst bleibt es offen. Ein einzelner beeinträchtigter
   Gesichtspunkt genügt, die übrigen können offen sein.
@@ -54,7 +54,7 @@ Abgefragt am 23. 12. 2026 (VwGH). Die Suche ‚Burgenländisches Straßengesetz�
 * **Bauordnung und Raumplanung des Landes:** nicht berührt.
 -/
 
--- Modultabelle: § 32 Abs 1 bis 3 Bgld. StraßenG 2005 | `zone_15m`, `zu_umbau`, `ausnahme_pflicht`
+-- Modultabelle: § 32 Abs 1 bis 3 Bgld. StraßenG 2005 | `bgld_pflicht_ja_gdw`, `bgld_pflicht_nein_gdw`, `bgld_zone_15m`
 
 namespace AustrianLawLean.BgldStrG.Bauabstand
 
@@ -120,32 +120,43 @@ def pruefe (l : Lage) (g : Gesichtspunkte) : Ergebnis :=
 /-! ## Sätze -/
 
 /-- Die Zone endet bei 15 m: 1500 cm ist erfasst, 1501 cm nicht. Beispiel: neue Halle an einer Landesstraße außerhalb des Ortsgebiets. -/
-theorem zone_15m :
+theorem bgld_zone_15m :
     pruefe ⟨true, true, 1500, true, false⟩ ⟨nein, nein, nein, nein, nein⟩ = .zustimmungZuErteilen ∧
       pruefe ⟨true, true, 1501, true, false⟩ ⟨nein, nein, nein, nein, nein⟩ = .nichtErfasst := by
   decide
 
 /-- Ein Umbau erfasst das Verbot nur, wenn er den Abstand verringert. Beispiel: Aufstockung ohne Annäherung bleibt außen vor. -/
-theorem zu_umbau :
+theorem bgld_zu_umbau :
     pruefe ⟨true, true, 800, false, false⟩ ⟨nein, nein, nein, nein, nein⟩ = .nichtErfasst ∧
       pruefe ⟨true, true, 800, false, true⟩ ⟨nein, nein, nein, nein, nein⟩ = .zustimmungZuErteilen := by
   decide
 
 /-- Innerhalb des Ortsgebiets erfasst das Verbot die Anlage nicht (Eingabe). Beispiel: neue Garage im Ortsgebiet in 5 m Abstand. -/
-theorem ausserhalb_ortsgebiet :
+theorem bgld_ausserhalb_ortsgebiet :
     pruefe ⟨true, false, 500, true, false⟩ ⟨nein, nein, nein, nein, nein⟩ = .nichtErfasst := by
   decide
 
-/-- Ein beeinträchtigter Gesichtspunkt nimmt die Zustimmungspflicht weg; ist keiner beeinträchtigt, besteht sie. Beispiel: Planung für
-    eine Straßenverbreiterung ist festgestellt, die übrigen sind nicht beeinträchtigt. -/
-theorem ausnahme_pflicht :
+/-- Die Zustimmungspflicht steht genau dann fest, wenn alle fünf Gesichtspunkte feststehend nicht beeinträchtigt sind. -/
+theorem bgld_pflicht_ja_gdw (g : Gesichtspunkte) :
+    ausnahmePflicht g = ja ↔ g.bauzustand = nein ∧ g.lichtraum = nein ∧ g.planungen = nein ∧
+      g.verkehr = nein ∧ g.verkehrssicherheit = nein := by
+  cases g with | mk a b c d e => cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
+
+/-- Die Pflicht entfällt genau dann feststehend, wenn mindestens ein Gesichtspunkt feststehend beeinträchtigt ist. -/
+theorem bgld_pflicht_nein_gdw (g : Gesichtspunkte) :
+    ausnahmePflicht g = nein ↔ g.bauzustand = ja ∨ g.lichtraum = ja ∨ g.planungen = ja ∨
+      g.verkehr = ja ∨ g.verkehrssicherheit = ja := by
+  cases g with | mk a b c d e => cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
+
+/-- Beispiel zu den beiden Äquivalenzen: Die Planung für eine Straßenverbreiterung ist beeinträchtigt, die übrigen nicht. -/
+theorem bgld_ausnahme_pflicht :
     ausnahmePflicht ⟨nein, nein, ja, nein, nein⟩ = nein ∧
       ausnahmePflicht ⟨nein, nein, nein, nein, nein⟩ = ja ∧
       ausnahmePflicht ⟨nein, offen, nein, offen, nein⟩ = offen := by
   decide
 
 /-- Alle Ausgänge sind erreichbar (Nicht-Leerheit): Zustimmung, Verbot, nicht erfasst, offen. -/
-theorem ergebnis_alle_ausgaenge :
+theorem bgld_ergebnis_alle_ausgaenge :
     pruefe ⟨true, true, 800, true, false⟩ ⟨nein, nein, nein, nein, nein⟩ = .zustimmungZuErteilen ∧
       pruefe ⟨true, true, 800, true, false⟩ ⟨nein, ja, nein, nein, nein⟩ = .bauverbot ∧
       pruefe ⟨true, true, 800, true, false⟩ ⟨nein, offen, nein, nein, nein⟩ = .offen ∧

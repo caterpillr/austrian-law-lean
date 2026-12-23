@@ -30,14 +30,15 @@ die Befunde stützen sich auf den Wortlaut.
 
 ## Befunde
 
-* **Die Zone ist 10 m breit, und die Grenze gehört dazu (`zone_grenze`):** Eine Anlage in 10,00 m Abstand fällt unter Abs 1 Z 1,
+* **Die Zone ist 10 m breit, und die Grenze gehört dazu (`noe_zone_grenze`):** Eine Anlage in 10,00 m Abstand fällt unter Abs 1 Z 1,
   eine in 10,01 m nicht. Das ist eine Lesart: „in einer Entfernung bis zu 10 m“ wird als Abstand ≤ 10 m gelesen (Grenzwert „bis zu“).
-  Abstände rechnet das Modell in ganzen Zentimetern ab dem Messpunkt nach § 13b Abs 3 (Graben, Böschungsfuß, Einschnittkante oder Bankett); die Messung selbst ist Eingabe. Dass die Straße eine bestehende Landesstraße ist, ist Eingabe (Annahme, kein eigenes Merkmal).
-* **Außerhalb des Ortsbereichs (`ausserhalb_ortsbereich`):** Das Verbot gilt nur außerhalb eines Ortsbereichs im Sinn des § 1 Abs 1 Z 12
+  Abstände rechnet das Modell in ganzen Zentimetern ab dem Messpunkt nach § 13b Abs 3 (Graben, Böschungsfuß, Einschnittkante oder Bankett); die Messung selbst ist Eingabe. Dass die Straße eine bestehende Landesstraße ist, ist Annahme, kein eigenes Merkmal. Ob eine erst geplante Straße darunter fällt (vgl. § 4 Z 3), entscheidet das
+  Modell nicht.
+* **Außerhalb des Ortsbereichs (`noe_ausserhalb_ortsbereich`):** Das Verbot gilt nur außerhalb eines Ortsbereichs im Sinn des § 1 Abs 1 Z 12
   NÖ ROG 2014. Ob eine Stelle dort liegt, ist eine Tatsache, die der Aufrufer angibt; das Modell prüft den Ortsbereich nicht. Der Begriff steht in § 1 Abs 1 Z 12 NÖ ROG 2014 (RIS, Dokumentnummer `LNO40086845`, gültig ab 9. 6. 2026): „ein funktional und baulich zusammenhängender Teil eines Siedlungsgebietes“. Ältere Fassungen des ROG sind nicht verglichen.
-* **Über oder unter der Straße (`ueber_oder_unter_unabhaengig`):** Auch für Bauten über oder unter einer Landesstraße gilt das Verbot, unabhängig
+* **Über oder unter der Straße (`noe_ueber_oder_unter_unabhaengig`):** Auch für Bauten über oder unter einer Landesstraße gilt das Verbot, unabhängig
   vom Abstand. Die Zone und diese Lage werden getrennt geführt, ein Bau kann eines von beiden erfüllen.
-* **Die Ausnahme hängt an fünf Wertungen (`pflichtZustimmung`):** Der Straßenerhalter muss zustimmen, soweit keiner der fünf Gesichtspunkte
+* **Die Ausnahme hängt an fünf Wertungen (`noe_pflicht_ja_gdw`, `noe_pflicht_nein_gdw`):** Der Straßenerhalter muss zustimmen, soweit keiner der fünf Gesichtspunkte
   beeinträchtigt wird. Ist einer davon festgestellt beeinträchtigt, entfällt die Pflicht (`nein`). Sind alle festgestellt nicht beeinträchtigt,
   besteht sie (`ja`). Sonst bleibt sie offen. „Soweit“ wird als Gesichtspunkt-für-Gesichtspunkt gelesen (Lesart).
 
@@ -51,11 +52,11 @@ die Befunde stützen sich auf den Wortlaut.
 * **§ 14 (Duldung, Verpflichtungen der Grundeigentümer):** Eigene Pflichten neben dem Bauverbot, nicht geprüft.
 * **§ 26 Abs 1 (alte Bescheide):** Bescheide aus der Zeit vor diesem Gesetz bleiben bestehen; bestehende Bewilligungen sind keine Eingabe.
 * **§ 27 Abs 3 (Übergangsregel zur Novelle LGBl. Nr. 104/2025):** Die Übergangsregel für anhängige Verfahren hängt an der Fassung vor der Novelle LGBl. Nr. 104/2025
-  und wird hier nicht untersucht.
+  und wird hier nicht untersucht; für am 1. 1. 2026 anhängige Verfahren gilt das Ergebnis nicht.
 * **Bauordnung und Raumordnung des Landes:** nicht berührt; das Modell sagt nichts über Baubewilligungen.
 -/
 
--- Modultabelle: § 13b NÖ StraßenG 1999 (Bauten an Landesstraßen, 10 m, Ortsbereich) | `zone_grenze`, `ausserhalb_ortsbereich`, `ein_gesichtspunkt_entscheidet`, `ergebnis_alle_ausgaenge`
+-- Modultabelle: § 13b NÖ StraßenG 1999 (Bauten an Landesstraßen, 10 m, Ortsbereich) | `noe_pflicht_ja_gdw`, `noe_pflicht_nein_gdw`, `noe_ueber_oder_unter_jeder_abstand`
 
 namespace AustrianLawLean.NOeStrG.Bauabstand
 
@@ -108,7 +109,8 @@ inductive Ergebnis where
   | offen
   deriving DecidableEq, Repr
 
-/-- Ergebnis aus Lage und Gesichtspunkten. Steht die Pflicht fest, gewinnt sie über offene Gesichtspunkte. -/
+/-- Ergebnis aus Lage und Gesichtspunkten. Steht eine Beeinträchtigung fest, geht sie offenen
+    Gesichtspunkten vor. -/
 def pruefe (l : Lage) (g : Gesichtspunkte) : Ergebnis :=
   if !unterVerbot l then .nichtVerboten
   else match pflichtZustimmung g with
@@ -120,39 +122,54 @@ def pruefe (l : Lage) (g : Gesichtspunkte) : Ergebnis :=
 
 /-- Abstand 10,00 m (1000 cm) fällt unter das Verbot, 10,01 m nicht (Grenze gehört zur Zone). Beispiel: ein Carport am Straßengraben
     außerhalb des Ortsbereichs. -/
-theorem zone_grenze :
+theorem noe_zone_grenze :
     unterVerbot ⟨1000, true, false⟩ = true ∧ unterVerbot ⟨1001, true, false⟩ = false := by
   decide
 
 /-- Der Ortsbereich nimmt das Verbot weg, auch in der Zone. Beispiel: 5 m Abstand im Ortsbereich. -/
-theorem ausserhalb_ortsbereich :
+theorem noe_ausserhalb_ortsbereich :
     unterVerbot ⟨500, false, false⟩ = false ∧ unterVerbot ⟨500, true, false⟩ = true := by
   decide
 
 /-- Über oder unter der Straße gilt das Verbot unabhängig vom Abstand. Beispiel: Leitung in 40 m Abstand, unterirdisch. -/
-theorem ueber_oder_unter_unabhaengig :
+theorem noe_ueber_oder_unter_unabhaengig :
     unterVerbot ⟨4000, true, true⟩ = true ∧ unterVerbot ⟨4000, true, false⟩ = false := by
   decide
 
-/-- Die Pflicht zur Zustimmung ist nur dann „ja“, wenn alle fünf Gesichtspunkte feststehend nicht beeinträchtigt sind; ein einziger
-    beeinträchtigter Gesichtspunkt macht sie „nein“, auch wenn die anderen offen sind. Beispiel: Planung beeinträchtigt, übrige offen. -/
-theorem ein_gesichtspunkt_entscheidet :
+/-- Die Pflicht zur Zustimmung steht genau dann fest, wenn alle fünf Gesichtspunkte feststehend nicht beeinträchtigt sind. -/
+theorem noe_pflicht_ja_gdw (g : Gesichtspunkte) :
+    pflichtZustimmung g = ja ↔ g.bauzustand = nein ∧ g.lichtraum = nein ∧ g.planungen = nein ∧
+      g.verkehrsentwicklung = nein ∧ g.massnahmenNach10 = nein := by
+  cases g with | mk a b c d e => cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
+
+/-- Die Pflicht entfällt genau dann feststehend, wenn mindestens ein Gesichtspunkt feststehend beeinträchtigt ist. -/
+theorem noe_pflicht_nein_gdw (g : Gesichtspunkte) :
+    pflichtZustimmung g = nein ↔ g.bauzustand = ja ∨ g.lichtraum = ja ∨ g.planungen = ja ∨
+      g.verkehrsentwicklung = ja ∨ g.massnahmenNach10 = ja := by
+  cases g with | mk a b c d e => cases a <;> cases b <;> cases c <;> cases d <;> cases e <;> decide
+
+/-- Außerhalb des Ortsbereichs erfasst das Verbot jeden Bau über oder unter der Straße, bei jedem Abstand. -/
+theorem noe_ueber_oder_unter_jeder_abstand (a : Nat) : unterVerbot ⟨a, true, true⟩ = true := by
+  simp [unterVerbot]
+
+/-- Beispiel zu `noe_pflicht_nein_gdw`: Planung beeinträchtigt, übrige offen oder nicht beeinträchtigt. -/
+theorem noe_ein_gesichtspunkt_entscheidet :
     pflichtZustimmung ⟨offen, offen, ja, offen, nein⟩ = nein ∧
       pflichtZustimmung ⟨nein, nein, nein, nein, nein⟩ = ja ∧
       pflichtZustimmung ⟨nein, offen, nein, nein, nein⟩ = offen := by
   decide
 
 /-- Das Ergebnis erreicht jeden seiner Ausgänge (Nicht-Leerheit): ausnahmeNichtPflichtig, zustimmungZuErteilen, nichtVerboten und offen. -/
-theorem ergebnis_alle_ausgaenge :
+theorem noe_ergebnis_alle_ausgaenge :
     pruefe ⟨1000, true, false⟩ ⟨nein, nein, nein, nein, nein⟩ = .zustimmungZuErteilen ∧
       pruefe ⟨1000, true, false⟩ ⟨ja, nein, nein, nein, nein⟩ = .ausnahmeNichtPflichtig ∧
       pruefe ⟨2000, true, false⟩ ⟨ja, ja, ja, ja, nein⟩ = .nichtVerboten ∧
       pruefe ⟨1000, true, false⟩ ⟨offen, nein, nein, nein, nein⟩ = .offen := by
   decide
 
-/-- Solange alle Gesichtspunkte offen sind, bleibt auch das Ergebnis offen (Beispiel im Modell, kein Allsatz). -/
-theorem ergebnis_offen_beispiel :
-    pruefe ⟨1000, true, false⟩ ⟨offen, offen, offen, offen, nein⟩ = .offen := by
+/-- Sind alle fünf Gesichtspunkte offen, bleibt das Ergebnis offen (Beispiel im Modell, kein Allsatz). -/
+theorem noe_ergebnis_offen_beispiel :
+    pruefe ⟨1000, true, false⟩ ⟨offen, offen, offen, offen, offen⟩ = .offen := by
   decide
 
 end AustrianLawLean.NOeStrG.Bauabstand

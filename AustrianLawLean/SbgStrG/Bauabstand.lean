@@ -30,22 +30,24 @@ stimmt mit dem Gesamttext überein. § 1 hat `LSB40002888` (gültig ab 1. 10. 20
 
 ## Befunde
 
-* **Zwölf Meter ab dem Fahrbahnrand, außerhalb geschlossener Ortschaften (`zone_12m`):** An einer Landesstraße außerhalb geschlossener
-  Ortschaften braucht jede Bauführung innerhalb von 12 m die Zustimmung der Landesstraßenverwaltung; 12,00 m (1200 cm) gehört noch dazu,
+* **Zwölf Meter ab dem Fahrbahnrand, außerhalb geschlossener Ortschaften (`sbg_zone_12m`):** An einer Landesstraße außerhalb geschlossener
+  Ortschaften braucht eine Bauführung innerhalb von 12 m (außer üblichen Weidezäunen) die Zustimmung der Landesstraßenverwaltung; 12,00 m (1200 cm) gehört noch dazu,
   12,01 m nicht. „innerhalb einer Entfernung von 12 m“ wird als Abstand ≤ 12 m gelesen (Lesart). Der Abstand ist Eingabe.
-* **In der geschlossenen Ortschaft gilt zuerst die Baulinie (`baulinie`):** Nach § 25 Abs 1 ist eine festgesetzte Baulinie oder
+* **In der geschlossenen Ortschaft gilt zuerst die Baulinie (`sbg_baulinie`):** Nach § 25 Abs 1 ist eine festgesetzte Baulinie oder
   Baufluchtlinie einzuhalten, ohne Abstandsgrenze. Ob es eine solche gibt, ist eine Tatsache des Aufrufers; das Modell rechnet ihren Inhalt
   nicht aus (`baulinieEinhalten`).
-* **Ohne Baulinie in der Ortschaft gilt nur der erste Satz des Abs 2 (`ortschaft_satz1`):** Abs 1 verweist nur auf „Abs. 2 erster Satz“.
+* **Ohne Baulinie in der Ortschaft gilt nur der erste Satz des Abs 2 (`sbg_ortschaft_satz1`):** Abs 1 verweist nur auf „Abs. 2 erster Satz“.
   Die Zone von 12 m und die Zustimmungspflicht gelten also auch dort; Weidezaun-Ausnahme (Satz 2) und Versagung (Satz 3) gelten dort nach dem
-  Wortlaut nicht. Das ist eine Lesart der Verweisung, die das Modell so umsetzt.
-* **Die Ortsumfahrung holt die volle Regel zurück (`ortsumfahrung`):** Ist die Landesstraße durch Verordnung als Ortsumfahrung erklärt,
-  gilt Abs 2 ganz (also mit Weidezaun-Ausnahme und Versagung) auch in geschlossenen Ortschaften (§ 25 Abs 3). Die Verordnung ist Tatsache.
-* **Die Zustimmungspflicht gilt nicht für übliche Weidezäune (`weidezaun`):** „in der üblichen Weise gestaltete Weidezäune“ ist eine
-  Wertung der Gestaltung. Die Eingabe `weidezaun` gibt sie an; ein Weidezaun ist ausgenommen, wo Satz 2 gilt.
-* **Das Land darf insbesondere dann nicht zustimmen, wenn das Vorhaben widerspricht (`versagung`):** „insbesondere“ nennt einen
+  Wortlaut nicht. Das ist eine Lesart der Verweisung, die das Modell so umsetzt. Gegenlesart: Der Verweis auf den ersten Satz nimmt die Ausnahme für
+  Weidezäune mit, weil der Zaun im Ort sonst strenger behandelt wäre als außerhalb.
+* **Die Ortsumfahrung holt die volle Regel zurück (`sbg_ortsumfahrung`):** Ist die Landesstraße durch Verordnung als Ortsumfahrung erklärt,
+  gilt Abs 2 ganz (also mit Weidezaun-Ausnahme und Versagung) auch in geschlossenen Ortschaften (§ 25 Abs 3). Die Verordnung ist Tatsache. Besteht dort innerhalb der 12 m zugleich eine Baulinie,
+  stehen Abs 1 und Abs 3 nebeneinander; das Modell antwortet `offen`.
+* **Die Zustimmungspflicht gilt nicht für übliche Weidezäune (`sbg_weidezaun`):** „in der üblichen Weise gestaltete Weidezäune“ ist eine
+  Wertung der Gestaltung. Die Eingabe `sbg_weidezaun` gibt sie an; ist sie offen, bleibt das Ergebnis offen, wo Satz 2 gilt.
+* **Das Land darf insbesondere dann nicht zustimmen, wenn das Vorhaben widerspricht (`sbg_versagung`):** „insbesondere“ nennt einen
   Versagungsgrund neben der Grundregel, nicht den einzigen. Steht der Widerspruch fest, ist die Zustimmung nicht zu erteilen
-  (`nichtErteilbar`). Ist er nicht festgestellt, bleibt es bei der Pflicht zur Zustimmung (`zustimmungNoetig`); das sagt nicht, dass die
+  (`nichtErteilbar`). Steht fest, dass kein Widerspruch besteht, bleibt es bei der Zustimmungsbedürftigkeit (`zustimmungNoetig`); das sagt nicht, dass die
   Zustimmung erteilt wird. Ist er offen, bleibt das Ergebnis offen.
 
 ## Nicht modelliert
@@ -54,7 +56,7 @@ stimmt mit dem Gesamttext überein. § 1 hat `LSB40002888` (gültig ab 1. 10. 20
 * **Der Inhalt der Baulinie oder Baufluchtlinie:** Der Abstand, den sie festsetzt, ist nicht Gegenstand; das Ergebnis `baulinieEinhalten`
   sagt nur, dass sie maßgeblich ist.
 * **Andere Straßen (§ 42 Abs 1):** Eine Bestimmung des Gesetzes erstreckt §§ 25 und 26 auf andere Straßen als Landesstraßen, wenn dort genannte
-  Voraussetzungen vorliegen (§ 42 Abs 2: Feststellung durch Verordnung; nicht modelliert). Das Modell prüft nur Landesstraßen (Eingabe `landesstrasse`); für andere Straßen sagt es nichts.
+  Voraussetzungen vorliegen (§ 42 Abs 2: Feststellung durch Verordnung; nicht modelliert). Das Modell prüft Landesstraßen und, wenn der Aufrufer es angibt, nach § 42 gleichgestellte Straßen (Eingabe `gilt25`); für andere Straßen sagt es nichts.
 * **Die Frist und die Entscheidung des Landes:** Ob die Landesstraßenverwaltung zustimmt, rechnet das Modell nicht; der Verfahrensgang
   (§ 8 AVG 1950) ist nicht modelliert.
 * **Übergangsbestimmungen (§ 47 Abs 1 bis 10):** gelesen; keine nennt § 25. § 25 gilt laut Paragraphen-Seite in dieser Fassung seit 12. 12. 1972;
@@ -63,7 +65,7 @@ stimmt mit dem Gesamttext überein. § 1 hat `LSB40002888` (gültig ab 1. 10. 20
 * **Bauordnung und Raumplanung des Landes:** nicht berührt.
 -/
 
--- Modultabelle: § 25 Abs 1 bis 3, § 1 Abs 3 Sbg. LStG 1972 | `zone_12m`, `baulinie`, `ortschaft_satz1`, `ortsumfahrung`, `weidezaun`, `versagung`
+-- Modultabelle: § 25 Abs 1 bis 3, § 1 Abs 3 Sbg. LStG 1972 | `sbg_jenseits_12m`, `sbg_ortschaft_satz1`, `sbg_versagung`
 
 namespace AustrianLawLean.SbgStrG.Bauabstand
 
@@ -75,16 +77,17 @@ def zonenTiefe : Nat := 1200
 
 /-- Lage einer Bauführung. Alle Angaben sind Tatsachen, die der Aufrufer nennt; es gibt keinen Standardwert. -/
 structure Lage where
-  /-- Ist die Straße eine Landesstraße (§ 25 gilt für sie)? -/
-  landesstrasse : Bool
+  /-- Gilt § 25 für die Straße: Landesstraße oder durch Verordnung nach § 42 Abs 2 bestimmte andere Straße (dort entscheidet deren
+      Straßenverwaltung)? -/
+  gilt25 : Bool
   /-- Abstand in cm ab dem Fahrbahnrand. -/
   abstandCm : Nat
   /-- Liegt die Stelle innerhalb einer geschlossenen Ortschaft (§ 1 Abs 3)? -/
   innerhalbOrtschaft : Bool
   /-- Ist die Landesstraße durch Verordnung als Ortsumfahrung erklärt (§ 25 Abs 3)? -/
   ortsumfahrung : Bool
-  /-- Ist die Einfriedung ein in der üblichen Weise gestalteter Weidezaun (§ 25 Abs 2 Satz 2)? -/
-  weidezaun : Bool
+  /-- Wertung: Ist es ein in der üblichen Weise gestalteter Weidezaun (§ 25 Abs 2 Satz 2)? -/
+  weidezaun : Wertung
   /-- Ist eine Baulinie oder Baufluchtlinie festgesetzt (§ 25 Abs 1)? -/
   baulinie : Bool
 
@@ -106,61 +109,73 @@ inductive Ergebnis where
     Sicherheit, Leichtigkeit und Flüssigkeit des Verkehrs‘ (§ 25 Abs 2 Satz 3). Die Reihenfolge folgt dem Wortlaut: Baulinie zuerst,
     dann die Zone, dann die Stufe innerhalb der Ortschaft (nur Satz 1), zuletzt die volle Regel außerhalb oder als Ortsumfahrung. -/
 def pruefe (l : Lage) (widerspruch : Wertung) : Ergebnis :=
-  if !l.landesstrasse then .nichtErfasst
+  if !l.gilt25 then .nichtErfasst
   else if l.innerhalbOrtschaft && l.baulinie && l.ortsumfahrung && decide (l.abstandCm ≤ zonenTiefe) then .offen
   else if l.innerhalbOrtschaft && l.baulinie then .baulinieEinhalten
   else if decide (zonenTiefe < l.abstandCm) then .nichtErfasst
   else if l.innerhalbOrtschaft && !l.ortsumfahrung then .zustimmungNoetig
-  else if l.weidezaun then .weidezaunAusgenommen
-  else match widerspruch with
-    | ja => .nichtErteilbar
-    | nein => .zustimmungNoetig
+  else match l.weidezaun with
+    | ja => .weidezaunAusgenommen
     | offen => .offen
+    | nein => match widerspruch with
+      | ja => .nichtErteilbar
+      | nein => .zustimmungNoetig
+      | offen => .offen
 
 /-! ## Sätze -/
 
+/-- Außerhalb der geschlossenen Ortschaft und ohne Weidezaun ist jenseits von 12 m nichts erfasst, bei jedem Abstand darüber. -/
+theorem sbg_jenseits_12m (a : Nat) (ha : 1200 < a) (w : Wertung) :
+    pruefe ⟨true, a, false, false, nein, false⟩ w = .nichtErfasst := by
+  simp [pruefe, zonenTiefe, ha]
+
+example : pruefe ⟨true, 2500, false, false, nein, false⟩ offen = .nichtErfasst := sbg_jenseits_12m 2500 (by decide) offen
+
 /-- Die Zone endet bei 12 m: 1200 cm ist noch erfasst, 1201 cm nicht. Beispiel: Garage an einer Landesstraße außerhalb des Ortes. -/
-theorem zone_12m :
-    pruefe ⟨true, 1200, false, false, false, false⟩ nein = .zustimmungNoetig ∧
-      pruefe ⟨true, 1201, false, false, false, false⟩ nein = .nichtErfasst := by
+theorem sbg_zone_12m :
+    pruefe ⟨true, 1200, false, false, nein, false⟩ nein = .zustimmungNoetig ∧
+      pruefe ⟨true, 1201, false, false, nein, false⟩ nein = .nichtErfasst := by
   decide
 
 /-- Im Ort ohne Baulinie gilt nur der erste Satz des Abs 2: Zone ja, Versagung und Weidezaun nein. Beispiel: Zufahrt in 5 m Abstand im Ort. -/
-theorem ortschaft_satz1 :
-    pruefe ⟨true, 500, true, false, false, false⟩ ja = .zustimmungNoetig ∧
-      pruefe ⟨true, 500, true, false, true, false⟩ nein = .zustimmungNoetig ∧
-      pruefe ⟨true, 1500, true, false, false, false⟩ nein = .nichtErfasst := by
+theorem sbg_ortschaft_satz1 :
+    pruefe ⟨true, 500, true, false, nein, false⟩ ja = .zustimmungNoetig ∧
+      pruefe ⟨true, 500, true, false, ja, false⟩ nein = .zustimmungNoetig ∧
+      pruefe ⟨true, 1500, true, false, nein, false⟩ nein = .nichtErfasst := by
   decide
 
 /-- Eine festgesetzte Baulinie ist im Ort maßgeblich, ohne Abstandsgrenze. Beispiel: Haus an der Baulinie in 50 cm Abstand. -/
-theorem baulinie :
-    pruefe ⟨true, 50, true, false, false, true⟩ nein = .baulinieEinhalten ∧
-      pruefe ⟨true, 5000, true, false, false, true⟩ nein = .baulinieEinhalten ∧
-      pruefe ⟨true, 500, true, true, false, true⟩ nein = .offen ∧
-      pruefe ⟨true, 1201, true, true, false, true⟩ nein = .baulinieEinhalten := by
+theorem sbg_baulinie :
+    pruefe ⟨true, 50, true, false, nein, true⟩ nein = .baulinieEinhalten ∧
+      pruefe ⟨true, 5000, true, false, nein, true⟩ nein = .baulinieEinhalten ∧
+      pruefe ⟨true, 500, true, true, nein, true⟩ nein = .offen ∧
+      pruefe ⟨true, 1201, true, true, nein, true⟩ nein = .baulinieEinhalten := by
   decide
 
 /-- Eine Ortsumfahrung holt die volle Regel des Abs 2 zurück: Weidezaun-Ausnahme gilt wieder. Beispiel: Weidezaun in 5 m im Ort, Ortsumfahrung. -/
-theorem ortsumfahrung :
-    pruefe ⟨true, 500, true, true, true, false⟩ nein = .weidezaunAusgenommen ∧
-      pruefe ⟨true, 500, true, true, false, false⟩ nein = .zustimmungNoetig := by
+theorem sbg_ortsumfahrung :
+    pruefe ⟨true, 500, true, true, ja, false⟩ nein = .weidezaunAusgenommen ∧
+      pruefe ⟨true, 500, true, true, nein, false⟩ nein = .zustimmungNoetig := by
   decide
 
+/-- Ist offen, ob es ein üblicher Weidezaun ist, bleibt das Ergebnis in der Zone offen. -/
+example : pruefe ⟨true, 300, false, false, offen, false⟩ nein = .offen := by decide
+
 /-- Übliche Weidezäune sind außerhalb der Ortschaft ausgenommen, auch innerhalb der Zone. Beispiel: Weidezaun in 3 m Abstand. -/
-theorem weidezaun :
-    pruefe ⟨true, 300, false, false, true, false⟩ ja = .weidezaunAusgenommen := by
+theorem sbg_weidezaun :
+    pruefe ⟨true, 300, false, false, ja, false⟩ ja = .weidezaunAusgenommen := by
   decide
 
 /-- Ein festgestellter Widerspruch verbietet die Zustimmung, ein offener lässt das Ergebnis offen. Beispiel: Einfahrt in 8 m Abstand. -/
-theorem versagung :
-    pruefe ⟨true, 800, false, false, false, false⟩ ja = .nichtErteilbar ∧
-      pruefe ⟨true, 800, false, false, false, false⟩ nein = .zustimmungNoetig ∧
-      pruefe ⟨true, 800, false, false, false, false⟩ offen = .offen := by
+theorem sbg_versagung :
+    pruefe ⟨true, 800, false, false, nein, false⟩ ja = .nichtErteilbar ∧
+      pruefe ⟨true, 800, false, false, nein, false⟩ nein = .zustimmungNoetig ∧
+      pruefe ⟨true, 800, false, false, nein, false⟩ offen = .offen := by
   decide
 
-/-- Keine Regel für Gemeindestraßen ohne Verordnung nach § 42 Abs 1. Beispiel: Gemeindestraße in 3 m Abstand; das Modell sagt dazu nichts (`nichtErfasst`). -/
-theorem gemeindestrasse_nichterfasst :
-    pruefe ⟨false, 300, false, false, false, false⟩ nein = .nichtErfasst := by
+/-- Gilt § 25 für die Straße nicht (weder Landesstraße noch nach § 42 gleichgestellt), sagt das Modell nichts (`nichtErfasst`). -/
+theorem sbg_strasse_ohne_25 :
+    pruefe ⟨false, 300, false, false, nein, false⟩ nein = .nichtErfasst := by
   decide
 
 end AustrianLawLean.SbgStrG.Bauabstand

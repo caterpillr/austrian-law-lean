@@ -44,7 +44,7 @@ open AustrianLawLean.VbgStrG.Bauabstand in
 /-- **Frage:** In Vorarlberg möchte ich eine Mauer 5 m neben einer Gemeindestraße errichten; der Bebauungsplan regelt die Stelle nicht.
     Brauche ich eine Zustimmung?
     **Antwort:** Nein. Der Abstand für übrige öffentliche Straßen ist 4 m (§ 43 Abs 1); 5 m liegen außerhalb. Die Messung ab der
-    Grundstücksgrenze ist hier angenommen. Bei 4 m oder weniger wäre die Zustimmung nötig. -/
+    Grundstücksgrenze ist hier angenommen. Unter 4 m bedürfte es der Zustimmung; genau bei 4 m lässt der Text beide Lesarten zu. -/
 theorem frage_vbg_mauer_fuenf_meter :
     pruefe ⟨.uebrige, 500⟩ nein nein = .nichtErfasst := by
   decide
@@ -52,7 +52,7 @@ theorem frage_vbg_mauer_fuenf_meter :
 open AustrianLawLean.VbgStrG.Bauabstand in
 /-- **Frage:** In Vorarlberg möchte ich einen Zaun mit Stacheldraht 1 m über dem Bankett einer Landesstraße errichten, 1,50 m vom Bankett
     entfernt. Ist das in Ordnung?
-    **Antwort:** Nein, die Höhenregel des § 44 Abs 2 ist verletzt: Stacheldraht darf im Abstand bis 2 m vom Bankett nur über 2 m Höhe angebracht
+    **Antwort:** Nein, die Höhenregel des § 44 Abs 2 ist verletzt: Stacheldraht darf im Abstand bis 2 m vom Bankett nur in mehr als 2 m Höhe über der Straße angebracht
     werden. Ob der Zaun die Benützung der Straße beeinträchtigt, prüft das Modell nicht. -/
 theorem frage_vbg_stacheldraht :
     einfriedungStacheldraht 150 100 = .hoehenregelVerletzt := by
@@ -65,9 +65,9 @@ open AustrianLawLean.SbgStrG.Bauabstand in
     Zustimmung der Landesstraßenverwaltung?
     **Antwort:** Ja, die Garage liegt innerhalb der 12 m ab dem Fahrbahnrand (§ 25 Abs 2), und die Stelle liegt außerhalb der geschlossenen
     Ortschaft (§ 1 Abs 3; angenommen, keine Ortsumfahrung). Ohne Zustimmung darf nicht gebaut werden; ob die Landesstraßenverwaltung
-    versagen müsste, hängt an den Interessen des Straßenbaues und der Sicherheit (hier angenommen: nicht festgestellt). -/
+    versagen müsste, hängt an den Interessen des Straßenbaues und der Sicherheit (hier angenommen: es steht fest, dass kein Widerspruch besteht). -/
 theorem frage_sbg_garage_zehn_meter :
-    pruefe ⟨true, 1000, false, false, false, false⟩ nein = .zustimmungNoetig := by
+    pruefe ⟨true, 1000, false, false, nein, false⟩ nein = .zustimmungNoetig := by
   decide
 
 open AustrianLawLean.SbgStrG.Bauabstand in
@@ -75,7 +75,7 @@ open AustrianLawLean.SbgStrG.Bauabstand in
     **Antwort:** Nein, ein in der üblichen Weise gestalteter Weidezaun ist ausgenommen (§ 25 Abs 2 Satz 2). Ob der Zaun üblich gestaltet ist,
     gibt der Aufrufer an (hier angenommen: ja). -/
 theorem frage_sbg_weidezaun :
-    pruefe ⟨true, 300, false, false, true, false⟩ ja = .weidezaunAusgenommen := by
+    pruefe ⟨true, 300, false, false, ja, false⟩ ja = .weidezaunAusgenommen := by
   decide
 
 /-! ## Burgenland -/
