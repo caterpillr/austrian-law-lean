@@ -582,6 +582,8 @@ import AustrianLawLean.BFAVG.Privatleben
 import AustrianLawLean.BFAVG.Schubhaftkontrolle
 import AustrianLawLean.BgldBauG.Querschnitt
 import AustrianLawLean.BgldBuG.Ausschank
+import AustrianLawLean.BgldCampG.Begriff
+import AustrianLawLean.BgldCampG.Bewilligung
 import AustrianLawLean.BgldFwG.Kosten
 import AustrianLawLean.BgldFwG.Mitglieder
 import AustrianLawLean.BgldGO.Gemeinderat
@@ -1405,6 +1407,7 @@ import AustrianLawLean.Fragen.Bundesgebuehren
 import AustrianLawLean.Fragen.Bundespraesidentenwahl
 import AustrianLawLean.Fragen.Buschenschank
 import AustrianLawLean.Fragen.Campingplatz
+import AustrianLawLean.Fragen.CampingplatzWeitere
 import AustrianLawLean.Fragen.Datenschutz
 import AustrianLawLean.Fragen.Denkmalschutz
 import AustrianLawLean.Fragen.DienstgeberabgabeAllgemein
@@ -3004,6 +3007,8 @@ import AustrianLawLean.TGVG.Pflichten
 import AustrianLawLean.TilgG.Anschluss
 import AustrianLawLean.TilgG.Auskunft
 import AustrianLawLean.TilgG.Tilgungsfrist
+import AustrianLawLean.TirCampG.Begriff
+import AustrianLawLean.TirCampG.Bewilligung
 import AustrianLawLean.TirFischG.Fischkarte
 import AustrianLawLean.TirFischG.Versagung
 import AustrianLawLean.TirGO.Gemeinderat
@@ -3260,6 +3265,8 @@ import AustrianLawLean.VBG.Entlohnung
 import AustrianLawLean.VbgBauG.Querschnitt
 import AustrianLawLean.VbgBergfG.Bergfuehrer
 import AustrianLawLean.VbgBestG.Fristen
+import AustrianLawLean.VbgCampG.Begriff
+import AustrianLawLean.VbgCampG.Bewilligung
 import AustrianLawLean.VbgFischG.Fischkarte
 import AustrianLawLean.VbgFwG.Dienstpflicht
 import AustrianLawLean.VbgJagdG.Jagdkarte
