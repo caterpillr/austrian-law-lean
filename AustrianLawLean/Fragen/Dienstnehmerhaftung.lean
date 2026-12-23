@@ -46,6 +46,24 @@ theorem frage_frist_sechs_monate :
     ausgang kalender2026 .groberGrad ⟨2026, 4, 1⟩ none none (⟨2026, 12, 9⟩ : Datum).toTag = .keinParagraph6 := by
   decide
 
+open AustrianLawLean.DHG.Haftung AustrianLawLean.DHG.Fristen in
+open AustrianLawLean.AVG.Fristen (Datum kalender2026) in
+/-- **Frage:** Ich habe mit Einverständnis meines Chefs einem Dritten einen Schaden aus einer entschuldbaren Fehlleistung bezahlt und kann die Vergütung seit 15. Jänner 2027 verlangen. Muss ich sie binnen sechs Monaten einklagen?
+    **Antwort:** Ja, im Modell: ohne Klage ist der Anspruch am 16. Juli 2027 erloschen. § 6 DHG nennt „§ 3 Abs. 2 bis 4“, und der Justizausschuss wollte alle Ansprüche der §§ 2 bis 4 erfassen (AB 653 BlgNR X. GP). Das ist eine Lesart, weil § 6 zugleich vom minderen Grad des Versehens spricht;
+    eine Entscheidung genau dazu wurde nicht gefunden. -/
+theorem frage_verguetung_entschuldbar :
+    ausgang kalender2026 .entschuldbareFehlleistung ⟨2027, 1, 15⟩ none none (⟨2027, 7, 16⟩ : Datum).toTag = .erloschen := by
+  decide
+
+open AustrianLawLean.DHG.Haftung AustrianLawLean.DHG.Fristen in
+open AustrianLawLean.AVG.Fristen (Datum kalender2026) in
+/-- **Frage:** Die Frist läuft bis 15. Juli 2027, wir verhandeln noch. Kann mein Chef die Frist mit mir verlängern?
+    **Antwort:** Ja, während die Frist läuft (RS0055087): Bei einer Vereinbarung vom 1. Juli bis 30. September 2027 ist eine Klage am 30. September rechtzeitig. Eine Vereinbarung erst am 16. Juli kommt zu spät. -/
+theorem frage_frist_verlaengern :
+    ausgangVerlaengert kalender2026 .mindererGrad ⟨2027, 1, 15⟩ ⟨⟨2027, 7, 1⟩, ⟨2027, 9, 30⟩⟩ (some (⟨2027, 9, 30⟩ : Datum).toTag) (⟨2027, 12, 1⟩ : Datum).toTag = some .bestehtNachParagraph6 ∧
+    ausgangVerlaengert kalender2026 .mindererGrad ⟨2027, 1, 15⟩ ⟨⟨2027, 7, 16⟩, ⟨2027, 9, 30⟩⟩ (some (⟨2027, 9, 30⟩ : Datum).toTag) (⟨2027, 12, 1⟩ : Datum).toTag = some .erloschen := by
+  decide
+
 open AustrianLawLean.DHG.Fristen in
 open AustrianLawLean.AVG.Fristen (Datum kalender2026) in
 /-- **Frage:** Mein Chef hat mir am 1. Dezember 2026 mitgeteilt, dass er einen Schaden mit meinem Lohn aufrechnet. Das Dienstverhältnis läuft weiter. Darf er das einfach tun?
