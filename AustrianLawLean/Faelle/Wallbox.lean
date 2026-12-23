@@ -11,7 +11,8 @@ Lena ist Wohnungseigentümerin einer Wohnung und eines Tiefgaragenstellplatzes i
 20 Wohnungseigentümern. Sie hat ein Elektroauto und will an ihrem Stellplatz eine Wallbox zum Langsamladen
 (Ladeleistung wenige Kilowatt; ob eine Vorrichtung „Langsamladen“ ist, sagt das Gesetz nicht, hier ist
 es unstrittig) anbringen. Das Ladekabel führt über die Garagendecke durch allgemeine Teile der
-Liegenschaft zum Stromkasten, abgerechnet wird über einen eigenen Zähler. Am 10. Jänner 2027 schickt sie allen
+Liegenschaft zum Stromkasten, abgerechnet wird über einen eigenen Zähler. Im Haus gibt es
+keine Ladeanlage. Am 10. Jänner 2027 schickt sie allen
 19 anderen Wohnungseigentümern an ihre Anschrift ein Schreiben, das den Einbau klar und verständlich
 beschreibt und darauf hinweist, dass ein unterbliebener Widerspruch als Zustimmung gilt. 17 Eigentümer
 reagieren nicht, einer stimmt ausdrücklich zu. Der Nachbar von Stellplatz 8 widerspricht am 20. Februar
@@ -33,12 +34,13 @@ und Fristen (`WEG.Minderheit`), Rücklage (`WEG.Verwaltung`) und die Mehrheit na
 * **Der Widerspruch des Nachbarn (`widerspruch_nachbar`):** Der E-Mail-Widerspruch vom 20. Februar ist
   rechtzeitig und in dauerhaft speicherbarer Form. Seine Zustimmung gilt damit nicht als erteilt; weil die
   Änderung zum Langsamladen „jedenfalls“ nicht verweigert werden darf, wenn sie nichts schädigt und kein Anschluss an
-  eine bestehende Einrichtung möglich und zumutbar ist (hier angenommen: im Haus gibt es keine Ladeanlage; § 16
+  eine bestehende Einrichtung möglich und zumutbar ist (im Haus gibt es keine Ladeanlage; § 16
   Abs 2 Satz 3 Z 2), kann Lena das Gericht anrufen, das die Zustimmung ersetzt. Ein mündlicher Widerspruch
   oder einer nach dem 10. März hätte die Fiktion nicht gehindert (`widerspruch_zu_spaet_oder_muendlich`).
 * **Variante: schon eine Ladeanlage im Haus (`anlage_schon_vorhanden`):** Gibt es bereits eine Anlage, an die ein Anschluss
   möglich und zumutbar ist, greift die „jedenfalls“-Regel nicht (ErläutRV 1174 BlgNR XXVII. GP, Zitat in
   `WEG.Aenderung`). Dann muss das Gericht Übung des Verkehrs oder ein wichtiges Interesse prüfen.
+  Wer nicht widerspricht, gilt weiterhin als zustimmend (§ 16 Abs 5 nennt die Bedingung nicht).
 * **Wesentliche Beeinträchtigung (`wesentliche_beeintraechtigung`):** Auch ein Schweigender muss eine
   wesentliche und dauernde Beeinträchtigung seines Objekts nicht dulden (§ 16 Abs 5 letzter Satz). Die
   Fiktion macht die Wallbox in diesem Fall nicht rechtmäßig.

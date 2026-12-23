@@ -70,9 +70,9 @@ Die Logik stimmt mit den eigenen Antworten überein; kein Fund der Klasse 1.
 
 ## Prüfblatt und offene Punkte
 
-* Die Grenzfalltabelle in `PRUEFBLATT.md` (Abschnitt 4) stimmt mit dem Modell überein (die Zeile „unbekannt“ setzt voraus,
+* Die Grenzfalltabelle im Prüfblatt (nicht im Repo, Abschnitt 4) stimmt mit dem Modell überein (die Zeile „unbekannt“ setzt voraus,
   dass Übung und Interesse nicht feststehen).
-* Abschnitt 3 verweist auf `RIS-WEB.md`; diese Datei gibt es nicht, `RIS-WANT.md` ist offen. Die Abfrage zu Ladestationen und
+* Die Abfrage zu Ladestationen und
   Photovoltaik seit 2022, der Abgleich des Dokuments `NOR40263403` und `tools/zitate.py` für beide Dateien stehen aus. Der
   Abschnitt `## Rechtsprechung` ist unverändert; vor der Fertigmeldung nachholen.
 * Die Nummer „BGBl. I Nr. 92/2024“ steht nicht im Materialienauszug („xxx/2024“), ist aber durch das Zitat des § 58h in

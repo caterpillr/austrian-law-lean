@@ -22,7 +22,7 @@ Zitate:
   Werden für eine solche Änderung auch allgemeine Teile der Liegenschaft in Anspruch genommen, so muss die
   Änderung überdies entweder der Übung des Verkehrs entsprechen oder einem wichtigen Interesse des
   Wohnungseigentümers dienen.“
-* **§ 16 Abs 2 Z 2 zweiter und dritter Satz WEG 2002 (Auszug):** „Für die Einbeziehung oder den Einbau
+* **§ 16 Abs 2 Z 2 zweiter Satz WEG 2002:** „Für die Einbeziehung oder den Einbau
   einer Wasserentnahmestelle oder eines Klosetts in das Innere des Wohnungseigentumsobjekts, für die
   Errichtung von Strom-, Gas-, Wasser- oder Fernsprechleitungen, Beheizungsanlagen und ähnlichen
   Einrichtungen sowie für die barrierefreie Ausgestaltung eines Wohnungseigentumsobjekts oder von
@@ -71,12 +71,15 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Abgefragt: `ris.py judikatur "WEG §16"` (Justiz) und am 23. Dezember 2026 die Volltextsuche der Justiz im RIS nach
 ‚Langsamladen‘ (3 Treffer), ‚Ladestation‘ (17), ‚Wallbox‘ (6) und ‚Photovoltaikanlage‘ (67; gesichtet nach Wohnungseigentumsrecht,
 nicht alle gelesen). Zur Zustimmungsfiktion fand sich kein Rechtssatz. Zum Anschlussvorbehalt:
-* **OGH 5 Ob 158/23f, 9. 11. 2023, Rn 8, zur Wallbox:** Der Wortlaut der ‚Gegenausnahme einer (zumutbaren)
+* **OGH 5 Ob 158/23f, 9. 11. 2023 (Zurückweisungsbeschluss), Rn 8, zur Wallbox:** Der Wortlaut der ‚Gegenausnahme einer (zumutbaren)
   Anschlussmöglichkeit‘ ist eindeutig. ECLI:AT:OGH0002:2023:0050OB00158.23F.1109.000: »Eine bisher nur von der Mehrheit der Mit- und Wohnungseigentümer beschlossene Errichtung einer Gemeinschaftsanlage ist keine „bestehende Einrichtung“, an die ein Anschluss erfolgen könnte.«
   Ob die beschlossene Anlage nach Z 1 schutzwürdige Interessen der anderen beeinträchtigen kann, hat der OGH nicht geprüft (Rn 10).
   Das Modell führt die Aussage zum Anschluss in `anschlussNichtMoeglich`.
 * **OGH 5 Ob 152/23y, 19. 10. 2023 (ECLI:AT:OGH0002:2023:0050OB00152.23Y.1019.000), Rn 11:** Eine einphasige Wallbox mit
   3,68 kW ist ‚Langsamladen‘ im Sinn der Privilegierung (im Revisionsrekurs nicht bestritten; Zurückweisungsbeschluss). Eine Obergrenze sagt die Entscheidung damit nicht; `langsam` bleibt Eingabe.
+* **RS0132948 (OGH 5 Ob 173/19f, 18. 12. 2019, zur früheren Fassung ohne eigene Regel für das Langsamladen):**
+  ECLI:AT:OGH0002:2019:RS0132948: »Maßnahmen wie die Verlegung einer Elektroleitung samt Errichtung einer Wallbox in einer technisch einer Steckdose vergleichbaren Ausführung (hier: zur Ermöglichung einphasigen Ladens mit maximal 3,7 kW) sind als privilegierte Verlegung einer Stromleitung samt ähnlicher Einrichtung iSd § 16 Abs 2 Z 2 zweiter Satz WEG 2002 anzusehen«
+  Was die Wahl der Art ausmacht, zeigt `ladestation_als_leitung`.
 * **RS0083236** (ECLI:AT:OGH0002:1984:RS0083236, zuletzt 2026, zu WEG 1975 § 13 Abs 2 Z 1 und WEG 2002 § 16 Abs 2): »Nicht jede Beeinträchtigung von Interessen der Miteigentümer steht der Änderung entgegen,
   sondern nur eine wesentliche Beeinträchtigung, die die Interessen der anderen Miteigentümer am
   Unterbleiben der Änderung so schutzwürdig erscheinen lässt, dass das Verfügungsrecht des
@@ -86,7 +89,7 @@ nicht alle gelesen). Zur Zustimmungsfiktion fand sich kein Rechtssatz. Zum Ansch
 
 ## Materialien
 
-Die Regierungsvorlage und die Begründung des Abänderungsantrags nennen die Bedingung des Schlusssatzes („sofern der Anschluss …“,
+Die Regierungsvorlage und die Begründung des Abänderungsantrags nennen die Bedingung im Schlussteil des zweiten Satzes (im Folgenden ‚Schlusssatz‘; „sofern der Anschluss …“,
 Zitat oben) für die Ladevorrichtung und für die Photovoltaikanlage (Issue #871). Materialien sind Auslegungsbehelf, keine Rechtsprechung. Für die
 Wallbox sagt es auch der OGH (Abschnitt „Rechtsprechung“).
 
@@ -96,7 +99,8 @@ Wallbox sagt es auch der OGH (Abschnitt „Rechtsprechung“).
   ‚erforderlichen Anforderungen (Langsamladen, Anschluss an eine bestehende Einrichtung nicht möglich oder nicht zumutbar)‘; Punkt 5: Andere
   Ladestationen können die allgemeinen Voraussetzungen der Z 2 erfüllen, das ist dann im Einzelfall zu prüfen. Sie erwähnt auch,
   dass OGH 5 Ob 173/19f (zur früheren Fassung) eine Wallbox mit höchstens 3,7 kW als Verlegung einer Stromleitung eingeordnet hat (dass dafür
-  keine Anschlussbedingung gilt, ist unser Schluss aus dem Wortlaut), und nennt das einen ‚Ansatzpunkt‘ für das ‚Langsamladen‘. **Lesart:** Seit der Novelle gilt
+  keine Anschlussbedingung gilt, ist unser Schluss aus dem Wortlaut), und nennt das einen ‚Ansatzpunkt‘ für das ‚Langsamladen‘. Eine Grenze sind die 3,7 kW nicht (Punkt 2): ‚Doch ist der Begriff des
+  „Langsamladens“ keineswegs auf einphasiges Laden beschränkt‘; 5,5 kW fallen danach eindeutig darunter, 22 kW nicht und ‚wohl auch nicht‘ 11 kW. **Lesart:** Seit der Novelle gilt
   für Ladevorrichtungen die eigene Regel mit Bedingung; ob daneben eine solche Wallbox noch unter die Stromleitungen
   (`Art.leitungenOderHeizung`) fällt, entscheidet das Modell nicht: Der Aufrufer wählt die Art.
 * **BGBl. I Nr. 92/2024 (Abänderungsantrag zum Ausschussbericht 2623 BlgNR XXVII. GP, Stenographisches Protokoll der 274. Sitzung des
@@ -180,8 +184,9 @@ Ersetzbarkeit ist genau dann offen, wenn zwei Verfeinerungen der Wertungen versc
 `Aenderung`). Auch `Zustimmung` trägt eine (zweistufige) `Verfeinerbar`-Instanz, und `zustimmung` ist monoton, exakt und
 vollständig (`zustimmung_monoton_exakt`, `zustimmung_offen_gdw`, `zustimmung_vollstaendig`, Issue #856). Bei entschiedenen
 Wertungen ist `z2Wertung` entschieden (`z2Wertung_entschieden`). Die übrigen
-Felder von `Aenderung` bleiben `Bool` mit Voreinstellung `false` (`allgemeineTeile` und `fremdeObjekte` als Tatsachen,
-konservativ gegen Ersetzbarkeit; Folgekandidaten). Bei `Verstaendigung` bleiben die Verfahrenstatsachen
+Felder von `Aenderung` bleiben `Bool` mit Voreinstellung `false` (`allgemeineTeile` und `fremdeObjekte` als Tatsachen;
+beide wirken ohne Angabe **zugunsten** der Ersetzbarkeit: Z 2 und Z 3 sind dann nicht zu prüfen. Wer allgemeine Teile oder fremde
+Objekte in Anspruch nimmt, muss es angeben; Folgekandidaten). Bei `Verstaendigung` bleiben die Verfahrenstatsachen
 `uebersandt` und `rechtsfolgenGenannt` `Bool := true` (ohne gegenteilige Angabe in Richtung `zustimmungFingiert`), bei `Widerspruch`
 bleibt `formgerecht` `Bool := true` (konservativ gegen `zustimmungFingiert`).
 
@@ -221,7 +226,8 @@ inductive Art where
       (Abs 2 Z 2, Abs 5). -/
   | barrierefrei
   /-- Strom-, Gas-, Wasser-, Fernsprechleitungen, Beheizungsanlagen und ähnliche Einrichtungen,
-      Wasserentnahmestelle oder Klosett (Abs 2 Z 2). -/
+      Wasserentnahmestelle oder Klosett (Abs 2 Z 2). Ohne Anschlussbedingung: Eine Wallbox ist mit `ladestation` einzugeben,
+      sonst entfällt die Bedingung (`ladestation_als_leitung`; RS0132948 betraf die frühere Fassung). -/
   | leitungenOderHeizung
   /-- Ladestation für ein Elektrofahrzeug. `langsam`: Es ist eine Vorrichtung zum Langsamladen
       (Abs 2 Z 2, Abs 5); ob das auf eine Wallbox zutrifft, sagt der Wortlaut nicht. -/
@@ -256,7 +262,7 @@ def fiktionsfaehig : Art → Bool
   | .einbruchsichereTuer => true
   | _ => false
 
-/-- § 16 Abs 2 Z 2: Die Art ist eine der Änderungen, für die der zweite und dritte Satz eine „jedenfalls“-Regel enthält (beim
+/-- § 16 Abs 2 Z 2: Die Art ist eine der Änderungen, für die der zweite Satz eine „jedenfalls“-Regel enthält (beim
     Laden nur das Langsamladen). Ob der Vorbehalt des Schlusssatzes erfüllt ist, sagt diese Funktion nicht (`Aenderung.jedenfallsW`).
     Die steckerfertige Kleinsterzeugungsanlage am Balkon ist eine Photovoltaikanlage am Balkon im Sinn des Satzes; das ist
     Anwendung (Lehre), der Wortlaut nennt sie in Abs 2 nicht eigens. -/
@@ -269,7 +275,7 @@ def Art.privilegiert : Art → Bool
   | .rundfunkEmpfang _ => true
   | _ => false
 
-/-- § 16 Abs 2 Z 2 Schlusssatz („sofern der Anschluss an eine bestehende Einrichtung nicht möglich oder nicht zumutbar ist“):
+/-- § 16 Abs 2 Z 2, Schlussteil des zweiten Satzes („sofern der Anschluss an eine bestehende Einrichtung nicht möglich oder nicht zumutbar ist“):
     Für diese Arten steht die „jedenfalls“-Regel unter dem Vorbehalt. Für Rundfunkempfang folgt das aus dem Wortlaut, für
     Ladevorrichtung und Photovoltaikanlage aus den Materialien (Abschnitt „Materialien“); die ersten Arten des zweiten Satzes
     (Leitungen, Barrierefreiheit) stehen nicht darunter. -/
@@ -348,7 +354,7 @@ def Aenderung.anschlussW (a : Aenderung) : Grundlagen.Wertung.Wertung :=
       | _ => a.ladePvAnschlussUnmoeglich)
     a.anschlussUnzumutbar
 
-/-- § 16 Abs 2 Z 2 zweiter und dritter Satz: Gilt die „jedenfalls“-Regel? `nein` für Arten ohne sie (auch Schnellladen), `ja`
+/-- § 16 Abs 2 Z 2 zweiter Satz: Gilt die „jedenfalls“-Regel? `nein` für Arten ohne sie (auch Schnellladen), `ja`
     für die unbedingt privilegierten, sonst die Antwort auf den Vorbehalt (`anschlussW`). -/
 def Aenderung.jedenfallsW (a : Aenderung) : Grundlagen.Wertung.Wertung :=
   if a.art.privilegiert then (if a.art.anschlussVorbehalt then a.anschlussW else .ja) else .nein
@@ -962,6 +968,32 @@ theorem uebung_anschluss_offen_beispiele :
     zustimmung { a with beeintraechtigungMoeglich := .ja } = .erforderlichErsetzungOffen := by
   decide
 
+/-- **Satz (Anschluss unbekannt, sonst alles entschieden):** Fehlen Übung des Verkehrs und wichtiges Interesse, hängt die
+    Ersetzung bei Langsamladen und Photovoltaikanlage am Balkon allein am Anschluss. Ist nur die Möglichkeit oder nur die
+    Zumutbarkeit offen (und das andere `nein`), bleibt das Ergebnis offen; steht beides fest, ist es entschieden. -/
+theorem anschluss_unbekannt_offen :
+    let a : Aenderung := { art := .ladestation true, allgemeineTeile := true, uebungDesVerkehrs := .nein,
+                           wichtigesInteresse := .nein, beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja,
+                           ladePvAnschlussUnmoeglich := .offen, anschlussUnzumutbar := .nein }
+    let b : Aenderung := { a with ladePvAnschlussUnmoeglich := .nein, anschlussUnzumutbar := .offen }
+    zustimmung a = .erforderlichErsetzungOffen ∧ zustimmung b = .erforderlichErsetzungOffen ∧
+    zustimmung { a with art := .pvAnlageBalkon } = .erforderlichErsetzungOffen ∧
+    zustimmung { b with art := .pvAnlageBalkon } = .erforderlichErsetzungOffen ∧
+    zustimmung { a with ladePvAnschlussUnmoeglich := .nein } = .erforderlichVerweigerbar ∧
+    ersetzbarW { a with ladePvAnschlussUnmoeglich := .ja } = .ja ∧
+    ersetzbarW { b with anschlussUnzumutbar := .ja } = .ja := by
+  decide
+
+/-- **Satz (Wahl der Art):** Dieselbe Wallbox bei möglichem und zumutbarem Anschluss: als Vorrichtung zum Langsamladen ist die
+    Zustimmung nicht ersetzbar (ohne Übung und wichtiges Interesse), als Stromleitung (RS0132948, frühere Fassung) wäre sie es.
+    Welche Art seit der WEG-Novelle 2022 für eine Wallbox bis 3,7 kW gilt, entscheidet das Modell nicht. -/
+theorem ladestation_als_leitung :
+    let a : Aenderung := { art := .ladestation true, allgemeineTeile := true, uebungDesVerkehrs := .nein,
+                           wichtigesInteresse := .nein, beeintraechtigungMoeglich := .ja, keineSchaedigung := .ja,
+                           ladePvAnschlussUnmoeglich := .nein, anschlussUnzumutbar := .nein }
+    ersetzbarW a = .nein ∧ ersetzbarW { a with art := .leitungenOderHeizung } = .ja := by
+  decide
+
 /-- `ersetzbarW_bleibt`, `ersetzbarW_bestimmt_bleibt` und `zustimmung_bestimmt_bleibt` auf konkrete
     Beispiele angewendet (Nicht-Leerheit der Annahmen: offene Wertung wird echt verfeinert, Ergebnis steht
     schon fest). -/
@@ -1565,16 +1597,18 @@ theorem vorbehalt_grenzen :
 
 /-- § 16 Abs 2 Z 2 Schlusssatz mit OGH 5 Ob 158/23f (Rn 8): Die Tatsache ‚Anschluss nicht möglich‘ als Wert für
     `Aenderung.ladePvAnschlussUnmoeglich`. Angeschlossen werden kann nur an eine errichtete Einrichtung; dass eine Anlage erst
-    beschlossen ist, zählt nicht. Ob ein Anschluss an die errichtete Anlage technisch möglich ist, ist eine Angabe. -/
+    beschlossen ist, zählt nicht. Ob ein Anschluss an die errichtete Anlage technisch möglich ist, ist eine Angabe. Der OGH hat das zu einer
+    Wallbox gesagt; für die Photovoltaikanlage am Balkon ist es eine Analogie (gleicher Wortlaut, keine Entscheidung gefunden). -/
 def anschlussNichtMoeglich (errichtet technischAnschliessbar _anlageBeschlossen : Bool) : Grundlagen.Wertung.Wertung :=
   Grundlagen.Wertung.Wertung.ofBool (!(errichtet && technischAnschliessbar))
 
 /-- Folgt aus der Definition (ausgewiesen): Ob die Errichtung beschlossen ist, ändert an der Tatsache nichts. -/
 theorem anschluss_beschluss_unerheblich (e t : Bool) : anschlussNichtMoeglich e t true = anschlussNichtMoeglich e t false := rfl
 
-/-- **Rechtsprechungssatz (OGH 5 Ob 158/23f, ECLI:AT:OGH0002:2023:0050OB00158.23F.1109.000):** Solange keine Anlage
-    errichtet ist, ist der Anschluss nicht möglich, ob ihre Errichtung beschlossen ist oder nicht; die Wallbox zum
-    Langsamladen bleibt dann ‚jedenfalls‘ privilegiert. -/
+/-- **Rechtsprechungssatz (OGH 5 Ob 158/23f, ECLI:AT:OGH0002:2023:0050OB00158.23F.1109.000):** Eine beschlossene, nicht
+    errichtete Gemeinschaftsanlage hindert die ‚jedenfalls‘-Regel für die Wallbox zum Langsamladen nicht. Der Satz folgt aus der
+    Definition `anschlussNichtMoeglich`, die Rn 8 abbildet; ohne jeden Beschluss (`b := false`) gilt er ebenso, darüber hatte der
+    OGH nicht zu entscheiden. -/
 theorem beschlossene_anlage_hindert_nicht (t b : Bool) (a : Aenderung) (hart : a.art = .ladestation true)
     (hu : a.ladePvAnschlussUnmoeglich = anschlussNichtMoeglich false t b) (hs : a.keineSchaedigung = .ja)
     (hf : a.fremdeObjekte = false) : ersetzbarW a = .ja := by

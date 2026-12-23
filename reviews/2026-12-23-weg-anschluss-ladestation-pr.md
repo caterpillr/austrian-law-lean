@@ -45,7 +45,7 @@ Die Materialienzitate stimmen mit den Auszügen. **Prüfungsbericht:** Text und 
    Abs 2 WEG)“ ohne „unter Voraussetzungen“; bei der Vermietung steht es. Ergänzen und Schnappschuss erneuern.
 8. **`## Rechtsprechung`:** Das »…«-Zitat steht nicht in der Zeile der ECLI, `tools/hinweise.py` vergleicht es so nicht
    (von Hand geprüft: richtig). Bei Rn 11 fehlt, dass das Langsamladen dort unbestritten war (Zurückweisungsbeschluss).
-9. **`PRUEFBLATT.md`, Abschnitt 3:** „seit 2022“ passt nicht zu den Zahlen 3, 17, 6, 67: Die Suche hatte nur ein Bis-Datum, die
+9. **Prüfblatt (nicht im Repo), Abschnitt 3:** „seit 2022“ passt nicht zu den Zahlen 3, 17, 6, 67: Die Suche hatte nur ein Bis-Datum, die
    Treffer reichen weiter zurück; nur die Sichtung nach WEG ging nach Datum. Nicht genannt: Der Rechtssatz zu 5 Ob 173/19f wurde
    nicht abgerufen. Die Aussage „keine Entscheidung zum Vorbehalt bei Balkon-PV gefunden“ gilt damit nur für das Gelesene.
    § 58g Abs 3 fehlt in Abschnitt 1 (Fund 3).
@@ -57,7 +57,7 @@ Als dritte Stelle § 16 Abs 3 (Mitwirkung; keine Wirkung auf den Vorbehalt). § 
 ## Nicht geprüft
 Bau, Beweise und Mutationen (Gate lief); Webseitenbau; § 52 WEG; der Wortlaut von § 58h außerhalb des Materialienauszugs;
 5 Ob 114/24m und 5 Ob 173/19f (nicht gespeichert); die übrigen Treffer der Volltextsuche (nur Listen und Stichworte);
-5 Ob 137/21i, 5 Ob 42/25z, 15 Ob 109/25b und OLG Linz 14 R 86/26h nur nach Stichworten; Materialien nur in den Auszügen.
+5 Ob 137/21i, 5 Ob 42/25z, 5 Ob 109/25b und OLG Linz 4 R 86/26h nur nach Stichworten; Materialien nur in den Auszügen.
 
 ## Erledigung
 
