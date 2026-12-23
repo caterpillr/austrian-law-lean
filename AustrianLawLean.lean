@@ -1553,6 +1553,7 @@ import AustrianLawLean.Fragen.GemischterZweck
 import AustrianLawLean.Fragen.Genossenschaftswohnung
 import AustrianLawLean.Fragen.Genussmittelsteuern
 import AustrianLawLean.Fragen.Gerichtsstand
+import AustrianLawLean.Fragen.GerichtsstandBesonders
 import AustrianLawLean.Fragen.Geschwindigkeit
 import AustrianLawLean.Fragen.Gesellschaften
 import AustrianLawLean.Fragen.Gesundheitsberufe
@@ -2187,9 +2188,9 @@ import AustrianLawLean.JN.Unzustaendigkeit
 import AustrianLawLean.JN.Verlassenschaftsgerichtsstand
 import AustrianLawLean.JN.Verlassenschaftszustaendigkeit
 import AustrianLawLean.JN.VermoegensGerichtsstand
-import AustrianLawLean.JN.WahlUndMehrereGerichte
 import AustrianLawLean.JN.Wahlgerichtsstand
 import AustrianLawLean.JN.WahlgerichtsstandNetzUndReise
+import AustrianLawLean.JN.WahlUndMehrereGerichte
 import AustrianLawLean.JN.Zustaendigkeit
 import AustrianLawLean.JN.Zustaendigkeitsdauer
 import AustrianLawLean.JN.Zustaendigkeitspruefung

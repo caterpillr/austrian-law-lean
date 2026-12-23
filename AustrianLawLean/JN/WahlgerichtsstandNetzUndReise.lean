@@ -7,7 +7,7 @@ import AustrianLawLean.JN.Wahlgerichtsstand
 # Wahlgerichtsstände für Netz, Gesellschaft, Straßengüter und Flug (§§ 92b, 92c, 101, 101a JN)
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, JN (Gesetzesnummer `10001697`): § 92b (`NOR40243728`), § 92c (`NOR40243724`), § 101 (`NOR40057870`), § 101a (`NOR40243729`). Verglichen
-mit dem Vorläufer von § 92c (`NOR12020881`, damals als § 92b) und der Aufhebung des früheren § 101 (`NOR12020890`).
+mit dem Vorläufer von § 92c (`NOR12020881`, damals als § 92b). Der frühere § 101 wurde 1983 aufgehoben; die heutige Regel zur CMR gilt für Klagen ab 2005.
 
 Zitate:
 * **§ 92b JN:**
