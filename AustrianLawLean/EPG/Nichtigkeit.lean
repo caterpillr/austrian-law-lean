@@ -1,5 +1,6 @@
 import AustrianLawLean.EPG.Begruendung
 import AustrianLawLean.Grundlagen.WertungSchnittstelle
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Nichtigkeit der eingetragenen Partnerschaft und ihre Folgen (§§ 19, 42 EPG)
@@ -86,8 +87,10 @@ abgefragt (Folge des § 19, dort ohne Treffer).
 **Annahmen:** (1) Jahre des Zusammenlebens sind vollendete Jahre; „fünf Jahre“ heißt `5 ≤ Jahre` (das ist
 genau: mindestens fünf Jahre sind mindestens fünf vollendete Jahre). (2) Die Sechsmonatsfrist des § 42 Abs 3
 endet nach **Lesart** mit dem Tag des sechsten Monats, der dem Tag der Rechtskraft entspricht (wie § 902 Abs 2
-ABGB); das EPG ordnet das nicht an, eine Rechtsprechung dazu wurde nicht gefunden (Grundlage:
-`Grundlagen.Datum.plusMonate`, mit Klemmung am Monatsende). (3) Die Wertungen (war der Partner
+ABGB, mit Klemmung am Monatsende); da die Erklärung eine Handlung ist, rückt das Ende an freien Tagen (§ 903 ABGB,
+am Karfreitag `offen`), ebenso wie bei der wortgleichen Frist des § 31 Abs 2 EheG
+(`EheG.Nichtigkeitsklage.ehegVermoegenWieEPG`). Das EPG ordnet das nicht an, eine Rechtsprechung dazu wurde nicht
+gefunden. (3) Die Wertungen (war der Partner
 partnerschaftsunfähig, wurde die Partnerschaft nur zum Zweck des Namens oder der Staatsangehörigkeit
 begründet) sind Parameter.
 
@@ -145,6 +148,8 @@ Keine Rechtsauskunft. Siehe README.
 
 namespace AustrianLawLean.EPG.Nichtigkeit
 
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender argKalender)
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist)
 open Grundlagen
 open Grundlagen.Wertung (Wertung)
 open Grundlagen.WertungSchnittstelle (Verfeinerbar Monoton Exakt)
@@ -423,47 +428,60 @@ inductive Vermoegensfolge where
       Nichtigkeit bei der Begründung bekannt war, wird wie ein für schuldig erklärter Teil behandelt
       (`none`: keiner kannte sie). -/
   | wieAufloesung (schuldig : Option Partner)
+  /-- Nicht entschieden, ob die Erklärung rechtzeitig war. -/
+  | offen
   deriving DecidableEq, Repr
 
 /-- Ist die Erklärung nach § 42 Abs 3 rechtzeitig? Sie muss nach Eintritt der Rechtskraft und binnen sechs
-    Monaten danach abgegeben sein (Lesart für das Fristende: `plusMonate`, siehe Annahmen) und von einem
-    Partner stammen, dem die Nichtigkeit bei der Begründung nicht bekannt war. -/
-def erklaerungRechtzeitig (kenntnis : Partner → Bool) (rechtskraft : Datum)
-    (erklaerung : Option (Partner × Datum)) : Bool :=
+    Monaten danach abgegeben sein und von einem Partner stammen, dem die Nichtigkeit bei der Begründung nicht bekannt
+    war. Das Ende rückt an freien Tagen (siehe Annahmen). -/
+def erklaerungRechtzeitig (k : Fristkalender) (kenntnis : Partner → Bool) (rechtskraft : Datum)
+    (erklaerung : Option (Partner × Datum)) : Wertung :=
   match erklaerung with
-  | none => false
-  | some (p, d) => !kenntnis p && Datum.le rechtskraft d && Datum.le d (rechtskraft.plusMonate 6)
+  | none => .nein
+  | some (p, d) =>
+    if kenntnis p || Datum.lt d rechtskraft then .nein else inFrist k (rechtskraft.plusMonate 6) d
 
 /-- § 42 Abs 2 und 3: Die vermögensrechtliche Folge. `kenntnis p`: dem Partner `p` war die Nichtigkeit bei
     der Begründung bekannt; `rechtskraft`: Tag der Rechtskraft der Nichtigerklärung; `erklaerung`: Partner
     und Tag einer Erklärung, dass es bei den Folgen der Nichtigkeit bleiben soll. -/
-def vermoegensfolge (kenntnis : Partner → Bool) (rechtskraft : Datum)
+def vermoegensfolge (k : Fristkalender) (kenntnis : Partner → Bool) (rechtskraft : Datum)
     (erklaerung : Option (Partner × Datum)) : Vermoegensfolge :=
   if kenntnis .a && kenntnis .b then .nurNichtigkeitsfolgen
-  else if erklaerungRechtzeitig kenntnis rechtskraft erklaerung then .nurNichtigkeitsfolgen
-  else .wieAufloesung (if kenntnis .a then some .a else if kenntnis .b then some .b else none)
+  else
+    let aufloesung : Vermoegensfolge :=
+      .wieAufloesung (if kenntnis .a then some .a else if kenntnis .b then some .b else none)
+    match erklaerungRechtzeitig k kenntnis rechtskraft erklaerung with
+    | .ja => .nurNichtigkeitsfolgen
+    | .nein => aufloesung
+    | .offen => .offen
 
 /-- Befund: Eine rechtzeitige Erklärung des Unkundigen beendet die Anwendung der Auflösungsvorschriften
     (§ 42 Abs 3 Satz 2), eine verspätete nicht: Rechtskraft am 1. März 2027, Erklärung am 1. September 2027
-    (sechs Monate) wirkt, am 2. September 2027 nicht mehr. -/
+    (sechs Monate) wirkt, am 2. September 2027 nicht mehr. Fällt der letzte Tag auf einen Sonntag (5. September 2027), wirkt
+    die Erklärung noch am Montag, am Dienstag nicht mehr. -/
 theorem erklaerung_beendet_auflosungsregeln :
     let k : Partner → Bool := fun p => p == .a
-    vermoegensfolge k ⟨2027, 3, 1⟩ (some (.b, ⟨2027, 9, 1⟩)) = .nurNichtigkeitsfolgen ∧
-    vermoegensfolge k ⟨2027, 3, 1⟩ (some (.b, ⟨2027, 9, 2⟩)) = .wieAufloesung (some .a) ∧
-    vermoegensfolge k ⟨2027, 3, 1⟩ (some (.b, ⟨2027, 2, 28⟩)) = .wieAufloesung (some .a) ∧
-    vermoegensfolge k ⟨2027, 3, 1⟩ none = .wieAufloesung (some .a) := by
-  decide
+    vermoegensfolge argKalender k ⟨2027, 3, 1⟩ (some (.b, ⟨2027, 9, 1⟩)) = .nurNichtigkeitsfolgen ∧
+    vermoegensfolge argKalender k ⟨2027, 3, 1⟩ (some (.b, ⟨2027, 9, 2⟩)) = .wieAufloesung (some .a) ∧
+    vermoegensfolge argKalender k ⟨2027, 3, 1⟩ (some (.b, ⟨2027, 2, 28⟩)) = .wieAufloesung (some .a) ∧
+    vermoegensfolge argKalender k ⟨2027, 3, 1⟩ (some (.b, ⟨2027, 3, 1⟩)) = .nurNichtigkeitsfolgen ∧
+    vermoegensfolge argKalender k ⟨2027, 3, 1⟩ (some (.a, ⟨2027, 3, 1⟩)) = .wieAufloesung (some .a) ∧
+    vermoegensfolge argKalender k ⟨2027, 3, 5⟩ (some (.b, ⟨2027, 9, 6⟩)) = .nurNichtigkeitsfolgen ∧
+    vermoegensfolge argKalender k ⟨2027, 3, 5⟩ (some (.b, ⟨2027, 9, 7⟩)) = .wieAufloesung (some .a) ∧
+    vermoegensfolge argKalender k ⟨2027, 3, 1⟩ none = .wieAufloesung (some .a) := by
+  decide +kernel
 
 /-- Befund: Wussten beide von der Nichtigkeit, bleibt es bei den Folgen der Nichtigkeit; kannte keiner sie,
     gelten die Auflösungsvorschriften und keiner gilt als schuldig. -/
-theorem vermoegensfolge_beide_oder_keiner (r : Datum) (e : Option (Partner × Datum)) :
-    vermoegensfolge (fun _ => true) r e = .nurNichtigkeitsfolgen ∧
-    vermoegensfolge (fun _ => false) r none = .wieAufloesung none := by
+theorem vermoegensfolge_beide_oder_keiner (k : Fristkalender) (r : Datum) (e : Option (Partner × Datum)) :
+    vermoegensfolge k (fun _ => true) r e = .nurNichtigkeitsfolgen ∧
+    vermoegensfolge k (fun _ => false) r none = .wieAufloesung none := by
   simp [vermoegensfolge, erklaerungRechtzeitig]
 
 /-- Befund: Wusste genau ein Partner von der Nichtigkeit, gilt er ohne Erklärung als schuldig. -/
-theorem vermoegensfolge_einer_schuldig (r : Datum) :
-    vermoegensfolge (fun p => p == .b) r none = .wieAufloesung (some .b) := by
+theorem vermoegensfolge_einer_schuldig (k : Fristkalender) (r : Datum) :
+    vermoegensfolge k (fun p => p == .b) r none = .wieAufloesung (some .b) := by
   simp [vermoegensfolge, erklaerungRechtzeitig]
 
 end AustrianLawLean.EPG.Nichtigkeit
