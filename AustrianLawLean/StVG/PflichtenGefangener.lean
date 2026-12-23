@@ -7,7 +7,7 @@ import AustrianLawLean.Grundlagen.Wertung
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. Strafvollzugsgesetz (StVG), Gesetzesnummer `10002135`: § 25 (`NOR40281203`), § 26 (`NOR40281204`), § 27 (`NOR12028186`), § 30 (`NOR40281205`), § 35 (`NOR12028194`), § 36 (`NOR12028195`).
 Als frühere Fassungen gelesen (historisch): § 25 `NOR40167987`, `NOR40106123`; § 26 `NOR12028185`; § 30 `NOR12037087`.
 **Ab wann:** § 25 Abs 1 und § 30 Abs 1 haben seit 1. November 2026 neuen Wortlaut (§ 181 Abs 34, Strafvollzugsnovelle 2026, BGBl. I Nr. 91/2026, keine Übergangsbestimmung); gelesen sind die früheren Fassungen ab 1. Juli 2015
-(§ 25) und ab 1. Jänner 1994 (§ 30). Die geänderte Wendung in § 26 Abs 3 ist redaktionell. §§ 27, 35, 36 und § 26 Abs 1 und 2 stehen seit 1970 im heutigen Wortlaut.
+(§ 25) und ab 1. Jänner 1994 (§ 30). Die geänderte Wendung in § 26 Abs 3 ist redaktionell. §§ 27, 35, 36 und § 26 Abs 1 und 2 stehen seit 1970 im heutigen Wortlaut; die Funktionen zu §§ 26, 27, 35 und 36 haben keinen Stichtag, die zu § 25 rechnen ab 1. Juli 2015, die zu § 30 ab 1. Jänner 1994, davor keine Antwort.
 
 Zitate:
 * **§ 25 StVG:**
@@ -65,7 +65,7 @@ Abgefragt am 23. Dezember 2026 unter der Norm: Justiz (erste 30 Rechtssätze je 
 * **Ab 1. November 2026 kein Geschäft mit einem Gefangenen, auch aus einer anderen Anstalt (`stvgGeschaeftsverbotGrenzen`).**
 * **Geschenke nur mit vorheriger Erlaubnis (`stvgGeschenkErfordernisse`):** nach VwGH 2191/75.
 
-**Annahmen:** Die Rollen ‚Inhaber, außenvertretungsbefugtes Organ oder wesentliche Aufgaben‘ werden als eine Beteiligung zusammengefasst; die Prüfung der Rolle selbst ist Tatsache.
+**Annahmen:** Die Rollen ‚Inhaber, außenvertretungsbefugtes Organ oder wesentliche Aufgaben‘ werden als eine Beteiligung zusammengefasst; die Prüfung der Rolle selbst ist Tatsache. **Lesart zu § 30 Abs 3:** Das Modell verlangt die Erlaubnis vor der Annahme für jedes Geschenk, von wem immer; VwGH 2191/75 spricht nur vom Geschenk eines Mitgefangenen.
 
 ## Nicht modelliert
 
@@ -136,9 +136,11 @@ inductive Anordnung25 where
 /-- § 25 Abs 1 Satz 1: Ist die Anordnung in die Hausordnung zusammenzufassen? Ob der Nebensatz ‚soweit sie das Verhalten … betreffen und … nicht bloß vorübergehender Natur sind‘ auch die Anordnungen über Besuchszeiten und Vorbringen
 trifft, ist Wortlautfrage: Ergebnis nur, wenn beide Lesarten übereinstimmen.
 @key p25/abs1/satz1 -/
-def inHausordnung (a : Anordnung25) (betrifftVerhalten nichtBlossVoruebergehend : Wertung) : Folge :=
+def inHausordnung (tag : Datum) (a : Anordnung25) (betrifftVerhalten nichtBlossVoruebergehend : Wertung) : Option Folge :=
+  if !seit standP25 tag then none
+  else
   let beschraenkt := Wertung.und betrifftVerhalten nichtBlossVoruebergehend
-  match a with
+  some <| match a with
   | .andereAllgemeine => Folge.wenn beschraenkt
   | .einzelfall => .nichtGeregelt
   | _ => if beschraenkt = .ja then .besteht else .offen
@@ -228,12 +230,13 @@ def geschaeftVerboten (tag : Datum) (g : Geschaeftspartner) (verstoesstGegenZwec
 nach VwGH 2191/75 muss die Erlaubnis vor der Annahme erteilt sein.
 @key p30/abs3
 @nicht-modelliert p30/abs2: Spielverbot ohne weitere Voraussetzung -/
-def geschenkAnnehmen (nahrungsOderGenussmittel : Bool) (geringerWert : Wertung) (imPaketweg andereBestimmung : Bool)
-    (ordnungGefaehrdungZuBefuerchten : Wertung) (erlaubnisVorAnnahme : Bool) : Folge :=
-  if andereBestimmung then .nichtGeregelt
-  else if imPaketweg || !erlaubnisVorAnnahme then .ausgeschlossen
-  else Folge.wenn (Wertung.und (Wertung.ofBool nahrungsOderGenussmittel)
-    (Wertung.und geringerWert (Wertung.nicht ordnungGefaehrdungZuBefuerchten)))
+def geschenkAnnehmen (tag : Datum) (nahrungsOderGenussmittel : Bool) (geringerWert : Wertung) (imPaketweg andereBestimmung : Bool)
+    (ordnungGefaehrdungZuBefuerchten : Wertung) (erlaubnisVorAnnahme : Bool) : Option Folge :=
+  if !seit standP30 tag then none
+  else some <| if andereBestimmung then .nichtGeregelt
+    else if imPaketweg || !erlaubnisVorAnnahme then .ausgeschlossen
+    else Folge.wenn (Wertung.und (Wertung.ofBool nahrungsOderGenussmittel)
+      (Wertung.und geringerWert (Wertung.nicht ordnungGefaehrdungZuBefuerchten)))
 
 /-- Wer entscheidet über das Geschenk? -/
 inductive Organ30 where
@@ -243,10 +246,12 @@ inductive Organ30 where
   deriving DecidableEq, Repr
 
 /-- § 30 Abs 3 zweiter Halbsatz: Die Entscheidung steht dem Anstaltsleiter oder dem von ihm ermächtigten unmittelbar aufsichtführenden Strafvollzugsbediensteten zu. -/
-def entscheidetUeberGeschenk : Organ30 → Bool
-  | .anstaltsleiter => true
-  | .aufsichtfuehrendeVollzugsbedienstete e => e
-  | .anderes => false
+def entscheidetUeberGeschenk (tag : Datum) (o : Organ30) : Option Bool :=
+  if !seit standP30 tag then none
+  else some <| match o with
+    | .anstaltsleiter => true
+    | .aufsichtfuehrendeVollzugsbedienstete e => e
+    | .anderes => false
 
 /-! ## § 35: Anstaltsgut -/
 
@@ -301,9 +306,9 @@ theorem stvgAblehnungOffensichtlichNurMenschenwuerde :
 
 /-- § 25: Bei Besuchszeiten ist das Ergebnis nur dann entschieden, wenn auch die strengere Lesart zustimmt; Einzelanordnungen regelt § 25 nicht. -/
 theorem stvgHausordnungLesarten :
-    inHausordnung .besuchszeiten .ja .ja = .besteht ∧ inHausordnung .besuchszeiten .nein .nein = .offen
-      ∧ inHausordnung .muendlichesVorbringen .ja .nein = .offen ∧ inHausordnung .andereAllgemeine .ja .nein = .ausgeschlossen
-      ∧ inHausordnung .andereAllgemeine .ja .ja = .besteht ∧ inHausordnung .einzelfall .ja .ja = .nichtGeregelt := by decide
+    inHausordnung ⟨2026, 11, 1⟩ .besuchszeiten .ja .ja = some .besteht ∧ inHausordnung ⟨2026, 11, 1⟩ .besuchszeiten .nein .nein = some .offen
+      ∧ inHausordnung ⟨2026, 11, 1⟩ .muendlichesVorbringen .ja .nein = some .offen ∧ inHausordnung ⟨2026, 11, 1⟩ .andereAllgemeine .ja .nein = some .ausgeschlossen
+      ∧ inHausordnung ⟨2026, 11, 1⟩ .andereAllgemeine .ja .ja = some .besteht ∧ inHausordnung ⟨2026, 11, 1⟩ .einzelfall .ja .ja = some .nichtGeregelt := by decide
 
 /-- § 25 Abs 1 Satz 2: Genehmigung erst seit 1. November 2026; vor dem 1. Juli 2015 keine Antwort. -/
 theorem stvgHausordnungGenehmigungGrenzen :
@@ -334,12 +339,20 @@ theorem stvgGeschaeftsverbotGrenzen :
 
 /-- § 30 Abs 3: Jedes Erfordernis fehlt für sich; ohne Erlaubnis vor der Annahme oder im Paketweg kein Geschenk. -/
 theorem stvgGeschenkErfordernisse :
-    geschenkAnnehmen true .ja false false .nein true = .besteht ∧ geschenkAnnehmen false .ja false false .nein true = .ausgeschlossen
-      ∧ geschenkAnnehmen true .nein false false .nein true = .ausgeschlossen ∧ geschenkAnnehmen true .ja true false .nein true = .ausgeschlossen
-      ∧ geschenkAnnehmen true .ja false true .nein true = .nichtGeregelt ∧ geschenkAnnehmen true .ja false false .ja true = .ausgeschlossen
-      ∧ geschenkAnnehmen true .ja false false .nein false = .ausgeschlossen ∧ geschenkAnnehmen true .offen false false .nein true = .offen
-      ∧ entscheidetUeberGeschenk .anstaltsleiter = true ∧ entscheidetUeberGeschenk (.aufsichtfuehrendeVollzugsbedienstete false) = false
-      ∧ entscheidetUeberGeschenk (.aufsichtfuehrendeVollzugsbedienstete true) = true ∧ entscheidetUeberGeschenk .anderes = false := by decide
+    geschenkAnnehmen ⟨2026, 11, 1⟩ true .ja false false .nein true = some .besteht ∧ geschenkAnnehmen ⟨2026, 11, 1⟩ false .ja false false .nein true = some .ausgeschlossen
+      ∧ geschenkAnnehmen ⟨2026, 11, 1⟩ true .nein false false .nein true = some .ausgeschlossen ∧ geschenkAnnehmen ⟨2026, 11, 1⟩ true .ja true false .nein true = some .ausgeschlossen
+      ∧ geschenkAnnehmen ⟨2026, 11, 1⟩ true .ja false true .nein true = some .nichtGeregelt ∧ geschenkAnnehmen ⟨2026, 11, 1⟩ true .ja false false .ja true = some .ausgeschlossen
+      ∧ geschenkAnnehmen ⟨2026, 11, 1⟩ true .ja false false .nein false = some .ausgeschlossen ∧ geschenkAnnehmen ⟨2026, 11, 1⟩ true .offen false false .nein true = some .offen
+      ∧ entscheidetUeberGeschenk ⟨2026, 11, 1⟩ .anstaltsleiter = some true ∧ entscheidetUeberGeschenk ⟨2026, 11, 1⟩ (.aufsichtfuehrendeVollzugsbedienstete false) = some false
+      ∧ entscheidetUeberGeschenk ⟨2026, 11, 1⟩ (.aufsichtfuehrendeVollzugsbedienstete true) = some true ∧ entscheidetUeberGeschenk ⟨2026, 11, 1⟩ .anderes = some false := by decide
+
+/-- Die Stände 1. Juli 2015 (§ 25) und 1. Jänner 1994 (§ 30 Abs 3): am Tag davor keine Antwort. -/
+theorem stvgPflichtenStichtage :
+    inHausordnung ⟨2015, 7, 1⟩ .andereAllgemeine .ja .ja = some .besteht ∧ inHausordnung ⟨2015, 6, 30⟩ .andereAllgemeine .ja .ja = none
+      ∧ geschenkAnnehmen ⟨1994, 1, 1⟩ true .ja false false .nein true = some .besteht
+      ∧ geschenkAnnehmen ⟨1993, 12, 31⟩ true .ja false false .nein true = none
+      ∧ entscheidetUeberGeschenk ⟨1994, 1, 1⟩ .anstaltsleiter = some true ∧ entscheidetUeberGeschenk ⟨1993, 12, 31⟩ .anstaltsleiter = none := by
+  decide
 
 /-- § 35 und § 36: Grenzfälle der Pflichten. -/
 theorem stvgPflichtenBeispiele :

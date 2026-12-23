@@ -129,7 +129,8 @@ theorem frage_welche_anstalt :
 open AustrianLawLean.Grundlagen.Wertung AustrianLawLean.StVG.Arbeitspflicht in
 /-- **Frage:** Ich verbüße in Österreich eine Freiheitsstrafe. Muss ich arbeiten? **Antwort:** Ja, wenn ich arbeitsfähig bin (§ 44 Abs 1 StVG), und die zugewiesene Arbeit habe ich zu verrichten. Zu Arbeiten mit Lebensgefahr oder
     der Gefahr eines schweren Gesundheitsschadens darf ich nicht herangezogen werden (§ 44 Abs 2). Ob ich arbeitsfähig bin und ob eine Arbeit so gefährlich ist, wird im Einzelfall beurteilt; hier ist es vorgegeben.
-    Halte ich mich für nicht arbeitsfähig, sage ich das; gegen eine Anordnung kann ich mich beschweren (§ 120 StVG). Für Untersuchungshäftlinge gilt anderes, das ist hier nicht beantwortet. -/
+    Wichtig: Ich verweigere die zugewiesene Arbeit nicht, auch wenn ich aus gesundheitlichen Gründen Bedenken habe. Stattdessen stelle ich ein Ansuchen oder erhebe eine Beschwerde (§§ 119, 120 StVG); eine Weigerung kann als
+    Ordnungswidrigkeit bestraft werden. Für Untersuchungshäftlinge gilt anderes, das ist hier nicht beantwortet. Stand: 23. Dezember 2026. -/
 theorem frage_arbeitspflicht :
     arbeitspflichtig true .ja = .besteht ∧ zugewieseneArbeitZuVerrichten true true .nein .nein = .besteht
       ∧ zugewieseneArbeitZuVerrichten true true .ja .nein = .ausgeschlossen := by
@@ -148,13 +149,15 @@ theorem frage_stunde_im_freien :
 
 /-! ## Eigengeld in der Haft -/
 
-open AustrianLawLean.StVG.Verwahrnisse in
-/-- **Frage:** Bei meiner Aufnahme in eine österreichische Justizanstalt wurden 2 000 Euro als Eigengeld verwahrt. Kann ein Gläubiger alles pfänden? **Antwort:** Nein. Geschützt ist der Teil bis zum allgemeinen Grundbetrag des Existenzminimums
-    (§ 41 Abs 3 StVG mit § 291a Abs 1 EO). Angenommen, der Richtsatz, nach dem er sich richtet, beträgt 1 300 Euro (er wird jährlich neu festgesetzt), sind 700 Euro pfändbar. Anders ist es beim Ersatz für vorsätzlich
-    verursachte Schäden am Anstaltsgut: dafür kann alles gepfändet werden. Bei einer Pfändung hole ich Rechtsberatung ein. Was der Anstaltsleiter nach § 32a zurückhält, ist hier nicht gerechnet. -/
+open AustrianLawLean.StVG.Verwahrnisse AustrianLawLean.EO.Existenzminimum in
+/-- **Frage:** Bei meiner Aufnahme in eine österreichische Justizanstalt wurden 2 000 Euro als Eigengeld verwahrt. Kann ein Gläubiger alles pfänden? **Antwort:** In der Regel nicht. Geschützt ist der Teil bis zum allgemeinen
+    Grundbetrag des Existenzminimums (§ 41 Abs 3 StVG mit § 291a Abs 1 EO). Mit dem Richtsatz 2026 von 1 308,39 Euro sind 1 308 Euro geschützt und 692 Euro pfändbar (er wird jährlich neu festgesetzt). Anders ist es beim
+    Ersatz für vorsätzlich verursachte Schäden am Anstaltsgut: dafür kann alles gepfändet werden. Daneben kann der Bund das verwahrte Geld zur Sicherung eines Ersatzanspruchs zurückbehalten (§ 32a Abs 3 StVG; über einen
+    Verzicht entscheidet der Anstaltsleiter); das ist hier nicht gerechnet. Bei einer Pfändung hole ich Rechtsberatung ein. Stand: 23. Dezember 2026. -/
 theorem frage_eigengeld_pfaendung :
-    pfaendbarEigengeldCent ⟨2026, 12, 23⟩ 130000 200000 .anderer = some 70000
-      ∧ pfaendbarEigengeldCent ⟨2026, 12, 23⟩ 130000 200000 .vorsaetzlicherSchadenAnstaltsgut = some 200000 := by
+    pfaendbarEigengeldCent ⟨2026, 12, 23⟩ richtsatz2026 200000 .anderer = some 69200
+      ∧ geschuetztesEigengeldCent richtsatz2026 200000 = 130800
+      ∧ pfaendbarEigengeldCent ⟨2026, 12, 23⟩ richtsatz2026 200000 .vorsaetzlicherSchadenAnstaltsgut = some 200000 := by
   decide
 
 end AustrianLawLean.Fragen.Strafvollzug

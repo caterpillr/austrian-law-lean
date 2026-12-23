@@ -34,7 +34,7 @@ Abgefragt am 23. Dezember 2026 unter der Norm: Justiz (erste 30 Rechtssätze je 
 ## Spannungen
 
 **Wortlautfragen:**
-* § 32a Abs 2: ‚bis zu einem Betrag von 3 000 Euro ganz oder teilweise‘: ob der Verzicht eine Obergrenze des Verzichts ist oder nur Ansprüche bis 3 000 Euro erfasst, wird hier nicht entschieden. Über 3 000 Euro ist das Ergebnis offen.
+* § 32a Abs 2: ‚auf die Geltendmachung von Ersatzansprüchen bis zu einem Betrag von 3 000 Euro ganz oder teilweise zu verzichten‘: ‚bis zu einem Betrag‘ kann den Verzicht begrenzen (auch bei einem höheren Anspruch ist bis 3 000 Euro zu verzichten) oder die erfassten Ansprüche (nur Ansprüche bis 3 000 Euro). Die frühere Fassung mit 2 181 Euro ist gleich gebaut. Beide Lesarten sind sprachlich möglich und führen bei höheren Ansprüchen zu verschiedenen Ergebnissen, darum ist es dort offen.
 * § 37 Abs 1 Satz 2: ‚die offensichtlich dazu bestimmt sind‘ wird auf die Sachen bezogen, nicht auf das verborgene Geld und die verborgenen Gegenstände.
 
 ## Befunde
@@ -104,9 +104,10 @@ def verzichtPflicht (tag : Datum) (unterhaltSelbst unterhaltBerechtigte fortkomm
       | .offen => .offen
       | .ja => if anspruchCent ≤ 300000 then .besteht else .offen)
 
-/-- Höchstbetrag, auf den verzichtet werden kann, wenn die Voraussetzung vorliegt: bis 3 000 Euro der ganze Anspruch; darüber offen (`none`). -/
-def verzichtHoechstCent (anspruchCent : Nat) : Option Nat :=
-  if anspruchCent ≤ 300000 then some anspruchCent else none
+/-- Höchstbetrag, auf den verzichtet werden kann, wenn die Voraussetzung vorliegt: bis 3 000 Euro der ganze Anspruch (seit 1. Jänner 2005); darüber offen oder, vor 2005, nicht gelesen (`none`). -/
+def verzichtHoechstCent (tag : Datum) (anspruchCent : Nat) : Option Nat :=
+  if !seit standP32a tag then none
+  else if anspruchCent ≤ 300000 then some anspruchCent else none
 
 /-- § 32a Abs 3: Zurückbehaltungsrecht an den Verwahrnissen, schon vor der Entscheidung über den Anspruch; mit denselben Beschränkungen, die bei der Eintreibung gelten.
 @key p32a/abs3/satz1
@@ -168,7 +169,8 @@ theorem stvgVerzichtGrenzen :
       ∧ verzichtPflicht ⟨2026, 11, 1⟩ .nein .nein .nein 100 = some .ausgeschlossen
       ∧ verzichtPflicht ⟨2026, 11, 1⟩ .offen .nein .nein 100 = some .offen
       ∧ verzichtPflicht ⟨2004, 12, 31⟩ .ja .ja .ja 100 = none
-      ∧ verzichtHoechstCent 300000 = some 300000 ∧ verzichtHoechstCent 300001 = none := by decide
+      ∧ verzichtHoechstCent ⟨2026, 11, 1⟩ 300000 = some 300000 ∧ verzichtHoechstCent ⟨2026, 11, 1⟩ 300001 = none
+      ∧ verzichtHoechstCent ⟨2005, 1, 1⟩ 100 = some 100 ∧ verzichtHoechstCent ⟨2004, 12, 31⟩ 100 = none := by decide
 
 /-- § 32a Abs 3 und 4: Zurückbehaltung nur ohne Schutz; Einbehalt nur beim ärztlichen Aufwandsersatz. -/
 theorem stvgZurueckbehaltungUndEinbehalt :

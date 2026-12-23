@@ -5,7 +5,7 @@ import AustrianLawLean.StVG.Arbeitsverguetung
 # Strafvollzug: Anspruch auf Arbeitsvergütung, außerordentliche Vergütung und Geldbelohnung (§§ 51, 53, 55 StVG)
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. Strafvollzugsgesetz (StVG), Gesetzesnummer `10002135`: § 51 (`NOR12028210`), § 53 (`NOR12037101`), § 55 (`NOR12037104`).
-**Ab wann:** §§ 51 seit 1970, §§ 53 und 55 seit 1. Jänner 1994. Die Beträge nach den Sätzen des § 52 rechnen ab 1. Juli 2026 (`StVG.Arbeitsverguetung`, dort zum Verhältnis zur Verordnung).
+**Ab wann:** § 51 seit 1970 (seine Funktionen haben keinen Stichtag), §§ 53 und 55 seit 1. Jänner 1994 (Stichtag der Funktionen, davor keine Antwort). Die Beträge nach den Sätzen des § 52 rechnen ab 1. Juli 2026 (`StVG.Arbeitsverguetung`, dort zum Verhältnis zur Verordnung). `bisZurSpanne` und `geldbelohnungGrenze` sind reine Rechnungen auf der Spanne.
 
 Zitate:
 * **§ 51 StVG:**
@@ -37,15 +37,15 @@ Abgefragt am 23. Dezember 2026 unter der Norm: Justiz (erste 30 Rechtssätze je 
 
 **Wortlautfragen:**
 * § 51 Abs 2 und 3: Für eine unbefriedigende Leistung ohne Bosheit, Mutwillen oder Trägheit sagt das Gesetz nichts.
-* § 53 Abs 1: ‚Monatsvergütung‘ ohne Stundenzahl; ‚entsprechend‘ bei Teiljahren ohne Rechenweise; die Rundung des Kostenbeitrags.
-* § 53 Abs 2 Satz 1: ob private Zuwendungen auf die Jahresgrenze angerechnet werden, ist offen.
+* § 53 Abs 1: ‚Monatsvergütung‘ ohne Stundenzahl; ‚entsprechend‘ bei Teiljahren ohne Rechenweise.
+* § 53 Abs 2 Satz 1: ob private Zuwendungen auf die Jahresgrenze angerechnet werden, ist offen; bleiben sie mit den schon gewährten Vergütungen darunter, ist die Frage ohne Bedeutung.
 
 ## Befunde
 
 * **Kürzung nur nach Ermahnung (`stvgKuerzungNurNachErmahnung`).**
 * **Höchstmaß bei 160 Stunden 467,20 Euro ohne Versicherungsanteil (`stvgHoechstmassBeispiele`).**
 
-**Annahmen:** Die Arbeitsstunden des Monats und der Versicherungsanteil sind Eingaben. Die ‚höchste außerordentliche Arbeitsvergütung‘ in § 55 ist als Höchstmaß nach § 53 Abs 1 Satz 1 gelesen. Die Kürzung selbst (‚entsprechendes Ausmaß‘) wird nicht gerechnet.
+**Annahmen:** Die Arbeitsstunden des Monats und der Versicherungsanteil sind Eingaben; der Vollzugskostenbeitrag wird wie in `StVG.Arbeitsverguetung` abgerundet (bei ganzen Stunden geht er ohnehin glatt auf). ‚Entsprechend‘ rechnet das Modell aus Beginn und Ende der Strafzeit im Kalenderjahr: nach Tagen, nach vollen Kalendermonaten und nach angefangenen Kalendermonaten (Lesarten); die Spanne reicht vom kleinsten zum größten Ergebnis. Die ‚höchste außerordentliche Arbeitsvergütung‘ in § 55 ist als Höchstmaß nach § 53 Abs 1 Satz 1 gelesen. Die Kürzung selbst (‚entsprechendes Ausmaß‘) wird nicht gerechnet.
 
 ## Nicht modelliert
 
@@ -64,6 +64,8 @@ open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.StVG.PflichtenGefangener (Folge seit)
 open AustrianLawLean.StVG.Arbeitsverguetung (verguetungCent kostenbeitragCent)
 
+/-- Ältester gelesener Stand der §§ 53 und 55 (1. Jänner 1994). -/
+def standP53 : Datum := ⟨1994, 1, 1⟩
 /-- Ältester gelesener Stand der Beträge. -/
 def standBetraege : Datum := ⟨2026, 7, 1⟩
 
@@ -93,41 +95,63 @@ structure Spanne where
   deriving DecidableEq, Repr
 
 /-- § 53 Abs 1 Satz 1: Höchstmaß: was von einer Monatsvergütung der höchsten Stufe nach Abzug des Vollzugskostenbeitrags (§ 32 Abs 2 erster Fall und Abs 3) und des Anteils am Arbeitslosenversicherungsbeitrag bleibt.
-Die Arbeitsstunden des Monats sind Eingabe (der Wortlaut nennt keine Zahl). Der Kostenbeitrag wird einmal ab- und einmal aufgerundet. Ab 1. Juli 2026.
+Die Arbeitsstunden des Monats sind Eingabe (der Wortlaut nennt keine Zahl). Der Kostenbeitrag wird abgerundet wie in `StVG.Arbeitsverguetung` (`kostenbeitragCent`); beide Grenzen der Spanne sind daher gleich. Ab 1. Juli 2026.
 @key p53/abs1/satz1 -/
 def hoechstmass (tag : Datum) (arbeitsstundenImMonat alvAnteilCent : Nat) : Option Spanne :=
   if !seit standBetraege tag then none
   else
     let brutto := verguetungCent .vorarbeiter (arbeitsstundenImMonat * 60)
-    let abgerundet := kostenbeitragCent brutto
-    let aufgerundet := (brutto * 75 + 99) / 100
-    some { unten := brutto - aufgerundet - alvAnteilCent, oben := brutto - abgerundet - alvAnteilCent }
+    let rest := brutto - kostenbeitragCent brutto - alvAnteilCent
+    some { unten := rest, oben := rest }
 
 /-- Ist ein Betrag bis zu einer Spanne zulässig? Ja bis zur unteren, nein über der oberen Grenze, dazwischen offen. -/
 def bisZurSpanne (betragCent : Nat) (s : Spanne) : Wertung :=
   if betragCent ≤ s.unten then .ja else if s.oben < betragCent then .nein else .offen
 
-/-- § 53 Abs 1 Sätze 2 und 3: Jahresgrenze: das Doppelte des Höchstmaßes, bei einer Strafzeit nur über einen Teil des Jahres entsprechend verringert. ‚Entsprechend‘ wird nach Tagen und nach Monaten gerechnet;
-die Spanne reicht vom kleineren zum größeren Ergebnis.
+/-- Ist der Zeitraum `beginn` bis `ende` (beide eingeschlossen) ein gültiger Zeitraum innerhalb eines Kalenderjahres? -/
+def zeitraumImJahr (beginn ende : Datum) : Bool :=
+  beginn.gueltig && ende.gueltig && beginn.jahr == ende.jahr && Datum.le beginn ende
+
+/-- Tage des Zeitraums. -/
+def strafTage (beginn ende : Datum) : Nat := ende.toTag - beginn.toTag + 1
+
+/-- Tage des Kalenderjahres. -/
+def jahresTage (beginn : Datum) : Nat := (⟨beginn.jahr, 12, 31⟩ : Datum).toTag - (⟨beginn.jahr, 1, 1⟩ : Datum).toTag + 1
+
+/-- Angefangene Kalendermonate des Zeitraums. -/
+def angefangeneMonate (beginn ende : Datum) : Nat := ende.monat - beginn.monat + 1
+
+/-- Volle Kalendermonate des Zeitraums: die angefangenen ohne den ersten, wenn er nicht am Monatsersten beginnt, und ohne den letzten, wenn er nicht am Monatsletzten endet. -/
+def volleMonate (beginn ende : Datum) : Nat :=
+  angefangeneMonate beginn ende - (if beginn.tag = 1 then 0 else 1) - (if ende.folgetag.tag = 1 then 0 else 1)
+
+/-- § 53 Abs 1 Sätze 2 und 3: Jahresgrenze: das Doppelte des Höchstmaßes; bei einer Strafzeit nur über einen Teil des Jahres entsprechend verringert. `beginn` und `ende` sind erster und letzter Tag der Strafzeit
+im Kalenderjahr. ‚Entsprechend‘ wird nach Tagen, nach vollen und nach angefangenen Kalendermonaten gerechnet (Lesarten); die Spanne reicht vom kleinsten zum größten Ergebnis. `none`: kein gültiger Zeitraum in einem Jahr.
 @key p53/abs1/satz2
 @key p53/abs1/satz3 -/
-def jahresgrenze (h : Spanne) (strafTageImJahr jahresTage strafMonateImJahr : Nat) : Spanne :=
-  let t := 2 * h.unten * strafTageImJahr / jahresTage
-  let m := 2 * h.unten * strafMonateImJahr / 12
-  let t' := (2 * h.oben * strafTageImJahr + jahresTage - 1) / jahresTage
-  let m' := (2 * h.oben * strafMonateImJahr + 11) / 12
-  { unten := min t m, oben := max t' m' }
+def jahresgrenze (h : Spanne) (beginn ende : Datum) : Option Spanne :=
+  if !zeitraumImJahr beginn ende then none
+  else
+    let t := 2 * h.unten * strafTage beginn ende / jahresTage beginn
+    let m := 2 * h.unten * volleMonate beginn ende / 12
+    let t' := (2 * h.oben * strafTage beginn ende + jahresTage beginn - 1) / jahresTage beginn
+    let m' := (2 * h.oben * angefangeneMonate beginn ende + 11) / 12
+    some { unten := min t m, oben := max t' m' }
 
-/-- § 53 Abs 1: Ist eine außerordentliche Vergütung zulässig? Besondere Leistungen sind Voraussetzung (VwGH 99/20/0247), die einzelne bis zum Höchstmaß, die Summe im Kalenderjahr bis zur Jahresgrenze. -/
-def ausserordentlicheZulaessig (besondereLeistungen : Wertung) (betragCent bisherImJahrCent : Nat) (h jahr : Spanne) : Wertung :=
-  Wertung.und besondereLeistungen (Wertung.und (bisZurSpanne betragCent h) (bisZurSpanne (bisherImJahrCent + betragCent) jahr))
+/-- § 53 Abs 1: Ist eine außerordentliche Vergütung zulässig? Besondere Leistungen sind Voraussetzung (VwGH 99/20/0247), die einzelne bis zum Höchstmaß, die Summe im Kalenderjahr bis zur Jahresgrenze (seit 1. Jänner 1994). -/
+def ausserordentlicheZulaessig (tag : Datum) (besondereLeistungen : Wertung) (betragCent bisherImJahrCent : Nat) (h jahr : Spanne) : Option Wertung :=
+  if !seit standP53 tag then none
+  else some (Wertung.und besondereLeistungen (Wertung.und (bisZurSpanne betragCent h) (bisZurSpanne (bisherImJahrCent + betragCent) jahr)))
 
-/-- § 53 Abs 2 Satz 1: Zuwendungen privater Auftraggeber dürfen im Ausmaß des Abs 1 als weitere außerordentliche Vergütung angenommen werden; ob sie auf die Grenze der Anstaltsvergütung anzurechnen ist, ist offen
-(daher hier nur die Grenze je Zuwendung).
+/-- § 53 Abs 2 Satz 1: Zuwendungen privater Auftraggeber dürfen ‚im Ausmaß des Abs. 1‘ als weitere außerordentliche Vergütung angenommen werden (seit 1. Jänner 1994): jede bis zum Höchstmaß. `bisherImJahrCent` ist die Summe aller im Kalenderjahr
+schon gewährten außerordentlichen Vergütungen und angenommenen Zuwendungen. Bleibt die Summe unter der Jahresgrenze, ist die Zuwendung annehmbar; darüber ist offen, weil nicht geklärt ist, ob Zuwendungen auf die Jahresgrenze angerechnet werden.
 @key p53/abs2/satz1
 @nicht-modelliert p53/abs2/satz2: Anrechnungsverbot ohne Voraussetzung -/
-def zuwendungPrivaterAnnehmbar (vonPrivatemAuftraggeber : Bool) (betragCent : Nat) (h : Spanne) : Wertung :=
-  if vonPrivatemAuftraggeber then bisZurSpanne betragCent h else .nein
+def zuwendungPrivaterAnnehmbar (tag : Datum) (vonPrivatemAuftraggeber : Bool) (betragCent bisherImJahrCent : Nat) (h jahr : Spanne) : Option Wertung :=
+  if !seit standP53 tag then none
+  else some <|
+    if !vonPrivatemAuftraggeber then .nein
+    else Wertung.und (bisZurSpanne betragCent h) (if bisherImJahrCent + betragCent ≤ jahr.unten then .ja else .offen)
 
 /-! ## § 55: Geldbelohnung -/
 
@@ -136,8 +160,9 @@ def geldbelohnungGrenze (h : Spanne) : Spanne := { unten := 2 * h.unten, oben :=
 
 /-- § 55: Voraussetzung: besonderer persönlicher Einsatz oder in den Arbeitsbetrieben nutzbringend verwertbare Anregungen; die Gewährung ist Ermessen.
 @key p55/t1 -/
-def geldbelohnungMoeglich (besondererEinsatz nutzbringendeAnregung : Wertung) : Folge :=
-  Folge.nurWenn (Wertung.oder besondererEinsatz nutzbringendeAnregung)
+def geldbelohnungMoeglich (tag : Datum) (besondererEinsatz nutzbringendeAnregung : Wertung) : Option Folge :=
+  if !seit standP53 tag then none
+  else some (Folge.nurWenn (Wertung.oder besondererEinsatz nutzbringendeAnregung))
 
 /-! ## Sätze -/
 
@@ -157,26 +182,39 @@ theorem stvgHoechstmassBeispiele :
       ∧ bisZurSpanne 100 { unten := 100, oben := 101 } = .ja ∧ bisZurSpanne 101 { unten := 100, oben := 101 } = .offen
       ∧ bisZurSpanne 102 { unten := 100, oben := 101 } = .nein := by decide
 
-/-- § 53 und § 55: Jahresgrenze beidseitig, anteilig nach Tagen und Monaten; Belohnung das Doppelte. -/
+/-- § 53 und § 55: Jahresgrenze beidseitig nach Tagen und Monaten; private Zuwendungen; Belohnung das Doppelte. -/
 theorem stvgJahresgrenzeUndBelohnung :
-    jahresgrenze { unten := 1000, oben := 1000 } 365 365 12 = { unten := 2000, oben := 2000 }
-      ∧ jahresgrenze { unten := 1000, oben := 1000 } 183 365 6 = { unten := 1000, oben := 1003 }
-      ∧ ausserordentlicheZulaessig .ja 1000 1000 { unten := 1000, oben := 1000 } { unten := 2000, oben := 2000 } = .ja
-      ∧ ausserordentlicheZulaessig .ja 1001 0 { unten := 1000, oben := 1000 } { unten := 2000, oben := 2000 } = .nein
-      ∧ ausserordentlicheZulaessig .ja 1000 1001 { unten := 1000, oben := 1000 } { unten := 2000, oben := 2000 } = .nein
-      ∧ ausserordentlicheZulaessig .nein 1 0 { unten := 1000, oben := 1000 } { unten := 2000, oben := 2000 } = .nein
-      ∧ zuwendungPrivaterAnnehmbar true 1000 { unten := 1000, oben := 1000 } = .ja ∧ zuwendungPrivaterAnnehmbar false 1 { unten := 1000, oben := 1000 } = .nein
+    jahresgrenze { unten := 1000, oben := 1000 } ⟨2027, 1, 1⟩ ⟨2027, 12, 31⟩ = some { unten := 2000, oben := 2000 }
+      ∧ jahresgrenze { unten := 1000, oben := 1000 } ⟨2027, 1, 1⟩ ⟨2027, 6, 30⟩ = some { unten := 991, oben := 1000 }
+      ∧ ausserordentlicheZulaessig ⟨2026, 11, 1⟩ .ja 1000 1000 { unten := 1000, oben := 1000 } { unten := 2000, oben := 2000 } = some .ja
+      ∧ ausserordentlicheZulaessig ⟨2026, 11, 1⟩ .ja 1001 0 { unten := 1000, oben := 1000 } { unten := 2000, oben := 2000 } = some .nein
+      ∧ ausserordentlicheZulaessig ⟨2026, 11, 1⟩ .ja 1000 1001 { unten := 1000, oben := 1000 } { unten := 2000, oben := 2000 } = some .nein
+      ∧ ausserordentlicheZulaessig ⟨2026, 11, 1⟩ .nein 1 0 { unten := 1000, oben := 1000 } { unten := 2000, oben := 2000 } = some .nein
+      ∧ zuwendungPrivaterAnnehmbar ⟨2026, 11, 1⟩ true 1000 1000 { unten := 1000, oben := 1000 } { unten := 2000, oben := 2000 } = some .ja
+      ∧ zuwendungPrivaterAnnehmbar ⟨2026, 11, 1⟩ true 1000 1001 { unten := 1000, oben := 1000 } { unten := 2000, oben := 2000 } = some .offen
+      ∧ zuwendungPrivaterAnnehmbar ⟨2026, 11, 1⟩ true 1001 0 { unten := 1000, oben := 1000 } { unten := 2000, oben := 2000 } = some .nein
+      ∧ zuwendungPrivaterAnnehmbar ⟨2026, 11, 1⟩ false 1 0 { unten := 1000, oben := 1000 } { unten := 2000, oben := 2000 } = some .nein
       ∧ geldbelohnungGrenze { unten := 100, oben := 101 } = { unten := 200, oben := 202 }
-      ∧ geldbelohnungMoeglich .ja .nein = .nichtAusgeschlossen ∧ geldbelohnungMoeglich .nein .ja = .nichtAusgeschlossen
-      ∧ geldbelohnungMoeglich .nein .nein = .ausgeschlossen := by decide
+      ∧ geldbelohnungMoeglich ⟨2026, 11, 1⟩ .ja .nein = some .nichtAusgeschlossen ∧ geldbelohnungMoeglich ⟨2026, 11, 1⟩ .nein .ja = some .nichtAusgeschlossen
+      ∧ geldbelohnungMoeglich ⟨2026, 11, 1⟩ .nein .nein = some .ausgeschlossen := by decide +kernel
 
-/-- Grenztag 1. Juli 2026 und die Rundung der Jahresgrenze: nach Tagen und nach Monaten, unten abgerundet, oben aufgerundet. -/
+/-- Grenztage 1. Juli 2026 und 1. Jänner 1994; volle und angefangene Monate, ungültige Zeiträume. -/
 theorem stvgJahresgrenzeRundung :
     (hoechstmass ⟨2026, 7, 1⟩ 1 0).isSome = true ∧ hoechstmass ⟨2026, 6, 30⟩ 1 0 = none
-      ∧ jahresgrenze ⟨1001, 1009⟩ 10 365 12 = ⟨54, 2018⟩
-      ∧ jahresgrenze ⟨1001, 1009⟩ 1 365 1 = ⟨5, 169⟩
-      ∧ jahresgrenze ⟨1001, 1009⟩ 1 365 3 = ⟨5, 505⟩
-      ∧ jahresgrenze ⟨1001, 1009⟩ 87 365 0 = ⟨0, 482⟩ := by
-  decide
+      ∧ volleMonate ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = 3 ∧ angefangeneMonate ⟨2027, 1, 1⟩ ⟨2027, 3, 31⟩ = 3
+      ∧ volleMonate ⟨2027, 1, 2⟩ ⟨2027, 3, 31⟩ = 2 ∧ volleMonate ⟨2027, 1, 1⟩ ⟨2027, 3, 30⟩ = 2
+      ∧ volleMonate ⟨2027, 1, 15⟩ ⟨2027, 1, 20⟩ = 0 ∧ angefangeneMonate ⟨2027, 1, 15⟩ ⟨2027, 1, 20⟩ = 1
+      ∧ strafTage ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = 1 ∧ jahresTage ⟨2027, 1, 1⟩ = 365 ∧ jahresTage ⟨2028, 1, 1⟩ = 366
+      ∧ jahresgrenze ⟨1001, 1009⟩ ⟨2027, 1, 1⟩ ⟨2027, 1, 1⟩ = some ⟨0, 169⟩
+      ∧ jahresgrenze ⟨1001, 1009⟩ ⟨2027, 1, 15⟩ ⟨2027, 1, 20⟩ = some ⟨0, 169⟩
+      ∧ jahresgrenze ⟨1001, 1009⟩ ⟨2027, 6, 1⟩ ⟨2027, 5, 1⟩ = none
+      ∧ jahresgrenze ⟨1001, 1009⟩ ⟨2027, 6, 1⟩ ⟨2028, 5, 1⟩ = none
+      ∧ jahresgrenze ⟨1001, 1009⟩ ⟨2027, 2, 30⟩ ⟨2027, 5, 1⟩ = none
+      ∧ ausserordentlicheZulaessig ⟨1994, 1, 1⟩ .ja 1 0 ⟨1, 1⟩ ⟨2, 2⟩ = some .ja
+      ∧ ausserordentlicheZulaessig ⟨1993, 12, 31⟩ .ja 1 0 ⟨1, 1⟩ ⟨2, 2⟩ = none
+      ∧ zuwendungPrivaterAnnehmbar ⟨1994, 1, 1⟩ true 1 0 ⟨1, 1⟩ ⟨2, 2⟩ = some .ja
+      ∧ zuwendungPrivaterAnnehmbar ⟨1993, 12, 31⟩ true 1 0 ⟨1, 1⟩ ⟨2, 2⟩ = none
+      ∧ geldbelohnungMoeglich ⟨1994, 1, 1⟩ .ja .nein = some .nichtAusgeschlossen ∧ geldbelohnungMoeglich ⟨1993, 12, 31⟩ .ja .nein = none := by
+  decide +kernel
 
 end AustrianLawLean.StVG.ArbeitsverguetungAnspruch

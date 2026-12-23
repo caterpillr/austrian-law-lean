@@ -5,8 +5,9 @@ import AustrianLawLean.StVG.PflichtenGefangener
 
 Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. Strafvollzugsgesetz (StVG), Gesetzesnummer `10002135`: § 38 (`NOR40033871`), § 39 (`NOR40106129`), § 40 (`NOR12037093`), § 42 (`NOR40281206`), § 43 (`NOR40106131`).
 Als frühere Fassungen gelesen (historisch): § 38 `NOR12037091`; § 42 `NOR40114282`, `NOR12037096`; § 43 `NOR12028202`.
-**Ab wann:** § 38 seit 1. Oktober 2002 (Übergang: Art X BGBl. I Nr. 134/2002, nicht gelesen), § 40 seit 1. Jänner 1994, § 39 und § 43 seit 18. Juni 2009. § 42 Abs 2 und 3 Sätze 1 und 2 stehen seit 1. Jänner 1996 (§ 181 Abs 4); Abs 3 Sätze 3 und 4 seit 1. November 2026
+**Ab wann:** § 38 seit 1. Oktober 2002 (Übergang: Art X BGBl. I Nr. 134/2002, nicht gelesen), § 40 seit 1. Jänner 1994, § 39 und § 43 seit 18. Juni 2009. § 42 Abs 2 gilt seit 1. Jänner 1994, § 42 Abs 3 Sätze 1 und 2 seit 1. Jänner 1996 (§ 181 Abs 4; die Fassung 1994 bis 1995 verlangte nur ein Bad in der Woche); Abs 3 Sätze 3 und 4 seit 1. November 2026
 (Abs 34). Abs 4: Satz 3 (baulich abgetrennte WC-Anlage) seit 1. Jänner 2017 (§ 181 Abs 19); für Satz 2 ist der Beginn zwischen 2010 und 2016 offen. Eine Übergangsregel für bestehende Hafträume wurde in der Novelle BGBl. I Nr. 142/2009 nicht gefunden.
+Jede Funktion gibt vor diesem Stand keine Antwort; `aufenthaltMinuten` ist eine Zahl ohne Stichtag (gilt seit 18. Juni 2009).
 § 43 sah eine Bewegung im Freien an Sonn- und Feiertagen erst ab 1972 bzw 1973 vor (§ 181 Abs 1), vor dem gelesenen Stand.
 
 Zitate:
@@ -89,18 +90,30 @@ open AustrianLawLean.StVG.PflichtenGefangener (Folge seit)
 def standP38 : Datum := ⟨2002, 10, 1⟩
 def standP39 : Datum := ⟨2009, 6, 18⟩
 def standP40 : Datum := ⟨1994, 1, 1⟩
+def standP42Abs2 : Datum := ⟨1994, 1, 1⟩
 def standP42 : Datum := ⟨1996, 1, 1⟩
 def standP43 : Datum := ⟨2009, 6, 18⟩
 
 /-! ## § 38: Verpflegung -/
 
-/-- § 38 Abs 2: Kann auf die Speisegebote nach den Einrichtungen nicht Rücksicht genommen werden, ist insoweit die Verpflegung von dritter Seite zu gestatten (seit 1. Oktober 2002).
+/-- § 38 Abs 2 erster Halbsatz: Auf eine reichlichere Kost ist für Strafgefangene Rücksicht zu nehmen, die Arbeit verrichten (seit 1. Oktober 2002). -/
+def reichlichereKostRuecksicht (tag : Datum) (verrichtetArbeit : Bool) : Option Folge :=
+  if !seit standP38 tag then none
+  else some (Folge.wenn (Wertung.ofBool verrichtetArbeit))
+
+/-- § 38 Abs 2 erster Halbsatz: Auf Abweichungen von der allgemeinen Kost ist Rücksicht zu nehmen, die der Anstaltsarzt für einzelne Strafgefangene wegen ihres Gesundheitszustandes verordnet (seit 1. Oktober 2002). -/
+def aerztlicheKostRuecksicht (tag : Datum) (vomAnstaltsarztVerordnet wegenGesundheitszustand : Bool) : Option Folge :=
+  if !seit standP38 tag then none
+  else some (Folge.wenn (Wertung.ofBool (vomAnstaltsarztVerordnet && wegenGesundheitszustand)))
+
+/-- § 38 Abs 2 zweiter Halbsatz: Kann auf die Speisegebote nach den Einrichtungen nicht Rücksicht genommen werden, ist insoweit die Verpflegung von dritter Seite ‚unter Bedachtnahme auf Art und Maß der Anstaltskost‘ zu gestatten
+(seit 1. Oktober 2002). `insoweit`: Die gewünschte Verpflegung geht nicht über das hinaus, was die Anstalt nicht berücksichtigen kann. `artUndMassBeachtet`: Art und Maß der Anstaltskost sind bedacht.
 @key p38/abs2
 @nicht-modelliert p38/abs1/satz1: Versorgungsauftrag ohne prüfbare Menge
 @nicht-modelliert p38/abs1/satz2: Qualitätsauftrag ohne prüfbare Schwelle -/
-def speisegebotVonDritterSeite (tag : Datum) (ruecksichtNachEinrichtungenMoeglich : Wertung) : Option Folge :=
+def speisegebotVonDritterSeite (tag : Datum) (ruecksichtNachEinrichtungenMoeglich insoweit artUndMassBeachtet : Wertung) : Option Folge :=
   if !seit standP38 tag then none
-  else some (Folge.wenn (Wertung.nicht ruecksichtNachEinrichtungenMoeglich))
+  else some (Folge.wenn (Wertung.und (Wertung.nicht ruecksichtNachEinrichtungenMoeglich) (Wertung.und insoweit artUndMassBeachtet)))
 
 /-! ## § 39: Bekleidung -/
 
@@ -128,10 +141,11 @@ def eigeneKleidungRecht (tag : Datum) (k : Kleidungsstueck) (einfachUndZweckmaes
 @key p40/abs1/satz2
 @nicht-modelliert p40/abs1/satz1: Ausstattungsauftrag ohne prüfbare Werte
 @nicht-modelliert p40/abs1/satz3: Lüftung und Heizung ohne prüfbare Werte -/
-def nichtraucherTrennen (nichtraucherMitRaucher ausdruecklichZugestimmt : Bool) (trennungMoeglich : Wertung) : Folge :=
-  if !nichtraucherMitRaucher then .nichtGeregelt
-  else if ausdruecklichZugestimmt then .ausgeschlossen
-  else Folge.wenn trennungMoeglich
+def nichtraucherTrennen (tag : Datum) (nichtraucherMitRaucher ausdruecklichZugestimmt : Bool) (trennungMoeglich : Wertung) : Option Folge :=
+  if !seit standP40 tag then none
+  else some <| if !nichtraucherMitRaucher then .nichtGeregelt
+    else if ausdruecklichZugestimmt then .ausgeschlossen
+    else Folge.wenn trennungMoeglich
 
 /-- § 40 Abs 2: Recht auf Ausschmückung, ‚soweit dadurch Sicherheit und Ordnung in der Anstalt nicht beeinträchtigt werden‘ (VwGH 97/20/0633).
 @key p40/abs2 -/
@@ -141,8 +155,9 @@ def ausschmueckenRecht (tag : Datum) (sicherheitBeeintraechtigt ordnungBeeintrae
 
 /-- § 40 Abs 3 Satz 1: Beleuchtung bei Dunkelheit außerhalb der Nachtruhe, damit ohne Gefährdung des Augenlichtes gelesen und gearbeitet werden kann.
 @key p40/abs3/satz1 -/
-def beleuchtungspflicht (dunkelheit nachtruhe : Bool) : Folge :=
-  if dunkelheit && !nachtruhe then .besteht else .ausgeschlossen
+def beleuchtungspflicht (tag : Datum) (dunkelheit nachtruhe : Bool) : Option Folge :=
+  if !seit standP40 tag then none
+  else some <| if dunkelheit && !nachtruhe then .besteht else .ausgeschlossen
 
 /-- § 40 Abs 3 Satz 2: Recht, eigene ein- und ausschaltbare Lampen auch während der Nachtruhe zu gebrauchen, soweit andere nicht unzumutbar belästigt werden und kein Mißbrauch zu befürchten ist.
 @key p40/abs3/satz2 -/
@@ -152,8 +167,9 @@ def lampeWaehrendNachtruhe (tag : Datum) (andereUnzumutbarBelaestigt missbrauchZ
 
 /-- § 40 Abs 3 Satz 3: Soweit die Hafträume nicht mit solchen Lampen ausgestattet sind, kann die längere Beleuchtung als Vergünstigung gewährt werden (siehe `StVG.Verguenstigungen`).
 @key p40/abs3/satz3 -/
-def laengereBeleuchtungAlsVerguenstigung (haftraumMitLampenAusgestattet : Bool) : Folge :=
-  if haftraumMitLampenAusgestattet then .ausgeschlossen else .nichtAusgeschlossen
+def laengereBeleuchtungAlsVerguenstigung (tag : Datum) (haftraumMitLampenAusgestattet : Bool) : Option Folge :=
+  if !seit standP40 tag then none
+  else some <| if haftraumMitLampenAusgestattet then .ausgeschlossen else .nichtAusgeschlossen
 
 /-! ## § 42: Hygiene -/
 
@@ -165,22 +181,25 @@ def laengereBeleuchtungAlsVerguenstigung (haftraumMitLampenAusgestattet : Bool) 
 @nicht-modelliert p42/abs3/satz1: Warmwasser täglich, Menge nach dem Zweck, ohne Rechenregel
 @nicht-modelliert p42/abs3/satz3: Gegenstände der Körperpflege ‚bei Bedarf‘, ohne weitere Voraussetzung
 @nicht-modelliert p42/abs4/satz1: Beschaffenheitsauftrag ohne prüfbare Werte -/
-def haarschneidenNurImBeisein (gefaehrdungZuBefuerchten missbrauchZuBefuerchten : Wertung) : Folge :=
-  Folge.wenn (Wertung.oder gefaehrdungZuBefuerchten missbrauchZuBefuerchten)
+def haarschneidenNurImBeisein (tag : Datum) (gefaehrdungZuBefuerchten missbrauchZuBefuerchten : Wertung) : Option Folge :=
+  if !seit standP42Abs2 tag then none
+  else some (Folge.wenn (Wertung.oder gefaehrdungZuBefuerchten missbrauchZuBefuerchten))
 
 /-- § 42 Abs 2 Satz 4: Zwangsweise Körperpflege, wenn sich der Gefangene trotz Belehrung weigert, sodass er Ekel erregt oder sich oder andere an der Gesundheit gefährdet, und nur insoweit, als zur Behebung erforderlich.
 @key p42/abs2/satz4 -/
-def zwangsweiseKoerperpflege (weigertSich belehrt : Bool) (erregtEkel gefaehrdetGesundheit erforderlichZurBehebung : Wertung) : Folge :=
-  if weigertSich && belehrt then Folge.wenn (Wertung.und (Wertung.oder erregtEkel gefaehrdetGesundheit) erforderlichZurBehebung)
-  else .ausgeschlossen
+def zwangsweiseKoerperpflege (tag : Datum) (weigertSich belehrt : Bool) (erregtEkel gefaehrdetGesundheit erforderlichZurBehebung : Wertung) : Option Folge :=
+  if !seit standP42Abs2 tag then none
+  else some <| if weigertSich && belehrt then Folge.wenn (Wertung.und (Wertung.oder erregtEkel gefaehrdetGesundheit) erforderlichZurBehebung)
+    else .ausgeschlossen
 
 /-- § 42 Abs 3 Satz 2: Genügt die Zahl warmer Bäder oder Brausen in der Woche? Mindestens zweimal, ‚so oft, wie es nötig ist‘ auch öfter. Unter zwei nie; darüber nur mit der nötigen Zahl entschieden.
 @key p42/abs3/satz2 -/
-def badeAngebotGenuegt (angebotenInDerWoche : Nat) (noetigeZahl : Option Nat) : Wertung :=
-  if angebotenInDerWoche < 2 then .nein
-  else match noetigeZahl with
-    | none => .offen
-    | some n => Wertung.ofBool (decide (n ≤ angebotenInDerWoche))
+def badeAngebotGenuegt (tag : Datum) (angebotenInDerWoche : Nat) (noetigeZahl : Option Nat) : Option Wertung :=
+  if !seit standP42 tag then none
+  else some <| if angebotenInDerWoche < 2 then .nein
+    else match noetigeZahl with
+      | none => .offen
+      | some n => Wertung.ofBool (decide (n ≤ angebotenInDerWoche))
 
 /-- Vorgeschriebene WC-Anlage eines Haftraums. -/
 inductive WcAnforderung where
@@ -226,13 +245,15 @@ def aufenthaltMinuten : Nat := 60
 
 /-- § 43 Satz 2: Der Aufenthalt ist darüber hinaus auszudehnen, wenn dies ohne Beeinträchtigung des übrigen Dienstes und der Ordnung möglich ist.
 @key p43/t1/satz2 -/
-def aufenthaltAuszudehnen (ohneBeeintraechtigungDesDienstes ohneBeeintraechtigungDerOrdnung : Wertung) : Folge :=
-  Folge.wenn (Wertung.und ohneBeeintraechtigungDesDienstes ohneBeeintraechtigungDerOrdnung)
+def aufenthaltAuszudehnen (tag : Datum) (ohneBeeintraechtigungDesDienstes ohneBeeintraechtigungDerOrdnung : Wertung) : Option Folge :=
+  if !seit standP43 tag then none
+  else some (Folge.wenn (Wertung.und ohneBeeintraechtigungDesDienstes ohneBeeintraechtigungDerOrdnung))
 
 /-- § 43 Satz 3: Sport während des Aufenthalts ist zu gestatten, soweit nach den Einrichtungen möglich und nach Alter und Gesundheitszustand angemessen.
 @key p43/t1/satz3 -/
-def sportZuGestatten (nachEinrichtungenMoeglich angemessenNachAlterUndGesundheit : Wertung) : Folge :=
-  Folge.wenn (Wertung.und nachEinrichtungenMoeglich angemessenNachAlterUndGesundheit)
+def sportZuGestatten (tag : Datum) (nachEinrichtungenMoeglich angemessenNachAlterUndGesundheit : Wertung) : Option Folge :=
+  if !seit standP43 tag then none
+  else some (Folge.wenn (Wertung.und nachEinrichtungenMoeglich angemessenNachAlterUndGesundheit))
 
 /-! ## Sätze -/
 
@@ -244,54 +265,72 @@ theorem stvgWcAnforderungGrenzen :
 
 /-- § 42 Abs 3 Satz 2: Unter zwei Bädern nie genug; ab zwei nach dem Bedarf. -/
 theorem stvgBadeGrenzen :
-    badeAngebotGenuegt 1 (some 1) = .nein ∧ badeAngebotGenuegt 2 (some 2) = .ja ∧ badeAngebotGenuegt 2 (some 3) = .nein
-      ∧ badeAngebotGenuegt 2 none = .offen ∧ badeAngebotGenuegt 3 (some 3) = .ja := by decide
+    badeAngebotGenuegt ⟨2026, 11, 1⟩ 1 (some 1) = some .nein ∧ badeAngebotGenuegt ⟨2026, 11, 1⟩ 2 (some 2) = some .ja ∧ badeAngebotGenuegt ⟨2026, 11, 1⟩ 2 (some 3) = some .nein
+      ∧ badeAngebotGenuegt ⟨2026, 11, 1⟩ 2 none = some .offen ∧ badeAngebotGenuegt ⟨2026, 11, 1⟩ 3 (some 3) = some .ja := by decide
 
 /-- § 43: Wer im Freien arbeitet, hat die Stunde nur an arbeitsfreien Tagen; schlechtes Wetter schließt aus. -/
 theorem stvgStundeImFreienGrenzen :
     stundeImFreienRecht ⟨2026, 11, 1⟩ .nein false false = some .besteht ∧ stundeImFreienRecht ⟨2026, 11, 1⟩ .nein true false = some .ausgeschlossen
       ∧ stundeImFreienRecht ⟨2026, 11, 1⟩ .nein true true = some .besteht ∧ stundeImFreienRecht ⟨2026, 11, 1⟩ .ja false false = some .ausgeschlossen
       ∧ stundeImFreienRecht ⟨2009, 6, 17⟩ .nein false false = none ∧ aufenthaltMinuten = 60
-      ∧ aufenthaltAuszudehnen .ja .ja = .besteht ∧ aufenthaltAuszudehnen .ja .nein = .ausgeschlossen
-      ∧ sportZuGestatten .ja .ja = .besteht ∧ sportZuGestatten .nein .ja = .ausgeschlossen := by decide
+      ∧ aufenthaltAuszudehnen ⟨2026, 11, 1⟩ .ja .ja = some .besteht ∧ aufenthaltAuszudehnen ⟨2026, 11, 1⟩ .ja .nein = some .ausgeschlossen
+      ∧ sportZuGestatten ⟨2026, 11, 1⟩ .ja .ja = some .besteht ∧ sportZuGestatten ⟨2026, 11, 1⟩ .nein .ja = some .ausgeschlossen := by decide
 
 /-- §§ 38 bis 40: Jedes Merkmal zählt. -/
 theorem stvgKleidungUndHaftraum :
-    speisegebotVonDritterSeite ⟨2026, 11, 1⟩ .nein = some .besteht ∧ speisegebotVonDritterSeite ⟨2026, 11, 1⟩ .ja = some .ausgeschlossen
-      ∧ speisegebotVonDritterSeite ⟨2002, 9, 30⟩ .nein = none
+    speisegebotVonDritterSeite ⟨2026, 11, 1⟩ .nein .ja .ja = some .besteht ∧ speisegebotVonDritterSeite ⟨2026, 11, 1⟩ .ja .ja .ja = some .ausgeschlossen
+      ∧ speisegebotVonDritterSeite ⟨2026, 11, 1⟩ .nein .nein .ja = some .ausgeschlossen ∧ speisegebotVonDritterSeite ⟨2026, 11, 1⟩ .nein .ja .nein = some .ausgeschlossen
+      ∧ speisegebotVonDritterSeite ⟨2026, 11, 1⟩ .nein .offen .ja = some .offen
+      ∧ speisegebotVonDritterSeite ⟨2002, 9, 30⟩ .nein .ja .ja = none
+      ∧ reichlichereKostRuecksicht ⟨2026, 11, 1⟩ true = some .besteht ∧ reichlichereKostRuecksicht ⟨2026, 11, 1⟩ false = some .ausgeschlossen
+      ∧ aerztlicheKostRuecksicht ⟨2026, 11, 1⟩ true true = some .besteht ∧ aerztlicheKostRuecksicht ⟨2026, 11, 1⟩ false true = some .ausgeschlossen
+      ∧ aerztlicheKostRuecksicht ⟨2026, 11, 1⟩ true false = some .ausgeschlossen
       ∧ eigeneKleidungRecht ⟨2026, 11, 1⟩ .leibwaesche .nein .ja .nein .nein = some .besteht
       ∧ eigeneKleidungRecht ⟨2026, 11, 1⟩ .oberbekleidung .nein .ja .nein .nein = some .ausgeschlossen
       ∧ eigeneKleidungRecht ⟨2026, 11, 1⟩ .oberbekleidung .ja .nein .ja .nein = some .besteht
       ∧ eigeneKleidungRecht ⟨2026, 11, 1⟩ .oberbekleidung .ja .nein .nein .nein = some .ausgeschlossen
       ∧ eigeneKleidungRecht ⟨2026, 11, 1⟩ .oberbekleidung .ja .ja .nein .ja = some .ausgeschlossen
       ∧ eigeneKleidungRecht ⟨2009, 6, 17⟩ .leibwaesche .ja .ja .ja .nein = none
-      ∧ nichtraucherTrennen true false .ja = .besteht ∧ nichtraucherTrennen true true .ja = .ausgeschlossen
-      ∧ nichtraucherTrennen true false .nein = .ausgeschlossen ∧ nichtraucherTrennen false false .ja = .nichtGeregelt
+      ∧ nichtraucherTrennen ⟨2026, 11, 1⟩ true false .ja = some .besteht ∧ nichtraucherTrennen ⟨2026, 11, 1⟩ true true .ja = some .ausgeschlossen
+      ∧ nichtraucherTrennen ⟨2026, 11, 1⟩ true false .nein = some .ausgeschlossen ∧ nichtraucherTrennen ⟨2026, 11, 1⟩ false false .ja = some .nichtGeregelt
       ∧ ausschmueckenRecht ⟨2026, 11, 1⟩ .nein .nein = some .besteht ∧ ausschmueckenRecht ⟨2026, 11, 1⟩ .ja .nein = some .ausgeschlossen
       ∧ ausschmueckenRecht ⟨2026, 11, 1⟩ .nein .ja = some .ausgeschlossen ∧ ausschmueckenRecht ⟨1993, 12, 31⟩ .nein .nein = none
-      ∧ beleuchtungspflicht true false = .besteht ∧ beleuchtungspflicht true true = .ausgeschlossen ∧ beleuchtungspflicht false false = .ausgeschlossen
+      ∧ beleuchtungspflicht ⟨2026, 11, 1⟩ true false = some .besteht ∧ beleuchtungspflicht ⟨2026, 11, 1⟩ true true = some .ausgeschlossen
+      ∧ beleuchtungspflicht ⟨2026, 11, 1⟩ false false = some .ausgeschlossen
       ∧ lampeWaehrendNachtruhe ⟨2026, 11, 1⟩ .nein .nein = some .besteht ∧ lampeWaehrendNachtruhe ⟨2026, 11, 1⟩ .ja .nein = some .ausgeschlossen
       ∧ lampeWaehrendNachtruhe ⟨2026, 11, 1⟩ .nein .ja = some .ausgeschlossen
-      ∧ laengereBeleuchtungAlsVerguenstigung false = .nichtAusgeschlossen ∧ laengereBeleuchtungAlsVerguenstigung true = .ausgeschlossen := by decide
+      ∧ laengereBeleuchtungAlsVerguenstigung ⟨2026, 11, 1⟩ false = some .nichtAusgeschlossen ∧ laengereBeleuchtungAlsVerguenstigung ⟨2026, 11, 1⟩ true = some .ausgeschlossen := by decide
 
 /-- § 42 Abs 2: Zwang nur nach Belehrung, bei Weigerung, mit Ekel oder Gesundheitsgefahr und soweit erforderlich. -/
 theorem stvgZwangsweisePflegeGrenzen :
-    zwangsweiseKoerperpflege true true .ja .nein .ja = .besteht ∧ zwangsweiseKoerperpflege true true .nein .ja .ja = .besteht
-      ∧ zwangsweiseKoerperpflege true false .ja .ja .ja = .ausgeschlossen ∧ zwangsweiseKoerperpflege false true .ja .ja .ja = .ausgeschlossen
-      ∧ zwangsweiseKoerperpflege true true .nein .nein .ja = .ausgeschlossen ∧ zwangsweiseKoerperpflege true true .ja .ja .nein = .ausgeschlossen
-      ∧ haarschneidenNurImBeisein .nein .ja = .besteht ∧ haarschneidenNurImBeisein .ja .nein = .besteht
-      ∧ haarschneidenNurImBeisein .nein .nein = .ausgeschlossen := by decide
+    zwangsweiseKoerperpflege ⟨2026, 11, 1⟩ true true .ja .nein .ja = some .besteht ∧ zwangsweiseKoerperpflege ⟨2026, 11, 1⟩ true true .nein .ja .ja = some .besteht
+      ∧ zwangsweiseKoerperpflege ⟨2026, 11, 1⟩ true false .ja .ja .ja = some .ausgeschlossen ∧ zwangsweiseKoerperpflege ⟨2026, 11, 1⟩ false true .ja .ja .ja = some .ausgeschlossen
+      ∧ zwangsweiseKoerperpflege ⟨2026, 11, 1⟩ true true .nein .nein .ja = some .ausgeschlossen ∧ zwangsweiseKoerperpflege ⟨2026, 11, 1⟩ true true .ja .ja .nein = some .ausgeschlossen
+      ∧ haarschneidenNurImBeisein ⟨2026, 11, 1⟩ .nein .ja = some .besteht ∧ haarschneidenNurImBeisein ⟨2026, 11, 1⟩ .ja .nein = some .besteht
+      ∧ haarschneidenNurImBeisein ⟨2026, 11, 1⟩ .nein .nein = some .ausgeschlossen := by decide
 
 /-- Die ältesten gelesenen Stände der §§ 38 bis 43: am Tag davor keine Antwort. -/
 theorem stvgVerpflegungStichtage :
-    speisegebotVonDritterSeite ⟨2002, 10, 1⟩ .nein = some .besteht ∧ speisegebotVonDritterSeite ⟨2002, 9, 30⟩ .nein = none
+    speisegebotVonDritterSeite ⟨2002, 10, 1⟩ .nein .ja .ja = some .besteht ∧ speisegebotVonDritterSeite ⟨2002, 9, 30⟩ .nein .ja .ja = none
       ∧ eigeneKleidungRecht ⟨2009, 6, 18⟩ .leibwaesche .ja .ja .nein .nein = some .besteht
       ∧ eigeneKleidungRecht ⟨2009, 6, 17⟩ .leibwaesche .ja .ja .nein .nein = none
       ∧ ausschmueckenRecht ⟨1994, 1, 1⟩ .nein .nein = some .besteht ∧ ausschmueckenRecht ⟨1993, 12, 31⟩ .nein .nein = none
       ∧ lampeWaehrendNachtruhe ⟨1994, 1, 1⟩ .nein .nein = some .besteht ∧ lampeWaehrendNachtruhe ⟨1993, 12, 31⟩ .nein .nein = none
       ∧ wcAnforderung ⟨1996, 1, 1⟩ true = some .keineVorgabe ∧ wcAnforderung ⟨1995, 12, 31⟩ true = none
       ∧ stundeImFreienRecht ⟨2009, 6, 18⟩ .nein false false = some .besteht
-      ∧ stundeImFreienRecht ⟨2009, 6, 17⟩ .nein false false = none := by
+      ∧ stundeImFreienRecht ⟨2009, 6, 17⟩ .nein false false = none
+      ∧ reichlichereKostRuecksicht ⟨2002, 10, 1⟩ true = some .besteht ∧ reichlichereKostRuecksicht ⟨2002, 9, 30⟩ true = none
+      ∧ aerztlicheKostRuecksicht ⟨2002, 10, 1⟩ true true = some .besteht ∧ aerztlicheKostRuecksicht ⟨2002, 9, 30⟩ true true = none
+      ∧ nichtraucherTrennen ⟨1994, 1, 1⟩ true false .ja = some .besteht ∧ nichtraucherTrennen ⟨1993, 12, 31⟩ true false .ja = none
+      ∧ beleuchtungspflicht ⟨1994, 1, 1⟩ true false = some .besteht ∧ beleuchtungspflicht ⟨1993, 12, 31⟩ true false = none
+      ∧ laengereBeleuchtungAlsVerguenstigung ⟨1994, 1, 1⟩ false = some .nichtAusgeschlossen
+      ∧ laengereBeleuchtungAlsVerguenstigung ⟨1993, 12, 31⟩ false = none
+      ∧ haarschneidenNurImBeisein ⟨1994, 1, 1⟩ .nein .ja = some .besteht ∧ haarschneidenNurImBeisein ⟨1993, 12, 31⟩ .nein .ja = none
+      ∧ zwangsweiseKoerperpflege ⟨1994, 1, 1⟩ true true .ja .nein .ja = some .besteht
+      ∧ zwangsweiseKoerperpflege ⟨1993, 12, 31⟩ true true .ja .nein .ja = none
+      ∧ badeAngebotGenuegt ⟨1996, 1, 1⟩ 2 (some 2) = some .ja ∧ badeAngebotGenuegt ⟨1995, 12, 31⟩ 2 (some 2) = none
+      ∧ aufenthaltAuszudehnen ⟨2009, 6, 18⟩ .ja .ja = some .besteht ∧ aufenthaltAuszudehnen ⟨2009, 6, 17⟩ .ja .ja = none
+      ∧ sportZuGestatten ⟨2009, 6, 18⟩ .ja .ja = some .besteht ∧ sportZuGestatten ⟨2009, 6, 17⟩ .ja .ja = none := by
   decide
 
 end AustrianLawLean.StVG.VerpflegungKleidungHaftraum
