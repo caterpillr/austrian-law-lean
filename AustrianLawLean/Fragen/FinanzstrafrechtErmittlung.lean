@@ -24,7 +24,7 @@ theorem frage_hausdurchsuchung_anordnung :
     **Antwort:** Ja, bis zu zwei Personen, die Sie nennen, etwa Ihre Anwältin. Sie dürfen nicht selbst in derselben Sache verdächtig sein (§ 93 Abs 5 Finanzstrafgesetz). Die Beamten müssen auf sie warten, außer das würde die Durchsuchung unangemessen verzögern oder ihren Erfolg
     gefährden. Ihr Büro ist dabei wie eine Wohnung geschützt. -/
 theorem frage_vertrauensperson_durchsuchung :
-    Durchsuchung.alleZuzuziehen ⟨true, 2, false⟩ = true ∧ Durchsuchung.alleZuzuziehen ⟨true, 3, false⟩ = false ∧ Durchsuchung.aufVertrauenspersonWarten ⟨true, 1, false⟩ .nein .nein = .ja ∧ Durchsuchung.aufVertrauenspersonWarten ⟨true, 1, false⟩ .nein .ja = .nein ∧
+    Durchsuchung.zuzuziehen ⟨true, 2⟩ = 2 ∧ Durchsuchung.zuzuziehen ⟨true, 3⟩ = 2 ∧ Durchsuchung.aufVertrauenspersonWarten ⟨true, 1⟩ .nein .nein = .ja ∧ Durchsuchung.aufVertrauenspersonWarten ⟨true, 1⟩ .nein .ja = .nein ∧
     Durchsuchung.istHausdurchsuchung .geschaeftsraum = .ja := by
   decide
 
@@ -41,7 +41,7 @@ theorem frage_durchsuchung_ordnungswidrigkeit :
     danach angeordnet wurde. -/
 theorem frage_handy_finanzstrafbehoerde :
     Datentraeger.datenbeschlagnahme ⟨2026, 12, 23⟩ Datentraeger.musterHandy = .ja ∧ Datentraeger.datenbeschlagnahme ⟨2026, 12, 23⟩ { Datentraeger.musterHandy with anordnung := .keine .ja .nein } = .nein ∧ Datentraeger.anordnungVollstaendig { Datentraeger.musterAnordnung with zeitraum := false } = false ∧
-    Datentraeger.vorlaeufigeEinsicht { Datentraeger.musterHandy with anordnung := .keine .ja .ja } = .ja ∧ Datentraeger.hatRecht .beschuldigterMitDatentraeger .beschwerde = true ∧ Datentraeger.geltungsumfang ⟨2025, 6, 2⟩ ⟨2026, 1, 1⟩ ⟨2026, 12, 23⟩ = .alle := by
+    Datentraeger.sofortigeEinsicht { Datentraeger.musterHandy with anordnung := .keine .ja .ja } = .ja ∧ Datentraeger.hatRecht .beschuldigterMitDatentraeger .beschwerde = true ∧ Datentraeger.geltungsumfang ⟨2025, 6, 2⟩ ⟨2026, 1, 1⟩ ⟨2026, 12, 23⟩ = .alle := by
   decide +kernel
 
 /-- **Frage:** Die Finanzstrafbehörde wertet das Handy meines Geschäftspartners aus. Darin sind auch Nachrichten von mir. Was darf ich verlangen?
@@ -56,8 +56,8 @@ theorem frage_nachrichten_auf_fremdem_handy :
     zu Hause. Widerspricht sie oder widersprechen Sie, müssen die Beamten die Unterlagen ungelesen versiegeln. Dann entscheidet der Vorsitzende eines Spruchsenates. -/
 theorem frage_unterlagen_bei_steuerberaterin :
     Beschlagnahme.schutzLaesstZu ⟨2026, 12, 23⟩ { Beschlagnahme.musterKanzlei with unterlage := .buecher } = .ja ∧ Beschlagnahme.schutzLaesstZu ⟨2026, 12, 23⟩ { Beschlagnahme.musterKanzlei with unterlage := .belege } = .ja ∧ Beschlagnahme.schutzLaesstZu ⟨2026, 12, 23⟩ Beschlagnahme.musterKanzlei = .nein ∧
-    Beschlagnahme.schutzLaesstZu ⟨2026, 12, 23⟩ { Beschlagnahme.musterFrei with fuerVerteidigung := true } = .nein ∧ Beschlagnahme.zuVersiegeln ⟨2026, 12, 23⟩ Beschlagnahme.musterKanzlei { Beschlagnahme.ohneEinwand with vomVerschwiegenen := true } = true ∧
-    Beschlagnahme.zuVersiegeln ⟨2026, 12, 23⟩ Beschlagnahme.musterKanzlei { Beschlagnahme.ohneEinwand with vomBeschuldigten := true } = true := by
+    Beschlagnahme.schutzLaesstZu ⟨2026, 12, 23⟩ { Beschlagnahme.musterFrei with fuerVerteidigung := true } = .nein ∧ Beschlagnahme.zuVersiegeln ⟨2026, 12, 23⟩ true { Beschlagnahme.ohneEinwand with vomVerschwiegenen := true } = true ∧
+    Beschlagnahme.zuVersiegeln ⟨2026, 12, 23⟩ true { Beschlagnahme.ohneEinwand with vomBeschuldigten := true } = true := by
   decide +kernel
 
 /-- **Frage:** Der Zoll hat mein Auto beschlagnahmt, weil ein Bekannter damit geschmuggelt haben soll. Kann ich mich wehren?

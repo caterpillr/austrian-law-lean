@@ -43,6 +43,10 @@ Abfragen am 23. Dezember 2026: nach Norm §§ 92a bis 92h (VwGH und Justiz je 0)
 * **24 Stunden für die Kopie:** gerechnet ab der Beschlagnahme. Gegenlesart: ab der mündlichen Anordnung; dann endet die Frist früher.
 * **„Anhängig“** ist im Gesetz nicht erklärt; den Tag gibt der Aufrufer ein.
 
+## Zeitlicher Bereich
+
+* Alle Funktionen gelten nur für Beschlagnahmen, für die `geltungsumfang` die neuen Regeln anwendet, also frühestens seit 1. Jänner 2026.
+
 ## Nicht modelliert
 
 * Die Pflicht jeder Person, Zugang zu gewähren (§ 92c), und ihr Verhältnis zum Schweigerecht des Beschuldigten (`Einleitung.mittelZulaessig`).
@@ -142,6 +146,8 @@ structure Datenfall where
   erforderlich : Wertung
   /-- Bestimmte Tatsachen lassen Informationen erwarten, die für die Aufklärung eines Finanzvergehens wesentlich sind (Abs 1). -/
   bestimmteTatsachen : Wertung
+  /-- Sie ist verhältnismäßig (Abs 4: Die Anordnung muss auch das begründen). -/
+  verhaeltnismaessig : Wertung
   anordnung : Anordnung
   /-- Aufnahmen oder Kopien erfüllen den Beweiszweck auch (Abs 7). -/
   kopieGenuegt : Wertung
@@ -149,37 +155,38 @@ structure Datenfall where
   schutz : Beschlagnahme.Schutzlage
   deriving DecidableEq, Repr
 
-/-- § 92b Abs 1, 3, 5 und 7, § 89 Abs 3 und 4: Darf der Datenträger beschlagnahmt und behalten werden? Gilt, wenn `regeln` auf § 92b führt. -/
-def datenbeschlagnahme (tag : Datum) (f : Datenfall) : Wertung :=
-  Wertung.und f.erforderlich <| Wertung.und f.bestimmteTatsachen <| Wertung.und (anordnungGedeckt f.anordnung) <| Wertung.und (Wertung.nicht f.kopieGenuegt) (Beschlagnahme.schutzLaesstZu tag f.schutz)
+/-- § 92b Abs 1, 3, 4 und 5, § 89 Abs 3 und 4: Ist die Beschlagnahme rechtmäßig, ohne die spätere Aufhebung nach Abs 7? Gilt, wenn `regeln` auf § 92b führt. -/
+def beschlagnahmeRechtmaessig (tag : Datum) (f : Datenfall) : Wertung :=
+  Wertung.und f.erforderlich <| Wertung.und f.bestimmteTatsachen <| Wertung.und f.verhaeltnismaessig <| Wertung.und (anordnungGedeckt f.anordnung) (Beschlagnahme.schutzLaesstZu tag f.schutz)
+
+/-- Dazu § 92b Abs 7: Darf die Behörde den Datenträger beschlagnahmen und behalten? Nicht mehr, soweit Aufnahmen oder Kopien den Beweiszweck erfüllen. -/
+def datenbeschlagnahme (tag : Datum) (f : Datenfall) : Wertung := Wertung.und (beschlagnahmeRechtmaessig tag f) (Wertung.nicht f.kopieGenuegt)
 
 /-- Musterfall: das Mobiltelefon eines Beschuldigten, mit schriftlicher Anordnung. -/
-def musterHandy : Datenfall := ⟨.ja, .ja, .schriftlich, .nein, Beschlagnahme.musterFrei⟩
+def musterHandy : Datenfall := ⟨.ja, .ja, .ja, .schriftlich, .nein, Beschlagnahme.musterFrei⟩
 
 /-- **Satz:** Ohne Anordnung ist die Beschlagnahme nur zulässig, wenn auch keine mündliche Anordnung zu erlangen ist und die Daten sonst verloren gingen. -/
 theorem ohne_anordnung_nur_bei_verlust (tag : Datum) (f : Datenfall) (n v : Wertung) (h : f.anordnung = .keine n v) (hz : datenbeschlagnahme tag f = .ja) : n = .ja ∧ v = .ja := by
-  simp only [datenbeschlagnahme, h, anordnungGedeckt] at hz
+  simp only [datenbeschlagnahme, beschlagnahmeRechtmaessig, h, anordnungGedeckt] at hz
   revert hz
-  cases f.erforderlich <;> cases f.bestimmteTatsachen <;> cases n <;> cases v <;> cases f.kopieGenuegt <;> cases Beschlagnahme.schutzLaesstZu tag f.schutz <;> decide
+  cases f.erforderlich <;> cases f.bestimmteTatsachen <;> cases f.verhaeltnismaessig <;> cases n <;> cases v <;> cases f.kopieGenuegt <;> cases Beschlagnahme.schutzLaesstZu tag f.schutz <;> decide
 
 /-- Beispiele zu jeder Voraussetzung. -/
 theorem finstrg_datenbeschlagnahme_beispiele :
     let t : Datum := ⟨2026, 3, 2⟩
-    datenbeschlagnahme t musterHandy = .ja ∧ datenbeschlagnahme t { musterHandy with erforderlich := .nein } = .nein ∧ datenbeschlagnahme t { musterHandy with bestimmteTatsachen := .nein } = .nein ∧ datenbeschlagnahme t { musterHandy with kopieGenuegt := .ja } = .nein ∧
+    datenbeschlagnahme t musterHandy = .ja ∧ datenbeschlagnahme t { musterHandy with erforderlich := .nein } = .nein ∧ datenbeschlagnahme t { musterHandy with bestimmteTatsachen := .nein } = .nein ∧ datenbeschlagnahme t { musterHandy with verhaeltnismaessig := .nein } = .nein ∧ datenbeschlagnahme t { musterHandy with kopieGenuegt := .ja } = .nein ∧ beschlagnahmeRechtmaessig t { musterHandy with kopieGenuegt := .ja } = .ja ∧
     datenbeschlagnahme t { musterHandy with anordnung := .muendlich .ja } = .ja ∧ datenbeschlagnahme t { musterHandy with anordnung := .muendlich .nein } = .nein ∧ datenbeschlagnahme t { musterHandy with anordnung := .keine .ja .ja } = .ja ∧
     datenbeschlagnahme t { musterHandy with anordnung := .keine .ja .nein } = .nein ∧ datenbeschlagnahme t { musterHandy with anordnung := .keine .nein .ja } = .nein ∧ datenbeschlagnahme t { musterHandy with anordnung := .keine .ja .offen } = .offen ∧
     datenbeschlagnahme t { musterHandy with schutz := Beschlagnahme.musterKanzlei } = .nein := by
   decide +kernel
 
-/-- § 92b Abs 5 Satz 2: Dürfen die Organe ohne Anordnung vorläufig auf die Daten zugreifen und sie einsehen? „In diesem Fall“, also immer, wenn sie ohne Anordnung beschlagnahmen dürfen. -/
-def vorlaeufigeEinsicht (f : Datenfall) : Wertung :=
-  match f.anordnung with
-  | .keine n v => Wertung.und n v
-  | _ => .nein
+/-- § 92b Abs 5 Satz 2 und Abs 8: Dürfen die Organe sofort auf die Daten zugreifen und sie einsehen? Mit Anordnung, um in deren Rahmen die Daten zu sichern (Abs 8); ohne Anordnung vorläufig „In diesem Fall“, also immer, wenn sie ohne Anordnung beschlagnahmen dürfen (Abs 5). Beides fällt mit
+    `anordnungGedeckt` zusammen. -/
+def sofortigeEinsicht (f : Datenfall) : Wertung := anordnungGedeckt f.anordnung
 
 /-- **Befund:** Droht der Verlust der Daten, darf die Finanzstrafbehörde ohne Anordnung auch hineinschauen. Die Kriminalpolizei darf im selben Fall (§ 115f Abs 4 Z 1 StPO) nach der Lesart in `StPO.Sicherstellung` nur sicherstellen. -/
 theorem einsicht_weiter_als_stpo :
-    vorlaeufigeEinsicht { musterHandy with anordnung := .keine .ja .ja } = .ja ∧ vorlaeufigeEinsicht { musterHandy with anordnung := .keine .ja .nein } = .nein ∧ vorlaeufigeEinsicht musterHandy = .nein ∧ StPO.Sicherstellung.einsichtVorlaeufig (some .verlustZuBefuerchten) = false := by
+    sofortigeEinsicht { musterHandy with anordnung := .keine .ja .ja } = .ja ∧ sofortigeEinsicht { musterHandy with anordnung := .keine .ja .nein } = .nein ∧ sofortigeEinsicht musterHandy = .ja ∧ StPO.Sicherstellung.einsichtVorlaeufig (some .verlustZuBefuerchten) = false := by
   decide
 
 /-- Was in der Anordnung stehen muss (§ 92b Abs 4 Satz 1). -/
@@ -333,13 +340,13 @@ def alsBeweisVerwertbar (tag : Datum) (f : Datenfall) (nachher : NachBericht) (a
   let nachtrag : Wertung := match f.anordnung, nachher with
     | .keine _ _, .aufhebung | .keine _ _, .offen => .offen
     | _, _ => .ja
-  Wertung.und (datenbeschlagnahme tag f) (Wertung.und nachtrag (Wertung.nicht anderesVerbot))
+  Wertung.und (beschlagnahmeRechtmaessig tag f) (Wertung.und nachtrag (Wertung.nicht anderesVerbot))
 
-/-- Beispiele zur Verwertung: Das Handy, das ohne Anordnung und ohne drohenden Verlust weggenommen wurde, liefert keinen Beweis. -/
+/-- Beispiele zur Verwertung: Dass das Gerät zurückzugeben ist, sobald eine Kopie genügt, nimmt den Daten nichts von ihrem Beweiswert. Das Handy, das ohne Anordnung und ohne drohenden Verlust weggenommen wurde, liefert keinen Beweis. -/
 theorem finstrg_datenbeweis_beispiele :
     let t : Datum := ⟨2026, 3, 2⟩
     alsBeweisVerwertbar t musterHandy .offen .nein = .ja ∧ alsBeweisVerwertbar t { musterHandy with anordnung := .keine .ja .nein } .nachtraeglicheAnordnung .nein = .nein ∧ alsBeweisVerwertbar t { musterHandy with anordnung := .keine .ja .ja } .nachtraeglicheAnordnung .nein = .ja ∧
-    alsBeweisVerwertbar t { musterHandy with anordnung := .keine .ja .ja } .aufhebung .nein = .offen ∧ alsBeweisVerwertbar t { musterHandy with anordnung := .keine .ja .ja } .offen .nein = .offen ∧ alsBeweisVerwertbar t musterHandy .offen .ja = .nein := by
+    alsBeweisVerwertbar t { musterHandy with anordnung := .keine .ja .ja } .aufhebung .nein = .offen ∧ alsBeweisVerwertbar t { musterHandy with anordnung := .keine .ja .ja } .offen .nein = .offen ∧ alsBeweisVerwertbar t musterHandy .offen .ja = .nein ∧ alsBeweisVerwertbar t { musterHandy with kopieGenuegt := .ja } .offen .nein = .ja := by
   decide +kernel
 
 /-! ## Zugriff auf die Sicherung und Kontrolle (§§ 92b Abs 6, 92g, 92h) -/

@@ -37,11 +37,17 @@ Abfragen am 23. Dezember 2026 nach Norm: § 93 (VwGH 82, die jüngsten 25 Dokume
 
 ## Auslegung
 
-* **Personendurchsuchung bei Finanzordnungswidrigkeiten:** Abs 3 verlangt nur, dass die Person „eines Finanzvergehens verdächtig ist“; Finanzordnungswidrigkeiten sind Finanzvergehen (Lesart 1, so das Modell). Lesart 2: Die Ausnahme des Abs 2 gilt nach dem Zweck auch hier. Beispiel: Verdacht einer verspäteten Anmeldung. Eine Entscheidung ist mit den oben genannten Abfragen nicht gefunden.
+* **Personendurchsuchung bei Finanzordnungswidrigkeiten:** Abs 3 verlangt nur, dass die Person „eines Finanzvergehens verdächtig ist“; Finanzordnungswidrigkeiten sind Finanzvergehen (Lesart 1, `personendurchsuchung`). Lesart 2 (`personendurchsuchungEng`): Die Ausnahme des Abs 2 gilt nach dem Zweck auch hier. Beispiel: Verdacht einer verspäteten Anmeldung. Eine Entscheidung ist mit den oben genannten Abfragen nicht gefunden.
 * **Durchsuchung eines Autos oder Gartens:** § 93 Abs 2 nennt sie nicht; ob sie als Hausdurchsuchung gilt, ist `offen`.
 * **24 Stunden für die Kopie:** gerechnet ab dem Beginn der Durchsuchung. Gegenlesart: ab der mündlichen Anordnung; dann endet die Frist früher.
 
+## Zeitlicher Bereich
+
+* `anordnender` und `beschwerdestelle` nennen ihre Grenztage; davor gilt `anordnender` für Tage ab 1. Jänner 1986. Funktionen ohne Tag geben die heutige Fassung wieder.
+
 ## Nicht modelliert
+
+* Beschwerde gegen eine Personendurchsuchung: Abs 7 nennt nur, wer in seinem Hausrecht betroffen ist.
 
 * Schonende Durchführung (§ 94 Abs 1), Beiziehung des Inhabers oder anderer Erwachsener (Abs 3 und 4), Öffnen von Räumen (Abs 5), Ausschluss störender Vertrauenspersonen, die Niederschrift, Hinterlegung bei Abwesenheit.
 * Durchsuchungen nach Zollrecht (§ 97). Was mit Funden geschieht: `Beschlagnahme.Grundlage`.
@@ -141,11 +147,21 @@ structure Personenlage where
   gegenstandWahrscheinlich : Wertung
   /-- Die Person ist eines Finanzvergehens verdächtig. -/
   verdaechtig : Wertung
+  /-- Der Eingriff ist verhältnismäßig. -/
+  verhaeltnismaessig : Wertung
   anordnung : Anordnung
   deriving DecidableEq, Repr
 
-/-- § 93 Abs 1, 3 und 4: Ist die Personendurchsuchung zulässig? Anders als Abs 2 nimmt Abs 3 die Finanzordnungswidrigkeiten nicht aus. -/
-def personendurchsuchung (l : Personenlage) : Wertung := Wertung.und (Wertung.oder l.gegenstandWahrscheinlich l.verdaechtig) (anordnungGedeckt l.anordnung)
+/-- § 93 Abs 1, 3 und 4: Ist die Personendurchsuchung zulässig? Anders als Abs 2 nimmt Abs 3 die Finanzordnungswidrigkeiten nicht aus (Lesart; Gegenlesart `personendurchsuchungEng`). -/
+def personendurchsuchung (l : Personenlage) : Wertung := Wertung.und (Wertung.oder l.gegenstandWahrscheinlich l.verdaechtig) (Wertung.und l.verhaeltnismaessig (anordnungGedeckt l.anordnung))
+
+/-- Gegenlesart: Die Ausnahme des Abs 2 gilt auch für die Personendurchsuchung. -/
+def personendurchsuchungEng (nurOrdnungswidrigkeit : Bool) (l : Personenlage) : Wertung := if nurOrdnungswidrigkeit then .nein else personendurchsuchung l
+
+/-- Wo sich die Lesarten trennen: beim Verdacht einer bloßen Finanzordnungswidrigkeit. -/
+theorem personendurchsuchung_lesarten :
+    personendurchsuchung ⟨.nein, .ja, .ja, .schriftlich⟩ = .ja ∧ personendurchsuchungEng true ⟨.nein, .ja, .ja, .schriftlich⟩ = .nein ∧ personendurchsuchungEng false ⟨.nein, .ja, .ja, .schriftlich⟩ = .ja := by
+  decide
 
 /-- Wo und durch wen durchsucht wird (§ 95). -/
 structure Durchfuehrung where
@@ -164,8 +180,8 @@ def durchfuehrungKorrekt (d : Durchfuehrung) : Bool := d.nurGleichesGeschlecht &
 
 /-- Beispiele zur Personendurchsuchung. -/
 theorem finstrg_personendurchsuchung_beispiele :
-    personendurchsuchung ⟨.ja, .nein, .schriftlich⟩ = .ja ∧ personendurchsuchung ⟨.nein, .ja, .schriftlich⟩ = .ja ∧ personendurchsuchung ⟨.nein, .nein, .schriftlich⟩ = .nein ∧ personendurchsuchung ⟨.nein, .ja, .keine .nein⟩ = .nein ∧ personendurchsuchung ⟨.offen, .nein, .schriftlich⟩ = .offen ∧
-    durchfuehrungKorrekt ⟨false, false, false, true⟩ = true ∧ durchfuehrungKorrekt ⟨true, false, false, true⟩ = false ∧ durchfuehrungKorrekt ⟨true, false, true, true⟩ = true ∧ durchfuehrungKorrekt ⟨false, true, false, true⟩ = false ∧ durchfuehrungKorrekt ⟨false, false, true, false⟩ = false := by
+    personendurchsuchung ⟨.ja, .nein, .ja, .schriftlich⟩ = .ja ∧ personendurchsuchung ⟨.nein, .ja, .ja, .schriftlich⟩ = .ja ∧ personendurchsuchung ⟨.nein, .nein, .ja, .schriftlich⟩ = .nein ∧ personendurchsuchung ⟨.nein, .ja, .ja, .keine .nein⟩ = .nein ∧ personendurchsuchung ⟨.offen, .nein, .ja, .schriftlich⟩ = .offen ∧
+    durchfuehrungKorrekt ⟨false, false, false, true⟩ = true ∧ durchfuehrungKorrekt ⟨true, false, false, true⟩ = false ∧ durchfuehrungKorrekt ⟨true, false, true, true⟩ = true ∧ durchfuehrungKorrekt ⟨false, true, false, true⟩ = false ∧ durchfuehrungKorrekt ⟨false, false, true, false⟩ = false ∧ personendurchsuchung ⟨.nein, .ja, .nein, .schriftlich⟩ = .nein := by
   decide
 
 /-! ## Rechte während der Durchsuchung (§§ 93 Abs 1, 5 und 6, 94) -/
@@ -186,26 +202,24 @@ theorem finstrg_durchsuchung_fristen :
 structure Vertrauenslage where
   /-- Der Betroffene (in seiner Abwesenheit der Wohnungsinhaber oder ein Wohnungsgenosse) verlangt es. -/
   verlangt : Bool
-  /-- Wie viele Personen er namhaft macht. -/
-  anzahl : Nat
-  /-- Eine von ihnen ist derselben oder einer damit zusammenhängenden Straftat verdächtig. -/
-  eineVerdaechtig : Bool
+  /-- Wie viele Personen er namhaft macht, die nicht selbst derselben oder einer damit zusammenhängenden Straftat verdächtig sind. Verdächtige zählen nicht. -/
+  unverdaechtige : Nat
   deriving DecidableEq, Repr
 
-/-- § 93 Abs 5: Sind alle namhaft gemachten Personen zuzuziehen? Höchstens zwei, und keine, die selbst verdächtig ist. -/
-def alleZuzuziehen (v : Vertrauenslage) : Bool := v.verlangt && decide (1 ≤ v.anzahl) && decide (v.anzahl ≤ 2) && !v.eineVerdaechtig
+/-- § 93 Abs 5: Wie viele der namhaft gemachten Personen sind zuzuziehen? „bis zu zwei“: Wer drei nennt, bekommt zwei. -/
+def zuzuziehen (v : Vertrauenslage) : Nat := if v.verlangt then min 2 v.unverdaechtige else 0
 
 /-- § 93 Abs 5: Muss mit der Durchsuchung bis zum Eintreffen der Vertrauenspersonen gewartet werden? Nicht, wenn die Amtshandlung dadurch unangemessen verzögert oder ihr Erfolg gefährdet wird. -/
 def aufVertrauenspersonWarten (v : Vertrauenslage) (unangemesseneVerzoegerung erfolgGefaehrdet : Wertung) : Wertung :=
-  Wertung.und (Wertung.ofBool (alleZuzuziehen v)) (Wertung.und (Wertung.nicht unangemesseneVerzoegerung) (Wertung.nicht erfolgGefaehrdet))
+  Wertung.und (Wertung.ofBool (decide (0 < zuzuziehen v))) (Wertung.und (Wertung.nicht unangemesseneVerzoegerung) (Wertung.nicht erfolgGefaehrdet))
 
 /-- § 94 Abs 2, § 95 letzter Satz: Muss der Betroffene vorher Gelegenheit bekommen, das Gesuchte herauszugeben? Davon „kann abgesehen werden, wenn Gefahr im Verzug ist“. -/
 def gelegenheitZurHerausgabe (gefahrImVerzug : Wertung) : Wertung := Wertung.nicht gefahrImVerzug
 
 /-- Beispiele zu Vertrauenspersonen und Herausgabe. -/
 theorem finstrg_vertrauensperson_beispiele :
-    alleZuzuziehen ⟨true, 1, false⟩ = true ∧ alleZuzuziehen ⟨true, 2, false⟩ = true ∧ alleZuzuziehen ⟨true, 3, false⟩ = false ∧ alleZuzuziehen ⟨true, 0, false⟩ = false ∧ alleZuzuziehen ⟨false, 1, false⟩ = false ∧ alleZuzuziehen ⟨true, 1, true⟩ = false ∧
-    aufVertrauenspersonWarten ⟨true, 1, false⟩ .nein .nein = .ja ∧ aufVertrauenspersonWarten ⟨true, 1, false⟩ .ja .nein = .nein ∧ aufVertrauenspersonWarten ⟨true, 1, false⟩ .nein .ja = .nein ∧ aufVertrauenspersonWarten ⟨true, 1, true⟩ .nein .nein = .nein ∧
+    zuzuziehen ⟨true, 1⟩ = 1 ∧ zuzuziehen ⟨true, 2⟩ = 2 ∧ zuzuziehen ⟨true, 3⟩ = 2 ∧ zuzuziehen ⟨true, 0⟩ = 0 ∧ zuzuziehen ⟨false, 1⟩ = 0 ∧
+    aufVertrauenspersonWarten ⟨true, 1⟩ .nein .nein = .ja ∧ aufVertrauenspersonWarten ⟨true, 3⟩ .nein .nein = .ja ∧ aufVertrauenspersonWarten ⟨true, 1⟩ .ja .nein = .nein ∧ aufVertrauenspersonWarten ⟨true, 1⟩ .nein .ja = .nein ∧ aufVertrauenspersonWarten ⟨true, 0⟩ .nein .nein = .nein ∧
     gelegenheitZurHerausgabe .nein = .ja ∧ gelegenheitZurHerausgabe .ja = .nein := by
   decide
 

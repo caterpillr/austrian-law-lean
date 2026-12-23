@@ -53,6 +53,11 @@ Abfragen am 23. Dezember 2026 nach Norm: § 89 (VwGH 217, die jüngsten 25 Dokum
 
 * **Verteidigungsunterlagen beim Beschuldigten:** Abs 4 beginnt mit „In den Fällen des Abs. 3 lit. b“. Lesart 1: Der Verweis schließt nur den Fall aus, dass der Verteidiger selbst verdächtig ist (`verteidigungsschutz`, nach dem Zweck in den Materialien). Lesart 2: Geschützt sind nur Bücher, Belege und Tatgegenstände (`verteidigungsschutzEng`). Beispiel: der Brief an die Verteidigerin, der beim Beschuldigten liegt. Lesart 1 schützt ihn, Lesart 2 nicht (`verteidigungsschutz_lesarten`). Eine Entscheidung zur Fassung seit 2016 ist nicht gefunden.
 * **Verschlossener Brief bei der Post:** Abs 9 geht als besondere Regel dem Abs 8 vor. Gegenlesart: Beide gelten nebeneinander; dann dürfte ein Brief bei bloßem Schmuggelverdacht ohne Hausdurchsuchung oder Festnahme nicht beschlagnahmt werden, ein Paket schon.
+* **Abwesenheit bei der Beschlagnahme (Abs 5):** „oder ist er bei der Beschlagnahme nicht anwesend“ kann nur den Verschwiegenen meinen (so `zuVersiegeln`, wie vor 2018) oder seit 2018 auch den Beschuldigten. Beispiel: Beschlagnahme in der Wohnung, der Beschuldigte ist auf Reisen. Nach der ersten Lesart wird nicht versiegelt, nach der zweiten schon.
+
+## Zeitlicher Bereich
+
+* Funktionen mit Tag sind für Tage ab 1. Jänner 2008 geprüft, Funktionen ohne Tag geben die heutige Fassung wieder.
 
 ## Nicht modelliert
 
@@ -296,9 +301,10 @@ structure Einwand where
   verschwiegenerAnwesend : Bool
   deriving DecidableEq, Repr
 
-/-- § 89 Abs 5: Müssen die Organe den Gegenstand „ohne weitere Untersuchung unter Siegel“ nehmen und dem Vorsitzenden eines Spruchsenates vorlegen? Die Abwesenheit zählt nur, wenn der Gegenstand bei einem Verschwiegenen liegt. Der Einwand des Beschuldigten zählt seit 15. August 2018. -/
-def zuVersiegeln (tag : Datum) (s : Schutzlage) (e : Einwand) : Bool :=
-  (s.beimVerschwiegenen || s.fuerVerteidigung) && (e.vomVerschwiegenen || (e.vomBeschuldigten && seit .milderung2018 tag) || (s.beimVerschwiegenen && !e.verschwiegenerAnwesend))
+/-- § 89 Abs 5: Müssen die Organe den Gegenstand „ohne weitere Untersuchung unter Siegel“ nehmen und dem Vorsitzenden eines Spruchsenates vorlegen? Es genügt, dass der Einwand erhoben wird; ob er stimmt, entscheidet erst der Vorsitzende. `beimVerschwiegenen`: Der Gegenstand liegt bei einem zur
+    Verschwiegenheit Verpflichteten; nur dann zählt dessen Abwesenheit. Der Einwand des Beschuldigten zählt seit 15. August 2018. -/
+def zuVersiegeln (tag : Datum) (beimVerschwiegenen : Bool) (e : Einwand) : Bool :=
+  e.vomVerschwiegenen || (e.vomBeschuldigten && seit .milderung2018 tag) || (beimVerschwiegenen && !e.verschwiegenerAnwesend)
 
 /-- Musterfall: Die Steuerberaterin ist da und niemand widerspricht. -/
 def ohneEinwand : Einwand := ⟨false, false, true⟩
@@ -306,10 +312,9 @@ def ohneEinwand : Einwand := ⟨false, false, true⟩
 /-- Beispiele zur Versiegelung und Grenztag 15. August 2018. -/
 theorem finstrg_versiegelung_beispiele :
     let t : Datum := ⟨2026, 3, 2⟩
-    zuVersiegeln t musterKanzlei ohneEinwand = false ∧ zuVersiegeln t musterKanzlei { ohneEinwand with vomVerschwiegenen := true } = true ∧ zuVersiegeln t musterKanzlei { ohneEinwand with verschwiegenerAnwesend := false } = true ∧
-    zuVersiegeln t { musterFrei with fuerVerteidigung := true } { ohneEinwand with vomBeschuldigten := true } = true ∧ zuVersiegeln t { musterFrei with fuerVerteidigung := true } { ohneEinwand with verschwiegenerAnwesend := false } = false ∧
-    zuVersiegeln t musterFrei { ohneEinwand with vomBeschuldigten := true } = false ∧
-    zuVersiegeln ⟨2018, 8, 15⟩ musterKanzlei { ohneEinwand with vomBeschuldigten := true } = true ∧ zuVersiegeln ⟨2018, 8, 14⟩ musterKanzlei { ohneEinwand with vomBeschuldigten := true } = false := by
+    zuVersiegeln t true ohneEinwand = false ∧ zuVersiegeln t true { ohneEinwand with vomVerschwiegenen := true } = true ∧ zuVersiegeln t true { ohneEinwand with verschwiegenerAnwesend := false } = true ∧
+    zuVersiegeln t false { ohneEinwand with vomBeschuldigten := true } = true ∧ zuVersiegeln t false { ohneEinwand with verschwiegenerAnwesend := false } = false ∧ zuVersiegeln t false ohneEinwand = false ∧
+    zuVersiegeln ⟨2018, 8, 15⟩ true { ohneEinwand with vomBeschuldigten := true } = true ∧ zuVersiegeln ⟨2018, 8, 14⟩ true { ohneEinwand with vomBeschuldigten := true } = false := by
   decide +kernel
 
 /-! ## Freigabe, Verwertung, Rückgabe, Einsicht (§ 89 Abs 7, §§ 90 bis 92) -/
