@@ -1,28 +1,33 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Oö. Aufzugsgesetz 1998: Zeitabstände der regelmäßigen Überprüfung (§ 8 Abs 1)
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Oberösterreichisches Landesrecht, Fassung vom 23. Dezember 2026 (Gesetzesnummer 10000612, „Oö. Aufzugsgesetz 1998“, StF LGBl. Nr. 69/1998). Die Dokumentnummer (NOR) ist noch nicht ermittelt (CC BY 4.0).
+Fassung: RIS, Oberösterreichisches Landesrecht, Fassung vom 23. Dezember 2026 (Gesetzesnummer 10000612, „Oö. Aufzugsgesetz 1998“, StF LGBl. Nr. 69/1998). § 8 (`LOO12009080`), Fassung gültig ab 1. Jänner 1999, CC BY 4.0.
 
 Zitat (wörtlich, gekürzt):
 * **§ 8 Abs 1** (Oö. Aufzugsgesetz 1998, Satz 3 und 4): „Die Zeitabstände zwischen den einzelnen Überprüfungen und deren Umfang kann die Landesregierung unter Berücksichtigung der technischen Anforderungen gemäß § 3 durch Verordnung näher regeln. Die Behörde kann im Einzelfall Überprüfungen in kürzeren Zeiträumen anordnen, wenn dies aus Sicherheitsgründen erforderlich ist.“
 
 ## Annahmen und Lesarten
 
-1. **Frist als Eingabe.** Der Zeitabstand steht nicht im Gesetz. Das Modell nimmt die Frist in Monaten als Eingabe (Verordnungsfrist) und
-   gibt ohne sie kein Ergebnis. Ein Ergebnis `some true` oder `some false` entsteht nur mit dieser Eingabe.
-2. **Keine Toleranz gelesen.** Ob eine Überschreitung der Frist möglich ist, steht im Gesetz nicht; die Verordnung ist nicht gelesen.
-   Das Modell rechnet deshalb ohne Toleranz.
+1. **Frist als Eingabe.** Der Zeitabstand steht nicht im Gesetz. Das Modell nimmt als Eingabe die längste Frist in Monaten, die
+   die Verordnung erlaubt (samt einer etwa zulässigen Überschreitung). Ohne diese Eingabe ist das Ergebnis „offen“.
+2. **Ende an einem freien Tag.** Ob das Ende auf einen freien Tag rückt, ordnet der Text nicht an (offene Lesart,
+   `Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`): „ja“ bis zum rechnerischen Ende, „nein“ erst nach dem
+   verschobenen Ende (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember), dazwischen „offen“.
+3. **Kürzere Zeiträume.** Ordnet die Behörde im Einzelfall kürzere Zeiträume an (§ 8 Abs 1 letzter Satz), gilt der kürzere
+   (Eingabe `anordnungMonate`). Ohne Verordnungsfrist trägt die Anordnung allein ebenfalls ein Ergebnis.
+4. **Anwendungsbereich.** Die Anlage fällt unter § 1 (nicht unter die Ausnahmen des § 1 Abs 2, etwa Betriebsstätten unter
+   gewerblichem Betriebsanlagenrecht oder Treppenschrägaufzüge in Kleinhausbauten bis 0,15 m/s). Für Fahrtreppen und
+   Fahrsteige gilt § 8 sinngemäß (§ 17).
 
 ## Geltungsbeginn
 
-Die Fassung vom 23. Dezember 2026 ist die geltende (StF LGBl. Nr. 69/1998). Das Gesetz tritt mit 1. Jänner 1999 in Kraft
-(Schlussbestimmung, Z. 277 des RIS-Textes). Aufzüge, deren Einbau vor dem Inkrafttreten bewilligt oder angezeigt wurde, müssen
-den rechtskräftigen Bewilligungen oder der Anzeige entsprechen; nachträgliche Vorschreibungen sind nur zulässig, wenn sie zur
-Abwehr von Gefahren nötig sind (Z. 257). Ob die Zeitabstände der Verordnung für solche Altanlagen gelten, ist nicht gelesen (offen).
+§ 8 gilt in der gelesenen Fassung seit dem Inkrafttreten des Gesetzes am 1. Jänner 1999 (§ 19 Abs 1); davor ist das Ergebnis
+„offen“. § 16 Abs 1 lässt für früher bewilligte Aufzüge die Bewilligung gelten und nennt keine Prüfabstände; § 16 Abs 3 führt
+die bisherigen Prüfer weiter.
 
 ## Rechtsprechung
 
@@ -36,48 +41,56 @@ Das Gesetz selbst nennt keinen Zeitabstand. Ob und welche Verordnung der Landesr
 ## Nicht modelliert
 
 * § 8 Abs 2 bis 4 (Anzeige des Aufzugsprüfers, Befund, Mängelfrist), § 9 (außerordentliche Überprüfung), § 5 Abs 1 (Erledigung einer Anzeige binnen längstens acht Wochen ab Einlangen; nicht als Fristrechnung modelliert, das Fristende nach § 33 AVG wäre ein eigener Parameter).
-* § 8 Abs 1 Satz 4 (die Behörde kann im Einzelfall kürzere Zeiträume anordnen): keine Eingabe des Modells; offen.
-* Übergangsbestimmungen (Z. 70 und Z. 256 des RIS-Textes) und Inkrafttreten (Z. 277 ff.): nicht geprüft.
+* Übergangsbestimmungen (§ 16) und die Sperre bei unterbliebener Überprüfung (§ 10 Abs 4).
 * Verwaltungsstrafen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 8 Abs 1 Oö. Aufzugsgesetz 1998 (Verordnungsvorbehalt) | `rechtzeitigNachVerordnung`, `ohne_eingabe_kein_ja`
+-- Modultabelle: § 8 Abs 1 Oö. Aufzugsgesetz 1998 (Verordnungsvorbehalt) | `rechtzeitig`, `anordnung_nur_strenger`
 
 namespace AustrianLawLean.OoeAufzG.Pruefung
 
-/-- Rechtzeitigkeit nach einer Verordnungsfrist in Monaten. `none` (keine Verordnungsfrist als Eingabe): nicht geregelt,
-    also weder rechtzeitig noch verspätet. -/
-def rechtzeitigNachVerordnung (verordnungsMonate : Option Nat) (faelligkeit tag : Grundlagen.Datum) : Option Bool :=
-  match verordnungsMonate with
-  | none => none
-  | some n => some (tag.le (faelligkeit.plusMonate n))
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende
 
-/-- Inkrafttreten des Gesetzes (Oö. Aufzugsgesetz 1998 (Inkrafttreten 1. Jänner 1999), Schlussbestimmung im Geltungsbeginn). Für Fälligkeiten davor gibt das Gesetz kein Urteil. -/
-def inkrafttreten : Grundlagen.Datum := ⟨1999, 1, 1⟩
+/-- Inkrafttreten (§ 19 Abs 1). -/
+def inkrafttreten : Datum := ⟨1999, 1, 1⟩
 
-/-- Wie `rechtzeitigNachVerordnung`, aber nur für Fälligkeiten ab dem Inkrafttreten; davor `none` (nicht geregelt). -/
-def rechtzeitigAbInkraft (verordnungsMonate : Option Nat) (faelligkeit tag : Grundlagen.Datum) : Option Bool :=
-  if faelligkeit.lt inkrafttreten then none else rechtzeitigNachVerordnung verordnungsMonate faelligkeit tag
+/-- Die maßgebliche Frist in Monaten: die Verordnungsfrist, oder die kürzere im Einzelfall angeordnete (§ 8 Abs 1 Satz 3
+    und 4). `none`: weder das eine noch das andere ist angegeben. -/
+def frist : Option Nat → Option Nat → Option Nat
+  | some v, some a => some (min v a)
+  | some v, none => some v
+  | none, a => a
 
-/-! ## Beispiele und Sätze -/
+/-- Ist eine Überprüfung am Tag `tag` rechtzeitig, wenn die Frist am Tag `beginn` zu laufen begann? `offen` ohne Frist, vor dem
+    Inkrafttreten und zwischen rechnerischem und verschobenem Ende. -/
+def rechtzeitig (verordnungsMonate anordnungMonate : Option Nat) (beginn tag : Datum) : Wertung :=
+  if beginn.lt inkrafttreten then .offen
+  else match frist verordnungsMonate anordnungMonate with
+    | none => .offen
+    | some m => rechtzeitigMitOderOhneVerschiebung (beginn.plusMonate m) tag
 
-/-- Ohne Verordnungsfrist ergibt sich kein Urteil („nicht geregelt“ ist nicht „rechtzeitig“). -/
-example : rechtzeitigNachVerordnung none ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ = none := by decide
+/-! ## Sätze und Beispiele -/
 
-/-- Mit einer Eingabe von 12 Monaten: am Stichtag rechtzeitig, am Tag danach nicht (ohne Toleranz). -/
-example : rechtzeitigNachVerordnung (some 12) ⟨2026, 1, 15⟩ ⟨2027, 1, 15⟩ = some true := by decide
-example : rechtzeitigNachVerordnung (some 12) ⟨2026, 1, 15⟩ ⟨2027, 1, 16⟩ = some false := by decide
+/-- Eine Anordnung verlängert die Frist nie. -/
+theorem anordnung_nur_strenger (v a : Nat) : ∃ m, frist (some v) (some a) = some m ∧ m ≤ v ∧ m ≤ a :=
+  ⟨min v a, rfl, Nat.min_le_left v a, Nat.min_le_right v a⟩
 
-/-- Nicht-Leerheit: Ohne Eingabe gibt es nie „rechtzeitig“. -/
-theorem ohne_eingabe_kein_ja (f t : Grundlagen.Datum) : rechtzeitigNachVerordnung none f t ≠ some true := by
-  intro h
-  cases h
+example : ∃ m, frist (some 12) (some 6) = some m ∧ m ≤ 12 ∧ m ≤ 6 := anordnung_nur_strenger 12 6
 
-/-- Vor dem Inkrafttreten kein Urteil, auch bei einer Eingabe. -/
-example : rechtzeitigAbInkraft (some 12) ⟨1998, 12, 31⟩ ⟨1999, 12, 31⟩ = none := by decide
+/-- Ohne Frist kein Urteil. -/
+example : rechtzeitig none none ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ = .offen := by decide +kernel
 
-/-- Ab dem Inkrafttreten gilt die Eingabe (am gleichen Tag des Folgejahres noch rechtzeitig). -/
-example : rechtzeitigAbInkraft (some 12) inkrafttreten ⟨2000, 1, 1⟩ = some true := by decide
+/-- Mit 12 Monaten: am 15. Jänner 2027 (Freitag) rechtzeitig, am 16. Jänner nicht. -/
+example : rechtzeitig (some 12) none ⟨2026, 1, 15⟩ ⟨2027, 1, 15⟩ = .ja := by decide +kernel
+example : rechtzeitig (some 12) none ⟨2026, 1, 15⟩ ⟨2027, 1, 16⟩ = .nein := by decide +kernel
+
+/-- Eine Anordnung von 6 Monaten geht vor: am selben Tag zu spät. -/
+example : rechtzeitig (some 12) (some 6) ⟨2026, 1, 15⟩ ⟨2027, 1, 15⟩ = .nein := by decide +kernel
+
+/-- Vor dem Inkrafttreten kein Urteil. -/
+example : rechtzeitig (some 12) none ⟨1998, 12, 31⟩ ⟨1999, 1, 31⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.OoeAufzG.Pruefung

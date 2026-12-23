@@ -1,45 +1,62 @@
 import AustrianLawLean.WrAufzG.Pruefung
 import AustrianLawLean.KtnAG.Pruefung
 import AustrianLawLean.OoeAufzG.Pruefung
+import AustrianLawLean.NOeAufzO.Pruefung
+import AustrianLawLean.TirAufzHG.Pruefung
 
 /-!
 # Fragen: Aufzüge und Hebeanlagen der Länder
 
-Beispielfragen an die Module der Aufzugsgesetze (Wien, Kärnten, Oberösterreich; Niederösterreich ist hier nicht
-vertreten, siehe Dateikopf der Module). Die Antworten gelten im Modell (siehe Dateikopf der Module). Keine Rechtsauskunft. Siehe README.
+Beispielfragen an die Module der Aufzugsgesetze von Wien, Kärnten, Tirol, Oberösterreich und Niederösterreich. Die Antworten
+gelten im Modell (siehe Dateikopf der Module) für die dort genannte Fassung. Keine Rechtsauskunft. Siehe README.
 -/
 
 namespace AustrianLawLean.Fragen.Aufzuege
 
+open AustrianLawLean.Grundlagen.Wertung
+
 /-! ## Aufzüge: Prüfpflicht und Prüffristen -/
 
 open AustrianLawLean.WrAufzG.Pruefung in
-/-- **Frage:** In Wien hängt der Fahrkorb meines Personenaufzugs an einem einzigen Tragmittel, und er steht nicht innerhalb einer
-    Nutzungseinheit. Muss er alle sechs Monate überprüft werden?
-    **Antwort:** Ja, nach § 11 Abs 2 des Wiener Aufzugsgesetzes 2006 beträgt der Abstand sechs Monate; für Aufzüge innerhalb einer
-    Nutzungseinheit ist die Zuordnung offen. -/
+/-- **Frage:** In Wien hängt der Fahrkorb meines Personenaufzugs an einem einzigen Tragmittel, und der Aufzug liegt nicht
+    innerhalb einer Nutzungseinheit. Muss er alle sechs Monate überprüft werden (Stichtag 2026)?
+    **Antwort:** Ja, nach § 11 Abs 2 des Wiener Aufzugsgesetzes 2006 beträgt der Abstand sechs Monate. -/
 theorem frage_wien_tragmittel_sechs_monate :
-    intervall .personenMitEinemTragmittel = some 6 := by decide
+    intervall ⟨2026, 1, 15⟩ .personenMitEinemTragmittel false = some 6 := by decide
 
 open AustrianLawLean.WrAufzG.Pruefung in
-/-- **Frage:** Der Stichtag für die Überprüfung meines Wiener Aufzugs war der 15. Jänner 2026. Die Überprüfung fand am
-    16. April 2026 statt, also drei Monate und einen Tag später. Ist sie noch rechtzeitig?
-    **Antwort:** Nein, die Frist darf nur um höchstens drei Monate überschritten werden; am 15. April 2026 wäre sie noch rechtzeitig gewesen. -/
+/-- **Frage:** Der Stichtag für die Überprüfung meines Wiener Aufzugs war der 15. Jänner 2026. Ist eine Überprüfung am
+    16. April 2026 noch rechtzeitig?
+    **Antwort:** Nein, die Frist darf um höchstens drei Monate überschritten werden; am 15. April 2026, einem Mittwoch, wäre sie
+    noch rechtzeitig gewesen. -/
 theorem frage_wien_drei_monate_und_ein_tag :
-    rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = false := by decide
+    rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = .nein := by decide +kernel
 
 open AustrianLawLean.KtnAG.Pruefung in
-/-- **Frage:** In Kärnten habe ich einen Kleingüteraufzug mit 90 kg Nutzmasse. Wie oft muss er überprüft werden?
-    **Antwort:** Ja, nach § 8 Abs 3 des Kärntner Aufzugsgesetzes zumindest alle drei Jahre (36 Monate), weil die Nutzmasse höchstens
-    100 kg beträgt. -/
+/-- **Frage:** Ein Kleingüteraufzug in Kärnten hat 90 kg Nutzmasse. Genügt eine Überprüfung alle drei Jahre (Stichtag 2026)?
+    **Antwort:** Ja, nach § 8 Abs 3 des Kärntner Aufzugsgesetzes ist er zumindest alle drei Jahre (36 Monate) zu überprüfen,
+    weil die Nutzmasse höchstens 100 kg beträgt. -/
 theorem frage_kaernten_kleingueter_drei_jahre :
-    intervall .kleinGueterBis100kg = 36 := by decide
+    intervall ⟨2026, 1, 15⟩ .kleinGueterBis100kg = some 36 := by decide
+
+/-- **Frage:** Darf ein Güteraufzug (kein Kleingüteraufzug) in Wien seltener überprüft werden als in Tirol?
+    **Antwort:** Ja. Wien verlangt die Überprüfung alle 24 Monate (§ 11 Abs 2), Tirol zumindest einmal jährlich (§ 10 Abs 3). -/
+theorem frage_gueteraufzug_wien_tirol :
+    WrAufzG.Pruefung.intervall ⟨2027, 1, 15⟩ .gueterUndHubtisch false = some 24 ∧
+      TirAufzHG.Pruefung.intervall ⟨2027, 1, 15⟩ .aufzugOderHebeeinrichtung = some 12 := by decide
 
 open AustrianLawLean.OoeAufzG.Pruefung in
-/-- **Frage:** Wie oft muss mein Aufzug in Oberösterreich überprüft werden?
-    **Antwort:** Offen. Das Oö. Aufzugsgesetz 1998 nennt in § 8 Abs 1 keine Zeitabstände. Die Landesregierung kann sie durch
-    Verordnung regeln, und diese Verordnung ist im Modell nicht enthalten. Ohne sie gibt es kein Ergebnis. -/
+/-- **Frage:** Ist in Oberösterreich eine Überprüfung ein Jahr nach der letzten noch rechtzeitig?
+    **Antwort:** Offen. Das Oö. Aufzugsgesetz 1998 nennt in § 8 Abs 1 keine Zeitabstände; die Landesregierung kann sie durch
+    Verordnung regeln, und diese Verordnung ist im Modell nicht enthalten. -/
 theorem frage_ooe_ohne_verordnung_offen :
-    rechtzeitigNachVerordnung none ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ = none := by decide
+    rechtzeitig none none ⟨2026, 1, 15⟩ ⟨2027, 1, 15⟩ = .offen := by decide +kernel
+
+open AustrianLawLean.NOeAufzO.Pruefung in
+/-- **Frage:** Steht in der NÖ Aufzugsordnung 2016 selbst, ob eine Überprüfung ein Jahr nach der letzten rechtzeitig ist?
+    **Antwort:** Nein. § 7 Abs 1 lässt die Zeitabstände von der Landesregierung durch Verordnung festlegen; ohne sie bleibt die
+    Rechtzeitigkeit im Modell offen. -/
+theorem frage_noe_ohne_verordnung_offen :
+    rechtzeitig none ⟨2026, 1, 15⟩ ⟨2027, 1, 15⟩ = .offen := by decide +kernel
 
 end AustrianLawLean.Fragen.Aufzuege

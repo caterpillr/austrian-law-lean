@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Wiener Aufzugsgesetz 2006: regelmäßige Überprüfung, Prüfintervalle und Toleranz (§ 11 Abs 2)
@@ -6,8 +6,8 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Wiener Landesrecht, Fassung vom 23. Dezember 2026 (Gesetzesnummer 20000022, „Wiener Aufzugsgesetz 2006“,
-StF LGBl. Nr. 68/2006; Änderungen u. a. LGBl. 34/2009, 35/2013, 17/2016, 71/2018, 28/2023). Die Dokumentnummer (NOR) ist
-noch nicht ermittelt: die Landesrecht-Seite nennt nur die Gesetzesnummer (CC BY 4.0).
+StF LGBl. Nr. 68/2006; Änderungen u. a. LGBl. 34/2009, 35/2013, 17/2016, 71/2018, 28/2023). § 11 (`LWI40016315`), Fassung gültig ab
+14. November 2023 (LGBl. Nr. 28/2023), CC BY 4.0.
 
 Zitat (wörtlich, vollständige Aufzählung):
 * **§ 11 Abs 2** (Wiener Aufzugsgesetz 2006): „Personenaufzüge, deren Fahrkörbe nur an einem Tragmittel hängen, sind in
@@ -23,21 +23,25 @@ Zitat (wörtlich, vollständige Aufzählung):
    Überprüfung (Z. 823 des RIS-Textes); für neue Anlagen kommt er aus der Abnahmeprüfung (nicht gelesen). Das Modell führt den Stichtag als Eingabe `faelligkeit`.
 2. **Lesart Toleranz.** Die Frist darf um höchstens 3 Monate überschritten werden: eine Überprüfung ist rechtzeitig, wenn sie
    am Stichtag oder spätestens an dem Tag, der drei Monate danach kalendarisch entspricht (`Datum.plusMonate`, Klemmregel:
-   31. August + 3 Monate = 30. November), stattfindet. Ob der Tag selbst ein Feiertag oder Wochenende ist, ist hier nicht
-   berücksichtigt (keine Verschiebungsregel im Modell; Fristende nach § 33 AVG wäre ein eigener Parameter).
+   31. August + 3 Monate = 30. November), stattfindet. Ob das Ende auf einen freien Tag rückt, ordnet der Text nicht an (offene Lesart,
+   `Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`): „ja“ bis zum rechnerischen Ende, „nein“ erst nach dem
+   verschobenen Ende (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember), dazwischen „offen“.
 3. **Lesart Nutzungseinheit.** Die Aufzählung nennt „Aufzüge innerhalb einer Nutzungseinheit“ in der 24-Monats-Gruppe, ohne
-   Bezug zur Person der Beförderung. Ein Personenaufzug in einer Nutzungseinheit fällt sowohl unter die 6- und 12-Monats-Gruppe als
-   auch unter die 24-Monats-Gruppe. Das Modell lässt diesen Fall offen (`none`), statt eine der beiden Lesarten zu wählen.
+   Ausnahme für Personen- oder Kleingüteraufzüge. Ein solcher Aufzug innerhalb einer Nutzungseinheit fällt zugleich unter zwei
+   Gruppen (6, 12 oder 36 Monate und 24 Monate): das Modell lässt das offen (`none`). Für Güteraufzüge und Hubtische sind es
+   in beiden Gruppen 24 Monate.
 4. **Einordnung der Anlage.** Welche Gruppe zutrifft, ist eine Tatfrage (Bauart, Tragmittel, Nutzmasse, Nutzungseinheit). Das
    Modell nimmt die Gruppe als Eingabe und prüft nicht, ob die Anlage ein Kleingüteraufzug ist (Begriff in § 2 nicht gelesen).
+5. **Anwendungsbereich.** Die Anlage fällt unter § 1 Abs 1 (kraftschlüssige Verbindung mit dem Bauwerk; keine bundes- oder
+   andere landesgesetzliche Regelung). Das ist vorausgesetzt.
 
 ## Geltungsbeginn
 
-Die Fassung vom 23. Dezember 2026 ist die geltende. Das Gesetz tritt drei Monate nach der Kundmachung der Stammfassung
-(LGBl. Nr. 68/2006) in Kraft (§ 23 Inkrafttreten, Z. 895 des RIS-Textes); das Kundmachungsdatum ist nicht gelesen (offen).
-Die Übergangsbestimmungen (ab Z. 807 des RIS-Textes, zur Novelle LGBl. Nr. 28/2023 ab Z. 932) betreffen anhängige Verfahren,
-Treppenschrägaufzüge und in § 21 Abs 6 den Stichtag bestehender Aufzüge (Letzte Überprüfung); § 11 Abs 2 selbst bleibt unverändert gelesen. Ob § 11 Abs 2 in früheren Fassungen (Novellen 2009, 2013, 2016, 2018, 2023) anders
-lautete, ist nicht geprüft (offen): die Aussagen gelten nur für die geltende Fassung.
+§ 11 gilt in der gelesenen Fassung ab 14. November 2023 (LGBl. Nr. 28/2023); die Fassung davor (1. Jänner 2014 bis
+13. November 2023) ist nicht gelesen. Für einen Stichtag vor dem 14. November 2023 gibt das Modell daher kein Urteil.
+Das Stammgesetz tritt drei Monate nach seiner Kundmachung in Kraft (§ 23). Die Übergangsbestimmungen zur Novelle
+LGBl. Nr. 28/2023 (§ 26) nennen anhängige Verfahren und Anforderungen an Treppenschrägaufzüge und bestimmte
+Personenaufzüge, nicht § 11. § 21 Abs 6 bestimmt für bestehende Aufzüge den Stichtag nach der letzten Überprüfung.
 
 ## Rechtsprechung
 
@@ -48,26 +52,29 @@ geprüft.
 
 ## Befunde
 
-* `rechtzeitig`: Die Toleranz von drei Monaten ist an drei Stellen geprüft (Grenze, Klemmregel, Ende der Toleranz).
+* `rechtzeitig`: „ja“ bis drei Monate nach dem Stichtag; fällt das auf einen freien Tag, sind die Tage bis zum nächsten
+  Werktag „offen“.
 * `naechsterStichtag`: Der Folgestichtag hängt nur am Stichtag und am Intervall, nicht am Tag der Überprüfung (wörtlich
-  „bleibt dadurch unberührt“).
-* Für „innerhalb einer Nutzungseinheit“ gibt es kein Intervall (`none`); die Lesart entscheidet das Modell nicht.
+  „bleibt dadurch unberührt“). Gerechnet wird vom ersten Stichtag aus, damit eine Kürzung am Monatsende nicht weiterwirkt
+  (Lesart).
 
 ## Nicht modelliert
 
 * § 11 Abs 1 und 3 bis 6 (Gutachten, Aufzugsbuch, Mängelfrist, Wärter, außerordentliche Überprüfung).
 * § 12 Abs 8b (Erstreckung der Betriebskontrollen auf viermal jährlich für Anlagen mit Fernüberwachung unter den Voraussetzungen der Ziffern 1 bis 5; betrifft die Betriebskontrolle, nicht die regelmäßige Überprüfung nach § 11): die Voraussetzungen sind Tatfragen, nicht gerechnet.
 * Aufzugsprüfer, Berufsanerkennung (§§ 16a bis 16q), Betreuungsunternehmen, Sicherheitsprüfung und Maßnahmenfristen (§ 22).
-* Übergangsbestimmungen (ab Z. 807 des RIS-Textes) und Inkrafttreten (§ 0, Z. 895 des RIS-Textes): nicht auf bestehende Anlagen geprüft.
+* Übergangsbestimmungen (§§ 21 und 26) außer § 21 Abs 6 und die Sicherheitsprüfung bestehender Aufzüge (§ 22).
 * Verwaltungsstrafen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: § 11 Abs 2 Wiener Aufzugsgesetz 2006 (Intervalle, Toleranz, Stichtag) | `rechtzeitig`, `naechsterStichtag`
+-- Modultabelle: § 11 Abs 2 Wiener Aufzugsgesetz 2006 (Intervalle, Toleranz, Stichtag) | `rechtzeitig`, `nie_nein_in_der_toleranz`
 
 namespace AustrianLawLean.WrAufzG.Pruefung
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende
 
 /-- Anlagengruppen des § 11 Abs 2 (Wortlaut-Aufzählung). -/
 inductive Anlage where
@@ -79,53 +86,81 @@ inductive Anlage where
   | gueterUndHubtisch
   /-- Kleingüteraufzüge. -/
   | kleinGueter
-  /-- Aufzüge innerhalb einer Nutzungseinheit (Lesart 3: nicht eindeutig zugeordnet). -/
-  | innerhalbNutzungseinheit
   deriving DecidableEq, Repr
 
-/-- Prüfintervall in Monaten nach § 11 Abs 2. `none`: der Text ordnet die Anlage nicht eindeutig zu (Lesart 3). -/
-def intervall : Anlage → Option Nat
-  | .personenMitEinemTragmittel => some 6
-  | .personenSonstigOderFahrtreppe => some 12
-  | .gueterUndHubtisch => some 24
-  | .kleinGueter => some 36
-  | .innerhalbNutzungseinheit => none
+/-- Beginn der gelesenen Fassung des § 11 (LGBl. Nr. 28/2023). -/
+def fassungAb : Datum := ⟨2023, 11, 14⟩
+
+/-- Prüfintervall in Monaten nach § 11 Abs 2 bei einem Stichtag ab `fassungAb`. `none`: Stichtag vor der gelesenen Fassung,
+    oder die Anlage liegt innerhalb einer Nutzungseinheit und fällt damit unter zwei Gruppen mit verschiedenen Abständen
+    (Lesart 3). -/
+def intervall (stichtag : Datum) (anlage : Anlage) (inNutzungseinheit : Bool) : Option Nat :=
+  if stichtag.lt fassungAb then none
+  else match anlage, inNutzungseinheit with
+    | .gueterUndHubtisch, _ => some 24
+    | .personenMitEinemTragmittel, false => some 6
+    | .personenSonstigOderFahrtreppe, false => some 12
+    | .kleinGueter, false => some 36
+    | _, true => none
 
 /-- Überschreitung der Frist: höchstens 3 Monate (§ 11 Abs 2 Satz 2). -/
 def toleranzMonate : Nat := 3
 
-/-- Stichtag der nächsten Überprüfung: vom Stichtag der vorigen Fälligkeit aus, nicht vom Tag der Überprüfung
-    (§ 11 Abs 2 letzter Satz: „Der Stichtag … bleibt … unberührt“). -/
-def naechsterStichtag (faelligkeit : Datum) (n : Nat) : Datum :=
-  faelligkeit.plusMonate n
+/-- Der `k`-te Stichtag nach dem ersten, bei einem Abstand von `monate` Monaten: gerechnet vom ersten Stichtag, nicht vom Tag
+    der Überprüfung („Der Stichtag … bleibt dadurch unberührt“). -/
+def naechsterStichtag (erster : Datum) (monate k : Nat) : Datum :=
+  erster.plusMonate (k * monate)
 
-/-- Eine Überprüfung am Tag `tag` ist rechtzeitig, wenn sie spätestens am Ende der Toleranz liegt
-    (Lesart 2). -/
-def rechtzeitig (faelligkeit tag : Datum) : Bool :=
-  tag.le (faelligkeit.plusMonate toleranzMonate)
+/-- Ist eine Überprüfung am Tag `tag` bei diesem Stichtag noch rechtzeitig (Lesart 2)? `offen` vor der gelesenen Fassung und
+    zwischen dem rechnerischen und dem auf den nächsten Werktag verschobenen Ende. -/
+def rechtzeitig (stichtag tag : Datum) : Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else rechtzeitigMitOderOhneVerschiebung (stichtag.plusMonate toleranzMonate) tag
 
-/-! ## Beispiele und Sätze -/
+/-! ## Sätze und Beispiele -/
 
-/-- Grenze der Toleranz (Lesart 2): Fälligkeit 15. Jänner 2026, Überprüfung am 15. April 2026 noch rechtzeitig,
-    am 16. April nicht mehr. -/
-example : rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = true := by decide
-example : rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = false := by decide
+/-- Bis zum rechnerischen Ende der Toleranz sagt das Modell nie „nein“, für jeden Stichtag und jeden Tag. -/
+theorem nie_nein_in_der_toleranz (s t : Datum) (h : t.toTag ≤ (s.plusMonate toleranzMonate).toTag) :
+    rechtzeitig s t ≠ .nein := by
+  unfold rechtzeitig
+  split
+  · simp
+  · unfold rechtzeitigMitOderOhneVerschiebung Ende.aus Ende.rechtzeitig
+    split
+    · rename_i x he
+      split at he
+      · cases he; simp [Wertung.ofBool, h]
+      · cases he
+    · rename_i f sp he
+      split at he
+      · cases he
+      · cases he; simp [h]
 
-/-- Klemmregel der Toleranz: Fälligkeit 31. August 2026, Toleranz bis 30. November 2026 (nicht 1. Dezember). -/
-example : rechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 11, 30⟩ = true := by decide
-example : rechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 12, 1⟩ = false := by decide
+example : rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ ≠ .nein :=
+  nie_nein_in_der_toleranz ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ (by decide +kernel)
 
-/-- Folgestichtag bleibt bei später Überprüfung unberührt: Fälligkeit 15. Jänner 2026, Anlage mit 6 Monaten,
-    die Überprüfung am 16. April 2026 (verspätet) ändert den Stichtag 15. Juli 2026 nicht. -/
-example : naechsterStichtag ⟨2026, 1, 15⟩ 6 = ⟨2026, 7, 15⟩ := by decide
+/-- Grenze an einem Werktag: Stichtag 15. Jänner 2026, der 15. April 2026 (Mittwoch) ist rechtzeitig, der 16. April nicht. -/
+example : rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = .ja := by decide +kernel
+example : rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = .nein := by decide +kernel
 
-/-- Die Intervalle der Aufzählung in § 11 Abs 2 (je Gruppe ein Wert; die Zuordnung selbst ist der Wortlaut). -/
-example : intervall .personenMitEinemTragmittel = some 6 := by decide
-example : intervall .personenSonstigOderFahrtreppe = some 12 := by decide
-example : intervall .gueterUndHubtisch = some 24 := by decide
-example : intervall .kleinGueter = some 36 := by decide
+/-- Ende am Sonntag (Stichtag 1. August 2026, Ende 1. November 2026, Allerheiligen): der Montag danach ist offen, der Dienstag
+    zu spät. -/
+example : rechtzeitig ⟨2026, 8, 1⟩ ⟨2026, 11, 2⟩ = .offen := by decide +kernel
+example : rechtzeitig ⟨2026, 8, 1⟩ ⟨2026, 11, 3⟩ = .nein := by decide +kernel
 
-/-- Lesart 3 bleibt offen: kein Intervall für Aufzüge innerhalb einer Nutzungseinheit. -/
-example : intervall .innerhalbNutzungseinheit = none := by decide
+/-- Vor der gelesenen Fassung kein Urteil. -/
+example : rechtzeitig ⟨2023, 11, 13⟩ ⟨2023, 11, 13⟩ = .offen := by decide +kernel
+example : intervall ⟨2023, 11, 13⟩ .kleinGueter false = none := by decide
+example : intervall fassungAb .kleinGueter false = some 36 := by decide
+
+/-- Die Gruppen der Aufzählung. -/
+example : intervall ⟨2026, 1, 15⟩ .personenMitEinemTragmittel false = some 6 := by decide
+example : intervall ⟨2026, 1, 15⟩ .personenSonstigOderFahrtreppe false = some 12 := by decide
+example : intervall ⟨2026, 1, 15⟩ .gueterUndHubtisch true = some 24 := by decide
+example : intervall ⟨2026, 1, 15⟩ .kleinGueter true = none := by decide
+
+/-- Stichtag 31. August 2026, halbjährlich: der zweite Folgestichtag ist wieder ein 31. August. -/
+example : naechsterStichtag ⟨2026, 8, 31⟩ 6 1 = ⟨2027, 2, 28⟩ := by decide
+example : naechsterStichtag ⟨2026, 8, 31⟩ 6 2 = ⟨2027, 8, 31⟩ := by decide
 
 end AustrianLawLean.WrAufzG.Pruefung

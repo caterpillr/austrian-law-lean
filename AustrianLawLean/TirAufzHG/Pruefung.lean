@@ -1,4 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # Tiroler Aufzugs- und Hebeanlagengesetz 2012: Prüfintervalle der regelmäßigen Überprüfung (§ 10 Abs 3)
@@ -6,7 +6,8 @@ import AustrianLawLean.Grundlagen.Datum
 Keine Rechtsauskunft. Siehe README.
 
 Fassung: RIS, Tiroler Landesrecht, Fassung vom 23. Dezember 2026 (Gesetzesnummer 20000528, „Aufzugs- und Hebeanlagengesetz 2012, Tiroler“,
-StF LGBl. Nr. 153/2012). Dokumentnummern der zitierten Paragraphen: noch nicht ermittelt (CC BY 4.0).
+StF LGBl. Nr. 153/2012). § 8 (`LTI40055116`, gültig ab 7. Juli 2026); die Dokumentnummer
+des § 10 ist noch nicht ermittelt (CC BY 4.0).
 
 Zitat (wörtlich, § 10 Abs 3):
 * **§ 10 Abs 3**: „Aufzüge, Hebeeinrichtungen für Personen, Treppenschrägaufzüge, Hubtische für die Beförderung von Personen, Güteraufzüge
@@ -14,26 +15,29 @@ Zitat (wörtlich, § 10 Abs 3):
   wenn es sich jedoch um einen Kleingüteraufzug bis zu einer maximalen Nutzmasse von 100 kg handelt, zumindest alle drei Jahre, zu überprüfen.
   Die genannten Fristen dürfen höchstens um drei Monate überschritten werden, wobei der Stichtag für diese Überprüfung, der sich nach der
   Abnahmeprüfung richtet, unberührt bleibt.“
-* **Verweis** (§ 8 Abs 2 und 3, Betriebskontrolle der Hebeanlagen): „Für die Prüfungsintervalle der Betriebskontrollen gilt § 7 der
+* **Verweis** (§ 8 Abs 3, Betriebskontrolle der Hebeanlagen): „Für die Prüfungsintervalle der Betriebskontrollen gilt § 7 der
   Hebeanlagen-Betriebsverordnung 2009.“ Dieser Verweis betrifft die Betriebskontrolle, nicht die regelmäßige Überprüfung nach § 10 Abs 3.
 
 ## Annahmen und Lesarten
 
 1. **Lesart Stichtag.** Der Stichtag „richtet sich nach der Abnahmeprüfung“; das Modell nimmt ihn als Eingabe `faelligkeit`.
-2. **Lesart Toleranz.** Wie bei den anderen Modulen dieses Pakets: rechtzeitig, wenn spätestens am Tag drei Monate nach dem Stichtag
-   (`Datum.plusMonate`, Klemmregel). Der Wortlaut sagt nichts zu einem Toleranzende auf Wochenende oder Feiertag (offen, Parameter).
+2. **Lesart Toleranz.** Rechtzeitig ist, wer spätestens am Tag drei Monate nach dem Stichtag prüft (`Datum.plusMonate`,
+   Klemmregel). Ob das Ende auf einen freien Tag rückt, ordnet der Text nicht an (offene Lesart,
+   `Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`): „ja“ bis zum rechnerischen Ende, „nein“ erst nach dem
+   verschobenen Ende (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember), dazwischen „offen“.
 3. **Lesart „zumindest“.** Die Angabe „zumindest einmal jährlich“ wird als Höchstabstand von 12 Monaten ab Stichtag gelesen; das Modell
    zählt nicht nach Kalenderjahren.
 4. **Kleingüteraufzug.** Die Nutzmasse ist eine Tatfrage und Eingabe.
-5. **Betriebskontrolle.** Die Abstände nach § 8 Abs 3 (Betriebskontrolle) hängen an § 7 HBV 2009. Die Verordnung ist nicht gelesen; das
+5. **Anwendungsbereich.** Die Anlage ist eine Hebeanlage nach § 1 und fällt nicht unter die Ausnahmen des § 1 Abs 2.
+6. **Betriebskontrolle.** Die Abstände nach § 8 Abs 3 (Betriebskontrolle) hängen an § 7 HBV 2009. Die Verordnung ist nicht gelesen; das
    Modell rechnet dafür nicht.
 
 ## Geltungsbeginn
 
-Die Fassung vom 23. Dezember 2026 ist die geltende. Das Gesetz tritt mit dem Ablauf des Tages der Kundmachung in Kraft und tritt das
-Tiroler Aufzugsgesetz 1998 außer Kraft (§ 24 Abs 1 und 2, Z. 466 f des RIS-Textes); das Kundmachungsdatum ist nicht gelesen (offen).
-Übergangsbestimmungen (Z. 460 f): Aufzugsprüfer und Aufzugswärter nach altem Recht gelten als Hebeanlagenprüfer und Hebeanlagenwärter.
-Ob für Altanlagen eigene Stichtage gelten, ist nicht geprüft (offen).
+Die gelesene Fassung des Gesetzes ist zuletzt durch LGBl. Nr. 51/2026 geändert (§ 8 gültig ab 7. Juli 2026). Seit wann § 10
+so lautet, ist nicht geprüft: für einen Stichtag vor dem 7. Juli 2026 gibt das Modell kein Urteil. Das Stammgesetz tritt mit
+dem Ablauf des Tages der Kundmachung in Kraft und löst das Tiroler Aufzugsgesetz 1998 ab (§ 24 Abs 1 und 2). § 23 lässt
+Bewilligungen und Prüfzeugnisse unberührt und führt Aufzugsprüfer und Aufzugswärter weiter; er nennt keine Prüfabstände.
 
 ## Rechtsprechung
 
@@ -42,8 +46,9 @@ nicht auf Prüfintervalle gelesen. Abfrage „Aufzugsprüfer“ (Lvwg, Vwgh, Jus
 
 ## Befunde
 
-* `intervall`: Die drei Gruppen des § 10 Abs 3 sind je Anlage eindeutig; die Nutzmasse trennt die beiden Kleingüter-Gruppen.
-* `rechtzeitig`: Die Toleranz von drei Monaten gilt für alle Gruppen gleich.
+* `intervall`: ein, zwei und drei Jahre; die Nutzmasse von 100 kg trennt die beiden Kleingüter-Gruppen.
+* `rechtzeitig`: Die Toleranz von drei Monaten gilt für alle Gruppen gleich; fällt ihr Ende auf einen freien Tag, ist die
+  Verschiebung offen.
 * `naechsterStichtag`: Der Folgestichtag hängt nur am Stichtag ab.
 
 ## Nicht modelliert
@@ -56,15 +61,18 @@ nicht auf Prüfintervalle gelesen. Abfrage „Aufzugsprüfer“ (Lvwg, Vwgh, Jus
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 10 Abs 3 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Intervalle, Toleranz, Stichtag) | `intervall`, `naechsterStichtag`
+-- Modultabelle: § 10 Abs 3 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Intervalle, Toleranz, Stichtag) | `intervall`, `rechtzeitig`
 
 namespace AustrianLawLean.TirAufzHG.Pruefung
 
 open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende
 
 /-- Anlagengruppen des § 10 Abs 3 (Wortlaut-Aufzählung). -/
 inductive Anlage where
-  /-- Aufzüge, Hebeeinrichtungen für Personen, Treppenschrägaufzüge, Hubtische für Personen, Güteraufzüge, Fahrtreppen und Fahrsteige. -/
+  /-- Aufzüge, Hebeeinrichtungen für Personen, Treppenschrägaufzüge, Hubtische für Personen, Güteraufzüge, Fahrtreppen und
+      Fahrsteige. -/
   | aufzugOderHebeeinrichtung
   /-- Kleingüteraufzug mit mehr als 100 kg Nutzmasse. -/
   | kleinGueterUeber100kg
@@ -72,38 +80,53 @@ inductive Anlage where
   | kleinGueterBis100kg
   deriving DecidableEq, Repr
 
-/-- Prüfintervall in Monaten nach § 10 Abs 3. -/
-def intervall : Anlage → Nat
-  | .aufzugOderHebeeinrichtung => 12
-  | .kleinGueterUeber100kg => 24
-  | .kleinGueterBis100kg => 36
+/-- Ab diesem Tag (LGBl. Nr. 51/2026) rechnet das Modell; frühere Fassungen des § 10 sind nicht geprüft. -/
+def fassungAb : Datum := ⟨2026, 7, 7⟩
+
+/-- Prüfintervall in Monaten nach § 10 Abs 3 bei einem Stichtag ab `fassungAb`; davor `none`. -/
+def intervall (stichtag : Datum) (anlage : Anlage) : Option Nat :=
+  if stichtag.lt fassungAb then none
+  else match anlage with
+    | .aufzugOderHebeeinrichtung => some 12
+    | .kleinGueterUeber100kg => some 24
+    | .kleinGueterBis100kg => some 36
 
 /-- Überschreitung: höchstens drei Monate (§ 10 Abs 3, letzter Satz). -/
 def toleranzMonate : Nat := 3
 
-/-- Folgestichtag: vom Stichtag aus („der Stichtag … bleibt unberührt“). -/
-def naechsterStichtag (faelligkeit : Datum) (anlage : Anlage) : Datum :=
-  faelligkeit.plusMonate (intervall anlage)
+/-- Der `k`-te Stichtag nach dem ersten, bei einem Abstand von `monate` Monaten, gerechnet vom ersten Stichtag
+    („der Stichtag … unberührt“). -/
+def naechsterStichtag (erster : Datum) (monate k : Nat) : Datum :=
+  erster.plusMonate (k * monate)
 
-/-- Eine Überprüfung am Tag `tag` ist rechtzeitig, wenn sie spätestens am Ende der Toleranz liegt (Lesart 2). -/
-def rechtzeitig (faelligkeit tag : Datum) : Bool :=
-  tag.le (faelligkeit.plusMonate toleranzMonate)
+/-- Ist eine Überprüfung am Tag `tag` bei diesem Stichtag noch rechtzeitig (Lesart 2)? `offen` vor `fassungAb` und zwischen dem
+    rechnerischen und dem auf den nächsten Werktag verschobenen Ende. -/
+def rechtzeitig (stichtag tag : Datum) : Wertung :=
+  if stichtag.lt fassungAb then .offen
+  else rechtzeitigMitOderOhneVerschiebung (stichtag.plusMonate toleranzMonate) tag
 
-/-! ## Beispiele und Sätze -/
+/-! ## Beispiele -/
 
-example : intervall .aufzugOderHebeeinrichtung = 12 := by decide
-example : intervall .kleinGueterUeber100kg = 24 := by decide
-example : intervall .kleinGueterBis100kg = 36 := by decide
+example : intervall ⟨2027, 1, 15⟩ .aufzugOderHebeeinrichtung = some 12 := by decide
+example : intervall ⟨2027, 1, 15⟩ .kleinGueterUeber100kg = some 24 := by decide
+example : intervall ⟨2027, 1, 15⟩ .kleinGueterBis100kg = some 36 := by decide
 
-/-- Grenze der Toleranz: Stichtag 15. Jänner 2026; am 15. April 2026 noch rechtzeitig, am 16. April nicht mehr. -/
-example : rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 15⟩ = true := by decide
-example : rechtzeitig ⟨2026, 1, 15⟩ ⟨2026, 4, 16⟩ = false := by decide
+/-- Vor `fassungAb` kein Urteil. -/
+example : intervall fassungAb .kleinGueterBis100kg = some 36 := by decide +kernel
+example : intervall ⟨2007, 1, 15⟩ .kleinGueterBis100kg = none := by decide
+example : rechtzeitig ⟨2007, 1, 15⟩ ⟨2007, 1, 15⟩ = .offen := by decide +kernel
 
-/-- Klemmregel: Stichtag 31. August 2026, Toleranz bis 30. November 2026. -/
-example : rechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 11, 30⟩ = true := by decide
-example : rechtzeitig ⟨2026, 8, 31⟩ ⟨2026, 12, 1⟩ = false := by decide
+/-- Grenze an einem Werktag: Stichtag 15. Jänner 2027, der 15. April 2027 (Donnerstag) ist rechtzeitig, der 16. April nicht:
+    dieser Tag liegt nach dem Ende, das nicht auf einen freien Tag fällt. -/
+example : rechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 4, 15⟩ = .ja := by decide +kernel
+example : rechtzeitig ⟨2027, 1, 15⟩ ⟨2027, 4, 16⟩ = .nein := by decide +kernel
 
-/-- Folgestichtag eines Kleingüteraufzugs bis 100 kg von 15. Jänner 2026: 15. Jänner 2029. -/
-example : naechsterStichtag ⟨2026, 1, 15⟩ .kleinGueterBis100kg = ⟨2029, 1, 15⟩ := by decide
+/-- Ende am Samstag (Stichtag 10. Jänner 2027, Ende 10. April 2027, ein Samstag): der Montag 12. April ist offen, der Dienstag
+    zu spät. -/
+example : rechtzeitig ⟨2027, 1, 10⟩ ⟨2027, 4, 12⟩ = .offen := by decide +kernel
+example : rechtzeitig ⟨2027, 1, 10⟩ ⟨2027, 4, 13⟩ = .nein := by decide +kernel
+
+/-- Folgestichtag eines Kleingüteraufzugs bis 100 kg vom 15. Jänner 2027: 15. Jänner 2030. -/
+example : naechsterStichtag ⟨2027, 1, 15⟩ 36 1 = ⟨2030, 1, 15⟩ := by decide
 
 end AustrianLawLean.TirAufzHG.Pruefung

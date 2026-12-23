@@ -1,29 +1,30 @@
-import AustrianLawLean.Grundlagen.Datum
+import AustrianLawLean.Grundlagen.Fristende
 
 /-!
 # NÖ Aufzugsordnung 2016: Prüffristen nach Verordnung (Verordnungsvorbehalt)
 
 Keine Rechtsauskunft. Siehe README.
 
-Fassung: RIS, Niederösterreichisches Landesrecht, Fassung vom 23. Dezember 2026 (Gesetzesnummer 20001147, „NÖ Aufzugsordnung 2016“, StF LGBl. Nr. 9/2017). Die Dokumentnummer (NOR) ist noch nicht ermittelt (CC BY 4.0).
+Fassung: RIS, Niederösterreichisches Landesrecht, Fassung vom 23. Dezember 2026 (Gesetzesnummer 20001147, „NÖ Aufzugsordnung 2016“, StF LGBl. Nr. 9/2017). § 7 (`LNO40022146`), Fassung gültig ab 1. März 2017, CC BY 4.0.
 
 Zitat (wörtlich, gekürzt):
-* **Verordnungsvorbehalt** (NÖ Aufzugsordnung 2016, Bestimmung zu den regelmäßigen Überprüfungen, Z. 175 des RIS-Textes): „Die Landesregierung hat durch Verordnung die Zeitabstände zwischen den einzelnen Überprüfungen und deren Inhalt festzulegen.“
+* **Verordnungsvorbehalt** (NÖ Aufzugsordnung 2016, § 7 Abs 1 Satz 2): „Die Landesregierung hat durch Verordnung die Zeitabstände zwischen den einzelnen Überprüfungen und deren Inhalt festzulegen.“
 
 ## Annahmen und Lesarten
 
-1. **Frist als Eingabe.** Der Zeitabstand steht nicht im Gesetz. Das Modell nimmt die Frist in Monaten als Eingabe (Verordnungsfrist) und
-   gibt ohne sie kein Ergebnis. Ein Ergebnis `some true` oder `some false` entsteht nur mit dieser Eingabe.
-2. **Keine Toleranz gelesen.** Ob eine Überschreitung der Frist möglich ist, steht im Gesetz nicht; die Verordnung ist nicht gelesen.
-   Das Modell rechnet deshalb ohne Toleranz.
+1. **Frist als Eingabe.** Der Zeitabstand steht nicht im Gesetz. Das Modell nimmt als Eingabe die längste Frist in Monaten, die
+   die Verordnung erlaubt (samt einer etwa zulässigen Überschreitung). Ohne diese Eingabe ist das Ergebnis „offen“.
+2. **Ende an einem freien Tag.** Ob das Ende auf einen freien Tag rückt, ordnet der Text nicht an (offene Lesart,
+   `Grundlagen.Fristende.rechtzeitigMitOderOhneVerschiebung`): „ja“ bis zum rechnerischen Ende, „nein“ erst nach dem
+   verschobenen Ende (Samstag, Sonntag, Feiertag, Karfreitag, 24. Dezember), dazwischen „offen“.
+3. **Anwendungsbereich.** Die Anlage ist eine überwachungsbedürftige Hebeanlage nach § 1 Abs 1; für Treppenschrägaufzüge
+   innerhalb von Wohnungen gilt nur § 3 (§ 1 Abs 2). Das ist vorausgesetzt.
 
 ## Geltungsbeginn
 
-Die Fassung vom 23. Dezember 2026 ist die geltende (StF LGBl. Nr. 9/2017). Das Gesetz tritt am 1. März 2017 in Kraft
-(Schlussbestimmung, Z. 328 des RIS-Textes). Anhängige Verfahren führt man nach der bisherigen Rechtslage zu Ende (Z. 322).
-Hebeanlagen, deren Einbau vor dem Inkrafttreten bewilligt war, müssen der Baubewilligung und den darin genannten Auflagen
-entsprechen; Änderungen unterliegen den neuen Anforderungen (Z. 122). Ob für solche Altanlagen eigene Zeitabstände gelten, ist
-nicht gelesen (offen).
+§ 7 gilt in der gelesenen Fassung seit dem Inkrafttreten des Gesetzes am 1. März 2017 (§ 21 Abs 1); davor ist das Ergebnis
+„offen“. § 20 führt anhängige Verfahren nach der bisherigen Rechtslage zu Ende und lässt die bisher bestellten Prüfer und
+Wärter gelten; Prüfabstände nennt er nicht.
 
 ## Rechtsprechung
 
@@ -36,49 +37,43 @@ Die Aufzugsordnung nennt selbst keinen Zeitabstand. Die Fristen hängen nach dem
 
 ## Nicht modelliert
 
-* Die Fristen für die sicherheitstechnische Prüfung nach Baujahr (Z. 194, Verordnung nach Abs 2) und die Prüfbereiche, die ebenfalls an einer Verordnung hängen.
-* Inspektionsstellen (Verzeichnis, Akkreditierung), Gebrechen und Maßnahmefristen der Gutachten (Z. 179, 196).
-* Übergangsbestimmungen (Z. 73, Z. 321) und Schlussbestimmungen (Z. 75, Z. 327; Inkrafttreten Z. 328 ff.): nicht geprüft.
+* Die Fristen für die sicherheitstechnische Prüfung nach Baujahr (§ 9 Abs 2, Verordnung) und die Prüfbereiche, die ebenfalls an einer Verordnung hängen.
+* Inspektionsstellen (Verzeichnis, Akkreditierung), Gebrechen und Maßnahmefristen (§ 7 Abs 5, § 9 Abs 4).
+* Übergangsbestimmungen (§ 20) und die Sperre (§ 11).
 * Verwaltungsstrafen.
 
 Keine Rechtsauskunft. Siehe README.
 -/
--- Modultabelle: NÖ Aufzugsordnung 2016 (Verordnungsvorbehalt) | `rechtzeitigNachVerordnung`, `ohne_eingabe_kein_ja`
+-- Modultabelle: NÖ Aufzugsordnung 2016 (Verordnungsvorbehalt) | `rechtzeitig`
 
 namespace AustrianLawLean.NOeAufzO.Pruefung
 
-/-- Rechtzeitigkeit nach einer Verordnungsfrist in Monaten. `none` (keine Verordnungsfrist als Eingabe): nicht geregelt,
-    also weder rechtzeitig noch verspätet. -/
-def rechtzeitigNachVerordnung (verordnungsMonate : Option Nat) (faelligkeit tag : Grundlagen.Datum) : Option Bool :=
-  match verordnungsMonate with
-  | none => none
-  | some n => some (tag.le (faelligkeit.plusMonate n))
+open AustrianLawLean.Grundlagen
+open AustrianLawLean.Grundlagen.Wertung
+open AustrianLawLean.Grundlagen.Fristende
 
-/-- Inkrafttreten des Gesetzes (NÖ Aufzugsordnung 2016 (Inkrafttreten 1. März 2017), Schlussbestimmung im Geltungsbeginn). Für Fälligkeiten davor gibt das Gesetz kein Urteil. -/
-def inkrafttreten : Grundlagen.Datum := ⟨2017, 3, 1⟩
+/-- Inkrafttreten (§ 21 Abs 1). -/
+def inkrafttreten : Datum := ⟨2017, 3, 1⟩
 
-/-- Wie `rechtzeitigNachVerordnung`, aber nur für Fälligkeiten ab dem Inkrafttreten; davor `none` (nicht geregelt). -/
-def rechtzeitigAbInkraft (verordnungsMonate : Option Nat) (faelligkeit tag : Grundlagen.Datum) : Option Bool :=
-  if faelligkeit.lt inkrafttreten then none else rechtzeitigNachVerordnung verordnungsMonate faelligkeit tag
+/-- Ist eine Überprüfung am Tag `tag` rechtzeitig, wenn die Verordnungsfrist von `verordnungsMonate` am Tag `beginn` zu laufen
+    begann? `offen` ohne Verordnungsfrist, vor dem Inkrafttreten und zwischen rechnerischem und verschobenem Ende. -/
+def rechtzeitig (verordnungsMonate : Option Nat) (beginn tag : Datum) : Wertung :=
+  if beginn.lt inkrafttreten then .offen
+  else match verordnungsMonate with
+    | none => .offen
+    | some m => rechtzeitigMitOderOhneVerschiebung (beginn.plusMonate m) tag
 
-/-! ## Beispiele und Sätze -/
+/-! ## Beispiele -/
 
-/-- Ohne Verordnungsfrist ergibt sich kein Urteil („nicht geregelt“ ist nicht „rechtzeitig“). -/
-example : rechtzeitigNachVerordnung none ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ = none := by decide
+/-- Ohne Verordnungsfrist kein Urteil („nicht geregelt“ ist nicht „rechtzeitig“). -/
+example : rechtzeitig none ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ = .offen := by decide +kernel
 
-/-- Mit einer Eingabe von 12 Monaten: am Stichtag rechtzeitig, am Tag danach nicht (ohne Toleranz). -/
-example : rechtzeitigNachVerordnung (some 12) ⟨2026, 1, 15⟩ ⟨2027, 1, 15⟩ = some true := by decide
-example : rechtzeitigNachVerordnung (some 12) ⟨2026, 1, 15⟩ ⟨2027, 1, 16⟩ = some false := by decide
+/-- Mit 12 Monaten: am 15. Jänner 2027 (Freitag) rechtzeitig, am 16. Jänner nicht. -/
+example : rechtzeitig (some 12) ⟨2026, 1, 15⟩ ⟨2027, 1, 15⟩ = .ja := by decide +kernel
+example : rechtzeitig (some 12) ⟨2026, 1, 15⟩ ⟨2027, 1, 16⟩ = .nein := by decide +kernel
 
-/-- Nicht-Leerheit: Ohne Eingabe gibt es nie „rechtzeitig“. -/
-theorem ohne_eingabe_kein_ja (f t : Grundlagen.Datum) : rechtzeitigNachVerordnung none f t ≠ some true := by
-  intro h
-  cases h
-
-/-- Vor dem Inkrafttreten kein Urteil, auch bei einer Eingabe. -/
-example : rechtzeitigAbInkraft (some 12) ⟨2017, 2, 28⟩ ⟨2018, 2, 28⟩ = none := by decide
-
-/-- Ab dem Inkrafttreten gilt die Eingabe (am gleichen Tag des Folgejahres noch rechtzeitig). -/
-example : rechtzeitigAbInkraft (some 12) inkrafttreten ⟨2018, 3, 1⟩ = some true := by decide
+/-- Vor dem Inkrafttreten kein Urteil; am Tag des Inkrafttretens schon. -/
+example : rechtzeitig (some 12) ⟨2017, 2, 28⟩ ⟨2018, 2, 28⟩ = .offen := by decide +kernel
+example : rechtzeitig (some 12) inkrafttreten ⟨2018, 3, 1⟩ = .ja := by decide +kernel
 
 end AustrianLawLean.NOeAufzO.Pruefung
