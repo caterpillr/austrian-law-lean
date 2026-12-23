@@ -144,6 +144,362 @@
         "AustrianLawLean/Faelle/JointAmSchulhof.lean"
       ],
       "notiz": "Abs 1 bis 3 zitiert"
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "14",
+      "dokumentnummer": "NOR40193985",
+      "hash": "sha256:7e2386b83cd3816a624243e72e8508b4f57967b4606433ce330d2b289e2d341d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Anzeigepflicht.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "1",
+      "dokumentnummer": "NOR40103048",
+      "hash": "sha256:2a3a20562a81958d4db55952be8c56aad5707e4cd39f38530cda73e0ea7620dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "2",
+      "dokumentnummer": "NOR40176814",
+      "hash": "sha256:723b4bc977c0359440a2c465b36d64054343f50a84b469595f2444c76f4611e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "3",
+      "dokumentnummer": "NOR40176815",
+      "hash": "sha256:52b2e4ea98d142f92687a23aa77c49678e7dada37a27d6fa08b785d37cc04860",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "4",
+      "dokumentnummer": "NOR40176816",
+      "hash": "sha256:a45d38b7dff7e4db26eebd769dabba0b0f91f761d9ec23c6c7e6691e1f30ffdd",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Begriffe.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "NOR40103116",
+      "hash": "sha256:dcfebf354cb6a45210d3e48d01e2cd7b73dfe485b8746fa5322593f36783450b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Behandlung.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "23",
+      "dokumentnummer": "NOR40203912",
+      "hash": "sha256:2aab28f6ee5396c00d620fd4ff5e920094923b2d3e04ffcaf7eeca9555eb7a37",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Behoerden.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "17",
+      "dokumentnummer": "NOR40103124",
+      "hash": "sha256:b8988e431ff035e8272374db8e45934c505fd6106ca43bef8b982bcae08b9141",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Drogenausgangsstoffe.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40103127",
+      "hash": "sha256:6b0927706b948c64f04a7ec533297b4585200d8fd27465562f428936037d2fe3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Drogenausgangsstoffe.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40176823",
+      "hash": "sha256:5dcca852f2f7d967a6f1fa15ebaa75ebe6539af2d4853209359654aef7f17c88",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Drogenausgangsstoffe.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "20",
+      "dokumentnummer": "NOR40103130",
+      "hash": "sha256:3d3a04828d8dcf232f5f6469028b9bcf59ba1b7e8be7a61a9191a96d8d811aab",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Drogenausgangsstoffe.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40103131",
+      "hash": "sha256:7b0e89fdfa643c64e557708446df7852ea083a04d0f91d149a3e4dc739b452f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Drogenausgangsstoffe.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "44",
+      "dokumentnummer": "NOR40193989",
+      "hash": "sha256:0913ee75582cbe6fdd9e9df633764c0c6759156cf2b5856e56e0575fc5fc2367",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Drogenausgangsstoffe.lean"
+      ],
+      "historisch": [
+        "NOR40103154",
+        "NOR40176838"
+      ],
+      "notiz": "nur Abs 2 Ziffern für den Verweis in § 21 Abs 1"
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "22",
+      "dokumentnummer": "NOR40103133",
+      "hash": "sha256:1605bf4cc0286cfb3813cf3349aec175f4264cb62ee9c367e34e3fb3df7d9587",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Drogenausgangsstoffe.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "15",
+      "dokumentnummer": "NOR40176822",
+      "hash": "sha256:30f62fb0f555c371a1e3ea47d6d9481b3bf57015af8a888fc2c70605cbe6fea6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "16",
+      "dokumentnummer": "NOR12141025",
+      "hash": "sha256:01c6e347fb0bcf0cc3b826cde2cf686093a4c29fb89a39c3de7174ee84f659ef",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Einrichtungen.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "5",
+      "dokumentnummer": "NOR40103052",
+      "hash": "sha256:f6a303c9e5175604ab958d7b47a3c6c66034623b0b9aa7bb6e694b01fccb6f7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/ErlaubterVerkehr.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "6",
+      "dokumentnummer": "NOR40258961",
+      "hash": "sha256:012619a768020fbdd67a85155cd78b9bec560b4fc2904baab028200efada2b06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/ErlaubterVerkehr.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "6a",
+      "dokumentnummer": "NOR40103054",
+      "hash": "sha256:91bcb0f6175d64552400968ce2fc43fb974d9b78dbd178c65fdeac633981c4bc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/ErlaubterVerkehr.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "7",
+      "dokumentnummer": "NOR40258962",
+      "hash": "sha256:895c04609df42cbb7f65d15cec396b456af2fee9743ee9c04b08885a59666d5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/ErlaubterVerkehr.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40203913",
+      "hash": "sha256:bce6ce9acce6d583c13077c6ea81e245fc84e8c938c4f262562a063adf4b45e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Register.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "24a",
+      "dokumentnummer": "NOR40176826",
+      "hash": "sha256:1155ffdfe78115b35532b61271eb11332258e75488e8e9a5fed10c301934cff0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Register.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "24b",
+      "dokumentnummer": "NOR40176827",
+      "hash": "sha256:9e7a994fffa8f7e82b48c3c422e04bc0e28f569ffa158167d4bfdb488e547d5e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Register.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "24c",
+      "dokumentnummer": "NOR40229030",
+      "hash": "sha256:9a59c9fd5da41f4f5e3e6eac31cf075fb22cc41ef90f18a41cb6c2800c1df6d3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Register.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "9",
+      "dokumentnummer": "NOR40244886",
+      "hash": "sha256:cbc369429dc8151987bc013aeee3f69633270a7b44cf1b29175ddcb7a6e6d9d7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Sicherung.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "10",
+      "dokumentnummer": "NOR40229029",
+      "hash": "sha256:2b2c00a586813ee57f01ee8016b5b075abdbac46a1fa22658296cc44b8d976b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Sicherung.lean"
+      ]
+    },
+    {
+      "kurz": "SMG",
+      "gesetzesnummer": "10011040",
+      "art": "§",
+      "nummer": "8a",
+      "dokumentnummer": "NOR40253454",
+      "hash": "sha256:b46f2badf32d64af056254210927bd7a74958d412028334d93741b1febb4d623",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/SMG/Substitution.lean"
+      ]
     }
   ],
   "judikatur": [
