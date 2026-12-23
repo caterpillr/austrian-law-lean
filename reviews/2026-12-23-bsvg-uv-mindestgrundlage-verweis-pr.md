@@ -67,3 +67,9 @@ Parlaments; die Suchzahlen (5, 2, 49, 24, zehn, 14) stimmen.
 | 3 (Wahl 2005) | Als Gegengrund auf der Fehlerseite. |
 | 4 (kein Auseinandergehen) | Nicht mehr als Spannung geführt, sondern unter „Wortlautfragen ohne eigenen Rechtssatz“. |
 | 5 bis 9 | Datum April 2018, Docstring, Zusatz „endgültige Grundlage, 2026“, Formulierung zur Rechtsprechung, Zitat ohne RIS-Vermerk berichtigt. |
+
+## Nachtrag zur Erledigung
+
+* BVwG 14. 10. 2025, W229 2277974-1 (Option, Beitragsjahr 2020) in der Begründung nachgelesen und in Modulkopf und
+  Fehlerseite genannt: Das Gericht behandelt nur die Mindestbeitragsgrundlagen der Kranken- und der Pensionsversicherung.
+* Die Wortlautfrage steht jetzt als Aufzählung unter dem Einleitungssatz (AGENTS.md, Abschnitt 4, Punkt 8).

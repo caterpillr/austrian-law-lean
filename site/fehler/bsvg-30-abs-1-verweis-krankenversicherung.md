@@ -51,7 +51,9 @@ nicht geprüft.
 VwGH 26. 2. 2014, Ro 2014/08/0036 (ECLI:AT:VWGH:2014:RO2014080036.J00), betrifft die Jahre 2010 und 2011, also die Zeit vor
 der Trennung der Beträge. Gesucht wurde am 23. Dezember 2026 beim VwGH (Norm
 „BSVG §30“ mit dem Suchwort Mindestbeitragsgrundlage, 5 Treffer; Volltextsuche, 2 Treffer; keine davon zu Zeiträumen ab 2020)
-und beim BVwG (Volltextsuche, 24 Treffer ab 2020, davon zehn per Textsuche durchsucht und dabei keine Entscheidung der Frage gefunden; 14 nicht gelesen).
+und beim BVwG (Volltextsuche, 24 Treffer ab 2020, davon zehn per Textsuche durchsucht und dabei keine Entscheidung der Frage gefunden; 14 nicht gelesen). Am nächsten kommt BVwG 14. 10. 2025, W229 2277974-1
+(ECLI:AT:BVWG:2025:W229.2277974.1.00): Option im Jahr 2020; das Gericht nennt nur die Mindestbeitragsgrundlagen der Kranken- und
+der Pensionsversicherung, nicht jene der Unfallversicherung.
 
 ## Modell
 

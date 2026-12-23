@@ -65,47 +65,50 @@ Stand der Suche zum Verweis des § 30 Abs 1 bei Option (Issue #866, teilweise, 2
 Suchwort ‚Mindestbeitragsgrundlage‘ (5 Treffer) und Volltextsuche ‚Mindestbeitragsgrundlage Unfallversicherung Option BSVG‘
 (2 Treffer): keine Entscheidung zu Zeiträumen ab 2020 darunter. BVwG, dieselbe Volltextsuche (49 Treffer, 24 ab 2020): die
 zehn neuesten nur per Textsuche durchsucht, nicht ganz gelesen; keine Stelle gefunden, die entscheidet, welcher Betrag der
-sublit. bb beim Betriebsbeitrag gilt (§ 30 Abs 1 wird nur wiedergegeben); die übrigen 14 sind nicht gelesen.
+sublit. bb beim Betriebsbeitrag gilt (§ 30 Abs 1 wird nur wiedergegeben); die übrigen 14 sind nicht gelesen. Am nächsten
+kommt BVwG 14. 10. 2025, W229 2277974-1 (ECLI:AT:BVWG:2025:W229.2277974.1.00, Begründung gelesen): Option, Beitragsjahr 2020;
+das Gericht nennt die Mindestbeitragsgrundlagen der Kranken- und der Pensionsversicherung (460,66 und 850,07 Euro), zur
+Mindestgrundlage der Unfallversicherung sagt es nichts.
 
 ## Spannungen
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-Bei Option verweist § 30 Abs 1 BSVG auf die Krankenversicherung, die sublit. bb nennt für die Unfallversicherung seit 2020
-einen eigenen Betrag.
+* **Mindestgrundlage bei Option:** § 30 Abs 1 BSVG verweist auf die Krankenversicherung, die sublit. bb nennt für die
+  Unfallversicherung seit 2020 einen eigenen Betrag.
 
-**Wortlaut:** § 30 Abs 1 BSVG (`NOR40217519`): „im Falle der Option nach § 23 Abs. 1a die Mindestbeitragsgrundlage in der
-Krankenversicherung nach § 23 Abs. 10 lit. a erster Satz zweiter Halbsatz heranzuziehen ist“; § 23 Abs 10 lit a sublit bb
-(`NOR40225019`): „in der Krankenversicherung den Betrag nach § 5 Abs. 2 ASVG (Mindestbeitragsgrundlage) und in der
-Unfallversicherung 1 549,35 €“.
+  **Wortlaut:** § 30 Abs 1 BSVG (`NOR40217519`): „im Falle der Option nach § 23 Abs. 1a die Mindestbeitragsgrundlage in der
+  Krankenversicherung nach § 23 Abs. 10 lit. a erster Satz zweiter Halbsatz heranzuziehen ist“; § 23 Abs 10 lit a sublit bb
+  (`NOR40225019`): „in der Krankenversicherung den Betrag nach § 5 Abs. 2 ASVG (Mindestbeitragsgrundlage) und in der
+  Unfallversicherung 1 549,35 €“.
 
-**Materialien:** Erläuterungen zur Regierungsvorlage 284 d.B. XXVII. GP (BGBl. I Nr. 73/2020), Besonderer Teil, zu Art. 3
-Z 3 bis 5, https://www.parlament.gv.at/dokument/XXVII/I/284/fnameorig_807436.html (gelesen am 23. Dezember 2026): ‚Durch
-die Absenkung der Mindestbeitragsgrundlage in der Krankenversicherung im BSVG kommt es zu einer Entlastung im bäuerlichen
-Bereich‘, und die festen Beträge der sublit. ab und bb würden nach § 47 aufgewertet, ‚der Betrag von 824,51 € also zu
-850,07 € und der Betrag von 1 549,35 € zu 1 597,38 €‘. § 30 nennen die Erläuterungen nicht. Die Schlussbestimmung § 373
-Abs 1 BSVG setzt die neue sublit. bb rückwirkend mit 1. Jänner 2020 in Kraft; § 30 ändert das Gesetz nicht.
-Die Erläuterungen sagen also nicht, was beim Betriebsbeitrag gelten soll; 1 597,38 € führen sie nur als Betrag der sublit. bb
-für 2020.
+  **Materialien:** Erläuterungen zur Regierungsvorlage 284 d.B. XXVII. GP (BGBl. I Nr. 73/2020), Besonderer Teil, zu Art. 3
+  Z 3 bis 5, https://www.parlament.gv.at/dokument/XXVII/I/284/fnameorig_807436.html (gelesen am 23. Dezember 2026): ‚Durch
+  die Absenkung der Mindestbeitragsgrundlage in der Krankenversicherung im BSVG kommt es zu einer Entlastung im bäuerlichen
+  Bereich‘, und die festen Beträge der sublit. ab und bb würden nach § 47 aufgewertet, ‚der Betrag von 824,51 € also zu
+  850,07 € und der Betrag von 1 549,35 € zu 1 597,38 €‘. § 30 nennen die Erläuterungen nicht. Die Schlussbestimmung § 373
+  Abs 1 BSVG setzt die neue sublit. bb rückwirkend mit 1. Jänner 2020 in Kraft; § 30 ändert das Gesetz nicht.
+  Die Erläuterungen sagen also nicht, was beim Betriebsbeitrag gelten soll; 1 597,38 € führen sie nur als Betrag der sublit. bb
+  für 2020.
 
-Die Fassungsgeschichte (RIS, gelesen am 23. Dezember 2026): § 30 Abs 1 bis 31. Dezember 2004 (`NOR40022053`) enthält den
-Verweis nicht; er steht seit der Fassung ab 1. Jänner 2005 (`NOR40055184`, BGBl. I Nr. 105/2004). Damals nannte § 23 Abs 10
-lit a (`NOR40055182`) bei Option nur Beträge der Pensionsversicherung (1 950,70 €) und der Krankenversicherung (1 096,42 €),
-keinen der Unfallversicherung. In den gelesenen Fassungen ab 2006, 2016 und April 2018 (`NOR40071165`, `NOR40178512`,
-`NOR40178511`) heißt die sublit. bb ‚in der Kranken- und Unfallversicherung 1 096,42 €‘: ein Betrag für
-beide, beide Lesarten ergaben dasselbe. Für 2019 lautete er 1 549,35 € (Anmerkung 3 zu `NOR40178511`), genau der Betrag,
-den die neue sublit. bb nun für die Unfallversicherung allein nennt; nach dem Wortlaut des § 30 Abs 1 sank die
-Mindestgrundlage des Betriebsbeitrags bei Option damit 2020 auf den Betrag nach § 5 Abs 2 ASVG. Erst die Fassung ab
-1. Jänner 2020 (`NOR40225039`) trennt die Beträge.
+  Die Fassungsgeschichte (RIS, gelesen am 23. Dezember 2026): § 30 Abs 1 bis 31. Dezember 2004 (`NOR40022053`) enthält den
+  Verweis nicht; er steht seit der Fassung ab 1. Jänner 2005 (`NOR40055184`, BGBl. I Nr. 105/2004). Damals nannte § 23 Abs 10
+  lit a (`NOR40055182`) bei Option nur Beträge der Pensionsversicherung (1 950,70 €) und der Krankenversicherung (1 096,42 €),
+  keinen der Unfallversicherung. In den gelesenen Fassungen ab 2006, 2016 und April 2018 (`NOR40071165`, `NOR40178512`,
+  `NOR40178511`) heißt die sublit. bb ‚in der Kranken- und Unfallversicherung 1 096,42 €‘: ein Betrag für
+  beide, beide Lesarten ergaben dasselbe. Für 2019 lautete er 1 549,35 € (Anmerkung 3 zu `NOR40178511`), genau der Betrag,
+  den die neue sublit. bb nun für die Unfallversicherung allein nennt; nach dem Wortlaut des § 30 Abs 1 sank die
+  Mindestgrundlage des Betriebsbeitrags bei Option damit 2020 auf den Betrag nach § 5 Abs 2 ASVG. Erst die Fassung ab
+  1. Jänner 2020 (`NOR40225039`) trennt die Beträge.
 
-**Modell:** Das Modell folgt weiter dem Wortlaut (`uvMindestOption`, Annahme 4) und stellt die zweite Lesart daneben
-(`uvMindestOptionUvBetrag`: der Betrag der Unfallversicherung aus sublit. bb). Für die endgültige Grundlage (Beträge 2026,
-ohne weitere Beitragsgrundlagen) ergibt die zweite nie weniger; beide sind genau dann gleich, wenn die Grundlage nach dem
-Wortlaut mindestens 2 050,52 Euro beträgt, und der Beitrag unterscheidet sich um höchstens 28,49 Euro im Monat
-(`uv_option_lesarten`). Nach dem Wortlaut liegt die Grundlage bei Option unter jener ohne Option, wenn die Einkünfte samt
-vorgeschriebenen Beiträgen abzüglich Gewinnabzug höchstens null sind (`uv_option_wortlaut_unter_ohne_option`).
-Weitere Beitragsgrundlagen sind dabei nicht berücksichtigt: Nach § 23 Abs 10 ist dann „die höhere der in Betracht kommenden
-Mindestbeitragsgrundlagen maßgeblich“.
+  **Modell:** Das Modell folgt weiter dem Wortlaut (`uvMindestOption`, Annahme 4) und stellt die zweite Lesart daneben
+  (`uvMindestOptionUvBetrag`: der Betrag der Unfallversicherung aus sublit. bb). Für die endgültige Grundlage (Beträge 2026,
+  ohne weitere Beitragsgrundlagen) ergibt die zweite nie weniger; beide sind genau dann gleich, wenn die Grundlage nach dem
+  Wortlaut mindestens 2 050,52 Euro beträgt, und der Beitrag unterscheidet sich um höchstens 28,49 Euro im Monat
+  (`uv_option_lesarten`). Nach dem Wortlaut liegt die Grundlage bei Option unter jener ohne Option, wenn die Einkünfte samt
+  vorgeschriebenen Beiträgen abzüglich Gewinnabzug höchstens null sind (`uv_option_wortlaut_unter_ohne_option`).
+  Weitere Beitragsgrundlagen sind dabei nicht berücksichtigt: Nach § 23 Abs 10 ist dann „die höhere der in Betracht kommenden
+  Mindestbeitragsgrundlagen maßgeblich“.
 
 ### BSVG ab 2027: Beim Aufschub oder bei Erwerbstätigkeit neben der Pension ergeben die zwei Teile 17,00 Prozent statt 17,4 Prozent
 **Art:** Materialien
