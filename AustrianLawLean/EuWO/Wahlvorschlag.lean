@@ -1,10 +1,13 @@
 import AustrianLawLean.BPraesWG.Wahlvorschlag
+import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.VfGG.WahlanfechtungVfGH
 
 /-!
-# Europawahl: Stichtag, Wahlvorschlag, Unterstützung und Prüfung (§§ 2, 30, 31, 34 bis 38, 84 EuWO)
+# Europawahl: Stichtag, Wahlvorschlag, Unterstützung, Prüfung und Anfechtung (§§ 2, 30, 31, 34 bis 38, 79, 80, 84 EuWO)
 
 Fassung: RIS, geltende Fassungen am 11. Dezember 2026 (Europawahlordnung – EuWO, BGBl. Nr. 117/1996,
-Gesetzesnummer 10001436). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
+Gesetzesnummer 10001436; Verfassungsgerichtshofgesetz 1953, Gesetzesnummer 10000245, §§ 67 und 68, Stand 23. Dezember
+2026). Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 § 2 EuWO (`NOR40137011`): „(1) Die Wahl ist von der Bundesregierung durch Verordnung im Bundesgesetzblatt
 auszuschreiben. Die Verordnung hat den Wahltag zu enthalten, der von der Bundesregierung im Einvernehmen mit dem
@@ -83,6 +86,20 @@ Art 141 Abs 1 lit a B-VG (Fassung vom 12. 12. 2026) nennt als Zuständigkeit des
 Anfechtung der Wahl zum Europäischen Parlament; auf diese Bestimmung stützen sich die Entscheidungen unten
 (Normenliste der RIS-Rechtssätze: `B-VG Art141 Abs1 lita`).
 
+§ 79 EuWO (`NOR12015733`): „(1) Dem zustellungsbevollmächtigten Vertreter einer Partei steht es frei, gegen die
+ziffernmäßigen Ermittlungen einer Landeswahlbehörde innerhalb von drei Tagen nach der gemäß § 76 Abs. 6 erfolgten
+Verlautbarung, gegen die ziffernmäßigen Ermittlungen der Bundeswahlbehörde innerhalb von drei Tagen nach der gemäß
+§ 78 Abs. 4 erfolgten Verlautbarung bei der Bundeswahlbehörde schriftlich Einspruch zu erheben.“
+
+§ 67 Abs 2 letzter Satz VfGG (`NOR40166685`): „Eine Wahlanfechtung kann auch der Wahlwerber einbringen, der behauptet,
+dass ihm die Wählbarkeit im Wahlverfahren rechtswidrig aberkannt wurde.“
+
+§ 68 Abs 1 Satz 1 VfGG (`NOR40166299`): „Soweit das in Betracht kommende Gesetz (im Folgenden Wahlordnung genannt)
+nicht anderes bestimmt, ist die Wahlanfechtung binnen vier Wochen nach Beendigung des Wahlverfahrens oder, wenn sie auf
+die Rechtswidrigkeit eines Bescheides oder einer Entscheidung einer Verwaltungsbehörde oder eines Erkenntnisses oder
+Beschlusses eines Verwaltungsgerichtes gegründet wird, binnen vier Wochen nach seiner bzw. ihrer Zustellung
+einzubringen.“
+
 § 84 EuWO (`NOR40137016`): „(1) Der Beginn und Lauf einer in diesem Bundesgesetz vorgesehenen Frist wird durch
 Sonntage oder gesetzliche Feiertage nicht behindert. Das gleiche gilt für Samstage und den Karfreitag. […] (2) Die
 Tage des Postlaufes werden in die Frist eingerechnet.“
@@ -130,6 +147,39 @@ WI2/2014, WI-8/04, WI-4/96), ebenso zu § 31 (1 Treffer, G144/96, ein Individual
   11. Juni 2024, zwei Tage nach dem Wahltag, eingelangte Eingabe gegen die »Zurückweisung des Wahlvorschlages sowie
   des Wahlverfahrens«; auch die Nichtzulassung kann also erst nach der Verlautbarung angefochten werden
   (Rechtsprechungssatz `anfechtung_wi2_2024`).
+Abgefragt (23. 12. 2026), `ris.py judikatur "EuropawahlO §79" --gericht Vfgh` (nur WI2/2014, auch als
+Entscheidungstext), Suchworte ‚ziffernmäßig* Einspruch‘ (13 Treffer) und ‚Wählbarkeit aberkannt‘ (17 Treffer),
+`VfGG §67` (162 Rechtssätze, die ersten 100 nach dem Wort ‚Wählbarkeit‘ durchsucht): keine Entscheidung zum
+Wahlwerber bei der Europawahl.
+
+* **VfGH WI2/2014, 22. 8. 2014** (`ECLI:AT:VFGH:2014:WI2.2014`), Entscheidungstext Punkt 1.3: »Nun sieht §79 EuWO
+  administrative Einsprüche an die Bundeswahlbehörde – iS eines Instanzenzuges nach §68 Abs1 VfGG (§80 EuWO ist zwar
+  im Hinblick auf die Dauer der Anfechtungsfrist die speziellere Regelung [vgl. VfSlg 17.269/2004], nicht aber im
+  Hinblick auf den Beginn des Fristenlaufes, soweit die Anfechtung auf die Rechtswidrigkeit eines Bescheides gegründet
+  wird) – vor, doch nur gegen die ziffernmäßigen Ermittlungen einer Landes- oder der Bundeswahlbehörde.« Für alle
+  anderen Rechtswidrigkeiten steht nach derselben Stelle die unmittelbare Anfechtung offen. Die Entscheidung selbst
+  betraf nur solche anderen Rechtswidrigkeiten (Rechtsprechungssatz `zwei_wege_wi2_2014`).
+* **VfGH WI-1/87, 2. 3. 1987** (`ECLI:AT:VFGH:1987:WI1.1987`), Nationalratswahl 1986, Leitsatz: »Zustellung des
+  Bescheides bzw. Verlautbarung der Entscheidung über einen Einspruch kann nicht die zu unmittelbaren Anfechtung der
+  Wahl verlängern oder neu in Gang setzen«; soweit »ziffernmäßige Ermittlungen« gerügt wurden, war »der zwingend
+  vorgesehene Instanzenzug hinsichtlich des hier entscheidenden Punktes nicht erschöpft«. Er erging zur NRWO 1971; die
+  Übertragung auf die EuWO ist eine **Analogie**. Nach demselben Rechtssatz ist zur nachträglichen Anfechtung nicht
+  berechtigt, wer den Einspruch ungenützt lässt, »es sei denn, daß das zunächst unangefochten gelassene (ursprüngliche)
+  Wahlergebnis infolge eines von anderer Seite angestrengten (administrativen) Rechtsmittelverfahrens« verändert wird.
+  WI-1/87 und WI2/2014 ergingen zu früheren Fassungen des § 68 VfGG.
+* **VfGH WI13/2016, 6. 3. 2017** (`ECLI:AT:VFGH:2017:WI13.2016`), Wiener Gemeindewahlordnung: Die Nachprüfung der
+  ziffernmäßigen Ermittlung ist dem Einspruchsverfahren vorbehalten (ebenfalls **Analogie**).
+* **VfGH WI1/2025 ua, 22. 9. 2025** (`ECLI:AT:VFGH:2025:WI1.2025`), Vorarlberger Gemeindewahl, zu § 67 Abs 2 letzter
+  Satz VfGG: »Unter Aberkennung der Wählbarkeit sind nur solche Maßnahmen zu verstehen, durch die der Wahlwerber davon
+  ausgeschlossen wird, gewählt zu werden«; »Unter Aberkennung der Wählbarkeit ist demgemäß insbesondere auch die
+  Nichtzulassung zur Wahl aus in der Person des Wahlwerbers gelegenen Gründen zu verstehen, nicht hingegen die
+  Zurückweisung eines Wahlvorschlages aus anderen Gründen.« Ebenso VfGH WI9/2020, 25. 11. 2020
+  (`ECLI:AT:VFGH:2020:WI9.2020`, fehlende Staatsbürgerschaft). VfGH WI2/2020, 13. 6. 2020
+  (`ECLI:AT:VFGH:2020:WI2.2020`, fehlende Zustimmungserklärung als Wahlwerber): Aberkennung bejaht.
+  Dagegen nimmt der ältere Rechtssatz VfGH WI4/2013, 17. 9. 2013 (`ECLI:AT:VFGH:2013:WI4.2013`), zur Wahl der
+  Mitglieder des Bundesrates an, »Durch die Zurückweisung des Wahlvorschlages wurde den beiden Wahlwerbern ihre
+  Wählbarkeit aberkannt«, ohne Gründe in ihrer Person zu nennen; das Modell folgt der jüngeren, ausdrücklichen
+  Abgrenzung (WI1/2025).
 * Zur Frage, ob bei der Anfechtung der Europawahl der Postlauf eingerechnet wird, wurde keine Entscheidung gefunden;
   das Modell folgt § 84 Abs 2 EuWO und liest „in die Frist eingerechnet“ so, dass die Anfechtung innerhalb der Woche
   beim VfGH einlangen muss (**Lesart**). Für die gleich gebaute Anfechtung der Bundespräsidentenwahl hat der VfGH so
@@ -163,6 +213,12 @@ WI2/2014, WI-8/04, WI-4/96), ebenso zu § 31 (1 Treffer, G144/96, ein Individual
   (ohne Abgeordnete und Mitglieder des Europäischen Parlaments) nach VfGH WI4/2024, für jeden ohne Kostenbeitrag nach
   VfGH WI-4/96. Wer
   zu Unrecht nicht veröffentlicht wurde, kann nur die Nichtzulassung anfechten.
+* **Zwei Wege, zwei Fristbeginne (`zwei_wege`, `ziffern_rechtzeitig_gdw`):** Wer die ziffernmäßigen Ermittlungen
+  rügt, erhebt zuerst binnen drei Tagen Einspruch (§ 79 EuWO) und hat dann eine Woche ab Zustellung des Bescheids
+  (VfGH WI2/2014, § 68 Abs 1 VfGG; die Aussage steht in einer Entscheidung, die selbst andere Rügen betraf); wer anderes rügt, hat die Woche ab der Verlautbarung. Am selben Tag kann die eine
+  Rüge rechtzeitig und die andere verspätet sein. Ohne fristgerechten Einspruch zum gerügten Punkt ist die ziffernmäßige
+  Rüge im Modell nie als rechtzeitig festgestellt (`ohne_einspruch_nie`, **Analogie** zu VfGH WI-1/87), bei einer
+  Änderung durch ein fremdes Rechtsmittel `offen`.
 * **Die Termine sind geordnet (`termine_geordnet`, ausgewiesen: Zahlen des Gesetzes):** Stichtag (spätestens 72. Tag vor dem Wahltag), Vorlage und
   förmliche Erklärung der Unionsbürger (44. Tag, 17 Uhr), Ergänzung und Zurückziehung einer Unterstützung (41. Tag),
   Zurückziehung des Wahlvorschlags (34. Tag, 17 Uhr), Zurückweisung und Abschluss (spätestens 31. Tag).
@@ -181,18 +237,13 @@ WI2/2014, WI-8/04, WI-4/96), ebenso zu § 31 (1 Treffer, G144/96, ein Individual
   und sagt nicht, ob der Vorschlag zurückzuweisen ist oder als nicht eingebracht gilt.
 * Ob eine Zurückziehung nach § 34 Abs 2 glaubhaft gemacht ist (Irrtum, Täuschung, Drohung): Wertung, nicht modelliert;
   das Modell nimmt die Zahl der gültigen Unterstützungserklärungen als Eingabe.
-* Wer außer dem zustellungsbevollmächtigten Vertreter anfechten kann: Nach § 67 Abs 2 letzter Satz VfGG
-  (Fassung vom 12. 12. 2026) kann auch ein Wahlwerber anfechten, der behauptet, dass ihm die Wählbarkeit im
-  Wahlverfahren rechtswidrig aberkannt wurde; ob und wie weit das neben § 80 EuWO für die Europawahl gilt, ist nicht modelliert.
-  `Legitimation.keine` sagt nur, dass der Vertreter (§ 80 Satz 1) nicht befugt ist.
-* Der Beginn der Wochenfrist bei einer Anfechtung, die auf einen Bescheid gegründet wird (Einspruch nach § 79 EuWO
-  gegen ziffernmäßige Ermittlungen): Der Rechtssatz VfGH WI2/2014 (`ECLI:AT:VFGH:2014:WI2.2014`) nennt § 80 EuWO
-  »zwar im Hinblick auf die Dauer der Anfechtungsfrist die speziellere Regelung, nicht aber im Hinblick auf den Beginn
-  des Fristenlaufes, soweit die Anfechtung auf die Rechtswidrigkeit eines Bescheides gegründet wird« (§ 68 Abs 1
-  VfGG: Zustellung des Bescheids). Die Entscheidung selbst betraf sonstige Rechtswidrigkeiten des Wahlverfahrens:
-  Verlautbarung am 6. Juni 2014, am 13. Juni 2014 persönlich übergebene Anfechtung rechtzeitig (Punkt 1.4,
-  `anfechtung_wi2_2014`). `anfechtungRechtzeitig` rechnet die Woche stets ab der Verlautbarung und kennt keinen
-  anderen Beginn.
+* Ob § 67 Abs 2 letzter Satz VfGG (Wahlwerber) neben § 80 Satz 1 EuWO gilt: Dazu wurde keine Entscheidung zur
+  Europawahl gefunden. Das Modell gibt dem Wahlwerber deshalb höchstens `offen` (`wahlwerberLegitimation`); auch
+  Frist und Umfang seiner Anfechtung sind nicht modelliert. `Legitimation.keine` sagt nur, dass der Vertreter
+  (§ 80 Satz 1) nicht befugt ist.
+* Beim Einspruch (§ 79): die Begründung (Abs 2), die Richtigstellung und neue Verlautbarung nach einem erfolgreichen
+  Einspruch (Abs 3; `befund` nimmt an, dass es keine gab), Umfang und Frist der Anfechtung nach einem fremden
+  Rechtsmittel (VfGH WI-1/87), und ob eine Rüge ziffernmäßige Ermittlungen betrifft (Eingabe `Ruege`).
 * Der Umfang der Anfechtung (Nichtigerklärung des ganzen Verfahrens oder eines Teils, § 80 Satz 2) und die
   Entscheidung des VfGH in der Sache; das Modell sagt nur, ob die Anfechtung rechtzeitig und der Vertreter legitimiert
   ist.
@@ -220,10 +271,26 @@ ist nach dem Wortlaut allein nicht anfechtungsberechtigt (`keine`), nach dem VfG
 Ob der Vorschlag rechtlich zu veröffentlichen war, entscheidet im Modell nur `EuWO.Wahlvorschlag.pruefen` (die
 modellierten Voraussetzungen).
 
+### Frist der Europawahl-Anfechtung: § 80 nennt nur die Verlautbarung, der VfGH lässt sie bei einer Bescheid-Anfechtung mit der Zustellung beginnen
+**Art:** Höchstgericht
+
+**Wortlaut:** § 80 Satz 1 EuWO (`NOR40116112`): „Innerhalb einer Woche vom Tag der Verlautbarung kann die Feststellung
+der Bundeswahlbehörde (§ 78) beim Verfassungsgerichtshof wegen jeder behaupteten Rechtswidrigkeit des Wahlverfahrens
+vom zustellungsbevollmächtigten Vertreter eines veröffentlichten Wahlvorschlags (§ 36) angefochten werden.“
+
+**Rechtsprechung:** VfGH WI2/2014, 22. 8. 2014 (`ECLI:AT:VFGH:2014:WI2.2014`), Rechtssatz: »§80 EuWO ist zwar im
+Hinblick auf die Dauer der Anfechtungsfrist die speziellere Regelung, nicht aber im Hinblick auf den Beginn des
+Fristenlaufes, soweit die Anfechtung auf die Rechtswidrigkeit eines Bescheides gegründet wird«.
+
+Die Entscheidung selbst betraf andere Rügen; der Satz zum Fristbeginn trug ihr Ergebnis nicht.
+
+**Modell:** `befund` folgt dem Rechtssatz. Der Unterschied zur Rechnung allein ab der Verlautbarung
+(`anfechtungRechtzeitig`) an einem Beispiel: `zwei_wege_wi2_2014`.
+
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 30 bis 38, 80, 84 EuWO, VfGH WI4/2024, WI2/2024, WI-4/96, WI-8/04 | `zu_wenig_unterstuetzung_zurueckweisen`, `vergleich_bpraeswg`, `sammelzeit_mindestens_28`, `anfechtung_wi8_04`, `anfechtung_wi4_2024`, `anfechtung_wi4_96`, `anfechtung_wi2_2024`
+-- Modultabelle: §§ 2, 30 bis 38, 79, 80, 84 EuWO, §§ 67, 68 VfGG, VfGH WI4/2024, WI2/2024, WI2/2014, WI-4/96, WI-8/04, WI-1/87 | `zu_wenig_unterstuetzung_zurueckweisen`, `vergleich_bpraeswg`, `sammelzeit_mindestens_28`, `anfechtung_wi8_04`, `anfechtung_wi4_2024`, `anfechtung_wi4_96`, `anfechtung_wi2_2024`, `zwei_wege`, `ziffern_rechtzeitig_gdw`, `ohne_einspruch_nie`
 
 namespace AustrianLawLean.EuWO.Wahlvorschlag
 
@@ -575,6 +642,221 @@ theorem anfechtung_wi4_96 (v : Vorschlag) (h : v.kostenbeitragErlegt = false) :
     pruefen v = .nichtEingebracht ∧ legitimation false v = .keine := by
   have hp : pruefen v = .nichtEingebracht := by simp [pruefen, h]
   exact ⟨hp, by simp [legitimation, hp]⟩
+
+/-! ## Einspruch gegen ziffernmäßige Ermittlungen und zweiter Fristbeginn (§§ 79, 80 EuWO, § 68 Abs 1 VfGG) -/
+
+open Grundlagen.Wertung (Wertung)
+
+/-- Was zum Einspruch geschehen ist (§ 79). Alle Angaben sind Tatsachen ohne Voreinstellung; Tage als Tageszahlen. -/
+structure Einspruchsweg where
+  /-- Tag der Verlautbarung der angegriffenen Ermittlungen (§ 76 Abs 6 oder § 78 Abs 4). -/
+  ermittlungVerlautbart : Nat
+  /-- Tag, an dem der Einspruch bei der Bundeswahlbehörde einlangt; `none`: keiner erhoben. -/
+  einspruch : Option Nat
+  /-- Der Einspruch rügt den Punkt, den die Anfechtung rügt. -/
+  betrifftPunkt : Bool
+  /-- Tag der Zustellung des Bescheids, mit dem der Einspruch abgewiesen wird (§ 79 Abs 4); `none`: noch nicht
+      zugestellt. -/
+  zustellung : Option Nat
+  /-- Das Ergebnis wurde durch das Rechtsmittel eines anderen verändert (Ausnahme nach VfGH WI-1/87). -/
+  durchFremdesRechtsmittelVeraendert : Bool
+  deriving DecidableEq, Repr
+
+/-- Was die Anfechtung rügt. Ob eine Rüge die ziffernmäßigen Ermittlungen betrifft, entscheidet der Aufrufer. -/
+inductive Ruege where
+  /-- Die ziffernmäßigen Ermittlungen: Weg über den Einspruch. -/
+  | ziffernmaessig (w : Einspruchsweg)
+  /-- Sonstige Rechtswidrigkeiten des Wahlverfahrens: unmittelbare Anfechtung. -/
+  | sonstige
+  deriving DecidableEq, Repr
+
+/-- § 79 Abs 1 mit § 84: Der Einspruch ist „innerhalb von drei Tagen“ nach der Verlautbarung erhoben (bis zum dritten
+    Tag; § 84 Abs 1: Samstage, Sonn- und Feiertage hindern den Lauf nicht; „einlangt“ als Lesart wie bei der
+    Anfechtung) und rügt den angefochtenen Punkt. Dass ein vor der Verlautbarung eingelangter Einspruch nicht zählt,
+    ist eine Lesart von „nach der … Verlautbarung“. -/
+def einspruchWirksam (w : Einspruchsweg) : Bool :=
+  match w.einspruch with
+  | none => false
+  | some e => w.ermittlungVerlautbart ≤ e && e ≤ w.ermittlungVerlautbart + 3 && w.betrifftPunkt
+
+/-- Die Zustellung des Bescheids; ein Tag vor dem Einspruch kann nicht vorkommen und zählt nicht. -/
+def bescheid (w : Einspruchsweg) : Option Nat :=
+  w.zustellung.filter fun z => w.einspruch.all fun e => e ≤ z
+
+/-- Ergebnis für eine Anfechtung: Zeit und Weg. Die Befugnis des Einbringers ist eine eigene Frage (`legitimation`). -/
+inductive Fristbefund where
+  /-- Vor der Verlautbarung des Ergebnisses (VfGH WI2/2024). -/
+  | zuFrueh
+  /-- Nach dem Ende der Woche. -/
+  | verspaetet
+  /-- Ziffernmäßige Rüge ohne fristgerechten Einspruch zu diesem Punkt oder vor Zustellung des Bescheids darüber
+      (**Analogie** zu VfGH WI-1/87). -/
+  | instanzenzugNichtErschoepft
+  /-- Fristgerecht auf dem für die Rüge vorgesehenen Weg. -/
+  | rechtzeitig
+  /-- Ohne eigenen wirksamen Einspruch, aber das Ergebnis wurde durch das Rechtsmittel eines anderen verändert: Nach
+      VfGH WI-1/87 ist die Anfechtung dann nicht schon deshalb ausgeschlossen; Umfang und Frist regelt das Modell
+      nicht. -/
+  | offen
+  deriving DecidableEq, Repr
+
+/-- §§ 79, 80 EuWO mit § 68 Abs 1 VfGG (VfGH WI2/2014): `verlautbarung` ist der Tag der Verlautbarung nach § 80,
+    `einlangen` der Tag, an dem die Anfechtung beim VfGH einlangt. Die sonstige Rüge läuft ab der Verlautbarung, die
+    ziffernmäßige ab der Zustellung des Bescheids über den Einspruch; die Dauer ist beide Male die Woche des § 80.
+    Angenommen ist, dass die Verlautbarung nicht widerrufen wurde: Ein erfolgreicher Einspruch führt nach § 79 Abs 3
+    zu einer neuen Verlautbarung, die das Modell nicht abbildet. -/
+def befund (verlautbarung einlangen : Nat) : Ruege → Fristbefund
+  | .sonstige =>
+      if einlangen < verlautbarung then .zuFrueh
+      else if anfechtungRechtzeitig verlautbarung einlangen then .rechtzeitig else .verspaetet
+  | .ziffernmaessig w =>
+      if einlangen < verlautbarung then .zuFrueh
+      else if einspruchWirksam w then
+        match bescheid w with
+        | none => .instanzenzugNichtErschoepft
+        | some z =>
+            if einlangen < z then .instanzenzugNichtErschoepft
+            else if anfechtungRechtzeitig z einlangen then .rechtzeitig else .verspaetet
+      else if w.durchFremdesRechtsmittelVeraendert then .offen
+      else .instanzenzugNichtErschoepft
+
+/-- Die ziffernmäßige Rüge ist genau dann rechtzeitig, wenn die Anfechtung nicht vor der Verlautbarung einlangt, der
+    Einspruch wirksam war, der Bescheid zugestellt ist und die Anfechtung am Tag der Zustellung oder binnen sieben
+    Tagen danach einlangt. Für alle Tage. -/
+theorem ziffern_rechtzeitig_gdw (v e : Nat) (w : Einspruchsweg) :
+    befund v e (.ziffernmaessig w) = .rechtzeitig ↔
+      v ≤ e ∧ einspruchWirksam w = true ∧ ∃ z, bescheid w = some z ∧ z ≤ e ∧ e ≤ z + 7 := by
+  unfold befund
+  by_cases hv : e < v
+  · simp [hv]; omega
+  · cases hw : einspruchWirksam w
+    · cases hf : w.durchFremdesRechtsmittelVeraendert <;> simp [hv, hw, hf]
+    · cases hz : bescheid w with
+      | none => simp [hv, hw, hz]
+      | some z =>
+        by_cases h1 : e < z
+        · simp [hv, hw, hz, h1]; omega
+        · simp [hv, hw, hz, h1, anfechtungRechtzeitig]; omega
+
+/-- **Zwei Wege:** Liegt der Tag des Einlangens mehr als eine Woche nach der Verlautbarung, aber höchstens eine Woche
+    nach der Zustellung des abweisenden Bescheids über einen wirksamen Einspruch, so ist die ziffernmäßige Rüge
+    rechtzeitig und jede sonstige Rüge verspätet: Der Bescheid setzt deren Frist nicht neu in Gang (**Analogie** zu
+    VfGH WI-1/87). Die Verlautbarung wurde nicht widerrufen (Annahme von `befund`). -/
+theorem zwei_wege (v z e : Nat) (w : Einspruchsweg) (hw : einspruchWirksam w = true) (hz : bescheid w = some z)
+    (h1 : v + 7 < e) (h2 : z ≤ e) (h3 : e ≤ z + 7) :
+    befund v e (.ziffernmaessig w) = .rechtzeitig ∧ befund v e .sonstige = .verspaetet := by
+  refine ⟨(ziffern_rechtzeitig_gdw v e w).2 ⟨by omega, hw, z, hz, h2, h3⟩, ?_⟩
+  have h4 : ¬ e < v := by omega
+  have h5 : anfechtungRechtzeitig v e = false := by simp [anfechtungRechtzeitig]; omega
+  simp [befund, h4, h5]
+
+/-- Ohne Einspruch steht die ziffernmäßige Rüge an keinem Tag als rechtzeitig fest (**Analogie** zu VfGH WI-1/87);
+    hat ein fremdes Rechtsmittel das Ergebnis verändert, ist sie nach derselben Entscheidung `offen`. -/
+theorem ohne_einspruch_nie (v e : Nat) (w : Einspruchsweg) (h : w.einspruch = none) :
+    befund v e (.ziffernmaessig w) ≠ .rechtzeitig := by
+  intro hb
+  have := ((ziffern_rechtzeitig_gdw v e w).1 hb).2.1
+  simp [einspruchWirksam, h] at this
+
+/-- Beispiel (angenommen): Verlautbarung am Mittwoch, 27. Juni 2029, Einspruch am Samstag, 30. Juni (dritter Tag),
+    Bescheid am Montag, 16. Juli zugestellt. -/
+def musterWeg : Einspruchsweg :=
+  { ermittlungVerlautbart := AVG.Fristen.tagNr 2029 6 27, einspruch := some (AVG.Fristen.tagNr 2029 6 30),
+    betrifftPunkt := true, zustellung := some (AVG.Fristen.tagNr 2029 7 16), durchFremdesRechtsmittelVeraendert := false }
+
+/-- **Rechtsprechungssatz** (VfGH WI2/2014, `ECLI:AT:VFGH:2014:WI2.2014`, Punkt 1.3; dass die sonstige Rüge nicht neu
+    zu laufen beginnt, ist eine **Analogie** zu VfGH WI-1/87), angewandt auf angenommene Daten: Am 23. Juli 2029 ist die
+    ziffernmäßige Rüge rechtzeitig, obwohl die Woche ab der Verlautbarung längst abgelaufen ist; die sonstige Rüge ist
+    an diesem Tag verspätet. Am 24. Juli ist auch die ziffernmäßige Rüge verspätet, am 15. Juli, vor der Zustellung,
+    noch nicht zulässig. -/
+theorem zwei_wege_wi2_2014 :
+    befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 23) (.ziffernmaessig musterWeg) = .rechtzeitig ∧
+    befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 23) .sonstige = .verspaetet ∧
+    befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 24) (.ziffernmaessig musterWeg) = .verspaetet ∧
+    befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 15) (.ziffernmaessig musterWeg)
+      = .instanzenzugNichtErschoepft ∧
+    befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 16) (.ziffernmaessig musterWeg) = .rechtzeitig ∧
+    befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 6 26) .sonstige = .zuFrueh ∧
+    befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 4) .sonstige = .rechtzeitig := by
+  decide
+
+/-- Anwendung von `zwei_wege` auf dieselben Daten. -/
+example :
+    befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 23) (.ziffernmaessig musterWeg) = .rechtzeitig ∧
+    befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 23) .sonstige = .verspaetet :=
+  zwei_wege _ (AVG.Fristen.tagNr 2029 7 16) _ musterWeg (by decide) (by decide) (by decide) (by decide) (by decide)
+
+/-- Ausgewiesen (entfaltet `einspruchWirksam`, `bescheid` und `befund`). Die Grenze des Einspruchs beidseitig (§ 84 Abs 1: der Samstag zählt und das Fristende rückt nicht): am 30. Juni
+    wirksam, am Sonntag, 1. Juli nicht; zum falschen Punkt oder gar nicht erhoben ebenso nicht. -/
+theorem einspruch_grenzen :
+    einspruchWirksam musterWeg = true ∧
+    einspruchWirksam { musterWeg with einspruch := some (AVG.Fristen.tagNr 2029 7 1) } = false ∧
+    einspruchWirksam { musterWeg with betrifftPunkt := false } = false ∧
+    einspruchWirksam { musterWeg with einspruch := none } = false ∧
+    befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 23)
+      (.ziffernmaessig { musterWeg with zustellung := none }) = .instanzenzugNichtErschoepft ∧
+    befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 4)
+      (.ziffernmaessig { musterWeg with einspruch := none, durchFremdesRechtsmittelVeraendert := true }) = .offen ∧
+    bescheid { musterWeg with zustellung := some (AVG.Fristen.tagNr 2029 6 29) } = none := by
+  decide
+
+/-- Anwendung von `ohne_einspruch_nie` und `ziffern_rechtzeitig_gdw`. -/
+example : befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 4)
+    (.ziffernmaessig { musterWeg with einspruch := none }) ≠ .rechtzeitig :=
+  ohne_einspruch_nie _ _ _ rfl
+
+example : befund (AVG.Fristen.tagNr 2029 6 27) (AVG.Fristen.tagNr 2029 7 20) (.ziffernmaessig musterWeg)
+    = .rechtzeitig :=
+  (ziffern_rechtzeitig_gdw _ _ _).2
+    ⟨by decide, by decide, AVG.Fristen.tagNr 2029 7 16, by decide, by decide, by decide⟩
+
+/-! ## Der Wahlwerber (§ 67 Abs 2 letzter Satz VfGG) -/
+
+/-- Was einem Wahlwerber widerfahren ist. -/
+inductive Massnahme where
+  /-- Von der Parteiliste gestrichen, weil nicht wählbar (§ 34 Abs 3 Satz 2). -/
+  | gestrichenNichtWaehlbar
+  /-- Gestrichen, weil seine schriftliche Erklärung fehlt (§ 34 Abs 3 Satz 2). -/
+  | gestrichenOhneZustimmung
+  /-- Als überzähliger Bewerber gestrichen (§ 36 Abs 1 Satz 2). -/
+  | gestrichenUeberzaehlig
+  /-- Wahlvorschlag aus Gründen zurückgewiesen, die nicht in der Person des Wahlwerbers liegen. -/
+  | vorschlagAusSonstigenGruenden
+  deriving DecidableEq, Repr
+
+/-- Ist die Wählbarkeit „aberkannt“? Nach VfGH WI1/2025 und WI9/2020 (Ausschluss aus Gründen in der Person, nicht die
+    Zurückweisung aus anderen Gründen), übertragen von Gemeindewahlen (**Analogie**). Fehlende Zustimmung: wie VfGH
+    WI2/2020 (**Analogie**). Überzählige: nicht entschieden. -/
+def waehlbarkeitAberkannt : Massnahme → Wertung
+  | .gestrichenNichtWaehlbar => .ja
+  | .gestrichenOhneZustimmung => .ja
+  | .gestrichenUeberzaehlig => .offen
+  | .vorschlagAusSonstigenGruenden => .nein
+
+/-- Befugnis des Wahlwerbers zur Anfechtung der Europawahl: ohne Aberkennung der Wählbarkeit `nein` (§ 80 Satz 1
+    nennt nur den Vertreter, § 67 Abs 2 letzter Satz VfGG verlangt die Aberkennung). Sonst höchstens `offen`: Ob
+    dieser Satz neben § 80 EuWO gilt, ist zur Europawahl nicht entschieden (Lesart). -/
+def wahlwerberLegitimation (m : Massnahme) : Wertung :=
+  Wertung.und (waehlbarkeitAberkannt m) .offen
+
+/-- Ausgewiesen (entfaltet `waehlbarkeitAberkannt`). Ausgänge: `nein` genau bei der Zurückweisung aus sonstigen Gründen, sonst `offen`, nie `ja`. -/
+theorem wahlwerber_nie_festgestellt (m : Massnahme) :
+    wahlwerberLegitimation m ≠ .ja ∧
+    (wahlwerberLegitimation m = .nein ↔ m = .vorschlagAusSonstigenGruenden) := by
+  cases m <;> decide
+
+example : wahlwerberLegitimation .gestrichenNichtWaehlbar = .offen ∧
+    wahlwerberLegitimation .vorschlagAusSonstigenGruenden = .nein := by decide
+
+/-- Der Unterschied zum VfGG-Modell allein: Dort ist der Wahlwerber, der die Aberkennung behauptet, bei jedem
+    Gegenstand berechtigt, auch beim Europäischen Parlament; dieses Modell lässt wegen § 80 Satz 1 EuWO offen, ob das
+    hier gilt. -/
+theorem wahlwerber_vfgg_allein (gesamt : Nat) (k : Bool) :
+    VfGG.WahlanfechtungVfGH.anfechtungsberechtigt .europaparlament (.wahlwerber true) gesamt k = .ja ∧
+    wahlwerberLegitimation .gestrichenNichtWaehlbar = .offen :=
+  ⟨(VfGG.WahlanfechtungVfGH.berechtigung_wahlwerber _ _ _).1, by decide⟩
+
+example := wahlwerber_vfgg_allein 0 true
 
 /-! ## Anwendungen der allgemeinen Sätze auf konkrete Daten -/
 
