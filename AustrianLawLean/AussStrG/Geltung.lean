@@ -4,11 +4,13 @@ import AustrianLawLean.ZPO.Prozessfaehigkeit
 /-!
 # Zeitliches Regime des AußStrG (§§ 199, 202, 203, 207c bis 207q)
 
-Ab welchem Tag ein Absatz der §§ 1 bis 35 im heutigen Wortlaut gilt, steht in `fassungAb` (für Teile eines Absatzes in eigenen Konstanten); `Geltung.stand` entscheidet danach. Datiert rechnen die Funktionen, die einen Tag als Eingabe nehmen. Nicht datiert sind unter anderem §§ 1 bis 3, `selbstHandeln`, `vertreterBefugt6`, `vertretungspflicht6`, `auftragBevollmaechtigten`, § 9, § 10 Abs 6, §§ 14 bis 17, § 21, § 23 Abs 2, § 26, `fortsetzungNachRuhen`, § 28 Abs 4 bis 6 und §§ 32 bis 34: Sie gelten für die heutige Rechtslage, und für eine frühere sagen sie nichts. Maßgeblicher Tag ist der in § 203 bzw. § 207h genannte Anknüpfungstag, sonst der Tag der Verfahrenshandlung. Spätere Pakete erweitern `fassungAb` und die Übergangsregeln.
+Ab welchem Tag ein Absatz der §§ 1 bis 80a im heutigen Wortlaut gilt, steht in `fassungAb` (für Teile eines Absatzes in eigenen Konstanten); `Geltung.stand` entscheidet danach. Datiert rechnen die Funktionen, die einen Tag als Eingabe nehmen. Nicht datiert sind unter anderem §§ 1 bis 3, `selbstHandeln`, `vertreterBefugt6`, `vertretungspflicht6`, `auftragBevollmaechtigten`, § 9, § 10 Abs 6, §§ 14 bis 17, § 21, § 23 Abs 2, § 26, `fortsetzungNachRuhen`, § 28 Abs 4 bis 6 und §§ 32 bis 34: Sie gelten für die heutige Rechtslage, und für eine frühere sagen sie nichts. Maßgeblicher Tag ist der in § 203 bzw. § 207h genannte Anknüpfungstag, sonst der Tag der Verfahrenshandlung. Spätere Pakete erweitern `fassungAb` und die Übergangsregeln.
 
 Vorfassungen: am 23. Dezember 2026 über die Fassungen des RIS je Stichtag gelesen und Absatz für Absatz verglichen. Seit 1. Jänner 2005 wortgleich (die Vorfassungen änderten nur andere Absätze): § 4 Abs 2; § 5 Abs 1, 3, 4; § 6 Abs 1, 4; § 7 Abs 2; § 10 Abs 1 bis 5; § 13 Abs 1, 3; § 18 Abs 1; § 19 Abs 1, 3, 4, 5; § 20 Abs 1 Satz 1 und 2, Abs 2; § 23 Abs 2; § 25 Abs 1 Z 1 bis 3 und 5, Abs 2; § 30 Abs 1, Abs 2 Satz 1 und 2, Abs 3; § 31 Abs 1 bis 5. Geändert: § 4 Abs 1 (2018), Abs 3 (2009, BGBl I 30/2009); § 5 Abs 2 (2009 und 2018, nur die ABGB-Verweise; das Modell rechnet ab der heutigen Fassung von 2018); § 6 Abs 2 (2018), Abs 3 (26. April 2017, BGBl I 59/2017); § 7 Abs 1 (2009, BGBl I 40/2009); § 10 Abs 6 neu (2011, BGBl I 111/2010); § 13 Abs 2, § 19 Abs 2, § 20 Abs 1 Satz 3 (2018, BGBl I 59/2017); § 23 Abs 1 (2011, BGBl I 111/2010); § 25 Abs 1 Z 4 (2010, BGBl I 58/2010); §§ 18 Abs 2 und 3, 30 Abs 2 Satz 3, 31 Abs 6 neu (2023, BGBl I 77/2023); § 35 (2009: zuerst Bild und Ton, BGBl I 30/2009, dann abgesonderte und Minderjährigenvernehmung, BGBl I 40/2009).
 
-Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 199 (`NOR40079150`), § 202 (`NOR40046830`), § 203 (`NOR40046831`), § 207c (`NOR40105098`), § 207d (`NOR40105200`), § 207g (`NOR40120171`), § 207h (`NOR40124993`), § 207m (`NOR40192644`), § 207o (`NOR40204952`), § 207q (`NOR40254144`).
+§ 59 Abs 3: Der VfGH hat mit Erkenntnis vom 4. Dezember 2014, G135/2014, die Wortfolge „und 60 Abs. 2“ mit Ablauf des 31. Juli 2015 aufgehoben (Kundmachung BGBl I 1/2015); seit dem 1. August 2015 lautet Abs 3 wie heute. Für den Anlassfall gilt die Aufhebung schon vorher (Art 140 Abs 7 B-VG); das Modell rechnet nur den Stichtag.
+
+Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 199 (`NOR40079150`), § 202 (`NOR40046830`), § 203 (`NOR40046831`), § 207c (`NOR40105098`), § 207d (`NOR40105200`), § 207g (`NOR40120171`), § 207h (`NOR40124993`), § 207k (`NOR40173175`), § 207m (`NOR40192644`), § 207o (`NOR40204952`), § 207q (`NOR40254144`).
 
 Zitate:
 
@@ -22,16 +24,10 @@ Zitate:
 * § 207h AußStrG: „Die §§ 10 und 46 in der Fassung des Budgetbegleitgesetzes 2011, BGBl. I Nr. 111/2010, treten mit 1. Juli 2011 in Kraft. Die §§ 23 und 47 in der Fassung des Budgetbegleitgesetzes 2011, BGBl. I Nr. 111/2010, treten mit 1. Mai 2011 in Kraft. § 10 in der Fassung des genannten Bundesgesetzes ist auf Schriftsätze anzuwenden, die nach dem 30. Juni 2011 bei Gericht einlangen. § 46 in der Fassung des Budgetbegleitgesetzes 2011 ist anzuwenden, wenn das Datum der Entscheidung erster Instanz nach dem 30. Juni 2011 liegt. § 47 in der Fassung des Budgetbegleitgesetzes 2011 ist anzuwenden, wenn das Datum der Entscheidung erster Instanz nach dem 30. April 2011 liegt.“
 * § 207m AußStrG: „(1) Die §§ 4, 6 Abs. 2, 13, 19, 20, 82, 102 Abs. 3, 116a bis 131c, 131e, 131g, 132, 132a, 133 bis 141, 145a und 154 samt Überschriften sowie die Überschrift des 10. Abschnittes in der Fassung des 2. Erwachsenenschutz-Gesetzes, BGBl. I Nr. 59/2017 (2. ErwSchG), treten, soweit im Folgenden nichts anderes bestimmt ist, mit 1. Juli 2018 in Kraft und sind auf Verfahren anzuwenden, die nach dem 30. Juni 2018 anhängig sind oder anhängig werden. (2) Die §§ 6 Abs. 3, 88, 90, 102 Abs. 3, 105, 106, 106a, 107a, 110, 133 Abs. 3, 135 Abs. 1 und 140 in der Fassung des Art. 6 Z 3 2. ErwSchG treten mit dem auf die Kundmachung dieses Bundesgesetzes folgenden Tag in Kraft. (3) Ein im Zeitpunkt des Inkrafttretens des 2. ErwSchG anhängiges Verfahren über die Bestellung eines Sachwalters ist nach den §§ 116a bis 126 in der Fassung des 2. ErwSchG in erster Instanz fortzusetzen; ein in höherer Instanz anhängiges Verfahren ist – wenn noch Entscheidungsgrundlagen fehlen – dem Erstgericht zu überweisen und von diesem so fortzusetzen, als ob das Rechtsmittelgericht die Entscheidung aufgehoben und das Verfahren an die erste Instanz zurückverwiesen hätte. Es liegt im Ermessen des Gerichts, ob es den Erwachsenenschutzverein (§ 1 ErwSchVG) mit einer Abklärung im Sinn des § 117a beauftragt. Ist ein einstweiliger Sachwalter bestellt, so ist er mit Inkrafttreten des 2. ErwSchG einstweiliger Erwachsenenvertreter. (4) Für im Zeitpunkt des Inkrafttretens des 2. ErwSchG anhängige Verfahren auf Änderung, Übertragung oder Beendigung der Sachwalterschaft gilt Abs. 3 sinngemäß.“
 * § 207o AußStrG: „§§ 5, 120, 126, 128, 135, 137, 156, 157, 167, 176, 178 und 181 in der Fassung des Bundesgesetzes BGBl. I Nr. 58/2018, treten mit 1. August 2018 in Kraft.“
+* § 207k Abs 1 AußStrG: „Die §§ 59, 123, 145, 145a, 151, 152, 155, 156, 158, 165 Abs. 1 Z 2 und Abs. 2, 166, 168, 174, 174a, 178 und 181 in der Fassung des Erbrechts-Änderungsgesetzes 2015 (ErbRÄG 2015), BGBl. I Nr. 87/2015, treten mit 1. Jänner 2017 in Kraft.“
 * § 207q AußStrG: „§ 18 Abs. 2 und 3, § 30 Abs. 2, § 31 Abs. 6, § 78 Abs. 4, § 95 Abs. 2, § 107 Abs. 1 Z 2a, § 118 Abs. 4, § 120a, § 121 Abs. 6 und § 131 Abs. 4 in der Fassung des Bundesgesetzes BGBl. I Nr. 77/2023 treten mit 14. Juli 2023 in Kraft.“
 
 @nicht-modelliert p199/abs2: Inkrafttreten der Verlassenschaftsbestimmungen 2007 (Paket 8).
-@nicht-modelliert p203/abs6: Übergangsrecht der Beschlüsse, Rechtsmittel, Kosten und Vollstreckung (Paket 8).
-@nicht-modelliert p203/abs7: Übergangsrecht der Beschlüsse, Rechtsmittel, Kosten und Vollstreckung (Paket 8).
-@nicht-modelliert p203/abs8: Übergangsrecht der Beschlüsse, Rechtsmittel, Kosten und Vollstreckung (Paket 8).
-@nicht-modelliert p203/abs9: Übergangsrecht der Beschlüsse, Rechtsmittel, Kosten und Vollstreckung (Paket 8).
-@nicht-modelliert p203/abs10: Übergangsrecht der Beschlüsse, Rechtsmittel, Kosten und Vollstreckung (Paket 8).
-@nicht-modelliert p207h/t1/satz4: § 46 (Rekursfrist, Paket 2).
-@nicht-modelliert p207h/t1/satz5: § 47 (Paket 2).
 @nicht-modelliert p207m/abs3: Übergang laufender Sachwalterschaftsverfahren (Paket 5).
 @nicht-modelliert p207m/abs4: Übergang laufender Änderungsverfahren (Paket 5).
 
@@ -50,7 +46,9 @@ Zum Übergangsrecht der §§ 199 und 203 (Justiz, § 203: 11 Treffer, alle abgef
 
 ## Nicht modelliert
 
-* **Übergangsbestimmungen späterer Pakete:** § 203 Abs 6 bis 10, §§ 204, 205 bis 207b, 207e, 207f, 207i bis 207n, 207p, 207r, 207s, 208 (Paket 8).
+* **Übergangsbestimmungen späterer Pakete:** §§ 204, 205 bis 207b, 207e, 207f, 207i bis 207n, 207p, 207r, 207s, 208 (Paket 8).
+
+@nicht-modelliert p207k/abs3: Verlassenschaftsbestimmungen (§§ 143 ff), späteres Paket.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -105,11 +103,26 @@ def fassungAb (paragraph absatz : Nat) : Datum :=
   | 25, 1 => ⟨2010, 8, 1⟩
   | 30, 2 => ⟨2023, 7, 14⟩
   | 31, 6 => ⟨2023, 7, 14⟩
+  | 46, 3 => ⟨2011, 7, 1⟩
+  | 47, 1 => ⟨2011, 5, 1⟩
+  | 59, 2 => ⟨2017, 1, 1⟩
+  | 59, 3 => ⟨2015, 8, 1⟩
+  | 62, 3 => ⟨2009, 7, 1⟩
+  | 62, 5 => ⟨2009, 7, 1⟩
+  | 63, 1 => ⟨2009, 7, 1⟩
+  | 63, 4 => ⟨2019, 5, 23⟩
+  | 78, 4 => ⟨2023, 7, 14⟩
   | _, _ => inkrafttreten
 
 /-- Ab wann § 10a gilt (§ 207d).
     * @key 20003047/p207d/t1 -/
 def fassungAb10a : Datum := ⟨2009, 6, 1⟩
+
+/-- Ab wann § 80a Abs 1 (Verweis auf § 528b ZPO) gilt. Das RIS nennt für die erste Fassung (`NOR40166314`, BGBl I 92/2014) als Inkrafttreten den 17. Dezember 2014; das Modell setzt den 1. Jänner 2015, weil der Parteiantrag auf Normenkontrolle, auf den § 528b ZPO reagiert, erst ab dann gestellt werden kann. -/
+def fassungAb80a1 : Datum := ⟨2015, 1, 1⟩
+
+/-- Ab wann § 80a Abs 2 im heutigen Wortlaut gilt (§ 254 ABGB statt § 283; BGBl I 38/2019). -/
+def fassungAb80a2 : Datum := ⟨2019, 5, 23⟩
 
 /-- Die Gruppen des § 35, nach dem Tag, ab dem das Gesetz sie nennt. -/
 inductive Teil35 where
@@ -138,14 +151,23 @@ def standAb (beginn tag : Datum) : Stand :=
 /-- Der Stand eines Absatzes am Anknüpfungstag. Regel (§ 199 Abs 1 Satz 2): Das Gesetz gilt auch für Verfahren, die vorher anhängig waren; maßgeblich ist dann der
     Tag der Verfahrenshandlung. Abweichend nach § 203: § 6 das Datum der angefochtenen Entscheidung (Abs 1), § 7 Abs 1 das Datum der Entscheidung über den Antrag
     (Abs 2), § 11 das Einlangen des Antrags (Abs 3), § 24 Abs 3 das Datum der bekannt zu machenden Entscheidung (Abs 4), §§ 25 bis 28 der Eintritt des Umstands, der
-    den Stillstand auslöst (Abs 5); § 10 der Eingang des Schriftsatzes (§ 207h).
+    den Stillstand auslöst (Abs 5); §§ 43 und 44 das Datum der Entscheidung erster Instanz (Abs 6), §§ 45 bis 51 und 53 bis 71 ebenso (Abs 7; § 52 ab Inkrafttreten), §§ 72 bis 77 das Datum der Entscheidung erster
+    Instanz, deren Abänderung beantragt wird (Abs 8), § 78 der Tag des Anhängigwerdens der Sache (Abs 9), §§ 79 und 80 der Tag der Einleitung der Vollstreckung oder Durchsetzung (Abs 10); § 10 der Eingang des
+    Schriftsatzes (§ 207h).
     * @key 20003047/p199/abs1/satz2
     * @key 20003047/p203/abs1
     * @key 20003047/p203/abs2
     * @key 20003047/p203/abs3
     * @key 20003047/p203/abs4
     * @key 20003047/p203/abs5
-    * @key 20003047/p207h/t1/satz3 -/
+    * @key 20003047/p203/abs6
+    * @key 20003047/p203/abs7
+    * @key 20003047/p203/abs8
+    * @key 20003047/p203/abs9
+    * @key 20003047/p203/abs10
+    * @key 20003047/p207h/t1/satz3
+    * @key 20003047/p207k/abs1
+    * @key 20003047/p207q/t1 -/
 def stand (paragraph absatz : Nat) (tag : Datum) : Stand := standAb (fassungAb paragraph absatz) tag
 
 /-- Ein Ergebnis nur, wenn am Anknüpfungstag der Wortlaut mit Beginn `beginn` gilt. -/
@@ -208,5 +230,18 @@ theorem alteStreitsache_beispiele :
 theorem stand_erster_tag_der_aenderung :
     stand 13 2 ⟨2018, 7, 1⟩ = .geltendeFassung ∧ stand 18 3 ⟨2023, 7, 14⟩ = .geltendeFassung ∧ stand 19 2 ⟨2018, 7, 1⟩ = .geltendeFassung ∧
     stand 20 1 ⟨2018, 7, 1⟩ = .geltendeFassung ∧ stand 30 2 ⟨2023, 7, 14⟩ = .geltendeFassung := by decide
+
+/-- Die Änderungen der §§ 46 bis 80a: jeder Absatz beginnt an seinem Tag, nicht einen Tag davor. -/
+theorem stand_ausstrg_grenzen_paket2 :
+    stand 46 3 ⟨2011, 6, 30⟩ = .fruehereFassung ∧ stand 46 3 ⟨2011, 7, 1⟩ = .geltendeFassung ∧ stand 46 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 47 1 ⟨2011, 4, 30⟩ = .fruehereFassung ∧ stand 47 1 ⟨2011, 5, 1⟩ = .geltendeFassung ∧ stand 47 3 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 59 2 ⟨2016, 12, 31⟩ = .fruehereFassung ∧ stand 59 2 ⟨2017, 1, 1⟩ = .geltendeFassung ∧ stand 59 3 ⟨2015, 7, 31⟩ = .fruehereFassung ∧
+    stand 59 3 ⟨2015, 8, 1⟩ = .geltendeFassung ∧ stand 59 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 62 3 ⟨2009, 6, 30⟩ = .fruehereFassung ∧ stand 62 3 ⟨2009, 7, 1⟩ = .geltendeFassung ∧ stand 62 5 ⟨2009, 6, 30⟩ = .fruehereFassung ∧
+    stand 62 5 ⟨2009, 7, 1⟩ = .geltendeFassung ∧ stand 62 1 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    stand 63 1 ⟨2009, 6, 30⟩ = .fruehereFassung ∧ stand 63 1 ⟨2009, 7, 1⟩ = .geltendeFassung ∧
+    stand 63 4 ⟨2019, 5, 22⟩ = .fruehereFassung ∧ stand 63 4 ⟨2019, 5, 23⟩ = .geltendeFassung ∧
+    stand 78 4 ⟨2023, 7, 13⟩ = .fruehereFassung ∧ stand 78 4 ⟨2023, 7, 14⟩ = .geltendeFassung ∧ stand 78 2 ⟨2005, 1, 1⟩ = .geltendeFassung ∧
+    fassungAb80a1 = ⟨2015, 1, 1⟩ ∧ fassungAb80a2 = ⟨2019, 5, 23⟩ := by decide
 
 end AustrianLawLean.AussStrG.Geltung
