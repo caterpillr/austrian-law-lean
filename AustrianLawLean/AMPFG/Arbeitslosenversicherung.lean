@@ -136,15 +136,14 @@ der Ausschuss ein: AB 561 BlgNR 28. GP, zu Art 66 Z 5 (§ 11 Abs 6): ‚Die Erh�
 auch für diese Dienstverhältnisse stufenweise erfolgen.‘ Der verminderte Beitrag gelte für die Beitragsgrundlage nach Z 1 für
 die Jahre 2027 und 2028, für die nach Z 2 ‚noch für das Jahr 2027‘. Ausdrücklich sagen die Materialien das volle Jahr nur für die
 unterste Gruppe der bestehenden Dienstverhältnisse; für die übrigen Stufen ist die Lesart aus dem genannten Zweck (stufenweise
-Abschaffung) und, für neue Dienstverhältnisse, aus den Worten ‚noch für das Jahr 2027‘ gefolgert. Keine Rechtsprechung: VwGH-Abfrage „AMPFG §11“ am 10. 12. 2026 ohne Treffer. Aus dieser Lesart folgt,
+Abschaffung) gefolgert, für die Stufe nach Z 2 neuer Dienstverhältnisse auch aus den Worten ‚noch für das Jahr 2027‘. Zur
+Stufe nach Z 3 neuer Dienstverhältnisse nennen weder § 11 Abs 6 noch der Bericht etwas; dort bleibt nur der Zweck der Regel. Keine Rechtsprechung: VwGH-Abfrage „AMPFG §11“ am 10. 12. 2026 ohne Treffer. Aus dieser Lesart folgt,
 dass die Sprungstellen 2032 (bestehende) bzw. 2029 (neue Dienstverhältnisse) ganz verschwinden (`keine_sprungstelle_spaet`).
 (8) **Lesart:** Für nach § 3 AlVG
 Versicherte gilt ab 2027 keine Staffel mehr, weil § 11 Abs 6 § 2a Abs 5 nicht nennt und nur von Dienstverhältnissen spricht
 (`beitragSelbstJahr`); keine Rechtsprechung (VwGH-Abfrage „AMPFG §11“ ohne Treffer). **Stand der Suche (Issue #865,
-teilweise):** Am 23. 12. 2026 auf parlament.gv.at gelesen bzw. nach ‚AMPFG‘ und ‚§ 2a‘ durchsucht: ME 116 (Erläuterungen), RV
-523 (Erläuterungen, Vorblatt und WFA), AAA 49, AB 561, AB 563, AA 80 und AA 81, Beschluss des Nationalrates (alle 28. GP). Zu
-§ 2a Abs 5 und zur Staffel der nach § 3 AlVG Versicherten wurde nichts gefunden; die Stellen zur Übergangsregel nennen
-Dienstverhältnisse und Lehrlinge.
+teilweise):** Am 23. 12. 2026 auf parlament.gv.at die Erläuterungen der RV 523 und den Bericht AB 561 (beide 28. GP) nach
+‚§ 2a‘ durchsucht. Zu § 2a Abs 5 und zur Staffel der nach § 3 AlVG Versicherten wurde nichts gefunden.
 (9) `nachAlv` ist die Beitragsgrundlage nach Abzug nur des
 Arbeitslosenversicherungsbeitrags des Dienstnehmers, kein Nettolohn. (10) Die Sätze zu Sprungstellen gelten für übrige Versicherte
 (5,9 Prozent), nicht für Lehrlinge (§ 2a Abs 6 und die Lehrlingsregel des § 11 Abs 6 sind nicht modelliert).
@@ -162,7 +161,7 @@ Arbeitslosenversicherungsbeitrags des Dienstnehmers, kein Nettolohn. (10) Die S�
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 2, 2a, 11 Abs 6 AMPFG (Sätze, Staffel bis 2026, Übergang ab 2027, Sprungstellen der Staffel allgemein, Selbständige mit Wahl nach § 3 AlVG), VwGH Ra 2023/08/0148, Ro 2022/08/0014 | `satz_summe`, `beispiel_3000`, `hoechst2026`, `staffel_monoton`, `uebergang_bestehend_stufen`, `uebergang_hoeher_als_2026`, `uebergang_nie_sinkend`, `nicht_genannt_normal`, `voller_satz_gdw`, `materialien_unterste_stufe`, `selbstaendig_wahl`, `selbstaendig_staffel`, `sprung_weniger_uebrig`, `beitragDn_monoton`, `falle_eins_2026`, `keine_sprungstelle_spaet`, `selbstaendig_ab_2027_voll`, `selbstaendig_viertel`
+-- Modultabelle: §§ 2, 2a, 11 Abs 6 AMPFG (Sätze, Staffel bis 2026, Übergang ab 2027, Sprungstellen der Staffel allgemein, Selbständige mit Wahl nach § 3 AlVG), VwGH Ra 2023/08/0148, Ro 2022/08/0014 | `satz_summe`, `beispiel_3000`, `hoechst2026`, `staffel_monoton`, `uebergang_bestehend_stufen`, `uebergang_hoeher_als_2026`, `uebergang_nie_sinkend`, `nicht_genannt_normal`, `selbstaendig_wahl`, `selbstaendig_staffel`, `sprung_weniger_uebrig`, `beitragDn_monoton`, `falle_eins_2026`, `keine_sprungstelle_spaet`, `selbstaendig_ab_2027_voll`, `selbstaendig_viertel`
 
 namespace AustrianLawLean.AMPFG.Arbeitslosenversicherung
 
@@ -382,7 +381,7 @@ def ersteVollJahr : Dv → Stufe → Nat
   | .neu, .zwei => 2028
   | _, _ => 2027
 
-/-- Befund (Lesart, Annahme (7)): Ab 2027 gilt der volle Satz von 2,95 vH genau von `ersteVollJahr` an, für jede Lage, jede
+/-- Ausgewiesen (liest die Tabelle `anteilDnUebergang` ab), Lesart der Annahme (7): Ab 2027 gilt der volle Satz von 2,95 vH genau von `ersteVollJahr` an, für jede Lage, jede
     Stufe und jedes Jahr; davor liegt der Satz darunter. Lehrlinge sind nicht erfasst. -/
 theorem voller_satz_gdw (dv : Dv) (st : Stufe) (jahr : Nat) (h : 2027 ≤ jahr) :
     (anteilDnUebergang dv st jahr = 295 ↔ ersteVollJahr dv st ≤ jahr) ∧
@@ -401,7 +400,7 @@ example : anteilDnUebergang .bestehend .zwei 2041 = 295 :=
   ((voller_satz_gdw .bestehend .zwei 2041 (by decide)).1).2 (by decide)
 example : anteilDnUebergang .neu .eins 2028 < 295 := (voller_satz_gdw .neu .eins 2028 (by decide)).2 (by decide)
 
-/-- Befund (ErläutRV 523 BlgNR 28. GP, zu § 11 Abs 6): In der untersten Stufe bestehender Dienstverhältnisse steigt der Satz
+/-- Ausgewiesen (liest die Tabelle ab), Abgleich mit ErläutRV 523 BlgNR 28. GP, zu § 11 Abs 6: In der untersten Stufe bestehender Dienstverhältnisse steigt der Satz
     von 2027 bis 2031 jedes Jahr um 0,5 Prozentpunkte, der letzte Schritt auf 2,95 vH im Jahr 2032 beträgt 0,45, und vor 2032 ist
     der volle Satz nicht zu entrichten. -/
 theorem materialien_unterste_stufe (jahr : Nat) (h : 2027 ≤ jahr) :
