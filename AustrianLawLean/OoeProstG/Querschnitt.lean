@@ -15,7 +15,7 @@ Modelliert sind die Verbote des § 3 (Mindestalter und Bewilligungspflicht für 
 (§ 4 Abs 1), der Abstand nach § 6 Abs 1 Z 1 und die Strafrahmen des § 17 Abs 3 und 4. Weitere Bestimmungen stehen unter
 „Nicht modelliert“.
 
-§ 3 Abs 1 Z 1 Oö. SDLG: „Die Sexualdienstleistung darf von Personen nicht angebahnt oder ausgeübt werden, die das 18. Lebensjahr
+§ 3 Abs 1 Z 1 Oö. SDLG: „Die Sexualdienstleistung darf von Personen nicht angebahnt oder ausgeübt werden, […] die das 18. Lebensjahr
 noch nicht vollendet haben;“
 
 § 3 Abs 3 Z 1 Oö. SDLG: „Verboten sind: 1. die Anbahnung der Sexualdienstleistung außerhalb behördlich bewilligter Bordelle;“
@@ -43,8 +43,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
 ## Rechtsprechung
 
-* LVwG Oberösterreich, LVwG-850015/4/BMa/AK, 11. 3. 2014 (Rechtssatz, Schlagwort „Abgrenzung: konventionelle Massage –
-  Sexualdienstleistung“): »Die Ausübung von Prostitution im Rahmen der erteilten Gewerbeberechtigung gemäß § 94 Z 48 GewO 1994
+* LVwG Oberösterreich, LVwG-850015/4/BMa/AK, 11. 3. 2014 (Rechtssatz, Schlagwort ‚Abgrenzung: konventionelle Massage – Sexualdienstleistung‘): »Die Ausübung von Prostitution im Rahmen der erteilten Gewerbeberechtigung gemäß § 94 Z 48 GewO 1994
   ist als schwerwiegender Verstoß gegen die Wahrung des Ansehens des Berufsstandes der gewerblichen Masseure zu werten, ist doch
   Prostitution i.S. des Oö. Sexualdienstleistungsgesetzes nicht vom Umfang der erteilten Gewerbeberechtigung erfasst …«
   Der Satz betrifft die Gewerberechtsfolge und wird im Modell nicht angewandt.
