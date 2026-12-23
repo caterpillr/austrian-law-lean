@@ -1,0 +1,18 @@
+{
+  "land": "Wien",
+  "gesetzesnummer": "20000022",
+  "normen": [
+    {
+      "kurz": "WAZG 2006",
+      "gesetzesnummer": "20000022",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "11",
+      "dokumentnummer": "LWI40016315",
+      "dateien": [
+        "AustrianLawLean/WrAufzG/Pruefung.lean"
+      ],
+      "notiz": "Abs 2 zitiert; Fassung gültig ab 14.11.2023 (LGBl. 28/2023)"
+    }
+  ]
+}

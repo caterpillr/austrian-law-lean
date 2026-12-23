@@ -1,0 +1,18 @@
+{
+  "land": "Tirol",
+  "gesetzesnummer": "20000528",
+  "normen": [
+    {
+      "kurz": "TAHG 2012",
+      "gesetzesnummer": "20000528",
+      "land": "Tirol",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LTI40055116",
+      "dateien": [
+        "AustrianLawLean/TirAufzHG/Pruefung.lean"
+      ],
+      "notiz": "Abs 3 (Verweis auf HBV 2009, Betriebskontrolle); Fassung gültig ab 07.07.2026"
+    }
+  ]
+}

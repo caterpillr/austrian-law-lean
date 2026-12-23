@@ -1,0 +1,18 @@
+{
+  "land": "Oberösterreich",
+  "gesetzesnummer": "10000612",
+  "normen": [
+    {
+      "kurz": "Oö. AufzG 1998",
+      "gesetzesnummer": "10000612",
+      "land": "Oberösterreich",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LOO12009080",
+      "dateien": [
+        "AustrianLawLean/OoeAufzG/Pruefung.lean"
+      ],
+      "notiz": "Abs 1 zitiert (Verordnungsvorbehalt); Fassung gültig ab 01.01.1999"
+    }
+  ]
+}
