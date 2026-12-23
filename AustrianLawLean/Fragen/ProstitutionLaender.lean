@@ -16,7 +16,8 @@ open AustrianLawLean.OoeProstG.Querschnitt in
 theorem frage_bordell_abstand_schule : abstandOoe .offen false (some 120) = .nein := by decide
 
 open AustrianLawLean.OoeProstG.Querschnitt in
-/-- **Frage:** Ist ein Standort 40 Meter von einem Kindergarten entfernt, aber durch eine Einfriedungsmauer ohne Sichtverbindung getrennt, auch dann ausgeschlossen?
+/-- **Frage:** Ist ein Standort 40 Meter von einem Kindergarten entfernt, aber durch eine Einfriedungsmauer getrennt, die innerhalb des Schutzbereichs keine direkten Verbindungswege und keine Sichtverbindung
+    zum Kindergarten ermöglicht, auch dann ausgeschlossen?
     **Antwort:** Nein, die Abgrenzung nimmt den Standort vom Schutzbereich aus (§ 6 Abs 1 Z 1 Oö. SDLG), der Abstand allein entscheidet dann nicht. -/
 theorem frage_bordell_mauer : abstandOoe .offen true (some 40) = .ja := by decide
 

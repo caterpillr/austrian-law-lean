@@ -59,15 +59,18 @@ geänderte Regel (§ 3 Abs 1 Wallfahrtsorte, § 7 Veranstaltungen) `offen`. Die 
   `feiertag` trägt die Tatsache.
 * **Bäckerei am Morgen:** § 1 Abs 1 erlaubt ab 5.30 Uhr; das Bundesrecht (§ 4 Abs 2 ÖZG) gibt dasselbe. Das Modell
   nimmt den Zeitraum 5.30 bis 5.59 Uhr.
-* **Begrenzt mit acht Stunden:** Das Modell nimmt den Zeitraum 8 bis 18 Uhr; die acht Stunden sind dann erfüllt.
-  Eine kürzere Dauer innerhalb des Zeitraums ist nicht geprüft.
 * **Ortslisten:** Die Gemeinden und Orte der §§ 3, 4, 6, 7 sind Tatsachen der Eingabe (`ort` und `gebietsListe`),
-  nicht aus dem Gesetz gelesen, wo die Liste nicht eindeutig ist. § 7 gilt nur in den dort genannten Gebieten.
+  nicht aus dem Gesetz gelesen. `gebietsListe` wird für Wallfahrtsorte, Sportorte, Piber und Veranstaltungen gelesen;
+  Stifte, Ausflugsziele und Kirchenfeste sind durch `ort` bestimmt. § 7 gilt nur in den dort genannten Gebieten.
+* **Waren:** §§ 2 bis 7 erlauben nur den Verkauf der dort genannten Waren. Ob die angebotene Ware dazu gehört, ist die
+  Eingabe `warenImKatalog`; die Warenlisten selbst sind nicht modelliert.
+* **24. und 31. Dezember:** Die Verordnung nennt diese Tage (außer den Sonntagen des § 1 Abs 4) nicht; an Werktagen
+  regelt sie das Öffnungszeitengesetz 2003 (§ 6). Das Modell gibt dort `offen`.
 * **„Begrenzt mit acht Stunden“:** Das Zeitfenster 8 bis 18 Uhr lässt jeden Zeitpunkt zu, aber die Öffnung ist auf acht
   Stunden begrenzt. Das Modell prüft die Dauer des Tages (`dauerMinuten ≤ 480`); es prüft nicht, welche acht Stunden.
-* **§ 1 Abs 4 (Kerzen, Grablichter) und § 9 (Kastanien):** Der Satzbau trennt die Tage nicht eindeutig: Der Zusatz „sofern
-  diese Tage auf einen Sonntag fallen“ steht bei den 23. und 24. Dezember. Das Modell liest 30. Oktober und 1. November
-  als jeden Tag erlaubt (Lesart). Für Kastanien trägt „auch an Sonn- und Feiertagen“ nur die Sonntagsregel; Werktage sind
+* **§ 1 Abs 4 (Kerzen, Grablichter):** Der Zusatz „sofern diese Tage auf einen Sonntag fallen“ erfasst nach dem Satzbau
+  den 30. Oktober sowie den 23. und 24. Dezember; der 1. November steht für sich („eines jeden Jahres“).
+* **§ 9 (Kastanien):** Für Kastanien trägt „auch an Sonn- und Feiertagen“ nur die Sonntagsregel; Werktage sind
   `offen` (Lesart, nicht entschieden).
 
 ## Nicht modelliert
@@ -83,9 +86,12 @@ geänderte Regel (§ 3 Abs 1 Wallfahrtsorte, § 7 Veranstaltungen) `offen`. Die 
 
 ## Befunde
 
+* Beim Offenhalten gibt das Modell nie `nein` aus (`nie_nein`).
 * Die Verordnung ist eine Sammlung von Ausnahmen an Sonn- und Feiertagen, Samstagen und an einzelnen Tagen. Für einen
   allgemeinen Laden an einem gewöhnlichen Werktag sagt sie nichts; das Modell gibt dort `offen`.
 -/
+
+-- Modultabelle: §§ 1 bis 7 und 9 Steiermärkische Öffnungszeitenverordnung 2008 (Zeiten je Ort und Tag) | `nie_nein`
 
 namespace AustrianLawLean.StmkOeffnV
 
@@ -150,6 +156,8 @@ structure Lage where
   veranstaltung : Bool
   /-- Öffnungsdauer des Tages in Minuten (für „begrenzt mit acht Stunden“). -/
   dauerMinuten : Nat
+  /-- Die angebotene Ware gehört zu den Waren, für die die jeweilige Vorschrift (§§ 2 bis 7) den Verkauf erlaubt. -/
+  warenImKatalog : Bool
 
 /-- Die Verordnung gilt seit 1. Jänner 2008 (§ 11). -/
 def gilt (stichtag : Datum) : Bool :=
@@ -163,10 +171,10 @@ def ausgabe (erlaubt : Bool) : Wertung :=
 def baeckereiFrueh (l : Lage) (t : Uhrzeit) : Bool :=
   l.ort == .baeckerei && Uhrzeit.zwischen (Uhrzeit.um 5 30) (Uhrzeit.um 5 59) t
 
-/-- § 1 Abs 4: Kerzen, Grablichter und Naturblumen am Muttertag (zweiter Sonntag im Mai), am 30. Oktober, am
-    1. November und am 23. und 24. Dezember, wenn sie auf einen Sonntag fallen. -/
+/-- § 1 Abs 4: Kerzen, Grablichter und Naturblumen am Muttertag (zweiter Sonntag im Mai), am 30. Oktober, 23. und
+    24. Dezember, wenn diese auf einen Sonntag fallen, und am 1. November jedes Jahres. -/
 def kerzenTag (d : Datum) : Bool :=
-  (d.monat == 10 && d.tag == 30) || (d.monat == 11 && d.tag == 1)
+  (d.monat == 10 && d.tag == 30 && d.wochentag == 6) || (d.monat == 11 && d.tag == 1)
     || (d.monat == 5 && decide (8 ≤ d.tag) && decide (d.tag ≤ 14) && d.wochentag == 6)
     || (d.monat == 12 && (d.tag == 23 || d.tag == 24) && d.wochentag == 6)
 
@@ -190,17 +198,17 @@ def samstagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
      (match l.ort with
       | .naturblumenKrankenhaus => Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 19 30) t
       | .campingBadeplatz =>
-          imZeitraum stichtag 601 930 && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 21 0) t
+          l.warenImKatalog && imZeitraum stichtag 601 930 && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 21 0) t
       | .wallfahrtsort =>
-          l.gebietsListe && Datum.le ⟨2012, 10, 31⟩ stichtag && imZeitraum stichtag 501 930
+          l.warenImKatalog && l.gebietsListe && Datum.le ⟨2012, 10, 31⟩ stichtag && imZeitraum stichtag 501 930
             && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 19 0) t
       | _ => false))
 
 /-- Sonn- und Feiertag: §§ 3, 4, 5, 6, 7, 9 (Orte, Saisonzeiten, Kirchenfeste, Ausflugsziele, Veranstaltungen,
-    Kastanien). Der Winterzeitraum von § 4 Z 2 endet am Ostermontag, dessen Datum nicht berechnet ist: im April
-    gibt das Modell für ihn `offen`. Spielfeld „bis 24 Uhr“ ist als 23.59 Uhr modelliert. -/
+    Kastanien). Der Winterzeitraum von § 4 Z 2 endet mit dem ersten Sonntag nach Ostern, dessen Datum nicht berechnet
+    ist: im April gibt das Modell für ihn `offen`. Außer bei Kastanien muss die Ware zum Katalog der Vorschrift gehören. Spielfeld „bis 24 Uhr“ ist als 23.59 Uhr modelliert. -/
 def sonnFeiertagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
-  gilt stichtag && (l.feiertag || stichtag.wochentag == 6) &&
+  gilt stichtag && (l.feiertag || stichtag.wochentag == 6) && (l.ort == .kastanien || l.warenImKatalog) &&
     (match l.ort with
      | .stiftSeckau =>
          Uhrzeit.zwischen (Uhrzeit.um 9 30) (Uhrzeit.um 11 0) t
@@ -229,11 +237,13 @@ def sonnFeiertagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
      | _ => false)
 
 /-- Offenhalten nach dieser Verordnung: `ja`, wenn eine Regel der Verordnung die Zeit erlaubt, sonst `offen`.
-    Kerzen und Grablichter gelten an den genannten Tagen auch an Werktagen. -/
+    Der 1. November zählt an jedem Wochentag (§ 1 Abs 4). Am 24. und 31. Dezember gilt an Werktagen `offen`
+    (§ 6 ÖZG, nicht gerechnet). -/
 def offenhalten (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
   if l.ort == .kerzen then
     ausgabe (gilt stichtag && kerzenTag stichtag && l.dauerMinuten ≤ 480 && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t)
   else if l.feiertag || stichtag.wochentag == 6 then ausgabe (sonnFeiertagErlaubt l stichtag t)
+  else if stichtag.monat == 12 && (stichtag.tag == 24 || stichtag.tag == 31) then Wertung.offen
   else if stichtag.wochentag == 5 then ausgabe (samstagErlaubt l stichtag t)
   else ausgabe (werktagErlaubt l stichtag t)
 
@@ -241,7 +251,7 @@ def offenhalten (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
 
 /-- Ein allgemeiner Laden ohne besondere Lage. -/
 def beispielLaden : Lage :=
-  { ort := .allgemein, feiertag := false, gebietsListe := false, sommerzeit := false, veranstaltung := false, dauerMinuten := 0 }
+  { ort := .allgemein, feiertag := false, gebietsListe := false, sommerzeit := false, veranstaltung := false, dauerMinuten := 0, warenImKatalog := true }
 
 /-- Montag, 21. Dezember 2026. -/
 def montag : Datum := ⟨2026, 12, 21⟩
@@ -270,10 +280,57 @@ example : offenhalten { beispielLaden with ort := .campingBadeplatz } samstagJun
 example : offenhalten { beispielLaden with ort := .campingBadeplatz } ⟨2026, 12, 19⟩ (Uhrzeit.um 19 0) = Wertung.offen := by
   decide
 
-/-- **Beispiel (Kerzen am 30. Oktober):** Auch an einem Werktag von 8.00 bis 18.00 Uhr erlaubt. -/
-example : offenhalten { beispielLaden with ort := .kerzen } ⟨2026, 10, 30⟩ (Uhrzeit.um 17 59) = Wertung.ja := by decide
+/-- **Beispiel (Kerzen am 30. Oktober):** Am Freitag, dem 30. Oktober 2026, nicht erfasst (`offen`); am Sonntag, dem
+    30. Oktober 2022, bis 18.00 Uhr erlaubt. -/
+example : offenhalten { beispielLaden with ort := .kerzen } ⟨2026, 10, 30⟩ (Uhrzeit.um 17 59) = Wertung.offen := by decide
 
-example : offenhalten { beispielLaden with ort := .kerzen } ⟨2026, 10, 30⟩ (Uhrzeit.um 18 1) = Wertung.offen := by decide
+example : offenhalten { beispielLaden with ort := .kerzen } ⟨2022, 10, 30⟩ (Uhrzeit.um 17 59) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .kerzen } ⟨2022, 10, 30⟩ (Uhrzeit.um 18 1) = Wertung.offen := by decide
+
+/-- **Beispiel (Muttertag, 10. Mai 2026):** 8.00 Uhr erlaubt, 7.59 Uhr nicht. -/
+example : offenhalten { beispielLaden with ort := .kerzen } ⟨2026, 5, 10⟩ (Uhrzeit.um 8 0) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .kerzen } ⟨2026, 5, 10⟩ (Uhrzeit.um 7 59) = Wertung.offen := by decide
+
+/-- **Beispiel (Ware):** Ein Campingplatzgeschäft mit anderer Ware ist nicht erfasst. -/
+example : offenhalten { beispielLaden with ort := .campingBadeplatz, warenImKatalog := false } samstagJuni
+    (Uhrzeit.um 21 0) = Wertung.offen := by decide
+
+/-- **Beispiel (Krankenhaus am Samstag):** 19.30 Uhr erlaubt, 19.31 Uhr nicht; am Samstag, dem 24. Dezember 2022, `offen`. -/
+example : offenhalten { beispielLaden with ort := .naturblumenKrankenhaus } samstagJuni (Uhrzeit.um 19 30)
+    = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .naturblumenKrankenhaus } samstagJuni (Uhrzeit.um 19 31)
+    = Wertung.offen := by decide
+
+example : offenhalten { beispielLaden with ort := .naturblumenKrankenhaus } ⟨2022, 12, 24⟩ (Uhrzeit.um 19 0)
+    = Wertung.offen := by decide
+
+/-- **Beispiel (Sportort im Winter):** Ab 29. November 2017, höchstens acht Stunden. -/
+example : offenhalten { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 480 } sonntag
+    (Uhrzeit.um 8 0) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .sportWinter, gebietsListe := true, dauerMinuten := 481 } sonntag
+    (Uhrzeit.um 8 0) = Wertung.offen := by decide
+
+/-- **Beispiel (Ausflugsziele, Kirchenfest, Piber, Veranstaltung):** je ein erlaubter Zeitpunkt. -/
+example : offenhalten { beispielLaden with ort := .eisenerz } ⟨2026, 6, 14⟩ (Uhrzeit.um 17 0) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .baernbach } sonntag (Uhrzeit.um 18 0) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .riegersburg, sommerzeit := true } ⟨2026, 6, 14⟩ (Uhrzeit.um 8 0)
+    = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .spielfeld } sonntag (Uhrzeit.um 5 0) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .kirchenfest } sonntag (Uhrzeit.um 8 0) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .piber, gebietsListe := true } sonntag (Uhrzeit.um 8 0)
+    = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .veranstaltung, veranstaltung := true, gebietsListe := true } sonntag
+    (Uhrzeit.um 8 0) = Wertung.ja := by decide
 
 /-- **Beispiel (Stift Vorau, Sonntag):** Im Juni bis 12.00 Uhr erlaubt, im Dezember nicht. -/
 example : offenhalten { beispielLaden with ort := .stiftAdmontVorau, feiertag := false } samstagJuni (Uhrzeit.um 10 0)
@@ -298,5 +355,14 @@ example : offenhalten { beispielLaden with ort := .kastanien, feiertag := true }
 
 example : offenhalten { beispielLaden with ort := .kastanien, feiertag := true } ⟨2007, 12, 6⟩ (Uhrzeit.um 21 0)
     = Wertung.offen := by decide
+
+/-- `ausgabe` gibt nur `ja` oder `offen` (ausgewiesen). -/
+theorem ausgabe_ne_nein (b : Bool) : ausgabe b ≠ Wertung.nein := by cases b <;> decide
+
+/-- **Satz (Schweigen ist nicht nein):** Beim Offenhalten gibt das Modell nie `nein` aus. -/
+theorem nie_nein (l : Lage) (s : Datum) (t : Uhrzeit) : offenhalten l s t ≠ Wertung.nein := by
+  unfold offenhalten
+  repeat' split
+  all_goals first | exact ausgabe_ne_nein _ | decide
 
 end AustrianLawLean.StmkOeffnV

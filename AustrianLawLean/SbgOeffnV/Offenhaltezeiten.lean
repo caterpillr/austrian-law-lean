@@ -15,13 +15,11 @@ zuletzt geändert durch LGBl. Nr. 42/2023 (RIS-Kopf: 26. 6. 2023), Gesetzesnumme
 
 ## Geltungsbeginn
 
-Die Verordnung gilt seit 1. Jänner 2008 (§ 14 Abs 1). Für frühere Stichtage sagt das Modell nichts (`offen`). Die
-Änderungen nach § 14: § 3 Abs 5 seit der Kundmachung LGBl. Nr. 77/2010 (nicht modelliert); § 7 Abs 1 und 8 Abs 1 seit
-22. Februar 2014 (LGBl. Nr. 14/2014); § 7 Abs 3, § 8 Abs 3 und § 13 seit der Kundmachung LGBl. Nr. 57/2014 (Tag nach
-der Kundmachung, nicht gelesen); § 7 Abs 4 vom 1. Dezember 2020 bis 30. April 2021 (LGBl. Nr. 8/2021). Das Modell setzt
-für die Wintersportregel (§ 7) und die Sommersaisonregel (§ 8) den Stichtag 22. Februar 2014 als Beginn der gelesenen
-Fassung an; davor gibt es `offen`. Die Fassung vom 21. Februar 2012 (§ 7 Abs 3) ist nicht gelesen. Die Fassung von § 3 Abs 5 (LGBl. Nr. 77/2010) ist nicht datiert gelesen; das Modell setzt die Veranstaltungsregel
-erst ab dem 22. Februar 2014 an (vorsichtige Wahl, nicht aus dem Text).
+Die Verordnung gilt seit 1. Jänner 2008 (§ 14 Abs 1). Für frühere Stichtage sagt das Modell nichts (`offen`). Spätere
+Fassungen: § 3 steht im RIS in der Fassung vom 4. November 2010 (LGBl. Nr. 77/2010), die Veranstaltungsregel zählt ab
+diesem Tag; § 4 Abs 1 (Messen) seit 1. Juni 2012 (§ 14 Abs 5); §§ 7 Abs 1, 8 Abs 1 und 9 seit 22. Februar 2014 (§ 14
+Abs 6). § 7 Abs 3 und § 8 Abs 3 (Ortslisten) wurden mehrfach geändert, zuletzt mit LGBl. Nr. 42/2023; die Listen sind
+Eingaben. § 7 Abs 4 (1. Dezember 2020 bis 30. April 2021) ist nicht modelliert. Frühere Fassungen sind nicht gelesen.
 
 ## Zitate
 
@@ -66,7 +64,7 @@ erst ab dem 22. Februar 2014 an (vorsichtige Wahl, nicht aus dem Text).
 * **„Bis zu vier Stunden“ (§ 7, § 8, § 9 Abs 1):** Die Dauer des Tages ist eine Eingabe (`dauerMinuten`). Das Modell
   prüft nur, dass sie höchstens 240 Minuten beträgt; die Lage innerhalb des Zeitraums bleibt die Grenze der Zeit.
 * **Wintersport- und Sommersaisonorte, Innenstadt:** Die Gemeinden der Listen und die Schutzzonen sind Tatsachen der
-  Eingabe (`gebietsListe`, `schutzzone`), nicht aus dem Gesetz gelesen.
+  Eingabe (`winterListe`, `sommerListe`, `schutzzone`), nicht aus dem Gesetz gelesen.
 * **§ 6 Abs 1 Woche:** Die Kalenderwoche ist Tatsache der Eingabe (`wocheGenutzt`).
 
 ## Nicht modelliert
@@ -85,9 +83,11 @@ erst ab dem 22. Februar 2014 an (vorsichtige Wahl, nicht aus dem Text).
 
 * Am Sonntag gibt die Verordnung nur Ausnahmen an bestimmten Orten und Saisonen; allgemeine Läden bleiben in diesem Modell
   `offen`.
-* Die Stundengrenze „bis zu vier Stunden“ steht neben einem Zeitfenster; das Modell prüft beides, weil die Grenze sonst
-  ein zweites Zeitfenster ergäbe.
+* Bei „bis zu vier Stunden“ prüft das Modell das Zeitfenster und die Dauer der Öffnung an diesem Tag.
+* Beim Offenhalten gibt das Modell nie `nein` aus (`nie_nein`).
 -/
+
+-- Modultabelle: §§ 2 bis 9 Salzburger Öffnungszeitenverordnung 2008 (Zeiten je Ort und Tag) | `nie_nein`
 
 namespace AustrianLawLean.SbgOeffnV
 
@@ -108,6 +108,8 @@ inductive Ort where
   | praterVeranstaltung
   /-- Verkaufsstelle für Süßwaren und Naturblumen am 24. und 31. Dezember (§ 5). -/
   | suessNaturFeiertag
+  /-- Silvesterartikel am 31. Dezember (§ 5 Abs 2 Z 3). -/
+  | silvesterartikel
   /-- Christbäume am 24. Dezember (§ 5 Abs 1 Z 3). -/
   | christbaum
   /-- Lebensmittel am 31. Dezember (§ 5 Abs 2 Z 2). -/
@@ -136,8 +138,10 @@ structure Lage where
   ort : Ort
   /-- Gesetzlicher Feiertag (Werktag: nicht Feiertag). -/
   feiertag : Bool
-  /-- Der Ort steht in der Liste des § 7 Abs 3 oder § 8 Abs 3 (Wintersport- und Sommersaisonorte). -/
-  gebietsListe : Bool
+  /-- Der Ort steht in der Liste der Wintersportorte (§ 7 Abs 3). -/
+  winterListe : Bool
+  /-- Der Ort steht in der Liste der Sommersaisonorte (§ 8 Abs 3). -/
+  sommerListe : Bool
   /-- Die Verkaufsstelle liegt in den Schutzzonen I oder II der Stadt Salzburg oder an deren Grenze (§ 6 Abs 1). -/
   schutzzone : Bool
   /-- In dieser Kalenderwoche wurde schon nach § 3 offen gehalten oder die Ausnahme des § 6 genutzt. -/
@@ -176,7 +180,8 @@ def allgemeinWerktag (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
 def sonderTag (stichtag : Datum) : Bool :=
   stichtag.monat == 12 && (stichtag.tag == 24 || stichtag.tag == 31)
 
-/-- § 5 (24. und 31. Dezember, Werktag): Z 2 und Z 3 (Süßwaren, Naturblumen, Christbäume, Lebensmittel am 31.) vor Z 1
+/-- § 5 (24. und 31. Dezember, Werktag): Z 2 und Z 3 (Süßwaren, Naturblumen, Christbäume, am 31. Lebensmittel und
+    Silvesterartikel) vor Z 1
     (alle übrigen Verkaufsstellen). -/
 def sonderZeit (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
   if stichtag.tag == 24 then
@@ -184,7 +189,8 @@ def sonderZeit (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
      else if l.ort == .christbaum then Uhrzeit.zwischen (Uhrzeit.um 6 0) (Uhrzeit.um 20 0) t
      else Uhrzeit.zwischen (Uhrzeit.um 6 0) (Uhrzeit.um 14 0) t)
   else
-    (if l.ort == .suessNaturFeiertag then Uhrzeit.zwischen (Uhrzeit.um 6 0) (Uhrzeit.um 20 0) t
+    (if l.ort == .suessNaturFeiertag || l.ort == .silvesterartikel then
+       Uhrzeit.zwischen (Uhrzeit.um 6 0) (Uhrzeit.um 20 0) t
      else if l.ort == .lebensmittel then Uhrzeit.zwischen (Uhrzeit.um 6 0) (Uhrzeit.um 18 0) t
      else Uhrzeit.zwischen (Uhrzeit.um 6 0) (Uhrzeit.um 17 0) t)
 
@@ -198,10 +204,10 @@ def allgemeinErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
           && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 20 0) t)
     || (stichtag.wochentag == 5 && l.ort == .praterVeranstaltung && l.zeitlaufend
           && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 20 0) t)
-    || (stichtag.wochentag == 5 && l.ort == .publikumsmesse && l.sommerzeit
+    || (stichtag.wochentag == 5 && l.ort == .publikumsmesse && l.sommerzeit && Datum.le ⟨2012, 6, 1⟩ stichtag
           && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 19 0) t)
-    || (stichtag.wochentag == 5 && l.ort == .antiquitaetenmesse && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 22 0) t)
-    || (stichtag.wochentag != 5 && Datum.le ⟨2014, 2, 22⟩ stichtag && l.veranstaltungRahmen
+    || (stichtag.wochentag == 5 && l.ort == .antiquitaetenmesse && Datum.le ⟨2012, 6, 1⟩ stichtag && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 22 0) t)
+    || (stichtag.wochentag != 5 && Datum.le ⟨2010, 11, 4⟩ stichtag && l.veranstaltungRahmen
           && Uhrzeit.zwischen (Uhrzeit.um 21 1) (Uhrzeit.um 23 0) t)
     || (stichtag.wochentag != 5 && l.schutzzone && !l.wocheGenutzt
           && Uhrzeit.zwischen (Uhrzeit.um 21 1) (Uhrzeit.um 22 0) t)
@@ -217,16 +223,16 @@ def sonnFeiertagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
   gilt stichtag && (l.feiertag || stichtag.wochentag == 6) &&
     (match l.ort with
      | .wintersportSport =>
-         Datum.le ⟨2014, 2, 22⟩ stichtag && l.gebietsListe && (imZeitraum stichtag 1201 1231 || imZeitraum stichtag 101 430)
+         Datum.le ⟨2014, 2, 22⟩ stichtag && l.winterListe && (imZeitraum stichtag 1201 1231 || imZeitraum stichtag 101 430)
            && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t
      | .wintersportLebensmittel =>
-         Datum.le ⟨2014, 2, 22⟩ stichtag && l.gebietsListe && (imZeitraum stichtag 1201 1231 || imZeitraum stichtag 101 430)
+         Datum.le ⟨2014, 2, 22⟩ stichtag && l.winterListe && (imZeitraum stichtag 1201 1231 || imZeitraum stichtag 101 430)
            && l.dauerMinuten ≤ 240 && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t
      | .sommersaisonSport =>
-         Datum.le ⟨2014, 2, 22⟩ stichtag && l.gebietsListe && imZeitraum stichtag 615 915
+         Datum.le ⟨2014, 2, 22⟩ stichtag && l.sommerListe && imZeitraum stichtag 615 915
            && Uhrzeit.zwischen (Uhrzeit.um 9 0) (Uhrzeit.um 19 0) t
      | .sommersaisonLebensmittel =>
-         Datum.le ⟨2014, 2, 22⟩ stichtag && l.gebietsListe && imZeitraum stichtag 615 915 && l.dauerMinuten ≤ 240
+         Datum.le ⟨2014, 2, 22⟩ stichtag && l.sommerListe && imZeitraum stichtag 615 915 && l.dauerMinuten ≤ 240
            && Uhrzeit.zwischen (Uhrzeit.um 9 0) (Uhrzeit.um 19 0) t
      | .innenstadtLebensmittel =>
          Datum.le ⟨2014, 2, 22⟩ stichtag && l.schutzzone && l.dauerMinuten ≤ 240 && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 18 0) t
@@ -242,7 +248,7 @@ def offenhalten (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
 
 /-- Ein allgemeiner Laden in der Stadt außerhalb der Schutzzonen. -/
 def beispielLaden : Lage :=
-  { ort := .allgemein, feiertag := false, gebietsListe := false, schutzzone := false, wocheGenutzt := false,
+  { ort := .allgemein, feiertag := false, winterListe := false, sommerListe := false, schutzzone := false, wocheGenutzt := false,
     veranstaltungRahmen := false, zeitlaufend := false, sommerzeit := false, dauerMinuten := 0 }
 
 /-- Montag, 21. Dezember 2026. -/
@@ -253,6 +259,9 @@ def samstag : Datum := ⟨2026, 12, 19⟩
 
 /-- Sonntag, 20. Dezember 2026. -/
 def sonntag : Datum := ⟨2026, 12, 20⟩
+
+/-- Samstag, 20. Juni 2026. -/
+def samstagSommer : Datum := ⟨2026, 6, 20⟩
 
 /-- **Satz (Allgemeine Zeit):** Montag bis 21.00 Uhr erlaubt, 21.01 Uhr nicht (ohne Ausnahme). -/
 example : offenhalten beispielLaden montag (Uhrzeit.um 21 0) = Wertung.ja := by decide
@@ -275,15 +284,15 @@ example : offenhalten { beispielLaden with schutzzone := true, wocheGenutzt := t
 
 /-- **Beispiel (Wintersport, vier Stunden):** Sonntag im Dezember bis 18.00 Uhr erlaubt, bei mehr als vier Stunden
     Öffnung nicht. -/
-example : offenhalten { beispielLaden with ort := .wintersportLebensmittel, gebietsListe := true, dauerMinuten := 240 } sonntag (Uhrzeit.um 10 0) = Wertung.ja := by decide
+example : offenhalten { beispielLaden with ort := .wintersportLebensmittel, winterListe := true, dauerMinuten := 240 } sonntag (Uhrzeit.um 10 0) = Wertung.ja := by decide
 
-example : offenhalten { beispielLaden with ort := .wintersportLebensmittel, gebietsListe := true, dauerMinuten := 241 } sonntag (Uhrzeit.um 10 0) = Wertung.offen := by decide
+example : offenhalten { beispielLaden with ort := .wintersportLebensmittel, winterListe := true, dauerMinuten := 241 } sonntag (Uhrzeit.um 10 0) = Wertung.offen := by decide
 
 /-- **Beispiel (Ende der Wintersaison):** Am Sonntag, dem 26. April, ist die Saison noch offen (§ 7 Abs 2); am Sonntag, dem 3. Mai, gilt die Regel nicht mehr. -/
-example : offenhalten { beispielLaden with ort := .wintersportSport, gebietsListe := true }
+example : offenhalten { beispielLaden with ort := .wintersportSport, winterListe := true }
     ⟨2026, 4, 26⟩ (Uhrzeit.um 10 0) = Wertung.ja := by decide
 
-example : offenhalten { beispielLaden with ort := .wintersportSport, gebietsListe := true }
+example : offenhalten { beispielLaden with ort := .wintersportSport, winterListe := true }
     ⟨2026, 5, 3⟩ (Uhrzeit.um 10 0) = Wertung.offen := by decide
 
 /-- **Beispiel (24. Dezember, § 5):** Ein Werktag: Allgemeine Läden bis 14.00 Uhr, danach nichts (nicht 21.00 Uhr). -/
@@ -292,7 +301,7 @@ example : offenhalten beispielLaden ⟨2026, 12, 24⟩ (Uhrzeit.um 14 0) = Wertu
 example : offenhalten beispielLaden ⟨2026, 12, 24⟩ (Uhrzeit.um 19 0) = Wertung.offen := by decide
 
 /-- **Beispiel (Sommersaison):** Am Sonntag im Juli 9.00 bis 19.00 Uhr in einem Ort der Liste. -/
-example : offenhalten { beispielLaden with ort := .sommersaisonSport, gebietsListe := true }
+example : offenhalten { beispielLaden with ort := .sommersaisonSport, sommerListe := true }
     ⟨2026, 7, 5⟩ (Uhrzeit.um 9 0) = Wertung.ja := by decide
 
 /-- **Beispiel (Innenstadt, Stichtag):** Sonntag 8.00 Uhr erlaubt; 2010 nicht (§ 14 Abs 6 datiert § 9 auf 22. 2. 2014). -/
@@ -302,15 +311,61 @@ example : offenhalten { beispielLaden with ort := .innenstadtReiseandenken, schu
 example : offenhalten { beispielLaden with ort := .innenstadtReiseandenken, schutzzone := true } ⟨2010, 6, 6⟩ (Uhrzeit.um 10 0)
     = Wertung.offen := by decide
 
-/-- **Beispiel (Innenstadt):** Sonntag 8.00 Uhr erlaubt, 18.00 Uhr erlaubt; 18.01 Uhr nicht; vor dem Stichtag 2008
-    nichts. -/
+/-- **Beispiel (Innenstadt):** Sonntag 18.00 Uhr erlaubt, 18.01 Uhr `offen`. -/
 example : offenhalten { beispielLaden with ort := .innenstadtReiseandenken, schutzzone := true } sonntag (Uhrzeit.um 18 0)
     = Wertung.ja := by decide
 
 example : offenhalten { beispielLaden with ort := .innenstadtReiseandenken, schutzzone := true } sonntag (Uhrzeit.um 18 1)
     = Wertung.offen := by decide
 
+/-- **Beispiel (Ortslisten):** Die Sommerliste hilft im Winter nicht. -/
+example : offenhalten { beispielLaden with ort := .wintersportSport, sommerListe := true } sonntag (Uhrzeit.um 10 0)
+    = Wertung.offen := by decide
+
+/-- **Beispiel (Sommersaison, Ende):** 15. September 2024 (Sonntag) erlaubt, 22. September nicht. -/
+example : offenhalten { beispielLaden with ort := .sommersaisonSport, sommerListe := true } ⟨2024, 9, 15⟩
+    (Uhrzeit.um 9 0) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .sommersaisonSport, sommerListe := true } ⟨2024, 9, 22⟩
+    (Uhrzeit.um 9 0) = Wertung.offen := by decide
+
+/-- **Beispiel (31. Dezember 2026):** allgemein bis 17.00, Lebensmittel bis 18.00, Silvesterartikel bis 20.00 Uhr. -/
+example : offenhalten beispielLaden ⟨2026, 12, 31⟩ (Uhrzeit.um 17 0) = Wertung.ja := by decide
+
+example : offenhalten beispielLaden ⟨2026, 12, 31⟩ (Uhrzeit.um 17 1) = Wertung.offen := by decide
+
+example : offenhalten { beispielLaden with ort := .lebensmittel } ⟨2026, 12, 31⟩ (Uhrzeit.um 18 0) = Wertung.ja := by
+  decide
+
+example : offenhalten { beispielLaden with ort := .silvesterartikel } ⟨2026, 12, 31⟩ (Uhrzeit.um 20 0)
+    = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .christbaum } ⟨2026, 12, 24⟩ (Uhrzeit.um 20 0) = Wertung.ja := by
+  decide
+
+/-- **Beispiel (Krankenhaus, Messen, Veranstaltung):** -/
+example : offenhalten { beispielLaden with ort := .krankenhausGelaende } samstag (Uhrzeit.um 20 0) = Wertung.ja := by
+  decide
+
+example : offenhalten { beispielLaden with ort := .antiquitaetenmesse } samstag (Uhrzeit.um 22 0) = Wertung.ja := by
+  decide
+
+example : offenhalten { beispielLaden with ort := .publikumsmesse, sommerzeit := true } samstagSommer
+    (Uhrzeit.um 19 0) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with veranstaltungRahmen := true } ⟨2013, 6, 3⟩ (Uhrzeit.um 22 0)
+    = Wertung.ja := by decide
+
 /-- **Beispiel (Sonntag, allgemeiner Laden):** Die Verordnung erlaubt nichts; `offen`. -/
 example : offenhalten beispielLaden sonntag (Uhrzeit.um 10 0) = Wertung.offen := by decide
+
+/-- `ausgabe` gibt nur `ja` oder `offen` (ausgewiesen). -/
+theorem ausgabe_ne_nein (b : Bool) : ausgabe b ≠ Wertung.nein := by cases b <;> decide
+
+/-- **Satz (Schweigen ist nicht nein):** Beim Offenhalten gibt das Modell nie `nein` aus. -/
+theorem nie_nein (l : Lage) (s : Datum) (t : Uhrzeit) : offenhalten l s t ≠ Wertung.nein := by
+  unfold offenhalten
+  repeat' split
+  all_goals first | exact ausgabe_ne_nein _ | decide
 
 end AustrianLawLean.SbgOeffnV

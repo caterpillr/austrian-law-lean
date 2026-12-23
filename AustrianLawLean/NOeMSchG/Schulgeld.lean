@@ -26,7 +26,7 @@ Lesarten (der Wortlaut entscheidet sie nicht):
   Voraussetzung gelesen.
 * **Erlass ist keine Ermäßigung:** Abs 4 nennt „Ermäßigungen“ bis zur Hälfte. Ob ein Erlass (100 %) und ein Abzug über der Hälfte
   nach Abs 4 zulässig sind, sagt der Wortlaut nicht. Das Modell führt einen Abzug über der Hälfte als ‚nein‘ (nach Abs 4 nicht gedeckt)
-  und einen vollen Erlass als ‚offen‘. Die Gegenseite: § 13 Abs 3 Z 4 spricht von „kein Schulgeld“ bei Ergänzungsfächern.
+  und einen vollen Erlass als ‚offen‘, außer wenn keiner der beiden Gründe vorliegt (dann ‚nein‘). Die Gegenseite: § 13 Abs 3 Z 4 spricht von „kein Schulgeld“ bei Ergänzungsfächern.
 * **Grenze in ganzen Cent:** „bis zu 50 %“ ist eine Obergrenze. Bei einem ungeraden Cent-Betrag wird abgerundet, damit die Grenze nicht
   überschritten wird (`ermaessigungHoechstCent`).
 * **Befugnis, keine Pflicht:** „kann … festgelegt werden“ gibt die Befugnis zum erhöhten Schulgeld. Das Modell sagt nur, ob der
@@ -41,8 +41,8 @@ Förderung des Landes (§ 12 ff.; mit dem Schulgeld verknüpft).
 ## Geltungsbeginn
 
 § 6 Abs 3 und 4 in der Fassung ab 18. November 2020 (Abs 4 gleich seit 1. Jänner 2015, RIS). Das Modell unterscheidet die Stände
-über `NOeFassung` und `erhoehungNachStichtag`: vor dem 1. Jänner 2015 `none`. Gelesen: Die Überschriften der Übergangsbestimmungen
-(§ 15) und des Inkrafttretens (§ 16) nur dem Namen nach; ihr Inhalt ist nicht im Wortlaut geprüft (offen). Die Förderbestimmungen §§ 12 und 13
+über `NOeFassung` und `erhoehungNachStichtag`: vor dem 1. Jänner 2015 `none`. Nach § 16 Abs 1 traten die Abschnitte I
+und II am 1. September 1999 in Kraft; die früheren Fassungen vor 2015 sind nicht geprüft. Die Förderbestimmungen §§ 12 und 13
 sind im RIS bis 31. Dezember 2026 befristet angegeben; das Schulgeld nach § 6 ist davon nicht berührt.
 
 ## Rechtsprechung
@@ -58,7 +58,7 @@ Die Lvwg-Suche setzt einen Standard ab 1. Jänner 2014. Die Lesarten sind daher 
 
 -/
 
--- Modultabelle: § 6 NÖ MSchG 2000 (Schulgeld, erhöhtes Schulgeld, Ermäßigung bis 50 %), Rechtsprechung: keine Treffer | `ermaessigung_hoechst_genau`, `ueber_haelfte_nicht_voll_nein`, `vor2015_nicht_geregelt`
+-- Modultabelle: § 6 NÖ MSchG 2000 (Schulgeld, erhöhtes Schulgeld, Ermäßigung bis 50 %), Rechtsprechung: keine Treffer | `ermaessigung_hoechst_genau`
 
 namespace AustrianLawLean.NOeMSchG.Schulgeld
 
@@ -90,9 +90,9 @@ def erhoehungNachStichtag (stichtagFassung : NOeFassung) (v e a : Bool) : Option
 /-- Vor dem 1. Jänner 2015 gibt das Modell kein Ergebnis aus (ausgewiesen: nicht geprüft, nicht `nein`). -/
 theorem vor2015_nicht_geregelt (v e a : Bool) : erhoehungNachStichtag .vor2015 v e a = none := rfl
 
-/-- Ein Minderjähriger mit Hauptwohnsitz im Gebiet des Erhalters fällt nicht unter den Wortlaut, auch mit eigenem Einkommen
+/-- Wer nicht volljährig oder nicht entscheidungsfähig ist und den Hauptwohnsitz im Gebiet des Erhalters hat, fällt nicht unter den Wortlaut, auch mit eigenem Einkommen
     (ausgewiesen: Auswertung des Falls). -/
-theorem minderjaehrig_im_gebiet_nicht_erfasst (eigenesEinkommen : Bool) :
+theorem ohne_volljaehrigkeit_im_gebiet_nicht_erfasst (eigenesEinkommen : Bool) :
     erhoehungWortlautErfasst false eigenesEinkommen false = false := by
   simp [erhoehungWortlautErfasst]
 
@@ -126,10 +126,11 @@ example : ermaessigungHoechstCent 5 = 2 := rfl
 
 /-- Ermäßigung nach § 6 Abs 4. Zwei getrennte Merkmale: der soziale Grund und die besondere Förderungswürdigkeit sind je eine Wertung
     (`sozial`, `foerderungswuerdig`), das Ergebnis ist ihr Oder. Bis zur Hälfte: Oder der beiden Wertungen. Über der Hälfte und kein voller
-    Erlass: ‚nein‘ (nach Abs 4 nicht gedeckt). Voller Erlass (Abzug gleich Schulgeld): ‚offen‘ (Lesart, Dateikopf). -/
+    Erlass: ‚nein‘ (nach Abs 4 nicht gedeckt). Voller Erlass (Abzug gleich Schulgeld): ‚offen‘ (Lesart, Dateikopf), ‚nein‘, wenn
+    keiner der Gründe vorliegt. -/
 def ermaessigungZulaessig (sozial foerderungswuerdig : Wertung) (abzugCent schulgeldCent : Nat) : Wertung :=
   if 2 * abzugCent ≤ schulgeldCent then AustrianLawLean.Grundlagen.Wertung.Wertung.oder sozial foerderungswuerdig
-  else if abzugCent = schulgeldCent then .offen
+  else if abzugCent = schulgeldCent ∧ AustrianLawLean.Grundlagen.Wertung.Wertung.oder sozial foerderungswuerdig ≠ .nein then .offen
   else .nein
 
 /-- Über der Hälfte und unter dem vollen Erlass ist die Ermäßigung nach Abs 4 nicht gedeckt (ausgewiesen: Auswertung des Falls). -/
@@ -145,6 +146,9 @@ example : ermaessigungZulaessig .ja .nein 500 1000 = .ja := rfl
 
 /-- Beispiel: Abzug 501 bei 1 000 Cent: ‚nein‘. -/
 example : ermaessigungZulaessig .ja .ja 501 1000 = .nein := rfl
+
+/-- Beispiel: Ohne jeden Grund ist auch der volle Erlass nicht gedeckt. -/
+example : ermaessigungZulaessig .nein .nein 1000 1000 = .nein := rfl
 
 /-- Beispiel: Voller Erlass bei 1 000 Cent: ‚offen‘ (Lesart). -/
 example : ermaessigungZulaessig .ja .ja 1000 1000 = .offen := rfl

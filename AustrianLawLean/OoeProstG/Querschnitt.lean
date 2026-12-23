@@ -67,7 +67,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
   sagt der Text nicht; das Modell führt die Lesart als Eingabe mit der Voreinstellung `offen`.
 * **Abgrenzung hebt den Schutz für dieses eine Schutzobjekt auf, unabhängig vom Abstand:** Liegt eine Bahntrasse oder Einfriedungsmauer dazwischen (ohne Verbindungswege und Sichtverbindung), reicht
   auch ein Abstand unter 150 Metern (`oo_abgrenzung_hebt_schutz`). Die Abgrenzung ist eine Tatsache der Eingabe.
-* **Mindestalter ist ein Verbot, kein Bewilligungsgrund:** Wer das 18. Lebensjahr nicht vollendet hat, darf die Sexualdienstleistung
+* **Mindestalter ist ein Verbot:** Wer das 18. Lebensjahr nicht vollendet hat, darf die Sexualdienstleistung
   nicht anbahnen oder ausüben (§ 3 Abs 1 Z 1). Die Rechnung über das Geburtsdatum liegt in `LandesProstitution.Gemeinsam.unter18`.
 * **Wiederholung verdoppelt den Geldstrafenhöchstbetrag, bei Bordellen ohne Bewilligung wie bei den übrigen Verstößen** (§ 17 Abs 3 und 4;
   `oo_wiederholung_verdoppelt`). Was der Text unter „Wiederholungsfall“ versteht, sagt er nicht; das Modell nimmt es als Eingabe.
@@ -96,7 +96,7 @@ Quelle: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: § 3 Abs 1 Z 1, § 4 Abs 1, § 6 Abs 1 Z 1, § 17 Abs 3 und 4 Oö. SDLG | `oo_abstand_150_grenze`, `oo_wiederholung_verdoppelt`
+-- Modultabelle: § 3 Abs 1 Z 1, § 5 Abs 2, § 6 Abs 1 Z 1, § 17 Abs 3 und 4 Oö. SDLG | ausgewiesene Sätze zu Abstand, Abgrenzung und Geldstrafe
 
 namespace AustrianLawLean.OoeProstG.Querschnitt
 
@@ -121,23 +121,26 @@ def mindestalterVerbotAb (geburt stichtag : Datum) : Option Bool :=
 /-- Beispiel: ein Stichtag am 29. 3. 2018 gibt kein Ergebnis, am 30. 3. 2018 gilt die Fassung. -/
 example : mindestalterVerbotAb ⟨2000, 1, 1⟩ ⟨2018, 3, 29⟩ = none := by decide
 example : mindestalterVerbotAb ⟨2009, 3, 1⟩ ⟨2027, 2, 28⟩ = some true := by decide
+example : mindestalterVerbotAb ⟨2009, 3, 1⟩ ⟨2027, 3, 1⟩ = some false := by decide
 
 /-- § 6 Abs 1 Z 1: Abstand zu einer der genannten Einrichtungen von 150 Metern. Die Eingaben: die Lesart für genau 150 Meter
 (`ja`: noch im Umkreis; `nein`: nicht im Umkreis; `offen`: der Text sagt es nicht), die Tatsache der Abgrenzung nach § 6 Abs 1 Z 1
-(`true`: Bahntrasse oder Einfriedungsmauer ohne Sichtverbindung) und der Abstand zur nächsten Einrichtung in Metern (`none`:
+(`true`: eine Abgrenzung, etwa Bahntrasse oder Einfriedungsmauer, die innerhalb des Schutzbereichs keine direkten
+Verbindungswege und keine Sichtverbindung zum Schutzobjekt ermöglicht) und der Abstand zum betrachteten Schutzobjekt in Metern (`none`:
 nicht angegeben). Gilt je Schutzobjekt: Ist für dieses eine Abgrenzung da, besteht der Schutzbereich für dieses Objekt nicht; sonst gilt der Abstand.
 Der Standort ist erst zulässig, wenn jedes Schutzobjekt im Umkreis so abgegrenzt ist oder einen ausreichenden Abstand hat (ein Aufruf je Objekt). -/
 def abstandOoe (lesart : Wertung) (abgegrenzt : Bool) (abstandMeter : Option Nat) : Wertung :=
   if abgegrenzt then .ja else abstandAusreichend 150 lesart abstandMeter
 
-/-- Am Beispiel: 149 m `nein`, 151 m `ja`, genau 150 m folgt der Lesart, ohne Angabe `offen`. -/
+/-- Am Beispiel (ausgewiesen): 149 m `nein`, 151 m `ja`, genau 150 m folgt der Lesart, ohne Angabe `offen`. -/
 theorem oo_abstand_150_grenze :
     abstandOoe .offen false (some 149) = .nein ∧ abstandOoe .offen false (some 151) = .ja ∧
     abstandOoe .offen false (some 150) = .offen ∧ abstandOoe .nein false (some 150) = .ja ∧
     abstandOoe .ja false (some 150) = .nein ∧ abstandOoe .offen false none = .offen := by
   decide
 
-/-- Die Abgrenzung hebt den Schutz für dieses Schutzobjekt auf, auch bei 10 Metern: Bahntrasse oder Mauer zwischen Schutzobjekt und Standort. -/
+/-- Die Abgrenzung (ohne direkte Verbindungswege und ohne Sichtverbindung, § 6 Abs 1 Z 1) hebt den Schutz für dieses
+Schutzobjekt auf, auch bei 10 Metern (ausgewiesen). -/
 theorem oo_abgrenzung_hebt_schutz (lesart : Wertung) (m : Option Nat) :
     abstandOoe lesart true m = .ja := by
   simp [abstandOoe]
@@ -154,7 +157,7 @@ def geldstrafeHoechstCent (ohneBewilligung wiederholt : Bool) : Nat :=
   | false, false => 500000
   | false, true => 1000000
 
-/-- Im Wiederholungsfall verdoppelt sich der Höchstbetrag, in beiden Gruppen der Tatbestände. -/
+/-- Im Wiederholungsfall verdoppelt sich der Höchstbetrag der Geldstrafe, in beiden Gruppen der Tatbestände (ausgewiesen). -/
 theorem oo_wiederholung_verdoppelt :
     geldstrafeHoechstCent true true = 2 * geldstrafeHoechstCent true false ∧
     geldstrafeHoechstCent false true = 2 * geldstrafeHoechstCent false false := by
@@ -167,7 +170,9 @@ example : geldstrafeHoechstCent true true = 2000000 := by decide
 example : geldstrafeHoechstCent false false = 500000 := by decide
 
 /-- § 5 Abs 2 (Verlässlichkeit): Ist einer der Fälle Z 1 bis 3 gegeben, ist die Verlässlichkeit ausgeschlossen (Lesart: der Text
-sagt „insbesondere“); sonst bleibt sie `offen`. Eingaben sind die Tatsachen der drei Fälle. -/
+sagt „insbesondere“); sonst bleibt sie `offen`. Eingaben sind die Tatsachen der drei Fälle
+mit ihren Einschränkungen (Z 1: noch nicht getilgte Verurteilung; Z 2: schwerwiegender Verstoß; Z 3: innerhalb der im Gesetz
+genannten Frist in der Insolvenzdatei). -/
 def verlaesslichkeitOoe (z1Verurteilt z2Verstoss z3Konkurs : Bool) : Wertung :=
   if z1Verurteilt || z2Verstoss || z3Konkurs then .nein else .offen
 

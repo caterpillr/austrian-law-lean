@@ -28,3 +28,15 @@ Die drei Ja/Nein-Antworten passen zu ihren Sätzen.
 - Der Tag 30. 3. 2018 („Trefferliste für § 2“) steht nicht im Gesetzestext.
 - Wortlaut und Einordnung des Rechtssatzes LVwG-850015/4/BMa/AK und die Angaben zur Judikatursuche wurden nicht geprüft.
 - Dokumentnummern wurden nicht geprüft.
+
+## Erledigung
+
+| Fund | Erledigung |
+| --- | --- |
+| Klasse 1, Abgrenzung je Schutzobjekt | behoben: `abstandOoe` gilt je Schutzobjekt, ein Aufruf je Objekt |
+| Klasse 2, bestehende Bordelle und § 19 Abs 4, § 11 Abs 2 | Frage nennt die Übergangsregel; beide unter „Nicht modelliert“ |
+| Klasse 2, zweite Bedingung der Abgrenzung | behoben in Docstrings, Fragen und Befund |
+| Klasse 2, Freiheitsstrafe | Befund spricht nur vom Geldstrafenhöchstbetrag; Freiheitsstrafe unter „Nicht modelliert“ |
+| Klasse 2, Stichtag | Kopf nennt, dass nur `mindestalterVerbotAb` gesperrt ist |
+| Klasse 2, Modelliert-Liste und Modultabelle | berichtigt, § 5 Abs 2 genannt |
+| Klasse 3 | Texte berichtigt |

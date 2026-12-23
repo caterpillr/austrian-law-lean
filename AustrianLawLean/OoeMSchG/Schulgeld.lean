@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # O.ö. Musikschulgesetz: Schulgeld, Ermäßigung und Erlass auf Antrag (§ 2 Abs 5 O.ö. MSchG)
@@ -44,10 +45,11 @@ Lvwg mit Bundesland gesetzt): keine Treffer.
 * **Ohne Antrag keine Ermäßigung nach § 2 Abs 5 (`ohne_antrag_nein`):** ausgewiesen; Lesart: Antrag als Voraussetzung.
 -/
 
--- Modultabelle: § 2 Abs 5 O.ö. MSchG (Schulgeld, Ermäßigung auf Antrag), Rechtsprechung: keine Treffer | `ohne_antrag_nein`, `ja_nur_mit_antrag`
+-- Modultabelle: § 2 Abs 5 O.ö. MSchG (Schulgeld, Ermäßigung auf Antrag), Rechtsprechung: keine Treffer | ausgewiesene Sätze zum Antrag
 
 namespace AustrianLawLean.OoeMSchG.Schulgeld
 
+open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 
 
@@ -76,10 +78,13 @@ example : ermaessigungNachAntrag true .offen = .offen := rfl
 example : ermaessigungNachAntrag false .ja = .nein := rfl
 
 /-- Ermäßigung zum Stichtag: ab der Stammfassung vom 28. Juni 1977 die Antwort aus `ermaessigungNachAntrag`, davor `none` (nicht geprüft). -/
-def ermaessigungNachStammfassung (stichtagNachStammfassung : Bool) (antrag : Bool) (beruecksichtigungswuerdig : Wertung) : Option Wertung :=
-  if stichtagNachStammfassung then some (ermaessigungNachAntrag antrag beruecksichtigungswuerdig) else none
+def ermaessigungNachStammfassung (stichtag : Datum) (antrag : Bool) (beruecksichtigungswuerdig : Wertung) : Option Wertung :=
+  if Datum.le ⟨1977, 6, 28⟩ stichtag then some (ermaessigungNachAntrag antrag beruecksichtigungswuerdig) else none
 
 /-- Vor der Stammfassung gibt das Modell keine Antwort (ausgewiesen: nicht geprüft). -/
-theorem vor_stammfassung_nicht_geregelt (a : Bool) (g : Wertung) : ermaessigungNachStammfassung false a g = none := rfl
+theorem vor_stammfassung_nicht_geprueft (a : Bool) (g : Wertung) : ermaessigungNachStammfassung ⟨1977, 6, 27⟩ a g = none := rfl
+
+/-- Beispiel: am 28. Juni 1977 gilt die Stammfassung. -/
+example : ermaessigungNachStammfassung ⟨1977, 6, 28⟩ true .ja = some .ja := rfl
 
 end AustrianLawLean.OoeMSchG.Schulgeld

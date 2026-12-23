@@ -59,14 +59,17 @@ geprüft.
 * **Samstag am 24. und 31. Dezember:** Nach § 5 gilt für diese Tage das ÖZG (§ 6). Das Modell gibt dafür `offen`.
 * **Camping am Samstag (§ 4 Abs 2):** Die Vorschrift nennt „Werktage“ ohne Ausnahme für Samstag; das Modell liest sie
   so (Lesart).
-* **Letzte vier Samstage vor dem 24. Dezember (§ 3 Abs 5):** Die Eingabe `letzteVierSamstageVor24Dez` wird nicht gegen
-  das Datum geprüft; sie ist eine Tatsache der Eingabe.
+* **Letzte vier Samstage vor dem 24. Dezember (§ 3 Abs 5):** aus dem Datum gerechnet; es sind die Samstage vom
+  26. November bis 23. Dezember.
+* **Camping- und Badeplätze (§ 4 Abs 2):** Die Verlängerung gilt nur, solange der Platz in Betrieb ist (`inBetrieb`);
+  sonst gelten die allgemeinen Zeiten.
 
 ## Nicht modelliert
 
 * **Sonn- und Feiertage:** Die Verordnung regelt sie nicht; ÖZG § 3 schließt (Bundesrecht). Das Modell gibt `offen`.
-* **Ostern:** Der Zeitraum „27. Dezember bis zum ersten Samstag nach Ostern“ (§ 3 Abs 4) ist nicht modelliert; Ostern
-  ist keine Eingabe. Dort gibt das Modell für Samstage über 17.00 Uhr `offen` aus.
+* **Ostern:** Vom Zeitraum „27. Dezember bis zum ersten Samstag nach Ostern“ (§ 3 Abs 4) ist der Teil bis 27. März
+  gerechnet. Ab 28. März ist Ostern nötig, das keine Eingabe ist; dort gibt das Modell für Samstage nach 17.00 Uhr
+  `offen` aus.
 * **§ 4 Abs 3 (Gesamtoffenhaltezeit 72 Stunden im Kerngebiet):** nicht modelliert.
 * **Abs 4 der Verkaufsstellen nach § 4 Abs 2 (Camping):** Die einmal-wöchentliche Ausnahme bis 21.00 Uhr wird für
   diese Stellen nicht getrennt gerechnet. Bei genutzter Woche gilt das Modell so: bis 20.00 Uhr `ja` (§ 4 Abs 2), von
@@ -78,6 +81,8 @@ geprüft.
 * Die Verordnung gibt nie `nein` aus (Satz `nie_nein`); ob ein Zeitpunkt verboten ist, entscheidet das Bundesrecht
   (ÖZG § 3), nicht diese Verordnung.
 -/
+
+-- Modultabelle: §§ 2 bis 5 Vorarlberger Werktag-Öffnungszeitenverordnung (Zeiten an Werktagen) | `nie_nein`
 
 namespace AustrianLawLean.VbgOeffnV
 
@@ -108,8 +113,8 @@ structure Lage where
   gemeindeListe : Bool
   /-- Sommerzeit nach dem Zeitzählungsgesetz (§ 4 Abs 1). -/
   sommerzeit : Bool
-  /-- Einer der letzten vier Samstage vor dem 24. Dezember (§ 3 Abs 5). -/
-  letzteVierSamstageVor24Dez : Bool
+  /-- Der Camping- oder Badeplatz ist in Betrieb (§ 4 Abs 2). -/
+  inBetrieb : Bool
   /-- In dieser Kalenderwoche schon einmal die Ausnahme des § 2 Abs 4 genutzt. -/
   wocheSchonGenutzt : Bool
 
@@ -130,7 +135,7 @@ def ausgabe (erlaubt : Bool) : Wertung :=
   if erlaubt then Wertung.ja else Wertung.offen
 
 /-- Werktag Montag bis Freitag: § 2 Abs 1 bis 4. Beginn 6.00 Uhr, Bäckerei 5.30 Uhr (Abs 2); Ende 19.30 Uhr,
-    Süßwaren 20.30 Uhr (Abs 3), Camping 20.00 Uhr (§ 4 Abs 2), in den Gemeinden des § 3 Abs 4 in der Sommerzeit
+    Süßwaren 20.30 Uhr (Abs 3), Camping in Betrieb 20.00 Uhr (§ 4 Abs 2), in den Gemeinden des § 3 Abs 4 in der Sommerzeit
     20.00 Uhr (§ 4 Abs 1). Einmal in der Kalenderwoche bis 21.00 Uhr (Abs 4), nicht am 24. und 31. Dezember. -/
 def moFr (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
   if !(gilt stichtag) || bundesTag stichtag then Wertung.offen
@@ -138,7 +143,7 @@ def moFr (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
     let beginn := if l.art == .baeckerei then Uhrzeit.um 5 30 else Uhrzeit.um 6 0
     let ende :=
       if l.art == .suesswaren then Uhrzeit.um 20 30
-      else if l.art == .campingBadeplatz || (l.gemeindeListe && l.sommerzeit) then Uhrzeit.um 20 0
+      else if (l.art == .campingBadeplatz && l.inBetrieb) || (l.gemeindeListe && l.sommerzeit) then Uhrzeit.um 20 0
       else Uhrzeit.um 19 30
     ausgabe (Uhrzeit.zwischen beginn ende t || (!l.wocheSchonGenutzt && Uhrzeit.zwischen (Uhrzeit.um 19 30) (Uhrzeit.um 21 0) t))
 
@@ -148,16 +153,17 @@ def imZeitraum (d : Datum) (von bis : Nat) : Bool :=
 
 /-- Samstag: § 3 Abs 1 bis 5 und § 4 Abs 2. Beginn 6.00 Uhr, Bäckerei 5.30 Uhr (Abs 2). Ende 17.00 Uhr; 18.00 Uhr in den
     Gemeinden des Abs 4 (Sommersaison 15. Mai bis 30. September, 27. Dezember bis März) und in den letzten vier Samstagen
-    vor dem 24. Dezember (Abs 5). Naturblumen, Süßwaren, Obst am Krankenhaus: Abs 1 gilt nicht (Abs 3), es gelten nur die
-    Abs 4 und 5 bis 18.00 Uhr. Camping: § 4 Abs 2 erlaubt bis 20.00 Uhr an Werktagen (Lesart: auch am Samstag). -/
+    vor dem 24. Dezember (Abs 5, aus dem Datum: 26. November bis 23. Dezember). Naturblumen, Süßwaren, Obst am Krankenhaus: Abs 1 gilt nicht (Abs 3), es gelten nur die
+    Abs 4 und 5 bis 18.00 Uhr. Camping in Betrieb: § 4 Abs 2 erlaubt bis
+    20.00 Uhr an Werktagen (Lesart: auch am Samstag). -/
 def samstag (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
   if !(gilt stichtag) || bundesTag stichtag then Wertung.offen
   else
     let inListe := l.gemeindeListe
       && (saisonSommer stichtag || imZeitraum stichtag 1227 1231 || imZeitraum stichtag 101 327)
-    let achtzehn := inListe || l.letzteVierSamstageVor24Dez
-    match l.art with
-    | .campingBadeplatz => ausgabe (Uhrzeit.zwischen (Uhrzeit.um 6 0) (Uhrzeit.um 20 0) t)
+    let achtzehn := inListe || imZeitraum stichtag 1126 1223
+    if l.art == .campingBadeplatz && l.inBetrieb then ausgabe (Uhrzeit.zwischen (Uhrzeit.um 6 0) (Uhrzeit.um 20 0) t)
+    else match l.art with
     | .naturblumenObst | .suesswaren =>
         if achtzehn then ausgabe (Uhrzeit.zwischen (Uhrzeit.um 6 0) (Uhrzeit.um 18 0) t) else Wertung.offen
     | _ =>
@@ -177,7 +183,7 @@ def offenhalten (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
 /-- Ein allgemeiner Laden, am Montag, dem 21. Dezember 2026, nicht Feiertag, nicht in der Liste. -/
 def beispielLaden : Lage :=
   { art := .allgemein, feiertag := false, gemeindeListe := false, sommerzeit := false,
-    letzteVierSamstageVor24Dez := false, wocheSchonGenutzt := true }
+    inBetrieb := false, wocheSchonGenutzt := true }
 
 /-- Montag, 21. Dezember 2026. -/
 def montag : Datum := ⟨2026, 12, 21⟩
@@ -188,8 +194,7 @@ def samstagJuni : Datum := ⟨2026, 6, 20⟩
 /-- Donnerstag, 24. Dezember 2026. -/
 def heiligabend : Datum := ⟨2026, 12, 24⟩
 
-/-- **Satz (Obergrenze unter der Woche):** Mo bis Fr ist die Verordnung bis 19.30 Uhr erlaubt und bei genutzter Woche
-    ab 19.31 Uhr nicht erlaubt, nur `offen`. -/
+/-- **Beispiel (Obergrenze unter der Woche):** Montag 19.30 Uhr ist erlaubt; bei genutzter Woche ist 19.31 Uhr `offen`. -/
 theorem werktag_1930 : offenhalten beispielLaden montag (Uhrzeit.um 19 30) = Wertung.ja := by decide
 
 theorem werktag_1931_offen : offenhalten beispielLaden montag (Uhrzeit.um 19 31) = Wertung.offen := by decide
@@ -201,17 +206,31 @@ theorem nie_nein (l : Lage) (s : Datum) (t : Uhrzeit) : offenhalten l s t ≠ We
   split <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split) <;> (try split)
     <;> first | decide | (unfold ausgabe; split <;> decide)
 
-/-- **Beispiel (Bäckerei am frühen Morgen):** Mo bis Fr ab 5.30 Uhr, aber nicht um 5.29 Uhr. -/
+/-- **Beispiel (Bäckerei am frühen Morgen):** Mo bis Fr ab 5.30 Uhr; 5.29 Uhr ist `offen`. -/
 example : offenhalten { beispielLaden with art := .baeckerei } montag (Uhrzeit.um 5 30) = Wertung.ja := by decide
 
-example : offenhalten { beispielLaden with art := .allgemein } montag (Uhrzeit.um 5 59) = Wertung.offen := by decide
+example : offenhalten { beispielLaden with art := .baeckerei } montag (Uhrzeit.um 5 29) = Wertung.offen := by decide
+
+example : offenhalten beispielLaden montag (Uhrzeit.um 5 59) = Wertung.offen := by decide
+
+/-- **Beispiel (Campingplatz):** 20.00 Uhr nur, wenn der Platz in Betrieb ist. -/
+example : offenhalten { beispielLaden with art := .campingBadeplatz, inBetrieb := true } montag (Uhrzeit.um 20 0)
+    = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with art := .campingBadeplatz } montag (Uhrzeit.um 20 0) = Wertung.offen := by
+  decide
+
+/-- **Beispiel (letzte vier Samstage):** Samstag, 28. November 2026, bis 18.00 Uhr; am 21. November nicht. -/
+example : offenhalten beispielLaden ⟨2026, 11, 28⟩ (Uhrzeit.um 18 0) = Wertung.ja := by decide
+
+example : offenhalten beispielLaden ⟨2026, 11, 21⟩ (Uhrzeit.um 18 0) = Wertung.offen := by decide
 
 /-- **Beispiel (Wochenausnahme):** Ist die Woche noch frei, ist 20.00 Uhr am Montag erlaubt, sonst `offen`. -/
 example : offenhalten { beispielLaden with wocheSchonGenutzt := false } montag (Uhrzeit.um 20 0) = Wertung.ja := by decide
 
 example : offenhalten beispielLaden montag (Uhrzeit.um 20 0) = Wertung.offen := by decide
 
-/-- **Beispiel (Samstag):** 17.30 Uhr ist in der Sommersaison in einer Gemeinde der Liste erlaubt, 17.30 Uhr sonst nicht. -/
+/-- **Beispiel (Samstag):** 17.30 Uhr ist in der Sommersaison in einer Gemeinde der Liste erlaubt, 17.30 Uhr sonst `offen`. -/
 example : offenhalten { beispielLaden with gemeindeListe := true } samstagJuni (Uhrzeit.um 17 30) = Wertung.ja := by decide
 
 example : offenhalten beispielLaden samstagJuni (Uhrzeit.um 17 30) = Wertung.offen := by decide

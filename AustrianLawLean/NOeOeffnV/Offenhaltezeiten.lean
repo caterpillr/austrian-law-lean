@@ -14,11 +14,10 @@ Gesetzesnummer 20000919. Dokumentnummern: § 1 (`LNO40009149`), § 2 (`LNO400091
 
 ## Geltungsbeginn
 
-Modelliert ist die Fassung nach LGBl. Nr. 56/2026. Das Inkrafttreten dieser Änderung steht nicht im RIS-Text
-dieser Verordnung und ist nicht gelesen; das Modell setzt die Geltung ab dem Tag nach der Kundmachung (27. November
-2026) als Lesart an. Für frühere Stichtage sagt das Modell nichts (`offen`). Die frühere Fassung LGBl. Nr. 79/2023,
-86/2024 und 100/2020 sind nicht gelesen. § 3 Abs 4 (Samstag-Ausnahme) ist nach § 7 Abs 2 am 19. Dezember 2020 außer Kraft
-getreten und nicht modelliert.
+Jede Regel ist mit dem Fassungsbeginn ihres Paragraphen im RIS datiert: §§ 2 und 5 ab 1. Jänner 2015 (RIS-
+Erfassungsstichtag für ältere Fassungen), § 3 ab 30. Dezember 2023 (LGBl. Nr. 79/2023), die Anlage 1 ab
+26. November 2026 (LGBl. Nr. 56/2026). Vor diesen Tagen ist die frühere Fassung nicht gelesen; das Modell gibt `offen`.
+§ 3 Abs 4 (Samstag-Ausnahme) ist nach § 7 Abs 2 am 19. Dezember 2020 außer Kraft getreten und nicht modelliert.
 
 ## Zitate
 
@@ -42,13 +41,16 @@ getreten und nicht modelliert.
 ## Lesarten
 
 * **Ergänzen, nicht ersetzen:** § 1 Abs 1 nennt die Verordnung ausdrücklich eine Regelung der Zeiten ‚über die allgemeinen hinaus‘ (Paraphrase des Satzteils). Das Modell liest sie deshalb als Erweiterung: eine Zeit, die sie erlaubt, ist `ja`; sonst ist
-  das Ergebnis `offen` (das Bundesrecht entscheidet). Ein `nein` gibt die Verordnung nicht aus.
+  das Ergebnis `offen` (das Bundesrecht entscheidet). Beim Offenhalten gibt das Modell kein `nein` aus (nur die
+  Flächengrenze des § 5 gibt `nein`).
 * **‚Ab 5.00 Uhr‘ (§ 2 Abs 1):** Die Verordnung sagt nicht, bis wann. Das Modell nimmt den Zeitraum 5.00 bis 5.59 Uhr
   (Montag bis Freitag) als Erweiterung; ab 6.00 Uhr gilt das Bundesrecht (§ 4 Abs 1 ÖZG). Die Grenze 5.59 Uhr ist
   eine Modellentscheidung (Minuten).
 * **24. und 31. Dezember:** § 1 Abs 2 lässt die Sonderregeln des Öffnungszeitengesetzes für diese Tage unberührt; das
-  Modell gibt dort, bis zur Klärung, `offen` für alle Zeiten aus, auch für die Erweiterungen dieser Verordnung.
-* **Feiertag und Sonntag:** § 3 erfasst Sonn- und Feiertage zusammen; das Modell behandelt sie so.
+  Modell gibt dort an Werktagen, bis zur Klärung, `offen` für alle Zeiten aus, auch für die Erweiterungen dieser
+  Verordnung. Fällt der Tag auf einen Sonn- oder Feiertag, gelten die Regeln des § 3 (§ 6 ÖZG erfasst nur Werktage).
+* **Feiertag und Sonntag:** § 3 erfasst Sonn- und Feiertage zusammen; das Modell behandelt sie so. An einem Feiertag,
+  der auf einen Samstag fällt, gelten auch die Samstagsregeln (§ 2 Abs 4, § 3 Abs 1).
 * **Anlage 1 (Gemeindeliste):** Die Liste ist eine PDF-Anlage ohne RIS-Text. Ob eine Gemeinde darin steht, ist eine
   Tatsache der Eingabe `anlage1`, nicht aus dem Gesetz gelesen.
 * **Ausnahmen „während der Betriebszeit“ und „während der Veranstaltung“:** Ob die Zeit gerade läuft, ist eine
@@ -66,11 +68,12 @@ getreten und nicht modelliert.
 
 ## Befunde
 
-* Die Verordnung erweitert nur. Ein Stichtag vor dem 27. November 2026 ist `offen`, weil die frühere Fassung nicht
-  gelesen ist.
-* Für Sonntage und Feiertage ist die Verordnung dichter als für Werktage: die Gemeindeliste der Anlage 1 entscheidet
-  über das ganze Land; ohne sie kann das Modell für viele Gemeinden nichts sagen.
+* Die Verordnung erweitert nur: Beim Offenhalten gibt das Modell nie `nein` aus (`nie_nein`).
+* Ob an einem gewöhnlichen Sonntag alle Verkaufsstellen von 8.00 bis 20.00 Uhr offen sein dürfen, hängt an der
+  Gemeindeliste der Anlage 1; sie ist nur als PDF kundgemacht und daher eine Eingabe.
 -/
+
+-- Modultabelle: §§ 2, 3 und 5 NÖ Öffnungszeitenverordnung 2003 (Zeiten je Ort und Tag, Fläche am Flughafen) | `nie_nein`
 
 namespace AustrianLawLean.NOeOeffnV
 
@@ -89,7 +92,8 @@ inductive Ort where
   | campingplatz
   /-- Wallfahrtsort (§ 3 Abs 1 Z 4). -/
   | wallfahrtsort
-  /-- Naturblumen oder Obst am Gelände oder am Eingang von Krankenanstalten (§ 2 Abs 4 Z 1). -/
+  /-- Naturblumen oder Obst am Gelände oder am Eingang von Krankenanstalten (§ 2 Abs 4 Z 1). Für Naturblumen an
+      Sonn- und Feiertagen (§ 3 Abs 3 Z 1, überall) ist `naturblumen` einzugeben. -/
   | naturblumenKrankenhaus
   /-- Verkaufsstelle für Süßwaren (§ 2 Abs 4 Z 2). -/
   | suesswaren
@@ -114,9 +118,17 @@ structure Lage where
   /-- Verkaufsstelle am Flughafen Wien-Schwechat im Sinn des § 7 Z 1 ÖZG (§ 5). -/
   flughafenWienSchwechat : Bool
 
-/-- Die Verordnung gilt nach der Fassung LGBl. Nr. 56/2026 (Geltung ab dem Tag nach der Kundmachung, Lesart). -/
+/-- Fassungsbeginn der §§ 2 und 5 laut RIS (Erfassungsstichtag). -/
 def gilt (stichtag : Datum) : Bool :=
-  Datum.le ⟨2026, 11, 27⟩ stichtag
+  Datum.le ⟨2015, 1, 1⟩ stichtag
+
+/-- Fassungsbeginn des § 3 (LGBl. Nr. 79/2023). -/
+def giltP3 (stichtag : Datum) : Bool :=
+  Datum.le ⟨2023, 12, 30⟩ stichtag
+
+/-- Fassungsbeginn der Anlage 1 (LGBl. Nr. 56/2026). -/
+def giltAnlage1 (stichtag : Datum) : Bool :=
+  Datum.le ⟨2026, 11, 26⟩ stichtag
 
 /-- Eine Erlaubnis nach Zeitfenster: `ja`, wenn sie gilt, sonst `offen` (Schweigen ist nicht nein). -/
 def ausgabe (erlaubt : Bool) : Wertung :=
@@ -144,21 +156,20 @@ def moFrErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
 /-- Samstag: § 2 Abs 4 (Naturblumen und Obst am Krankenhaus bis 19.30 Uhr, Süßwaren bis 20.30 Uhr) und § 3 Abs 1
     (Badeplatz und Prater während der Betriebszeit, Camping bis 19.30 Uhr, Wallfahrtsort bis 19.00 Uhr). -/
 def samstagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
-  gilt stichtag &&
-    ((match l.ort with
-     | .naturblumenKrankenhaus => Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 19 30) t
-     | .suesswaren => Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 20 30) t
-     | .campingplatz => Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 19 30) t
-     | .wallfahrtsort => Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 19 0) t
-     | .badeplatz | .prater => l.inBetriebszeit && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 23 59) t
-     | _ => false)
-    || ausnahmeNachZeit l t)
+  match l.ort with
+  | .naturblumenKrankenhaus => gilt stichtag && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 19 30) t
+  | .suesswaren => gilt stichtag && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 20 30) t
+  | .campingplatz => giltP3 stichtag && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 19 30) t
+  | .wallfahrtsort => giltP3 stichtag && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 19 0) t
+  | .badeplatz | .prater =>
+      giltP3 stichtag && l.inBetriebszeit && Uhrzeit.zwischen (Uhrzeit.um 18 1) (Uhrzeit.um 23 59) t
+  | _ => false
 
 /-- Sonn- und Feiertag: § 3 Abs 2 (Anlage 1 von 8.00 bis 20.00 Uhr, am 8. Dezember überall), Abs 3 (Naturblumen
     von 8.00 bis 12.00 Uhr überall; gebratene Kartoffel vom 1. Oktober bis 30. April von 8.00 bis 20.00 Uhr). -/
 def sonnFeiertagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
-  gilt stichtag &&
-    (((l.anlage1 || (stichtag.monat == 12 && stichtag.tag == 8))
+  giltP3 stichtag &&
+    ((((l.anlage1 && giltAnlage1 stichtag) || (stichtag.monat == 12 && stichtag.tag == 8))
         && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 20 0) t)
       || (l.ort == .naturblumen && Uhrzeit.zwischen (Uhrzeit.um 8 0) (Uhrzeit.um 12 0) t)
       || (l.ort == .gebratenes && (decide (10 ≤ stichtag.monat) || decide (stichtag.monat ≤ 4))
@@ -166,8 +177,9 @@ def sonnFeiertagErlaubt (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Bool :=
 
 /-- Offenhalten nach dieser Verordnung: `ja`, wenn eine Regel der Verordnung die Zeit erlaubt, sonst `offen`. -/
 def offenhalten (l : Lage) (stichtag : Datum) (t : Uhrzeit) : Wertung :=
-  if stichtag.monat == 12 && (stichtag.tag == 24 || stichtag.tag == 31) then Wertung.offen
-  else if l.feiertag || stichtag.wochentag == 6 then ausgabe (sonnFeiertagErlaubt l stichtag t)
+  if l.feiertag || stichtag.wochentag == 6 then
+    ausgabe (sonnFeiertagErlaubt l stichtag t || (stichtag.wochentag == 5 && samstagErlaubt l stichtag t))
+  else if stichtag.monat == 12 && (stichtag.tag == 24 || stichtag.tag == 31) then Wertung.offen
   else if stichtag.wochentag == 5 then ausgabe (samstagErlaubt l stichtag t)
   else ausgabe (moFrErlaubt l stichtag t)
 
@@ -237,8 +249,55 @@ example : offenhalten { beispielLaden with ort := .badeplatz, inBetriebszeit := 
 example : offenhalten { beispielLaden with ort := .badeplatz, inBetriebszeit := false } samstag (Uhrzeit.um 19 0)
     = Wertung.offen := by decide
 
-/-- **Beispiel (vor der Fassung 2026):** Am 1. Juli 2026 sagt das Modell nichts. -/
+/-- **Beispiel (Fassungsbeginn):** Badeplatz am Mittwoch, dem 1. Juli 2026, nach § 2 Abs 2 erlaubt; 2014 sagt das Modell
+    nichts. Die Anlage 1 zählt erst ab dem 26. November 2026. -/
 example : offenhalten { beispielLaden with ort := .badeplatz, inBetriebszeit := true } ⟨2026, 7, 1⟩
+    (Uhrzeit.um 21 30) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .badeplatz, inBetriebszeit := true } ⟨2014, 7, 1⟩
     (Uhrzeit.um 21 30) = Wertung.offen := by decide
+
+example : offenhalten { beispielLaden with anlage1 := true } ⟨2026, 11, 22⟩ (Uhrzeit.um 10 0) = Wertung.offen := by
+  decide
+
+/-- **Beispiel (Feiertag am Samstag, 15. August 2037):** Die Samstagsregel des Badeplatzes gilt weiter. -/
+example : offenhalten { beispielLaden with ort := .badeplatz, inBetriebszeit := true, feiertag := true } ⟨2037, 8, 15⟩
+    (Uhrzeit.um 19 0) = Wertung.ja := by decide
+
+/-- **Beispiel (Campingplatz und Wallfahrtsort am Samstag):** bis 19.30 bzw. 19.00 Uhr. -/
+example : offenhalten { beispielLaden with ort := .campingplatz } samstag (Uhrzeit.um 19 30) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .campingplatz } samstag (Uhrzeit.um 19 31) = Wertung.offen := by
+  decide
+
+example : offenhalten { beispielLaden with ort := .wallfahrtsort } samstag (Uhrzeit.um 19 0) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .wallfahrtsort } samstag (Uhrzeit.um 19 1) = Wertung.offen := by
+  decide
+
+/-- **Beispiel (Krankenhaus, Prater, Fest):** -/
+example : offenhalten { beispielLaden with ort := .naturblumenKrankenhaus } samstag (Uhrzeit.um 19 30) = Wertung.ja := by
+  decide
+
+example : offenhalten { beispielLaden with ort := .prater, inBetriebszeit := true } montag (Uhrzeit.um 22 0)
+    = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with festRahmen := true } montag (Uhrzeit.um 23 0) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with festRahmen := true } montag (Uhrzeit.um 23 1) = Wertung.offen := by decide
+
+/-- **Beispiel (Naturblumen am Sonntag):** bis 12.00 Uhr. -/
+example : offenhalten { beispielLaden with ort := .naturblumen } sonntag (Uhrzeit.um 12 0) = Wertung.ja := by decide
+
+example : offenhalten { beispielLaden with ort := .naturblumen } sonntag (Uhrzeit.um 12 1) = Wertung.offen := by decide
+
+/-- `ausgabe` gibt nur `ja` oder `offen` (ausgewiesen). -/
+theorem ausgabe_ne_nein (b : Bool) : ausgabe b ≠ Wertung.nein := by cases b <;> decide
+
+/-- **Satz (Schweigen ist nicht nein):** Beim Offenhalten gibt das Modell nie `nein` aus. -/
+theorem nie_nein (l : Lage) (s : Datum) (t : Uhrzeit) : offenhalten l s t ≠ Wertung.nein := by
+  unfold offenhalten
+  repeat' split
+  all_goals first | exact ausgabe_ne_nein _ | decide
 
 end AustrianLawLean.NOeOeffnV

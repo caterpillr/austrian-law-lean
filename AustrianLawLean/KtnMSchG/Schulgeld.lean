@@ -1,4 +1,5 @@
 import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.Datum
 
 /-!
 # Kärntner Musikschulgesetz 2012: Schulgeld, Ermäßigung und Rückerstattung (§ 12 K-MSchG 2012)
@@ -20,15 +21,16 @@ Zitate (Wortlaut der Fassung vom 23. Dezember 2026):
 Lesarten (der Wortlaut entscheidet sie nicht):
 * **Anhörung als Voraussetzung:** Die „vorherige Anhörung“ wird als Voraussetzung gelesen. Ohne sie ist eine Ermäßigung nach Satz 1
   nicht gedeckt (`ermaessigungNachGrund`, Ergebnis ‚nein‘).
-* **Vollständig geleistet:** Satz 2 nennt nur das vollständig geleistete Schulgeld. Bei Teilzahlung erfasst der Satz nach dem Modell
-  nichts (`rueckerstattungPflicht`, ‚nein‘).
+* **Vollständig geleistet:** Satz 2 nennt nur das vollständig geleistete Schulgeld. Ob bei Teilzahlung nichts oder das bereits
+  Geleistete anteilsmäßig zurückzuerstatten ist, sagt er nicht; das Modell gibt ‚offen‘ (`rueckerstattungPflicht`).
 * **Anteilsmäßig:** Der Wortlaut sagt nicht, nach welcher Einheit (Tage, Monate, Unterrichtswochen) zurückzuerstatten ist. Das Modell
   nennt keinen Betrag; es gibt dafür keine Konstante.
 * **Krankheit oder Umzug als Beispiele:** „insbesondere“ nennt Beispiele, keine abschließende Liste. Ob ein anderer Grund
   „besonders berücksichtigungswürdig“ ist, ist eine Wertung (`Wertung`), die das Modell offen lässt.
 
 Nicht modelliert: Aufnahme und Eignung (§ 4); Gemeindebeitrag zum Sachaufwand (§ 9 Abs 3 bis 7). Dort gilt nach § 9 Abs 6 keine Beitragspflicht
-der Gemeinden für Schüler mit eigenen steuerpflichtigen Einkünften über dem Anfangsgehalt der Verwendungsgruppe C (eine Eingabe, die das
+nach § 9 Abs 3 letzter Satz (nicht beigetretene
+Gemeinden) für Schüler mit eigenen steuerpflichtigen Einkünften über dem Anfangsgehalt der Verwendungsgruppe C (eine Eingabe, die das
 Modell nicht festlegt), und nach § 9 Abs 7 ist von diesen Schülern und von Schülern aus anderen Bundesländern ein Beitrag einzuheben;
 für diesen Beitrag gilt § 12 Abs 3 sinngemäß (Ermäßigung und Rückerstattung auch dort; nicht modelliert). Ferner: slowenische
 Musikschule (§ 5a), Musikschulkonzept und Musikschulplan (§ 2).
@@ -51,10 +53,11 @@ Treffer. Die Lvwg-Suche setzt einen Standard ab 1. Jänner 2014. Die Lesarten si
 
 -/
 
--- Modultabelle: § 12 K-MSchG 2012 (Schulgeld, Ermäßigung, Rückerstattung) | `ohne_anhoerung_nein`, `rueckerstattung_ja_nur_bei_voller_zahlung`
+-- Modultabelle: § 12 K-MSchG 2012 (Schulgeld, Ermäßigung, Rückerstattung) | ausgewiesene Sätze zu Anhörung und voller Zahlung
 
 namespace AustrianLawLean.KtnMSchG.Schulgeld
 
+open AustrianLawLean.Grundlagen
 open AustrianLawLean.Grundlagen.Wertung
 
 
@@ -84,32 +87,39 @@ example : ermaessigungNachGrund true .offen = .offen := rfl
 example : ermaessigungNachGrund false .ja = .nein := rfl
 
 /-- Rückerstattung nach § 12 Abs 3 Satz 2 K-MSchG 2012. Eine Pflicht entsteht nur, wenn der Schüler das begonnene Schuljahr nicht beenden
-    kann (Tatsache, Eingabe), das Schulgeld vollständig geleistet ist (Tatsache, Eingabe, Lesart: bei Teilzahlung erfasst der Satz nichts)
-    und der Grund „besonders berücksichtigungswürdig“ zutrifft (Wertung). Sonst ist das Ergebnis ‚nein‘. -/
+    kann (Tatsache, Eingabe), das Schulgeld vollständig geleistet ist (Tatsache, Eingabe) und der Grund „besonders
+    berücksichtigungswürdig“ zutrifft (Wertung). Kann er beenden oder trifft der Grund nicht zu, ist das Ergebnis ‚nein‘; bei
+    Teilzahlung schweigt der Satz (‚offen‘). -/
 def rueckerstattungPflicht (nichtImStande vollstaendigGeleistet : Bool) (grund : Wertung) : Wertung :=
-  if nichtImStande && vollstaendigGeleistet then grund else .nein
+  if !nichtImStande || grund == .nein then .nein
+  else if vollstaendigGeleistet then grund else .offen
 
 /-- Eine Rückerstattung nach Satz 2 ist nur dann ‚ja‘, wenn der Schüler nicht beenden konnte und das Schulgeld vollständig bezahlt war
     (ausgewiesen: Auswertung des Falls ‚ja‘). -/
 theorem rueckerstattung_ja_nur_bei_voller_zahlung (b c : Bool) (g : Wertung) (h : rueckerstattungPflicht b c g = .ja) :
     b = true ∧ c = true := by
-  cases b <;> cases c <;> simp [rueckerstattungPflicht] at h ⊢
+  cases b <;> cases c <;> cases g <;> simp [rueckerstattungPflicht] at h ⊢ <;> contradiction
 
 /-- Beispiel: Der Schüler kann nicht beenden, das Schulgeld ist vollständig bezahlt, der Grund ist festgestellt: ‚ja‘. -/
 example : rueckerstattungPflicht true true .ja = .ja := rfl
 
-/-- Beispiel: Teilzahlung: nach Satz 2 nichts zu erstatten, ‚nein‘, auch wenn der Grund ‚ja‘ wäre. -/
-example : rueckerstattungPflicht true false .ja = .nein := rfl
+/-- Beispiel: Teilzahlung: der Satz schweigt, ‚offen‘; ohne Grund ‚nein‘. -/
+example : rueckerstattungPflicht true false .ja = .offen := rfl
+
+example : rueckerstattungPflicht true false .nein = .nein := rfl
 
 /-- Beispiel: Der Schüler konnte das Schuljahr beenden: ‚nein‘ nach dieser Norm. -/
 example : rueckerstattungPflicht false true .ja = .nein := rfl
 
-/-- Ermäßigung zum Stichtag: nach dem Inkrafttreten am 1. September 2012 die Antwort aus `ermaessigungNachGrund`; davor gilt das
+/-- Ermäßigung zum Stichtag: ab dem Inkrafttreten am 1. September 2012 die Antwort aus `ermaessigungNachGrund`; davor gilt das
     frühere Gesetz (nicht geprüft), also `none`. -/
-def ermaessigungZumStichtag (stichtagNachInkraft : Bool) (anhoerungErfolgt : Bool) (beruecksichtigungswuerdig : Wertung) : Option Wertung :=
-  if stichtagNachInkraft then some (ermaessigungNachGrund anhoerungErfolgt beruecksichtigungswuerdig) else none
+def ermaessigungZumStichtag (stichtag : Datum) (anhoerungErfolgt : Bool) (beruecksichtigungswuerdig : Wertung) : Option Wertung :=
+  if Datum.le ⟨2012, 9, 1⟩ stichtag then some (ermaessigungNachGrund anhoerungErfolgt beruecksichtigungswuerdig) else none
 
 /-- Vor dem Inkrafttreten gibt das Modell keine Antwort (ausgewiesen: nicht geprüft). -/
-theorem vor_inkraft_nicht_geregelt (a : Bool) (g : Wertung) : ermaessigungZumStichtag false a g = none := rfl
+theorem vor_inkraft_nicht_geprueft (a : Bool) (g : Wertung) : ermaessigungZumStichtag ⟨2012, 8, 31⟩ a g = none := rfl
+
+/-- Beispiel: am 1. September 2012 gilt die Fassung. -/
+example : ermaessigungZumStichtag ⟨2012, 9, 1⟩ true .ja = some .ja := rfl
 
 end AustrianLawLean.KtnMSchG.Schulgeld

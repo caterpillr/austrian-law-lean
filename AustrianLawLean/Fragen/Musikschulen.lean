@@ -27,18 +27,19 @@ example : ktnErlassFrage true .offen = .offen := rfl
 /-- Frage (Kärnten): Bekomme ich Schulgeld zurück, wenn ich das Schuljahr wegen eines Umzugs abbrechen muss und das Schulgeld
     vollständig bezahlt habe?
     Antwort: Ja, wenn der Umzug als besonders berücksichtigungswürdig anerkannt ist. Wie viel zurückkommt (anteilsmäßig), regelt das
-    Gesetz nicht. Bei Teilzahlung: Nein nach diesem Satz. -/
+    Gesetz nicht. Bei Teilzahlung: Offen, der Satz schweigt. -/
 def ktnRueckerstattungFrage (nichtImStande vollstaendigGeleistet : Bool) (grund : Wertung) : Wertung :=
   AustrianLawLean.KtnMSchG.Schulgeld.rueckerstattungPflicht nichtImStande vollstaendigGeleistet grund
 
 /-- Beispiel: Umzug anerkannt, Schuljahr nicht beendbar, voll bezahlt: ‚ja‘. -/
 example : ktnRueckerstattungFrage true true .ja = .ja := rfl
 
-/-- Beispiel: Teilzahlung: ‚nein‘ nach diesem Satz. -/
-example : ktnRueckerstattungFrage true false .ja = .nein := rfl
+/-- Beispiel: Teilzahlung: ‚offen‘, der Satz schweigt. -/
+example : ktnRueckerstattungFrage true false .ja = .offen := rfl
 
 /-- Frage (Niederösterreich): Ist eine Ermäßigung von mehr als der Hälfte des Schulgeldes möglich?
-    Antwort: Nein, nicht nach § 6 Abs 4 (dort bis zu 50 %). Die Hälfte in ganzen Cent, abgerundet: bei 1 000 Cent 500 Cent. -/
+    Antwort: Nein, nicht nach § 6 Abs 4 (dort bis zu 50 %), solange es kein voller Erlass ist; ob ein voller Erlass
+    zulässig ist, ist offen. Die Hälfte in ganzen Cent, abgerundet: bei 1 000 Cent 500 Cent. -/
 def noeUeberHaelfteFrage (sozial foerderungswuerdig : Wertung) (abzugCent schulgeldCent : Nat) : Wertung :=
   AustrianLawLean.NOeMSchG.Schulgeld.ermaessigungZulaessig sozial foerderungswuerdig abzugCent schulgeldCent
 
@@ -74,7 +75,8 @@ def tirErmaessigungFrage : Option Wertung :=
 /-- Beispiel: Die Antwort aus dem Gesetz ist ‚nicht geregelt‘. -/
 example : tirErmaessigungFrage = none := rfl
 
-/-- Frage (Tirol): Bekommt eine Gemeinde mit einem Drittel der Leistung ein Drittel der Schulgeld-Einnahmen?
+/-- Frage (Tirol): Bekommt eine beteiligte Gemeinde, die ein Drittel der Leistungen nach § 6
+    Abs 1 lit b und c erbringt, ein Drittel der Schulgeld-Einnahmen?
     Antwort: Ja, abgerundet auf ganze Cent: bei 1 000 Cent 333 Cent. Ein Cent bleibt dabei ungeteilt (Lesart). Das Land behält nach
     § 9 Abs 4 nichts davon. -/
 def tirAnteilFrage (leistung gesamt einnahmeCent : Nat) : Option Nat :=
