@@ -840,6 +840,7 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-19",
       "dateien": [
+        "AustrianLawLean/StGB/Analogieverbot.lean",
         "AustrianLawLean/StPO/Verfahrensgrundsaetze.lean"
       ]
     },
