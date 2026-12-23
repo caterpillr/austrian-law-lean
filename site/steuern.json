@@ -5965,7 +5965,7 @@
     "url": "https://www.ris.bka.gv.at/Dokumente/Landesnormen/LTI40051380/LTI40051380.html"
    }
   ],
-  "satz": "das zu erwartende Aufkommen darf das doppelte Jahreserfordernis nicht übersteigen (§ 2 Abs 2); Grundgebühr und weitere Gebühr (§ 3 Abs 1) – Stand RIS 7. 12. 2026",
+  "satz": "das zu erwartende Aufkommen darf das doppelte Jahreserfordernis nicht übersteigen (§ 2 Abs 2), im Gemeindeverband höchstens so viel, wie der Anteil der Gemeinde am Verbandsaufwand beträgt (§ 2 Abs 4); Grundgebühr und weitere Gebühr (§ 3 Abs 1) – Stand RIS 7. 12. 2026",
   "module": [
    "AustrianLawLean/GemeindeAbg/Abfall.lean",
    "AustrianLawLean/Abgaben/Lebenslage.lean"

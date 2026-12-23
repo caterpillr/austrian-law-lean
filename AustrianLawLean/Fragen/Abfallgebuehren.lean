@@ -29,8 +29,8 @@ theorem frage_burgenland_einfach :
     aufkommenPruefen .burgenland 1000000 1000000 = .zulaessig ∧ aufkommenPruefen .burgenland 1000000 1000001 = .unzulaessig := by
   decide
 
-/-- **Frage:** Zahlt in Kärnten der Eigentümer eines bebauten Grundstücks, das das ganze Jahr ununterbrochen unbewohnt ist (ab 1. Jänner), für die ersten drei Monate jedenfalls die volle Gebühr?
-    **Antwort:** Nein, nicht jedenfalls. Die Abfuhrordnung muss die Entlastung spätestens nach dem dritten Monat vorsehen und darf früher entlasten (§ 56 Abs 4 K-AWO, nur wenn die Entsorgungsgebühr nicht nach der Masse bemessen wird). Bei Grundgebühr 60 Euro und Entsorgung 120 Euro sind im Modell (Lesart: je Monat ein Zwölftel) 90 Euro der höchste Betrag für das Jahr; das setzt voraus, dass der Leerstand mit dem Jahr beginnt. -/
+/-- **Frage:** Ein bebautes Grundstück in Kärnten ist das ganze Jahr ununterbrochen unbewohnt (ab 1. Jänner). Darf die Gemeinde bei Grundgebühr 60 Euro und Entsorgung 120 Euro für das Jahr mehr als 90 Euro verlangen?
+    **Antwort:** Nein, im Modell (Lesart: je Monat ein Zwölftel). Nach dem dritten Monat ist spätestens nur noch die Bereitstellungsgebühr zu zahlen (§ 56 Abs 4 K-AWO, nur wenn die Entsorgungsgebühr nicht nach der Masse bemessen wird). Die Abfuhrordnung darf früher entlasten, 90 Euro sind also der höchstens zulässige Betrag. -/
 theorem frage_kaernten_leerstand :
     ktnMitLeerstand ⟨6000, 12000⟩ 12 = 9000 := by
   decide
