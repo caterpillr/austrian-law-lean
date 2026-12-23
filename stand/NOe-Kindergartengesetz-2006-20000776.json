@@ -22,7 +22,10 @@
         "AustrianLawLean/Faelle/Kindergartenpflicht.lean"
       ],
       "land": "Niederösterreich",
-      "notiz": "Abs 1 bis 4 und 8 zitiert (Pflichtjahr), Abs 5 und 6 (Besuch)"
+      "notiz": "Abs 1 bis 4 und 8 zitiert (Pflichtjahr), Abs 5 und 6 (Besuch); LNO40049918: Fassung ab 1. September 2020, erstmals mit ‚inklusive 1. September‘ (nur erwähnt)",
+      "historisch": [
+        "LNO40049918"
+      ]
     },
     {
       "kurz": "NÖ Kindergartengesetz 2006",

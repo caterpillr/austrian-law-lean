@@ -1625,6 +1625,7 @@ import AustrianLawLean.Fragen.Journalisten
 import AustrianLawLean.Fragen.JugendschutzAusgehzeiten
 import AustrianLawLean.Fragen.JugendschutzGrenzminute
 import AustrianLawLean.Fragen.JugendschutzLaender
+import AustrianLawLean.Fragen.Jugendstrafrecht
 import AustrianLawLean.Fragen.JungeErwachsene
 import AustrianLawLean.Fragen.KaerntnerJugendschutz
 import AustrianLawLean.Fragen.Kammerumlagen
@@ -1782,6 +1783,7 @@ import AustrianLawLean.Fragen.Teilzeitnutzung
 import AustrianLawLean.Fragen.Telekom
 import AustrianLawLean.Fragen.Testament
 import AustrianLawLean.Fragen.Teuerungszuschuesse
+import AustrianLawLean.Fragen.Tierrecht
 import AustrianLawLean.Fragen.Tilgung
 import AustrianLawLean.Fragen.Todeserklaerung
 import AustrianLawLean.Fragen.Tourismusabgaben
@@ -2186,7 +2188,17 @@ import AustrianLawLean.IO.Sanierung
 import AustrianLawLean.IO.Schuldenregulierung
 import AustrianLawLean.IVFFondsG.Anspruch
 import AustrianLawLean.Jagd
+import AustrianLawLean.JGG.Diversion
+import AustrianLawLean.JGG.Geltung
+import AustrianLawLean.JGG.GesetzlicherVertreter
+import AustrianLawLean.JGG.Haft
+import AustrianLawLean.JGG.Schuldspruch
+import AustrianLawLean.JGG.Strafdrohung
 import AustrianLawLean.JGG.Strafmuendigkeit
+import AustrianLawLean.JGG.Verfahren
+import AustrianLawLean.JGG.Verteidigung
+import AustrianLawLean.JGG.Vollzug
+import AustrianLawLean.JGG.Zustaendigkeit
 import AustrianLawLean.JN.Abstimmung
 import AustrianLawLean.JN.Adoptionszustaendigkeit
 import AustrianLawLean.JN.AllgemeinerGerichtsstand
@@ -3249,6 +3261,8 @@ import AustrianLawLean.TSchischG.Betrieb
 import AustrianLawLean.TSchischG.Bewilligung
 import AustrianLawLean.TSchischG.Lehrkraefte
 import AustrianLawLean.TSchischG.Vorbehalt
+import AustrianLawLean.TTG.Transport
+import AustrianLawLean.TVG.Genehmigung
 import AustrianLawLean.UbG.Aufnahme
 import AustrianLawLean.UbG.Beschraenkung
 import AustrianLawLean.UbG.Entlassung
