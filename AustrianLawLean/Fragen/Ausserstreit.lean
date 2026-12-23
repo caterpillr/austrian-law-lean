@@ -1,10 +1,13 @@
 import AustrianLawLean.AussStrG.Vertretung
 import AustrianLawLean.AussStrG.Verfahrensfuehrung
+import AustrianLawLean.AussStrG.Rekurs
+import AustrianLawLean.AussStrG.Revisionsrekurs
+import AustrianLawLean.AussStrG.Kostenersatz
 
 /-!
 # Fragen: Verfahren außer Streitsachen
 
-Beispielfragen an die Module des AußStrG (erstes Paket). Die Antworten gelten im Modell (siehe Dateikopf der Module) und für die heute geltende Fassung.
+Beispielfragen an die Module des AußStrG. Die Antworten gelten im Modell (siehe Dateikopf der Module) und für die heute geltende Fassung.
 Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -35,6 +38,29 @@ theorem frage_nicht_geaeussert :
     einwendungsverzicht musterSaeumnis = .besteht ∧ einwendungsverzicht { musterSaeumnis with heute := 100 } = .ausgeschlossen ∧
     einwendungsverzicht { musterSaeumnis with wieKlageZugestellt := false } = .ausgeschlossen ∧
     einwendungsverzicht { musterSaeumnis with bestritten := true } = .ausgeschlossen := by
+  decide
+
+open AustrianLawLean.AussStrG.Rekurs AustrianLawLean.AussStrG.Revisionsrekurs AustrianLawLean.Grundlagen.Fristende AustrianLawLean.AVG.Fristen in
+/-- **Frage:** Wie lange habe ich Zeit, einen Beschluss des Außerstreitgerichts zu bekämpfen?
+    **Antwort:** Für den Rekurs vierzehn Tage ab dem Tag, an dem dir die schriftliche Ausfertigung zugestellt wurde (§ 46 Abs 1 AußStrG); auch der Revisionsrekurs hat vierzehn
+    Tage (§ 65 Abs 1). Der Zustelltag zählt nicht mit; fällt das Ende auf Samstag, Sonntag, Feiertag oder Karfreitag, gilt der nächste andere Tag (§ 23 AußStrG mit § 126 ZPO).
+    Die Sommerpause der Zivilprozessordnung verlängert die Frist nicht. Beispiel: Zustellung am Freitag, 11. Dezember 2026, letzter Tag ist Montag, 28. Dezember 2026.
+    Annahme: Es gilt die Grundregel; Sondergesetze (etwa im Mietrecht) bestimmen zum Teil andere Fristen. Praktisch: Notiere den Zustelltag, lies die Rechtsmittelbelehrung
+    und gib den Rekurs beim Erstgericht ab; wer die Frist versäumt hat, sollte sofort rechtlichen Rat holen. -/
+theorem frage_rekursfrist_ausserstreit :
+    rekursfristEnde46 kalender2026 (tagNr 2026 12 11) = tagNr 2026 12 28 ∧
+    revisionsrekursfristEnde65 kalender2026 (tagNr 2026 12 11) = tagNr 2026 12 28 := by
+  decide
+
+open AustrianLawLean.AussStrG.Kostenersatz in
+/-- **Frage:** Muss ich dem Gegner im Außerstreitverfahren die Kosten ersetzen, wenn ich verliere?
+    **Antwort:** Nach der Grundregel hat die andere Seite Anspruch auf ihre notwendigen Kosten, soweit sie gegen dich Erfolg hatte, wenn ihr entgegengesetzte Interessen
+    verfolgt habt (§ 78 Abs 2 AußStrG). Aus Billigkeit kann das Gericht davon abweichen, etwa bei schwierigen Sachen. Ohne Gegner mit entgegengesetztem Interesse trägt
+    jede Partei ihre Kosten selbst. Viele Verfahren haben eigene Regeln, die vorgehen. Praktisch: Prüfe zuerst, ob dein Verfahren eine Sonderregel hat, und bringe
+    gegen ein Kostenverzeichnis der anderen Seite rechtzeitig Einwendungen vor. -/
+theorem frage_kosten_ausserstreit :
+    ersatz78 ⟨false, true, 100000, some (1, 1), .nein⟩ = .ersatz 100000 ∧ ersatz78 ⟨false, false, 100000, some (1, 1), .nein⟩ = .selbstTragen ∧
+    ersatz78 ⟨true, true, 100000, some (1, 1), .nein⟩ = .sondervorschrift ∧ ersatz78 ⟨false, true, 100000, some (1, 1), .ja⟩ = .offen := by
   decide
 
 end AustrianLawLean.Fragen.Ausserstreit

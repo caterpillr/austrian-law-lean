@@ -1,3 +1,4 @@
+import AustrianLawLean.AussStrG.Revisionsrekurs
 import AustrianLawLean.Grundlagen.Wertung
 import AustrianLawLean.Grundlagen.Datum
 import AustrianLawLean.GBG.Grundbuchsfristen
@@ -108,14 +109,13 @@ open AustrianLawLean.GBG.Uebergangsartikel (aenderungAnzuwenden125)
 
 /-- Unzulässigkeit des Revisionsrekurses nach § 62 Abs 3 AußStrG auch unter Bedachtnahme auf § 63: rein vermögensrechtlich, Wert (Cent) nicht über der Schwelle,
     ordentlicher Revisionsrekurs nicht zugelassen und keine Zulassungsvorstellung mehr offen. Die §§ 62, 63 gelten nach dem Tag der Entscheidung erster Instanz (ab
-    2005), die Schwelle richtet sich nach dem der zweiten (ab 1. Juli 2009: 30 000 Euro).
+    2005), die Schwelle richtet sich nach dem der zweiten (ab 1. Juli 2009: 30 000 Euro). Die Regel selbst rechnet `AussStrG.Revisionsrekurs.unzulaessigNachAbs3` mit `AussStrG.Revisionsrekurs.wertgrenze62`.
     @key 10001941/p125/abs1 -/
 def revisionsrekursUnzulaessig62Abs3 (ersteInstanz zweiteInstanz : Datum) (reinVermoegensrechtlich : Bool) (wertCent : Nat)
     (ordentlichZugelassen zulassungsvorstellungNochOffen : Bool) : Wertung :=
   if !neuesRecht .jaenner2005 ersteInstanz then .offen
-  else if !reinVermoegensrechtlich then .nein
-  else if wertCent > (if neuesRecht .juli2009 zweiteInstanz then 3000000 else 2000000) then .nein
-  else if ordentlichZugelassen then .nein
+  else if !AustrianLawLean.AussStrG.Revisionsrekurs.unzulaessigNachAbs3 ((AustrianLawLean.AussStrG.Revisionsrekurs.wertgrenze62 zweiteInstanz).getD 2000000)
+      reinVermoegensrechtlich wertCent ordentlichZugelassen then .nein
   else if zulassungsvorstellungNochOffen then .offen
   else .ja
 
@@ -304,5 +304,12 @@ theorem revisionsfrist_und_rekursfrist_einig (lauf : Fristlauf123) (tag : Datum)
       (revisionsfristVerstrichen129 lauf tag verfahrenshilfe dritterwerb = .nein ↔ rekursRechtzeitig123 lauf tag verfahrenshilfe dritterwerb = .ja) ∧
       (revisionsfristVerstrichen129 lauf tag verfahrenshilfe dritterwerb = .offen ↔ rekursRechtzeitig123 lauf tag verfahrenshilfe dritterwerb = .offen) := by
   cases h : rekursRechtzeitig123 lauf tag verfahrenshilfe dritterwerb <;> simp [revisionsfristVerstrichen129, h, Wertung.nicht]
+
+/-- § 126 Abs 2 Satz 2 GBG wiederholt § 67 AußStrG: Beide Funktionen weisen bei einem anderen Grund als § 62 Abs 1 zurück. -/
+theorem gbg_zurueckweisung126_wie_67 (d : Datum) (h : aenderungAnzuwenden125 .artikel41von1989 126 d = .ja) :
+    zurueckweisungDurchVorinstanz126 .andererGrund d = .ja ∧
+    AustrianLawLean.AussStrG.Revisionsrekurs.zurueckweisungDurchVorinstanz67 true false = .besteht := by
+  refine ⟨?_, rfl⟩
+  simp [zurueckweisungDurchVorinstanz126, h]
 
 end AustrianLawLean.GBG.Rekursfolgen
