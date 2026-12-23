@@ -56,9 +56,11 @@ Treffer. Die übrigen Treffer sind nicht gelesen. Ein Stand der Suche, kein Bewe
 * § 64 Abs 2: ein weiterer Kostenbeitrag des Versicherten bei Anstaltspflege eines anspruchsberechtigten
   Angehörigen, neben § 52; nicht modelliert.
 * §§ 18, 66, 68: Ethikkommission bzw. Abgeltung, ohne Wirkung auf die Höhe nach § 52.
+* Übergangsrecht: §§ 97 bis 104 (Einzelfassungen, RIS, 23. 12. 2026) und die Inkrafttretensregeln der Novellen
+  LGBl. Nr. 126/2024 und 64/2025 enthalten keine Regel zu § 52; § 103 (Übergangsbestimmungen) nennt weder § 52
+  noch den Kostenbeitrag.
 * Übrige Bestimmungen des Gesetzes: nicht durchgesehen (die Gesamtfassung war im RIS nicht abrufbar; die
-  Volltextsuche nach Formen von ‚Kostenbeitrag‘ zeigte nur die genannten), das Übergangsrecht (§§ 96 bis 104) ist
-  nicht geprüft.
+  Volltextsuche nach Formen von ‚Kostenbeitrag‘ zeigte nur die genannten).
 -/
 
 -- Modultabelle: § 52 Oö. KAG 1997 (Kostenbeitrag je Pflegetag) | `ooe_hoechstens_2026`
