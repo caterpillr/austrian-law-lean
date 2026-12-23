@@ -32,7 +32,7 @@ Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). Frühere Fassungen, am 23. De
   Wenn es aus geographischen, strukturellen Gründen oder aufgrund von aufrechten Verträgen notwendig ist, darf die Beförderungsdauer auf maximal
   8 oder im Falle von Transporten, bei denen aufgrund kraftfahrrechtlicher Bestimmungen Lenkerpausen einzuhalten sind, auf 8,5 Stunden verlängert
   werden.“
-* **§ 18 Abs 2 TTG (Nutz- und Zuchttiere am Ende der Nutzungsdauer, zur Schlachtung):** „… eine Höchstbeförderungsdauer … von acht Stunden
+* **§ 18 Abs 2 TTG (Nutz- und Zuchttiere sowie Legehennen am Ende ihrer Nutzungsdauer, die für die Schlachtung vorgesehen sind):** „… eine Höchstbeförderungsdauer … von acht Stunden
   festgelegt. Im Einzelfall ist, wenn es aufgrund der geographischen Gegebenheiten unumgänglich ist, eine Verlängerung … auf maximal zehn Stunden
   zulässig.“
 * **§ 19 TTG (Ausnahme über acht Stunden):** „Im Falle von Beförderungen im Inland oder aus dem Inland in einen benachbarten Mitgliedstaat der
@@ -70,19 +70,36 @@ Das Gesetz gilt seit 1. August 2007 (§ 24 Abs 1). Frühere Fassungen, am 23. De
 * **Welche Tiere § 18 Abs 2 erfasst (offen):** Der Zusatz ‚am Ende ihrer Nutzungsdauer, die für die Schlachtung vorgesehen sind‘ kann nur die
   Legehennen oder die ganze Aufzählung samt Nutz- und Zuchttieren betreffen. Das Modell entscheidet das nicht: `nutztierDauerZulaessig` setzt
   voraus, dass das Tier unter Abs 2 fällt. Die Materialien (ErläutRV 142 BlgNR XXIII. GP) sind nicht gelesen.
+* **Gar keine Ruhezeit (Lesart):** § 20a Abs 6 Z 1 nimmt Transporte aus, die so abgeschlossen werden können, „dass nur eine Ruhezeit …
+  erforderlich ist“. Das Modell zählt einen Transport ohne jede Ruhezeit dazu (Eingabe `hoechstensEineRuhezeit`); ‚nur eine‘ lässt sich auch
+  als ‚genau eine‘ lesen.
 * **Geld:** alle Beträge in Cent.
 * **Alter in Tagen (Lesart):** „drei Wochen“ sind 21 Tage, „vier Wochen“ 28 Tage; „bis zu einem Alter von vier Wochen“ rechnet die Grenze mit
   (`kaelber_28_eingeschlossen`).
 
 ## Rechtsprechung
 
-Abfrage `ris.py judikatur "Tiertransportgesetz"` bei OGH, VwGH und VfGH (Rechtssätze), 23. 12. 2026: 0 Treffer (je Gericht).
+Abfrage `ris.py judikatur "TTG 2007"` (Norm, nur Rechtssätze; so führt das RIS das Gesetz) am 23. Dezember 2026: VwGH 10 Rechtssätze,
+OGH und VfGH je 0. Alle zehn gelesen:
+
+* **VwGH Ra 2024/02/0207, 28. 11. 2024** (zwei Rechtssätze; einer auch zu Ra 2024/02/0208, 22. 11. 2024, dort nur zu Z 3): Die Übertretungen
+  nach § 21 Abs 1 Z 3 (nicht transportfähige Tiere) und Z 11 (Nachweise) sind Ungehorsamsdelikte nach § 5 Abs 1 VStG: Der Beschuldigte muss
+  glaubhaft machen, dass ihn kein Verschulden trifft. Außerdem: Kann der Lenker die Zulassung bei der Kontrolle nicht vorweisen, durfte sie
+  als nicht rechtzeitig nachgewiesen gewertet werden.
+* **VwGH Ra 2020/02/0268, 18. 3. 2022** (fünf Rechtssätze): Nach § 21 sind alle am Transport Beteiligten in ihrem Bereich verantwortlich; auch
+  der Lenker ist Normadressat (Z 1 und 4). Mehrere Abweichungen des Transportmittels sind eine Übertretung nach Z 4, nicht zwei. Die
+  übrigen Sätze betreffen die Bodenfläche für Geflügel und die Verfahrenskosten.
+* **VwGH Ra 2025/02/0033, 6. 3. 2025:** Die Transportfähigkeit eines Tieres ist vorrangig eine Tatsachenfrage des Einzelfalls.
+* **VwGH Ra 2025/02/0080, 6. 8. 2025:** Die Vollziehung des Tiertransportrechts ist Bundessache.
+
+Verschulden, die verantwortliche Person, Transportfähigkeit und Verfahren sind in diesem Modul nicht modelliert; keiner der zehn Sätze
+betrifft die Zahlen der §§ 18, 19, die Ausfuhrregeln des § 20a oder die Höhe der Strafrahmen.
+
 Landesverwaltungsgerichte nach Norm, 23. 12. 2026: zu § 18, § 19 und § 20a keine Treffer, zu § 21 25 Treffer (die ersten zehn angesehen). Sie
 betreffen vor allem Pflichten nach der Verordnung (EG) Nr. 1/2005 und die Strafbemessung; von den zehn angesehenen legt keiner eine der hier gewählten Lesarten fest.
 Das einzige der 25 Dokumente, dessen Normen die Ziffer 26 nennen, ist LVwG Kärnten KLVwG-732/4/2024, 19. 8. 2024, ECLI:AT:LVWGKA:2024:KLVwG.732.4.2024 (kein
 Höchstgericht): Auf einen Transport nach Bulgarien ist die Ziffer nicht anwendbar, weil sie sich nur auf Transporte im Inland bezieht. Zur
 Höchstdauer selbst und zu § 19 (Fahrt in einen benachbarten Mitgliedstaat) sagt das Erkenntnis nichts.
-Kein Rechtsprechungssatz in diesem Modul.
 
 ## Befunde
 
@@ -134,8 +151,9 @@ def schlachtZulaessig (dauer : Nat) (lenkerpausen : Bool) (notwendig : Wertung) 
   else if dauer ≤ schlachtDauerVerlaengert lenkerpausen then notwendig
   else .nein
 
-/-- § 18 Abs 2: Nutz- und Zuchttiere am Ende der Nutzungsdauer (Schlachtung): 8 Stunden (480 Minuten), im Einzelfall bis 10 Stunden (600
-    Minuten), wenn die geographische Lage es unumgänglich macht (Wertung). -/
+/-- § 18 Abs 2: „für Nutz- und Zuchttiere sowie Legehennen am Ende ihrer Nutzungsdauer, die für die Schlachtung vorgesehen sind“: 8 Stunden
+    (480 Minuten), im Einzelfall bis 10 Stunden (600 Minuten), wenn die geographischen Gegebenheiten es unumgänglich machen (Wertung). Ob das
+    Tier unter Abs 2 fällt, setzt die Funktion voraus (siehe Kopf, Lesarten). -/
 def nutztierDauerZulaessig (dauer : Nat) (unumgaenglich : Wertung) : Wertung :=
   if dauer ≤ 480 then .ja
   else if dauer ≤ 600 then unumgaenglich
@@ -187,18 +205,41 @@ def direktausfuhrVerbotAbs5 (stichtag : Datum) (hausTier zweckSchlachtOderMast d
   else if hausTier && zweckSchlachtOderMast && direkt && inDrittstaat && !ausnahmestaat then .ja
   else .nein
 
-/-- Anlage 2 zu § 20a Abs 6: Drittstaaten, in die Zuchttiere auf der Straße transportiert werden dürfen. Die Liste ist Regelungsgehalt
-    (Ausnahme vom Verbot), nicht Katalog. -/
-def anlage2 : List String :=
-  ["Armenien", "Aserbaidschan", "Georgien", "Kasachstan", "Kirgisistan", "Russische Föderation", "Usbekistan"]
+/-- Zielstaat eines Zuchttiertransports: die sieben Staaten der Anlage 2 zu § 20a Abs 6 und jeder andere Drittstaat. -/
+inductive Zielstaat where
+  | armenien
+  | aserbaidschan
+  | georgien
+  | kasachstan
+  | kirgisistan
+  | russischeFoederation
+  | usbekistan
+  | anderer
+  deriving DecidableEq, Repr
 
-/-- § 20a Abs 6 (Staatsnamen in der Schreibweise der Anlage 2, etwa „Russische Föderation“): Straßentransport von Zuchttieren in einen Drittstaat ist untersagt, außer er braucht nur eine Ruhezeit (Tatsache;
-    braucht er gar keine, ist ebenfalls `true` zu übergeben, Lesart) oder der
-    Drittstaat steht in Anlage 2. Ergebnis: `ja` = verboten, `nein` = ausgenommen, `offen` = Abs 6 greift nicht (Straße, Zuchttier und
+/-- Der Name, unter dem Anlage 2 den Staat anführt; `none` für jeden anderen Drittstaat. -/
+def Zielstaat.anlage2Name : Zielstaat → Option String
+  | .armenien => some "Armenien"
+  | .aserbaidschan => some "Aserbaidschan"
+  | .georgien => some "Georgien"
+  | .kasachstan => some "Kasachstan"
+  | .kirgisistan => some "Kirgisistan"
+  | .russischeFoederation => some "Russische Föderation"
+  | .usbekistan => some "Usbekistan"
+  | .anderer => none
+
+/-- Anlage 2 zu § 20a Abs 6: Drittstaaten, in die Zuchttiere auf der Straße transportiert werden dürfen. Die Liste ist Regelungsgehalt
+    (Ausnahme vom Verbot), nicht Katalog; die Namen kommen aus `Zielstaat`. -/
+def anlage2 : List String :=
+  [Zielstaat.armenien, .aserbaidschan, .georgien, .kasachstan, .kirgisistan, .russischeFoederation, .usbekistan].filterMap
+    Zielstaat.anlage2Name
+
+/-- § 20a Abs 6: Straßentransport von Zuchttieren in einen Drittstaat ist untersagt, außer er braucht höchstens eine Ruhezeit (Tatsache;
+    auch ohne jede Ruhezeit, Lesart) oder der Drittstaat steht in Anlage 2 (`Zielstaat`). Ergebnis: `ja` = verboten, `nein` = ausgenommen, `offen` = Abs 6 greift nicht (Straße, Zuchttier und
     Drittstaat müssen feststehen; ob dann etwas anderes gilt, sagt das Modell nicht). Vor dem 1. 9. 2022 gab es § 20a nicht: `offen`. -/
-def zuchttierVerbotAbs6 (stichtag : Datum) (strasse zuchttier inDrittstaat nurEineRuhezeit : Bool) (staat : String) : Wertung :=
+def zuchttierVerbotAbs6 (stichtag : Datum) (strasse zuchttier inDrittstaat hoechstensEineRuhezeit : Bool) (staat : Zielstaat) : Wertung :=
   if Datum.lt stichtag fassung2022 || !(strasse && zuchttier && inDrittstaat) then .offen
-  else if nurEineRuhezeit || anlage2.contains staat then .nein
+  else if hoechstensEineRuhezeit || staat.anlage2Name.isSome then .nein
   else .ja
 
 /-! ## Strafrahmen (§ 21) -/
@@ -281,14 +322,14 @@ example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ true true true true true = .n
 example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ true true true false false = .nein := by decide
 example : direktausfuhrVerbotAbs5 ⟨2022, 9, 1⟩ true true true true false = .ja := by decide
 example : direktausfuhrVerbotAbs5 ⟨2022, 8, 31⟩ true true true true false = .offen := by decide
-example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false "Georgien" = .nein := by decide
-example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false "Türkei" = .ja := by decide
-example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true true "Türkei" = .nein := by decide
-example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true false false "Türkei" = .offen := by decide
-example : zuchttierVerbotAbs6 ⟨2022, 8, 31⟩ true true true false "Türkei" = .offen := by decide
-example : zuchttierVerbotAbs6 ⟨2022, 9, 1⟩ true true true false "Türkei" = .ja := by decide
-example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ false true true false "Türkei" = .offen := by decide
-example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true false true false "Türkei" = .offen := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false .georgien = .nein := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false .anderer = .ja := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true true .anderer = .nein := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true false false .anderer = .offen := by decide
+example : zuchttierVerbotAbs6 ⟨2022, 8, 31⟩ true true true false .anderer = .offen := by decide
+example : zuchttierVerbotAbs6 ⟨2022, 9, 1⟩ true true true false .anderer = .ja := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ false true true false .anderer = .offen := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true false true false .anderer = .offen := by decide
 example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ false true true true false = .nein := by decide
 example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ true false true true false = .nein := by decide
 example : direktausfuhrVerbotAbs5 ⟨2026, 6, 1⟩ true true false true false = .nein := by decide
@@ -319,7 +360,13 @@ example : hoechststrafe .bis2000 = 200000 ∧ hoechststrafe .von400bis5000 = 500
 example : mindeststrafeAm ⟨2022, 9, 1⟩ .von400bis5000 = some 40000 := by decide
 example : schlachtZulaessigAm ⟨2026, 6, 1⟩ 300 false .ja = .ja ∧ schlachtZulaessigAm ⟨2026, 6, 1⟩ 300 false .nein = .nein := by decide
 example : schlachtZulaessigAm ⟨2026, 6, 1⟩ 490 true .ja = .ja ∧ schlachtZulaessigAm ⟨2026, 6, 1⟩ 490 false .ja = .nein := by decide
-example : anlage2.length = 7 ∧ anlage2.contains "Armenien" = true ∧ anlage2.contains "Usbekistan" = true := by decide
+example : anlage2 = ["Armenien", "Aserbaidschan", "Georgien", "Kasachstan", "Kirgisistan", "Russische Föderation", "Usbekistan"] := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false .russischeFoederation = .nein := by decide
+example : zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false .armenien = .nein ∧
+    zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false .aserbaidschan = .nein ∧
+    zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false .kasachstan = .nein ∧
+    zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false .kirgisistan = .nein ∧
+    zuchttierVerbotAbs6 ⟨2026, 6, 1⟩ true true true false .usbekistan = .nein := by decide
 
 /-! ## Sätze -/
 

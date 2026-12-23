@@ -66,7 +66,9 @@ Gelesen am 23. Dezember 2026 (Issue #80); sie sind Auslegungsbehelf, keine Recht
   setzen: `SchPflG.Schulpflicht.beginnMitMKP`; das Ende der Pflicht, Art. 5 Abs 1 Satz 2, ist nicht berührt); liest man
   sie verschieden, verfehlt sie den 1. September. Für das NÖ Gesetz, das den 1. September ausdrücklich einschließt,
   passt damit nur die Lesart des SchPflG, der das Modell folgt. Das ist ein Schluss dieses Modells aus dem in den
-  Materialien genannten Zweck (der die Vereinbarung betrifft, nicht die Auslegung des SchPflG), keine Entscheidung.
+  Materialien genannten Zweck (der die Vereinbarung betrifft, nicht die Auslegung des SchPflG), keine Entscheidung. Er stammt
+  aus den Erläuterungen zur 15a-Vereinbarung und, für die frühere Wendung ‚vor dem 1. September‘, aus dem Motivenbericht 2009; zur
+  Wendung ‚bis inklusive 1. September‘ des NÖ Gesetzes von 2020 wurden keine Materialien gefunden.
 * **Vereinbarung: genau das letzte Jahr vor der Schule (`vereinbarung_letztes_jahr_vor_schule`):**
   Wer bis 31. August das fünfte Lebensjahr vollendet hat, ist besuchspflichtig; das ist für jedes
   Geburtsdatum das Jahr unmittelbar vor dem Beginn der Schulpflicht nach SchPflG § 2 Abs 1 (ohne § 2 Abs 2).
@@ -205,7 +207,8 @@ theorem zweck_genau_dann (v s : Stichtagslesart) (geb : Datum) :
     · cases v <;> cases s <;> simp [h2]
     · cases v <;> cases s <;> simp [h1, h2]
 
-/-- Befund: Für alle Geburtsdaten ist der Zweck genau bei gleicher Lesart beider Texte erreicht. -/
+/-- Befund: Für alle Geburtsdaten ist der Zweck genau bei gleicher Lesart beider Texte erreicht (Schulbeginn ohne den Wunsch nach § 2 Abs 2
+    SchPflG). -/
 theorem zweck_fuer_alle_gdw (v s : Stichtagslesart) :
     (∀ geb : Datum, vereinbarungJahr v geb + 1 = schulJahr s geb) ↔ v = s := by
   constructor
@@ -217,7 +220,8 @@ theorem zweck_fuer_alle_gdw (v s : Stichtagslesart) :
     exact (zweck_genau_dann v s geb).2 (.inl h)
 
 /-- Befund: Das erste Pflichtjahr nach § 19a NÖ KG 2006 (‚bis inklusive 1. September‘) ist für jedes
-    Geburtsdatum genau dann das Jahr vor der Schulpflicht, wenn SchPflG § 2 Abs 1 den 1. September einschließt.
+    Geburtsdatum (ohne den Wunsch nach § 2 Abs 2 SchPflG) genau dann das Jahr vor der Schulpflicht, wenn SchPflG § 2 Abs 1 den
+    1. September einschließt.
     Die Wendung steht seit 1. September 2020 im Gesetz (`LNO40049918`); vorher galt ‚bis zum 31. August‘. -/
 theorem noe_zweck_gdw (s : Stichtagslesart) :
     (∀ geb : Datum, ersterPflichtjahr geb + 1 = schulJahr s geb) ↔ s = .einschliesslich := by

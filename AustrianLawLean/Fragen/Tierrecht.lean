@@ -16,40 +16,45 @@ open AustrianLawLean.Grundlagen.Wertung
 /-! ## Tiertransportgesetz 2007 -/
 
 open AustrianLawLean.TTG in
-/-- **Frage:** Ein Landwirt will Schlachtrinder innerhalb Österreichs sieben Stunden fahren, ohne Lenkerpause. Darf er das? **Antwort:** Offen. Die
-    Grenze liegt bei 4,5 Stunden; darüber hinaus nur bis acht Stunden, wenn geographische oder strukturelle Gründe oder Verträge die Verlängerung
-    notwendig machen (§ 18 Abs 1 TTG). Ob das so ist, sagt das Modell nicht: die Notwendigkeit ist eine Wertung. Liegt sie vor, ist es ja, sonst nein. -/
+/-- **Frage:** Ein Landwirt will Schlachtrinder innerhalb Österreichs sieben Stunden fahren, ohne Lenkerpause. Darf er das? **Antwort:** Das hängt
+    vom Grund ab. Ohne besonderen Grund sind höchstens viereinhalb Stunden erlaubt. Länger, bis höchstens acht Stunden, darf die Fahrt nur
+    dauern, wenn das wegen der Lage, der Betriebsstrukturen oder wegen bestehender Verträge notwendig ist (§ 18 Abs 1 TTG). Ist es notwendig,
+    darf er sieben Stunden fahren, sonst nicht. Kontrolliert und gestraft wird von der Bezirksverwaltungsbehörde, also der
+    Bezirkshauptmannschaft oder dem Magistrat (§ 3 TTG). -/
 theorem frage_schlachtrinder_sieben_stunden :
     schlachtZulaessig 420 false .offen = .offen ∧ schlachtZulaessig 420 false .ja = .ja ∧ schlachtZulaessig 420 false .nein = .nein := by
   decide
 
 open AustrianLawLean.TTG in
-/-- **Frage:** Erfüllt ein 25 Tage altes Kalb aus Österreich am 1. März 2026 die Altersbedingung für die Ausfuhr? Der Bestand ist gesund und der Tierarzt bestätigt
-    es regelmäßig. **Antwort:** Ja: seit dem 1. Jänner 2025 braucht ein Kalb zwischen drei und vier Wochen eine gute
-    Kälbergesundheit im Bestand (§ 20a Abs 1 TTG), und die ist hier gegeben. Ohne sie wäre es nein. Am 31. Dezember 2024 galt die
-    Gesundheitsbedingung noch nicht, am 1. Jänner 2025 schon. **Nicht beantwortet:** ob der Transport insgesamt zulässig ist (Zielstaat,
-    Ruhezeit, § 20a Abs 5); die Funktion sagt nur, ob die Altersbedingung erfüllt ist. -/
+/-- **Frage:** Erfüllt ein 25 Tage altes Kalb aus Österreich am 1. März 2026 die Altersbedingung für die Ausfuhr? Der Bestand ist gesund und wird
+    regelmäßig vom Tierarzt betreut. **Antwort:** Ja. Seit dem 1. Jänner 2025 darf ein drei bis vier Wochen altes Kalb nur dann ausgeführt
+    werden, wenn die Kälber im Herkunftsbestand bei regelmäßiger tierärztlicher Betreuung gesund sind; bis Ende 2024 galt das nicht. Ohne diese
+    Gesundheit wäre es nein (§ 20a Abs 1 TTG). Das sagt noch nicht, dass der Transport erlaubt ist: Zielland, Zweck und Ruhezeiten kommen
+    dazu. Auskunft und Kontrolle: die Bezirkshauptmannschaft oder der Magistrat (§ 3 TTG). -/
 theorem frage_kalb_ausfuhr :
     exportAltersbedingung ⟨2026, 3, 1⟩ 25 true .ja = .ja ∧ exportAltersbedingung ⟨2026, 3, 1⟩ 25 true .nein = .nein ∧
       exportAltersbedingung ⟨2024, 12, 31⟩ 25 true .nein = .ja ∧ exportAltersbedingung ⟨2025, 1, 1⟩ 25 true .nein = .nein := by
   decide
 
 open AustrianLawLean.TTG in
-/-- **Frage:** Ist es 2026 verboten, Zuchtrinder auf der Straße nach Georgien zu transportieren, und wie ist es bei der Türkei? **Antwort:** Nein bei
-    Georgien: der Transport ist ausgenommen, weil Georgien in Anlage 2 zu § 20a Abs 6 TTG steht. Bei der Türkei ja, sie steht dort nicht,
-    außer der Transport braucht nur eine Ruhezeit (die Ausnahme für Beitrittskandidaten steht nur in Abs 5, nicht in Abs 6). Ist der Transport gar keine Straßenbeförderung eines Zuchttiers in einen Drittstaat, sagt
-    § 20a Abs 6 nichts: das Modell gibt `offen`, nicht `ja`. -/
+/-- **Frage:** Darf man 2026 Zuchtrinder auf der Straße nach Georgien bringen, und wie ist es bei der Türkei? **Antwort:** Nach Georgien
+    verbietet es diese Regel nicht, denn Georgien steht auf der Liste der Ausnahmestaaten (Anlage 2 TTG). In die Türkei ist der
+    Straßentransport verboten, außer er ist mit höchstens einer Ruhezeit zu schaffen (§ 20a Abs 6 TTG). Die Ausnahme für Beitrittskandidaten
+    gibt es nur beim Verbot für Schlacht- und Masttiere (Abs 5), nicht hier. Die Regel betrifft nur Zuchttiere auf der Straße in Staaten
+    außerhalb der EU; zu anderen Fahrten sagt sie nichts, und andere Vorschriften bleiben zu beachten. Zuständig ist die
+    Bezirkshauptmannschaft oder der Magistrat (§ 3 TTG). -/
 theorem frage_zuchtrinder_drittstaat :
-    zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true false "Georgien" = .nein ∧
-      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true false "Türkei" = .ja ∧
-      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true true "Türkei" = .nein ∧
-      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true false false "Türkei" = .offen := by
+    zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true false .georgien = .nein ∧
+      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true false .anderer = .ja ∧
+      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true true true .anderer = .nein ∧
+      zuchttierVerbotAbs6 ⟨2026, 3, 1⟩ true true false false .anderer = .offen := by
   decide
 
 open AustrianLawLean.TTG in
-/-- **Frage:** Ein Transportunternehmer hat die Höchstbeförderungsdauer wiederholt überschritten (§ 21 Abs 1 Z 26 TTG). Kann die Strafe bis zu
-    7 500 Euro betragen? **Antwort:** Ja, im Modell: beim Strafrahmen von 400 bis 5 000 Euro ist das der Höchstbetrag, wenn die Erhöhung um
-    50 Prozent als Obergrenze gelesen wird (Lesart: das Gesetz sagt „kann … erhöht werden“). -/
+/-- **Frage:** Ein Transportunternehmer hat die erlaubte Fahrzeit wiederholt überschritten. Kann die Strafe bis zu 7 500 Euro betragen?
+    **Antwort:** Ja, wenn man die Erhöhung um bis zu 50 Prozent im Wiederholungsfall auf den Höchstbetrag von 5 000 Euro bezieht. Mindestens
+    sind es 400 Euro. Ob erhöht wird, entscheidet die Behörde im Einzelfall (§ 21 Abs 1 Z 26 TTG). Die Strafe verhängt die
+    Bezirkshauptmannschaft oder der Magistrat (§ 3 TTG). -/
 theorem frage_hoechstdauer_wiederholung :
     strafklasse 26 = some Strafklasse.von400bis5000 ∧ hoechststrafeWiederholt Strafklasse.von400bis5000 = 750000 := by
   decide
@@ -57,33 +62,36 @@ theorem frage_hoechstdauer_wiederholung :
 /-! ## Tierversuchsgesetz 2012 -/
 
 open AustrianLawLean.TVG in
-/-- **Frage:** Ein Forschungsinstitut will an Schimpansen einen Tierversuch durchführen. Ist das zulässig? **Antwort:** Nein, der Tierversuch ist
-    unzulässig (§ 4 Z 5 lit a TVG 2012), unabhängig davon, ob eine Ersatzmethode besteht. -/
+/-- **Frage:** Ein Forschungsinstitut will an Schimpansen einen Tierversuch durchführen. Ist das zulässig? **Antwort:** Nein. Versuche an
+    Schimpansen sind verboten, auch wenn es keine Methode ohne Tiere gibt (§ 4 Z 5 TVG 2012). Wer es trotzdem tut, wird von der
+    Bezirkshauptmannschaft oder dem Magistrat bestraft (§ 39 Abs 1 TVG 2012). -/
 theorem frage_schimpansen :
     ∀ w : Wertung, unzulaessig true w = .ja :=
   AustrianLawLean.TVG.unzulaessig_feststehend_schlaegt_offen
 
 open AustrianLawLean.TVG in
-/-- **Frage:** Ein Tier, das schon einen mittelschweren Tierversuch hinter sich hat, soll in einem schweren Tierversuch verwendet werden, und es
-    könnten auch andere, noch nicht verwendete Tiere dafür kommen. Ist das erlaubt? **Antwort:** Nein. Nach § 9 Abs 1 TVG 2012 darf der neue
-    Tierversuch nicht „schwer“ sein. Die Ausnahme des Abs 2 hilft hier nicht, sie weicht nur von der Schwere des früheren Tierversuchs
-    ab. -/
+/-- **Frage:** Ein Tier, das schon einen mittelschweren Tierversuch hinter sich hat, soll in einem schweren Tierversuch verwendet werden, und
+    man könnte auch Tiere nehmen, die noch nie verwendet wurden. Ist das erlaubt? **Antwort:** Nein. Ein schon verwendetes Tier darf dann
+    nicht in einen schweren Versuch. Die Behörde kann zwar Ausnahmen genehmigen, aber nur, wenn der frühere Versuch zu belastend war, nicht
+    für einen schweren neuen Versuch (§ 9 TVG 2012). -/
 theorem frage_wiederverwendung_schwer :
     erneuteVerwendung true .mittel .schwer true true = .nein := by
   decide
 
 open AustrianLawLean.TVG in
-/-- **Frage:** Muss ein Projekt mit ausschließlich geringen Tierversuchen ohne Primaten rückblickend bewertet werden? **Antwort:** Nein, außer die
-    Behörde ordnet es in der Projektbeurteilung an (§ 30 Abs 1 Z 1 und Abs 2 TVG 2012). Im Modell ist das `nein` ohne Anordnung und `ja` mit ihr. -/
+/-- **Frage:** Muss ein Projekt mit nur geringen Tierversuchen und ohne Affen oder andere Primaten nachträglich bewertet werden? **Antwort:**
+    Nein, außer die Behörde hat das bei der Genehmigung angeordnet; dann ja (§ 30 Abs 1 und 2 TVG 2012). Behörde ist bei Hochschulen und
+    wissenschaftlichen Einrichtungen des Bundes das Wissenschaftsministerium, sonst die Landeshauptfrau oder der Landeshauptmann (§ 2 Z 8
+    TVG 2012). -/
 theorem frage_rueckblick_nur_gering :
     rueckblickendPflichtig false false [.gering, .gering] = false ∧
       rueckblickendPflichtig true false [.gering, .gering] = true := by
   decide
 
 open AustrianLawLean.TVG in
-/-- **Frage:** Darf die Geldstrafe für einen fahrlässig begangenen, wiederholten Verstoß gegen die Aufzeichnungspflicht (§ 39 Abs 2 Z 4 TVG
-    2012) mehr als 5 000 Euro betragen? **Antwort:** Nein. Bei Vorsatz wären es bis zu 10 000 Euro. Die Verwaltungsübertretung entfällt, wenn die
-    Tat eine gerichtlich strafbare Handlung ist (§ 39 Abs 3). -/
+/-- **Frage:** Jemand hat wiederholt fahrlässig die vorgeschriebenen Aufzeichnungen nicht geführt. Kann die Strafe mehr als 5 000 Euro
+    betragen? **Antwort:** Nein, höchstens 5 000 Euro. Bei Absicht oder bewusstem Verstoß (Vorsatz) wären es bis zu 10 000 Euro. Ist die Tat
+    auch eine gerichtlich strafbare Handlung, gibt es keine Verwaltungsstrafe nach diesem Gesetz (§ 39 Abs 2 Z 4 und Abs 3 TVG 2012). -/
 theorem frage_aufzeichnung_wiederholt :
     hoechststrafeAbs2 false true = 500000 ∧ hoechststrafeAbs2 true true = 1000000 ∧ verwaltungsuebertretungNachAbs3 true = .nein := by
   decide
