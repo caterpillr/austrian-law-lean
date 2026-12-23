@@ -59,7 +59,7 @@ Abgefragt am 19. Dezember 2026, Justiz, mit Text, erste 10 Treffer: § 573 (5 Tr
 
 **Wortlautfragen ohne eigenen Rechtssatz** (nicht als Spannung geführt):
 
-* **Fristverschiebung der Räumungsfrist (§ 573 Abs 1 und 2):** § 126 Abs 1 nennt gesetzliche und richterliche Fristen, und Abs 2 spricht vom Ende ‚einer Frist‘; die Räumungsfrist wird im Urteil richterlich ausgesprochen (§ 573 Abs 1 Satz 2 verweist auf die Leistungsfrist des § 409). Ob die Räumungsfrist eine Frist im Sinn des § 126 Abs 2 ist (Verschiebung auch bei Samstag), oder eine Frist des materiellen Rechts (§ 903 ABGB: nur Sonntag und Feiertag), oder ob nichts verschoben wird, entscheiden weder der Text noch ein gelesener Rechtssatz; RS0123438 ordnet die Sechsmonatsfrist des § 575 dem Exekutionsverfahren zu, zur Vierzehntagefrist sagt kein gelesener Rechtssatz etwas. Das Modell rechnet daher wie bei § 575 Abs 3 alle drei Rahmen und gibt `offen` zwischen dem frühesten und dem spätesten Ende (`tagesfristEndeOffenerRahmen573`, Satz `raeumungsfrist573_enden`); das Modul `Urteilsinhalt404` rechnet die Leistungsfrist des § 409 nach dem Wortlaut des § 126 Abs 2 (`leistungsfristEnde`) und wurde hier nicht geändert.
+* **Fristverschiebung der Räumungsfrist (§ 573 Abs 1 und 2):** Der Text sagt nicht, was gilt, wenn die vierzehn Tage an einem freien Tag enden. Eine Suche in den Entscheidungstexten der Justiz am 22. Dezember 2026 („Räumungsfrist“ mit „Samstag“ und mit „Sonntag“) ergab keinen Treffer. Das Modell rechnet die Räumungsfrist wie die Leistungsfrist des § 409, auf die § 573 Abs 1 Satz 2 verweist: als materielle Frist, weil sie bestimmt, bis wann geräumt übergeben oder übernommen wird (`Regel.zivilrecht`: § 903 Satz 3 ABGB, `NOR12018627`, und Art 5 EuFrÜb, `NOR12010626`). Das ist eine **Folgerung**; Begründung und OGH 7 Ob 157/07z stehen im Modul `Urteilsinhalt404`. **Gegenlesart:** § 126 Abs 2 ZPO, danach rückt auch der Karfreitag fest (`raeumungsfristEndeNach573Abs2` mit `Regel.zpo126`). Das Modell entscheidet das nicht und rechnet beide: Samstag, Sonntag und Feiertag rücken auf den nächsten Werktag, am Karfreitag ist das Ende `offen`, auch wenn er nicht mehr als notifiziert gilt (Satz `raeumungsfrist573_enden`).
 * **‚sobald die Frist verstrichen ist‘ (§ 573 Abs 3):** Der Text sagt nicht, ob die Exekution schon am letzten Tag der Frist oder erst danach bewilligt werden darf; `exekutionBewilligbar573` rechnet ‚nach Ablauf‘, also frühestens am Tag nach dem Fristende (Annahme).
 * **‚Bestandzeit verstrichen‘ (§ 573 Abs 1 und 2):** Der Text sagt nicht, ob am letzten Tag der Bestandzeit schon ‚verstrichen‘ ist; `anordnung573` rechnet die Bestandzeit als verstrichen, wenn der Tag der Urteilsfällung nach ihrem letzten Tag liegt (Annahme).
 
@@ -71,15 +71,16 @@ Das Modul `Raeumungsfrist573` bildet §§ 573 bis 576 in Definitionen und Sätze
 * **Exekution (`exekution573_beispiele`):** Die Exekution wird auf Grund rechtskräftiger Titel nach Ablauf der Frist bewilligt, nie vorher (`exekutionBewilligbar573`).
 * **Verträge ohne Aufkündigung (`paragraph574_beispiele`):** § 573 gilt auch, wenn ein Bestandvertrag ohne Aufkündigung durch Urteil aufgehoben oder für erloschen erklärt wird (`paragraph573AnzuwendenBei574`, `anordnung574`; Satz `anordnung574_wie_573`).
 * **Rechtsbehelfe (`rechtsbehelf575_beispiele`):** Gegen Aufträge nach Aufkündigung oder Ansuchen ist vorbehaltlich der Einwendungen ein Rechtsmittel nicht zulässig (`rechtsbehelfGegenAuftrag575`).
-* **Außerkrafttreten (`sechsMonatsfrist575_beispiele`, `titel575_beispiele`):** Kündigung, Auftrag und Urteil über Einwendungen treten außer Kraft, wenn nicht binnen sechs Monaten Exekution beantragt wird; das Fristende rechnet `sechsMonatsfristEnde575` über `Ende` und `Regel` (Rahmen der Verschiebung offen), der Titel tritt nach dem Fristende außer Kraft (`titelAusserKraft575`).
+* **Außerkrafttreten (`sechsMonatsfrist575_beispiele`, `titel575_beispiele`):** Kündigung, Auftrag und Urteil über Einwendungen treten außer Kraft, wenn nicht binnen sechs Monaten Exekution beantragt wird; das Fristende rechnet `sechsMonatsfristEnde575` (Verschiebung von Samstag, Sonntag und Feiertag nach Art 5 EuFrÜb als Folgerung, am Karfreitag `offen`), der Titel tritt nach dem Fristende außer Kraft (`titelAusserKraft575`).
 * **Verträge nach § 1103 ABGB (`paragraph576_beispiele`):** Der Abschnitt gilt auch für Verträge mit Zins in Früchten; sie sind als Pachtverträge anzusehen (`abschnittAnwendbar576`, `alsPachtvertragAnzusehen576`).
 
 **Annahmen:**
 
 * Kodierung: Pflicht oder Befugnis erfüllt = `besteht`, ausdrücklich ausgeschlossen = `ausgeschlossen`, ‚Norm schweigt‘ = ‚nicht geregelt‘ (kein Umkehrschluss).
 * Die Zählweise der Sechs Monate folgt `Datum.plusMonate` (Monatsende wird auf den letzten Tag des Zielmonats begrenzt, Annahme); die Vierzehntagefrist des Abs 2 beginnt am Tag nach Ablauf der Bestandzeit.
-* Der Rahmen der Verschiebung des Endes der Vierzehntagefristen des Abs 1 und 2 ist offen, ebenso wie bei der Sechsmonatsfrist (siehe die Wortlautfrage zur Räumungsfrist; Satz `raeumungsfrist573_enden`).
-* Der Rahmen der Verschiebung des Endes der Sechsmonatsfrist ist offen: Der Text sagt nichts, RS0123438 ordnet die Frist dem Verfahrensrecht zu (was auf § 126 Abs 2 ZPO hindeutet, der Rechtssatz zieht diese Folgerung nicht selbst). Das Modell rechnet die Rahmen ohne Verschiebung, nach § 903 ABGB und nach § 126 Abs 2 ZPO und gibt `Ende.aus` des frühesten und des spätesten Endes (`offen` dazwischen, Satz `sechsMonatsfrist575_beispiele`).
+* Die Vierzehntagefristen des § 573 Abs 1 und 2 sind als materielle Fristen und nach der Gegenlesart (§ 126 Abs 2 ZPO) gerechnet; die materielle Einordnung ist eine Folgerung (siehe die Wortlautfrage zur Räumungsfrist; Satz `raeumungsfrist573_enden`).
+* **Zeitlicher Bereich:** Gerechnet wird nach geltendem Recht; Fristenden vor dem 1. 1. 2012 sind nicht geprüft. Bis dahin verschob § 126 Abs 2 ZPO nach seinem Wortlaut nur ein Ende an einem Sonntag oder Feiertag; die heutige Fassung (`NOR40138482`) gilt seit 1. 1. 2012.
+* **Ende der Sechsmonatsfrist des § 575 Abs 3 an einem freien Tag:** Samstag, Sonntag und gesetzlicher Feiertag rücken auf den nächsten Werktag. Das ist eine **Folgerung** aus Art 1 und 5 EuFrÜb, nicht entschieden: Art 1 Abs 1 (`NOR12010622`) erfasst auch das Verfahrensrecht und durch Gesetz festgesetzte Fristen, Art 5 (`NOR12010626`) Fristen, „vor deren Ablauf eine Handlung vorzunehmen ist“, hier den Exekutionsantrag. OGH 6 Ob 138/18i (31. 8. 2018, `JJT_20180831_OGH0002_0060OB00138_18I0000_000`) wendet Art 5 auf eine verfahrensrechtliche Frist an (Rekursfrist nach dem AußStrG, Christi Himmelfahrt). OGH 3 Ob 179/07f (27. 2. 2008, `JJT_20080227_OGH0002_0030OB00179_07F0000_000`) entscheidet nur, dass die verhandlungsfreie Zeit die Frist nicht hemmt: Er lehnt »eine Anwendung der eben ausschließlich auf den Prozessablauf abgestellten Bestimmungen der §§ 123 bis 129 ZPO« ab, die Frist sei eine verfahrensrechtliche »speziell des folgenden Exekutionsverfahrens«; zum Übereinkommen sagt er nichts. Offen bleibt der **Karfreitag**: Das Modell rechnet Art 5 (`Regel.art5`) und daneben § 126 Abs 2 ZPO (`Regel.zpo126`, etwa über § 78 EO) und gibt `offen`, wo sie auseinandergehen (Satz `sechsMonatsfrist575_beispiele`).
 * Absatznummer in den Rechtssätzen: RS0123438, RS0125159 und RS0110244 nennen „§ 575 Abs 2“ für die Frist beziehungsweise die Außerkraftsetzung; im geltenden Text steht die Sechsmonatsfrist in Abs 3, Abs 2 enthält die Rechtsmittelbeschränkung. Dass die Rechtssätze die Sechsmonatsfrist meinen, ist aus ihrem Inhalt geschlossen, nicht belegt; ob sie auf einer früheren Gliederung beruhen, wurde nicht geprüft.
 * Die Voraussetzungen der Anwendbarkeit von Abs 3 auf einen ‚anderen Titel‘ und die Einwendungen sind Eingaben; das Verfahren über Einwendungen steht im Modul `Aufkuendigung560`.
 
@@ -89,6 +90,8 @@ Das Modul `Raeumungsfrist573` bildet §§ 573 bis 576 in Definitionen und Sätze
 
 * **Nach dem Review-Fix (19. Dezember 2026, `-j 2`, Verzeichnis `~/scratch/mut/z16-fix/`; die Zahlen oben sind der Stand davor):** geänderte Definitionen `tagesfristEndeOffenerRahmen573`, `raeumungsfristEnde573Abs1`, `raeumungsfristEnde573Abs2`, `exekutionBewilligbar573`: 27 Mutanten, 22 gültig, 17 getötet, 5 überlebt; ein Überlebender (`min` statt `max` der späten Enden der beiden Lesarten in `raeumungsfristEnde573Abs1`) wurde mit dem Zusatzfall Wirksamkeit am 11. 12. 2026 in `raeumungsfrist573_enden` getötet (Nachlauf: 21 Mutanten, 18 gültig, 15 getötet, 3 überlebt, 3 ungültig). Die vier übrigen Überlebenden sind gleichwertig: `beginn + tage` ist vertauschbar (an drei Stellen), und `min a.frueh (max b.frueh c.frueh)` gleicht `min a.frueh (min …)`, weil der unverschobene Rahmen nie später endet. Keine Definition ohne Killer, keine ohne gültigen Mutanten.
 
+* **Nach der Umstellung der Räumungsfrist (22. Dezember 2026, `-j 1`, Issue #1176; die übrigen Zahlen sind der Stand davor):** `raeumungsfristEnde573Abs1`, `raeumungsfristEndeNach573Abs2`, `raeumungsfristEnde573Abs2`, `exekutionBewilligbar573`: 11 Mutanten, 8 gültig, alle getötet, 3 ungültig. `raeumungsfristEnde573Abs2` hat keinen gültigen Werkzeug-Mutanten; der Handmutant mit `Regel.zpo126` bricht `raeumungsfrist573_enden` und `exekution573_beispiele`. Die Definition `tagesfristEndeOffenerRahmen573` gibt es nicht mehr.
+* **Nach dem Review (23. Dezember 2026, `-j 1`):** `raeumungsfristEnde573Abs2`, `sechsMonatsfristEnde575`: 2 Werkzeug-Mutanten, beide getötet (`raeumungsfristEnde573Abs2` ohne gültigen); dazu 5 Handmutanten (nur eine der beiden Regeln, `Regel.keine` statt `Regel.art5`), alle getötet. Die Angaben zu `sechsMonatsfristEnde575` und `raeumungsfristEnde573Abs2` in den übrigen Punkten beschreiben den Stand davor.
 * **Sätze ohne brechenden Mutanten (1/9):** `paragraph576_beispiele`; die Definitionen `abschnittAnwendbar576` und `alsPachtvertragAnzusehen576` haben keinen gültigen Werkzeug-Mutanten, die Handmutanten (jeweils Vertauschen von `.besteht` und `.nichtGeregelt`) brechen den Satz.
 * **Definitionen ohne Killer:** keine.
 * **Definitionen ohne gültigen Werkzeug-Mutanten:** `raeumungsfristGiltBeiVersaeumtenEinwendungen573`, `titelAusserKraft575`, `abschnittAnwendbar576`, `alsPachtvertragAnzusehen576`; sechs Handmutanten (Ergebnisse vertauscht, `Wertung.nicht` entfernt), alle von einem Satz getötet.
@@ -110,9 +113,9 @@ namespace AustrianLawLean.ZPO.Raeumungsfrist573
 open AustrianLawLean.AVG.Fristen (Tag tagNr)
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
-open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende Regel kalender2026)
+open AustrianLawLean.Grundlagen.Fristende (Fristkalender Ende Regel kalender2026 kalender2026Mit)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.ZPO.Urteilsinhalt404 (Lesart409 fristBezugstag)
+open AustrianLawLean.ZPO.Urteilsinhalt404 (leistungsfristEndeOffen endeBeiderRegeln409)
 open AustrianLawLean.ZPO.Revisionszulaessigkeit502 (ausschlussWenn folgeWenn)
 
 /-! ## Räumungsfrist (§ 573) -/
@@ -132,32 +135,28 @@ def anordnung573 (uebergabeOderUebernahmeAnzuordnen : Bool) (letzterTagDerBestan
   else if letzterTagDerBestandzeit < tagDerUrteilsfaellung then .vierzehnTageAbBeginnNachParagraph409
   else .vierzehnTageNachAblaufDerBestandzeit
 
-/-- Das Ende einer Frist von `tage` Tagen ab dem Bezugstag `beginn` mit offenem Rahmen der Verschiebung: Ob das Ende einer richterlich bestimmten Räumungsfrist auf einem Samstag, Sonntag oder Feiertag verschoben wird, ist offen (siehe die Spannung zur Räumungsfrist im Modulkopf); das Modell rechnet die Rahmen ohne Verschiebung, nach § 903 ABGB und nach § 126 Abs 2 ZPO und gibt `Ende.aus` des frühesten und des spätesten Endes (`offen` dazwischen), wie `sechsMonatsfristEnde575`.
-    * Keine Stelle des Gesetzes; Hilfsdefinition zu § 573 Abs 1 und 2. -/
-def tagesfristEndeOffenerRahmen573 (k : Fristkalender) (beginn : Tag) (tage : Nat) : Ende :=
-  let a := Regel.keine.ende k (beginn + tage)
-  let b := Regel.abgb903.ende k (beginn + tage)
-  let c := Regel.zpo126.ende k (beginn + tage)
-  Ende.aus (min a.frueh (min b.frueh c.frueh)) (max a.spaet (max b.spaet c.spaet))
-
-/-- **§ 573 Abs 1 Satz 2:** Die Frist von vierzehn Tagen beginnt in dem in § 409 letzter Absatz bezeichneten Zeitpunkt zu laufen: Beginn nach § 409 Abs 3 (`fristBezugstag` im Modul `Urteilsinhalt404`, mit beiden Lesarten des Wirksamkeitstages), je mit offenem Rahmen der Verschiebung des Endes (`tagesfristEndeOffenerRahmen573`); das Ende ist `offen` zwischen dem frühesten und dem spätesten Ende aller Lesarten und Rahmen. Der Beginn hängt davon ab, ob innerhalb der Rechtsmittelfrist kein Rechtsmittel eingelegt oder ein eingelegtes zurückgenommen wurde.
+/-- **§ 573 Abs 1 Satz 2:** Die Frist von vierzehn Tagen beginnt in dem in § 409 letzter Absatz bezeichneten Zeitpunkt zu laufen: das Ende der Leistungsfrist nach § 409 Abs 3 (`leistungsfristEndeOffen` im Modul `Urteilsinhalt404`, mit beiden Lesarten des Wirksamkeitstages) bei vierzehn Tagen. Der Beginn hängt davon ab, ob innerhalb der Rechtsmittelfrist kein Rechtsmittel eingelegt oder ein eingelegtes zurückgenommen wurde.
     * @key p573/abs1/satz2 -/
 def raeumungsfristEnde573Abs1 (k : Fristkalender) (keinRechtsmittelOderZurueckgenommen : Bool) (wirksamGewordenAm rechtskraftAm : Tag) : Ende :=
-  let a := tagesfristEndeOffenerRahmen573 k (fristBezugstag Lesart409.wirksamkeitstagZaehltMit keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm) 14
-  let b := tagesfristEndeOffenerRahmen573 k (fristBezugstag Lesart409.wirksamkeitstagZaehltNicht keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm) 14
-  Ende.aus (min a.frueh b.frueh) (max a.spaet b.spaet)
+  leistungsfristEndeOffen k keinRechtsmittelOderZurueckgenommen wirksamGewordenAm rechtskraftAm 14
 
-/-- **§ 573 Abs 2 Satz 1 (Fristende):** Der Bestandgegenstand ist längstens binnen vierzehn Tagen nach Ablauf der Bestandzeit geräumt zu übergeben oder zu übernehmen (OGH RS0111568: vierzehn Tage nach dem in der Aufkündigung angegebenen Termin). Das Ende ist der letzte Tag der Frist ab dem Tag nach Ablauf der Bestandzeit (§ 125 Abs 1 ZPO); ob es bei einem Samstag, Sonntag oder Feiertag verschoben wird, ist offen (`tagesfristEndeOffenerRahmen573`, `offen` zwischen den Rahmen).
+/-- **§ 573 Abs 2 Satz 1 (Fristende, ein Rahmen):** Der Bestandgegenstand ist längstens binnen vierzehn Tagen nach Ablauf der Bestandzeit geräumt zu übergeben oder zu übernehmen (OGH RS0111568: vierzehn Tage nach dem in der Aufkündigung angegebenen Termin). Das Ende ist der vierzehnte Tag nach dem letzten Tag der Bestandzeit, an einem freien Tag verschoben nach dem Rahmen `r`; der Text nennt keinen (Kopf, Fristverschiebung der Räumungsfrist).
+    * @key p573/abs2/satz1 -/
+def raeumungsfristEndeNach573Abs2 (r : Regel) (k : Fristkalender) (letzterTagDerBestandzeit : Tag) : Ende :=
+  r.ende k (letzterTagDerBestandzeit + 14)
+
+/-- **§ 573 Abs 2 Satz 1 (Fristende):** Das Ende der Räumungsfrist, gerechnet als materielle Frist (`Regel.zivilrecht`, Folgerung) und nach der Gegenlesart § 126 Abs 2 ZPO (`Regel.zpo126`): Samstag, Sonntag und Feiertag rücken auf den nächsten Werktag, am Karfreitag ist das Ende `offen`.
     * @key p573/abs2/satz1 -/
 def raeumungsfristEnde573Abs2 (k : Fristkalender) (letzterTagDerBestandzeit : Tag) : Ende :=
-  tagesfristEndeOffenerRahmen573 k letzterTagDerBestandzeit 14
+  endeBeiderRegeln409 (raeumungsfristEndeNach573Abs2 .zivilrecht k letzterTagDerBestandzeit)
+    (raeumungsfristEndeNach573Abs2 .zpo126 k letzterTagDerBestandzeit)
 
 /-- **§ 573 Abs 2 Satz 2:** Dieselbe Räumungsfrist gilt auch dann, wenn gegen die gerichtliche Aufkündigung oder gegen den Auftrag zur Übergabe oder Übernahme nicht rechtzeitig Einwendungen erhoben worden sind: `besteht` bei nicht rechtzeitigen Einwendungen; bei rechtzeitigen Einwendungen regelt der Satz nichts (‚nicht geregelt‘, kein Umkehrschluss); `offen`, wenn die Rechtzeitigkeit offen ist.
     * @key p573/abs2/satz2 -/
 def raeumungsfristGiltBeiVersaeumtenEinwendungen573 (einwendungenRechtzeitig : Wertung) : Ausgang :=
   folgeWenn (Wertung.nicht einwendungenRechtzeitig)
 
-/-- **§ 573 Abs 3:** Die Exekution kann auf Grund rechtskräftig gewordener Urteile, Aufkündigungen und gerichtlicher Aufträge zur Übergabe oder Übernahme bewilligt werden, sobald die Frist verstrichen ist: Der Titel muss rechtskräftig sein (sonst regelt Abs 3 nichts: ‚nicht geregelt‘); bewilligt werden kann, wenn der Tag der Bewilligung nach dem Ende der Frist liegt (`besteht`), sonst `ausgeschlossen` (Annahme: ‚sobald‘ nennt den frühesten Zeitpunkt); ist das Fristende offen (Rahmen der Verschiebung, `Ende.offen`), liegt der Tag zwischen dem frühesten und dem spätesten Ende, ist der Ausgang `offen`.
+/-- **§ 573 Abs 3:** Die Exekution kann auf Grund rechtskräftig gewordener Urteile, Aufkündigungen und gerichtlicher Aufträge zur Übergabe oder Übernahme bewilligt werden, sobald die Frist verstrichen ist: Der Titel muss rechtskräftig sein (sonst regelt Abs 3 nichts: ‚nicht geregelt‘); bewilligt werden kann, wenn der Tag der Bewilligung nach dem Ende der Frist liegt (`besteht`), sonst `ausgeschlossen` (Annahme: ‚sobald‘ nennt den frühesten Zeitpunkt); ist das Fristende offen (`Ende.offen`, etwa am Karfreitag) und liegt der Tag zwischen dem frühesten und dem spätesten Ende, ist der Ausgang `offen`.
     * @key p573/abs3 -/
 def exekutionBewilligbar573 (titelRechtskraeftig : Bool) (fristEnde : Ende) (tagDerBewilligung : Tag) : Ausgang :=
   if !titelRechtskraeftig then .nichtGeregelt
@@ -217,13 +216,11 @@ def fristbeginn575 (l : Lesart575) (zeitDerRaeumung vollstreckungMoeglichAb : Da
 def sechsMonatsfristEnde575Nach (r : Regel) (k : Fristkalender) (l : Lesart575) (zeitDerRaeumung vollstreckungMoeglichAb : Datum) : Ende :=
   r.ende k ((fristbeginn575 l zeitDerRaeumung vollstreckungMoeglichAb).plusMonate 6).toTag
 
-/-- **§ 575 Abs 3 (Ende, offener Rahmen):** Ob das Ende auf einen Samstag, Sonntag oder Feiertag verschoben wird, sagt der Text nicht und die Rechtsprechung nicht ausdrücklich (RS0123438 ordnet die Frist dem Verfahrensrecht zu); das Modell rechnet die Rahmen ohne Verschiebung, nach § 903 ABGB und nach § 126 Abs 2 ZPO und gibt `Ende.aus` des frühesten und des spätesten Endes (`offen` dazwischen).
+/-- **§ 575 Abs 3 (Ende):** Ob sich ein Ende an einem freien Tag verschiebt, sagt der Text nicht, und zu § 575 ist es nicht entschieden. Weil bis zum Ablauf der Exekutionsantrag zu stellen ist, rückt das Ende nach Art 5 EuFrÜb von Samstag, Sonntag und Feiertag auf den nächsten Werktag (Folgerung aus Art 1 und 5, Kopf, Annahmen). Daneben steht § 126 Abs 2 ZPO; am Karfreitag ist das Ende `offen`.
     * @key p575/abs3 -/
 def sechsMonatsfristEnde575 (k : Fristkalender) (l : Lesart575) (zeitDerRaeumung vollstreckungMoeglichAb : Datum) : Ende :=
-  let a := sechsMonatsfristEnde575Nach .keine k l zeitDerRaeumung vollstreckungMoeglichAb
-  let b := sechsMonatsfristEnde575Nach .abgb903 k l zeitDerRaeumung vollstreckungMoeglichAb
-  let c := sechsMonatsfristEnde575Nach .zpo126 k l zeitDerRaeumung vollstreckungMoeglichAb
-  Ende.aus (min a.frueh (min b.frueh c.frueh)) (max a.spaet (max b.spaet c.spaet))
+  endeBeiderRegeln409 (sechsMonatsfristEnde575Nach .art5 k l zeitDerRaeumung vollstreckungMoeglichAb)
+    (sechsMonatsfristEnde575Nach .zpo126 k l zeitDerRaeumung vollstreckungMoeglichAb)
 
 /-- Welcher Titel von § 575 Abs 3 erfasst wird. -/
 inductive Titel575 where
@@ -286,29 +283,39 @@ theorem anordnung573_beispiele :
     anordnung573 false (tagNr 2026 6 30) (tagNr 2026 7 1) = .nichtGeregelt ∧
     anordnung573 false (tagNr 2026 6 30) (tagNr 2026 6 1) = .nichtGeregelt := by decide
 
-/-- § 573 Abs 2: Läuft die Bestandzeit am Montag, 29. 6. 2026, ab, endet die Frist am Montag, 13. 7. 2026 (vierzehn Tage danach); endet sie am Mittwoch, 25. 11. 2026, fällt das rechnerische Ende auf Mittwoch, 9. 12. 2026. Bei Ablauf am Donnerstag, 4. 12. 2026, ist das rechnerische Ende Donnerstag, 18. 12. 2026; in diesen Fällen steht das Ende in allen Rahmen fest. Fällt das rechnerische Ende auf einen Samstag (Ablauf am Samstag, 14. 11. 2026, rechnerisches Ende 28. 11.), ist es nach § 126 Abs 2 ZPO Montag, 30. 11., ohne Verschiebung und nach § 903 ABGB (der Samstag zählt dort nicht) Samstag, 28. 11.: das Ende ist `offen` zwischen 28. und 30. 11. 2026. Auf einem Sonntag (Ablauf am Sonntag, 15. 11. 2026, rechnerisches Ende 29. 11.) ist es ohne Verschiebung der 29. 11., sonst Montag, 30. 11.: `offen` zwischen 29. und 30. 11. Bei Abs 1 (Wirksamkeit am 2. 11. 2026 ohne Rechtsmittel, Lesart ‚Wirksamkeitstag zählt mit‘: rechnerisches Ende Sonntag, 15. 11.; Lesart ‚zählt nicht‘: Montag, 16. 11.) ist das Ende `offen` zwischen 15. und 16. 11. 2026; mit Rechtsmittel (Rechtskraft am 20. 11. 2026) steht es am 4. 12. 2026 fest. Bei Wirksamkeit am 11. 12. 2026 ohne Rechtsmittel ist das Ende nach der Lesart ‚zählt mit‘ der 24. 12. (in allen Rahmen), nach der Lesart ‚zählt nicht‘ der 25. 12. (Feiertag) ohne Verschiebung und der 28. 12. mit: das Ende ist `offen` zwischen dem 24. und dem 28. 12. 2026 (der früheste und der späteste Rahmen stammen aus verschiedenen Lesarten). -/
+/-- Ende der Räumungsfrist. **Abs 2, Ende an einem Werktag:** Ablauf der Bestandzeit am Montag, 29. 6. 2026, Ende am Montag, 13. 7.; Ablauf am Mittwoch, 25. 11., Ende am Mittwoch, 9. 12.; Ablauf am Freitag, 4. 12., Ende am Freitag, 18. 12. **Freier Endtag:** Ablauf am Samstag, 14. 11., rechnerisches Ende am Samstag, 28. 11.; Ablauf am Sonntag, 15. 11., rechnerisches Ende am Sonntag, 29. 11.: beide rücken auf Montag, 30. 11., auch nach der Gegenlesart. Ablauf am Freitag, 20. 3., rechnerisches Ende am Karfreitag, 3. 4.: `offen` bis Dienstag, 7. 4., nach der Gegenlesart allein fest der 7. 4.; `offen` bleibt es auch, wenn der Karfreitag nicht mehr als notifiziert gilt (materielle Regel allein: 3. 4.). **Abs 1:** Wirksamkeit am 2. 11. ohne Rechtsmittel: Zählt der Wirksamkeitstag mit, fällt das Ende auf Sonntag, 15. 11., sonst auf Montag, 16. 11.; die Verschiebung führt beide Lesarten auf den 16. 11. Mit Rechtsmittel (Rechtskraft am 20. 11.) endet die Frist am 4. 12. Wirksamkeit am 11. 12. ohne Rechtsmittel: `offen` zwischen Donnerstag, 24. 12., und Montag, 28. 12. (der 25. 12. ist Feiertag). -/
 theorem raeumungsfrist573_enden :
     raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 6 29) = .am (tagNr 2026 7 13) ∧
     raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 11 25) = .am (tagNr 2026 12 9) ∧
     raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 12 4) = .am (tagNr 2026 12 18) ∧
-    raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 11 14) = .offen (tagNr 2026 11 28) (tagNr 2026 11 30) ∧
-    raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 11 15) = .offen (tagNr 2026 11 29) (tagNr 2026 11 30) ∧
-    raeumungsfristEnde573Abs1 kalender2026 true (tagNr 2026 11 2) (tagNr 2026 11 20) =
-      .offen (tagNr 2026 11 15) (tagNr 2026 11 16) ∧
+    raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 11 14) = .am (tagNr 2026 11 30) ∧
+    raeumungsfristEndeNach573Abs2 .zpo126 kalender2026 (tagNr 2026 11 14) = .am (tagNr 2026 11 30) ∧
+    raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 11 15) = .am (tagNr 2026 11 30) ∧
+    raeumungsfristEndeNach573Abs2 .zpo126 kalender2026 (tagNr 2026 11 15) = .am (tagNr 2026 11 30) ∧
+    raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 3 20) = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    raeumungsfristEndeNach573Abs2 .zpo126 kalender2026 (tagNr 2026 3 20) = .am (tagNr 2026 4 7) ∧
+    raeumungsfristEnde573Abs1 kalender2026 true (tagNr 2026 11 2) (tagNr 2026 11 20) = .am (tagNr 2026 11 16) ∧
     raeumungsfristEnde573Abs1 kalender2026 false (tagNr 2026 11 2) (tagNr 2026 11 20) = .am (tagNr 2026 12 4) ∧
-    raeumungsfristEnde573Abs1 kalender2026 true (tagNr 2026 12 11) (tagNr 2026 12 20) = .offen (tagNr 2026 12 24) (tagNr 2026 12 28) := by decide
+    raeumungsfristEnde573Abs1 kalender2026 true (tagNr 2026 12 11) (tagNr 2026 12 20) = .offen (tagNr 2026 12 24) (tagNr 2026 12 28) ∧
+    raeumungsfristEndeNach573Abs2 .zivilrecht (kalender2026Mit .nein) (tagNr 2026 3 20) = .am (tagNr 2026 4 3) ∧
+    raeumungsfristEnde573Abs2 (kalender2026Mit .nein) (tagNr 2026 3 20) = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    raeumungsfristEnde573Abs1 (kalender2026Mit .nein) false (tagNr 2026 3 2) (tagNr 2026 3 20) = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    exekutionBewilligbar573 true (raeumungsfristEnde573Abs2 (kalender2026Mit .nein) (tagNr 2026 3 20)) (tagNr 2026 4 4) = .offen := by decide
 
-/-- § 573 Abs 3: Die Exekution kann bewilligt werden, sobald die Frist verstrichen ist; Frist bis 13. 7. 2026: am 14. 7. `besteht`, am 13. 7. und davor `ausgeschlossen`; ohne Rechtskraft nichts. Bei offenem Fristende (28. bis 30. 11. 2026, siehe `raeumungsfrist573_enden`) ist die Bewilligung am 28. 11. `ausgeschlossen` (in jedem Rahmen noch nicht verstrichen), am 29. und 30. 11. `offen`, am 1. 12. `besteht`. -/
+/-- § 573 Abs 3: Die Exekution kann bewilligt werden, sobald die Frist verstrichen ist; Frist bis 13. 7. 2026: am 14. 7. `besteht`, am 13. 7. und davor `ausgeschlossen`; ohne Rechtskraft nichts. Rückt das Ende von Samstag, 28. 11., auf Montag, 30. 11. 2026 (siehe `raeumungsfrist573_enden`), ist die Bewilligung am 29. und 30. 11. noch `ausgeschlossen`, am 1. 12. `besteht`. Endet die Frist rechnerisch am Karfreitag, 3. 4. 2026, ist sie an diesem Tag `ausgeschlossen`, am 4. und 7. 4. `offen`, am 8. 4. `besteht`. -/
 theorem exekution573_beispiele :
     exekutionBewilligbar573 true (.am (tagNr 2026 7 13)) (tagNr 2026 7 14) = .besteht ∧
     exekutionBewilligbar573 true (.am (tagNr 2026 7 13)) (tagNr 2026 7 13) = .ausgeschlossen ∧
     exekutionBewilligbar573 true (.am (tagNr 2026 7 13)) (tagNr 2026 7 12) = .ausgeschlossen ∧
     exekutionBewilligbar573 false (.am (tagNr 2026 7 13)) (tagNr 2026 7 14) = .nichtGeregelt ∧
     exekutionBewilligbar573 false (.am (tagNr 2026 7 13)) (tagNr 2026 7 1) = .nichtGeregelt ∧
-    exekutionBewilligbar573 true (raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 11 14)) (tagNr 2026 11 28) = .ausgeschlossen ∧
-    exekutionBewilligbar573 true (raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 11 14)) (tagNr 2026 11 29) = .offen ∧
-    exekutionBewilligbar573 true (raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 11 14)) (tagNr 2026 11 30) = .offen ∧
+    exekutionBewilligbar573 true (raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 11 14)) (tagNr 2026 11 29) = .ausgeschlossen ∧
+    exekutionBewilligbar573 true (raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 11 14)) (tagNr 2026 11 30) = .ausgeschlossen ∧
     exekutionBewilligbar573 true (raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 11 14)) (tagNr 2026 12 1) = .besteht ∧
+    exekutionBewilligbar573 true (raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 3 20)) (tagNr 2026 4 3) = .ausgeschlossen ∧
+    exekutionBewilligbar573 true (raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 3 20)) (tagNr 2026 4 4) = .offen ∧
+    exekutionBewilligbar573 true (raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 3 20)) (tagNr 2026 4 7) = .offen ∧
+    exekutionBewilligbar573 true (raeumungsfristEnde573Abs2 kalender2026 (tagNr 2026 3 20)) (tagNr 2026 4 8) = .besteht ∧
     raeumungsfristGiltBeiVersaeumtenEinwendungen573 .nein = .besteht ∧
     raeumungsfristGiltBeiVersaeumtenEinwendungen573 .ja = .nichtGeregelt ∧
     raeumungsfristGiltBeiVersaeumtenEinwendungen573 .offen = .offen := by decide
@@ -335,7 +342,7 @@ theorem rechtsbehelf575_beispiele :
     rechtsbehelfGegenAuftrag575 false .rechtsmittel = .nichtGeregelt ∧
     rechtsbehelfGegenAuftrag575 false .einwendungen = .nichtGeregelt := by decide
 
-/-- § 575 Abs 3: Ist die Zeit der Räumung der 15. 1. 2026 (Donnerstag), endet die Sechsmonatsfrist am 15. 7. 2026 (Mittwoch). Ist die Vollstreckung erst ab 1. 3. 2026 möglich, beginnt die Frist nach der Rechtsprechung am 1. 3. und endet am 1. 9. 2026; nach dem Wortlaut am 15. 1. Fällt das Ende auf einen Samstag (Zeit der Räumung 11. 4. 2026, Ende 11. 10. 2026 ist ein Sonntag; 14. 3. 2026: Ende Sonntag, 14. 9. 2026 ist Montag), rückt es nur bei Sonn- und Feiertagen (§ 903 ABGB) oder auch bei Samstagen (§ 126 Abs 2 ZPO). Fällt das Ende auf den Samstag, 28. 3. 2026 nach Räumungszeit 28. 9. 2025 (Ende 28. 3. 2026), geht der Rahmen auseinander: Ende `offen` zwischen Samstag, 28. 3., und Montag, 30. 3. 2026. Fällt das Ende auf einen Sonntag (Zeit der Räumung 7. 12. 2025, Ende 7. 6. 2026), verschieben es beide Rahmen auf Montag, 8. 6., und der unverschobene bleibt am Sonntag: `offen` zwischen Sonntag, 7. 6., und Montag, 8. 6. 2026. -/
+/-- § 575 Abs 3: Ist die Zeit der Räumung der 15. 1. 2026 (Donnerstag), endet die Sechsmonatsfrist am Mittwoch, 15. 7. 2026. Ist die Vollstreckung erst ab 2. 3. 2026 möglich, beginnt die Frist nach der Rechtsprechung an diesem Tag und endet am Mittwoch, 2. 9. 2026; nach dem Wortlaut bleibt es beim 15. 7. Freier Endtag: Zeit der Räumung 28. 9. 2025, rechnerisches Ende am Samstag, 28. 3. 2026, rückt auf Montag, 30. 3.; 31. 8. 2025, Samstag, 28. 2., auf Montag, 2. 3. 2026; 7. 12. 2025, Sonntag, 7. 6., auf Montag, 8. 6. 2026. Karfreitag: Zeit der Räumung 3. 10. 2025, Ende `offen` zwischen 3. 4. und 7. 4. 2026, auch wenn der Karfreitag nicht mehr als notifiziert gilt; gilt er als notifiziert, ist es der 7. 4. -/
 theorem sechsMonatsfrist575_beispiele :
     sechsMonatsfristEnde575 kalender2026 .wortlaut ⟨2026, 1, 15⟩ ⟨2026, 1, 1⟩ = .am (tagNr 2026 7 15) ∧
     sechsMonatsfristEnde575 kalender2026 .rechtsprechung ⟨2026, 1, 15⟩ ⟨2026, 1, 1⟩ = .am (tagNr 2026 7 15) ∧
@@ -344,9 +351,12 @@ theorem sechsMonatsfrist575_beispiele :
     fristbeginn575 .rechtsprechung ⟨2026, 1, 15⟩ ⟨2026, 3, 2⟩ = ⟨2026, 3, 2⟩ ∧
     fristbeginn575 .wortlaut ⟨2026, 1, 15⟩ ⟨2026, 3, 2⟩ = ⟨2026, 1, 15⟩ ∧
     fristbeginn575 .rechtsprechung ⟨2026, 1, 15⟩ ⟨2026, 1, 15⟩ = ⟨2026, 1, 15⟩ ∧
-    sechsMonatsfristEnde575 kalender2026 .wortlaut ⟨2025, 9, 28⟩ ⟨2025, 9, 1⟩ = .offen (tagNr 2026 3 28) (tagNr 2026 3 30) ∧
-    sechsMonatsfristEnde575 kalender2026 .wortlaut ⟨2025, 8, 31⟩ ⟨2025, 8, 1⟩ = .offen (tagNr 2026 2 28) (tagNr 2026 3 2) ∧
-    sechsMonatsfristEnde575 kalender2026 .wortlaut ⟨2025, 12, 7⟩ ⟨2025, 12, 1⟩ = .offen (tagNr 2026 6 7) (tagNr 2026 6 8) := by decide
+    sechsMonatsfristEnde575 kalender2026 .wortlaut ⟨2025, 9, 28⟩ ⟨2025, 9, 1⟩ = .am (tagNr 2026 3 30) ∧
+    sechsMonatsfristEnde575 kalender2026 .wortlaut ⟨2025, 8, 31⟩ ⟨2025, 8, 1⟩ = .am (tagNr 2026 3 2) ∧
+    sechsMonatsfristEnde575 kalender2026 .wortlaut ⟨2025, 12, 7⟩ ⟨2025, 12, 1⟩ = .am (tagNr 2026 6 8) ∧
+    sechsMonatsfristEnde575 kalender2026 .wortlaut ⟨2025, 10, 3⟩ ⟨2025, 10, 1⟩ = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    sechsMonatsfristEnde575 (kalender2026Mit .nein) .wortlaut ⟨2025, 10, 3⟩ ⟨2025, 10, 1⟩ = .offen (tagNr 2026 4 3) (tagNr 2026 4 7) ∧
+    sechsMonatsfristEnde575 (kalender2026Mit .ja) .wortlaut ⟨2025, 10, 3⟩ ⟨2025, 10, 1⟩ = .am (tagNr 2026 4 7) := by decide
 
 theorem titel575_beispiele :
     titelAusserKraft575 .kuendigungOderAuftragOhneRechtzeitigeEinwendungen (.am (tagNr 2026 7 15)) (some (tagNr 2026 7 15)) (tagNr 2026 8 1) = .nichtGeregelt ∧
@@ -356,9 +366,9 @@ theorem titel575_beispiele :
     titelAusserKraft575 .rechtskraeftigesUrteilUeberEinwendungen (.am (tagNr 2026 7 15)) none (tagNr 2026 7 16) = .besteht ∧
     titelAusserKraft575 .rechtskraeftigesUrteilUeberEinwendungen (.am (tagNr 2026 7 15)) (some (tagNr 2026 7 1)) (tagNr 2026 8 1) = .nichtGeregelt ∧
     titelAusserKraft575 .andererTitel (.am (tagNr 2026 7 15)) none (tagNr 2026 12 1) = .nichtGeregelt ∧
-    titelAusserKraft575 .kuendigungOderAuftragOhneRechtzeitigeEinwendungen (.offen (tagNr 2026 3 28) (tagNr 2026 3 30)) (some (tagNr 2026 3 29)) (tagNr 2026 8 1) = .offen ∧
-    titelAusserKraft575 .kuendigungOderAuftragOhneRechtzeitigeEinwendungen (.offen (tagNr 2026 3 28) (tagNr 2026 3 30)) (some (tagNr 2026 3 31)) (tagNr 2026 8 1) = .besteht ∧
-    titelAusserKraft575 .kuendigungOderAuftragOhneRechtzeitigeEinwendungen (.offen (tagNr 2026 3 28) (tagNr 2026 3 30)) (some (tagNr 2026 3 28)) (tagNr 2026 8 1) = .nichtGeregelt ∧
+    titelAusserKraft575 .kuendigungOderAuftragOhneRechtzeitigeEinwendungen (.offen (tagNr 2026 4 3) (tagNr 2026 4 7)) (some (tagNr 2026 4 4)) (tagNr 2026 8 1) = .offen ∧
+    titelAusserKraft575 .kuendigungOderAuftragOhneRechtzeitigeEinwendungen (.offen (tagNr 2026 4 3) (tagNr 2026 4 7)) (some (tagNr 2026 4 8)) (tagNr 2026 8 1) = .besteht ∧
+    titelAusserKraft575 .kuendigungOderAuftragOhneRechtzeitigeEinwendungen (.offen (tagNr 2026 4 3) (tagNr 2026 4 7)) (some (tagNr 2026 4 3)) (tagNr 2026 8 1) = .nichtGeregelt ∧
     rueckstellungspflichtNachAusserKrafttreten575 true .besteht = .besteht ∧
     rueckstellungspflichtNachAusserKrafttreten575 false .besteht = .nichtGeregelt ∧
     rueckstellungspflichtNachAusserKrafttreten575 true .nichtGeregelt = .nichtGeregelt ∧

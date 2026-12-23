@@ -32,7 +32,9 @@
         "AustrianLawLean/PStG/Anzeige.lean",
         "AustrianLawLean/TNG/Ruecktritt.lean",
         "AustrianLawLean/UVG/Hoehe.lean",
-        "AustrianLawLean/WaffG/Waffenverbot.lean"
+        "AustrianLawLean/WaffG/Waffenverbot.lean",
+        "AustrianLawLean/ZPO/Bestandverfahren568.lean",
+        "AustrianLawLean/ZPO/Raeumungsfrist573.lean"
       ],
       "notiz": "Europäisches Übereinkommen über die Berechnung von Fristen, BGBl. Nr. 254/1983; Art 5 zitiert"
     },
@@ -47,7 +49,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/Grundlagen/Fristende.lean",
-        "AustrianLawLean/PStG/Anzeige.lean"
+        "AustrianLawLean/PStG/Anzeige.lean",
+        "AustrianLawLean/ZPO/Urteilsinhalt404.lean"
       ],
       "notiz": "nur Abs 1 zitiert (Anwendungsbereich: Fristen des Zivil-, Handels- und Verwaltungsrechts, durch Gesetz festgesetzt; PStG: Verwaltungsrecht); Issue #181, Paket G"
     },
