@@ -1,10 +1,15 @@
 import AustrianLawLean.LiegTeilG.Abschreibung
 import AustrianLawLean.LiegTeilG.Aufforderung
+import AustrianLawLean.LiegTeilG.Anlagenverfahren
+import AustrianLawLean.LiegTeilG.Teilungsplan
+import AustrianLawLean.LiegTeilG.Einspruchsverfahren
+import AustrianLawLean.LiegTeilG.Grundkataster
+import AustrianLawLean.GBG.Rekursverfahren
 
 /-!
 # Fragen: Grundstücksteilung und Pfandrechte (LiegTeilG)
 
-Beispielfragen an `LiegTeilG/Abschreibung.lean` und `LiegTeilG/Aufforderung.lean`. Die Antworten gelten im Modell (siehe Dateikopf der
+Beispielfragen an `LiegTeilG/Abschreibung.lean`, `LiegTeilG/Aufforderung.lean`, `LiegTeilG/Anlagenverfahren.lean`, `LiegTeilG/Einspruchsverfahren.lean`, `LiegTeilG/Grundkataster.lean` und `LiegTeilG/Teilungsplan.lean`. Die Antworten gelten im Modell (siehe Dateikopf der
 Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -62,5 +67,33 @@ open Aufforderung in
 theorem frage_ersatz_verjaehrt :
     verjaehrt .offen (some ⟨2026, 12, 13⟩) ⟨2026, 6, 1⟩ ⟨2026, 5, 1⟩ false ⟨2029, 12, 14⟩ = .ja ∧
     verjaehrt .offen (some ⟨2026, 12, 13⟩) ⟨2026, 6, 1⟩ ⟨2026, 5, 1⟩ false ⟨2029, 12, 13⟩ = .nein := by decide
+
+/-! ## Straße und Plan -/
+
+open Anlagenverfahren Aufforderung Einspruchsverfahren Grundkataster AustrianLawLean.GBG.Rekursverfahren in
+/-- **Frage:** Die Gemeinde hat einen Streifen meines Grundes für eine neue Straße verwendet. Kann sie ihn im Grundbuch ohne meine Zustimmung abschreiben lassen?
+    **Antwort:** Für die Eintragung ja, im Modell (Stand 22. Dezember 2026; Annahme: die Straße ist wirklich gebaut und die Vermessungsbehörde hat das beurkundet): Im Sonderverfahren für Straßen-, Weg-, Eisenbahn- und
+    Wasserbauanlagen ist Ihre Zustimmung nicht nachzuweisen (§ 18 LiegTeilG, § 15, § 16). Sie sind aber nicht schutzlos:
+    1. **Einspruch:** innerhalb von 30 Tagen nach Zustellung des Beschlusses, wenn weder Einvernehmen über die Abtretung besteht noch enteignet wurde. Nur dieser Grund trägt den Einspruch (§ 20 Abs 1 LiegTeilG; OGH RS0127270).
+    2. **Rekurs:** gegen den Beschluss nach § 18, nach den Regeln des Grundbuchsgesetzes (§ 32 LiegTeilG), bei Zustellung im Inland binnen 30 Tagen (§ 123 GBG). Damit können Sie andere Fehler rügen als beim Einspruch.
+       Hat er Erfolg, wird der frühere Stand nur für das Grundstück mit Ihren Rechten wiederhergestellt.
+    3. **Ersatz:** Wurde der Antrag ohne Einvernehmen und ohne Enteignung gestellt und trifft den Antragsteller ein Verschulden, haftet er für Ihren Schaden (§ 20 Abs 2 LiegTeilG; ob es auch ohne Verschulden geht, ist offen).
+       Der Anspruch verjährt drei Jahre nach dem Tag, an dem Sie den Schaden kennen, frühestens ein Jahr nach Rechtskraft der Eintragung, ohne Kenntnis zehn Jahre nach dem Schaden.
+    Ob die Gemeinde den Grund überhaupt nehmen darf, regelt nicht dieses Gesetz. -/
+theorem frage_strasse_ohne_zustimmung :
+    sonderverfahrenAnwendbar ⟨2026, 12, 22⟩ (.verwendet .strasseWegEisenbahn) .ja = .ja ∧ nachweisNoetig ⟨2026, 12, 22⟩ .zustimmungEigentuemer = .nein ∧
+    einspruch20Traegt .fehlendesEinvernehmen = true ∧ rechtsmittelRegime ⟨2026, 12, 22⟩ .vomVermessungsamtBeurkundet = some .gbg122 ∧ rekursTage123 .inland = 30 ∧
+    haftet true false false .ja = .ja ∧ haftet true false false .nein = .offen := by decide
+
+open Teilungsplan in
+/-- **Frage:** Brauche ich für die Teilung meines Grundstücks im Grundbuch einen Plan vom Geometer?
+    **Antwort:** Einen Plan ja, aber nicht unbedingt vom Geometer: Ohne Plan geht es nicht (§ 1 Abs 1 LiegTeilG). Ihn darf ein Ingenieurkonsulent für Vermessungswesen (der Geometer), eine Vermessungsbehörde,
+    eine Agrarbehörde oder eine Dienststelle von Bund oder Land mit passend ausgebildetem Personal verfassen, die beiden letzten aber nur innerhalb ihres Wirkungsbereiches; andere Verfasser genügen nicht (VwGH 96/06/0155).
+    Außer bei Plänen der Vermessungsbehörde braucht es außerdem die Bescheinigung der Vermessungsbehörde nach § 39 Vermessungsgesetz, also Bundesrecht (VwGH Ro 2016/06/0015). Ob das Landesrecht die Teilung
+    bewilligt, ist eine eigene Frage, die hier nicht geprüft ist. Der Plan allein macht die Teilung also noch nicht möglich. -/
+theorem frage_plan_vom_geometer :
+    durchfuehrbarGrund ⟨2026, 12, 22⟩ none = .nein ∧ durchfuehrbarGrund ⟨2026, 12, 22⟩ (some .ingenieurkonsulent) = .offen ∧
+    durchfuehrbarGrund ⟨2026, 12, 22⟩ (some .vermessungsbehoerde) = .offen ∧ durchfuehrbarGrund ⟨2026, 12, 22⟩ (some (.agrarbehoerde false)) = .nein ∧
+    durchfuehrbarGrund ⟨2026, 12, 22⟩ (some (.agrarbehoerde true)) = .offen ∧ durchfuehrbarGrund ⟨2026, 12, 22⟩ (some .sonstige) = .nein := by decide
 
 end AustrianLawLean.Fragen.Grundstuecksteilung
