@@ -174,9 +174,17 @@ def rechnerischesEnde (zustellung : Datum) : Datum := Datum.plusTage zustellung 
     ist, regelt `einspruchRechtzeitigPost`): `ja`: rechtzeitig (beim Einspruch gegen die Aufforderung nach § 4 hemmt er dann die Abschreibung, § 9 Abs 1; beim Einspruch nach § 14 und § 20 ist die Abschreibung schon bewilligt, dort gibt es nichts zu hemmen); `nein`: verspätet, er ist von Amts wegen zurückzuweisen
     (§ 7 Abs 2); `offen`: hängt davon ab, ob der Karfreitag nach Art 5 des Fristenübereinkommens noch ein freier Tag ist (Wertung `karfreitag`).
     Erstreckung und Wiedereinsetzung gibt es nicht (§ 6 Abs 2 Satz 1 und 3): das Ergebnis `nein` steht dann fest.
+    Für eine Zustellung oder Erhebung vor dem 1. Jänner 2000 bleibt die Antwort `offen`: Die Tageszählung des Modells beginnt erst dort.
     @key 10001787/p7@NOR12023813/abs2 -/
 def einspruchRechtzeitig (karfreitag : Wertung) (zustellung erhoben : Datum) : Wertung :=
-  (Regel.zivilrecht.ende (argKalender karfreitag) (Datum.toTag (rechnerischesEnde zustellung))).rechtzeitig (Datum.toTag erhoben)
+  if Datum.lt zustellung ⟨2000, 1, 1⟩ = true ∨ Datum.lt erhoben ⟨2000, 1, 1⟩ = true then .offen
+  else (Regel.zivilrecht.ende (argKalender karfreitag) (Datum.toTag (rechnerischesEnde zustellung))).rechtzeitig (Datum.toTag erhoben)
+
+/-- **Grenze der Zählung:** Ab dem 1. Jänner 2000 wird gerechnet, davor bleibt die Antwort `offen`, auch wenn nur einer der beiden Tage
+    davor liegt. -/
+theorem einspruch_vor_2000_offen :
+    einspruchRechtzeitig .offen ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ = .ja ∧ einspruchRechtzeitig .offen ⟨1999, 12, 31⟩ ⟨2000, 1, 1⟩ = .offen ∧
+    einspruchRechtzeitig .offen ⟨2000, 1, 1⟩ ⟨1999, 12, 31⟩ = .offen := by decide
 
 /-- **Satz:** Das rechnerische Ende liegt genau 30 Tage nach der Zustellung (für jedes Datum). -/
 theorem rechnerischesEnde_tag (zustellung : Datum) :
@@ -270,11 +278,14 @@ theorem einspruch_post_lesarten :
     einspruchRechtzeitigPost .offen ⟨2026, 10, 13⟩ ⟨2026, 11, 13⟩ ⟨2026, 11, 14⟩ = .nein := by decide
 
 /-- **Satz:** Ein Einspruch am Tag der Zustellung oder davor (bis zum rechnerischen Ende) ist rechtzeitig: Für jede Zustellung und jeden Tag
-    `erhoben` mit `toTag erhoben ≤ toTag (rechnerischesEnde zustellung)` ist die Wirkung `ja`, bei jeder Wertung zum Karfreitag. Das
+    `erhoben` ab dem 1. Jänner 2000 mit `toTag erhoben ≤ toTag (rechnerischesEnde zustellung)` ist die Wirkung `ja`, bei jeder Wertung zum Karfreitag. Das
     Verschieben des Fristendes macht die Frist nie kürzer. -/
 theorem einspruch_vor_ende_rechtzeitig (w : Wertung) (zustellung erhoben : Datum)
-    (h : Datum.toTag erhoben ≤ Datum.toTag (rechnerischesEnde zustellung)) : einspruchRechtzeitig w zustellung erhoben = .ja := by
+    (h : Datum.toTag erhoben ≤ Datum.toTag (rechnerischesEnde zustellung))
+    (hz : Datum.lt zustellung ⟨2000, 1, 1⟩ = false) (he : Datum.lt erhoben ⟨2000, 1, 1⟩ = false) :
+    einspruchRechtzeitig w zustellung erhoben = .ja := by
   unfold einspruchRechtzeitig
+  simp only [hz, he, Bool.false_eq_true, or_self, ↓reduceIte]
   apply Fristende.rechtzeitig_ja_wenn_le_frueh
   exact Nat.le_trans h (Fristende.ende_frueh_nie_frueher Regel.zivilrecht (argKalender w) _)
 
@@ -291,6 +302,14 @@ def einspruch14Statthaft (behauptetFehlen : Bool) (zugestimmt : Wertung) : Wertu
 theorem einspruch14_ausgaenge :
     einspruch14Statthaft true .nein = .ja ∧ einspruch14Statthaft true .ja = .nein ∧ einspruch14Statthaft true .offen = .offen ∧
     einspruch14Statthaft false .nein = .nein ∧ einspruch14Statthaft false .offen = .nein := by decide
+
+/-- **Satz (§ 13 Abs 5 Z 3 und § 14 Abs 1 Satz 1 zusammen):** Dieselbe Zustimmung, die eine Last nach § 13 Abs 5 nicht als Belastung
+    gelten lässt (`Last.zugestimmt`), schließt den Einspruch ihres Berechtigten aus. -/
+theorem zustimmung_keine_belastung_kein_einspruch (l : Abschreibung.Last) (behauptetFehlen : Bool) (h : l.zugestimmt = true) :
+    l.giltAlsBelastung = false ∧ einspruch14Statthaft behauptetFehlen (Wertung.ofBool l.zugestimmt) = .nein := by
+  refine ⟨by simp [Abschreibung.Last.giltAlsBelastung, h], ?_⟩
+  rw [h]
+  cases behauptetFehlen <;> decide
 
 /-- Ein behaupteter Grund eines Einspruchs nach § 20 Abs 1 Satz 1. -/
 inductive Einspruchsgrund where
@@ -396,9 +415,19 @@ def verjaehrungRechnerischesEnde (kenntnis : Option Datum) (rechtskraft entstand
 def verjaehrungEnde (karfreitag : Wertung) (kenntnis : Option Datum) (rechtskraft entstanden : Datum) (verbrechen : Bool) : Fristende.Ende :=
   Regel.zivilrecht.ende (argKalender karfreitag) (verjaehrungRechnerischesEnde kenntnis rechtskraft entstanden verbrechen)
 
-/-- Ist der Anspruch am Tag `heute` verjährt? `ja` nach dem spätesten möglichen Ende, `nein` bis zum frühesten, dazwischen `offen` (Karfreitag). -/
+/-- Ist der Anspruch am Tag `heute` verjährt? `ja` nach dem spätesten möglichen Ende, `nein` bis zum frühesten, dazwischen `offen` (Karfreitag).
+    Liegt einer der genannten Tage vor dem 1. Jänner 2000, bleibt die Antwort `offen`: Die Tageszählung des Modells beginnt erst dort. -/
 def verjaehrt (karfreitag : Wertung) (kenntnis : Option Datum) (rechtskraft entstanden : Datum) (verbrechen : Bool) (heute : Datum) : Wertung :=
-  Wertung.nicht ((verjaehrungEnde karfreitag kenntnis rechtskraft entstanden verbrechen).rechtzeitig (Datum.toTag heute))
+  if ([rechtskraft, entstanden, heute] ++ kenntnis.toList).any (fun d => Datum.lt d ⟨2000, 1, 1⟩) then .offen
+  else Wertung.nicht ((verjaehrungEnde karfreitag kenntnis rechtskraft entstanden verbrechen).rechtzeitig (Datum.toTag heute))
+
+/-- **Grenze der Zählung:** Mit allen Tagen ab dem 1. Jänner 2000 wird gerechnet; liegt irgendeiner davor, bleibt die Antwort `offen`. -/
+theorem verjaehrt_vor_2000_offen :
+    verjaehrt .offen (some ⟨2000, 1, 1⟩) ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ false ⟨2000, 1, 1⟩ = .nein ∧
+    verjaehrt .offen (some ⟨1999, 12, 31⟩) ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ false ⟨2000, 1, 1⟩ = .offen ∧
+    verjaehrt .offen none ⟨1999, 12, 31⟩ ⟨2000, 1, 1⟩ false ⟨2000, 1, 1⟩ = .offen ∧
+    verjaehrt .offen none ⟨2000, 1, 1⟩ ⟨1999, 12, 31⟩ false ⟨2000, 1, 1⟩ = .offen ∧
+    verjaehrt .offen none ⟨2000, 1, 1⟩ ⟨2000, 1, 1⟩ false ⟨1999, 12, 31⟩ = .offen := by decide +kernel
 
 /-- **Satz (§ 20 Abs 2 Satz 2, „keinesfalls aber vor einem Jahr nach Rechtskraft“):** Ist der Schaden bekannt und kein Verbrechen, endet die
     Frist (rechnerisch) nie vor dem Tag, der ein Jahr nach der Rechtskraft liegt; für jede Eingabe. -/

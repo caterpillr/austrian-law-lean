@@ -325,9 +325,11 @@ def spaetesterAntragSuche (ende : Datum) : Nat → Nat → Nat
 def antragSpaetEnde (ende : Datum) : Fristende.Ende :=
   Fristende.Fristfunktion.rueckwaerts.ende (Fristende.argKalender .offen) (spaetesterAntragSuche ende 400 ende.toTag)
 
-/-- Wie `antragRechtzeitig`, mit beiden Lesarten zum letzten Tag: `ja` bis zum vorangehenden Werktag, `offen` zwischen ihm und einem Sonntag oder Feiertag am Ende, `nein` danach; zu früh (mehr als ein Jahr vor dem Ende) ist `nein`. -/
+/-- Wie `antragRechtzeitig`, mit beiden Lesarten zum letzten Tag: `ja` bis zum vorangehenden Werktag, `offen` zwischen ihm und einem Sonntag oder Feiertag am Ende, `nein` danach; zu früh (mehr als ein Jahr vor dem Ende) ist `nein`.
+    Endet die Eintragung vor dem 1. Jänner 2001 (dann kann der Antrag vor dem 1. Jänner 2000 liegen), bleibt die Antwort `offen`: Die Tageszählung des Modells beginnt erst 2000. -/
 def antragRechtzeitigW (ende antrag : Datum) : Wertung :=
-  if Datum.le ende (Datum.plusJahre antrag 1) then (antragSpaetEnde ende).rechtzeitig antrag.toTag else .nein
+  if Datum.lt ende ⟨2001, 1, 1⟩ then .offen
+  else if Datum.le ende (Datum.plusJahre antrag 1) then (antragSpaetEnde ende).rechtzeitig antrag.toTag else .nein
 
 /-- **Samstag am letzten Tag des Fensters** (§ 13 Abs 2): Endet die Eintragung am 15. 6. 2031, ist der letzte Tag rechnerisch Samstag, 15. 3. 2031; beide Lesarten lassen ihn auf dem Samstag (Annahme 8 in `Grundlagen.Fristende`). Antrag am 14. und 15. 3. `ja`,
     am Sonntag, 16., und Montag, 17. 3. `nein` (der nächste Werktag ist keine Lesart); zu früh (14. 6. 2030) `nein`. Ein Ende, dessen letzter Tag ein Werktag ist (15. 6. 2032: Dienstag, 15. 3. 2032 ist Montag), rückt nicht. Ein Sonntag am letzten Tag (Ende 15. 6. 2026, letzter Tag Sonntag, 15. 3. 2026): Antrag am Samstag, 14. 3. `ja`
@@ -339,6 +341,12 @@ theorem fenster_freier_tag :
     antragRechtzeitigW ⟨2032, 6, 15⟩ ⟨2032, 3, 15⟩ = .ja ∧ antragRechtzeitigW ⟨2032, 6, 15⟩ ⟨2032, 3, 16⟩ = .nein ∧
     antragRechtzeitigW ⟨2026, 6, 15⟩ ⟨2026, 3, 14⟩ = .ja ∧ antragRechtzeitigW ⟨2026, 6, 15⟩ ⟨2026, 3, 15⟩ = .offen ∧
     antragRechtzeitigW ⟨2026, 6, 15⟩ ⟨2026, 3, 16⟩ = .nein := by
+  decide +kernel
+
+/-- **Grenze der Zählung:** Ein Ende am 31. 12. 2000 bleibt `offen`, ein Ende ab dem 1. 1. 2001 wird gerechnet. -/
+theorem fenster_vor_2001_offen :
+    antragRechtzeitigW ⟨2000, 12, 31⟩ ⟨2000, 3, 1⟩ = .offen ∧ antragRechtzeitigW ⟨2001, 1, 1⟩ ⟨2000, 1, 1⟩ = .ja ∧
+    antragRechtzeitigW ⟨2001, 1, 1⟩ ⟨1999, 12, 31⟩ = .nein := by
   decide +kernel
 
 /-- **Fristen im Beispiel:** Eintragung am 14. 12. 2026 endet am 14. 12. 2031; eingetragen am 29. 2. 2024 endet die Frist am

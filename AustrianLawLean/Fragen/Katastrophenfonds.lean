@@ -16,26 +16,28 @@ namespace AustrianLawLean.Fragen.Katastrophenfonds
 open KatFG.Einsatzkraefte in
 /-- **Frage:** Ein Arbeitnehmer eines privaten Betriebs ist als Mitglied einer anerkannten Einsatzorganisation bei einem Hochwasser mit mehr als 100 Personen im Einsatz, die Schadenslage dauert zehn Stunden, er selbst
     war neun Stunden durchgehend im Einsatz. Kann das Land für diesen Tag vom Katastrophenfonds 200 Euro bekommen, wenn es dem Betrieb das Entgelt abgilt?
-    **Antwort:** Ja, nach § 3 Z 3 lit b KatFG betragen die Fondsmittel pauschal 200 Euro je Dienstnehmer und Tag, wenn der Dienstnehmer bei einem Großschadensereignis zumindest acht Stunden durchgehend eingesetzt war. Das setzt ein Schadensereignis ab 1. September 2019 (§ 7 Abs 2i) und
-    voraus, dass „mehr als 100 Personen insgesamt notwendig im Einsatz“ im Sinn des Gesetzes zutrifft. Was das Land dem Betrieb tatsächlich zahlt, regelt das Gesetz nicht. -/
+    **Antwort:** Ja, nach § 3 Z 3 lit b KatFG betragen die Fondsmittel pauschal 200 Euro je Dienstnehmer und Tag, wenn der Dienstnehmer bei einem Großschadensereignis zumindest acht Stunden durchgehend eingesetzt war. Das setzt voraus, dass das Schadensereignis ab dem 1. September 2019 liegt (§ 7 Abs 2i) und dass „mehr als 100 Personen insgesamt notwendig im Einsatz“ im Sinn des Gesetzes zutrifft. Was das Land dem Betrieb tatsächlich zahlt, regelt das Gesetz nicht. -/
 theorem frage_entgeltfortzahlung_hochwasser :
     zuschussCent [{ art := .grossschadensereignis, lage := ⟨600, 150⟩, eigeneDauerMinuten := 540, anerkannteOrganisation := true,
-                    dienstgeber := .privat }] = 20000 ∧
-    zuschussfaehigAm ⟨2019, 8, 31⟩ beispielTag = none ∧ zuschussfaehigAm ⟨2019, 9, 1⟩ beispielTag = some true := by decide
+                    dienstgeber := .privat, ereignis := ⟨2026, 6, 1⟩ }] = some 20000 ∧
+    zuschussfaehigAm { beispielTag with ereignis := ⟨2019, 8, 31⟩ } = none ∧
+    zuschussfaehigAm { beispielTag with ereignis := ⟨2019, 9, 1⟩ } = some true := by decide
 
 open KatFG.Einsatzkraefte in
 /-- **Frage:** Dieselbe Lage, aber der Dienstnehmer arbeitet bei einer Gemeinde. Gibt es dann Fondsmittel für die Entgeltfortzahlung?
     **Antwort:** Nein, nach § 3 Z 3 lit b KatFG sind Abgeltungen an Dienstgeber, die Gebietskörperschaften sind, ausgenommen (ebenso Unternehmen im überwiegenden Eigentum von Gebietskörperschaften). -/
 theorem frage_gemeinde_als_dienstgeber :
     zuschussCent [{ art := .grossschadensereignis, lage := ⟨600, 150⟩, eigeneDauerMinuten := 540, anerkannteOrganisation := true,
-                    dienstgeber := .gebietskoerperschaft }] = 0 := by decide
+                    dienstgeber := .gebietskoerperschaft, ereignis := ⟨2026, 6, 1⟩ }] = some 0 := by decide
 
 open KatFG.Einsatzkraefte in
 /-- **Frage:** Ein Bergretter war sieben Stunden und 59 Minuten durchgehend im Einsatz. Gibt es 200 Euro Pauschale?
-    **Antwort:** Nein (bei anerkannter Einsatzorganisation und privatem Dienstgeber), § 3 Z 3 lit b KatFG verlangt „zumindest acht Stunden durchgehend“; 479 Minuten sind zu wenig, 480 Minuten genügen (`grenze_acht_stunden`). -/
+    **Antwort:** Nein (bei anerkannter Einsatzorganisation, privatem Dienstgeber und Ereignis ab dem 1. September 2019), § 3 Z 3 lit b KatFG verlangt „zumindest acht Stunden durchgehend“; 479 Minuten sind zu wenig, 480 Minuten genügen (`grenze_acht_stunden`). -/
 theorem frage_bergrettung_knapp :
-    zuschussCent [{ art := .bergrettung, lage := ⟨0, 0⟩, eigeneDauerMinuten := 479, anerkannteOrganisation := true, dienstgeber := .privat }] = 0 ∧
-    zuschussCent [{ art := .bergrettung, lage := ⟨0, 0⟩, eigeneDauerMinuten := 480, anerkannteOrganisation := true, dienstgeber := .privat }] = 20000 := by decide
+    zuschussCent [{ art := .bergrettung, lage := ⟨0, 0⟩, eigeneDauerMinuten := 479, anerkannteOrganisation := true, dienstgeber := .privat,
+                    ereignis := ⟨2026, 6, 1⟩ }] = some 0 ∧
+    zuschussCent [{ art := .bergrettung, lage := ⟨0, 0⟩, eigeneDauerMinuten := 480, anerkannteOrganisation := true, dienstgeber := .privat,
+                    ereignis := ⟨2026, 6, 1⟩ }] = some 20000 := by decide
 
 open KatFG.Verteilung in
 /-- **Frage:** Ein Landwirt hat durch Hagel Schäden an seinen Kulturen, die Hagelversicherung wäre möglich gewesen. Kann das Land für ihn eine Beihilfe aus dem Katastrophenfonds geltend machen?

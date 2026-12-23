@@ -64,6 +64,28 @@ Zum allgemeinen Maßstab der Konsumtion (**nicht** zum DMSG): VwGH RS zu Ro 2025
 bejahen, wenn durch zwei Übertretungen dasselbe Rechtsgut verletzt wird und das eine Delikt das andere zwingend
 nach sich zieht«. Ob das hier zutrifft, entscheidet das Modell nicht.
 
+Zur früheren Fassung der Verjährungsregel (§ 37 Abs 7, `NOR40152005`) auch bei den Landesverwaltungsgerichten gesucht
+(23. Dezember 2026): `ris.py judikatur "DMSG §37" --gericht Lvwg` (8 Treffer) und zusätzlich `--suchworte "Bundesdenkmalamt
+Kenntnis Verfolgungsverjährung ausgeforscht" --entscheidungstexte` (3 Treffer: Burgenland, Niederösterreich, Kärnten;
+die Kärntner Entscheidung wurde nicht gelesen).
+LVwG Niederösterreich, LVwG-S-2897/001-2019, 16. 9. 2020,
+`ECLI:AT:LVWGNI:2020:LVwG.S.2897.001.2019`: »Demnach beginnt die Verjährungsfrist gemäß § 31 Abs. 2 VStG (gemeint: § 31 Abs. 1 VStG idgF, siehe dazu im nachfolgenden Absatz) erst ab dem Zeitpunkt, zu dem das Bundesdenkmalamt von den unerlaubt vorgenommenen Handlungen oder Unterlassungen Kenntnis erlangt hat und die schuldtragende Person ausgeforscht ist.«
+Zur unterbliebenen Anpassung an BGBl. I Nr. 33/2013 sagt das Gericht in derselben Entscheidung,
+`ECLI:AT:LVWGNI:2020:LVwG.S.2897.001.2019`, sie »beruht offenkundig auf einem Versehen«.
+Das LVwG Burgenland (E 161/10/2022.001/010, 3. 3. 2022, `ECLI:AT:LVWGBU:2022:E.161.10.2022.001.010`) rechnet die
+Jahresfrist ab dem Ende des angelasteten Tatzeitraums, ohne § 37 Abs 7 zu erörtern.
+
+## Spannungen
+
+### Frühere Fassung: Hinausschieben auch der Verfolgungsverjährung
+**Art:** Novelle
+
+**Wortlaut:** § 37 Abs 7 DMSG in der bis 31. August 2024 geltenden Fassung: „Die Verjährungsfrist gemäß § 31 Abs. 2 VStG beginnt bei den in den Abs. 2 bis 4 aufgezählten Delikten erst ab dem Zeitpunkt“ (`NOR40152005`)
+
+**Rechtsprechung:** LVwG Niederösterreich, LVwG-S-2897/001-2019, 16. 9. 2020, `ECLI:AT:LVWGNI:2020:LVwG.S.2897.001.2019`: »Demnach beginnt die Verjährungsfrist gemäß § 31 Abs. 2 VStG (gemeint: § 31 Abs. 1 VStG idgF, siehe dazu im nachfolgenden Absatz)«
+
+**Modell:** Für Taten, die vor dem 1. September 2024 beendet wurden, gibt `verjaehrungAbs9` keine Antwort (`altfallNichtModelliert`): weder die Lesart nach dem Wortlaut noch die des Gerichts wird gerechnet.
+
 ## Befunde
 
 Annahme: Beträge in Cent (Euro mal 100); Tagessätze sind eigene Einheit. Die Höhe der tatsächlichen Strafe
@@ -294,8 +316,9 @@ inductive Verjaehrung where
   /-- Straferkenntnis nach dem rechnerischen Ende der fünf Jahre, aber nicht nach dem Ende mit nicht eingerechneten
       Zeiten und Verschiebung, und keine Frist des § 31 VStG abgelaufen (Lesart, siehe Kopf). -/
   | offen
-  /-- Tat vor dem 1. September 2024 beendet: Die frühere Fassung (§ 37 Abs 7, `NOR40152005`) schob nur die Frist
-      des § 31 Abs 2 VStG hinaus, und welche Fassung nach § 1 Abs 2 VStG gilt, ist nicht modelliert. -/
+  /-- Tat vor dem 1. September 2024 beendet. § 42 Abs 2 DMSG (`NOR40261049`): „§ 37 samt Überschrift, § 38, § 39 Abs. 2, § 40 samt Überschrift, § 41 samt Überschrift sowie § 43 samt Überschrift in der Fassung des Bundesgesetzes BGBl. I Nr. 41/2024 treten mit 1. September 2024 in Kraft.“
+      Die frühere Fassung (§ 37 Abs 7, `NOR40152005`) nennt nur § 31 Abs 2 VStG; LVwG Niederösterreich wendet sie auch auf
+      Abs 1 an (siehe Spannungen), und welche Fassung nach § 1 Abs 2 VStG gilt, ist nicht modelliert. -/
   | altfallNichtModelliert
   deriving DecidableEq, Repr
 
@@ -305,8 +328,8 @@ inductive Verjaehrung where
 def beginnAbs9 (beendet : Datum) (kenntnisBda ausgeforscht : Option Datum) : Option Datum :=
   match kenntnisBda, ausgeforscht with
   | some k, some a =>
-    let spaeter := if k.toTag ≤ a.toTag then a else k
-    some (if spaeter.toTag ≤ beendet.toTag then beendet else spaeter)
+    let spaeter := if Grundlagen.Datum.le k a then a else k
+    some (if Grundlagen.Datum.le spaeter beendet then beendet else spaeter)
   | _, _ => none
 
 /-- § 37 Abs 9, letzter Halbsatz: rechnerisches Ende der fünf Jahre nach Beendigung der Tat. -/
@@ -325,11 +348,13 @@ def vstgAbgelaufen (k : Kalender) (beendet beginn : Datum) (nichtEingerechnet : 
 /-- § 37 Abs 9 DMSG mit § 31 Abs 1 und 2 VStG: Ist die Bestrafung am Tag `erlassen` (Straferkenntnis) noch
     zulässig? `beendet` ist der Tag der Beendigung der Tat, `handlungen` sind die Tage der Verfolgungshandlungen,
     `gehemmtVorBeginn` und `gehemmtAbBeginn` die nach § 31 Abs 2 VStG nicht eingerechneten Tage vor bzw. ab dem Beginn nach Abs 9 (laufen die Fristen noch nicht, sind alle „vor Beginn“), `k` der Kalender der Verschiebung. `none`: Abs 9 gilt
-    nicht (Zerstörung nach Abs 1). -/
+    nicht (Zerstörung nach Abs 1) oder die Eingabe ist unmöglich (ein Straferkenntnis vor der Beendigung der Tat; bei
+    Taten vor dem 1. September 2024 wird das nicht geprüft). -/
 def verjaehrungAbs9 (k : Kalender) (d : Delikt) (beendet : Datum) (kenntnisBda ausgeforscht : Option Datum)
     (gehemmtVorBeginn gehemmtAbBeginn : Nat) (handlungen : List Tag) (erlassen : Tag) : Option Verjaehrung :=
   if d = .zerstoerung then none
   else if beendet.toTag < (⟨2024, 9, 1⟩ : Datum).toTag then some .altfallNichtModelliert
+  else if erlassen < beendet.toTag then none
   else
     let ende := hoechstfristEnde beendet
     if verschiebe k maxVerschiebung (ende + gehemmtVorBeginn + gehemmtAbBeginn) < erlassen then
@@ -340,31 +365,35 @@ def verjaehrungAbs9 (k : Kalender) (d : Delikt) (beendet : Datum) (kenntnisBda a
       | some v => some v
       | none => if ende < erlassen then some .offen else some .nichtVerjaehrt
 
-/-- Befund (§ 37 Abs 9): Die Verlängerung des Beginns gilt nur für die Delikte der Abs 2 bis 5; für die
-    Zerstörung (Abs 1) sagt die Funktion nichts. -/
+/-- Befund (§ 37 Abs 9): Die Funktion antwortet genau dann nicht, wenn es um die Zerstörung (Abs 1) geht oder das
+    Straferkenntnis vor der Beendigung einer Tat läge, die ab dem 1. September 2024 beendet wurde. -/
 theorem abs9_nicht_fuer_zerstoerung (k : Kalender) (d : Delikt) (b : Datum) (kb a : Option Datum) (m n : Nat)
-    (hs : List Tag) (e : Tag) : verjaehrungAbs9 k d b kb a m n hs e = none ↔ d = .zerstoerung := by
+    (hs : List Tag) (e : Tag) : verjaehrungAbs9 k d b kb a m n hs e = none ↔
+      d = .zerstoerung ∨ (¬ b.toTag < (⟨2024, 9, 1⟩ : Datum).toTag ∧ e < b.toTag) := by
   unfold verjaehrungAbs9
   by_cases h : d = .zerstoerung
   · simp [h]
-  · simp only [h, ite_false]
-    split
-    · simp
-    · split
-      · simp
-      · split
+  · simp only [h, ite_false, false_or]
+    by_cases halt : b.toTag < (⟨2024, 9, 1⟩ : Datum).toTag
+    · simp [halt]
+    · by_cases he : e < b.toTag
+      · simp [halt, he]
+      · simp only [halt, he, ite_false, and_false, iff_false]
+        split
         · simp
-        · split <;> simp
+        · split
+          · simp
+          · split <;> simp
 
 /-- Befund (§ 37 Abs 9 letzter Halbsatz): Nach dem spätesten in Betracht kommenden Ende (fünf Jahre,
     nicht eingerechnete Zeiten, dann Verschiebung) ist die Höchstfrist abgelaufen, gleichgültig wann das Bundesdenkmalamt Kenntnis
     erlangt hat und welche Verfolgungshandlungen es gab. -/
 theorem hoechstfrist_endgueltig (k : Kalender) (d : Delikt) (hd : d ≠ .zerstoerung) (b : Datum)
     (kb a : Option Datum) (m n : Nat) (hs : List Tag) (e : Tag)
-    (hneu : ¬ b.toTag < (⟨2024, 9, 1⟩ : Datum).toTag)
+    (hneu : ¬ b.toTag < (⟨2024, 9, 1⟩ : Datum).toTag) (he : ¬ e < b.toTag)
     (h1 : verschiebe k maxVerschiebung (hoechstfristEnde b + m + n) < e) :
     verjaehrungAbs9 k d b kb a m n hs e = some .hoechstfristAbgelaufen := by
-  simp [verjaehrungAbs9, hd, hneu, h1]
+  simp [verjaehrungAbs9, hd, hneu, he, h1]
 
 /-- Befund: Ist die Höchstfrist an einem Tag abgelaufen, dann auch an jedem späteren. -/
 theorem hoechstfrist_bleibt (k : Kalender) (d : Delikt) (b : Datum) (kb a : Option Datum) (m n : Nat)
@@ -373,11 +402,13 @@ theorem hoechstfrist_bleibt (k : Kalender) (d : Delikt) (b : Datum) (kb a : Opti
     verjaehrungAbs9 k d b kb a m n hs e' = some .hoechstfristAbgelaufen := by
   have hd : d ≠ .zerstoerung := fun hz => by simp [verjaehrungAbs9, hz] at h
   have hneu : ¬ b.toTag < (⟨2024, 9, 1⟩ : Datum).toTag := fun hz => by simp [verjaehrungAbs9, hd, hz] at h
+  have he : ¬ e < b.toTag := fun hz => by simp [verjaehrungAbs9, hd, hneu, hz] at h
+  have he' : ¬ e' < b.toTag := fun hz => he (Nat.lt_of_le_of_lt hle hz)
   have hb : verschiebe k maxVerschiebung (hoechstfristEnde b + m + n) < e := by
     by_cases hc : verschiebe k maxVerschiebung (hoechstfristEnde b + m + n) < e
     · exact hc
     · exfalso
-      simp only [verjaehrungAbs9, hd, hneu, hc, ite_false] at h
+      simp only [verjaehrungAbs9, hd, hneu, he, hc, ite_false] at h
       split at h
       · rename_i v hv
         obtain ⟨bg, _, hbg⟩ := Option.bind_eq_some_iff.mp hv
@@ -387,7 +418,7 @@ theorem hoechstfrist_bleibt (k : Kalender) (d : Delikt) (b : Datum) (kb a : Opti
         · simp_all
         · split at hbg <;> simp_all
       · split at h <;> simp at h
-  exact hoechstfrist_endgueltig k d hd b kb a m n hs e' hneu (Nat.lt_of_lt_of_le hb hle)
+  exact hoechstfrist_endgueltig k d hd b kb a m n hs e' hneu he' (Nat.lt_of_lt_of_le hb hle)
 
 /-- Befund (§ 37 Abs 9): Solange das Bundesdenkmalamt keine Kenntnis hat oder die schuldtragende Person nicht
     ausgeforscht ist, gibt es weder Verfolgungs- noch Strafbarkeitsverjährung; es bleibt die Höchstfrist. -/
@@ -408,7 +439,9 @@ theorem ohne_kenntnis_nur_hoechstfrist (k : Kalender) (d : Delikt) (b : Datum) (
     · simp
     · split
       · simp
-      · split <;> simp
+      · split
+        · simp
+        · split <;> simp
 
 /-- Befund (§ 37 Abs 9 gegen § 31 VStG allein), an einem Beispiel: Veränderung beendet am 1. Juni 2025, Kenntnis
     des Bundesdenkmalamtes am 1. März 2028, Person ausgeforscht am 1. März 2029, Verfolgungshandlung am 15. März
@@ -456,6 +489,36 @@ theorem abs9_dreijahresfrist :
 theorem abs9_altfall_grenze :
     let f := fun b => verjaehrungAbs9 kalender2026 .veraenderung b none none 0 0 [] (tagNr 2026 6 1)
     f ⟨2024, 8, 31⟩ = some .altfallNichtModelliert ∧ f ⟨2024, 9, 1⟩ = some .nichtVerjaehrt := by
+  decide
+
+/-- Beginn nach Abs 9 ist der spätere der beiden Tage, auch wenn die Kenntnis nach der Ausforschung liegt: Beendigung
+    am 1. Juni 2025, ausgeforscht am 1. März 2028, Kenntnis am 1. März 2029; die Jahresfrist endet am Freitag, 1. März
+    2030. Eine Verfolgungshandlung an diesem letzten Tag oder am Tag der Beendigung wahrt sie, eine am Tag danach oder vor
+    der Beendigung nicht (geprüft wird am 4. März 2030). -/
+theorem abs9_beginn_und_handlung :
+    let f := fun h => verjaehrungAbs9 kalender2026 .metallsuchgeraetAufGeschuetztemGrund ⟨2025, 6, 1⟩
+      (some ⟨2029, 3, 1⟩) (some ⟨2028, 3, 1⟩) 0 0 [h] (tagNr 2030 3 4)
+    f (tagNr 2030 3 1) = some .nichtVerjaehrt ∧ f (tagNr 2030 3 2) = some .verfolgungsverjaehrt ∧
+    f (tagNr 2025 5 31) = some .verfolgungsverjaehrt ∧ f (tagNr 2025 6 1) = some .nichtVerjaehrt := by
+  decide
+
+/-- Grenze der unmöglichen Eingabe: Ein Straferkenntnis am Tag vor der Beendigung der Tat gibt keine Antwort, eines am
+    Tag der Beendigung schon. -/
+theorem abs9_vor_beendigung :
+    let f := fun e => verjaehrungAbs9 kalender2026 .veraenderung ⟨2025, 6, 1⟩ none none 0 0 [] e
+    f (tagNr 2025 5 31) = none ∧ f (tagNr 2025 6 1) = some .nichtVerjaehrt := by
+  decide
+
+/-- Die Fristen des § 31 VStG nach Abs 9 rücken von einem freien Tag auf den nächsten Werktag: Die Jahresfrist ab dem
+    2. März 2029 endet am Samstag, 2. März 2030, also am Montag, 4. März; die drei Jahre ab dem 6. März 2029 enden am
+    Samstag, 6. März 2032, also am Montag, 8. März (Beendigung am 1. Jänner 2028, damit die fünf Jahre nicht früher
+    ablaufen). -/
+theorem abs9_freie_tage :
+    let f := fun b hs e => verjaehrungAbs9 kalender2026 .veraenderung ⟨2028, 1, 1⟩ (some b) (some b) 0 0 hs e
+    f ⟨2029, 3, 2⟩ [] (tagNr 2030 3 4) = some .nichtVerjaehrt ∧
+    f ⟨2029, 3, 2⟩ [] (tagNr 2030 3 5) = some .verfolgungsverjaehrt ∧
+    f ⟨2029, 3, 6⟩ [tagNr 2029 4 2] (tagNr 2032 3 8) = some .nichtVerjaehrt ∧
+    f ⟨2029, 3, 6⟩ [tagNr 2029 4 2] (tagNr 2032 3 9) = some .strafbarkeitsverjaehrt := by
   decide
 
 /-! ### Zusammentreffen der Verbote des § 10 -/

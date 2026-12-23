@@ -25,7 +25,8 @@ des Landes an den Dienstgeber.
 ## Modellannahmen
 
 * Beträge in Cent; die Pauschale von 200 Euro sind 20 000 Cent.
-* Ein `Einsatztag` ist ein Dienstnehmer an einem Tag. Wer mehrere Tage im Einsatz war, erscheint mehrfach.
+* Ein `Einsatztag` ist ein Dienstnehmer an einem Tag. Wer mehrere Tage im Einsatz war, erscheint mehrfach. Jeder Einsatztag nennt
+  den Tag des Schadensereignisses (Pflichtfeld, § 7 Abs 2i).
 * Die ‚anerkannte Einsatzorganisation‘ (§ 3 Z 3 lit b: „anerkannten Einsatzorganisation“) ist eine Tatsache, die sich aus anderen Vorschriften ergibt (Landesrecht, Verträge); sie ist ein Pflichtfeld, kein Standardwert. Ebenso ‚notwendig im Einsatz‘: die Zahl der notwendig im Einsatz befindlichen Personen kommt als Eingabe.
 
 ## Lesarten
@@ -37,7 +38,7 @@ des Landes an den Dienstgeber.
 
 ## Befunde
 
-* **Die Pauschale ist je Einsatztag fix und nie mehr als 200 Euro (`zuschuss_le`, `zuschuss_append`):** Der Zuschuss für eine Liste von Einsatztagen ist 20 000 Cent mal die Zahl der zuschussfähigen Tage; Tage verschiedener Einsätze addieren sich.
+* **Die Pauschale ist je Einsatztag fix und nie mehr als 200 Euro (`zuschuss_le`, `zuschuss_append`):** Der Zuschuss für eine Liste von Einsatztagen ist 20 000 Cent mal die Zahl der zuschussfähigen Tage; Tage verschiedener Einsätze addieren sich. Nennt ein Eintrag ein Schadensereignis vor dem 1. September 2019, gibt es keinen Betrag (`zuschuss_vor_2019_kein_betrag`).
 * **Genau acht Stunden und mehr als 100 Personen (`grenze_acht_stunden`, `grenze_hundert_personen`):** 480 Minuten reichen, 479 nicht; 101 Personen reichen, 100 nicht.
 * **Ein Dienstgeber, der selbst Gebietskörperschaft ist, löst keinen Zuschuss aus (`oeffentlicher_dienstgeber_kein_zuschuss`), ebenso kein Unternehmen im überwiegenden Eigentum einer Gebietskörperschaft.**
 * **Bergrettung braucht kein Großschadensereignis (`bergrettung_ohne_schadenslage`):** Für den Bergrettungseinsatz verlangt der Wortlaut nur die acht Stunden.
@@ -45,8 +46,8 @@ des Landes an den Dienstgeber.
 ## Nicht modelliert
 
 * Die Abgeltung des Landes an den Dienstgeber (Höhe, Antrag, Frist), die Regeln der Länder über anerkannte Einsatzorganisationen, die Evaluierung nach § 7 Abs 2i und die Frage, was ein Bergrettungseinsatz ist.
-* Die Fassung vor dem 1. September 2019 (§ 7 Abs 2i): `zuschussfaehigAm` gibt für frühere Schadensereignisse `none`;
-  `zuschussfaehig` und `zuschussCent` setzen ein Ereignis ab diesem Tag voraus.
+* Die Fassung vor dem 1. September 2019 (§ 7 Abs 2i): `zuschussfaehigAm` und `zuschussCent` geben für frühere Schadensereignisse
+  `none`; `zuschussfaehig` prüft nur die übrigen Voraussetzungen und setzt ein Ereignis ab diesem Tag voraus.
 * Teilzeiten unter acht Stunden und Unterbrechungen: „durchgehend“ ist eine Eingabe, die der Aufrufer festlegt.
 
 Keine Rechtsauskunft. Siehe README.
@@ -103,6 +104,8 @@ structure Einsatztag where
   anerkannteOrganisation : Bool
   /-- Der Dienstgeber des Dienstnehmers. -/
   dienstgeber : Dienstgeber
+  /-- Der Tag des Schadensereignisses (§ 7 Abs 2i). -/
+  ereignis : Datum
   deriving DecidableEq, Repr
 
 /-- Der Einsatztag löst die Pauschale aus dem Fonds aus (Lesart 2), **§ 3 Z 3 lit b, erster Satz KatFG**: Dienstgeber ohne Gebietskörperschaften und überwiegend öffentliche Unternehmen; Dienstnehmer „im Dienste einer
@@ -115,22 +118,33 @@ def zuschussfaehig (t : Einsatztag) : Bool :=
       | .bergrettung => true
       | .sonstiger => false)
 
-/-- Die Pauschale in Cent: „Die Fondsmittel betragen pauschal 200 Euro pro im Einsatz befindlichen Dienstnehmer und Tag“ (**§ 3 Z 3 lit b, dritter Satz KatFG**), also 20 000 Cent je zuschussfähigem Einsatztag. -/
-def zuschussCent (ts : List Einsatztag) : Nat :=
-  20000 * (ts.filter zuschussfaehig).length
+/-- Die Pauschale in Cent: „Die Fondsmittel betragen pauschal 200 Euro pro im Einsatz befindlichen Dienstnehmer und Tag“ (**§ 3 Z 3 lit b, dritter Satz KatFG**), also 20 000 Cent je zuschussfähigem Einsatztag.
+    § 7 Abs 2i: „erstmals auf Schadensereignisse ab diesem Zeitpunkt anzuwenden“ (1. September 2019). Nennt ein Eintrag ein früheres
+    Schadensereignis, gibt es keinen Betrag (`none`). -/
+def zuschussCent (ts : List Einsatztag) : Option Nat :=
+  if ts.any (fun t => Datum.lt t.ereignis ⟨2019, 9, 1⟩) then none
+  else some (20000 * (ts.filter zuschussfaehig).length)
 
 /-- **Satz (Zuschuss ist addierbar):** Der Zuschuss für zwei Listen von Einsatztagen ist die Summe der Zuschüsse. -/
-theorem zuschuss_append (a b : List Einsatztag) : zuschussCent (a ++ b) = zuschussCent a + zuschussCent b := by
-  simp [zuschussCent, List.filter_append, Nat.mul_add]
+theorem zuschuss_append (a b : List Einsatztag) :
+    zuschussCent (a ++ b) = (zuschussCent a).bind (fun x => (zuschussCent b).map (fun y => x + y)) := by
+  unfold zuschussCent
+  rw [List.any_append]
+  cases a.any (fun t => Datum.lt t.ereignis ⟨2019, 9, 1⟩) <;> cases b.any (fun t => Datum.lt t.ereignis ⟨2019, 9, 1⟩) <;>
+    simp [List.filter_append, Nat.mul_add]
 
 /-- **Satz (nie mehr als 200 Euro je Einsatztag):** Der Zuschuss ist höchstens 20 000 Cent mal die Zahl der Einsatztage. -/
-theorem zuschuss_le (ts : List Einsatztag) : zuschussCent ts ≤ 20000 * ts.length := by
-  unfold zuschussCent
-  exact Nat.mul_le_mul_left _ (List.length_filter_le _ _)
+theorem zuschuss_le (ts : List Einsatztag) (n : Nat) (h : zuschussCent ts = some n) : n ≤ 20000 * ts.length := by
+  unfold zuschussCent at h
+  split at h
+  · cases h
+  · cases h
+    exact Nat.mul_le_mul_left _ (List.length_filter_le _ _)
 
 /-- Ein Beispiel-Einsatztag: Großschadensereignis, privater Dienstgeber, anerkannte Organisation, genau 8 Stunden, Schadenslage mit genau 480 Minuten und 101 Personen. -/
 def beispielTag : Einsatztag :=
-  { art := .grossschadensereignis, lage := ⟨480, 101⟩, eigeneDauerMinuten := 480, anerkannteOrganisation := true, dienstgeber := .privat }
+  { art := .grossschadensereignis, lage := ⟨480, 101⟩, eigeneDauerMinuten := 480, anerkannteOrganisation := true, dienstgeber := .privat,
+    ereignis := ⟨2026, 6, 1⟩ }
 
 /-- **Satz (acht Stunden, Grenze beidseitig):** 480 Minuten eigener Einsatz genügen, 479 nicht; Schadenslage: 480 Minuten genügen, 479 nicht. -/
 theorem grenze_acht_stunden :
@@ -150,9 +164,9 @@ theorem oeffentlicher_dienstgeber_kein_zuschuss :
     zuschussfaehig { beispielTag with dienstgeber := .privat } = true := by decide
 
 /-- **Satz (Bergrettung):** Beim Bergrettungseinsatz kommt es auf die Schadenslage nicht an; die acht Stunden genügen. Ein sonstiger Einsatz löst nie einen Zuschuss aus. -/
-theorem bergrettung_ohne_schadenslage (l : Schadenslage) (n : Nat) (h : 480 ≤ n) (d : Dienstgeber) (hd : d = .privat) :
-    zuschussfaehig { art := .bergrettung, lage := l, eigeneDauerMinuten := n, anerkannteOrganisation := true, dienstgeber := d } = true ∧
-    zuschussfaehig { art := .sonstiger, lage := l, eigeneDauerMinuten := n, anerkannteOrganisation := true, dienstgeber := d } = false := by
+theorem bergrettung_ohne_schadenslage (l : Schadenslage) (n : Nat) (h : 480 ≤ n) (d : Dienstgeber) (hd : d = .privat) (e : Datum) :
+    zuschussfaehig { art := .bergrettung, lage := l, eigeneDauerMinuten := n, anerkannteOrganisation := true, dienstgeber := d, ereignis := e } = true ∧
+    zuschussfaehig { art := .sonstiger, lage := l, eigeneDauerMinuten := n, anerkannteOrganisation := true, dienstgeber := d, ereignis := e } = false := by
   subst hd
   simp [zuschussfaehig, h]
 
@@ -163,7 +177,15 @@ theorem ohne_anerkennung_kein_zuschuss (t : Einsatztag) (h : t.anerkannteOrganis
 /-- **Beispiel (Rechnung):** Drei Einsatztage eines Hochwassereinsatzes (zwei zuschussfähige, einer mit sieben Stunden) und ein Bergrettungstag: 3 mal 200 Euro, also 60 000 Cent. -/
 theorem beispiel_zuschuss :
     zuschussCent [beispielTag, beispielTag, { beispielTag with eigeneDauerMinuten := 420 },
-      { art := .bergrettung, lage := ⟨0, 0⟩, eigeneDauerMinuten := 600, anerkannteOrganisation := true, dienstgeber := .privat }] = 60000 := by decide
+      { art := .bergrettung, lage := ⟨0, 0⟩, eigeneDauerMinuten := 600, anerkannteOrganisation := true, dienstgeber := .privat,
+        ereignis := ⟨2026, 6, 1⟩ }] = some 60000 := by decide
+
+/-- **Grenze (§ 7 Abs 2i), beidseitig:** Ein Ereignis am 31. August 2019 gibt keinen Betrag, auch neben einem späteren; eines am
+    1. September 2019 zählt. -/
+theorem zuschuss_vor_2019_kein_betrag :
+    zuschussCent [{ beispielTag with ereignis := ⟨2019, 8, 31⟩ }] = none ∧
+    zuschussCent [beispielTag, { beispielTag with ereignis := ⟨2019, 8, 31⟩ }] = none ∧
+    zuschussCent [{ beispielTag with ereignis := ⟨2019, 9, 1⟩ }] = some 20000 := by decide
 
 /-! ## Die Lesarten an Beispielen und § 7 Abs 2i -/
 
@@ -195,11 +217,13 @@ theorem lesart_eigene_dauer_unterscheidet :
 
 /-- § 7 Abs 2i: Die geltende lit b ist erstmals auf Schadensereignisse ab 1. September 2019 anzuwenden. `none` für frühere
     Ereignisse: die frühere Fassung ist nicht modelliert. -/
-def zuschussfaehigAm (ereignis : Datum) (t : Einsatztag) : Option Bool :=
-  if Datum.lt ereignis ⟨2019, 9, 1⟩ then none else some (zuschussfaehig t)
+def zuschussfaehigAm (t : Einsatztag) : Option Bool :=
+  if Datum.lt t.ereignis ⟨2019, 9, 1⟩ then none else some (zuschussfaehig t)
 
 /-- Grenze (§ 7 Abs 2i): am 31. 8. 2019 keine Aussage, ab dem 1. 9. 2019 wie `zuschussfaehig`. -/
 theorem abs2i_grenze :
-    zuschussfaehigAm ⟨2019, 8, 31⟩ beispielTag = none ∧ zuschussfaehigAm ⟨2019, 9, 1⟩ beispielTag = some true := by decide
+    zuschussfaehigAm { beispielTag with ereignis := ⟨2019, 8, 31⟩ } = none ∧
+    zuschussfaehigAm { beispielTag with ereignis := ⟨2019, 9, 1⟩ } = some true ∧
+    zuschussfaehigAm { beispielTag with eigeneDauerMinuten := 420 } = some false := by decide
 
 end AustrianLawLean.KatFG.Einsatzkraefte

@@ -77,6 +77,12 @@ Abgefragt bei der Justiz: `ris.py judikatur "JournG §1"` (11 Treffer, 10 gezeig
   die sich vorwiegend mit dem aktuellen Tagesgeschehen befassen. Beide gehören zur Tatsache `zeitungsunternehmung` (Aufrufer).
 
 Zu § 25 IO abgefragt am 22. Dezember 2026 (`ris.py judikatur "IO §25" --gericht Justiz`); zum JournG darunter keine Entscheidung gefunden.
+Zur Vorgängerbestimmung § 25 Abs 1 KO (am 23. Dezember 2026 gelesen):
+* **RS0028779** (OGH 4 Ob 61/73 u. a., `ECLI:AT:OGH0002:1973:RS0028779`): »Der Masseverwalter ist bei der nach § 25 KO innerhalb Monatsfrist nach der Konkurseröffnung vorgenommenen Kündigung zwar an die gesetzliche Kündigungsfrist, falls eine kürzere Kündigungsfrist nicht vereinbart wurde, gebunden«.
+* **OGH 4 Ob 88, 89/78**, 19. 12. 1978, SZ 51/186, Spruch, `ECLI:AT:OGH0002:1978:0040OB00089.78.1219.000`: »Bei Ausübung seines (außerordentlichen) Kündigungsrechtes nach § 25 Abs. 1 KO ist der Masseverwalter nur an die gesetzliche - oder vereinbarte kürzere - Kündigungsfrist«.
+  OGH 4 Ob 39/79, 4. 3. 1980, SZ 53/34, folgt dem ausdrücklich. Streitig war dort der Kündigungstermin; dass eine **längere** vereinbarte
+  Frist nicht bindet, ist der Obersatz dieser Entscheidungen, kein eigens entschiedener Streitpunkt. Für § 25 IO und das JournG ist
+  es eine **Analogie**.
 * **RS0120259** (OGH 8 ObS 16/04t u. a., `ECLI:AT:OGH0002:2005:RS0120259`): Auch der Austritt nach § 25 Abs 1 begründet einen Anspruch auf
   Kündigungsentschädigung »unter Beachtung der vereinbarten längeren Kündigungsfrist im Sinn des § 3 Abs 3 zweiter Satz IESG und des
   Kündigungstermins«. Das betrifft den Anspruch des Arbeitnehmers beim Austritt, den das Modell nicht rechnet; über die Frist, die der
@@ -89,7 +95,8 @@ Zu § 25 IO abgefragt am 22. Dezember 2026 (`ris.py judikatur "IO §25" --gerich
 ## Befunde
 
 * **Der Insolvenzverwalter ist an eine längere vereinbarte Frist nicht gebunden** (`laengere_vereinbarung_bindet_verwalter_nicht`,
-  `insolvenzverwalter_beispiel`, nach der Lesart aus „vereinbarten kürzeren“ in § 25 Abs 1 IO): Bei drei Dienstjahren und sechs
+  `insolvenzverwalter_beispiel`, nach der Lesart aus „vereinbarten kürzeren“ in § 25 Abs 1 IO; ebenso der Obersatz des OGH zu
+  § 25 Abs 1 KO, SZ 51/186, hier als **Analogie**): Bei drei Dienstjahren und sechs
   vereinbarten Monaten sind es für ihn drei, ohne Auflassung der Unternehmung; wird sie aufgelassen, sind es sechs (§ 10,
   `insolvenzverwalter_beispiel`).
 * **Von der Zählung des § 4 hängt die gesetzliche Frist des § 4 genau zwischen dem fünften und dem vierzehnten vollendeten Jahr ab**
@@ -367,7 +374,8 @@ def gesetzlicheFristVerwalter (aufgelassen : Bool) (jahre : Nat) : Nat :=
     gesetzlichen (§ 14 JournG). Liegt sie unter einer längeren kollektivvertraglichen, gilt sie nur, wenn die Abweichung zulässig ist
     (`abweichungZulaessig`, § 3 Abs 1 ArbVG: Der Kollektivvertrag schließt sie nicht aus und sie ist günstiger oder betrifft eine dort
     nicht geregelte Angelegenheit); ist das offen, ist es die Frist auch (`none`). Eine **längere** vereinbarte Frist bindet den
-    Verwalter nicht (**Lesart** aus „kürzeren“). Ob der Fall unter § 25 Abs 1 IO fällt (angetreten, Zeitraum), stellt der Aufrufer
+    Verwalter nicht (**Lesart** aus „kürzeren“; ebenso der Obersatz des OGH zu § 25 Abs 1 KO, 4 Ob 88, 89/78, SZ 51/186,
+    hier als **Analogie**). Ob der Fall unter § 25 Abs 1 IO fällt (angetreten, Zeitraum), stellt der Aufrufer
     fest; `jahre` zählt er zum Stichtag nach RS0134935 (**Analogie**). -/
 def fristInsolvenzverwalter (aufgelassen : Bool) (kollektiv vereinbart : Option Nat) (abweichungZulaessig : Wertung) (jahre : Nat) :
     Option Nat :=
@@ -417,7 +425,8 @@ theorem insolvenzverwalter_beispiel :
     fristInsolvenzverwalter false (some 4) (some 3) .ja 3 = some 3 ∧
     fristInsolvenzverwalter false (some 4) (some 3) .nein 3 = some 4 ∧
     fristInsolvenzverwalter false (some 4) (some 3) .offen 3 = none ∧
-    fristInsolvenzverwalter false none (some 1) .ja 3 = some 3 := by decide
+    fristInsolvenzverwalter false none (some 1) .ja 3 = some 3 ∧
+    fristInsolvenzverwalter false none none .offen 9 = some 8 ∧ fristInsolvenzverwalter true none none .offen 9 = some 8 := by decide
 
 /-- Die Frist bei Konkurseröffnung ist nie länger als bei Auflassung (für alle Eingaben). -/
 theorem konkurs_hoechstens_auflassung (v j : Nat) :

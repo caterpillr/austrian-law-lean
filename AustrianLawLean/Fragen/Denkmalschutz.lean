@@ -104,7 +104,8 @@ open DMSG.Bodenfunde DMSG.Strafen in
     geschütztem Bodendenkmal. Bekomme ich dafür zwei Strafen?
     **Antwort:** Offen. Beide Verbote des § 10 sind verletzt; ob die Strafen nach § 22 Abs 2 VStG nebeneinander zu
     verhängen sind oder die Geräteverwendung in der unbewilligten Nachforschung aufgeht, ist nicht entschieden.
-    Annahme: vorsätzliches Handeln. -/
+    Annahmen: Gesucht wird nach archäologischen Denkmalen (die Münzen sind solche, § 10 Abs 1), nicht in Vollziehung der
+    Gesetze, und mit Vorsatz. -/
 theorem frage_zwei_strafen :
     geraetGesondert { sondengaenger with grundstueckMitGeschuetztemDenkmal := true } = .offen := by
   decide

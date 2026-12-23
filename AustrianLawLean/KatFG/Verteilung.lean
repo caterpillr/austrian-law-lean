@@ -382,22 +382,32 @@ theorem lesart_orkan_unterscheidet_gdw (u : Ursache) :
 
 /-- § 3 Z 3 lit a, Versicherbarkeitssatz: Der Ausschluss reicht nur, **soweit** der Schaden versicherbar war. Vom Schaden (Cent) bleibt
     nach diesem Satz der nicht versicherbar gewesene Teil; das gilt nur für landwirtschaftliche Kulturen und die dort genannten
-    Ursachen. Die übrigen Voraussetzungen der Anerkennung prüft `anerkennung`. -/
-def nachVersicherbarkeitCent (u : Ursache) (kultur : Bool) (schadenCent versicherbarCent : Nat) : Nat :=
-  if kultur && inVersicherbarkeitsSatz u then schadenCent - versicherbarCent else schadenCent
+    Ursachen. Die übrigen Voraussetzungen der Anerkennung prüft `anerkennung`. Ein versicherbarer Teil, der größer ist als der Schaden,
+    ist eine unmögliche Eingabe und gibt kein Ergebnis. -/
+def nachVersicherbarkeitCent (u : Ursache) (kultur : Bool) (schadenCent versicherbarCent : Nat) : Option Nat :=
+  if schadenCent < versicherbarCent then none
+  else some (if kultur && inVersicherbarkeitsSatz u then schadenCent - versicherbarCent else schadenCent)
 
 /-- **Satz:** Nie mehr als der Schaden; ohne Kultur bleibt er ganz. -/
-theorem nachVersicherbarkeit_grenzen (u : Ursache) (k : Bool) (s v : Nat) :
-    nachVersicherbarkeitCent u k s v ≤ s ∧ nachVersicherbarkeitCent u false s v = s := by
+theorem nachVersicherbarkeit_grenzen (u : Ursache) (k : Bool) (s v : Nat) (h : v ≤ s) :
+    (∃ r, nachVersicherbarkeitCent u k s v = some r ∧ r ≤ s) ∧ nachVersicherbarkeitCent u false s v = some s := by
   unfold nachVersicherbarkeitCent
-  refine ⟨?_, by simp⟩
+  simp only [Nat.not_lt.mpr h, ↓reduceIte]
+  refine ⟨⟨_, rfl, ?_⟩, by simp⟩
   split <;> omega
 
 /-- **Teilweise versicherbar:** Von 10 000 Euro Hagelschaden an Kulturen waren 6 000 Euro versicherbar: 4 000 Euro bleiben; beim
     Hochwasser im Wohnhaus bleibt alles, ebenso bei Kulturen mit einer Ursache außerhalb des Versicherbarkeitssatzes. -/
 theorem nachVersicherbarkeit_beispiel :
-    nachVersicherbarkeitCent .hagel true 1000000 600000 = 400000 ∧ nachVersicherbarkeitCent .hochwasser false 1000000 600000 = 1000000 ∧
-    nachVersicherbarkeitCent .hochwasser true 1000000 600000 = 1000000 := by
+    nachVersicherbarkeitCent .hagel true 1000000 600000 = some 400000 ∧ nachVersicherbarkeitCent .hochwasser false 1000000 600000 = some 1000000 ∧
+    nachVersicherbarkeitCent .hochwasser true 1000000 600000 = some 1000000 ∧
+    nachVersicherbarkeitCent .orkan true 1000000 600000 = some 400000 := by
+  decide
+
+/-- **Grenze der unmöglichen Eingabe:** Der ganze Schaden versicherbar gibt null Cent, ein Cent mehr gibt kein Ergebnis. -/
+theorem nachVersicherbarkeit_unmoeglich :
+    nachVersicherbarkeitCent .hagel true 1000000 1000000 = some 0 ∧ nachVersicherbarkeitCent .hagel true 1000000 1000001 = none ∧
+    nachVersicherbarkeitCent .hochwasser false 1000000 1000001 = none := by
   decide
 
 end AustrianLawLean.KatFG.Verteilung
