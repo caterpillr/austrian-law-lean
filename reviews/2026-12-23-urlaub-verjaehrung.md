@@ -2,6 +2,8 @@
 
 Branch `urlaub-verjaehrung`. Fortsetzung von `reviews/2026-12-23-fristen-letzter-tag-2.md` für den Urlaub (UrlG, LAG, HeimarbG, mit AngG und BUAG) und § 235 Abs 2 ABGB. Kein Mensch hat die rechtliche Richtigkeit geprüft.
 
+*Nachtrag: Hinweis des Arbeitgebers, ältere Fassungen und Karenz rechnen inzwischen anders, siehe `reviews/2026-12-23-pr1289-review.md`, Abschnitt ‚Erledigung‘.*
+
 ## Die Stellen
 
 | Norm | Definition | Fehler | Jetzt |

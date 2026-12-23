@@ -862,7 +862,7 @@ def urlaubRichtlinie : Sachlage :=
 theorem urlaub_richtlinie_oder_charta :
     ergebnis urlaubRichtlinie = .nationalesRechtBleibt ∧
     chartaErgebnis true true urlaubRichtlinie.widerspruch urlaubRichtlinie.auslegungMoeglich = .unionsrechtVerdraengt ∧
-    UrlG.Ersatzleistung.vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨2024, 9, 30⟩, 8, 8)] ⟨2027, 3, 31⟩ none false false = some 8 := by
+    UrlG.Ersatzleistung.vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨⟨2024, 9, 30⟩, 8, none⟩, 8)] ⟨2027, 3, 31⟩ false false = some 8 := by
   decide +kernel
 
 end AustrianLawLean.Grundlagen.Unionsrecht

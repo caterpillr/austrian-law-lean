@@ -11502,7 +11502,8 @@
       "hash_stand": "2026-12-15",
       "dateien": [
         "AustrianLawLean/ABGB/EinleitungGeltung.lean",
-        "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean"
+        "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
+        "AustrianLawLean/UrlG/Verjaehrung.lean"
       ]
     },
     {

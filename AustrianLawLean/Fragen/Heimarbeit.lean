@@ -36,11 +36,13 @@ theorem frage_urlaub_sechs_monate :
 open HeimarbG.Urlaub in
 /-- **Frage:** Meine Urlaubsansprüche aus dem Beschäftigungsjahr, das am 31. Dezember 2026 geendet hat: Kann ich sie am 31. Dezember 2028 noch einklagen? **Antwort:** Ja, sogar noch am 2. Jänner 2029. Die Frist
     von zwei Jahren ab dem Ende des Beschäftigungsjahres (§ 21 Abs 5 HeimarbG) endet am 31. Dezember 2028. Das ist ein Sonntag, der 1. Jänner ist ein Feiertag; darum genügt die Klage am Dienstag, dem 2. Jänner 2029.
-    Am 3. Jänner ist der Anspruch verjährt. Dass ein freier letzter Tag beim Urlaub rückt, ist eine Lesart ohne Entscheidung (`UrlG.Verjaehrung`): Wer sicher gehen will, klagt vor dem 31. Dezember 2028. -/
+    Am 3. Jänner ist der Anspruch verjährt, wenn der Auftraggeber zum Verbrauch aufgefordert und auf die Verjährung hingewiesen hat. Hat er das nie getan, ist offen, ob der Urlaub verjährt: Für
+    Heimarbeit haben die Gerichte das noch nicht entschieden. Ebenso wenig ist entschieden, ob beim Urlaub ein freier letzter Tag die Frist verlängert. Wer sichergehen will, klagt vor dem 31. Dezember 2028. -/
 theorem frage_urlaub_verjaehrung :
-    verjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2028, 12, 31⟩ false = .nein ∧
-    verjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 2⟩ false = .nein ∧
-    verjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 3⟩ false = .ja := by decide +kernel
+    verjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2028, 12, 31⟩ false false = .nein ∧
+    verjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 2⟩ false false = .nein ∧
+    verjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 3⟩ false true = .ja ∧
+    verjaehrt (Grundlagen.Fristende.argKalender .offen) ⟨2026, 12, 31⟩ ⟨2029, 1, 3⟩ false false = .offen := by decide +kernel
 
 open HeimarbG.Pflichten in
 /-- **Frage:** Darf mir der Auftraggeber am Stephanstag (26. Dezember 2026) Heimarbeit liefern? **Antwort:** Nein. An Sonntagen und an den Feiertagen des Arbeitsruhegesetzes darf Heimarbeit weder

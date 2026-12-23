@@ -170,9 +170,9 @@ def urlaubsjahr : UrlG.Ersatzleistung.Urlaubsjahr := ⟨36, 182, 365, 7⟩
 theorem nora_ersatzleistung :
     UrlG.Ersatzleistung.ersatzCent .kuendigungArbeitnehmer urlaubsjahr 14000 = 153309 ∧
     UrlG.Ersatzleistung.ersatzCent .unberechtigterAustritt urlaubsjahr 14000 = 69539 ∧
-    UrlG.Ersatzleistung.vorjahreWerktage (Grundlagen.Fristende.argKalender .offen) [(⟨2026, 9, 30⟩, 4), (⟨2024, 9, 30⟩, 8)] ⟨2027, 3, 31⟩ none false = some 4 ∧
-    UrlG.Ersatzleistung.vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨2026, 9, 30⟩, 4, 4), (⟨2024, 9, 30⟩, 8, 8)] ⟨2027, 3, 31⟩ none false false = some 12 ∧
-    UrlG.Ersatzleistung.vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨2026, 9, 30⟩, 4, 4), (⟨2024, 9, 30⟩, 8, 8)] ⟨2027, 3, 31⟩ none false true = some 4 ∧
+    UrlG.Ersatzleistung.vorjahreWerktage (Grundlagen.Fristende.argKalender .offen) [⟨⟨2026, 9, 30⟩, 4, none⟩, ⟨⟨2024, 9, 30⟩, 8, none⟩] ⟨2027, 3, 31⟩ false = some 4 ∧
+    UrlG.Ersatzleistung.vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨⟨2026, 9, 30⟩, 4, none⟩, 4), (⟨⟨2024, 9, 30⟩, 8, none⟩, 8)] ⟨2027, 3, 31⟩ false false = some 12 ∧
+    UrlG.Ersatzleistung.vorjahreWerktageUnion (Grundlagen.Fristende.argKalender .offen) [(⟨⟨2026, 9, 30⟩, 4, none⟩, 4), (⟨⟨2024, 9, 30⟩, 8, none⟩, 8)] ⟨2027, 3, 31⟩ false true = some 4 ∧
     UrlG.Ersatzleistung.rueckzahlungCent .kuendigungArbeitnehmer urlaubsjahr 14000 = 0 ∧
     UrlG.Ersatzleistung.ersatzZaehlerAlt .unberechtigterAustritt urlaubsjahr = 0 := by
   decide +kernel
