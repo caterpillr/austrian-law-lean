@@ -1015,6 +1015,431 @@
         "AustrianLawLean/JN/Zustaendigkeitsdauer.lean",
         "AustrianLawLean/JN/Zustaendigkeitspruefung.lean"
       ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR12020846",
+      "hash": "sha256:9201f96815be4c4d7663b6374365a70d110289a4826425bfd854079a5ec1662d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/AllgemeinerGerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR40105033",
+      "hash": "sha256:14e2420db2ce741c5270007a68981487ce4f4f811bfca59b2150eef5bba59e62",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/AllgemeinerGerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR12020848",
+      "hash": "sha256:dd387fa003e3a7acea1f50b8b89dac45eb1e55decbed5b5ee13e52408a8cd7e9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/AllgemeinerGerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR12020850",
+      "hash": "sha256:4079dab268db34b52a00c5d3f59338f85177bca91d72d2772f28e90b2188bca0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/AllgemeinerGerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR12020853",
+      "hash": "sha256:14a0f2d74eccfc79c88ffd88df782b9894b17eebce5897fcf75e2e3e2bdd2abb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/AllgemeinerGerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40070366",
+      "hash": "sha256:82378c3777bc83ea00b52028fe4511fdf5bea49af32a70b101d503509128b7cf",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/AllgemeinerGerichtsstand.lean"
+      ],
+      "historisch": [
+        "NOR12020854"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR12020861",
+      "hash": "sha256:1a4336bd0a28aa66baea9ac8281a8a511c9545c6b5996082a0abd6b9a3e9f70a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/AusschliesslicherGerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "82",
+      "dokumentnummer": "NOR12020864",
+      "hash": "sha256:64951edf8ca534f898490b3ad5acfe98627010a71dc4123509caa576e2516416",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/AusschliesslicherGerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "83",
+      "dokumentnummer": "NOR12020865",
+      "hash": "sha256:9ed90c4045ab3daf60f40a80c0f95c0b45b7274ed0bbd2965d8b0b4b51842760",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/AusschliesslicherGerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "83a",
+      "dokumentnummer": "NOR12020866",
+      "hash": "sha256:df25b1c720b9732a7814687353ea35f46c3551776fb39e1f2d4c18a00274105f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/AusschliesslicherGerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "83b",
+      "dokumentnummer": "NOR12020867",
+      "hash": "sha256:8c20f33d74e11a39ddb39b8be225211c4c58fa2ff989e0cc53596b8efd1708e6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/AusschliesslicherGerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "83c",
+      "dokumentnummer": "NOR12020868",
+      "hash": "sha256:47d55b222676b8434458d905520c4209eeb02c8e34ab4b7fb67c02dac4dba405",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/AusschliesslicherGerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR12020869",
+      "hash": "sha256:4644010b0bfc48d172b65797d8922e525bdcf8b5379f39a7519240afaa42aaee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/AusschliesslicherGerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR40112805",
+      "hash": "sha256:1e2aad9411f75853be0084b9f6a0e28b0c5e83977043b1e47c622e995f68344d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Ehegerichtsstand.lean"
+      ],
+      "historisch": [
+        "NOR12020855"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "76a",
+      "dokumentnummer": "NOR40112806",
+      "hash": "sha256:b3e7136ba2c9be8bf93dd17efec9a1ba874647998deb13c824a583c3f000a38f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Ehegerichtsstand.lean"
+      ],
+      "historisch": [
+        "NOR12020856",
+        "NOR40057869",
+        "NOR40105034"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "61",
+      "dokumentnummer": "NOR12020840",
+      "hash": "sha256:0951f9db028800720fb8ad29c0767e078c88129154c742183878cb821ba7fb27",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Senatseinrede.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "NOR12020841",
+      "hash": "sha256:8aeb0dcb6d05a3144a3ab21ac0e81af71caf8d3919f4596483f453104223679c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Senatseinrede.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "63",
+      "dokumentnummer": "NOR12020842",
+      "hash": "sha256:22eab59239cca4750433ebc686c41ae1e5e1b9cb6662725f3e8d74d1f5273c56",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Senatseinrede.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "64",
+      "dokumentnummer": "NOR12020843",
+      "hash": "sha256:d08448cba3617eb6a7b4c6b680f3ddf6d8ae81c85d2aaccbbcb32deb601df45b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Senatseinrede.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "59a",
+      "dokumentnummer": "NOR40229288",
+      "hash": "sha256:e5c29084d152116f2456d3fe0faa38cda8e7ba8c31243ea67e2c0b5bde40ef2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/StreitwertPruefung.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "60",
+      "dokumentnummer": "NOR40106051",
+      "hash": "sha256:ddee2ecb9d9c14809ffe1ae7b44e3ff07df1578dde73223c5635c25608a9ac99",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/StreitwertPruefung.lean"
+      ],
+      "historisch": [
+        "NOR12020839",
+        "NOR40021755"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR40173203",
+      "hash": "sha256:0745598e4bc59328aafd8b26fc268116e6edb145ede34245075dbbe8873afed8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Verlassenschaftsgerichtsstand.lean"
+      ],
+      "historisch": [
+        "NOR12020859",
+        "NOR40046890"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR12020860",
+      "hash": "sha256:e9d42b1302324f1d9c8a933d48ea0eb11034a479de61063c134bb2d48526ee32",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Verlassenschaftsgerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "86a",
+      "dokumentnummer": "NOR12020872",
+      "hash": "sha256:079f8b47d7f63ac7a72f4f800d6149c452fc1a31b7ec051ec881248f2122af19",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Wahlgerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR12020873",
+      "hash": "sha256:eae2e60134d644038772a26b1e40c19eb6444c07365f80c585a9d61041f0bdcc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Wahlgerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "87a",
+      "dokumentnummer": "NOR40070367",
+      "hash": "sha256:ecf59bb8d119e78116098dcf3e14aed3f920cf3f2f1362a00820b6779c4efcdc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Wahlgerichtsstand.lean"
+      ],
+      "historisch": [
+        "NOR12020874"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR12020876",
+      "hash": "sha256:4fdc96751cee8c51fe59b7a2656487f31aad1887c7dc621b1b371fafbc2a7a2e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Wahlgerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR12020877",
+      "hash": "sha256:ff30942e33c7dfdd9d5a40b5ffcc1c308c1a8a45c2cbf3bb2b15028a04eda41f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Wahlgerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "91",
+      "dokumentnummer": "NOR12020878",
+      "hash": "sha256:3a41108c8294d90810ef24e01c53e5128a45ccbc565e19e4eda3aa4e187f2b12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Wahlgerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR12020879",
+      "hash": "sha256:d9e150df3eb822ab53c101c0a074d8daecbe1d3ef9ea322ab9048c5e26131cb8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Wahlgerichtsstand.lean"
+      ]
+    },
+    {
+      "kurz": "JN",
+      "gesetzesnummer": "10001697",
+      "art": "§",
+      "nummer": "92a",
+      "dokumentnummer": "NOR12020880",
+      "hash": "sha256:26deb8b0a1d433f905defcf14c5355ab3e75f47e1231ac2ab2fc94fa4ff62efb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/JN/Wahlgerichtsstand.lean"
+      ]
     }
   ],
   "judikatur": [
