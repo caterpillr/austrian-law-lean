@@ -16,6 +16,9 @@ Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Geset
 § 89 (`NOR40146999`), § 90 (`NOR40192594`), § 91 (`NOR40046719`). Vorfassungen, Absatz für Absatz verglichen: § 88 (`NOR40046716`, ‚Jugendwohlfahrtsträger‘), § 89
 (`NOR40046717`, ohne Abs 2), § 90 (`NOR40046718` ohne Abs 3; `NOR40108859`, ‚Jugendwohlfahrtsträger‘).
 
+Zur Anhörung zieht § 90 Abs 1 Z 1 den § 105 sinngemäß heran (RIS-Dokument `NOR40192596`). Dessen Vorfassung von 2010 (`NOR40046733`) nennt ‚Jugendwohlfahrtsträger‘ und ‚Recht auf
+persönlichen Verkehr‘ und kennt die Familiengerichtshilfe noch nicht; Abs 2 ist wortgleich.
+
 Zitate:
 * **§ 86 AußStrG:**
   * § 86 Abs 1 Satz 1: „Erklärungen über die Zustimmung zur Annahme an Kindes statt sind persönlich vor Gericht abzugeben.“
@@ -55,6 +58,9 @@ Zitate:
   * § 90 Abs 3 Satz 2: „Zu diesem Zweck hat es auch eine Auskunft aus dem Strafregister über die Wahleltern und gegebenenfalls über Personen in deren engem familiären Umfeld einzuholen.“
 * **§ 91 AußStrG:**
   * § 91: „Bei der Aufhebung der Annahme an Kindes statt sind die §§ 88 und 90 Abs. 2 entsprechend anzuwenden.“
+* **§ 105 AußStrG** (nach § 90 Abs 1 Z 1 sinngemäß):
+  * § 105 Abs 1 Satz 2: „Der Minderjährige kann auch durch den Kinder- und Jugendhilfeträger, die Familiengerichtshilfe, durch Einrichtungen der Jugendgerichtshilfe oder in anderer geeigneter Weise, etwa durch Sachverständige, gehört werden, wenn er das zehnte Lebensjahr noch nicht vollendet hat, wenn dies seine Entwicklung oder sein Gesundheitszustand erfordert oder wenn sonst eine Äußerung der ernsthaften und unbeeinflussten Meinung des Minderjährigen nicht zu erwarten ist.“
+  * § 105 Abs 2: „Die Befragung hat zu unterbleiben, soweit durch sie oder durch einen damit verbundenen Aufschub der Verfügung das Wohl des Minderjährigen gefährdet wäre oder im Hinblick auf die Verständnisfähigkeit des Minderjährigen offenbar eine überlegte Äußerung zum Verfahrensgegenstand nicht zu erwarten ist.“
 
 Quelle aller Zitate: Rechtsinformationssystem des Bundes (RIS), CC BY 4.0.
 
@@ -92,11 +98,13 @@ Die Rechtsprechung zu § 87 vor 2005 erging zum alten Recht (§§ 258, 259 AußS
 ## Annahmen
 
 * Ob die persönliche Erklärung unverhältnismäßige Schwierigkeiten oder Kosten brächte, ist eine Wertung.
+* Ob die Befragung das Wohl gefährdet, eine überlegte Äußerung offenbar nicht zu erwarten ist, die Entwicklung die Anhörung durch andere erfordert (§ 105), sind Wertungen.
 * Der Tag der Entscheidung erster Instanz nach § 40 (Bindung des Gerichts) ist Eingabe.
 
 ## Nicht modelliert
 
 * Die Beschreibung der Verhältnisse des Annehmenden (§ 88 Abs 2) nur ob, nicht wie.
+* § 105 nur, soweit § 90 Abs 1 Z 1 ihn sinngemäß heranzieht (Unterbleiben und Anhörung durch andere); die Befragung in Pflege- und Kontaktsachen selbst folgt mit dem späteren Paket.
 * § 90 Abs 2 Satz 2 (§ 104 sinngemäß, Verfahrensfähigkeit Minderjähriger) folgt im späteren Paket.
 
 @nicht-modelliert 20003047/p90/abs2/satz2: Verweis auf § 104 (Verfahrensfähigkeit Minderjähriger), der in einem späteren Paket modelliert wird.
@@ -173,14 +181,19 @@ def verzichtsform86 (a : Erklaerungsart86) : Form86 → Ausgang
     * @key 20003047/p86/abs4/satz3 -/
 def belehrung86 (verzichtErklaert vorGericht : Bool) : Ausgang := if verzichtErklaert && vorGericht then .besteht else .nichtGeregelt
 
-/-- **§ 87 Abs 1 mit § 40:** Kann die Zustimmung am Tag `tag` noch widerrufen werden? Bis zur Entscheidung erster Instanz (‚none‘: noch nicht entschieden), am Tag selbst offen. Der am Vertrag
-    beteiligte Vertreter des Kindes kann nach RS0120375 nicht widerrufen.
-    * @key 20003047/p87/abs1 -/
-def widerrufZulaessig87 (entscheidungErsterInstanz : Option Tag) (alsVertreterAmVertragBeteiligt : Bool) (tag : Tag) : Ausgang :=
-  if alsVertreterAmVertragBeteiligt then .ausgeschlossen
-  else match entscheidungErsterInstanz with
-    | none => .besteht
-    | some e => if tag < e then .besteht else if tag = e then .offen else .ausgeschlossen
+/-- Der Widerruf nach dem Zeitpunkt allein (§ 87 Abs 1): bis zur Entscheidung erster Instanz (‚none‘: noch nicht entschieden), am Tag selbst offen. -/
+def widerrufRechtzeitig87 (entscheidungErsterInstanz : Option Tag) (tag : Tag) : Ausgang :=
+  match entscheidungErsterInstanz with
+  | none => .besteht
+  | some e => if tag < e then .besteht else if tag = e then .offen else .ausgeschlossen
+
+/-- **§ 87 Abs 1 mit § 40 (§ 204 Abs 1):** Kann die am `erklaertAm` erklärte Zustimmung am Tag `tag` noch widerrufen werden? Bis zur Entscheidung erster Instanz, am Tag selbst offen. Der am Vertrag
+    beteiligte Vertreter des Kindes kann nach RS0120375 nicht widerrufen. Für vor 2005 erklärte Zustimmungen kein Ergebnis (altes Recht).
+    * @key 20003047/p87/abs1
+    * @key 20003047/p204/abs1 -/
+def widerrufZulaessig87 (erklaertAm : Datum) (entscheidungErsterInstanz : Option Tag) (alsVertreterAmVertragBeteiligt : Bool) (tag : Tag) : Option Ausgang :=
+  nurAb inkrafttreten erklaertAm
+    (if alsVertreterAmVertragBeteiligt then .ausgeschlossen else widerrufRechtzeitig87 entscheidungErsterInstanz tag)
 
 /-- Die Form des Widerrufs. -/
 inductive Widerrufsform87 where
@@ -202,31 +215,33 @@ inductive Stelle87 where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- **§ 87 Abs 2 Satz 1 und 2:** Bei anhängigem Verfahren ist der Widerruf bei Gericht anzubringen; bei Zustimmung vor oder durch eine vermittelnde Stelle auch dieser gegenüber. Ohne anhängiges Verfahren regelt Abs 2 nichts.
+/-- **§ 87 Abs 2 Satz 1 und 2:** Bei anhängigem Verfahren ist der Widerruf bei Gericht anzubringen (Satz 1). Wurde die Zustimmung vor einer vermittelnden Stelle abgegeben oder ihr übergeben, kann er
+    auch dieser gegenüber erklärt werden (Satz 2 ohne Voraussetzung der Anhängigkeit). Sonst regelt Abs 2 ohne anhängiges Verfahren nichts.
     * @key 20003047/p87/abs2/satz1
     * @key 20003047/p87/abs2/satz2 -/
 def widerrufAdressat87 (verfahrenAnhaengig zustimmungBeiVermittlungsstelle : Bool) (s : Stelle87) : Ausgang :=
-  if !verfahrenAnhaengig then .nichtGeregelt
-  else match s with
-    | .gericht => .besteht
-    | .vermittelndeStelle => if zustimmungBeiVermittlungsstelle then .besteht else .ausgeschlossen
-    | .sonstige => .ausgeschlossen
+  match s with
+  | .gericht => if verfahrenAnhaengig then .besteht else .nichtGeregelt
+  | .vermittelndeStelle => if zustimmungBeiVermittlungsstelle then .besteht else if verfahrenAnhaengig then .ausgeschlossen else .nichtGeregelt
+  | .sonstige => if verfahrenAnhaengig then .ausgeschlossen else .nichtGeregelt
 
 /-- **§ 87 Abs 2 Satz 3:** Hat die Stelle den Widerruf unverzüglich an das Gericht weiterzuleiten?
     * @key 20003047/p87/abs2/satz3 -/
 def weiterleitungspflicht87 (widerrufBeiStelleEingegangen : Bool) : Ausgang := if widerrufBeiStelleEingegangen then .besteht else .nichtGeregelt
 
-/-- **§ 87 Abs 3:** Bleibt die Zustimmung für ein (weiteres) Verfahren wirksam? Solange sie nicht rechtzeitig widerrufen wurde. `widerrufAm`: ‚none‘ ohne Widerruf; `entscheidung`: die erster Instanz, nach der ein Widerruf zu spät ist.
+/-- **§ 87 Abs 3 (§ 204 Abs 1):** Bleibt die am `erklaertAm` erklärte Zustimmung für ein (weiteres) Verfahren wirksam? Solange sie nicht rechtzeitig widerrufen wurde. `widerrufAm`: ‚none‘ ohne
+    Widerruf; `entscheidung`: die erster Instanz, nach der ein Widerruf zu spät ist. Für vor 2005 erklärte Zustimmungen kein Ergebnis.
     * @key 20003047/p87/abs3 -/
-def zustimmungVerwendbar87 (widerrufAm entscheidung : Option Tag) (heute : Tag) : Ausgang :=
-  match widerrufAm with
-  | none => .besteht
-  | some w =>
-    if heute < w then .besteht
-    else match widerrufZulaessig87 entscheidung false w with
-      | .besteht => .ausgeschlossen
-      | .ausgeschlossen => .besteht
-      | _ => .offen
+def zustimmungVerwendbar87 (erklaertAm : Datum) (widerrufAm entscheidung : Option Tag) (heute : Tag) : Option Ausgang :=
+  nurAb inkrafttreten erklaertAm
+    (match widerrufAm with
+     | none => .besteht
+     | some w =>
+       if heute < w then .besteht
+       else match widerrufRechtzeitig87 entscheidung w with
+         | .besteht => .ausgeschlossen
+         | .ausgeschlossen => .besteht
+         | _ => .offen)
 
 /-- Wer auf Mitteilung und Zustellung verzichten soll (§ 88 Abs 1). -/
 inductive Berechtigter88 where
@@ -313,14 +328,35 @@ inductive Anzuhoerender where
   | sonstige
   deriving DecidableEq, Repr
 
-/-- **§ 90 Abs 1:** Ist vor der Bewilligung zu hören? Bei einem minderjährigen Wahlkind dieses (sinngemäß § 105) und der Kinder- und Jugendhilfeträger. Vor dem 26. April 2017 ohne Ergebnis.
+/-- Die Ausnahmen des § 105 Abs 2 für das minderjährige Kind (Wertungen). -/
+structure Befragung105 where
+  /-- Durch die Befragung oder den damit verbundenen Aufschub wäre das Wohl gefährdet. -/
+  wohlGefaehrdet : Wertung
+  /-- Im Hinblick auf die Verständnisfähigkeit ist offenbar keine überlegte Äußerung zu erwarten. -/
+  ueberlegteAeusserungOffenbarNichtZuErwarten : Wertung
+
+/-- **§ 90 Abs 1 (mit § 105 Abs 2):** Ist vor der Bewilligung zu hören? Bei einem minderjährigen Wahlkind dieses (sinngemäß § 105) und der Kinder- und Jugendhilfeträger. Die Anhörung des Kindes hat zu
+    unterbleiben, sobald eine der Ausnahmen feststeht (‚soweit‘: als Ganzes modelliert, ein teilweises Unterbleiben ist nicht gesondert erfasst). Vor dem 26. April 2017 ohne Ergebnis.
     * @key 20003047/p90/abs1 -/
-def anhoerung90 (tag : Datum) (minderjaehrigesWahlkind : Bool) (p : Anzuhoerender) : Option Ausgang :=
+def anhoerung90 (tag : Datum) (minderjaehrigesWahlkind : Bool) (p : Anzuhoerender) (b : Befragung105) : Option Ausgang :=
   nurGeltend 90 1 tag
     (if !minderjaehrigesWahlkind then .nichtGeregelt
      else match p with
-       | .minderjaehrigesKind | .kinderUndJugendhilfetraeger => .besteht
+       | .minderjaehrigesKind =>
+         match Wertung.oder b.wohlGefaehrdet b.ueberlegteAeusserungOffenbarNichtZuErwarten with
+         | .ja => .ausgeschlossen
+         | .nein => .besteht
+         | .offen => .offen
+       | .kinderUndJugendhilfetraeger => .besteht
        | .sonstige => .nichtGeregelt)
+
+/-- **§ 90 Abs 1 Z 1 mit § 105 Abs 1 Satz 2:** Kann das Kind durch andere (Kinder- und Jugendhilfeträger, Familiengerichtshilfe, Jugendgerichtshilfe, Sachverständige) gehört werden statt persönlich vor
+    Gericht? Wenn es noch nicht zehn ist, die Entwicklung oder der Gesundheitszustand es erfordert oder sonst keine ernsthafte, unbeeinflusste Meinung zu erwarten ist (ein ‚kann‘); sonst sagt Satz 2 nichts. -/
+def anhoerungDurchAndere105 (zehntesLebensjahrVollendet : Bool) (entwicklungOderGesundheitErfordert ernsthafteMeinungNichtZuErwarten : Wertung) : Ausgang :=
+  match Wertung.oder (Wertung.ofBool (!zehntesLebensjahrVollendet)) (Wertung.oder entwicklungOderGesundheitErfordert ernsthafteMeinungNichtZuErwarten) with
+  | .ja => .besteht
+  | .nein => .nichtGeregelt
+  | .offen => .offen
 
 /-- Das Verfahren, in dem sich die Frage stellt. -/
 inductive Verfahren90 where
@@ -328,22 +364,23 @@ inductive Verfahren90 where
   | bewilligung
   /-- Aufhebung der Annahme (§ 91). -/
   | aufhebung
-  /-- Ein anderes Verfahren. -/
-  | anderes
+  /-- Ein anderes Verfahren, mit seiner Art für den Abänderungsantrag. -/
+  | anderes (art : AustrianLawLean.AussStrG.Abaenderungsantrag.Verfahrensart72)
   deriving DecidableEq, Repr
 
-/-- **§ 90 Abs 2 Satz 1 und § 91:** Ist ein Abänderungsantrag zulässig? Im Adoptions- und im Aufhebungsverfahren nicht; sonst nach § 72 (`Abaenderungsantrag.abaenderungStatthaft72`).
+/-- **§ 90 Abs 2 Satz 1 und § 91:** Ist ein Abänderungsantrag zulässig? Im Adoptions- und im Aufhebungsverfahren nicht (`Verfahrensart72.annahmeAnKindesStatt`, `Abaenderungsantrag.abaenderungStatthaft72`); sonst nach § 72 für die genannte Art.
     * @key 20003047/p90/abs2/satz1 -/
 def abaenderungZulaessig90 (v : Verfahren90) (sachbeschluss rechtskraeftig : Bool) (durchAnderesVerfahrenBeseitigbar : Wertung) : Ausgang :=
   match v with
-  | .bewilligung | .aufhebung => .ausgeschlossen
-  | .anderes => AustrianLawLean.AussStrG.Abaenderungsantrag.abaenderungStatthaft72 sachbeschluss rechtskraeftig durchAnderesVerfahrenBeseitigbar
+  | .bewilligung | .aufhebung =>
+    AustrianLawLean.AussStrG.Abaenderungsantrag.abaenderungStatthaft72 .annahmeAnKindesStatt sachbeschluss rechtskraeftig durchAnderesVerfahrenBeseitigbar
+  | .anderes art => AustrianLawLean.AussStrG.Abaenderungsantrag.abaenderungStatthaft72 art sachbeschluss rechtskraeftig durchAnderesVerfahrenBeseitigbar
 
 /-- **§ 90 Abs 2 Satz 1 und § 91:** Werden Kosten ersetzt? Im Adoptions- und Aufhebungsverfahren nicht.
     * @key 20003047/p90/abs2/satz1 -/
 def kostenersatz90 : Verfahren90 → Ausgang
   | .bewilligung | .aufhebung => .ausgeschlossen
-  | .anderes => .nichtGeregelt
+  | .anderes _ => .nichtGeregelt
 
 /-- Über wen die Strafregisterauskunft eingeholt wird. -/
 inductive Person90 where
@@ -402,20 +439,23 @@ theorem ausstr_adoption_bezeichnung_verzicht :
     belehrung86 true true = .besteht ∧ belehrung86 true false = .nichtGeregelt ∧ belehrung86 false true = .nichtGeregelt := by decide
 
 theorem ausstr_adoption_widerruf :
-    widerrufZulaessig87 none false 100 = .besteht ∧ widerrufZulaessig87 (some 100) false 99 = .besteht ∧ widerrufZulaessig87 (some 100) false 100 = .offen ∧
-    widerrufZulaessig87 (some 100) false 101 = .ausgeschlossen ∧ widerrufZulaessig87 none true 100 = .ausgeschlossen ∧
+    widerrufZulaessig87 ⟨2026, 3, 1⟩ none false 100 = some .besteht ∧ widerrufZulaessig87 ⟨2026, 3, 1⟩ (some 100) false 99 = some .besteht ∧
+    widerrufZulaessig87 ⟨2026, 3, 1⟩ (some 100) false 100 = some .offen ∧ widerrufZulaessig87 ⟨2026, 3, 1⟩ (some 100) false 101 = some .ausgeschlossen ∧
+    widerrufZulaessig87 ⟨2026, 3, 1⟩ none true 100 = some .ausgeschlossen ∧ widerrufZulaessig87 ⟨2004, 12, 31⟩ none false 100 = none ∧
+    widerrufZulaessig87 ⟨2005, 1, 1⟩ none false 100 = some .besteht ∧
     widerrufsform87 .schriftlich = .besteht ∧ widerrufsform87 .vorGericht = .besteht ∧ widerrufsform87 .muendlichSonst = .nichtGeregelt := by decide
 
 theorem ausstr_adoption_widerruf_adressat :
     widerrufAdressat87 true false .gericht = .besteht ∧ widerrufAdressat87 true true .vermittelndeStelle = .besteht ∧
     widerrufAdressat87 true false .vermittelndeStelle = .ausgeschlossen ∧ widerrufAdressat87 true true .sonstige = .ausgeschlossen ∧
-    widerrufAdressat87 false true .gericht = .nichtGeregelt ∧ weiterleitungspflicht87 true = .besteht ∧ weiterleitungspflicht87 false = .nichtGeregelt := by decide
+    widerrufAdressat87 false true .gericht = .nichtGeregelt ∧ widerrufAdressat87 false true .vermittelndeStelle = .besteht ∧
+    widerrufAdressat87 false false .vermittelndeStelle = .nichtGeregelt ∧ widerrufAdressat87 false true .sonstige = .nichtGeregelt ∧ weiterleitungspflicht87 true = .besteht ∧ weiterleitungspflicht87 false = .nichtGeregelt := by decide
 
 theorem ausstr_adoption_verwendbar :
-    zustimmungVerwendbar87 none none 100 = .besteht ∧ zustimmungVerwendbar87 (some 50) none 100 = .ausgeschlossen ∧
-    zustimmungVerwendbar87 (some 50) none 49 = .besteht ∧ zustimmungVerwendbar87 (some 50) (some 60) 100 = .ausgeschlossen ∧
-    zustimmungVerwendbar87 (some 60) (some 60) 100 = .offen ∧ zustimmungVerwendbar87 (some 61) (some 60) 100 = .besteht ∧
-    zustimmungVerwendbar87 (some 100) none 100 = .ausgeschlossen := by decide
+    zustimmungVerwendbar87 ⟨2026, 3, 1⟩ none none 100 = some .besteht ∧ zustimmungVerwendbar87 ⟨2026, 3, 1⟩ (some 50) none 100 = some .ausgeschlossen ∧
+    zustimmungVerwendbar87 ⟨2026, 3, 1⟩ (some 50) none 49 = some .besteht ∧ zustimmungVerwendbar87 ⟨2026, 3, 1⟩ (some 50) (some 60) 100 = some .ausgeschlossen ∧
+    zustimmungVerwendbar87 ⟨2026, 3, 1⟩ (some 60) (some 60) 100 = some .offen ∧ zustimmungVerwendbar87 ⟨2026, 3, 1⟩ (some 61) (some 60) 100 = some .besteht ∧
+    zustimmungVerwendbar87 ⟨2026, 3, 1⟩ (some 100) none 100 = some .ausgeschlossen ∧ zustimmungVerwendbar87 ⟨2004, 12, 31⟩ none none 100 = none := by decide
 
 theorem ausstr_adoption_inkognito :
     inkognitoBedingung88 ⟨2026, 3, 1⟩ true true .zustimmungsberechtigt = some .besteht ∧
@@ -452,18 +492,22 @@ theorem ausstr_adoption_wirksamkeit_und_tod :
     todHindertBewilligung .annehmender 9 10 = .nichtGeregelt ∧ todHindertBewilligung .wahlkind 11 10 = .nichtGeregelt := by decide
 
 theorem ausstr_adoption_anhoerung :
-    anhoerung90 ⟨2026, 3, 1⟩ true .minderjaehrigesKind = some .besteht ∧ anhoerung90 ⟨2026, 3, 1⟩ true .kinderUndJugendhilfetraeger = some .besteht ∧
-    anhoerung90 ⟨2026, 3, 1⟩ true .sonstige = some .nichtGeregelt ∧ anhoerung90 ⟨2026, 3, 1⟩ false .minderjaehrigesKind = some .nichtGeregelt ∧
-    anhoerung90 ⟨2017, 4, 25⟩ true .minderjaehrigesKind = none := by decide
+    anhoerung90 ⟨2026, 3, 1⟩ true .minderjaehrigesKind ⟨.nein, .nein⟩ = some .besteht ∧ anhoerung90 ⟨2026, 3, 1⟩ true .minderjaehrigesKind ⟨.ja, .offen⟩ = some .ausgeschlossen ∧
+    anhoerung90 ⟨2026, 3, 1⟩ true .minderjaehrigesKind ⟨.nein, .ja⟩ = some .ausgeschlossen ∧ anhoerung90 ⟨2026, 3, 1⟩ true .minderjaehrigesKind ⟨.offen, .nein⟩ = some .offen ∧
+    anhoerung90 ⟨2026, 3, 1⟩ true .kinderUndJugendhilfetraeger ⟨.ja, .ja⟩ = some .besteht ∧
+    anhoerung90 ⟨2026, 3, 1⟩ true .sonstige ⟨.nein, .nein⟩ = some .nichtGeregelt ∧ anhoerung90 ⟨2026, 3, 1⟩ false .minderjaehrigesKind ⟨.nein, .nein⟩ = some .nichtGeregelt ∧
+    anhoerung90 ⟨2017, 4, 25⟩ true .minderjaehrigesKind ⟨.nein, .nein⟩ = none := by decide
+
+theorem ausstr_adoption_anhoerung_andere :
+    anhoerungDurchAndere105 false .nein .nein = .besteht ∧ anhoerungDurchAndere105 true .ja .nein = .besteht ∧ anhoerungDurchAndere105 true .nein .ja = .besteht ∧
+    anhoerungDurchAndere105 true .nein .nein = .nichtGeregelt ∧ anhoerungDurchAndere105 true .offen .nein = .offen := by decide
 
 theorem ausstr_adoption_abaenderung (b : Wertung) :
     abaenderungZulaessig90 .bewilligung true true b = .ausgeschlossen ∧ abaenderungZulaessig90 .aufhebung true true b = .ausgeschlossen ∧
-    abaenderungZulaessig90 .anderes true true .nein =
-      AustrianLawLean.AussStrG.Abaenderungsantrag.abaenderungStatthaft72 true true .nein ∧
-    abaenderungZulaessig90 .anderes true true .nein = .besteht ∧ kostenersatz90 .bewilligung = .ausgeschlossen ∧
-    kostenersatz90 .aufhebung = .ausgeschlossen ∧ kostenersatz90 .anderes = .nichtGeregelt := by
-  refine ⟨rfl, rfl, rfl, ?_, rfl, rfl, rfl⟩
-  decide
+    abaenderungZulaessig90 (.anderes .andere) true true .nein = .besteht ∧ abaenderungZulaessig90 (.anderes .obsorgeOderKontakte) true true .nein = .ausgeschlossen ∧
+    kostenersatz90 .bewilligung = .ausgeschlossen ∧ kostenersatz90 .aufhebung = .ausgeschlossen ∧ kostenersatz90 (.anderes .andere) = .nichtGeregelt := by
+  refine ⟨?_, ?_, rfl, rfl, rfl, rfl, rfl⟩ <;> simp [abaenderungZulaessig90, AustrianLawLean.AussStrG.Abaenderungsantrag.abaenderungStatthaft72,
+    AustrianLawLean.AussStrG.Abaenderungsantrag.abaenderungAusgeschlossen]
 
 theorem ausstr_adoption_strafregister :
     strafregisterauskunft90 ⟨2026, 3, 1⟩ true .wahlelternteil = some .besteht ∧

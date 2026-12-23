@@ -393,6 +393,8 @@
         "NOR40154956"
       ],
       "dateien": [
+        "AustrianLawLean/AussStrG/AuslandsAnerkennung.lean",
+        "AustrianLawLean/AussStrG/Eheverfahren.lean",
         "AustrianLawLean/EO/Rechtshandlung438.lean",
         "AustrianLawLean/EPG/Aufloesung.lean",
         "AustrianLawLean/EPG/Aufteilung.lean",

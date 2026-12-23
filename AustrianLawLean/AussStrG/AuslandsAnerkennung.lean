@@ -10,10 +10,15 @@ import AustrianLawLean.AussStrG.Rekurs
 # Anerkennung ausländischer Entscheidungen über Adoption und Ehe (§§ 91a bis 91d, 97 bis 100 AußStrG)
 
 Ob eine ausländische Entscheidung anerkannt wird, wer den Antrag stellen kann, welche Beilagen nötig sind, wer einbezogen wird, und die längere Rekursfrist. **Ab wann:**
-§§ 91a bis 91d seit 1. Jänner 2010 (§ 207e), §§ 97 bis 100 seit 1. Jänner 2005 (§ 199). Die Fristen rechnet `AussStrG.Fristen` (§ 23).
+§§ 91a bis 91d seit 1. Jänner 2010 (§ 207e), §§ 97 bis 100 seit 1. Jänner 2005 (§ 199). Die Fristen rechnet `AussStrG.Fristen` (§ 23), die Rechtzeitigkeit `AussStrG.Rekurs.rekursRechtzeitig46` mit der Sonderfrist.
+
+**Eingetragene Partner:** Nach § 43 Abs 1 Z 2 EPG sind „§§ 93 bis 98 und 99 Außerstreitgesetz“ auf eingetragene Partner, Partnersachen oder Partnerangelegenheiten sinngemäß anzuwenden, also die
+§§ 97, 98 und 99; § 100 ist in der Aufzählung nicht genannt.
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 91a (`NOR40108860`), § 91b (`NOR40108862`), § 91c (`NOR40108863`),
 § 91d (`NOR40108864`), § 97 (`NOR40046725`), § 98 (`NOR40046726`), § 99 (`NOR40046727`), § 100 (`NOR40046728`). §§ 91a bis 91d gibt es vor 2010 nicht; die §§ 97 bis 100 sind seit 2005 unverändert.
+
+EPG: Fassung RIS 23. Dezember 2026, Gesetzesnummer `20006586`: § 43 (`NOR40233249`).
 
 Zitate:
 * **§ 91a AußStrG:**
@@ -36,6 +41,8 @@ Zitate:
   * § 91c: „Die §§ 91a und 91b sind auf Anträge, mit denen die Nichtanerkennung ausländischer Entscheidungen über eine Annahme an Kindes statt geltend gemacht wird, entsprechend anzuwenden.“
 * **§ 91d AußStrG:**
   * § 91d: „Die §§ 91a bis 91c sind nicht anzuwenden, soweit nach Völkerrecht Anderes bestimmt ist.“
+* **§ 43 EPG:**
+  * § 43 Abs 1 Z 2: „§§ 93 bis 98 und 99 Außerstreitgesetz, BGBl. I Nr. 111/2003;“
 * **§ 97 AußStrG:**
   * § 97 Abs 1 Satz 1: „Eine ausländische Entscheidung über die Trennung ohne Auflösung des Ehebandes, die Ehescheidung oder die Ungültigerklärung einer Ehe sowie über die Feststellung des Bestehens oder Nichtbestehens einer Ehe wird in Österreich anerkannt, wenn sie rechtskräftig ist und kein Grund zur Verweigerung der Anerkennung vorliegt.“
   * § 97 Abs 1 Satz 2: „Die Anerkennung kann als Vorfrage selbständig beurteilt werden, ohne dass es eines besonderen Verfahrens bedarf.“
@@ -81,8 +88,8 @@ gefunden. Entscheidungstext: 2 Ob 238/13h (zu §§ 91a ff).
 ## Spannungen
 
 **Wortlautfragen.**
-* § 91d nennt nur ‚Völkerrecht‘, § 100 auch Rechtsakte der Europäischen Gemeinschaften. Für Unionsrecht in Adoptionssachen sagt § 91d nichts; das Modell gibt dann ‚offen‘
-  (der Vorrang des Unionsrechts folgt nicht aus diesem Text).
+* § 91d nennt nur ‚Völkerrecht‘, § 100 auch Rechtsakte der Europäischen Gemeinschaften. Lesart: Bestimmt Unionsrecht in Adoptionssachen etwas anderes, geht es wegen seines Anwendungsvorrangs vor;
+  das folgt nicht aus § 91d und gilt unabhängig von ihm. Ob es eine solche Bestimmung gibt, ist Eingabe.
 * § 91b Abs 1 und § 98 Abs 1 geben das Antragsrecht dem, ‚der ein rechtliches Interesse daran hat‘. Lesart: ohne Interesse kein Antragsrecht.
 
 ## Befunde
@@ -94,11 +101,11 @@ gefunden. Entscheidungstext: 2 Ob 238/13h (zu §§ 91a ff).
 ## Annahmen
 
 * ‚offensichtlich‘, ‚offenkundig‘, der ordre public, das Kindeswohl und die Zuständigkeit nach österreichischem Recht sind Wertungen.
-* Ob Völkerrecht oder EU-Recht etwas anderes bestimmen, ist Eingabe mit Belegstelle.
+* Ob Völkerrecht oder EU-Recht etwas anderes bestimmen, ist Eingabe mit Belegstelle. Ist das offen, ist auch das Ergebnis offen: Die andere Regel könnte andere Voraussetzungen haben.
 
 ## Nicht modelliert
 
-* Die Verfahren nach Völkerrecht und EU-Verordnungen selbst (Brüssel IIb-VO (EU) 2019/1111, Haager Übereinkommen).
+* Die Verfahren nach Völkerrecht und EU-Verordnungen selbst (Verordnung (EU) 2019/1111, Haager Übereinkommen).
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -129,16 +136,9 @@ def beginn : Art → Datum
   | .adoption => fassungAb91a
   | .ehe => inkrafttreten
 
-/-- Woher die andere Regel kommt. -/
-inductive Quelle where
-  | voelkerrecht
-  | unionsrecht
-  deriving DecidableEq, Repr
-
-/-- Die Eingabe zum Vorrang: ob etwas anderes bestimmt ist, woher, und die Belegstelle. -/
+/-- Die Eingabe zum Vorrang: ob Völkerrecht oder Unionsrecht etwas anderes bestimmt, und die Belegstelle. -/
 structure Vorrang where
   andersBestimmt : Wertung
-  quelle : Quelle
   belegstelle : String
   deriving DecidableEq, Repr
 
@@ -159,17 +159,24 @@ structure Lage where
   unvereinbar : Wertung
   /-- Die Behörde wäre bei Anwendung österreichischen Rechts international nicht zuständig gewesen. -/
   unzustaendigNachOesterreichischemRecht : Wertung
+  /-- Eine Person, deren Zustimmungsrechte verletzt sein sollen, hat die Versagung beantragt (§ 91a Abs 3, nur Adoption). -/
+  zustimmungsberechtigterBeantragtVersagung : Bool
+  /-- Die Zustimmungsrechte dieser Person wurden nach dem anzuwendenden Recht nicht gewahrt. -/
+  zustimmungsrechtNichtGewahrt : Wertung
 
-/-- Die Gründe, die Anerkennung zu verweigern (§ 91a Abs 2, § 97 Abs 2). -/
+/-- Die Gründe, die Anerkennung zu verweigern (§ 91a Abs 2 und 3, § 97 Abs 2). -/
 inductive Grund where
   | ordrePublic
   | gehoer
   | unvereinbarkeit
   | unzustaendigkeit
+  /-- § 91a Abs 3, nur Adoption und nur auf Antrag. -/
+  | zustimmungsrechte
   deriving DecidableEq, Repr
 
-/-- **§ 91a Abs 2, § 97 Abs 2:** Liegt dieser Grund vor? Adoption: Z 1 auch Widerspruch zum Kindeswohl; das Gehör nur, wenn keine offenkundige Zustimmung.
+/-- **§ 91a Abs 2 und 3, § 97 Abs 2:** Liegt dieser Grund vor? Adoption: Z 1 auch Widerspruch zum Kindeswohl, dazu auf Antrag verletzte Zustimmungsrechte; das Gehör nur, wenn keine offenkundige Zustimmung.
     * @key 20003047/p91a/abs2
+    * @key 20003047/p91a/abs3
     * @key 20003047/p97/abs2 -/
 def grundLiegtVor (a : Art) (l : Lage) : Grund → Wertung
   | .ordrePublic => match a with
@@ -178,13 +185,16 @@ def grundLiegtVor (a : Art) (l : Lage) : Grund → Wertung
   | .gehoer => Wertung.und (Wertung.nicht l.gehoerGewahrt) (Wertung.nicht l.offenkundigEinverstanden)
   | .unvereinbarkeit => l.unvereinbar
   | .unzustaendigkeit => l.unzustaendigNachOesterreichischemRecht
+  | .zustimmungsrechte => match a with
+    | .adoption => Wertung.und (Wertung.ofBool l.zustimmungsberechtigterBeantragtVersagung) l.zustimmungsrechtNichtGewahrt
+    | .ehe => .nein
 
-/-- Die vier Gründe in der Reihenfolge des Gesetzes. -/
-def alleGruende : List Grund := [.ordrePublic, .gehoer, .unvereinbarkeit, .unzustaendigkeit]
+/-- Die Gründe in der Reihenfolge des Gesetzes. -/
+def alleGruende : List Grund := [.ordrePublic, .gehoer, .unvereinbarkeit, .unzustaendigkeit, .zustimmungsrechte]
 
-/-- **§ 91a Abs 2, § 97 Abs 2:** Ist die Anerkennung zu verweigern? Sobald ein Grund vorliegt. -/
+/-- **§ 91a Abs 2 und 3, § 97 Abs 2:** Ist die Anerkennung zu verweigern? Sobald ein Grund vorliegt. -/
 def verweigern (a : Art) (l : Lage) : Wertung :=
-  Wertung.oder (grundLiegtVor a l .ordrePublic) (Wertung.oder (grundLiegtVor a l .gehoer) (Wertung.oder (grundLiegtVor a l .unvereinbarkeit) (grundLiegtVor a l .unzustaendigkeit)))
+  alleGruende.foldl (fun w g => Wertung.oder w (grundLiegtVor a l g)) .nein
 
 /-- Das Ergebnis der Prüfung. -/
 inductive Ergebnis where
@@ -196,26 +206,22 @@ inductive Ergebnis where
   | andereRegel (belegstelle : String)
   deriving DecidableEq, Repr
 
-/-- **§ 91d, § 100:** Verdrängt die andere Regel die Bestimmungen? Bei Ehen Völkerrecht und Unionsrecht, bei Adoptionen nach dem Text nur Völkerrecht (Unionsrecht dort offen).
+/-- **§ 91a Abs 1, § 97 Abs 1 (mit §§ 91d, 100):** Wird die Entscheidung anerkannt? Rechtskräftig und ohne Versagungsgrund, ohne besonderes Verfahren. Bestimmt Völkerrecht (§§ 91d, 100) oder, wegen
+    seines Anwendungsvorrangs, Unionsrecht etwas anderes, sind diese Bestimmungen nicht anzuwenden; ist das offen, ist es auch das Ergebnis. Vor dem Beginn der Bestimmungen ‚none‘.
+    * @key 20003047/p91a/abs1/satz1
+    * @key 20003047/p97/abs1/satz1
     * @key 20003047/p91d/t1
     * @key 20003047/p100/t1 -/
-def verdraengt (a : Art) (v : Vorrang) : Wertung :=
-  match a, v.quelle with
-  | .adoption, .unionsrecht => Wertung.und v.andersBestimmt .offen
-  | _, _ => v.andersBestimmt
-
-/-- **§ 91a Abs 1, § 97 Abs 1 (mit §§ 91d, 100):** Wird die Entscheidung anerkannt? Rechtskräftig und ohne Versagungsgrund, ohne besonderes Verfahren. Vor dem Beginn der Bestimmungen ‚none‘. Feststehendes schlägt Offenes.
-    * @key 20003047/p91a/abs1/satz1
-    * @key 20003047/p97/abs1/satz1 -/
 def ergebnis (a : Art) (tag : Datum) (l : Lage) (v : Vorrang) : Option Ergebnis :=
   nurAb (beginn a) tag
-    (match verdraengt a v with
+    (match v.andersBestimmt with
      | .ja => .andereRegel v.belegstelle
-     | w =>
+     | .offen => .offen
+     | .nein =>
        let gruende := alleGruende.filter (fun g => decide (grundLiegtVor a l g = .ja))
        match Wertung.und (Wertung.und l.entscheidung l.rechtskraeftig) (Wertung.nicht (verweigern a l)) with
        | .nein => .nichtAnerkannt gruende
-       | .ja => if w = .nein then .anerkannt else .offen
+       | .ja => .anerkannt
        | .offen => .offen)
 
 /-- Die Art des Antrags. -/
@@ -332,16 +338,26 @@ def rekursfristAnerkennung (k : Fristkalender) (a : Art) (entscheidungAm zustell
      | .ja => .am (monatsfrist23 k zustellung 2)
      | .offen => .offen (monatsfrist23 k zustellung 1) (monatsfrist23 k zustellung 2))
 
+/-- **§ 91b Abs 4, § 98 Abs 4 mit § 46 Abs 1 und § 23:** Ist Rekurs oder Rekursbeantwortung rechtzeitig (Postlauf, `Rekurs.rekursRechtzeitig46` mit der Sonderfrist)? `zustellung` ist die an diese Partei
+    (für die Beantwortung die der Gleichschrift). Ist das Fristende offen und hängt das Ergebnis davon ab, offen; ebenso vor dem Beginn der Bestimmungen. -/
+def rechtzeitigAnerkennung (k : Fristkalender) (a : Art) (entscheidungAm zustellung : Datum) (l : Rekurslage) (aufgabe einlangen : Tag) (anZustaendigesGerichtAdressiert : Bool) : Wertung :=
+  let pruefen (ende : Tag) : Wertung :=
+    AustrianLawLean.AussStrG.Rekurs.rekursRechtzeitig46 k (.endet ende) zustellung.toTag aufgabe einlangen anZustaendigesGerichtAdressiert
+  match rekursfristAnerkennung k a entscheidungAm zustellung l with
+  | some (.am e) => pruefen e
+  | some (.offen frueh spaet) => if pruefen frueh = pruefen spaet then pruefen frueh else .offen
+  | none => .offen
+
 /-- **Die eine Funktion für die Rekursfrist mit Sonderfrist:** Ohne Anerkennungsverfahren die vierzehn Tage des § 46 Abs 1, sonst die Sonderfrist des § 91b Abs 4 bzw. § 98 Abs 4. -/
 def rekursfrist (k : Fristkalender) (entscheidungAm zustellung : Datum) : Option (Art × Rekurslage) → Option Ende
   | none => some (.am (AustrianLawLean.AussStrG.Rekurs.rekursfristEnde46 k zustellung.toTag))
   | some (a, l) => rekursfristAnerkennung k a entscheidungAm zustellung l
 
 /-- Eine unbedenkliche Entscheidung. -/
-def musterLage : Lage := ⟨.ja, .ja, .nein, .nein, .ja, .nein, .nein, .nein⟩
+def musterLage : Lage := ⟨.ja, .ja, .nein, .nein, .ja, .nein, .nein, .nein, false, .nein⟩
 
 /-- Kein Vorrang anderer Regeln. -/
-def keinVorrang : Vorrang := ⟨.nein, .voelkerrecht, ""⟩
+def keinVorrang : Vorrang := ⟨.nein, ""⟩
 
 theorem ausstr_anerkennung_grundfall :
     ergebnis .ehe ⟨2026, 3, 1⟩ musterLage keinVorrang = some .anerkannt ∧ ergebnis .adoption ⟨2026, 3, 1⟩ musterLage keinVorrang = some .anerkannt ∧
@@ -367,12 +383,20 @@ theorem ausstr_anerkennung_kindeswohl_nur_adoption :
     ergebnis .ehe ⟨2026, 3, 1⟩ { musterLage with kindeswohlWiderspruch := .ja } keinVorrang = some .anerkannt := by decide
 
 theorem ausstr_anerkennung_vorrang :
-    ergebnis .ehe ⟨2026, 3, 1⟩ musterLage ⟨.ja, .unionsrecht, "VO (EU) 2019/1111 Art 30"⟩ = some (.andereRegel "VO (EU) 2019/1111 Art 30") ∧
-    ergebnis .adoption ⟨2026, 3, 1⟩ musterLage ⟨.ja, .voelkerrecht, "Haager Übereinkommen"⟩ = some (.andereRegel "Haager Übereinkommen") ∧
-    ergebnis .adoption ⟨2026, 3, 1⟩ musterLage ⟨.ja, .unionsrecht, "x"⟩ = some .offen ∧
-    ergebnis .ehe ⟨2026, 3, 1⟩ musterLage ⟨.offen, .voelkerrecht, "x"⟩ = some .offen ∧
-    ergebnis .ehe ⟨2026, 3, 1⟩ { musterLage with rechtskraeftig := .nein } ⟨.offen, .voelkerrecht, "x"⟩ = some (.nichtAnerkannt []) ∧
-    ergebnis .adoption ⟨2026, 3, 1⟩ musterLage ⟨.nein, .unionsrecht, "x"⟩ = some .anerkannt := by decide
+    ergebnis .ehe ⟨2026, 3, 1⟩ musterLage ⟨.ja, "VO (EU) 2019/1111"⟩ = some (.andereRegel "VO (EU) 2019/1111") ∧
+    ergebnis .adoption ⟨2026, 3, 1⟩ musterLage ⟨.ja, "Haager Übereinkommen"⟩ = some (.andereRegel "Haager Übereinkommen") ∧
+    ergebnis .ehe ⟨2026, 3, 1⟩ musterLage ⟨.offen, "x"⟩ = some .offen ∧
+    ergebnis .ehe ⟨2026, 3, 1⟩ { musterLage with rechtskraeftig := .nein } ⟨.offen, "x"⟩ = some .offen ∧
+    ergebnis .ehe ⟨2026, 3, 1⟩ { musterLage with ordrePublicWiderspruch := .ja } ⟨.offen, "x"⟩ = some .offen ∧
+    ergebnis .adoption ⟨2026, 3, 1⟩ musterLage ⟨.nein, "x"⟩ = some .anerkannt := by decide
+
+/-- § 91a Abs 3: Nur auf Antrag und nur bei Adoptionen; dann ist die Anerkennung zu verweigern. -/
+theorem ausstr_anerkennung_zustimmungsgrund :
+    ergebnis .adoption ⟨2026, 3, 1⟩ { musterLage with zustimmungsberechtigterBeantragtVersagung := true, zustimmungsrechtNichtGewahrt := .ja } keinVorrang
+      = some (.nichtAnerkannt [.zustimmungsrechte]) ∧
+    ergebnis .adoption ⟨2026, 3, 1⟩ { musterLage with zustimmungsberechtigterBeantragtVersagung := true, zustimmungsrechtNichtGewahrt := .offen } keinVorrang = some .offen ∧
+    ergebnis .adoption ⟨2026, 3, 1⟩ { musterLage with zustimmungsberechtigterBeantragtVersagung := false, zustimmungsrechtNichtGewahrt := .ja } keinVorrang = some .anerkannt ∧
+    ergebnis .ehe ⟨2026, 3, 1⟩ { musterLage with zustimmungsberechtigterBeantragtVersagung := true, zustimmungsrechtNichtGewahrt := .ja } keinVorrang = some .anerkannt := by decide
 
 theorem ausstr_anerkennung_antragsart :
     antragErfolg .anerkennung .anerkannt = .ja ∧ antragErfolg .nichtanerkennung .anerkannt = .nein ∧
@@ -413,6 +437,13 @@ theorem ausstr_anerkennung_rekursfrist :
     rekursfristAnerkennung kalender2026 .adoption ⟨2026, 4, 1⟩ ⟨2026, 4, 10⟩ ⟨false, true, .offen⟩ = some (.offen (tagNr 2026 5 11) (tagNr 2026 6 10)) ∧
     rekursfristAnerkennung kalender2026 .adoption ⟨2009, 12, 31⟩ ⟨2026, 4, 10⟩ ⟨false, true, .ja⟩ = none ∧
     rekursfrist kalender2026 ⟨2026, 4, 1⟩ ⟨2026, 4, 10⟩ none = some (.am (tagNr 2026 4 24)) := by decide
+
+/-- Zustellung am 10. April 2026, Partei im Ausland, erste Beteiligung offen: Einlangen am 11. Mai ist sicher rechtzeitig, Aufgabe am 12. Mai offen, nach dem 10. Juni nicht. -/
+theorem ausstr_anerkennung_rechtzeitig :
+    rechtzeitigAnerkennung kalender2026 .ehe ⟨2026, 4, 1⟩ ⟨2026, 4, 10⟩ ⟨false, true, .offen⟩ (tagNr 2026 5 8) (tagNr 2026 5 11) true = .ja ∧
+    rechtzeitigAnerkennung kalender2026 .ehe ⟨2026, 4, 1⟩ ⟨2026, 4, 10⟩ ⟨false, true, .offen⟩ (tagNr 2026 5 12) (tagNr 2026 5 13) true = .offen ∧
+    rechtzeitigAnerkennung kalender2026 .ehe ⟨2026, 4, 1⟩ ⟨2026, 4, 10⟩ ⟨false, true, .ja⟩ (tagNr 2026 6 11) (tagNr 2026 6 11) true = .nein ∧
+    rechtzeitigAnerkennung kalender2026 .ehe ⟨2004, 12, 31⟩ ⟨2026, 4, 10⟩ ⟨false, true, .ja⟩ (tagNr 2026 5 1) (tagNr 2026 5 1) true = .offen := by decide
 
 theorem ausstr_anerkennung_rekursfrist_wie_46 (k : Fristkalender) (e z : Datum) :
     rekursfrist k e z none = some (.am (AustrianLawLean.AussStrG.Rekurs.rekursfristEnde46 k z.toTag)) ∧

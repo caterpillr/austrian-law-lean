@@ -76,8 +76,11 @@ theorem frage_kosten_ausserstreit :
 
 open AustrianLawLean.AussStrG.Eheverfahren AustrianLawLean.AussStrG.Rekurs AustrianLawLean.Grundlagen.Fristende AustrianLawLean.AVG.Fristen in
 /-- **Frage:** Kann ich nach dem Scheidungstermin meinen Antrag auf einvernehmliche Scheidung noch zurückziehen?
-    **Antwort:** Ja, bis der Scheidungsbeschluss rechtskräftig ist, auch wenn er schon verkündet oder zugestellt wurde (§ 94 Abs 3 AußStrG); dann wird er wirkungslos. Nicht
-    mehr, wenn du nach Vorliegen der schriftlichen Vereinbarung wirksam auf Rechtsmittel und Zurückziehung verzichtet hast (OGH RS0121724). Ein Verzicht, den du erklärt hast,
+    **Antwort:** Ja, bis der Scheidungsbeschluss rechtskräftig ist, auch wenn er schon verkündet oder zugestellt wurde (§ 94 Abs 3 AußStrG); dann wird er wirkungslos. Auch dein
+    Ehegatte kann zurücknehmen. Nicht mehr geht es, wenn du nach Vorliegen der schriftlichen Vereinbarung wirksam auf Rechtsmittel und Zurückziehung verzichtet hast (OGH RS0121724), oder wenn
+    beide wirksam auf Rechtsmittel verzichtet haben, denn dann ist der Beschluss schon formell rechtskräftig, auch wenn die Ehe erst mit der Zustellung aufgelöst wird (OGH 2 Ob 181/06s).
+    Mit der Zurücknahme verliert nach der Rechtsprechung zum früheren Recht auch der Vergleich über die Scheidungsfolgen seine Wirksamkeit (OGH RS0106968). Stirbt ein Ehegatte vor
+    Eintritt der Rechtskraft, wird der Beschluss ebenfalls wirkungslos (§ 94 Abs 3 Satz 3). Eingetragene Partner: Dasselbe gilt sinngemäß (§ 43 Abs 1 Z 2 EPG). Ein Verzicht, den du erklärt hast,
     bevor die Vereinbarung schriftlich vorlag, ist wirkungslos (§ 95 Abs 2). Ohne Verzicht wird der Beschluss erst rechtskräftig, wenn kein Rekurs mehr möglich ist; die Frist
     dafür ist vierzehn Tage ab Zustellung (§ 46 Abs 1). Beispiel: Zustellung am Freitag, 11. Dezember 2026, letzter Tag der Rekursfrist ist Montag, 28. Dezember 2026; die
     Rechtskraft hängt auch von der Zustellung an den anderen Ehegatten ab. Annahmen: Es gilt österreichisches Verfahrensrecht in der heutigen Fassung. Praktisch: Erkläre die
@@ -90,14 +93,17 @@ theorem frage_scheidung_zurueckziehen :
 
 open AustrianLawLean.AussStrG.Eheverfahren in
 /-- **Frage:** Brauche ich für die einvernehmliche Scheidung einen Anwalt?
-    **Antwort:** Nein, du kannst selbst auftreten. Lässt du dich vertreten, dann nur durch einen Rechtsanwalt, nicht durch einen Notar oder eine andere Person, und nicht durch
-    denselben Rechtsanwalt wie dein Ehegatte (§ 93 Abs 1 AußStrG). Bist du nicht anwaltlich vertreten und hast keine Beratung über die gesamten Scheidungsfolgen, weist dich
+    **Antwort:** Vor dem Erstgericht und im Rekurs kannst du selbst auftreten; für den Revisionsrekurs brauchst du einen Rechtsanwalt. Lässt du dich vertreten, dann nur durch einen Rechtsanwalt,
+    nicht durch einen Notar oder eine andere Person, und nicht durch denselben Rechtsanwalt wie dein Ehegatte (§ 93 Abs 1 AußStrG). Für eingetragene Partner gilt das sinngemäß
+    (§ 43 Abs 1 Z 2 EPG). Bist du nicht anwaltlich vertreten und hast keine Beratung über die gesamten Scheidungsfolgen, weist dich
     das Gericht auf Beratungsangebote hin und gibt Gelegenheit, sie zu nutzen (§ 95 Abs 1). Eltern minderjähriger Kinder müssen sich beraten lassen und das bescheinigen
-    (§ 95 Abs 1a). Annahmen: Der Antrag wird heute eingebracht; für den Revisionsrekurs zum Obersten Gerichtshof gilt die Vertretungspflicht des § 6. Praktisch: Lass die
+    (§ 95 Abs 1a). Annahmen: Der Antrag wird heute eingebracht. Praktisch: Lass die
     Vereinbarung zu Unterhalt, Vermögen, Wohnung und Kindern vorher rechtlich prüfen, vor allem wenn ein Ehegatte wirtschaftlich schwächer ist. -/
 theorem frage_scheidung_anwalt :
-    vertretung93 .scheidungImEinvernehmen .selbst = .besteht ∧ vertretung93 .scheidungImEinvernehmen .rechtsanwalt = .besteht ∧
-    vertretung93 .scheidungImEinvernehmen .andererBevollmaechtigter = .ausgeschlossen ∧ doppelvertretung93 none true = .ausgeschlossen ∧
+    vertretung93 .scheidungImEinvernehmen .erste .selbst = .besteht ∧ vertretung93 .scheidungImEinvernehmen .rekurs .selbst = .besteht ∧
+    vertretung93 .scheidungImEinvernehmen .revisionsrekurs .selbst = .ausgeschlossen ∧ vertretung93 .scheidungImEinvernehmen .erste .rechtsanwalt = .besteht ∧
+    vertretung93 .scheidungImEinvernehmen .erste .andererBevollmaechtigter = .ausgeschlossen ∧
+    doppelvertretung93 .scheidungImEinvernehmen (some ⟨2026, 12, 1⟩) true = .ausgeschlossen ∧
     hinweisPflicht95 ⟨2026, 12, 1⟩ false false = some .besteht ∧ bescheinigungPflicht95 ⟨2026, 12, 1⟩ true = some .besteht := by
   decide
 

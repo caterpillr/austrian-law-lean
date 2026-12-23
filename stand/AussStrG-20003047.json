@@ -1837,6 +1837,22 @@
       "dateien": [
         "AustrianLawLean/AussStrG/Abaenderungsantrag.lean"
       ]
+    },
+    {
+      "kurz": "AußStrG",
+      "gesetzesnummer": "20003047",
+      "art": "§",
+      "nummer": "105",
+      "dokumentnummer": "NOR40192596",
+      "hash": "sha256:e5abe953799623827d1bde65c95a8903484ea1be100bbbad5b380af3bf5d3a70",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "historisch": [
+        "NOR40046733"
+      ],
+      "dateien": [
+        "AustrianLawLean/AussStrG/Adoptionsverfahren.lean"
+      ]
     }
   ],
   "judikatur": [

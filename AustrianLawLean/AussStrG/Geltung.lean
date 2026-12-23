@@ -91,7 +91,7 @@ inductive Stand where
     * @key 20003047/p199/abs1/satz1 -/
 def inkrafttreten : Datum := ⟨2005, 1, 1⟩
 
-/-- Ab wann der heutige Wortlaut des Absatzes `absatz` des § `paragraph` gilt (§ 199, §§ 207c bis 207q; unnumerierte Paragrafen haben den Absatz 1). Alles nicht Genannte
+/-- Ab wann der heutige Wortlaut des Absatzes `absatz` des § `paragraph` gilt (§ 199, §§ 207a bis 207r; unnumerierte Paragrafen haben den Absatz 1). Alles nicht Genannte
     gilt seit dem Inkrafttreten. § 207m Abs 2 setzt § 6 Abs 3 mit dem Tag nach der Kundmachung in Kraft (BGBl I 59/2017, RIS: 26. April 2017). §§ 10a und 35: eigene
     Funktionen.
     * @key 20003047/p207c/t1

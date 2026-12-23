@@ -91,8 +91,8 @@ OGH 2 Ob 238/13h (27. November 2014, Volltext) wendet §§ 91a ff analog auf aus
 **Wortlautfragen.**
 * § 83 Abs 2 Satz 3 verlangt den Hinweis in der Ladung, nennt aber keine Folge seines Fehlens. Lesart des Modells: Ohne Hinweis tritt die Zurücknahmefiktion nicht ein
   (wie bei § 17 Satz 2, der den Hinweis zur Voraussetzung macht).
-* § 85 Abs 3 sieht Vorführung und unmittelbaren Zwang nur für Gewebeproben mit nicht verletzenden Methoden vor. Lesart: Für verletzende Methoden gibt es nach Abs 3
-  keinen unmittelbaren Zwang; andere Mittel (Beugestrafen nach § 79) entscheidet dieser Absatz nicht.
+* § 85 Abs 3 sieht Vorführung und unmittelbaren Zwang nur für Gewebeproben mit nicht verletzenden Methoden vor. Lesart: Für verletzende Methoden und für andere Proben
+  (Körperflüssigkeiten, Blutproben) gibt es nach Abs 3 keinen unmittelbaren Zwang; andere Mittel (Beugestrafen nach § 79) entscheidet dieser Absatz nicht.
 * § 17 ist ‚nur so weit‘ anzuwenden, als es im Interesse der Feststellung der Abstammung eines minderjährigen Kindes liegt. In Verfahren über Volljährige folgt daraus:
   § 17 ist nicht anzuwenden.
 
@@ -105,7 +105,7 @@ OGH 2 Ob 238/13h (27. November 2014, Volltext) wendet §§ 91a ff analog auf aus
 ## Annahmen
 
 * Ob die Befundaufnahme erforderlich, eine Gefahr ernst oder dauernd und eine Verbindung tunlich ist, sind Wertungen.
-* § 84 Abs 2 setzt voraus, dass das anzuwendende materielle Recht die vorherige Feststellung der Nichtabstammung verlangt (Eingabe).
+* Ob das anzuwendende materielle Recht die vorherige Feststellung der Nichtabstammung verlangt (§ 84 Abs 2) und ob nur eine Abstammung festgestellt werden kann (§ 84 Abs 3), sind Wertungen (Eingaben).
 
 ## Nicht modelliert
 
@@ -124,7 +124,7 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
 open AustrianLawLean.Grundlagen.Fristende (Fristkalender kalender2026)
 open AustrianLawLean.ZPO.Prozessfaehigkeit (Ausgang)
-open AustrianLawLean.AussStrG.Geltung (nurGeltend nurAb)
+open AustrianLawLean.AussStrG.Geltung (nurGeltend nurAb inkrafttreten)
 
 /-- Die Angaben über den Anerkennenden (§ 81 Abs 2 Z 2). -/
 structure Anerkennender81 where
@@ -268,18 +268,20 @@ def einwendungsverzicht83 (minderjaehrig : Bool) (imInteresseDerFeststellung : W
 /-- **§ 83 Abs 4:** Kosten in Verfahren über die Abstammung minderjähriger Kinder sind nicht zu ersetzen; bei Volljährigen gilt § 78 (`Kostenersatz.ersatz78`).
     * @key 20003047/p83/abs4 -/
 def kostenersatz83 (minderjaehrig : Bool) (l : AustrianLawLean.AussStrG.Kostenersatz.Ersatzlage78) : AustrianLawLean.AussStrG.Kostenersatz.Kostenfolge78 :=
-  if minderjaehrig then .selbstTragen else AustrianLawLean.AussStrG.Kostenersatz.ersatz78 l
+  if minderjaehrig then ⟨.selbstTragen, .selbstTragen⟩ else AustrianLawLean.AussStrG.Kostenersatz.ersatz78 l
 
 /-- **§ 83 Abs 5 Satz 1:** Das Ende der 30 Jahre nach Rechtskraft, die im Abstammungsverfahren an die Stelle der zehn des § 74 Abs 5 treten. -/
 def dreissigJahreEnde83 (rechtskraft : Datum) : Datum := rechtskraft.plusMonate 360
 
-/-- **§ 83 Abs 5 Satz 1:** Ist der Abänderungsantrag nach § 74 Abs 5 noch zulässig? Wie `Abaenderungsantrag.nachZehnJahren74`, mit dem Ende nach dreißig Jahren. Vor dem 1. April 2009 (§ 207c) ohne Ergebnis.
+/-- **§ 83 Abs 5 Satz 1:** Ist der Abänderungsantrag nach § 74 Abs 5 noch zulässig? Wie `Abaenderungsantrag.nachZehnJahren74`, mit dem Ende nach dreißig Jahren. Vor dem 1. April 2009 (§ 207c) ohne
+    Ergebnis, ebenso, wenn die Entscheidung erster Instanz, deren Abänderung beantragt wird, vor 2005 datiert (§ 203 Abs 8: das Abänderungsverfahren gilt nur für Entscheidungen ab 1. Jänner 2005).
     * @key 20003047/p83/abs5/satz1
+    * @key 20003047/p203/abs8
     * @key 20003047/p207c/t1 -/
-def nachDreissigJahren83 (verfahrenstag : Datum) (k : Fristkalender) (g : AustrianLawLean.AussStrG.Abaenderungsantrag.Grund73) (rechtskraft : Datum) (einbringung : Tag) :
+def nachDreissigJahren83 (verfahrenstag entscheidungErsterInstanz : Datum) (k : Fristkalender) (g : AustrianLawLean.AussStrG.Abaenderungsantrag.Grund73) (rechtskraft : Datum) (einbringung : Tag) :
     Option Ausgang :=
-  nurGeltend 83 5 verfahrenstag
-    (AustrianLawLean.AussStrG.Abaenderungsantrag.nachZehnJahren74 k g (dreissigJahreEnde83 rechtskraft).toTag einbringung)
+  (nurAb inkrafttreten entscheidungErsterInstanz ()).bind (fun _ => nurGeltend 83 5 verfahrenstag
+    (AustrianLawLean.AussStrG.Abaenderungsantrag.nachZehnJahren74 k g (dreissigJahreEnde83 rechtskraft).toTag einbringung))
 
 /-- Die Art der Entscheidung (§ 83 Abs 5 Satz 2). -/
 inductive Entscheidungsart83 where
@@ -287,7 +289,7 @@ inductive Entscheidungsart83 where
   | verfahrensleitend
   deriving DecidableEq, Repr
 
-/-- **§ 83 Abs 5 Satz 2:** Ist die Entscheidung zu begründen? Entscheidungen in der Sache immer (auch wo § 39 Abs 3 die Begründung sonst entbehrlich machte); über andere sagt Satz 2 nichts.
+/-- **§ 83 Abs 5 Satz 2:** Ist die Entscheidung zu begründen? Entscheidungen in der Sache immer (auch wo § 39 Abs 4 die Begründung sonst entbehrlich machte, `Beschluesse.begruendungEntbehrlich`); über andere sagt Satz 2 nichts.
     * @key 20003047/p83/abs5/satz2 -/
 def begruendungPflicht83 : Entscheidungsart83 → Ausgang
   | .inDerSache => .besteht
@@ -302,29 +304,53 @@ def angabenTunlich83 (abstammungFestgestellt : Bool) : Ausgang := if abstammungF
 def verbindung84 (selbesKind : Bool) (tunlich : Wertung) : Ausgang :=
   if !selbesKind then .nichtGeregelt else match tunlich with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen
 
-/-- **§ 84 Abs 2 Z 1:** Darf verbunden werden, wenn die Feststellung die vorherige Nichtabstammung von einem anderen voraussetzt? Nur, wenn der Feststellungsantrag vor der Entscheidung erster Instanz über die
-    Nichtabstammung gestellt wurde; am selben Tag offen. ‚none‘: noch nicht entschieden.
+/-- **§ 84 Abs 2 Z 1:** Darf verbunden werden? Die Z 1 gilt nur, wenn die Feststellung nach dem anzuwendenden materiellen Recht die Feststellung der Nichtabstammung von einem anderen voraussetzt
+    (`voraussetztNichtabstammung`); dann nur, wenn der Feststellungsantrag vor der Entscheidung erster Instanz über die Nichtabstammung gestellt wurde (am selben Tag offen, ‚none‘: noch nicht entschieden).
+    Ohne diese Voraussetzung sagt Abs 2 nichts.
     * @key 20003047/p84/abs2/satz1
     * @key 20003047/p84/abs2/z1 -/
-def verbindungZulaessig84 (feststellungsantrag : Tag) (entscheidungNichtabstammung : Option Tag) : Ausgang :=
-  match entscheidungNichtabstammung with
-  | none => .besteht
-  | some e => if feststellungsantrag < e then .besteht else if feststellungsantrag = e then .offen else .ausgeschlossen
+def verbindungZulaessig84 (voraussetztNichtabstammung : Wertung) (feststellungsantrag : Tag) (entscheidungNichtabstammung : Option Tag) : Ausgang :=
+  let z1 : Ausgang := match entscheidungNichtabstammung with
+    | none => .besteht
+    | some e => if feststellungsantrag < e then .besteht else if feststellungsantrag = e then .offen else .ausgeschlossen
+  match voraussetztNichtabstammung with
+  | .ja => z1
+  | .nein => .nichtGeregelt
+  | .offen => .offen
 
-/-- **§ 84 Abs 2 Z 2:** Ist die Unterbrechung so lange zulässig? Ohne Antrag auf Nichtabstammung höchstens zwei Jahre (24 Monate); mit ihm regelt Z 2 nichts.
+/-- **§ 84 Abs 2 Z 2:** Ist die Unterbrechung so lange zulässig? Setzt die Feststellung die Nichtabstammung voraus und wurde kein Antrag auf Nichtabstammung gestellt, höchstens zwei Jahre (24 Monate);
+    mit Antrag oder ohne die Voraussetzung regelt Z 2 nichts.
     * @key 20003047/p84/abs2/z2 -/
-def unterbrechungZulaessig84 (antragNichtabstammungGestellt : Bool) (monate : Nat) : Ausgang :=
-  if antragNichtabstammungGestellt then .nichtGeregelt else if monate ≤ 24 then .besteht else .ausgeschlossen
+def unterbrechungZulaessig84 (voraussetztNichtabstammung : Wertung) (antragNichtabstammungGestellt : Bool) (monate : Nat) : Ausgang :=
+  if antragNichtabstammungGestellt then .nichtGeregelt
+  else match voraussetztNichtabstammung with
+    | .ja => if monate ≤ 24 then .besteht else .ausgeschlossen
+    | .nein => .nichtGeregelt
+    | .offen => .offen
 
-/-- **§ 84 Abs 2 Z 3:** Der Feststellungsbeschluss wird nicht vor der Rechtskraft des Nichtabstammungsbeschlusses wirksam (‚none‘: eine der beiden Rechtskraft steht aus).
+/-- **§ 84 Abs 2 Z 3:** Ab wann ist der Feststellungsbeschluss wirksam? Setzt die Feststellung die Nichtabstammung voraus, nicht vor der Rechtskraft des Nichtabstammungsbeschlusses; sonst mit seinem
+    eigenen Wirksamwerden. ‚none‘: nicht bestimmbar (eine Rechtskraft steht aus oder die Voraussetzung ist offen und macht den Unterschied).
     * @key 20003047/p84/abs2/z3 -/
-def wirksamAb84 (rechtskraftNichtabstammung wirksamkeitFeststellung : Option Tag) : Option Tag :=
-  match rechtskraftNichtabstammung, wirksamkeitFeststellung with
-  | some r, some f => some (max r f)
-  | _, _ => none
+def wirksamAb84 (voraussetztNichtabstammung : Wertung) (rechtskraftNichtabstammung wirksamkeitFeststellung : Option Tag) : Option Tag :=
+  let z3 : Option Tag := match rechtskraftNichtabstammung, wirksamkeitFeststellung with
+    | some r, some f => some (max r f)
+    | _, _ => none
+  match voraussetztNichtabstammung with
+  | .ja => z3
+  | .nein => wirksamkeitFeststellung
+  | .offen => if z3 = wirksamkeitFeststellung then z3 else none
+
+/-- **§ 84 Abs 3 Satz 1:** Ist der Beschluss über die Feststellung mit der Abweisung der übrigen Anträge zu verbinden? Werden mehrere Personen auf Feststellung zum selben Kind in Anspruch genommen und kann
+    nach dem anzuwendenden materiellen Recht nur eine festgestellt werden, ja; sonst sagt Satz 1 nichts.
+    * @key 20003047/p84/abs3/satz1 -/
+def verbindungPflicht84 (mehrereInAnspruchGenommen : Bool) (nurEineAbstammungMoeglich : Wertung) : Ausgang :=
+  if !mehrereInAnspruchGenommen then .nichtGeregelt
+  else match nurEineAbstammungMoeglich with
+    | .ja => .besteht
+    | .nein => .nichtGeregelt
+    | .offen => .offen
 
 /-- **§ 84 Abs 3:** Werden mehrere Personen als Elternteil in Anspruch genommen, obwohl nur eine es sein kann: Die Abweisung der übrigen ist mit der Feststellung zu verbinden und nur gemeinsam mit ihr bekämpfbar.
-    * @key 20003047/p84/abs3/satz1
     * @key 20003047/p84/abs3/satz2 -/
 def abweisungAnfechtbar84 (nurEineAbstammungMoeglich gemeinsamMitFeststellung : Bool) : Ausgang :=
   if !nurEineAbstammungMoeglich then .nichtGeregelt else if gemeinsamMitFeststellung then .besteht else .ausgeschlossen
@@ -368,12 +394,21 @@ def weigerungsbeschluss85 (weigerung : Bool) : Option AustrianLawLean.AussStrG.R
     * @key 20003047/p85/abs2/satz4 -/
 def ersatzmethode85 (weigerungRechtmaessig : Wertung) : Ausgang := Ausgang.ausWertung weigerungRechtmaessig
 
-/-- **§ 85 Abs 3 Satz 1:** Darf das Gericht zwangsweise Vorführung und angemessenen unmittelbaren Zwang anordnen? Zur Gewinnung von Gewebeproben nur mit Methoden, bei denen die körperliche
-    Integrität nicht verletzt wird, und nur erforderlichenfalls (Lesart: für verletzende Methoden gibt dieser Absatz keinen Zwang).
+/-- Die Proben, die bei der Befundaufnahme gewonnen werden (§ 85 Abs 1). -/
+inductive Probe85 where
+  | gewebeprobe
+  | koerperfluessigkeit
+  | blutprobe
+  deriving DecidableEq, Repr
+
+/-- **§ 85 Abs 3 Satz 1:** Darf das Gericht nach diesem Absatz zwangsweise Vorführung und angemessenen unmittelbaren Zwang anordnen? Nur zur Gewinnung von Gewebeproben mit Methoden, bei denen die
+    körperliche Integrität nicht verletzt wird, nur erforderlichenfalls und nur bei bestehender Mitwirkungspflicht (`mitwirkungspflicht85`). Lesart: Für verletzende Methoden und andere Proben gibt
+    dieser Absatz keinen Zwang.
     * @key 20003047/p85/abs3/satz1 -/
-def unmittelbarerZwang85 (verletztKoerperlicheIntegritaet : Bool) (erforderlich : Wertung) : Ausgang :=
-  if verletztKoerperlicheIntegritaet then .ausgeschlossen
-  else match erforderlich with | .ja => .besteht | .nein => .ausgeschlossen | .offen => .offen
+def unmittelbarerZwang85 (mitwirkungspflicht : Ausgang) (probe : Probe85) (verletztKoerperlicheIntegritaet : Bool) (erforderlich : Wertung) : Ausgang :=
+  if probe != .gewebeprobe || verletztKoerperlicheIntegritaet || mitwirkungspflicht == .ausgeschlossen || erforderlich == .nein then .ausgeschlossen
+  else if mitwirkungspflicht == .besteht && erforderlich == .ja then .besteht
+  else .offen
 
 /-- **§ 85 Abs 3 Satz 2 und 3:** Wer trägt die Kosten der Vorführung und des Zwanges? Die mitwirkungspflichtige Person (Sicherheitsorgane helfen).
     * @key 20003047/p85/abs3/satz2
@@ -443,23 +478,29 @@ theorem ausstr_abstammung_saeumnis_ja :
     einwendungsverzicht83 true .offen AustrianLawLean.AussStrG.Verfahrensfuehrung.musterSaeumnis = .offen := by decide
 
 theorem ausstr_abstammung_kosten (l : AustrianLawLean.AussStrG.Kostenersatz.Ersatzlage78) :
-    kostenersatz83 true l = .selbstTragen ∧ kostenersatz83 false l = AustrianLawLean.AussStrG.Kostenersatz.ersatz78 l := ⟨rfl, rfl⟩
+    kostenersatz83 true l = ⟨.selbstTragen, .selbstTragen⟩ ∧ kostenersatz83 false l = AustrianLawLean.AussStrG.Kostenersatz.ersatz78 l := ⟨rfl, rfl⟩
 
 theorem ausstr_abstammung_dreissig_jahre :
     dreissigJahreEnde83 ⟨2010, 3, 15⟩ = ⟨2040, 3, 15⟩ ∧ AustrianLawLean.AussStrG.Abaenderungsantrag.zehnJahreEnde74 ⟨2010, 3, 15⟩ = ⟨2020, 3, 15⟩ ∧
-    nachDreissigJahren83 ⟨2026, 3, 1⟩ kalender2026 .neueTatsachen ⟨1996, 6, 1⟩ (tagNr 2026 6 1) = some .besteht ∧
-    nachDreissigJahren83 ⟨2026, 3, 1⟩ kalender2026 .neueTatsachen ⟨1996, 6, 1⟩ (tagNr 2026 6 2) = some .ausgeschlossen ∧
-    nachDreissigJahren83 ⟨2009, 3, 31⟩ kalender2026 .neueTatsachen ⟨1996, 6, 1⟩ (tagNr 2026 6 2) = none := by decide
+    nachDreissigJahren83 ⟨2035, 6, 1⟩ ⟨2005, 1, 1⟩ kalender2026 .neueTatsachen ⟨2005, 6, 1⟩ (tagNr 2035 6 1) = some .besteht ∧
+    nachDreissigJahren83 ⟨2035, 6, 2⟩ ⟨2005, 1, 1⟩ kalender2026 .neueTatsachen ⟨2005, 6, 1⟩ (tagNr 2035 6 2) = some .ausgeschlossen ∧
+    nachDreissigJahren83 ⟨2035, 6, 1⟩ ⟨2004, 12, 31⟩ kalender2026 .neueTatsachen ⟨2005, 6, 1⟩ (tagNr 2035 6 1) = none ∧
+    nachDreissigJahren83 ⟨2009, 3, 31⟩ ⟨2005, 1, 1⟩ kalender2026 .neueTatsachen ⟨2005, 6, 1⟩ (tagNr 2009 3 31) = none ∧
+    nachDreissigJahren83 ⟨2009, 4, 1⟩ ⟨2005, 1, 1⟩ kalender2026 .neueTatsachen ⟨2005, 6, 1⟩ (tagNr 2009 4 1) = some .besteht := by decide
 
 theorem ausstr_abstammung_verbindung :
     verbindung84 true .ja = .besteht ∧ verbindung84 true .nein = .ausgeschlossen ∧ verbindung84 true .offen = .offen ∧ verbindung84 false .ja = .nichtGeregelt ∧
-    verbindungZulaessig84 9 (some 10) = .besteht ∧ verbindungZulaessig84 10 (some 10) = .offen ∧ verbindungZulaessig84 11 (some 10) = .ausgeschlossen ∧
-    verbindungZulaessig84 11 none = .besteht ∧ unterbrechungZulaessig84 false 24 = .besteht ∧ unterbrechungZulaessig84 false 25 = .ausgeschlossen ∧
-    unterbrechungZulaessig84 true 25 = .nichtGeregelt := by decide
+    verbindungZulaessig84 .ja 9 (some 10) = .besteht ∧ verbindungZulaessig84 .ja 10 (some 10) = .offen ∧ verbindungZulaessig84 .ja 11 (some 10) = .ausgeschlossen ∧
+    verbindungZulaessig84 .ja 11 none = .besteht ∧ verbindungZulaessig84 .nein 11 (some 10) = .nichtGeregelt ∧ verbindungZulaessig84 .offen 9 (some 10) = .offen ∧
+    unterbrechungZulaessig84 .ja false 24 = .besteht ∧ unterbrechungZulaessig84 .ja false 25 = .ausgeschlossen ∧
+    unterbrechungZulaessig84 .ja true 25 = .nichtGeregelt ∧ unterbrechungZulaessig84 .nein false 25 = .nichtGeregelt ∧ unterbrechungZulaessig84 .offen false 25 = .offen := by decide
 
 theorem ausstr_abstammung_wirksam :
-    wirksamAb84 (some 10) (some 5) = some 10 ∧ wirksamAb84 (some 10) (some 20) = some 20 ∧ wirksamAb84 none (some 20) = none ∧
-    wirksamAb84 (some 10) none = none ∧ rechtskraftGemeinsam84 (some 10) (some 5) = some 10 ∧ rechtskraftGemeinsam84 (some 3) (some 5) = some 5 ∧
+    wirksamAb84 .ja (some 10) (some 5) = some 10 ∧ wirksamAb84 .ja (some 10) (some 20) = some 20 ∧ wirksamAb84 .ja none (some 20) = none ∧
+    wirksamAb84 .ja (some 10) none = none ∧ wirksamAb84 .nein none (some 20) = some 20 ∧ wirksamAb84 .offen (some 10) (some 20) = some 20 ∧
+    wirksamAb84 .offen (some 10) (some 5) = none ∧ wirksamAb84 .offen none (some 20) = none ∧
+    verbindungPflicht84 true .ja = .besteht ∧ verbindungPflicht84 true .nein = .nichtGeregelt ∧ verbindungPflicht84 true .offen = .offen ∧
+    verbindungPflicht84 false .ja = .nichtGeregelt ∧ rechtskraftGemeinsam84 (some 10) (some 5) = some 10 ∧ rechtskraftGemeinsam84 (some 3) (some 5) = some 5 ∧
     rechtskraftGemeinsam84 none (some 5) = none ∧ rechtskraftGemeinsam84 (some 5) none = none ∧ abweisungAnfechtbar84 true true = .besteht ∧ abweisungAnfechtbar84 true false = .ausgeschlossen ∧
     abweisungAnfechtbar84 false true = .nichtGeregelt := by decide
 
@@ -471,9 +512,14 @@ theorem ausstr_mitwirkung_gefahr :
 theorem ausstr_mitwirkung_verfahren :
     befundaufnahmeVorbereitet85 true true = true ∧ befundaufnahmeVorbereitet85 false true = false ∧ befundaufnahmeVorbereitet85 true false = false ∧
     weigerungsbeschluss85 true = some .selbstaendigerRekurs ∧ weigerungsbeschluss85 false = none ∧ ersatzmethode85 .ja = .besteht ∧
-    ersatzmethode85 .nein = .nichtGeregelt ∧ unmittelbarerZwang85 false .ja = .besteht ∧ unmittelbarerZwang85 false .nein = .ausgeschlossen ∧
-    unmittelbarerZwang85 false .offen = .offen ∧ unmittelbarerZwang85 true .ja = .ausgeschlossen ∧ vorfuehrungskostenVonPflichtiger85 true = .besteht ∧
+    ersatzmethode85 .nein = .nichtGeregelt ∧ vorfuehrungskostenVonPflichtiger85 true = .besteht ∧
     vorfuehrungskostenVonPflichtiger85 false = .nichtGeregelt := by decide
+
+theorem ausstr_unmittelbarer_zwang :
+    unmittelbarerZwang85 .besteht .gewebeprobe false .ja = .besteht ∧ unmittelbarerZwang85 .besteht .gewebeprobe false .nein = .ausgeschlossen ∧
+    unmittelbarerZwang85 .besteht .gewebeprobe false .offen = .offen ∧ unmittelbarerZwang85 .besteht .gewebeprobe true .ja = .ausgeschlossen ∧
+    unmittelbarerZwang85 .ausgeschlossen .gewebeprobe false .ja = .ausgeschlossen ∧ unmittelbarerZwang85 .offen .gewebeprobe false .ja = .offen ∧
+    unmittelbarerZwang85 .besteht .koerperfluessigkeit false .ja = .ausgeschlossen ∧ unmittelbarerZwang85 .besteht .blutprobe false .ja = .ausgeschlossen := by decide
 
 theorem ausstr_herausgabe85 :
     herausgabe85 .nein false false = .besteht ∧ herausgabe85 .ja false false = .ausgeschlossen ∧ herausgabe85 .offen false false = .offen ∧
