@@ -231,6 +231,11 @@ theorem gartenhaus_ohne_abstand_vorschriftswidrig (f h s : Nat) (d : Bool) (l : 
     meldungVerletztAbstandFestgestellt (.gartenhaus f h s d) l = true := by
   simp [meldungVerletztAbstandFestgestellt, verfahren, meldung, hf, hh, hb, hs, ha]
 
+/-- Anwendung der beiden allgemeinen Sätze auf die 22-m²-Hütte ohne gewahrte Abstände: vorschriftswidrig, und `verfahren` hat
+    deshalb keine Antwort. -/
+example : verfahren (.gartenhaus (qm 22) 300 1100 true) { Lage.hausgarten with abstandsflaechenEingehalten := false } = none :=
+  (verfahren_none_gdw _ _).2 (Or.inr (gartenhaus_ohne_abstand_vorschriftswidrig _ _ _ _ _ (by decide) (by decide) rfl rfl rfl))
+
 /-- Beispiel (nach dem Sachverhalt von VwGH 2003/06/0064, dort 22 m² und 1 m von der Grenze): Die Hütte
     ist vorschriftswidrig; mit gewahrten Abständen nicht; 41 m² sind gar nicht meldepflichtig. -/
 example :
