@@ -111,6 +111,36 @@
         "AustrianLawLean/StmkBauG/Querschnitt.lean"
       ],
       "notiz": "Baueinstellung und Beseitigungsauftrag (nur genannt)"
+    },
+    {
+      "kurz": "Stmk. BauG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000070",
+      "art": "§",
+      "nummer": "13",
+      "dokumentnummer": "LST40031033",
+      "hash": "sha256:81d02e7b66ddac34b347f57578761d5b0b6ad3ffdaa3715eacc96051d5b7cc7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StmkBauG/Querschnitt.lean"
+      ],
+      "notiz": "Abs 8, 10 (geringere Abstände, nur genannt)"
+    },
+    {
+      "kurz": "Stmk. BauG",
+      "land": "Steiermark",
+      "gesetzesnummer": "20000070",
+      "art": "§",
+      "nummer": "33",
+      "dokumentnummer": "LST40035779",
+      "hash": "sha256:ff592b34ed87be5987f46c6977894beb06f6da8901145be692c0d964b38ce48a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/StmkBauG/Querschnitt.lean"
+      ],
+      "notiz": "Abs 2 Z 1, Abs 5 (Zustimmungen, Annahme)"
     }
   ]
 }

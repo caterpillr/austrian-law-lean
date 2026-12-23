@@ -39,12 +39,11 @@ theorem frage_elf_quadratmeter :
     noch ‚frei‘, das Modell antwortet dort nicht. -/
 theorem frage_fuenfundvierzig_quadratmeter :
     (∀ land : Bundesland, land ≠ .burgenland →
-      ∃ v, Bauordnung.verfahren land (haus (qm 45)) Lage.hausgarten = some v ∧
-        (v = .bewilligung ∨ v = .bewilligungVereinfacht)) ∧
+      Bauordnung.verfahren land (haus (qm 45)) Lage.hausgarten = some .bewilligung) ∧
     Bauordnung.verfahren .burgenland (haus (qm 45)) Lage.hausgarten = none := by
   refine ⟨fun land h => ?_, by decide⟩
   obtain ⟨v, hv⟩ := ausser_burgenland_antwort land (qm 45) h
-  exact ⟨v, hv, ueber_40_qm_immer_bewilligung land (qm 45) (by decide) v hv⟩
+  rw [hv, ueber_40_qm_immer_bewilligung land (qm 45) (by decide) v hv]
 
 /-- **Frage:** Gilt ein Gartenhaus mit 15 m² in Oberösterreich als frei?
     **Antwort:** Ja, bis einschließlich 15 m²; mit 15 m² und einem Quadratdezimeter ist es

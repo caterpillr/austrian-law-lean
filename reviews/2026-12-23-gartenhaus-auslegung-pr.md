@@ -2,6 +2,7 @@
 
 **Hinweis:** Der Teil zum eindeutigen Wortlaut (`ABGB/…`, B1 bis B6) ist nicht in diesem Beitrag, sondern in einem eigenen; hier
 gelten die Funde zum Gartenhaus.
+Zu diesem Beitrag gehören A1 und in Klasse 4 die Punkte zu `verfahren_stimmt_mit_beurteilung_nein` und `StmkBauG`.
 
 Gegenprüfung nach `.agents/skills/semantische-pruefung/SKILL.md` gegen die gespeicherten Gesetzestexte, Rechtssätze und
 Trefferlisten; keine neuen Abfragen, nichts gebaut. Die Antworten auf die Grenzfälle wurden vor dem Lesen der Definitionen

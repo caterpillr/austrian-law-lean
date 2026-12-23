@@ -30,7 +30,7 @@ VwGH 27. 9. 2018, Ra 2016/06/0030, Rechtssätze (zu § 16 in der Fassung vor LGB
 ECLI:AT:VWGH:2018:RA2016060030.L01: »Allein aus der Größe einer Baulichkeit von rund 8 m2 lässt sich nicht ableiten, dass das baupolizeiliche Interesse der mechanischen Festigkeit und Standsicherheit betroffen ist«.
 ECLI:AT:VWGH:2018:RA2016060030.L02: »Die Ansicht, wonach bereits der Umstand der Errichtung eines Gebäudes das baupolizeiliche Interesse des Orts- und Landschaftsbildes berühre, würde jedenfalls der in den Materialien zum Bgld. BauG« zum Ausdruck gebrachten Absicht des
 Landesgesetzgebers widersprechen, »welcher in der demonstrativen Aufzählung sonstiger Bauvorhaben, an denen keine baupolizeilichen Interessen bestehen, ausdrücklich etwa Gerätehütten und Gartenhäuschen genannt hat« (Materialien nicht gelesen).
-VwGH 17. 12. 2020, Ra 2018/06/0108, ECLI:AT:VWGH:2020:RA2018060108.L01: Ob ein geringfügiges Bauvorhaben
+VwGH 17. 12. 2020, Ra 2018/06/0108, ECLI:AT:VWGH:2020:RA2018060108.L02: Ob ein geringfügiges Bauvorhaben
 vorliegt, »unterliegt grundsätzlich der einzelfallbezogenen Beurteilung des VwG«.
 
 Abfrage beim VwGH zur Norm „Bgld BauG 1997 §16“ (RIS, 23. 12. 2026): acht Entscheidungen; die übrigen
@@ -44,9 +44,11 @@ betreffen das Verfahren oder andere Vorhaben.
   Einfriedung bis einschließlich 2 m sind geringfügig: kein Bauverfahren, aber Mitteilung mindestens
   14 Tage vor Baubeginn (`mitteilungsfrist_tage`). Frei im Sinn von „gar nichts“ ist keines davon.
 * **Die Liste gilt nur „vorbehaltlich des Abs. 1“ (`verfahren_stimmt_mit_beurteilung_nein`,
-  `verfahrenBeiBeurteilung`):** Die Mitteilung, die `verfahren` für die Vorhaben der Liste nennt, setzt
-  voraus, dass keine baupolizeilichen Interessen wesentlich beeinträchtigt werden. Mit dieser Beurteilung
-  als Eingabe (`Wertung`) antwortet `verfahrenBeiBeurteilung` auch für größere Bauten: nicht
+  `verfahrenBeiBeurteilung`):** Aus dem Wortlaut „vorbehaltlich des Abs. 1“ folgt, dass die Mitteilung für die
+  Vorhaben der Liste nur gilt, wenn keine baupolizeilichen Interessen wesentlich beeinträchtigt werden. Der Satz
+  `verfahren_stimmt_mit_beurteilung_nein` ist ausgewiesen: Er vergleicht nur die beiden Definitionen (beide geben
+  die Mitteilung) und beweist die Voraussetzung nicht. Mit dieser Beurteilung als Eingabe (`Wertung`) antwortet
+  `verfahrenBeiBeurteilung`, das das Vorhaben nicht liest, auch für größere Bauten: nicht
   beeinträchtigt, Mitteilung; beeinträchtigt, Baubewilligung; offen, keine Antwort (§ 16 Abs 2:
   Feststellung der Behörde im Zweifelsfall).
 * **Darüber ehrlich `none` (`ueber_schwelle_none`):** Die Liste des Abs 3 ist nicht abschließend
@@ -155,9 +157,9 @@ def verfahrenBeiBeurteilung (l : Lage) (interessen : Wertung) : Option Verfahren
   | .nein => some .mitteilung
   | .offen => none
 
-/-- Wo `verfahren` eine Antwort hat, ist es die Antwort unter der Beurteilung `nein`: Die Liste des
-    Abs 3 in `verfahren` setzt voraus, dass keine baupolizeilichen Interessen wesentlich beeinträchtigt
-    werden. -/
+/-- Wo `verfahren` eine Antwort hat, ist es die Antwort unter der Beurteilung `nein`. Ausgewiesen: vergleicht nur
+    die beiden Definitionen; dass die Liste nur unter dieser Beurteilung gilt, folgt aus dem Wortlaut
+    „vorbehaltlich des Abs. 1“, nicht aus diesem Satz. -/
 theorem verfahren_stimmt_mit_beurteilung_nein (v : Vorhaben) (l : Lage) (r : Verfahren)
     (h : verfahren v l = some r) : verfahrenBeiBeurteilung l .nein = some r := by
   have hs : l.schutzzone = false := by
