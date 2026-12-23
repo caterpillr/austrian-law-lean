@@ -1,0 +1,96 @@
+{
+  "gesetzesnummer": "20005398",
+  "indizes": [
+    "86/01 Veterinärrecht allgemein"
+  ],
+  "normen": [
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "0",
+      "dokumentnummer": "NOR40245954",
+      "ohne_normtext": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TTG/Transport.lean"
+      ],
+      "notiz": "Gesetzeskopf, Fassung 23. 12. 2026"
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "18",
+      "dokumentnummer": "NOR40245958",
+      "hash": "sha256:5e265f024752158ea18ea47f8b0fd2bf0cdaab7dcf0f1402ffcb82a262845d61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TTG/Transport.lean"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "19",
+      "dokumentnummer": "NOR40089268",
+      "hash": "sha256:3e76dc16a1278f30f9290fcc46f216eb637b74bba71b3fdffd237f119b0d1a79",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TTG/Transport.lean"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "20a",
+      "dokumentnummer": "NOR40245963",
+      "hash": "sha256:2d3d565e4f9aaa95316898d0bcd879b5bb99fc4b519b56775a61b2c5e81d4e85",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TTG/Transport.lean"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "21",
+      "dokumentnummer": "NOR40245959",
+      "hash": "sha256:177b27ecff21535722cf43fb54adfe052764ba1a472a9b0e22a1989c41f55abc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TTG/Transport.lean"
+      ]
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "§",
+      "nummer": "24",
+      "dokumentnummer": "NOR40245960",
+      "hash": "sha256:6bc8d5c623263a6cd266b464b7c3ef19c198f45dce85e0a78aadf695b6ea9bb6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/TTG/Transport.lean"
+      ],
+      "notiz": "nur Geltungsbeginn und Fassung 2022 (Abs 10) im Kopf"
+    },
+    {
+      "kurz": "TTG 2007",
+      "gesetzesnummer": "20005398",
+      "art": "Anl.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40245966",
+      "dateien": [
+        "AustrianLawLean/TTG/Transport.lean"
+      ]
+    }
+  ]
+}
