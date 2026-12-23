@@ -20,6 +20,7 @@
         "AustrianLawLean/ABGB/Leibrente.lean",
         "AustrianLawLean/ABGB/VerjaehrungAusnahmen.lean",
         "AustrianLawLean/ABGB/VerjaehrungHemmung.lean",
+        "AustrianLawLean/ABGB/VerjaehrungKlage.lean",
         "AustrianLawLean/ABGB/VerjaehrungKurzeFristen.lean",
         "AustrianLawLean/ABGB/VerjaehrungPfandDienstbarkeit.lean",
         "AustrianLawLean/AStG/Verfahren.lean",

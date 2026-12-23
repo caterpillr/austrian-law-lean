@@ -54,7 +54,7 @@ Zur Verjährung (§ 17 Abs 6), Abfrage am 23. 12. 2026 in den Entscheidungstexte
 * **VwGH 27. 2. 2013, 2010/17/0022** (`JWT_2010170022_20130227X00`): Das AVG kenne »anders als insbesondere die Bundesabgabenordnung«
   keine Verjährungsregeln; die Verjährung bestehe im öffentlichen Recht nur dort, »wo das Gesetz dies ausdrücklich vorsieht«. Die Regeln des
   ABGB gelten danach nicht ohne Weiteres.
-* **VwGH 7. 12. 2020, Ro 2018/15/0122** (`JWT_2018150122_20201207L00`): Daraufhin habe der Gesetzgeber mit BGBl. I Nr. 70/2016 eine Verjährung
+* **VwGH 7. 12. 2020, Ra 2018/15/0122** (`JWT_2018150122_20201207L00`): Daraufhin habe der Gesetzgeber mit BGBl. I Nr. 70/2016 eine Verjährung
   nach drei Jahren in das Rundfunkgebührengesetz eingefügt. § 17 Abs 6 ORFBeitrG entspricht ihr in der Sache.
 * **VwGH 14. 12. 1995, 95/18/0786** (siehe `Grundlagen.Fristende`): Auf eine materiellrechtliche Frist des Verwaltungsrechts ist Art 5 EuFrÜb
   (`NOR12010626`) anzuwenden, nicht § 33 Abs 2 AVG.

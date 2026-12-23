@@ -1,5 +1,4 @@
-import AustrianLawLean.Grundlagen.Datum
-import AustrianLawLean.Grundlagen.Wertung
+import AustrianLawLean.Grundlagen.MaterielleFrist
 
 /-!
 # Erwachsenenschutz: Vertretungsarten, Beginn, Ende (§§ 24, 242, 245, 246, 258, 260 bis 275, 865 ABGB)
@@ -143,7 +142,8 @@ mit `Abs1 Z6`.
   aufrechten gerichtlichen Erwachsenenvertretung nach § 246 Abs 1 Z 6 ABGB idF BudgetbegleitG 2025, BGBl
   I 2025/25, und § 1503 Abs 27 ABGB um zwei Jahre ohne Durchführung eines Erneuerungsverfahrens ist
   nicht zulässig.« Ein vor dem 1. Juli 2025 festgesetzter Tag gilt darum im Modell weiter; die fünf Jahre gelten erst für neue Beschlüsse. Nennt ein
-  älterer Beschluss keinen Tag, ist das Ergebnis zwischen drei und fünf Jahren `offen`.
+  älterer Beschluss keinen Tag, ist das Ergebnis zwischen drei und fünf Jahren `offen`, wenn die drei Jahre erst nach dem 30. Juni 2025 enden. Endeten
+  sie früher, war die Vertretung am 1. Juli 2025 nicht mehr „bereits eingerichtet“ (§ 1503 Abs 27), es bleibt bei drei Jahren.
 
 ## Befunde
 
@@ -158,7 +158,8 @@ mit `Abs1 Z6`.
   (`besteht_trotz_handlungsfaehigkeit`).
 * **Die Frist ist je nach Art verschieden (`gesetzlich_endet_frueher`, `abgelaufen_monoton`):** Die
   gesetzliche Erwachsenenvertretung endet mit dem Ablauf von drei Jahren, die gerichtliche an dem Tag, den der Beschluss nennt, spätestens nach
-  fünf Jahren, jeweils vom Beginn oder der Erneuerung an; am letzten Tag besteht sie noch (`bis_zum_letzten_tag_nicht_abgelaufen`); Widerspruch gibt es nur bei der
+  fünf Jahren, jeweils vom Beginn oder der Erneuerung an; am letzten Tag besteht sie noch (`bis_zum_letzten_tag_nicht_abgelaufen`), ein freier letzter Tag
+  lässt das Ergebnis bis zum nächsten Werktag `offen`; Widerspruch gibt es nur bei der
   gesetzlichen, Widerruf nur bei Vorsorgevollmacht und gewählter Vertretung (der Widerspruch ist durch
   `widerspruch_nur_gesetzlich` bewiesen, der Widerruf nur durch Beispiele, siehe `beendetDurch`).
 * **Vertretung nimmt die Handlungsfähigkeit nicht (`vertretung_schraenkt_nicht_ein`):** Wer
@@ -173,14 +174,21 @@ mit `Abs1 Z6`.
 
 **Annahmen:** (1) Die Fristen des § 246 rechnen in Kalendertagen (§ 902 Abs 2 ABGB, `NOR12018626`): Der letzte Tag ist der Tag mit derselben Zahl im
 letzten Jahr, fehlt er, der letzte des Monats. An diesem Tag besteht die Vertretung noch; dasselbe gilt für den im Beschluss genannten Tag
-(Folgerung aus „mit dem Ablauf“). (2) Ein freier letzter Tag rückt nicht. § 903 Satz 3 ABGB und Art 5 EuFrÜb setzen eine Erklärung, Leistung oder
-Handlung voraus, die in der Frist vorzunehmen ist; hier endet die Vertretung durch bloßen Zeitablauf, und die Erneuerung muss „zuvor“ geschehen
-(Folgerung, keine Entscheidung gefunden: Entscheidungstexte der Justiz, 23. 12. 2026, ‚Erwachsenenvertretung‘ mit ‚mit Ablauf von drei Jahren‘,
-‚mit dem Ablauf von drei Jahren‘ und ‚§ 902‘, vier Texte gelesen). (3) Nennt der Beschluss einen späteren Tag als die Höchstfrist, gilt die Höchstfrist
-(„spätestens“). (4) Liegt der Beginn
+(Folgerung aus „mit dem Ablauf“). (2) Ein letzter Tag an einem Samstag, Sonntag oder Feiertag, zwei Lesarten: Die Vertretung
+endet durch bloßen Zeitablauf, die Erneuerung muss „zuvor“ geschehen, der freie Tag rückt nicht. Oder: Am Ende hängt eine Handlung (die neue Eintragung,
+§ 246 Abs 1 Z 5; der Antrag auf Erneuerung, § 128 Abs 4 AußStrG), dann rückt es nach § 903 Satz 3 ABGB und Art 5 EuFrÜb auf den nächsten Werktag. Bis zu
+diesem Werktag ist das Ergebnis `offen` (keine Entscheidung gefunden: Entscheidungstexte der Justiz, 23. 12. 2026, ‚Erwachsenenvertretung‘ mit ‚mit
+Ablauf von drei Jahren‘, ‚mit dem Ablauf von drei Jahren‘ und ‚§ 902‘, vier Texte gelesen). Die festen Tage des § 1503 Abs 9 rücken nicht, sie sind
+keine Fristen. (3) Nennt der Beschluss einen späteren Tag als die Höchstfrist, gilt die Höchstfrist
+(„spätestens“); bei einem Beschluss vor dem 1. Juli 2025, dessen drei Jahre danach enden, ist zwischen drei Jahren und dem genannten Tag offen, ob die
+drei oder die fünf Jahre die Grenze sind. (4) Liegt der Beginn
 vor dem 1. Juli 2018, gilt § 1503 Abs 9: Die Sachwalterschaft endet „mit 1. Jänner 2024“; ob dieser Tag noch dazugehört, sagt der Wortlaut nicht, an
 diesem Tag ist das Ergebnis `offen`. Die Vertretung durch nächste Angehörige endet mit Ablauf des 30. Juni 2021. Ein in einem alten Beschluss
-genannter früherer Tag ist nicht geprüft und ergibt bis zum 1. Jänner 2024 `offen`.
+genannter früherer Tag ist nicht geprüft und ergibt bis zum 1. Jänner 2024 `offen`. (5) Die drei Jahre der gesetzlichen Vertretung zählt das Modell ab
+der letzten Eintragung (Lesart: § 246 Abs 1 Z 5 nennt den Beginn nicht; die Vertretung entsteht mit der Eintragung, § 245 Abs 2, und endet nicht, wenn
+sie „erneut eingetragen wird“). (6) § 2 1. COVID-19-JuBG verlängert die Vertretung nicht: Er betrifft die Zeit, in der bei Gericht zu klagen oder ein
+Antrag zu stellen ist, nicht die Dauer einer Vertretung (Folgerung). (7) Unmögliche Eingaben (Prüftag oder festgesetzter Tag vor dem Beginn) ergeben
+`offen`.
 
 ## Nicht modelliert
 
@@ -213,6 +221,8 @@ namespace AustrianLawLean.ABGB.Erwachsenenschutz
 
 open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung (Wertung)
+open AustrianLawLean.Grundlagen.Fristende
+open AustrianLawLean.Grundlagen.MaterielleFrist (inFrist inFristVerschiebungOffen)
 
 /-- Die vier Vertretungsarten: Vorsorgevollmacht (§§ 260 ff), gewählte (§§ 264 ff), gesetzliche
     (§§ 268 ff) und gerichtliche Erwachsenenvertretung (§§ 271 ff). -/
@@ -484,7 +494,7 @@ theorem gerichtlich_nicht_durch_eintragung (g : Endegrund)
 
 /-- Tatsachen zum Fristablauf (§ 246 Abs 1 Z 5 und 6). Keine Voreinstellungen. -/
 structure Befristung where
-  /-- Gesetzlich: Tag der letzten Eintragung. Gerichtlich: Tag des Beschlusses erster Instanz über die Bestellung oder die letzte Erneuerung; die
+  /-- Gesetzlich: Tag der letzten Eintragung (Lesart, Annahme 5). Gerichtlich: Tag des Beschlusses erster Instanz über die Bestellung oder die letzte Erneuerung; die
       Änderung oder Übertragung verlängert die Frist nicht und zählt nicht. -/
   beginn : Datum
   /-- Gerichtlich: der Tag, den der Beschluss als Ende nennt (§ 123 Abs 1 Z 4 AußStrG); `none`, wenn er keinen nennt. Bei den anderen Arten ohne
@@ -494,40 +504,57 @@ structure Befristung where
   erneuerungAnhaengig : Bool
   deriving DecidableEq, Repr
 
-/-- § 246 Abs 1 Z 5 und 6: Der frühestmögliche und der spätestmögliche letzte Tag der Vertretung. Gesetzlich drei Jahre. Gerichtlich der festgesetzte
-    Tag, höchstens fünf Jahre; ohne festgesetzten Tag fünf Jahre, bei einem Beschluss vor dem 1. 7. 2025 (damals drei Jahre) einer der beiden.
+/-- § 246 Abs 1 Z 6: Die Höchstfrist der gerichtlichen Vertretung bei einem Beschluss ab dem 1. 7. 2018, als frühester und spätester Tag: fünf Jahre ab
+    dem 1. 7. 2025; davor drei Jahre, wenn sie bis 30. 6. 2025 endeten (am 1. 7. 2025 nicht mehr eingerichtet, § 1503 Abs 27), sonst drei oder fünf. -/
+def hoechstfrist (beginn : Datum) : Datum × Datum :=
+  if Datum.lt beginn ⟨2025, 7, 1⟩ then
+    if Datum.lt (beginn.plusJahre 3) ⟨2025, 7, 1⟩ then (beginn.plusJahre 3, beginn.plusJahre 3) else (beginn.plusJahre 3, beginn.plusJahre 5)
+  else (beginn.plusJahre 5, beginn.plusJahre 5)
+
+/-- Der frühere von zwei Tagen. -/
+def frueher (a b : Datum) : Datum := if Datum.le a b then a else b
+
+/-- § 246 Abs 1 Z 5 und 6: Der frühestmögliche und der spätestmögliche rechnerische letzte Tag der Vertretung. Gesetzlich drei Jahre. Gerichtlich der
+    festgesetzte Tag, spätestens das Ende der Höchstfrist (`hoechstfrist`); ohne festgesetzten Tag die Höchstfrist.
     Beginn vor dem 1. 7. 2018 (§ 1503 Abs 9): Vertretung durch nächste Angehörige bis 30. 6. 2021 (Z 17), Sachwalter bis 31. 12. 2023 oder 1. 1. 2024
     (Z 14, „mit 1. Jänner 2024“). Vorsorgevollmacht und gewählte Vertretung sind nicht befristet (`none`). -/
 def letzteTage (a : Art) (b : Befristung) : Option (Datum × Datum) :=
   if Datum.lt b.beginn ⟨2018, 7, 1⟩ then
     match a, b.festgesetzt with
     | .gesetzlich, _ => some (⟨2021, 6, 30⟩, ⟨2021, 6, 30⟩)
-    | .gerichtlich, some d => some (if Datum.lt d ⟨2023, 12, 31⟩ then d else ⟨2023, 12, 31⟩, ⟨2024, 1, 1⟩)
+    | .gerichtlich, some d => some (frueher d ⟨2023, 12, 31⟩, ⟨2024, 1, 1⟩)
     | .gerichtlich, none => some (⟨2023, 12, 31⟩, ⟨2024, 1, 1⟩)
     | _, _ => none
   else
     match a, b.festgesetzt with
     | .gesetzlich, _ => some (b.beginn.plusJahre 3, b.beginn.plusJahre 3)
-    | .gerichtlich, some d =>
-      if Datum.le d (b.beginn.plusJahre 5) then some (d, d) else some (b.beginn.plusJahre 5, b.beginn.plusJahre 5)
-    | .gerichtlich, none =>
-      if Datum.lt b.beginn ⟨2025, 7, 1⟩ then some (b.beginn.plusJahre 3, b.beginn.plusJahre 5)
-      else some (b.beginn.plusJahre 5, b.beginn.plusJahre 5)
+    | .gerichtlich, some d => some (frueher d (hoechstfrist b.beginn).1, frueher d (hoechstfrist b.beginn).2)
+    | .gerichtlich, none => some (hoechstfrist b.beginn)
     | _, _ => none
 
-/-- § 246 Abs 1 Z 5 und 6: Ist die Vertretung am Tag `tag` durch Fristablauf beendet? Am letzten Tag `nein`, am Tag danach `ja`. Läuft bei der
-    gerichtlichen ein rechtzeitig begonnenes Erneuerungsverfahren, `nein` (§ 128 Abs 4 AußStrG, § 1503 Abs 9 Z 14). -/
-def abgelaufen (a : Art) (b : Befristung) (tag : Datum) : Wertung :=
+/-- Passen die Tage nicht zusammen? Der Prüftag liegt vor dem Beginn oder der Beschluss nennt ein Ende vor seinem eigenen Tag. -/
+def unpassend (a : Art) (b : Befristung) (tag : Datum) : Bool :=
+  Datum.lt tag b.beginn || (a == .gerichtlich && match b.festgesetzt with
+    | some d => Datum.lt d b.beginn
+    | none => false)
+
+/-- § 246 Abs 1 Z 5 und 6: Ist die Vertretung am Tag `tag` durch Fristablauf beendet? Am letzten Tag `nein`, am Tag danach `ja`; ist der letzte Tag
+    frei (Samstag, Sonntag, Feiertag), bis zum nächsten Werktag `offen` (Annahme 2), außer bei den festen Tagen des § 1503 Abs 9. Läuft bei der
+    gerichtlichen ein rechtzeitig begonnenes Erneuerungsverfahren, `nein` (§ 128 Abs 4 AußStrG, § 1503 Abs 9 Z 14). Unpassende Tage: `offen`. -/
+def abgelaufen (k : Fristkalender) (a : Art) (b : Befristung) (tag : Datum) : Wertung :=
   match letzteTage a b with
   | none => .nein
   | some (frueh, spaet) =>
-    if a == .gerichtlich && b.erneuerungAnhaengig then .nein
+    if unpassend a b tag then .offen
+    else if a == .gerichtlich && b.erneuerungAnhaengig then .nein
     else if Datum.le tag frueh then .nein
     else if Datum.le tag spaet then .offen
-    else .ja
+    else if Datum.lt b.beginn ⟨2018, 7, 1⟩ then .ja
+    else (inFristVerschiebungOffen k spaet tag).nicht
 
 /-- Beispiele zu den letzten Tagen an den Grenzen: Beginn am 30. 6. und 1. 7. 2018, am 30. 6. und 1. 7. 2025; festgesetzter Tag knapp vor und knapp nach
-    der Höchstfrist und dem 31. 12. 2023. -/
+    der Höchstfrist und dem 31. 12. 2023. Beschluss am 30. 6. 2022: Die drei Jahre endeten am 30. 6. 2025, also fest, auch als Grenze für einen
+    späteren genannten Tag; am 1. 7. 2022: drei oder fünf Jahre. -/
 theorem letzte_tage_beispiele :
     letzteTage .gesetzlich ⟨⟨2018, 6, 30⟩, none, false⟩ = some (⟨2021, 6, 30⟩, ⟨2021, 6, 30⟩) ∧
     letzteTage .gesetzlich ⟨⟨2018, 7, 1⟩, none, false⟩ = some (⟨2021, 7, 1⟩, ⟨2021, 7, 1⟩) ∧
@@ -536,6 +563,10 @@ theorem letzte_tage_beispiele :
     letzteTage .gerichtlich ⟨⟨2010, 5, 3⟩, some ⟨2024, 6, 1⟩, false⟩ = some (⟨2023, 12, 31⟩, ⟨2024, 1, 1⟩) ∧
     letzteTage .gerichtlich ⟨⟨2026, 12, 1⟩, some ⟨2031, 11, 30⟩, false⟩ = some (⟨2031, 11, 30⟩, ⟨2031, 11, 30⟩) ∧
     letzteTage .gerichtlich ⟨⟨2026, 12, 1⟩, some ⟨2031, 12, 2⟩, false⟩ = some (⟨2031, 12, 1⟩, ⟨2031, 12, 1⟩) ∧
+    letzteTage .gerichtlich ⟨⟨2022, 6, 30⟩, none, false⟩ = some (⟨2025, 6, 30⟩, ⟨2025, 6, 30⟩) ∧
+    letzteTage .gerichtlich ⟨⟨2022, 6, 30⟩, some ⟨2026, 6, 30⟩, false⟩ = some (⟨2025, 6, 30⟩, ⟨2025, 6, 30⟩) ∧
+    letzteTage .gerichtlich ⟨⟨2022, 7, 1⟩, none, false⟩ = some (⟨2025, 7, 1⟩, ⟨2027, 7, 1⟩) ∧
+    letzteTage .gerichtlich ⟨⟨2022, 7, 1⟩, some ⟨2026, 7, 1⟩, false⟩ = some (⟨2025, 7, 1⟩, ⟨2026, 7, 1⟩) ∧
     letzteTage .gerichtlich ⟨⟨2025, 6, 30⟩, none, false⟩ = some (⟨2028, 6, 30⟩, ⟨2030, 6, 30⟩) ∧
     letzteTage .gerichtlich ⟨⟨2025, 7, 1⟩, none, false⟩ = some (⟨2030, 7, 1⟩, ⟨2030, 7, 1⟩) := by
   decide +kernel
@@ -544,27 +575,53 @@ theorem letzte_tage_beispiele :
 def abDezember2026 : Befristung := { beginn := ⟨2026, 12, 1⟩, festgesetzt := none, erneuerungAnhaengig := false }
 
 /-- **Befund (§ 246 Abs 1 Z 5 und 6):** Die gesetzliche Erwachsenenvertretung endet früher als die gerichtliche. Beginn 1. 12. 2026: Die gesetzliche besteht
-    noch am Samstag, 1. 12. 2029, und ist am Sonntag, 2. 12. 2029, abgelaufen (der freie Tag rückt nicht); die gerichtliche besteht dann noch, bis zum
-    1. 12. 2031. -/
+    noch am Samstag, 1. 12. 2029, ist am Sonntag und am Montag, 3. 12., `offen` (freier letzter Tag) und am 4. 12. 2029 abgelaufen; die gerichtliche besteht
+    dann noch, bis zum Montag, 1. 12. 2031. -/
 theorem gesetzlich_endet_frueher :
-    abgelaufen .gesetzlich abDezember2026 ⟨2029, 12, 1⟩ = .nein ∧ abgelaufen .gesetzlich abDezember2026 ⟨2029, 12, 2⟩ = .ja ∧
-    abgelaufen .gerichtlich abDezember2026 ⟨2029, 12, 2⟩ = .nein ∧ abgelaufen .gerichtlich abDezember2026 ⟨2031, 12, 1⟩ = .nein ∧
-    abgelaufen .gerichtlich abDezember2026 ⟨2031, 12, 2⟩ = .ja := by
+    abgelaufen (argKalender .offen) .gesetzlich abDezember2026 ⟨2029, 12, 1⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gesetzlich abDezember2026 ⟨2029, 12, 2⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gesetzlich abDezember2026 ⟨2029, 12, 3⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gesetzlich abDezember2026 ⟨2029, 12, 4⟩ = .ja ∧
+    abgelaufen (argKalender .offen) .gerichtlich abDezember2026 ⟨2029, 12, 4⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gerichtlich abDezember2026 ⟨2031, 12, 1⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gerichtlich abDezember2026 ⟨2031, 12, 2⟩ = .ja := by
   decide +kernel
 
-/-- **Befund:** Bis zum frühestmöglichen letzten Tag, diesen eingeschlossen, ist die Vertretung nicht abgelaufen. -/
-theorem bis_zum_letzten_tag_nicht_abgelaufen (a : Art) (b : Befristung) (tag frueh spaet : Datum) (he : letzteTage a b = some (frueh, spaet))
-    (h : Datum.le tag frueh = true) : abgelaufen a b tag = .nein := by
-  simp [abgelaufen, he, h]
+/-- **Befund:** Bis zum frühestmöglichen letzten Tag, diesen eingeschlossen, ist die Vertretung nicht abgelaufen (bei zusammenpassenden Tagen). -/
+theorem bis_zum_letzten_tag_nicht_abgelaufen (k : Fristkalender) (a : Art) (b : Befristung) (tag frueh spaet : Datum)
+    (he : letzteTage a b = some (frueh, spaet)) (hu : unpassend a b tag = false) (h : Datum.le tag frueh = true) : abgelaufen k a b tag = .nein := by
+  simp [abgelaufen, he, h, hu]
 
 /-- Hilfssatz: Liegt der spätere Tag nicht nach `e`, dann auch der frühere nicht. -/
 theorem le_von_frueherem {t t' e : Datum} (h : Datum.le t t' = true) (h' : Datum.le t' e = true) : Datum.le t e = true := by
   simp only [Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at *
   omega
 
-/-- **Befund:** Ist die Frist abgelaufen, so bleibt sie es mit der Zeit (ohne Erneuerung). -/
-theorem abgelaufen_monoton (a : Art) (b : Befristung) (t t' : Datum) (h : Datum.le t t' = true) (hm : abgelaufen a b t = .ja) :
-    abgelaufen a b t' = .ja := by
+/-- Hilfssatz: Rückt das Ende möglicherweise und ist die Frist am Tag `t` sicher vorbei, dann auch an jedem späteren Tag. -/
+theorem verschiebung_offen_monoton (k : Fristkalender) (e t t' : Datum) (he : 2000 ≤ e.jahr) (h : Datum.le t t' = true) (hz : t.toTag ≤ t'.toTag)
+    (hm : inFristVerschiebungOffen k e t = .nein) : inFristVerschiebungOffen k e t' = .nein := by
+  have h1 : ¬ Datum.le t e = true := fun x => by simp [inFristVerschiebungOffen, x] at hm
+  have h1' : ¬ Datum.le t' e = true := fun x => h1 (le_von_frueherem h x)
+  have h2 : inFrist k e t = .nein := by
+    unfold inFristVerschiebungOffen at hm
+    rw [ite_eq_right h1] at hm
+    revert hm
+    cases inFrist k e t <;> simp
+  have h3 : (Regel.zivilrecht.ende k e.toTag).spaet < t.toTag := by
+    unfold inFrist at h2
+    rw [ite_eq_right h1, ite_eq_right (Nat.not_lt.mpr he)] at h2
+    exact spaet_lt_of_rechtzeitig_nein _ _ h2
+  have h4 : inFrist k e t' = .nein := by
+    unfold inFrist
+    rw [ite_eq_right h1', ite_eq_right (Nat.not_lt.mpr he)]
+    exact rechtzeitig_nein_wenn_spaet_lt _ _ (ende_frueh_le_spaet _ k e.toTag) (Nat.lt_of_lt_of_le h3 hz)
+  unfold inFristVerschiebungOffen
+  rw [ite_eq_right h1', h4]
+
+/-- **Befund:** Ist die Frist abgelaufen, so bleibt sie es mit der Zeit (ohne Erneuerung). `hz` gilt für gültige Kalendertage ab 2000; `hj` sagt, dass
+    der letzte Tag nicht vor 2000 liegt. -/
+theorem abgelaufen_monoton (k : Fristkalender) (a : Art) (b : Befristung) (t t' : Datum) (h : Datum.le t t' = true) (hz : t.toTag ≤ t'.toTag)
+    (hj : ∀ f s, letzteTage a b = some (f, s) → 2000 ≤ s.jahr) (hm : abgelaufen k a b t = .ja) : abgelaufen k a b t' = .ja := by
   unfold abgelaufen at *
   cases he : letzteTage a b with
   | none => simp [he] at hm
@@ -573,38 +630,90 @@ theorem abgelaufen_monoton (a : Art) (b : Befristung) (t t' : Datum) (h : Datum.
     simp only [he] at hm ⊢
     split at hm
     · simp at hm
-    · split at hm
+    · rename_i h1
+      split at hm
       · simp at hm
       · split at hm
         · simp at hm
-        · rename_i h2 h3 h4
-          rw [ite_eq_right h2, ite_eq_right fun x => h3 (le_von_frueherem h x), ite_eq_right fun x => h4 (le_von_frueherem h x)]
+        · split at hm
+          · simp at hm
+          · rename_i h2 h3 h4
+            have h1' : ¬ unpassend a b t' = true := by
+              intro x
+              apply h1
+              unfold unpassend at x ⊢
+              simp only [Bool.or_eq_true] at x ⊢
+              rcases x with x | x
+              · left
+                simp only [Datum.lt, Datum.le, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at *
+                omega
+              · exact Or.inr x
+            rw [ite_eq_right h1', ite_eq_right h2, ite_eq_right fun x => h3 (le_von_frueherem h x), ite_eq_right fun x => h4 (le_von_frueherem h x)]
+            split at hm
+            · rename_i h5
+              rw [ite_eq_left h5]
+            · rename_i h5
+              rw [ite_eq_right h5]
+              have hn : inFristVerschiebungOffen k spaet t = .nein := by
+                revert hm
+                cases inFristVerschiebungOffen k spaet t <;> simp [Wertung.nicht]
+              rw [verschiebung_offen_monoton k spaet t t' (hj _ _ he) h hz hn]
+              rfl
 
-/-- **Befund (RS0143702, 6 Ob 198/25y):** Bei der gerichtlichen gilt der festgesetzte Tag. Beschluss vom 19. 7. 2022 mit Ende am 19. 7. 2025: am 19. 7. nicht
-    abgelaufen, am 20. 7. abgelaufen, obwohl die Höchstfrist seit 1. 7. 2025 fünf Jahre beträgt; läuft ein rechtzeitiges Erneuerungsverfahren, nicht
-    abgelaufen. Nennt der Beschluss keinen Tag, zwischen drei und fünf Jahren `offen`. Ein Tag nach der Höchstfrist (31. 12. 2033 bei einem Beschluss vom
-    1. 12. 2026) hilft nicht. -/
+/-- **Befund (RS0143702, 6 Ob 198/25y):** Bei der gerichtlichen gilt der festgesetzte Tag. Beschluss vom 18. 7. 2022 mit Ende am Freitag, 18. 7. 2025: am
+    18. 7. nicht abgelaufen, am 19. 7. abgelaufen, obwohl die Höchstfrist seit 1. 7. 2025 fünf Jahre beträgt; läuft ein rechtzeitiges
+    Erneuerungsverfahren, nicht abgelaufen. Ende am Samstag, 19. 7. 2025: bis Montag, 21. 7., `offen`. Nennt der Beschluss keinen Tag, zwischen drei und
+    fünf Jahren `offen` (bis Montag, 19. 7. 2027). Ein Tag nach der Höchstfrist (31. 12. 2033 bei einem Beschluss vom 1. 12. 2026) hilft nicht. -/
 theorem festgesetzter_tag_beispiele :
-    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, some ⟨2025, 7, 19⟩, false⟩ ⟨2025, 7, 19⟩ = .nein ∧
-    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, some ⟨2025, 7, 19⟩, false⟩ ⟨2025, 7, 20⟩ = .ja ∧
-    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, some ⟨2025, 7, 19⟩, true⟩ ⟨2025, 7, 20⟩ = .nein ∧
-    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, none, false⟩ ⟨2025, 7, 19⟩ = .nein ∧
-    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, none, false⟩ ⟨2025, 7, 20⟩ = .offen ∧
-    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, none, false⟩ ⟨2027, 7, 19⟩ = .offen ∧
-    abgelaufen .gerichtlich ⟨⟨2022, 7, 19⟩, none, false⟩ ⟨2027, 7, 20⟩ = .ja ∧
-    abgelaufen .gerichtlich ⟨⟨2025, 7, 1⟩, none, false⟩ ⟨2030, 7, 1⟩ = .nein ∧
-    abgelaufen .gerichtlich { abDezember2026 with festgesetzt := some ⟨2033, 12, 31⟩ } ⟨2031, 12, 2⟩ = .ja := by
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 7, 18⟩, some ⟨2025, 7, 18⟩, false⟩ ⟨2025, 7, 18⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 7, 18⟩, some ⟨2025, 7, 18⟩, false⟩ ⟨2025, 7, 19⟩ = .ja ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 7, 18⟩, some ⟨2025, 7, 18⟩, true⟩ ⟨2025, 7, 19⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 7, 19⟩, some ⟨2025, 7, 19⟩, false⟩ ⟨2025, 7, 21⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 7, 19⟩, some ⟨2025, 7, 19⟩, false⟩ ⟨2025, 7, 22⟩ = .ja ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 7, 19⟩, none, false⟩ ⟨2025, 7, 19⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 7, 19⟩, none, false⟩ ⟨2025, 7, 20⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 7, 19⟩, none, false⟩ ⟨2027, 7, 19⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 7, 19⟩, none, false⟩ ⟨2027, 7, 20⟩ = .ja ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2025, 7, 1⟩, none, false⟩ ⟨2030, 7, 1⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gerichtlich { abDezember2026 with festgesetzt := some ⟨2033, 12, 31⟩ } ⟨2031, 12, 2⟩ = .ja := by
+  decide +kernel
+
+/-- **Befund (§ 1503 Abs 27 ABGB):** Endeten die drei Jahre vor dem 1. 7. 2025, gilt die Verlängerung auf fünf Jahre nicht. Beschluss vom 1. 1. 2019 ohne
+    genannten Tag: am 1. 6. 2022 abgelaufen. Beschluss vom 30. 6. 2022: am Montag, 30. 6. 2025, nicht abgelaufen, am 1. 7. 2025 abgelaufen. Beschluss vom
+    1. 7. 2022: am 1. 7. 2025 nicht abgelaufen, danach bis Donnerstag, 1. 7. 2027, `offen`, am 2. 7. 2027 abgelaufen. -/
+theorem verlaengerung_2025_grenze :
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2019, 1, 1⟩, none, false⟩ ⟨2022, 6, 1⟩ = .ja ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 6, 30⟩, none, false⟩ ⟨2025, 6, 30⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 6, 30⟩, none, false⟩ ⟨2025, 7, 1⟩ = .ja ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 7, 1⟩, none, false⟩ ⟨2025, 7, 1⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 7, 1⟩, none, false⟩ ⟨2025, 7, 2⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 7, 1⟩, none, false⟩ ⟨2027, 7, 1⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2022, 7, 1⟩, none, false⟩ ⟨2027, 7, 2⟩ = .ja := by
+  decide +kernel
+
+/-- Unpassende Eingaben: Ein Beschluss vom 1. 12. 2026 nennt als Ende den 1. 1. 2020, oder der Prüftag liegt vor dem Beginn: `offen`, auch bei einem
+    anhängigen Erneuerungsverfahren. Bei der gesetzlichen ist der festgesetzte Tag ohne Bedeutung. Am Tag des Beginns selbst, auch wenn der Beschluss
+    ihn als Ende nennt, ist die Vertretung nicht abgelaufen. -/
+theorem unpassende_tage_beispiele :
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2026, 12, 1⟩, some ⟨2020, 1, 1⟩, false⟩ ⟨2026, 12, 1⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2026, 12, 1⟩, some ⟨2020, 1, 1⟩, true⟩ ⟨2026, 12, 1⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gerichtlich abDezember2026 ⟨2026, 11, 30⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gesetzlich abDezember2026 ⟨2026, 11, 30⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gesetzlich ⟨⟨2026, 12, 1⟩, some ⟨2020, 1, 1⟩, false⟩ ⟨2026, 12, 1⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2026, 12, 1⟩, some ⟨2026, 12, 1⟩, false⟩ ⟨2026, 12, 1⟩ = .nein := by
   decide +kernel
 
 /-- Weitere Beispiele: Bei der gesetzlichen sind ein festgesetzter Tag und ein Erneuerungsverfahren ohne Bedeutung, es zählt nur die neue Eintragung.
-    Eintragung am 29. 2. 2024: letzter Tag 28. 2. 2027. Vorsorgevollmacht und gewählte
+    Eintragung am 29. 2. 2024: letzter Tag Sonntag, 28. 2. 2027, am 1. 3. `offen`, am 2. 3. abgelaufen. Vorsorgevollmacht und gewählte
     Vertretung laufen nicht ab. -/
 theorem fristablauf_beispiele :
-    abgelaufen .gesetzlich ⟨⟨2026, 12, 1⟩, some ⟨2027, 12, 1⟩, true⟩ ⟨2029, 12, 1⟩ = .nein ∧
-    abgelaufen .gesetzlich ⟨⟨2026, 12, 1⟩, some ⟨2027, 12, 1⟩, true⟩ ⟨2029, 12, 2⟩ = .ja ∧
-    abgelaufen .gesetzlich ⟨⟨2024, 2, 29⟩, none, false⟩ ⟨2027, 2, 28⟩ = .nein ∧
-    abgelaufen .gesetzlich ⟨⟨2024, 2, 29⟩, none, false⟩ ⟨2027, 3, 1⟩ = .ja ∧
-    abgelaufen .vorsorgevollmacht abDezember2026 ⟨2126, 12, 1⟩ = .nein ∧ abgelaufen .gewaehlt abDezember2026 ⟨2126, 12, 1⟩ = .nein := by
+    abgelaufen (argKalender .offen) .gesetzlich ⟨⟨2026, 12, 1⟩, some ⟨2027, 12, 1⟩, true⟩ ⟨2029, 12, 1⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gesetzlich ⟨⟨2026, 12, 1⟩, some ⟨2027, 12, 1⟩, true⟩ ⟨2029, 12, 2⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gesetzlich ⟨⟨2024, 2, 29⟩, none, false⟩ ⟨2027, 2, 28⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gesetzlich ⟨⟨2024, 2, 29⟩, none, false⟩ ⟨2027, 3, 1⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gesetzlich ⟨⟨2024, 2, 29⟩, none, false⟩ ⟨2027, 3, 2⟩ = .ja ∧
+    abgelaufen (argKalender .offen) .vorsorgevollmacht abDezember2026 ⟨2126, 12, 1⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gewaehlt abDezember2026 ⟨2126, 12, 1⟩ = .nein := by
   decide +kernel
 
 /-- Beispiele: Zwei Beendigungsgründe, die nur bei einer Art gelten, und einer für alle. -/
@@ -620,20 +729,24 @@ example :
 /-- **Beispiele (§ 1503 Abs 9 ABGB, ältere Vertretungen):** Sachwalter, bestellt am 3. 5. 2010: am 31. 12. 2023 nicht abgelaufen, am 1. 1. 2024 `offen`, am
     2. 1. 2024 abgelaufen, bei einem davor eingeleiteten Erneuerungsverfahren nicht. Nennt der alte Beschluss einen früheren Tag, danach `offen`, einen
     späteren, bleibt es beim 1. 1. 2024. Vertretung durch nächste Angehörige, registriert am 30. 6. 2018: letzter Tag 30. 6. 2021; mit Beginn am
-    1. 7. 2018 gelten schon die drei Jahre des § 246, letzter Tag 1. 7. 2021. -/
+    1. 7. 2018 gelten schon die drei Jahre des § 246, letzter Tag 1. 7. 2021. Der 1. 1. 2024 ist
+    ein Feiertag, rückt als fester Tag aber nicht, auch bei einer Bestellung am 30. 6. 2018. Ein Beschluss vom 1. 7. 2018 mit Ende am Sonntag,
+    30. 6. 2019, ist am Montag danach `offen`. -/
 theorem uebergang_2018_beispiele :
-    abgelaufen .gerichtlich ⟨⟨2010, 5, 3⟩, none, false⟩ ⟨2023, 12, 31⟩ = .nein ∧
-    abgelaufen .gerichtlich ⟨⟨2010, 5, 3⟩, none, false⟩ ⟨2024, 1, 1⟩ = .offen ∧
-    abgelaufen .gerichtlich ⟨⟨2010, 5, 3⟩, none, false⟩ ⟨2024, 1, 2⟩ = .ja ∧
-    abgelaufen .gerichtlich ⟨⟨2010, 5, 3⟩, none, true⟩ ⟨2024, 1, 2⟩ = .nein ∧
-    abgelaufen .gerichtlich ⟨⟨2010, 5, 3⟩, some ⟨2020, 5, 3⟩, false⟩ ⟨2020, 5, 3⟩ = .nein ∧
-    abgelaufen .gerichtlich ⟨⟨2010, 5, 3⟩, some ⟨2020, 5, 3⟩, false⟩ ⟨2020, 5, 4⟩ = .offen ∧
-    abgelaufen .gerichtlich ⟨⟨2010, 5, 3⟩, some ⟨2030, 5, 3⟩, false⟩ ⟨2024, 1, 2⟩ = .ja ∧
-    abgelaufen .gerichtlich ⟨⟨2010, 5, 3⟩, some ⟨2030, 5, 3⟩, false⟩ ⟨2024, 1, 1⟩ = .offen ∧
-    abgelaufen .gesetzlich ⟨⟨2018, 6, 30⟩, none, false⟩ ⟨2021, 6, 30⟩ = .nein ∧
-    abgelaufen .gesetzlich ⟨⟨2018, 6, 30⟩, none, false⟩ ⟨2021, 7, 1⟩ = .ja ∧
-    abgelaufen .gesetzlich ⟨⟨2018, 7, 1⟩, none, false⟩ ⟨2021, 7, 1⟩ = .nein ∧
-    abgelaufen .gesetzlich ⟨⟨2018, 7, 1⟩, none, false⟩ ⟨2021, 7, 2⟩ = .ja := by
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2010, 5, 3⟩, none, false⟩ ⟨2023, 12, 31⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2010, 5, 3⟩, none, false⟩ ⟨2024, 1, 1⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2010, 5, 3⟩, none, false⟩ ⟨2024, 1, 2⟩ = .ja ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2010, 5, 3⟩, none, true⟩ ⟨2024, 1, 2⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2010, 5, 3⟩, some ⟨2020, 5, 3⟩, false⟩ ⟨2020, 5, 3⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2010, 5, 3⟩, some ⟨2020, 5, 3⟩, false⟩ ⟨2020, 5, 4⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2010, 5, 3⟩, some ⟨2030, 5, 3⟩, false⟩ ⟨2024, 1, 2⟩ = .ja ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2010, 5, 3⟩, some ⟨2030, 5, 3⟩, false⟩ ⟨2024, 1, 1⟩ = .offen ∧
+    abgelaufen (argKalender .offen) .gesetzlich ⟨⟨2018, 6, 30⟩, none, false⟩ ⟨2021, 6, 30⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gesetzlich ⟨⟨2018, 6, 30⟩, none, false⟩ ⟨2021, 7, 1⟩ = .ja ∧
+    abgelaufen (argKalender .offen) .gesetzlich ⟨⟨2018, 7, 1⟩, none, false⟩ ⟨2021, 7, 1⟩ = .nein ∧
+    abgelaufen (argKalender .offen) .gesetzlich ⟨⟨2018, 7, 1⟩, none, false⟩ ⟨2021, 7, 2⟩ = .ja ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2018, 6, 30⟩, none, false⟩ ⟨2024, 1, 2⟩ = .ja ∧
+    abgelaufen (argKalender .offen) .gerichtlich ⟨⟨2018, 7, 1⟩, some ⟨2019, 6, 30⟩, false⟩ ⟨2019, 7, 1⟩ = .offen := by
   decide +kernel
 
 /-! ## Vertretene Person handelt selbst (§§ 24, 242, 865) -/
