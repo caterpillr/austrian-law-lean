@@ -231,7 +231,7 @@ structure Tat where
   hemmungTage : Nat := 0
   /-- Davon die Zeit nach Abs 4 lit c (Beschwerde an den VfGH, Revision an den VwGH). -/
   davonLitC : Nat := 0
-  /-- § 31 Abs 5: Die Finanzstrafbehörde ist für die Verfolgung zuständig (nicht das Gericht). -/
+  /-- § 31 Abs 5: Die Finanzstrafbehörde ist für die Verfolgung zuständig (nicht das Gericht). Auch wenn das Gericht nur wegen des Zusammenhangs nach § 53 Abs 3 oder 4 zuständig ist, ist hier `true` einzusetzen (OGH RS0086486, zur früheren Fassung). -/
   behoerdeZustaendig : Bool := true
   /-- § 31 Abs 3: weitere Tat, falls es eine gibt. -/
   folgetat : Option Folgetat := none

@@ -16,7 +16,7 @@ Fassung: RIS, geltende Fassung am 23. Dezember 2026, CC BY 4.0. § 4 FinStrG `NO
   anzuwenden.“ In Kraft getreten ist es am 1. Jänner 2011.
 * **§ 265 Abs 1w:** „§ 29 in der Fassung des Bundesgesetzes BGBl. I Nr. 65/2014 ist auf Selbstanzeigen, die nach dem 30. September 2014 erstattet werden, anzuwenden.“
 
-Dieses Modul ist die gemeinsame Stelle für alle Module zum FinStrG: Fassungstage der §§ 1 bis 52, Übergangsregeln des § 265 und der Günstigkeitsvergleich. Wer eine Strafe berechnet, fragt `anzuwendendesRecht`.
+Dieses Modul ist die gemeinsame Stelle für alle Module zum FinStrG: Fassungstage der §§ 1 bis 88, Übergangsregeln des § 265 und der Günstigkeitsvergleich. Wer eine Strafe berechnet, fragt `anzuwendendesRecht`.
 
 ## Rechtsprechung
 
@@ -39,7 +39,7 @@ Abfragen am 23. Dezember 2026: ‚FinStrG § 4‘ bei OGH, VwGH und VfGH (VfGH e
 
 ## Nicht modelliert
 
-* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), die Zuständigkeitsregeln des § 265 Abs 2 bis 2g und die Fassungstage der §§ 53 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
+* Die Übergangsregeln der Novellen 1975 und 1985 (BGBl. Nr. 335/1975 und 571/1985), § 265 Abs 2f und 2g und die Fassungstage der §§ 89 bis 265: Sie kommen mit den Paketen zu diesen Bestimmungen hierher.
 * Wann eine Tat begangen ist, die sich über mehrere Rechtslagen erstreckt.
 * Ob ein Recht in der Gesamtauswirkung günstiger ist, sowie der Fall, dass der Verfassungsgerichtshof eine Abgabenpflicht rückwirkend beseitigt.
 
@@ -54,9 +54,9 @@ open AustrianLawLean.Grundlagen (Datum)
 open AustrianLawLean.Grundlagen.Wertung
 open AustrianLawLean.StGB.UebergangUrteilsregel (Recht Guenstigkeit rechtNachGuenstigkeit)
 
-/-! ## Fassungstage der §§ 1 bis 52 -/
+/-! ## Fassungstage der §§ 1 bis 88 -/
 
-/-- Novellen, die §§ 1 bis 52 geändert haben und deren Tag die Module brauchen. -/
+/-- Novellen, die §§ 1 bis 88 geändert haben und deren Tag die Module brauchen. -/
 inductive Novelle where
   /-- BGBl. Nr. 681/1994: Abgaben der Europäischen Union, Zollgebiet. -/
   | eu1995
@@ -116,9 +116,23 @@ inductive Novelle where
   | tabakprodukte2027
   /-- BGBl. I Nr. 85/2008: unterlassene Schenkungsmeldung (§ 49a Abs 1 und 2). -/
   | schenkungsmeldung2008
+  /-- BGBl. I Nr. 155/2013: Übersetzungshilfe (§ 57 Abs 3 bis 4a). -/
+  | uebersetzung2013
+  /-- BGBl. I Nr. 32/2018: Datenschutz (§§ 57a bis 57d). -/
+  | datenschutz2018
+  /-- BGBl. I Nr. 91/2019: Datenschutzbeschwerde (§ 57e). -/
+  | datenschutzbeschwerde2019
+  /-- BGBl. I Nr. 104/2019 und 99/2020: Amt für Betrugsbekämpfung und Zollamt Österreich (§§ 53, 56b, 58, 59, 64, 65, 67, 69, 70). -/
+  | organisation2021
+  /-- BGBl. I Nr. 108/2022: Niederschrift neben der Aufnahme (§ 56a). -/
+  | aufnahme2022
+  /-- BGBl. I Nr. 50/2025: Geheimhaltung statt Amtsverschwiegenheit (§§ 57a, 74a, 74b). -/
+  | geheimhaltung2025
+  /-- BGBl. I Nr. 34/2024: Verzicht auf den Verteidiger nur nach Hinweis auf die Folgen, Zuwarten bei Festgenommenen (§§ 77, 84, 85). -/
+  | verteidiger2024
   deriving DecidableEq, Repr
 
-/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 52. -/
+/-- Tag des Inkrafttretens der Novelle für §§ 1 bis 88. -/
 def Novelle.inkraft : Novelle → Datum
   | .eu1995 => ⟨1995, 1, 1⟩
   | .staatsangehoerige1999 => ⟨1999, 1, 13⟩
@@ -149,6 +163,13 @@ def Novelle.inkraft : Novelle → Datum
   | .zahlungsdienstleister2024 => ⟨2024, 1, 1⟩
   | .tabakprodukte2027 => ⟨2027, 1, 1⟩
   | .schenkungsmeldung2008 => ⟨2008, 8, 1⟩
+  | .uebersetzung2013 => ⟨2013, 8, 1⟩
+  | .datenschutz2018 => ⟨2018, 5, 25⟩
+  | .datenschutzbeschwerde2019 => ⟨2019, 10, 23⟩
+  | .organisation2021 => ⟨2021, 1, 1⟩
+  | .aufnahme2022 => ⟨2022, 7, 20⟩
+  | .geheimhaltung2025 => ⟨2025, 9, 1⟩
+  | .verteidiger2024 => ⟨2024, 4, 18⟩
 
 /-- Gilt die Novelle am Tag `tag` schon? -/
 def seit (n : Novelle) (tag : Datum) : Bool := !Datum.lt tag n.inkraft
@@ -184,6 +205,17 @@ theorem novellen_grenztage :
     seit .zahlungsdienstleister2024 ⟨2024, 1, 1⟩ = true ∧ seit .zahlungsdienstleister2024 ⟨2023, 12, 31⟩ = false ∧
     seit .tabakprodukte2027 ⟨2027, 1, 1⟩ = true ∧ seit .tabakprodukte2027 ⟨2026, 12, 31⟩ = false ∧
     seit .schenkungsmeldung2008 ⟨2008, 8, 1⟩ = true ∧ seit .schenkungsmeldung2008 ⟨2008, 7, 31⟩ = false := by
+  decide +kernel
+
+/-- Grenztage der Novellen, die nur §§ 53 bis 88 betreffen. -/
+theorem novellen_grenztage_verfahren :
+    seit .uebersetzung2013 ⟨2013, 8, 1⟩ = true ∧ seit .uebersetzung2013 ⟨2013, 7, 31⟩ = false ∧
+    seit .datenschutz2018 ⟨2018, 5, 25⟩ = true ∧ seit .datenschutz2018 ⟨2018, 5, 24⟩ = false ∧
+    seit .datenschutzbeschwerde2019 ⟨2019, 10, 23⟩ = true ∧ seit .datenschutzbeschwerde2019 ⟨2019, 10, 22⟩ = false ∧
+    seit .organisation2021 ⟨2021, 1, 1⟩ = true ∧ seit .organisation2021 ⟨2020, 12, 31⟩ = false ∧
+    seit .aufnahme2022 ⟨2022, 7, 20⟩ = true ∧ seit .aufnahme2022 ⟨2022, 7, 19⟩ = false ∧
+    seit .geheimhaltung2025 ⟨2025, 9, 1⟩ = true ∧ seit .geheimhaltung2025 ⟨2025, 8, 31⟩ = false ∧
+    seit .verteidiger2024 ⟨2024, 4, 18⟩ = true ∧ seit .verteidiger2024 ⟨2024, 4, 17⟩ = false := by
   decide +kernel
 
 /-! ## Fortgeltung alter Fassungen (§ 265) -/

@@ -129,6 +129,9 @@
       "hash": "sha256:4af1d7150ada8d0557098376a3eb54bca270bfc13816cba6b511ea4f0eb73f2f",
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
+      "historisch": [
+        "NOR12024823"
+      ],
       "dateien": [
         "AustrianLawLean/EheG/Aufteilung.lean"
       ]
@@ -757,6 +760,901 @@
       "hash_stand": "2026-12-23",
       "dateien": [
         "AustrianLawLean/EheG/Namensfolge.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "67",
+      "dokumentnummer": "NOR40112792",
+      "hash": "sha256:9fb1bb6582dd1cb5cf4ed21e37acca10648d9f27e59ed78546facba2e419f118",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltBemessung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "68",
+      "dokumentnummer": "NOR12041167",
+      "hash": "sha256:7842caba7a34e8f5d5c3992c5c0de3da2b25d0f63cf6e2bc5160bdb0ca0a5f76",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "historisch": [
+        "NOR12024808"
+      ],
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltBemessung.lean",
+        "AustrianLawLean/EheG/Unterhaltsleistung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "68a",
+      "dokumentnummer": "NOR12041168",
+      "hash": "sha256:1daf089d874781072c619f0b3025e94f241b67fe811dba74fe55de547cc646db",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltUnabhaengig.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "69b",
+      "dokumentnummer": "NOR40192572",
+      "hash": "sha256:ee66b60200f0fb2c587cb28b3d226737923178bb8fec102bc585829f33779fbc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltUnabhaengig.lean"
+      ],
+      "historisch": [
+        "NOR12041170"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "69",
+      "dokumentnummer": "NOR40192571",
+      "hash": "sha256:278862b9a12136e9aeb0effbe56701282cde3e2409b81428c277a10f4dff705d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltAndereGruende.lean"
+      ],
+      "historisch": [
+        "NOR12024809",
+        "NOR40112793"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "69a",
+      "dokumentnummer": "NOR12041169",
+      "hash": "sha256:f19dedad2f865f2557a16a90e24629c0a44b01460cac6108a0737a57fa27c77e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "historisch": [
+        "NOR12024810"
+      ],
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltAndereGruende.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "70",
+      "dokumentnummer": "NOR12024811",
+      "hash": "sha256:d37d07598dae9df2f5584bc17b5e1ced2544c528dd2e5d827bffca69d1acd153",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Unterhaltsleistung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "71",
+      "dokumentnummer": "NOR12024812",
+      "hash": "sha256:e7648b0cb8464acd62e17312167182e4e97bfb827bf2828016b93da3e25e1057",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Unterhaltsleistung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "72",
+      "dokumentnummer": "NOR40052439",
+      "hash": "sha256:117835f97d5240f81b9c7dfa40c8b5868aa6865b8e4cde33b8260a4065f46705",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltVergangenheit.lean"
+      ],
+      "historisch": [
+        "NOR12024813"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "73",
+      "dokumentnummer": "NOR12024814",
+      "hash": "sha256:b06b0f1e8188b31233356f2fc22a4a6538092af4d1d834e79c4eea5536520eac",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltWegfall.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "74",
+      "dokumentnummer": "NOR12024815",
+      "hash": "sha256:c9680e0fa79cd0c07b766544229b08b499ff48bf0bf16127f6f73dcc973415c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltWegfall.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "75",
+      "dokumentnummer": "NOR40112794",
+      "hash": "sha256:d5066143226cbfc3edb8092bed404eeb2d6aff8e1b2a7cce53d010222b89d05a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltWegfall.lean"
+      ],
+      "historisch": [
+        "NOR12024816"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "77",
+      "dokumentnummer": "NOR12024818",
+      "hash": "sha256:9952cebf04efd5068ccce6465e208050ab9ce7987743d26a276dd5d8a9ae3a24",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltTod.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "78",
+      "dokumentnummer": "NOR12024819",
+      "hash": "sha256:8bae7b2f15aa43793f6efdddcaaf3164777356770a28fadd28eb29ac6428eb6c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltTod.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "76",
+      "dokumentnummer": "NOR12024817",
+      "hash": "sha256:7e16136abf397fa9c62efd98abc59b230c5fb1b37e222992bc5692d7ba707de6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltKindUndVertrag.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "79",
+      "dokumentnummer": "NOR12024820",
+      "hash": "sha256:c2468f5e16697d6031b676308e3a0f817e211ef865367f2d03b6d96d9cd7b653",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltKindUndVertrag.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "80",
+      "dokumentnummer": "NOR12024821",
+      "hash": "sha256:4a3e5869526e6d8bd98b55f60c088df21fa3642d85731473d19bdf5a2b12b1da",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltKindUndVertrag.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "84",
+      "dokumentnummer": "NOR12024825",
+      "hash": "sha256:c81a6b2334b77a56c067cf3affb03bc4c641948131da706d79f2cc9e98fd63ea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/AufteilungAnordnungen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "85",
+      "dokumentnummer": "NOR12024826",
+      "hash": "sha256:f977aef68345b714cd07faf31c0e910dc218fe7a103aba042eadfc46e8111eb7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/AufteilungAnordnungen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "86",
+      "dokumentnummer": "NOR12024827",
+      "hash": "sha256:f069d7322cfbe9cc22c63cf777968711526fcf3f43012cab8d70963d007b73f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/AufteilungAnordnungen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "87",
+      "dokumentnummer": "NOR40108871",
+      "hash": "sha256:7a5c515ae44a54bf482ceeb66c6f4a7412f165d72e44687f1bc236cbec50f90f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/AufteilungAnordnungen.lean"
+      ],
+      "historisch": [
+        "NOR12024828"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "88",
+      "dokumentnummer": "NOR40112795",
+      "hash": "sha256:ecf92c2aef06860dc73020ce32a163f7d13dac5a628b06d3a1de908637f026aa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/AufteilungAnordnungen.lean"
+      ],
+      "historisch": [
+        "NOR12024829"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "89",
+      "dokumentnummer": "NOR12024830",
+      "hash": "sha256:3df76654e66b817f7018184e3f1a3d86d7e9772a2ffd1245891907b336f1c5c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/AufteilungAnordnungen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "90",
+      "dokumentnummer": "NOR12024831",
+      "hash": "sha256:5b2587c73b34f5e3a14809e8d2e2bdab1f69f523431833189edd408e7a7ee38d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/AufteilungAnordnungen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "92",
+      "dokumentnummer": "NOR12024833",
+      "hash": "sha256:9d1827417639ab051ac928186108448f4b54b45f3168168d230e40e8d3f5b8f4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/AufteilungDurchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "93",
+      "dokumentnummer": "NOR12024834",
+      "hash": "sha256:db93c5f56eed3d1a38c5140c365a7e6d78ff5e385af3294a7943451fe28e492d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/AufteilungDurchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "94",
+      "dokumentnummer": "NOR12024835",
+      "hash": "sha256:09f12edacd7c186f32de9bfbe22de0e2bcaec44c8c8d6c3a727eb806ea32fa7c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/AufteilungDurchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "96",
+      "dokumentnummer": "NOR12024837",
+      "hash": "sha256:08ec662b7eba3b3c88dae9dd3b7c990ac55434766a8eeef6c00533f60069ca9c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/AufteilungDurchfuehrung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "97",
+      "dokumentnummer": "NOR40108872",
+      "hash": "sha256:7e3c8bf811a1196f59d8a372ffd5b0b2972370bed16995ba735139b7e8d8d866",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/AufteilungVertraege.lean"
+      ],
+      "historisch": [
+        "NOR12024838"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "98",
+      "dokumentnummer": "NOR40108873",
+      "hash": "sha256:ebdfd24efff34b12ac1e06f178787715812f9f6858a90aaf2ea472a751b5412e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Kredithaftung.lean"
+      ],
+      "historisch": [
+        "NOR12024839"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "104",
+      "dokumentnummer": "NOR40192913",
+      "hash": "sha256:01a183f70c67cec436f495803593fb943173a8c51e82bab178af7b8bc43c8a06",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Sondervorschriften.lean"
+      ],
+      "historisch": [
+        "NOR12024845"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "109",
+      "dokumentnummer": "NOR12024850",
+      "hash": "sha256:3178371d4adf62c98c4b09ec0e6b9aed034534918407cae537e39693e4eb36cb",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Sondervorschriften.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "110",
+      "dokumentnummer": "NOR12024851",
+      "hash": "sha256:318cda6b0eaab3f1f9755874fffbff7af3efccbe17e71399d4a4589b84362226",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Sondervorschriften.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "107",
+      "dokumentnummer": "NOR40046951",
+      "hash": "sha256:0f38408a61563703d7d6e7456248f02d3b495d22c9801afce1c551c99a2596ee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UnterhaltKindUndVertrag.lean"
+      ],
+      "historisch": [
+        "NOR12024848"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "108",
+      "dokumentnummer": "NOR12024849",
+      "ohne_normtext": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Sondervorschriften.lean"
+      ],
+      "notiz": "§ 108 ist aufgehoben (Art II Z 7 BGBl 566/1983); das RIS-Dokument enthält nur die Anmerkung, keinen Normtext."
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "Art.",
+      "nummer": "7",
+      "dokumentnummer": "NOR12160385",
+      "hash": "sha256:9f9ca2cf7f86efec48044efb1662f782dec1313b23ca591956e7906d8d06ce17",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Geltung.lean",
+        "AustrianLawLean/EheG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "111",
+      "dokumentnummer": "NOR12024852",
+      "hash": "sha256:774d8d0b583dfe34ce01d4cbcb5a4afca16eb14703d2c783a125c5bb9e2a4b2f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Trennung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "112",
+      "dokumentnummer": "NOR12024853",
+      "ohne_normtext": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Trennung.lean"
+      ],
+      "notiz": "§ 112: Das RIS-Dokument enthält nur den Vermerk ‚gegenstandslos‘, keinen Normtext."
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "113",
+      "dokumentnummer": "NOR12024854",
+      "hash": "sha256:02a04a668424a2ee4057629fb5ffd4bf56e60ff3242476e3f6603694adf85f36",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Trennung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "114",
+      "dokumentnummer": "NOR12024855",
+      "hash": "sha256:ee3ce29b53c05a25525b964db01cf353e9bba281bd6f2f12f95be5c61bbfcc6f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Trennung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "115",
+      "dokumentnummer": "NOR12024856",
+      "hash": "sha256:2869273b3ee6a720057a4aa480f6eb421a66184e64cf437152a28a8394fbdec3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Trennung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "116",
+      "dokumentnummer": "NOR12024857",
+      "hash": "sha256:149851e4f14bb5e3d5358f90f96bba26b059acd9eb9fad99f7b38aa95f60d0a6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Trennung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "117",
+      "dokumentnummer": "NOR12024858",
+      "hash": "sha256:08617e6a4ef8b2a6daf82997b22c1845a1603b0e3885af47e9a346fbab62d84b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Trennung.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "118",
+      "dokumentnummer": "NOR12024859",
+      "hash": "sha256:9ed4a075d1188bb748cb924e49dcafb3d08c4681ff1d77ebffd3dd01fd9b1baa",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Gueltigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "119",
+      "dokumentnummer": "NOR12024860",
+      "hash": "sha256:dd16313623a3c0ac62002f745ffee1fc4c14b8924fb972b8b701c72411d368b7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Gueltigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "120",
+      "dokumentnummer": "NOR12024861",
+      "hash": "sha256:b0e1d1c32e6d24a360fcd461c7b0a59e641111a17c710e65a9db2280874efc2b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Gueltigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "128",
+      "dokumentnummer": "NOR12024869",
+      "hash": "sha256:fd4d4981f2a3070c53fb1a32af4ad296383d8c13f9bdacde87e933dc35d273f2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Gueltigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "129",
+      "dokumentnummer": "NOR12024870",
+      "hash": "sha256:80bd64c31d8aa070e902e51c15d693f682142ea35836c6d71aee13ea02bb50c4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Gueltigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "130",
+      "dokumentnummer": "NOR12024871",
+      "hash": "sha256:58cfc9bfc91c52829fc148609dcc4bddc6ca638429c147a7eea20b067d747c7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Gueltigkeit.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "121",
+      "dokumentnummer": "NOR12024862",
+      "hash": "sha256:1ebec38c9f7f4f5040b29e5a978b7f75ab7297753c2fa579e9386667dec6d2df",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Dispensehe.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "122",
+      "dokumentnummer": "NOR12024863",
+      "hash": "sha256:b347e7305cd588db1758f9e391246c77cb4b41156d106a68f91c661d73ca531a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Dispensehe.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "123",
+      "dokumentnummer": "NOR12024864",
+      "hash": "sha256:c72796e3bb1bab18b29c73d33f628af703a78b3a8bb1b291f37361eb9267df05",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Dispensehe.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "124",
+      "dokumentnummer": "NOR12024865",
+      "hash": "sha256:5f2edb44071a0366e10a1602f3d054919aef5ef947a94519668a3bdaa6b079d2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Dispensehe.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "125",
+      "dokumentnummer": "NOR12024866",
+      "hash": "sha256:f899786de23e000178ccdc3e181d39e74a6ecfac28139407aa626e503021ad12",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Dispensehe.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "126",
+      "dokumentnummer": "NOR12024867",
+      "hash": "sha256:20ce24aebeea9445eeb1e1a7328fa6e3c99cf2c97c3e5c2f7ecba571ffea639d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Dispensehe.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "§",
+      "nummer": "127",
+      "dokumentnummer": "NOR12024868",
+      "hash": "sha256:28e5312fb5d0fcbd93226a25f2643ebb995d9dd5c3f39bac5cdc59155418d1d9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/Uebergang1938Dispensehe.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "Art. 5 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40140930",
+      "hash": "sha256:d4d381dbe91c5faac9c589f3d23b747243f9fdfccfc92899f1190af28d814eea",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "Art. 18 §",
+      "nummer": "1",
+      "dokumentnummer": "NOR40109555",
+      "hash": "sha256:4b5b970e86283b84982f26afeba6d5231b734d573164484f1de1267bdabb8d0b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "Art. 18 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR12160195",
+      "hash": "sha256:14b86bcbe1e1dabe6d4f28d8aa6344a19f35fad80ae223f76713e51b8875e208",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "Art. 23 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR12160196",
+      "hash": "sha256:142669e603187517efa48ef8b15f0c72ceb7d4e88f385e029ea77797fb8490f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "Art.",
+      "nummer": "31",
+      "dokumentnummer": "NOR40046954",
+      "hash": "sha256:3bda366b2b7ba10d38acafc0198df511eabd2fa61b407e19ea2701da5d142ef2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "Art.",
+      "nummer": "79",
+      "dokumentnummer": "NOR40112853",
+      "hash": "sha256:c301b74e11250a9b7db80c114e66889cc051b2ae609a523495c2f51d7280861d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "Art.",
+      "nummer": "7",
+      "dokumentnummer": "NOR12160312",
+      "hash": "sha256:4cf9dca406e773f7d9f42937b127fd9de2388cc6d7bf9565c1041e2ae3c05423",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "Art. 18 §",
+      "nummer": "3",
+      "dokumentnummer": "NOR40108874",
+      "hash": "sha256:42d4d325a63093abf56dc13aa6557fca5d0007c9fae7f214d2b7fa68945740de",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "Art. 18 §",
+      "nummer": "4",
+      "dokumentnummer": "NOR40109556",
+      "hash": "sha256:6811920a290d0ff0d70e00b658357552bda35a5c7bbd28a79c4a782202ee4bee",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UebergangNovellen.lean"
+      ]
+    },
+    {
+      "kurz": "EheG",
+      "gesetzesnummer": "10001871",
+      "art": "Art. 32 §",
+      "nummer": "9",
+      "dokumentnummer": "NOR40047189",
+      "hash": "sha256:1a0cf2aa1b622f957f8bbec490a087378fe2fbe84f111eef9923e5be5025c58a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/EheG/UebergangNovellen.lean"
       ]
     }
   ],
