@@ -59,3 +59,25 @@ Nicht geprüft: die Angaben „0 Treffer“ zur Rechtsprechung (kein RIS-Zugriff
 | Class 4 | Titel-Zitatform auf ‚…‘ umgestellt. |
 
 Nicht geprüft: Die Zitate aus ASVG, FLAG, NAG, AsylG und ABGB wurden nur gegen den Normtext der Zitierung geprüft, nicht gegen die genannten Fremdgesetze selbst.
+
+## Zweite Prüfung (23. 12. 2026): Wortlaut, ErläutRV 503 BlgNR XXVIII. GP, Lean-Aussagen, blinde Nachrechnung
+
+Zwei unabhängige Prüfer (Claude), einer am Gesetz, einer nur an den Lean-Aussagen, eine blinde Nachrechnung von zehn
+Fragen allein aus dem Gesetzestext und eine Gegenlesung an den Materialien. Dateien: `UFAEG/Beguenstigte.lean`,
+`UFAEG/Zuwendung.lean`, `Fragen/Alleinerziehende.lean`.
+
+| Klasse | Fund | Erledigung |
+|---|---|---|
+| 1 | Volljährige Kinder ohne Obsorge ergaben `nein` (Fund 2 oben war zu Unrecht abgelehnt; ErläutRV ‚Zu § 2‘) | Behoben: Obsorge nur bei Minderjährigen; Feld `kindWahlkindOderEnkel` (`kindGilt`, `volljaehrig_ohne_obsorge`) |
+| 1 | § 4 Abs 2 Z 2 ergab `offen`, obwohl der Text das Ausbleiben anordnet | Behoben: `ja`; mit geleistetem Unterhalt `offen` (§ 4 Abs 3, als Wortlautfrage genannt) |
+| 1 | 10-Euro-Grenze nach abgerundeter Kürzung: 9,995 Euro ergaben 10 Euro | Behoben: ungerundeter Wert (`monatsbetrag`) |
+| 2 | Ein Aufenthaltsfeld für Elternteil und Kind | Behoben: `aufenthaltKind` |
+| 2 | Kein Geltungsbeginn | Behoben: § 23, `vor_inkrafttreten_nein` |
+| 2 | Doc zu § 2 Z 5 und § 4 Abs 3 verkürzt; Materialien-Spannung einseitig; Lesarten zur 10-Euro-Grenze und zur Rundung ungenannt | Behoben in den Doc-Kommentaren und Köpfen |
+| 2 | Fragen: ohne Annahme zum Einkommen und zur Befreiung; ‚unregelmäßig‘ entschied eine offene Lesart; Härtefall und Behinderung nicht erwähnt | Fragen neu gefasst, eine Frage zum volljährigen Kind ergänzt |
+| 3 | Fehlende Grenz- und Gegenbeispiele (18, Ausschlüsse, Wertungen, § 6 Abs 6, Aufenthalt) | Beispiele ergänzt |
+| 3 | Grenzen 21 und 25 der Behinderung nur als Eingabe | Unter ‚Nicht modelliert‘ genannt |
+| 4 | Gesetzeskürzel in den Titeln, Definitionssätze nicht ausgewiesen | Behoben |
+
+Blinde Nachrechnung: neun von zehn Antworten wie im Modell. Abweichung: Kind von 18 ohne Obsorge allein aus dem Text
+‚offen‘; das Modell antwortet `ja` mit den Sätzen 1 und 2 des § 2 Z 2 und den ErläutRV.

@@ -1,5 +1,5 @@
 /-!
-# Unterstützungsfondsgesetz – Alleinerziehende: Höhe und Einkommen (§§ 5, 6 UFAEG)
+# Unterstützungsfondsgesetz – Alleinerziehende: Höhe und Einkommen (§§ 5, 6 UFG-AE)
 
 Keine Rechtsauskunft. Siehe README.
 
@@ -25,7 +25,7 @@ Entscheidungstexte), jeweils 0 Treffer zum Gesetzesnamen. Das Gesetz gilt seit 1
 
 ## Befunde
 
-* **Einkommensgrenze und Abschmelzung** (`monatsbetrag`): Bis zur Grenze gilt die volle Leistung. Darüber sinkt sie
+* **Einkommensgrenze und Abschmelzung** (`monatsbetrag`): Bis zur Grenze gilt die volle Leistung (ab 10 Euro). Darüber sinkt sie
   um die Hälfte des Überschusses; ab einem Überschuss in Höhe des doppelten Betrags bleibt nichts.
 * **Die Mindestgrenze** (`monatsbetrag`): Eine Zuwendung unter 10 Euro entfällt ganz, und zwar nach dem ungerundeten
   Wert: Bei 250 Euro Leistung bleiben bei 480,00 Euro Überschuss genau 10 Euro, bei 480,01 Euro wären es 9,995 Euro,
@@ -39,11 +39,14 @@ Entscheidungstexte), jeweils 0 Treffer zum Gesetzesnamen. Das Gesetz gilt seit 1
 * **Rundung der Abschmelzung** (Lesart): Im ausgezahlten Betrag wird der halbe Differenzbetrag auf ganze Cent
   abgerundet (`(einkommen - grenze) / 2`). Der Gesetzestext sagt nichts zur Rundung. Die 10-Euro-Grenze wird mit dem
   ungerundeten Wert geprüft und hängt daran nicht.
+* **10-Euro-Grenze** (Lesart, `mindest`): § 6 Abs 4 Satz 2 steht beim Fall der Kürzung. Das Modell wendet ihn auch auf
+  eine ungekürzte Leistung und bei der Befreiung nach Abs 6 an; bei den Beträgen des § 5 Abs 1 kommt es darauf nicht an.
 * **Zusatzzuwendungen** (Lesart, `jahresbetrag`): § 5 Abs 1 Satz 2 gibt Begünstigten nach § 4 Abs 2 Z 2 „zusätzlich
   zwei Zuwendungen jährlich“. Das Modell rechnet jede als eine Monatsrate. Der Wortlaut lässt offen, ob die beiden
   Zuwendungen eine andere Höhe haben.
 * **Einkommen als Monatswert** (Lesart, `monatlichesEinkommen`): Bei schwankendem Einkommen gilt nach § 6 Abs 2
-  Satz 2 ein Zwölftel des Kalenderjahreseinkommens; das Modell rechnet ganzzahlig.
+  Satz 2 ein Zwölftel des Kalenderjahreseinkommens; das Modell rundet auf ganze Cent ab. An der 10-Euro-Grenze kann
+  das um Bruchteile eines Cents zugunsten der Person wirken.
 
 ## Nicht modelliert
 
@@ -61,7 +64,7 @@ Entscheidungstexte), jeweils 0 Treffer zum Gesetzesnamen. Das Gesetz gilt seit 1
 Keine Rechtsauskunft. Siehe README.
 -/
 
--- Modultabelle: §§ 5, 6 UFG-AE | `monatsbetrag_grenze_plus_eins`, `monatsbetrag_antiton`, `zuwendungMonat`
+-- Modultabelle: §§ 5, 6 UFG-AE | `monatsbetrag_antiton`, `monatsbetrag_voll`, `zuwendungMonat`
 
 namespace AustrianLawLean.UFAEG.Zuwendung
 
@@ -77,7 +80,7 @@ def mindest (r : Nat) : Nat := if r < 1000 then 0 else r
     Differenzbetrag verringert, null unter 10 Euro. Die 10-Euro-Grenze wird mit dem ungerundeten Wert geprüft
     (`2 * leistung - Überschuss < 2000`, in halben Cent); ab einem Überschuss von `2 * leistung` ist das immer erfüllt.
     `leistung` ist die Leistung nach § 5 Abs 1 als Eingabe in Cent, `einkommen` das monatliche Netto-Gesamteinkommen.
-    @key 20013207/p6/abs4 -/
+-/
 def monatsbetrag (grenze leistung einkommen : Nat) : Nat :=
   if einkommen ≤ grenze then mindest leistung
   else if 2 * leistung - (einkommen - grenze) < 2000 then 0
@@ -95,7 +98,8 @@ def zuwendungMonat (befreit : Bool) (grenze leistung einkommen : Nat) : Nat :=
 theorem monatsbetrag_voll (g l e : Nat) (hl : 1000 ≤ l) (he : e ≤ g) : monatsbetrag g l e = l := by
   simp [monatsbetrag, mindest, he, show ¬ (l < 1000) by omega]
 
-/-- Ein Cent über der Grenze kostet im ausgezahlten Betrag nichts, sofern die Leistung mehr als 10 Euro beträgt. -/
+/-- Wegen der Abrundung des halben Differenzbetrags (Lesart) kostet ein Cent über der Grenze im ausgezahlten Betrag
+    nichts, sofern die Leistung mehr als 10 Euro beträgt. -/
 theorem monatsbetrag_grenze_plus_eins (g l : Nat) (hl : 1001 ≤ l) : monatsbetrag g l (g + 1) = l := by
   have h1 : ¬ (g + 1 ≤ g) := by omega
   have h2 : ¬ (2 * l - (g + 1 - g) < 2000) := by omega
@@ -193,6 +197,10 @@ def anrechenbar : Geldleistung → Bool
   | .ertrag => true
   | _ => false
 
+/-- Ausgewiesen (folgt aus der Definition): Anrechenbar ist genau der Ertrag, keine der vierzehn Ausnahmen. -/
+theorem anrechenbar_gdw (g : Geldleistung) : anrechenbar g = true ↔ g = .ertrag := by
+  cases g <;> simp [anrechenbar]
+
 /-- Das anrechenbare Einkommen aus Geldleistungen mit ihrem Betrag in Cent (§ 6 Abs 1). -/
 def anrechenbaresEinkommen (xs : List (Geldleistung × Nat)) : Nat :=
   ((xs.filter (fun p => anrechenbar p.1)).map (fun p => p.2)).foldl (· + ·) 0
@@ -212,5 +220,10 @@ example : zuwendungMonat true grenzeCent 25000 (grenzeCent + 50000) = 25000 := b
 
 /-- Beispiel: Ein Jahreseinkommen von 3 360 Euro ergibt 280 Euro im Monat. -/
 example : monatlichesEinkommen 336000 = 28000 := by decide
+
+/-- Beispiele zu § 6 Abs 6: Ohne Befreiung wird gekürzt; auch mit Befreiung gibt es unter 10 Euro nichts. -/
+example :
+    zuwendungMonat false grenzeCent 25000 280000 = 23400 ∧ zuwendungMonat true grenzeCent 999 0 = 0 ∧
+    zuwendungMonat true grenzeCent 1000 0 = 1000 := by decide
 
 end AustrianLawLean.UFAEG.Zuwendung

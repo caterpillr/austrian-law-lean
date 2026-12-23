@@ -19,7 +19,8 @@ open AustrianLawLean.UFAEG.Beguenstigte in
     23. 12. 2026, gemeinsamer Haushalt und Hauptwohnsitz in Österreich, das Kind und ich sind österreichische
     Staatsbürger, mein Einkommen liegt nicht über 2 768 Euro im Monat, keine Waisenleistung, das Kind ist nicht
     untergebracht.)
-    **Antwort:** Ja, im Modell sind die Voraussetzungen erfüllt. Einen Rechtsanspruch gibt es nicht (§ 5 Abs 4). -/
+    **Antwort:** Ja, im Modell sind die Voraussetzungen erfüllt (das Einkommen ist hier als Annahme gesetzt). Einen
+    Rechtsanspruch gibt es nicht (§ 5 Abs 4). -/
 theorem frage_unterhalt_ausgeblieben : beguenstigt musterFall musterStichtag = .ja := by decide
 
 open AustrianLawLean.UFAEG.Beguenstigte in
@@ -38,7 +39,7 @@ theorem frage_tochter_18 : kindGilt musterKind19 ⟨2026, 12, 23⟩ = true := by
 
 open AustrianLawLean.UFAEG.Zuwendung in
 /-- **Frage:** Ich verdiene 2026 2 800 Euro netto im Monat, meine Zuwendung läge bei 250 Euro (Beispielbetrag, kein
-    Richtsatz). Bleibt etwas von der Zuwendung übrig?
+    Richtsatz), und ich habe keine Befreiung nach § 6 Abs 6. Bleibt etwas von der Zuwendung übrig?
     **Antwort:** Ja, im Modell 234 Euro im Monat: die Einkommensgrenze liegt bei 2 768 Euro, der Überschuss von
     32 Euro wird halbiert, das sind 16 Euro Abzug (§ 6 Abs 4). -/
 theorem frage_einkommen_abschmelzung : monatsbetrag grenzeCent 25000 280000 = 23400 := by decide
