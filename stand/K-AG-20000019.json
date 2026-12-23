@@ -1,0 +1,21 @@
+{
+  "land": "Kärnten",
+  "gesetzesnummer": "20000019",
+  "normen": [
+    {
+      "kurz": "K-AG",
+      "gesetzesnummer": "20000019",
+      "land": "Kärnten",
+      "art": "§",
+      "nummer": "8",
+      "dokumentnummer": "LKT40009165",
+      "hash": "sha256:0daadf7a662ce39ff1fa5ddc59217051b007ed1c1899b6f9a88daf8464470e84",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-23",
+      "dateien": [
+        "AustrianLawLean/KtnAG/Pruefung.lean"
+      ],
+      "notiz": "Abs 3 zitiert; Fassung gültig ab 01.01.2014"
+    }
+  ]
+}

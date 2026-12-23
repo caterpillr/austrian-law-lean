@@ -1855,7 +1855,7 @@
 | [`KStG/Vergleich.lean`](AustrianLawLean/KStG/Vergleich.lean) | GmbH oder Einzelunternehmen (KöSt, KESt, § 33 EStG) | `gesamtbelastung_hoechstens`, `kleiner_gewinn_einzel`, `grenze_unter`, `grenze_ueber` |
 | [`KSVFG/Anspruch.lean`](AustrianLawLean/KSVFG/Anspruch.lean) | §§ 17, 19, 23 Abs 7 und 30 K-SVFG | `mindest_genau_ksvfg`, `ober_genau`, `nebentaetigkeit_allein_volljahr`, `rueckwirkung_abs2_grenzen`, `verjaehrung_grenzen_ksvfg` |
 | [`KSVFG/Zuschuss.lean`](AustrianLawLean/KSVFG/Zuschuss.lean) | §§ 18, 22a Abs 6 und 23 K-SVFG mit Verordnung BGBl. II Nr. 446/2012 | `summe_verteilung`, `spaetere_nur_rest`, `rueckzahlung_obergrenze_le` |
-| [`KtnAG/Pruefung.lean`](AustrianLawLean/KtnAG/Pruefung.lean) | § 8 Abs 3 Kärntner Aufzugsgesetz (Intervalle, Toleranz, Stichtag) | `intervall`, `naechsterStichtag` |
+| [`KtnAG/Pruefung.lean`](AustrianLawLean/KtnAG/Pruefung.lean) | § 8 Abs 3 Kärntner Aufzugsgesetz (Intervalle, Toleranz, Stichtag) | `intervall`, `rechtzeitig` |
 | [`KtnAGO/Gemeinderat.lean`](AustrianLawLean/KtnAGO/Gemeinderat.lean) | §§ 35 Abs 2, 37 Abs 1 und 2, 39 Abs 1 und 2 K-AGO (Kärnten) | `ktn_vorlauf_woche`, `ktn_zweite_sitzung_leichter`, `ktn_beschluss_gleichstand_abgelehnt` |
 | [`KtnBSFG/Bergfuehrer.lean`](AustrianLawLean/KtnBSFG/Bergfuehrer.lean) | § 4 Abs 2, § 5 Abs 2, 3, § 8 Abs 3 Kärntner Berg- und Schiführergesetz | `verlaesslichkeit_beschraenkt_offen`, `gewinnsucht_mit_beschraenkt_nein`, `gewinnsucht_allgemein`, `sprache_allgemein`, `genehmigung_ja_nur_wenn` |
 | [`KtnBStG/Angehoerige.lean`](AustrianLawLean/KtnBStG/Angehoerige.lean) | § 14 Abs 2 bis 4 K-BStG (Kärnten) | `ehegatte_vor_allen`, `haushalt_gdw`, `niemand_da_gemeinde` |
@@ -2034,7 +2034,7 @@
 | [`NO/Disziplinar.lean`](AustrianLawLean/NO/Disziplinar.lean) | §§ 155, 156, 158, 160 NO (Standespflichtverletzung, Disziplinarvergehen oder Ordnungswidrigkeit, Strafrahmen, Verjährung kumulativ als Lesart) | `grenze_3600`, `ordnungsgeldbusse_kleiner`, `unverjaehrbar_nie_ausgeschlossen`, `disziplinarvergehen_kein_z1` |
 | [`NO/Ernennung.lean`](AustrianLawLean/NO/Ernennung.lean) | §§ 6, 7, 9 NO (Ernennungsvoraussetzungen, Praxis, Anrechnung, Höchstalter als Lesart, Unvereinbarkeit, Verordnungslage) | `anrechenbar_hoechstens_60`, `fehlt_nichts_iff`, `lehramt_nicht_unvereinbar`, `verordnung_nur_mit_gutachten` |
 | [`NO/Haftpflicht.lean`](AustrianLawLean/NO/Haftpflicht.lean) | § 30 NO (Mindestsumme 400 000 Euro, Suspension bei fehlender Versicherung) | `genuegt_iff`, `ohne_aufforderung_keine_suspension`, `gleich_wie_einzelanwalt`, `kleiner_als_anwaltsgesellschaft` |
-| [`NOeAufzO/Pruefung.lean`](AustrianLawLean/NOeAufzO/Pruefung.lean) | NÖ Aufzugsordnung 2016 (Verordnungsvorbehalt) | `rechtzeitigNachVerordnung`, `ohne_eingabe_kein_ja` |
+| [`NOeAufzO/Pruefung.lean`](AustrianLawLean/NOeAufzO/Pruefung.lean) | NÖ Aufzugsordnung 2016 (Verordnungsvorbehalt) | `rechtzeitig` |
 | [`NOeBestG/Fristen.lean`](AustrianLawLean/NOeBestG/Fristen.lean) | §§ 6 Abs 1, 11 Abs 1 und 2 NÖ BestG 2007: Totenbeschau-Frist, Bestattungsfrist mit und ohne Kühlung, Aufschub | `kuehlung_verlaengert`, `bestattung_grenze_mit_kuehlung`, `offen_nur_nach_zehn` |
 | [`NOeBO/Querschnitt.lean`](AustrianLawLean/NOeBO/Querschnitt.lean) | §§ 14, 15, 17 NÖ BO 2014, VwGH Ra 2026/05/0083 | `gartenhaus_randfaelle`, `pv_nie_bewilligung`, `einfriedung_nie_frei` |
 | [`NOeBuG/Ausschank.lean`](AustrianLawLean/NOeBuG/Ausschank.lean) | §§ 7 bis 10 NÖ BuG | `zeit_grenzen`, `pause_grenzen`, `beginn_grenze` |
@@ -2075,7 +2075,7 @@
 | [`OeZG/Offenhaltezeiten.lean`](AustrianLawLean/OeZG/Offenhaltezeiten.lean) | §§ 3 bis 6, 8 bis 11 ÖZG, § 27 ARG; keine Rechtsprechung | `ohne_verordnung_ruhetage_geschlossen`, `verordnung_nie_strenger`, `hoechstmass_mindestens_72`, `gesamtOk_mit_verordnung`, `voller_rahmen_ueberschreitet`, `bedienung_nach_ende` |
 | [`OFG/Anspruch.lean`](AustrianLawLean/OFG/Anspruch.lean) | § 1 OFG, VwGH 2013/09/0136, 2009/09/0062 | `haft_ohne_schwere_12`, `schwere_leiden_offen`, `zeitraum_zwingend`, `verfolgung_ohne_kampf` |
 | [`OFG/Leistungen.lean`](AustrianLawLean/OFG/Leistungen.lean) | §§ 4, 11 Abs 2 OFG | `ausweis_nach_buchstabe`, `vermutung_ab_75`, `vermutetMde_mono` |
-| [`OoeAufzG/Pruefung.lean`](AustrianLawLean/OoeAufzG/Pruefung.lean) | § 8 Abs 1 Oö. Aufzugsgesetz 1998 (Verordnungsvorbehalt) | `rechtzeitigNachVerordnung`, `ohne_eingabe_kein_ja` |
+| [`OoeAufzG/Pruefung.lean`](AustrianLawLean/OoeAufzG/Pruefung.lean) | § 8 Abs 1 Oö. Aufzugsgesetz 1998 (Verordnungsvorbehalt) | `rechtzeitig`, `anordnung_nur_strenger` |
 | [`OoeBauO/Querschnitt.lean`](AustrianLawLean/OoeBauO/Querschnitt.lean) | §§ 24, 25, 26 Oö. BauO 1994 | `gartenhaus_randfaelle`, `pool_volumen_egal`, `carport_randfaelle` |
 | [`OoeFischG/Legitimation.lean`](AustrianLawLean/OoeFischG/Legitimation.lean) | §§ 13, 14, 15, 16, 20 Oö. Fischereigesetz 2020 | `jahreskarte_ab_zwoelf`, `dritte_gastkarte_nie`, `sperre_endet_spaetestens`, `fischfang_ohne_legitimation_nie_zulaessig` |
 | [`OoeFischG/Schonzeit.lean`](AustrianLawLean/OoeFischG/Schonzeit.lean) | §§ 30, 48 Oö. Fischereigesetz 2020 | `entnahme_erlaubt_genau_dann`, `ohne_legitimation_strenger_als_vergessen`, `verfall_nur_bei_schwerem` |
@@ -2665,7 +2665,7 @@
 | [`TilgG/Anschluss.lean`](AustrianLawLean/TilgG/Anschluss.lean) | § 1 TilgG 1972 mit § 13 GewO und § 8 WaffG, VwGH Ra 2021/21/0071, Ra 2020/04/0083 | `getilgt_schliesst_nicht_aus`, `gewerbeausschluss_endet_nach_fuenf_jahren`, `getilgt_ohne_waffenrechtliche_wirkung` |
 | [`TilgG/Auskunft.lean`](AustrianLawLean/TilgG/Auskunft.lean) | §§ 1, 6 TilgG 1972, §§ 9, 10 StRegG, VwGH 96/01/0985 | `getilgt_nie_in_auskunft`, `waffenbehoerde_sieht_beschraenktes`, `alles_oder_nichts`, `besondere_bescheinigung_ignoriert_beschraenkung`, `lebenslang_nie_beschraenkt` |
 | [`TilgG/Tilgungsfrist.lean`](AustrianLawLean/TilgG/Tilgungsfrist.lean) | §§ 1 bis 5 TilgG 1972 | `zweite_verurteilung_verschiebt_tilgung`, `fristLange_ueber_einzel`, `kurze_verlaengern_nicht`, `untilgbar_blockiert_gruppe`, `getilgt_monoton` |
-| [`TirAufzHG/Pruefung.lean`](AustrianLawLean/TirAufzHG/Pruefung.lean) | § 10 Abs 3 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Intervalle, Toleranz, Stichtag) | `intervall`, `naechsterStichtag` |
+| [`TirAufzHG/Pruefung.lean`](AustrianLawLean/TirAufzHG/Pruefung.lean) | § 10 Abs 3 Tiroler Aufzugs- und Hebeanlagengesetz 2012 (Intervalle, Toleranz, Stichtag) | `intervall`, `rechtzeitig` |
 | [`TirCampG/Begriff.lean`](AustrianLawLean/TirCampG/Begriff.lean) | § 2 lit f und lit g TirCampG, VwGH Ro 2022/06/0014 | `wechselnd_grenze`, `wechsel_unterbrechung_grenze`, `wechselnd_monoton`, `lesarten_unterbrechung` |
 | [`TirCampG/Bewilligung.lean`](AustrianLawLean/TirCampG/Bewilligung.lean) | § 6 Abs 1 lit a bis c, § 16 Abs 1, § 17 Abs 4 TirCampG, mit Stichtagen | `kurzzeit_grenze`, `mobilheim_grenze`, `mobilheim_altbestand`, `halb_grenze`, `groesse_stichtag`, `strafe_stichtag`, `lvwg_terrassen` |
 | [`TirFischG/Fischkarte.lean`](AustrianLawLean/TirFischG/Fischkarte.lean) | Tiroler Fischereigesetz 2020 §§ 16, 18 (Fischerkarte ab 14) | `tirolKarteVoraussetzungen`, `versagungACDE` |
@@ -3183,7 +3183,7 @@
 | [`WMG/Mindeststandards.lean`](AustrianLawLean/WMG/Mindeststandards.lean) | §§ 4, 8 WMG, WMG-VO 2026 (Mindeststandards Wien) | `vo2026_stimmt_mit_prozentsaetzen`, `grundbetrag_ist_ein_viertel`, `unter_fuenf_euro_nichts` |
 | [`WMG/MindeststandardsAllaussagen.lean`](AustrianLawLean/WMG/MindeststandardsAllaussagen.lean) | § 4 Abs 2, § 8 Abs 2 WMG, WMG-VO 2026 | `monatsleistung_pos_gdw`, `monatsleistung_klippe`, `gesamteinkommen_sprung_an_der_klippe`, `rund_scharf`, `vo2026_monoton_im_promillesatz` |
 | [`WMG/Zeitreihe.lean`](AustrianLawLean/WMG/Zeitreihe.lean) | WMG-VO 2017 bis 2026 (Mindeststandards Wien, Zeitreihe), Vergleich mit Ausgleichszulagenrichtsatz (§ 293 ASVG) und Höchstsatz (§ 5 SH-GG), VfGH G 270/2022 | `alleinstehend_streng_monoton`, `aufwertung_2026_unter_richtsatz`, `wg_2026_unter_2025`, `paar_2024_2025_nur_rundung`, `abzug_nahe_bei_satz`, `rundungsfenster` |
-| [`WrAufzG/Pruefung.lean`](AustrianLawLean/WrAufzG/Pruefung.lean) | § 11 Abs 2 Wiener Aufzugsgesetz 2006 (Intervalle, Toleranz, Stichtag) | `rechtzeitig`, `naechsterStichtag` |
+| [`WrAufzG/Pruefung.lean`](AustrianLawLean/WrAufzG/Pruefung.lean) | § 11 Abs 2 Wiener Aufzugsgesetz 2006 (Intervalle, Toleranz, Stichtag) | `rechtzeitig`, `nie_nein_in_der_toleranz` |
 | [`WrBaumSchG/Bewilligung.lean`](AustrianLawLean/WrBaumSchG/Bewilligung.lean) | §§ 4 bis 7, 9, 11a Wiener Baumschutzgesetz | `ersatz_angefangene_15`, `ersatz_z4_wie_gemeindeabg`, `einheitssatz_wechsel`, `anspruch_monoton` |
 | [`WrBaumSchG/Schutz.lean`](AustrianLawLean/WrBaumSchG/Schutz.lean) | §§ 1, 3 Wiener Baumschutzgesetz | `schutz_grenze`, `zu_klein_nie_offen`, `umfang_monoton`, `geschuetzt_monoton` |
 | [`WrBaumSchG/Strafen.lean`](AustrianLawLean/WrBaumSchG/Strafen.lean) | § 13 Wiener Baumschutzgesetz | `gericht_grenze`, `zulaessig_schwer_grenzen`, `schwer_hoeher` |
