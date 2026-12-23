@@ -71,6 +71,10 @@ Zitate:
 * Abfrage (RIS, 12. 12. 2026): `ris.py judikatur "IVF-Fonds-Gesetz"` (Justiz: RS0102743; VwGH: kein Treffer; VfGH:
   E1617/2022, nennt § 4 Abs 4a Z 6 nur beiläufig), Suchworte ‚IVF-Fonds‘ (Justiz: RS0102743,
   RS0111045 zur Krankenbehandlung nach § 133 Abs 2 ASVG, nicht modelliert).
+* Abfrage (RIS-Website, 23. 12. 2026; Justiz, VwGH, VfGH, BVwG ab 2014): Norm ‚IVF-Fonds-Gesetz §1a‘ ohne Treffer, Norm
+  ‚§4‘ nur RS0102743 und E1617/2022; Suchworte ‚Eileiterschwangerschaft IVF‘ nur OGH 2 Ob 123/23m (Arzthaftung, nicht zum
+  Anspruch gegen den Fonds), ‚IVF-Fonds Sterilität Partnerin‘ ohne Treffer. Zu keiner der beiden Lesarten (Sterilität bei zwei
+  Frauen, Eileiterschwangerschaft) wurde eine Entscheidung gefunden.
 
 ## Materialien
 
@@ -109,7 +113,7 @@ dokumentierten Eileiterschwangerschaft“ neben der erfolgreich herbeigeführten
 Schwangerschaft auszugehen‘ (Zitat oben); ebenso ErläutRV 369 BlgNR 22. GP zur früheren Fassung.
 
 **Modell:** Keine der Lesarten ist entschieden: `Antrag.eileiterZaehlt` ist eine Wertung mit Voreinstellung `offen`
-(`fuenfter_nach_eileiter`).
+(`fuenfter_nach_eileiter`). Eine gerichtliche Entscheidung dazu wurde nicht gefunden (Abfrage unter Rechtsprechung).
 
 ## Geltungsbeginn
 
