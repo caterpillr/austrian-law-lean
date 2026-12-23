@@ -47,7 +47,7 @@ open AustrianLawLean.AussStrG.Rekurs AustrianLawLean.AussStrG.Revisionsrekurs Au
     Die Sommerpause der Zivilprozessordnung verlängert die Frist nicht. Der Rekurs ist als Schriftsatz beim Erstgericht einzubringen; zu Protokoll erklären kannst du ihn nicht
     (§ 47 Abs 1, ebenso § 65 Abs 2). Der Revisionsrekurs braucht die Unterschrift eines Rechtsanwalts oder Notars (§ 65 Abs 3). Andere Fristen gelten etwa
     im Wohnrecht (Sachbeschluss: vier Wochen, § 37 Abs 3 Z 15 MRG), im Grundbuch (30 Tage, § 123 GBG; siehe die Fragen zum Wohnungskauf) und bei Unterbringung
-    und Heimaufenthalt (14 Tage, für die Leitung 7 Tage; § 28 UbG, § 16 HeimAufG). Beispiel: Zustellung am Freitag, 11. Dezember 2026, letzter Tag ist Montag, 28. Dezember 2026.
+    und Heimaufenthalt (14 Tage, für die Leitung 7 Tage; § 28 UbG, § 16 HeimAufG) sowie bei der Anerkennung ausländischer Adoptions- und Eheentscheidungen (ein Monat, für eine Partei im Ausland unter Umständen zwei; § 91b Abs 4, § 98 Abs 4). Beispiel: Zustellung am Freitag, 11. Dezember 2026, letzter Tag ist Montag, 28. Dezember 2026.
     Annahme: Es gilt die Grundregel; weitere Sondergesetze können andere Fristen bestimmen. Praktisch: Notiere den Zustelltag, lies die Rechtsmittelbelehrung
     und gib den Rekurs beim Erstgericht ab; wer die Frist versäumt hat, sollte sofort rechtlichen Rat holen. -/
 theorem frage_rekursfrist_ausserstreit :

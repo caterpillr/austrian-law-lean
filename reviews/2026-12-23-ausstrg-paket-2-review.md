@@ -141,3 +141,39 @@ Keine Rechtsauskunft. Siehe README.
 ## Zahl je Klasse
 
 Klasse 1: 5 (Befunde 1 bis 5). Klasse 2: 8 (6 bis 13). Klasse 3: 2 (14, 15). Klasse 4: 6 (16 bis 21).
+
+## Erledigung
+
+Alle 21 Befunde am Normtext und an den genannten Entscheidungen nachgeprüft; alle tragen. Behoben am 23. Dezember 2026.
+
+| Befund | Erledigung |
+| --- | --- |
+| 1 | `Geltung`: § 59 Abs 3 ab 1. August 2015 (VfGH G135/2014, BGBl I 1/2015), Grenztage als Satz; Anlassfall nach Art 140 Abs 7 B-VG nicht modelliert. |
+| 2 | `wirktAb`: bei Erstreckung auf alle gilt der spätere der beiden Zeitpunkte; der Verzicht wirkt je Partei. |
+| 3 | `fristbeginn74`: das spätere von Ereignis und Rechtskraft der Zurückweisung. |
+| 4 | `leistungAuferlegbar`: nicht fällig ohne Erfordernis ist ausgeschlossen; ohne Fälligkeitsangabe besteht nur, wenn die Regelung den Zuspruch erfordert, sonst offen. |
+| 5, 11 | `ersatz78` gibt Vertretungskosten und Barauslagen getrennt: beim bezifferten Teilerfolg Quotenkompensation und Barauslagen nach Quote (`ZPO.Kosten`, `ausstr_kosten_wie_zpo`), beim unbezifferten offen; ohne Gegner Barauslagen nach Abs 3. |
+| 6 | Eingabe `Verfahrensart72` mit den Ausschlüssen der §§ 90 Abs 2, 107 Abs 1 Z 4, 111d Abs 1, 139 Abs 2, 180 Abs 2. § 139 Abs 2 steht im Abschnitt über Vermögensrechte gesetzlich vertretener Personen, nicht im Erwachsenenschutzverfahren; § 84 ist kein Ausschluss. |
+| 7 | `nichtAktenkundigDarfBeantworten`: je Partei; nicht begonnen und unbekannt getrennt. |
+| 8 | Eingabe `Fassungsmangel57` mit der Ausnahme des § 39 Abs 4. |
+| 9 | `nachFristAnfechtbar46` und `selbststattgebung50` geben ‚ausgeschlossen‘. |
+| 10 | Neue Funktion `ohgGebunden71`; `ausspruchBindet59` bleibt, weil § 71 Abs 1 nur vom Obersten Gerichtshof spricht. |
+| 12 | `rueckzahlung79` über `EO.Unterlassung355.rueckzahlung359`. |
+| 13 | `kostenrekursKleinbetrag78` und Registereintrag mit beiden Lesarten; nur Landesgericht, keine Entscheidung des OGH gefunden. |
+| 14 | `richternamenVollstaendig60` prüft die genannten gegen die mitwirkenden Richter. |
+| 15 | `gbg_zurueckweisung126_wie_67` über eine gemeinsame Eingabe für alle Fälle. |
+| 16 | Platzhalter gestrichen, RWZ0000247 unter den gelesenen Rechtssätzen ohne Beitrag. |
+| 17 | Kommentar nennt den 17. Dezember 2014 und den Grund für den 1. Jänner 2015. |
+| 18 | Fragen ergänzt: Schriftform, Anwaltsunterschrift, Sonderfristen, Verfahren ohne Kostenersatz. |
+| 19 | Vorbehalt aus 3Ob155/17s genannt. |
+| 20 | Docstring nennt beide Fälle. |
+| 21 | Umbenannt in `begruendungsPflicht71`. |
+
+Zusatzfrage 5: RS0030814 ist als altes Recht gekennzeichnet (§ 64 Abs 1 sagt heute dasselbe). Zu §§ 59 bis 63 mit WEG, EO, KartG, UbG und HeimAufG verglichen: keine Funktion gibt auf dieselbe Frage eine andere Antwort.
+
+Zusätzlich (aus Paket 3 gemeldet): `rekursRechtzeitig46` hat die Eingabe `Eigenfrist46` (etwa § 91b Abs 4, § 98 Abs 4); `rekursfristEnde46` rechnet nur die vierzehn Tage und sagt das. Der doppelte Satzname `ausstr_abs3_grenzen` heißt in `Rekurs` jetzt `ausstr_rekurs_abs3_grenzen`.
+
+**Mutation** (`tools/mutiere.py`, `-j 1`, nur die geänderten und neuen Definitionen): 204 Mutanten, 179 gültig, 178 getötet, 1 überlebt, 25 ungültig. Der Überlebende vertauscht die Operanden von `Wertung.oder` in `nichtAktenkundigDarfBeantworten` und ist gleichwertig. Ohne Mutanten: `richternamenVollstaendig60`, `ohgGebunden71` (durch `decide`-Sätze belegt).
+
+**Offen:** Kostenersatz beim unbezifferten Teilerfolg; Kostenrekurs bis 50 Euro ohne Entscheidung des OGH; kein Gate und kein Vollbau (nur geänderte Module und ihre Aufrufer mit `--wfail`).
+

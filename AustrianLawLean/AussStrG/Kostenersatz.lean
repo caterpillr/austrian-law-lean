@@ -218,6 +218,8 @@ theorem ausstr_kosten_quoten :
 theorem ausstr_kosten_geringfuegig :
     ersatz78 ⟨false, true, 10000, 800, some (19, 20), true, .selbstGeringfuegig, .nein⟩ = ⟨.ersatz 10000, .ersatz 800⟩ ∧
     ersatz78 ⟨false, true, 10000, 800, some (1, 20), true, .gegnerGeringfuegig, .nein⟩ = ⟨.selbstTragen, .offen⟩ ∧
+    ersatz78 ⟨false, true, 10000, 800, some (2, 5), true, .gegnerGeringfuegig, .nein⟩ = ⟨.selbstTragen, .offen⟩ ∧
+    ersatz78 ⟨false, true, 10000, 800, some (3, 5), true, .gegnerGeringfuegig, .nein⟩ = ⟨.offen, .offen⟩ ∧
     ersatz78 ⟨false, true, 10000, 800, some (1, 2), true, .selbstGeringfuegig, .nein⟩ = ⟨.offen, .offen⟩ ∧
     ersatz78 ⟨false, true, 10000, 800, some (1, 2), true, .gegnerGeringfuegig, .nein⟩ = ⟨.offen, .offen⟩ := by decide
 

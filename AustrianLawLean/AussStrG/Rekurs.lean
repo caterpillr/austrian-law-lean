@@ -8,7 +8,7 @@ import AustrianLawLean.AussStrG.Geltung
 /-!
 # Rekurs (§§ 45 bis 50 AußStrG)
 
-Zulässigkeit, Frist, Form, Beantwortung, Neuerungen und die Stattgebung durch das Erstgericht. **Ab wann:** nur, wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2004 liegt (§ 203 Abs 7). § 46 Abs 3 ist mit 1. Juli 2011 aufgehoben (§ 207h: Entscheidungen erster Instanz nach dem 30. Juni 2011); § 47 Abs 1 lautet seit 1. Mai 2011 neu (Entscheidungen erster Instanz nach dem 30. April 2011).
+Zulässigkeit, Frist, Form, Beantwortung, Neuerungen und die Stattgebung durch das Erstgericht. **Ab wann:** nur, wenn das Datum der Entscheidung erster Instanz nach dem 31. Dezember 2004 liegt (§ 203 Abs 7). Die vierzehn Tage des § 46 Abs 1 gelten nur für Verfahren ohne eigene Rekursfrist: Bei der Anerkennung ausländischer Entscheidungen über die Annahme an Kindes statt und in Eheangelegenheiten beträgt sie einen Monat, unter Umständen zwei (§ 91b Abs 4, § 98 Abs 4; spätere Pakete), auch andere Gesetze bestimmen eigene Fristen. § 46 Abs 3 ist mit 1. Juli 2011 aufgehoben (§ 207h: Entscheidungen erster Instanz nach dem 30. Juni 2011); § 47 Abs 1 lautet seit 1. Mai 2011 neu (Entscheidungen erster Instanz nach dem 30. April 2011).
 
 Fassung: RIS, geltende Fassung vom 23. Dezember 2026, CC BY 4.0, AußStrG (Gesetzesnummer `20003047`): § 45 (`NOR40046673`), § 46 (`NOR40124991`), § 47 (`NOR40124992`), § 48 (`NOR40046676`), § 49 (`NOR40046677`), § 50 (`NOR40046678`). Vorfassungen, Absatz für Absatz verglichen: § 46 (`NOR40046674`, bis 30. Juni 2011, mit Abs 3), § 47 (`NOR40046675`, bis 30. April 2011).
 
@@ -135,15 +135,29 @@ def anfechtungsweg45 : Beschlussart45 → Anfechtungsweg
   | .verfahrensleitend => .erstMitSachentscheidung
   | .vorlaeufigkeit => .keinRechtsmittel
 
-/-- **§ 46 Abs 1:** Letzter Tag der Rekursfrist: vierzehn Tage ab Zustellung der schriftlichen Ausfertigung an diese Partei, nach § 23.
+/-- **§ 46 Abs 1:** Letzter Tag der Rekursfrist: vierzehn Tage ab Zustellung der schriftlichen Ausfertigung an diese Partei, nach § 23. **Nur für Verfahren ohne eigene Rekursfrist**
+    (nicht etwa bei § 91b Abs 4, § 98 Abs 4).
     * @key 20003047/p46/abs1/satz1
     * @key 20003047/p46/abs1/satz2 -/
 def rekursfristEnde46 (k : Fristkalender) (zustellung : Tag) : Tag := tagesfrist23 k zustellung 14
 
-/-- **§ 46 Abs 1 mit § 23:** Ist der Rekurs rechtzeitig (Postlauf nach OGH RS0006096)?
+/-- Ob das Verfahren eine eigene Rekursfrist hat (etwa § 91b Abs 4, § 98 Abs 4 oder ein anderes Gesetz). -/
+inductive Eigenfrist46 where
+  /-- Keine: es gelten die vierzehn Tage. -/
+  | keine
+  /-- Eine eigene Frist mit diesem letzten Tag (vom Modul der Sondervorschrift gerechnet). -/
+  | endet (letzterTag : Tag)
+  /-- Unbekannt, oder das Ende steht nicht fest. -/
+  | unbekannt
+  deriving DecidableEq, Repr
+
+/-- **§ 46 Abs 1 mit § 23:** Ist der Rekurs rechtzeitig (Postlauf nach OGH RS0006096)? Eine eigene Rekursfrist des Verfahrens geht den vierzehn Tagen vor; ist sie unbekannt, offen.
     * @key 20003047/p46/abs1/satz1 -/
-def rekursRechtzeitig46 (k : Fristkalender) (zustellung aufgabe einlangen : Tag) (anZustaendigesGerichtAdressiert : Bool) : Wertung :=
-  rechtzeitigBeiPost (rekursfristEnde46 k zustellung) aufgabe einlangen anZustaendigesGerichtAdressiert
+def rekursRechtzeitig46 (k : Fristkalender) (eigen : Eigenfrist46) (zustellung aufgabe einlangen : Tag) (anZustaendigesGerichtAdressiert : Bool) : Wertung :=
+  match eigen with
+  | .keine => rechtzeitigBeiPost (rekursfristEnde46 k zustellung) aufgabe einlangen anZustaendigesGerichtAdressiert
+  | .endet letzterTag => rechtzeitigBeiPost letzterTag aufgabe einlangen anZustaendigesGerichtAdressiert
+  | .unbekannt => .offen
 
 /-- Der größte der Tage einer Liste; ‚none‘, wenn die Liste leer ist oder ein Tag fehlt. -/
 def spaetestes : List (Option Tag) → Option Tag
@@ -306,9 +320,12 @@ theorem ausstr_anfechtungsweg :
 
 theorem ausstr_rekursfrist_beispiele :
     rekursfristEnde46 kalender2026 (tagNr 2026 12 10) = tagNr 2026 12 24 ∧ rekursfristEnde46 kalender2026 (tagNr 2026 12 11) = tagNr 2026 12 28 ∧
-    rekursRechtzeitig46 kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 24) (tagNr 2026 12 28) true = .offen ∧
-    rekursRechtzeitig46 kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 25) (tagNr 2026 12 28) true = .nein ∧
-    rekursRechtzeitig46 kalender2026 (tagNr 2026 12 10) (tagNr 2026 12 23) (tagNr 2026 12 24) false = .ja := by decide
+    rekursRechtzeitig46 kalender2026 .keine (tagNr 2026 12 10) (tagNr 2026 12 24) (tagNr 2026 12 28) true = .offen ∧
+    rekursRechtzeitig46 kalender2026 .keine (tagNr 2026 12 10) (tagNr 2026 12 25) (tagNr 2026 12 28) true = .nein ∧
+    rekursRechtzeitig46 kalender2026 .keine (tagNr 2026 12 10) (tagNr 2026 12 23) (tagNr 2026 12 24) false = .ja ∧
+    rekursRechtzeitig46 kalender2026 (.endet (tagNr 2027 1 11)) (tagNr 2026 12 10) (tagNr 2027 1 11) (tagNr 2027 1 12) true = .offen ∧
+    rekursRechtzeitig46 kalender2026 (.endet (tagNr 2027 1 11)) (tagNr 2026 12 10) (tagNr 2027 1 7) (tagNr 2027 1 8) true = .ja ∧
+    rekursRechtzeitig46 kalender2026 .unbekannt (tagNr 2026 12 10) (tagNr 2026 12 11) (tagNr 2026 12 11) true = .offen := by decide
 
 theorem ausstr_nicht_aktenkundig :
     nichtAktenkundigBis [some 10, some 30, some 20] = some 30 ∧ nichtAktenkundigBis [some 10, none] = none ∧ nichtAktenkundigBis [] = none ∧

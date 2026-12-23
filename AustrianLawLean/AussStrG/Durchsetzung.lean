@@ -141,7 +141,10 @@ theorem ausstr_geldstrafe79 :
 
 theorem ausstr_rueckzahlung79 :
     rueckzahlung79 100 .ja none none = .besteht ∧ rueckzahlung79 100 .nein none none = .nichtGeregelt ∧ rueckzahlung79 100 .offen none none = .offen ∧
-    rueckzahlung79 0 .ja none none = .nichtGeregelt := by decide
+    rueckzahlung79 0 .ja none none = .nichtGeregelt ∧
+    rueckzahlung79 100 .nein (some (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 1)) none = .besteht ∧
+    rueckzahlung79 100 .nein (some (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 1)) (some (AustrianLawLean.ZPO.UebergangRegel.kt 2020 2 1)) = .besteht ∧
+    rueckzahlung79 100 .nein (some (AustrianLawLean.ZPO.UebergangRegel.kt 2020 2 1)) (some (AustrianLawLean.ZPO.UebergangRegel.kt 2020 1 1)) = .nichtGeregelt := by decide
 
 theorem ausstr_vollstreckung80 : vollstreckungNachEO80 false = .besteht ∧ vollstreckungNachEO80 true = .ausgeschlossen := by decide
 
