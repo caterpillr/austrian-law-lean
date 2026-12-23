@@ -2541,6 +2541,7 @@ import AustrianLawLean.NoeGVG.Genehmigung
 import AustrianLawLean.NOeHHG.Fuehren
 import AustrianLawLean.NOeHHG.FuehrenAllaussagen
 import AustrianLawLean.NOeHHG.Gefaehrlichkeit
+import AustrianLawLean.NOeHHG.Nachweise
 import AustrianLawLean.NOeJagdG.Jagdkarte
 import AustrianLawLean.NOeJagdG.Wild
 import AustrianLawLean.NOeJG.Querschnitt
