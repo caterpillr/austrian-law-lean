@@ -13,7 +13,7 @@ const zusatzN = alle.gruppen.reduce((s, g) => s + g.zusatz_n, 0);
 const gesamtX = alle.sachgebiete.reduce((s, sg) => s + sg.x, 0) + alle.gruppen.reduce((s, g) => s + g.zusatz_x, 0);
 const gesamtN = alle.sachgebiete.reduce((s, sg) => s + sg.n, 0) + alle.gruppen.reduce((s, g) => s + g.zusatz_dokumente, 0);
 ---
-<p>{zahl(alle.anzahl)} Gesetze{zusatzN > 0 && <> und {zahl(zusatzN)} kleine Vorschriften in Gruppen</>}, {zahl(gesamtX)} von {zahl(gesamtN)} Bestimmungen erfasst ({prozent(gesamtX, gesamtN)}). Die Einteilung folgt dem <a href={alle.systematik.quelle}>Index des Bundesrechts</a> im RIS; das Landesrecht steht je Bundesland.</p>
+<p>{zahl(alle.anzahl)} Gesetze{zusatzN > 0 && <> und {zahl(zusatzN)} kleine Vorschriften in Gruppen</>}, {zahl(gesamtX)} von {zahl(gesamtN)} Bestimmungen erfasst ({prozent(gesamtX, gesamtN)}). Eingeteilt nach dem <a href={alle.systematik.quelle}>Index des Bundesrechts</a>, das Landesrecht je Bundesland.</p>
 <div class="table-wrap"><table class="gesetze"><thead><tr><th>Sachgebiet</th><th>Index</th><th>Gesetze</th><th>Erfasst</th><th>Anteil</th></tr></thead><tbody>{alle.sachgebiete.map((sg) => (
   <tr>
     <td><a href={ziel(sg.pfad)}>{sg.name}</a></td>

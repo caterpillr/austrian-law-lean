@@ -926,12 +926,6 @@ def sachgebiet_zuordnen(kreis: str, indizes: list[str] | None) -> tuple[str, str
     return OHNE_ZUORDNUNG_ID, kreis, kreis, erster
 
 
-def systematik_satz() -> str:
-    """Herkunft der Bezeichnungen (Markdown-Seiten; `web/src/pages/gesetze/` schreibt denselben Satz)."""
-    return (f'Die Bezeichnungen der Sachgebiete und Gruppen stehen so im <a href="{e(SYSTEMATIK_QUELLE)}">Index des Bundesrechts</a> '
-            f'des RIS (abgerufen am {SYSTEMATIK_DATEN["abgerufen"]}); jedes Gesetz steht dort, wo sein RIS-Index es einordnet.')
-
-
 def alle_gesetze(stand: dict, umfang: dict, detail: dict[tuple[str, str], dict],
                  indizes_map: dict[tuple, list[str] | None] | None = None) -> tuple[list[dict], int]:
     """Alle Gesetze, aus denen `stand/` etwas führt, mit der Zahl der Dokumente im RIS (`site/umfang.json`).
@@ -1059,8 +1053,7 @@ def sachgebiete_bauen(zeilen: list[dict]) -> tuple[list[dict], list[dict]]:
                 '<p class="quelle"><a href="gesetze.html">← Gesetze</a> · '
                 '<a href="gesetze.html#sachgebiete">Alle Sachgebiete</a></p>\n\n'
                 f"# {e(name)}\n\n"
-                f"{len(sg_zeilen)} Gesetze, {zahl(sg_x)} von {zahl(sg_n)} Bestimmungen im Modell ({prozent(sg_x, sg_n)}). "
-                f"{systematik_satz()}\n\n"
+                f"{len(sg_zeilen)} Gesetze, {zahl(sg_x)} von {zahl(sg_n)} Bestimmungen erfasst ({prozent(sg_x, sg_n)}).\n\n"
                 + "\n\n".join(abschnitte_md) + "\n"
             ),
         })
@@ -1128,7 +1121,7 @@ def uebersicht_md(zeilen: list[dict], ausserhalb: int, sachgebiete_daten: list[d
     gx = sum(sg["x"] for sg in sachgebiete_daten) + sum(g["zusatz_x"] for g in gruppen)
     gn = sum(sg["n"] for sg in sachgebiete_daten) + sum(g["zusatz_dokumente"] for g in gruppen)
     return (f"{zahl(len(zeilen))} Gesetze{zusatz_satz}, {zahl(gx)} von {zahl(gn)} Bestimmungen erfasst ({prozent(gx, gn)}). "
-            f'Die Einteilung folgt dem <a href="{e(SYSTEMATIK_QUELLE)}">Index des Bundesrechts</a> im RIS; das Landesrecht steht je Bundesland.\n\n'
+            f'Eingeteilt nach dem <a href="{e(SYSTEMATIK_QUELLE)}">Index des Bundesrechts</a>, das Landesrecht je Bundesland.\n\n'
             + sachgebiete_uebersicht_html(sachgebiete_daten) + "\n\n" + gruppen_html() + "\n")
 
 

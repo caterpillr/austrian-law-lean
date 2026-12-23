@@ -48,6 +48,14 @@ document.addEventListener('click', (e) => {
   });
 });
 
+// Links ins RIS: Tooltip erst beim Überfahren oder Fokus gesetzt, damit er nicht in jeder Tabellenzeile im HTML steht (Aussehen: site/style.css)
+const risTitel = (e: Event) => {
+  const a = (e.target as Element).closest?.('a[href*="ris.bka.gv.at/"]');
+  if (a && !a.hasAttribute('title')) a.setAttribute('title', 'Quelle im RIS, dem Rechtsinformationssystem des Bundes (externe Seite)');
+};
+document.addEventListener('mouseover', risTitel);
+document.addEventListener('focusin', risTitel);
+
 // Hell, Dunkel oder wie das System: Sonne oder Mond zeigt, was gerade gilt
 const sonne = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg>';
 const mond = '<svg viewBox="0 0 24 24"><path d="M20 14.2A8.3 8.3 0 0 1 9.8 4a8.3 8.3 0 1 0 10.2 10.2z"/></svg>';
