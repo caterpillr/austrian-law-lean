@@ -421,6 +421,182 @@
       "historisch": [
         "NOR40045483"
       ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "Anl.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40263879",
+      "dateien": [
+        "AustrianLawLean/RATG/Nebenleistungen.lean",
+        "AustrianLawLean/RATG/Reise.lean",
+        "AustrianLawLean/RATG/Schriftsaetze.lean",
+        "AustrianLawLean/RATG/Strafsachen.lean",
+        "AustrianLawLean/RATG/Tagsatzung.lean",
+        "AustrianLawLean/RATG/Tariftabelle.lean"
+      ],
+      "historisch": [
+        "NOR40047127",
+        "NOR40233248",
+        "NOR40237059"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40024210",
+      "hash": "sha256:6be881181ac68653ab14a444e4874eaad148794be4b0829ee8918acbbb91ac7f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/RATG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40016674",
+      "hash": "sha256:2c04cdc090763171877b6f99a2ed2363ca956e6732c0cb61e4eae8c61f1bdf34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/RATG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "Art. 11 §",
+      "nummer": "13",
+      "dokumentnummer": "NOR40114651",
+      "hash": "sha256:4659aca6c4da6fc43ad81f55e781954a44aa1f669dc1edcc4cfbc2c905e650c7",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/RATG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "Art. 11 §",
+      "nummer": "15",
+      "dokumentnummer": "NOR40115353",
+      "hash": "sha256:dcbbc2ad714eaef2714bf019e984a70ca0dd6c07563b8ff23adf12c39b62c286",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/RATG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "Art.",
+      "nummer": "12",
+      "dokumentnummer": "NOR40229301",
+      "hash": "sha256:efd9788602956adac96f9f0711a3a69f2c442b3c410cb7dc634fc8a1f76df4e2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/RATG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "Art. 17 §",
+      "nummer": "16",
+      "dokumentnummer": "NOR40095128",
+      "hash": "sha256:71ff9a7791821b813eb22ee4febe19a7e35731bc01c10adebe307f22a6665e9d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/RATG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "Art. 17 §",
+      "nummer": "17",
+      "dokumentnummer": "NOR40095129",
+      "hash": "sha256:75c7859b82f9bd51dfa93d2fd5b34e11d041a2288df396a02ee242602063568f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/RATG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "Art.",
+      "nummer": "96",
+      "dokumentnummer": "NOR40022114",
+      "hash": "sha256:10943cd4fc2450e0dfb4a4be8d89229876b57e430bdb736668bbc1fb8fba8802",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/RATG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "Art. 10 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40047128",
+      "hash": "sha256:47d986c1edc8757720f1e3a69c7523a597349b450a69c556834782577a834da8",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/RATG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "Art. 10 §",
+      "nummer": "2",
+      "dokumentnummer": "NOR40073647",
+      "hash": "sha256:285979e89baa61e2dd2a00f5381123cbb7aead9afd34ed0c1d27afe27581a647",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/RATG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "Art.",
+      "nummer": "16",
+      "dokumentnummer": "NOR40095127",
+      "hash": "sha256:91b17587292b8058a9d6b5bb5a3e9474b5fb8312a6dc18f1b2ddd16dda918f6b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/RATG/Uebergang.lean"
+      ]
+    },
+    {
+      "kurz": "RATG",
+      "gesetzesnummer": "10002143",
+      "art": "Art.",
+      "nummer": "16",
+      "dokumentnummer": "NOR40058258",
+      "hash": "sha256:d2204e44a0007a88f96b39e1fb5c057e7eeef87320a8329107bf6f7b6ae32ade",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/RATG/Uebergang.lean"
+      ]
     }
   ],
   "judikatur": [

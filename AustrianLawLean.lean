@@ -2786,7 +2786,14 @@ import AustrianLawLean.RATG.Einheitssatz
 import AustrianLawLean.RATG.Entlohnung
 import AustrianLawLean.RATG.Geltung
 import AustrianLawLean.RATG.MehrereAnsprueche
+import AustrianLawLean.RATG.Nebenleistungen
+import AustrianLawLean.RATG.Reise
+import AustrianLawLean.RATG.Schriftsaetze
+import AustrianLawLean.RATG.Strafsachen
+import AustrianLawLean.RATG.Tagsatzung
 import AustrianLawLean.RATG.Tarif
+import AustrianLawLean.RATG.Tariftabelle
+import AustrianLawLean.RATG.Uebergang
 import AustrianLawLean.RATG.Zuschlaege
 import AustrianLawLean.Raumordnung.Befristung
 import AustrianLawLean.Raumordnung.Mobilisierung

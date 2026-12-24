@@ -73,12 +73,14 @@ Abs 1 Z 1 oder 2 ASGG (`ratg23_klage`). Für den Einspruch ist die Ausnahme nich
 
 * Die Vervielfachung wird nur für den Einheitssatzteil der genannten Leistung gerechnet; Verdienst und Streitwert sind Eingaben.
 * Ob Abs 7 nur bei ‚Geldbetrag‘ greift, folgt der Eingabe ‚Geldklage‘.
-* Welche Fassung gilt, bestimmt der Tag der Leistung; eine Übergangsregel der Zivilverfahrens-Novelle 2004 ist nicht gelesen.
+* § 23 in der Fassung BGBl. I Nr. 113/2003 gilt nur für nach dem 31. Dezember 2004 anhängig gewordene Sachen (Art 10 § 2 Abs 4); § 23 Abs 6
+  in der Fassung BGBl. I Nr. 128/2004 ist seit dem 1. Dezember 2004 in Kraft (Art 16 Abs 5); für die Zeit davor wird nicht gerechnet.
+* Welche spätere Fassung gilt, bestimmt der Tag der Leistung.
 
 ## Nicht modelliert
 
 * Die Fassungen des § 23 vor 2005.
-* Die Verrechnung einzelner Nebenleistungen nach Abs 2 (Tarif, Paket 2).
+* Die Verrechnung einzelner Nebenleistungen nach Abs 2: die Sätze der TP 5, 6 und 8 stehen in `AustrianLawLean.RATG.Nebenleistungen`.
 
 Keine Rechtsauskunft. Siehe README.
 -/
@@ -226,8 +228,9 @@ inductive Faktor where
   | vorDerFassung
   deriving DecidableEq, Repr
 
-/-- Die Vervielfachung nach § 23 Abs 5 bis 10. Vor dem 1. Jänner 2005 ist nicht gerechnet; die Befundaufnahme nach TP 3A III
-    zählt in Abs 5 erst seit 1. Jänner 2017. Für die Berufungsverhandlung selbst bleibt es offen, ob sie auch dann mit der Berufung
+/-- Die Vervielfachung nach § 23 Abs 5 bis 10. Ist die Sache vor dem 1. Jänner 2005 anhängig geworden, gilt die frühere Fassung des § 23
+    (Art 10 § 2 Abs 4 BGBl. I Nr. 113/2003): nicht gerechnet; die Befundaufnahme nach TP 3A III zählt in Abs 5 erst bei Leistungen seit
+    1. Jänner 2017. Für die Berufungsverhandlung selbst bleibt es offen, ob sie auch dann mit der Berufung
     abgegolten ist, wenn sie die Voraussetzungen des Abs 5 nicht erfüllt (‚damit sind auch alle mit der Verrichtung der
     Berufungsverhandlung verbundenen Leistungen abgegolten‘).
 @key 10002143/p23@NOR40190342/abs5
@@ -237,8 +240,8 @@ inductive Faktor where
 @key 10002143/p23@NOR40190342/abs8
 @key 10002143/p23@NOR40190342/abs9
 @key 10002143/p23@NOR40190342/abs10 -/
-def vervielfachung (leistung : Datum) (art : Leistungsart) (v : Verfahren) (a : Auswaerts) : Faktor :=
-  if Datum.lt leistung ⟨2005, 1, 1⟩ then .vorDerFassung
+def vervielfachung (anhaengig leistung : Datum) (art : Leistungsart) (v : Verfahren) (a : Auswaerts) : Faktor :=
+  if Datum.lt anhaengig ⟨2005, 1, 1⟩ then .vorDerFassung
   else
     match art with
     | .verhandlungNachAbs5 => .mal (if auswaertsBedingung a then 2 else 1)
@@ -258,9 +261,9 @@ def vervielfachung (leistung : Datum) (art : Leistungsart) (v : Verfahren) (a : 
 
 /-- Der Einheitssatz zu einer Leistung in Cent (Rat; § 1 Abs 1 rundet Tarifansätze, nicht den Einheitssatz). `none`: offen oder vor
     der Fassung. -/
-def einheitssatz (leistung : Datum) (streitwertCent : Nat) (verdienstCent : Nat) (art : Leistungsart) (v : Verfahren) (a : Auswaerts) :
+def einheitssatz (anhaengig leistung : Datum) (streitwertCent : Nat) (verdienstCent : Nat) (art : Leistungsart) (v : Verfahren) (a : Auswaerts) :
     Option Rat :=
-  match vervielfachung leistung art v a with
+  match vervielfachung anhaengig leistung art v a with
   | .mal f => some ((f : Rat) * (satzProzent streitwertCent : Rat) / 100 * (verdienstCent : Rat))
   | .offen | .vorDerFassung => none
 
@@ -297,16 +300,16 @@ theorem ratg23_klage :
     let mahn : Verfahren := ⟨true, false, false, 500000, true, false, false, false, false⟩
     let klein : Verfahren := { mahn with begehrtCent := 36000 }
     let t : Datum := ⟨2026, 1, 1⟩
-    vervielfachung t (.klage true) mahn hier = .mal 2 ∧ vervielfachung t (.klage true) klein hier = .mal 1 ∧
-      vervielfachung t (.klage true) { klein with begehrtCent := 36001 } hier = .mal 2 ∧
-      vervielfachung t (.klage true) { klein with einspruchErhoben := true } hier = .mal 2 ∧
-      vervielfachung t (.klage false) klein hier = .mal 2 ∧ vervielfachung t .klagebeantwortung klein hier = .mal 2 ∧
-      vervielfachung t .einspruch mahn hier = .mal 2 ∧
-      vervielfachung t .klagebeantwortung { mahn with sozialrechtssache := true } hier = .mal 1 ∧
-      vervielfachung t .exekutionsantragOderTP3AIZ2 mahn hier = .mal 2 ∧ vervielfachung t .sonstigeHauptleistung mahn hier = .mal 1 ∧
-      vervielfachung ⟨2004, 12, 31⟩ (.klage true) mahn hier = .vorDerFassung ∧
-      vervielfachung ⟨2005, 1, 1⟩ (.klage true) mahn hier = .mal 2 ∧
-      vervielfachung ⟨2007, 12, 31⟩ .klagebeantwortung mahn hier = .mal 2 := by decide
+    vervielfachung t t (.klage true) mahn hier = .mal 2 ∧ vervielfachung t t (.klage true) klein hier = .mal 1 ∧
+      vervielfachung t t (.klage true) { klein with begehrtCent := 36001 } hier = .mal 2 ∧
+      vervielfachung t t (.klage true) { klein with einspruchErhoben := true } hier = .mal 2 ∧
+      vervielfachung t t (.klage false) klein hier = .mal 2 ∧ vervielfachung t t .klagebeantwortung klein hier = .mal 2 ∧
+      vervielfachung t t .einspruch mahn hier = .mal 2 ∧
+      vervielfachung t t .klagebeantwortung { mahn with sozialrechtssache := true } hier = .mal 1 ∧
+      vervielfachung t t .exekutionsantragOderTP3AIZ2 mahn hier = .mal 2 ∧ vervielfachung t t .sonstigeHauptleistung mahn hier = .mal 1 ∧
+      vervielfachung ⟨2004, 12, 31⟩ ⟨2004, 12, 31⟩ (.klage true) mahn hier = .vorDerFassung ∧
+      vervielfachung ⟨2005, 1, 1⟩ ⟨2005, 1, 1⟩ (.klage true) mahn hier = .mal 2 ∧
+      vervielfachung ⟨2007, 12, 31⟩ ⟨2007, 12, 31⟩ .klagebeantwortung mahn hier = .mal 2 := by decide
 
 /-- § 23 Abs 9 und 10: Berufung ohne Beweisaufnahme dreifach, mit Berufungsverhandlung nach Abs 5 vierfach, die Verhandlung damit
     abgegolten; bei einer anderen Verhandlung offen; in Bagatellsachen (§ 501 Abs 1 ZPO) und mit Beweisaufnahme einfach. -/
@@ -316,25 +319,25 @@ theorem ratg23_berufung :
     let v : Verfahren := ⟨false, true, false, 500000, true, false, false, false, false⟩
     let w : Verfahren := { v with berufungsverhandlungNachAbs5 := true }
     let t : Datum := ⟨2026, 1, 1⟩
-    vervielfachung t .berufung v hier = .mal 3 ∧ vervielfachung t .berufung w auswaerts = .mal 4 ∧
-      vervielfachung t .berufungsverhandlung w auswaerts = .mal 0 ∧ vervielfachung t .berufungsverhandlung v hier = .offen ∧
-      vervielfachung t .berufung { w with berufungBeweisaufnahmeOderErgaenzung := true } hier = .mal 1 ∧
-      vervielfachung t .berufung { w with paragraf501Abs1 := true } hier = .mal 1 ∧
-      vervielfachung t .berufungsverhandlung { w with paragraf501Abs1 := true } auswaerts = .mal 2 := by decide
+    vervielfachung t t .berufung v hier = .mal 3 ∧ vervielfachung t t .berufung w auswaerts = .mal 4 ∧
+      vervielfachung t t .berufungsverhandlung w auswaerts = .mal 0 ∧ vervielfachung t t .berufungsverhandlung v hier = .offen ∧
+      vervielfachung t t .berufung { w with berufungBeweisaufnahmeOderErgaenzung := true } hier = .mal 1 ∧
+      vervielfachung t t .berufung { w with paragraf501Abs1 := true } hier = .mal 1 ∧
+      vervielfachung t t .berufungsverhandlung { w with paragraf501Abs1 := true } auswaerts = .mal 2 := by decide
 
 /-- § 23 Abs 5: die Befundaufnahme nach TP 3A III seit 2017. -/
 theorem ratg23_befund :
     let auswaerts : Auswaerts := ⟨true, false, true, false⟩
     let v : Verfahren := ⟨false, true, false, 500000, true, false, false, false, false⟩
-    vervielfachung ⟨2016, 12, 31⟩ .befundaufnahme3AIII v auswaerts = .mal 1 ∧
-      vervielfachung ⟨2017, 1, 1⟩ .befundaufnahme3AIII v auswaerts = .mal 2 ∧
-      vervielfachung ⟨2016, 12, 31⟩ .verhandlungNachAbs5 v auswaerts = .mal 2 := by decide
+    vervielfachung ⟨2016, 12, 31⟩ ⟨2016, 12, 31⟩ .befundaufnahme3AIII v auswaerts = .mal 1 ∧
+      vervielfachung ⟨2017, 1, 1⟩ ⟨2017, 1, 1⟩ .befundaufnahme3AIII v auswaerts = .mal 2 ∧
+      vervielfachung ⟨2016, 12, 31⟩ ⟨2016, 12, 31⟩ .verhandlungNachAbs5 v auswaerts = .mal 2 := by decide
 
 /-- § 23 an einem Beispiel: Streitwert 8 000 Euro, Verdienst 500 Euro für die Klage im Mahnverfahren: 600 Euro Einheitssatz. -/
 theorem ratg23_beispiel :
-    einheitssatz ⟨2026, 1, 1⟩ 800000 50000 (.klage true) ⟨true, false, false, 800000, true, false, false, false, false⟩
+    einheitssatz ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ 800000 50000 (.klage true) ⟨true, false, false, 800000, true, false, false, false, false⟩
         ⟨false, false, false, false⟩ = some 60000 ∧
-      einheitssatz ⟨2026, 1, 1⟩ 2000000 50000 .sonstigeHauptleistung
+      einheitssatz ⟨2026, 1, 1⟩ ⟨2026, 1, 1⟩ 2000000 50000 .sonstigeHauptleistung
         ⟨false, false, false, 2000000, true, false, false, false, false⟩ ⟨false, false, false, false⟩ = some 25000 := by
   decide +kernel
 
@@ -344,8 +347,8 @@ theorem ratg23_einfach :
     let ohne : Verfahren := ⟨false, false, false, 500000, true, false, true, false, false⟩
     let mahn : Verfahren := ⟨true, false, false, 500000, true, false, false, true, false⟩
     let t : Datum := ⟨2026, 1, 1⟩
-    vervielfachung t .verhandlungNachAbs5 ohne hier = .mal 1 ∧ vervielfachung t (.klage false) ohne hier = .mal 1 ∧
-      vervielfachung t (.klage false) { ohne with berufungBeweisaufnahmeOderErgaenzung := false } hier = .mal 1 ∧
-      vervielfachung t (.klage false) mahn hier = .mal 2 ∧ vervielfachung t .berufungsverhandlung ohne hier = .mal 1 := by decide
+    vervielfachung t t .verhandlungNachAbs5 ohne hier = .mal 1 ∧ vervielfachung t t (.klage false) ohne hier = .mal 1 ∧
+      vervielfachung t t (.klage false) { ohne with berufungBeweisaufnahmeOderErgaenzung := false } hier = .mal 1 ∧
+      vervielfachung t t (.klage false) mahn hier = .mal 2 ∧ vervielfachung t t .berufungsverhandlung ohne hier = .mal 1 := by decide
 
 end AustrianLawLean.RATG.Einheitssatz

@@ -2,12 +2,15 @@ import AustrianLawLean.RATG.Tarif
 import AustrianLawLean.RATG.Bemessungsgrundlage
 import AustrianLawLean.RATG.Geltung
 import AustrianLawLean.RATG.Zuschlaege
+import AustrianLawLean.RATG.Schriftsaetze
+import AustrianLawLean.RATG.Tagsatzung
+import AustrianLawLean.RATG.Nebenleistungen
 import AustrianLawLean.AussStrG.Unterhaltsverfahren
 
 /-!
 # Fragen: Rechtsanwaltstarif
 
-Beispielfragen zum Rechtsanwaltstarifgesetz (§§ 2, 9, 10 und 15 RATG, § 101 AußStrG), Stand 24. Dezember 2026.
+Beispielfragen zum Rechtsanwaltstarifgesetz (§§ 2, 9, 10, 15 und Anlage 1 RATG, § 101 AußStrG), Stand 24. Dezember 2026.
 Die Antworten gelten im Modell (siehe Dateiköpfe der Module). Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -73,5 +76,33 @@ open RATG.Zuschlaege in
     1 600 Euro, kommen 240 Euro dazu. Die Umsatzsteuer und Barauslagen sind hier nicht gerechnet. -/
 theorem frage_drei_beklagte :
     zuschlagProzent 3 1 = some 15 ∧ streitgenossenzuschlag 3 1 100000 60000 false = .betrag 24000 := by decide +kernel
+
+/-! ## Was kostet eine einzelne Leistung? -/
+
+open RATG.Schriftsaetze in
+/-- **Frage:** Ein Handwerker klagt 5 000 Euro Werklohn ein. Was kostet allein die Klage nach dem Tarif (Stand 2026)?
+    **Antwort:** Lässt sich der Sachverhalt kurz darstellen, 104,60 Euro, sonst 208,20 Euro. Dazu kommen der Einheitssatz (hier
+    60 Prozent), die Umsatzsteuer und die Gerichtsgebühr. Ob eine kurze Darstellung möglich ist, entscheidet im Einzelfall das Gericht. -/
+theorem frage_klage_5000 :
+    schriftsatzEntgelt ⟨2026, 3, 10⟩ .zivilprozess (.klage .artNachLitB .ja) false 500000 false = some (RATG.Tariftabelle.genau 10460) ∧
+      schriftsatzEntgelt ⟨2026, 3, 10⟩ .zivilprozess (.klage .artNachLitB .nein) false 500000 false =
+        some (RATG.Tariftabelle.genau 20820) := by decide +kernel
+
+open RATG.Nebenleistungen in
+/-- **Frage:** Mein Anwalt hat mich wegen meines Prozesses um 5 000 Euro angerufen, fünf Minuten. Was darf er dafür verrechnen?
+    **Antwort:** Nach dem Tarif 34,30 Euro (vier Zehntel der halben Stunde von 85,80 Euro), ohne Umsatzsteuer. Gegenüber dem Gegner
+    und oft auch gegenüber Ihnen ist der Anruf aber mit dem Einheitssatz auf die Hauptleistungen abgegolten (§ 23 RATG); Ihr Anwalt
+    darf Ihnen gegenüber statt des Einheitssatzes die einzelnen Nebenleistungen verrechnen. -/
+theorem frage_kurzer_anruf :
+    besprechung ⟨2026, 3, 10⟩ false true 500000 5 = some (RATG.Tariftabelle.genau 3430) := by decide +kernel
+
+open RATG.Tagsatzung in
+/-- **Frage:** Die Verhandlung im Zivilprozess um 5 000 Euro dauert 90 Minuten, der Sachverhalt wurde erörtert. Was kostet der Anwalt
+    nach dem Tarif dafür?
+    **Antwort:** 312,30 Euro: 208,20 Euro für die erste Stunde und 104,10 Euro für die angefangene zweite. Dazu kommen der
+    Einheitssatz und die Umsatzsteuer; Wegzeiten und Wartezeit sind hier nicht gerechnet. -/
+theorem frage_verhandlung_90_minuten :
+    entgelt ⟨2026, 3, 10⟩ (.zivilprozess false false false false) 500000 90 false = some (RATG.Tariftabelle.genau 31230) := by
+  decide +kernel
 
 end AustrianLawLean.Fragen.Rechtsanwaltstarif
