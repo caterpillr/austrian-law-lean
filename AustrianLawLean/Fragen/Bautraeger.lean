@@ -36,11 +36,11 @@ theorem frage_ratenplan_b_rohinstallationen :
     pruefen (gesichert .b 30000000 18000001 .rohinstallationen) = .ueberschritten := by decide
 
 open BTVG.Ruecktritt in
-/-- **Frage (Vertrag nach dem 30. Juni 2008):** Den Vertragsentwurf mit allen Angaben und die Belehrung über den Rücktritt habe ich erst 30 Tage nach Vertragsschluss schriftlich bekommen. Kann ich am 50. Tag nach Vertragsschluss noch zurücktreten?
-    **Antwort:** Nein. Die Rücktrittsfrist von 14 Tagen beginnt zwar erst mit dem Erhalt, aber das Recht erlischt spätestens sechs Wochen nach dem Zustandekommen des Vertrags (§ 5 Abs 2 BTVG). Am 42. Tag ginge es noch (Zählung nach § 902 ABGB). Ob es am 43. bis 46. Tag noch geht, hängt davon ab, ob der 42. Tag ein Samstag, Sonntag oder Feiertag ist (dann rückt das Ende nach Art 5 des Fristenübereinkommens auf den nächsten Werktag); ohne Kalender (`pruefen`) kennt das Modell den Wochentag nicht und sagt `offen`, mit Kalender entscheidet `BTVG.Ruecktritt.pruefenKalender`. Das „Nein“ gilt für § 5 Abs 1 und 2; der Rücktritt wegen ausbleibender Wohnbauförderung (Abs 3) und Rechte nach anderen Bestimmungen (Abs 4 Satz 3) bleiben. -/
+/-- **Frage (Vertrag nach dem 30. Juni 2008):** Unser Vertrag kam am Samstag, 10. Juli 2027 zustande. Den Vertragsentwurf mit allen Angaben und die Belehrung über den Rücktritt haben wir erst 30 Tage danach schriftlich bekommen. Kann ich am 24. August 2027 noch zurücktreten?
+    **Antwort:** Nein. Die Rücktrittsfrist von 14 Tagen beginnt zwar erst mit dem Erhalt, aber das Recht erlischt spätestens sechs Wochen nach dem Zustandekommen des Vertrags (§ 5 Abs 2 BTVG). Der 42. Tag ist Samstag, 21. August; nach Art 5 des Fristenübereinkommens rückt das Ende auf Montag, 23. August (Lesart, siehe `BTVG.Ruecktritt`). Die Erklärung muss bis dahin abgesendet sein. Das „Nein“ gilt für § 5 Abs 1 und 2; der Rücktritt wegen ausbleibender Wohnbauförderung (Abs 3) und Rechte nach anderen Bestimmungen (Abs 4 Satz 3) bleiben. -/
 theorem frage_ruecktritt_sechs_wochen :
-    pruefen none (some 30) 50 = .verspaetet ∧ pruefen none (some 30) 43 = .offen ∧
-    pruefen none (some 30) 42 = .rechtzeitig := by decide
+    pruefen .offen (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩) none (some 30) 45 = .verspaetet ∧
+    pruefen .offen (Grundlagen.Datum.toTag ⟨2027, 7, 10⟩) none (some 30) 44 = .rechtzeitig := by decide
 
 open BTVG.Ratenplan in
 /-- **Frage (Vertrag nach dem 30. Juni 2008):** Die Gesamtanlage ist fertig, die Rate nach Fertigstellung der Gesamtanlage (§ 10 Abs 2 Z 2 lit f BTVG) ist nach Ratenplan B fällig (bei Wohnungseigentum mit eingetragener Anmerkung, § 37 Abs 1 WEG 2002). Der Bauträger behebt erhebliche Mängel in meiner Wohnung nicht, obwohl ich ihn arbeiten lasse. Muss ich als Verbraucher die Rate trotzdem zahlen?
