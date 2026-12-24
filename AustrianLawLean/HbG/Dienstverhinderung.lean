@@ -8,7 +8,7 @@ Fassung: RIS, geltende Fassung am 24. Dezember 2026, CC BY 4.0. Hausbesorgergese
 durch BGBl. I Nr. 138/2013 (Gesetzesnummer `10008251`): § 14 (`NOR40157318`, in Kraft seit 1. 6. 2014), § 14b (`NOR40124807`), § 17 (`NOR40124808`, beide seit 31. 12. 2010; davor `NOR12096152` und
 `NOR12096155`, 1. 1. 1993 bis 30. 12. 2010, für die Funktionen hier gleichlautend). **Frühere Fassungen**
 des § 14 (historisch): `NOR12096150` (1. 9. 1974 bis 31. 12. 2000), `NOR40009482` (1. 1. 2001 bis 30. 12. 2010),
-`NOR40124805` (31. 12. 2010 bis 31. 5. 2014). § 31 ist nach der Gesamtfassung des RIS zitiert.
+`NOR40124805` (31. 12. 2010 bis 31. 5. 2014). § 31 (`NOR40124809`).
 
 Zitate:
 * **§ 14 Abs 1 Satz 1 HbG:** „Ist der Hausbesorger nach Antritt des Dienstes durch Krankheit (Unglücksfall) an der Leistung seiner
