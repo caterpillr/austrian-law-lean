@@ -2691,7 +2691,9 @@ import AustrianLawLean.NO.AmtsendeUndAbwesenheit
 import AustrianLawLean.NO.Ausfertigung
 import AustrianLawLean.NO.Befangenheit
 import AustrianLawLean.NO.Beglaubigungen
+import AustrianLawLean.NO.Beitragsordnung
 import AustrianLawLean.NO.Bekanntmachung
+import AustrianLawLean.NO.Beschluesse
 import AustrianLawLean.NO.Besetzung
 import AustrianLawLean.NO.Beurkundung
 import AustrianLawLean.NO.Disziplinar
@@ -2702,7 +2704,12 @@ import AustrianLawLean.NO.GeldwaescheSorgfalt
 import AustrianLawLean.NO.Geschaeftsregister
 import AustrianLawLean.NO.Haftpflicht
 import AustrianLawLean.NO.Herausgabe
+import AustrianLawLean.NO.Kammeraufgaben
+import AustrianLawLean.NO.Kammerwahl
+import AustrianLawLean.NO.KandidatenEintragung
+import AustrianLawLean.NO.KandidatenStreichung
 import AustrianLawLean.NO.Kanzlei
+import AustrianLawLean.NO.Kollegium
 import AustrianLawLean.NO.NotariatsaktAufnahme
 import AustrianLawLean.NO.NotariatsaktMaengel
 import AustrianLawLean.NO.NotariatsaktOnline
@@ -2716,9 +2723,13 @@ import AustrianLawLean.NO.NotarPartnerschaft
 import AustrianLawLean.NO.NotarTreuhand
 import AustrianLawLean.NO.PartnerschaftErfordernisse
 import AustrianLawLean.NO.PolitischExponiert
+import AustrianLawLean.NO.Rechtsmittel
+import AustrianLawLean.NO.Register
 import AustrianLawLean.NO.RegisterBestaetigung
 import AustrianLawLean.NO.SiegelUndSignatur
 import AustrianLawLean.NO.Studium
+import AustrianLawLean.NO.Substitutenbestellung
+import AustrianLawLean.NO.SubstitutWirkung
 import AustrianLawLean.NO.TatsaechlicheVorgaenge
 import AustrianLawLean.NO.Uebernahme
 import AustrianLawLean.NO.Verdachtsmeldung
