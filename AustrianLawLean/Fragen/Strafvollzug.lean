@@ -18,11 +18,15 @@ import AustrianLawLean.StVG.Beschwerde
 import AustrianLawLean.StVG.BesuchsueberwachungTelefonie
 import AustrianLawLean.StVG.Ordnungsstrafen
 import AustrianLawLean.StVG.Sicherheitsmassnahmen
+import AustrianLawLean.StVG.Nachbetreuung
+import AustrianLawLean.StVG.UnerlaubterVerkehr
+import AustrianLawLean.StVG.MassnahmenVerweisung
+import AustrianLawLean.StGB.VorbeugendeMassnahmen
 
 /-!
 # Fragen: Strafvollzug und Bewährungshilfe
 
-Beispielfragen an die Module von AP 154 und an die StVG-Pakete 2 bis 5 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
+Beispielfragen an die Module von AP 154 und an die StVG-Pakete 2 bis 6 (Strafvollzugsgesetz, Bewährungshilfegesetz, §§ 46, 48, 50 und 52 StGB). Die Antworten gelten im Modell (siehe Dateikopf der Module). Wertungen des Gerichts
 (Prognose, Missbrauchsgefahr, „geeignete“ Unterkunft) sind in den Fragen als gegeben angenommen. Keine Rechtsauskunft. Siehe README.
 -/
 
@@ -293,6 +297,39 @@ open AustrianLawLean.StVG.Entlassung in
 theorem frage_opfer_verstaendigung :
     opferVerstaendigen ⟨2026, 12, 23⟩ true true .erfolgteEntlassung = some .besteht
       ∧ opferVerstaendigen ⟨2026, 12, 23⟩ true false .erfolgteEntlassung = some .nichtGeregelt := by
+  decide +kernel
+
+/-! ## Therapie nach der bedingten Entlassung -/
+
+open AustrianLawLean.StVG.Nachbetreuung in
+/-- **Frage:** Ich werde bedingt entlassen und muss eine Therapie machen, die ich nicht bezahlen kann. Wer zahlt? **Antwort:** Das Gericht kann die Therapie so anordnen, dass sie nichts kostet, wenn sie jemand durchführt, der sich dem
+    Justizministerium dazu verpflichtet hat. Sonst muss der Bund die Kosten ganz oder teilweise übernehmen, wenn ich keinen Anspruch aus der Krankenversicherung habe und das Zahlen mein Fortkommen erschweren würde (§ 179a Abs 1 und 2 StVG).
+    Dabei zählt auch mein Vermögen, und mehr als die Versicherung für öffentlich Bedienstete zahlen würde, gibt es grundsätzlich nicht. Praktisch: Schon bei der Entscheidung über die Entlassung beim Gericht die Kostenübernahme beantragen und
+    Einkommen und Vermögen belegen. -/
+theorem frage_therapie_kosten :
+    bundUebernimmt ⟨2026, 12, 23⟩ true true .nein .ja = some .besteht ∧ bundUebernimmt ⟨2026, 12, 23⟩ true true .ja .ja = some .ausgeschlossen
+      ∧ unentgeltlicheWeisung ⟨2026, 12, 23⟩ true .psychotherapeut true = some .besteht := by
+  decide
+
+/-! ## Jemandem in Haft etwas zukommen lassen -/
+
+open AustrianLawLean.StVG.UnerlaubterVerkehr in
+/-- **Frage:** Darf ich einem Freund in Haft heimlich Geld oder Sachen zustecken? **Antwort:** Nein. Wer das vorsätzlich und in ungesetzlicher Weise tut, begeht mindestens eine Verwaltungsübertretung mit Geldstrafe bis 1.000 Euro, im Wiederholungsfall bis
+    2.000 Euro; schon der Versuch ist strafbar. Ist die Tat zugleich eine gerichtlich strafbare Handlung (etwa bei Suchtmitteln), gilt das Strafgesetz (§ 180a StVG). Das gilt auch für heimliche Nachrichten. Praktisch: Geld, Pakete und Briefe
+    nur auf den von der Anstalt vorgesehenen Wegen schicken. -/
+theorem frage_zustecken_in_haft :
+    uebertretung ⟨2026, 12, 23⟩ .nein .ja .ja .nein .ja .ja .strafgefangener = some .besteht
+      ∧ geldstrafeHoechstCent ⟨2026, 12, 23⟩ false = some 100000 ∧ geldstrafeHoechstCent ⟨2026, 12, 23⟩ true = some 200000 := by
+  decide
+
+/-! ## Wie oft wird die Unterbringung geprüft? -/
+
+open AustrianLawLean.StGB.VorbeugendeMassnahmen AustrianLawLean.StVG.MassnahmenVerweisung in
+/-- **Frage:** Ich bin in einer vorbeugenden Maßnahme. Wie oft prüft das Gericht, ob sie noch nötig ist? **Antwort:** Mindestens einmal im Jahr, in der Entwöhnungsanstalt mindestens alle sechs Monate (§ 25 StGB). Persönlich angehört werden muss ich
+    vor der Entscheidung über die bedingte Entlassung mindestens einmal innerhalb von zwei Jahren (§§ 167, 170 und 178 StVG). Praktisch: Ich kann selbst um die Entlassung oder eine Anhörung ansuchen und mich dabei anwaltlich beraten lassen. -/
+theorem frage_pruefung_der_unterbringung :
+    pruefungsabstandMonate .forensisch = 12 ∧ pruefungsabstandMonate .entwoehnung = 6 ∧ pruefungsabstandMonate .rueckfall = 12
+      ∧ anhoerungNoetig AustrianLawLean.Grundlagen.Fristende.kalender2026 ⟨2025, 3, 1⟩ ⟨2027, 3, 2⟩ = some .besteht := by
   decide +kernel
 
 end AustrianLawLean.Fragen.Strafvollzug
