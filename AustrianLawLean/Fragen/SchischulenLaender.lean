@@ -1,0 +1,49 @@
+import AustrianLawLean.SbgSSchG.Schischulbewilligung
+import AustrianLawLean.KtnSSchG.Schischulbewilligung
+
+/-!
+# Fragen: Schischulen in Salzburg und Kärnten
+
+Beispielfragen an die Module `SbgSSchG.Schischulbewilligung` und `KtnSSchG.Schischulbewilligung`. Die Antworten gelten im Modell
+(siehe Dateikopf der Module); Vorarlberg ist nicht modelliert. Keine Rechtsauskunft. Siehe README.
+-/
+
+namespace AustrianLawLean.Fragen.SchischulenLaender
+
+/-! ## Schischulen in Salzburg und Kärnten -/
+
+open AustrianLawLean.SbgSSchG.Schischulbewilligung in
+/-- **Frage:** Eine Person in Salzburg hat 25 Wochen Tätigkeit als Schilehrer, davon zwei Drittel in alpinem Gelände und
+    verteilt auf drei Wintersaisonen, und alle übrigen Voraussetzungen. Erhält sie die Schischulbewilligung?
+    **Antwort:** Ja, im Modell (§ 6 Abs 1 mit §§ 7 und 8). -/
+theorem frage_salzburg_praxis : erteilung beispielBewerber = AustrianLawLean.Grundlagen.Wertung.Wertung.ja := by
+  decide
+
+open AustrianLawLean.SbgSSchG.Schischulbewilligung in
+/-- **Frage:** In einer Salzburger Gemeinde gibt es schon Schischulen. Kann dort eine unbeschränkte Schischulbewilligung
+    erteilt werden, wenn offen ist, ob die grobe Beeinträchtigung des Schischulwesens zu erwarten ist?
+    **Antwort:** Offen, denn § 8 Abs 5 verbietet die unbeschränkte Bewilligung nur bei zu erwartender grober Beeinträchtigung,
+    und diese Frage ist im Modell eine Wertung. -/
+theorem frage_salzburg_unbeschraenkt :
+    unbeschraenktZulaessig true AustrianLawLean.Grundlagen.Wertung.Wertung.offen =
+      AustrianLawLean.Grundlagen.Wertung.Wertung.offen := by
+  decide
+
+open AustrianLawLean.KtnSSchG.Schischulbewilligung in
+/-- **Frage:** Eine Person in Kärnten wird am 24. Dezember 2000 geboren und stellt den Antrag am 23. Dezember 2024.
+    Darf sie die Schischulbewilligung erhalten, wenn alle anderen Voraussetzungen erfüllt sind?
+    **Antwort:** Nein, sie ist 23 Jahre alt und erreicht das Mindestalter von 24 Jahren erst am folgenden Tag (§ 3 Abs 1 Z 4). -/
+theorem frage_kaernten_alter :
+    erteilung { beispielBewerber with geburt := ⟨2000, 12, 24⟩, stichtag := ⟨2024, 12, 23⟩ } =
+      AustrianLawLean.Grundlagen.Wertung.Wertung.nein := by
+  decide
+
+open AustrianLawLean.KtnSSchG.Schischulbewilligung in
+/-- **Frage:** Eine Person in Kärnten wurde wegen einer vorsätzlichen Handlung mit mehr als einjähriger Freiheitsstrafe
+    rechtskräftig verurteilt, und die Verurteilung ist im Strafregister aufzunehmen. Kann sie die Bewilligung erhalten?
+    **Antwort:** Nein, eine solche Verurteilung schließt die Verläßlichkeit nach § 3 Abs 3 lit a aus. -/
+theorem frage_kaernten_verurteilung :
+    erteilung beispielVerurteilt = AustrianLawLean.Grundlagen.Wertung.Wertung.nein := by
+  decide
+
+end AustrianLawLean.Fragen.SchischulenLaender
