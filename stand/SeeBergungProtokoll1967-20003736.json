@@ -1,0 +1,21 @@
+{
+  "gesetzesnummer": "20003736",
+  "indizes": [
+    "99/06 See- und Binnenschifffahrt"
+  ],
+  "normen": [
+    {
+      "kurz": "SeeBergungProtokoll1967",
+      "gesetzesnummer": "20003736",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40057643",
+      "hash": "sha256:9ee3b6cbb3e455ffa7526a1f5be4f62bba519a4e20f6fe6d531f34c55d7100b4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    }
+  ]
+}

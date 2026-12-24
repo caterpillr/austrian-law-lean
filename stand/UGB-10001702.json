@@ -6741,6 +6741,461 @@
       "dateien": [
         "AustrianLawLean/UGB/ZeitfrachtPfandrechtVerfrachter.lean"
       ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "710",
+      "dokumentnummer": "NOR12022247",
+      "hash": "sha256:7b60a8389e803983668de197154bfbcb235816732965e45900969259626ed24b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerguetung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "711",
+      "dokumentnummer": "NOR12022248",
+      "hash": "sha256:89530de0f98c180e77d1506cc0024c7277ddf3dc5f7760c63165b1313c2473e0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerguetung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "712",
+      "dokumentnummer": "NOR12022249",
+      "hash": "sha256:7787448ffd54f2bc3ab28587503d8cd0434b78c783282fe0cd0296d2778dee47",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerguetung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "713",
+      "dokumentnummer": "NOR12022250",
+      "hash": "sha256:cfbace63eb3d29a9a1100810a6667d2ecb5b5445e2b97e2174ba29b447ba5862",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerguetung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "714",
+      "dokumentnummer": "NOR12022251",
+      "hash": "sha256:e8d410824b452b71e178d2a0a4102f452350a3f9f67ff71aa88bc7de052e2e86",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerguetung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "715",
+      "dokumentnummer": "NOR12022252",
+      "hash": "sha256:931a3973fb221c4944bbd0081ddffdfc89a5b1557bb47e1d667d63405c050b46",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerguetung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "716",
+      "dokumentnummer": "NOR12022253",
+      "hash": "sha256:92471710864dc8b218750e92d5d042d1e82697da148fda5a1e0d7df4a3de54a9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerteilung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "717",
+      "dokumentnummer": "NOR12022254",
+      "hash": "sha256:9bb2eda2ce408c41a9ac2e99c9522c32e060288a1d16d5224ef77b1caf1e8c69",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerteilung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "718",
+      "dokumentnummer": "NOR12022255",
+      "hash": "sha256:aeb6c104c51ff1639af31609881bcbc99cb9e746073eb865ecb64fc5b568a465",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerteilung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "719",
+      "dokumentnummer": "NOR12022256",
+      "hash": "sha256:dd6b3a9d4fd2c9325d925b91c6774ddb8720c71a487696a77533656d370ccf39",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerteilung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "720",
+      "dokumentnummer": "NOR12022257",
+      "hash": "sha256:f877438e396941e08256eecb679248795c57c16701127dfdb326656f5464d165",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerteilung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "721",
+      "dokumentnummer": "NOR12022258",
+      "hash": "sha256:f902ba33e23bf2158ecf3ab08cb364a1628013a9d87f538c6dfa488639abc0e1",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerteilung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "722",
+      "dokumentnummer": "NOR12022259",
+      "hash": "sha256:1e767e38a23452cef96fc791cbe9922e9a491c80dc3956e2e2d31bf9fbd0b461",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerteilung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "723",
+      "dokumentnummer": "NOR12022260",
+      "hash": "sha256:0e380f5edf65c47aa097754bc8851dfa750584fefba85c6d2712f4c5d9fcfa3c",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerteilung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "724",
+      "dokumentnummer": "NOR12022261",
+      "hash": "sha256:396f162be578b71fe244bcc51d2fff36dac268b6133ed03ffd5d8a0f7567f924",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiVerteilung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "725",
+      "dokumentnummer": "NOR12022262",
+      "hash": "sha256:1f6f9fdc1c5e7d83eefd1ad3e8fee7e73e66e64b47f8d86dfa12fa0357c2f616",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "726",
+      "dokumentnummer": "NOR12022263",
+      "hash": "sha256:f35ae922a85a06113f96acb76d662e38789f5c754b299130c91754f4ba77d7dc",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "727",
+      "dokumentnummer": "NOR12022264",
+      "hash": "sha256:d5f107cec7ef70ca6adbd3c55c13951e2108f47983ac59343e745755ada058a4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "728",
+      "dokumentnummer": "NOR12022265",
+      "hash": "sha256:d40ed3e826a86798b810e85b4027c1afe88d7d6f47a8b83ea732100bd6a435b2",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "729",
+      "dokumentnummer": "NOR12022266",
+      "hash": "sha256:b4216d95672659f83cc8aae3a8d82ea0cf644ee0ed0d0846f59ee1a0220ae928",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "730",
+      "dokumentnummer": "NOR12022267",
+      "hash": "sha256:eb48bf81cbea3b603b0a3e7982021fc53e087b87b37af106d4ca9f8cf1b46227",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "731",
+      "dokumentnummer": "NOR12022268",
+      "hash": "sha256:c7f095bb3793ab1889e8837face43b506ee214d3538d1c97ac9a5e13d66c4f6e",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "732",
+      "dokumentnummer": "NOR12022269",
+      "hash": "sha256:f53e3f3ad565118fc86962d62300863a7b71ca0c6f67484a867214225d62c8f9",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "733",
+      "dokumentnummer": "NOR12022270",
+      "hash": "sha256:9eca75e1e8945954e0144af927fdd90bcd4d9f75cfdb57174368b7781c8ce8fe",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/HavereiSicherheitDispache.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "734",
+      "dokumentnummer": "NOR12022271",
+      "hash": "sha256:02b5940545238bf54d3944c1e37683ba52740a779d0d9093f79268cf4b3e13f0",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZusammenstossHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "735",
+      "dokumentnummer": "NOR12022272",
+      "hash": "sha256:d31beb697ebeeaf17509cb635ecb51568beb7a0ac7a62de706ff57a9f98ce17a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZusammenstossHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "736",
+      "dokumentnummer": "NOR12022273",
+      "hash": "sha256:db7b3c5dcfba901f4cd495c8f7d812db36c74d6dd2d95334b56fce03209ca99d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZusammenstossHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "737",
+      "dokumentnummer": "NOR12022274",
+      "hash": "sha256:56d3d44d8a18a1da0295d8904cf45c6662093b2e576f423aef1e9e12e2822318",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZusammenstossHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "738",
+      "dokumentnummer": "NOR12022275",
+      "hash": "sha256:8491ecea3a631602042c0078966859ece0dea45627933318998db164299d1fd3",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZusammenstossHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "739",
+      "dokumentnummer": "NOR12022276",
+      "hash": "sha256:30f94a251e83aaf3359e11724f69a5c23d4517ae3fcdc277d24b75da4f9c820d",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZusammenstossHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "739a",
+      "dokumentnummer": "NOR40070079",
+      "hash": "sha256:621b85ba4c7da2681eaf0ffd728f17e969198a2d27c62cb5b283b38d15749331",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/ZusammenstossHaftung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "740",
+      "dokumentnummer": "NOR12022277",
+      "hash": "sha256:b7a4832e2a4dd7513d5cf7e83f5f80cb3f1a82d05c363ef77483990c629d445b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "741",
+      "dokumentnummer": "NOR12022278",
+      "hash": "sha256:ccf05142614ce4bd35058757e55f46dad5b16930f5af1f0fa4acbb9486e08fa6",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "742",
+      "dokumentnummer": "NOR12022279",
+      "hash": "sha256:55726a8a6a28b02d306cac311af04686c9eb46ff9b42931e4627fa72af822d34",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "UGB",
+      "gesetzesnummer": "10001702",
+      "art": "§",
+      "nummer": "743",
+      "dokumentnummer": "NOR12022280",
+      "hash": "sha256:6297e783ef26afa846a63b9fbb7f1cd87f21e3826f5253d5cc2b61fa5719ec11",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
     }
   ],
   "judikatur": [

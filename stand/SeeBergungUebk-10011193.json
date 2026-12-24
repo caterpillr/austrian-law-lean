@@ -1,0 +1,99 @@
+{
+  "gesetzesnummer": "10011193",
+  "indizes": [
+    "99/06 See- und Binnenschifffahrt"
+  ],
+  "normen": [
+    {
+      "kurz": "SeeBergungUebk",
+      "gesetzesnummer": "10011193",
+      "art": "Art.",
+      "nummer": "1",
+      "dokumentnummer": "NOR40057624",
+      "hash": "sha256:1c6b6eb9aa01ea59898e6a411fcbdd8b54106733d0ad541b2ccd3a75b4753b1a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "SeeBergungUebk",
+      "gesetzesnummer": "10011193",
+      "art": "Art.",
+      "nummer": "2",
+      "dokumentnummer": "NOR40057625",
+      "hash": "sha256:fda11cae7995d973886cbc3cae06dff54f77209a491c378bbd0066a8702f9f61",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "SeeBergungUebk",
+      "gesetzesnummer": "10011193",
+      "art": "Art.",
+      "nummer": "3",
+      "dokumentnummer": "NOR40057626",
+      "hash": "sha256:347d48bd7bb190399ddaddcdee27b6c678737867d0702bc7953dbba34859ff95",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "SeeBergungUebk",
+      "gesetzesnummer": "10011193",
+      "art": "Art.",
+      "nummer": "4",
+      "dokumentnummer": "NOR40057627",
+      "hash": "sha256:3ad3155f7c21ea40db46f32d5d490ce52dd9f0ae23a7cb87f68d2d64b2b1b8ad",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "SeeBergungUebk",
+      "gesetzesnummer": "10011193",
+      "art": "Art.",
+      "nummer": "5",
+      "dokumentnummer": "NOR40057628",
+      "hash": "sha256:b07d04d0e3a4a03e8fc09862060b4ae06166634878b71259719a538748716739",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "SeeBergungUebk",
+      "gesetzesnummer": "10011193",
+      "art": "Art.",
+      "nummer": "9",
+      "dokumentnummer": "NOR40057632",
+      "hash": "sha256:02e29f62690368a0910cdca1876045b8b679fa8e27194d7cc507ba90b9ae4fa4",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    },
+    {
+      "kurz": "SeeBergungUebk",
+      "gesetzesnummer": "10011193",
+      "art": "Art.",
+      "nummer": "15",
+      "dokumentnummer": "NOR40057638",
+      "hash": "sha256:26207d825cdf8dc938f012b6fdf89fd64673cf4bf8e23e84a52387002620f87f",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/UGB/BergungHilfeleistung.lean"
+      ]
+    }
+  ]
+}
