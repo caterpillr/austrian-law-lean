@@ -16,7 +16,9 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/WrGarG/Aenderung.lean",
+        "AustrianLawLean/WrGarG/Erfuellung.lean"
       ],
       "land": "Wien"
     },
@@ -32,6 +34,8 @@
       "dateien": [
         "AustrianLawLean/Fragen/Garagen.lean",
         "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/WrGarG/Aenderung.lean",
+        "AustrianLawLean/WrGarG/Gebaeudearten.lean",
         "AustrianLawLean/WrGarG/Stellplatzverpflichtung.lean"
       ],
       "land": "Wien"
@@ -46,7 +50,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-13",
       "dateien": [
-        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean"
+        "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/WrGarG/Erfuellung.lean"
       ],
       "land": "Wien"
     },
@@ -61,6 +66,7 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/GemeindeAbg/Ausgleichsabgaben.lean",
+        "AustrianLawLean/WrGarG/Aenderung.lean",
         "AustrianLawLean/WrGarG/Stellplatzverpflichtung.lean"
       ],
       "land": "Wien"
@@ -76,7 +82,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/WrGarG/Ausstattung.lean"
+        "AustrianLawLean/WrGarG/Ausstattung.lean",
+        "AustrianLawLean/WrGarG/Ladeinfrastruktur.lean"
       ]
     },
     {
@@ -90,7 +97,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/WrGarG/Ausstattung.lean"
+        "AustrianLawLean/WrGarG/Ausstattung.lean",
+        "AustrianLawLean/WrGarG/Ladeinfrastruktur.lean"
       ]
     },
     {
@@ -118,7 +126,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/WrGarG/Ausstattung.lean"
+        "AustrianLawLean/WrGarG/Ausstattung.lean",
+        "AustrianLawLean/WrGarG/Ladeinfrastruktur.lean"
       ]
     },
     {
@@ -146,7 +155,8 @@
       "hash_art": "norm-text-v1",
       "hash_stand": "2026-12-22",
       "dateien": [
-        "AustrianLawLean/WrGarG/Ausstattung.lean"
+        "AustrianLawLean/WrGarG/Ausstattung.lean",
+        "AustrianLawLean/WrGarG/Ladeinfrastruktur.lean"
       ]
     },
     {
@@ -161,6 +171,66 @@
       "hash_stand": "2026-12-22",
       "dateien": [
         "AustrianLawLean/WrGarG/Stellplatzverpflichtung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "51",
+      "dokumentnummer": "LWI40016503",
+      "hash": "sha256:df6387a93f4b1b18a552357ed3880a7f668130dc0716ebe5de5c5704e238dc6a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Erfuellung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "52",
+      "dokumentnummer": "LWI40014389",
+      "hash": "sha256:b15d236d26ec4cb1b0ea52d07e0f2e2b73c09f9905eaf8c2f35c0520320bff9b",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Erfuellung.lean"
+      ]
+    },
+    {
+      "kurz": "Wr. GarageG 2008",
+      "gesetzesnummer": "20000052",
+      "land": "Wien",
+      "art": "§",
+      "nummer": "62",
+      "dokumentnummer": "LWI40001332",
+      "hash": "sha256:a8ceb1323e236ae5b788cc390a443b3b221e0e45100bf03352030af9a37ec95a",
+      "hash_art": "norm-text-v1",
+      "hash_stand": "2026-12-24",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Erfuellung.lean"
+      ]
+    }
+  ],
+  "judikatur": [
+    {
+      "gesichtet": [],
+      "norm": "Wr. GarageG 2008 §51",
+      "gericht": "Vwgh",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Erfuellung.lean"
+      ]
+    },
+    {
+      "gesichtet": [],
+      "norm": "Wr. GarageG 2008 §51",
+      "gericht": "Lvwg",
+      "dateien": [
+        "AustrianLawLean/WrGarG/Erfuellung.lean"
       ]
     }
   ]

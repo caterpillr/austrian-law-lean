@@ -75,7 +75,7 @@ diesem Modul.
   Geburtstag); das Modell entscheidet das nicht, ohne dass eine Quelle es klärt.
 * § 22 Abs 1 Satz 2 und 3 (Diplomschilehrerprüfung im Bereich Snowboard, Tätigkeit dann als Snowboardlehrer): `Pruefung.diplomschilehrer` meint die alpine Fassung. Die Lehrgänge der einzelnen Prüfungen unterscheidet `Bewerber.lehrgangBesucht` nicht (gemeint ist der für die jeweilige Prüfung vorgesehene). Für Anwärter, die nach § 40 Abs 2 keine Fortbildungspflicht trifft, ist `fortbildungNachgekommen` mit `true` anzugeben.
 * Die Unternehmerprüfung (§ 33), die Prüfungen der Schilehrer-Anwärter über den Lehrgang hinaus, der Prüfungsstoff, Wiederholung und Bescheide
-  über die Ablehnung der Zulassung (§ 35); die Zulassung der Fortbildung selbst (§ 40: alle fünf bzw. drei Jahre), die Gleichwertigkeit
+  über die Ablehnung der Zulassung (§ 35); die Fortbildung selbst (§ 40, `TSchischG.Fortbildung`), die Gleichwertigkeit
   ausländischer Tätigkeit (§ 20 Abs 1 Satz 2) und die Anerkennung anderer Ausbildungen (§ 37).
 * Ob die nachgewiesene Tätigkeit die verlangte Rolle hatte („als Lehrkraft“, „als Landesschilehrer“, „als Langlauflehrer“) und an einer
   inländischen Schischule oder Sportanstalt des Bundes erfolgte: `Bewerber.taetigkeit` setzt das voraus (Tatsache der Eingabe).

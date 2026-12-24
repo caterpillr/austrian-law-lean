@@ -1623,6 +1623,7 @@ import AustrianLawLean.Fragen.FsvgBeitragAllaussagen
 import AustrianLawLean.Fragen.FuehrerscheinKlassen
 import AustrianLawLean.Fragen.FundUndVerjaehrung
 import AustrianLawLean.Fragen.Garagen
+import AustrianLawLean.Fragen.GaragenUmfang
 import AustrianLawLean.Fragen.Gebuehrengruende
 import AustrianLawLean.Fragen.Gelegenheitsverkehr
 import AustrianLawLean.Fragen.Gemeindeabgaben1
@@ -1831,6 +1832,7 @@ import AustrianLawLean.Fragen.Schadenersatz
 import AustrianLawLean.Fragen.Schenkung
 import AustrianLawLean.Fragen.Schischulen
 import AustrianLawLean.Fragen.SchischulenLaender
+import AustrianLawLean.Fragen.SchischulVerband
 import AustrianLawLean.Fragen.Schlechtwetter
 import AustrianLawLean.Fragen.Schoeffen
 import AustrianLawLean.Fragen.Schuelerbeihilfe
@@ -1911,6 +1913,7 @@ import AustrianLawLean.Fragen.Volksbegehren
 import AustrianLawLean.Fragen.Vormerkungen
 import AustrianLawLean.Fragen.VwGGAufwandersatzAllaussagen
 import AustrianLawLean.Fragen.Waehlerevidenz
+import AustrianLawLean.Fragen.WaehlerevidenzVerlegung
 import AustrianLawLean.Fragen.Waffen
 import AustrianLawLean.Fragen.WaldBegriff
 import AustrianLawLean.Fragen.WaldFlaechen
@@ -3488,6 +3491,7 @@ import AustrianLawLean.StPO.ZwischenfaelleHauptverhandlung
 import AustrianLawLean.StRegG.Mitteilungen
 import AustrianLawLean.StudFG.Beihilfe
 import AustrianLawLean.StudFG.Studienwechsel
+import AustrianLawLean.StudHG.Ausnahmen
 import AustrianLawLean.StudHG.Heimbetrieb
 import AustrianLawLean.StudHG.Verlaengerung
 import AustrianLawLean.StudHG.Vertrag
@@ -3642,9 +3646,14 @@ import AustrianLawLean.TRDG.Kosten
 import AustrianLawLean.TRDG.Strafen
 import AustrianLawLean.TSchG.Hundehaltung
 import AustrianLawLean.TSchG.Tierquaelerei
+import AustrianLawLean.TSchischG.Aufsicht
+import AustrianLawLean.TSchischG.Ausflugsverkehr
 import AustrianLawLean.TSchischG.Betrieb
 import AustrianLawLean.TSchischG.Bewilligung
+import AustrianLawLean.TSchischG.Disziplin
+import AustrianLawLean.TSchischG.Fortbildung
 import AustrianLawLean.TSchischG.Lehrkraefte
+import AustrianLawLean.TSchischG.Verband
 import AustrianLawLean.TSchischG.Vorbehalt
 import AustrianLawLean.TTG.Transport
 import AustrianLawLean.TVG.Genehmigung
@@ -4143,6 +4152,7 @@ import AustrianLawLean.WettbG.Kronzeuge
 import AustrianLawLean.WEviG.Berichtigung
 import AustrianLawLean.WEviG.Eintragung
 import AustrianLawLean.WEviG.Kosten
+import AustrianLawLean.WEviG.Verlegung
 import AustrianLawLean.WFBG.BeitragAllaussagen
 import AustrianLawLean.WFBG.Wohnbaufoerderungsbeitrag
 import AustrianLawLean.WG.Aufschub
@@ -4225,7 +4235,11 @@ import AustrianLawLean.WRG.Anlagen
 import AustrianLawLean.WRG.Benutzung
 import AustrianLawLean.WRG.Bewilligung
 import AustrianLawLean.WRG.Strafen
+import AustrianLawLean.WrGarG.Aenderung
 import AustrianLawLean.WrGarG.Ausstattung
+import AustrianLawLean.WrGarG.Erfuellung
+import AustrianLawLean.WrGarG.Gebaeudearten
+import AustrianLawLean.WrGarG.Ladeinfrastruktur
 import AustrianLawLean.WrGarG.Stellplatzverpflichtung
 import AustrianLawLean.WrJagdG.Jagdkarte
 import AustrianLawLean.WrJSchG.Ausgehzeiten
