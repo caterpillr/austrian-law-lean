@@ -62,6 +62,9 @@
         "AustrianLawLean/UIG/Zugang.lean",
         "AustrianLawLean/VersG/Anzeige.lean",
         "AustrianLawLean/ZustG/Uebersendung.lean"
+      ],
+      "historisch": [
+        "NOR40095824"
       ]
     },
     {

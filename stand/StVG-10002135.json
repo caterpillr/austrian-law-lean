@@ -44,7 +44,8 @@
       "hash_stand": "2026-12-13",
       "dateien": [
         "AustrianLawLean/StVG/Strafzeit.lean",
-        "AustrianLawLean/FinStrG/Strafvollzug.lean"
+        "AustrianLawLean/FinStrG/Strafvollzug.lean",
+        "AustrianLawLean/FinStrG/Uebergang.lean"
       ],
       "notiz": "Aufschub bei gemeinnützigen Leistungen"
     },
