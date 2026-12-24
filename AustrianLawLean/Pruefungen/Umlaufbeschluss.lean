@@ -20,6 +20,10 @@ an den Mangel knüpft:
   unwirksam macht, hängt nach OGH RS0112201 von den Umständen des Einzelfalls ab; die Prüfung nennt nur die
   Mängel.
 * Fehlt der Anschlag, beginnt die Frist des Abs 6 nicht zu laufen (`anfechtungsfristEnde = none`).
+* Das Ende der Frist, das die Bekanntmachung nennen muss, ist ein Monat ab dem Anschlag; fällt er auf einen
+  Samstag, Sonntag oder Feiertag, rückt das Ende auf den nächsten Werktag (§ 903 ABGB, Art 5 EuFrÜb,
+  `WEG.Minderheit.antragsfristEnde`; **Anwendung**). Ob es auch genügt, den unverschobenen Tag zu nennen, sagt § 24
+  Abs 5 nicht: Die Prüfung lässt das `offen` (`.fristendeOffen`), ebenso ein Ende am Karfreitag.
 
 ## Geprüftes Musterdokument (Eigentümergemeinschaft Mustergasse 12, 1010 Wien, frei erfunden)
 
@@ -63,6 +67,7 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
   Rücklage durch die Mehrheit; Untergrenze 0,90 Euro je Quadratmeter Nutzfläche, valorisiert nach Abs 5, 2027 laut Verlautbarung 1,12 Euro (Wortlaut in
   `WEG.Verwaltung`).
 * OGH RS0108769, RS0112201, RS0130029 (Wortlaut in `WEG.Minderheit`).
+* **OGH RS0135296** (5 Ob 183/24h, 18.12.2024): »Die Anfechtungsfrist nach § 24 Abs 6 WEG 2002 wird auch dann (allein) durch das Datum des tatsächlichen Anschlags ausgelöst, wenn die auf dem Anschlag selbst enthaltene Information über den Tag des Anschlags unrichtig ist. Auf eine unrichtige Fristberechnung des Verwalters kommt es nicht an.« Ein falsch genanntes Ende (`.fristendeFehltOderFalsch`) verschiebt die Frist also nicht.
 
 ## Nicht modelliert
 
@@ -74,7 +79,7 @@ RIS, geltende Fassung am 4. Dezember 2026, CC BY 4.0. Der volle Wortlaut steht i
 * Ob der Beschluss in die ordentliche oder außerordentliche Verwaltung fällt (§§ 28, 29) und die Anfechtung
   nach § 29. Die Wertung „angemessen“ bei der Rücklage.
 * Die Zustellung der Übersendung (Anschrift: § 24 Abs 5 Satz 2 und 3), die elektronische Übermittlung
-  (Satz 5), das Fristende an einem Samstag, Sonntag oder Feiertag (§ 903 ABGB).
+  (Satz 5).
 * Die Folgen von Formfehlern im Einzelfall (RS0112201).
 
 Keine Rechtsauskunft. Siehe README.
@@ -85,6 +90,9 @@ Keine Rechtsauskunft. Siehe README.
 namespace AustrianLawLean.Pruefungen.Umlaufbeschluss
 
 open WEG WEG.Frist WEG.Minderheit
+open Grundlagen (Datum)
+open Grundlagen.Wertung (Wertung)
+open Grundlagen.Fristende (Ende argKalender)
 
 /-- Eine Vertretung bei der Stimmabgabe (§ 24 Abs 2). -/
 structure Vertretung where
@@ -165,10 +173,29 @@ inductive Befund where
   /-- Es gibt Mängel; innerhalb eines Monats ab Anschlag kann jeder Wohnungseigentümer die gerichtliche
       Feststellung der Rechtsunwirksamkeit beantragen (§ 24 Abs 6). -/
   | anfechtbar (maengel : List Mangel)
+  /-- Kein feststehender Mangel; ob das genannte Ende der Frist genügt, ist offen (`fristendeRichtig`). -/
+  | fristendeOffen
   deriving DecidableEq, Repr
 
-/-- Das Fristende, das die Bekanntmachung nennen muss: ein Monat ab dem Anschlag (§ 24 Abs 6). -/
-def richtigesFristende (e : UmlaufEntwurf) : Option Tag := e.anschlag.map (·.fristende 1)
+/-- Das Ende der Frist des § 24 Abs 6, das die Bekanntmachung nennen muss: ein Monat ab dem Anschlag, an einem
+    freien Tag der nächste Werktag (`WEG.Minderheit.antragsfristEnde`); `none` ohne Anschlag. -/
+def richtigesFristende (e : UmlaufEntwurf) : Option Ende := e.anschlag.map (antragsfristEnde argKalender · 1)
+
+/-- § 24 Abs 5 Satz 4: Ist das genannte Ende der Frist richtig? `ja`, wenn es der feststehende letzte Tag ist;
+    `offen`, wenn es der unverschobene Monatstag ist, den ein freier Tag verschiebt (ob das genügt, sagt das Gesetz
+    nicht; **Lesart**), oder einer der beiden möglichen letzten Tage bei offenem Karfreitag; sonst `nein`, auch wenn
+    nichts genannt ist. Ohne Anschlag gibt es kein Ende zu nennen (`ja`; der Mangel ist `keinAnschlag`). -/
+def fristendeRichtig (e : UmlaufEntwurf) : Wertung :=
+  match e.anschlag with
+  | none => .ja
+  | some a =>
+    match e.fristendeGenannt with
+    | none => .nein
+    | some g =>
+      let ende := antragsfristEnde argKalender a 1
+      if ende = .am (Datum.toTag g) then .ja
+      else if Datum.toTag g = Datum.toTag (a.fristende 1) ∨ Datum.toTag g = ende.frueh ∨ Datum.toTag g = ende.spaet then .offen
+      else .nein
 
 /-- Alle Mängel in der Reihenfolge der Stufen. -/
 def maengel (e : UmlaufEntwurf) : List Mangel :=
@@ -181,19 +208,20 @@ def maengel (e : UmlaufEntwurf) : List Mangel :=
   (if e.uebersandt then [] else [.keineUebersendung]) ++
   (if e.hinweisAnschlagMassgeblich then [] else [.hinweisAnschlagFehlt]) ++
   (if e.tagDesAnschlagsGenannt then [] else [.tagDesAnschlagsFehlt]) ++
-  (if e.anschlag.isSome && e.fristendeGenannt = richtigesFristende e then []
-   else if e.anschlag.isNone then [] else [.fristendeFehltOderFalsch])
+  (match fristendeRichtig e with
+   | .nein => [.fristendeFehltOderFalsch]
+   | _ => [])
 
 /-- Die Prüfung: Ohne Gelegenheit für alle ist der Beschluss noch nicht wirksam; sonst entscheiden die
     Mängel. -/
 def pruefe (e : UmlaufEntwurf) : Befund :=
   if !e.alleHabenGelegenheit then .nochNichtWirksam
   else match maengel e with
-    | [] => .ordnungsgemaess
+    | [] => if fristendeRichtig e = .offen then .fristendeOffen else .ordnungsgemaess
     | m => .anfechtbar m
 
 /-- Ende der Frist des Abs 6, falls angeschlagen wurde; sonst beginnt die Frist nicht. -/
-def anfechtungsfristEnde (e : UmlaufEntwurf) : Option Tag := richtigesFristende e
+def anfechtungsfristEnde (e : UmlaufEntwurf) : Option Ende := richtigesFristende e
 
 /-- Das Musterdokument der Eigentümergemeinschaft Mustergasse 12: Anschlag am 10. Februar 2027, Ende der
     Frist 10. März 2027; 620 Ja, 80 Nein von 1000 Anteilen. -/
@@ -219,12 +247,12 @@ def musterUmlaufbeschluss : UmlaufEntwurf where
     die Angemessenheit der Rücklage. -/
 theorem muster_umlaufbeschluss_zulaessig :
     pruefe musterUmlaufbeschluss = .ordnungsgemaess ∧
-    anfechtungsfristEnde musterUmlaufbeschluss = some ⟨2027, 3, 10⟩ ∧
+    anfechtungsfristEnde musterUmlaufbeschluss = some (.am (Datum.toTag ⟨2027, 3, 10⟩)) ∧
     Beschluss.beschlossen 1000 620 80 = true ∧
     Verwaltung.ruecklageBefund (115 * 100000 / 100) 100000 112 false = .mindestbetragErreicht ∧
-    anfechtungInFrist ⟨2027, 2, 10⟩ ⟨2027, 3, 10⟩ = true ∧
-    anfechtungInFrist ⟨2027, 2, 10⟩ ⟨2027, 3, 11⟩ = false := by
-  decide
+    anfechtungInFrist ⟨2027, 2, 10⟩ ⟨2027, 3, 10⟩ = .ja ∧
+    anfechtungInFrist ⟨2027, 2, 10⟩ ⟨2027, 3, 11⟩ = .nein := by
+  decide +kernel
 
 /-! ## Gegenbeispiele: verbreitete Mängel und ihre konkreten Rechtsfolgen -/
 
@@ -281,27 +309,47 @@ theorem gegenbeispiel_nur_per_post :
     keinen Hinweis, dass der Anschlag für den Fristbeginn maßgeblich ist, und nennt weder den Tag des
     Anschlags noch das Fristende. Welche Mängel gibt es?
     **Antwort:** Drei: `.hinweisAnschlagFehlt`, `.tagDesAnschlagsFehlt` und `.fristendeFehltOderFalsch`
-    (§ 24 Abs 5 Satz 4 WEG). Wie sich dieser Mangel auf die Frist auswirkt, sagt das Gesetz nicht; das
-    Modell meldet ihn und trifft keine Aussage zur Frist. -/
+    (§ 24 Abs 5 Satz 4 WEG). Den Lauf der Frist ändert das nach OGH 5 Ob 183/24h (RS0135296) nicht: Sie
+    beginnt mit dem tatsächlichen Anschlag, auf eine unrichtige Fristberechnung des Verwalters kommt es nicht an. -/
 theorem gegenbeispiel_ohne_fristhinweis :
     pruefe { musterUmlaufbeschluss with hinweisAnschlagMassgeblich := false, tagDesAnschlagsGenannt := false, fristendeGenannt := none }
       = .anfechtbar [.hinweisAnschlagFehlt, .tagDesAnschlagsFehlt, .fristendeFehltOderFalsch] := by
   decide
 
 /-- **Frage:** Gegenbeispiel 6 (falsches Fristende): Bei Anschlag am 31. Jänner 2027 wird als Fristende der
-    „3. März“ genannt, oder bei Anschlag am 10. Februar der 10. April. Ist das richtig?
-    **Antwort:** Nein. Die Frist beträgt einen Monat ab Anschlag (§ 24 Abs 6 WEG). Bei Anschlag am 31.
-    Jänner 2027 endet sie am 28. Februar 2027 (dem letzten Tag des Folgemonats), bei Anschlag am 10.
-    Februar am 10. März. Das genannte Datum muss das sich daraus ergebende Ende sein
-    (`.fristendeFehltOderFalsch`). -/
+    3. März genannt, oder bei Anschlag am 10. Februar der 10. April. Ist das richtig?
+    **Antwort:** Nein. Die Frist beträgt einen Monat ab Anschlag (§ 24 Abs 6 WEG). Bei Anschlag am 10. Februar
+    endet sie am 10. März, bei Anschlag am 31. Jänner rechnerisch am 28. Februar 2027; das ist ein Sonntag, das
+    Ende ist der Montag, 1. März (§ 903 ABGB, Art 5 EuFrÜb). Jedes andere genannte Datum ist der Mangel
+    `.fristendeFehltOderFalsch`. -/
 theorem gegenbeispiel_falsches_fristende :
     pruefe { musterUmlaufbeschluss with fristendeGenannt := some ⟨2027, 4, 10⟩ }
       = .anfechtbar [.fristendeFehltOderFalsch] ∧
     pruefe { musterUmlaufbeschluss with anschlag := some ⟨2027, 1, 31⟩, fristendeGenannt := some ⟨2027, 3, 3⟩ }
       = .anfechtbar [.fristendeFehltOderFalsch] ∧
-    pruefe { musterUmlaufbeschluss with anschlag := some ⟨2027, 1, 31⟩, fristendeGenannt := some ⟨2027, 2, 28⟩ }
+    pruefe { musterUmlaufbeschluss with anschlag := some ⟨2027, 1, 31⟩, fristendeGenannt := some ⟨2027, 3, 1⟩ }
       = .ordnungsgemaess := by
-  decide
+  decide +kernel
+
+/-- **Frage:** Am 31. Jänner 2027 wurde angeschlagen und in der Bekanntmachung steht „28. Februar 2027“ als Ende
+    der Frist. Ist das ein Mangel?
+    **Antwort:** Offen. Der 28. Februar ist der Monatstag, aber ein Sonntag; die Klage ist noch am Montag, 1. März
+    rechtzeitig (§ 903 ABGB, Art 5 EuFrÜb). Ob § 24 Abs 5 Satz 4 WEG mit dem Wort ‚Ende‘ („das sich daraus
+    ergebende Ende der Frist“)
+    den verschobenen Tag verlangt, sagt das Gesetz nicht; eine Entscheidung dazu ist nicht bekannt. -/
+theorem fristende_am_sonntag_offen :
+    pruefe { musterUmlaufbeschluss with anschlag := some ⟨2027, 1, 31⟩, fristendeGenannt := some ⟨2027, 2, 28⟩ }
+      = .fristendeOffen := by
+  decide +kernel
+
+/-- **Karfreitag:** Anschlag am 26. Februar 2027, das Monatsende ist der Karfreitag, 26. März. Genannt der 26. oder
+    der 30. März: offen; der 29. März (Ostermontag, ein Feiertag) und der 31. März sind falsch. -/
+theorem fristende_karfreitag :
+    fristendeRichtig { musterUmlaufbeschluss with anschlag := some ⟨2027, 2, 26⟩, fristendeGenannt := some ⟨2027, 3, 26⟩ } = .offen ∧
+    fristendeRichtig { musterUmlaufbeschluss with anschlag := some ⟨2027, 2, 26⟩, fristendeGenannt := some ⟨2027, 3, 30⟩ } = .offen ∧
+    fristendeRichtig { musterUmlaufbeschluss with anschlag := some ⟨2027, 2, 26⟩, fristendeGenannt := some ⟨2027, 3, 29⟩ } = .nein ∧
+    fristendeRichtig { musterUmlaufbeschluss with anschlag := some ⟨2027, 2, 26⟩, fristendeGenannt := some ⟨2027, 3, 31⟩ } = .nein := by
+  decide +kernel
 
 /-- **Frage:** Gegenbeispiel 7 (alte Vollmacht und Abstimmung in eigener Sache): Ein Vertreter stimmt mit
     einer Vollmacht ab, die vier Jahre alt ist; in einem anderen Fall geht es um einen Vertrag der
@@ -343,7 +391,8 @@ theorem ohne_anschlag_keine_frist (e : UmlaufEntwurf) (h : e.anschlag = none) :
   · simp
   · simp [maengel, h]
 
-/-- Das Muster hat in allen Stufen Spielraum: Jeder der drei Befunde kommt vor. -/
+/-- Das Muster hat in allen Stufen Spielraum: Jeder der Befunde kommt vor (`fristendeOffen` siehe
+    `fristende_am_sonntag_offen`). -/
 theorem befunde_erreichbar :
     pruefe musterUmlaufbeschluss = .ordnungsgemaess ∧
     pruefe { musterUmlaufbeschluss with alleHabenGelegenheit := false } = .nochNichtWirksam ∧
@@ -358,6 +407,11 @@ Webseite zeigt die Ausgabe der `#eval`-Zeilen am Ende. -/
 
 /-- Ein Tag als „10. 2. 2027“. -/
 def tagText (t : Tag) : String := s!"{t.tag}. {t.monat}. {t.jahr}"
+
+/-- Der letzte Tag der Frist als Text; bei offenem Karfreitag beide Möglichkeiten. -/
+def endeText : Ende → String
+  | .am t => tagText (Datum.ofTag t)
+  | .offen f s => s!"{tagText (Datum.ofTag f)} oder {tagText (Datum.ofTag s)} (offen: Karfreitag)"
 
 /-- Beschreibung und Norm eines Mangels (alle in § 24 WEG 2002, NOR40240614). -/
 def mangelText : Mangel → String × String
@@ -400,13 +454,15 @@ def mangelBlock (i : Nat) (m : Mangel) : String :=
 def bericht (titel : String) (e : UmlaufEntwurf) : String :=
   let frist :=
     match e.anschlag, anfechtungsfristEnde e with
-    | some a, some t => s!"Anschlag am {tagText a}; Ende der Anfechtungsfrist (§ 24 Abs 6 WEG): {tagText t}."
+    | some a, some t => s!"Anschlag am {tagText a}; Ende der Anfechtungsfrist (§ 24 Abs 6 WEG): {endeText t}."
     | _, _ => "Kein Anschlag: Die Anfechtungsfrist des § 24 Abs 6 WEG beginnt nicht zu laufen."
   let (ergebnis, ms) :=
     match pruefe e with
     | .ordnungsgemaess => ("kein Mangel; der Beschluss ist im Modell ordnungsgemäß", [])
     | .nochNichtWirksam =>
         ("Der Beschluss ist noch nicht wirksam: Nicht allen Wohnungseigentümern wurde Gelegenheit zur Äußerung gegeben (§ 24 Abs 1 Satz 2 WEG, OGH RS0108769)", [])
+    | .fristendeOffen =>
+        ("kein feststehender Mangel; ob das genannte Ende der Anfechtungsfrist genügt, ist offen (§ 24 Abs 5 Satz 4 WEG)", [])
     | .anfechtbar m => (s!"{m.length} {if m.length == 1 then "Mangel" else "Mängel"}; der Beschluss ist anfechtbar (§ 24 Abs 6 WEG)", m)
   let kopf :=
     [s!"PRÜFBERICHT: {titel}",
