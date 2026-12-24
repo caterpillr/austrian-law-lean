@@ -39,8 +39,7 @@ Nach RIS „ab“: § 9 seit 8. September 1979; § 26 seit 1. Jänner 2014 (§ 1
 tritt mit 1. Jänner 2014 in Kraft, § 26 Abs 1 ist darin genannt); § 50 Abs 2 seit 1. Jänner 2021 (§ 109 Abs 5, Fassung LGBl. Nr. 83/2020); § 62 und § 81 seit der Stammfassung
 (22. Oktober 1970, RIS „ab“). Die Funktionen `zustimmungAm` (vor 2014 `offen`) und `verwaltungsausschussAm` (vor 2021 `none`) prüfen
 den Stichtag. Gelesen: § 108 Abs 1 (Übergang von LGBl. Nr. 4/1951) und § 109 Abs 1 bis 6.
-Verglichen am 24. Dezember 2026 mit den früheren Fassungen im RIS: § 26 Abs 1 lit e steht seit der Fassung ab 8. September 1979
-(`LBG40009651`) im selben Wortlaut; die Stufen des § 50 Abs 2 stehen schon in der Fassung ab 22. Oktober 1970 (`LBG12001447`).
+Verglichen am 24. Dezember 2026 mit den früheren Fassungen im RIS: § 26 Abs 1 lit e steht seit der Fassung ab 8. September 1979 im selben Wortlaut; die Stufen des § 50 Abs 2 stehen schon in der Fassung ab 22. Oktober 1970.
 Beide Funktionen mit Stichtag bleiben vor dem genannten Datum bei `offen` bzw. `none`, weil die früheren Fassungen nicht im Ganzen
 modelliert sind. § 9 lautete vor dem 8. September 1979 nur in Abs 1 anders (keine geheime Wahl); zu § 62 und § 81 zeigt das RIS keine
 frühere Fassung.

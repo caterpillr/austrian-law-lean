@@ -28,7 +28,7 @@ Grundabfindungen (§ 16 Abs 2) steht im gemeinsamen Baustein `AustrianLawLean/Fl
 Nach RIS „ab“: § 9 seit der Stammfassung vom 13. September 1979; § 22 seit 1. Jänner 2014 (Anmerkung LGBl. Nr. 3/1995 und
 90/2013 an Z 6). Die Zustimmungsfunktion `zustimmungAm` ist für Stichtage vor 2014 `offen`. Gelesen: § 107 Abs 1 (Inkrafttreten
 am Tag nach der Kundmachung; Aufhebung älterer Gesetze in Abs 2, Übergangsbestimmungen in Abs 3 bis 7 nur überflogen). Zu § 9
-zeigt das RIS keine frühere Fassung. Die bis 31. Dezember 2013 geltende Fassung des § 22 (`LOO12001990`) enthält Abs 1 Z 6 im
+zeigt das RIS keine frühere Fassung. Die bis 31. Dezember 2013 geltende Fassung des § 22 enthält Abs 1 Z 6 im
 selben Wortlaut (mit der Anmerkung LGBl. Nr. 3/1995); die Funktion gibt vor 2014 dennoch `offen`, weil nicht geprüft ist, seit
 wann er so lautete.
 

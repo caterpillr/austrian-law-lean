@@ -32,8 +32,8 @@ die Entscheidung bei Stimmengleichheit (§ 11 Abs 4), die Schwellen der UVP-Pfli
 Die UVP-Schwellen (§ 20a Abs 2) und die Auflagefrist (§ 20b Abs 4) gelten nach RIS „ab“ seit 1. Jänner 2014; davor `offen`
 (Funktionen `uvpPflichtKtnAm`, `auflageFristKtnAm`). § 11 und § 115 gelten nach RIS „ab“ seit der Stammfassung vom 8. August 1979.
 Gelesen: §§ 117 bis 119 (Strafen, Verweisungen, Umsetzung von Unionsrecht). Verglichen am 24. Dezember 2026 mit den bis
-31. Dezember 2013 geltenden Fassungen: § 20a `LKT40003700` unterscheidet sich nur in Abs 2 lit c (Biosphärenpark), § 20b
-`LKT40003701` nur bei den Rechtsmitteln (Abs 9 und 10). Die Funktionen mit Stichtag geben vor 2014 dennoch `offen`: Seit wann die
+31. Dezember 2013 geltenden Fassungen: § 20a unterscheidet sich nur in Abs 2 lit c (Biosphärenpark), § 20b
+nur bei den Rechtsmitteln (Abs 9 und 10). Die Funktionen mit Stichtag geben vor 2014 dennoch `offen`: Seit wann die
 frühere Fassung so lautete, ist nicht geprüft. Zu § 11 und § 115 zeigt das RIS keine frühere Fassung.
 
 ## Lesarten

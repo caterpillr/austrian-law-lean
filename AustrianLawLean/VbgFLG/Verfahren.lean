@@ -29,8 +29,7 @@ das Quorum der Einzelteilung (§ 40 Abs 3) und die Frist des Naturschutzanwalts 
 Nach RIS „ab“: § 15, § 40 seit der Stammfassung vom 6. Februar 1979; § 22 in der geltenden Fassung seit 1. Jänner 2014 (davor
 `offen`, Funktion `zustimmungFlaecheAm`); § 16a und § 16b seit 16. Juli 2025 (Anmerkung bei § 16a: zuletzt geändert durch LGBl. Nr. 37/2025;
 davor `offen`, Funktion `antragInFristAm`). Gelesen: § 111 (Inkrafttreten, Übergang vom Gesetz von 1921), § 113 Abs 1 (Novelle
-LGBl. Nr. 4/2022, in Kraft 1. Juli 2022), § 109 Abs 1 (Übertretungen) und § 92 (Übergangsverfügungen). Verglichen am 24. Dezember 2026: Die bis 25. Juni 2002
-(`LVB40024833`) und bis 31. Dezember 2013 (`LVB40024834`) geltenden Fassungen des § 22 enthalten die Gewichtung nach der Fläche im
+LGBl. Nr. 4/2022, in Kraft 1. Juli 2022), § 109 Abs 1 (Übertretungen) und § 92 (Übergangsverfügungen). Verglichen am 24. Dezember 2026: Die bis 25. Juni 2002 und bis 31. Dezember 2013 geltenden Fassungen des § 22 enthalten die Gewichtung nach der Fläche im
 selben Wortlaut; `zustimmungFlaecheAm` gibt vor 2014 dennoch `offen`, weil diese Fassungen nicht im Ganzen modelliert sind. Die
 Fassungen des § 16b von 2002 bis 15. Juli 2025 nennen den Antrag des Naturschutzanwalts auf Feststellung nicht. Die Vorfassungen
 von § 16a sind nicht gelesen; zu § 40 zeigt das RIS keine frühere Fassung.
