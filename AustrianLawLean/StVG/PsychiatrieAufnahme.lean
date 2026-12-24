@@ -35,7 +35,7 @@ Abgefragt am 23. Dezember 2026 (RIS, Justiz): § 167a 2 Treffer (beide unten); e
 
 Keine.
 
-**Wortlautfrage zum Unterbringungsgesetz:** § 167a Abs 2 verweist auf die §§ 33 bis 38 des Unterbringungsgesetzes ‚in der jeweils geltenden Fassung‘. Verglichen wurden die heutige Fassung und jene vom 30. Juni 2023: dieselben Gegenstände (Bewegung, Kontakte, sonstige Rechte, Behandlung, Verfahren), mit Unterschieden im Wortlaut (etwa ‚Patient‘, die Zuständigkeit der Abteilungsleitung und ein neuer § 36a). Kein Verweisfehler; Neu sind seit 1. Juli 2023 auch § 36a und § 37a (Behandlung außerhalb der psychiatrischen Abteilung); beide liegen im Bereich. § 38a (nachträgliche Überprüfung) steht an der oberen Grenze: offen, ob ‚bis 38‘ ihn mitnimmt (dieselbe Lesart wie bei den §§ 15a bis 15d in § 163).
+**Wortlautfrage zum Unterbringungsgesetz:** § 167a Abs 2 verweist auf die §§ 33 bis 38 des Unterbringungsgesetzes ‚in der jeweils geltenden Fassung‘. Verglichen wurden die heutige Fassung und jene vom 30. Juni 2023: dieselben Gegenstände (Bewegung, Kontakte, sonstige Rechte, Behandlung, Verfahren), mit Unterschieden im Wortlaut (etwa ‚Patient‘, die Zuständigkeit der Abteilungsleitung). Kein Verweisfehler. Neu sind seit 1. Juli 2023 auch § 36a und § 37a (Behandlung außerhalb der psychiatrischen Abteilung); beide liegen im Bereich. § 38a (nachträgliche Überprüfung) steht an der oberen Grenze: offen, ob ‚bis 38‘ ihn mitnimmt (dieselbe Lesart wie bei den §§ 15a bis 15d in § 163).
 
 ## Befunde
 

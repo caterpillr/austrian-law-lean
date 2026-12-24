@@ -33,7 +33,7 @@ Abgefragt am 23. Dezember 2026 (RIS, Justiz): § 179 6 Treffer, § 180 3 Treffer
 * **§ 179, OGH RS0088485:** Nach einer Begnadigung mit den Wirkungen der bedingten Strafnachsicht ist das Urteilsgericht zuständig (nicht gerechnet).
 * **§ 180 Abs 2 Satz 1, OGH RS0142710 (12Os127/25f, im Volltext gelesen):** Das Gesetz schreibt nicht vor, wie der Entlassene anzuhören ist; insbesondere nicht zwingend persönlich vor dem Senat.
 * **§ 180 Abs 2, OGH RS0088489 (1978, zur damaligen Fassung):** Der Bewährungshelfer ist aus Anlass jeder mit dem Widerruf zusammenhängenden Entscheidung zu hören, etwa auch vor der Probezeitverlängerung. Das Modell gibt dort ‚offen‘.
-* **§ 180 Abs 3 Satz 2, OLG Linz 7Bs151/26v (30. Juli 2026, im Volltext gelesen; Entscheidungstext, kein Rechtssatz):** ‚Da bereits eine (nicht rechtskräftige) Entscheidung des Erstgerichts über den Widerruf der bedingten Entlassung ergangen ist, entfällt die in § 180 Abs 3 zweiter Satz StVG normierte Befristung.‘
+* **§ 180 Abs 3 Satz 2, OLG Linz 7Bs151/26v (30. Juli 2026, im Volltext gelesen; Entscheidungstext, kein Rechtssatz):** »Da bereits eine (nicht rechtskräftige) Entscheidung des Erstgerichts über den Widerruf der bedingten Entlassung ergangen ist, entfällt die in § 180 Abs 3 zweiter Satz StVG normierte Befristung«.
 * **§§ 180, 17, OGH RS0131974:** Für die örtliche Unzuständigkeit gilt § 38 StPO (nicht gerechnet).
 
 ## Spannungen
