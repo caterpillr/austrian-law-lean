@@ -2535,6 +2535,7 @@ import AustrianLawLean.LandesAbg.JagdFischerei
 import AustrianLawLean.LandesAbg.JagdFischereiAllaussagen
 import AustrianLawLean.LandesAbg.Naturabgaben
 import AustrianLawLean.LandesAbg.NaturabgabenAllaussagen
+import AustrianLawLean.LandesAbg.NaturabgabenIndex
 import AustrianLawLean.LandesAbg.Sonderabgaben
 import AustrianLawLean.LandesAbg.SonderabgabenAllaussagen
 import AustrianLawLean.LandesAbg.Umlagen
